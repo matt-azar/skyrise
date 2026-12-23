@@ -63,7 +63,7 @@ func _ready() -> void:
 	mic.cylinder(0.0225, 0.007, Vector3(0.215, 0.294, -0.052), "#d4622a r0.4", Vector3(65, 0, 0))
 	mic.cylinder(0.013, 0.03, Vector3(0.215, 0.288, -0.036), "#23211f r0.5", Vector3(65, 0, 0))
 	part(mic.build(), Vector3.ZERO)
-	_station = station("Make an announcement", "[Esc]  Let go of the key", Vector3(0.12, 0.34, 0.24), Vector3(0.21, 0.2, 0.0), Vector3(0.14, 0.52, 0.62), Vector3(0.12, 0.13, -0.3))
+	_station = station("Make an announcement", "[Esc]  Let go of the key", Vector3(0.12, 0.34, 0.24), Vector3(0.21, 0.2, 0.0), Vector3(0.1, 0.42, 0.5), Vector3(0.08, 0.14, -0.2))
 	_station.began.connect(_offer)
 	_station.finished.connect(func() -> void:
 		if is_inside_tree():

@@ -52,7 +52,7 @@ func _door(i: int) -> Mesh:
 	door.rounded(Vector3(DOOR.x, DOOR.y, 0.018), 0.004, middle, paint)
 	for j: int in 5:
 		for y: float in [0.09, DOOR.y - 0.17]:
-			door.rounded(Vector3(0.2, 0.0075, 0.007), 0.003, Vector3(middle.x, y + j * 0.021, 0.0095), paint, Vector3(35, 0, 0))
+			door.box(Vector3(0.2, 0.0075, 0.007), Vector3(middle.x, y + j * 0.021, 0.0095), paint, Vector3(35, 0, 0))
 			door.box(Vector3(0.196, 0.005, 0.001), Vector3(middle.x, y - 0.007 + j * 0.021, 0.0092), "#101414 r0.9")
 	door.lathe([Vector2(0.036, 0), Vector2(0.036, 0.003), Vector2(0.032, 0.005), Vector2(0, 0.005)], Vector3(middle.x, 0.585, 0.009), "#23211f r0.4", Vector3(90, 0, 0), 24)
 	door.text(str(i + 1), 0.048, Vector3(middle.x, 0.585, 0.0147), "#efe2c6 r0.5", "bold")

@@ -2,8 +2,8 @@
   "rates": {
     "name": "the rates", "style": "menu", "size": [1.5, 0.95], "glow": 0.5,
     "pages": [[
-      { "title": "The Eleventh Frame", "center": true, "points": 50 }, { "line": true },
-      { "columns": [["Open bowling, per game", ".35"], ["League nights, per game", ".30"], ["Children under 12", ".25"], ["Shoes, any size", ".15"], ["Tenth frame", "Included"], ["Lane four, Tuesdays", "Taken"]], "points": 44 }
+      { "title": "The Eleventh Frame", "center": true, "points": 44 }, { "line": true },
+      { "columns": [["Open bowling, per game", ".35"], ["League nights, per game", ".30"], ["Children under 12", ".25"], ["Shoes, any size", ".15"], ["Tenth frame", "Included"], ["Lane four, Tuesdays", "Taken"]], "points": 34 }
     ]]
   },
   "league_rules": {
@@ -120,7 +120,7 @@
       ],
       [
         { "title": "Lane 4", "points": 40 }, { "small": "Tuesday" }, { "line": true },
-        { "columns": [["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"], ["IVY", "X", "X", "X", "X", "X", "X", "X", "X", "X", "", ""], ["", "30", "60", "90", "120", "150", "180", "210", "", "", "", ""]], "points": 26 },
+        { "columns": [["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"], ["IVY", "X", "X", "X", "X", "X", "X", "X", "X", "X", "", ""], ["", "30", "60", "90", "120", "150", "180", "210", "", "", "", ""]], "points": 24 },
         { "gap": 10 }, { "hand": "Ruled that last box in herself. I told Mr. Pell it was the printer.  D.", "points": 42 }
       ]
     ]

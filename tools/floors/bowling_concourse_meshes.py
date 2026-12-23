@@ -276,13 +276,13 @@ PIN = [(0.0, 2.0), (0.75, 2.828), (2.25, 3.906), (3.375, 4.51), (4.5, 4.766), (5
        (10.875, 1.87), (11.75, 2.094), (12.625, 2.406), (13.5, 2.547), (14.3, 2.2), (14.8, 1.45), (15, 0.4)]
 
 
-def pin(stage):
+def pin(stage, sides=18):
     """0 bare maple with chips, 1 sanded, 2 painted white, 3 finished with stripes."""
     m = Model()
     outline = [(w * 0.0127, h * 0.0254) for h, w in smooth(PIN, 2)]
     body, red = ["b98d5a", "dcb782", "f4f0e6", "f4f0e6"][stage], "b02a22"
     if stage < 3:
-        m.turned(outline, body, sides=18)
+        m.turned(outline, body, sides=sides)
         return m
     # Each stripe is its own band, so its edges are crisp.
     edges = [0.0, 0.228, 0.241, 0.252, 0.265, 1.0]
@@ -290,7 +290,29 @@ def pin(stage):
     for i in range(5):
         low, high = edges[i], min(edges[i + 1], outline[-1][1])
         band = [(radius(low), low)] + [p for p in outline if low + 0.001 < p[1] < high - 0.001] + [(radius(high), high)]
-        m.turned(band, red if i in (1, 3) else body, sides=18)
+        m.turned(band, red if i in (1, 3) else body, sides=sides)
+    return m
+
+
+def crate():
+    """Ten pins lying two deep, heads toward +Z, in a slatted box 0.62 by 0.3 by 0.42."""
+    m, one = Model(), pin(3, 10)
+    for i in range(10):
+        lying = Model()
+        for points, normals, colors, triangles in zip(one.points, one.normals, one.colors, one.triangles):
+            lying.points.append(points[:, [0, 2, 1]] * (1, -1, 1))
+            lying.normals.append(normals[:, [0, 2, 1]] * (1, -1, 1))
+            lying.colors.append(colors)
+            lying.triangles.append(triangles)
+        lying.count = one.count
+        m.placed(lying, ((i % 5 - 2) * 0.118, 0.082 + (i // 5) * 0.122, -0.19))
+    return m
+
+
+def row(stage, count):
+    m = Model()
+    for i in range(count):
+        m.placed(pin(stage, 12), ((i - (count - 1) / 2) * 0.13, 0, 0), yaw=i * 40)
     return m
 
 
@@ -322,7 +344,7 @@ def kernel():
     """A piece of popcorn, about 2 cm."""
     m = Model()
     for i, (x, y, z, r) in enumerate([(0, 0, 0, 0.0062), (0.006, 0.003, 0.001, 0.0055), (-0.005, 0.004, 0.003, 0.0052), (0.0, 0.003, -0.006, 0.005), (0.001, 0.007, 0.002, 0.0048)]):
-        m.turned([(r * math.sin(a), r * (1 - math.cos(a))) for a in (0.5, 1.25, 2.0, 2.7)], "f7eecb" if i else "e0b860", sides=6, at=(x, y, z))
+        m.turned([(r * math.sin(a), r * (1 - math.cos(a))) for a in (0.5, 1.5, 2.5)], "f7eecb" if i else "e0b860", sides=5, at=(x, y, z))
     return m
 
 
@@ -331,6 +353,7 @@ def main():
     pairs = {"teal": (TEAL, CREAM, TANGERINE), "tangerine": (TANGERINE, CREAM, TEAL), "oxblood": ("6a1f20", CREAM, MUSTARD), "own": ("33241a", "33241a", "33241a", "17120e")}
     write("shoes", {**{k: pair(shoe(*v)) for k, v in pairs.items()}, "street": pair(street_shoe(), 0.05)}, rough=0.42)
     write("pins", {k: pin(i) for i, k in enumerate(("bare", "sanded", "primed", "finished"))}, rough=0.25)
+    write("pinstock", {"crate": crate(), "finished": row(3, 5), "primed": row(2, 3), "bare": row(0, 3), "sanded": row(1, 2)}, rough=0.25)
     write("figures", {"man": bowler(GOLD), "woman": bowler(GOLD, True), "silver_man": bowler(SILVER), "silver_woman": bowler(SILVER, True)}, rough=0.28, metal=1.0)
     write("popcorn", {"kernel": kernel()}, rough=0.9)
 

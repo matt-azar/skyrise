@@ -131,7 +131,10 @@ _surfaces = [{
 }]
 
 [sub_resource type="BoxShape3D" id="box_2"]
-size = Vector3(4.5, 2.3, 0.4)
+size = Vector3(4.5, 0.42, 0.4)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(4.5, 1.88, 0.34)
 
 [node name="BowlingShoeWall" type="StaticBody3D" unique_id=126751493]
 script = ExtResource("ext_3")
@@ -140,5 +143,9 @@ script = ExtResource("ext_3")
 mesh = SubResource("box_1")
 
 [node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
 shape = SubResource("box_2")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, -0.03)
+shape = SubResource("box_3")

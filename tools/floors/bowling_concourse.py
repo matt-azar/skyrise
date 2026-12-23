@@ -95,7 +95,7 @@ COLUMNS, ROWS, CUBBY_WIDE, CUBBY_HIGH, CUBBY_LOW = 12, 8, 0.361, 0.2225, 0.44
 
 
 def shoe_wall():
-    q = [hit(4.5, 2.3, 0.4, 0, 0, 0), b(4.46, 0.07, 0.34, 0, 0, -0.02, CHARCOAL), b(4.5, 0.035, 0.42, 0, 0.405, 0, "walnut", r=0.008)]
+    q = [hit(4.5, 0.42, 0.4, 0, 0, 0), hit(4.5, 1.88, 0.34, 0, 0.42, -0.03), b(4.46, 0.07, 0.34, 0, 0, -0.02, CHARCOAL), b(4.5, 0.035, 0.42, 0, 0.405, 0, "walnut", r=0.008)]
     q += [b(4.44, 1.8, 0.014, 0, 0.44, -0.193, "#17575a r0.6"), b(4.46, 0.34, 0.36, 0, 0.07, -0.01, "walnut")]
     for i in range(6):
         x = (i - 2.5) * 0.735
@@ -238,7 +238,217 @@ def standings():
     add("standings", q, script="bowling/standings_board")
 
 
-for build in (lockers, trophy_case, standings, shoe_counter, shoe_wall, rate_board, light_panel, pa_speaker, settee):
+# Penny scale and popcorn
+
+def penny_scale():
+    q = [hit(0.36, 1.75, 0.2, 0, 0, -0.2), hit(0.42, 0.09, 0.64, 0, 0, 0)]
+    q += [b(0.44, 0.07, 0.66, 0, 0.0, 0, TEAL, r=0.025), b(0.35, 0.014, 0.36, 0, 0.066, 0.1, BLACK, r=0.005)] + [b(0.012, 0.006, 0.33, (i - 4) * 0.038, 0.078, 0.1, "#2c2c2e r0.8") for i in range(9)]
+    q += [b(0.36, 0.008, 0.37, 0, 0.066, 0.1, "chrome", r=0.003)]
+    q += [slab(0.3, 1.02, 0.03, 0.15, 0, 0.06, -0.2, TEAL), slab(0.2, 0.86, 0.02, 0.156, 0, 0.14, -0.2, CREAM)]
+    q += [b(0.012, 0.86, 0.012, side * 0.105, 0.14, -0.123, "chrome", r=0.004) for side in (-1, 1)]
+    q += [star(0, 0.7, -0.12, 0.075, TANGERINE), star(0, 0.52, -0.12, 0.045, MUSTARD)]
+    # The slot unit
+    q += [b(0.26, 0.14, 0.1, 0, 1.04, -0.13, "chrome", r=0.02), b(0.006, 0.03, 0.004, -0.07, 1.115, -0.079, BLACK), b(0.1, 0.012, 0.006, 0.05, 1.09, -0.08, BLACK), b(0.115, 0.01, 0.045, 0.05, 1.076, -0.065, "chrome", r=0.004)]
+    # The head
+    q += [slab(0.5, 0.56, 0.24, 0.17, 0, 1.17, -0.2, TANGERINE), slab(0.46, 0.52, 0.225, 0.178, 0, 1.19, -0.2, "chrome")]
+    q += [lathe([[0.2, 0], [0.205, 0.01], [0.205, 0.02], [0.192, 0.024], [0.19, 0.012], [0.19, 0]], 0, 1.436, -0.118, "chrome", sides=36, turn=[90, 0, 0])]
+    q += [slab(0.36, 0.1, 0.05, 0.1, 0, 1.71, -0.2, CREAM), slab(0.38, 0.12, 0.06, 0.09, 0, 1.7, -0.2, BRASS)]
+    add("penny_scale", q, script="bowling/scale_penny")
+
+
+def popcorn():
+    q = [hit(0.68, 0.86, 0.5, 0, 0, 0), hit(0.62, 0.8, 0.46, 0, 0.86, 0)]
+    q += [b(0.66, 0.56, 0.48, 0, 0.28, 0, TANGERINE, r=0.02), b(0.7, 0.04, 0.52, 0, 0.83, 0, "chrome", r=0.01), b(0.56, 0.4, 0.01, 0, 0.36, 0.242, CREAM, r=0.004), star(0, 0.57, 0.25, 0.12, TEAL)]
+    for side in (-1, 1): # Cart wheels
+        x = side * 0.365
+        q += [lathe([[0.2, -0.014], [0.215, -0.014], [0.215, 0.014], [0.2, 0.014], [0.2, -0.014]], x, 0.2, -0.06, BLACK, sides=28, turn=[0, 0, 90]), dict(cyl(0.06, 0.04, x, 0.195, -0.06, BRASS), turn=[0, 0, 90])]
+        q += [b(0.008, 0.4, 0.014, x, 0.015, -0.06, BRASS, turn=[i * 45, 0, 0]) for i in range(4)]
+        q += [cyl(0.03, 0.28, side * 0.27, 0, 0.18, "chrome")]
+    q += [tube([[-0.36, 0, 0], [-0.43, 0.02, 0], [-0.43, 0.02, 0.3], [-0.43, 0.02, -0.3]][1:], 0.012, "chrome", 0, 0.76, 0)] + [tube([[-0.33, 0, z], [-0.43, 0.02, z]], 0.008, "chrome", 0, 0.76, 0) for z in (-0.2, 0.2)]
+    # The glass case
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            q += [b(0.022, 0.62, 0.022, sx * 0.31, 0.87, sz * 0.23, "chrome", r=0.005)]
+    q += [b(0.006, 0.6, 0.44, side * 0.31, 0.88, 0, "glass") for side in (-1, 1)] + [b(0.6, 0.6, 0.006, 0, 0.88, 0.23, "glass"), b(0.6, 0.2, 0.004, 0, 0.88, -0.23, "glass")]
+    q += [b(0.6, 0.02, 0.44, 0, 0.866, 0, STEEL)]
+    q += [b(0.68, 0.05, 0.52, 0, 1.48, 0, TEAL, r=0.012), slab(0.66, 0.17, 0.05, 0.05, 0, 1.52, 0.2, TEAL), slab(0.7, 0.2, 0.06, 0.03, 0, 1.515, 0.19, CREAM), b(0.6, 0.1, 0.36, 0, 1.52, -0.02, TEAL, r=0.03)]
+    q += [b(0.4, 0.01, 0.05, 0, 1.473, 0.1, WARM), cyl(0.014, 0.2, 0, 1.28, -0.02, "chrome")]
+    # Bags waiting on the shelf at the side
+    q += [b(0.2, 0.014, 0.34, 0.45, 0.83, 0, "chrome", r=0.005), hit(0.2, 0.2, 0.3, 0.45, 0.83, 0)]
+    add("popcorn", q, script="bowling/snack_popcorn")
+
+
+# Workshop
+
+BLANKS = [("#c98a1c", 8), ("#c04a18", 10), ("#0f5054", 12), ("#4c0f14", 14), ("#0b0d1c", 16)] # As on the lanes
+
+
+def drill_press():
+    q = [hit(1.1, 0.86, 0.66, 0, 0, 0), hit(0.3, 1.0, 0.3, 0, 0.86, -0.18)]
+    q += [b(1.1, 0.05, 0.68, 0, 0.8, 0, "maple", r=0.008), b(1.04, 0.09, 0.6, 0, 0.71, 0, "walnut")]
+    q += [b(0.07, 0.72, 0.07, sx * 0.48, 0, sz * 0.27, "walnut", r=0.006) for sx in (-1, 1) for sz in (-1, 1)]
+    q += [b(1.0, 0.03, 0.56, 0, 0.18, 0, "walnut")] + [b(1.0, 0.03, 0.02, 0, 0.23, z, "walnut") for z in (-0.12, 0.14)]
+    for i, (tint, _) in enumerate(BLANKS): # Blanks on the rail below, undrilled
+        q += [sph(0.216, 0.216, 0.216, (i - 2) * 0.222 * 0.9, 0.215, 0.01, tint + " r0.12", sides=26)]
+    q += [b(0.42, 0.05, 0.46, 0, 0.85, 0, IRON, r=0.012), cyl(0.09, 0.95, 0, 0.88, -0.2, STEEL), lathe([[0.085, 0], [0.08, 0.04], [0.05, 0.06], [0, 0.06]], 0, 0.9, -0.2, IRON)]
+    q += [b(0.2, 0.26, 0.42, 0, 1.52, -0.08, TEAL, r=0.05), b(0.21, 0.05, 0.43, 0, 1.63, -0.08, CREAM, r=0.02), cyl(0.15, 0.2, 0, 1.76, -0.18, IRON), cyl(0.16, 0.02, 0, 1.95, -0.18, STEEL)]
+    q += [cyl(0.075, 0.12, 0, 1.44, 0.05, STEEL)]
+    # Drill bits, a dust brush, a tin of plugs
+    q += [b(0.2, 0.035, 0.07, -0.4, 0.85, -0.2, "walnut", r=0.005)] + [cyl(0.006 + i * 0.003, 0.05 + i * 0.008, -0.475 + i * 0.03, 0.885, -0.2, STEEL) for i in range(6)]
+    q += [lathe([[0, 0], [0.045, 0], [0.045, 0.09], [0.047, 0.092], [0.047, 0.098], [0, 0.1]], 0.42, 0.85, -0.18, TANGERINE), b(0.14, 0.03, 0.035, 0.38, 0.852, 0.2, "maple", r=0.01, turn=[0, 25, 0]), b(0.09, 0.028, 0.03, 0.375, 0.85, 0.197, "#2a2622 r0.95", turn=[0, 25, 0])]
+    add("drill_press", q, script="bowling/drill_press")
+
+
+STOCK = "res://art/models/bowling/pinstock.glb"
+
+
+def stock(which, x, y, z, yaw=0):
+    return {"scene": STOCK, "only": [which], "at": [rn(x), rn(y), rn(z)], "turn": [0, yaw, 0]}
+
+
+def pin_bench():
+    q = [hit(1.7, 0.88, 0.62, 0, 0, 0)]
+    q += [b(1.7, 0.055, 0.66, 0, 0.82, 0, "maple", r=0.008), b(1.62, 0.1, 0.56, 0, 0.72, 0, "walnut"), b(1.6, 0.03, 0.54, 0, 0.16, 0, "walnut")]
+    q += [b(0.075, 0.74, 0.075, sx * 0.76, 0, sz * 0.26, "walnut", r=0.006) for sx in (-1, 1) for sz in (-1, 1)]
+    q += [b(0.34, 0.1, 0.012, sx * 0.5, 0.715, 0.286, TEAL, r=0.004) for sx in (-1, 1)] + [b(0.1, 0.012, 0.016, sx * 0.5, 0.76, 0.298, BRASS, r=0.004) for sx in (-1, 1)]
+    # The lathe that turns a pin on its side
+    q += [b(0.78, 0.035, 0.2, 0, 0.875, 0.06, IRON, r=0.008), b(0.15, 0.24, 0.2, -0.36, 0.88, 0.06, TEAL, r=0.03), b(0.09, 0.2, 0.14, 0.33, 0.88, 0.06, TEAL, r=0.025), b(0.06, 0.02, 0.21, -0.36, 1.0, 0.06, CREAM, r=0.006)]
+    q += [b(0.62, 0.02, 0.03, 0, 0.94, 0.19, STEEL, r=0.004)] + [cyl(0.018, 0.06, x, 0.89, 0.19, STEEL) for x in (-0.2, 0.2)]
+    q += [dict(cyl(0.05, 0.1, -0.235, 0.96, 0.06, STEEL), turn=[0, 0, 90]), dict(cyl(0.034, 0.08, 0.24, 0.97, 0.06, STEEL), turn=[0, 0, 90]), dict(cyl(0.11, 0.014, 0.39, 1.023, 0.06, "chrome"), turn=[0, 0, 90])]
+    # Paint, brushes and sandpaper
+    for x, tint in ((0.52, "#f4f0e6 r0.25"), (0.64, "#b02a22 r0.25")):
+        q += [lathe([[0, 0], [0.048, 0], [0.05, 0.004], [0.05, 0.1], [0.047, 0.104], [0.044, 0.1], [0.044, 0.086], [0, 0.086]], x, 0.875, 0.16, STEEL), cyl(0.086, 0.004, x, 0.961, 0.16, tint), b(0.03, 0.05, 0.002, x, 0.9, 0.211, PAPER)]
+    q += [b(0.09, 0.012, 0.11, -0.62, 0.875 + i * 0.004, 0.18, tint, turn=[0, i * 11, 0]) for i, tint in enumerate(("#8a6a44 r1", "#a58050 r1", "#6e5236 r1"))]
+    # A rack for finished ones, and a cardboard box of rejects under the bench
+    q += [b(1.62, 0.02, 0.17, 0, 1.38, -0.2, "walnut", r=0.005), b(1.62, 0.12, 0.012, 0, 1.36, -0.285, "walnut")] + [b(0.03, 0.52, 0.03, sx * 0.79, 0.87, -0.27, "walnut") for sx in (-1, 1)] + [b(0.02, 0.1, 0.13, sx * 0.79, 1.28, -0.21, "walnut") for sx in (-1, 1)]
+    m = [stock("finished", -0.44, 1.4, -0.2), stock("primed", 0.16, 1.4, -0.2), stock("sanded", 0.52, 1.4, -0.2), stock("bare", -0.4, 0.19, 0.05), stock("bare", 0.2, 0.19, -0.05, 180)]
+    add("pin_bench", q, script="bowling/work_pin_bench", models=m)
+
+
+def crate(x, y, z):
+    q = [b(0.64, 0.014, 0.4, x, y, z, "maple")]
+    for side in (-1, 1):
+        q += [b(0.014, 0.085, 0.4, x + side * 0.315, y + h, z, "maple", r=0.003) for h in (0.014, 0.125, 0.235)]
+        q += [b(0.03, 0.32, 0.03, x + side * 0.29, y, z + dz, "maple", r=0.003) for dz in (-0.18, 0.18)]
+    q += [b(0.6, 0.07, 0.012, x, y + 0.014, z + 0.2, "maple", r=0.003), b(0.6, 0.085, 0.012, x, y + 0.235, z - 0.2, "maple", r=0.003), b(0.6, 0.085, 0.012, x, y + 0.02, z - 0.2, "maple", r=0.003)]
+    return q
+
+
+def frame(w, h, d, shelves, material=IRON):
+    q = [hit(w, h, d, 0, 0, 0)] + [b(0.035, h, 0.035, sx * (w / 2 - 0.018), 0, sz * (d / 2 - 0.018), material) for sx in (-1, 1) for sz in (-1, 1)]
+    return q + [b(w, 0.03, d, 0, y - 0.03, 0, "maple") for y in shelves] + [b(w - 0.06, 0.03, 0.012, 0, y - 0.065, d / 2 - 0.012, material) for y in shelves]
+
+
+def pin_shelves():
+    shelves = (0.16, 0.66, 1.16, 1.66)
+    q = frame(2.0, 1.75, 0.48, shelves)
+    m = []
+    for i, (x, y) in enumerate(((-0.65, 0.16), (0.02, 0.16), (0.68, 0.16), (-0.65, 0.66), (0.02, 0.66))):
+        q += crate(x, y, 0)
+        m += [stock("crate", x, y + 0.012, 0.0)]
+    m += [stock("finished", -0.62, 1.16, 0.04), stock("finished", 0.1, 1.16, -0.05), stock("finished", 0.66, 0.66, 0.05), stock("primed", 0.72, 1.16, 0.06)]
+    for x, tint in ((-0.7, TEAL), (-0.3, CREAM), (0.12, TANGERINE), (0.62, CREAM)): # Boxes nobody has opened
+        q += [b(0.34, 0.2, 0.34, x, 1.66, 0, CARD), b(0.342, 0.06, 0.342, x, 1.74, 0, tint), b(0.12, 0.07, 0.002, x, 1.67, 0.171, PAPER)]
+    add("pin_shelves", q, models=m, merge=True)
+
+
+def gear(x, y, z, r, teeth, material, depth=0.03):
+    out = []
+    for i in range(teeth):
+        for part, k in ((0, 0.86), (0.25, 0.86), (0.36, 1), (0.64, 1), (0.75, 0.86)):
+            a = math.tau * (i + part) / teeth
+            out.append([math.cos(a) * r * k, r + math.sin(a) * r * k])
+    return [prism(out, depth, x, y, z, material), dict(cyl(r * 0.5, depth + 0.02, x, y + r - depth / 2 - 0.01, z, STEEL), turn=[90, 0, 0])]
+
+
+def parts_shelves():
+    q = frame(1.5, 1.95, 0.42, (0.12, 0.62, 1.12, 1.55, 1.95))
+    dice = random.Random(12)
+    for i in range(24): # A cabinet of little drawers
+        x, y = -0.51 + (i % 6) * 0.115, 1.13 + (i // 6) * 0.088
+        q += [b(0.107, 0.08, 0.016, x + 0.06, y + 0.012, 0.16, "#d9cfb8 r0.5", r=0.003), b(0.05, 0.02, 0.002, x + 0.06, y + 0.05, 0.169, PAPER), sph(0.013, 0.013, 0.013, x + 0.06, y + 0.026, 0.172, BRASS, sides=8)]
+    q += [b(0.72, 0.38, 0.32, -0.16, 1.12, -0.01, TEAL, r=0.006)]
+    q += gear(0.42, 1.12, 0.02, 0.13, 18, STEEL) + gear(0.6, 1.12, -0.09, 0.09, 12, IRON)
+    for i in range(3): # Belts, hung in loops
+        cx, cz = -0.5 + i * 0.26, 0.09 - i * 0.02
+        loop = [[math.cos(a) * 0.1, 0.17 + math.sin(a) * 0.16, math.sin(a * 2) * 0.02] for a in [math.tau * k / 22 for k in range(23)]]
+        q += [tube(loop, 0.011, BLACK, cx, 0.62, cz, sides=6)]
+    q += [lathe([[0, 0], [0.09, 0], [0.09, 0.02], [0.07, 0.03], [0.07, 0.05], [0.09, 0.06], [0.09, 0.08], [0, 0.08]], 0.3 + (i % 2) * 0.2, 0.62 + (i // 2) * 0.082, 0.02, (IRON, STEEL)[i % 2]) for i in range(4)]
+    for x, y, tint in ((0.1, 0.62, MUSTARD), (0.62, 0.62, TEAL), (-0.62, 1.55, TANGERINE), (-0.48, 1.55, MUSTARD)): # Oil and wax
+        q += [lathe([[0, 0], [0.055, 0], [0.057, 0.004], [0.057, 0.15], [0.05, 0.158], [0.02, 0.17], [0.016, 0.2], [0, 0.2]], x, y, 0.04, tint), dict(cyl(0.1155, 0.05, x, y + 0.06, 0.04, CREAM))]
+    q += [b(0.3, 0.2, 0.3, -0.2, 1.55, 0, CARD), b(0.42, 0.14, 0.32, 0.36, 1.55, 0, CARD), b(0.24, 0.12, 0.26, 0.3, 1.69, 0, CARD, turn=[0, 12, 0]), b(0.14, 0.07, 0.002, -0.2, 1.6, 0.151, PAPER)]
+    q += [b(0.5, 0.3, 0.34, -0.42, 0.12, 0, CARD), b(0.62, 0.07, 0.3, 0.3, 0.12, 0, IRON, r=0.01), sph(0.216, 0.216, 0.216, 0.12, 0.17, 0, "#23402e r0.15", sides=26), sph(0.216, 0.216, 0.216, 0.42, 0.17, 0.02, "#5a5550 r0.4", sides=26)]
+    q += [b(0.2, 0.012, 0.3, 0.12, 0.13, 0.0, "#efe8d6 r0.95")]
+    add("parts_shelves", q, script="bowling/work_parts")
+
+
+def time_clock():
+    q = [b(1.0, 0.86, 0.025, 0, 1.0, 0.012, "walnut", r=0.008)]
+    q += [b(0.34, 0.5, 0.17, -0.27, 1.2, 0.11, TEAL, r=0.03), b(0.35, 0.03, 0.175, -0.27, 1.315, 0.11, "chrome", r=0.008), b(0.35, 0.03, 0.175, -0.27, 1.19, 0.11, "chrome", r=0.008)]
+    q += [lathe([[0.135, 0], [0.138, 0.012], [0.128, 0.018], [0.124, 0.008], [0.124, 0]], -0.27, 1.525, 0.196, "chrome", sides=32, turn=[90, 0, 0]), b(0.12, 0.07, 0.05, -0.27, 1.225, 0.2, IRON, r=0.01), b(0.1, 0.008, 0.02, -0.27, 1.292, 0.205, BLACK)]
+    for y in (1.12, 1.42): # Slotted racks: in and out
+        q += [b(0.42, 0.24, 0.02, 0.22, y, 0.034, IRON)] + [b(0.086, 0.075, 0.012, 0.07 + i * 0.1, y, 0.058, IRON) for i in range(4)] + [b(0.008, 0.24, 0.032, 0.02 + i * 0.1, y, 0.04, STEEL) for i in range(5)]
+    add("time_clock", q, script="bowling/clock_time")
+
+
+def tool_board():
+    q = [b(1.5, 1.05, 0.02, 0, 0, 0.01, "#b98a58 r0.9"), b(1.56, 0.035, 0.035, 0, -0.02, 0.016, "walnut", r=0.005), b(1.56, 0.035, 0.035, 0, 1.035, 0.016, "walnut", r=0.005)]
+    q += [b(0.035, 1.09, 0.035, side * 0.765, -0.02, 0.016, "walnut", r=0.005) for side in (-1, 1)]
+    add("tool_board", q, script="bowling/work_tools")
+
+
+def wrench():
+    kinds["bowling_wrench"] = prop([], script="bowling/work_wrench")
+
+
+# Office
+
+def office_desk():
+    q = [hit(1.5, 0.76, 0.72, 0, 0, 0)]
+    for x, lean in ((-0.66, -6), (0.66, 6)):
+        for z, dip in ((-0.27, -6), (0.27, 6)):
+            q += leg(x, z, 0.46, lean_x=lean, lean_z=-dip, top=0.026)
+    q += [b(1.5, 0.035, 0.74, 0, 0.725, 0, "walnut", r=0.012), b(1.44, 0.012, 0.68, 0, 0.714, 0, BRASS)]
+    q += [b(0.44, 0.28, 0.62, 0.48, 0.435, 0, "walnut", r=0.008), b(0.95, 0.1, 0.6, -0.22, 0.615, 0, "walnut", r=0.006), b(0.9, 0.24, 0.02, -0.2, 0.47, 0.29, "walnut")]
+    q += [b(0.4, 0.115, 0.016, 0.48, 0.45, -0.312, TEAL, r=0.004), b(0.12, 0.012, 0.016, 0.48, 0.505, -0.324, BRASS, r=0.004)]
+    q += [b(0.72, 0.006, 0.46, -0.12, 0.76, -0.08, "#2f4a3a r0.9")] + [b(0.05, 0.009, 0.46, -0.12 + side * 0.335, 0.76, -0.08, OXBLOOD, r=0.003) for side in (-1, 1)]
+    q += [b(0.27, 0.022, 0.33, -0.12, 0.766, -0.08, "#2f6b4a r0.6", r=0.004), b(0.25, 0.018, 0.31, -0.12, 0.774, -0.078, PAPER)]
+    q += [lathe([[0, 0], [0.036, 0], [0.038, 0.1], [0.034, 0.1], [0.032, 0.008], [0, 0.008]], -0.6, 0.76, 0.18, TEAL)] + [tube([[0, 0, 0], [dx, 0.16, dz]], 0.0035, tint, -0.6, 0.77, 0.18, sides=6) for dx, dz, tint in ((0.028, 0.01, MUSTARD), (-0.024, 0.018, OXBLOOD), (0.0, -0.028, MUSTARD))]
+    q += [lathe([[0, 0], [0.09, 0], [0.095, 0.012], [0.085, 0.012], [0.08, 0.005], [0, 0.005]], -0.62, 0.76, 0.03, "#d9a030 r0.2")]
+    add("office_desk", q, script="bowling/office_desk")
+
+
+def office_safe():
+    green = "#24382f r0.35"
+    q = [hit(0.62, 0.86, 0.1, 0, 0, -0.26), hit(0.62, 0.1, 0.6, 0, 0, 0), hit(0.62, 0.1, 0.6, 0, 0.78, 0), hit(0.09, 0.86, 0.6, -0.27, 0, 0), hit(0.09, 0.86, 0.6, 0.27, 0, 0)]
+    q += [b(0.62, 0.1, 0.6, 0, 0.06, 0, green, r=0.02), b(0.62, 0.1, 0.6, 0, 0.78, 0, green, r=0.02), b(0.62, 0.8, 0.09, 0, 0.07, -0.255, green, r=0.02)]
+    q += [b(0.09, 0.8, 0.6, side * 0.265, 0.07, 0, green, r=0.02) for side in (-1, 1)]
+    q += [b(0.45, 0.016, 0.42, 0, 0.44, -0.03, "#c9b48a r0.9"), b(0.45, 0.012, 0.42, 0, 0.158, -0.03, "#c9b48a r0.9"), b(0.45, 0.62, 0.01, 0, 0.16, -0.205, "#c9b48a r0.9")]
+    q += [b(0.01, 0.62, 0.42, side * 0.217, 0.16, -0.03, "#c9b48a r0.9") for side in (-1, 1)]
+    q += [lathe([[0, 0], [0.034, 0], [0.034, 0.05], [0.02, 0.06], [0, 0.06]], sx * 0.24, 0, sz * 0.22, IRON) for sx in (-1, 1) for sz in (-1, 1)]
+    q += [b(0.5, 0.004, 0.003, 0, 0.84, 0.301, BRASS), b(0.5, 0.004, 0.003, 0, 0.1, 0.301, BRASS)]
+    # What he kept
+    q += [b(0.2, 0.24, 0.03, -0.08, 0.17, -0.12, "#a8855a r0.95", turn=[-8, 0, 0]), b(0.204, 0.012, 0.034, -0.08, 0.28, -0.12, "#e8dcc0 r0.9", turn=[-8, 0, 0])]
+    q += [lathe([[0, 0], [0.05, 0], [0.052, 0.01], [0.052, 0.11], [0.044, 0.125], [0.04, 0.125], [0.047, 0.11], [0.047, 0.01], [0, 0.006]], 0.1, 0.17, 0.0, "glass"), lathe([[0, 0], [0.045, 0], [0.045, 0.075], [0, 0.082]], 0.1, 0.178, 0.0, "#9a9da0 r0.35 m0.9"), lathe([[0.046, 0], [0.047, 0.016], [0, 0.016]], 0.1, 0.293, 0.0, BRASS)]
+    dice = random.Random(9)
+    q += [dict(cyl(0.022, 0.0018, 0.1 + dice.uniform(-0.034, 0.034), 0.252 + dice.uniform(0, 0.012), dice.uniform(-0.034, 0.034), "#b9bcc0 r0.3 m1"), turn=[dice.uniform(-40, 40), 0, dice.uniform(-40, 40)]) for _ in range(16)]
+    add("office_safe", q, script="bowling/safe_dial")
+
+
+def framed(kind, w, h, scene):
+    q = [b(w + 0.05, 0.03, 0.03, 0, y, 0.016, "walnut", r=0.006) for y in (0, h + 0.03)] + [b(0.03, h + 0.06, 0.03, side * (w / 2 + 0.015), 0, 0.016, "walnut", r=0.006) for side in (-1, 1)]
+    q += [b(w, h, 0.006, 0, 0.03, 0.005, CREAM)] + [b(w + 0.004, 0.004, 0.006, 0, y, 0.022, BRASS) for y in (0.03, h + 0.026)] + [b(0.004, h, 0.006, side * w / 2, 0.03, 0.022, BRASS) for side in (-1, 1)]
+    add(kind, q, node={"scene": f"res://game/props/bowling/{scene}.tscn", "at": [0, 0.03, 0.012]})
+
+
+def framed_sheets():
+    for name in ("league", "cosmic", "lounge", "while"):
+        framed(f"poster_{name}", 0.6, 0.9, f"office_poster_{name}")
+    framed("office_rules", 0.5, 0.64, "office_rules")
+    kinds["bowling_office_rules"]["node"]["at"][1] = 0.35
+
+
+for build in (penny_scale, popcorn, drill_press, pin_bench, pin_shelves, parts_shelves, time_clock, tool_board, wrench, office_desk, office_safe, framed_sheets, lockers, trophy_case, standings, shoe_counter, shoe_wall, rate_board, light_panel, pa_speaker, settee):
     build()
 if __name__ == "__main__":
     wprops("bowling_concourse", kinds)

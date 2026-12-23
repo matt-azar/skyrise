@@ -81,12 +81,12 @@ func _add_gauge() -> void:
 		marks.box(Vector3(0.05 if size % 2 else 0.03, 0.001, 0.0016), Vector3(0.075 if size % 2 else 0.085, 0.0006, z), "#23211f r0.6")
 		if size % 2 == 1:
 			marks.text(str(size), 0.02, Vector3(0.038, 0.001, z), "#23211f r0.6", "bold", Vector3(-90, 0, 0))
-	marks.text("YOUR SIZE", 0.017, Vector3(-0.1, 0.001, 0.02), "#d4622a r0.5", "bold", Vector3(-90, 90, 0))
+	marks.text("YOUR SIZE", 0.017, Vector3(-0.092, 0.001, -0.075), "#d4622a r0.5", "bold", Vector3(-90, 90, 0))
 	part(marks.build(), GAUGE)
 	rounded(Vector3(0.2, 0.022, 0.012), 0.004, Vector3(0, 0.012, 0), "#d4622a r0.35", _slide)
 	rounded(Vector3(0.03, 0.03, 0.02), 0.006, Vector3(0.108, 0.013, 0), "#141416 r0.5", _slide)
 	_slide.position.z = GAUGE.z + _mark(_size)
-	_station = station("Find your shoe size", "", Vector3(0.28, 0.08, 0.38), GAUGE + Vector3(0, 0.02, 0), GAUGE + Vector3(0, 0.52, 0.3), GAUGE)
+	_station = station("Find your shoe size", "", Vector3(0.28, 0.08, 0.38), GAUGE + Vector3(0, 0.02, 0), GAUGE + Vector3(0, 0.4, 0.2), GAUGE)
 	_station.began.connect(_describe)
 	_station.pressed.connect(func(event: InputEvent) -> void:
 		var step := int(event.is_action_pressed(&"right")) - int(event.is_action_pressed(&"left"))
