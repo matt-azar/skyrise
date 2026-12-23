@@ -57,6 +57,7 @@ func test_a_still_film_burns_under_the_lamp() -> void:
 	theater.set_lamp(true)
 	await wait_until(func() -> bool: return theater.burn > 0.0, Theater.BURN_AFTER + 2.0, "the film to burn")
 	await wait_until(func() -> bool: return not theater.threaded, 4.0, "the film to break")
+	await get_tree().create_timer(2.5).timeout # Until the sound of it has ended.
 
 
 func test_the_theater_remembers_its_film() -> void:
