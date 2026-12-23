@@ -8,7 +8,7 @@
 	},
 	"harbor": {
 		"name": "New York Harbor", "from": [-19.8, 4.45, 4.0], "to": [-17.4, 7.1, 14.0],
-		"glass": ["east", "west"], "sill": 0.45, "color": "#33584a", "murk": 0.13, "light": "#e8f2d8", "power": 0.8, "caustics": 0.3, "see_out": true,
+		"glass": ["east", "west"], "sill": 0.45, "color": "#33584a", "murk": 0.13, "light": "#e8f2d8", "power": 1.05, "caustics": 0.3, "see_out": true,
 		"scenery": "harbor", "glow_at": [[-16.2, 5.8, 9.0]], "food": ["shrimp", "sardines"],
 		"shoals": [{"species": "menhaden", "count": 45}, {"species": "striped_bass", "count": 4}, {"species": "tautog", "count": 5}, {"species": "horseshoe_crab", "count": 3}]
 	},

@@ -50,6 +50,8 @@ Water is not drawn. Everything in a tank uses a material from `tank.wet()`, whos
 
 - `tank.water` is the box of water in the tank's own space, and `tank.hollows` are boxes inside it that are dry.
 - `tank.wet(shader, values)` makes a material that follows the tank's water and lights. `tank.paint(color, values)` does it with the ordinary shader, `game/props/aquarium/wet.gdshader`. Write new underwater shaders by including `water.gdshaderinc` and ending with `EMISSION = underwater(...)`.
+- What stands in a tank is sculpted by `game/props/aquarium/scenery_sculptor.gd` and saved in `generated/`. After changing it, run `scripts/scenery` or `scripts/scenery reef` and commit both. `scenery.gd` only gives the shapes their materials and adds snow, bubbles, kelp and light beams.
+- The far walls use `scenery_backdrop.gdshader`, which draws open water, sand and far rocks past the wall. `Tank.BACKDROPS` sets how each looks.
 - `tank.set_lights(&"moon")` takes `day`, `dusk`, `moon`, `black` (ultraviolet) or `off`. Listen to `lights_changed`. `tank.glow` runs from 0 to 1 under black light or in the dark, for things that shine by themselves.
 - `tank.feed(&"shrimp", at)` drops food, which sinks. Animals call `tank.nearest_morsel(at, diet)` and `morsel.eat()`. `fed` says when.
 - `tank.startle(at)` is a tap on the glass, sent on as `startled`.

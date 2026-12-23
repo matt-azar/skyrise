@@ -42,9 +42,16 @@ float caustic(vec2 at) {
 	return sum * 0.5;
 }
 
-// The color a thing under water has for the camera. All points are in the world.
-vec3 underwater(vec3 color, vec3 normal, vec3 world, vec3 camera, vec3 shine) {
+// Meters of water between two points, not counting the dry box.
+float water_between(vec3 from, vec3 to) {
+	return max(inside_box(from, to, box_min, box_max) - inside_box(from, to, hollow_min, hollow_max), 0.0);
+}
+
+// The light that reaches a surface, before the water in front of it.
+vec3 light_under(vec3 normal, vec3 world) {
 	float down = max(box_max.y - world.y, 0.0);
+	// Lamps over the tank make up for some of the first few meters.
+	down = 3.2 * (1.0 - exp(-down / 3.2)) + max(down - 9.0, 0.0);
 	vec3 fade = vec3(2.4, 0.75, 0.55) * murk; // Red goes first.
 	vec3 from_above = light_color * light_power * exp(-fade * down);
 	float up = normal.y * 0.5 + 0.5;
@@ -58,10 +65,28 @@ vec3 underwater(vec3 color, vec3 normal, vec3 world, vec3 camera, vec3 shine) {
 		float reach = max(1.0 - away / lamp.w, 0.0);
 		light += lamp_color * reach * reach * max(dot(normal, to_lamp / max(away, 0.001)) * 0.8 + 0.2, 0.0) * exp(-fade * away);
 	}
-	float water = max(inside_box(camera, world, box_min, box_max) - inside_box(camera, world, hollow_min, hollow_max), 0.0);
-	vec3 kept = exp(-fade * water);
+	return light;
+}
+
+// A color seen through this many meters of water.
+vec3 veil(vec3 color, vec3 world, vec3 camera, float water) {
+	vec3 kept = exp(-vec3(2.4, 0.75, 0.55) * murk * water);
 	// Water is brighter near the surface, where the light comes in.
-	float height = clamp((mix(camera.y, world.y, 0.7) - box_min.y) / max(min(box_max.y - box_min.y, 6.0), 0.1) , 0.0, 1.0);
+	float height = clamp((mix(camera.y, world.y, 0.7) - box_min.y) / max(min(box_max.y - box_min.y, 6.0), 0.1), 0.0, 1.0);
 	vec3 scatter = water_color * light_color * light_power * mix(0.45, 1.25, height);
-	return (color * light + shine) * kept + scatter * (1.0 - exp(-murk * 1.7 * water));
+	return color * kept + scatter * (1.0 - exp(-murk * 1.7 * water));
+}
+
+// The color a thing under water has for the camera. All points are in the world.
+vec3 underwater(vec3 color, vec3 normal, vec3 world, vec3 camera, vec3 shine) {
+	return veil(color * light_under(normal, world) + shine, world, camera, water_between(camera, world));
+}
+
+// The surface from below, along a line of sight. Straight up you see out.
+// Farther off, it is a mirror of the deep.
+vec3 surface_from_below(vec3 way, vec2 at) {
+	float open = smoothstep(0.35, 0.85, abs(way.y));
+	float ripple = caustic(at * 1.3);
+	vec3 sky = mix(water_color * 2.0, vec3(1.0), 0.55) * (0.6 + 1.0 * ripple);
+	return mix(water_color * (0.6 + 0.8 * ripple), sky, open) * light_color * light_power;
 }

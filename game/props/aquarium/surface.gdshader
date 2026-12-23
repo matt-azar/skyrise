@@ -12,11 +12,5 @@ void vertex() {
 
 void fragment() {
 	vec3 way = normalize(world - CAMERA_POSITION_WORLD);
-	// Straight up you see out. Farther off, the surface is a mirror of the deep.
-	float open = smoothstep(0.35, 0.85, abs(way.y));
-	float ripple = caustic(world.xz * 0.7);
-	vec3 sky = vec3(0.55 + 0.9 * ripple);
-	vec3 mirror = water_color * (0.6 + 0.8 * ripple);
-	ALBEDO = underwater(vec3(0.0), vec3(0.0, -1.0, 0.0), world, CAMERA_POSITION_WORLD,
-			mix(mirror, sky, open) * light_color * light_power);
+	ALBEDO = underwater(vec3(0.0), vec3(0.0, -1.0, 0.0), world, CAMERA_POSITION_WORLD, surface_from_below(way, world.xz));
 }

@@ -24,6 +24,19 @@ const GLASS := 0.06
 const PANE := preload("res://game/props/aquarium/pane.gdshader")
 const WET := preload("res://game/props/aquarium/wet.gdshader")
 const SURFACE := preload("res://game/props/aquarium/surface.gdshader")
+const BACKDROP := preload("res://game/props/aquarium/scenery_backdrop.gdshader")
+const DETAIL := preload("res://art/textures/aq_sea/detail.png")
+
+## How the far water looks. See scenery_backdrop.gdshader.
+const BACKDROPS: Dictionary[String, Dictionary] = {
+	"ocean": {"bank": 0.35, "ridge": 0.42, "shafts": 0.5, "sand": Color("#cfc4a0")},
+	"reef": {"bank": 0.22, "ridge": 0.6, "shafts": 0.35, "sand": Color("#e2d5b4"), "rock": Color("#6a5f70")},
+	"kelp": {"bank": 0.25, "ridge": 0.35, "shafts": 0.45, "sand": Color("#b5a67c")},
+	"harbor": {"bank": 0.12, "ridge": 0.2, "shafts": 0.15, "sand": Color("#6f6245")},
+	"nine": {"bank": 0.05, "ridge": 0.0, "shafts": 0.1, "sand": Color("#857d60")},
+	"den": {"bank": 0.1, "ridge": 0.75, "shafts": 0.1, "sand": Color("#b5a67c")},
+	"midnight": {"bank": -20.0, "ridge": -1.0, "shafts": 0.0},
+}
 
 @export var tank_id := ""
 
@@ -107,6 +120,12 @@ func wet(shader: Shader, values := {}) -> ShaderMaterial:
 	result.shader = shader
 	for key: String in values:
 		result.set_shader_parameter(key, values[key])
+	adopt(result)
+	return result
+
+
+## Makes a material that includes water.gdshaderinc follow this tank.
+func adopt(result: ShaderMaterial) -> void:
 	var origin := global_position if is_inside_tree() else Vector3.ZERO
 	result.set_shader_parameter(&"box_min", origin + water.position)
 	result.set_shader_parameter(&"box_max", origin + water.end)
@@ -118,7 +137,6 @@ func wet(shader: Shader, values := {}) -> ShaderMaterial:
 	result.set_shader_parameter(&"caustics", float(facts.caustics))
 	_materials.append(result)
 	_light(result, _look)
-	return result
 
 
 ## A plain underwater material. See wet.gdshader for what `values` can hold.
@@ -246,7 +264,9 @@ func restore(state: Variant) -> void:
 
 ## The far sides, the bottom and the surface, seen through the water.
 func _build_walls() -> void:
-	var wall := paint(Color(0.45, 0.62, 0.66), {"speckle": 0.3})
+	# Furnished tanks look out on open water. A bare one, the Well, has real walls.
+	var wall := paint(Color(0.45, 0.62, 0.66), {"speckle": 0.3}) if String(facts.scenery).is_empty() \
+			else wet(BACKDROP, {"detail": DETAIL}.merged(BACKDROPS.get(facts.scenery, {})))
 	var middle := water.get_center()
 	var half := water.size / 2.0
 	var glass: Array = facts.glass
@@ -258,9 +278,42 @@ func _build_walls() -> void:
 			continue
 		var way := sides[side]
 		var wide := water.size.x if way.z != 0.0 else water.size.z
+		if way.x != 0.0 and not hollows.is_empty():
+			_wall_with_arch("Wall" + side.capitalize(), way.x, wall)
+			continue
 		_sheet("Wall" + side.capitalize(), Vector2(wide, water.size.y), middle - way * half, Basis.looking_at(-way), wall)
+	if String(facts.scenery) == "midnight": # The others have sand.
+		_sheet("Bottom", Vector2(water.size.x, water.size.z), Vector3(middle.x, water.position.y, middle.z),
+				Basis(Vector3.RIGHT, -PI / 2.0), wall)
 	_sheet("Surface", Vector2(water.size.x, water.size.z), Vector3(middle.x, water.end.y, middle.z),
 			Basis(Vector3.RIGHT, PI / 2.0), wet(SURFACE))
+
+
+## An end wall that the tunnel comes through.
+func _wall_with_arch(id: String, facing: float, material: Material) -> void:
+	const STEPS := 20
+	var dry := hollows[0]
+	var radius := dry.size.z / 2.0
+	var spring := dry.end.y - 0.06 - radius
+	var x := water.position.x if facing > 0.0 else water.end.x
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_material(material)
+	var add := func(from: float, to: float, from_low: float, to_low: float) -> void:
+		var corners: Array[Vector3] = [Vector3(x, from_low, from), Vector3(x, water.end.y, from), Vector3(x, water.end.y, to), Vector3(x, to_low, to)]
+		for i: int in ([0, 1, 2, 0, 2, 3] if facing < 0.0 else [0, 2, 1, 0, 3, 2]):
+			tool.set_normal(Vector3(facing, 0, 0))
+			tool.add_vertex(corners[i])
+	add.call(water.position.z, dry.position.z, water.position.y, water.position.y)
+	add.call(dry.end.z, water.end.z, water.position.y, water.position.y)
+	for i: int in STEPS:
+		var a := -cos(PI * i / STEPS)
+		var b := -cos(PI * (i + 1) / STEPS)
+		var middle := dry.get_center().z
+		add.call(middle + a * radius, middle + b * radius, spring + sqrt(1.0 - a * a) * radius, spring + sqrt(maxf(1.0 - b * b, 0.0)) * radius)
+	var node := Blocks.add_mesh(self, id, tool.commit(), Vector3.ZERO)
+	node.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func _sheet(id: String, size: Vector2, at: Vector3, facing: Basis, material: Material) -> void:
