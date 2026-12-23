@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the 1980s office's carpet tiles and linoleum into art/textures. Needs Pillow and numpy."""
+"""Draws the 1980s office's carpet tiles, linoleum and concrete into art/textures. Needs Pillow and numpy."""
 from pathlib import Path
 
 import numpy as np
@@ -74,5 +74,19 @@ def linoleum():
     store("office80_lino", colors, height + grain(0.02, 6), 1.0)
 
 
+def concrete():
+    """A polished slab, worn paler where people walked, with one hairline crack to a repeat."""
+    tone = 1 + grain(0.035, 160) + grain(0.02, 30) + grain(0.015, 1.5)
+    colors = np.dstack([tone * 150, tone * 148, tone * 138])
+    pits = grain(1, 2.0) > 2.6
+    colors[pits] *= 0.75
+    y = 300.0
+    for x in range(SIZE):
+        y += dice.normal(0, 0.9) + (300 - y) * 0.01 + (0.08 * (300 - y) if x > SIZE - 60 else 0)
+        colors[int(y) % SIZE, x] *= 0.6
+    store("office80_concrete", colors, np.where(pits, 0.4, 1.0) + grain(0.03, 5), 0.8)
+
+
 carpet()
 linoleum()
+concrete()

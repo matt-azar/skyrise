@@ -18,4 +18,4 @@ uv1_scale = Vector3(0.8, 0.8, 0.8)
 uv1_triplanar = true
 uv1_triplanar_sharpness = 8.0
 uv1_world_triplanar = true
-albedo_color = Color(0.4, 0.23, 0.13, 1)
+albedo_color = Color(0.37, 0.25, 0.165, 1)

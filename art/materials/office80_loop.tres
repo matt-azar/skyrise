@@ -6,7 +6,7 @@
 [resource]
 resource_name = "office80_loop"
 albedo_texture = ExtResource("1")
-albedo_color = Color(0.62, 0.44, 0.3, 1)
+albedo_color = Color(0.52, 0.42, 0.33, 1)
 normal_enabled = true
 normal_texture = ExtResource("2")
 normal_scale = 0.8
