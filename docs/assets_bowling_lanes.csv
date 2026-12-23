@@ -1,0 +1,29 @@
+path,description,source,author,licence
+art/sounds/bowling_ball_down.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_bar.ogg,"Le Colisée - Bowling machine room, cut",https://archive.org/details/aporee_52897_60444,Piotrek Zyla,Public Domain Mark 1.0
+art/sounds/bowling_clack.ogg,Made by tools/audio/bowling_lanes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/bowling_foul.ogg,Made by tools/audio/bowling_lanes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/bowling_gutter.ogg,Made by tools/audio/bowling_lanes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/bowling_hit_0.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_hit_1.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_hit_2.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_pencil_0.ogg,Made by tools/audio/bowling_lanes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/bowling_pencil_1.ogg,Made by tools/audio/bowling_lanes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/bowling_pencil_2.ogg,Made by tools/audio/bowling_lanes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/bowling_pencil_3.ogg,Made by tools/audio/bowling_lanes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/bowling_pin_0.ogg,Made by tools/audio/bowling_lanes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/bowling_pin_1.ogg,Made by tools/audio/bowling_lanes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/bowling_pin_2.ogg,Made by tools/audio/bowling_lanes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/bowling_pin_3.ogg,Made by tools/audio/bowling_lanes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/bowling_return.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_strike_0.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_strike_1.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_strike_2.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_sweep.ogg,"Le Colisée - Bowling machine room, cut",https://archive.org/details/aporee_52897_60444,Piotrek Zyla,Public Domain Mark 1.0
+art/sounds/bowling_table.ogg,"Le Colisée - Bowling machine room, cut",https://archive.org/details/aporee_52897_60444,Piotrek Zyla,Public Domain Mark 1.0
+art/sounds/bowling_whoosh.ogg,Made by tools/audio/bowling_lanes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_bowling_dryer.ogg,Made by tools/audio/bowling_lanes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_bowling_machine.ogg,"Le Colisée - Bowling machine room, cut",https://archive.org/details/aporee_52897_60444,Piotrek Zyla,Public Domain Mark 1.0
+art/sounds/loop_bowling_return.ogg,"Bowling Ball Rolling, cut",https://opengameart.org/content/bowling-ball-rolling,qubodup,CC0
+art/sounds/loop_bowling_roll.ogg,"Bowling Ball Rolling, cut",https://opengameart.org/content/bowling-ball-rolling,qubodup,CC0
+art/textures/bowling_mural/,Painted by tools/floors/bowling_mural.py,Made for Skyrise,Skyrise,Own work
