@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/aquarium/pool_ripple_light.gd" id="ext_1"]
+
+[node name="AqRippleLight" type="StaticBody3D" unique_id=1305059114]
+script = ExtResource("ext_1")
