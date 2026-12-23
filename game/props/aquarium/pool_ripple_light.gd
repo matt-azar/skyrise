@@ -10,6 +10,8 @@ const LIGHT := preload("res://game/props/aquarium/pool_ripple_light.gdshader")
 
 @export var tank_id := ""
 @export var size := Vector2(4.0, 3.0)
+## Sets `size` from floor data as [x, y, 0].
+@export var area := Vector3.ZERO
 @export_enum("floor", "wall", "ceiling") var on := "floor"
 @export var strength := 0.2
 @export var color := "#bfeee6"
@@ -22,6 +24,8 @@ var _shown := -1.0
 
 
 func _ready() -> void:
+	if area.x > 0.0:
+		size = Vector2(area.x, area.y)
 	_light = ShaderMaterial.new()
 	_light.shader = LIGHT
 	_light.set_shader_parameter(&"spread", spread)

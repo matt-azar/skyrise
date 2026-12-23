@@ -7,12 +7,9 @@
   "stops": [
     { "level": 1, "label": "L", "name": "Lobby", "floor": "lobby" },
     { "level": 3, "label": "3", "name": "Food Court", "floor": "food_court" },
-<<<<<<< HEAD
     { "level": 4, "label": "4", "name": "Full Fathom Aquarium", "floor": "aquarium" },
     { "level": 5, "label": "5", "name": "Full Fathom Aquarium", "floor": "aquarium", "storey": 1 },
-=======
     { "level": 10, "label": "10", "name": "Movie theater", "floor": "theater" },
->>>>>>> origin/master
     { "level": 12, "label": "12", "name": "Arcade", "floor": "arcade" },
     { "level": 30, "label": "30", "name": "Corporate office", "floor": "office" }
   ]
