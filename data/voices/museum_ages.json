@@ -1,0 +1,52 @@
+{
+  "lines": {
+    "mammoth": {
+      "voice": "bm_george",
+      "effect": "phone",
+      "stop": 30,
+      "text": "Stop thirty. The woolly mammoth. This one stood almost three and a half meters tall. The last of its kind lived on an island in the Arctic, long after the pyramids were built. Nobody there knew they were the last. That is usually how it goes."
+    },
+    "timeline": {
+      "voice": "bm_george",
+      "effect": "phone",
+      "stop": 31,
+      "text": "Stop thirty-one. The brass line at your feet begins in the Cambrian. Walk along it at an easy pace. If it were drawn to scale, the whole story of our own species would fit under your thumb. The line is slightly longer than it needs to be."
+    },
+    "bite": {
+      "voice": "bm_george",
+      "effect": "phone",
+      "stop": 32,
+      "text": "Stop thirty-two. Neopteroplax, a swamp hunter from what is now Ohio. Its jaw closed like a trap and stayed closed. You may pull the lever. The jaw is reset by hand each evening. This evening it was already done."
+    },
+    "archaeopteryx": {
+      "voice": "bm_george",
+      "effect": "phone",
+      "stop": 33,
+      "text": "Stop thirty-three. Archaeopteryx. Half the features of a bird, and half of a small dinosaur, pressed flat in fine limestone. Look for the feathers. They are only faint lines in the stone, but they are why this is one of the most famous fossils in the world."
+    },
+    "brachyceratops": {
+      "voice": "bm_george",
+      "effect": "phone",
+      "stop": 34,
+      "text": "Stop thirty-four. A young horned dinosaur, about the size of a large dog. Five were found together in Montana. They had stayed close to one another for seventy-four million years, until the museums came."
+    },
+    "cat": {
+      "voice": "bm_george",
+      "effect": "phone",
+      "stop": 35,
+      "text": "Stop thirty-five. The running cat. An American hunter with the build of a cheetah. Five of its bones have been put down somewhere and not put back. If you find one, it goes in the cradle that fits. It has been waiting to finish its stride."
+    },
+    "megalodon": {
+      "voice": "bm_george",
+      "effect": "phone",
+      "stop": 36,
+      "text": "Stop thirty-six. A tooth of the giant shark, megalodon. This is the one object in the museum that you are asked to touch. Please do so gently. The counter below records each visitor. It has never been reset, and it is seldom wrong."
+    },
+    "gallery": {
+      "voice": "bm_george",
+      "effect": "phone",
+      "stop": 37,
+      "text": "Stop thirty-seven. From the gallery you can meet the mammoth at eye level, which very few people ever did. Take your time. The benches are comfortable, the building is quiet, and nothing below you has moved for twenty thousand years."
+    }
+  }
+}

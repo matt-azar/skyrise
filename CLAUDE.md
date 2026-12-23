@@ -94,6 +94,12 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - The words are in `data/magazines/<id>.json`, one list of blocks for each page. Pages come in pairs. `game/stations/magazine_art.gd` draws the pictures.
 - For a new one, add the file, a `game/stations/magazine_<id>.tscn` with its `issue`, a prop in `data/props.json` and a place on a floor.
 
+## Museum
+
+- Levels 6 and 7. Each gallery has its own files: `game/props/museum/<gallery>/`, and `museum_<gallery>.json` in `data/props`, `data/documents` and `data/voices`. Its props' ids on the floor start with the gallery's name.
+- `museum_plaque_wall` and `museum_plaque_stand` show a document and a button for the audio guide. A voice line with a two-digit `"stop"` can be dialed anywhere while wearing the guide (`MuseumGuide`).
+- `tools/assets/scan.py` fetches Smithsonian scans, CC0 only. Sounds are made in `tools/audio/museum/`, and painted pictures in `tools/museum/`.
+
 ## Arcade
 
 - To add a machine, add it to `data/arcade.json`, copy a scene in `game/props/arcade/`, and give it an entry in `data/props.json`.
