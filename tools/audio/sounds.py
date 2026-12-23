@@ -380,10 +380,65 @@ def loop_greenhouse_radiator():
         pitch = dice.uniform(900, 1700)
         out += mix(13, (start, ring(pitch, METAL, 0.12), dice.uniform(0.25, 0.8)), (start, ring(pitch * 0.31, WOOD, 0.1), 0.4))
     return seamless(room(out, 0.4, 0.2, tail=False) + band(noise(13), 2500, 7000) * 0.012 + band(noise(13), 80, 260) * 0.05, 1.0)
+# Greenhouse: study tables
+
+def greenhouse_slide():
+    slither = shape(band(noise(0.16), 2500, 9000), 0.05, 0.08) * 0.12
+    return mix(0.7, (0, slither, 1), (0.13, ring(3900, GLASS, 0.4), 0.5), (0.2, ring(4300, GLASS, 0.3), 0.3), (0.13, decay(band(noise(0.05), 300, 2500), 0.03), 0.6))
+
+
+def greenhouse_lens():
+    return mix(0.4, *[(i * 0.03, decay(band(noise(0.02), 1500, 6000), 0.008), 0.25) for i in range(4)],
+               (0.14, ring(1650, METAL, 0.25), 0.35), (0.14, decay(band(noise(0.05), 400, 3000), 0.03), 0.9))
+
+
+def loop_greenhouse_rake():
+    x = band(noise(3.0), 900, 6500) * (0.7 + 0.3 * band(noise(3.0), high=9) * 9)
+    grit = np.zeros_like(x)
+    for _ in range(420):
+        i = dice.integers(0, len(x) - 600)
+        grit[i:i + 500] += decay(band(noise(0.0114), 2500, 9000)[:500], 0.006) * dice.random()
+    return seamless(x * 0.5 + grit * 0.7 + band(noise(3.0), 150, 500) * 0.35, 0.5)
+
+
+def greenhouse_sand_smooth():
+    x = band(noise(1.5), 500, 4200) * np.sin(np.linspace(0, np.pi, int(1.5 * RATE))) ** 0.6
+    return shape(x * (0.8 + 2.5 * band(noise(1.5), high=7)), 0.1, 0.3)
+
+
+def greenhouse_study_snip():
+    blade = shape(band(noise(0.07), 3500, 12000), 0.045, 0.01) * 0.45
+    return mix(0.35, (0, blade, 1), (0.065, ring(4700, METAL, 0.2), 0.22), (0.065, decay(band(noise(0.04), 1500, 8000), 0.012), 1.0), (0.075, decay(band(noise(0.05), 300, 1500), 0.03), 0.5))
+
+
+def greenhouse_study_leaves():
+    return mix(0.9, *[(0.02 + 0.6 * dice.random() ** 1.3, decay(band(noise(0.05), 1800, 7500), dice.uniform(0.01, 0.03)), dice.uniform(0.15, 0.6)) for _ in range(26)])
+
+
+def greenhouse_crank():
+    parts = []
+    for i in range(9):
+        parts += [(i * 0.085, ring(2300 + 90 * (i % 3), METAL, 0.12), 0.22), (i * 0.085, decay(band(noise(0.03), 900, 5000), 0.012), 0.7)]
+    return mix(1.0, *parts, (0.76, ring(3100, BELL, 0.24), 0.25))
+
+
+def loop_greenhouse_tiny_rain():
+    x = band(noise(3.0), 3500, 11000) * 0.16
+    for _ in range(260):
+        i = dice.integers(0, len(x) - 4000)
+        drop = ring(dice.uniform(2600, 6200), GLASS, 0.05) * dice.uniform(0.1, 0.5)
+        x[i:i + len(drop)] += drop
+    return seamless(x, 0.5)
+
+
+def greenhouse_press():
+    creak = sine(slide(210, 150, 1.3) * (1 + 0.05 * np.sign(sine(23, 1.3))), 1.3) * (0.4 + 0.6 * np.abs(sine(11.5, 1.3)))
+    wood = band(creak + 0.8 * noise(1.3) * np.abs(creak), 180, 2600)
+    return mix(1.9, (0, shape(wood, 0.08, 0.2), 0.7), (1.35, decay(band(noise(0.2), 70, 700), 0.12), 1.0), (1.35, ring(170, WOOD, 0.3), 0.7))
 
 
 SHORT = 0.7
-QUIET = {"loop_muzak": 0.5, "loop_freezer": 0.4}
+QUIET = {"loop_greenhouse_rake": 0.45, "loop_greenhouse_tiny_rain": 0.3, "loop_muzak": 0.5, "loop_freezer": 0.4}
 
 
 def main():

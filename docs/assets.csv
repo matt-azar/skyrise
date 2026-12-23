@@ -150,3 +150,14 @@ art/sounds/loop_greenhouse_mist.ogg,Made by tools/audio/sounds.py,Made for Skyri
 art/sounds/loop_greenhouse_night.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_greenhouse_radiator.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_greenhouse_trickle.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/models/vintage_microscope/,vintage_microscope,https://polyhaven.com/a/vintage_microscope,Luis José Fernández Rodríguez,CC0
+art/sounds/greenhouse_slide.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_lens.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_sand_smooth.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_study_snip.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_study_leaves.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_crank.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_press.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_greenhouse_rake.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_greenhouse_tiny_rain.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+game/props/greenhouse/sand_start.png,Heights of the raked sand made with the rakes in sand_garden.gd,Made for Skyrise,Skyrise,Own work
