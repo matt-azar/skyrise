@@ -3,7 +3,7 @@
 	"menhaden": {"number": 2, "name": "Atlantic menhaden", "latin": "Brevoortia tyrannus", "tank": "harbor", "blurb": "Travels in schools of thousands. This is a small one.", "diet": [], "length": 0.24, "shape": "fish"},
 	"tautog": {"number": 3, "name": "Tautog", "latin": "Tautoga onitis", "tank": "harbor", "blurb": "Goes to the same crevice every night to sleep.", "diet": ["shrimp"], "length": 0.45, "shape": "fish"},
 	"horseshoe_crab": {"number": 4, "name": "Horseshoe crab", "latin": "Limulus polyphemus", "tank": "harbor", "blurb": "Older than trees. Has ten eyes and uses most of them.", "diet": ["shrimp"], "length": 0.4, "shape": "crab"},
-	"sardine": {"number": 5, "name": "Pacific sardine", "latin": "Sardinops sagax", "tank": "ocean", "blurb": "Each one watches only its neighbors. The shape is an accident.", "diet": [], "length": 0.2, "shape": "fish"},
+	"sardine": {"number": 5, "name": "Pacific sardine", "latin": "Sardinops sagax", "tank": "ocean", "blurb": "Each one watches only its neighbors. The shape is an accident.", "diet": [], "length": 0.26, "shape": "fish"},
 	"sand_tiger": {"number": 6, "name": "Sand tiger shark", "latin": "Carcharias taurus", "tank": "ocean", "blurb": "Gulps air at the surface so it can hang still.", "diet": ["squid", "sardines"], "length": 2.3, "shape": "shark"},
 	"cownose_ray": {"number": 7, "name": "Cownose ray", "latin": "Rhinoptera bonasus", "tank": "ocean", "blurb": "Flies in formation. The leader changes and no one has seen how.", "diet": ["squid", "shrimp"], "length": 0.9, "shape": "ray"},
 	"green_turtle": {"number": 8, "name": "Green sea turtle", "latin": "Chelonia mydas", "tank": "ocean", "blurb": "Came to us in 1962, already an adult.", "diet": ["greens", "squid"], "length": 1.0, "shape": "turtle"},
