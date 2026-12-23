@@ -137,3 +137,18 @@ art/models/rubber_boots/,rubber_boots,https://polyhaven.com/a/rubber_boots,L,CC0
 art/models/wooden_lantern_01/,wooden_lantern_01,https://polyhaven.com/a/wooden_lantern_01,James Ray Cock,CC0
 art/models/wooden_stool_01/,wooden_stool_01,https://polyhaven.com/a/wooden_stool_01,Kuutti Siitonen,CC0
 art/models/marble_bust_01/,marble_bust_01,https://polyhaven.com/a/marble_bust_01,Rico Cilliers,CC0
+art/sounds/greenhouse_blow_out.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_chest.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_clap.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_clink.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_creak.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_dig.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_drawer.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_match.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_plink.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_purr.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_type.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_type_return.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_vault_close.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_vault_open.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_greenhouse_hose.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work

@@ -1,0 +1,178 @@
+{
+  "watering_log": {
+    "name": "the watering log", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Watering Log" }, { "line": true },
+      { "columns": [["Day", "House", "Done by"], ["Monday", "Ferns", "seen to"], ["Tuesday", "Palms", "seen to"], ["Wednesday", "Orchids", "seen to"], ["Thursday", "Ferns", "seen to"], ["Friday", "Pond", "topped up"], ["Yesterday", "All", "seen to"], ["Today", "All", "seen to"]] },
+      { "gap": 10 }, { "hand": "Ink still wet. Who is on shift?   - H.G." },
+      { "hand": "Nobody is on shift.", "color": "3f6b5c" }
+    ], [
+      { "title": "Watering Log" }, { "line": true },
+      { "columns": [["Day", "House", "Done by"], ["Tomorrow", "Ferns", "seen to"], ["The day after", "Palms", "seen to"]] },
+      { "gap": 20 }, { "hand": "Please stop filling this in ahead.   - H.G." },
+      { "hand": "It saves time.", "color": "3f6b5c" }
+    ]]
+  },
+  "visitor_rules": {
+    "name": "the rules for visitors", "style": "plaque", "size": [0.4, 0.52], "paper": "1f3d30", "ink": "ece6d2", "accent": "d8c48a",
+    "pages": [[
+      { "title": "Visitors Are Asked", "center": true }, { "line": true },
+      { "text": "To keep to the paths, where there are paths." },
+      { "text": "Not to pick the flowers. They have been counted." },
+      { "text": "To let the tree go first." },
+      { "text": "To return the gnome to where he is." },
+      { "text": "To speak kindly within hearing of the ferns." },
+      { "text": "To leave by the way they came, or a similar way." },
+      { "line": true }, { "small": "The Verdigris Botanical Society", "center": true }
+    ]]
+  },
+  "tea_menu": {
+    "name": "the tea menu", "style": "menu", "size": [0.16, 0.24], "paper": "ece6d2", "ink": "1f3d30", "accent": "a9583a",
+    "pages": [[
+      { "title": "The Orchid Room", "center": true }, { "small": "Teas grown within sight of your chair", "center": true }, { "line": true },
+      { "text": "Fern Tip. Green, with a little shade in it." },
+      { "text": "Lemon Balm. For after a letter." },
+      { "text": "Moonflower. Served cold. Taken in the dark." },
+      { "text": "Smoke and Cedar. Tastes of someone else's autumn." },
+      { "text": "House Blend. Whatever fell." },
+      { "text": "Hot water. For company." },
+      { "line": true }, { "small": "Please pour the second cup too. It is polite.", "center": true }
+    ]]
+  },
+  "head_gardener": {
+    "name": "the head gardener's notes", "style": "letter", "size": [0.17, 0.23],
+    "pages": [[
+      { "title": "Notes for whoever is next" },
+      { "text": "Palms: leave them alone. They will thank you by not dying." },
+      { "text": "Ferns: leave them alone, but where they can see you." },
+      { "text": "Orchids: say good morning. Never say the second thing." },
+      { "text": "Cacti: once a year, on the first cold day, stand in the doorway and look sorry." }
+    ], [
+      { "text": "Pond: do not feed the fish. They are being fed." },
+      { "text": "Bonsai: one snip, then go home. It is one tree a day, and it is the tree's day." },
+      { "text": "Moon garden: go in with the lamp off. You will know the way." },
+      { "text": "The tree: nothing. You work for the tree." },
+      { "gap": 10 }, { "hand": "I meant to stay one season.   - H. Greaves" }
+    ]]
+  },
+  "tree_receipt": {
+    "name": "a delivery receipt", "style": "typed", "size": [0.18, 0.25],
+    "pages": [[
+      { "title": "Hallam & Sons, Movers" }, { "line": true },
+      { "columns": [["Date", "March 4, 1911"], ["Item", "Tree, 1, living"], ["Height", "40 feet"], ["Weight", "Would not say"], ["Deliver to", "Floors 58 to 60"], ["Address", "Empty lot"]] },
+      { "gap": 10 },
+      { "text": "Driver's remarks: No building at this address. No floor 58. Left goods where they would be." },
+      { "stamp": "RECEIVED" }, { "hand": "Signed for.   I.", "color": "3f6b5c" }
+    ]]
+  },
+  "tree_reply": {
+    "name": "a letter from the architects", "style": "letter", "size": [0.19, 0.25],
+    "pages": [[
+      { "small": "Pell, Oster and Pell, Architects" }, { "line": true },
+      { "text": "Dear Society," },
+      { "text": "We have read your letter of the 9th. We did not draw a glasshouse for the upper floors. We drew offices." },
+      { "text": "However, our man went up on Tuesday and there is a glasshouse. It is very well made. We have added it to the plans." },
+      { "text": "He asks us to say the tree was already dusty." },
+      { "gap": 8 }, { "hand": "Yours in some confusion,\nR. Pell" }
+    ]]
+  },
+  "moon_etiquette": {
+    "name": "moon garden manners", "style": "deco", "size": [0.3, 0.4], "paper": "16202e", "ink": "cfdcf0", "accent": "9fc4ff",
+    "pages": [[
+      { "title": "In the Moon Garden", "center": true }, { "line": true },
+      { "text": "Let your eyes arrive before you do.", "center": true },
+      { "text": "If a flower closes, step back and think of something else.", "center": true },
+      { "text": "Ring the bells once. They are only asking who is there.", "center": true },
+      { "text": "White petals mean welcome. Blue petals mean welcome back.", "center": true },
+      { "line": true }, { "small": "The moon is not always the moon.", "center": true }
+    ]]
+  },
+  "letter_ivy": {
+    "name": "a letter to Ivy", "style": "letter", "size": [0.17, 0.22],
+    "pages": [[
+      { "text": "Dear Ivy," },
+      { "text": "I repotted you on Sunday. On Monday you were on the sill. On Tuesday you had the lamp." },
+      { "text": "I am not angry. The sill suits you. But the visitors read your label and then they look at the elevator, and I do not know what to tell them." }
+    ], [
+      { "text": "If you are going somewhere, take the green ribbon, so I will know you when you get there." },
+      { "text": "Your score is still up downstairs. Nobody has come close." },
+      { "gap": 8 }, { "hand": "Fondly,\nH.G." }, { "gap": 14 },
+      { "small": "The ribbon is not in the envelope." }
+    ]]
+  },
+  "ivy_label": {
+    "name": "a plant label", "style": "plaque", "size": [0.16, 0.1], "paper": "1f3d30", "ink": "ece6d2", "accent": "ece6d2",
+    "pages": [[
+      { "title": "Ivy", "points": 92, "center": true }, { "text": "Do not water. She is fine.", "points": 48, "center": true }
+    ]]
+  },
+  "tree_label": {
+    "name": "the tree's label", "style": "plaque", "size": [0.32, 0.24], "paper": "1f3d30", "ink": "ece6d2", "accent": "d8c48a",
+    "pages": [[
+      { "title": "The Tree", "center": true }, { "line": true },
+      { "text": "Species: under discussion.", "center": true },
+      { "text": "Age: older than the floor you are standing on.", "center": true },
+      { "text": "Planted by: see above.", "center": true },
+      { "small": "Do not carve. It has started carving back, and its spelling is better.", "center": true }
+    ]]
+  },
+  "fern_minutes": {
+    "name": "minutes of a meeting", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Society Minutes" }, { "line": true },
+      { "text": "Present: Greaves, Oduya, Pell, the ferns." },
+      { "text": "1. Heating. Too warm. Nobody has the key. Agreed: it is nice." },
+      { "text": "2. Treasurer reports we have spent nothing since 1974 and owe nothing. Applause." },
+      { "text": "3. Motion to dim the fernery lamps. Carried 3 to 0, with rustling." },
+      { "text": "4. Date of next meeting: this one." },
+      { "gap": 8 }, { "hand": "Who took these notes? We all thought it was you." }
+    ]]
+  },
+  "lost_property": {
+    "name": "the lost property book", "style": "note", "size": [0.16, 0.2], "paper": "ece6d2", "ink": "2a4a3c", "accent": "a9583a",
+    "pages": [[
+      { "title": "Lost in the garden" },
+      { "text": "1 glove, left. 1 hour, Tuesday. 1 green umbrella. 1 accent (Irish). 1 gnome, found. 1 gnome, lost.", "points": 50 },
+      { "gap": 8 }, { "small": "Claim at the desk. The desk is lost." }
+    ]]
+  },
+  "seed_order": {
+    "name": "a seed order", "style": "typed", "size": [0.17, 0.23],
+    "pages": [[
+      { "title": "Seed Order" }, { "line": true },
+      { "columns": [["Moonwort", "2 pkt", "sent"], ["Late tomato", "1 pkt", "late"], ["Hush", "1 pkt", "(...)"], ["Verdigris", "1 oz", "sent"], ["Sleepwalker", "3 pkt", "returned"]] },
+      { "gap": 10 },
+      { "text": "The sleepwalker vine came back on its own on Thursday, by the stairs. We have credited your account." }
+    ]]
+  },
+  "propagation_card": {
+    "name": "a propagation card", "style": "plain", "size": [0.15, 0.2], "paper": "ece6d2", "ink": "1f3d30", "accent": "a9583a",
+    "pages": [[
+      { "title": "New Plants from Old" }, { "line": true },
+      { "text": "1. Fill a pot. Press a seed in to the first knuckle." },
+      { "text": "2. Water it. Once is plenty." },
+      { "text": "3. Tell it roughly what you expect." },
+      { "text": "4. Go away. This is the important part." },
+      { "text": "5. Come back." }
+    ]]
+  },
+  "vault_notice": {
+    "name": "the seed vault notice", "style": "plaque", "size": [0.3, 0.32], "paper": "22382f", "ink": "e4ecea", "accent": "bcd8dc",
+    "pages": [[
+      { "title": "Seed Vault", "center": true }, { "line": true },
+      { "text": "Please close each door behind you, however small.", "center": true },
+      { "text": "Empty vials are not mistakes. They are for plants not yet found.", "center": true },
+      { "text": "If you hear humming, it is number 34. It likes visitors.", "center": true },
+      { "line": true }, { "small": "Kept at 38 degrees since before the building had power.", "center": true }
+    ]]
+  },
+  "resignation": {
+    "name": "an unfinished letter", "style": "letter", "size": [0.17, 0.22],
+    "pages": [[
+      { "text": "To the Society," },
+      { "text": "I resign. I resigned in May as well, and in the spring before that. Each time I come up to fetch my hat, something has opened, and it seems rude to leave in the middle." },
+      { "text": "I will finish this letter after the jasmine." },
+      { "gap": 10 }, { "hand": "The jasmine was lovely." }
+    ]]
+  }
+}

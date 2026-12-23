@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/greenhouse_soil.tres" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/planter_box_03/planter_box_03.gltf" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(17, 14)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.82, 0.02, 0.56)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.91, 0.85, 0.65)
+
+[node name="GreenhousePlanterRaised" type="StaticBody3D" unique_id=1804242583]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78999996, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+shape = SubResource("box_2")
+
+[node name="PlanterBox032" parent="." unique_id=1906958262 instance=ExtResource("ext_2")]

@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/compost_bags/compost_bags.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/greenhouse/look.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.68, 0.23, 0.86)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.5, 0.62, 0.3)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.5, 0.36, 0.6)
+
+[node name="GreenhouseCompost" type="StaticBody3D" unique_id=1850614766]
+script = ExtResource("ext_2")
+remarks = PackedStringArray()
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.115, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.31, 0)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74, 0.18, 0.08)
+shape = SubResource("box_3")
+
+[node name="CompostBags3" parent="." unique_id=782540503 instance=ExtResource("ext_1")]

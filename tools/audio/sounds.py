@@ -132,6 +132,86 @@ def loop_muzak():
     x = np.interp((t + wander) % span, t, x)
     return band(echo_loop(x, 1.6, 0.35, 2600), 220, 4200)
 
+# Greenhouse: furniture and tools
+
+def greenhouse_creak():
+    """A chain and an iron hook taking weight."""
+    x = silence(0.9)
+    at = 0.0
+    while at < 0.55:
+        x += mix(0.9, (at, ring(dice.uniform(560, 640), [(1, 1, 0.02), (2.3, 0.6, 0.015), (4.1, 0.3, 0.01)], 0.05), 0.5 * np.sin(np.pi * (at + 0.05) / 0.62)))
+        at += dice.uniform(0.012, 0.03)
+    return room(band(x, 350, 5000), 0.5, 0.2)
+
+
+def greenhouse_purr():
+    seconds = 4.5
+    t = times(seconds)
+    breath = 0.5 - 0.5 * np.cos(2 * np.pi * t / 1.5)
+    pulse = np.clip(np.sin(2 * np.pi * 25 * t), 0, 1) ** 3
+    x = band(noise(seconds), 60, 420) * pulse * (0.35 + 0.65 * breath) + band(noise(seconds), 400, 1600) * pulse * 0.12 * breath
+    return shape(x, 0.5, 1.0)
+
+
+def greenhouse_type():
+    return mix(0.2, (0, decay(band(noise(0.03), 1800, 7000), 0.008), 1.0), (0.004, ring(420, METAL, 0.12), 0.35), (0.012, decay(band(noise(0.06), 150, 900), 0.02), 0.9), (0.07, decay(band(noise(0.03), 1200, 4000), 0.006), 0.25))
+
+
+def greenhouse_type_return():
+    ratchet = [(0.35 + i * 0.022, decay(band(noise(0.02), 1500, 5000), 0.005), 0.35) for i in range(16)]
+    return mix(1.5, (0, ring(2350, BELL, 1.2), 0.45), *ratchet, (0.72, decay(band(noise(0.08), 200, 1500), 0.03), 0.9))
+
+
+def greenhouse_drawer():
+    slide_ = shape(band(noise(0.4), 250, 2200), 0.08, 0.15) * 0.5
+    return mix(0.65, (0, slide_, 0.8), (0.36, ring(180, WOOD, 0.2), 0.8), (0.37, decay(band(noise(0.05), 300, 2500), 0.02), 0.4))
+
+
+def greenhouse_chest():
+    return mix(1.0, (0, ring(900, METAL, 0.1), 0.2), (0.05, shape(band(noise(0.5), 200, 900) * (0.6 + 0.4 * np.sign(sine(31, 0.5))), 0.1, 0.2), 0.4), (0.58, ring(130, WOOD, 0.3), 1.0))
+
+
+def greenhouse_vault_open():
+    hiss = band(noise(1.3), 2500, 9000) * np.exp(-times(1.3) * 3.2)
+    return mix(1.6, (0, ring(700, METAL, 0.15), 0.5), (0.03, decay(band(noise(0.08), 150, 900), 0.03), 0.9), (0.05, shape(hiss, 0.02, 0.4), 0.5), (0.3, ring(1870, GLASS, 0.8), 0.12))
+
+
+def greenhouse_vault_close():
+    return mix(0.6, (0, decay(band(noise(0.1), 120, 900), 0.04), 1.0), (0.02, ring(520, METAL, 0.2), 0.4))
+
+
+def greenhouse_match():
+    strike = decay(band(noise(0.5), 1500, 8000), 0.12, 0.02)
+    return mix(1.1, (0, strike, 0.9), (0.18, shape(band(noise(0.8), 200, 1400), 0.05, 0.6), 0.35))
+
+
+def greenhouse_blow_out():
+    return shape(band(noise(0.45), 300, 2400), 0.06, 0.3) * 0.7
+
+
+def greenhouse_clap():
+    return room(mix(0.25, (0, decay(band(noise(0.1), 250, 2400), 0.02), 1.0), (0.006, decay(band(noise(0.08), 120, 700), 0.03), 0.8)), 0.4, 0.2)
+
+
+def greenhouse_dig():
+    grit = [(0.02 + 0.3 * dice.random(), decay(band(noise(0.03), 1500, 6000), 0.008), 0.25) for _ in range(14)]
+    return mix(0.8, (0, shape(band(noise(0.22), 300, 3500), 0.01, 0.12), 0.8), (0.42, shape(band(noise(0.2), 120, 1100), 0.01, 0.15), 1.0), *grit)
+
+
+def greenhouse_clink():
+    return mix(0.6, (0, ring(1250, METAL, 0.5), 0.6), (0, decay(band(noise(0.04), 800, 5000), 0.01), 0.6))
+
+
+def greenhouse_plink():
+    t = times(0.35)
+    drop = np.sin(2 * np.pi * (900 * t + 1400 * t * t)) * np.exp(-t * 18)
+    return room(mix(0.5, (0.0, decay(band(noise(0.02), 2000, 8000), 0.004), 0.3), (0.012, drop, 0.9)), 0.9, 0.3)
+
+
+def loop_greenhouse_hose():
+    x = band(noise(2.6), 900, 8500) * (0.8 + 0.2 * band(noise(2.6), high=9) * 6)
+    return seamless(x + band(noise(2.6), 200, 700) * 0.4, 0.5)
+
 
 SHORT = 0.7
 QUIET = {"loop_muzak": 0.5, "loop_freezer": 0.4}

@@ -61,7 +61,9 @@
             "soup",
             "lamp",
             "clock",
-            "plant"
+            "plant",
+            "glasshouse",
+            "fern"
           ]
         },
         "lines": {
@@ -121,7 +123,9 @@
                     "soup",
                     "lamp",
                     "clock",
-                    "plant"
+                    "plant",
+                    "glasshouse",
+                    "fern"
                   ]
                 },
                 "height": {

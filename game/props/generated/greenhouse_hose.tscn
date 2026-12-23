@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/garden_hose_wall_mounted_01/garden_hose_wall_mounted_01.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/greenhouse/hose.gd" id="ext_2"]
+
+[node name="GreenhouseHose" type="StaticBody3D" unique_id=160140824]
+script = ExtResource("ext_2")
+
+[node name="GardenHoseWallMounted010" parent="." unique_id=1764910495 instance=ExtResource("ext_1")]
