@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skyrise arcade machines",
+  "description": "Every machine, by id. game/props/arcade/<id>.tscn puts it in the world.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["machines"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "machines": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["game", "body", "sides", "trim"],
+        "properties": {
+          "game": { "type": "string", "description": "A script in game/arcade/games." },
+          "body": { "enum": ["upright", "driving", "pinball"] },
+          "sides": { "type": "string" },
+          "trim": { "type": "string" },
+          "program": { "type": "string", "description": "A CHIP-8 program in game/arcade/roms." },
+          "title": { "type": "string" },
+          "credit": { "type": "string" },
+          "speed": { "type": "integer", "minimum": 1, "description": "CHIP-8 instructions every sixtieth of a second." },
+          "on": { "type": "string" },
+          "off": { "type": "string" },
+          "controls": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

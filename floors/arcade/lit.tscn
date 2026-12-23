@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://blpnhtehs5ub2"]
+
+[ext_resource type="PackedScene" path="res://floors/arcade/floor.tscn" id="1_swbck"]
+[ext_resource type="LightmapGIData" uid="uid://bk74827opjvmw" path="res://floors/arcade/light.lmbake" id="2_6s8mh"]
+
+[node name="Arcade" type="Node3D" unique_id=1057598077]
+metadata/bake_key = "95eff30364e9be738175fe7be91c1087"
+
+[node name="Floor" parent="." unique_id=572302138 instance=ExtResource("1_swbck")]
+
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=1238295781]
+quality = 2
+light_data = ExtResource("2_6s8mh")

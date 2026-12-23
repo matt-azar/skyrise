@@ -6,6 +6,7 @@
   "elevator": { "door_width": 1.2, "door_height": 2.2, "wall_z": 1.3 },
   "stops": [
     { "level": 1, "label": "L", "name": "Lobby", "floor": "lobby" },
+    { "level": 12, "label": "12", "name": "Arcade", "floor": "arcade" },
     { "level": 30, "label": "30", "name": "Corporate office", "floor": "office" }
   ]
 }

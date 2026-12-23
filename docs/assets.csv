@@ -16,3 +16,11 @@ art/textures/plaster/,painted_plaster_wall,https://polyhaven.com/a/painted_plast
 art/textures/wood/,oak_veneer_01,https://polyhaven.com/a/oak_veneer_01,Jenelle van Heerden,CC0
 data/city/,Building footprints and heights near the tower,https://data.cityofnewyork.us/d/5zhs-2jue and https://data.cityofnewyork.us/d/inkn-q76z,City of New York,NYC Open Data (free to use)
 game/city/generated/,City meshes made from data/city,Made for Skyrise,Skyrise,Own work
+game/arcade/roms/caveexplorer.ch8,Cave Explorer (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,John Earnest,CC0
+game/arcade/roms/slipperyslope.ch8,Slippery Slope (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,John Earnest,CC0
+game/arcade/roms/danm8ku.ch8,Danm8ku (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,buffi,CC0
+game/arcade/roms/glitchghost.ch8,Glitch Ghost (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,Jackie Kircher,CC0
+game/arcade/roms/down8.ch8,down8 (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,tinaun,CC0
+game/arcade/roms/br8kout.ch8,Br8kout (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,SharpenedSpoon,CC0
+art/textures/arcade_carpet/,Arcade carpet drawn by tools/arcade/carpet.py,Made for Skyrise,Skyrise,Own work
+game/arcade/,"The original arcade games, with their art and sounds",Made for Skyrise,Skyrise,Own work

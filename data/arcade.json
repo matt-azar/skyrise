@@ -1,0 +1,46 @@
+{
+  "$schema": "schema/arcade.schema.json",
+  "machines": {
+    "blackout": {"game": "blackout", "body": "pinball", "sides": "#1a2350", "trim": "#ffd24a"},
+    "moth_hour": {"game": "moth_hour", "body": "upright", "sides": "#2a1244", "trim": "#ffe16b"},
+    "empty_avenue": {"game": "empty_avenue", "body": "driving", "sides": "#7a1f2c", "trim": "#ffb14a"},
+    "night_watch": {"game": "night_watch", "body": "upright", "sides": "#123048", "trim": "#8fd0ff"},
+    "dead_orbit": {"game": "dead_orbit", "body": "upright", "sides": "#0c2a1c", "trim": "#7dffb0"},
+    "cave_explorer": {
+      "game": "chip8_game", "body": "upright", "sides": "#5a3a10", "trim": "#ffcc00",
+      "program": "caveexplorer", "title": "CAVE EXPLORER", "credit": "JOHN EARNEST, 2014\nPUBLIC DOMAIN (CC0)",
+      "speed": 20, "on": "#ffcc00", "off": "#996600",
+      "controls": ["W A S D  MOVE   Q  RESTART LEVEL", "SPACE  LIFT AND DROP CRATES"]
+    },
+    "slippery_slope": {
+      "game": "chip8_game", "body": "upright", "sides": "#28506e", "trim": "#b0e0e6",
+      "program": "slipperyslope", "title": "SLIPPERY SLOPE", "credit": "JOHN EARNEST, 2018\nPUBLIC DOMAIN (CC0)",
+      "speed": 30, "on": "#000080", "off": "#b0e0e6",
+      "controls": ["W A S D  SLIDE", "SPACE  RESTART LEVEL"]
+    },
+    "danm8ku": {
+      "game": "chip8_game", "body": "upright", "sides": "#101010", "trim": "#00ff00",
+      "program": "danm8ku", "title": "DANM8KU", "credit": "BUFFI, 2015\nPUBLIC DOMAIN (CC0)",
+      "speed": 1000, "on": "#00ff00", "off": "#000000",
+      "controls": ["W A S D  DODGE", "LAST THROUGH ALL EIGHT WAVES"]
+    },
+    "glitch_ghost": {
+      "game": "chip8_game", "body": "upright", "sides": "#3c3c46", "trim": "#ffffff",
+      "program": "glitchghost", "title": "GLITCH GHOST", "credit": "JACKIE KIRCHER, 2014\nPUBLIC DOMAIN (CC0)",
+      "speed": 200, "on": "#ffffff", "off": "#555555",
+      "controls": ["W A S D  DRIFT   SPACE  HAUNT", "SCARE THEM INTO AN OPEN GRAVE"]
+    },
+    "down8": {
+      "game": "chip8_game", "body": "upright", "sides": "#17506e", "trim": "#3dbdfa",
+      "program": "down8", "title": "DOWN8", "credit": "TINAUN, 2015\nPUBLIC DOMAIN (CC0)",
+      "speed": 15, "on": "#27130f", "off": "#3dbdfa",
+      "controls": ["A D  STEER   W  START AND BOUNCE"]
+    },
+    "br8kout": {
+      "game": "chip8_game", "body": "upright", "sides": "#6e1232", "trim": "#ff84fe",
+      "program": "br8kout", "title": "BR8KOUT", "credit": "SHARPENEDSPOON, 2014\nPUBLIC DOMAIN (CC0)",
+      "speed": 7, "on": "#ff84fe", "off": "#ca2553",
+      "controls": ["A D  MOVE THE PADDLE"]
+    }
+  }
+}

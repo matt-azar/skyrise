@@ -56,6 +56,9 @@ func _bind_actions() -> void:
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	_action("interact", [_key(KEY_E), click, _button(JOY_BUTTON_A)])
+	# Buttons on an arcade machine. Walking keys are its stick.
+	_action("fire", [_key(KEY_SPACE), _key(KEY_ENTER), _key(KEY_E), _button(JOY_BUTTON_A)])
+	_action("extra", [_key(KEY_Q), _button(JOY_BUTTON_X)])
 	_action("leave", [_key(KEY_ESCAPE), _button(JOY_BUTTON_B)])
 	_action("pause", [_key(KEY_ESCAPE), _button(JOY_BUTTON_START)])
 

@@ -22,9 +22,26 @@
     { "name": "station_computer", "level": 30, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/OfficeComputers_1_1/Computer" },
     { "name": "magazines", "level": 1, "at": [-13.98, 1.35, 1.0], "yaw": 0, "pitch": -48 },
     { "name": "station_magazine", "level": 1, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/MagazineVantage", "use": true },
+    { "name": "arcade_hall", "level": 12, "at": [0, 1.67, 2.2], "yaw": 180, "pitch": -4 },
+    { "name": "arcade_counter", "level": 12, "at": [-3, 1.67, 10.8], "yaw": 245, "pitch": -6 },
+    { "name": "arcade_west", "level": 12, "at": [-9.2, 1.67, 9.5], "yaw": 65, "pitch": -6 },
+    { "name": "arcade_west_back", "level": 12, "at": [-18, 1.67, 7.8], "yaw": -60, "pitch": -5 },
+    { "name": "arcade_east", "level": 12, "at": [9.2, 1.67, 8.6], "yaw": -50, "pitch": -8 },
+    { "name": "arcade_party", "level": 12, "at": [-8.6, 1.67, -7.9], "yaw": 48, "pitch": -16 },
+    { "name": "arcade_workshop", "level": 12, "at": [3, 1.67, -13], "yaw": -125, "pitch": -6 },
+    { "name": "station_moth_hour", "level": 12, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/MothHour/Screen" },
+    { "name": "station_blackout", "level": 12, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/Blackout/Screen" },
+    { "name": "station_empty_avenue", "level": 12, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/EmptyAvenue/Screen" },
+    { "name": "station_cave_explorer", "level": 12, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/CaveExplorer/Screen" },
     { "name": "station_directory", "level": 1, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/Directory/Directory" }
   ],
   "routes": [
+    {
+      "name": "arcade",
+      "level": 12,
+      "seconds": 10,
+      "path": [[0, 1.67, 2.5, 180], [-6, 1.67, 7, 90], [-11, 1.67, 8.5, 60], [-10.5, 1.67, -8, 60], [-6, 1.67, 7, 270], [10, 1.67, 8, 300]]
+    },
     {
       "name": "lobby",
       "level": 1,

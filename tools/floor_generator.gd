@@ -326,7 +326,7 @@ func _build_light(parent: Node3D, light: Dictionary, copy: Dictionary) -> void:
 	var node := OmniLight3D.new()
 	node.name = copy.name
 	node.position = Vector3(copy.at.x, light.y - LIGHT_DROP, copy.at.y)
-	node.light_color = Color(1.0, 0.95, 0.87)
+	node.light_color = Color(String(light.color)) if light.has("color") else Color(1.0, 0.95, 0.87)
 	node.light_energy = light.get("energy", 1.0) * LIGHT_ENERGY
 	node.omni_range = light.get("range", 6.0)
 	node.omni_attenuation = 0.8
@@ -335,7 +335,7 @@ func _build_light(parent: Node3D, light: Dictionary, copy: Dictionary) -> void:
 	node.light_bake_mode = Light3D.BAKE_STATIC # On baked floors it costs nothing to draw.
 	parent.add_child(node)
 	var size := Vector3(light.size[0], 0.04, light.size[1])
-	_box(node, "Panel", size, Vector3(0, LIGHT_DROP, 0), "light_panel", false)
+	_box(node, "Panel", size, Vector3(0, LIGHT_DROP, 0), light.get("material", "light_panel"), false)
 
 
 ## A wall's openings in order, with evenly spaced windows spelled out.

@@ -50,6 +50,13 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - The words are in `data/magazines/<id>.json`, one list of blocks for each page. Pages come in pairs. `game/stations/magazine_art.gd` draws the pictures.
 - For a new one, add the file, a `game/stations/magazine_<id>.tscn` with its `issue`, a prop in `data/props.json` and a place on a floor.
 
+## Arcade
+
+- To add a machine, add it to `data/arcade.json`, copy a scene in `game/props/arcade/`, and give it an entry in `data/props.json`.
+- A new game extends `ArcadeGame` and lives in `game/arcade/games/`. Override `_setup`, `_start`, `_tick` and `_paint`. It ticks 60 times a second, reads `stick`, `fire` and the rest instead of `Input`, and draws in its own dots.
+- Sprites are rows of letters (`PixelArt`), words use `PixelFont`, and sounds are arithmetic (`ArcadeSound`), so games need no asset files.
+- CHIP-8 programs must be CC0. Each needs a line in `docs/assets.csv` and its author on the title page.
+
 ## Checking
 
 - Run `scripts/test` after every change. It takes about 20 seconds and tests real walking, riding, saving and reachability of every room.

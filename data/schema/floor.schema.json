@@ -102,6 +102,8 @@
           "size": { "$ref": "#/$defs/point" },
           "energy": { "type": "number", "minimum": 0 },
           "range": { "type": "number", "minimum": 0.1 },
+          "color": { "type": "string", "pattern": "^#[0-9a-f]{6}$", "description": "Warm white unless given." },
+          "material": { "$ref": "#/$defs/material", "description": "What the panel is made of. light_panel unless given." },
           "repeat": { "$ref": "#/$defs/repeat" }
         }
       }

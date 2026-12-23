@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/metal.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/neon_amber.tres" id="ext_3"]
+[ext_resource type="Material" path="res://art/materials/plastic_black.tres" id="ext_4"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(16, 47)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.7, 1.6999999, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_5"]
+size = Vector3(0.7, 1.6999999, 0.5)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(9, 16)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(0.56, 0.22, 0.01)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(7, 12)
+material = ExtResource("ext_4")
+add_uv2 = true
+size = Vector3(0.29999998, 0.19999999, 0.02)
+
+[sub_resource type="BoxMesh" id="box_4"]
+lightmap_size_hint = Vector2i(8, 12)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.39999998, 0.12, 0.099999994)
+
+[node name="ChangeMachine" type="StaticBody3D" unique_id=2137420303]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("box_5")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.49, 0.25)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0.25)
+mesh = SubResource("box_3")
+
+[node name="Box4" type="MeshInstance3D" parent="." unique_id=1990519359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0.27)
+mesh = SubResource("box_4")

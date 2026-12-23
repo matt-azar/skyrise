@@ -12,7 +12,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 |---|---|---|
 | 1 | Lobby | Directory, security desk CCTV |
 | 2 | Corporate office | SkyOS: mail, files, notes, calculator, photos |
-| 3 | Arcade | Three original games with saved high scores |
+| 3 | Arcade | Five original games with saved high scores, six public domain ones |
 | 4 | Movie theater | Pick a reel and run the projector |
 | 5 | Food court | Order kiosk, soda machine |
 | 6 | Penthouse | Piano, telescope, record player |
@@ -41,6 +41,8 @@ Graphics memory should stay under about 4.5 GB. Only one floor is loaded at a ti
 
 **Using things.** An `Interactable` is anything you can look at and use. An `ActivityStation` also moves the camera to its view, takes over input and hands both back on exit. A `ScreenStation` adds a real interface drawn on an in-world screen, which stops drawing when nobody is using it.
 
+**Arcade.** `data/arcade.json` lists the machines. `ArcadeMachine` builds a cabinet or pinball table around an `ArcadeStation`, whose screen runs an `ArcadeGame`. The originals are Blackout (pinball), Moth Hour (shooter), Empty Avenue (racing), Night Watch (maze) and Dead Orbit (space debris). The other six are CC0 programs from the CHIP-8 Community Archive, run by `Chip8`. A stranger called IVY already holds the top scores on every original machine, which nothing explains.
+
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 
 ## Milestones
@@ -55,4 +57,4 @@ Graphics memory should stay under about 4.5 GB. Only one floor is loaded at a ti
 
 ## Stand-ins
 
-These are temporary: every prop and material outside the northeast corner office on level 30, the computer's single notepad, and silence. The building has no outside shell yet.
+These are temporary: every prop and material outside the northeast corner office on level 30, the computer's single notepad, and silence outside the arcade games. The building has no outside shell yet.
