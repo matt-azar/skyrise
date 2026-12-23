@@ -64,9 +64,9 @@ static func _card(radius: float) -> Transform3D:
 	return Transform3D(Basis(Vector3.RIGHT, -0.35), Vector3(0, radius * 1.62 + 0.022, radius * 0.74))
 
 
-static func pot_mesh(style: String, radius: float, number: int) -> ArrayMesh:
+static func pot_mesh(style: String, radius: float, number: int, lite := false) -> ArrayMesh:
 	var glaze := number % GLAZES.size() if style == "glazed" else number % 2
-	var key := "%s %.3f %d" % [style, radius, glaze]
+	var key := "%s %.3f %d %s" % [style, radius, glaze, lite]
 	if _pots.has(key):
 		return _pots[key]
 	var outline: Array[Vector2] = []
@@ -84,15 +84,16 @@ static func pot_mesh(style: String, radius: float, number: int) -> ArrayMesh:
 	for point: Vector2 in outline:
 		points.append(point * radius)
 	var b := GreenhouseFoliage.new(number)
+	b.lite = lite
 	if style == "terracotta":
 		b.pattern(GreenhouseFoliage.WEATHERED, 14.0)
 		# The saucer is a dish of its own.
 		var saucer := PackedVector2Array([Vector2(0, 0), Vector2(0.94, 0), Vector2(1.02, 0.17), Vector2(0.96, 0.17), Vector2(0.9, 0.05), Vector2(0, 0.045)])
-		b.take(Shapes.lathe(saucer, null, 22), Transform3D(Basis.from_scale(Vector3.ONE * radius), Vector3.ZERO), TERRACOTTA.darkened(0.12))
-		b.take(Shapes.lathe(points, null, 26), Transform3D.IDENTITY, TERRACOTTA.lightened(0.06 * glaze))
+		b.take(Shapes.lathe(saucer, null, 14 if lite else 22), Transform3D(Basis.from_scale(Vector3.ONE * radius), Vector3.ZERO), TERRACOTTA.darkened(0.12))
+		b.take(Shapes.lathe(points, null, 16 if lite else 26), Transform3D.IDENTITY, TERRACOTTA.lightened(0.06 * glaze))
 	# Soil with some grit in it, and the label.
 	b.pattern(GreenhouseFoliage.ROUGH, 170)
-	b.take(Shapes.lathe(PackedVector2Array([Vector2(radius * 0.96, radius * 1.45), Vector2(radius * 0.6, radius * 1.5), Vector2(0, radius * 1.52)]), null, 18), Transform3D.IDENTITY, SOIL)
+	b.take(Shapes.lathe(PackedVector2Array([Vector2(radius * 0.96, radius * 1.45), Vector2(radius * 0.6, radius * 1.5), Vector2(0, radius * 1.52)]), null, 10 if lite else 18), Transform3D.IDENTITY, SOIL)
 	for i: int in 9:
 		var way := Vector3(radius * b.vary(0.6, 0.28), radius * 1.49, 0).rotated(Vector3.UP, i * 2.4)
 		b.blob(way, Vector3(b.vary(0.007, 0.003), 0.004, b.vary(0.006, 0.002)), b.shade(Color("8a7a68"), 0.3), 2, 5)

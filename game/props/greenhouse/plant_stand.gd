@@ -30,7 +30,7 @@ func _ready() -> void:
 		var radius := clampf(GreenhousePlants.pot_radius(kind, size), 0.07, 0.1)
 		var at := Vector3((i % 3 - 1) * 0.36 + random.randf_range(-0.025, 0.025), shelf.x, shelf.y)
 		if not _made.has(which):
-			b.graft(GreenhousePottedPlant.pot_mesh("terracotta", radius, i), Transform3D(Basis(Vector3.UP, random.randf_range(-0.3, 0.3)), at))
+			b.graft(GreenhousePottedPlant.pot_mesh("terracotta", radius, i, true), Transform3D(Basis(Vector3.UP, random.randf_range(-0.3, 0.3)), at))
 			b.graft(GreenhousePlants.grow(kind, i, 1.0, true), Transform3D(Basis(Vector3.UP, i * 2.4).scaled(Vector3.ONE * size), at + Vector3.UP * radius * 1.5))
 		var number := which * 9 + i
 		var touch := GreenhouseThirst.new(GreenhousePlantLabels.short(kind), GreenhousePlantLabels.title(kind) + ": read label",

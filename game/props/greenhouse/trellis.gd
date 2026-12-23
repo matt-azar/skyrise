@@ -34,6 +34,7 @@ func _ready() -> void:
 
 static func _climb(which: int) -> ArrayMesh:
 	var b := GreenhouseFoliage.new(60 + which)
+	b.lite = true
 	b.pattern(GreenhouseFoliage.ROUGH, 150)
 	b.ground(Vector2(1.92, 0.24), 0.12, func(at: Vector2) -> float: return FOOT + 0.012 * sin(at.x * 9.0), func(_at: Vector2) -> Color: return Color("2a1f18"))
 	b.drift = 0.2

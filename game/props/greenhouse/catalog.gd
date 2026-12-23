@@ -931,10 +931,10 @@ static func twine(b: GreenhouseFoliage, path: Array[Vector3], stems: int, loose:
 			b.pattern(GreenhouseFoliage.FERN, 4)
 			for side: int in 2:
 				b.broad(Flora.aim(at, heading + side * 180.0 + b.vary(0, 25), b.vary(10, 30), b.vary(0, 25)), b.vary(leaf, leaf * 0.2), leaf * 0.72, 44, b.shade(Color("3f7038"), 0.12),
-						[0.75, 1.0, 0.95, 0.55], 3, 1, 10.0, 0, 0, GreenhouseFoliage.NONE, 0.25)
+						[0.75, 1.0, 0.95, 0.55], 2 if b.lite else 3, 1, 10.0, 0, 0, GreenhouseFoliage.NONE, 0.25)
 			b.pattern()
 			if b.random.randf() < bloom:
-				for flower: int in 3:
+				for flower: int in 2 if b.lite else 3:
 					var tip := Flora.aim(at, heading + flower * 120.0 + 60.0, b.vary(36, 22)) * Vector3(0, 0, -b.vary(0.036, 0.008))
 					b.stem([at, tip], 0.0008, 0.0012, Color("b87a80"), 3, b.drift, Color("f0e4e0"))
 					if flower == 2:
