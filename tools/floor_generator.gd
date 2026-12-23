@@ -8,6 +8,7 @@ class_name FloorGenerator
 ## The same data always gives the same bytes, so a rebuild shows only real changes.
 
 const PROPS := "res://data/props.json"
+const MORE_PROPS := "res://data/props/" # One file for each floor that has its own.
 const FLOORS := "res://data/floors/"
 const SCHEMAS := "res://data/schema/"
 const PROP_SCENES := "res://game/props/generated/"
@@ -105,8 +106,19 @@ func build_floors() -> Dictionary[String, String]:
 
 
 func _load_props() -> void:
-	_props = _read(PROPS, "props").get("props", {})
+	_props = _read(PROPS, "props").get("props", {}).duplicate()
+	for file: String in DirAccess.get_files_at(MORE_PROPS):
+		if file.get_extension() != "json":
+			continue
+		var more: Dictionary = _read(MORE_PROPS + file, "props").get("props", {})
+		for kind: String in more:
+			if _props.has(kind):
+				problems.append("%s: there is already a prop called %s" % [file, kind])
+			_props[kind] = more[kind]
 	for kind: String in _props:
+		var script: String = _props[kind].get("script", "")
+		if not script.is_empty() and not ResourceLoader.exists(script):
+			problems.append("props: %s: no script at %s" % [kind, script])
 		var scene: String = _props[kind].get("scene", "")
 		if not scene.is_empty() and not ResourceLoader.exists(scene):
 			problems.append("props.json: %s: no scene at %s" % [kind, scene])
@@ -160,13 +172,15 @@ func _check_wall(where: String, wall: Dictionary, default_height: float) -> void
 
 
 func _check_material(where: String, id: String) -> void:
-	if not ResourceLoader.exists(Blocks.MATERIAL_DIR + id + ".tres"):
+	if not id.begins_with("#") and not ResourceLoader.exists(Blocks.MATERIAL_DIR + id + ".tres"):
 		problems.append("%s: no material called %s" % [where, id])
 
 
 func _build_prop(kind: String, prop: Dictionary) -> Node3D:
 	var root := StaticBody3D.new()
 	root.name = kind.to_pascal_case()
+	if prop.has("script"):
+		root.set_script(load(prop.script))
 	var number := 0
 	for box: Dictionary in prop.get("boxes", []):
 		number += 1
@@ -233,6 +247,12 @@ func _build_floor(data: Dictionary) -> Node3D:
 			if prop.has("yaw_vary"): # From the name, so a rebuild never moves anything.
 				turn += prop.yaw_vary * (float(String(copy.name).md5_text().left(4).hex_to_int()) / 0x7fff - 1.0)
 			node.rotation.y = deg_to_rad(snappedf(turn, 0.1))
+			if prop.has("scale"):
+				node.scale = Vector3.ONE * float(prop.scale)
+			for key: String in prop.get("set", {}):
+				if not key in node:
+					problems.append("%s: %s has no value called %s" % [data.id, prop.id, key])
+				node.set(key, prop.set[key])
 			props.add_child(node)
 	var lights := _group(root, "Lights")
 	for light: Dictionary in data.get("lights", []):
@@ -371,17 +391,31 @@ func _span(body: StaticBody3D, id: String, from: float, to: float, bottom: float
 
 
 func _build_light(parent: Node3D, light: Dictionary, copy: Dictionary) -> void:
-	var node := OmniLight3D.new()
+	var node: Light3D
+	var reach := float(light.get("range", 6.0))
+	if light.has("spot"):
+		var spot := SpotLight3D.new()
+		spot.spot_angle = light.spot
+		spot.spot_range = reach
+		spot.spot_attenuation = 0.8
+		spot.rotation = Vector3(deg_to_rad(light.get("pitch", -90.0)), deg_to_rad(light.get("yaw", 0.0)), 0)
+		node = spot
+	else:
+		var omni := OmniLight3D.new()
+		omni.omni_range = reach
+		omni.omni_attenuation = 0.8
+		node = omni
+	var drop := LIGHT_DROP if light.get("panel", true) else 0.0
 	node.name = copy.name
-	node.position = Vector3(copy.at.x, light.y - LIGHT_DROP, copy.at.y)
+	node.position = Vector3(copy.at.x, light.y - drop, copy.at.y)
 	node.light_color = Color(String(light.color)) if light.has("color") else Color(1.0, 0.95, 0.87)
 	node.light_energy = light.get("energy", 1.0) * LIGHT_ENERGY
-	node.omni_range = light.get("range", 6.0)
-	node.omni_attenuation = 0.8
 	node.light_size = 0.3
 	node.light_specular = 0.0 # Or windows would mirror it as a white disc.
 	node.light_bake_mode = Light3D.BAKE_STATIC # On baked floors it costs nothing to draw.
 	parent.add_child(node)
+	if not light.get("panel", true):
+		return
 	var size := Vector3(light.size[0], 0.04, light.size[1])
 	_box(node, "Panel", size, Vector3(0, LIGHT_DROP, 0), light.get("material", "light_panel"), false)
 
@@ -428,7 +462,11 @@ func _part(root: Node3D, id: String, part: Dictionary) -> void:
 	var at := _vector(part.at) + Vector3.UP * size.y / 2.0
 	var solid: bool = part.get("solid", true)
 	var first := root.get_child_count()
-	if part.get("shape", "box") == "cylinder":
+	var shape: String = part.get("shape", "box")
+	if shape in ["lathe", "sphere", "tube", "prism"]:
+		_mesh(root, id, "%s %s %s %s" % [shape, size, part.get("points", []), part.material], at,
+				_turned_mesh.bind(shape, part, size))
+	elif part.get("shape", "box") == "cylinder":
 		_mesh(root, id, "cylinder %s %s" % [size, part.material], at,
 				Blocks.cylinder_mesh.bind(size, part.material))
 	elif part.has("radius"):
@@ -442,6 +480,32 @@ func _part(root: Node3D, id: String, part: Dictionary) -> void:
 	if part.has("turn"):
 		for i: int in range(first, root.get_child_count()):
 			(root.get_child(i) as Node3D).rotation_degrees = _vector(part.turn)
+
+
+## The shapes with points. Points count from the bottom middle of the part.
+func _turned_mesh(shape: String, part: Dictionary, size: Vector3) -> Mesh:
+	var material := Blocks.material(part.material)
+	var points: Array = part.get("points", [])
+	var down := size.y / 2.0
+	var mesh: ArrayMesh
+	match shape:
+		"sphere":
+			mesh = Shapes.sphere(size, material, int(part.get("sides", 20)))
+		"tube":
+			var path := PackedVector3Array()
+			for point: Array in points:
+				path.append(_vector(point) + Vector3.DOWN * down)
+			mesh = Shapes.tube(path, float(part.get("radius", 0.01)), material, int(part.get("sides", 8)))
+		_:
+			var outline := PackedVector2Array()
+			for point: Array in points:
+				outline.append(_point(point) + Vector2(0, -down))
+			if shape == "lathe":
+				mesh = Shapes.lathe(outline, material, int(part.get("sides", 24)))
+			else:
+				mesh = Shapes.prism(outline, size.z, material)
+	mesh.lightmap_unwrap(Transform3D.IDENTITY, MERGED_TEXEL)
+	return mesh
 
 
 func _box(parent: Node3D, id: String, size: Vector3, at: Vector3, material: String, solid := true) -> void:

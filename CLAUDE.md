@@ -30,6 +30,9 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - To replace a grey-box prop with a finished model, give its entry in `data/props.json` a `scene`.
 - After changing a floor or `data/props.json`, run `scripts/bake FLOOR` for each floor affected and commit `lit.tscn`, `light.lmbake`, `light.exr` and `light.exr.import`. Until then the game warns and shows that floor without baked light. Changing only a material's color doesn't trigger the warning, but the bounced light will be out of date.
 - Prop shapes in `data/props.json` can be boxes, cylinders or rounded boxes. Give a prop with many small parts `"merge": true` so it draws as one mesh. Props made from downloaded models are small scenes in `game/props/`.
+- A floor with many props of its own keeps them in `data/props/<floor>.json`, in the same format as `data/props.json`.
+- Other shapes are `lathe` (spun outline), `sphere`, `tube` (bar along a path) and `prism` (cut-out outline). A material can also be plain paint written in place, such as `"#a03020 r0.3 m1 g2"`: roughness, metal and glow.
+- A prop's `script` adds moving and usable parts to its boxes. In floor data, `set` gives one copy its own exported values.
 - Plan coordinates are `[x, z]` in meters. +x is east, +z is south, and the elevator cab is at `[0, 0]`. Every floor leaves the same elevator opening in its wall at z = 1.3.
 
 ## City
@@ -43,6 +46,7 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - `game/core/` is the shared machinery, `game/stations/` holds activities, and `game/dev/` holds the picture and benchmark drivers.
 - New activities extend `ActivityStation`, or `ScreenStation` if they have an interface on a screen. Don't write separate camera or input handling.
 - Things whose state should be remembered join the `persist` group and provide `capture()` and `restore(state)`.
+- `Hands.of(player).take(held)` gives the player something to carry. F uses it, Q puts it down, and other things can ask `Hands.has(self, "id")`. `Captions` shows subtitles and numbered answers.
 - Give every variable, argument and return value a type. Tabs for indentation.
 
 ## Magazines

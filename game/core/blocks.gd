@@ -4,8 +4,40 @@ class_name Blocks
 const MATERIAL_DIR := "res://art/materials/"
 
 
+static var _paints: Dictionary[String, StandardMaterial3D] = {}
+
+
+## A material from art/materials, or plain paint written as "#rrggbb" with any of
+## r0.4 (roughness), m1 (metal), g2 (glow) and a0.5 (see-through) after it.
 static func material(id: String) -> Material:
-	return load(MATERIAL_DIR + id + ".tres") as Material
+	return paint(id) if id.begins_with("#") else load(MATERIAL_DIR + id + ".tres") as Material
+
+
+static func paint(id: String) -> StandardMaterial3D:
+	if _paints.has(id):
+		return _paints[id]
+	var words := id.split(" ")
+	var result := StandardMaterial3D.new()
+	result.resource_name = id
+	result.albedo_color = Color(words[0])
+	result.roughness = 0.6
+	for word: String in words.slice(1):
+		var amount := word.substr(1).to_float()
+		match word[0]:
+			"r":
+				result.roughness = amount
+			"m":
+				result.metallic = amount
+			"g":
+				result.emission_enabled = true
+				result.emission = Color(words[0])
+				result.emission_energy_multiplier = amount
+			"a":
+				result.albedo_color.a = amount
+				result.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	result.set_scene_unique_id("paint_" + id.md5_text().left(10))
+	_paints[id] = result
+	return result
 
 
 static func box_mesh(size: Vector3, material_id: String) -> BoxMesh:

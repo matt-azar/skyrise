@@ -48,17 +48,36 @@
                 "shape": {
                   "enum": [
                     "box",
-                    "cylinder"
-                  ]
+                    "cylinder",
+                    "lathe",
+                    "sphere",
+                    "tube",
+                    "prism"
+                  ],
+                  "description": "lathe spins `points` of [radius, height]; tube follows [x, y, z] `points` with `radius`; prism cuts out [x, y] `points` as deep as size z."
                 },
                 "radius": {
                   "type": "number",
                   "minimum": 0.001,
-                  "description": "Rounds a box's edges."
+                  "description": "Rounds a box's edges, or is a tube's thickness."
                 },
                 "turn": {
                   "$ref": "#/$defs/vector",
                   "description": "Degrees about x, y and z, around the shape's middle."
+                },
+                "points": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "description": "Counted from the bottom middle of the part. Keep them inside `size`."
+                },
+                "sides": {
+                  "type": "integer",
+                  "minimum": 3
                 }
               }
             }
@@ -83,6 +102,10 @@
           "merge": {
             "type": "boolean",
             "description": "Draws all the boxes as one mesh. Use it for props with many small parts."
+          },
+          "script": {
+            "type": "string",
+            "description": "A script for the prop's root, which can add moving and usable parts."
           }
         }
       }

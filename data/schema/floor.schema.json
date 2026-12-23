@@ -85,6 +85,8 @@
           "y": { "type": "number" },
           "yaw": { "type": "number", "description": "Degrees, counter-clockwise from above. 0 faces south (+Z)." },
           "yaw_vary": { "type": "number", "description": "Turns each copy by up to this many degrees either way." },
+          "scale": { "type": "number", "minimum": 0.01 },
+          "set": { "type": "object", "description": "Exported values of the prop's script for this copy." },
           "repeat": { "$ref": "#/$defs/repeat" }
         }
       }
@@ -104,6 +106,10 @@
           "energy": { "type": "number", "minimum": 0 },
           "range": { "type": "number", "minimum": 0.1 },
           "color": { "type": "string", "pattern": "^#[0-9a-f]{6}$", "description": "Warm white unless given." },
+          "panel": { "type": "boolean", "description": "False for a light with no panel, exactly at `y`." },
+          "spot": { "type": "number", "minimum": 1, "description": "Makes a spotlight this many degrees from its middle to its edge." },
+          "pitch": { "type": "number", "description": "Where a spotlight points: -90 is straight down." },
+          "yaw": { "type": "number" },
           "material": { "$ref": "#/$defs/material", "description": "What the panel is made of. light_panel unless given." },
           "repeat": { "$ref": "#/$defs/repeat" }
         }
