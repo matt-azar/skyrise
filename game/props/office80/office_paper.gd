@@ -12,6 +12,7 @@ var _paper: MeshInstance3D
 var _sheet: SubViewport
 var _data: Dictionary = {}
 var _page := 0
+var _raised: MeshInstance3D
 
 
 ## Makes a sheet to hand to `Hands.of(player).take`.
@@ -41,6 +42,8 @@ static func size_of(sheet: Dictionary) -> Vector2:
 
 ## A page as a lit material, for showing sheets in trays and machines.
 static func page_material(holder: Node, sheet: Dictionary, page := 0) -> StandardMaterial3D:
+	if Office80Sheets.is_special(sheet):
+		return Office80Sheets.page_material(holder, sheet, page)
 	var drawing := SubViewport.new()
 	drawing.size = DocumentPage.pixels(sheet)
 	drawing.disable_3d = true
@@ -82,20 +85,19 @@ func use(by: Player) -> void:
 	super(by)
 	if player == null:
 		return
-	# Hands hide what is carried during an activity, so hold the page up apart.
+	# Hands hide what is carried during an activity, so hold a page up apart.
 	var shape := size_of(_data)
 	var away := maxf(shape.y, shape.x / 1.6) * 0.56 / tan(deg_to_rad(Settings.field_of_view) / 2.0)
-	_paper.top_level = true
-	_paper.reparent(by.camera)
-	_paper.top_level = false
-	_paper.transform = Transform3D(Basis.IDENTITY, Vector3(0, 0, -away))
+	_raised = MeshInstance3D.new()
+	_raised.mesh = _paper.mesh
+	_raised.position.z = -away
+	_raised.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	by.camera.add_child(_raised)
 
 
 func _finish() -> void:
-	if _paper.get_parent() != self and is_instance_valid(_paper):
-		_paper.reparent(self)
-		_paper.rotation = Vector3(-PI / 2.0, 0, 0)
-		_paper.position = Vector3.UP * 0.003
+	if is_instance_valid(_raised):
+		_raised.queue_free()
 
 
 func _station_input(event: InputEvent) -> void:
@@ -110,13 +112,9 @@ func _station_input(event: InputEvent) -> void:
 	if next >= 0 and next < (_data.pages as Array).size():
 		_page = next
 		_draw_page()
-		Sounds.play(by_player(), "page", Vector3.ZERO, -10.0, randf_range(0.95, 1.05))
+		Sounds.play(player, "page", Vector3.ZERO, -10.0, randf_range(0.95, 1.05))
 	elif event.is_action_pressed(&"interact"):
 		leave()
-
-
-func by_player() -> Node3D:
-	return player
 
 
 func _draw_page() -> void:
