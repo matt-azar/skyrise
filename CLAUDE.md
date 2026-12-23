@@ -33,6 +33,7 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - A floor with many props of its own keeps them in `data/props/<floor>.json`, in the same format as `data/props.json`.
 - Other shapes are `lathe` (spun outline), `sphere`, `tube` (bar along a path) and `prism` (cut-out outline). A material can also be plain paint written in place, such as `"#a03020 r0.3 m1 g2"`: roughness, metal and glow.
 - A prop's `script` adds moving and usable parts to its boxes. In floor data, `set` gives one copy its own exported values.
+- A room's `slope` ramps its floor down, for raked seating or a sunken end. Props stand on the ramp by themselves. Walls beside it need a `bottom` below 0.
 - Plan coordinates are `[x, z]` in meters. +x is east, +z is south, and the elevator cab is at `[0, 0]`. Every floor leaves the same elevator opening in its wall at z = 1.3.
 
 ## City

@@ -23,6 +23,8 @@ static func _check(
 		problems.append("%s: expected one of %s" % [at, schema.enum])
 	if (value is float or value is int) and value < schema.get("minimum", -INF):
 		problems.append("%s: below %s" % [at, schema.minimum])
+	if (value is float or value is int) and value > schema.get("maximum", INF):
+		problems.append("%s: above %s" % [at, schema.maximum])
 	if value is String and schema.has("pattern"):
 		if RegEx.create_from_string(schema.pattern).search(value) == null:
 			problems.append("%s: '%s' does not match %s" % [at, value, schema.pattern])

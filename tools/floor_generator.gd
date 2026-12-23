@@ -107,7 +107,8 @@ func build_floors() -> Dictionary[String, String]:
 
 func _load_props() -> void:
 	_props = _read(PROPS, "props").get("props", {}).duplicate()
-	for file: String in DirAccess.get_files_at(MORE_PROPS):
+	var more_files := DirAccess.get_files_at(MORE_PROPS) if DirAccess.dir_exists_absolute(MORE_PROPS) else PackedStringArray()
+	for file: String in more_files:
 		if file.get_extension() != "json":
 			continue
 		var more: Dictionary = _read(MORE_PROPS + file, "props").get("props", {})
@@ -242,7 +243,7 @@ func _build_floor(data: Dictionary) -> Node3D:
 		for copy: Dictionary in _copies(prop):
 			var node := _instance(path)
 			node.name = copy.name
-			node.position = Vector3(copy.at.x, prop.get("y", 0.0), copy.at.y)
+			node.position = Vector3(copy.at.x, ground_at(data.rooms, copy.at) + prop.get("y", 0.0), copy.at.y)
 			var turn := float(prop.get("yaw", 0.0))
 			if prop.has("yaw_vary"): # From the name, so a rebuild never moves anything.
 				turn += prop.yaw_vary * (float(String(copy.name).md5_text().left(4).hex_to_int()) / 0x7fff - 1.0)
@@ -272,18 +273,64 @@ func _build_room(parent: Node3D, room: Dictionary, default_height: float) -> voi
 	body.name = String(room.id).to_pascal_case()
 	body.position = Vector3((rect[0] + rect[2]) / 2.0, 0, (rect[1] + rect[3]) / 2.0)
 	parent.add_child(body)
-	_box(body, "Floor", size, Vector3(0, -SLAB / 2.0, 0), room.floor)
+	if room.has("slope"):
+		_build_slope(body, room)
+	else:
+		_box(body, "Floor", size, Vector3(0, -SLAB / 2.0, 0), room.floor)
 	_box(body, "Ceiling", size, Vector3(0, height + SLAB / 2.0, 0), room.ceiling)
+
+
+## A level part, a ramp and a lower level part. Parts with no length are left out.
+func _build_slope(body: StaticBody3D, room: Dictionary) -> void:
+	var rect: Array = room.rect
+	var slope: Dictionary = room.slope
+	var across: bool = slope.axis == "x"
+	var first: float = rect[0] if across else rect[1]
+	var last: float = rect[2] if across else rect[3]
+	var wide: float = rect[3] - rect[1] if across else rect[2] - rect[0]
+	var top: float = slope.from
+	var foot: float = slope.to
+	var drop: float = slope.drop
+	var down := signf(foot - top)
+	var middle := (first + last) / 2.0
+	for part: Array in [["Floor", first if down > 0 else last, top, 0.0], ["FloorLow", foot, last if down > 0 else first, -drop]]:
+		var length := absf(part[2] - part[1])
+		if length > 0.001:
+			var center: float = (part[1] + part[2]) / 2.0 - middle
+			_box(body, part[0], Vector3(length, SLAB, wide) if across else Vector3(wide, SLAB, length),
+					Vector3(center, part[3] - SLAB / 2.0, 0) if across else Vector3(0, part[3] - SLAB / 2.0, center), room.floor)
+	var run := absf(foot - top)
+	var angle := atan2(drop, run)
+	var long := Vector2(run, drop).length()
+	var basis := Basis(Vector3.BACK, -down * angle) if across else Basis(Vector3.RIGHT, down * angle)
+	var half := (top + foot) / 2.0 - middle
+	var at := (Vector3(half, -drop / 2.0, 0) if across else Vector3(0, -drop / 2.0, half)) + basis * Vector3.DOWN * SLAB / 2.0
+	var before := body.get_child_count()
+	_box(body, "FloorSlope", Vector3(long, SLAB, wide) if across else Vector3(wide, SLAB, long), at, room.floor)
+	for i: int in range(before, body.get_child_count()):
+		(body.get_child(i) as Node3D).basis = basis
+
+
+## The height of the floor at a point on the plan: 0, or less on a slope.
+static func ground_at(rooms: Array, at: Vector2) -> float:
+	for room: Dictionary in rooms:
+		var rect: Array = room.rect
+		if room.has("slope") and at.x >= rect[0] and at.x <= rect[2] and at.y >= rect[1] and at.y <= rect[3]:
+			var slope: Dictionary = room.slope
+			var along := at.x if slope.axis == "x" else at.y
+			return -float(slope.drop) * clampf(inverse_lerp(slope.from, slope.to, along), 0.0, 1.0)
+	return 0.0
 
 
 ## Makes shiny things in a room mirror that room instead of the sky.
 func _build_reflection(parent: Node3D, room: Dictionary, default_height: float) -> void:
 	var rect: Array = room.rect
 	var height := float(room.get("height", default_height))
+	var low: float = -room.slope.drop if room.has("slope") else 0.0
 	var probe := ReflectionProbe.new()
 	probe.name = String(room.id).to_pascal_case()
-	probe.position = Vector3((rect[0] + rect[2]) / 2.0, height / 2.0, (rect[1] + rect[3]) / 2.0)
-	probe.size = Vector3(rect[2] - rect[0], height, rect[3] - rect[1]) + Vector3.ONE * 0.3
+	probe.position = Vector3((rect[0] + rect[2]) / 2.0, (height + low) / 2.0, (rect[1] + rect[3]) / 2.0)
+	probe.size = Vector3(rect[2] - rect[0], height - low, rect[3] - rect[1]) + Vector3.ONE * 0.3
 	probe.box_projection = true
 	probe.blend_distance = 0.2
 	probe.max_distance = 60.0
@@ -307,6 +354,7 @@ func _build_wall(parent: Node3D, wall: Dictionary, default_height: float, basebo
 	# Run past each end so corners meet, just short of the next wall's face.
 	var cursor := -thickness / 2.0 + 0.002
 	var number := 0
+	var bottom := float(wall.get("bottom", 0.0))
 	for opening: Dictionary in _openings(wall, length):
 		var id := String(opening.id).to_pascal_case()
 		var width := float(opening.width)
@@ -314,8 +362,8 @@ func _build_wall(parent: Node3D, wall: Dictionary, default_height: float, basebo
 		var sill := float(opening.get("sill", 0.0))
 		var top := sill + float(opening.height)
 		number += 1
-		_span(body, "Part%d" % number, cursor, middle - width / 2.0, 0.0, height, thickness, material)
-		_span(body, id + "Below", middle - width / 2.0, middle + width / 2.0, 0.0, sill, thickness, material)
+		_span(body, "Part%d" % number, cursor, middle - width / 2.0, bottom, height, thickness, material)
+		_span(body, id + "Below", middle - width / 2.0, middle + width / 2.0, bottom, sill, thickness, material)
 		_span(body, id + "Above", middle - width / 2.0, middle + width / 2.0, top, height, thickness, material)
 		cursor = middle + width / 2.0
 		if opening.kind == "door":
@@ -334,9 +382,9 @@ func _build_wall(parent: Node3D, wall: Dictionary, default_height: float, basebo
 			if sill > 0.0:
 				_box(body, id + "Sill", Vector3(width, SILL.x, thickness + 2.0 * SILL.y),
 						Vector3(middle, sill + SILL.x / 2.0, 0), "sill", false)
-	_span(body, "Part%d" % (number + 1), cursor, length + thickness / 2.0 - 0.002, 0.0, height,
+	_span(body, "Part%d" % (number + 1), cursor, length + thickness / 2.0 - 0.002, bottom, height,
 			thickness, material)
-	if not baseboard.is_empty():
+	if not baseboard.is_empty() and bottom >= 0.0:
 		_build_baseboard(body, wall, length, thickness, baseboard)
 
 

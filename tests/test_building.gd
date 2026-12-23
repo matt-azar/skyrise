@@ -25,8 +25,8 @@ func _check_reachable(stop: Dictionary) -> void:
 	game.elevator.open_doors()
 	await wait_until(game.elevator.is_open, 5.0, "the elevator doors")
 	await physics_frames(2)
-	var reached := _flood(Building.elevation(int(stop.level)))
 	var data := Building.read_json("res://data/floors/%s.json" % stop.floor)
+	var reached := _flood(Building.elevation(int(stop.level)), data.rooms)
 	for room: Dictionary in data.rooms:
 		var rect: Array = room.rect
 		var inside := 0
@@ -56,7 +56,7 @@ func _check_reachable(stop: Dictionary) -> void:
 
 
 ## Walks a grid from the elevator cab, testing the player's size at each step.
-func _flood(height: float) -> Dictionary[Vector2i, bool]:
+func _flood(height: float, rooms: Array) -> Dictionary[Vector2i, bool]:
 	var shape := CylinderShape3D.new()
 	shape.radius = Player.RADIUS
 	shape.height = 1.6
@@ -72,7 +72,8 @@ func _flood(height: float) -> Dictionary[Vector2i, bool]:
 			var next := cell + step
 			if reached.has(next) or next.length() * CELL > 40.0:
 				continue
-			query.transform.origin = Vector3(next.x * CELL, height + 0.95, next.y * CELL)
+			var at := Vector2(next) * CELL
+			query.transform.origin = Vector3(at.x, height + FloorGenerator.ground_at(rooms, at) + 0.95, at.y)
 			if space.intersect_shape(query, 1).is_empty():
 				reached[next] = true
 				edge.append(next)

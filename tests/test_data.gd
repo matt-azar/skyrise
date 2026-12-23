@@ -68,6 +68,32 @@ func test_rebuild_keeps_hand_edits() -> void:
 		scene.free()
 
 
+func test_sloped_floors_match_the_ground_props_stand_on() -> void:
+	var cases: Array[Dictionary] = [
+		{"axis": "z", "from": 4.5, "to": -8.5, "drop": 1.6},
+		{"axis": "z", "from": -10.0, "to": 6.0, "drop": 0.8},
+		{"axis": "x", "from": 10.0, "to": 18.0, "drop": 1.0},
+		{"axis": "x", "from": 20.0, "to": 8.0, "drop": 2.0},
+	]
+	for slope: Dictionary in cases:
+		var room := {"id": "ramp", "rect": [8.0, -15.0, 20.0, 8.5], "floor": "carpet", "ceiling": "ceiling", "slope": slope}
+		var generator := FloorGenerator.new()
+		var made := Node3D.new()
+		generator._build_room(made, room, 6.0)
+		add_child(made)
+		await physics_frames(2)
+		var space := made.get_world_3d().direct_space_state
+		for x: float in [8.5, 11.0, 14.0, 17.0, 19.5]:
+			for z: float in [-14.0, -9.0, -3.0, 2.0, 8.0]:
+				var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(x, 1, z), Vector3(x, -5, z)))
+				check(not hit.is_empty(), "a hole at %s, %s" % [x, z])
+				if not hit.is_empty():
+					var height: float = hit.position.y
+					check(absf(height - FloorGenerator.ground_at([room], Vector2(x, z))) < 0.002,
+							"%s: the floor at %s, %s is at %.3f" % [slope, x, z, height])
+		made.free()
+
+
 func _write(path: String, text: String) -> void:
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	file.store_string(text)

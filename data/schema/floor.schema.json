@@ -22,6 +22,18 @@
           "id": { "$ref": "#/$defs/id" },
           "rect": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" }, "description": "[west, north, east, south]" },
           "height": { "type": "number", "minimum": 2.3 },
+          "slope": {
+            "type": "object",
+            "description": "A ramp down from height 0. The floor is level before `from` and `drop` meters lower after `to`. Props stand on it by themselves; walls beside it need a `bottom`.",
+            "additionalProperties": false,
+            "required": ["axis", "from", "to", "drop"],
+            "properties": {
+              "axis": { "enum": ["x", "z"] },
+              "from": { "type": "number" },
+              "to": { "type": "number" },
+              "drop": { "type": "number", "minimum": 0.05 }
+            }
+          },
           "floor": { "$ref": "#/$defs/material" },
           "ceiling": { "$ref": "#/$defs/material" }
         }
@@ -39,6 +51,7 @@
           "from": { "$ref": "#/$defs/point" },
           "to": { "$ref": "#/$defs/point" },
           "height": { "type": "number", "minimum": 0.1 },
+          "bottom": { "type": "number", "maximum": 0, "description": "How far below 0 the wall reaches, beside a sloped floor." },
           "thickness": { "type": "number", "minimum": 0.02 },
           "material": { "$ref": "#/$defs/material" },
           "windows": {
