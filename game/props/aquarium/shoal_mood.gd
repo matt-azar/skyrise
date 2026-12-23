@@ -51,6 +51,10 @@ func tick(delta: float) -> void:
 		scare.left -= delta
 	if not scares.is_empty() and scares[0].left <= 0.0:
 		scares.remove_at(0)
+	# Food comes to rest on the rocks, where they can reach it.
+	var bed := ShoalBed.of(_tank)
+	for morsel: Morsel in _tank.morsels:
+		morsel.at.y = maxf(morsel.at.y, bed.top(morsel.at.x, morsel.at.z) + 0.04)
 	hunters = PackedVector3Array()
 	for kind: String in hunts:
 		hunters.append_array(hunts[kind])

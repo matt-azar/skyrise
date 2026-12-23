@@ -49,6 +49,7 @@ func test_aquarium_fish_come_to_food() -> void:
 	var morsel := tank.morsels[0]
 	for step: int in 400:
 		tank._process(0.05)
+		ShoalMood.of(tank)._frame = -1
 		for shoal: Shoal in _shoals(tank):
 			shoal._process(0.05)
 	check(morsel.bites < Morsel.BITES / 2, "only %d bites were taken" % (Morsel.BITES - morsel.bites))
