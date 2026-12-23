@@ -74,9 +74,9 @@ func _init(new_style: String, seed_number: int) -> void:
 	_bumps.seed = seed_number
 	_bumps.frequency = 1.0
 	_tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var trunk := _bend(TRUNKS[style], 0.006, 7)
+	var trunk := _bend(TRUNKS[style], 0.006, 5)
 	var thick := THICK[style]
-	_limb(trunk, thick, 0.0075, 18, 0.2)
+	_limb(trunk, thick, 0.0075, 14, 0.2)
 	_grow_roots(trunk[0], thick)
 	for pad: Array in PADS[style]:
 		_grow_pad(trunk, thick, pad)
@@ -92,7 +92,7 @@ func _grow_roots(base: Vector3, thick: float) -> void:
 		var long := thick * _random.randf_range(1.7, 2.7)
 		var side := way.cross(Vector3.UP) * _random.randf_range(-0.012, 0.012)
 		_limb(_bend([base + way * thick * 0.35 + Vector3.UP * (0.03 + thick * 0.75), base + way * thick * 0.95 + Vector3.UP * (0.03 + thick * 0.24),
-				base + way * long * 0.75 + side + Vector3.UP * 0.031, base + way * long + side * 1.6 + Vector3.UP * 0.012], 0.0, 4), thick * 0.4, thick * 0.12, 8, 0.12)
+				base + way * long * 0.75 + side + Vector3.UP * 0.031, base + way * long + side * 1.6 + Vector3.UP * 0.012], 0.0, 4), thick * 0.4, thick * 0.12, 7, 0.12)
 
 
 func _grow_pad(trunk: PackedVector3Array, thick: float, pad: Array) -> void:
@@ -110,7 +110,7 @@ func _grow_pad(trunk: PackedVector3Array, thick: float, pad: Array) -> void:
 		var dip := 0.35 if style == "pine" or style == "cascade" else -0.1
 		var limb := _bend([from, from.lerp(center, 0.33) + side + Vector3.UP * 0.012, from.lerp(center, 0.68) - side - Vector3.UP * 0.02 * dip,
 				center - Vector3.UP * radii.y * 0.25 + out * radii.x * 0.3], 0.004, 5)
-		_limb(limb, size, 0.0032, 9, 0.14)
+		_limb(limb, size, 0.0032, 7, 0.14)
 	for i: int in 6: # Twigs that carry the pad.
 		var way := turn * Vector3(cos(TAU * i / 6.0 + 0.4) * radii.x, 0, sin(TAU * i / 6.0 + 0.4) * radii.z) * 0.74
 		_limb(PackedVector3Array([center - way * 0.12 - Vector3.UP * radii.y * 0.3, center + way * 0.45 - Vector3.UP * radii.y * 0.16, center + way + Vector3.UP * radii.y * 0.1]), 0.0032, 0.0012, 5, 0.0)
@@ -139,9 +139,9 @@ func _make_leaves() -> void:
 	var grown := Flora.new(3)
 	match style:
 		"pine":
-			for i: int in 20:
-				var rise := lerpf(78.0, 6.0, sqrt(i / 19.0))
-				grown.leaf(Flora.aim(Vector3.ZERO, i * 137.5, rise), grown.vary(0.027, 0.003), 0.0042, 0.0, grown.shade(leaf_color, 0.12), tip, [1.0, 0.25], 5.0, 0.3)
+			for i: int in 16:
+				var rise := lerpf(78.0, 6.0, sqrt(i / 15.0))
+				grown.leaf(Flora.aim(Vector3.ZERO, i * 137.5, rise), grown.vary(0.027, 0.003), 0.0048, 0.0, grown.shade(leaf_color, 0.12), tip, [1.0, 0.25], 5.0, 0.3)
 			one.leaf(Flora.aim(Vector3.ZERO, 0.0), 0.026, 0.0026, 4.0, tip, Color(0, 0, 0, 0), [1.0, 0.2])
 			one.leaf(Flora.aim(Vector3.ZERO, 14.0), 0.025, 0.0026, 4.0, tip, Color(0, 0, 0, 0), [1.0, 0.2])
 		"windswept":
@@ -149,7 +149,7 @@ func _make_leaves() -> void:
 				grown.leaf(Flora.aim(Vector3(0, -0.004, 0), i * 137.5, lerpf(82.0, 14.0, sqrt(i / 8.0))), grown.vary(0.03, 0.005), 0.0125, 18.0, grown.shade(leaf_color, 0.14), tip, [0.5, 1.0, 0.0], 24.0, 0.3)
 			one.leaf(Flora.aim(Vector3.ZERO, 0.0), 0.02, 0.008, 10.0, tip, Color(0, 0, 0, 0), [0.5, 1.0, 0.0])
 		"cascade":
-			_oval_leaves(grown, 9, leaf_color, tip)
+			_oval_leaves(grown, 8, leaf_color, tip)
 			one.leaf(Flora.aim(Vector3.ZERO, 0.0), 0.017, 0.009, 14.0, tip, Color(0, 0, 0, 0), [0.4, 1.0, 0.0])
 			var flowering := Flora.new(8)
 			_oval_leaves(flowering, 5, leaf_color, tip)
@@ -158,9 +158,9 @@ func _make_leaves() -> void:
 			flowering.blob(Vector3(0, 0.0125, 0), Vector3.ONE * 0.0022, Color("8a2f4f"), 3, 4)
 			bloom = flowering.mesh(Flora.material(0.3))
 		"maple":
-			for i: int in 7:
+			for i: int in 5:
 				var paint := grown.shade(leaf_color.lerp(tip, grown.random.randf() * 0.7), 0.1)
-				grown.leaf(Flora.aim(Vector3(0, grown.random.randf() * 0.008, 0), i * 137.5, lerpf(60.0, 2.0, sqrt(i / 6.0))), grown.vary(0.029, 0.004), 0.031, 26.0, paint, paint.lightened(0.12), [0.12, 1.0, 0.34, 0.0], 8.0, 0.4)
+				grown.leaf(Flora.aim(Vector3(0, grown.random.randf() * 0.008, 0), i * 137.5, lerpf(60.0, 2.0, sqrt(i / 4.0))), grown.vary(0.032, 0.004), 0.035, 26.0, paint, paint.lightened(0.12), [0.12, 1.0, 0.34, 0.0], 8.0, 0.4)
 			one.leaf(Flora.aim(Vector3.ZERO, 0.0), 0.026, 0.028, 14.0, leaf_color.lerp(tip, 0.5), Color(0, 0, 0, 0), [0.12, 1.0, 0.34, 0.5, 0.0], 8.0)
 	tuft = grown.mesh(Flora.material(0.3 if style == "maple" else 0.4))
 	litter = one.mesh(Flora.material(0.25, 0.0, 0.0))

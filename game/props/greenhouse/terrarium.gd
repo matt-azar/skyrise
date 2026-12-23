@@ -13,6 +13,8 @@ const HOUSE := Vector2(0.13, -0.045)
 const HOUSE_TURN := -0.42
 const DIAL := Vector3(0.17, 0.682, 0.306)
 const CRANK := Vector3(0.33, 0.682, 0.306)
+## The smallest things are not drawn from farther off than this.
+const SEEN_FROM := 9.0
 const VISITS_A_MOVE := 3
 ## Where the coat hangs, a little farther on every few visits, and its turn.
 const POSTS: Array[Array] = [
@@ -215,8 +217,8 @@ func _hang() -> void:
 func _make_country() -> void:
 	_ground = ShaderMaterial.new()
 	_ground.shader = load("res://game/props/greenhouse/tiny_ground.gdshader") as Shader
-	const COLUMNS := 92
-	const ROWS := 60
+	const COLUMNS := 72
+	const ROWS := 46
 	var points := PackedVector3Array()
 	for row: int in ROWS:
 		for column: int in COLUMNS:
@@ -251,7 +253,7 @@ func _make_country() -> void:
 		var tall := plants.random.randf_range(0.007, 0.014)
 		plants.stem([at, at + Vector3.UP * tall], 0.0012, 0.001, Color("e6dfca"), 5)
 		plants.blob(at + Vector3.UP * tall, Vector3(0.0042, 0.0026, 0.0042), Color("b4552f"), 4, 7)
-	part(plants.mesh(_ground), Vector3.ZERO)
+	part(plants.mesh(_ground), Vector3.ZERO).visibility_range_end = SEEN_FROM
 	for rock: Array in [[Vector2(-0.09, 0.19), 0.028, 3], [Vector2(-0.055, 0.215), 0.014, 5], [Vector2(0.33, 0.06), 0.032, 6], [Vector2(-0.34, 0.02), 0.024, 9]]:
 		var place: Vector2 = rock[0]
 		var size: float = rock[1]
@@ -312,7 +314,7 @@ func _make_house() -> void:
 	for z: float in [-0.004, 0.0, 0.004]:
 		frame.bar(case_at + Vector3(-0.006, 0.0095 if z == 0.0 else 0.0065, z), case_at + Vector3(0.006, 0.0095 if z == 0.0 else 0.0065, z), 0.0004, "#3f6b5c r0.45 m0.35")
 	frame.box(Vector3(0.0115, 0.0008, 0.0075), case_at + Vector3.UP * 0.0019, "#4a6a2a r0.95")
-	part(frame.finish(), Vector3.ZERO, house)
+	part(frame.finish(), Vector3.ZERO, house).visibility_range_end = SEEN_FROM
 	# Made large and shrunk, since meshes this small would lose their triangles.
 	ball(0.1, case_at + Vector3(0.0014, 0.0034, 0.0006), "#fff0c8 g6", house).scale = Vector3.ONE * 0.0065
 	var plants := Flora.new(4)

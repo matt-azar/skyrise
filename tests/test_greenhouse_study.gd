@@ -85,7 +85,7 @@ func test_greenhouse_study_bonsai_is_clipped_and_grows_back() -> void:
 		var wood := floori(tree.wood.surface_get_array_len(0) / 3.0)
 		if tree.wood.surface_get_array_index_len(0) > 0:
 			wood = floori(tree.wood.surface_get_array_index_len(0) / 3.0)
-		check(leaves + wood < 24000, "%s has %d triangles of leaves and %d of wood" % [style, leaves, wood])
+		check(leaves + wood < 17000, "%s has %d triangles of leaves and %d of wood" % [style, leaves, wood])
 	var bonsai := _place("greenhouse_bonsai", self)
 	var cut: int = bonsai.call(&"clip", 0)
 	check(cut > 0, "nothing was clipped")
