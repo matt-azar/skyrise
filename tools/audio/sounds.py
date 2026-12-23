@@ -162,7 +162,7 @@ def greenhouse_type_return():
     return mix(1.5, (0, ring(2350, BELL, 1.2), 0.45), *ratchet, (0.72, decay(band(noise(0.08), 200, 1500), 0.03), 0.9))
 
 
-def greenhouse_drawer():
+def greenhouse_words_drawer():
     slide_ = shape(band(noise(0.4), 250, 2200), 0.08, 0.15) * 0.5
     return mix(0.65, (0, slide_, 0.8), (0.36, ring(180, WOOD, 0.2), 0.8), (0.37, decay(band(noise(0.05), 300, 2500), 0.02), 0.4))
 
@@ -202,7 +202,7 @@ def greenhouse_clink():
     return mix(0.6, (0, ring(1250, METAL, 0.5), 0.6), (0, decay(band(noise(0.04), 800, 5000), 0.01), 0.6))
 
 
-def greenhouse_plink():
+def greenhouse_words_plink():
     t = times(0.35)
     drop = np.sin(2 * np.pi * (900 * t + 1400 * t * t)) * np.exp(-t * 18)
     return room(mix(0.5, (0.0, decay(band(noise(0.02), 2000, 8000), 0.004), 0.3), (0.012, drop, 0.9)), 0.9, 0.3)
@@ -310,7 +310,7 @@ def greenhouse_leaves():
     return mix(0.7, *brushes)
 
 
-def greenhouse_words_drawer():
+def greenhouse_drawer():
     slide_noise = shape(band(noise(0.4), 180, 1500) * (0.6 + 1.5 * np.abs(band(noise(0.4), high=30))), 0.05, 0.12)
     return mix(0.7, (0, slide_noise, 0.8), (0.36, ring(210, WOOD, 0.16), 0.7), (0.36, decay(band(noise(0.06), 200, 1800), 0.02), 0.6), (0.02, ring(1900, METAL, 0.1), 0.06))
 
@@ -413,7 +413,7 @@ def greenhouse_ripple():
     return room(mix(0.6, (0, shape(band(noise(0.3), 400, 2600), 0.03, 0.2), 0.25), *parts), 0.6, 0.2)
 
 
-def greenhouse_words_plink():
+def greenhouse_plink():
     return room(mix(0.7, (0, ring(3150, GLASS, 0.2), 0.12), (0, decay(band(noise(0.06), 900, 5000), 0.03), 0.4),
                     (0.012, decay(sine(slide(620, 1500, 0.13, 0.6), 0.13), 0.07), 1.0),
                     (0.1, decay(sine(slide(980, 1800, 0.08), 0.08), 0.04), 0.3), (0.52, ring(1900, WOOD, 0.1), 0.05)), 1.0, 0.35)
