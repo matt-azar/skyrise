@@ -53,6 +53,7 @@ func _init(bed: GreenhouseBed, earth: Mesh, variety: int, reach: Vector3) -> voi
 	_tag_words.visibility_range_end = 4.0
 	spot = bed.handle("", reach, Vector3(0, reach.y / 2.0 - 0.06, 0), use, self)
 	spot.set_meta(GreenhouseCan.THIRSTY, func(_player: Player) -> void: soak())
+	spot.add_to_group(&"greenhouse_thirsty")
 
 
 ## Call once the bed is in the tree.

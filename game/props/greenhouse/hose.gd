@@ -142,8 +142,12 @@ func _wet() -> void:
 	var at: Vector3 = hit.position if not hit.is_empty() else camera.global_position + way * THROW
 	for plant: Node in get_tree().get_nodes_in_group(THIRSTY):
 		var spot := plant as Node3D
-		if spot != null and spot.has_method(&"water") and spot.global_position.distance_to(at) < SPLASH + 0.3:
+		if spot == null or spot.global_position.distance_to(at) > SPLASH + 0.3:
+			continue
+		if spot.has_method(&"water"):
 			spot.call(&"water", _taker)
+		elif spot.has_meta(GreenhouseCan.THIRSTY):
+			(spot.get_meta(GreenhouseCan.THIRSTY) as Callable).call(_taker)
 
 
 func _exit_tree() -> void:

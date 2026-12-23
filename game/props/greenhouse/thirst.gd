@@ -31,6 +31,7 @@ func _init(new_noun: String, otherwise: String, action: Callable) -> void:
 
 
 func _ready() -> void:
+	add_to_group(&"greenhouse_thirsty")
 	var watch := GreenhouseCanWatch.of(self)
 	watch.changed.connect(_describe)
 	_describe(watch.pouring)
@@ -59,6 +60,8 @@ func _touched(player: Player) -> void:
 
 ## Water has reached the roots.
 func water(player: Player) -> void:
+	if waterings >= enough:
+		return
 	waterings += 1
 	var garden := Garden.of(self)
 	garden.put(&"watered", int(garden.value(&"watered", 0)) + 1)
