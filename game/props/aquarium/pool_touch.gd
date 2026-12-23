@@ -105,7 +105,7 @@ func _ready() -> void:
 	lamp(Vector3(0, 1.0, 0), Color("a8f0e4"), 0.55, 3.2)
 	_water_sound = loop("loop_aquarium_lap", Vector3(0, WATER, 0), -14.0, 9.0)
 	_water_sound.play(randf() * 4.0)
-	_station = station("Roll up your sleeve", "", Vector3(4.2, 0.24, 2.4), Vector3(0, 0.63, 0),
+	_station = station("Roll up your sleeve", "", Vector3(4.2, 0.4, 2.4), Vector3(0, 0.73, 0),
 			Vector3(0, 1.5, 1.0), Vector3(0, 0.5, 0.05))
 	_station.field_of_view = 62.0
 	_station.began.connect(_begin)
@@ -158,7 +158,7 @@ func wet(shader: Shader, values := {}) -> ShaderMaterial:
 	var box := global_transform * AABB(Vector3(-2.1, BOTTOM - 0.05, -1.15), Vector3(4.2, WATER - BOTTOM + 0.05, 2.3))
 	var all := {
 		"box_min": box.position, "box_max": box.end, "hollow_min": Vector3.UP * 9000.0, "hollow_max": Vector3.UP * 9000.0,
-		"water_color": Color("167a78"), "murk": 0.2, "light_color": Color("eafcf6"), "light_power": 0.98, "caustics": 1.1,
+		"water_color": Color("167a78"), "murk": 0.2, "light_color": Color("eafcf6"), "light_power": 0.74, "caustics": 1.35,
 		"water_top": global_position.y + WATER,
 	}.merged(values, true)
 	for key: String in all:

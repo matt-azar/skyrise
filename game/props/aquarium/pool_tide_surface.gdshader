@@ -39,7 +39,7 @@ void fragment() {
 		ROUGHNESS = 0.05;
 		SPECULAR = 0.45;
 		float crest = smoothstep(0.006, 0.035, top - tide_from.y);
-		EMISSION = vec3(0.75, 0.92, 0.95) * lamp * 0.3 + vec3(0.03, 0.13, 0.14) * edge + vec3(0.35, 0.6, 0.6) * crest * 0.12;
-		ALPHA = clamp(0.06 + edge * 0.55 + lamp * 0.15 + crest * 0.06, 0.0, 0.8);
+		EMISSION = vec3(0.75, 0.92, 0.95) * lamp * 0.14 + vec3(0.03, 0.13, 0.14) * edge + vec3(0.35, 0.6, 0.6) * crest * 0.12;
+		ALPHA = clamp(0.06 + edge * 0.55 + lamp * 0.08 + crest * 0.06, 0.0, 0.8);
 	}
 }

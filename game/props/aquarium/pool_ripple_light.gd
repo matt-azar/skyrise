@@ -11,10 +11,10 @@ const LIGHT := preload("res://game/props/aquarium/pool_ripple_light.gdshader")
 @export var tank_id := ""
 @export var size := Vector2(4.0, 3.0)
 @export_enum("floor", "wall", "ceiling") var on := "floor"
-@export var strength := 0.35
+@export var strength := 0.2
 @export var color := "#bfeee6"
 ## How large the net of light is. 1 suits a tank about 3 m deep.
-@export var spread := 1.0
+@export var spread := 0.7
 
 var _light: ShaderMaterial
 var _tank: Tank

@@ -6,7 +6,7 @@ render_mode unshaded, shadows_disabled, fog_disabled;
 #include "water.gdshaderinc"
 #include "pool_ripples.gdshaderinc"
 
-uniform vec3 color : source_color = vec3(0.88, 0.73, 0.52);
+uniform vec3 color : source_color = vec3(0.9, 0.7, 0.46);
 uniform vec4 shades[7]; // x and z in the world, size, darkness.
 
 varying vec3 world;

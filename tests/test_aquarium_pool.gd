@@ -2,12 +2,12 @@ extends TestSuite
 ## The touch pool, the listening set, the recorder and the tide table.
 
 
-func _place(kind: String, values := {}) -> Node3D:
+func _place(kind: String, values := {}, away := 1.7) -> Node3D:
 	var made := (load("res://game/props/generated/%s.tscn" % kind) as PackedScene).instantiate() as Node3D
 	for key: String in values:
 		made.set(key, values[key])
+	made.position = game.floors.floor_root.to_local(game.player.global_position + Vector3(0, 0, -away))
 	game.floors.floor_root.add_child(made)
-	made.global_position = game.player.global_position + Vector3(0, 0, -1.7)
 	return made
 
 
@@ -133,3 +133,19 @@ func test_tide_table() -> void:
 	table.restore(saved)
 	equal(table.boats.size(), 3, "boats after loading")
 	check(table.level > PoolTide.HIGH - 0.01, "the water forgot how high it was")
+
+
+func test_a_visitor_can_reach_them() -> void:
+	await start_game()
+	for case: Array in [["aq_touch_pool", 2.3, ^"Station"], ["aq_hydrophone", 1.4, ^"Station"], ["aq_hydrophone", 1.3, ^"Logbook"], ["aq_tide_table", 1.7, ^"Station"]]:
+		var made := _place(case[0], {}, case[1])
+		await physics_frames(3)
+		var there := made.get_node(case[2] as NodePath) as PropStation
+		await look_at_point(there.global_position)
+		await get_tree().process_frame
+		await use(there, "%s of %s" % [case[2], case[0]])
+		equal(game.player.station, there, "station in use")
+		await press(&"leave")
+		equal(game.player.station, null, "station after leaving")
+		made.queue_free()
+		await physics_frames(40) # The eyes come back.

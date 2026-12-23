@@ -70,8 +70,8 @@ func _ready() -> void:
 	_build_works()
 	_add_boat("tug", Vector2(-1.35, 0.645), 1.5, false)
 	_add_boat("ferry", Vector2(0.6, -0.645), -1.5, false)
-	_station = station("Work the tide table", "", Vector3(3.6, 0.74, 0.12), Vector3(0, 1.08, 0.76), Vector3(0, 1.78, 1.22), Vector3(0, 0.95, 0))
-	_station.field_of_view = 68.0
+	_station = station("Work the tide table", "", Vector3(3.6, 0.74, 0.12), Vector3(0, 1.08, 0.76), Vector3(0, 1.9, 0.98), Vector3(0, 0.9, 0.05))
+	_station.field_of_view = 72.0
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(func() -> void:
 		_look = Vector2.ZERO
@@ -352,7 +352,7 @@ func _splash(x: float, much: float) -> void:
 
 func _on_pressed(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		_look = (_look - (event as InputEventMouseMotion).screen_relative * 0.0014 * Settings.mouse_sensitivity).clamp(Vector2(-1.0, -0.45), Vector2(1.0, 0.35))
+		_look = (_look - (event as InputEventMouseMotion).screen_relative * 0.0014 * Settings.mouse_sensitivity).clamp(Vector2(-1.0, -0.4), Vector2(1.0, 0.6))
 	elif event.is_action_pressed(&"fire") and _station.is_held():
 		var from := _station.view.position + _station.position
 		var way := _station.view.basis * Vector3.FORWARD
@@ -372,8 +372,8 @@ func _process(delta: float) -> void:
 	if using:
 		wanted = clampf(wanted - stick.y * delta * 0.075, LOW, HIGH)
 		_lever_at = move_toward(_lever_at, stick.x, delta * 4.2)
-		var eye := Vector3(-_look.x * 0.95, 1.78, 1.22)
-		_station.aim(global_transform * Transform3D(Basis.from_euler(Vector3(-0.56 + _look.y, _look.x * 0.55, 0)), eye))
+		var eye := Vector3(-_look.x * 0.95, 1.9, 0.98)
+		_station.aim(global_transform * Transform3D(Basis.from_euler(Vector3(-0.82 + _look.y, _look.x * 0.55, 0)), eye))
 		if absf(stick.x) > 0.5 and absf(_lever_at - before) > 0.0 and absf(before) < 0.05:
 			sound("aquarium_ratchet", _lever.position, -16.0, 0.6)
 	else:

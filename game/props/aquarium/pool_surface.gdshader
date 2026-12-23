@@ -20,13 +20,13 @@ void fragment() {
 	float edge = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
 	ALBEDO = vec3(0.0);
 	ROUGHNESS = 0.03;
-	SPECULAR = 0.3;
+	SPECULAR = 0.16;
 	// Lamps and windows, broken up by the ripples.
 	vec3 back = reflect(normalize(world - CAMERA_POSITION_WORLD), up);
-	float lamp = smoothstep(0.982, 0.997, dot(back, normalize(vec3(-0.25, 1.0, -0.42))));
+	float lamp = smoothstep(0.988, 0.998, dot(back, normalize(vec3(-0.25, 1.0, -0.42))));
 	lamp += smoothstep(0.985, 0.998, dot(back, normalize(vec3(0.5, 1.0, -0.7))));
 	// The meniscus is a bright line along the tiles.
 	float rim = smoothstep(0.985, 1.0, UV.x);
-	EMISSION = vec3(0.75, 0.95, 0.92) * (lamp * 0.26 + rim * 0.12) + tint * edge * 0.5;
+	EMISSION = vec3(0.75, 0.95, 0.92) * (lamp * 0.15 + rim * 0.12) + tint * edge * 0.5;
 	ALPHA = clamp(0.02 + edge * 0.6 + lamp * 0.12, 0.0, 0.8);
 }
