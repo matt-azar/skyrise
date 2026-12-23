@@ -195,8 +195,8 @@ func _new_swimmer(number: int) -> Swimmer:
 		ShoalHabits.Style.HOME:
 			var homes: Array = (tank.facts.get("homes", {}) as Dictionary).get(species, [])
 			made.home = SeaLife.vector(homes[number % homes.size()]) if not homes.is_empty() else _somewhere()
-			made.home = tank.keep_in(made.home, habit.margin) if habit.range == 0.0 else _over(made.home)
-			made.at = made.home + _any_way() * habit.range * 0.5
+			made.home = tank.keep_in(made.home, habit.margin) if habit.stray == 0.0 else _over(made.home)
+			made.at = made.home + _any_way() * habit.stray * 0.5
 			if species == "moray":
 				made.yaw = _outward(made.home)
 		ShoalHabits.Style.FORMATION:
@@ -285,7 +285,7 @@ func _move_swimmers(delta: float) -> void:
 			_slide(swimmer, delta)
 		else:
 			swimmer.move(delta, habit, tank)
-			if habit.range > 0.0:
+			if habit.stray > 0.0:
 				swimmer.at = tank.keep_in(bed.clear(swimmer.at, habit.margin * 0.8, delta * 0.5), habit.margin)
 		_write(number, swimmer)
 	if habit.hunter:
@@ -361,8 +361,8 @@ func _decide(swimmer: Swimmer) -> void:
 		swimmer.pace = habit.speed * _dice.randf_range(0.6, 1.15)
 		swimmer.left = _dice.randf_range(6.0, 16.0)
 		if habit.style == ShoalHabits.Style.HOME:
-			var stray := habit.range * lerpf(1.0, 0.15, mood.rest) * (2.2 if _dice.randf() < 0.12 else 1.0)
-			swimmer.goal = _over(swimmer.home + _any_way() * stray)
+			var far := habit.stray * lerpf(1.0, 0.15, mood.rest) * (2.2 if _dice.randf() < 0.12 else 1.0)
+			swimmer.goal = _over(swimmer.home + _any_way() * far)
 		else:
 			swimmer.goal = _somewhere()
 
@@ -473,19 +473,19 @@ func _stop_watching(swimmer: Swimmer) -> void:
 
 func _write(number: int, swimmer: Swimmer) -> void:
 	var lean := clampf(-swimmer.yaw_rate * habit.bank, -0.45, 0.45)
-	var basis := Basis.from_euler(Vector3(swimmer.pitch, swimmer.yaw, -lean)).scaled(Vector3.ONE * swimmer.size)
+	var turned := Basis.from_euler(Vector3(swimmer.pitch, swimmer.yaw, -lean)).scaled(Vector3.ONE * swimmer.size)
 	var i := number * STRIDE
-	_numbers[i] = basis.x.x
-	_numbers[i + 1] = basis.y.x
-	_numbers[i + 2] = basis.z.x
+	_numbers[i] = turned.x.x
+	_numbers[i + 1] = turned.y.x
+	_numbers[i + 2] = turned.z.x
 	_numbers[i + 3] = swimmer.at.x
-	_numbers[i + 4] = basis.x.y
-	_numbers[i + 5] = basis.y.y
-	_numbers[i + 6] = basis.z.y
+	_numbers[i + 4] = turned.x.y
+	_numbers[i + 5] = turned.y.y
+	_numbers[i + 6] = turned.z.y
 	_numbers[i + 7] = swimmer.at.y
-	_numbers[i + 8] = basis.x.z
-	_numbers[i + 9] = basis.y.z
-	_numbers[i + 10] = basis.z.z
+	_numbers[i + 8] = turned.x.z
+	_numbers[i + 9] = turned.y.z
+	_numbers[i + 10] = turned.z.z
 	_numbers[i + 11] = swimmer.at.z
 	_numbers[i + 12] = swimmer.phase
 	_numbers[i + 13] = swimmer.beat

@@ -12,7 +12,7 @@ const DEFAULTS: Dictionary[String, Variant] = {
 	# Chance to come and look at a tap, and at someone who stands still.
 	"brave": 0.0, "curious": 0.0,
 	# Home: how far it strays. School: half its width and height, and its length.
-	"range": 0.4, "shape": Vector3(0.5, 0.5, 2.0), "gather": 1.6,
+	"stray": 0.4, "shape": Vector3(0.5, 0.5, 2.0), "gather": 1.6,
 	"pause": 0.3, "bank": 0.0, "hunter": false, "pales": false, "breathes": false, "gift": false,
 }
 const KINDS: Dictionary[String, Dictionary] = {
@@ -40,11 +40,11 @@ const KINDS: Dictionary[String, Dictionary] = {
 	"leopard_shark": {"style": Style.LOOP, "speed": 0.3, "turn": 0.95, "steep": 0.3, "margin": 0.18, "strokes": 3.4, "idle": 0.04,
 			"low": 0.05, "high": 0.24, "drowsy": 0.0, "brave": 0.3, "curious": 0.4, "bank": 0.2},
 	"tautog": {"style": Style.HOME, "speed": 0.16, "turn": 1.4, "margin": 0.26, "strokes": 4.0, "low": 0.02, "high": 0.5, "drowsy": 0.0,
-			"range": 0.8, "brave": 0.4, "curious": 0.5, "pause": 0.6},
+			"stray": 0.8, "brave": 0.4, "curious": 0.5, "pause": 0.6},
 	"clownfish": {"style": Style.HOME, "speed": 0.16, "turn": 3.0, "margin": 0.08, "strokes": 11.0, "idle": 0.4, "low": 0.02, "high": 0.6,
-			"range": 0.26, "curious": 0.5, "pause": 0.2},
+			"stray": 0.26, "curious": 0.5, "pause": 0.2},
 	"moray": {"style": Style.HOME, "speed": 0.2, "turn": 0.5, "steep": 0.3, "margin": 0.12, "strokes": 1.6, "idle": 0.12, "low": 0.0, "high": 0.4,
-			"range": 0.0, "drowsy": 1.0, "pause": 1.0},
+			"stray": 0.0, "drowsy": 1.0, "pause": 1.0},
 	"horseshoe_crab": {"style": Style.CRAWL, "speed": 0.035, "turn": 0.16, "steep": 0.0, "margin": 0.3, "strokes": 1.0, "low": 0.0, "high": 0.0,
 			"drowsy": 1.4, "pause": 0.5},
 }
@@ -61,7 +61,7 @@ var high := 0.0
 var drowsy := 0.0
 var brave := 0.0
 var curious := 0.0
-var range := 0.0
+var stray := 0.0
 var shape := Vector3.ZERO
 var gather := 0.0
 var pause := 0.0

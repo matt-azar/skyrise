@@ -31,22 +31,22 @@ const LOOKS: Dictionary[String, Dictionary] = {
 			"sheen": 0.04, "scales": 44.0, "wave": Vector2(0.06, 4.6), "deep": 0.17,
 			"eye": Vector3(0.115, 0.055, 0.0165), "iris": "#8a7a4a", "mouth": Vector4(0.0, -0.025, 0.055, -0.032), "gill": Vector3(0.25, 0.115, 0.05)},
 	"chromis": {"back": "#2f9c9a", "side": "#6fd8c4", "belly": "#c2f2e2", "fins": "#8fdccd", "accent": "#1c6e7c", "pattern": 5,
-			"sheen": 0.38, "scales": 18.0, "wave": Vector2(0.075, 4.6), "deep": 0.2, "glow_color": "#1d8f86",
+			"sheen": 0.38, "scales": 18.0, "wave": Vector2(0.075, 4.6), "deep": 0.2, "glow_color": "#28b8a8",
 			"eye": Vector3(0.1, 0.025, 0.032), "iris": "#bfe8e0", "mouth": Vector4(0.0, 0.0, 0.04, -0.012), "gill": Vector3(0.26, 0.13, 0.05)},
 	"yellow_tang": {"back": "#f2c200", "side": "#ffd61f", "belly": "#ffd21a", "fins": "#f7c400", "accent": "#fff6d8", "pattern": 6,
-			"sheen": 0.0, "scales": 0.0, "wave": Vector2(0.05, 4.0), "deep": 0.27, "glow_color": "#5a4800",
+			"sheen": 0.0, "scales": 0.0, "wave": Vector2(0.05, 4.0), "deep": 0.27, "glow_color": "#b7c41c",
 			"eye": Vector3(0.17, 0.085, 0.024), "iris": "#e0a800", "mouth": Vector4(0.0, -0.045, 0.02, -0.048), "gill": Vector3(0.27, 0.11, 0.03)},
 	"moorish_idol": {"back": "#f3ead0", "side": "#f6f0dc", "belly": "#f3ecd4", "fins": "#f4eed8", "accent": "#0d0d10", "pattern": 7,
-			"sheen": 0.05, "scales": 0.0, "wave": Vector2(0.045, 4.0), "deep": 0.27, "glow_color": "#4a4838",
+			"sheen": 0.05, "scales": 0.0, "wave": Vector2(0.045, 4.0), "deep": 0.27, "glow_color": "#8a90b8",
 			"eye": Vector3(0.175, 0.07, 0.019), "iris": "#5a3a20", "mouth": Vector4(0.0, -0.012, 0.02, -0.014), "gill": Vector3(0.0, 0.0, 0.0)},
 	"clownfish": {"back": "#e2560a", "side": "#f56a10", "belly": "#f98a2a", "fins": "#f06a12", "accent": "#0f0d0c", "pattern": 8,
-			"sheen": 0.0, "scales": 0.0, "wave": Vector2(0.09, 4.6), "deep": 0.18, "glow_color": "#7a2a00",
+			"sheen": 0.0, "scales": 0.0, "wave": Vector2(0.09, 4.6), "deep": 0.18, "glow_color": "#f0601a",
 			"eye": Vector3(0.115, 0.035, 0.026), "iris": "#d86a10", "mouth": Vector4(0.0, -0.01, 0.045, -0.022), "gill": Vector3(0.0, 0.0, 0.0)},
 	"garibaldi": {"back": "#e64a06", "side": "#fb5f08", "belly": "#ff7a1c", "fins": "#f05206", "accent": "#b03400", "pattern": 9,
-			"sheen": 0.0, "scales": 26.0, "wave": Vector2(0.055, 4.2), "deep": 0.24, "glow_color": "#5e1c00",
+			"sheen": 0.0, "scales": 26.0, "wave": Vector2(0.055, 4.2), "deep": 0.24, "glow_color": "#c04010",
 			"eye": Vector3(0.12, 0.055, 0.02), "iris": "#c9c23a", "mouth": Vector4(0.0, -0.018, 0.045, -0.03), "gill": Vector3(0.26, 0.15, 0.05)},
 	"hatchetfish": {"back": "#22303c", "side": "#a8b8c4", "belly": "#c8d6e0", "fins": "#6a7a86", "accent": "#101820", "pattern": 10,
-			"sheen": 0.8, "scales": 0.0, "wave": Vector2(0.06, 4.4), "deep": 0.28, "glow_color": "#3fa8ff",
+			"sheen": 0.8, "scales": 0.0, "wave": Vector2(0.06, 4.4), "deep": 0.28, "glow_color": "#3fa8ff", "always": 1.0,
 			"eye": Vector3(0.115, 0.075, 0.042), "iris": "#9ab8b0", "mouth": Vector4(0.01, 0.03, 0.045, -0.08), "gill": Vector3(0.24, 0.16, 0.02)},
 	"sand_tiger": {"back": "#5d5748", "side": "#7f7762", "belly": "#d3cdbb", "fins": "#6a6352", "accent": "#4a3626", "pattern": 11,
 			"sheen": 0.03, "scales": 0.0, "wave": Vector2(0.075, 4.4), "deep": 0.075,
@@ -304,7 +304,7 @@ static func _ray(made: Builder) -> void:
 			row.append(Vector3(side, y, lerpf(edge.y, edge.z, along)))
 		rows.append(row)
 	made.skin_over(rows, Part.BODY, true)
-	made.eyes(Vector3(0.09, 0.02, 0.012), 0.066, 8)
+	made.eyes(Vector3(0.09, 0.022, 0.0135), 0.074, 8)
 	made.pair([[[0.54, 0.0, 0.03], [0.62, 0.0, 0.03], 0.01], [[0.58, -0.004, 0.06], [0.665, -0.004, 0.055], 0.006], [[0.63, -0.006, 0.075], [0.67, -0.006, 0.07], 0.001]], Part.PELVIC)
 	made.upright([[[0.6, 0.012], [0.655, 0.008], 0.006], [[0.63, 0.036], [0.67, 0.03], 0.003], [[0.655, 0.046], [0.672, 0.044], 0.001]], Part.DORSAL)
 	made.body([[0.56, 0.02, -0.012, 0.016], [0.64, 0.01, -0.006, 0.008], [0.8, 0.005, -0.003, 0.004], [1.1, 0.0035, -0.001, 0.0024], [1.45, 0.001, 0.0, 0.0008]], 2, 6, Part.TAIL)

@@ -44,6 +44,6 @@ void fragment() {
 	vec3 shine = mirror * sheen + (water_color * 0.3 * edge + vec3(0.05) * pow(max(up, 0.0), 6.0)) * light_color * light_power;
 	// Light comes back up from the sand, so undersides are not black.
 	shine += color * light_color * light_power * 0.13 * max(-normal.y + 0.4, 0.0) * exp(-murk * max(box_max.y - world.y, 0.0));
-	shine += skin_glow_color * glowing * glow;
+	shine += skin_glow_color * glowing * max(glow, skin_always) * (0.45 + 1.1 * dot(color, vec3(0.3, 0.6, 0.1)));
 	ALBEDO = underwater(color * (1.0 - sheen * 0.75), normal, world, CAMERA_POSITION_WORLD, shine);
 }

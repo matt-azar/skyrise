@@ -18,7 +18,7 @@
 		"glass": ["east"], "sill": 0.4, "color": "#0e7f98", "murk": 0.07, "light": "#eafaff", "power": 1.35, "caustics": 0.7,
 		"scenery": "reef", "glow_at": [[-16.0, 5.8, -1.7]], "food": ["greens", "shrimp"],
 		"shoals": [{"species": "chromis", "count": 60}, {"species": "yellow_tang", "count": 9}, {"species": "moorish_idol", "count": 5}, {"species": "clownfish", "count": 6}, {"species": "moray", "count": 1}],
-		"homes": {"clownfish": [[-18.1, 5.2, -0.3], [-18.1, 5.2, -0.3], [-18.1, 5.2, -0.3], [-18.1, 5.2, -0.3], [-18.3, 5.15, 0.2], [-18.3, 5.15, 0.2]], "moray": [[-18.52, 4.98, -3.62]]}
+		"homes": {"clownfish": [[-18.1, 5.2, -0.3], [-18.1, 5.2, -0.3], [-18.1, 5.2, -0.3], [-18.1, 5.2, -0.3], [-18.0, 5.15, -0.05], [-18.0, 5.15, -0.05]], "moray": [[-18.52, 4.98, -3.62]]}
 	},
 	"kelp": {
 		"name": "Kelp Forest", "from": [-7.9, 0.25, -4.7], "to": [-4.6, 7.36, 0.9],

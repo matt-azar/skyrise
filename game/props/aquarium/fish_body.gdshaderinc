@@ -12,6 +12,7 @@ uniform vec3 skin_fins : source_color = vec3(0.4);
 uniform vec3 skin_accent : source_color = vec3(0.1);
 uniform vec3 skin_iris : source_color = vec3(0.7, 0.7, 0.5);
 uniform vec3 skin_glow_color : source_color = vec3(0.0);
+uniform float skin_always = 0.0; // Shines by itself even when the tank is lit.
 uniform float skin_sheen = 0.0;
 uniform float skin_scales = 0.0; // Rows of scales for each body length.
 uniform float skin_deep = 0.1; // Half the height of the body.
@@ -271,7 +272,7 @@ vec3 skin(vec3 p, vec3 n, vec2 uv, vec2 kind, float own, out float sheen, out fl
 		color = mix(color, night, pale * 0.8);
 		color *= 0.86 + 0.14 * smoothstep(0.0, 0.3, t);
 		color = mix(color, skin_accent, on_body ? dot_at(at * vec2(0.45, 1.0), vec2(0.795 * 0.45, 0.0), 0.01) : 0.0);
-		glowing = 0.5 * (1.0 - pale);
+		glowing = mix(0.5, 0.16, pale);
 	} else if (skin_pattern == 7) {
 		float lean = t + 0.1 * p.y;
 		float yellow = smoothstep(0.38, 0.54, lean) * (1.0 - smoothstep(0.66, 0.68, lean));

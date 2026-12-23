@@ -55,6 +55,26 @@ func test_aquarium_fish_come_to_food() -> void:
 	tank.queue_free()
 
 
+func test_aquarium_fish_look_back() -> void:
+	var tank := _tank("kelp")
+	var camera := Camera3D.new()
+	add_child(camera)
+	camera.look_at_from_position(Vector3(-8.8, 1.6, -1.9), Vector3(-6.0, 1.6, -1.9))
+	camera.make_current()
+	var mood := ShoalMood.of(tank)
+	var most := 0
+	for step: int in 1600:
+		mood._frame = -1
+		for shoal: Shoal in _shoals(tank):
+			shoal._process(0.05)
+		most = maxi(most, mood.watchers)
+		check(mood.watchers >= 0 and mood.watchers <= 2, "%d are looking" % mood.watchers)
+	check(most > 0, "nobody looked back")
+	check(not (tank.get_node(^"Garibaldi") as Shoal)._stones.is_empty(), "nobody brought a stone")
+	camera.queue_free()
+	tank.queue_free()
+
+
 func test_aquarium_fish_are_quick_to_move() -> void:
 	for id: String in ["ocean", "reef", "harbor"]:
 		var tank := _tank(id)
