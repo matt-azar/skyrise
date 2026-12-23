@@ -18,6 +18,7 @@ func _ready() -> void:
 	player.pause_requested.connect(hud.open_pause)
 	player.prompt_changed.connect(hud.show_prompt)
 	player.hint_changed.connect(hud.show_hint)
+	player.station_changed.connect(hud.set_using)
 	hud.quit_requested.connect(quit)
 	floors.floor_entered.connect(_on_floor_entered)
 	elevator.arrived.connect(func(_level: int) -> void: store())

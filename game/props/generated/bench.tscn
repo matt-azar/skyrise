@@ -2,6 +2,7 @@
 
 [ext_resource type="Material" path="res://art/materials/painted_steel.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_3"]
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(82, 78)
@@ -63,3 +64,30 @@ shape = SubResource("box_3")
 [node name="Box6Shape" type="CollisionShape3D" parent="." unique_id=838803346]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.21, 0)
 shape = SubResource("box_3")
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73, 0.465, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_3")
+size = Vector3(0.72, 0.5, 0.56)
+prompt = "Sit down"
+
+[node name="Seat2" type="Area3D" parent="." unique_id=1282407809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.465, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_3")
+size = Vector3(0.72, 0.5, 0.56)
+prompt = "Sit down"
+
+[node name="Seat3" type="Area3D" parent="." unique_id=1282407810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.73, 0.465, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_3")
+size = Vector3(0.72, 0.5, 0.56)
+prompt = "Sit down"

@@ -9,7 +9,10 @@ extends Interactable
 signal began
 signal finished
 
+## The camera follows this while the station is in use, so it may move.
 @export var view: Marker3D
+## Degrees, or 0 for the player's own setting. May change while in use.
+@export_range(0.0, 120.0) var field_of_view := 0.0
 @export var wants_mouse := false
 ## Shown while the station is in use, such as which keys turn a page.
 @export var hint := ""
