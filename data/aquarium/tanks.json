@@ -10,13 +10,15 @@
 		"name": "New York Harbor", "from": [-19.8, 4.45, 4.0], "to": [-17.4, 7.1, 14.0],
 		"glass": ["east", "west"], "sill": 0.45, "color": "#33584a", "murk": 0.13, "light": "#e8f2d8", "power": 0.8, "caustics": 0.3, "see_out": true,
 		"scenery": "harbor", "glow_at": [[-16.2, 5.8, 9.0]], "food": ["shrimp", "sardines"],
-		"shoals": [{"species": "menhaden", "count": 45}, {"species": "striped_bass", "count": 4}, {"species": "tautog", "count": 5}, {"species": "horseshoe_crab", "count": 3}]
+		"shoals": [{"species": "menhaden", "count": 45}, {"species": "striped_bass", "count": 4}, {"species": "tautog", "count": 5}, {"species": "horseshoe_crab", "count": 3}],
+		"homes": {"tautog": [[-18.6, 4.95, 5.4], [-18.7, 5.0, 7.7], [-18.6, 4.95, 10.7], [-18.5, 5.0, 12.9], [-18.6, 5.0, 9.2]]}
 	},
 	"reef": {
 		"name": "Coral Reef", "from": [-19.8, 4.4, -4.75], "to": [-17.2, 7.2, 1.35],
 		"glass": ["east"], "sill": 0.4, "color": "#0e7f98", "murk": 0.07, "light": "#eafaff", "power": 1.35, "caustics": 0.7,
 		"scenery": "reef", "glow_at": [[-16.0, 5.8, -1.7]], "food": ["greens", "shrimp"],
-		"shoals": [{"species": "chromis", "count": 60}, {"species": "yellow_tang", "count": 9}, {"species": "moorish_idol", "count": 5}, {"species": "clownfish", "count": 6}, {"species": "moray", "count": 1}]
+		"shoals": [{"species": "chromis", "count": 60}, {"species": "yellow_tang", "count": 9}, {"species": "moorish_idol", "count": 5}, {"species": "clownfish", "count": 6}, {"species": "moray", "count": 1}],
+		"homes": {"clownfish": [[-18.1, 5.2, -0.3], [-18.1, 5.2, -0.3], [-18.1, 5.2, -0.3], [-18.1, 5.2, -0.3], [-18.0, 5.15, -0.05], [-18.0, 5.15, -0.05]], "moray": [[-18.52, 4.98, -3.62]]}
 	},
 	"kelp": {
 		"name": "Kelp Forest", "from": [-7.9, 0.25, -4.7], "to": [-4.6, 7.36, 0.9],
