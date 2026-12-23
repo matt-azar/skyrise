@@ -11,7 +11,7 @@ extends Prop
 
 func _ready() -> void:
 	var middle := Vector3(0, -0.42 if hangs else 0.0, 0)
-	var label := words(text, height, middle + Vector3(0, 0, 0.014), Color("c79a4a") if raised else Color("f1e8d2"), "round" if raised else "sign")
+	var label := words(text, height, middle + Vector3(0, 0, 0.014), Color("4a2f1c") if raised else Color("f1e8d2"), "round" if raised else "sign")
 	label.double_sided = false
 	if raised:
 		return

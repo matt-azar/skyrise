@@ -359,6 +359,8 @@
       {"size": [4, 0.07, 0.14], "at": [0, 0, 0], "material": "plastic_black", "radius": 0.016, "solid": false, "shape": "tube", "points": [[-2, 0.07, -0.07], [2, 0.07, -0.07]], "sides": 8},
       {"size": [4, 0.07, 0.01], "at": [0, 0, 0], "material": "plastic_black", "radius": 0.016, "solid": false, "shape": "tube", "points": [[-2, 0.07, 0], [2, 0.07, 0]], "sides": 8},
       {"size": [4, 0.07, 0.16], "at": [0, 0, 0], "material": "plastic_black", "radius": 0.016, "solid": false, "shape": "tube", "points": [[-2, 0.07, 0.08], [2, 0.07, 0.08]], "sides": 8}
+    ]},
+    "office80_reach": {"script": "res://game/props/office80/reach.gd", "boxes": [
     ]}
   }
 }
