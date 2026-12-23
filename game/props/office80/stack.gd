@@ -122,7 +122,7 @@ func _use(player: Player) -> void:
 	var code := code_at(_slot)
 	var sheet := Office80Records.ledger_sheet(code) if what != Office80Goods.Kind.FOLDERS and what != Office80Goods.Kind.CASES \
 			else Office80Records.folders(code)[0].sheet as Dictionary
-	var held := OfficePaper.make(sheet)
+	var held := Office80Sheets.hold(sheet)
 	Hands.of(player).take(held)
 	Sounds.play(player, "page", Vector3.ZERO, -10.0)
 	held.on_use.call(player) # Straight up to the eyes.

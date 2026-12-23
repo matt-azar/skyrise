@@ -287,7 +287,7 @@ func _write_slip() -> void:
 		return
 	var player := _station.player
 	_station.leave()
-	Hands.of(player).take(OfficePaper.make(Office80Records.call_slip(now)))
+	Hands.of(player).take(Office80Sheets.hold(Office80Records.call_slip(now)))
 	sound("page", place_of(0), -8.0, 1.2)
 
 

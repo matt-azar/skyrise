@@ -138,7 +138,7 @@ func _tear_off(player: Player) -> void:
 	sound("office80_tear", Vector3(0, 1.1, -0.05), -7.0)
 	_length = 0.0
 	_paper.set_shader_parameter(&"length_of_job", 0.0)
-	Hands.of(player).take(OfficePaper.make(_sheet))
+	Hands.of(player).take(Office80Sheets.hold(_sheet))
 	if _drawing != null:
 		_drawing.queue_free()
 		_drawing = null

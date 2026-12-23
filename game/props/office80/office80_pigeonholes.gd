@@ -75,7 +75,7 @@ func use_hole(hole: int, player: Player) -> void:
 	if not letters[hole].is_empty():
 		var letter := letters[hole]
 		letters[hole] = {}
-		hands.take(OfficePaper.make(letter))
+		hands.take(Office80Sheets.hold(letter))
 	elif not sheet.is_empty():
 		hands.discard()
 		letters[hole] = sheet
@@ -115,7 +115,7 @@ func _show(hole: int) -> void:
 	var holder := pivot(_corner(hole) + Vector3(0, 0.006, -0.02))
 	var quad := QuadMesh.new()
 	quad.size = shape * fit
-	quad.material = OfficePaper.page_material(holder, letters[hole])
+	quad.material = Office80Sheets.page_material(holder, letters[hole])
 	var sheet := part(quad, Vector3(0.006 * (hole % 3 - 1), 0.012, -quad.size.y / 2.0), holder)
 	sheet.rotation = Vector3(-PI / 2.0 + 0.09, 0.05 * (hole % 5 - 2), 0)
 	holder.position.y += 0.012

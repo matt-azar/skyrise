@@ -46,7 +46,7 @@ func _ready() -> void:
 	goods.block(Transform3D(Basis(Vector3.UP, 0.06), Vector3(-0.27, 0.632, 0.18)), Vector3(0.29, 0.11, 0.33), Rect2(516, 1540, 504, 200), Office80Goods.CARD, Color("cdb27c"))
 	part(goods.commit(), Vector3.ZERO)
 	handle("Open a ledger", Vector3(0.32, 0.17, 0.26), Vector3(0.24, 0.71, 0.0), func(player: Player) -> void:
-		var held := OfficePaper.make(Office80Records.ledger_sheet(name + code))
+		var held := Office80Sheets.hold(Office80Records.ledger_sheet(name + code))
 		Hands.of(player).take(held)
 		held.on_use.call(player))
 	if not code.is_empty():

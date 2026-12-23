@@ -130,7 +130,7 @@ func _press() -> void:
 		_sheet = {}
 		_card.hide()
 		sound("page", SLOT, -10.0, 1.4)
-		Hands.of(player).take(OfficePaper.make(card_now))
+		Hands.of(player).take(Office80Sheets.hold(card_now))
 		_settle()
 	elif Office80Breaks.quarters() > 0:
 		Office80Breaks.add_quarters(-1)
@@ -162,7 +162,7 @@ func weigh(carrying: Held) -> void:
 	mesh.size = CARD
 	for old: Node in _card.get_children():
 		old.queue_free()
-	mesh.material = OfficePaper.page_material(_card, _sheet)
+	mesh.material = Office80Sheets.page_material(_card, _sheet)
 	_card.mesh = mesh
 	_card.position = SLOT + Vector3(0, 0.0, -0.05)
 	_card.rotation.x = -1.2

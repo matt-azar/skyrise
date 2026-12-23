@@ -156,7 +156,7 @@ func _take(player: Player, i: int) -> void:
 	_cards[i].hide()
 	_handles[i].enabled = false
 	sound("page", _cards[i].position, -8.0, 1.3)
-	var held := OfficePaper.make(card(i))
+	var held := Office80Sheets.hold(card(i))
 	Hands.of(player).take(held)
 	if _staff[i].id != "you":
 		held.on_use.call(player)
@@ -201,7 +201,7 @@ func _punch(player: Player) -> void:
 	if _staff[i].id == "you":
 		var pose := Hands.of(player).item.pose
 		Hands.of(player).discard()
-		var fresh := OfficePaper.make(card(i))
+		var fresh := Office80Sheets.hold(card(i))
 		var rest := fresh.pose
 		fresh.pose = pose
 		Hands.of(player).take(fresh)

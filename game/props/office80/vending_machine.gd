@@ -534,5 +534,5 @@ func _reach_in(player: Player) -> void:
 	_snack = null
 	if hanging >= 0: # Never two at once, but be safe.
 		hanging = -1
-	Hands.of(player).take(OfficePaper.make(badge_sheet()) if index == BADGE else Office80Snack.make(self, index))
+	Hands.of(player).take(Office80Sheets.hold(badge_sheet()) if index == BADGE else Office80Snack.make(self, index))
 	_refresh()

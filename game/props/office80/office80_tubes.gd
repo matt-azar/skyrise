@@ -24,7 +24,7 @@ static func title(letter: String) -> String:
 
 ## A slip with a request on it, as the player's paper.
 static func slip(request: String, to: String, from: String) -> Held:
-	var held := OfficePaper.make(slip_sheet(request, to, from))
+	var held := Office80Sheets.hold(slip_sheet(request, to, from))
 	held.data["request"] = request
 	return held
 
@@ -115,7 +115,7 @@ static func _plain(text: String) -> String:
 
 ## What a reply arrives as: its paper, or a small thing.
 static func contents(reply: Dictionary) -> Held:
-	return Office80TubeThings.make(reply.thing, reply.sheet) if not String(reply.thing).is_empty() else OfficePaper.make(reply.sheet)
+	return Office80TubeThings.make(reply.thing, reply.sheet) if not String(reply.thing).is_empty() else Office80Sheets.hold(reply.sheet)
 
 
 ## What the worn label does to things sent there.
@@ -136,7 +136,7 @@ static func change(thing: Held) -> Held:
 	var now := was.duplicate(true)
 	now.pages = _swap(now.pages, changed.swaps)
 	(now.pages as Array).append([{"gap": 40}, {"hand": (changed.notes as Array).pick_random(), "color": "3a3f3a"}])
-	var paper := OfficePaper.make(now)
+	var paper := Office80Sheets.hold(now)
 	paper.data["changed"] = true
 	thing.free()
 	return paper
@@ -184,7 +184,7 @@ static func unpack(packed: Dictionary) -> Office80Capsule:
 	if packed.has("thing"):
 		thing = Office80TubeThings.make(packed.thing, packed.get("sheet", {}))
 	elif packed.has("sheet"):
-		thing = OfficePaper.make(packed.sheet)
+		thing = Office80Sheets.hold(packed.sheet)
 		if packed.has("request"):
 			thing.data["request"] = packed.request
 	var capsule := Office80Capsule.make(thing, packed.get("from", ""))

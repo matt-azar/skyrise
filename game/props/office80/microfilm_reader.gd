@@ -496,7 +496,7 @@ static func _tall(block: Dictionary) -> float:
 func _lay_copy(sheet: Dictionary, number: int) -> MeshInstance3D:
 	var mesh := QuadMesh.new()
 	mesh.size = OfficePaper.size_of(sheet)
-	mesh.material = OfficePaper.page_material(self, sheet)
+	mesh.material = Office80Sheets.page_material(self, sheet)
 	var paper := part(mesh, Vector3.ZERO, _tray)
 	paper.rotation = Vector3(-PI / 2, 0, 0)
 	paper.position = Vector3(0.004 * (number % 3 - 1), 0.002 * number, 0)
@@ -509,7 +509,7 @@ func _take_copy(player: Player) -> void:
 	var sheet: Dictionary = copies.pop_back()
 	_show_copies()
 	sound("page", Vector3(-0.15, 0.05, 0.4), -8.0)
-	Hands.of(player).take(OfficePaper.make(sheet))
+	Hands.of(player).take(Office80Sheets.hold(sheet))
 
 
 # Every frame

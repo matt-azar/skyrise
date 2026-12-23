@@ -587,7 +587,7 @@ func _build_plate() -> void:
 	for other: String in Office80Tubes.LETTERS:
 		if other != Office80Tubes.WORN:
 			rows.append([other, Office80Tubes.data().stations[other].name])
-	card.material_override = OfficePaper.page_material(self, {"style": "typed", "size": [0.18, 0.18], "paper": "e3d9b8", "pages": [[
+	card.material_override = Office80Sheets.page_material(self, {"style": "typed", "size": [0.18, 0.18], "paper": "e3d9b8", "pages": [[
 			{"columns": rows, "points": 70}]]})
 	add_child(card)
 

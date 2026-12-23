@@ -3,6 +3,8 @@ extends ActivityStation
 ## A sheet of paper the player can carry. F reads it. The typewriter, copier,
 ## printers, tubes and shredder all pass these around.
 ##
+## Machines call `Office80Sheets.hold` instead, which also shows typing and copies.
+##
 ## A sheet is a dictionary in the same form as an entry in data/documents.
 
 const ID := "office80_paper"
@@ -42,8 +44,6 @@ static func size_of(sheet: Dictionary) -> Vector2:
 
 ## A page as a lit material, for showing sheets in trays and machines.
 static func page_material(holder: Node, sheet: Dictionary, page := 0) -> StandardMaterial3D:
-	if Office80Sheets.is_special(sheet):
-		return Office80Sheets.page_material(holder, sheet, page)
 	var drawing := SubViewport.new()
 	drawing.size = DocumentPage.pixels(sheet)
 	drawing.disable_3d = true

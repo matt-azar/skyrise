@@ -279,3 +279,7 @@ art/sounds/office80_desk_drawer_close.ogg,Made by tools/audio/sounds.py,Made for
 art/sounds/office80_desk_drawer_open.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/office80_desk_glass_tap.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/office80_desk_pour.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/textures/office80_loop/,Carpet016,https://ambientcg.com/view?id=Carpet016,Lennart Demes,CC0
+art/textures/office80_concrete/,concrete_floor_02,https://polyhaven.com/a/concrete_floor_02,Rob Tuytel,CC0
+art/textures/office80_carpet/,Drawn by tools/assets/office80_floors.py,Made for Skyrise,Skyrise,Own work
+art/textures/office80_lino/,Drawn by tools/assets/office80_floors.py,Made for Skyrise,Skyrise,Own work

@@ -100,7 +100,7 @@ func _show_contents() -> void:
 	if not sheet.is_empty():
 		var roll := MeshInstance3D.new()
 		roll.mesh = _curl(minf(OfficePaper.size_of(sheet).y, 0.165))
-		roll.material_override = OfficePaper.page_material(_hold, sheet)
+		roll.material_override = Office80Sheets.page_material(_hold, sheet)
 		roll.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 		_glimpse.add_child(roll)
 	else:
