@@ -108,3 +108,15 @@ art/sounds/slurp.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own 
 art/sounds/splat.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/wrong.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/voices/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/textures/greenhouse_brick/,herringbone_brick_03,https://polyhaven.com/a/herringbone_brick_03,Charlotte Baglioni,CC0
+art/textures/greenhouse_gravel/,Gravel041,https://ambientcg.com/view?id=Gravel041,Lennart Demes,CC0
+art/textures/greenhouse_soil/,Ground048,https://ambientcg.com/view?id=Ground048,Lennart Demes,CC0
+art/textures/greenhouse_moss/,Moss004,https://ambientcg.com/view?id=Moss004,Lennart Demes,CC0
+art/textures/greenhouse_sand/,Ground091,https://ambientcg.com/view?id=Ground091,Lennart Demes,CC0
+art/textures/greenhouse_copper/,Metal058B,https://ambientcg.com/view?id=Metal058B,Lennart Demes,CC0
+art/textures/greenhouse_deck/,weathered_planks,https://polyhaven.com/a/weathered_planks,Dario Barresi and Dimitrios Savva,CC0
+art/textures/greenhouse_tile/,Drawn by tools/greenhouse/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/greenhouse_wall/,Drawn by tools/greenhouse/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/greenhouse_ceiling/,Drawn by tools/greenhouse/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/greenhouse_iron/,Drawn by tools/greenhouse/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/greenhouse_terracotta/,Drawn by tools/greenhouse/textures.py,Made for Skyrise,Skyrise,Own work
