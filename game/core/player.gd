@@ -8,6 +8,7 @@ extends CharacterBody3D
 signal prompt_changed(text: String)
 signal hint_changed(text: String)
 signal pause_requested
+signal station_changed(using: bool)
 signal stepped(speed: float)
 
 const WALK_SPEED := 2.6
@@ -23,6 +24,7 @@ const REACH := 2.2
 const MOUSE_RADIANS := 0.0022
 const STICK_RADIANS := 2.6
 const STATION_SECONDS := 0.45
+const SIT_SECONDS := 0.55
 const STEP_LENGTH := 0.75
 
 var yaw := 0.0
@@ -32,12 +34,17 @@ var frozen := false
 ## Camera vibration in metres, such as in a moving elevator.
 var rumble := 0.0
 var station: ActivityStation
+var seat: Seat
 var target: Interactable
 
 var _crouch := 0.0
 var _bob := 0.0
 var _station_blend := 0.0
 var _station_view := Transform3D.IDENTITY
+var _station_field := 0.0
+var _eye_from := Transform3D.IDENTITY # Where sitting down or standing up began.
+var _eye_blend := 1.0
+var _may_stand := false # Once the walking keys have been let go.
 var _was: Vector3
 var _now: Vector3
 var _prompt := ""
@@ -64,6 +71,30 @@ func place(at: Vector3, new_yaw: float = yaw, new_pitch: float = pitch) -> void:
 	_update_camera(0.0)
 
 
+## Sits down. Called by the seat.
+func sit(new_seat: Seat) -> void:
+	if seat != null:
+		seat.sitter = null
+	seat = new_seat
+	seat.sitter = self
+	_eye_from = camera.global_transform
+	_eye_blend = 0.0
+	_may_stand = false
+	yaw = seat.facing()
+	pitch = deg_to_rad(-6)
+	hint_changed.emit("Walk to stand up")
+
+
+func stand() -> void:
+	if seat == null:
+		return
+	seat.sitter = null
+	seat = null
+	_eye_from = camera.global_transform
+	_eye_blend = 0.0
+	hint_changed.emit("")
+
+
 ## Moves the player along with something that jumped, keeping their motion.
 func carry(offset: Vector3) -> void:
 	global_position += offset
@@ -80,12 +111,14 @@ func enter_station(new_station: ActivityStation) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_set_target(null)
 	hint_changed.emit(station.hint)
+	station_changed.emit(true)
 
 
 ## Called by the station. Use `station.leave()` to end an activity.
 func exit_station() -> void:
 	station = null
 	hint_changed.emit("")
+	station_changed.emit(false)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
@@ -97,7 +130,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			station._station_input(event)
 		return
-	if event.is_action_pressed(&"pause"):
+	if seat != null and event.is_action_pressed(&"leave"):
+		stand()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(&"pause"):
 		pause_requested.emit()
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var motion := event as InputEventMouseMotion
@@ -118,6 +154,12 @@ func _physics_process(delta: float) -> void:
 	_update_crouch(delta, not busy and Input.is_action_pressed(&"crouch"))
 	var input := Vector2.ZERO if busy \
 			else Input.get_vector(&"left", &"right", &"forward", &"back")
+	if seat != null:
+		if input == Vector2.ZERO:
+			_may_stand = true
+		elif _may_stand:
+			stand()
+		input = Vector2.ZERO
 	var speed := WALK_SPEED
 	if _crouch > 0.5:
 		speed = CROUCH_SPEED
@@ -150,13 +192,23 @@ func _update_camera(delta: float) -> void:
 	if Settings.head_bob:
 		height += sin(_bob * TAU / (2.0 * STEP_LENGTH)) * 0.012
 	var eye := Transform3D(Basis.from_euler(Vector3(pitch, yaw, 0)), between + Vector3.UP * height)
+	if seat != null:
+		eye.origin = seat.eye()
+	if _eye_blend < 1.0:
+		_eye_blend = move_toward(_eye_blend, 1.0, delta / SIT_SECONDS)
+		eye = _eye_from.interpolate_with(eye, smoothstep(0.0, 1.0, _eye_blend))
 	if rumble > 0.0:
 		var time := Time.get_ticks_msec() / 1000.0
 		eye.origin.y += (sin(time * 41.0) + sin(time * 67.0)) * 0.5 * rumble
 	var goal := 1.0 if station != null else 0.0
+	if station != null:
+		_station_view = station.view.global_transform if station.view != null else _station_view
+		_station_field = station.field_of_view
 	_station_blend = move_toward(_station_blend, goal, delta / STATION_SECONDS)
-	camera.global_transform = eye.interpolate_with(_station_view, smoothstep(0.0, 1.0, _station_blend))
-	camera.fov = Settings.field_of_view
+	var blend := smoothstep(0.0, 1.0, _station_blend)
+	camera.global_transform = eye.interpolate_with(_station_view, blend)
+	camera.fov = lerpf(Settings.field_of_view, _station_field, blend) if _station_field > 0.0 \
+			else Settings.field_of_view
 
 
 func _update_crouch(delta: float, wanted: bool) -> void:
@@ -168,10 +220,19 @@ func _update_crouch(delta: float, wanted: bool) -> void:
 	_collider.position.y = _capsule.height / 2.0
 
 
+## What the player is pointing at. A seat only counts if nothing else does.
 func _find_target() -> Interactable:
+	var found := _look_for(1 | Interactable.LAYER)
+	return found if found != null else _look_for(1 | Interactable.LAYER | Seat.SEAT_LAYER)
+
+
+func _look_for(layers: int) -> Interactable:
 	var from := camera.global_position
+	var ignored: Array[RID] = [get_rid()]
+	if seat != null:
+		ignored.append(seat.get_rid())
 	var query := PhysicsRayQueryParameters3D.create(
-			from, from - camera.global_basis.z * REACH, 1 | Interactable.LAYER, [get_rid()])
+			from, from - camera.global_basis.z * REACH, layers, ignored)
 	query.collide_with_areas = true
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	var found := hit.get("collider") as Interactable

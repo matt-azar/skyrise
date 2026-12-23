@@ -140,6 +140,32 @@
           "script": {
             "type": "string",
             "description": "A script for the prop's root, which can add moving and usable parts."
+          },
+          "seats": {
+            "type": "array",
+            "description": "Places to sit.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "at",
+                "size"
+              ],
+              "properties": {
+                "at": {
+                  "$ref": "#/$defs/vector",
+                  "description": "Top of the cushion."
+                },
+                "yaw": {
+                  "type": "number",
+                  "description": "The way the sitter faces. 0 is +Z."
+                },
+                "size": {
+                  "$ref": "#/$defs/vector",
+                  "description": "Space that counts as pointing at the seat, standing on the prop's ground."
+                }
+              }
+            }
           }
         }
       }

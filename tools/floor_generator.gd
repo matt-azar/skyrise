@@ -194,6 +194,15 @@ func _build_prop(kind: String, prop: Dictionary) -> Node3D:
 		_merge(root, kind)
 	for model: Dictionary in prop.get("models", []):
 		_add_model(root, model)
+	number = 0
+	for spot: Dictionary in prop.get("seats", []):
+		number += 1
+		var seat := Seat.new()
+		seat.name = "Seat%d" % number
+		seat.position = _vector(spot.at)
+		seat.rotation.y = deg_to_rad(spot.get("yaw", 0.0))
+		seat.size = _vector(spot.size)
+		root.add_child(seat)
 	if prop.has("node"):
 		var node := _instance(prop.node.scene)
 		node.position = _vector(prop.node.at)
