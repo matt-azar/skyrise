@@ -1,12 +1,18 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
+<<<<<<< HEAD
 [ext_resource type="Texture2D" path="res://art/textures/wood/color.jpg" id="1"]
 [ext_resource type="Texture2D" path="res://art/textures/wood/normal.jpg" id="2"]
 [ext_resource type="Texture2D" path="res://art/textures/wood/arm.jpg" id="3"]
+=======
+[ext_resource type="Texture2D" path="res://art/textures/walnut/color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/walnut/normal.jpg" id="2"]
+>>>>>>> 960975b (Add walnut and maple)
 
 [resource]
 resource_name = "walnut"
 albedo_texture = ExtResource("1")
+<<<<<<< HEAD
 normal_enabled = true
 normal_texture = ExtResource("2")
 ao_enabled = true
@@ -19,3 +25,14 @@ uv1_triplanar = true
 uv1_triplanar_sharpness = 8.0
 uv1_world_triplanar = true
 albedo_color = Color(0.2, 0.115, 0.075, 1)
+=======
+albedo_color = Color(0.8, 0.72, 0.66, 1)
+roughness = 0.38
+normal_enabled = true
+normal_texture = ExtResource("2")
+normal_scale = 0.4
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 8.0
+uv1_world_triplanar = true
+>>>>>>> 960975b (Add walnut and maple)
