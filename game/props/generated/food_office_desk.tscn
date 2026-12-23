@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/metal_office_desk/metal_office_desk.gltf" id="ext_1"]
+
+[node name="FoodOfficeDesk" type="StaticBody3D" unique_id=1320319087]
+
+[node name="MetalOfficeDesk0" parent="." unique_id=274873528 instance=ExtResource("ext_1")]

@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/food_court/breaker_panel.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_a766b2a96d"]
+resource_name = "#6a7078 r0.5 m0.4"
+albedo_color = Color(0.41568628, 0.4392157, 0.47058824, 1)
+metallic = 0.4
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(8, 24)
+material = SubResource("paint_a766b2a96d")
+add_uv2 = true
+size = Vector3(0.35999998, 0.75, 0.099999994)
+
+[sub_resource type="StandardMaterial3D" id="paint_ff71e848c1"]
+resource_name = "#c8c8c0 r0.6"
+albedo_color = Color(0.78431374, 0.78431374, 0.7529412, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(7, 21)
+material = SubResource("paint_ff71e848c1")
+add_uv2 = true
+size = Vector3(0.29999998, 0.62, 0.01)
+
+[node name="FoodBreakers" type="StaticBody3D" unique_id=427159275]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.425, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4100001, 0.052)
+mesh = SubResource("box_2")

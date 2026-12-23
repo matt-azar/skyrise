@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/steel.tres" id="ext_1"]
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(17, 16)
+material = ExtResource("ext_1")
+add_uv2 = true
+top_radius = 0.25
+bottom_radius = 0.25
+height = 0.75
+radial_segments = 32
+rings = 0
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.5, 0.75, 0.5)
+
+[sub_resource type="CylinderMesh" id="box_2"]
+lightmap_size_hint = Vector2i(19, 9)
+material = ExtResource("ext_1")
+add_uv2 = true
+top_radius = 0.28
+bottom_radius = 0.28
+height = 0.02
+radial_segments = 32
+rings = 0
+
+[node name="FoodStand" type="StaticBody3D" unique_id=236201910]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+shape = SubResource("box_3")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.745, 0)
+mesh = SubResource("box_2")

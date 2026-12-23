@@ -40,7 +40,9 @@
           "level": { "type": "integer", "minimum": 1 },
           "label": { "type": "string", "description": "Text on the elevator button." },
           "name": { "type": "string" },
-          "floor": { "type": "string", "description": "A file name in data/floors. Several levels may share one." }
+          "floor": { "type": "string", "description": "A file name in data/floors. Several levels may share one." },
+          "storey": { "type": "integer", "minimum": 0, "description": "Which storey of a tall floor this is, counting from 0 on consecutive levels." },
+          "lift": { "type": "number", "minimum": 2.8, "description": "Metres above the floor's lowest storey, if not the usual height for the level. For a mezzanine inside a tall hall." }
         }
       }
     }

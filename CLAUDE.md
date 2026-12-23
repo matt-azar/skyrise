@@ -36,7 +36,22 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - A room's `slope` ramps its floor down, for raked seating or a sunken end. Props stand on the ramp by themselves. Walls beside it need a `bottom` below 0.
 - A prop's `models` places downloaded models beside its boxes, with `at`, `turn`, `scale` and `only` (one node of the file). The material `"none"` makes a box solid but unseen, for the shape of a model.
 - `tools/floor_kit.py` has short names for writing a floor's data from Python. `tools/assets/get.py` fetches one texture or model and records it.
+- A floor can have several storeys. See "Floors with several storeys" below.
 - Plan coordinates are `[x, z]` in meters. +x is east, +z is south, and the elevator cab is at `[0, 0]`. Every floor leaves the same elevator opening in its wall at z = 1.3.
+
+## Floors with several storeys
+
+All storeys are one scene, loaded once. The hotel is the example: a well through four storeys with stairs in it.
+
+- In `data/building.json`, give each storey a stop on consecutive levels, all naming the same floor, with `"storey"` counting from 0. Storeys are 4.0 m apart (8.0 above the lobby). `"lift"` sets another height, such as a mezzanine inside a tall hall.
+- In the floor's data, a room, wall, prop or light takes `"storey": 1`. Its heights then count from that storey's floor. Ceilings are at most 3.8, but a wall or room may be taller where nothing is above it.
+- Every storey needs its own walls and the elevator opening at z = 1.3.
+- `wells` cut the ceilings and floors between two storeys. `stairs` are straight flights, `landings` join flights that turn, and `rails` guard edges. The schema describes each value. Leave the rail out where a flight arrives.
+- About 0.19 to 0.22 m of run for each 0.178 m of rise is steep, and 0.28 m is comfortable: 6.2 m of run for a whole storey, 2.8 to 3.2 m for half.
+- `"ceiling": "none"` leaves a room open above.
+- The elevator comes to whichever storey calls it. `FloorManager.level` follows the player up the stairs, and saves are kept once for the whole floor, under `FloorManager.base`.
+- Walls and slabs hide what is behind them on these floors, so closed rooms cost little to draw.
+- `tools/floor_kit.py` has `on(storey, ...)`, `well`, `stairs`, `landing` and `rail`.
 
 ## City
 
@@ -71,6 +86,8 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 
 - `Voice.add_to(node).speak("food_court/order_58")` says a line from `data/voices/<file>.json` with a subtitle. `tools/audio/voices.py` records new and changed lines with a free synthetic voice. Commit `art/voices/` with the data. A line without a recording still shows its subtitle.
 - Letters, signs and forms are in `data/documents/<file>.json`. Put the prop kind `document` on a floor with `"set": {"text": "food_court/inspection"}`, and `standing` for one on a wall. Styles and blocks are at the top of `game/stations/document_page.gd`.
+
+- `game/music/upright_piano.tscn` (a player piano) and `grand_piano.tscn` can be played from the keyboard or left to play their rolls. `Piano.near(node).play_roll("prelude_in_c")` starts one. `tools/music/rolls.py` writes the rolls, and only public domain works go in it.
 
 ## Magazines
 
