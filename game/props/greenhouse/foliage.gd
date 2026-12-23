@@ -1,10 +1,10 @@
-class_name GreenhouseBotany
+class_name GreenhouseFoliage
 extends Flora
 ## Grows the finer plants: Flora with broad curved leaves, veins and patterns
 ## drawn by the shader, ribbed cactus, pitchers and small flowers.
 ##
-##   var plant := GreenhouseBotany.new(3)
-##   plant.pattern(GreenhouseBotany.VEINED, 9)       # For the leaves that follow.
+##   var plant := GreenhouseFoliage.new(3)
+##   plant.pattern(GreenhouseFoliage.VEINED, 9)       # For the leaves that follow.
 ##   plant.broad(Flora.aim(at, heading, 30.0), 0.3, 0.14, 50.0, Color("3f6e38"))
 ##   part(plant.finish(0.5), Vector3.ZERO)
 
@@ -36,6 +36,7 @@ const ROUGH := 18
 const STRIPED := 19
 const MARBLED := 20
 const FLECKED := 21
+const WEATHERED := 22
 
 const OVAL: Array[float] = [0.06, 0.62, 0.94, 1.0, 0.86, 0.5, 0.0]
 const STRAP: Array[float] = [0.7, 0.9, 1.0, 1.0, 0.92, 0.7, 0.0]
@@ -47,6 +48,9 @@ static var _paints: Dictionary[String, ShaderMaterial] = {}
 
 ## How far the foot of the next leaf moves in a draft, so it stays on its stalk.
 var drift := 0.0
+
+## Grows everything with about half the triangles, for beds. Patterns stay as fine.
+var lite := false
 
 var _uvs := PackedVector2Array()
 var _marks := PackedVector2Array()
@@ -86,6 +90,9 @@ func broad(start: Transform3D, length: float, width: float, droop: float, color:
 		rows := 6, halves := 2, cup := 10.0, lobe := 0.0, wave := 0.0, tip_color := NONE, sway := 1.0) -> Transform3D:
 	var tip := tip_color if tip_color.a > 0.0 else color.lightened(0.08)
 	var pose := start
+	if lite:
+		rows = maxi(ceili(rows * 0.6), mini(rows, 3))
+		halves = 1
 	var first := _points.size()
 	var across := halves * 2 + 1
 	var phase := random.randf() * TAU
@@ -153,6 +160,8 @@ func stalk(at: Vector3, heading: float, rise: float, length: float, droop: float
 		steps := 4, sides := 4, tip_color := NONE) -> Transform3D:
 	var pose := Flora.aim(at, heading, rise)
 	var path: Array[Vector3] = [at]
+	if lite:
+		steps = ceili(steps / 2.0)
 	for i: int in steps:
 		pose = pose * Transform3D(Basis(Vector3.RIGHT, deg_to_rad(-droop / steps)), Vector3(0, 0, -length / steps))
 		path.append(pose.origin)
@@ -165,6 +174,8 @@ func stalk(at: Vector3, heading: float, rise: float, length: float, droop: float
 func pipe(path: Array[Vector3], radii: Array[float], color: Color, tip_color := NONE, sides := 8) -> void:
 	var tip := tip_color if tip_color.a > 0.0 else color
 	var first := _points.size()
+	if lite:
+		sides = maxi(ceili(sides * 0.6), 4)
 	var across := Vector3.ZERO
 	var last := path.size() - 1
 	for i: int in path.size():
@@ -189,6 +200,9 @@ func pipe(path: Array[Vector3], radii: Array[float], color: Color, tip_color := 
 
 ## A small rounded lump. See Flora.blob.
 func blob(at: Vector3, radii: Vector3, color: Color, rings := 4, sides := 6, _sway := 0.0) -> void:
+	if lite:
+		rings = maxi(ceili(rings * 0.6), 2)
+		sides = maxi(ceili(sides * 0.7), 4)
 	var first := _points.size()
 	for i: int in rings + 1:
 		var angle := PI * i / rings - PI / 2.0
@@ -226,6 +240,8 @@ func floret(at: Transform3D, radius: float, color: Color, petals := 4, sunk := 0
 
 ## One sharp triangle: a spine, a thorn or a tuft of moss.
 func spine(at: Vector3, tip: Vector3, thick: float, color: Color, tip_color := NONE) -> void:
+	if lite and random.randf() < 0.45:
+		return
 	var along := (tip - at).normalized()
 	var across := along.cross(Vector3.UP if absf(along.y) < 0.9 else Vector3.RIGHT).normalized() * thick / 2.0
 	var normal := across.cross(along).normalized()
@@ -249,7 +265,7 @@ func spine(at: Vector3, tip: Vector3, thick: float, color: Color, tip_color := N
 func ribbed(at: Transform3D, outline: Array[Vector2], ribs: int, depth: float, color: Color, crest: Color,
 		spines := 5, spine_length := 0.02, gap := 0.03, spine_color := Color("e8dcc0"), smooth := true) -> void:
 	var first := _points.size()
-	var step := 1 if smooth else 2
+	var step := 1 if smooth and not lite else 2
 	var sides := ribs * 4 / step
 	var last := outline.size() - 1
 	for i: int in outline.size():
@@ -295,6 +311,107 @@ func ribbed(at: Transform3D, outline: Array[Vector2], ribs: int, depth: float, c
 			since -= rise.length()
 
 
+## Adds the triangles of another mesh in one paint, with the pattern set now.
+func take(made: Mesh, at: Transform3D, color: Color) -> void:
+	var arrays := made.surface_get_arrays(0)
+	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var first := _points.size()
+	_points.append_array(at * points)
+	_normals.append_array(Transform3D(at.basis.orthonormalized(), Vector3.ZERO) * (arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array))
+	var paint_here := color
+	paint_here.a = drift
+	var colors := PackedColorArray()
+	colors.resize(points.size())
+	colors.fill(paint_here)
+	_colors.append_array(colors)
+	var marks := PackedVector2Array()
+	marks.resize(points.size())
+	_uvs.append_array(marks)
+	marks.fill(Vector2(_style, _fine))
+	_marks.append_array(marks)
+	if arrays[Mesh.ARRAY_INDEX] == null:
+		for i: int in points.size():
+			_indices.append(first + i)
+	else:
+		for i: int in arrays[Mesh.ARRAY_INDEX] as PackedInt32Array:
+			_indices.append(first + i)
+
+
+## Adds a finished plant, paint, patterns and all, so that many draw as one.
+func graft(plant: ArrayMesh, at: Transform3D) -> void:
+	var arrays := plant.surface_get_arrays(0)
+	var first := _points.size()
+	_points.append_array(at * (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array))
+	_normals.append_array(Transform3D(at.basis.orthonormalized(), Vector3.ZERO) * (arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array))
+	_colors.append_array(arrays[Mesh.ARRAY_COLOR] as PackedColorArray)
+	_uvs.append_array(arrays[Mesh.ARRAY_TEX_UV] as PackedVector2Array)
+	_marks.append_array(arrays[Mesh.ARRAY_TEX_UV2] as PackedVector2Array)
+	for i: int in arrays[Mesh.ARRAY_INDEX] as PackedInt32Array:
+		_indices.append(first + i)
+
+
+## A dressed stone: a block with its edges taken off.
+func block(at: Transform3D, size: Vector3, bevel: float, color: Color) -> void:
+	var half := size / 2.0
+	for axis: int in 3:
+		for side: float in [-1.0, 1.0]:
+			var out := Vector3.ZERO
+			out[axis] = side
+			var one := (axis + 1) % 3
+			var two := (axis + 2) % 3
+			var flat: Array[Vector3] = []
+			var edge: Array[Vector3] = []
+			for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+				var point := out * half[axis]
+				point[one] = corner.x * (half[one] - bevel)
+				point[two] = corner.y * (half[two] - bevel)
+				flat.append(point)
+				var low := out * (half[axis] - bevel)
+				low[one] = corner.x * half[one]
+				low[two] = corner.y * half[two]
+				edge.append(low)
+			_face(at, flat, out, color)
+			for i: int in 4:
+				if (one if i % 2 == 1 else two) < axis:
+					continue # The face on the other side of this edge makes it.
+				var next := (i + 1) % 4
+				var way := out
+				way[one if i % 2 == 1 else two] = 1.0 if i == 1 or i == 2 else -1.0
+				_face(at, [flat[i], flat[next], edge[next], edge[i]], way.normalized(), color)
+
+
+func _face(at: Transform3D, corners: Array[Vector3], normal: Vector3, color: Color) -> void:
+	var first := _points.size()
+	var paint_here := color
+	paint_here.a = drift
+	for corner: Vector3 in corners:
+		_put(at * corner, (at.basis * normal).normalized(), paint_here, Vector2.ZERO)
+	if (corners[1] - corners[0]).cross(corners[2] - corners[0]).dot(normal) > 0.0:
+		_quad(first, first + 3, first + 2, first + 1)
+	else:
+		_quad(first, first + 1, first + 2, first + 3)
+
+
+## Ground on a grid over a rectangle. `height` and `color` get the place as
+## Vector2(x, z).
+func ground(size: Vector2, step: float, height: Callable, color: Callable) -> void:
+	var columns := maxi(roundi(size.x / step), 2)
+	var rows := maxi(roundi(size.y / step), 2)
+	var first := _points.size()
+	for row: int in rows + 1:
+		for column: int in columns + 1:
+			var at := Vector2((float(column) / columns - 0.5) * size.x, (float(row) / rows - 0.5) * size.y)
+			var slope_x: float = height.call(at + Vector2(0.03, 0)) - height.call(at - Vector2(0.03, 0))
+			var slope_z: float = height.call(at + Vector2(0, 0.03)) - height.call(at - Vector2(0, 0.03))
+			var paint_here: Color = color.call(at)
+			paint_here.a = 0.0
+			_put(Vector3(at.x, height.call(at), at.y), Vector3(-slope_x, 0.06, -slope_z).normalized(), paint_here, Vector2.ZERO)
+	for row: int in rows:
+		for column: int in columns:
+			var here := first + row * (columns + 1) + column
+			_quad(here, here + 1, here + columns + 2, here + columns + 1)
+
+
 ## The finished plant. `cut` is for patterns that cut the leaf's outline.
 func finish(gloss := 0.45, cut := false, size := 1.0, glow := 0.0) -> ArrayMesh:
 	var arrays := []
@@ -313,7 +430,7 @@ func finish(gloss := 0.45, cut := false, size := 1.0, glow := 0.0) -> ArrayMesh:
 
 
 func stem(path: Array[Vector3], thick: float, thin: float, color: Color, sides := 5, sway := 0.0, tip_color := NONE) -> void:
-	super(path, thick, thin, color, sides, sway, tip_color)
+	super(path, thick, thin, color, 3 if lite else sides, sway, tip_color)
 	_settle()
 
 

@@ -1,4 +1,4 @@
-// What the greenhouse's plants share. GreenhouseBotany paints the points and
+// What the greenhouse's plants share. GreenhouseFoliage paints the points and
 // says in UV2.x which pattern a leaf has and in UV2.y how fine it is. UV runs
 // from -1 to 1 across a leaf and from 0 to 1 along it, so veins stay sharp
 // however few triangles the leaf has.
@@ -181,6 +181,10 @@ float pattern(int style, float fine, vec2 uv, vec3 at_rest, bool front, inout ve
 		float rough = cloud3(grain) * 0.6 + cloud3(grain * 2.7) * 0.4;
 		paint *= 0.5 + rough;
 		height = rough * 1.3 / abs(fine);
+	} else if (style == 22) { // Worn stone and clay
+		float worn = cloud3(at_rest * fine) * 0.5 + cloud3(at_rest * fine * 3.1) * 0.3 + cloud3(at_rest * fine * 9.0) * 0.2;
+		paint *= 0.62 + 0.76 * worn;
+		height = worn * 0.07 / fine;
 	} else if (style == 19) { // A pale stripe down the middle
 		float stripe = 1.0 - smoothstep(0.3, 0.42, side + 0.1 * cloud(vec2(uv.x * 5.0, uv.y * 3.0)));
 		paint = mix(paint, vec3(0.62, 0.66, 0.4), stripe);

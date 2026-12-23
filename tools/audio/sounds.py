@@ -133,6 +133,35 @@ def loop_muzak():
     return band(echo_loop(x, 1.6, 0.35, 2600), 220, 4200)
 
 
+# Greenhouse: plants
+
+def greenhouse_plant_drops():
+    """Water on leaves, then into soil."""
+    rng = np.random.default_rng(58)
+    x = silence(1.7)
+    for i in range(46):
+        at = 1.25 * rng.random() ** 1.25
+        pitch = rng.uniform(700, 2300)
+        n = int(0.05 * RATE)
+        t = np.arange(n) / RATE
+        plip = np.sin(2 * np.pi * (pitch * t + pitch * 3.0 * t * t)) * np.exp(-t * rng.uniform(70, 150))
+        tick = band(rng.standard_normal(n), 1500, 7000) * np.exp(-t * 260) * 0.5
+        start = int(at * RATE)
+        x[start:start + n] += (plip * 0.6 + tick) * rng.uniform(0.15, 1.0) * (1 - 0.5 * at)
+    wash = band(noise(1.7), 900, 5200) * np.interp(np.arange(len(x)) / RATE, [0, 0.12, 0.7, 1.5, 1.7], [0, 0.1, 0.07, 0, 0])
+    return room(x + wash, 0.5, 0.15, 5000)
+
+
+def greenhouse_plant_creak():
+    """An iron hook turning in its ring."""
+    t = times(0.9)
+    sway = np.sin(np.pi * t / 0.9) ** 0.7
+    pitch = 520 + 90 * np.sin(2 * np.pi * 1.1 * t) + 25 * np.interp(t * 23, np.arange(40), np.random.default_rng(3).standard_normal(40))
+    phase = 2 * np.pi * np.cumsum(pitch) / RATE
+    x = (np.sin(phase) + 0.5 * np.sin(2.01 * phase) + 0.35 * np.sin(3.9 * phase)) * sway * (0.55 + 0.45 * np.sin(2 * np.pi * 31 * t))
+    return room(band(x, 350, 5000) * 0.5 + band(noise(0.9), 1500, 5000) * sway * 0.05, 0.5, 0.2)
+
+
 SHORT = 0.7
 QUIET = {"loop_muzak": 0.5, "loop_freezer": 0.4}
 
