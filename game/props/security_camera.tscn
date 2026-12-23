@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/security_camera_01/security_camera_01.gltf" id="1_bihei"]
+
+[node name="SecurityCamera" type="StaticBody3D" unique_id=721887695]
+
+[node name="SecurityCamera01" parent="." unique_id=714279166 instance=ExtResource("1_bihei")]

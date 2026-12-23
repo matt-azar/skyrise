@@ -19,6 +19,7 @@ const LIGHT_ENERGY := 2.6
 const BASEBOARD := Vector2(0.09, 0.012) # Height, and depth out from the wall.
 const FRAME := Vector2(0.05, 0.09) # Width and depth of a window's bars.
 const WIDE_WINDOW := 2.0 # Wider windows get a bar down the middle.
+const MERGED_TEXEL := 0.05 # Lightmap detail for merged props, in metres.
 const SILL := Vector2(0.03, 0.05) # Height, and depth out from the wall.
 
 var problems := PackedStringArray()
@@ -41,12 +42,22 @@ func write_all() -> PackedStringArray:
 		for path: String in scenes:
 			if _store(path, scenes[path]):
 				written.append(path)
+	_remove_old_props()
 	for id: String in floor_ids():
 		var path := floors_out + id + "/floor.tscn"
 		if not FileAccess.file_exists(path):
 			_store(path, _starter_scene(id))
 			written.append(path)
 	return written
+
+
+## Deletes the scenes of props that are no longer built from boxes. This comes
+## after the floors, which may have used them until now.
+func _remove_old_props() -> void:
+	for file: String in DirAccess.get_files_at(PROP_SCENES):
+		var prop: Dictionary = _props.get(file.get_basename(), {})
+		if file.get_extension() == "tscn" and not prop.has("boxes"):
+			DirAccess.remove_absolute(PROP_SCENES + file)
 
 
 ## Returns the scenes whose files do not match the data.
@@ -160,11 +171,45 @@ func _build_prop(kind: String, prop: Dictionary) -> Node3D:
 	for box: Dictionary in prop.get("boxes", []):
 		number += 1
 		_part(root, "Box%d" % number, box)
+	if prop.get("merge", false):
+		_merge(root, kind)
 	if prop.has("node"):
 		var node := _instance(prop.node.scene)
 		node.position = _vector(prop.node.at)
 		root.add_child(node)
 	return root
+
+
+## Turns all of a prop's meshes into one, with a surface for each material. Props
+## with many small parts would otherwise be slow to draw.
+func _merge(root: Node3D, kind: String) -> void:
+	var tools: Dictionary[Material, SurfaceTool] = {}
+	for node: Node in root.get_children():
+		var part := node as MeshInstance3D
+		if part == null:
+			continue
+		var material := part.mesh.surface_get_material(0)
+		if not tools.has(material):
+			tools[material] = SurfaceTool.new()
+			tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
+			tools[material].set_material(material)
+		# Shapes differ in what they store, so keep only what all of them have.
+		var arrays := part.mesh.surface_get_arrays(0)
+		for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
+			arrays[extra] = null
+		var plain := ArrayMesh.new()
+		plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		tools[material].append_from(plain, 0, part.transform)
+		root.remove_child(part)
+		part.free()
+	var merged := ArrayMesh.new()
+	for material: Material in tools:
+		tools[material].commit(merged)
+	merged.lightmap_unwrap(Transform3D.IDENTITY, MERGED_TEXEL)
+	_meshes.clear()
+	_meshes["merged " + kind] = merged
+	var model := Blocks.add_mesh(root, "Model", merged, Vector3.ZERO)
+	root.move_child(model, 0)
 
 
 func _build_floor(data: Dictionary) -> Node3D:
@@ -184,7 +229,10 @@ func _build_floor(data: Dictionary) -> Node3D:
 			var node := _instance(path)
 			node.name = copy.name
 			node.position = Vector3(copy.at.x, prop.get("y", 0.0), copy.at.y)
-			node.rotation.y = deg_to_rad(prop.get("yaw", 0.0))
+			var turn := float(prop.get("yaw", 0.0))
+			if prop.has("yaw_vary"): # From the name, so a rebuild never moves anything.
+				turn += prop.yaw_vary * (float(String(copy.name).md5_text().left(4).hex_to_int()) / 0x7fff - 1.0)
+			node.rotation.y = deg_to_rad(snappedf(turn, 0.1))
 			props.add_child(node)
 	var lights := _group(root, "Lights")
 	for light: Dictionary in data.get("lights", []):

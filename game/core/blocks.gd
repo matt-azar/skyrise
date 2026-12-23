@@ -32,7 +32,7 @@ static func cylinder_mesh(size: Vector3, material_id: String) -> CylinderMesh:
 ## A box with rounded edges, for furniture. Its second UV set gives each face
 ## its own patch, so it can take a lightmap.
 static func rounded_mesh(size: Vector3, radius: float, material_id: String) -> ArrayMesh:
-	const STEPS := 3
+	const STEPS := 2
 	const PAD := 0.02
 	var half := size / 2.0
 	radius = minf(radius, size[size.min_axis_index()] * 0.499)

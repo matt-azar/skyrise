@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/steel_frame_shelves_01/steel_frame_shelves_01.gltf" id="1_86k4x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kt1n0"]
+size = Vector3(1.1, 2.14, 0.5)
+
+[node name="SteelShelves" type="StaticBody3D" unique_id=1633807850]
+
+[node name="SteelFrameShelves01" parent="." unique_id=2073891414 instance=ExtResource("1_86k4x")]
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=2097609545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.07, 0)
+shape = SubResource("BoxShape3D_kt1n0")

@@ -31,6 +31,9 @@ AMBIENTCG_TEXTURES = {
 POLYHAVEN_MODELS = [
     "metal_office_desk", "modern_arm_chair_01", "desk_lamp_arm_01", "potted_plant_01",
     "pachira_aquatica_01", "office_notepads", "stationery_supplies",
+    "sofa_02", "modern_coffee_table_01", "mid_century_lounge_chair", "SchoolChair_01",
+    "steel_frame_shelves_01", "vintage_microwave", "wall_clock", "WetFloorSign_01",
+    "security_camera_01", "fire_alarm",
 ]
 
 

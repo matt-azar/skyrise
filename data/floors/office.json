@@ -121,34 +121,77 @@
       "repeat": {"count": [2, 1], "step": [2.8, 0]}
     },
     {"id": "front_desk", "kind": "reception_desk", "at": [-4, 5.2], "yaw": 180},
-    {"id": "front_chair", "kind": "chair", "at": [-4, 4.2], "yaw": 180},
+    {"id": "front_chair", "kind": "office_chair", "at": [-4, 4.2], "yaw": 180, "yaw_vary": 18},
     {"id": "front_computer", "kind": "computer", "at": [-4, 5.15], "y": 0.74, "yaw": 180},
     {"id": "sofa", "kind": "sofa", "at": [-0.5, 6.3], "yaw": 180},
     {"id": "sofa_table", "kind": "low_table", "at": [-0.5, 5]},
-    {"id": "planter", "kind": "planter", "at": [7.2, 2.1]},
+    {"id": "planter", "kind": "tall_plant", "at": [7.2, 2.1]},
     {"id": "meeting_table", "kind": "meeting_table", "at": [0, 11]},
     {
       "id": "meeting_chairs_north",
-      "kind": "chair",
+      "kind": "office_chair",
       "at": [-2, 9.9],
       "yaw": 180,
-      "repeat": {"count": [5, 1], "step": [1, 0]}
+      "repeat": {"count": [5, 1], "step": [1, 0]},
+      "yaw_vary": 18
     },
-    {"id": "meeting_chairs_south", "kind": "chair", "at": [-2, 12.1], "repeat": {"count": [5, 1], "step": [1, 0]}},
+    {
+      "id": "meeting_chairs_south",
+      "kind": "office_chair",
+      "at": [-2, 12.1],
+      "repeat": {"count": [5, 1], "step": [1, 0]},
+      "yaw_vary": 18
+    },
     {"id": "whiteboard", "kind": "whiteboard", "at": [-7.9, 11], "yaw": 90},
     {"id": "cubicles", "kind": "cubicle", "at": [-17.4, -12.2], "repeat": {"count": [3, 8], "step": [3.4, 3.3]}},
+    {
+      "id": "cubicle_chairs",
+      "kind": "office_chair",
+      "at": [-17.4, -11.45],
+      "yaw_vary": 40,
+      "repeat": {"count": [3, 8], "step": [3.4, 3.3]}
+    },
+    {
+      "id": "cubicle_computers",
+      "kind": "computer_off",
+      "at": [-17.45, -12.35],
+      "y": 0.74,
+      "yaw_vary": 9,
+      "repeat": {"count": [3, 8], "step": [3.4, 3.3]}
+    },
     {"id": "cabinets", "kind": "cabinet", "at": [-8.4, 8], "yaw": -90, "repeat": {"count": [1, 5], "step": [0, 1]}},
     {"id": "counter", "kind": "counter", "at": [2.5, -5.45], "yaw": 180},
     {"id": "fridge", "kind": "fridge", "at": [-0.4, -5.5], "yaw": 180},
     {"id": "tables", "kind": "round_table", "at": [-4, -11], "repeat": {"count": [3, 1], "step": [4, 0]}},
-    {"id": "table_chairs", "kind": "chair", "at": [-4, -10.2], "repeat": {"count": [3, 1], "step": [4, 0]}},
-    {"id": "office_desks", "kind": "desk", "at": [16, -4.0], "repeat": {"count": [1, 3], "step": [0, 7.5]}},
-    {"id": "office_chairs", "kind": "chair", "at": [16, -3.25], "repeat": {"count": [1, 3], "step": [0, 7.5]}},
+    {
+      "id": "table_chairs",
+      "kind": "chair",
+      "at": [-4, -10.25],
+      "repeat": {"count": [3, 1], "step": [4, 0]},
+      "yaw": 0,
+      "yaw_vary": 22
+    },
+    {
+      "id": "table_chairs_north",
+      "kind": "chair",
+      "at": [-4, -11.75],
+      "yaw_vary": 22,
+      "repeat": {"count": [3, 1], "step": [4, 0]},
+      "yaw": 180
+    },
+    {"id": "office_desks", "kind": "steel_desk", "at": [16, -4.0], "repeat": {"count": [1, 3], "step": [0, 7.5]}},
+    {
+      "id": "office_chairs",
+      "kind": "office_chair",
+      "at": [16, -3.25],
+      "repeat": {"count": [1, 3], "step": [0, 7.5]},
+      "yaw_vary": 18
+    },
     {
       "id": "office_computers",
       "kind": "computer",
       "at": [16, -4.05],
-      "y": 0.74,
+      "y": 0.79,
       "repeat": {"count": [1, 3], "step": [0, 7.5]}
     },
     {"id": "corner_desk", "kind": "steel_desk", "at": [15.6, -11.6]},
@@ -174,7 +217,10 @@
     },
     {"id": "corner_plant", "kind": "tall_plant", "at": [19.2, -14.2]},
     {"id": "corner_picture", "kind": "picture", "at": [17.9, -7.565], "yaw": 180},
-    {"id": "corner_bin", "kind": "waste_bin", "at": [17.1, -10.9]}
+    {"id": "corner_bin", "kind": "waste_bin", "at": [17.1, -10.9]},
+    {"id": "microwave", "kind": "microwave", "at": [4, -5.45], "y": 0.9, "yaw": 180},
+    {"id": "kitchen_clock", "kind": "wall_clock", "at": [5.9, -5.105], "y": 2.1, "yaw": 180},
+    {"id": "fire_alarm", "kind": "fire_alarm", "at": [7.2, 1.405], "y": 1.25}
   ],
   "lights": [
     {

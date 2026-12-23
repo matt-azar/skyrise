@@ -38,9 +38,10 @@ func _bake(id: String) -> String:
 		EditorInterface.open_scene_from_path(folder + "lit.tscn")
 		await get_tree().create_timer(1.0).timeout
 		root = EditorInterface.get_edited_scene_root()
-		if root != null and root.has_node(^"Lightmap"):
+		# It may first show whatever was open last time, even another floor.
+		if root != null and root.scene_file_path == folder + "lit.tscn":
 			break
-	if root == null or not root.has_node(^"Lightmap"):
+	if root == null or root.scene_file_path != folder + "lit.tscn":
 		return "could not open lit.tscn"
 	var lightmap := root.get_node(^"Lightmap") as LightmapGI
 	EditorInterface.set_main_screen_editor("3D")

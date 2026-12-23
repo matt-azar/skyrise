@@ -84,6 +84,7 @@
           "at": { "$ref": "#/$defs/point" },
           "y": { "type": "number" },
           "yaw": { "type": "number", "description": "Degrees, counter-clockwise from above. 0 faces south (+Z)." },
+          "yaw_vary": { "type": "number", "description": "Turns each copy by up to this many degrees either way." },
           "repeat": { "$ref": "#/$defs/repeat" }
         }
       }

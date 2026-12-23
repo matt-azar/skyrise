@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/vintage_microwave/vintage_microwave.gltf" id="1_sbl4h"]
+
+[node name="Microwave" type="StaticBody3D" unique_id=710578454]
+
+[node name="VintageMicrowave" parent="." unique_id=1443680688 instance=ExtResource("1_sbl4h")]
+transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0, 0, 0)

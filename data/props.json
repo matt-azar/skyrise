@@ -1,38 +1,46 @@
 {
   "$schema": "schema/props.schema.json",
   "props": {
-    "desk": {
-      "boxes": [
-        {"size": [1.6, 0.04, 0.75], "at": [0, 0.7, 0], "material": "laminate"},
-        {"size": [0.04, 0.7, 0.7], "at": [-0.76, 0, 0], "material": "metal_dark"},
-        {"size": [0.04, 0.7, 0.7], "at": [0.76, 0, 0], "material": "metal_dark"},
-        {"size": [1.48, 0.4, 0.03], "at": [0, 0.3, -0.33], "material": "laminate"}
-      ]
-    },
-    "chair": {
-      "boxes": [
-        {"size": [0.5, 0.08, 0.5], "at": [0, 0.42, 0], "material": "fabric"},
-        {"size": [0.48, 0.5, 0.07], "at": [0, 0.55, 0.24], "material": "fabric", "solid": false},
-        {"size": [0.06, 0.36, 0.06], "at": [0, 0.06, 0], "material": "metal_dark", "solid": false},
-        {"size": [0.5, 0.05, 0.5], "at": [0, 0.01, 0], "material": "metal_dark", "solid": false}
-      ]
-    },
     "cubicle": {
+      "merge": true,
       "boxes": [
-        {"size": [1.6, 0.04, 0.75], "at": [0, 0.7, 0], "material": "laminate"},
-        {"size": [0.04, 0.7, 0.7], "at": [-0.76, 0, 0], "material": "metal_dark"},
-        {"size": [0.04, 0.7, 0.7], "at": [0.76, 0, 0], "material": "metal_dark"},
-        {"size": [1.48, 0.4, 0.03], "at": [0, 0.3, -0.33], "material": "laminate"},
-        {"size": [0.24, 0.015, 0.18], "at": [0, 0.74, -0.09], "material": "metal_dark", "solid": false},
-        {"size": [0.05, 0.2, 0.04], "at": [0, 0.755, -0.11], "material": "metal_dark", "solid": false},
-        {"size": [0.56, 0.365, 0.03], "at": [0, 0.93, -0.07], "material": "metal_dark", "solid": false},
-        {"size": [0.42, 0.02, 0.14], "at": [0, 0.74, 0.19], "material": "metal_dark", "solid": false},
-        {"size": [0.5, 0.08, 0.5], "at": [0, 0.42, 0.75], "material": "fabric"},
-        {"size": [0.48, 0.5, 0.07], "at": [0, 0.55, 0.99], "material": "fabric", "solid": false},
-        {"size": [0.06, 0.36, 0.06], "at": [0, 0.06, 0.75], "material": "metal_dark", "solid": false},
-        {"size": [0.5, 0.05, 0.5], "at": [0, 0.01, 0.75], "material": "metal_dark", "solid": false},
-        {"size": [2.4, 1.35, 0.05], "at": [0, 0, -0.5], "material": "fabric"},
-        {"size": [0.05, 1.35, 2], "at": [-1.175, 0, 0.475], "material": "fabric"}
+        {"size": [1.7, 0.035, 0.78], "at": [0, 0.705, -0.06], "material": "laminate", "radius": 0.012},
+        {"size": [0.03, 0.7, 0.68], "at": [-0.8, 0, -0.08], "material": "painted_steel"},
+        {"size": [0.4, 0.62, 0.55], "at": [0.6, 0.08, -0.1], "material": "painted_steel", "radius": 0.012},
+        {
+          "size": [0.36, 0.17, 0.012],
+          "at": [0.6, 0.51, 0.18],
+          "material": "painted_steel",
+          "radius": 0.005,
+          "solid": false
+        },
+        {
+          "size": [0.36, 0.17, 0.012],
+          "at": [0.6, 0.32, 0.18],
+          "material": "painted_steel",
+          "radius": 0.005,
+          "solid": false
+        },
+        {
+          "size": [0.36, 0.24, 0.012],
+          "at": [0.6, 0.09, 0.18],
+          "material": "painted_steel",
+          "radius": 0.005,
+          "solid": false
+        },
+        {"size": [0.12, 0.012, 0.02], "at": [0.6, 0.62, 0.19], "material": "chrome", "radius": 0.005, "solid": false},
+        {"size": [0.12, 0.012, 0.02], "at": [0.6, 0.43, 0.19], "material": "chrome", "radius": 0.005, "solid": false},
+        {"size": [0.12, 0.012, 0.02], "at": [0.6, 0.26, 0.19], "material": "chrome", "radius": 0.005, "solid": false},
+        {"size": [2.36, 1.22, 0.05], "at": [0, 0.09, -0.5], "material": "fabric"},
+        {"size": [0.05, 1.22, 1.96], "at": [-1.175, 0.09, 0.475], "material": "fabric"},
+        {"size": [2.42, 0.04, 0.065], "at": [0, 1.31, -0.5], "material": "trim", "solid": false},
+        {"size": [0.065, 0.04, 2.0], "at": [-1.175, 1.31, 0.475], "material": "trim", "solid": false},
+        {"size": [2.42, 0.09, 0.065], "at": [0, 0, -0.5], "material": "trim", "solid": false},
+        {"size": [0.065, 0.09, 2.0], "at": [-1.175, 0, 0.475], "material": "trim", "solid": false},
+        {"size": [0.065, 1.31, 0.065], "at": [-1.175, 0, 1.46], "material": "trim", "solid": false},
+        {"size": [0.065, 1.31, 0.065], "at": [1.18, 0, -0.5], "material": "trim", "solid": false},
+        {"size": [0.2, 0.26, 0.002], "at": [-0.55, 0.95, -0.474], "material": "white_gloss", "solid": false},
+        {"size": [0.09, 0.09, 0.002], "at": [-0.3, 1.05, -0.474], "material": "book_tan", "solid": false}
       ]
     },
     "computer": {
@@ -78,14 +86,17 @@
           "solid": false
         }
       ],
-      "node": {"scene": "res://game/stations/computer.tscn", "at": [0, 0.3725, 0]}
+      "node": {"scene": "res://game/stations/computer.tscn", "at": [0, 0.3725, 0]},
+      "merge": true
     },
     "reception_desk": {
       "boxes": [
         {"size": [3.2, 1.1, 0.25], "at": [0, 0, -0.4], "material": "wood"},
         {"size": [3.2, 0.04, 0.75], "at": [0, 0.7, 0.05], "material": "laminate"},
         {"size": [0.05, 0.7, 0.7], "at": [-1.55, 0, 0.05], "material": "wood"},
-        {"size": [0.05, 0.7, 0.7], "at": [1.55, 0, 0.05], "material": "wood"}
+        {"size": [0.05, 0.7, 0.7], "at": [1.55, 0, 0.05], "material": "wood"},
+        {"size": [3.24, 0.03, 0.31], "at": [0, 1.1, -0.4], "material": "stone_dark", "solid": false},
+        {"size": [3.2, 0.09, 0.262], "at": [0, 0, -0.4], "material": "trim", "solid": false}
       ]
     },
     "directory": {
@@ -101,57 +112,285 @@
     },
     "column": {"boxes": [{"size": [0.9, 7, 0.9], "at": [0, 0, 0], "material": "stone"}]},
     "bench": {
+      "merge": true,
       "boxes": [
-        {"size": [2.2, 0.1, 0.55], "at": [0, 0.36, 0], "material": "wood"},
-        {"size": [0.12, 0.36, 0.5], "at": [-0.8, 0, 0], "material": "metal_dark"},
-        {"size": [0.12, 0.36, 0.5], "at": [0.8, 0, 0], "material": "metal_dark"}
+        {"size": [2.2, 0.045, 0.12], "at": [0, 0.42, -0.2], "material": "wood", "radius": 0.014},
+        {"size": [2.2, 0.045, 0.12], "at": [0, 0.42, -0.067], "material": "wood", "radius": 0.014},
+        {"size": [2.2, 0.045, 0.12], "at": [0, 0.42, 0.066], "material": "wood", "radius": 0.014},
+        {"size": [2.2, 0.045, 0.12], "at": [0, 0.42, 0.199], "material": "wood", "radius": 0.014},
+        {"size": [0.06, 0.42, 0.5], "at": [-0.8, 0, 0], "material": "painted_steel", "radius": 0.015},
+        {"size": [0.06, 0.42, 0.5], "at": [0.8, 0, 0], "material": "painted_steel", "radius": 0.015}
       ]
     },
-    "sofa": {
-      "boxes": [
-        {"size": [2, 0.42, 0.85], "at": [0, 0, 0], "material": "fabric"},
-        {"size": [2, 0.4, 0.22], "at": [0, 0.42, -0.31], "material": "fabric"},
-        {"size": [0.2, 0.2, 0.85], "at": [-0.9, 0.42, 0], "material": "fabric"},
-        {"size": [0.2, 0.2, 0.85], "at": [0.9, 0.42, 0], "material": "fabric"}
-      ]
-    },
-    "low_table": {
-      "boxes": [
-        {"size": [1.1, 0.05, 0.6], "at": [0, 0.36, 0], "material": "wood"},
-        {"size": [0.8, 0.36, 0.3], "at": [0, 0, 0], "material": "metal_dark"}
-      ]
-    },
-    "planter": {
-      "boxes": [
-        {"size": [0.6, 0.55, 0.6], "at": [0, 0, 0], "material": "stone_dark"},
-        {"size": [0.75, 0.9, 0.75], "at": [0, 0.55, 0], "material": "plant"}
-      ]
-    },
+    "sofa": {"scene": "res://game/props/sofa.tscn"},
+    "low_table": {"scene": "res://game/props/coffee_table.tscn"},
     "meeting_table": {
+      "merge": true,
       "boxes": [
-        {"size": [5, 0.06, 1.4], "at": [0, 0.69, 0], "material": "wood"},
-        {"size": [0.8, 0.69, 0.8], "at": [-1.5, 0, 0], "material": "metal_dark"},
-        {"size": [0.8, 0.69, 0.8], "at": [1.5, 0, 0], "material": "metal_dark"}
+        {"size": [5, 0.05, 1.4], "at": [0, 0.69, 0], "material": "wood", "radius": 0.022},
+        {"size": [0.12, 0.66, 0.9], "at": [-1.7, 0.03, 0], "material": "wood", "radius": 0.02},
+        {"size": [0.12, 0.66, 0.9], "at": [1.7, 0.03, 0], "material": "wood", "radius": 0.02},
+        {"size": [0.2, 0.03, 1.1], "at": [-1.7, 0, 0], "material": "trim", "radius": 0.012, "solid": false},
+        {"size": [0.2, 0.03, 1.1], "at": [1.7, 0, 0], "material": "trim", "radius": 0.012, "solid": false},
+        {"size": [3.3, 0.25, 0.04], "at": [0, 0.4, 0], "material": "wood"},
+        {"size": [0.5, 0.012, 0.16], "at": [0, 0.74, 0], "material": "plastic_black", "radius": 0.005, "solid": false}
       ]
     },
-    "whiteboard": {"boxes": [{"size": [3, 1.3, 0.04], "at": [0, 0.85, 0.02], "material": "ceiling"}]},
-    "cabinet": {"boxes": [{"size": [0.9, 1.3, 0.45], "at": [0, 0, 0], "material": "metal"}]},
-    "shelf": {"boxes": [{"size": [1.2, 2.1, 0.4], "at": [0, 0, 0], "material": "metal_dark"}]},
+    "whiteboard": {
+      "boxes": [
+        {"size": [3, 1.3, 0.02], "at": [0, 0.85, 0.01], "material": "trim", "solid": false},
+        {"size": [2.92, 1.22, 0.006], "at": [0, 0.89, 0.02], "material": "white_gloss", "solid": false},
+        {"size": [2.4, 0.02, 0.08], "at": [0, 0.84, 0.05], "material": "trim", "solid": false}
+      ]
+    },
+    "cabinet": {
+      "merge": true,
+      "boxes": [
+        {"size": [0.9, 1.3, 0.44], "at": [0, 0, -0.01], "material": "painted_steel", "radius": 0.01},
+        {
+          "size": [0.86, 0.295, 0.016],
+          "at": [0, 0.05, 0.212],
+          "material": "painted_steel",
+          "radius": 0.006,
+          "solid": false
+        },
+        {
+          "size": [0.86, 0.295, 0.016],
+          "at": [0, 0.36, 0.212],
+          "material": "painted_steel",
+          "radius": 0.006,
+          "solid": false
+        },
+        {
+          "size": [0.86, 0.295, 0.016],
+          "at": [0, 0.67, 0.212],
+          "material": "painted_steel",
+          "radius": 0.006,
+          "solid": false
+        },
+        {
+          "size": [0.86, 0.295, 0.016],
+          "at": [0, 0.98, 0.212],
+          "material": "painted_steel",
+          "radius": 0.006,
+          "solid": false
+        },
+        {"size": [0.2, 0.018, 0.022], "at": [0, 0.27, 0.225], "material": "chrome", "radius": 0.007, "solid": false},
+        {"size": [0.2, 0.018, 0.022], "at": [0, 0.58, 0.225], "material": "chrome", "radius": 0.007, "solid": false},
+        {"size": [0.2, 0.018, 0.022], "at": [0, 0.89, 0.225], "material": "chrome", "radius": 0.007, "solid": false},
+        {"size": [0.2, 0.018, 0.022], "at": [0, 1.2, 0.225], "material": "chrome", "radius": 0.007, "solid": false}
+      ]
+    },
+    "shelf": {"scene": "res://game/props/steel_shelves.tscn"},
     "counter": {
+      "merge": true,
       "boxes": [
-        {"size": [4, 0.86, 0.62], "at": [0, 0, 0], "material": "laminate"},
-        {"size": [4, 0.04, 0.66], "at": [0, 0.86, 0], "material": "stone_dark"},
-        {"size": [4, 0.7, 0.35], "at": [0, 1.45, -0.14], "material": "laminate"}
+        {"size": [4, 0.78, 0.58], "at": [0, 0.08, -0.02], "material": "laminate"},
+        {"size": [3.96, 0.08, 0.52], "at": [0, 0, -0.04], "material": "trim", "solid": false},
+        {"size": [4, 0.04, 0.66], "at": [0, 0.86, 0], "material": "stone_dark", "radius": 0.012},
+        {"size": [4, 0.7, 0.33], "at": [0, 1.45, -0.15], "material": "laminate"},
+        {
+          "size": [0.64, 0.74, 0.016],
+          "at": [-1.667, 0.1, 0.278],
+          "material": "laminate",
+          "radius": 0.005,
+          "solid": false
+        },
+        {
+          "size": [0.64, 0.74, 0.016],
+          "at": [-1.0, 0.1, 0.278],
+          "material": "laminate",
+          "radius": 0.005,
+          "solid": false
+        },
+        {
+          "size": [0.64, 0.74, 0.016],
+          "at": [-0.334, 0.1, 0.278],
+          "material": "laminate",
+          "radius": 0.005,
+          "solid": false
+        },
+        {
+          "size": [0.64, 0.74, 0.016],
+          "at": [0.333, 0.1, 0.278],
+          "material": "laminate",
+          "radius": 0.005,
+          "solid": false
+        },
+        {
+          "size": [0.64, 0.74, 0.016],
+          "at": [1.0, 0.1, 0.278],
+          "material": "laminate",
+          "radius": 0.005,
+          "solid": false
+        },
+        {
+          "size": [0.64, 0.74, 0.016],
+          "at": [1.666, 0.1, 0.278],
+          "material": "laminate",
+          "radius": 0.005,
+          "solid": false
+        },
+        {
+          "size": [0.64, 0.66, 0.016],
+          "at": [-1.667, 1.47, 0.022],
+          "material": "laminate",
+          "radius": 0.005,
+          "solid": false
+        },
+        {
+          "size": [0.64, 0.66, 0.016],
+          "at": [-1.0, 1.47, 0.022],
+          "material": "laminate",
+          "radius": 0.005,
+          "solid": false
+        },
+        {
+          "size": [0.64, 0.66, 0.016],
+          "at": [-0.334, 1.47, 0.022],
+          "material": "laminate",
+          "radius": 0.005,
+          "solid": false
+        },
+        {
+          "size": [0.64, 0.66, 0.016],
+          "at": [0.333, 1.47, 0.022],
+          "material": "laminate",
+          "radius": 0.005,
+          "solid": false
+        },
+        {
+          "size": [0.64, 0.66, 0.016],
+          "at": [1.0, 1.47, 0.022],
+          "material": "laminate",
+          "radius": 0.005,
+          "solid": false
+        },
+        {
+          "size": [0.64, 0.66, 0.016],
+          "at": [1.666, 1.47, 0.022],
+          "material": "laminate",
+          "radius": 0.005,
+          "solid": false
+        },
+        {"size": [0.012, 0.14, 0.02], "at": [-1.397, 0.66, 0.295], "material": "chrome", "solid": false},
+        {"size": [0.012, 0.14, 0.02], "at": [-1.397, 1.5, 0.04], "material": "chrome", "solid": false},
+        {"size": [0.012, 0.14, 0.02], "at": [-1.27, 0.66, 0.295], "material": "chrome", "solid": false},
+        {"size": [0.012, 0.14, 0.02], "at": [-1.27, 1.5, 0.04], "material": "chrome", "solid": false},
+        {"size": [0.012, 0.14, 0.02], "at": [-0.064, 0.66, 0.295], "material": "chrome", "solid": false},
+        {"size": [0.012, 0.14, 0.02], "at": [-0.064, 1.5, 0.04], "material": "chrome", "solid": false},
+        {"size": [0.012, 0.14, 0.02], "at": [0.063, 0.66, 0.295], "material": "chrome", "solid": false},
+        {"size": [0.012, 0.14, 0.02], "at": [0.063, 1.5, 0.04], "material": "chrome", "solid": false},
+        {"size": [0.012, 0.14, 0.02], "at": [1.27, 0.66, 0.295], "material": "chrome", "solid": false},
+        {"size": [0.012, 0.14, 0.02], "at": [1.27, 1.5, 0.04], "material": "chrome", "solid": false},
+        {"size": [0.012, 0.14, 0.02], "at": [1.396, 0.66, 0.295], "material": "chrome", "solid": false},
+        {"size": [0.012, 0.14, 0.02], "at": [1.396, 1.5, 0.04], "material": "chrome", "solid": false}
       ]
     },
-    "fridge": {"boxes": [{"size": [0.8, 1.85, 0.7], "at": [0, 0, 0], "material": "metal"}]},
+    "fridge": {
+      "merge": true,
+      "boxes": [
+        {"size": [0.8, 1.8, 0.62], "at": [0, 0.05, -0.04], "material": "white_gloss", "radius": 0.02},
+        {"size": [0.79, 1.12, 0.06], "at": [0, 0.06, 0.3], "material": "white_gloss", "radius": 0.02},
+        {"size": [0.79, 0.64, 0.06], "at": [0, 1.2, 0.3], "material": "white_gloss", "radius": 0.02},
+        {
+          "size": [0.025, 0.45, 0.035],
+          "at": [-0.33, 0.68, 0.345],
+          "material": "chrome",
+          "radius": 0.01,
+          "solid": false
+        },
+        {
+          "size": [0.025, 0.3, 0.035],
+          "at": [-0.33, 1.24, 0.345],
+          "material": "chrome",
+          "radius": 0.01,
+          "solid": false
+        },
+        {"size": [0.7, 0.05, 0.5], "at": [0, 0, -0.04], "material": "trim", "solid": false}
+      ]
+    },
     "round_table": {
+      "merge": true,
       "boxes": [
-        {"size": [0.9, 0.04, 0.9], "at": [0, 0.7, 0], "material": "laminate"},
-        {"size": [0.1, 0.7, 0.1], "at": [0, 0, 0], "material": "metal_dark"}
+        {"size": [0.95, 0.035, 0.95], "at": [0, 0.705, 0], "material": "laminate", "shape": "cylinder"},
+        {"size": [0.07, 0.7, 0.07], "at": [0, 0.01, 0], "material": "chrome", "shape": "cylinder"},
+        {
+          "size": [0.55, 0.025, 0.55],
+          "at": [0, 0, 0],
+          "material": "plastic_black",
+          "shape": "cylinder",
+          "solid": false
+        }
       ]
     },
-    "mailboxes": {"boxes": [{"size": [4, 1.6, 0.4], "at": [0, 0.3, 0], "material": "metal"}]},
+    "mailboxes": {
+      "merge": true,
+      "boxes": [
+        {"size": [4, 1.6, 0.38], "at": [0, 0.3, -0.01], "material": "painted_steel"},
+        {"size": [0.31, 0.295, 0.014], "at": [-1.815, 0.33, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-1.815, 0.64, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-1.815, 0.95, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-1.815, 1.26, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-1.815, 1.57, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-1.485, 0.33, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-1.485, 0.64, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-1.485, 0.95, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-1.485, 1.26, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-1.485, 1.57, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-1.155, 0.33, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-1.155, 0.64, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-1.155, 0.95, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-1.155, 1.26, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-1.155, 1.57, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-0.825, 0.33, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-0.825, 0.64, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-0.825, 0.95, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-0.825, 1.26, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-0.825, 1.57, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-0.495, 0.33, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-0.495, 0.64, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-0.495, 0.95, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-0.495, 1.26, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-0.495, 1.57, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-0.165, 0.33, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-0.165, 0.64, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-0.165, 0.95, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-0.165, 1.26, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [-0.165, 1.57, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [0.165, 0.33, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [0.165, 0.64, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [0.165, 0.95, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [0.165, 1.26, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [0.165, 1.57, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [0.495, 0.33, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [0.495, 0.64, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [0.495, 0.95, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [0.495, 1.26, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [0.495, 1.57, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [0.825, 0.33, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [0.825, 0.64, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [0.825, 0.95, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [0.825, 1.26, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [0.825, 1.57, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [1.155, 0.33, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [1.155, 0.64, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [1.155, 0.95, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [1.155, 1.26, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [1.155, 1.57, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [1.485, 0.33, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [1.485, 0.64, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [1.485, 0.95, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [1.485, 1.26, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [1.485, 1.57, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [1.815, 0.33, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [1.815, 0.64, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [1.815, 0.95, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [1.815, 1.26, 0.185], "material": "metal", "solid": false},
+        {"size": [0.31, 0.295, 0.014], "at": [1.815, 1.57, 0.185], "material": "metal", "solid": false},
+        {"size": [4.06, 0.3, 0.36], "at": [0, 0, -0.02], "material": "trim", "solid": false}
+      ]
+    },
     "office_chair": {
       "boxes": [
         {"size": [0.52, 0.1, 0.5], "at": [0, 0.42, 0], "material": "leather", "radius": 0.045},
@@ -281,7 +520,8 @@
           "radius": 0.012,
           "solid": false
         }
-      ]
+      ],
+      "merge": true
     },
     "steel_desk": {"scene": "res://game/props/steel_desk.tscn"},
     "armchair": {"scene": "res://game/props/armchair.tscn"},
@@ -301,7 +541,8 @@
         {"size": [0.012, 0.12, 0.02], "at": [-0.06, 0.36, 0.25], "material": "metal", "solid": false},
         {"size": [0.012, 0.12, 0.02], "at": [0.54, 0.36, 0.25], "material": "metal", "solid": false},
         {"size": [0.012, 0.12, 0.02], "at": [1.14, 0.36, 0.25], "material": "metal", "solid": false}
-      ]
+      ],
+      "merge": true
     },
     "bookcase": {
       "boxes": [
@@ -402,7 +643,8 @@
         {"size": [0.033, 0.255, 0.2], "at": [0.292, 1.765, -0.02], "material": "book_tan", "solid": false},
         {"size": [0.051, 0.241, 0.2], "at": [0.336, 1.765, -0.02], "material": "fabric", "solid": false},
         {"size": [0.038, 0.282, 0.2], "at": [0.383, 1.765, -0.02], "material": "book_red", "solid": false}
-      ]
+      ],
+      "merge": true
     },
     "picture": {
       "boxes": [
@@ -419,7 +661,66 @@
     "waste_bin": {
       "boxes": [
         {"size": [0.28, 0.32, 0.28], "at": [0, 0, 0], "material": "metal", "shape": "cylinder"},
-        {"size": [0.255, 0.004, 0.255], "at": [0, 0.32, 0], "material": "plastic_black", "shape": "cylinder", "solid": false}
+        {
+          "size": [0.255, 0.004, 0.255],
+          "at": [0, 0.32, 0],
+          "material": "plastic_black",
+          "shape": "cylinder",
+          "solid": false
+        }
+      ]
+    },
+    "lounge_chair": {"scene": "res://game/props/lounge_chair.tscn"},
+    "chair": {"scene": "res://game/props/chair.tscn"},
+    "microwave": {"scene": "res://game/props/microwave.tscn"},
+    "wall_clock": {"scene": "res://game/props/wall_clock.tscn"},
+    "wet_floor_sign": {"scene": "res://game/props/wet_floor_sign.tscn"},
+    "security_camera": {"scene": "res://game/props/security_camera.tscn"},
+    "fire_alarm": {"scene": "res://game/props/fire_alarm.tscn"},
+    "computer_off": {
+      "merge": true,
+      "boxes": [
+        {
+          "size": [0.26, 0.018, 0.19],
+          "at": [0, 0, -0.05],
+          "material": "plastic_black",
+          "radius": 0.008,
+          "solid": false
+        },
+        {
+          "size": [0.05, 0.24, 0.03],
+          "at": [0, 0.015, -0.07],
+          "material": "plastic_black",
+          "radius": 0.012,
+          "solid": false
+        },
+        {
+          "size": [0.565, 0.37, 0.035],
+          "at": [0, 0.1875, -0.0195],
+          "material": "plastic_black",
+          "radius": 0.012,
+          "solid": false
+        },
+        {
+          "size": [0.43, 0.018, 0.13],
+          "at": [0, 0, 0.24],
+          "material": "plastic_black",
+          "radius": 0.007,
+          "solid": false
+        },
+        {"size": [0.39, 0.006, 0.018], "at": [0, 0.017, 0.195], "material": "trim", "radius": 0.003, "solid": false},
+        {"size": [0.39, 0.006, 0.018], "at": [0, 0.017, 0.219], "material": "trim", "radius": 0.003, "solid": false},
+        {"size": [0.39, 0.006, 0.018], "at": [0, 0.017, 0.243], "material": "trim", "radius": 0.003, "solid": false},
+        {"size": [0.39, 0.006, 0.018], "at": [0, 0.017, 0.267], "material": "trim", "radius": 0.003, "solid": false},
+        {"size": [0.39, 0.006, 0.018], "at": [0, 0.017, 0.291], "material": "trim", "radius": 0.003, "solid": false},
+        {
+          "size": [0.062, 0.028, 0.1],
+          "at": [0.32, 0, 0.25],
+          "material": "plastic_black",
+          "radius": 0.013,
+          "solid": false
+        },
+        {"size": [0.53, 0.33, 0.002], "at": [0, 0.207, -0.0015], "material": "leather", "solid": false}
       ]
     },
     "arcade_blackout": {"scene": "res://game/props/arcade/blackout.tscn"},

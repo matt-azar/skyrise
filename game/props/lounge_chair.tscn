@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/mid_century_lounge_chair/mid_century_lounge_chair.gltf" id="1_c8jxa"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_midvd"]
+size = Vector3(0.9, 0.9, 0.95)
+
+[node name="LoungeChair" type="StaticBody3D" unique_id=1272322506]
+
+[node name="MidCenturyLoungeChair" parent="." unique_id=553365224 instance=ExtResource("1_c8jxa")]
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1304638309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.05)
+shape = SubResource("BoxShape3D_midvd")

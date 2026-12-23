@@ -2,7 +2,7 @@
 
 First-person exploration of a huge, empty Manhattan skyscraper at blue hour. Every floor has its own layout and something to do, and the windows look out over a silent city.
 
-The game is in early development. So far you can walk a grey-box lobby, ride the elevator and explore an office on level 30, with one finished corner and the real Midtown Manhattan outside.
+The game is in early development. So far you can walk a grey-box lobby, ride the elevator and explore an office on level 30, with the real Midtown Manhattan outside.
 
 ## Play
 

@@ -79,6 +79,10 @@
                 "$ref": "#/$defs/vector"
               }
             }
+          },
+          "merge": {
+            "type": "boolean",
+            "description": "Draws all the boxes as one mesh. Use it for props with many small parts."
           }
         }
       }

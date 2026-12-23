@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/WetFloorSign_01/WetFloorSign_01.gltf" id="1_em62o"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_41luv"]
+size = Vector3(0.3, 0.63, 0.36)
+
+[node name="WetFloorSign" type="StaticBody3D" unique_id=1930865367]
+
+[node name="WetFloorSign01" parent="." unique_id=945179719 instance=ExtResource("1_em62o")]
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1001900131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+shape = SubResource("BoxShape3D_41luv")

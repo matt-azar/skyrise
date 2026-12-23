@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/sofa_02/sofa_02.gltf" id="1_bljy7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_afir2"]
+size = Vector3(1.8, 0.5, 0.8)
+
+[node name="Sofa" type="StaticBody3D" unique_id=767258293]
+
+[node name="Sofa02" parent="." unique_id=1926072826 instance=ExtResource("1_bljy7")]
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1091069993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.07)
+shape = SubResource("BoxShape3D_afir2")
