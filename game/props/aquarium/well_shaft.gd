@@ -396,9 +396,9 @@ func _build_surface() -> void:
 	_lid = _add("Lid", lid.mesh(black), Vector3.UP * -15.4)
 	# And this is in front of the sky, once there are no walls.
 	var night := WellKit.new()
-	night.add(Shapes.sphere(Vector3.ONE * 110.0, null, 24), Transform3D(Basis.from_scale(Vector3(-1, 1, 1)), Vector3.ZERO), Color.BLACK)
+	night.add(Shapes.sphere(Vector3.ONE * 320.0, null, 24), Transform3D(Basis.from_scale(Vector3(-1, 1, 1)), Vector3.ZERO), Color.BLACK)
 	_night = _add("Night", night.mesh(black))
-	_night.custom_aabb = AABB(Vector3.ONE * -90.0, Vector3.ONE * 180.0)
+	_night.custom_aabb = AABB(Vector3.ONE * -170.0, Vector3.ONE * 340.0)
 	_night.sorting_offset = -100.0
 	_night.hide()
 

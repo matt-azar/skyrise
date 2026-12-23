@@ -25,5 +25,5 @@ void vertex() {
 void fragment() {
 	vec2 p = abs(UV - 0.5) * 2.0;
 	float shape = (1.0 - smoothstep(0.35, 1.0, p.x)) * (1.0 - smoothstep(0.35, 1.0, p.y));
-	ALBEDO = light.rgb * shape * seen * exp(-away * 0.028);
+	ALBEDO = light.rgb * shape * seen * exp(-away * 0.018);
 }
