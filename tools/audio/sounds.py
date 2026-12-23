@@ -133,6 +133,81 @@ def loop_muzak():
     return band(echo_loop(x, 1.6, 0.35, 2600), 220, 4200)
 
 
+# Office 1986: paper
+
+def office80_strike():
+    """A type ball hitting paper on a rubber roller, with the carrier's click after it."""
+    return mix(0.16, (0, decay(band(noise(0.05), 1400, 7500), 0.011), 1.0), (0, ring(310, WOOD, 0.1), 0.9),
+               (0.001, ring(2350, METAL, 0.12), 0.12), (0.045, decay(band(noise(0.04), 700, 3200), 0.012), 0.35))
+
+
+def office80_space():
+    return mix(0.14, (0, ring(210, WOOD, 0.1), 0.6), (0.03, decay(band(noise(0.04), 600, 2600), 0.013), 0.7))
+
+
+def office80_return():
+    slide_by = shape(band(noise(0.36), 350, 2400) * (0.6 + 0.4 * np.sign(sine(96, 0.36))), 0.02, 0.03)
+    return mix(0.62, (0, ring(180, WOOD, 0.12), 0.7), (0.03, slide_by, 0.35), (0.4, ring(150, WOOD, 0.15), 1.0),
+               (0.4, decay(band(noise(0.06), 500, 3500), 0.02), 0.7), (0.47, ring(900, METAL, 0.1), 0.15))
+
+
+def office80_ratchet():
+    return mix(0.2, *[(i * 0.026, decay(band(noise(0.02), 1500, 6000), 0.006), 0.8 - i * 0.07) for i in range(5)])
+
+
+def office80_margin_bell():
+    return ring(2480, BELL, 0.9)
+
+
+def loop_office80_motor():
+    t = times(2)
+    x = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((60, .7), (120, 1), (180, .3), (240, .35), (365, .12), (730, .06)))
+    return x * 0.5 + seamless(band(noise(2.4), 300, 1800), 0.4)[: len(t)] * 0.25
+
+
+def office80_tally():
+    """One line from a printing calculator: a quick rattle and a paper step."""
+    hits = [(i * 0.016, decay(band(noise(0.02), 1100, 6500), 0.007) + 0.4 * ring(1650, METAL, 0.02), 0.7 + 0.3 * (i % 3 == 0)) for i in range(11)]
+    return mix(0.36, *hits, (0.23, shape(band(noise(0.08), 700, 2600), 0.005, 0.02), 0.5), (0.3, ring(240, WOOD, 0.05), 0.4))
+
+
+def office80_scan():
+    t = times(1.7)
+    whirr = band(np.sign(sine(slide(82, 88, 1.7), 1.7)), 120, 900) * 0.45 + sine(slide(410, 440, 1.7), 1.7) * 0.12
+    x = shape(whirr + band(noise(1.7), 500, 3000) * 0.18, 0.12, 0.15)
+    return mix(1.9, (0, ring(130, WOOD, 0.15), 0.9), (0.03, x, 0.7), (1.68, ring(160, WOOD, 0.15), 0.8))
+
+
+def office80_feed():
+    x = band(noise(0.6), 900, 6000) * (0.5 + 0.5 * np.sign(sine(slide(52, 70, 0.6), 0.6)))
+    return mix(0.85, (0, ring(200, WOOD, 0.1), 0.7), (0.05, shape(x, 0.08, 0.1), 0.45), (0.62, decay(band(noise(0.15), 1500, 7000), 0.07), 0.35))
+
+
+def office80_jam():
+    grind = band(np.sign(sine(slide(70, 38, 0.8, 0.5), 0.8)), 100, 1500) * 0.7 + band(noise(0.8), 800, 5000) * 0.5
+    crumple = [(0.1 + 0.6 * dice.random(), decay(band(noise(0.05), 1500, 8000), 0.02), 0.8) for _ in range(16)]
+    return mix(1.7, (0, shape(grind, 0.03, 0.1), 0.6), *crumple, (0.8, ring(120, WOOD, 0.2), 1), (1.05, shape(sine(980, 0.2), 0.005, 0.01), 0.3), (1.38, shape(sine(980, 0.2), 0.005, 0.01), 0.3))
+
+
+def loop_office80_shredder():
+    t = times(2)
+    x = band(np.sign(np.sin(2 * np.pi * 47 * t)) + 0.6 * np.sign(np.sin(2 * np.pi * 141 * t)), 60, 1300) * 0.5
+    return x + seamless(band(noise(2.4), 700, 5200) * (0.7 + 0.3 * np.sign(sine(23.5, 2.4))), 0.4)[: len(t)] * 0.45
+
+
+def office80_staple():
+    return mix(0.3, (0, decay(band(noise(0.05), 700, 4500), 0.015), 1), (0.004, ring(520, METAL, 0.12), 0.3),
+               (0.12, decay(band(noise(0.05), 900, 5500), 0.012), 0.6), (0.12, ring(880, METAL, 0.1), 0.15))
+
+
+def office80_stamp():
+    return mix(0.3, (0, ring(125, WOOD, 0.2), 1.0), (0, decay(band(noise(0.08), 200, 1500), 0.03), 0.8), (0.16, decay(band(noise(0.06), 1200, 5000), 0.025), 0.15))
+
+
+def office80_slide():
+    return mix(0.6, (0, shape(band(noise(0.42), 180, 1700) * (0.8 + 0.2 * np.sign(sine(60, 0.42))), 0.05, 0.05), 0.5), (0.4, ring(140, WOOD, 0.18), 0.9))
+
+
 SHORT = 0.7
 QUIET = {"loop_muzak": 0.5, "loop_freezer": 0.4}
 
