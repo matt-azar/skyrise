@@ -115,8 +115,9 @@ func test_playing_saves_scores_and_idle_screens_stop() -> void:
 	equal(game.player.station, station, "station in use")
 	equal(station.viewport.render_target_update_mode, SubViewport.UPDATE_ALWAYS, "screen while playing")
 	equal(station.game.state, ArcadeGame.State.TITLE, "the press that walked up must not start the game")
+	await settle()
 	Input.action_press(&"fire")
-	await physics_frames(4)
+	await settle()
 	Input.action_release(&"fire")
 	equal(station.game.state, ArcadeGame.State.PLAYING, "after pressing fire")
 	station.game.score = 777770
