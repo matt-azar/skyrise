@@ -74,6 +74,34 @@ func test_aquarium_soft_octopus_opens_the_jar() -> void:
 	_clear()
 
 
+func test_aquarium_soft_jar_goes_by_hand() -> void:
+	await start_game()
+	var root := game.floors.floor_root
+	var tank := _put("aq_tank", {"tank_id": "den"}, root) as Tank
+	var shelf := _put("aq_puzzle_jar", {}, root) as Prop
+	var slot := _put("aq_den_slot", {}, root) as Prop
+	shelf.global_position = game.player.global_position + Vector3(0, 0, -0.95)
+	slot.global_position = shelf.global_position + Vector3(0.6, 0, 0)
+	await physics_frames(20)
+	await use(shelf.get_node(^"Shelf") as Interactable, "the jar")
+	check(Hands.has(self, "puzzle_jar"), "the player holds the jar")
+	await use(slot.get_node(^"Slot") as Interactable, "the slot")
+	check(not Hands.has(self, "puzzle_jar"), "the jar has left the player's hands")
+	var her := Prospera.find(self)
+	equal(her.jar, "tank", "where the jar is")
+	her.jar = "open"
+	her._leave_lid()
+	await physics_frames(3)
+	var lid := tank.find_children("*", "RigidBody3D", false, false)
+	equal(lid.size(), 1, "lids on the floor")
+	Hands.of(game.player).take(PuzzleJar.held_lid())
+	await physics_frames(2)
+	await use(shelf.get_node(^"Shelf") as Interactable, "the shelf")
+	check(not Hands.has(self, "jar_lid"), "the lid is back on the shelf")
+	_clear()
+	await clean_up()
+
+
 func test_aquarium_soft_octopus_goes_out_and_comes_back() -> void:
 	_put("aq_tank", {"tank_id": "den"})
 	var her := Prospera.find(self)
@@ -112,11 +140,11 @@ func test_aquarium_soft_porthole_animals() -> void:
 	_clear()
 
 
-func _put(kind: String, values := {}) -> Node3D:
+func _put(kind: String, values := {}, parent: Node = self) -> Node3D:
 	var made := (load("res://game/props/generated/%s.tscn" % kind) as PackedScene).instantiate() as Node3D
 	for key: String in values:
 		made.set(key, values[key])
-	add_child(made)
+	parent.add_child(made)
 	_made.append(made)
 	return made
 

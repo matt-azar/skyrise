@@ -16,7 +16,7 @@ const LULLABY: Array[Array] = [
 ]
 const MISSING := 2
 const BEAT_SECONDS := 0.86
-const TOP := Vector3(0, 1.02, 0)
+const TOP := Vector3(0, 1.005, 0)
 const TILT := 0.42
 ## How far the player has to go before the last note comes.
 const WALKED_OFF := 6.0
@@ -186,13 +186,14 @@ func _choose(which: int) -> void:
 
 
 func _build(top: Node3D) -> void:
-	_dial = pivot(Vector3(0, 0.024, 0.16), top)
+	_dial = pivot(Vector3(0, 0.0235, 0.17), top)
+	_dial.scale = Vector3.ONE * 1.45
 	lathe([Vector2(0.052, 0), Vector2(0.052, 0.012), Vector2(0.044, 0.016), Vector2(0.04, 0.036), Vector2(0.034, 0.04), Vector2(0, 0.04)],
-			Vector3.ZERO, "#0c1420 r0.3", _dial)
-	rounded(Vector3(0.012, 0.014, 0.086), 0.005, Vector3(0, 0.043, -0.006), "aq_brass", _dial)
+			Vector3.ZERO, "aq_brass", _dial)
+	rounded(Vector3(0.012, 0.014, 0.086), 0.005, Vector3(0, 0.043, -0.006), "#f0ead8 r0.4", _dial)
 	for i: int in SETTINGS.size():
 		var way := Vector3(-sin(TURNS[i]), 0, -cos(TURNS[i]))
-		var label := words(SETTINGS[i].to_upper(), 0.02, _dial.position + way * Vector3(0.125, 0, 0.082), Color(0.13, 0.08, 0.03), "", top)
+		var label := words(SETTINGS[i].to_upper(), 0.03, _dial.position + Vector3(0, 0.001, 0) + way * Vector3(0.19, 0, 0.125), Color(0.78, 0.76, 0.68), "", top)
 		label.rotation.x = -PI / 2.0
 	_dial_handle = handle("Turn the dial", Vector3(0.34, 0.2, 0.2), Vector3(0, 0.99, 0.2), func(_player: Player) -> void: turn_dial())
 	_dial_handle.name = "Dial"

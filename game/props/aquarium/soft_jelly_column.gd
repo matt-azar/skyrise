@@ -191,10 +191,11 @@ func _swim(delta: float) -> void:
 		var way := body.goal - body.at
 		if way.length() < 0.16:
 			body.goal = _somewhere(body)
-		var wish := (way.normalized() * 0.85 + Vector3.UP * (0.75 if way.y > -0.2 else 0.25)).normalized()
+		# They never swim down: they stop, and sink.
+		var wish := (way * Vector3(1, 0, 1)).limit_length(0.4) + Vector3.UP * 0.62
 		var before := body.up
-		body.up = body.up.lerp(wish, minf(delta * 0.35, 1.0)).normalized()
-		var push := 0.42 if body.beat < 0.32 else 0.0
+		body.up = body.up.lerp(wish.normalized(), minf(delta * 0.35, 1.0)).normalized()
+		var push := (0.5 if way.y > 0.0 else 0.09) if body.beat < 0.32 else 0.0
 		body.speed += body.up * push * delta * (1.0 if _kind != 2 else 0.6)
 		body.speed += Vector3(way.x, 0, way.z) * 0.02 * delta
 		body.speed.y -= 0.055 * delta
@@ -279,7 +280,7 @@ func _build() -> void:
 	_voice.pitch_scale = RATIOS[note]
 	_voice.unit_size = 4.5
 	# A pearl in a brass plate, leaning back to meet the hand.
-	var plate := pivot(Vector3(0, 1.03, 0.8))
+	var plate := pivot(Vector3(0, 1.02, 0.8))
 	plate.rotation.x = 0.95
 	_pearl = StandardMaterial3D.new()
 	_pearl.albedo_color = Color(0.93, 0.9, 0.86).lerp(COLORS[note], 0.12)
@@ -289,7 +290,7 @@ func _build() -> void:
 	_pearl.emission = COLORS[note].lerp(Color.WHITE, 0.25)
 	var bead := part(Shapes.sphere(Vector3(0.082, 0.05, 0.082), _pearl, 20), Vector3(0, 0.012, 0), plate)
 	bead.name = "Pearl"
-	var label := words(NAMES[_kind].to_upper(), 0.019, Vector3(0, 0.0095, 0.09), Color(0.13, 0.08, 0.03), "", plate)
+	var label := words(NAMES[_kind].to_upper(), 0.024, Vector3(0, 0.0112, 0.08), Color(0.78, 0.76, 0.68), "", plate)
 	label.rotation.x = -PI / 2.0
 	_touch = handle("Touch the pearl", Vector3(0.34, 0.24, 0.3), Vector3(0, 1.05, 0.8), func(_player: Player) -> void: touch())
 	_touch.name = "Touch"

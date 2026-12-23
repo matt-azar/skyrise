@@ -11,7 +11,10 @@ enum { REST, WATCH, GLASS, EAT, STARTLED, JAR }
 const GROUP := &"prospera"
 const ARMS := 8
 const JOINTS := ArmShapes.JOINTS
-const REACH := 0.86
+## Of the meshes, which are of a middling octopus.
+const SIZE := 1.25
+const LONG := ArmShapes.LONG * SIZE
+const REACH := 0.86 * SIZE
 const JAR_SECONDS := 50.0
 const FAR := 12.0
 ## How likely she is to be out when the player comes back to the floor.
@@ -105,7 +108,7 @@ func take_jar() -> void:
 
 
 func jar_place() -> Vector3:
-	return Vector3(tank.water.end.x - 0.62, tank.water.position.y + 0.02, tank.water.get_center().z + 0.35)
+	return Vector3(tank.water.end.x - 0.52, tank.water.position.y + 0.02, tank.water.get_center().z + 0.35)
 
 
 ## The player has the lid again.
@@ -230,7 +233,7 @@ func _think(delta: float) -> void:
 
 func _eat(morsel: Morsel, delta: float) -> void:
 	_bite -= delta
-	if _bite <= 0.0 and _head.distance_to(morsel.at) < 0.42:
+	if _bite <= 0.0 and _head.distance_to(morsel.at) < 0.5:
 		_bite = 0.3
 		_glad = 1.0
 		morsel.eat()
@@ -279,7 +282,7 @@ func _on_startled(at: Vector3) -> void:
 
 
 func _open_jar(delta: float) -> void:
-	if _shy <= 0.0 and _head.distance_to(jar_place()) < 0.6:
+	if _shy <= 0.0 and _head.distance_to(jar_place()) < 0.75:
 		progress += delta / JAR_SECONDS
 	elif not _is_near() or not tank.awake:
 		progress += delta / JAR_SECONDS
@@ -332,10 +335,12 @@ func _place_jar(sinks: bool) -> void:
 func _wanted_place() -> Transform3D:
 	var water := tank.water
 	var eye := _eye()
-	var home := Vector3(water.position.x + 0.62, water.position.y + 0.07, water.position.z + 0.75)
+	var home := Vector3(water.position.x + 0.75, water.position.y + 0.08, water.position.z + 0.85)
+	if tank.facts.has("home"): # Where the scenery leaves room for her.
+		home = SeaLife.vector(tank.facts.home)
 	match state:
 		GLASS:
-			var at := Vector3(water.end.x - 0.33, clampf(eye.y - 0.2, water.position.y + 0.2, water.end.y - 0.55),
+			var at := Vector3(water.end.x - 0.4, clampf(eye.y - 0.2, water.position.y + 0.2, water.end.y - 0.55),
 					clampf(eye.z, water.position.z + 0.6, water.end.z - 0.6))
 			at += Vector3(0, sin(_clock * 0.5) * 0.02, sin(_clock * 0.31) * 0.05)
 			return Transform3D(_facing(eye, 0.5 + 0.25 * sin(_clock * 0.17), 0.42), at)
@@ -346,7 +351,7 @@ func _wanted_place() -> Transform3D:
 				var beside := from.normalized() * 0.16 if from.length() > 0.02 else Vector3(-0.16, 0, 0)
 				return Transform3D(_facing(morsel.at, 0.0, 0.1), morsel.at + beside + Vector3(0, 0.12, 0))
 		JAR:
-			var at := jar_place() + Vector3(-0.2, 0.2, 0.0)
+			var at := jar_place() + Vector3(-0.23, 0.16, 0.03)
 			return Transform3D(_facing(eye, 0.45, 0.15), at)
 		STARTLED:
 			return Transform3D(_facing(eye, 0.3, 0.0), Vector3(water.position.x + 0.45, water.position.y + 0.25, water.position.z + 0.5))
@@ -367,7 +372,7 @@ func _facing(toward: Vector3, aside: float, back: float) -> Basis:
 func _move(delta: float) -> void:
 	var wanted := _wanted_place()
 	var water := tank.water
-	var inside := AABB(water.position + Vector3(0.36, 0.06, 0.4), water.size - Vector3(0.62, 0.46, 0.8))
+	var inside := AABB(water.position + Vector3(0.45, 0.07, 0.48), water.size - Vector3(0.8, 0.55, 0.96))
 	wanted.origin = wanted.origin.clamp(inside.position, inside.end)
 	var hurry := 7.0 if state == STARTLED else 1.5
 	_speed = _speed.lerp((wanted.origin - _head) * (2.6 if state == STARTLED else 1.1), 1.0 - exp(-hurry * delta))
@@ -399,7 +404,7 @@ func _wanted_tip(arm: int) -> Array[Vector3]:
 	if state == GLASS or (state == WATCH and arm in [0, 7] and _seen_for > 0.4):
 		# Spread like a star, leaving a window in front of her eyes.
 		var angle: float = [0.9, 1.5, 2.05, 2.75, -2.75, -2.05, -1.5, -0.9][arm]
-		var spread: float = [0.72, 0.82, 0.8, 0.55, 0.55, 0.8, 0.82, 0.72][arm]
+		var spread: float = [0.8, 0.95, 0.95, 0.6, 0.6, 0.95, 0.95, 0.8][arm]
 		var held := _tint_from
 		var eye := _eye()
 		if arm in [0, 7] and _busy > 0.0 and (_tap_at.z > _head.z) == (arm == 0):
@@ -417,13 +422,14 @@ func _wanted_tip(arm: int) -> Array[Vector3]:
 		if morsel != null:
 			return [morsel.at + out * 0.04, Vector3.DOWN]
 	if state == JAR and arm in [0, 1, 2, 5, 6, 7]:
-		var turning := _clock * 0.9 + arm * 1.05
-		var up := 0.215 if arm in [0, 7, 1] else 0.09
-		var ring := Vector3(cos(turning), 0, sin(turning)) * (0.05 if up > 0.2 else 0.075)
+		# Front arms turn the lid, the others hold on.
+		var turning := arm * 0.85 + (sin(_clock * 1.3) * 1.1 if arm in [0, 7] else 0.12 * sin(_clock * 0.5 + arm))
+		var up := 0.195 if arm in [0, 7] else 0.05 + 0.03 * (arm % 3)
+		var ring := Vector3(cos(turning), 0, sin(turning)) * (0.055 if arm in [0, 7] else 0.08)
 		return [jar_place() + Vector3(0, up, 0) + ring, -ring.normalized()]
 	if state == STARTLED:
 		return [_head - _speed.normalized() * 0.3 + out * 0.22 - Vector3(0, 0.15, 0), Vector3.DOWN]
-	var long := 0.42 + 0.17 * sin(arm * 2.4)
+	var long := 0.52 + 0.2 * sin(arm * 2.4)
 	return [Vector3(_head.x, ground, _head.z) + out * long, Vector3.DOWN]
 
 
@@ -453,36 +459,38 @@ func _bend_arm(arm: int, basis_now: Basis, water: AABB, lift: float, delta: floa
 	var out := basis_now * Vector3(sin(turn), 0, cos(turn))
 	var down := basis_now * Vector3.DOWN
 	var cling := _surface[arm]
-	var from := _head + out * 0.075 + basis_now * Vector3(0, 0.022, 0)
+	var from := _head + out * 0.075 * SIZE + basis_now * Vector3(0, 0.022 * SIZE, 0)
 	var tip := _tips[arm]
 	if from.distance_to(tip) > REACH:
 		tip = from + (tip - from).normalized() * REACH
 	# Lies along what it clings to before the tip, and lets go as it steps.
-	var spare := maxf(ArmShapes.LONG - from.distance_to(tip), 0.0)
+	var spare := maxf(LONG - from.distance_to(tip), 0.0)
 	var along := (tip - from)
 	along = (along - cling * along.dot(cling)).normalized()
-	var a := from + out * (0.2 + spare * 0.2) + down * 0.03
-	var b := tip - along * (0.26 + spare * 0.12) - cling * lift * 0.5
+	var a := from + out * (0.25 + spare * 0.2) + down * 0.03
+	if state in [JAR, EAT]:
+		a = from + out * (0.12 + spare * 0.12) + down * 0.14 # Draped over it.
+	var b := tip - along * (0.32 + spare * 0.12) - cling * lift * 0.5
 	var curl_side := cling.cross(along) * (1.0 if arm % 2 == 0 else -1.0)
 	var curl := (3.4 if state == REST else 2.4) + 0.6 * sin(_clock * 0.5 + arm * 1.9)
 	if state in [JAR, EAT] or (arm in [0, 7] and _busy > 0.0):
-		curl = 0.8
+		curl = 0.0 # To the very tip.
 	curl *= signf(curl_side.dot(Vector3.ONE) + 0.01)
 	var last := from
 	var way := Vector3.ZERO
 	for j: int in JOINTS:
 		var t := float(j) / (JOINTS - 1)
 		var at := _bezier(from, a, b, tip, t)
-		if t > 0.6: # The tip rolls up, tighter toward the end.
+		if t > 0.6 and curl != 0.0: # The tip rolls up, tighter toward the end.
 			var s := (t - 0.6) / 0.4
 			way = way.rotated(cling, curl * 0.42 * s)
 			at = last + way * (1.0 - 0.42 * s)
 		else:
-			way = (at - last).limit_length(ArmShapes.LONG / (JOINTS - 1))
+			way = (at - last).limit_length(LONG / (JOINTS - 1))
 		last = at
 		var loose := sin(t * PI) * 0.022 + t * 0.008
 		at += Vector3(sin(_clock * 0.9 + t * 6.0 + arm * 1.3), cos(_clock * 0.7 + t * 5.0 + arm), sin(_clock * 0.8 - t * 5.5 + arm * 2.1)) * loose
-		var thick := ArmShapes.radius(t) * 0.75
+		var thick := ArmShapes.radius(t) * 0.75 * SIZE
 		at = at.clamp(water.position + Vector3.ONE * thick, water.end - Vector3.ONE * thick)
 		var i := arm * JOINTS + j
 		var quick := lerpf(16.0, 3.2, t) if state != STARTLED else lerpf(30.0, 5.0, t)
@@ -508,7 +516,7 @@ func _settle() -> void:
 
 
 func _show() -> void:
-	_body.transform = Transform3D(Basis(_turn), _head)
+	_body.transform = Transform3D(Basis(_turn).scaled(Vector3.ONE * SIZE), _head)
 	_arms_skin.set_shader_parameter(&"joints", _joints)
 	_arms_skin.set_shader_parameter(&"unders", _unders)
 	var light := (_arms_skin.get_shader_parameter(&"skin_light") as Color).lerp(_tint, 0.03)
@@ -543,8 +551,8 @@ func _build() -> void:
 	for i: int in ARMS:
 		_stepping.append(false)
 		_surface.append(Vector3.DOWN)
-	var camo := Color(0.45, 0.62, 0.66).darkened(0.1)
-	_arms_skin = tank.wet(preload("res://game/props/aquarium/soft_arm.gdshader"), {"camo_color": camo, "skin_light": _tint})
+	var camo := Color(0.45, 0.62, 0.66).darkened(0.22)
+	_arms_skin = tank.wet(preload("res://game/props/aquarium/soft_arm.gdshader"), {"camo_color": camo, "skin_light": _tint, "thick": SIZE})
 	_body_skin = tank.wet(preload("res://game/props/aquarium/soft_body.gdshader"), {"camo_color": camo, "skin_light": _tint})
 	_arm_mesh = MeshInstance3D.new()
 	_arm_mesh.name = "Arms"

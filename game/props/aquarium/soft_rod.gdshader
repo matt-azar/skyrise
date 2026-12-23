@@ -18,7 +18,7 @@ void vertex() {
 	vec3 along = normalize(mix(over - from, to - over, t));
 	vec3 side = normalize(cross(along, vec3(0.31, 0.2, 0.93)));
 	vec3 out_way = side * NORMAL.x + cross(along, side) * NORMAL.z;
-	VERTEX = at + out_way * 0.0042 * (1.1 - t * 0.7);
+	VERTEX = at + out_way * 0.0062 * (1.1 - t * 0.7);
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	normal_out = mat3(MODEL_MATRIX) * out_way;
 }

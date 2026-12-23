@@ -2,6 +2,8 @@ class_name GulperEel
 extends DeepAnimal
 ## A pink light at the end of a long tail. The other end is a mouth.
 
+const SIZE := 1.45
+
 var _flesh: ShaderMaterial
 var _tail: MeshInstance3D
 var _body: Node3D
@@ -31,14 +33,14 @@ func _build() -> void:
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	sheet(tool, 40, 18, 0.0)
 	sheet(tool, 8, 44, 1.0)
-	_flesh = skin(preload("res://game/props/aquarium/soft_gulper.gdshader"), {"skin_color": Color(0.07, 0.055, 0.07), "edge_color": Color(0.09, 0.2, 0.32)})
+	_flesh = skin(preload("res://game/props/aquarium/soft_gulper.gdshader"), {"skin_color": Color(0.07, 0.055, 0.07), "edge_color": Color(0.16, 0.34, 0.5), "fill": 0.35})
 	piece(tool.commit(), _flesh, _body).custom_aabb = AABB(Vector3(-0.5, -0.4, -1.0), Vector3(1.0, 0.8, 1.4))
 	for side: float in [-1.0, 1.0]:
 		var eye := piece(Shapes.sphere(Vector3.ONE * 0.012, null, 10), skin(preload("res://game/props/aquarium/soft_eye.gdshader"),
 				{"is_round": 1.0, "iris_color": Color(0.3, 0.5, 0.6), "eye_shine": Color(0.1, 0.24, 0.3)}), _body)
 		eye.position = Vector3(side * 0.02, 0.012, 0.152)
 		eye.basis = Basis.looking_at(Vector3(side, 0.2, 0.5))
-	_tail = spark(Color(1.0, 0.3, 0.5), 0.2, _body)
+	_tail = spark(Color(1.0, 0.3, 0.5), 0.22, _body)
 	at = front(1.2) + Vector3(0.1, 0.1, 0)
 	_goal = at
 	_live(0.001)
@@ -64,6 +66,9 @@ func _live(delta: float) -> void:
 	if _open > 0.5:
 		speed *= 0.3
 	at = tank.keep_in(at + _heading * speed * delta, 0.2)
+	# The tail needs room too.
+	var end := at - _heading * 0.86 * SIZE
+	at += tank.keep_in(end, 0.12) - end
 	_turning = lerpf(_turning, clampf(before.cross(_heading).y / maxf(delta, 0.001) * 2.5, -1.0, 1.0), 1.0 - exp(-1.5 * delta))
 	_wave += delta * (1.1 + speed * 14.0)
 	# Opens for food, for fright, and once in a while for no reason.
@@ -73,17 +78,17 @@ func _live(delta: float) -> void:
 	elif still_for == 0.0:
 		_yawn_at = 9.0
 	if hungry != null:
-		var mouth := at + _heading * 0.16
-		if mouth.distance_to(hungry.at) < 0.34:
+		var mouth := at + _heading * 0.16 * SIZE
+		if mouth.distance_to(hungry.at) < 0.45:
 			_gulp = maxf(_gulp, 1.2)
-		if mouth.distance_to(hungry.at) < 0.13 and _open > 0.8:
+		if mouth.distance_to(hungry.at) < 0.2 and _open > 0.8:
 			for i: int in Morsel.BITES:
 				hungry.eat()
 			_gulp = 0.7
 			tank.sound("aquarium_suckers", at, -20.0, 0.45)
 	_gulp = maxf(_gulp - delta, 0.0)
 	_open = lerpf(_open, 1.0 if _gulp > 0.0 else 0.0, 1.0 - exp(-(4.2 if _gulp > 0.0 else 0.75) * delta))
-	_body.transform = Transform3D(Basis.looking_at(_heading, Vector3.UP, true), at)
+	_body.transform = Transform3D(Basis.looking_at(_heading, Vector3.UP, true).scaled(Vector3.ONE * SIZE), at)
 	var beat := 0.7 + 0.3 * sin(clock * 1.7)
 	_flesh.set_shader_parameter(&"open", _open + 0.04 * sin(clock * 2.0) * _open)
 	_flesh.set_shader_parameter(&"wave", _wave)

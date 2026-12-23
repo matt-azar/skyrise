@@ -43,18 +43,22 @@ void vertex() {
 		float open = 1.0 - strength * squeeze(beat - 0.12) + strength * 0.25;
 		float start = part < 1.5 ? 1.0 : open;
 		VERTEX.xz *= mix(start, start * (0.75 + 0.25 * late), min(along * 2.0, 1.0));
-		float loose = along * (part < 1.5 ? 0.42 : 0.75);
+		float loose = along * (part < 1.5 ? 0.42 : 0.75) * (kind == 1 ? 1.0 : 0.38);
 		float a = seed + UV2.y * 9.0;
 		VERTEX.x += loose * (sin(TIME * 0.7 - along * 5.0 + a) * 0.5 + sin(TIME * 0.41 - along * 9.0 + a * 1.7) * 0.22);
 		VERTEX.z += loose * (cos(TIME * 0.62 - along * 4.4 + a * 1.3) * 0.5 + cos(TIME * 0.37 - along * 8.0 + a) * 0.22);
-		VERTEX.xz -= lean * along * along * 2.6;
+		VERTEX.xz -= lean * along * along * (kind == 1 ? 1.7 : 0.5);
 		VERTEX.y += late * 0.16 * along - strength * 0.3 * squeeze(beat);
 		if (part < 1.5) { // Frills.
-			float ruffle = sin(along * 58.0 + UV2.y * 20.0 + UV.x * 2.0 - TIME * 0.6) * (UV.x * 2.0 - 1.0);
+			float ruffle = sin(along * (kind == 1 ? 58.0 : 26.0) + UV2.y * 20.0 + UV.x * 2.0 - TIME * 0.6) * (UV.x * 2.0 - 1.0);
 			VERTEX += NORMAL * ruffle * 0.085 * (1.0 - along * 0.6);
 		}
 	}
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	// Nothing goes through the glass.
+	vec2 off = world.xz - middle.xz;
+	world.xz = middle.xz + off * min(1.0, 0.525 / max(length(off), 0.001));
+	POSITION = PROJECTION_MATRIX * VIEW_MATRIX * vec4(world, 1.0);
 }
 
 vec3 rainbow(float h) {

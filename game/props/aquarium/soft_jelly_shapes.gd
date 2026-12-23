@@ -12,9 +12,9 @@ static func build(kind: int) -> ArrayMesh:
 		0:
 			_bell(tool, func(a: float) -> Vector2: return Vector2(sin(a), 0.62 * cos(a) - 0.08), 1.72, 9)
 			for i: int in 4:
-				_arm(tool, i, 4, 0.16, 1.35, 0.2, 14)
+				_arm(tool, i, 4, 0.16, 1.35, 0.2, 20)
 			for i: int in 40:
-				_strand(tool, i, 40, 0.97, 0.55, 0.011, 4)
+				_strand(tool, i, 40, 0.97, 0.42, 0.008, 5)
 		1:
 			_bell(tool, func(a: float) -> Vector2: return Vector2(sin(a), 0.9 * cos(a) - 0.1), 1.7, 10)
 			for i: int in 4:

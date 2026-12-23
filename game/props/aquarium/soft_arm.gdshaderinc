@@ -6,6 +6,7 @@ const int JOINTS = 9;
 uniform vec3 joints[72];
 uniform vec3 unders[72]; // Which way the suckers face.
 uniform int arms = 8;
+uniform float thick = 1.0;
 
 void bend(int arm, float t, out vec3 at, out vec3 along, out vec3 under) {
 	float f = clamp(t, 0.0, 0.9999) * float(JOINTS - 1);
@@ -45,6 +46,6 @@ void place_arm(vec3 vertex, vec3 normal, vec2 uv, vec2 uv2, out vec3 at, out vec
 		return;
 	}
 	vec3 side = cross(under, along);
-	at += side * vertex.x - under * vertex.y + along * vertex.z;
+	at += (side * vertex.x - under * vertex.y + along * vertex.z) * thick;
 	normal_at = normalize(side * normal.x - under * normal.y + along * normal.z);
 }

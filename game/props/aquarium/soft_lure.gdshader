@@ -19,8 +19,8 @@ void vertex() {
 
 void fragment() {
 	float out_far = length(UV - 0.5) * 2.0;
-	float core = exp(-out_far * out_far * 170.0) * 2.2;
-	float halo = pow(max(1.0 - out_far, 0.0), 3.0) * 0.34;
+	float core = exp(-out_far * out_far * 620.0) * 2.6;
+	float halo = pow(max(1.0 - out_far, 0.0), 4.0) * 0.36;
 	float water = inside_box(CAMERA_POSITION_WORLD, world, box_min, box_max);
 	vec3 kept = exp(-vec3(1.4, 0.75, 0.6) * murk * water);
 	ALBEDO = (mix(color, vec3(1.0), 0.75) * core + color * halo) * kept * power;

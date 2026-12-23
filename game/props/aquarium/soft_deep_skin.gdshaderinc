@@ -1,6 +1,7 @@
 // Skin for the animals of the dark: almost black, with a faint cold edge.
 uniform vec3 skin_color : source_color = vec3(0.09, 0.065, 0.06);
 uniform vec3 edge_color : source_color = vec3(0.05, 0.12, 0.2);
+uniform float fill = 0.0; // How much of its own color shines.
 uniform float seen = 1.0; // How much the edge shows.
 
 float grain(vec3 p) {
@@ -17,6 +18,6 @@ float cloud(vec3 p) {
 
 vec3 deep_shine(vec3 normal, vec3 world, vec3 camera) {
 	vec3 to_camera = normalize(camera - world);
-	float rim = pow(1.0 - abs(dot(normal, to_camera)), 2.6);
-	return edge_color * rim * seen;
+	float facing = abs(dot(normal, to_camera));
+	return (edge_color * pow(1.0 - facing, 2.2) + skin_color * fill * (0.25 + 0.75 * facing) * (0.6 + 0.4 * normal.y)) * seen;
 }

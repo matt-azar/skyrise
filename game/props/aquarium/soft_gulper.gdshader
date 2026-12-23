@@ -89,7 +89,7 @@ void fragment() {
 	} else {
 		float line = smoothstep(0.05, 0.02, abs(abs(around.x - 0.5) - 0.25));
 		float dots = step(0.5, sin(around.y * 170.0)) * line * (1.0 - around.y);
-		shine += vec3(0.25, 0.6, 0.8) * dots * 0.32 * seen;
+		shine += vec3(0.25, 0.6, 0.8) * dots * 0.8 * seen;
 		float tip = smoothstep(0.93, 0.99, around.y);
 		shine += tail_color * (tip * 2.4 + 0.22 * smoothstep(0.7, 1.0, around.y)) * tail_power;
 	}

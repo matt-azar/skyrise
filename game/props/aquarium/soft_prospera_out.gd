@@ -77,7 +77,7 @@ func _process(delta: float) -> void:
 	for i: int in 72:
 		var j := mini(i, 8)
 		var along := (joints[mini(j + 1, 8)] - joints[maxi(j - 1, 0)]).normalized()
-		unders.append(Vector3.RIGHT.cross(along) * -1.0)
+		unders.append(Vector3.RIGHT.cross(along))
 	_skin.set_shader_parameter(&"joints", joints)
 	_skin.set_shader_parameter(&"unders", unders)
 	_skin.set_shader_parameter(&"flush", _flush)
