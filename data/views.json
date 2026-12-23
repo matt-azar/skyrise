@@ -36,7 +36,19 @@
     { "name": "station_blackout", "level": 12, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/Blackout/Screen" },
     { "name": "station_empty_avenue", "level": 12, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/EmptyAvenue/Screen" },
     { "name": "station_cave_explorer", "level": 12, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/CaveExplorer/Screen" },
-    { "name": "station_directory", "level": 1, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/Directory/Directory" }
+    { "name": "station_directory", "level": 1, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/Directory/Directory" },
+    { "name": "aquarium_hall", "level": 5, "at": [0, 1.67, 1.9], "yaw": 180, "pitch": -3 },
+    { "name": "aquarium_harbor", "level": 5, "at": [-9, 1.67, 4], "yaw": 120, "pitch": -4 },
+    { "name": "aquarium_reef", "level": 5, "at": [-9, 1.67, -0.5], "yaw": 75, "pitch": -3 },
+    { "name": "aquarium_kelp", "level": 5, "at": [-13, 1.67, -1.5], "yaw": -90, "pitch": -3 },
+    { "name": "aquarium_tunnel", "level": 5, "at": [-7.8, 1.67, 11.8], "yaw": -90, "pitch": 2 },
+    { "name": "aquarium_twilight", "level": 5, "at": [-9.2, 1.67, -6.2], "yaw": 50, "pitch": -3 },
+    { "name": "aquarium_midnight", "level": 5, "at": [-6.5, 1.67, -13], "yaw": -130, "pitch": -3 },
+    { "name": "aquarium_well", "level": 5, "at": [9.2, 1.67, -6.2], "yaw": -40, "pitch": -18 },
+    { "name": "aquarium_keepers", "level": 5, "at": [19, 1.67, 1], "yaw": 70, "pitch": -6 },
+    { "name": "aquarium_shop", "level": 5, "at": [9.3, 1.67, 14], "yaw": -50, "pitch": -5 },
+    { "name": "aquarium_nine", "level": 5, "at": [-13.5, 1.67, 10.6], "yaw": 180, "pitch": -3 },
+    { "name": "aquarium_shop_back", "level": 5, "at": [18.5, 1.67, 13], "yaw": 20, "pitch": -3 }
   ],
   "routes": [
     {
