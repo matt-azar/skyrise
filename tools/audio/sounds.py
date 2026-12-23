@@ -133,6 +133,8 @@ def loop_muzak():
     return band(echo_loop(x, 1.6, 0.35, 2600), 220, 4200)
 
 
+
+
 # Aquarium: soft
 
 def loop_aquarium_jelly():
@@ -173,6 +175,8 @@ def aquarium_suckers():
         t = times(0.06)
         return decay(np.sin(2 * np.pi * pitch * (t + 6 * t ** 2)), 0.03, 0.004)
     return mix(1.1, *[(0.04 + 0.055 * i + dice.uniform(0, 0.03), pop(dice.uniform(420, 900)), dice.uniform(0.3, 1)) for i in range(14)])
+
+
 # Aquarium: well
 
 def under(x, high=900, seconds=2.2, wet=0.9):
@@ -236,6 +240,83 @@ def aquarium_well_stop():
     return under(mix(1.6, (0, decay(sine(slide(120, 42, 0.5, 0.5), 0.5), 0.45), 1), (0, ring(230, METAL, 1.0), 0.4), (0.18, ring(180, METAL, 0.9), 0.25)), 1200, 1.6, 0.5)
 
 
+# Aquarium: shop
+
+def aquarium_stamp():
+    return mix(0.35, (0, decay(band(noise(0.12), 90, 900), 0.05), 1.2), (0.01, ring(170, WOOD, 0.2), 0.8), (0.13, decay(band(noise(0.06), 800, 4000), 0.015), 0.35))
+
+
+def aquarium_token():
+    return mix(0.9, (0, ring(2900, METAL, 0.5), 0.8), (0.11, ring(3150, METAL, 0.4), 0.5), (0.19, ring(3000, METAL, 0.35), 0.35), (0.25, ring(3080, METAL, 0.3), 0.25))
+
+
+def aquarium_till():
+    parts = [(0, decay(band(noise(0.08), 300, 3000), 0.03), 0.9), (0.09, decay(band(noise(0.08), 200, 2500), 0.04), 0.8), (0.17, ring(2350, BELL, 1.2), 0.9)]
+    return mix(1.6, *parts, (0.24, shape(band(noise(0.22), 200, 1800), 0.02, 0.1), 0.35), (0.44, decay(band(noise(0.1), 80, 900), 0.04), 0.9))
+
+
+def aquarium_ratchet():
+    return mix(0.5, *[(i * 0.055, mix(0.1, (0, decay(band(noise(0.05), 900, 5000), 0.008), 1), (0, ring(620 + 30 * i, METAL, 0.08), 0.4)), 0.6 + 0.08 * i) for i in range(5)],
+               (0.31, ring(210, METAL, 0.18), 0.9), (0.31, decay(band(noise(0.1), 100, 1200), 0.04), 1))
+
+
+def aquarium_tear():
+    x = band(noise(0.32), 1400, 7500) * (0.35 + np.abs(band(noise(0.32), high=70)) * 14)
+    return shape(x, 0.01, 0.06)
+
+
+def aquarium_squeak():
+    up = sine(slide(1150, 1750, 0.13, 0.6), 0.13) + 0.4 * sine(slide(2300, 3500, 0.13, 0.6), 0.13)
+    down = sine(slide(1500, 900, 0.22, 0.7), 0.22) + 0.4 * sine(slide(3000, 1800, 0.22, 0.7), 0.22)
+    return mix(0.55, (0, shape(up + band(noise(0.13), 1500, 5000) * 0.5, 0.015, 0.03), 1), (0.24, shape(down + band(noise(0.22), 1200, 4000) * 0.4, 0.02, 0.08), 0.6))
+
+
+def aquarium_ship_bell():
+    return room(mix(4.2, (0, ring(830, BELL, 3.8), 1.0), (0, decay(band(noise(0.03), 1500, 6000), 0.008), 0.6)), 1.2, 0.2)
+
+
+def aquarium_knock():
+    """Knuckles on a copper helmet."""
+    one = mix(0.6, (0, ring(310, METAL, 0.5), 0.9), (0, ring(505, METAL, 0.32), 0.5), (0, decay(band(noise(0.04), 200, 2000), 0.012), 0.8))
+    return room(mix(1.2, (0, one, 1.0), (0.24, one, 0.85), (0.47, one, 0.9)), 0.6, 0.15)
+
+
+def aquarium_shell():
+    """What people hear in a shell, with something on the end of it."""
+    x = band(noise(5.0), 250, 1500) * (0.5 + 0.5 * np.sin(2 * np.pi * times(5.0) / 2.6 - 1.2)) ** 1.5
+    far = band(room(mix(1.2, (0, decay(band(noise(0.2), 60, 400), 0.07), 1), (0.5, ring(180, WOOD, 0.3), 0.7)), 1.0, 0.6), 80, 700)
+    return shape(mix(5.0, (0, x, 1.0), (3.5, far, 0.22)), 0.5, 0.9)
+
+
+def aquarium_drip():
+    return mix(0.35, (0, decay(sine(slide(700, 1500, 0.07, 1.6), 0.07), 0.025), 1), (0.09, decay(sine(slide(900, 1300, 0.05), 0.05), 0.015), 0.3))
+
+
+def aquarium_flap():
+    """A row of split flaps settling."""
+    return mix(1.5, *[(1.25 * (i / 34) ** 1.15 + dice.random() * 0.02, decay(band(noise(0.04), 700, 4500), 0.007), 0.4 + dice.random() * 0.5) for i in range(35)])
+
+
+def aquarium_crank():
+    """One tooth of a heavy gear."""
+    return mix(0.25, (0, ring(240, METAL, 0.12), 0.7), (0, decay(band(noise(0.08), 150, 1500), 0.02), 1), (0.05, decay(band(noise(0.05), 700, 3000), 0.01), 0.4))
+
+
+def aquarium_wind():
+    return mix(0.5, *[(i * 0.04, decay(band(noise(0.04), 1800, 7000), 0.006), 0.5 + 0.04 * i) for i in range(11)])
+
+
+def aquarium_drawer():
+    slid = shape(band(noise(0.4), 120, 1100) * (0.6 + 0.4 * band(noise(0.4), high=30) * 8), 0.05, 0.1)
+    return mix(0.6, (0, slid, 0.7), (0.38, decay(band(noise(0.1), 90, 700), 0.04), 1))
+
+
+def aquarium_chime():
+    """Three soft notes before an announcement, from a small horn."""
+    x = mix(2.6, *[(i * 0.42, ring(hertz(n), BELL, 1.5), 0.8) for i, n in enumerate((76, 72, 67))])
+    return band(room(x, 1.0, 0.3), 380, 3200)
+
+
 SHORT = 0.7
 QUIET = {"aquarium_suckers": 0.35, "aquarium_jar_twist": 0.35, "loop_aquarium_jelly": 0.5, "loop_muzak": 0.5, "loop_freezer": 0.4}
 
@@ -253,6 +334,8 @@ def flush():
 def loop_dryer():
     t = np.arange(int(3.0 * RATE)) / RATE
     return seamless(band(noise(3.0), 200, 3500) + 0.25 * np.sin(2 * np.pi * 240 * t) + 0.12 * np.sin(2 * np.pi * 480 * t), 0.4)
+
+
 # Aquarium: keepers
 
 def aquarium_plop():
