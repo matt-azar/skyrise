@@ -109,3 +109,9 @@ art/sounds/splat.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own 
 art/sounds/wrong.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/voices/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
 art/textures/aq_glaze/,"Glazed tile for the aquarium, drawn by a script",Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_jar_pop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_jar_twist.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_jelly_touch.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_suckers.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_jelly.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+game/props/aquarium/soft_*.obj,"Octopus, anglerfish and vampire squid bodies made by tools/aquarium/soft_shapes.py",Made for Skyrise,Skyrise,Own work

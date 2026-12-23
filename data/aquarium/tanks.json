@@ -56,6 +56,11 @@
 		"glass": [], "color": "#03070d", "murk": 0.5, "light": "#5a80b8", "power": 0.10, "caustics": 0.0,
 		"scenery": "midnight", "glow_at": [], "food": ["shrimp"], "shoals": [{"species": "hatchetfish", "count": 14}]
 	},
+	"jellies": {
+		"name": "Jelly Columns", "from": [-19.0, 0.6, 3.6], "to": [-9.4, 2.95, 13.2],
+		"glass": [], "color": "#0a2f86", "murk": 0.1, "light": "#d8e8ff", "power": 1.0, "caustics": 0.0,
+		"scenery": "", "glow_at": [], "food": [], "shoals": []
+	},
 	"well": {
 		"name": "The Well", "from": [11.0, -46.0, -13.0], "to": [17.0, 3.65, -7.6],
 		"glass": [], "color": "#04222e", "murk": 0.12, "light": "#bfe6f2", "power": 0.8, "caustics": 0.3,
