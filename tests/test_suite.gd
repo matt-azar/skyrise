@@ -71,7 +71,10 @@ func look_at_point(point: Vector3) -> void:
 	var way := (point - eye).normalized()
 	player.yaw = atan2(-way.x, -way.z)
 	player.pitch = asin(way.y)
+	# On a busy computer several physics steps can pass before the camera turns.
+	await get_tree().process_frame
 	await physics_frames(3)
+	await get_tree().process_frame
 
 
 ## Looks at something and uses it the way a person would.

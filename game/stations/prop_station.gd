@@ -31,8 +31,6 @@ func say_hint(text: String) -> void:
 ## Moves the camera while the station is in use.
 func aim(at: Transform3D) -> void:
 	view.global_transform = at
-	if player != null:
-		player._station_view = at
 
 
 func _begin() -> void:

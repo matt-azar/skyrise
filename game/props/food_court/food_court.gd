@@ -132,7 +132,7 @@ static func build(id: String) -> Node3D:
 			for i: int in 14 if id == "midnight" else 4:
 				var along := 0.05 - 0.11 * fposmod(i * 0.618, 1.0)
 				var spread := (0.05 + along) * 0.0 + (0.075 - along) * 0.28
-				var at := Vector3(sin(i * 2.4) * spread, 0.0275, along)
+				var at := Vector3((fposmod(i * 0.37, 1.0) * 2.0 - 1.0) * spread, 0.0275, along)
 				_eat(_round(root, 0.006 if id == "midnight" else 0.0125, 0.004, at, "#181418 r0.3" if id == "midnight" else "#a82c1c r0.4"))
 		"knots":
 			_plate(root)

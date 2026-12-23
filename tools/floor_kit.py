@@ -62,17 +62,18 @@ def wprops(name,props):
         L.append('    ]}'+(',' if i<len(it)-1 else ''))
     L+=['  }','}']
     (R/'data/props').mkdir(exist_ok=True); (R/f'data/props/{name}.json').write_text('\n'.join(L)+'\n')
-def wfloor(id,height,rooms,walls,props,lights,baseboard=None):
+def wfloor(id,height,rooms,walls,props,lights,baseboard=None,**more): # more: wells, stairs, landings and rails
     L=['{','  "$schema": "../schema/floor.schema.json",',f'  "id": "{id}",',f'  "height": {height},']
     if baseboard:L.append(f'  "baseboard": "{baseboard}",')
-    for n,l in(("rooms",rooms),("walls",walls),("props",props),("lights",lights)):
+    lists=[("rooms",rooms),("walls",walls),("props",props),("lights",lights)]+list(more.items())
+    for n,l in lists:
         ids=[q['id'] for q in l]; assert len(ids)==len(set(ids)),[q for q in ids if ids.count(q)>1]
-        L.append(f'  "{n}": ['); L+=['    '+json.dumps(q)+(',' if i<len(l)-1 else '') for i,q in enumerate(l)]; L.append('  ]'+(',' if n!="lights" else ''))
+        L.append(f'  "{n}": ['); L+=['    '+json.dumps(q)+(',' if i<len(l)-1 else '') for i,q in enumerate(l)]; L.append('  ]'+(',' if n!=lists[-1][0] else ''))
     (R/f'data/floors/{id}.json').write_text('\n'.join(L+['}'])+'\n')
-def stop(level,name,floor):
-    p=R/'data/building.json'; t=p.read_text(); d=json.loads(t); ss=[q for q in d['stops'] if q['level']!=level]+[{"level":level,"label":str(level),"name":name,"floor":floor}]
+def stop(level,name,floor,storey=0):
+    p=R/'data/building.json'; t=p.read_text(); d=json.loads(t); ss=[q for q in d['stops'] if q['level']!=level]+[{"level":level,"label":str(level),"name":name,"floor":floor,**({"storey":storey} if storey else {})}]
     ss.sort(key=lambda q:q['level'])
-    body=',\n'.join('    { "level": %d, "label": "%s", "name": "%s", "floor": "%s" }'%(q['level'],q['label'],q['name'],q['floor']) for q in ss)
+    body=',\n'.join('    { "level": %d, "label": "%s", "name": "%s", "floor": "%s"%s }'%(q['level'],q['label'],q['name'],q['floor'],''.join(', "%s": %s'%(k,q[k]) for k in ("storey","lift") if k in q)) for q in ss)
     p.write_text(re.sub(r'"stops": \[.*?\n  \]',lambda m:'"stops": [\n'+body+'\n  ]',t,flags=re.S))
 def views(list_,prefix):
     p=R/'data/views.json'; t=p.read_text()
@@ -113,6 +114,16 @@ def wall(id,a,c,mat,openings=None,windows=None,thickness=None,height=None):
     if windows:o["windows"]=dict(zip(("width","gap","sill","height"),windows))
     if openings:o["openings"]=openings
     return o
+def on(storey,*items):
+    """Puts rooms, walls, props, lights or stairs on a storey: on(1, room(...), *core("plaster"))."""
+    return [{**i,"storey":storey} for i in items] if storey else list(items)
+def well(id,rect,a,c,mat): return {"id":id,"rect":rect,"from":a,"to":c,"material":mat}
+def stairs(id,x,z,yaw,width,rise,run,mat,y=None,**k): # k: runner, rails, rail, panel
+    o={"id":id,"at":[rn(x),rn(z)],"yaw":yaw,"width":width,"rise":rise,"run":run,"material":mat}
+    if y:o["y"]=y
+    return {**o,**k}
+def landing(id,rect,y,mat): return {"id":id,"rect":rect,"y":y,"material":mat}
+def rail(id,a,c,mat,**k): return {"id":id,"from":a,"to":c,"material":mat,**k}
 def gap(id,at,w,h): return {"id":id,"kind":"gap","at":at,"width":w,"height":h}
 def door(id,at,w=.95,h=2.1): return {"id":id,"kind":"door","at":at,"width":w,"height":h}
 def core(mat,h=2.2):

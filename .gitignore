@@ -4,3 +4,6 @@
 /out/
 __pycache__/
 /dev_notes/
+# Pictures belong in out/.
+/*.png
+/*.png.import

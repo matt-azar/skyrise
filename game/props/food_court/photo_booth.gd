@@ -62,12 +62,11 @@ func _take_pictures() -> void:
 		if i == 3: # The fourth is taken from the seat, looking at the camera.
 			_camera.global_transform = global_transform * Transform3D(Basis.looking_at(Vector3(-1, 0.02, 0.75)), Vector3(0.55, 1.35, -0.2))
 		sound("camera_flash", Vector3(-0.6, 1.5, 0), -4.0)
-		_flash.light_energy = 6.0
+		_flash.light_energy = 1.4
 		_picture.render_target_update_mode = SubViewport.UPDATE_ONCE
 		await get_tree().process_frame
 		await get_tree().process_frame
-		var shot := _picture.get_texture().get_image()
-		shots.append(shot)
+		shots.append(null if DisplayServer.get_name() == "headless" else _picture.get_texture().get_image())
 		create_tween().tween_property(_flash, "light_energy", 0.0, 0.25)
 		await get_tree().create_timer(0.7, false).timeout
 	_end()
@@ -94,7 +93,7 @@ func _strip(shots: Array[Image]) -> Held:
 		if shots[i] == null or shots[i].is_empty(): # Without a screen, as in tests.
 			continue
 		var paper := StandardMaterial3D.new()
-		shots[i].adjust_bcs(1.25, 1.15, 0.0)
+		shots[i].adjust_bcs(1.0, 1.1, 0.15)
 		paper.albedo_texture = ImageTexture.create_from_image(shots[i])
 		paper.roughness = 0.35
 		paper.emission_enabled = true
