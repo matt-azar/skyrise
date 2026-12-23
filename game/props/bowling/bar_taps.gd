@@ -70,7 +70,7 @@ func _carve(lever: Node3D, beer: Dictionary) -> void:
 			for y: float in [0.148, 0.156]:
 				lathe([Vector2(0.0088, y - 0.002), Vector2(0.0102, y), Vector2(0.0088, y + 0.002)], Vector3.ZERO, "#a8322a r0.3", lever)
 		"lantern":
-			lathe([Vector2(0, 0.045), Vector2(0.018, 0.047), Vector2(0.018, 0.054), Vector2(0.012, 0.06), Vector2(0.02, 0.08), Vector2(0.02, 0.135), Vector2(0.012, 0.155), Vector2(0.016, 0.16), Vector2(0.014, 0.168), Vector2(0, 0.178)], Vector3.ZERO, "walnut", lever)
+			lathe([Vector2(0, 0.045), Vector2(0.018, 0.047), Vector2(0.018, 0.054), Vector2(0.012, 0.06), Vector2(0.02, 0.08), Vector2(0.02, 0.135), Vector2(0.012, 0.155), Vector2(0.016, 0.16), Vector2(0.014, 0.168), Vector2(0, 0.178)], Vector3.ZERO, "bowling_walnut", lever)
 			lathe([Vector2(0.0202, 0.088), Vector2(0.0212, 0.09), Vector2(0.0212, 0.125), Vector2(0.0202, 0.127)], Vector3.ZERO, "#d9a030 r0.3", lever)
 			tube([Vector3(-0.012, 0.166, 0), Vector3(-0.01, 0.196, 0), Vector3(0, 0.204, 0), Vector3(0.01, 0.196, 0), Vector3(0.012, 0.166, 0)], 0.002, "#b08a3c r0.28 m1", lever)
 		"boomerang":
@@ -78,7 +78,7 @@ func _carve(lever: Node3D, beer: Dictionary) -> void:
 			for point: Vector2 in [Vector2(-0.008, 0.045), Vector2(0.012, 0.047), Vector2(0.026, 0.11), Vector2(0.021, 0.135), Vector2(-0.01, 0.206), Vector2(-0.024, 0.2), Vector2(-0.004, 0.128), Vector2(-0.003, 0.11)]:
 				outline.append(point)
 			part(Shapes.prism(outline, 0.018, Blocks.material("#d4622a r0.35")), Vector3.ZERO, lever)
-			part(Shapes.prism(outline, 0.012, Blocks.material("walnut")), Vector3(0, 0, 0.004), lever).scale = Vector3(1.05, 1.0, 1.4)
+			part(Shapes.prism(outline, 0.012, Blocks.material("bowling_walnut")), Vector3(0, 0, 0.004), lever).scale = Vector3(1.05, 1.0, 1.4)
 	BarMesh.merge(lever)
 	var plate := pivot(Vector3(lever.position.x, 0.012, 0.166))
 	plate.rotation.x = -0.75

@@ -10,7 +10,7 @@ const BRASS := "#b08a3c r0.28 m1"
 
 func _ready() -> void:
 	var still := pivot(Vector3.ZERO)
-	rounded(Vector3(length + 0.3, 0.03, 0.09), 0.01, Vector3(0, -0.015, 0), "walnut", still)
+	rounded(Vector3(length + 0.3, 0.03, 0.09), 0.01, Vector3(0, -0.015, 0), "bowling_walnut", still)
 	var shade := Shapes.lathe(PackedVector2Array([Vector2(0.125, 0), Vector2(0.128, 0.004), Vector2(0.1, 0.1), Vector2(0.055, 0.19), Vector2(0.024, 0.235), Vector2(0.022, 0.235), Vector2(0.052, 0.186), Vector2(0.096, 0.1), Vector2(0.122, 0.002)]), null, 28)
 	var globe := Shapes.sphere(Vector3.ONE * 0.075, null, 16)
 	var shades := _row(shade, -drop - 0.235)

@@ -154,7 +154,7 @@ func _shade(kind: String, at: Vector3) -> void:
 func _make_door(middle: float, side: float) -> void:
 	var hinge := pivot(Vector3(middle + side * 0.484, 0.49, 0.226))
 	var center := Vector3(-side * 0.241, 0, 0)
-	rounded(Vector3(0.476, 0.73, 0.02), 0.004, center, "walnut", hinge)
+	rounded(Vector3(0.476, 0.73, 0.02), 0.004, center, "bowling_walnut", hinge)
 	tube([center + Vector3(-side * 0.19, -0.07, 0.01), center + Vector3(-side * 0.19, -0.06, 0.032), center + Vector3(-side * 0.19, 0.06, 0.032), center + Vector3(-side * 0.19, 0.07, 0.01)], 0.006, "#b08a3c r0.28 m1", hinge)
 	var leaf := {"node": hinge, "open": false, "title": "the cupboard", "path": "rotation:y", "far": side * 1.75, "near": 0.0}
 	leaf["handle"] = handle("", Vector3(0.47, 0.72, 0.05), center + Vector3(0, 0, 0.012), func(_player: Player) -> void: _move(leaf, not leaf.open), hinge)
@@ -164,7 +164,7 @@ func _make_door(middle: float, side: float) -> void:
 
 func _make_drawer(x: float, y: float) -> void:
 	var tray := pivot(Vector3(x, y, 0.226))
-	rounded(Vector3(0.56, 0.235, 0.02), 0.004, Vector3.ZERO, "walnut", tray)
+	rounded(Vector3(0.56, 0.235, 0.02), 0.004, Vector3.ZERO, "bowling_walnut", tray)
 	rounded(Vector3(0.18, 0.014, 0.022), 0.005, Vector3(0, 0.04, 0.02), "#b08a3c r0.28 m1", tray)
 	box(Vector3(0.52, 0.01, 0.38), Vector3(0, -0.09, -0.2), "maple", tray)
 	for side: float in [-1.0, 1.0]:

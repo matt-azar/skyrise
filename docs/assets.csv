@@ -16,6 +16,7 @@ art/models/CashRegister_01/,CashRegister_01,https://polyhaven.com/a/CashRegister
 art/models/CoffeeCart_01/,CoffeeCart_01,https://polyhaven.com/a/CoffeeCart_01,Joe Seabuhr,CC0
 art/models/SchoolChair_01/,SchoolChair_01,https://polyhaven.com/a/SchoolChair_01,Ethan Place,CC0
 art/models/WetFloorSign_01/,WetFloorSign_01,https://polyhaven.com/a/WetFloorSign_01,Fran Calvente,CC0
+art/models/bowling/,"Bowling seats, shoes, pins, trophies and popcorn made by tools/floors/bowling_concourse_meshes.py",Made for Skyrise,Skyrise,Own work
 art/models/carrot_cake/,carrot_cake,https://polyhaven.com/a/carrot_cake,Greg Zaal and James Ray Cock,CC0
 art/models/croissant/,croissant,https://polyhaven.com/a/croissant,Greg Zaal and Dario Barresi,CC0
 art/models/desk_lamp_arm_01/,desk_lamp_arm_01,https://polyhaven.com/a/desk_lamp_arm_01,Yann Kervran and Kuutti Siitonen,CC0
@@ -39,6 +40,31 @@ art/models/television_02/,television_02,https://polyhaven.com/a/television_02,Be
 art/models/vintage_microwave/,vintage_microwave,https://polyhaven.com/a/vintage_microwave,Adam Nekola,CC0
 art/models/wall_clock/,wall_clock,https://polyhaven.com/a/wall_clock,PierreB3D,CC0
 art/sounds/bite.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/bowling_*.ogg,All other bowling sounds made by tools/audio/bowling_*.py,Made for Skyrise,Skyrise,Own work
+art/sounds/bowling_ball_down.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_bar.ogg,"Le Colisée - Bowling machine room, cut",https://archive.org/details/aporee_52897_60444,Piotrek Zyla,Public Domain Mark 1.0
+art/sounds/bowling_hit_0.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_hit_1.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_hit_2.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_music_balade.ogg,Dans la petite balade sous la pluie,https://freemusicarchive.org/music/Frederic_Lardon_feat_Laura_Palme/Jazz__la_cool_pour_les_vacances__la_messe_comme_si_on_tait__ct_de_toi/Frederic_Lardon_feat_Laura_Palme_-__03_Dans_la_petite_balade_sous_la_pluie/,Frederic Lardon feat Laura Palmée,CC0
+art/sounds/bowling_music_down_hearted.ogg,"Down Hearted Blues (Alberta Hunter, Lovie Austin), Columbia A3844",https://www.loc.gov/item/jukebox-670189/,Bessie Smith,"Public domain (US, published 1923)"
+art/sounds/bowling_music_martini.ogg,Dans le verre de Martini,https://freemusicarchive.org/music/Frederic_Lardon_feat_Laura_Palme/Jazz__la_cool_pour_les_vacances__la_messe_comme_si_on_tait__ct_de_toi/Frederic_Lardon_feat_Laura_Palme_-__09_Dans_le_verre_de_Martini/,Frederic Lardon feat Laura Palmée,CC0
+art/sounds/bowling_music_mellow_cafe.ogg,Mellow Cafe Vibe,https://freemusicarchive.org/music/John_Bartmann/picnic-on-the-seine-euro-vacation-sounds/mellow-cafe-vibe/,John Bartmann,CC0
+art/sounds/bowling_music_nova_serenade.ogg,Nova Serenade,https://freemusicarchive.org/music/John_Bartmann/picnic-on-the-seine-euro-vacation-sounds/nova-serenade/,John Bartmann,CC0
+art/sounds/bowling_music_paper_lagoon.ogg,The Paper Lagoon,tools/audio/bowling_music.py,Skyrise,Own work
+art/sounds/bowling_music_rhapsody.ogg,"Rhapsody in Blue part 2, Victor 55225",https://www.loc.gov/item/jukebox-70335/,George Gershwin with the Paul Whiteman Concert Orchestra,"Public domain (US, published 1924)"
+art/sounds/bowling_music_see_you.ogg,"I'll See You in My Dreams (Gus Kahn, Isham Jones), Brunswick 2788",https://archive.org/details/ill-see-you-in-my-dreams-t-0-ezkz-piz-fa,Isham Jones with Ray Miller's Orchestra,"Public domain (US, published 1925)"
+art/sounds/bowling_music_ss_tipsy.ogg,SS Tipsy,https://archive.org/details/CallItDone,David-Sky Marchant,CC0
+art/sounds/bowling_music_tequila_moonrise.ogg,Tequila Moonrise,https://archive.org/details/TequilaMoonrise-IHateMyselfAndIWantToTieAndDye,Tequila Moonrise (Loyalty Freak Music),CC0
+art/sounds/bowling_music_tin_roof.ogg,"Tin Roof Blues, Gennett 5105",https://archive.org/details/78_tin-root-blues_new-orleans-rhythm-kings_gbia0243728a,New Orleans Rhythm Kings,"Public domain (US, published 1923)"
+art/sounds/bowling_music_tuesday.ogg,"Tuesday: dinner party, R08-14; walla with dishes, S15-03; barroom walla, S11-16; crowd in barroom, S12-20; cocktail party walla, S06-13; bowling, S02-17; laughing, R15-85; laughing in waves, R07-48; men laughing, R15-82; glass toast",https://freesound.org/people/craigsmith/sounds/480724/; https://freesound.org/people/craigsmith/sounds/675070/; https://freesound.org/people/craigsmith/sounds/675184/; https://freesound.org/people/craigsmith/sounds/675182/; https://freesound.org/people/craigsmith/sounds/675041/; https://freesound.org/people/craigsmith/sounds/675333/; https://freesound.org/people/craigsmith/sounds/486183/; https://freesound.org/people/craigsmith/sounds/486177/; https://freesound.org/people/craigsmith/sounds/480806/; https://freesound.org/people/Flip_Book/sounds/850373/,craigsmith and Flip_Book,CC0
+art/sounds/bowling_music_wailana.ogg,"Wailana (Drowsy Waters), Silvertone 2001",https://archive.org/details/78_wailana-drowsy-waters_ferera-franchini_gbia0105610a,Ferera & Franchini,"Public domain (US, published 1922)"
+art/sounds/bowling_return.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_strike_0.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_strike_1.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_strike_2.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_sweep.ogg,"Le Colisée - Bowling machine room, cut",https://archive.org/details/aporee_52897_60444,Piotrek Zyla,Public Domain Mark 1.0
+art/sounds/bowling_table.ogg,"Le Colisée - Bowling machine room, cut",https://archive.org/details/aporee_52897_60444,Piotrek Zyla,Public Domain Mark 1.0
 art/sounds/breaker.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/button.ogg,RPG sounds: metalClick,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
 art/sounds/camera_flash.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
@@ -51,6 +77,10 @@ art/sounds/elevator_doors.ogg,elevator-6-floors-s1712,https://bigsoundbank.com/e
 art/sounds/flush.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/gumball.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/ice_drop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_bowling_*.ogg,All other bowling loops made by tools/audio/bowling_*.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_bowling_machine.ogg,"Le Colisée - Bowling machine room, cut",https://archive.org/details/aporee_52897_60444,Piotrek Zyla,Public Domain Mark 1.0
+art/sounds/loop_bowling_return.ogg,"Bowling Ball Rolling, cut",https://opengameart.org/content/bowling-ball-rolling,qubodup,CC0
+art/sounds/loop_bowling_roll.ogg,"Bowling Ball Rolling, cut",https://opengameart.org/content/bowling-ball-rolling,qubodup,CC0
 art/sounds/loop_city.ogg,paris-by-night-s0680,https://bigsoundbank.com/paris-by-night-s0680.html,Joseph SARDIN,CC0
 art/sounds/loop_city_far.ogg,night-after-rain-s0621,https://bigsoundbank.com/night-after-rain-s0621.html,Joseph SARDIN,CC0
 art/sounds/loop_dryer.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
@@ -91,6 +121,9 @@ art/sounds/step_soft_7.ogg,RPG sounds: footstep07,https://opengameart.org/conten
 art/sounds/switch.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/wrong.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/textures/arcade_carpet/,Arcade carpet drawn by tools/arcade/carpet.py,Made for Skyrise,Skyrise,Own work
+art/textures/bowling/,"Bowling posters, photographs and labels made by tools/floors/bowling_concourse_art.py and bowling_bar_art.py",Made for Skyrise,Skyrise,Own work
+art/textures/bowling_carpet/,Bowling alley carpets drawn by tools/floors/bowling_carpet.py,Made for Skyrise,Skyrise,Own work
+art/textures/bowling_walnut/,dark_wood,https://polyhaven.com/a/dark_wood,Dario Barresi and Dimitrios Savva and Rico Cilliers,CC0
 art/textures/carpet/,Carpet012,https://ambientcg.com/view?id=Carpet012,Lennart Demes,CC0
 art/textures/ceiling/,OfficeCeiling001,https://ambientcg.com/view?id=OfficeCeiling001,Lennart Demes,CC0
 art/textures/fabric/,poly_wool_herringbone,https://polyhaven.com/a/poly_wool_herringbone,colormass and Rico Cilliers,CC0
@@ -105,7 +138,6 @@ art/textures/tile/,Tiles043,https://ambientcg.com/view?id=Tiles043,Lennart Demes
 art/textures/tile_grid/,Tiles133A,https://ambientcg.com/view?id=Tiles133A,Lennart Demes,CC0
 art/textures/travertine/,Travertine009,https://ambientcg.com/view?id=Travertine009,Lennart Demes,CC0
 art/textures/velvet/,velour_velvet,https://polyhaven.com/a/velour_velvet,colormass and Rico Cilliers,CC0
-art/textures/walnut/,dark_wood,https://polyhaven.com/a/dark_wood,Dario Barresi and Dimitrios Savva and Rico Cilliers,CC0
 art/textures/wood/,oak_veneer_01,https://polyhaven.com/a/oak_veneer_01,Jenelle van Heerden,CC0
 art/voices/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
 data/city/,Building footprints and heights near the tower,https://data.cityofnewyork.us/d/5zhs-2jue and https://data.cityofnewyork.us/d/inkn-q76z,City of New York,NYC Open Data (free to use)

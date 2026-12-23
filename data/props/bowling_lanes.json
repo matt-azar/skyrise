@@ -87,17 +87,17 @@
       {"size": [0.34, 0.538, 1.38], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.17, 0.5, -0.31], [0.17, 0.538, -0.3], [0.17, 0.538, 0.68], [0.17, 0.5, 0.69]], "sides": 8},
       {"size": [0.524, 0.605, 1.38], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.262, 0.5, -0.31], [0.262, 0.605, -0.3], [0.262, 0.605, 0.68], [0.262, 0.5, 0.69]], "sides": 8},
       {"size": [0.524, 0.62, 1.4], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.262, 0.605, 0.68], [-0.262, 0.62, 0.7], [0.262, 0.62, 0.7], [0.262, 0.605, 0.68]], "sides": 8},
-      {"size": [0.035, 0.44, 0.035], "at": [-0.2, 0, 0.58], "material": "walnut", "solid": false},
+      {"size": [0.035, 0.44, 0.035], "at": [-0.2, 0, 0.58], "material": "bowling_walnut", "solid": false},
       {"size": [0.04, 0.05, 0.04], "at": [-0.2, 0, 0.58], "material": "#b08a3c r0.28 m1", "solid": false},
-      {"size": [0.035, 0.44, 0.035], "at": [0.2, 0, 0.58], "material": "walnut", "solid": false},
+      {"size": [0.035, 0.44, 0.035], "at": [0.2, 0, 0.58], "material": "bowling_walnut", "solid": false},
       {"size": [0.04, 0.05, 0.04], "at": [0.2, 0, 0.58], "material": "#b08a3c r0.28 m1", "solid": false}
     ]},
     "bowling_ball_rack": {"merge": true, "script": "res://game/props/bowling/ball_rack.gd", "boxes": [
       {"size": [1.42, 1.15, 0.42], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.38, 1.16, 0.035], "at": [-0.7, 0, 0], "material": "walnut", "turn": [0, 90, 0], "solid": false, "shape": "prism", "points": [[-0.17, 0.08], [0.19, 0.08], [0.13, 1.16], [-0.17, 1.16]]},
+      {"size": [0.38, 1.16, 0.035], "at": [-0.7, 0, 0], "material": "bowling_walnut", "turn": [0, 90, 0], "solid": false, "shape": "prism", "points": [[-0.17, 0.08], [0.19, 0.08], [0.13, 1.16], [-0.17, 1.16]]},
       {"size": [0.032, 0.1, 0.032], "at": [-0.7, 0, -0.12], "material": "#b08a3c r0.28 m1", "solid": false, "shape": "cylinder"},
       {"size": [0.032, 0.1, 0.032], "at": [-0.7, 0, 0.13], "material": "#b08a3c r0.28 m1", "solid": false, "shape": "cylinder"},
-      {"size": [0.38, 1.16, 0.035], "at": [0.7, 0, 0], "material": "walnut", "turn": [0, 90, 0], "solid": false, "shape": "prism", "points": [[-0.17, 0.08], [0.19, 0.08], [0.13, 1.16], [-0.17, 1.16]]},
+      {"size": [0.38, 1.16, 0.035], "at": [0.7, 0, 0], "material": "bowling_walnut", "turn": [0, 90, 0], "solid": false, "shape": "prism", "points": [[-0.17, 0.08], [0.19, 0.08], [0.13, 1.16], [-0.17, 1.16]]},
       {"size": [0.032, 0.1, 0.032], "at": [0.7, 0, -0.12], "material": "#b08a3c r0.28 m1", "solid": false, "shape": "cylinder"},
       {"size": [0.032, 0.1, 0.032], "at": [0.7, 0, 0.13], "material": "#b08a3c r0.28 m1", "solid": false, "shape": "cylinder"},
       {"size": [1.38, 0.924, 0.172], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.69, 0.924, -0.086], [0.69, 0.924, -0.086]], "sides": 8},
@@ -115,7 +115,7 @@
       {"size": [1.37, 0.95, 0.012], "at": [0, 0.12, -0.165], "material": "#efe2c6 r0.5", "solid": false}
     ]},
     "bowling_telescore": {"merge": true, "script": "res://game/props/bowling/lane_telescore.gd", "boxes": [
-      {"size": [1.68, 0.6, 0.045], "at": [0, 2.38, 0], "material": "walnut", "radius": 0.02, "solid": false},
+      {"size": [1.68, 0.6, 0.045], "at": [0, 2.38, 0], "material": "bowling_walnut", "radius": 0.02, "solid": false},
       {"size": [1.64, 0.012, 0.02], "at": [0, 2.406, 0.026], "material": "#b08a3c r0.28 m1", "solid": false},
       {"size": [1.64, 0.012, 0.02], "at": [0, 2.942, 0.026], "material": "#b08a3c r0.28 m1", "solid": false},
       {"size": [0.012, 0.54, 0.02], "at": [0.808, 2.41, 0.026], "material": "#b08a3c r0.28 m1", "solid": false},

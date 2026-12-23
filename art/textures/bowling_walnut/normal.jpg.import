@@ -10,7 +10,7 @@ metadata={
 
 [deps]
 
-source_file="res://art/textures/walnut/normal.jpg"
+source_file="res://art/textures/bowling_walnut/normal.jpg"
 dest_files=["res://.godot/imported/normal.jpg-6f27cc867063a83b09fc6895bb67fab3.ctex"]
 
 [params]

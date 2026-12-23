@@ -38,7 +38,7 @@ func _ready() -> void:
 	sign_board.position = Vector3(-0.62, 1.12, 0.42)
 	sign_board.rotation.x = -0.22
 	add_child(sign_board)
-	box(Vector3(0.25, 0.17, 0.005), Vector3(-0.62, 1.118, 0.416), "walnut").rotation.x = -0.22
+	box(Vector3(0.25, 0.17, 0.005), Vector3(-0.62, 1.118, 0.416), "bowling_walnut").rotation.x = -0.22
 	box(Vector3(0.26, 0.015, 0.05), Vector3(-0.62, 1.036, 0.42), BRASS)
 	_claim = Document.new()
 	_claim.text = "bowling_bar/claim"
@@ -83,7 +83,7 @@ func _hang(number: int, x: float) -> void:
 	for i: int in 9:
 		var along := (i - 4) / 4.0
 		arms.append(Vector3(0, -0.06 - 0.075 * absf(along) ** 1.4, along * 0.205))
-	tube(arms, 0.0085, "walnut", still)
+	tube(arms, 0.0085, "bowling_walnut", still)
 	cylinder(0.024, 0.003, Vector3.ZERO, BRASS, still).transform = Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0, -0.1, 0.235))
 	BarMesh.merge(still)
 	var tag := words(str(number), 0.022, Vector3(0, -0.1, 0.238), Color("2a1c14"), "bold", hanger)
@@ -145,7 +145,7 @@ func _search(player: Player) -> void:
 
 
 func _make_bell() -> void:
-	lathe([Vector2(0, 0), Vector2(0.045, 0), Vector2(0.045, 0.008), Vector2(0, 0.008)], BELL, "walnut")
+	lathe([Vector2(0, 0), Vector2(0.045, 0), Vector2(0.045, 0.008), Vector2(0, 0.008)], BELL, "bowling_walnut")
 	lathe([Vector2(0.04, 0.012), Vector2(0.041, 0.018), Vector2(0.032, 0.038), Vector2(0.014, 0.047), Vector2(0, 0.048)], BELL, BRASS)
 	var knob := pivot(BELL)
 	cylinder(0.004, 0.018, Vector3(0, 0.055, 0), "chrome", knob)

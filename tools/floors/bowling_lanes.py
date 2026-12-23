@@ -124,7 +124,7 @@ def ball_return():
         parts.append(tube([(x, 0.5, -0.31), (x, high, -0.3), (x, high, 0.68), (x, 0.5, 0.69)], 0.011, "chrome"))
     parts.append(tube([(-0.262, 0.605, 0.68), (-0.262, 0.62, 0.7), (0.262, 0.62, 0.7), (0.262, 0.605, 0.68)], 0.011, "chrome"))
     for x in (-0.2, 0.2):
-        parts.append(b(0.035, 0.44, 0.035, x, 0.0, 0.58, "walnut"))
+        parts.append(b(0.035, 0.44, 0.035, x, 0.0, 0.58, "bowling_walnut"))
         parts.append(b(0.04, 0.05, 0.04, x, 0.0, 0.58, BRASS))
     return prop(parts, script="bowling/ball_return", merge=True)
 
@@ -132,7 +132,7 @@ def ball_return():
 def ball_rack():
     parts = [hit(1.42, 1.15, 0.42, 0, 0, 0)]
     for x in (-0.7, 0.7):
-        parts.append(prism([[-0.17, 0.08], [0.19, 0.08], [0.13, 1.16], [-0.17, 1.16]], 0.035, x, 0, 0, "walnut", turn=[0, 90, 0]))
+        parts.append(prism([[-0.17, 0.08], [0.19, 0.08], [0.13, 1.16], [-0.17, 1.16]], 0.035, x, 0, 0, "bowling_walnut", turn=[0, 90, 0]))
         for z in (-0.12, 0.13):
             parts.append(cyl(0.032, 0.1, x, 0, z, BRASS))
     for shelf in range(3):
@@ -149,7 +149,7 @@ def ball_rack():
 def telescore():
     low, tall = 2.42, 0.52
     parts = [
-        b(1.68, tall + 0.08, 0.045, 0, low - 0.04, 0, "walnut", r=0.02),
+        b(1.68, tall + 0.08, 0.045, 0, low - 0.04, 0, "bowling_walnut", r=0.02),
         b(1.64, 0.012, 0.02, 0, low - 0.014, 0.026, BRASS), b(1.64, 0.012, 0.02, 0, low + tall + 0.002, 0.026, BRASS),
         b(0.012, tall + 0.02, 0.02, 0.808, low - 0.01, 0.026, BRASS), b(0.012, tall + 0.02, 0.02, -0.808, low - 0.01, 0.026, BRASS),
         b(1.3, 0.05, 0.05, 0, low + tall / 2, -0.04, CHARCOAL),

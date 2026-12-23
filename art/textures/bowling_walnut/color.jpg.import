@@ -10,7 +10,7 @@ metadata={
 
 [deps]
 
-source_file="res://art/textures/walnut/color.jpg"
+source_file="res://art/textures/bowling_walnut/color.jpg"
 dest_files=["res://.godot/imported/color.jpg-c94dafa0c8e9d2dff1fd03ec8db51764.ctex"]
 
 [params]

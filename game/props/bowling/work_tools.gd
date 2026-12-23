@@ -95,7 +95,7 @@ static func make(id: String) -> Mesh:
 		"saw":
 			made.prism(PackedVector2Array([Vector2(-0.12, 0.05), Vector2(0.3, 0.01), Vector2(0.3, -0.03), Vector2(-0.12, -0.075)]), 0.0016, Vector3(-0.02, 0, 0), STEEL)
 			for bar: Array in [[Vector3(-0.2, 0.0, 0), Vector3(0.026, 0.13, 0.02), 12.0], [Vector3(-0.15, 0.058, 0), Vector3(0.1, 0.024, 0.02), -6.0], [Vector3(-0.155, -0.064, 0), Vector3(0.1, 0.024, 0.02), 4.0], [Vector3(-0.125, 0, 0), Vector3(0.03, 0.125, 0.018), 0.0]]:
-				made.rounded(bar[1], 0.009, bar[0], "walnut", Vector3(0, 0, bar[2]))
+				made.rounded(bar[1], 0.009, bar[0], "bowling_walnut", Vector3(0, 0, bar[2]))
 	return made.build()
 
 

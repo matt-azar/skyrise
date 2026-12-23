@@ -608,7 +608,7 @@ func _make_card() -> void:
 	_card.rotation = Vector3(0, 0.42, 0)
 	var lean := pivot(Vector3(0, 0.012, 0), _card)
 	lean.rotation.x = -0.3
-	rounded(Vector3(0.235, 0.316, 0.008), 0.004, Vector3(0, 0.158, -0.006), "walnut", lean)
+	rounded(Vector3(0.235, 0.316, 0.008), 0.004, Vector3(0, 0.158, -0.006), "bowling_walnut", lean)
 	rounded(Vector3(0.235, 0.012, 0.022), 0.004, Vector3(0, 0.004, 0.004), BRASS, lean)
 	tube([Vector3(0, 0.2, -0.078), Vector3(0, 0.012, -0.14)], 0.004, BRASS, _card)
 	_sheet = SubViewport.new()

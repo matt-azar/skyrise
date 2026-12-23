@@ -103,7 +103,7 @@ def pool_table():
     rim = [[p[0], -p[1]] for p in outer] + [[p[0], p[1]] for p in outer[::-1]]
     whole = ring + rim
     for x in (1, -1):
-        parts.append(flat(mirrored(whole, x), 0.058, BED - 0.008, "walnut"))
+        parts.append(flat(mirrored(whole, x), 0.058, BED - 0.008, "bowling_walnut"))
     # The skirt below, a brass line and a panel that leans in.
     for side in (1, -1):
         parts.append(b(2 * (ox - bend), 0.012, 0.012, 0, BED - 0.02, side * (oz - 0.018), BRASS))
@@ -115,14 +115,14 @@ def pool_table():
     y = BED - 0.21
     for z in (1, -1):
         for wide, x in (([0.32, -1.16], [0.32, 1.16]) if z == 1 else ([2.64, 0],)):
-            parts.append(b(wide, 0.19, 0.024, x, y, z * (oz - 0.05), "walnut", turn=[z * 19, 0, 0]))
-    parts.append(b(2.02, 0.035, 0.024, 0, y + 0.157, oz - 0.022, "walnut"))
-    parts.append(b(2.02, 0.05, 0.024, 0, y - 0.004, oz - 0.062, "walnut", turn=[19, 0, 0]))
+            parts.append(b(wide, 0.19, 0.024, x, y, z * (oz - 0.05), "bowling_walnut", turn=[z * 19, 0, 0]))
+    parts.append(b(2.02, 0.035, 0.024, 0, y + 0.157, oz - 0.022, "bowling_walnut"))
+    parts.append(b(2.02, 0.05, 0.024, 0, y - 0.004, oz - 0.062, "bowling_walnut", turn=[19, 0, 0]))
     for x in (1, -1):
-        parts.append(b(0.024, 0.19, 2 * oz - 0.2, x * (ox - 0.05), y, 0, "walnut", turn=[0, 0, -x * 19]))
+        parts.append(b(0.024, 0.19, 2 * oz - 0.2, x * (ox - 0.05), y, 0, "bowling_walnut", turn=[0, 0, -x * 19]))
         # A cone rounds each corner and leans in as the panels do.
         for z in (1, -1):
-            parts.append(lathe([[0.03, 0], [0.092, 0.185]], x * (ox - 0.1), y + 0.004, z * (oz - 0.1), "walnut", 28))
+            parts.append(lathe([[0.03, 0], [0.092, 0.185]], x * (ox - 0.1), y + 0.004, z * (oz - 0.1), "bowling_walnut", 28))
     parts.append(b(2 * ox - 0.2, 0.02, 2 * oz - 0.2, 0, y - 0.004, 0, CHARCOAL))
     # The tray where potted balls end up.
     parts.append(b(2.0, 0.012, 0.075, 0, 0.615, oz - 0.085, OXBLOOD))
@@ -168,10 +168,10 @@ def pool_table():
 
 
 def cue_rack():
-    parts = [b(1.86, 1.72, 0.022, 0, 0.27, 0.011, "walnut"), b(1.74, 1.36, 0.006, 0, 0.42, 0.024, "#164a4d r0.5"),
-             b(1.9, 0.03, 0.05, 0, 1.975, 0.025, "walnut", r=0.008), b(1.9, 0.024, 0.03, 0, 0.25, 0.015, "walnut", r=0.006)]
+    parts = [b(1.86, 1.72, 0.022, 0, 0.27, 0.011, "bowling_walnut"), b(1.74, 1.36, 0.006, 0, 0.42, 0.024, "#164a4d r0.5"),
+             b(1.9, 0.03, 0.05, 0, 1.975, 0.025, "bowling_walnut", r=0.008), b(1.9, 0.024, 0.03, 0, 0.25, 0.015, "bowling_walnut", r=0.006)]
     # The shelf the cues stand on, with a cup of felt for each.
-    parts += [b(1.8, 0.055, 0.12, 0, 0.3, 0.082, "walnut", r=0.008)]
+    parts += [b(1.8, 0.055, 0.12, 0, 0.3, 0.082, "bowling_walnut", r=0.008)]
     for i in range(8):
         x = -0.8 + i * 0.135
         parts += [cyl(0.05, 0.004, x, 0.355, 0.085, CHARCOAL), b(0.1, 0.022, 0.003, x, 0.316, 0.1435, "#c9a24e r0.45 m0.3")]
@@ -180,7 +180,7 @@ def cue_rack():
                   b(0.012, 0.012, 0.02, x, 1.494, 0.036, BRASS)]
     parts.append(cyl(0.044, 0.0012, -0.8 + 4 * 0.135, 0.3585, 0.085, "#8a8270 r1"))
     # A ledge for chalk and a peg for the triangle.
-    parts += [b(0.3, 0.014, 0.11, 0.62, 1.026, 0.07, "walnut", r=0.004), b(0.3, 0.018, 0.006, 0.62, 1.036, 0.122, BRASS)]
+    parts += [b(0.3, 0.014, 0.11, 0.62, 1.026, 0.07, "bowling_walnut", r=0.004), b(0.3, 0.018, 0.006, 0.62, 1.036, 0.122, BRASS)]
     for dx in (-0.07, 0.07):
         parts.append(dict(cyl(0.012, 0.075, 0.62 + dx, 1.41, 0.045, BRASS), turn=[90, 0, 0]))
     parts += [starburst(0, 1.86, 0.026, 0.055), hit(1.86, 1.72, 0.03, 0, 0.27, 0.015), hit(1.8, 0.055, 0.12, 0, 0.3, 0.082)]
@@ -200,10 +200,10 @@ def shuffleboard():
     top, x, z = 0.79, 2.15, 0.325
     parts = [b(2 * x, 0.07, 2 * z, 0, top - 0.07, 0, "maple")]
     # The cradle: a carpeted gutter and walnut sides.
-    parts += [b(2 * x + 0.3, 0.018, 2 * z + 0.34, 0, 0.7, 0, "#4a1518 r0.95"), b(2 * x + 0.34, 0.03, 2 * z + 0.38, 0, 0.67, 0, "walnut")]
+    parts += [b(2 * x + 0.3, 0.018, 2 * z + 0.34, 0, 0.7, 0, "#4a1518 r0.95"), b(2 * x + 0.34, 0.03, 2 * z + 0.38, 0, 0.67, 0, "bowling_walnut")]
     for s in (1, -1):
-        parts += [b(2 * x + 0.36, 0.15, 0.03, 0, 0.67, s * (z + 0.175), "walnut", r=0.01), b(2 * x + 0.3, 0.006, 0.008, 0, 0.735, s * (z + 0.191), BRASS)]
-        parts += [b(0.03, 0.15, 2 * z + 0.34, s * (x + 0.165), 0.67, 0, "walnut", r=0.01)]
+        parts += [b(2 * x + 0.36, 0.15, 0.03, 0, 0.67, s * (z + 0.175), "bowling_walnut", r=0.01), b(2 * x + 0.3, 0.006, 0.008, 0, 0.735, s * (z + 0.191), BRASS)]
+        parts += [b(0.03, 0.15, 2 * z + 0.34, s * (x + 0.165), 0.67, 0, "bowling_walnut", r=0.01)]
     ink = "#3a1d10 r0.5"
     for at, wide in ((2.0, 0.004), (1.8, 0.004), (0.0, 0.006)):
         parts.append(b(wide, 0.0008, 2 * z, at, top, 0, ink))
@@ -221,7 +221,7 @@ def shuffleboard():
         parts.append(b(0.1, 0.06, 0.56, lx, 0.2, 0, WALNUT, r=0.01))
     parts.append(b(3.1, 0.05, 0.05, 0, 0.205, 0, WALNUT, r=0.01))
     # The score block at the far end faces the player.
-    parts += [b(0.05, 0.36, 0.58, 2.33, 0.84, 0, "walnut", r=0.015), b(0.06, 0.05, 0.5, 2.325, 0.8, 0, "walnut")]
+    parts += [b(0.05, 0.36, 0.58, 2.33, 0.84, 0, "bowling_walnut", r=0.015), b(0.06, 0.05, 0.5, 2.325, 0.8, 0, "bowling_walnut")]
     for s in (1, -1):
         parts.append(b(0.006, 0.24, 0.22, 2.302, 0.915, s * 0.13, CREAM, r=0.0025))
         parts.append(b(0.004, 0.002, 0.22, 2.2985, 1.014, s * 0.13, "#8a7a5c r0.6"))
@@ -233,7 +233,7 @@ def shuffleboard():
 
 def dart_cabinet():
     y = 1.73
-    parts = [b(1.86, 1.0, 0.03, 0, 1.23, 0.015, "walnut"), b(0.8, 0.84, 0.022, 0, 1.31, 0.041, "#8a5c34 r1")]
+    parts = [b(1.86, 1.0, 0.03, 0, 1.23, 0.015, "bowling_walnut"), b(0.8, 0.84, 0.022, 0, 1.31, 0.041, "#8a5c34 r1")]
     # Grain for the cork: flecks, always in the same places.
     import random
     dice = random.Random(9)
@@ -242,12 +242,12 @@ def dart_cabinet():
         if math.hypot(px, py - y) > 0.24:
             parts.append(b(dice.uniform(0.004, 0.013), dice.uniform(0.003, 0.009), 0.0012, px, py, 0.0522, dice.choice(["#6d4526 r1", "#a57445 r1"])))
     for s in (1, -1):
-        parts += [b(0.46, 0.84, 0.012, s * 0.66, 1.31, 0.036, "#22302c r0.9"), b(0.035, 0.92, 0.055, s * 0.415, 1.27, 0.045, "walnut", r=0.006),
-                  b(0.035, 1.02, 0.06, s * 0.925, 1.22, 0.045, "walnut", r=0.008)]
-        parts += [b(0.44, 0.012, 0.045, s * 0.66, 1.29, 0.055, "walnut", r=0.003), b(0.05, 0.011, 0.011, s * 0.62, 1.302, 0.066, "#efece2 r1", r=0.003)]
+        parts += [b(0.46, 0.84, 0.012, s * 0.66, 1.31, 0.036, "#22302c r0.9"), b(0.035, 0.92, 0.055, s * 0.415, 1.27, 0.045, "bowling_walnut", r=0.006),
+                  b(0.035, 1.02, 0.06, s * 0.925, 1.22, 0.045, "bowling_walnut", r=0.008)]
+        parts += [b(0.44, 0.012, 0.045, s * 0.66, 1.29, 0.055, "bowling_walnut", r=0.003), b(0.05, 0.011, 0.011, s * 0.62, 1.302, 0.066, "#efece2 r1", r=0.003)]
     parts += [b(0.085, 0.024, 0.032, 0.76, 1.302, 0.06, "#3d1f10 r0.6", r=0.004), b(0.085, 0.01, 0.034, 0.76, 1.302, 0.06, "#cfc8b4 r1")]
     for at in (1.215, 2.2):
-        parts.append(b(1.9, 0.045, 0.075, 0, at, 0.045, "walnut", r=0.01))
+        parts.append(b(1.9, 0.045, 0.075, 0, at, 0.045, "bowling_walnut", r=0.01))
     parts.append(starburst(0, 2.2225, 0.0845, 0.03))
     # The board: a disc of sisal in a steel band.
     def disc(r, depth, z, mat):
@@ -322,18 +322,18 @@ def spectator_chairs():
     parts += [b(1.62, 0.17, 0.98, 0, 0, 0.04, WALNUT, r=0.012), b(1.56, 0.006, 0.92, 0, 0.17, 0.04, "#1a5255 r0.95"), b(1.63, 0.012, 0.012, 0, 0.12, 0.532, BRASS)]
     seat = 0.70
     for x in (-0.42, 0.42):
-        parts += [b(0.56, 0.1, 0.52, x, seat - 0.1, 0.02, OXBLOOD, r=0.04), b(0.58, 0.05, 0.54, x, seat - 0.145, 0.02, "walnut", r=0.012)]
-        parts += [b(0.56, 0.5, 0.09, x, seat + 0.05, -0.27, OXBLOOD, r=0.04, turn=[-9, 0, 0]), b(0.58, 0.56, 0.025, x, seat - 0.02, -0.325, "walnut", r=0.01, turn=[-9, 0, 0])]
+        parts += [b(0.56, 0.1, 0.52, x, seat - 0.1, 0.02, OXBLOOD, r=0.04), b(0.58, 0.05, 0.54, x, seat - 0.145, 0.02, "bowling_walnut", r=0.012)]
+        parts += [b(0.56, 0.5, 0.09, x, seat + 0.05, -0.27, OXBLOOD, r=0.04, turn=[-9, 0, 0]), b(0.58, 0.56, 0.025, x, seat - 0.02, -0.325, "bowling_walnut", r=0.01, turn=[-9, 0, 0])]
         for i in (-1, 0, 1):  # Buttons.
             parts.append(sph(0.022, 0.022, 0.012, x + i * 0.16, seat + 0.33, -0.236, "#46100f r0.4", 10))
         for lx in (-0.23, 0.23):
             parts.append(lathe([[0.013, 0], [0.024, 0.39]], x + lx, 0.176, 0.22, WALNUT, 14, turn=[-5, 0, 3 if lx > 0 else -3]))
             parts.append(lathe([[0.013, 0], [0.024, 0.39]], x + lx, 0.176, -0.2, WALNUT, 14, turn=[7, 0, 3 if lx > 0 else -3]))
     for x in (-0.75, 0.75):
-        parts += [b(0.045, 0.035, 0.52, x, 0.92, 0.0, "walnut", r=0.012), tube([[0, 0, 0.2], [0, 0.23, 0.22]], 0.012, BRASS, x, 0.69, 0), tube([[0, 0, -0.2], [0, 0.23, -0.2]], 0.012, BRASS, x, 0.69, 0)]
-        parts.append(b(0.06, 0.03, 0.5, x * 0.985, 0.67, 0, "walnut", r=0.008))
+        parts += [b(0.045, 0.035, 0.52, x, 0.92, 0.0, "bowling_walnut", r=0.012), tube([[0, 0, 0.2], [0, 0.23, 0.22]], 0.012, BRASS, x, 0.69, 0), tube([[0, 0, -0.2], [0, 0.23, -0.2]], 0.012, BRASS, x, 0.69, 0)]
+        parts.append(b(0.06, 0.03, 0.5, x * 0.985, 0.67, 0, "bowling_walnut", r=0.008))
     # The ledge, with a rim so that nothing slides off.
-    parts += [b(0.22, 0.02, 0.4, 0, 0.93, 0.02, "walnut", r=0.006), b(0.05, 0.24, 0.3, 0, 0.69, 0.0, "walnut", r=0.01)]
+    parts += [b(0.22, 0.02, 0.4, 0, 0.93, 0.02, "bowling_walnut", r=0.006), b(0.05, 0.24, 0.3, 0, 0.69, 0.0, "bowling_walnut", r=0.01)]
     rim = [[-0.1, 0, -0.17], [0.1, 0, -0.17], [0.1, 0, 0.21], [-0.1, 0, 0.21], [-0.1, 0, -0.17]]
     parts.append(tube(rim, 0.004, BRASS, 0, 0.962, 0, 6))
     parts += [cyl(0.085, 0.003, 0, 0.95, 0.12, CREAM), cyl(0.085, 0.003, 0, 0.95, -0.07, CREAM)]
@@ -346,7 +346,7 @@ def spectator_chairs():
 
 
 def house_rules():
-    parts = [b(0.74, 0.92, 0.024, 0, 1.24 - 0.01, 0.012, "walnut", r=0.008), b(0.64, 0.8, 0.004, 0, 1.29, 0.027, "#f0e4c8 r0.85"),
+    parts = [b(0.74, 0.92, 0.024, 0, 1.24 - 0.01, 0.012, "bowling_walnut", r=0.008), b(0.64, 0.8, 0.004, 0, 1.29, 0.027, "#f0e4c8 r0.85"),
              b(0.66, 0.82, 0.003, 0, 1.28, 0.0255, BRASS)]
     return prop([dict(q, at=[q["at"][0], rn(q["at"][1]), q["at"][2]]) for q in parts], script="bowling/table_house_rules")
 

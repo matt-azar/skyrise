@@ -57,7 +57,7 @@ static func triangle() -> Node3D:
 	for i: int in 3:
 		var turn := Basis(Vector3.UP, TAU * i / 3.0)
 		var bar := MeshInstance3D.new()
-		bar.mesh = Blocks.rounded_mesh(Vector3(0.014, 0.04, side), 0.005, "walnut")
+		bar.mesh = Blocks.rounded_mesh(Vector3(0.014, 0.04, side), 0.005, "bowling_walnut")
 		bar.transform = Transform3D(turn, turn * Vector3(side * 0.2887, 0.02, 0))
 		made.add_child(bar)
 	Blocks.light_from_probes(made)

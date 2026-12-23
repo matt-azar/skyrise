@@ -34,7 +34,7 @@ def flat(points, low, thick, mat):
     return prism([[p[0], near - p[1]] for p in points], thick, 0, low + thick / 2 - tall / 2, (near + far) / 2, mat, turn=[-90, 0, 0])
 
 
-def stem(x, z, top, foot, low=0.0, mat="walnut", lean=0.05, thick=0.018):
+def stem(x, z, top, foot, low=0.0, mat="bowling_walnut", lean=0.05, thick=0.018):
     """A tapered leg that leans out from under (x, z)."""
     away = math.hypot(x, z) or 1
     fx, fz = x + x / away * lean, z + z / away * lean
@@ -103,7 +103,7 @@ def round_end(d0, d1):
 
 
 def counter():
-    b_ = [flat(ring(.17, .52), 0, .13, CHAR), flat(ring(.11, .55), .12, .925, "walnut"), flat(ring(0, .60), 1.035, .045, TOP)]
+    b_ = [flat(ring(.17, .52), 0, .13, CHAR), flat(ring(.11, .55), .12, .925, "bowling_walnut"), flat(ring(0, .60), 1.035, .045, TOP)]
     face = round_end(.11, .55) + along(.11, end=False)
     for x, z, _, _ in spaced(face, .0985, .05):
         b_.append(lathe([[0, 0], [.03, .004], [.048, .025], [.05, .05], [.05, .60], [.048, .625], [.03, .646], [0, .65]], x, .16, z, OX, sides=10))
@@ -154,26 +154,26 @@ props["bowling_bar_mixing"] = prop([
 def back_bar():
     out = []
     H = .92
-    out += [s(5.5, .05, .52, 0, H - .05, 0, TOP, .008), b(5.46, .1, .44, 0, 0, -.02, CHAR), s(5.5, H - .05, .03, 0, 0, -.235, "walnut")]
+    out += [s(5.5, .05, .52, 0, H - .05, 0, TOP, .008), b(5.46, .1, .44, 0, 0, -.02, CHAR), s(5.5, H - .05, .03, 0, 0, -.235, "bowling_walnut")]
     for x in (-2.75, -2.15, -1.15, -.55, .55, 1.15, 2.15, 2.75):
-        out.append(s(.03, H - .15, .47, max(-2.735, min(2.735, x)), .1, 0, "walnut"))
-    out.append(b(5.5, .02, .47, 0, .1, 0, "walnut"))
-    out.append(s(.6, H - .16, .02, -2.45, .11, .235, "walnut"))
+        out.append(s(.03, H - .15, .47, max(-2.735, min(2.735, x)), .1, 0, "bowling_walnut"))
+    out.append(b(5.5, .02, .47, 0, .1, 0, "bowling_walnut"))
+    out.append(s(.6, H - .16, .02, -2.45, .11, .235, "bowling_walnut"))
     for x0, x1 in ((-2.15, -1.15), (1.15, 2.15)): # A shelf inside each cupboard.
-        out.append(b(x1 - x0 - .03, .018, .42, (x0 + x1) / 2, .47, -.01, "walnut"))
-    out.append(b(.57, .018, .42, 2.45, .47, -.01, "walnut"))
-    out += [s(1.07, H - .19, .02, 0, .12, .225, "walnut"), star(0, .5, .239, .24), boomerang(-.33, .5, .238, .22, TANG, .006, True), boomerang(.33, .5, .238, .22, TEAL, .006)]
+        out.append(b(x1 - x0 - .03, .018, .42, (x0 + x1) / 2, .47, -.01, "bowling_walnut"))
+    out.append(b(.57, .018, .42, 2.45, .47, -.01, "bowling_walnut"))
+    out += [s(1.07, H - .19, .02, 0, .12, .225, "bowling_walnut"), star(0, .5, .239, .24), boomerang(-.33, .5, .238, .22, TANG, .006, True), boomerang(.33, .5, .238, .22, TEAL, .006)]
     # Above: dark mirror, uprights, three lit shelves and a canopy.
-    out += [b(5.44, 1.36, .02, 0, H, -.235, DARK_MIRROR), s(5.5, 1.48, .012, 0, H, -.252, "walnut")]
+    out += [b(5.44, 1.36, .02, 0, H, -.235, DARK_MIRROR), s(5.5, 1.48, .012, 0, H, -.252, "bowling_walnut")]
     for x in (-2.72, -.9, .9, 2.72):
-        out.append(s(.055, 1.36, .30, x, H, -.10, "walnut", .008))
+        out.append(s(.055, 1.36, .30, x, H, -.10, "bowling_walnut", .008))
         out.append(b(.008, 1.32, .01, x, H + .02, .053, BRASS))
     for bay, (x0, x1) in enumerate(((-2.69, -.93), (-.87, .87), (.93, 2.69))):
         w, x = x1 - x0, (x0 + x1) / 2
         for y in ((1.06, 1.42, 1.78) if bay != 1 else (1.78,)):
-            out += [b(w, .022, .27, x, y, -.09, "walnut"), b(w, .034, .012, x, y - .004, .048, BRASS, .003)]
+            out += [b(w, .022, .27, x, y, -.09, "bowling_walnut"), b(w, .034, .012, x, y - .004, .048, BRASS, .003)]
     out.append(star(0, 1.545, -.215, .19))
-    out += [s(5.56, .13, .40, 0, 2.27, -.05, "walnut", .01), b(5.56, .012, .012, 0, 2.29, .153, BRASS), b(5.4, .012, .012, 0, 2.38, .153, BRASS)]
+    out += [s(5.56, .13, .40, 0, 2.27, -.05, "bowling_walnut", .01), b(5.56, .012, .012, 0, 2.29, .153, BRASS), b(5.4, .012, .012, 0, 2.38, .153, BRASS)]
     # The open shelf on the right: a trophy, the telephone book and spare score pads.
     out += [lathe([[0, 0], [.045, 0], [.045, .02], [.02, .03], [.012, .06], [.014, .09], [.05, .13], [.055, .18], [.052, .18], [.012, .1], [0, .1]], 2.5, .488, 0, BRASS, sides=20),
             b(.24, .055, .19, 2.42, .12, .03, MUSTARD, .004), b(.2, .03, .16, 2.4, .175, .03, "#d8cdb4 r0.8", .004), b(.24, .1, .2, 2.5, .12, -.12, CHAR, .01)]
@@ -211,7 +211,7 @@ props["bowling_bar_register"] = prop([hit(.6, .6, .44, .07, 0, .04)], script=SCR
 props["bowling_bar_phone"] = prop([
     prism([[-.105, 0], [-.105, .018], [-.03, .105], [.06, .105], [.085, .05], [.09, 0]], .19, 0, 0, 0, "#6e1d1e r0.2", turn=[0, 90, 0]),
     b(.215, .014, .215, 0, 0, .008, "#6e1d1e r0.2", .006), hit(.2, .1, .2, 0, 0, 0)], script=SCRIPTS + "bar_phone")
-props["bowling_nut_bowl"] = prop([lathe([[0, 0], [.035, 0], [.04, .006], [.07, .035], [.074, .045], [.071, .045], [.038, .012], [0, .01]], 0, 0, 0, "walnut", sides=28)], script=SCRIPTS + "bar_nuts")
+props["bowling_nut_bowl"] = prop([lathe([[0, 0], [.035, 0], [.04, .006], [.07, .035], [.074, .045], [.071, .045], [.038, .012], [0, .01]], 0, 0, 0, "bowling_walnut", sides=28)], script=SCRIPTS + "bar_nuts")
 props["bowling_matchbooks"] = prop([], script=SCRIPTS + "bar_matchbooks")
 props["bowling_bar_rag"] = prop([], script=SCRIPTS + "bar_rag")
 props["bowling_bar_siphon"] = prop([], script=SCRIPTS + "bar_siphon")
@@ -252,14 +252,14 @@ def rounded_rect(w, d, r, z=0, n=5):
 
 def booth():
     H = horseshoe
-    out = [shell(H(.02), H(.5), 0, .08, CHAR), shell(H(0), H(.07), 0, 1.08, "walnut"), shell(H(.06), H(.52), .08, .27, OX_DARK),
+    out = [shell(H(.02), H(.5), 0, .08, CHAR), shell(H(0), H(.07), 0, 1.08, "bowling_walnut"), shell(H(.06), H(.52), .08, .27, OX_DARK),
            shell(H(.12), H(.56), .345, .105, OX), tube(at(H(.548), .398), .055, OX, sides=12), tube(at(H(.548), .452), .006, OX_DARK, sides=6)]
     out += tufts(H(.115)[:], .45, .60, .058, OX)
     out += [tube(at(H(.062), 1.085), .062, OX, sides=14), tube(at(H(-.004), .06), .008, BRASS, sides=6), tube(at(H(-.004), 1.03), .006, BRASS, sides=6)]
     for x in (-.94, .94): # The ends of the backs.
-        out += [b(.13, 1.09, .03, x, 0, .845, "walnut", .012), sph(.124, .124, .124, x, 1.023, .85, OX), b(.40, .37, .02, x * .74, .07, .843, "walnut", .006), sph(.11, .11, .11, x * .4814, .343, .85, OX)]
+        out += [b(.13, 1.09, .03, x, 0, .845, "bowling_walnut", .012), sph(.124, .124, .124, x, 1.023, .85, OX), b(.40, .37, .02, x * .74, .07, .843, "bowling_walnut", .006), sph(.11, .11, .11, x * .4814, .343, .85, OX)]
     top = rounded_rect(.84, 1.05, .12, .24)
-    out += [flat(top, .715, .028, "walnut"), tube(at(top + top[:1], .729), .015, BRASS, sides=8), lathe([[0, 0], [.21, 0], [.215, .01], [.06, .035], [.035, .08], [.03, .3], [.035, .6], [.1, .69], [.14, .715], [0, .715]], 0, 0, .24, BRASS, sides=28)]
+    out += [flat(top, .715, .028, "bowling_walnut"), tube(at(top + top[:1], .729), .015, BRASS, sides=8), lathe([[0, 0], [.21, 0], [.215, .01], [.06, .035], [.035, .08], [.03, .3], [.035, .6], [.1, .69], [.14, .715], [0, .715]], 0, 0, .24, BRASS, sides=28)]
     out += [hit(2, 1.15, .16, 0, 0, -.77), hit(.16, 1.15, 1.6, -.92, 0, .05), hit(.16, 1.15, 1.6, .92, 0, .05), hit(1.7, .46, .45, 0, 0, -.48), hit(.42, .46, 1.1, -.65, 0, .3), hit(.42, .46, 1.1, .65, 0, .3), hit(.84, .745, 1.05, 0, 0, .24)]
     return out
 
@@ -275,7 +275,7 @@ def polar(r, a0, a1, n, cx=0, cz=0):
 def club_chair():
     # A tub: the back wraps from one arm to the other.
     out = [flat(polar(.30, 0, 351, 39, 0, .02), .16, .13, OX_DARK), lathe([[0, 0], [.27, 0], [.292, .02], [.297, .07], [.28, .115], [.2, .135], [0, .142]], 0, .29, .035, OX, sides=30), sph(.022, .012, .022, 0, .426, .035, OX_DARK)]
-    out += [shell(polar(.375, 68, 292, 24), polar(.31, 68, 292, 24), .15, .50, "walnut")]
+    out += [shell(polar(.375, 68, 292, 24), polar(.31, 68, 292, 24), .15, .50, "bowling_walnut")]
     out += tufts(polar(.318, 72, 288, 24), .28, .40, .034, OX)
     rim = [[.352 * math.sin(math.radians(a)), .655 + .075 * max(0, -math.cos(math.radians(a))), .352 * math.cos(math.radians(a))] for a in range(62, 299, 8)]
     out += [tube(rim, .046, OX, sides=14)] + [sph(.092, .092, .092, rim[i][0], rim[i][1] - .046, rim[i][2], OX) for i in (0, -1)]
@@ -290,8 +290,8 @@ props["bowling_club_chair"] = prop(club_chair(), seats=[{"at": [0, .44, .02], "s
 
 
 def cocktail_table():
-    out = [lathe([[0, 0], [.285, 0], [.285, .022], [0, .022]], 0, .53, 0, "walnut", sides=40), lathe([[.284, 0], [.292, .001], [.294, .012], [.292, .025], [.284, .026]], 0, .528, 0, BRASS, sides=40),
-           lathe([[0, 0], [.06, 0], [.05, .03], [0, .03]], 0, .5, 0, "walnut"), star(0, .5525, 0, .11, BRASS, depth=.0014, turn=[-90, 0, 0])]
+    out = [lathe([[0, 0], [.285, 0], [.285, .022], [0, .022]], 0, .53, 0, "bowling_walnut", sides=40), lathe([[.284, 0], [.292, .001], [.294, .012], [.292, .025], [.284, .026]], 0, .528, 0, BRASS, sides=40),
+           lathe([[0, 0], [.06, 0], [.05, .03], [0, .03]], 0, .5, 0, "bowling_walnut"), star(0, .5525, 0, .11, BRASS, depth=.0014, turn=[-90, 0, 0])]
     for i in range(3):
         a = math.tau * i / 3 + .5
         out += stem(.1 * math.cos(a), .1 * math.sin(a), .53, BRASS, lean=.13, thick=.017)
@@ -307,16 +307,16 @@ def sofa():
     # An arc whose middle sits in front of the origin, so three people half face each other.
     cz, a0, a1 = 1.45, 147, 213
     P_ = lambda r, k=0: polar(r, a0 + k, a1 - k, 22, 0, cz)
-    out = [shell(P_(1.98), P_(1.90), .16, .60, "walnut"), shell(P_(1.92), P_(1.18, .6), .17, .10, "walnut"), shell(P_(1.86), P_(1.14, .5), .27, .13, OX), tube(at(P_(1.15, .5), .335), .064, OX, sides=14)]
+    out = [shell(P_(1.98), P_(1.90), .16, .60, "bowling_walnut"), shell(P_(1.92), P_(1.18, .6), .17, .10, "bowling_walnut"), shell(P_(1.86), P_(1.14, .5), .27, .13, OX), tube(at(P_(1.15, .5), .335), .064, OX, sides=14)]
     out += tufts(P_(1.86, 1.4), .39, .40, .062, OX) + [tube(at(P_(1.91), .775), .068, OX, sides=14), tube(at(P_(1.985), .17), .008, BRASS, sides=6)]
     for a in (a0, a1): # Rounded arms.
         s_, c = math.sin(math.radians(a)), math.cos(math.radians(a))
         side = b(.10, .37, .74, 1.51 * s_, .2, cz + 1.51 * c, OX, .03, turn=[0, a, 0])
         out += [side, tube([[1.13 * s_, .575, cz + 1.13 * c], [1.9 * s_, .575, cz + 1.9 * c]], .066, OX, sides=14), sph(.132, .132, .132, 1.13 * s_, .509, cz + 1.13 * c, OX),
-                sph(.136, .136, .136, 1.91 * s_, .707, cz + 1.91 * c, OX), b(.075, .34, .01, 1.137 * s_, .21, cz + 1.137 * c, "walnut", .004, turn=[0, a, 0])]
+                sph(.136, .136, .136, 1.91 * s_, .707, cz + 1.91 * c, OX), b(.075, .34, .01, 1.137 * s_, .21, cz + 1.137 * c, "bowling_walnut", .004, turn=[0, a, 0])]
     for a, r in ((a0 + 4, 1.26), (180, 1.24), (a1 - 4, 1.26), (a0 + 4, 1.86), (180, 1.88), (a1 - 4, 1.86)):
         x, z = r * math.sin(math.radians(a)), cz + r * math.cos(math.radians(a))
-        out += [lathe([[0, 0], [.011, 0], [.012, .045], [.021, .175], [0, .175]], x, 0, z, "walnut", sides=12), cyl(.026, .04, x, 0, z, BRASS)]
+        out += [lathe([[0, 0], [.011, 0], [.012, .045], [.021, .175], [0, .175]], x, 0, z, "bowling_walnut", sides=12), cyl(.026, .04, x, 0, z, BRASS)]
     for a in (157, 180, 203):
         x, z = 1.55 * math.sin(math.radians(a)), cz + 1.55 * math.cos(math.radians(a))
         piece = hit(.66, .40, .78, x, 0, z)
@@ -350,7 +350,7 @@ def coffee_table():
         x, z = .62 * math.sin(r), .33 - .62 * math.cos(r)
         ends.append([[x + .115 * (math.sin(r) * math.cos(q) + way * math.cos(r) * math.sin(q)), z + .115 * (-math.cos(r) * math.cos(q) + way * math.sin(r) * math.sin(q))] for q in [math.pi * k / 8 for k in range(1, 8)]])
     outline = left + ends[0] + right[::-1] + ends[1][::-1]
-    out = [flat(outline, .375, .028, "walnut"), flat([[x * .93, z * .93 - .005] for x, z in outline], .4035, .003, TOP), tube(at(outline + outline[:1], .389), .0145, BRASS, sides=8)]
+    out = [flat(outline, .375, .028, "bowling_walnut"), flat([[x * .93, z * .93 - .005] for x, z in outline], .4035, .003, TOP), tube(at(outline + outline[:1], .389), .0145, BRASS, sides=8)]
     for x, z in ((-.44, .06), (.44, .06), (0, -.32)):
         out += stem(x, z, .38, BRASS, lean=.07, thick=.017)
     return out + [hit(1.0, .405, .4, 0, 0, -.12)]
@@ -370,9 +370,9 @@ def shifted(parts, x, z):
 
 
 def balcony():
-    out = [s(2.4, .035, .34, 0, 1.03, -.28, BRASS, .012), b(2.34, .07, .26, 0, .96, -.28, "walnut", .006), b(2.36, .012, .012, 0, .985, -.146, BRASS)]
+    out = [s(2.4, .035, .34, 0, 1.03, -.28, BRASS, .012), b(2.34, .07, .26, 0, .96, -.28, "bowling_walnut", .006), b(2.36, .012, .012, 0, .985, -.146, BRASS)]
     for x in (-1.08, 0, 1.08):
-        out += [prism([[-.03, 0], [.03, 0], [.022, .96], [-.022, .96]], .05, x, 0, -.32, "walnut"), tube([[x, .72, -.3], [x, .9, -.22], [x, .965, -.16]], .012, BRASS), b(.09, .02, .22, x, 0, -.3, BRASS, .006)]
+        out += [prism([[-.03, 0], [.03, 0], [.022, .96], [-.022, .96]], .05, x, 0, -.32, "bowling_walnut"), tube([[x, .72, -.3], [x, .9, -.22], [x, .965, -.16]], .012, BRASS), b(.09, .02, .22, x, 0, -.3, BRASS, .006)]
     out += [tube([[-1.08, .2, -.28], [1.08, .2, -.28]], .015, BRASS, sides=10)]
     for x in (-.55, .55):
         out += shifted(STOOL + SEAT_TOP, x, .22) + [hit(.34, .74, .34, x, 0, .22)]
@@ -383,10 +383,10 @@ props["bowling_balcony_counter"] = prop(balcony(), seats=[{"at": [x, .77, .22], 
 
 
 def divider():
-    out = [s(1.8, .06, .10, 0, 0, 0, "walnut", .01), s(1.8, .05, .07, 0, 2.15, 0, "walnut", .01), hit(1.8, 2.1, .06, 0, .05, 0)]
+    out = [s(1.8, .06, .10, 0, 0, 0, "bowling_walnut", .01), s(1.8, .05, .07, 0, 2.15, 0, "bowling_walnut", .01), hit(1.8, 2.1, .06, 0, .05, 0)]
     cols, wide = 5, 1.8 / 5
     for i in range(cols + 1):
-        out.append(b(.032, 2.11, .055, (i - cols / 2) * (wide - .0065), .05, 0, "walnut", .006))
+        out.append(b(.032, 2.11, .055, (i - cols / 2) * (wide - .0065), .05, 0, "bowling_walnut", .006))
     paint = {(0, 1): "#d08a2a r0.15 a0.6", (1, 3): "#1d6b6e r0.15 a0.6", (2, 0): "#8a2024 r0.15 a0.6", (3, 2): "#d08a2a r0.15 a0.6", (4, 3): "#8a2024 r0.15 a0.6", (4, 0): "#1d6b6e r0.15 a0.6", (2, 4): "#d08a2a r0.15 a0.6"}
     for i in range(cols):
         x = (i - (cols - 1) / 2) * (wide - .0065)
@@ -400,7 +400,7 @@ def divider():
             if (i, j) in paint:
                 out.append(prism([[a * .97, c * .97 + h] for a, c in lens[:-1]], .006, x, y - h, 0, paint[(i, j)]))
             else:
-                out.append(boomerang(x, y, 0, w * 1.05, "walnut" if (i + j) % 2 else BRASS, .012, flip=j % 2 == 1))
+                out.append(boomerang(x, y, 0, w * 1.05, "bowling_walnut" if (i + j) % 2 else BRASS, .012, flip=j % 2 == 1))
     return out
 
 
@@ -409,16 +409,16 @@ props["bowling_sputnik_lamp"] = prop([], script=SCRIPTS + "bar_sputnik")
 props["bowling_pendant_row"] = prop([], script=SCRIPTS + "bar_pendants")
 props["bowling_cone_sconce"] = prop([
     lathe([[0, 0], [.05, 0], [.05, .008], [.03, .016], [0, .016]], 0, -.05, .008, BRASS, turn=[90, 0, 0]), tube([[0, 0, .01], [0, 0, .075]], .008, BRASS), sph(.05, .05, .05, 0, -.025, .08, BRASS),
-    lathe([[.017, 0], [.075, .17], [.073, .17], [.014, .004]], 0, .02, .08, BRASS, sides=28), lathe([[.055, 0], [.014, .11], [.016, .114], [.057, .002]], 0, -.13, .08, "walnut", sides=28)], script=SCRIPTS + "bar_sconce")
+    lathe([[.017, 0], [.075, .17], [.073, .17], [.014, .004]], 0, .02, .08, BRASS, sides=28), lathe([[.055, 0], [.014, .11], [.016, .114], [.057, .002]], 0, -.13, .08, "bowling_walnut", sides=28)], script=SCRIPTS + "bar_sconce")
 
 
 def coat_check():
-    out = [s(2.0, 2.3, .03, 0, 0, -.6, "walnut"), s(.05, 2.3, 1.15, -.975, 0, -.02, "walnut"), s(.05, 2.3, 1.15, .975, 0, -.02, "walnut")]
-    out += [s(2.06, .42, .06, 0, 1.94, .54, "walnut", .008), b(2.0, .03, 1.2, 0, 2.3, -.03, "walnut")]
-    out += [s(1.9, .95, .04, 0, 0, .50, "walnut"), s(1.94, .045, .46, 0, .985, .40, TOP, .012), b(1.95, .02, .012, 0, .995, .636, BRASS), b(1.9, .1, .03, 0, 0, .515, CHAR)]
+    out = [s(2.0, 2.3, .03, 0, 0, -.6, "bowling_walnut"), s(.05, 2.3, 1.15, -.975, 0, -.02, "bowling_walnut"), s(.05, 2.3, 1.15, .975, 0, -.02, "bowling_walnut")]
+    out += [s(2.06, .42, .06, 0, 1.94, .54, "bowling_walnut", .008), b(2.0, .03, 1.2, 0, 2.3, -.03, "bowling_walnut")]
+    out += [s(1.9, .95, .04, 0, 0, .50, "bowling_walnut"), s(1.94, .045, .46, 0, .985, .40, TOP, .012), b(1.95, .02, .012, 0, .995, .636, BRASS), b(1.9, .1, .03, 0, 0, .515, CHAR)]
     for x, z, _, _ in spaced([[-.93, .528], [.93, .528]], .0985, .05):
         out.append(lathe([[0, 0], [.03, .004], [.048, .025], [.05, .05], [.05, .70], [.048, .725], [.03, .746], [0, .75]], x, .16, z - .012, OX, sides=10))
-    out += [tube([[-.95, 1.72, -.24], [.95, 1.72, -.24]], .014, BRASS, sides=12), b(1.88, .02, .34, 0, 1.92, -.36, "walnut")]
+    out += [tube([[-.95, 1.72, -.24], [.95, 1.72, -.24]], .014, BRASS, sides=12), b(1.88, .02, .34, 0, 1.92, -.36, "bowling_walnut")]
     out += [lathe([[0, 0], [.13, 0], [.135, .004], [.11, .012], [.1, .1], [.085, .125], [0, .13]], .55, 1.94, -.38, "#4a3a30 r0.9", sides=24), lathe([[.101, 0], [.103, .002], [.1, .03]], .55, 1.955, -.38, "#23211f r0.9", sides=24)] # A hat nobody took.
     return out
 

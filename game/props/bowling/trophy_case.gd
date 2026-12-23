@@ -106,7 +106,7 @@ func _slide(side: int) -> void:
 func _prize_mesh() -> Mesh:
 	var made := BowlingAssembly.new()
 	made.rounded(Vector3(0.11, 0.018, 0.09), 0.003, Vector3(0, 0.009, 0), "marble_black")
-	made.rounded(Vector3(0.09, 0.05, 0.074), 0.004, Vector3(0, 0.043, 0), "walnut")
+	made.rounded(Vector3(0.09, 0.05, 0.074), 0.004, Vector3(0, 0.043, 0), "bowling_walnut")
 	made.box(Vector3(0.07, 0.026, 0.002), Vector3(0, 0.043, 0.0378), "#c9a24a r0.25 m0.9")
 	made.text("IVY  210", 0.017, Vector3(0, 0.043, 0.0394), "#23211f r0.6", "bold")
 	made.lathe([Vector2(0.026, 0), Vector2(0.02, 0.008), Vector2(0.016, 0.03), Vector2(0.02, 0.05), Vector2(0.028, 0.055), Vector2(0, 0.055)], Vector3(0, 0.068, 0), "#1d6b6e r0.3")

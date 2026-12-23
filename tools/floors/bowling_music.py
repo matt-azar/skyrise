@@ -43,7 +43,7 @@ def jukebox():
         hit(0.95, 1.36, 0.62, 0, 0, -0.03),
         s(0.9, 0.06, 0.6, 0, 0, -0.04, CHARCOAL),
         prism(shell, 0.54, 0, 0, -0.07, OXBLOOD),
-        prism(arch(0.47), 0.03, 0, 0, -0.3315, "walnut"),
+        prism(arch(0.47), 0.03, 0, 0, -0.3315, "bowling_walnut"),
         # The box below the window, and the floor the works stand on.
         b(0.72, 0.84, 0.5, 0, 0.06, -0.07, OXBLOOD),
         b(0.72, 0.012, 0.5, 0, 0.9, -0.07, "#1b1a1c r0.35 m1"),
@@ -111,14 +111,14 @@ def stage_outline(inset=0.0, steps=28):
 
 def stage():
     boxes = [
-        turned_prism(stage_outline(0.03), STAGE_TALL - 0.03, 0, 0, 0, "walnut"),
+        turned_prism(stage_outline(0.03), STAGE_TALL - 0.03, 0, 0, 0, "bowling_walnut"),
         turned_prism(stage_outline(), 0.03, 0, STAGE_TALL - 0.03, 0, "maple"),
         tube([[x, 0, z] for x, z in stage_outline(-0.004)[1:-1]], 0.008, BRASS, 0, STAGE_TALL - 0.036, 0, sides=8),
         tube([[x, 0, z] for x, z in stage_outline(0.022)[1:-1]], 0.006, BRASS, 0, 0.02, 0, sides=8),
         # The curtain's frame.
-        *[b(0.09, 2.42, 0.09, side * 1.53, STAGE_TALL, -1.18, "walnut", r=0.02) for side in (-1, 1)],
+        *[b(0.09, 2.42, 0.09, side * 1.53, STAGE_TALL, -1.18, "bowling_walnut", r=0.02) for side in (-1, 1)],
         hit(3.2, 2.42, 0.2, 0, STAGE_TALL, -1.16),
-        b(3.24, 0.3, 0.2, 0, 2.42, -1.14, "walnut", r=0.03),
+        b(3.24, 0.3, 0.2, 0, 2.42, -1.14, "bowling_walnut", r=0.03),
         b(3.26, 0.018, 0.215, 0, 2.44, -1.14, BRASS, r=0.006),
         b(3.26, 0.018, 0.215, 0, 2.684, -1.14, BRASS, r=0.006),
     ]
@@ -167,7 +167,7 @@ def microphone():
 def dance_floor():
     """A sixteen-pointed star laid in wood. It stands 8 mm proud, too little to feel."""
     half, tall = 1.75, 0.008
-    light, dark, warm = "maple", "walnut", "#8a5228 r0.42"
+    light, dark, warm = "maple", "bowling_walnut", "#8a5228 r0.42"
     boxes = [b(3.5, tall - 0.003, 3.5, 0, 0, 0, dark)]
     # Rays from the middle out to a circle, in turn long and short.
     rays, reach = 16, 1.42
