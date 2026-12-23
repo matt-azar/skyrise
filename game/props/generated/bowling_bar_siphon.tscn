@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/bowling/bar_siphon.gd" id="ext_1"]
+
+[node name="BowlingBarSiphon" type="StaticBody3D" unique_id=92265964]
+script = ExtResource("ext_1")
