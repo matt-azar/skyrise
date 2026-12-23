@@ -108,3 +108,8 @@ art/sounds/slurp.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own 
 art/sounds/splat.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/wrong.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/voices/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/sounds/piano/grand_*.ogg,"VCSL: Grand Piano, Steinway B",https://github.com/sgossner/VCSL/tree/master/Chordophones/Zithers/Grand%20Piano%2C%20Steinway%20B,Versilian Studios,CC0
+art/sounds/piano/upright_*.ogg,"VCSL: Upright Piano, Knight",https://github.com/sgossner/VCSL/tree/master/Chordophones/Zithers/Upright%20Piano%2C%20Knight,Versilian Studios,CC0
+art/sounds/switch.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/textures/velvet/,velour_velvet,https://polyhaven.com/a/velour_velvet,colormass and Rico Cilliers,CC0
+data/music/*.json,"Piano rolls of public domain works, typed in by tools/music/rolls.py",Made for Skyrise,Skyrise,Own work

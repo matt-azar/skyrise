@@ -72,6 +72,8 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - `Voice.add_to(node).speak("food_court/order_58")` says a line from `data/voices/<file>.json` with a subtitle. `tools/audio/voices.py` records new and changed lines with a free synthetic voice. Commit `art/voices/` with the data. A line without a recording still shows its subtitle.
 - Letters, signs and forms are in `data/documents/<file>.json`. Put the prop kind `document` on a floor with `"set": {"text": "food_court/inspection"}`, and `standing` for one on a wall. Styles and blocks are at the top of `game/stations/document_page.gd`.
 
+- `game/music/upright_piano.tscn` (a player piano) and `grand_piano.tscn` can be played from the keyboard or left to play their rolls. `Piano.near(node).play_roll("prelude_in_c")` starts one. `tools/music/rolls.py` writes the rolls, and only public domain works go in it.
+
 ## Magazines
 
 - The words are in `data/magazines/<id>.json`, one list of blocks for each page. Pages come in pairs. `game/stations/magazine_art.gd` draws the pictures.
