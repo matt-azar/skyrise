@@ -1,0 +1,161 @@
+{
+  "$schema": "../schema/magazine.schema.json",
+  "id": "slow_supper",
+  "title": "Slow Supper",
+  "tagline": "Unhurried food for small kitchens",
+  "issue": "Winter",
+  "paper": "#f6efe0",
+  "ink": "#33241c",
+  "accent": "#c0672a",
+  "cover": {
+    "art": "soup",
+    "lines": [
+      "Onion soup worth the wait",
+      "One pan, one person",
+      "Bread for beginners"
+    ]
+  },
+  "pages": [
+    {
+      "blocks": [
+        {
+          "kicker": "From the editor"
+        },
+        {
+          "title": "Set one place"
+        },
+        {
+          "text": "Cooking for one is not a sad thing. It is the only meal where nobody asks when it will be ready."
+        },
+        {
+          "text": "This issue is for quiet kitchens. Every recipe feeds one person tonight and the same person tomorrow."
+        },
+        {
+          "text": "Put on a lamp. Leave the big light off."
+        },
+        {
+          "by": "Marguerite Oduya, Editor"
+        },
+        {
+          "art": "windows",
+          "height": 440
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "kicker": "Contents"
+        },
+        {
+          "list": [
+            "3   Onion soup worth the wait",
+            "5   One pan, one person",
+            "5   Bread for beginners",
+            "6   Letters"
+          ]
+        },
+        {
+          "art": "lamp",
+          "height": 560
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "kicker": "Soup"
+        },
+        {
+          "title": "Onion soup worth the wait"
+        },
+        {
+          "art": "soup",
+          "height": 290
+        },
+        {
+          "list": [
+            "4 large yellow onions",
+            "3 tablespoons butter",
+            "1 teaspoon salt",
+            "4 cups beef or mushroom stock",
+            "1 splash dry sherry",
+            "2 slices stale bread",
+            "A handful of grated Gruyere"
+          ]
+        },
+        {
+          "by": "Feeds one, twice. About 90 minutes."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "kicker": "Method"
+        },
+        {
+          "list": [
+            "1.  Slice the onions thin. Cry if you like.",
+            "2.  Melt the butter over low heat. Add the onions and salt.",
+            "3.  Stir every few minutes for an hour. They should turn the color of a violin.",
+            "4.  Add the sherry and scrape the pan.",
+            "5.  Add the stock and simmer for 20 minutes.",
+            "6.  Toast the bread, float it on top, cover it with cheese and broil until it bubbles."
+          ]
+        },
+        {
+          "quote": "If it takes less than an hour, it is not finished. It is only brown."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "kicker": "Weeknight"
+        },
+        {
+          "title": "One pan, one person"
+        },
+        {
+          "text": "Heat a small pan. Cook two chopped scallions in oil for a minute. Add a cup of cold rice and press it flat. Leave it alone."
+        },
+        {
+          "text": "When it crackles, push it aside and break in an egg. Stir. Add soy sauce, black pepper and whatever is lonely in the fridge."
+        },
+        {
+          "title": "Bread for beginners"
+        },
+        {
+          "text": "Three cups of flour, a teaspoon and a half of salt, a quarter teaspoon of yeast, a cup and a half of water. Stir. Go to bed. Shape it in the morning and bake it in a hot covered pot for 45 minutes."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "kicker": "Leftovers"
+        },
+        {
+          "title": "Letters"
+        },
+        {
+          "quote": "I made the soup. I set out two bowls without thinking."
+        },
+        {
+          "text": "It happens. Put one in the refrigerator, with a plate on top."
+        },
+        {
+          "quote": "In the morning the second bowl was empty and washed."
+        },
+        {
+          "text": "Then it was good soup. Please send us your address and we will mail you a subscription."
+        },
+        {
+          "art": "windows",
+          "height": 300
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skyrise magazine",
+  "description": "Pages come in pairs, left then right, after the cover. A page must fit: the tests check.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "tagline",
+    "issue",
+    "paper",
+    "ink",
+    "accent",
+    "cover",
+    "pages"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "issue": {
+      "type": "string"
+    },
+    "paper": {
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
+    },
+    "ink": {
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
+    },
+    "accent": {
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
+    },
+    "cover": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "art",
+        "lines"
+      ],
+      "properties": {
+        "art": {
+          "enum": [
+            "skyline",
+            "water_tower",
+            "elevator",
+            "windows",
+            "soup",
+            "lamp",
+            "clock",
+            "plant"
+          ]
+        },
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "blocks"
+        ],
+        "properties": {
+          "blocks": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "description": "One of kicker, title, by, text, quote, list or art. Art also takes a height in pixels; a page is 900 by 1180.",
+              "additionalProperties": false,
+              "properties": {
+                "kicker": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "by": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "list": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "art": {
+                  "enum": [
+                    "skyline",
+                    "water_tower",
+                    "elevator",
+                    "windows",
+                    "soup",
+                    "lamp",
+                    "clock",
+                    "plant"
+                  ]
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 100
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

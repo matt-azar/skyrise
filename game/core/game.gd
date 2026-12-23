@@ -17,6 +17,7 @@ var playing := false
 func _ready() -> void:
 	player.pause_requested.connect(hud.open_pause)
 	player.prompt_changed.connect(hud.show_prompt)
+	player.hint_changed.connect(hud.show_hint)
 	hud.quit_requested.connect(quit)
 	floors.floor_entered.connect(_on_floor_entered)
 	elevator.arrived.connect(func(_level: int) -> void: store())

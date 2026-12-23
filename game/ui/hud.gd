@@ -34,6 +34,11 @@ func show_prompt(text: String) -> void:
 	_dot.modulate.a = 0.35 if text.is_empty() else 1.0
 
 
+## Tells the player what they can do at the station they are using.
+func show_hint(text: String) -> void:
+	_prompt.text = text
+
+
 func show_title(label: String, floor_name: String) -> void:
 	_title.text = "%s   %s" % [label, floor_name]
 	if _title_tween != null:

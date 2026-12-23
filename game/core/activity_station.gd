@@ -11,6 +11,8 @@ signal finished
 
 @export var view: Marker3D
 @export var wants_mouse := false
+## Shown while the station is in use, such as which keys turn a page.
+@export var hint := ""
 ## The event announced to Facts on use.
 @export var event_name: StringName = &"device_used"
 

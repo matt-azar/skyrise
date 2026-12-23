@@ -36,6 +36,7 @@ func _ready() -> void:
 	_build_cab()
 	_build_doors()
 	_build_controls()
+	Blocks.light_from_probes(self)
 	_update_signs(level)
 
 
@@ -178,6 +179,14 @@ func _build_cab() -> void:
 	var above := CAB_HEIGHT - _door_height
 	Blocks.add_box(body, "Header", Vector3(_door_width, above, 0.05),
 			Vector3(0, _door_height + above / 2, CAB_FRONT + 0.025), "metal")
+	var reflections := ReflectionProbe.new() # Or the metal would mirror the sky.
+	reflections.name = "Reflections"
+	reflections.position.y = CAB_HEIGHT / 2.0
+	reflections.size = Vector3(2.4, CAB_HEIGHT + 0.2, 2.5)
+	reflections.box_projection = true
+	reflections.blend_distance = 0.05
+	reflections.ambient_mode = ReflectionProbe.AMBIENT_DISABLED
+	add_child(reflections)
 	Blocks.add_mesh(body, "Light", Blocks.box_mesh(Vector3(1.4, 0.02, 1.2), "light_panel"),
 			Vector3(0, CAB_HEIGHT - 0.01, -0.05))
 	var light := OmniLight3D.new()

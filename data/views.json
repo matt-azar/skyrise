@@ -20,6 +20,8 @@
     { "name": "city_south_80", "level": 80, "at": [4, 1.67, 15.6], "yaw": 185, "pitch": -12, "bare": true },
     { "name": "city_east_30", "level": 30, "at": [20.6, 1.67, 2], "yaw": -90, "pitch": -12, "bare": true },
     { "name": "station_computer", "level": 30, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/OfficeComputers_1_1/Computer" },
+    { "name": "magazines", "level": 1, "at": [-13.98, 1.35, 1.0], "yaw": 0, "pitch": -48 },
+    { "name": "station_magazine", "level": 1, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/MagazineVantage", "use": true },
     { "name": "station_directory", "level": 1, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/Directory/Directory" }
   ],
   "routes": [

@@ -1,0 +1,142 @@
+{
+  "$schema": "../schema/magazine.schema.json",
+  "id": "idle_hour",
+  "title": "The Idle Hour",
+  "tagline": "Puzzles, stars and small distractions",
+  "issue": "No. 212",
+  "paper": "#e9eef0",
+  "ink": "#1c2a33",
+  "accent": "#2f6f86",
+  "cover": {
+    "art": "clock",
+    "lines": [
+      "Ten riddles",
+      "Your week in the stars",
+      "How to grow a window plant"
+    ]
+  },
+  "pages": [
+    {
+      "blocks": [
+        {
+          "kicker": "Warm up"
+        },
+        {
+          "title": "Riddles"
+        },
+        {
+          "list": [
+            "1.  I have cities but no houses, and rivers but no water. What am I?",
+            "2.  The more you take, the more you leave behind. What are they?",
+            "3.  I go up and down all day and never leave the building. What am I?",
+            "4.  What has hands but cannot clap?",
+            "5.  What gets wetter the more it dries?",
+            "6.  I speak without a mouth and answer only when called. What am I?"
+          ]
+        },
+        {
+          "by": "Answers on the last page."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "art": "clock",
+          "height": 480
+        },
+        {
+          "kicker": "Number trail"
+        },
+        {
+          "text": "Each row follows a rule. What comes next?"
+        },
+        {
+          "list": [
+            "2   4   8   16   ...",
+            "1   1   2   3   5   8   ...",
+            "1   4   9   16   25   ...",
+            "1   2   30   31   ..."
+          ]
+        },
+        {
+          "text": "Hint for the last one: you may have passed it on the way up."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "art": "windows",
+          "height": 470
+        },
+        {
+          "kicker": "Stars"
+        },
+        {
+          "title": "Your week"
+        },
+        {
+          "text": "Aries. Say yes to the stairs.\nTaurus. A chair is waiting for you.\nGemini. You will have the conversation twice.\nCancer. Water your plant. It noticed.\nLeo. Everyone is looking. Wave.\nVirgo. The list can wait."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "text": "Libra. Choose the left door.\nScorpio. Somebody kept your letter.\nSagittarius. Go one floor higher than you meant to.\nCapricorn. Finish early. Nobody will mind.\nAquarius. The music is coming from next door.\nPisces. You have been here before. It was nice then too."
+        },
+        {
+          "art": "skyline",
+          "height": 520
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "kicker": "Hobby corner"
+        },
+        {
+          "title": "How to grow a window plant"
+        },
+        {
+          "art": "plant",
+          "height": 360
+        },
+        {
+          "text": "Choose a pothos. It forgives. Give it bright light but no direct sun, and water it only when the top inch of soil is dry."
+        },
+        {
+          "text": "Turn the pot a quarter each week, or it will lean toward the window. All of them do. They like to see out."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "kicker": "Answers"
+        },
+        {
+          "title": "No peeking"
+        },
+        {
+          "text": "Riddles: 1. A map. 2. Footsteps. 3. The elevator. 4. A clock. 5. A towel. 6. An echo."
+        },
+        {
+          "text": "Number trail: 32. 13. 36. For the last row, ask the elevator."
+        },
+        {
+          "quote": "There were ten riddles on the cover and six inside. Several readers have written to ask about the other four."
+        },
+        {
+          "text": "So have we."
+        },
+        {
+          "art": "elevator",
+          "height": 400
+        }
+      ]
+    }
+  ]
+}

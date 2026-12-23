@@ -413,6 +413,9 @@
         {"size": [0.18, 0.3, 0.002], "at": [0.38, 1.56, 0.036], "material": "book_green", "solid": false}
       ]
     },
+    "magazine_vantage": {"scene": "res://game/stations/magazine_vantage.tscn"},
+    "magazine_slow_supper": {"scene": "res://game/stations/magazine_slow_supper.tscn"},
+    "magazine_idle_hour": {"scene": "res://game/stations/magazine_idle_hour.tscn"},
     "waste_bin": {
       "boxes": [
         {"size": [0.28, 0.32, 0.28], "at": [0, 0, 0], "material": "metal", "shape": "cylinder"},

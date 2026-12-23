@@ -6,6 +6,7 @@ extends CharacterBody3D
 ## position between physics steps, so looking never lags.
 
 signal prompt_changed(text: String)
+signal hint_changed(text: String)
 signal pause_requested
 
 const WALK_SPEED := 2.6
@@ -76,11 +77,13 @@ func enter_station(new_station: ActivityStation) -> void:
 	if station.wants_mouse:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_set_target(null)
+	hint_changed.emit(station.hint)
 
 
 ## Called by the station. Use `station.leave()` to end an activity.
 func exit_station() -> void:
 	station = null
+	hint_changed.emit("")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 

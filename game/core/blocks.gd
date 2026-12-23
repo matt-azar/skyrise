@@ -100,6 +100,13 @@ static func _rounded_step(i: int, steps: int, inner: float, radius: float) -> fl
 	return inner + radius * tan(PI / 4.0 * (i - steps - 1) / steps)
 
 
+## Lights code-built parts from a baked floor's light probes. Without this they
+## would get plain sky light, because they were not there for the bake.
+static func light_from_probes(root: Node) -> void:
+	for node: Node in root.find_children("*", "MeshInstance3D", true, false):
+		(node as MeshInstance3D).gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+
+
 ## Adds a visible box centred on [param at].
 static func add_mesh(parent: Node, id: String, mesh: Mesh, at: Vector3) -> MeshInstance3D:
 	var node := MeshInstance3D.new()

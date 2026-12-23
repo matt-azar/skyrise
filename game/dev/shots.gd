@@ -4,6 +4,7 @@ extends Node
 ## and with --only=TEXT just the views with that in their name.
 
 const SETTLE_FRAMES := 20
+const REFLECTION_FRAMES := 120 # Reflection probes draw one at a time after a floor loads.
 
 
 func _ready() -> void:
@@ -19,6 +20,7 @@ func _ready() -> void:
 	camera.fov = 75.0
 	add_child(camera)
 	camera.make_current()
+	await _frames(REFLECTION_FRAMES)
 	var failures := 0
 	var taken := 0
 	var views: Array = Building.read_json("res://data/views.json").shots
@@ -34,6 +36,7 @@ func _ready() -> void:
 		elif game.floors.level != level:
 			await game.floors.load_floor(level)
 			game.elevator.place_at(level)
+			await _frames(REFLECTION_FRAMES)
 		if view.get("elevator_open", false):
 			game.elevator.open_doors()
 			while not game.elevator.is_open():
@@ -43,9 +46,11 @@ func _ready() -> void:
 		camera.rotation_degrees = Vector3(view.pitch, view.yaw, 0)
 		if view.has("station"):
 			var station := game.floors.floor_root.get_node(NodePath(view.station)) as ActivityStation
+			if view.get("use", false):
+				station.use(game.player)
+				await get_tree().create_timer(1.5).timeout
 			camera.global_transform = station.view.global_transform
-		for i: int in SETTLE_FRAMES:
-			await get_tree().process_frame
+		await _frames(SETTLE_FRAMES)
 		await RenderingServer.frame_post_draw
 		var path := directory.path_join(String(view.name) + ".png")
 		var error := get_viewport().get_texture().get_image().save_png(path)
@@ -57,6 +62,11 @@ func _ready() -> void:
 	if taken == 0:
 		printerr("shots: no such view")
 	get_tree().quit(1 if failures > 0 or taken == 0 else 0)
+
+
+func _frames(count: int) -> void:
+	for i: int in count:
+		await get_tree().process_frame
 
 
 func _view_of_note(id: String) -> Dictionary:

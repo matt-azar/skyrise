@@ -1,0 +1,155 @@
+{
+  "$schema": "../schema/magazine.schema.json",
+  "id": "vantage",
+  "title": "VANTAGE",
+  "tagline": "Living and working above the tenth floor",
+  "issue": "Autumn",
+  "paper": "#efe9dc",
+  "ink": "#20242c",
+  "accent": "#b8482f",
+  "cover": {
+    "art": "skyline",
+    "lines": [
+      "The last water towers",
+      "Why elevators hum",
+      "A room with no view"
+    ]
+  },
+  "pages": [
+    {
+      "blocks": [
+        {
+          "kicker": "In this issue"
+        },
+        {
+          "title": "Look up"
+        },
+        {
+          "list": [
+            "2   The last water towers",
+            "4   Why elevators hum",
+            "5   Ask the super",
+            "6   A room with no view"
+          ]
+        },
+        {
+          "art": "water_tower",
+          "height": 380
+        },
+        {
+          "text": "Vantage is printed four times a year for people who live or work above the tenth floor. If you are reading it lower down, you are welcome too."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "kicker": "City"
+        },
+        {
+          "title": "The last water towers"
+        },
+        {
+          "by": "Words by Ines Calloway"
+        },
+        {
+          "text": "Most people take them for ruins. They are not. Thousands of wooden tanks still stand on Manhattan roofs, and nearly all of them work every day."
+        },
+        {
+          "text": "City water arrives with enough push to climb about six floors. Above that, a building has to help. A pump fills the tank at night, and gravity does the rest."
+        },
+        {
+          "quote": "A good tank leaks for one day, then never again."
+        },
+        {
+          "text": "The wood swells when it gets wet and seals itself. No glue, no paint. A tank lasts about thirty years."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "art": "water_tower",
+          "height": 520
+        },
+        {
+          "text": "A crew of six can take down an old tank and raise a new one in a single day. By dinner it is filling. By morning nobody in the building knows it changed."
+        },
+        {
+          "text": "I asked the foreman if he ever signs his work. He laughed. \"Inside,\" he said. \"Under the waterline. Where else?\""
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "kicker": "Machines"
+        },
+        {
+          "title": "Why elevators hum"
+        },
+        {
+          "art": "elevator",
+          "height": 330
+        },
+        {
+          "text": "An elevator car is balanced by a weight that is a little heavier than the car. When you ride up alone, the motor is mostly holding the weight back."
+        },
+        {
+          "text": "That is the hum. It is the sound of a machine working not to go too fast."
+        },
+        {
+          "text": "Listen for the note. An empty car hums higher than a full one. If you are alone and it hums low, take the stairs."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "kicker": "Ask the super"
+        },
+        {
+          "title": "Your questions"
+        },
+        {
+          "quote": "There is a warm patch on my wall."
+        },
+        {
+          "text": "That is a hot water riser. Do not hang a painting there."
+        },
+        {
+          "quote": "Which windows can I open?"
+        },
+        {
+          "text": "Above the tenth floor, none of them. Below it, ask first."
+        },
+        {
+          "quote": "Somebody keeps leaving the lights on upstairs."
+        },
+        {
+          "text": "We have looked into this. There is nobody upstairs. We have stopped looking into it."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "kicker": "Last look"
+        },
+        {
+          "title": "A room with no view"
+        },
+        {
+          "art": "windows",
+          "height": 450
+        },
+        {
+          "text": "Every tall building has one: a room in the core with no window at all. Ours has a chair, a lamp and a telephone. The lease describes it as \"storage.\""
+        },
+        {
+          "text": "I sat there for an hour. It was the quietest hour I have had in New York."
+        }
+      ]
+    }
+  ]
+}

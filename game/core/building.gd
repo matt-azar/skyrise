@@ -55,7 +55,10 @@ static func lit_path(floor_id: String) -> String:
 ## Changes whenever something a bake depends on does. Only the editor build has
 ## these files as text.
 static func bake_key(floor_id: String) -> String:
-	var text := FileAccess.get_file_as_string("res://data/props.json")
+	var text := ""
 	for file: String in ["generated.tscn", "floor.tscn"]:
 		text += FileAccess.get_file_as_string("res://floors/%s/%s" % [floor_id, file])
+	var scenes := RegEx.create_from_string("type=\"PackedScene\".* path=\"(res://game/[^\"]+)\"")
+	for found: RegExMatch in scenes.search_all(text):
+		text += FileAccess.get_file_as_string(found.get_string(1))
 	return text.md5_text()

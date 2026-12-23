@@ -26,6 +26,9 @@
 [ext_resource type="PackedScene" path="res://game/props/generated/reception_desk.tscn" id="ext_24"]
 [ext_resource type="PackedScene" path="res://game/props/generated/shelf.tscn" id="ext_25"]
 [ext_resource type="PackedScene" path="res://game/props/generated/sofa.tscn" id="ext_26"]
+[ext_resource type="PackedScene" path="res://game/stations/magazine_idle_hour.tscn" id="ext_27"]
+[ext_resource type="PackedScene" path="res://game/stations/magazine_slow_supper.tscn" id="ext_28"]
+[ext_resource type="PackedScene" path="res://game/stations/magazine_vantage.tscn" id="ext_29"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(541, 410)
@@ -1468,6 +1471,36 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -1.5)
 
 [node name="SofaTable" parent="Props" unique_id=1180215321 instance=ExtResource("ext_21")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 0.1)
+
+[node name="MagazineVantage" parent="Props" unique_id=1989702906 instance=ExtResource("ext_29")]
+transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, -14.3, 0.41, 0.14)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+wants_mouse = true
+hint = "[A] [D]  Turn pages      [Esc]  Put down"
+event_name = &"item_read"
+prompt = "Read magazine"
+
+[node name="MagazineSlowSupper" parent="Props" unique_id=2021903832 instance=ExtResource("ext_28")]
+transform = Transform3D(0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, 0.9975641, -13.98, 0.41, 0.08)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+wants_mouse = true
+hint = "[A] [D]  Turn pages      [Esc]  Put down"
+event_name = &"item_read"
+prompt = "Read magazine"
+
+[node name="MagazineIdleHour" parent="Props" unique_id=729196880 instance=ExtResource("ext_27")]
+transform = Transform3D(0.97437006, 0, -0.22495106, 0, 1, 0, 0.22495106, 0, 0.97437006, -13.67, 0.41, 0.15)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+wants_mouse = true
+hint = "[A] [D]  Turn pages      [Esc]  Put down"
+event_name = &"item_read"
+prompt = "Read magazine"
 
 [node name="Mailboxes" parent="Props" unique_id=561067020 instance=ExtResource("ext_22")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -14.55)

@@ -27,6 +27,7 @@ func _ready() -> void:
 	for side: float in [-1.0, 1.0]:
 		Blocks.add_mesh(_hinge, "Handle", Blocks.box_mesh(Vector3(0.13, 0.02, 0.03), "metal"),
 				Vector3(width - 0.12, 1.02, side * 0.05))
+	Blocks.light_from_probes(self)
 	if Engine.is_editor_hint():
 		return
 	add_to_group(FloorManager.PERSIST)
