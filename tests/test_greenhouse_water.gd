@@ -29,7 +29,7 @@ func test_night_opens_the_flowers_and_ends_on_leaving() -> void:
 	equal(day.tonemap_exposure, exposure, "the real exposure")
 	await _leave()
 	equal(sky.environment, day, "environment after leaving")
-	equal(_garden.value(&"night"), false, "night after leaving")
+	equal(Save.section("stations")["greenhouse"]["night"], false, "night after leaving")
 	_garden = null
 
 
