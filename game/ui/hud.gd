@@ -6,6 +6,7 @@ signal quit_requested
 
 @onready var _dot: Control = %Dot
 @onready var _prompt: Label = %Prompt
+@onready var _hint: Label = %Hint
 @onready var _title: Label = %Title
 @onready var _pause: Control = %Pause
 @onready var _resume: Button = %Resume
@@ -16,10 +17,12 @@ signal quit_requested
 @onready var _fullscreen: CheckButton = %Fullscreen
 
 var _title_tween: Tween
+var _hint_tween: Tween
 
 
 func _ready() -> void:
 	_prompt.text = ""
+	_hint.modulate.a = 0.0
 	_title.modulate.a = 0.0
 	_pause.hide()
 	_resume.pressed.connect(close_pause)
@@ -37,9 +40,21 @@ func show_prompt(text: String) -> void:
 	_dot.modulate.a = 0.35 if text.is_empty() else 1.0
 
 
-## Tells the player what they can do at the station they are using.
+## Says once, along the bottom, what the player can do where they are.
 func show_hint(text: String) -> void:
-	_prompt.text = text
+	if _hint_tween != null:
+		_hint_tween.kill()
+	_hint_tween = create_tween()
+	if not text.is_empty():
+		_hint.text = text
+		_hint_tween.tween_property(_hint, "modulate:a", 1.0, 0.4)
+		_hint_tween.tween_interval(5.0)
+	_hint_tween.tween_property(_hint, "modulate:a", 0.0, 0.6)
+
+
+## Hides the crosshair while the player uses a station.
+func set_using(using: bool) -> void:
+	_dot.visible = not using
 
 
 func show_title(label: String, floor_name: String) -> void:

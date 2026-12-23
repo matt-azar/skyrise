@@ -56,6 +56,9 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - `Lettering` names the fonts in `art/fonts/`. Use them for signs, not for the game's own interface.
 - Give every variable, argument and return value a type. Tabs for indentation.
 
+- Matt wants everything with an obvious use to work. Give a box prop places to sit with a `"seats"` list in its data, and a downloaded model a `Seat` node in its scene. Seated players can still use whatever is in reach.
+- A station's camera follows its `view` while in use, and `field_of_view` can zoom it. Its `hint` shows for a few seconds along the bottom of the screen.
+
 ## Sound
 
 - `Sounds.play(node, "door_open")` plays a file from `art/sounds/` with the echo of the room. Names starting with `loop_` repeat.

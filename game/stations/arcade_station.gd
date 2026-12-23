@@ -20,7 +20,6 @@ func _ready() -> void:
 	game = ArcadeMachines.make_game(machine)
 	super()
 	wants_mouse = false
-	hint = "Esc  Step away"
 	prompt = "Play " + game.title.capitalize()
 	pixels = game.size * game.detail
 	viewport.size = pixels
