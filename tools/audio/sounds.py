@@ -133,6 +133,64 @@ def loop_muzak():
     return band(echo_loop(x, 1.6, 0.35, 2600), 220, 4200)
 
 
+# Office 1986: archive
+
+def office80_drawer_open():
+    run = band(noise(0.42), 180, 1500) * np.interp(times(0.42), [0, 0.04, 0.3, 0.42], [0, 1, 0.5, 0]) * (1 + 0.4 * np.sin(2 * np.pi * 38 * times(0.42)))
+    return mix(0.6, (0, run, 0.7), (0.0, ring(2300, METAL, 0.12), 0.05), (0.36, ring(210, WOOD, 0.2), 0.5))
+
+
+def office80_drawer_close():
+    run = band(noise(0.3), 180, 1300) * np.interp(times(0.3), [0, 0.05, 0.3], [0, 0.6, 0.9])
+    return mix(0.6, (0, run, 0.5), (0.29, ring(150, WOOD, 0.25), 1.0), (0.29, decay(band(noise(0.1), 300, 2500), 0.03), 0.5), (0.32, ring(2100, METAL, 0.12), 0.06))
+
+
+def office80_card_flip():
+    return mix(0.16, (0, decay(band(noise(0.06), 1500, 6500), 0.03), 0.7), (0.045, decay(band(noise(0.08), 700, 4200), 0.025), 1.0))
+
+
+def office80_box_slide():
+    t = times(0.55)
+    return shape(band(noise(0.55), 160, 2200) * np.interp(t, [0, 0.08, 0.35, 0.55], [0.2, 1, 0.7, 0]) * (0.75 + 0.25 * band(noise(0.55), high=14) * 20), 0.01, 0.08)
+
+
+def office80_box_lid():
+    return mix(0.4, (0, shape(band(noise(0.2), 500, 3600), 0.05, 0.1), 0.5), (0.17, decay(band(noise(0.15), 90, 700), 0.06), 1.4), (0.18, decay(band(noise(0.1), 900, 3000), 0.02), 0.5))
+
+
+def office80_tube_start():
+    """A starter ticking, the tube pinging, and the ballast catching."""
+    ping = ring(3100, GLASS, 0.3)
+    parts = [(0.0, ring(900, METAL, 0.1), 0.5), (0.21, ping, 0.3), (0.35, ping, 0.2), (0.57, ping, 0.35), (0.78, ping, 0.25)]
+    buzz = shape(band(np.sign(sine(120, 0.25)), 200, 3000), 0.01, 0.2)
+    return mix(1.15, *parts, (0.0, decay(band(noise(0.05), 1500, 8000), 0.01), 0.6), (0.8, buzz, 0.1))
+
+
+def office80_relay_clack():
+    return mix(0.25, (0, ring(420, METAL, 0.15), 0.35), (0, decay(band(noise(0.06), 500, 5000), 0.015), 1.0), (0.035, decay(band(noise(0.06), 300, 2500), 0.02), 0.6))
+
+
+def loop_office80_tube_hum():
+    t = times(3)
+    x = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((60, .3), (120, 1), (240, .5), (360, .3), (480, .2), (720, .12), (1200, .05)))
+    return x + seamless(band(noise(4), 3000, 7000), 1.0) * 0.06
+
+
+def loop_office80_carriage_roll():
+    t = times(4)
+    low = seamless(band(noise(5), 45, 260), 1.0)
+    grit = seamless(band(noise(5), 700, 2600), 1.0)
+    return low * 2.2 * (1 + 0.25 * np.sin(2 * np.pi * 3 * t)) + grit * 0.25 * (1 + 0.6 * np.sin(2 * np.pi * 6 * t))
+
+
+def office80_carriage_stop():
+    return mix(0.7, (0, decay(band(noise(0.3), 50, 420), 0.18), 2.0), (0.0, ring(170, METAL, 0.5), 0.5), (0.05, ring(410, METAL, 0.3), 0.15))
+
+
+def office80_ladder_step():
+    return mix(0.35, (0, ring(180, WOOD, 0.25), 1.0), (0.0, decay(band(noise(0.1), 200, 1800), 0.03), 0.5), (0.11, shape(sine(slide(520, 610, 0.12), 0.12) * band(noise(0.12), high=60) * 14, 0.03, 0.05), 0.12))
+
+
 SHORT = 0.7
 QUIET = {"loop_muzak": 0.5, "loop_freezer": 0.4}
 
