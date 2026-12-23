@@ -11,7 +11,7 @@ func test_note_records_what_it_points_at() -> void:
 	await look_at_point(desk.global_position + Vector3(0, 0.6, 0.4))
 	await _key(KEY_N)
 	equal(notes.mode, DevNotes.Mode.POINTING, "mode after N")
-	await physics_frames(2)
+	await physics_frames(8)
 	equal(notes.chosen().title, "Front Desk", "thing under the crosshair")
 	await press(&"interact")
 	await wait_until(func() -> bool: return notes.text.has_focus(), 2.0, "the text box")

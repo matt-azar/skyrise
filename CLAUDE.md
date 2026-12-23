@@ -19,7 +19,7 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - The outline is where Matt pointed, and the words may be about something beside it.
 - After a change, `scripts/shots --note=ID` takes the same view again. Compare it with `clean.jpg`.
 - Then close it with `scripts/notes done ID "what changed"`.
-- Notes stay on the computer they were written on, in `dev_notes/`. Never commit them: the repository is public.
+- Notes live in `dev_notes/` and sync through the private repository `matt-azar/skyrise-notes`, so `scripts/notes` shows those from every computer Matt plays on. Never commit them here: this repository is public.
 - Everything only dev mode needs goes in `game/dev/`, loaded by name through `Game._add_tool`, so an export can leave the folder out.
 
 ## Floors

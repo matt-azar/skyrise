@@ -42,6 +42,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_interface()
 	_show_mode()
+	store.sync()
 
 
 func _input(event: InputEvent) -> void:
@@ -68,7 +69,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if mode == Mode.POINTING:
+	# Testing every building is slow, so point ten times a second.
+	if mode == Mode.POINTING and Engine.get_physics_frames() % 6 == 0:
 		_look()
 
 
@@ -128,6 +130,7 @@ func save() -> void:
 	else:
 		_draft["edited"] = Time.get_datetime_string_from_system(true) + "Z"
 	var saved := store.write(_draft)
+	store.sync()
 	var id: String = _draft.id
 	cancel()
 	_flash("Saved note %s" % id if saved else "Could not save the note")
@@ -137,6 +140,7 @@ func save() -> void:
 func delete() -> void:
 	_draft["status"] = "deleted"
 	store.write(_draft)
+	store.sync()
 	var id: String = _draft.id
 	cancel()
 	_flash("Deleted note %s" % id)

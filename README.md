@@ -33,7 +33,7 @@ The game saves by itself on arrival at a floor, every 30 seconds and when you qu
 2. Click, type what should change and press Enter.
 3. Press N again to see your open notes pinned in place. Click one to edit or delete it.
 
-At a computer, press **F1** instead and point with the mouse. Notes are saved in `dev_notes/` on that computer, with pictures. Git ignores that folder because this repository is public.
+At a computer, press **F1** instead and point with the mouse. Notes are saved in `dev_notes/` with pictures, and git ignores that folder because this repository is public. They sync between computers by themselves through a private repository, which needs [gh](https://cli.github.com) signed in.
 
 ## Work on it
 

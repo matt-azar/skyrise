@@ -3,7 +3,8 @@ extends RefCounted
 ## Dev notes on disk, one folder each: note.json, marked.jpg and clean.jpg.
 ##
 ## They live in dev_notes/ in the project, which git ignores because the
-## repository is public. scripts/notes reads the same files.
+## repository is public. scripts/notes reads the same files and syncs them
+## privately with Matt's other computers.
 
 var directory := "res://dev_notes"
 
@@ -12,6 +13,12 @@ func _init() -> void:
 	if Args.has("save-dir"): # Automated runs keep out of the real notes.
 		directory = Args.value("save-dir").path_join("dev_notes")
 	directory = ProjectSettings.globalize_path(directory)
+
+
+## Exchanges notes with the other computers in the background.
+func sync() -> void:
+	if not Args.has("save-dir"):
+		OS.create_process(ProjectSettings.globalize_path("res://scripts/notes"), ["sync"])
 
 
 ## Every note, oldest first.
