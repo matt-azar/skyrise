@@ -13,6 +13,7 @@ var _listened := 0
 func _ready() -> void:
 	_fill_jars()
 	_fill_books()
+	ShopKit.hide_far(self)
 	words("SHELLS AND BOOKS", 0.05, Vector3(0, 1.825, 0.215), Color("d9b46a"), "deco")
 	for i: int in 4:
 		handle("Take a shell", Vector3(0.24, 0.3, 0.26), Vector3(-0.72 + i * 0.48, 1.15, 0), _take.bind(i))
@@ -25,14 +26,14 @@ static func shell(kind: int, fine := false) -> ArrayMesh:
 	var key := kind + (10 if fine else 0)
 	if _shapes.has(key):
 		return _shapes[key]
-	var mesh := ShopMesh.new()
+	var mesh := ShopMesh.rough(1.0 if fine else 0.65)
 	var color := Color(String(SHELLS[kind][1]))
 	match kind:
 		0, 1: # A coil that grows as it winds.
 			var path: Array[Vector3] = []
 			var girths: Array[Vector2] = []
 			var turns := 3.2 if kind == 0 else 2.6
-			var steps := 34 if fine else 20
+			var steps := 34 if fine else 15
 			for i: int in steps:
 				var part_way := float(i) / (steps - 1)
 				var big := pow(part_way, 1.5) * 0.026 + 0.0012
@@ -68,11 +69,11 @@ func _fill_jars() -> void:
 		var many := MultiMesh.new()
 		many.transform_format = MultiMesh.TRANSFORM_3D
 		many.mesh = shell(i)
-		many.instance_count = 16
-		for j: int in 16:
+		many.instance_count = 13
+		for j: int in 13:
 			var way := j * 2.4
 			var off := 0.064 * sqrt(fmod(j * 0.37, 1.0))
-			many.set_instance_transform(j, ShopKit.place(Vector3(x + cos(way) * off, 1.012 + (j / 16.0) * 0.14, sin(way) * off), Vector3(j * 1.3, j * 2.1, j * 0.7), 0.85))
+			many.set_instance_transform(j, ShopKit.place(Vector3(x + cos(way) * off, 1.012 + (j / 13.0) * 0.14, sin(way) * off), Vector3(j * 1.3, j * 2.1, j * 0.7), 0.85))
 		var node := MultiMeshInstance3D.new()
 		node.multimesh = many
 		node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC

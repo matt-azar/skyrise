@@ -57,7 +57,7 @@ func _build_urn() -> void:
 	knobs.block(Vector3(0.4, 0.008, 0.12), Vector3(-0.5, 1.034, 0.18), Color("2a2622")) # Drip tray.
 	part(knobs.commit(ShopMesh.finish(0.3)), Vector3.ZERO)
 	for tap: Array in TAPS:
-		words(String(tap[0]).to_upper(), 0.017, Vector3(float(tap[1]), 1.285, 0.142), Color("3a2410"), "bold")
+		words(String(tap[0]).to_upper(), 0.017, Vector3(float(tap[1]), 1.285, 0.142), Color("f4ead0"), "bold")
 	_stream = cylinder(0.0035, 0.09, Vector3(0, 1.12, 0.178), "#4a2412 r0.1")
 	_stream.hide()
 	_hiss = loop("loop_soda", URN + Vector3(0, 0.2, 0.2), -16.0, 8.0)

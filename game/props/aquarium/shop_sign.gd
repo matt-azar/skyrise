@@ -47,7 +47,7 @@ func _draw_animal(on: Control) -> void:
 	on.draw_rect(Rect2(26, 26, wide - 52, tall - 52), Color(BRASS, 0.7), false, 3.0)
 	ShopPrint.write(on, str(int(facts.number)), Vector2(56, 44), 46, BRASS, "deco")
 	var depth := String(SeaLife._file("signs").depths.get(species, ""))
-	var long := Lettering.font("sign").get_string_size(depth, HORIZONTAL_ALIGNMENT_LEFT, -1, 36).x
+	var long := ShopPrint.font("sign").get_string_size(depth, HORIZONTAL_ALIGNMENT_LEFT, -1, 36).x
 	ShopPrint.write(on, depth, Vector2(wide - 56 - long, 52), 36, BRASS)
 	if nameless:
 		return

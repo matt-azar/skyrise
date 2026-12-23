@@ -18,13 +18,12 @@ var _paper: StandardMaterial3D
 var _sheet: SubViewport
 var _view: Control
 var _left := 0.0
-var _fresh := 4 # Frames to draw again: letters used for the first time come out as blocks.
 var _tick := 0.0
 var _wait := 60.0
 
 
 func _ready() -> void:
-	words("TODAY", 0.11, Vector3(0, 0.64, 0.068), Color("2a1a08"), "deco")
+	words("TODAY", 0.11, Vector3(0, 0.64, 0.068), Color("f4ead0"), "deco")
 	_paper = ShopPrint.paper(0.55, 0.5)
 	_paper.emission_energy_multiplier = 0.55
 	var face := ShopKit.sheet(Vector2(1.48, 1.003), _paper)
@@ -52,10 +51,6 @@ func _flip() -> void:
 
 
 func _process(delta: float) -> void:
-	if _fresh > 0:
-		_fresh -= 1
-		_view.queue_redraw()
-		_sheet.render_target_update_mode = SubViewport.UPDATE_ONCE
 	if _left <= 0.0:
 		var camera := get_viewport().get_camera_3d()
 		if camera != null and camera.global_position.distance_squared_to(global_position) < 60.0:
@@ -82,7 +77,7 @@ func _letter(row: int, column: int) -> String:
 
 func _draw_board(on: Control) -> void:
 	var cell := Vector2(DOTS.x / (COLUMNS + 1.0), DOTS.y / (ROWS + 0.4))
-	var face := Lettering.font("typed")
+	var face := ShopPrint.font("typed")
 	for row: int in ROWS:
 		for column: int in COLUMNS:
 			var at := Vector2((column + 0.5) * cell.x, (row + 0.2) * cell.y)

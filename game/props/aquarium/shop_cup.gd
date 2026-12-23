@@ -37,7 +37,7 @@ func _init(drink := "") -> void:
 static func china_mesh() -> ArrayMesh:
 	if _china != null:
 		return _china
-	var mesh := ShopMesh.new()
+	var mesh := ShopMesh.rough(0.5)
 	var white := Color("e9e2ce")
 	mesh.turned([Vector2(0.018, 0), Vector2(0.021, 0.006), Vector2(0.032, 0.022), Vector2(0.038, 0.062), Vector2(0.0395, 0.066), Vector2(0.0365, 0.065), Vector2(0.0305, 0.024), Vector2(0.018, 0.009), Vector2(0, 0.008)], Vector3.ZERO, white, 22)
 	mesh.turned([Vector2(0.0365, 0.05), Vector2(0.0382, 0.052), Vector2(0.0385, 0.0565), Vector2(0.0378, 0.058)], Vector3.ZERO, Color("1f5a52"), 22)

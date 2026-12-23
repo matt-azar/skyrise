@@ -32,7 +32,7 @@ func _squeeze(player: Player) -> void:
 
 static func shape(kind: String) -> ArrayMesh:
 	if not _made.has(kind):
-		var mesh := ShopMesh.new()
+		var mesh := ShopMesh.rough(0.64)
 		match kind:
 			"octopus":
 				_octopus(mesh)

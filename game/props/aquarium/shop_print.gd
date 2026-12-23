@@ -3,6 +3,8 @@ class_name ShopPrint
 ## calm from far away. Signs, cards and postcards use it.
 
 static var _queue := 0
+## Kept, because letters turn into blocks if their font is let go too soon.
+static var _fonts: Dictionary[String, Font] = {}
 
 
 ## A printed material, lit a little from inside so words can be read. It is
@@ -38,14 +40,9 @@ static func onto(material: StandardMaterial3D, page: Control, home: Node) -> voi
 	_queue -= 1
 	if not is_instance_valid(sheet) or not sheet.is_inside_tree():
 		return
-	# Drawn again, because letters used for the first time come out as blocks.
-	for i: int in 2:
-		page.queue_redraw()
-		sheet.render_target_update_mode = SubViewport.UPDATE_ONCE
-		await RenderingServer.frame_post_draw
-		await RenderingServer.frame_post_draw
-		if not is_instance_valid(sheet) or not sheet.is_inside_tree():
-			return
+	sheet.render_target_update_mode = SubViewport.UPDATE_ONCE
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
 	if not is_instance_valid(sheet) or not sheet.is_inside_tree():
 		return
 	var image := sheet.get_texture().get_image()
@@ -60,6 +57,12 @@ static func onto(material: StandardMaterial3D, page: Control, home: Node) -> voi
 		material.emission_energy_multiplier = float(material.get_meta(&"glow"))
 
 
+static func font(id: String) -> Font:
+	if not _fonts.has(id):
+		_fonts[id] = Lettering.font(id)
+	return _fonts[id]
+
+
 ## A page whose drawing is done by `draw`, which gets the page itself.
 static func page(size: Vector2, back: Color, draw: Callable) -> Control:
 	var made := ColorRect.new()
@@ -70,8 +73,8 @@ static func page(size: Vector2, back: Color, draw: Callable) -> Control:
 
 
 ## Words on a page. `at` is the top left corner, or the top middle if `center`.
-static func write(on: CanvasItem, text: String, at: Vector2, points: int, color: Color, font := "sign", center := false, width := -1.0) -> float:
-	var face := Lettering.font(font)
+static func write(on: CanvasItem, text: String, at: Vector2, points: int, color: Color, typeface := "sign", center := false, width := -1.0) -> float:
+	var face := font(typeface)
 	var align := HORIZONTAL_ALIGNMENT_CENTER if center else HORIZONTAL_ALIGNMENT_LEFT
 	if width <= 0.0:
 		var long := face.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x

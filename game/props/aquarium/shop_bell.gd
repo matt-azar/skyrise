@@ -14,7 +14,7 @@ func _ready() -> void:
 	for y: float in [-0.165, -0.06]:
 		mesh.turned(_band(y), Vector3(0, y, 0), Color("e6b870"), 32)
 	part(mesh.commit(ShopMesh.finish(0.2, 1.0)), Vector3.ZERO, _bell)
-	words("MARGUERITE  1931", 0.013, Vector3(0, -0.105, 0.0835), Color("7a5426"), "serif_bold", _bell).rotation.x = -0.22
+	words("MARGUERITE\n1931", 0.0095, Vector3(0, -0.105, 0.0875), Color("2a1808"), "serif_bold", _bell).rotation.x = -0.22
 	_clapper = pivot(Vector3(0, -0.03, 0), _bell)
 	var tongue := ShopMesh.new()
 	tongue.rod([Vector3.ZERO, Vector3(0, -0.15, 0)], 0.005, Color("3a3a36"), 6)

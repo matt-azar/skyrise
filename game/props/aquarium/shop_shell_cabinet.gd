@@ -18,6 +18,7 @@ func _ready() -> void:
 		_fill(i, drawer.tray)
 		drawer.slide(false, true)
 		_drawers.append(drawer)
+	ShopKit.hide_far(self)
 
 
 func _lay_out_shells() -> void:
@@ -28,7 +29,7 @@ func _lay_out_shells() -> void:
 		many.instance_count = 10
 		for i: int in 10:
 			var size := 0.62 + 0.05 * i
-			many.set_instance_transform(i, ShopKit.place(Vector3(-0.6 + (i % 5) * 0.066 + (kind % 2) * 0.68 + 0.03, 0.962, -0.17 + (i / 5) * 0.095 + (kind / 2) * 0.2), Vector3(-PI / 2.0 if kind == 2 else 0.0, i * 0.4, 0), size))
+			many.set_instance_transform(i, ShopKit.place(Vector3(-0.6 + (i % 5) * 0.066 + (kind % 2) * 0.68 + 0.03, 0.962, -0.17 + (i / 5) * 0.095 + (kind / 2) * 0.2), Vector3(-PI / 2.0 if kind == 2 else 0.0, 0.0 if kind == 2 else i * 0.4, 0), size * (0.78 if kind == 2 else 1.0)))
 		var node := MultiMeshInstance3D.new()
 		node.multimesh = many
 		node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
@@ -42,7 +43,7 @@ func _lay_out_shells() -> void:
 
 
 func _fill(i: int, tray: Node3D) -> void:
-	var mesh := ShopMesh.new()
+	var mesh := ShopMesh.rough(0.55)
 	match i:
 		0:
 			for j: int in 18:

@@ -5,7 +5,7 @@ const COVERS: Array[String] = ["green_turtle", "moon_jelly", "sand_tiger", "octo
 
 
 func _ready() -> void:
-	words("PLEASE TAKE ONE", 0.045, Vector3(0, 1.665, -0.08), Color("2a1a08"), "deco")
+	words("PLEASE TAKE ONE", 0.045, Vector3(0, 1.665, -0.08), Color("f4ead0"), "deco")
 	var paper := ShopPrint.paper(0.12)
 	var list: Array[Array] = []
 	var back := ShopMesh.new()

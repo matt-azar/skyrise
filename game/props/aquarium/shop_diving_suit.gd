@@ -15,7 +15,7 @@ func _ready() -> void:
 	cloth.limb([Vector3(0, 0.88, 0), Vector3(0, 0.98, 0), Vector3(0, 1.1, 0.005), Vector3(0, 1.28, 0.012), Vector3(0, 1.45, 0.0), Vector3(0, 1.56, -0.005)], [Vector2(0.17, 0.13), Vector2(0.21, 0.155), Vector2(0.2, 0.15), Vector2(0.235, 0.165), Vector2(0.225, 0.15), Vector2(0.14, 0.12)] as Array[Vector2], worn, 18, Vector3.RIGHT, tan)
 	for side: float in [-1.0, 1.0]:
 		var leg: Array[Vector3] = [Vector3(side * 0.09, 0.95, 0), Vector3(side * 0.115, 0.8, 0.01), Vector3(side * 0.13, 0.62, 0.025), Vector3(side * 0.135, 0.55, 0.03), Vector3(side * 0.14, 0.38, 0.01), Vector3(side * 0.145, 0.27, 0.0)]
-		cloth.limb(leg, [Vector2(0.095, 0.11), Vector2(0.105, 0.115), Vector2(0.088, 0.095), Vector2(0.094, 0.1), Vector2(0.085, 0.092), Vector2(0.07, 0.075)] as Array[Vector2], tan, 13, Vector3.RIGHT, worn)
+		cloth.limb(leg, [Vector2(0.105, 0.12), Vector2(0.122, 0.13), Vector2(0.1, 0.105), Vector2(0.114, 0.12), Vector2(0.108, 0.115), Vector2(0.078, 0.084)] as Array[Vector2], tan, 13, Vector3.RIGHT, worn)
 		var arm: Array[Vector3] = [Vector3(side * 0.19, 1.47, 0), Vector3(side * 0.28, 1.36, 0.01), Vector3(side * 0.33, 1.2, 0.035), Vector3(side * 0.34, 1.12, 0.055), Vector3(side * 0.34, 0.98, 0.1), Vector3(side * 0.335, 0.92, 0.12)]
 		cloth.limb(arm, [Vector2(0.08, 0.09), Vector2(0.078, 0.085), Vector2(0.066, 0.07), Vector2(0.072, 0.074), Vector2(0.06, 0.062), Vector2(0.046, 0.048)] as Array[Vector2], tan, 12, Vector3(0, 0, 1), worn)
 		for y: float in [0.6, 0.42]: # Creases.
@@ -62,7 +62,7 @@ func _build_helmet() -> void:
 	for window: Array in [[0.0, 0.0, 0.062], [1.42, 0.02, 0.05], [-1.42, 0.02, 0.05]]:
 		var out := Basis(Vector3.UP, float(window[0])) * Basis(Vector3.RIGHT, -0.05)
 		var size := float(window[2])
-		var at := HEAD + out * Vector3(0, float(window[1]), 0.128)
+		var at := HEAD + out * Vector3(0, float(window[1]), 0.146)
 		var frame := Transform3D(out * Basis(Vector3.RIGHT, PI / 2.0), at)
 		metal.add(Shapes.lathe(PackedVector2Array([Vector2(size * 1.25, 0), Vector2(size * 1.25, 0.03), Vector2(size * 1.16, 0.038), Vector2(size, 0.036), Vector2(size, 0.012)]), null, 24), frame, brass)
 		metal.add(Shapes.lathe(PackedVector2Array([Vector2(size, 0.014), Vector2(0, 0.02)]), null, 20), frame, Color("0a1416"))

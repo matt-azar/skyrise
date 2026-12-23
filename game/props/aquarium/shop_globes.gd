@@ -19,12 +19,13 @@ func _ready() -> void:
 		var globe := make_globe(i)
 		spot.add_child(globe)
 		handle("Pick up the sea globe", Vector3(0.15, 0.17, 0.15), Vector3(0, 0.08, 0), _take.bind(i, spot), spot)
+	ShopKit.hide_far(self)
 
 
 static func make_globe(kind: int) -> Node3D:
 	var root := Node3D.new()
 	root.scale = Vector3.ONE * SIZE
-	var mesh := ShopMesh.new()
+	var mesh := ShopMesh.rough(0.75)
 	mesh.turned([Vector2(0.046, 0), Vector2(0.048, 0.004), Vector2(0.044, 0.01), Vector2(0.036, 0.022), Vector2(0.038, 0.027), Vector2(0, 0.027)], Vector3.ZERO, Color("4a2e1c"), 24)
 	mesh.turned([Vector2(0.0372, 0.0205), Vector2(0.0392, 0.024), Vector2(0.0385, 0.0275)], Vector3.ZERO, Color("d9a45a"), 24)
 	mesh.ball(Vector3(0.07, 0.014, 0.07), Vector3(0, 0.032, 0), Color("cfc08c"), Vector3.ZERO, 16)
@@ -60,8 +61,8 @@ static func make_globe(kind: int) -> Node3D:
 		_balls = SphereMesh.new()
 		_balls.radius = 0.045
 		_balls.height = 0.09
-		_balls.radial_segments = 24
-		_balls.rings = 12
+		_balls.radial_segments = 18
+		_balls.rings = 9
 	var water := MeshInstance3D.new()
 	water.name = "Water"
 	water.mesh = _balls

@@ -3,12 +3,12 @@
 		"name": "visitors' book", "style": "letter", "size": [0.36, 0.25],
 		"pages": [[
 			{"title": "Visitors", "points": 44}, {"line": true},
-			{"hand": "Lovely. The turtle remembered us.   - The Hales", "points": 36},
-			{"hand": "Second visit. Same as the first.   - R.", "points": 36},
-			{"hand": "We counted 25.   - Class 4B", "points": 36, "color": "7a2f1c"},
-			{"hand": "Third visit. Same as the first.   - R.", "points": 36},
-			{"hand": "Very quiet. Nobody hurried us.   - D. Marsh", "points": 36, "color": "2c4a3a"},
-			{"hand": "Thank you for finding my coat.", "points": 36, "color": "2a2622"}
+			{"hand": "Lovely. The turtle remembered us.   - The Hales", "points": 33},
+			{"hand": "Second visit. Same as the first.   - R.", "points": 33},
+			{"hand": "We counted 25.   - Class 4B", "points": 33, "color": "7a2f1c"},
+			{"hand": "Third visit. Same as the first.   - R.", "points": 33},
+			{"hand": "Very quiet. Nobody hurried us.   - D. Marsh", "points": 33, "color": "2c4a3a"},
+			{"hand": "Thank you for finding my coat.", "points": 33, "color": "2a2622"}
 		]]
 	},
 	"leaflet": {
@@ -52,8 +52,8 @@
 	"card_whale": {
 		"name": "written postcard", "style": "letter", "size": [0.15, 0.1],
 		"pages": [[{"picture": "card_whale"}], [
-			{"hand": "Dear you,", "points": 44},
-			{"hand": "The weather is the same at every depth. I have been to look at the Well and am still deciding. They keep your coat for you. The whale has no name either. Come down when you get this.", "points": 44},
+			{"hand": "Dear you,", "points": 39},
+			{"hand": "The weather is the same at every depth. I have been to look at the Well and am still deciding. They keep your coat for you. The whale has no name either. Come down when you get this.", "points": 39},
 			{"small": "No stamp. It was in the rack.", "center": true}
 		]]
 	},

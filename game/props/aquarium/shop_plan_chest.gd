@@ -33,6 +33,7 @@ func _ready() -> void:
 					sound("aquarium_drip", Vector3(0, -2, 0.4), -10.0, 0.6), drawer.tray)
 		drawer.slide(false, true)
 		_drawers.append(drawer)
+	ShopKit.hide_far(self)
 
 
 func capture() -> Variant:

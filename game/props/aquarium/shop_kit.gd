@@ -36,6 +36,15 @@ static func sheets(list: Array[Array], material: Material) -> ArrayMesh:
 	return mesh
 
 
+## Leaves out what a script made for a prop when it is far away. The prop's own
+## boxes stay.
+static func hide_far(prop: Node3D, meters := 15.0) -> void:
+	for node: Node in prop.find_children("*", "GeometryInstance3D", true, false):
+		if node.name != &"Model":
+			(node as GeometryInstance3D).visibility_range_end = meters
+			(node as GeometryInstance3D).visibility_range_end_margin = 1.0
+
+
 static func sheet(size: Vector2, material: Material) -> MeshInstance3D:
 	var quad := QuadMesh.new()
 	quad.size = size

@@ -15,7 +15,7 @@ var _swaying := false
 
 func _ready() -> void:
 	_hung = pivot(Vector3(0, CEILING, 0))
-	var mesh := ShopMesh.new()
+	var mesh := ShopMesh.rough(0.62)
 	_backbone(mesh)
 	_ribs(mesh)
 	_skull(mesh)

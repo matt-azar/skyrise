@@ -3,6 +3,9 @@ extends RefCounted
 ## Gathers many colored shapes into one mesh, so a toy, a jar shelf or a whole
 ## skeleton is a single draw.
 
+## Below 1, rounds are made with fewer sides, for small things in numbers.
+var detail := 1.0
+
 var _points := PackedVector3Array()
 var _normals := PackedVector3Array()
 var _colors := PackedColorArray()
@@ -45,6 +48,7 @@ func add(mesh: Mesh, at: Transform3D, color: Color) -> ShopMesh:
 
 ## An ellipsoid.
 func ball(size: Vector3, at: Vector3, color: Color, turn := Vector3.ZERO, segments := 14) -> ShopMesh:
+	segments = maxi(roundi(segments * detail), 6)
 	if not _balls.has(segments):
 		_balls[segments] = Shapes.sphere(Vector3.ONE, null, segments)
 	return add(_balls[segments], Transform3D(Basis.from_euler(turn) * Basis.from_scale(size), at), color)
@@ -61,7 +65,7 @@ func block(size: Vector3, at: Vector3, color: Color, turn := Vector3.ZERO) -> Sh
 
 
 func turned(outline: Array[Vector2], at: Vector3, color: Color, segments := 16, turn := Vector3.ZERO) -> ShopMesh:
-	return add(Shapes.lathe(PackedVector2Array(outline), null, segments), Transform3D(Basis.from_euler(turn), at), color)
+	return add(Shapes.lathe(PackedVector2Array(outline), null, maxi(roundi(segments * detail), 5)), Transform3D(Basis.from_euler(turn), at), color)
 
 
 func cut(outline: PackedVector2Array, depth: float, at: Transform3D, color: Color) -> ShopMesh:
@@ -72,6 +76,7 @@ func cut(outline: PackedVector2Array, depth: float, at: Transform3D, color: Colo
 ## `girths` holds [half width, half height] for each point, and `side` is the
 ## way the width goes at the start.
 func limb(path: Array[Vector3], girths: Array[Vector2], color: Color, sides := 8, side := Vector3.ZERO, tip := Color.TRANSPARENT) -> ShopMesh:
+	sides = maxi(roundi(sides * detail), 4)
 	var count := path.size()
 	var rings: Array[PackedVector3Array] = []
 	var ways: Array[PackedVector3Array] = []
@@ -123,6 +128,13 @@ func limb(path: Array[Vector3], girths: Array[Vector2], color: Color, sides := 8
 	_normals.append_array(normals)
 	_colors.append_array(colors)
 	return self
+
+
+## For many small things of one kind.
+static func rough(new_detail: float) -> ShopMesh:
+	var made := ShopMesh.new()
+	made.detail = new_detail
+	return made
 
 
 ## Everything another one holds, moved.

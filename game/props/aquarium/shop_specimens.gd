@@ -14,9 +14,9 @@ var _numbers: Array[String] = []
 
 
 func _ready() -> void:
-	var glass := ShopMesh.new()
-	var lids := ShopMesh.new()
-	var inside := ShopMesh.new()
+	var glass := ShopMesh.rough(0.55)
+	var lids := ShopMesh.rough(0.5)
+	var inside := ShopMesh.rough(0.42)
 	var list: Array[Array] = []
 	_labels = ShopPrint.paper(0.1)
 	var random := RandomNumberGenerator.new()
@@ -50,6 +50,7 @@ func _ready() -> void:
 	ShopPrint.onto(_labels, ShopPrint.page(Vector2(GRID) * Vector2(170, 96), Color("e6dcc0"), func(on: Control) -> void:
 		for i: int in _numbers.size():
 			_draw_label(on, _numbers[i], Rect2(Vector2(_cell(i).position.x, _cell(i).position.y) * on.size, _cell(i).size * on.size))), self)
+	ShopKit.hide_far(self)
 
 
 func _loose_at(place: int) -> int:
