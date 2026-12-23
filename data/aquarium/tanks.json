@@ -58,7 +58,7 @@
 	},
 	"well": {
 		"name": "The Well", "from": [11.0, -46.0, -13.0], "to": [17.0, 3.65, -7.6],
-		"glass": [], "color": "#04222e", "murk": 0.12, "light": "#bfe6f2", "power": 0.8, "caustics": 0.3,
+		"glass": [], "open": ["north", "south", "east", "west"], "color": "#0a3a48", "murk": 0.11, "gloom": 0.12, "light": "#bfe6f2", "power": 0.8, "caustics": 0.3,
 		"scenery": "", "glow_at": [], "food": ["squid", "sardines"], "shoals": []
 	}
 }

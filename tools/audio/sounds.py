@@ -133,6 +133,69 @@ def loop_muzak():
     return band(echo_loop(x, 1.6, 0.35, 2600), 220, 4200)
 
 
+# Aquarium: well
+
+def under(x, high=900, seconds=2.2, wet=0.9):
+    """As heard through a lot of water."""
+    return band(room(band(x, high=high), seconds, wet, high), 25)
+
+
+def loop_aquarium_well_winch():
+    t = times(4)
+    hum = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((48, 1), (96, 0.6), (144, 0.35), (192, 0.12))) * (0.85 + 0.15 * np.sin(2 * np.pi * 3 * t))
+    teeth = play(lambda n, s, l: ring(n, METAL, 0.12, 0.05) * l, [(i * 0.5, 620 + 40 * (i % 3), 0.2, 0.16 + 0.06 * (i % 4 == 0)) for i in range(32)], 240, 16)[: len(t)]
+    return hum * 0.45 + teeth + seamless(band(noise(5), 200, 900), 1.0)[: len(t)] * 0.12
+
+
+def loop_aquarium_well_deep():
+    t = times(16)
+    x = sum(np.sin(2 * np.pi * f * t + 3 * np.sin(2 * np.pi * k * t / 16)) * a for f, a, k in ((36, 1, 1), (54.5, 0.5, 2), (72.25, 0.25, 3), (108.5, 0.08, 1)))
+    x *= 0.7 + 0.3 * np.sin(2 * np.pi * 2 * t / 16)
+    wash = seamless(band(noise(18), 60, 420), 2.0) * (0.6 + 0.4 * np.sin(2 * np.pi * 3 * t / 16 + 1))
+    return x * 0.4 + wash * 0.9
+
+
+def aquarium_well_creak():
+    n = 2.6
+    pitch = slide(92, 61, n, 0.6) * (1 + 0.05 * band(noise(n), high=6) * 30)
+    x = sum(sine(pitch * k, n) / k for k in (1, 2.03, 3.1, 4.4)) * (0.35 + 0.65 * np.abs(band(noise(n), high=9)) * 40).clip(0, 1.4)
+    return under(shape(x, 0.5, 1.2), 700)
+
+
+def aquarium_well_knock():
+    one = mix(1.2, (0, decay(sine(slide(95, 58, 0.5, 0.4), 0.5), 0.35), 1), (0, decay(band(noise(0.08), 100, 700), 0.05), 0.5), (0.01, ring(148, METAL, 0.8), 0.18))
+    return under(mix(4.6, (0, one, 0.9), (1.25, one, 1), (2.6, one, 0.8)), 800)
+
+
+def aquarium_well_tap():
+    return under(mix(0.7, (0, ring(410, GLASS, 0.3), 0.6), (0, decay(band(noise(0.05), 300, 1200), 0.03), 0.6)), 1500, 1.0, 0.5)
+
+
+def aquarium_well_splash():
+    x = decay(band(noise(1.6), 250, 2600), 0.9, 0.03) * (0.6 + 6 * np.abs(band(noise(1.6), high=18)))
+    drops = [(0.3 + 1.1 * dice.random(), decay(sine(slide(500 + 500 * dice.random(), 1100, 0.06), 0.06), 0.04), 0.25) for _ in range(12)]
+    return room(mix(2.0, (0, x, 0.8), (0, decay(sine(slide(170, 60, 0.4), 0.4), 0.3), 0.7), *drops), 1.4, 0.35)
+
+
+def aquarium_well_drip():
+    drop = lambda f: decay(sine(slide(f, f * 1.9, 0.09), 0.09), 0.06)
+    return room(mix(1.6, (0, drop(520), 0.8), (0.42, drop(640), 0.6), (0.7, drop(480), 0.7), (1.2, drop(560), 0.4)), 1.4, 0.5)
+
+
+def aquarium_well_song():
+    """Something long, going by. It bends down, and then almost answers itself."""
+    n = 8.0
+    t = times(n)
+    pitch = 58 + 22 * np.exp(-((t - 1.6) / 1.1) ** 2) - 9 * np.clip((t - 4.2) / 3, 0, 1) + 0.8 * np.sin(2 * np.pi * 3.1 * t)
+    x = sum(sine(pitch * k, n) * a for k, a in ((1, 1), (2, 0.5), (3, 0.28), (4.01, 0.12), (6.02, 0.05)))
+    swell = np.exp(-((t - 2.0) / 1.3) ** 2) + 0.75 * np.exp(-((t - 5.4) / 1.2) ** 2)
+    return under(x * swell, 600, 3.0, 1.2)
+
+
+def aquarium_well_stop():
+    return under(mix(1.6, (0, decay(sine(slide(120, 42, 0.5, 0.5), 0.5), 0.45), 1), (0, ring(230, METAL, 1.0), 0.4), (0.18, ring(180, METAL, 0.9), 0.25)), 1200, 1.6, 0.5)
+
+
 SHORT = 0.7
 QUIET = {"loop_muzak": 0.5, "loop_freezer": 0.4}
 
@@ -140,7 +203,7 @@ QUIET = {"loop_muzak": 0.5, "loop_freezer": 0.4}
 def main():
     wanted = sys.argv[1:]
     here = [name for name, made in globals().items() if callable(made) and getattr(made, "__module__", "") == "__main__"
-            and name != "main"]
+            and name not in ("main", "under")]
     for name in here:
         if (wanted and name in wanted) or (not wanted and not (OUT / f"{name}.ogg").exists()):
             save(name, globals()[name](), QUIET.get(name, SHORT))

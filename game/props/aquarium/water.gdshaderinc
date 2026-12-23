@@ -11,6 +11,7 @@ uniform float murk = 0.1; // How much is lost for each meter.
 uniform vec3 light_color : source_color = vec3(1.0);
 uniform float light_power = 1.0;
 uniform float caustics = 0.5;
+uniform float gloom = 0.0; // How much darker the water itself gets for each meter down.
 uniform float glow = 0.0; // 0 to 1, for things that shine by themselves in the dark.
 uniform vec4 lamp = vec4(0.0); // Where a lamp under water is, and how far it reaches.
 uniform vec3 lamp_color : source_color = vec3(0.0);
@@ -63,5 +64,6 @@ vec3 underwater(vec3 color, vec3 normal, vec3 world, vec3 camera, vec3 shine) {
 	// Water is brighter near the surface, where the light comes in.
 	float height = clamp((mix(camera.y, world.y, 0.7) - box_min.y) / max(min(box_max.y - box_min.y, 6.0), 0.1) , 0.0, 1.0);
 	vec3 scatter = water_color * light_color * light_power * mix(0.45, 1.25, height);
+	scatter *= exp(-gloom * max(box_max.y - mix(camera.y, world.y, 0.35), 0.0));
 	return (color * light + shine) * kept + scatter * (1.0 - exp(-murk * 1.7 * water));
 }
