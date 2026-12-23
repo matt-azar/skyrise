@@ -119,6 +119,30 @@ art/sounds/office80_tube_tear.ogg,Made by tools/audio/sounds.py,Made for Skyrise
 art/sounds/office80_tube_pencil.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_office80_tube_run.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_office80_mail_cart.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_blinds.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_brew.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_fan.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_toaster.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_blinds_stop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_bump.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_button.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_can.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_ceramic.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_chew.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_coin.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_coin_return.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_glug.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_pour.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_punch.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_scale.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_scoop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_slats.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_spiral.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_thump.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_tick.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_toaster_down.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_toaster_pop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_wrapper.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/voices/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
 art/sounds/piano/grand_*.ogg,"VCSL: Grand Piano, Steinway B",https://github.com/sgossner/VCSL/tree/master/Chordophones/Zithers/Grand%20Piano%2C%20Steinway%20B,Versilian Studios,CC0
 art/sounds/piano/upright_*.ogg,"VCSL: Upright Piano, Knight",https://github.com/sgossner/VCSL/tree/master/Chordophones/Zithers/Upright%20Piano%2C%20Knight,Versilian Studios,CC0
@@ -193,7 +217,6 @@ art/sounds/loop_office80_rewind.ogg,Made by tools/audio/sounds.py,Made for Skyri
 art/sounds/loop_office80_static.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_office80_strings.ogg,"Made by tools/audio/office80_music.py, an original tune",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_office80_tape.ogg,"Made by tools/audio/office80_music.py, an original tune",Made for Skyrise,Skyrise,Own work
-art/sounds/loop_office80_tape_run.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/office80_beep.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/office80_busy.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/office80_buzzer.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
@@ -215,7 +238,6 @@ art/sounds/office80_someone.ogg,Made by tools/audio/sounds.py,Made for Skyrise,S
 art/sounds/office80_tape_in.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/office80_tape_key.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/office80_tape_stop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
-art/sounds/office80_tick.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
-art/voices/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
 art/models/boombox/,boombox,https://polyhaven.com/a/boombox,Thomas Paul Mouilleron,CC0
 art/sounds/loop_office80_cassette_run.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_ratchet_tick.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work

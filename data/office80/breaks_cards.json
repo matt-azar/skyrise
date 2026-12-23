@@ -1,0 +1,377 @@
+{
+ "cards": [
+  {
+   "id": "dolores",
+   "name": "D. Quill",
+   "whose": "Dolores's",
+   "dept": "TYPING POOL",
+   "rack": "out",
+   "rows": [
+    [
+     "OCT 6",
+     "7:59 AM",
+     "5:01 PM"
+    ],
+    [
+     "OCT 7",
+     "7:59 AM",
+     "5:01 PM"
+    ],
+    [
+     "OCT 8",
+     "8:00 AM",
+     "5:00 PM"
+    ],
+    [
+     "OCT 9",
+     "7:59 AM",
+     "5:00 PM"
+    ],
+    [
+     "OCT 10",
+     "7:59 AM",
+     "5:01 PM"
+    ],
+    [
+     "OCT 13",
+     "8:01 AM",
+     "5:01 PM"
+    ],
+    [
+     "OCT 14",
+     "7:59 AM",
+     "5:00 PM"
+    ],
+    [
+     "OCT 15",
+     "8:01 AM",
+     "5:01 PM"
+    ],
+    [
+     "OCT 16",
+     "8:00 AM",
+     "5:00 PM"
+    ],
+    [
+     "OCT 17",
+     "7:59 AM",
+     "5:06 PM"
+    ]
+   ]
+  },
+  {
+   "id": "walt",
+   "name": "W. Pruitt",
+   "whose": "Walt's",
+   "dept": "ARCHIVE",
+   "rack": "out",
+   "rows": [
+    [
+     "OCT 6",
+     "7:45 AM",
+     "6:20 PM"
+    ],
+    [
+     "OCT 7",
+     "7:47 AM",
+     "6:24 PM"
+    ],
+    [
+     "OCT 8",
+     "7:45 AM",
+     "6:22 PM"
+    ],
+    [
+     "OCT 9",
+     "7:48 AM",
+     "6:24 PM"
+    ],
+    [
+     "OCT 10",
+     "7:50 AM",
+     "6:21 PM"
+    ],
+    [
+     "OCT 13",
+     "7:49 AM",
+     "6:26 PM"
+    ],
+    [
+     "OCT 14",
+     "7:55 AM",
+     "6:23 PM"
+    ],
+    [
+     "OCT 15",
+     "7:44 AM",
+     "6:23 PM"
+    ],
+    [
+     "OCT 16",
+     "7:54 AM",
+     "6:24 PM"
+    ],
+    [
+     "OCT 17",
+     "7:41 AM",
+     "5:06 PM"
+    ]
+   ],
+   "note": "Found her card in my box again. Put it back. W."
+  },
+  {
+   "id": "ines",
+   "name": "I. Okafor",
+   "whose": "Ines's",
+   "dept": "COMPUTER ROOM, NIGHTS",
+   "rack": "out",
+   "rows": [
+    [
+     "OCT 6",
+     "10:04 PM",
+     "6:02 AM"
+    ],
+    [
+     "OCT 7",
+     "10:04 PM",
+     "6:20 AM"
+    ],
+    [
+     "OCT 8",
+     "10:04 PM",
+     "6:18 AM"
+    ],
+    [
+     "OCT 9",
+     "10:03 PM",
+     "6:15 AM"
+    ],
+    [
+     "OCT 10",
+     "10:06 PM",
+     "6:11 AM"
+    ],
+    [
+     "OCT 13",
+     "10:06 PM",
+     "6:16 AM"
+    ],
+    [
+     "OCT 14",
+     "10:02 PM",
+     "6:09 AM"
+    ],
+    [
+     "OCT 15",
+     "10:04 PM",
+     "6:10 AM"
+    ],
+    [
+     "OCT 16",
+     "10:00 PM",
+     "6:04 AM"
+    ],
+    [
+     "OCT 17",
+     "4:58 PM",
+     "5:06 PM"
+    ]
+   ],
+   "note": "Came in early Friday. Don't know why."
+  },
+  {
+   "id": "gene",
+   "name": "G. Talley",
+   "whose": "Gene's",
+   "dept": "CLAIMS",
+   "rack": "out",
+   "rows": [
+    [
+     "OCT 6",
+     "8:23 AM",
+     "4:48 PM"
+    ],
+    [
+     "OCT 7",
+     "8:42 AM",
+     "4:45 PM"
+    ],
+    [
+     "OCT 8",
+     "8:38 AM",
+     "4:49 PM"
+    ],
+    [
+     "OCT 9",
+     "8:42 AM",
+     "4:48 PM"
+    ],
+    [
+     "OCT 10",
+     "8:44 AM",
+     "4:46 PM"
+    ],
+    [
+     "OCT 13",
+     "8:26 AM",
+     "4:51 PM"
+    ],
+    [
+     "OCT 14",
+     "8:28 AM",
+     "4:42 PM"
+    ],
+    [
+     "OCT 15",
+     "8:35 AM",
+     "4:44 PM"
+    ],
+    [
+     "OCT 16",
+     "8:42 AM",
+     "4:51 PM"
+    ],
+    [
+     "OCT 17",
+     "8:36 AM",
+     "5:06 PM"
+    ]
+   ]
+  },
+  {
+   "id": "marjorie",
+   "name": "M. Sloan",
+   "whose": "Marjorie's",
+   "dept": "RECEPTION",
+   "rack": "out",
+   "rows": [
+    [
+     "OCT 6",
+     "7:58 AM",
+     "5:02 PM"
+    ],
+    [
+     "OCT 7",
+     "7:59 AM",
+     "5:02 PM"
+    ],
+    [
+     "OCT 8",
+     "8:00 AM",
+     "5:01 PM"
+    ],
+    [
+     "OCT 9",
+     "7:59 AM",
+     "5:01 PM"
+    ],
+    [
+     "OCT 10",
+     "7:58 AM",
+     "5:01 PM"
+    ],
+    [
+     "OCT 13",
+     "7:59 AM",
+     "5:01 PM"
+    ],
+    [
+     "OCT 14",
+     "7:58 AM",
+     "5:02 PM"
+    ],
+    [
+     "OCT 15",
+     "7:58 AM",
+     "5:02 PM"
+    ],
+    [
+     "OCT 16",
+     "7:59 AM",
+     "5:01 PM"
+    ],
+    [
+     "OCT 17",
+     "7:58 AM",
+     "5:06 PM"
+    ]
+   ]
+  },
+  {
+   "id": "ivy",
+   "name": "Ivy",
+   "whose": "Ivy's",
+   "dept": "TEMP",
+   "rack": "in",
+   "rows": [
+    [
+     "OCT 6",
+     "7:41 AM",
+     ""
+    ],
+    [
+     "OCT 7",
+     "7:41 AM",
+     ""
+    ],
+    [
+     "OCT 8",
+     "7:40 AM",
+     ""
+    ],
+    [
+     "OCT 9",
+     "7:41 AM",
+     ""
+    ],
+    [
+     "OCT 10",
+     "7:41 AM",
+     ""
+    ],
+    [
+     "OCT 13",
+     "7:39 AM",
+     ""
+    ],
+    [
+     "OCT 14",
+     "7:41 AM",
+     ""
+    ],
+    [
+     "OCT 15",
+     "7:41 AM",
+     ""
+    ],
+    [
+     "OCT 16",
+     "7:41 AM",
+     ""
+    ],
+    [
+     "OCT 17",
+     "7:26 AM",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "you",
+   "name": "You",
+   "whose": "your",
+   "dept": "",
+   "rack": "out",
+   "rows": []
+  },
+  {
+   "id": "brandt",
+   "name": "H. Brandt",
+   "whose": "Mr. Brandt's",
+   "dept": "MANAGEMENT",
+   "rack": "out",
+   "rows": [],
+   "note": "Salaried. Do not make me a card. H.B."
+  }
+ ]
+}

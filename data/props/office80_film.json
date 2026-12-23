@@ -76,9 +76,9 @@
       {"size": [0.1, 0.042, 0.1], "at": [0.21, 1.432, -0.045], "material": "#99845f r0.85", "radius": 0.003, "turn": [0, -8, 0], "solid": false}
     ]},
     "office80_slide_projector": {"merge": true, "script": "res://game/props/office80/slide_projector.gd", "boxes": [
-      {"size": [0.62, 0.028, 0.5], "at": [0, 0.28, 0], "material": "walnut", "radius": 0.006, "solid": false},
+      {"size": [0.62, 0.028, 0.5], "at": [0, 0.28, 0], "material": "office80_walnut", "radius": 0.006, "solid": false},
       {"size": [0.64, 0.012, 0.52], "at": [0, 0.288, 0], "material": "#b08a44 r0.35 m1", "radius": 0.004, "solid": false},
-      {"size": [0.62, 0.028, 0.5], "at": [0, 0.8, 0], "material": "walnut", "radius": 0.006, "solid": false},
+      {"size": [0.62, 0.028, 0.5], "at": [0, 0.8, 0], "material": "office80_walnut", "radius": 0.006, "solid": false},
       {"size": [0.64, 0.012, 0.52], "at": [0, 0.808, 0], "material": "#b08a44 r0.35 m1", "radius": 0.004, "solid": false},
       {"size": [0.024, 0.74, 0.024], "at": [-0.29, 0.07, -0.23], "material": "chrome", "solid": false, "shape": "cylinder"},
       {"size": [0.05, 0.022, 0.05], "at": [-0.29, 0.014, -0.23], "material": "#1a1816 r0.35", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
@@ -128,7 +128,7 @@
       {"size": [0.27, 0.09, 0.27], "at": [-0.14, 0.308, 0], "material": "#8f7a58 r0.85", "radius": 0.004, "solid": false},
       {"size": [0.18, 0.035, 0.002], "at": [-0.14, 0.338, 0.136], "material": "#ece6d4 r0.9", "solid": false},
       {"size": [0.27, 0.085, 0.27], "at": [-0.13, 0.398, -0.01], "material": "#b5562a r0.7", "radius": 0.004, "turn": [0, 5, 0], "solid": false},
-      {"size": [0.2, 0.16, 0.2], "at": [0.17, 0.308, 0], "material": "walnut", "radius": 0.006, "solid": false},
+      {"size": [0.2, 0.16, 0.2], "at": [0.17, 0.308, 0], "material": "office80_walnut", "radius": 0.006, "solid": false},
       {"size": [0.17, 0.13, 0.006], "at": [0.17, 0.323, 0.1], "material": "#4a3a2c r0.95", "solid": false},
       {"size": [0.6, 0.01, 0.68], "at": [-0.12, 0.858, -0.16], "material": "#1a1816 r0.35", "radius": 0.005, "solid": false, "shape": "tube", "points": [[0, 0, 0], [-0.02, -0.02, -0.12], [-0.02, -0.5, -0.16], [-0.05, -0.82, -0.2], [-0.3, -0.822, -0.34]], "sides": 8},
       {"size": [0.64, 0.84, 0.52], "at": [0, 0, 0], "material": "none"},
