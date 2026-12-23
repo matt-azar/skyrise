@@ -8,6 +8,8 @@
     { "level": 1, "label": "L", "name": "Lobby", "floor": "lobby" },
     { "level": 3, "label": "3", "name": "Food Court", "floor": "food_court" },
     { "level": 12, "label": "12", "name": "Arcade", "floor": "arcade" },
+    { "level": 26, "label": "26", "name": "Vesper Mutual, 1986", "floor": "office80", "storey": 0 },
+    { "level": 27, "label": "27", "name": "Records Archive", "floor": "office80", "storey": 1 },
     { "level": 30, "label": "30", "name": "Corporate office", "floor": "office" }
   ]
 }
