@@ -473,6 +473,89 @@ def office80_carriage_stop():
 
 def office80_ladder_step():
     return mix(0.35, (0, ring(180, WOOD, 0.25), 1.0), (0.0, decay(band(noise(0.1), 200, 1800), 0.03), 0.5), (0.11, shape(sine(slide(520, 610, 0.12), 0.12) * band(noise(0.12), high=60) * 14, 0.03, 0.05), 0.12))
+# Office 1986: film
+
+def _click(pitch=1.0, body=180):
+    return mix(0.2, (0, decay(band(noise(0.06), 1500 * pitch, 7000), 0.012), 1), (0.004, decay(sine(body * pitch, 0.12), 0.04), 0.5), (0.03, decay(band(noise(0.05), 900, 4000), 0.012), 0.35))
+
+
+def _whir(seconds, low, high, tooth):
+    """A small motor and its gears, from one speed to another and back."""
+    n = int(seconds * RATE)
+    rise = np.interp(np.linspace(0, 1, n), [0, 0.15, 0.8, 1], [low, high, high, low])
+    x = np.sign(sine(rise, seconds)) * 0.12 + sine(rise * 2.01, seconds) * 0.2
+    return shape(band(x, 120, 2600) + band(noise(seconds), 1800, 6000) * 0.1 * (1 + np.sin(2 * np.pi * np.cumsum(rise * tooth) / RATE)), 0.06, 0.15)
+
+
+_click.__module__ = _whir.__module__ = "parts"  # So main() does not take them for sounds.
+
+
+def office80_reader_switch():
+    return _click()
+
+
+def office80_film_box():
+    return mix(0.45, (0, shape(band(noise(0.16), 500, 3800), 0.03, 0.08), 0.5), (0.14, decay(band(noise(0.1), 150, 1600), 0.05), 1), (0.19, ring(900, METAL, 0.2), 0.12))
+
+
+def office80_film_thread():
+    flaps = [(0.95 + i * 0.05 * 0.96 ** i, decay(band(noise(0.04), 900, 5200), 0.016), 0.5 - i * 0.02) for i in range(16)]
+    return mix(3.4, (0, _click(0.7, 120), 0.9), (0.28, ring(1300, METAL, 0.3), 0.25), (0.5, _click(1.2), 0.7), (0.72, shape(band(noise(0.3), 2500, 8000), 0.05, 0.1), 0.35),
+               *flaps, (1.7, _click(0.9), 0.6), (1.75, _whir(1.6, 60, 190, 0.31), 0.9))
+
+
+def office80_film_end():
+    slaps = [(0.75 + i * 0.075 * 1.07 ** i, decay(band(noise(0.06), 600, 4200), 0.025), 0.8 * 0.88 ** i) for i in range(12)]
+    return mix(2.4, (0, _whir(0.9, 120, 260, 0.31), 0.7), *slaps)
+
+
+def loop_office80_film_wind():
+    t = times(2)
+    gear = np.sign(np.sin(2 * np.pi * 95 * t)) * 0.18 + np.sin(2 * np.pi * 190 * t) * 0.2 + np.sin(2 * np.pi * 47.5 * t) * 0.3
+    tick = np.maximum(np.sin(2 * np.pi * 24 * t), 0) ** 12
+    hiss = seamless(band(noise(2.5), 1500, 6500), 0.5)
+    return band(gear, 80, 3000) + hiss * (0.12 + 0.5 * tick)
+
+
+def loop_office80_reader_fan():
+    t = times(4)
+    return seamless(band(noise(5), 140, 1300), 1.0) * 0.6 + np.sin(2 * np.pi * 120 * t) * 0.09 + np.sin(2 * np.pi * 60 * t) * 0.06
+
+
+def office80_film_print():
+    roll = shape(band(noise(1.3), 700, 4200) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 21 * times(1.3)))), 0.05, 0.2)
+    return mix(3.0, (0, _click(0.8), 1), (0.12, ring(520, METAL, 0.3), 0.3), (0.2, _whir(2.4, 50, 130, 0.2), 0.8), (0.25, shape(sine(3100, 0.5), 0.1, 0.3), 0.05),
+               (0.9, roll, 0.5), (2.35, decay(band(noise(0.2), 400, 3000), 0.08), 0.5), (2.6, _click(0.6, 110), 0.6))
+
+
+def office80_film_drawer_open():
+    roll = band(noise(0.5), 200, 2600) * np.linspace(0.4, 1, int(0.5 * RATE)) * (0.7 + 0.3 * np.sin(2 * np.pi * 46 * times(0.5)))
+    return mix(0.95, (0, _click(0.6, 140), 0.7), (0.04, shape(roll, 0.03, 0.06), 0.4), (0.46, ring(260, METAL, 0.4), 0.6), (0.47, decay(band(noise(0.1), 200, 1800), 0.05), 0.7))
+
+
+def office80_film_drawer_shut():
+    roll = band(noise(0.32), 200, 2600) * (0.7 + 0.3 * np.sin(2 * np.pi * 60 * times(0.32)))
+    return mix(0.95, (0, shape(roll, 0.04, 0.02), 0.4), (0.31, ring(190, METAL, 0.5), 0.9), (0.31, decay(band(noise(0.15), 120, 1500), 0.07), 1), (0.36, _click(0.7), 0.3))
+
+
+def office80_slide_change():
+    """Down, across, and the next one drops: the sound of every meeting of 1986."""
+    clunk = mix(0.3, (0, decay(band(noise(0.12), 140, 1700), 0.045), 1), (0, decay(sine(slide(170, 85, 0.15), 0.15), 0.07), 0.9), (0.01, ring(640, METAL, 0.2), 0.18))
+    return mix(0.95, (0, _click(0.8), 0.5), (0.05, clunk, 0.75), (0.17, shape(band(noise(0.16), 900, 3600), 0.02, 0.05), 0.22), (0.36, clunk, 1.0), (0.42, _click(0.6, 130), 0.4))
+
+
+def loop_office80_projector_fan():
+    t = times(4)
+    blades = 1 + 0.12 * np.sin(2 * np.pi * 29 * t)
+    return seamless(band(noise(5), 180, 2400), 1.0) * blades * 0.6 + np.sin(2 * np.pi * 118 * t) * 0.12 + np.sin(2 * np.pi * 59 * t) * 0.1 + np.sin(2 * np.pi * 236 * t) * 0.03
+
+
+def office80_slide_beep():
+    return shape(sine(1000, 0.32), 0.008, 0.03) * 0.8
+
+
+def office80_projector_switch():
+    return mix(1.6, (0, _click(0.6, 110), 1), (0.05, shape(band(noise(1.4), 180, 2000), 0.9, 0.3), 0.25), (0.1, ring(2600, GLASS, 0.3), 0.08))
 
 
 SHORT = 0.7
