@@ -73,6 +73,8 @@ func test_greenhouse_words_in_hand() -> void:
 	check(not spade.get_script().call(&"is_soft", _make_on("greenhouse_plinth", place)), "the plinth is soft")
 	bed.global_position = player.global_position + Vector3(0, 0, -0.75)
 	await look_at_point(bed.global_position + Vector3(0, 0.38, 0))
+	for i: int in 3:
+		await get_tree().process_frame # The camera follows the player's turn.
 	Hands.of(player).item.on_use.call(player)
 	equal(int(Garden.of(bed).value(&"dug", 0)), 1, "things dug up")
 	var hose := _make("greenhouse_hose")

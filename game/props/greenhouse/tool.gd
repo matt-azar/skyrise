@@ -45,8 +45,8 @@ func _take(player: Player) -> void:
 		"gloves":
 			held.pose = Transform3D(Basis.from_euler(Vector3(0.9, 0.2, 0)), Vector3(0.17, -0.24, -0.46))
 		"spade":
-			held.pose = Transform3D(Basis.from_euler(Vector3(-0.75, 0.15, -0.3)), Vector3(0.12, -0.52, -0.95))
-			model.rotation = Vector3.ZERO
+			held.pose = Transform3D(Basis(Quaternion(Vector3.UP, Vector3(0.36, 0.5, 0.75).normalized())), Vector3(0.0, -0.62, -1.1))
+			model.rotation = Vector3(0, 0.3, 0)
 	_handle.enabled = false
 	Hands.of(player).take(held)
 
