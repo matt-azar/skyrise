@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/plastic_black.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/steel.tres" id="ext_3"]
+[ext_resource type="Material" path="res://art/materials/walnut.tres" id="ext_4"]
+[ext_resource type="Script" path="res://game/theater/foley_stage.gd" id="ext_5"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(25, 29)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(2.1, 0.099999994, 0.04)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(5, 38)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.099999994, 1.5999999, 0.04)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(16, 32)
+material = ExtResource("ext_4")
+add_uv2 = true
+size = Vector3(0.79999995, 0.94, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_6"]
+size = Vector3(0.79999995, 0.94, 0.5)
+
+[sub_resource type="BoxMesh" id="box_4"]
+lightmap_size_hint = Vector2i(17, 15)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(0.84, 0.03, 0.53999996)
+
+[sub_resource type="BoxShape3D" id="box_7"]
+size = Vector3(0.84, 0.03, 0.53999996)
+
+[sub_resource type="BoxMesh" id="box_5"]
+lightmap_size_hint = Vector2i(8, 14)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.35999998, 0.24, 0.12)
+
+[node name="FoleyScreen" type="StaticBody3D" unique_id=316320563]
+script = ExtResource("ext_5")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.61, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0899999, 0)
+mesh = SubResource("box_1")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.8499999, 0)
+mesh = SubResource("box_2")
+
+[node name="Box4" type="MeshInstance3D" parent="." unique_id=1990519359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.8499999, 0)
+mesh = SubResource("box_2")
+
+[node name="Box5" type="MeshInstance3D" parent="." unique_id=1990519360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.47, 0.68)
+mesh = SubResource("box_3")
+
+[node name="Box5Shape" type="CollisionShape3D" parent="." unique_id=799667953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.47, 0.68)
+shape = SubResource("box_6")
+
+[node name="Box6" type="MeshInstance3D" parent="." unique_id=1990519361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.955, 0.68)
+mesh = SubResource("box_4")
+
+[node name="Box6Shape" type="CollisionShape3D" parent="." unique_id=838803346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.955, 0.68)
+shape = SubResource("box_7")
+
+[node name="Box7" type="MeshInstance3D" parent="." unique_id=1990519362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 1.09, 0.5)
+mesh = SubResource("box_5")

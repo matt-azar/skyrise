@@ -1,0 +1,35 @@
+[gd_scene format=4]
+
+[ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/walnut.tres" id="ext_2"]
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(330, 134)
+_surfaces = [{
+"aabb": AABB(-7.8999996, 0, -0.29999998, 15.799999, 0.28, 0.59999996),
+"attribute_data": PackedByteArray("9Gd5P6wxUT8Oa188rDFRP/RneT8AAEA/DmtfPAAAQD+TTXY//GoMPwyYxjr8agw/k012P6By9j4MmMY6oHL2PlyheD9gjQk9tJx/P2CNCT1coXg/D1TOPbScfz8PVM49tJx/P+FXIz9coXg/4VcjP7Scfz81JhI/XKF4PzUmEj/0Z3k/x0Q6Pw5rXzzHRDo/9Gd5PxsTKT8Oa188GxMpP5NNdj/hVyM/DJjGOuFXIz+TTXY/NSYSPwyYxjo1JhI/VIJ8P97Cbz+NAdM83sJvP1SCfD9+NWY/jQHTPH41Zj8MmMY6RXpgP5NNdj9FemA/DJjGOuXsVj+TTXY/5exWP1yheD/8agw/XKF4Pwgq5z5Ugnw//GoMP1SCfD8IKuc+VIJ8P9ot/D1Ugnw/zm5hPlyheD/aLfw9XKF4P85uYT6TTXY/LvzqPgyYxjou/Oo+k012Pz1QuT4MmMY6PVC5PvRneT/L2a0+DmtfPMvZrT70Z3k/tFt4Pg5rXzy0W3g+"),
+"format": 34359742503,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
+"material": ExtResource("ext_2"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("zMz8wClcjz49Clc+zMz8QClcjz49Clc+zMz8wAAAAAA9Clc+zMz8QAAAAAA9Clc+zMz8QClcjz49Cle+zMz8wClcjz49Cle+zMz8QAAAAAA9Cle+zMz8wAAAAAA9Cle+zMz8QClcjz49Clc+zMz8QClcjz49Cle+zMz8QAAAAAA9Clc+zMz8QAAAAAA9Cle+zMz8wClcjz49Cle+zMz8wClcjz49Clc+zMz8wAAAAAA9Cle+zMz8wAAAAAA9Clc+zMz8QClcjz49Clc+zMz8wClcjz49Clc+zMz8QClcjz49Cle+zMz8wClcjz49Cle+zMz8wAAAAAA9Clc+zMz8QAAAAAA9Clc+zMz8wAAAAAA9Cle+zMz8QAAAAAA9Cle+zMz8wClcjz6ZmZk+zMz8QClcjz6ZmZk+zMz8wK5HYT6ZmZk+zMz8QK5HYT6ZmZk+zMz8QClcjz6ZmZm+zMz8wClcjz6ZmZm+zMz8QK5HYT6ZmZm+zMz8wK5HYT6ZmZm+zMz8QClcjz6ZmZk+zMz8QClcjz6ZmZm+zMz8QK5HYT6ZmZk+zMz8QK5HYT6ZmZm+zMz8wClcjz6ZmZm+zMz8wClcjz6ZmZk+zMz8wK5HYT6ZmZm+zMz8wK5HYT6ZmZk+zMz8QClcjz6ZmZk+zMz8wClcjz6ZmZk+zMz8QClcjz6ZmZm+zMz8wClcjz6ZmZm+zMz8wK5HYT6ZmZk+zMz8QK5HYT6ZmZk+zMz8wK5HYT6ZmZm+zMz8QK5HYT6ZmZm+/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+//3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}, {
+"aabb": AABB(-7.8999996, 0.02, -0.22999999, 15.799999, 0.030000001, 0.45999998),
+"attribute_data": PackedByteArray("9Gd5P3YLfz8Oa188dgt/P/RneT9jIn0/DmtfPGMifT8Oa188Kmd3P/RneT8qZ3c/DmtfPBd+dT/0Z3k/F351PxzWfj+ZSI8+HNZ+P1A5Oz60nH8/mUiPPrScfz9QOTs+VIJ8P2e3MD9Ugnw/YI1JP7y7ez9ntzA/vLt7P2CNST+TTXY/zm5hPgyYxjrObmE+k012P9ot/D0MmMY62i38PZNNdj8PVM49DJjGOg9Uzj2TTXY/jYl0OwyYxjqNiXQ7"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": ExtResource("ext_1"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("zMz8wM3MTD0ehWs+zMz8QM3MTD0ehWs+zMz8wArXozwehWs+zMz8QArXozwehWs+zMz8QM3MTD0ehWu+zMz8wM3MTD0ehWu+zMz8QArXozwehWu+zMz8wArXozwehWu+zMz8QM3MTD0ehWs+zMz8QM3MTD0ehWu+zMz8QArXozwehWs+zMz8QArXozwehWu+zMz8wM3MTD0ehWu+zMz8wM3MTD0ehWs+zMz8wArXozwehWu+zMz8wArXozwehWs+zMz8QM3MTD0ehWs+zMz8wM3MTD0ehWs+zMz8QM3MTD0ehWu+zMz8wM3MTD0ehWu+zMz8wArXozwehWs+zMz8QArXozwehWs+zMz8wArXozwehWu+zMz8QArXozwehWu+/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}]
+
+[node name="FoyerBeam" type="StaticBody3D" unique_id=340085742]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")

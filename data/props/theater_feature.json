@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "feature_locker": {
+      "merge": true,
+      "script": "res://game/theater/feature_locker.gd",
+      "boxes": [
+        {"size": [1.0, 0.1, 0.34], "at": [0, 0, 0], "material": "metal_dark"},
+        {"size": [1.0, 1.75, 0.03], "at": [0, 0.1, -0.155], "material": "#3d4a43 r0.45 m0.4"},
+        {"size": [0.03, 1.75, 0.31], "at": [-0.485, 0.1, 0.015], "material": "#3d4a43 r0.45 m0.4"},
+        {"size": [0.03, 1.75, 0.31], "at": [0.485, 0.1, 0.015], "material": "#3d4a43 r0.45 m0.4"},
+        {"size": [0.03, 1.6, 0.31], "at": [0.065, 0.1, 0.015], "material": "#3d4a43 r0.45 m0.4"},
+        {"size": [0.94, 0.02, 0.31], "at": [0, 1.0, 0.0], "material": "#3d4a43 r0.45 m0.4"},
+        {"size": [0.52, 0.02, 0.31], "at": [-0.21, 1.47, 0.0], "material": "#3d4a43 r0.45 m0.4"},
+        {"size": [0.52, 0.17, 0.02], "at": [-0.21, 1.49, 0.16], "material": "#3d4a43 r0.45 m0.4"},
+        {"size": [0.39, 1.6, 0.02], "at": [0.275, 0.1, 0.16], "material": "walnut"},
+        {"size": [0.46, 0.42, 0.02], "at": [-0.2, 0.55, 0.165], "material": "#46554d r0.45 m0.4", "radius": 0.008},
+        {"size": [0.46, 0.42, 0.02], "at": [-0.2, 0.11, 0.165], "material": "#46554d r0.45 m0.4", "radius": 0.008},
+        {"size": [0.1, 0.018, 0.03], "at": [-0.2, 0.86, 0.185], "material": "chrome", "solid": false},
+        {"size": [0.1, 0.018, 0.03], "at": [-0.2, 0.42, 0.185], "material": "chrome", "solid": false},
+        {"size": [1.0, 0.17, 0.35], "at": [0, 1.7, 0], "material": "#2a1c16 r0.4"},
+        {"size": [1.04, 0.04, 0.38], "at": [0, 1.87, 0], "material": "brass", "radius": 0.01, "solid": false},
+        {"size": [0.94, 0.012, 0.01], "at": [0, 1.72, 0.177], "material": "brass", "solid": false},
+        {"size": [0.32, 0.38, 0.016], "at": [0.3, 0.56, 0.17], "material": "#2a1c16 r0.4", "radius": 0.006, "solid": false}
+      ]
+    }
+  }
+}
