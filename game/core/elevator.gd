@@ -133,7 +133,8 @@ func _travel(from: int, to: int) -> void:
 	var elapsed := 0.0
 	while elapsed < seconds:
 		await get_tree().process_frame
-		elapsed += get_process_delta_time()
+		if not get_tree().paused:
+			elapsed += get_process_delta_time()
 		_update_signs(roundi(lerpf(from, to, smoothstep(0.0, 1.0, elapsed / seconds))))
 	var before := position.y
 	place_at(to)
@@ -191,6 +192,7 @@ func _build_doors() -> void:
 	for z: float in [1.04, 1.14]: # Cab doors, then landing doors.
 		for i: int in 2:
 			var leaf := AnimatableBody3D.new()
+			leaf.name = "%s%s" % ["CabDoor" if z < 1.1 else "LandingDoor", "Left" if i == 0 else "Right"]
 			leaf.sync_to_physics = false
 			leaf.position = Vector3(0, 0, z)
 			add_child(leaf)
@@ -203,6 +205,7 @@ func _build_controls() -> void:
 	_add_sign(Vector3(0, _door_height + 0.2, CAB_FRONT - 0.01), true)
 	_add_sign(Vector3(0, _door_height + 0.28, 1.42), false)
 	var call_button := _add_button("▲▼", Vector3(_door_width / 2 + 0.35, 1.1, 1.42), false)
+	call_button.name = "CallButton"
 	call_button.prompt = "Call elevator"
 	call_button.used.connect(func(_by: Player) -> void: open_doors())
 	# One physical button per stop, in two columns, lowest at the bottom. Seen
@@ -217,9 +220,11 @@ func _build_controls() -> void:
 		button.used.connect(func(_by: Player) -> void: ride_to(int(stop.level)))
 		_button_labels[int(stop.level)] = button.get_node(^"Label")
 	var open_button := _add_button("◀▶", Vector3(0.93, 0.98, CAB_FRONT - 0.01), true)
+	open_button.name = "OpenButton"
 	open_button.prompt = "Open doors"
 	open_button.used.connect(func(_by: Player) -> void: open_doors())
 	var close_button := _add_button("▶◀", Vector3(0.76, 0.98, CAB_FRONT - 0.01), true)
+	close_button.name = "CloseButton"
 	close_button.prompt = "Close doors"
 	close_button.used.connect(func(_by: Player) -> void: close_doors())
 
@@ -241,6 +246,7 @@ func _add_button(text: String, at: Vector3, inside: bool) -> Interactable:
 
 func _add_sign(at: Vector3, inside: bool) -> void:
 	var plate := Node3D.new()
+	plate.name = "CabSign" if inside else "LandingSign"
 	plate.position = at
 	if inside:
 		plate.rotation.y = PI

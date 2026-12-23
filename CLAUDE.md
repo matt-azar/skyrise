@@ -11,6 +11,17 @@ Read [docs/design.md](docs/design.md) first. The game is Godot 4.7, Forward+, in
 - All brands, games and posters are invented.
 - Player text uses American English and stays short.
 
+## Dev notes
+
+Matt plays in dev mode and leaves notes on things in the game. At the start of any work here, run `scripts/notes`.
+
+- Each note gives Matt's words, the thing pointed at, the data line or script it comes from, and two pictures. Look at the pictures: `marked.jpg` outlines the thing.
+- The outline is where Matt pointed, and the words may be about something beside it.
+- After a change, `scripts/shots --note=ID` takes the same view again. Compare it with `clean.jpg`.
+- Then close it with `scripts/notes done ID "what changed"`.
+- Notes stay on the computer they were written on, in `dev_notes/`. Never commit them: the repository is public.
+- Everything only dev mode needs goes in `game/dev/`, loaded by name through `Game._add_tool`, so an export can leave the folder out.
+
 ## Floors
 
 - Edit `data/floors/*.json`, `data/props.json` or `data/building.json`, then run `scripts/generate`. Commit the data and the generated scenes together.

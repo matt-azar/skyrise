@@ -9,11 +9,14 @@ const REACH := 1500.0
 ## The skylight only lights this render layer, so it cannot leak indoors.
 const OUTDOORS := 2
 
+## Every building, for dev mode to point at.
+var boxes: Array[AABB] = []
+
 
 func _ready() -> void:
 	var random := RandomNumberGenerator.new()
 	random.seed = 57
-	var boxes: Array[Transform3D] = []
+	boxes.clear()
 	for column: int in range(-6, 7):
 		for row: int in range(-19, 20):
 			var middle := Vector3(column * AVENUE + 60.0, 0, row * STREET)
@@ -29,7 +32,7 @@ func _ready() -> void:
 					if absf(at.x) < 46.0 and absf(at.z) < 40.0:
 						continue # Skyrise stands here.
 					at.y = size.y / 2.0
-					boxes.append(Transform3D(Basis.from_scale(size), at))
+					boxes.append(AABB(at - size / 2.0, size))
 	var material := ShaderMaterial.new()
 	material.shader = preload("res://game/city/city.gdshader")
 	var mesh := BoxMesh.new()
@@ -40,7 +43,8 @@ func _ready() -> void:
 	multimesh.mesh = mesh
 	multimesh.instance_count = boxes.size()
 	for i: int in boxes.size():
-		multimesh.set_instance_transform(i, boxes[i])
+		multimesh.set_instance_transform(i,
+				Transform3D(Basis.from_scale(boxes[i].size), boxes[i].get_center()))
 		multimesh.set_instance_custom_data(i, Color(random.randf(), 0, 0))
 	var city := MultiMeshInstance3D.new()
 	city.multimesh = multimesh

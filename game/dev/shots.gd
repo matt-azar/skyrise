@@ -1,6 +1,6 @@
 extends Node
 ## Saves a picture from each fixed view in data/views.json, then quits.
-## Use through scripts/shots.
+## Use through scripts/shots. With --note=ID it takes that dev note's view instead.
 
 const SETTLE_FRAMES := 20
 
@@ -19,7 +19,10 @@ func _ready() -> void:
 	add_child(camera)
 	camera.make_current()
 	var failures := 0
-	for view: Dictionary in Building.read_json("res://data/views.json").shots:
+	var views: Array = Building.read_json("res://data/views.json").shots
+	if Args.has("note"):
+		views = [_view_of_note(Args.value("note"))]
+	for view: Dictionary in views:
 		var level := int(view.level)
 		if game.floors.level != level:
 			await game.floors.load_floor(level)
@@ -29,6 +32,7 @@ func _ready() -> void:
 			while not game.elevator.is_open():
 				await get_tree().physics_frame
 		camera.global_position = Vector3(view.at[0], view.at[1] + Building.elevation(level), view.at[2])
+		camera.fov = view.get("fov", 75.0)
 		camera.rotation_degrees = Vector3(view.pitch, view.yaw, 0)
 		if view.has("station"):
 			var station := game.floors.floor_root.get_node(NodePath(view.station)) as ActivityStation
@@ -44,3 +48,9 @@ func _ready() -> void:
 		else:
 			print("shot ", path)
 	get_tree().quit(1 if failures > 0 else 0)
+
+
+func _view_of_note(id: String) -> Dictionary:
+	var note := Building.read_json(NoteStore.new().folder_of(id).path_join("note.json"))
+	var view: Dictionary = (note.camera as Dictionary).duplicate()
+	return view.merged({"name": "note_" + id, "level": note.level})

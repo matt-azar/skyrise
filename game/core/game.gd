@@ -29,13 +29,21 @@ func _ready() -> void:
 	timer.timeout.connect(store)
 	add_child(timer)
 	timer.start()
-	ready_to_play.emit()
 	if Args.has("shots"):
-		add_child(preload("res://game/dev/shots.gd").new())
+		_add_tool("shots")
 	elif Args.has("bench"):
-		add_child(preload("res://game/dev/bench.gd").new())
+		_add_tool("bench")
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		if dev_mode():
+			_add_tool("dev_notes")
+	ready_to_play.emit()
+
+
+## Dev mode is on whenever the game runs from the project. An exported game
+## never has it, and `./play --release` shows the project without it.
+static func dev_mode() -> bool:
+	return OS.has_feature("editor") and not Args.has("release")
 
 
 func _notification(what: int) -> void:
@@ -67,6 +75,13 @@ func store() -> void:
 		}
 	Save.data["player"] = state
 	Save.write()
+
+
+## Loads from game/dev by name, so an export can leave that folder out.
+func _add_tool(id: String) -> void:
+	var tool_node := (load("res://game/dev/%s.gd" % id) as GDScript).new() as Node
+	tool_node.name = id.to_pascal_case()
+	add_child(tool_node)
 
 
 func _start() -> void:

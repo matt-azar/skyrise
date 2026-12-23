@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Reads the notes Matt leaves in dev mode.
+
+  scripts/notes                 Open notes, with everything needed to act on them
+  scripts/notes --all           Every note, whatever its status
+  scripts/notes show ID         One note, including its raw data
+  scripts/notes done ID TEXT    Close a note, saying what was done
+  scripts/notes reopen ID       Open it again
+
+To see the note's view as the game is now: scripts/shots --note=ID
+"""
+import json
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+NOTES = Path(os.environ.get("SKYRISE_NOTES", ROOT / "dev_notes"))
+
+
+def load(note_id):
+    path = NOTES / note_id / "note.json"
+    if not path.is_file():
+        sys.exit(f"No note called {note_id} in {NOTES}")
+    return path, json.loads(path.read_text(encoding="utf-8"))
+
+
+def store(path, note):
+    temporary = path.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(note, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    temporary.replace(path)
+
+
+def line_of(source, entry_id):
+    """Finds the line in a data file that holds an entry."""
+    path = ROOT / source
+    if entry_id and path.is_file():
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if f'"id": "{entry_id}"' in line:
+                return f"{source}:{number}"
+    return source
+
+
+def describe(path, note):
+    target = note["target"]
+    lines = [f"{note['id']}  [{note['status']}]  {note['written']}", f'  "{note["text"]}"']
+    where = f"level {note['level']} ({note['floor']})"
+    room = target.get("room") or note["room"]
+    if room:
+        where += f", {room}"
+    lines.append(f"  On:       {target['title']}, {where}")
+    if target.get("source"):
+        source = line_of(target["source"], target.get("id"))
+        if target.get("copy"):
+            source += f", copy {target['copy']}"
+        lines.append(f"  Source:   {source}")
+    if target.get("path"):
+        lines.append(f"  Node:     {target['path']}  (part {target.get('part')}, material {target.get('material')})")
+    if note["point"]:
+        lines.append(f"  Point:    {note['point']} on the floor plan, {target.get('distance')} m away")
+    if note["in_front"]:
+        lines.append(f"  Through:  {', '.join(note['in_front'])}")
+    if note.get("station"):
+        lines.append(f"  Using:    {note['station']}")
+    for picture in note["pictures"]:
+        lines.append(f"  Picture:  {path.parent / picture}")
+    lines.append(f"  Version:  {note['version']}")
+    if note.get("done"):
+        lines.append(f"  Done:     {note['done']}")
+    return "\n".join(lines)
+
+
+def main(arguments):
+    if arguments and arguments[0] in ("-h", "--help"):
+        print(__doc__)
+    elif not arguments or arguments == ["--all"]:
+        found = [load(path.parent.name) for path in NOTES.glob("*/note.json")]
+        found.sort(key=lambda item: item[1]["written"])
+        shown = [item for item in found if arguments or item[1]["status"] == "open"]
+        print("\n\n".join(describe(*item) for item in shown) or "No open notes.")
+    elif len(arguments) == 2 and arguments[0] == "show":
+        path, note = load(arguments[1])
+        print(describe(path, note))
+        print(json.dumps(note, indent=2, ensure_ascii=False))
+    elif len(arguments) == 3 and arguments[0] == "done":
+        path, note = load(arguments[1])
+        note.update(status="done", done=arguments[2])
+        store(path, note)
+        print(f"Closed {note['id']}")
+    elif len(arguments) == 2 and arguments[0] == "reopen":
+        path, note = load(arguments[1])
+        note.update(status="open")
+        store(path, note)
+        print(f"Opened {note['id']}")
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
