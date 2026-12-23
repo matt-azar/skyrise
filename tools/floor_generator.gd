@@ -15,13 +15,17 @@ const DOOR := "res://game/core/door.tscn"
 const SLAB := 0.2
 const GLASS := 0.03
 const LIGHT_DROP := 0.35
-const LIGHT_ENERGY := 1.7
+const LIGHT_ENERGY := 2.6
+const BASEBOARD := Vector2(0.09, 0.012) # Height, and depth out from the wall.
+const FRAME := Vector2(0.05, 0.09) # Width and depth of a window's bars.
+const WIDE_WINDOW := 2.0 # Wider windows get a bar down the middle.
+const SILL := Vector2(0.03, 0.05) # Height, and depth out from the wall.
 
 var problems := PackedStringArray()
 ## Where floor scenes go. Tests point this at a temporary folder.
 var floors_out := "res://floors/"
 
-var _meshes: Dictionary[String, BoxMesh] = {}
+var _meshes: Dictionary[String, Mesh] = {}
 var _shapes: Dictionary[String, BoxShape3D] = {}
 var _props: Dictionary = {}
 
@@ -92,6 +96,9 @@ func build_floors() -> Dictionary[String, String]:
 func _load_props() -> void:
 	_props = _read(PROPS, "props").get("props", {})
 	for kind: String in _props:
+		var scene: String = _props[kind].get("scene", "")
+		if not scene.is_empty() and not ResourceLoader.exists(scene):
+			problems.append("props.json: %s: no scene at %s" % [kind, scene])
 		for box: Dictionary in _props[kind].get("boxes", []):
 			_check_material("props.json: " + kind, box.material)
 
@@ -152,9 +159,7 @@ func _build_prop(kind: String, prop: Dictionary) -> Node3D:
 	var number := 0
 	for box: Dictionary in prop.get("boxes", []):
 		number += 1
-		var size := _vector(box.size)
-		_box(root, "Box%d" % number, size, _vector(box.at) + Vector3.UP * size.y / 2.0,
-				box.material, box.get("solid", true))
+		_part(root, "Box%d" % number, box)
 	if prop.has("node"):
 		var node := _instance(prop.node.scene)
 		node.position = _vector(prop.node.at)
@@ -170,7 +175,7 @@ func _build_floor(data: Dictionary) -> Node3D:
 		_build_room(rooms, room, data.height)
 	var walls := _group(root, "Walls")
 	for wall: Dictionary in data.walls:
-		_build_wall(walls, wall, data.height)
+		_build_wall(walls, wall, data.height, data.get("baseboard", ""))
 	var props := _group(root, "Props")
 	for prop: Dictionary in data.get("props", []):
 		var definition: Dictionary = _props[prop.kind]
@@ -185,6 +190,9 @@ func _build_floor(data: Dictionary) -> Node3D:
 	for light: Dictionary in data.get("lights", []):
 		for copy: Dictionary in _copies(light):
 			_build_light(lights, light, copy)
+	var reflections := _group(root, "Reflections")
+	for room: Dictionary in data.rooms:
+		_build_reflection(reflections, room, data.height)
 	return root
 
 
@@ -200,8 +208,23 @@ func _build_room(parent: Node3D, room: Dictionary, default_height: float) -> voi
 	_box(body, "Ceiling", size, Vector3(0, height + SLAB / 2.0, 0), room.ceiling)
 
 
+## Makes shiny things in a room mirror that room instead of the sky.
+func _build_reflection(parent: Node3D, room: Dictionary, default_height: float) -> void:
+	var rect: Array = room.rect
+	var height := float(room.get("height", default_height))
+	var probe := ReflectionProbe.new()
+	probe.name = String(room.id).to_pascal_case()
+	probe.position = Vector3((rect[0] + rect[2]) / 2.0, height / 2.0, (rect[1] + rect[3]) / 2.0)
+	probe.size = Vector3(rect[2] - rect[0], height, rect[3] - rect[1]) + Vector3.ONE * 0.3
+	probe.box_projection = true
+	probe.blend_distance = 0.2
+	probe.max_distance = 60.0
+	probe.ambient_mode = ReflectionProbe.AMBIENT_DISABLED
+	parent.add_child(probe)
+
+
 ## A wall's body sits at its start with +X running along it.
-func _build_wall(parent: Node3D, wall: Dictionary, default_height: float) -> void:
+func _build_wall(parent: Node3D, wall: Dictionary, default_height: float, baseboard: String) -> void:
 	var from := _point(wall.from)
 	var along := _point(wall.to) - from
 	var length := along.length()
@@ -237,8 +260,59 @@ func _build_wall(parent: Node3D, wall: Dictionary, default_height: float) -> voi
 		elif opening.kind == "window":
 			_box(body, id + "Glass", Vector3(width, opening.height, GLASS),
 					Vector3(middle, (sill + top) / 2.0, 0), "glass")
+			var frame := Blocks.add_mesh(body, id + "Frame", _window_frame(width, opening.height),
+					Vector3(middle, (sill + top) / 2.0, 0))
+			frame.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+			if sill > 0.0:
+				_box(body, id + "Sill", Vector3(width, SILL.x, thickness + 2.0 * SILL.y),
+						Vector3(middle, sill + SILL.x / 2.0, 0), "sill", false)
 	_span(body, "Part%d" % (number + 1), cursor, length + thickness / 2.0 - 0.002, 0.0, height,
 			thickness, material)
+	if not baseboard.is_empty():
+		_build_baseboard(body, wall, length, thickness, baseboard)
+
+
+## One strip along each stretch of wall that has no way through.
+func _build_baseboard(body: StaticBody3D, wall: Dictionary, length: float, thickness: float,
+		material: String) -> void:
+	var cursor := -thickness / 2.0 + 0.002
+	var number := 0
+	var ends: Array[Vector2] = []
+	for opening: Dictionary in _openings(wall, length):
+		if opening.get("sill", 0.0) < BASEBOARD.x:
+			ends.append(Vector2(opening.at - opening.width / 2.0, opening.at + opening.width / 2.0))
+	ends.append(Vector2(length + thickness / 2.0 - 0.002, 0))
+	for gap: Vector2 in ends:
+		number += 1
+		if gap.x - cursor > 0.001:
+			_box(body, "Baseboard%d" % number,
+					Vector3(gap.x - cursor, BASEBOARD.x, thickness + 2.0 * BASEBOARD.y),
+					Vector3((gap.x + cursor) / 2.0, BASEBOARD.x / 2.0, 0), material, false)
+		cursor = gap.y
+
+
+## The bars around a pane, as one mesh.
+func _window_frame(width: float, height: float) -> Mesh:
+	var key := "frame %.4f %.4f" % [width, height]
+	if _meshes.has(key):
+		return _meshes[key]
+	var side := Vector3(FRAME.x, height, FRAME.y)
+	var rail := Vector3(width - 2.0 * FRAME.x, FRAME.x, FRAME.y)
+	var bars: Array[Array] = [
+		[side, Vector3((FRAME.x - width) / 2.0, 0, 0)], [side, Vector3((width - FRAME.x) / 2.0, 0, 0)],
+		[rail, Vector3(0, (FRAME.x - height) / 2.0, 0)], [rail, Vector3(0, (height - FRAME.x) / 2.0, 0)],
+	]
+	if width > WIDE_WINDOW:
+		bars.append([Vector3(FRAME.x, height - 2.0 * FRAME.x, FRAME.y), Vector3.ZERO])
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for bar: Array in bars:
+		var mesh := BoxMesh.new()
+		mesh.size = bar[0]
+		tool.append_from(mesh, 0, Transform3D(Basis.IDENTITY, bar[1]))
+	tool.set_material(Blocks.material("window_frame"))
+	_meshes[key] = tool.commit()
+	return _meshes[key]
 
 
 func _span(body: StaticBody3D, id: String, from: float, to: float, bottom: float, top: float,
@@ -256,6 +330,9 @@ func _build_light(parent: Node3D, light: Dictionary, copy: Dictionary) -> void:
 	node.light_energy = light.get("energy", 1.0) * LIGHT_ENERGY
 	node.omni_range = light.get("range", 6.0)
 	node.omni_attenuation = 0.8
+	node.light_size = 0.3
+	node.light_specular = 0.0 # Or windows would mirror it as a white disc.
+	node.light_bake_mode = Light3D.BAKE_STATIC # On baked floors it costs nothing to draw.
 	parent.add_child(node)
 	var size := Vector3(light.size[0], 0.04, light.size[1])
 	_box(node, "Panel", size, Vector3(0, LIGHT_DROP, 0), "light_panel", false)
@@ -297,15 +374,44 @@ func _copies(item: Dictionary) -> Array[Dictionary]:
 	return result
 
 
+## One shape of a prop, as data/props.json describes it.
+func _part(root: Node3D, id: String, part: Dictionary) -> void:
+	var size := _vector(part.size)
+	var at := _vector(part.at) + Vector3.UP * size.y / 2.0
+	var solid: bool = part.get("solid", true)
+	var first := root.get_child_count()
+	if part.get("shape", "box") == "cylinder":
+		_mesh(root, id, "cylinder %s %s" % [size, part.material], at,
+				Blocks.cylinder_mesh.bind(size, part.material))
+	elif part.has("radius"):
+		_mesh(root, id, "rounded %s %s %s" % [size, part.radius, part.material], at,
+				Blocks.rounded_mesh.bind(size, float(part.radius), part.material))
+	else:
+		_box(root, id, size, at, part.material, solid)
+		solid = false # Done above.
+	if solid:
+		_solid(root, id, size, at)
+	if part.has("turn"):
+		for i: int in range(first, root.get_child_count()):
+			(root.get_child(i) as Node3D).rotation_degrees = _vector(part.turn)
+
+
 func _box(parent: Node3D, id: String, size: Vector3, at: Vector3, material: String, solid := true) -> void:
 	size = size.snappedf(0.0001)
-	var key := "%s %s" % [size, material]
+	_mesh(parent, id, "%s %s" % [size, material], at, Blocks.box_mesh.bind(size, material))
+	if solid:
+		_solid(parent, id, size, at)
+
+
+## Adds a mesh, sharing it with every other part that has the same key.
+func _mesh(parent: Node3D, id: String, key: String, at: Vector3, build: Callable) -> void:
 	if not _meshes.has(key):
-		_meshes[key] = Blocks.box_mesh(size, material)
+		_meshes[key] = build.call()
 	Blocks.add_mesh(parent, id, _meshes[key], at)
-	if not solid:
-		return
-	key = str(size)
+
+
+func _solid(parent: Node3D, id: String, size: Vector3, at: Vector3) -> void:
+	var key := str(size)
 	if not _shapes.has(key):
 		_shapes[key] = BoxShape3D.new()
 		_shapes[key].size = size

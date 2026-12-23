@@ -80,7 +80,7 @@ func test_save_restores_place_notes_and_facts() -> void:
 	await start_game()
 	await ride_to(30)
 	var player := game.player
-	player.place(Vector3(16, Building.elevation(30) + 0.02, -10.5), 0.0, 0.0)
+	player.place(Vector3(16, Building.elevation(30) + 0.02, -3.0), 0.0, 0.0)
 	var computer := game.floors.floor_root.get_node(
 			^"Generated/Props/OfficeComputers_1_1").find_children("*", "Area3D", true, false)[0] as ActivityStation
 	await physics_frames(3)

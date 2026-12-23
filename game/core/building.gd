@@ -45,3 +45,17 @@ static func elevation(level: int) -> float:
 
 static func scene_path(floor_id: String) -> String:
 	return "res://floors/%s/floor.tscn" % floor_id
+
+
+## The floor with its baked lighting, made by scripts/bake.
+static func lit_path(floor_id: String) -> String:
+	return "res://floors/%s/lit.tscn" % floor_id
+
+
+## Changes whenever something a bake depends on does. Only the editor build has
+## these files as text.
+static func bake_key(floor_id: String) -> String:
+	var text := FileAccess.get_file_as_string("res://data/props.json")
+	for file: String in ["generated.tscn", "floor.tscn"]:
+		text += FileAccess.get_file_as_string("res://floors/%s/%s" % [floor_id, file])
+	return text.md5_text()

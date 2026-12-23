@@ -2,7 +2,7 @@
 
 First-person exploration of a huge, empty Manhattan skyscraper at blue hour. Every floor has its own layout and something to do, and the windows look out over a silent city.
 
-The game is in early development. So far you can walk a grey-box lobby, ride the elevator and explore a grey-box office on level 30.
+The game is in early development. So far you can walk a grey-box lobby, ride the elevator and explore an office on level 30, with one finished corner and the real Midtown Manhattan outside.
 
 ## Play
 
@@ -44,7 +44,8 @@ At a computer, press **F1** instead and point with the mouse. Notes are saved in
 | `scripts/notes` | Lists open dev notes, and closes them |
 | `scripts/shots` | Saves pictures of fixed views to `out/shots` |
 | `scripts/bench` | Measures speed and graphics memory on fixed routes |
-| `scripts/bake FLOOR` | Bakes a floor's lighting (the game does not use the result yet) |
+| `scripts/bake FLOOR` | Bakes a floor's lighting, which the game then uses |
+| `scripts/city` | Rebuilds the city from `data/city/` |
 
 `shots`, `bench` and `bake` draw on an invisible display and need `sway` and Xwayland.
 

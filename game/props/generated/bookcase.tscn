@@ -1,0 +1,998 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/book_green.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/book_red.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/book_tan.tres" id="ext_3"]
+[ext_resource type="Material" path="res://art/materials/fabric.tres" id="ext_4"]
+[ext_resource type="Material" path="res://art/materials/trim.tres" id="ext_5"]
+[ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_6"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(16, 59)
+material = ExtResource("ext_6")
+add_uv2 = true
+size = Vector3(1.1999999, 2.1, 0.03)
+
+[sub_resource type="BoxShape3D" id="box_93"]
+size = Vector3(1.1999999, 2.1, 0.03)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(7, 51)
+material = ExtResource("ext_6")
+add_uv2 = true
+size = Vector3(0.03, 2.1, 0.34)
+
+[sub_resource type="BoxShape3D" id="box_94"]
+size = Vector3(0.03, 2.1, 0.34)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(18, 17)
+material = ExtResource("ext_6")
+add_uv2 = true
+size = Vector3(1.14, 0.024999999, 0.32)
+
+[sub_resource type="BoxShape3D" id="box_95"]
+size = Vector3(1.14, 0.024999999, 0.32)
+
+[sub_resource type="BoxMesh" id="box_4"]
+lightmap_size_hint = Vector2i(19, 18)
+material = ExtResource("ext_6")
+add_uv2 = true
+size = Vector3(1.1999999, 0.03, 0.34)
+
+[sub_resource type="BoxShape3D" id="box_96"]
+size = Vector3(1.1999999, 0.03, 0.34)
+
+[sub_resource type="BoxMesh" id="box_5"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.035, 0.214, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_6"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_4")
+add_uv2 = true
+size = Vector3(0.049999997, 0.20799999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_7"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.031, 0.20799999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_8"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.027999999, 0.23799999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_9"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.053, 0.257, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_10"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.042, 0.236, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_11"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_4")
+add_uv2 = true
+size = Vector3(0.042, 0.212, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_12"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.029, 0.228, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_13"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.027999999, 0.251, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_14"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_4")
+add_uv2 = true
+size = Vector3(0.044999998, 0.23799999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_15"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.053, 0.233, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_16"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_4")
+add_uv2 = true
+size = Vector3(0.046, 0.22199999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_17"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_4")
+add_uv2 = true
+size = Vector3(0.04, 0.23099999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_18"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(0.053999998, 0.211, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_19"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(0.048, 0.252, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_20"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_5")
+add_uv2 = true
+size = Vector3(0.035, 0.232, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_21"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.026999999, 0.20799999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_22"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_5")
+add_uv2 = true
+size = Vector3(0.026999999, 0.26299998, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_23"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.033999998, 0.235, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_24"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_5")
+add_uv2 = true
+size = Vector3(0.053, 0.232, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_25"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.026999999, 0.269, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_26"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.037, 0.283, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_27"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_5")
+add_uv2 = true
+size = Vector3(0.038, 0.249, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_28"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(0.051, 0.225, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_29"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.044999998, 0.234, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_30"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_5")
+add_uv2 = true
+size = Vector3(0.03, 0.221, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_31"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.049999997, 0.21599999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_32"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.038, 0.233, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_33"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.046, 0.24599999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_34"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_4")
+add_uv2 = true
+size = Vector3(0.039, 0.278, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_35"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.026999999, 0.206, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_36"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.040999997, 0.285, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_37"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(0.051, 0.255, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_38"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.053999998, 0.254, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_39"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_5")
+add_uv2 = true
+size = Vector3(0.049999997, 0.289, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_40"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(0.033999998, 0.213, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_41"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.039, 0.262, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_42"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_4")
+add_uv2 = true
+size = Vector3(0.053999998, 0.248, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_43"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.051999997, 0.268, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_44"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.046, 0.22399999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_45"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_4")
+add_uv2 = true
+size = Vector3(0.036, 0.22, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_46"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.035, 0.22, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_47"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.049, 0.274, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_48"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.031, 0.24399999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_49"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_4")
+add_uv2 = true
+size = Vector3(0.049, 0.243, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_50"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(0.053999998, 0.24, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_51"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.053999998, 0.233, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_52"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_4")
+add_uv2 = true
+size = Vector3(0.039, 0.22999999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_53"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.049999997, 0.243, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_54"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.049999997, 0.211, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_55"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(0.039, 0.21599999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_56"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_5")
+add_uv2 = true
+size = Vector3(0.027999999, 0.285, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_57"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.037, 0.285, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_58"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_5")
+add_uv2 = true
+size = Vector3(0.055, 0.20199999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_59"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_5")
+add_uv2 = true
+size = Vector3(0.049, 0.213, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_60"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.044999998, 0.232, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_61"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.025999999, 0.27199998, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_62"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.040999997, 0.28399998, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_63"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(0.049999997, 0.219, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_64"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_4")
+add_uv2 = true
+size = Vector3(0.04, 0.269, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_65"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(0.038, 0.212, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_66"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_4")
+add_uv2 = true
+size = Vector3(0.051999997, 0.26, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_67"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_4")
+add_uv2 = true
+size = Vector3(0.038, 0.283, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_68"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.03, 0.24599999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_69"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.042999998, 0.26999998, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_70"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(0.039, 0.265, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_71"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.044999998, 0.248, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_72"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.051, 0.205, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_73"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.048, 0.24599999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_74"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_4")
+add_uv2 = true
+size = Vector3(0.038, 0.255, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_75"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_5")
+add_uv2 = true
+size = Vector3(0.031, 0.225, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_76"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(0.04, 0.22199999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_77"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_5")
+add_uv2 = true
+size = Vector3(0.053, 0.28, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_78"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.029, 0.211, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_79"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(0.044999998, 0.239, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_80"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(0.049, 0.281, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_81"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.029, 0.27899998, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_82"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.047, 0.20799999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_83"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_5")
+add_uv2 = true
+size = Vector3(0.055, 0.275, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_84"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(0.055, 0.236, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_85"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_4")
+add_uv2 = true
+size = Vector3(0.038, 0.20199999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_86"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_5")
+add_uv2 = true
+size = Vector3(0.051999997, 0.21599999, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_87"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_5")
+add_uv2 = true
+size = Vector3(0.049999997, 0.261, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_88"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(0.029, 0.283, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_89"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_5")
+add_uv2 = true
+size = Vector3(0.027999999, 0.205, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_90"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(0.033, 0.255, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_91"]
+lightmap_size_hint = Vector2i(6, 12)
+material = ExtResource("ext_4")
+add_uv2 = true
+size = Vector3(0.051, 0.241, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_92"]
+lightmap_size_hint = Vector2i(6, 13)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.038, 0.282, 0.19999999)
+
+[node name="Bookcase" type="StaticBody3D" unique_id=690181275]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.16)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.16)
+shape = SubResource("box_93")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.585, 1.05, 0)
+mesh = SubResource("box_2")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.585, 1.05, 0)
+shape = SubResource("box_94")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.585, 1.05, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.585, 1.05, 0)
+shape = SubResource("box_94")
+
+[node name="Box4" type="MeshInstance3D" parent="." unique_id=1990519359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.112500004, 0)
+mesh = SubResource("box_3")
+
+[node name="Box4Shape" type="CollisionShape3D" parent="." unique_id=760532560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.112500004, 0)
+shape = SubResource("box_95")
+
+[node name="Box5" type="MeshInstance3D" parent="." unique_id=1990519360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5225, 0)
+mesh = SubResource("box_3")
+
+[node name="Box5Shape" type="CollisionShape3D" parent="." unique_id=799667953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5225, 0)
+shape = SubResource("box_95")
+
+[node name="Box6" type="MeshInstance3D" parent="." unique_id=1990519361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9325, 0)
+mesh = SubResource("box_3")
+
+[node name="Box6Shape" type="CollisionShape3D" parent="." unique_id=838803346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9325, 0)
+shape = SubResource("box_95")
+
+[node name="Box7" type="MeshInstance3D" parent="." unique_id=1990519362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3425001, 0)
+mesh = SubResource("box_3")
+
+[node name="Box7Shape" type="CollisionShape3D" parent="." unique_id=877938739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3425001, 0)
+shape = SubResource("box_95")
+
+[node name="Box8" type="MeshInstance3D" parent="." unique_id=1990519363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7525, 0)
+mesh = SubResource("box_3")
+
+[node name="Box8Shape" type="CollisionShape3D" parent="." unique_id=917074132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7525, 0)
+shape = SubResource("box_95")
+
+[node name="Box9" type="MeshInstance3D" parent="." unique_id=1990519364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.115, 0)
+mesh = SubResource("box_4")
+
+[node name="Box9Shape" type="CollisionShape3D" parent="." unique_id=956209525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.115, 0)
+shape = SubResource("box_96")
+
+[node name="Box10" type="MeshInstance3D" parent="." unique_id=1262629356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.503, 0.232, -0.02)
+mesh = SubResource("box_5")
+
+[node name="Box11" type="MeshInstance3D" parent="." unique_id=1262629357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.458, 0.229, -0.02)
+mesh = SubResource("box_6")
+
+[node name="Box12" type="MeshInstance3D" parent="." unique_id=1262629358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.415, 0.229, -0.02)
+mesh = SubResource("box_7")
+
+[node name="Box13" type="MeshInstance3D" parent="." unique_id=1262629359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.384, 0.244, -0.02)
+mesh = SubResource("box_8")
+
+[node name="Box14" type="MeshInstance3D" parent="." unique_id=1262629360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.341, 0.25349998, -0.02)
+mesh = SubResource("box_9")
+
+[node name="Box15" type="MeshInstance3D" parent="." unique_id=1262629361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.292, 0.243, -0.02)
+mesh = SubResource("box_10")
+
+[node name="Box16" type="MeshInstance3D" parent="." unique_id=1262629362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.248, 0.231, -0.02)
+mesh = SubResource("box_11")
+
+[node name="Box17" type="MeshInstance3D" parent="." unique_id=1262629363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21, 0.239, -0.02)
+mesh = SubResource("box_12")
+
+[node name="Box18" type="MeshInstance3D" parent="." unique_id=1262629364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.2505, -0.02)
+mesh = SubResource("box_13")
+
+[node name="Box19" type="MeshInstance3D" parent="." unique_id=1262629365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.061, 0.244, -0.02)
+mesh = SubResource("box_14")
+
+[node name="Box20" type="MeshInstance3D" parent="." unique_id=1262629389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.24149999, -0.02)
+mesh = SubResource("box_15")
+
+[node name="Box21" type="MeshInstance3D" parent="." unique_id=1262629390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042, 0.236, -0.02)
+mesh = SubResource("box_16")
+
+[node name="Box22" type="MeshInstance3D" parent="." unique_id=1262629391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.087, 0.2405, -0.02)
+mesh = SubResource("box_17")
+
+[node name="Box23" type="MeshInstance3D" parent="." unique_id=1262629392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.136, 0.2305, -0.02)
+mesh = SubResource("box_18")
+
+[node name="Box24" type="MeshInstance3D" parent="." unique_id=1262629393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.339, 0.251, -0.02)
+mesh = SubResource("box_19")
+
+[node name="Box25" type="MeshInstance3D" parent="." unique_id=1262629394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.383, 0.241, -0.02)
+mesh = SubResource("box_20")
+
+[node name="Box26" type="MeshInstance3D" parent="." unique_id=1262629395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.416, 0.229, -0.02)
+mesh = SubResource("box_21")
+
+[node name="Box27" type="MeshInstance3D" parent="." unique_id=1262629396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.445, 0.2565, -0.02)
+mesh = SubResource("box_22")
+
+[node name="Box28" type="MeshInstance3D" parent="." unique_id=1262629397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.503, 0.65250003, -0.02)
+mesh = SubResource("box_23")
+
+[node name="Box29" type="MeshInstance3D" parent="." unique_id=1262629398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.457, 0.651, -0.02)
+mesh = SubResource("box_24")
+
+[node name="Box30" type="MeshInstance3D" parent="." unique_id=1262629422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.415, 0.6695, -0.02)
+mesh = SubResource("box_25")
+
+[node name="Box31" type="MeshInstance3D" parent="." unique_id=1262629423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.382, 0.6765, -0.02)
+mesh = SubResource("box_26")
+
+[node name="Box32" type="MeshInstance3D" parent="." unique_id=1262629424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.342, 0.6595, -0.02)
+mesh = SubResource("box_27")
+
+[node name="Box33" type="MeshInstance3D" parent="." unique_id=1262629425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.296, 0.64750004, -0.02)
+mesh = SubResource("box_28")
+
+[node name="Box34" type="MeshInstance3D" parent="." unique_id=1262629426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.246, 0.652, -0.02)
+mesh = SubResource("box_29")
+
+[node name="Box35" type="MeshInstance3D" parent="." unique_id=1262629427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.206, 0.6455, -0.02)
+mesh = SubResource("box_30")
+
+[node name="Box36" type="MeshInstance3D" parent="." unique_id=1262629428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.164, 0.643, -0.02)
+mesh = SubResource("box_31")
+
+[node name="Box37" type="MeshInstance3D" parent="." unique_id=1262629429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.118, 0.65150005, -0.02)
+mesh = SubResource("box_32")
+
+[node name="Box38" type="MeshInstance3D" parent="." unique_id=1262629430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.074, 0.65800005, -0.02)
+mesh = SubResource("box_33")
+
+[node name="Box39" type="MeshInstance3D" parent="." unique_id=1262629431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.674, -0.02)
+mesh = SubResource("box_34")
+
+[node name="Box40" type="MeshInstance3D" parent="." unique_id=1262629455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.151, 0.638, -0.02)
+mesh = SubResource("box_35")
+
+[node name="Box41" type="MeshInstance3D" parent="." unique_id=1262629456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.322, 0.6775, -0.02)
+mesh = SubResource("box_36")
+
+[node name="Box42" type="MeshInstance3D" parent="." unique_id=1262629457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37, 0.6625, -0.02)
+mesh = SubResource("box_37")
+
+[node name="Box43" type="MeshInstance3D" parent="." unique_id=1262629458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.424, 0.66200006, -0.02)
+mesh = SubResource("box_38")
+
+[node name="Box44" type="MeshInstance3D" parent="." unique_id=1262629459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.495, 1.0895, -0.02)
+mesh = SubResource("box_39")
+
+[node name="Box45" type="MeshInstance3D" parent="." unique_id=1262629460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.451, 1.0515, -0.02)
+mesh = SubResource("box_40")
+
+[node name="Box46" type="MeshInstance3D" parent="." unique_id=1262629461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.413, 1.076, -0.02)
+mesh = SubResource("box_41")
+
+[node name="Box47" type="MeshInstance3D" parent="." unique_id=1262629462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.364, 1.069, -0.02)
+mesh = SubResource("box_42")
+
+[node name="Box48" type="MeshInstance3D" parent="." unique_id=1262629463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.309, 1.079, -0.02)
+mesh = SubResource("box_43")
+
+[node name="Box49" type="MeshInstance3D" parent="." unique_id=1262629464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.258, 1.057, -0.02)
+mesh = SubResource("box_44")
+
+[node name="Box50" type="MeshInstance3D" parent="." unique_id=1262629488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.215, 1.055, -0.02)
+mesh = SubResource("box_45")
+
+[node name="Box51" type="MeshInstance3D" parent="." unique_id=1262629489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.178, 1.055, -0.02)
+mesh = SubResource("box_46")
+
+[node name="Box52" type="MeshInstance3D" parent="." unique_id=1262629490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.134, 1.082, -0.02)
+mesh = SubResource("box_47")
+
+[node name="Box53" type="MeshInstance3D" parent="." unique_id=1262629491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.092, 1.067, -0.02)
+mesh = SubResource("box_48")
+
+[node name="Box54" type="MeshInstance3D" parent="." unique_id=1262629492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 1.0665, -0.02)
+mesh = SubResource("box_49")
+
+[node name="Box55" type="MeshInstance3D" parent="." unique_id=1262629493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004, 1.0649999, -0.02)
+mesh = SubResource("box_50")
+
+[node name="Box56" type="MeshInstance3D" parent="." unique_id=1262629494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 1.0615, -0.02)
+mesh = SubResource("box_51")
+
+[node name="Box57" type="MeshInstance3D" parent="." unique_id=1262629495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.108, 1.06, -0.02)
+mesh = SubResource("box_52")
+
+[node name="Box58" type="MeshInstance3D" parent="." unique_id=1262629496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.155, 1.0665, -0.02)
+mesh = SubResource("box_53")
+
+[node name="Box59" type="MeshInstance3D" parent="." unique_id=1262629497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.207, 1.0505, -0.02)
+mesh = SubResource("box_54")
+
+[node name="Box60" type="MeshInstance3D" parent="." unique_id=1262629521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.253, 1.053, -0.02)
+mesh = SubResource("box_55")
+
+[node name="Box61" type="MeshInstance3D" parent="." unique_id=1262629522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.289, 1.0875, -0.02)
+mesh = SubResource("box_56")
+
+[node name="Box62" type="MeshInstance3D" parent="." unique_id=1262629523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.323, 1.0875, -0.02)
+mesh = SubResource("box_57")
+
+[node name="Box63" type="MeshInstance3D" parent="." unique_id=1262629524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.371, 1.046, -0.02)
+mesh = SubResource("box_58")
+
+[node name="Box64" type="MeshInstance3D" parent="." unique_id=1262629525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.425, 1.0515, -0.02)
+mesh = SubResource("box_59")
+
+[node name="Box65" type="MeshInstance3D" parent="." unique_id=1262629526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.497, 1.471, -0.02)
+mesh = SubResource("box_60")
+
+[node name="Box66" type="MeshInstance3D" parent="." unique_id=1262629527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 1.491, -0.02)
+mesh = SubResource("box_61")
+
+[node name="Box67" type="MeshInstance3D" parent="." unique_id=1262629528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.425, 1.497, -0.02)
+mesh = SubResource("box_62")
+
+[node name="Box68" type="MeshInstance3D" parent="." unique_id=1262629529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.377, 1.4645001, -0.02)
+mesh = SubResource("box_63")
+
+[node name="Box69" type="MeshInstance3D" parent="." unique_id=1262629530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 1.4895, -0.02)
+mesh = SubResource("box_64")
+
+[node name="Box70" type="MeshInstance3D" parent="." unique_id=1262629554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.289, 1.461, -0.02)
+mesh = SubResource("box_65")
+
+[node name="Box71" type="MeshInstance3D" parent="." unique_id=1262629555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.242, 1.485, -0.02)
+mesh = SubResource("box_66")
+
+[node name="Box72" type="MeshInstance3D" parent="." unique_id=1262629556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.195, 1.4965, -0.02)
+mesh = SubResource("box_67")
+
+[node name="Box73" type="MeshInstance3D" parent="." unique_id=1262629557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.159, 1.478, -0.02)
+mesh = SubResource("box_68")
+
+[node name="Box74" type="MeshInstance3D" parent="." unique_id=1262629558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.121, 1.49, -0.02)
+mesh = SubResource("box_69")
+
+[node name="Box75" type="MeshInstance3D" parent="." unique_id=1262629559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.078, 1.4875, -0.02)
+mesh = SubResource("box_70")
+
+[node name="Box76" type="MeshInstance3D" parent="." unique_id=1262629560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034, 1.479, -0.02)
+mesh = SubResource("box_71")
+
+[node name="Box77" type="MeshInstance3D" parent="." unique_id=1262629561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, 1.4575, -0.02)
+mesh = SubResource("box_72")
+
+[node name="Box78" type="MeshInstance3D" parent="." unique_id=1262629562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.068, 1.478, -0.02)
+mesh = SubResource("box_73")
+
+[node name="Box79" type="MeshInstance3D" parent="." unique_id=1262629563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.113, 1.4825001, -0.02)
+mesh = SubResource("box_74")
+
+[node name="Box80" type="MeshInstance3D" parent="." unique_id=1262629587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.149, 1.4675, -0.02)
+mesh = SubResource("box_75")
+
+[node name="Box81" type="MeshInstance3D" parent="." unique_id=1262629588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.187, 1.4660001, -0.02)
+mesh = SubResource("box_76")
+
+[node name="Box82" type="MeshInstance3D" parent="." unique_id=1262629589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.235, 1.495, -0.02)
+mesh = SubResource("box_77")
+
+[node name="Box83" type="MeshInstance3D" parent="." unique_id=1262629590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.278, 1.4605, -0.02)
+mesh = SubResource("box_78")
+
+[node name="Box84" type="MeshInstance3D" parent="." unique_id=1262629591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.317, 1.4745001, -0.02)
+mesh = SubResource("box_79")
+
+[node name="Box85" type="MeshInstance3D" parent="." unique_id=1262629592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.366, 1.4955, -0.02)
+mesh = SubResource("box_80")
+
+[node name="Box86" type="MeshInstance3D" parent="." unique_id=1262629593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.407, 1.4945, -0.02)
+mesh = SubResource("box_81")
+
+[node name="Box87" type="MeshInstance3D" parent="." unique_id=1262629594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.447, 1.459, -0.02)
+mesh = SubResource("box_82")
+
+[node name="Box88" type="MeshInstance3D" parent="." unique_id=1262629595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.492, 1.9025, -0.02)
+mesh = SubResource("box_83")
+
+[node name="Box89" type="MeshInstance3D" parent="." unique_id=1262629596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.435, 1.883, -0.02)
+mesh = SubResource("box_84")
+
+[node name="Box90" type="MeshInstance3D" parent="." unique_id=1262629620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.254, 1.8659999, -0.02)
+mesh = SubResource("box_85")
+
+[node name="Box91" type="MeshInstance3D" parent="." unique_id=1262629621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.072, 1.873, -0.02)
+mesh = SubResource("box_86")
+
+[node name="Box92" type="MeshInstance3D" parent="." unique_id=1262629622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 1.8955, -0.02)
+mesh = SubResource("box_87")
+
+[node name="Box93" type="MeshInstance3D" parent="." unique_id=1262629623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.166, 1.9065, -0.02)
+mesh = SubResource("box_88")
+
+[node name="Box94" type="MeshInstance3D" parent="." unique_id=1262629624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.197, 1.8675, -0.02)
+mesh = SubResource("box_89")
+
+[node name="Box95" type="MeshInstance3D" parent="." unique_id=1262629625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.292, 1.8924999, -0.02)
+mesh = SubResource("box_90")
+
+[node name="Box96" type="MeshInstance3D" parent="." unique_id=1262629626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.336, 1.8855, -0.02)
+mesh = SubResource("box_91")
+
+[node name="Box97" type="MeshInstance3D" parent="." unique_id=1262629627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.383, 1.906, -0.02)
+mesh = SubResource("box_92")

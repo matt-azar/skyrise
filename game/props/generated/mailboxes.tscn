@@ -3,7 +3,7 @@
 [ext_resource type="Material" path="res://art/materials/metal.tres" id="ext_1"]
 
 [sub_resource type="BoxMesh" id="box_1"]
-lightmap_size_hint = Vector2i(26, 42)
+lightmap_size_hint = Vector2i(48, 78)
 material = ExtResource("ext_1")
 add_uv2 = true
 size = Vector3(4, 1.5999999, 0.39999998)

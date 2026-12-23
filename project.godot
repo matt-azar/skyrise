@@ -56,4 +56,5 @@ enabled=PackedStringArray("res://addons/bake/plugin.cfg")
 
 anti_aliasing/quality/msaa_3d=1
 anti_aliasing/quality/use_debanding=true
+lightmapping/primitive_meshes/texel_size=0.1
 environment/defaults/default_clear_color=Color(0.02, 0.025, 0.035, 1)

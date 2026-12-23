@@ -37,10 +37,46 @@
     },
     "computer": {
       "boxes": [
-        {"size": [0.24, 0.015, 0.18], "at": [0, 0, -0.04], "material": "metal_dark", "solid": false},
-        {"size": [0.05, 0.2, 0.04], "at": [0, 0.015, -0.06], "material": "metal_dark", "solid": false},
-        {"size": [0.56, 0.365, 0.03], "at": [0, 0.19, -0.02], "material": "metal_dark", "solid": false},
-        {"size": [0.42, 0.02, 0.14], "at": [0, 0, 0.24], "material": "metal_dark", "solid": false}
+        {
+          "size": [0.26, 0.018, 0.19],
+          "at": [0, 0, -0.05],
+          "material": "plastic_black",
+          "radius": 0.008,
+          "solid": false
+        },
+        {
+          "size": [0.05, 0.24, 0.03],
+          "at": [0, 0.015, -0.07],
+          "material": "plastic_black",
+          "radius": 0.012,
+          "solid": false
+        },
+        {
+          "size": [0.565, 0.37, 0.035],
+          "at": [0, 0.1875, -0.0195],
+          "material": "plastic_black",
+          "radius": 0.012,
+          "solid": false
+        },
+        {
+          "size": [0.43, 0.018, 0.13],
+          "at": [0, 0, 0.24],
+          "material": "plastic_black",
+          "radius": 0.007,
+          "solid": false
+        },
+        {"size": [0.39, 0.006, 0.018], "at": [0, 0.017, 0.195], "material": "trim", "radius": 0.003, "solid": false},
+        {"size": [0.39, 0.006, 0.018], "at": [0, 0.017, 0.219], "material": "trim", "radius": 0.003, "solid": false},
+        {"size": [0.39, 0.006, 0.018], "at": [0, 0.017, 0.243], "material": "trim", "radius": 0.003, "solid": false},
+        {"size": [0.39, 0.006, 0.018], "at": [0, 0.017, 0.267], "material": "trim", "radius": 0.003, "solid": false},
+        {"size": [0.39, 0.006, 0.018], "at": [0, 0.017, 0.291], "material": "trim", "radius": 0.003, "solid": false},
+        {
+          "size": [0.062, 0.028, 0.1],
+          "at": [0.32, 0, 0.25],
+          "material": "plastic_black",
+          "radius": 0.013,
+          "solid": false
+        }
       ],
       "node": {"scene": "res://game/stations/computer.tscn", "at": [0, 0.3725, 0]}
     },
@@ -115,6 +151,273 @@
         {"size": [0.1, 0.7, 0.1], "at": [0, 0, 0], "material": "metal_dark"}
       ]
     },
-    "mailboxes": {"boxes": [{"size": [4, 1.6, 0.4], "at": [0, 0.3, 0], "material": "metal"}]}
+    "mailboxes": {"boxes": [{"size": [4, 1.6, 0.4], "at": [0, 0.3, 0], "material": "metal"}]},
+    "office_chair": {
+      "boxes": [
+        {"size": [0.52, 0.1, 0.5], "at": [0, 0.42, 0], "material": "leather", "radius": 0.045},
+        {
+          "size": [0.5, 0.62, 0.09],
+          "at": [0, 0.58, 0.235],
+          "material": "leather",
+          "radius": 0.042,
+          "turn": [-8, 0, 0]
+        },
+        {
+          "size": [0.3, 0.14, 0.08],
+          "at": [0, 1.2, 0.29],
+          "material": "leather",
+          "radius": 0.038,
+          "turn": [-8, 0, 0],
+          "solid": false
+        },
+        {"size": [0.05, 0.3, 0.05], "at": [0, 0.13, 0], "material": "metal", "shape": "cylinder", "solid": false},
+        {
+          "size": [0.09, 0.05, 0.09],
+          "at": [0, 0.08, 0],
+          "material": "plastic_black",
+          "shape": "cylinder",
+          "solid": false
+        },
+        {
+          "size": [0.05, 0.035, 0.3],
+          "at": [0.0, 0.07, 0.15],
+          "material": "plastic_black",
+          "radius": 0.015,
+          "turn": [0, 0, 0],
+          "solid": false
+        },
+        {
+          "size": [0.05, 0.035, 0.3],
+          "at": [0.143, 0.07, 0.046],
+          "material": "plastic_black",
+          "radius": 0.015,
+          "turn": [0, 72, 0],
+          "solid": false
+        },
+        {
+          "size": [0.05, 0.035, 0.3],
+          "at": [0.088, 0.07, -0.121],
+          "material": "plastic_black",
+          "radius": 0.015,
+          "turn": [0, 144, 0],
+          "solid": false
+        },
+        {
+          "size": [0.05, 0.035, 0.3],
+          "at": [-0.088, 0.07, -0.121],
+          "material": "plastic_black",
+          "radius": 0.015,
+          "turn": [0, 216, 0],
+          "solid": false
+        },
+        {
+          "size": [0.05, 0.035, 0.3],
+          "at": [-0.143, 0.07, 0.046],
+          "material": "plastic_black",
+          "radius": 0.015,
+          "turn": [0, 288, 0],
+          "solid": false
+        },
+        {
+          "size": [0.055, 0.055, 0.055],
+          "at": [0.0, 0, 0.29],
+          "material": "plastic_black",
+          "shape": "cylinder",
+          "solid": false
+        },
+        {
+          "size": [0.055, 0.055, 0.055],
+          "at": [0.276, 0, 0.09],
+          "material": "plastic_black",
+          "shape": "cylinder",
+          "solid": false
+        },
+        {
+          "size": [0.055, 0.055, 0.055],
+          "at": [0.171, 0, -0.235],
+          "material": "plastic_black",
+          "shape": "cylinder",
+          "solid": false
+        },
+        {
+          "size": [0.055, 0.055, 0.055],
+          "at": [-0.171, 0, -0.235],
+          "material": "plastic_black",
+          "shape": "cylinder",
+          "solid": false
+        },
+        {
+          "size": [0.055, 0.055, 0.055],
+          "at": [-0.276, 0, 0.09],
+          "material": "plastic_black",
+          "shape": "cylinder",
+          "solid": false
+        },
+        {
+          "size": [0.05, 0.03, 0.27],
+          "at": [-0.29, 0.65, 0.02],
+          "material": "plastic_black",
+          "radius": 0.013,
+          "solid": false
+        },
+        {
+          "size": [0.05, 0.03, 0.27],
+          "at": [0.29, 0.65, 0.02],
+          "material": "plastic_black",
+          "radius": 0.013,
+          "solid": false
+        },
+        {
+          "size": [0.03, 0.2, 0.04],
+          "at": [-0.285, 0.46, 0.05],
+          "material": "plastic_black",
+          "radius": 0.012,
+          "solid": false
+        },
+        {
+          "size": [0.03, 0.2, 0.04],
+          "at": [0.285, 0.46, 0.05],
+          "material": "plastic_black",
+          "radius": 0.012,
+          "solid": false
+        }
+      ]
+    },
+    "steel_desk": {"scene": "res://game/props/steel_desk.tscn"},
+    "armchair": {"scene": "res://game/props/armchair.tscn"},
+    "desk_lamp": {"scene": "res://game/props/desk_lamp.tscn"},
+    "small_plant": {"scene": "res://game/props/small_plant.tscn"},
+    "tall_plant": {"scene": "res://game/props/tall_plant.tscn"},
+    "desk_papers": {"scene": "res://game/props/desk_papers.tscn"},
+    "credenza": {
+      "boxes": [
+        {"size": [2.4, 0.66, 0.48], "at": [0, 0.06, 0], "material": "wood"},
+        {"size": [2.3, 0.06, 0.42], "at": [0, 0, -0.01], "material": "trim"},
+        {"size": [2.44, 0.03, 0.5], "at": [0, 0.72, 0], "material": "wood"},
+        {"size": [0.006, 0.6, 0.005], "at": [-0.6, 0.09, 0.241], "material": "trim", "solid": false},
+        {"size": [0.006, 0.6, 0.005], "at": [0, 0.09, 0.241], "material": "trim", "solid": false},
+        {"size": [0.006, 0.6, 0.005], "at": [0.6, 0.09, 0.241], "material": "trim", "solid": false},
+        {"size": [0.012, 0.12, 0.02], "at": [-0.66, 0.36, 0.25], "material": "metal", "solid": false},
+        {"size": [0.012, 0.12, 0.02], "at": [-0.06, 0.36, 0.25], "material": "metal", "solid": false},
+        {"size": [0.012, 0.12, 0.02], "at": [0.54, 0.36, 0.25], "material": "metal", "solid": false},
+        {"size": [0.012, 0.12, 0.02], "at": [1.14, 0.36, 0.25], "material": "metal", "solid": false}
+      ]
+    },
+    "bookcase": {
+      "boxes": [
+        {"size": [1.2, 2.1, 0.03], "at": [0, 0, -0.16], "material": "wood"},
+        {"size": [0.03, 2.1, 0.34], "at": [-0.585, 0, 0], "material": "wood"},
+        {"size": [0.03, 2.1, 0.34], "at": [0.585, 0, 0], "material": "wood"},
+        {"size": [1.14, 0.025, 0.32], "at": [0, 0.1, 0], "material": "wood"},
+        {"size": [1.14, 0.025, 0.32], "at": [0, 0.51, 0], "material": "wood"},
+        {"size": [1.14, 0.025, 0.32], "at": [0, 0.92, 0], "material": "wood"},
+        {"size": [1.14, 0.025, 0.32], "at": [0, 1.33, 0], "material": "wood"},
+        {"size": [1.14, 0.025, 0.32], "at": [0, 1.74, 0], "material": "wood"},
+        {"size": [1.2, 0.03, 0.34], "at": [0, 2.1, 0], "material": "wood"},
+        {"size": [0.035, 0.214, 0.2], "at": [-0.503, 0.125, -0.02], "material": "book_red", "solid": false},
+        {"size": [0.05, 0.208, 0.2], "at": [-0.458, 0.125, -0.02], "material": "fabric", "solid": false},
+        {"size": [0.031, 0.208, 0.2], "at": [-0.415, 0.125, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.028, 0.238, 0.2], "at": [-0.384, 0.125, -0.02], "material": "book_red", "solid": false},
+        {"size": [0.053, 0.257, 0.2], "at": [-0.341, 0.125, -0.02], "material": "book_red", "solid": false},
+        {"size": [0.042, 0.236, 0.2], "at": [-0.292, 0.125, -0.02], "material": "book_red", "solid": false},
+        {"size": [0.042, 0.212, 0.2], "at": [-0.248, 0.125, -0.02], "material": "fabric", "solid": false},
+        {"size": [0.029, 0.228, 0.2], "at": [-0.21, 0.125, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.028, 0.251, 0.2], "at": [-0.18, 0.125, -0.02], "material": "book_red", "solid": false},
+        {"size": [0.045, 0.238, 0.2], "at": [-0.061, 0.125, -0.02], "material": "fabric", "solid": false},
+        {"size": [0.053, 0.233, 0.2], "at": [-0.01, 0.125, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.046, 0.222, 0.2], "at": [0.042, 0.125, -0.02], "material": "fabric", "solid": false},
+        {"size": [0.04, 0.231, 0.2], "at": [0.087, 0.125, -0.02], "material": "fabric", "solid": false},
+        {"size": [0.054, 0.211, 0.2], "at": [0.136, 0.125, -0.02], "material": "book_tan", "solid": false},
+        {"size": [0.048, 0.252, 0.2], "at": [0.339, 0.125, -0.02], "material": "book_tan", "solid": false},
+        {"size": [0.035, 0.232, 0.2], "at": [0.383, 0.125, -0.02], "material": "trim", "solid": false},
+        {"size": [0.027, 0.208, 0.2], "at": [0.416, 0.125, -0.02], "material": "book_red", "solid": false},
+        {"size": [0.027, 0.263, 0.2], "at": [0.445, 0.125, -0.02], "material": "trim", "solid": false},
+        {"size": [0.034, 0.235, 0.2], "at": [-0.503, 0.535, -0.02], "material": "book_red", "solid": false},
+        {"size": [0.053, 0.232, 0.2], "at": [-0.457, 0.535, -0.02], "material": "trim", "solid": false},
+        {"size": [0.027, 0.269, 0.2], "at": [-0.415, 0.535, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.037, 0.283, 0.2], "at": [-0.382, 0.535, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.038, 0.249, 0.2], "at": [-0.342, 0.535, -0.02], "material": "trim", "solid": false},
+        {"size": [0.051, 0.225, 0.2], "at": [-0.296, 0.535, -0.02], "material": "book_tan", "solid": false},
+        {"size": [0.045, 0.234, 0.2], "at": [-0.246, 0.535, -0.02], "material": "book_red", "solid": false},
+        {"size": [0.03, 0.221, 0.2], "at": [-0.206, 0.535, -0.02], "material": "trim", "solid": false},
+        {"size": [0.05, 0.216, 0.2], "at": [-0.164, 0.535, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.038, 0.233, 0.2], "at": [-0.118, 0.535, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.046, 0.246, 0.2], "at": [-0.074, 0.535, -0.02], "material": "book_red", "solid": false},
+        {"size": [0.039, 0.278, 0.2], "at": [-0.03, 0.535, -0.02], "material": "fabric", "solid": false},
+        {"size": [0.027, 0.206, 0.2], "at": [0.151, 0.535, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.041, 0.285, 0.2], "at": [0.322, 0.535, -0.02], "material": "book_red", "solid": false},
+        {"size": [0.051, 0.255, 0.2], "at": [0.37, 0.535, -0.02], "material": "book_tan", "solid": false},
+        {"size": [0.054, 0.254, 0.2], "at": [0.424, 0.535, -0.02], "material": "book_red", "solid": false},
+        {"size": [0.05, 0.289, 0.2], "at": [-0.495, 0.945, -0.02], "material": "trim", "solid": false},
+        {"size": [0.034, 0.213, 0.2], "at": [-0.451, 0.945, -0.02], "material": "book_tan", "solid": false},
+        {"size": [0.039, 0.262, 0.2], "at": [-0.413, 0.945, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.054, 0.248, 0.2], "at": [-0.364, 0.945, -0.02], "material": "fabric", "solid": false},
+        {"size": [0.052, 0.268, 0.2], "at": [-0.309, 0.945, -0.02], "material": "book_red", "solid": false},
+        {"size": [0.046, 0.224, 0.2], "at": [-0.258, 0.945, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.036, 0.22, 0.2], "at": [-0.215, 0.945, -0.02], "material": "fabric", "solid": false},
+        {"size": [0.035, 0.22, 0.2], "at": [-0.178, 0.945, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.049, 0.274, 0.2], "at": [-0.134, 0.945, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.031, 0.244, 0.2], "at": [-0.092, 0.945, -0.02], "material": "book_red", "solid": false},
+        {"size": [0.049, 0.243, 0.2], "at": [-0.05, 0.945, -0.02], "material": "fabric", "solid": false},
+        {"size": [0.054, 0.24, 0.2], "at": [0.004, 0.945, -0.02], "material": "book_tan", "solid": false},
+        {"size": [0.054, 0.233, 0.2], "at": [0.06, 0.945, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.039, 0.23, 0.2], "at": [0.108, 0.945, -0.02], "material": "fabric", "solid": false},
+        {"size": [0.05, 0.243, 0.2], "at": [0.155, 0.945, -0.02], "material": "book_red", "solid": false},
+        {"size": [0.05, 0.211, 0.2], "at": [0.207, 0.945, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.039, 0.216, 0.2], "at": [0.253, 0.945, -0.02], "material": "book_tan", "solid": false},
+        {"size": [0.028, 0.285, 0.2], "at": [0.289, 0.945, -0.02], "material": "trim", "solid": false},
+        {"size": [0.037, 0.285, 0.2], "at": [0.323, 0.945, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.055, 0.202, 0.2], "at": [0.371, 0.945, -0.02], "material": "trim", "solid": false},
+        {"size": [0.049, 0.213, 0.2], "at": [0.425, 0.945, -0.02], "material": "trim", "solid": false},
+        {"size": [0.045, 0.232, 0.2], "at": [-0.497, 1.355, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.026, 0.272, 0.2], "at": [-0.46, 1.355, -0.02], "material": "book_red", "solid": false},
+        {"size": [0.041, 0.284, 0.2], "at": [-0.425, 1.355, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.05, 0.219, 0.2], "at": [-0.377, 1.355, -0.02], "material": "book_tan", "solid": false},
+        {"size": [0.04, 0.269, 0.2], "at": [-0.33, 1.355, -0.02], "material": "fabric", "solid": false},
+        {"size": [0.038, 0.212, 0.2], "at": [-0.289, 1.355, -0.02], "material": "book_tan", "solid": false},
+        {"size": [0.052, 0.26, 0.2], "at": [-0.242, 1.355, -0.02], "material": "fabric", "solid": false},
+        {"size": [0.038, 0.283, 0.2], "at": [-0.195, 1.355, -0.02], "material": "fabric", "solid": false},
+        {"size": [0.03, 0.246, 0.2], "at": [-0.159, 1.355, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.043, 0.27, 0.2], "at": [-0.121, 1.355, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.039, 0.265, 0.2], "at": [-0.078, 1.355, -0.02], "material": "book_tan", "solid": false},
+        {"size": [0.045, 0.248, 0.2], "at": [-0.034, 1.355, -0.02], "material": "book_red", "solid": false},
+        {"size": [0.051, 0.205, 0.2], "at": [0.016, 1.355, -0.02], "material": "book_red", "solid": false},
+        {"size": [0.048, 0.246, 0.2], "at": [0.068, 1.355, -0.02], "material": "book_red", "solid": false},
+        {"size": [0.038, 0.255, 0.2], "at": [0.113, 1.355, -0.02], "material": "fabric", "solid": false},
+        {"size": [0.031, 0.225, 0.2], "at": [0.149, 1.355, -0.02], "material": "trim", "solid": false},
+        {"size": [0.04, 0.222, 0.2], "at": [0.187, 1.355, -0.02], "material": "book_tan", "solid": false},
+        {"size": [0.053, 0.28, 0.2], "at": [0.235, 1.355, -0.02], "material": "trim", "solid": false},
+        {"size": [0.029, 0.211, 0.2], "at": [0.278, 1.355, -0.02], "material": "book_red", "solid": false},
+        {"size": [0.045, 0.239, 0.2], "at": [0.317, 1.355, -0.02], "material": "book_tan", "solid": false},
+        {"size": [0.049, 0.281, 0.2], "at": [0.366, 1.355, -0.02], "material": "book_tan", "solid": false},
+        {"size": [0.029, 0.279, 0.2], "at": [0.407, 1.355, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.047, 0.208, 0.2], "at": [0.447, 1.355, -0.02], "material": "book_green", "solid": false},
+        {"size": [0.055, 0.275, 0.2], "at": [-0.492, 1.765, -0.02], "material": "trim", "solid": false},
+        {"size": [0.055, 0.236, 0.2], "at": [-0.435, 1.765, -0.02], "material": "book_tan", "solid": false},
+        {"size": [0.038, 0.202, 0.2], "at": [-0.254, 1.765, -0.02], "material": "fabric", "solid": false},
+        {"size": [0.052, 0.216, 0.2], "at": [0.072, 1.765, -0.02], "material": "trim", "solid": false},
+        {"size": [0.05, 0.261, 0.2], "at": [0.125, 1.765, -0.02], "material": "trim", "solid": false},
+        {"size": [0.029, 0.283, 0.2], "at": [0.166, 1.765, -0.02], "material": "book_tan", "solid": false},
+        {"size": [0.028, 0.205, 0.2], "at": [0.197, 1.765, -0.02], "material": "trim", "solid": false},
+        {"size": [0.033, 0.255, 0.2], "at": [0.292, 1.765, -0.02], "material": "book_tan", "solid": false},
+        {"size": [0.051, 0.241, 0.2], "at": [0.336, 1.765, -0.02], "material": "fabric", "solid": false},
+        {"size": [0.038, 0.282, 0.2], "at": [0.383, 1.765, -0.02], "material": "book_red", "solid": false}
+      ]
+    },
+    "picture": {
+      "boxes": [
+        {"size": [1.3, 0.9, 0.03], "at": [0, 1.15, 0.015], "material": "trim", "solid": false},
+        {"size": [1.2, 0.8, 0.006], "at": [0, 1.2, 0.032], "material": "sill", "solid": false},
+        {"size": [0.42, 0.56, 0.002], "at": [-0.24, 1.32, 0.036], "material": "book_red", "solid": false},
+        {"size": [0.5, 0.18, 0.002], "at": [0.22, 1.32, 0.036], "material": "book_tan", "solid": false},
+        {"size": [0.18, 0.3, 0.002], "at": [0.38, 1.56, 0.036], "material": "book_green", "solid": false}
+      ]
+    },
+    "waste_bin": {
+      "boxes": [
+        {"size": [0.28, 0.32, 0.28], "at": [0, 0, 0], "material": "metal", "shape": "cylinder"},
+        {"size": [0.255, 0.004, 0.255], "at": [0, 0.32, 0], "material": "plastic_black", "shape": "cylinder", "solid": false}
+      ]
+    }
   }
 }

@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://game/core/game.gd" id="game"]
 [ext_resource type="Script" path="res://game/core/floor_manager.gd" id="floors"]
 [ext_resource type="Script" path="res://game/core/elevator.gd" id="elevator"]
-[ext_resource type="Script" path="res://game/city/placeholder_city.gd" id="city"]
+[ext_resource type="Script" path="res://game/city/city.gd" id="city"]
 [ext_resource type="PackedScene" path="res://game/core/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://game/ui/hud.tscn" id="hud"]
 [ext_resource type="Environment" path="res://art/blue_hour.tres" id="sky"]
@@ -17,7 +17,7 @@ environment = ExtResource("sky")
 [node name="Skylight" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.8, 0.4, -0.45, 0, 0.75, 0.66, 0.6, -0.53, 0.6, 0, 500, 0)
 light_color = Color(0.55, 0.68, 1, 1)
-light_energy = 0.25
+light_energy = 0.45
 light_cull_mask = 2
 
 [node name="City" type="Node3D" parent="."]

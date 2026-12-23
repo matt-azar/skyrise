@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/pachira_aquatica_01/pachira_aquatica_01.gltf" id="1_idwtw"]
+[ext_resource type="Material" path="res://art/materials/trim.tres" id="2_1li4b"]
+[ext_resource type="Material" path="res://art/materials/plastic_black.tres" id="3_5y1qr"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2dmip"]
+lightmap_size_hint = Vector2i(16, 12)
+material = ExtResource("2_1li4b")
+add_uv2 = true
+top_radius = 0.23
+bottom_radius = 0.23
+height = 0.4
+radial_segments = 32
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5v2nx"]
+lightmap_size_hint = Vector2i(15, 8)
+material = ExtResource("3_5y1qr")
+add_uv2 = true
+top_radius = 0.21
+bottom_radius = 0.21
+height = 0.01
+radial_segments = 32
+rings = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_idef2"]
+size = Vector3(0.46, 1.2, 0.46)
+
+[node name="TallPlant" type="StaticBody3D" unique_id=228824330]
+
+[node name="PachiraAquatica01" parent="." unique_id=1757618824 instance=ExtResource("1_idwtw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+
+[node name="pachira_aquatica_01_bark_a" parent="PachiraAquatica01" index="0" unique_id=311352342]
+visible = false
+
+[node name="pachira_aquatica_01_bark_b" parent="PachiraAquatica01" index="1" unique_id=1400897692]
+visible = false
+
+[node name="pachira_aquatica_01_bark_c" parent="PachiraAquatica01" index="2" unique_id=1342978328]
+visible = false
+
+[node name="pachira_aquatica_01_bark_d" parent="PachiraAquatica01" index="3" unique_id=1204175834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="pachira_aquatica_01_leaves_a" parent="PachiraAquatica01" index="4" unique_id=2055385230]
+visible = false
+
+[node name="pachira_aquatica_01_leaves_b" parent="PachiraAquatica01" index="5" unique_id=409407335]
+visible = false
+
+[node name="pachira_aquatica_01_leaves_c" parent="PachiraAquatica01" index="6" unique_id=1416228482]
+visible = false
+
+[node name="pachira_aquatica_01_leaves_d" parent="PachiraAquatica01" index="7" unique_id=440501607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Pot" type="MeshInstance3D" parent="." unique_id=143482989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("CylinderMesh_2dmip")
+
+[node name="Soil" type="MeshInstance3D" parent="." unique_id=264837869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.402, 0)
+mesh = SubResource("CylinderMesh_5v2nx")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1977169046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_idef2")
+
+[editable path="PachiraAquatica01"]

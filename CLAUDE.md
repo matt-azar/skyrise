@@ -28,7 +28,15 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - Never edit `generated.tscn` or anything in `game/props/generated/`. Hand edits go in `floors/<id>/floor.tscn`, which the generator creates once and never writes again.
 - Ids become node names. Hand edits and saves refer to them, so renaming one breaks both.
 - To replace a grey-box prop with a finished model, give its entry in `data/props.json` a `scene`.
+- After changing a floor or `data/props.json`, run `scripts/bake FLOOR` for each floor affected and commit `lit.tscn`, `light.lmbake`, `light.exr` and `light.exr.import`. Until then the game warns and shows that floor without baked light. Changing only a material's color doesn't trigger the warning, but the bounced light will be out of date.
+- Prop shapes in `data/props.json` can be boxes, cylinders or rounded boxes. Props made from downloaded models are small scenes in `game/props/`.
 - Plan coordinates are `[x, z]` in meters. +x is east, +z is south, and the elevator cab is at `[0, 0]`. Every floor leaves the same elevator opening in its wall at z = 1.3.
+
+## City
+
+- `tools/city/fetch.py` downloads building outlines and streets from NYC Open Data into `data/city/`. `scripts/city` turns them into `game/city/generated/blocks.scn`. Both are committed, so neither is needed to play.
+- The city is on render layer 2, and its sky light only reaches that layer.
+- `tools/assets/fetch.py` downloads the textures and models listed in `docs/assets.csv`.
 
 ## Code
 

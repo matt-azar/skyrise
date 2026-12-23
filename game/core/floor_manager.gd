@@ -13,6 +13,9 @@ const PERSIST := &"persist"
 var level := 0
 var floor_root: Node3D
 
+## What is added to the tree: the floor, or the lit scene holding it.
+var _holder: Node3D
+
 
 ## The manager whose floor holds a node, or null.
 static func containing(node: Node) -> FloorManager:
@@ -26,8 +29,9 @@ func unload_floor() -> void:
 	if floor_root == null:
 		return
 	capture()
-	remove_child(floor_root)
-	floor_root.queue_free()
+	remove_child(_holder)
+	_holder.queue_free()
+	_holder = null
 	floor_root = null
 	level = 0
 
@@ -38,7 +42,9 @@ func load_floor(new_level: int) -> bool:
 	if stop.is_empty():
 		push_error("No elevator stop at level %d" % new_level)
 		return false
-	var path := Building.scene_path(stop.floor)
+	var lit := Building.lit_path(stop.floor)
+	var is_lit := ResourceLoader.exists(lit)
+	var path := lit if is_lit else Building.scene_path(stop.floor)
 	if ResourceLoader.load_threaded_request(path) != OK:
 		return false
 	while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
@@ -46,16 +52,28 @@ func load_floor(new_level: int) -> bool:
 	var scene := ResourceLoader.load_threaded_get(path) as PackedScene
 	if scene == null:
 		return false
+	var holder := scene.instantiate() as Node3D
+	if is_lit and not _is_current(holder, stop.floor):
+		push_warning("Floor %s changed since it was baked. Run scripts/bake %s." % [stop.floor, stop.floor])
+		holder.free()
+		is_lit = false
+		holder = (load(Building.scene_path(stop.floor)) as PackedScene).instantiate() as Node3D
 	unload_floor()
 	level = new_level
-	floor_root = scene.instantiate() as Node3D
-	floor_root.position.y = Building.elevation(new_level)
-	add_child(floor_root)
+	_holder = holder
+	floor_root = _holder.get_node(^"Floor") as Node3D if is_lit else _holder
+	_holder.position.y = Building.elevation(new_level)
+	add_child(_holder)
 	_restore()
 	# Let physics see the new floor before anyone stands on it.
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	return true
+
+
+## Old baked light would sit in the wrong places, so a changed floor does without.
+func _is_current(holder: Node3D, floor_id: String) -> bool:
+	return not OS.has_feature("editor") or holder.get_meta(&"bake_key", "") == Building.bake_key(floor_id)
 
 
 ## Call when the player can see the floor.

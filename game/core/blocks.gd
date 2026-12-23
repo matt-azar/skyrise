@@ -16,6 +16,90 @@ static func box_mesh(size: Vector3, material_id: String) -> BoxMesh:
 	return mesh
 
 
+## An upright cylinder that fits inside [param size].
+static func cylinder_mesh(size: Vector3, material_id: String) -> CylinderMesh:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = size.x / 2.0
+	mesh.bottom_radius = size.x / 2.0
+	mesh.height = size.y
+	mesh.radial_segments = 32
+	mesh.rings = 0
+	mesh.add_uv2 = true
+	mesh.material = material(material_id)
+	return mesh
+
+
+## A box with rounded edges, for furniture. Its second UV set gives each face
+## its own patch, so it can take a lightmap.
+static func rounded_mesh(size: Vector3, radius: float, material_id: String) -> ArrayMesh:
+	const STEPS := 3
+	const PAD := 0.02
+	var half := size / 2.0
+	radius = minf(radius, size[size.min_axis_index()] * 0.499)
+	var inner := half - Vector3.ONE * radius
+	var points := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var patches := PackedVector2Array()
+	var indices := PackedInt32Array()
+	# Sides in the first row of the lightmap, top and bottom in the second.
+	var sheet := Vector2(2.0 * (size.x + size.z) + 5.0 * PAD, size.y + size.z + 3.0 * PAD)
+	var row_ends: Array[float] = [PAD, PAD]
+	for face: int in 6:
+		var axis: int = [2, 2, 0, 0, 1, 1][face]
+		var across: int = [0, 0, 2, 2, 0, 0][face]
+		var up: int = [1, 1, 1, 1, 2, 2][face]
+		var side := 1.0 if face % 2 == 0 else -1.0
+		var row := 1 if axis == 1 else 0
+		var corner := Vector2(row_ends[row], PAD if row == 0 else size.y + 2.0 * PAD)
+		row_ends[row] += size[across] + PAD
+		var first := points.size()
+		var count := 2 * STEPS + 2
+		for i: int in count:
+			for j: int in count:
+				var on_box := Vector3.ZERO
+				on_box[axis] = side * half[axis]
+				on_box[across] = _rounded_step(i, STEPS, inner[across], radius)
+				on_box[up] = _rounded_step(j, STEPS, inner[up], radius)
+				var core := on_box.clamp(-inner, inner)
+				var normal := (on_box - core).normalized()
+				points.append(core + normal * radius)
+				normals.append(normal)
+				patches.append((corner + Vector2(on_box[across] + half[across], on_box[up] + half[up])) / sheet)
+		var tangent := Vector3.ZERO
+		tangent[across] = 1.0
+		var rise := Vector3.ZERO
+		rise[up] = 1.0
+		var flip := tangent.cross(rise)[axis] * side > 0.0
+		for i: int in count - 1:
+			for j: int in count - 1:
+				var a := first + i * count + j
+				var b := a + count
+				# Godot's front faces wind clockwise.
+				var quad: Array[int] = [a, a + 1, b, b, a + 1, b + 1]
+				if not flip:
+					quad = [a, b, a + 1, b, b + 1, a + 1]
+				indices.append_array(PackedInt32Array(quad))
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = points
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV2] = patches
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	mesh.surface_set_material(0, material(material_id))
+	var texel: float = ProjectSettings.get_setting("rendering/lightmapping/primitive_meshes/texel_size", 0.2)
+	mesh.lightmap_size_hint = Vector2i((sheet / texel).ceil()).maxi(4)
+	return mesh
+
+
+## Grid lines across a rounded face: curved near both edges, flat between.
+static func _rounded_step(i: int, steps: int, inner: float, radius: float) -> float:
+	if i <= steps:
+		return -inner - radius * tan(PI / 4.0 * (steps - i) / steps)
+	return inner + radius * tan(PI / 4.0 * (i - steps - 1) / steps)
+
+
 ## Adds a visible box centred on [param at].
 static func add_mesh(parent: Node, id: String, mesh: Mesh, at: Vector3) -> MeshInstance3D:
 	var node := MeshInstance3D.new()

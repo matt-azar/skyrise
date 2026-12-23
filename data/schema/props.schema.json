@@ -4,27 +4,62 @@
   "description": "A prop's origin is on the ground at its middle and it faces +Z.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["props"],
+  "required": [
+    "props"
+  ],
   "properties": {
-    "$schema": { "type": "string" },
+    "$schema": {
+      "type": "string"
+    },
     "props": {
       "type": "object",
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "scene": { "type": "string", "description": "A finished scene to use instead of boxes." },
+          "scene": {
+            "type": "string",
+            "description": "A finished scene to use instead of boxes."
+          },
           "boxes": {
             "type": "array",
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["size", "at", "material"],
+              "required": [
+                "size",
+                "at",
+                "material"
+              ],
               "properties": {
-                "size": { "$ref": "#/$defs/vector" },
-                "at": { "$ref": "#/$defs/vector", "description": "Middle of the box's underside." },
-                "material": { "type": "string" },
-                "solid": { "type": "boolean" }
+                "size": {
+                  "$ref": "#/$defs/vector"
+                },
+                "at": {
+                  "$ref": "#/$defs/vector",
+                  "description": "Middle of the box's underside."
+                },
+                "material": {
+                  "type": "string"
+                },
+                "solid": {
+                  "type": "boolean"
+                },
+                "shape": {
+                  "enum": [
+                    "box",
+                    "cylinder"
+                  ]
+                },
+                "radius": {
+                  "type": "number",
+                  "minimum": 0.001,
+                  "description": "Rounds a box's edges."
+                },
+                "turn": {
+                  "$ref": "#/$defs/vector",
+                  "description": "Degrees about x, y and z, around the shape's middle."
+                }
               }
             }
           },
@@ -32,10 +67,17 @@
             "type": "object",
             "description": "A scene added to the boxes, such as an activity station.",
             "additionalProperties": false,
-            "required": ["scene", "at"],
+            "required": [
+              "scene",
+              "at"
+            ],
             "properties": {
-              "scene": { "type": "string" },
-              "at": { "$ref": "#/$defs/vector" }
+              "scene": {
+                "type": "string"
+              },
+              "at": {
+                "$ref": "#/$defs/vector"
+              }
             }
           }
         }
@@ -43,6 +85,13 @@
     }
   },
   "$defs": {
-    "vector": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } }
+    "vector": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    }
   }
 }

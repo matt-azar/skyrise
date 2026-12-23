@@ -4,7 +4,7 @@
 [ext_resource type="Material" path="res://art/materials/stone_dark.tres" id="ext_2"]
 
 [sub_resource type="BoxMesh" id="box_1"]
-lightmap_size_hint = Vector2i(27, 34)
+lightmap_size_hint = Vector2i(50, 63)
 material = ExtResource("ext_1")
 add_uv2 = true
 size = Vector3(4, 0.85999995, 0.62)
@@ -13,7 +13,7 @@ size = Vector3(4, 0.85999995, 0.62)
 size = Vector3(4, 0.85999995, 0.62)
 
 [sub_resource type="BoxMesh" id="box_2"]
-lightmap_size_hint = Vector2i(27, 26)
+lightmap_size_hint = Vector2i(50, 46)
 material = ExtResource("ext_2")
 add_uv2 = true
 size = Vector3(4, 0.04, 0.65999997)
@@ -22,7 +22,7 @@ size = Vector3(4, 0.04, 0.65999997)
 size = Vector3(4, 0.04, 0.65999997)
 
 [sub_resource type="BoxMesh" id="box_3"]
-lightmap_size_hint = Vector2i(25, 33)
+lightmap_size_hint = Vector2i(47, 60)
 material = ExtResource("ext_1")
 add_uv2 = true
 size = Vector3(4, 0.7, 0.35)

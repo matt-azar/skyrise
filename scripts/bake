@@ -8,4 +8,5 @@ source "$(dirname "$(readlink -f "$0")")/common.sh"
 isolate
 import_project
 "$root/scripts/offscreen" "$godot" --editor --path "$root" ${SKYRISE_GPU:+--gpu-index "$SKYRISE_GPU"} \
-	-- --bake="$1" "${@:2}"
+	-- --bake="$1" "${@:2}" 2> >(grep -vE 'Parameter "scenario" is null|_render_reflection_probe_step' >&2)
+# The hidden errors are reflection probes waiting for the editor to show the floor.

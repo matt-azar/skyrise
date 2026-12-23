@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/metal.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/plastic_black.tres" id="ext_2"]
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(10, 10)
+material = ExtResource("ext_1")
+add_uv2 = true
+top_radius = 0.14
+bottom_radius = 0.14
+height = 0.32
+radial_segments = 32
+rings = 0
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.28, 0.32, 0.28)
+
+[sub_resource type="CylinderMesh" id="box_2"]
+lightmap_size_hint = Vector2i(10, 6)
+material = ExtResource("ext_2")
+add_uv2 = true
+top_radius = 0.1275
+bottom_radius = 0.1275
+height = 0.004
+radial_segments = 32
+rings = 0
+
+[node name="WasteBin" type="StaticBody3D" unique_id=1590856497]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+shape = SubResource("box_3")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.322, 0)
+mesh = SubResource("box_2")

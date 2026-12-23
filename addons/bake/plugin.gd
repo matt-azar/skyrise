@@ -50,9 +50,14 @@ func _bake(id: String) -> String:
 	if button == null:
 		return "Godot's Bake Lightmaps button was not found"
 	var started := Time.get_ticks_msec()
-	button.pressed.emit() # Returns when the bake is done.
-	await get_tree().process_frame
-	var data := lightmap.light_data
+	var data: LightmapGIData = null
+	# A floor's first bake can end before Godot has imported the new picture.
+	for attempt: int in 2:
+		button.pressed.emit() # Returns when the bake is done.
+		await get_tree().process_frame
+		data = lightmap.light_data
+		if data != null and data.get_user_count() > 0:
+			break
 	if data == null or data.get_user_count() == 0:
 		return "the bake made no lightmap"
 	print("%d surfaces in %.1f s" % [data.get_user_count(), (Time.get_ticks_msec() - started) / 1000.0])
@@ -65,6 +70,7 @@ func _prepare(id: String, folder: String) -> void:
 	ResourceSaver.save(LightmapGIData.new(), data_path)
 	var root := Node3D.new()
 	root.name = id.to_pascal_case()
+	root.set_meta(&"bake_key", Building.bake_key(id))
 	var floor_scene := (load(folder + "floor.tscn") as PackedScene) \
 			.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	floor_scene.name = "Floor"

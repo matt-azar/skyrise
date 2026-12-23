@@ -1,6 +1,7 @@
 extends Node
 ## Saves a picture from each fixed view in data/views.json, then quits.
-## Use through scripts/shots. With --note=ID it takes that dev note's view instead.
+## Use through scripts/shots. With --note=ID it takes that dev note's view instead,
+## and with --only=TEXT just the views with that in their name.
 
 const SETTLE_FRAMES := 20
 
@@ -19,12 +20,18 @@ func _ready() -> void:
 	add_child(camera)
 	camera.make_current()
 	var failures := 0
+	var taken := 0
 	var views: Array = Building.read_json("res://data/views.json").shots
 	if Args.has("note"):
 		views = [_view_of_note(Args.value("note"))]
 	for view: Dictionary in views:
+		if Args.has("only") and not String(view.name).contains(Args.value("only")):
+			continue
+		taken += 1
 		var level := int(view.level)
-		if game.floors.level != level:
+		if view.get("bare", false): # Only the city, from a level that may have no stop.
+			game.floors.unload_floor()
+		elif game.floors.level != level:
 			await game.floors.load_floor(level)
 			game.elevator.place_at(level)
 		if view.get("elevator_open", false):
@@ -47,7 +54,9 @@ func _ready() -> void:
 			printerr("shots: %s: %s" % [path, error_string(error)])
 		else:
 			print("shot ", path)
-	get_tree().quit(1 if failures > 0 else 0)
+	if taken == 0:
+		printerr("shots: no such view")
+	get_tree().quit(1 if failures > 0 or taken == 0 else 0)
 
 
 func _view_of_note(id: String) -> Dictionary:

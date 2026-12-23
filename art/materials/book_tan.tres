@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "book_tan"
+albedo_color = Color(0.42, 0.33, 0.2, 1)
+roughness = 0.75

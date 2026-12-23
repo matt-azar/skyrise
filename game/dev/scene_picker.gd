@@ -35,6 +35,8 @@ func pick(from: Vector3, direction: Vector3) -> Array[Hit]:
 	var hits: Array[Hit] = []
 	for root: Node in [game.floors, game.elevator, game.get_node(^"City")]:
 		for node: Node in root.find_children("*", "MeshInstance3D", true, false):
+			if node.name.begins_with("Buildings_"):
+				continue # Tested one by one below.
 			var hit := _test_mesh(node as MeshInstance3D, from, direction)
 			if hit != null:
 				hits.append(hit)
@@ -98,25 +100,18 @@ func _test_mesh(node: MeshInstance3D, from: Vector3, direction: Vector3) -> Hit:
 
 
 func _test_city(from: Vector3, direction: Vector3) -> Hit:
-	var boxes: Array[AABB] = game.get_node(^"City").get(&"boxes")
-	var best: Hit = null
-	for i: int in boxes.size():
-		var at: Variant = boxes[i].intersects_ray(from, direction)
-		if at == null or (best != null and from.distance_to(at) >= best.distance):
-			continue
-		best = Hit.new()
-		best.point = at
-		best.distance = from.distance_to(at)
-		best.box = boxes[i]
-		best.title = "City building %d" % i
-		best.about = {
-			"kind": "city",
-			"building": i,
-			"center": _list(boxes[i].get_center()),
-			"size": _list(boxes[i].size),
-			"source": "game/city/placeholder_city.gd",
-		}
-	return best
+	var found := (game.get_node(^"City") as City).pick(from, direction)
+	if found.is_empty():
+		return null
+	var hit := Hit.new()
+	hit.point = found.point
+	hit.distance = from.distance_to(hit.point)
+	hit.box = found.box
+	hit.about = found.about
+	hit.title = "City building, %d m tall" % roundi(hit.about.height)
+	if hit.about.year > 0:
+		hit.title += ", built %d" % hit.about.year
+	return hit
 
 
 ## Climbs from a mesh to the prop, wall piece, door or elevator part it is in.
@@ -155,7 +150,7 @@ func _describe(hit: Hit) -> void:
 		hit.title = _words(hit.thing.name)
 		hit.about["kind"] = "city"
 		hit.about["path"] = String(game.get_path_to(hit.thing))
-		hit.about["source"] = "game/city/placeholder_city.gd"
+		hit.about["source"] = "game/city/city.gd"
 
 
 func _describe_on_floor(hit: Hit) -> void:

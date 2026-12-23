@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/metal_office_desk/metal_office_desk.gltf" id="1_wlo1j"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kxr5v"]
+size = Vector3(2, 0.79, 0.92)
+
+[node name="SteelDesk" type="StaticBody3D" unique_id=173770355]
+
+[node name="MetalOfficeDesk" parent="." unique_id=655228426 instance=ExtResource("1_wlo1j")]
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1278446115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.395, 0)
+shape = SubResource("BoxShape3D_kxr5v")

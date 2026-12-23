@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Rebuilds the city's meshes from data/city. To refresh that data from NYC Open
+# Data first, run tools/city/fetch.py.
+set -euo pipefail
+source "$(dirname "$(readlink -f "$0")")/common.sh"
+isolate
+import_project
+timeout 300 "$godot" --headless --path "$root" res://tools/city/build.tscn

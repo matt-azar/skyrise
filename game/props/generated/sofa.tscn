@@ -3,7 +3,7 @@
 [ext_resource type="Material" path="res://art/materials/fabric.tres" id="ext_1"]
 
 [sub_resource type="BoxMesh" id="box_1"]
-lightmap_size_hint = Vector2i(18, 20)
+lightmap_size_hint = Vector2i(32, 34)
 material = ExtResource("ext_1")
 add_uv2 = true
 size = Vector3(2, 0.42, 0.84999996)
@@ -12,7 +12,7 @@ size = Vector3(2, 0.42, 0.84999996)
 size = Vector3(2, 0.42, 0.84999996)
 
 [sub_resource type="BoxMesh" id="box_2"]
-lightmap_size_hint = Vector2i(15, 20)
+lightmap_size_hint = Vector2i(26, 34)
 material = ExtResource("ext_1")
 add_uv2 = true
 size = Vector3(2, 0.39999998, 0.22)
@@ -21,7 +21,7 @@ size = Vector3(2, 0.39999998, 0.22)
 size = Vector3(2, 0.39999998, 0.22)
 
 [sub_resource type="BoxMesh" id="box_3"]
-lightmap_size_hint = Vector2i(9, 12)
+lightmap_size_hint = Vector2i(14, 18)
 material = ExtResource("ext_1")
 add_uv2 = true
 size = Vector3(0.19999999, 0.19999999, 0.84999996)

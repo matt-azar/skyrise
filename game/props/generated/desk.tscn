@@ -4,7 +4,7 @@
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_2"]
 
 [sub_resource type="BoxMesh" id="box_1"]
-lightmap_size_hint = Vector2i(15, 14)
+lightmap_size_hint = Vector2i(27, 22)
 material = ExtResource("ext_1")
 add_uv2 = true
 size = Vector3(1.5999999, 0.04, 0.75)
@@ -13,7 +13,7 @@ size = Vector3(1.5999999, 0.04, 0.75)
 size = Vector3(1.5999999, 0.04, 0.75)
 
 [sub_resource type="BoxMesh" id="box_2"]
-lightmap_size_hint = Vector2i(7, 16)
+lightmap_size_hint = Vector2i(11, 26)
 material = ExtResource("ext_2")
 add_uv2 = true
 size = Vector3(0.04, 0.7, 0.7)
@@ -22,7 +22,7 @@ size = Vector3(0.04, 0.7, 0.7)
 size = Vector3(0.04, 0.7, 0.7)
 
 [sub_resource type="BoxMesh" id="box_3"]
-lightmap_size_hint = Vector2i(11, 17)
+lightmap_size_hint = Vector2i(19, 28)
 material = ExtResource("ext_1")
 add_uv2 = true
 size = Vector3(1.48, 0.39999998, 0.03)

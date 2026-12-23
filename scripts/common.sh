@@ -16,7 +16,7 @@ isolate() {
 import_project() {
 	local stamp="$root/.godot/skyrise-imported"
 	if [[ ! -e "$stamp" || -n "$(find "$root" -path "$root/.godot" -prune -o -path "$root/.git" -prune -o \
-			-type f \( -name '*.gd' -o -name '*.png' -o -name '*.glb' -o -name '*.ogg' -o -name '*.hdr' \
+			-type f \( -name '*.gd' -o -name '*.png' -o -name '*.jpg' -o -name '*.gltf' -o -name '*.glb' -o -name '*.ogg' -o -name '*.hdr' \
 			-o -name '*.gdshader' -o -name project.godot \) -newer "$stamp" -print -quit)" ]]; then
 		local log
 		if ! log="$("$godot" --headless --path "$root" --import 2>&1)" || grep -qE '^(SCRIPT )?ERROR' <<<"$log"; then

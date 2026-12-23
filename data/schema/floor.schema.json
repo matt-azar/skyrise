@@ -9,6 +9,7 @@
     "$schema": { "type": "string" },
     "id": { "$ref": "#/$defs/id" },
     "height": { "type": "number", "minimum": 2.3, "description": "Default ceiling and wall height." },
+    "baseboard": { "$ref": "#/$defs/material", "description": "Runs a baseboard of this material along every wall." },
     "rooms": {
       "type": "array",
       "minItems": 1,

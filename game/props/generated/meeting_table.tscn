@@ -4,7 +4,7 @@
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_2"]
 
 [sub_resource type="BoxMesh" id="box_1"]
-lightmap_size_hint = Vector2i(36, 31)
+lightmap_size_hint = Vector2i(68, 57)
 material = ExtResource("ext_2")
 add_uv2 = true
 size = Vector3(5, 0.06, 1.4)
@@ -13,7 +13,7 @@ size = Vector3(5, 0.06, 1.4)
 size = Vector3(5, 0.06, 1.4)
 
 [sub_resource type="BoxMesh" id="box_2"]
-lightmap_size_hint = Vector2i(11, 16)
+lightmap_size_hint = Vector2i(19, 27)
 material = ExtResource("ext_1")
 add_uv2 = true
 size = Vector3(0.79999995, 0.69, 0.79999995)

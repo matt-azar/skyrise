@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/office_notepads/office_notepads.gltf" id="1_6nuyw"]
+[ext_resource type="PackedScene" path="res://art/models/stationery_supplies/stationery_supplies.gltf" id="2_wvfgt"]
+
+[node name="DeskPapers" type="StaticBody3D" unique_id=40407177]
+
+[node name="OfficeNotepads" parent="." unique_id=1862633590 instance=ExtResource("1_6nuyw")]
+
+[node name="office_notepads_yellow_sheet" parent="OfficeNotepads" index="0" unique_id=1172601508]
+visible = false
+
+[node name="office_notepads_yellow_pad" parent="OfficeNotepads" index="1" unique_id=1171162129]
+transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, -0.02, 0, 0.05)
+
+[node name="office_notepads_note_stack" parent="OfficeNotepads" index="2" unique_id=963199630]
+visible = false
+
+[node name="office_notepads_sticky_stack" parent="OfficeNotepads" index="3" unique_id=544835400]
+transform = Transform3D(0.98768836, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98768836, 0.2, 0, 0.1)
+
+[node name="office_notepads_sticky_sheet" parent="OfficeNotepads" index="4" unique_id=39223778]
+visible = false
+
+[node name="office_notepads_note_sheet" parent="OfficeNotepads" index="5" unique_id=750199856]
+visible = false
+
+[node name="office_notepads_a4_stack" parent="OfficeNotepads" index="6" unique_id=1848460341]
+transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, -0.12, 0, -0.18)
+
+[node name="office_notepads_a4_a" parent="OfficeNotepads" index="7" unique_id=1581104361]
+transform = Transform3D(0.9335804, 0, 0.35836795, 0, 1, 0, -0.35836795, 0, 0.9335804, 0.2, 0, -0.2)
+
+[node name="office_notepads_a4_b" parent="OfficeNotepads" index="8" unique_id=421133330]
+visible = false
+
+[node name="office_notepads_a4_c" parent="OfficeNotepads" index="9" unique_id=641927770]
+visible = false
+
+[node name="StationerySupplies" parent="." unique_id=25167510 instance=ExtResource("2_wvfgt")]
+
+[node name="stationery_supplies_pen_red" parent="StationerySupplies" index="0" unique_id=201066205]
+visible = false
+
+[node name="stationery_supplies_pencilcup" parent="StationerySupplies" index="1" unique_id=1074524812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.04, -0.05)
+
+[node name="stationery_supplies_eraser" parent="StationerySupplies" index="2" unique_id=2037816362]
+visible = false
+
+[node name="stationery_supplies_pencil_new_a" parent="StationerySupplies" index="3" unique_id=1529903715]
+visible = false
+
+[node name="stationery_supplies_pencil_new_b" parent="StationerySupplies" index="4" unique_id=502280683]
+visible = false
+
+[node name="stationery_supplies_pencil_used" parent="StationerySupplies" index="5" unique_id=1509552808]
+transform = Transform3D(0.90630776, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, 0.90630776, 0.2, 0.005, 0.2)
+
+[node name="stationery_supplies_pencil_old" parent="StationerySupplies" index="6" unique_id=1402376700]
+visible = false
+
+[node name="stationery_supplies_pen_fancy" parent="StationerySupplies" index="7" unique_id=236430052]
+visible = false
+
+[node name="stationery_supplies_pen_blue" parent="StationerySupplies" index="8" unique_id=350939374]
+transform = Transform3D(0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, 0.64278764, 0, 0.015, 0.06)
+
+[editable path="OfficeNotepads"]
+[editable path="StationerySupplies"]

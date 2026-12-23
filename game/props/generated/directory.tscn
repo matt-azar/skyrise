@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://game/stations/directory.tscn" id="ext_2"]
 
 [sub_resource type="BoxMesh" id="box_1"]
-lightmap_size_hint = Vector2i(11, 33)
+lightmap_size_hint = Vector2i(18, 61)
 material = ExtResource("ext_1")
 add_uv2 = true
 size = Vector3(1.3, 2.1, 0.17999999)
