@@ -631,6 +631,21 @@ SHORT = 0.7
 QUIET = {"loop_greenhouse_rake": 0.45, "loop_greenhouse_tiny_rain": 0.3, "loop_muzak": 0.5, "loop_freezer": 0.4, "loop_greenhouse_whistle": 0.35, "greenhouse_phone": 0.5}
 
 
+def pop():
+    return room(decay(band(noise(0.3), 400, 9000), 0.02), 0.4, 0.25)
+
+
+def flush():
+    x = band(noise(5.0), 150, 2600)
+    t = np.linspace(0, 5, len(x))
+    return room(x * np.minimum(t * 4, 1) * (np.exp(-((t - 1.0) / 1.1) ** 2) + 0.25 * (t > 1) * np.exp(-(t - 1) / 1.6)), 0.5, 0.2)
+
+
+def loop_dryer():
+    t = np.arange(int(3.0 * RATE)) / RATE
+    return seamless(band(noise(3.0), 200, 3500) + 0.25 * np.sin(2 * np.pi * 240 * t) + 0.12 * np.sin(2 * np.pi * 480 * t), 0.4)
+
+
 def main():
     wanted = sys.argv[1:]
     here = [name for name, made in globals().items() if callable(made) and getattr(made, "__module__", "") == "__main__"

@@ -14,7 +14,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 2 | Corporate office | SkyOS: mail, files, notes, calculator, photos |
 | 3 | Arcade | Five original games with saved high scores, six public domain ones |
 | 4 | Movie theater | Pick a reel and run the projector |
-| 5 | Food court | Order kiosk, soda machine |
+| 5 | Food court | Order from four stalls or cook it yourself, photo booth, rocket ride, a party nobody came to |
 | 6 | Penthouse | Piano, telescope, record player |
 | Later | Auditorium | Lighting desk, microphone, slides |
 | Later | 1980s office, mechanical floor, archive | Text adventure, breakers, microfilm |
@@ -44,6 +44,8 @@ Graphics memory should stay under about 4.5 GB. Only one floor is loaded at a ti
 **Using things.** An `Interactable` is anything you can look at and use. An `ActivityStation` also moves the camera to its view, takes over input and hands both back on exit. A `ScreenStation` adds a real interface drawn on an in-world screen, which stops drawing when nobody is using it.
 
 **Arcade.** `data/arcade.json` lists the machines. `ArcadeMachine` builds a cabinet or pinball table around an `ArcadeStation`, whose screen runs an `ArcadeGame`. The originals are Blackout (pinball), Moth Hour (shooter), Empty Avenue (racing), Night Watch (maze) and Dead Orbit (space debris). The other six are CC0 programs from the CHIP-8 Community Archive, run by `Chip8`. A stranger called IVY already holds the top scores on every original machine, which nothing explains.
+
+**Food court.** `data/food_court.json` lists the stalls, dishes, sodas and fortunes. A kiosk order goes to a `FoodShelf`, which sets the tray down while nobody is looking. Every dish is a `Held` tray built by `FoodCourt.build`. Table 57 clears itself, and the cake in the freezer belongs in the party room.
 
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 

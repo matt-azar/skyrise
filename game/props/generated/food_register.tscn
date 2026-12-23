@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/CashRegister_01/CashRegister_01.gltf" id="ext_1"]
+
+[node name="FoodRegister" type="StaticBody3D" unique_id=2048777633]
+
+[node name="CashRegister010" parent="." unique_id=286032119 instance=ExtResource("ext_1")]

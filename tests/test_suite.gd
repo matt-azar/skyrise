@@ -43,6 +43,14 @@ func physics_frames(count: int) -> void:
 		await get_tree().physics_frame
 
 
+## Lets both the game and its physics catch up, however busy the computer is.
+func settle() -> void:
+	for i: int in 3:
+		await get_tree().process_frame
+		await get_tree().physics_frame
+	await get_tree().process_frame
+
+
 ## Waits for something to become true. Fails the test after `seconds`.
 func wait_until(condition: Callable, seconds: float, what: String) -> bool:
 	var deadline := Time.get_ticks_msec() + int(seconds * 1000)
@@ -71,7 +79,7 @@ func look_at_point(point: Vector3) -> void:
 	var way := (point - eye).normalized()
 	player.yaw = atan2(-way.x, -way.z)
 	player.pitch = asin(way.y)
-	await physics_frames(3)
+	await settle()
 
 
 ## Looks at something and uses it the way a person would.

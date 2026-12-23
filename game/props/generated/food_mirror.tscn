@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_7f40c9f619"]
+resource_name = "#c8d0d4 r0.03 m1"
+albedo_color = Color(0.78431374, 0.8156863, 0.83137256, 1)
+metallic = 1.0
+roughness = 0.03
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(40, 59)
+material = SubResource("paint_7f40c9f619")
+add_uv2 = true
+size = Vector3(3.6, 0.9, 0.02)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(40, 43)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(3.6599998, 0.04, 0.03)
+
+[node name="FoodMirror" type="StaticBody3D" unique_id=1104970359]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91999996, 0)
+mesh = SubResource("box_2")

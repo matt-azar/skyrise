@@ -58,5 +58,14 @@
       { "gap": 10 }, { "hand": "Not picked up. Keep cold, they may still come." },
       { "small": "Carbon copy. The date has faded." }
     ]]
+  },
+  "invitation": {
+    "name": "invitation", "style": "note", "paper": "f8d8e4", "ink": "7a2a58", "accent": "c03878", "size": [0.16, 0.13],
+    "pages": [[
+      { "title": "You're invited!", "center": true },
+      { "text": "Ivy is turning 9. Pizza, cake and balloons in the party room. Everyone from class is coming.", "center": true }
+    ], [
+      { "hand": "Can't make it, sorry!", "color": "2a4a8a" }, { "hand": "Sorry, not this time", "color": "3a7a3a" }, { "hand": "Away that weekend :(", "color": "8a3a2a" }, { "hand": "we'll come next year", "color": "4a4a4a" }
+    ]]
   }
 }
