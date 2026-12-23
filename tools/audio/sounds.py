@@ -133,6 +133,47 @@ def loop_muzak():
     return band(echo_loop(x, 1.6, 0.35, 2600), 220, 4200)
 
 
+# Greenhouse: tree
+
+def loop_greenhouse_tree():
+    """What the great tree sounds like with an ear to it: a slow double beat under settling wood."""
+    length = 9.0
+    def thump(low, loud):
+        x = sine(slide(low * 1.5, low, 1.3, 0.5), 1.3) + 0.45 * sine(slide(low * 3, low * 2, 1.3, 0.5), 1.3) + 0.2 * sine(low * 3, 1.3)
+        return band(decay(x, 1.1, 0.05), 28, 240) * loud
+    x = mix(length, (0.4, thump(41, 1.0), 1), (1.15, thump(36, 0.7), 1), (4.9, thump(41, 0.95), 1), (5.62, thump(36, 0.65), 1))
+    hush = seamless(band(noise(length + 1), 60, 220) * 0.5 + band(noise(length + 1), 300, 900) * 0.05, 1.0)
+    drips = mix(length, *[(0.3 + dice.random() * 8, decay(sine(slide(420, 700, 0.08), 0.08), 0.05), 0.012 + 0.02 * dice.random()) for _ in range(11)])
+    groan = shape(band(np.sign(sine(slide(23, 17, 2.2), 2.2)) * noise(2.2), 90, 520) * np.hanning(int(2.2 * RATE)), 0.2, 0.4)
+    return x + hush[: len(x)] * 0.8 + drips + mix(length, (6.6, groan, 0.35))
+
+
+def greenhouse_tree_bark():
+    """A hand on dry bark."""
+    x = band(noise(0.6), 500, 4200) * np.hanning(int(0.6 * RATE)) * (0.5 + 3 * np.abs(band(noise(0.6), high=30)))
+    return mix(0.8, (0, x, 0.6), *[(0.08 + dice.random() * 0.45, decay(band(noise(0.04), 900, 6000), 0.015), 0.3 + 0.5 * dice.random()) for _ in range(12)])
+
+
+def greenhouse_tree_seed():
+    """A loose kernel in a dry pod."""
+    return mix(0.9, *[(i * 0.11 + dice.random() * 0.03, ring(1500 + 500 * dice.random(), WOOD, 0.12), 0.9 - 0.08 * i) for i in range(7)],
+               *[(i * 0.11 + 0.05, decay(band(noise(0.05), 2000, 7000), 0.02), 0.25) for i in range(7)])
+
+
+def greenhouse_tree_bird():
+    """A tin bird: a few clicks of the key, then four thin notes."""
+    clicks = [(i * 0.07, decay(band(noise(0.03), 2500, 8000), 0.008), 0.35) for i in range(6)]
+    notes = [(0.6 + i * 0.34, shape(sine(slide(a, b, 0.24, 0.6), 0.24) + 0.2 * sine(slide(a * 2, b * 2, 0.24, 0.6), 0.24), 0.02, 0.1), 0.35)
+             for i, (a, b) in enumerate(((2300, 2700), (2700, 2450), (2050, 2300), (2300, 1800)))]
+    return room(mix(2.1, *clicks, *notes), 0.5, 0.15)
+
+
+def greenhouse_tree_leaves():
+    """Leaves stirring over each other, close by."""
+    x = band(noise(1.1), 1800, 8000) * np.hanning(int(1.1 * RATE)) * (0.3 + 4 * np.abs(band(noise(1.1), high=16)))
+    return mix(1.2, (0, x, 0.6), *[(0.15 + dice.random() * 0.7, decay(band(noise(0.04), 2500, 9000), 0.012), 0.25) for _ in range(9)])
+
+
 SHORT = 0.7
 QUIET = {"loop_muzak": 0.5, "loop_freezer": 0.4}
 

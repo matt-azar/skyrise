@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "greenhouse_great_tree": {"script": "res://game/props/greenhouse/great_tree.gd", "boxes": [
+      {"size": [2.7, 10.2, 2.7], "at": [0, 0, 0], "material": "#3a2d20 r0.95", "solid": false, "shape": "lathe", "points": [[1.35, 0], [1, 0.12], [0.62, 0.5], [0.42, 1], [0.42, 4.5], [0.3, 8.5], [0.2, 9.6], [0, 10.2]], "sides": 14}
+    ]},
+    "greenhouse_ivy": {"merge": true, "script": "res://game/props/greenhouse/ivy.gd", "boxes": [
+      {"size": [0.364, 0.283, 0.364], "at": [0, 0.012, 0], "material": "#a9583a r0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.115, 0], [0.125, 0.01], [0.16, 0.215], [0.178, 0.215], [0.182, 0.225], [0.182, 0.275], [0.176, 0.283], [0.16, 0.283], [0.152, 0.25], [0, 0.25]], "sides": 28},
+      {"size": [0.4, 0.03, 0.4], "at": [0, 0, 0], "material": "#a9583a r0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.17, 0], [0.2, 0.028], [0.194, 0.03], [0.165, 0.012], [0, 0.012]], "sides": 28},
+      {"size": [0.31, 0.012, 0.31], "at": [0, 0.252, 0], "material": "#2a1f18 r0.95", "solid": false, "shape": "cylinder"},
+      {"size": [0.3, 0.29, 0.3], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.19, 0.105, 0.006], "at": [0, 0.165, 0.213], "material": "#1f3d30 r0.5", "radius": 0.002, "turn": [-10.3, 0, 0], "solid": false},
+      {"size": [0.176, 0.091, 0.002], "at": [0, 0.172, 0.2165], "material": "#ece6d2 r0.35", "radius": 0.001, "turn": [-10.3, 0, 0], "solid": false},
+      {"size": [0.17, 0.085, 0.003], "at": [0, 0.175, 0.2168], "material": "#1f3d30 r0.5", "radius": 0.001, "turn": [-10.3, 0, 0], "solid": false},
+      {"size": [0.007, 0.007, 0.005], "at": [-0.083, 0.2135, 0.218], "material": "#b8924a r0.3 m0.9", "solid": false, "shape": "sphere", "sides": 8},
+      {"size": [0.007, 0.007, 0.005], "at": [0.083, 0.2135, 0.218], "material": "#b8924a r0.3 m0.9", "solid": false, "shape": "sphere", "sides": 8},
+      {"size": [0.01, 0.27, 0.09], "at": [0, 0, 0.2], "material": "#3f6b5c r0.45 m0.35", "radius": 0.004, "solid": false, "shape": "tube", "points": [[0, 0.27, -0.045], [0, 0.2, -0.02], [0, 0.05, 0]], "sides": 8}
+    ]},
+    "greenhouse_palm": {"script": "res://game/props/greenhouse/palm.gd", "boxes": [
+      {"size": [0.6, 0.045, 0.6], "at": [0, 0, 0], "material": "#2a1f18 r0.95", "solid": false, "shape": "lathe", "points": [[0.3, 0], [0.22, 0.03], [0.1, 0.045], [0, 0.045]], "sides": 16}
+    ]},
+    "greenhouse_palm_tub": {"merge": true, "script": "res://game/props/greenhouse/palm_tub.gd", "boxes": [
+      {"size": [0.58, 0.435, 0.58], "at": [0, 0.03, 0], "material": "#4a3120 r0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.23, 0], [0.25, 0.01], [0.29, 0.42], [0.285, 0.435], [0.262, 0.435], [0.255, 0.4], [0, 0.4]], "sides": 20},
+      {"size": [0.52, 0.012, 0.52], "at": [0, 0.418, 0], "material": "#2a1f18 r0.95", "solid": false, "shape": "cylinder"},
+      {"size": [0.44, 0.45, 0.44], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.54, 0.045, 0.54], "at": [0, 0.1, 0], "material": "#3f6b5c r0.45 m0.35", "solid": false, "shape": "lathe", "points": [[0.252, 0], [0.266, 0], [0.27, 0.045], [0.256, 0.045]], "sides": 28},
+      {"size": [0.588, 0.045, 0.588], "at": [0, 0.33, 0], "material": "#3f6b5c r0.45 m0.35", "solid": false, "shape": "lathe", "points": [[0.276, 0], [0.29, 0], [0.294, 0.045], [0.28, 0.045]], "sides": 28},
+      {"size": [0.06, 0.03, 0.06], "at": [0.1202, 0, 0.1202], "material": "#3f6b5c r0.45 m0.35", "solid": false, "shape": "cylinder"},
+      {"size": [0.06, 0.03, 0.06], "at": [0.1202, 0, -0.1202], "material": "#3f6b5c r0.45 m0.35", "solid": false, "shape": "cylinder"},
+      {"size": [0.06, 0.03, 0.06], "at": [-0.1202, 0, -0.1202], "material": "#3f6b5c r0.45 m0.35", "solid": false, "shape": "cylinder"},
+      {"size": [0.06, 0.03, 0.06], "at": [-0.1202, 0, 0.1202], "material": "#3f6b5c r0.45 m0.35", "solid": false, "shape": "cylinder"},
+      {"size": [0.1, 0.01, 0.12], "at": [-0.285, 0.4, 0], "material": "#3f6b5c r0.45 m0.35", "radius": 0.008, "solid": false, "shape": "tube", "points": [[0, 0, -0.06], [-0.045, 0, -0.05], [-0.05, -0.02, 0], [-0.045, 0, 0.05], [0, 0, 0.06]], "sides": 8},
+      {"size": [0.1, 0.01, 0.12], "at": [0.285, 0.4, 0], "material": "#3f6b5c r0.45 m0.35", "radius": 0.008, "solid": false, "shape": "tube", "points": [[0, 0, -0.06], [0.045, 0, -0.05], [0.05, -0.02, 0], [0.045, 0, 0.05], [0, 0, 0.06]], "sides": 8}
+    ]},
+    "greenhouse_vines": {"script": "res://game/props/greenhouse/vines.gd", "boxes": [
+    ]},
+    "greenhouse_rail_vine": {"script": "res://game/props/greenhouse/rail_vine.gd", "boxes": [
+    ]}
+  }
+}
