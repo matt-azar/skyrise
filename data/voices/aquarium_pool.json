@@ -1,0 +1,17 @@
+{
+  "lines": {
+    "whale_1": { "voice": "bf_emma", "effect": "speaker", "silent": true, "text": "June ninth. Humpback, alone, south of the bridge." },
+    "whale_2": { "voice": "bf_emma", "effect": "speaker", "silent": true, "text": "It sings one line, waits, and sings it again." },
+    "whale_3": { "voice": "bf_emma", "effect": "speaker", "silent": true, "text": "We left the light on for it." },
+    "tuesday_1": { "voice": "am_michael", "effect": "speaker", "silent": true, "text": "Harbor, an ordinary Tuesday. Two ferries, one tug." },
+    "tuesday_2": { "voice": "am_michael", "effect": "speaker", "silent": true, "text": "Somebody is singing on the pier. Badly. Keep it in." },
+    "tuesday_3": { "voice": "am_michael", "effect": "speaker", "silent": true, "text": "I like this one. Nothing happens in it." },
+    "nights_1": { "voice": "bf_emma", "effect": "speaker", "silent": true, "text": "Eleven forty at night. That is our own elevator, coming through the water." },
+    "nights_2": { "voice": "bf_emma", "effect": "speaker", "silent": true, "text": "It goes down, it stops, the doors open. It goes back up." },
+    "nights_3": { "voice": "bf_emma", "effect": "speaker", "silent": true, "text": "We checked the panel. There is no button for where it stops." },
+    "counting_1": { "voice": "am_michael", "effect": "speaker", "silent": true, "text": "This one has been counting since we lowered the microphones." },
+    "counting_2": { "voice": "am_michael", "effect": "speaker", "silent": true, "text": "It always stops at five. So do we." },
+    "blank_1": { "voice": "bf_emma", "effect": "speaker", "silent": true, "text": "This tape is blank." },
+    "blank_2": { "voice": "bf_emma", "effect": "speaker", "silent": true, "text": "I have checked it twice." }
+  }
+}
