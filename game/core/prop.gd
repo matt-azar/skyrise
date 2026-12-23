@@ -6,6 +6,9 @@ extends StaticBody3D
 ## Parts made here are lit by the floor's light probes. Give the script
 ## `capture()` and `restore(state)` and call `remember()` to keep its state.
 
+const SMALL := 0.25 # Metres.
+const SMALL_REACH := 14.0
+
 
 func remember() -> void:
 	add_to_group(FloorManager.PERSIST)
@@ -68,6 +71,8 @@ func part(mesh: Mesh, at: Vector3, parent: Node3D = self) -> MeshInstance3D:
 	node.mesh = mesh
 	node.position = at
 	node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	if mesh != null and mesh.get_aabb().get_longest_axis_size() < SMALL: # Too small to see from afar.
+		node.visibility_range_end = SMALL_REACH
 	parent.add_child(node)
 	return node
 

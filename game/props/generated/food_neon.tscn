@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/food_court/neon_sign.gd" id="ext_2"]
+
+[sub_resource type="StandardMaterial3D" id="paint_41a956b286"]
+resource_name = "#1a1420 r0.3"
+albedo_color = Color(0.101960786, 0.078431375, 0.1254902, 1)
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(48, 62)
+material = SubResource("paint_41a956b286")
+add_uv2 = true
+size = Vector3(4.4, 0.62, 0.03)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(49, 51)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(4.46, 0.03, 0.049999997)
+
+[node name="FoodNeon" type="StaticBody3D" unique_id=1503693100]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.044999998, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.685, 0)
+mesh = SubResource("box_2")

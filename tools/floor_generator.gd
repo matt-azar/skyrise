@@ -167,7 +167,7 @@ func _check_names(id: String, data: Dictionary) -> void:
 			if list == "stairs" and _slant(item) > STEEPEST:
 				problems.append("%s is too steep to climb" % where)
 			for key: String in ["material", "floor", "ceiling", "runner", "rail", "panel"]:
-				if item.has(key):
+				if item.get(key) is String: # A light's "panel" is a yes or no.
 					_check_material(where, item[key])
 			if item.has("kind") and not _props.has(item.kind):
 				problems.append("%s: no prop called %s" % [where, item.kind])
@@ -300,7 +300,7 @@ func _build_floor(data: Dictionary) -> Node3D:
 			for key: String in prop.get("set", {}):
 				if not key in node:
 					problems.append("%s: %s has no value called %s" % [data.id, prop.id, key])
-				node.set(key, prop.set[key])
+				node.set(key, _like(node.get(key), prop.set[key]))
 			props.add_child(node)
 	var lights := _group(root, "Lights")
 	for light: Dictionary in data.get("lights", []):
@@ -773,6 +773,13 @@ func _openings(wall: Dictionary, length: float) -> Array[Dictionary]:
 	result.assign(wall.get("openings", []))
 	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.at < b.at)
 	return result
+
+
+## Turns a list from the data into a vector if that is what the script wants.
+func _like(old: Variant, new: Variant) -> Variant:
+	if old is Vector3 and new is Array:
+		return Vector3(new[0], new[1], new[2])
+	return new
 
 
 ## Where each copy of a repeated item goes. Names depend only on the item's id

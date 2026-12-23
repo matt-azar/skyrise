@@ -26,7 +26,7 @@ func _ready() -> void:
 	words("MOON OR BUST", 0.09, Vector3(-0.302, 0.02, 0.12), Color("f4f0e0"), "round", _rocket).rotation.y = -PI / 2.0
 	words("MOON OR BUST", 0.09, Vector3(0.302, 0.02, 0.12), Color("f4f0e0"), "round", _rocket).rotation.y = PI / 2.0
 	_music = loop("loop_ride", Vector3(0, 0.5, 0), -8.0, 22.0)
-	_station = station("Ride the rocket", "[Space]  Again      [Esc]  Climb down", Vector3(0.9, 0.9, 1.5), Vector3(0, 0.75, 0), Vector3(0, 1.72, 0.25), Vector3(0, 1.5, -1))
+	_station = station("Ride the rocket", "[Space]  Again      [Esc]  Climb down", Vector3(0.9, 0.9, 1.5), Vector3(0, 0.75, 0), Vector3(0, 1.72, 0.25), Vector3(0, 1.28, -1))
 	_station.began.connect(_launch)
 	_station.finished.connect(func() -> void: _left = minf(_left, 1.0))
 	_station.pressed.connect(func(event: InputEvent) -> void:
@@ -48,7 +48,7 @@ func _process(delta: float) -> void:
 	_rocket.rotation = Vector3(sin(_clock * 2.6) * 0.16, 0, cos(_clock * 1.3) * 0.06) * strength
 	_rocket.position.y = 0.62 + sin(_clock * 2.6 + 1.2) * 0.04 * strength
 	if _station.in_use():
-		var seat := _rocket.global_transform * Transform3D(Basis(Vector3.RIGHT, -0.12), Vector3(0, 1.08, 0.22))
+		var seat := _rocket.global_transform * Transform3D(Basis(Vector3.RIGHT, -0.34), Vector3(0, 1.08, 0.22))
 		_station.aim(seat)
 	if _left <= 0.0:
 		_music.stop()

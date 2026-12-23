@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://calwutexc5a1w"]
+
+[ext_resource type="PackedScene" path="res://floors/food_court/floor.tscn" id="1_4cqba"]
+[ext_resource type="LightmapGIData" uid="uid://bbal320stp81e" path="res://floors/food_court/light.lmbake" id="2_c482n"]
+
+[node name="FoodCourt" type="Node3D" unique_id=1820434822]
+metadata/bake_key = "5cc329ae1f4aa8928e199a598c55152b"
+
+[node name="Floor" parent="." unique_id=2108401147 instance=ExtResource("1_4cqba")]
+
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=1915500767]
+quality = 2
+light_data = ExtResource("2_c482n")

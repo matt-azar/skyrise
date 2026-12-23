@@ -14,6 +14,7 @@
     "lost_child": { "voice": "am_michael", "effect": "speaker", "text": "Attention, shoppers. We have found a child. If you have lost a child, please come to the ice cream counter." },
     "closing": { "voice": "am_michael", "effect": "speaker", "text": "The food court will be closing in ten minutes. The food court will not be closing." },
     "special": { "voice": "am_michael", "effect": "speaker", "text": "Today's special is the same as yesterday's special. Thank you for asking." },
+    "thanks": { "voice": "af_nicole", "effect": "far", "speed": 0.85, "text": "She says thank you." },
     "answer": { "voice": "bf_emma", "effect": "far", "speed": 0.85, "text": "Thank you. We heard you the first time." }
   }
 }

@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/tile_teal.tres" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/pachira_aquatica_01/pachira_aquatica_01.gltf" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/potted_plant_02/potted_plant_02.gltf" id="ext_3"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(40, 46)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(3, 0.5, 0.62)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(3, 0.5, 0.62)
+
+[sub_resource type="StandardMaterial3D" id="paint_54d823b36a"]
+resource_name = "#eaa888 r0.6"
+albedo_color = Color(0.91764706, 0.65882355, 0.53333336, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(41, 37)
+material = SubResource("paint_54d823b36a")
+add_uv2 = true
+size = Vector3(3.06, 0.049999997, 0.68)
+
+[sub_resource type="StandardMaterial3D" id="paint_7e96541b5a"]
+resource_name = "#2a1c14 r1"
+albedo_color = Color(0.16470589, 0.10980392, 0.078431375, 1)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(37, 34)
+material = SubResource("paint_7e96541b5a")
+add_uv2 = true
+size = Vector3(2.86, 0.02, 0.48)
+
+[node name="FoodPlanter" type="StaticBody3D" unique_id=1780826994]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("box_4")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53999996, 0)
+mesh = SubResource("box_3")
+
+[node name="PachiraAquatica014" parent="." unique_id=1550348504 instance=ExtResource("ext_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.5, 0)
+
+[node name="pachira_aquatica_01_bark_b" parent="PachiraAquatica014" index="1" unique_id=927477610]
+visible = false
+
+[node name="pachira_aquatica_01_bark_c" parent="PachiraAquatica014" index="2" unique_id=927477611]
+visible = false
+
+[node name="pachira_aquatica_01_bark_d" parent="PachiraAquatica014" index="3" unique_id=927477612]
+visible = false
+
+[node name="pachira_aquatica_01_leaves_b" parent="PachiraAquatica014" index="5" unique_id=1907355594]
+visible = false
+
+[node name="pachira_aquatica_01_leaves_c" parent="PachiraAquatica014" index="6" unique_id=1907355595]
+visible = false
+
+[node name="pachira_aquatica_01_leaves_d" parent="PachiraAquatica014" index="7" unique_id=1907355596]
+visible = false
+
+[node name="PottedPlant025" parent="." unique_id=1161555944 instance=ExtResource("ext_3")]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 0, 0.42, 0)
+
+[node name="PachiraAquatica016" parent="." unique_id=1550348506 instance=ExtResource("ext_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0.5, 0.1)
+
+[node name="pachira_aquatica_01_bark_a" parent="PachiraAquatica016" index="0" unique_id=1015033387]
+visible = false
+
+[node name="pachira_aquatica_01_bark_b" parent="PachiraAquatica016" index="1" unique_id=1015033388]
+visible = false
+
+[node name="pachira_aquatica_01_bark_d" parent="PachiraAquatica016" index="3" unique_id=1015033390]
+visible = false
+
+[node name="pachira_aquatica_01_leaves_a" parent="PachiraAquatica016" index="4" unique_id=618833675]
+visible = false
+
+[node name="pachira_aquatica_01_leaves_b" parent="PachiraAquatica016" index="5" unique_id=618833676]
+visible = false
+
+[node name="pachira_aquatica_01_leaves_d" parent="PachiraAquatica016" index="7" unique_id=618833678]
+visible = false
+
+[editable path="PachiraAquatica014"]
+[editable path="PachiraAquatica016"]
