@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/rusted_spade_01/rusted_spade_01.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/greenhouse/tool.gd" id="ext_2"]
+
+[node name="GreenhouseSpade" type="StaticBody3D" unique_id=1002741430]
+script = ExtResource("ext_2")
+
+[node name="RustedSpade010" parent="." unique_id=1593082263 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, 0.99026805, 0.1391731, 0, -0.1391731, 0.99026805, 0, 0.5, 0)

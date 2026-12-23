@@ -76,7 +76,7 @@ func leaf(start: Transform3D, length: float, width: float, droop: float, color: 
 	for i: int in steps:
 		var row := first + i * 3
 		for side: int in 2:
-			_quad(row + side, row + side + 1, row + side + 4, row + side + 3)
+			_quad(row + side, row + side + 3, row + side + 4, row + side + 1)
 	return pose
 
 
@@ -149,7 +149,7 @@ func blob(at: Vector3, radii: Vector3, color: Color, rings := 4, sides := 6, swa
 		for side: int in sides:
 			var next := (side + 1) % sides
 			var row := first + i * sides
-			_quad(row + side, row + sides + side, row + sides + next, row + next)
+			_quad(row + side, row + next, row + sides + next, row + sides + side)
 
 
 ## The finished plant. Pass a material from `Flora.material` to change its shine.

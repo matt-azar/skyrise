@@ -176,3 +176,47 @@ art/sounds/greenhouse_sip.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Sky
 art/sounds/greenhouse_trap.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_greenhouse_kettle.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_greenhouse_whistle.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/textures/greenhouse_brick/,herringbone_brick_03,https://polyhaven.com/a/herringbone_brick_03,Charlotte Baglioni,CC0
+art/textures/greenhouse_gravel/,Gravel041,https://ambientcg.com/view?id=Gravel041,Lennart Demes,CC0
+art/textures/greenhouse_soil/,Ground048,https://ambientcg.com/view?id=Ground048,Lennart Demes,CC0
+art/textures/greenhouse_moss/,Moss004,https://ambientcg.com/view?id=Moss004,Lennart Demes,CC0
+art/textures/greenhouse_sand/,Ground091,https://ambientcg.com/view?id=Ground091,Lennart Demes,CC0
+art/textures/greenhouse_copper/,Metal058B,https://ambientcg.com/view?id=Metal058B,Lennart Demes,CC0
+art/textures/greenhouse_deck/,weathered_planks,https://polyhaven.com/a/weathered_planks,Dario Barresi and Dimitrios Savva,CC0
+art/textures/greenhouse_tile/,Drawn by tools/greenhouse/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/greenhouse_wall/,Drawn by tools/greenhouse/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/greenhouse_ceiling/,Drawn by tools/greenhouse/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/greenhouse_iron/,Drawn by tools/greenhouse/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/greenhouse_terracotta/,Drawn by tools/greenhouse/textures.py,Made for Skyrise,Skyrise,Own work
+art/models/planter_box_01/,planter_box_01,https://polyhaven.com/a/planter_box_01,James Ray Cock,CC0
+art/models/planter_box_03/,planter_box_03,https://polyhaven.com/a/planter_box_03,James Ray Cock,CC0
+art/models/seeding_tray_01/,seeding_tray_01,https://polyhaven.com/a/seeding_tray_01,Satyaki Mandal,CC0
+art/models/trowel_01/,trowel_01,https://polyhaven.com/a/trowel_01,Satyaki Mandal,CC0
+art/models/garden_gloves_01/,garden_gloves_01,https://polyhaven.com/a/garden_gloves_01,Satyaki Mandal,CC0
+art/models/garden_gnome/,garden_gnome,https://polyhaven.com/a/garden_gnome,Bhargav Kubal,CC0
+art/models/garden_hose_wall_mounted_01/,garden_hose_wall_mounted_01,https://polyhaven.com/a/garden_hose_wall_mounted_01,Kuutti Siitonen,CC0
+art/models/compost_bags/,compost_bags,https://polyhaven.com/a/compost_bags,James Ray Cock,CC0
+art/models/rusted_spade_01/,rusted_spade_01,https://polyhaven.com/a/rusted_spade_01,Blemonade,CC0
+art/models/wooden_ladder/,wooden_ladder,https://polyhaven.com/a/wooden_ladder,Miroslav Turura,CC0
+art/models/concrete_cat_statue/,concrete_cat_statue,https://polyhaven.com/a/concrete_cat_statue,Rico Cilliers and Riley Queen,CC0
+art/models/wooden_crate_01/,wooden_crate_01,https://polyhaven.com/a/wooden_crate_01,James Ray Cock,CC0
+art/models/wooden_bucket_01/,wooden_bucket_01,https://polyhaven.com/a/wooden_bucket_01,James Ray Cock,CC0
+art/models/rubber_boots/,rubber_boots,https://polyhaven.com/a/rubber_boots,L,CC0
+art/models/wooden_lantern_01/,wooden_lantern_01,https://polyhaven.com/a/wooden_lantern_01,James Ray Cock,CC0
+art/models/wooden_stool_01/,wooden_stool_01,https://polyhaven.com/a/wooden_stool_01,Kuutti Siitonen,CC0
+art/models/marble_bust_01/,marble_bust_01,https://polyhaven.com/a/marble_bust_01,Rico Cilliers,CC0
+art/sounds/greenhouse_blow_out.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_chest.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_clap.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_clink.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_creak.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_dig.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_words_drawer.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_match.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_words_plink.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_purr.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_type.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_type_return.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_vault_close.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/greenhouse_vault_open.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_greenhouse_hose.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work

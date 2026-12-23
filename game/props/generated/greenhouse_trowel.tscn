@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/trowel_01/trowel_01.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/greenhouse/tool.gd" id="ext_2"]
+
+[node name="GreenhouseTrowel" type="StaticBody3D" unique_id=920243622]
+script = ExtResource("ext_2")
+
+[node name="Trowel010" parent="." unique_id=194957360 instance=ExtResource("ext_1")]
+transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, 0, 0.05, 0)
