@@ -44,7 +44,8 @@ var _angle := 0.0
 var _lift := 1.0
 var _fresh := true
 var _loud := 0.0
-var _by_keys := false
+## The button that started the station must be let go before it draws.
+var _armed := false
 var _changed := false
 var _packed := ""
 var _visit := 0
@@ -146,6 +147,7 @@ func smooth() -> void:
 
 func _take_up() -> void:
 	StudyKit.hide_arrow()
+	_armed = false
 	_scrape.play()
 	_loud = 0.0
 	_lift = 1.0
@@ -161,13 +163,12 @@ func _put_down() -> void:
 
 func _on_pressed(event: InputEvent) -> void:
 	if event is InputEventMouse:
-		_by_keys = false
 		var ray := StudyKit.pointer(self, (event as InputEventMouse).position)
 		if ray[1].y < -0.01:
 			var hit := ray[0] + ray[1] * ((MIDDLE.y - ray[0].y) / ray[1].y) - MIDDLE
 			_goal = Vector2(hit.x, hit.z)
 	elif event is InputEventKey and (event as InputEventKey).physical_keycode in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN]:
-		_by_keys = true
+		pass # Arrows move the rake, in _process.
 	elif event.is_action_pressed(&"right"):
 		change_tool(1)
 	elif event.is_action_pressed(&"left"):
@@ -182,7 +183,9 @@ func _process(delta: float) -> void:
 			float(Input.is_physical_key_pressed(KEY_DOWN)) - float(Input.is_physical_key_pressed(KEY_UP)))
 	arrows += Input.get_vector(&"look_left", &"look_right", &"look_up", &"look_down")
 	_goal += arrows.limit_length() * delta * 0.45
-	var held := (_station.is_held() or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)) and not smoothing
+	var clicked := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	_armed = _armed or not clicked
+	var held := (_station.is_held() or (clicked and _armed)) and not smoothing
 	_lift = move_toward(_lift, 0.0 if held else 1.0, delta * 7.0)
 	var before := _at
 	var wanted := _keep_clear(_goal, TOOLS[tool][1])
@@ -280,10 +283,10 @@ func _cut(half_wide: float, teeth: int) -> void:
 	var slots := ceili((half_wide + margin) * DOTS_PER_METER * 4.0) | 1
 	for i: int in slots:
 		var across := absf(float(i) / (slots - 1) - 0.5) * 2.0 * (half_wide + margin)
-		var signed := (float(i) / (slots - 1) - 0.5) * 2.0 * (half_wide + margin)
+		var offset := (float(i) / (slots - 1) - 0.5) * 2.0 * (half_wide + margin)
 		var height := 0.0
 		if teeth > 1:
-			var wave := cos((signed / (half_wide * 2.0) + 0.5) * teeth * TAU)
+			var wave := cos((offset / (half_wide * 2.0) + 0.5) * teeth * TAU)
 			height = 0.88 * (signf(wave) * pow(absf(wave), 0.85) if across < half_wide else 1.0 - (across - half_wide) / margin)
 		else:
 			height = -0.95 * cos(minf(across / half_wide, 1.0) * PI / 2.0) if across < half_wide else 0.55 * sin(PI * (across - half_wide) / margin)

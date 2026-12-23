@@ -83,3 +83,39 @@ static func pointer(from: Node3D, at: Vector2) -> Array[Vector3]:
 ## Hides the arrow while a tool in the player's hand stands in for it.
 static func hide_arrow() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+
+
+## Many small still parts drawn as one mesh for each material.
+class Weld:
+	var _tools: Dictionary[String, SurfaceTool] = {}
+
+	func add(mesh: Mesh, at: Transform3D, material: String) -> void:
+		if (mesh is ArrayMesh) and (mesh as ArrayMesh).surface_get_array_index_len(0) == 0:
+			# Parts with and without shared corners do not mix.
+			var shared := SurfaceTool.new()
+			shared.create_from(mesh, 0)
+			shared.index()
+			mesh = shared.commit()
+		if not _tools.has(material):
+			_tools[material] = SurfaceTool.new()
+			_tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
+		_tools[material].append_from(mesh, 0, at)
+
+	func box(size: Vector3, at: Vector3, material: String, turn := Vector3.ZERO) -> void:
+		var mesh := BoxMesh.new()
+		mesh.size = size
+		add(mesh, Transform3D(Basis.from_euler(turn), at), material)
+
+	## A square bar between two points.
+	func bar(from: Vector3, to: Vector3, thick: float, material: String) -> void:
+		var mesh := BoxMesh.new()
+		mesh.size = Vector3(thick, thick, from.distance_to(to))
+		var up := Vector3.UP if absf((to - from).normalized().y) < 0.98 else Vector3.RIGHT
+		add(mesh, Transform3D(Basis.looking_at(to - from, up), (from + to) / 2.0), material)
+
+	func finish() -> ArrayMesh:
+		var made := ArrayMesh.new()
+		for material: String in _tools:
+			_tools[material].commit(made)
+			made.surface_set_material(made.get_surface_count() - 1, Blocks.material(material))
+		return made

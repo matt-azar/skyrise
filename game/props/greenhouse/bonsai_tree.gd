@@ -108,7 +108,7 @@ func _grow_pad(trunk: PackedVector3Array, thick: float, pad: Array) -> void:
 		var size := thick * lerpf(0.36, 0.2, float(pad[0]))
 		var side := out.cross(Vector3.UP) * _random.randf_range(-0.018, 0.018)
 		var dip := 0.35 if style == "pine" or style == "cascade" else -0.1
-		var limb := _bend([from, from.lerp(center, 0.33) + side + Vector3.UP * (0.012 - 0.0 * dip), from.lerp(center, 0.68) - side - Vector3.UP * 0.02 * dip,
+		var limb := _bend([from, from.lerp(center, 0.33) + side + Vector3.UP * 0.012, from.lerp(center, 0.68) - side - Vector3.UP * 0.02 * dip,
 				center - Vector3.UP * radii.y * 0.25 + out * radii.x * 0.3], 0.004, 5)
 		_limb(limb, size, 0.0032, 9, 0.14)
 	for i: int in 6: # Twigs that carry the pad.
