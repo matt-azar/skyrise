@@ -133,6 +133,82 @@ def loop_muzak():
     return band(echo_loop(x, 1.6, 0.35, 2600), 220, 4200)
 
 
+# Office 1986: tubes
+
+def office80_tube_flap():
+    return mix(0.35, (0, decay(band(noise(0.05), 700, 4500), 0.02), 0.6), (0.05, ring(640, METAL, 0.25), 0.5), (0.05, decay(band(noise(0.08), 150, 1500), 0.03), 0.9))
+
+
+def _air(seconds, low, high, bend=1.0):
+    """Air through a pipe: noise whose pitch slides from low to high."""
+    out, steps = silence(seconds), 9
+    t = np.linspace(0, 1, len(out)) ** bend * (steps - 1)
+    for i in range(steps):
+        pitch = low * (high / low) ** (i / (steps - 1))
+        out += band(noise(seconds)[: len(out)], pitch * 0.75, pitch * 1.35) * np.clip(1 - np.abs(t - i), 0, 1)
+    return out
+
+
+def _rattle(seconds, start=9, end=20, loud=0.5):
+    """Brass and felt knocking along the inside of a tube."""
+    parts, at = [], 0.02
+    while at < seconds - 0.05:
+        parts.append((at, ring(dice.uniform(500, 900), WOOD, 0.08) + ring(dice.uniform(1700, 2600), GLASS, 0.08) * 0.35, loud * dice.uniform(0.3, 1)))
+        at += dice.uniform(0.6, 1.4) / (start + (end - start) * at / seconds)
+    return mix(seconds, *parts)
+
+
+def office80_tube_send():
+    gulp = decay(sine(slide(75, 210, 0.22, 0.6), 0.22), 0.16) * 1.1
+    air = _air(1.7, 260, 2600, 0.7) * np.interp(np.linspace(0, 1, int(1.7 * RATE)), [0, 0.12, 0.3, 1], [0, 1, 0.8, 0])
+    return room(mix(1.8, (0, gulp, 1), (0.02, air, 2.2), (0.15, _rattle(1.4, 8, 26) * np.linspace(1, 0, int(1.4 * RATE)), 0.6)), 0.5, 0.15)
+
+
+def office80_tube_arrive():
+    n = int(0.75 * RATE)
+    return mix(0.8, (0, _air(0.75, 1900, 320) * np.linspace(0, 1, n) ** 2, 2.2), (0, _rattle(0.75, 26, 14) * np.linspace(0.1, 1, n), 0.7))
+
+
+def office80_tube_thud():
+    return mix(0.6, (0, decay(sine(slide(130, 62, 0.2, 0.5), 0.2), 0.14), 1.1), (0, decay(band(noise(0.12), 120, 1400), 0.05), 0.8),
+               (0.012, ring(1450, GLASS, 0.3), 0.14), (0.11, ring(880, METAL, 0.25), 0.12), (0.16, decay(band(noise(0.08), 200, 1800), 0.03), 0.3))
+
+
+def office80_tube_bell():
+    return mix(1.6, (0, ring(1560, BELL, 1.4), 0.8), (0, decay(band(noise(0.02), 2000, 6000), 0.006), 0.4))
+
+
+def office80_tube_open():
+    squeak = sine(slide(420, 640, 0.16) * (1 + 0.03 * np.sign(sine(52, 0.16))), 0.16) * 0.12 + band(noise(0.16), 900, 2600) * 0.35
+    return mix(0.7, (0, shape(squeak, 0.03, 0.04), 0.8), (0.2, shape(squeak[::-1], 0.03, 0.04), 0.7), (0.42, decay(sine(slide(240, 520, 0.07), 0.07), 0.05), 1), (0.42, decay(band(noise(0.1), 500, 3500), 0.04), 0.5))
+
+
+def office80_tube_key():
+    return mix(0.22, (0, decay(band(noise(0.03), 900, 4000), 0.012), 0.8), (0.03, ring(420, WOOD, 0.12), 1), (0.045, decay(band(noise(0.03), 1500, 5000), 0.01), 0.4))
+
+
+def office80_tube_tear():
+    x = band(noise(0.32), 1400, 8000) * (0.4 + 0.6 * (dice.random(int(0.32 * RATE)) > 0.985))
+    return shape(x * np.linspace(0.5, 1, len(x)) ** 2, 0.01, 0.04)
+
+
+def office80_tube_pencil():
+    return shape(band(noise(0.09), 1800, 6500) * (0.6 + 0.4 * sine(31, 0.09)), 0.02, 0.04)
+
+
+def loop_office80_tube_run():
+    x = band(noise(2.6), 260, 1500) * (0.8 + 0.8 * band(noise(2.6), high=7)) * 0.9 + _rattle(2.6, 15, 15, 0.45)
+    return seamless(x, 0.4)
+
+
+def loop_office80_mail_cart():
+    t = times(3.4)
+    roll = band(noise(3.4), 60, 420) * (0.7 + 0.3 * np.sin(2 * np.pi * 2.5 * t))
+    bump = mix(3.4, *[(0.1 + i * 0.4, ring(230, METAL, 0.12), 0.25) for i in range(8)])
+    squeal = sine(1480 + 60 * np.sin(2 * np.pi * 2.5 * t), 3.4) * np.clip(np.sin(2 * np.pi * 2.5 * t) - 0.55, 0, 1) * 0.22
+    return seamless(roll * 1.2 + bump + squeal, 0.6)
+
+
 SHORT = 0.7
 QUIET = {"loop_muzak": 0.5, "loop_freezer": 0.4}
 
@@ -140,7 +216,7 @@ QUIET = {"loop_muzak": 0.5, "loop_freezer": 0.4}
 def main():
     wanted = sys.argv[1:]
     here = [name for name, made in globals().items() if callable(made) and getattr(made, "__module__", "") == "__main__"
-            and name != "main"]
+            and name != "main" and not name.startswith("_")]
     for name in here:
         if (wanted and name in wanted) or (not wanted and not (OUT / f"{name}.ogg").exists()):
             save(name, globals()[name](), QUIET.get(name, SHORT))
