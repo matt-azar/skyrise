@@ -1,0 +1,70 @@
+{
+  "food": {
+    "curry": {"name": "Dennis's curry", "shape": "tub", "size": [0.18, 0.08, 0.13], "bites": 5, "opens": "lid", "empty": "tub", "colors": ["#b8701c", "#d88a28", "#d8a040", "#8a4a14", "#e8d0a0"], "note": "DENNIS.\nNOT YOURS.", "note_size": 0.017, "tape": 0.038, "taste": "Cold. Dennis would be furious, if there were a Dennis.", "hot_taste": "Much better hot. Dennis knew what he was doing."},
+    "salad": {"name": "Linda's salad", "shape": "tub", "size": [0.18, 0.075, 0.14], "bites": 4, "opens": "lid", "empty": "tub", "colors": ["#6f7f3c", "#f0ede4", "#8a9a48", "#d88a28", "#e8e4d0"], "note": "Linda. Day 1 of 1.", "note_size": 0.017, "taste": "Still crisp. Linda gave this up very recently.", "hot_taste": "Hot salad. Nobody stopped you."},
+    "soup": {"name": "Tuesday soup", "shape": "tub", "size": [0.15, 0.1, 0.15], "bites": 5, "opens": "lid", "empty": "tub", "colors": ["#c88a3c", "#26282a", "#e0a850", "#a8682c", "#c89048"], "note": "soup (Tues)\nask which Tues", "note_size": 0.015, "tape": 0.036, "taste": "A cold soup, though it was not meant to be.", "hot_taste": "It tastes exactly like a Tuesday."},
+    "yogurt": {"name": "Plain yogurt", "plain": true, "shape": "cup", "size": [0.075, 0.08, 0.075], "bites": 3, "opens": "lid", "empty": "pot", "colors": ["#f2f0ea", "#d88a28", "#26282a"], "brand": "PLAIN\nENOUGH", "inside": "#f8f5ec", "taste": "Best before: yes.", "hot_taste": "Hot yogurt. You did this to it."},
+    "sandwich": {"name": "Egg sandwich", "plain": true, "shape": "sandwich", "size": [0.12, 0.12, 0.05], "bites": 4, "colors": ["#e8c860", "#f4f0e0"], "note": "Mine (Pat H.)", "note_size": 0.0095, "note_at": 0.028, "note_x": -0.0145, "taste": "Fresh today. There are four Pats on the phone list.", "hot_taste": "The whole floor will know about this."},
+    "cake": {"name": "Birthday cake", "plain": true, "shape": "cake", "size": [0.14, 0.07, 0.14], "scale": 0.62, "bites": 4, "taste": "Happy birthday to someone.", "hot_taste": "The frosting has left the cake."},
+    "apple": {"name": "Apple", "plain": true, "shape": "apple", "size": [0.09, 0.09, 0.09], "scale": 1.0, "bites": 4, "taste": "Cold, sharp and perfectly ordinary. A relief.", "hot_taste": "Halfway to a pie."},
+    "milk": {"name": "Oat milk", "plain": true, "shape": "carton", "size": [0.075, 0.2, 0.075], "bites": 5, "drink": true, "opens": "lid", "empty": "carton", "colors": ["#f0ede4", "#d88a28", "#26282a"], "brand": "OAT,\nBASICALLY", "taste": "Oats, basically.", "hot_taste": "Bedtime, somehow."},
+    "pickle_water": {"name": "Pickle Water", "shape": "bottle", "size": [0.062, 0.21, 0.062], "bites": 5, "drink": true, "opens": "click", "empty": "bottle", "colors": ["#a8a848", "#f0ede4", "#26282a"], "brand": "PICKLE\nWATER", "taste": "The pickles are sold separately.", "hot_taste": "Pickle tea. Please stop."},
+    "plonk": {"name": "Plonk", "shape": "can", "size": [0.066, 0.12, 0.066], "bites": 5, "drink": true, "metal": true, "opens": "can_open", "empty": "can", "colors": ["#e09a30", "#f4f1e8", "#1c1e20"], "brand": "PLONK", "taste": "Orange. The color, not the fruit."},
+    "night_shift": {"name": "Night Shift Cola", "shape": "can", "size": [0.066, 0.12, 0.066], "bites": 5, "drink": true, "metal": true, "opens": "can_open", "empty": "can", "colors": ["#1c1e22", "#d88a28", "#f4f1e8"], "brand": "NIGHT\nSHIFT", "taste": "You will not be sleeping. You were not going to anyway."},
+    "lasagna": {"name": "Lasagna for One", "shape": "box", "size": [0.2, 0.1, 0.14], "bites": 5, "opens": "wrapper", "empty": "box", "frozen": true, "colors": ["#1f2224", "#d88a28", "#f4f1e8"], "brand": "LASAGNA\nFOR ONE", "small": "It's fine. Really.", "taste": "It's fine. Really.", "hot_taste": "Molten at the edges, winter in the middle."},
+    "ice_cream": {"name": "Vanilla, Probably", "shape": "cup", "size": [0.11, 0.1, 0.11], "bites": 5, "opens": "lid", "empty": "tub", "silent": true, "colors": ["#f4f0e4", "#26282a", "#26282a"], "brand": "VANILLA,\nPROBABLY", "inside": "#f8eed0", "taste": "Probably.", "hot_taste": "Vanilla soup, probably."},
+    "snowball": {"name": "Snowball", "plain": true, "shape": "tub", "size": [0.12, 0.09, 0.12], "bites": 3, "opens": "lid", "empty": "tub", "colors": ["#eef4f6", "#f0ede4", "#f8fcff", "#ffffff"], "note": "Snowball, '96.\nDO NOT EAT", "note_size": 0.013, "tape": 0.032, "taste": "It tastes like being late for school.", "hot_taste": "Thirty winters, gone in twenty seconds."},
+    "noodles": {"name": "Instant noodles", "plain": true, "shape": "cup", "size": [0.095, 0.105, 0.095], "bites": 5, "opens": "lid", "empty": "cup", "colors": ["#f2efe6", "#d88a28", "#26282a"], "brand": "INSTANT\nENOUGH", "inside": "#e0b868", "taste": "Crunchy. That can't be right.", "hot_taste": "Three minutes of peace in a cup."},
+    "crackers": {"name": "Beige Crackers", "shape": "box", "size": [0.12, 0.17, 0.05], "bites": 6, "opens": "wrapper", "empty": "box", "colors": ["#e4d8bc", "#26282a", "#3a3026", "#f4f1e8"], "brand": "BEIGE", "small": "crackers", "taste": "Flavor: beige."},
+    "cereal": {"name": "Sensible Flakes", "shape": "box", "size": [0.17, 0.26, 0.06], "bites": 6, "opens": "wrapper", "empty": "box", "colors": ["#e0982c", "#f4f1e8", "#1c1e20"], "brand": "SENSIBLE\nFLAKES", "small": "No toy inside. We checked.", "taste": "There was a toy inside. You nearly ate it."},
+    "cookies": {"name": "Meeting Cookies", "shape": "box", "size": [0.2, 0.07, 0.13], "bites": 6, "opens": "lid", "empty": "tin", "colors": ["#26282a", "#d88a28", "#f4f1e8"], "brand": "MEETINGS ONLY", "small": "", "taste": "You are now in a meeting."},
+    "quiet_crisps": {"name": "Quiet Crisps", "shape": "bag", "size": [0.125, 0.17, 0.055], "bites": 5, "silent": true, "empty": "bag", "colors": ["#ece8dc", "#26282a", "#f4f1e8"], "brand": "quiet\ncrisps", "font": "round", "small": "shh", "taste": "No sound at all. You check your teeth."},
+    "loud_crisps": {"name": "LOUD Crisps", "shape": "bag", "size": [0.125, 0.17, 0.055], "bites": 5, "loud": 2.0, "empty": "bag", "colors": ["#e08c1c", "#1c1e20", "#ffd070"], "brand": "LOUD\nCRISPS", "small": "Sorry, neighbors", "taste": "Somewhere above, a door closes."},
+    "hinges": {"name": "Hinges", "shape": "bag", "size": [0.12, 0.165, 0.05], "bites": 5, "empty": "bag", "colors": ["#2a2d30", "#f0ede4", "#26282a"], "brand": "HINGES", "small": "pretzels, bent once", "taste": "Salty, with a slight creak."},
+    "gravel": {"name": "Gravel", "shape": "bag", "size": [0.115, 0.155, 0.045], "bites": 5, "loud": -3.0, "empty": "bag", "colors": ["#8c8e8e", "#26282a", "#f4f1e8"], "brand": "GRAVEL", "small": "candy (legally)", "taste": "Grade 2 aggregate, with a hint of caramel."},
+    "fog": {"name": "Pocket Fog", "shape": "bag", "size": [0.125, 0.165, 0.06], "bites": 4, "silent": true, "empty": "bag", "colors": ["#f4f3ef", "#c8cccc", "#26282a"], "brand": "pocket\nfog", "font": "round", "small": "marshmallow", "taste": "Gone before you notice it."},
+    "almost_bar": {"name": "Almost Bar", "shape": "bar", "size": [0.045, 0.15, 0.02], "bites": 3, "colors": ["#e0982c", "#f4f1e8", "#1c1e20"], "brand": "ALMOST", "inside": "#4a2a18", "taste": "So close to being chocolate."},
+    "second_lunch": {"name": "Second Lunch", "shape": "bar", "size": [0.05, 0.15, 0.024], "bites": 4, "colors": ["#1f2224", "#d88a28", "#f4f1e8"], "brand": "2ND LUNCH", "inside": "#a8743c", "taste": "Turkey, gravy and nougat."},
+    "apology": {"name": "Apology Cookies", "shape": "bag", "size": [0.12, 0.16, 0.05], "bites": 4, "empty": "bag", "colors": ["#d8a860", "#f4f1e8", "#26282a"], "brand": "we're\nsorry", "font": "script", "small": "oatmeal raisin", "taste": "Raisins. Apology noted."},
+    "moth_mints": {"name": "Moth Mints", "shape": "bar", "size": [0.034, 0.13, 0.03], "bites": 5, "colors": ["#f0ede4", "#26282a", "#26282a"], "brand": "MOTH MINTS", "inside": "#f8f8f4", "taste": "Cool, papery and drawn to the light."},
+    "desk_nuts": {"name": "Desk Nuts", "shape": "bag", "size": [0.11, 0.15, 0.045], "bites": 5, "empty": "bag", "colors": ["#c87c1c", "#f4f1e8", "#26282a"], "brand": "DESK\nNUTS", "small": "from a desk", "taste": "One of them is a paper clip."},
+    "soup_bar": {"name": "Soup Bar", "shape": "bar", "size": [0.045, 0.14, 0.022], "bites": 3, "silent": true, "colors": ["#f0ede4", "#d88a28", "#1c1e20"], "brand": "SOUP BAR", "inside": "#d87828", "taste": "Tomato. It is somehow still wet.", "hot_taste": "That's just soup now."}
+  },
+  "vending": ["quiet_crisps", "loud_crisps", "hinges", "gravel", "fog", "apology", "desk_nuts", "loud_crisps", "almost_bar", "second_lunch", "soup_bar", "moth_mints", "plonk", "night_shift", "plonk", "night_shift"],
+  "mugs": {
+    "white": {"paint": "#eceae4"},
+    "amber": {"paint": "#d88a28"},
+    "charcoal": {"paint": "#2a2d30"},
+    "tenant": {"paint": "#eceae4", "text": "WORLD'S\nOKAYEST\nTENANT"},
+    "quiet": {"paint": "#2a2d30", "text": "SHH.", "ink": "#e8a040"},
+    "ivy": {"paint": "#eceae4", "text": "IVY", "ink": "#c87818"},
+    "boss": {"paint": "#d88a28", "text": "NOT\nTHE\nBOSS", "ink": "#1c1e20"}
+  },
+  "coffee": [
+    {"name": "COFFEE", "drink": "Coffee", "tint": "#2c180c", "fills": 0.85},
+    {"name": "ESPRESSO", "drink": "Espresso", "tint": "#1e0f07", "fills": 0.35},
+    {"name": "LATTE", "drink": "Latte", "tint": "#b08458", "fills": 0.9},
+    {"name": "COCOA", "drink": "Cocoa", "tint": "#5a3018", "fills": 0.85, "beans": false},
+    {"name": "TEA", "drink": "Tea", "tint": "#9a5414", "fills": 0.85, "beans": false},
+    {"name": "THE USUAL", "drink": "The usual", "tint": "#c88a34", "fills": 0.85}
+  ],
+  "tastes": {
+    "Coffee": "Strong, hot and better than it has any right to be.",
+    "Espresso": "You can hear the lights now.",
+    "Latte": "Someone cleaned the milk line this morning.",
+    "Cocoa": "It tastes like snow days.",
+    "Tea": "Steeped for exactly as long as you like it.",
+    "The usual": "You have never been here before. It is exactly right.",
+    "Water": "Cold and clean.",
+    "Water, hot": "Hot water. Bold.",
+    "mixed": "Together they taste like a long flight."
+  },
+  "odds": {
+    "spoon": {"name": "Spoon", "verb": "Look into it", "size": [0.04, 0.012, 0.19], "says": ["There you are, upside down.", "Still upside down.", "It blinked first."], "sound": "clink"},
+    "key": {"name": "Small key", "verb": "Read the tag", "size": [0.05, 0.01, 0.11], "says": ["\"Not this one.\"", "The back says \"Told you.\""], "sound": "clink", "pitch": 1.5},
+    "tape": {"name": "Roll of tape", "verb": "Find the end", "size": [0.08, 0.02, 0.08], "says": ["Round once. No end.", "Round again. Still no end.", "There may not be one."], "sound": "wrapper", "pitch": 1.4},
+    "candles": {"name": "Birthday candles", "verb": "Count", "size": [0.07, 0.022, 0.1], "says": ["Seven. The box says twelve. That's five birthdays.", "Six. Count more carefully.", "Seven."], "sound": "click", "pitch": 1.6},
+    "sponge": {"name": "Sponge", "verb": "Squeeze", "size": [0.11, 0.032, 0.07], "says": ["Bone dry.", "It slowly takes its shape back."], "sound": "splat", "pitch": 1.5},
+    "soap": {"name": "Dish soap", "verb": "Read the label", "size": [0.068, 0.21, 0.068], "says": ["\"Gloss. For dishes that have seen things.\"", "\"Do not reuse the bubbles.\""], "sound": "click", "pitch": 0.8}
+  }
+}

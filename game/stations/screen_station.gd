@@ -9,6 +9,9 @@ extends ActivityStation
 @export var pixels := Vector2i(1024, 640)
 @export var view_distance := 0.3
 
+## Has no screen, and costs nothing, until its first use.
+var starts_dark := false
+## Null while the screen is dark.
 var viewport: SubViewport
 
 
@@ -17,6 +20,15 @@ func _ready() -> void:
 	view = Marker3D.new()
 	view.position.z = view_distance
 	add_child(view)
+	Blocks.add_shape(self, "Shape", Vector3(screen_size.x + 0.06, screen_size.y + 0.06, 0.04), Vector3.ZERO)
+	if not starts_dark:
+		light_up()
+
+
+## Makes the screen and its interface.
+func light_up() -> void:
+	if viewport != null:
+		return
 	viewport = SubViewport.new()
 	viewport.size = pixels
 	viewport.disable_3d = true
@@ -31,7 +43,17 @@ func _ready() -> void:
 	glow.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 	quad.material = glow
 	Blocks.add_mesh(self, "Glass", quad, Vector3.ZERO)
-	Blocks.add_shape(self, "Shape", Vector3(screen_size.x + 0.06, screen_size.y + 0.06, 0.04), Vector3.ZERO)
+
+
+## Lets the screen and its interface go again.
+func go_dark() -> void:
+	if viewport == null:
+		return
+	leave()
+	for part: Node in [get_node(^"Glass"), viewport]:
+		remove_child(part)
+		part.queue_free()
+	viewport = null
 
 
 ## Override to supply the interface.
@@ -40,6 +62,7 @@ func _make_interface() -> Control:
 
 
 func _begin() -> void:
+	light_up()
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 
 

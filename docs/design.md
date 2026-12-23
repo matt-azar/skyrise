@@ -11,7 +11,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | Order | Floor | Main activity |
 |---|---|---|
 | 1 | Lobby | Directory, security desk CCTV |
-| 2 | Corporate office | SkyOS: mail, files, notes, calculator, photos |
+| 2 | Corporate office | SkyOS computers, a working kitchen, phones, copier, whiteboard, slides |
 | 3 | Arcade | Five original games with saved high scores, six public domain ones |
 | 4 | Movie theater | Projector and six public domain films, cutting room, foley room, player piano, photo booth |
 | 5 | Food court | Order from four stalls or cook it yourself, photo booth, rocket ride, a party nobody came to |
@@ -31,6 +31,13 @@ The time is always overcast blue hour, which suits the mood, hides distant detai
 | Max | 1080p with every effect, 30 fps or more |
 
 Graphics memory should stay under about 4.5 GB. Only one floor is loaded at a time.
+
+Each floor has one look, and new things on it keep to that.
+
+| Floor | Look |
+|---|---|
+| Lobby | A grand 1970s corporate lobby: grey stone, travertine, walnut, brass and cognac leather, with deep green as the accent |
+| Corporate office | Halvorsen Tate, a comfortable firm in decline: navy carpet, warm white walls, walnut slats, black leather, with amber as the accent |
 
 ## How it fits together
 
@@ -64,4 +71,4 @@ Graphics memory should stay under about 4.5 GB. Only one floor is loaded at a ti
 
 ## Stand-ins
 
-These are temporary: the computer's single notepad. The building has no outside shell yet.
+The building has no outside shell yet.
