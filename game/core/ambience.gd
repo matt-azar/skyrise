@@ -40,7 +40,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var at := player.global_position
-	_find_room(Vector2(at.x, at.z))
+	_find_room(at)
 	# In the cab, the floor is only heard through the open doors.
 	var heard := elevator.openness() if elevator.passenger_in_cab() else 1.0
 	if floors.level == 0:
@@ -70,13 +70,14 @@ func _nearness_to_windows(at: Vector2) -> float:
 	return lerpf(1.0, 0.25, clampf(inside / 12.0, 0.0, 1.0))
 
 
-func _find_room(at: Vector2) -> void:
+func _find_room(at: Vector3) -> void:
 	var found: Dictionary = {}
 	if not elevator.passenger_in_cab():
 		for candidate: Dictionary in _rooms:
-			if _rect(candidate).has_point(at):
+			# The highest one underfoot, since storeys lie above each other.
+			if _rect(candidate).has_point(Vector2(at.x, at.z)) and candidate.ground < at.y + 0.5 \
+					and (found.is_empty() or candidate.ground > found.ground):
 				found = candidate
-				break
 	if found == room:
 		return
 	room = found
@@ -94,6 +95,9 @@ func _on_floor_entered(level: int) -> void:
 	_rooms = data.rooms
 	_outline = _rect(_rooms[0])
 	for candidate: Dictionary in _rooms:
+		candidate["ground"] = Building.elevation(floors.base) + Building.lift(data.id, candidate.get("storey", 0))
+		if candidate.has("slope"):
+			candidate.ground -= candidate.slope.drop
 		candidate["tall"] = candidate.get("height", data.height)
 		_outline = _outline.merge(_rect(candidate))
 	room = {"unknown": true} # So the next look sets the echo.

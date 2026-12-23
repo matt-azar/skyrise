@@ -48,7 +48,7 @@ func station_key() -> String:
 	var floors := FloorManager.containing(self)
 	if floors == null:
 		return String(name)
-	return "%d/%s" % [floors.level, floors.floor_root.get_path_to(self)]
+	return "%d/%s" % [floors.base, floors.floor_root.get_path_to(self)]
 
 
 func _exit_tree() -> void:
