@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/aquarium/scenery_dry.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/terrazzo/color.jpg" id="2"]
+
+[resource]
+resource_name = "aq_tunnel_floor"
+shader = ExtResource("1")
+shader_parameter/color = Color(0.3, 0.36, 0.42, 1)
+shader_parameter/picture = ExtResource("2")
+shader_parameter/picture_scale = 1.1
+shader_parameter/roughness = 0.35
+shader_parameter/shimmer = 0.5
+shader_parameter/light_power = 0.0
