@@ -63,6 +63,7 @@ var _strap: Control
 var _strap_title: Label
 var _strap_line: Label
 var _tween: Tween
+var _line_shader: Shader
 
 
 ## The floor's network, made if there is none. `from` must be in the tree.
@@ -73,7 +74,9 @@ static func of(from: Node) -> TvNet:
 		home = from
 		while home.get_parent() != null and not home.get_parent() is FloorManager and home.get_parent() != from.get_tree().root:
 			home = home.get_parent()
-	var net := (home.get_meta(&"tv_net") if home.has_meta(&"tv_net") else null) as TvNet
+	var net: TvNet = null
+	if home.has_meta(&"tv_net") and is_instance_valid(home.get_meta(&"tv_net")):
+		net = home.get_meta(&"tv_net")
 	if net == null:
 		net = TvNet.new()
 		net.name = "TvNet"
@@ -318,22 +321,15 @@ func _add_line(id: StringName, title_text: String) -> Line:
 	line.view = _flat_view("Line_" + String(id))
 	line.rect = _fill(TextureRect.new())
 	var shader := ShaderMaterial.new()
-	shader.shader = _line_shader()
+	if _line_shader == null:
+		_line_shader = Shader.new()
+		_line_shader.code = LINE_SHADER
+	shader.shader = _line_shader
 	line.rect.material = shader
 	line.view.add_child(line.rect)
 	_lines[id] = line
 	_order.append(id)
 	return line
-
-
-static var _shared_shader: Shader
-
-
-static func _line_shader() -> Shader:
-	if _shared_shader == null:
-		_shared_shader = Shader.new()
-		_shared_shader.code = LINE_SHADER
-	return _shared_shader
 
 
 func _flat_view(id: String) -> SubViewport:

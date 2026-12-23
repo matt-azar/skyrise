@@ -4,16 +4,14 @@ extends TestSuite
 
 func _net() -> TvNet:
 	Save.section("stations").erase(TvNet.STORE)
-	var home := Node3D.new()
-	add_child(home)
-	return TvNet.of(home)
+	return TvNet.of(self)
 
 
 func test_switching_keeps_program_and_preview_straight() -> void:
 	var net := _net()
 	await get_tree().process_frame
 	var mount := Node3D.new()
-	net.get_parent().add_child(mount)
+	add_child(mount)
 	net.add_camera(&"cam1", "Camera 1", mount)
 	net.add_picture(&"tape", "Tape", Control.new())
 	equal(net.program, &"card", "what is on air at first")
@@ -31,4 +29,4 @@ func test_switching_keeps_program_and_preview_straight() -> void:
 	mount.free()
 	check(not net.has(&"cam1"), "a camera that is gone should leave the list")
 	equal(net.wanted(), [] as Array[StringName], "cameras drawn with no screens")
-	net.get_parent().queue_free()
+	net.free()
