@@ -36,7 +36,22 @@
     { "name": "station_blackout", "level": 12, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/Blackout/Screen" },
     { "name": "station_empty_avenue", "level": 12, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/EmptyAvenue/Screen" },
     { "name": "station_cave_explorer", "level": 12, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/CaveExplorer/Screen" },
-    { "name": "station_directory", "level": 1, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/Directory/Directory" }
+    { "name": "station_directory", "level": 1, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/Directory/Directory" },
+    { "name": "greenhouse_arrival", "level": 58, "at": [0, 1.67, 1.6], "yaw": 180, "pitch": 6 },
+    { "name": "greenhouse_palm_house", "level": 58, "at": [5.6, 1.67, 14.0], "yaw": 28, "pitch": 8 },
+    { "name": "greenhouse_propagation", "level": 58, "at": [-8.8, 1.67, 4.2], "yaw": 75, "pitch": -6 },
+    { "name": "greenhouse_racks", "level": 58, "at": [-13.4, 1.67, -2.2], "yaw": 180, "pitch": -8 },
+    { "name": "greenhouse_fernery", "level": 58, "at": [8.8, 1.67, 4.4], "yaw": -80, "pitch": -5 },
+    { "name": "greenhouse_herbarium", "level": 58, "at": [-17.6, 1.67, -6.4], "yaw": -40, "pitch": -6 },
+    { "name": "greenhouse_desert", "level": 58, "at": [1.2, 1.67, -9.0], "yaw": -80, "pitch": -5 },
+    { "name": "greenhouse_canopy", "level": 59, "at": [-5.6, 1.67, 4.2], "yaw": 215, "pitch": -4 },
+    { "name": "greenhouse_canopy_down", "level": 59, "at": [-4.0, 1.67, 8.4], "yaw": -90, "pitch": -35 },
+    { "name": "greenhouse_tea", "level": 59, "at": [-9.2, 1.67, 4.6], "yaw": 60, "pitch": -5 },
+    { "name": "greenhouse_study", "level": 59, "at": [9.0, 1.67, 5.6], "yaw": -65, "pitch": -8 },
+    { "name": "greenhouse_crown", "level": 60, "at": [5.4, 1.67, 4.2], "yaw": 140, "pitch": -2 },
+    { "name": "greenhouse_moon", "level": 60, "at": [-9.0, 1.67, 3.6], "yaw": 65, "pitch": -6 },
+    { "name": "greenhouse_bells", "level": 60, "at": [-14, 1.67, 1.2], "yaw": 0, "pitch": 0 },
+    { "name": "greenhouse_vault", "level": 60, "at": [9.2, 1.67, 3.0], "yaw": -50, "pitch": -5 }
   ],
   "routes": [
     {

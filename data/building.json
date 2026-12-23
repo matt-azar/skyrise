@@ -7,6 +7,9 @@
   "stops": [
     { "level": 1, "label": "L", "name": "Lobby", "floor": "lobby" },
     { "level": 12, "label": "12", "name": "Arcade", "floor": "arcade" },
-    { "level": 30, "label": "30", "name": "Corporate office", "floor": "office" }
+    { "level": 30, "label": "30", "name": "Corporate office", "floor": "office" },
+    { "level": 58, "label": "58", "name": "Conservatory", "floor": "greenhouse" },
+    { "level": 59, "label": "59", "name": "Canopy Walk", "floor": "greenhouse", "storey": 1 },
+    { "level": 60, "label": "60", "name": "Moon Garden", "floor": "greenhouse", "storey": 2 }
   ]
 }
