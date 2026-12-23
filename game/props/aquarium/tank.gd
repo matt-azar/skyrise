@@ -100,6 +100,7 @@ func _fill() -> void:
 	Scenery.dress(self)
 	for shoal: Dictionary in facts.shoals:
 		add_child(Shoal.new(self, shoal.species, int(shoal.count)))
+	SoftLife.fill(self)
 
 
 func _process(delta: float) -> void:

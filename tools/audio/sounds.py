@@ -133,8 +133,50 @@ def loop_muzak():
     return band(echo_loop(x, 1.6, 0.35, 2600), 220, 4200)
 
 
+# Aquarium: soft
+
+def loop_aquarium_jelly():
+    """A wet finger on a glass rim, D4. The columns play it at seven speeds."""
+    seconds, f = 7.0, 293.66
+    t = times(seconds)
+    out = silence(seconds)
+    # Whole numbers of turns, so that it repeats without a seam.
+    for ratio, loud in [(0.5, 0.16), (1, 1), (2, 0.3), (3, 0.13), (4.02, 0.05), (6.01, 0.02)]:
+        for side in (-1, 1):
+            turns = round(f * ratio * seconds) + side * (1 if ratio < 3 else 2)
+            breath = 1 + 0.22 * np.sin(2 * np.pi * round(3 * ratio ** 0.3) * t / seconds + ratio * 2 + side)
+            out += np.sin(2 * np.pi * turns * t / seconds + dice.uniform(0, 6)) * loud * breath * 0.5
+    air = seamless(band(noise(seconds + 1), 280, 900), 1.0)[: len(out)]
+    air = np.pad(air, (0, len(out) - len(air)))
+    return out + air * 0.012
+
+
+def aquarium_jelly_touch():
+    f, t = 293.66, times(2.6)
+    x = sum(np.sin(2 * np.pi * f * r * t) * np.exp(-t * d) * a for r, a, d in [(1, 1, 2.0), (2, 0.5, 2.8), (3.98, 0.2, 5), (6.1, 0.06, 9)])
+    return room(shape(x, 0.03, 0.5), 1.6, 0.35, 3000)
+
+
+def aquarium_jar_twist():
+    x = band(noise(0.7), 700, 2600) * (0.5 + 0.5 * np.sin(2 * np.pi * 23 * times(0.7) + 3 * np.sin(9 * times(0.7)))) ** 3
+    return room(band(shape(x, 0.15, 0.25), 200, 1800), 0.5, 0.4, 1500)
+
+
+def aquarium_jar_pop():
+    t = times(0.3)
+    return room(decay(np.sin(2 * np.pi * (180 * t + 380 * t ** 2)), 0.12) + decay(band(noise(0.3), 300, 1500), 0.05) * 0.4, 0.6, 0.4, 1800)
+
+
+def aquarium_suckers():
+    """One after another letting go of the glass."""
+    def pop(pitch):
+        t = times(0.06)
+        return decay(np.sin(2 * np.pi * pitch * (t + 6 * t ** 2)), 0.03, 0.004)
+    return mix(1.1, *[(0.04 + 0.055 * i + dice.uniform(0, 0.03), pop(dice.uniform(420, 900)), dice.uniform(0.3, 1)) for i in range(14)])
+
+
 SHORT = 0.7
-QUIET = {"loop_muzak": 0.5, "loop_freezer": 0.4}
+QUIET = {"aquarium_suckers": 0.35, "aquarium_jar_twist": 0.35, "loop_aquarium_jelly": 0.5, "loop_muzak": 0.5, "loop_freezer": 0.4}
 
 
 def pop():
