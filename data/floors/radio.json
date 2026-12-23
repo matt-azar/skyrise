@@ -1,0 +1,52 @@
+{
+  "$schema": "../schema/floor.schema.json",
+  "id": "radio",
+  "height": 3.4,
+  "baseboard": "radio_walnut",
+  "rooms": [
+    {"id": "lobby", "rect": [-8, 1.3, 8, 15], "floor": "radio_carpet", "ceiling": "ceiling"},
+    {"id": "control", "rect": [-20, -5, -8, 4], "floor": "radio_carpet", "ceiling": "ceiling", "height": 3.1},
+    {"id": "live_room", "rect": [-20, 4, -8, 15], "floor": "wood", "ceiling": "ceiling"},
+    {"id": "library", "rect": [8, 3, 20, 15], "floor": "radio_carpet", "ceiling": "ceiling"},
+    {"id": "transmitter", "rect": [8, -5, 20, 3], "floor": "tile", "ceiling": "ceiling"},
+    {"id": "newsroom", "rect": [-20, -15, -4, -5], "floor": "radio_carpet", "ceiling": "ceiling"},
+    {"id": "drama", "rect": [-4, -15, 12, -5], "floor": "wood", "ceiling": "ceiling"},
+    {"id": "break_room", "rect": [12, -15, 20, -5], "floor": "tile", "ceiling": "ceiling"}
+  ],
+  "walls": [
+    {"id": "facade_north", "from": [-20, -15], "to": [20, -15], "material": "radio_cream", "thickness": 0.3, "windows": {"width": 2.6, "gap": 0.4, "sill": 0.6, "height": 2.1}},
+    {"id": "facade_south", "from": [-20, 15], "to": [20, 15], "material": "radio_cream", "thickness": 0.3, "windows": {"width": 2.6, "gap": 0.4, "sill": 0.6, "height": 2.1}},
+    {"id": "facade_west", "from": [-20, -15], "to": [-20, 15], "material": "radio_cream", "thickness": 0.3},
+    {"id": "facade_east", "from": [20, -15], "to": [20, 15], "material": "radio_cream", "thickness": 0.3},
+    {"id": "core_south", "from": [-8, 1.3], "to": [8, 1.3], "material": "radio_walnut", "openings": [{"id": "elevator", "kind": "gap", "at": 8, "width": 1.2, "height": 2.2}]},
+    {"id": "core_west", "from": [-8, -5], "to": [-8, 1.3], "material": "radio_walnut"},
+    {"id": "core_east", "from": [8, -5], "to": [8, 1.3], "material": "radio_walnut"},
+    {"id": "core_north", "from": [-8, -5], "to": [8, -5], "material": "radio_walnut"},
+    {"id": "lobby_west", "from": [-8, 1.3], "to": [-8, 15], "material": "radio_walnut", "openings": [{"id": "control", "kind": "door", "at": 1.6, "width": 0.95, "height": 2.1}, {"id": "live", "kind": "door", "at": 9.2, "width": 0.95, "height": 2.1}]},
+    {"id": "lobby_east", "from": [8, 1.3], "to": [8, 15], "material": "radio_walnut", "openings": [{"id": "library", "kind": "gap", "at": 8.2, "width": 2.4, "height": 2.5}]},
+    {"id": "glass_wall", "from": [-20, 4], "to": [-8, 4], "material": "radio_baffle", "openings": [{"id": "glass", "kind": "window", "at": 5.5, "width": 5.0, "height": 1.3, "sill": 0.95}, {"id": "side", "kind": "door", "at": 10.6, "width": 0.95, "height": 2.1}]},
+    {"id": "library_back", "from": [8, 3], "to": [20, 3], "material": "radio_cream", "openings": [{"id": "transmitter", "kind": "door", "at": 9, "width": 0.95, "height": 2.1}]},
+    {"id": "north_west", "from": [-20, -5], "to": [-8, -5], "material": "radio_cream", "openings": [{"id": "news", "kind": "door", "at": 7, "width": 0.95, "height": 2.1}]},
+    {"id": "north_east", "from": [8, -5], "to": [20, -5], "material": "radio_cream", "openings": [{"id": "drama", "kind": "door", "at": 2, "width": 0.95, "height": 2.1}, {"id": "break", "kind": "door", "at": 9, "width": 0.95, "height": 2.1}]},
+    {"id": "news_side", "from": [-4, -15], "to": [-4, -5], "material": "radio_cream", "openings": [{"id": "drama", "kind": "door", "at": 7.6, "width": 0.95, "height": 2.1}]},
+    {"id": "drama_side", "from": [12, -15], "to": [12, -5], "material": "radio_cream", "openings": [{"id": "break", "kind": "door", "at": 3, "width": 0.95, "height": 2.1}]}
+  ],
+  "props": [
+    {"id": "air", "kind": "radio_air", "at": [-14, -1]},
+    {"id": "monitor_lobby_w", "kind": "radio_monitor", "at": [-7.7, 6.6], "y": 2.6, "yaw": 90},
+    {"id": "monitor_lobby_e", "kind": "radio_monitor", "at": [7.7, 12.5], "y": 2.6, "yaw": -90},
+    {"id": "monitor_control", "kind": "radio_monitor", "at": [-19.7, -1], "y": 2.45, "yaw": 90},
+    {"id": "monitor_live", "kind": "radio_monitor", "at": [-14, 14.7], "y": 2.75, "yaw": 180},
+    {"id": "monitor_library", "kind": "radio_monitor", "at": [19.7, 9], "y": 2.6, "yaw": -90},
+    {"id": "monitor_transmitter", "kind": "radio_monitor", "at": [14, -4.75], "y": 2.6},
+    {"id": "monitor_news", "kind": "radio_monitor", "at": [-19.7, -10], "y": 2.6, "yaw": 90},
+    {"id": "monitor_drama", "kind": "radio_monitor", "at": [4, -5.25], "y": 2.6, "yaw": 180},
+    {"id": "monitor_break", "kind": "radio_monitor", "at": [19.7, -10], "y": 2.6, "yaw": -90}
+  ],
+  "lights": [
+    {"id": "lobby_light", "at": [0, 8], "y": 3.35, "size": [1.2, 0.3], "energy": 1, "range": 8, "color": "#ffd9a8"},
+    {"id": "rooms_w", "at": [-14, -10], "y": 3.35, "size": [1.2, 0.3], "energy": 1, "range": 8, "color": "#ffd9a8", "repeat": {"count": [1, 3], "step": [0, 10]}},
+    {"id": "rooms_e", "at": [14, -10], "y": 3.35, "size": [1.2, 0.3], "energy": 1, "range": 8, "color": "#ffd9a8", "repeat": {"count": [1, 3], "step": [0, 10]}},
+    {"id": "drama_l", "at": [4, -10], "y": 3.35, "size": [1.2, 0.3], "energy": 1, "range": 8, "color": "#ffd9a8"}
+  ]
+}

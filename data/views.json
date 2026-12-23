@@ -36,7 +36,9 @@
     { "name": "station_blackout", "level": 12, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/Blackout/Screen" },
     { "name": "station_empty_avenue", "level": 12, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/EmptyAvenue/Screen" },
     { "name": "station_cave_explorer", "level": 12, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/CaveExplorer/Screen" },
-    { "name": "station_directory", "level": 1, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/Directory/Directory" }
+    { "name": "station_directory", "level": 1, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/Directory/Directory" },
+    { "name": "radio_lobby", "level": 52, "at": [0, 1.67, 2.2], "yaw": 180, "pitch": -4 },
+    { "name": "radio_plan_control", "level": 52, "at": [-9, 1.67, 3], "yaw": 60, "pitch": -8 }
   ],
   "routes": [
     {

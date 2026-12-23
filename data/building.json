@@ -7,6 +7,7 @@
   "stops": [
     { "level": 1, "label": "L", "name": "Lobby", "floor": "lobby" },
     { "level": 12, "label": "12", "name": "Arcade", "floor": "arcade" },
-    { "level": 30, "label": "30", "name": "Corporate office", "floor": "office" }
+    { "level": 30, "label": "30", "name": "Corporate office", "floor": "office" },
+    { "level": 52, "label": "52", "name": "Radio station", "floor": "radio" }
   ]
 }

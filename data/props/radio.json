@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "radio_air": {"script": "res://game/props/radio/air.gd", "boxes": [
+    ]},
+    "radio_monitor": {"merge": true, "script": "res://game/props/radio/monitor.gd", "boxes": [
+      {"size": [0.3, 0.44, 0.26], "at": [0, 0, 0], "material": "radio_walnut", "radius": 0.012, "solid": false},
+      {"size": [0.19, 0.02, 0.19], "at": [0, 0.1, 0.13], "material": "#1a1614 r0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.07, 0.02, 0.07], "at": [0, 0.33, 0.13], "material": "#c9b48a r0.4 m0.4", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.05, 0.12, 0.12], "at": [0, 0.16, -0.17], "material": "metal_dark", "solid": false}
+    ]}
+  }
+}
