@@ -136,6 +136,7 @@ func adopt(result: ShaderMaterial) -> void:
 	result.set_shader_parameter(&"water_color", Color(String(facts.color)))
 	result.set_shader_parameter(&"murk", float(facts.murk))
 	result.set_shader_parameter(&"caustics", float(facts.caustics))
+	result.set_shader_parameter(&"gloom", float(facts.get("gloom", 0.0)))
 	_materials.append(result)
 	_light(result, _look)
 

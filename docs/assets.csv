@@ -125,3 +125,12 @@ art/sounds/aquarium_jelly_touch.ogg,Made by tools/audio/sounds.py,Made for Skyri
 art/sounds/aquarium_suckers.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_aquarium_jelly.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 game/props/aquarium/soft_*.obj,"Octopus, anglerfish and vampire squid bodies made by tools/aquarium/soft_shapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_creak.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_drip.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_knock.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_song.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_splash.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_stop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_tap.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_well_deep.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_well_winch.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work

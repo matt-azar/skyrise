@@ -1,0 +1,13 @@
+{
+  "lines": {
+    "top_1": { "voice": "bm_george", "effect": "far", "silent": true, "text": "Topside. We have you. Take your time." },
+    "top_2": { "voice": "bm_george", "effect": "far", "silent": true, "text": "The cable is forty-three meters. The Well is a separate matter." },
+    "top_3": { "voice": "bm_george", "effect": "far", "silent": true, "text": "Only you, on our list." },
+    "middle_1": { "voice": "bm_george", "effect": "far", "silent": true, "text": "Topside. You are under the street now. You may hear a train. It is not a train." },
+    "middle_2": { "voice": "bm_george", "effect": "far", "silent": true, "text": "The plans say you have already stopped." },
+    "middle_3": { "voice": "bm_george", "effect": "far", "silent": true, "text": "Listen a moment. We always do." },
+    "deep_1": { "voice": "bm_george", "effect": "far", "silent": true, "text": "Topside went home at six. Please stay on the line." },
+    "deep_2": { "voice": "bm_george", "effect": "far", "silent": true, "text": "From up here, or from down there?" },
+    "deep_3": { "voice": "bm_george", "effect": "far", "silent": true, "text": "Put the lamp out if you want to see the neighbors." }
+  }
+}
