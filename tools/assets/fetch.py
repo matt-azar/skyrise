@@ -4,7 +4,8 @@
   tools/assets/fetch.py          Fetch whatever is missing
   tools/assets/fetch.py --all    Fetch everything again
 
-Everything is CC0. To add one, add it to a list below and run this. Textures
+Everything here is CC0. The theater's films and sounds come from tools/theater/
+instead. To add one, add it to a list below and run this. Textures
 arrive at 1K, which is about 3 MB per material. Sounds need ffmpeg, and are cut
 and leveled on the way in.
 """
@@ -27,6 +28,7 @@ POLYHAVEN_TEXTURES = {
     "fabric": "poly_wool_herringbone",
     "stone": "marble_01",
     "stone_dark": "granite_tile_03",
+    "velvet": "velour_velvet",
 }
 AMBIENTCG_TEXTURES = {
     "carpet": "Carpet012",
@@ -42,6 +44,9 @@ POLYHAVEN_MODELS = [
     "sofa_02", "modern_coffee_table_01", "mid_century_lounge_chair", "SchoolChair_01",
     "steel_frame_shelves_01", "vintage_microwave", "wall_clock", "WetFloorSign_01",
     "security_camera_01", "fire_alarm",
+    "Chandelier_02", "Chandelier_03", "ArmChair_01", "Sofa_01", "CashRegister_01", "side_table_tall_01",
+    "ornate_mirror_01", "bar_chair_round_01", "filmstrip_projector_8mm", "metal_stool_02",
+    "round_wooden_table_01", "brass_vase_01",
 ]
 
 BIGSOUNDBANK = "https://bigsoundbank.com/{page}.html", "https://bigsoundbank.com/UPLOAD/ogg/{id}.ogg", "Joseph SARDIN"

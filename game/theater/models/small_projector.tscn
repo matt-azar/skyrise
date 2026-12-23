@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/filmstrip_projector_8mm/filmstrip_projector_8mm.gltf" id="model"]
+[ext_resource type="Script" path="res://game/theater/rewind_bench_projector.gd" id="script"]
+
+[sub_resource type="BoxShape3D" id="shape_1"]
+size = Vector3(0.2, 0.34, 0.28)
+
+[node name="SmallProjector" type="StaticBody3D"]
+script = ExtResource("script")
+
+[node name="Model" parent="." instance=ExtResource("model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Shape1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+shape = SubResource("shape_1")

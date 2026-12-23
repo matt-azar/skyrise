@@ -315,7 +315,7 @@ func _build_floor(data: Dictionary) -> Node3D:
 			var parent := _group(root, String(group[0]).to_pascal_case())
 			for item: Dictionary in data[group[0]]:
 				(group[1] as Callable).call(parent, item)
-	if Building.storeys(data.id).size() > 1:
+	if Building.storeys(data.id).size() > 1 or data.get("walls_hide", false):
 		_build_occluder(root)
 	return root
 

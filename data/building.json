@@ -7,6 +7,9 @@
   "stops": [
     { "level": 1, "label": "L", "name": "Lobby", "floor": "lobby" },
     { "level": 3, "label": "3", "name": "Food Court", "floor": "food_court" },
+    { "level": 6, "label": "6", "name": "Natural History Museum", "floor": "museum", "storey": 0 },
+    { "level": 7, "label": "7", "name": "Natural History Museum", "floor": "museum", "storey": 1 },
+    { "level": 10, "label": "10", "name": "Movie theater", "floor": "theater" },
     { "level": 12, "label": "12", "name": "Arcade", "floor": "arcade" },
     { "level": 30, "label": "30", "name": "Corporate office", "floor": "office" },
     { "level": 58, "label": "58", "name": "Conservatory", "floor": "greenhouse" },

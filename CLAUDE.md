@@ -94,12 +94,26 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - The words are in `data/magazines/<id>.json`, one list of blocks for each page. Pages come in pairs. `game/stations/magazine_art.gd` draws the pictures.
 - For a new one, add the file, a `game/stations/magazine_<id>.tscn` with its `issue`, a prop in `data/props.json` and a place on a floor.
 
+## Museum
+
+- Levels 6 and 7. Each gallery has its own files: `game/props/museum/<gallery>/`, and `museum_<gallery>.json` in `data/props`, `data/documents` and `data/voices`. Its props' ids on the floor start with the gallery's name.
+- `museum_plaque_wall` and `museum_plaque_stand` show a document and a button for the audio guide. A voice line with a two-digit `"stop"` can be dialed anywhere while wearing the guide (`MuseumGuide`).
+- `tools/assets/scan.py` fetches Smithsonian scans, CC0 only. Sounds are made in `tools/audio/museum/`, and painted pictures in `tools/museum/`.
+
 ## Arcade
 
 - To add a machine, add it to `data/arcade.json`, copy a scene in `game/props/arcade/`, and give it an entry in `data/props.json`.
 - A new game extends `ArcadeGame` and lives in `game/arcade/games/`. Override `_setup`, `_start`, `_tick` and `_paint`. It ticks 60 times a second, reads `stick`, `fire` and the rest instead of `Input`, and draws in its own dots.
 - Sprites are rows of letters (`PixelArt`), words use `PixelFont`, and sounds are arithmetic (`ArcadeSound`), so games need no asset files.
 - CHIP-8 programs must be CC0. Each needs a line in `docs/assets.csv` and its author on the title page.
+
+## Theater
+
+- Everything in `game/theater/` finds the auditorium through `Theater.of(node)`, which holds the reel, lamp, motor, focus, curtain and house lights and emits `changed`.
+- To add a film, check the rights of the exact print, add it to `tools/theater/films.py` and run that. It writes the Theora file, a sheet of stills and `data/theater/films.json`. Then add its id to the reel rack in `data/floors/theater.json`, its music to `Theater.MUSIC` and its rows to `docs/assets.csv`.
+- Render layer 6 (`Theater.ONLY_ON_FILM`) is seen by the camera behind the screen and never by the player.
+- A new noise for the foley room is a `foley_maker` with a sound from `art/sounds/`. Whatever is recorded there plays with The Haunted House.
+- `tools/theater/sounds.py`, `patterns.py` and `flipbooks.py` make the theater's sounds, wallpaper, carpet and flip books.
 
 ## Checking
 

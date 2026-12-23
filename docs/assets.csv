@@ -1,33 +1,89 @@
 path,description,source,author,licence
 art/blue_hour.tres,Sky and lighting settings,Made for Skyrise,Skyrise,Own work
+art/films/haunted_house.jpg,Stills from The Haunted House (1908),https://archive.org/details/NawiedzonyDom1908ReSegundoDeChomon,Segundo de Chomón,"Public domain in the US (published 1908, before 1931)"
+art/films/haunted_house.ogv,"The Haunted House (1908), silent, converted by tools/theater/films.py",https://archive.org/details/NawiedzonyDom1908ReSegundoDeChomon,Segundo de Chomón,"Public domain in the US (published 1908, before 1931)"
+art/films/manhatta.jpg,Stills from Manhatta (1921),https://archive.org/details/Manhatta_1921,Charles Sheeler and Paul Strand,"Public domain in the US (published 1921, before 1931)"
+art/films/manhatta.ogv,"Manhatta (1921), silent, converted by tools/theater/films.py",https://archive.org/details/Manhatta_1921,Charles Sheeler and Paul Strand,"Public domain in the US (published 1921, before 1931)"
+art/films/moon.jpg,Stills from A Trip to the Moon (1902),https://archive.org/details/a-trip-to-the-moon-le-voyage-dans-la-lune-1902,Georges Méliès,"Public domain in the US (published 1902, before 1931)"
+art/films/moon.ogv,"A Trip to the Moon (1902), silent, converted by tools/theater/films.py",https://archive.org/details/a-trip-to-the-moon-le-voyage-dans-la-lune-1902,Georges Méliès,"Public domain in the US (published 1902, before 1931)"
+art/films/skyscrapers.jpg,Stills from The Skyscrapers of New York (1906),https://archive.org/details/TheSkyscrapersOfNewYork,F. A. Dobson,"Public domain in the US (published 1906, before 1931)"
+art/films/skyscrapers.ogv,"The Skyscrapers of New York (1906), silent, converted by tools/theater/films.py",https://archive.org/details/TheSkyscrapersOfNewYork,F. A. Dobson,"Public domain in the US (published 1906, before 1931)"
+art/films/subway.jpg,Stills from Interior New York Subway (1905),https://archive.org/details/new-york-city-subway-ride,G. W. Bitzer,"Public domain in the US (published 1905, before 1931)"
+art/films/subway.ogv,"Interior New York Subway (1905), silent, converted by tools/theater/films.py",https://archive.org/details/new-york-city-subway-ride,G. W. Bitzer,"Public domain in the US (published 1905, before 1931)"
+art/films/usher.jpg,Stills from The Fall of the House of Usher (1928),https://archive.org/details/Fall_of_the_House_of_Usher_1928_Watson,J. S. Watson and Melville Webber,"Public domain in the US (published 1928, before 1931)"
+art/films/usher.ogv,"The Fall of the House of Usher (1928), silent, converted by tools/theater/films.py",https://archive.org/details/Fall_of_the_House_of_Usher_1928_Watson,J. S. Watson and Melville Webber,"Public domain in the US (published 1928, before 1931)"
 art/materials/*.tres,Plain grey-box materials,Made for Skyrise,Skyrise,Own work
+art/models/ArmChair_01/,ArmChair_01,https://polyhaven.com/a/ArmChair_01,Kirill Sannikov,CC0
+art/models/CashRegister_01/,CashRegister_01,https://polyhaven.com/a/CashRegister_01,Joe Seabuhr,CC0
+art/models/Chandelier_02/,Chandelier_02,https://polyhaven.com/a/Chandelier_02,Kirill Sannikov,CC0
+art/models/Chandelier_03/,Chandelier_03,https://polyhaven.com/a/Chandelier_03,Kirill Sannikov,CC0
 art/models/SchoolChair_01/,SchoolChair_01,https://polyhaven.com/a/SchoolChair_01,Ethan Place,CC0
+art/models/Sofa_01/,Sofa_01,https://polyhaven.com/a/Sofa_01,Kirill Sannikov,CC0
 art/models/WetFloorSign_01/,WetFloorSign_01,https://polyhaven.com/a/WetFloorSign_01,Fran Calvente,CC0
+art/models/bar_chair_round_01/,bar_chair_round_01,https://polyhaven.com/a/bar_chair_round_01,Dairon Sanchez,CC0
+art/models/brass_vase_01/,brass_vase_01,https://polyhaven.com/a/brass_vase_01,Rico Cilliers,CC0
 art/models/desk_lamp_arm_01/,desk_lamp_arm_01,https://polyhaven.com/a/desk_lamp_arm_01,Yann Kervran and Kuutti Siitonen,CC0
+art/models/filmstrip_projector_8mm/,filmstrip_projector_8mm,https://polyhaven.com/a/filmstrip_projector_8mm,PeterM,CC0
 art/models/fire_alarm/,fire_alarm,https://polyhaven.com/a/fire_alarm,Slinc,CC0
 art/models/metal_office_desk/,metal_office_desk,https://polyhaven.com/a/metal_office_desk,Ulan Cabanilla,CC0
+art/models/metal_stool_02/,metal_stool_02,https://polyhaven.com/a/metal_stool_02,Ulan Cabanilla,CC0
 art/models/mid_century_lounge_chair/,mid_century_lounge_chair,https://polyhaven.com/a/mid_century_lounge_chair,Kuutti Siitonen,CC0
 art/models/modern_arm_chair_01/,modern_arm_chair_01,https://polyhaven.com/a/modern_arm_chair_01,Vibrant Nordic,CC0
 art/models/modern_coffee_table_01/,modern_coffee_table_01,https://polyhaven.com/a/modern_coffee_table_01,Amin,CC0
 art/models/office_notepads/,office_notepads,https://polyhaven.com/a/office_notepads,Ulan Cabanilla,CC0
+art/models/ornate_mirror_01/,ornate_mirror_01,https://polyhaven.com/a/ornate_mirror_01,James Ray Cock,CC0
 art/models/pachira_aquatica_01/,pachira_aquatica_01,https://polyhaven.com/a/pachira_aquatica_01,Rob Tuytel and Rico Cilliers,CC0
 art/models/potted_plant_01/,potted_plant_01,https://polyhaven.com/a/potted_plant_01,Rico Cilliers,CC0
+art/models/round_wooden_table_01/,round_wooden_table_01,https://polyhaven.com/a/round_wooden_table_01,Ulan Cabanilla,CC0
 art/models/security_camera_01/,security_camera_01,https://polyhaven.com/a/security_camera_01,Alexander Otterbeck and Yann Kervran,CC0
+art/models/side_table_tall_01/,side_table_tall_01,https://polyhaven.com/a/side_table_tall_01,James Ray Cock,CC0
 art/models/sofa_02/,sofa_02,https://polyhaven.com/a/sofa_02,Kirill Sannikov,CC0
 art/models/stationery_supplies/,stationery_supplies,https://polyhaven.com/a/stationery_supplies,Mateusz Sadek,CC0
 art/models/steel_frame_shelves_01/,steel_frame_shelves_01,https://polyhaven.com/a/steel_frame_shelves_01,James Ray Cock,CC0
 art/models/vintage_microwave/,vintage_microwave,https://polyhaven.com/a/vintage_microwave,Adam Nekola,CC0
 art/models/wall_clock/,wall_clock,https://polyhaven.com/a/wall_clock,PierreB3D,CC0
 art/sounds/button.ogg,RPG sounds: metalClick,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/creak.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/crunch.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/curtain.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/door_close.ogg,RPG sounds: doorClose_4,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
 art/sounds/door_open.ogg,RPG sounds: doorOpen_1,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
 art/sounds/elevator_ding.ogg,Elevator ding,https://opengameart.org/content/elevator-ding,fvcalderan,CC0
 art/sounds/elevator_doors.ogg,elevator-6-floors-s1712,https://bigsoundbank.com/elevator-6-floors-s1712.html,Joseph SARDIN,CC0
+art/sounds/film_can.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/fizz.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/flash.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/foley_bell.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/foley_bowed.ogg,VCSL: susCymb1_bow_13,https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Suspended%20Cymbal%201/susCymb1_bow_13.wav,Versilian Studios,CC0
+art/sounds/foley_door.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/foley_flexatone.ogg,VCSL: flexatone_long,https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Flexatone/flexatone_long.wav,Versilian Studios,CC0
+art/sounds/foley_gong.ogg,VCSL: gong_f,https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Gong%201/gong_f.wav,Versilian Studios,CC0
+art/sounds/foley_hooves.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/foley_rain.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/foley_ratchet.ogg,VCSL: Ratchet1_Crank_rr1_Mid,https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Ratchet/Ratchet1_Crank_rr1_Mid.wav,Versilian Studios,CC0
+art/sounds/foley_siren.ogg,VCSL: Main_SirenWhistle-005,https://github.com/sgossner/VCSL/blob/master/Aerophones/Free%20Aerophones/Siren/Main_SirenWhistle-005.wav,Versilian Studios,CC0
+art/sounds/foley_slapstick.ogg,VCSL: slapstick_rr1,https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Slapstick/slapstick_rr1.wav,Versilian Studios,CC0
+art/sounds/foley_steps.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/foley_thunder.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/foley_train.ogg,VCSL: Main_TrainLow_Double-001,https://github.com/sgossner/VCSL/blob/master/Aerophones/Edge-blown%20Aerophones/Train%20Whistle%2C%20Toy/Main_TrainLow_Double-001.wav,Versilian Studios,CC0
+art/sounds/foley_wind.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/ice.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lamp_strike.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_city.ogg,paris-by-night-s0680,https://bigsoundbank.com/paris-by-night-s0680.html,Joseph SARDIN,CC0
 art/sounds/loop_city_far.ogg,night-after-rain-s0621,https://bigsoundbank.com/night-after-rain-s0621.html,Joseph SARDIN,CC0
 art/sounds/loop_elevator.ogg,elevator-6-floors-s1712,https://bigsoundbank.com/elevator-6-floors-s1712.html,Joseph SARDIN,CC0
+art/sounds/loop_film_tail.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_pour.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_projector.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_ventilation.ogg,ventilation-2-s0174,https://bigsoundbank.com/ventilation-2-s0174.html,Joseph SARDIN,CC0
+art/sounds/loop_warmer.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/page.ogg,RPG sounds: bookFlip2,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/piano/grand_*.ogg,"VCSL: Grand Piano, Steinway B",https://github.com/sgossner/VCSL/tree/master/Chordophones/Zithers/Grand%20Piano%2C%20Steinway%20B,Versilian Studios,CC0
+art/sounds/piano/upright_*.ogg,"VCSL: Upright Piano, Knight",https://github.com/sgossner/VCSL/tree/master/Chordophones/Zithers/Upright%20Piano%2C%20Knight,Versilian Studios,CC0
+art/sounds/pop_0.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/pop_1.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/pop_2.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/splice.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/step_hard_0.ogg,RPG sounds: footstep00,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
 art/sounds/step_hard_1.ogg,RPG sounds: footstep01,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
 art/sounds/step_hard_2.ogg,RPG sounds: footstep02,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
@@ -44,6 +100,8 @@ art/sounds/step_soft_4.ogg,RPG sounds: footstep04,https://opengameart.org/conten
 art/sounds/step_soft_5.ogg,RPG sounds: footstep05,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
 art/sounds/step_soft_6.ogg,RPG sounds: footstep06,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
 art/sounds/step_soft_7.ogg,RPG sounds: footstep07,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/switch.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tile.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
 art/textures/arcade_carpet/,Arcade carpet drawn by tools/arcade/carpet.py,Made for Skyrise,Skyrise,Own work
 art/textures/carpet/,Carpet012,https://ambientcg.com/view?id=Carpet012,Lennart Demes,CC0
 art/textures/ceiling/,OfficeCeiling001,https://ambientcg.com/view?id=OfficeCeiling001,Lennart Demes,CC0
@@ -53,8 +111,11 @@ art/textures/metal/,Metal009,https://ambientcg.com/view?id=Metal009,Lennart Deme
 art/textures/plaster/,painted_plaster_wall,https://polyhaven.com/a/painted_plaster_wall,Amal Kumar,CC0
 art/textures/stone/,marble_01,https://polyhaven.com/a/marble_01,Rob Tuytel,CC0
 art/textures/stone_dark/,granite_tile_03,https://polyhaven.com/a/granite_tile_03,Charlotte Baglioni,CC0
+art/textures/theater_carpet/,Theater carpet drawn by tools/theater/patterns.py,Made for Skyrise,Skyrise,Own work
+art/textures/theater_wall/,Theater wall panels drawn by tools/theater/patterns.py,Made for Skyrise,Skyrise,Own work
 art/textures/tile/,Tiles043,https://ambientcg.com/view?id=Tiles043,Lennart Demes,CC0
 art/textures/travertine/,Travertine009,https://ambientcg.com/view?id=Travertine009,Lennart Demes,CC0
+art/textures/velvet/,velour_velvet,https://polyhaven.com/a/velour_velvet,colormass and Rico Cilliers,CC0
 art/textures/wood/,oak_veneer_01,https://polyhaven.com/a/oak_veneer_01,Jenelle van Heerden,CC0
 data/city/,Building footprints and heights near the tower,https://data.cityofnewyork.us/d/5zhs-2jue and https://data.cityofnewyork.us/d/inkn-q76z,City of New York,NYC Open Data (free to use)
 game/arcade/,"The original arcade games, with their art and sounds",Made for Skyrise,Skyrise,Own work
@@ -67,7 +128,6 @@ game/arcade/roms/slipperyslope.ch8,Slippery Slope (CHIP-8 game),https://github.c
 game/city/generated/,City meshes made from data/city,Made for Skyrise,Skyrise,Own work
 art/textures/terrazzo/,Terrazzo009,https://ambientcg.com/view?id=Terrazzo009,Lennart Demes,CC0
 art/textures/tile_grid/,Tiles133A,https://ambientcg.com/view?id=Tiles133A,Lennart Demes,CC0
-art/models/CashRegister_01/,CashRegister_01,https://polyhaven.com/a/CashRegister_01,Joe Seabuhr,CC0
 art/models/CoffeeCart_01/,CoffeeCart_01,https://polyhaven.com/a/CoffeeCart_01,Joe Seabuhr,CC0
 art/models/croissant/,croissant,https://polyhaven.com/a/croissant,Greg Zaal and Dario Barresi,CC0
 art/models/carrot_cake/,carrot_cake,https://polyhaven.com/a/carrot_cake,Greg Zaal and James Ray Cock,CC0
@@ -108,10 +168,6 @@ art/sounds/slurp.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own 
 art/sounds/splat.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/wrong.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/voices/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
-art/sounds/piano/grand_*.ogg,"VCSL: Grand Piano, Steinway B",https://github.com/sgossner/VCSL/tree/master/Chordophones/Zithers/Grand%20Piano%2C%20Steinway%20B,Versilian Studios,CC0
-art/sounds/piano/upright_*.ogg,"VCSL: Upright Piano, Knight",https://github.com/sgossner/VCSL/tree/master/Chordophones/Zithers/Upright%20Piano%2C%20Knight,Versilian Studios,CC0
-art/sounds/switch.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
-art/textures/velvet/,velour_velvet,https://polyhaven.com/a/velour_velvet,colormass and Rico Cilliers,CC0
 data/music/*.json,"Piano rolls of public domain works, typed in by tools/music/rolls.py",Made for Skyrise,Skyrise,Own work
 art/textures/greenhouse_bark/,tree_bark_03,https://polyhaven.com/a/tree_bark_03,Rob Tuytel,CC0
 art/textures/greenhouse_palm_bark/,palm_tree_bark,https://polyhaven.com/a/palm_tree_bark,Dimitrios Savva and Rico Cilliers,CC0
@@ -223,3 +279,110 @@ art/sounds/loop_greenhouse_hose.ogg,Made by tools/audio/sounds.py,Made for Skyri
 art/sounds/flush.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_dryer.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/pop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/theater/flipbooks/supper.jpg,Cards cut from The Haunted House (1908) by tools/theater/flipbooks.py,https://archive.org/details/NawiedzonyDom1908ReSegundoDeChomon,Segundo de Chomón,"Public domain in the US (published 1908, before 1931)"
+art/theater/flipbooks/voyage.jpg,Cards cut from A Trip to the Moon (1902) by tools/theater/flipbooks.py,https://archive.org/details/a-trip-to-the-moon-le-voyage-dans-la-lune-1902,Georges Méliès,"Public domain in the US (published 1902, before 1931)"
+art/models/museum_triceratops/,"Triceratops horridus Marsh, 1889",https://3d.si.edu/object/3d/d8c623be-4ebc-11ea-b77f-2e728ce88125,Smithsonian Institution,CC0
+art/models/museum_mammoth/,Mammuthus primigenius (Blumbach),https://3d.si.edu/object/3d/341c96cd-f967-4540-8ed1-d3fc56d31f12,Smithsonian Institution,CC0
+art/textures/museum_parquet/,WoodFloor043,https://ambientcg.com/view?id=WoodFloor043,Lennart Demes,CC0
+art/textures/museum_wall/,beige_wall_001,https://polyhaven.com/a/beige_wall_001,Dimitrios Savva and Rico Cilliers,CC0
+art/textures/museum_forest/,forrest_ground_01,https://polyhaven.com/a/forrest_ground_01,Rob Tuytel,CC0
+art/textures/museum_snow/,snow_02,https://polyhaven.com/a/snow_02,Rob Tuytel,CC0
+art/textures/museum_mud/,brown_mud_leaves_01,https://polyhaven.com/a/brown_mud_leaves_01,Rob Tuytel,CC0
+art/textures/museum_bark/,bark_brown_02,https://polyhaven.com/a/bark_brown_02,Rob Tuytel,CC0
+art/textures/museum_gravel/,gravel_floor,https://polyhaven.com/a/gravel_floor,Jenelle van Heerden and Matterfield,CC0
+art/models/fern_02/,fern_02,https://polyhaven.com/a/fern_02,Rob Tuytel and Rico Cilliers,CC0
+art/models/shrub_03/,shrub_03,https://polyhaven.com/a/shrub_03,Rico Cilliers,CC0
+art/models/museum_rocks/,rock_moss_set_02,https://polyhaven.com/a/rock_moss_set_02,Kless Gyzen,CC0
+art/models/museum_stump/,tree_stump_01,https://polyhaven.com/a/tree_stump_01,Rob Tuytel,CC0
+art/models/museum_branches/,dry_branches_medium_01,https://polyhaven.com/a/dry_branches_medium_01,Rico Cilliers,CC0
+art/textures/museum_dioramas/,Painted diorama backdrops and dragonfly wing,Made for Skyrise,Skyrise,Own work
+art/models/museum_tracks/,Climactichnites sp,https://3d.si.edu/object/3d/10ca8c37-43d5-4f70-bee4-fcacbb8bab59,Smithsonian Institution,CC0
+art/models/museum_trilobite/,"Psychopyge elegans Termier & Termier, 1950",https://3d.si.edu/object/3d/e4518faa-9603-4e1b-8375-e62d1fda079b,Smithsonian Institution,CC0
+art/models/museum_neo_skull/,Neopteroplax conemaughensis Romer,https://3d.si.edu/object/3d/758f67a3-adb9-4325-853d-e6cb5b843121,Smithsonian Institution,CC0
+art/models/museum_neo_jaw/,Neopteroplax conemaughensis Romer,https://3d.si.edu/object/3d/9c11edf7-604b-4925-9ab9-d212476c27a5,Smithsonian Institution,CC0
+art/models/museum_diplocaulus/,Diplocaulus magnicornis,https://3d.si.edu/object/3d/23a3cd17-8526-4b30-80e7-fdae0ecdd36a,Smithsonian Institution,CC0
+art/models/museum_diademodon/,"Diademodon tetragonus Seeley, 1894",https://3d.si.edu/object/3d/6758ddb3-2eea-49ad-89e2-a2973e7143eb,Smithsonian Institution,CC0
+art/models/museum_archaeopteryx/,Archaeopteryx siemensii Dames,https://3d.si.edu/object/3d/391660da-7c49-499c-91f5-88a298686c09,Smithsonian Institution,CC0
+art/models/museum_allosaurus_jaw/,"Allosaurus fragilis Marsh, 1877",https://3d.si.edu/object/3d/1a090f67-0f38-438b-b0ac-da2f5ab434ba,Smithsonian Institution,CC0
+art/models/museum_allosaurus_claw/,"Allosaurus fragilis Marsh, 1877",https://3d.si.edu/object/3d/5ea6957a-316c-44e6-953d-13a5e339c92c,Smithsonian Institution,CC0
+art/models/museum_brachyceratops/,"Brachyceratops montanensis Gilmore, 1914",https://3d.si.edu/object/3d/5fc9883b-2cc2-40eb-aab2-e6dc94e901d0,Smithsonian Institution,CC0
+art/models/museum_heteromorph/,Exiteloceras jenneyi (Whitfield),https://3d.si.edu/object/3d/0bb80df9-b2f5-4243-b561-35003d9ff902,Smithsonian Institution,CC0
+art/models/museum_boavus/,"Boavus occidentalis Marsh, 1871",https://3d.si.edu/object/3d/e325b864-98b3-4844-ae80-b1be4d48f043,Smithsonian Institution,CC0
+art/models/museum_hoplophoneus/,Hoplophoneus primaevus latidens Thorpe,https://3d.si.edu/object/3d/3252ae85-9763-4a6c-9447-d37509bca356,Smithsonian Institution,CC0
+art/models/museum_archaeotherium/,"Archaeotherium mortoni Leidy, 1850",https://3d.si.edu/object/3d/921b03d9-6158-483e-8afb-5a6dc8ef0b46,Smithsonian Institution,CC0
+art/models/museum_megalodon/,Carcharocles megalodon,https://3d.si.edu/object/3d/106e215b-a829-40c6-8e4d-dfba37350f36,Smithsonian Institution,CC0
+art/models/museum_smilodon/,Smilodon fatalis (Leidy),https://3d.si.edu/object/3d/19a0e367-a669-499b-b8c6-6809e5c4a249,Smithsonian Institution,CC0
+art/models/museum_molar/,Mammuthus primigenius (Blumbach),https://3d.si.edu/object/3d/37f4a870-6aa3-4f66-a24e-713bad1ec648,Smithsonian Institution,CC0
+art/models/museum_cat_femur_left/,Miracinonyx inexpectatus (Cope),https://3d.si.edu/object/3d/66177c87-72a0-43b8-bc69-1059e6cdd0a3,Smithsonian Institution,CC0
+art/models/museum_cat_femur_right/,Miracinonyx inexpectatus (Cope),https://3d.si.edu/object/3d/2a743ea7-5be5-4126-887a-0a7a9c97a8e5,Smithsonian Institution,CC0
+art/models/museum_cat_humerus/,Miracinonyx inexpectatus (Cope),https://3d.si.edu/object/3d/a9ce246b-f4c5-4a5f-8a6d-d45127c50e0c,Smithsonian Institution,CC0
+art/models/museum_cat_ulna/,Miracinonyx inexpectatus (Cope),https://3d.si.edu/object/3d/685df384-ac0d-45b6-8af9-4d1da25840ee,Smithsonian Institution,CC0
+art/models/museum_cat_pelvis/,Miracinonyx inexpectatus (Cope),https://3d.si.edu/object/3d/548f926c-f51d-40ee-9572-868d50766992,Smithsonian Institution,CC0
+art/models/museum_dinictis/,Dinictis cyclops (Cope),https://3d.si.edu/object/3d/71fede81-9be4-4fc8-9422-402aeaa82c4d,Smithsonian Institution,CC0
+art/models/museum_merycoidodon/,Merycoidodon sp,https://3d.si.edu/object/3d/42461630-b2c2-415d-9049-14b5e3b0962b,Smithsonian Institution,CC0
+art/models/museum_eubrontes/,Eubrontes platypus Lull,https://3d.si.edu/object/3d/cf7ec85c-2021-4ea9-8b67-d7219f606f73,Smithsonian Institution,CC0
+art/models/museum_crinoid/,Decadocrinus coreyi (Worthen),https://3d.si.edu/object/3d/5ce2b118-3342-4bfe-9cb8-1b865ca48cbe,Smithsonian Institution,CC0
+art/models/museum_spike/,"Stegosaurus stenops Marsh, 1887",https://3d.si.edu/object/3d/68adcbc1-84bc-4e3c-9f85-a08c81a5a820,Smithsonian Institution,CC0
+art/models/museum_uintatherium/,Uintatherium anceps (Marsh),https://3d.si.edu/object/3d/b4311204-dff5-4a31-964f-c65e58ad8132,Smithsonian Institution,CC0
+art/models/museum_zebra/,Equus quagga burchelli,https://3d.si.edu/object/3d/8d162d04-ca03-4523-a2b4-19bb7bd81d7f,Smithsonian Institution,CC0
+art/models/museum_lab_tusk/,Uintatherium anceps (Marsh),https://3d.si.edu/object/3d/b4311204-dff5-4a31-964f-c65e58ad8132,Smithsonian Institution,CC0
+art/models/museum_lab_mastodon/,Stegomastodon sp,https://3d.si.edu/object/3d/399d22c5-fffe-4853-af8f-ab794ac3645a,Smithsonian Institution,CC0
+art/models/museum_lab_vertebra/,"Hypsibema crassicauda Cope, 1869",https://3d.si.edu/object/3d/d8f75580-3d24-4c43-bcbf-7d92ce7e1ec7,Smithsonian Institution,CC0
+art/models/museum_lab_shark/,Carcharocles megalodon,https://3d.si.edu/object/3d/106e215b-a829-40c6-8e4d-dfba37350f36,Smithsonian Institution,CC0
+art/models/museum_lab_jaw/,"Allosaurus fragilis Marsh, 1877",https://3d.si.edu/object/3d/1a090f67-0f38-438b-b0ac-da2f5ab434ba,Smithsonian Institution,CC0
+art/models/museum_lab_crocodile/,"Borealosuchus sternbergii (Gilmore, 1910)",https://3d.si.edu/object/3d/2759b649-60eb-4e20-a014-9a54087c0080,Smithsonian Institution,CC0
+art/textures/museum_blocks/trilobite_*,Pictures of a scan of Psychopyge elegans,https://3d.si.edu/object/3d/e4518faa-9603-4e1b-8375-e62d1fda079b,Smithsonian Institution,CC0
+art/textures/museum_blocks/ammonite_*,Pictures of a scan of Exiteloceras jenneyi,https://3d.si.edu/object/3d/0bb80df9-b2f5-4243-b561-35003d9ff902,Smithsonian Institution,CC0
+art/textures/museum_blocks/crinoid_*,Pictures of a scan of Decadocrinus coreyi,https://3d.si.edu/object/3d/5ce2b118-3342-4bfe-9cb8-1b865ca48cbe,Smithsonian Institution,CC0
+art/textures/museum_blocks/bird_*,Pictures of a scan of Archaeopteryx siemensii,https://3d.si.edu/object/3d/391660da-7c49-499c-91f5-88a298686c09,Smithsonian Institution,CC0
+art/textures/museum_blocks/button_*,A fossilized button,Made for Skyrise,Skyrise,Own work
+art/textures/museum_films/jaw.jpg,X-ray style picture of a scan of Allosaurus fragilis,https://3d.si.edu/object/3d/1a090f67-0f38-438b-b0ac-da2f5ab434ba,Smithsonian Institution,CC0
+art/textures/museum_films/ammonite.jpg,X-ray style picture of a scan of Hoplites rudis,https://3d.si.edu/object/3d/d65c90e2-4125-4dae-bd47-33f0a0342251,Smithsonian Institution,CC0
+art/textures/museum_films/tooth.jpg,X-ray style picture of a scan of Carcharocles megalodon and Stegomastodon,https://3d.si.edu/object/3d/106e215b-a829-40c6-8e4d-dfba37350f36,Smithsonian Institution,CC0
+art/textures/museum_films/crate.jpg,X-ray style picture of a scan of Borealosuchus sternbergii,https://3d.si.edu/object/3d/2759b649-60eb-4e20-a014-9a54087c0080,Smithsonian Institution,CC0
+art/models/museum_small_beetle/,Psalidognathus superbus,https://3d.si.edu/object/3d/991f0339-b7bd-4fe1-8ab2-85cd5ae038fb,Smithsonian Institution,CC0
+art/models/museum_small_julodis/,Julodis undetermined,https://3d.si.edu/object/3d/4cc2228f-6772-4878-971d-04e4893c94cd,Smithsonian Institution,CC0
+art/models/museum_small_bursa/,Bursa bufonia dunkeri Kira,https://3d.si.edu/object/3d/9779d4c1-a7ca-41e9-aa05-0c6e04ff7b87,Smithsonian Institution,CC0
+art/models/museum_small_urchin/,Hemicidaris crenularis (Lamarck),https://3d.si.edu/object/3d/28591049-ec52-495c-9e4b-b46fe02ecc57,Smithsonian Institution,CC0
+art/models/museum_small_dobson/,Corydalus affinis,https://3d.si.edu/object/3d/62f8c22b-6122-487b-b158-fe6e4a907702,Smithsonian Institution,CC0
+art/models/museum_small_ecphora/,Ecphora gardnerae gardnerae Wilson,https://3d.si.edu/object/3d/6eb0de6e-f8a4-4b39-a10a-90195f0a7fda,Smithsonian Institution,CC0
+art/models/museum_small_crab/,Zanthopsis vulgaris Rathbun,https://3d.si.edu/object/3d/0eda0bd7-3b72-4d28-9cd9-238ffad83c8a,Smithsonian Institution,CC0
+art/models/museum_small_barnacle/,Coronula diadema,https://3d.si.edu/object/3d/1e939def-c24c-4fd6-8b18-6a54c4bc7753,Smithsonian Institution,CC0
+art/models/museum_small_scallop/,Pecten (Pecten) vanvlecki Arnold,https://3d.si.edu/object/3d/33232812-45d2-4fd9-87c9-c4e4e03c229d,Smithsonian Institution,CC0
+art/textures/museum_small_wings.webp,Butterfly and moth wings drawn by a script,Made for Skyrise,Skyrise,Own work
+art/textures/museum_small_ants.webp,Ant farm soil and tunnels drawn by a script,Made for Skyrise,Skyrise,Own work
+art/textures/museum_blue_marble/,"Blue Marble Next Generation, January, with relief",https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/,NASA Earth Observatory,Public domain
+game/props/museum/globe/stars.json,"Yale Bright Star Catalogue, 5th edition, bright part",http://tdc-www.harvard.edu/catalogs/bsc5.html,D. Hoffleit and W. H. Warren Jr.,Public domain
+art/textures/museum_earth/,Blue Marble with sea floor,https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api,NASA Earth Observatory,Public domain
+art/textures/museum_city_lights/,"Black Marble 2016, lights only",https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api,NASA Earth Observatory,Public domain
+art/textures/museum_clouds/,"Clouds of June 21, 2023",https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api,NASA Worldview,Public domain
+art/textures/museum_sea_warmth/,"Sea surface temperature, July 1, 2026",https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api,NASA JPL,Public domain
+art/textures/museum_moon/,CGI Moon Kit color map,https://svs.gsfc.nasa.gov/4720,NASA Scientific Visualization Studio,Public domain
+art/textures/museum_mars/,Viking color mosaic,https://trek.nasa.gov/mars/,"NASA, JPL and USGS",Public domain
+art/textures/museum_venus/,Magellan radar map,https://photojournal.jpl.nasa.gov/catalog/PIA00255,NASA and JPL,Public domain
+art/textures/museum_jupiter/,Cassini map of Jupiter,https://photojournal.jpl.nasa.gov/catalog/PIA07782,"NASA, JPL and Space Science Institute",Public domain
+art/textures/museum_star_wheel/,Cardboard star wheel,Made for Skyrise,Skyrise,Own work
+art/models/museum_off_gorilla/,Gorilla gorilla gorilla: Cranium,https://3d.si.edu/object/3d/8905f151-690f-47e3-94f6-f4e3c65b41a5,Smithsonian Institution,CC0
+art/models/museum_off_baboon/,Papio anubis: Cranium,https://3d.si.edu/object/3d/19c4902f-9ab3-45f2-abb4-a1472292571f,Smithsonian Institution,CC0
+art/models/museum_off_baboon_jaw/,Papio anubis: Mandible,https://3d.si.edu/object/3d/74f0a8d8-009e-47ca-a248-025cf3a3e806,Smithsonian Institution,CC0
+art/models/museum_off_komodo/,Varanus komodoensis: Mandible,https://3d.si.edu/object/3d/c299f857-a868-4975-b8f4-12d6cef4d97a,Smithsonian Institution,CC0
+art/models/museum_off_tortoise/,Geochelone carbonaria,https://3d.si.edu/object/3d/70b1ce97-2659-4878-b926-a6e75e7f0b35,Smithsonian Institution,CC0
+art/models/museum_off_babirusa/,Babyrousa celebensis: Mandible,https://3d.si.edu/object/3d/e5fb0efd-abf7-46d4-93ac-d8e443bc4c71,Smithsonian Institution,CC0
+art/models/museum_off_mandrill/,Mandrillus sphinx: Cranium,https://3d.si.edu/object/3d/83efaccc-2462-4306-a52c-14d2115976db,Smithsonian Institution,CC0
+art/models/museum_off_proboscis/,Nasalis larvatus: Cranium,https://3d.si.edu/object/3d/0e1d37a5-c14d-40bc-a63d-84e00d0233ae,Smithsonian Institution,CC0
+art/models/museum_off_indri/,Indri indri: Mandible,https://3d.si.edu/object/3d/fc0d80df-34d6-4d55-95a3-0c7dbe654cd0,Smithsonian Institution,CC0
+art/models/museum_off_ecphora/,Ecphora gardnerae gardnerae Wilson,https://3d.si.edu/object/3d/6eb0de6e-f8a4-4b39-a10a-90195f0a7fda,Smithsonian Institution,CC0
+art/models/museum_off_pecten/,Pecten (Pecten) vanvlecki Arnold,https://3d.si.edu/object/3d/33232812-45d2-4fd9-87c9-c4e4e03c229d,Smithsonian Institution,CC0
+art/models/museum_off_ammonite/,Exiteloceras jenneyi (Whitfield),https://3d.si.edu/object/3d/0bb80df9-b2f5-4243-b561-35003d9ff902,Smithsonian Institution,CC0
+art/models/museum_off_bursa/,Bursa bufonia dunkeri Kira,https://3d.si.edu/object/3d/9779d4c1-a7ca-41e9-aa05-0c6e04ff7b87,Smithsonian Institution,CC0
+art/models/tea_set_01/,tea_set_01,https://polyhaven.com/a/tea_set_01,James Ray Cock and Rico Cilliers and Jurita Burger,CC0
+art/models/magnifying_glass_01/,magnifying_glass_01,https://polyhaven.com/a/magnifying_glass_01,Nazar Borodavka,CC0
+art/models/mantel_clock_01/,mantel_clock_01,https://polyhaven.com/a/mantel_clock_01,Yann Kervran and Rico Cilliers,CC0
+art/models/lambis_shell/,lambis_shell,https://polyhaven.com/a/lambis_shell,Kuutti Siitonen,CC0
+art/models/vintage_grandfather_clock_01/,vintage_grandfather_clock_01,https://polyhaven.com/a/vintage_grandfather_clock_01,Yann Kervran and James Ray Cock,CC0
+art/models/museum_off_orangutan/,Pongo pygmaeus: cranium,https://3d.si.edu/object/3d/1473de22-b064-4fb0-8be2-d7654c22389c,Smithsonian Institution,CC0
+art/models/museum_off_lemur/,Lemur catta: Mandible,https://3d.si.edu/object/3d/3060fa43-48af-427e-a87f-f5f989f0258d,Smithsonian Institution,CC0
+art/models/museum_off_ayeaye/,Daubentonia madagascariensis: Mandible,https://3d.si.edu/object/3d/69acdf1b-f714-43eb-9293-d75a41044967,Smithsonian Institution,CC0
+art/models/museum_off_urchin/,Hemicidaris crenularis (Lamarck),https://3d.si.edu/object/3d/28591049-ec52-495c-9e4b-b46fe02ecc57,Smithsonian Institution,CC0
+art/textures/museum_off_world/,Antique style world map drawn from Natural Earth outlines,https://www.naturalearthdata.com/,Skyrise and Natural Earth,Public domain
+art/sounds/*museum_*.ogg,Made by tools/audio/museum/,Made for Skyrise,Skyrise,Own work

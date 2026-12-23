@@ -1,0 +1,9 @@
+{
+  "lines": {
+    "geode": { "voice": "bm_george", "effect": "phone", "stop": 60, "text": "This began as a bubble of gas in cooling lava. Water seeped in, carrying silica, and lined the bubble with quartz. A little iron, and a little natural radiation, turned it purple. It was dark in here for a hundred and thirty million years. Then somebody cut it open." },
+    "ultraviolet": { "voice": "bm_george", "effect": "phone", "stop": 61, "text": "These thirteen stones look like gravel. Turn the switch. Under ultraviolet, some of them take in light you cannot see and give it back as light you can. The orange and green one is from Franklin, New Jersey, less than fifty miles from where you are standing. Two of them do nothing. We kept them for honesty." },
+    "seismograph": { "voice": "bm_george", "effect": "phone", "stop": 62, "text": "The needle hangs from a heavy weight, so when the building moves, the needle does not. It has written down every earthquake since nineteen thirty-one. It also writes down visitors. If you would like a clean line, please stand still. Everyone should stand still." },
+    "meteorite": { "voice": "bm_george", "effect": "phone", "stop": 63, "text": "You may touch this one. It is a piece of the iron heart of a small world that broke apart before the planets had settled. The pattern on the cut face grew as it cooled, a few degrees every thousand years or more. No furnace on Earth can make it. Nobody has had the time." },
+    "orrery": { "voice": "bm_george", "effect": "phone", "stop": 64, "text": "Our orrery was built with eight planets and has never needed a ninth. The dial shows the date. Turn the crank to visit your birthday, or any other day. The gears run just as easily forward as back, and they do not mind which way you go." }
+  }
+}

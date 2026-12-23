@@ -1,0 +1,25 @@
+{
+  "globe": { "name": "globe plaque", "style": "plaque", "size": [0.36, 0.24], "pages": [[
+    { "title": "The Great Globe" }, { "line": true },
+    { "text": "Eight and a half feet across, 1 to 4,900,000. Every map on it was made by looking down from space." },
+    { "small": "Earth, sea, Moon, Mars, Venus and Jupiter: NASA." } ]] },
+  "stars": { "name": "star projector plaque", "style": "plaque", "size": [0.36, 0.24], "pages": [[
+    { "title": "Star Projector" }, { "line": true },
+    { "text": "1,408 stars, each in its true place. The machine turns about the same axis as the Earth." },
+    { "small": "After the Yale Bright Star Catalogue." } ]] },
+  "tellurion": { "name": "tellurion plaque", "style": "plaque", "size": [0.36, 0.24], "pages": [[
+    { "title": "Tellurion" }, { "line": true },
+    { "text": "The Moon's path is tilted, so its shadow usually misses us. An eclipse needs all three in line." },
+    { "small": "Not to scale. The real Moon would be seven feet from this Earth, on a flatter path." } ]] },
+  "pendulum": { "name": "pendulum plaque", "style": "plaque", "size": [0.36, 0.24], "pages": [[
+    { "title": "Foucault's Pendulum" }, { "line": true },
+    { "text": "The swing keeps its line. The Earth turns under it, 9.8 degrees an hour in New York." },
+    { "small": "First shown in Paris in 1851. A pair of pegs falls every 15 minutes." } ]] },
+  "barograph": { "name": "barograph plaque", "style": "plaque", "size": [0.3, 0.2], "pages": [[
+    { "title": "Barograph" }, { "line": true },
+    { "text": "The drum turns once a week. The pen rises and falls with the weight of the air." } ]] },
+  "clocks": { "name": "clock plaque", "style": "plaque", "size": [0.3, 0.2], "pages": [[
+    { "title": "Six Cities" }, { "line": true },
+    { "text": "Set each morning by the night keeper, O. Pell." },
+    { "small": "New York has been reported." } ]] }
+}
