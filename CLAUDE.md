@@ -1,0 +1,34 @@
+# Working on Skyrise
+
+Read [docs/design.md](docs/design.md) first. The game is Godot 4.7, Forward+, in typed GDScript.
+
+## Rules
+
+- **This repository is public.** Only CC0 assets and our own work go in it. Add a line to `docs/assets.csv` in the same commit as any asset. Never add Fab, Megascans or other restricted files.
+- Matt plays and approves each milestone before the next one starts.
+- The target is dellpc: GTX 1660 Ti (6 GB, no ray tracing hardware), Core i7-9750H. High must hold 60 fps at 1080p.
+- Story can add things. It must never block a floor, an elevator stop or an activity.
+- All brands, games and posters are invented.
+- Player text uses American English and stays short.
+
+## Floors
+
+- Edit `data/floors/*.json`, `data/props.json` or `data/building.json`, then run `scripts/generate`. Commit the data and the generated scenes together.
+- Never edit `generated.tscn` or anything in `game/props/generated/`. Hand edits go in `floors/<id>/floor.tscn`, which the generator creates once and never writes again.
+- Ids become node names. Hand edits and saves refer to them, so renaming one breaks both.
+- To replace a grey-box prop with a finished model, give its entry in `data/props.json` a `scene`.
+- Plan coordinates are `[x, z]` in meters. +x is east, +z is south, and the elevator cab is at `[0, 0]`. Every floor leaves the same elevator opening in its wall at z = 1.3.
+
+## Code
+
+- `game/core/` is the shared machinery, `game/stations/` holds activities, and `game/dev/` holds the picture and benchmark drivers.
+- New activities extend `ActivityStation`, or `ScreenStation` if they have an interface on a screen. Don't write separate camera or input handling.
+- Things whose state should be remembered join the `persist` group and provide `capture()` and `restore(state)`.
+- Give every variable, argument and return value a type. Tabs for indentation.
+
+## Checking
+
+- Run `scripts/test` after every change. It takes about 20 seconds and tests real walking, riding, saving and reachability of every room.
+- For anything visible, run `scripts/shots` and look at the pictures.
+- `scripts/test`, `shots`, `bench`, `bake` and `generate` use their own data folder and never touch Matt's save. `./play` uses the real one.
+- dellpc's card is shared with other projects. Run anything that uses it under `flock ~/.cache/dinopark-agents/gpu.lock`. `SKYRISE_GPU=0` uses the built-in Intel graphics instead, which is fine for pictures but not for speed.

@@ -1,0 +1,58 @@
+# Skyrise design
+
+## The game
+
+You are alone in a huge Manhattan skyscraper. You ride the elevator, wander, and use what you find: log on to a computer, play an arcade cabinet, run a projector, play a piano. There is no combat, no enemy and no way to fail. Every floor is open from the start.
+
+The mood is quiet and a little uneasy. A few windows are lit, the traffic signals still work, and there are no people and no wreckage. Sound carries the unease. Small oddities suggest something without explaining it. A backstory will be written later and is never required.
+
+## Floors
+
+| Order | Floor | Main activity |
+|---|---|---|
+| 1 | Lobby | Directory, security desk CCTV |
+| 2 | Corporate office | SkyOS: mail, files, notes, calculator, photos |
+| 3 | Arcade | Three original games with saved high scores |
+| 4 | Movie theater | Pick a reel and run the projector |
+| 5 | Food court | Order kiosk, soda machine |
+| 6 | Penthouse | Piano, telescope, record player |
+| Later | Auditorium | Lighting desk, microphone, slides |
+| Later | 1980s office, mechanical floor, archive | Text adventure, breakers, microfilm |
+
+## Look
+
+The time is always overcast blue hour, which suits the mood, hides distant detail and lets lighting be baked. The aim is baked lightmaps on each floor, a reflection probe in each room, haze and film-style exposure. About 25 shared materials cover the whole building.
+
+| Preset | Target on dellpc |
+|---|---|
+| Medium | 1080p upscaled, 60 fps |
+| High (default) | 1080p, 60 fps |
+| Max | 1080p with every effect, 30 fps or more |
+
+Graphics memory should stay under about 4.5 GB. Only one floor is loaded at a time.
+
+## How it fits together
+
+`game/main.tscn` holds the sky, city, elevator and player. `FloorManager` adds one floor at its true height, so a single city gives the right view from every level.
+
+**Elevator.** The rig is the cab, both sets of doors and their buttons, and it sits at the current level. On a ride the doors shut, the old floor unloads, the rig and player jump to the new height unseen, the next floor loads in the background, and the doors open. The doors never close on the player, and stepping out cancels the ride.
+
+**Floors.** `data/floors/<id>.json` lists rooms, walls, props and lights. `tools/floor_generator.gd` checks it against `data/schema/` and writes `floors/<id>/generated.tscn`. `floors/<id>/floor.tscn` instances that scene and holds hand edits. `data/building.json` maps levels to floors, so several levels can share one floor and still remember their own state.
+
+**Using things.** An `Interactable` is anything you can look at and use. An `ActivityStation` also moves the camera to its view, takes over input and hands both back on exit. A `ScreenStation` adds a real interface drawn on an in-world screen, which stops drawing when nobody is using it.
+
+**Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
+
+## Milestones
+
+- **M0 Foundations.** Walk the lobby, ride the elevator, explore a grey-box office.
+- **M1 Look and speed test.** One finished office corner with baked light and 1 km of city, seen from levels 5, 30 and 80. Go or no-go.
+- **M2 Polished slice.** Lobby, elevator and one office with SkyOS, sound, the Manhattan view and settings.
+- **M3 Arcade and theater.**
+- **M4 Food court and penthouse,** plus office variants.
+- **M5 Story, auditorium, extra floors.**
+- **M6 Polish and release.**
+
+## Stand-ins
+
+These are temporary: every prop and material, the city (boxes on a rough street grid), the computer's single notepad, lights without shadows, and silence. The building has no outside shell yet.

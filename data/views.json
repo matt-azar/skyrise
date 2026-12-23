@@ -1,0 +1,30 @@
+{
+  "shots": [
+    { "name": "lobby_entrance", "level": 1, "at": [0, 1.67, 13], "yaw": 0, "pitch": 2 },
+    { "name": "lobby_desk", "level": 1, "at": [14, 1.67, 3], "yaw": 125, "pitch": -4 },
+    { "name": "lobby_elevator", "level": 1, "at": [0.6, 1.67, 4.2], "yaw": 6, "pitch": 0, "elevator_open": true },
+    { "name": "lobby_security", "level": 1, "at": [19, 1.67, -6], "yaw": 60, "pitch": -8 },
+    { "name": "elevator_cab", "level": 1, "at": [-0.6, 1.67, -0.6], "yaw": 215, "pitch": -5, "elevator_open": true },
+    { "name": "office_reception", "level": 30, "at": [0, 1.67, 2.2], "yaw": 160, "pitch": -4 },
+    { "name": "office_open_plan", "level": 30, "at": [-9.2, 1.67, 13.6], "yaw": 25, "pitch": -5 },
+    { "name": "office_corner", "level": 30, "at": [13, 1.67, 8.4], "yaw": 220, "pitch": -4 },
+    { "name": "office_window_down", "level": 30, "at": [19.5, 1.5, 1.9], "yaw": -90, "pitch": -25 },
+    { "name": "office_kitchen", "level": 30, "at": [-7, 1.67, -13.8], "yaw": 220, "pitch": -6 },
+    { "name": "station_computer", "level": 30, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/OfficeComputers_1_1/Computer" },
+    { "name": "station_directory", "level": 1, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/Directory/Directory" }
+  ],
+  "routes": [
+    {
+      "name": "lobby",
+      "level": 1,
+      "seconds": 10,
+      "path": [[0, 1.67, 13, 0], [0, 1.67, 5, 0], [12, 1.67, 7, -90], [16, 1.67, 0, 90], [-14, 1.67, 2.8, 180]]
+    },
+    {
+      "name": "office",
+      "level": 30,
+      "seconds": 14,
+      "path": [[0, 1.67, 4, 180], [-9.2, 1.67, 4, 90], [-9.2, 1.67, 13.5, 30], [-9.2, 1.67, -13.8, 170], [9.2, 1.67, -13, 190], [9.2, 1.67, 11, 270], [18, 1.67, 13, 270]]
+    }
+  ]
+}

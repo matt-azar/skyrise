@@ -1,0 +1,99 @@
+class_name Game
+extends Node3D
+## Starts the game, restores the save, and writes it again as the player goes.
+
+signal ready_to_play
+
+const AUTOSAVE_SECONDS := 30.0
+
+var playing := false
+
+@onready var player: Player = $Player
+@onready var elevator: Elevator = $Elevator
+@onready var floors: FloorManager = $Floors
+@onready var hud: Hud = $Hud
+
+
+func _ready() -> void:
+	player.pause_requested.connect(hud.open_pause)
+	player.prompt_changed.connect(hud.show_prompt)
+	hud.quit_requested.connect(quit)
+	floors.floor_entered.connect(_on_floor_entered)
+	elevator.arrived.connect(func(_level: int) -> void: store())
+	player.frozen = true
+	await _start()
+	player.frozen = false
+	playing = true
+	var timer := Timer.new()
+	timer.wait_time = AUTOSAVE_SECONDS
+	timer.timeout.connect(store)
+	add_child(timer)
+	timer.start()
+	ready_to_play.emit()
+	if Args.has("shots"):
+		add_child(preload("res://game/dev/shots.gd").new())
+	elif Args.has("bench"):
+		add_child(preload("res://game/dev/bench.gd").new())
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		quit()
+
+
+func quit() -> void:
+	store()
+	get_tree().quit()
+
+
+## Writes the save. Automated runs that measure or photograph never do.
+func store() -> void:
+	if not playing or Args.has("shots") or Args.has("bench"):
+		return
+	floors.capture()
+	var state := {}
+	if elevator.destination != 0 and floors.level == 0:
+		state = {"level": elevator.destination, "in_elevator": true} # Mid-ride.
+	else:
+		var at := player.global_position - Vector3.UP * Building.elevation(floors.level)
+		state = {
+			"level": floors.level,
+			"in_elevator": elevator.passenger_in_cab() or elevator.passenger_in_doorway(),
+			"at": [at.x, at.y, at.z],
+			"yaw": player.yaw,
+			"pitch": player.pitch,
+		}
+	Save.data["player"] = state
+	Save.write()
+
+
+func _start() -> void:
+	if not Args.has("new"):
+		Save.read()
+	var start: Dictionary = Building.data().start
+	var saved := Save.section("player")
+	var level := int(Args.value("level", str(int(saved.get("level", start.level)))))
+	if Building.stop_at(level).is_empty():
+		level = int(start.level)
+	var resumed := int(saved.get("level", 0)) == level
+	if not await floors.load_floor(level):
+		push_error("Cannot load level %d" % level)
+		return
+	elevator.place_at(level)
+	var up := Vector3.UP * Building.elevation(level)
+	var at: Variant = saved.get("at")
+	if resumed and not saved.get("in_elevator", false) and at is Array and at.size() == 3:
+		player.place(Vector3(at[0], maxf(at[1], 0.0) + 0.02, at[2]) + up, saved.yaw, saved.pitch)
+	elif not resumed and level == int(start.level):
+		player.place(Vector3(start.at[0], 0.02, start.at[1]) + up, deg_to_rad(start.yaw), 0.0)
+	else:
+		player.place(elevator.global_position + Vector3.UP * 0.02, PI, 0.0)
+		elevator.open_doors()
+	floors.announce()
+
+
+func _on_floor_entered(level: int) -> void:
+	var stop := Building.stop_at(level)
+	hud.show_title(stop.label, stop.name)

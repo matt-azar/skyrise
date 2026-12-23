@@ -1,0 +1,120 @@
+{
+  "$schema": "schema/props.schema.json",
+  "props": {
+    "desk": {
+      "boxes": [
+        {"size": [1.6, 0.04, 0.75], "at": [0, 0.7, 0], "material": "laminate"},
+        {"size": [0.04, 0.7, 0.7], "at": [-0.76, 0, 0], "material": "metal_dark"},
+        {"size": [0.04, 0.7, 0.7], "at": [0.76, 0, 0], "material": "metal_dark"},
+        {"size": [1.48, 0.4, 0.03], "at": [0, 0.3, -0.33], "material": "laminate"}
+      ]
+    },
+    "chair": {
+      "boxes": [
+        {"size": [0.5, 0.08, 0.5], "at": [0, 0.42, 0], "material": "fabric"},
+        {"size": [0.48, 0.5, 0.07], "at": [0, 0.55, 0.24], "material": "fabric", "solid": false},
+        {"size": [0.06, 0.36, 0.06], "at": [0, 0.06, 0], "material": "metal_dark", "solid": false},
+        {"size": [0.5, 0.05, 0.5], "at": [0, 0.01, 0], "material": "metal_dark", "solid": false}
+      ]
+    },
+    "cubicle": {
+      "boxes": [
+        {"size": [1.6, 0.04, 0.75], "at": [0, 0.7, 0], "material": "laminate"},
+        {"size": [0.04, 0.7, 0.7], "at": [-0.76, 0, 0], "material": "metal_dark"},
+        {"size": [0.04, 0.7, 0.7], "at": [0.76, 0, 0], "material": "metal_dark"},
+        {"size": [1.48, 0.4, 0.03], "at": [0, 0.3, -0.33], "material": "laminate"},
+        {"size": [0.24, 0.015, 0.18], "at": [0, 0.74, -0.09], "material": "metal_dark", "solid": false},
+        {"size": [0.05, 0.2, 0.04], "at": [0, 0.755, -0.11], "material": "metal_dark", "solid": false},
+        {"size": [0.56, 0.365, 0.03], "at": [0, 0.93, -0.07], "material": "metal_dark", "solid": false},
+        {"size": [0.42, 0.02, 0.14], "at": [0, 0.74, 0.19], "material": "metal_dark", "solid": false},
+        {"size": [0.5, 0.08, 0.5], "at": [0, 0.42, 0.75], "material": "fabric"},
+        {"size": [0.48, 0.5, 0.07], "at": [0, 0.55, 0.99], "material": "fabric", "solid": false},
+        {"size": [0.06, 0.36, 0.06], "at": [0, 0.06, 0.75], "material": "metal_dark", "solid": false},
+        {"size": [0.5, 0.05, 0.5], "at": [0, 0.01, 0.75], "material": "metal_dark", "solid": false},
+        {"size": [2.4, 1.35, 0.05], "at": [0, 0, -0.5], "material": "fabric"},
+        {"size": [0.05, 1.35, 2], "at": [-1.175, 0, 0.475], "material": "fabric"}
+      ]
+    },
+    "computer": {
+      "boxes": [
+        {"size": [0.24, 0.015, 0.18], "at": [0, 0, -0.04], "material": "metal_dark", "solid": false},
+        {"size": [0.05, 0.2, 0.04], "at": [0, 0.015, -0.06], "material": "metal_dark", "solid": false},
+        {"size": [0.56, 0.365, 0.03], "at": [0, 0.19, -0.02], "material": "metal_dark", "solid": false},
+        {"size": [0.42, 0.02, 0.14], "at": [0, 0, 0.24], "material": "metal_dark", "solid": false}
+      ],
+      "node": {"scene": "res://game/stations/computer.tscn", "at": [0, 0.3725, 0]}
+    },
+    "reception_desk": {
+      "boxes": [
+        {"size": [3.2, 1.1, 0.25], "at": [0, 0, -0.4], "material": "wood"},
+        {"size": [3.2, 0.04, 0.75], "at": [0, 0.7, 0.05], "material": "laminate"},
+        {"size": [0.05, 0.7, 0.7], "at": [-1.55, 0, 0.05], "material": "wood"},
+        {"size": [0.05, 0.7, 0.7], "at": [1.55, 0, 0.05], "material": "wood"}
+      ]
+    },
+    "directory": {
+      "boxes": [{"size": [1.3, 2.1, 0.18], "at": [0, 0, 0], "material": "stone_dark"}],
+      "node": {"scene": "res://game/stations/directory.tscn", "at": [0, 1.3, 0.1]}
+    },
+    "elevator_doors": {
+      "boxes": [
+        {"size": [1.4, 2.3, 0.04], "at": [0, 0, 0], "material": "metal_dark"},
+        {"size": [0.59, 2.2, 0.03], "at": [-0.3, 0, 0.03], "material": "metal"},
+        {"size": [0.59, 2.2, 0.03], "at": [0.3, 0, 0.03], "material": "metal"}
+      ]
+    },
+    "column": {"boxes": [{"size": [0.9, 7, 0.9], "at": [0, 0, 0], "material": "stone"}]},
+    "bench": {
+      "boxes": [
+        {"size": [2.2, 0.1, 0.55], "at": [0, 0.36, 0], "material": "wood"},
+        {"size": [0.12, 0.36, 0.5], "at": [-0.8, 0, 0], "material": "metal_dark"},
+        {"size": [0.12, 0.36, 0.5], "at": [0.8, 0, 0], "material": "metal_dark"}
+      ]
+    },
+    "sofa": {
+      "boxes": [
+        {"size": [2, 0.42, 0.85], "at": [0, 0, 0], "material": "fabric"},
+        {"size": [2, 0.4, 0.22], "at": [0, 0.42, -0.31], "material": "fabric"},
+        {"size": [0.2, 0.2, 0.85], "at": [-0.9, 0.42, 0], "material": "fabric"},
+        {"size": [0.2, 0.2, 0.85], "at": [0.9, 0.42, 0], "material": "fabric"}
+      ]
+    },
+    "low_table": {
+      "boxes": [
+        {"size": [1.1, 0.05, 0.6], "at": [0, 0.36, 0], "material": "wood"},
+        {"size": [0.8, 0.36, 0.3], "at": [0, 0, 0], "material": "metal_dark"}
+      ]
+    },
+    "planter": {
+      "boxes": [
+        {"size": [0.6, 0.55, 0.6], "at": [0, 0, 0], "material": "stone_dark"},
+        {"size": [0.75, 0.9, 0.75], "at": [0, 0.55, 0], "material": "plant"}
+      ]
+    },
+    "meeting_table": {
+      "boxes": [
+        {"size": [5, 0.06, 1.4], "at": [0, 0.69, 0], "material": "wood"},
+        {"size": [0.8, 0.69, 0.8], "at": [-1.5, 0, 0], "material": "metal_dark"},
+        {"size": [0.8, 0.69, 0.8], "at": [1.5, 0, 0], "material": "metal_dark"}
+      ]
+    },
+    "whiteboard": {"boxes": [{"size": [3, 1.3, 0.04], "at": [0, 0.85, 0.02], "material": "ceiling"}]},
+    "cabinet": {"boxes": [{"size": [0.9, 1.3, 0.45], "at": [0, 0, 0], "material": "metal"}]},
+    "shelf": {"boxes": [{"size": [1.2, 2.1, 0.4], "at": [0, 0, 0], "material": "metal_dark"}]},
+    "counter": {
+      "boxes": [
+        {"size": [4, 0.86, 0.62], "at": [0, 0, 0], "material": "laminate"},
+        {"size": [4, 0.04, 0.66], "at": [0, 0.86, 0], "material": "stone_dark"},
+        {"size": [4, 0.7, 0.35], "at": [0, 1.45, -0.14], "material": "laminate"}
+      ]
+    },
+    "fridge": {"boxes": [{"size": [0.8, 1.85, 0.7], "at": [0, 0, 0], "material": "metal"}]},
+    "round_table": {
+      "boxes": [
+        {"size": [0.9, 0.04, 0.9], "at": [0, 0.7, 0], "material": "laminate"},
+        {"size": [0.1, 0.7, 0.1], "at": [0, 0, 0], "material": "metal_dark"}
+      ]
+    },
+    "mailboxes": {"boxes": [{"size": [4, 1.6, 0.4], "at": [0, 0.3, 0], "material": "metal"}]}
+  }
+}

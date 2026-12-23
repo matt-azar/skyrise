@@ -1,0 +1,12 @@
+* text=auto eol=lf
+floors/*/generated.tscn linguist-generated=true
+game/props/generated/*.tscn linguist-generated=true
+*.png binary
+*.jpg binary
+*.exr binary
+*.hdr binary
+*.glb binary
+*.ogg binary
+*.ogv binary
+*.res binary
+*.lmbake binary

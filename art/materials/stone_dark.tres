@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "stone_dark"
+albedo_color = Color(0.13, 0.135, 0.145, 1)
+roughness = 0.3
+metallic = 0

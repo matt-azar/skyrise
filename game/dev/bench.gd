@@ -1,0 +1,95 @@
+extends Node
+## Flies the fixed routes in data/views.json and records frame times and
+## graphics memory as JSON, then quits. Use through scripts/bench.
+
+const WARM_UP_SECONDS := 2.0
+
+var _camera := Camera3D.new()
+var _game: Game
+
+
+func _ready() -> void:
+	_game = get_parent() as Game
+	_game.hud.hide()
+	_game.player.frozen = true
+	_game.player.set_process(false)
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	var screen := get_viewport().get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(screen, true)
+	_camera.near = 0.04
+	_camera.far = 6000.0
+	_camera.fov = 75.0
+	add_child(_camera)
+	_camera.make_current()
+	var results: Array[Dictionary] = []
+	for route: Dictionary in Building.read_json("res://data/views.json").routes:
+		results.append(await _fly(route, screen))
+	var size := get_viewport().get_visible_rect().size
+	var report := {
+		"card": RenderingServer.get_video_adapter_name(),
+		"driver": OS.get_video_adapter_driver_info(),
+		"window": [get_window().size.x, get_window().size.y],
+		"canvas": [size.x, size.y],
+		"debug_build": OS.is_debug_build(),
+		"routes": results,
+	}
+	var text := JSON.stringify(report, "  ")
+	print(text)
+	var path := Args.value("bench")
+	if not path.is_empty():
+		DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+		FileAccess.open(path, FileAccess.WRITE).store_string(text + "\n")
+	get_tree().quit()
+
+
+func _fly(route: Dictionary, screen: RID) -> Dictionary:
+	var level := int(route.level)
+	if _game.floors.level != level:
+		await _game.floors.load_floor(level)
+		_game.elevator.place_at(level)
+	# Fly it once first, so compiling shaders does not count.
+	await _pass(route, WARM_UP_SECONDS, screen)
+	var frames := await _pass(route, route.seconds, screen)
+	var times: PackedFloat64Array = frames.times
+	var gpu: PackedFloat64Array = frames.gpu
+	var total := 0.0
+	for time: float in times:
+		total += time
+	times.sort()
+	gpu.sort()
+	return {
+		"name": route.name,
+		"frames": times.size(),
+		"average_fps": snappedf(times.size() / total * 1000.0, 0.1),
+		"median_ms": snappedf(times[times.size() / 2], 0.01),
+		"slowest_1_percent_ms": snappedf(times[int(times.size() * 0.99)], 0.01),
+		"slowest_ms": snappedf(times[-1], 0.01),
+		"median_gpu_ms": snappedf(gpu[gpu.size() / 2], 0.01),
+		"draw_calls": RenderingServer.get_rendering_info(
+				RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+		"graphics_memory_mb": snappedf(RenderingServer.get_rendering_info(
+				RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576.0, 0.1),
+	}
+
+
+func _pass(route: Dictionary, seconds: float, screen: RID) -> Dictionary:
+	var times := PackedFloat64Array()
+	var gpu := PackedFloat64Array()
+	var path: Array = route.path
+	var up := Building.elevation(int(route.level))
+	var start := Time.get_ticks_usec()
+	var last := start
+	while last - start < seconds * 1000000.0:
+		var along := (last - start) / (seconds * 1000000.0) * (path.size() - 1)
+		var from: Array = path[int(along)]
+		var to: Array = path[mini(int(along) + 1, path.size() - 1)]
+		var between := smoothstep(0.0, 1.0, fmod(along, 1.0))
+		_camera.global_position = Vector3(lerpf(from[0], to[0], between),
+				lerpf(from[1], to[1], between) + up, lerpf(from[2], to[2], between))
+		_camera.rotation.y = lerp_angle(deg_to_rad(from[3]), deg_to_rad(to[3]), between)
+		await get_tree().process_frame
+		var now := Time.get_ticks_usec()
+		times.append((now - last) / 1000.0)
+		gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(screen))
+		last = now
+	return {"times": times, "gpu": gpu}

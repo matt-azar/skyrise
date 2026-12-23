@@ -1,0 +1,200 @@
+{
+  "$schema": "../schema/floor.schema.json",
+  "id": "office",
+  "height": 3,
+  "rooms": [
+    {"id": "reception", "rect": [-8, 1.3, 8, 7], "floor": "stone", "ceiling": "ceiling"},
+    {"id": "meeting", "rect": [-8, 7, 8, 15], "floor": "carpet", "ceiling": "ceiling"},
+    {"id": "open_plan", "rect": [-20, -15, -8, 15], "floor": "carpet", "ceiling": "ceiling"},
+    {"id": "kitchen", "rect": [-8, -15, 8, -5], "floor": "tile", "ceiling": "ceiling"},
+    {"id": "corridor", "rect": [8, -15, 10.5, 15], "floor": "carpet", "ceiling": "ceiling"},
+    {"id": "office_a", "rect": [10.5, -15, 20, -7.5], "floor": "carpet", "ceiling": "ceiling"},
+    {"id": "office_b", "rect": [10.5, -7.5, 20, 0], "floor": "carpet", "ceiling": "ceiling"},
+    {"id": "office_c", "rect": [10.5, 0, 20, 7.5], "floor": "carpet", "ceiling": "ceiling"},
+    {"id": "office_d", "rect": [10.5, 7.5, 20, 15], "floor": "carpet", "ceiling": "ceiling"}
+  ],
+  "walls": [
+    {
+      "id": "facade_north",
+      "from": [-20, -15],
+      "to": [20, -15],
+      "material": "metal_dark",
+      "thickness": 0.3,
+      "windows": {"width": 2.6, "gap": 0.4, "sill": 0.45, "height": 2.25}
+    },
+    {
+      "id": "facade_south",
+      "from": [-20, 15],
+      "to": [20, 15],
+      "material": "metal_dark",
+      "thickness": 0.3,
+      "windows": {"width": 2.6, "gap": 0.4, "sill": 0.45, "height": 2.25}
+    },
+    {
+      "id": "facade_west",
+      "from": [-20, -15],
+      "to": [-20, 15],
+      "material": "metal_dark",
+      "thickness": 0.3,
+      "windows": {"width": 2.6, "gap": 0.4, "sill": 0.45, "height": 2.25}
+    },
+    {
+      "id": "facade_east",
+      "from": [20, -15],
+      "to": [20, 15],
+      "material": "metal_dark",
+      "thickness": 0.3,
+      "windows": {"width": 2.6, "gap": 0.4, "sill": 0.45, "height": 2.25}
+    },
+    {
+      "id": "core_south",
+      "from": [-8, 1.3],
+      "to": [8, 1.3],
+      "material": "plaster",
+      "openings": [{"id": "elevator", "kind": "gap", "at": 8, "width": 1.2, "height": 2.2}]
+    },
+    {"id": "core_west", "from": [-8, -5], "to": [-8, 1.3], "material": "plaster"},
+    {"id": "core_east", "from": [8, -5], "to": [8, 1.3], "material": "plaster"},
+    {"id": "core_north", "from": [-8, -5], "to": [8, -5], "material": "plaster"},
+    {
+      "id": "reception_west",
+      "from": [-8, 1.3],
+      "to": [-8, 7],
+      "openings": [{"id": "way", "kind": "gap", "at": 2.85, "width": 2.6, "height": 2.4}]
+    },
+    {
+      "id": "reception_east",
+      "from": [8, 1.3],
+      "to": [8, 7],
+      "openings": [{"id": "way", "kind": "gap", "at": 2.85, "width": 1.6, "height": 2.4}]
+    },
+    {
+      "id": "meeting_front",
+      "from": [-8, 7],
+      "to": [8, 7],
+      "openings": [
+        {"id": "door", "kind": "door", "at": 12, "width": 0.95, "height": 2.1},
+        {"id": "glass", "kind": "window", "at": 5.5, "width": 7, "height": 1.7, "sill": 0.6}
+      ]
+    },
+    {"id": "meeting_west", "from": [-8, 7], "to": [-8, 15]},
+    {"id": "meeting_east", "from": [8, 7], "to": [8, 15]},
+    {
+      "id": "kitchen_west",
+      "from": [-8, -15],
+      "to": [-8, -5],
+      "openings": [{"id": "way", "kind": "gap", "at": 6, "width": 2, "height": 2.4}]
+    },
+    {
+      "id": "kitchen_east",
+      "from": [8, -15],
+      "to": [8, -5],
+      "openings": [{"id": "door", "kind": "door", "at": 6, "width": 0.95, "height": 2.1}]
+    },
+    {
+      "id": "offices_front",
+      "from": [10.5, -15],
+      "to": [10.5, 15],
+      "openings": [
+        {"id": "door_a", "kind": "door", "at": 3.75, "width": 0.95, "height": 2.1},
+        {"id": "door_b", "kind": "door", "at": 11.25, "width": 0.95, "height": 2.1},
+        {"id": "door_c", "kind": "door", "at": 18.75, "width": 0.95, "height": 2.1},
+        {"id": "door_d", "kind": "door", "at": 26.25, "width": 0.95, "height": 2.1}
+      ]
+    },
+    {"id": "offices_ab", "from": [10.5, -7.5], "to": [20, -7.5], "thickness": 0.12},
+    {"id": "offices_bc", "from": [10.5, 0], "to": [20, 0], "thickness": 0.12},
+    {"id": "offices_cd", "from": [10.5, 7.5], "to": [20, 7.5], "thickness": 0.12}
+  ],
+  "props": [
+    {
+      "id": "elevators_west",
+      "kind": "elevator_doors",
+      "at": [-5.2, 1.42],
+      "repeat": {"count": [2, 1], "step": [2.8, 0]}
+    },
+    {
+      "id": "elevators_east",
+      "kind": "elevator_doors",
+      "at": [2.4, 1.42],
+      "repeat": {"count": [2, 1], "step": [2.8, 0]}
+    },
+    {"id": "front_desk", "kind": "reception_desk", "at": [-4, 5.2], "yaw": 180},
+    {"id": "front_chair", "kind": "chair", "at": [-4, 4.2], "yaw": 180},
+    {"id": "front_computer", "kind": "computer", "at": [-4, 5.15], "y": 0.74, "yaw": 180},
+    {"id": "sofa", "kind": "sofa", "at": [-0.5, 6.3], "yaw": 180},
+    {"id": "sofa_table", "kind": "low_table", "at": [-0.5, 5]},
+    {"id": "planter", "kind": "planter", "at": [7.2, 2.1]},
+    {"id": "meeting_table", "kind": "meeting_table", "at": [0, 11]},
+    {
+      "id": "meeting_chairs_north",
+      "kind": "chair",
+      "at": [-2, 9.9],
+      "yaw": 180,
+      "repeat": {"count": [5, 1], "step": [1, 0]}
+    },
+    {"id": "meeting_chairs_south", "kind": "chair", "at": [-2, 12.1], "repeat": {"count": [5, 1], "step": [1, 0]}},
+    {"id": "whiteboard", "kind": "whiteboard", "at": [-7.9, 11], "yaw": 90},
+    {"id": "cubicles", "kind": "cubicle", "at": [-17.4, -12.2], "repeat": {"count": [3, 8], "step": [3.4, 3.3]}},
+    {"id": "cabinets", "kind": "cabinet", "at": [-8.4, 8], "yaw": -90, "repeat": {"count": [1, 5], "step": [0, 1]}},
+    {"id": "counter", "kind": "counter", "at": [2.5, -5.45], "yaw": 180},
+    {"id": "fridge", "kind": "fridge", "at": [-0.4, -5.5], "yaw": 180},
+    {"id": "tables", "kind": "round_table", "at": [-4, -11], "repeat": {"count": [3, 1], "step": [4, 0]}},
+    {"id": "table_chairs", "kind": "chair", "at": [-4, -10.2], "repeat": {"count": [3, 1], "step": [4, 0]}},
+    {"id": "office_desks", "kind": "desk", "at": [16, -11.5], "repeat": {"count": [1, 4], "step": [0, 7.5]}},
+    {"id": "office_chairs", "kind": "chair", "at": [16, -10.75], "repeat": {"count": [1, 4], "step": [0, 7.5]}},
+    {
+      "id": "office_computers",
+      "kind": "computer",
+      "at": [16, -11.55],
+      "y": 0.74,
+      "repeat": {"count": [1, 4], "step": [0, 7.5]}
+    },
+    {"id": "office_shelves", "kind": "shelf", "at": [13, -14.55]}
+  ],
+  "lights": [
+    {
+      "id": "reception_lights",
+      "at": [-4.5, 4.2],
+      "y": 2.96,
+      "size": [1.2, 0.6],
+      "repeat": {"count": [3, 1], "step": [4.5, 0]}
+    },
+    {
+      "id": "meeting_lights",
+      "at": [-4, 11],
+      "y": 2.96,
+      "size": [1.2, 0.6],
+      "repeat": {"count": [3, 1], "step": [4, 0]}
+    },
+    {
+      "id": "open_lights",
+      "at": [-17, -12],
+      "y": 2.96,
+      "size": [1.2, 0.6],
+      "repeat": {"count": [2, 6], "step": [6, 4.8]}
+    },
+    {
+      "id": "kitchen_lights",
+      "at": [-4, -10],
+      "y": 2.96,
+      "size": [1.2, 0.6],
+      "repeat": {"count": [3, 1], "step": [4, 0]}
+    },
+    {
+      "id": "corridor_lights",
+      "at": [9.25, -12],
+      "y": 2.96,
+      "size": [0.3, 1.2],
+      "energy": 0.8,
+      "repeat": {"count": [1, 5], "step": [0, 6]}
+    },
+    {
+      "id": "office_lights",
+      "at": [15.2, -11.25],
+      "y": 2.96,
+      "size": [1.2, 0.6],
+      "repeat": {"count": [1, 4], "step": [0, 7.5]}
+    }
+  ]
+}

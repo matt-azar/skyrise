@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/stone.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(13, 80)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.9, 7, 0.9)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.9, 7, 0.9)
+
+[node name="Column" type="StaticBody3D" unique_id=1242578946]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+shape = SubResource("box_2")

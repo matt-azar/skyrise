@@ -1,0 +1,262 @@
+class_name Elevator
+extends Node3D
+## The working elevator: cab, both sets of doors, buttons and signs.
+##
+## The whole rig sits at the current level. During a ride the doors are shut, so
+## the old floor unloads, the rig and its passenger jump to the new height, and
+## the doors open once the next floor is ready. The doorway faces +Z and the
+## floor scene leaves a matching opening in its wall (see data/building.json).
+
+signal arrived(level: int)
+
+const DOOR_SECONDS := 1.3
+const OPEN_SECONDS := 8.0
+const HALF_WIDTH := 1.1
+const CAB_FRONT := 0.95
+const CAB_HEIGHT := 2.6
+
+@export var floors: FloorManager
+@export var player: Player
+
+var level := 1
+## Where a ride is heading, or 0 when still.
+var destination := 0
+
+var _door_width: float = Building.data().elevator.door_width
+var _door_height: float = Building.data().elevator.door_height
+var _opening := 0.0
+var _wanted := 0.0
+var _idle := 0.0
+var _leaves: Array[AnimatableBody3D] = []
+var _signs: Array[Label3D] = []
+var _button_labels: Dictionary[int, Label3D] = {}
+
+
+func _ready() -> void:
+	_build_cab()
+	_build_doors()
+	_build_controls()
+	_update_signs(level)
+
+
+func _physics_process(delta: float) -> void:
+	if _wanted < 1.0 and _opening > 0.0 and passenger_in_doorway():
+		_wanted = 1.0 # Never close on the player.
+	_opening = move_toward(_opening, _wanted, delta / DOOR_SECONDS)
+	var slide := smoothstep(0.0, 1.0, _opening) * (_door_width / 2.0 - 0.02)
+	for i: int in _leaves.size():
+		var side := -1.0 if i % 2 == 0 else 1.0
+		_leaves[i].position.x = side * (_door_width / 4.0 + slide)
+	if destination == 0 and _opening >= 1.0 and not passenger_in_cab():
+		_idle += delta
+		if _idle > OPEN_SECONDS:
+			close_doors()
+	else:
+		_idle = 0.0
+
+
+func is_open() -> bool:
+	return _opening >= 1.0
+
+
+func is_shut() -> bool:
+	return _opening <= 0.0
+
+
+func open_doors() -> void:
+	if destination == 0:
+		_wanted = 1.0
+		_idle = 0.0
+
+
+func close_doors() -> void:
+	if destination == 0:
+		_wanted = 0.0
+
+
+func passenger_in_cab() -> bool:
+	var at := to_local(player.global_position)
+	return absf(at.x) < HALF_WIDTH and at.z > -1.1 and at.z < 0.68 and absf(at.y) < 1.0
+
+
+func passenger_in_doorway() -> bool:
+	var at := to_local(player.global_position)
+	return absf(at.x) < _door_width / 2.0 + 0.25 and at.z >= 0.68 and at.z < 1.7 \
+			and absf(at.y) < 1.0
+
+
+## Puts the rig at a level without a ride.
+func place_at(new_level: int) -> void:
+	level = new_level
+	position.y = Building.elevation(level)
+	_update_signs(level)
+
+
+## Rides to a level. Stays put if the passenger steps out as the doors close.
+func ride_to(new_level: int) -> void:
+	if destination != 0:
+		return
+	if new_level == level:
+		open_doors()
+		return
+	destination = new_level
+	_light_button(new_level, true)
+	_wanted = 0.0
+	while not is_shut():
+		await get_tree().physics_frame
+		if _wanted > 0.0: # Something was in the way.
+			_cancel_ride()
+			return
+	if not passenger_in_cab():
+		_cancel_ride()
+		return
+	var from := level
+	floors.unload_floor()
+	player.rumble = 0.0025
+	await _travel(from, new_level)
+	var loaded := await floors.load_floor(new_level)
+	if not loaded:
+		# Go back rather than open onto nothing.
+		push_error("Level %d failed to load" % new_level)
+		await _travel(new_level, from)
+		await floors.load_floor(from)
+	player.rumble = 0.0
+	_light_button(new_level, false)
+	destination = 0
+	floors.announce()
+	arrived.emit(level)
+	open_doors()
+
+
+func _travel(from: int, to: int) -> void:
+	var seconds := clampf(3.0 + absi(to - from) * 0.15, 4.0, 14.0)
+	var elapsed := 0.0
+	while elapsed < seconds:
+		await get_tree().process_frame
+		elapsed += get_process_delta_time()
+		_update_signs(roundi(lerpf(from, to, smoothstep(0.0, 1.0, elapsed / seconds))))
+	var before := position.y
+	place_at(to)
+	player.carry(Vector3.UP * (position.y - before))
+
+
+func _cancel_ride() -> void:
+	_light_button(destination, false)
+	destination = 0
+	open_doors()
+
+
+func _light_button(for_level: int, lit: bool) -> void:
+	if _button_labels.has(for_level):
+		_button_labels[for_level].modulate = Color(1.0, 0.72, 0.3) if lit else Color.WHITE
+
+
+func _update_signs(shown: int) -> void:
+	for sign_label: Label3D in _signs:
+		sign_label.text = "L" if shown <= 1 else str(shown)
+
+
+func _build_cab() -> void:
+	var body := StaticBody3D.new()
+	body.name = "Cab"
+	add_child(body)
+	var deep := 2.0
+	Blocks.add_box(body, "Floor", Vector3(2.3, 0.1, deep + 0.05), Vector3(0, -0.05, -0.025), "stone_dark")
+	Blocks.add_box(body, "Sill", Vector3(_door_width, 0.1, 0.35), Vector3(0, -0.05, 1.175), "metal")
+	Blocks.add_box(body, "Ceiling", Vector3(2.3, 0.1, deep), Vector3(0, CAB_HEIGHT + 0.05, 0), "metal")
+	Blocks.add_box(body, "Back", Vector3(2.3, CAB_HEIGHT, 0.1), Vector3(0, CAB_HEIGHT / 2, -1.05), "wood")
+	for side: float in [-1.0, 1.0]:
+		Blocks.add_box(body, "Side%d" % int(side), Vector3(0.1, CAB_HEIGHT, deep),
+				Vector3(side * 1.15, CAB_HEIGHT / 2, 0), "wood")
+		Blocks.add_box(body, "Rail%d" % int(side), Vector3(0.04, 0.05, 1.7),
+				Vector3(side * 1.06, 0.95, -0.05), "metal")
+		var return_width := (2.3 - _door_width) / 2.0
+		Blocks.add_box(body, "Front%d" % int(side), Vector3(return_width, CAB_HEIGHT, 0.05),
+				Vector3(side * (_door_width / 2 + return_width / 2), CAB_HEIGHT / 2, CAB_FRONT + 0.025),
+				"metal")
+	var above := CAB_HEIGHT - _door_height
+	Blocks.add_box(body, "Header", Vector3(_door_width, above, 0.05),
+			Vector3(0, _door_height + above / 2, CAB_FRONT + 0.025), "metal")
+	Blocks.add_mesh(body, "Light", Blocks.box_mesh(Vector3(1.4, 0.02, 1.2), "light_panel"),
+			Vector3(0, CAB_HEIGHT - 0.01, -0.05))
+	var light := OmniLight3D.new()
+	light.position = Vector3(0, CAB_HEIGHT - 0.4, -0.05)
+	light.omni_range = 3.2
+	light.light_energy = 1.4
+	light.light_color = Color(1.0, 0.94, 0.84)
+	add_child(light)
+
+
+func _build_doors() -> void:
+	for z: float in [1.04, 1.14]: # Cab doors, then landing doors.
+		for i: int in 2:
+			var leaf := AnimatableBody3D.new()
+			leaf.sync_to_physics = false
+			leaf.position = Vector3(0, 0, z)
+			add_child(leaf)
+			Blocks.add_box(leaf, "Leaf", Vector3(_door_width / 2.0, _door_height + 0.04, 0.04),
+					Vector3(0, _door_height / 2.0 + 0.02, 0), "metal")
+			_leaves.append(leaf)
+
+
+func _build_controls() -> void:
+	_add_sign(Vector3(0, _door_height + 0.2, CAB_FRONT - 0.01), true)
+	_add_sign(Vector3(0, _door_height + 0.28, 1.42), false)
+	var call_button := _add_button("▲▼", Vector3(_door_width / 2 + 0.35, 1.1, 1.42), false)
+	call_button.prompt = "Call elevator"
+	call_button.used.connect(func(_by: Player) -> void: open_doors())
+	# One physical button per stop, in two columns, lowest at the bottom. Seen
+	# from inside the cab, +X is on the left.
+	var stops := Building.stops()
+	for i: int in stops.size():
+		var stop := stops[i]
+		var at := Vector3(0.93 - (i % 2) * 0.17, 1.15 + (i / 2) * 0.13, CAB_FRONT - 0.01)
+		var button := _add_button(stop.label, at, true)
+		button.name = "Stop%d" % int(stop.level)
+		button.prompt = "%s  %s" % [stop.label, stop.name]
+		button.used.connect(func(_by: Player) -> void: ride_to(int(stop.level)))
+		_button_labels[int(stop.level)] = button.get_node(^"Label")
+	var open_button := _add_button("◀▶", Vector3(0.93, 0.98, CAB_FRONT - 0.01), true)
+	open_button.prompt = "Open doors"
+	open_button.used.connect(func(_by: Player) -> void: open_doors())
+	var close_button := _add_button("▶◀", Vector3(0.76, 0.98, CAB_FRONT - 0.01), true)
+	close_button.prompt = "Close doors"
+	close_button.used.connect(func(_by: Player) -> void: close_doors())
+
+
+func _add_button(text: String, at: Vector3, inside: bool) -> Interactable:
+	var button := Interactable.new()
+	button.position = at
+	if inside:
+		button.rotation.y = PI
+	add_child(button)
+	Blocks.add_mesh(button, "Plate", Blocks.box_mesh(Vector3(0.1, 0.1, 0.02), "metal_dark"), Vector3.ZERO)
+	Blocks.add_shape(button, "Shape", Vector3(0.15, 0.12, 0.05), Vector3.ZERO)
+	var label := _label(text, 40)
+	label.name = "Label"
+	label.position.z = 0.012
+	button.add_child(label)
+	return button
+
+
+func _add_sign(at: Vector3, inside: bool) -> void:
+	var plate := Node3D.new()
+	plate.position = at
+	if inside:
+		plate.rotation.y = PI
+	add_child(plate)
+	Blocks.add_mesh(plate, "Plate", Blocks.box_mesh(Vector3(0.34, 0.16, 0.02), "metal_dark"), Vector3.ZERO)
+	var label := _label("", 90)
+	label.modulate = Color(1.0, 0.72, 0.3)
+	label.position.z = 0.012
+	plate.add_child(label)
+	_signs.append(label)
+
+
+func _label(text: String, size: int) -> Label3D:
+	var label := Label3D.new()
+	label.text = text
+	label.font_size = size
+	label.pixel_size = 0.001
+	label.outline_size = 0
+	return label

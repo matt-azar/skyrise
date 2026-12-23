@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Flies the fixed routes in data/views.json and records frame times and
+# graphics memory. Close other heavy programs first.
+#   scripts/bench [FILE]    FILE defaults to out/bench.json
+set -euo pipefail
+source "$(dirname "$(readlink -f "$0")")/common.sh"
+isolate
+import_project
+out="$(realpath -m "${1:-$root/out/bench.json}")"
+"$root/scripts/offscreen" "$godot" --path "$root" --resolution 1920x1080 ${SKYRISE_GPU:+--gpu-index "$SKYRISE_GPU"} -- --new --bench="$out"

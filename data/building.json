@@ -1,0 +1,11 @@
+{
+  "$schema": "schema/building.schema.json",
+  "storey_height": 4.0,
+  "lobby_height": 8.0,
+  "start": { "level": 1, "at": [0, 12.5], "yaw": 0 },
+  "elevator": { "door_width": 1.2, "door_height": 2.2, "wall_z": 1.3 },
+  "stops": [
+    { "level": 1, "label": "L", "name": "Lobby", "floor": "lobby" },
+    { "level": 30, "label": "30", "name": "Corporate office", "floor": "office" }
+  ]
+}

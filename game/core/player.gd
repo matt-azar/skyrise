@@ -1,0 +1,177 @@
+class_name Player
+extends CharacterBody3D
+## First-person walking, looking and using things.
+##
+## The camera is top-level. It takes the mouse at once and smooths the body's
+## position between physics steps, so looking never lags.
+
+signal prompt_changed(text: String)
+signal pause_requested
+
+const WALK_SPEED := 2.6
+const SPRINT_SPEED := 5.2
+const CROUCH_SPEED := 1.3
+const ACCELERATION := 14.0
+const GRAVITY := 12.0
+const RADIUS := 0.3
+const STAND_HEIGHT := 1.8
+const CROUCH_HEIGHT := 1.1
+const EYE_BELOW_TOP := 0.13
+const REACH := 2.2
+const MOUSE_RADIANS := 0.0022
+const STICK_RADIANS := 2.6
+const STATION_SECONDS := 0.45
+
+var yaw := 0.0
+var pitch := 0.0
+## Stops walking and using things, but not looking.
+var frozen := false
+## Camera vibration in metres, such as in a moving elevator.
+var rumble := 0.0
+var station: ActivityStation
+var target: Interactable
+
+var _crouch := 0.0
+var _bob := 0.0
+var _station_blend := 0.0
+var _station_view := Transform3D.IDENTITY
+var _was: Vector3
+var _now: Vector3
+var _prompt := ""
+
+@onready var camera: Camera3D = $Camera
+@onready var _collider: CollisionShape3D = $Shape
+@onready var _capsule: CapsuleShape3D = _collider.shape
+
+
+func _ready() -> void:
+	add_to_group(&"player")
+	camera.top_level = true
+	place(global_position, rotation.y)
+
+
+## Puts the player somewhere at once, facing `new_yaw`.
+func place(at: Vector3, new_yaw: float = yaw, new_pitch: float = pitch) -> void:
+	global_position = at
+	_was = at
+	_now = at
+	velocity = Vector3.ZERO
+	yaw = new_yaw
+	pitch = new_pitch
+	_update_camera(0.0)
+
+
+## Moves the player along with something that jumped, keeping their motion.
+func carry(offset: Vector3) -> void:
+	global_position += offset
+	_was += offset
+	_now += offset
+	_update_camera(0.0)
+
+
+func enter_station(new_station: ActivityStation) -> void:
+	station = new_station
+	_station_view = station.view.global_transform if station.view != null \
+			else camera.global_transform
+	if station.wants_mouse:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_set_target(null)
+
+
+## Called by the station. Use `station.leave()` to end an activity.
+func exit_station() -> void:
+	station = null
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if station != null:
+		if event.is_action_pressed(&"leave"):
+			station.leave()
+			get_viewport().set_input_as_handled()
+		else:
+			station._station_input(event)
+		return
+	if event.is_action_pressed(&"pause"):
+		pause_requested.emit()
+	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		var motion := event as InputEventMouseMotion
+		_look(-motion.screen_relative * MOUSE_RADIANS * Settings.mouse_sensitivity)
+	elif event.is_action_pressed(&"interact") and target != null and not frozen:
+		target.use(self)
+
+
+func _process(delta: float) -> void:
+	if station == null:
+		var stick := Input.get_vector(&"look_right", &"look_left", &"look_down", &"look_up")
+		_look(stick * stick.length() * STICK_RADIANS * delta)
+	_update_camera(delta)
+
+
+func _physics_process(delta: float) -> void:
+	var busy := frozen or station != null
+	_update_crouch(delta, not busy and Input.is_action_pressed(&"crouch"))
+	var input := Vector2.ZERO if busy \
+			else Input.get_vector(&"left", &"right", &"forward", &"back")
+	var speed := WALK_SPEED
+	if _crouch > 0.5:
+		speed = CROUCH_SPEED
+	elif Input.is_action_pressed(&"sprint"):
+		speed = SPRINT_SPEED
+	var wanted := Vector3(input.x, 0, input.y).rotated(Vector3.UP, yaw) * speed
+	var flat := Vector3(velocity.x, 0, velocity.z)
+	flat = flat.lerp(wanted, 1.0 - exp(-ACCELERATION * delta))
+	velocity = Vector3(flat.x, velocity.y - GRAVITY * delta, flat.z)
+	move_and_slide()
+	_was = _now
+	_now = global_position
+	if is_on_floor():
+		_bob += Vector2(get_real_velocity().x, get_real_velocity().z).length() * delta
+	_set_target(null if busy else _find_target())
+
+
+func _look(amount: Vector2) -> void:
+	yaw = wrapf(yaw + amount.x, -PI, PI)
+	pitch = clampf(pitch + amount.y, deg_to_rad(-88), deg_to_rad(88))
+
+
+func _update_camera(delta: float) -> void:
+	var between := _was.lerp(_now, Engine.get_physics_interpolation_fraction())
+	var height := lerpf(STAND_HEIGHT, CROUCH_HEIGHT, _crouch) - EYE_BELOW_TOP
+	if Settings.head_bob:
+		height += sin(_bob * TAU / 1.5) * 0.012
+	var eye := Transform3D(Basis.from_euler(Vector3(pitch, yaw, 0)), between + Vector3.UP * height)
+	if rumble > 0.0:
+		var time := Time.get_ticks_msec() / 1000.0
+		eye.origin.y += (sin(time * 41.0) + sin(time * 67.0)) * 0.5 * rumble
+	var goal := 1.0 if station != null else 0.0
+	_station_blend = move_toward(_station_blend, goal, delta / STATION_SECONDS)
+	camera.global_transform = eye.interpolate_with(_station_view, smoothstep(0.0, 1.0, _station_blend))
+	camera.fov = Settings.field_of_view
+
+
+func _update_crouch(delta: float, wanted: bool) -> void:
+	if not wanted and _crouch > 0.0:
+		# Stay down under anything too low to stand beneath.
+		wanted = test_move(global_transform, Vector3.UP * (STAND_HEIGHT - _capsule.height))
+	_crouch = move_toward(_crouch, 1.0 if wanted else 0.0, delta * 5.0)
+	_capsule.height = lerpf(STAND_HEIGHT, CROUCH_HEIGHT, _crouch)
+	_collider.position.y = _capsule.height / 2.0
+
+
+func _find_target() -> Interactable:
+	var from := camera.global_position
+	var query := PhysicsRayQueryParameters3D.create(
+			from, from - camera.global_basis.z * REACH, 1 | Interactable.LAYER, [get_rid()])
+	query.collide_with_areas = true
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	var found := hit.get("collider") as Interactable
+	return found if found != null and found.enabled else null
+
+
+func _set_target(new_target: Interactable) -> void:
+	target = new_target
+	var text := target.prompt if target != null else ""
+	if text != _prompt:
+		_prompt = text
+		prompt_changed.emit(text)

@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/laminate.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(13, 10)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.9, 0.04, 0.9)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.9, 0.04, 0.9)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(5, 13)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.099999994, 0.7, 0.099999994)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(0.099999994, 0.7, 0.099999994)
+
+[node name="RoundTable" type="StaticBody3D" unique_id=835566020]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71999997, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71999997, 0)
+shape = SubResource("box_3")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("box_2")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("box_4")

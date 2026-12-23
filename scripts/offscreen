@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Runs a program on the real graphics card but on an invisible 1920x1080
+# display, so it never covers the desktop. Needs sway and Xwayland.
+#   SKYRISE_ONSCREEN=1 runs it on the desktop instead.
+set -euo pipefail
+if [[ -n "${SKYRISE_ONSCREEN:-}" ]]; then
+	exec "$@"
+fi
+command -v sway >/dev/null || { echo "Install sway, or set SKYRISE_ONSCREEN=1." >&2; exit 1; }
+work="$(mktemp -d)"
+trap 'rm -rf -- "$work"' EXIT
+printf '%q ' "$@" >"$work/command"
+cat >"$work/config" <<CONFIG
+output HEADLESS-1 resolution 1920x1080
+default_border none
+exec bash -c 'status=0; bash "$work/command" >"$work/log" 2>&1 || status=\$?; echo \$status >"$work/status"; swaymsg exit'
+CONFIG
+env -u WAYLAND_DISPLAY -u DISPLAY -u SWAYSOCK -u HYPRLAND_INSTANCE_SIGNATURE \
+	WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 \
+	timeout "${SKYRISE_TIMEOUT:-600}" sway --unsupported-gpu -c "$work/config" >"$work/sway.log" 2>&1 || true
+[[ -e "$work/log" ]] && cat "$work/log"
+if [[ ! -e "$work/status" ]]; then
+	echo "The hidden display failed:" >&2
+	tail -20 "$work/sway.log" >&2
+	exit 1
+fi
+exit "$(<"$work/status")"

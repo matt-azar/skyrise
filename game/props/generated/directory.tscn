@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/stone_dark.tres" id="ext_1"]
+[ext_resource type="PackedScene" path="res://game/stations/directory.tscn" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(11, 33)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1.3, 2.1, 0.17999999)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.3, 2.1, 0.17999999)
+
+[node name="Directory" type="StaticBody3D" unique_id=100002697]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("box_2")
+
+[node name="Directory" parent="." unique_id=844785111 instance=ExtResource("ext_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0.1)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+event_name = &"item_read"
+prompt = "Read directory"

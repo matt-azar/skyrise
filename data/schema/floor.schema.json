@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skyrise floor",
+  "description": "Plan coordinates are [x, z] in metres: +x is east, +z is south, and the elevator cab is at [0, 0].",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "height", "rooms", "walls"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "$ref": "#/$defs/id" },
+    "height": { "type": "number", "minimum": 2.3, "description": "Default ceiling and wall height." },
+    "rooms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "description": "A rectangle of floor and ceiling.",
+        "additionalProperties": false,
+        "required": ["id", "rect", "floor", "ceiling"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "rect": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" }, "description": "[west, north, east, south]" },
+          "height": { "type": "number", "minimum": 2.3 },
+          "floor": { "$ref": "#/$defs/material" },
+          "ceiling": { "$ref": "#/$defs/material" }
+        }
+      }
+    },
+    "walls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "A straight wall along its centre line.",
+        "additionalProperties": false,
+        "required": ["id", "from", "to"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "from": { "$ref": "#/$defs/point" },
+          "to": { "$ref": "#/$defs/point" },
+          "height": { "type": "number", "minimum": 0.1 },
+          "thickness": { "type": "number", "minimum": 0.02 },
+          "material": { "$ref": "#/$defs/material" },
+          "windows": {
+            "type": "object",
+            "description": "Fills the wall with evenly spaced windows. Use this or openings.",
+            "additionalProperties": false,
+            "required": ["width", "gap", "sill", "height"],
+            "properties": {
+              "width": { "type": "number", "minimum": 0.2 },
+              "gap": { "type": "number", "minimum": 0.05 },
+              "sill": { "type": "number", "minimum": 0 },
+              "height": { "type": "number", "minimum": 0.2 }
+            }
+          },
+          "openings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "kind", "at", "width", "height"],
+              "properties": {
+                "id": { "$ref": "#/$defs/id" },
+                "kind": { "enum": ["gap", "door", "window"] },
+                "at": { "type": "number", "description": "Metres from the wall's start to the opening's centre." },
+                "width": { "type": "number", "minimum": 0.2 },
+                "height": { "type": "number", "minimum": 0.2 },
+                "sill": { "type": "number", "minimum": 0 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "at"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "kind": { "type": "string", "description": "A key in data/props.json." },
+          "at": { "$ref": "#/$defs/point" },
+          "y": { "type": "number" },
+          "yaw": { "type": "number", "description": "Degrees, counter-clockwise from above. 0 faces south (+Z)." },
+          "repeat": { "$ref": "#/$defs/repeat" }
+        }
+      }
+    },
+    "lights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "A ceiling panel with a light under it.",
+        "additionalProperties": false,
+        "required": ["id", "at", "y", "size"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "at": { "$ref": "#/$defs/point" },
+          "y": { "type": "number" },
+          "size": { "$ref": "#/$defs/point" },
+          "energy": { "type": "number", "minimum": 0 },
+          "range": { "type": "number", "minimum": 0.1 },
+          "repeat": { "$ref": "#/$defs/repeat" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "Unique in its list. Hand edits and saves refer to it, so do not rename it lightly." },
+    "point": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+    "material": { "type": "string", "description": "A file name in art/materials." },
+    "repeat": {
+      "type": "object",
+      "description": "Copies the item in a grid from `at`.",
+      "additionalProperties": false,
+      "required": ["count", "step"],
+      "properties": {
+        "count": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 1 } },
+        "step": { "$ref": "#/$defs/point" }
+      }
+    }
+  }
+}
