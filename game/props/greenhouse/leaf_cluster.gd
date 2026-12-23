@@ -19,7 +19,7 @@ static func _grow(kind: int, full: bool) -> ArrayMesh:
 	var flora := Flora.new(580 + kind)
 	if full:
 		flora.stem([Vector3.ZERO, Vector3(0, 0.05, -0.34)], 0.008, 0.004, Color("5b5a34"), 3)
-	var count := 16 if full else 9
+	var count := 12 if full else 9
 	for i: int in count:
 		var part := float(i) / (count - 1)
 		var turn := i * 137.5 + flora.vary(0.0, 14.0)
@@ -28,7 +28,7 @@ static func _grow(kind: int, full: bool) -> ArrayMesh:
 		var around := Basis(Vector3.BACK, deg_to_rad(turn)) * Basis(Vector3.RIGHT, deg_to_rad(lean))
 		var way := around * Vector3.FORWARD + Vector3.UP * 0.25
 		var pose := Transform3D(Basis.looking_at(way.normalized(), Vector3(0.0, 1.0, 0.25).normalized()), Vector3(0, 0.05 * part, -0.34 * part))
-		var length := flora.vary(lerpf(0.27, 0.19, part), 0.03) * (1.0 if full else 1.2)
+		var length := flora.vary(lerpf(0.27, 0.19, part), 0.03) * (1.1 if full else 1.2)
 		var paint := flora.shade(DEEP.lerp(FRESH, part ** 3.0 * 0.75), 0.14)
 		var profile: Array[float] = [0.0, 1.0, 0.0]
 		if full:

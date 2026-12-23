@@ -8,7 +8,7 @@ const STOREYS: Array[float] = [0.0, 4.0, 8.0]
 const TRUNK: Array[Vector2] = [Vector2(0.74, 1.02), Vector2(0.6, 0.8), Vector2(0.42, 0.62)]
 const HEARD: Array[String] = ["Something slow, a long way down.", "The same, and a little nearer.", "Leaves. And under them, the same."]
 ## Closer than this, boughs show their full leaves.
-const NEAR := 6.0
+const NEAR := 4.3
 const TWIGS := 11.0
 const KEEPSAKES := preload("res://game/props/greenhouse/keepsakes.gd")
 ## The elevator is heard on one listening in this many.
