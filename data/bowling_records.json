@@ -1,0 +1,17 @@
+{
+  "records": [
+    { "id": "see_you", "title": "I'll See You in My Dreams", "artist": "Isham Jones with Ray Miller's Orchestra", "label": "#7a2430" },
+    { "id": "rhapsody", "title": "Rhapsody in Blue", "artist": "George Gershwin with Paul Whiteman", "label": "#1f3f7a" },
+    { "id": "tin_roof", "title": "Tin Roof Blues", "artist": "New Orleans Rhythm Kings", "label": "#8a6a2a" },
+    { "id": "down_hearted", "title": "Down Hearted Blues", "artist": "Bessie Smith", "label": "#2f2f35" },
+    { "id": "wailana", "title": "Wailana (Drowsy Waters)", "artist": "Ferera & Franchini", "label": "#2c6b4a" },
+    { "id": "martini", "title": "Dans le Verre de Martini", "artist": "Frédéric Lardon feat. Laura Palmée", "label": "#1d6b6e" },
+    { "id": "balade", "title": "Dans la Petite Balade Sous la Pluie", "artist": "Frédéric Lardon feat. Laura Palmée", "label": "#1d6b6e" },
+    { "id": "nova_serenade", "title": "Nova Serenade", "artist": "John Bartmann", "label": "#d4622a" },
+    { "id": "mellow_cafe", "title": "Mellow Cafe Vibe", "artist": "John Bartmann", "label": "#d4622a" },
+    { "id": "ss_tipsy", "title": "SS Tipsy", "artist": "David-Sky Marchant", "label": "#d9a030" },
+    { "id": "tequila_moonrise", "title": "Tequila Moonrise", "artist": "Tequila Moonrise", "label": "#6a3a6e" },
+    { "id": "paper_lagoon", "title": "The Paper Lagoon", "artist": "Marlo Vance and His Islanders", "label": "#3a7a5a" },
+    { "id": "tuesday", "title": "Tuesday", "artist": "", "label": "#efe2c6", "written": true }
+  ]
+}
