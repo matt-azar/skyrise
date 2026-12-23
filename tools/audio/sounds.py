@@ -133,6 +133,60 @@ def loop_muzak():
     return band(echo_loop(x, 1.6, 0.35, 2600), 220, 4200)
 
 
+# Greenhouse: growing
+
+def greenhouse_pour():
+    """A fine rose of water on leaves and soil."""
+    fall = band(noise(1.7), 1400, 8000) * 0.35 * (0.8 + 1.4 * np.abs(band(noise(1.7), high=11)))
+    drops = [(0.15 + 1.35 * dice.random(), decay(band(noise(0.05), 500, 3200), 0.018), dice.uniform(0.15, 0.6)) for _ in range(90)]
+    plinks = [(0.3 + 1.2 * dice.random(), decay(sine(slide(dice.uniform(500, 900), dice.uniform(1100, 1700), 0.05), 0.05), 0.03), 0.12) for _ in range(9)]
+    return shape(mix(1.7, (0, fall, 1), *drops, *plinks), 0.25, 0.45)
+
+
+def greenhouse_snip():
+    slip = shape(band(noise(0.07), 2500, 9000), 0.03, 0.02) * 0.4
+    return mix(0.35, (0, slip, 1), (0.065, decay(band(noise(0.05), 1500, 8000), 0.012), 1), (0.068, ring(2600, METAL, 0.16), 0.3),
+               (0.085, decay(band(noise(0.06), 600, 2500), 0.02), 0.6))
+
+
+def greenhouse_soil():
+    grains = [(0.5 * dice.random() ** 1.4, decay(band(noise(0.05), 250, 2200), dice.uniform(0.008, 0.03)), dice.uniform(0.2, 0.8)) for _ in range(60)]
+    return mix(0.8, (0, shape(band(noise(0.45), 180, 1300), 0.05, 0.3), 0.6), *grains)
+
+
+def greenhouse_sow():
+    ticks = [(0.05 + 0.4 * dice.random(), decay(band(noise(0.03), 1800, 6000), 0.006), dice.uniform(0.2, 0.7)) for _ in range(14)]
+    return mix(0.8, *ticks, (0.45, shape(band(noise(0.25), 200, 1100), 0.05, 0.15), 0.4))
+
+
+def greenhouse_leaves():
+    brushes = [(0.4 * dice.random(), shape(band(noise(0.14), 1600, 7000), 0.04, 0.08), dice.uniform(0.2, 0.7)) for _ in range(9)]
+    return mix(0.7, *brushes)
+
+
+def greenhouse_drawer():
+    slide_noise = shape(band(noise(0.4), 180, 1500) * (0.6 + 1.5 * np.abs(band(noise(0.4), high=30))), 0.05, 0.12)
+    return mix(0.7, (0, slide_noise, 0.8), (0.36, ring(210, WOOD, 0.16), 0.7), (0.36, decay(band(noise(0.06), 200, 1800), 0.02), 0.6), (0.02, ring(1900, METAL, 0.1), 0.06))
+
+
+def greenhouse_dial():
+    return mix(0.4, (0, decay(band(noise(0.05), 500, 3500), 0.012), 0.8), (0.004, ring(420, METAL, 0.14), 0.5), (0.05, decay(sine(slide(160, 90, 0.08), 0.08), 0.04), 0.7))
+
+
+def greenhouse_tool():
+    return mix(0.6, (0, ring(780, METAL, 0.35), 0.4), (0.0, decay(band(noise(0.05), 300, 2600), 0.02), 0.8), (0.07, ring(1010, METAL, 0.2), 0.15))
+
+
+def greenhouse_lid():
+    creak = band(np.sign(sine(slide(90, 150, 0.35), 0.35)) * np.abs(band(noise(0.35), high=40)) * 4, 300, 1800)
+    return mix(0.9, (0, shape(creak, 0.08, 0.1), 0.35), (0.38, ring(150, WOOD, 0.25), 0.9), (0.38, decay(band(noise(0.1), 120, 1200), 0.04), 0.7))
+
+
+def loop_greenhouse_lamps():
+    t = times(4)
+    return sum(np.sin(2 * np.pi * f * t) * a for f, a in ((120, 1), (240, .5), (360, .3), (600, .12))) * (1 + 0.08 * np.sin(2 * np.pi * 0.5 * t)) + seamless(band(noise(4.5), 3000, 7000), 0.5)[:len(t)] * 0.1
+
+
 SHORT = 0.7
 QUIET = {"loop_muzak": 0.5, "loop_freezer": 0.4}
 
