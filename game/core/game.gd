@@ -54,6 +54,14 @@ func _notification(what: int) -> void:
 
 func quit() -> void:
 	store()
+	# Playing sounds are only let go after the next mix, and Godot complains if
+	# it closes before then.
+	process_mode = Node.PROCESS_MODE_DISABLED
+	AudioServer.set_bus_mute(0, true)
+	for sound: Node in find_children("*", "AudioStreamPlayer", true, false) \
+			+ find_children("*", "AudioStreamPlayer3D", true, false):
+		sound.call(&"stop")
+	await get_tree().create_timer(0.1).timeout
 	get_tree().quit()
 
 

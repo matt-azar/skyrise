@@ -78,9 +78,13 @@ func _swing(opening: bool, angle: float, instant: bool) -> void:
 		_hinge.rotation.y = angle
 		_settle()
 		return
+	if opening:
+		Sounds.play(self, "door_open", Vector3(0, 1, 0), -9.0)
 	_tween = create_tween()
 	_tween.tween_property(_hinge, "rotation:y", angle, SECONDS) \
 			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	if not opening:
+		_tween.tween_callback(func() -> void: Sounds.play(self, "door_close", Vector3(0, 1, 0), -8.0))
 	_tween.tween_callback(_settle)
 
 

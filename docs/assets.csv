@@ -18,19 +18,50 @@ art/models/stationery_supplies/,stationery_supplies,https://polyhaven.com/a/stat
 art/models/steel_frame_shelves_01/,steel_frame_shelves_01,https://polyhaven.com/a/steel_frame_shelves_01,James Ray Cock,CC0
 art/models/vintage_microwave/,vintage_microwave,https://polyhaven.com/a/vintage_microwave,Adam Nekola,CC0
 art/models/wall_clock/,wall_clock,https://polyhaven.com/a/wall_clock,PierreB3D,CC0
+art/sounds/button.ogg,RPG sounds: metalClick,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/door_close.ogg,RPG sounds: doorClose_4,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/door_open.ogg,RPG sounds: doorOpen_1,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/elevator_ding.ogg,Elevator ding,https://opengameart.org/content/elevator-ding,fvcalderan,CC0
+art/sounds/elevator_doors.ogg,elevator-6-floors-s1712,https://bigsoundbank.com/elevator-6-floors-s1712.html,Joseph SARDIN,CC0
+art/sounds/loop_city.ogg,paris-by-night-s0680,https://bigsoundbank.com/paris-by-night-s0680.html,Joseph SARDIN,CC0
+art/sounds/loop_city_far.ogg,night-after-rain-s0621,https://bigsoundbank.com/night-after-rain-s0621.html,Joseph SARDIN,CC0
+art/sounds/loop_elevator.ogg,elevator-6-floors-s1712,https://bigsoundbank.com/elevator-6-floors-s1712.html,Joseph SARDIN,CC0
+art/sounds/loop_ventilation.ogg,ventilation-2-s0174,https://bigsoundbank.com/ventilation-2-s0174.html,Joseph SARDIN,CC0
+art/sounds/page.ogg,RPG sounds: bookFlip2,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/step_hard_0.ogg,RPG sounds: footstep00,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/step_hard_1.ogg,RPG sounds: footstep01,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/step_hard_2.ogg,RPG sounds: footstep02,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/step_hard_3.ogg,RPG sounds: footstep03,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/step_hard_4.ogg,RPG sounds: footstep04,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/step_hard_5.ogg,RPG sounds: footstep05,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/step_hard_6.ogg,RPG sounds: footstep06,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/step_hard_7.ogg,RPG sounds: footstep07,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/step_soft_0.ogg,RPG sounds: footstep00,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/step_soft_1.ogg,RPG sounds: footstep01,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/step_soft_2.ogg,RPG sounds: footstep02,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/step_soft_3.ogg,RPG sounds: footstep03,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/step_soft_4.ogg,RPG sounds: footstep04,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/step_soft_5.ogg,RPG sounds: footstep05,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/step_soft_6.ogg,RPG sounds: footstep06,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/sounds/step_soft_7.ogg,RPG sounds: footstep07,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/textures/arcade_carpet/,Arcade carpet drawn by tools/arcade/carpet.py,Made for Skyrise,Skyrise,Own work
 art/textures/carpet/,Carpet012,https://ambientcg.com/view?id=Carpet012,Lennart Demes,CC0
 art/textures/ceiling/,OfficeCeiling001,https://ambientcg.com/view?id=OfficeCeiling001,Lennart Demes,CC0
 art/textures/fabric/,poly_wool_herringbone,https://polyhaven.com/a/poly_wool_herringbone,colormass and Rico Cilliers,CC0
+art/textures/marble_black/,Marble016,https://ambientcg.com/view?id=Marble016,Lennart Demes,CC0
 art/textures/metal/,Metal009,https://ambientcg.com/view?id=Metal009,Lennart Demes,CC0
 art/textures/plaster/,painted_plaster_wall,https://polyhaven.com/a/painted_plaster_wall,Amal Kumar,CC0
+art/textures/stone/,marble_01,https://polyhaven.com/a/marble_01,Rob Tuytel,CC0
+art/textures/stone_dark/,granite_tile_03,https://polyhaven.com/a/granite_tile_03,Charlotte Baglioni,CC0
+art/textures/tile/,Tiles043,https://ambientcg.com/view?id=Tiles043,Lennart Demes,CC0
+art/textures/travertine/,Travertine009,https://ambientcg.com/view?id=Travertine009,Lennart Demes,CC0
 art/textures/wood/,oak_veneer_01,https://polyhaven.com/a/oak_veneer_01,Jenelle van Heerden,CC0
 data/city/,Building footprints and heights near the tower,https://data.cityofnewyork.us/d/5zhs-2jue and https://data.cityofnewyork.us/d/inkn-q76z,City of New York,NYC Open Data (free to use)
-game/city/generated/,City meshes made from data/city,Made for Skyrise,Skyrise,Own work
-game/arcade/roms/caveexplorer.ch8,Cave Explorer (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,John Earnest,CC0
-game/arcade/roms/slipperyslope.ch8,Slippery Slope (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,John Earnest,CC0
-game/arcade/roms/danm8ku.ch8,Danm8ku (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,buffi,CC0
-game/arcade/roms/glitchghost.ch8,Glitch Ghost (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,Jackie Kircher,CC0
-game/arcade/roms/down8.ch8,down8 (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,tinaun,CC0
-game/arcade/roms/br8kout.ch8,Br8kout (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,SharpenedSpoon,CC0
-art/textures/arcade_carpet/,Arcade carpet drawn by tools/arcade/carpet.py,Made for Skyrise,Skyrise,Own work
 game/arcade/,"The original arcade games, with their art and sounds",Made for Skyrise,Skyrise,Own work
+game/arcade/roms/br8kout.ch8,Br8kout (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,SharpenedSpoon,CC0
+game/arcade/roms/caveexplorer.ch8,Cave Explorer (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,John Earnest,CC0
+game/arcade/roms/danm8ku.ch8,Danm8ku (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,buffi,CC0
+game/arcade/roms/down8.ch8,down8 (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,tinaun,CC0
+game/arcade/roms/glitchghost.ch8,Glitch Ghost (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,Jackie Kircher,CC0
+game/arcade/roms/slipperyslope.ch8,Slippery Slope (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,John Earnest,CC0
+game/city/generated/,City meshes made from data/city,Made for Skyrise,Skyrise,Own work

@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://art/materials/stone_dark.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/marble_black.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/stations/directory.tscn" id="ext_2"]
 
 [sub_resource type="BoxMesh" id="box_1"]

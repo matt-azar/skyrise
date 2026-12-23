@@ -2,7 +2,7 @@
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/laminate.tres" id="ext_2"]
-[ext_resource type="Material" path="res://art/materials/stone_dark.tres" id="ext_3"]
+[ext_resource type="Material" path="res://art/materials/marble_black.tres" id="ext_3"]
 [ext_resource type="Material" path="res://art/materials/trim.tres" id="ext_4"]
 
 [sub_resource type="ArrayMesh" id="box_1"]

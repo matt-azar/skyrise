@@ -11,6 +11,7 @@ signal quit_requested
 @onready var _resume: Button = %Resume
 @onready var _sensitivity: HSlider = %Sensitivity
 @onready var _view: HSlider = %View
+@onready var _volume: HSlider = %Volume
 @onready var _bob: CheckButton = %Bob
 @onready var _fullscreen: CheckButton = %Fullscreen
 
@@ -25,6 +26,8 @@ func _ready() -> void:
 	(%Quit as Button).pressed.connect(func() -> void: quit_requested.emit())
 	_sensitivity.value = Settings.mouse_sensitivity
 	_view.value = Settings.field_of_view
+	_volume.value = Settings.volume
+	_volume.value_changed.connect(Settings.set_volume) # Heard at once.
 	_bob.button_pressed = Settings.head_bob
 	_fullscreen.button_pressed = Settings.fullscreen
 

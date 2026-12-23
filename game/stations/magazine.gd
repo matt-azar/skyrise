@@ -133,6 +133,7 @@ func _swing(from: float, to: float) -> void:
 	if _tween != null:
 		_tween.kill()
 	_turner.show()
+	Sounds.play(self, "page", Vector3.ZERO, -10.0, randf_range(0.95, 1.05))
 	_turner.rotation.z = from
 	_tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
 	_tween.tween_property(_turner, "rotation:z", to, TURN_SECONDS)

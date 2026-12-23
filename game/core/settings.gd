@@ -6,6 +6,7 @@ const FILE := "settings.cfg"
 var mouse_sensitivity := 1.0
 var field_of_view := 75.0
 var head_bob := true
+var volume := 0.8
 var fullscreen := false
 
 
@@ -16,11 +17,19 @@ func _ready() -> void:
 		mouse_sensitivity = config.get_value("input", "mouse_sensitivity", mouse_sensitivity)
 		field_of_view = config.get_value("video", "field_of_view", field_of_view)
 		head_bob = config.get_value("video", "head_bob", head_bob)
+		volume = config.get_value("sound", "volume", volume)
 		fullscreen = config.get_value("video", "fullscreen", fullscreen)
 	apply()
 
 
+func set_volume(new_volume: float) -> void:
+	volume = new_volume
+	AudioServer.set_bus_volume_linear(0, volume)
+
+
 func apply() -> void:
+	AudioServer.set_bus_mute(0, Args.has("shots") or Args.has("bench"))
+	set_volume(volume)
 	if DisplayServer.get_name() == "headless" or Args.has("shots") or Args.has("bench"):
 		return
 	var mode := DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen \
@@ -35,6 +44,7 @@ func store() -> void:
 	config.set_value("video", "field_of_view", field_of_view)
 	config.set_value("video", "head_bob", head_bob)
 	config.set_value("video", "fullscreen", fullscreen)
+	config.set_value("sound", "volume", volume)
 	config.save(_path())
 
 

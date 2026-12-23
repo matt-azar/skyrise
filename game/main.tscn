@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://game/core/floor_manager.gd" id="floors"]
 [ext_resource type="Script" path="res://game/core/elevator.gd" id="elevator"]
 [ext_resource type="Script" path="res://game/city/city.gd" id="city"]
+[ext_resource type="Script" path="res://game/core/ambience.gd" id="ambience"]
 [ext_resource type="PackedScene" path="res://game/core/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://game/ui/hud.tscn" id="hud"]
 [ext_resource type="Environment" path="res://art/blue_hour.tres" id="sky"]
@@ -32,5 +33,11 @@ script = ExtResource("floors")
 script = ExtResource("elevator")
 floors = NodePath("../Floors")
 player = NodePath("../Player")
+
+[node name="Ambience" type="Node" parent="." node_paths=PackedStringArray("floors", "player", "elevator")]
+script = ExtResource("ambience")
+floors = NodePath("../Floors")
+player = NodePath("../Player")
+elevator = NodePath("../Elevator")
 
 [node name="Hud" parent="." instance=ExtResource("hud")]

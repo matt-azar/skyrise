@@ -39,7 +39,7 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 
 - `tools/city/fetch.py` downloads building outlines and streets from NYC Open Data into `data/city/`. `scripts/city` turns them into `game/city/generated/blocks.scn`. Both are committed, so neither is needed to play.
 - The city is on render layer 2, and its sky light only reaches that layer.
-- `tools/assets/fetch.py` downloads the textures and models listed in `docs/assets.csv`.
+- `tools/assets/fetch.py` downloads the textures, models and sounds listed in `docs/assets.csv`.
 
 ## Code
 
@@ -48,6 +48,12 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - Things whose state should be remembered join the `persist` group and provide `capture()` and `restore(state)`.
 - `Hands.of(player).take(held)` gives the player something to carry. F uses it, Q puts it down, and other things can ask `Hands.has(self, "id")`. `Captions` shows subtitles and numbered answers.
 - Give every variable, argument and return value a type. Tabs for indentation.
+
+## Sound
+
+- `Sounds.play(node, "door_open")` plays a file from `art/sounds/` with the echo of the room. Names starting with `loop_` repeat.
+- `game/core/ambience.gd` plays the vents, the city and footsteps on every floor, from the floor's rooms. Add new soft floor materials to its `SOFT_FLOORS`.
+- `tools/assets/fetch.py` lists where each recording comes from and how it is cut.
 
 ## Magazines
 

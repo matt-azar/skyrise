@@ -57,4 +57,4 @@ Graphics memory should stay under about 4.5 GB. Only one floor is loaded at a ti
 
 ## Stand-ins
 
-These are temporary: the stone, tile and wall finishes, the elevator doors, the computer's single notepad, and silence outside the arcade games. The building has no outside shell yet.
+These are temporary: the computer's single notepad. The building has no outside shell yet.

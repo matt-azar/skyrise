@@ -30,6 +30,7 @@ var _idle := 0.0
 var _leaves: Array[AnimatableBody3D] = []
 var _signs: Array[Label3D] = []
 var _button_labels: Dictionary[int, Label3D] = {}
+var _motor: AudioStreamPlayer3D
 
 
 func _ready() -> void:
@@ -38,11 +39,18 @@ func _ready() -> void:
 	_build_controls()
 	Blocks.light_from_probes(self)
 	_update_signs(level)
+	_motor = AudioStreamPlayer3D.new()
+	_motor.name = "Motor"
+	_motor.stream = Sounds.stream("loop_elevator")
+	_motor.position.y = CAB_HEIGHT
+	add_child(_motor)
 
 
 func _physics_process(delta: float) -> void:
 	if _wanted < 1.0 and _opening > 0.0 and passenger_in_doorway():
 		_wanted = 1.0 # Never close on the player.
+	if (_opening == 0.0 and _wanted > 0.0) or (_opening == 1.0 and _wanted < 1.0):
+		Sounds.play(self, "elevator_doors", Vector3(0, 1.2, 1.1), -2.0)
 	_opening = move_toward(_opening, _wanted, delta / DOOR_SECONDS)
 	var slide := smoothstep(0.0, 1.0, _opening) * (_door_width / 2.0 - 0.02)
 	for i: int in _leaves.size():
@@ -58,6 +66,11 @@ func _physics_process(delta: float) -> void:
 
 func is_open() -> bool:
 	return _opening >= 1.0
+
+
+## How far open the doors are, from 0 to 1.
+func openness() -> float:
+	return _opening
 
 
 func is_shut() -> bool:
@@ -114,6 +127,7 @@ func ride_to(new_level: int) -> void:
 	var from := level
 	floors.unload_floor()
 	player.rumble = 0.0025
+	_run_motor(true)
 	await _travel(from, new_level)
 	var loaded := await floors.load_floor(new_level)
 	if not loaded:
@@ -122,6 +136,8 @@ func ride_to(new_level: int) -> void:
 		await _travel(new_level, from)
 		await floors.load_floor(from)
 	player.rumble = 0.0
+	_run_motor(false)
+	Sounds.play(self, "elevator_ding", Vector3(0, 2.3, 1.0), -8.0)
 	_light_button(new_level, false)
 	destination = 0
 	floors.announce()
@@ -140,6 +156,17 @@ func _travel(from: int, to: int) -> void:
 	var before := position.y
 	place_at(to)
 	player.carry(Vector3.UP * (position.y - before))
+
+
+func _run_motor(running: bool) -> void:
+	var tween := create_tween()
+	if running:
+		_motor.volume_db = -30.0
+		_motor.play(randf() * _motor.stream.get_length())
+		tween.tween_property(_motor, "volume_db", 2.0, 1.2)
+	else:
+		tween.tween_property(_motor, "volume_db", -40.0, 0.8)
+		tween.tween_callback(_motor.stop)
 
 
 func _cancel_ride() -> void:
@@ -164,21 +191,26 @@ func _build_cab() -> void:
 	add_child(body)
 	var deep := 2.0
 	Blocks.add_box(body, "Floor", Vector3(2.3, 0.1, deep + 0.05), Vector3(0, -0.05, -0.025), "stone_dark")
-	Blocks.add_box(body, "Sill", Vector3(_door_width, 0.1, 0.35), Vector3(0, -0.05, 1.175), "metal")
-	Blocks.add_box(body, "Ceiling", Vector3(2.3, 0.1, deep), Vector3(0, CAB_HEIGHT + 0.05, 0), "metal")
-	Blocks.add_box(body, "Back", Vector3(2.3, CAB_HEIGHT, 0.1), Vector3(0, CAB_HEIGHT / 2, -1.05), "wood")
+	Blocks.add_box(body, "Sill", Vector3(_door_width, 0.1, 0.35), Vector3(0, -0.05, 1.175), "steel")
+	Blocks.add_box(body, "Ceiling", Vector3(2.3, 0.1, deep), Vector3(0, CAB_HEIGHT + 0.05, 0), "steel")
+	Blocks.add_box(body, "Back", Vector3(2.3, CAB_HEIGHT, 0.1), Vector3(0, CAB_HEIGHT / 2, -1.05), "metal_dark")
+	_add_panels(body, "Back", Vector3(0, 0, -0.99), 0.0)
 	for side: float in [-1.0, 1.0]:
 		Blocks.add_box(body, "Side%d" % int(side), Vector3(0.1, CAB_HEIGHT, deep),
-				Vector3(side * 1.15, CAB_HEIGHT / 2, 0), "wood")
-		Blocks.add_box(body, "Rail%d" % int(side), Vector3(0.04, 0.05, 1.7),
-				Vector3(side * 1.06, 0.95, -0.05), "metal")
+				Vector3(side * 1.15, CAB_HEIGHT / 2, 0), "metal_dark")
+		_add_panels(body, "Side%d" % int(side), Vector3(side * 1.09, 0, -0.03), -side * PI / 2.0)
+		Blocks.add_mesh(body, "Rail%d" % int(side), Blocks.rounded_mesh(Vector3(0.035, 0.035, 1.7), 0.017, "steel"),
+				Vector3(side * 1.02, 0.95, -0.05))
+		for z: float in [-0.7, 0.6]:
+			Blocks.add_mesh(body, "Bracket", Blocks.box_mesh(Vector3(0.07, 0.015, 0.03), "steel"),
+					Vector3(side * 1.06, 0.945, z))
 		var return_width := (2.3 - _door_width) / 2.0
 		Blocks.add_box(body, "Front%d" % int(side), Vector3(return_width, CAB_HEIGHT, 0.05),
 				Vector3(side * (_door_width / 2 + return_width / 2), CAB_HEIGHT / 2, CAB_FRONT + 0.025),
-				"metal")
+				"steel")
 	var above := CAB_HEIGHT - _door_height
 	Blocks.add_box(body, "Header", Vector3(_door_width, above, 0.05),
-			Vector3(0, _door_height + above / 2, CAB_FRONT + 0.025), "metal")
+			Vector3(0, _door_height + above / 2, CAB_FRONT + 0.025), "steel")
 	var reflections := ReflectionProbe.new() # Or the metal would mirror the sky.
 	reflections.name = "Reflections"
 	reflections.position.y = CAB_HEIGHT / 2.0
@@ -187,8 +219,15 @@ func _build_cab() -> void:
 	reflections.blend_distance = 0.05
 	reflections.ambient_mode = ReflectionProbe.AMBIENT_DISABLED
 	add_child(reflections)
-	Blocks.add_mesh(body, "Light", Blocks.box_mesh(Vector3(1.4, 0.02, 1.2), "light_panel"),
-			Vector3(0, CAB_HEIGHT - 0.01, -0.05))
+	# A steel panel hung below a glowing one, so light spills out around its edge.
+	Blocks.add_mesh(body, "Light", Blocks.box_mesh(Vector3(2.0, 0.02, 1.75), "light_panel"),
+			Vector3(0, CAB_HEIGHT - 0.01, -0.03))
+	Blocks.add_mesh(body, "Canopy", Blocks.rounded_mesh(Vector3(1.86, 0.03, 1.61), 0.012, "steel"),
+			Vector3(0, CAB_HEIGHT - 0.085, -0.03))
+	for x: float in [-0.55, 0.55]:
+		for z: float in [-0.5, 0.44]:
+			Blocks.add_mesh(body, "Downlight", Blocks.cylinder_mesh(Vector3(0.11, 0.01, 0.11), "light_panel"),
+					Vector3(x, CAB_HEIGHT - 0.101, z))
 	var light := OmniLight3D.new()
 	light.position = Vector3(0, CAB_HEIGHT - 0.4, -0.05)
 	light.omni_range = 3.2
@@ -197,7 +236,32 @@ func _build_cab() -> void:
 	add_child(light)
 
 
+## Three wood panels with dark gaps between them, in an upper and a lower row.
+func _add_panels(body: Node, id: String, at: Vector3, turn: float) -> void:
+	var wall := Node3D.new()
+	wall.name = id + "Panels"
+	wall.position = at
+	wall.rotation.y = turn
+	body.add_child(wall)
+	for i: int in 3:
+		var across := (i - 1) * (0.72 if id == "Back" else 0.63)
+		var wide := 0.7 if id == "Back" else 0.61
+		Blocks.add_mesh(wall, "Upper", Blocks.rounded_mesh(Vector3(wide, 1.4, 0.02), 0.004, "wood"),
+				Vector3(across, 1.74, 0))
+		Blocks.add_mesh(wall, "Lower", Blocks.rounded_mesh(Vector3(wide, 0.9, 0.02), 0.004, "wood"),
+				Vector3(across, 0.57, 0))
+
+
 func _build_doors() -> void:
+	var frame := Node3D.new() # Around the landing, to match the shafts beside it.
+	frame.name = "Frame"
+	frame.position.z = 1.43
+	add_child(frame)
+	for side: float in [-1.0, 1.0]:
+		Blocks.add_mesh(frame, "Jamb", Blocks.rounded_mesh(Vector3(0.12, _door_height + 0.12, 0.1), 0.012, "steel"),
+				Vector3(side * (_door_width / 2.0 + 0.06), _door_height / 2.0 + 0.06, 0))
+	Blocks.add_mesh(frame, "Header", Blocks.rounded_mesh(Vector3(_door_width + 0.24, 0.12, 0.1), 0.012, "steel"),
+			Vector3(0, _door_height + 0.06, 0))
 	for z: float in [1.04, 1.14]: # Cab doors, then landing doors.
 		for i: int in 2:
 			var leaf := AnimatableBody3D.new()
@@ -206,7 +270,9 @@ func _build_doors() -> void:
 			leaf.position = Vector3(0, 0, z)
 			add_child(leaf)
 			Blocks.add_box(leaf, "Leaf", Vector3(_door_width / 2.0, _door_height + 0.04, 0.04),
-					Vector3(0, _door_height / 2.0 + 0.02, 0), "metal")
+					Vector3(0, _door_height / 2.0 + 0.02, 0), "steel")
+			Blocks.add_mesh(leaf, "Panel", Blocks.rounded_mesh(Vector3(0.45, _door_height - 0.24, 0.054), 0.005, "steel"),
+					Vector3(0, _door_height / 2.0 + 0.01, 0))
 			_leaves.append(leaf)
 
 
@@ -244,6 +310,7 @@ func _add_button(text: String, at: Vector3, inside: bool) -> Interactable:
 	if inside:
 		button.rotation.y = PI
 	add_child(button)
+	button.used.connect(func(_by: Player) -> void: Sounds.play(button, "button", Vector3.ZERO, -14.0))
 	Blocks.add_mesh(button, "Plate", Blocks.box_mesh(Vector3(0.1, 0.1, 0.02), "metal_dark"), Vector3.ZERO)
 	Blocks.add_shape(button, "Shape", Vector3(0.15, 0.12, 0.05), Vector3.ZERO)
 	var label := _label(text, 40)

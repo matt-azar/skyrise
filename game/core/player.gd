@@ -8,6 +8,7 @@ extends CharacterBody3D
 signal prompt_changed(text: String)
 signal hint_changed(text: String)
 signal pause_requested
+signal stepped(speed: float)
 
 const WALK_SPEED := 2.6
 const SPRINT_SPEED := 5.2
@@ -22,6 +23,7 @@ const REACH := 2.2
 const MOUSE_RADIANS := 0.0022
 const STICK_RADIANS := 2.6
 const STATION_SECONDS := 0.45
+const STEP_LENGTH := 0.75
 
 var yaw := 0.0
 var pitch := 0.0
@@ -129,7 +131,11 @@ func _physics_process(delta: float) -> void:
 	_was = _now
 	_now = global_position
 	if is_on_floor():
-		_bob += Vector2(get_real_velocity().x, get_real_velocity().z).length() * delta
+		var speed_now := Vector2(get_real_velocity().x, get_real_velocity().z).length()
+		var steps := floori(_bob / STEP_LENGTH)
+		_bob += speed_now * delta
+		if floori(_bob / STEP_LENGTH) > steps:
+			stepped.emit(speed_now)
 	_set_target(null if busy else _find_target())
 
 
@@ -142,7 +148,7 @@ func _update_camera(delta: float) -> void:
 	var between := _was.lerp(_now, Engine.get_physics_interpolation_fraction())
 	var height := lerpf(STAND_HEIGHT, CROUCH_HEIGHT, _crouch) - EYE_BELOW_TOP
 	if Settings.head_bob:
-		height += sin(_bob * TAU / 1.5) * 0.012
+		height += sin(_bob * TAU / (2.0 * STEP_LENGTH)) * 0.012
 	var eye := Transform3D(Basis.from_euler(Vector3(pitch, yaw, 0)), between + Vector3.UP * height)
 	if rumble > 0.0:
 		var time := Time.get_ticks_msec() / 1000.0
