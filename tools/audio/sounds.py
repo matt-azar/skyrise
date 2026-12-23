@@ -9,6 +9,7 @@ name. Names that start with loop_ repeat without a seam.
 """
 import sys
 
+from office80_wire import over_wire, typed_key
 from synth import *
 
 
@@ -131,6 +132,151 @@ def loop_muzak():
     wander = 0.0022 * np.sin(2 * np.pi * 9 * t / span) + 0.0006 * np.sin(2 * np.pi * 61 * t / span)
     x = np.interp((t + wander) % span, t, x)
     return band(echo_loop(x, 1.6, 0.35, 2600), 220, 4200)
+
+
+# Office 1986: voice
+
+def office80_phone_ring():
+    x = silence(2.6)
+    for i in range(38):
+        gong, part = (1420, BELL) if i % 2 else (1130, BELL)
+        x += mix(2.6, (0.02 + i * 0.05, ring(gong, part, 0.7), 0.5), (0.02 + i * 0.05, decay(band(noise(0.02), 1500, 6000), 0.006), 0.15))
+    return band(x, 500)
+
+
+def loop_office80_dial_tone():
+    return sine(350, 2.0) + sine(440, 2.0)
+
+
+def office80_ringback():
+    return shape(band((sine(440, 1.8) + sine(480, 1.8)) + noise(1.8) * 0.03, 300, 3000), 0.01, 0.03)
+
+
+def office80_busy():
+    x = shape(sine(480, 0.5) + sine(620, 0.5), 0.005, 0.01)
+    return mix(4.0, *[(i, x, 1) for i in range(4)])
+
+
+def office80_reorder():
+    x = shape(sine(480, 0.25) + sine(620, 0.25), 0.005, 0.01)
+    return mix(3.0, *[(i * 0.5, x, 1) for i in range(6)])
+
+
+def office80_hook():
+    return mix(0.3, (0, decay(band(noise(0.08), 500, 3500), 0.02), 1), (0.05, ring(260, WOOD, 0.2), 0.8), (0.09, decay(band(noise(0.05), 1500, 6000), 0.01), 0.5))
+
+
+def office80_connect():
+    return mix(0.5, (0, decay(band(noise(0.05), 300, 2600), 0.012), 1), (0.03, shape(band(noise(0.4), 500, 2600), 0.02, 0.35), 0.10), (0.06, decay(sine(190, 0.1), 0.03), 0.5))
+
+
+def office80_line_key():
+    return mix(0.16, (0, decay(band(noise(0.04), 900, 5000), 0.01), 1), (0.012, ring(520, WOOD, 0.12), 0.7), (0.075, decay(band(noise(0.03), 1500, 7000), 0.006), 0.4))
+
+
+def office80_beep():
+    return shape(sine(1000, 0.7), 0.005, 0.02)
+
+
+def office80_someone():
+    """The room, and somebody in it: cloth, a step, a breath let go."""
+    breath = shape(band(noise(1.6), 400, 2200), 0.7, 0.8)
+    step = mix(0.3, (0, decay(band(noise(0.2), 60, 400), 0.09), 1), (0.03, decay(band(noise(0.1), 800, 3000), 0.03), 0.15))
+    cloth = shape(band(noise(0.7), 1200, 5000), 0.3, 0.35)
+    return mix(6.5, (0, band(noise(6.5), 90, 700), 0.10), (0.9, cloth, 0.05), (1.7, step, 0.7), (2.5, step, 0.9), (3.7, breath, 0.12)) * np.minimum(np.minimum(times(6.5), 6.5 - times(6.5)) * 4, 1)
+
+
+def loop_office80_static():
+    crackle = band((dice.random(int(5 * RATE)) > 0.9996) * 1.0, 800, 7000) * 14
+    whine = sine(2300, 5) * 0.03 * (1 + sine(0.4, 5))
+    return seamless(band(noise(5), 300, 6500) * (0.7 + band(noise(5), high=3) * 6) + crackle + whine, 0.6)
+
+
+def office80_chimes():
+    """The numbers station's call sign: Vesper Mutual's jingle, on a music box."""
+    return room(mix(5.0, *[(s, ring(hertz(n), GLASS, 1.2), 0.6) for s, n in ((0, 84), (0.5, 88), (1.0, 91), (1.5, 89), (2.25, 86), (3.0, 84))]), 0.8, 0.2)
+
+
+def office80_tape_key():
+    return mix(0.35, (0, decay(band(noise(0.06), 250, 2500), 0.03), 1), (0.03, ring(340, WOOD, 0.2), 0.9), (0.06, ring(900, METAL, 0.15), 0.25))
+
+
+def office80_tape_stop():
+    return mix(0.4, (0, ring(300, WOOD, 0.2), 1), (0.07, decay(band(noise(0.06), 400, 4000), 0.02), 0.9), (0.14, ring(210, WOOD, 0.2), 0.5))
+
+
+def office80_tape_in():
+    rattle = [(0.03 * i, decay(band(noise(0.03), 1500, 6000), 0.008), 0.4) for i in range(4)]
+    return mix(0.8, *rattle, (0.2, ring(700, WOOD, 0.1), 0.6), (0.42, decay(band(noise(0.1), 200, 2000), 0.05), 1), (0.45, ring(240, WOOD, 0.2), 1))
+
+
+def loop_office80_rewind():
+    t = times(1.5)
+    chatter = band(np.sign(np.sin(2 * np.pi * 46 * t)), 400, 3500) * 0.25
+    return (sum(np.sin(2 * np.pi * f * t) * a for f, a in ((820, 0.5), (1640, 0.25), (412, 0.3))) * (1 + 0.2 * np.sin(2 * np.pi * 4 * t))
+            + chatter + seamless(band(noise(1.9), 1200, 6000), 0.4) * 0.5)
+
+
+def loop_office80_tape_run():
+    t = times(2)
+    return seamless(band(noise(2.5), 1500, 8000), 0.5) * 0.35 + np.sin(2 * np.pi * 120 * t) * 0.3 + decay(band(noise(2), 300, 1500), 0.02) * 0.3
+
+
+def office80_tick():
+    return mix(0.12, (0, ring(2100, WOOD, 0.08), 0.7), (0.004, decay(band(noise(0.03), 2000, 8000), 0.005), 1), (0.05, ring(1500, WOOD, 0.05), 0.35))
+
+
+def office80_glass_tap():
+    return mix(0.4, (0, ring(1250, GLASS, 0.3), 0.5), (0, decay(band(noise(0.03), 700, 3000), 0.01), 1), (0.16, ring(1250, GLASS, 0.3), 0.4), (0.16, decay(band(noise(0.03), 700, 3000), 0.01), 0.8))
+
+
+def office80_buzzer():
+    x = band(np.sign(sine(118, 0.75)) * (1 + 0.3 * sine(59, 0.75)), 150, 3200)
+    return shape(x, 0.005, 0.04)
+
+
+def office80_room_reception():
+    bells = band(office80_phone_ring(), 500, 2500)
+    wrapper = [(5.2 + 0.09 * i + dice.random() * 0.05, decay(band(noise(0.08), 2500, 8000), 0.02), 0.25 + 0.3 * dice.random()) for i in range(14)]
+    return over_wire(room(mix(8.0, (0.2, bells, 0.6), (3.0, bells * (times(2.6) < 0.7), 0.6), (3.8, office80_hook(), 0.8), *wrapper), 0.7, 0.3))
+
+
+def office80_room_brandt():
+    putt = mix(0.4, (0, ring(780, WOOD, 0.2), 1), (0, ring(1900, METAL, 0.2), 0.3))
+    roll = band(noise(4.2), 120, 900) * np.linspace(1, 0.35, int(4.2 * RATE)) * (1 + 0.5 * sine(slide(17, 6, 4.2), 4.2))
+    cup = [(6.0 + d, ring(620, WOOD, 0.15), 0.8 * 0.7 ** i) for i, d in enumerate((0, 0.12, 0.2, 0.26, 0.3))]
+    return over_wire(room(mix(8.0, (1.2, putt, 1), (1.3, roll, 0.35), *cup), 0.4, 0.2))
+
+
+def office80_room_typing():
+    parts = []
+    for typist, quits in enumerate((3.2, 4.4, 5.6, 6.6, 7.5)):
+        at = dice.random() * 0.3
+        while at < quits:
+            parts.append((at, typed_key(), dice.uniform(0.35, 0.8)))
+            at += dice.uniform(0.08, 0.2) if dice.random() < 0.93 else 0.5
+        if typist % 2 == 0:
+            parts.append((quits - 0.5, ring(2300, BELL, 0.6), 0.35))
+    return over_wire(room(mix(9.5, *parts), 0.6, 0.3))
+
+
+def office80_room_computer():
+    hum = sum(sine(f, 9) * a for f, a in ((60, 0.3), (120, 0.5), (400, 0.12), (803, 0.08)))
+    burst = shape(band(noise(0.16), 1200, 5000) + sine(1050, 0.16) * 0.4, 0.004, 0.02)
+    lines = [(1.0 + i * 0.2 + (1.4 if i > 11 else 0), burst, 0.6) for i in range(20)]
+    spin = shape(sine(slide(300, 620, 1.2), 1.2) + band(noise(1.2), 800, 3000) * 0.4, 0.2, 0.3)
+    return over_wire(mix(9, (0, hum + band(noise(9), 200, 2500) * 0.35, 0.3), (6.6, spin, 0.3), (8.0, spin[::-1], 0.3), *lines))
+
+
+def office80_room_archive():
+    step = mix(0.3, (0, decay(band(noise(0.2), 70, 900), 0.07), 1), (0.02, decay(band(noise(0.1), 1500, 4000), 0.02), 0.3))
+    walk = [(2.4 + i * 0.62, step, 0.12 * 1.33 ** i) for i in range(8)]
+    drawer = shape(band(noise(1.0), 200, 1800) * (1 + 0.4 * sine(38, 1.0)), 0.1, 0.05)
+    return over_wire(room(mix(9, (0.2, drawer, 0.35), (1.2, ring(170, METAL, 0.5), 0.6), *walk, (8.0, shape(band(noise(0.9), 500, 2400), 0.4, 0.45), 0.25)), 1.4, 0.45))
+
+
+def office80_room_here():
+    return over_wire(room(mix(7, (0.3, office80_buzzer(), 0.35), (2.6, mix(0.3, (0, decay(band(noise(0.2), 70, 700), 0.08), 1)), 0.6), (3.5, shape(band(noise(1.3), 500, 2200), 0.6, 0.6), 0.10)), 0.6, 0.3))
 
 
 SHORT = 0.7
