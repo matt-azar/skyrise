@@ -39,6 +39,8 @@ Graphics memory should stay under about 4.5 GB. Only one floor is loaded at a ti
 
 **Floors.** `data/floors/<id>.json` lists rooms, walls, props and lights. `tools/floor_generator.gd` checks it against `data/schema/` and writes `floors/<id>/generated.tscn`. `floors/<id>/floor.tscn` instances that scene and holds hand edits. `data/building.json` maps levels to floors, so several levels can share one floor and still remember their own state.
 
+**Storeys.** A tall floor is one scene over several levels, joined by stairs. The current level follows the player from storey to storey, and the elevator's rig moves to the storey that calls it while shut landing doors stand in at the others.
+
 **Using things.** An `Interactable` is anything you can look at and use. An `ActivityStation` also moves the camera to its view, takes over input and hands both back on exit. A `ScreenStation` adds a real interface drawn on an in-world screen, which stops drawing when nobody is using it.
 
 **Arcade.** `data/arcade.json` lists the machines. `ArcadeMachine` builds a cabinet or pinball table around an `ArcadeStation`, whose screen runs an `ArcadeGame`. The originals are Blackout (pinball), Moth Hour (shooter), Empty Avenue (racing), Night Watch (maze) and Dead Orbit (space debris). The other six are CC0 programs from the CHIP-8 Community Archive, run by `Chip8`. A stranger called IVY already holds the top scores on every original machine, which nothing explains.

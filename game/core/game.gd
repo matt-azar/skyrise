@@ -66,6 +66,11 @@ func quit() -> void:
 	get_tree().quit()
 
 
+func _physics_process(_delta: float) -> void:
+	if playing and elevator.destination == 0 and not elevator.passenger_in_cab():
+		floors.follow(player)
+
+
 ## Writes the save. Automated runs that measure or photograph never do.
 func store() -> void:
 	if not playing or Args.has("shots") or Args.has("bench"):
@@ -110,7 +115,7 @@ func _start() -> void:
 	var up := Vector3.UP * Building.elevation(level)
 	var at: Variant = saved.get("at")
 	if resumed and not saved.get("in_elevator", false) and at is Array and at.size() == 3:
-		player.place(Vector3(at[0], maxf(at[1], 0.0) + 0.02, at[2]) + up, saved.yaw, saved.pitch)
+		player.place(Vector3(at[0], maxf(at[1], Building.elevation(floors.base) - up.y) + 0.02, at[2]) + up, saved.yaw, saved.pitch)
 	elif not resumed and level == int(start.level):
 		player.place(Vector3(start.at[0], 0.02, start.at[1]) + up, deg_to_rad(start.yaw), 0.0)
 	else:

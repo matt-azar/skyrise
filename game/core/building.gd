@@ -36,10 +36,36 @@ static func stop_at(level: int) -> Dictionary:
 	return {}
 
 
+## The level of the lowest storey of the floor that a level belongs to.
+static func base_of(level: int) -> int:
+	return level - int(stop_at(level).get("storey", 0))
+
+
+## The stops of a floor's storeys, lowest first. A floor used in several places
+## gives the first of them.
+static func storeys(floor_id: String) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for stop: Dictionary in stops():
+		if stop.floor == floor_id and int(stop.get("storey", 0)) == result.size():
+			result.append(stop)
+	return result
+
+
+## How far a floor's storey is above its lowest one, in metres.
+static func lift(floor_id: String, storey: int) -> float:
+	var found := storeys(floor_id)
+	if storey <= 0 or storey >= found.size():
+		return 0.0
+	return elevation(int(found[storey].level)) - elevation(int(found[0].level))
+
+
 ## Height of a level's floor above the street, in metres.
 static func elevation(level: int) -> float:
 	if level <= 1:
 		return 0.0
+	var stop := stop_at(level)
+	if stop.has("lift"):
+		return elevation(base_of(level)) + float(stop.lift)
 	return float(data().lobby_height) + (level - 2) * float(data().storey_height)
 
 

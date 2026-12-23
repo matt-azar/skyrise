@@ -1,7 +1,8 @@
 extends Node
 ## Saves a picture from each fixed view in data/views.json, then quits.
 ## Use through scripts/shots. With --note=ID it takes that dev note's view instead,
-## and with --only=TEXT just the views with that in their name.
+## and with --only=TEXT just the views with that in their name. --draft is quick
+## and rough, for checking a layout without a graphics card.
 
 const SETTLE_FRAMES := 20
 const REFLECTION_FRAMES := 120 # Reflection probes draw one at a time after a floor loads.
@@ -20,7 +21,7 @@ func _ready() -> void:
 	camera.fov = 75.0
 	add_child(camera)
 	camera.make_current()
-	await _frames(REFLECTION_FRAMES)
+	await _frames(4 if Args.has("draft") else REFLECTION_FRAMES)
 	var failures := 0
 	var taken := 0
 	var views: Array = Building.read_json("res://data/views.json").shots
@@ -36,7 +37,7 @@ func _ready() -> void:
 		elif game.floors.level != level:
 			await game.floors.load_floor(level)
 			game.elevator.place_at(level)
-			await _frames(REFLECTION_FRAMES)
+			await _frames(4 if Args.has("draft") else REFLECTION_FRAMES)
 		if view.get("elevator_open", false):
 			game.elevator.open_doors()
 			while not game.elevator.is_open():
@@ -50,7 +51,7 @@ func _ready() -> void:
 				station.use(game.player)
 				await get_tree().create_timer(1.5).timeout
 			camera.global_transform = station.view.global_transform
-		await _frames(SETTLE_FRAMES)
+		await _frames(3 if Args.has("draft") else SETTLE_FRAMES)
 		await RenderingServer.frame_post_draw
 		var path := directory.path_join(String(view.name) + ".png")
 		var error := get_viewport().get_texture().get_image().save_png(path)
