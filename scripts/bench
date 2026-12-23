@@ -7,4 +7,5 @@ source "$(dirname "$(readlink -f "$0")")/common.sh"
 isolate
 import_project
 out="$(realpath -m "${1:-$root/out/bench.json}")"
+mkdir -p "$root/out" && touch "$root/out/.gdignore" # Keeps Godot from importing results.
 "$root/scripts/offscreen" "$godot" --path "$root" --resolution 1920x1080 ${SKYRISE_GPU:+--gpu-index "$SKYRISE_GPU"} -- --new --bench="$out"
