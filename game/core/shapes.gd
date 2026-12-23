@@ -121,7 +121,7 @@ static func _triangle(tool: SurfaceTool, corners: Array[Vector3], normals: Array
 	if face.length_squared() < 1e-14:
 		return
 	# Godot's front faces wind clockwise.
-	var order: Array[int] = [0, 1, 2] if face.dot(normals[0] + normals[1] + normals[2]) < 0.0 else [0, 2, 1]
-	for i: int in order:
+	var flip := face.dot(normals[0] + normals[1] + normals[2]) >= 0.0
+	for i: int in ([0, 2, 1] if flip else [0, 1, 2]):
 		tool.set_normal(normals[i])
 		tool.add_vertex(corners[i])

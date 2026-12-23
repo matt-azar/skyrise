@@ -21,6 +21,7 @@ const BASEBOARD := Vector2(0.09, 0.012) # Height, and depth out from the wall.
 const FRAME := Vector2(0.05, 0.09) # Width and depth of a window's bars.
 const WIDE_WINDOW := 2.0 # Wider windows get a bar down the middle.
 const MERGED_TEXEL := 0.05 # Lightmap detail for merged props, in metres.
+const NOTHING := "none" # The material of a part that is solid but unseen.
 const SILL := Vector2(0.03, 0.05) # Height, and depth out from the wall.
 
 var problems := PackedStringArray()
@@ -57,7 +58,7 @@ func write_all() -> PackedStringArray:
 func _remove_old_props() -> void:
 	for file: String in DirAccess.get_files_at(PROP_SCENES):
 		var prop: Dictionary = _props.get(file.get_basename(), {})
-		if file.get_extension() == "tscn" and not prop.has("boxes"):
+		if file.get_extension() == "tscn" and (prop.is_empty() or prop.has("scene")):
 			DirAccess.remove_absolute(PROP_SCENES + file)
 
 
@@ -117,6 +118,9 @@ func _load_props() -> void:
 				problems.append("%s: there is already a prop called %s" % [file, kind])
 			_props[kind] = more[kind]
 	for kind: String in _props:
+		for model: Dictionary in _props[kind].get("models", []):
+			if not ResourceLoader.exists(model.scene):
+				problems.append("props: %s: no model at %s" % [kind, model.scene])
 		var script: String = _props[kind].get("script", "")
 		if not script.is_empty() and not ResourceLoader.exists(script):
 			problems.append("props: %s: no script at %s" % [kind, script])
@@ -173,7 +177,7 @@ func _check_wall(where: String, wall: Dictionary, default_height: float) -> void
 
 
 func _check_material(where: String, id: String) -> void:
-	if not id.begins_with("#") and not ResourceLoader.exists(Blocks.MATERIAL_DIR + id + ".tres"):
+	if id != NOTHING and not id.begins_with("#") and not ResourceLoader.exists(Blocks.MATERIAL_DIR + id + ".tres"):
 		problems.append("%s: no material called %s" % [where, id])
 
 
@@ -188,11 +192,30 @@ func _build_prop(kind: String, prop: Dictionary) -> Node3D:
 		_part(root, "Box%d" % number, box)
 	if prop.get("merge", false):
 		_merge(root, kind)
+	for model: Dictionary in prop.get("models", []):
+		_add_model(root, model)
 	if prop.has("node"):
 		var node := _instance(prop.node.scene)
 		node.position = _vector(prop.node.at)
 		root.add_child(node)
 	return root
+
+
+## Adds a downloaded model. Some come as a set, and `only` picks from it.
+func _add_model(root: Node3D, model: Dictionary) -> void:
+	var node := _instance(model.scene)
+	node.name = String(model.scene).get_file().get_basename().to_pascal_case() + str(root.get_child_count())
+	node.position = _vector(model.at)
+	node.rotation_degrees = _vector(model.get("turn", [0, 0, 0]))
+	node.scale = Vector3.ONE * float(model.get("scale", 1.0))
+	root.add_child(node)
+	if model.has("only"):
+		root.set_editable_instance(node, true)
+		for part: Node in node.get_children():
+			(part as Node3D).visible = part.name in model.only
+		for id: String in model.only:
+			if not node.has_node(id):
+				problems.append("%s: no part called %s" % [model.scene, id])
 
 
 ## Turns all of a prop's meshes into one, with a surface for each material. Props
@@ -511,7 +534,9 @@ func _part(root: Node3D, id: String, part: Dictionary) -> void:
 	var solid: bool = part.get("solid", true)
 	var first := root.get_child_count()
 	var shape: String = part.get("shape", "box")
-	if shape in ["lathe", "sphere", "tube", "prism"]:
+	if part.material == NOTHING:
+		pass
+	elif shape in ["lathe", "sphere", "tube", "prism"]:
 		_mesh(root, id, "%s %s %s %s" % [shape, size, part.get("points", []), part.material], at,
 				_turned_mesh.bind(shape, part, size))
 	elif part.get("shape", "box") == "cylinder":

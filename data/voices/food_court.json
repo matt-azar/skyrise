@@ -1,0 +1,19 @@
+{
+  "lines": {
+    "order_57": { "voice": "af_nicole", "effect": "speaker", "text": "Number fifty-seven. Your order has been ready for some time." },
+    "order_58": { "voice": "af_nicole", "effect": "speaker", "text": "Number fifty-eight. Order fifty-eight." },
+    "order_59": { "voice": "af_nicole", "effect": "speaker", "text": "Fifty-nine. Your food is on the shelf." },
+    "order_60": { "voice": "af_nicole", "effect": "speaker", "text": "Number sixty. Come and get it, sixty." },
+    "order_61": { "voice": "af_nicole", "effect": "speaker", "text": "Sixty-one. Number sixty-one." },
+    "order_62": { "voice": "af_nicole", "effect": "speaker", "text": "Sixty-two. It is hot, so mind your fingers." },
+    "order_63": { "voice": "af_nicole", "effect": "speaker", "text": "Number sixty-three. We made it the way you like it." },
+    "order_64": { "voice": "af_nicole", "effect": "speaker", "text": "Sixty-four. Thank you for coming back." },
+    "order_65": { "voice": "af_nicole", "effect": "speaker", "text": "Sixty-five. You must be hungry." },
+    "order_66": { "voice": "af_nicole", "effect": "speaker", "text": "Number sixty-six. You are the only one here, sixty-six." },
+    "cleanup": { "voice": "am_michael", "effect": "speaker", "text": "Cleanup by the soda machine, please. Cleanup by the soda machine." },
+    "lost_child": { "voice": "am_michael", "effect": "speaker", "text": "Attention, shoppers. We have found a child. If you have lost a child, please come to the ice cream counter." },
+    "closing": { "voice": "am_michael", "effect": "speaker", "text": "The food court will be closing in ten minutes. The food court will not be closing." },
+    "special": { "voice": "am_michael", "effect": "speaker", "text": "Today's special is the same as yesterday's special. Thank you for asking." },
+    "answer": { "voice": "bf_emma", "effect": "far", "speed": 0.85, "text": "Thank you. We heard you the first time." }
+  }
+}

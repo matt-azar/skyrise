@@ -4,7 +4,7 @@ Read [docs/design.md](docs/design.md) first. The game is Godot 4.7, Forward+, in
 
 ## Rules
 
-- **This repository is public.** Only CC0 assets and our own work go in it. Add a line to `docs/assets.csv` in the same commit as any asset. Never add Fab, Megascans or other restricted files.
+- **This repository is public.** Only assets that may be redistributed (CC0, or fonts under an open licence) and our own work go in it. Add a line to `docs/assets.csv` in the same commit as any asset. Never add Fab, Megascans or other restricted files.
 - Matt plays and approves each milestone before the next one starts.
 - The target is dellpc: GTX 1660 Ti (6 GB, no ray tracing hardware), Core i7-9750H. High must hold 60 fps at 1080p.
 - Story can add things. It must never block a floor, an elevator stop or an activity.
@@ -34,6 +34,8 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - Other shapes are `lathe` (spun outline), `sphere`, `tube` (bar along a path) and `prism` (cut-out outline). A material can also be plain paint written in place, such as `"#a03020 r0.3 m1 g2"`: roughness, metal and glow.
 - A prop's `script` adds moving and usable parts to its boxes. In floor data, `set` gives one copy its own exported values.
 - A room's `slope` ramps its floor down, for raked seating or a sunken end. Props stand on the ramp by themselves. Walls beside it need a `bottom` below 0.
+- A prop's `models` places downloaded models beside its boxes, with `at`, `turn`, `scale` and `only` (one node of the file). The material `"none"` makes a box solid but unseen, for the shape of a model.
+- `tools/floor_kit.py` has short names for writing a floor's data from Python. `tools/assets/get.py` fetches one texture or model and records it.
 - Plan coordinates are `[x, z]` in meters. +x is east, +z is south, and the elevator cab is at `[0, 0]`. Every floor leaves the same elevator opening in its wall at z = 1.3.
 
 ## City
@@ -48,6 +50,10 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - New activities extend `ActivityStation`, or `ScreenStation` if they have an interface on a screen. Don't write separate camera or input handling.
 - Things whose state should be remembered join the `persist` group and provide `capture()` and `restore(state)`.
 - `Hands.of(player).take(held)` gives the player something to carry. F uses it, Q puts it down, and other things can ask `Hands.has(self, "id")`. `Captions` shows subtitles and numbered answers.
+- A prop's script extends `Prop`, which makes parts, lamps, sounds and words. `handle("Open", size, at, action)` is something to use, and `station(...)` holds the camera and sends keys to its `pressed` signal. Call `remember()` and write `capture()` and `restore(state)` to keep its state.
+- `game/props/` has parts for any floor: `hinged.gd` (cupboards, fridges, ovens), `tap.gd` and `waste_bin.gd`.
+- `Hands` items with `data["water"]` can be filled at a tap.
+- `Lettering` names the fonts in `art/fonts/`. Use them for signs, not for the game's own interface.
 - Give every variable, argument and return value a type. Tabs for indentation.
 
 ## Sound
@@ -55,6 +61,13 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - `Sounds.play(node, "door_open")` plays a file from `art/sounds/` with the echo of the room. Names starting with `loop_` repeat.
 - `game/core/ambience.gd` plays the vents, the city and footsteps on every floor, from the floor's rooms. Add new soft floor materials to its `SOFT_FLOORS`.
 - `tools/assets/fetch.py` lists where each recording comes from and how it is cut.
+
+- `tools/audio/sounds.py` makes the sounds that aren't recordings. Add a function named after the file.
+
+## Voices and notes
+
+- `Voice.add_to(node).speak("food_court/order_58")` says a line from `data/voices/<file>.json` with a subtitle. `tools/audio/voices.py` records new and changed lines with a free synthetic voice. Commit `art/voices/` with the data. A line without a recording still shows its subtitle.
+- Letters, signs and forms are in `data/documents/<file>.json`. Put the prop kind `document` on a floor with `"set": {"text": "food_court/inspection"}`, and `standing` for one on a wall. Styles and blocks are at the top of `game/stations/document_page.gd`.
 
 ## Magazines
 

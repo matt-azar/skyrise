@@ -65,3 +65,46 @@ game/arcade/roms/down8.ch8,down8 (CHIP-8 game),https://github.com/JohnEarnest/ch
 game/arcade/roms/glitchghost.ch8,Glitch Ghost (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,Jackie Kircher,CC0
 game/arcade/roms/slipperyslope.ch8,Slippery Slope (CHIP-8 game),https://github.com/JohnEarnest/chip8Archive,John Earnest,CC0
 game/city/generated/,City meshes made from data/city,Made for Skyrise,Skyrise,Own work
+art/textures/terrazzo/,Terrazzo009,https://ambientcg.com/view?id=Terrazzo009,Lennart Demes,CC0
+art/textures/tile_grid/,Tiles133A,https://ambientcg.com/view?id=Tiles133A,Lennart Demes,CC0
+art/models/CashRegister_01/,CashRegister_01,https://polyhaven.com/a/CashRegister_01,Joe Seabuhr,CC0
+art/models/CoffeeCart_01/,CoffeeCart_01,https://polyhaven.com/a/CoffeeCart_01,Joe Seabuhr,CC0
+art/models/croissant/,croissant,https://polyhaven.com/a/croissant,Greg Zaal and Dario Barresi,CC0
+art/models/carrot_cake/,carrot_cake,https://polyhaven.com/a/carrot_cake,Greg Zaal and James Ray Cock,CC0
+art/models/metal_stool_01/,metal_stool_01,https://polyhaven.com/a/metal_stool_01,Ulan Cabanilla,CC0
+art/models/potted_plant_02/,potted_plant_02,https://polyhaven.com/a/potted_plant_02,Rico Cilliers,CC0
+art/models/food_apple_01/,food_apple_01,https://polyhaven.com/a/food_apple_01,Oliver Harries,CC0
+art/models/plastic_monobloc_chair_01/,plastic_monobloc_chair_01,https://polyhaven.com/a/plastic_monobloc_chair_01,Kuutti Siitonen,CC0
+art/models/television_02/,television_02,https://polyhaven.com/a/television_02,Benny Weimer,CC0
+art/fonts/deco.ttf,Limelight,https://fonts.google.com/specimen/Limelight,Nicole Fally,SIL OFL 1.1
+art/fonts/neon.ttf,Monoton,https://fonts.google.com/specimen/Monoton,Vernon Adams,SIL OFL 1.1
+art/fonts/terminal.ttf,VT323,https://fonts.google.com/specimen/VT323,Peter Hull,SIL OFL 1.1
+art/fonts/typed.ttf,Special Elite,https://fonts.google.com/specimen/Special+Elite,Astigmatic,Apache 2.0
+art/fonts/bold.ttf,Bebas Neue,https://fonts.google.com/specimen/Bebas+Neue,Ryoichi Tsunekawa,SIL OFL 1.1
+art/fonts/script.ttf,Pacifico,https://fonts.google.com/specimen/Pacifico,Vernon Adams,SIL OFL 1.1
+art/fonts/hand.ttf,Caveat,https://fonts.google.com/specimen/Caveat,Impallari Type,SIL OFL 1.1
+art/fonts/serif*.ttf,Old Standard TT,https://fonts.google.com/specimen/Old+Standard+TT,Alexey Kryukov,SIL OFL 1.1
+art/fonts/masthead.ttf,UnifrakturCook,https://fonts.google.com/specimen/UnifrakturCook,j. 'mach' wust,SIL OFL 1.1
+art/fonts/round.ttf,Righteous,https://fonts.google.com/specimen/Righteous,Astigmatic,SIL OFL 1.1
+art/fonts/sign*.ttf,Barlow Condensed,https://fonts.google.com/specimen/Barlow+Condensed,Jeremy Tribby,SIL OFL 1.1
+art/sounds/bite.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/breaker.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/camera_flash.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/click.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/crack.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gumball.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/ice_drop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_freezer.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_muzak.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_ride.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_sizzle.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_soda.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_water_tap.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/order_bell.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/pager_buzz.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/printer.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/right.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/slurp.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/splat.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/wrong.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/voices/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work

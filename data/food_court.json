@@ -1,0 +1,42 @@
+{
+  "first_number": 58,
+  "last_number": 66,
+  "stalls": [
+    { "id": "noodles", "name": "LONG NOODLE", "color": "#e8503a", "dishes": [
+      { "id": "soup", "name": "Long noodle soup", "note": "One noodle. It is very long.", "price": 8.75 },
+      { "id": "dumplings", "name": "Dumplings, six", "note": "Counted twice.", "price": 6.5 },
+      { "id": "rice", "name": "Fried rice", "note": "With egg and peas.", "price": 7.25 } ] },
+    { "id": "pizza", "name": "SLICE OF NIGHT", "color": "#f0b040", "dishes": [
+      { "id": "slice", "name": "Plain slice", "note": "Cheese, sauce, silence.", "price": 3.5 },
+      { "id": "midnight", "name": "Midnight slice", "note": "Black olives, all of them.", "price": 4.25 },
+      { "id": "knots", "name": "Garlic knots", "note": "Best shared.", "price": 4 } ] },
+    { "id": "burgers", "name": "PATTY'S", "color": "#58b8d8", "dishes": [
+      { "id": "burger", "name": "The Patty", "note": "Named after someone.", "price": 7.5 },
+      { "id": "double", "name": "The Other Patty", "note": "Also named after someone.", "price": 9.5 },
+      { "id": "fries", "name": "Fries", "note": "Still hot. Always still hot.", "price": 3.25 } ] },
+    { "id": "sweets", "name": "COLD FRONT", "color": "#f088b8", "dishes": [
+      { "id": "sundae", "name": "Weather sundae", "note": "Changeable.", "price": 6 },
+      { "id": "croissant", "name": "Croissant", "note": "Baked this morning. By whom?", "price": 3.75 },
+      { "id": "cake", "name": "Carrot cake", "note": "A whole small one.", "price": 5.5 } ] }
+  ],
+  "fortunes": [
+    "The elevator remembers you.",
+    "You will find what you are looking for on a floor with no button.",
+    "A quiet table is being held in your name.",
+    "Someone will thank you for something you have not done yet.",
+    "Do not count the chairs twice.",
+    "Your lucky numbers are 4, 12, 57 and 57.",
+    "You are early. Everyone else is very late.",
+    "The person who wrote this can see the park from here."
+  ],
+  "sodas": [
+    { "name": "Comet Cola", "color": "#2a120a" },
+    { "name": "Orange Static", "color": "#f07010" },
+    { "name": "Lime Signal", "color": "#8ed030" },
+    { "name": "Cherry Vesper", "color": "#b01030" },
+    { "name": "Root No. 9", "color": "#4a2410" },
+    { "name": "Blue Hour", "color": "#2858d0" },
+    { "name": "Plain water", "color": "#c8dce4" },
+    { "name": "Unlabeled", "color": "#d8ffe8" }
+  ]
+}

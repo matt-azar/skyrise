@@ -79,21 +79,25 @@ func discard() -> void:
 		gone.queue_free()
 
 
-## Drops the item in front of the player.
+## Sets the item down on the table or shelf the player looks at, or drops it.
 func put_down() -> Dropped:
 	var floors := get_tree().root.find_children("*", "FloorManager", true, false)
 	if item == null or floors.is_empty() or (floors[0] as FloorManager).floor_root == null:
 		return null
-	var start := global_position - global_basis.z * 0.45 - Vector3.UP * 0.15
-	# Not through a wall.
-	var query := PhysicsRayQueryParameters3D.create(global_position, start - global_basis.z * 0.2, 1, [_player.get_rid()])
+	var ahead := -global_basis.z
+	var query := PhysicsRayQueryParameters3D.create(
+			global_position, global_position + ahead * Player.REACH, 1, [_player.get_rid()])
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
-	if not hit.is_empty():
-		start = global_position.lerp(hit.position, 0.5)
 	var dropped := Dropped.new(give())
 	(floors[0] as FloorManager).floor_root.add_child(dropped)
+	var start := global_position + ahead * 0.45 - Vector3.UP * 0.15
+	if not hit.is_empty() and (hit.normal as Vector3).y > 0.8:
+		start = hit.position + Vector3.UP * 0.005
+	else:
+		if not hit.is_empty(): # Not through a wall.
+			start = global_position.lerp(hit.position, 0.5)
+		dropped.linear_velocity = ahead * 0.8 + _player.velocity
 	dropped.global_transform = Transform3D(Basis(Vector3.UP, _player.yaw), start)
-	dropped.linear_velocity = -global_basis.z * 0.8 + _player.velocity
 	return dropped
 
 

@@ -129,6 +129,7 @@
       ]
     },
     "sofa": {"scene": "res://game/props/sofa.tscn"},
+    "document": {"scene": "res://game/props/document.tscn"},
     "low_table": {"scene": "res://game/props/coffee_table.tscn"},
     "meeting_table": {
       "merge": true,

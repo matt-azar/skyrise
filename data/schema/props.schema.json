@@ -40,7 +40,8 @@
                   "description": "Middle of the box's underside."
                 },
                 "material": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "A file in art/materials, paint such as '#a03020 r0.3', or 'none' for a solid part nobody sees."
                 },
                 "solid": {
                   "type": "boolean"
@@ -78,6 +79,39 @@
                 "sides": {
                   "type": "integer",
                   "minimum": 3
+                }
+              }
+            }
+          },
+          "models": {
+            "type": "array",
+            "description": "Downloaded models that are part of the prop.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "scene",
+                "at"
+              ],
+              "properties": {
+                "scene": {
+                  "type": "string"
+                },
+                "at": {
+                  "$ref": "#/$defs/vector"
+                },
+                "turn": {
+                  "$ref": "#/$defs/vector"
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "only": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "The parts to show, for models that are a set."
                 }
               }
             }
