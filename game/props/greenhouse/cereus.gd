@@ -89,7 +89,7 @@ func _process(delta: float) -> void:
 	_patience -= delta
 	_show()
 	if before < 0.18 and open >= 0.18:
-		sound("greenhouse_bloom", FLOWER, -14.0)
+		sound("greenhouse_queen_bloom", FLOWER, -14.0)
 		_last_bloom = Garden.of(self).visits
 		fact("greenhouse_cereus")
 	if before < 0.72 and open >= 0.72 and away() < 4.5:

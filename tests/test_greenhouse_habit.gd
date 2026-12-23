@@ -170,6 +170,17 @@ func test_greenhouse_habit_tea() -> void:
 	Engine.time_scale = 8.0
 	_handle(cart, "Light the burner").use(game.player)
 	check(not cart.lit, "it lit under an empty kettle")
+	var can := Held.new(&"greenhouse_can", "Watering can")
+	can.data = {"water": 1.0}
+	Hands.of(game.player).take(can)
+	cart.call(&"_refresh")
+	_handle(cart, "Fill the kettle from the can").use(game.player)
+	check(cart.water and float(can.data.water) < 1.0, "the can filled nothing")
+	Hands.of(game.player).discard()
+	Hands.of(game.player).take(GreenhouseTea.leaves("blend"))
+	cart.water = false
+	await get_tree().process_frame
+	cart.call(&"_refresh")
 	await use(_handle(cart, "Fill the kettle"), "the kettle")
 	await wait_until(func() -> bool: return cart.water and not cart.get(&"_busy"), 4.0, "the kettle to fill")
 	await use(_handle(cart, "Light the burner"), "the burner")

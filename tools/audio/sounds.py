@@ -178,7 +178,7 @@ def greenhouse_phone():
     return band(room(band(x, 180, 1300), 0.5, 0.5, 900, tail=False), 180, 900, 3)
 
 
-def greenhouse_bloom():
+def greenhouse_queen_bloom():
     """A flower deciding to open: soft breath with a chord inside it."""
     t = times(7)
     x = band(noise(7), 500, 2400) * 0.05
@@ -192,12 +192,12 @@ def greenhouse_pick():
                (0.2, decay(band(noise(0.05), 1600, 6000), 0.018), 0.6))
 
 
-def greenhouse_match():
+def greenhouse_tea_match():
     strike = shape(band(noise(0.35), 1500, 8000) * (0.4 + 0.6 * np.abs(band(noise(0.35), high=40) * 8)), 0.01, 0.12)
     return mix(1.4, (0, strike, 0.6), (0.22, decay(band(noise(1.0), 200, 2600), 0.6, 0.06), 0.8), (0.24, decay(band(noise(0.2), 60, 300), 0.12), 0.7))
 
 
-def greenhouse_pour():
+def greenhouse_tea_pour():
     """Water into a small vessel, which sounds higher as it fills."""
     n = 2.4
     x = band(noise(n), 900, 6000) * 0.22
@@ -208,7 +208,7 @@ def greenhouse_pour():
     return room(shape(x, 0.12, 0.3), 0.4, 0.15)
 
 
-def greenhouse_clink():
+def greenhouse_tea_clink():
     return mix(0.6, (0, ring(2650, GLASS, 0.4), 0.6), (0.045, ring(3150, GLASS, 0.3), 0.3), (0, decay(band(noise(0.04), 400, 2500), 0.015), 0.4))
 
 

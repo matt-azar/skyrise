@@ -7,7 +7,7 @@ const TOP := 0.82
 const BOIL := 14.0
 const STEEP := 12.0
 const SERVES := 3
-const CAN := "greenhouse_can"
+const CAN := &"greenhouse_can"
 const KETTLE := Vector3(-0.3, TOP + 0.155, -0.06)
 const POT := Vector3(0.02, TOP, -0.06)
 const JUG := Vector3(-0.41, TOP, 0.16)
@@ -64,7 +64,7 @@ func _ready() -> void:
 	other.rotation.y = 2.4
 	add_child(other)
 	handle("Touch the other cup", Vector3(0.14, 0.12, 0.14), OTHER + Vector3(0, 0.05, 0), func(_player: Player) -> void:
-		sound("greenhouse_clink", OTHER, -16.0, 1.1)
+		sound("greenhouse_tea_clink", OTHER, -16.0, 1.1)
 		Captions.say(self, WARM[(Garden.of(self).visits - 1) % WARM.size()]))
 	sign_words(Vector3(0.2, TOP + 0.0615, -0.208), 14.0, [["Tea at any hour", 0.027, 0.016], ["Pick your own. Leave the second cup.", 0.0155, -0.019]], Color("1f3d30"))
 	_stream = cylinder(0.0035, 0.1, Vector3.ZERO, "#cfe0e4 r0.05 a0.6")
@@ -122,7 +122,7 @@ func _refresh(always := false) -> void:
 	if not always and away() > 3.5:
 		return
 	var held := Hands.carried(self)
-	var can := held != null and String(held.id).begins_with(CAN)
+	var can := _full_can(held)
 	if not water:
 		_on_kettle.prompt = "Fill the kettle from the can" if can else "Fill the kettle"
 	elif heat > 0.8 and not leaves.is_empty() and brewed == 0:
@@ -150,8 +150,9 @@ func _use_kettle(_player: Player) -> void:
 		return
 	var held := Hands.carried(self)
 	if not water:
-		if held != null and String(held.id).begins_with(CAN):
-			sound("greenhouse_pour", KETTLE, -8.0)
+		if _full_can(held):
+			held.data["water"] = maxf(float(held.data.water) - 0.15, 0.0)
+			sound("greenhouse_tea_pour", KETTLE, -8.0)
 			_fill()
 		else:
 			_use_jug(null)
@@ -170,6 +171,10 @@ func _use_kettle(_player: Player) -> void:
 		Captions.say(self, "It is getting there.")
 	else:
 		Captions.say(self, "Cold. It could use a flame.")
+
+
+func _full_can(held: Held) -> bool:
+	return held != null and held.id == CAN and float(held.data.get("water", 0.0)) > 0.01
 
 
 func _use_jug(_player: Player) -> void:
@@ -194,7 +199,7 @@ func _use_burner(_player: Player) -> void:
 		Captions.say(self, "The kettle is empty. Water first.")
 		return
 	lit = not lit
-	sound("greenhouse_match" if lit else "click", KETTLE - Vector3(0, 0.1, 0), -10.0)
+	sound("greenhouse_tea_match" if lit else "click", KETTLE - Vector3(0, 0.1, 0), -10.0)
 	_show_flame()
 	set_process(true)
 	_refresh(true)
@@ -226,7 +231,7 @@ func _use_pot(player: Player) -> void:
 	elif GreenhouseTea.is_tea(held):
 		leaves = String(held.id).get_slice(":", 1)
 		Hands.of(player).discard()
-		sound("greenhouse_clink", POT, -14.0, 0.8)
+		sound("greenhouse_tea_clink", POT, -14.0, 0.8)
 		var lid := _pot.get_child(1) as Node3D
 		var tween := create_tween().set_trans(Tween.TRANS_SINE)
 		tween.tween_property(lid, "position:y", 0.2, 0.2)
@@ -242,7 +247,7 @@ func _use_cup(player: Player) -> void:
 	if _busy:
 		return
 	var hands := Hands.of(player)
-	sound("greenhouse_clink", YOURS, -12.0)
+	sound("greenhouse_tea_clink", YOURS, -12.0)
 	if has_cup:
 		has_cup = false
 		hands.take(GreenhouseTea.cup(cup_kind, cup_sips, cup_weak))
@@ -277,7 +282,7 @@ func _pour(vessel: Node3D, home: Vector3, over: Vector3, tilt: float, from: Vect
 	tween.tween_property(vessel, "rotation:z", tilt, 0.3)
 	tween.parallel().tween_property(vessel, "position", over, 0.3)
 	tween.tween_callback(func() -> void:
-		sound("greenhouse_pour", from, -8.0)
+		sound("greenhouse_tea_pour", from, -8.0)
 		(_stream.mesh as CylinderMesh).height = drop
 		_stream.position = from - Vector3(0, drop / 2.0, 0)
 		_stream.visible = true)
@@ -287,7 +292,7 @@ func _pour(vessel: Node3D, home: Vector3, over: Vector3, tilt: float, from: Vect
 	tween.tween_property(vessel, "position", home, 0.4)
 	tween.tween_callback(func() -> void:
 		_busy = false
-		sound("greenhouse_clink", home, -18.0, 0.6)
+		sound("greenhouse_tea_clink", home, -18.0, 0.6)
 		_refresh(true))
 
 
@@ -322,6 +327,9 @@ func _make_kettle() -> void:
 	_spout.preprocess = 0.0
 	_kettle.add_child(_spout)
 	_on_kettle = handle("", Vector3(0.25, 0.22, 0.23), KETTLE + Vector3(0.02, 0.105, 0.0), _use_kettle)
+	_on_kettle.set_meta(&"greenhouse_water", func(_player: Player) -> void: # What F does with the watering can.
+		if not water and not _busy:
+			_fill())
 
 
 func _make_pot() -> void:
