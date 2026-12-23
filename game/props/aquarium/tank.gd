@@ -8,6 +8,7 @@ extends Prop
 signal lights_changed(mode: StringName)
 signal fed(food: StringName)
 signal startled(at: Vector3)
+signal waves_changed(on: bool)
 
 const GROUP := &"tanks"
 const MODES: Array[StringName] = [&"day", &"dusk", &"moon", &"black", &"off"]
@@ -53,6 +54,8 @@ var brightness := 1.0
 var morsels: Array[Morsel] = []
 ## False while nobody can see the tank.
 var awake := true
+## False while the wave machine is off: the water stands still.
+var waves := true
 
 var _materials: Array[ShaderMaterial] = []
 var _lamps: Array[OmniLight3D] = []
@@ -135,7 +138,7 @@ func adopt(result: ShaderMaterial) -> void:
 	result.set_shader_parameter(&"hollow_max", origin + hollow.end)
 	result.set_shader_parameter(&"water_color", Color(String(facts.color)))
 	result.set_shader_parameter(&"murk", float(facts.murk))
-	result.set_shader_parameter(&"caustics", float(facts.caustics))
+	result.set_shader_parameter(&"caustics", float(facts.caustics) if waves else 0.0)
 	result.set_shader_parameter(&"gloom", float(facts.get("gloom", 0.0)))
 	_materials.append(result)
 	_light(result, _look)
@@ -163,6 +166,22 @@ func set_lights(mode: StringName, instant := false) -> void:
 						lerpf(from[2], wanted[2], amount)]),
 				0.0, 1.0, FADE_SECONDS)
 	lights_changed.emit(mode)
+
+
+## Starts or stops the wave machine. Still water throws no moving light.
+func set_waves(on: bool, instant := false) -> void:
+	if waves == on:
+		return
+	waves = on
+	var full := float(facts.caustics)
+	var settle := func(amount: float) -> void:
+		for material: ShaderMaterial in _materials:
+			material.set_shader_parameter(&"caustics", full * amount)
+	if instant or not is_inside_tree():
+		settle.call(1.0 if on else 0.0)
+	else:
+		create_tween().tween_method(settle, 0.0 if on else 1.0, 1.0 if on else 0.0, 3.0)
+	waves_changed.emit(on)
 
 
 ## Moves a lamp under the water, such as the one on the diving bell. In the
