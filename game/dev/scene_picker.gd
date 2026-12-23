@@ -18,7 +18,8 @@ class Hit:
 	var title := ""
 	var about: Dictionary = {}
 
-const GROUPS := {"Rooms": "rooms", "Walls": "walls", "Props": "props", "Lights": "lights"}
+const GROUPS := {"Rooms": "rooms", "Walls": "walls", "Props": "props", "Lights": "lights",
+		"Wells": "wells", "Stairs": "stairs", "Landings": "landings", "Rails": "rails"}
 
 var game: Game
 
@@ -62,11 +63,18 @@ func pick(from: Vector3, direction: Vector3) -> Array[Hit]:
 func room_at(point: Vector3) -> String:
 	if game.floors.level == 0:
 		return ""
-	for room: Dictionary in _floor_data().get("rooms", []):
+	var data := _floor_data()
+	var found := ""
+	var highest := -INF
+	for room: Dictionary in data.get("rooms", []):
 		var rect: Array = room.rect
+		var ground := Building.elevation(game.floors.base) + Building.lift(data.id, room.get("storey", 0))
+		if room.has("storey") and ground > point.y + 0.5 or ground <= highest:
+			continue # On a storey above this point, or below one already found.
 		if point.x >= rect[0] and point.x <= rect[2] and point.z >= rect[1] and point.z <= rect[3]:
-			return room.id
-	return ""
+			found = room.id
+			highest = ground
+	return found
 
 
 func _nearer(a: Hit, b: Hit) -> bool:
