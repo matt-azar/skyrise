@@ -133,8 +133,91 @@ def loop_muzak():
     return band(echo_loop(x, 1.6, 0.35, 2600), 220, 4200)
 
 
+# Aquarium: keepers
+
+def aquarium_plop():
+    drop = sine(slide(260, 720, 0.09, 0.6), 0.09)
+    return room(mix(0.9, (0, decay(band(noise(0.25), 300, 2600), 0.14), 0.5), (0.03, decay(drop, 0.08), 0.9), (0.16, decay(sine(slide(380, 900, 0.07), 0.07), 0.06), 0.5),
+                    (0.27, decay(sine(slide(300, 640, 0.06), 0.06), 0.05), 0.3)), 0.7, 0.3, 2500)
+
+
+def aquarium_hatch():
+    return mix(0.7, (0, ring(410, METAL, 0.5), 0.5), (0.0, decay(band(noise(0.08), 300, 3000), 0.04), 0.7), (0.09, ring(560, METAL, 0.4), 0.35))
+
+
+def aquarium_chop():
+    return mix(0.3, (0, decay(band(noise(0.05), 1500, 7000), 0.015), 0.5), (0.012, ring(230, WOOD, 0.2), 1), (0.012, decay(band(noise(0.1), 200, 1500), 0.04), 0.5))
+
+
+def loop_aquarium_squeak():
+    t = times(2.4)
+    wander = 1 + 0.05 * np.sin(2 * np.pi * t * 5 / 1.6) + 0.02 * np.sin(2 * np.pi * t * 15 / 1.6)
+    x = sine(1450 * wander, 2.4) * 0.5 + sine(2900 * wander, 2.4) * 0.2 + sine(4350 * wander, 2.4) * 0.1
+    return seamless(x * (0.55 + 0.45 * sine(31.25, 2.4)) + band(noise(2.4), 1200, 6000) * 0.35, 0.8)
+
+
+def loop_aquarium_pump():
+    """One slow stroke every two seconds, with the motor under it."""
+    t = times(4)
+    x = np.sin(2 * np.pi * 50 * t) * 0.4 + np.sin(2 * np.pi * 100 * t) * 0.22 + np.sin(2 * np.pi * 150 * t) * 0.08
+    swish = seamless(band(noise(5), 250, 1400), 1.0)
+    x += swish * (0.35 + 0.35 * np.sin(2 * np.pi * 0.5 * t) ** 3)
+    for i in range(4):
+        x += mix(4, (i + 0.1, decay(band(noise(0.2), 60, 420), 0.13), 0.9 if i % 2 else 0.5), (i + 0.16, ring(190, METAL, 0.3), 0.06))
+    return x
+
+
+def loop_aquarium_hum():
+    """A water main on one note, 110 hertz, so three of them can make a chord."""
+    t = times(4)
+    x = sum(np.sin(2 * np.pi * 110 * n * t) * a for n, a in ((1, 1), (2, .5), (3, .28), (4, .12), (5, .08)))
+    x *= 1 + 0.12 * np.sin(2 * np.pi * 0.5 * t)
+    return x * 0.4 + seamless(band(noise(5), 180, 700), 1.0) * 0.12
+
+
+def aquarium_chord():
+    notes = [(0, 45, 1), (0.12, 57, .8), (0.24, 61, .7), (0.36, 64, .7), (0.5, 69, .5), (0.62, 73, .35)]
+    x = mix(3.2, *[(s, ring(hertz(n), [(1, 1, 2.4), (2, .35, 1.4), (3, .12, .8), (4.1, .05, .4)], 2.6), l) for s, n, l in notes])
+    return room(x, 1.6, 0.4, 3000)
+
+
+def aquarium_thunder():
+    x = band(noise(4.5), 25, 240) * np.interp(times(4.5), [0, .15, .5, 1.1, 1.5, 2.2, 4.5], [0, 1, .5, .85, .4, .5, 0])
+    return room(x * 1.0, 1.5, 0.4, 600)
+
+
+def aquarium_knock():
+    one = ring(145, [(1, 1, 0.5), (2.3, .6, .35), (3.9, .4, .25), (6.1, .2, .12)], 0.8)
+    return room(mix(1.5, (0, one, 1), (0.28, one, 0.8)), 1.2, 0.35, 1600)
+
+
+def aquarium_valve():
+    x = sine(slide(310, 420, 0.45), 0.45) * 0.3 + sine(slide(640, 830, 0.45), 0.45) * 0.2
+    return shape(x * (0.5 + 0.5 * sine(43, 0.45)) + band(noise(0.45), 500, 2600) * 0.3, 0.04, 0.2)
+
+
+def aquarium_dial():
+    ticks = [(0.12 + i * 0.075, decay(band(noise(0.03), 1200, 5000), 0.012), 0.7) for i in range(9)]
+    return mix(1.0, (0, decay(band(noise(0.1), 700, 3000), 0.08), 0.5), *ticks, (0.84, ring(900, METAL, 0.12), 0.4))
+
+
+def aquarium_ringing():
+    """What the caller hears: two rings, far away."""
+    one = shape((sine(440, 0.8) + sine(480, 0.8)) * 0.4, 0.02, 0.05)
+    return band(mix(3.4, (0, one, 1), (1.9, one, 1)), 300, 2800)
+
+
+def aquarium_phone_bell():
+    hits = [(i * 0.05, ring(1250 if i % 2 else 1570, METAL, 0.35), 0.35) for i in range(24)]
+    return room(mix(1.8, *hits), 0.8, 0.25)
+
+
+def aquarium_shutter():
+    return mix(0.2, (0, decay(band(noise(0.06), 700, 3500), 0.02), 1), (0.05, ring(700, METAL, 0.12), 0.35))
+
+
 SHORT = 0.7
-QUIET = {"loop_muzak": 0.5, "loop_freezer": 0.4}
+QUIET = {"loop_muzak": 0.5, "loop_freezer": 0.4, "loop_aquarium_hum": 0.4, "loop_aquarium_squeak": 0.4}
 
 
 def main():
