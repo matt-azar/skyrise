@@ -133,8 +133,147 @@ def loop_muzak():
     return band(echo_loop(x, 1.6, 0.35, 2600), 220, 4200)
 
 
+# Office 1986: computer
+
+def office80_term_key():
+    return mix(0.11, (0, decay(band(noise(0.04), 1800, 7500), 0.009), 1), (0.004, decay(sine(420, 0.05), 0.02), 0.5),
+               (0.055, decay(band(noise(0.04), 900, 4200), 0.012), 0.35))
+
+
+def office80_term_return():
+    return mix(0.2, (0, decay(band(noise(0.06), 900, 5000), 0.018), 1), (0.004, decay(sine(230, 0.08), 0.035), 0.8),
+               (0.09, decay(band(noise(0.05), 700, 3200), 0.018), 0.5))
+
+
+def office80_term_beep():
+    return shape(sine(780, 0.16) + 0.25 * sine(1560, 0.16), 0.004, 0.03)
+
+
+def office80_toggle():
+    return mix(0.14, (0, decay(band(noise(0.03), 2200, 9000), 0.006), 1), (0.012, ring(1900, METAL, 0.1), 0.5), (0.012, decay(sine(300, 0.05), 0.02), 0.6))
+
+
+def office80_panel_button():
+    return mix(0.2, (0, decay(band(noise(0.04), 500, 3000), 0.012), 1), (0.01, decay(sine(190, 0.06), 0.03), 0.8), (0.1, decay(band(noise(0.03), 900, 4000), 0.008), 0.4))
+
+
+def office80_cabinet_latch():
+    return room(mix(0.35, (0, decay(band(noise(0.06), 300, 2600), 0.03), 1), (0.03, ring(410, METAL, 0.3), 0.35), (0.11, decay(sine(95, 0.12), 0.07), 0.9)), 0.3, 0.1)
+
+
+def office80_tape_load():
+    """A pump starts, and two columns swallow a loop of tape each."""
+    air = band(noise(2.2), 300, 4500) * np.interp(times(2.2), [0, 0.3, 0.9, 1.6, 2.2], [0, 0.5, 1, 0.45, 0])
+    pump = sine(slide(60, 118, 2.2, 0.4), 2.2) * np.interp(times(2.2), [0, 0.2, 1.8, 2.2], [0, 0.6, 0.5, 0])
+    return mix(2.3, (0, air, 0.5), (0, pump, 0.4), (0.75, decay(band(noise(0.15), 120, 900), 0.08), 1.2), (1.05, decay(band(noise(0.15), 120, 900), 0.08), 1.1), (1.7, office80_panel_button(), 0.6))
+
+
+def loop_office80_tape_run():
+    """Vacuum, and reels that start and stop in jerks."""
+    length = 8.0
+    air = seamless(band(noise(length + 1), 500, 3800), 1.0) * 0.22
+    t = times(length)
+    hum = (np.sin(2 * np.pi * 60 * t) + 0.5 * np.sin(2 * np.pi * 120 * t)) * 0.1
+    jerks, at = [], 0.1
+    while at < length - 0.5:
+        long = dice.uniform(0.07, 0.3)
+        whir = shape(sine(slide(dice.uniform(170, 230), dice.uniform(320, 460), long), long) + 0.8 * band(noise(long), 700, 3000), 0.015, 0.03)
+        jerks += [(at, whir, 0.22), (at, decay(sine(110, 0.06), 0.03), 0.5), (at + long, decay(band(noise(0.05), 300, 1800), 0.02), 0.55)]
+        at += long + dice.choice([0.05, 0.09, 0.16, 0.42])
+    return air + hum + mix(length, *jerks)
+
+
+def loop_office80_tape_rewind():
+    t = times(3)
+    x = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((420, .5), (840, .3), (1261, .12), (120, .4)))
+    return x * (1 + 0.2 * np.sin(2 * np.pi * 14 * t)) * 0.4 + seamless(band(noise(3.5), 600, 5000), 0.5) * 0.5
+
+
+def loop_office80_tape_music():
+    """Hold music: a small electric organ, a long way down a telephone."""
+    tune = [(0, 67, 1.5), (1.5, 69, .5), (2, 71, 1), (3, 74, 2), (6, 72, 1), (7, 71, 1), (8, 69, 2), (10, 67, 1), (11, 64, 3), (15, 66, 1),
+            (16, 67, 1.5), (17.5, 69, .5), (18, 71, 1), (19, 76, 2), (22, 74, 1), (23, 71, 1), (24, 72, 2), (26, 69, 1), (27, 67, 4)]
+    chords = [(55, (59, 62)), (55, (59, 62)), (57, (60, 64)), (52, (55, 59)), (55, (59, 62)), (52, (55, 59)), (50, (54, 60)), (55, (59, 62)),
+              (55, (59, 62)), (55, (59, 62))]
+    notes = [(b, n, l * .95, .6) for b, n, l in tune]
+    back = []
+    for bar, (root, upper) in enumerate(chords[:10]):
+        back += [(bar * 3, root - 12, .9, .6)] + [(bar * 3 + k, n, .35, .3) for k in (1, 2) for n in upper]
+    x = play(organ, notes, 116, 33) + play(organ, [n for n in back if n[0] < 30], 116, 33)
+    t = np.arange(len(x)) / RATE
+    x = np.interp((t + 0.0016 * np.sin(2 * np.pi * 11 * t / t[-1])) % t[-1], t, x)
+    return band(np.tanh(x * 1.5), 350, 2800, 3)
+
+
+def loop_office80_tape_voices():
+    """A man dictating, through a wall, with the words worn off."""
+    length = 9.0
+    t = times(length)
+    out, at = silence(length), 0.3
+    while at < length - 1.6:
+        for _ in range(int(dice.integers(3, 8))):
+            long = dice.uniform(0.09, 0.24)
+            if at + long > length - 0.6:
+                break
+            pitch = dice.uniform(92, 128)
+            buzz = sum(sine(slide(pitch * k, pitch * k * dice.uniform(0.9, 1.05), long), long) / k for k in range(1, 12))
+            vowel = dice.uniform(320, 720)
+            out = out + mix(length, (at, shape(band(buzz, vowel * 0.8, vowel * 1.3) + 0.5 * band(buzz, 1000, 1500), 0.02, 0.04), dice.uniform(.6, 1)))
+            at += long + dice.uniform(0.01, 0.05)
+        at += dice.uniform(0.35, 1.0)
+    return band(out, 180, 1300) + 0.02 * band(noise(length), 400, 3000)
+
+
+def loop_office80_mainframe():
+    """Fans and transformers. Long enough not to be caught repeating."""
+    t = times(10)
+    x = sum(np.sin(2 * np.pi * f * t + f) * a for f, a in ((60, .8), (120, 1), (180, .35), (240, .4), (360, .2), (590.5, .05), (591.2, .05)))
+    x = x * (1 + 0.06 * np.sin(2 * np.pi * 0.3 * t))
+    return x * 0.3 + seamless(band(noise(11), 150, 2200), 1.0) * 0.55
+
+
+def loop_office80_printer():
+    """Eight lines a second: a hammer bank, then a step of the paper."""
+    parts = []
+    for i in range(16):
+        at = i / 8
+        long = dice.uniform(0.05, 0.085)
+        bank = band(noise(long), 900, 6500) * (0.55 + 0.45 * np.sign(sine(620, long)))
+        parts += [(at, shape(bank, 0.002, 0.012), dice.uniform(0.7, 1.0)), (at + 0.09, decay(sine(150, 0.03), 0.02), 0.8), (at + 0.09, decay(band(noise(0.03), 1500, 5000), 0.012), 0.5)]
+    t = times(2)
+    return mix(2, *parts) + 0.12 * np.sin(2 * np.pi * 120 * t)
+
+
+def office80_form_feed():
+    return mix(0.7, (0, shape(band(noise(0.45), 700, 5000) * (0.6 + 0.4 * np.sign(sine(46, 0.45))), 0.03, 0.05), 0.7), (0.47, decay(sine(120, 0.08), 0.04), 1), (0.47, decay(band(noise(0.08), 400, 2500), 0.03), 0.8))
+
+
+def office80_tear():
+    x = mix(0.4, *[(0.01 * i + dice.random() * 0.006, decay(band(noise(0.03), 1500, 9000), 0.009), 0.5 + 0.5 * dice.random()) for i in range(32)])
+    return x + 0.25 * shape(band(noise(0.4), 2000, 8000), 0.02, 0.1)
+
+
+def office80_disk_start():
+    t = 3.5
+    return shape(sine(slide(20, 118, t, 0.6), t) * 0.6 + sine(slide(60, 480, t, 0.6), t) * 0.2 + band(noise(t), 200, 2500) * np.linspace(0, 0.5, int(t * RATE)), 0.05, 0.4)
+
+
+def loop_office80_disk():
+    """Fourteen inch platters, and heads that cannot sit still."""
+    length = 6.0
+    t = times(length)
+    spin = 0.4 * np.sin(2 * np.pi * 118 * t) + 0.14 * np.sin(2 * np.pi * 480 * t) + seamless(band(noise(length + 1), 200, 2500), 1.0) * 0.45
+    seeks, at = [], 0.2
+    while at < length - 0.4:
+        for _ in range(int(dice.integers(1, 7))):
+            seeks += [(at, decay(band(noise(0.05), 200, 1600), 0.018), dice.uniform(0.4, 0.9)), (at, decay(sine(dice.uniform(85, 140), 0.05), 0.03), 0.7)]
+            at += dice.uniform(0.045, 0.1)
+        at += dice.uniform(0.2, 0.9)
+    return spin + mix(length, *[s for s in seeks if s[0] < length - 0.15])
+
+
 SHORT = 0.7
-QUIET = {"loop_muzak": 0.5, "loop_freezer": 0.4}
+QUIET = {"loop_office80_mainframe": 0.45, "loop_office80_tape_voices": 0.5, "loop_office80_tape_music": 0.5, "loop_office80_disk": 0.5, "loop_muzak": 0.5, "loop_freezer": 0.4}
 
 
 def pop():

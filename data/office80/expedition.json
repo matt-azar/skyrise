@@ -1,0 +1,243 @@
+{
+  "title": "THE TWENTY-SEVENTH FLOOR",
+  "intro": "The telephone rang at a quarter past nine. A pleasant voice said that policy 26-0417 was due tonight, that somebody had to be present, and that everyone else had already gone home. You had not told anyone at Vesper Mutual your number. You put your shoes back on.\n\nIt is Friday, October 17, 1986.",
+  "start": "car",
+  "rooms": {
+    "car": {
+      "name": "Elevator",
+      "text": "Brown carpet, brass rail, a mirror that makes you look employed. The doors have opened on 26 and show no sign of closing. Reception is to the south.",
+      "exits": { "s": "reception", "out": "reception" },
+      "no": { "u": "The elevator does not go to 27. It is polite about it.", "d": "You press 1. The elevator thinks about it, and decides you have only just got here." }
+    },
+    "reception": {
+      "name": "Reception",
+      "text": "Orange chairs, a rubber plant, and a switchboard with one small light burning. Marjorie's desk has a drawer. A brass speaking slot in the wall is really a pneumatic tube. The elevator is north, the typing pool south, a cloakroom west, and a corridor runs east.",
+      "exits": { "n": "car", "s": "pool", "w": "coats", "e": "hall", "in": "car" }
+    },
+    "coats": {
+      "name": "Cloakroom",
+      "text": "Eighteen coats on eighteen pegs. It was raining at five o'clock, and everyone has gone home. The way out is east.",
+      "exits": { "e": "reception", "out": "reception" }
+    },
+    "pool": {
+      "name": "Typing Pool",
+      "text": "Twelve desks in three rows, twelve typewriters under twelve gray hoods, except for one. That is Dolores Quill's, at the front, facing the others like a pilot. A clock hangs high on the wall. A wheeled chair stands beneath it. Reception is north, Claims west, the kitchenette east. A door to the south says MR. BRANDT.",
+      "exits": { "n": "reception", "w": "claims", "e": "kitchen", "s": "brandt" }
+    },
+    "claims": {
+      "name": "Claims",
+      "text": "Gene Talley's kingdom: one desk, one ashtray, nine hundred unhappy letters. A poster of a kitten says HANG IN THERE. Somebody has written DENIED across it. The typing pool is east. A conference room opens to the north.",
+      "exits": { "e": "pool", "n": "conference", "out": "pool" }
+    },
+    "conference": {
+      "name": "Conference Room",
+      "text": "A long table and ten chairs, one of them pulled out. In the middle of the table, under a clear cover, stands a scale model of the building. The window is full of night. Claims is south.",
+      "exits": { "s": "claims", "out": "claims" }
+    },
+    "kitchen": {
+      "name": "Kitchenette",
+      "text": "A counter, a sink, a refrigerator the color of an avocado, and a coffee maker with its light on. The typing pool is west. The corridor is north.",
+      "exits": { "w": "pool", "n": "hall" }
+    },
+    "hall": {
+      "name": "Corridor", "also": "hall hallway",
+      "text": "A time clock and a rack of cards. The computer room hums behind glass to the east. A supply closet is north, reception is west, and the kitchenette is south. A steel door marked STAIRS UP has no handle, only a grille and a small light.",
+      "exits": { "w": "reception", "e": "computer", "n": "closet", "s": "kitchen", "u": "stairs26", "in": "computer" }
+    },
+    "closet": {
+      "name": "Supply Closet",
+      "text": "Shelves of staples, ribbons and forms in triplicate, triplicate, triplicate. A mop stands in the corner like a tall, disappointed relative. The corridor is south.",
+      "exits": { "s": "hall", "out": "hall" }, "dark": true
+    },
+    "computer": {
+      "name": "Computer Room",
+      "text": "Raised floor, cold air, a great many small lights. There is a tape drive, a rack for tapes, a line printer as wide as a sofa, and a desk with a terminal on it. The terminal is on. The corridor is west.",
+      "exits": { "w": "hall", "out": "hall" }
+    },
+    "brandt": {
+      "name": "Mr. Brandt's Office",
+      "text": "Walnut, leather, and a strip of green carpet with a cup at one end. Behind the big desk hangs a painting of a golf course. A calendar and a dictation machine sit on the desk. The door is north.",
+      "exits": { "n": "pool", "out": "pool" }
+    },
+    "stairs26": {
+      "name": "Stairwell, 26", "also": "stairs",
+      "text": "Concrete steps and a pipe rail. A large 26 is painted on the wall. The stairs go up. They also go down, a little. The steel door to the corridor stands open to the south.",
+      "exits": { "s": "hall", "u": "landing", "out": "hall" }, "dark": true,
+      "no": { "d": "You go down one flight and arrive at a door painted on the wall. It is a good painting. You come back up." }
+    },
+    "landing": {
+      "name": "Landing, 26 1/2",
+      "text": "The stairs turn here. Somebody has painted 26 1/2 on the wall, neatly, as though people work on it. A narrow window looks out over the city. Stairs lead up and down.",
+      "exits": { "u": "stairs27", "d": "stairs26" }, "dark": true
+    },
+    "stairs27": {
+      "name": "Stairwell, 27",
+      "text": "The top of the stairs. A large 27 on the wall, painted more recently than you would like. A green steel door to the north says ARCHIVE. The stairs go down.",
+      "exits": { "d": "landing", "n": "counter", "in": "counter" }, "dark": true,
+      "no": { "u": "There are no more stairs. The building goes on without them." }
+    },
+    "counter": {
+      "name": "Archive Counter",
+      "text": "Walt Pruitt's counter, worn smooth by elbows. A bell, a card catalog, and a sign. The lamps have green shades and are all lit. The reading room is east. The stacks are north, and the stairs are south.",
+      "exits": { "s": "stairs27", "e": "reading", "n": "stacks" }
+    },
+    "reading": {
+      "name": "Reading Room",
+      "text": "Long tables and hooded microfilm readers, like a chapel for people who squint. One reader is on. Its film is already threaded. The counter is west.",
+      "exits": { "w": "counter", "out": "counter" }
+    },
+    "stacks": {
+      "name": "The Stacks",
+      "text": "Shelves the height of the room, packed together on rails with no space between them. They roll, so that only one aisle is ever open. An iron carriage moves them. A plan of the aisles hangs beside it. The counter is south.",
+      "exits": { "s": "counter", "n": "aisle", "in": "aisle", "out": "counter" }
+    },
+    "aisle": { "name": "Aisle", "text": "", "exits": { "s": "stacks", "out": "stacks" } },
+    "nine": {
+      "name": "Aisle Nine",
+      "text": "This aisle is longer than the building. Your flashlight looks at it and goes out. You find that you can see anyway, by a faint {glow} light from the far end, to the north. The shelves are full of boxes. The stacks are south.",
+      "exits": { "s": "stacks", "n": "end", "out": "stacks" }
+    },
+    "end": {
+      "name": "The End of Aisle Nine",
+      "text": "A desk, a chair, and a terminal with {glow} letters. Somebody is sitting there with their back to you, typing. They have not heard you. The aisle goes back to the south.",
+      "exits": { "s": "nine", "out": "nine" }
+    }
+  },
+  "aisles": [
+    "Aisle One is Births. The boxes are light.",
+    "Aisle Two is Fire. The boxes smell faintly of it.",
+    "Aisle Three is Flood. The bottom shelf has been left empty.",
+    "Aisle Four is Theft. Several boxes are missing.",
+    "Aisle Five is Acts of God. Somebody has filed a complaint.",
+    "Aisle Six is Marriages, which are kept here because they are a kind of policy.",
+    "Aisle Seven is Miscellaneous. One box says SOUNDS. You leave it alone.",
+    "Aisle Eight is Still Open. You can hear somebody typing on the other side of the last shelf."
+  ],
+  "objects": {
+    "drawer": { "name": "desk drawer", "words": "drawer desk", "adj": "marjorie marjorie's marjories desk reception", "in": "reception", "text": "Marjorie's desk has one drawer, labeled MISC.", "box": true, "lid": true },
+    "flashlight": { "name": "flashlight", "words": "flashlight torch light lamp", "adj": "heavy chrome", "in": "drawer", "take": true, "box": true, "text": "A heavy chrome flashlight. PROPERTY OF RECORDS DIVISION." },
+    "slip": { "name": "request slip", "words": "slip form request", "adj": "request blank paper", "in": "drawer", "take": true, "text": "A form for asking the archive for a file. It has one line on it." },
+    "switchboard": { "name": "switchboard", "words": "switchboard board headset phone telephone light", "adj": "small switchboard", "in": "reception", "shelf": true, "fixed": "It is bolted down, and in the middle of a call.", "text": "A cord switchboard with a headset. One light is burning, on a line with no label. You could ask the operator about something." },
+    "operator": { "name": "operator", "words": "operator voice woman ivy her she line", "adj": "pleasant", "in": "reception", "person": true, "fixed": "She is only a voice, and a good one.", "text": "A voice in the headset: warm, quick, and closer than telephones usually manage." },
+    "tube": { "name": "pneumatic tube", "words": "tube slot station hatch pipe", "adj": "pneumatic brass speaking tube aerotube", "in": "reception", "box": true, "fixed": "It goes up through the ceiling. You would have to take the building.", "text": "An Aerotube station. It sighs gently. The only destination not painted over is E, ARCHIVE. It takes canisters." },
+    "plant": { "name": "rubber plant", "words": "plant leaf leaves", "adj": "rubber", "in": "reception", "fixed": "It is thriving here. That makes one of you.", "text": "Real rubber plant, real dust. Someone has been watering it." },
+    "chairs": { "name": "orange chairs", "words": "chairs seats", "adj": "orange", "in": "reception", "fixed": "They are joined together, for company.", "text": "Orange, and slightly warm." },
+    "coats": { "name": "coats", "words": "coats coat pegs peg jacket", "adj": "eighteen wet", "in": "coats", "fixed": "None of them is yours. You did not bring one.", "text": "Eighteen coats, still damp. There is a nineteenth peg with a paper label: IVY. It has never had a coat on it." },
+    "umbrella": { "name": "umbrella", "words": "umbrella brolly", "adj": "black", "in": "coats", "take": true, "first": "A black umbrella leans in the corner.", "a": "an", "text": "A black umbrella. The tag says IF FOUND, YOU MAY NEED IT." },
+    "typewriter": { "name": "Dolores's typewriter", "words": "typewriter machine corvane desk", "adj": "dolores dolores's quill quill's dolores' corvane", "a": "", "in": "pool", "fixed": "It weighs as much as a small pony. You can tip it, though.", "text": "A Corvane electric, warm to the touch. The page in it says: the quick brown fox jumped over the lazy dog and was not seen again." },
+    "typewriters": { "name": "typewriters", "words": "typewriters hoods hood desks", "adj": "gray twelve other", "in": "pool", "fixed": "You would need eleven friends.", "text": "Asleep under their hoods. One of them is breathing. No. That is the ventilation." },
+    "smallkey": { "name": "small key", "words": "key keys", "adj": "small steel office", "take": true, "text": "A small steel key. The tag says H.B., OFFICE. HE KNOWS I HAVE THIS." },
+    "pencil": { "name": "pencil", "words": "pencil", "adj": "yellow", "in": "pool", "take": true, "first": "A yellow pencil lies on the front desk.", "text": "Chewed, by more than one person." },
+    "clock": { "name": "wall clock", "words": "clock", "adj": "wall high", "in": "pool", "box": true, "fixed": "The clock is screwed to the wall. Its batteries are not.", "text": "It says 5:06. So does your watch, now that you look. You could not reach it from the floor." },
+    "batteries": { "name": "batteries", "words": "batteries battery cells", "adj": "two", "in": "clock", "take": true, "a": "some", "text": "Two fat batteries. They are fully charged. That was not why the clock stopped." },
+    "chair": { "name": "wheeled chair", "words": "chair seat", "adj": "wheeled typist's office", "in": "pool", "fixed": "It rolls wherever you push it, then rolls back under the clock.", "text": "A typist's chair on wheels. It is standing exactly under the clock, as though somebody had the same idea." },
+    "door_brandt": { "name": "office door", "words": "door", "adj": "brandt brandt's office south walnut mr", "in": "pool", "fixed": "It is attached to the wall by custom and hinges.", "text": "Walnut, with a brass lock. MR. BRANDT. Under it, smaller: KNOCK. Under that, smaller still: DON'T." },
+    "genes_desk": { "name": "Gene's desk", "words": "desk letters ashtray letter", "adj": "gene's gene genes talley's unhappy", "a": "", "in": "claims", "fixed": "No.", "text": "You read a few letters. A man in Dayton says his house is one room larger than when he insured it, and would like it put back." },
+    "poster": { "name": "kitten poster", "words": "poster kitten cat", "adj": "kitten", "in": "claims", "fixed": "The kitten needs it more than you do.", "text": "The kitten has been hanging there since 1979. It is very strong by now." },
+    "mug": { "name": "mug", "words": "mug cup", "adj": "white coffee", "in": "claims", "take": true, "box": true, "first": "A mug sits on a pile of letters.", "text": "A white mug: VESPER MUTUAL. WE EXPECT THE WORST." },
+    "sugar": { "name": "sugar packets", "words": "sugar packets packet sugars", "adj": "two sugar", "a": "some", "in": "claims", "take": true, "first": "Two sugar packets are tucked under the ashtray.", "text": "Two packets of sugar. Two is the right number. You do not know how you know." },
+    "canister": { "name": "canister", "words": "canister capsule carrier cylinder", "adj": "tube felt", "in": "claims", "take": true, "box": true, "first": "An empty tube canister rolls slightly on the desk.", "text": "A clear cylinder with felt ends, for sending things through the pneumatic tubes." },
+    "model": { "name": "model building", "words": "model building tower cover floors", "adj": "scale model clear", "in": "conference", "fixed": "It is the building. You are in it. This could only go badly.", "text": "Every floor is there, in gray card. All the tiny windows are dark except one, on {floor}. You look closer. There is a tiny desk in it, and somebody at it, leaning in." },
+    "table": { "name": "table", "words": "table chairs", "adj": "long conference", "in": "conference", "fixed": "It must have been built in here. Or the room was built around it.", "text": "Ten chairs, ten notepads. Nine are blank. The tenth has the word PRESENT, underlined." },
+    "window": { "name": "window", "words": "window city night", "adj": "narrow", "in": "conference", "also": ["landing"], "fixed": "It does not open. Building Services would like you to know that is for the building.", "text": "The city is very clear and very still. Every light in it is on, and there is nobody in the streets." },
+    "pot": { "name": "coffee maker", "words": "maker pot coffee machine coffeepot", "adj": "coffee fresh hot warm", "in": "kitchen", "fixed": "The coffee is no use to you loose. You need something to put it in.", "text": "Full, fresh and hot. Everyone left hours ago." },
+    "fridge": { "name": "refrigerator", "words": "refrigerator fridge icebox", "adj": "avocado green", "in": "kitchen", "box": true, "lid": true, "fixed": "It hums a warning.", "text": "Avocado green. A note says PLEASE LABEL YOUR FOOD. Below, in other handwriting: PLEASE LABEL YOURSELF." },
+    "sandwich": { "name": "sandwich", "words": "sandwich ham food lunch", "adj": "ham walt's walts", "in": "fridge", "take": true, "text": "Ham on rye. The label says WALT. DO NOT EAT. I WILL KNOW." },
+    "sink": { "name": "sink", "words": "sink counter tap faucet water", "in": "kitchen", "fixed": "It is plumbed in.", "text": "Clean and dry, with one spoon in it, still turning." },
+    "timeclock": { "name": "time clock", "words": "timeclock rack cards card punch clock", "adj": "time punch ivy's", "in": "hall", "fixed": "They count the cards. You are not sure who.", "text": "Every card is punched out at 5:06 PM. All but one. IVY is punched in, every day, at 7:58, two minutes before the doors were unlocked. She has never once punched out." },
+    "door_stairs": { "name": "steel door", "words": "door grille light stairs", "adj": "steel stairs red stair", "in": "hall", "fixed": "It weighs more than you do.", "text": "No handle, no keyhole. A grille, a red light, and a sign: AFTER HOURS, ASK THE OPERATOR." },
+    "paper": { "name": "box of paper", "words": "paper box carton forms", "adj": "printer green fanfold", "in": "closet", "take": true, "first": "A box of wide green printer paper sits by the door.", "text": "Green and white stripes, folded a thousand times." },
+    "mop": { "name": "mop", "words": "mop relative", "adj": "tall disappointed", "in": "closet", "fixed": "It has enough to deal with.", "text": "It expected more from you." },
+    "shelves": { "name": "shelves", "words": "shelves shelf staples ribbons supplies", "in": "closet", "fixed": "You would only lose them.", "text": "Everything an office needs to make more office." },
+    "mainframe": { "name": "mainframe", "words": "mainframe computer tessera cpu lights switches switch panel", "adj": "small tessera", "in": "computer", "fixed": "It took a crane, and a wall, and nine men. They are still looking for the wall.", "text": "A Tessera. The lights run back and forth. When you stop reading, they stop too. You keep reading." },
+    "drive": { "name": "tape drive", "words": "drive cabinet", "adj": "tape", "in": "computer", "box": true, "fixed": "It has six feet, all of them flat.", "text": "Two hubs behind a glass door. It takes one tape." },
+    "printer": { "name": "line printer", "words": "printer", "adj": "line wide", "in": "computer", "box": true, "fixed": "Ines Okafor once moved it four inches. She still talks about it.", "text": "It prints a whole line at once, with a noise like a zipper on a cathedral. There is a PRINT button." },
+    "terminal": { "name": "terminal", "words": "terminal screen console keyboard letters", "in": "computer", "also": ["end"], "fixed": "It is being used.", "text": "" },
+    "rack": { "name": "tape rack", "words": "rack", "adj": "tape", "in": "computer", "shelf": true, "fixed": "Take a tape, not the rack.", "text": "Hooks for forty tapes." },
+    "indextape": { "name": "index tape", "words": "tape reel", "adj": "index", "in": "rack", "take": true, "a": "an", "text": "ARCHIVE INDEX, A TO Z AND AFTER." },
+    "payrolltape": { "name": "payroll tape", "words": "tape reel", "adj": "payroll", "in": "rack", "take": true, "text": "PAYROLL, OCTOBER 1986. Next to it, in pencil: runs one name long." },
+    "blanktape": { "name": "blank tape", "words": "tape reel", "adj": "blank", "in": "rack", "take": true, "text": "BLANK. Somebody has added: it is not." },
+    "button": { "name": "PRINT button", "words": "button", "adj": "print", "in": "computer", "fixed": "It is a button. Pressing is what it wants.", "text": "Square, green, and worn in the middle." },
+    "printout": { "name": "printout", "words": "printout listing page report", "adj": "printed", "take": true, "text": "" },
+    "desk": { "name": "big desk", "words": "desk leather walnut", "adj": "big brandt's walnut", "in": "brandt", "fixed": "It is roughly the size of your apartment.", "text": "Perfectly clear, except for the calendar and the dictation machine. A man's whole career, and it wipes down." },
+    "calendar": { "name": "calendar", "words": "calendar", "adj": "desk", "in": "brandt", "fixed": "He will need it on Monday.", "text": "October 1986. Every day is crossed off up to the 16th. The 17th is circled, and circled, and circled. There is nothing written after it." },
+    "dictation": { "name": "dictation machine", "words": "dictation machine dictaphone recorder", "adj": "dictation", "in": "brandt", "fixed": "It is mid-sentence.", "text": "The tape is still turning. You could play it." },
+    "painting": { "name": "painting", "words": "painting picture course", "adj": "golf", "in": "brandt", "fixed": "It swings aside instead. There is something behind it.", "text": "The seventeenth hole at somewhere green. The frame has hinges on one side." },
+    "putter": { "name": "putter", "words": "putter club golf", "adj": "golf", "in": "brandt", "take": true, "first": "A putter leans on the desk.", "text": "Engraved: H. BRANDT, DIVISION CHAMPION. In very small letters: (DIVISION OF ONE)." },
+    "carpet": { "name": "putting green", "words": "carpet green strip hole putt", "adj": "green putting", "in": "brandt", "fixed": "It is taped down. He took the game seriously.", "text": "Six feet of artificial grass and a cup. There is a dent in the wall just beyond it." },
+    "safe": { "name": "wall safe", "words": "safe dial combination", "adj": "wall small", "box": true, "lid": true, "fixed": "The wall comes with it.", "text": "A small gray safe with a dial. It takes three numbers. A strip of tape on it, in Dolores's writing: a date you'll remember, Harold, for once." },
+    "archivekey": { "name": "brass key", "words": "key keys", "adj": "brass archive big", "in": "safe", "take": true, "text": "A big brass key, stamped 27." },
+    "pen": { "name": "fountain pen", "words": "pen ink", "adj": "fountain", "in": "safe", "take": true, "text": "A good pen, full of blue-black ink. For signatures only, says the case." },
+    "steps": { "name": "stairs", "words": "stairs steps rail number wall stairwell", "adj": "concrete pipe painted", "in": "stairs26", "also": ["landing", "stairs27"], "fixed": "They are holding up the stairs.", "text": "Thirteen steps to the turn. You count again. Thirteen. You were hoping to be wrong." },
+    "door_archive": { "name": "green door", "words": "door", "adj": "green steel archive", "in": "stairs27", "fixed": "It is a door. It would rather be opened.", "text": "ARCHIVE. NO SMOKING. NO FOOD. NO DATES AFTER TODAY'S. There is a big brass keyhole." },
+    "bell": { "name": "bell", "words": "bell", "adj": "counter brass", "in": "counter", "fixed": "It is chained to the counter. There have been incidents.", "text": "A brass counter bell. RING ONCE." },
+    "catalog": { "name": "card catalog", "words": "catalog catalogue cards card drawers", "adj": "card", "in": "counter", "fixed": "It has four hundred drawers and one of you.", "text": "Every policyholder there has ever been. You could look somebody up in it. You could look yourself up." },
+    "sign": { "name": "sign", "words": "sign rules", "in": "counter", "fixed": "Rules are rules.", "text": "1. Ask at the counter. 2. One aisle at a time. 3. If the handle is gone, send a request slip by tube and I'll send it back. 4. There are eight aisles. - W. Pruitt" },
+    "reader": { "name": "microfilm reader", "words": "reader microfilm film readers lumascan", "adj": "microfilm hooded", "in": "reading", "fixed": "It is a Lumascan. People have tried.", "text": "The film shows a newspaper. The date is next Tuesday. The headline is about the weather, which will be fine, and the photograph is of this building, with one window lit." },
+    "carriage": { "name": "carriage", "words": "carriage rails wheel shelves", "adj": "iron", "in": "stacks", "shelf": true, "fixed": "It has carried ten thousand boxes. It does not get carried.", "text": "" },
+    "crank": { "name": "crank handle", "words": "crank handle", "adj": "crank iron", "take": true, "text": "Two feet of iron. It came out of a ten-inch canister. You have decided not to measure it." },
+    "plan": { "name": "plan", "words": "plan map aisles", "in": "stacks", "fixed": "Walt has glued it down.", "text": "Aisles 1 to 8, drawn with a ruler. After 8 somebody has erased something, so often that the paper has worn through." },
+    "aisleboxes": { "name": "boxes", "words": "boxes box shelves shelf file files", "in": "aisle", "fixed": "These are not the ones you came for.", "text": "Names and numbers, in good order. None of them is 26-0417." },
+    "ninebox": { "name": "box 9-C-26", "words": "boxes box shelves shelf 9-c-26", "adj": "9-c-26", "a": "", "in": "nine", "box": true, "lid": true, "fixed": "The box prefers to stay. What is in it might not.", "text": "Hundreds of identical gray boxes, numbered by aisle, bay and box." },
+    "file": { "name": "file", "words": "file folder policy 26-0417", "adj": "policy gray building's", "in": "ninebox", "take": true, "text": "" },
+    "person": { "name": "person at the terminal", "words": "person somebody someone figure stranger typist man woman player shoulder back", "a": "the", "in": "end", "person": true, "fixed": "That is not something you do to people at work.", "text": "You cannot see their face from here. They are dressed for indoors. Every so often they stop typing and read, and you hold your breath, though you could not say why." },
+    "enddesk": { "name": "desk", "words": "desk chair", "in": "end", "shelf": true, "fixed": "Somebody is using it.", "text": "An ordinary desk. There is a clear space beside the keyboard, about the size of a file." }
+  },
+  "ask": {
+    "ivy": "\"That's me,\" she says. \"I'm only the temp.\"",
+    "brandt": "\"Mr. Brandt is on the course,\" she says. \"He has a lovely painting of one. You should look behind it.\"",
+    "dolores": "\"Dolores keeps a key to everything,\" she says. \"Under the thing she loves most. You didn't hear it from me.\"",
+    "walt": "\"Walt went up to look for something in the last aisle,\" she says. \"What day is it?\"",
+    "ines": "\"Ines ran out of paper,\" she says. \"She went to the closet for more. It's very dark in there.\"",
+    "gene": "\"Gene has the only clean mug,\" she says. \"And the sugar. He thinks nobody knows.\"",
+    "marjorie": "\"I'm just keeping her chair warm,\" she says.",
+    "policy": "\"26-0417 is the building,\" she says. \"Somebody has to be present when it's due. It's been ever so good about paying.\"",
+    "archive": "\"Twenty-seven,\" she says. \"Up the stairs. You'll want a light, and Mr. Brandt's brass key.\"",
+    "aisle": "\"There are eight,\" she says, exactly as if she were reading it. Then, quieter: \"Keep turning.\"",
+    "coffee": "\"Two sugars,\" she says. \"Just leave it on the switchboard. I'll get to it.\"",
+    "safe": "\"It's a date,\" she says. \"Look at his calendar. Look how he's circled it.\"",
+    "flashlight": "\"In my drawer. Marjorie's drawer,\" she says. \"The batteries went into the clock.\"",
+    "clock": "\"It's 5:06,\" she says at once.",
+    "crank": "\"Walt sends it down when he goes home,\" she says. \"Ask him nicely, in writing. Put the number on a slip and use the tube.\"",
+    "tape": "\"The index is on the index tape,\" she says kindly.",
+    "building": "\"It likes company,\" she says.",
+    "me": "\"I have you right here,\" she says. You hear a page turn. \"You're doing very well.\"",
+    "leave": "\"Everybody asks that,\" she says, and laughs, and does not go on.",
+    "weather": "\"Raining at five,\" she says. \"I don't know what it's doing now.\""
+  },
+  "ask_words": {
+    "ivy": "ivy herself name temp you yourself operator her voice", "brandt": "brandt harold boss mr painting", "dolores": "dolores quill key typing typewriter", "walt": "walt pruitt archivist",
+    "ines": "ines okafor paper closet printer printout", "gene": "gene talley mug sugar claims", "marjorie": "marjorie sloan reception", "policy": "policy 26-0417 file number insurance beneficiary premium",
+    "archive": "archive 27 27th floor twenty-seventh brass upstairs", "aisle": "aisle aisles nine nine 9 stacks shelves box", "coffee": "coffee", "safe": "safe combination dial date calendar numbers",
+    "flashlight": "flashlight torch light dark batteries battery", "clock": "clock time 5:06", "crank": "crank handle carriage tube slip canister", "tape": "tape tapes index computer drive", "building": "building tower vesper company elevator",
+    "me": "me myself yourself player person somebody", "leave": "leave leaving home exit everyone everybody coats people", "weather": "weather rain umbrella city"
+  },
+  "awards": {
+    "batteries": 5, "light": 5, "office": 5, "safe": 10, "coffee": 10, "paper": 5, "printout": 10, "crank": 10, "stairs": 5, "archive": 5, "aisle": 10, "file": 10, "signed": 5, "present": 5
+  },
+  "ranks": [[0, "Visitor"], [10, "Temp"], [25, "Filing Clerk"], [40, "Typist, Grade II"], [55, "Adjuster"], [70, "Records Clerk"], [85, "Night Archivist"], [100, "Present"]],
+  "hints": [
+    ["batteries", "It is dark in a few places. Reception has something for that.", "The flashlight in Marjorie's drawer is empty. What else runs on batteries?", "In the typing pool: STAND ON CHAIR, then TAKE BATTERIES."],
+    ["light", "Batteries are happier inside something.", "PUT BATTERIES IN FLASHLIGHT, then TURN ON FLASHLIGHT."],
+    ["office", "Mr. Brandt locks his door. Dolores does not trust him to.", "Look at Dolores's typewriter. Then look under it.", "LOOK UNDER TYPEWRITER, take the key, and go south."],
+    ["safe", "People who own paintings of golf courses have something to hide.", "MOVE PAINTING. The combination is a date, and the calendar is fond of one.", "What day is it? DIAL 10-17-86."],
+    ["coffee", "The steel door asks for the operator. She is at the switchboard.", "ASK OPERATOR ABOUT STAIRS. She would like something first.", "FILL MUG at the coffee maker. PUT SUGAR IN MUG. PUT MUG ON SWITCHBOARD."],
+    ["paper", "The printer in the computer room is out of paper.", "There is a box in the supply closet. Bring a light. PUT PAPER IN PRINTER."],
+    ["printout", "The archive is very large. The computer knows where things are.", "PUT INDEX TAPE IN DRIVE. Then PRESS BUTTON."],
+    ["crank", "The shelves on 27 need a handle. Walt sends it down by tube if you ask in writing.", "You need the slip from Marjorie's drawer, a pencil, and the canister from Claims.", "WRITE 26-0417 ON SLIP. PUT SLIP IN CANISTER. PUT CANISTER IN TUBE at reception. Then WAIT."],
+    ["stairs", "She has opened the steel door in the corridor.", "Go UP from the corridor, with the flashlight on, and keep going."],
+    ["archive", "The green door has a big keyhole. You have seen a big key.", "The brass key is in Mr. Brandt's safe. UNLOCK DOOR WITH BRASS KEY."],
+    ["aisle", "In the stacks, PUT CRANK ON CARRIAGE.", "Then TURN CRANK. The plan says there are eight aisles. Keep turning."],
+    ["file", "Read the printout. It says which box.", "In aisle nine: OPEN BOX 9-C-26, then TAKE FILE."],
+    ["signed", "Read the file. It is waiting for something, in ink.", "The fountain pen is in the safe. SIGN FILE."],
+    ["present", "There is a light at the far end of aisle nine.", "Go NORTH in aisle nine. GIVE FILE TO PERSON."]
+  ],
+  "unease": [
+    [15, "(Something nearby is humming. It was humming before you noticed.)"],
+    [35, "(Behind you, something clicks as it cools.)"],
+    [50, "(These letters are {glow}. That is not part of the story. They just are.)"],
+    [65, "(Nobody has walked past your chair for some time.)"],
+    [80, "(You have been typing for {minutes}. You are doing very well.)"],
+    [90, "(It would be all right to look around.)"]
+  ]
+}

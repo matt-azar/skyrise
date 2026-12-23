@@ -1,0 +1,176 @@
+{
+ "banner": {
+  "name": "banner",
+  "style": "terminal",
+  "paper": "eef2e2",
+  "ink": "26302a",
+  "accent": "a9cfae",
+  "size": [
+   0.37,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "text": "            ################    ####################    ####################\n            ################    ####################    ####################\n        ####                    ####                    ####\n        ####                    ####                    ####\n        ####                    ####                    ####\n        ####                    ####                    ####\n            ############        ################        ################\n            ############        ################        ################\n                        ####    ####                    ####\n                        ####    ####                    ####\n                        ####    ####                    ####\n                        ####    ####                    ####\n        ################        ####################    ####################\n        ################        ####################    ####################",
+     "points": 20
+    }
+   ],
+   [
+    {
+     "text": "        ####            ####        ############        ####            ####\n        ####            ####        ############        ####            ####\n        ####            ####    ####            ####    ####            ####\n        ####            ####    ####            ####    ####            ####\n            ####    ####        ####            ####    ####            ####\n            ####    ####        ####            ####    ####            ####\n                ####            ####            ####    ####            ####\n                ####            ####            ####    ####            ####\n                ####            ####            ####    ####            ####\n                ####            ####            ####    ####            ####\n                ####            ####            ####    ####            ####\n                ####            ####            ####    ####            ####\n                ####                ############            ############\n                ####                ############            ############",
+     "points": 20
+    }
+   ],
+   [
+    {
+     "text": "       ##      ##    ######    ##      ##  ########      ######    ##      ##\n       ##      ##    ######    ##      ##  ########      ######    ##      ##\n       ####  ####  ##      ##  ####    ##  ##      ##  ##      ##  ##      ##\n       ####  ####  ##      ##  ####    ##  ##      ##  ##      ##  ##      ##\n       ##  ##  ##  ##      ##  ##  ##  ##  ##      ##  ##      ##    ##  ##\n       ##  ##  ##  ##      ##  ##  ##  ##  ##      ##  ##      ##    ##  ##\n       ##  ##  ##  ##      ##  ##    ####  ##      ##  ##########      ##\n       ##  ##  ##  ##      ##  ##    ####  ##      ##  ##########      ##\n       ##      ##  ##      ##  ##      ##  ##      ##  ##      ##      ##\n       ##      ##  ##      ##  ##      ##  ##      ##  ##      ##      ##\n       ##      ##  ##      ##  ##      ##  ##      ##  ##      ##      ##\n       ##      ##  ##      ##  ##      ##  ##      ##  ##      ##      ##\n       ##      ##    ######    ##      ##  ########    ##      ##      ##\n       ##      ##    ######    ##      ##  ########    ##      ##      ##",
+     "points": 20
+    }
+   ]
+  ]
+ },
+ "calendar": {
+  "name": "calendar",
+  "style": "terminal",
+  "paper": "eef2e2",
+  "ink": "26302a",
+  "accent": "a9cfae",
+  "size": [
+   0.37,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "text": "                           ######      ######    ##########\n                         ##      ##  ##      ##      ##\n                         ##      ##  ##              ##\n                         ##      ##  ##              ##\n                         ##      ##  ##              ##\n                         ##      ##  ##      ##      ##\n                           ######      ######        ##",
+     "points": 20
+    },
+    {
+     "text": "OCTOBER 1986                          VESPER MUTUAL. WE EXPECT THE WORST.",
+     "points": 20
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "        SUN       MON       TUE       WED       THU       FRI       SAT",
+     "points": 20
+    },
+    {
+     "text": "        .         .         .          1         2         3         4",
+     "points": 20
+    },
+    {
+     "text": "         5         6         7         8         9        10        11",
+     "points": 20
+    },
+    {
+     "text": "        12        13        14        15        16      [ 17 ]      17",
+     "points": 20
+    },
+    {
+     "text": "        17        17        17        17        17        17        17",
+     "points": 20
+    },
+    {
+     "text": "        17        17        17        17        17        17        .",
+     "points": 20
+    },
+    {
+     "line": true
+    }
+   ]
+  ]
+ },
+ "payroll": {
+  "name": "payroll register",
+  "style": "terminal",
+  "paper": "eef2e2",
+  "ink": "26302a",
+  "accent": "a9cfae",
+  "size": [
+   0.37,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "text": "VESPER MUTUAL ASSURANCE CO.     PAYROLL REGISTER     WEEK ENDING 10/17/86    PAGE 1\nNO   EMPLOYEE                 POST                          HOURS       NET PAY\n101  HAROLD BRANDT            DIVISION MANAGER               37.5      $ 311.75\n102  DOLORES QUILL            SUPERVISOR, TYPING POOL        37.5      $ 468.16",
+     "points": 20
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "103  WALT PRUITT              ARCHIVIST                      61.5      $ 379.77\n104  INES OKAFOR              COMPUTER OPERATOR, NIGHTS      37.5      $ 432.80\n105  GENE TALLEY              CLAIMS ADJUSTER                37.5      $ 487.08\n106  MARJORIE SLOAN           RECEPTION AND SWITCHBOARD      37.5      $ 500.01",
+     "points": 20
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "107  PEARL ABERNATHY          TYPIST                         37.5      $ 430.33\n108  CONNIE VASQUEZ           TYPIST                         37.5      $ 472.29\n109  RUTH LINDQVIST           TYPIST                         37.5      $ 288.91\n110  SHEILA DUNMORE           TYPIST                         37.5      $ 430.69",
+     "points": 20
+    },
+    {
+     "line": true
+    }
+   ],
+   [
+    {
+     "text": "VESPER MUTUAL ASSURANCE CO.     PAYROLL REGISTER     WEEK ENDING 10/17/86    PAGE 2\nNO   EMPLOYEE                 POST                          HOURS       NET PAY\n111  NORMAN FITCH             ACTUARY                        37.5      $ 471.60\n112  EDITH CROWE              PREMIUMS                       37.5      $ 393.81",
+     "points": 20
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "113  DOUGLAS PELL             CLAIMS, FLOOD                  37.5      $ 267.29\n114  BERNICE YATES            CLAIMS, ACTS OF GOD            37.5      $ 515.19\n115  ARTHUR KESSLER           MAIL AND TUBES                 37.5      $ 457.49\n116  JOYCE TANAKA             MICROFILM                      37.5      $ 197.85",
+     "points": 20
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "117  LEON BRISCOE             BUILDING SERVICES              37.5      $ 222.20\n118  CALVIN MOSS              TRAINEE                        37.5      $ 492.05\n---  IVY                      TEMP                            ALL      $ ---.--\n120  (PRESENT)                TO BE DECIDED                   0.0      $   0.00",
+     "points": 20
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "TOTAL EMPLOYEES  18      CHECKS  18      PRESENT  1",
+     "points": 20
+    },
+    {
+     "line": true
+    }
+   ]
+  ]
+ },
+ "portrait": {
+  "name": "portrait in letters",
+  "style": "terminal",
+  "paper": "eef2e2",
+  "ink": "26302a",
+  "accent": "a9cfae",
+  "size": [
+   0.37,
+   0.56
+  ],
+  "pages": [
+   [
+    {
+     "text": "MMMMMMMMMMMMMWWWWWWWWWWWWWWWWXXXXXXXXXXXXXXXXXXXXXXXXXXWWWWWWWWWWWWWWWWMMMMMMMMMMMMM\nMMMMMMMMMMWWWWWWWWWWWWXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXWWWWWWWWWWWWMMMMMMMMMM\nMMMMMMMWWWWWWWWWWWXXXXXXXXXXXXXXXX****************XXXXXXXXXXXXXXXXWWWWWWWWWWWMMMMMMM\nMMMMWWWWWWWWWWXXXXXXXX****************************************XXXXXXXXWWWWWWWWWWMMMM\nMMWWWWWWWWWXXXXX*++++++++++++++++++++++++++++++++++++++++++++++++++*XXXXXWWWWWWWWWMM\nWWWWWWWWWXXXXXX+++=-............................................-=+++*XXXXXXWWWWWWWW\nWWWWWWWXXXXXXX*+++-   .:::::::::::::                             -+++*XXXXXXXWWWWWWW\nWWWWWXXXXXXXX**+++-   .:::::::::::::.............                -+++**XXXXXXXXWWWWW\nWWWWXXXXXXX****+++-   .:::::::::::---------------:               -+++****XXXXXXXXWWW\nWWXXXXXXXX*****+++-   .:::::::::::.                              -+++*****XXXXXXXXWW\nWWXXXXXXX******+++-   .::::::::::::.............                 -++++*****XXXXXXXXW\nWXXXXXXX******++++-   .::::::::::---------------.                -++++******XXXXXXXW\nXXXXXXX*******++++-   .::::::::-:                                -++++*******XXXXXXX\nXXXXXXX*******++++-   .:::::::::...:+*WMM##MMWX+-                -++++*******XXXXXXX\nXXXXXXX*******++++-   .::::::::-*M#%@@%%%%%%%%@@%#X-             -++++*******XXXXXXX\nXXXXXXX*******++++-   .:::--:-=W%@%%%%%%%@@%%%%%%@@%M+-----:     -++++*******XXXXXXX\nXXXXXXX*******++++-   .::::::*%@%%%%%%%@@@@@@%%%%%%%@%*.  .      -++++*******XXXXXXX\nWXXXXXXX******++++-   .::-+WM%@%%%%%%%@@@@@@@@%%%%%%%@%W*-       -++++******XXXXXXXW\nWWXXXXXXX******+++=.     -#@%%@@@@@@%%@@@@@@@@@%@@@@@@@@@%=     .=+++******XXXXXXXWW\nWWWXXXXXXX*****+++++=====X%%%%@@@@@@@@@@@@@@@@@@@@@@@@%%%%X=====+++++*****XXXXXXXWWW\nWWWWXXXXXXXX******++++++++W#%@@@@@@@@@@@@@@@@@@@@@@@@@@%#W*+++++++******XXXXXXXXWWWW\nWWWWWXXXXXXXXX********+++++*#@@@@@@@@@@@@@@@@@@@@@@@@@@#*+++++********XXXXXXXXXWWWWW\nWWWWWWWXXXXXXXXX***********+X%@@@@@@@@@@@@@@@@@@@@@@@@%X++**********XXXXXXXXXWWWWWWW\nMWWWWWWWWXXXXXXXXXX**********X#@@@@@@@@@@@@@@@@@@@@@@%X**********XXXXXXXXXXWWWWWWWWW\nMMMWWWWWWWWWXXXXXXXXXXX********W%@@@@@@@@@@@@@@@@@@%M*********XXXXXXXXXXWWWWWWWWWWMM\nMMMMMWWWWWWWWWWXXXXXXXXXXXXX*****WM%@@@@@@@@@@@@%#W******XXXXXXXXXXXXWWWWWWWWWWMMMMM\nMMMMMMMMWWWWWWWWWWWXXXXXXXXXXXXXX**X#%%%@@@@%%%#X**XXXXXXXXXXXXXXWWWWWWWWWWWMMMMMMMM\nMMMMMMWWWWWWWWWWWWWWWXXXXXXXXXXXXXXX#%%%%%%%%%%#XXXXXXXXXXXXXXXWWWWWWWWWWWWWWWMMMMMM\nXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXWWMM#%%%%%%%%%%%%#MMWWWXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\nXXXXXXXXXXXXXXXXXXXXXXWWMM##%%%@@@@@%%%%%%%%%%%%@@@@@%%%##MMWWXXXXXXXXXXXXXXXXXXXXXX\nMMMMMMMMMMMMMMMMMMMM#%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%##MMMMMMMMMMMMMMMMMMM\nMMMMMMMMMMMMMMMMM#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%#MMMMMMMMMMMMMMMMM\nMMMMMMMMMMMMMMM#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%##MMMMMMMMMMMMMM\nMMMMMMMMMMMM#%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%#MMMMMMMMMMMM\nMMMMMMMMMM#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%#MMMMMMMMMM\nMMMMMMMMM#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#MMMMMMMMM\nMMMMMMMMM#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#MMMMMMMMM\nMMMMMMMMM%@@@@@@@@@@@@@@@@%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%@@@@@@@@@@@@@@@@%MMMMMMMMM\nMMMMMMMMM%@@@@@@@@@@@@@@@@%##############################%@@@@@@@@@@@@@@@@%#MMMMMMMM\nMMMMMMMM#%@@@@@@@@@@@@@@@%%###############################%@@@@@@@@@@@@@@@%#MMMMMMMM\nMMMMMMMM#@@@@@@@@@@@@@@@@%################################%@@@@@@@@@@@@@@@@%MMMMMMMM\nMMMMMMMM%@@@@@@@@@@@@@@@@%################################%@@@@@@@@@@@@@@@@%MMMMMMMM\nMMMMMMM#%@@@@@@@@@@@@@@@@%################################%%@@@@@@@@@@@@@@@%#MMMMMMM\nMMMMMMM#%@@@@@@@@@@@@@@@%##################################%@@@@@@@@@@@@@@@@#MMMMMMM",
+     "points": 20
+    },
+    {
+     "text": "EMPLOYEE OF THE MONTH        OCTOBER 1986        WHOEVER IS PRESENT",
+     "points": 20,
+     "center": true
+    }
+   ]
+  ]
+ }
+}
