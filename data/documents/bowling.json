@@ -1,0 +1,181 @@
+{
+  "rates": {
+    "name": "the rates", "style": "menu", "size": [1.5, 0.95], "glow": 0.5,
+    "pages": [[
+      { "title": "The Eleventh Frame", "center": true, "points": 50 }, { "line": true },
+      { "columns": [["Open bowling, per game", ".35"], ["League nights, per game", ".30"], ["Children under 12", ".25"], ["Shoes, any size", ".15"], ["Tenth frame", "Included"], ["Lane four, Tuesdays", "Taken"]], "points": 44 }
+    ]]
+  },
+  "league_rules": {
+    "name": "league rules", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Tuesday Night Mixed", "points": 44 }, { "small": "Rules of the league, as agreed" }, { "line": true },
+      { "text": "1. We start at seven." },
+      { "text": "2. Four to a team. Three if the fourth is late." },
+      { "text": "3. No drinks on the approach. Sal can see you from upstairs." },
+      { "text": "4. Dot figures the handicaps. Dot's arithmetic is final." },
+      { "text": "5. An empty chair still counts as a chair." },
+      { "text": "6. Lane four is not drawn for league play." },
+      { "text": "7. A game is ten frames." },
+      { "hand": "7 is a guideline.  Dot", "points": 44 }
+    ]]
+  },
+  "maintenance": {
+    "name": "maintenance log", "style": "typed", "size": [0.21, 0.28],
+    "pages": [
+      [
+        { "title": "Machine Log", "points": 44 }, { "small": "Mechanic: Walt        Year: 1973" }, { "line": true },
+        { "hand": "Jan 9.  Lane 6. Ball return ran by itself. Greased the lift. OK.", "points": 42 },
+        { "hand": "Jan 16.  Lane 6. Did it again. One ball came up. Nobody on 6.", "points": 42 },
+        { "hand": "Jan 23.  Lane 6. Same ball. 12 lb, dark green, no name on it. Put it back on the rack.", "points": 42 },
+        { "hand": "Jan 30.  Lane 6. Same ball. It was warm.", "points": 42 }
+      ],
+      [
+        { "title": "Machine Log", "points": 44 }, { "line": true },
+        { "hand": "Feb 6.  Took lane 6 apart. Nothing in the pit. Nothing in the track. Put lane 6 back together. Ball was waiting for me.", "points": 42 },
+        { "hand": "Feb 13.  Locked the ball in the shop. Came up on 6 at ten past seven. Shop was still locked.", "points": 42 },
+        { "hand": "Feb 20.  It's drilled for a small hand. Not one of ours. I would know.", "points": 42 }
+      ],
+      [
+        { "title": "Machine Log", "points": 44 }, { "line": true },
+        { "hand": "Mar 6.  Lane 6 OK. Nothing came up. Stayed late to be sure.", "points": 42 },
+        { "hand": "Mar 13.  Nothing.", "points": 42 },
+        { "hand": "Mar 20.  It's back. Told Sal. He stood me a beer.", "points": 42 },
+        { "gap": 10 },
+        { "hand": "To whoever has this job next: lane 6 is not broken. Leave a towel out for it.   Walt", "points": 46, "color": "7a2a22" }
+      ]
+    ]
+  },
+  "ledger": {
+    "name": "Mr. Pell's ledger", "style": "letter", "size": [0.24, 0.3], "paper": "dde6d0", "accent": "2f6b4a",
+    "pages": [
+      [
+        { "title": "October 1962" }, { "line": true },
+        { "columns": [["Tue 9", "41 games", "14.35"], ["Wed 10", "12 games", "4.20"], ["Thu 11", "17 games", "5.95"]] },
+        { "gap": 8 },
+        { "hand": "Opened Tuesday, in the rain. More people than umbrellas.", "points": 44 },
+        { "hand": "One young lady by herself on four. Signed IVY and nothing else. Paid for a game, bowled nine frames, said good night.", "points": 44 },
+        { "hand": "Must ask if something was wrong with the lane.", "points": 44 }
+      ],
+      [
+        { "title": "Later" }, { "line": true },
+        { "columns": [["Mon", "0 games", "0.00"], ["Tue", "1 game", "0.35"], ["Wed", "0 games", "0.00"], ["Thu", "0 games", "0.00"], ["Fri", "0 games", "0.00"]] },
+        { "gap": 8 },
+        { "hand": "A quarter and a dime, same as ever. The price has gone up four times. I have not had the heart to change the sign.", "points": 44 },
+        { "hand": "Dot says one game a week won't pay for the lights. I said no, but it's a reason to put them on.", "points": 44 }
+      ],
+      [
+        { "title": "Notes to self" }, { "line": true },
+        { "hand": "Wax, 2 drums.", "points": 46 },
+        { "hand": "Letter about closing. (Write it. Mail it.)", "points": 46 },
+        { "hand": "New number for the safe, so I stop losing it: her lane, the frame she stops at, her locker. In that order.", "points": 46 },
+        { "hand": "Ask her about the tenth. Or don't.", "points": 46 }
+      ]
+    ]
+  },
+  "closing": {
+    "name": "letter, never sent", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "text": "To our friends and regulars," }, { "gap": 4 },
+      { "text": "After a good many years, The Eleventh Frame will be closing. Our last night will be Tuesday." },
+      { "text": "There will be no charge for shoes. Please come and take your name off your locker." },
+      { "text": "It has been a pleasure to keep the lights on for you." },
+      { "gap": 4 }, { "text": "L. Pell, Prop." }, { "gap": 14 },
+      { "hand": "Not this Tuesday. She had a frame left.", "points": 50, "color": "7a2a22" },
+      { "gap": 8 },
+      { "small": "212 envelopes, addressed. No stamps." }
+    ]]
+  },
+  "lost": {
+    "name": "lost and found list", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Lost and Found", "points": 46 }, { "line": true },
+      { "text": "Umbrella, black." }, { "text": "Umbrella, black. A different one." },
+      { "text": "Glove, left." },
+      { "text": "Bowling ball, green, 12 lb. Walt says leave it be." },
+      { "text": "Upper plate. Claimed." },
+      { "text": "Shoes, ladies' 7, oxblood. Not lost. She is wearing ours." },
+      { "text": "Wrench, 7/16. Try lane six." },
+      { "text": "Somebody's turn." },
+      { "gap": 6 }, { "hand": "Nothing gets thrown out.  Dot", "points": 46 }
+    ]]
+  },
+  "ivy_scores": {
+    "name": "score sheets, lane four", "style": "typed", "size": [0.34, 0.22],
+    "pages": [
+      [
+        { "title": "Lane 4", "points": 40 }, { "small": "Tuesday, October 16, 1962" }, { "line": true },
+        { "columns": [["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], ["IVY", "5 3", "6 1", "- 4", "7 -", "4 4", "6 1", "- -", "8 -", "5 2", ""], ["", "8", "15", "19", "26", "34", "41", "41", "49", "56", ""]], "points": 26 },
+        { "gap": 10 }, { "hand": "New. Very polite. Forgot her tenth.  D.", "points": 42 }
+      ],
+      [
+        { "title": "Lane 4", "points": 40 }, { "small": "Tuesday, November 2, 1971" }, { "line": true },
+        { "columns": [["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], ["IVY", "8 /", "9 -", "7 /", "8 1", "9 /", "9 -", "7 2", "8 /", "9 -", ""], ["", "19", "28", "46", "55", "74", "83", "92", "111", "120", ""]], "points": 26 },
+        { "gap": 10 }, { "hand": "That's nine years. Same coat.  D.", "points": 42 }
+      ],
+      [
+        { "title": "Lane 4", "points": 40 }, { "small": "Tuesday, March 15, 1988" }, { "line": true },
+        { "columns": [["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], ["IVY", "X", "9 /", "X", "8 1", "X", "X", "9 /", "X", "9 -", ""], ["", "20", "40", "59", "68", "97", "117", "137", "156", "165", ""]], "points": 26 },
+        { "gap": 10 }, { "hand": "Offered to set the pins again. She said she was saving it.  D.", "points": 42 }
+      ],
+      [
+        { "title": "Lane 4", "points": 40 }, { "small": "Tuesday" }, { "line": true },
+        { "columns": [["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"], ["IVY", "X", "X", "X", "X", "X", "X", "X", "X", "X", "", ""], ["", "30", "60", "90", "120", "150", "180", "210", "", "", "", ""]], "points": 26 },
+        { "gap": 10 }, { "hand": "Ruled that last box in herself. I told Mr. Pell it was the printer.  D.", "points": 42 }
+      ]
+    ]
+  },
+  "score_pad": {
+    "name": "score sheet", "style": "plain", "size": [0.34, 0.2], "paper": "f3ead2", "accent": "1d6b6e",
+    "pages": [[
+      { "title": "The Eleventh Frame", "points": 40 },
+      { "columns": [["Player", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], ["WALT", "8", "17", "36", "45", "", "", "", "", "", ""], ["SAL", "7", "16", "24", "33", "", "", "", "", "", ""], ["LEW", "9", "18", "38", "47", "", "", "", "", "", ""], ["____", "", "", "", "", "", "", "", "", "", ""]], "points": 28 },
+      { "gap": 6 }, { "small": "Waiting on one." }
+    ]]
+  },
+  "claim": {
+    "name": "claim ticket", "style": "typed", "size": [0.075, 0.115], "paper": "e8c98a",
+    "pages": [[
+      { "title": "CLAIM CHECK", "points": 74, "center": true }, { "line": true },
+      { "title": "44", "points": 190, "center": true },
+      { "text": "1 pr. ladies', size 7", "points": 48, "center": true },
+      { "text": "Left:  Tuesday", "points": 48, "center": true },
+      { "text": "Back by:  Tuesday", "points": 48, "center": true },
+      { "gap": 14 }, { "small": "Shoes held until called for.", "center": true, "points": 40 }
+    ]]
+  },
+  "house_rules": {
+    "name": "house rules", "style": "letter", "size": [0.5, 0.64], "glow": 0.2,
+    "pages": [[
+      { "gap": 6 }, { "title": "House Rules", "points": 78, "center": true }, { "line": true }, { "gap": 6 },
+      { "text": "Bowl your own game.", "points": 40, "center": true },
+      { "text": "Wait your turn. If there is no one ahead of you, wait a little anyway.", "points": 40, "center": true },
+      { "text": "Return what you rent.", "points": 40, "center": true },
+      { "text": "No lofting, no leaning, and no wagers over a dollar.", "points": 40, "center": true },
+      { "text": "Last one out gets the lights.", "points": 40, "center": true },
+      { "gap": 6 }, { "small": "L. Pell, Prop.", "center": true }, { "gap": 6 },
+      { "hand": "No one has been the last one out.", "points": 48, "center": true }
+    ]]
+  },
+  "punching": {
+    "name": "notice", "style": "typed", "size": [0.16, 0.12],
+    "pages": [[
+      { "text": "Punch your own card. Nobody else's.", "points": 44 },
+      { "gap": 6 }, { "hand": "Then who does the blank one?  Sal", "points": 56 }
+    ]]
+  },
+  "shirt": {
+    "name": "note pinned to the shirt", "style": "note", "size": [0.1, 0.1],
+    "pages": [[
+      { "text": "Made you one. Everybody chipped in.", "points": 62 }, { "text": "No hurry.", "points": 62 }, { "text": "Dot", "points": 62 }
+    ]]
+  },
+  "one_frame": {
+    "name": "slip of paper", "style": "deco", "size": [0.2, 0.12], "paper": "ece0c2", "ink": "2a2622", "accent": "7a2a22",
+    "pages": [[
+      { "title": "GOOD FOR ONE FRAME", "points": 60, "center": true }, { "line": true },
+      { "text": "Lane four. Any Tuesday. Does not expire.", "center": true, "points": 36 },
+      { "hand": "Already paid for.   L. Pell", "center": true, "points": 54 }
+    ]]
+  }
+}
