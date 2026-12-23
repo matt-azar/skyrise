@@ -357,8 +357,7 @@ func _build_camera() -> void:
 	# Every seat is taken. Nobody is in them, but every cushion is down.
 	_audience = Node3D.new()
 	add_child(_audience)
-	for row: Node in get_tree().get_nodes_in_group(SeatRow.GROUP):
-		(row as SeatRow).add_lowered(_audience, 1 << (ONLY_ON_FILM - 1))
+	SeatRow.add_lowered(get_tree().get_nodes_in_group(SeatRow.GROUP), _audience, 1 << (ONLY_ON_FILM - 1))
 
 
 func _process(delta: float) -> void:

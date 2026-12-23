@@ -14,30 +14,32 @@ const RAISED := deg_to_rad(-72)
 ## A cushion that never tips up, or -1.
 @export var down_for_good := -1
 
-static var _cushion: Mesh
-static var _pan: Mesh
+static var _cushion: ArrayMesh
 
-var _hinges: Array[Node3D] = []
+var _cushions: MultiMesh # One draw for the row.
+var _angles := PackedFloat32Array()
 var _taken: Seat
 var _place := 0
 
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	_cushions = _make_cushions(COUNT)
+	_angles.resize(COUNT)
 	for i: int in COUNT:
-		var hinge := pivot(Vector3(seat_x(i), 0.42, -0.16))
-		hinge.rotation.x = RAISED
-		_add_cushion(hinge)
-		_hinges.append(hinge)
+		_turn(0.0 if i == down_for_good else RAISED, i)
+	var shown := MultiMeshInstance3D.new()
+	shown.multimesh = _cushions
+	shown.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	add_child(shown)
 	for side: float in [-1.0, 1.0]:
 		var plate := words(row, 0.06, Vector3(side * (COUNT * PITCH / 2.0 + 0.036), 0.56, 0.05), Color(0.16, 0.1, 0.05), "deco")
 		plate.rotation.y = side * PI / 2.0
+		plate.visibility_range_end = 5.0
 	for node: Node in get_children():
 		if node is Seat:
 			var place := clampi(roundi(((node as Seat).position.x - seat_x(0)) / PITCH), 0, COUNT - 1)
 			(node as Seat).used.connect(func(_by: Player) -> void: _sit(node as Seat, place))
-	if down_for_good >= 0:
-		_hinges[down_for_good].rotation.x = 0.0
 	set_process(false)
 
 
@@ -59,22 +61,53 @@ static func seat_x(i: int) -> float:
 	return (i - (COUNT - 1) / 2.0) * PITCH
 
 
+## How far a cushion is tipped up, in radians: 0 is down.
+func angle(place: int) -> float:
+	return _angles[place]
+
+
+func _hinge(place: int) -> Vector3:
+	return Vector3(seat_x(place), 0.42, -0.16)
+
+
+func _turn(to: float, place: int) -> void:
+	_angles[place] = to
+	_cushions.set_instance_transform(place, Transform3D(Basis(Vector3.RIGHT, to), _hinge(place)))
+
+
 ## Cushions as the camera behind the screen sees them: all down.
-func add_lowered(parent: Node3D, layers: int) -> void:
-	for hinge: Node3D in _hinges:
-		var down := Node3D.new()
-		parent.add_child(down)
-		down.global_transform = global_transform * Transform3D(Basis.IDENTITY, hinge.position)
-		for shape: MeshInstance3D in _add_cushion(down):
-			shape.layers = layers
-			shape.position.y += 0.006
+static func add_lowered(rows: Array[Node], parent: Node3D, layers: int) -> void:
+	var many := _make_cushions(rows.size() * COUNT)
+	var back := parent.global_transform.affine_inverse()
+	for i: int in many.instance_count:
+		var row_node := rows[i / COUNT] as SeatRow
+		var at := row_node._hinge(i % COUNT) + Vector3.UP * 0.006
+		many.set_instance_transform(i, back * row_node.global_transform * Transform3D(Basis.IDENTITY, at))
+	var shown := MultiMeshInstance3D.new()
+	shown.multimesh = many
+	shown.layers = layers
+	shown.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	parent.add_child(shown)
 
 
-func _add_cushion(parent: Node3D) -> Array[MeshInstance3D]:
+static func _make_cushions(count: int) -> MultiMesh:
 	if _cushion == null:
-		_cushion = Blocks.rounded_mesh(Vector3(0.47, 0.1, 0.43), 0.04, "velvet_red")
-		_pan = Blocks.rounded_mesh(Vector3(0.45, 0.025, 0.41), 0.01, "plastic_black")
-	return [part(_cushion, Vector3(0, 0.05, 0.215), parent), part(_pan, Vector3(0, -0.01, 0.21), parent)]
+		_cushion = ArrayMesh.new()
+		_add_shape(Vector3(0.47, 0.1, 0.43), 0.04, "velvet_red", Vector3(0, 0.05, 0.215))
+		_add_shape(Vector3(0.45, 0.025, 0.41), 0.01, "plastic_black", Vector3(0, -0.01, 0.21))
+	var many := MultiMesh.new()
+	many.transform_format = MultiMesh.TRANSFORM_3D
+	many.mesh = _cushion
+	many.instance_count = count
+	return many
+
+
+static func _add_shape(size: Vector3, radius: float, material: String, at: Vector3) -> void:
+	var tool := SurfaceTool.new()
+	var from := Blocks.rounded_mesh(size, radius, material)
+	tool.append_from(from, 0, Transform3D(Basis.IDENTITY, at))
+	tool.set_material(from.surface_get_material(0))
+	tool.commit(_cushion)
 
 
 func _tip(place: int, down: bool) -> void:
@@ -82,4 +115,4 @@ func _tip(place: int, down: bool) -> void:
 		return
 	sound("creak", Vector3(seat_x(place), 0.4, 0), -16.0, 1.1 if down else 0.9)
 	var tween := create_tween()
-	tween.tween_property(_hinges[place], "rotation:x", 0.0 if down else RAISED, 0.35).set_trans(Tween.TRANS_BACK if not down else Tween.TRANS_CUBIC)
+	tween.tween_method(_turn.bind(place), _angles[place], 0.0 if down else RAISED, 0.35).set_trans(Tween.TRANS_BACK if not down else Tween.TRANS_CUBIC)

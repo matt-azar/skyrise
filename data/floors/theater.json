@@ -2,6 +2,7 @@
   "$schema": "../schema/floor.schema.json",
   "id": "theater",
   "height": 4.4,
+  "walls_hide": true,
   "baseboard": "walnut",
   "rooms": [
     {"id": "foyer", "rect": [-8, 1.3, 8, 15], "height": 4.4, "floor": "theater_carpet", "ceiling": "#c9b186 r0.9"},

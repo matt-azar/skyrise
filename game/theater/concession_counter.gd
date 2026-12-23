@@ -30,6 +30,9 @@ func _ready() -> void:
 		for side: int in 2: # And flat ones on the shelf below.
 			_box(self, CANDY[(i + 2 + side) % CANDY.size()], Transform3D(Basis.from_euler(Vector3(-0.5, 0, 0)), Vector3(x - 0.09 + side * 0.18, 0.5, 0.18)), true)
 		handle("Take a box of " + String(CANDY[i].name), Vector3(0.38, 0.3, 0.1), Vector3(x, 0.89, 0.34), _take.bind(i))
+	for node: Node in find_children("*", "GeometryInstance3D", true, false):
+		if node.owner == null: # The candy, too small to make out from the far end.
+			(node as GeometryInstance3D).visibility_range_end = 10.0
 	var till := (load("res://art/models/CashRegister_01/CashRegister_01.gltf") as PackedScene).instantiate() as Node3D
 	till.position = Vector3(-0.98, 1.12, -0.06)
 	till.scale = Vector3.ONE * 0.8

@@ -117,9 +117,8 @@ func test_foley_plays_with_the_film() -> void:
 func test_seats_tip_down_and_up() -> void:
 	await _visit()
 	var row := props.get_node(^"RowAWest") as SeatRow
-	var hinge: Node3D = row._hinges[2]
-	var up := hinge.rotation.x
+	var up := row.angle(2)
 	(row.get_node(^"Seat3") as Seat).use(game.player)
-	await wait_until(func() -> bool: return absf(hinge.rotation.x) < 0.05, 2.0, "the cushion to come down")
+	await wait_until(func() -> bool: return absf(row.angle(2)) < 0.05, 2.0, "the cushion to come down")
 	game.player.stand()
-	await wait_until(func() -> bool: return absf(hinge.rotation.x - up) < 0.05, 2.0, "the cushion to tip up")
+	await wait_until(func() -> bool: return absf(row.angle(2) - up) < 0.05, 2.0, "the cushion to tip up")
