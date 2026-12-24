@@ -1801,3 +1801,7 @@ art/models/stone_fire_pit/,stone_fire_pit,https://polyhaven.com/a/stone_fire_pit
 art/models/rome_*/,"Veiled marble figures and a covered bier made by tools/rome/statues.py",Made for Skyrise,Skyrise,Own work
 art/sounds/*rome_*.ogg,"Thunder and fire made by tools/audio/rome.py",Made for Skyrise,Skyrise,Own work
 data/julius_caesar/play.json,"Julius Caesar, cut into scenes by tools/rome/play.py",https://www.gutenberg.org/ebooks/1522,William Shakespeare,Public domain
+art/models/rome_brutus/,"Fruit trees, grass, ivy, cloaks, hats and fruit grown by tools/rome/brutus_models.py",Made for Skyrise,Skyrise,Own work
+art/pictures/rome_brutus/,"Letters in several hands written by tools/rome/brutus_letters.py, and the garden table and calendar drawn by brutus_boards.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_brutus_*.ogg,"The orchard, the clock and the street behind the door, made by tools/audio/rome_brutus.py",Made for Skyrise,Skyrise,Own work
+art/voices/rome_brutus/,"Lines of the play, spoken by kokoro voices with tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
