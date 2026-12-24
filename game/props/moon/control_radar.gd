@@ -39,8 +39,8 @@ func _make() -> void:
 		set_reach((reach + 1) % REACHES.size())
 		sound("moon_control_detent", PANEL_AT), panel).name = "Range"
 	cylinder(0.02, 0.02, Vector3(0.33, 0.0, 0.012), "#d2571e r0.5", panel).rotation.x = PI / 2.0
-	words("WHO IS OUT?", 0.0175, Vector3(0.33, 0.055, 0.008), Color("eef0ea"), "sign", panel)
-	handle("Ask who is out", Vector3(0.1, 0.1, 0.07), Vector3(0.33, 0, 0.03), func(_who: Player) -> void: count(), panel).name = "Count"
+	words("LOCATE", 0.0175, Vector3(0.33, 0.055, 0.008), Color("eef0ea"), "sign", panel)
+	handle("Locate the vehicles", Vector3(0.1, 0.1, 0.07), Vector3(0.33, 0, 0.03), func(_who: Player) -> void: count(), panel).name = "Count"
 	rounded(Vector3(0.34, 0.045, 0.008), 0.003, Vector3(0.24, -0.105, 0.008), "#101112 r0.5", panel)
 	_readout = words("", 0.0155, Vector3(0.24, -0.105, 0.0135), Color("a9f0b4"), "terminal", panel)
 	set_reach(reach)
@@ -61,7 +61,8 @@ func count() -> void:
 	for id: String in _moving:
 		var at := place_of(_moving[id])
 		lines.append("%s: %d M, BEARING %03d" % [id, at.length(), int(MoonControl.bearing(Vector3(at.x, 0, at.y)).x)])
-	lines.append("SUPPER HILL: 7 CHAIRS")
+	if lines.is_empty():
+		lines.append("NO VEHICLES FOUND")
 	_readout.text = lines[_said % lines.size()]
 	_readout.pixel_size = (0.0155 if _readout.text.length() < 24 else 0.0115) / 64.0
 	_said += 1

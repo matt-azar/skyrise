@@ -1,7 +1,7 @@
 class_name MoonSurfaceWell
 extends Prop
 ## A crater floor the sun has never reached. Frost lies on it that glitters in any lamp and
-## glows for a while when the lamp goes out. Somebody has made use of the frost.
+## glows for a while when the lamp goes out.
 ## The origin is the middle of its floor.
 
 const REACH := 13.0
@@ -72,11 +72,11 @@ func _snowman() -> void:
 		snow.visibility_range_end = 0.0
 		_frost.append(snow)
 	Blocks.add_shape(self, "Snowman", Vector3(0.8, 1.8, 0.8), Vector3(0, 0.9, 0))
-	var shape := MoonSurfaceShape.new() # He looks west, to whoever comes down the line.
+	var shape := MoonSurfaceShape.new()
 	shape.frame = Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3.ZERO)
 	for x: float in [-0.085, 0.085]:
 		shape.ball(Vector3(0.05, 0.05, 0.04), Vector3(x, 1.68, 0.222), "#1c1b1a r0.7", Vector3.ZERO, 8)
-	for i: int in 5: # A regulation smile
+	for i: int in 5:
 		var a := (i - 2) * 0.36
 		shape.ball(Vector3(0.028, 0.028, 0.025), Vector3(sin(a) * 0.12, 1.585 - 0.035 * cos(a) + 0.02, 0.232 + 0.012 * cos(a)), "#1c1b1a r0.7", Vector3.ZERO, 7)
 	shape.lathe([Vector2(0.026, 0), Vector2(0.018, 0.09), Vector2(0, 0.19)], Vector3(0, 1.625, 0.23), "#e8691e r0.7", Vector3(86, 0, 0), 10)
@@ -89,7 +89,7 @@ func _snowman() -> void:
 	shape.tube([Vector3(-0.3, 1.18, 0), Vector3(-0.66, 1.1, 0.16), Vector3(-0.88, 1.16, 0.26)], 0.011, "#b9bec0 r0.3 m0.6")
 	for i: int in 3:
 		shape.tube([Vector3(-0.88, 1.16, 0.26), Vector3(-0.98, 1.13 + 0.05 * i, 0.28)], 0.006, "#b9bec0 r0.3 m0.6")
-	# Peg's scarf
+	# The scarf
 	for i: int in 14:
 		var a := TAU * i / 14.0
 		shape.rounded(Vector3(0.12, 0.1, 0.06), 0.028, Vector3(sin(a) * 0.235, 1.425 + 0.012 * sin(a * 2.0), cos(a) * 0.235), "#a84e2a r0.95" if i % 2 == 0 else "#c89a34 r0.95", Vector3(0, rad_to_deg(a), 0))
@@ -105,11 +105,11 @@ func _snowman() -> void:
 	hat.ball(Vector3(0.05, 0.05, 0.02), Vector3(0, 0.085, 0.212), "#d8a83c r0.3 m0.5", Vector3.ZERO, 10)
 	MoonSurfaceKit.show_mesh(self, hat.finish(MoonSurfaceKit.paint(true)), Vector3.ZERO, _hat)
 	_hat.rotation = Vector3(0.05, 0, 0.16)
-	var fix := handle("Straighten his hat", Vector3(0.55, 0.35, 0.55), Vector3(0, 1.88, 0), func(_who: Player) -> void: pass)
+	var fix := handle("Straighten the hat", Vector3(0.55, 0.35, 0.55), Vector3(0, 1.88, 0), func(_who: Player) -> void: pass)
 	fix.used.connect(func(_who: Player) -> void:
 		var straight := absf(_hat.rotation.z) < 0.02
 		create_tween().tween_property(_hat, ^"rotation:z", 0.16 if straight else 0.0, 0.5).set_trans(Tween.TRANS_BACK)
-		fix.prompt = "Straighten his hat" if straight else "Tip his hat")
+		fix.prompt = "Straighten the hat" if straight else "Tilt the hat")
 
 
 ## Two frost angels, and the boots of whoever made them.

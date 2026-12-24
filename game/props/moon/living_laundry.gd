@@ -36,8 +36,6 @@ func _ready() -> void:
 			_swing[i] = 0.9 * (side if side != 0.0 else 1.0)
 			_phase[i] = 0.0
 			sound("moon_living_cloth", pair.position, -12.0, 1.3)
-			if i == 6:
-				Captions.say(self, "These are still wet.")
 			set_process(true), pair)
 
 

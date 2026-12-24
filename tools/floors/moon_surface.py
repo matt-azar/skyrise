@@ -56,8 +56,6 @@ def place():
         O("surface_set", "moon_surface_set", *SET),
         on_set("surface_sofa", "moon_surface_sofa", -1.0, -1.55, 0, 0.06), on_set("surface_lounge", "moon_surface_lounge", 1.9, -1.2, -42, 0.06),
         on_set("surface_director", "moon_surface_director", -0.75, 5.75, 172), on_set("surface_script_chair", "moon_surface_director", -1.65, 5.45, 158), on_set("surface_visitor_chair", "moon_surface_director", 1.35, 5.8, 190),
-        on_set("surface_script", "document", -1.62, 5.4, 158, 0.475, text="moon_surface/script"),
-        on_set("surface_props_note", "document", 0.28, 0.38, 20, 0.492, text="moon_surface/magazine"),
         O("surface_well", "moon_surface_well", 150, 72),
         O("surface_house", "moon_surface_house", 70, -96),
         O("surface_hatch", "moon_surface_hatch", -9, -27, 0),
@@ -78,7 +76,7 @@ def on_view(name, x, z, yaw, pitch=0, up=1.67, **k):
 
 
 def moment(t):
-    return {"name": f"rise_{t:02d}", "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/SurfaceHill/Card", "call": ["show_moment", t]}
+    return {"name": f"rise_{t:02d}", "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/SurfaceHill/Pictures", "call": ["show_moment", t]}
 
 
 VIEWS = [
@@ -90,8 +88,8 @@ VIEWS = [
     on_view("set_film", 0.35, 3.85, 0, -4, 1.42, fov=46), on_view("set_back", 5.5, -6.5, 145, -2), on_view("set_side", -6.5, 1.5, -80, 0), on_view("set_wide", -3.6, 7.8, -22, -2, 2.0), on_view("set_sofa", -0.7, -1.4, 218, -8, 1.2), on_view("set_phone", 0.3, 1.5, 0, -35, 1.5),
     on_view("set_behind", 0.6, 7.2, -4, -8),
     v("well_top", 119, 72, -90, -22), v("well_bottom", 146.4, 74.2, -58, -10), {"name": "well_dark", "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/SurfaceWell/Book", "call": ["show_dark", True]},
-    v("house_front", 72.5, -86.5, 12, 6), v("house_far", 50, -78, -48, 2), v("house_through", 70, -92.5, 0, 8), v("house_box", 71.6, -87.6, 0, -18),
-    v("hatch", -9.6, -25.2, -10, -32), v("hatch_feet", -14.6, -30.6, -115, -30), v("canyon", 0, -174.6, 0, -8), v("canyon_side", 7, -183, 40, 2), v("canyon_down", 2, -195, 160, 8),
-    v("marker", -3.0, 19.2, 165, -8), v("cairn", 44.2, -45.2, 8, -20), v("wrench", -22, -13.9, 20, -45), v("initials", 24.2, 96.6, 8, -30), v("hopscotch", 9.7, 34.5, -28, -30),
+    v("house_front", 72.5, -86.5, 12, 6), v("house_far", 50, -78, -48, 2), v("house_through", 70, -92.5, 0, 8),
+    v("hatch", -9.6, -25.2, -10, -32), v("canyon", 0, -174.6, 0, -8), v("canyon_side", 7, -183, 40, 2), v("canyon_down", 2, -195, 160, 8),
+    v("marker", -3.0, 19.2, 165, -8), v("cairn", 44.2, -45.2, 8, -20), v("wrench", -22, -13.9, 20, -45), v("initials", 24.2, 96.6, 8, -30),
     moment(6), moment(14), moment(22), moment(33), moment(48), moment(58), moment(76), moment(87),
 ]

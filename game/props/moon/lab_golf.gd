@@ -56,8 +56,8 @@ var _wait := 0.0
 
 func _ready() -> void:
 	words("GOLF", 0.09, Vector3(-1.7, 1.505, -0.85), Color("f4efe2"), "sign")
-	words("Stillwater Country Club.  Replace your divots.", 0.034, Vector3(-1.7, 1.37, -0.853), Color("2a2d2e"), "typed")
-	words("T. LAMB      214 M\n(ask anyone)", 0.062, Vector3(-1.7, 1.22, -0.853), Color("26345e"), "hand")
+	words("LONGEST DRIVE", 0.045, Vector3(-1.7, 1.37, -0.853), Color("2a2d2e"), "sign")
+	words("T. LAMB      214 M", 0.062, Vector3(-1.7, 1.2, -0.853), Color("26345e"), "hand")
 	_sign = words("", 0.062, Vector3(-1.7, 1.0, -0.853), Color("a8371f"), "hand")
 	_racked = pivot(Vector3(1.085, 0.02, -0.02))
 	_racked.rotation = Vector3(-0.1, 0, 0.05)
@@ -172,7 +172,7 @@ func _tee_up() -> void:
 	_swing.basis = _pose(0.0)
 	_tee_ball.show()
 	_station.field_of_view = 0.0
-	_station.say_hint("[A] [D]  Aim     [W] [S]  Loft: %d°     [Hold Space]  Swing back     [Esc]  Walk off" % roundi(rad_to_deg(_loft)))
+	_station.say_hint("[A] [D]  Aim     [W] [S]  Loft: %d°     [Hold Space]  Swing back     [Esc]  Step back" % roundi(rad_to_deg(_loft)))
 	_turn(0.0)
 
 
@@ -216,11 +216,11 @@ func _physics_process(delta: float) -> void:
 			_turn(-stick.x * delta * 0.5)
 			if stick.y != 0.0:
 				_loft = clampf(_loft - stick.y * delta * 0.4, 0.26, 1.13)
-				_station.say_hint("[A] [D]  Aim     [W] [S]  Loft: %d°     [Hold Space]  Swing back     [Esc]  Walk off" % roundi(rad_to_deg(_loft)))
+				_station.say_hint("[A] [D]  Aim     [W] [S]  Loft: %d°     [Hold Space]  Swing back     [Esc]  Step back" % roundi(rad_to_deg(_loft)))
 			if _station.is_held():
 				state = BACK
 				_time = 0.0
-				_station.say_hint("Let go to swing. Then [Space] again, just as the club meets the ball.")
+				_station.say_hint("Release [Space] to swing. Press it again when the club meets the ball.")
 		BACK:
 			_time += delta
 			power = 1.0 - absf(1.0 - fmod(_time / 1.5, 2.0)) # Up to the top, and slowly down again.
@@ -246,7 +246,7 @@ func _hit() -> void:
 	_is_clean = early <= SNAP
 	_miss = 0.0 if _is_clean else randf_range(-1.0, 1.0) * (0.11 if _pressed_at >= 0.0 else 0.06)
 	launch(power * (1.0 if _is_clean else 0.86), _aim + _miss)
-	_station.say_hint("[Space]  Next ball     [Esc]  Walk off")
+	_station.say_hint("[Space]  Next ball     [Esc]  Step back")
 	create_tween().tween_method(func(back: float) -> void: _swing.basis = _pose(back), 0.0, -power * 1.7, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
@@ -335,7 +335,7 @@ func _stop() -> void:
 	_rolled = true
 	var flat := Vector2(_at.x - _from.x, _at.z - _from.z).length()
 	var here := _at - MoonBase.middle
-	var said := "%d meters." % roundi(flat)
+	var said := "The ball went %d meters." % roundi(flat)
 	var pin := 0
 	var off := INF
 	for i: int in PINS.size():
@@ -345,7 +345,7 @@ func _stop() -> void:
 			pin = i
 	var is_in := off < 0.6
 	if is_in:
-		said = "In the hole. Number %d, from %d meters. Nobody will believe it." % [pin + 1, roundi(flat)]
+		said = "The ball is in hole %d. The distance was %d meters." % [pin + 1, roundi(flat)]
 		sound("moon_lab_cup", TEE, -4.0)
 	else:
 		lying.append(here)
@@ -353,15 +353,11 @@ func _stop() -> void:
 			lying.pop_front()
 		_show_balls()
 		if off < 12.0:
-			said += " %.1f from flag %d." % [off, pin + 1]
+			said += " It is %.1f meters from flag %d." % [off, pin + 1]
 	if flat > best:
-		if flat > THEO:
-			said += " Farther than Theo ever did." if best <= THEO else " A new record."
-		elif best > 0.0 and not is_in:
-			said += " Your best yet."
 		best = flat
 	if not _is_clean and _station.in_use() and flat < 60.0 and not is_in:
-		said += " Press [Space] again as the club comes down."
+		said += " Press [Space] again when the club meets the ball."
 	closest = minf(closest, off)
 	_write()
 	Captions.say(self, said, 5.0)

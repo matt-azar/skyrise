@@ -23,9 +23,9 @@ var _look := 0.0
 
 func _ready() -> void:
 	sign_words("AIR", 0.065, Vector3(-0.5, 1.905, 0.478), PALE)
-	sign_words("OUT WITH THE OLD", 0.045, Vector3(0.14, 1.905, 0.478), PALE)
-	tape("LEFT LUNG", 0.02, Vector3(SLOTS[0], 1.02, 0.476))
-	tape("RIGHT LUNG", 0.02, Vector3(SLOTS[1], 1.02, 0.476))
+	sign_words("CARBON DIOXIDE REMOVAL", 0.045, Vector3(0.14, 1.905, 0.478), PALE)
+	tape("BED A", 0.02, Vector3(SLOTS[0], 1.02, 0.476))
+	tape("BED B", 0.02, Vector3(SLOTS[1], 1.02, 0.476))
 	_hand = needle(Vector3(0.45, 1.27, 0.478), 0.12, "CO2")
 	for i: int in 2:
 		_loads.append(pivot(Vector3(SLOTS[i], 1.23, 0.44)))
@@ -37,7 +37,7 @@ func _ready() -> void:
 	tape("NEW", 0.03, Vector3(-0.36, 0.60, 0.478))
 	_rack = handle("Take a new cartridge", Vector3(0.54, 0.46, 0.16), Vector3(-0.36, 0.38, 0.52), func(player: Player) -> void: _take_new(player))
 	sign_words("SPENT", 0.055, Vector3(0.36, 0.565, 0.486), PALE)
-	_bin = handle("Bin", Vector3(0.48, 0.56, 0.14), Vector3(0.36, 0.42, 0.52), func(_player: Player) -> void: _drop_in())
+	_bin = handle("Put the cartridge in the bin", Vector3(0.48, 0.56, 0.14), Vector3(0.36, 0.42, 0.52), func(_player: Player) -> void: _drop_in())
 	_hum = loop("loop_moon_suits_fan", Vector3(0, 1.6, 0.4), -20.0, 7.0)
 	remember()
 	_show()
@@ -80,9 +80,8 @@ func _use(slot: int, player: Player) -> void:
 			sound("moon_suits_cartridge", at, -4.0)
 			if slots == ["fresh", "fresh"]:
 				MoonBase.enter(self, "suits_air")
-				Captions.say(self, "It smells of nothing at all. Perfect.")
 		else:
-			Captions.say(self, "It wants a cartridge.")
+			Captions.say(self, "Take a new cartridge from the rack below.")
 			return
 	else:
 		var item := _held(slots[slot] == "fresh")
@@ -103,7 +102,6 @@ func _take_new(player: Player) -> void:
 
 func _drop_in() -> void:
 	if not Hands.has(self, "cartridge"):
-		Captions.say(self, "Eleven of them. One smells of lettuce.")
 		return
 	Hands.of(get_tree().get_first_node_in_group(&"player") as Player).discard()
 	sound("moon_suits_cartridge", Vector3(0.36, 0.4, 0.5), -6.0, 0.7)
@@ -122,7 +120,7 @@ func _show() -> void:
 
 func _count() -> void:
 	_spares[SPARES - 1].visible = not Hands.has(self, "cartridge:fresh")
-	_bin.prompt = "Bin the cartridge" if Hands.has(self, "cartridge") else "Look in the bin"
+	allow(_bin, Hands.has(self, "cartridge"))
 	_rack.prompt = "Put the cartridge back" if Hands.has(self, "cartridge:fresh") else "Take a new cartridge"
 
 

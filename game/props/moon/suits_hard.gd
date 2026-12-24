@@ -24,9 +24,6 @@ func _ready() -> void:
 		rounded(Vector3(0.05, 0.05, 0.12), 0.012, Vector3(0, 0.50, 0), ORANGE if i == 1 else SAGE_DARK, broom)
 		rounded(Vector3(0.05, 0.12, 0.15), 0.02, Vector3(0, 0.57, 0), "#c9b67e r1", broom)
 	_handle = handle("Tip the helmet back", Vector3(0.46, 0.4, 0.46), at + Vector3(0, 1.72, 0.03), func(_player: Player) -> void: _tip(not is_open))
-	handle("Shake hands", Vector3(0.2, 0.2, 0.22), at + Vector3(0.385, 0.75, 0.29), func(_player: Player) -> void:
-		sound("moon_suits_creak", at + Vector3(0.4, 0.8, 0.3), -8.0, 0.8)
-		Captions.say(self, "It squeaks."))
 	remember()
 	_tip(false, true)
 

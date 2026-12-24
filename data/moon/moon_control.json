@@ -2,60 +2,140 @@
   "received": [
     "HOUSTON TO STILLWATER   20 JUL 1969  0815",
     "",
-    "THEY LAND THIS AFTERNOON.",
-    "THE WHOLE WORLD WILL BE LISTENING.",
+    "THE LANDING IS SCHEDULED FOR THIS",
+    "AFTERNOON, 1,200 MILES WEST OF YOU.",
     "",
-    "LIGHTS LOW.  STAY OFF THE AIR.",
-    "DO NOT SPOIL IT FOR THEM.",
+    "KEEP THE LIGHTS LOW.",
+    "STAY OFF THE AIR UNTIL FURTHER ORDERS.",
     "",
     "ACKNOWLEDGE.",
     "",
-    "> ACKNOWLEDGED. WE WERE HERE FIRST",
-    "> STRIKE THAT",
     "> ACKNOWLEDGED. L. BRANDYWINE",
     "",
     "HOUSTON TO STILLWATER   20 JUL 1969  1519",
     "",
-    "DID YOU HEAR THAT?",
+    "THE VISITORS LANDED AT 1517.",
     "",
-    "> EVERY WORD. P. SORRELL",
+    "> RECEIVED. P. SORRELL",
     ""
   ],
   "messages": {
-    "not_heard": [
+    "stay_off": [
       "HOUSTON TO STILLWATER   20 JUL 1969  2214",
       "",
-      "FOR THE RECORD WE HEARD NOTHING.",
+      "WE RECEIVED A SIGNAL FROM YOUR",
+      "TRANSMITTER.",
       "",
-      "SIX OF US TOOK OFF OUR HEADSETS",
-      "TO HEAR IT BETTER.",
-      "",
-      "YOU WERE FIRST.  WE HAVE NOT FORGOTTEN.",
+      "STAY OFF THE AIR UNTIL FURTHER ORDERS.",
       ""
     ]
   },
-  "lost": ["MESSAGE RECEIVED.", "NOBODY HERE KNOWS WHAT IT MEANS.", "WE ARE ALL VERY PLEASED TO HAVE IT."],
+  "lost": [
+    "NOT UNDERSTOOD.",
+    "TYPE HELP FOR A LIST OF SUBJECTS."
+  ],
   "answers": [
-    {"to": ["HELP"], "say": ["ASK ABOUT:  SUPPER.  EARTH.  CREW.", "VISITORS.  DISH.  TIME.  WEATHER.", "OR JUST SAY HELLO."]},
-    {"to": ["HELLO", "HI ", "GOOD EVENING"], "say": ["HELLO STILLWATER.", "YOU TYPE DIFFERENTLY TODAY."]},
-    {"to": ["IVY"], "say": ["", "", "SAY AGAIN?"]},
-    {"to": ["SUPPER", "FOOD", "DINNER", "EAT"], "say": ["SUPPER WAS AT SEVEN.", "PLATES IN THE GALLEY.  PLEASE STACK."]},
-    {"to": ["EARTH", "RISE"], "say": ["IT COMES UP IN THE SOUTH,", "ONCE IN FOUR WEEKS, FROM WHERE YOU ARE.", "TAKE A CHAIR.  IT IS WORTH A CHAIR."]},
-    {"to": ["CREW", "WHO", "WHERE"], "say": ["BRANDYWINE  CALLOWAY  POKORNY", "SORRELL  ACHTERBERG  LAMB", "ALL UP THE HILL.  COFFEE IS ON."]},
-    {"to": ["VISITOR", "FELLOWS", "TWO", "LAND"], "say": ["TWO, 1,200 MILES WEST OF YOU.", "THEY ARE DOING FINE.", "PLEASE DO NOT GO AND SAY HELLO."]},
-    {"to": ["DISH", "TV", "TELEVISION", "PICTURE"], "say": ["BAD PICTURE?  POINT THE DISH AT US.", "174 DEGREES, 10 UP."]},
-    {"to": ["TIME", "CLOCK"], "say": ["PAST TEN.  PAST YOUR BEDTIME.", "IT TOOK 1.3 SECONDS TO ASK", "AND 1.3 TO TELL YOU."]},
-    {"to": ["WEATHER", "RAIN", "WIND"], "say": ["HOUSTON 81 AND STICKY.", "STILLWATER, SAME AS EVER."]},
-    {"to": ["HOME", "NEW YORK"], "say": ["STILL HERE.  THERE IS A LIGHT ON."]},
-    {"to": ["LIGHT"], "say": ["LOW, PLEASE."]},
-    {"to": ["THANK"], "say": ["ANY TIME, STILLWATER."]},
-    {"to": ["BYE", "GOOD NIGHT", "GOODNIGHT"], "say": ["GOOD NIGHT.  LEAVE THE MACHINE ON.", "WE LIKE TO HEAR IT RUNNING."]},
-    {"to": ["BROOM", "MOP"], "say": ["PRACTICAL.  THANK YOU."]}
+    {
+      "to": [
+        "HELP"
+      ],
+      "say": [
+        "SUBJECTS:  CREW.  VISITORS.  DISH.",
+        "EARTH.  SUN.  TIME.  ORDERS."
+      ]
+    },
+    {
+      "to": [
+        "HELLO",
+        "GOOD EVENING"
+      ],
+      "say": [
+        "HOUSTON HERE.  GO AHEAD."
+      ]
+    },
+    {
+      "to": [
+        "CREW",
+        "WHO",
+        "WHERE"
+      ],
+      "say": [
+        "CREW OF SIX:",
+        "BRANDYWINE  CALLOWAY  POKORNY",
+        "SORRELL  ACHTERBERG  LAMB"
+      ]
+    },
+    {
+      "to": [
+        "VISITOR",
+        "LAND"
+      ],
+      "say": [
+        "TWO MEN, 1,200 MILES WEST OF YOU.",
+        "THEY LANDED AT 1517 HOUSTON TIME."
+      ]
+    },
+    {
+      "to": [
+        "DISH",
+        "TELEVISION",
+        "PICTURE"
+      ],
+      "say": [
+        "POINT THE DISH AT 174 DEGREES, 10 UP."
+      ]
+    },
+    {
+      "to": [
+        "EARTH"
+      ],
+      "say": [
+        "THE EARTH IS 244,000 MILES FROM YOU.",
+        "IT IS AT 174 DEGREES, 10 UP."
+      ]
+    },
+    {
+      "to": [
+        "SUN"
+      ],
+      "say": [
+        "THE SUN IS 11 DEGREES ABOVE",
+        "YOUR WESTERN HORIZON."
+      ]
+    },
+    {
+      "to": [
+        "TIME",
+        "DELAY"
+      ],
+      "say": [
+        "A SIGNAL TAKES 1.3 SECONDS",
+        "TO TRAVEL EACH WAY."
+      ]
+    },
+    {
+      "to": [
+        "ORDER",
+        "LIGHT"
+      ],
+      "say": [
+        "KEEP THE LIGHTS LOW.",
+        "STAY OFF THE AIR UNTIL FURTHER ORDERS."
+      ]
+    }
   ],
   "log": [
-    ["8:15 AM", "Orders came. Lights low, stay off the air. Fine."],
-    ["3:17 PM", "They're down! Nobody here said a word for a whole minute. Then Ed dropped a wrench."],
-    ["3:19 PM", "Lionel shook everybody's hand. Mine twice."],
-    ["9:30 PM", "All hands up the hill with chairs and a thermos. Back by supper. (Supper was at 7. - Sam)"]
+    [
+      "8:15 AM",
+      "Orders received from Houston. Lights are to stay low and we are to stay off the air."
+    ],
+    [
+      "3:17 PM",
+      "The visitors landed. I recorded it from the receiver."
+    ],
+    [
+      "9:30 PM",
+      "The crew left for Supper Hill to watch the Earth rise."
+    ]
   ]
 }

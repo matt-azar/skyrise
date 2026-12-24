@@ -42,7 +42,7 @@ func _ready() -> void:
 func _swing_lid() -> void:
 	if speed > 0.5:
 		sound("vault_click", Vector3(0, 0.9, 0.2), -6.0)
-		Captions.say(self, "Locked until it stops.")
+		Captions.say(self, "The lid is locked while the rotor turns.")
 		return
 	is_open = not is_open
 	_lid_handle.prompt = "Close the lid" if is_open else "Open the lid"
@@ -55,7 +55,7 @@ func _start() -> void:
 		_left = 0.0
 		return
 	if is_open:
-		Captions.say(self, "Not with the lid open.")
+		Captions.say(self, "The lid must be closed.")
 		return
 	sound("switch", Vector3(0, 0.5, 0.3), -6.0)
 	_wants = 60.0

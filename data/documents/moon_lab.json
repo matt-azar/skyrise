@@ -1,6 +1,6 @@
 {
  "notebook": {
-  "name": "Dr. Calloway's notebook",
+  "name": "field guide",
   "style": "letter",
   "paper": "efe9d6",
   "size": [
@@ -10,24 +10,41 @@
   "pages": [
    [
     {
-     "title": "Fourteen Kinds of Moon",
-     "points": 52
+     "title": "Field Guide to Local Rocks",
+     "points": 46
+    },
+    {
+     "small": "Dr. Iris Calloway, July 1969"
     },
     {
      "line": true
     },
     {
-     "hand": "Field notes, I. Calloway. How to tell them apart by looking. Where they are is on my map, some of it.",
-     "points": 38
+     "hand": "This guide covers the fourteen kinds of rock found within 250 meters of the station. My map on the west wall shows some of them.",
+     "points": 36
     },
+    {
+     "hand": "Take a sample bag and tongs. A bag holds six rocks.",
+     "points": 36
+    },
+    {
+     "hand": "Weigh each rock, cut one slice on the saw, and study the slice in the microscope. Then place the rock in the sample case.",
+     "points": 36
+    }
+   ],
+   [
     {
      "hand": "Mare basalt",
      "points": 44,
      "color": "a8371f"
     },
     {
-     "hand": "Dark gray, even, heavy. No holes. Dullest one here and most of the Moon.",
-     "points": 38
+     "hand": "Dark gray, heavy and fine grained. It is hardened lava, and it forms the dark plains of the Moon.",
+     "points": 36
+    },
+    {
+     "hand": "North, near Quarrel Canyon.",
+     "points": 36
     },
     {
      "hand": "Vesicular basalt",
@@ -35,8 +52,12 @@
      "color": "a8371f"
     },
     {
-     "hand": "The same, but full of bubbles, like bread.",
-     "points": 38
+     "hand": "Basalt with round holes. The holes are gas bubbles trapped in cooling lava.",
+     "points": 36
+    },
+    {
+     "hand": "South, west of Supper Hill.",
+     "points": 36
     },
     {
      "hand": "Breccia",
@@ -44,8 +65,12 @@
      "color": "a8371f"
     },
     {
-     "hand": "A patchwork. Pale bits stuck in dark bits stuck in pale bits. Look around the rims of big craters.",
-     "points": 38
+     "hand": "Light and dark fragments, pressed and welded together by impacts.",
+     "points": 36
+    },
+    {
+     "hand": "100 meters north, on a crater rim.",
+     "points": 36
     }
    ],
    [
@@ -55,8 +80,12 @@
      "color": "a8371f"
     },
     {
-     "hand": "A WHITE one. You will know. You will shout.",
-     "points": 38
+     "hand": "White. It is nearly all plagioclase feldspar and may be part of the first crust.",
+     "points": 36
+    },
+    {
+     "hand": "180 meters east, on a crater rim.",
+     "points": 36
     },
     {
      "hand": "Orange glass soil",
@@ -64,8 +93,12 @@
      "color": "a8371f"
     },
     {
-     "hand": "Orange. Really orange. Take it to the lab in the light, then sit down.",
-     "points": 38
+     "hand": "Small orange beads of volcanic glass. The color comes from titanium.",
+     "points": 36
+    },
+    {
+     "hand": "65 meters east.",
+     "points": 36
     },
     {
      "hand": "Green glass",
@@ -73,28 +106,40 @@
      "color": "a8371f"
     },
     {
-     "hand": "A pale green clod. Crumbles. Low ground, near the orange.",
-     "points": 38
+     "hand": "A pale green clod of volcanic glass beads, rich in magnesium.",
+     "points": 36
     },
+    {
+     "hand": "75 meters east.",
+     "points": 36
+    }
+   ],
+   [
     {
      "hand": "Dunite",
      "points": 44,
      "color": "a8371f"
     },
     {
-     "hand": "Olive green all through, speckled and sugary. Very old, very deep, very pretty.",
-     "points": 38
-    }
-   ],
-   [
+     "hand": "Olive green and coarse. It is nearly all olivine and formed deep below the crust.",
+     "points": 36
+    },
     {
-     "hand": "Ilmenite",
+     "hand": "Beside House Rock.",
+     "points": 36
+    },
+    {
+     "hand": "Ilmenite basalt",
      "points": 44,
      "color": "a8371f"
     },
     {
-     "hand": "Black, flat, shiny. Down in the canyon, where the wall fell.",
-     "points": 38
+     "hand": "Black and shiny. Ilmenite is an oxide of iron and titanium.",
+     "points": 36
+    },
+    {
+     "hand": "190 meters north, in Quarrel Canyon.",
+     "points": 36
     },
     {
      "hand": "Iron meteorite",
@@ -102,66 +147,81 @@
      "color": "a8371f"
     },
     {
-     "hand": "Brown and rusty-looking, and twice the weight of anything else. Cut it. Cut it and LOOK.",
-     "points": 38
+     "hand": "Brown, metallic and very heavy. A sawn face shows bands of two iron-nickel alloys.",
+     "points": 36
     },
+    {
+     "hand": "In the Well. Bring a lamp.",
+     "points": 36
+    }
+   ],
+   [
     {
      "hand": "Impact melt",
      "points": 44,
      "color": "a8371f"
     },
     {
-     "hand": "Black, smooth and flat. Rock that splashed. Try the middle of a crater, not the edge.",
-     "points": 38
+     "hand": "Smooth and black. Rock melted by an impact and cooled on the crater floor.",
+     "points": 36
     },
     {
-     "hand": "KREEP",
+     "hand": "85 meters north, in a small crater.",
+     "points": 36
+    },
+    {
+     "hand": "KREEP basalt",
      "points": 44,
      "color": "a8371f"
     },
     {
-     "hand": "Gray with a warm tint. Boring. The counter clicks. Out past the rim pad.",
-     "points": 38
+     "hand": "Gray with a warm tint. It holds potassium, rare earths and phosphorus, and is slightly radioactive.",
+     "points": 36
+    },
+    {
+     "hand": "Beside the rim pad.",
+     "points": 36
+    },
+    {
+     "hand": "Impact glass",
+     "points": 44,
+     "color": "a8371f"
+    },
+    {
+     "hand": "A black teardrop. The rock melted in an impact and cooled in flight.",
+     "points": 36
+    },
+    {
+     "hand": "Near Prospector 4.",
+     "points": 36
     }
    ],
    [
     {
-     "hand": "Glass drop",
+     "hand": "Troctolite",
      "points": 44,
      "color": "a8371f"
     },
     {
-     "hand": "A black teardrop. One only. The old probe keeps an eye on it.",
-     "points": 38
+     "hand": "Pale gray with green grains of olivine. It formed deep in the crust.",
+     "points": 36
     },
     {
-     "hand": "Cut stone",
+     "hand": "Beside the far pad.",
+     "points": 36
+    },
+    {
+     "hand": "Unclassified",
      "points": 44,
      "color": "a8371f"
     },
     {
-     "hand": "I have nothing sensible to say about this one.",
-     "points": 38
+     "hand": "A basalt with one flat, polished side.",
+     "points": 36
     },
     {
-     "hand": "(no name)",
-     "points": 44,
-     "color": "a8371f"
-    },
-    {
-     "hand": "Lionel says to leave it where it is. I have left a space in the case.",
-     "points": 38
-    },
-    {
-     "gap": 10
-    },
-    {
-     "hand": "Then: SAW, for a slice. MICROSCOPE, for the slice. SCALE. CASE.",
-     "points": 38
-    },
-    {
-     "hand": "Carry a bag. It holds six. I have made the long walk for one rock, and I was not proud.",
-     "points": 38
+     "hand": "210 meters west.",
+     "points": 36
     }
    ]
   ]
@@ -171,78 +231,81 @@
   "style": "typed",
   "size": [
    0.18,
-   0.2
+   0.22
   ],
   "pages": [
    [
     {
-     "title": "What the Colors Mean"
+     "title": "Minerals Between Crossed Filters"
     },
     {
      "line": true
     },
     {
-     "text": "Crossed filters in, turn the stage."
+     "text": "Put the filters in and turn the stage."
     },
     {
-     "text": "GRAY STRIPES: feldspar."
+     "text": "PLAGIOCLASE: gray and white, often striped."
     },
     {
-     "text": "BRIGHT PINK, BLUE, GREEN: olivine."
+     "text": "OLIVINE: bright pink, blue and green."
     },
     {
-     "text": "DULL YELLOW, BROWN: pyroxene."
+     "text": "PYROXENE: yellow, orange and brown."
     },
     {
-     "text": "ALWAYS BLACK: glass, metal, or a hole."
-    },
-    {
-     "hand": "If it blinks, see Sam."
+     "text": "GLASS, METAL AND HOLES: black at every angle."
     }
    ]
   ]
  },
  "saw": {
-  "name": "saw rules",
-  "style": "note",
+  "name": "saw instructions",
+  "style": "typed",
   "size": [
    0.15,
-   0.14
+   0.15
   ],
   "pages": [
    [
     {
-     "hand": "One slice each. The blade came 240,000 miles."
+     "title": "Diamond Saw"
     },
     {
-     "hand": "Wash your hands. The dust gets into the butter.  E.P."
+     "text": "Cut one slice from each rock. The slice goes into the slide box at the microscope."
+    },
+    {
+     "text": "Loose soil does not need to be cut."
     }
    ]
   ]
  },
  "bell": {
-  "name": "note",
-  "style": "note",
+  "name": "bell jar instructions",
+  "style": "typed",
   "size": [
    0.16,
-   0.16
+   0.18
   ],
   "pages": [
    [
     {
-     "hand": "Hammer and feather."
+     "title": "Vacuum Bell"
     },
     {
-     "hand": "Try it WITH air, then without."
+     "text": "1. Drop the hammer and feather in air."
     },
     {
-     "hand": "Somebody really ought to do this on television.  Iris"
+     "text": "2. Raise them and pump out the air."
+    },
+    {
+     "text": "3. Drop them again and compare the times."
     }
    ]
   ]
  },
  "quakes": {
-  "name": "instrument log",
+  "name": "seismograph instructions",
   "style": "typed",
   "size": [
    0.19,
@@ -251,32 +314,29 @@
   "pages": [
    [
     {
-     "title": "Ground Motion"
+     "title": "Seismograph"
     },
     {
      "line": true
     },
     {
-     "text": "The Moon rings like a bell. Footsteps, doors, rover, lander: it all shows on the drum. So does jumping, Theo."
+     "text": "The seismometer stands 60 meters south of the station. This drum records its signal."
     },
     {
-     "text": "NOT EXPLAINED: seven small knocks, very deep. Every 120 seconds. The drum turns once in 40, so they stand in a column."
+     "text": "The drum turns once in 40 seconds. The pen moves one line to the right with each turn."
     },
     {
-     "hand": "Nothing natural keeps time like that."
-    },
-    {
-     "hand": "Lionel knows. Lionel said \"I see.\""
+     "text": "The trace shows moonquakes, landings, the thumper, and footsteps near the instrument."
     }
    ]
   ]
  },
  "probe": {
-  "name": "memorandum",
+  "name": "picture receiver instructions",
   "style": "typed",
   "size": [
    0.19,
-   0.23
+   0.25
   ],
   "pages": [
    [
@@ -287,21 +347,18 @@
      "line": true
     },
     {
-     "text": "Landed 1966. Built to last 90 days. Nobody has told it."
+     "text": "Prospector 4 landed in 1966. Its camera turns through four positions and stores one picture of each."
     },
     {
-     "text": "The camera turns by itself. It follows whoever is nearest."
+     "text": "Press REQUEST to receive the next picture."
     },
     {
-     "text": "Ask for a picture any time. If it is smeared, the lens wants wiping. That is a walk of 100 meters, east by south."
-    },
-    {
-     "hand": "It counts people. It is never wrong. Peg checked, twice, and then went to lie down."
+     "text": "If the pictures are smeared, wipe the lens. The probe is 100 meters east-southeast of the station."
     }
    ]
   ]
  },
- "supper": {
+ "bags": {
   "name": "note",
   "style": "note",
   "size": [
@@ -311,10 +368,7 @@
   "pages": [
    [
     {
-     "hand": "Bags and tongs. Take one."
-    },
-    {
-     "hand": "Six rocks each. Not seven.  I.C."
+     "hand": "Sample bags and tongs. Each bag holds six rocks. Please hang them up after use."
     }
    ]
   ]

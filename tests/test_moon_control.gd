@@ -23,7 +23,7 @@ func test_moon_control_radio_plays_the_landing_and_gets_an_answer() -> void:
 	await wait_until(func() -> bool: return &"transmission" in told, 8.0, "Houston to answer")
 	await wait_until(func() -> bool: return paper.is_printing, 8.0, "the teletype to start")
 	await wait_until(func() -> bool: return not paper.is_printing, 60.0, "the teletype to finish")
-	check("\n".join(PackedStringArray(paper.capture())).contains("WE HEARD NOTHING"), "the message is on the paper")
+	check("\n".join(PackedStringArray(paper.capture())).contains("STAY OFF THE AIR UNTIL FURTHER ORDERS"), "the message is on the paper")
 	var kept: Variant = radio.capture()
 	radio.restore({"tuned": 5.0, "sent": 0})
 	radio.restore(JSON.parse_string(JSON.stringify(kept)))
@@ -34,7 +34,7 @@ func test_moon_control_teletype_answers_what_is_typed() -> void:
 	var paper := await enter("ControlTeletype") as MoonControlTeletype
 	await stand_on(7.5, 2.3)
 	await use(paper.get_node(^"Station") as PropStation, "the teletype")
-	for letter: String in "supper".split(""):
+	for letter: String in "visitors".split(""):
 		var event := InputEventKey.new()
 		event.pressed = true
 		event.unicode = letter.unicode_at(0)
@@ -49,7 +49,7 @@ func test_moon_control_teletype_answers_what_is_typed() -> void:
 	await wait_until(func() -> bool: return paper.is_printing, 5.0, "an answer")
 	await wait_until(func() -> bool: return not paper.is_printing, 20.0, "the end of it")
 	var words := "\n".join(PackedStringArray(paper.capture()))
-	check(words.contains("> SUPPER") and words.contains("SUPPER WAS AT SEVEN"), "supper is answered: " + words)
+	check(words.contains("> VISITORS") and words.contains("THEY LANDED AT 1517"), "it is answered: " + words)
 	paper.restore(["A", "B"])
 	equal(paper.capture(), ["A", "B"], "the paper after a save")
 

@@ -1,4 +1,4 @@
-"""The rover, Buttercup: herself, her tracks, the Stillwater 500 and its scoreboard. See moon_base.py.
+"""The rover, Buttercup: herself, her tracks, the flagged course and its scoreboard. See moon_base.py.
 
 The body here is what never moves on her. Wheels, fenders, springs, the panel's needles, the dish and
 the dog are made in game/props/moon/rover_car.gd. She faces +Z, and +X is her left, the driver's side.

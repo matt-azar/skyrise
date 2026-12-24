@@ -18,12 +18,12 @@ const DELAY := 2.6 # There and back.
 const REST := 3.0
 const HINT := "[A] [D]  Tune     [Shift]  Slowly"
 const SIGNALS: Array[Dictionary] = [
-	{"id": "loop", "at": 11.0, "lines": ["loop_1", "loop_2"]},
+	{"id": "loop", "at": 11.0, "lines": ["loop_1"]},
 	{"id": "dance", "at": 27.0, "stream": "res://art/music/radio/three_oclock_1922.ogg", "earth": true, "loud": -7.0,
-		"words": [[1.0, "(A dance band, a long way down.)"], [70.0, "(They are still playing it.)"]]},
-	{"id": "beacon", "at": 43.0, "lines": ["beacon_1", "beacon_2"]},
+		"words": [[1.0, "(Dance music from the Earth.)"]]},
+	{"id": "time", "at": 43.0, "stream": "res://art/sounds/moon_control_time.ogg", "earth": true, "words": [[0.5, "(A time signal: one tick each second, and a tone on the minute.)"]]},
 	{"id": "landing", "at": 61.0, "stream": "res://art/sounds/moon_control_landing.ogg", "words": [
-		[0.0, "(Peg's tape. Seventeen minutes past three, this afternoon.)"], [2.2, "Sixty seconds."], [4.6, "Down two and a half."], [8.4, "Forward. Forward. Good."],
+		[0.0, "(Recording of the landing, 3:17 PM.)"], [2.2, "Sixty seconds."], [4.6, "Down two and a half."], [8.4, "Forward. Forward. Good."],
 		[13.2, "Forty feet, down two and a half. Picking up some dust."], [17.6, "Thirty feet, two and a half down."], [22.0, "Four forward. Four forward. Drifting to the right a little."],
 		[27.8, "Thirty seconds."], [36.2, "Contact light."], [40.0, "Okay. Engine stop."], [53.6, "We copy you down, Eagle."], [57.4, "Houston, Tranquility Base here."], [61.3, "The Eagle has landed."],
 		[63.0, "Roger, Tranquility. We copy you on the ground."], [66.1, "You got a bunch of guys about to turn blue. We're breathing again. Thanks a lot."]]},
@@ -85,7 +85,7 @@ func _ready() -> void:
 		cylinder(0.021, 0.028, Vector3(0, 0, 0.014), "#dfe2dc r0.4 m0.4", reel).rotation.x = PI / 2.0
 		_reels.append(reel)
 	box(Vector3(0.22, 0.0022, 0.012), Vector3(0.755, 0.86, FRONT + 0.012), "#4a2f22 r0.5")
-	words("3:17 PM. do NOT tape over this. - Peg", 0.024, Vector3(0.755, 0.805, FRONT + 0.008), Color("25356b"), "hand")
+	words("The landing, 3:17 PM. Keep this tape.", 0.026, Vector3(0.755, 1.165, FRONT + 0.008), Color("25356b"), "hand")
 	_make_key()
 	_static = loop("loop_radio_static", DIAL, -60.0, NEAR)
 	_whistle = loop("loop_radio_whistle", DIAL, -60.0, NEAR)
@@ -124,7 +124,6 @@ func use_key() -> void:
 	_button.position.y -= 0.008
 	_on_air.mesh.surface_set_material(0, Blocks.material("#ff3018 g3"))
 	_carrier.play()
-	Captions.say(self, "You are on the air. You can't think of anything." if sent == 1 else "You are on the air again.")
 	var tween := create_tween()
 	tween.tween_interval(1.5)
 	tween.tween_callback(func() -> void:
@@ -146,20 +145,9 @@ func use_key() -> void:
 func _be_answered() -> void:
 	sound("moon_control_tone", DIAL)
 	var paper := get_tree().get_first_node_in_group(MoonControlTeletype.GROUP) as MoonControlTeletype
-	if sent == 1:
-		_answer.speak("moon_control/houston_1")
-		get_tree().create_timer(3.9).timeout.connect(func() -> void:
-			if is_inside_tree():
-				_answer.speak("moon_control/houston_2")
-				if paper != null:
-					paper.receive("not_heard"))
-	elif sent == 2:
-		_answer.speak("moon_control/houston_3")
-	else: # Only the two notes, and somebody breathing out through the nose.
-		get_tree().create_timer(0.5).timeout.connect(func() -> void:
-			if is_inside_tree():
-				sound("moon_control_tone", DIAL, 0.0, 0.94))
-		Captions.say(self, "Two short tones. They sound amused.")
+	_answer.speak("moon_control/houston_1")
+	if sent == 1 and paper != null:
+		paper.receive("stay_off")
 	MoonBase.enter(self, "transmission")
 	var base := MoonBase.of(self)
 	if base != null:
@@ -300,8 +288,8 @@ func _make_key() -> void:
 	card.rotation.x = -0.16
 	box(Vector3(0.23, 0.18, 0.004), Vector3.ZERO, "#e8e2d0 r0.9", card)
 	words("TRANSMIT", 0.026, Vector3(0, 0.06, 0.003), Color("c22a1a"), "sign", card)
-	words("Do not press this.\nNot today. Not even\nto say well done.", 0.0225, Vector3(0, -0.012, 0.003), Color("26241f"), "typed", card)
-	words("- L.B.", 0.026, Vector3(0.07, -0.07, 0.003), Color("25356b"), "hand", card)
+	words("Stay off the air\nuntil further orders.", 0.018, Vector3(0, -0.012, 0.003), Color("26241f"), "typed", card)
+	words("L. Brandywine", 0.026, Vector3(0.02, -0.065, 0.003), Color("25356b"), "hand", card)
 
 
 func _paint_dial(canvas: Control) -> void:
@@ -317,7 +305,7 @@ func _paint_dial(canvas: Control) -> void:
 		if i % 10 == 0:
 			BackRoomArt.write(canvas, str(i), hub + way * (0.215 * per + 58), 30, ink)
 	canvas.draw_arc(hub, 0.215 * per, -PI / 2.0 - SPAN, -PI / 2.0 + SPAN, 80, ink, 3.0, true)
-	for note: Array in [[11, "us"], [27, "nice"], [43, "Theo's??"], [61, "TAPE"], [79, "them!"]]: # Peg's pencil.
+	for note: Array in [[11, "station"], [27, "music"], [43, "time"], [61, "tape"], [79, "visitors"]]: # Peg's pencil.
 		var way := Vector2.UP.rotated(lerpf(-SPAN, SPAN, note[0] / 100.0))
-		BackRoomArt.write(canvas, note[1], hub + way * 0.176 * per, 34, Color("a03028"), "hand")
+		BackRoomArt.write(canvas, note[1], hub + way * 0.176 * per, 30, Color("a03028"), "hand")
 	BackRoomArt.write(canvas, "MEGACYCLES", hub - Vector2(0, 0.10 * per), 24, ink)

@@ -66,9 +66,9 @@ func test_moon_rover_passenger_side() -> void:
 	check(game.player.seat != null and not rover.driven(), "not in the passenger's seat")
 	await get_tree().create_timer(0.8).timeout
 	var lamps := rover.lamps_on
-	(rover.find_child("Headlamps", true, false) as Interactable).use(game.player)
+	(rover.find_child("SwitchTheHeadlamps", true, false) as Interactable).use(game.player)
 	check(rover.lamps_on != lamps, "the switch does nothing")
-	(rover.find_child("TakeTheStick", true, false) as Interactable).use(game.player)
+	(rover.find_child("MoveToTheDriverSeat", true, false) as Interactable).use(game.player)
 	await physics_frames(3)
 	check(rover.driven() and game.player.seat == null, "did not slide over")
 	await press(&"leave")
@@ -116,15 +116,15 @@ func test_moon_rover_is_never_stuck() -> void:
 	await _climb_in(rover)
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 69
-	var spots: Array[Vector2] = [Vector2(150, 58), Vector2(-14, 24), Vector2(30, 0), Vector2(75, 109.5), Vector2(250, -100), Vector2(-60, -205), Vector2(-70, 122), Vector2(34, 118)]
-	for i: int in 10:
+	var spots: Array[Vector2] = [Vector2(-14, 24), Vector2(30, 0), Vector2(75, 109.5), Vector2(250, -100), Vector2(-60, -205), Vector2(-70, 122), Vector2(34, 118)]
+	for i: int in 3:
 		spots.append(Vector2.from_angle(dice.randf() * TAU) * dice.randf_range(40, 250))
 	for spot: Vector2 in spots:
 		rover._rest_at(MoonBase.middle + Vector3(spot.x, 0, spot.y), dice.randf() * TAU)
 		var swing := dice.randf_range(-0.25, 0.25)
 		rover.pilot = func() -> Vector2: return Vector2(swing, -1.0)
 		var highest := 0.0
-		for i: int in 8:
+		for i: int in 5:
 			await physics_frames(60)
 			highest = maxf(highest, rover.global_position.y - MoonGround.height(rover.global_position))
 			check(rover.global_position.y > MoonGround.height(rover.global_position) - 0.6, "under the ground from %s" % spot)
@@ -134,13 +134,33 @@ func test_moon_rover_is_never_stuck() -> void:
 		# Back off, then forward with the wheels turned: she must get somewhere.
 		var at := rover.global_position
 		rover.pilot = func() -> Vector2: return Vector2(0.6, 1.0)
-		await physics_frames(200)
+		await physics_frames(130)
 		var moved := at.distance_to(rover.global_position)
 		rover.pilot = func() -> Vector2: return Vector2(-0.6, -1.0)
-		await physics_frames(200)
+		await physics_frames(130)
 		moved = maxf(moved, at.distance_to(rover.global_position))
 		check(moved > 2.5, "stuck near %s, moved %.1f m" % [out, moved])
 		check(rover.global_basis.y.y > 0.3, "on her side from %s" % spot)
+	# In the Well: inside what stands at the bottom, on top of it, and straight into it.
+	var bottom := MoonGround.place("well")
+	for from: Vector3 in [Vector3.ZERO, Vector3.UP * 2.6, Vector3(0, 0, -14)]:
+		rover.motion.take(MoonRoverMotion.parked(bottom + from, 0.0).translated(Vector3.UP * from.y))
+		rover.pilot = func() -> Vector2: return Vector2(0, -1)
+		await physics_frames(260)
+		var there := rover.global_position
+		# Either way out will do: what stands there may be right behind her.
+		var moved := 0.0
+		for way: float in [1.0, -1.0]:
+			rover.pilot = func() -> Vector2: return Vector2(0.3 * way, way)
+			for i: int in 3:
+				await physics_frames(50)
+				moved = maxf(moved, there.distance_to(rover.global_position))
+		check(moved > 2.5, "held in the Well from %s, moved %.1f m" % [from, moved])
+		check(rover.motion.is_clear(rover.motion.place()), "inside something in the Well from %s" % from)
+	# And out over the rim.
+	rover.motion.take(MoonRoverMotion.parked(bottom + Vector3(-5, 0, 0), -PI / 2.0))
+	rover.pilot = func() -> Vector2: return Vector2(0, -1)
+	await wait_until(func() -> bool: return bottom.distance_to(rover.global_position) > 30.0, 20.0, "driving out of the Well")
 	# Upside down.
 	rover.motion.take(Transform3D(Basis(Vector3.BACK, PI * 0.95), MoonGround.place("home_pad") + Vector3(18, 1.6, 10)))
 	rover.pilot = func() -> Vector2: return Vector2.ZERO

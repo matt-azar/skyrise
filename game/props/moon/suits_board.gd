@@ -6,19 +6,20 @@ extends MoonSuitsWorks
 
 signal changed
 
-enum {AIR, WATER, HEAT, LIGHTS, LAB, GALLEY, IVY}
+enum {AIR, WATER, HEAT, LIGHTS, LAB, GALLEY}
 
-const NAMES: Array[String] = ["AIR", "WATER", "HEAT", "LIGHTS", "LAB", "GALLEY", "IVY"]
+const NAMES: Array[String] = ["AIR", "WATER", "HEAT", "LIGHTS", "LAB", "GALLEY"]
 const COOLANT := 40.0 # Pounds that the cell needs.
+const BREAKER_GAP := 0.228 # As in tools/floors/moon_suits.py
 const LOST := 12.0 # What is left in the pipes when it stops.
-const STEPS: Array[String] = ["", "First: 1, both valves on the fuel cell.", "First: 2, pump the coolant to 40.", "First: 3, start the fuel cell.", "First: 4, the main switch.", "Now 5, the breakers."]
+const STEPS: Array[String] = ["", "Step 1: Open both valves on the fuel cell.", "Step 2: Pump the coolant to 40 pounds.", "Step 3: Start the fuel cell.", "Step 4: Close the main switch.", "Step 5: Switch on all six breakers."]
 
 var oxygen := true
 var hydrogen := true
 var coolant := 55.0
 var cell := true
 var main := true
-var breakers: Array[bool] = [true, true, true, true, true, true, true]
+var breakers: Array[bool] = [true, true, true, true, true, true]
 
 var _blade: Node3D
 var _main_handle: Interactable
@@ -36,7 +37,6 @@ var _told := true
 func _ready() -> void:
 	add_to_group(&"moon_suits_board")
 	sign_words("STATION POWER", 0.07, Vector3(-0.42, 2.15, 0.171), PALE)
-	sign_words("Nothing here can hurt you.   E.P.", 0.04, Vector3(0.55, 2.15, 0.171), PALE, "hand")
 	for i: int in 3:
 		_hands.append(needle(Vector3(0.36 * i, 1.76, 0.172), 0.13, ["VOLTS", "AMPS", "HOURS"][i]))
 	step_plate(4, Vector3(-0.86, 1.78, 0.172))
@@ -50,14 +50,14 @@ func _ready() -> void:
 	rounded(Vector3(0.24, 0.045, 0.03), 0.01, Vector3(0, 0.41, 0.006), BLACK, _blade)
 	rounded(Vector3(0.05, 0.05, 0.13), 0.02, Vector3(0, 0.41, 0.08), ORANGE, _blade)
 	_main_handle = handle("", Vector3(0.46, 0.8, 0.26), Vector3(-0.68, 1.27, 0.22), func(_player: Player) -> void: throw_main(not main))
-	for i: int in 7:
-		var x := -0.26 + 0.19 * i
+	for i: int in 6:
+		var x := -0.26 + BREAKER_GAP * i
 		sign_words(NAMES[i], 0.03, Vector3(x, 0.92, 0.175))
 		_beads.append(bead(Vector3(x, 1.24, 0.197), 0.011))
 		var toggle := pivot(Vector3(x, 1.13, 0.193))
-		rounded(Vector3(0.05, 0.03, 0.07), 0.008, Vector3(0, 0, 0.035), ORANGE if i == 6 else PANEL, toggle)
+		rounded(Vector3(0.05, 0.03, 0.07), 0.008, Vector3(0, 0, 0.035), PANEL, toggle)
 		_toggles.append(toggle)
-		handle("Throw %s" % NAMES[i], Vector3(0.16, 0.34, 0.14), Vector3(x, 1.12, 0.23), func(_player: Player) -> void: throw_breaker(i, not breakers[i]))
+		handle("Switch the %s breaker" % NAMES[i].to_lower(), Vector3(0.16, 0.34, 0.14), Vector3(x, 1.12, 0.23), func(_player: Player) -> void: throw_breaker(i, not breakers[i]))
 	# The room's own light, which goes with its breaker. From the board, +Z is west and +X south.
 	_panel = StandardMaterial3D.new()
 	_panel.emission_enabled = true
@@ -93,7 +93,7 @@ func next_step() -> int:
 		return 1 if not (oxygen and hydrogen) else 2 if coolant < COOLANT else 3
 	if not main:
 		return 4
-	return 5 if breakers.slice(0, 6).has(false) else 0
+	return 5 if breakers.has(false) else 0
 
 
 func throw_main(on: bool) -> void:
@@ -115,25 +115,21 @@ func throw_main(on: bool) -> void:
 		coolant = LOST
 		sound("moon_suits_relay", Vector3(0.2, 1.1, 0.3), -4.0, 0.9)
 		sound("moon_suits_down", Vector3(-0.68, 1.3, 0.3), -5.0)
-		Captions.say(self, "The station is on batteries. It has years of them.")
+		Captions.say(self, "The station is running on batteries.")
 	_show()
 
 
 func throw_breaker(which: int, on: bool) -> void:
-	if on and which < 6 and not main:
+	if on and not main:
 		sound("moon_suits_click", Vector3(0.1, 1.1, 0.3), -6.0, 0.7)
 		Captions.say(self, STEPS[next_step()])
 		return
 	breakers[which] = on
-	sound("moon_suits_breaker", Vector3(-0.26 + 0.19 * which, 1.1, 0.25), -5.0, 1.0 + 0.03 * which)
+	sound("moon_suits_breaker", Vector3(-0.26 + BREAKER_GAP * which, 1.1, 0.25), -5.0, 1.0 + 0.03 * which)
 	_show()
-	if which == IVY and not on:
-		await get_tree().create_timer(1.6, false).timeout
-		if is_inside_tree() and not breakers[IVY]:
-			throw_breaker(IVY, true)
-	elif on and next_step() == 0:
+	if on and next_step() == 0:
 		MoonBase.enter(self, "suits_power")
-		Captions.say(self, "All six. She's back.")
+		Captions.say(self, "The station is back on main power.")
 
 
 ## For the machines that hold a part of it.
@@ -163,13 +159,13 @@ func _show(instant := false) -> void:
 	_main_handle.prompt = "Open the main switch" if main else "Close the main switch"
 	if instant:
 		_blade.rotation.x = 0.0 if main else 1.15
-	for i: int in 7:
+	for i: int in 6:
 		var tilt := -0.45 if breakers[i] else 0.45
 		if instant:
 			_toggles[i].rotation.x = tilt
 		else:
 			turn_to(_toggles[i], "rotation:x", tilt, 0.08)
-		light_up(_beads[i], DONE if i < 6 else AMBER, 1.6 if breakers[i] and (main or i == IVY) else 0.05)
+		light_up(_beads[i], DONE, 1.6 if breakers[i] and main else 0.05)
 	var lit := is_on()
 	for light: OmniLight3D in _lamps:
 		light.visible = lit
@@ -200,7 +196,7 @@ func _process(delta: float) -> void:
 
 
 func capture() -> Dictionary:
-	return {"oxygen": oxygen, "hydrogen": hydrogen, "coolant": coolant, "cell": cell, "main": main, "breakers": breakers.slice(0, 6)}
+	return {"oxygen": oxygen, "hydrogen": hydrogen, "coolant": coolant, "cell": cell, "main": main, "breakers": breakers}
 
 
 func restore(state: Dictionary) -> void:

@@ -35,10 +35,6 @@ def moon_suits_click(): return mix(0.16, (0, click(1500, 0.008), 1), (0.03, clic
 def moon_suits_latch(): return mix(1.1, (0, decay(band(noise(0.35), 250, 1400), 0.2, 0.06), 0.45), (0.35, click(420, 0.03), 1), (0.37, ring(240, METAL, 0.4), 0.45), (0.62, click(560, 0.02), 0.9), (0.66, decay(band(noise(0.4), 2000, 8000), 0.3, 0.02), 0.3))
 
 
-def moon_suits_squelch():
-    return mix(0.5, (0, click(1200, 0.01), 0.8), (0.02, shape(band(noise(0.36), 700, 3200), 0.004, 0.02), 0.5), (0.40, shape(sine(2475, 0.09), 0.004, 0.01), 0.25))
-
-
 def moon_suits_hiss():
     x = band(noise(3.4), 1500, 9000) * np.linspace(1, 0, int(3.4 * RATE)) ** 1.8 + band(noise(3.4), 200, 700) * 0.4 * np.linspace(1, 0, int(3.4 * RATE)) ** 1.2
     return shape(x, 0.05, 0.3)

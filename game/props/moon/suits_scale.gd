@@ -21,9 +21,8 @@ func _ready() -> void:
 		var a := deg_to_rad(SWEEP / 2.0 - SWEEP * i / 6.0)
 		sign_words(str(i * 10), 0.028, Vector3(-sin(a) * 0.125, 1.38 + cos(a) * 0.125, 0.139))
 	rounded(Vector3(0.42, 0.13, 0.03), 0.008, Vector3(0, 1.06, 0.135), SAGE_DARK)
-	sign_words("AT HOME", 0.022, Vector3(0, 1.10, 0.152), PALE)
+	sign_words("EARTH WEIGHT", 0.022, Vector3(0, 1.10, 0.152), PALE)
 	_home = sign_words("- - -", 0.05, Vector3(0, 1.045, 0.152), Color("f0a070"))
-	tape("YOU HAVE NOT LOST WEIGHT", 0.018, Vector3(0, 1.655, 0.12))
 	var top := Area3D.new()
 	top.position = Vector3(0, 0.3, 0.42)
 	top.collision_layer = 0

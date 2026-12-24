@@ -10,7 +10,7 @@ var _rocks: MoonLabRocks
 
 
 func _ready() -> void:
-	_put = handle("Look over the sorting table", Vector3(2.4, 0.1, 1.0), Vector3(0, 0.86, 0), func(player: Player) -> void: _lay_down(player))
+	_put = handle("Count the rocks", Vector3(2.4, 0.1, 1.0), Vector3(0, 0.86, 0), func(player: Player) -> void: _lay_down(player))
 	words("AS FOUND", 0.03, Vector3(-0.52, 0.904, 0.45), Color("33413a"), "sign").rotation.x = -PI / 2.0
 	words("CUT", 0.03, Vector3(0.52, 0.904, 0.45), Color("33413a"), "sign").rotation.x = -PI / 2.0
 	FloorManager.when_complete(_join)
@@ -28,14 +28,14 @@ func _join() -> void:
 
 func _describe() -> void:
 	var has := _rocks.carried()
-	_put.prompt = "Look over the sorting table" if has.is_empty() else ("Lay it on the sorting table" if has.size() == 1 else "Empty the bag onto the table")
+	_put.prompt = "Count the rocks" if has.is_empty() else ("Lay it on the sorting table" if has.size() == 1 else "Empty the bag onto the table")
 
 
 func _lay_down(player: Player) -> void:
 	var has := _rocks.carried()
 	if has.is_empty():
 		var n := _spots.size()
-		Captions.say(self, "Nothing to sort. The rocks are all outside." if n == 0 else "%d on the table, %d in the case. The notebook says which is which." % [n, _rocks.in_case()])
+		Captions.say(self, "Rocks on the table: %d. Rocks in the case: %d." % [n, _rocks.in_case()])
 		return
 	for id: String in has:
 		_rocks.take_from(player, id)

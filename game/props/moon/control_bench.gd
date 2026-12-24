@@ -29,9 +29,6 @@ func _ready() -> void:
 	_use = handle("", Vector3(1.5, 0.3, 0.5), Vector3(-0.24, 0.98, 0.08), func(_who: Player) -> void: develop())
 	_use.name = "Trays"
 	_hang(HERS, 1.0)
-	var note := pivot(_plates[0].position + Vector3(0.0, -0.17, 0.004))
-	box(Vector3(0.17, 0.06, 0.002), Vector3.ZERO, "#f1e9a8 r0.9", note)
-	words("who leaves a light on?\n- I.C.", 0.021, Vector3(0, 0, 0.002), Color("26304a"), "hand", note)
 	var ring := part(Shapes.lathe(PackedVector2Array([Vector2(0.014, -0.0006), Vector2(0.0165, -0.0006), Vector2(0.0165, 0.0006), Vector2(0.014, 0.0006), Vector2(0.014, -0.0006)]), Blocks.material("#c22a1a r0.5 g0.3")),
 			_plates[0].position + Vector3(-0.36, 0.385, 0) * PLATE / 2.0 + Vector3(0, 0, 0.005))
 	ring.rotation.x = PI / 2.0
@@ -64,7 +61,7 @@ func develop() -> void:
 	if is_working or from == null:
 		return
 	if from.exposed.is_empty():
-		Captions.say(self, "Nothing to develop. The telescope takes plates.")
+		Captions.say(self, "There are no exposed plates. The telescope takes them.")
 		return
 	is_working = true
 	_refresh()

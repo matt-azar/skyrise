@@ -47,7 +47,7 @@ func _use(player: Player) -> void:
 			Hands.of(player).discard()
 			sound("hotel_coat", Vector3(0, 1.3, 0), -10.0)
 		else:
-			Captions.say(self, "There are rocks in it. Empty it onto the sorting table.")
+			Captions.say(self, "Empty the bag on the sorting table first.")
 		return
 	var bag := _rocks.new_bag()
 	if not in_hand.is_empty(): # The one in hand goes straight in.

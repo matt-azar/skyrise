@@ -30,8 +30,7 @@ func _ready() -> void:
 	cylinder(0.042, 0.03, Vector3(0, 0, 0.012), ORANGE, _button).rotation.x = PI / 2.0
 	tape("START", 0.026, Vector3(0.52, 1.395, 0.658))
 	handle("Start the fuel cell", Vector3(0.2, 0.2, 0.14), Vector3(0.52, 1.47, 0.69), func(_player: Player) -> void: _start())
-	tape("TWO GASES IN. POWER AND WATER OUT.", 0.024, Vector3(-0.3, 1.265, 0.612))
-	tape("THIS IS WHERE THE COFFEE STARTS", 0.013, Vector3(0.75, 0.375, 0.668))
+	tape("OUTPUT: 28 V DC AND WATER", 0.024, Vector3(-0.3, 1.265, 0.612))
 	_drop = ball(0.008, Vector3(0.75, 0.25, 0.655), "#e4efec r0.05 a0.7")
 	_water = cylinder(0.04, 0.11, Vector3(0.75, 0.19, 0.62), "#dcebe6 r0.05 a0.45")
 	_hum = loop("loop_moon_suits_air", Vector3(0, 0.8, 0.3), -14.0, 9.0)
@@ -45,7 +44,7 @@ func _turn(which: int) -> void:
 	var open := not (board.oxygen if which == 0 else board.hydrogen)
 	if not open and board.cell: # It holds them open while it runs.
 		sound("moon_suits_click", _wheels[which].position, -8.0, 0.7)
-		Captions.say(self, "It won't close while the cell is running. Sensible.")
+		Captions.say(self, "The valves stay open while the fuel cell is running.")
 		return
 	sound("moon_suits_valve", _wheels[which].position, -5.0, 1.0 if which == 0 else 1.12)
 	board.set_valve(which == 0, open)
@@ -57,15 +56,13 @@ func _start() -> void:
 	tween.tween_property(_button, "position:z", 0.665, 0.12)
 	if board == null or board.cell:
 		sound("moon_suits_click", _button.position, -8.0)
-		if board != null:
-			Captions.say(self, "It's running. Listen.")
 		return
 	var next := board.next_step()
 	if board.start_cell():
 		sound("moon_suits_catch", Vector3(0, 0.9, 0.5), -2.0)
 	else:
 		sound("moon_suits_stall", Vector3(0, 0.9, 0.5), -4.0)
-		Captions.say(self, "It coughs. " + MoonSuitsBoard.STEPS[next])
+		Captions.say(self, MoonSuitsBoard.STEPS[next])
 
 
 func _on_power() -> void:

@@ -17,8 +17,7 @@ func _ready() -> void:
 	tube([Vector3(0, 1.3, -0.44), Vector3(0, 2.1, -0.44), Vector3(0, 2.14, -0.36), Vector3(0, 2.13, -0.18), Vector3(0, 2.07, -0.12)], 0.012, "#b4b9bb r0.25 m0.85")
 	lathe([Vector2(0, 0), Vector2(0.075, 0), Vector2(0.078, 0.01), Vector2(0.03, 0.05), Vector2(0, 0.055)], HEAD, "#b4b9bb r0.25 m0.85")
 	rounded(Vector3(0.16, 0.12, 0.03), 0.012, Vector3(0, 1.24, -0.45), "#e9ebe5 r0.4")
-	words("2 MINUTES", 0.018, Vector3(0, 1.275, -0.434), Color("a8321e"), "sign")
-	words("Sing one verse, not two.", 0.017, Vector3(0, 1.41, -0.455), Color("23302a"), "hand")
+	words("RUNS FOR 2 MINUTES", 0.018, Vector3(0, 1.275, -0.434), Color("a8321e"), "sign")
 	_lever = pivot(Vector3(0, 1.225, -0.434))
 	cylinder(0.022, 0.024, Vector3(0, 0, 0.01), "#b4b9bb r0.3 m0.8", _lever).rotation.x = PI / 2.0
 	rounded(Vector3(0.022, 0.09, 0.016), 0.007, Vector3(0, -0.035, 0.028), "#d2571e r0.4", _lever)
@@ -59,4 +58,3 @@ func _run(on: bool) -> void:
 	await get_tree().create_timer(14.0).timeout
 	if _drops.pouring:
 		_run(false)
-		Captions.say(self, "It stops by itself. That was your two minutes.")

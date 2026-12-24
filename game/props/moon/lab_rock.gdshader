@@ -9,7 +9,6 @@ uniform float holes = 0.0;
 uniform float gloss = 0.0;
 uniform float metal = 0.0;
 uniform float iron = 0.0;   // The crossed bands of a slowly cooled meteorite, on the sawn face.
-uniform float mark = 0.0;   // Something stepped on it.
 uniform float sawn = 9.0;   // Where along x the flat face is.
 uniform float dusty = 0.0;
 
@@ -46,13 +45,6 @@ vec3 grains(vec3 q) {
 	return vec3(sqrt(best.x), best.y, sqrt(best.z));
 }
 
-// The sole of something, seen from above. Below zero inside.
-float sole(vec2 q) {
-	float ball = length((q - vec2(0.0, -0.045)) / vec2(0.036, 0.052)) - 1.0;
-	float heel = length((q - vec2(-0.004, 0.058)) / vec2(0.027, 0.034)) - 1.0;
-	float arch = max(abs(q.x + 0.006) / 0.02 - 1.0, abs(q.y - 0.012) / 0.05 - 1.0);
-	return min(min(ball, heel), arch);
-}
 
 void vertex() {
 	p = VERTEX;
@@ -75,12 +67,6 @@ void fragment() {
 		vec3 h = grains(p * 34.0);
 		float hole = step(h.y, holes) * smoothstep(0.42, 0.34, h.x);
 		color *= 1.0 - 0.75 * hole;
-	}
-	if (mark > 0.0 && way.y > 0.3) {
-		float d = sole(p.xz * 0.93);
-		float bars = smoothstep(0.25, 0.6, abs(fract(p.z * 62.0) - 0.5) * 2.0);
-		color *= 1.0 - 0.55 * smoothstep(0.05, -0.05, d) * (0.45 + 0.55 * bars);
-		color *= 1.0 + 0.35 * smoothstep(0.16, 0.02, abs(d - 0.08));
 	}
 	if (flat_face) {
 		rough = mix(0.3, 0.18, gloss);

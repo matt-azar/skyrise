@@ -36,7 +36,7 @@ func _ready() -> void:
 	cylinder(0.009, 0.1, Vector3(0.15, 0.06, 0), "#b4b9bb r0.38 m0.75", _carriage).rotation.z = PI / 2.0
 	cylinder(0.026, 0.018, Vector3(0.2, 0.06, 0), "#101112 r0.5", _carriage).rotation.z = PI / 2.0
 	words("DIAMOND SAW", 0.028, Vector3(-0.22, 0.05, 0.262), Color("2a2d2e"), "sign")
-	words("E.P.: MIND YOUR THUMBS", 0.013, Vector3(-0.22, 0.022, 0.262), Color("a8371f"), "typed")
+	words("KEEP HANDS CLEAR", 0.013, Vector3(-0.22, 0.022, 0.262), Color("a8371f"), "typed")
 	_spray = CPUParticles3D.new()
 	_spray.emitting = false
 	_spray.amount = 40
@@ -110,16 +110,16 @@ func _use(player: Player) -> void:
 	var whole := _uncut()
 	if whole.is_empty():
 		if _rocks.carried().is_empty():
-			Captions.say(self, "It wants a rock.")
+			Captions.say(self, "Bring a rock to cut.")
 		else:
-			Captions.say(self, "That one has been cut already.")
+			Captions.say(self, "This rock has already been cut.")
 		return
 	_rocks.take_from(player, whole)
 	if (_rocks.kinds[whole].look as Dictionary).shape == "jar": # Dust needs no saw.
 		_rocks.cut(whole)
 		_rocks.give(player, whole)
 		sound("moon_lab_slide", CARRIAGE, -8.0)
-		Captions.say(self, "Too loose to saw. A pinch goes straight onto a slide.")
+		Captions.say(self, "Soil does not need to be cut. The slide is in the box by the microscope.")
 		return
 	_rocks.put(whole, "saw")
 	_set_on(whole)
@@ -154,7 +154,7 @@ func _run() -> void:
 		_is_busy = false
 		sound("moon_lab_slide", CARRIAGE, -8.0)
 		_describe()
-		Captions.say(self, "A clean cut. The slice is on a slide by the microscope."))
+		Captions.say(self, "The slide is in the box by the microscope."))
 
 
 func _process(delta: float) -> void:

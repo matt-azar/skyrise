@@ -6,7 +6,6 @@ const MIRROR := Vector3(0, 1.58, -0.215)
 
 var _drops: MoonLivingDrops
 var _fog: StandardMaterial3D
-var _writing: Label3D
 var _busy := false
 
 
@@ -50,7 +49,6 @@ func _ready() -> void:
 	_fog.albedo_texture = soft
 	mist.material = _fog
 	part(mist, MIRROR + Vector3(0, 0, 0.002))
-	_writing = words("wash behind\nyour Earth", 0.05, MIRROR + Vector3(0, 0, 0.004), Color(0.35, 0.42, 0.4, 0.0), "hand")
 	handle("Breathe on the mirror", Vector3(0.5, 0.6, 0.04), MIRROR + Vector3(0, 0, 0.01), func(_player: Player) -> void:
 		if _busy:
 			return
@@ -69,12 +67,8 @@ func _ready() -> void:
 		var x := (i - 3) * 0.045
 		rounded(Vector3(0.008, 0.15, 0.006), 0.002, Vector3(x, 1.2, -0.185), colors[i] + " r0.35")
 		rounded(Vector3(0.009, 0.026, 0.014), 0.003, Vector3(x, 1.265, -0.178), "#f4f4ee r0.9")
-	handle("Count the toothbrushes", Vector3(0.36, 0.14, 0.06), Vector3(0, 1.19, -0.17), func(_player: Player) -> void:
-		sound("click", Vector3(0, 1.2, -0.17), -14.0, 1.6)
-		Captions.say(self, "Seven. They're all damp."))
 	MoonLivingKit.Squash.parts(self)
 
 
 func _mist(amount: float) -> void:
 	_fog.albedo_color.a = amount * 0.7
-	_writing.modulate.a = clampf(amount * 1.6 - 0.6, 0.0, 1.0) * 0.8

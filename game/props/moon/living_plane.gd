@@ -76,12 +76,4 @@ class Flight extends Node3D:
 		dropped.gravity_scale = 0.35 # Paper.
 		dropped.linear_velocity = -global_basis.z * -0.2
 		dropped.angular_damp = 4.0
-		var far := Vector2(at.x - _start.x, at.z - _start.z).length()
-		if far > 1.5:
-			Captions.say(self, "%d feet, and it isn't in any hurry." % roundi(far * 3.281))
 		queue_free()
-
-	var _start := Vector3.ZERO
-
-	func _ready() -> void:
-		(func() -> void: _start = global_position).call_deferred()

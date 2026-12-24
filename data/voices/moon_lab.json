@@ -1,30 +1,25 @@
 {
   "effects": {},
   "lines": {
-    "first": {
+    "basalt": {
       "voice": "af_kore",
       "effect": "tape",
-      "text": "Calloway, July twentieth. Today two men will pick up the first rock ever collected on the Moon. I have four hundred and eleven of them in a drawer. I am very happy for them."
-    },
-    "quakes": {
-      "voice": "af_kore",
-      "effect": "tape",
-      "text": "The little ones came again. Seven knocks, every two minutes. I moved the instrument to be sure. They were still seven, and still on time."
+      "text": "July fourteenth. I collected three kilograms of mare basalt near the canyon. It is fine grained and has no gas bubbles."
     },
     "orange": {
       "voice": "af_kore",
       "effect": "tape",
-      "text": "Orange soil. Orange. I made Theo look at it too. Theo said it was gray, and then he said, oh."
+      "text": "July sixteenth. The orange soil east of the station is made of glass beads. Most of them are finer than a hair. I think they came from a volcanic eruption."
     },
-    "case": {
+    "quakes": {
       "voice": "af_kore",
       "effect": "tape",
-      "text": "If you are filling my case for me, thank you. Read the labels, not the rocks. The rocks will say anything."
+      "text": "July seventeenth. The seismograph recorded a moonquake at four ten this morning. The signal lasted forty minutes."
     },
-    "tonight": {
+    "meteorite": {
       "voice": "af_kore",
       "effect": "tape",
-      "text": "Lights are low and we are off the air. I have put on my good boots. Back by supper."
+      "text": "July eighteenth. The iron meteorite is still in the Well. It has a mass of about nine kilograms. Bring a lamp to collect it."
     }
   }
 }

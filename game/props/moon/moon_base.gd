@@ -16,6 +16,8 @@ const LOG := "res://data/moon/log.json"
 const FLOOR := "res://data/floors/moon_base.json"
 const SUN_AT := Vector3(-0.9487, 0.1908, -0.2520) # As in tools/moon/terrain.py
 const SUNSHINE := 3.4
+## Which side of the Earth shows, as part of its map: the Atlantic, as in the telescope.
+const EARTH_TURN := 0.461
 const EARTH_AT := Vector3(0.10, 0.17, 0.98)
 const OUT_HERE := &"outdoors" # Props outside the airlock. The building's walking test leaves them to test_moon.
 
@@ -85,6 +87,10 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	add_to_group(FloorManager.PERSIST)
 	FloorManager.when_complete(_start)
+	var sight := MoonSight.new()
+	sight.name = "Sight"
+	sight.base = self
+	add_child(sight)
 
 
 func _start() -> void:
@@ -181,7 +187,7 @@ func set_daylight(amount: float) -> void:
 ## Moves the Earth in the sky. Everything about it is in game/props/moon/sky.gdshader.
 func set_earth(at: Vector3, turn := 0.0, star_turn := 0.0) -> void:
 	sky.set_shader_parameter(&"earth_at", at)
-	sky.set_shader_parameter(&"earth_turn", turn)
+	sky.set_shader_parameter(&"earth_turn", EARTH_TURN + turn)
 	sky.set_shader_parameter(&"star_turn", star_turn)
 
 
@@ -217,6 +223,7 @@ func _make_sky() -> void:
 	sky.set_shader_parameter(&"earth_day", load("res://art/textures/moon/earth.jpg"))
 	sky.set_shader_parameter(&"sun_at", SUN_AT)
 	sky.set_shader_parameter(&"earth_at", EARTH_AT)
+	sky.set_shader_parameter(&"earth_turn", EARTH_TURN)
 	var home := get_tree().root.find_child("Sky", true, false)
 	_world = home as WorldEnvironment
 	if _world == null:

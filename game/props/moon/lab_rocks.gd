@@ -99,7 +99,7 @@ func in_case() -> int:
 
 ## What the visitor would call it: how it looks, until it is in the case.
 func title(id: String) -> String:
-	return String(kinds[id].name if where[id] == CASE and id != "print" else kinds[id].title)
+	return String(kinds[id].name if where[id] == CASE else kinds[id].title)
 
 
 func put(id: String, place: String) -> void:
@@ -168,7 +168,7 @@ func give(player: Player, id: String) -> bool:
 	if hands.item != null and hands.item.id == BAG:
 		var inside: Array = hands.item.data["rocks"]
 		if inside.size() >= BAG_HOLDS:
-			Captions.say(self, "The bag is full. Six rocks is plenty.")
+			Captions.say(self, "The bag is full. It holds six rocks.")
 			return false
 		inside.append(id)
 		fill_bag(hands.item)
@@ -248,7 +248,7 @@ func _lay_out(id: String) -> void:
 		var look := _part(lying, _meshes["%s/%s" % [id, is_cut[id]]], 0.055)
 		look.scale = Vector3.ONE * 1.5 * float((rock.look as Dictionary).get("big", 1.0)) # Easier to see out there.
 		var dusted := _look(id).duplicate() as ShaderMaterial
-		dusted.set_shader_parameter(&"dusty", 0.4 if id not in ["print", "anorthosite"] else 0.12)
+		dusted.set_shader_parameter(&"dusty", 0.4 if id not in ["troctolite", "anorthosite"] else 0.12)
 		look.material_override = dusted
 	var sparkle := MeshInstance3D.new()
 	var quad := QuadMesh.new()
@@ -261,7 +261,7 @@ func _lay_out(id: String) -> void:
 	sparkle.custom_aabb = AABB(Vector3.ONE * -1.5, Vector3.ONE * 3.0)
 	if not rock.has("dark"):
 		lying.add_child(sparkle)
-	var pick := handle("Pick up the " + String(rock.title).to_lower() if not is_jar else "Scoop up some orange dust", Vector3(0.5, 0.4, 0.5) if not is_jar else Vector3(1.4, 0.3, 1.2), Vector3(0, 0.15, 0), func(player: Player) -> void: _pick_up(player, id), lying)
+	var pick := handle("Pick up the " + String(rock.title).to_lower() if not is_jar else "Collect the orange soil", Vector3(0.5, 0.4, 0.5) if not is_jar else Vector3(1.4, 0.3, 1.2), Vector3(0, 0.15, 0), func(player: Player) -> void: _pick_up(player, id), lying)
 	pick.name = "Handle"
 	if rock.has("dark"): # The sun would find it at the bottom of a hole that has never seen the sun.
 		(func() -> void:
@@ -310,16 +310,9 @@ func _lay_soil(lying: Node3D, at: Vector3) -> void:
 
 
 func _pick_up(player: Player, id: String) -> void:
-	var is_first := found() == 0
 	if not give(player, id):
 		return
 	sound("moon_lab_tongs" if Hands.has(self, String(BAG)) else "clink", _lying[id].position, -6.0, 0.8)
-	if is_first:
-		Captions.say(self, "A good one. The laboratory will want to see it.")
-	elif id == "print":
-		Captions.say(self, "It is a size nobody here wears.", 4.0)
-	elif id == "cut":
-		Captions.say(self, "One side is flat, and polished.", 4.0)
 
 
 func _look(id: String) -> ShaderMaterial:
@@ -329,7 +322,7 @@ func _look(id: String) -> ShaderMaterial:
 		made.shader = preload("lab_rock.gdshader")
 		made.set_shader_parameter(&"base", Color(String(look.base)))
 		made.set_shader_parameter(&"second", Color(String(look.second)))
-		for key: String in ["clasts", "size", "holes", "gloss", "metal", "iron", "mark"]:
+		for key: String in ["clasts", "size", "holes", "gloss", "metal", "iron"]:
 			made.set_shader_parameter(key, float(look.get(key, 0.0)))
 		made.set_shader_parameter(&"sawn", SAWN)
 		_looks[id] = made

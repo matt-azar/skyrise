@@ -70,21 +70,14 @@ def prints():
 
 
 def writing():
-    """Two pictures, side by side: seven sets of initials, and a hopscotch court."""
+    """Six sets of initials."""
     w, h = 1024, 512
     im = Image.new("L", (w, h), 0)
-    d = ImageDraw.Draw(im)
-    font = ImageFont.truetype(str(FONTS / "hand.ttf"), 108)
-    for i, (text, px, py, turn) in enumerate((("L.B.", 30, 20, 4), ("I.C.", 210, 60, -6), ("E.P.", 360, 10, 7), ("P.S.", 40, 190, -5), ("S.A.", 200, 225, 3), ("T.L.", 360, 180, -9), ("IVY", 175, 370, 2))):
-        tile = Image.new("L", (230, 170), 0)
-        ImageDraw.Draw(tile).text((20, 12), text, font=font, fill=255, stroke_width=4, stroke_fill=255)
-        im.paste(255, (px - 20, py - 10), tile.rotate(turn, resample=Image.BICUBIC))
-    d.line([(170, 492), (330, 486)], fill=255, width=9)
-    for i, (cx, cy) in enumerate(((0, 0), (0, 1), (-0.5, 2), (0.5, 2), (0, 3), (-0.5, 4), (0.5, 4), (0, 5))):
-        s = 78
-        x0, y0 = 512 + 256 + (cx - 0.5) * s, 490 - (cy + 1) * s
-        d.rectangle([x0, y0, x0 + s, y0 + s], outline=255, width=8)
-        d.text((x0 + s / 2, y0 + s / 2), str(i + 1), font=ImageFont.truetype(str(FONTS / "hand.ttf"), 60), fill=255, anchor="mm", stroke_width=2, stroke_fill=255)
+    font = ImageFont.truetype(str(FONTS / "hand.ttf"), 150)
+    for text, px, py, turn in (("L.B.", 40, 50, 4), ("I.C.", 380, 90, -6), ("E.P.", 700, 40, 7), ("P.S.", 70, 270, -5), ("S.A.", 390, 300, 3), ("T.L.", 710, 260, -9)):
+        tile = Image.new("L", (300, 210), 0)
+        ImageDraw.Draw(tile).text((24, 14), text, font=font, fill=255, stroke_width=5, stroke_fill=255)
+        im.paste(255, (px - 24, py - 14), tile.rotate(turn, resample=Image.BICUBIC))
     high, cover = pressed(np.asarray(im) > 128, np.zeros((h, w)), 2.0)
     picture(high, cover).save(OUT / "writing.png")
 
@@ -185,26 +178,10 @@ def shade():
 
 
 def tv():
-    """The set on its own television, with somebody at the window who isn't there."""
+    """The set on its own television."""
     im = Image.open(R / "out/shots/moon_surface_set_film.png").convert("L")
     w, h = im.size
-    im = im.crop(((w - h * 4 // 3) // 2, 0, (w + h * 4 // 3) // 2, h)).resize((512, 384), Image.LANCZOS)
-    who = Image.new("L", im.size, 0)
-    d = ImageDraw.Draw(who)
-    x, y, sill = 322, 146, 188 # The right half of the window
-    d.ellipse([x - 13, y - 14, x + 13, y + 13], fill=255)
-    d.rounded_rectangle([x - 22, y + 12, x + 22, sill + 30], 9, fill=255)
-    who = np.asarray(who.filter(ImageFilter.GaussianBlur(0.9))).astype(np.float32) / 255
-    who[sill:] = 0
-    who[:, 341:346] *= 0.2 # Behind the glazing bar
-    a = np.asarray(im).astype(np.float32)
-    a = a * (1 - who) + who * 46
-    glass = np.zeros_like(a)
-    yy, xx = np.mgrid[0:384, 0:512]
-    glass[((xx - x) / 9) ** 2 + ((yy - y) / 7.5) ** 2 < 1] = 1 # And the lamp reflected in the visor
-    a = a * (1 - glass * 0.6) + glass * 0.6 * (120 + (xx - x) * 6)
-    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
-    im.save(OUT / "tv.jpg", quality=84)
+    im.crop(((w - h * 4 // 3) // 2, 0, (w + h * 4 // 3) // 2, h)).resize((512, 384), Image.LANCZOS).save(OUT / "tv.jpg", quality=84)
 
 
 if __name__ == "__main__":

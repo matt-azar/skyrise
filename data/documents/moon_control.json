@@ -1,44 +1,114 @@
 {
-  "new_here": {
-    "name": "note for visitors", "style": "typed", "size": [0.2, 0.25],
-    "pages": [[
-      {"title": "New here?", "center": true}, {"line": true},
-      {"text": "1.  Sit anywhere. The names are only names."},
-      {"text": "2.  Bad picture? Point the dish at the Earth. 174 and 10."},
-      {"text": "3.  Tune in at 61 if you missed it this afternoon."},
-      {"text": "4.  Space is the bar on the keyboard and also how you jump."},
-      {"text": "5.  Iris lets anybody use the telescope."},
-      {"text": "6.  You cannot break anything Ed has not already mended."},
-      {"hand": "- Peg", "points": 60}
-    ]]
-  },
-  "chair_count": {
-    "name": "Theo's note", "style": "note", "size": [0.19, 0.15],
-    "pages": [[
-      {"text": "Peg, 43 on the dial is mine. It's the electric eye on the hill. It counts who's in the chairs so I know when to bring the rover."},
-      {"text": "It always says one too many. I'll look at it. - Theo"}
-    ]]
+  "comm_notes": {
+    "name": "receiver instructions",
+    "style": "typed",
+    "size": [
+      0.2,
+      0.25
+    ],
+    "pages": [
+      [
+        {
+          "title": "Receiving from the Earth",
+          "center": true
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "1.  Point the dish at 174 degrees, 10 up. The television and the receiver both use it."
+        },
+        {
+          "text": "2.  The recording of the landing is at 61 on the receiver."
+        },
+        {
+          "text": "3.  Do not use the transmit key until further orders."
+        },
+        {
+          "text": "P. Sorrell"
+        }
+      ]
+    ]
   },
   "menu": {
-    "name": "supper list", "style": "note", "paper": "dfe6e2", "size": [0.15, 0.19],
-    "pages": [[
-      {"title": "Sunday", "points": 62},
-      {"text": "Meat loaf, the good one"}, {"text": "Lettuce (ours)"}, {"text": "Peaches"},
-      {"text": "SEVEN SHARP. - Sam"},
-      {"hand": "we'll be up the hill Sam", "color": "a03028"}
-    ]]
+    "name": "supper list",
+    "style": "note",
+    "paper": "dfe6e2",
+    "size": [
+      0.15,
+      0.19
+    ],
+    "pages": [
+      [
+        {
+          "title": "Sunday supper",
+          "points": 56
+        },
+        {
+          "text": "Meat loaf"
+        },
+        {
+          "text": "Lettuce"
+        },
+        {
+          "text": "Peaches"
+        },
+        {
+          "text": "S. Achterberg"
+        }
+      ]
+    ]
   },
   "star_atlas": {
-    "name": "star atlas", "style": "letter", "size": [0.3, 0.38],
+    "name": "list of telescope positions",
+    "style": "letter",
+    "size": [
+      0.3,
+      0.38
+    ],
     "pages": [
-      [{"title": "Where to point it"}, {"small": "Degrees round from north, then degrees up. I. Calloway."}, {"line": true},
-       {"columns": [["174, 10", "The Earth. It stays about there, and sinks a little every day."], ["171, 5", "Supper Hill. You can count the chairs."], ["200, 28", "Jupiter. Four moons show."], ["128, 22", "Saturn. Go close: the rings are open."], ["95, 35", "The Pleiades. I get nine. Lionel gets six."]]},
-       {"gap": 10}, {"text": "The numbers on the eyepiece are the same numbers."}],
-      [{"title": "New York"}, {"line": true},
-       {"text": "Find the dark side of the Earth, toward the top left. Follow the bright coast to its brightest place, and then go on going closer."},
-       {"text": "Ed says the lens cannot do that. Ed ground the lens."},
-       {"text": "There is one tall building with every window dark but one. I have looked every clear night for a year, and here they are all clear."},
-       {"gap": 8}, {"hand": "It goes out when we go to bed.", "points": 56}]
+      [
+        {
+          "title": "Telescope positions"
+        },
+        {
+          "small": "Compass degrees, then degrees up."
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "174, 10",
+              "The Earth"
+            ],
+            [
+              "171, 5",
+              "Supper Hill"
+            ],
+            [
+              "200, 28",
+              "Jupiter"
+            ],
+            [
+              "128, 22",
+              "Saturn"
+            ],
+            [
+              "95, 35",
+              "The Pleiades"
+            ],
+            [
+              "173.5, 10.4",
+              "New York"
+            ]
+          ]
+        },
+        {
+          "text": "I. Calloway"
+        }
+      ]
     ]
   }
 }

@@ -105,7 +105,7 @@ func test_moon_lander_lands_on_pads_and_is_called_home() -> void:
 		ship.lift_off()
 		ship.flight.at = MoonGround.place(id) + Vector3(1.0, 6.0, 0.5)
 		ship.flight.speed = Vector3.ZERO
-		ship.flight.climb = -0.4
+		ship.flight.climb = -0.25
 		await wait_until(func() -> bool: return ship.state == MoonLander.State.READY, 40.0, "landing at " + id)
 		check(id in base().entries, "no entry for " + id)
 		check(absf(float(ship.last.off) - 3.7) < 1.5, "%.1f feet off" % ship.last.off)

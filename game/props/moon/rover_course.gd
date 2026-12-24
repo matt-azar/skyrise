@@ -1,6 +1,6 @@
 class_name MoonRoverCourse
 extends Prop
-## The Stillwater 500: a loop of orange flags, two to a gate, and a clock that starts when the
+## The rover course: a loop of orange flags, two to a gate, and a clock that starts when the
 ## rover passes the first. The gates come from tools/assets/moon_rover.py.
 
 signal finished(seconds: float, is_best: bool)
@@ -112,7 +112,7 @@ func _build_banner() -> void:
 	for face: float in [0.0, PI]:
 		var side := pivot(Vector3(0, 3.55, 0), frame)
 		side.rotation.y = face
-		words("THE STILLWATER 500", 0.36, Vector3(0, 0, 0.014), Color("14181a"), "sign", side)
+		words("START AND FINISH", 0.36, Vector3(0, 0, 0.014), Color("14181a"), "sign", side)
 
 
 # The run -----------------------------------------------------------------------------------
@@ -182,7 +182,6 @@ func _start() -> void:
 	_time = 0.0
 	_next = 1
 	_ding("moon_rover_gate", -10.0)
-	Captions.say(self, "The clock is running.")
 	set_physics_process(true)
 
 
@@ -194,8 +193,7 @@ func _finish() -> void:
 	if is_best:
 		best = last
 	_ding("moon_rover_finish", -8.0)
-	var beaten := MoonRoverBoard.beaten_by(last)
-	Captions.say(self, "%s. %s" % [clock(last), beaten])
+	Captions.say(self, "Course time %s." % clock(last))
 	MoonBase.enter(self, "course")
 	finished.emit(last, is_best)
 

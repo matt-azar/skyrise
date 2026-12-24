@@ -4,14 +4,19 @@ Level 69, floor id `moon_base`: a small American base on the Moon, as it was on 
 
 ## Story
 
-Stillwater has been manned since 1966 and nobody was told. Six people live here. Today two visitors are landing for the first time, twelve hundred miles west, and the whole world is watching. The order that came up on the teletype is on the control room wall: *Lights low. Stay off the air. Do not spoil it for them.* So the six listened on the radio, were very proud and slightly put out, and went up the hill with folding chairs and a thermos **to watch the Earth rise**. "Back by supper."
+Stillwater has been manned since 1966 and the public was not told. Six people live here. Today two visitors are landing for the first time, twelve hundred miles west. The order on the control room wall says to keep the lights low and stay off the air. The six listened to the landing on the radio, then went up the hill with folding chairs to watch the Earth rise. They will be back for supper.
 
-- The base stands at the very edge of the Moon's near side. From anywhere else the Earth never moves. Here it slowly sinks behind the hills and comes up again, once in four weeks. The notes say so, so the player can know what the chairs are for.
-- The six: **Commander Lionel Brandywine**, courteous, tired, writes the orders; **Dr. Iris Calloway**, geologist, who wants one more sample; **Ed Pokorny**, engineer, who mended everything and labels it; **Peg Sorrell**, communications, funny, runs the radio and the noticeboard; **Dr. Sam Achterberg**, doctor and cook, who grows lettuce; **Theo Lamb**, pilot and driver, the youngest, who hits golf balls off the Moon.
-- **There are seven hooks, seven mugs, seven bunks and seven chairs.** The seventh is marked IVY, in the same lettering as the rest. Nobody has written a word about it.
-- **The Earth set.** In a crater to the northwest stands a film set: a New York living room with a window and a painted skyline, lit, with a camera on it. The people down there were told that the station was a film set. This is that set, or the reverse. Nobody explains it.
-- The two visitors are real people. Speak of them only as "the visitors" or "the two fellows", kindly, and never make up words for them. Real recordings and pictures from NASA are public domain and may be used. No NASA emblems (the round badge, the worm letters or the seal): not on walls, suits or paper. The station's own mark is a still pool: three short level lines under a circle.
-- Mood: Skyrise's. Quiet, a little uneasy, often funny. Everyone has just stepped out: coffee is warm, a record is turning. No people, enemies, disasters or failing. A hard landing is a dented strut and a joke.
+- The base stands at the edge of the Moon's near side. From anywhere else the Earth never moves. Here it sinks behind the hills and comes up again once in four weeks. The notes say so, so the player can know what the chairs are for.
+- The six: **Commander Lionel Brandywine**, **Dr. Iris Calloway** (geologist), **Ed Pokorny** (engineer), **Peg Sorrell** (communications), **Dr. Sam Achterberg** (doctor and cook) and **Theo Lamb** (pilot and driver, the youngest).
+- There are seven suits, seven mugs, seven bunks and seven chairs. The seventh suit and bunk are labeled IVY like the others. That is all. Nothing written, spoken or shown draws attention to it, and the name appears nowhere else.
+- **The Earth set.** In a crater to the northwest stands a lit film set of a New York living room, with a camera on it. Nobody explains it.
+- **The hatch.** An iron hatch in the ground is marked 68. It does not open. It is not mentioned anywhere.
+- The two visitors are real people. Speak of them only as "the visitors" or "the two men", and never make up words for them. Real recordings and pictures from NASA are public domain and may be used. No NASA emblems (the round badge, the worm letters or the seal): not on walls, suits or paper. The station's own mark is a still pool: three short level lines under a circle.
+- Mood: quiet. The crew has just stepped out: coffee is warm, a record is turning. No people, enemies, disasters or failing.
+
+## Writing
+
+Direct and minimalist, in full sentences, as the project's rules say. Text gives a fact the reader needs and stops. No jokes, no asides, no remarks about what is odd, no narrator's comments when something is used. The crew write as professionals leaving notes for colleagues. A prompt says what the key does. A caption is only for something the player could not see or hear for themselves.
 
 ## Look
 
@@ -28,6 +33,9 @@ What the 1960s thought the future was, lived in for three years. **White enamel,
 - **Gravity** is a sixth. The player jumps with **Space** (`Player.hop`), two meters up, everywhere on the floor. What they put down falls slowly by itself. Your own physics must use `MoonBase.GRAVITY`. Outside there is no air: dust and balls fly in clean arcs, nothing flutters or hangs.
 - **Suit.** `MoonBase.suited` is true outside. Room sounds are muffled then, as there is no air. A thing that must be heard there (radio, breathing) plays on the Master bus, not `prop.sound`. `suited_changed` tells when.
 - **Outdoors.** Stand props with `O(id, kind, x, z, yaw)` from the kit, which finds the ground, and call `MoonBase.outdoors(self)` at the end of `_ready`, which puts them on the sun's layer. Anything you add later needs it too. A prop outside that doesn't do so stays dark. Prop scripts can ask `MoonGround.height(at)`, `.normal(at)` and `.place("chairs")`. Level ground is made in `tools/moon/terrain.py` (`PLACES`), which one person at a time changes. Rover and lander must not pass through rocks (`MoonGround.rocks_near`).
+- **Dust and tracks.** `rover_trail` draws all tracks, boot prints and flying dust. Get it with `get_parent().get_node_or_null(^"RoverTrail") as MoonRoverTrail`, after `FloorManager.when_complete`.
+  `puff(at, speed, wild, count, size)` throws grains from a world position. `wild` is how much their speeds vary, in m/s; `size` is about 0.05 to 0.1.
+  `print_at(Vector2(x, z), yaw, hand)` leaves one boot print. Its position counts from the floor's middle, and `hand` is 1 for the left boot and -1 for the right.
 - `MoonBase.place_of(at)` is a room's id, or `outside`. `is_outside()` is for the player.
 - `set_daylight(0..1)` and `set_earth(...)` belong to the Earthrise. Nobody else touches them.
 - **Log.** `MoonBase.enter(self, "golf")` writes a line in the station log, once. The lines are in `data/moon/log.json`: add yours. Peg's board in the control room shows them.
@@ -60,7 +68,7 @@ Coordinates are `[x, z]`: +x east, +z south. The floor is at 0 and the ground ou
 | `works` | 6,-11..12,-1 | Life support and power. Doors from the tube at z -2.4, control at x 9, observatory at z -6 |
 | `observatory` | 12,-11..18,-1 | From control at x 15 |
 
-Outside, from `PLACES`: `porch` 0,14. `rover_park` -14,20. `home_pad` -44,34. `far_pad` 150,-125. `rim_pad` -165,150. `earth_set` -118,-72 in a dark crater. `probe` 92,38. `golf_tee` 30,-24. `array` -31,-10. `dish` 15,24. `instruments` -14,62. `chairs` 34,118, on top of Supper Hill. `house_rock` 70,-96. `well` 150,72, a crater that has never seen the sun. A canyon runs across the north at about z -205. The sun stands low in the west, the Earth low in the south.
+Outside, from `PLACES`: `porch` 0,14. `rover_park` -14,20. `home_pad` -44,34. `far_pad` 150,-125. `rim_pad` -165,150. `earth_set` -123,-80 in a dark crater. `probe` 92,38. `golf_tee` 30,-24. `array` -31,-10. `dish` 15,24. `instruments` -14,62. `chairs` 34,118, on top of Supper Hill. `house_rock` 70,-96. `well` 150,72, a crater that has never seen the sun. A canyon runs across the north at about z -205. The sun stands low in the west, the Earth low in the south.
 
 ## Areas
 

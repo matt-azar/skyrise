@@ -13,7 +13,7 @@ const DISH := Vector3(-0.46, 2.28, 1.42)
 const LAMPS: Array[Vector3] = [Vector3(0.36, 0.80, 1.66), Vector3(-0.30, 0.80, 1.66)]
 ## What the direction finder can listen for: a name on the panel, and a place on the ground.
 const BEACONS: Array[Array] = [["ROVER PARK", "rover_park"], ["AIRLOCK", "porch"], ["SUPPER HILL", "chairs"], ["HOUSE ROCK", "house_rock"], ["THE WELL", "well"],
-	["PROSPECTOR 4", "probe"], ["FAR PAD", "far_pad"], ["RIM PAD", "rim_pad"], ["HOUSE LIGHTS", "earth_set"]]
+	["PROSPECTOR 4", "probe"], ["FAR PAD", "far_pad"], ["RIM PAD", "rim_pad"], ["NW CRATER", "earth_set"]]
 const LEAP := 0.75 # Seconds in the air that count.
 
 var motion := MoonRoverMotion.new()
@@ -238,10 +238,10 @@ func _build_panel() -> void:
 	_panel.position = PANEL
 	_panel.basis = Basis(Vector3.UP, PI - 0.12) * Basis(Vector3.RIGHT, -0.72)
 	_panel.build(self)
-	_reach("Headlamps", Vector3(0.06, 0.05, 0.05), _panel.spot(800, 728), func(_who: Player) -> void: toggle_lamps(), _panel)
-	_reach("Choose a beacon", Vector3(0.07, 0.05, 0.05), _panel.spot(980, 728), func(_who: Player) -> void: next_beacon(), _panel)
-	_reach("Turn the chart knob", Vector3(0.07, 0.05, 0.05), _panel.spot(1150, 728), func(_who: Player) -> void: zoom_chart(), _panel)
-	_reach("Pat the dog", Vector3(0.09, 0.11, 0.13), Vector3(0.36, 1.37, 0.85), func(_who: Player) -> void: _dog_going += Vector2(7.0, 2.0), visual)
+	_reach("Switch the headlamps", Vector3(0.06, 0.05, 0.05), _panel.spot(800, 728), func(_who: Player) -> void: toggle_lamps(), _panel)
+	_reach("Select the next beacon", Vector3(0.07, 0.05, 0.05), _panel.spot(980, 728), func(_who: Player) -> void: next_beacon(), _panel)
+	_reach("Change the map scale", Vector3(0.07, 0.05, 0.05), _panel.spot(1150, 728), func(_who: Player) -> void: zoom_chart(), _panel)
+	_reach("Tap the dog", Vector3(0.09, 0.11, 0.13), Vector3(0.36, 1.37, 0.85), func(_who: Player) -> void: _dog_going += Vector2(7.0, 2.0), visual)
 	_stick = pivot(Vector3(0, 0.915, -0.03), visual)
 	tube([Vector3.ZERO, Vector3(0, 0.075, 0)], 0.008, "#c4c9ca r0.38 m0.45", _stick)
 	var grip := cylinder(0.016, 0.12, Vector3(0, 0.08, 0), "#d2571e r0.5", _stick) # A T, to hold in a thick glove.
@@ -268,11 +268,11 @@ func _build_seats() -> void:
 	visual.add_child(_seat)
 	_seat.collision_layer = 0
 	for side: float in [1.0, -1.0]:
-		var door := handle("Climb in" if side > 0.0 else "Ride along", Vector3(0.14, 1.15, 1.1), Vector3(side * 1.0, 1.0, -0.05),
+		var door := handle("Get in to drive" if side > 0.0 else "Sit in the passenger seat", Vector3(0.14, 1.15, 1.1), Vector3(side * 1.0, 1.0, -0.05),
 				_climb_in if side > 0.0 else _ride_along)
 		door.name = "Left" if side > 0.0 else "Right"
 		_doors.append(door)
-	_reach("Take the stick", Vector3(0.18, 0.18, 0.18), Vector3(0, 0.96, -0.03), func(who: Player) -> void:
+	_reach("Move to the driver seat", Vector3(0.18, 0.18, 0.18), Vector3(0, 0.96, -0.03), func(who: Player) -> void:
 		if _seat.sitter == who:
 			who.stand()
 			_climb_in(who), visual)
@@ -357,7 +357,7 @@ func _ride_along(who: Player) -> void:
 	collision_layer = 0 # Or it would hide what is in reach.
 	set_physics_process(true)
 	set_process(true)
-	who.hint_changed.emit("She goes nowhere from this side. Walk to get out")
+	who.hint_changed.emit("Use the control stick to drive     Walk to get out")
 
 
 ## Handles at the side for those outside, and small ones for those inside.
@@ -488,7 +488,7 @@ func drive(delta: float) -> void:
 	if motion.at_limit != _told_limit:
 		_told_limit = motion.at_limit
 		if _told_limit:
-			Captions.say(self, "The last flag. Nobody has a map of what comes after.")
+			Captions.say(self, "This is the edge of the mapped area.")
 	_look -= delta
 	if _look <= 0.0:
 		_look = 0.2
@@ -534,8 +534,6 @@ func _come_down() -> void:
 		MoonBase.enter(self, "leap")
 	if last_leap > longest:
 		longest = last_leap
-		if longest > 12.0:
-			Captions.say(self, "%d meters without touching anything." % roundi(longest))
 	leapt.emit(last_leap)
 
 
@@ -724,7 +722,7 @@ func _come(delta: float) -> void:
 		return
 	if _is_seen(home.origin, 1000.0) or _is_seen(global_position, 80.0):
 		if before < 9.0 and _called >= 9.0:
-			Captions.say(self, "She won't do it while you watch.")
+			Captions.say(self, "The rover parks when its parking place is out of view.")
 		return
 	_calling = false
 	_rest_at(home.origin, atan2(home.basis.z.x, home.basis.z.z))

@@ -25,12 +25,11 @@ const CLIMB_SECONDS := 2.6
 const START := Vector3(-18, 700, -600)
 const START_SPEED := Vector3(0, -9, 21)
 const GROUND_HINT := "[Space]  Lift off      [Q]  Begin a descent from 2,300 feet      [1] [2] [3]  Choose a pad      [Esc]  Climb down"
-const FLY_HINT := "[W] [A] [S] [D]  Move      [Shift] [Ctrl]  Up and down      [Q] [E]  Turn      [F]  Hover assist      [Esc]  Set her down"
-const AUTO_HINT := "The computer has her. Move the stick to take over.      [Esc]  Set her down"
-const DOWN_HINT := "Setting herself down.      [W] [A] [S] [D]  Take her back      [Esc]  Straight home"
+const FLY_HINT := "[W] [A] [S] [D]  Move      [Shift] [Ctrl]  Up and down      [Q] [E]  Turn      [F]  Hover assist      [Esc]  Land"
+const AUTO_HINT := "The computer is flying.      [W] [A] [S] [D]  Take control      [Esc]  Land"
+const DOWN_HINT := "Landing automatically.      [W] [A] [S] [D]  Take control      [Esc]  Return to the home pad"
 ## The station's own landings, best first: name, feet a second, feet from the middle, percent left.
-const CREW: Array = [["IVY", 0.4, 0, 71], ["LAMB", 1.1, 2, 58], ["BRANDYWINE", 2.0, 5, 55], ["SORRELL", 2.6, 11, 40], ["CALLOWAY", 2.4, 96, 49], ["ACHTERBERG", 6.1, 24, 33], ["POKORNY", 7.7, 9, 62]]
-const HARD: Array[String] = ["Ed will want a word about the strut.", "That was a landing. Several, in fact.", "Everything in the lockers has moved one locker over.", "The seismograph enjoyed that."]
+const CREW: Array = [["LAMB", 1.1, 2, 58], ["BRANDYWINE", 2.0, 5, 55], ["SORRELL", 2.6, 11, 40], ["CALLOWAY", 2.4, 96, 49], ["ACHTERBERG", 6.1, 24, 33], ["POKORNY", 7.7, 9, 62]]
 
 var state := State.STANDING
 var flight := MoonLanderFlight.new()
@@ -544,7 +543,7 @@ func _on_key(event: InputEvent) -> void:
 func _choose(which: int) -> void:
 	pad = PADS[which]
 	_hear("switch", -10.0)
-	Captions.say(self, "The needle points to %s." % PAD_NAMES[pad])
+	Captions.say(self, "The pad needle is set to %s." % PAD_NAMES[pad])
 
 
 func _toggle_assist() -> void:
@@ -554,7 +553,7 @@ func _toggle_assist() -> void:
 	_setting_down = false
 	_hear("switch", -8.0)
 	seat.say_hint(FLY_HINT)
-	Captions.say(self, "Hover assist on. Let go and she stands still." if flight.assist else "By hand. She stays as you put her, and the throttle too.")
+	Captions.say(self, "Hover assist is on. Release the stick to hover." if flight.assist else "Hover assist is off. Attitude and throttle stay where you set them.")
 
 
 func _read_stick() -> void:
@@ -670,7 +669,6 @@ func _go_home() -> void:
 	_engine.stop()
 	stand_at(MoonGround.place(HOME), HOME_YAW)
 	take_place()
-	Captions.say(self, "Home. We'll call that one a rehearsal.")
 
 
 ## The switch at the home pad: she comes back by herself, for the player to watch.
@@ -740,7 +738,7 @@ func _fly(delta: float) -> void:
 		flight.gate = 14.0 if under else 0.0
 		if under and flight.height() < 22.0 and not _warned.has(&"clear"):
 			_warned[&"clear"] = true
-			Captions.say(self, "Stand clear of the pad.")
+			Captions.say(self, "Stand clear of the landing pad.")
 	flight.step(delta)
 	_seconds += delta
 	if _descending and flight.guided and not _setting_down and flight.height() < flight.gate + 4.0 and ((flight.goal - flight.at) * Vector3(1, 0, 1)).length() < 14.0:
@@ -867,7 +865,7 @@ func _settle() -> void:
 			MoonBase.enter(self, id)
 	if _descending:
 		MoonBase.enter(self, "descent")
-	if _touch < 0.5 and not _by_computer:
+	if _touch < 0.3048 and not _by_computer:
 		MoonBase.enter(self, "feather")
 	var middle := (MoonGround.place(here) - global_position) * Vector3(1, 0, 1) if not here.is_empty() else Vector3.ZERO
 	var fuel_left := flight.fuel
@@ -876,7 +874,7 @@ func _settle() -> void:
 	take_place()
 	flight.fuel = fuel_left
 	if _by_computer:
-		Captions.say(self, "Down. The computer gets the credit for that one.", 5.0)
+		Captions.say(self, "Landed by the computer. This landing is not graded.", 5.0)
 	else:
 		last = flown
 		if best.is_empty() or float(flown.marks) > float(best.marks):
@@ -884,8 +882,6 @@ func _settle() -> void:
 		if base != null:
 			base.memory["lander_best"] = best
 		Captions.say(self, _verdict(flown), 8.0)
-		if _touch < 0.5:
-			_say("feather")
 	_write_log()
 
 
@@ -900,19 +896,17 @@ static func letter(points: float) -> String:
 
 
 func _verdict(flown: Dictionary) -> String:
-	var where := "%d feet from the middle" % roundi(flown.off) if float(flown.off) >= 0.0 else "nowhere in particular"
-	var line := "Down at %.1f feet a second, %s. Mark: %s." % [flown.speed, where, letter(flown.marks)]
-	if float(flown.speed) > 6.5:
-		line += " " + HARD[landings % HARD.size()]
-	return line
+	var feet := roundi(flown.off)
+	var where := "off the pad" if feet < 0 else "%d %s from the center" % [feet, "foot" if feet == 1 else "feet"]
+	return "Landed. %.1f feet per second, %s. Grade: %s." % [flown.speed, where, letter(flown.marks)]
 
 
 func _write_log() -> void:
-	var lines := PackedStringArray(["LANDINGS          FT/S  OFF  FUEL  MARK"])
+	var lines := PackedStringArray(["LANDINGS          FT/S   FT  FUEL  GRADE"])
 	for row: Array in CREW:
 		var points := marks({"speed": row[1], "off": row[2], "fuel": row[3]})
 		lines.append("%-16s %5.1f  %3d  %3d%%   %s" % [row[0], row[1], row[2], row[3], letter(points)])
-	for ours: Array in [["YOU, AT BEST", best], ["YOU, JUST NOW", last]]:
+	for ours: Array in [["YOUR BEST", best], ["YOUR LAST", last]]:
 		var flown: Dictionary = ours[1]
 		if not flown.is_empty():
 			lines.append("%-16s %5.1f  %3s  %3d%%   %s" % [ours[0], flown.speed, "--" if float(flown.off) < 0.0 else str(roundi(flown.off)), roundi(flown.fuel), letter(flown.marks)])

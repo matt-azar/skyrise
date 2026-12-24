@@ -1,7 +1,7 @@
 extends Prop
 ## Dr. Calloway's dictation machine, with a tape still in it.
 
-const LINES: Array[String] = ["first", "quakes", "orange", "case", "tonight"]
+const LINES: Array[String] = ["basalt", "orange", "quakes", "meteorite"]
 
 var _reels: Array[Node3D] = []
 var _voice: Voice

@@ -10,26 +10,38 @@ func _handle(prop: Node3D, prompt: String) -> Interactable:
 	return null
 
 
+## The prop, with the player as fresh from the elevator. The tests of other rooms share this game.
+func _start(prop: String) -> Node3D:
+	var found := await enter(prop)
+	if game.player.station != null:
+		game.player.station.leave()
+	if game.player.seat != null:
+		game.player.stand()
+	Hands.of(game.player).discard()
+	base().set_suited(false)
+	var board := get_tree().get_first_node_in_group(&"moon_suits_board") as MoonSuitsBoard
+	board.restore({"breakers": [true, true, true, true, true, true]})
+	await physics_frames(30)
+	return found
+
+
 func test_moon_suits_ivys_suit_goes_out_and_comes_back() -> void:
-	var rack := await enter("SuitsRack") as MoonSuitsRack
-	var hooks := await enter("SuitsHooks") as MoonSuitsHooks
+	var rack := await _start("SuitsRack") as MoonSuitsRack
 	var helmet := await enter("SuitsHelmet") as MoonSuitsHelmet
 	await stand_on(4.2, 6.0)
-	await use(_handle(rack, "Look at the suit"), "the suit")
-	check(not Captions.showing(rack).is_empty(), "nothing to say about it")
+	check(rack._suit.visible, "no suit on the seventh hook")
 	await stand_on(0, 8.75)
 	base().set_suited(true)
 	await physics_frames(2)
 	check(not rack._suit.visible, "the suit is on its hook and on the visitor")
-	check(hooks.out[6], "the board says seven is in")
 	check(helmet._glass.visible, "no helmet")
 	base().set_suited(false)
 	await wait_until(func() -> bool: return not helmet._glass.visible, 3.0, "the helmet to come off")
-	check(rack._suit.visible and not hooks.out[6], "the suit did not come back")
+	check(rack._suit.visible, "the suit did not come back")
 
 
 func test_moon_suits_airlock_waits_for_who_stands_in_it() -> void:
-	var lock := await enter("Airlock") as MoonAirlock
+	var lock := await _start("Airlock") as MoonAirlock
 	lock.set_side(1)
 	await stand_on(0, 10.34)
 	lock.cycle()
@@ -46,7 +58,7 @@ func test_moon_suits_airlock_waits_for_who_stands_in_it() -> void:
 
 
 func test_moon_suits_porch_ramp_goes_both_ways() -> void:
-	var lock := await enter("Airlock") as MoonAirlock
+	var lock := await _start("Airlock") as MoonAirlock
 	lock.set_side(1)
 	base().set_suited(true)
 	await stand_on(0, 9.6)
@@ -65,7 +77,7 @@ func test_moon_suits_porch_ramp_goes_both_ways() -> void:
 
 
 func test_moon_suits_helmet_lamp_and_shadow() -> void:
-	var helmet := await enter("SuitsHelmet") as MoonSuitsHelmet
+	var helmet := await _start("SuitsHelmet") as MoonSuitsHelmet
 	await stand_outside(0, 24)
 	await physics_frames(10)
 	check(helmet._figure.visible, "no shadow outside")
@@ -75,12 +87,12 @@ func test_moon_suits_helmet_lamp_and_shadow() -> void:
 	await wait_until(func() -> bool: return not helmet.is_lamp_on, 2.0, "the lamp to go out indoors")
 	check(not helmet._figure.visible, "a shadow indoors")
 	base().set_suited(false)
-	helmet.restore({"said": ["porch_1"]})
-	equal((helmet.capture() as Dictionary).said, ["porch_1"] as Array[String], "what was said")
+	helmet.restore({"knows_lamp": true})
+	equal(helmet.capture(), {"knows_lamp": true}, "what is remembered")
 
 
 func test_moon_suits_scale_and_dust() -> void:
-	var scale := await enter("SuitsScale") as MoonSuitsScale
+	var scale := await _start("SuitsScale") as MoonSuitsScale
 	await stand_on(-5.5, 6.15)
 	await wait_until(func() -> bool: return absf(scale.pounds - 29.0) < 1.0, 6.0, "a sixth of 174")
 	await stand_on(0, 4)
@@ -96,7 +108,7 @@ func test_moon_suits_scale_and_dust() -> void:
 
 
 func test_moon_suits_bags_can_score() -> void:
-	var toss := await enter("SuitsToss") as MoonSuitsToss
+	var toss := await _start("SuitsToss") as MoonSuitsToss
 	toss.restore(0.0)
 	await stand_on(-3.75, 2.5)
 	await use(toss._post, "the bags")
@@ -128,7 +140,7 @@ func test_moon_suits_bags_can_score() -> void:
 
 
 func test_moon_suits_power_goes_and_comes_back() -> void:
-	var board := await enter("SuitsWorksBoard") as MoonSuitsBoard
+	var board := await _start("SuitsWorksBoard") as MoonSuitsBoard
 	var cell := await enter("SuitsWorksCell") as MoonSuitsCell
 	var pump := await enter("SuitsWorksPump") as MoonSuitsPump
 	var heard: Array[bool] = []
@@ -161,7 +173,7 @@ func test_moon_suits_power_goes_and_comes_back() -> void:
 	await use(_handle(board, "Close the main switch"), "the main switch")
 	await stand_on(10.3, -8.1)
 	for i: int in 6:
-		await use(_handle(board, "Throw " + MoonSuitsBoard.NAMES[i]), MoonSuitsBoard.NAMES[i])
+		await use(_handle(board, "Switch the %s breaker" % MoonSuitsBoard.NAMES[i].to_lower()), MoonSuitsBoard.NAMES[i])
 	check(board.is_on() and board.next_step() == 0, "not all back")
 	equal(heard, [false, true] as Array[bool], "news of the power")
 	board.restore(kept)
@@ -170,7 +182,7 @@ func test_moon_suits_power_goes_and_comes_back() -> void:
 
 
 func test_moon_suits_music_box_and_air_and_water() -> void:
-	var bench := await enter("SuitsWorksBench") as MoonSuitsBench
+	var bench := await _start("SuitsWorksBench") as MoonSuitsBench
 	bench.restore({"pins": [-1.0, -1.0, -1.0, -1.0]})
 	await stand_on(8.6, -9.6)
 	await use(bench._station, "the music box")
@@ -195,7 +207,7 @@ func test_moon_suits_music_box_and_air_and_water() -> void:
 	scrubber.restore(["spent", "fresh"])
 	await stand_on(7.7, -6.0)
 	await use(_handle(scrubber, "Pull the spent cartridge"), "the spent one")
-	await wait_until(func() -> bool: return scrubber._bin.prompt == "Bin the cartridge", 2.0, "the bin")
+	await wait_until(func() -> bool: return scrubber._bin.enabled, 2.0, "the bin")
 	await use(scrubber._bin, "the bin")
 	await use(scrubber._rack, "the new ones")
 	await use(scrubber._handles[0], "the slot")

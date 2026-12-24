@@ -1,18 +1,17 @@
 extends Prop
 ## Magnetic checkers against the machine Mr. Pokorny built under the table. Its men slide by
-## themselves, and it prints a remark on a strip of tape. The table and stools are in the data.
+## themselves, and it prints whose move it is on a strip of tape. The table and stools are in the data.
 
 const SQUARE := 0.05
 const BOARD := Vector3(0, 0.725, 0)
 const PRINTER := Vector3(0.0, 0.725, -0.27)
-const REMARKS: Dictionary[String, Array] = {
-	"start": ["YOU MOVE FIRST. YOU ARE THE GUEST.", "READY. NO HURRY. I DO NOT GET HUNGRY."],
-	"plain": ["YOUR MOVE.", "HMM.", "I SAW THAT.", "MR. POKORNY TRIED THAT IN MARCH.", "BOLD.", "THIS IS ALSO MY FAVORITE PART.", "I AM THINKING OF A NUMBER. IT IS 22.", "YOU HAVE COLD FINGERS."],
-	"took": ["PARDON ME.", "THAT ONE WAS MINE ANYWAY.", "I WILL KEEP IT WITH THE OTHERS.", "SORRY. MARK I WAS NOT SORRY."],
-	"lost": ["OUCH.", "I MEANT TO DO THAT.", "TAKE IT. I HAVE MORE.", "THAT ONE HAD A NAME."],
-	"must": ["THERE IS A JUMP. YOU HAVE TO TAKE IT.", "RULES ARE RULES. JUMP."],
-	"won": ["YOU WIN. I WILL TELL NOBODY.", "YOU WIN. AGAIN?"],
-	"beat": ["I WIN. IT WAS CLOSE. IT WAS NOT.", "I WIN. THE OTHERS LOSE TOO."],
+const REMARKS: Dictionary[String, String] = {
+	"start": "YOU PLAY ORANGE. YOUR MOVE.",
+	"plain": "YOUR MOVE.",
+	"wrong": "THAT PIECE CANNOT MOVE THERE.",
+	"must": "YOU MUST TAKE A PIECE.",
+	"won": "YOU WIN.",
+	"beat": "THE MACHINE WINS.",
 }
 
 var won := 0
@@ -41,8 +40,7 @@ func _ready() -> void:
 	_mark.hide()
 	_hold.hide()
 	rounded(Vector3(0.3, 0.05, 0.09), 0.012, PRINTER + Vector3(0, 0.025, 0), "#8fa392 r0.5")
-	words("CHECKERS OPPONENT, MARK II", 0.0125, PRINTER + Vector3(0, 0.017, 0.0465), Color("22302a"), "sign")
-	words("It does not gloat. Mark I gloated.", 0.0125, PRINTER + Vector3(0, 0.036, 0.0465), Color("22302a"), "hand")
+	words("CHECKERS", 0.0125, PRINTER + Vector3(0, 0.017, 0.0465), Color("22302a"), "sign")
 	_paper = box(Vector3(0.3, 0.0015, 0.045), PRINTER + Vector3(0, 0.063, 0.02), "#f2ead2 r0.9")
 	_paper.rotation.x = 0.55
 	_tape = words("", 0.0115, PRINTER + Vector3(0, 0.0645, 0.0205), Color("3a2a5a"), "typed")
@@ -112,7 +110,7 @@ func _lay_out() -> void:
 	for side: int in [1, -1]:
 		for i: int in 12 - _game.count(side):
 			_put_aside(_make_man(side), true)
-	_score.text = "you %d\nit %d" % [won, lost]
+	_score.text = "You %d\nMachine %d" % [won, lost]
 
 
 func _make_man(kind: int) -> Node3D:
@@ -154,7 +152,7 @@ func _new_game() -> void:
 
 
 func _describe() -> void:
-	_station.say_hint("[W] [A] [S] [D]  Move the mark   [Space]  %s   [Q]  New game   [Esc]  Leave" % ("Put it down" if _picked >= 0 else "Pick up"))
+	_station.say_hint("[W] [A] [S] [D]  Move the marker   [Space]  %s   [Q]  New game   [Esc]  Leave" % ("Put it down" if _picked >= 0 else "Pick up"))
 
 
 func _process(delta: float) -> void:
@@ -193,13 +191,13 @@ func choose(square: int) -> void:
 			_picked = square
 			sound("click", BOARD, -14.0, 1.2)
 		else:
-			_say("must" if not ways.is_empty() and ways[0].z >= 0 else "plain")
+			_say("must" if not ways.is_empty() and ways[0].z >= 0 else "wrong")
 	elif _picked >= 0:
 		for way: Vector3i in ways:
 			if way.x == _picked and way.y == square:
 				_play(way)
 				return
-		_say("must" if not ways.is_empty() and ways[0].z >= 0 else "plain")
+		_say("must" if not ways.is_empty() and ways[0].z >= 0 else "wrong")
 	_describe()
 	_show_marks()
 
@@ -219,7 +217,6 @@ func _play(way: Vector3i) -> void:
 		var gone := _men[way.z]
 		_men.erase(way.z)
 		_put_aside(gone, false)
-		_say("lost" if mine else "took")
 	if absi(_game.board[way.y]) == MoonCheckers.KING and man.get_child_count() == 1:
 		man.queue_free()
 		_men[way.y] = _make_man(_game.board[way.y])
@@ -244,9 +241,9 @@ func _reply() -> void:
 		_busy = false
 		_end()
 		return
-	if way.z < 0 and randf() < 0.45:
-		_say("plain")
 	await _play(way)
+	if _game.turn == 1 and not _game.moves().is_empty():
+		_say("plain")
 
 
 func _end() -> void:
@@ -258,10 +255,10 @@ func _end() -> void:
 		_say("beat")
 	sound("moon_living_ding", BOARD, -10.0, 1.2)
 	fact("moon_checkers")
-	_score.text = "you %d\nit %d" % [won, lost]
+	_score.text = "You %d\nMachine %d" % [won, lost]
 
 
 func _say(what: String) -> void:
-	_tape.text = String(REMARKS[what].pick_random())
+	_tape.text = REMARKS[what]
 	if is_inside_tree() and _station.in_use():
 		sound("moon_living_tape", PRINTER, -14.0)

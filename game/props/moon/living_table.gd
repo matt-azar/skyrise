@@ -1,5 +1,5 @@
 extends Prop
-## Supper for seven: a covered tray, a mug and a card at each place, and Mr. Lamb's birthday cake.
+## Supper for seven: a covered tray and a mug at each place, and Mr. Lamb's birthday cake.
 ## The table is in the data.
 
 const FOOD := preload("res://game/props/moon/living_food.gd")
@@ -7,19 +7,6 @@ const TOP := 0.735
 ## Where each sits, as x, z and the way the tray is turned.
 const PLACES: Array[Array] = [[1.02, 0.0, 90.0], [0.62, -0.5, 180.0], [-0.12, -0.56, 180.0], [-0.86, -0.46, 180.0], [0.62, 0.5, 0.0], [-0.12, 0.56, 0.0], [-0.86, 0.46, 0.0]]
 const WHO: Array[int] = [0, 1, 2, 3, 4, 6, 5] # In MoonLivingKit.CREW.
-const MUGS: Array[String] = [
-	"Commander Brandywine's. Black, and still warm.",
-	"Dr. Calloway's. There's a little grit at the bottom.",
-	"Mr. Pokorny's. You could solder with it.",
-	"Miss Sorrell's. It isn't coffee.",
-	"Dr. Achterberg's. Peppermint. For the nerves.",
-	"Mr. Lamb's. Four sugars, at least.",
-	"Still warm. Just how you like it.",
-]
-const SUPPERS: Array[String] = [
-	"Meat loaf, cut into squares.", "Meat loaf. She has scratched a cross section on it.", "Meat loaf. The peas are held down with a net.",
-	"Meat loaf, with a face.", "Meat loaf, and twice the lettuce.", "Meat loaf, and a second meat loaf.", "Meat loaf. The first bite is a good one.",
-]
 const CAKE := Vector3(-0.1, TOP, 0.0)
 
 var eaten: Array[int] = []
@@ -64,9 +51,6 @@ func _make_place(i: int) -> void:
 	rounded(Vector3(0.014, 0.005, 0.16), 0.002, Vector3(0.135, 0.017, 0), "#b4b9bb r0.22 m0.85", place)
 	rounded(Vector3(0.026, 0.005, 0.045), 0.002, Vector3(0.135, 0.017, -0.075), "#b4b9bb r0.22 m0.85", place)
 	lathe([Vector2(0, 0), Vector2(0.07, 0), Vector2(0.105, 0.012), Vector2(0.103, 0.015), Vector2(0.068, 0.006), Vector2(0, 0.005)], Vector3(-0.01, 0.014, 0.01), "#e9ebe5 r0.4", place)
-	# The name, folded to stand up and facing whoever sits here.
-	box(Vector3(0.13, 0.036, 0.002), Vector3(-0.02, 0.031, -0.122), "#f2ead2 r0.8", place).rotation.x = -0.35
-	words(MoonLivingKit.CREW[who], 0.02 if who != 4 else 0.0175, Vector3(-0.02, 0.0315, -0.1205), Color("23282a"), "sign", place).rotation.x = -0.35
 	MoonLivingKit.Squash.parts(place)
 	var plate := pivot(Vector3(-0.01, 0.022, 0.01), place)
 	rounded(Vector3(0.075, 0.026, 0.055), 0.008, Vector3(-0.02, 0.013, 0.02), "#7a4a30 r0.7", plate)
@@ -89,9 +73,8 @@ func _make_place(i: int) -> void:
 	var stripe := cylinder(0.0398, 0.012, Vector3(0, 0.05, 0), "#d2571e r0.4", cup)
 	stripe.position.y = 0.03
 	MoonLivingKit.Squash.parts(cup)
-	handle("Try %s mug" % ("Ivy's" if who == 6 else ["the commander's", "Dr. Calloway's", "Mr. Pokorny's", "Miss Sorrell's", "Dr. Achterberg's", "Mr. Lamb's"][who]), Vector3(0.12, 0.1, 0.1), Vector3(0.01, 0.045, 0), func(_player: Player) -> void:
+	handle("Drink from the mug", Vector3(0.12, 0.1, 0.1), Vector3(0.01, 0.045, 0), func(_player: Player) -> void:
 		sound("moon_living_sip", place.position, -7.0)
-		Captions.say(self, MUGS[who])
 		var tip := create_tween()
 		tip.tween_property(cup, "position:y", 0.12, 0.35).set_trans(Tween.TRANS_SINE)
 		tip.tween_property(cup, "position:y", 0.0, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN), cup)
@@ -110,7 +93,6 @@ func _on_tray(i: int) -> void:
 	elif i not in eaten:
 		eaten.append(i)
 		sound("bite", (_lids[i].get_parent() as Node3D).position, -5.0)
-		Captions.say(self, SUPPERS[WHO[i]])
 		_plates[i].hide()
 		_uses[i].prompt = "Put the lid back"
 		MoonBase.enter(self, "supper")
@@ -141,16 +123,13 @@ func _make_cake() -> void:
 	_candles = handle("Blow out the candles", Vector3(0.26, 0.09, 0.26), Vector3(0, 0.045, 0), func(_player: Player) -> void:
 		lit = not lit
 		sound("moon_living_blow" if not lit else "click", CAKE, -6.0)
-		if not lit:
-			Captions.say(self, "Happy birthday, Mr. Lamb. The bulbs go out one after another.")
 		_show(), candle)
 	_cut = handle("Cut a slice", Vector3(0.3, 0.1, 0.3), CAKE + Vector3(0, 0.1, 0), func(player: Player) -> void:
 		if slices <= 0:
 			return
 		slices -= 1
 		sound("moon_living_squish", CAKE, -10.0, 1.3)
-		var lines: Array[String] = ["Chocolate. It crumbles, and the crumbs take their time."]
-		Hands.of(player).take(FOOD.new("cake", FOOD.Kind.CAKE, "Birthday cake", "#5a3420", lines))
+		Hands.of(player).take(FOOD.new("cake", FOOD.Kind.CAKE, "Chocolate cake", "#5a3420"))
 		_show())
 
 

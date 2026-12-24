@@ -6,7 +6,7 @@ const SHEET := Vector2(0.62, 0.8)
 const PIXELS := Vector2i(930, 1200)
 const AT := Vector3(-0.38, 0.03, 0.03)
 const LINES := 13
-const HINT := "[A] [D]  Turn the sheets     [Space]  Step back"
+const HINT := "[A] [D]  Turn the sheets     [Space]  Leave"
 
 ## The minute each line was written, by its id.
 var minutes: Dictionary = {}
@@ -109,5 +109,3 @@ func _paint(canvas: Control) -> void:
 			y += 46.0
 		canvas.draw_line(Vector2(50, y - 18), Vector2(880, y - 18), Color(0.3, 0.4, 0.5, 0.22), 1.5)
 		y += 14.0
-	if all.size() <= _own.size() and first == 0:
-		BackRoomArt.write(canvas, "Anybody who comes by: write it down!  - P.", Vector2(240, y + 24), 36, Color("25356b"), "hand", false)

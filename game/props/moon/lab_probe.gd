@@ -1,22 +1,23 @@
 class_name MoonLabProbe
 extends Prop
-## Prospector 4, which came down here in 1966 to see whether anybody could. Its camera has nothing left to
-## look at but whoever comes by. The laboratory's receiver prints what it saw last.
+## Prospector 4, an automatic lander from 1966. Its camera turns through four positions on a schedule of its
+## own, and the laboratory's receiver prints the pictures it has stored.
 
 const NECK := Vector3(0.46, 1.5, 0.98)
-const SEES := 60.0
+const NEAR := 60.0 # Nobody sees it turn from farther away.
+const HOLD := 24.0 # Seconds in each position.
+const SPEED := 0.22
+## Where it looks, in plan: the station, Supper Hill, Katydid and House Rock.
+const POSITIONS: Array[Vector2] = [Vector2(0, 0), Vector2(34, 118), Vector2(-44, 34), Vector2(70, -96)]
 
 ## For the receiver, in MoonBase.memory.
-const SEEN := "probe_seen"
 const CLEAN := "probe_clean"
 
 var _head: Node3D
 var _eye: Node3D
-var _lid: Node3D
 var _servo: AudioStreamPlayer3D
-var _wait := 0.0
-var _blink := 3.0
-var _way := Vector2(0.4, -0.1)
+var _time := 0.0
+var _way := 0.0
 var _handle: Interactable
 
 
@@ -34,81 +35,53 @@ func _ready() -> void:
 	barrel.rotation.x = -PI / 2.0
 	ball(0.058, Vector3(0, 0, -0.105), "#0a1016 r0.03 m0.3", _eye).scale = Vector3(1, 1, 0.5)
 	ball(0.012, Vector3(-0.02, 0.022, -0.133), "#e8f2f6 r0.1 g0.6", _eye)
-	_lid = pivot(Vector3(0, 0.0, -0.095), _eye)
-	cylinder(0.062, 0.006, Vector3.ZERO, "#8b9194 r0.4 m0.7", _lid).rotation.x = PI / 2.0
-	_lid.hide()
 	rounded(Vector3(0.23, 0.02, 0.16), 0.008, Vector3(0, 0.105, -0.07), "#d2571e r0.5", _eye)
 	words("PROSPECTOR 4", 0.05, Vector3(0.46, 1.095, 0.26), Color("2a2d2e"), "sign").rotation = Vector3(-PI / 2.0, PI / 3.0, 0)
 	words("1966", 0.045, Vector3(-0.46, 1.035, 0.24), Color("2a2d2e"), "sign").rotation = Vector3(-PI / 2.0, -PI / 3.0, 0)
 	_servo = loop("loop_moon_lab_servo", NECK, -10.0, 14.0)
 	_handle = handle("Wipe the dust off the lens", Vector3(0.34, 0.4, 0.4), NECK + Vector3(0, 0.15, 0), func(_player: Player) -> void: _wipe())
 	MoonBase.outdoors(self)
-	_aim(0.0, true)
-	FloorManager.when_complete(func() -> void:
-		var base := MoonBase.of(self)
-		if base != null and base.memory.has(CLEAN):
-			_handle.prompt = "Wave")
+	_way = _goal()
+	_head.rotation.y = _way
+	_eye.rotation.x = -0.06
+	FloorManager.when_complete(_show_lens)
 
 
-func eye() -> Vector3:
-	return _eye.global_position
+## A clean lens needs nothing more.
+func _show_lens() -> void:
+	var base := MoonBase.of(self)
+	var is_clean := base != null and base.memory.has(CLEAN)
+	_handle.enabled = not is_clean
+	_handle.collision_layer = 0 if is_clean else Interactable.LAYER
 
 
 func _wipe() -> void:
 	var base := MoonBase.of(self)
 	if base == null:
 		return
-	if not base.memory.has(CLEAN):
-		base.memory[CLEAN] = true
-		_handle.prompt = "Wave"
-		Captions.say(self, "Three years of dust. It blinks.")
-	else:
-		Captions.say(self, "It tips its head. Nobody told it to." if randf() < 0.5 else "The camera waits, in case there is more.")
-		var tween := create_tween()
-		tween.tween_property(_head, ^"rotation:z", 0.3, 0.4).set_trans(Tween.TRANS_SINE)
-		tween.tween_interval(0.7)
-		tween.tween_property(_head, ^"rotation:z", 0.0, 0.5).set_trans(Tween.TRANS_SINE)
-	_blink = 0.0
+	base.memory[CLEAN] = true
+	_show_lens()
 
 
 func _process(delta: float) -> void:
-	_wait -= delta
-	var base := MoonBase.of(self)
-	if base == null or base.player() == null:
-		return
-	var who := base.player().camera.global_position
-	var away := who.distance_to(_eye.global_position)
-	if away > SEES:
+	_time += delta
+	var camera := get_viewport().get_camera_3d()
+	if camera == null or camera.global_position.distance_to(global_position) > NEAR:
+		_way = _goal()
+		_head.rotation.y = _way
 		if _servo.playing:
 			_servo.stop()
 		return
-	if base.suited:
-		_aim(delta, false)
-		if _wait <= 0.0:
-			_wait = 0.5
-			var feet := base.player().global_position - MoonBase.middle
-			base.memory[SEEN] = [snappedf(feet.x, 0.01), snappedf(feet.y, 0.01), snappedf(feet.z, 0.01)]
-	_blink -= delta
-	_lid.visible = _blink < 0.12
-	if _blink < 0.0:
-		_blink = randf_range(4.0, 11.0)
-
-
-## Turns toward the visitor in small jerks, like something that was never meant to last this long.
-func _aim(delta: float, at_once: bool) -> void:
-	var goal := Vector2(0.9, -0.12)
-	var base := MoonBase.of(self)
-	if not at_once and base != null:
-		var to := to_local(base.player().camera.global_position) - NECK - Vector3(0, 0.19, 0)
-		goal = Vector2(atan2(-to.x, -to.z), clampf(atan2(to.y, Vector2(to.x, to.z).length()), -0.9, 0.9))
-	var off := angle_difference(_way.x, goal.x)
-	var speed := 1.1 if absf(off) > 0.06 else 0.0
-	_way.x += clampf(off, -speed * delta, speed * delta)
-	_way.y = move_toward(_way.y, goal.y, delta * 0.6)
-	if at_once:
-		_way = goal
-	_head.rotation.y = snappedf(_way.x, 0.02)
-	_eye.rotation.x = _way.y
-	var is_moving := speed > 0.0
+	var off := angle_difference(_way, _goal())
+	_way += clampf(off, -SPEED * delta, SPEED * delta)
+	_head.rotation.y = snappedf(_way, 0.01)
+	var is_moving := absf(off) > 0.02
 	if is_moving != _servo.playing:
 		_servo.playing = is_moving
+
+
+## Which way the present position is.
+func _goal() -> float:
+	var place := POSITIONS[int(_time / HOLD) % POSITIONS.size()]
+	var to := to_local(MoonBase.middle + Vector3(place.x, 0, place.y)) - NECK
+	return atan2(-to.x, -to.z)

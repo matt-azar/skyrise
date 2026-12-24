@@ -8,37 +8,37 @@ from PIL import Image
 from moon_kit import *
 
 # id, name on the case, how it looks before anyone knows, x, z, turn, kilograms, look, thin section, label, what the slide shows
-# look: shape (lump, slab, ball, jar), base and second colors, clasts (0..1) and their size, holes, gloss, metal, mark
+# look: shape (lump, slab, ball, jar), base and second colors, clasts (0..1) and their size, holes, gloss, metal
 # thin: grain size, laths 0..1, opaque 0..1, beads 0..1, holes 0..1, strength of the colors, color in plain light
 ROCKS = [
     ("basalt", "Mare Basalt", "Dark gray rock", -24, -190, 20, 3.1, dict(shape="lump", base="4a4a4c", second="6a6a6b", clasts=0.25, size=26), dict(grain=7, laths=0.9, opaque=0.35, colors=0.75, plain="c9b48e"),
-        "Dark, heavy, even. The floor of the seas.", "Gray needles of feldspar in bright pyroxene. This was a lava lake."),
-    ("bubbles", "Vesicular Basalt", "Dark rock full of holes", -26, 114, 60, 1.6, dict(shape="lump", base="504e4d", second="3a3938", clasts=0.2, size=14, holes=0.9), dict(grain=9, laths=0.6, opaque=0.3, holes=0.8, colors=0.7, plain="bfae92"),
-        "Full of bubbles. Whatever the gas was, it left.", "The round black holes are bubbles. Whatever was in them has been gone a long time."),
-    ("breccia", "Breccia", "Patchwork rock", -24, -103, 110, 2.7, dict(shape="lump", base="77736c", second="cfcac0", clasts=0.75, size=8), dict(grain=4, laths=0.25, opaque=0.15, broken=1.0, colors=0.5, plain="a69c88"),
-        "Pieces of other rocks, stuck together by a bad day.", "Broken bits of six other rocks, welded together in about a second."),
+        "Dark gray, heavy and fine grained, with no holes.", "Mare basalt. The gray needles are plagioclase. The colored grains are pyroxene and the black ones are ilmenite."),
+    ("bubbles", "Vesicular Basalt", "Dark rock with holes", -26, 114, 60, 1.6, dict(shape="lump", base="504e4d", second="3a3938", clasts=0.2, size=14, holes=0.9), dict(grain=9, laths=0.6, opaque=0.3, holes=0.8, colors=0.7, plain="bfae92"),
+        "Dark basalt with round holes left by gas bubbles.", "Vesicular basalt. The round black areas are empty holes left by gas bubbles."),
+    ("breccia", "Breccia", "Rock made of fragments", -24, -103, 110, 2.7, dict(shape="lump", base="77736c", second="cfcac0", clasts=0.75, size=8), dict(grain=4, laths=0.25, opaque=0.15, broken=1.0, colors=0.5, plain="a69c88"),
+        "Light and dark fragments joined into one rock.", "Breccia. These are broken pieces of several rocks in a fine matrix."),
     ("anorthosite", "Anorthosite", "White rock", 181, -24, 200, 2.0, dict(shape="lump", base="e6e2d8", second="c4c2bc", clasts=0.35, size=11, gloss=0.3), dict(grain=2.4, laths=0.0, twins=1.0, opaque=0.0, colors=0.12, plain="efece4"),
-        "White. It floated, when the Moon was melted.", "Wide gray stripes, like a zebra. It is one huge crystal, and as old as anything there is."),
-    ("orange", "Orange Glass Soil", "Orange dust", 60, 24.5, 0, 0.6, dict(shape="jar", base="b8622a", second="9a5226", clasts=0.4, size=90), dict(grain=30, beads=1.0, opaque=0.2, colors=0.0, plain="e07a24"),
-        "Not rust. Not my eyes. Beads of glass.", "Tiny orange beads. Between the crossed filters they go black, because glass has no grain."),
+        "White, and made almost entirely of plagioclase feldspar.", "Anorthosite. The gray and black stripes are twinned crystals of plagioclase."),
+    ("orange", "Orange Glass Soil", "Orange soil", 60, 24.5, 0, 0.6, dict(shape="jar", base="b8622a", second="9a5226", clasts=0.4, size=90), dict(grain=30, beads=1.0, opaque=0.2, colors=0.0, plain="e07a24"),
+        "Orange soil made of very small glass beads.", "Orange glass beads. Glass stays black between crossed filters."),
     ("green", "Green Glass", "Pale green clod", 76, -6, 0, 0.9, dict(shape="lump", base="7f9a72", second="a9bd93", clasts=0.55, size=30, gloss=0.35), dict(grain=30, beads=0.8, opaque=0.05, colors=0.1, plain="b7d49a"),
-        "A clod that crumbles. Green all the way through.", "Green beads, each one a drop of fountain that froze in the air. In the lack of air."),
+        "A pale green clod that crumbles easily.", "Green glass beads. Glass stays black between crossed filters."),
     ("olivine", "Dunite", "Speckled green rock", 66, -91, 45, 2.9, dict(shape="lump", base="8c9155", second="5c6636", clasts=0.6, size=18, gloss=0.55), dict(grain=5, laths=0.0, opaque=0.04, colors=1.0, plain="dfe3c4"),
-        "Olive green, glassy, sugary where it is broken.", "Olivine. Every color there is. I keep this slide for bad days."),
-    ("ilmenite", "Ilmenite", "Black shiny rock", 45, -186, 80, 3.8, dict(shape="slab", base="26262a", second="4b4a52", clasts=0.4, size=20, gloss=0.75, metal=0.55), dict(grain=6, laths=0.4, opaque=0.8, colors=0.6, plain="c4a47c"),
-        "Black, shiny, flat faces. Iron and titanium.", "Mostly black: no light gets through ilmenite. Pokorny says there is oxygen in it, if you ask nicely."),
-    ("iron", "Iron Meteorite", "Rusty, very heavy lump", 145, 76, 10, 9.4, dict(shape="lump", base="5b4a3e", second="8a6a50", clasts=0.3, size=9, gloss=0.55, metal=0.85, iron=1.0), dict(grain=5, opaque=1.0, colors=0.0, plain="000000"),
-        "Not from here. Try to lift it.", "Nothing gets through. It is solid metal. Look at the sawn face instead: those lines took a million years a degree."),
-    ("melt", "Impact Melt", "Smooth black splash of rock", 12, -84, 0, 1.4, dict(shape="slab", base="37352f", second="59554b", clasts=0.3, size=10, holes=0.35, gloss=0.6), dict(grain=12, laths=0.5, opaque=0.2, holes=0.35, broken=0.4, colors=0.35, plain="8d7a5c"),
-        "Rock that splashed. From the middle of a crater.", "Glass with feathers in it. It was a puddle, for a minute or two."),
-    ("hot", "KREEP", "Gray rock with a warm tint", -154, 142, 300, 2.2, dict(shape="lump", base="8a7d70", second="a3907c", clasts=0.45, size=16), dict(grain=8, laths=0.7, opaque=0.2, colors=0.55, plain="cdb28a"),
-        "Looks dull. The counter does not think so.", "Potassium, rare earths, phosphorus. The last drops of a melted Moon. Slightly radioactive. Don't sit on it."),
-    ("drop", "Glass Drop", "Black glass teardrop", 102, 24, 35, 0.3, dict(shape="drop", base="16171a", second="2c3036", clasts=0.1, size=20, gloss=0.95), dict(grain=30, beads=0.25, opaque=0.0, colors=0.0, plain="6d6a50"),
-        "A teardrop of black glass. Mind the point.", "Clear, empty glass. It crossed half the Moon in one jump and landed on its feet."),
-    ("print", "______________", "Rock with a mark on it", 141, -118, 150, 2.4, dict(shape="slab", base="6e6b66", second="85817a", clasts=0.3, size=13, mark=1.0, big=1.5), dict(grain=6, laths=0.5, opaque=0.2, colors=0.6, plain="b9a888"),
-        "I am not writing this one up.   I.C.", "Ordinary basalt. Four billion years old. The mark goes all the way through."),
-    ("cut", "Cut Stone", "Rock with one flat side", -205, -62, 210, 2.1, dict(shape="lump", base="5f6266", second="8b8e90", clasts=0.5, size=10, gloss=0.35, cut=True), dict(grain=6, laths=0.7, opaque=0.25, colors=0.9, plain="c4b69a"),
-        "Found like this, 210 meters out. There is one saw on the Moon.", "The slide was already in the rack. It has my writing on it."),
+        "Olive green and coarse grained.", "Dunite. Nearly every grain is olivine, which shows bright colors between crossed filters."),
+    ("ilmenite", "Ilmenite Basalt", "Black shiny rock", 45, -186, 80, 3.8, dict(shape="slab", base="26262a", second="4b4a52", clasts=0.4, size=20, gloss=0.75, metal=0.55), dict(grain=6, laths=0.4, opaque=0.8, colors=0.6, plain="c4a47c"),
+        "Black, with flat shiny crystals of ilmenite.", "Ilmenite basalt. Ilmenite is opaque, so it is black with or without the filters."),
+    ("iron", "Iron Meteorite", "Heavy brown rock", 145, 76, 10, 9.4, dict(shape="lump", base="5b4a3e", second="8a6a50", clasts=0.3, size=9, gloss=0.55, metal=0.85, iron=1.0), dict(grain=5, opaque=1.0, colors=0.0, plain="000000"),
+        "Brown, metallic, and much heavier than the other rocks.", "Iron meteorite. Metal is opaque. The crystal pattern can be seen on the sawn face."),
+    ("melt", "Impact Melt", "Smooth black slab", 12, -84, 0, 1.4, dict(shape="slab", base="37352f", second="59554b", clasts=0.3, size=10, holes=0.35, gloss=0.6), dict(grain=12, laths=0.5, opaque=0.2, holes=0.35, broken=0.4, colors=0.35, plain="8d7a5c"),
+        "A smooth, dark slab from the floor of a crater.", "Impact melt. Fine crystals grew in the glass as it cooled."),
+    ("hot", "KREEP Basalt", "Gray rock with a warm tint", -154, 142, 300, 2.2, dict(shape="lump", base="8a7d70", second="a3907c", clasts=0.45, size=16), dict(grain=8, laths=0.7, opaque=0.2, colors=0.55, plain="cdb28a"),
+        "Gray with a warm tint, and slightly radioactive.", "KREEP basalt. It is rich in potassium, rare earth elements and phosphorus."),
+    ("drop", "Impact Glass", "Black glass teardrop", 102, 24, 35, 0.3, dict(shape="drop", base="16171a", second="2c3036", clasts=0.1, size=20, gloss=0.95), dict(grain=30, beads=0.25, opaque=0.0, colors=0.0, plain="6d6a50"),
+        "A teardrop of black glass.", "Impact glass. It has no crystals, so it stays black between crossed filters."),
+    ("troctolite", "Troctolite", "Pale rock with green grains", 141, -118, 150, 2.4, dict(shape="lump", base="cfc9bc", second="8a8f5a", clasts=0.4, size=13, gloss=0.3), dict(grain=5, laths=0.25, twins=0.5, opaque=0.03, colors=0.8, plain="e2dfcc"),
+        "Pale gray with olive green grains.", "Troctolite. The gray grains are plagioclase and the bright ones are olivine."),
+    ("cut", "Unclassified", "Rock with one flat side", -205, -62, 210, 2.1, dict(shape="lump", base="5f6266", second="8b8e90", clasts=0.5, size=10, gloss=0.35, cut=True), dict(grain=6, laths=0.7, opaque=0.25, colors=0.9, plain="c4b69a"),
+        "A basalt with one flat, polished side.", "Basalt. It contains plagioclase, pyroxene and ilmenite."),
 ]
 
 
@@ -158,7 +158,7 @@ def _probe():
 
 
 def _golf():
-    """The tee: a square of green carpet nobody requisitioned, a bucket, a rack with the club, and a sign."""
+    """The tee: a square of green carpet, a bucket, a rack with the club, and a sign."""
     return prop([b(1.5, 0.03, 1.5, 0, 0.0, 0, ALUMINUM, r=0.008), b(1.42, 0.02, 1.42, 0, 0.022, 0, "#3f7a3a r1", r=0.006),
                  b(0.05, 0.9, 0.05, 1.05, 0, 0.1, ALUMINUM), b(0.05, 0.9, 0.05, 1.05, 0, -0.5, ALUMINUM), b(0.06, 0.05, 0.66, 1.05, 0.88, -0.2, ORANGE, r=0.01),
                  b(0.04, 1.5, 0.04, -1.25, 0, -0.9, ALUMINUM), b(0.04, 1.5, 0.04, -2.15, 0, -0.9, ALUMINUM), b(1.0, 0.72, 0.03, -1.7, 0.85, -0.87, PANEL, r=0.012), b(1.0, 0.13, 0.034, -1.7, 1.44, -0.869, ORANGE, r=0.008), hit(1.0, 1.5, 0.06, -1.7, 0, -0.88)], script="moon/lab_golf")
@@ -202,7 +202,7 @@ def place():
         P("lab_centrifuge", "moon_lab_centrifuge", 5.5, -9.8, -90),
         pic("lab_map_copernicus", 5.89, -6.6, -90, 1.9, "map_copernicus", 1.5, 0.869, "geologic map of Copernicus"), pic("lab_map_kepler", 5.89, -9.95, -90, 1.85, "map_kepler", 1.0, 0.766, "geologic map of Kepler"),
         pic("lab_photo_tsiolkovsky", -4.5, -11.83, 0, 1.85, "photo_tsiolkovsky", 0.55, 0.528, "photograph"), pic("lab_chart_copernicus", 4.75, -11.83, 0, 1.85, "chart_copernicus", 0.9, 0.685, "chart of Copernicus"),
-        paper("lab_supper", -3.05, -4.125, 180, 1.32, "supper", standing=True),
+        paper("lab_bags_note", -3.05, -4.125, 180, 1.32, "bags", standing=True),
     ]
     outside = [
         O("lab_carrier", "moon_lab_carrier", 7.6, 13.2, 20),
@@ -215,7 +215,7 @@ def place():
 P_ = "Generated/Props/"
 VIEWS = [
     # Before the staging, which collects every rock.
-    {"name": "orange", "at": [61.8, -1.3, 26.0], "yaw": 45, "pitch": -30}, {"name": "white", "at": [179.6, 1.6, -22.4], "yaw": -40, "pitch": -32}, {"name": "footprint", "at": [141.0, 4.5, -117.0], "yaw": 0, "pitch": -52},
+    {"name": "orange", "at": [61.8, -1.3, 26.0], "yaw": 45, "pitch": -30}, {"name": "white", "at": [179.6, 1.6, -22.4], "yaw": -40, "pitch": -32}, {"name": "troctolite", "at": [141.0, 4.5, -117.0], "yaw": 0, "pitch": -52},
     {"name": "a_stage", "at": [0, 1.67, -8], "yaw": 0, "pitch": 0, "station": P_ + "LabMicroscope/Station", "call": ["jump", "stage"]},
     {"name": "table", "at": [-0.4, 1.67, -7.0], "yaw": 0, "pitch": -40}, {"name": "case_near", "at": [2.3, 1.6, -5.1], "yaw": 180, "pitch": -48}, {"name": "screen", "at": [-4.55, 1.35, -8.45], "yaw": 90, "pitch": -8}, {"name": "map", "at": [-4.7, 1.9, -6.7], "yaw": 90, "pitch": 0},
     {"name": "white_far", "at": [150, 3.0, -10], "yaw": -115, "pitch": -4},

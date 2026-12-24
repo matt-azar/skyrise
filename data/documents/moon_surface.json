@@ -1,20 +1,10 @@
 {
-  "ivy": {"name": "the card", "style": "note", "size": [0.15, 0.1], "paper": "f4efdc", "ink": "2c3a33", "accent": "b4481a", "pages": [
-    [{"title": "IVY", "points": 120, "center": true}, {"hand": "This one is yours. Sit, and give it a minute. She only looks as if she stands still.", "points": 56}, {"hand": "L.B.", "points": 50}]]},
-  "script": {"name": "script", "style": "typed", "size": [0.21, 0.28], "pages": [
-    [{"title": "\"EARTH\"", "points": 70, "center": true}, {"text": "Scene 1", "center": true}, {"line": true}, {"text": "INTERIOR. A LIVING ROOM. EVENING."}, {"text": "It rains. A lamp is on. The television is on. Somebody has just gone to the kitchen."}, {"text": "The TELEPHONE rings."}, {"text": "Nobody comes."}, {"text": "It rains."}, {"gap": 24}, {"small": "Hold for as long as anyone can stand it."}],
-    [{"title": "NOTES", "points": 56}, {"line": true}, {"text": "Take 3. Stars in the window."}, {"text": "Take 6. Cushion fell. It took four seconds. Audience will notice."}, {"text": "Take 8. Perfect, but the rain was playing backward."}, {"text": "Take 10. Who sat on the sofa?"}, {"gap": 20}, {"hand": "It doesn't have to look like Earth. It has to look like Tuesday.", "points": 54}]]},
-  "magazine": {"name": "note", "style": "note", "size": [0.13, 0.13], "paper": "f1e9a8", "pages": [
-    [{"title": "PROPS", "points": 80}, {"hand": "Real lamp. Real sofa. The books are painted. The apple is wax. The quiet is ours.", "points": 60}]]},
-  "well": {"name": "the book", "style": "note", "size": [0.16, 0.2], "paper": "eef2f4", "ink": "28405a", "accent": "28405a", "pages": [
-    [{"title": "THE WELL", "points": 84, "center": true}, {"small": "The sun has never been here. Not once. Please keep your lamp low.", "center": true}, {"line": true}, {"hand": "Two billion years of frost, half an inch. I. Calloway", "points": 50}, {"hand": "Built Monday. He'll outlast the lot of us. T. Lamb", "points": 50}, {"hand": "Prescribed: ten minutes a week. S.A.", "points": 50}],
-    [{"hand": "Scarf is mine. He can keep it. Peg", "points": 52}, {"hand": "Hat is regulation. So is the smile. L.B.", "points": 52}, {"hand": "Nothing here needs fixing. E.P.", "points": 52}, {"line": true}, {"hand": "He looks cold.", "points": 58}, {"hand": "He looks patient.", "points": 58, "color": "7a4a2a"}]]},
-  "house": {"name": "letter", "style": "letter", "size": [0.15, 0.2], "pages": [
-    [{"title": "To the Householder", "points": 50}, {"line": true}, {"text": "We called today and found nobody in. We admired the high ceilings and the view on both sides."}, {"text": "The draft was explained to us."}, {"text": "We will call again. There is no hurry."}, {"gap": 16}, {"small": "P.S. You have had no other mail."}]]},
-  "cairn": {"name": "note", "style": "typed", "size": [0.12, 0.1], "paper": "e8e2d0", "pages": [
-    [{"text": "I counted my steps out to here and they were 1,204.", "points": 44}, {"text": "I counted them back and they were 1,205.", "points": 44}, {"small": "E.P. Will check again."}]]},
-  "canyon": {"name": "sign", "style": "plain", "size": [0.62, 0.42], "glow": 0.4, "paper": "5a3a22", "ink": "f0e4c0", "accent": "f0e4c0", "pages": [
-    [{"title": "SCENIC OVERLOOK", "points": 78, "center": true}, {"line": true}, {"text": "Quarrel Canyon. Six meters deep, nine miles long, no water.", "center": true}, {"text": "A stone dropped here makes no sound. Try it anyway.", "center": true}, {"small": "Take only pictures. Leave only footprints. They will be here in a million years, so mind how you walk.", "center": true}]]},
-  "canyon_tin": {"name": "note in the tin", "style": "note", "size": [0.12, 0.12], "pages": [
-    [{"title": "You came down.", "points": 70}, {"hand": "Most people only look. Listen to that. Nothing at all, and it goes on for nine miles.", "points": 56}]]}
+  "script": {"name": "the script", "style": "typed", "size": [0.21, 0.28], "pages": [
+    [{"title": "\"EARTH\"", "points": 70, "center": true}, {"text": "Scene 1", "center": true}, {"line": true}, {"text": "INTERIOR. LIVING ROOM. EVENING."}, {"text": "The room is empty. It is raining outside. The floor lamp and the television are on."}, {"text": "The telephone rings four times and stops."}, {"text": "The rain continues."}, {"text": "CUT."}]]},
+  "shots": {"name": "the shot list", "style": "typed", "size": [0.21, 0.28], "pages": [
+    [{"title": "SHOT LIST", "points": 56}, {"text": "Scene 1"}, {"line": true}, {"text": "1. The whole room from the front. Hold for 60 seconds."}, {"text": "2. The window. Hold for 30 seconds."}, {"text": "3. The telephone. Hold for 20 seconds."}, {"text": "4. The television. Hold for 20 seconds."}, {"gap": 16}, {"small": "Start the rain tape before the clapper."}]]},
+  "well": {"name": "the temperature record", "style": "typed", "size": [0.16, 0.2], "paper": "eef2f4", "pages": [
+    [{"title": "GROUND TEMPERATURE", "points": 50}, {"small": "The probe is six inches below the frost. Read it every Sunday."}, {"line": true}, {"text": "June 22     -291 F"}, {"text": "June 29     -291 F"}, {"text": "July 6      -290 F"}, {"text": "July 13     -291 F"}]]},
+  "canyon": {"name": "the sign", "style": "plain", "size": [0.62, 0.42], "glow": 0.4, "paper": "5a3a22", "ink": "f0e4c0", "accent": "f0e4c0", "pages": [
+    [{"title": "QUARREL CANYON", "points": 78, "center": true}, {"line": true}, {"text": "Depth: 20 feet. Length: 9 miles.", "center": true}, {"text": "Stay behind the rail.", "center": true}, {"text": "The rope on the left leads to the bottom.", "center": true}]]}
 }

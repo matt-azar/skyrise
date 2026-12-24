@@ -18,7 +18,8 @@ func _ready() -> void:
 	rounded(Vector3(0.44, 0.34, 0.022), 0.01, Vector3(0, 0.3, -0.032), "#dfe2dc r0.45", back)
 	box(Vector3(0.06, 0.24, 0.012), Vector3(0, 0.06, -0.04), "#b4b9bb r0.38 m0.75", back)
 	rounded(Vector3(0.2, 0.045, 0.004), 0.0015, Vector3(0, 0.38, -0.0445), "#2a2d2e r0.7", back)
-	words(owner_name, 0.027, Vector3(0, 0.38, -0.0475), Color("eef0ea"), "sign", back).rotation.y = PI
+	if not owner_name.is_empty():
+		words(owner_name, 0.027, Vector3(0, 0.38, -0.0475), Color("eef0ea"), "sign", back).rotation.y = PI
 	_seat = find_children("*", "Seat", false)[0] as Seat
 	_seat.used.connect(func(_player: Player) -> void:
 		sound("radio_ctl_chair", Vector3(0, 0.4, 0), -16.0)

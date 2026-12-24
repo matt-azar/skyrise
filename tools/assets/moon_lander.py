@@ -154,7 +154,7 @@ def descent(hull):
     hull.grid(g, m("#8d8a88", 0.35, 0.8), 60); hull.grid(g * [0.97, 1, 0.97], m("#35302e", 0.7, 0.3), 60, turn=True)
     for i in (1, 2, 3):
         hull.tube([(1.012 * bell[i][0] * math.cos(t), bell[i][1], 1.012 * bell[i][0] * math.sin(t)) for t in a], 0.012, DARK, 5, caps=False)
-    # Lockers on the quarters: tools, and what Ed calls the trunk
+    # Lockers on the quarters
     for s in (-1, 1):
         hull.box((0.62, 0.55, 0.16), (s * 1.62, 2.2, 1.62), SILVER, 0.03, turn=[[0.707, 0, s * 0.707], [0, 1, 0], [-s * 0.707, 0, 0.707]])
         hull.box((0.2, 0.03, 0.03), (s * 1.69, 2.2, 1.69), ORANGE, turn=[[0.707, 0, s * 0.707], [0, 1, 0], [-s * 0.707, 0, 0.707]])
@@ -280,7 +280,7 @@ def cabin():
                 p = (s * 1.145, 4.235 + j * 0.095, -0.36 + i * 0.066)
                 out_ = 0.035 if (i + 2 * j) % 13 == 5 else 0.018
                 c.tube([p, (p[0] - s * out_, p[1], p[2])], 0.011, INK if (i + j) % 7 else ORANGE, 6)
-    # Behind: the engine's cover to sit on, lockers, hoses, a net with somebody's lunch
+    # Behind: the engine's cover to sit on, lockers, hoses
     c.lathe([(0, 0.40), (0.50, 0.40), (0.55, 0.36), (0.55, 0.0)], (0, 3.05, -0.14), CLOTH, "y", 22)
     c.lathe([(0.1, 0.405), (0.13, 0.405)], (0, 3.05, -0.14), ORANGE, "y", 22)
     for s in (-1, 1):
@@ -350,13 +350,13 @@ def pads():
             corners = [(x0 - k / 2, y0 - k / 2), (x1 + k / 2, y0 - k / 2), (x1 + k / 2, y1 + k / 2), (x0 - k / 2, y1 + k / 2)]
             face(d, [(-x, 0.035 + 0.002 * ord(q) % 0.01, 3.2 + y) for x, y in corners], m("#e2551a", 0.9), (0, 1, 0))
         made[f"N{n}"] = d
-    # A post with a box on it: the switch at home, the visitors' book elsewhere
+    # A post with a box on it: the switch at home, the landing register elsewhere
     post = Mesh()
     post.tube([(0, 0, 0), (0, 1.0, 0)], 0.03, METAL, 8); post.box((0.34, 0.02, 0.34), (0, 0.01, 0), DARK)
     for s in (-1, 1): post.tube([(0, 0.55, 0), (s * 0.28, 0.0, -0.18)], 0.014, METAL, 6)
     post.box((0.46, 0.34, 0.16), (0, 1.14, 0), WHITE, 0.03); post.box((0.40, 0.045, 0.012), (0, 1.27, 0.08), ORANGE)
     made["Post"] = post
-    # Ed's fuel cart, with its hose laid out
+    # The fuel cart, with its hose laid out
     cart = Mesh()
     ball = [(-0.95, 0.0), (-0.92, 0.16), (-0.82, 0.30), (-0.62, 0.40), (0.62, 0.40), (0.82, 0.30), (0.92, 0.16), (0.95, 0.0)]
     cart.lathe(ball, (0, 0.92, 0.30), WHITE, "x", 22); cart.lathe([(x, r) for x, r in ball], (0, 0.92, -0.52), SILVER, "x", 22)
@@ -371,16 +371,6 @@ def pads():
     hose = [(0.95 + t * 2.6, max(0.05, 0.9 - t * 3.2), 0.30 + 0.55 * math.sin(t * 7)) for t in np.linspace(0, 1, 26)]
     cart.tube(hose, 0.045, m("#c8691f", 0.8), 8)
     made["Cart"] = cart
-    # Theo's windsock, held open by a wire
-    sock = Mesh()
-    sock.tube([(0, 0, 0), (0, 3.0, 0)], 0.022, WHITE, 8); sock.box((0.4, 0.02, 0.4), (0, 0.01, 0), DARK)
-    a = np.linspace(0, math.tau, 17)
-    for i in range(6):
-        q = [[(0.05 + x, 2.85 + r * math.sin(t), r * math.cos(t)) for t in a] for x, r in ((i * 0.24, 0.20 - i * 0.018), ((i + 1) * 0.24, 0.20 - (i + 1) * 0.018))]
-        mat = ORANGE if i % 2 == 0 else WHITE
-        sock.grid(q, mat, 60); sock.grid(q, shade(mat, 0.7), 60, turn=True)
-    sock.box((0.22, 0.12, 0.008), (0, 1.45, 0.03), CREAM)
-    made["Sock"] = sock
     return made
 
 

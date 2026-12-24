@@ -1,13 +1,13 @@
 class_name MoonSurfaceFinds
 extends Prop
-## Small things people have left on the way to somewhere: markers that point to places, a cairn
-## with a note, writing in the dust and a wrench. Positions are from the middle of the floor.
+## Small things people have left on the way to somewhere: markers that point to places, a cairn,
+## initials in the dust and a wrench. Positions are from the middle of the floor.
 
 ## Where each marker stands and what it points to, by the names in tools/moon/terrain.py.
 const MARKERS: Array[Array] = [
-	[Vector2(-3.4, 21), "chairs", "SUPPER HILL"], [Vector2(8, 21), "well", "THE WELL"], [Vector2(24, -14), "house_rock", "HOUSE ROCK"], [Vector2(-24, -20), "earth_set", "EARTH"],
-	[Vector2(-3, -34), "canyon", "OVERLOOK"], [Vector2(55, 34), "well", "THE WELL"], [Vector2(105, 60), "well", "THE WELL"], [Vector2(47, -56), "house_rock", "HOUSE ROCK"],
-	[Vector2(-58, -44), "earth_set", "EARTH"], [Vector2(-92, -62), "earth_set", "EARTH"], [Vector2(-14, -78), "canyon", "OVERLOOK"], [Vector2(3, -132), "canyon", "OVERLOOK"],
+	[Vector2(-3.4, 21), "chairs", "SUPPER HILL"], [Vector2(8, 21), "well", "THE WELL"], [Vector2(24, -14), "house_rock", "HOUSE ROCK"], [Vector2(-24, -20), "earth_set", "FILM SET"],
+	[Vector2(-3, -34), "canyon", "CANYON"], [Vector2(55, 34), "well", "THE WELL"], [Vector2(105, 60), "well", "THE WELL"], [Vector2(47, -56), "house_rock", "HOUSE ROCK"],
+	[Vector2(-58, -44), "earth_set", "FILM SET"], [Vector2(-92, -62), "earth_set", "FILM SET"], [Vector2(-14, -78), "canyon", "CANYON"], [Vector2(3, -132), "canyon", "CANYON"],
 ]
 const CANYON := Vector2(0, -177)
 const CAIRN := Vector2(44, -47)
@@ -21,7 +21,6 @@ func _ready() -> void:
 	_cairn()
 	_drop_wrench()
 	_writing(Vector2(24.5, 93.5), 0.0, 4.2, 2.1, 0.55)
-	_writing(Vector2(11.5, 31), 1.0, 2.6, 5.2, -0.4)
 	MoonBase.outdoors(self)
 
 
@@ -68,18 +67,11 @@ func _cairn() -> void:
 	shape.ball(Vector3(0.2, 0.24, 0.17), at + Vector3(0.02, 0.98, 0), "#8a857b r1", Vector3(0, 30, 12), 7)
 	MoonSurfaceKit.show_mesh(self, shape.finish(MoonSurfaceKit.paint(false, 0.2))).name = "Cairn"
 	Blocks.add_shape(self, "Cairn", Vector3(0.75, 0.95, 0.75), at + Vector3(0, 0.45, 0))
-	var note := Document.new()
-	note.name = "Note"
-	note.text = "moon_surface/cairn"
-	note.lying = false
-	note.position = at + Vector3(0, 0.62, 0.41)
-	note.rotation.x = deg_to_rad(-22)
-	add_child(note)
 
 
 func _drop_wrench() -> void:
 	var at := _at(WRENCH) + Vector3(0, 0.02, 0)
-	var held := Held.new(&"wrench:pokorny", "Wrench, engraved E.P.", Vector3(0.28, 0.03, 0.08))
+	var held := Held.new(&"wrench:pokorny", "Wrench", Vector3(0.28, 0.03, 0.08))
 	var shape := MoonSurfaceShape.new()
 	shape.rounded(Vector3(0.2, 0.014, 0.026), 0.006, Vector3(0, 0.01, 0), "#b9bec0 r0.3 m0.6")
 	for hand: float in [-1.0, 1.0]:
@@ -114,7 +106,7 @@ func _writing(spot: Vector2, which: float, wide: float, deep: float, yaw: float)
 			var k := j * (STEPS + 1) + i
 			for corner: int in [k, k + 1, k + STEPS + 1, k + 1, k + STEPS + 2, k + STEPS + 1]:
 				tool.add_index(corner)
-	tool.set_material(MoonSurfaceKit.look("print", {&"pressed": load(MoonSurfaceKit.OWN + "writing.png"), &"cells": 2.0, &"first": which, &"texel": Vector2(0.001, 0.002)}))
+	tool.set_material(MoonSurfaceKit.look("print", {&"pressed": load(MoonSurfaceKit.OWN + "writing.png"), &"cells": 1.0, &"first": which, &"texel": Vector2(0.001, 0.002)}))
 	var sheet := MoonSurfaceKit.show_mesh(self, tool.commit())
 	sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	sheet.visibility_range_end = 70.0

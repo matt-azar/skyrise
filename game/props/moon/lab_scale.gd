@@ -25,11 +25,11 @@ func _ready() -> void:
 	for i: int in 4:
 		var turn := -TAU * i / 4.0
 		words(["0", ".5", "1", "1.5"][i], 0.02, Vector3(-sin(turn), cos(turn), 0) * 0.071 + Vector3(0, 0, 0.005), Color("222222"), "sign", dial)
-	words("KILOGRAMS*", 0.0105, Vector3(0, -0.035, 0.005), Color("222222"), "sign", dial)
-	words("*in Houston", 0.0105, Vector3(0, -0.05, 0.005), Color("a8371f"), "hand", dial)
+	words("KILOGRAMS", 0.0105, Vector3(0, -0.035, 0.005), Color("222222"), "sign", dial)
+	words("MASS = READING X 6", 0.0085, Vector3(0, -0.05, 0.005), Color("a8371f"), "sign", dial)
 	_needle = pivot(Vector3(0, 0, 0.009), dial)
 	box(Vector3(0.004, 0.09, 0.002), Vector3(0, 0.035, 0), "#c22a1a r0.5", _needle)
-	_handle = handle("Weigh something", Vector3(0.32, 0.42, 0.34), Vector3(0, 0.24, 0), _use)
+	_handle = handle("Weigh a rock", Vector3(0.32, 0.42, 0.34), Vector3(0, 0.24, 0), _use)
 	FloorManager.when_complete(func() -> void:
 		_rocks = MoonLabRocks.of(self)
 		if _rocks != null:
@@ -38,7 +38,7 @@ func _ready() -> void:
 
 
 func _describe() -> void:
-	_handle.prompt = "Take the rock off the scale" if not _on.is_empty() else ("Weigh something" if _rocks.carried().is_empty() else "Weigh the rock")
+	_handle.prompt = "Take the rock off the scale" if not _on.is_empty() else ("Weigh a rock" if _rocks.carried().is_empty() else "Weigh the rock")
 
 
 func _use(player: Player) -> void:
@@ -53,14 +53,14 @@ func _use(player: Player) -> void:
 	if has.is_empty():
 		_swing(0.35)
 		sound("clink", PAN, -14.0)
-		Captions.say(self, "It works. There is just nothing on it.")
+		Captions.say(self, "Bring a rock to weigh.")
 		return
 	_rocks.take_from(player, has[0])
 	_set_on(has[0])
 	_rocks.put(has[0], "scale")
 	sound("scale_drop", PAN, -10.0)
 	var kg := float(_rocks.kinds[_on].kg)
-	Captions.say(self, "The scale says %d grams. At home it would be %.1f kilograms." % [roundi(kg * 1000.0 * MoonBase.GRAVITY / 9.81 / 5.0) * 5, kg])
+	Captions.say(self, "The scale reads %d grams. The mass is %.1f kilograms." % [roundi(kg * 1000.0 * MoonBase.GRAVITY / 9.81 / 5.0) * 5, kg])
 
 
 ## Someone may tidy it away onto the table.

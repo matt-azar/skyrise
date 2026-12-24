@@ -56,22 +56,13 @@ func _ready() -> void:
 		var a := i * 2.4
 		shape.ball(Vector3(0.1, 0.075, 0.085), bucket + Vector3(sin(a) * 0.024 * (i % 5), 0.25 + 0.012 * i, cos(a) * 0.024 * (i % 5)), "#6b6760 r1" if i % 2 == 0 else "#56534d r1", Vector3(i * 40, i * 70, 0), 6)
 	handle("Throw a stone", Vector3(0.42, 0.45, 0.42), bucket + Vector3(0, 0.22, 0), throw)
-	# The rope, and a tin at the bottom
+	# The rope
 	var line: Array[Vector3] = []
 	for spot: Vector2 in ROPE:
 		line.append(_down(spot.x, spot.y))
 	MoonSurfaceKit.rope(shape, line)
-	var tin := _down(3.0, 19.0)
-	shape.rounded(Vector3(0.24, 0.13, 0.17), 0.03, tin + Vector3(0, 0.06, 0), "#4f6256 r0.5")
-	for i: int in 5:
-		shape.ball(Vector3(0.3 - 0.03 * i, 0.12, 0.26 - 0.02 * i), tin + Vector3(-0.45 + 0.02 * (i % 2), 0.05 + 0.1 * i, 0.02 * (i % 3)), "#77736b r1" if i % 2 == 0 else "#5b5852 r1", Vector3(0, 50 * i, 6), 7)
-	var note := Document.new()
-	note.name = "Tin"
-	note.text = "moon_surface/canyon_tin"
-	note.position = tin + Vector3(0, 0.13, 0)
-	add_child(note)
 	for end: int in 2:
-		handle("Take the rope up" if end == 1 else "Take the rope down", Vector3(0.45, 1.0, 0.45), line[-1 if end == 1 else 0] + Vector3(0, 0.5, 0), func(who: Player) -> void:
+		handle("Go up the rope" if end == 1 else "Go down the rope", Vector3(0.45, 1.0, 0.45), line[-1 if end == 1 else 0] + Vector3(0, 0.5, 0), func(who: Player) -> void:
 			var way: Array[Vector3] = []
 			for point: Vector3 in line:
 				way.append(to_global(point + Vector3(-0.6, 0.03, 0)))
@@ -104,7 +95,6 @@ func _make_viewer(shape: MoonSurfaceShape) -> void:
 	top.tube([Vector3(-0.2, -0.02, 0), Vector3(-0.27, -0.08, -0.1)], 0.014, "#d2571e r0.5")
 	top.tube([Vector3(0.2, -0.02, 0), Vector3(0.27, -0.08, -0.1)], 0.014, "#d2571e r0.5")
 	MoonSurfaceKit.show_mesh(self, top.finish(MoonSurfaceKit.paint()), Vector3.ZERO, _head)
-	MoonSurfaceKit.lettering(self, "FREE", 0.05, Vector3(0, -0.07, -0.142), Color("26302b"), "sign", _head).rotation.y = PI
 	_eye = station("Look through the viewer", "[W] [A] [S] [D]  Turn     [Esc]  Step away", Vector3(0.5, 0.5, 0.4), _head.position + Vector3(0, 0, -0.1), _head.position + Vector3(0, 0.03, 0.3), _head.position + Vector3(0, -0.2, 3))
 	_eye.name = "Viewer"
 	_eye.rotation.y = PI # Its front is where one stands.

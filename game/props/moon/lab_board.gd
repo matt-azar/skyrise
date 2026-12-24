@@ -1,5 +1,5 @@
 extends Prop
-## The chalkboard. Wiping it brings back what was under it, which is how chalkboards are here.
+## The chalkboard. Wiping it turns to the next of three drawings.
 
 const SIDES: Array[String] = ["chalk_tonight", "chalk_ring", "chalk_golf"]
 const SIZE := Vector2(1.96, 1.1)

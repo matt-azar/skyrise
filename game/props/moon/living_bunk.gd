@@ -6,15 +6,6 @@ const TOP := 0.42 # Of the mattress
 const HALF := 0.95
 const DEEP := 0.92
 const HIGH := 1.09
-const DREAMS: Array[String] = [
-	"You dreamed about weather. All of it at once.",
-	"You dreamed you put a cup down and it stayed down.",
-	"You dreamed of a dog, running, on grass.",
-	"You dreamed of the elevator. It was asking for you by name.",
-	"You dreamed somebody drew the curtain, and was very quiet about it.",
-	"You dreamed of a street at noon and every door was open.",
-]
-
 ## The one it belongs to, in MoonLivingKit.CREW, or 7 for the linen.
 @export var who := 0
 @export var closed := false
@@ -59,12 +50,13 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return {"closed": closed, "lamp": lamp_on}
+	return {"closed": closed, "lamp": lamp_on, "plane": has_plane}
 
 
 func restore(state: Variant) -> void:
 	closed = bool(state.get("closed", closed))
 	lamp_on = bool(state.get("lamp", false))
+	has_plane = bool(state.get("plane", true))
 	_draw(closed, true)
 	_show()
 
@@ -83,8 +75,8 @@ func _show() -> void:
 # What every bunk has
 
 func _make_bed() -> void:
-	var blanket: String = ["#4f6256", "#a84e2a", "#6f7a3a", "#c89a34", "#8fa392", "#3f4a52", "#dfe2dc"][who]
-	var neat := who == 6 or who == 0
+	var blanket: String = ["#4f6256", "#a84e2a", "#6f7a3a", "#c89a34", "#8fa392", "#3f4a52", "#8a4a2c"][who]
+	var neat := who == 0
 	rounded(Vector3(1.86, 0.1, 0.82), 0.035, Vector3(0, TOP - 0.05, -0.46), "#e9ebe5 r0.9")
 	rounded(Vector3(0.36, 0.1, 0.56), 0.045, Vector3(-0.72, TOP + 0.045, -0.46), "#f0efe8 r0.9").rotation.y = 0.0 if neat else 0.12
 	rounded(Vector3(1.34, 0.03, 0.845), 0.012, Vector3(0.265, TOP + 0.012, -0.458), blanket + " r0.95")
@@ -131,10 +123,6 @@ func _sleep() -> void:
 	lids.tween_interval(1.8)
 	await lids.finished
 	MoonBase.enter(self, "slept")
-	Captions.say(self, DREAMS.pick_random(), 5.0)
-	if who == 6:
-		has_plane = true # It is back on the pillow.
-		_show()
 	var wake := create_tween()
 	wake.tween_property(_dark, "color:a", 0.0, 1.8).set_trans(Tween.TRANS_SINE)
 	await wake.finished
@@ -162,7 +150,7 @@ func _switch() -> void:
 
 
 func _make_curtain() -> void:
-	var cloth: String = ["#4f6256", "#a84e2a", "#6f7a3a", "#c89a34", "#b8a878", "#8a4a2c", "#8fa392"][who]
+	var cloth: String = ["#4f6256", "#a84e2a", "#6f7a3a", "#c89a34", "#b8a878", "#23364a", "#8fa392"][who]
 	tube([Vector3(-HALF, HIGH - 0.06, -0.012), Vector3(HALF, HIGH - 0.06, -0.012)], 0.006, "#b4b9bb r0.3 m0.8")
 	_curtain = pivot(Vector3(HALF - 0.01, 0, -0.03))
 	var hang := MeshInstance3D.new()
@@ -245,14 +233,13 @@ func _make_brandywine() -> void:
 	cylinder(0.04, 0.004, Vector3(0, 0.055, 0.0155), "#f4efe0 r0.5", clock).rotation.x = PI / 2.0
 	for i: int in 12:
 		box(Vector3(0.002, 0.007, 0.001), Vector3(sin(i * TAU / 12.0), cos(i * TAU / 12.0), 0) * 0.034 + Vector3(0, 0.055, 0.018), "#22262a r0.5", clock).rotation.z = -i * TAU / 12.0
-	for hand: Array in [[10.13 / 12.0, 0.02, 0.003], [8.0 / 60.0, 0.03, 0.002]]: # Eight minutes past ten.
+	for hand: Array in [[6.13 / 12.0, 0.02, 0.003], [8.0 / 60.0, 0.03, 0.002]]: # Eight minutes past six.
 		var arm := pivot(Vector3(0, 0.055, 0.0185), clock)
 		arm.rotation.z = -float(hand[0]) * TAU
 		box(Vector3(float(hand[2]), float(hand[1]), 0.001), Vector3(0, float(hand[1]) / 2.0, 0), "#22262a r0.5", arm)
 	MoonLivingKit.Squash.parts(clock)
 	handle("Wind the clock", Vector3(0.13, 0.13, 0.08), clock.position + Vector3(0, 0.06, 0.01), func(_player: Player) -> void:
-		sound("moon_living_wind", clock.position, -8.0)
-		Captions.say(self, "Wound already. He'd never let it run down."))
+		sound("moon_living_wind", clock.position, -8.0))
 
 
 func _make_calloway() -> void:
@@ -265,39 +252,12 @@ func _make_calloway() -> void:
 		var rock := ball(0.03 + 0.008 * (i % 3), Vector3(0.84 - 0.03 * (i % 2), TOP + 0.05, -0.76 + i * 0.13), ["#8d8a84 r1", "#6d6a66 r1", "#a8a49a r1"][i % 3])
 		rock.scale = Vector3(1.0, 0.7, 1.25)
 		rock.rotation.y = i * 1.2
-	handle("Hold the biggest rock", Vector3(0.16, 0.12, 0.7), Vector3(0.84, TOP + 0.07, -0.5), func(_player: Player) -> void:
-		sound("click", Vector3(0.84, TOP, -0.5), -8.0, 0.5)
-		Captions.say(self, ["It weighs about as much as a sandwich. It's four billion years old.", "A label under it says NOTHING SPECIAL. I JUST LIKE IT."].pick_random()))
 
 
 func _make_pokorny() -> void:
 	_pin("still_shell", 0.34, Vector3(0.0, TOP + 0.42, -DEEP + 0.004), false, 0.02)
 	_pin("still_cannon", 0.34, Vector3(0.38, TOP + 0.41, -DEEP + 0.004), false, -0.03)
 	_pin("still_mushrooms", 0.34, Vector3(HALF - 0.012, TOP + 0.4, -0.46), true)
-	_label("NOT TO SPEC", Vector3(0.0, TOP + 0.255, -DEEP + 0.006))
-	_label("ALSO NOT TO SPEC", Vector3(0.38, TOP + 0.245, -DEEP + 0.006))
-	_label("PILLOW", Vector3(-0.72, TOP + 0.0, -0.045))
-	_label("FEET", Vector3(0.75, TOP + 0.0, -0.045))
-	_paper("pokorny", Vector3(0.25, TOP + 0.064, -0.4), 0.15)
-	# A box with one switch.
-	var at := Vector3(-0.4, TOP + 0.42, -DEEP + 0.03)
-	rounded(Vector3(0.14, 0.1, 0.05), 0.01, at, "#8fa392 r0.5")
-	_label("DOES NOTHING", at + Vector3(0, 0.032, 0.0262))
-	var toggle := pivot(at + Vector3(0, -0.012, 0.025))
-	cylinder(0.004, 0.032, Vector3(0, 0, 0.014), "#b4b9bb r0.25 m0.85", toggle).rotation.x = PI / 2.0
-	ball(0.006, Vector3(0, 0, 0.031), "#b4b9bb r0.25 m0.85", toggle)
-	toggle.rotation.x = 0.5
-	handle("Flip the switch", Vector3(0.14, 0.12, 0.09), at + Vector3(0, 0, 0.02), func(_player: Player) -> void:
-		toggle.rotation.x = -toggle.rotation.x
-		sound("click", at, -5.0, 0.9)
-		if randf() < 0.34:
-			Captions.say(self, ["It does it very well.", "Somewhere, nothing happens.", "You feel better."].pick_random()))
-
-
-func _label(text: String, at: Vector3) -> void:
-	var wide := 0.011 * text.length() + 0.014
-	box(Vector3(wide, 0.018, 0.001), at, "#a8321e r0.35")
-	words(text, 0.0155, at + Vector3(0, 0, 0.0012), Color("f4f0e6"), "sign")
 
 
 func _make_sorrell() -> void:
@@ -306,8 +266,7 @@ func _make_sorrell() -> void:
 	_pin("card_windsor", 0.2, Vector3(0.24, TOP + 0.47, -DEEP + 0.004), false, -0.06)
 	_shelf(-0.35, 0.5, TOP + 0.24)
 	_books(-0.32, ["#c89a34", "#a84e2a", "#e2dcc4", "#6f7a3a", "#a84e2a"], TOP + 0.247)
-	_paper("sorrell", Vector3(0.3, TOP + 0.064, -0.4), -0.18)
-	# A transistor radio. There is only one station within reach of it, and she runs it.
+	# A transistor radio.
 	var at := Vector3(0.12, TOP + 0.302, -DEEP + 0.075)
 	rounded(Vector3(0.17, 0.11, 0.045), 0.012, at, "#d2571e r0.4")
 	for i: int in 6:
@@ -329,7 +288,7 @@ func _make_sorrell() -> void:
 		if _radio.playing:
 			_radio.stop()
 		else:
-			_radio.stream = Sounds.stream("moon_living_record_hello")
+			_radio.stream = Sounds.stream("moon_living_record_winks")
 			_radio.play(9.0)
 		knob.prompt = "Turn off the radio" if _radio.playing else "Turn on the radio")
 
@@ -338,7 +297,7 @@ func _make_achterberg() -> void:
 	_pin("zion", 0.38, Vector3(HALF - 0.012, TOP + 0.36, -0.47), true)
 	_shelf(-0.3, 0.75)
 	var end := _books(-0.27, ["#6a1f1a", "#22303a", "#6a1f1a", "#5a5a3a", "#c8b88a"])
-	for i: int in 3: # Seedlings that needed company.
+	for i: int in 3:
 		var at := Vector3(end + 0.09 + i * 0.1, TOP + 0.347, -DEEP + 0.075)
 		cylinder(0.026, 0.05, at + Vector3(0, 0.025, 0), "#e9ebe5 r0.4")
 		var sprout := MeshInstance3D.new()
@@ -347,17 +306,15 @@ func _make_achterberg() -> void:
 		sprout.scale = Vector3.ONE * (0.3 + 0.08 * i)
 		sprout.rotation.y = i * 2.0
 		pivot(at + Vector3(0, 0.048, 0)).add_child(sprout)
-	_paper("achterberg", Vector3(0.3, TOP + 0.064, -0.4), 0.12)
 	var hook := Vector3(-0.42, TOP + 0.52, -DEEP + 0.012)
 	ball(0.012, hook, "#b4b9bb r0.3 m0.8")
 	tube([hook + Vector3(0, 0, 0.01), hook + Vector3(-0.06, -0.12, 0.012), hook + Vector3(-0.05, -0.26, 0.012), hook + Vector3(0.0, -0.3, 0.012)], 0.004, "#2a2d2e r0.5")
 	tube([hook + Vector3(0, 0, 0.01), hook + Vector3(0.05, -0.12, 0.012), hook + Vector3(0.045, -0.17, 0.012)], 0.004, "#2a2d2e r0.5")
 	cylinder(0.02, 0.01, hook + Vector3(0.0, -0.31, 0.014), "#b4b9bb r0.25 m0.85").rotation.x = PI / 2.0
-	handle("Listen to your heart", Vector3(0.16, 0.36, 0.06), hook + Vector3(0, -0.16, 0.02), func(_player: Player) -> void:
+	handle("Listen with the stethoscope", Vector3(0.16, 0.36, 0.06), hook + Vector3(0, -0.16, 0.02), func(_player: Player) -> void:
 		for i: int in 4:
 			sound("moon_living_heart", hook, 0.0)
-			await get_tree().create_timer(0.86).timeout
-		Captions.say(self, "Slow and even. It has less to lift up here."))
+			await get_tree().create_timer(0.86).timeout)
 
 
 func _make_lamb() -> void:
@@ -366,7 +323,7 @@ func _make_lamb() -> void:
 	_pin("agena", 0.28, Vector3(-0.02, TOP + 0.44, -DEEP + 0.004), false, -0.04)
 	rounded(Vector3(0.2, 0.02, 0.15), 0.008, Vector3(0.62, TOP + 0.05, -0.62), "#e2c98c r0.8")
 	lathe([Vector2(0.09, 0), Vector2(0.088, 0.045), Vector2(0.05, 0.085), Vector2(0, 0.095)], Vector3(0.62, TOP + 0.055, -0.7), "#d2571e r0.85")
-	_ball = pivot(Vector3(-0.2, TOP + 0.075, -0.25))
+	_ball = pivot(Vector3(-0.2, TOP + 0.075, -0.1))
 	ball(0.036, Vector3.ZERO, "#efeadb r0.7", _ball)
 	for side: float in [-1.0, 1.0]:
 		var stitch: Array[Vector3] = []
@@ -375,7 +332,7 @@ func _make_lamb() -> void:
 			stitch.append(Vector3(side * (0.036 * cos(turn) * 0.62 + 0.002), 0.0365 * sin(turn), 0.036 * cos(turn) * 0.79))
 		tube(stitch, 0.0012, "#a8321e r0.6", _ball)
 	MoonLivingKit.Squash.parts(_ball)
-	var toss := handle("Toss the baseball", Vector3(0.1, 0.1, 0.1), _ball.position, func(_player: Player) -> void:
+	var toss := handle("Toss the baseball", Vector3(0.12, 0.12, 0.14), _ball.position, func(_player: Player) -> void:
 		var low := _ball.position
 		if low.y > TOP + 0.08:
 			return
@@ -386,21 +343,25 @@ func _make_lamb() -> void:
 		up.tween_property(_ball, "position:y", low.y, 0.78).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		up.tween_callback(func() -> void: sound("moon_living_cloth", low, -9.0, 1.5)))
 	toss.name = "Toss"
-
-
-## Made so tightly that nobody could have slept in it. On the pillow is a paper plane.
-func _make_ivy() -> void:
-	_plane = pivot(Vector3(-0.7, TOP + 0.145, -0.44))
+	_plane = pivot(Vector3(0.3, TOP + 0.075, -0.17))
 	_plane.rotation.y = -0.9
 	var paper := MeshInstance3D.new()
 	paper.mesh = MoonLivingKit.plane()
 	paper.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	_plane.add_child(paper)
-	_plane_use = handle("Take the paper plane", Vector3(0.3, 0.12, 0.3), _plane.position, func(player: Player) -> void:
+	_plane_use = handle("Take the paper plane", Vector3(0.3, 0.16, 0.34), _plane.position + Vector3(0, 0.03, 0), func(player: Player) -> void:
 		has_plane = false
 		sound("page", _plane.position, -8.0, 1.2)
 		Hands.of(player).take(MoonLivingPlane.new())
 		_show())
+
+
+func _make_ivy() -> void:
+	_pin("canyon", 0.36, Vector3(HALF - 0.012, TOP + 0.36, -0.47), true)
+	_pin("yellowstone", 0.28, Vector3(-0.45, TOP + 0.4, -DEEP + 0.004), false, 0.02)
+	_shelf(-0.2, 0.6)
+	var end := _books(-0.17, ["#3a4a34", "#c8b88a", "#4a2a22", "#23364a"])
+	MoonLivingKit.mug(self, pivot(Vector3(end + 0.12, TOP + 0.348, -DEEP + 0.075)), "#e9ebe5 r0.35")
 
 
 func _make_linen() -> void:
@@ -413,6 +374,3 @@ func _make_linen() -> void:
 				rounded(Vector3(0.26, 0.05, 0.42), 0.02, Vector3(-0.76 + i * 0.3, y + 0.035 + fold * 0.052, -0.42), color + " r0.95")
 	words("LINEN", 0.036, Vector3(-0.79, 0.225, 0.0225), Color("23302a"), "sign")
 	MoonLivingKit.Squash.parts(self)
-	handle("Smell the clean towels", Vector3(1.8, 0.7, 0.1), Vector3(0, 0.66, -0.2), func(_player: Player) -> void:
-		sound("moon_living_cloth", Vector3(0, 0.6, -0.3), -8.0)
-		Captions.say(self, "Soap, and a little gunpowder. That's the Moon. It gets into everything."))

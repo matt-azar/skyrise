@@ -9,8 +9,6 @@ const SPOUT := Vector3(-1.5, 1.285, 0.02)
 const TAP := Vector3(0.0, 1.21, -0.03)
 const OVEN := Vector3(-2.42, 1.26, 0.1)
 const ORANGE_AT := Vector3(-0.86, TOP, -0.02)
-const COFFEE: Array[String] = ["Coffee. It leans up the side of the cup to meet you.", "Strong. Mr. Pokorny's hand on the scoop.", "The last of it won't come down. You drink it like a cat."]
-const JUICE: Array[String] = ["It tastes orange. Not of oranges. Orange.", "The powder never did dissolve all the way.", "Sunup! Breakfast of people who are up."]
 const COOK_SECONDS := 7.0
 
 var washed := 0
@@ -76,7 +74,7 @@ func _make_pantry() -> void:
 		box(Vector3(0.2, 0.05, 0.002), Vector3(0, 0.055, 0.016), String(entry[3]) + " r0.7", drawer)
 		words(String(entry[0]).to_upper(), 0.0165, Vector3(0, 0.0, 0.0165), Color("23282a"), "sign", drawer)
 		var wants := String(entry[2]).to_upper()
-		words((wants + " WATER") if not wants.is_empty() else ("OVEN" if food == "dinner" else "AS IT COMES"), 0.0125, Vector3(0, -0.028, 0.0165), Color("a8481c"), "sign_light", drawer)
+		words((wants + " WATER") if not wants.is_empty() else ("OVEN" if food == "dinner" else "READY TO EAT"), 0.0125, Vector3(0, -0.028, 0.0165), Color("a8481c"), "sign_light", drawer)
 		MoonLivingKit.Squash.parts(drawer)
 		var name_low := String(entry[0]).to_lower().replace("king", "King")
 		handle("Take " + ("a " if food == "dinner" else "") + name_low, Vector3(0.29, 0.26, 0.05), at, func(player: Player) -> void:
@@ -92,7 +90,7 @@ func _make_pantry() -> void:
 func _make_gun() -> void:
 	rounded(Vector3(0.62, 0.46, 0.12), 0.03, Vector3(GUN.x, 1.24, -0.265), "#8fa392 r0.5")
 	words("WATER", 0.034, Vector3(GUN.x, 1.41, -0.203), Color("22302a"), "sign")
-	words("It comes out slowly. Let it.", 0.02, Vector3(GUN.x, 1.045, -0.203), Color("22302a"), "hand")
+	words("ADD WATER TO THE POUCH. KNEAD IT 3 TIMES.", 0.017, Vector3(GUN.x, 1.045, -0.203), Color("22302a"), "sign")
 	for i: int in 2:
 		var hot := i == 1
 		var x := GUN.x + (0.15 if hot else -0.15)
@@ -105,7 +103,7 @@ func _make_gun() -> void:
 		drops.landed = func() -> void: sound("moon_living_blob", Vector3(x, TOP, 0), -15.0, randf_range(0.85, 1.3))
 		add_child(drops)
 		_gun_drops.append(drops)
-		handle("%s water" % ("Hot" if hot else "Cold"), Vector3(0.18, 0.2, 0.26), Vector3(x, GUN.y, -0.1), func(_player: Player) -> void: _squirt(i))
+		handle("Run the %s water" % ("hot" if hot else "cold"), Vector3(0.18, 0.2, 0.26), Vector3(x, GUN.y, -0.1), func(_player: Player) -> void: _squirt(i))
 	# A tray to catch it.
 	rounded(Vector3(0.56, 0.012, 0.24), 0.005, Vector3(GUN.x, TOP + 0.006, -0.02), "#b4b9bb r0.3 m0.8")
 	for i: int in 6:
@@ -121,9 +119,6 @@ func _squirt(which: int) -> void:
 	var held := Hands.carried(self) as FOOD
 	if held != null and held.needs_water():
 		held.add_water("hot" if which == 1 else "cold")
-		Captions.say(self, "It swells like something waking up. Now knead it.")
-	elif held != null and held.kind == FOOD.Kind.POUCH:
-		Captions.say(self, "It has had enough water.")
 	await get_tree().create_timer(1.3).timeout
 	drops.pour(false)
 
@@ -169,7 +164,6 @@ func _wash(player: Player) -> void:
 	if Hands.has(self, "moon_dish"):
 		Hands.of(player).discard()
 		sound("clink", Vector3(0, TOP, 0), -10.0)
-		Captions.say(self, "Washed, and back with the others.")
 	elif dirty > 0:
 		dirty -= 1
 		washed += 1
@@ -177,8 +171,6 @@ func _wash(player: Player) -> void:
 		await get_tree().create_timer(0.9).timeout
 		sound("clink", Vector3(-0.55, TOP, 0), -9.0, 1.1)
 		_show_dishes()
-		if dirty == 0:
-			Captions.say(self, "That's the washing up. It was Mr. Lamb's turn.")
 	await get_tree().create_timer(0.7).timeout
 	_tap_drops.pour(false)
 
@@ -192,8 +184,6 @@ func _make_drinks() -> void:
 	rounded(Vector3(0.3, 0.018, 0.3), 0.007, Vector3(x, TOP + 0.009, -0.02), "#2a2d2e r0.6")
 	cylinder(0.02, 0.05, Vector3(x, SPOUT.y + 0.035, SPOUT.z), "#2a2d2e r0.5")
 	words("COFFEE", 0.03, Vector3(x, TOP + 0.47, 0.077), Color("f4ead8"), "sign")
-	words("NOT AFTER 9 PM", 0.017, Vector3(x, TOP + 0.36, -0.107), Color("22262a"), "typed")
-	words("ha", 0.026, Vector3(x + 0.09, TOP + 0.325, -0.107), Color("a03028"), "hand").rotation.z = 0.12
 	ball(0.008, Vector3(x - 0.12, TOP + 0.4, -0.108), "#ffb060 g2")
 	_coffee_drops = MoonLivingDrops.new(Color("3a2416"), SPOUT, TOP + 0.045 - SPOUT.y)
 	_coffee_drops.rate = 34.0
@@ -214,12 +204,11 @@ func _make_drinks() -> void:
 	cylinder(0.054, 0.03, ORANGE_AT + Vector3(0, 0.152, -0.08), "#e9ebe5 r0.4")
 	box(Vector3(0.088, 0.062, 0.002), ORANGE_AT + Vector3(0, 0.07, -0.0148), "#f2ead2 r0.7")
 	words("SUNUP!", 0.026, ORANGE_AT + Vector3(0, 0.078, -0.013), Color("c8441a"), "sign")
-	words("orange-type drink", 0.0115, ORANGE_AT + Vector3(0, 0.053, -0.013), Color("22262a"), "sign_light")
+	words("orange drink mix", 0.0115, ORANGE_AT + Vector3(0, 0.053, -0.013), Color("22262a"), "sign_light")
 	tube([ORANGE_AT + Vector3(0.09, 0.004, 0.0), ORANGE_AT + Vector3(0.16, 0.008, 0.07)], 0.004, "#b4b9bb r0.25 m0.85")
-	handle("Stir up some Sunup", Vector3(0.2, 0.24, 0.2), ORANGE_AT + Vector3(0, 0.1, -0.06), func(player: Player) -> void:
+	handle("Mix an orange drink", Vector3(0.2, 0.24, 0.2), ORANGE_AT + Vector3(0, 0.1, -0.06), func(player: Player) -> void:
 		sound("moon_living_stir", ORANGE_AT, -8.0)
-		var lines: Array[String] = JUICE
-		Hands.of(player).take(FOOD.new("sunup", FOOD.Kind.CUP, "Sunup", "#e88a24", lines)))
+		Hands.of(player).take(FOOD.new("sunup", FOOD.Kind.CUP, "Orange drink", "#e88a24")))
 
 
 func _on_coffee(player: Player) -> void:
@@ -229,13 +218,12 @@ func _on_coffee(player: Player) -> void:
 		_coffee_level.hide()
 		_coffee_cup.hide()
 		_pot.prompt = "Pour coffee"
-		var lines: Array[String] = COFFEE
-		Hands.of(player).take(FOOD.new("coffee", FOOD.Kind.CUP, "Coffee", "#3a2416", lines))
+		Hands.of(player).take(FOOD.new("coffee", FOOD.Kind.CUP, "Coffee", "#3a2416"))
 		await get_tree().create_timer(1.0).timeout
 		_coffee_cup.show()
 		return
 	_filling = true
-	_pot.prompt = "Wait for it"
+	_pot.prompt = "The cup is filling"
 	_coffee_drops.pour(true)
 	_pour.play()
 	await get_tree().create_timer(0.6).timeout
@@ -275,7 +263,7 @@ func _make_oven() -> void:
 	_knob = pivot(Vector3(OVEN.x + 0.13, 0.99, 0.105))
 	cylinder(0.034, 0.026, Vector3.ZERO, "#2a2d2e r0.4", _knob).rotation.x = PI / 2.0
 	box(Vector3(0.006, 0.03, 0.004), Vector3(0, 0.015, 0.0145), "#d2571e r0.4", _knob)
-	words("OFF      SUPPER", 0.02, Vector3(OVEN.x - 0.05, 0.99, 0.1025), Color("22262a"), "sign")
+	words("OFF           ON", 0.02, Vector3(OVEN.x - 0.05, 0.99, 0.1025), Color("22262a"), "sign")
 	_oven_dial = handle("Turn the oven on", Vector3(0.12, 0.11, 0.06), Vector3(OVEN.x + 0.13, 0.99, 0.11), func(_player: Player) -> void: _cook())
 	_dinner = part(Blocks.rounded_mesh(Vector3(0.23, 0.02, 0.17), 0.008, "#c9cdd0 r0.25 m0.8"), Vector3(OVEN.x, 1.145, -0.06))
 	_dinner.hide()
@@ -296,7 +284,7 @@ func _open_oven(on: bool) -> void:
 func _inside(player: Player) -> void:
 	if _dinner.visible:
 		if _cooking:
-			Captions.say(self, "Not yet. It hasn't rung.")
+			Captions.say(self, "The oven is still heating the dinner.")
 			return
 		var dinner := FOOD.new("dinner")
 		if _dinner_cooked:
@@ -309,7 +297,7 @@ func _inside(player: Player) -> void:
 		_dinner.show()
 		sound("clink", OVEN, -10.0, 0.7)
 	else:
-		Captions.say(self, "There are frozen dinners in the pantry.")
+		Captions.say(self, "The frozen dinners are in the pantry.")
 		return
 	_dinner_take.prompt = "Take the dinner" if _dinner.visible else "Put the dinner in"
 
@@ -333,7 +321,7 @@ func _cook() -> void:
 	if _dinner.visible and not _oven_open:
 		_dinner_cooked = true
 	elif _dinner.visible:
-		Captions.say(self, "It might do better with the door shut.")
+		Captions.say(self, "The oven door must be closed.")
 
 
 # Below the counter

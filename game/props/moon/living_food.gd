@@ -7,14 +7,14 @@ enum Kind { POUCH, TUBE, DINNER, CUP, LEAF, CAKE }
 
 ## id: title, kind, the water it wants, color of the food, what is said at the end of it.
 const FOODS: Dictionary[String, Array] = {
-	"chicken": ["Chicken à la king", Kind.POUCH, "hot", "#d9b778", "Chicken à la king. The king was not consulted."],
-	"soup": ["Pea soup", Kind.POUCH, "hot", "#8a9a44", "Pea soup. It holds the shape of the spoon."],
-	"hash": ["Beef hash", Kind.POUCH, "hot", "#8a5a38", "Beef hash. It tastes of a Tuesday in Ohio."],
-	"shrimp": ["Shrimp cocktail", Kind.POUCH, "cold", "#d8785a", "Shrimp cocktail. Really good. Nobody can explain it."],
-	"potato": ["Potato salad", Kind.POUCH, "cold", "#e2d49a", "Potato salad. Somebody's picnic, a long way off."],
-	"peaches": ["Peaches", Kind.POUCH, "cold", "#e09a3c", "Peaches. You drink the last of it from the corner."],
-	"applesauce": ["Applesauce", Kind.TUBE, "", "#d6b25c", "Applesauce. You have rolled the tube up like toothpaste."],
-	"dinner": ["Frozen dinner", Kind.DINNER, "", "#7a4a30", "Salisbury steak. The peas stayed put. Mostly."],
+	"chicken": ["Chicken à la king", Kind.POUCH, "hot", "#d9b778"],
+	"soup": ["Pea soup", Kind.POUCH, "hot", "#8a9a44"],
+	"hash": ["Beef hash", Kind.POUCH, "hot", "#8a5a38"],
+	"shrimp": ["Shrimp cocktail", Kind.POUCH, "cold", "#d8785a"],
+	"potato": ["Potato salad", Kind.POUCH, "cold", "#e2d49a"],
+	"peaches": ["Peaches", Kind.POUCH, "cold", "#e09a3c"],
+	"applesauce": ["Applesauce", Kind.TUBE, "", "#d6b25c"],
+	"dinner": ["Frozen dinner", Kind.DINNER, "", "#7a4a30"],
 }
 
 var food := ""
@@ -28,16 +28,13 @@ var _inside: MeshInstance3D
 var _said_dry := false
 
 
-## A cup has a `tint` for what is in it and says a line for each sip. Leaves and cake
-## say the last of `lines` when they are gone.
-func _init(new_food: String, new_kind := Kind.POUCH, new_title := "", tint := "", lines: Array[String] = []) -> void:
+## A cup has a `tint` for what is in it.
+func _init(new_food: String, new_kind := Kind.POUCH, new_title := "", tint := "") -> void:
 	food = new_food
 	kind = FOODS[food][1] if FOODS.has(food) else new_kind
 	super(StringName("moon_food:" + food), String(FOODS[food][0]) if FOODS.has(food) else new_title, Vector3(0.12, 0.05, 0.12))
 	mass = 0.1
 	on_use = _use
-	if not lines.is_empty():
-		data = {"tastes": lines, "last": lines[-1]}
 	_make(tint)
 	_describe()
 
@@ -74,14 +71,14 @@ func _describe() -> void:
 		Kind.POUCH:
 			if water.is_empty():
 				title = "%s, dry" % FOODS[food][0]
-				verb = "Eat it dry"
+				verb = "Eat"
 			else:
 				title = String(FOODS[food][0])
 				verb = "Knead" if kneads < 3 else "Eat"
 		Kind.TUBE:
 			verb = "Squeeze"
 		Kind.DINNER:
-			verb = "Eat it frozen" if not cooked else "Eat"
+			verb = "Eat"
 		Kind.LEAF, Kind.CAKE:
 			verb = "Eat"
 		_:
@@ -99,7 +96,7 @@ func _use(player: Player) -> void:
 			if water.is_empty() and not _said_dry:
 				_said_dry = true
 				Sounds.play(self, "crunch", Vector3.ZERO, -6.0)
-				Captions.say(self, "Like biting a sponge. The label says to add %s water." % FOODS[food][2])
+				Captions.say(self, "The pouch needs %s water before you eat it." % FOODS[food][2])
 				return
 			if not water.is_empty() and kneads < 3:
 				kneads += 1
@@ -113,7 +110,7 @@ func _use(player: Player) -> void:
 			if not cooked and not _said_dry:
 				_said_dry = true
 				Sounds.play(self, "clink", Vector3.ZERO, -6.0)
-				Captions.say(self, "It rings like a bell. There's an oven.")
+				Captions.say(self, "Heat the dinner in the oven first.")
 				return
 	bites += 1
 	Sounds.play(self, "moon_living_squeeze" if kind == Kind.TUBE else "crunch" if kind == Kind.LEAF else "bite", Vector3.ZERO, -5.0, randf_range(0.92, 1.08))
@@ -126,25 +123,17 @@ func _use(player: Player) -> void:
 
 
 func _finish(player: Player) -> void:
-	var last := String(data.get("last", FOODS[food][4] if FOODS.has(food) else ""))
-	if kind == Kind.POUCH and not water.is_empty() and water != String(FOODS[food][2]):
-		last = "%s, %s. It isn't wrong, exactly." % [FOODS[food][0], "hot" if water == "hot" else "stone cold"]
-	elif (kind == Kind.POUCH and water.is_empty()) or (kind == Kind.DINNER and not cooked):
-		last = "You ate it anyway. Nobody saw."
-	Captions.say(player, last)
 	if kind != Kind.LEAF:
 		MoonBase.enter(player, "supper")
 	Hands.of(player).discard()
 
 
 func _sip() -> void:
-	var tastes: Array = data.tastes
 	Sounds.play(self, "moon_living_sip", Vector3.ZERO, -6.0)
-	Captions.say(self, String(tastes[mini(bites, tastes.size() - 1)]))
 	bites += 1
 	_inside.position.y -= 0.02
 	_inside.scale *= 0.94
-	if bites >= tastes.size():
+	if bites >= 3:
 		_inside.hide()
 		title = "Empty cup"
 		verb = ""

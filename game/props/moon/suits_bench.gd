@@ -71,7 +71,7 @@ func _ready() -> void:
 	_mark.hide()
 	_tune = loop("moon_suits_clair", MIDDLE, -6.0, 14.0)
 	(_tune.stream as AudioStreamOggVorbis).loop = false
-	_station = station("Mend the music box", "[A] [D]  Pin      [W] [S]  Try a wheel      Hold [Space]  Turn the crank      [Esc]  Leave it",
+	_station = station("Repair the music box", "[A] [D]  Pin      [W] [S]  Try a wheel      Hold [Space]  Turn the crank      [Esc]  Leave",
 			Vector3(0.62, 0.42, 0.34), Vector3(-0.1, 1.12, 0.36), MIDDLE + Vector3(0, 0.16, 0.62), MIDDLE + Vector3(0, -0.02, 0))
 	_station.field_of_view = 46.0
 	_station.pressed.connect(_on_pressed)
@@ -113,20 +113,21 @@ func _make_bench() -> void:
 		rounded(Vector3(0.47, 0.17, 0.016), 0.006, Vector3(0, 0, 0.008), PANEL, drawer)
 		box(Vector3(0.44, 0.012, 0.5), Vector3(0, -0.07, -0.25), SAGE_DARK, drawer)
 		rounded(Vector3(0.12, 0.016, 0.02), 0.006, Vector3(0, 0.03, 0.026), ORANGE, drawer)
-		tape(["STRING TOO SHORT TO USE", "STRING", "THINGS IVY FIXED"][i], 0.016, Vector3(0, -0.025, 0.018), drawer)
+		tape(["CORD ENDS", "CORD", "WASHERS"][i], 0.016, Vector3(0, -0.025, 0.018), drawer)
 		if i == 0:
 			for k: int in 7:
 				ball(0.018, Vector3(-0.16 + 0.05 * k, -0.045, -0.1 - 0.05 * (k % 3)), ["#c9b67e r1", "#d2571e r1", "#e8e2d0 r1"][k % 3], drawer)
 		elif i == 1:
 			for k: int in 3:
 				ball(0.05, Vector3(-0.13 + 0.12 * k, -0.02, -0.14), ["#e8e2d0 r1", "#c9b67e r1", "#8fa392 r1"][k], drawer)
+		else:
+			for k: int in 8:
+				cylinder(0.012 + 0.002 * (k % 3), 0.003, Vector3(-0.16 + 0.045 * k, -0.062, -0.08 - 0.05 * (k % 3)), STEEL, drawer)
 		var is_out := [false]
 		var pull := handle("Open the drawer", Vector3(0.47, 0.17, 0.08), Vector3(0, 0, 0.03), func(_player: Player) -> void:
 			is_out[0] = not is_out[0]
 			sound("drawer_open" if is_out[0] else "drawer_close", drawer.position, -9.0)
-			turn_to(drawer, "position:z", 0.97 if is_out[0] else 0.69, 0.35)
-			if i == 2 and is_out[0]:
-				Captions.say(self, "It is empty. It has been dusted."), drawer)
+			turn_to(drawer, "position:z", 0.97 if is_out[0] else 0.69, 0.35), drawer)
 		pull.name = "Drawer%d" % i
 	# The vise
 	var jaw := pivot(Vector3(-0.95, 0.95, 0.66))
@@ -209,7 +210,7 @@ func put(pin: int, wheel_id: int) -> void:
 	_playing = 0.0
 	sound("moon_suits_gear", _place(pin + 1), -8.0, 1.0 if wheel_id < 0 else 1.5 - WHEELS[wheel_id] * 0.025)
 	if wheel_id >= 0 and _too_wide(pin):
-		Captions.say(self, "Too wide for there.")
+		Captions.say(self, "This wheel is too large for this pin.")
 	_show()
 
 
@@ -286,7 +287,7 @@ func play() -> void:
 	_turned = 0.0
 	_playing = LONG
 	_tune.play()
-	_station.say_hint("[Esc]  Leave it playing")
+	_station.say_hint("[Esc]  Leave")
 	MoonBase.enter(self, "suits_music")
 
 

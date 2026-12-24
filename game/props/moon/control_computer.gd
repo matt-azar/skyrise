@@ -1,10 +1,10 @@
 extends Prop
-## The station's computer. It fills the end of the room and knows a few things,
-## which it punches on a card for whoever presses the button.
+## The station's computer. It fills the end of the room. A button
+## makes it punch a card with a fact about the station.
 
 const CARDS: Array[Array] = [
-	["EARTHRISE.  LOOK SOUTH.", "BRING A CHAIR."], ["HEADCOUNT: 6.  PLATES: 7.", "CHECKED TWICE."], ["TWO PLUS TWO: 4.", "TIME TAKEN: 2.1 SECONDS."],
-	["LUNCH FOR ONE, IN THE GALLEY.", "SEE S.A. ABOUT THE LETTUCE."], ["WEIGHT ON THE EARTH: YOURS.", "WEIGHT HERE: A SIXTH OF IT."], ["THE SPARE KEY IS WHERE", "IT ALWAYS IS."],
+	["DISTANCE TO THE EARTH:", "244,000 MILES"], ["GRAVITY AT THIS STATION:", "ONE SIXTH OF THE EARTH'S"], ["ELEVATION OF THE SUN:", "11 DEGREES"],
+	["RADIO DELAY TO THE EARTH:", "1.3 SECONDS EACH WAY"], ["LENGTH OF A LUNAR DAY:", "29.5 EARTH DAYS"], ["DATE IN HOUSTON:", "SUNDAY, JULY 20, 1969"],
 ]
 const SLOT := Vector3(0.52, 1.0, 0.36)
 const THINKS := 2.6
@@ -39,10 +39,9 @@ func _ready() -> void:
 			box(Vector3(0.012, 0.05, 0.002), Vector3(0, 0.082, 0), "#dfe2dc r0.35", slot)
 		_reels.append(reel)
 	cylinder(0.028, 0.03, Vector3(0.7, 1.22, 0.35), "#d2571e r0.45").rotation.x = PI / 2.0
-	words("ASK", 0.022, Vector3(0.7, 1.275, 0.343), Color("2a2d2e"), "sign")
+	words("PRINT", 0.022, Vector3(0.7, 1.275, 0.343), Color("2a2d2e"), "sign")
 	words("STILLWATER COMPUTING MACHINE", 0.02, Vector3(0.44, 1.275, 0.343), Color("2a2d2e"), "sign")
-	words("be nice to it - Ed", 0.026, Vector3(0.36, 1.2, 0.343), Color("25356b"), "hand")
-	handle("Ask the computer something", Vector3(0.16, 0.18, 0.12), Vector3(0.7, 1.23, 0.36), func(_who: Player) -> void: ask()).name = "Ask"
+	handle("Print a card", Vector3(0.16, 0.18, 0.12), Vector3(0.7, 1.23, 0.36), func(_who: Player) -> void: ask()).name = "Ask"
 	box(Vector3(0.24, 0.012, 0.02), SLOT, "#101112 r0.5")
 	_card = pivot(SLOT + Vector3(0, 0, 0.02))
 	_card.rotation.x = 0.9
@@ -83,8 +82,7 @@ func ask() -> void:
 		asked += 1
 		_print.text = "%s\n%s" % card
 		_put(true)
-		sound("moon_control_card", SLOT)
-		Captions.say(self, "%s %s" % card))
+		sound("moon_control_card", SLOT))
 
 
 func _put(out: bool) -> void:

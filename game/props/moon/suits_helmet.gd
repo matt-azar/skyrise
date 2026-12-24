@@ -1,10 +1,9 @@
 class_name MoonSuitsHelmet
 extends MoonSuitsProp
 ## What it is like inside the suit: the helmet's rim, breathing, a fan, a small readout, a lamp,
-## a few words on the radio, and the wearer's own shadow on the ground. Nothing here runs out.
+## and the wearer's own shadow on the ground. Nothing here runs out.
 
 const LAMP := &"helmet_lamp"
-const LINES := "moon_suits/"
 const CALM := 4.6 # Seconds for one breath at rest, and after running.
 const HARD := 1.9
 const HIDDEN_ROOM := Vector3(0, -40, 0)
@@ -30,11 +29,8 @@ var _next := 1.0
 var _is_in := true
 var _light: SpotLight3D
 var _look := 0.0
-var _said: Array[String] = []
-var _queue: Array[String] = []
-var _wait := 0.0
-var _outside := 0.0
-var _hops := 0
+var _was_out := false
+var _knows_lamp := false # Reminded of it once, in the dark.
 var _figure: Node3D
 var _limbs: Array[Node3D] = [] # Arms, thighs and shins, left then right.
 var _stride := 0.0
@@ -50,7 +46,7 @@ func _ready() -> void:
 		var pad := InputEventJoypadButton.new()
 		pad.button_index = JOY_BUTTON_DPAD_UP
 		InputMap.action_add_event(LAMP, pad)
-	for id: String in ["breath_in_0", "breath_in_1", "breath_out_0", "breath_out_1", "latch", "click", "squelch"]:
+	for id: String in ["breath_in_0", "breath_in_1", "breath_out_0", "breath_out_1", "latch", "click"]:
 		_streams[id] = Sounds.stream("moon_suits_" + id)
 	_make_glass()
 	_make_figure()
@@ -79,10 +75,7 @@ func _listen() -> void:
 	_base.suited_changed.connect(_wear)
 	if _player != null:
 		_player.hopped.connect(func() -> void:
-			effort = minf(effort + 0.09, 1.0)
-			_hops += 1
-			if _hops == 14 and _base.suited and _base.is_outside():
-				_say(["hop"]))
+			effort = minf(effort + 0.09, 1.0))
 	if _base.suited:
 		_wear(true)
 
@@ -100,7 +93,6 @@ func _wear(on: bool) -> void:
 		_next = 1.2
 		_glass.show()
 	else:
-		_queue.clear()
 		_shine(false)
 
 
@@ -116,7 +108,7 @@ func _make_glass() -> void:
 	_panel = Control.new()
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_glass.add_child(_panel)
-	_air = _word(0, "AIR   PLENTY")
+	_air = _word(0, "SUIT  3.7 PSI")
 	_heat = _word(1, "")
 	_lamp_word = _word(2, "")
 	get_viewport().size_changed.connect(_shape_rim)
@@ -186,7 +178,9 @@ func _process(delta: float) -> void:
 	var speed := Vector2(_player.velocity.x, _player.velocity.z).length() if _player.station == null else 0.0
 	effort = move_toward(effort, 1.0 if speed > 3.5 else 0.0, delta * (0.05 if speed > 3.5 else 0.035))
 	_breathe(delta)
-	_talk(delta, out)
+	if out and not _was_out:
+		_player.hint_changed.emit("[Space]  Jump      [L]  Helmet lamp")
+	_was_out = out
 	_pose(delta, out, speed)
 	if is_lamp_on and not out:
 		_shine(false)
@@ -229,8 +223,9 @@ func _read(out: bool) -> void:
 	else:
 		var sunny := in_sunshine()
 		_heat.text = "OUT   %s F" % ("+214" if sunny else "-243")
-		if not sunny and not is_lamp_on and "dark" not in _said and _base.daylight < 0.05:
-			_say(["dark"])
+		if not sunny and not is_lamp_on and not _knows_lamp and _base.daylight < 0.05 and _player.station == null:
+			_knows_lamp = true
+			_player.hint_changed.emit("[L]  Helmet lamp")
 	_lamp_word.text = "LAMP  ON" if is_lamp_on else "LAMP  [L]"
 	_lamp_word.visible = out
 
@@ -245,6 +240,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _shine(on: bool) -> void:
 	is_lamp_on = on
+	_knows_lamp = _knows_lamp or on
 	if on and not is_instance_valid(_light):
 		_light = SpotLight3D.new()
 		_light.position = Vector3(0.14, 0.12, 0.0)
@@ -258,43 +254,6 @@ func _shine(on: bool) -> void:
 	if is_instance_valid(_light):
 		_light.visible = on
 	_look = 0.0
-
-
-# The radio
-
-func _say(lines: Array[String]) -> void:
-	if lines[0] in _said:
-		return
-	_said.append_array(lines)
-	_queue.append_array(lines)
-
-
-func _talk(delta: float, out: bool) -> void:
-	if out:
-		if _outside == 0.0:
-			_player.hint_changed.emit("[Space]  Hop      [L]  Helmet lamp")
-		_outside += delta
-		if _outside > 7.0 and "porch_1" not in _said:
-			_wait = 0.0
-			_say(["porch_1", "porch_2", "porch_3"])
-		if _outside > 420.0:
-			_say(["late"])
-	_wait -= delta
-	if _queue.is_empty() or _wait > 0.0 or _player.station != null:
-		return
-	var line: String = _queue.pop_front()
-	var words := Voice.text_of(LINES + line)
-	var path := Voice.RECORDINGS + LINES + line + ".ogg"
-	var long := 1.2 + words.length() * 0.06
-	_play("squelch", _breath)
-	_next = 0.9
-	if ResourceLoader.exists(path):
-		_radio.stream = load(path) as AudioStream
-		_radio.pitch_scale = 1.0
-		_radio.play()
-		long = _radio.stream.get_length()
-	Captions.say(self, words, long + 0.5)
-	_wait = long + 0.7
 
 
 # The shadow
@@ -346,8 +305,8 @@ func _pose(delta: float, out: bool, speed: float) -> void:
 
 
 func capture() -> Dictionary:
-	return {"said": _said}
+	return {"knows_lamp": _knows_lamp}
 
 
 func restore(state: Dictionary) -> void:
-	_said.assign(state.get("said", []))
+	_knows_lamp = bool(state.get("knows_lamp", false))

@@ -43,8 +43,8 @@ func _ready() -> void:
 		var hole: Array = HOLES[i]
 		var label := sign_words(str(hole[3]), 0.07, _on_board(hole[0] + hole[2] + 0.075, hole[1], 0.018), Color("4f6256"))
 		label.basis = Basis(Vector3.UP, PI) * Basis(Vector3.RIGHT, -LEAN)
-	tape("STAND BEHIND THE LINE. IT IS NOT MUCH OF A HANDICAP.", 0.016, Vector3(0, 0.45, 0.385))
-	_post = station("Toss the bags", _hint, Vector3(0.5, 0.35, 0.42), Vector3(0, 0.5, 0.22), Vector3(0, 1.55, 0.35), Vector3(0, 0.80, 4.4))
+	tape("STAND BEHIND THE LINE", 0.016, Vector3(0, 0.45, 0.385))
+	_post = station("Toss the bean bags", _hint, Vector3(0.5, 0.35, 0.42), Vector3(0, 0.5, 0.22), Vector3(0, 1.55, 0.35), Vector3(0, 0.80, 4.4))
 	_post.began.connect(_begin)
 	_post.finished.connect(func() -> void: _dots.hide())
 	_total = words("", 0.10, Vector3(0, 1.32, 4.62), PALE, "sign")

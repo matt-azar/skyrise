@@ -6,7 +6,6 @@ const FOOD := preload("res://game/props/moon/living_food.gd")
 const ACROSS := 4
 const LEVELS: Array[float] = [0.52, 1.12]
 const TALL: Array[float] = [0.2, 0.45, 0.75, 1.0]
-const TASTES: Array[String] = ["Crisp. The first loud thing you've eaten here.", "Lettuce. It has never seen the sun, or a rabbit.", "It tastes of water that has been around a few times."]
 
 ## How far along each of the eight is, 0 to 3.
 var grown: Array[int] = [3, 2, 3, 1, 2, 3, 0, 2]
@@ -19,7 +18,6 @@ var _tubes: Array[MeshInstance3D] = []
 var _drops: MoonLivingDrops
 var _bottle: Node3D
 var _water: Interactable
-var _picked := 0
 
 
 func _ready() -> void:
@@ -40,7 +38,7 @@ func _ready() -> void:
 	for level: float in LEVELS:
 		_tubes.append(box(Vector3(1.36, 0.02, 0.05), Vector3(0, level + 0.445, 0.0), "#ffe4f0 g2.2"))
 		_tubes.append(box(Vector3(1.36, 0.02, 0.05), Vector3(0, level + 0.445, 0.14), "#ffe4f0 g2.2"))
-	handle("Switch the lamps", Vector3(0.09, 0.09, 0.05), Vector3(0.64, 1.63, 0.2), func(_player: Player) -> void:
+	handle("Switch the lamp", Vector3(0.09, 0.09, 0.05), Vector3(0.64, 1.63, 0.2), func(_player: Player) -> void:
 		lamp_on = not lamp_on
 		sound("click", Vector3(0.64, 1.63, 0.2), -8.0)
 		_show())
@@ -93,13 +91,10 @@ func _spot(i: int) -> Vector3:
 
 func _pick(i: int, player: Player) -> void:
 	if grown[i] < 2:
-		Captions.say(self, "Too small yet. It wants water, and to be left alone.")
 		return
 	grown[i] = 0
 	sound("moon_living_snip", _spot(i), -6.0)
-	var lines: Array[String] = [TASTES[_picked % TASTES.size()]]
-	_picked += 1
-	Hands.of(player).take(FOOD.new("lettuce", FOOD.Kind.LEAF, "Lettuce", "#86b043", lines))
+	Hands.of(player).take(FOOD.new("lettuce", FOOD.Kind.LEAF, "Lettuce", "#86b043"))
 	MoonBase.enter(self, "lettuce")
 	_show()
 
@@ -132,12 +127,11 @@ func _on_water() -> void:
 	back.tween_property(_bottle, "position", home, 0.5).set_trans(Tween.TRANS_SINE)
 	back.parallel().tween_property(_bottle, "rotation:z", 0.0, 0.5)
 	MoonLivingKit.allow(_water, true)
-	Captions.say(self, "The water sits on the leaves in beads. Now leave them be." if lamp_on else "Watered. They'd like the lamp on, too.")
 
 
 func _show() -> void:
 	for i: int in _heads.size():
 		_heads[i].scale = Vector3.ONE * TALL[grown[i]] * 1.18
-		_uses[i].prompt = "Pick a lettuce" if grown[i] >= 2 else "Look at the seedling"
+		MoonLivingKit.allow(_uses[i], grown[i] >= 2)
 	for tube_light: MeshInstance3D in _tubes:
 		tube_light.visible = lamp_on

@@ -1,7 +1,7 @@
 class_name MoonLabSeismograph
 extends Prop
 ## A drum of paper with a pen on it. The pen draws whatever shakes the ground: other parts' "thump" news,
-## the player's own landings, and something very small and far down, every two minutes to the second.
+## the player's own landings, and one faint mark every three turns.
 ##
 ## The trace follows only from the list of shakes, so the pen catches up when somebody comes to look.
 
@@ -11,9 +11,8 @@ const TURN := 40.0 # Seconds for a turn.
 const LINES := 14 # Turns before the sheet is full.
 const SHEET := TURN * LINES
 const GAP := HIGH / float(LINES + 1)
-const QUAKE_EVERY := 3.0 * TURN # So they stand in a column, which nothing natural would do.
-const QUAKE_AT := 9.0
-const KNOCKS := 7
+const FAINT_EVERY := 3.0 * TURN # So they stand in a column.
+const FAINT_AT := 9.0
 const RADIUS := 0.155
 const LONG := 0.74
 const PEN_TURN := 0.55 # Where around the drum the pen touches: at the front, high up.
@@ -74,7 +73,6 @@ func _ready() -> void:
 	words("GROUND MOTION     INSTRUMENTS, 60 M SOUTH", 0.022, Vector3(0, 0.81, 0.105), Color("2a2d2e"), "sign").rotation.x = -0.3
 	var close := station("Look at the paper", "[Esc]  Step back", Vector3(0.8, 0.36, 0.4), Vector3(0, 1.0, -0.06), Vector3(0, 1.42, 0.36), Vector3(0, 1.04, 0.0))
 	close.field_of_view = 58.0
-	close.began.connect(_read)
 	var stamp := handle("Hit the desk", Vector3(1.4, 0.06, 0.2), Vector3(0, 0.76, 0.26), func(_who: Player) -> void:
 		sound("thud", Vector3(0, 0.8, 0.2), -6.0)
 		_shake(Vector3(-14, 0, 62) + MoonBase.middle + Vector3(9, 0, 0), 0.32))
@@ -179,9 +177,9 @@ func _draw(column: int, active: Array) -> void:
 		var since := when - shake.x
 		if since >= 0.0 and since < shake.z * 1.6:
 			amount += shake.y * exp(-3.2 * since / shake.z) * minf(1.0, 0.4 + since * 4.0)
-	var quake := fposmod(when - QUAKE_AT, QUAKE_EVERY)
-	if quake < KNOCKS * 0.9:
-		amount += 6.5 * exp(-9.0 * fmod(quake, 0.9))
+	var faint := fposmod(when - FAINT_AT, FAINT_EVERY)
+	if faint < 2.0:
+		amount += 2.2 * exp(-3.0 * faint)
 	var line := (column / WIDE) % LINES
 	var middle := (line + 1 + float(column % WIDE) / WIDE) * GAP - GAP * 0.5
 	var up := amount * (0.25 + 0.75 * _dice(column * 2))
@@ -195,17 +193,6 @@ func _draw(column: int, active: Array) -> void:
 
 static func _dice(n: int) -> float:
 	return fposmod(sin(n * 12.9898) * 43758.5453, 1.0)
-
-
-func _read() -> void:
-	var recent := shakes.filter(func(shake: Vector3) -> bool: return shake.y > 1.5 and time - shake.x < 30.0)
-	if not recent.is_empty():
-		var last := recent.back() as Vector3
-		Captions.say(self, "%s That was %d seconds ago." % ["A big one, still ringing." if last.y > 12.0 else "A small bump.", maxi(roundi(time - last.x), 1)])
-	elif time > QUAKE_AT + QUAKE_EVERY:
-		Captions.say(self, "Quiet. Except those little ones, seven at a time, always in the same column.")
-	else:
-		Captions.say(self, "Quiet. Try jumping.")
 
 
 ## How far the pen is swinging right now, for tests.

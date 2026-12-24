@@ -10,7 +10,7 @@ extends RefCounted
 const G := MoonBase.GRAVITY
 const PUSH := 4.3 # Full thrust, in meters a second each second.
 const HOVER_SECONDS := 240.0 # A full tank, standing still.
-const RESERVE := 45.0 # Seconds more on what Ed doesn't mention.
+const RESERVE := 45.0 # Seconds more on the reserve tank.
 const LOW := 15.0 # Percent
 const TILT := 0.52 # As far as the assist leans, in radians.
 const HAND_TILT := 1.0
@@ -141,14 +141,14 @@ func _assisted(delta: float, above: float, empty: bool) -> void:
 		wanted = front * Vector3(-stick.x, 0, stick.y) * most
 		if absf(lift) > 0.05:
 			climb = clampf(climb + lift * delta * (2.4 if signf(lift) == signf(climb) else 5.0), -safe_sink(above) * 1.9, 7.0)
-			if signf(lift) > 0.0 and climb < 0.0 and climb > -0.25:
+			if signf(lift) > 0.0 and climb < 0.0 and climb > -0.1:
 				climb = 0.0
 		else:
 			if climb > 0.0: # Going down is held, going up eases off into a hover.
 				climb = maxf(climb - (0.3 + climb * 0.4) * delta, 0.0)
 			climb = maxf(climb, -safe_sink(above)) # She won't be dropped by somebody who looked away.
 		up = climb
-	if empty: # Out of everything but good manners.
+	if empty: # It can only come down.
 		up = -safe_sink(above) * 1.4
 	var pull := ((wanted - flat) * 0.7).limit_length(G * tan(TILT) + NUDGE)
 	var rise := clampf((up - speed.y) * 1.6, -G * 0.9, PUSH - G)

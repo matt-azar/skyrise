@@ -84,8 +84,7 @@ func _press() -> void:
 				who.rumble = 0.012
 				# The player's own tween, so it goes when they do.
 				who.create_tween().tween_property(who, ^"rumble", 0.0, 0.5)
-		MoonBase.enter(self, "thumper")
-		Captions.say(self, "It comes up through the boots. The drum in the laboratory has it now."))
+		MoonBase.enter(self, "thumper"))
 	# It bounces, slowly.
 	tween.tween_property(_weight, ^"position:y", LOW + 0.22, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(_weight, ^"position:y", LOW, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -96,7 +95,7 @@ func _set_up(now: bool) -> void:
 	is_up = now
 	_is_busy = false
 	_weight.position.y = HIGH if now else LOW
-	_handle.prompt = "Let it go" if now else "Raise the weight"
+	_handle.prompt = "Release the weight" if now else "Raise the weight"
 
 
 func capture() -> Variant:

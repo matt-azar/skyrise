@@ -149,20 +149,20 @@ def sketch_map():
     x0, y0 = px(-18, -12)
     x1, y1 = px(18, 10)
     pen.rounded_rectangle([x0 * 2, y0 * 2, x1 * 2, y1 * 2], 10, outline=ink, width=7)
-    note(-15, -8, "HOME", 44)
+    note(-16, -7, "Station", 38)
     note(12, 128, "Supper Hill", 62)
-    note(-210, -238, "the long canyon", 66)
+    note(-210, -238, "Quarrel Canyon", 66)
     note(-84, 32, "Katydid", 48)
     note(104, 44, "Prospector", 48)
-    note(118, 96, "never any sun\nin here", 52)
+    note(118, 96, "the Well", 52)
     note(46, -118, "House Rock", 52)
     # Hints. They must agree with ROCKS in tools/floors/moon_lab.py.
-    for x, z, r, tx, tz, text in ((186, -30, 22, 112, -76, "something WHITE\non this rim"), (61, 24, 11, 30, 2, "orange?? (tired?)"),
-            (147, 74, 12, 172, 58, "HEAVY.\ntake a lamp"), (44, -189, 16, 66, -204, "black & shiny,\nat the bottom"),
-            (66, -93, 9, 84, -88, "green one"), (-28, 116, 14, -118, 86, "bubbles!"), (-203, -62, 18, -236, -40, "tracks? not ours"), (141, -118, 13, 158, -112, "do NOT tell Theo")):
+    for x, z, r, tx, tz, text in ((186, -30, 22, 112, -76, "white rock,\non the rim"), (61, 24, 11, 30, 2, "orange soil"),
+            (147, 74, 12, 172, 58, "heavy brown rock,\nbring a lamp"), (44, -189, 16, 66, -204, "shiny black rock,\non the canyon floor"),
+            (66, -93, 9, 84, -88, "green rock"), (-28, 116, 14, -118, 86, "rock with holes"), (-203, -62, 18, -236, -40, "rock with one\nflat side"), (141, -118, 13, 158, -112, "pale rock,\ngreen grains")):
         ring(x, z, r)
         note(tx, tz, text, 50, red)
-    note(-250, 222, "I. Calloway.  14 kinds so far. I marked the\neasy ones. For the rest you will just have to walk.", 58)
+    note(-250, 222, "I. Calloway, July 1969. The red circles are rocks\nto collect. The field guide lists all fourteen kinds.", 58)
     pen = ImageDraw.Draw(sheet)
     pen.line([(1880, 240), (1880, 90)], fill=ink, width=8)
     pen.line([(1850, 135), (1880, 85), (1910, 135)], fill=ink, width=8, joint="curve")
@@ -222,25 +222,25 @@ def boards():
     yellow, pink, blue, white = "#efd98a", "#eba79b", "#a9cfe0", "#e9ece4"
     # Dr. Calloway's: what the Moon may be like inside, and why it rings.
     c = Chalk(1)
-    c.text(90, 50, "WHY DOES IT RING?", 110, yellow)
+    c.text(90, 50, "SEISMIC SIGNALS", 110, yellow)
     c.arc(560, 650, 400, 400, 0, 361, width=11)
     c.arc(560, 650, 366, 366, 0, 361, width=5)
     c.arc(560, 650, 120, 120, 0, 361, color=pink, width=7)
-    c.text(500, 612, "warm?", 66, pink)
-    c.text(360, 320, "dry. cracked. cold.", 66)
+    c.text(500, 612, "core", 66, pink)
+    c.text(388, 330, "dry, fractured rock", 50)
     c.line([(560, 250), (640, 470), (820, 560), (926, 780)], blue, 6)
     c.line([(560, 250), (380, 560), (420, 830), (640, 1016)], blue, 6)
-    c.text(620, 180, "thump", 62, blue)
+    c.text(620, 180, "impact", 62, blue)
     xs = np.linspace(1080, 1960, 260)
     c.line([(x, 420 + 130 * math.exp(-(x - 1100) / 330) * math.sin((x - 1080) * 0.33) * (x > 1100)) for x in xs], white, 5, 0.6)
-    c.text(1080, 220, "Here: still going after 50 minutes", 66)
+    c.text(1080, 220, "Moon: 50 minutes", 66)
     c.line([(x, 720 + 130 * math.exp(-(x - 1100) / 40) * math.sin((x - 1080) * 0.33) * (x > 1100)) for x in xs], white, 5, 0.6)
-    c.text(1080, 590, "Texas: over in 1", 66)
-    c.text(1080, 880, "No water to swallow it.\nThe whole place is a bell.", 74, yellow)
+    c.text(1080, 590, "Earth: 1 minute", 66)
+    c.text(1080, 880, "There is no water in the\nrock to absorb the waves.", 74, yellow)
     c.finish("chalk_ring")
     # Theo Lamb's: how far a golf ball goes.
     c = Chalk(2)
-    c.text(90, 50, "GOLF, by T. Lamb", 110, yellow)
+    c.text(90, 50, "RANGE OF A GOLF BALL", 110, yellow)
     c.line([(120, 900), (1940, 900)], white, 8)
     c.line([(200 + 1500 * t, 900 - 4 * 480 * t * (1 - t)) for t in np.linspace(0, 1, 60)], pink, 7)
     c.line([(200 + 250 * t, 900 - 4 * 80 * t * (1 - t)) for t in np.linspace(0, 1, 20)], blue, 7)
@@ -248,14 +248,14 @@ def boards():
     c.line([(200, 668), (196, 790), (150, 896)], white, 6)
     c.line([(196, 790), (240, 896)], white, 6)
     c.line([(198, 700), (262, 740), (330, 880)], white, 6)
-    c.text(300, 930, "Houston", 70, blue)
-    c.text(1480, 930, "HERE", 90, pink)
-    c.text(760, 180, "R = v² sin 2a / g      g is 1/6\nso everything is 6 x as far", 84)
-    c.text(640, 600, "no air: no slice, no hook,\nno excuses", 80, yellow)
+    c.text(300, 930, "Earth", 70, blue)
+    c.text(1480, 930, "Moon", 90, pink)
+    c.text(760, 180, "R = v² sin 2a / g      ", 84)
+    c.text(500, 600, "The Moon has 1/6 the gravity,\nso the range is 6 times as far.", 80, yellow)
     c.finish("chalk_golf")
     # Everybody's: tonight.
     c = Chalk(3)
-    c.text(90, 50, "TONIGHT", 120, yellow)
+    c.text(90, 50, "JULY 20", 120, yellow)
     c.line([(100, 860), (520, 780), (900, 560), (1200, 540), (1500, 700), (1950, 820)], white, 9)
     c.arc(1420, 330, 110, 110, 0, 361, color=blue, width=9)
     c.arc(1400, 310, 60, 40, 20, 200, color=blue, width=6)
@@ -263,10 +263,9 @@ def boards():
     for i in range(7): # Seven chairs.
         x = 850 + i * 54
         y = 560 - 14 * math.sin(i / 6 * math.pi)
-        c.line([(x, y - 60), (x + 4, y - 24), (x + 32, y - 24), (x + 34, y)], pink if i < 6 else white, 6, 0.5)
-        c.line([(x + 4, y - 24), (x, y)], pink if i < 6 else white, 6, 0.5)
-    c.text(120, 250, "9:30  boots on\n10:00  up the hill\nthermos: Sam\nblanket: Peg", 78)
-    c.text(860, 900, "back by supper", 92, yellow)
+        c.line([(x, y - 60), (x + 4, y - 24), (x + 32, y - 24), (x + 34, y)], pink, 6, 0.5)
+        c.line([(x + 4, y - 24), (x, y)], pink, 6, 0.5)
+    c.text(120, 250, "9:00  Suit up.\n9:30  Leave for Supper Hill.", 78)
     c.finish("chalk_tonight")
 
 

@@ -82,8 +82,7 @@ def plot():
 			at = (x - wide / 2, z - 90)
 		draw.text(at, name, font=face, fill=(42, 45, 46), stroke_width=5, stroke_fill=(226, 224, 207))
 	hand = font("hand", 54)
-	draw.text((1310, 330), "canyon. NOT a shortcut. - Ed", font=hand, fill=(168, 48, 40))
-	draw.text((size / 2 + 170, 1790), "best seats in the house", font=hand, fill=(37, 53, 107))
+	draw.text((1310, 330), "Canyon", font=hand, fill=(37, 53, 107))
 	image.resize((1024, 1024), Image.LANCZOS).save(OUT / "plot.webp", quality=90)
 	x, z = np.meshgrid(np.arange(1025) - 512, np.arange(1025) - 512)
 	r = np.hypot(x, z) + 1

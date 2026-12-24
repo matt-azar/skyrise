@@ -1,12 +1,12 @@
 extends Prop
-## The record player in its walnut cabinet. Four records about the Moon, all older than anybody here.
+## The record player in its walnut cabinet. Four records about the Moon.
 ## The cabinet is in the data.
 
 const RECORDS: Array[Array] = [ # file, title, who, sleeve, label
 	["silvery", "By the Light of the Silvery Moon", "Ada Jones, 1912", "#27406e", "#c8a24a"],
 	["alabama", "Alabama Moon", "Hawaiian Trio, 1920", "#c8602c", "#e8dcc0"],
 	["bright", "Bright Moon Waltz", "Ferera and Franchini, 1920", "#4a6a4a", "#d8c890"],
-	["hello", "Good-Bye Sunshine, Hello Moon!", "Helen Clark, 1920", "#8a2f2a", "#e2b84a"],
+	["winks", "Moon Winks", "Arthur Pryor's Band, 1908", "#8a2f2a", "#e2b84a"],
 ]
 const PLATTER := Vector3(-0.2, 0.845, 0.0)
 const ARM := Vector3(0.05, 0.875, -0.13)
@@ -104,7 +104,6 @@ func put_on(which: int) -> void:
 	var down := create_tween()
 	down.tween_property(_disc, "position:y", PLATTER.y, 0.8).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN) # It floats down.
 	down.tween_callback(start)
-	Captions.say(self, "\"%s.\" %s." % [String(RECORDS[which][1]).trim_suffix("!"), RECORDS[which][2]])
 
 
 func start() -> void:

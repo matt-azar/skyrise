@@ -36,7 +36,9 @@ save("loop_moon_control_room", seamless(hum + clicks, 1.0), 0.35)
 grind = lambda f: sum(sine(f * k, 4.0, k) / k for k in (1, 2, 3, 5)) * (1 + 0.25 * sine(7, 4.0)) + band(noise(4.0), 200, 1600) * 0.5
 save("loop_moon_control_servo", seamless(band(grind(74), 50, 1800), 0.6), 0.4)
 save("loop_moon_control_turret", seamless(band(grind(41), 30, 900) + mix(4.0, *[(i * 0.25, ring(240, WOOD, 0.1), 0.6) for i in range(16)]), 0.6), 0.4)
-# The answer's two notes, and the computer thinking about it.
+# The time signal: a tick each second but the last, and a longer tone on the minute.
+save("moon_control_time", mix(60.0, *[(i, shape(sine(1000, 0.8 if i == 0 else 0.012), 0.001, 0.004), 1.0) for i in range(59)]), 0.3)
+# A tone, and the computer working.
 save("moon_control_tone", mix(0.5, (0, shape(sine(1050, 0.22), 0.004, 0.01), 1.0)), 0.3)
 save("moon_control_think", mix(2.6, *[(dice.uniform(0, 2.3), decay(band(noise(0.03), 900, 5000), 0.012), dice.uniform(0.3, 1)) for _ in range(70)], (0.2, shape(band(noise(1.9), 700, 2400), 0.3, 0.5), 0.12)), 0.45)
 save("moon_control_card", mix(0.5, (0, shape(band(noise(0.22), 1200, 7000), 0.02, 0.1), 0.6), (0.2, ring(700, WOOD, 0.1), 0.6)), 0.45)

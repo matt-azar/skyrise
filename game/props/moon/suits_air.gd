@@ -1,6 +1,6 @@
 extends MoonSuitsWorks
 ## The air plant in the middle of the works: a slow fan under glass, and ribbons at the
-## outlets that say it is working. Somebody chose the ribbons.
+## outlets that show it is working.
 
 const RIBBON := 7 # Pieces in each
 
@@ -37,8 +37,6 @@ func _ready() -> void:
 				at = Vector3(0, -0.05, 0)
 			_ribbons.append(pieces)
 	_hum = loop("loop_moon_suits_air", Vector3(0, 1.4, 0), -13.0, 10.0)
-	handle("Listen to it", Vector3(0.5, 0.2, 0.1), Vector3(0, 0.64, 0.57), func(_player: Player) -> void:
-		Captions.say(self, "It hums in G. Almost." if is_live(MoonSuitsBoard.AIR) else "Nothing. You notice how much you'd got used to it."))
 	join()
 
 

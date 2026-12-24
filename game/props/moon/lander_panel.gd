@@ -37,7 +37,7 @@ func build() -> void:
 	_lamp(&"alarm", "ALARM", Vector3(-0.015, 0.535, 0.012), Vector2(0.09, 0.05), Color("ff5a30"))
 	_lamp(&"tilt", "TILT", Vector3(0.085, 0.535, 0.012), Vector2(0.09, 0.05), Color("ffb040"))
 	_lamp(&"sink", "SINK RATE", Vector3(0.185, 0.535, 0.012), Vector2(0.09, 0.05), Color("ffb040"))
-	_lamp(&"edge", "NO MAP", Vector3(0.285, 0.535, 0.012), Vector2(0.09, 0.05), Color("ffb040"))
+	_lamp(&"edge", "LIMIT", Vector3(0.285, 0.535, 0.012), Vector2(0.09, 0.05), Color("ffb040"))
 	_tape("tape_altitude", "ALT FEET", Vector3(-0.275, 0.33, 0.006))
 	_tape("tape_rate", "FT/SEC", Vector3(-0.175, 0.33, 0.006))
 	_make_ball(Vector3(0.0, 0.345, 0.0))
@@ -85,9 +85,9 @@ func build() -> void:
 	_clock = _words("0:00:00", 0.034, Vector3(0.205, -0.086, 0.012), Color("ffcf8a"), "terminal")
 	_words("SINCE LIFTOFF", 0.013, Vector3(0.205, -0.122, 0.006), INK, "sign")
 	_mode = _words("HOVER ASSIST", 0.022, Vector3(0.205, -0.165, 0.008), GREEN, "sign")
-	# Ed's label, and the landing log on its clip
+	# The alarm label, and the landing log on its clip
 	_box(Vector3(0.24, 0.03, 0.002), Vector3(0.205, -0.212, 0.004), "#d8b23a r0.6")
-	_words("1202 = IT'S BUSY. SO ARE YOU.  E.P.", 0.0125, Vector3(0.205, -0.212, 0.007), Color("1d1c18"), "typed")
+	_words("ALARM 1201 OR 1202: CONTINUE LANDING", 0.0112, Vector3(0.205, -0.212, 0.007), Color("1d1c18"), "typed")
 	_box(Vector3(0.64, 0.335, 0.004), Vector3(0, -0.42, 0.004), "#e8e2d0 r0.9")
 	_box(Vector3(0.12, 0.03, 0.02), Vector3(0, -0.258, 0.008), "#aab0b2 r0.35 m0.6")
 	_paper = _words("", 0.0245, Vector3(-0.305, -0.425, 0.008), Color("23262a"), "terminal")

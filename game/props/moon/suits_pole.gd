@@ -1,12 +1,12 @@
 class_name MoonSuitsPole
 extends MoonSuitsProp
 ## A pole to hop beside. The orange ring stays at the best anybody's feet have done.
-## From the ground two meters is all there is. The porch is right there, though.
+## A jump from the ground reaches two meters, and one from the porch goes higher.
 
 const REACH := 2.1
 const TOP := 4.45
 const FOOT := 0.3048
-const MARKS: Array[Array] = [["LIONEL", 0.55], ["SAM", 1.32], ["PEG", 1.66], ["IRIS", 1.98], ["THEO (OFF THE RAIL)", 2.62], ["IVY", 4.18]]
+const MARKS: Array[Array] = [["LIONEL", 0.55], ["SAM", 1.32], ["PEG", 1.66], ["IRIS", 1.98], ["THEO", 2.62]]
 
 var best := 0.0
 
@@ -64,14 +64,13 @@ func _physics_process(_delta: float) -> void:
 func _told() -> void:
 	_said = 0.0
 	sound("moon_suits_bell", Vector3(0, best, 0), -8.0)
-	Captions.say(self, "%d feet %d inches." % [floori(best / FOOT), floori(fposmod(best / FOOT, 1.0) * 12.0)])
 	if best > 2.2:
 		MoonBase.enter(self, "suits_hop")
 
 
 func _show() -> void:
 	_ring.position.y = maxf(best, 0.12)
-	_label.text = "YOU  %d'%d\"" % [floori(best / FOOT), floori(fposmod(best / FOOT, 1.0) * 12.0)] if best > 0.0 else "HOP"
+	_label.text = "YOU  %d'%d\"" % [floori(best / FOOT), floori(fposmod(best / FOOT, 1.0) * 12.0)] if best > 0.0 else "YOU"
 
 
 func capture() -> float:

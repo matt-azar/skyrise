@@ -1,10 +1,10 @@
 class_name MoonSurfaceHill
 extends Prop
-## Seven folding chairs on Supper Hill, facing the Earth. Six belong to somebody.
-## Sit in the seventh for a little while and the sun goes down, the stars wheel, the Earth
-## sets, and in the dark she rises again. Standing up brings everything back.
+## Seven folding chairs on Supper Hill, facing the Earth.
+## Sit in any of them for a little while and the sun goes down, the stars wheel, the Earth
+## sets, and in the dark it rises again. Standing up brings everything back.
 ##
-## Nothing here is lasting but the footprints: `_exit_tree`, `stop` and the end all go through `_set_sky`.
+## Nothing here is lasting but the count in memory: `_exit_tree`, `stop` and the end all go through `_set_sky`.
 
 signal ended
 
@@ -24,17 +24,12 @@ const DAY: Dictionary[String, float] = {
 	"dusk": -100000.0, "sun": 1.0, "low": 0.0, "high": HEIGHT, "size": USUAL, "full": 0.0,
 	"turn": 0.0, "wheel": 0.0, "blue": 0.0, "stars": 0.0,
 }
-const LINES: Array[Array] = [[45.0, "here"], [53.5, "all"], [59.5, "hush"], [70.0, "glad"], [88.0, "supper"]]
-const WEB: Array[Array] = [
-	["#3f6f5a r0.8", "#e8e2d0 r0.8"], ["#c89a34 r0.8", "#e8e2d0 r0.8"], ["#6a7076 r0.8", "#c9cdd0 r0.8"], ["#d2571e r0.8", "#e8e2d0 r0.8"],
-	["#6f7a3a r0.8", "#e8e2d0 r0.8"], ["#a84e2a r0.8", "#c89a34 r0.8"], ["#e8e2d0 r0.8", "#d2571e r0.8"],
-]
-const NAMES: Array[String] = ["BRANDYWINE", "CALLOWAY", "POKORNY", "SORRELL", "ACHTERBERG", "LAMB", "IVY"]
+const LINES: Array[Array] = [[49.0, "rise"]]
+const WEBBING := ["#3f6f5a r0.8", "#e8e2d0 r0.8"]
 const SILVER := "#b9bec0 r0.3 m0.6"
 
 var time := -1.0 ## Seconds into the Earthrise, or -1.
 var seats: Array[Seat] = []
-var card: Document
 
 var _now: Dictionary[String, float] = DAY.duplicate()
 var _waited := 0.0
@@ -79,6 +74,11 @@ func _ready() -> void:
 	MoonSurfaceKit.arrive(self, 7.0, func() -> void: MoonBase.enter(self, "hill"))
 	MoonBase.outdoors(self)
 	set_process(false)
+	var pictures := station("", "", Vector3.ONE * 0.01, Vector3.ZERO, Vector3.UP, Vector3.BACK)
+	pictures.name = "Pictures"
+	pictures.enabled = false
+	pictures.collision_layer = 0
+	pictures.set_meta(&"inside", true) # Nobody has to be able to reach it.
 
 
 func _chair(i: int) -> void:
@@ -87,56 +87,18 @@ func _chair(i: int) -> void:
 	var holder := pivot(at)
 	holder.rotation.y = -deg_to_rad((i - 3) * APART)
 	var shape := MoonSurfaceShape.new()
-	MoonSurfaceKit.folding_chair(shape, WEB[i][0], WEB[i][1])
-	shape.box(Vector3(0.36, 0.075, 0.006), Vector3(0, 0.84, -0.354), "#e8e2d0 r0.9", Vector3(-17, 0, 0))
-	match i: # What each of them left. It lies on the arms, the back and the ground, so anyone can sit.
-		0: # A blanket, folded square, and an order book
-			shape.rounded(Vector3(0.5, 0.05, 0.13), 0.02, Vector3(0, 0.93, -0.37), "#39465a r0.95")
-			shape.rounded(Vector3(0.5, 0.36, 0.035), 0.015, Vector3(0, 0.75, -0.42), "#39465a r0.95", Vector3(-10, 0, 0))
-			shape.box(Vector3(0.5, 0.03, 0.037), Vector3(0, 0.66, -0.437), "#d8d2c0 r0.95", Vector3(-10, 0, 0))
-			shape.rounded(Vector3(0.13, 0.02, 0.18), 0.006, Vector3(0.42, 0.01, 0.1), "#26302b r0.7", Vector3(0, 20, 0))
-		1: # A hammer, and one more sample
-			shape.tube([Vector3(0.42, 0.02, 0.25), Vector3(0.47, 0.03, -0.06)], 0.014, "#8a5a34 r0.7")
-			shape.rounded(Vector3(0.15, 0.035, 0.03), 0.01, Vector3(0.47, 0.035, -0.07), SILVER, Vector3(0, 8, 0))
-			shape.ball(Vector3(0.14, 0.1, 0.12), Vector3(-0.42, 0.05, 0.1), "#5b5852 r1", Vector3(0, 30, 10), 7)
-			shape.ball(Vector3(0.08, 0.06, 0.07), Vector3(-0.44, 0.03, 0.24), "#77736b r1", Vector3(20, 0, 10), 6)
-		2: # The leg he mended, and tape
-			shape.cylinder(0.02, 0.09, Vector3(0.27, 0.19, 0.06), "#d9d9d2 r0.6", Vector3(-47, 0, 0))
-			shape.lathe([Vector2(0.035, -0.02), Vector2(0.06, -0.02), Vector2(0.06, 0.02), Vector2(0.035, 0.02)], Vector3(0.29, 0.69, 0.05), "#d9d9d2 r0.5")
-			shape.rounded(Vector3(0.36, 0.17, 0.18), 0.02, Vector3(-0.52, 0.085, 0), "#4f6256 r0.5")
-			shape.tube([Vector3(-0.62, 0.17, 0), Vector3(-0.6, 0.22, 0), Vector3(-0.44, 0.22, 0), Vector3(-0.42, 0.17, 0)], 0.01, SILVER)
-		3: # Headphones over the back
-			shape.tube([Vector3(0.12, 0.8, -0.27), Vector3(0.13, 0.95, -0.34), Vector3(0.16, 0.97, -0.38), Vector3(0.19, 0.95, -0.41), Vector3(0.2, 0.78, -0.42)], 0.01, "#26292b r0.6")
-			shape.cylinder(0.045, 0.03, Vector3(0.12, 0.78, -0.255), "#26292b r0.6", Vector3(73, 0, 0))
-		4: # Lettuce, in a pot. It came too
-			shape.lathe([Vector2(0.055, 0), Vector2(0.08, 0.13), Vector2(0.09, 0.13), Vector2(0.09, 0.15), Vector2(0, 0.14)], Vector3(0.45, 0, 0.12), "#b4562c r0.9")
-			for k: int in 9:
-				var a := TAU * k / 9.0
-				shape.ball(Vector3(0.13, 0.035, 0.1), Vector3(0.45 + sin(a) * 0.055, 0.17 + 0.015 * (k % 3), 0.12 + cos(a) * 0.055), "#7fae3e r0.8" if k % 2 == 0 else "#9cc552 r0.8", Vector3(-35 * cos(a), 0, 35 * sin(a)), 8)
-		5: # Golf balls and one glove
-			for k: int in 3:
-				shape.ball(Vector3.ONE * 0.043, Vector3(0.36 + 0.07 * k, 0.021, 0.2 - 0.05 * (k % 2)), "#f2f2ea r0.4", Vector3.ZERO, 10)
-			shape.rounded(Vector3(0.1, 0.03, 0.13), 0.012, Vector3(0.28, 0.685, 0.08), "#e6e2d6 r0.9")
-			for k: int in 4:
-				shape.rounded(Vector3(0.02, 0.022, 0.08), 0.009, Vector3(0.245 + 0.024 * k, 0.685, 0.17), "#d2571e r0.9", Vector3(0, (k - 1.5) * -6, 0))
+	MoonSurfaceKit.folding_chair(shape, WEBBING[0], WEBBING[1])
+	if i in [1, 4]: # A blanket over the back
+		shape.rounded(Vector3(0.5, 0.05, 0.13), 0.02, Vector3(0, 0.93, -0.37), "#39465a r0.95")
+		shape.rounded(Vector3(0.5, 0.36, 0.035), 0.015, Vector3(0, 0.75, -0.42), "#39465a r0.95", Vector3(-10, 0, 0))
+		shape.box(Vector3(0.5, 0.03, 0.037), Vector3(0, 0.66, -0.437), "#d8d2c0 r0.95", Vector3(-10, 0, 0))
 	MoonSurfaceKit.show_mesh(self, shape.finish(MoonSurfaceKit.paint(false, 0.12)), Vector3.ZERO, holder)
-	var named := MoonSurfaceKit.lettering(self, NAMES[i], 0.062, Vector3(0, 0.841, -0.3585), Color("26302b"), "sign", holder)
-	named.rotation_degrees = Vector3(17, 180, 0)
 	var seat := MoonSurfaceKit.seat(self, at + holder.basis * Vector3(0, 0.455, 0.02), holder.rotation.y)
 	seat.name = "Seat%d" % (i + 1)
 	seats.append(seat)
-	if i == 6:
-		seat.prompt = "Sit in the seventh chair"
-		seat.used.connect(func(_who: Player) -> void:
-			_waited = 0.0
-			set_process(true))
-		card = Document.new()
-		card.name = "Card"
-		card.text = "moon_surface/ivy"
-		card.lying = false
-		card.position = at + holder.basis * Vector3(0, 0.62, -0.215)
-		card.rotation = Vector3(deg_to_rad(-17), holder.rotation.y, 0)
-		add_child(card)
+	seat.used.connect(func(_who: Player) -> void:
+		_waited = 0.0
+		set_process(true))
 
 
 ## Blankets, a hamper that opens and thermoses, in front of the row.
@@ -159,7 +121,7 @@ func _supper() -> void:
 			shape.box(Vector3(0.03, 0.016, 0.43), hamper + Vector3(side * 0.312, 0.03 + 0.055 * k, 0), DARKER)
 	shape.box(Vector3(0.6, 0.02, 0.38), hamper + Vector3(0, 0.05, 0), "#e8e2d0 r0.95")
 	for k: int in 7: # Seven cups
-		shape.lathe([Vector2(0.03, 0), Vector2(0.036, 0.07), Vector2(0.031, 0.07), Vector2(0.026, 0.01), Vector2(0, 0.01)], hamper + Vector3(-0.22 + 0.085 * (k % 4) + 0.04 * (k / 4), 0.06, -0.09 + 0.1 * (k / 4)), "#d2571e r0.4" if k == 6 else "#e8e8e0 r0.4", Vector3.ZERO, 12)
+		shape.lathe([Vector2(0.03, 0), Vector2(0.036, 0.07), Vector2(0.031, 0.07), Vector2(0.026, 0.01), Vector2(0, 0.01)], hamper + Vector3(-0.22 + 0.085 * (k % 4) + 0.04 * (k / 4), 0.06, -0.09 + 0.1 * (k / 4)), "#e8e8e0 r0.4", Vector3.ZERO, 12)
 	for k: int in 3:
 		shape.rounded(Vector3(0.13, 0.07, 0.11), 0.02, hamper + Vector3(0.2, 0.1, -0.11 + 0.115 * k), "#d8d4c4 r0.6")
 	for thermos: Vector3 in [Vector3(0.36, 0, 1.95), Vector3(0.5, 0, 2.12), Vector3(-2.25, 0, 1.45)]:
@@ -218,8 +180,7 @@ func _play_radio(on: bool) -> void:
 
 
 func _process(delta: float) -> void:
-	var sitter := seats[6].sitter
-	if sitter == null:
+	if not seats.any(func(seat: Seat) -> bool: return seat.sitter != null):
 		stop()
 		return
 	if time < 0.0:
@@ -257,9 +218,6 @@ func _finish() -> void:
 	if base != null:
 		base.tell(&"earthrise")
 		base.memory["surface_earthrise"] = int(base.memory.get("surface_earthrise", 0)) + 1
-	var trail := get_tree().get_first_node_in_group(MoonSurfaceTrail.GROUP) as MoonSurfaceTrail
-	if trail != null:
-		trail.show_going_home()
 	ended.emit()
 
 
@@ -362,13 +320,12 @@ func _find_land() -> void:
 			_lands.append(look)
 
 
-## For pictures: the sky at a moment, from the seventh chair.
+## For pictures: the sky at a moment, from the last chair. `Pictures` only holds the camera and can't be used.
 func show_moment(t: float) -> void:
 	_set_sky(moment(t) if t >= 0.0 else DAY)
-	card.view = Marker3D.new()
-	add_child(card.view)
-	card.view.global_position = seats[6].eye()
-	card.view.global_rotation = Vector3(deg_to_rad(4), seats[6].facing(), 0)
+	var view := (get_node(^"Pictures") as ActivityStation).view
+	view.global_position = seats[6].eye()
+	view.global_rotation = Vector3(deg_to_rad(4), seats[6].facing(), 0)
 
 
 func capture() -> Dictionary:

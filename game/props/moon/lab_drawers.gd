@@ -1,11 +1,10 @@
 extends Prop
-## A cabinet of shallow drawers: what was collected before today, and what else ends up in a drawer.
+## A cabinet of shallow drawers: earlier samples and supplies.
 
 const COLUMNS := 2
 const ROWS := 6
 const EACH := Vector3(0.665, 0.165, 0.5)
-const LABELS: Array[String] = ["1966  A-L", "1966  M-Z", "1967", "1967 (GOOD ONES)", "1968  A-F", "1968  THE REST", "TOOLS", "GOLF BALLS, T.L.", "DUST, FINE", "DUST, OTHER", "STRING", "NOT ROCKS"]
-const SAYS: Array[String] = ["Basalt, basalt, basalt.", "More basalt.", "Each in its own little box, with its own little number.", "These are the good ones. They look like the others.", "Small gray stones, sorted by gray.", "Unsorted, with a note: SORRY.", "Hammers, brushes, a lens.", "Six dozen, and one lemon.", "Fine dust.", "It looks the same as the fine dust.", "String. Pokorny saves it.", "A sandwich, labeled 1968. Do not eat."]
+const LABELS: Array[String] = ["1966  A-L", "1966  M-Z", "1967  A-L", "1967  M-Z", "1968  A-L", "1968  M-Z", "TOOLS", "GOLF BALLS", "SOIL, FINE", "SOIL, COARSE", "TAPE", "1969"]
 
 var open := -1
 var _drawers: Array[Node3D] = []
@@ -44,19 +43,13 @@ func _fill(i: int) -> void:
 			cylinder(0.038, 0.014, Vector3(0.2, 0.009, -0.05), "#cfe0dc r0.05 a0.4", inside)
 		7:
 			for n: int in 40:
-				ball(0.0215, Vector3(-0.26 + (n % 10) * 0.052, 0.022, 0.13 - (n / 10) * 0.052), "#f2f0e8 r0.4" if n != 27 else "#e8cf3a r0.6", inside)
+				ball(0.0215, Vector3(-0.26 + (n % 10) * 0.052, 0.022, 0.13 - (n / 10) * 0.052), "#f2f0e8 r0.4", inside)
 		8, 9:
 			for n: int in 6:
 				lathe([Vector2(0, 0), Vector2(0.04, 0), Vector2(0.042, 0.05), Vector2(0.036, 0.056), Vector2(0, 0.056)], Vector3(-0.2 + (n % 3) * 0.2, 0.002, 0.09 - (n / 3) * 0.15), "#%s r1" % ["8d8a84", "7a7771", "8a8781"][n % 3], inside)
 		10:
 			for n: int in 5:
 				lathe([Vector2(0.02, 0), Vector2(0.05, 0.004), Vector2(0.056, 0.022), Vector2(0.05, 0.04), Vector2(0.02, 0.044)], Vector3(-0.22 + n * 0.11, 0.001, 0.06 - (n % 2) * 0.12), ["#c9b48a r1", "#b8a06c r1", "#d8ceb0 r1"][n % 3], inside)
-		11:
-			rounded(Vector3(0.13, 0.016, 0.12), 0.007, Vector3(-0.12, 0.012, 0.03), "#c89a5c r1", inside)
-			rounded(Vector3(0.135, 0.008, 0.125), 0.004, Vector3(-0.12, 0.023, 0.03), "#d9826a r0.7", inside)
-			rounded(Vector3(0.13, 0.016, 0.12), 0.007, Vector3(-0.118, 0.034, 0.031), "#c89a5c r1", inside)
-			tube([Vector3(0.1, 0.006, 0.08), Vector3(0.2, 0.006, 0.02), Vector3(0.12, 0.006, -0.06)], 0.004, "#c22a1a r0.5", inside)
-			cylinder(0.02, 0.004, Vector3(0.22, 0.004, 0.09), "#b87333 r0.4 m0.8", inside)
 		_:
 			for n: int in 12:
 				var at := Vector3(-0.24 + (n % 4) * 0.16, 0.0, 0.13 - (n / 4) * 0.13)
@@ -73,8 +66,6 @@ func _pull(i: int) -> void:
 	var now := open != i
 	open = i if now else -1
 	_slide(i, now)
-	if now:
-		Captions.say(self, SAYS[i])
 
 
 func _slide(i: int, now: bool) -> void:

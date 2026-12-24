@@ -42,9 +42,7 @@ func stroke() -> void:
 			var had := board.coolant
 			board.add_coolant(STROKE)
 			if had < MoonSuitsBoard.COOLANT and board.coolant >= MoonSuitsBoard.COOLANT:
-				Captions.say(self, "Forty. That's plenty.")
-			elif had >= 60.0:
-				Captions.say(self, "Full. It is good exercise, though."))
+				Captions.say(self, "The coolant pressure is high enough to start the fuel cell."))
 
 
 func _on_power() -> void:

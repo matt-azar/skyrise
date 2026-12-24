@@ -232,14 +232,14 @@ def place():
         P("living_darts", "moon_living_darts", -15.4, north, y=1.73), P("living_throw_line", "moon_living_line", -15.4, 1.45), P("living_board", "moon_living_board", -10.35, north, y=1.55),
         paper("where", -10.5, north + 0.026, 0, 1.55, "where", standing=True), paper("menu", -10.2, north + 0.026, 0, 1.56, "menu", standing=True), paper("lettuce", -12.9, 6.965, 180, 1.86, "lettuce", standing=True),
         pic("america", -16.75, north, 0, 1.72, "america", 0.5, hung=TAPE), pic("yellowstone", -13.65, north, 0, 1.68, "yellowstone", 0.52), pic("troublesome", -9.2, north, 0, 1.72, "troublesome_moon", 0.36), pic("mister", -8.7, north, 0, 1.72, "mister_moon", 0.36), pic("southern", -8.2, north, 0, 1.72, "southern_moon", 0.36),
-        pic("melies", east, 3.95, -90, 1.72, "melies", 1.15), pic("alabama", east, 2.75, -90, 1.7, "alabama_moon", 0.4, hung=TAPE, tilt=1.5), pic("canyon", east, 5.35, -90, 1.7, "canyon", 0.52), pic("eat", west, -0.35, 90, 1.65, "eat", 0.52, hung=TAPE, tilt=-1),
+        pic("melies", east, 3.95, -90, 1.72, "melies", 0.8), pic("alabama", east, 2.75, -90, 1.7, "alabama_moon", 0.4, hung=TAPE, tilt=1.5), pic("canyon", east, 5.35, -90, 1.7, "canyon", 0.52), pic("eat", west, -0.35, 90, 1.65, "eat", 0.52, hung=TAPE, tilt=-1),
     ]
     # Bunks, from the west: who is below and who above
     row, z = -12.15, -9.88
     props += [P("living_bunk_frame", "moon_living_bunk_frame", row, z)]
     for i, (low, high) in enumerate(((0, 5), (1, 2), (4, 3), (6, 7))):
         x = row + (i - 1.5) * 2 * W2
-        props += [P(f"living_bunk_{i * 2 + 1}", "moon_living_bunk", x, z, y=0.13, who=low, closed=low == 6), P(f"living_bunk_{i * 2 + 2}", "moon_living_bunk", x, z, y=1.28, who=high)]
+        props += [P(f"living_bunk_{i * 2 + 1}", "moon_living_bunk", x, z, y=0.13, who=low), P(f"living_bunk_{i * 2 + 2}", "moon_living_bunk", x, z, y=1.28, who=high)]
     n, w = -1.1, -17.85
     props += [
         P("living_shower", "moon_living_shower", -17.28, -10.3), P("living_washstand", "moon_living_washstand", -17.6, -6.0, 90), P("living_lockers", "moon_living_lockers", -15.6, -1.3, 180), P("living_laundry", "moon_living_laundry", -16.1, -3.7),
@@ -263,6 +263,6 @@ def V(name, x, z, yaw, pitch=0, y=1.67, **k): return {"name": name, "at": [x, y,
 VIEWS = [
     V("galley", -6.5, 0.1, 118, -6), V("table", -9.5, 1.7, 130, -26), V("counter", -14.9, 3.4, 90, -10), V("counter_left", -15.9, 4.7, 90, -18), V("counter_right", -15.9, 1.4, 78, -14), V("place", -11.6, 2.5, 180, -50),
     V("lettuce", -12.5, 5.0, 180, -18), V("records", -8.7, 0.75, 0, -18), V("sofa", -9.4, 2.4, -122, -10), V("checkers", -8.0, 4.9, 180, -35), V("darts", -14.6, 1.1, 18, 0), V("west", -7.2, 5.8, 55, -6),
-    V("bunks", -7.0, -2.4, 62, -4), V("bunks_row", -12.2, -6.6, 0, -4), V("bunk_low", -14.0, -8.6, 20, -26), V("bunk_mid", -11.3, -8.5, 8, -10), V("bunk_ivy", -9.0, -8.6, 0, -30), V("wash", -15.2, -6.6, 80, -6), V("lockers", -14.6, -4.6, 196, -6), V("desk", -9.0, -3.4, 178, -14), V("doctor", -8.6, -7.6, -70, -4), V("gym", -9.4, -4.2, -110, -14), V("shower", -16.7, -8.5, 25, -6),
+    V("bunks", -7.0, -2.4, 62, -4), V("bunks_row", -12.2, -6.6, 0, -4), V("bunk_low", -14.0, -8.6, 20, -26), V("bunk_mid", -11.3, -8.5, 8, -10), V("bunk_east", -9.0, -8.6, 0, -30), V("wash", -15.2, -6.6, 80, -6), V("lockers", -14.6, -4.6, 196, -6), V("desk", -9.0, -3.4, 178, -14), V("doctor", -8.6, -7.6, -70, -4), V("gym", -9.4, -4.2, -110, -14), V("shower", -16.7, -8.5, 25, -6),
     V("checkers_use", -8.0, 4.9, 180, -35, station=P_ + "LivingCheckers/Station", use=True), V("darts_use", -15.4, 1.1, 0, 0, station=P_ + "LivingDarts/Station", use=True), V("bed_use", -15.2, -8.8, 0, 0, station=P_ + "LivingBunk1/Station", use=True), V("bed_up_use", -13.2, -8.8, 0, 0, station=P_ + "LivingBunk4/Station", use=True), V("bike_use", -8.4, -5.4, -90, 0, station=P_ + "LivingBicycle/Station", use=True),
 ]

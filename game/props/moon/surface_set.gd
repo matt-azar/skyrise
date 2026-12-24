@@ -1,11 +1,10 @@
 class_name MoonSurfaceSet
 extends Prop
 ## A living room in New York, two walls of it, with the lights on, in a crater where the sun
-## doesn't come. There is a camera on it, a clapper board, a telephone that rings and a tape of rain.
+## doesn't come. There is a camera on it, a clapper board, a telephone and a tape of rain.
 ## The furniture that can be sat in stands beside it as props of its own. Only two lamps are live.
 
-const RINGS_FROM := 7.0
-const LINES: Array[String] = ["quiet", "weather", "home", "nobody"]
+const TONE := 5.0 # Seconds the handset stays up.
 const BLACK := "#1b1c1e r0.6"
 const PLY := "#b48d5c r0.85"
 const PINE := "#cfae7a r0.85"
@@ -24,8 +23,6 @@ var lights_on := true
 var rain_on := false
 var tv_on := true
 var door_open := false
-var is_ringing := false
-var answered := 0
 
 var _spots: Array[SpotLight3D] = []
 var _glass: Array[MeshInstance3D] = []
@@ -36,9 +33,7 @@ var _door: AnimatableBody3D
 var _stick: Node3D
 var _chalk: Label3D
 var _handset: Node3D
-var _voice: Voice
-var _bell: AudioStreamPlayer3D
-var _next_ring := 4.0
+var _tone: AudioStreamPlayer3D
 var _camera: PropStation
 var _head: Node3D
 var _mask: Node3D
@@ -62,11 +57,8 @@ func _ready() -> void:
 	_make_door()
 	remember()
 	MoonSurfaceKit.arrive(self, 9.0, func() -> void: MoonBase.enter(self, "earth_set"))
-	var near := Timer.new() # The bell looks for the player now and then.
-	near.wait_time = 0.5
-	near.autostart = true
-	near.timeout.connect(_listen)
-	add_child(near)
+	_paper("moon_surface/script", Vector3(-1.62, 0.475, 5.4), 158.0).name = "Script"
+	_paper("moon_surface/shots", Vector3(1.36, 0.475, 5.75), 190.0).name = "Shots"
 	_show()
 
 
@@ -153,8 +145,18 @@ func _walls() -> void:
 	Blocks.add_shape(self, "View", Vector3(4.35, 3.0, 0.2), Vector3(middle.x, 1.5, BACK - 1.8))
 	MoonSurfaceKit.show_mesh(self, shape.finish(MoonSurfaceKit.paint(true))).name = "Walls"
 	var ink := Color("3a2a1a")
-	for word: Array in [["SCENE 1", 0.2, Vector3(-0.95, 1.55, BACK - 0.125), PI], ["THIS SIDE: MOON", 0.13, Vector3(-0.95, 1.25, BACK - 0.125), PI], ["EARTH, REAR", 0.24, Vector3(middle.x, 1.7, BACK - 1.83), PI], ["HANDLE WITH CARE", 0.12, Vector3(middle.x, 1.3, BACK - 1.83), PI], ["WALL B", 0.2, Vector3(SIDE - 0.125, 1.6, -0.75), -PI / 2.0]]:
+	for word: Array in [["WALL A", 0.2, Vector3(-0.95, 1.55, BACK - 0.125), PI], ["BACKDROP", 0.24, Vector3(middle.x, 1.7, BACK - 1.83), PI], ["WALL B", 0.2, Vector3(SIDE - 0.125, 1.6, -0.75), -PI / 2.0]]:
 		MoonSurfaceKit.lettering(self, word[0], word[1], word[2], ink, "bold").rotation.y = word[3]
+
+
+## A document lying on one of the chairs.
+func _paper(text: String, at: Vector3, yaw: float) -> Document:
+	var sheet := Document.new()
+	sheet.text = text
+	sheet.position = at
+	sheet.rotation.y = deg_to_rad(yaw)
+	add_child(sheet)
+	return sheet
 
 
 func _papered(one: Rect2, at: Vector3, yaw: float, look: Material) -> void:
@@ -206,7 +208,7 @@ func _dress() -> void:
 			var high := dice.randf_range(0.2, 0.31)
 			shape.box(Vector3(0.012, high, wide - 0.002), shelf + Vector3(0.08, y + high / 2, z + wide / 2), ["#7c2f22", "#2f4a44", "#c08a3a", "#3a3f5c", "#d8cdb0", "#5a6b3a"][dice.randi() % 6] + " r0.8")
 			z += wide
-	shape.ball(Vector3(0.24, 0.24, 0.24), shelf + Vector3(0.0, 1.58, -0.3), "#7fa0b8 r0.5", Vector3.ZERO, 18) # A globe, with nothing drawn on it yet
+	shape.ball(Vector3(0.24, 0.24, 0.24), shelf + Vector3(0.0, 1.58, -0.3), "#7fa0b8 r0.5", Vector3.ZERO, 18)
 	shape.cylinder(0.07, 0.03, shelf + Vector3(0, 1.45, -0.3), "#3f2716 r0.5")
 	shape.lathe([Vector2(0.04, 0), Vector2(0.07, 0.09), Vector2(0.03, 0.2), Vector2(0.04, 0.24), Vector2(0, 0.24)], shelf + Vector3(0, 1.435, 0.25), "#b8642c r0.3")
 	Blocks.add_shape(self, "Shelf", Vector3(0.3, 1.5, 1.22), shelf + Vector3(0, 0.76, 0))
@@ -292,7 +294,7 @@ func _lamps() -> void:
 	var lever := pivot(box_at + Vector3(0, 0.27, 0.15))
 	lever.name = "Lever"
 	box(Vector3(0.03, 0.13, 0.03), Vector3(0, 0.05, 0.02), "#d2571e r0.5", lever)
-	handle("Throw the switch", Vector3(0.4, 0.5, 0.2), box_at + Vector3(0, 0.3, 0.1), func(_who: Player) -> void:
+	handle("Turn the lights on or off", Vector3(0.4, 0.5, 0.2), box_at + Vector3(0, 0.3, 0.1), func(_who: Player) -> void:
 		lights_on = not lights_on
 		sound("moon_surface_breaker", box_at)
 		_show())
@@ -387,7 +389,6 @@ func _cut() -> void:
 		return
 	_film.stop()
 	_camera.say_hint("[A] [D]  Turn     [W] [S]  Zoom     [E]  Roll film     [Esc]  Step away")
-	Captions.say(self, "Take %d: %s" % [take, "too short." if _rolled < 3.0 else ["very good. Once more.", "nobody came. Good.", "that was Tuesday exactly.", "once more, for the rain."][take % 4]], 3.5)
 	take += 1
 	_write()
 
@@ -425,7 +426,7 @@ func clap() -> void:
 
 
 func _write() -> void:
-	_chalk.text = "\"EARTH\"   INTERIOR, EVENING\nSCENE 1        TAKE %d\nJULY 20        RAIN" % take
+	_chalk.text = "\"EARTH\"\nSCENE 1        TAKE %d\nINTERIOR   EVENING" % take
 
 
 func _make_phone() -> void:
@@ -445,48 +446,25 @@ func _make_phone() -> void:
 	for hand: float in [-1.0, 1.0]:
 		piece.lathe([Vector2(0.026, -0.025), Vector2(0.031, -0.01), Vector2(0.024, 0.014), Vector2(0, 0.02)], Vector3(hand * 0.095, 0.005, 0), IVORY, Vector3.ZERO, 14)
 	MoonSurfaceKit.show_mesh(self, piece.finish(MoonSurfaceKit.paint(true)), Vector3.ZERO, _handset)
-	_bell = AudioStreamPlayer3D.new()
-	_bell.stream = Sounds.stream("hotel_ring")
-	_bell.unit_size = 5.0
-	_bell.max_distance = 45.0
-	_bell.position = PHONE
-	add_child(_bell)
-	_voice = Voice.add_to(self, PHONE)
-	_voice.said.connect(func(_line: String) -> void: _handset.position = Vector3(0, 0.1, -0.045))
-	handle("Answer the telephone", Vector3(0.28, 0.24, 0.28), Vector3(0, 0.08, 0), func(_who: Player) -> void: answer(), at)
+	_tone = AudioStreamPlayer3D.new()
+	_tone.stream = Sounds.stream("loop_office80_dial_tone")
+	_tone.unit_size = 1.5
+	_tone.max_distance = 6.0
+	_tone.position = PHONE
+	add_child(_tone)
+	handle("Pick up the telephone", Vector3(0.28, 0.24, 0.28), Vector3(0, 0.08, 0), func(_who: Player) -> void: answer(), at)
 
 
-## It rings while the player is on the set, until somebody picks it up, and then not for a while.
-func _listen() -> void:
-	var who := get_tree().get_first_node_in_group(&"player") as Player
-	if who == null or who.global_position.distance_to(to_global(Vector3(0, 0, 0.5))) > RINGS_FROM or _voice.is_speaking():
-		is_ringing = false
-		return
-	_next_ring -= 0.5
-	if _next_ring > 0.0:
-		return
-	if not is_ringing:
-		is_ringing = true
-		if answered == 0:
-			Captions.say(self, "A telephone is ringing. You feel it in the boards.", 3.5)
-	_next_ring = 4.5
-	_bell.play()
-	var tween := create_tween()
-	for i: int in 14:
-		tween.tween_property(_handset, ^"rotation:z", 0.05 if i % 2 == 0 else -0.05, 0.05)
-	tween.tween_property(_handset, ^"rotation:z", 0.0, 0.05)
-
-
+## There is a dial tone. Then the handset goes back.
 func answer() -> void:
-	if _voice.is_speaking():
+	if _tone.playing:
 		return
-	_bell.stop()
-	is_ringing = false
-	_next_ring = 75.0
+	_tone.play()
 	_handset.position = Vector3(-0.02, 0.28, 0.06)
-	_voice.speak("moon_surface/" + LINES[answered % LINES.size()])
-	_voice.bus = &"Master"
-	answered += 1
+	get_tree().create_timer(TONE).timeout.connect(func() -> void:
+		if is_instance_valid(self):
+			_tone.stop()
+			_handset.position = Vector3(0, 0.1, -0.045))
 
 
 func _make_tape() -> void:
@@ -510,7 +488,7 @@ func _make_tape() -> void:
 		for k: int in 3:
 			box(Vector3(0.02, 0.002, 0.05), Basis(Vector3.UP, TAU * k / 3.0) * Vector3(0, 0.011, 0.05), "#4a2f22 r0.5", reel).rotation.y = TAU * k / 3.0
 		_reels.append(reel)
-	var tag := words("RAIN ON A WINDOW\nNO THUNDER", 0.026, Vector3(0, 0.62, 0.183), Color("26302b"), "hand", turn)
+	var tag := words("RAIN\nSCENE 1", 0.026, Vector3(0, 0.62, 0.183), Color("26302b"), "hand", turn)
 	tag.shaded = true
 	_rain = AudioStreamPlayer3D.new()
 	_rain.stream = Sounds.stream("loop_hotel_odd_rain")
@@ -519,7 +497,7 @@ func _make_tape() -> void:
 	_rain.volume_db = -5.0
 	_rain.position = at + Vector3(0, 0.7, 0)
 	add_child(_rain)
-	handle("Play or stop the rain", Vector3(0.5, 0.25, 0.42), Vector3(0, 0.66, 0), func(_who: Player) -> void:
+	handle("Start or stop the tape", Vector3(0.5, 0.25, 0.42), Vector3(0, 0.66, 0), func(_who: Player) -> void:
 		rain_on = not rain_on
 		sound("click", at)
 		_show(), turn)
@@ -559,7 +537,7 @@ func _make_tv() -> void:
 		_show(), turn)
 
 
-## It opens on the Moon.
+## The door in the side wall.
 func _make_door() -> void:
 	_door = AnimatableBody3D.new()
 	_door.name = "Door"
@@ -617,7 +595,7 @@ func _show() -> void:
 
 
 func capture() -> Dictionary:
-	return {"take": take, "lights": lights_on, "rain": rain_on, "tv": tv_on, "door": door_open, "answered": answered}
+	return {"take": take, "lights": lights_on, "rain": rain_on, "tv": tv_on, "door": door_open}
 
 
 func restore(state: Dictionary) -> void:
@@ -625,7 +603,6 @@ func restore(state: Dictionary) -> void:
 	lights_on = bool(state.get("lights", lights_on))
 	rain_on = bool(state.get("rain", rain_on))
 	tv_on = bool(state.get("tv", tv_on))
-	answered = int(state.get("answered", answered))
 	door_open = bool(state.get("door", door_open))
 	_door.rotation.y = -1.75 if door_open else 0.0
 	_write()

@@ -1,10 +1,10 @@
 class_name MoonRoverBoard
 extends Prop
-## Theo Lamb's chalked times for the Stillwater 500, with the visitor's below, and the
+## Theo Lamb's chalked times for the rover course, with the visitor's below, and the
 ## box that calls the rover back.
 
-const TIMES: Array[Array] = [["Theo", 78.4, ""], ["Theo again", 81.9, "one wheel off"], ["Peg", 96.2, "sang the whole way"], ["Ed", 104.0, "listening to a bearing"],
-	["Sam", 127.5, "waved"], ["The Commander", 166.0, "obeyed the limit"], ["Iris", 431.8, "stopped for rocks"]]
+const TIMES: Array[Array] = [["Theo", 78.4, "July 6"], ["Theo", 81.9, "June 22"], ["Peg", 96.2, "June 29"], ["Ed", 104.0, "May 18"],
+	["Sam", 127.5, "June 1"], ["Lionel", 166.0, "May 18"], ["Iris", 171.3, "June 1"]]
 const THEO_LEAP := 31.0
 const CHALK := Color("ebe7d8")
 const ORANGE := Color("eda265")
@@ -19,8 +19,8 @@ var _course: MoonRoverCourse
 
 func _ready() -> void:
 	const FACE := 0.028
-	words("THE STILLWATER 500", 0.115, Vector3(0, 1.965, FACE), CHALK, "hand")
-	words("once round the flags, start to start", 0.056, Vector3(0, 1.88, FACE), ORANGE, "hand")
+	words("ROVER COURSE", 0.115, Vector3(0, 1.965, FACE), CHALK, "hand")
+	words("One lap through all 16 gates, 514 meters", 0.056, Vector3(0, 1.88, FACE), ORANGE, "hand")
 	for i: int in TIMES.size():
 		var y := 1.79 - i * 0.089
 		_line(-0.88, y, String(TIMES[i][0]), CHALK, HORIZONTAL_ALIGNMENT_LEFT)
@@ -29,8 +29,8 @@ func _ready() -> void:
 	box(Vector3(1.76, 0.006, 0.002), Vector3(0, 1.185, 0.026), "#b9b7aa r1")
 	_yours = _line(-0.88, 1.12, "", CHALK, HORIZONTAL_ALIGNMENT_LEFT)
 	_leaps = _line(-0.88, 1.01, "", ORANGE, HORIZONTAL_ALIGNMENT_LEFT, 0.074)
-	words("BUTTERCUP", 0.036, Vector3(1.45, 1.285, 0.083), Color("1f2726"), "sign")
-	words("COME BACK", 0.034, Vector3(1.45, 1.22, 0.088), Color("e9e6da"), "sign")
+	words("ROVER", 0.036, Vector3(1.45, 1.285, 0.083), Color("1f2726"), "sign")
+	words("RECALL", 0.034, Vector3(1.45, 1.22, 0.088), Color("e9e6da"), "sign")
 	cylinder(0.05, 0.03, Vector3(1.45, 1.07, 0.09), "#d2571e r0.5").rotation.x = PI / 2.0
 	_lamp = StandardMaterial3D.new()
 	_lamp.albedo_color = Color("3b2a1c")
@@ -64,24 +64,14 @@ static func _clock(seconds: float) -> String:
 	return "%d:%04.1f" % [int(seconds / 60.0), fmod(seconds, 60.0)]
 
 
-## What the board makes of a time.
-static func beaten_by(seconds: float) -> String:
-	if seconds < float(TIMES[0][1]):
-		return "Theo will want to see that again."
-	for i: int in TIMES.size():
-		if seconds < float(TIMES[i][1]):
-			return "%s was slower." % TIMES[i][0]
-	return "Everybody was faster, but nobody saw."
-
-
 func _show() -> void:
 	if _course == null or _course.best <= 0.0:
-		_yours.text = "You              - : - -"
+		_yours.text = "Visitor        No time yet"
 	else:
-		_yours.text = "You              %s    %d round%s" % [_clock(_course.best), _course.laps, "" if _course.laps == 1 else "s"]
-	var words_now := "Longest leap:  Theo %d m" % roundi(THEO_LEAP)
+		_yours.text = "Visitor        %s    %d lap%s" % [_clock(_course.best), _course.laps, "" if _course.laps == 1 else "s"]
+	var words_now := "Longest jump:  Theo %d m" % roundi(THEO_LEAP)
 	if _rover != null and _rover.leaps > 0:
-		words_now += "   You %.1f m, of %d" % [_rover.longest, _rover.leaps]
+		words_now += "   Visitor %.1f m" % _rover.longest
 	_leaps.text = words_now
 
 
@@ -90,10 +80,10 @@ func _on_called(_who: Player) -> void:
 	if _rover == null:
 		return
 	if _rover.is_home():
-		Captions.say(self, "She is right there.")
+		Captions.say(self, "The rover is already here.")
 		return
 	_rover.call_back()
-	Captions.say(self, "The lamp blinks. Somewhere out there, so does she.")
+	Captions.say(self, "The rover is returning to its parking place.")
 	_blink()
 
 

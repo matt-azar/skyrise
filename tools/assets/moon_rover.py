@@ -25,7 +25,7 @@ WAY = [(-6, 36), (20.7, 38.8), (37.1, 28.4), (50, 17.4), (54.7, 9.8), (63, 3.7),
     (-67.5, -83.4), (-79, -54.5), (-64.3, -24.7), (-57.3, 6), (-31.3, 21.7)]
 GATE_EVERY = 33.0
 NAMES = {"base": "BASE", "home_pad": "HOME PAD", "far_pad": "FAR PAD", "rim_pad": "RIM PAD", "probe": "PROSPECTOR 4", "chairs": "SUPPER HILL", "house_rock": "HOUSE ROCK",
-         "well": "THE WELL", "instruments": "INSTRUMENTS", "golf_tee": "TEE", "earth_set": "HOUSE LIGHTS", "array": "ARRAY"}
+         "well": "THE WELL", "instruments": "INSTRUMENTS", "golf_tee": "TEE", "earth_set": "NW CRATER", "array": "ARRAY"}
 
 
 def course():
@@ -124,13 +124,13 @@ def panel():
                 pen.line([((cx + math.cos(a) * r) * k, (cy + math.sin(a) * r) * k) for r in (90 if i % 30 == 0 else 100, 110)], fill=cream, width=(5 if i % 90 == 0 else 3) * k)
             say(cx - 66, cy, "L", 30, cream), say(cx + 66, cy, "R", 30, cream), say(cx, cy + 68, "BACK", 20, cream)
             pen.polygon([(cx * k, (cy - 84) * k), ((cx - 12) * k, (cy - 60) * k), ((cx + 12) * k, (cy - 60) * k)], fill=orange)
-    for x0, y0, x1, title in ((730, 392, 1230, ""), (730, 484, 972, "TO GO, METERS"), (988, 484, 1230, "COURSE CLOCK"), (730, 594, 972, "KILOMETERS"), (988, 594, 1230, "LAST LEAP, METERS")):
+    for x0, y0, x1, title in ((730, 392, 1230, ""), (730, 484, 972, "TO GO, METERS"), (988, 484, 1230, "COURSE CLOCK"), (730, 594, 972, "KILOMETERS"), (988, 594, 1230, "LAST JUMP, METERS")):
         box(x0, y0, x1, y0 + 68, 8, (12, 15, 13), (92, 106, 96), 4)
         if title:
             say((x0 + x1) / 2, y0 + 84, title, 20)
     for x, title in ((800, "LAMPS"), (980, "BEACON"), (1150, "MAP")):
         say(x, 782, title, 22)
-    say(360, 774, "BRING HER BACK WITH ALL FOUR WHEELS.  T. LAMB", 20)
+    say(360, 774, "CONNECT THE CHARGING CABLE AFTER EACH TRIP", 20)
     img.resize((w, h), Image.LANCZOS).save(R / "art/textures/moon_rover/panel.png")
 
 

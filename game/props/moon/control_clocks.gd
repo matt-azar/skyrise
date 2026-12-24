@@ -1,12 +1,11 @@
 extends Prop
-## Three clocks: Houston, Greenwich, and Stillwater, which is right.
+## Three clocks: Houston, Greenwich and New York.
 
 const SPACE := 0.62
 const RADIUS := 0.17
 const STARTED := 22 * 3600 + 7 * 60 # Houston, when the visitor stepped out of the elevator.
 const AHEAD := 5 * 3600
-const NAMES: Array[String] = ["HOUSTON", "GREENWICH", "STILLWATER"]
-const STILL := 19 * 3600 # Supper.
+const NAMES: Array[String] = ["HOUSTON", "GREENWICH", "NEW YORK"]
 
 var _hands: Array[Node3D] = []
 var _seconds := 0.0
@@ -26,22 +25,19 @@ func _ready() -> void:
 			var pin := pivot(at + Vector3(0, 0, 0.057 + _hands.size() % 3 * 0.002))
 			box(Vector3(hand[0], RADIUS * float(hand[1]), 0.002), Vector3(0, RADIUS * float(hand[1]) * 0.42, 0), hand[2], pin)
 			_hands.append(pin)
-	_show(2, STILL)
 	_run()
 	var beat := Timer.new()
 	beat.wait_time = 1.0
 	beat.autostart = true
 	beat.timeout.connect(_run)
 	add_child(beat)
-	handle("Look at the Stillwater clock", Vector3(0.4, 0.4, 0.08), Vector3(SPACE, 0, 0.05), func(_who: Player) -> void:
-		Captions.say(self, "It says seven. It is wound every morning.")).name = "Still"
 
 
 func _run() -> void:
 	_seconds += 1.0
 	_show(0, STARTED + _seconds)
 	_show(1, STARTED + AHEAD + _seconds)
-	_hands[8].rotation.z = 0.012 * sin(_seconds * PI) # It is trying.
+	_show(2, STARTED + 3600 + _seconds)
 
 
 func _show(clock: int, time: float) -> void:

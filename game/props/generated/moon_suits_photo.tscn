@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 91f3c422a38431507da7351721c537e1 as 46df6848e0956687fd9de3a176a1275a
+; built from 7641f2ce000ced3d0719b325e41404d4 as 46df6848e0956687fd9de3a176a1275a
 
 [ext_resource type="Script" path="res://game/props/moon/suits_photo.gd" id="ext_1"]
 

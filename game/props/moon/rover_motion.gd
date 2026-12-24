@@ -59,6 +59,8 @@ var _skip: Array[RID] = []
 var _rocks: Array[Vector3] = []
 var _rocks_at := Vector3.INF
 var _tipped := 0.0
+var _held := 0.0 # Seconds without getting anywhere.
+var _held_at := Vector3.ZERO
 var _below := Vector3.UP # How the ground lies where she will come down.
 var _drift := 0.0 # How far her nose is off her way, in the air.
 var _ask := PhysicsTestMotionParameters3D.new()
@@ -150,6 +152,7 @@ func step(delta: float, stick: Vector2, brake: bool) -> void:
 	_hold_back(delta)
 	_go(from, at - from)
 	_upright(delta)
+	_get_free(delta)
 	_count_air(delta)
 	speed = velocity.dot(turned.z)
 	push = push.lerp((velocity - before) / delta + Vector3.UP * GRAVITY, 0.35)
@@ -331,6 +334,44 @@ func _upright(delta: float) -> void:
 	var yaw := atan2(turned.z.x, turned.z.z)
 	var right := parked(at, yaw)
 	take(right.translated(Vector3.UP * 0.35))
+
+
+## Landed on top of something, or inside it, no wheel can help. After two seconds she is set on
+## the nearest clear ground. A wall in front of her doesn't count: she can back away from that.
+func _get_free(delta: float) -> void:
+	if at.distance_to(_held_at) > 0.4:
+		_held_at = at
+		_held = 0.0
+		return
+	_held += delta
+	if _held < 2.0:
+		return
+	_held = 0.0
+	if touching.count(true) >= 3 and is_clear(place()):
+		return
+	var yaw := atan2(turned.z.x, turned.z.z)
+	for ring: int in range(1, 13):
+		for i: int in 12:
+			var away := Vector3(sin(TAU * i / 12.0), 0, cos(TAU * i / 12.0)) * ring * 0.6
+			var spot := parked(at + away, yaw)
+			if is_clear(spot):
+				take(spot.translated(Vector3.UP * 0.1))
+				return
+
+
+## Whether the frame would stand there without being in anything solid.
+func is_clear(spot: Transform3D) -> bool:
+	var space := _body.get_world_3d().direct_space_state
+	var ask := PhysicsShapeQueryParameters3D.new()
+	ask.collision_mask = 1
+	ask.exclude = _skip + [_body.get_rid()]
+	for owner_id: int in _body.get_shape_owners():
+		for i: int in _body.shape_owner_get_shape_count(owner_id):
+			ask.shape = _body.shape_owner_get_shape(owner_id, i)
+			ask.transform = spot * _body.shape_owner_get_transform(owner_id).scaled_local(Vector3.ONE * 0.95)
+			if not space.intersect_shape(ask, 1).is_empty():
+				return false
+	return true
 
 
 func _count_air(delta: float) -> void:

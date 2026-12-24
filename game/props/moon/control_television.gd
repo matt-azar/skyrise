@@ -39,7 +39,7 @@ func _ready() -> void:
 	_flip = MoonControlToggle.add(self, self, "FLIP", Vector3(0.29, 1.03, 0.262), false, func(now: bool) -> void:
 		upright = now
 		_show())
-	words("Are they\nupside down?\nFlip this.\n- Ed", 0.021, Vector3(0.292, 0.93, 0.2645), Color("25356b"), "hand")
+	words("PICTURE\nUPSIDE DOWN", 0.015, Vector3(0.292, 0.94, 0.2645), Color("2a2d2e"), "sign")
 	_film = VideoStreamPlayer.new()
 	_film.stream = load(FILM) as VideoStream
 	_film.loop = true

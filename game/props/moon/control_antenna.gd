@@ -3,7 +3,7 @@ extends MoonControlDeck
 ## turn outside. The nearer the dish points to the Earth, the better the
 ## television and the radio.
 
-const HINT := "[A] [D]  Turn     [W] [S]  Raise and lower     [Space]  Let go"
+const HINT := "[A] [D]  Turn     [W] [S]  Raise and lower     [Space]  Leave"
 const SPEED := 24.0
 const LOCK := 0.985
 
@@ -30,7 +30,7 @@ func _make() -> void:
 	_where = words("", 0.016, Vector3(-0.14, 0.045, 0.0135), Color("ffc070"), "terminal", panel)
 	_lock = ball(0.012, Vector3(-0.19, -0.035, 0.008), MoonControlToggle.DARK, panel)
 	words("ON THE EARTH", 0.0165, Vector3(-0.115, -0.035, 0.008), Color("eef0ea"), "sign", panel)
-	words("174 and 10. every time. - Peg", 0.024, Vector3(-0.32, -0.118, 0.009), Color("ffe9a8"), "hand", panel)
+	words("EARTH:  174 DEGREES, 10 UP", 0.0165, Vector3(-0.32, -0.118, 0.009), Color("eef0ea"), "sign", panel)
 	_station = station("Steer the dish", HINT, Vector3(0.34, 0.26, 0.16), PANEL_AT + Vector3(-0.42, 0.02, 0.04), Vector3(-0.2, 1.42, 0.5), PANEL_AT + Vector3(-0.2, 0.02, 0.0))
 	_station.field_of_view = 52.0
 	_station.pressed.connect(func(event: InputEvent) -> void:
@@ -44,7 +44,7 @@ func _make() -> void:
 	words("FLAT       UP", 0.0165, Vector3(0.14, -0.06, 0.008), Color("eef0ea"), "sign", panel)
 	handle("Tilt the solar array", Vector3(0.2, 0.2, 0.1), Vector3(0.14, 0.02, 0.04), func(_who: Player) -> void: tilt_on(), panel).name = "Lever"
 	_kilowatts = MoonControlMeter.add(self, panel, "KILOWATTS", Vector3(0.36, 0.02, 0.006), 0.062)
-	words("sun is 11 degrees up.\nyou do the sum. - Ed", 0.021, Vector3(0.47, -0.11, 0.009), Color("ffe9a8"), "hand", panel)
+	words("SUN:  11 DEGREES UP", 0.0165, Vector3(0.44, -0.118, 0.009), Color("eef0ea"), "sign", panel)
 
 
 ## The next notch: flat, a third, nearly up, straight up.

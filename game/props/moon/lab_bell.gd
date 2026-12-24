@@ -51,7 +51,7 @@ func _ready() -> void:
 	rounded(Vector3(0.05, 0.09, 0.03), 0.008, Vector3(0.09, 0.37, 0.335), "#d2571e r0.5")
 	words("DROP", 0.016, Vector3(0.09, 0.3, 0.327), Color("222222"), "sign")
 	_valve = handle("Pump out the air", Vector3(0.17, 0.3, 0.1), Vector3(-0.09, 0.36, 0.34), func(_player: Player) -> void: _turn())
-	_release = handle("Drop them", Vector3(0.15, 0.3, 0.1), Vector3(0.09, 0.36, 0.34), func(_player: Player) -> void: _go())
+	_release = handle("Drop the hammer and feather", Vector3(0.15, 0.3, 0.1), Vector3(0.09, 0.36, 0.34), func(_player: Player) -> void: _go())
 	_pump = loop("loop_moon_lab_pump", Vector3(0, 0.3, 0), -14.0, 12.0)
 	remember()
 	_place()
@@ -85,7 +85,7 @@ func _make_feather() -> void:
 
 func _describe() -> void:
 	_valve.prompt = "Pump out the air" if _wants > 0.5 else "Let the air back in"
-	_release.prompt = "Drop them" if is_up else "Lift them up again"
+	_release.prompt = "Drop the hammer and feather" if is_up else "Raise the hammer and feather"
 
 
 func _turn() -> void:
@@ -127,7 +127,6 @@ func _physics_process(delta: float) -> void:
 	_needle.rotation.z = lerpf(2.1, -2.1, air)
 	if air == _wants and _pump.playing:
 		_pump.stop()
-		Captions.say(self, "No air. Now drop them." if is_up else "No air left in there.")
 	if not is_up and _is_moving:
 		_fall(delta)
 	if air == _wants and not (_is_moving and not is_up):
@@ -154,9 +153,9 @@ func _fall(delta: float) -> void:
 		var apart := _landed_at.y - _landed_at.x
 		if apart < 0.05:
 			MoonBase.enter(self, "feather_drop")
-			Captions.say(self, "Together. %.2f seconds, both of them." % _landed_at.x)
+			Captions.say(self, "The hammer and the feather each took %.2f seconds." % _landed_at.x)
 		else:
-			Captions.say(self, "Hammer, %.1f seconds. Feather, %.1f. That is the air." % [_landed_at.x, _landed_at.y])
+			Captions.say(self, "The hammer took %.1f seconds. The feather took %.1f seconds." % [_landed_at.x, _landed_at.y])
 
 
 func _place() -> void:

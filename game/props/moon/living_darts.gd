@@ -32,7 +32,7 @@ func _ready() -> void:
 	_mark.hide()
 	rounded(Vector3(0.2, 0.26, 0.006), 0.003, Vector3(0.4, -0.02, 0.006), "#2a2d2e r0.8")
 	words("THREE DARTS", 0.02, Vector3(0.4, 0.085, 0.0105), Color("e8e2d0"), "hand")
-	words("Aim AT it.\nIt won't drop.", 0.02, Vector3(0.4, -0.105, 0.0105), Color("e8e2d0"), "hand")
+	words("Aim directly\nat the target.", 0.02, Vector3(0.4, -0.105, 0.0105), Color("e8e2d0"), "hand")
 	_card = words("", 0.022, Vector3(0.4, 0.01, 0.0105), Color("e8e2d0"), "hand")
 	_station = station("Play darts", "", Vector3(0.44, 0.44, 0.1), Vector3(0, 0, 0.06), FROM, Vector3.ZERO)
 	_station.field_of_view = 30.0
@@ -202,8 +202,5 @@ func _fly(delta: float) -> void:
 	if thrown == 3:
 		if score > best:
 			best = score
-			Captions.say(self, "%d. That's the best on the card." % score)
-		else:
-			Captions.say(self, "%d with three darts." % score)
 		fact("moon_darts")
 	_show()

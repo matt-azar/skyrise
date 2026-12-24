@@ -10,7 +10,7 @@ const SIDE_AT := Vector3(0.98, 0, 0.032)
 const SIDE := Vector2(1.66, 1.8)
 const NAMES: Dictionary[String, String] = {"rover_park": "Motor pool", "home_pad": "Home pad", "far_pad": "Far pad", "rim_pad": "Rim pad", "earth_set": "Lot 7", "probe": "Probe",
 	"golf_tee": "The tee", "array": "Array", "dish": "Dish", "instruments": "Instruments", "chairs": "Supper Hill", "house_rock": "House Rock", "well": "The Well"}
-const HINT := "[Space]  Step back"
+const HINT := "[Space]  Leave"
 
 var net: MoonControl
 
@@ -95,7 +95,7 @@ func _paint(canvas: Control) -> void:
 	BackRoomArt.write(canvas, "STILLWATER STATION", Vector2(146, 62), 42, cream, "sign", false)
 	BackRoomArt.write(canvas, "SITE PLOT - 600 METERS - NORTH IS UP", Vector2(146, 106), 23, dim, "sign_light", false)
 	canvas.draw_line(Vector2(40, 146), Vector2(size.x - 40, 146), dim, 2.0)
-	BackRoomArt.write(canvas, "WHERE WE'VE BEEN TODAY", Vector2(44, 180), 27, amber, "sign", false)
+	BackRoomArt.write(canvas, "PLACES VISITED TODAY", Vector2(44, 180), 27, amber, "sign", false)
 	var i := 0
 	for id: String in NAMES:
 		var at := Vector2(58 + (i % 2) * 420, 232 + (i / 2) * 44)
@@ -106,13 +106,12 @@ func _paint(canvas: Control) -> void:
 	canvas.draw_line(Vector2(40, 552), Vector2(size.x - 40, 552), dim, 2.0)
 	var rows: Array[Array] = []
 	if net != null:
-		rows.append(["DISH", "%03d DEG.  EARTH %d%%" % [int(net.dish.x), roundi(net.hearing() * 100.0)]])
+		rows.append(["DISH", "%03d DEG.  SIGNAL %d%%" % [int(net.dish.x), roundi(net.hearing() * 100.0)]])
 		rows.append(["ARRAY", "%.1f KILOWATTS" % net.power()])
 		rows.append(["OUTSIDE", "%s, %s" % ["FLOODS ON" if net.floods else "FLOODS OFF", "BEACON ON" if net.beacon else "BEACON OFF"]])
-	for row: Array in [["VISITORS", "TWO. 1,200 MILES WEST."], ["CREW IN", "0"], ["CREW OUT", "6"], ["CHAIRS OUT", "7"]]:
+	for row: Array in [["VISITORS", "2, 1,200 MILES WEST"], ["CREW IN", "0"], ["CREW OUT", "6"]]:
 		rows.append(row)
 	for row: Array in rows:
 		var y := 592.0 + rows.find(row) * 48.0
 		BackRoomArt.write(canvas, row[0], Vector2(44, y), 28, dim, "sign", false)
 		BackRoomArt.write(canvas, row[1], Vector2(290, y), 29, cream, "typed", false)
-	BackRoomArt.write(canvas, "count them again  - P.", Vector2(560, 900), 36, Color("ffe9a8"), "hand", false)

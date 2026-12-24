@@ -11,8 +11,6 @@ var _shown: Array[Node3D] = []
 var _handles: Array[Interactable] = []
 var _names: Array[Label3D] = []
 var _count: Label3D
-var _fifteenth: Node3D
-var _was_full := false
 
 
 func _ready() -> void:
@@ -45,9 +43,6 @@ func _join() -> void:
 		_shown.append(null)
 	_rocks.changed.connect(_show)
 	_rocks.hands_changed.connect(_describe)
-	_was_full = _rocks.in_case() == _rocks.ids.size()
-	if _was_full:
-		_open_fifteenth(true)
 	_show()
 
 
@@ -63,7 +58,7 @@ func _use(player: Player, id: String) -> void:
 		return
 	if id not in has:
 		sound("wrong", _bed.position, -18.0, 0.8)
-		Captions.say(self, "Not that one. The label says: " + String(rock.label))
+		Captions.say(self, "This place is for %s. %s" % [rock.name, rock.label] if id != "cut" else String(rock.label))
 		return
 	_rocks.take_from(player, id)
 	_rocks.put(id, MoonLabRocks.CASE)
@@ -72,43 +67,19 @@ func _use(player: Player, id: String) -> void:
 	var base := MoonBase.of(self)
 	if base != null:
 		base.tell(&"sample", {"kind": id})
-	var n := _rocks.in_case()
-	Captions.say(self, ("%s. That is the one.  %d of %d." % [rock.name, n, _rocks.ids.size()]) if id != "print" else "It fits exactly.  %d of %d." % [n, _rocks.ids.size()])
-	if n == _rocks.ids.size() and not _was_full:
-		_was_full = true
+	if _rocks.in_case() == _rocks.ids.size():
 		MoonBase.enter(self, "case_full")
-		get_tree().create_timer(3.0, false).timeout.connect(func() -> void:
-			sound("moon_lab_drawer", Vector3(0, 0.6, 0.3), -4.0, 0.7)
-			_open_fifteenth(false)
-			Captions.say(self, "A drawer slides out below. S-15, and nothing in it yet. She always wants one more."))
-
-
-## All full: a drawer for one more.
-func _open_fifteenth(at_once: bool) -> void:
-	if _fifteenth != null:
-		return
-	_fifteenth = pivot(Vector3(0.32, 0.57, 0.02))
-	rounded(Vector3(0.6, 0.02, 0.5), 0.005, Vector3(0, -0.1, 0), "#33413a r0.9", _fifteenth)
-	rounded(Vector3(0.62, 0.28, 0.02), 0.006, Vector3(0, 0, 0.26), "#8fa392 r0.5", _fifteenth)
-	for side: float in [-0.3, 0.3]:
-		box(Vector3(0.012, 0.1, 0.5), Vector3(side, -0.06, 0), "#b4b9bb r0.38 m0.75", _fifteenth)
-	box(Vector3(0.3, 0.004, 0.08), Vector3(0, -0.087, 0.16), PAPER, _fifteenth)
-	words("S-15", 0.05, Vector3(0, -0.084, 0.16), Color("a8371f"), "typed", _fifteenth).rotation.x = -PI / 2.0
-	if at_once:
-		_fifteenth.position.z += 0.34
-	else:
-		create_tween().tween_property(_fifteenth, ^"position:z", 0.36, 1.2).set_trans(Tween.TRANS_SINE)
 
 
 func _describe() -> void:
 	var has := _rocks.carried()
 	for i: int in _handles.size():
 		var id := _rocks.ids[i]
-		var name_of := String(_rocks.kinds[id].name).to_lower() if id != "print" else "one with no name"
+		var kind := String(_rocks.kinds[id].name)
 		if _rocks.where[id] == MoonLabRocks.CASE:
-			_handles[i].prompt = "Take out the " + name_of
+			_handles[i].prompt = "Take the sample: " + kind
 		else:
-			_handles[i].prompt = ("Read the label: " if has.is_empty() else "Put it here: ") + name_of
+			_handles[i].prompt = ("Read the label: " if has.is_empty() else "Place the rock: ") + kind
 
 
 func _show() -> void:

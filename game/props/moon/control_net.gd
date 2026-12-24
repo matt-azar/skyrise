@@ -64,9 +64,7 @@ func _ready() -> void:
 	words("ROOM LIGHTS", 0.016, Vector3(-5.878, 1.325, -1.95), Color("2a2d2e"), "sign").rotation.y = PI / 2.0
 	_use = handle("", Vector3(0.12, 0.28, 0.24), Vector3(-5.86, 1.25, -1.95), func(_who: Player) -> void: set_lights(not lights))
 	_use.name = "LightSwitch"
-	handle("Read the notice", Vector3(0.05, 0.2, 0.3), Vector3(-5.87, 1.6, -1.95), func(_who: Player) -> void:
-		Captions.say(self, "\"Lights low. That means LOW, Ed. - L.B.\"")).name = "Notice"
-	words("LIGHTS LOW.\nThat means LOW, Ed.\n- L.B.", 0.022, Vector3(-5.877, 1.6, -1.95), Color("25356b"), "hand").rotation.y = PI / 2.0
+	words("Keep the lights low.\nStay off the air until\nfurther orders.\nL. Brandywine", 0.015, Vector3(-5.877, 1.6, -1.95), Color("26241f"), "typed").rotation.y = PI / 2.0
 	box(Vector3(0.004, 0.13, 0.2), Vector3(-5.888, 1.6, -1.95), "#e8e0b8 r0.9")
 	_show_lights()
 	var look := Timer.new()

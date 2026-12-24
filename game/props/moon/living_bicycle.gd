@@ -1,8 +1,7 @@
 extends Prop
-## The exercise bicycle, bolted to the deck. Its dial counts the miles home. Facing +Z; the frame is
+## The exercise bicycle, bolted to the deck. Its dial counts the miles ridden. Facing +Z; the frame is
 ## in the data.
 
-const HOME := 238900.0
 const CRANK := Vector3(0, 0.36, 0.06)
 const FLY := Vector3(0, 0.36, 0.5)
 const DIAL := Vector3(0, 1.16, 0.5)
@@ -18,7 +17,6 @@ var _speed := 0.0 # Miles an hour.
 var _turn := 0.0
 var _last := 0
 var _whir: AudioStreamPlayer3D
-var _said := false
 
 
 func _ready() -> void:
@@ -96,9 +94,6 @@ func _process(delta: float) -> void:
 	if _station.in_use():
 		var sway := sin(_turn) * 0.012 * clampf(_speed / 12.0, 0.0, 1.0)
 		_station.aim(global_transform * Transform3D(Basis.looking_at(Vector3(0, -0.5, 1.0)).rotated(Vector3.BACK, sway), Vector3(sway, 1.6 + absf(sway) * 0.5, -0.14)))
-	if _speed > 20.0 and not _said:
-		_said = true
-		Captions.say(self, "%s miles to go. At this rate, about a year." % _grouped(HOME - miles))
 	if _speed <= 0.01 and not _station.in_use():
 		_whir.stop()
 		set_process(false)
@@ -106,7 +101,7 @@ func _process(delta: float) -> void:
 
 func _show() -> void:
 	_needle.rotation.z = lerpf(2.1, -2.1, clampf(_speed / 30.0, 0.0, 1.0))
-	_count.text = _grouped(HOME - miles) + "\nMI. HOME"
+	_count.text = _grouped(miles) + "\nMILES"
 
 
 func _grouped(amount: float) -> String:

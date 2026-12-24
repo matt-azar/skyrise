@@ -24,7 +24,7 @@ var _wait := 0.0
 
 
 func _ready() -> void:
-	prompt = "Climb in"
+	prompt = "Get in to drive"
 	hint = KEYS
 	process_priority = -10 # Before the player's camera follows.
 

@@ -42,7 +42,7 @@ func _ready() -> void:
 		_lamps.append(look)
 		var face := pivot(Vector3(0, 2.43, -1.462 if i == 0 else 1.462))
 		face.rotation.y = 0.0 if i == 0 else PI
-		sign_words("HOME" if i == 0 else "THE MOON", 0.05, Vector3.ZERO, PALE, "sign", face)
+		sign_words("STATION" if i == 0 else "OUTSIDE", 0.05, Vector3.ZERO, PALE, "sign", face)
 	# The lever and gauge on the east wall of the chamber.
 	var desk := pivot(Vector3(1.5, 0, 0))
 	desk.rotation.y = -PI / 2.0
@@ -53,16 +53,14 @@ func _ready() -> void:
 		var a := deg_to_rad(SWEEP / 2.0 - SWEEP * i / 8.0)
 		var mark := box(Vector3(0.004, 0.022, 0.002), Vector3(-0.08 - sin(a) * 0.13, 1.55 + cos(a) * 0.13, 0.062), BLACK, desk)
 		mark.rotation.z = a
-	sign_words("NONE", 0.022, Vector3(-0.14, 1.45, 0.063), Color("c22a1a"), "sign", desk)
-	sign_words("PLENTY", 0.022, Vector3(-0.02, 1.45, 0.063), Color("3f7a44"), "sign", desk)
-	_needle = needle(Vector3(-0.08, 1.55, 0.054), 0.15, "AIR", desk)
+	sign_words("0", 0.022, Vector3(-0.14, 1.45, 0.063), Color("c22a1a"), "sign", desk)
+	sign_words("5", 0.022, Vector3(-0.02, 1.45, 0.063), Color("3f7a44"), "sign", desk)
+	_needle = needle(Vector3(-0.08, 1.55, 0.054), 0.15, "PSI", desk)
 	box(Vector3(0.04, 0.34, 0.012), Vector3(0.18, 1.42, 0.052), BLACK, desk)
 	_arm = pivot(Vector3(0.18, 1.42, 0.05), desk)
 	tube([Vector3.ZERO, Vector3(0, 0, 0.13)], 0.011, STEEL, _arm)
 	ball(0.032, Vector3(0, 0, 0.14), ORANGE, _arm)
-	tape("PULL TO GO OUT", 0.02, Vector3(0, 1.17, 0.052), desk)
-	tape("PULL TO COME IN", 0.02, Vector3(0, 1.13, 0.052), desk)
-	tape("IT IS THE SAME LEVER", 0.02, Vector3(0, 1.09, 0.052), desk)
+	tape("PULL TO CYCLE AIRLOCK", 0.02, Vector3(0, 1.17, 0.052), desk)
 	_glow = lamp(Vector3(0, 2.2, 0), Color("ff7040"), 0.7, 3.2)
 	_glow.hide()
 	# Buttons to call it from either side.

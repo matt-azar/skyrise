@@ -29,7 +29,7 @@ var _player: Player
 
 func _ready() -> void:
 	_needle = needle(Vector3(0.46, 1.0, 0.074), 0.085, "DUST")
-	tape("KNOCK THREE TIMES", 0.02, Vector3(0.0, 1.045, 0.02))
+	tape("BRUSH SUIT HERE", 0.02, Vector3(0.0, 1.045, 0.02))
 	_brush = pivot(Vector3(-0.36, 0.80, 0.045))
 	rounded(Vector3(0.026, 0.28, 0.018), 0.008, Vector3(0, 0.10, 0), "#b08a5c r0.6", _brush)
 	rounded(Vector3(0.055, 0.15, 0.02), 0.008, Vector3(0, -0.02, 0), "#b08a5c r0.6", _brush)
@@ -108,7 +108,6 @@ func _use(player: Player) -> void:
 		tween.tween_property(_brush, "rotation:z", -0.3, 0.13)
 	tween.tween_property(_brush, "rotation:z", 0.0, 0.15)
 	if dust <= 0.05:
-		Captions.say(self, "Clean already. The brush disagrees.")
 		_shed(player, 8)
 		return
 	_shed(player, GRAINS)
@@ -118,7 +117,6 @@ func _use(player: Player) -> void:
 		brushed += 1
 		_count = 0
 		_prints.multimesh.visible_instance_count = 0
-		Captions.say(self, "Clean. It smells of spent matches.")
 		MoonBase.enter(self, "suits_brushed")
 	_show()
 

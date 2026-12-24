@@ -222,10 +222,10 @@ def place():
             P("control_radio", "moon_control_radio", 12, 6.52, 180), seat("peg", "SORRELL", 11.85, 5.62, 10),
             P("control_shelf", "moon_control_shelf", 11.45, 6.86, 180, y=1.72),
             P("control_teletype", "moon_control_teletype", 6.42, 2.3, 90), P("control_board", "moon_control_board", 6.11, 4.6, 90, y=1.48),
-            paper("control_paper_new", "new_here", 6.135, 1.77, 4.6 - .42, 90), paper("control_paper_count", "chair_count", 6.135, 1.26, 4.6 - .30, 90),
+            paper("control_paper_new", "comm_notes", 6.135, 1.77, 4.6 - .42, 90),
             paper("control_paper_menu", "menu", 6.135, 1.24, 4.6 - .62, 90),
             P("control_television", "moon_control_television", 17.45, 5.95, -118), seat("sam", "ACHTERBERG", 15.75, 5.3, 58), seat("iris", "CALLOWAY", 16.55, 4.45, 27),
-            P("control_computer", "moon_control_computer", 17.55, .55, -90), seat("ivy", "IVY", 16.9, 2.55, -108),
+            P("control_computer", "moon_control_computer", 17.55, .55, -90), seat("seven", "", 16.9, 2.55, -108),
             # The observatory
             P("control_telescope", "moon_control_telescope", 15, -6, y=0), P("control_stool", "moon_control_stool", 15.95, -7.35, 0),
             P("control_bench", "moon_control_bench", 17.55, -9.35, -90), P("control_cabinet", "moon_control_cabinet", 12.72, -10.6, 0),
@@ -233,7 +233,7 @@ def place():
             P("control_easel", "moon_control_easel", 13.0, -8.0, 90), paper("control_atlas", "star_atlas", 13.0 + .008, 1.012, -8.0, 90, True),
             picture("mosaic", "lunar_mosaic_1962", "USAF LUNAR WALL MOSAIC, 1962", 1.18, 1.017, 12.98, 1.62, -1.1, 180), picture("earth", "earth_1966", "THE EARTH.  LUNAR ORBITER 1, AUGUST 23, 1966", .95, .755, 12.1, 1.6, -3.2, 90),
             picture("copernicus", "copernicus_1966", "COPERNICUS.  LUNAR ORBITER 2, 1966", .74, .875, 12.1, 1.6, -9.0, 90),
-            picture("mars", "mars_1965", "MARS.  MARINER 4, JULY 1965", .52, .49, 16.18, 1.62, -1.1, 180), picture("mars_hand", "mars_by_hand_1965", "THE SAME PLANET, COLORED BY HAND WHILE THEY WAITED", .82, .422, 17.1, 1.62, -1.1, 180),
+            picture("mars", "mars_1965", "MARS.  MARINER 4, JULY 1965", .52, .49, 16.18, 1.62, -1.1, 180), picture("mars_hand", "mars_by_hand_1965", "MARS.  THE FIRST TELEVISION PICTURE, COLORED BY HAND, 1965", .82, .422, 17.1, 1.62, -1.1, 180),
             # Outside
             O("control_dish", "moon_control_dish", 15, 24), O("control_array", "moon_control_array", -31, -10, -105),
             O("control_flood_east", "moon_control_flood", 10.5, 15.5, 200, lit_by_lamp=True), O("control_flood_west", "moon_control_flood", -10.5, 13.5, 150, lit_by_lamp=False),

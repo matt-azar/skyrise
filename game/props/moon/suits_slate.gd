@@ -2,19 +2,19 @@ extends MoonSuitsProp
 ## Everybody's best at the bean bags, in chalk.
 
 const CHALK := Color("e9e7da")
-const BEST: Array[Array] = [["Ivy", "250"], ["Theo", "185"], ["Peg", "135"], ["Iris", "110"], ["Ed (built it)", "95"], ["Sam", "60"], ["Lionel", "35, twice"]]
+const BEST: Array[Array] = [["Theo", "185"], ["Peg", "135"], ["Iris", "110"], ["Ed", "95"], ["Sam", "60"], ["Lionel", "35"]]
 
 var _yours: Label3D
 
 
 func _ready() -> void:
-	sign_words("Bags. Best of five.", 0.06, Vector3(-0.1, 1.93, 0.036), CHALK, "hand")
+	sign_words("Bag toss. Best score with five bags.", 0.06, Vector3(-0.1, 1.93, 0.036), CHALK, "hand")
 	for i: int in BEST.size():
-		var y := 1.865 - 0.062 * i
+		var y := 1.865 - 0.07 * i
 		_line(BEST[i][0], -0.44, y)
 		_line(BEST[i][1], 0.18, y)
-	_line("You", -0.44, 1.865 - 0.062 * 7.1)
-	_yours = _line("", 0.18, 1.865 - 0.062 * 7.1)
+	_line("You", -0.44, 1.865 - 0.07 * 6.4)
+	_yours = _line("", 0.18, 1.865 - 0.07 * 6.4)
 	FloorManager.when_complete(_listen)
 
 

@@ -29,5 +29,5 @@ void fragment() {
 }
 
 void light() {
-	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * lit * max(dot(NORMAL, LIGHT), 0.0) / PI * 1.5;
+	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * (LIGHT_IS_DIRECTIONAL ? lit : 1.0) * max(dot(NORMAL, LIGHT), 0.0) / PI * 1.5;
 }

@@ -1,11 +1,13 @@
 class_name MoonLabReceiver
 extends Prop
-## The picture receiver for Prospector 4. It asks the old probe for a picture, draws it on the tube line by
+## The picture receiver for Prospector 4. It requests a picture, draws it on the tube line by
 ## line and prints it. The view is drawn once, by a camera where the probe's own is.
 
 const SHOT := Vector2i(400, 300)
 const LINE_SECONDS := 7.0
-const HILL := &"chairs"
+const CREW := 6
+## What the four stored pictures show: words, minutes past 9 PM, the place in terrain.py or plan coordinates, field of view.
+const PICTURES: Array[Array] = [["STILLWATER STATION", 47, Vector3(0, 1.5, 0), 24.0], ["SUPPER HILL", 53, "chairs", 8.0], ["KATYDID", 59, "home_pad", 9.0], ["HOUSE ROCK", 41, "house_rock", 16.0]]
 
 ## How many pictures have been asked for.
 var count := 0
@@ -35,14 +37,13 @@ func _ready() -> void:
 		rounded(Vector3(0.04, 0.5, 0.03), 0.012, Vector3(-0.24 + x * 0.3, 1.19, 0.1), "#b4b9bb r0.38 m0.75")
 	words("PROSPECTOR 4", 0.034, Vector3(0.4, 1.4, 0.092), Color("2a2d2e"), "sign")
 	words("PICTURE RECEIVER", 0.02, Vector3(0.4, 1.36, 0.092), Color("2a2d2e"), "sign")
-	words("BUILT TO LAST 90 DAYS", 0.013, Vector3(0.4, 1.33, 0.092), Color("a8371f"), "typed")
 	for i: int in 3:
 		cylinder(0.02, 0.025, Vector3(0.3 + i * 0.1, 1.24, 0.1), "#2a2d2e r0.5").rotation.x = PI / 2.0
 		box(Vector3(0.004, 0.018, 0.004), Vector3(0.3 + i * 0.1, 1.247, 0.114), "#f4efe2 r0.5").rotation.z = [0.5, -0.9, 0.2][i]
 	_lamp = ball(0.014, Vector3(0.3, 1.13, 0.095), "#4a1410 r0.4")
 	cylinder(0.034, 0.03, Vector3(0.42, 1.13, 0.1), "#d2571e r0.5").rotation.x = PI / 2.0
-	words("ASK", 0.018, Vector3(0.5, 1.13, 0.092), Color("2a2d2e"), "sign")
-	_handle = handle("Ask the probe for a picture", Vector3(1.3, 0.6, 0.1), Vector3(0, 1.2, 0.09), func(_player: Player) -> void: ask())
+	words("REQUEST", 0.018, Vector3(0.515, 1.13, 0.092), Color("2a2d2e"), "sign")
+	_handle = handle("Request a picture", Vector3(1.3, 0.6, 0.1), Vector3(0, 1.2, 0.09), func(_player: Player) -> void: ask())
 	_hiss = loop("loop_moon_lab_picture", Vector3(-0.2, 1.2, 0.1), -16.0, 9.0)
 	remember()
 
@@ -52,9 +53,8 @@ func ask() -> void:
 	if is_busy:
 		return
 	is_busy = true
-	_handle.prompt = "Receiving"
+	_handle.prompt = "Receiving a picture"
 	sound("switch", Vector3(0.42, 1.13, 0.1), -6.0)
-	Captions.say(self, "Asking. It takes the old thing a moment.")
 	var glow := StandardMaterial3D.new()
 	glow.albedo_color = Color("ff4a2a")
 	glow.emission_enabled = true
@@ -83,40 +83,36 @@ func ask() -> void:
 		count += 1
 		is_busy = false
 		_lamp.material_override = null
-		_handle.prompt = "Ask for another picture")
+		_handle.prompt = "Request a picture")
 
 
 ## For pictures: one that has already come in.
 func jump() -> void:
+	count = 1
 	await _look()
 	_tube.set_shader_parameter(&"photo", _shot)
 	_tube.set_shader_parameter(&"dust", 0.0)
-	_tube.set_shader_parameter(&"lines", 0.8)
+	_tube.set_shader_parameter(&"lines", 1.0)
 	_print()
 
 
-## Draws one frame from where the probe stands. The people in it were not there when the player looked.
+## Draws one stored picture from where the probe stands. The crew was on the hill when that one was taken.
 func _look() -> void:
 	var eye := MoonGround.place("probe") + MoonLabProbe.NECK + Vector3(0, 0.19, 0)
-	var base := MoonBase.of(self)
+	var picture_of := PICTURES[count % PICTURES.size()]
 	var people: Array[Vector3] = []
 	var at := MoonBase.middle + Vector3(0, 1.5, 0)
-	var field := 24.0
-	var hill := MoonGround.place(String(HILL))
-	var time := "10:0%d PM" % (6 + mini(count, 3))
-	if count == 1 or count == 2: # The same picture twice. Count them.
-		at = hill + Vector3(-3, 1.6, 0)
-		for i: int in 5 + count:
-			people.append(hill + Vector3(-9.0 + i * 1.55 + (0.8 if i == 6 else 0.0), 0, 1.5 * sin(i * 2.1) - 2.0))
-		field = 8.5
-		time = "9:5%d PM" % (1 + count * 2)
-	elif base != null and base.memory.has(MoonLabProbe.SEEN):
-		var was: Array = base.memory[MoonLabProbe.SEEN]
-		var feet := MoonBase.middle + Vector3(was[0], was[1], was[2])
-		people.append(feet)
-		at = feet + Vector3.UP * 0.9
-		field = clampf(rad_to_deg(2.0 * atan(1.7 / maxf(eye.distance_to(feet), 0.8))), 5.0, 75.0)
-	_words = "PROSPECTOR 4     JUL 20 1969  %s     SUBJECTS  %d" % [time, people.size()]
+	if picture_of[2] is String:
+		at = MoonGround.place(String(picture_of[2])) + Vector3(0, 2.0, 0)
+	if str(picture_of[2]) == "chairs":
+		# On the edge of the hilltop. From the probe the ground hides whoever stands farther back.
+		var edge := MoonGround.place("chairs") + Vector3(6.8, 0, -9.2)
+		edge.y = MoonGround.height(edge)
+		at = edge + Vector3(0, 1.2, 0)
+		for i: int in CREW:
+			people.append(edge + Vector3(0.804, 0, 0.595) * ((i - 2.5) * 1.6) + Vector3(-0.595, 0, 0.804) * (0.6 * sin(i * 2.1)))
+	var field: float = picture_of[3]
+	_words = "PROSPECTOR 4     JUL 20 1969  9:%02d PM     %s" % [picture_of[1], picture_of[0]]
 	_seen = people.size()
 	var window := SubViewport.new()
 	window.size = SHOT
@@ -134,7 +130,7 @@ func _look() -> void:
 	for feet: Vector3 in people:
 		var figure := _figure()
 		add_child(figure)
-		feet.y = maxf(MoonGround.height(feet), feet.y if people.size() == 1 else -INF)
+		feet.y = MoonGround.height(feet)
 		figure.global_position = feet
 		figure.rotation = Vector3.ZERO
 		figure.global_rotation = Vector3(0, feet.x * 1.3, 0)

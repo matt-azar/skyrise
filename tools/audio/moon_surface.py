@@ -88,16 +88,6 @@ def moon_surface_wheel():
     return mix(1.8, (0, shape(x, 0.1, 0.3), 0.6), (1.05, ring(96, METAL, 0.7), 0.9))
 
 
-def moon_surface_knock():
-    """Knuckles in a glove on thick iron."""
-    return mix(1.6, *[(0.38 * k, ring(74, [(1, 1, 0.4), (2.3, 0.4, 0.2), (3.9, 0.2, 0.1)], 0.8), 1.0) for k in range(3)])
-
-
-def moon_surface_answer():
-    """The same from below, slower, and one more."""
-    return mix(3.2, *[(0.62 * k, room(ring(58, [(1, 1, 0.5), (2.3, 0.3, 0.2)], 0.8), 0.7, 0.6, 700), 1.0) for k in range(4)])
-
-
 def main():
     wanted = sys.argv[1:]
     here = [name for name, made in globals().items() if name.startswith(("moon_surface_", "loop_moon_surface_")) and callable(made)]

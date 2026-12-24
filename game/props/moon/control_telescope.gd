@@ -6,7 +6,7 @@ extends Prop
 ## on the same switch as the control room.
 
 const GROUP := &"moon_control_telescope"
-const HINT := "[W] [A] [S] [D]  Steer     [E] [Q]  Closer, farther     [1]-[6]  Peg's list     [Space]  Take a plate     [F]  Control room lights"
+const HINT := "[W] [A] [S] [D]  Steer     [E] [Q]  Closer, farther     [1]-[6]  Set positions     [Space]  Take a plate     [F]  Control room lights"
 const MOUNT := Vector3(0, 1.8, 0)
 const EYE := Vector3(0, 1.38, -0.86)
 const WIDEST := 3.0 # Half the view, in degrees.
@@ -23,8 +23,7 @@ const SATURN := Vector2(128.0, 22.0)
 const PLEIADES := Vector2(95.0, 35.0)
 const PLATES := 3
 const ECHO := 2.6 # The switch's news has to get there, and the light has to come back.
-const POWERS: Array[Array] = [[0.9, "40 x"], [0.3, "100 x"], [0.1, "300 x"], [0.03, "1,000 x"], [0.003, "10,000 x"], [0.0003, "THE DIAL STOPS HERE"], [0.00002, "ED, WHAT DID YOU DO"], [0.0, "NEVER MIND.  LOOK"]]
-const LIST: Array[Array] = [["The Earth", 1.35], ["Supper Hill", 2.6], ["Jupiter", 0.4], ["Saturn", 0.1], ["The Pleiades", 1.1], ["", 0.0]]
+const LIST: Array[Array] = [["The Earth", 1.35], ["Supper Hill", 2.6], ["Jupiter", 0.4], ["Saturn", 0.1], ["The Pleiades", 1.1], ["New York", 0.2]]
 
 ## Where it points, and half the width of the view, in degrees. Plain numbers,
 ## because a Vector2 is not fine enough for a window in New York.
@@ -100,12 +99,12 @@ func _ready() -> void:
 		_glass.hide()
 		_motor.stop())
 	_motor = loop("loop_moon_control_turret", MOUNT, -14.0, 12.0)
-	var spare := handle("Control room lights", Vector3(0.12, 0.2, 0.12), Vector3(0.3, 1.1, -0.18), func(_who: Player) -> void: _switch_lights())
+	var spare := handle("Turn the control room lights on or off", Vector3(0.12, 0.2, 0.12), Vector3(0.3, 1.1, -0.18), func(_who: Player) -> void: _switch_lights())
 	spare.name = "Lights"
 	rounded(Vector3(0.09, 0.14, 0.05), 0.01, Vector3(0.3, 1.1, -0.16), "#e9ebe5 r0.5")
 	box(Vector3(0.014, 0.014, 0.04), Vector3(0.3, 1.1, -0.2), "#d2571e r0.5")
 	for i: int in 2:
-		words(["LIGHTS", "NEXT DOOR"][i], 0.012, Vector3(0.3, 1.145 - i * 0.09, -0.186), Color("2a2d2e"), "sign").rotation.y = PI
+		words(["LIGHTS", "CONTROL ROOM"][i], 0.012, Vector3(0.3, 1.145 - i * 0.09, -0.186), Color("2a2d2e"), "sign").rotation.y = PI
 	FloorManager.when_complete(func() -> void:
 		net = MoonControl.of(self)
 		if net != null:
@@ -152,9 +151,9 @@ func city() -> Array[float]:
 	return [float(at.x) + CITY.x * EARTH_SIZE / cos(deg_to_rad(at.y)), float(at.y) + CITY.y * EARTH_SIZE]
 
 
-## Turns to a line of Peg's list, counting from 0.
+## Turns to one of the set positions, counting from 0.
 func turn_to(line: int) -> void:
-	var at := [earth(), HILL + Vector2(0, 0.7), JUPITER, SATURN, PLEIADES][line] as Vector2
+	var at := [earth(), HILL + Vector2(0, 0.7), JUPITER, SATURN, PLEIADES, Vector2(city()[0], city()[1])][line] as Vector2
 	var from := [az, alt, log(half)]
 	var to := [az + wrapf(at.x - az, -180.0, 180.0), float(at.y), log(float(LIST[line][1]))]
 	if _swing != null:
@@ -170,11 +169,11 @@ func turn_to(line: int) -> void:
 ## Exposes a plate of what the eyepiece shows.
 func take_plate() -> void:
 	if exposed.size() >= PLATES:
-		Captions.say(self, "The holder is full. The trays are by the wall.")
+		Captions.say(self, "The plate holder is full. Develop the plates first.")
 		return
 	exposed.append(values())
 	sound("moon_control_shutter", EYE, -2.0)
-	Captions.say(self, "Plate exposed. It wants developing.")
+	Captions.say(self, "Plate %d of %d exposed." % [exposed.size(), PLATES])
 	var tween := create_tween()
 	tween.tween_property(_glass, "position:y", 0.4, 0.0)
 	tween.tween_interval(0.28)
@@ -220,10 +219,8 @@ func _on_pressed(event: InputEvent) -> void:
 	var wheel := event as InputEventMouseButton
 	if key != null and key.pressed and not key.echo:
 		var line := key.physical_keycode - KEY_1
-		if line >= 0 and line < 5:
+		if line >= 0 and line < LIST.size():
 			turn_to(line)
-		elif line == 5:
-			Captions.say(self, "\"6. Home. It is on the Earth somewhere, on the dark side, by the water. Keep going closer.\"")
 		elif key.physical_keycode == KEY_SPACE:
 			take_plate()
 		elif key.physical_keycode == KEY_F:
@@ -274,13 +271,22 @@ func _show() -> void:
 		return
 	values_into(_sky, values())
 	_read.text = "%05.1f  +%04.1f" % [az, alt]
-	for one: Array in POWERS:
-		if half >= one[0]:
-			_power.text = one[1]
-			break
+	_power.text = _power_of(half)
 	var yaw := clampf(wrapf(az - 180.0, -180.0, 180.0), -34.0, 34.0)
 	_tube.rotation = Vector3(-deg_to_rad(33.0 + alt * 0.35), -deg_to_rad(yaw), 0)
 	_oculus.set_shader_parameter(&"tube_way", _tube.basis.z)
+
+
+## The magnification, to two figures.
+func _power_of(view: float) -> String:
+	var power := 104.0 / view
+	var step := pow(10.0, floorf(log(power) / log(10.0)) - 1.0)
+	var digits := str(roundi(roundf(power / step) * step))
+	var text := ""
+	while digits.length() > 3:
+		text = "," + digits.right(3) + text
+		digits = digits.left(-3)
+	return digits + text + " x"
 
 
 ## Writes under the view what is in the middle of it.
@@ -290,22 +296,20 @@ func _name_it() -> void:
 	var off_city := Vector2(wrapf(place[0] - az, -180.0, 180.0), place[1] - alt).length()
 	var found := ""
 	if half < 0.00001 and off_city < 0.00001:
-		found = "Somebody else's telescope"
+		found = "New York"
 		MoonBase.enter(self, "new_york")
-	elif half < 0.0004 and off_city < 0.0003:
-		found = "One light on, 69 floors up"
 	elif half < 0.12 and off_city < 0.012:
 		found = "New York"
 	elif absf(wrapf(at.x - HILL.x, -180.0, 180.0)) < 2.2 and absf(at.y - HILL.y - 0.4) < 1.0:
 		found = "Supper Hill"
 	elif at.distance_to(earth()) < 1.0:
-		found = "The Earth. Half of it is asleep"
+		found = "The Earth"
 	elif at.distance_to(JUPITER) < maxf(half, 0.3):
-		found = "Jupiter, and four of its moons"
+		found = "Jupiter"
 	elif at.distance_to(SATURN) < maxf(half, 0.3):
 		found = "Saturn"
 	elif at.distance_to(PLEIADES) < maxf(half, 0.6):
-		found = "The Pleiades. Most people count six"
+		found = "The Pleiades"
 	if found == _named:
 		return
 	if _named == "Supper Hill": # Once it has been looked at and left, one chair is found to look back.

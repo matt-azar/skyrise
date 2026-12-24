@@ -1,8 +1,7 @@
 extends Prop
-## A pack of cards and a paper-clipped rule: high card does the washing up. There are fifty-one.
+## A pack of cards. Two are drawn at a time.
 
 const VALUES: Array[String] = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
-const MISSING := 5 * 4 + 1 # The seven of hearts.
 
 var _deck: Array[int] = []
 var _shown: Array[Node3D] = []
@@ -29,15 +28,14 @@ func _ready() -> void:
 		card.hide()
 		_shown.append(card)
 		_faces.append(face)
-	_use = handle("Cut the cards", Vector3(0.34, 0.08, 0.16), Vector3(0.02, 0.03, 0), func(_player: Player) -> void: _cut())
+	_use = handle("Draw two cards", Vector3(0.34, 0.08, 0.16), Vector3(0.02, 0.03, 0), func(_player: Player) -> void: _cut())
 	_shuffle()
 
 
 func _shuffle() -> void:
 	_deck.clear()
 	for card: int in 52:
-		if card != MISSING:
-			_deck.append(card)
+		_deck.append(card)
 	_deck.shuffle()
 
 
@@ -48,7 +46,6 @@ func _cut() -> void:
 	if _deck.size() < 2:
 		_shuffle()
 		sound("card", Vector3.ZERO, -6.0, 0.8)
-		Captions.say(self, "Fifty-one cards. The seven of hearts isn't here.")
 		for card: Node3D in _shown:
 			card.hide()
 		_busy = false
@@ -68,9 +65,6 @@ func _cut() -> void:
 		over.parallel().tween_property(card, "rotation:z", 0.0, 0.55)
 		over.tween_property(card, "position", Vector3(0.0 + i * 0.075, 0.002, 0), 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		await over.finished
-	var you := drawn[0] / 4
-	var house := drawn[1] / 4
-	Captions.say(self, "You wash up." if you > house else "The station washes up." if house > you else "A tie. Leave the dishes.")
 	_busy = false
 
 

@@ -22,7 +22,7 @@ func test_moon_living_pouch_wants_water_and_kneading() -> void:
 	if pouch == null:
 		return
 	await stand_on(-16.6, 1.55)
-	await use(_handle(galley, "Hot water"), "the hot water")
+	await use(_handle(galley, "Run the hot water"), "the hot water")
 	equal(pouch.water, "hot", "the water in the pouch")
 	for i: int in 6:
 		check(hands.item == pouch, "the pouch went before it was eaten")
@@ -143,8 +143,8 @@ func test_moon_living_sleep_and_read_in_the_bunks() -> void:
 
 
 func test_moon_living_paper_plane_flies_and_lies_there() -> void:
-	var bunk := await enter("LivingBunk7")
-	await stand_on(-9.0, -8.6)
+	var bunk := await enter("LivingBunk2")
+	await stand_on(-15.2, -8.7)
 	if bunk.get(&"closed"):
 		_handle(bunk, "Open the curtain").use(game.player)
 	await use(_handle(bunk, "Take the paper plane"), "the plane")

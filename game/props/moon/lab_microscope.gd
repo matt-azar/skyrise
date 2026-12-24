@@ -113,7 +113,7 @@ func put_in(which: int) -> void:
 
 func _hint() -> void:
 	var n := slides().size()
-	_station.say_hint("%s[A] [D]  Turn the stage     [Space]  Crossed filters: %s     [Esc]  Step back" % ["Slide %d of %d     [W] [S]  Change it     " % [_at + 1, n] if n > 1 else "One slide. The saw makes more.     ", "in" if is_crossed else "out"])
+	_station.say_hint("%s[A] [D]  Turn the stage     [Space]  Crossed filters: %s     [Esc]  Step back" % ["Slide %d of %d     [W] [S]  Change the slide     " % [_at + 1, n] if n > 1 else "Slide 1 of 1     ", "in" if is_crossed else "out"])
 
 
 func _on_pressed(event: InputEvent) -> void:

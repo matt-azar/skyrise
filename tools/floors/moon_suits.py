@@ -87,8 +87,8 @@ def hook_board():
     """Who is in and who is out."""
     w, h = 0.86, 0.80
     out = [b(w, h, 0.03, 0, 1.18, 0.015, SAGE_DARK, r=0.012), b(w - 0.05, 0.085, 0.008, 0, 1.865, 0.032, ORANGE, r=0.003), *screws(w, h, 0, 1.58, 0.032)]
-    for i in range(7):
-        y = 1.775 - i * 0.084
+    for i in range(6):
+        y = 1.775 - i * 0.098
         out += [b(0.44, 0.066, 0.006, -0.17, y - 0.033, 0.032, PANEL, r=0.002), b(0.27, 0.03, 0.006, 0.235, y - 0.015, 0.0315, BLACK, r=0.002)]
     return out
 
@@ -234,11 +234,11 @@ def step(n, x, y, z): return [disc(0.034, 0.01, x, y, z, ORANGE)]
 
 
 def board():
-    """The breakers. The main switch is in the middle, and six circuits with a seventh beside them."""
+    """The breakers. The main switch is in the middle, with six circuits beside it."""
     out = [cabinet(2.1, 1.62, 0.16, 0, 0.62, 0.08, ENAMEL, 0.03), b(2.0, 1.36, 0.012, 0, 0.72, 0.162, SAGE, r=0.005), b(2.0, 0.11, 0.014, 0, 2.095, 0.162, SAGE_DARK, r=0.005), s(1.9, 0.62, 0.12, 0, 0, 0.06, SAGE_DARK, r=0.02), *screws(2.0, 1.36, 0, 1.40, 0.169)]
     out += [b(0.46, 0.80, 0.02, -0.68, 0.86, 0.172, "#1d2022 r0.55", r=0.01), *[b(0.05, 0.09, 0.035, -0.68 + sx * 0.09, y, 0.195, BRASS, r=0.008) for sx in (-1, 1) for y in (0.98, 1.36)]]
-    for i in range(7):
-        x = -0.26 + 0.19 * i
+    for i in range(6):
+        x = -0.26 + 0.228 * i
         out += [b(0.12, 0.30, 0.03, x, 0.98, 0.18, "#1d2022 r0.5", r=0.012), b(0.03, 0.16, 0.006, x, 1.05, 0.196, "#060707 r1"), b(0.165, 0.04, 0.006, x, 0.90, 0.171, PANEL, r=0.002)]
     out += dial(0.0, 1.76, 0.172, 0.13, green=(0.42, 0.62)) + dial(0.36, 1.76, 0.172, 0.13) + dial(0.72, 1.76, 0.172, 0.13)
     return out + step(4, -0.86, 1.78, 0.172) + step(5, -0.26, 1.42, 0.172)
@@ -410,7 +410,7 @@ EAST, WEST, SOUTH, NORTH = 5.92, -5.92, 6.85, 1.405 # The suit room's walls, ins
 def paper(id, text, x, y, z, yaw): return P(id, "document", x, z, yaw, y=y, text="moon_suits/" + text, standing=True)
 
 
-def photo(name, x, hung, caption): return P("suits_photo_" + name, "moon_suits_photo", x, NORTH, 0, y=1.62, texture=f"res://art/textures/moon_suits/{name}.jpg", width=0.62, hung=hung, caption=caption)
+def photo(name, x, caption): return P("suits_photo_" + name, "moon_suits_photo", x, NORTH, 0, y=1.62, texture=f"res://art/textures/moon_suits/{name}.jpg", width=0.62, caption=caption)
 
 
 def place():
@@ -426,7 +426,7 @@ def place():
         P("suits_chamber", "moon_suits_chamber", 0, 8.75), P("suits_porch", "moon_suits_porch", 0, 10.5), P("suits_pole", "moon_suits_pole", 1.95, 13.0, y=rn(ground(1.95, 13.0))),
         P("suits_dado_south_west", "moon_suits_dado_south", -3.285, SOUTH, 180), P("suits_dado_south_east", "moon_suits_dado_south", 3.285, SOUTH, 180), P("suits_dado_west", "moon_suits_dado_west", WEST, 4.1, 90),
         P("suits_dado_north_west", "moon_suits_dado_north", -2.58, NORTH, 0), P("suits_dado_north_east", "moon_suits_dado_north", 2.58, NORTH, 0),
-        photo("walk_1964", 1.95, 90, "GRAVITY PRACTICE, 1964. THIS WAY UP."), photo("walk_1965", 2.7, -90, "GRAVITY PRACTICE, 1965. SO IS THIS ONE."), photo("ranger_1964", 3.5, 0, "FIRST LOOK, 1964. WE LIVE OFF THE EDGE."),
+        photo("walk_1964", 1.95, "REDUCED GRAVITY WALKING TEST, 1964"), photo("walk_1965", 2.7, "REDUCED GRAVITY WALKING TEST, 1965"), photo("ranger_1964", 3.5, "LUNAR SURFACE FROM RANGER 7, 1964"),
         # The works
         P("suits_works_pipes_west", "moon_suits_pipes_west", 6.08, -5.96, 90), P("suits_works_pipes_east", "moon_suits_pipes_east", 11.92, -5.96, 270),
         P("suits_works_dado_west", "moon_suits_dado_works_west", 6.08, -6.88, 90), P("suits_works_dado_east", "moon_suits_dado_works", 11.92, -3.27, 270), P("suits_works_dado_north_east", "moon_suits_dado_works", 11.92, -8.7, 270),
@@ -447,7 +447,7 @@ def V(name, x, z, yaw, pitch=0, y=1.67, **k): return {"name": name, "at": [x, y,
 
 VIEWS = [
     V("arrival", 0, 1.7, 180, 2), V("rack", 1.6, 4.4, -92, 0), V("ivy", 3.7, 6.1, -95, 2), V("shelf", 4.35, 3.2, -90, 18), V("hard", -2.0, 4.9, 175, -2), V("hooks", 2.3, 5.6, 180, -8), V("west", 0.5, 3.4, 105, -4), V("scale", -4.6, 5.9, 110, -8),
-    V("north", 0.2, 6.4, -20, 0), V("photos", 2.7, 3.4, 0, 0), V("toss", -3.75, 2.1, 180, -8), V("chamber", -0.9, 9.9, 0 - 35, -4), V("chamber_out", 0.7, 7.5, 170, -6),
+    V("north", 0.2, 6.4, -20, 0), V("button", 0.35, 12.2, -20, -8), V("photos", 2.7, 3.4, 0, 0), V("toss", -3.75, 2.1, 180, -8), V("chamber", -0.9, 9.9, 0 - 35, -4), V("chamber_out", 0.7, 7.5, 170, -6),
     V("porch", 0.0, 17.0, 0, -2, 1.17), V("porch_side", 4.4, 14.6, 58, -6, 1.3), V("pole", 1.0, 16.4, -14, 8, 1.17),
     V("works", 6.9, -2.3, -35, -4), V("works_door", 9.0, -1.5, 0, 0), V("works_board", 10.1, -8.35, -90, -4), V("works_cell", 9.7, -3.6, -90, -8), V("works_pump", 10.5, -2.9, 190, -14), V("works_battery", 7.6, -2.9, 170, -20),
     V("works_water", 7.7, -4.3, 90, -6), V("works_scrubber", 7.8, -6.3, 90, -10), V("works_oxygen", 8.0, -8.4, 90, -4), V("works_bench", 9.0, -9.2, 0, -14), V("works_west", 11.2, -9.6, 60, -4),

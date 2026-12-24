@@ -1,11 +1,16 @@
 {
   "lines": {
-    "loop_1": {"voice": "af_bella", "effect": "radio", "speed": 0.95, "text": "Stillwater station loop. It is Sunday evening. Supper was at seven. Yours is under the plate."},
-    "loop_2": {"voice": "af_bella", "effect": "radio", "speed": 0.95, "text": "The commander says stay off the air. I asked whether this counts as the air, and he thought about it for a long time. This is Peg. We're up the hill."},
-    "beacon_1": {"voice": "bf_emma", "effect": "radio", "speed": 0.75, "text": "One. Empty. Two. Empty. Three. Empty. Four. Empty. Five. Empty. Six. Empty."},
-    "beacon_2": {"voice": "bf_emma", "effect": "radio", "speed": 0.75, "text": "Seven. Taken. End of count."},
-    "houston_1": {"voice": "am_michael", "effect": "radio", "speed": 0.92, "text": "Stillwater, Houston. We did not hear that."},
-    "houston_2": {"voice": "am_michael", "effect": "radio", "speed": 0.88, "text": "And it was awfully good not to hear from you."},
-    "houston_3": {"voice": "am_michael", "effect": "radio", "speed": 0.92, "text": "Still not hearing you, Stillwater. Go on up and look at the view."}
+    "loop_1": {
+      "voice": "af_bella",
+      "effect": "radio",
+      "speed": 0.95,
+      "text": "This is Stillwater Station. The crew is on Supper Hill until the Earth rises. This message repeats."
+    },
+    "houston_1": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "speed": 0.92,
+      "text": "Stillwater, Houston. We received your signal. Stay off the air until further orders. Houston out."
+    }
   }
 }

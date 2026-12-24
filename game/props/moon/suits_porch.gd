@@ -15,9 +15,9 @@ var _is_lit := true
 func _ready() -> void:
 	var name_words := words("STILLWATER", 0.085, Vector3(-1.32, 1.66, 0.488), INK, "sign")
 	name_words.visibility_range_end = 30.0
-	var under := words("STATION     POP. 7", 0.045, Vector3(-1.32, 1.55, 0.488), INK, "sign")
+	var under := words("STATION", 0.045, Vector3(-1.32, 1.55, 0.488), INK, "sign")
 	under.visibility_range_end = 20.0
-	var please := words("WIPE YOUR FEET", 0.055, Vector3(0, 0.012, 1.40), PALE, "sign")
+	var please := words("WATCH YOUR STEP", 0.055, Vector3(0, 0.012, 1.40), PALE, "sign")
 	please.rotation.x = -PI / 2.0
 	please.outline_size = 8
 	please.outline_modulate = Color("2a2d2e")

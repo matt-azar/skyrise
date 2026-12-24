@@ -2,7 +2,7 @@ class_name MoonSuitsWater
 extends MoonSuitsWorks
 ## Three columns of water on its way round again, and a tap where it is clean.
 
-const COLUMNS: Array[Array] = [[-0.66, "YESTERDAY", "#8a6f38 r0.1 a0.72"], [-0.26, "TODAY", "#b9b07a r0.1 a0.6"], [0.14, "TOMORROW", "#dfeae2 r0.05 a0.42"]]
+const COLUMNS: Array[Array] = [[-0.66, "WASTE", "#8a6f38 r0.1 a0.72"], [-0.26, "FILTERED", "#b9b07a r0.1 a0.6"], [0.14, "DISTILLED", "#dfeae2 r0.05 a0.42"]]
 const SPOUT := Vector3(0.62, 1.28, 0.27)
 const FALL := 0.47
 const BUBBLES := 5
@@ -45,7 +45,7 @@ func _ready() -> void:
 	for i: int in 3: # The cabinet's drawers
 		handle("Open the drawer", Vector3(0.5, 0.5, 0.06), Vector3(-0.58 + 0.58 * i, 0.38, 0.53), func(_player: Player) -> void:
 			sound("drawer_open", Vector3(-0.58 + 0.58 * i, 0.4, 0.5), -10.0)
-			Captions.say(self, ["Filters. New.", "Filters. Not new.", "A very small sailboat."][i]))
+			Captions.say(self, "The drawer holds %s." % ["new filters", "used filters", "paper cups"][i]))
 	_hiss = loop("loop_moon_suits_tap", SPOUT, -12.0, 9.0)
 	_drip = loop("loop_moon_suits_drip", Vector3(-0.2, 1.3, 0.3), -20.0, 7.0)
 	join()
@@ -70,14 +70,13 @@ func _take(player: Player) -> void:
 	cup.add_child(water)
 	cup.on_use = func(by: Player) -> void:
 		if float(cup.data.water) <= 0.0:
-			Captions.say(by, "Empty. The tap is right there.")
+			Captions.say(by, "The cup can be filled at the tap.")
 			return
 		cup.data.water = 0.0
 		water.hide()
 		cup.verb = ""
 		Hands.of(by).describe()
 		Sounds.play(by, "moon_suits_sip", Vector3(0, 1.5, 0), -8.0)
-		Captions.say(by, "Cold, with a little of the pipe in it.")
 	sound("moon_suits_cup", Vector3(0.84, 1.2, 0.15), -10.0)
 	Hands.of(player).take(cup)
 
