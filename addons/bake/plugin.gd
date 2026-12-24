@@ -62,7 +62,27 @@ func _bake(id: String) -> String:
 	if data == null or data.get_user_count() == 0:
 		return "the bake made no lightmap"
 	print("%d surfaces in %.1f s" % [data.get_user_count(), (Time.get_ticks_msec() - started) / 1000.0])
-	return "" if EditorInterface.save_scene() == OK else "could not save lit.tscn"
+	if EditorInterface.save_scene() != OK:
+		return "could not save lit.tscn"
+	_drop_noise(folder + "light.exr")
+	return ""
+
+
+## Rounds away the last bits of the light. They are noise nobody can see, and they
+## make up a third of a file that is kept in the repository for good.
+static func _drop_noise(path: String) -> void:
+	var image := Image.load_from_file(path)
+	if image == null or image.get_format() not in [Image.FORMAT_RGBH, Image.FORMAT_RGBAH]:
+		return
+	var bytes := image.get_data()
+	var size := bytes.size()
+	bytes.resize(ceili(size / 8.0) * 8)
+	var words := bytes.to_int64_array()
+	for i: int in words.size():
+		words[i] &= ~0x0007000700070007
+	bytes = words.to_byte_array()
+	bytes.resize(size)
+	Image.create_from_data(image.get_width(), image.get_height(), false, image.get_format(), bytes).save_exr(path)
 
 
 ## Starts from an empty lightmap that already has a path, or Godot would ask.
@@ -80,6 +100,8 @@ func _prepare(id: String, folder: String) -> void:
 	var lightmap := LightmapGI.new()
 	lightmap.name = "Lightmap"
 	lightmap.quality = LightmapGI.BAKE_QUALITY_LOW if Args.has("draft") else LightmapGI.BAKE_QUALITY_HIGH
+	# Less detail makes a smaller file and a quicker bake, for a floor of many storeys.
+	lightmap.texel_scale = Building.read_json("res://data/floors/%s.json" % id).get("light_detail", 1.0)
 	lightmap.light_data = ResourceLoader.load(data_path, "", ResourceLoader.CACHE_MODE_REPLACE)
 	root.add_child(lightmap)
 	lightmap.owner = root

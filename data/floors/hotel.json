@@ -2,6 +2,7 @@
   "$schema": "../schema/floor.schema.json",
   "id": "hotel",
   "height": 3.6,
+  "light_detail": 0.7,
   "baseboard": "trim",
   "rooms": [
     {"id": "hall", "rect": [-10, 1.3, 10, 15], "floor": "hotel_marble", "ceiling": "hotel_plaster"},
