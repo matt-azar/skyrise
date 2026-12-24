@@ -40,6 +40,9 @@ POSTERS = {
     "thanksgiving": ("The_Chap_Book-Thanksgiving_no._-_Will_H_Bradley._LCCN97507377.jpg", 1280, (.018, .014, .982, .982)),
     "harper_may98": ("Harper's_(for)_May_LCCN2015646465.jpg", 1280, (.045, .017, .957, .98)),
     "harper_may99": ("Harper's_(for)_May_LCCN2015646469.jpg", 1280, (.04, .02, .98, .985)),
+    "twins": ("The_Chap-book._No._1,_the_twins_LCCN2014647783.tif", 1280, (.03, .02, .965, .975)),
+    "his_book": ("Bradley_his_book_-_Bradley._LCCN93500964.tif", 960, (.17, .075, .828, .945)),
+    "hey_fellows": ("Hey_fellows!_Your_money_brings_the_book_we_need_when_we_want_it_-_American_Library_Association_-_DPLA_-_eb046fddba736b988fec534ff4f8b3ec.jpg", 500, (.003, .003, .997, .997)), # The largest Commons has is not much larger.
 }
 OTHERS = {
     "augusta": (CLEVELAND + "1980.267/1980.267_print.jpg", (0, 0, 1, 1), 1600),

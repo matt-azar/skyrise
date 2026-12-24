@@ -47,7 +47,16 @@ def main():
             cut(original, *one["cut"], DISC if booth == "old" else HORN, OUT / f"{one['id']}.ogg")
     own = ROOT / "art/voices/lib_stairs/unlisted.ogg"
     if own.exists():
-        cut(own, 0, listed["unlisted"]["seconds"], WAX, OUT / "unlisted.ogg")
+        import numpy
+        import soundfile
+        voice, rate = soundfile.read(own)
+        parts, last = [numpy.zeros(int(0.4 * rate))], 0
+        for at, long in listed["unlisted"]["pauses"]: # She was not used to talking to a horn.
+            parts += [voice[last:int(at * rate)], numpy.zeros(int(long * rate))]
+            last = int(at * rate)
+        slow = cache / "unlisted_slow.wav"
+        soundfile.write(slow, numpy.concatenate([*parts, voice[last:], numpy.zeros(rate)]), rate)
+        cut(slow, 0, listed["unlisted"]["seconds"], WAX, OUT / "unlisted.ogg")
 
 
 if __name__ == "__main__":

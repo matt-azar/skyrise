@@ -189,9 +189,9 @@ def picture(id, name, x, z, yaw, tall=1.04, y=1.64, **k): return P(f"stairs_{id}
 
 
 WEST, SOUTH = 8.08, 1.22 # The faces of the walls
-WAR = ("books_wanted", "camp_library", "lonely_hours", "war_service")
+WAR = ("books_wanted", "camp_library", "hey_fellows", "lonely_hours", "war_service")
 WPA = ("january", "march", "september", "october")
-MAGAZINES = ("thanksgiving", "harper_may98", "harper_may99")
+MAGAZINES = ("thanksgiving", "harper_may98", "harper_may99", "twins", "his_book")
 
 
 def place():
@@ -199,7 +199,7 @@ def place():
            *[P(f"stairs_booth_{n + 1}", "lib_stairs_booth", 11.88 + n * 1.13, -3.1, booth=which, number=n + 1) for n, which in enumerate(("old", "night", "page"))],
            P("stairs_bench", "lib_stairs_bench", 15.75, -2.05), P("stairs_crate", "lib_stairs_crate", 8.42, -1.42, 90),
            P("stairs_carved_listen", "lib_stairs_carving", 12.35, OZ + .02, y=2.3, words_on_it="HEAR THEM", tall=.15)]
-    low += [picture(f"war_{i + 1}", name, WEST, .62 - i * 1.36 if i < 2 else .62 - i * 1.36, 90) for i, name in enumerate(WAR)]
+    low += [picture(f"war_{i + 1}", name, WEST, .58 - i * 1.09, 90, 1.0) for i, name in enumerate(WAR)]
     low += [picture(f"wpa_{i + 1}", name, 12.0 - i * 1.06, SOUTH, 180) for i, name in enumerate(WPA)]
     low += [picture(f"wpa_{i + 5}", name, 16.2 + i * 1.3, SOUTH, 180, 1.12) for i, name in enumerate(("curb", "passports"))]
     high = [P("stairs_rail", "lib_stairs_rail", OX, OZ), P("stairs_augusta", "lib_stairs_poster", WEST, -3.65, 90, y=1.75, picture="augusta", tall=1.3, gilt=True),
@@ -208,7 +208,7 @@ def place():
             *[P(f"stairs_bust_{who}", "lib_stairs_bust", 12.0 + i * 1.4, -1.95, who=who) for i, who in enumerate(("keller", "lincoln", "nobody", "anonymous", "reserved"))],
             P("stairs_found", "lib_stairs_found", 16.6, -.3), P("stairs_fountain", "lib_stairs_fountain", 19.15, -4.92),
             P("stairs_window_seat", "lib_stairs_window_seat", 19.56, -.55, 270), P("stairs_umbrellas", "salon_umbrella_stand", 12.35, 1.0, 180),
-            *[picture(f"magazine_{i + 1}", name, x, SOUTH, 180, 1.12) for i, (name, x) in enumerate(zip(MAGAZINES, (18.6, 17.3, 16.0)))]]
+            *[picture(f"magazine_{i + 1}", name, x, SOUTH, 180, 1.12) for i, (name, x) in enumerate(zip(MAGAZINES, (18.6, 17.3, 16.0, 11.0, 9.6)))]]
     return {"props": on(LOW, *low) + on(HIGH, *high), "lights": on(LOW, glow("stairs_posters_28", 9.2, -1.2, 3.2, .8, 5), glow("stairs_owls_28", 18.5, -.6, 3.2, .8, 5)) + on(HIGH, glow("stairs_landing_29", 9.4, -3.0, 3.4, .8, 5), glow("stairs_window_29", 18.2, -1.0, 3.4, .7, 5))}
 
 
