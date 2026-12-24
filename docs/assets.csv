@@ -1294,3 +1294,86 @@ art/sounds/haunted_shutter.ogg,Made by tools/audio/haunted_house.py,Made for Sky
 art/sounds/haunted_gas_on.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
 art/sounds/haunted_gas_off.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
 art/sounds/haunted_rested.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_trade/lily.webp,Leaded glass for the chapel windows,tools/assets/haunted_trade.py,Skyrise,Own work
+art/textures/haunted_trade/lily_light.webp,Leaded glass for the chapel windows,tools/assets/haunted_trade.py,Skyrise,Own work
+art/textures/haunted_trade/moth.webp,Leaded glass for the chapel windows,tools/assets/haunted_trade.py,Skyrise,Own work
+art/textures/haunted_trade/moth_light.webp,Leaded glass for the chapel windows,tools/assets/haunted_trade.py,Skyrise,Own work
+art/textures/haunted_trade/moon.webp,Leaded glass for the chapel windows,tools/assets/haunted_trade.py,Skyrise,Own work
+art/textures/haunted_trade/moon_light.webp,Leaded glass for the chapel windows,tools/assets/haunted_trade.py,Skyrise,Own work
+art/pictures/haunted/trade_josiah.jpg,"Portrait of Genio C. Scott, 1859",https://clevelandart.org/art/1965.475,Eastman Johnson,CC0
+art/pictures/haunted/trade_spectacles.jpg,"Nathaniel Olds, 1837",https://clevelandart.org/art/1991.134.2,Jeptha Homer Wade,CC0
+art/pictures/haunted/trade_churchyard.jpg,"Churchyard with Snow, c. 1835",https://clevelandart.org/art/1997.33,Andreas Borum,CC0
+art/pictures/haunted/trade_funeral.jpg,"A Funeral , c. mid-1870s-early 1880s",https://clevelandart.org/art/2008.368,Jean-Paul Laurens,CC0
+art/pictures/haunted/trade_couple.jpg,"Seated couple in mourning attire, c. 1856–58",https://clevelandart.org/art/2021.82,Unknown,CC0
+art/pictures/haunted/trade_sampler_urns.jpg,"Mourning Sampler, About 1810",https://www.artic.edu/artworks/36076,Mary Balch's School,CC0
+art/pictures/haunted/trade_sampler_pair.jpg,"Mourning Sampler, About 1815",https://www.artic.edu/artworks/193391,Smith Family,CC0
+art/pictures/haunted/trade_horse.jpg,"Giafar, 1850s",https://www.artic.edu/artworks/100348,Alfred Dedreux,CC0
+art/sounds/haunted_trade_toll.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_rope.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_pew_0.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_pew_1.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_pew_2.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_cough.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_lid_open.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_lid_close.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_latch.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_knock.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_locked.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_trade_bees.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_plane.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_trade_planing.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_nail_0.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_nail_1.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_nail_2.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_chisel.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_press.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_punch.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_trade_hooves.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_hoof.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_snort.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_whicker.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_bells.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_sweep.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_slot.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_wind_out.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_treadle.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_24.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_24.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_28.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_28.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_32.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_32.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_36.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_36.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_40.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_40.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_44.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_44.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_48.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_48.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_52.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_52.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_56.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_56.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_60.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_60.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_64.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_64.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_68.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_68.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_72.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_72.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_76.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_76.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_80.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_80.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_84.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_84.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_88.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_88.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_92.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_92.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_96.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_96.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_reed_100.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_trade_flute_100.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
