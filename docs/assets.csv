@@ -3505,3 +3505,7 @@ art/sounds/haunted_table_snap.ogg,Made by tools/audio/haunted_table.py,Made for 
 art/sounds/loop_haunted_table_breath.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
+art/textures/lab_talks/prints.webp,"Signs, labels, wrappers, cards and pictures for the secret lab's interview room, observation room and canteen, drawn by tools/assets/lab_talks.py",Made for Skyrise,Skyrise,Own work
+art/textures/lab_talks/acoustic.webp,"Perforated acoustic tile, drawn by tools/assets/lab_talks.py",Made for Skyrise,Skyrise,Own work
+art/sounds/lab_talks_*.ogg,"Sounds of the secret lab's interview room, observation room and canteen, made by tools/audio/lab_talks.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_talks_*.ogg,"Repeating sounds of the secret lab's interview room, observation room and canteen, made by tools/audio/lab_talks.py",Made for Skyrise,Skyrise,Own work
