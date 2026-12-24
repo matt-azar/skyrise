@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/pier/coaster_ride.gd" id="ext_1"]
+
+[node name="PierCoasterRide" type="StaticBody3D" unique_id=769770233]
+script = ExtResource("ext_1")
