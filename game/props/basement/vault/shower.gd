@@ -11,7 +11,7 @@ var _time := 0.0
 
 func _ready() -> void:
 	tube([Vector3(0, 0.9, 0.03), Vector3(0, 2.18, 0.03), Vector3(0, 2.28, 0.1), Vector3(0, 2.28, 0.42), Vector3(0, 2.2, 0.48)], 0.014, "chrome")
-	lathe([Vector2(0.02, 0.09), Vector2(0.03, 0.05), Vector2(0.1, 0.01), Vector2(0.1, 0.0), Vector2(0, 0.0)], Vector3(0, 2.1, 0.48), "chrome")
+	lathe([Vector2(0, 0.0), Vector2(0.1, 0.0), Vector2(0.1, 0.01), Vector2(0.03, 0.05), Vector2(0.02, 0.09)], Vector3(0, 2.1, 0.48), "chrome")
 	cylinder(0.035, 0.03, Vector3(0, 1.1, 0.05), "#c23a2c r0.4").rotation.x = PI / 2.0
 	cylinder(0.09, 0.006, Vector3(0, 0.004, 0.5), "metal_dark")
 	tube([Vector3(0.12, 2.26, 0.3), Vector3(0.12, 1.55, 0.3)], 0.003, "chrome")

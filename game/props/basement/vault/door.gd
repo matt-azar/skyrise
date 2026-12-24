@@ -343,10 +343,10 @@ func _turned(outline: Array[Vector2], at: Vector3, material: String, parent: Nod
 
 func _build_front(leaf: Node3D) -> void:
 	var still := pivot(Vector3.ZERO, leaf)
-	_turned([Vector2(0, 0.2), Vector2(1.02, 0.2), Vector2(1.05, 0.17), Vector2(1.05, 0.14), Vector2(1.3, 0.14), Vector2(1.36, 0.1), Vector2(1.52, 0.1), Vector2(1.54, 0.08), Vector2(1.54, 0.0), Vector2(1.42, 0.0),
-			Vector2(1.42, -0.26), Vector2(1.35, -0.26), Vector2(1.35, -0.54), Vector2(1.27, -0.54), Vector2(1.27, -0.76), Vector2(0.0, -0.76)], Vector3.ZERO, STEEL, still)
-	_turned([Vector2(1.08, 0.14), Vector2(1.09, 0.165), Vector2(1.25, 0.165), Vector2(1.26, 0.14)], Vector3.ZERO, BRONZE, still)
-	_turned([Vector2(0.0, 0.44), Vector2(0.14, 0.44), Vector2(0.2, 0.4), Vector2(0.22, 0.3), Vector2(0.44, 0.26), Vector2(0.48, 0.2)], Vector3.ZERO, BRONZE, still, 48)
+	_turned([Vector2(0.0, -0.76), Vector2(1.27, -0.76), Vector2(1.27, -0.54), Vector2(1.35, -0.54), Vector2(1.35, -0.26), Vector2(1.42, -0.26), Vector2(1.42, 0.0), Vector2(1.54, 0.0), Vector2(1.54, 0.08), Vector2(1.52, 0.1),
+			Vector2(1.36, 0.1), Vector2(1.3, 0.14), Vector2(1.05, 0.14), Vector2(1.05, 0.17), Vector2(1.02, 0.2), Vector2(0, 0.2)], Vector3.ZERO, STEEL, still)
+	_turned([Vector2(1.26, 0.14), Vector2(1.25, 0.165), Vector2(1.09, 0.165), Vector2(1.08, 0.14)], Vector3.ZERO, BRONZE, still)
+	_turned([Vector2(0.48, 0.2), Vector2(0.44, 0.26), Vector2(0.22, 0.3), Vector2(0.2, 0.4), Vector2(0.14, 0.44), Vector2(0.0, 0.44)], Vector3.ZERO, BRONZE, still, 48)
 	for i: int in 36: # Studs round the edge.
 		var angle := TAU * i / 36.0
 		var stud := cylinder(0.022, 0.03, Vector3(sin(angle) * 1.445, cos(angle) * 1.445, 0.108), BRONZE, still)
