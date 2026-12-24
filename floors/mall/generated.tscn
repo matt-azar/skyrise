@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 32d2de511ea22164aa6c3b195dd8a0ce as 61d324049599b221461e954fa3037d23
+; built from 3afde5a1d64d71f19aec640622448770 as 96980c8942ab659567511e0571c15490
 
 [ext_resource type="Material" path="res://art/materials/arcade_carpet.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/carpet.tres" id="ext_2"]
@@ -11386,7 +11386,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.6, 0, 0.75)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.7, 1.05, 0.72)
 
 [node name="NoodlesRegister" parent="Props" unique_id=1473410241 instance=ExtResource("ext_82")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.9, 1.05, 0.75)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.9, 1.05, 0.75)
 
 [node name="NoodlesSign" parent="Props" unique_id=1130978861 instance=ExtResource("ext_71")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 2.92, 1.42)
@@ -11402,7 +11402,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.7, 1.05, 0.72)
 stall = "pizza"
 
 [node name="PizzaRegister" parent="Props" unique_id=1055568027 instance=ExtResource("ext_82")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9, 1.05, 0.75)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.9, 1.05, 0.75)
 
 [node name="PizzaSign" parent="Props" unique_id=505003271 instance=ExtResource("ext_71")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 2.92, 1.42)
@@ -11420,7 +11420,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1.05, 0.72)
 stall = "burgers"
 
 [node name="BurgersRegister" parent="Props" unique_id=603080711 instance=ExtResource("ext_82")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3, 1.05, 0.75)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.3, 1.05, 0.75)
 
 [node name="BurgersSign" parent="Props" unique_id=1090944627 instance=ExtResource("ext_71")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2.92, 1.42)
@@ -11438,7 +11438,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 1.05, 0.72)
 stall = "sweets"
 
 [node name="SweetsRegister" parent="Props" unique_id=1497295592 instance=ExtResource("ext_82")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3, 1.05, 0.75)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16.3, 1.05, 0.75)
 
 [node name="SweetsSign" parent="Props" unique_id=1222301908 instance=ExtResource("ext_71")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 2.92, 1.42)
@@ -12272,7 +12272,7 @@ transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.996
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.35, 4, 9)
 
 [node name="ToysRegister" parent="Props" unique_id=954459516 instance=ExtResource("ext_395")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.32, 5, 9.55)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.32, 5, 9.55)
 
 [node name="ToysJack" parent="Props" unique_id=924620656 instance=ExtResource("ext_386")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.4, 5, 8.2)
@@ -12400,7 +12400,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12, 
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.05, 5, -10.1)
 
 [node name="CandyRegister" parent="Props" unique_id=31844924 instance=ExtResource("ext_395")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.98, 5, -11.1)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.98, 5, -11.1)
 shop = "candy"
 
 [node name="CandyHearts" parent="Props" unique_id=2138516830 instance=ExtResource("ext_122")]
@@ -12700,7 +12700,7 @@ reads = [{
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.35, 8, 10.9)
 
 [node name="MarginaliaRegister" parent="Props" unique_id=1905232674 instance=ExtResource("ext_186")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.35, 9.03, 10.4)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.35, 9.03, 10.4)
 remarks = ["No sale. There is a pressed flower under the twenties.", "It opens anyway. It likes the company.", "The last receipt says THANK YOU FOR READING THIS."]
 
 [node name="MarginaliaBell" parent="Props" unique_id=779553084 instance=ExtResource("ext_139")]
@@ -13455,7 +13455,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 8, 0.6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 8, -3.35)
 
 [node name="SecondHandRegister" parent="Props" unique_id=839849796 instance=ExtResource("ext_186")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 9, -3.38)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.5, 9, -3.38)
 remarks = ["No sale. The drawer is full of small springs.", "It gives you the time instead: now.", "The receipt is dated tomorrow."]
 
 [node name="SecondHandPhone" parent="Props" unique_id=324757945 instance=ExtResource("ext_184")]
@@ -13593,7 +13593,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 8, -14.55)
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.9, 8, -7.4)
 
 [node name="SitStayRegister" parent="Props" unique_id=1192118110 instance=ExtResource("ext_186")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.9, 9.03, -7.9)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.9, 9.03, -7.9)
 remarks = ["No sale. The drawer has hair in it.", "It rings. Something else rings a moment later.", "Under the twenties: one milk tooth, labeled."]
 
 [node name="SitStayJar" parent="Props" unique_id=1461614358 instance=ExtResource("ext_170")]
@@ -14583,7 +14583,7 @@ wide = 1.5
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 12, 5.3)
 
 [node name="VideoRegister" parent="Props" unique_id=790469732 instance=ExtResource("ext_438")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.1, 13.03, 5.3)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.1, 13.03, 5.3)
 amounts = ["NO SALE", "2.50", "4.50 LATE", "2955.50"]
 note = "Two pennies, a button and a claim check for a coat."
 
@@ -14985,7 +14985,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 12, -14.72)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 12, -8.35)
 
 [node name="SalonRegister" parent="Props" unique_id=406354218 instance=ExtResource("ext_438")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.25, 13.03, -8.35)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.25, 13.03, -8.35)
 amounts = ["NO SALE", "12.00", "45.00", "4.17"]
 note = "Hair pins. Only hair pins."
 
@@ -15259,7 +15259,7 @@ text = "mall_west15/recipe"
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17.95, 4, 4.7)
 
 [node name="MarloweTill" parent="Props" unique_id=1424718516 instance=ExtResource("ext_504")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17.95, 4.95, 5.45)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -17.95, 4.95, 5.45)
 
 [node name="MarloweCounterThings" parent="Props" unique_id=401658700 instance=ExtResource("ext_459")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17.85, 4.95, 4.45)
@@ -15488,14 +15488,14 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.
 picture = "elevation"
 
 [node name="ShoeCounter" parent="Props" unique_id=1906560663 instance=ExtResource("ext_485")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 4, -8.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 4, -7.95)
 
 [node name="ShoeTill" parent="Props" unique_id=397921004 instance=ExtResource("ext_504")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.9, 4.97, -8.92)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.9, 4.97, -7.97)
 shop = "The Other Shoe"
 
 [node name="ShoeNoise" parent="Props" unique_id=239588405 instance=ExtResource("ext_31")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3, 4.975, -8.78)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3, 4.975, -7.83)
 text = "mall_west15/noise"
 
 [node name="ShoeReturns" parent="Props" unique_id=1558937194 instance=ExtResource("ext_31")]
@@ -15605,7 +15605,7 @@ glow = 1.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.4, 4, -13.9)
 
 [node name="ShoePlant2" parent="Props" unique_id=1538387048 instance=ExtResource("ext_515")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.9, 4.97, -8.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.9, 4.97, -7.95)
 
 [node name="RecordsIsland1" parent="Props" unique_id=653304550 instance=ExtResource("ext_335")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.3, 8, 7.05)
@@ -15726,7 +15726,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.3, 8, 4.12)
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12, 8, 13.05)
 
 [node name="RecordsRegister" parent="Props" unique_id=311438079 instance=ExtResource("ext_508")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.55, 8.95, 13.05)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.55, 8.95, 13.05)
 totals = PackedStringArray("$0.00", "$33.45", "NO SALE", "$78.00", "OWE YOU")
 
 [node name="RecordsRules" parent="Props" unique_id=1277354853 instance=ExtResource("ext_31")]
@@ -15838,7 +15838,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.6, 8.822, 0.6)
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.9, 8, -3.05)
 
 [node name="PlugRegister" parent="Props" unique_id=1593884581 instance=ExtResource("ext_508")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.9, 8.97, -3.83)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.9, 8.97, -3.83)
 totals = PackedStringArray("$0.00", "$555.00", "PLUG IN", "$19.95", "ASK DAD")
 plastic = "#3a3c44 r0.5"
 
@@ -15924,7 +15924,7 @@ fixed = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.6, 8, -10.2)
 
 [node name="PhotoRegister" parent="Props" unique_id=428495031 instance=ExtResource("ext_508")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6, 8.95, -10.2)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.6, 8.95, -10.2)
 totals = PackedStringArray("$0.00", "$12.00", "$13.00", "1 HOUR", "$12.00")
 plastic = "#f2e6d6 r0.5"
 

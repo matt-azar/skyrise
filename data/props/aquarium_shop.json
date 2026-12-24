@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/props.schema.json",
   "props": {
-    "aq_ticket_desk": {"merge": true, "script": "res://game/props/aquarium/shop_ticket_desk.gd", "models": [{"scene": "res://art/models/CashRegister_01/CashRegister_01.gltf", "at": [-0.8987, 1.03, -0.1828], "turn": [0, -23, 0]}], "boxes": [
+    "aq_ticket_desk": {"merge": true, "script": "res://game/props/aquarium/shop_ticket_desk.gd", "models": [{"scene": "res://art/models/CashRegister_01/CashRegister_01.gltf", "at": [-0.8987, 1.03, -0.1828], "turn": [0, 157, 0]}], "boxes": [
       {"size": [0.096, 0.86, 0.096], "at": [-1.4923, 0.1, -0.1709], "material": "#1c5c4e r0.14", "solid": false, "shape": "lathe", "points": [[0.048, 0], [0.048, 0.86]], "sides": 8},
       {"size": [0.096, 0.86, 0.096], "at": [-1.4191, 0.1, -0.1215], "material": "#1c5c4e r0.14", "solid": false, "shape": "lathe", "points": [[0.048, 0], [0.048, 0.86]], "sides": 8},
       {"size": [0.096, 0.86, 0.096], "at": [-1.3444, 0.1, -0.0745], "material": "#1c5c4e r0.14", "solid": false, "shape": "lathe", "points": [[0.048, 0], [0.048, 0.86]], "sides": 8},
@@ -293,7 +293,7 @@
       {"size": [0.34, 0.95, 0.34], "at": [0, 0, -0.02], "material": "aq_brass", "solid": false, "shape": "lathe", "points": [[0.17, 0], [0.17, 0.012], [0.15, 0.025], [0.05, 0.045], [0.026, 0.07], [0.026, 0.88], [0.045, 0.9], [0.045, 0.93], [0.02, 0.95]]},
       {"size": [0.6, 1.1, 0.34], "at": [0, 0, 0], "material": "none"}
     ]},
-    "aq_shop_counter": {"merge": true, "script": "res://game/props/aquarium/shop_counter.gd", "models": [{"scene": "res://art/models/CashRegister_01/CashRegister_01.gltf", "at": [-0.62, 1.03, -0.02]}], "boxes": [
+    "aq_shop_counter": {"merge": true, "script": "res://game/props/aquarium/shop_counter.gd", "models": [{"scene": "res://art/models/CashRegister_01/CashRegister_01.gltf", "at": [-0.62, 1.03, -0.02], "turn": [0, 180, 0]}], "boxes": [
       {"size": [0.096, 0.86, 0.096], "at": [-1.056, 0.1, 0.25], "material": "#1c5c4e r0.14", "solid": false, "shape": "lathe", "points": [[0.048, 0], [0.048, 0.86]], "sides": 8},
       {"size": [0.096, 0.86, 0.096], "at": [-0.968, 0.1, 0.25], "material": "#1c5c4e r0.14", "solid": false, "shape": "lathe", "points": [[0.048, 0], [0.048, 0.86]], "sides": 8},
       {"size": [0.096, 0.86, 0.096], "at": [-0.88, 0.1, 0.25], "material": "#1c5c4e r0.14", "solid": false, "shape": "lathe", "points": [[0.048, 0], [0.048, 0.86]], "sides": 8},
