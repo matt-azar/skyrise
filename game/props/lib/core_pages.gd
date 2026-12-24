@@ -116,7 +116,7 @@ func _init(new_id: String, new_size := 1, from: Node = null) -> void:
 	if entries.size() < 2:
 		entries.clear()
 	var known := _known_of(id)
-	if known.get("key", "") == key_of(id):
+	if not known.is_empty() and known.get("key", "") == key_of(id):
 		_shapes = known.get("pictures", {})
 		_counts = (known.counts[size] as Array).duplicate(true)
 
