@@ -142,7 +142,7 @@ func start_on_floor() -> void:
 	await start_game()
 	await game.floors.load_floor(28)
 	game.elevator.place_at(28)
-	await stand_on(0, 0.0, 6.2)
+	await stand_on(0, 0.0, 4.3)
 	await settle()
 
 
@@ -197,8 +197,8 @@ func test_lib_reader_open_book() -> void:
 	lying.high = 1.0
 	lying.chapter = 2
 	game.floors.floor_root.add_child(lying)
-	lying.global_position = Vector3(0, Building.elevation(28), 5.5)
-	await stand_on(0, 0.0, 6.2)
+	lying.global_position = Vector3(0, Building.elevation(28), 3.6) # Between the elevator and the desk.
+	await stand_on(0, 0.0, 4.3)
 	await wait_until(lying.is_drawn, 3.0, "its pages")
 	equal(lying._leaves[0].page, lying._leaves[0].book.start(2) / 2 * 2, "the page it lies open at")
 	await use(lying._station, "the open book")
