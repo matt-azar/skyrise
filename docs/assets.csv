@@ -1405,3 +1405,49 @@ art/sounds/loop_radio_*.ogg,Made by tools/audio/radio.py,Made for Skyrise,Skyris
 art/textures/radio_prints.webp,"The radio station's posters and stickers, drawn by tools/floors/radio/prints.py",Made for Skyrise,Skyrise,Own work
 art/textures/yellow/*.webp,"Wallpaper, carpet, ceiling and stains drawn by tools/assets/yellow_textures.py",Made for Skyrise,Skyrise,Own work
 art/sounds/yellow_*.ogg and loop_yellow_*.ogg,Sounds of the thirteenth floor made by tools/audio/yellow.py,Made for Skyrise,Skyrise,Own work
+art/textures/airport/,"Carpet, terrazzo, wall panels, board letters, signs and posters, drawn by tools/airport/art.py",Made for Skyrise,Skyrise,Own work
+art/sounds/airport_bell.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_bite.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_button.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_buzzer.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_carousel_start.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_carousel_stop.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_case_down.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_case_lift.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_case_open.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_chime.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_cloth.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_dial.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_ding.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_flap.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_handset.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_key.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_latch.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_locked.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_metal.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_paper.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_pen.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_printer.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_psst.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_ring.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_rubber.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_sand.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_scan.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_sip.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_thud.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_tick.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_vend.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_walkway_start.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_walkway_stop.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/airport_wind.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_airport_bridge.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_airport_carousel.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_airport_claim.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_airport_clocks.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_airport_concourse.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_airport_fan.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_airport_flaps.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_airport_music.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_airport_walkway.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_airport_water.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_airport_wind.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work

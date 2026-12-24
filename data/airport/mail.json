@@ -1,0 +1,16 @@
+{
+  "boxes": [
+    { "name": "ALDER", "papers": 5, "line": "A schedule. Every line of it reads: D4 to D4, D4 to D4, D4 to D4." },
+    { "name": "BRISK", "papers": 0, "line": "Empty, and recently dusted." },
+    { "name": "COSTA", "papers": 2, "line": "A memo: \"Crews are reminded that turbulence is not a destination.\"" },
+    { "name": "DOYLE", "papers": 1, "line": "A postcard of this airport. On the back: \"Weather fine. Still taxiing.\"" },
+    { "name": "EVERS", "papers": 3, "line": "Three parking tickets, for a car on level 41." },
+    { "name": "FINCH", "papers": 1, "line": "\"Finch: the plane you asked about is not one of ours. Please describe it again.\"" },
+    { "name": "GRAY", "papers": 6, "line": "Six identical birthday cards, one for each year she was in the air." },
+    { "name": "HOLLIS", "papers": 1, "line": "A receipt for one jet bridge, extra long. Delivered. Signed for by the bridge." },
+    { "name": "IVY", "papers": 1, "line": "\"Ivy: your standby seat cleared in 1988. It is still clear.\"" },
+    { "name": "JUNO", "papers": 2, "line": "A seating chart. Every seat is marked \"aisle.\"" },
+    { "name": "SPARE", "papers": 1, "line": "A name tag, blank, with your coat's color of lint on it." },
+    { "name": "TOWER", "papers": 4, "line": "\"Tower: we can see you. Please stop waving.\"" }
+  ]
+}

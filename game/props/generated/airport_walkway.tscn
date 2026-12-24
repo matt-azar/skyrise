@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/airport/airport_walkway.gd" id="ext_1"]
+
+[node name="AirportWalkway" type="StaticBody3D" unique_id=310152373]
+script = ExtResource("ext_1")
