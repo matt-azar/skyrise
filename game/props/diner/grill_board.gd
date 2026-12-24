@@ -6,11 +6,11 @@ signal changed
 
 const MOST := 16
 ## Remarks, by what a dish did worst at. Nothing is ever refused.
-const BURNT: Array[String] = ["Charcoal. Some people ask for it.", "Black on both sides. It has character.", "That one could heat a house.", "Skip calls that Pittsburgh."]
-const RAW: Array[String] = ["It's still mooing.", "Rare. Very rare.", "The middle is thinking about it."]
-const ODD: Array[String] = ["Nobody ordered that. Somebody will.", "That isn't on the menu yet.", "Bold.", "It has everything in it but a reason."]
-const GOOD: Array[String] = ["Order up.", "That's how it goes.", "Skip would nod.", "Looks like the picture."]
-const GREAT: Array[String] = ["Order up. That one's a beauty.", "Perfect. Don't tell Skip.", "That is a plate of food.", "You could hang that in a window."]
+const BURNT: Array[String] = ["Burnt.", "Burnt on both sides.", "Burnt.", "Very burnt."]
+const RAW: Array[String] = ["It is raw.", "It is nearly raw.", "It is raw in the middle."]
+const ODD: Array[String] = ["That is not on the menu.", "That is not on the menu.", "Not on any ticket.", "That is not on the menu."]
+const GOOD: Array[String] = ["Order up.", "Order up.", "Good.", "Good."]
+const GREAT: Array[String] = ["Order up. Perfect.", "Perfect.", "Very good.", "Perfect."]
 ## Kinds with no doneness of their own.
 const COLD: Array[String] = ["cheese", "lettuce", "tomato", "onion", "pickle", "ketchup", "mustard", "mayo", "butter", "roll"]
 

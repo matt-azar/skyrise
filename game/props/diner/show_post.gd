@@ -53,10 +53,10 @@ func _ready() -> void:
 		dial.rotation.x = PI / 2.0
 		box(Vector3(0.003, 0.002, 0.012), Vector3(0, 0.008, -0.007), "#f1e7d0 r0.5", dial)
 		_dials.append(dial)
-		var take := handle("", Vector3(0.17, 0.13, 0.12), Vector3(0, 0.035, 0), func(_player: Player) -> void: _use(i), speaker)
+		var take := handle("", Vector3(0.17, 0.12, 0.12), Vector3(0, 0.04, 0), func(_player: Player) -> void: _use(i), speaker)
 		take.name = "Take"
 		_takes.append(take)
-		var knob := handle("", Vector3(0.11, 0.075, 0.13), Vector3(0, -0.066, 0.01), func(_player: Player) -> void: _turn(i), speaker)
+		var knob := handle("", Vector3(0.11, 0.075, 0.35), Vector3(0, -0.066, 0), func(_player: Player) -> void: _turn(i), speaker)
 		knob.name = "Knob"
 		_knobs.append(knob)
 		var cord := part(null, Vector3.ZERO)

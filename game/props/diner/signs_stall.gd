@@ -8,7 +8,7 @@ const WIDE := 1.4
 const DEEP := 1.7
 const DOOR := Vector3(0.66, 1.62, 0.028)
 const LATCH := Vector3(0.24, 1.02, DEEP / 2.0 - 0.05)
-const ANSWERS: Array[String] = ["Two knocks, from inside.", "Two knocks. Patient ones.", "Whoever it is hums a little."]
+const ANSWERS: Array[String] = ["Somebody knocks back.", "Somebody knocks back.", "Somebody knocks back."]
 
 ## Somebody is in there, until nobody looks.
 @export var taken := false

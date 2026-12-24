@@ -29,7 +29,7 @@ func _ready() -> void:
 		box(Vector3(0.082, 0.082, 0.016), Vector3(x, 0, 0), "#7fc6d8 r0.1", _carrier)
 	_lamp = handle("", Vector3(0.24, 0.26, 0.24), Vector3(0, 1.25, -0.16), _use_lamp)
 	_lamp.name = "Lamp"
-	_push = handle("Next slide", Vector3(0.4, 0.16, 0.1), Vector3(0, 1.22, 0.05), _use_push)
+	_push = handle("Next slide", Vector3(0.2, 0.16, 0.14), Vector3(-0.17, 1.22, 0.05), _use_push)
 	_push.name = "Push"
 	_fan = loop("loop_slide_projector", Vector3(0, 1.2, 0), -20.0, 5.0)
 	Blocks.light_from_probes(self)

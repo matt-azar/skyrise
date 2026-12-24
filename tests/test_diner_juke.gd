@@ -214,9 +214,9 @@ func test_diner_juke_board_hats_and_pictures() -> void:
 	check(hats.gone.is_empty() and Hands.of(game.player).item == null, "the hat is not back")
 	_station_of(photos).use(game.player)
 	await physics_frames(5)
-	check(Captions.showing(photos).contains("1953"), "no words for the first picture")
+	check(Captions.showing(photos).contains("John Vachon"), "no words for the first picture")
 	await press(&"left")
-	check(Captions.showing(photos).contains("1957"), "no words for the last picture")
+	check(Captions.showing(photos).contains("1943"), "no words for the last picture")
 
 
 ## The floor itself: everything is there, and a song is already on.

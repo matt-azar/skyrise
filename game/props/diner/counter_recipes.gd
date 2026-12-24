@@ -133,7 +133,7 @@ static func _strength(pumps: int) -> float:
 static func _found(item: String, quality: float) -> Dictionary:
 	quality = clampf(quality, 0.1, 1.0)
 	var title := String(Diner.item(item).title)
-	var remark := "Dot could not do better." if quality > 0.93 else "That will bring them back." if quality > 0.75 else "It will do. Barely." if quality > 0.5 else "Nobody sends it back. Nobody finishes it."
+	var remark := "Excellent." if quality > 0.93 else "Good." if quality > 0.75 else "Passable." if quality > 0.5 else "Poor."
 	return {"item": item, "title": title, "quality": quality, "remark": "%s. %s" % [title, remark]}
 
 
@@ -144,62 +144,62 @@ static func _odd(log_: Dictionary) -> Dictionary:
 	var scoops: Array = log_.scoops
 	var wet: float = log_.soda + log_.milk
 	var name := "House mix"
-	var remark := "It has no name. Now it does."
+	var remark := "It is not on the menu."
 	var quality := 0.5
 	if syrup.size() >= 4:
 		name = "Graveyard"
-		remark = "Every pump on the rail. Kids order it on a dare."
+		remark = "A little of every syrup."
 	elif pumps >= 6:
 		name = "Toothache"
-		remark = "Dentists drive in from two counties for this."
+		remark = "It is very sweet."
 	elif wet < 0.03 and pumps > 0 and scoops.is_empty():
 		name = "Straight syrup"
-		remark = "Ruthie's order. Don't tell Mel."
+		remark = "Ruthie orders this."
 	elif log_.soda > 0.2 and log_.milk < 0.03 and pumps == 0 and scoops.is_empty():
 		name = "Two cents plain"
-		remark = "Just soda. An old friend."
+		remark = "Plain soda water."
 		quality = 0.8
 	elif log_.milk > 0.2 and log_.soda < 0.03 and pumps == 0 and scoops.is_empty():
 		name = "Glass of milk"
-		remark = "Moo juice. The cow would be proud."
+		remark = "Cold milk."
 		quality = 0.8
 	elif _only(log_, ["chocolate"]) and log_.milk > 0.05 and log_.soda > 0.1 and scoops.is_empty():
 		name = "Egg cream"
-		remark = "No egg. No cream. Nobody knows why."
+		remark = "It has no egg and no cream."
 		quality = 0.95
 	elif syrup.has("cola") and log_.milk > 0.05 and scoops.is_empty():
 		name = "Muddy Comet"
-		remark = "Cola and milk. Someone's grandfather swore by it."
+		remark = "Cola and milk."
 	elif log_.milk > 0.1 and pumps > 0 and scoops.is_empty() and log_.soda < 0.05:
 		name = String(SYRUPS[syrup.keys()[0]].title) + " milk"
-		remark = "Good for the bones. Bad for lunch."
+		remark = "Milk and syrup."
 		quality = 0.8
 	elif syrup.has("cola") and not scoops.is_empty() and log_.soda > 0.2:
 		name = "Black cow from out of town"
-		remark = "Cola instead of root beer. The cow doesn't mind."
+		remark = "Cola instead of root beer."
 		quality = 0.8
 	elif log_.mixed > 0.0 and scoops.is_empty():
 		name = "Fuss over nothing"
-		remark = "Spun very hard, and still a drink."
+		remark = "There is no ice cream in it."
 	elif log_.mixed > 0.0:
 		name = "Neapolitan shake"
-		remark = "It couldn't make up its mind. It's better for it."
+		remark = "More than one flavor."
 		quality = 0.75
 	elif log_.banana and scoops.is_empty():
 		name = "Lonely banana"
-		remark = "A houseboat with nobody home."
+		remark = "A split needs ice cream."
 	elif not scoops.is_empty() and wet < 0.05:
 		name = "Dish of ice cream"
-		remark = "Simple. Hard to argue with."
+		remark = "No sauce."
 		quality = 0.75
 	elif log_.cream and pumps == 0 and wet < 0.05 and scoops.is_empty():
 		name = "Glass of cloud"
-		remark = "Nothing but whipped cream. Nobody has to know."
+		remark = "Only whipped cream."
 	elif int(log_.ice) > 0 and pumps == 0 and wet < 0.05:
 		name = "On the rocks"
-		remark = "Only the rocks."
+		remark = "Only ice."
 	elif log_.soda > 0.2 and pumps > 0:
 		name = " and ".join(PackedStringArray(syrup.keys().map(func(id: String) -> String: return String(SYRUPS[id].title).to_lower()))).capitalize().replace("And", "and") + " soda"
-		remark = "Not on the menu. It could be."
+		remark = "It is not on the menu."
 		quality = 0.75
 	return {"item": "house_mix", "title": name, "quality": quality, "remark": "%s. %s" % [name, remark]}

@@ -94,7 +94,7 @@ static func _pot_part(id: String, build: Callable) -> MeshInstance3D:
 ## Pours a cup from the pot in the player's hands. False if it is empty.
 static func pour_from(held: Held, by: Prop, at: Vector3) -> bool:
 	if int(held.data.cups) <= 0:
-		Captions.say(by, "The pot is empty. The urn never is.")
+		Captions.say(by, "The pot is empty. Fill it at the urn.")
 		return false
 	held.data.cups = int(held.data.cups) - 1
 	show_pot(held, int(held.data.cups))

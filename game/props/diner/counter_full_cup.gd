@@ -2,7 +2,7 @@ extends Prop
 ## The cup at the end of the counter. Drink from it as long as you like. It is
 ## always full when you look again.
 
-const REMARKS: Array[String] = ["It is still hot.", "Black, the way he takes it.", "You were sure you had finished this.", "The spoon is on the other side now."]
+const REMARKS: Array[String] = ["It is hot.", "Black, no sugar.", "It is hot.", "Black, no sugar."]
 
 var sips := 0
 

@@ -1,10 +1,40 @@
 {
   "lines": {
-    "beside_1": {"voice": "am_michael", "effect": "speaker", "speed": 0.85, "text": "You brought two forks. You always do."},
-    "beside_2": {"voice": "am_michael", "effect": "speaker", "speed": 0.85, "text": "I've seen this one. Don't worry, I won't say how it ends."},
-    "beside_3": {"voice": "am_michael", "effect": "speaker", "speed": 0.85, "text": "Look up a minute. No, not at the picture. Up."},
-    "beside_4": {"voice": "am_michael", "effect": "speaker", "speed": 0.85, "text": "Last row, last space. Nobody behind us. I like it here."},
-    "beside_5": {"voice": "am_michael", "effect": "speaker", "speed": 0.85, "text": "Eat your half. I had mine."},
-    "beside_6": {"voice": "am_michael", "effect": "speaker", "speed": 0.85, "text": "Next Friday, then. Same space."}
+    "beside_1": {
+      "voice": "am_michael",
+      "effect": "speaker",
+      "speed": 0.85,
+      "text": "Do you want the other fork?"
+    },
+    "beside_2": {
+      "voice": "am_michael",
+      "effect": "speaker",
+      "speed": 0.85,
+      "text": "I've seen this one."
+    },
+    "beside_3": {
+      "voice": "am_michael",
+      "effect": "speaker",
+      "speed": 0.85,
+      "text": "Look, up there."
+    },
+    "beside_4": {
+      "voice": "am_michael",
+      "effect": "speaker",
+      "speed": 0.85,
+      "text": "Are you cold? There's a blanket in the back."
+    },
+    "beside_5": {
+      "voice": "am_michael",
+      "effect": "speaker",
+      "speed": 0.85,
+      "text": "Eat your half. I had mine."
+    },
+    "beside_6": {
+      "voice": "am_michael",
+      "effect": "speaker",
+      "speed": 0.85,
+      "text": "Next Friday, then."
+    }
   }
 }

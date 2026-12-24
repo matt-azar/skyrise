@@ -88,7 +88,7 @@ static func _blanket(car: DinerCar, at: Vector3, yaw: float, color: String, stri
 
 static func _family(car: DinerCar) -> void:
 	_blanket(car, _back_seat(car, 0.42), 8.0, "#8a3b2c r0.98", "#e2d3a2 r0.98")
-	_look(car, "Plaid blanket", Vector3(0.42, 0.14, 0.32), _back_seat(car, 0.42) + Vector3(0, 0.06, 0), "Still warm on one side. Popcorn in the folds.")
+	_look(car, "Plaid blanket", Vector3(0.42, 0.14, 0.32), _back_seat(car, 0.42) + Vector3(0, 0.06, 0), "There is popcorn in the folds.")
 	var bear := _place(car, _back_seat(car, -0.10) + Vector3(0, 0.0, -0.10), -14.0)
 	car.ball(0.075, Vector3(0, 0.08, 0), "#9a6a3c r0.98", bear)
 	car.ball(0.055, Vector3(0, 0.19, 0.01), "#9a6a3c r0.98", bear)
@@ -98,7 +98,7 @@ static func _family(car: DinerCar) -> void:
 		car.ball(0.026, Vector3(0.078 * side, 0.11, 0.03), "#8a5c32 r0.98", bear)
 		car.ball(0.0055, Vector3(0.02 * side, 0.20, 0.06), "#17120e r0.2", bear)
 	car.ball(0.024, Vector3(0, 0.178, 0.052), "#c39a66 r0.98", bear)
-	_look(car, "Bear", Vector3(0.2, 0.28, 0.2), _back_seat(car, -0.10) + Vector3(0, 0.12, -0.08), "He has the best seat. His name is Major.")
+	_look(car, "Bear", Vector3(0.2, 0.28, 0.2), _back_seat(car, -0.10) + Vector3(0, 0.12, -0.08), "His collar says Major.")
 	var cooler := _place(car, Vector3(0.25, 0.575, -2.0), 4.0)
 	car.rounded(Vector3(0.52, 0.30, 0.34), 0.03, Vector3(0, 0.15, 0), "#b9322a r0.35 m0.2", cooler).visibility_range_end = SEEN
 	car.rounded(Vector3(0.53, 0.05, 0.35), 0.02, Vector3(0, 0.325, 0), "#efe8d6 r0.4", cooler).visibility_range_end = SEEN
@@ -114,14 +114,14 @@ static func _yours(car: DinerCar) -> void:
 		for dot: Vector2 in [Vector2(-0.013, -0.013), Vector2(0.013, 0.013), Vector2.ZERO]:
 			car.cylinder(0.005, 0.001, Vector3(dot.x, dot.y, -0.0254), "#1f7f78 r0.9", die).rotation.x = PI / 2.0
 			car.cylinder(0.005, 0.001, Vector3(dot.x, 0.0254, dot.y), "#1f7f78 r0.9", die)
-	_look(car, "Plush dice", Vector3(0.16, 0.07, 0.08), _dash(car, 0.02) + Vector3(0, 0.03, 0), "Three and three. They always stop on three and three.")
+	_look(car, "Plush dice", Vector3(0.16, 0.07, 0.08), _dash(car, 0.02) + Vector3(0, 0.03, 0), "Both show three.")
 	var glasses := _place(car, _dash(car, -0.18), 24.0)
 	for side: float in [-1.0, 1.0]:
 		var lens := car.cylinder(0.024, 0.003, Vector3(0.032 * side, 0.022, 0), "#0f1c1c r0.08", glasses)
 		lens.rotation.x = PI / 2.0 - 0.15
 		car.box(Vector3(0.003, 0.004, 0.10), Vector3(0.058 * side, 0.028, 0.05), "#e9dfc6 r0.3", glasses)
 	car.box(Vector3(0.118, 0.007, 0.004), Vector3(0, 0.040, 0), "#e9dfc6 r0.3", glasses)
-	_look(car, "Sunglasses", Vector3(0.14, 0.07, 0.14), _dash(car, -0.18) + Vector3(0, 0.03, 0.02), "For the drive west. It is a quarter past ten at night.")
+	_look(car, "Sunglasses", Vector3(0.14, 0.07, 0.14), _dash(car, -0.18) + Vector3(0, 0.03, 0.02), "Prescription lenses.")
 
 
 static func _skip(car: DinerCar) -> void:
@@ -129,11 +129,11 @@ static func _skip(car: DinerCar) -> void:
 	car.cylinder(0.042, 0.20, Vector3(0, 0.10, 0), "#7c2320 r0.35 m0.3", flask)
 	car.cylinder(0.043, 0.012, Vector3(0, 0.20, 0), "#cfd2d6 r0.2 m1", flask)
 	car.cylinder(0.036, 0.065, Vector3(0, 0.235, 0), "#cfc7b4 r0.3 m0.4", flask)
-	_look(car, "Thermos", Vector3(0.12, 0.28, 0.12), _seat(car, -0.58) + Vector3(0, 0.13, -0.10), "Coffee. A cook who drinks somebody else's coffee is not to be trusted, it says on the tape.")
+	_look(car, "Thermos", Vector3(0.12, 0.28, 0.12), _seat(car, -0.58) + Vector3(0, 0.13, -0.10), "Coffee. The tape says: Skip's. Hands off.")
 	var hat := _place(car, _dash(car, -0.42), -20.0)
 	car.lathe([Vector2(0.115, 0.0), Vector2(0.118, 0.006), Vector2(0.074, 0.016), Vector2(0.066, 0.06), Vector2(0.045, 0.072), Vector2(0.0, 0.07)], Vector3.ZERO, "#c9c0a4 r0.95", hat)
 	car.cylinder(0.071, 0.012, Vector3(0, 0.022, 0), "#4a5a3c r0.95", hat)
-	_look(car, "Fishing hat", Vector3(0.24, 0.09, 0.24), _dash(car, -0.42) + Vector3(0, 0.04, 0), "Three flies in the band. Saturday was going to be the day.")
+	_look(car, "Fishing hat", Vector3(0.24, 0.09, 0.24), _dash(car, -0.42) + Vector3(0, 0.04, 0), "Three flies in the band.")
 
 
 static func _sweet(car: DinerCar) -> void:
@@ -143,9 +143,9 @@ static func _sweet(car: DinerCar) -> void:
 	car.rounded(Vector3(0.036, 0.012, 0.078), 0.005, Vector3(0, -0.044, 0.008), "#b98a4a r0.35 m0.7", shoe)
 	car.rounded(Vector3(0.034, 0.030, 0.040), 0.012, Vector3(0, -0.024, -0.010), "#b98a4a r0.35 m0.7", shoe)
 	car.ball(0.0185, Vector3(0, -0.032, 0.028), "#b98a4a r0.35 m0.7", shoe)
-	_look(car, "Baby shoe", Vector3(0.07, 0.09, 0.1), from + Vector3(0, -0.15, -0.012), "Dipped in bronze. On the sole, in tiny letters: first steps, March 3.")
+	_look(car, "Baby shoe", Vector3(0.07, 0.09, 0.1), from + Vector3(0, -0.15, -0.012), "Dipped in bronze. Engraved: First steps, March 3.")
 	_blanket(car, _back_seat(car, -0.30), -6.0, "#e7dcc0 r0.98", "#7fa6b8 r0.98")
-	_look(car, "Knitted blanket", Vector3(0.42, 0.14, 0.32), _back_seat(car, -0.30) + Vector3(0, 0.06, 0), "Somebody small slept through the first feature here.")
+	_look(car, "Knitted blanket", Vector3(0.42, 0.14, 0.32), _back_seat(car, -0.30) + Vector3(0, 0.06, 0), "A bottle is wrapped in it.")
 
 
 static func _letterman(car: DinerCar) -> void:
@@ -162,7 +162,7 @@ static func _letterman(car: DinerCar) -> void:
 	letter.outline_size = 10
 	letter.outline_modulate = Color("f4ecd4")
 	letter.visibility_range_end = 9.0
-	_look(car, "Letter jacket", Vector3(0.46, 0.18, 0.40), at + Vector3(0, 0.09, -0.04), "Track and field. The name tag says Dale, and under it, in lipstick, mine.")
+	_look(car, "Letter jacket", Vector3(0.46, 0.18, 0.40), at + Vector3(0, 0.09, -0.04), "Track and field. The name tag says Dale.")
 	var from := _hang(car)
 	var tassel := _place(car, from + Vector3(0, -0.05, -0.012), 0.0)
 	car.box(Vector3(0.002, 0.05, 0.002), Vector3(0, 0.02, 0), "#e2bd4c r0.9", tassel)
@@ -179,6 +179,6 @@ static func _ivy(car: DinerCar) -> void:
 		var turn := TAU * i / 7.0
 		car.ball(0.010, Vector3(0.018 + cos(turn) * 0.014, 0.158 + sin(turn) * 0.014, -0.016), "#f6f2e6 r0.8", vase)
 	car.ball(0.008, Vector3(0.018, 0.158, -0.020), "#e8b93a r0.8", vase)
-	_look(car, "Daisy", Vector3(0.09, 0.2, 0.09), _dash(car, 0.0) + Vector3(0, 0.09, 0), "Fresh this morning. It is fresh every morning.")
+	_look(car, "Daisy", Vector3(0.09, 0.2, 0.09), _dash(car, 0.0) + Vector3(0, 0.09, 0), "Freshly cut.")
 	_blanket(car, _back_seat(car, 0.0), 0.0, "#5d7f86 r0.98", "#f1e7d0 r0.98")
-	_look(car, "Folded blanket", Vector3(0.42, 0.14, 0.32), _back_seat(car, 0.0) + Vector3(0, 0.06, 0), "Folded for two. It has never been unfolded.")
+	_look(car, "Folded blanket", Vector3(0.42, 0.14, 0.32), _back_seat(car, 0.0) + Vector3(0, 0.06, 0), "It still has the store's pin in it.")

@@ -9,9 +9,9 @@ func _ready() -> void:
 		var mesh := DinerCounterMesh.once("toothpick", func(made: DinerCounterMesh) -> void: made.cylinder(0.0011, 0.066, Vector3(0, 0.002, 0), "#e3c08a r0.8", Vector3(0, 0, 90), 6))
 		var pick := DinerCounterMesh.item(&"diner_toothpick", "Toothpick", Vector3(0.07, 0.01, 0.01), mesh)
 		pick.pose = Transform3D(Basis.from_euler(Vector3(0.2, 0.9, 0.3)), Vector3(0.09, -0.12, -0.3))
-		pick.verb = "Look like Skip"
+		pick.verb = "Chew it"
 		pick.on_use = func(by: Player) -> void:
-			Captions.say(by, "You lean on things and say nothing.", 3.0)
+			Captions.say(by, "It tastes of mint.", 3.0)
 			Hands.of(by).discard()
 		Hands.of(player).take(pick))
 	handle("Take a mint", Vector3(0.12, 0.08, 0.12), Vector3(0.07, 0.04, 0), func(player: Player) -> void:
@@ -22,7 +22,7 @@ func _ready() -> void:
 		mint.verb = "Eat"
 		mint.on_use = func(by: Player) -> void:
 			Sounds.play(by.camera, "diner_bite", Vector3(0, -0.1, -0.2), -18.0, 1.5)
-			Captions.say(by, "It melts before you can bite it.", 3.0)
+			Captions.say(by, "Peppermint.", 3.0)
 			Hands.of(by).discard()
 		Hands.of(player).take(mint))
 

@@ -45,7 +45,7 @@ func _pull(_player: Player) -> void:
 		_potato.hide()
 		_show()
 		if cut == FULL:
-			Captions.say(self, "A full bucket. It never stays that way."))
+			Captions.say(self, "The bucket is full."))
 	move.tween_property(_lever, "rotation:x", 0.0, 0.4).set_trans(Tween.TRANS_SINE)
 	move.tween_callback(func() -> void:
 		_potato.scale = Vector3.ONE

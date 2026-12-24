@@ -299,7 +299,7 @@ func change_over(side: int) -> void:
 		var diner := Diner.of(self)
 		if diner != null:
 			diner.memory["clean_changes"] = int(diner.memory.get("clean_changes", 0)) + 1
-		Captions.say(self, "A clean change. Nobody on the lot could tell.")
+		Captions.say(self, "A clean changeover.")
 		fact("diner_clean_change")
 	_after_work()
 
@@ -431,8 +431,8 @@ func _run_program(delta: float) -> void:
 		return
 	if by_hand:
 		by_hand = false
-		Captions.say(self, "Nobody was at the machine. It changed over anyway.")
-	if reels[other].is_empty() or is_out(other):
+		Captions.say(self, "The other projector has taken over.")
+	if reels[other].is_empty() or is_out(other) or gone[other] > 0.0:
 		_prepare(other, next_after(reels[active]))
 	threaded[other] = true
 	arcs[other] = true

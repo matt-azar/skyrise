@@ -53,12 +53,12 @@ PROPS = [
     *[P(f"cars_stop_{n}", "diner_cars_wheel_stop", spot(n)[0], spot(n)[1] + HUMP - .66) for n in (1, 4, 6, 9, 10)],
     P("cars_bin_tower", "diner_cars_bin", -2.92, -.4, -90, slot=[0, .92, .225]), P("cars_bin_booth", "diner_cars_bin", -15.2, 11.1, 180, slot=[0, .92, .225]), P("cars_bin_west", "diner_cars_bin", -19.7, 1.9, 90, slot=[0, .92, .225]),
     # The car the player may drive.
-    car(3, "star57", "yours", "2f9f98", "efe5cd", "CMT-057", .06, "The registration. The name on it is yours, in somebody's handwriting. Paid in full.", drives=True, tuned=0),
-    car(1, "woodie49", "family", "5a2020", "e6dcc4", "4H-7721", .22, "A map of the whole country. The Comet is circled, and so is home, and there is no road between them.", tuned=2),
+    car(3, "star57", "yours", "2f9f98", "efe5cd", "CMT-057", .06, "The registration and the owner's manual.", drives=True, tuned=0),
+    car(1, "woodie49", "family", "5a2020", "e6dcc4", "4H-7721", .22, "A road map and a box of crayons. The Comet is circled on the map.", tuned=2),
     car(4, "stepside51", "skip", "5f8288", "e6dcc4", "T-30418", .48, "Fuses, a spatula, and an unopened letter from a restaurant in Chicago.", rust=.34, tuned=4),
-    car(6, "dome48", "sweet", "6a5a44", "6a5a44", "1M-2206", .30, "A roll of dimes and two tickets. The second feature is circled.", rust=.10, tuned=0),
-    car(9, "hardtop57", "letterman", "a51d27", "f1e7d0", "GO-CATS", .10, "A ring box, empty, and a speech in pencil. The last line says: well?", tuned=1),
-    car(10, "dome48", "ivy", "23414a", "d9d2bd", "IV-1004", .03, "Two forks in a napkin. One is worn. The other has never been used.", tuned=3),
+    car(6, "dome48", "sweet", "6a5a44", "6a5a44", "1M-2206", .30, "A roll of dimes and two ticket stubs.", rust=.10, tuned=0),
+    car(9, "hardtop57", "letterman", "a51d27", "f1e7d0", "GO-CATS", .10, "An empty ring box and a speech in pencil.", tuned=1),
+    car(10, "dome48", "ivy", "23414a", "d9d2bd", "IV-1004", .03, "Two forks in a napkin.", tuned=3),
 ]
 LIGHTS = [glow("cars_forecourt_posts", -2.9, 4.6, .7, .5, 3.6, BUTTER_LIGHT := "#ffdf9c", rep=(1, 2, 0, 6.4)), glow("cars_yard_posts", -2.9, -8.6, .7, .5, 4.0, BUTTER_LIGHT),
           glow("cars_corner_west", -17.7, 11.0, .7, .5, 3.4, BUTTER_LIGHT), glow("cars_corner_east", -5.0, 11.0, .7, .5, 3.4, BUTTER_LIGHT)]

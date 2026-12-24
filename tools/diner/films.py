@@ -41,7 +41,7 @@ FILMS = {
                     "Destinat1956", "Public domain in the US (published 1956, not renewed; Prelinger Archives)"),
     "balloon": ("balloon.mp4", [(0, 421.5)], DOUBLES, 4, "Balloon Land", 1935, "Ub Iwerks", "cartoon",
                 "UBIwerksComiColorCartoonBalloonLand1935", "Public domain in the US (published 1935, not renewed)"),
-    "duck": ("duck.mp4", [(48.6, 61.5), (86.1, 255.1)], DOUBLES, 4, "Duck and Cover", 1951, "Federal Civil Defense Administration", "short",
+    "duck": ("duck.mp4", [(48.6, 61.5), (86.1, 255.1)], "null", 4, "Duck and Cover", 1951, "Federal Civil Defense Administration", "short",
              "DuckandC1951", "Public domain in the US (official film of the US Civil Defense Administration, 1951, not renewed), without its song"),
     "design": ("design.mp4", [(0, 57.3), (171.9, 316.5), (470.5, 555.8)], DOUBLES, 4, "Design for Dreaming", 1956, "MPO Productions", "short",
                "Designfo1956", "Public domain in the US (published 1956, MP7798 not renewed; Prelinger Archives)"),

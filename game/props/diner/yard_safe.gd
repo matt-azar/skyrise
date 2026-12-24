@@ -92,10 +92,10 @@ func _fill() -> void:
 	pay.rounded(Vector3(0.2, 0.09, 0.15), 0.01, Vector3(-0.1, 0.501, 0.04), "#8d9599 r0.4 m0.6")
 	part(pay.build(), Vector3.ZERO)
 	var envelopes := handle("Look at the pay envelopes", Vector3(0.2, 0.08, 0.14), Vector3(-0.09, 0.235, 0.07), func(_by: Player) -> void:
-		Captions.say(self, "Dot, Skip, June, Walter. Friday's pay, four envelopes. Each has a silver dollar extra."))
+		Captions.say(self, "Four pay envelopes: Dot, Skip, June and Walter. None has been picked up."))
 	var cash := handle("Look in the cash box", Vector3(0.22, 0.12, 0.17), Vector3(-0.1, 0.51, 0.05), func(_by: Player) -> void:
 		var diner := Diner.of(self)
-		Captions.say(self, "Tonight's tips so far: %s. Mel counts them twice and rounds up." % Diner.money(diner.tips() if diner != null else 0)))
+		Captions.say(self, "Tonight's tips so far: %s." % Diner.money(diner.tips() if diner != null else 0)))
 	var pies := Document.new()
 	pies.name = "Pies"
 	pies.text = "diner_yard/pie_account"
@@ -103,7 +103,7 @@ func _fill() -> void:
 	pies.rotation.y = -0.1
 	add_child(pies)
 	var can := handle("Look at the little can", Vector3(0.1, 0.12, 0.1), Vector3(0.12, 0.51, 0.08), func(_by: Player) -> void:
-		Captions.say(self, "Star white, the last of it. On the lid: for whatever that is. If it stays."))
+		Captions.say(self, "Star White, nearly empty. On the lid: for the new one."))
 	var tin := BowlingAssembly.new()
 	tin.lathe([Vector2(0, -0.045), Vector2(0.036, -0.045), Vector2(0.036, 0.03), Vector2(0.039, 0.032), Vector2(0.039, 0.037), Vector2(0.03, 0.037), Vector2(0.028, 0.033), Vector2(0, 0.033)], Vector3.ZERO, "#c2c7c9 r0.3 m0.85", Vector3.ZERO, 22)
 	tin.cylinder(0.0365, 0.045, Vector3(0, -0.01, 0), "#1c2b4a r0.6", Vector3.ZERO, 22)

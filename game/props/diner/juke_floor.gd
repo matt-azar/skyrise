@@ -72,7 +72,7 @@ func _begin() -> void:
 	if _box == null or _box.doing == DinerJukeBox.Doing.IDLE:
 		_another()
 	elif _box.is_playing() and not DinerJukeRecords.side(_box.current).has("dance"):
-		_say("No steps to this one. Make some up.")
+		_say("No set steps for this record.")
 
 
 func _end() -> void:
@@ -91,7 +91,7 @@ func _end() -> void:
 ## Puts on a record that dances differently from this one.
 func _another() -> void:
 	if _box == null:
-		_say("It's quiet. Dance anyway.")
+		_say("No record is playing.")
 		return
 	var now := String(DinerJukeRecords.side(_box.current).get("dance", ""))
 	var next := DinerJukeRecords.find(FIRST_DANCE)
@@ -101,7 +101,7 @@ func _another() -> void:
 			next = side
 			break
 	_box.play_now(next)
-	_say("Wait for it...")
+	_say("Wait for the beat")
 
 
 func _on_pressed(event: InputEvent) -> void:
@@ -127,7 +127,7 @@ func step(to: int) -> void:
 			_partner_steps(to) # Following you, for a change
 		return
 	if steps.streak > 0 and steps.streak % 8 == 0:
-		_say(["Right on it", "Look at you", "Smooth", "Don't stop now", "Just like Friday"][(steps.streak / 8 - 1) % 5])
+		_say(["On the beat", "Good", "Smooth", "Very good", "Perfect"][(steps.streak / 8 - 1) % 5])
 
 
 func _process(delta: float) -> void:
@@ -140,7 +140,7 @@ func _process(delta: float) -> void:
 		steps = DinerJukeSteps.new(_box.current, DinerJukeRecords.beat_at(_box.current, seconds))
 		_led = -1.0
 		_name.text = steps.dance_name()
-		_say("" if steps.has_steps() else "No steps to this one. Make some up.")
+		_say("" if steps.has_steps() else "No set steps for this record.")
 	var near: Array[float] = [INF, INF, INF, INF, INF]
 	if steps != null:
 		steps.follow(seconds)

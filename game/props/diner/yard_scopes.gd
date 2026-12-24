@@ -101,9 +101,9 @@ func set_timer() -> void:
 	var watch := DinerMoonwatch.of(self)
 	sound("diner_yard_knob", _bell.position, -8.0)
 	if watch == null or watch.is_up:
-		Captions.say(self, "It's at zero. Look up.")
+		Captions.say(self, "Time is up.")
 		return
-	Captions.say(self, "Fifteen seconds. Whatever it is, it keeps appointments.")
+	Captions.say(self, "Fifteen seconds.")
 	var turn := create_tween()
 	turn.tween_property(_bell, ^"rotation:y", -2.4, 0.4).set_trans(Tween.TRANS_BACK)
 	turn.tween_property(_bell, ^"rotation:y", 0.0, 14.6)

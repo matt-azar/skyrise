@@ -101,11 +101,11 @@ func share() -> float:
 ## Nobody is ever told they were bad.
 static func praise(part: float) -> String:
 	if part >= 0.9:
-		return "The floor is yours."
+		return "Perfect."
 	if part >= 0.7:
-		return "You've done this before."
+		return "Very good."
 	if part >= 0.45:
-		return "You've got it now."
+		return "Good."
 	if part >= 0.2:
-		return "It's coming. One more song?"
-	return "Everybody starts with two left feet."
+		return "Getting there."
+	return "Watch the footprints."

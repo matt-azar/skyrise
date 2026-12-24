@@ -1,32 +1,172 @@
 {
   "lines": {
-    "time": {"voice": "af_nicole", "effect": "phone", "text": "At the tone, the time will be ten twenty-six. Exactly.", "speed": 0.95},
-    "weather_1": {"voice": "am_echo", "effect": "phone", "text": "Orrin County. Clear and cool. Wind out of the west, hardly any. You will want a sweater, and somebody to stand next to.", "speed": 0.9},
-    "weather_2": {"voice": "am_echo", "effect": "phone", "text": "Orrin County. Still clear. We have looked twice.", "speed": 0.9},
-    "operator_1": {"voice": "af_sarah", "effect": "phone", "text": "Operator. Oh, hello. All my lines are lit and nobody's talking. They've all put the receiver down and gone outside.", "speed": 0.9},
-    "operator_2": {"voice": "af_sarah", "effect": "phone", "text": "Operator. I can see the switchboard from the window, if I lean. I'll be here if you need me.", "speed": 0.9},
-    "operator_3": {"voice": "af_sarah", "effect": "phone", "text": "Operator. No, hon, there's no charge tonight.", "speed": 0.9},
-    "look_1": {"voice": "af_bella", "effect": "phone", "text": "Hello. Are you outside? Good. Turn your back to the light. Now give it a minute. There. That's all I do, I just remind people.", "speed": 0.9},
-    "look_2": {"voice": "af_bella", "effect": "phone", "text": "You again. Did it work? It's still up there, you know. It's mostly for you.", "speed": 0.9},
-    "look_3": {"voice": "af_bella", "effect": "phone", "text": "Straight up this time. I'll wait.", "speed": 0.9},
-    "moon": {"voice": "bm_george", "effect": "phone", "text": "I'm sorry. The moon is not in service. It was never on this circuit.", "speed": 0.9},
-    "hold_1": {"voice": "af_heart", "effect": "phone", "text": "Comet Diner, this is Dot, can you hold? Skip, where did everybody go? Skip?", "speed": 1.0},
-    "hold_2": {"voice": "af_heart", "effect": "phone", "text": "Comet Diner. We're all out front, hon. Come on over. You can't miss it.", "speed": 0.95},
-    "alley_1": {"voice": "af_sky", "effect": "phone", "text": "Hello? This is only the telephone in the alley. Somebody left it ringing.", "speed": 0.95},
-    "wrong": {"voice": "af_sarah", "effect": "phone", "text": "That number isn't one of ours. Try again, slower. We have all night.", "speed": 0.9},
-    "answer": {"voice": "af_heart", "effect": "phone", "text": "Is this the diner? One cherry pie, please, for whoever's in the last car. It's paid for.", "speed": 0.9},
-    "back_1": {"voice": "am_michael", "effect": "phone", "text": "Line test. You're coming through fine. You always were.", "speed": 0.9},
-    "back_2": {"voice": "am_michael", "effect": "phone", "text": "Line test. That's two rings and a good clear hello. Nothing wrong with this one.", "speed": 0.9},
-    "ships_1": {"voice": "bm_george", "effect": "radio", "text": "All ships. All ships. If you can see it, say so. That is all. Over.", "speed": 0.82},
-    "ships_2": {"voice": "bm_george", "effect": "radio", "text": "Trawler Margit, sixty north, says yes. Weather station four says yes. Lighthouse says yes, and good evening.", "speed": 0.82},
-    "ships_3": {"voice": "bm_george", "effect": "radio", "text": "All ships. We have no name for it yet. Please write down the time.", "speed": 0.82},
-    "ships_4": {"voice": "bm_george", "effect": "radio", "text": "All ships. There is nothing to be done about it. We only thought you would like to know. Over.", "speed": 0.82},
-    "menu_1": {"voice": "af_heart", "effect": "radio", "text": "Two over easy, whiskey down. One cherry comet. One pie, two forks. That's for the lot, space ten.", "speed": 0.9},
-    "menu_2": {"voice": "af_heart", "effect": "radio", "text": "Burn one, take it through the garden. Whoever's listening, yours is up.", "speed": 0.9},
-    "menu_3": {"voice": "af_heart", "effect": "radio", "text": "Kitchen's open. Kitchen's still open.", "speed": 0.85},
-    "lot_1": {"voice": "am_michael", "effect": "far", "text": "There. No, there. Over the sign.", "speed": 0.85},
-    "lot_2": {"voice": "af_sky", "effect": "far", "text": "Hush. Let Ruthie listen.", "speed": 0.85},
-    "lot_3": {"voice": "af_heart", "effect": "far", "text": "Would you look at that. Would you just look.", "speed": 0.8},
-    "lot_4": {"voice": "am_onyx", "effect": "far", "text": "I only painted the rest of it.", "speed": 0.8}
+    "time": {
+      "voice": "af_nicole",
+      "effect": "phone",
+      "text": "At the tone, the time will be ten twenty-six, exactly.",
+      "speed": 0.95
+    },
+    "weather_1": {
+      "voice": "am_echo",
+      "effect": "phone",
+      "text": "Orrin County. Clear and cool, with light wind from the west.",
+      "speed": 0.9
+    },
+    "weather_2": {
+      "voice": "am_echo",
+      "effect": "phone",
+      "text": "Orrin County. Clear and cool. No change is expected.",
+      "speed": 0.9
+    },
+    "operator_1": {
+      "voice": "af_sarah",
+      "effect": "phone",
+      "text": "Operator. I'm sorry, all the lines are busy.",
+      "speed": 0.9
+    },
+    "operator_2": {
+      "voice": "af_sarah",
+      "effect": "phone",
+      "text": "Operator. I'm sorry, that line doesn't answer.",
+      "speed": 0.9
+    },
+    "operator_3": {
+      "voice": "af_sarah",
+      "effect": "phone",
+      "text": "Operator. There's no charge for local calls tonight.",
+      "speed": 0.9
+    },
+    "look_1": {
+      "voice": "af_bella",
+      "effect": "phone",
+      "text": "Hello. Go outside and turn your back to the light. Give your eyes a minute. Then look up.",
+      "speed": 0.9
+    },
+    "look_2": {
+      "voice": "af_bella",
+      "effect": "phone",
+      "text": "Hello again. Look to the west this time, and go up from the trees.",
+      "speed": 0.9
+    },
+    "look_3": {
+      "voice": "af_bella",
+      "effect": "phone",
+      "text": "Look straight up. I'll wait.",
+      "speed": 0.9
+    },
+    "moon": {
+      "voice": "bm_george",
+      "effect": "phone",
+      "text": "I'm sorry. That number is not in service.",
+      "speed": 0.9
+    },
+    "hold_1": {
+      "voice": "af_heart",
+      "effect": "phone",
+      "text": "Comet Diner, this is Dot. Can you hold?",
+      "speed": 1.0
+    },
+    "hold_2": {
+      "voice": "af_heart",
+      "effect": "phone",
+      "text": "Comet Diner. We're all out front. Come on over.",
+      "speed": 0.95
+    },
+    "alley_1": {
+      "voice": "af_sky",
+      "effect": "phone",
+      "text": "Hello? This is the telephone in the alley.",
+      "speed": 0.95
+    },
+    "wrong": {
+      "voice": "af_sarah",
+      "effect": "phone",
+      "text": "That number is not in service. Please check it and dial again.",
+      "speed": 0.9
+    },
+    "answer": {
+      "voice": "af_heart",
+      "effect": "phone",
+      "text": "Is this the diner? One cherry pie, please, for space ten. It's paid for.",
+      "speed": 0.9
+    },
+    "back_1": {
+      "voice": "am_michael",
+      "effect": "phone",
+      "text": "Line test. The line is clear.",
+      "speed": 0.9
+    },
+    "back_2": {
+      "voice": "am_michael",
+      "effect": "phone",
+      "text": "Line test. Two rings. The line is clear.",
+      "speed": 0.9
+    },
+    "ships_1": {
+      "voice": "bm_george",
+      "effect": "radio",
+      "text": "All ships, all ships. Report any sighting of the satellite. Over.",
+      "speed": 0.82
+    },
+    "ships_2": {
+      "voice": "bm_george",
+      "effect": "radio",
+      "text": "Trawler Margit, sixty north. Sighted at ten twenty-six. Over.",
+      "speed": 0.82
+    },
+    "ships_3": {
+      "voice": "bm_george",
+      "effect": "radio",
+      "text": "Weather station four. Sighted at ten twenty-six. Over.",
+      "speed": 0.82
+    },
+    "ships_4": {
+      "voice": "bm_george",
+      "effect": "radio",
+      "text": "All ships. Please write down the time. Over.",
+      "speed": 0.82
+    },
+    "menu_1": {
+      "voice": "af_heart",
+      "effect": "radio",
+      "text": "Two over easy, whiskey down. One Cherry Comet. One cherry pie, two forks. Space ten.",
+      "speed": 0.9
+    },
+    "menu_2": {
+      "voice": "af_heart",
+      "effect": "radio",
+      "text": "Burn one, take it through the garden. Order up.",
+      "speed": 0.9
+    },
+    "menu_3": {
+      "voice": "af_heart",
+      "effect": "radio",
+      "text": "Kitchen's open.",
+      "speed": 0.85
+    },
+    "lot_1": {
+      "voice": "am_michael",
+      "effect": "far",
+      "text": "There. Over the sign.",
+      "speed": 0.85
+    },
+    "lot_2": {
+      "voice": "af_sky",
+      "effect": "far",
+      "text": "I see it.",
+      "speed": 0.85
+    },
+    "lot_3": {
+      "voice": "af_heart",
+      "effect": "far",
+      "text": "It's moving.",
+      "speed": 0.8
+    },
+    "lot_4": {
+      "voice": "am_onyx",
+      "effect": "far",
+      "text": "What time is it?",
+      "speed": 0.8
+    }
   }
 }

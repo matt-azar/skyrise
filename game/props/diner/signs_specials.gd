@@ -5,8 +5,8 @@ extends Prop
 
 const SIZE := Vector2(0.86, 0.62)
 const LONGEST := 24
-const FIRST: Array[String] = ["TODAY'S SPECIALS", "COMET BURGER & FRIES  75¢", "BLACK COW  30¢", "PIE IS ALWAYS SPECIAL", "SEE THE STARS  FREE"]
-const THANKS := "THANK YOU. THAT WAS GOOD."
+const FIRST: Array[String] = ["TODAY'S SPECIALS", "COMET BURGER & FRIES  75¢", "BLACK COW  30¢", "CHERRY PIE  25¢", "OPEN TILL MIDNIGHT"]
+const THANKS := "THANK YOU"
 const ALLOWED := "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,!?&'-:$¢"
 
 var lines: Array[String] = []

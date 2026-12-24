@@ -42,4 +42,4 @@ static func coin(prop: Prop, cents: int, slot := Vector3(0, 1, 0.2)) -> void:
 	if count(prop, "pocket") >= cents:
 		add(prop, "pocket", -cents)
 	else:
-		Captions.say(prop, "Somebody left a coin in the slot.", 2.5)
+		Captions.say(prop, "There is a coin in the slot already.", 2.5)

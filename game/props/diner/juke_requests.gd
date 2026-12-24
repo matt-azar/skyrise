@@ -3,8 +3,8 @@ extends Prop
 ## Tonight's requests, in chalk. Add a line and the Stardial plays it. What has been played is crossed out.
 
 const LINES := 6
-const ASKED: Array[Array] = [["one_more_song", "for Ivy"], ["comet_hop", "from the 4-H table"], ["cha_cha_lot", "June"], ["two_forks", "last space, back row"], ["satellite", "Ruthie, age 9"],
-	["blue_plate", "Skip. LOUD"], ["knee_slap", "Dot says sit down"], ["undertow", "the turquoise car"], ["main_street", "everybody"], ["slow_orbit", "Walter, 10:26"], ["turkey", "not funny, Mel"]]
+const ASKED: Array[Array] = [["one_more_song", "for Ivy"], ["comet_hop", "from the 4-H table"], ["cha_cha_lot", "June"], ["two_forks", "space 10"], ["satellite", "Ruthie, age 9"],
+	["blue_plate", "Skip, loud"], ["knee_slap", "the counter"], ["undertow", "space 3"], ["main_street", "everybody"], ["slow_orbit", "Walter"], ["turkey", "Mel"]]
 const CHALK: Array[Color] = [Color("f2f0e6"), Color("f3d98a"), Color("f2b2c2"), Color("bfe3dc")]
 
 var written := 3 # How many of ASKED there are, on from the first
@@ -64,7 +64,7 @@ func _ask(_player: Player) -> void:
 	var line: Array = ASKED[written % ASKED.size()]
 	var side := DinerJukeRecords.find(line[0])
 	if _box != null and (_box.queue.size() >= DinerJukeBox.MOST_QUEUED or side in _box.queue):
-		Captions.say(self, "They're still working on the last ones.", 2.5)
+		Captions.say(self, "There are six requests waiting.", 2.5)
 		return
 	written += 1
 	played.erase(line[0])

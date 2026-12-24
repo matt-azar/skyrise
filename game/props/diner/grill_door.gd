@@ -1,7 +1,7 @@
 extends Prop
 ## The back door. It has been painted shut, frame and all, more than once.
 
-const LINES: Array[String] = ["Painted shut.", "Painted shut. Six coats at least, and the first one is blue.", "Something on the other side is holding its breath. Or it's the wind.", "It isn't locked. It just isn't a door anymore."]
+const LINES: Array[String] = ["It is painted shut.", "It is painted shut.", "There is a draft under it.", "It is painted shut."]
 
 var _tries := 0
 

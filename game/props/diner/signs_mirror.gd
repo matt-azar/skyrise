@@ -2,7 +2,7 @@ extends Prop
 ## The long mirror over the basins: polished metal that shows the room's light, and
 ## nothing drawn twice. With a comb in hand, it is time to look sharp.
 
-const LINES: Array[String] = ["Looking sharp.", "One curl will not stay. It is better that way.", "Sharp enough for a homecoming."]
+const LINES: Array[String] = ["Looking sharp.", "Neat.", "Looking sharp."]
 
 var _combed := 0
 
@@ -15,5 +15,5 @@ func _ready() -> void:
 			Captions.say(self, LINES[_combed % LINES.size()])
 			_combed += 1
 		else:
-			Captions.say(self, "Fingers will do, but there is a comb machine by the door."))
+			Captions.say(self, "There is a comb machine by the door."))
 	made.name = "Glass"

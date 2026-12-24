@@ -49,7 +49,7 @@ func _paint(on: Control) -> void:
 		DinerYard.write(on, "%+.1f s" % off, Vector2(272, y), 36, Color("2f5a3a") if one.good else red)
 		DinerYard.write(on, "%d%%" % roundi(float(one.held) * 100.0), Vector2(404, y), 36)
 	if results.is_empty():
-		DinerYard.write(on, "Nothing yet. They told us spring.", Vector2(40, 184), 36)
+		DinerYard.write(on, "Nothing yet.", Vector2(40, 184), 36)
 	DinerYard.write(on, "Star groups found: %d of %d" % [watch.constellations.size() if watch != null else 0, (DinerMoonwatch.stars().constellations as Array).size()], Vector2(34, 640), 34)
 	# The chart. Its middle is straight up, and north is at the top.
 	var middle := Vector2(778, 372)

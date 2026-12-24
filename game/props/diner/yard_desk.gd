@@ -62,14 +62,14 @@ func _things() -> void:
 		box_.prism(star, 0.001, Vector3(-0.06 + 0.06 * i, 0.031, 0), "#2a2418 r0.8", Vector3(-90, 0, 0))
 	part(box_.build(), Vector3.ZERO, tin)
 	handle("Look in the tin", Vector3(0.22, 0.08, 0.16), Vector3(0, 0.02, 0), func(_by: Player) -> void:
-		Captions.say(self, "Star stencils, four sizes. All of them round. Real ones are, Mel says."), tin)
+		Captions.say(self, "Star stencils in four sizes. All of them are round."), tin)
 	var bottle := pivot(Vector3(0.02, -0.055, -0.17), _drawers[5])
 	var glass := BowlingAssembly.new()
 	glass.lathe([Vector2(0, 0), Vector2(0.03, 0), Vector2(0.032, 0.006), Vector2(0.032, 0.11), Vector2(0.012, 0.145), Vector2(0.012, 0.18), Vector2(0.015, 0.182), Vector2(0.015, 0.2), Vector2(0, 0.2)], Vector3(0.09, 0.033, 0), "#5a1216 r0.12", Vector3(0, 0, 90), 18)
 	glass.cylinder(0.0325, 0.06, Vector3(0.035, 0.033, 0), "#efe4c8 r0.8", Vector3(0, 0, 90), 18)
 	part(glass.build(), Vector3.ZERO, bottle)
 	handle("Read the bottle", Vector3(0.24, 0.09, 0.12), Vector3(0, 0.03, 0), func(_by: Player) -> void:
-		Captions.say(self, "Cherry syrup. In pencil: for Ivy's, if the drum runs out. It never has."), bottle)
+		Captions.say(self, "Cherry syrup. In pencil: for Ivy."), bottle)
 
 
 func slide(i: int, out: bool, at_once := false) -> void:

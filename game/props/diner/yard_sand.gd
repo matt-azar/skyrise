@@ -42,7 +42,7 @@ func _ready() -> void:
 	_hole.visible = false
 	# Whatever this is, it was buried before today.
 	_ball = handle("Look at the little ball", Vector3(0.2, 0.18, 0.2), Vector3(-0.36, TOP + 0.05, -0.3), func(_by: Player) -> void:
-		Captions.say(self, "A silver ball with four long whiskers. The tag says: R. Tarrant, age 7. My idea."))
+		Captions.say(self, "A silver ball with four long wires. The tag says: R. Tarrant, age 7."))
 	var toy := BowlingAssembly.new()
 	toy.ball(Vector3.ONE * 0.085, Vector3.ZERO, "#cfd3d6 r0.2 m0.9")
 	toy.lathe([Vector2(0.0435, -0.003), Vector2(0.0445, 0), Vector2(0.0435, 0.003)], Vector3.ZERO, DinerYard.STEEL, Vector3(0, 0, 20), 18)
@@ -57,7 +57,7 @@ func _ready() -> void:
 
 func build() -> void:
 	if towers >= PLACES.size():
-		Captions.say(self, "That's a whole launching ground. Rake it smooth to start over.")
+		Captions.say(self, "There is no more room. Rake it smooth to start over.")
 		return
 	sound("diner_yard_sand", _pail.position, -10.0)
 	var place := Vector3(PLACES[towers].x, TOP, PLACES[towers].y)

@@ -361,7 +361,7 @@ func act() -> void:
 
 func _set_out(kind: String) -> void:
 	if _glass != null and not DinerCounterRecipes.is_empty(contents):
-		Captions.say(self, "Take that one first, or pour it out with Q.", 3.0)
+		Captions.say(self, "Take that glass first, or pour it out with Q.", 3.0)
 		return
 	_clear()
 	contents = DinerCounterRecipes.empty_log(kind)
@@ -480,7 +480,7 @@ func _garnish(id: String) -> void:
 				sound("diner_counter_ice", WORK, -8.0, randf_range(0.92, 1.1)))
 		"cherries":
 			if int(contents.cherry) >= 3:
-				Captions.say(self, "Three is a crowd.", 2.0)
+				Captions.say(self, "Three cherries is enough.", 2.0)
 				return
 			_fly(DinerCounterMesh.once("flying cherry", func(mesh: DinerCounterMesh) -> void: mesh.cherry(Vector3.ZERO)), from, func() -> void:
 				contents.cherry = int(contents.cherry) + 1
@@ -491,7 +491,7 @@ func _garnish(id: String) -> void:
 				sound("diner_counter_click", WORK, -16.0, 1.4))
 		"banana":
 			if contents.glass != "boat":
-				Captions.say(self, "It wants a boat.", 2.0)
+				Captions.say(self, "A banana needs the boat dish.", 2.0)
 				return
 			_fly(DinerCounterMesh.once("flying banana", func(mesh: DinerCounterMesh) -> void: mesh.tube([Vector3(-0.08, 0.03, 0), Vector3(-0.045, 0.008, 0), Vector3(0, 0, 0), Vector3(0.045, 0.008, 0), Vector3(0.08, 0.03, 0)], 0.013, "#f3e2ae r0.5", 10)), from, func() -> void:
 				contents.banana = true
@@ -551,7 +551,7 @@ func _process(delta: float) -> void:
 		_glass.position = SPINDLE + Vector3(randf_range(-0.001, 0.001), 0, randf_range(-0.001, 0.001))
 		if float(contents.mixed) > 5.0 and not _said:
 			_said = true
-			Captions.say(self, "It is coming off the sides. That will do.", 3.0)
+			Captions.say(self, "That is enough cream.", 3.0)
 
 
 ## Runs soda or milk into the glass for a moment.
@@ -571,7 +571,7 @@ func pour(what: String, seconds: float) -> void:
 		if not contents.spilled:
 			contents.spilled = true
 			sound("diner_counter_dump", WORK, -12.0, 1.3)
-			Captions.say(self, "Over the side it goes. Give the foam time.", 3.0)
+			Captions.say(self, "It ran over. Let the foam settle as you pour.", 3.0)
 	_refresh()
 	if what == "soda":
 		_show_stream(NOZZLE, WORK, Color("dfeceb"))
@@ -623,7 +623,7 @@ func _can_place(off: float) -> void:
 func _seat_can() -> void:
 	if absf(_offset()) > RIGHT:
 		sound("diner_counter_rattle", SPINDLE, -5.0)
-		Captions.say(self, "It has to sit right.", 2.0)
+		Captions.say(self, "The can is not under the spindle.", 2.0)
 		return
 	_mixing = "spin"
 	_tag.modulate = Color("fff3d6")
@@ -648,7 +648,7 @@ func _stop_mixer() -> void:
 	_ring.show()
 	create_tween().tween_property(_can, "position", CAN_REST, 0.35).set_trans(Tween.TRANS_SINE)
 	station_view.say_hint(HINT + _wanted())
-	Captions.say(self, "Lumpy. Now a glass for it." if float(_can_log.mixed) < 3.0 else "Smooth. Now a glass for it." if float(_can_log.mixed) < 10.0 else "Thin as milk. Now a glass for it.", 3.0)
+	Captions.say(self, "Lumpy. Pick a glass for it." if float(_can_log.mixed) < 3.0 else "Smooth. Pick a glass for it." if float(_can_log.mixed) < 10.0 else "Too thin. Pick a glass for it.", 3.0)
 	choose("tall")
 
 
@@ -690,7 +690,7 @@ func _finish_glass() -> void:
 		Captions.say(self, "There is nothing in it.", 2.0)
 		return
 	if contents.glass == "can":
-		Captions.say(self, "Spin it first. Nobody drinks from the can. Nobody admits it.", 3.0)
+		Captions.say(self, "Spin it first, then pour it into a glass.", 3.0)
 		return
 	var found := DinerCounterRecipes.judge(contents)
 	var data := {"item": found.item, "quality": found.quality, "made": DinerCounterRecipes.look(contents)}

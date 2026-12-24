@@ -4,13 +4,13 @@ extends Prop
 ## and an open one leaves a dab of its night on the test board.
 
 const COLORS: Array[Dictionary] = [
-	{"name": "Dusk", "color": "#5a6a9a", "words": "Dusk. Used one summer. People went home early."},
+	{"name": "Dusk", "color": "#5a6a9a", "words": "Dusk. Used in 1952."},
 	{"name": "Ten O'Clock", "color": "#26375e", "words": "Ten O'Clock. For the edges, over the trees."},
-	{"name": "Midnight No. 4", "color": "#0f1a34", "words": "Midnight No. 4. Numbers one to three were too sad."},
-	{"name": "Milky Way", "color": "#b9c3d6", "words": "Milky Way. Thin it until you think it's gone."},
+	{"name": "Midnight No. 4", "color": "#0f1a34", "words": "Midnight No. 4. For the whole sky, two coats."},
+	{"name": "Milky Way", "color": "#b9c3d6", "words": "Milky Way. Thin it well."},
 	{"name": "Star White", "color": "#f6f2e2", "words": "Star White. Almost empty."},
-	{"name": "Town, Far Off", "color": "#c98a4e", "words": "Town, Far Off. For the glow behind the hill. A teaspoon."},
-	{"name": "Moon", "color": "#efe2b4", "words": "Moon. Four coats, and one for the shadow."},
+	{"name": "Town, Far Off", "color": "#c98a4e", "words": "Town, Far Off. For the glow behind the hill."},
+	{"name": "Moon", "color": "#efe2b4", "words": "Moon. Four coats."},
 	{"name": "Before Rain", "color": "#3d4a52", "words": "Before Rain. Never opened."},
 ]
 const PLACES: Array[Vector3] = [Vector3(-0.42, 1.27, 0.02), Vector3(-0.14, 1.27, 0.02), Vector3(0.14, 1.27, 0.02), Vector3(0.42, 1.27, 0.02),

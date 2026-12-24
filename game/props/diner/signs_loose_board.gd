@@ -2,7 +2,7 @@ extends Prop
 ## A board in the fence that hangs by one nail. Behind it is a hole in the painted sky,
 ## with a real window in it, and tonight's real city.
 
-const SAID: Array[String] = ["Cold air, and a great many lights. None of them are painted.", "Somebody out there is up late too."]
+const SAID: Array[String] = ["Cold air. The real city is out there.", "Lit windows across the street."]
 
 var is_open := false
 

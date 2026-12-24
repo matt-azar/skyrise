@@ -3,7 +3,7 @@ extends Prop
 
 const DIAL := Vector3(0, 1.34, 0.105)
 const YOU := 163.0
-const FORTUNES: Array[String] = ["You will be hungry again.", "A friend will order for two.", "Look up around half past ten.", "Someone is saving you a stool.", "The long way home is open.", "You weigh less than you think."]
+const FORTUNES: Array[String] = ["You will be hungry again.", "A friend will visit.", "Look up tonight.", "Good news is near.", "Take the long way home.", "Save your dimes."]
 
 var weighed := 0
 

@@ -5,7 +5,7 @@ extends Prop
 
 const MENU := "res://art/textures/diner_counter/menu.jpg"
 const MENU_FRONT := "res://art/textures/diner_counter/menu_front.jpg"
-const SUGAR: Array[String] = ["One for the cup.", "Two. Somebody has a sweet tooth.", "Three. Dot saw that.", "The spoon stands up by itself."]
+const SUGAR: Array[String] = ["One sugar.", "Two sugars.", "Three sugars.", "Four. That is too sweet."]
 
 static var _paper: Array[StandardMaterial3D] = []
 
@@ -35,11 +35,13 @@ func _ready() -> void:
 	handle("Pour sugar", Vector3(0.055, 0.14, 0.06), Vector3(0.03, 0.08, 0.035), _sugar)
 	handle("Shake some salt", Vector3(0.06, 0.08, 0.04), Vector3(0.12, 0.05, 0.055), func(_player: Player) -> void:
 		sound("diner_counter_shake", Vector3(0.12, 0.08, 0.05), -12.0, 1.4)
-		Captions.say(self, "A pinch over the left shoulder, to be safe." if randf() < 0.3 else "Salted."))
+		Captions.say(self, "Salted."))
 	handle("Strike a match", Vector3(0.1, 0.05, 0.08), Vector3(-0.03, 0.03, 0.115), _strike)
 	_flame = part(Shapes.sphere(Vector3(0.007, 0.02, 0.007), Blocks.material("#ffb04a g4"), 10), Vector3(-0.012, 0.045, 0.115))
 	_flame.hide()
 	station_view = station("Read the menu", "Walk to put it back", Vector3(0.17, 0.2, 0.03), Vector3(-0.03, 0.12, -0.06), Vector3(0, 0.44, 0.36), Vector3(0, 0.15, -0.02))
+	if position.y < 0.9: # At a booth, across the table from the aisle
+		DinerSignsBoard.nearer(station_view, self, 0.45)
 	station_view.field_of_view = 44.0
 	station_view.began.connect(_show_menu.bind(true))
 	station_view.finished.connect(_show_menu.bind(false))
@@ -153,7 +155,7 @@ static func napkin() -> Held:
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.7, -0.2, 0)), Vector3(0.14, -0.2, -0.42))
 	held.on_use = func(player: Player) -> void:
 		Sounds.play(player.camera, "diner_counter_napkin", Vector3(0, -0.2, -0.3), -12.0, 0.8)
-		Captions.say(player, "Clean enough for company.", 2.5)
+		Captions.say(player, "Clean.", 2.5)
 		Hands.of(player).discard()
 	return held
 
@@ -162,7 +164,7 @@ static func napkin() -> Held:
 func _squirt(player: Player, what: String) -> void:
 	var dish := Hands.of(player).item as DinerDish
 	if dish == null or dish.is_drink() or dish.data.get("eaten", false):
-		Captions.say(self, "It wants something to go on." if dish == null or not dish.is_drink() else "Not in a drink. Dot has rules.")
+		Captions.say(self, "Put a plate of food here first." if dish == null or not dish.is_drink() else "Not in a drink.")
 		return
 	sound("diner_counter_squirt", Vector3(0.12, 0.1, 0), -9.0, 0.85 if what == "ketchup" else 1.1)
 	if dish.data.get(what, false):
@@ -170,7 +172,7 @@ func _squirt(player: Player, what: String) -> void:
 		return
 	dish.data[what] = true
 	dish.show_it()
-	Captions.say(self, "Ketchup. It comes slowly, then all at once." if what == "ketchup" else "A stripe of mustard.")
+	Captions.say(self, "Ketchup." if what == "ketchup" else "Mustard.")
 
 
 func _sugar(player: Player) -> void:

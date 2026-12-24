@@ -14,13 +14,13 @@ const FINE := 0.006
 const FACE := Vector3(0, 0.215, 0.152)
 const SCALE_WIDE := 0.4
 const STATIONS: Array[Dictionary] = [
-	{"id": "ham", "at": 14.12, "wide": 0.02, "sound": "loop_diner_yard_morse", "db": -13.0, "card": "Morse. W8OVN says LOOK UP"},
+	{"id": "ham", "at": 14.12, "wide": 0.02, "sound": "loop_diner_yard_morse", "db": -13.0, "card": "Morse, from W8OVN"},
 	{"id": "time_15", "at": 15.0, "wide": 0.02, "sound": "loop_diner_yard_time", "db": -7.0, "card": "Time signals, one a second"},
 	{"id": "band", "at": 15.42, "wide": 0.03, "sound": "loop_diner_yard_band", "db": -12.0, "card": "Dance band, very far off"},
 	{"id": "voice", "at": 17.79, "wide": 0.03, "sound": "", "db": -9.0, "card": "A man calling all ships"},
 	{"id": "time_20", "at": 20.0, "wide": 0.0022, "sound": "loop_diner_yard_time", "db": -8.0, "card": "Time signals again"},
 	{"id": "beep", "at": 20.005, "wide": 0.0022, "sound": "loop_diner_yard_beep", "db": -13.0, "card": "beep  beep  beep  beep"},
-	{"id": "home", "at": 21.36, "wide": 0.03, "sound": "", "db": -9.0, "card": "Somebody reading a menu"},
+	{"id": "home", "at": 21.36, "wide": 0.03, "sound": "", "db": -9.0, "card": "A kitchen calling orders"},
 ]
 const LINES: Dictionary[String, Array] = {"voice": ["ships_1", "ships_2", "ships_3", "ships_4"], "home": ["menu_1", "menu_2", "menu_3"]}
 const HINT := "[A] [D]  Tune      [W] [S]  Fine tuning      [E]  Write it down      [Esc]  Leave it on      [Q]  Off"
@@ -119,13 +119,13 @@ func tune_to(where: float) -> void:
 func write_down() -> void:
 	var id := hearing()
 	if id.is_empty():
-		Captions.say(self, "Nothing here to write down but weather.")
+		Captions.say(self, "There is nothing here but static.")
 		return
 	if id == "beep" and strength("beep") < 0.12:
-		Captions.say(self, "Something very faint. Try when it's overhead.")
+		Captions.say(self, "Very faint. Try again when it is overhead.")
 		return
 	if id in logged:
-		Captions.say(self, "That one is on the card already.")
+		Captions.say(self, "That is on the card already.")
 		return
 	logged.append(id)
 	sound("diner_yard_pencil", Vector3(0.45, 0.02, 0.2), -10.0)
@@ -279,4 +279,4 @@ func _paint_card(on: Control) -> void:
 			DinerYard.write(on, "%.3f" % float(one.at), Vector2(34, y), 34)
 			DinerYard.write(on, one.card, Vector2(150, y), 34 if String(one.card).length() < 27 else 30)
 	if logged.size() == STATIONS.size():
-		DinerYard.write(on, "That's everybody.", Vector2(280, 726), 38, Color("2f5a3a"))
+		DinerYard.write(on, "All 7.", Vector2(280, 726), 38, Color("2f5a3a"))

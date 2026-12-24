@@ -41,7 +41,7 @@ func _ready() -> void:
 	frost.rotation.y = -PI / 2.0
 	frost.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	handle("Look at the frost", Vector3(0.06, 1.2, 2.2), Vector3(ROOM.x - 0.05, 1.45, -0.5), func(_player: Player) -> void:
-		Captions.say(self, ["Frost. It has got the Dipper right.", "That one with the tail wasn't there before.", "Cold, and quite sure of itself."][_crossing % 3]))
+		Captions.say(self, ["Frost, in the shape of the Big Dipper.", "There is a comet in it now.", "The comet has moved."][_crossing % 3]))
 	_hum = loop("loop_diner_grill_cold", Vector3(0, 2.3, -2.2), -16.0, 9.0)
 	var puff := QuadMesh.new()
 	puff.size = Vector2(0.26, 0.2)
@@ -92,7 +92,7 @@ func _add_lid(i: int) -> void:
 		var move := create_tween().set_trans(Tween.TRANS_SINE)
 		move.tween_property(lid, "transform", Transform3D(Basis(Vector3.BACK, 1.25), CANS[i] + Vector3(-0.17, 0.5, 0.0)) if is_open[0] else Transform3D(Basis.IDENTITY, CANS[i] + Vector3(0, 0.62, 0)), 0.35)
 		if is_open[0]:
-			Captions.say(self, ["Milk, to the brim.", "Cream. It's holding a very good reflection of the bulb.", "Buttermilk, by the look and the smell."][i]))
+			Captions.say(self, ["Milk.", "Cream.", "Buttermilk."][i]))
 
 
 func _nothing(_player: Player) -> void:

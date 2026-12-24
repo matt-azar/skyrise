@@ -179,7 +179,7 @@ func press_key(which: int) -> void:
 		"TIPS":
 			var pocket := DinerHop.count(self, "pocket")
 			if pocket == 0:
-				Captions.say(self, "No tips in your pocket yet. Serve somebody.")
+				Captions.say(self, "You have no tips yet.")
 				return
 			DinerHop.add(self, "pocket", -pocket)
 			till += pocket
@@ -187,7 +187,7 @@ func press_key(which: int) -> void:
 			_ring(Diner.money(pocket))
 		"TOTAL":
 			if total == 0:
-				Captions.say(self, "Nothing to add up.", 2.0)
+				Captions.say(self, "Enter a price first.", 2.0)
 				return
 			till += total
 			_ring(Diner.money(total))

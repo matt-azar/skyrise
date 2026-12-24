@@ -8,7 +8,7 @@ const SIZE := Vector2(0.36, 0.516)
 const MONTHS: Array[Dictionary] = [
 	{"name": "SEPTEMBER", "first": 0, "days": 30, "notes": {2: "Labor Day", 6: "Ivy", 13: "Ivy", 20: "Ivy", 27: "Ivy", 28: "paint 9 stars"}},
 	{"name": "OCTOBER", "first": 2, "days": 31, "notes": {4: "Ivy", 5: "pay Skip!", 8: "full moon", 11: "Ivy", 12: "Ruthie: teeth", 18: "Ivy", 25: "Ivy", 31: "last movie"}},
-	{"name": "NOVEMBER", "first": 5, "days": 30, "notes": {1: "Ivy", 3: "they say another one", 8: "Ivy", 15: "Ivy", 22: "Ivy", 28: "closed. pie at Dot's", 29: "Ivy"}},
+	{"name": "NOVEMBER", "first": 5, "days": 30, "notes": {1: "Ivy", 3: "", 8: "Ivy", 15: "Ivy", 22: "Ivy", 28: "closed", 29: "Ivy"}},
 ]
 
 var month := 1
@@ -30,7 +30,7 @@ func _ready() -> void:
 func turn(by: int) -> void:
 	var to := clampi(month + by, 0, MONTHS.size() - 1)
 	if to == month:
-		Captions.say(self, "The rest of the pages are stuck together." if by > 0 else "Torn off. Those are over.")
+		Captions.say(self, "That is the last page." if by > 0 else "The earlier pages are torn off.")
 		return
 	month = to
 	sound("page", Vector3.ZERO, -8.0)

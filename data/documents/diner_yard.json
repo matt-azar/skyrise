@@ -1,19 +1,747 @@
 {
-  "open_day": {"name": "a note", "style": "note", "size": [0.13, 0.13], "pages": [[{"hand": "Dot,", "points": 74}, {"hand": "the safe is the day we opened. Month, day, year. You were there. You cried.", "points": 74}, {"hand": "Mel", "points": 74}]]},
-  "letter_stars": {"name": "a carbon copy", "style": "typed", "size": [0.21, 0.27], "pages": [[{"text": "COMET DRIVE-IN\nMarch 2, 1951"}, {"gap": 8}, {"text": "Hollis Planetarium"}, {"text": "Gentlemen:"}, {"text": "I am painting a night sky on some boards, 25 feet up. My wife says any stars will do. I say people look up."}, {"text": "Where do they go? I can do about four hundred. I have a ladder and good knees."}, {"text": "Respectfully,\nMel Tarrant"}, {"hand": "They wrote back! See bottom drawer.", "points": 44}]]},
-  "letter_answer": {"name": "a letter from the planetarium", "style": "letter", "size": [0.21, 0.27], "pages": [[{"title": "Hollis Planetarium", "points": 46, "center": true}, {"small": "March 19, 1951", "center": true}, {"line": true}, {"text": "Dear Mr. Tarrant,"}, {"text": "A chart is enclosed. You forgot to say which night, so Miss Adair, who draws them, picked one to save time."}, {"text": "She has set your sky for October 4, at 10:26 in the evening. I asked her why. She said it seemed like a good one."}, {"text": "Do send a photograph."}, {"text": "Yours, E. Hollis"}, {"hand": "Year?? She left it blank.  M.", "points": 44}]]},
-  "letter_paint": {"name": "a letter about paint", "style": "typed", "size": [0.21, 0.27], "pages": [[{"title": "GALE & SONS, PAINTS", "points": 42}, {"small": "August 8, 1957"}, {"line": true}, {"text": "Dear Mel,"}, {"text": "We cannot match your Midnight No. 4. We mixed eleven. They are all very nice blues."}, {"text": "The sample you sent is still dark. My father keeps it by the window. He says it is later in there."}, {"text": "Please use sparingly.\nWarmly, Ada Gale"}]]},
-  "payroll": {"name": "the payroll", "style": "typed", "size": [0.21, 0.27], "pages": [[{"title": "Payroll", "points": 44}, {"small": "Week ending Friday, October 4, 1957"}, {"line": true}, {"columns": [["", "Hours", "Pay"], ["Dot Yancey", "46", "$57.50"], ["Skip Novak", "48", "$60.00"], ["June Pell-Ortega", "40", "$38.00"], ["Walter Fenn", "36", "$48.60"], ["Ruthie T.", "7 nights", "35¢"]]}, {"line": true}, {"text": "Ruthie: sky watching. A nickel a night. Has never missed one."}, {"hand": "Skip is early for a raise and right about it.", "points": 44}, {"small": "Sixth year. Opened May 17, 1951."}]]},
-  "pie_account": {"name": "an envelope", "style": "note", "paper": "d9c08e", "size": [0.2, 0.155], "pages": [[{"hand": "IVY. One cherry pie a week, two forks.", "points": 50}, {"hand": "Paid ahead through 1971. I told her that's too long. She said she'd wait.", "points": 48}, {"hand": "Do not close Fridays.  Mel", "points": 50}]]},
-  "deed": {"name": "the deed", "style": "letter", "size": [0.22, 0.3], "pages": [[{"title": "DEED", "center": true, "points": 60}, {"small": "County of Orrin", "center": true}, {"line": true}, {"text": "Know all by these presents that Melvin J. Tarrant takes this day the ground west of the county road, being two acres of poor beans,"}, {"text": "and the building on it, and the sky over it to a height of twenty-five feet."}, {"text": "Above that, he makes no claim."}, {"gap": 6}, {"small": "Recorded April 9, 1951"}, {"hand": "M. J. Tarrant", "points": 62}, {"stamp": "RECORDED", "points": 52}]]},
-  "plans": {"name": "the plans for the sky", "style": "blueprint", "size": [0.56, 0.4], "pages": [[{"title": "THE SKY.  Sheet 3 of 3", "points": 40}, {"line": true}, {"columns": [["1", "Two coats Midnight No. 4. Do it at night."], ["2", "Milky Way: flick it off a broom. Step back."], ["3", "Stars by the chart. Big ones first."], ["4", "Moon by hand. Four days short of full."], ["5", "Hills and town last, when you miss them."], ["6", "Stars on their own switch, in the store room."]], "points": 26}, {"line": true}, {"text": "Do not paint anything that moves.", "points": 30}, {"small": "Drawn by M. Tarrant.   Opened to the public May 17, 1951."}]]},
-  "petition": {"name": "a petition", "style": "plain", "paper": "efe9d8", "size": [0.21, 0.29], "pages": [[{"title": "PETITION", "points": 56}, {"text": "To Mr. Tarrant: We ask that the stars be left on after closing.", "points": 32}, {"text": "We can see them from the road. It is a long road.", "points": 32}, {"line": true}, {"hand": "Mrs. A. Pellegrew     Ada Gale", "points": 46}, {"hand": "the Kowalczyk boys (3)", "points": 46}, {"hand": "J. Pell-Ortega     W. Fenn", "points": 46}, {"hand": "Rev. Amos Tull     W. Fenn again", "points": 46}, {"hand": "a man passing through", "points": 46}, {"line": true}, {"hand": "All right.  Mel", "points": 66, "color": "a5332b"}]]},
-  "proof": {"name": "a newspaper proof", "style": "newspaper", "size": [0.27, 0.36], "pages": [[{"stamp": "PROOF", "points": 40}, {"title": "THE ORRIN COUNTY LEDGER", "points": 44, "center": true}, {"small": "For Saturday, October 5, 1957", "center": true}, {"line": true}, {"title": "NEW STAR IS HEARD BEFORE IT IS SEEN", "points": 42}, {"text": "COMET CROSSING, Friday. Radios in the county last night picked up a steady beeping, said to come from a ball the size of a melon, thrown around the Earth by the Russians."}, {"text": "At the Comet Drive-In some forty persons left hot suppers to stand in the lot. The movie went on by itself."}, {"text": "Asked what he saw, projectionist W. Fenn said, \"Everybody.\""}, {"line": true}, {"hand": "Hold for morning. Can't reach the diner by phone. It rings and rings.", "points": 42}]]},
-  "lost_list": {"name": "the lost and found list", "style": "note", "size": [0.15, 0.21], "pages": [[{"hand": "LOST AND FOUND", "points": 60}, {"hand": "1 glove, left (June)", "points": 50}, {"hand": "1 glove, left, not June's", "points": 50}, {"hand": "teeth, upper. He knows.", "points": 50}, {"hand": "a baby shoe, bronzed", "points": 50}, {"hand": "umbrella, never opened", "points": 50}, {"hand": "1 house key. Tag says: ANYTIME", "points": 50}, {"hand": "Nobody asks for the ones that matter.  Dot", "points": 50}]]},
-  "moonwatch": {"name": "the Moonwatch card", "style": "typed", "size": [0.21, 0.27], "pages": [[{"title": "OPERATION MOONWATCH", "points": 42}, {"small": "For volunteers. Smithsonian Astrophysical Observatory, Cambridge, Mass."}, {"line": true}, {"text": "1. The telescopes stand in a row and look along the meridian, the line from north to south.", "points": 28}, {"text": "2. Each takes its own piece of sky. Together they make a fence.", "points": 28}, {"text": "3. When the satellite crosses the wire, call TIME.", "points": 28}, {"text": "4. Telephone the time to Cambridge at once.", "points": 28}, {"text": "5. Do not all look at the same star.", "points": 28}, {"line": true}, {"hand": "They said to be ready by spring. We are ready.  Walter", "points": 44}], [{"title": "What you may see", "points": 42}, {"line": true}, {"text": "The ball itself is small and faint. The light most people will see is the last stage of its rocket, following along behind.", "points": 28}, {"text": "It will not twinkle. It will not blink red. It will take a few minutes and make no sound at all.", "points": 28}, {"line": true}, {"hand": "Ours beeps.", "points": 54}, {"hand": "Ours takes 50 seconds. I timed it.  Ruthie", "points": 48}]]},
-  "radio_card": {"name": "a card of stations", "style": "typed", "size": [0.13, 0.17], "pages": [[{"title": "SHORT WAVE", "points": 50}, {"columns": [["14.1", "hams"], ["15.0", "time signals"], ["15.4", "dancing"], ["17.8", "ships"], ["20.0", "time again"], ["21.4", "???"]], "points": 38}, {"line": true}, {"hand": "Go past 20 VERY slowly. Use W and S.", "points": 56}]]},
-  "phone_card": {"name": "the dialing card", "style": "plain", "size": [0.17, 0.22], "pages": [[{"title": "DIALING", "points": 54, "center": true}, {"text": "First a dime. Then four numbers.", "points": 34, "center": true}, {"line": true}, {"columns": [["Operator", "0"], ["Time", "T-I-M-E  8463"], ["Weather", "W-E-A-T  9328"], ["Comet Diner", "C-O-M-E  2663"], ["This booth", "R-O-C-K  7625"]], "points": 38}, {"line": true}, {"small": "Exchange: ORion 5", "center": true}]]},
-  "look": {"name": "the wall", "style": "note", "paper": "4f7774", "size": [0.3, 0.2], "glow": 0.05, "pages": [[{"hand": "For a good time", "points": 72, "color": "f0e8d4"}, {"hand": "dial 5-L-O-O-K  (5665)", "points": 72, "color": "f0e8d4"}, {"hand": "it's true. she's nice.", "points": 50, "color": "d8cfb0"}]]},
-  "lineman": {"name": "a sticker", "style": "plain", "paper": "e8c258", "size": [0.14, 0.08], "pages": [[{"text": "LINEMEN: ring-back is R-I-N-G, 7464. Dial it, hang up, wait.", "points": 52}, {"hand": "The kids know.", "points": 62}]]},
-  "five_points": {"name": "a note on the wall", "style": "note", "size": [0.15, 0.15], "pages": [[{"hand": "Ruthie,", "points": 66}, {"hand": "I know real stars are round. The one over the juke room door has five points because you did it, and you were four. It stays.", "points": 60}, {"hand": "Dad", "points": 66}]]}
+  "open_day": {
+    "name": "a note",
+    "style": "note",
+    "size": [
+      0.13,
+      0.13
+    ],
+    "pages": [
+      [
+        {
+          "hand": "Dot,",
+          "points": 74
+        },
+        {
+          "hand": "The safe is the day we opened: month, day, year.",
+          "points": 74
+        },
+        {
+          "hand": "Mel",
+          "points": 74
+        }
+      ]
+    ]
+  },
+  "letter_stars": {
+    "name": "a carbon copy",
+    "style": "typed",
+    "size": [
+      0.21,
+      0.27
+    ],
+    "pages": [
+      [
+        {
+          "text": "COMET DRIVE-IN\nMarch 2, 1951"
+        },
+        {
+          "gap": 8
+        },
+        {
+          "text": "Hollis Planetarium"
+        },
+        {
+          "text": "Gentlemen:"
+        },
+        {
+          "text": "I am painting a night sky on boards, 25 feet up, over my drive-in."
+        },
+        {
+          "text": "Would you tell me where the stars go? I have room for about four hundred."
+        },
+        {
+          "text": "Respectfully,\nMel Tarrant"
+        },
+        {
+          "hand": "Answer is in the bottom drawer.",
+          "points": 44
+        }
+      ]
+    ]
+  },
+  "letter_answer": {
+    "name": "a letter from the planetarium",
+    "style": "letter",
+    "size": [
+      0.21,
+      0.27
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hollis Planetarium",
+          "points": 46,
+          "center": true
+        },
+        {
+          "small": "March 19, 1951",
+          "center": true
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Dear Mr. Tarrant,"
+        },
+        {
+          "text": "A chart is enclosed. You did not say which night you wanted, so Miss Adair, who draws them, chose one."
+        },
+        {
+          "text": "It shows the sky of October 4 at 10:26 in the evening."
+        },
+        {
+          "text": "Please send a photograph when it is done."
+        },
+        {
+          "text": "Yours, E. Hollis"
+        },
+        {
+          "hand": "Which year?  M.",
+          "points": 44
+        }
+      ]
+    ]
+  },
+  "letter_paint": {
+    "name": "a letter about paint",
+    "style": "typed",
+    "size": [
+      0.21,
+      0.27
+    ],
+    "pages": [
+      [
+        {
+          "title": "GALE & SONS, PAINTS",
+          "points": 42
+        },
+        {
+          "small": "August 8, 1957"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Dear Mel,"
+        },
+        {
+          "text": "We cannot match your Midnight No. 4. We have mixed eleven blues and none is right."
+        },
+        {
+          "text": "We would need the original can. Do you know who made it?"
+        },
+        {
+          "text": "Yours truly,\nAda Gale"
+        }
+      ]
+    ]
+  },
+  "payroll": {
+    "name": "the payroll",
+    "style": "typed",
+    "size": [
+      0.21,
+      0.27
+    ],
+    "pages": [
+      [
+        {
+          "title": "Payroll",
+          "points": 44
+        },
+        {
+          "small": "Week ending Friday, October 4, 1957"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "",
+              "Hours",
+              "Pay"
+            ],
+            [
+              "Dot Yancey",
+              "46",
+              "$57.50"
+            ],
+            [
+              "Skip Novak",
+              "48",
+              "$60.00"
+            ],
+            [
+              "June Pell-Ortega",
+              "40",
+              "$38.00"
+            ],
+            [
+              "Walter Fenn",
+              "36",
+              "$48.60"
+            ],
+            [
+              "Ruthie T.",
+              "7 nights",
+              "35¢"
+            ]
+          ]
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Ruthie: sky watching, a nickel a night."
+        },
+        {
+          "hand": "Raise for Skip from the 11th.",
+          "points": 44
+        },
+        {
+          "small": "Sixth year. Opened May 17, 1951."
+        }
+      ]
+    ]
+  },
+  "pie_account": {
+    "name": "an envelope",
+    "style": "note",
+    "paper": "d9c08e",
+    "size": [
+      0.2,
+      0.155
+    ],
+    "pages": [
+      [
+        {
+          "hand": "IVY. One cherry pie a week, two forks.",
+          "points": 50
+        },
+        {
+          "hand": "Paid ahead through 1971.",
+          "points": 48
+        },
+        {
+          "hand": "Two forks.  Mel",
+          "points": 50
+        }
+      ]
+    ]
+  },
+  "deed": {
+    "name": "the deed",
+    "style": "letter",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "DEED",
+          "center": true,
+          "points": 60
+        },
+        {
+          "small": "County of Orrin",
+          "center": true
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Know all by these presents that Melvin J. Tarrant takes this day the ground west of the county road, being two acres,"
+        },
+        {
+          "text": "and the building on it, and the sky over it to a height of twenty-five feet."
+        },
+        {
+          "text": "Above that, he makes no claim."
+        },
+        {
+          "gap": 6
+        },
+        {
+          "small": "Recorded April 9, 1951"
+        },
+        {
+          "hand": "M. J. Tarrant",
+          "points": 62
+        },
+        {
+          "stamp": "RECORDED",
+          "points": 52
+        }
+      ]
+    ]
+  },
+  "plans": {
+    "name": "the plans for the sky",
+    "style": "blueprint",
+    "size": [
+      0.56,
+      0.4
+    ],
+    "pages": [
+      [
+        {
+          "title": "THE SKY.  Sheet 3 of 3",
+          "points": 40
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "1",
+              "Two coats Midnight No. 4."
+            ],
+            [
+              "2",
+              "Milky Way: flick it off a broom."
+            ],
+            [
+              "3",
+              "Stars by the chart. Big ones first."
+            ],
+            [
+              "4",
+              "Moon by hand, four days short of full."
+            ],
+            [
+              "5",
+              "Hills and town last."
+            ],
+            [
+              "6",
+              "Stars on their own switch, in the store room."
+            ]
+          ],
+          "points": 26
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Four hundred stars. Nothing else.",
+          "points": 30
+        },
+        {
+          "small": "Drawn by M. Tarrant.   Opened to the public May 17, 1951."
+        }
+      ]
+    ]
+  },
+  "petition": {
+    "name": "a petition",
+    "style": "plain",
+    "paper": "efe9d8",
+    "size": [
+      0.21,
+      0.29
+    ],
+    "pages": [
+      [
+        {
+          "title": "PETITION",
+          "points": 56
+        },
+        {
+          "text": "To Mr. Tarrant: We ask that the stars be left on after closing.",
+          "points": 32
+        },
+        {
+          "text": "We can see them from the road.",
+          "points": 32
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Mrs. A. Pellegrew     Ada Gale",
+          "points": 46
+        },
+        {
+          "hand": "the Kowalczyk boys (3)",
+          "points": 46
+        },
+        {
+          "hand": "J. Pell-Ortega     W. Fenn",
+          "points": 46
+        },
+        {
+          "hand": "Rev. Amos Tull     W. Fenn again",
+          "points": 46
+        },
+        {
+          "hand": "R. Ames",
+          "points": 46
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "All right.  Mel",
+          "points": 66,
+          "color": "a5332b"
+        }
+      ]
+    ]
+  },
+  "proof": {
+    "name": "a newspaper proof",
+    "style": "newspaper",
+    "size": [
+      0.27,
+      0.36
+    ],
+    "pages": [
+      [
+        {
+          "stamp": "PROOF",
+          "points": 40
+        },
+        {
+          "title": "THE ORRIN COUNTY LEDGER",
+          "points": 44,
+          "center": true
+        },
+        {
+          "small": "For Saturday, October 5, 1957",
+          "center": true
+        },
+        {
+          "line": true
+        },
+        {
+          "title": "SATELLITE HEARD OVER COUNTY",
+          "points": 42
+        },
+        {
+          "text": "COMET CROSSING, Friday. Radios in the county last night picked up a steady signal from the satellite launched by the Soviet Union."
+        },
+        {
+          "text": "At the Comet Drive-In, about forty people left their suppers to watch for it from the lot."
+        },
+        {
+          "text": "The satellite was expected to cross the county at 10:26 p.m."
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Hold. No answer at the diner. Try again.",
+          "points": 42
+        }
+      ]
+    ]
+  },
+  "lost_list": {
+    "name": "the lost and found list",
+    "style": "note",
+    "size": [
+      0.15,
+      0.21
+    ],
+    "pages": [
+      [
+        {
+          "hand": "LOST AND FOUND",
+          "points": 60
+        },
+        {
+          "hand": "1 glove, left (June)",
+          "points": 50
+        },
+        {
+          "hand": "1 glove, left, not June's",
+          "points": 50
+        },
+        {
+          "hand": "teeth, upper",
+          "points": 50
+        },
+        {
+          "hand": "a baby shoe, bronzed",
+          "points": 50
+        },
+        {
+          "hand": "umbrella, black",
+          "points": 50
+        },
+        {
+          "hand": "1 house key",
+          "points": 50
+        },
+        {
+          "hand": "Ask Dot",
+          "points": 50
+        }
+      ]
+    ]
+  },
+  "moonwatch": {
+    "name": "the Moonwatch card",
+    "style": "typed",
+    "size": [
+      0.21,
+      0.27
+    ],
+    "pages": [
+      [
+        {
+          "title": "OPERATION MOONWATCH",
+          "points": 42
+        },
+        {
+          "small": "For volunteers. Smithsonian Astrophysical Observatory, Cambridge, Mass."
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "1. The telescopes stand in a row and look along the meridian, the line from north to south.",
+          "points": 28
+        },
+        {
+          "text": "2. Each takes its own piece of sky. Together they make a fence.",
+          "points": 28
+        },
+        {
+          "text": "3. When the satellite crosses the wire, call TIME.",
+          "points": 28
+        },
+        {
+          "text": "4. Telephone the time to Cambridge at once.",
+          "points": 28
+        },
+        {
+          "text": "5. Do not all look at the same star.",
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Ready.  Walter",
+          "points": 44
+        }
+      ],
+      [
+        {
+          "title": "What you may see",
+          "points": 42
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "The ball itself is small and faint. The light most people will see is the last stage of its rocket, following along behind.",
+          "points": 28
+        },
+        {
+          "text": "It will not twinkle. It will take a few minutes to cross and make no sound.",
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "It beeped.",
+          "points": 54
+        },
+        {
+          "hand": "50 seconds. I timed it.  Ruthie",
+          "points": 48
+        }
+      ]
+    ]
+  },
+  "radio_card": {
+    "name": "a card of stations",
+    "style": "typed",
+    "size": [
+      0.13,
+      0.17
+    ],
+    "pages": [
+      [
+        {
+          "title": "SHORT WAVE",
+          "points": 50
+        },
+        {
+          "columns": [
+            [
+              "14.1",
+              "hams"
+            ],
+            [
+              "15.0",
+              "time signals"
+            ],
+            [
+              "15.4",
+              "dancing"
+            ],
+            [
+              "17.8",
+              "ships"
+            ],
+            [
+              "20.0",
+              "time again"
+            ],
+            [
+              "21.4",
+              "???"
+            ]
+          ],
+          "points": 38
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Tune slowly past 20. Use W and S.",
+          "points": 56
+        }
+      ]
+    ]
+  },
+  "phone_card": {
+    "name": "the dialing card",
+    "style": "plain",
+    "size": [
+      0.17,
+      0.22
+    ],
+    "pages": [
+      [
+        {
+          "title": "DIALING",
+          "points": 54,
+          "center": true
+        },
+        {
+          "text": "First a dime. Then four numbers.",
+          "points": 34,
+          "center": true
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Operator",
+              "0"
+            ],
+            [
+              "Time",
+              "T-I-M-E  8463"
+            ],
+            [
+              "Weather",
+              "W-E-A-T  9328"
+            ],
+            [
+              "Comet Diner",
+              "C-O-M-E  2663"
+            ],
+            [
+              "This booth",
+              "R-O-C-K  7625"
+            ]
+          ],
+          "points": 38
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Exchange: ORion 5",
+          "center": true
+        }
+      ]
+    ]
+  },
+  "look": {
+    "name": "the wall",
+    "style": "note",
+    "paper": "4f7774",
+    "size": [
+      0.3,
+      0.2
+    ],
+    "glow": 0.05,
+    "pages": [
+      [
+        {
+          "hand": "For a good time",
+          "points": 72,
+          "color": "f0e8d4"
+        },
+        {
+          "hand": "dial 5-L-O-O-K  (5665)",
+          "points": 72,
+          "color": "f0e8d4"
+        },
+        {
+          "hand": "she is nice",
+          "points": 50,
+          "color": "d8cfb0"
+        }
+      ]
+    ]
+  },
+  "lineman": {
+    "name": "a sticker",
+    "style": "plain",
+    "paper": "e8c258",
+    "size": [
+      0.14,
+      0.08
+    ],
+    "pages": [
+      [
+        {
+          "text": "LINEMEN: ring-back is R-I-N-G, 7464. Dial it, hang up, wait.",
+          "points": 52
+        },
+        {
+          "hand": "Kids use it too.",
+          "points": 62
+        }
+      ]
+    ]
+  },
+  "five_points": {
+    "name": "a note on the wall",
+    "style": "note",
+    "size": [
+      0.15,
+      0.15
+    ],
+    "pages": [
+      [
+        {
+          "hand": "Ruthie,",
+          "points": 66
+        },
+        {
+          "hand": "Your star over the juke room door stays where it is.",
+          "points": 60
+        },
+        {
+          "hand": "Dad",
+          "points": 66
+        }
+      ]
+    ]
+  }
 }

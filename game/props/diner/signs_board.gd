@@ -78,4 +78,18 @@ func _ready() -> void:
 		part(made.build(), Vector3.ZERO)
 	if closer:
 		var away := maxf(size.y, size.x / 1.7) * 0.56 / tan(deg_to_rad(Settings.field_of_view) / 2.0)
-		station(prompt, "[Esc]  Step away", Vector3(size.x, size.y, deep + 0.03), Vector3(0, 0, deep / 2.0), Vector3(0, 0, away + deep), Vector3.ZERO)
+		nearer(station(prompt, "[Esc]  Step away", Vector3(size.x, size.y, deep + 0.03), Vector3(0, 0, deep / 2.0), Vector3(0, 0, away + deep), Vector3.ZERO), self)
+
+
+## A station stands where the player does, so one high on a wall or far across a table has
+## its middle moved to where somebody can stand, and what is aimed at stays in its place.
+static func nearer(high: PropStation, on: Node3D, out := 0.7) -> void:
+	var step := Vector3(0, 0, out)
+	if on.position.y > 1.9:
+		step.y = 1.4 - on.position.y
+	elif out == 0.7:
+		return
+	high.position += step
+	for child: Node in high.get_children():
+		if child is Node3D:
+			(child as Node3D).position -= step

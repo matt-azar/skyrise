@@ -31,7 +31,7 @@ func _ready() -> void:
 		_cuts.append(handle("", Vector3(0.6, 0.12, 0.4), Vector3(0, SHELVES[i] + 0.05, 0.03), _cut.bind(i)))
 	part(DinerCounterMesh.once("ivy's pie", _build_hers), Vector3(-0.05, BOTTOM, 0.0))
 	_hers = handle("Cut a slice of Ivy's pie", Vector3(0.34, 0.1, 0.3), Vector3(-0.06, BOTTOM + 0.05, 0), func(_player: Player) -> void:
-		Captions.say(self, ["It is hers. It is paid for.", "She comes on Fridays.", "Better not."].pick_random(), 3.0))
+		Captions.say(self, ["The tag says it is paid for.", "The tag says it is paid for.", "The tag says it is paid for."].pick_random(), 3.0))
 	_tag = Document.new()
 	_tag.text = "diner_counter/ivy"
 	_tag.lying = false
@@ -130,7 +130,7 @@ func _cut(player: Player, i: int) -> void:
 	if diner != null:
 		diner.tell(&"cooked", {"item": KINDS[i], "quality": 1.0})
 	if int(slices[i]) == 0:
-		Captions.say(self, "That was the last slice. There will be another.")
+		Captions.say(self, "That was the last slice.")
 		await get_tree().create_timer(25.0, false).timeout
 		if is_inside_tree():
 			Diner.when_unseen(self, Vector3(0, 0.45, 0.1), func() -> void:

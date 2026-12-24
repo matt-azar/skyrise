@@ -84,7 +84,7 @@ func _ready() -> void:
 	_label("CHANGE-OVER", Vector3(FACE_X + 0.002, 1.67, 0.345), 0.012)
 	_needle = pivot(Vector3(0.241, 2.075, -0.32))
 	box(Vector3(0.002, 0.036, 0.003), Vector3(0, 0.018, 0), "#c4202b r0.4", _needle)
-	_lens = station("Focus the picture", "[A] [D]  Turn the lens", Vector3(0.2, 0.2, 0.22), Vector3(0.05, 1.95, 0.5), Vector3(0.3, 1.95, 0.4), Vector3(0, 1.95, 2.0))
+	_lens = station("Focus the picture", "[A] [D]  Turn the lens", Vector3(0.3, 0.2, 0.24), Vector3(0.12, 1.95, 0.52), Vector3(0.3, 1.95, 0.4), Vector3(0, 1.95, 2.0))
 	_lens.name = "Lens"
 	_lens.field_of_view = 50.0
 	_lens.began.connect(func() -> void:
@@ -184,7 +184,7 @@ func _use_motor(_player: Player) -> void:
 		return
 	_show.set_motor(side, not _show.motors[side])
 	if _show.motors[side] and _show.active != side:
-		Captions.say(self, "Running. At the second dot in the corner of the picture, change over.")
+		Captions.say(self, "Running. Change over at the second dot.")
 
 
 func _use_arc(_player: Player) -> void:
@@ -203,7 +203,7 @@ func _use_trim(_player: Player) -> void:
 	if not _show.arcs[side]:
 		Captions.say(self, "Two carbon rods, a finger's width apart. They only burn when the arc is struck.")
 	elif _show.trim[side] > 0.95:
-		Captions.say(self, "The arc is as white as it gets.")
+		Captions.say(self, "The arc is burning well.")
 	else:
 		_show.trim[side] = 1.0
 		Captions.say(self, "The light is white again.")

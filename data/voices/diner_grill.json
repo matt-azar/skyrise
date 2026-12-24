@@ -221,19 +221,19 @@
   },
   "bell_1": {
    "voice": "af_heart",
-   "text": "I hear you. Now put something under the lamps."
+   "text": "I hear you. The plate goes under the lamps."
   },
   "bell_2": {
    "voice": "af_heart",
-   "text": "Ring it when there's a plate to go with it."
+   "text": "Ring it when there's a plate up."
   },
   "bell_3": {
    "voice": "af_heart",
-   "text": "Coming, coming. For what?"
+   "text": "Coming. Which order?"
   },
   "up_1": {
    "voice": "af_heart",
-   "text": "Got it. Don't watch, it takes longer."
+   "text": "Got it."
   },
   "up_2": {
    "voice": "af_heart",
@@ -241,11 +241,11 @@
   },
   "up_3": {
    "voice": "af_heart",
-   "text": "That's mine. Look the other way a second."
+   "text": "That's mine. Thank you."
   },
   "hired": {
    "voice": "af_heart",
-   "text": "Ten out of ten. You're hired, hon. Skip says the hat's on the hook."
+   "text": "Ten out of ten. You're hired, hon."
   }
  }
 }

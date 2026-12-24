@@ -62,20 +62,20 @@ func throw(i: int) -> void:
 			if watch != null:
 				watch.switch_stars(on[0])
 			sound("diner_yard_stars_out", Vector3(-3, 1, 0), -8.0, 1.0 if not on[0] else 1.25)
-			Captions.say(self, "Somewhere outside, the stars come back." if on[0] else "Somewhere outside, the stars go out.")
+			Captions.say(self, "Outside, the stars come on." if on[0] else "Outside, the stars go out.")
 			fact("diner_stars_switch")
 		1:
 			_quiet_crickets(not on[1])
-			Captions.say(self, "They start again, one at a time." if on[1] else "The crickets stop.")
+			Captions.say(self, "The crickets start again." if on[1] else "The crickets stop.")
 		3:
 			if not on[3]: # It puts itself back.
-				Captions.say(self, "The switch goes back up by itself.")
+				Captions.say(self, "The switch springs back up.")
 				get_tree().create_timer(0.9, false).timeout.connect(func() -> void:
 					on[3] = true
 					sound("diner_yard_breaker", _place(3), -8.0, 1.2)
 					_show(3))
 		4:
-			Captions.say(self, "The moon doesn't seem to be on this circuit.")
+			Captions.say(self, "Nothing happens to the moon.")
 		2, 5:
 			Captions.say(self, "A lamp on the panel goes %s. Nothing else does." % ("on" if on[i] else "out"))
 

@@ -11,8 +11,8 @@
             "root_beer_float"
           ],
           "say": "space_1_1",
-          "note": "Kids asleep. Go easy on the horn.",
-          "thanks": "The baby slept right through it. Thank you, June. You have good hands."
+          "note": "Kids asleep.",
+          "thanks": "Thank you, June."
         },
         {
           "items": [
@@ -21,8 +21,8 @@
             "cola"
           ],
           "say": "space_1_2",
-          "note": "Mustard. He's old enough now.",
-          "thanks": "He finished the mustard. We are all very proud."
+          "note": "Mustard.",
+          "thanks": "Thank you. The mustard was right."
         },
         {
           "items": [
@@ -31,7 +31,7 @@
           ],
           "say": "space_1_3",
           "note": "Cut corner to corner.",
-          "thanks": "Corner to corner. You remembered."
+          "thanks": "Thank you for cutting it."
         },
         {
           "items": [
@@ -39,8 +39,8 @@
             "coffee"
           ],
           "say": "space_1_4",
-          "note": "Pancakes at night. Don't ask.",
-          "thanks": "Best supper all week. Don't tell my mother."
+          "note": "Pancakes.",
+          "thanks": "Best supper all week."
         }
       ]
     },
@@ -53,8 +53,8 @@
             "coffee"
           ],
           "say": "space_4_1",
-          "note": "No hurry. He's looking up.",
-          "thanks": "I had the dome light off so I could see better. Sorry if you tripped."
+          "note": "No hurry.",
+          "thanks": "Good burger."
         },
         {
           "items": [
@@ -63,8 +63,8 @@
             "cola"
           ],
           "say": "space_4_2",
-          "note": "Next week, maybe.",
-          "thanks": "I'm going to ask. If anybody orders two of everything, that's us."
+          "note": "",
+          "thanks": "Thank you. See you next week."
         },
         {
           "items": [
@@ -73,7 +73,7 @@
           ],
           "say": "space_4_3",
           "note": "Up since four.",
-          "thanks": "That's how my dad made eggs. I didn't expect that."
+          "thanks": "Good eggs."
         },
         {
           "items": [
@@ -82,8 +82,8 @@
             "apple_pie"
           ],
           "say": "space_4_4",
-          "note": "He got the raise!",
-          "thanks": "Keep the change. I can say that now."
+          "note": "He got the raise.",
+          "thanks": "Keep the change."
         }
       ]
     },
@@ -96,8 +96,8 @@
             "coffee"
           ],
           "say": "space_6_1",
-          "note": "One plate, two halves.",
-          "thanks": "She had the half with the pickle. Thirty-one years, and it's still a fight."
+          "note": "One plate, cut in half.",
+          "thanks": "She had the half with the pickle."
         },
         {
           "items": [
@@ -106,8 +106,8 @@
             "lemon_pie"
           ],
           "say": "space_6_2",
-          "note": "They've seen the picture.",
-          "thanks": "We drove the long way here. We'll drive the long way home."
+          "note": "",
+          "thanks": "Good pie."
         },
         {
           "items": [
@@ -124,7 +124,7 @@
           ],
           "say": "space_6_4",
           "note": "Anniversary. Two spoons.",
-          "thanks": "Same car, same space, same girl. Thank you."
+          "thanks": "Thirty-one years today. Thank you."
         }
       ]
     },
@@ -138,7 +138,7 @@
           ],
           "say": "space_9_1",
           "note": "Four of them. Extra napkins.",
-          "thanks": "We put in every penny we had, and Carol's lucky dime. Can we have the dime back next week?"
+          "thanks": "That was all the change we had."
         },
         {
           "items": [
@@ -147,15 +147,15 @@
           ],
           "say": "space_9_2",
           "note": "Wants something fast on the jukebox.",
-          "thanks": "We danced on the gravel. It's murder on the shoes."
+          "thanks": "Thanks for the music."
         },
         {
           "items": [
             "banana_split"
           ],
           "say": "space_9_3",
-          "note": "She passed!",
-          "thanks": "She drove it once around the lot. We screamed the whole way."
+          "note": "Carol passed.",
+          "thanks": "Thank you! From Carol."
         },
         {
           "items": [
@@ -163,8 +163,8 @@
             "vanilla_shake"
           ],
           "say": "space_9_4",
-          "note": "Tell her: only when nobody's looking.",
-          "thanks": "I'm getting skates. I've decided."
+          "note": "",
+          "thanks": "Where did you get the skates?"
         }
       ]
     },
@@ -177,8 +177,8 @@
             "cherry_pie"
           ],
           "say": "space_10_1",
-          "note": "Ivy. Two forks. It's paid for.",
-          "thanks": "He never could wait for the second fork. Thank you, dear."
+          "note": "Ivy. Two forks. Paid for.",
+          "thanks": "Thank you, dear."
         },
         {
           "items": [
@@ -186,8 +186,8 @@
             "cherry_pie"
           ],
           "say": "space_10_2",
-          "note": "Ivy. Two forks, always.",
-          "thanks": "I left his fork where he could reach it."
+          "note": "Ivy. Two forks. Paid for.",
+          "thanks": "Thank you, dear."
         },
         {
           "items": [
@@ -195,8 +195,8 @@
             "cherry_pie"
           ],
           "say": "space_10_3",
-          "note": "Ivy. Two forks. She waved.",
-          "thanks": "It came round again. I think it saw us."
+          "note": "Ivy. Two forks. Paid for.",
+          "thanks": "Thank you, dear."
         }
       ]
     }

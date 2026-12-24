@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 207398a1941a3056590a699194fd3d5b as 3df31379bee3183c76c4292382a2399e
+; built from 1479991e69e7370e9e6ebe62fa51927f as 0be02e257c35c1d05c6d46bb1db77df2
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_2"]
@@ -150,7 +150,7 @@ blend_shape_mode = 0
 size = Vector3(0.5, 0.06, 1.15)
 
 [sub_resource type="BoxShape3D" id="box_3"]
-size = Vector3(0.34, 2.7, 1.1)
+size = Vector3(0.28, 2.7, 1.1)
 
 [node name="DinerShowProjector" type="StaticBody3D" unique_id=2141514943]
 script = ExtResource("ext_3")

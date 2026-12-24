@@ -116,7 +116,7 @@ func _process(_delta: float) -> void:
 	if not is_instance_valid(roll):
 		set_process(false)
 	elif roll.player.global_position.x > 4.75 and roll.player.global_position.z > -15.0:
-		Captions.say(self, "No riding in the diner. Mel is firm on it.", 3.0)
+		Captions.say(self, "No riding in the diner.", 3.0)
 		roll.end()
 
 

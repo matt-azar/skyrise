@@ -15,12 +15,13 @@ The night of **Friday, October 4, 1957**, at 10:26 PM. Outside it is dark, cool 
 
 ## Story (never required, never explained)
 
-- Everybody left at 10:26 PM. Every clock says so. That evening the radio had played the first sounds from Sputnik, and all of them went out on the lot to look up.
-- Mel Tarrant owns the place and painted the sky's first stars himself. Dot Yancey runs the counter, and calls the orders. Skip Novak cooks. June Pell-Ortega is the carhop who never drops a tray. Walter Fenn runs the projector and keeps a log. Little Ruthie Tarrant, nine, keeps a notebook of things that cross the sky.
-- Somebody still orders. Horns sound in empty cars, tickets come up on the wheel, and the food gets eaten when nobody looks. They always tip.
-- Ivy comes on Fridays. Always the last space in the back row, always a Cherry Comet and cherry pie with two forks. Her pie is paid for years ahead.
-- One light crosses the painted sky every few minutes, though nobody painted it. It beeps on 20.005 megacycles.
-- One strange thing for each area is plenty. Quiet, a little sad, and kind.
+- It is 10:26 PM on every clock, and nobody is in. The radio news is about Sputnik, and the staff's last notes say they went out on the lot.
+- Mel Tarrant owns the place and painted the sky. Dot Yancey runs the counter and calls the orders. Skip Novak cooks. June Pell-Ortega is the carhop. Walter Fenn runs the projector and keeps a log. Ruthie Tarrant, nine, keeps a notebook of things that cross the sky.
+- Orders still come in from the parked cars. The food is gone when nobody is looking, and there is a tip.
+- Ivy orders from space 10: a Cherry Comet and cherry pie with two forks, paid ahead.
+- One light crosses the painted sky every few minutes.
+
+Matt wants the strange parts subtle and the writing plain. So the texts are what these people would really have written: orders, prices, dates, instructions. They never remark on anything strange, and there are no jokes in passing, sentence fragments or hints. What is odd is only in what happens and in small facts that don't agree.
 
 ## Plan
 

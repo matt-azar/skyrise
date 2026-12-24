@@ -49,5 +49,5 @@ func _paint(on: Control) -> void:
 		DinerYard.write(on, line, Vector2(86, y), 40 if line.length() < 32 else 36, pencil)
 		if watch != null and sighting.id in watch.sightings:
 			on.draw_polyline(PackedVector2Array([Vector2(556, y - 14), Vector2(570, y), Vector2(598, y - 34)]), Color("b5302a"), 5.0, true)
-	DinerYard.write(on, "If you see all of them you win.", Vector2(86, 676), 40, pencil)
-	DinerYard.write(on, "Then lie down and don't talk.", Vector2(86, 722), 40, pencil)
+	DinerYard.write(on, "Get all 7.", Vector2(86, 676), 40, pencil)
+	DinerYard.write(on, "Then look up.", Vector2(86, 722), 40, pencil)

@@ -4,7 +4,7 @@
   python3 tools/assets/diner_juke.py photos sleeves
 
 The photographs are by the Farm Security Administration and the Office of War Information (Library of Congress, in the
-public domain), from some years before the diner says they are. Ivy, at the edge of each, is painted in here.
+public domain). They are only cropped and toned, and are shown with their own places and years.
 """
 import io
 import json
@@ -20,13 +20,13 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "art/textures/diner_juke"
 CACHE = Path.home() / ".cache/skyrise-tools/juke/photos"
 FONTS = ROOT / "art/fonts"
-# Library of Congress item, crop [left, top, right, bottom] as parts of the picture, where Ivy's feet are and how tall she is
+# Library of Congress item, crop [left, top, right, bottom] as parts of the picture
 PHOTOS = [
-    ("2017852477", (0.25, 0.33, 0.85, 0.93), (0.055, 0.88, 0.6), 0),
-    ("2017844404", (0.04, 0.07, 0.96, 0.95), (0.95, 0.80, 0.40), 1),
-    ("2017817816", (0.03, 0.05, 0.97, 0.80), (0.05, 0.83, 0.50), 0),
-    ("2017844423", (0.03, 0.05, 0.96, 0.95), (0.93, 0.80, 0.50), 1),
-    ("2017852476", (0.03, 0.05, 0.97, 0.93), (0.955, 0.93, 0.62), 1),
+    ("2017852477", (0.25, 0.33, 0.85, 0.93)),
+    ("2017844404", (0.04, 0.07, 0.96, 0.95)),
+    ("2017817816", (0.05, 0.07, 0.93, 0.745)),
+    ("2017844423", (0.03, 0.05, 0.96, 0.95)),
+    ("2017852476", (0.03, 0.05, 0.97, 0.93)),
 ]
 SIZE = (640, 480)
 
@@ -46,70 +46,14 @@ def photograph(item):
     return ImageOps.grayscale(Image.open(kept))
 
 
-def ivy(high, faces_left):
-    """A girl in a pale full-skirted dress with her back to us, one hand on her other elbow. Lit from the front of the hall."""
-    s = 4
-    h = high * s
-    w = int(h * 0.62)
-    figure, mask = Image.new("L", (w, h), 150), Image.new("L", (w, h), 0)
-    pen, cut = ImageDraw.Draw(figure), ImageDraw.Draw(mask)
-    X = lambda x: w / 2 + x * h
-    Y = lambda y: h - y * h
-
-    def shape(points, tone):
-        flat = [(X(x), Y(y)) for x, y in points]
-        pen.polygon(flat, fill=tone)
-        cut.polygon(flat, fill=255)
-
-    def oval(x, y, rx, ry, tone):
-        box = [X(x - rx), Y(y + ry), X(x + rx), Y(y - ry)]
-        pen.ellipse(box, fill=tone)
-        cut.ellipse(box, fill=255)
-
-    for x in (-0.035, 0.03): # Legs, socks and flat shoes
-        shape([(x - 0.018, 0.30), (x + 0.02, 0.30), (x + 0.014, 0.06), (x - 0.012, 0.06)], 150)
-        shape([(x - 0.015, 0.09), (x + 0.017, 0.09), (x + 0.017, 0.025), (x - 0.015, 0.025)], 220)
-        oval(x + 0.002, 0.018, 0.024, 0.018, 45)
-    shape([(-0.052, 0.60), (0.052, 0.60), (0.12, 0.45), (0.175, 0.265), (0.10, 0.245), (0.0, 0.252), (-0.10, 0.245), (-0.175, 0.265), (-0.12, 0.45)], 205)
-    for i in range(9): # Folds
-        x = -0.16 + i * 0.04
-        pen.line([(X(x * 0.33), Y(0.59)), (X(x), Y(0.262))], fill=160 + (i % 3) * 24, width=max(1, int(h * 0.011)))
-    shape([(-0.07, 0.80), (0.07, 0.80), (0.086, 0.775), (0.055, 0.60), (-0.055, 0.60), (-0.086, 0.775)], 212)
-    shape([(-0.056, 0.612), (0.056, 0.612), (0.056, 0.588), (-0.056, 0.588)], 92) # A sash with a bow
-    oval(-0.022, 0.592, 0.024, 0.016, 80)
-    oval(0.022, 0.592, 0.024, 0.016, 80)
-    shape([(-0.088, 0.78), (-0.062, 0.78), (-0.078, 0.62), (-0.04, 0.655), (-0.036, 0.63), (-0.09, 0.59), (-0.108, 0.62)], 172)
-    shape([(0.088, 0.78), (0.062, 0.78), (0.088, 0.60), (0.082, 0.46), (0.104, 0.46), (0.112, 0.61)], 165)
-    shape([(-0.022, 0.84), (0.022, 0.84), (0.026, 0.79), (-0.026, 0.79)], 160)
-    oval(0.004, 0.905, 0.052, 0.062, 42) # Dark hair to the neck, turned under
-    oval(0.0, 0.862, 0.058, 0.036, 38)
-    oval(-0.012, 0.93, 0.026, 0.02, 74)
-    shade = Image.linear_gradient("L").rotate(90).resize((w, h))
-    figure = ImageChops.multiply(figure, shade.point(lambda v: 150 + v * 105 // 255))
-    if faces_left:
-        figure, mask = ImageOps.mirror(figure), ImageOps.mirror(mask)
-    small = (w // s, h // s)
-    return figure.resize(small, Image.LANCZOS), mask.resize(small, Image.LANCZOS)
-
-
 def photos():
-    dice = random.Random(57)
     sheet = Image.new("RGB", (SIZE[0] * 3, SIZE[1] * 2), (60, 48, 40))
-    for i, (item, crop, (x, y, tall), left) in enumerate(PHOTOS):
+    for i, (item, crop) in enumerate(PHOTOS):
         picture = photograph(item)
         w, h = picture.size
         picture = picture.crop((int(crop[0] * w), int(crop[1] * h), int(crop[2] * w), int(crop[3] * h)))
         picture = ImageOps.autocontrast(ImageOps.fit(picture, (SIZE[0] * 2, SIZE[1] * 2), Image.LANCZOS), cutoff=0.5)
-        figure, mask = ivy(int(tall * SIZE[1] * 2), left)
-        figure = figure.filter(ImageFilter.GaussianBlur(1.6))
-        mask = mask.filter(ImageFilter.GaussianBlur(1.8))
-        at = (int(x * SIZE[0] * 2 - figure.width / 2), int(y * SIZE[1] * 2 - figure.height))
-        shadow = Image.new("L", picture.size, 0)
-        ImageDraw.Draw(shadow).ellipse([at[0] + figure.width * 0.2, at[1] + figure.height * 0.965, at[0] + figure.width * 0.95, at[1] + figure.height * 1.01], fill=130)
-        picture = Image.composite(Image.new("L", picture.size, 15), picture, shadow.filter(ImageFilter.GaussianBlur(7)))
-        picture.paste(figure, at, mask)
-        grain = Image.effect_noise(picture.size, 26)
-        picture = ImageChops.add(picture, grain, 1, -128).resize(SIZE, Image.LANCZOS)
+        picture = picture.resize(SIZE, Image.LANCZOS)
         toned = ImageOps.colorize(picture, (24, 18, 14), (244, 236, 218), (138, 124, 106))
         sheet.paste(toned, (i % 3 * SIZE[0], i // 3 * SIZE[1]))
     save(sheet, "photos", 86)

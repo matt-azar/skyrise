@@ -218,12 +218,12 @@ func _connect(visit: int) -> void:
 	fact("diner_call_" + number)
 	if lines[0] == place:
 		_play("loop_phone_busy")
-		Captions.say(self, "Busy. It's this telephone.")
+		Captions.say(self, "Busy. That is this telephone.")
 		return
 	if lines[0] == "back":
 		_call_back = true
 		_play("loop_phone_busy")
-		Captions.say(self, "A click, and a tone that means hang up.")
+		Captions.say(self, "Hang up and wait.")
 		return
 	_play("loop_phone_ringback")
 	var far := other() if lines[0] in ["diner", "booth"] else null

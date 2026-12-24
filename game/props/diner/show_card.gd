@@ -17,7 +17,7 @@ const SLIDES: Array[Array] = [
 	["f4c94f", "cf2a33", "Hot! Fresh!", "French Fries", "fries", "fries"],
 	["12363d", "2fa39b", "Two straws", "Chocolate Shake", "chocolate_shake", "shake"],
 	["f6ecd2", "2fa39b", "Mother's best", "Cherry Pie", "cherry_pie", "pie"],
-	["23263f", "f4c94f", "Lost a tooth, a shoe, a child?", "Ask Dot", "", "lost"],
+	["23263f", "f4c94f", "Lost something?", "Ask Dot", "", "lost"],
 	["2fa39b", "f4c94f", "Fathers!", "Lights off, please", "", "car"],
 	["0b1022", "f6ecd2", "", "", "", "sky"],
 ]
@@ -74,7 +74,7 @@ func _draw_intermission() -> void:
 		draw_line(middle + out * 122, middle + out * 129, INK, 4.0, true)
 	_write(str(_left), 92, middle + Vector2(0, 33), INK, "bold")
 	_write("SECONDS TO SHOW TIME", 34, Vector2(320, 434), CREAM, "sign")
-	_write("The snack bar is behind you", 24, Vector2(320, 466), DEEP, "round")
+	_write("The snack bar is open", 24, Vector2(320, 466), DEEP, "round")
 
 
 func _draw_good_night() -> void:
@@ -100,7 +100,7 @@ func _draw_slide(slide: Array) -> void:
 			draw_circle(Vector2((i * 173 + i * i * 7) % 640, (i * 97 + i * i * 3) % 480), 0.8 + i % 4 * 0.5, Color(1, 1, 1, 0.75))
 		draw_circle(Vector2(402, 171), 3.4, Color.WHITE)
 		draw_line(Vector2(402, 171), Vector2(366, 183), Color(1, 1, 1, 0.35), 1.5, true)
-		_write("we saw it first", 24, Vector2(320, 440), Color(1, 1, 1, 0.6), "hand")
+		_write("October 4, 1957", 24, Vector2(320, 440), Color(1, 1, 1, 0.6), "hand")
 		return
 	_burst(Vector2(430, 255), 520, 14, ground.lerp(second, 0.22), 0.1)
 	_blob(Vector2(430, 262), Vector2(178, 150), second)

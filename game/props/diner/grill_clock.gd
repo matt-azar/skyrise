@@ -57,9 +57,9 @@ func _punch(_player: Player) -> void:
 	move.tween_callback(func() -> void:
 		_busy = false
 		if punches % 2 == 0:
-			Captions.say(self, "In at 10:26, out at 10:26. Nobody can say you were late.")
+			Captions.say(self, "In 10:26. Out 10:26.")
 		elif punches == 1:
-			Captions.say(self, "On the clock. The clock doesn't mind."))
+			Captions.say(self, "In 10:26 PM."))
 
 
 func _show() -> void:

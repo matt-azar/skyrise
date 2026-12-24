@@ -3,7 +3,7 @@ extends Prop
 ## left it turned.
 
 const COLORS: Array[String] = ["#c4202b", "#f0c63a", "#2f9c95", "#ef8fa6", "#f4f1e8", "#4d86c9", "#e07a2c"]
-const PLANETS: Array[String] = ["Mars. Cinnamon.", "The Sun. Lemon, and too much of it.", "Neptune. Spearmint.", "Venus. Bubble gum.", "The Moon. No taste at all.", "Earth. Blueberry, and salt.", "Jupiter. Orange, and it goes on for days."]
+const PLANETS: Array[String] = ["Mars. Cinnamon.", "The Sun. Lemon.", "Neptune. Spearmint.", "Venus. Bubble gum.", "The Moon. Vanilla.", "Earth. Blueberry.", "Jupiter. Orange."]
 
 var taken := 0
 

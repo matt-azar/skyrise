@@ -232,7 +232,7 @@ def painted():
     p = made["rules"] = Plate(420, 560, CREAM)
     p.box(12, 12, 396, 536, TEAL, 14, 5)
     p.text(210, 62, "House Rules", "script", 62, CHERRY)
-    for i, words in enumerate(["Wipe your feet.", "Say please.", "One jukebox, one song at a time.", "No feet on the stools.", "Horns are for ordering.", "Leave the stars on.", "Whoever is hungry, eats."]):
+    for i, words in enumerate(["Wipe your feet.", "Say please.", "One jukebox, one song at a time.", "No feet on the stools.", "One horn, one order.", "No riding indoors.", "Please pay at the register."]):
         p.disc(46, 130 + i * 52, 13, TEAL)
         p.text(46, 130 + i * 52, str(i + 1), "bold", 19, CREAM)
         p.text(72, 130 + i * 52, words, "sign", 27, INK, "lm", 316)
@@ -257,7 +257,7 @@ def painted():
     p.text(280, 38, "PLEASE", "bold", 58, CREAM)
     p.text(280, 126, "REPLACE SPEAKER", "bold", 56, INK, wide=520)
     p.text(280, 190, "on its post before you drive away", "sign", 32, INK, wide=510)
-    p.text(280, 258, "It is no good to you at home", "script", 42, CHERRY, wide=510)
+    p.text(280, 258, "Thank you", "script", 42, CHERRY, wide=510)
     p = made["exit"] = Plate(420, 200, TEAL)
     p.box(8, 8, 404, 184, CREAM, 10, 4)
     p.text(148, 100, "EXIT", "bold", 104, CREAM)
@@ -301,7 +301,7 @@ def painted():
     p = made["wash"] = Plate(360, 140, CREAM)
     p.box(5, 5, 350, 130, TEAL, 8, 3)
     p.text(180, 46, "EMPLOYEES", "bold", 38, CHERRY)
-    p.text(180, 94, "wash hands. So does everyone.", "sign", 24, INK, wide=330)
+    p.text(180, 94, "must wash hands.", "sign", 24, INK, wide=330)
     return made
 
 

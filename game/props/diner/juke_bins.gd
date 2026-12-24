@@ -9,8 +9,8 @@ const COLUMNS := 5
 ## Which records are at the front of each bin, by slot. The rest of the pile is more of the same.
 const BINS: Array[Array] = [[0, 2, 3, 8], [1, 5, 9], [4, 6, 7]]
 const SIGNS: Array[String] = ["JUMP", "SWAY", "NEW IN"]
-const BLURBS: Array[String] = ["The Tailfins. Both sides are fast.", "Five voices and one bass. Bring a sweater.", "Dutch never plays it the same way twice.", "Lester's tenor. Eat first.",
-	"Hips required.", "Ivy has bought this one three times.", "Pressed this week. Still warm.", "All guitar. No beach within a hundred miles.", "For parades, and for sweeping up.", "The stroll on one side, the hand jive on the other."]
+const BLURBS: Array[String] = ["The Tailfins. Both sides are fast.", "Vocal group. Slow side and fast side.", "Piano boogie.", "Tenor saxophone.",
+	"Cha-cha.", "Two ballads.", "New this week.", "Guitar instrumentals.", "Marches and novelties.", "The stroll on one side, the hand jive on the other."]
 
 var place := 0
 var _order: Array[int] = []

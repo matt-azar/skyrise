@@ -45,7 +45,7 @@ func touch(i: int) -> void:
 	sound("switch", Vector3((i % 5 - 2) * 0.19, 0, 0), -14.0, 1.6)
 	_show(i, true)
 	if lit.all(func(one: bool) -> bool: return one):
-		Captions.say(self, "COMET DINER. It isn't plugged in.")
+		Captions.say(self, "It is not plugged in.")
 		fact("diner_letters")
 
 

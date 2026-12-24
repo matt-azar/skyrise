@@ -25,21 +25,21 @@ const VOICES: Array[String] = ["lot_1", "lot_2", "lot_3", "lot_4"]
 ## What Ruthie's notebook lists, in her order, and where: from the floor's origin.
 const SIGHTINGS: Array[Dictionary] = [
 	{"id": "light", "title": "A light that beeps"},
-	{"id": "falling", "title": "A star that falls and gets put back"},
-	{"id": "kite", "title": "My kite. It is stuck to the sky", "at": Vector3(2.7, 7.35, -9.3)},
+	{"id": "falling", "title": "A falling star"},
+	{"id": "kite", "title": "My kite", "at": Vector3(2.7, 7.35, -9.3)},
 	{"id": "plane", "title": "Skip's airplane", "at": Vector3(-0.9, 7.42, 4.6)},
-	{"id": "owl", "title": "An owl who never pays", "at": Vector3(4.78, 3.86, -11.9)},
-	{"id": "moths", "title": "Moths, going to the moon", "at": Vector3(4.62, 2.5, -6.9)},
+	{"id": "owl", "title": "The owl", "at": Vector3(4.78, 3.86, -11.9)},
+	{"id": "moths", "title": "Moths", "at": Vector3(4.62, 2.5, -6.9)},
 	{"id": "five", "title": "A star with five points", "at": Vector3(4.86, 4.55, -5.4)},
 ]
 const SAID: Dictionary[String, String] = {
-	"light": "Ruthie's list: a light that beeps. Seen.",
-	"falling": "Ruthie's list: a star that falls and gets put back. Seen.",
-	"kite": "A kite, stuck to the sky. That's on Ruthie's list.",
-	"plane": "A paper airplane, stuck nose first in the night. That's on Ruthie's list.",
-	"owl": "An owl on the roof. That's on Ruthie's list.",
-	"moths": "Moths, on their way to the moon. That's on Ruthie's list.",
-	"five": "One star has five points. A child painted it. That's on Ruthie's list.",
+	"light": "A light that beeps. It is on Ruthie's list.",
+	"falling": "A falling star. It is on Ruthie's list.",
+	"kite": "A kite, stuck to the sky. It is on Ruthie's list.",
+	"plane": "A paper airplane, stuck in the sky. It is on Ruthie's list.",
+	"owl": "An owl on the roof. It is on Ruthie's list.",
+	"moths": "Moths around the lamp. They are on Ruthie's list.",
+	"five": "A star with five points. It is on Ruthie's list.",
 }
 
 static var _stars: Dictionary = {}
@@ -352,7 +352,7 @@ func sight(id: String) -> void:
 	if id in sightings:
 		return
 	sightings.append(id)
-	Captions.say(self, SAID[id] if sightings.size() < SIGHTINGS.size() else "That's all of Ruthie's list. Sit down somewhere and look up.")
+	Captions.say(self, SAID[id] if sightings.size() < SIGHTINGS.size() else "That is everything on Ruthie's list.")
 	sound("diner_yard_pencil", to_local(DinerYard.player_of(self).global_position), -16.0)
 	sighted.emit(id)
 

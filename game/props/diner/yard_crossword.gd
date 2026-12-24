@@ -63,7 +63,7 @@ func write(letter: String) -> void:
 		at += 1
 	if "".join(PackedStringArray(letters)) == WORD:
 		is_solved = true
-		Captions.say(self, "It fits. The paper was printed this morning.")
+		Captions.say(self, "It fits.")
 		fact("diner_crossword")
 	_sheet.redraw()
 

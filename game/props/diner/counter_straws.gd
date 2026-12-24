@@ -37,12 +37,12 @@ func _take(player: Player) -> void:
 	if dish != null and dish.is_drink() and not dish.data.get("eaten", false) and dish.data.get("item", "") != "coffee":
 		var made := DinerFountainFood.made_of(dish.data)
 		if made.get("straw", false):
-			Captions.say(self, "Two straws. Company?")
+			Captions.say(self, "Two straws.")
 			return
 		made["straw"] = true
 		dish.data["made"] = made
 		dish.show_it()
-		Captions.say(self, "A straw goes in.", 2.0)
+		Captions.say(self, "One straw.", 2.0)
 		return
 	Hands.of(player).take(_straw())
 
@@ -54,6 +54,6 @@ static func _straw() -> Held:
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.3, 1.2, 0.2)), Vector3(0.12, -0.18, -0.4))
 	held.on_use = func(player: Player) -> void:
 		Sounds.play(player.camera, "diner_counter_puff", Vector3(0, -0.1, -0.3), -8.0)
-		Captions.say(player, ["It lands in the sugar.", "Across the room. Nobody saw.", "Straight up. It has not come down."].pick_random(), 3.0)
+		Captions.say(player, ["It lands in the sugar.", "It lands across the room.", "It sticks to the ceiling."].pick_random(), 3.0)
 		Hands.of(player).discard()
 	return held

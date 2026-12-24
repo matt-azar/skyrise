@@ -89,10 +89,10 @@ def price(cents):
 
 SAY = {
     "hamburger": "A quarter pound, on a toasted bun", "cheeseburger": "With good yellow cheese", "comet_burger": "Two patties, onion and pickle. Our best",
-    "garden_burger": "Lettuce, tomato, onion, pickle", "grilled_cheese": "Buttered on both sides", "eggs_on_toast": "Any way but poached",
-    "pancakes": "Three, with butter", "hot_dog": "Mustard unless you say", "fries": "Cut here every morning", "onion_rings": "Dipped twice",
-    "cola": "Drawn, not poured", "cherry_cola": "Our cola in the red", "root_beer_float": "Vanilla in frosty root beer", "chocolate_shake": "So thick the straw stands",
-    "strawberry_shake": "Real berries", "vanilla_shake": "Plain, and proud of it", "banana_split": "Three scoops, two spoons", "sundae": "Hot fudge, nuts, cherry",
+    "garden_burger": "Lettuce, tomato, onion, pickle", "grilled_cheese": "Buttered on both sides", "eggs_on_toast": "Fried or scrambled",
+    "pancakes": "Three, with butter", "hot_dog": "With mustard", "fries": "Cut here every morning", "onion_rings": "Dipped twice",
+    "cola": "Made at the fountain", "cherry_cola": "Our cola with cherry", "root_beer_float": "Vanilla in frosty root beer", "chocolate_shake": "Extra thick",
+    "strawberry_shake": "Real berries", "vanilla_shake": "With real vanilla", "banana_split": "Three scoops, two spoons", "sundae": "Hot fudge, nuts, cherry",
     "coffee": "The second cup is on us", "cherry_pie": "Baked today", "apple_pie": "With cheese, no charge", "lemon_pie": "A mile high", "doughnut": "Dunk it",
 }
 
@@ -146,7 +146,7 @@ def menu():
     y = lines(x0, y, wide, by("fountain"), 80)
     y = heading(x0, y + 8, "COFFEE AND PIE", wide)
     y = lines(x0, y, wide, by("coffee", "case"), 80)
-    d.text((half * 1.5, h - 96), "Honk for service. Ask to see the pie.", font=font("script", 38), fill=TEAL, anchor="mm")
+    d.text((half * 1.5, h - 96), "Honk for service.", font=font("script", 38), fill=TEAL, anchor="mm")
     for page in (0, 1): # The fold
         for i in range(60):
             x = half - 1 - i if page == 0 else half + i
@@ -216,7 +216,7 @@ def labels():
     d.rectangle([8, 8, w - 8, h - 8], outline="#8a6a38", width=4)
     d.ellipse([22, 110, 54, 142], fill="#5a4320")
     d.text((214, 62), "IVY", font=font("hand", 84), fill=INK, anchor="mm")
-    d.text((214, 132), "PAID thru 1999", font=font("hand", 52), fill=INK, anchor="mm")
+    d.text((214, 132), "PAID thru 1971", font=font("hand", 52), fill=INK, anchor="mm")
     d.text((214, 200), "two forks", font=font("hand", 50), fill=CHERRY, anchor="mm")
     put("paid", p)
     p, d, w, h = on("mints", CREAM)

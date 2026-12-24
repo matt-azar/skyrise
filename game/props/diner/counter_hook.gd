@@ -4,7 +4,7 @@ extends Prop
 
 const NAMES: Dictionary[String, String] = {"hat": "Hat", "jacket": "Letter jacket", "scarf": "Head scarf"}
 const POCKETS: Dictionary[String, String] = {
-	"hat": "Inside the band: M. TARRANT, and a pencil sketch of a star.", "jacket": "In the pocket: a tire gauge and half a ticket.", "scarf": "It smells of cold air and roses.",
+	"hat": "Inside the band: M. TARRANT.", "jacket": "In the pocket: a tire gauge and a ticket stub.", "scarf": "It smells of roses.",
 }
 
 @export var holds := ""

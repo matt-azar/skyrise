@@ -5,9 +5,9 @@ extends Prop
 
 const DIAL := Vector3(0, 1.42, 0.125)
 const FORTUNES: Array[String] = [
-	"Someone is glad you stopped.", "You will be forgiven for the onion rings.", "A tall stranger will ask you for ketchup.",
-	"What you lost is under the seat.", "Go the long way home tonight.", "You are lighter than you were this morning.",
-	"The last space in the back row is taken. Any other is yours.", "Look up in about four minutes.", "It was never your fault.", "Order the pie.",
+	"You will take a trip.", "Eat more greens.", "You will meet a tall stranger.",
+	"You will find what you lost.", "Drive carefully tonight.", "Money is on its way to you.",
+	"An old friend will write.", "Look up tonight.", "You worry too much.", "Order the pie.",
 ]
 
 var _needle: Node3D

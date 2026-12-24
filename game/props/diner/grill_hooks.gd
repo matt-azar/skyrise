@@ -27,13 +27,13 @@ func _ready() -> void:
 		_show()
 		sound("diner_grill_cloth", APRON, -8.0)
 		if has_apron:
-			Captions.say(self, "It says Skip on the pocket. He won't mind."))
+			Captions.say(self, "The pocket says Skip."))
 	_cap_use = handle("", Vector3(0.28, 0.22, 0.2), CAP, func(_player: Player) -> void:
 		has_cap = not has_cap
 		_show()
 		sound("diner_grill_paper", CAP, -8.0)
 		if has_cap:
-			Captions.say(self, "You look the part."))
+			Captions.say(self, "It fits."))
 	tree_exiting.connect(_shed)
 	set_process(false)
 	_show()

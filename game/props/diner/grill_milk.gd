@@ -92,6 +92,6 @@ static func _drink(player: Player, held: Held) -> void:
 		held.title = "Empty glass"
 		held.verb = ""
 		held.on_use = Callable()
-		Captions.say(player, "Cold enough to hurt. Good." if int(held.data.kind) == 0 else "Sour, thick, and somehow right.")
+		Captions.say(player, "Very cold." if int(held.data.kind) == 0 else "Sour and thick.")
 	_draw(held)
 	Hands.of(player).describe()

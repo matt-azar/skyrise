@@ -5,7 +5,7 @@ extends Prop
 const HINT := "[1] - [4]  Speak      [Space]  Tap it"
 const HEAD := Vector3(0, 1.47, 0)
 const SOUND := DinerJukeRecords.SOUND
-const LINES: Array[String] = ["One, two, three, four!", "This one's slow. Grab somebody.", "This goes out to Ivy.", "Is anybody out there?"]
+const LINES: Array[String] = ["One, two, three, four!", "This one's slow. Grab somebody.", "This goes out to Ivy.", "Testing."]
 const SONGS: Array[String] = ["comet_hop", "one_more_song", "last_space", ""]
 
 var _head: Node3D
@@ -35,7 +35,7 @@ func speak(line: int) -> void:
 		get_tree().create_timer(2.2).timeout.connect(func() -> void:
 			if is_inside_tree():
 				sound(SOUND + "clap", Vector3(0.5, 1.0, 5.0), -8.0, 0.96)
-				Captions.say(self, "Somebody claps. Once.", 2.4))
+				Captions.say(self, "One person claps.", 2.4))
 
 
 func _on_pressed(event: InputEvent) -> void:

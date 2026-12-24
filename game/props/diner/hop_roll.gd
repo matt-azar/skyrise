@@ -207,7 +207,7 @@ func _sway(was: Vector3, delta: float) -> void:
 	if slip > 0.4 and not _warned:
 		_warned = true
 		Sounds.play(player, "diner_hop_rattle", Vector3(0, 1.3, 0), -8.0)
-		player.hint_changed.emit("Easy. The dishes are sliding.")
+		player.hint_changed.emit("Slow down. The dishes are sliding.")
 	elif slip < 0.1:
 		_warned = false
 	if slip >= 1.0 and _rest <= 0.0:
@@ -228,7 +228,7 @@ func _drop(tray: DinerTray) -> void:
 	falling.global_transform = Transform3D(Basis(Vector3.UP, player.yaw), player.camera.global_transform * Vector3(-side * 0.35, -0.3, -0.5))
 	falling.linear_velocity = player.velocity * 0.6
 	Sounds.play(player, "diner_hop_drop", Vector3(0, 0.3, 0), -6.0)
-	Captions.say(player, "One slid off. It still looks all right.", 3.0)
+	Captions.say(player, "A dish slid off.", 3.0)
 
 
 func _process(delta: float) -> void:

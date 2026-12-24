@@ -62,7 +62,7 @@ walls = [
     wall("booth_back", [-15.5, 15], [-7.5, 15], CREAM, height=3.3),
     wall("booth_west", [-15.5, 11.4], [-15.5, 15], CREAM, [door("way", 2.4)], height=3.3),
     wall("booth_east", [-7.5, 11.4], [-7.5, 15], CREAM, [door("way", 2.4)], height=3.3),
-    wall("booth_middle", [-11.4, 11.4], [-11.4, 15], CREAM, [door("way", 2.6)], height=3.3),
+    wall("booth_middle", [-11.4, 15], [-11.4, 11.4], CREAM, [door("way", 1.0)], height=3.3),
 ]
 
 props, lights, shots = [], [], []

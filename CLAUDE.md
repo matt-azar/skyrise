@@ -272,6 +272,13 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `Rome.of(node)` holds `memory`, `tell` and `news`, the storm and `when_unseen`. `Rome.play(self, "3.2")` marks a scene as played, and `Rome.speeches("3.2")` gives its words.
 - The painted sky and horizon are shaders, `rome_sky` and `rome_horizon`. Veiled statues are draped by `tools/rome/statues.py`.
 
+## 1957 diner and drive-in
+
+- Level 57, floor `diner`. Read `docs/diner.md` before changing it: it has the look, the plan and who tells what.
+- `python3 tools/floors/diner.py` puts the floor together from `tools/floors/diner_<area>.py`: `shell`, `show` (films and booth), `cars`, `hop` (carhops and snack bar), `grill`, `counter`, `juke`, `signs` and `yard` (with the office and store room). Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/diner/` and start with their area.
+- `Diner.of(node)` holds `memory`, `news`, orders and tips. Food is a `DinerDish`, drawn from its `data`. The menu is `data/diner/menu.json`; after changing it run `tools/diner/counter_art.py` and `signs_art.py`, which draw it.
+- `tools/diner/films.py` cuts the films, `tools/diner/cars.py` builds the cars (models of the garage's `GarageCar`), and `tools/audio/diner_<area>.py` makes the sounds and records.
+
 ## Security cameras
 
 - Every floor's cameras are in `data/cameras/<floor>.json` (`data/schema/cameras.schema.json`), at most one for each room, high in a corner. `Cctv` hangs them when the floor loads, so they need no `scripts/generate` and no bake. Leave bathrooms and changing rooms out.

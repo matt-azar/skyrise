@@ -1,10 +1,11 @@
 class_name DinerJukePhotos
 extends Prop
-## Five Fridays. The dancers change, and the girl at the edge does not.
+## Five real photographs of dances from the 1940s, with their own places and years.
 
 const PLACES := 5
-const LINES: Array[String] = ["1953. The first Friday. Mel waxed the floor twice.", "1954. The Tailfins, before they had a name.", "1955. Two hours, one song.", "1956. Somebody's sister, showing off.", "1957. The big one. Nobody sat down."]
-const EDGE: Array[String] = ["By the wall, in the pale dress: Ivy.", "Ivy, on the far right.", "Ivy again. Same dress.", "Ivy. She never blinks in these.", "Ivy hasn't aged a day."]
+const YEARS: Array[String] = ["1943", "1942", "1942", "1942", "1943"]
+const LINES: Array[String] = ["A school dance in San Augustine, Texas, 1943. Photograph by John Vachon.", "Jitterbug dancing at the state fairgrounds in Detroit, 1942. Photograph by Arthur Siegel.",
+	"A jitterbug contest in Yuma, Arizona, 1942. Photograph by Russell Lee.", "Jitterbug dancing at the state fairgrounds in Detroit, 1942. Photograph by Arthur Siegel.", "A school dance in San Augustine, Texas, 1943. Photograph by John Vachon."]
 
 var looked := 0 # A bit for each
 var _station: PropStation
@@ -25,14 +26,14 @@ func _ready() -> void:
 		for corner: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 0), Vector2(1, 1), Vector2(0, 1)]:
 			tool.set_uv(Vector2((i % 3 + corner.x) / 3.0, (i / 3 + corner.y) / 2.0))
 			tool.add_vertex(Vector3((i - 2) * 0.66 + (corner.x - 0.5) * 0.452, 0.4 - corner.y * 0.339, 0.0158))
-		var year := words(str(1953 + i), 0.03, Vector3((i - 2) * 0.66, 0.044, 0.0158), Color("4a3a30"), "typed")
+		var year := words(YEARS[i], 0.03, Vector3((i - 2) * 0.66, 0.044, 0.0158), Color("4a3a30"), "typed")
 		year.visibility_range_end = 6.0
 	part(tool.commit(), Vector3.ZERO)
 	_station = station("Look at the pictures", "[A] [D]  Next picture", Vector3(3.3, 0.5, 0.12), Vector3(0, 0.23, 0.05), Vector3(0, 0.25, 0.62), Vector3(0, 0.215, 0))
 	_station.field_of_view = 52.0
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(_look.bind(0))
-	FloorManager.when_complete(func() -> void: words("FRIDAY NIGHTS", 0.075, Vector3(0, 0.54, 0.004), Color("c4202b"), "sign"))
+	FloorManager.when_complete(func() -> void: words("DANCES", 0.075, Vector3(0, 0.54, 0.004), Color("c4202b"), "sign"))
 
 
 func capture() -> Variant:
@@ -55,4 +56,4 @@ func _look(at: int) -> void:
 	looked |= 1 << _place
 	var middle := Vector3((_place - 2) * 0.66, 0.215, 0)
 	_station.view.global_transform = global_transform * Transform3D(Basis.IDENTITY, middle + Vector3(0, 0.0, 0.56))
-	Captions.say(self, LINES[_place] + "\n" + EDGE[_place], 6.0)
+	Captions.say(self, LINES[_place], 6.0)

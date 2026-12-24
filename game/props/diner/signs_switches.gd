@@ -45,6 +45,16 @@ func _ready() -> void:
 	_door_handle = handle("", Vector3(0.43, 0.52, 0.04), Vector3(0.215, 0, 0), func(_player: Player) -> void: _swing(not is_open), _door)
 	_swing(false, true)
 	_show()
+	FloorManager.when_complete(func() -> void:
+		if Diner.of(self) != null:
+			Diner.of(self).news.connect(_on_news))
+
+
+## All the neon is out while the stars are out, and then goes back to how the switches stand.
+func _on_news(what: StringName, about: Dictionary) -> void:
+	if what == &"dark":
+		for i: int in 3:
+			get_tree().call_group(DinerSignsNeon.GROUP, &"switch", CIRCUITS[i], lit[i] and not about.on)
 
 
 func throw(which: int) -> void:
@@ -83,7 +93,7 @@ func _swing(now: bool, at_once := false) -> void:
 
 
 func capture() -> Dictionary:
-	return {"lit": lit, "open": is_open}
+	return {"lit": lit.duplicate(), "open": is_open}
 
 
 func restore(state: Dictionary) -> void:

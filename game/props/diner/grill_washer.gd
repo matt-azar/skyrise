@@ -99,7 +99,7 @@ func _use(player: Player) -> void:
 		sound("diner_grill_china", _rack.position, -5.0)
 		_rack.position.x = LEFT
 		_steam.set_instance_custom_data(2, Color(0, 0, 0, 0))
-		Captions.say(self, "Clean ones on the shelf. There are more. There are always more.")
+		Captions.say(self, "The clean plates are on the shelf.")
 	_show()
 
 

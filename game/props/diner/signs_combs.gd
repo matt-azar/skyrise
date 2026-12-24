@@ -28,7 +28,7 @@ func _buy(player: Player) -> void:
 	if diner != null and diner.tips() >= PRICE:
 		diner.add_tip(-PRICE)
 	else:
-		Captions.say(self, "Somebody left a dime in the slot.")
+		Captions.say(self, "There is a dime in the slot already.")
 	sound("diner_signs_coin", Vector3(0, -0.15, 0.12), -8.0)
 	var tween := create_tween()
 	tween.tween_property(_knob, "rotation:z", -TAU, 0.6).set_delay(0.35)
@@ -46,7 +46,7 @@ static func comb(color: int) -> Held:
 	held.data = {"color": color}
 	held.on_use = func(_player: Player) -> void:
 		Sounds.play(held, "diner_signs_comb", Vector3.ZERO, -12.0)
-		Captions.say(held, "Better. A mirror would help.")
+		Captions.say(held, "There is a mirror in the restroom.")
 	var made := BowlingAssembly.new()
 	made.rounded(Vector3(0.126, 0.011, 0.004), 0.0018, Vector3(0, 0.022, 0), COLORS[color])
 	for i: int in 30:

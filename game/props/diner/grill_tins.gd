@@ -3,10 +3,10 @@ extends Prop
 ## The labels are the sheet drawn by tools/assets/diner_grill_labels.py, eight across two rows.
 
 const TINS: Array[Array] = [
-	["Orbit Cling Peaches", "Halves in heavy syrup. Packed by nobody in particular."], ["Mother Tarrant's Beans", "\"No relation,\" somebody has written on the lid."],
-	["Big Dipper Tomatoes", "Whole and peeled. Seven to a tin."], ["Lucky Moon Pineapple", "Sliced. The moon is on the label, and it's smiling."],
-	["Blue Heron Corn", "Creamed. Best before a date that has come round again."], ["Comet Cherries", "Red, with stems. For the Cherry Comet, says the shelf."],
-	["Old Reliable Shortening", "Three pounds. Skip writes grocery lists on these."], ["Night Owl Coffee", "Regular grind. Opened at 10:26, by the smell."],
+	["Orbit Cling Peaches", "Halves in heavy syrup."], ["Mother Tarrant's Beans", "Pork and beans. Written on the lid: no relation."],
+	["Big Dipper Tomatoes", "Whole and peeled."], ["Lucky Moon Pineapple", "Sliced, in juice."],
+	["Blue Heron Corn", "Creamed."], ["Comet Cherries", "Red, with stems. For the Cherry Comet."],
+	["Old Reliable Shortening", "Three pounds."], ["Night Owl Coffee", "Regular grind. Just opened."],
 ]
 const RADIUS := 0.052
 const HIGH := 0.118

@@ -3,11 +3,11 @@ extends Prop
 ## The snack bar's glass case of candy. All of it can be eaten.
 
 const CANDY: Array[Dictionary] = [
-	{"id": "sky_bits", "name": "Sky Bits", "kind": "SOUR SUGAR STARS", "paint": "#1c3f7a", "ink": "#f3cf6b", "font": "round", "taste": "Sour, then sweet, then gone."},
-	{"id": "red_eights", "name": "Red Eights", "kind": "HOT CINNAMON", "paint": "#c4202b", "ink": "#f1e7d0", "font": "sign", "taste": "Hot. You were warned on the box."},
-	{"id": "matinee", "name": "Matinee", "kind": "CARAMELS IN CHOCOLATE", "paint": "#4a2416", "ink": "#f0c890", "font": "script", "taste": "Chewy. Good for a double feature."},
-	{"id": "aqua_mints", "name": "Aqua Mints", "kind": "COOL AS THE POOL", "paint": "#3fb5ac", "ink": "#f4f1e8", "font": "round", "taste": "Like opening a window."},
-	{"id": "nutty_buddies", "name": "Peanut Row", "kind": "ROASTED AND SALTED", "paint": "#f3cf6b", "ink": "#8a2a1c", "font": "bold", "taste": "Salt first. Then all the rest of them."},
+	{"id": "sky_bits", "name": "Sky Bits", "kind": "SOUR SUGAR STARS", "paint": "#1c3f7a", "ink": "#f3cf6b", "font": "round", "taste": "Sour, then sweet."},
+	{"id": "red_eights", "name": "Red Eights", "kind": "HOT CINNAMON", "paint": "#c4202b", "ink": "#f1e7d0", "font": "sign", "taste": "Hot."},
+	{"id": "matinee", "name": "Matinee", "kind": "CARAMELS IN CHOCOLATE", "paint": "#4a2416", "ink": "#f0c890", "font": "script", "taste": "Chewy."},
+	{"id": "aqua_mints", "name": "Aqua Mints", "kind": "COOL AS THE POOL", "paint": "#3fb5ac", "ink": "#f4f1e8", "font": "round", "taste": "Cool and sweet."},
+	{"id": "nutty_buddies", "name": "Peanut Row", "kind": "ROASTED AND SALTED", "paint": "#f3cf6b", "ink": "#8a2a1c", "font": "bold", "taste": "Salty."},
 ]
 const PIECES := 6
 const BOX := Vector3(0.13, 0.085, 0.026)

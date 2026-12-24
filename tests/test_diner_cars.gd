@@ -137,7 +137,7 @@ func test_diner_cars_round_the_lot_and_home() -> void:
 	await settle()
 	check(not car.is_well_parked(), "parked across a lane counts as parked")
 	# It finds its way home once nobody looks.
-	var pat := _part(car, "Pat the fender. It knows the way home.")
+	var pat := _part(car, "Send it back to its space")
 	check(pat.enabled, "nothing sends it home")
 	pat.use(game.player)
 	game.player.place(Vector3(1.0, _ground() + 0.05, 8.0), -PI / 2.0, 0.0)

@@ -482,6 +482,9 @@ PROPS = [
     P("juke_discs", "diner_juke_discs", 12.285, -10.5, 270, 1.75),
     *[P(f"juke_dado_{i + 1}", f"diner_juke_dado_{i + 1}", *{"n": ((a + z) / 2, -14.88, 0), "e": (12.3, (a + z) / 2, 270), "s": ((a + z) / 2, -3.1, 180)}[side]) for i, (a, z, side) in enumerate(DADOS)],
     *[P(f"juke_saucer_{i + 1}", "diner_juke_saucer", x, z, y=3.19) for i, (x, z) in enumerate(SAUCERS)],
+    # Three tables for whoever waits for a booth, in the north of the dining room
+    *[P(f"juke_dining_table_{i + 1}", "diner_juke_table", x, z) for i, (x, z) in enumerate(((6.35, -1.0), (11.1, -.75), (6.35, 1.35)))],
+    *[P(f"juke_dining_chair_{i + 1}", "diner_juke_chair", x, z, yaw) for i, (x, z, yaw) in enumerate(((6.4, -1.7, 4), (5.68, -.95, 94), (6.3, -.3, 178), (11.1, -1.45, -5), (11.15, -.05, 186), (10.4, -.8, 86), (6.3, .65, -3), (6.4, 2.05, 175)))],
     P("juke_table_1", "diner_juke_table", 6.0, -9.45), P("juke_table_2", "diner_juke_table", 6.0, -7.35), P("juke_table_3", "diner_juke_table", 11.35, -5.0),
     *[P(f"juke_chair_{i + 1}", "diner_juke_chair", x, z, yaw) for i, (x, z, yaw) in enumerate(((5.95, -10.12, 5), (6.66, -9.3, 262), (6.0, -8.02, -4), (6.0, -6.68, 176), (11.35, -5.68, 6), (11.32, -4.33, 184), (10.68, -5.02, 82)))],
     P("juke_bins", "diner_juke_bins", 12.05, -10.5, 270), P("juke_player", "diner_juke_player", 12.03, -9.72, 262, 0.86),

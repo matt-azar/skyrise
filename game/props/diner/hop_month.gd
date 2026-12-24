@@ -41,7 +41,7 @@ func _look() -> void:
 
 func _show() -> void:
 	_name.text = "You" if _is_you else "June"
-	_under.text = "June says about time" if _is_you else "again (and Sept.,\nand August, and...)"
+	_under.text = "October" if _is_you else "October"
 
 
 func capture() -> Variant:

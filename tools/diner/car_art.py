@@ -110,7 +110,7 @@ def things():
     d.line([(0, 256), (c, 256)], fill="#c0c4a4", width=4); done()
     q, d, done = cell(1, "#efe6cd") # A registration.
     d.rectangle([24, 24, c - 24, c - 24], outline="#2b5d58", width=5); text(d, (c / 2, 74), "CERTIFICATE OF REGISTRATION", font("sign", 32), "#2b5d58"); text(d, (c / 2, 116), "1957", font("sign", 44), "#c4202b")
-    for i, (a, b) in enumerate((("MAKE", "Corvane Celeste"), ("BODY", "Convertible"), ("COLOR", "Turq. & cream"), ("OWNER", "you"), ("ADDRESS", "Level 57"))):
+    for i, (a, b) in enumerate((("MAKE", "Corvane Celeste"), ("BODY", "Convertible"), ("COLOR", "Turq. & cream"), ("OWNER", "M. Tarrant"), ("ADDRESS", "County Rd. 57"))):
         y = 180 + i * 58; d.text((48, y), a, font=font("sign_light", 22), fill="#555"); d.text((170, y - 8), b, font=font("typed" if a != "OWNER" else "hand", 30 if a != "OWNER" else 46), fill="#222"); d.line([(165, y + 32), (460, y + 32)], fill="#aaa", width=2)
     done()
     q, d, done = cell(2, "#f3efdd") # A lunch check.

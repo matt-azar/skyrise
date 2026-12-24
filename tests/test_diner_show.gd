@@ -17,6 +17,7 @@ func test_diner_show_is_playing_on_arrival() -> void:
 		if not DinerShow.DRAWN.has(id):
 			var film := load("res://art/films/diner_%s.ogv" % id) as VideoStream
 			check(film != null, id + " has no film")
+			equal(String(DinerShow.about(id).tones).length() % 3, 0, id + "'s colors")
 			check(String(DinerShow.about(id).tones).length() / 3 >= int(DinerShow.length_of(id)) - 1, id + " has too few colors")
 
 
@@ -73,6 +74,7 @@ func test_diner_show_by_hand() -> void:
 		gate.pick(i)
 	await wait_until(func() -> bool: return show.threaded[1], 5.0, "the film to be threaded")
 	await wait_until(func() -> bool: return gate.player == null, 5.0, "the player to step back")
+	await physics_frames(60)
 	await use(machine.get_node(^"Arc") as Interactable, "the arc")
 	await use(machine.get_node(^"Motor") as Interactable, "the motor")
 	check(show.arcs[1] and show.motors[1], "the second projector is not running")
@@ -142,6 +144,8 @@ func test_diner_show_speakers() -> void:
 	check(speaker.knob > 0, "the speaker is silent on the window")
 	await wait_until(func() -> bool: return show.heard() > before * 1.5, 4.0, "the speaker to be louder than the lot")
 	var saved := JSON.parse_string(JSON.stringify(post.capture())) as Dictionary
+	_stand(Vector3(-13.4, 0, -2.6))
+	await settle()
 	await use(speaker.get_node(^"Knob") as Interactable, "the knob")
 	equal(speaker.knob, 3, "the knob's step")
 	await use(speaker.get_node(^"Take") as Interactable, "the speaker")

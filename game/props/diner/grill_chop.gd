@@ -115,7 +115,7 @@ func _sweep() -> void:
 	_show()
 	_busy = false
 	if sliced % 5 == 0:
-		Captions.say(self, ["That's plenty. Nobody said stop, though.", "The pans are full. Somebody keeps emptying them.", "Fingers still ten."][(sliced / 5 - 1) % 3])
+		Captions.say(self, ["That is plenty.", "The pans are full.", "The pans are full."][(sliced / 5 - 1) % 3])
 
 
 static func _edge(cut: int) -> float:

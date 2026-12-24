@@ -279,6 +279,7 @@ PROPS = [
     P("counter_booth_end_north", "diner_counter_booth_end", BENCH_X, BACKS[0]), P("counter_booth_end_south", "diner_counter_booth_end", BENCH_X, BACKS[6], 180),
     *[P(f"counter_booth_{i}", "diner_counter_booth", BENCH_X, BACKS[i]) for i in range(1, 6)],
     *[P(f"counter_table_{i + 1}", "diner_counter_table", 5.795, z) for i, z in enumerate(TABLES)],
+    *[P(f"counter_dining_caddy_{i + 1}", "diner_counter_caddy", x, z, yaw, 0.746) for i, (x, z, yaw) in enumerate(((6.35, -1.0, 90), (11.1, -.75, 270), (6.35, 1.35, 90)))],
     *[P(f"counter_table_caddy_{i + 1}", "diner_counter_caddy", 5.52, z, 90, 0.77) for i, z in enumerate(TABLES)],
     *[P(f"counter_booth_place_{i + 1}", "diner_counter_place", 6.16, z + (0.14 if i % 2 else -0.14), 0 if i % 2 else 180, 0.77, place=f"booth:{i + 1}") for i, z in enumerate(TABLES)],
     *[P(f"counter_lamp_{i + 1}", "diner_counter_lamp", 5.95, z, y=2.0) for i, z in enumerate(TABLES)],

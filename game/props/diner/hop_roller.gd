@@ -49,7 +49,7 @@ func _place() -> void:
 
 func _take(player: Player) -> void:
 	if left <= 0:
-		Captions.say(self, "All gone. More are on the way.", 2.5)
+		Captions.say(self, "All gone. More are coming.", 2.5)
 		return
 	left -= 1
 	_place()

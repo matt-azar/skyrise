@@ -6,9 +6,9 @@ extends Prop
 const JAR := Vector3(-0.2, 0.93, 0.02)
 const CARD := Vector3(0.12, 1.02, -0.03)
 const KIND: Array[String] = [
-	"June keeps the first line empty. It's yours.", "One down. You carried it like you'd done it before.", "Somebody out there is eating a hot supper because of you.",
-	"Mel says you can stay as long as you like.", "June would trust you with the back row.", "Your feet will hurt tomorrow. It's worth it.",
-	"Nobody waited. Nobody minded, either.", "Dot wrote “good” on the back, and underlined it.",
+	"No trays yet.", "One tray served.", "Two trays served.",
+	"Good work. Mel", "Ready for the back row. June", "A full shift. Mel",
+	"No complaints. Mel", "Good. Dot",
 ]
 
 var _fill: Node3D
@@ -59,7 +59,7 @@ func _use_jar(_player: Player) -> void:
 	else:
 		sound("diner_hop_jar", JAR, -14.0, 1.2)
 		var saved := DinerHop.count(self, "jar")
-		Captions.say(self, "%s so far. June is saving for a telescope." % Diner.money(saved) if saved > 0 else "Empty, but for a button. June is saving for a telescope.", 3.0)
+		Captions.say(self, "%s so far. The label says: telescope." % Diner.money(saved) if saved > 0 else "Empty. The label says: telescope.", 3.0)
 
 
 func _punch(_player: Player) -> void:
@@ -72,7 +72,7 @@ func _punch(_player: Player) -> void:
 func _show() -> void:
 	var dropped := DinerHop.count(self, "dropped")
 	_numbers.text = "Trays ......... %d\nBest tip .... %s\nDropped ....... %d%s" % [
-		DinerHop.count(self, "trays"), Diner.money(DinerHop.count(self, "best")), dropped, "\n(nobody saw)" if dropped > 0 else ""]
+		DinerHop.count(self, "trays"), Diner.money(DinerHop.count(self, "best")), dropped, "" if dropped > 0 else ""]
 	var pocket := DinerHop.count(self, "pocket")
 	_jar.prompt = "Put %s in June’s jar" % Diner.money(pocket) if pocket > 0 else "Shake June’s tip jar"
 	for old: Node in _fill.get_children():

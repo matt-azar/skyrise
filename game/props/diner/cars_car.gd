@@ -16,11 +16,11 @@ const RISE := 0.10 # The hump under the front wheels.
 const CHROME := "#cfd2d6 r0.16 m1"
 ## What the dial finds this evening. The news and the satellite are told by `_listen`.
 const EVENING: Array[Array] = [
-	["loop_diner_cars_slow", "KCMT 1240. One for everybody still on the lot."],
+	["loop_diner_cars_slow", "KCMT 1240. Slow songs."],
 	["loop_diner_cars_fast", "KROL 970. Requests until midnight."],
 	["loop_diner_cars_static", ""],
-	["loop_diner_yard_beep", "20.005 megacycles. That isn't a station."],
-	["loop_diner_cars_static", "Weather, and under it somebody laughing, two states away."],
+	["loop_diner_yard_beep", "20.005 megacycles."],
+	["loop_diner_cars_static", "The weather, too faint to follow."],
 ]
 const NEWS := 2
 const BULLETINS := 6
@@ -68,7 +68,7 @@ func _ready() -> void:
 		_call_home = handle("Leave it where it is", Vector3(0.12, 0.3, 0.7), Vector3(-float(spec.half) - 0.03, 0.8, 1.35), _send_home)
 		_call_home.enabled = false
 		_call_home.collision_layer = 0
-		_call_home.prompt = "Pat the fender. It knows the way home."
+		_call_home.prompt = "Send it back to its space"
 		_homing = Timer.new()
 		_homing.name = "Homing"
 		_homing.wait_time = 0.5
@@ -126,6 +126,11 @@ func _build_cabin() -> void:
 
 func _build_reach() -> void:
 	super()
+	for i: int in 2: # The doors end behind the windows' front half, where a speaker and a tray hang.
+		var shape := BoxShape3D.new()
+		shape.size = Vector3(0.12, 0.95, 0.85)
+		(_doors[i].find_children("*", "CollisionShape3D", false, false)[0] as CollisionShape3D).shape = shape
+		_doors[i].position.z = _at(spec.eye).z - 0.07
 	for i: int in 2:
 		var side := 1.0 if i == 0 else -1.0
 		var other := _reach("Slide over", Vector3(0.42, 0.12, 0.4), Vector3(side * float(spec.eye[0]), float(spec.cushion), float(spec.seat) + 0.04), _slide.bind(i))
@@ -182,7 +187,7 @@ func _slam() -> void:
 func _turn_key(player: Player) -> void:
 	if not drives:
 		sound("garage_crank", Vector3(0, 0.6, spec.engine), 0.0)
-		Captions.say(self, "It catches, purrs for a breath, and stops. It is waiting for somebody.")
+		Captions.say(self, "The engine starts and stops again.")
 		return
 	if driven():
 		if engine_on and absf(motion.speed) < 0.6:
@@ -191,7 +196,7 @@ func _turn_key(player: Player) -> void:
 			start_engine()
 		return
 	if _seats[0].sitter != player:
-		Captions.say(self, "It can wait for whoever sits at the wheel.")
+		Captions.say(self, "Sit at the wheel to drive.")
 		return
 	if top != null and top.is_moving():
 		return
@@ -334,7 +339,7 @@ func _move_top(_player: Player) -> void:
 	if top.is_moving():
 		return
 	if absf(motion.speed) > 0.3:
-		Captions.say(self, "Not while it rolls.")
+		Captions.say(self, "Stop the car first.")
 		return
 	top.move(not top.raised)
 	sound("diner_cars_top", Vector3(0, 1.0, -1.1), -2.0)
@@ -389,7 +394,7 @@ func is_well_parked() -> bool:
 
 func _send_home(_player: Player) -> void:
 	_asked = true
-	Captions.say(self, "It will find its own way, as long as nobody looks.")
+	Captions.say(self, "It will be in its space when you come back.")
 
 
 ## A car left across a lane, or in front of the snack bar, is in space 3 again as soon

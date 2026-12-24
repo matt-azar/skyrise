@@ -52,6 +52,7 @@ func _ready() -> void:
 			part(made.build(), Vector3.ZERO)
 	var away := maxf(size.y, size.x / 1.6) * 0.54 / tan(deg_to_rad(Settings.field_of_view) / 2.0) + out
 	var closer := station("Look at the poster", "%s  (%s)      [Esc]  Step away" % [facts.title, facts.maker], Vector3(size.x, size.y, deep), Vector3(0, 0, deep / 2.0 + 0.01), Vector3(0, 0, away), Vector3.ZERO)
+	DinerSignsBoard.nearer(closer, self)
 	closer.began.connect(func() -> void: Captions.say(self, String(facts.about)))
 
 

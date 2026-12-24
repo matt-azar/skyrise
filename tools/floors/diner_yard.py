@@ -260,13 +260,13 @@ def shelf(w, d, h, levels, mat=GALV):
     return q
 def cartons(*rows): return [f"{x},{y},{z},{w},{h}|{name}|{words}" for x, y, z, w, h, name, words in rows]
 CARTONS_A = cartons(
-    (-.62, .2, .02, .44, .3, "NAPKINS", "Napkins, two thousand. One has a poem on it. The rest are waiting."), (-.12, .2, .02, .4, .28, "STRAWS", "Straws, red and white. Nobody here has ever run out of straws."), (.5, .2, .02, .6, .3, "CUPS", "Paper cups with a comet on them. The tail is on the wrong side. Four cents off."),
-    (-.55, .75, .02, .5, .3, "TRAY CLIPS", "Rubber pads for car windows. June says they hum."), (.05, .75, .02, .46, .26, "MATCHES", "Matchbooks. Inside the cover: You were here."), (.6, .75, .02, .42, .32, "BULBS", "Spare bulbs for the sign. Pink, blue, and one the color of morning."),
-    (-.5, 1.3, .02, .56, .28, "XMAS", "Tinsel, and forty paper stars. Mel would not let anyone hang them."), (.18, 1.3, .02, .5, .24, "1951", "Balloons from the grand opening. Two are still holding air."), (.65, 1.3, .02, .32, .22, "RUTHIE", "Rocks, a jar with holes in the lid, a map of the parking lot."))
+    (-.62, .2, .02, .44, .3, "NAPKINS", "Two thousand paper napkins."), (-.12, .2, .02, .4, .28, "STRAWS", "Paper straws, red and white."), (.5, .2, .02, .6, .3, "CUPS", "Paper cups with a comet on them."),
+    (-.55, .75, .02, .5, .3, "TRAY CLIPS", "Rubber pads for the window trays."), (.05, .75, .02, .46, .26, "MATCHES", "Matchbooks with the diner's name."), (.6, .75, .02, .42, .32, "BULBS", "Spare bulbs for the sign."),
+    (-.5, 1.3, .02, .56, .28, "XMAS", "Tinsel and paper stars."), (.18, 1.3, .02, .5, .24, "1951", "Balloons and a banner from the grand opening."), (.65, 1.3, .02, .32, .22, "RUTHIE", "Rocks, a jar with holes in the lid, and a map of the lot."))
 CARTONS_B = cartons(
-    (-.5, .2, .02, .5, .3, "BUNS", "Empty. It smells like Tuesday."), (.12, .2, .02, .5, .3, "PICKLES", "Pickle jars, packed in the county paper. Every page is the same Friday."), (.58, .2, .02, .32, .3, "SUGAR", "Sugar, in cubes. A spoon that belongs to the planetarium."),
-    (-.45, .75, .02, .56, .32, "MENUS", "Old menus. In 1951 the pie was fifteen cents and came with advice."), (.3, .75, .02, .6, .26, "CHERRIES", "Cherries. Eleven jars. They keep the twelfth out front."),
-    (-.35, 1.3, .02, .5, .26, "FILM. W.F.", "An empty reel and a sandwich. Walter's. The sandwich is new."))
+    (-.5, .2, .02, .5, .3, "BUNS", "Empty."), (.12, .2, .02, .5, .3, "PICKLES", "Pickle jars, packed in newspaper."), (.58, .2, .02, .32, .3, "SUGAR", "Sugar in cubes."),
+    (-.45, .75, .02, .56, .32, "MENUS", "Old menus. In 1951 the pie was fifteen cents."), (.3, .75, .02, .6, .26, "CHERRIES", "Eleven jars of cherries."),
+    (-.35, 1.3, .02, .5, .26, "FILM. W.F.", "An empty reel and a sandwich."))
 add("shelf_a", shelf(1.8, .42, 2.05, (.2, .75, 1.3, 1.85)), "shelf")
 add("shelf_b", shelf(1.6, .42, 2.05, (.2, .75, 1.3, 1.85)) + [lathe([[.09, 0], [.1, .02], [.1, .26], [.09, .28], [.04, .3], [.04, .33], [0, .33]], .28 + i * .22, 1.3, 0, ["#8a2c30 r0.25", "#5a3a1c r0.25"][i], 20) for i in range(2)], "shelf")
 add("paint_shelf", shelf(1.2, .4, 1.62, (.45, .87, 1.27, 1.62), WOOD) + [b(1.0, .43, .02, 0, 1.72, -.19, WOOD, r=.004)] + [tube([[x, .47, .02], [x, .6, .05], [x + .01, .74, .06]], .01, WOOD, sides=8) for x in (-.42, -.34)]

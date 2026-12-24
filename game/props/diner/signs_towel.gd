@@ -28,4 +28,4 @@ func _ready() -> void:
 		tween.tween_property(fold, "position:y", -LONG - 0.02, 0.3)
 		tween.tween_callback(func() -> void:
 			_busy = false
-			Captions.say(self, "Clean and dry." if pulls % 4 != 0 else "Still a clean piece. There is always a clean piece.")))
+			Captions.say(self, "Clean and dry." if pulls % 4 != 0 else "Clean and dry.")))

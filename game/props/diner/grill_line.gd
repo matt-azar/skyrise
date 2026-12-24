@@ -423,7 +423,7 @@ func extra() -> void:
 			_swing = 0.12
 			if piece.kind == "egg" and float(piece.top) < 0.8:
 				piece.top = 1.0
-				Captions.say(self, "There goes the yolk.")
+				Captions.say(self, "The yolk broke.")
 		"steel":
 			_scraping = true
 			_dirty_before = steel.dirt() > 0.03
@@ -563,7 +563,7 @@ func _flip(i: int) -> void:
 	if piece.kind == "patty" and done >= 0.75 and done < 1.6:
 		DinerGrillTest.tick(self, "flip")
 	if done < 0.35 and piece.kind in ["pancake", "egg"]:
-		Captions.say(self, "Too soon. It folds a little, and forgives you.", 2.0)
+		Captions.say(self, "Too soon. Wait for the bubbles.", 2.0)
 	steel.flip(i)
 	_swing = 0.4
 	sound("diner_grill_flip", STEEL + Vector3(float(piece.x), 0.1, float(piece.z)), -7.0, randf_range(0.94, 1.08))
@@ -584,10 +584,10 @@ func _cheese(i: int) -> void:
 func _add(food: Dictionary) -> void:
 	var kind := String(food.kind)
 	if kind in FRYING:
-		Captions.say(self, "Those want frying first.", 1.6)
+		Captions.say(self, "Fry those first.", 1.6)
 		return
 	if not board.add(food):
-		Captions.say(self, "Any higher and it needs a permit.", 2.0)
+		Captions.say(self, "That is high enough.", 2.0)
 		return
 	if kind == "bun" and held == food: # The other half stays in the hand until it is wanted.
 		if board.layers.size() == 1:
@@ -637,7 +637,7 @@ func _toast() -> void:
 
 func _fill(i: int, item: String) -> void:
 	if item not in FRYING:
-		Captions.say(self, "Skip tried frying that once.", 2.0)
+		Captions.say(self, "That does not go in the fryer.", 2.0)
 		return
 	if not fryer.fill(i, item):
 		Captions.say(self, "That basket is full." if not String(fryer.baskets[i].item).is_empty() else "Lift it out first.", 1.6)
@@ -672,7 +672,7 @@ func _tip(i: int) -> void:
 	elif String(basket.item).is_empty():
 		Captions.say(self, "Empty.", 1.2)
 	elif float(basket.done) < 0.3:
-		Captions.say(self, "Those are still raw. Into the fat with them.", 2.0)
+		Captions.say(self, "Those are still raw. Fry them first.", 2.0)
 	elif not fryer.tip(i):
 		Captions.say(self, "The pan is full. Serve those first.", 1.8)
 	else:
@@ -703,9 +703,9 @@ func _take_fried() -> void:
 	if is_all:
 		DinerGrillTest.tick(self, "fry")
 	var done := float(dish.done)
-	var remark := "Golden." if done < 1.6 and dish.salt else "They could use some salt." if done < 1.6 else "Mahogany. Mel would call them seasoned." if done < 2.2 else "Those have seen things."
+	var remark := "Golden." if done < 1.6 and dish.salt else "They could use some salt." if done < 1.6 else "Dark." if done < 2.2 else "Burnt."
 	if done < 0.7:
-		remark = "A little pale. So is Walter."
+		remark = "A little pale."
 	_serve(dish, remark)
 
 
@@ -799,7 +799,7 @@ func _scrape(delta: float) -> void:
 		if _dirty_before and steel.dirt() < 0.006:
 			_dirty_before = false
 			DinerGrillTest.tick(self, "scrape")
-			Captions.say(self, "Like a mirror.", 1.8)
+			Captions.say(self, "Clean.", 1.8)
 
 
 func _place_hand(delta: float) -> void:

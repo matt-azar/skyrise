@@ -69,7 +69,7 @@ add("screen", screen(), "")
 
 def projector():
     """A carbon arc machine on its pedestal. The numbers are those of show_projector.gd."""
-    q = [s(.5, .06, 1.15, 0, 0, -.06, DARK, r=.02), lathe([[.2, 0], [.19, .05], [.13, .14], [.115, .5], [.12, .95], [.17, 1.1], [.18, 1.16]], 0, .06, -.32, MACHINE, 24), hit(.34, 2.7, 1.1, 0, 0, -.06),
+    q = [s(.5, .06, 1.15, 0, 0, -.06, DARK, r=.02), lathe([[.2, 0], [.19, .05], [.13, .14], [.115, .5], [.12, .95], [.17, 1.1], [.18, 1.16]], 0, .06, -.32, MACHINE, 24), hit(.28, 2.7, 1.1, 0, 0, -.06),
          b(.26, .09, 1.05, 0, 1.4, -.06, MACHINE, r=.03), bar((0, .1, .38), (0, 1.42, .3), .07, MACHINE), b(.16, .22, .2, 0, 1.2, -.32, MACHINE, r=.02)]
     # Lamp house, with its louvers and its chimney
     q += [b(.46, .62, .64, 0, 1.56, -.36, MACHINE, r=.07), b(.468, .03, .56, 0, 1.6, -.36, "chrome"), b(.468, .018, .56, 0, 2.02, -.36, "chrome"), cyl(.17, .92, 0, 2.18, -.36, GALV), cyl(.24, .05, 0, 2.17, -.36, DARK), cyl(.24, .03, 0, 3.06, -.36, DARK)]
@@ -160,7 +160,7 @@ PROPS = [
     P("show_projector_1", "diner_show_projector", -13.8, 12.3, 180, side=0), P("show_projector_2", "diner_show_projector", -12.6, 12.3, 180, side=1),
     P("show_board", "diner_show_board", -11.475, 12.5, -90, 1.03), P("show_sound", "diner_show_sound", -15.24, 12.72, 90),
     P("show_slides", "diner_show_slides", -14.85, 11.98, 180), P("show_port", "diner_show_port", -14.85, 11.4, 0, 1.22, scale=None),
-    P("show_rack", "diner_show_rack", -12.45, 14.78, 180), P("show_bench", "rewind_bench", -14.25, 14.62, 180), P("show_stool", "diner_show_stool", -13.25, 13.35),
+    P("show_rack", "diner_show_rack", -12.45, 14.78, 180), P("show_bench", "rewind_bench", -14.25, 14.62, 180), P("show_stool", "diner_show_stool", -15.1, 13.75),
     P("show_desk", "diner_show_desk", -13.2, 11.6, 0, 1.06), paper("show_log", -13.2, 11.61, 0, 1.087, "diner_show/log_1"), paper("show_cue", -13.2, 11.475, 0, 1.72, "diner_show/cue", standing=True),
     paper("show_ticket", -14.25, 14.45, 180, .885, "diner_show/ticket"), paper("show_rule", -15.565, 12.75, -90, 1.62, "diner_show/rule", standing=True),
 ]
