@@ -32,6 +32,7 @@
     { "level": 15, "label": "15", "name": "Perpetua Galleria", "floor": "mall", "storey": 1 },
     { "level": 16, "label": "16", "name": "Perpetua Galleria", "floor": "mall", "storey": 2 },
     { "level": 17, "label": "17", "name": "Perpetua Galleria", "floor": "mall", "storey": 3 },
+    { "level": 21, "label": "21", "name": "Suite for One", "floor": "white_room" },
     { "level": 22, "label": "22", "name": "The Evenholm", "floor": "hotel" },
     { "level": 23, "label": "23", "name": "The Evenholm, mezzanine", "floor": "hotel", "storey": 1 },
     { "level": 24, "label": "24", "name": "The Evenholm, rooms 2401 to 2413", "floor": "hotel", "storey": 2 },

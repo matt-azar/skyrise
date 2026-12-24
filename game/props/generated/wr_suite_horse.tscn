@@ -1,0 +1,11 @@
+[gd_scene format=3]
+; built from e72979fcc593d7c4ca1fdfea163fb9ac as 344b004526a905a1d7ef656d41bab058
+
+[ext_resource type="PackedScene" path="res://art/models/horse_statue_01/horse_statue_01.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/white_room/suite_remark.gd" id="ext_2"]
+
+[node name="WrSuiteHorse" type="StaticBody3D" unique_id=1258999720]
+script = ExtResource("ext_2")
+
+[node name="HorseStatue010" parent="." unique_id=1593637578 instance=ExtResource("ext_1")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0)

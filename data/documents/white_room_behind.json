@@ -1,0 +1,65 @@
+{
+  "log": {
+    "name": "log", "style": "plain", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "The Guest" }, { "small": "A log. Please write only what you see." }, { "line": true },
+      { "small": "HOUR 1" }, { "hand": "There is only one of it. We had set out chairs for the rest.", "points": 44 },
+      { "small": "HOUR 2" }, { "hand": "It walked once around the walls with one hand on them. It is counting the corners. We should have told it.", "points": 44 },
+      { "small": "HOUR 4" }, { "hand": "It said a word to the lamp. The lamp was not made for that.", "points": 44 }
+    ], [
+      { "small": "HOUR 9" }, { "hand": "It has folded itself in the middle and stayed so.", "points": 44 },
+      { "small": "HOUR 11" }, { "hand": "It has wrapped itself in the bed and gone out. The bed is still on.", "points": 44 },
+      { "small": "HOUR 14" }, { "hand": "It cut the supper into small pieces and then ate none of them. We believe the pieces were a message.", "points": 44 },
+      { "small": "HOUR 19" }, { "hand": "It leaked slightly, at the eyes. We found no fault in the pipes.", "points": 44 }
+    ], [
+      { "small": "HOUR 212" }, { "hand": "It moved one chair to where it could see the door. We have put the chair back twice. We will stop.", "points": 44 },
+      { "small": "HOUR 6,480" }, { "hand": "It has more lines than before. We have not drawn any.", "points": 44 },
+      { "small": "HOUR 9,000 OR SO" }, { "hand": "It does not get up. We made the light kinder. We rang the bell, quietly, and then we stopped.", "points": 44 },
+      { "small": "LATER" }, { "hand": "The room is clean. Everything is where it goes. We will watch the door.", "points": 44 }
+    ]]
+  },
+  "schedule": {
+    "name": "schedule", "style": "plain", "size": [0.3, 0.38], "paper": "d9dfde",
+    "pages": [[
+      { "title": "Its Day" }, { "small": "As far as we understand it." }, { "line": true },
+      { "columns": [["7", "It is put down by the bed."], ["8", "Water, all over. Then no water."], ["9", "It stands and looks at nothing (1 hour)."], ["12", "Supper."], ["1", "The chair."], ["3", "The other chair."], ["5", "It asks if anyone is there."], ["6", "Supper."], ["9", "It turns off the lamp and is not frightened."]] },
+      { "gap": 10 }, { "hand": "At 5, please do not answer.", "points": 54 }
+    ]]
+  },
+  "program": {
+    "name": "notes on the program", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "What the Program Teaches" }, { "line": true },
+      { "text": "1. A room has three walls. The fourth is where everyone is looking." },
+      { "text": "2. Nobody locks the door. Anybody may come in and say something." },
+      { "text": "3. The lamp is on, even when it is day." },
+      { "text": "4. After every sentence, wait for the others to laugh." },
+      { "text": "5. Food is carried in and then talked over until it is gone." },
+      { "gap": 12 }, { "hand": "We gave our room four walls. It seemed more private.", "points": 48 }
+    ]]
+  },
+  "stores": {
+    "name": "inventory", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Stores" }, { "small": "One of each is in use. These are in case." }, { "line": true },
+      { "columns": [["Heads, white", "40"], ["Pears", "900"], ["Breakfast", "all"], ["Lamps, for beside beds", "8"], ["Chairs", "8, resting"], ["Books, outside of", "48"], ["Doors", "4"], ["Guests", "1"]] },
+      { "gap": 12 }, { "text": "Everything here is new. Nothing here has been wanted yet." },
+      { "gap": 8 }, { "hand": "The capsule is not ours. It came with the guest. Keep it dusted.", "points": 48 }
+    ]]
+  },
+  "notice": {
+    "name": "notice", "style": "plain", "size": [0.34, 0.22], "paper": "2f3c44", "ink": "dfe6e6", "accent": "ffc983",
+    "pages": [[
+      { "title": "Please", "center": true },
+      { "text": "Do not tap on the glass. Do not wave. Do not help it with the buttons.", "center": true },
+      { "gap": 6 }, { "small": "If it looks at you, it is looking at itself.", "center": true }
+    ]]
+  },
+  "window": {
+    "name": "notes by the telescope", "style": "note", "size": [0.16, 0.2], "paper": "e6e3d6",
+    "pages": [[
+      { "title": "Lit rooms", "points": 62 },
+      { "hand": "1. Soup.\n2. The one asleep.\n3. The one who turns.\n4. Nobody. (Best room.)\n5. DO NOT look at 5 for long. It has started looking back.", "points": 46 }
+    ]]
+  }
+}

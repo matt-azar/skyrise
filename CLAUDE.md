@@ -194,6 +194,13 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `tools/audio/radio.py` makes the sounds and `radio_music.py` the albums. Real records must be out of copyright, with a line in `docs/assets.csv`.
 - Posters and stickers are `radio_print`, drawn by `tools/floors/radio/prints.py`.
 
+## White room
+
+- Level 21. `python3 tools/floors/white_room.py` writes the floor, its props and its views. Edit it and the `white_room_<area>.py` files beside it, not the JSON, then run `scripts/generate`. Scripts are in `game/props/white_room/` and start with their area: `suite`, `capsule`, `bath`, `behind` (gallery, office, stores) and `attempts`.
+- `WhiteRoom.of(node)` holds the visitor's age (`ARRIVED`, `DINNER`, `ABED`, `SLAB`), `memory`, and `tell` for news others hear through `news`. A prop that belongs to some ages extends `WhiteRoomProp` and sets `first` and `last`.
+- Things change only unwatched: use `when_unseen`. It counts the gallery's window and the capsule's as places to be seen through.
+- The floor is an homage. Use no names, pictures, words or recordings from the film, and don't name it in the game.
+
 ## Checking
 
 - Run `scripts/test` after every change. It takes about 20 seconds and tests real walking, riding, saving and reachability of every room.
