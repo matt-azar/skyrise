@@ -3506,3 +3506,72 @@ art/sounds/loop_haunted_table_breath.ogg,Made by tools/audio/haunted_table.py,Ma
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
 art/textures/jazz_carpet/color.jpg,"The club's carpet, drawn by tools/jazz_club/carpet.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_gym_baths_*.ogg,Made by tools/audio/gym_baths.py; the tape's tune was written for Skyrise,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_training_beam.ogg,Gym beam sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_bell.ogg,The interval bell: one clean stroke,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_buzz.ogg,The lap clock's buzzer,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_card.ogg,Gym card sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_catch.ogg,Gym catch sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_chalk.ogg,Gym chalk sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_flip.ogg,A folding seat,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_lever.ogg,Gym lever sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_pin.ogg,Gym pin sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_plate.ogg,An iron plate slides onto the sleeve and meets the one before,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_slide.ogg,The seat rolls back down its rail,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_split.ogg,Gym split sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_spray.ogg,Gym spray sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_stack.ogg,Gym stack sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_step.ogg,One tread of the climber sinks on its piston,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_thud.ogg,A heavy leather ball on rubber,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_tick.ogg,Gym tick sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_wipe.ogg,Gym wipe sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/loop_gym_training_fan.ogg,The bicycle's wheel is a fan. This is most of the wind indoors,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/models/rome_*/,Veiled marble figures and a covered bier made by tools/rome/statues.py,Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_*.ogg,Thunder and fire made by tools/audio/rome.py,Made for Skyrise,Skyrise,Own work
+art/models/rome_street_cat/,A sleeping cat made by tools/rome/street_cat.py,Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_street_*.ogg,Sounds of the street in Rome made by tools/audio/rome_street.py,Made for Skyrise,Skyrise,Own work
+art/models/rome_capitol_*/,Empty cloaks and Caesar's mantle made by tools/rome/capitol_cloth.py,Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_capitol_*.ogg,Sounds of the Capitol made by tools/audio/rome_capitol.py,Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_heavens_*.ogg,Sounds of the storm and star machines made by tools/audio/rome_heavens.py,Made for Skyrise,Skyrise,Own work
+art/textures/rome_heavens/*.jpg,Stage cloths painted by tools/rome/heavens_cloths.py,Made for Skyrise,Skyrise,Own work
+art/textures/jazz_cellar_white/,whitewashed_brick,https://polyhaven.com/a/whitewashed_brick,Charlotte Baglioni,CC0
+art/textures/jazz_cellar/pictures.png,"The eight small cuts of the cellar's label press, drawn by tools/jazz_club/cellar.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_cellar/wine_labels.webp,"Labels of invented wines, drawn by tools/jazz_club/cellar.py",Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_barrel.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_bolt.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_coal.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_cork.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_crash.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_dip.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_drain.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_drawer.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_fill.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_flap.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_gas_on.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_hook.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_iron.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_jar.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_lap.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_latch.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_lid.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_lock.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_press.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_roll.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_scoop.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_scrape.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_skewer.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_slosh.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_spout.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_stick.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_stone.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_sweep.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_switch.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_tick.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_type.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_valve.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_cellar_wheel.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_cellar_boil.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_cellar_drip.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_cellar_gas.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_cellar_roll.ogg,Made by tools/audio/jazz_cellar.py,Made for Skyrise,Skyrise,Own work
+art/voices/jazz_cellar/*.ogg,"The workman's radio in the club's cellar, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work

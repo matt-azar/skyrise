@@ -1,0 +1,81 @@
+{
+  "method": {
+    "name": "instructions", "style": "typed", "size": [0.42, 0.56], "paper": "e0d6bb",
+    "pages": [[
+      { "title": "HOW WE DO IT", "center": true, "points": 62 }, { "line": true },
+      { "text": "1. Drawers and jars. A scoop at a time into the pan. Juniper, or it isn’t gin." },
+      { "text": "2. Red wheel: fill the pot. Pan goes in at the hatch." },
+      { "text": "3. Light the gas. When she comes over, turn it DOWN. A thread, not a rope. Then up a little, as she tires." },
+      { "text": "4. HEADS in the jar. HEART in the demijohn. TAILS in the bucket. Your nose will tell you when." },
+      { "text": "5. Water, slowly. 90 is gin. 100 is an argument." },
+      { "text": "6. Next door for a label." }, { "gap": 8 },
+      { "hand": "It has never once blown up. Please stop asking.", "color": "7a2418", "points": 44 }, { "small": "A. Lull" }
+    ]]
+  },
+  "ledger": {
+    "name": "thread ledger", "style": "letter", "size": [0.24, 0.32], "paper": "ddd2b0",
+    "pages": [
+      [
+        { "title": "Thread, 1931", "center": true }, { "line": true },
+        { "hand": "Mon. White thread, 40 count, 12 spools, to the Commodore." }, { "gap": 4 },
+        { "hand": "Tues. White thread, 6 spools. One lemon." }, { "gap": 4 },
+        { "hand": "Wed. Red thread, 24 spools, from the boat. Three spools broken. A shame. We mourned until two." }, { "gap": 4 },
+        { "hand": "Thurs. Buttons, 1 case, extra dry." }, { "gap": 4 },
+        { "hand": "Fri. Two gentlemen asked to see the thread. Showed them thread." }
+      ],
+      [
+        { "title": "Notions", "center": true }, { "line": true },
+        { "hand": "Sat. 212 yards of white sold by the glass. By the YARD. By the yard." }, { "gap": 4 },
+        { "hand": "Sun. Closed for mending." }, { "gap": 14 },
+        { "small": "Penciled inside the back cover:" },
+        { "hand": "White = gin. Red = claret. Buttons = champagne. Needles = rye. Thimble = one drink. Thread = thread (rare).", "color": "7a2418" }, { "gap": 6 },
+        { "hand": "Whoever wrote the key in the same book as the code: see me. G. L." }
+      ]
+    ]
+  },
+  "wall": {
+    "name": "note", "style": "note", "size": [0.16, 0.2], "paper": "e4d8b4",
+    "pages": [[
+      { "hand": "New boys: it is a WALL. If anyone asks, it has always been a wall.", "points": 62 }, { "gap": 10 },
+      { "hand": "The skewer is for the hams.", "points": 62 }, { "gap": 10 },
+      { "hand": "It is also not for the hams. Right of center, about where I keep my watch. Sal", "points": 62 }
+    ]]
+  },
+  "tub": {
+    "name": "sign", "style": "plain", "size": [0.3, 0.2], "paper": "e8e2d2", "ink": "2a2520", "accent": "8a2f24",
+    "pages": [[
+      { "title": "GIN", "center": true, "points": 150 }, { "text": "NOT FOR BATHING", "center": true, "points": 58 }, { "small": "Again.", "center": true }
+    ]]
+  },
+  "laid_down": {
+    "name": "tag", "style": "note", "size": [0.12, 0.075], "paper": "dcc892",
+    "pages": [[
+      { "hand": "Ivy’s. Keep on its side until she asks.", "points": 82 }, { "hand": "Tuesday, she said.", "points": 82 }
+    ]]
+  },
+  "chute": {
+    "name": "notice", "style": "typed", "size": [0.21, 0.26], "paper": "e6dcc4",
+    "pages": [[
+      { "title": "IN A RAID", "center": true }, { "line": true },
+      { "text": "The shelf tips. The bottles come down here. The evidence goes in the drain." }, { "gap": 10 },
+      { "text": "Stand clear." }, { "gap": 10 },
+      { "text": "Then sweep. An inspector looks at the bar. A cat looks at the floor." }, { "gap": 14 },
+      { "small": "Nobody has fallen asleep in the chute since March." }
+    ]]
+  },
+  "forger": {
+    "name": "price list", "style": "letter", "size": [0.21, 0.28], "paper": "e8ddc0",
+    "pages": [[
+      { "title": "Provenance", "center": true }, { "small": "while you wait", "center": true }, { "line": true },
+      { "columns": [["1924", "one dip"], ["1911", "two dips"], ["1898", "three, and a sigh"], ["1874", "ask first"], ["Anything royal", "no"]] }, { "gap": 14 },
+      { "text": "Tea, not coffee. Coffee is for maps." }, { "gap": 8 },
+      { "hand": "Château is spelled with a little hat. I have told everyone about the little hat." }
+    ]]
+  },
+  "furnace": {
+    "name": "card", "style": "note", "size": [0.15, 0.13], "paper": "e6dabd",
+    "pages": [[
+      { "hand": "Two shovels at eight o’clock. If the band says it is cold, one more. If Mr. Vane says it is cold, no.", "points": 66 }
+    ]]
+  }
+}
