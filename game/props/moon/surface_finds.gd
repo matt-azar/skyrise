@@ -11,7 +11,7 @@ const MARKERS: Array[Array] = [
 ]
 const CANYON := Vector2(0, -177)
 const CAIRN := Vector2(44, -47)
-const WRENCH := Vector2(-22.5, -13)
+const WRENCH := Vector2(-22.4, -15.2)
 
 var _wrench: Interactable
 

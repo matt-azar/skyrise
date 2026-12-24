@@ -7,6 +7,7 @@ render_mode ambient_light_disabled, specular_disabled, skip_vertex_transform, de
 #include "res://game/props/moon/moon.gdshaderinc"
 
 uniform sampler2D heights : filter_linear, repeat_disable;
+uniform sampler2D detail : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec3 middle;
 uniform bool boots = false;
 // As in ground.gdshader. MoonRoverTrail keeps them alike.
@@ -44,6 +45,9 @@ void vertex() {
 void fragment() {
 	vec4 map = texture(near_map, near_uv(plan));
 	vec2 slope = map.rg * 2.0 - 1.0;
+	vec3 grit = texture(detail, plan / 8.0).rgb; // The same grains as the ground around it.
+	vec3 fine_grit = texture(detail, plan / 2.3).rgb;
+	slope += (grit.rg * 2.0 - 1.0) * 0.25;
 	lit = mix(map.b * smoothstep(dusk - 25.0, dusk + 45.0, dawn), 1.0, earthlit);
 	float cover = 1.0;
 	vec2 press = vec2(0.0); // How the pattern leans, across and along.
@@ -57,25 +61,25 @@ void fragment() {
 		cover = smoothstep(0.0, 0.10, edge);
 		float seen = 1.0 - smoothstep(0.2, 0.7, fwidth(on.y) / 0.022);
 		float bar = sin(on.y / 0.022 * TAU);
-		press.y = bar * 0.5 * seen * step(0.12, edge);
+		press.y = bar * 0.26 * seen * step(0.12, edge);
 		press.x = -sign(p.x) * (1.0 - smoothstep(0.0, 0.2, edge)) * 0.6;
-		dark = 0.62 + 0.08 * bar * seen;
+		dark = 0.52 + 0.07 * bar * seen;
 	} else {
 		float x = abs(on.x);
 		float inside = 1.0 - smoothstep(0.74, 0.84, x);
 		float along = on.y + x * 0.07; // Chevrons
 		float seen = 1.0 - smoothstep(0.25, 0.8, fwidth(along) / 0.09);
 		float bar = sin(along / 0.09 * TAU);
-		press = vec2(sign(on.x) * 0.35, 1.0) * bar * 0.34 * seen * inside;
+		press = vec2(sign(on.x) * 0.35, 1.0) * bar * 0.22 * (0.5 + fine_grit.b) * seen * inside;
 		press.x += sign(on.x) * (smoothstep(0.7, 0.8, x) * (1.0 - smoothstep(0.8, 0.9, x)) * -0.55 + smoothstep(0.86, 0.95, x) * 0.4);
 		dark = mix(0.92, 0.68 + 0.09 * bar * seen, inside);
-		cover = 1.0 - smoothstep(0.86, 1.0, x);
+		cover = (1.0 - smoothstep(0.0, 0.14, x - 0.72 - fine_grit.b * 0.3)) * 0.85;
 	}
 	slope += press.x * side_way.xz + press.y * long_way.xz;
 	slope = clamp(slope, -0.9, 0.9);
 	vec3 normal = normalize(vec3(slope.x, sqrt(max(1.0 - dot(slope, slope), 0.04)), slope.y));
 	NORMAL = normalize((VIEW_MATRIX * vec4(normal, 0.0)).xyz);
-	ALBEDO = mix(vec3(0.150, 0.146, 0.140), vec3(0.42, 0.405, 0.38), map.a) * dark;
+	ALBEDO = mix(vec3(0.150, 0.146, 0.140), vec3(0.42, 0.405, 0.38), map.a + (grit.b - 0.5) * 0.5) * dark;
 	ROUGHNESS = 1.0;
 	EMISSION = ALBEDO * vec3(0.030, 0.035, 0.045) * glimmer;
 	ALPHA = cover * deep * (1.0 - smoothstep(110.0, 170.0, length(VERTEX)));

@@ -28,6 +28,7 @@ func _ready() -> void:
 	look.set_shader_parameter(&"near_map", load(MoonSurfaceKit.ART + "near.png"))
 	look.set_shader_parameter(&"detail", load(MoonSurfaceKit.ART + "detail.png"))
 	look.set_shader_parameter(&"middle", MoonBase.middle)
+	look.set_shader_parameter(&"tint", Color(0.5, 0.485, 0.46)) # Its side faces the sun squarely
 	for i: int in 2:
 		_halves[i].surface_set_material(0, look)
 		MoonSurfaceKit.show_mesh(self, _halves[i]).name = "Half%d" % (i + 1)
@@ -60,7 +61,7 @@ func _half(hand: float) -> ArrayMesh:
 				var over := cut.distance_to(p)
 				if over > 0.0:
 					p -= cut.normal * over
-			p *= 1.0 + 0.07 * noise.get_noise_3dv(p * 6.0) + 0.02 * noise.get_noise_3dv(p * 22.0)
+			p *= 1.0 + 0.07 * noise.get_noise_3dv(p * 6.0) + 0.07 * noise.get_noise_3dv(p * 13.0) + 0.035 * noise.get_noise_3dv(p * 27.0)
 			p *= SIZE
 			p.y += 2.9
 			# The way through is a little crooked, and wider at the top.

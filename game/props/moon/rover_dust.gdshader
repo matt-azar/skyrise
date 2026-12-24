@@ -37,5 +37,5 @@ void fragment() {
 	vec2 p = UV * 2.0 - 1.0;
 	float soft = max(1.0 - dot(p, p), 0.0);
 	ALBEDO = vec3(0.47, 0.455, 0.43) * (0.045 + lit * daylight);
-	ALPHA = soft * soft * strength * 0.34;
+	ALPHA = soft * soft * strength * 0.5;
 }

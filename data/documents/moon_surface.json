@@ -13,7 +13,7 @@
     [{"title": "To the Householder", "points": 50}, {"line": true}, {"text": "We called today and found nobody in. We admired the high ceilings and the view on both sides."}, {"text": "The draft was explained to us."}, {"text": "We will call again. There is no hurry."}, {"gap": 16}, {"small": "P.S. You have had no other mail."}]]},
   "cairn": {"name": "note", "style": "typed", "size": [0.12, 0.1], "paper": "e8e2d0", "pages": [
     [{"text": "I counted my steps out to here and they were 1,204.", "points": 44}, {"text": "I counted them back and they were 1,205.", "points": 44}, {"small": "E.P. Will check again."}]]},
-  "canyon": {"name": "sign", "style": "plain", "size": [0.62, 0.42], "paper": "5a3a22", "ink": "f0e4c0", "accent": "f0e4c0", "pages": [
+  "canyon": {"name": "sign", "style": "plain", "size": [0.62, 0.42], "glow": 0.4, "paper": "5a3a22", "ink": "f0e4c0", "accent": "f0e4c0", "pages": [
     [{"title": "SCENIC OVERLOOK", "points": 78, "center": true}, {"line": true}, {"text": "Quarrel Canyon. Six meters deep, nine miles long, no water.", "center": true}, {"text": "A stone dropped here makes no sound. Try it anyway.", "center": true}, {"small": "Take only pictures. Leave only footprints. They will be here in a million years, so mind how you walk.", "center": true}]]},
   "canyon_tin": {"name": "note in the tin", "style": "note", "size": [0.12, 0.12], "pages": [
     [{"title": "You came down.", "points": 70}, {"hand": "Most people only look. Listen to that. Nothing at all, and it goes on for nine miles.", "points": 56}]]}

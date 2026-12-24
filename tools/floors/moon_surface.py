@@ -91,7 +91,7 @@ VIEWS = [
     on_view("set_behind", 0.6, 7.2, -4, -8),
     v("well_top", 119, 72, -90, -22), v("well_bottom", 146.4, 74.2, -58, -10), {"name": "well_dark", "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/SurfaceWell/Book", "call": ["show_dark", True]},
     v("house_front", 72.5, -86.5, 12, 6), v("house_far", 50, -78, -48, 2), v("house_through", 70, -92.5, 0, 8), v("house_box", 71.6, -87.6, 0, -18),
-    v("hatch", -9.6, -25.2, -10, -32), v("hatch_feet", -20, -33, -110, -20), v("canyon", 0, -174.6, 0, -8), v("canyon_side", 7, -183, 40, 2), v("canyon_down", 2, -195, 160, 8),
-    v("marker", -3.0, 19.2, 165, -8), v("cairn", 44.2, -45.2, 8, -20), v("wrench", -22, -11.7, 20, -45), v("initials", 24.2, 96.6, 8, -30), v("hopscotch", 9.7, 34.5, -28, -30),
+    v("hatch", -9.6, -25.2, -10, -32), v("hatch_feet", -14.6, -30.6, -115, -30), v("canyon", 0, -174.6, 0, -8), v("canyon_side", 7, -183, 40, 2), v("canyon_down", 2, -195, 160, 8),
+    v("marker", -3.0, 19.2, 165, -8), v("cairn", 44.2, -45.2, 8, -20), v("wrench", -22, -13.9, 20, -45), v("initials", 24.2, 96.6, 8, -30), v("hopscotch", 9.7, 34.5, -28, -30),
     moment(6), moment(14), moment(22), moment(33), moment(48), moment(58), moment(76), moment(87),
 ]

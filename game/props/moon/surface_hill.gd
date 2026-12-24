@@ -290,7 +290,7 @@ func stop() -> void:
 ## What the sky and land are at `t` seconds.
 static func moment(t: float) -> Dictionary[String, float]:
 	var dawn := smoothstep(80.0, LONG - 1.0, t)
-	var night := smoothstep(9.0, 18.0, t) * (1.0 - smoothstep(81.0, 91.0, t))
+	var night := smoothstep(7.5, 15.0, t) * (1.0 - smoothstep(81.0, 91.0, t))
 	# The shadow of the hills comes over the land, slowest where the chairs are.
 	var over := lerpf(-1.0, 1.0, smoothstep(0.0, 1.0, clampf(t / 19.0, 0.0, 1.0)) * (1.0 - dawn))
 	var result: Dictionary[String, float] = {

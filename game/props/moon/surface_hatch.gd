@@ -56,8 +56,27 @@ func _ready() -> void:
 	ring.ball(Vector3(0.07, 0.05, 0.05), Vector3(0, 0.012, 0), BRASS, Vector3.ZERO, 10)
 	MoonSurfaceKit.show_mesh(self, ring.finish(MoonSurfaceKit.paint()), Vector3.ZERO, _knocker)
 	# Around it the dust has been driven off by the warmth.
-	var bare := cylinder(1.35, 0.012, Vector3(0, 0.004, 0), "#4a4642 r1")
-	bare.visibility_range_end = 0.0
+	var shades := Gradient.new()
+	shades.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+	shades.colors = PackedColorArray([Color(1, 1, 1, 0.9), Color(1, 1, 1, 0.75), Color(1, 1, 1, 0)])
+	var fading := GradientTexture2D.new()
+	fading.gradient = shades
+	fading.fill = GradientTexture2D.FILL_RADIAL
+	fading.fill_from = Vector2(0.5, 0.5)
+	fading.fill_to = Vector2(1.0, 0.5)
+	var dust := StandardMaterial3D.new()
+	dust.albedo_color = Color("4a4642")
+	dust.albedo_texture = fading
+	dust.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	dust.roughness = 1.0
+	var sheet := PlaneMesh.new()
+	sheet.size = Vector2(3.8, 3.8)
+	sheet.material = dust
+	var bare := MeshInstance3D.new()
+	bare.mesh = sheet
+	bare.position.y = 0.03
+	bare.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(bare)
 	Blocks.add_shape(self, "Hatch", Vector3(1.5, 0.3, 1.5), Vector3(0, 0.0, 0))
 	handle("Turn the wheel", Vector3(0.42, 0.16, 0.42), Vector3(0, 0.3, -0.06), func(_who: Player) -> void: _try())
 	handle("Knock", Vector3(0.2, 0.16, 0.24), Vector3(0.4, 0.25, 0.06), func(_who: Player) -> void: _knock())
@@ -123,7 +142,7 @@ func _listen() -> void:
 func _footprints() -> void:
 	var here := Vector2(global_position.x, global_position.z)
 	var path := PackedVector2Array([here + Vector2(-13.5, -8.5), here + Vector2(-9.0, -7.4), here + Vector2(-5.5, -4.2), here + Vector2(-3.2, -2.9), here + Vector2(-0.75, -0.95)])
-	MoonSurfacePrints.show_in(self, MoonSurfacePrints.walk(path, MoonSurfacePrints.BARE, 0.36, 0.21, 0.0, 5), 45.0)
+	MoonSurfacePrints.show_in(self, MoonSurfacePrints.walk(path, MoonSurfacePrints.BARE, 0.42, 0.25, 0.0, 5), 45.0)
 
 
 func capture() -> Dictionary:

@@ -224,7 +224,7 @@ def place():
     chairs = [(1.72, 0, -90), (0.62, -1.12, 0), (-0.12, -1.18, 0), (-0.86, -1.06, 0), (0.62, 1.12, 180), (-0.12, 1.18, 180), (-0.86, 1.06, 180)]
     shells = [("#c89a34", AVOCADO), ("#6f7a3a", MUSTARD)]
     props = [P(f"living_chair_{i + 1}", "moon_living_chair", TX + x, TZ + z, yaw, color=shells[i % 2][0], cushion=shells[i % 2][1]) for i, (x, z, yaw) in enumerate(chairs)]
-    north, east, south, west = -0.925, -6.075, 6.85, -17.85
+    north, east, south, west = -0.9, -6.1, 6.85, -17.85
     props += [
         P("living_table", "moon_living_table", TX, TZ), P("living_pendant", "moon_living_pendant", TX - 0.1, TZ, y=2.9), P("living_galley", "moon_living_galley", -17.5, 3.0, 90),
         P("living_lettuce", "moon_living_lettuce", -12.5, 6.62, 180), P("living_records", "moon_living_records", -8.7, -0.68), P("living_sofa", "moon_living_sofa", -6.55, 3.95, -90), P("living_low_table", "moon_living_low_table", -7.72, 3.95),
@@ -240,7 +240,7 @@ def place():
     for i, (low, high) in enumerate(((0, 5), (1, 2), (4, 3), (6, 7))):
         x = row + (i - 1.5) * 2 * W2
         props += [P(f"living_bunk_{i * 2 + 1}", "moon_living_bunk", x, z, y=0.13, who=low, closed=low == 6), P(f"living_bunk_{i * 2 + 2}", "moon_living_bunk", x, z, y=1.28, who=high)]
-    n, w = -1.075, -17.85
+    n, w = -1.1, -17.85
     props += [
         P("living_shower", "moon_living_shower", -17.28, -10.3), P("living_washstand", "moon_living_washstand", -17.6, -6.0, 90), P("living_lockers", "moon_living_lockers", -15.6, -1.3, 180), P("living_laundry", "moon_living_laundry", -16.1, -3.7),
         P("living_desk", "moon_living_desk", -9.3, -1.42, 180), P("living_chair_8", "moon_living_chair", -9.3, -2.15, 180, color="#a84e2a", cushion=MUSTARD), P("living_lamp", "moon_living_lamp", -9.8, -1.3, 200, y=0.75),

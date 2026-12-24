@@ -96,9 +96,9 @@
   "sorrell": {
     "name": "unsent postcard", "style": "letter", "paper": "eadfc4", "size": [0.16, 0.11],
     "pages": [[
-      {"hand": "Dear Mother, the food is good, the people are kind, and the view is not what I was told.", "points": 48},
-      {"hand": "I am not allowed to say where I am. Tonight when it's dark, go out on the steps and wave at everything. You'll get me.", "points": 48},
-      {"hand": "Peg", "points": 52}
+      {"hand": "Dear Mother, the food is good, the people are kind, and the view is not what I was told.", "points": 38},
+      {"hand": "I am not allowed to say where I am. Tonight when it's dark, go out on the steps and wave at everything. You'll get me.", "points": 38},
+      {"hand": "Peg", "points": 42}
     ], [
       {"hand": "Dear Mother, I waved back.", "points": 56},
       {"hand": "P.", "points": 56}

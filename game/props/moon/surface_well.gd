@@ -63,9 +63,11 @@ func _lay_frost() -> void:
 
 func _snowman() -> void:
 	var look := MoonSurfaceKit.look("frost", {&"solid": 1.0})
+	look.render_priority = 1 # After the ground's frost, which would be drawn over him
 	for one: Array in [[0.98, 0.43], [0.72, 1.12], [0.5, 1.62]]:
 		var snow := ball(one[0] / 2.0, Vector3(0, one[1], 0), "#ffffff")
 		snow.material_override = look
+		snow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF # It would fall on itself
 		snow.layers = City.OUTDOORS
 		snow.visibility_range_end = 0.0
 		_frost.append(snow)
@@ -213,6 +215,11 @@ func _glow() -> void:
 func show_dark(on: bool) -> void:
 	_switch(not on)
 	set_process(false)
+	var sheet := get_node(^"Book") as ActivityStation
+	sheet.view = Marker3D.new()
+	add_child(sheet.view)
+	sheet.view.global_position = global_position + _down(LANTERN.x, LANTERN.z) + Vector3(-1.2, 1.6, 0.4)
+	sheet.view.look_at(global_position + Vector3(0, 0.9, 0))
 
 
 func _exit_tree() -> void:

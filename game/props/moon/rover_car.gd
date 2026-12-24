@@ -188,7 +188,7 @@ func _build_dish() -> void:
 	_dish = pivot(DISH, visual)
 	ball(0.03, Vector3.ZERO, "#3c4140 r0.6", _dish)
 	var cloth := StandardMaterial3D.new()
-	cloth.albedo_color = Color(0.86, 0.63, 0.26, 0.72)
+	cloth.albedo_color = Color(0.86, 0.63, 0.26, 0.92)
 	cloth.metallic = 0.3
 	cloth.roughness = 0.4
 	cloth.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -504,15 +504,15 @@ func _leave_marks(delta: float) -> void:
 		var rim := absf(motion.whirl[i])
 		if not motion.touching[i] or rim < 0.8:
 			continue
-		_owed += delta * (rim * 9.0 + motion.slip * 50.0) * minf(motion.load_on[i] * 2.0, 1.5)
+		_owed += delta * (rim * 26.0 + motion.slip * 110.0) * minf(motion.load_on[i] * 2.0, 1.5)
 		var foot := global_transform * (MoonRoverMotion.WHEELS[i] + Vector3(0, 0, -0.18 * signf(motion.whirl[i])))
 		foot.y = MoonGround.height(foot)
 		while _owed > 1.0:
 			_owed -= 1.0
 			var kick := randf()
-			var way := motion.velocity * lerpf(0.55, 0.05, kick) - global_basis.z * motion.whirl[i] * 0.16 * kick + Vector3.UP * rim * (0.06 + 0.19 * kick * kick)
+			var way := motion.velocity * lerpf(0.55, 0.05, kick) - global_basis.z * motion.whirl[i] * 0.16 * kick + Vector3.UP * rim * (0.05 + 0.24 * kick * kick)
 			way += global_basis.x * randfn(0.0, 0.12 + 0.03 * rim) + motion.velocity.slide(global_basis.z) * 0.4
-			_trail.puff(foot, way, 0.10 + rim * 0.018, 1, 0.09 + 0.018 * rim)
+			_trail.puff(foot, way, 0.10 + rim * 0.018, 1, 0.045 + 0.009 * rim)
 
 
 func _come_down() -> void:
@@ -523,7 +523,7 @@ func _come_down() -> void:
 			for i: int in 4:
 				var foot := global_transform * MoonRoverMotion.WHEELS[i]
 				foot.y = MoonGround.height(foot)
-				_trail.puff(foot, motion.velocity * 0.4 + Vector3.UP * hard * 0.25, 0.4 + hard * 0.25, 9, 0.16)
+				_trail.puff(foot, motion.velocity * 0.4 + Vector3.UP * hard * 0.25, 0.4 + hard * 0.25, 26, 0.09)
 	if hard > 1.3 and _base != null:
 		_base.tell(&"thump", {"at": global_position, "size": clampf(hard / 6.0, 0.15, 1.0)})
 	if motion.landed < LEAP or motion.leapt < 3.0:
@@ -735,7 +735,7 @@ func _come(delta: float) -> void:
 	_play("moon_rover_thud", -10.0, 0.9)
 	if _trail != null:
 		_trail.roll(global_position, global_basis.z, false)
-		_trail.puff(global_position, Vector3.UP * 0.6, 1.4, 30, 0.2)
+		_trail.puff(global_position, Vector3.UP * 0.6, 1.4, 80, 0.1)
 	if _base != null:
 		_base.tell(&"thump", {"at": global_position, "size": 0.2})
 
@@ -774,6 +774,15 @@ func stage(from: Variant, seconds: float, behind := false, lamps := false, yaw :
 	_pose(1.0)
 	_show_panel(1.0)
 	driver.face(yaw, pitch, behind)
+
+
+## And a short walk's boot prints, looked down on.
+func show_prints(x: float, z: float) -> void:
+	for i: int in 9:
+		_trail.print_at(Vector2(x + i * 0.62, z + sin(i * 0.5) * 0.4), PI / 2.0, 1.0 if i % 2 == 0 else -1.0)
+	var eye := MoonBase.middle + Vector3(x + 1.5, 0, z + 2.2)
+	eye.y = MoonGround.height(eye) + 1.67
+	driver.view.global_transform = Transform3D(Basis.looking_at(Vector3(0.1, -1.1, -1.6)), eye)
 
 
 func capture() -> Variant:

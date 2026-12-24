@@ -168,7 +168,7 @@ func _make_curtain() -> void:
 	var hang := MeshInstance3D.new()
 	hang.mesh = MoonLivingKit.sheet(func(u: float, v: float) -> Vector3:
 		var fold := sin(u * TAU * 11.0 + v * 0.8) * 0.02 * (0.75 + 0.35 * v)
-		return Vector3(-u * (HALF * 2.0 - 0.02), HIGH - 0.075 - v * (HIGH - 0.075 - 0.32), fold), 88, 4, MoonLivingKit.thin(cloth, 0.95))
+		return Vector3(-u * (HALF * 2.0 - 0.02), HIGH - 0.075 - v * (HIGH - 0.075 - 0.424), fold), 88, 4, MoonLivingKit.thin(cloth, 0.95))
 	hang.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	_curtain.add_child(hang)
 	_curtain_use = handle("Draw the curtain", Vector3(0.3, 0.6, 0.06), Vector3(HALF - 0.16, 0.68, 0.0), func(_player: Player) -> void: _draw(true))

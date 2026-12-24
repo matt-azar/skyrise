@@ -317,6 +317,10 @@ func _go(from: Vector3, way: Vector3) -> void:
 	if PhysicsServer3D.body_test_motion(_body.get_rid(), _ask, _answer):
 		rest = _answer.get_travel()
 	at = from + (moved + rest).limit_length(way.length() + 0.12)
+	var lowest := MoonGround.height(at) + HEAVY.y * turned.y.y - 0.45
+	if at.y < lowest: # Never pressed into the ground by what stands on it.
+		at.y = lowest
+		velocity.y = maxf(velocity.y, 0.0)
 
 
 ## On her side or back for two seconds, she is set on her wheels again.

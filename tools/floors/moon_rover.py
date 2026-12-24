@@ -101,7 +101,7 @@ PROPS = {
 def place():
     return {"props": [
         P("rover_trail", "moon_rover_trail", 0, 0), O("rover_buggy", "moon_rover_buggy", -14, 20, 0), P("rover_course", "moon_rover_course", 0, 0),
-        O("rover_board", "moon_rover_board", -9.2, 14.6, -45),
+        O("rover_board", "moon_rover_board", -7.6, 16.2, -45),
     ]}
 
 
@@ -110,8 +110,9 @@ def _v(name, x, z, yaw, pitch=0, high=1.67, **k): return {"name": name, "at": [x
 
 VIEWS = [
     _v("side", -10.4, 21.5, 65, -10), _v("front", -11.2, 23.8, 40, -10), _v("back", -17.2, 16.2, 220, -12), _v("panel", -13.55, 19.75, 158, -34, 1.5),
-    _v("board", -10.4, 16.6, -45, -2), _v("start", -14, 31.6, 245, 0), _v("twin", 45, 27.5, 312, -4),
+    _v("board", -8.6, 18.0, -45, -2), _v("start", -14, 31.6, 245, 0), _v("twin", 45, 27.5, 312, -4),
     {"name": "seat", "at": [-14, 1.2, 24], "yaw": 180, "pitch": 0, "station": "Generated/Props/RoverBuggy/Driver", "call": ["stage", -1, 1.5]}, {"name": "seat_panel", "at": [-14, 1.2, 24], "yaw": 180, "pitch": 0, "station": "Generated/Props/RoverBuggy/Driver", "call": ["stage", 0, 4.0, False, False, -0.42, -0.45]},
     {"name": "chase", "at": [-14, 1.2, 24], "yaw": 180, "pitch": 0, "station": "Generated/Props/RoverBuggy/Driver", "call": ["stage", 11, 3.0, True, False, 0.7, -0.05]}, {"name": "leap", "at": [-14, 1.2, 24], "yaw": 180, "pitch": 0, "station": "Generated/Props/RoverBuggy/Driver", "call": ["stage", 8, 5.4, True, False, 1.2, 0.05]},
     {"name": "dark", "at": [-14, 1.2, 24], "yaw": 180, "pitch": 0, "station": "Generated/Props/RoverBuggy/Driver", "call": ["stage", [135, 72, 1.6], 1.6, False, True]}, {"name": "tracks", "at": [-14, 1.2, 24], "yaw": 180, "pitch": 0, "station": "Generated/Props/RoverBuggy/Driver", "call": ["stage", [-60, 60, 1.2], 6.0, True, False, 2.6, -0.3]},
+    {"name": "prints", "at": [-19, rn(ground(-19, 27) + 1.67), 27], "yaw": 150, "pitch": -35, "station": "Generated/Props/RoverBuggy/Driver", "call": ["show_prints", -18, 29]},
 ]

@@ -404,7 +404,7 @@ PROPS = {
     "moon_suits_pegboard": prop(pegboard()),
     "moon_suits_stool": stool(),
 }
-EAST, WEST, SOUTH, NORTH = 5.92, -5.92, 6.85, 1.38 # The suit room's walls, inside
+EAST, WEST, SOUTH, NORTH = 5.92, -5.92, 6.85, 1.405 # The suit room's walls, inside
 
 
 def paper(id, text, x, y, z, yaw): return P(id, "document", x, z, yaw, y=y, text="moon_suits/" + text, standing=True)

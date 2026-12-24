@@ -1,7 +1,7 @@
 extends MoonSuitsProp
 ## A framed photograph. Some hang on their side, because the man in them is walking on a wall.
 
-@export var texture: Texture2D
+@export_file("*.jpg") var texture := ""
 @export var width := 0.6
 ## Degrees it has been hung at.
 @export var hung := 0.0
@@ -12,9 +12,10 @@ var _is_busy := false
 
 
 func _ready() -> void:
-	if texture == null:
+	if texture.is_empty():
 		return
-	var size := Vector2(width, width * texture.get_height() / texture.get_width())
+	var picture := load(texture) as Texture2D
+	var size := Vector2(width, width * picture.get_height() / picture.get_width())
 	_frame = pivot(Vector3.ZERO)
 	_frame.rotation.z = deg_to_rad(hung)
 	for i: int in 2:
@@ -23,7 +24,7 @@ func _ready() -> void:
 		box(Vector3(0.02, size.y + 0.03, 0.025), Vector3(side * (size.x / 2.0 + 0.025), 0, 0.0125), ALUMINUM, _frame)
 	box(Vector3(size.x + 0.05, size.y + 0.05, 0.008), Vector3(0, 0, 0.004), "#efece0 r0.9", _frame)
 	var look := StandardMaterial3D.new()
-	look.albedo_texture = texture
+	look.albedo_texture = picture
 	look.roughness = 0.35
 	var sheet := QuadMesh.new()
 	sheet.size = size

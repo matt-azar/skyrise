@@ -97,13 +97,13 @@ vec3 globe(vec2 p, inout float cover) {
 }
 
 vec3 city(vec2 p, vec3 under) {
+	under *= mix(0.12, 1.0, smoothstep(0.012, 0.14, half_view)); // The maps are too coarse from here on, so they fade.
 	vec2 d = (p - city_from) * half_view;
 	if (half_view > 0.35 || length(d) > COAST * 1.5) {
 		return under;
 	}
 	vec2 a = d / COAST;
 	float near = smoothstep(0.3, 0.05, half_view) * smoothstep(1.0, 0.55, length(a));
-	under *= mix(0.12, 1.0, smoothstep(0.012, 0.14, half_view)); // The maps are too coarse from here on, so they fade.
 	vec3 color = mix(under, texture(coast, a * vec2(0.5, -0.5) + 0.5).rgb * 1.15 * mix(0.06, 1.0, smoothstep(0.00025, 0.0016, half_view)), near);
 	vec2 t = d / TOWERS;
 	vec2 at = LIT + t * vec2(0.5, -0.5);

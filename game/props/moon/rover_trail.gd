@@ -9,7 +9,7 @@ const KEPT := 900 ## How many of them are saved.
 const HALF_TRACK := 0.92
 const HALF_WIDE := 0.15
 const PRINTS := 400
-const GRAINS := 700
+const GRAINS := 1600
 const BOOT := Vector2(0.066, 0.33)
 const FAST := 0.9 # Coming down slower than this raises nothing.
 
@@ -86,6 +86,7 @@ func _look(land: ShaderMaterial, boots: bool) -> ShaderMaterial:
 	made.shader = load("res://game/props/moon/rover_tracks.gdshader")
 	made.set_shader_parameter(&"heights", land.get_shader_parameter(&"heights"))
 	made.set_shader_parameter(&"near_map", land.get_shader_parameter(&"near_map"))
+	made.set_shader_parameter(&"detail", land.get_shader_parameter(&"detail"))
 	made.set_shader_parameter(&"middle", MoonBase.middle)
 	made.set_shader_parameter(&"boots", boots)
 	made.render_priority = 1 if boots else 0
@@ -199,12 +200,12 @@ func _on_step(fast: float) -> void:
 	_left_foot = not _left_foot
 	_print(1.0 if _left_foot else -1.0)
 	if fast > 3.0: # Running kicks it forward.
-		puff(_player.global_position, _player.velocity * 0.45 + Vector3.UP * 0.5, 0.45, 5, 0.09)
+		puff(_player.global_position, _player.velocity * 0.45 + Vector3.UP * 0.5, 0.45, 12, 0.05)
 
 
 func _on_hopped() -> void:
 	if _on_foot():
-		puff(_player.global_position, Vector3.UP * 0.35, 0.7, 8, 0.1)
+		puff(_player.global_position, Vector3.UP * 0.35, 0.7, 20, 0.05)
 
 
 func _on_landed(fast: float) -> void:
@@ -212,16 +213,21 @@ func _on_landed(fast: float) -> void:
 		return
 	_print(1.0)
 	_print(-1.0)
-	puff(_player.global_position, _player.velocity * 0.3 + Vector3.UP * fast * 0.16, 0.35 + fast * 0.3, 14, 0.12)
+	puff(_player.global_position, _player.velocity * 0.3 + Vector3.UP * fast * 0.16, 0.35 + fast * 0.3, 36, 0.06)
 
 
 func _print(hand: float) -> void:
 	var moving := Vector3(_player.velocity.x, 0, _player.velocity.z)
 	var yaw := atan2(moving.x, moving.z) if moving.length() > 0.6 else _player.yaw + PI
+	var here := _player.global_position - MoonBase.middle
+	print_at(Vector2(here.x, here.z), yaw, hand)
+
+
+## One boot beside a point: 1 is the left, -1 the right.
+func print_at(at: Vector2, yaw: float, hand: float) -> void:
 	var way := Vector2(sin(yaw), cos(yaw)).rotated(-0.12 * hand)
 	var side := Vector2(way.y, -way.x)
-	var here := _player.global_position - MoonBase.middle
-	var middle := Vector2(here.x, here.z) + side * hand * 0.11
+	var middle := at + side * hand * 0.11
 	_press(_prints, _printed % PRINTS, middle - way * BOOT.y / 2.0, middle + way * BOOT.y / 2.0, side * BOOT.x, side * BOOT.x, 0.95, 0.0)
 	_printed += 1
 	_prints.visible_instance_count = mini(_printed, PRINTS)

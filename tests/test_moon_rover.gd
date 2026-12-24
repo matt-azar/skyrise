@@ -116,7 +116,7 @@ func test_moon_rover_is_never_stuck() -> void:
 	await _climb_in(rover)
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 69
-	var spots: Array[Vector2] = [Vector2(150, 72), Vector2(0, 24), Vector2(30, 0), Vector2(75, 109.5), Vector2(250, -100), Vector2(-60, -205), Vector2(-70, 122), Vector2(34, 118)]
+	var spots: Array[Vector2] = [Vector2(150, 58), Vector2(-14, 24), Vector2(30, 0), Vector2(75, 109.5), Vector2(250, -100), Vector2(-60, -205), Vector2(-70, 122), Vector2(34, 118)]
 	for i: int in 10:
 		spots.append(Vector2.from_angle(dice.randf() * TAU) * dice.randf_range(40, 250))
 	for spot: Vector2 in spots:

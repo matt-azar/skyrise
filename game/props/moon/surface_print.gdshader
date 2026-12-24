@@ -19,9 +19,11 @@ varying vec3 out_of;
 varying vec3 place;
 varying float lit;
 varying float flip;
+varying float warm; // Bare feet were warm, and darkened the dust as the hatch does.
 
 void vertex() {
 	vec2 uv = UV;
+	warm = INSTANCE_CUSTOM.z;
 	flip = INSTANCE_CUSTOM.y > 0.5 ? -1.0 : 1.0;
 	if (flip < 0.0) uv.x = 1.0 - uv.x;
 	cell_uv = vec2((uv.x + floor(INSTANCE_CUSTOM.x * 255.0 + 0.5) + first) / cells, uv.y);
@@ -38,7 +40,7 @@ void fragment() {
 	vec3 n = normalize(out_of - along * x * flip * 1.5 - over * y * 1.5);
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	lit = mix(texture(near_map, near_uv(place.xz)).b, 1.0, earthlit);
-	ALBEDO = vec3(0.27, 0.262, 0.248) * mix(0.74, 1.1, here.r);
+	ALBEDO = vec3(0.27, 0.262, 0.248) * mix(0.74, 1.1, here.r) * mix(1.0, 0.5, warm);
 	ALPHA = here.g;
 	ROUGHNESS = 1.0;
 	EMISSION = ALBEDO * vec3(0.030, 0.035, 0.045);

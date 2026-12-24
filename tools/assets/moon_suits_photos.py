@@ -29,7 +29,7 @@ def main():
     for name, (id_, part) in PHOTOS.items():
         links = [q["href"] for q in json.loads(get("https://images-api.nasa.gov/asset/" + id_))["collection"]["items"]]
         link = next(q for size in ("~large.jpg", "~medium.jpg", "~orig.jpg") for q in links if q.endswith(size))
-        picture = Image.open(io.BytesIO(get(urllib.parse.quote(link.replace("http:", "https:"), safe=":/~")))).convert("RGB")
+        picture = Image.open(io.BytesIO(get(urllib.parse.quote(link.replace("http:", "https:"), safe=":/~")))).convert("L").convert("RGB") # Only the Earth is blue here.
         w, h = picture.size
         picture = ImageOps.autocontrast(picture.crop((int(part[0] * w), int(part[1] * h), int(part[2] * w), int(part[3] * h))), cutoff=0.5)
         picture.thumbnail((768, 768))

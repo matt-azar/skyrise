@@ -64,7 +64,7 @@ static func show_in(prop: Prop, marks: Array[Dictionary], reach := 55.0) -> Node
 			var at: Transform3D = one.at
 			at.origin -= middle
 			many.set_instance_transform(i, at)
-			many.set_instance_custom_data(i, Color(float(one.kind) / 255.0, 1.0 if one.left else 0.0, 0))
+			many.set_instance_custom_data(i, Color(float(one.kind) / 255.0, 1.0 if one.left else 0.0, 1.0 if one.kind == BARE else 0.0))
 		var shown := MultiMeshInstance3D.new()
 		shown.multimesh = many
 		shown.material_override = look

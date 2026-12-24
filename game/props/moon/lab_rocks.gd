@@ -243,15 +243,7 @@ func _lay_out(id: String) -> void:
 	_lying[id] = lying
 	var is_jar: bool = (rock.look as Dictionary).shape == "jar"
 	if is_jar: # A patch of colored ground.
-		for i: int in 16:
-			var away := 0.13 * i
-			var wide := 1.15 - 0.062 * i
-			var mound := _part(lying, Shapes.sphere(Vector3(wide, 0.05 + 0.03 * (i % 3), wide * 0.75), null, 16), 0.0)
-			mound.position += Vector3(sin(i * 2.4), 0, cos(i * 2.4)) * away * Vector3(1.0, 0, 0.7)
-			mound.rotation.y = i * 1.1
-			var soil := _look(id).duplicate() as ShaderMaterial
-			soil.set_shader_parameter(&"dusty", 0.05 * i)
-			mound.material_override = soil
+		_lay_soil(lying, at)
 	else:
 		var look := _part(lying, _meshes["%s/%s" % [id, is_cut[id]]], 0.055)
 		look.scale = Vector3.ONE * 1.5 * float((rock.look as Dictionary).get("big", 1.0)) # Easier to see out there.
@@ -275,6 +267,46 @@ func _lay_out(id: String) -> void:
 		(func() -> void:
 			for node: Node in lying.find_children("*", "GeometryInstance3D", true, false):
 				(node as GeometryInstance3D).layers = 1).call_deferred()
+
+
+## Lies on the ground's own triangles, so it follows every bump.
+func _lay_soil(lying: Node3D, at: Vector3) -> void:
+	const REACH := 5
+	const SIDE := REACH * 2 + 1
+	var cell := MoonGround.CELL
+	var corner := ((at - MoonBase.middle) / cell).round() * cell + MoonBase.middle
+	var points := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var order := PackedInt32Array()
+	for z: int in SIDE:
+		for x: int in SIDE:
+			var point := corner + Vector3(x - REACH, 0, z - REACH) * cell
+			point.y = MoonGround.height(point)
+			points.append(point - at)
+			normals.append(Vector3.UP)
+			if x < SIDE - 1 and z < SIDE - 1:
+				var i := z * SIDE + x
+				order.append_array([i, i + 1, i + SIDE, i + 1, i + SIDE + 1, i + SIDE])
+	var surface: Array = []
+	surface.resize(Mesh.ARRAY_MAX)
+	surface[Mesh.ARRAY_VERTEX] = points
+	surface[Mesh.ARRAY_NORMAL] = normals
+	surface[Mesh.ARRAY_INDEX] = order
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, surface)
+	var look := ShaderMaterial.new()
+	look.shader = preload("lab_soil.gdshader")
+	look.set_shader_parameter(&"near_map", load(MoonGround.ART + "near.png"))
+	look.set_shader_parameter(&"detail", load(MoonGround.ART + "detail.png"))
+	look.set_shader_parameter(&"middle", MoonBase.middle)
+	look.set_shader_parameter(&"patch_at", Vector2(at.x - MoonBase.middle.x, at.z - MoonBase.middle.z))
+	mesh.surface_set_material(0, look)
+	var soil := MeshInstance3D.new()
+	soil.mesh = mesh
+	soil.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	soil.layers = City.OUTDOORS
+	lying.add_child(soil)
+	soil.global_transform = Transform3D(Basis.IDENTITY, at)
 
 
 func _pick_up(player: Player, id: String) -> void:

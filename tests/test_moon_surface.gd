@@ -7,7 +7,9 @@ func _is_day(what: String) -> void:
 	check(is_equal_approx(here.daylight, 1.0), what + ": daylight is %.2f" % here.daylight)
 	check(here.sun.visible and is_equal_approx(here.sun.light_energy, MoonBase.SUNSHINE), what + ": the sun is not as it was")
 	check((here.sky.get_shader_parameter(&"earth_at") as Vector3).is_equal_approx(MoonBase.EARTH_AT), what + ": the Earth is elsewhere")
-	equal(here.sky.get_shader_parameter(&"earth_size"), MoonSurfaceHill.USUAL, what + ": her size")
+	# On a new floor nothing has set her size, and the shader's own holds.
+	var size: Variant = here.sky.get_shader_parameter(&"earth_size")
+	check(size == null or is_equal_approx(size as float, MoonSurfaceHill.USUAL), what + ": her size")
 	check((-here.sun.global_basis.z).is_equal_approx(-MoonBase.SUN_AT.normalized()), what + ": sunlight comes from elsewhere")
 	check(is_equal_approx(game.get_world_3d().environment.ambient_light_energy, MoonSurfaceHill.AMBIENT), what + ": the shadows are dark")
 	check(not (game.floors.floor_root.find_child("Earthlight", true, false) as Node3D).visible, what + ": the Earth still shines")

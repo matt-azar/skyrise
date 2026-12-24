@@ -187,6 +187,7 @@ func test_moon_suits_music_box_and_air_and_water() -> void:
 	await wait_until(func() -> bool: return bench.is_mended, 6.0, "the music")
 	Input.action_release(&"fire")
 	bench._station.leave()
+	await physics_frames(60)
 	bench.restore({})
 	bench.restore(saved)
 	equal(bench.train(), 6, "wheels after a save")
