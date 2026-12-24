@@ -1,6 +1,6 @@
 class_name RestPastryBirthday
 extends Prop
-## A birthday cake for table 7. There is room for a name, and no name. Its candles
+## A birthday cake for table 7. The name has not been written on it. Its candles
 ## can be lit and blown out.
 
 const CANDLES := 7
@@ -54,13 +54,12 @@ func restore(state: Variant) -> void:
 func _use(_player: Player) -> void:
 	if lit:
 		blow()
-		Captions.say(self, "You make a wish.")
 	elif Hands.has(self, "matches"):
 		lit = true
 		sound("penthouse_kitchen_match", Vector3(0, TOP, 0), -8.0)
 		_show()
 	else:
-		Captions.say(self, "Seven candles, and no name. There are matches in the big table's drawer.")
+		Captions.say(self, "This cake is for table 7. There are matches in a drawer of the big table.")
 
 
 func blow() -> void:
@@ -72,7 +71,7 @@ func blow() -> void:
 func _show() -> void:
 	for flame: MeshInstance3D in _flames:
 		flame.visible = lit
-	_handle.prompt = "Blow out the candles" if lit else "Birthday cake for table 7"
+	_handle.prompt = "Blow out the candles" if lit else "Look at the birthday cake"
 
 
 func _process(_delta: float) -> void:

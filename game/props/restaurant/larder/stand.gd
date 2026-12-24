@@ -18,12 +18,7 @@ func _ready() -> void:
 	remember()
 	_handle = handle("Look at the ice", Vector3(0.95, 0.4, 0.4), Vector3(0, 1.0, 0.02), func(_player: Player) -> void:
 		sound("restaurant_larder_drip", Vector3(0, 0.8, 0), -8.0)
-		if pieces.is_empty():
-			Captions.say(self, "A drip tray, and a drain. Carvings end up here, and then they end up there.")
-		elif float(pieces.back().melted) > 0.6:
-			Captions.say(self, "The old one has nearly gone back to being water.")
-		else:
-			Captions.say(self, "It is a little smaller than when you left it."))
+		Captions.say(self, "Finished ice carvings stand on this tray." if pieces.is_empty() else "The carvings are melting slowly."))
 	_show()
 
 

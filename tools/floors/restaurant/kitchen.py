@@ -660,9 +660,9 @@ PLACES = [
     # The north wall, from the scullery to the staff's table.
     P("kitchen_sink", "rest_kitchen_sink", -5.5, -14.48), P("kitchen_board", "rest_kitchen_board", -2.55, -14.5), P("kitchen_board_doors", "rest_kitchen_doors", -2.55, -14.5, doors=fronts(2.5, 3), **CUP),
     P("kitchen_knives", "rest_kitchen_knives", -3.25, N, y=1.5), P("kitchen_mortar", "rest_kitchen_mortar", -0.7, -14.4), P("kitchen_sauces", "rest_kitchen_sauces", 1.0, -14.5), P("kitchen_sauce_doors", "rest_kitchen_doors", 1.0, -14.5, doors=fronts(2.4, 4), **CUP),
-    P("kitchen_bench", "rest_kitchen_bench", 3.25, -14.5, doors=fronts(1.8, 3, drawers=1), inside="Skewers, twine and a cork. The cork is labeled.|Paper frills for cutlets that nobody ordered.|Eleven thimbles. Ivy darns the cloths.", **CUP),
+    P("kitchen_bench", "rest_kitchen_bench", 3.25, -14.5, doors=fronts(1.8, 3, drawers=1), inside="The drawer holds skewers and twine.|The drawer holds paper frills for cutlets.|The drawer holds needles and thread for mending cloths.", **CUP),
     P("kitchen_grinder", "rest_kitchen_grinder", 2.8, -14.55, y=0.9), P("kitchen_scale", "rest_kitchen_scale", 3.65, -14.5, y=0.9),
-    P("kitchen_spice_bench", "rest_kitchen_spice_bench", 5.75, -14.5, doors=fronts(1.7, 2, drawers=1), inside="Nutmegs, and a grater worn thin in the middle.|Vanilla. Sixty pods, in a bed of sugar.", **CUP), P("kitchen_spices", "rest_kitchen_spices", 5.75, N),
+    P("kitchen_spice_bench", "rest_kitchen_spice_bench", 5.75, -14.5, doors=fronts(1.7, 2, drawers=1), inside="The drawer holds nutmegs and a grater.|The drawer holds vanilla pods packed in sugar.", **CUP), P("kitchen_spices", "rest_kitchen_spices", 5.75, N),
     P("kitchen_staff_table", "rest_kitchen_staff_table", 8.2, -14.0), P("kitchen_stool_a", "rest_kitchen_stool", 7.75, -13.3), P("kitchen_stool_b", "rest_kitchen_stool", 8.65, -13.3, yaw=20), P("kitchen_moulds", "rest_kitchen_moulds", 10.6, -14.58),
     # The south wall.
     P("kitchen_china", "rest_kitchen_china", -6.7, -5.38, 180), P("kitchen_sacks", "rest_kitchen_sacks", -4.3, -5.45, 180), P("kitchen_moulds_b", "rest_kitchen_moulds", -2.2, -5.38, 180),
@@ -675,7 +675,7 @@ PLACES = [
     *bands("s", "x", -8, S, 180, *[2] * 8, 1.4), *bands("n", "x", -8, N, 0, *[2] * 10), *bands("w1", "z", -15, W, 90, 2, 2), *bands("w2", "z", -8, W, 90, 2, 1), *bands("e1", "z", -15, E, -90, 2, 2, 1), *bands("e2", "z", -7.4, E, -90, 1.4, 1),
     # Things to read.
     paper("kitchen_cookbook", 2.4, -5.42, 180, 1.075, "restaurant_kitchen/cookbook"), paper("kitchen_rota", 9.4, N + 0.02, 0, 1.62, "restaurant_kitchen/rota", standing=True, fixed=True),
-    paper("kitchen_slip_a", -4.3, N + 0.02, 0, 1.52, "restaurant_kitchen/ivy_1", standing=True), paper("kitchen_slip_b", -4.05, N + 0.02, 0, 1.75, "restaurant_kitchen/ivy_2", standing=True), paper("kitchen_slip_c", -6.75, N + 0.02, 0, 1.56, "restaurant_kitchen/ivy_3", standing=True),
+    paper("kitchen_slip_a", -4.3, N + 0.02, 0, 1.52, "restaurant_kitchen/ivy_1", standing=True),
     paper("kitchen_chart", 1.0, N + 0.02, 0, 2.2, "restaurant_kitchen/sauces", standing=True, fixed=True),
     # The passage. Its west side is furnished and its east side is kept clear.
     P("kitchen_aprons", "rest_kitchen_aprons", 8.11, -3.5, 90), P("kitchen_silver", "rest_kitchen_silver", 8.38, -1.75, 90), P("kitchen_silver_doors", "rest_kitchen_doors", 8.38, -1.75, 90, doors=fronts(1.8, 3, 0.56), **CUP), P("kitchen_warmer", "rest_kitchen_warmer", 8.36, 0.0, 90), P("kitchen_mirror", "rest_kitchen_mirror", 8.12, 1.95, 90),
@@ -684,17 +684,17 @@ PLACES = [
     *bands("p1", "z", -5, 8.1, 90, 2, 2, 2, 1.4), *bands("p2", "z", -5, E, -90, 2, 1), *bands("p3", "z", -0.8, E, -90, 2, 2),
     # The south wall's east half, and the corner by the way out.
     P("kitchen_low_shelf", "rest_kitchen_low_shelf", 6.2, S - 0.25, 180), P("kitchen_crates", "rest_kitchen_crates", 8.25, S - 0.27, 180), P("kitchen_bins", "rest_kitchen_bins", W + 0.32, -6.95, 90),
-    P("kitchen_brooms", "rest_kitchen_brooms", 11.3, S - 0.03, 180, **few_words("Sweep a little", [0.4, 1.0, 0.24], [-0.22, 0.9, 0.1], "bowling_sweep", "Nothing. The floor was clean already.", "One crumb. It was not there before.", "The brooms hang in order of rank.")),
+    P("kitchen_brooms", "rest_kitchen_brooms", 11.3, S - 0.03, 180, **few_words("Sweep a little", [0.4, 1.0, 0.24], [-0.22, 0.9, 0.1], "bowling_sweep", "You sweep the floor by the wall. It is clean.")),
     # The butcher's block in the open floor, under hams and herbs, and the east wall.
     P("kitchen_butcher", "rest_kitchen_butcher", 7.4, -10.9), P("kitchen_gantry", "rest_larder_gantry", 7.4, -10.9),
     *[P(f"kitchen_hung_{n}", "rest_larder_hanging", 7.4 + x, -10.9, yaw, 2.6, what=w) for n, x, w, yaw in (("ham", -0.98, "ham", 60), ("bay", -0.62, "bay", 0), ("sausage", -0.2, "sausage", 30), ("thyme", 0.22, "thyme", 80), ("garlic", 0.6, "garlic", 0), ("ham_b", 0.98, "ham", 200))],
     P("kitchen_settle", "rest_kitchen_settle", E - 0.27, -12.2, -90), P("kitchen_lids_a", "rest_kitchen_lids", E, -13.65, -90, 1.8), P("kitchen_lids_b", "rest_kitchen_lids", E, -10.65, -90, 1.8), P("kitchen_lids_c", "rest_kitchen_lids", W, -10.72, 90, 1.8),
-    P("kitchen_milk_cans", "rest_kitchen_milk_cans", E - 0.24, -10.65, -90, **few_words("Knock on a can", [0.76, 0.66, 0.42], [0, 0.32, 0.01], "hotel_cloche", "Full. It comes up at five, and nobody has seen who brings it.", "Milk. For the sauces, and for a cat.")),
+    P("kitchen_milk_cans", "rest_kitchen_milk_cans", E - 0.24, -10.65, -90, **few_words("Knock on a can", [0.76, 0.66, 0.42], [0, 0.32, 0.01], "hotel_cloche", "The can is full of milk.")),
     # The passage's east side, kept shallow, and its south corners.
-    P("kitchen_console", "rest_kitchen_console", E - 0.2, 1.1, -90), P("kitchen_trays", "rest_kitchen_trays", E - 0.2, -3.3, -90, **few_words("Balance a tray", [0.76, 0.76, 0.36], [-0.16, 0.5, 0.01], "hotel_cloche", "Three fingers, shoulder high. Nobody applauds.", "It is heavier when it is empty.", "There. You have been promoted, and then forgiven.")),
-    P("kitchen_buckets", "rest_kitchen_buckets", E, -4.5, -90, 1.3, **few_words("Fire buckets", [0.7, 0.36, 0.26], [0, 0.17, 0.13], "restaurant_kitchen_rub", "Sand. And the end of a good cigar.", "Not for the crêpes. The crêpes are supposed to do that.")),
+    P("kitchen_console", "rest_kitchen_console", E - 0.2, 1.1, -90), P("kitchen_trays", "rest_kitchen_trays", E - 0.2, -3.3, -90, **few_words("Balance a tray", [0.76, 0.76, 0.36], [-0.16, 0.5, 0.01], "hotel_cloche", "You hold a tray at your shoulder for a moment and put it back.")),
+    P("kitchen_buckets", "rest_kitchen_buckets", E, -4.5, -90, 1.3, **few_words("Look in a fire bucket", [0.7, 0.36, 0.26], [0, 0.17, 0.13], "restaurant_kitchen_rub", "The bucket is full of sand.")),
     P("kitchen_platters_a", "rest_kitchen_platters", E, -3.3, -90, 2.1), P("kitchen_platters_b", "rest_kitchen_platters", 8.1, -1.75, 90, 2.1), P("kitchen_clock_b", "rest_kitchen_clock", 8.1, 1.05, 90, 2.35),
-    P("kitchen_hamper", "rest_kitchen_hamper", 8.55, 5.08, 180, **few_words("Lift the lid", [0.66, 0.2, 0.48], [0, 0.66, 0.02], "airport_cloth", "Napkins. One is still folded into a swan.", "Forty napkins, for one guest. He must cry at the duck.", "Ivy takes them down at midnight. They come back warm.")),
+    P("kitchen_hamper", "rest_kitchen_hamper", 8.55, 5.08, 180, **few_words("Lift the lid", [0.66, 0.2, 0.48], [0, 0.66, 0.02], "airport_cloth", "The hamper is full of used napkins for the laundry.")),
     P("kitchen_chair", "rest_chair", 11.42, 4.92, 215),
 ]
 LIGHTS = [

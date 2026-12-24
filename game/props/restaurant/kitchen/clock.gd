@@ -1,6 +1,6 @@
 extends Prop
-## The kitchen clock. It is five minutes to eight, and the hand would like to go on, but
-## nobody has come. When the whole menu has been served it strikes.
+## The kitchen clock. It shows five minutes to eight. When the whole menu has been served it
+## strikes eight.
 
 var _hour: Node3D
 var _minute: Node3D
@@ -45,5 +45,5 @@ func _process(delta: float) -> void:
 	_time += delta
 	if int(_time) != before:
 		sound("clock_tick", Vector3.ZERO, -26.0)
-	var beat := fmod(_time, 1.0) # It leans forward on every second, and thinks better of it.
+	var beat := fmod(_time, 1.0) # The hand twitches on every second.
 	_show(0.35 * exp(-beat * 7.0) * sin(beat * 26.0))

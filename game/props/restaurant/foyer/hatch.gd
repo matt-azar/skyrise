@@ -16,7 +16,6 @@ var _voice: Voice
 var _dome: Node3D
 var _counter: Interactable
 var _flower: Node3D
-var _spoken := 0
 
 
 func _ready() -> void:
@@ -99,13 +98,8 @@ func ring() -> void:
 	var restaurant := Personne.of(self)
 	if restaurant != null:
 		restaurant.tell(&"bell", {"at": "cloakroom"})
-	if _voice.is_speaking():
-		return
-	_spoken += 1
-	if _spoken == 1:
+	if not _voice.is_speaking():
 		_voice.speak("restaurant_foyer/rose_ring")
-	else:
-		Captions.say(self, ["A hanger clicks somewhere in the furs.", "\"One moment, dear.\"", "A brush, somewhere behind the furs."][_spoken % 3])
 
 
 func _name_it() -> void:
@@ -146,11 +140,10 @@ func _use(player: Player) -> void:
 			hands.discard()
 		var mine := kept()
 		if mine == null:
-			Captions.say(self, "\"Your %s? You fetched it already, dear. You were very polite.\"" % checked.to_lower(), 5.0)
+			Captions.say(self, "You have already collected your %s." % checked.to_lower(), 5.0)
 		else:
 			_safe().remove_child(mine)
 			hands.take(mine)
-			Captions.say(self, "\"Your %s. I aired it.\"" % checked.to_lower())
 		checked = ""
 		sound("hotel_coat", Vector3(0, 1.2, -0.3), -8.0, 1.1)
 		_show_kept()
@@ -177,7 +170,7 @@ func _show_kept() -> void:
 static func ticket() -> Held:
 	var made := Held.new(&"cloak_ticket", "Cloakroom ticket", Vector3(0.05, 0.01, 0.09))
 	Blocks.add_mesh(made, "Paper", Blocks.box_mesh(Vector3(0.05, 0.0012, 0.09), "#d8a24a r0.8"), Vector3(0, 0.001, 0))
-	for line: Array in [["PERSONNE", 0.009, -0.033, "deco"], [str(NUMBER), 0.05, 0.0, "deco"], ["Keep this. Keep yourself.", 0.0055, 0.035, "serif_italic"]]:
+	for line: Array in [["PERSONNE", 0.009, -0.033, "deco"], [str(NUMBER), 0.05, 0.0, "deco"], ["Please keep this ticket.", 0.0055, 0.035, "serif_italic"]]:
 		var label := Label3D.new()
 		label.text = line[0]
 		label.font = Lettering.font(line[3])
@@ -197,7 +190,7 @@ static func carnation() -> Held:
 	draw_flower(made)
 	made.verb = "Smell it"
 	made.pose = Transform3D(Basis.from_euler(Vector3(1.0, 0.3, 0)), Vector3(0.16, -0.2, -0.4))
-	made.on_use = func(player: Player) -> void: Captions.say(player, "Cloves, and a good wool coat.")
+	made.on_use = func(player: Player) -> void: Captions.say(player, "It smells of cloves.")
 	return made
 
 

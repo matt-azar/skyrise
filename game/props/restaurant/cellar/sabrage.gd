@@ -14,9 +14,9 @@ const FLAT := Vector2(deg_to_rad(9.0), deg_to_rad(33.0)) ## Blade angles that sl
 const CLEAN := 0.45 ## Seconds from the shoulder to the lip.
 const SLOTS := 18
 const HINTS: Array[String] = [
-	"[A] [D]  Look along the bottles      [Space] or click  Take one      [Esc]  Leave",
+	"[A] [D]  Choose a bottle      [Space] or click  Take it      [Esc]  Leave",
 	"Mouse or [A] [D]  Turn the bottle until a seam is on top      [Space] or click  Hold it there",
-	"Mouse or [W] [S]  Lay the blade nearly flat      [Space] or click  Good",
+	"Mouse or [W] [S]  Lay the blade nearly flat      [Space] or click  Hold it there",
 	"Sweep the mouse to the right, all the way to the lip, or press [Space]",
 	"", "[Space] or click  Take the glass      [Esc]  Leave it",
 ]
@@ -138,7 +138,7 @@ func _make_board() -> void:
 
 func _show_board() -> void:
 	_board.multimesh.visible_instance_count = mini(collars.size(), SLOTS)
-	_count.text = "Room for the first" if collars.is_empty() else "%d gone without their hats" % collars.size() if collars.size() > 1 else "One gone without her hat"
+	_count.text = "None opened yet" if collars.is_empty() else "%d opened" % collars.size()
 
 
 func capture() -> Dictionary:
@@ -298,13 +298,13 @@ func _place() -> void:
 func _strike() -> void:
 	var trouble := ""
 	if seam_off() > SEAM_MISS:
-		trouble = "Ting. That was plain glass. Turn her until the seam is on top."
+		trouble = "The blade hit plain glass. Turn the bottle until a seam is on top."
 	elif angle > FLAT.y:
-		trouble = "Ting. Too steep. The blade should slide, not chop."
+		trouble = "The blade is too steep. Lay it flatter against the neck."
 	elif angle < FLAT.x:
-		trouble = "Ting. Too flat. It went over the collar and waved."
+		trouble = "The blade is too flat and slid over the collar. Raise it a little."
 	elif _took > CLEAN:
-		trouble = "Ting. Too polite. One stroke, and mean it."
+		trouble = "The stroke was too slow. Reach the lip in one quick motion."
 	if not trouble.is_empty():
 		sound("restaurant_cellar_ting", LIE + Vector3(0.25, 0.06, 0), -4.0, randf_range(0.95, 1.08))
 		Captions.say(self, trouble)
@@ -354,9 +354,7 @@ func _open() -> void:
 		_glass.fill(0.7, Color("e8c873"), 0.006)
 		_go(Stage.POUR)
 		if collars.size() % 5 == 1:
-			RestCellarLucien.say(self, "sabre")
-		else:
-			Captions.say(self, "%s. Collar %d for the board." % [String(RestCellarThings.data().champagnes[chosen].name).get_slice(",", 0), collars.size()]))
+			RestCellarLucien.say(self, "sabre"))
 
 
 func transform_to_local(world: Transform3D) -> Transform3D:

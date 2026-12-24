@@ -1,9 +1,9 @@
 extends Prop
 ## A marble mortar as big as a font. A few good turns of the pestle make a paste of what
-## is in it, and then somebody puts in more.
+## is in it, and then it can be emptied for the next thing.
 
 const BOTTOM := Vector3(0, 0.67, 0)
-const FILLS: Array[Array] = [["Garlic and salt", "#efe6cf r0.7", "#e9dfbf r0.5", "Garlic, and it knows it."], ["Basil", "#3f7a2c r0.7", "#5d9238 r0.4", "Green right through. It smells of a garden after a quarrel."], ["Peppercorns", "#2a221c r0.8", "#6a5f52 r0.95", "Fine as soot. Do not lean over it."], ["Almonds", "#c99a64 r0.6", "#ead9b6 r0.7", "Sweet dust. Bettine will come for it."]]
+const FILLS: Array[Array] = [["Garlic and salt", "#efe6cf r0.7", "#e9dfbf r0.5"], ["Basil", "#3f7a2c r0.7", "#5d9238 r0.4"], ["Peppercorns", "#2a221c r0.8", "#6a5f52 r0.95"], ["Almonds", "#c99a64 r0.6", "#ead9b6 r0.7"]]
 const STROKES := 5
 
 var fill := 0
@@ -48,7 +48,7 @@ func _show() -> void:
 	_paste.visible = pounded > 0
 	_paste.scale = Vector3(0.4 + 0.6 * done, 1, 0.4 + 0.6 * done)
 	_paste.material_override = Blocks.material(what[2])
-	_handle.prompt = "Pound the %s" % String(what[0]).to_lower() if pounded < STROKES else "Smell it"
+	_handle.prompt = "Pound the %s" % String(what[0]).to_lower() if pounded < STROKES else "Empty the mortar"
 
 
 func _pound() -> void:
@@ -56,8 +56,7 @@ func _pound() -> void:
 		return
 	_tween = create_tween().set_trans(Tween.TRANS_SINE)
 	if pounded >= STROKES:
-		Captions.say(self, FILLS[fill][3])
-		_tween.tween_interval(1.5)
+		_tween.tween_interval(0.2)
 		_tween.tween_callback(func() -> void:
 			fill = (fill + 1) % FILLS.size()
 			pounded = 0

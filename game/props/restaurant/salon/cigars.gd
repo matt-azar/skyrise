@@ -24,7 +24,7 @@ func _ready() -> void:
 		_cigars.append(one)
 	_lid = pivot(Vector3(0, 0.058, -0.085))
 	rounded(Vector3(0.244, 0.01, 0.174), 0.003, Vector3(0, 0.005, 0.085), "#7a4a26 r0.5", _lid)
-	var label := words("FLOR DE NADIE", 0.016, Vector3(0, 0.0104, 0.085), Color("d8b56a"), "deco", _lid)
+	var label := words("FLOR DEL VALLE", 0.016, Vector3(0, 0.0104, 0.085), Color("d8b56a"), "deco", _lid)
 	label.rotation.x = -PI / 2.0
 	label.visibility_range_end = 4.0
 	_box = handle("", Vector3(0.26, 0.05, 0.05), Vector3(0, 0.035, 0.1), func(_player: Player) -> void: _open(not is_open))
@@ -42,7 +42,7 @@ static func _cigar(parent: Node3D) -> MeshInstance3D:
 
 func _on_take(player: Player) -> void:
 	if left <= 0:
-		Captions.say(self, "Empty. The box still smells of the others.")
+		Captions.say(self, "The box is empty.")
 		return
 	left -= 1
 	_show()
@@ -63,10 +63,8 @@ func _on_take(player: Player) -> void:
 			held.verb = "Smoke"
 			Hands.of(by).describe()
 		elif puffs > 5:
-			Captions.say(held, "Finished. You feel richer, and slightly unwell.")
+			Captions.say(held, "You have finished the cigar.")
 			Hands.of(by).discard()
-			return
-		Captions.say(held, ["Cedar, leather, and somebody else's money.", "The smoke goes up and turns left, toward the passage.", "A very good cigar. It asks nothing.", "You have thought of a remark about the government.", "You have thought better of it."][puffs - 1])
 	Hands.of(player).take(held)
 
 

@@ -44,16 +44,16 @@ static func bottle(parent: Node3D, glass := GLASS, paper := "#e4d8bb r0.85", wax
 		turned(parent, [Vector2(0.0384, 0.06), Vector2(0.0384, 0.15)], paper)
 
 
-## One of the family, to carry about and read.
-static func family_bottle(which: int) -> Held:
-	var family: Array = data().family
-	var line: String = family[posmod(which, family.size())]
+## A bottle from the bins, to carry about and read.
+static func labeled_bottle(which: int) -> Held:
+	var labels: Array = data().labels
+	var line: String = labels[posmod(which, labels.size())]
 	var held := Held.new(&"wine_bottle", "Dusty bottle", Vector3(0.08, TALL, 0.08))
 	bottle(held, ["#20331f r0.35", "#2f2414 r0.35", "#33402a r0.4"][posmod(which, 3)], ["#d9ceb0 r0.95", "#c9b98e r0.95", "#e4dcc6 r0.95"][posmod(which, 3)], ["#5a1c22 r0.6", "#1f4a4c r0.6", "#2a2624 r0.6"][posmod(which / 3, 3)])
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.12, 0.3, -0.12)), Vector3(0.2, -0.36, -0.5))
 	held.verb = "Read the label"
 	held.on_use = func(_by: Player) -> void: Captions.say(held, line)
-	held.data = {"family": which}
+	held.data = {"label": which}
 	return held
 
 
@@ -72,7 +72,8 @@ static func served(kind: String, title: String, color: Color, line: String) -> H
 		held.data["left"] = left
 		Sounds.play(held, "penthouse_sip", Vector3.ZERO, -8.0)
 		glass.fill(glass.level * left / (left + 1.0), color)
-		Captions.say(held, line if left == 2 else "It keeps its promises." if left == 1 else "The last of it. To absent guests.")
+		if left == 2:
+			Captions.say(held, line)
 		if left == 0:
 			held.title = "Empty glass"
 			held.verb = ""

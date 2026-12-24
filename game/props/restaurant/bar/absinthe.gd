@@ -150,7 +150,7 @@ func _next() -> String:
 
 
 func _guide() -> void:
-	var what: String = {"bottle": "Hold to pour, up to the neck of the well", "spoon": "Lay the spoon across the glass", "sugar": "One lump, on the spoon", "tap": "Open the tap. [W] [S]  More, less. Slowly", "glass": "Take the glass"}[_next()]
+	var what: String = {"bottle": "Hold to pour one dose", "spoon": "Lay the spoon across the glass", "sugar": "Put a sugar cube on the spoon", "tap": "Open the tap a little     [W] [S]  More or less water", "glass": "Take the glass"}[_next()]
 	_station.say_hint("[A] [D]  Choose     [Space]  Use     %s     [Q]  Step back" % what)
 
 
@@ -235,9 +235,9 @@ func press(id: String) -> void:
 				sugar = 0.0
 		"sugar":
 			if not spoon:
-				_say("It would fall straight in. The spoon goes first.")
+				_say("Lay the spoon across the glass first.")
 			elif sugar > 0.05:
-				_say("One lump. The bottle is firm about it.")
+				_say("There is already a sugar cube on the spoon.")
 			else:
 				sugar = 1.0
 				sound("hotel_clink", GLASS_AT, -24.0, 0.7)
@@ -246,13 +246,13 @@ func press(id: String) -> void:
 			return
 		"glass":
 			if glass.dose < 0.05:
-				_say("An empty glass. Everyone starts there.")
+				_say("The glass is empty. Pour the absinthe first.")
 			else:
 				take(_station.player)
 				return
 		"bottle":
 			if glass.dose >= 1.0:
-				_say("That is the dose. There is a line for a reason.")
+				_say("The glass already holds one dose.")
 	_show()
 	if _station.in_use():
 		_label()
@@ -323,12 +323,12 @@ static func quality(state: Dictionary) -> float:
 
 static func remark(state: Dictionary) -> String:
 	if float(state.get("water", 0.0)) < 0.15:
-		return "Straight. Your ears are warm."
+		return "The absinthe is strong and burns without water."
 	if float(state.get("haste", 0.0)) > 0.5:
-		return "Murky, like a pond in a hurry. It still tastes of licorice."
+		return "The drink is cloudy and uneven. The water ran in too fast."
 	if not bool(state.get("sweet", false)):
-		return "Bitter, green and honest. Sugar would have lied a little."
-	return "Anise, fennel, cold meadows. An opal, all the way up." if quality(state) > 0.85 else "Soft and green. A slower drip would make it sing."
+		return "The drink is bitter without sugar."
+	return "The drink is smooth, with anise and fennel." if quality(state) > 0.85 else "The drink is good. A slower drip would make it smoother."
 
 
 func _process(delta: float) -> void:
@@ -374,12 +374,10 @@ func _run_tap(delta: float) -> void:
 		var fall := 1.0 - _until_drop / 0.62
 		_drop.visible = fall < 0.45
 		_drop.position = SPOUT.lerp(Vector3(SPOUT.x, _landing(), SPOUT.z), pow(fall / 0.45, 2.0))
-	if before < 0.4 and glass.water >= 0.4:
-		_say("There. The green turns to opal." if glass.haste < 0.12 else "It clouds all at once, and not evenly.")
 	if before < 0.95 and glass.water >= 0.95:
-		_say("Enough water. Shut the tap.")
+		_say("That is enough water. Close the tap.")
 	if glass.water >= 1.25:
-		_say("The glass is full. The tap has manners, and shuts.")
+		_say("The glass is full.")
 		turn_tap(-3)
 	if before < 0.9 and glass.water >= 0.9:
 		_guide()

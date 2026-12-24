@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from a5fdc85584b460f9fb117005b7cf54ba as d7da8b358d69f64a3577f3c66c52b39d
+; built from 1934337e197069be84d80c61f9b8bc26 as a4793625e98b359e99aec312e14556c8
 
 [ext_resource type="Material" path="res://art/materials/deep_flags.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_2"]
@@ -4171,7 +4171,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.1, 0, -11.2)
 prompt = "Look at the corks"
 size = Vector3(0.4, 0.35, 0.4)
 at = Vector3(0, 0.2, 0)
-lines = ["Every cork since 1900. Lucien can put a name to each.", "One is still warm.", "Four thousand and something. He counts them when he can't sleep."]
+lines = ["Lucien keeps the corks of the bottles he has served."]
 noise = "deep_cork"
 
 [node name="CellarCrate1" parent="Props" unique_id=1281031579 instance=ExtResource("ext_68")]
@@ -4182,19 +4182,19 @@ transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.9902
 
 [node name="CellarChalk1" parent="Props" unique_id=1269163855 instance=ExtResource("ext_61")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.05, 2.21, -14.39)
-text = "my mother's side"
+text = "Rack 1"
 
 [node name="CellarChalk2" parent="Props" unique_id=1269163856 instance=ExtResource("ext_61")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.11, 2.21, -14.39)
-text = "cousins"
+text = "Rack 2"
 
 [node name="CellarChalk3" parent="Props" unique_id=1269163857 instance=ExtResource("ext_61")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.17, 2.21, -14.39)
-text = "not speaking to 2"
+text = "Rack 3"
 
 [node name="CellarChalk4" parent="Props" unique_id=1269163858 instance=ExtResource("ext_61")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.23, 2.21, -14.39)
-text = "by marriage"
+text = "Rack 4"
 
 [node name="CellarChalkPier" parent="Props" unique_id=1684972750 instance=ExtResource("ext_61")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.74, 1.5, -11.9)
@@ -4204,8 +4204,8 @@ tilt = 4.0
 
 [node name="CellarChalkWall" parent="Props" unique_id=1685215822 instance=ExtResource("ext_61")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.84, 1.7, -8.5)
-text = "quiet, please.
-they are thinking"
+text = "cellar closes
+at midnight"
 tilt = 3.0
 
 [node name="CellarSabrage" parent="Props" unique_id=2143797360 instance=ExtResource("ext_98")]
@@ -4332,7 +4332,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.
 prompt = "Look under the pillow"
 size = Vector3(0.44, 0.14, 0.6)
 at = Vector3(-0.74, 0.52, 0)
-lines = ["A napkin folded into a swan. It has been slept on.", "Still a swan.", "A key ring with no keys. The keys are in the cabinet, except one."]
+lines = ["There is an alarm clock under the pillow."]
 noise = "mall_beds_spring"
 
 [node name="CellarOfficeDrapes" parent="Props" unique_id=545840710 instance=ExtResource("ext_71")]
@@ -4461,14 +4461,13 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.
 prompt = "Look through the cookbooks"
 size = Vector3(1.7, 0.75, 0.1)
 at = Vector3(0, 0.46, 0.15)
-lines = ["\"Soups, volume nine.\" The first eight are upstairs, being used.", "One butter-stained page. The recipe says: until it is right.", "\"Cooking for One.\" The best-worn book on the shelf."]
+lines = ["Most of the books are about soups and sauces."]
 
 [node name="CellarOfficeCopper" parent="Props" unique_id=503686608 instance=ExtResource("ext_64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.83, 1.6, -4.898)
 prompt = "Tap the copper"
 size = Vector3(0.96, 0.34, 0.12)
 at = Vector3(0, -0.05, 0.1)
-lines = ["They ring a scale. The smallest is a little sharp.", "Tinned every spring. By whom, it doesn't say.", "Your face, five times, each one smaller."]
 noise = "hotel_pan"
 
 [node name="CellarOfficeRoundRug" parent="Props" unique_id=426141725 instance=ExtResource("ext_96")]
@@ -4485,7 +4484,7 @@ transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.939
 prompt = "Look at the dominoes"
 size = Vector3(0.46, 0.1, 0.46)
 at = Vector3(0, 0.58, 0)
-lines = ["Gaspard against nobody. Gaspard is losing.", "It is nobody's turn.", "The double blank is missing. Somebody is holding on to it."]
+lines = ["Gaspard has left this game unfinished."]
 noise = "hotel_card"
 
 [node name="CellarOfficeFloorLamp" parent="Props" unique_id=1091180051 instance=ExtResource("ext_72")]
@@ -5359,7 +5358,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 0, -14.5)
 doors = "O -0.580 0.705 0.310 0.560 0.17; L -0.580 0.350 0.310 0.560 0.50; O -0.000 0.705 0.310 0.560 0.17; R -0.000 0.350 0.310 0.560 0.50; O 0.580 0.705 0.310 0.560 0.17; L 0.580 0.350 0.310 0.560 0.50"
 material = "rest_wood_loose"
 title = "cupboard"
-inside = "Skewers, twine and a cork. The cork is labeled.|Paper frills for cutlets that nobody ordered.|Eleven thimbles. Ivy darns the cloths."
+inside = "The drawer holds skewers and twine.|The drawer holds paper frills for cutlets.|The drawer holds needles and thread for mending cloths."
 
 [node name="KitchenGrinder" parent="Props" unique_id=1473024601 instance=ExtResource("ext_200")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0.9, -14.55)
@@ -5372,7 +5371,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 0, -14.5)
 doors = "O -0.410 0.705 0.310 0.800 0.17; L -0.410 0.350 0.310 0.800 0.50; O 0.410 0.705 0.310 0.800 0.17; R 0.410 0.350 0.310 0.800 0.50"
 material = "rest_wood_loose"
 title = "cupboard"
-inside = "Nutmegs, and a grater worn thin in the middle.|Vanilla. Sixty pods, in a bed of sugar."
+inside = "The drawer holds nutmegs and a grater.|The drawer holds vanilla pods packed in sugar."
 
 [node name="KitchenSpices" parent="Props" unique_id=1943533813 instance=ExtResource("ext_225")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 0, -14.84)
@@ -5563,16 +5562,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 1.52, -14.82)
 text = "restaurant_kitchen/ivy_1"
 standing = true
 
-[node name="KitchenSlipB" parent="Props" unique_id=1620557896 instance=ExtResource("ext_15")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 1.75, -14.82)
-text = "restaurant_kitchen/ivy_2"
-standing = true
-
-[node name="KitchenSlipC" parent="Props" unique_id=1620557897 instance=ExtResource("ext_15")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 1.56, -14.82)
-text = "restaurant_kitchen/ivy_3"
-standing = true
-
 [node name="KitchenChart" parent="Props" unique_id=1601430816 instance=ExtResource("ext_15")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.2, -14.82)
 text = "restaurant_kitchen/sauces"
@@ -5659,7 +5648,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.3
 prompt = "Sweep a little"
 size = Vector3(0.4, 1, 0.24)
 at = Vector3(-0.22, 0.9, 0.1)
-lines = ["Nothing. The floor was clean already.", "One crumb. It was not there before.", "The brooms hang in order of rank."]
+lines = ["You sweep the floor by the wall. It is clean."]
 noise = "bowling_sweep"
 
 [node name="KitchenButcher" parent="Props" unique_id=1588196059 instance=ExtResource("ext_191")]
@@ -5707,7 +5696,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.6
 prompt = "Knock on a can"
 size = Vector3(0.76, 0.66, 0.42)
 at = Vector3(0, 0.32, 0.01)
-lines = ["Full. It comes up at five, and nobody has seen who brings it.", "Milk. For the sauces, and for a cat."]
+lines = ["The can is full of milk."]
 noise = "hotel_cloche"
 
 [node name="KitchenConsole" parent="Props" unique_id=490835329 instance=ExtResource("ext_194")]
@@ -5718,15 +5707,15 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.7
 prompt = "Balance a tray"
 size = Vector3(0.76, 0.76, 0.36)
 at = Vector3(-0.16, 0.5, 0.01)
-lines = ["Three fingers, shoulder high. Nobody applauds.", "It is heavier when it is empty.", "There. You have been promoted, and then forgiven."]
+lines = ["You hold a tray at your shoulder for a moment and put it back."]
 noise = "hotel_cloche"
 
 [node name="KitchenBuckets" parent="Props" unique_id=1568320127 instance=ExtResource("ext_190")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.9, 1.3, -4.5)
-prompt = "Fire buckets"
+prompt = "Look in a fire bucket"
 size = Vector3(0.7, 0.36, 0.26)
 at = Vector3(0, 0.17, 0.13)
-lines = ["Sand. And the end of a good cigar.", "Not for the crêpes. The crêpes are supposed to do that."]
+lines = ["The bucket is full of sand."]
 noise = "restaurant_kitchen_rub"
 
 [node name="KitchenPlattersA" parent="Props" unique_id=861809982 instance=ExtResource("ext_212")]
@@ -5743,7 +5732,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.55
 prompt = "Lift the lid"
 size = Vector3(0.66, 0.2, 0.48)
 at = Vector3(0, 0.66, 0.02)
-lines = ["Napkins. One is still folded into a swan.", "Forty napkins, for one guest. He must cry at the duck.", "Ivy takes them down at midnight. They come back warm."]
+lines = ["The hamper is full of used napkins for the laundry."]
 noise = "airport_cloth"
 
 [node name="KitchenChair" parent="Props" unique_id=1601430517 instance=ExtResource("ext_111")]

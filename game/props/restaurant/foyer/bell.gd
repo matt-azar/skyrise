@@ -1,5 +1,5 @@
 extends Prop
-## The bell on Anselme's stand. The whole house can hear that somebody rang.
+## The bell on Anselme's stand.
 
 var _dome: Node3D
 

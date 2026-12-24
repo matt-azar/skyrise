@@ -1,19 +1,16 @@
 class_name RestSalonNightingale
 extends Prop
 ## A mechanical nightingale in a gilt cage, which is in the data. Three turns of the key
-## and it sings. If its door is left open, it is outside as soon as nobody looks.
+## and it sings.
 
 const PERCH := Vector3(0, 1.33, 0)
-const OUTSIDE := Vector3(0.06, 1.752, 0.05)
 const TURNS := 3
 const SONG := 15.0
-const TICK := 4.0
 const BLUE := "#1f6f78 r0.3 m0.5"
 const GOLD := "#c79a4e r0.28 m0.9"
 
 var wound := 0
 var door_open := false
-var outside := false
 var singing := false
 
 var _bird: Node3D
@@ -41,11 +38,6 @@ func _ready() -> void:
 	for y: float in [-0.09, 0.0, 0.09]:
 		tube([Vector3(0, y, 0), Vector3(0.13, y, 0)], 0.0026, GOLD, _hinge)
 	_door = handle("", Vector3(0.17, 0.2, 0.06), Vector3(0.065, 0, 0.01), func(_player: Player) -> void: open_door(not door_open), _hinge)
-	var timer := Timer.new()
-	timer.wait_time = TICK
-	timer.autostart = true
-	timer.timeout.connect(_tick)
-	add_child(timer)
 	set_process(false)
 	_show()
 	Blocks.light_from_probes(self)
@@ -53,6 +45,7 @@ func _ready() -> void:
 
 func _build_bird() -> void:
 	_bird = pivot(PERCH)
+	_bird.rotation.y = -0.35
 	var body := part(Shapes.sphere(Vector3(0.05, 0.055, 0.088), Blocks.material(BLUE), 18), Vector3(0, 0.034, 0), _bird)
 	body.rotation.x = -0.45
 	var breast := part(Shapes.sphere(Vector3(0.04, 0.042, 0.04), Blocks.material(GOLD), 14), Vector3(0, 0.034, 0.02), _bird)
@@ -81,7 +74,7 @@ func _build_bird() -> void:
 
 func _wind(_player: Player) -> void:
 	if singing:
-		Captions.say(self, "It is in the middle of something.")
+		Captions.say(self, "It is already singing.")
 		return
 	wound += 1
 	sound("hotel_crank", _key.position, -12.0, 1.6)
@@ -101,22 +94,9 @@ func open_door(now: bool) -> void:
 	_door.prompt = "Shut the cage" if now else "Open the cage"
 	sound("greenhouse_chain", Vector3(0, 1.33, 0.2), -20.0, 1.8)
 	create_tween().tween_property(_hinge, ^"rotation:y", -2.0 if now else 0.0, 0.5).set_trans(Tween.TRANS_SINE)
-	if now and not outside:
-		Captions.say(self, "It is clockwork. It isn't going anywhere.")
-
-
-func _tick() -> void:
-	var restaurant := Personne.of(self)
-	if restaurant == null or singing or outside == door_open:
-		return
-	if not restaurant.is_watched(to_global(PERCH)) and not restaurant.is_watched(to_global(OUTSIDE)):
-		outside = door_open
-		_show()
 
 
 func _show() -> void:
-	_bird.position = OUTSIDE if outside else PERCH
-	_bird.rotation.y = 0.9 if outside else -0.35
 	_hinge.rotation.y = -2.0 if door_open else 0.0
 	_door.prompt = "Shut the cage" if door_open else "Open the cage"
 
@@ -143,11 +123,10 @@ func _process(delta: float) -> void:
 
 
 func capture() -> Variant:
-	return {"wound": wound, "door": door_open, "outside": outside}
+	return {"wound": wound, "door": door_open}
 
 
 func restore(state: Variant) -> void:
 	wound = int((state as Dictionary).get("wound", 0)) % TURNS
 	door_open = bool((state as Dictionary).get("door", false))
-	outside = bool((state as Dictionary).get("outside", false))
 	_show()

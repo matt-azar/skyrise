@@ -1,7 +1,7 @@
 class_name RestKitchenSauces
 extends RestKitchenWork
 ## The saucier's bench. Tip things from the jars into the copper pan, whisk, and taste.
-## Five sauces are mothers and the rest are their daughters, as on the chart above.
+## Five sauces are mothers and the rest are made from them, as on the chart above.
 ## Everything is in data/restaurant/kitchen_sauces.json.
 
 const PAN := Vector3(0.0, 0.945, 0.1)
@@ -143,7 +143,7 @@ func _build() -> void:
 
 
 func _begin() -> void:
-	work.say_hint("Click a jar to add it.  Hold over the pan to whisk.  Then taste      [Q]  Step back")
+	work.say_hint("Click a jar to add it.  Hold over the pan to whisk.  Click the spoon to taste      [Q]  Step back")
 
 
 func _end() -> void:
@@ -205,7 +205,7 @@ func add(id: String) -> void:
 		sound("hotel_china", home, -24.0, 1.2))
 
 
-## Chef Odile's verdict, though she isn't here.
+## Says what the sauce is, or what is wrong with it.
 func taste() -> void:
 	var lift := create_tween().set_trans(Tween.TRANS_SINE)
 	lift.tween_property(_spoon, "position", PAN + Vector3(0.02, 0.05, 0.03), 0.2)
@@ -213,7 +213,7 @@ func taste() -> void:
 	lift.tween_property(_spoon, "position", SPOON, 0.35)
 	sound("hotel_clink", PAN, -20.0, 1.3)
 	if parts.size() > 1 and smooth < 0.7:
-		Captions.say(self, "Odile: “Lumps. The whisk is right there.”")
+		Captions.say(self, "Lumps have formed. Whisk it until it is smooth.")
 		return
 	var sauce := recipe()
 	if not sauce.is_empty():
@@ -221,19 +221,19 @@ func taste() -> void:
 		if first:
 			found.append(String(sauce.id))
 			sound("hotel_bell_3", PAN, -18.0)
-		Captions.say(self, "%s. Odile: “%s”" % [sauce.name, sauce.verdict], 6.5)
+		Captions.say(self, "%s. %s" % [sauce.name, sauce.verdict], 5.0)
 		_show()
 		return
 	if parts.size() == 1 and (_data.plain as Dictionary).has(parts[0]):
-		Captions.say(self, "Odile: “%s”" % _data.plain[parts[0]], 5.0)
+		Captions.say(self, String(_data.plain[parts[0]]))
 		return
-	# Something near? She says what it wants, never how to do it.
+	# Something near? It names the sauce, never the missing part.
 	for each: Dictionary in _data.sauces:
 		var wants := _missing(each)
 		if wants.size() == 1 and (each.parts as Array).size() == parts.size() + 1:
-			Captions.say(self, "Odile: “It is nearly %s. It is waiting for one more thing.”" % each.name, 5.0)
+			Captions.say(self, "It needs one more ingredient to be %s." % each.name)
 			return
-	Captions.say(self, "Odile: “%s”" % (_data.odd as Array).pick_random(), 5.0)
+	Captions.say(self, String(_data.odd))
 
 
 func _work(delta: float) -> void:
@@ -248,7 +248,7 @@ func _work(delta: float) -> void:
 			_swish = 0.26
 			sound("restaurant_kitchen_whisk", PAN, -14.0, randf_range(1.0, 1.25))
 		if before < 1.0 and smooth >= 1.0:
-			Captions.say(self, "Smooth.")
+			Captions.say(self, "The sauce is smooth. Taste it.")
 		var way := Vector3(hand.x - PAN.x, 0, hand.z - PAN.z).limit_length(0.06)
 		if not down:
 			way = Vector3(cos(_beat * 9.0), 0, sin(_beat * 9.0)) * 0.05
@@ -282,4 +282,4 @@ func _show() -> void:
 	for sauce: Dictionary in _data.sauces:
 		if not found.is_empty() and sauce.id == found[-1]:
 			last = sauce.name
-	_slate.text = "Sauces met: %d of %d\nLast: %s" % [found.size(), (_data.sauces as Array).size(), last] if not found.is_empty() else "Sauces met: none.\nBegin with butter and flour."
+	_slate.text = "Sauces made: %d of %d\nLast: %s" % [found.size(), (_data.sauces as Array).size(), last] if not found.is_empty() else "Sauces made: none\nBegin with butter and flour."

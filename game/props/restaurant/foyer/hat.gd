@@ -6,12 +6,12 @@ extends Prop
 const WORN := ^"PersonneHat"
 const HEAD := Vector2(0.92, 1.12) # Longer than it is wide.
 const KINDS := {
-	"top": {"name": "top hat", "paint": "#15151a r0.3", "band": "#4b2440 r0.6", "line": "You are a foot taller, and owe somebody money."},
-	"boater": {"name": "boater", "paint": "#d8c08a r0.9", "band": "#14565c r0.6", "line": "It smells of a river, and of one good Sunday."},
-	"plume": {"name": "plumed hat", "paint": "#4b2440 r0.8", "band": "#c79a4a r0.3 m0.8", "line": "People behind you at the opera sigh."},
-	"bowler": {"name": "bowler", "paint": "#2a221c r0.8", "band": "#1a1512 r0.6", "line": "You feel punctual."},
-	"toque": {"name": "chef's hat", "paint": "#f2eee2 r0.95", "band": "#f8f4ea r0.9", "line": "Something, somewhere, needs salt."},
-	"diver": {"name": "diver's helmet", "paint": "#b8663c r0.28 m0.85", "band": "#b99a55 r0.28 m0.9", "line": "Quiet in here. Somebody has left a fish."},
+	"top": {"name": "top hat", "paint": "#15151a r0.3", "band": "#4b2440 r0.6"},
+	"boater": {"name": "boater", "paint": "#d8c08a r0.9", "band": "#14565c r0.6"},
+	"plume": {"name": "plumed hat", "paint": "#4b2440 r0.8", "band": "#c79a4a r0.3 m0.8"},
+	"bowler": {"name": "bowler", "paint": "#2a221c r0.8", "band": "#1a1512 r0.6"},
+	"toque": {"name": "chef's hat", "paint": "#f2eee2 r0.95", "band": "#f8f4ea r0.9"},
+	"diver": {"name": "diver's helmet", "paint": "#b8663c r0.28 m0.85", "band": "#b99a55 r0.28 m0.9"},
 }
 
 @export_enum("top", "boater", "plume", "bowler", "toque", "diver") var sort := "top"
@@ -43,7 +43,6 @@ func _swap(player: Player) -> void:
 	take_off(player)
 	if before != sort:
 		put_on(player, sort)
-		Captions.say(self, KINDS[sort].line)
 	sound("hotel_coat", Vector3(0, 0.2, 0), -14.0, 1.4 if sort != "diver" else 0.7)
 	get_tree().call_group(&"rest_foyer_hats", &"_show")
 

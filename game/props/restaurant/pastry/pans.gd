@@ -3,7 +3,6 @@ extends Prop
 
 const PITCHES: Array[float] = [0.75, 0.84, 0.94, 1.12, 1.26, 1.5]
 
-var _played := PackedInt32Array()
 
 
 func _ready() -> void:
@@ -23,7 +22,3 @@ func _ring(i: int, hung: Node3D) -> void:
 	var swing := create_tween()
 	for turn: float in [0.12, -0.09, 0.05, 0.0]:
 		swing.tween_property(hung, "rotation:z", turn, 0.22).set_trans(Tween.TRANS_SINE)
-	_played.append(i)
-	if _played.size() >= 6 and _played.slice(-6) == PackedInt32Array([0, 1, 2, 3, 4, 5]):
-		Captions.say(self, "A whole scale, in copper.")
-		_played.clear()

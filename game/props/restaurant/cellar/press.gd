@@ -208,7 +208,7 @@ func _write(event: InputEventKey) -> bool:
 		if by_hand[line].is_empty():
 			letter = letter.to_upper()
 		if by_hand[line].length() >= LONGEST[line]:
-			Captions.say(self, "The stick is full.", 1.5)
+			Captions.say(self, "There is no room for more letters.", 1.5)
 			return true
 		by_hand[line] += letter
 	inked = false
@@ -232,7 +232,7 @@ func pull() -> void:
 			inked = true
 			_busy = false
 			_compose(-1)
-			Captions.say(self, "Inked. Now the lever.", 2.0))
+			Captions.say(self, "The type is inked. Pull the lever next.", 2.0))
 		return
 	tween.tween_property(_lever, ^"rotation:x", 0.9, 0.55)
 	tween.parallel().tween_property(_platen, ^"rotation:x", 0.31, 0.55)
@@ -269,7 +269,7 @@ func _come_out() -> void:
 	if home != null:
 		home.memory["menu"] = newest.duplicate()
 		home.tell(&"menu", {"title": newest.title, "motto": newest.motto})
-	Captions.say(self, "“%s.” Every menu in the house will say so by supper." % String(newest.title).trim_suffix("."), 3.5)
+	Captions.say(self, "Every menu in the restaurant now has this design.", 3.5)
 
 
 func _give(player: Player, which: int) -> void:
@@ -292,8 +292,6 @@ func _give(player: Player, which: int) -> void:
 	RestCellarThings.meshed(held, quad, Vector3(0, 0.004, 0)).rotation.x = -PI / 2.0
 	held.pose = Transform3D(Basis(Vector3.RIGHT, 1.3), Vector3(0.16, -0.12, -0.42))
 	held.data = facts.duplicate()
-	held.verb = "Read it aloud"
-	held.on_use = func(_by: Player) -> void: Captions.say(held, "“%s. %s” Seven courses, at eight o'clock." % [facts.title, facts.motto], 4.0)
 	sound("page", _hung[which].position, -8.0)
 	Hands.of(player).take(held)
 	_show()

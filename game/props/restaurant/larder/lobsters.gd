@@ -6,7 +6,7 @@ extends Prop
 
 const WATER := AABB(Vector3(-0.93, 0.72, -0.29), Vector3(2.06, 0.42, 0.54))
 const NAMES: Array[String] = ["Auguste", "Blanche", "Cyrus", "Odette"]
-const HABITS: Array[String] = ["likes mussels", "left-handed", "has been here before", "counts the visitors"]
+const COLORS: Array[String] = ["blue", "brown", "green", "red"]
 const SHELLS: Array[String] = ["#1d3a5c", "#4a2f24", "#26443c", "#5a2622"]
 const WET := preload("res://game/props/aquarium/wet.gdshader")
 const DOORWAY := Vector2(-0.8, -0.05)
@@ -54,7 +54,7 @@ func _ready() -> void:
 	handle("Drop in a mussel", Vector3(0.18, 0.12, 0.16), Vector3(0.98, 1.23, 0.29), func(_player: Player) -> void: feed())
 	handle("Tap the glass", Vector3(1.3, 0.3, 0.04), Vector3(-0.05, 0.95, 0.3), func(_player: Player) -> void:
 		sound("aquarium_knock", Vector3(0, 0.95, 0.3), -12.0)
-		Captions.say(self, _who_looks()))
+		_pause())
 	_mussel = part(Shapes.sphere(Vector3(0.036, 0.013, 0.019), _wet({"color": Color("2c3350")})), Vector3.ZERO)
 	_mussel.hide()
 	_build_slate()
@@ -246,7 +246,7 @@ func _build_slate() -> void:
 	var slate := pivot(Vector3(0.15, 1.83, -0.33))
 	rounded(Vector3(0.84, 0.52, 0.02), 0.006, Vector3.ZERO, "rest_wood_loose", slate)
 	box(Vector3(0.78, 0.46, 0.006), Vector3(0, 0, 0.009), "#20282a r0.9", slate)
-	words("Guests", 0.075, Vector3(0, 0.17, 0.014), Color("8fd0c8"), "hand", slate)
+	words("Lobsters", 0.075, Vector3(0, 0.17, 0.014), Color("8fd0c8"), "hand", slate)
 	_slate = words("", 0.064, Vector3(-0.365, -0.055, 0.014), Color("e9e9df"), "hand", slate)
 	_slate.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_slate.line_spacing = -12.0
@@ -285,7 +285,7 @@ func _walk(one: Lobster, delta: float) -> void:
 	if absf(off) < 0.6:
 		var pace := 0.075 if one.leaving else 0.05
 		var next := one.at + way.normalized() * minf(pace * delta, way.length())
-		if not one.leaving and _crowded(one, next): # Polite: it waits, then goes elsewhere.
+		if not one.leaving and _crowded(one, next): # It waits, then goes elsewhere.
 			one.wait = 1.0 + one.id
 			one.goal = _somewhere(one)
 			return
@@ -319,7 +319,7 @@ func _arrive(one: Lobster) -> void:
 		one.leaving = false
 		freed = one.id
 		sound("aquarium_plop", Vector3(-1.05, 1.2, 0), -10.0, 0.7)
-		Captions.say(self, "%s goes up, and does not look back." % NAMES[one.id])
+		Captions.say(self, "%s has gone up to the aquarium." % NAMES[one.id])
 		_swing_door(false)
 		_forget_later()
 		return
@@ -327,7 +327,6 @@ func _arrive(one: Lobster) -> void:
 		_mussel.hide()
 		fed += 1
 		sound("aquarium_shell", Vector3(one.at.x, 0.8, one.at.y), -12.0)
-		Captions.say(self, ["%s takes it, with some difficulty, because of the ribbons.", "%s eats it politely.", "%s takes it under the rock."][fed % 3] % NAMES[one.id])
 		one.wait = 6.0
 		return
 	one.goal = _somewhere(one)
@@ -342,7 +341,7 @@ func _place(one: Lobster) -> void:
 
 func feed() -> void:
 	if _mussel.visible:
-		Captions.say(self, "They have seen it. They do not hurry.")
+		Captions.say(self, "There is already a mussel in the water.")
 		return
 	_mussel_at = Vector3(randf_range(-0.2, 0.7), WATER.end.y, 0.05)
 	_mussel.position = _mussel_at
@@ -359,14 +358,14 @@ func feed() -> void:
 	nearest.wait = 0.8
 
 
-## Lets one go: whoever is nearest. The others are asked again another evening.
+## Lets one go: whoever is nearest.
 func open_door() -> void:
 	var tween := create_tween()
 	tween.tween_property(_lever, "rotation:z", -1.1, 0.25)
 	tween.tween_property(_lever, "rotation:z", 0.0, 0.5)
 	sound("restaurant_larder_latch", Vector3(-1.07, 0.95, 0.3), -6.0)
 	if freed >= 0:
-		Captions.say(self, "It stays shut. One is upstairs already, and the others are thinking about it.")
+		Captions.say(self, "The door is locked. %s has already gone up to the aquarium." % NAMES[freed])
 		return
 	if lobsters.any(func(one: Lobster) -> bool: return one.leaving):
 		return
@@ -378,7 +377,7 @@ func open_door() -> void:
 	nearest.wait = 0.0
 	nearest.goal = DOORWAY + Vector2(0.12, 0)
 	_swing_door(true)
-	Captions.say(self, "A small brass door. %s has been waiting by it for years." % NAMES[nearest.id])
+	Captions.say(self, "The door leads to a pipe up to the aquarium. %s is going through." % NAMES[nearest.id])
 
 
 func _swing_door(open: bool) -> void:
@@ -396,18 +395,17 @@ func _forget_later() -> void:
 		_show())
 
 
-func _who_looks() -> String:
+## They all stop walking for a moment.
+func _pause() -> void:
 	for one: Lobster in lobsters:
 		if one.node.visible:
 			one.wait = maxf(one.wait, 2.0)
-	var here := lobsters.filter(func(one: Lobster) -> bool: return one.node.visible)
-	return "%s looks at you. Or past you." % NAMES[(here[fed % here.size()] as Lobster).id]
 
 
 func _show() -> void:
 	var lines: Array[String] = []
 	for i: int in NAMES.size():
-		lines.append(NAMES[i] + ("  -  moved upstairs, level 4" if i == freed and slate_knows else "  -  " + HABITS[i]))
+		lines.append(NAMES[i] + ("  -  in the aquarium, level 4" if i == freed and slate_knows else "  -  " + COLORS[i]))
 	_slate.text = "\n".join(lines)
 	for one: Lobster in lobsters:
 		one.node.visible = one.id != freed

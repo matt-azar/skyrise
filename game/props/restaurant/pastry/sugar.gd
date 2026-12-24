@@ -96,7 +96,7 @@ func restore(state: Variant) -> void:
 
 func _begun() -> void:
 	if not lamp_on:
-		Captions.say(self, "The lamp is off. It will be like glass.")
+		Captions.say(self, "The sugar lamp is off. The sugar will get hard.")
 	_tell()
 
 
@@ -157,7 +157,7 @@ func _process(delta: float) -> void:
 			if warmth < 0.25 and _creaked <= 0.0 and _wide > 0.2:
 				_creaked = 3.0
 				sound("restaurant_pastry_creak", MAT, -8.0)
-				Captions.say(self, "It is getting stiff. Let it lie under the lamp.")
+				Captions.say(self, "The sugar is getting stiff. Let go to warm it under the lamp.")
 		elif lamp_on:
 			warmth = minf(warmth + delta * 0.3, 1.0)
 		_show_lump()
@@ -178,7 +178,7 @@ func pull() -> void:
 		is_down = false
 		_wide = 0.0
 		sound("restaurant_pastry_glint", MAT, -10.0)
-		Captions.say(self, "Satin. What will it be?")
+		Captions.say(self, "The sugar is ready. Choose what to make.")
 		if work.in_use():
 			_tell()
 	_show()
@@ -192,16 +192,16 @@ func _set_part() -> void:
 		_finish_piece()
 	else:
 		if kind == "rose" and parts.size() == 8:
-			work.say_hint("And a leaf")
+			work.say_hint("Hold to pull a leaf, let go to set it")
 		_show()
 
 
-## Too thin. Sugar forgives, so it is a lump again.
+## Too thin. It is a lump again.
 func _burst() -> void:
 	_growing = -1.0
 	is_down = false
 	sound("restaurant_pastry_tink", MAT + Vector3.UP * 0.1, -6.0)
-	Captions.say(self, "Tink. It was beautiful for a moment. Try again.")
+	Captions.say(self, "The bubble broke. Hold for a shorter time.")
 	_show()
 
 
@@ -218,7 +218,7 @@ func _finish_piece() -> void:
 		return
 	work.leave()
 	Hands.of(player).take(RestPastryShowpiece.held(data))
-	Captions.say(self, "It holds. There is room on the glass shelf.")
+	Captions.say(self, "You can put it on the glass shelf.")
 
 
 func _show_lump() -> void:

@@ -1,28 +1,28 @@
 {
   "coats": [
-    { "id": "opera", "name": "Opera cloak", "cut": "cloak", "cloth": "#141318 r0.75", "lining": "#8a1420 r0.45", "look": "Black outside. The lining is as red as a curtain.", "dust": "#e8d8a0" },
-    { "id": "bear", "name": "Bear coat", "cut": "fur", "cloth": "#4a3222 r1", "lining": "#38251a r1", "look": "It has been a bear longer than it has been a coat." },
-    { "id": "greatcoat", "name": "Officer's greatcoat", "cut": "officer", "cloth": "#4a5a70 r0.9", "lining": "#c79a4a r0.3 m0.8", "look": "Ten brass buttons. There is thread for an eleventh.", "dust": "#c8b890" },
-    { "id": "tailcoat", "name": "Tailcoat", "cut": "tails", "cloth": "#17171a r0.8", "lining": "#efe9dc r0.7", "look": "Pressed for tonight. It has been tonight for some time." },
-    { "id": "ermine", "name": "White fur", "cut": "fur", "cloth": "#ece6da r1", "lining": "#d8d0c0 r1", "look": "White, with little black tails. Some of the hair is a cat's.", "dust": "#c8772a" },
-    { "id": "inverness", "name": "Checked cape-coat", "cut": "caped", "cloth": "#7a6446 r0.95", "lining": "#54432e r0.95", "look": "A pipe in the pocket, and it is lit." },
-    { "id": "peacock", "name": "Peacock cape", "cut": "peacock", "cloth": "#125a62 r0.45", "lining": "#c79a4a r0.35 m0.7", "look": "Forty gilt eyes. They have followed you round the room.", "dust": "#f0f0e8" },
-    { "id": "boa", "name": "Feather boa", "cut": "boa", "cloth": "#8a2a5a r0.9", "lining": "#a84a78 r0.9", "look": "It moves a little, like something asleep." },
-    { "id": "diver", "name": "Diving suit", "cut": "diver", "cloth": "#8a7a54 r0.95", "lining": "#b8663c r0.3 m0.8", "look": "Canvas and copper. There is a shrimp in the pocket.", "dust": "#3a6a4a" },
-    { "id": "velvet", "name": "Plum velvet coat", "cut": "coat", "cloth": "#4b2040 r0.7", "lining": "#2c1226 r0.8", "look": "One long glove in the sleeve. It has kept its shape." },
-    { "id": "sailor", "name": "Sailor coat", "cut": "sailor", "cloth": "#1c2a4a r0.85", "lining": "#eee8da r0.8", "look": "Very small. A paper boat in the pocket.", "dust": "#e6d6a8" },
-    { "id": "shawl", "name": "Gray shawl", "cut": "shawl", "cloth": "#8a8880 r1", "lining": "#a03a30 r0.9", "look": "Mended eleven times, in eleven colors.", "dust": "#f4f0e8" },
-    { "id": "bathrobe", "name": "Striped bathrobe", "cut": "robe", "cloth": "#d8cdb4 r1", "lining": "#3a5a78 r1", "look": "Somebody came straight from bed. Good for him." },
-    { "id": "oilskin", "name": "Yellow oilskin", "cut": "oilskin", "cloth": "#d8a020 r0.25", "lining": "#a87a14 r0.3", "look": "It is dripping. It has not rained for a week.", "dust": "#9ab8c8" }
+    { "id": "opera", "name": "Opera cloak", "cut": "cloak", "cloth": "#141318 r0.75", "lining": "#8a1420 r0.45", "look": "Black wool, lined in red silk.", "dust": "#e8d8a0" },
+    { "id": "bear", "name": "Bear coat", "cut": "fur", "cloth": "#4a3222 r1", "lining": "#38251a r1", "look": "Brown bear fur." },
+    { "id": "greatcoat", "name": "Officer's greatcoat", "cut": "officer", "cloth": "#4a5a70 r0.9", "lining": "#c79a4a r0.3 m0.8", "look": "Blue wool with brass buttons. One button is missing.", "dust": "#c8b890" },
+    { "id": "tailcoat", "name": "Tailcoat", "cut": "tails", "cloth": "#17171a r0.8", "lining": "#efe9dc r0.7", "look": "Black wool, with a white tie." },
+    { "id": "ermine", "name": "White fur", "cut": "fur", "cloth": "#ece6da r1", "lining": "#d8d0c0 r1", "look": "White fur with black tails. There are orange cat hairs on it.", "dust": "#c8772a" },
+    { "id": "inverness", "name": "Checked cape-coat", "cut": "caped", "cloth": "#7a6446 r0.95", "lining": "#54432e r0.95", "look": "Brown check with a short cape. There is a pipe in the pocket." },
+    { "id": "peacock", "name": "Peacock cape", "cut": "peacock", "cloth": "#125a62 r0.45", "lining": "#c79a4a r0.35 m0.7", "look": "Blue-green silk, embroidered with forty gilt eyes.", "dust": "#f0f0e8" },
+    { "id": "boa", "name": "Feather boa", "cut": "boa", "cloth": "#8a2a5a r0.9", "lining": "#a84a78 r0.9", "look": "Pink ostrich feathers." },
+    { "id": "diver", "name": "Diving suit", "cut": "diver", "cloth": "#8a7a54 r0.95", "lining": "#b8663c r0.3 m0.8", "look": "Canvas, with a copper collar and lead boots.", "dust": "#3a6a4a" },
+    { "id": "velvet", "name": "Plum velvet coat", "cut": "coat", "cloth": "#4b2040 r0.7", "lining": "#2c1226 r0.8", "look": "Plum velvet. There is a long glove in the sleeve." },
+    { "id": "sailor", "name": "Sailor coat", "cut": "sailor", "cloth": "#1c2a4a r0.85", "lining": "#eee8da r0.8", "look": "A child's coat. There is a paper boat in the pocket.", "dust": "#e6d6a8" },
+    { "id": "shawl", "name": "Gray shawl", "cut": "shawl", "cloth": "#8a8880 r1", "lining": "#a03a30 r0.9", "look": "Gray wool, darned in many colors.", "dust": "#f4f0e8" },
+    { "id": "bathrobe", "name": "Striped bathrobe", "cut": "robe", "cloth": "#d8cdb4 r1", "lining": "#3a5a78 r1", "look": "Striped toweling, with a cord belt." },
+    { "id": "oilskin", "name": "Yellow oilskin", "cut": "oilskin", "cloth": "#d8a020 r0.25", "lining": "#a87a14 r0.3", "look": "Yellow oiled cloth, wet from the rain.", "dust": "#9ab8c8" }
   ],
   "claims": [
-    { "number": 3, "coat": "opera", "clue": "He sings bass. Black to look at, and scarlet when he turns round.", "done": "Gold dust. He dies in it on Thursdays." },
-    { "number": 11, "coat": "diver", "clue": "Came by the river entrance. Please don't hang it near the furs.", "done": "Weed, mostly. The shrimp has been asked to leave." },
-    { "number": 14, "coat": "greatcoat", "clue": "He lost one button at a battle. He also lost the battle.", "done": "Dust from three campaigns, all of them indoors." },
-    { "number": 19, "coat": "peacock", "clue": "She had two eyes. Her coat had rather more.", "done": "Face powder. It blinked." },
-    { "number": 22, "coat": "ermine", "clue": "She came in as a cloud. Her cat has slept on it.", "done": "All of it from the same orange cat." },
-    { "number": 27, "coat": "sailor", "clue": "He was promised pudding. He will have grown since.", "done": "Biscuit. An entire biscuit." },
-    { "number": 31, "coat": "shawl", "clue": "Not worth much. Mended every winter by somebody who loved her.", "done": "Flour. She bakes." },
-    { "number": 35, "coat": "oilskin", "clue": "It was raining on him, and on nobody else.", "done": "Dry at last. No, there it goes again." }
+    { "number": 3, "coat": "opera", "clue": "He sings at the Opéra. Black, with a red lining." },
+    { "number": 11, "coat": "diver", "clue": "He came straight from work on the river. Keep it away from the furs." },
+    { "number": 14, "coat": "greatcoat", "clue": "An officer's coat. He would like the missing button replaced." },
+    { "number": 19, "coat": "peacock", "clue": "An evening cape with embroidered eyes." },
+    { "number": 22, "coat": "ermine", "clue": "White fur. Her cat sleeps on it." },
+    { "number": 27, "coat": "sailor", "clue": "It belongs to a boy of six." },
+    { "number": 31, "coat": "shawl", "clue": "She has mended it many times." },
+    { "number": 35, "coat": "oilskin", "clue": "He walked here in the rain." }
   ]
 }

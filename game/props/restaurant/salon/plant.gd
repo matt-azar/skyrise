@@ -1,14 +1,13 @@
 extends Prop
 ## A plant of the winter garden in a glazed pot, or in a hanging basket. The plants are
-## the greenhouse's, but these are nobody's to grow.
+## the greenhouse's.
 
 ## The pot's outline, where 1 is its radius.
 const POT: Array[Vector2] = [Vector2(0, 0), Vector2(0.62, 0), Vector2(0.7, 0.07), Vector2(0.62, 0.14), Vector2(0.86, 0.55), Vector2(1.0, 1.0), Vector2(0.98, 1.35), Vector2(0.9, 1.52), Vector2(1.06, 1.62), Vector2(1.08, 1.7), Vector2(0.98, 1.7), Vector2(0.88, 1.5)]
 const LINES: Dictionary[String, String] = {
-	"boston_fern": "A fern. It has been here longer than the menu.", "maidenhair": "Maidenhair. It trembles when a dish is dropped.",
-	"birdsnest_fern": "A bird's-nest fern, with nobody in it.", "bird_of_paradise": "Bird of paradise. It looks toward the door.",
-	"philodendron": "Philodendron. One leaf has been polished with butter.", "calathea": "Calathea. It folds its leaves when the last guest leaves. They are always folded.",
-	"lily": "White lilies, for the smell.", "anthurium": "It is so shiny that people ask if it is real. It has begun to wonder.", "pothos": "Ivy, more or less.",
+	"boston_fern": "This is a Boston fern.", "maidenhair": "This is a maidenhair fern.",
+	"bird_of_paradise": "This is a bird of paradise.", "philodendron": "This is a philodendron.",
+	"calathea": "This is a calathea.", "lily": "These are white lilies.", "pothos": "This is a pothos.",
 }
 
 @export var species := "boston_fern"
@@ -45,7 +44,7 @@ func _ready() -> void:
 	if drop == 0.0:
 		Blocks.add_shape(self, "Pot", Vector3(radius * 1.8, radius * 1.7, radius * 1.8), Vector3(0, radius * 0.85, 0))
 	handle("Look at the plant", Vector3(radius * 2.2, radius * 1.7 + 0.24, radius * 2.2), Vector3(0, radius * 0.85 + 0.1, 0), func(_player: Player) -> void:
-		Captions.say(self, LINES.get(species, "It is thriving, which is more than can be said for the bookings."))
+		Captions.say(self, LINES.get(species, "This is a potted plant."))
 		sound("greenhouse_leaves", Vector3.UP * 0.3, -18.0)
 		var sway := create_tween().set_trans(Tween.TRANS_SINE)
 		sway.tween_property(plant, ^"rotation:x", 0.05, 0.25)

@@ -1,6 +1,6 @@
 extends Prop
 ## A little door in the paneling with a slot behind it, through which the staff can see
-## from the passage if a course is finished. Somebody on the other side shuts it.
+## from the passage if a course is finished. Its shutter closes by itself.
 
 const AT := Vector3(0, 1.56, 0.0)
 const SIZE := Vector2(0.26, 0.2)
@@ -11,7 +11,6 @@ var _hinge: Node3D
 var _shutter: Node3D
 var _glow: MeshInstance3D
 var _handle: Interactable
-var _times := 0
 
 
 func _ready() -> void:
@@ -37,7 +36,6 @@ func swing(now: bool) -> void:
 	create_tween().tween_property(_hinge, ^"rotation:y", -2.1 if now else 0.0, 0.4).set_trans(Tween.TRANS_SINE)
 	if not now:
 		return
-	_times += 1
 	_shutter.show()
 	_shutter.position.x = AT.x - 0.16
 	await get_tree().create_timer(1.3, false).timeout
@@ -46,4 +44,4 @@ func swing(now: bool) -> void:
 	sound("restaurant_salon_slot", AT, -10.0)
 	create_tween().tween_property(_shutter, ^"position:x", AT.x, 0.32)
 	await get_tree().create_timer(0.9, false).timeout
-	Captions.say(self, "A slot into the passage, so that waiters needn't come in. It shuts by a spring.")
+	Captions.say(self, "The staff look through this slot from the passage to see if a course is finished.")

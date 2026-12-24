@@ -24,11 +24,11 @@
      "line": true
     },
     {
-     "text": "Thirteen at table is bad luck. A Paris host who finds he has thirteen may send out for a fourteenth: a gentleman who waits at home in evening dress, from five until nine, to be hired.",
+     "text": "Thirteen at table is bad luck. When a party is thirteen, a Paris host may send out for a fourteenth: a gentleman who waits at home in evening dress, from five until nine, to be hired.",
      "points": 30
     },
     {
-     "text": "This house keeps its own. He is always at home, he is never late, and he does not tell stories.",
+     "text": "This house keeps a cat, carved in black wood. He is given a chair, a napkin and a plate of sardines. Write down each dinner here.",
      "points": 30
     },
     {
@@ -51,31 +51,31 @@
      "columns": [
       [
        "May 5, 1900",
-       "First dinner. Ate well."
+       "M. Rivet, 13. Opening night"
       ],
       [
        "Dec 13, 1900",
-       "Sat by a general. Agreed with him."
+       "General Aubert, 13"
       ],
       [
        "Oct 13, 1901",
-       "Two proposals of marriage."
+       "Engagement dinner, 13"
       ],
       [
        "Feb 13, 1903",
-       "Asked to speak. Declined."
+       "The Printers' Society, 13"
       ],
       [
        "June 13, 1904",
-       "Napkin never recovered."
+       "M. Teyssier, 13. New napkin needed"
       ],
       [
        "Jan 13, 1906",
-       "Guest no. 6 cried on him."
+       "Mme Salvat, 13"
       ],
       [
        "Mar 13, 1908",
-       "Won at cards. We don't know what."
+       "Card club, 13"
       ]
      ],
      "points": 27
@@ -93,69 +93,30 @@
      "columns": [
       [
        "Jan 28, 1910",
-       "Flood. Dined on the second floor."
+       "Flood. Private dinner moved upstairs, 13"
       ],
       [
        "Nov 11, 1918",
-       "Danced with. Did not lead."
+       "Armistice supper, 13"
       ],
       [
        "Apr 13, 1923",
-       "Asked for by name."
+       "M. Portal, 13"
       ],
       [
        "Aug 13, 1926",
-       "Left early."
+       "Garden party, 13"
       ],
       [
        "Aug 14, 1926",
-       "Found in the garden, by the fish."
+       "Left in the garden overnight. Base revarnished"
       ],
       [
        "Nov 13, 1931",
-       "Thirteen came. He made fourteen."
+       "Society of Reasonable Persons, 13"
       ]
      ],
      "points": 27
-    }
-   ],
-   [
-    {
-     "title": "Since",
-     "points": 40
-    },
-    {
-     "line": true
-    },
-    {
-     "columns": [
-      [
-       "Every night",
-       "Thirteen covers. Thirteen regrets."
-      ],
-      [
-       "Every night",
-       "He is asked to the table."
-      ],
-      [
-       "Every night",
-       "The plate comes back clean."
-      ]
-     ],
-     "points": 28
-    },
-    {
-     "gap": 24
-    },
-    {
-     "hand": "He is due for a new napkin."
-    },
-    {
-     "gap": 10
-    },
-    {
-     "hand": "Tonight:",
-     "points": 54
     }
    ]
   ]
@@ -183,26 +144,26 @@
      "points": 32
     },
     {
-     "text": "Annual dinner against superstition. Thirteen covers, by request.",
+     "text": "Annual dinner. Thirteen covers, by request. Eight o'clock.",
      "center": true,
      "points": 30
     },
     {
-     "small": "Peacock feathers on the wall. Knives crossed. Salt within reach of the elbow. Eight o'clock.",
+     "small": "Peacock feathers on the wall and crossed knives at each place, as the Society asks.",
      "center": true
     },
     {
      "gap": 16
     },
     {
-     "hand": "All thirteen have sent regrets. The cards give the reasons. Lay for them all the same.",
+     "hand": "Twelve have sent regrets. Their answers are on the backs of the cards. Lay for thirteen, and seat M. Quatorze.",
      "points": 44
     }
    ]
   ]
  },
  "letter": {
-  "name": "a letter, never sent",
+  "name": "a letter",
   "style": "letter",
   "size": [
    0.15,
@@ -212,39 +173,29 @@
   "pages": [
    [
     {
-     "hand": "My dear,",
+     "hand": "Dear Henri,",
      "points": 54
     },
     {
-     "hand": "You will say that nobody writes letters at table. I have the room to myself. They laid for two, and lit the candle.",
+     "hand": "They laid the table for two, as you asked. It is half past nine, and I am going home.",
      "points": 44
     },
     {
-     "hand": "I tried the ring on the mirror. It cut very well. I am sorry I doubted it. It was never the stone I ought to have tested.",
+     "hand": "I tried the ring on the mirror. It cut the glass, so the stone is real, and I am sorry that I doubted it.",
      "points": 44
     }
    ],
    [
     {
-     "hand": "If you come at eight, I will be here. If you come at nine, I will be here, and cross.",
-     "points": 44
-    },
-    {
-     "hand": "If nobody comes, I have decided to be charmed by him.",
+     "hand": "I can't marry you. I have left the ring in the dish under the mirror.",
      "points": 44
     },
     {
      "gap": 14
     },
     {
-     "hand": "Your Louise",
+     "hand": "Louise",
      "points": 54
-    },
-    {
-     "gap": 20
-    },
-    {
-     "small": "On the back, in another hand: He was charming."
     }
    ]
   ]
@@ -325,19 +276,19 @@
      "points": 29
     },
     {
-     "text": "2.  Two spoons of coffee above. Three for poets.",
+     "text": "2.  Put two spoons of coffee in the upper one.",
      "points": 29
     },
     {
-     "text": "3.  Light the lamp. Wait. The water climbs by itself.",
+     "text": "3.  Light the lamp, and wait for the water to rise.",
      "points": 29
     },
     {
-     "text": "4.  When it is up, stir.",
+     "text": "4.  When it has risen, stir.",
      "points": 29
     },
     {
-     "text": "5.  Put the lamp out. Don't touch anything. This is the good part.",
+     "text": "5.  Put the lamp out, and wait for the coffee to come down.",
      "points": 29
     },
     {

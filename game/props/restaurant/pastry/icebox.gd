@@ -23,12 +23,12 @@ func _ready() -> void:
 			_show(), hinge))
 	_inside.append(handle("Touch the ice", Vector3(0.6, 0.32, 0.4), Vector3(0, 1.16, -0.02), func(_player: Player) -> void:
 		sound("ice_drop", Vector3(0, 1.1, 0.1), -10.0)
-		Captions.say(self, ["Cold enough to be interesting.", "It has not melted since the spring.", "Somebody has tried it with a thumb."].pick_random())))
+		Captions.say(self, "The block of ice keeps the shelves below it cold.")))
 	_inside.append(handle("Taste the cream", Vector3(0.4, 0.28, 0.3), Vector3(0.18, 0.66, -0.03), func(_player: Player) -> void:
 		sound("penthouse_sip", Vector3(0.18, 0.7, 0.1), -10.0)
-		Captions.say(self, ["Cream. A whole field of it.", "Bettine counts the spoons, not the cream."].pick_random())))
+		Captions.say(self, "The cream is fresh.")))
 	_inside.append(handle("Count the eggs", Vector3(0.7, 0.2, 0.4), Vector3(0, 0.2, 0.02), func(_player: Player) -> void:
-		Captions.say(self, "Nine. There will be nine tomorrow.")))
+		Captions.say(self, "There are nine eggs.")))
 	Blocks.light_from_probes(self)
 	_show(true)
 

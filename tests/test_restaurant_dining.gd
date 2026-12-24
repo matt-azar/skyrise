@@ -23,7 +23,7 @@ func test_restaurant_dining_table_is_laid_by_ruler() -> void:
 	# A course can be served there now.
 	Hands.of(game.player).take(RestDish.held("sole", 0.9))
 	await get_tree().create_timer(0.8).timeout
-	await reach(table, Vector3(0, 0, 0.95), find(table.place, "A place"), "the laid place")
+	await reach(table, Vector3(0, 0, 0.95), find(table.place, "Set a dish"), "the laid place")
 	check(table.place.is_full(), "nothing was set down")
 
 
@@ -152,14 +152,14 @@ func test_restaurant_dining_lectern_orders_and_marks() -> void:
 	restaurant().news.connect(func(what: StringName, about: Dictionary) -> void:
 		if what == &"ticket":
 			tickets.append(String(about.course)))
-	await reach(lectern, Vector3(0, 0, 0.8), find(lectern, "Sole"), "the sole on the menu")
+	await reach(lectern, Vector3(0, 0, 0.8), find(lectern, "Order the sole"), "the sole on the menu")
 	equal(tickets, ["sole"] as Array[String], "tickets sent")
 	check(not lectern.is_marked("sole"), "marked before it was served")
 	restaurant().serve("sole", 0.7)
 	check(lectern.is_marked("sole"), "not marked after it was served")
-	restaurant().memory["menu"] = {"title": "Supper for Nobody", "motto": "Quietly"}
+	restaurant().memory["menu"] = {"title": "Winter Menu", "motto": "Dinner"}
 	restaurant().tell(&"menu", {})
-	equal(lectern._title.text, "Supper for Nobody", "title on the lectern")
+	equal(lectern._title.text, "Winter Menu", "title on the lectern")
 	var kept: Variant = JSON.parse_string(JSON.stringify(lectern.capture()))
 	lectern.restore([])
 	lectern.restore(kept)

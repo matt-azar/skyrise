@@ -45,10 +45,7 @@ func _ready() -> void:
 	sheet.material = haze
 	_smoke.draw_pass_1 = sheet
 	add_child(_smoke)
-	_handle = handle("", Vector3(0.15, 0.08, 0.15), Vector3(0, 0.04, 0), func(_player: Player) -> void:
-		if not is_lit:
-			Captions.say(self, "Out.")
-			return
+	_handle = handle("Stub out the cigarette", Vector3(0.15, 0.08, 0.15), Vector3(0, 0.04, 0), func(_player: Player) -> void:
 		is_lit = false
 		sound("hotel_snuff", Vector3.ZERO, -16.0)
 		_show())
@@ -70,7 +67,7 @@ func _puff() -> GradientTexture2D:
 func _show() -> void:
 	_ember.visible = is_lit
 	_smoke.emitting = is_lit
-	_handle.prompt = "Stub out the cigarette" if is_lit else "Look at the ashtray"
+	_handle.collision_layer = Interactable.LAYER if is_lit else 0
 
 
 func capture() -> Variant:

@@ -30,9 +30,7 @@ func _ready() -> void:
 	handle("Turn the crank", Vector3(0.28, 0.16, 0.26), Vector3(0, 0.27, 0), func(_player: Player) -> void: _turn())
 	_pull = handle("", Vector3(0.16, 0.12, 0.1), Vector3(0, 0.07, 0.1), func(_player: Player) -> void:
 		_slide(not open)
-		sound("drawer_open" if open else "drawer_close", Vector3(0, 0.05, 0.1), -14.0, 1.4)
-		if open:
-			Captions.say(self, "Empty, and smelling of every morning since 1900." if ground == 0 else "Ground as fine as Odile likes it."))
+		sound("drawer_open" if open else "drawer_close", Vector3(0, 0.05, 0.1), -14.0, 1.4))
 	Blocks.light_from_probes(self)
 	_slide(false, true)
 
@@ -61,7 +59,7 @@ func _turn() -> void:
 	if _turning:
 		return
 	if ground >= FULL:
-		Captions.say(self, "The drawer is full. You tip it in the tin and start over.")
+		Captions.say(self, "The drawer was full. You empty it into the tin.")
 		ground = 0
 		_slide(open, true)
 		return

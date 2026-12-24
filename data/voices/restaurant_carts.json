@@ -1,10 +1,10 @@
 {
   "lines": {
-    "duck": { "voice": "bf_isabella", "effect": "phone", "text": "Kitchen. The duck is under the silver. It is hot. Do not let it stop being hot." },
-    "press": { "voice": "bf_isabella", "effect": "phone", "text": "Turn it until it argues. Then turn it a little more." },
-    "sauce": { "voice": "bf_isabella", "effect": "phone", "text": "Watch the bubbles, not the clock. When they are slow, you are done." },
-    "burning": { "voice": "bf_isabella", "effect": "phone", "text": "I can smell that from here. Take it off the flame." },
-    "eaten": { "voice": "bf_isabella", "effect": "phone", "text": "The plate came back clean. Good. Is the next one hot?" },
-    "nobody": { "voice": "bf_isabella", "effect": "phone", "text": "It is for table one. Send it hot." }
+    "duck": { "voice": "bf_isabella", "effect": "phone", "text": "The next duck is under the silver cover. Lift off the breasts first." },
+    "press": { "voice": "bf_isabella", "effect": "phone", "text": "Put the carcass in the press. Turn the wheel until it stops." },
+    "sauce": { "voice": "bf_isabella", "effect": "phone", "text": "Stir the sauce until it coats the spoon. Add one or two measures of cognac." },
+    "burning": { "voice": "bf_isabella", "effect": "phone", "text": "The sauce is burning. Take it off the flame." },
+    "eaten": { "voice": "bf_isabella", "effect": "phone", "text": "The duck was good. There is another one ready." },
+    "nobody": { "voice": "bf_isabella", "effect": "phone", "text": "The next duck is for table seven. Send it hot." }
   }
 }

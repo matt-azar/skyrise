@@ -336,28 +336,28 @@ func press(id: String) -> void:
 			_light_lamp(not lit)
 		"jug":
 			if high > 0.02 or _ready_to_pour:
-				_say("The globes are busy. Finish this pot first, or empty it.")
+				_say("Finish this pot or empty it first.")
 			elif low >= 1.0:
-				_say("That is enough for two.")
+				_say("The lower globe is full.")
 			else:
 				_busy = "jug"
 		"tin":
 			if _ready_to_pour:
-				_say("This pot is made. Pour it.")
+				_say("The coffee is ready to pour.")
 			elif spoons >= MOST:
-				_say("Three is for poets. Nobody takes four.")
+				_say("Three spoons is the most it takes.")
 			else:
 				_add_spoon()
 		"spoon":
 			if high < 0.15:
-				_say("Wait until the water is up.")
+				_say("Wait until the water has risen.")
 			else:
 				_busy = "spoon"
 		"cup":
 			if _ready_to_pour:
 				_serve()
 			elif lit and high > 0.5:
-				_say("Put the lamp out, and it will come down by itself.")
+				_say("Put the lamp out, and the coffee will come down.")
 			else:
 				_say("There is no coffee yet.")
 		"slops":
@@ -374,10 +374,10 @@ func _say(text: String) -> void:
 
 func _light_lamp(now: bool) -> void:
 	if now and low <= LEFT and high < 0.02:
-		_say("The globe would rather have water in it first.")
+		_say("Fill the lower globe with water first.")
 		return
 	if now and _ready_to_pour:
-		_say("It is made. Boiling it again would hurt its feelings.")
+		_say("The coffee is already made.")
 		return
 	lit = now
 	sound("hotel_match" if now else "hotel_snuff", LOW, -10.0)
@@ -421,18 +421,18 @@ func quality() -> float:
 
 func _verdict() -> String:
 	if spoons == 0:
-		return "Hot water, beautifully made."
+		return "This is only hot water."
 	if brewed > 3.2:
-		return "Strong enough to hold an opinion. It was up there a long time."
+		return "The coffee is bitter. It brewed too long."
 	if quality() > 0.88:
-		return "Clear, dark and round. Nobody has ever made it better."
+		return "The coffee is excellent."
 	if spoons == 1:
-		return "Polite coffee. A second spoon would have introduced it."
+		return "The coffee is weak. It needed two spoons."
 	if stirred < 0.5:
-		return "Good, in places. It wanted stirring."
+		return "The coffee is uneven. It needed stirring."
 	if brewed < 0.8:
-		return "It came down too soon. It still has things to say."
-	return "Good coffee. The palms seem to approve."
+		return "The coffee is thin. It came down too soon."
+	return "The coffee is good."
 
 
 func _serve() -> void:
@@ -442,7 +442,7 @@ func _serve() -> void:
 	var good := quality()
 	cups += 1
 	low = maxf(low - 0.5, 0.0)
-	if low < 0.2: # Two cups to a pot. Somebody rinses it.
+	if low < 0.2: # Two cups to a pot. Then it is empty.
 		_empty()
 	_show()
 	sound("greenhouse_tea_pour", Vector3(0.34, TOP, 0.05), -10.0)
@@ -464,7 +464,6 @@ static func cup_held(color: Color, verdict: String) -> Held:
 	held.on_use = func(player: Player) -> void:
 		var left := int(held.data.left) - 1
 		if left < 0:
-			Captions.say(held, "Empty. The grounds, if there were any, would say something kind.")
 			return
 		held.data["left"] = left
 		Sounds.play(held, "greenhouse_sip", Vector3.ZERO, -8.0)
@@ -604,7 +603,7 @@ func _guide() -> void:
 	if _ready_to_pour:
 		now = "It is ready. Pour it into the cup.   [Q]  Step back"
 	elif _drawing:
-		now = "Watch.   [Q]  Step back"
+		now = "The coffee is coming down.   [Q]  Step back"
 	elif low + high < 0.3:
 		now = "Hold the jug to fill the lower globe.   [Q]  Step back"
 	elif spoons == 0:

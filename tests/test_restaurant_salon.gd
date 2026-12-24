@@ -53,7 +53,7 @@ func test_restaurant_salon_glasses_are_tuned_and_play() -> void:
 	var station := harp.get_node(^"Station") as PropStation
 	await reach(harp, Vector3(0, 0, 1.0), station, "the glasses")
 	await wait_until(func() -> bool: return station.in_use(), 2.0, "sitting at the glasses")
-	check(not harp.is_true(2) and not harp.is_true(5), "nobody drank from the glasses")
+	check(not harp.is_true(2) and not harp.is_true(5), "the glasses are in tune already")
 	for i: int in [2, 5]:
 		var key_down := InputEventKey.new()
 		key_down.physical_keycode = (KEY_1 + i) as Key
@@ -85,31 +85,33 @@ func test_restaurant_salon_cat_is_the_fourteenth_guest() -> void:
 	var cat := await enter("SalonCat") as RestSalonCat
 	var chair := await enter("SalonFourteenth") as RestSalonFourteenth
 	await wait_until(func() -> bool: return chair.cat != null, 5.0, "the chair to know its guest")
-	cat.restore({"place": "spot", "spot": 0})
+	cat.restore({"place": "spot"})
 	await go(18.2, 1.95)
 	await use(find(cat, "Carry"), "the cat")
 	check(Hands.has(cat, "salon_cat"), "the cat is not in the player's arms")
 	await go(19.45, 3.35)
-	await use(find(chair, "The fourteenth chair"), "the chair")
+	await use(chair._chair, "the chair")
 	check(cat.is_at_table(), "the cat was not seated")
 	equal(Hands.of(game.player).item, null, "in hand after seating the cat")
-	equal(chair.eaten, 0, "the sardine before anybody looks away")
-	await go(16.0, 9.0) # Another room. Nobody is looking.
-	await look_at_point(game.player.global_position + Vector3(0, 1.6, 5))
-	await wait_until(func() -> bool: return chair.eaten == 2, 40.0, "the cat to eat")
+	check(not chair.is_served, "the plate is full before it was served")
+	var sideboard := await enter("SalonSideboard") as RestSalonSideboard
+	sideboard.slide(2, true)
+	find(sideboard, "Take a sardine").use(game.player)
+	await wait_until(func() -> bool: return chair._plate.prompt == "Serve the sardine", 3.0, "the plate to be offered")
+	chair._plate.use(game.player)
+	check(chair.is_served and bool(saved(chair).served), "the sardine was not served")
 	check(saved(cat).place == "table", "the cat's place is not saved")
 	cat.restore({"place": "held"})
 	equal(cat.place, "spot", "a carried cat after a reload")
 
 
-func test_restaurant_salon_table_has_thirteen_reasons() -> void:
+func test_restaurant_salon_table_has_thirteen_cards() -> void:
 	var table := await enter("SalonTable") as RestSalonTable
 	await go(15.0, 5.0)
 	var card := find(table, "Read the card: M. Personne")
 	card.use(game.player)
-	check(Captions.showing(table).begins_with("No regrets"), "M. Personne sent an excuse")
+	check(Captions.showing(table).begins_with("Has accepted"), "M. Personne has not accepted")
 	equal(table.find_children("*", "Interactable", true, false).filter(func(node: Node) -> bool: return (node as Interactable).prompt.begins_with("Read the card")).size(), 13, "cards")
-	equal((saved(table).read as Array).size(), 1, "cards read")
 	var place := table.get_node(^"Place") as RestPlace
 	Hands.of(game.player).take(RestDish.held("sole", 0.9))
 	await go(13.2, 4.6)
@@ -162,18 +164,10 @@ func test_restaurant_salon_nightingale_and_garden() -> void:
 	await wait_until(func() -> bool: return bird.singing, 3.0, "the song")
 	await wait_until(func() -> bool: return not bird.singing, 25.0, "the end of the song")
 	bird.open_door(true)
-	await go(14.0, 4.9)
-	await wait_until(func() -> bool: return bird.outside, 20.0, "the bird to get out")
-	check(bool(saved(bird).outside), "the open cage is not saved")
+	check(bool(saved(bird).door), "the open cage is not saved")
 	var fountain := await enter("SalonFountain") as RestSalonFountain
 	await stand(fountain, Vector3(0, 0, 1.6))
-	var fish := fountain.get("_fish") as Node3D
 	await wait_until(func() -> bool: return fountain.is_processing(), 3.0, "the fish to wake")
-	for i: int in 40:
-		await look_at_point(fish.global_position)
-	check(not fountain.fish_is_there(), "the goldfish let itself be looked at")
-	await look_at_point(fountain.to_global(Vector3(0, 1.6, 6)))
-	await wait_until(func() -> bool: return fountain.fish_is_there(), 5.0, "the goldfish")
 	find(fountain, "Stop the fountain").use(game.player)
 	check(not fountain.running and not bool(saved(fountain).running), "the fountain still runs")
 

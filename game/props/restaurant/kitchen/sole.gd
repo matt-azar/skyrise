@@ -1,8 +1,8 @@
 class_name RestKitchenSole
 extends RestKitchenWork
 ## Sole meunière, on the right of the great range. Quick where the consommé is slow: rub
-## the fish in flour, listen for the butter to stop singing, baste, and turn it once with
-## one flick. A stew of small timings, none of which can go badly wrong.
+## the fish in flour, listen for the butter to go quiet, baste, and turn it once with one
+## flick. None of the timings can go badly wrong.
 
 const PAN := Vector3(1.35, 0.94, 0.34)
 const TRAY := Vector3(2.2, 0.902, 0.34)
@@ -22,7 +22,7 @@ const FLICK := 22.0
 ## flour, butter, first (side), second (side), dress or done.
 var stage := "flour"
 var floured := 0.0
-## How brown the butter is: 1 is hazelnut, 1.5 is a pity. Below 0 the pan is empty.
+## How brown the butter is: 1 is hazelnut, 1.5 is burned. Below 0 the pan is empty.
 var brown := -1.0
 ## The same, when the fish went in.
 var laid_at := 0.0
@@ -194,7 +194,7 @@ func _guide() -> void:
 		"butter": "Butter in the pan.  When the foam falls and it goes quiet, lay in the fish",
 		"first": "Click the pan to baste.  When the edge is golden, hold and flick up, or [W], to turn it",
 		"second": "Baste again.  Then lift it onto the plate",
-		"dress": "Lemon, parsley, and out",
+		"dress": "Add lemon and parsley.  Then click the plate to send it out",
 	}[stage]
 	if text != _told:
 		_told = text
@@ -235,7 +235,6 @@ func _click(id: String) -> void:
 			brown = -1.0
 			_lump.scale = Vector3.ONE
 			_lump.position = BUTTER + Vector3(0, 0.014, 0)
-			Captions.say(self, "Out it goes. There is more butter. There is always more butter.")
 		"fish":
 			if stage == "butter":
 				_lay()
@@ -283,7 +282,7 @@ func _lay() -> void:
 	_fish.rotation.x = 0.0 # It has been all the way round.
 	_fly(PAN + Vector3(0, 0.017, 0), 0.0, 0.5)
 	sound("restaurant_kitchen_baste", PAN, -4.0)
-	Captions.say(self, "Hazelnuts. Now." if absf(brown - 0.93) < 0.17 else "The foam was still singing. It will sing a little less." if brown < 0.76 else "The butter was past its best moment. So are most things.")
+	Captions.say(self, "The butter was just right." if absf(brown - 0.93) < 0.17 else "The butter was not brown yet." if brown < 0.76 else "The butter was too dark.")
 	_guide()
 
 
@@ -313,7 +312,7 @@ func turn_over() -> void:
 	hop.tween_property(_pan, "rotation:x", -0.22, 0.12)
 	hop.tween_property(_pan, "rotation:x", 0.0, 0.25)
 	_fly(PAN + Vector3(0, 0.017, 0), PI, 0.46, 0.3)
-	Captions.say(self, "Golden, right to the frill." if absf(cooked[0] - 1.0) < 0.23 else "Pale. It was in a hurry, or you were." if cooked[0] < 1.0 else "Brown. We will serve it the other way up.")
+	Captions.say(self, "This side is golden." if absf(cooked[0] - 1.0) < 0.23 else "This side is still pale." if cooked[0] < 1.0 else "This side is too dark.")
 	_guide()
 
 
@@ -333,7 +332,7 @@ func _take() -> void:
 	if good > 0.85:
 		_voice.speak("restaurant_kitchen/golden")
 	else:
-		Captions.say(self, "It is a good fish. It forgives you." if good > 0.55 else "It is a fish. That much is sure.")
+		Captions.say(self, "The sole is good, but not evenly cooked." if good > 0.55 else "The sole is badly cooked, but it can still be served.")
 	var made := RestDish.held("sole", good, {"lemon": lemon, "parsley": parsley, "done": cooked[0]})
 	reset()
 	Hands.of(player).take(made)
@@ -383,7 +382,7 @@ func _work(delta: float) -> void:
 		if before < 1.45 and brown >= 1.45 and stage == "butter":
 			_voice.speak("restaurant_kitchen/black")
 		if before < QUIET + 0.05 and brown >= QUIET + 0.05 and stage == "butter":
-			Captions.say(self, "It has gone quiet.")
+			Captions.say(self, "The butter has gone quiet. Lay in the fish.")
 	if not _flying and stage in ["first", "second"]:
 		var side := 0 if stage == "first" else 1
 		cooked[side] = minf(cooked[side] + delta / COOKS_IN, 2.0)
@@ -407,7 +406,6 @@ func _do_flour(_delta: float) -> void:
 		_fly(TRAY + Vector3(0, 0.022, 0), TAU, 0.45, 0.16)
 		stage = "butter"
 		sound("hotel_wipe", TRAY, -16.0, 1.4)
-		Captions.say(self, "Shaken off. Now the butter.")
 
 
 func _show() -> void:

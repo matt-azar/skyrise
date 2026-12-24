@@ -9,7 +9,7 @@ const MAP := Rect2(-0.42, 1.03, 0.84, 0.84) ## On the wall behind, from its lowe
 const MAP_Z := -0.335
 const AT_NOSE := Vector3(-0.3, 1.27, 0.42)
 const HINT := "[A] [D]  Glass      [1] Look   [2] Swirl   [3] Smell   [4] Taste      [W] [S]  Region      [Space] or click  Pin it there      [Esc]  Leave"
-const DONE := "[Space]  Another five, please      [Esc]  Leave"
+const DONE := "[Space]  Taste another five      [Esc]  Leave"
 
 var mix_number := 0
 var mix: Array[int] = [] ## Which wines, by their place in the data.
@@ -105,7 +105,7 @@ func _ready() -> void:
 	rounded(Vector3(0.3, 0.38, 0.02), 0.006, Vector3.ZERO, "rest_wood_loose", _diploma)
 	box(Vector3(0.25, 0.33, 0.004), Vector3(0, 0, 0.0105), "#f0e6cc r0.9", _diploma)
 	words("Certificate", 0.042, Vector3(0, 0.1, 0.0135), Color("14565c"), "script", _diploma)
-	words("Five of five.\nThe bearer has met\nthe whole family\nand was polite.", 0.021, Vector3(0, 0.005, 0.0135), Color("2a2018"), "serif", _diploma)
+	words("Blind tasting\nFive wines of five\nplaced correctly", 0.021, Vector3(0, 0.005, 0.0135), Color("2a2018"), "serif", _diploma)
 	words("L. Faure", 0.034, Vector3(0.03, -0.11, 0.0135), Color("25356b"), "hand", _diploma)
 	_station = station("Taste five wines blind", HINT, Vector3(1.4, 0.7, 0.5), Vector3(0, 1.1, 0.1), Vector3(0.0, 1.5, 1.05), Vector3(0.0, 1.24, -0.2))
 	_station.wants_mouse = true
@@ -308,7 +308,7 @@ func look_closer(step: int) -> void:
 			_tween.tween_method(func(t: float) -> void:
 				glass.position = AT_NOSE + Vector3(cos(t) * 0.022, -0.1, sin(t) * 0.022)
 				glass.rotation = Vector3(sin(t) * 0.12, 0, -cos(t) * 0.12), 0.0, TAU * 3.0, 1.25)
-			_tween.tween_callback(func() -> void: Captions.say(self, "It wakes up."))
+			_tween.tween_callback(func() -> void: Captions.say(self, "The smell of the wine is stronger now."))
 		2:
 			_tween.tween_property(glass, ^"rotation:x", 0.35, 0.25)
 			_tween.tween_callback(sound.bind("deep_puff", AT_NOSE, -22.0, 1.4))
@@ -316,7 +316,7 @@ func look_closer(step: int) -> void:
 			var awake := known[selected] & 2 != 0
 			for i: int in 3:
 				var word := _scent[i]
-				word.text = words_[i] if i < 2 or awake else "something asleep"
+				word.text = words_[i] if i < 2 or awake else "swirl for more"
 				_tween.tween_property(word, ^"modulate:a", 1.0, 0.3)
 				_tween.parallel().tween_property(word, ^"outline_modulate:a", 0.85, 0.3)
 			_tween.tween_interval(1.2)
@@ -340,7 +340,7 @@ func pin() -> void:
 		return
 	placed[selected] = region
 	sound("rome_tiring_tick", spot(region), -8.0, 0.8)
-	Captions.say(self, "Number %d, from %s." % [selected + 1, _regions()[region].name])
+	Captions.say(self, "Glass %d is pinned on %s." % [selected + 1, _regions()[region].name])
 	if not placed.has(-1):
 		_reveal()
 		return
@@ -395,11 +395,11 @@ func _certificate() -> Held:
 	paper.material = Blocks.material("#f0e6cc r0.9")
 	RestCellarThings.meshed(sheet, paper)
 	words("Certificate", 0.036, Vector3(0, 0.09, 0.002), Color("14565c"), "script", sheet)
-	words("Five of five.\nThe bearer has met\nthe whole family\nand was polite.", 0.018, Vector3(0, 0.01, 0.002), Color("2a2018"), "serif", sheet)
+	words("Blind tasting\nFive wines of five\nplaced correctly", 0.018, Vector3(0, 0.01, 0.002), Color("2a2018"), "serif", sheet)
 	words("L. Faure", 0.028, Vector3(0.03, -0.09, 0.002), Color("25356b"), "hand", sheet)
 	held.pose = Transform3D(Basis(Vector3.RIGHT, 1.25), Vector3(0.18, -0.2, -0.45))
 	held.verb = "Read it"
-	held.on_use = func(_by: Player) -> void: Captions.say(held, "“The bearer has met the whole family and was polite.” It is signed twice, in case.")
+	held.on_use = func(_by: Player) -> void: Captions.say(held, "The certificate is for placing five wines of five correctly.")
 	return held
 
 

@@ -1,7 +1,6 @@
 class_name RestPastryShelf
 extends Prop
-## Two glass shelves for finished sugar. Whatever is set here stays, night after night.
-## The swan was here first.
+## Two glass shelves for finished sugar. Whatever is set here stays.
 
 const SPOTS := 8
 
@@ -47,7 +46,7 @@ func _use(player: Player, i: int) -> void:
 	var carried := hands.item
 	if there.is_empty():
 		if carried == null or carried.id != &"sugar_piece":
-			Captions.say(self, "Room for something made of sugar.")
+			Captions.say(self, "You can put a finished sugar piece here.")
 			return
 		pieces[i] = carried.data.duplicate(true)
 		hands.discard()
@@ -69,7 +68,7 @@ func _show() -> void:
 			_drawn[i].queue_free()
 			_drawn[i] = null
 		var there: Dictionary = pieces[i]
-		_handles[i].prompt = "Glass shelf" if there.is_empty() else "Take the " + String(RestPastryShowpiece.NAMES[there.kind]).to_lower()
+		_handles[i].prompt = "Look at the glass shelf" if there.is_empty() else "Take the " + String(RestPastryShowpiece.NAMES[there.kind]).to_lower()
 		if not there.is_empty():
 			_drawn[i] = RestPastryShowpiece.draw(self, there)
 			_drawn[i].position = _spot(i)

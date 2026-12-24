@@ -13,19 +13,19 @@ func _ready() -> void:
 	remember()
 	_glass = RestCellarGlass.new("wine")
 	add_child(_glass)
-	_handle = handle("A clean glass", Vector3(0.1, 0.19, 0.1), Vector3(0, 0.095, 0), _use)
+	_handle = handle("Fill the glass", Vector3(0.1, 0.19, 0.1), Vector3(0, 0.095, 0), _use)
 
 
 func _use(player: Player) -> void:
 	if not wine.is_empty():
 		sound("penthouse_sip", Vector3(0, 0.15, 0), -8.0)
-		Captions.say(self, "%s. It is still telling you something after it has gone." % wine)
+		Captions.say(self, "This is the %s." % wine)
 		wine = ""
 		_show()
 		return
 	var carried := Hands.of(player).item
 	if carried == null or not String(carried.id).begins_with("decanter:"):
-		Captions.say(self, "Clean, and waiting. Something should be decanted.")
+		Captions.say(self, "The glass is empty. Fill it from a decanter.")
 	elif RestCellarDecanter.pour(carried):
 		wine = String(carried.data.name)
 		color = RestCellarDecanter.color(carried)
@@ -38,7 +38,7 @@ func _use(player: Player) -> void:
 
 func _show() -> void:
 	_glass.fill(0.36 if not wine.is_empty() else 0.0, color)
-	_handle.prompt = "Drink the wine" if not wine.is_empty() else "A clean glass"
+	_handle.prompt = "Drink the wine" if not wine.is_empty() else "Fill the glass"
 
 
 func capture() -> Dictionary:

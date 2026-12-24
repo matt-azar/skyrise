@@ -1,13 +1,13 @@
 class_name RestKitchenRange
 extends Prop
-## The great range, called the piano. Six ovens open, a stock pot has been on since the
-## house opened, and there are cloths on the rail.
+## The great range, called the piano. Six ovens open, a stock pot simmers on top, and there
+## are cloths on the rail.
 
 const TOP := 0.9
 const STOCK := Vector3(-1.35, 0.935, -0.34)
 const KETTLE := Vector3(1.35, 0.935, -0.34)
 ## What each oven has in it, front row first, from the left.
-const INSIDE: Array[String] = ["Bones, roasting. They have been told it is for a good cause.", "Bread for the staff. Another hour.", "Plates, warming. All of them for one guest.", "Odile's other shoes. Dry, and at a gentle heat.", "Empty, and very hot. It is being saved for something.", "A brick in a towel. For the walk home."]
+const INSIDE: Array[String] = ["Beef bones are roasting for the stock.", "The bread for the staff is baking.", "Dinner plates are warming.", "Somebody has put a pair of wet shoes here to dry.", "This oven is empty.", "A brick is heating in a towel, to warm a bed."]
 
 var open: Array[bool] = [false, false, false, false, false, false]
 ## Everything that has gone in the stock pot tonight.
@@ -37,9 +37,9 @@ func _ready() -> void:
 	_add_kettle()
 	handle("Take a cloth", Vector3(0.32, 0.4, 0.09), Vector3(0.62, 0.68, 0.8), _take_cloth)
 	handle("Take a cloth", Vector3(0.32, 0.4, 0.09), Vector3(-0.62, 0.68, -0.8), _take_cloth)
-	handle("The hot plate", Vector3(0.6, 0.12, 0.3), Vector3(0.0, 0.97, 0.12), func(_player: Player) -> void:
+	handle("Look at the hot plate", Vector3(0.6, 0.12, 0.3), Vector3(0.0, 0.97, 0.12), func(_player: Player) -> void:
 		sound("restaurant_kitchen_baste", Vector3(0, 0.95, 0.1), -10.0, 1.3)
-		Captions.say(self, ["A drop of water dances and is gone. Four seconds. Ready.", "Hot in the middle, kind at the edge. Like most chefs."].pick_random()))
+		Captions.say(self, "The middle of the plate is for boiling, and the edge is for keeping pans warm."))
 	_glow = lamp(Vector3(0, 0.45, 1.0), Color("ff8c3a"), 0.8, 1.8)
 	_glow.hide()
 	_hum = loop("loop_restaurant_kitchen_hearth", Vector3(0, 0.8, 0), -16.0, 9.0)
@@ -164,9 +164,8 @@ func _use_stock(player: Player) -> void:
 		Hands.of(player).discard()
 		fed += 1
 		sound("hotel_slosh", STOCK, -8.0)
-		Captions.say(self, ["In they go. The pot has been on since 1900. It has opinions about carrots.", "In they go. Whatever went in first is still in there.", "In they go. The pot makes a small contented noise."][(fed - 1) % 3], 5.0)
 	else:
-		Captions.say(self, ["Veal, leek, patience. It has never been empty.", "It has never been off. They moved the pot here lit.", "You could float a cork on the smell."].pick_random())
+		Captions.say(self, "Veal stock is simmering. You can add chopped vegetables.")
 	lift.parallel().tween_property(_swirl, "rotation:y", _swirl.rotation.y + 4.0, 2.4)
 	lift.tween_property(_lid, "position", STOCK + Vector3(0, 0.345, 0), 0.4)
 	lift.parallel().tween_property(_lid, "rotation:z", 0.0, 0.4)
@@ -197,7 +196,6 @@ func _take_cloth(player: Player) -> void:
 	held.verb = "Wipe your hands"
 	held.on_use = func(_by: Player) -> void:
 		Sounds.play(held, "hotel_wipe", Vector3.ZERO, -16.0)
-		Captions.say(held, ["Clean. The cloth is less so.", "Folded in thirds, over the shoulder. Now you look as if you know."].pick_random())
 	sound("restaurant_kitchen_rub", Vector3(0.6, 0.8, 0.8), -16.0)
 	Hands.of(player).take(held)
 

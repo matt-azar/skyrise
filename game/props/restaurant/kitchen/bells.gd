@@ -1,8 +1,8 @@
 extends Prop
 ## The row of service bells. When somebody rings in one of the rooms, its bell swings.
-## Each can be set swinging by hand too, which fools nobody.
+## Each can be set swinging by hand too.
 
-const ROOMS: Array[Array] = [["dining", "SALLE"], ["bar", "BAR"], ["salon", "SALON"], ["garden", "JARDIN"], ["cloakroom", "VESTIAIRE"], ["office", "BUREAU"], ["none", "TABLE 0"]]
+const ROOMS: Array[Array] = [["dining", "SALLE"], ["bar", "BAR"], ["salon", "SALON"], ["garden", "JARDIN"], ["cloakroom", "VESTIAIRE"], ["office", "BUREAU"], ["cellar", "CAVE"]]
 
 var _bells: Array[Node3D] = []
 
@@ -18,10 +18,7 @@ func _ready() -> void:
 		part(RestKitchen.kept("spring_bell", func() -> Mesh:
 			return RestKitchen.join([[RestKitchen.bar([Vector3(0, 0, 0), Vector3(0, 0.0, 0.05), Vector3(0, -0.03, 0.07), Vector3(0, -0.05, 0.05), Vector3(0, -0.06, 0.04)], 0.0045, RestKitchen.IRON), Vector3.ZERO],
 				[RestKitchen.turned([0.05, -0.145, 0.053, -0.143, 0.034, -0.11, 0.028, -0.08, 0.012, -0.065, 0, -0.062], RestKitchen.BRASS, 18), Vector3(0, 0, 0.04)], [RestKitchen.orb(Vector3(0.018, 0.018, 0.018), RestKitchen.IRON), Vector3(0, -0.145, 0.04)]])), Vector3.ZERO, bell)
-		handle("Ring " + ("table zero" if i == 6 else "the %s bell" % ["dining room", "bar", "salon", "garden", "cloakroom", "office"][i]), Vector3(0.25, 0.34, 0.16), Vector3(x, 2.2, 0.06), func(_player: Player) -> void:
-			swing(i)
-			if i == 6:
-				Captions.say(self, "There is no table zero. It rings all the same."))
+		handle("Ring the %s bell" % ["dining room", "bar", "salon", "garden", "cloakroom", "office", "cellar"][i], Vector3(0.25, 0.34, 0.16), Vector3(x, 2.2, 0.06), func(_player: Player) -> void: swing(i))
 	FloorManager.when_complete(func() -> void:
 		var restaurant := Personne.of(self)
 		if restaurant != null:

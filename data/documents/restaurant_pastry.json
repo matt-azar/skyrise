@@ -3,87 +3,82 @@
     "name": "sign on the oven", "style": "deco", "size": [0.3, 0.2],
     "pages": [[
       { "title": "Do not open this door", "center": true, "points": 54 }, { "line": true },
-      { "text": "It is rising. Look through the window like everybody else.", "center": true, "points": 32 },
-      { "hand": "This means Lucien.   B.", "color": "e9d9a8", "center": true }
+      { "text": "A soufflé sinks when the oven is opened early. Use the window to check it.", "center": true, "points": 32 }
     ]]
   },
   "whisk": {
     "name": "recipe card", "style": "letter", "size": [0.17, 0.15],
     "pages": [[
       { "title": "Soufflé", "points": 54 },
-      { "text": "Whites in the copper bowl. Round and round until the peaks stand up. Then stop.", "points": 36 },
-      { "text": "Fold slowly. Fill. Thumb round the rim.", "points": 36 },
-      { "text": "45 seconds in the oven, not more than 80.", "points": 36 },
-      { "hand": "It hears doors.", "points": 48 }
+      { "text": "Whisk the egg whites in the copper bowl until they form stiff peaks. Then stop.", "points": 36 },
+      { "text": "Fold in the yellow base slowly. Fill the dish and run a thumb around the rim.", "points": 36 },
+      { "text": "Bake for 45 seconds, and not more than 80. Keep the door shut.", "points": 36 }
     ]]
   },
   "sugar": {
     "name": "note by the lamp", "style": "note", "size": [0.14, 0.15],
     "pages": [[
-      { "hand": "Pull, fold, pull, fold.", "points": 56 }, { "hand": "When it creaks, let it lie under the lamp.", "points": 56 },
-      { "hand": "When it shines, stop showing off and make something.", "points": 56 }, { "hand": "B.", "points": 56 }
+      { "hand": "Pull the sugar and fold it until it shines.", "points": 56 }, { "hand": "If it gets stiff, leave it under the lamp for a moment.", "points": 56 },
+      { "hand": "Bettine", "points": 56 }
     ]]
   },
   "chocolate": {
     "name": "card on the marble", "style": "letter", "size": [0.17, 0.14],
     "pages": [[
       { "title": "Chocolate", "points": 54 },
-      { "text": "Spread it, scrape it, spread it. Down to 27 degrees.", "points": 36 },
-      { "text": "Then warm it to 31 or 32, and be quick.", "points": 36 },
-      { "hand": "If it goes gray it is still chocolate. Eat the evidence.", "points": 46 }
+      { "text": "Spread it on the marble and scrape it together until it cools to 27 degrees.", "points": 36 },
+      { "text": "Warm it to 31 or 32 degrees and fill the mold at once.", "points": 36 },
+      { "text": "If it is warmer or cooler than that, it sets dull.", "points": 36 }
     ]]
   },
   "tower": {
     "name": "order slip", "style": "typed", "size": [0.15, 0.13],
     "pages": [[
       { "title": "One croquembouche", "points": 46 },
-      { "text": "For a wedding of 200. Eight rings, 36 puffs." },
-      { "text": "Date: to be confirmed." },
-      { "hand": "Practice until then.   Anselme" }
+      { "text": "Eight rings, 36 puffs, with spun sugar." },
+      { "text": "For the Lemoine wedding, Saturday at noon." },
+      { "hand": "Anselme" }
     ]]
   },
   "plates": {
     "name": "note on the dresser", "style": "note", "size": [0.15, 0.16],
     "pages": [[
-      { "hand": "Table one had the soufflé again.", "points": 54 }, { "hand": "Not a crumb left.", "points": 54 },
-      { "hand": "He folded the napkin into a swan. I made one back, in sugar. It is on the shelf.", "points": 54 }
+      { "hand": "Soufflés for tonight:", "points": 54 }, { "hand": "Table 4, two, cherry.", "points": 54 },
+      { "hand": "Table 7, one, orange. M. Personne.", "points": 54 }, { "hand": "Table 11, three, orange.", "points": 54 }
     ]]
   },
   "seven": {
     "name": "card by the cake", "style": "letter", "size": [0.15, 0.13],
     "pages": [[
       { "title": "Table 7", "points": 60 },
-      { "text": "Birthday. No name was given.", "points": 40 },
-      { "text": "Nor how old.", "points": 40 },
-      { "hand": "Seven candles, then.   B.", "points": 50 }
+      { "text": "Birthday cake with seven candles, to be served after the cheese.", "points": 40 },
+      { "text": "Ask Anselme for the name.", "points": 40 }
     ]]
   },
   "book": {
     "name": "Bettine's recipe book", "style": "letter", "size": [0.18, 0.24],
     "pages": [[
       { "title": "Bettine", "center": true, "points": 80 }, { "line": true },
-      { "text": "Things that work, and things that worked once.", "center": true }, { "gap": 30 },
-      { "hand": "Please do not lick the pages.", "center": true }
+      { "text": "Pastry recipes", "center": true }
     ], [
       { "title": "Pulled sugar" },
-      { "text": "A rose is eight petals and a leaf. Pull a petal for about one second. A greedy petal is a longer one." },
-      { "text": "A swan is one neck and six feathers. The neck decides everything." },
-      { "text": "A bubble is a breath. Everybody blows one too many." }
+      { "text": "Rose: eight petals and a leaf. Pull each petal for about one second." },
+      { "text": "Swan: one neck and six feathers. Pull the neck first." },
+      { "text": "Bubble: one breath. Stop before the sugar gets thin." }
     ], [
-      { "title": "The tower" },
-      { "text": "Dip each puff for half a second. Aim for the middle. If you do not, it will lean." },
-      { "text": "Let it lean. I left one leaning to the left on Friday. On Saturday it still stood." },
-      { "hand": "We ate it on Sunday." }
+      { "title": "Croquembouche" },
+      { "text": "Bake 36 puffs and fill them with vanilla cream." },
+      { "text": "Dip each puff in caramel for half a second and set it on the cone. Aim for the middle, or the tower will lean." },
+      { "text": "Finish with spun sugar." }
     ], [
-      { "title": "Shapes" },
-      { "text": "Flour, pin, flour, pin. Five times and it is thin enough. The cutters are in the drawer under your hand." },
-      { "text": "The star is for children. The heart is for table 4. The lily is for the house." },
-      { "text": "The moon was here when I came." }
+      { "title": "Butter cookies" },
+      { "text": "Rub 200 g of butter into 300 g of flour. Add 100 g of sugar and one egg, and chill the dough." },
+      { "text": "Flour the marble and roll the dough five times. Flour it again if it sticks." },
+      { "text": "The cutters are in the left drawer of the big table." }
     ], [
-      { "title": "For M. Personne" },
-      { "text": "He never asks for anything. So:" },
-      { "text": "Orange in winter, cherry in summer. Nothing with nuts, in case." },
-      { "hand": "He left a petal on the plate. A sugar one. I will pretend that he forgot it." }
+      { "title": "Soufflé flavors" },
+      { "text": "Orange from October to April. Cherry from May to September." },
+      { "text": "Table 4 cannot have nuts." }
     ]]
   }
 }

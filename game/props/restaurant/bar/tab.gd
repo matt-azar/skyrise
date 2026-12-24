@@ -1,7 +1,7 @@
 class_name RestBarTab
 extends Prop
-## The bar's tab book. Most of it is M. Personne's: one glass a night, always paid. The
-## player's own evening is on the last page.
+## The bar's tab book: this week's guests, the regulars, and on the last page what the
+## player had.
 
 const LINES := 7
 
@@ -54,18 +54,18 @@ func refresh() -> void:
 	var poured := nights(self)
 	if poured > 0:
 		var his: Array = (pages[1] as Array).duplicate()
-		his[-1] = {"hand": "Tonight, 1 absinthe. Paid. Poured by a guest, who was kind." if poured == 1 else "%d nights, 1 absinthe each. Paid. Poured by a guest." % poured, "points": 42}
+		his[-1] = {"hand": "M. Personne, 1 absinthe. Paid." if poured == 1 else "M. Personne, %d absinthes. Paid." % poured, "points": 42}
 		pages[1] = his
 	var tonight := _list(self)
 	var page: Array = [{"title": "The guest at the bar", "center": true, "points": 54}, {"line": true}]
 	if tonight.is_empty():
-		page.append({"hand": "Nothing yet. No hurry.", "points": 44})
+		page.append({"hand": "Nothing ordered yet.", "points": 44})
 	for what: Variant in tonight.slice(maxi(tonight.size() - LINES, 0)):
 		page.append({"hand": String(what), "points": 42})
 	if tonight.size() > LINES:
 		page.append({"small": "and %d before that" % (tonight.size() - LINES), "center": true})
 	page.append({"line": true})
-	page.append({"small": "Settled. M. Personne asked that it be put with his.", "center": true})
+	page.append({"small": "On the house.", "center": true})
 	pages.append(page)
 	book.data["pages"] = pages
 	book.page = mini(book.page, pages.size() - 1)

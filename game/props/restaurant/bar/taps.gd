@@ -1,7 +1,7 @@
 extends Prop
 ## Two beer taps on a brass column. Put a glass under one, pull it, and take the glass.
 
-const KINDS: Array[Array] = [["Blond beer", "#d99a2b", "Cold, with a good collar. The barman would nod."], ["Brown beer", "#4a2210", "Malt, smoke and an armchair."]]
+const KINDS: Array[Array] = [["Blond beer", "#d99a2b", "The beer is cold and light."], ["Brown beer", "#4a2210", "The beer is dark and tastes of roasted malt."]]
 
 var filled: Array = [0.0, 0.0]
 

@@ -3,13 +3,13 @@ class_name RestPastryTreats
 
 ## Title, bites and what it is like.
 const ALL: Dictionary[String, Array] = {
-	"croissant": ["Croissant", 3, ["It shatters. It is mostly butter.", "There are crumbs on your collar.", "Gone. The crumbs will stay."]],
-	"meringue": ["Meringue", 1, ["Sweet, and then nothing at all."]],
-	"madeleine": ["Madeleine", 2, ["You nearly remember something.", "No. It has gone again."]],
-	"puff": ["Cream puff", 1, ["Caramel, crack, cream."]],
-	"cookie": ["Butter cookie", 2, ["Raw, really. Still good.", "Sand and butter."]],
-	"carrot_cake": ["Slice of carrot cake", 3, ["Nutmeg, and a real carrot.", "The icing is the point.", "That was a vegetable."]],
-	"chocolate_cake": ["Slice of strawberry cake", 3, ["Dark, and very serious.", "The strawberry forgives it.", "Only the plate would know."]],
+	"croissant": ["Croissant", 3, "The croissant is crisp and buttery."],
+	"meringue": ["Meringue", 1, "The meringue is sweet and dry."],
+	"madeleine": ["Madeleine", 2, "The madeleine tastes of butter and lemon."],
+	"puff": ["Cream puff", 1, "The puff is filled with vanilla cream."],
+	"cookie": ["Butter cookie", 2, "The cookie has not been baked, but it tastes good."],
+	"carrot_cake": ["Slice of carrot cake", 3, "The carrot cake tastes of nutmeg."],
+	"chocolate_cake": ["Slice of strawberry cake", 3, "The cake is dark chocolate with strawberries on top."],
 }
 
 
@@ -23,7 +23,8 @@ static func held(kind: String, more: Dictionary = {}) -> Held:
 	draw(made, kind, made.data)
 	made.on_use = func(player: Player) -> void:
 		var eaten := int(made.data.eaten)
-		Captions.say(made, (facts[2] as Array)[eaten])
+		if eaten == 0:
+			Captions.say(made, String(facts[2]))
 		Sounds.play(made, "crunch" if kind in ["croissant", "meringue", "cookie", "puff"] else "bite", Vector3.ZERO, -10.0)
 		made.data["eaten"] = eaten + 1
 		if eaten + 1 >= int(facts[1]):

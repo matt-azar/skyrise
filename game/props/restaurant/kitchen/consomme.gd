@@ -102,7 +102,7 @@ func _build() -> void:
 	_broth.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_surface = cylinder(0.163, 0.004, POT + Vector3(0, DEEP, 0), RestKitchen.CHINA)
 	_surface.material_override = _broth
-	for i: int in 19: # The raft: egg white, holding hands.
+	for i: int in 19: # The raft of egg white.
 		var way := i * 2.4
 		var far := 0.036 * sqrt(float(i)) * 0.98
 		var lump := part(RestKitchen.orb(Vector3(0.078, 0.018, 0.066), ["#d9d0b8 r0.8", "#cbbf9f r0.85", "#e4dcc6 r0.75"][i % 3], 10), Vector3.ZERO)
@@ -185,9 +185,9 @@ func _guide() -> void:
 	var text: String = {
 		"cold": "Pour the egg whites into the cold stock",
 		"whisk": "Hold, and move in circles to whisk",
-		"heat": "[A] [D] or drag the brass wheel: gas.  Slowly, until it just trembles",
-		"ladle": "Over the cloth, hold to pour.  Let it drain before it runs over",
-		"done": "Look for the date",
+		"heat": "[A] [D], or drag the brass wheel, to turn up the gas.  Heat it slowly until it just trembles",
+		"ladle": "Hold over the cloth to pour.  Let it drain before it runs over",
+		"done": "Look for the date on the coin.  Then send it out",
 	}[stage]
 	if text != _told:
 		_told = text
@@ -239,7 +239,7 @@ func _open_raft() -> void:
 	gas = minf(gas, 0.35)
 	sound("hotel_slosh", POT, -14.0, 1.3)
 	if clear < 0.95:
-		Captions.say(self, "A little early. It is only a little cloudy.")
+		Captions.say(self, "The broth is still a little cloudy.")
 	_guide()
 
 
@@ -291,7 +291,7 @@ func _do_whisk(delta: float) -> void:
 		stage = "heat"
 		gas = maxf(gas, 0.15)
 		sound("hotel_gas_on", POT, -10.0)
-		Captions.say(self, "Grayer than before. That is right. Now the heat, slowly.")
+		Captions.say(self, "The egg whites are mixed in. Now heat it slowly.")
 	_surface.rotation.y += delta
 
 
@@ -335,7 +335,7 @@ func _do_ladle(delta: float) -> void:
 		cloth = 0.62
 		strained += over_rim / LADLES
 		if spilled <= 0.0:
-			Captions.say(self, "That went past the cloth. Slower.")
+			Captions.say(self, "Some broth ran past the cloth. Pour more slowly.")
 			sound("hotel_splash", TUREEN, -16.0, 1.4)
 		spilled = minf(spilled + over_rim * 0.5, 0.5)
 	if strained >= 0.985:
@@ -362,7 +362,7 @@ func _finish_it() -> void:
 		if quality() > 0.85:
 			_voice.speak("restaurant_kitchen/clear")
 		else:
-			Captions.say(self, "Nineteen hundred, or nearly. It will do." if quality() > 0.55 else "There is a coin in there. You would have to take its word for it."))
+			Captions.say(self, "The broth is a little cloudy, but the date can be read." if quality() > 0.55 else "The broth is too cloudy to read the date."))
 
 
 func _take() -> void:
@@ -374,7 +374,7 @@ func _take() -> void:
 	Hands.of(player).take(made)
 
 
-## A fresh pot of cloudy stock. There is always another.
+## A fresh pot of cloudy stock.
 func reset() -> void:
 	stage = "cold"
 	for each: StringName in [&"whisked", &"gas", &"heat", &"raft", &"clear", &"rushed", &"boiled", &"spilled", &"ladled", &"cloth", &"strained"]:

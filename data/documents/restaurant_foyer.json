@@ -2,57 +2,55 @@
   "star_letter": {
     "name": "letter from the Guide", "style": "letter", "size": [0.2, 0.27],
     "pages": [[
-      { "small": "The Guide. Office of Stars, Holes and Screws.", "center": true }, { "line": true },
-      { "text": "To: Nobody" },
-      { "text": "Dear Sir," },
-      { "text": "It gives us great pleasure to award the house its third star. Our inspector has dined with you every evening since you opened, and has never found a fault he could name." },
-      { "text": "He writes that the plates came back clean." },
-      { "text": "He asks us to keep his name to ourselves." },
+      { "small": "The Guide. Office of Inspection, Paris.", "center": true }, { "line": true },
+      { "text": "To the management of Personne" },
+      { "text": "We are pleased to inform you that the house has been awarded a third star. It will appear in the next edition." },
+      { "text": "Our inspector dined with you several times this season. As is our rule, we cannot tell you the inspector's name or the dates." },
+      { "text": "The star has been fixed to your plaque." },
       { "gap": 10 },
-      { "hand": "With congratulations to whom it may concern,", "points": 40 },
-      { "small": "Two screws enclosed." }
+      { "hand": "With our congratulations,", "points": 40 },
+      { "hand": "H. Lambert, Editor", "points": 40 }
     ]]
   },
   "book": {
     "name": "reservation book", "style": "letter", "size": [0.23, 0.3],
     "pages": [[
-      { "title": "The first week", "points": 54 }, { "line": true },
-      { "hand": "Monday. M. Personne, 1. Table 7", "points": 42 },
-      { "hand": "Tuesday. M. Personne, 1. Table 7", "points": 42 },
-      { "hand": "Wednesday. M. Personne, 1. Table 7", "points": 42 },
-      { "hand": "Thursday. A party of nine. Table 10. M. Personne, 1. Table 7", "points": 42 },
-      { "hand": "Friday. M. Personne, 1. Table 7", "points": 42 },
-      { "gap": 10 },
-      { "small": "He does not telephone. He writes himself in the evening before. A."  }
+      { "title": "This week", "points": 54 }, { "line": true },
+      { "hand": "Monday. Dr. Blin, 4. Table 6", "points": 42 },
+      { "hand": "M. Personne, 1. Table 7", "points": 42 },
+      { "hand": "Tuesday. The Harrows, 2. Table 8", "points": 42 },
+      { "hand": "M. Personne, 1. Table 7", "points": 42 },
+      { "hand": "Wednesday. M. Portal, 6. Table 10", "points": 42 },
+      { "hand": "M. Personne, 1. Table 7", "points": 42 },
+      { "hand": "Thursday. Mme Brun, 2. Table 1", "points": 42 },
+      { "hand": "M. Personne, 1. Table 7", "points": 42 }
     ], [
       { "title": "Notes on guests", "points": 54 }, { "line": true },
-      { "hand": "Never ask the Colonel about Tuesday.", "points": 42 },
-      { "hand": "The parrot tips better than the Contessa.", "points": 42 },
-      { "hand": "The Lenz brothers wish each other a happy birthday through the waiter.", "points": 42 },
-      { "hand": "M. Personne: no allergies, no complaints.", "points": 42 },
-      { "gap": 10 },
-      { "small": "If he is the inspector, he is the most thorough they have ever sent." }
+      { "hand": "Colonel Poole: a wall behind his chair.", "points": 42 },
+      { "hand": "The Contessa: brings a parrot. Nuts for the parrot.", "points": 42 },
+      { "hand": "M. Thrale: soup served very hot.", "points": 42 },
+      { "hand": "Capt. Girard: no shellfish on Mondays.", "points": 42 },
+      { "hand": "M. Personne: the set dinner, a half bottle of Chablis.", "points": 42 }
     ]]
   },
   "rose_notes": {
     "name": "Madame Rose's notes", "style": "note", "paper": "e9dcbd", "ink": "3a2440", "size": [0.16, 0.22],
     "pages": [[
       { "title": "Eight without tickets", "points": 56 }, { "line": true },
-      { "text": "My numbers are all in a muddle again.", "points": 46 },
-      { "text": "Turn the rail. Match each coat to its claim. Brush it, or it goes out looking like the weather.", "points": 46 },
-      { "text": "Furs shed. Capes sulk. The diver drips.", "points": 46 }
+      { "text": "Eight coats on the rail have lost their numbers.", "points": 46 },
+      { "text": "Turn the rail and find the coat for each claim. Brush it, then give it back its number.", "points": 46 },
+      { "text": "Keep the diving suit away from the furs.", "points": 46 }
     ], [
-      { "text": "Hook 7 is taken.", "points": 52 },
-      { "text": "Number seven is kept for M. Personne.", "points": 46 },
+      { "text": "Hook 7 is kept for M. Personne.", "points": 46 },
+      { "text": "Hook 9 is for things left at the counter. Give a ticket for each.", "points": 46 },
       { "gap": 20 },
-      { "text": "Whatever you carry, I can keep it. I have kept a cello and a husband.", "points": 46 },
       { "text": "Rose", "points": 56 }
     ]]
   },
   "rose_ivy": {
     "name": "slip of paper", "style": "note", "paper": "f3ecd8", "ink": "2a4a3a", "size": [0.1, 0.12],
     "pages": [[
-      { "text": "Rose, may I leave my apron on 8? It is only damp.", "points": 62 },
+      { "text": "Rose, may I leave my apron on hook 8 until it dries?", "points": 62 },
       { "text": "Ivy", "points": 70 }
     ]]
   }

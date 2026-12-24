@@ -90,7 +90,7 @@ func roll() -> void:
 	if _busy:
 		return
 	if rolled >= ROLLS:
-		Captions.say(self, "Any thinner and you could read through it.")
+		Captions.say(self, "The dough is thin enough. The cutters are in a drawer of the big table.")
 		return
 	_busy = true
 	var sticks := flour < 0.12
@@ -105,7 +105,10 @@ func roll() -> void:
 	passes.parallel().tween_callback(_show)
 	passes.tween_property(_pin, "position", PIN, 0.35).set_trans(Tween.TRANS_SINE)
 	passes.tween_callback(func() -> void: _busy = false)
-	Captions.say(self, "It sticks to the pin. Flour." if sticks else ["", "It gives a little.", "Flatter.", "It is nearly a sheet.", "Thin, and very smooth.", "Perfect. The drawer has cutters."][rolled])
+	if sticks:
+		Captions.say(self, "The dough sticks to the pin. Dust it with flour.")
+	elif rolled == ROLLS:
+		Captions.say(self, "The dough is thin enough. The cutters are in a drawer of the big table.")
 
 
 func sift() -> void:
@@ -125,7 +128,7 @@ func _use_dough(player: Player) -> void:
 	var hands := Hands.of(player)
 	if Hands.has(self, "cutter") and cuts.size() < MOST:
 		if rolled < 3:
-			Captions.say(self, "Too thick to cut. Roll it first.")
+			Captions.say(self, "The dough is too thick to cut. Roll it first.")
 			return
 		var shape := int(hands.item.data.shape)
 		cuts.append(shape)
@@ -135,7 +138,7 @@ func _use_dough(player: Player) -> void:
 		return
 	if rolled == 0 and cuts.is_empty():
 		sound("splat", CENTER, -18.0, 0.8)
-		Captions.say(self, "Cold, soft and patient.")
+		Captions.say(self, "The dough is cold and soft. Roll it before you cut it.")
 		return
 	rolled = 0
 	cuts.clear()

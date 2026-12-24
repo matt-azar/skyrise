@@ -31,12 +31,12 @@ func _ready() -> void:
 		var place := RestPlace.add_to(self, "Place%d" % (i + 1), SPOTS[i], false)
 		place.empty_prompt = "The pass"
 		place.restore({}) # It was made with another prompt.
-		place.set_down.connect(func(_data: Dictionary) -> void: Captions.say(self, "Under the lamps. Ring for it."))
+		place.set_down.connect(func(_data: Dictionary) -> void: Captions.say(self, "Ring the bell to send it out."))
 		_places.append(place)
 		_covers.append(_cloche(SPOTS[i]))
 		_covers[i].hide()
-	_add_cloche(Vector3(-1.25, TOP, 0.1), "One pea, keeping warm.", func(under: Node3D) -> void: ball(0.005, Vector3(0, 0.005, 0), "#5c9a3a r0.3", under))
-	_add_cloche(Vector3(1.25, TOP, 0.1), "Nothing, beautifully presented.", func(_under: Node3D) -> void: pass)
+	_add_cloche(Vector3(-1.25, TOP, 0.1))
+	_add_cloche(Vector3(1.25, TOP, 0.1))
 	_bell = pivot(BELL)
 	part(RestKitchen.kept("pass_bell", func() -> Mesh:
 		return RestKitchen.join([[RestKitchen.turned([0, 0, 0.045, 0, 0.045, 0.012, 0, 0.014], RestKitchen.DARK), Vector3.ZERO], [RestKitchen.turned([0.042, 0.018, 0.042, 0.022, 0.034, 0.044, 0.014, 0.056, 0, 0.058], RestKitchen.BRASS), Vector3.ZERO], [RestKitchen.turned([0, 0.056, 0.006, 0.056, 0.006, 0.066, 0.011, 0.068, 0, 0.074], RestKitchen.BRASS, 12), Vector3.ZERO]])), Vector3.ZERO, _bell)
@@ -117,7 +117,7 @@ func ring() -> void:
 	if any:
 		_voice.speak("restaurant_kitchen/rung")
 	elif not true in rung:
-		Captions.say(self, "It rings beautifully. There is nothing to fetch.")
+		Captions.say(self, "There is no dish on the pass to send out.")
 
 
 ## Takes a covered dish to its table once nobody is looking.
@@ -162,11 +162,10 @@ func _cloche(at: Vector3) -> Node3D:
 	return node
 
 
-## A cloche that is only there to be lifted.
-func _add_cloche(at: Vector3, line: String, fill: Callable) -> void:
+## A cloche over an empty plate.
+func _add_cloche(at: Vector3) -> void:
 	var under := pivot(at)
 	part(RestKitchen.kept("plate", RestKitchenSink.plate_mesh), Vector3.ZERO, under)
-	fill.call(pivot(Vector3(0, 0.01, 0), under))
 	var cover := _cloche(at + Vector3(0, 0.012, 0))
 	var use := handle("Lift the cloche", Vector3(0.32, 0.22, 0.32), at + Vector3(0, 0.11, 0), func(_player: Player) -> void: pass)
 	use.used.connect(func(_player: Player) -> void:
@@ -174,7 +173,6 @@ func _add_cloche(at: Vector3, line: String, fill: Callable) -> void:
 			return
 		use.enabled = false
 		sound("hotel_cloche", at, -10.0, 1.1)
-		Captions.say(self, line)
 		var lift := create_tween().set_trans(Tween.TRANS_SINE)
 		lift.tween_property(cover, "position", at + Vector3(0, 0.26, -0.12), 0.4)
 		lift.parallel().tween_property(cover, "rotation:x", -0.6, 0.4)
@@ -196,10 +194,10 @@ func _light(now: bool) -> void:
 
 func _read() -> void:
 	if tickets.is_empty():
-		Captions.say(self, "The rail is empty. He will think of something.")
+		Captions.say(self, "There are no orders on the rail.")
 		return
 	var names: Array = tickets.map(func(course: String) -> String: return String(Personne.COURSES[course][0]).to_lower())
-	Captions.say(self, "Table one, one cover, M. Personne: " + ", ".join(names) + ".", 5.0)
+	Captions.say(self, "Table 7, one cover, M. Personne: " + ", ".join(names) + ".", 5.0)
 
 
 func _hang() -> void:
@@ -210,7 +208,7 @@ func _hang() -> void:
 		var paper := pivot(Vector3(0.62 - i * 0.29, 1.93, -0.285))
 		paper.rotation = Vector3(0.05, PI, 0.03 * sin(i * 2.4))
 		box(Vector3(0.125, 0.19, 0.0015), Vector3(0, -0.09, 0), "#f0e8cf r0.9", paper)
-		words("TABLE 1", 0.02, Vector3(0, -0.025, 0.0014), Color("7a2a22"), "deco", paper)
+		words("TABLE 7", 0.02, Vector3(0, -0.025, 0.0014), Color("7a2a22"), "deco", paper)
 		words(TIDY[tickets[i]], 0.0215 if TIDY[tickets[i]].length() < 8 else 0.018, Vector3(0, -0.075, 0.0014), Color("1d1a18"), "typed", paper)
 		words("1 cover\nM. Personne", 0.023, Vector3(0, -0.132, 0.0014), Color("25356b"), "hand", paper).line_spacing = -14.0
 		_papers.append(paper)

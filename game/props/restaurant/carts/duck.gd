@@ -79,7 +79,7 @@ func _ready() -> void:
 	thing("wheel", "The wheel", _wheel, Vector3(0, TOP + 0.86, -0.06), Vector2(0.42, 0.13), true)
 	thing("cloche", "Silver cloche", _cloche, PLATTER + Vector3(0, 0.08, 0), Vector2(0.32, 0.2))
 	thing("bird", "Duck, roasted and rested", _bird, PLATTER + Vector3(0, 0.05, 0), Vector2(0.3, 0.14))
-	thing("carcass", "What is left of the duck", _carcass, PLATTER + Vector3(0, 0.04, 0), Vector2(0.28, 0.11))
+	thing("carcass", "Duck carcass", _carcass, PLATTER + Vector3(0, 0.04, 0), Vector2(0.28, 0.11))
 	thing("boat", "Sauceboat", _boat, BOAT + Vector3(0, 0.03, 0.02), Vector2(0.17, 0.09))
 	thing("burner", "Spirit lamp", _flame.get_parent() as Node3D, Vector3(PAN.x, TOP + 0.05, 0.08), Vector2(0.18, 0.09))
 	thing("pan", "Copper pan", _pan, PAN + Vector3(0, 0.02, 0), Vector2(0.27, 0.09)).lift = 0.13
@@ -303,11 +303,11 @@ func _action_of(which: Thing) -> String:
 		"bird":
 			return "Lift off the breasts" if step == WHOLE else ""
 		"carcass":
-			return "Into the press" if step == CARVED else ""
+			return "Put it in the press" if step == CARVED else ""
 		"wheel":
-			return "" if step != LOADED else "Hold to turn. Circle the mouse to turn faster" if pressed < 1.0 else "It will not go further"
+			return "" if step != LOADED else "Hold to turn. Circle the mouse to turn faster" if pressed < 1.0 else "The press is all the way down"
 		"boat":
-			return "" if step != LOADED else "Pour it into the pan" if juice > 0.3 else "Waiting for the juice"
+			return "" if step != LOADED else "Pour it into the pan" if juice > 0.3 else "Turn the wheel to press the juice"
 		"burner":
 			return "Put it out" if lit else "Light it"
 		"pan":
@@ -323,8 +323,8 @@ func _action_of(which: Thing) -> String:
 
 func _look_of_sauce() -> String:
 	if sauce < 0.25:
-		return "Red and thin" if lit else "Red and thin. It wants a flame"
-	return "Coloring" if sauce < 0.6 else "Browning. The bubbles slow" if sauce < 0.88 else "Dark, glossy, and coats the spoon" if sauce < 1.2 else "Nearly too far" if sauce < 1.5 else "Tar, with a nice smell"
+		return "Red and thin" if lit else "Red and thin. Light the lamp under it"
+	return "Brown and still thin" if sauce < 0.6 else "Brown, with slower bubbles" if sauce < 0.88 else "Dark and glossy. It is ready" if sauce < 1.2 else "Too thick" if sauce < 1.5 else "Burnt"
 
 
 func _press(which: Thing) -> void:
@@ -341,7 +341,7 @@ func _press(which: Thing) -> void:
 			if step == LOADED and juice > 0.3:
 				_pour_juice()
 			elif step == LOADED:
-				Captions.say(self, "Nothing in it yet. The wheel comes first.")
+				Captions.say(self, "The sauceboat is empty. Turn the wheel first.")
 		"burner":
 			lit = not lit
 			if lit:
@@ -351,7 +351,7 @@ func _press(which: Thing) -> void:
 			if step == SAUCE:
 				_add_cognac()
 			else:
-				Captions.say(self, "For the sauce. Mostly.")
+				Captions.say(self, "The cognac goes into the sauce.")
 		"dish":
 			if step == NAPPED:
 				_take()
@@ -430,7 +430,7 @@ func turn(angle: float) -> void:
 			sound("restaurant_carts_crunch" if i in [0, 1, 3] else "restaurant_carts_creak", DRUM, -5.0 - i, 1.05 - i * 0.05)
 	if before < 1.0 and pressed >= 1.0:
 		sound("restaurant_carts_creak", DRUM, -4.0, 0.75)
-		Captions.say(self, "That is all of it. The boat is full.")
+		Captions.say(self, "The sauceboat is full. Pour it into the pan.")
 	_show_press()
 
 
@@ -466,7 +466,7 @@ func _let_go(which: Thing) -> void:
 	if which.id == "spoon":
 		fly(_spoon, Transform3D(Basis.IDENTITY, SPOON), 0.3, 0.05)
 		if step == SAUCE and _stirred > 0.3:
-			Captions.say(self, "It runs off the spoon like rain." if sauce < 0.5 else "It clings to the spoon, then changes its mind." if sauce < 0.88 else "It coats the spoon. A finger leaves a line." if sauce < 1.25 else "The spoon stands up by itself.")
+			Captions.say(self, "The sauce is still thin." if sauce < 0.5 else "The sauce is nearly ready." if sauce < 0.88 else "The sauce coats the spoon. It is ready." if sauce < 1.25 else "The sauce is too thick.")
 
 
 func _pour_juice() -> void:
@@ -495,15 +495,13 @@ func _add_cognac() -> void:
 			_flaring = 1.0
 			sound("restaurant_carts_ignite", PAN, -3.0)
 		get_tree().create_timer(0.35, false).timeout.connect(func() -> void: fly(_bottle, Transform3D(Basis.IDENTITY, COGNAC), 0.5, 0.1)))
-	if not lit:
-		Captions.say(self, "It goes in quietly. Over a flame it would not.")
-	elif cognac == 3:
-		Captions.say(self, "The duck has had enough. So has the bottle.")
+	if cognac == 3:
+		Captions.say(self, "That is too much cognac.")
 
 
 func _nap() -> void:
 	if sauce < 0.2:
-		Captions.say(self, "Still only juice. Give it some fire first.")
+		Captions.say(self, "The sauce is still thin. Cook it over the lamp first.")
 		return
 	step = NAPPED
 	lit = false
@@ -519,7 +517,6 @@ func _nap() -> void:
 		fly(_spoon, Transform3D(Basis.IDENTITY, SPOON), 0.5, 0.1))
 	_look_where()
 	_point_at(find("dish"))
-	Captions.say(self, "Duck number %s. The card is written." % RestCartsDishDuck.written(number))
 
 
 func quality() -> float:

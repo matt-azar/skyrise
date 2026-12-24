@@ -97,8 +97,8 @@ func test_restaurant_cellar_decanting() -> void:
 	equal(restaurant().memory.wine.id, "vide", "the wine of the evening")
 	var glass := await enter("CellarGlass2") as RestCellarWineglass
 	await get_tree().create_timer(1.0, false).timeout # The eyes go back.
-	await reach(table, Vector3(0.2, 0, 0.95), find(glass, "A clean glass"), "the glass")
-	equal(glass.wine, "Domaine du Vide, 1904", "wine in the glass")
+	await reach(table, Vector3(0.2, 0, 0.95), find(glass, "Fill the glass"), "the glass")
+	equal(glass.wine, "Domaine du Val, 1904", "wine in the glass")
 	var state := saved(glass)
 	glass._use(game.player)
 	equal(glass.wine, "", "wine after a drink")
@@ -129,16 +129,10 @@ func test_restaurant_cellar_key_opens_the_grille() -> void:
 
 func test_restaurant_cellar_small_things() -> void:
 	var rack := await enter("CellarRack1") as RestCellarRack
-	await reach(rack, Vector3(0, 0, 1.2), find(rack, "Give them"), "the rack")
+	await reach(rack, Vector3(0, 0, 1.2), find(rack, "Turn the"), "the rack")
 	equal(rack.turns, 1, "eighths")
 	rack.riddle()
 	equal(rack.turns, 1, "eighths, asked twice in a visit")
-	var bin := await enter("CellarCountBin") as RestCellarBin
-	await reach(bin, Vector3(0, 0, 1.0), find(bin, "Count"), "the counting bin")
-	bin.add_up()
-	equal(bin.count, RestCellarBin.FIRST + 2, "bottles counted")
-	bin.restore(JSON.parse_string(JSON.stringify(bin.capture())))
-	equal(bin.count, RestCellarBin.FIRST + 2, "bottles after loading")
 	var other := await enter("CellarBin2") as RestCellarBin
 	await reach(other, Vector3(0, 0, 1.0), find(other, "Take a bottle"), "a bin")
 	check(Hands.has(other, "wine_bottle"), "no bottle in hand")
@@ -170,7 +164,7 @@ func test_restaurant_cellar_office_prints_menus() -> void:
 	await key(KEY_SPACE)
 	await wait_until(func() -> bool: return press_.printed.size() == 1 and not press_._busy, 8.0, "the card")
 	equal(heard, ["Was qe"] as Array[String], "news of a menu")
-	equal(restaurant().memory.menu.motto, "Nobody goes hungry.", "motto in every menu")
+	equal(restaurant().memory.menu.motto, "Dinner is served at eight.", "motto in every menu")
 	game.player.station.leave()
 	var state := saved(press_)
 	press_.restore(state)
@@ -213,12 +207,12 @@ func test_restaurant_cellar_office_things_work() -> void:
 
 func test_restaurant_cellar_office_has_company() -> void:
 	var said: Array[String] = []
-	for about: Array in [["CellarOfficeCookShelf", "Look through", 1.0], ["CellarOfficeCopper", "Tap", 1.0], ["CellarOfficeDominoes", "Look at the dom", 0.9], ["CellarOfficePegs", "Look at the coat", 1.1], ["CellarOfficePegs", "Look at the empty", 1.0]]:
+	for about: Array in [["CellarOfficeCookShelf", "Look through", 1.0], ["CellarOfficeCopper", "Tap", 1.0], ["CellarOfficeDominoes", "Look at the dom", 0.9], ["CellarOfficePegs", "Look at the coat", 1.1]]:
 		var prop := await enter(about[0])
 		await stand(prop, Vector3(0, -prop.position.y, about[2]))
 		await use(find(prop, about[1]), about[0])
 		said.append(about[0])
-	equal(said.size(), 5, "things to look at")
+	equal(said.size(), 4, "things to look at")
 	for name: String in ["CellarOfficeButter", "CellarOfficeClean", "CellarOfficeBrigade"]:
 		var framed := await enter(name)
 		await reach(framed, Vector3(0, -framed.position.y, 0.9), framed as Interactable if framed is Interactable else framed.find_children("*", "Interactable", true, false)[0] as Interactable, name)

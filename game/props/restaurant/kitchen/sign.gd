@@ -1,6 +1,5 @@
 extends Prop
-## Gilt words on a pane of green glass over a door, with a gas jet behind. Below it, a
-## waiter's conscience: it has something to say to whoever carries a plate through.
+## Gilt words on a pane of green glass over a door, with a gas jet behind.
 
 @export var text := "SORTIE"
 
@@ -8,7 +7,6 @@ var lit := true
 
 var _pane: MeshInstance3D
 var _use: Interactable
-var _inside := false
 
 
 func _ready() -> void:
@@ -27,7 +25,6 @@ func _ready() -> void:
 		sound("click", Vector3.ZERO, -12.0)
 		_show(not lit))
 	Blocks.light_from_probes(self)
-	RestKitchen.rest_when_far(self, 5.0)
 	_show(true)
 
 
@@ -43,16 +40,3 @@ func _show(now: bool) -> void:
 	lit = now
 	_pane.material_override = Blocks.material("#1d7a7c r0.2 g0.55" if now else "#123c40 r0.1")
 	_use.prompt = "Turn down the sign" if now else "Light the sign"
-
-
-func _process(_delta: float) -> void:
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	if player == null:
-		return
-	var at := to_local(player.global_position)
-	var near := absf(at.x) < 0.6 and at.z > 0.0 and at.z < 0.8
-	if near and not _inside:
-		var held := Hands.carried(self)
-		if held != null and String(held.id).begins_with("dish:"):
-			Captions.say(self, "With the shoulder. Never with the plate.")
-	_inside = near

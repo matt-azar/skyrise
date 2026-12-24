@@ -1,5 +1,5 @@
 extends Prop
-## The speaking tube to the chef, who is always somewhere else.
+## The speaking tube to the chef.
 
 const LINES := 5
 

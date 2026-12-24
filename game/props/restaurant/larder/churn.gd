@@ -97,7 +97,7 @@ func _heap(from: float, to: float, count: int, size: float, at: Vector3, color: 
 
 func pour(id: String) -> void:
 	if not flavor.is_empty():
-		Captions.say(self, "There is %s in it already." % flavor if frozen < 1.0 else "Finish the %s first. There are %d scoops left." % [flavor, scoops])
+		Captions.say(self, "There is %s in the can already." % flavor if frozen < 1.0 else "Finish the %s sorbet first. Scoops left: %d." % [flavor, scoops])
 		return
 	flavor = id
 	frozen = 0.0
@@ -117,7 +117,7 @@ func pour(id: String) -> void:
 
 func add_ice() -> void:
 	if iced:
-		Captions.say(self, "It is packed to the brim.")
+		Captions.say(self, "The bucket is full of ice.")
 		return
 	iced = true
 	sound("restaurant_larder_ice", TOP, -4.0)
@@ -126,10 +126,10 @@ func add_ice() -> void:
 
 func add_salt() -> void:
 	if not iced:
-		Captions.say(self, "Ice first. Salt has nothing to say to an empty bucket.")
+		Captions.say(self, "Put ice in the bucket before the salt.")
 		return
 	if salted:
-		Captions.say(self, "That is enough salt. It is colder than the sea already.")
+		Captions.say(self, "There is enough salt on the ice.")
 		return
 	salted = true
 	sound("restaurant_larder_salt", TOP, -8.0)
@@ -137,7 +137,7 @@ func add_salt() -> void:
 
 
 func _missing() -> String:
-	return "Pour something in first. The jugs are on the shelf." if flavor.is_empty() else "It needs ice round the can." if not iced else "Salt on the ice, or it will never set." if not salted else ""
+	return "Pour in a flavor first. The jugs are on the shelf." if flavor.is_empty() else "Pack ice around the can first." if not iced else "Put salt on the ice, or the sorbet will not freeze." if not salted else ""
 
 
 # --- Turning it
@@ -207,7 +207,7 @@ func _ready_to_scoop() -> void:
 	scoops = SCOOPS
 	_grind.stop()
 	sound("restaurant_larder_ping", TOP, -10.0, 0.6)
-	Captions.say(self, "It will not turn any more. It is ready." + (" A little icy, from all the resting." if rough > 0.4 else ""))
+	Captions.say(self, "The sorbet is ready." + (" It is a little icy, because the turning was uneven." if rough > 0.4 else ""))
 	_station.leave()
 	_show(true)
 

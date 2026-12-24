@@ -1,7 +1,7 @@
 extends Prop
 ## A plain white cake and a bag of icing that writes a word on it.
 
-const WORDS: Array[String] = ["Merci", "Bravo", "Encore", "For you", "Nobody", "Sorry"]
+const WORDS: Array[String] = ["Merci", "Bravo", "Encore", "For you", "Santé"]
 const CAKE := Vector3(0, 0.02, 0)
 const TALL := 0.09
 const BAG := Vector3(0.24, 0.035, 0.12)
@@ -35,7 +35,7 @@ func _ready() -> void:
 		if _writing:
 			return
 		if written.is_empty():
-			Captions.say(self, "Smooth and white. It is waiting for a word.")
+			Captions.say(self, "There is nothing written on the cake. Use the icing bag to write a word.")
 			return
 		written = ""
 		sound("restaurant_pastry_fold", CAKE, -14.0, 1.2)
@@ -79,9 +79,7 @@ func write() -> void:
 	line.tween_callback(func() -> void:
 		_writing = false
 		_show()
-		_rest()
-		if word == "Nobody":
-			Captions.say(self, "Neatly done."))
+		_rest())
 
 
 func _rest() -> void:
@@ -91,4 +89,4 @@ func _rest() -> void:
 func _show() -> void:
 	_label.text = written
 	_label.position.x = CAKE.x
-	_cake.prompt = "Smooth the icing" if not written.is_empty() else "A plain white cake"
+	_cake.prompt = "Smooth the icing" if not written.is_empty() else "Look at the cake"

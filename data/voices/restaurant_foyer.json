@@ -1,15 +1,14 @@
 {
   "lines": {
-    "call_colonel": { "voice": "bm_lewis", "effect": "phone", "text": "Poole. Colonel. One. I sit with a wall behind me. It has kept me alive since Tuesday week." },
-    "call_blanc": { "voice": "bf_alice", "effect": "phone", "text": "Madame Blanc, for one. My late husband will want the table beside mine, so nobody may sit there. He takes up very little room." },
-    "call_finch": { "voice": "af_nicole", "effect": "phone", "text": "Miss Finch. I write novels. Seat me beside somebody, so I can listen. But not beside the Colonel. He is in the last one." },
-    "anselme_plan": { "voice": "bm_george", "effect": "phone", "text": "Anselme here. Eight parties, and everybody content. In thirty years I have not managed it. I will light the candles, in case they come." },
-    "anselme_star": { "voice": "bm_george", "effect": "phone", "text": "Anselme here. Please go and look at the plaque. I have polished it four times, and it is still there." },
-    "odile_1": { "voice": "bf_isabella", "effect": "speaker", "text": "Kitchen. Don't blow, I am holding something hot. Everything is hot. Send me a ticket." },
-    "odile_2": { "voice": "bf_isabella", "effect": "speaker", "text": "Is he here? No. Is he seated? Good. Then the sauce goes on." },
-    "rose_ring": { "voice": "bf_lily", "text": "I know everybody by their coats, dear. You haven't got one on. We will manage." },
-    "rose_check": { "voice": "bf_lily", "text": "I'll hang it where I can see it. Don't lose your ticket." },
-    "rose_seven": { "voice": "bf_lily", "text": "Number seven comes every night, and never brings a coat. In this weather." },
-    "rose_done": { "voice": "bf_lily", "text": "Every coat with its number, and brushed besides. Take the flower, dear. It was for somebody, but he never looks." }
+    "call_colonel": { "voice": "bm_lewis", "effect": "phone", "text": "This is Colonel Poole. A table for one, please, with a wall behind me." },
+    "call_blanc": { "voice": "bf_alice", "effect": "phone", "text": "This is Madame Blanc. A table for one, please, and leave one of the tables beside mine empty." },
+    "call_finch": { "voice": "af_nicole", "effect": "phone", "text": "This is Miss Finch. A table for one, please, with neighbors, but not Colonel Poole." },
+    "anselme_plan": { "voice": "bm_george", "effect": "phone", "text": "Anselme here. Thank you for finishing the seating plan. I have sent the orders to the kitchen." },
+    "anselme_star": { "voice": "bm_george", "effect": "phone", "text": "Anselme here. The Guide has given us a third star. It is on the plaque in the foyer." },
+    "odile_1": { "voice": "bf_isabella", "effect": "speaker", "text": "This is the kitchen. We are ready for the first orders." },
+    "rose_ring": { "voice": "bf_lily", "text": "Good evening. I can keep whatever you are carrying." },
+    "rose_check": { "voice": "bf_lily", "text": "Thank you. Here is your ticket." },
+    "rose_seven": { "voice": "bf_lily", "text": "Hook seven is for Monsieur Personne. He dines here every night." },
+    "rose_done": { "voice": "bf_lily", "text": "That is all eight coats. Thank you. There is a carnation for you on the counter." }
   }
 }

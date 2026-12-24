@@ -317,13 +317,13 @@ func press(id: String) -> void:
 
 func _use_table(number: int) -> void:
 	if number == RestFoyerSeating.NOBODY:
-		Captions.say(self, "M. Personne sits here. He has a standing reservation.")
+		Captions.say(self, "M. Personne has this table every evening.")
 		sound("hotel_card", PLAN, -14.0, 0.8)
 		return
 	var sitting := RestFoyerSeating.who(seating, number)
 	if _in_hand.is_empty() and sitting.is_empty():
 		var chairs := int(RestFoyerSeating.table(number).seats)
-		Captions.say(self, "Table %d. %d chairs, polished daily." % [number, chairs])
+		Captions.say(self, "Table %d seats %d." % [number, chairs])
 		return
 	seating.erase(sitting) # Whoever sat here is taken up, and the other takes the chair.
 	if not _in_hand.is_empty():
@@ -338,7 +338,7 @@ func _use_table(number: int) -> void:
 func _finish() -> void:
 	done = true
 	sound("desk_bell", Vector3(0, 1.1, 0), -4.0)
-	Captions.say(self, "Eight parties, and every wish kept. Now they only have to come.", 5.0)
+	Captions.say(self, "All eight parties have suitable tables. The orders are going to the kitchen.", 5.0)
 	_say_hint()
 	_show()
 	if phone() != null:
@@ -394,8 +394,8 @@ func _tell() -> void:
 				left += 1
 		_who.text = "This evening"
 		_from.text = "%d of %d seated" % [seating.size(), RestFoyerSeating.parties().size()]
-		_asks.text = "Eight parties at eight o'clock.\nFind each a table they will not write to us about."
-		_state.text = "%s still to telephone." % ("One party has" if left == 1 else "%d parties have" % left) if left > 0 else "All is as it should be." if done else ""
+		_asks.text = "Eight parties are coming at eight o'clock.\nGive each one a table that suits them."
+		_state.text = "%s still to telephone." % ("One party has" if left == 1 else "%d parties have" % left) if left > 0 else "Every party has a suitable table." if done else ""
 		_state.modulate = Color("7a5a2a")
 		return
 	var about := RestFoyerSeating.party(id)
@@ -405,7 +405,7 @@ func _tell() -> void:
 	_state.text = ""
 	if seating.has(id):
 		var trouble := RestFoyerSeating.trouble(id, seating)
-		_state.text = trouble if not trouble.is_empty() else about.glad
+		_state.text = trouble if not trouble.is_empty() else "This table suits them."
 		_state.modulate = Color("7a2a22") if not trouble.is_empty() else Color("14565c")
 
 

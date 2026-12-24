@@ -63,7 +63,7 @@ func _add_door(i: int) -> void:
 	ball(0.014, Vector3(-side * (wide - 0.05), 0.3, 0.03), GILT, door)
 	_moving.append(door)
 	_handles.append(handle("", Vector3(wide * 0.92, 0.5, 0.06), Vector3(-side * wide / 2.0, 0.28, 0.01), func(_player: Player) -> void: _toggle(2 + i), door))
-	for pile: int in 2: # Plates by the pile, waiting for the eight o'clock seating.
+	for pile: int in 2: # Plates by the pile.
 		for k: int in 7 - 3 * pile:
 			lathe([Vector2(0, 0), Vector2(0.08, 0), Vector2(0.13, 0.012), Vector2(0.131, 0.015), Vector2(0.08, 0.005), Vector2(0, 0.005)], Vector3(side * (0.23 + 0.32 * pile), 0.1 + 0.011 * k, 0.03), RestDish.PLATE)
 

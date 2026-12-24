@@ -57,7 +57,7 @@ static func trouble(id: String, seating: Dictionary) -> String:
 	var at := int(seating[id])
 	var place := table(at)
 	if int(place.seats) < int(about.guests) and not (about.wishes[0] as Dictionary).has("seats"):
-		return "Table %d has one chair too few." % at
+		return "Table %d is too small for this party." % at
 	for wish: Dictionary in about.wishes:
 		var kept := true
 		if wish.has("seats"):

@@ -116,7 +116,7 @@ func _lay(moving := true) -> void:
 		_put(his[i], Transform3D(away, Vector3((i - (his.size() - 1) / 2.0) * 0.027, TOP + 0.0235, -0.285)), moving, his[i])
 	for i: int in game.stock.size(): # Face down.
 		_put(game.stock[i], Transform3D(Basis(Vector3.RIGHT, PI) * Basis(Vector3.UP, 0.03 * ((i * 7) % 5 - 2)), Vector3(0.29 + 0.05 * (i % 2), TOP + TILE.y / 2.0, -0.1 + 0.0275 * (i / 2))), moving, game.stock[i])
-	_score.text = "You  %d\nNobody  %d" % [wins[0], wins[1]]
+	_score.text = "You  %d\nM. Personne  %d" % [wins[0], wins[1]]
 
 
 ## `shown` is the tile as it lies, since its two numbers may be turned round.
@@ -139,9 +139,9 @@ func _refresh() -> void:
 	_chosen = clampi(_chosen, 0, maxi(mine.size() - 1, 0))
 	_mark.hide()
 	if game.over:
-		_station.say_hint("%s     [Space]  Another game     [Q]  Leave the table" % ("You are out first" if game.winner == RestBarDominoGame.YOU else "Nobody wins"))
+		_station.say_hint("%s     [Space]  Another game     [Q]  Leave the table" % ("You win" if game.winner == RestBarDominoGame.YOU else "M. Personne wins"))
 	elif game.turn == RestBarDominoGame.NOBODY:
-		_station.say_hint("Nobody's turn     [Space]  Look out of the window     [Q]  Leave the table")
+		_station.say_hint("M. Personne's turn     [Space]  Look out of the window     [Q]  Leave the table")
 	elif not game.can_play(RestBarDominoGame.YOU):
 		_station.say_hint("Nothing fits     [Space]  Take one from the table     [Q]  Leave the table")
 	else:
@@ -207,7 +207,7 @@ func act() -> void:
 		game.deal()
 		_chosen = 0
 		if game.turn == RestBarDominoGame.NOBODY:
-			Captions.say(self, "The other side has the highest double, and begins.")
+			Captions.say(self, "M. Personne has the highest double and begins.")
 		_refresh()
 	elif game.turn == RestBarDominoGame.NOBODY:
 		_look_away()
@@ -215,26 +215,21 @@ func act() -> void:
 		game.draw(RestBarDominoGame.YOU)
 		_chosen = game.hands[RestBarDominoGame.YOU].size() - 1
 		sound("restaurant_bar_domino", Vector3(0.3, TOP, 0), -14.0, 0.9)
-		_after(RestBarDominoGame.YOU)
+		_after()
 	else:
 		var tile: Array = game.hands[RestBarDominoGame.YOU][_chosen]
 		if not game.play(RestBarDominoGame.YOU, tile, _side):
-			Captions.say(self, "That one does not fit. The ends are %d and %d." % [game.open_end(0), game.open_end(1)])
+			Captions.say(self, "That tile does not fit. The ends are %d and %d." % [game.open_end(0), game.open_end(1)])
 			return
 		sound("restaurant_bar_domino", Vector3(0, TOP, 0), -8.0, randf_range(0.94, 1.06))
-		_after(RestBarDominoGame.YOU)
+		_after()
 
 
-func _after(who: int) -> void:
+func _after() -> void:
 	if game.over:
 		wins[game.winner] += 1
 		if game.winner == RestBarDominoGame.YOU:
-			Captions.say(self, "You are out first. The chair takes it well.")
 			fact("dominoes_won")
-		else:
-			Captions.say(self, "Nobody wins.")
-	elif who == RestBarDominoGame.NOBODY and _station.in_use():
-		Captions.say(self, ["Your turn.", "Your turn again.", "A tile, very straight."].pick_random())
 	if _station.in_use():
 		_refresh()
 	else:
@@ -269,7 +264,7 @@ func nobody_moves() -> void:
 		return
 	game.nobody_moves()
 	sound("restaurant_bar_domino", Vector3(0, TOP, 0), -6.0, 0.92)
-	_after(RestBarDominoGame.NOBODY)
+	_after()
 	_lay(false)
 
 

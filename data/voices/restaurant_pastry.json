@@ -1,14 +1,14 @@
 {
   "lines": {
-    "hush": {"voice": "bf_emma", "effect": "phone", "speed": 0.85, "text": "Shh. It is in. Tiptoes, please."},
-    "now": {"voice": "bf_emma", "effect": "phone", "speed": 0.9, "text": "Now. Take it out now, and walk like a waiter."},
-    "late": {"voice": "bf_emma", "effect": "phone", "speed": 0.95, "text": "I can smell it from here, dear. So can the street."},
-    "high": {"voice": "bf_emma", "effect": "phone", "speed": 0.9, "text": "Oh, look at the height of it. Go on. Go, before it changes its mind."},
-    "low": {"voice": "bf_emma", "effect": "phone", "speed": 0.95, "text": "It is a little shy. Serve it with confidence."},
-    "tube_hush": {"voice": "bf_emma", "effect": "phone", "speed": 0.8, "text": "Not now. It can hear us."},
-    "tube_1": {"voice": "bf_emma", "effect": "phone", "text": "Pastry! Is that you? You are light on your feet tonight."},
-    "tube_2": {"voice": "bf_emma", "effect": "phone", "text": "Table one always sends the plate back so clean. I think he likes me."},
-    "tube_3": {"voice": "bf_emma", "effect": "phone", "text": "The cake for table seven has no name on it yet. Nobody will tell me."},
-    "tube_4": {"voice": "bf_emma", "effect": "phone", "text": "I am only upstairs. Shout if it burns."}
+    "hush": {"voice": "bf_emma", "effect": "phone", "speed": 0.85, "text": "Good, it is in the oven. Please keep the door shut."},
+    "now": {"voice": "bf_emma", "effect": "phone", "speed": 0.9, "text": "The soufflé is ready. Take it out now."},
+    "late": {"voice": "bf_emma", "effect": "phone", "speed": 0.95, "text": "I can smell it burning. Take it out."},
+    "high": {"voice": "bf_emma", "effect": "phone", "speed": 0.9, "text": "It has risen very well. Take it to the table before it sinks."},
+    "low": {"voice": "bf_emma", "effect": "phone", "speed": 0.95, "text": "It is a little low, but it is good enough to serve."},
+    "tube_hush": {"voice": "bf_emma", "effect": "phone", "speed": 0.8, "text": "I will talk to you when the soufflé is out of the oven."},
+    "tube_1": {"voice": "bf_emma", "effect": "phone", "text": "Pastry, Bettine speaking. The egg whites are on the bench by the oven."},
+    "tube_2": {"voice": "bf_emma", "effect": "phone", "text": "The cutters and the matches are in the drawers of the big table."},
+    "tube_3": {"voice": "bf_emma", "effect": "phone", "text": "The cake is for table seven. I am still waiting for the name to put on it."},
+    "tube_4": {"voice": "bf_emma", "effect": "phone", "text": "I am upstairs until eight. Call me if the oven gets too hot."}
   }
 }

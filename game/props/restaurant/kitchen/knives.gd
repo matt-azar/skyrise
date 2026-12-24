@@ -1,7 +1,7 @@
 extends Prop
-## The knives on the wall. Any of them can be taken down and tried on a thumbnail.
+## The knives on the wall. Any of them can be taken down and looked at.
 
-const KNIVES: Array[Array] = [["cleaver", "The cleaver. It was made for arguments with bones."], ["chef's knife", "Odile's own. The handle has worn to the shape of her hand. Not yours."], ["slicer", "Long enough for a whole salmon. It hums."], ["boning knife", "Thin as a promise. Mind your thumb."], ["bread knife", "Teeth. It has never been sharpened, only forgiven."], ["paring knife", "The smallest. It does most of the work."]]
+const KNIVES: Array[Array] = [["cleaver", "The cleaver cuts through bones."], ["chef's knife", "The chef's knife belongs to Odile."], ["slicer", "The slicer is long enough for a whole salmon."], ["boning knife", "The boning knife has a thin blade that bends."], ["bread knife", "The bread knife has teeth."], ["paring knife", "The paring knife is for peeling and trimming."]]
 
 
 func _ready() -> void:

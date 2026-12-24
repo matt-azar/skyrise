@@ -1,8 +1,6 @@
 extends Prop
-## The cat's saucer. It is always freshly licked. A small jug stands by it. Whatever is
-## poured is gone as soon as nobody looks, and the saucer has been pushed about a little.
-
-const SAUCER_LINES: Array[String] = ["Licked clean, and still wet.", "Still wet. The tongue was a rough one.", "There is one white hair on the rim."]
+## The cat's saucer, with a small jug beside it. The cat drinks the milk while nobody looks,
+## and leaves a few prints.
 
 var full := false
 var times := 0
@@ -31,7 +29,7 @@ func _ready() -> void:
 		for toe: int in 4:
 			cylinder(0.0036, 0.0008, Vector3(-0.0095 + toe * 0.0063, 0, -0.0115 - 0.003 * float(toe in [1, 2])), fade, paw)
 	handle("Look at the saucer", Vector3(0.2, 0.08, 0.2), Vector3(0, 0.04, 0), func(_player: Player) -> void:
-		Captions.say(self, "Full." if full else SAUCER_LINES[times % SAUCER_LINES.size()]))
+		Captions.say(self, "This saucer is for the house cat."))
 	handle("Pour a little milk", Vector3(0.13, 0.13, 0.13), Vector3(0.19, 0.06, -0.03), func(_player: Player) -> void: pour())
 	_show()
 	Blocks.light_from_probes(self)
@@ -39,7 +37,7 @@ func _ready() -> void:
 
 func pour() -> void:
 	if full or _busy:
-		Captions.say(self, "It is full.")
+		Captions.say(self, "The saucer is full.")
 		return
 	_busy = true
 	var tween := create_tween().set_trans(Tween.TRANS_SINE)

@@ -1,7 +1,7 @@
 class_name RestCartsBook
 extends Prop
 ## The book of numbers: every duck pressed here since 1900, with its date and its guest. The
-## last page follows the ones the player presses, and is always one line ahead.
+## last page follows the ones the player presses, and ends with the number of the next.
 
 const FACTS := "res://data/restaurant/carts_ducks.json"
 const ROWS := 5

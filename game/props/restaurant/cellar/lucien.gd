@@ -1,7 +1,7 @@
 class_name RestCellarLucien
 extends Prop
-## The speaking tube on a pillar of the cellar. Lucien is at the other end, wherever that is,
-## and remarks on what is done down here.
+## The speaking tube on a pillar of the cellar. Lucien answers through it, and
+## comments on the work done down here.
 
 const GROUP := &"rest_cellar_lucien"
 
@@ -33,7 +33,7 @@ func _ready() -> void:
 		get_tree().create_timer(4.0, false).timeout.connect(func() -> void: stopper.position.y = 1.42)
 		if _greeted:
 			sound("deep_puff", Vector3(0, 1.4, 0.1), -14.0)
-			Captions.say(self, "Only the draft. He must be busy.")
+			Captions.say(self, "There is no answer.")
 		else:
 			_greeted = true
 			_voice.speak("restaurant_cellar/hello"))

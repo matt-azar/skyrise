@@ -19,7 +19,6 @@ const PAID := 5
 var stage := LAID
 var napkin := "lily"
 var wine := 1.0
-var wine_name := ""
 var crumbs := false
 var rung := 0
 var place: RestPlace
@@ -43,7 +42,7 @@ func _ready() -> void:
 		crumbs = true
 		_show())
 	_napkin = part(RestDiningCloth.napkin(napkin), Vector3(-0.27, TOP, 0.17))
-	handle("The napkin", Vector3(0.12, 0.14, 0.12), Vector3(-0.27, TOP + 0.07, 0.17), _use_napkin)
+	handle("Replace the napkin", Vector3(0.12, 0.14, 0.12), Vector3(-0.27, TOP + 0.07, 0.17), _use_napkin)
 	_wine = lathe([Vector2(0, 0.0), Vector2(0.008, 0.002), Vector2(0.021, 0.014), Vector2(0.0265, 0.026), Vector2(0.026, 0.036), Vector2(0, 0.036)], GLASS_AT + Vector3.UP * 0.067, "#5a1022 r0.05 a0.92")
 	_glass = handle("", Vector3(0.08, 0.16, 0.08), GLASS_AT + Vector3.UP * 0.08, _use_glass)
 	_build_bread()
@@ -73,12 +72,11 @@ func _ready() -> void:
 	add_child(clock)
 	var restaurant := Personne.of(self)
 	if restaurant != null:
-		restaurant.news.connect(func(what: StringName, about: Dictionary) -> void:
+		restaurant.news.connect(func(what: StringName, _about: Dictionary) -> void:
 			if what == &"star":
 				_celebrate()
 			elif what == &"wine":
 				wine = 1.0
-				wine_name = String(about.get("name", ""))
 				_show())
 	_show()
 
@@ -108,7 +106,7 @@ func _build_bell() -> void:
 
 
 func capture() -> Variant:
-	return {"stage": stage, "napkin": napkin, "wine": wine, "wine_name": wine_name, "crumbs": crumbs, "rung": rung}
+	return {"stage": stage, "napkin": napkin, "wine": wine, "crumbs": crumbs, "rung": rung}
 
 
 func restore(state: Variant) -> void:
@@ -118,7 +116,6 @@ func restore(state: Variant) -> void:
 	if not RestDiningCloth.NAMES.has(napkin):
 		napkin = "lily"
 	wine = float(saved.get("wine", 1.0))
-	wine_name = String(saved.get("wine_name", ""))
 	crumbs = bool(saved.get("crumbs", false))
 	rung = int(saved.get("rung", 0))
 	_show()
@@ -149,12 +146,8 @@ func _use_napkin(player: Player) -> void:
 		hands.take(RestDiningCloth.held(napkin))
 		napkin = brought
 		stage = LAID if stage == NAPKIN else stage
-		Captions.say(self, "%s. It suits the table." % RestDiningCloth.NAMES[napkin])
-	elif stage >= NAPKIN and stage < PAID:
-		Captions.say(self, "Unfolded. Best left alone.")
-		return
 	else:
-		Captions.say(self, "%s. Folded for the guest." % RestDiningCloth.NAMES[napkin])
+		Captions.say(self, "You need another folded napkin to replace this one.")
 		return
 	sound("restaurant_dining_cloth", _napkin.position, -10.0)
 	_show()
@@ -165,27 +158,24 @@ func _use_glass(player: Player) -> void:
 	var held := hands.item
 	if held != null and (String(held.id).begins_with("dining_wine") or String(held.id).begins_with("wine")):
 		if wine > 0.95:
-			Captions.say(self, "It is full.")
+			Captions.say(self, "The glass is full.")
 			return
 		wine = 1.0
-		wine_name = held.title
 		sound("hotel_pour", GLASS_AT, -8.0)
 	elif wine > 0.1:
 		wine = maxf(wine - 0.5, 0.0)
 		sound("hotel_clink", GLASS_AT, -20.0, 1.2)
-		Captions.say(self, "%sA good one." % (wine_name + ". " if not wine_name.is_empty() else ""))
 	else:
-		Captions.say(self, "Empty. There is a bottle on ice behind you.")
+		Captions.say(self, "There is a bottle in the ice bucket beside the chair.")
 	_show()
 
 
 func _use_crumbs(_player: Player) -> void:
 	if not Hands.has(self, "crumb_scraper"):
-		Captions.say(self, "Not with your hand. There is a silver scraper on the little table.")
+		Captions.say(self, "You need the crumb scraper from the small table.")
 		return
 	crumbs = false
 	sound("restaurant_dining_scrape", Vector3(0, TOP, 0.1), -6.0)
-	Captions.say(self, "Six short strokes, toward yourself.")
 	_show()
 
 
@@ -231,7 +221,7 @@ func _show() -> void:
 	_napkin.scale = Vector3.ONE * (0.62 if stage >= NAPKIN and stage < PAID else 1.0)
 	_wine.visible = wine > 0.02
 	_wine.scale = Vector3(lerpf(0.62, 1.0, wine), maxf(wine, 0.05), lerpf(0.62, 1.0, wine))
-	_glass.prompt = "Taste the wine" if wine > 0.1 else "The glass, empty"
+	_glass.prompt = "Taste the wine" if wine > 0.1 else "Fill the glass"
 	_bread[1].visible = stage < BREAD
 	_bread[0].rotation.z = 0.9 if stage >= BREAD else 0.0
 	_coin.visible = stage == PAID

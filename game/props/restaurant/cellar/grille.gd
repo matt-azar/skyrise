@@ -74,7 +74,7 @@ func _visit() -> void:
 func _try(player: Player) -> void:
 	if not open and not Hands.has(self, KEY):
 		sound("hotel_locked", _hinge.position + Vector3(0.7, 0.45, 0), -6.0)
-		Captions.say(self, "Locked. Behind it, one bottle and a tag: “for M. Personne, when he comes.”")
+		Captions.say(self, "The grille is locked. The key is kept in the office.")
 		return
 	if not open and not had:
 		RestCellarLucien.say(self, "grille")
@@ -90,7 +90,7 @@ func _lift(_player: Player) -> void:
 	if _bottle.position.y > SHELF + 0.02:
 		return
 	sound("hotel_clink", _bottle.position, -16.0, 0.6)
-	Captions.say(self, "The wax is broken, neatly. There is a drop in the glass." if had else "Older than the house. The wax is whole.")
+	Captions.say(self, "The label is too worn to read.")
 	var home := _bottle.position
 	var tween := create_tween().set_trans(Tween.TRANS_SINE)
 	tween.tween_property(_bottle, ^"position", home + Vector3(0, 0.09, 0.05), 0.5)

@@ -31,7 +31,7 @@ func _ready() -> void:
 		pat.verb = "Eat"
 		pat.on_use = func(by: Player) -> void:
 			Sounds.play(pat, "bite", Vector3.ZERO, -14.0)
-			Captions.say(pat, "Butter, by itself. Nobody saw.")
+			Captions.say(pat, "The butter is lightly salted.")
 			Hands.of(by).discard()
 		Hands.of(player).take(pat))
 	_show()
@@ -42,7 +42,7 @@ func stamp() -> void:
 	if _busy:
 		return
 	if pats >= MOST:
-		Captions.say(self, "Six lilies. Enough for a table for one.")
+		Captions.say(self, "The dish is full. Take a pat of butter first.")
 		return
 	_busy = true
 	var home := _mold.position

@@ -1,7 +1,7 @@
 class_name RestCellarRack
 extends Prop
 ## A riddling rack: two leaning boards of champagne, necks down. The bottles are given an
-## eighth of a turn, once each visit. One is always an eighth ahead.
+## eighth of a turn, once each visit. One is an eighth ahead.
 
 const COLUMNS := 6
 const ROWS := 7
@@ -34,7 +34,7 @@ func _ready() -> void:
 			add_child(node)
 			(_bottles if kind == 0 else _marks).append(node)
 		var way := 1.0 if side == 0 else -1.0
-		handle("Give them an eighth of a turn", Vector3(0.95, 1.1, 0.2), Vector3(0, 0.75, way * 0.36), func(_player: Player) -> void: riddle())
+		handle("Turn the bottles", Vector3(0.95, 1.1, 0.2), Vector3(0, 0.75, way * 0.36), func(_player: Player) -> void: riddle())
 	_place(0.0)
 
 
@@ -62,18 +62,16 @@ func _place(at: float) -> void:
 
 func riddle() -> void:
 	if _turned:
-		Captions.say(self, "Once a visit. They mustn't be rushed.")
+		Captions.say(self, "The bottles have already been turned today.")
 		return
 	_turned = true
 	turns += 1
 	sound("restaurant_cellar_riddle", Vector3(0, 0.8, 0.3), -2.0)
 	create_tween().tween_method(_place, _shown, float(turns), 1.5)
 	if turns % READY == 0:
-		Captions.say(self, "All the way round. They are clear, and a little dizzy.")
-	elif turns == 1:
-		Captions.say(self, "An eighth to the right. One of them had gone ahead.")
+		Captions.say(self, "The bottles have been turned all the way around. The wine is clear.")
 	else:
-		Captions.say(self, "%d eighths. %d to go." % [turns % READY, READY - turns % READY])
+		Captions.say(self, "The bottles have had %d of %d turns." % [turns % READY, READY])
 
 
 func capture() -> Variant:

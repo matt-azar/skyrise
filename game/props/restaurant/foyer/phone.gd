@@ -1,17 +1,12 @@
 class_name RestFoyerPhone
 extends Prop
 ## The candlestick telephone on Anselme's stand. Three parties ring for a table, and
-## Anselme himself when there is news. Nobody else ever rings, which it also answers.
+## Anselme himself when there is news.
 
 const GROUP := &"rest_foyer_phone"
 const CALLERS: Array[String] = ["colonel", "blanc", "finch"]
 const HEARD := 7.5 # Meters. It waits until there is somebody to hear it.
 const RINGS := 4
-const IDLE: Array[String] = [
-	"The line hums. It is a good line.",
-	"The operator asks whom you are calling. You haven't decided. She waits, politely.",
-	"A hum, and a long way off a dining room full of people. Then only the hum.",
-]
 
 ## Parties whose call was taken.
 var answered: Array[String] = []
@@ -24,7 +19,6 @@ var _handle: Interactable
 var _next := 6.0
 var _rung := 0
 var _ringing := 0.0
-var _idle := 0
 var _lifted := false
 
 
@@ -119,8 +113,7 @@ func answer(_player: Player) -> void:
 	lift.tween_property(_receiver, "transform", Transform3D(Basis(Vector3.BACK, 0.5), Vector3(-0.09, 0.27, 0.05)), 0.3)
 	var who := caller()
 	if who.is_empty():
-		Captions.say(self, IDLE[_idle % IDLE.size()], 5.0)
-		_idle += 1
+		Captions.say(self, "There is only a hum on the line.", 3.0)
 		_name_it()
 		await get_tree().create_timer(3.0, false).timeout
 		if _lifted and not _voice.is_speaking():

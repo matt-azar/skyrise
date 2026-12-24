@@ -1,8 +1,8 @@
 class_name RestPastryOven
 extends Prop
 ## The deck oven. The upper deck takes a soufflé: it has a window and a small light, and a
-## sign that asks for patience. It rises while the door stays shut. The lower deck keeps the
-## croissants warm, and a speaking tube beside it still has Bettine at the other end.
+## sign that says to leave the door shut, because the soufflé rises only while it is. The
+## lower deck keeps the croissants warm, and a speaking tube beside it goes to Bettine.
 
 const READY := 45.0 # Seconds until it is done.
 const LATE := 80.0 # When it starts to be very brown.
@@ -112,7 +112,7 @@ func restore(state: Variant) -> void:
 	is_open = bool(was.get("open", false))
 	lower_open = bool(was.get("lower", false))
 	croissants = clampi(int(was.get("croissants", CROISSANTS)), 0, CROISSANTS)
-	_told = 3
+	_told = 2
 	_brown = -1.0
 	_show(true)
 
@@ -144,7 +144,7 @@ func swing(now: bool) -> void:
 	is_open = now
 	sound("restaurant_pastry_door", _door.position, -8.0, 1.0 if now else 0.85)
 	if now and is_baking() and float(inside.baked) < READY * 0.85:
-		Captions.say(self, "You opened the oven. There was a sign.")
+		Captions.say(self, "The soufflé will sink if the door stays open.")
 	_show()
 
 
@@ -158,20 +158,20 @@ func _use_shelf(player: Player) -> void:
 	var hands := Hands.of(player)
 	if inside.is_empty():
 		if hands.item == null or hands.item.id != &"souffle_raw":
-			Captions.say(self, "Hot, and empty. It would like a soufflé.")
+			Captions.say(self, "The oven is hot. You can bake a soufflé in it.")
 			return
 		inside = hands.item.data.duplicate(true)
 		hands.discard()
 		_told = 0
 		_brown = -1.0
 		sound("hotel_china", SHELF, -10.0)
-		swing(false) # Shut before it notices.
+		swing(false)
 		_voice.speak("restaurant_pastry/hush")
 		return
 	var baked := float(inside.baked)
 	if baked < READY * 0.45: # Not a soufflé yet. It can go back in.
 		hands.take(RestPastrySouffle.raw(inside))
-		Captions.say(self, "Still soup under there. Put it back, quickly.")
+		Captions.say(self, "The soufflé is still raw inside. Put it back.")
 	else:
 		hands.take(RestDish.held("souffle", worth(), {"rise": rise(), "brown": brown()}))
 		_voice.speak("restaurant_pastry/" + ("high" if rise() > 0.7 and brown() < 0.8 else "low"))
@@ -182,8 +182,8 @@ func _use_shelf(player: Player) -> void:
 
 func _use_tray(player: Player) -> void:
 	if croissants <= 0:
-		croissants = CROISSANTS # Nobody saw who filled it.
-		Captions.say(self, "Empty. No, it was not.")
+		croissants = CROISSANTS
+		sound("hotel_china", LOWER, -14.0)
 	else:
 		croissants -= 1
 		Hands.of(player).take(RestPastryTreats.held("croissant"))
@@ -201,23 +201,13 @@ func _process(delta: float) -> void:
 	elif not is_open:
 		inside["fallen"] = maxf(float(inside.fallen) - delta * 0.006, 0.0)
 	var baked := float(inside.baked)
-	if _told < 1 and baked > READY * 0.4:
+	if _told < 1 and baked > READY:
 		_told = 1
-		_whisper("It is up to the rim.")
-	elif _told < 2 and baked > READY:
-		_told = 2
 		_voice.speak("restaurant_pastry/now")
-	elif _told < 3 and baked > LATE * 1.15:
-		_told = 3
+	elif _told < 2 and baked > LATE * 1.15:
+		_told = 2
 		_voice.speak("restaurant_pastry/late")
 	_show_baking()
-
-
-## Only for somebody who is standing at the glass.
-func _whisper(text: String) -> void:
-	var player := get_tree().get_first_node_in_group(&"player") as Node3D
-	if player != null and player.global_position.distance_to(global_position) < 3.0:
-		Captions.say(self, text)
 
 
 func _show_baking() -> void:
@@ -249,10 +239,10 @@ func _show(at_once := false) -> void:
 	RestPastryWork.play_while(_hum, baking)
 	for i: int in _buns.size():
 		_buns[i].visible = i < croissants
-	_door_handle.prompt = ("Close the oven" if is_open else "Open the oven. The sign says not to" if baking and float(inside.baked) < READY else "Open the oven")
+	_door_handle.prompt = ("Close the oven" if is_open else "Open the oven early" if baking and float(inside.baked) < READY else "Open the oven")
 	_lower_handle.prompt = "Close the lower oven" if lower_open else "Open the lower oven"
 	_shelf_handle.prompt = "Take the soufflé out" if baking else "Put the soufflé in"
-	_tray_handle.prompt = "Take a warm croissant" if croissants > 0 else "Look on the tray"
+	_tray_handle.prompt = "Take a warm croissant" if croissants > 0 else "Put more croissants on the tray"
 	_shelf_handle.collision_layer = 2 if is_open else 0 # Not through the glass.
 	_tray_handle.collision_layer = 2 if lower_open else 0
 	for each: Array in [[_door, is_open], [_lower, lower_open]]:

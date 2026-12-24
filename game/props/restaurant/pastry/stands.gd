@@ -44,7 +44,7 @@ func restore(state: Variant) -> void:
 
 func _use(player: Player, i: int) -> void:
 	if left[i] <= 0:
-		Captions.say(self, "Crumbs.")
+		Captions.say(self, "The cake stand is empty.")
 		return
 	left[i] -= 1
 	sound("hotel_china", AT[i], -16.0)
@@ -62,7 +62,7 @@ func _use(player: Player, i: int) -> void:
 func _show() -> void:
 	const PROMPTS: Array[String] = ["Take some carrot cake", "Take some strawberry cake", "Take a croissant"]
 	for i: int in 3:
-		_handles[i].prompt = PROMPTS[i] if left[i] > 0 else "An empty cake stand"
+		_handles[i].prompt = PROMPTS[i] if left[i] > 0 else "Look at the cake stand"
 		if MODELS[i].is_empty():
 			for k: int in FULL[i]:
 				(_whole[i].get_child(k) as Node3D).visible = k < left[i]

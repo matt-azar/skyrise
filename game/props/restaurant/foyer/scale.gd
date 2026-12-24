@@ -5,15 +5,14 @@ extends Prop
 const FACE := Vector3(0, 1.335, -0.028)
 const STEP := 0.0118 # Radians for each pound.
 const FORTUNES: Array[String] = [
-	"You will be shown to a good table by the window.",
-	"Order the sole. Do not ask why.",
-	"A stranger will send you a dessert. Accept it.",
-	"You will be remembered for how you folded your napkin.",
-	"Somebody downstairs is cooking as if you mattered.",
-	"The third star is only a matter of screws.",
-	"You are lighter than you were at seven o'clock. Look for it in the cloakroom.",
-	"Avoid parrots until Thursday.",
-	"What you are looking for is in your other pocket. You have no other pocket.",
+	"You will be given a table by the window.",
+	"An old friend will call on you soon.",
+	"You will make a journey by train.",
+	"A letter is on its way to you.",
+	"Be patient with a colleague this week.",
+	"You will find something you had lost.",
+	"Good news will come before the end of the month.",
+	"Save your money until the spring.",
 ]
 
 var weighed := 0
@@ -66,7 +65,6 @@ func _weigh(player: Player) -> void:
 	weighed += 1
 	sound("hotel_card", Vector3(0, 1.0, 0.03), -8.0)
 	Hands.of(player).take(_card("%d lb" % int(pounds), line))
-	Captions.say(self, line, 5.0)
 	var back := create_tween()
 	back.tween_interval(1.2)
 	back.tween_property(_needle, "rotation:z", _angle(0.0), 0.7).set_trans(Tween.TRANS_SINE)

@@ -10,7 +10,6 @@ var _tail: Node3D
 var _wings: Array[Node3D] = []
 var _key: Node3D
 var _left := 0.0
-var _songs := 0
 
 
 func _ready() -> void:
@@ -50,14 +49,13 @@ func _ready() -> void:
 
 func wind(player: Player) -> void:
 	if _left > 0.0:
-		Captions.say(self, "Let it finish.")
+		Captions.say(self, "The bird is still singing.")
 		return
 	sound("penthouse_bedroom_clock_wind", _key.position, -12.0, 1.3)
 	create_tween().tween_property(_key, "rotation:z", _key.rotation.z + TAU, 0.8)
 	var seen := to_local(player.global_position)
 	create_tween().tween_property(_bird, "rotation:y", clampf(atan2(seen.x, seen.z), -1.2, 1.2), 0.8).set_trans(Tween.TRANS_SINE)
 	_left = SONG
-	_songs += 1
 	await get_tree().create_timer(0.8, false).timeout
 	sound("restaurant_pastry_bird", PERCH, -6.0)
 	set_process(true)
@@ -71,8 +69,6 @@ func _process(delta: float) -> void:
 		_tail.rotation.x = 0.0
 		for wing: Node3D in _wings:
 			wing.rotation.z = 0.0
-		if _songs == 3:
-			Captions.say(self, "It bows.")
 		return
 	var clock := SONG - _left
 	_beak.rotation.x = 0.35 * maxf(sin(clock * 21.0), 0.0)

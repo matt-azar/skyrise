@@ -1,5 +1,5 @@
 extends Prop
-## A bentwood stand with a bowler and an umbrella on it. The hat can be worn, more or less.
+## A bentwood stand with a bowler and an umbrella on it. The hat can be tried on.
 ## Hats and umbrellas go back on any hook, and are back there the next time anybody comes.
 
 const THINGS: Dictionary[String, String] = {"hat": "Bowler hat", "umbrella": "Umbrella"}
@@ -44,7 +44,7 @@ func _touch(player: Player, id: String) -> void:
 		sound("hotel_coat_rail", Vector3(0, 1.6, 0), -18.0, 1.1)
 		_give(player, id)
 	else:
-		Captions.say(self, "A hook, kept free.")
+		Captions.say(self, "The hook is free for a hat or an umbrella.")
 	_show()
 
 
@@ -55,7 +55,7 @@ func _give(player: Player, id: String) -> void:
 	if id == "hat":
 		held.verb = "Try it on"
 		held.on_use = func(by: Player) -> void:
-			Captions.say(by, "It fits. The band says M. P.")
+			Captions.say(by, "The hat fits. The initials inside are M. P.")
 			Sounds.play(by.camera, "hotel_coat", Vector3(0, 0.1, 0), -20.0)
 	Hands.of(player).take(held)
 

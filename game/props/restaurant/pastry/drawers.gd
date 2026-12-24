@@ -6,7 +6,6 @@ const SHAPES: Array[String] = ["Star cutter", "Heart cutter", "Lily cutter", "Mo
 const WIDE := 0.8
 
 var open: Array[bool] = [false, false, false]
-var bow := 0
 
 var _drawers: Array[Node3D] = []
 var _handles: Array[Interactable] = []
@@ -26,8 +25,7 @@ func _ready() -> void:
 		lathe([Vector2(0.014, 0), Vector2(0.015, 0.002), Vector2(0.004, 0.04), Vector2(0, 0.04)], Vector3(-0.27 + 0.09 * i, 0.014, -0.12 + 0.05 * (i % 2)), "#c9c8c2 r0.25 m0.9", _drawers[1])
 	_inside.append(handle("Look through the piping tips", Vector3(0.7, 0.07, 0.2), Vector3(0, 0.03, -0.12), func(_player: Player) -> void:
 		sound("penthouse_bedroom_glass", Vector3(0, 0.75, 0.6), -16.0, 1.5)
-		Captions.say(self, ["Star, leaf, plain, plain, rose, basket.", "Seven tips. The eighth is for writing names. It is new."][bow % 2])
-		bow += 1, _drawers[1]))
+		Captions.say(self, "There are seven tips: a star, a leaf, a rose, a basket and three plain ones."), _drawers[1]))
 	for i: int in 3:
 		rounded(Vector3(0.09, 0.02, 0.055), 0.003, Vector3(-0.2 + 0.12 * i, 0.024, -0.12), "#1f6468 r0.7", _drawers[2])
 		words("MATCHES", 0.011, Vector3(-0.2 + 0.12 * i, 0.0346, -0.12), Color("e4d8bb"), "deco", _drawers[2]).rotation.x = -PI / 2.0

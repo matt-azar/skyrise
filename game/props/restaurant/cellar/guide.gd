@@ -61,7 +61,7 @@ func _put_back() -> void:
 		_out = -1
 
 
-## This year's page, which nobody saw being printed.
+## This year's page.
 func _add_star() -> void:
 	if (book.data.pages as Array).size() > YEARS.size():
 		return

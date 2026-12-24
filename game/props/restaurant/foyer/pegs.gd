@@ -6,19 +6,14 @@ extends Prop
 
 const GROUP := &"rest_foyer_pegs"
 const ON := {
-	2: "A scarf, knitted by somebody who could not stop.",
-	4: "A cane with a silver duck. The duck has been polished down to an idea.",
-	5: "A bowler, brushed.",
-	8: "An apron, still damp. IVY is stitched inside the band.",
+	2: "This is a knitted scarf.",
+	4: "The handle of this cane is a silver duck's head.",
+	5: "This is a bowler hat.",
+	8: "This is an apron. The name Ivy is stitched inside the band.",
 }
-const SEVEN: Array[String] = [
-	"No. 7. A good hanger, and nothing on it.",
-	"Cedar, and freshly dusted."
-]
 
 var _swing: Node3D
 var _tween: Tween
-var _asked := 0
 var _voice: Voice
 var _kept: Node3D
 
@@ -39,17 +34,6 @@ func _ready() -> void:
 			Captions.say(self, ON[number]))
 	handle("Look at hook 7", Vector3(0.19, 0.45, 0.2), Vector3(_x(7), 1.58, 0.1), _touch)
 	_voice = Voice.add_to(self, Vector3(1.2, 1.5, 2.5), -3.0)
-	var near := Area3D.new() # It only moves while there is somebody to see it.
-	near.collision_layer = 0
-	near.collision_mask = 0xFFFF
-	Blocks.add_shape(near, "Shape", Vector3(4.2, 2.0, 5.8), Vector3(0, 1.0, 2.9))
-	near.body_entered.connect(func(body: Node3D) -> void:
-		if body is Player:
-			_rock())
-	near.body_exited.connect(func(body: Node3D) -> void:
-		if body is Player and _tween != null:
-			_tween.kill())
-	add_child(near)
 	Blocks.light_from_probes(self)
 
 
@@ -80,10 +64,7 @@ func _touch(_player: Player) -> void:
 	var still := create_tween()
 	for turn: float in [0.13, -0.09, 0.05, 0.0]:
 		still.tween_property(_swing, "rotation:z", turn, 0.45).set_trans(Tween.TRANS_SINE)
-	Captions.say(self, SEVEN[_asked % SEVEN.size()], 4.0)
-	_asked += 1
-	if _asked == 1:
-		await get_tree().create_timer(3.6, false).timeout
+	if not _voice.is_speaking():
 		_voice.speak("restaurant_foyer/rose_seven")
 
 

@@ -1,66 +1,132 @@
 {
   "tab": {
-    "name": "tab book", "style": "letter", "size": [0.17, 0.25],
-    "pages": [[
-      { "title": "M. Personne", "center": true, "points": 62 }, { "small": "One glass a night. Always paid.", "center": true }, { "line": true },
-      { "columns": [["Monday", "1 absinthe", "paid"], ["Tuesday", "1 absinthe", "paid"], ["Wednesday", "1 absinthe", "paid"], ["Thursday", "1 absinthe", "paid"], ["Friday", "1 absinthe", "paid"], ["Saturday", "1 absinthe", "paid"], ["Sunday", "1 absinthe", "paid"]] },
-      { "line": true }, { "small": "Carried over from the last book, and from the book before that.", "center": true }
-    ], [
-      { "title": "M. Personne", "center": true, "points": 62 }, { "small": "Notes for whoever serves", "center": true }, { "line": true },
-      { "hand": "Last stool. He likes to see the machine.", "points": 42 }, { "hand": "Do not talk to him. Do not stare.", "points": 42 }, { "hand": "He leaves the coin by the saucer.", "points": 42 }, { "line": true },
-      { "hand": "Tonight, not yet.", "points": 42 }
-    ]]
+    "name": "tab book",
+    "style": "letter",
+    "size": [0.17, 0.25],
+    "pages": [
+      [
+        {"title": "Bar accounts", "center": true, "points": 62},
+        {"small": "This week", "center": true},
+        {"line": true},
+        {"columns": [["Dr. Lemoine", "3 quinquinas", "paid"], ["Mme. Astruc", "2 cassis", "paid"], ["M. Personne", "6 absinthes", "paid"], ["M. Hallier", "4 blond beers", "open"], ["Lenz brothers", "2 cognacs", "paid"]]},
+        {"line": true},
+        {"hand": "Ask M. Hallier to settle on Saturday.", "points": 42}
+      ],
+      [
+        {"title": "Regular guests", "center": true, "points": 62},
+        {"line": true},
+        {"hand": "Dr. Lemoine: quinquina with soda, no ice.", "points": 42},
+        {"hand": "Mme. Astruc: cassis, before dinner only.", "points": 42},
+        {"hand": "M. Personne: one absinthe at the last stool. He leaves the money by the glass.", "points": 42},
+        {"line": true},
+        {"hand": "Tonight: M. Personne, 1 absinthe.", "points": 42}
+      ]
+    ]
   },
   "letter": {
-    "name": "folded letter", "style": "letter", "size": [0.12, 0.17],
-    "pages": [[
-      { "text": "To the house,", "points": 40 }, { "gap": 8 },
-      { "hand": "I am giving up the bar. The guests are no trouble. My knees are.", "points": 50 },
-      { "hand": "The glasses are washed, and the lemons are cut.", "points": 50 },
-      { "hand": "The fountain is easy. A guest can work it. Let them.", "points": 50 }, { "gap": 8 },
-      { "hand": "The barman", "points": 50 }
-    ]]
+    "name": "folded letter",
+    "style": "letter",
+    "size": [0.12, 0.17],
+    "pages": [
+      [
+        {"text": "To Monsieur Anselme"},
+        {"gap": 8},
+        {"hand": "I am leaving my post at the end of the month. My knees no longer allow me to stand all evening.", "points": 46},
+        {"hand": "Only one tap of the absinthe fountain works. The plumber is coming on Thursday.", "points": 46},
+        {"hand": "The bar order is placed until the end of March.", "points": 46},
+        {"gap": 8},
+        {"hand": "E. Perrin, barman", "points": 46}
+      ]
+    ]
   },
   "note": {
-    "name": "note on the table", "style": "letter", "size": [0.12, 0.09],
-    "pages": [[{ "hand": "Back in five minutes. Please watch my chair.", "points": 72 }]]
+    "name": "note on the table",
+    "style": "letter",
+    "size": [0.12, 0.09],
+    "pages": [[{"hand": "Reserved from nine o'clock. Mme. Astruc, two guests.", "points": 68}]]
   },
   "card": {
-    "name": "card about the absinthe", "style": "deco", "size": [0.12, 0.18],
-    "pages": [[
-      { "title": "The Green Hour", "center": true, "points": 66 }, { "small": "every evening, until it is over", "center": true }, { "line": true },
-      { "text": "Pour a dose, up to the neck of the well." }, { "text": "Lay the spoon across. One sugar." }, { "text": "Open the tap to a drip." }, { "text": "Wait. The waiting is the drink." }, { "line": true },
-      { "small": "The house is not answerable for the wallpaper.", "center": true }
-    ]]
+    "name": "card about the absinthe",
+    "style": "deco",
+    "size": [0.12, 0.18],
+    "pages": [
+      [
+        {"title": "The Green Hour", "center": true, "points": 66},
+        {"small": "Every evening from five to seven", "center": true},
+        {"line": true},
+        {"text": "1. Pour one dose of absinthe."},
+        {"text": "2. Lay the spoon across the glass, with a sugar cube on it."},
+        {"text": "3. Open the tap until it drips on the sugar."},
+        {"text": "4. Close the tap when the glass is nearly full."},
+        {"line": true},
+        {"small": "One glass, 1 franc", "center": true}
+      ]
+    ]
   },
   "paper_exposition": {
-    "name": "The Moving Sidewalk", "style": "newspaper", "size": [0.3, 0.42],
-    "pages": [[
-      { "title": "The Moving Sidewalk", "center": true, "points": 64 }, { "small": "The Exposition's own paper. Paris, 1900. Edition for visitors.", "center": true }, { "line": true },
-      { "title": "Gentleman rides all day, arrives nowhere", "points": 38 }, { "text": "A visitor stepped on the moving sidewalk on Tuesday morning and was still on it at dusk. He told our reporter that he had seen everything twice and would now begin to look at it." }, { "line": true },
-      { "title": "Palace of Electricity too bright to find", "points": 38 }, { "text": "Several parties were unable to enter the Palace after dark, having shut their eyes. The management will dim it on Thursdays." }, { "line": true },
-      { "title": "Restaurants", "points": 38 }, { "text": "We dined at Personne. The soup was so clear that we returned it, believing the plate empty. It was the best soup in Paris." }, { "line": true },
-      { "small": "Lost: one evening, between the Champ de Mars and the river. The finder may keep it." }
-    ]]
+    "name": "The Exposition Gazette",
+    "style": "newspaper",
+    "size": [0.3, 0.42],
+    "pages": [
+      [
+        {"title": "The Exposition Gazette", "center": true, "points": 60},
+        {"small": "Paris, Friday, July 20, 1900", "center": true},
+        {"line": true},
+        {"title": "The first line of the Métropolitain opens", "points": 38},
+        {"text": "The underground railway between the Porte de Vincennes and the Porte Maillot opened to the public yesterday at one o'clock. A second-class ticket costs 15 centimes."},
+        {"line": true},
+        {"title": "The moving sidewalk", "points": 38},
+        {"text": "The moving sidewalk runs every day in a loop of about three and a half kilometers. It has two platforms, one faster than the other. Visitors should hold the posts when they step across."},
+        {"line": true},
+        {"title": "Olympic Games", "points": 38},
+        {"text": "Michel Théato won the marathon yesterday in just under three hours. The runners followed the old city walls in great heat."}
+      ]
+    ]
   },
   "paper_nothing": {
-    "name": "The Little Nothing", "style": "newspaper", "size": [0.3, 0.42],
-    "pages": [[
-      { "title": "The Little Nothing", "center": true, "points": 68 }, { "small": "Evening. What did not happen, reported in full.", "center": true }, { "line": true },
-      { "title": "Third star not awarded", "points": 38 }, { "text": "The Guide declines to say whether its inspector has visited. It also declines to say whether it has an inspector. The chef has asked for more butter." }, { "line": true },
-      { "title": "Society", "points": 38 }, { "text": "M. Personne dined out. He wore a bowler hat." }, { "line": true },
-      { "title": "Science", "points": 38 }, { "text": "A machine now plays three violins at once without a violinist. The violinists are taking it well." }, { "line": true },
-      { "title": "For sale", "points": 38 }, { "text": "Fourteen chairs, hardly sat in. A mirror, some use left. Apply at any hour and wait." }
-    ]]
+    "name": "The Evening Courier",
+    "style": "newspaper",
+    "size": [0.3, 0.42],
+    "pages": [
+      [
+        {"title": "The Evening Courier", "center": true, "points": 60},
+        {"small": "Paris, Friday, July 20, 1900", "center": true},
+        {"line": true},
+        {"title": "City news", "points": 38},
+        {"text": "A cab horse fell on the rue de Rivoli this morning and held up the omnibuses for an hour. The driver was not hurt."},
+        {"line": true},
+        {"title": "Dining out", "points": 38},
+        {"text": "Personne has added pressed duck to its menu. Tables should be reserved two days ahead."},
+        {"line": true},
+        {"title": "Music", "points": 38},
+        {"text": "The café on the boulevard Poissonnière will have an orchestra of eight on Saturdays until September."},
+        {"line": true},
+        {"title": "For sale", "points": 38},
+        {"text": "Fourteen bentwood chairs and a zinc counter, in good condition. Apply to the concierge, 12 rue des Martyrs."}
+      ]
+    ]
   },
   "paper_weather": {
-    "name": "The Evening Barometer", "style": "newspaper", "size": [0.3, 0.42],
-    "pages": [[
-      { "title": "The Evening Barometer", "center": true, "points": 58 }, { "small": "Weather, tides and opinions", "center": true }, { "line": true },
-      { "title": "Tomorrow", "points": 38 }, { "text": "Change. The same is expected of the day after. Readers who planted umbrellas in April may lift them now." }, { "line": true },
-      { "title": "Cats", "points": 38 }, { "text": "A white cat is reported in the bars of the quarter. It is known by its saucers." }, { "line": true },
-      { "title": "Dominoes", "points": 38 }, { "text": "The café tournament ended in a draw between the last two players. The cup will be cut in half." }, { "line": true },
-      { "title": "Letters", "points": 38 }, { "text": "Sir, the blue hour lasts longer than it used to. I have timed it from my window. Yours, a tenant of the third floor." }
-    ]]
+    "name": "Weather and Markets",
+    "style": "newspaper",
+    "size": [0.3, 0.42],
+    "pages": [
+      [
+        {"title": "Weather and Markets", "center": true, "points": 60},
+        {"small": "Paris, Friday, July 20, 1900", "center": true},
+        {"line": true},
+        {"title": "Weather", "points": 38},
+        {"text": "The heat will continue tomorrow, with a light wind from the south. The city asks residents to save water in the afternoon."},
+        {"line": true},
+        {"title": "Prices at Les Halles", "points": 38},
+        {"text": "Butter and eggs are dearer because of the heat. Strawberries are finished. Melons have arrived from Cavaillon."},
+        {"line": true},
+        {"title": "Dominoes", "points": 38},
+        {"text": "The café tournament of the ninth arrondissement will be held on Sunday at two o'clock. Entry is 50 centimes."},
+        {"line": true},
+        {"title": "Lost", "points": 38},
+        {"text": "A white cat with a blue collar was lost near the rue Lafayette. There is a reward."}
+      ]
+    ]
   }
 }

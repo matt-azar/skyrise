@@ -11,13 +11,11 @@ const TINT := 0.055
 const SPOTS: Array[Array] = [
 	[Vector3(-3.83, 2.32, 0.95), 90.0], [Vector3(-1.05, 2.25, 4.58), 180.0], [Vector3(3.88, 2.3, 1.95), -90.0], [Vector3(3.88, 1.95, -1.5), -90.0], [Vector3(-3.83, 2.2, 3.75), 90.0],
 ]
-const LINES: Array[String] = ["Gilt and green, part of the paper. It was not here before.", "The same dragonfly. The other wall.", "Paint. A little warm.", "It holds very still for something that keeps moving."]
 
 var left := 0.0
 
 var _fly: Node3D
 var _spot := -1
-var _touched := 0
 var _busy := false
 var _sheet: ColorRect
 
@@ -45,9 +43,7 @@ func _ready() -> void:
 			tube([Vector3(0, 0, 0.001), Vector3(side * long * 0.5, 0.006, 0.001), Vector3(side * long * 0.96, 0, 0.001)], 0.0016, RestDish.GILT, one)
 	tube([Vector3(0, 0.05, 0.006), Vector3(0, 0.01, 0.008), Vector3(0.004, -0.07, 0.007), Vector3(-0.004, -0.15, 0.005), Vector3(0.012, -0.21, 0.004)], 0.0065, RestDish.GILT, _fly)
 	ball(0.012, Vector3(0, 0.062, 0.008), "#14565c r0.2", _fly)
-	handle("Touch the dragonfly", Vector3(0.36, 0.34, 0.08), Vector3(0, -0.05, 0.03), _touch, _fly)
 	_fly.hide()
-	(_fly.get_child(-1) as Interactable).collision_layer = 0
 	set_process(false)
 	Blocks.light_from_probes(self)
 
@@ -106,7 +102,6 @@ func _is_free(restaurant: Personne, spot: int) -> bool:
 func _put(spot: int) -> void:
 	_spot = spot
 	_fly.visible = spot >= 0
-	(_fly.get_child(-1) as Interactable).collision_layer = Interactable.LAYER if spot >= 0 else 0
 	if spot >= 0:
 		_fly.position = SPOTS[spot][0]
 		_fly.rotation = Vector3(0, deg_to_rad(SPOTS[spot][1]), 0) + Vector3(0, 0, 0.25)
@@ -114,9 +109,3 @@ func _put(spot: int) -> void:
 
 func is_out() -> bool:
 	return _spot >= 0
-
-
-func _touch(_player: Player) -> void:
-	Captions.say(self, LINES[_touched % LINES.size()])
-	_touched += 1
-	sound("click", _fly.position, -26.0, 0.6)

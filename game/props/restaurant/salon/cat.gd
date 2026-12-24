@@ -1,27 +1,19 @@
 class_name RestSalonCat
 extends Prop
 ## M. Quatorze: a tall wooden cat with a napkin round its neck, who is the fourteenth
-## guest when thirteen sit down. The player can carry it to the table. It moves, and
-## eats, only while nobody looks.
+## guest when thirteen sit down, as hotels really did. The player can carry it to the
+## table. Left anywhere else, it is put back in its corner while nobody looks.
 
 const TICK := 5.0
-const NEAR := 16.0
 const WOOD := "#17120f r0.22"
 const NAPKIN := "#efe9da r0.8"
-## Where it is found when nobody has seated it, from the corner it belongs in, and the
-## way it faces, in degrees.
-const SPOTS: Array[Array] = [
-	[Vector3(0, 0.16, 0), -40.0], [Vector3(0.1, 0, 2.85), -90.0], [Vector3(-6.75, 0, 4.4), 140.0],
-	[Vector3(-1.75, 0, 9.55), -120.0], # In the garden, by the fish.
-]
+const HOME := Vector3(0, 0.16, 0) # On its stand in the corner.
+const FACING := -40.0 # Degrees.
 
 ## "spot", "table" or "held".
 var place := "spot"
-var spot := 0
 
 var _body: Node3D
-var _head: Node3D
-var _bib: Node3D
 var _shape: CollisionShape3D
 var _touch: Interactable
 var _held: Held
@@ -31,9 +23,7 @@ var _seat: RestSalonFourteenth
 func _ready() -> void:
 	remember()
 	_body = pivot(Vector3.ZERO)
-	var parts := draw(_body)
-	_head = parts[0]
-	_bib = parts[1]
+	draw(_body)
 	Blocks.add_shape(self, "CatShape", Vector3(0.24, 0.66, 0.26), Vector3(0, 0.33, 0))
 	_shape = get_node(^"CatShape") as CollisionShape3D
 	_touch = handle("Carry M. Quatorze", Vector3(0.28, 0.5, 0.28), Vector3(0, 0.46, 0.02), take, _body)
@@ -51,8 +41,8 @@ func _ready() -> void:
 	_put()
 
 
-## The cat, facing +Z, 0.72 tall. Returns its head and its napkin, which turn.
-static func draw(root: Node3D) -> Array[Node3D]:
+## The cat, facing +Z, 0.72 tall.
+static func draw(root: Node3D) -> void:
 	var body := Node3D.new()
 	root.add_child(body)
 	_part(body, Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.115, 0), Vector2(0.128, 0.02), Vector2(0.13, 0.09), Vector2(0.115, 0.19), Vector2(0.09, 0.3), Vector2(0.072, 0.4), Vector2(0.056, 0.47), Vector2(0.046, 0.52), Vector2(0, 0.53)]), Blocks.material(WOOD), 28, Vector2(0.92, 1.0)), Vector3(0, 0.02, -0.01))
@@ -93,7 +83,6 @@ static func draw(root: Node3D) -> Array[Node3D]:
 		var end := _part(bib, Shapes.prism(PackedVector2Array([Vector2(0, -0.01), Vector2(0.085, 0.022), Vector2(0.078, -0.03), Vector2(0, 0.01)]), 0.006, Blocks.material(NAPKIN)), Vector3(0, 0.005, -0.066))
 		end.rotation = Vector3(0, PI if side < 0.0 else 0.0, side * 0.35)
 	GreenhouseParts.join(bib, "rest_salon_cat_bib")
-	return [head, bib]
 
 
 static func _part(root: Node3D, mesh: Mesh, at: Vector3) -> MeshInstance3D:
@@ -137,37 +126,19 @@ func _put() -> void:
 	if place == "table" and _seat != null:
 		_body.global_transform = _seat.guest()
 	elif place != "held":
-		_body.position = SPOTS[spot][0]
-		_body.rotation = Vector3(0, deg_to_rad(SPOTS[spot][1]), 0)
+		_body.position = HOME
+		_body.rotation = Vector3(0, deg_to_rad(FACING), 0)
 	_shape.position = _body.position + Vector3.UP * 0.33
 	_touch.prompt = "Carry M. Quatorze" if place != "table" else "Take M. Quatorze from the table"
 
 
 func _tick() -> void:
 	var restaurant := Personne.of(self)
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	if restaurant == null or player == null:
-		return
-	if place == "held":
+	if restaurant != null and place == "held":
 		_come_back(restaurant)
-		return
-	var from := _body.global_position + Vector3.UP * 0.5
-	if player.global_position.distance_to(from) > NEAR or restaurant.is_watched(from):
-		return
-	_look_at_player(player)
-	if place == "table":
-		if _seat != null and _seat.bite():
-			_bib.rotation.z = randf_range(-0.4, 0.4)
 
 
-## Its head follows whoever is in the room, never quite far enough to be sure.
-func _look_at_player(player: Player) -> void:
-	var way := _body.to_local(player.global_position)
-	_head.rotation.y = clampf(atan2(way.x, way.z), -1.15, 1.15)
-	_head.rotation.z = randf_range(-0.09, 0.09)
-
-
-## Put down anywhere else, it finds its own way home.
+## Put down anywhere else, it is carried back to its corner.
 func _come_back(restaurant: Personne) -> void:
 	if is_instance_valid(_held):
 		if not _held.get_parent() is Hands.Dropped:
@@ -177,21 +148,18 @@ func _come_back(restaurant: Personne) -> void:
 		_held.get_parent().queue_free()
 	_held = null
 	place = "spot"
-	spot = 0
 	_put()
 
 
 func capture() -> Variant:
-	return {"place": place, "spot": spot}
+	return {"place": place}
 
 
 func restore(state: Variant) -> void:
 	var kept: Dictionary = state
-	spot = clampi(int(kept.get("spot", 0)), 0, SPOTS.size() - 1)
 	place = String(kept.get("place", "spot"))
 	if place == "held": # Whatever it was carried to, it went home.
 		place = "spot"
-		spot = 0
 	_put()
 	if _seat != null:
 		_seat.show_guest()

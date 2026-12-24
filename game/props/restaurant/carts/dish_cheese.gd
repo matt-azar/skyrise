@@ -108,4 +108,4 @@ static func taste(data: Dictionary) -> String:
 		var facts: Dictionary = cheeses()[picks[gone - 1]]
 		return "%s. %s" % [facts.name, facts.about + "."]
 	var good := float(data.get("quality", 1.0))
-	return "Quiet, then louder, then a brass band. Just right." if good > 0.85 else "A good plate, in an interesting order." if good > 0.5 else "The strong one spoke first. Nobody else was heard."
+	return "The cheeses go well together, from mild to strong." if good > 0.85 else "It is a good plate, but the choice could be better." if good > 0.5 else "The strong cheeses came too early and hid the mild ones."

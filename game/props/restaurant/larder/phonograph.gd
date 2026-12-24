@@ -1,5 +1,5 @@
 extends Prop
-## Gaspard's wax cylinders. He would not write a letter, but he would talk to a horn.
+## Gaspard's wax cylinders, with his instructions for the larder.
 
 const LINES: Array[String] = ["oyster", "ice", "lobsters", "sea", "guest"]
 

@@ -1,17 +1,9 @@
 extends Prop
-## The cabinet of lost things under the hats. Six drawers, each with something nobody has
-## come back for.
+## The cabinet of lost things under the hats. It has six drawers.
 
 const FRONT := 0.192
 const DRAWER := Vector3(0.7, 0.33, 0.34)
-const INSIDE: Array[Dictionary] = [
-	{"label": "Gloves", "line": "Forty left gloves. The right ones got home."},
-	{"label": "Teeth", "line": "One set, smiling. They have heard the joke before."},
-	{"label": "Keys", "line": "Eleven keys. None of them has ever missed a door."},
-	{"label": "Letters", "line": "A bundle in ribbon. The knot has never been undone."},
-	{"label": "Eyes", "line": "Two glass eyes, one brown, one blue. They are not a pair. They look well together."},
-	{"label": "Empty", "line": "An empty drawer, neatly labeled."},
-]
+const LABELS: Array[String] = ["Gloves", "Dentures", "Keys", "Letters", "Glass eyes", "Other"]
 
 var open: Array[bool] = [false, false, false, false, false, false]
 
@@ -21,7 +13,7 @@ var _handles: Array[Interactable] = []
 
 func _ready() -> void:
 	remember()
-	for i: int in INSIDE.size():
+	for i: int in LABELS.size():
 		var drawer := pivot(Vector3((i % 3 - 1) * 0.74, 0.66 if i < 3 else 0.29, FRONT))
 		var still := pivot(Vector3.ZERO, drawer)
 		rounded(Vector3(DRAWER.x, DRAWER.y, 0.022), 0.006, Vector3.ZERO, "rest_wood_loose", still)
@@ -33,7 +25,7 @@ func _ready() -> void:
 		box(Vector3(0.15, 0.046, 0.003), Vector3(0, 0.035, 0.012), "#efe6cc r0.85", still)
 		_fill(i, still)
 		HotelPaper.merge(still)
-		words(INSIDE[i].label, 0.032, Vector3(0, 0.036, 0.0145), Color("2a2018"), "script", drawer)
+		words(LABELS[i], 0.03, Vector3(0, 0.036, 0.0145), Color("2a2018"), "script", drawer)
 		_drawers.append(drawer)
 		_handles.append(handle("", Vector3(DRAWER.x, DRAWER.y, 0.05), Vector3(0, 0, 0.012), func(_player: Player) -> void: _pull(i), drawer))
 		_place(i)
@@ -56,8 +48,6 @@ func _pull(i: int) -> void:
 	sound("drawer_open" if open[i] else "drawer_close", _drawers[i].position, -10.0)
 	create_tween().tween_property(_drawers[i], "position:z", FRONT + (0.27 if open[i] else 0.0), 0.4).set_trans(Tween.TRANS_SINE)
 	_name_it(i)
-	if open[i]:
-		Captions.say(self, INSIDE[i].line, 4.0)
 
 
 func _place(i: int) -> void:

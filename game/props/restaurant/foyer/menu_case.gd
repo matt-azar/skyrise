@@ -23,7 +23,7 @@ func _ready() -> void:
 	_motto = words("", 0.023, Vector3(0, 1.3, FRONT), Color("7a5a2a"), "serif_italic")
 	_motto.width = 0.44 / _motto.pixel_size
 	_motto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	words("Prices are given on request, and forgotten.", 0.016, Vector3(0, 1.225, FRONT), ink, "serif_italic")
+	words("Prices are given on request.", 0.016, Vector3(0, 1.225, FRONT), ink, "serif_italic")
 	var pane := box(Vector3(0.5, 0.78, 0.002), Vector3(0, 1.57, 0.058), "#dcebe4 r0.05 a0.1")
 	pane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for side: float in [-1.0, 1.0]:

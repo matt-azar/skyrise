@@ -1,14 +1,14 @@
 {
   "lines": {
-    "tube_1": {"voice": "bf_isabella", "effect": "speaker", "text": "Odile. The range is lit. The consommé does not like to be hurried. Neither do I."},
-    "tube_2": {"voice": "bf_isabella", "effect": "speaker", "text": "If the butter is quiet, it is ready. If it is black, it is Tuesday's butter."},
-    "tube_3": {"voice": "bf_isabella", "effect": "speaker", "text": "One cover tonight. So there are no small mistakes."},
-    "tube_4": {"voice": "bf_isabella", "effect": "speaker", "text": "He is anonymous. That is how we know that it is him."},
-    "tube_5": {"voice": "bf_isabella", "effect": "speaker", "text": "Table for one. Same as always. He likes it hot."},
-    "boil": {"voice": "bf_isabella", "effect": "speaker", "text": "I can hear it boiling from here. Turn it down."},
-    "black": {"voice": "bf_isabella", "effect": "speaker", "text": "That was butter. Tip it out. We say nothing."},
-    "clear": {"voice": "bf_isabella", "effect": "speaker", "text": "I can read the date on the coin. Send it."},
-    "golden": {"voice": "bf_isabella", "effect": "speaker", "text": "Golden. You listened. Send it."},
-    "rung": {"voice": "bf_isabella", "effect": "speaker", "text": "Service. Leave it. It will be fetched."}
+    "tube_1": {"voice": "bf_isabella", "effect": "speaker", "text": "This is Odile. The range is lit, and the stock for the consommé is on the left."},
+    "tube_2": {"voice": "bf_isabella", "effect": "speaker", "text": "Wait for the butter to go quiet before you put in the sole."},
+    "tube_3": {"voice": "bf_isabella", "effect": "speaker", "text": "The orders are on the rail at the pass. Ring the bell when a dish is ready."},
+    "tube_4": {"voice": "bf_isabella", "effect": "speaker", "text": "The sauce chart is over the bench. Begin with butter and flour."},
+    "tube_5": {"voice": "bf_isabella", "effect": "speaker", "text": "Please check that the dinner plates are warm."},
+    "boil": {"voice": "bf_isabella", "effect": "speaker", "text": "The consommé is boiling. Turn the gas down."},
+    "black": {"voice": "bf_isabella", "effect": "speaker", "text": "That butter is burned. Tip it out and start again."},
+    "clear": {"voice": "bf_isabella", "effect": "speaker", "text": "You can read the date on the coin, so it is clear. Send it out."},
+    "golden": {"voice": "bf_isabella", "effect": "speaker", "text": "That sole is cooked well. Send it out."},
+    "rung": {"voice": "bf_isabella", "effect": "speaker", "text": "Thank you. A waiter will come for it."}
   }
 }

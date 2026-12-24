@@ -13,7 +13,7 @@ static func held(facts: Dictionary, level: float, silt: float) -> Held:
 	made.on_use = func(by: Player) -> void:
 		if pour(made, 0.06):
 			Sounds.play(made, "penthouse_sip", Vector3.ZERO, -8.0)
-			Captions.say(made, "Straight from the decanter. Nobody saw." if silt < 0.05 else "Straight from the decanter. A little gritty. Nobody saw.")
+			Captions.say(made, "The wine is clear and smooth." if silt < 0.05 else "There is grit from the sediment in the wine.")
 			Hands.of(by).describe()
 	show(made)
 	return made

@@ -8,12 +8,12 @@ extends Prop
 signal set_down(data: Dictionary)
 signal eaten(data: Dictionary, by_player: bool)
 
-const WAIT := 8.0 # Nobody is in a hurry.
+const WAIT := 8.0
 
 ## Nobody eats here if this is off, as at the pass.
 @export var guest := true
 ## What it is called while it is empty.
-@export var empty_prompt := "A place, laid for one"
+@export var empty_prompt := "Set a dish here"
 
 var data: Dictionary = {}
 
@@ -48,7 +48,7 @@ func use(player: Player) -> void:
 	var carried := hands.item
 	if carried != null and String(carried.id).begins_with("dish:"):
 		if not data.is_empty():
-			Captions.say(self, "Clear the plate first." if not is_full() else "There is already something here.")
+			Captions.say(self, "Clear the plate first." if not is_full() else "There is already a dish here.")
 			return
 		data = carried.data.duplicate(true)
 		hands.discard()
@@ -57,7 +57,7 @@ func use(player: Player) -> void:
 		set_down.emit(data)
 		_wait_for_nobody()
 	elif data.is_empty():
-		Captions.say(self, "Laid for one. It wants a plate.")
+		Captions.say(self, "You need a finished course to set down here.")
 	elif not is_full():
 		hands.take(RestDish.held_from(data))
 		data = {}

@@ -62,7 +62,7 @@ func test_restaurant_bar_green_hour_passes() -> void:
 func test_restaurant_bar_nobody_drinks_and_pays() -> void:
 	var place := await enter("BarLast") as Prop
 	RestBarAbsinthe.give(game.player, {"dose": 1.0, "water": 1.0, "haste": 0.0, "left": 1.0, "sweet": true})
-	await reach(place, Vector3(-0.55, -1.1, 0.75), find(place, "M. Personne's place"), "his place")
+	await reach(place, Vector3(-0.55, -1.1, 0.75), find(place, "Serve M. Personne"), "his place")
 	check(Hands.of(game.player).item == null, "the glass was not set down")
 	await physics_frames(30)
 	look_at_point(place.global_position + Vector3(4, 1, 8))

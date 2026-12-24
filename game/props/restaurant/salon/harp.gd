@@ -10,7 +10,7 @@ const TOP := 0.82
 const COUNT := 8
 const NOTES: Array[int] = [72, 74, 76, 77, 79, 81, 83, 84] # C major, from C5.
 const LINES: Array[float] = [0.86, 0.76, 0.66, 0.6, 0.5, 0.4, 0.3, 0.24] # How full, at the gold line.
-const START: Array[float] = [0.86, 0.76, 0.36, 0.6, 0.5, 0.1, 0.3, 0.24] # Somebody has been thirsty.
+const START: Array[float] = [0.86, 0.76, 0.36, 0.6, 0.5, 0.1, 0.3, 0.24] # Two are too low.
 const BEND := 7.0 # Half steps from a full glass to an empty one.
 const TRUE_ENOUGH := 0.035 # Near enough to the line.
 const RIM := 0.039
@@ -209,7 +209,7 @@ func _finish(tune: String) -> void:
 	if not tunes.has(tune):
 		tunes.append(tune)
 	played.emit(tune)
-	Captions.say(self, "The whole tune, and in tune.")
+	Captions.say(self, "You played %s." % tune)
 
 
 func _on_pressed(event: InputEvent) -> void:

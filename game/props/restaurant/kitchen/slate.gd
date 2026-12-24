@@ -1,7 +1,7 @@
 extends Prop
 ## The blackboard with the evening's work. A course is struck out once it has been served.
 
-const NAMES: Array[Array] = [["oysters", "Oysters. Gaspard"], ["consomme", "Consommé. Clear, or not at all"], ["sole", "Sole. Turn it ONCE"], ["sorbet", "Sorbet. Gaspard has the ice"], ["duck", "Duck. Mind the press"], ["cheese", "Cheese. Do not wake the blue one"], ["souffle", "Soufflé. Do not open the oven"]]
+const NAMES: Array[Array] = [["oysters", "Oysters (Gaspard)"], ["consomme", "Consommé (Odile)"], ["sole", "Sole meunière (Odile)"], ["sorbet", "Sorbet (Gaspard)"], ["duck", "Pressed duck (at the table)"], ["cheese", "Cheese (trolley)"], ["souffle", "Soufflé (Bettine)"]]
 
 var _lines: Dictionary[String, Label3D] = {}
 var _strokes: Dictionary[String, MeshInstance3D] = {}
@@ -20,10 +20,10 @@ func _ready() -> void:
 		stroke.rotation.z = 0.012 * (1 - 2 * (i % 2))
 		_strokes[NAMES[i][0]] = stroke
 	_foot = words("", 0.075, Vector3(0, -0.435, 0.036), Color("e2b65c"), "hand")
-	handle("The evening's work", Vector3(1.6, 1.0, 0.08), Vector3(0, 0, 0.03), func(_player: Player) -> void:
+	handle("Read the blackboard", Vector3(1.6, 1.0, 0.08), Vector3(0, 0, 0.03), func(_player: Player) -> void:
 		var restaurant := Personne.of(self)
 		var done := restaurant.count_served() if restaurant != null else 0
-		Captions.say(self, "Seven courses, one cover." if done == 0 else "Seven out. Seven crossed off." if done == 7 else "%d gone out, %d to go. One cover." % [done, 7 - done]))
+		Captions.say(self, "None of the seven courses has gone out yet." if done == 0 else "All seven courses have gone out." if done == 7 else "Courses sent out: %d of 7." % done))
 	FloorManager.when_complete(_listen)
 	Blocks.light_from_probes(self)
 	_show()
@@ -44,4 +44,4 @@ func _show() -> void:
 		var done := restaurant != null and restaurant.has_served(id)
 		_strokes[id].visible = done
 		_lines[id].modulate = Color("8f9288") if done else Color("ece6d4")
-	_foot.text = "All of it. He ate all of it." if restaurant != null and restaurant.has_star() else "Covers: 1. As usual."
+	_foot.text = "All served." if restaurant != null and restaurant.has_star() else "Dinner is at eight."

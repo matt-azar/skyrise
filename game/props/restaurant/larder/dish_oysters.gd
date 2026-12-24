@@ -33,8 +33,8 @@ static func draw(root: Node3D, data: Dictionary) -> void:
 static func taste(data: Dictionary) -> String:
 	var quality := float(data.get("quality", 0.5))
 	if quality > 0.85:
-		return "Cold, salt, and all its water still in it. The sea, with manners."
-	return "Very good. A little of the sea was lost on the way." if quality > 0.5 else "There is some shell in it. Sailors have eaten worse, and said so."
+		return "The oysters are cold and salty, with all of their water."
+	return "The oysters are good, but some of their water was spilled." if quality > 0.5 else "There are bits of shell in the oysters."
 
 
 ## Where the oyster with this number lies. Hinges point out.

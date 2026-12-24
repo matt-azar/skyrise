@@ -1,12 +1,12 @@
 {
   "bottles": [
-    { "id": "gentian", "name": "Gentian", "shape": 2, "glass": "#c9a83a", "liquid": "#e0b32a", "smell": "Gentian. Roots, mud and good intentions.", "taste": "Bitter enough to be good for you." },
-    { "id": "cassis", "name": "Crème de cassis", "shape": 1, "glass": "#4a1230", "liquid": "#5a0f34", "smell": "Black currants. Somebody's summer, with the lid on.", "taste": "Sweet, dark and nearly jam." },
-    { "id": "violet", "name": "Violet liqueur", "shape": 3, "glass": "#5a3f8e", "liquid": "#7a5cc0", "smell": "Violets, and the inside of a glove.", "taste": "It is like drinking a hat." },
-    { "id": "cognac", "name": "Cognac, 1878", "shape": 3, "glass": "#5a2a10", "liquid": "#a8571a", "smell": "Oak, plums and an old staircase.", "taste": "Warm all the way down, and then warm again." },
-    { "id": "marc", "name": "Marc of Burgundy", "shape": 0, "glass": "#31502c", "liquid": "#d9c98a", "smell": "Grape skins and a cellar door. Lucien's, by the thumbprint.", "taste": "You can feel your eyebrows." },
-    { "id": "mint", "name": "Peppermint", "shape": 1, "glass": "#0f6a44", "liquid": "#1c9a5e", "smell": "Mint. The whole room gets colder.", "taste": "A very clean lamppost." },
-    { "id": "quinquina", "name": "Quinquina", "shape": 0, "glass": "#5c1a14", "liquid": "#8e2a1c", "smell": "Orange peel, bark and a small pharmacy.", "taste": "Red wine that has read a medical book." },
-    { "id": "water", "name": "Orange flower water", "shape": 2, "glass": "#2a5c86", "liquid": "#dfe9ea", "smell": "Orange flowers. The pastry kitchen has been looking for this.", "taste": "Perfume. It was never meant to be drunk." }
+    { "id": "gentian", "name": "Gentian", "shape": 2, "glass": "#c9a83a", "liquid": "#e0b32a", "smell": "It smells of roots and dry earth.", "taste": "It is very bitter." },
+    { "id": "cassis", "name": "Crème de cassis", "shape": 1, "glass": "#4a1230", "liquid": "#5a0f34", "smell": "It smells of ripe black currants.", "taste": "It is sweet and thick, like jam." },
+    { "id": "violet", "name": "Violet liqueur", "shape": 3, "glass": "#5a3f8e", "liquid": "#7a5cc0", "smell": "It smells strongly of violets.", "taste": "It is sweet and tastes of flowers." },
+    { "id": "cognac", "name": "Cognac, 1878", "shape": 3, "glass": "#5a2a10", "liquid": "#a8571a", "smell": "It smells of oak and plums.", "taste": "It is smooth and warm." },
+    { "id": "marc", "name": "Marc of Burgundy", "shape": 0, "glass": "#31502c", "liquid": "#d9c98a", "smell": "It smells of grape skins.", "taste": "It is rough and very strong." },
+    { "id": "mint", "name": "Peppermint", "shape": 1, "glass": "#0f6a44", "liquid": "#1c9a5e", "smell": "It smells of fresh mint.", "taste": "It is sweet and cold." },
+    { "id": "quinquina", "name": "Quinquina", "shape": 0, "glass": "#5c1a14", "liquid": "#8e2a1c", "smell": "It smells of orange peel and bark.", "taste": "It tastes of red wine with a bitter finish." },
+    { "id": "water", "name": "Orange flower water", "shape": 2, "glass": "#2a5c86", "liquid": "#dfe9ea", "smell": "It smells of orange blossom. It is meant for pastry.", "taste": "It tastes like perfume." }
   ]
 }

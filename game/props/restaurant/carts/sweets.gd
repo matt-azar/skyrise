@@ -181,8 +181,8 @@ func _show_handles() -> void:
 		_lid_handles[i].position.y = _closed[i].y if domes[i] else _closed[i].y / 2.0 - 0.01
 		var under: Interactable = [_cake_handle, _eclair_handle, _tart_handle][i]
 		under.collision_layer = Interactable.LAYER if domes[i] else 0
-	_eclair_handle.prompt = "Take an éclair" if eclairs > 0 else "A plate that had éclairs"
-	_tart_handle.prompt = "Take some tart" if tart_left > 0 else "Crumbs"
+	_eclair_handle.prompt = "Take an éclair" if eclairs > 0 else "Empty plate"
+	_tart_handle.prompt = "Take some tart" if tart_left > 0 else "Empty tart dish"
 
 
 func _take_cake(player: Player) -> void:
@@ -191,7 +191,7 @@ func _take_cake(player: Player) -> void:
 		if i != missing and not taken.has(i):
 			left.append(i)
 	if left.is_empty():
-		Captions.say(self, "All gone.")
+		Captions.say(self, "There is no cake left.")
 		return
 	var next := left[0] # The one beside the gap, as anybody would.
 	for i: int in left:
@@ -200,46 +200,44 @@ func _take_cake(player: Player) -> void:
 	taken.append(next)
 	sound("hotel_silver", CAKE, -10.0)
 	_draw_cake()
-	Hands.of(player).take(_dessert("cake", "Slice of chocolate cake", _cake_slice(), RestCartsKit.set_at(Vector3(0, 0.0095, -0.055), Vector3.ZERO, Vector3.ONE * 0.95), ["Dark, damp and serious.", "The cherry was hiding a second layer of opinion.", "Finished. The crumbs are yours too."]))
-	if taken.size() == 1:
-		Captions.say(self, "Chocolate, and more chocolate.")
+	Hands.of(player).take(_dessert("cake", "Slice of chocolate cake", _cake_slice(), RestCartsKit.set_at(Vector3(0, 0.0095, -0.055), Vector3.ZERO, Vector3.ONE * 0.95), 3, "It is dark chocolate cake, with a cherry on top."))
 	_fill_up()
 
 
 func _take_eclair(player: Player) -> void:
 	if eclairs <= 0:
-		Captions.say(self, "Six éclairs were here. The plate remembers.")
+		Captions.say(self, "There are no éclairs left.")
 		return
 	eclairs -= 1
 	_refresh()
 	sound("hotel_china", ECLAIRS, -14.0, 1.2)
-	Hands.of(player).take(_dessert("eclair", "Éclair", RestCartsKit.cached("eclair", _eclair_mesh), RestCartsKit.set_at(Vector3(0, 0.0095, 0.01), Vector3(0, 24, 0)), ["Coffee cream. It was worth the tie.", "The name means lightning. It is about that quick."]))
+	Hands.of(player).take(_dessert("eclair", "Éclair", RestCartsKit.cached("eclair", _eclair_mesh), RestCartsKit.set_at(Vector3(0, 0.0095, 0.01), Vector3(0, 24, 0)), 2, "It is filled with coffee cream."))
 	_fill_up()
 
 
 func _take_tart(player: Player) -> void:
 	if tart_left <= 0:
-		Captions.say(self, "Crumbs, and one very round stain.")
+		Captions.say(self, "There is no tart left.")
 		return
 	tart_left -= 1
 	_refresh()
 	sound("hotel_silver", TART, -12.0, 1.1)
-	Hands.of(player).take(_dessert("tart", "Slice of berry tart", RestCartsKit.cached("tart slice", _tart_mesh.bind(-29.0, 29.0)), RestCartsKit.set_at(Vector3(0, 0.0095, -0.06)), ["Sharp, then sweet, then gone.", "The custard is by Bettine. It says so by itself.", "One seed, for later."]))
+	Hands.of(player).take(_dessert("tart", "Slice of berry tart", RestCartsKit.cached("tart slice", _tart_mesh.bind(-29.0, 29.0)), RestCartsKit.set_at(Vector3(0, 0.0095, -0.06)), 3, "The berries are sharp, and the custard is sweet."))
 	_fill_up()
 
 
 func _taste_island() -> void:
 	spoonfuls += 1
 	sound("restaurant_carts_plop", ISLAND, -14.0, 1.3)
-	Captions.say(self, ["Air, sugar and a little sea.", "It weighs nothing.", "The island has drifted. It was nearer the other shore.", "Vanilla, all the way down."][(spoonfuls - 1) % 4])
+	Captions.say(self, "It is soft meringue in vanilla custard.")
 	var tween := create_tween() # It dips, bobs and turns.
 	tween.tween_method(func(t: float) -> void:
 		_island.position = Vector3(0.012 * sin(t * 2.0), 0.063 - 0.012 * sin(t * 9.0) * exp(-t * 1.6), 0.008 * sin(t * 1.4))
 		_island.rotation = Vector3(0.09 * sin(t * 7.0) * exp(-t * 1.3), _island.rotation.y + 0.004 * exp(-t), 0.07 * sin(t * 6.0) * exp(-t * 1.3)), 0.0, 3.6, 3.6)
 
 
-## Something sweet on a plate, eaten in as many bites as it has remarks.
-func _dessert(id: String, title: String, mesh: Mesh, at: Transform3D, remarks: Array[String]) -> Held:
+## Something sweet on a plate, eaten in so many bites. The first says how it tastes.
+func _dessert(id: String, title: String, mesh: Mesh, at: Transform3D, bites: int, taste: String) -> Held:
 	var made := Held.new(StringName("dessert:" + id), title, Vector3(0.24, 0.09, 0.24))
 	made.pose = Transform3D(Basis(Vector3.RIGHT, 0.25), Vector3(0.12, -0.34, -0.52))
 	made.verb = "Taste"
@@ -254,9 +252,10 @@ func _dessert(id: String, title: String, mesh: Mesh, at: Transform3D, remarks: A
 		var bite := int(made.data.bites)
 		made.data["bites"] = bite + 1
 		Sounds.play(made, "bite", Vector3.ZERO, -8.0)
-		Captions.say(made, remarks[mini(bite, remarks.size() - 1)])
+		if bite == 0:
+			Captions.say(made, taste)
 		food.scale *= 0.78
-		if bite + 1 >= remarks.size():
+		if bite + 1 >= bites:
 			food.hide()
 			made.on_use = Callable()
 			made.verb = ""

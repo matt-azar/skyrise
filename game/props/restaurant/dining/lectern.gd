@@ -6,6 +6,7 @@ extends Prop
 const ROW := 0.056
 const INK := Color("1d2a2c")
 const FAINT := Color("7a6a4c")
+const WHERE: Dictionary[String, String] = {"larder": "in the cold larder", "kitchen": "in the kitchen", "carts": "at a trolley in this room", "pastry": "in the pastry kitchen"}
 
 var ordered: Array[String] = []
 
@@ -56,10 +57,10 @@ func _ready() -> void:
 func order(id: String) -> void:
 	var restaurant := Personne.of(self)
 	if restaurant != null and restaurant.has_served(id):
-		Captions.say(self, "Served tonight.")
+		Captions.say(self, "This course has already been served.")
 		return
 	if id in ordered:
-		Captions.say(self, "Already asked for. Somebody has to make it.")
+		Captions.say(self, "This course is already ordered. It is made %s." % WHERE[Personne.COURSES[id][1]])
 		return
 	ordered.append(id)
 	sound("restaurant_dining_pencil", Vector3(0, 1.2, 0), -6.0)
@@ -68,8 +69,7 @@ func order(id: String) -> void:
 	if ordered.size() == 1:
 		RestDiningTube.answer(self, "order")
 	else:
-		var where := {"larder": "the cold larder", "kitchen": "the kitchen", "carts": "the trolleys, just here", "pastry": "the pastry kitchen"}
-		Captions.say(self, "%s. It is made in %s." % [Personne.COURSES[id][0], where[Personne.COURSES[id][1]]])
+		Captions.say(self, "It is made %s." % WHERE[Personne.COURSES[id][1]])
 	_show()
 
 
@@ -100,6 +100,7 @@ func _show() -> void:
 		_names[id].text = String(Personne.COURSES[id][0]) + ("     ordered" if id in ordered and not served else "")
 		_names[id].modulate = FAINT if served else INK
 		_marks[id].visible = served
-		_handles[id].prompt = String(Personne.COURSES[id][0]) + (", served" if served else ", ordered" if id in ordered else ". Order it")
+		var course := String(Personne.COURSES[id][0])
+		_handles[id].prompt = course + ", served" if served else course + ", ordered" if id in ordered else "Order the " + course.to_lower()
 	for i: int in _star.get_child_count(): # Two of them are old. The third is for tonight.
 		(_star.get_child(i) as Node3D).visible = i < 10 or (restaurant != null and restaurant.has_star())

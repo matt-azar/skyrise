@@ -1,20 +1,16 @@
 class_name RestSalonTable
 extends Prop
 ## The table for thirteen. The cloth and the settings are in the data. This adds the
-## cards, each with a reason for staying away, and the head of the table, where a course
+## cards, each with the guest's answer on the back, and the head of the table, where a course
 ## can be served.
 
 const GUESTS := "res://data/restaurant/salon_guests.json"
 const TOP := 0.765
 
-## How many cards have been read.
-var read: Array[int] = []
-
 var _guests: Array = []
 
 
 func _ready() -> void:
-	remember()
 	_guests = Building.read_json(GUESTS).guests
 	for i: int in _guests.size():
 		_card(i)
@@ -46,20 +42,4 @@ func _card(i: int) -> void:
 		turn.parallel().tween_property(card, ^"rotation:y", card.rotation.y + PI, 0.3)
 		turn.tween_interval(1.6)
 		turn.tween_property(card, ^"rotation:y", 0.0, 0.3)
-		turn.parallel().tween_property(card, ^"position:y", 0.0, 0.3)
-		if not read.has(i):
-			read.append(i)
-			if read.size() == _guests.size():
-				await get_tree().create_timer(5.0, false).timeout
-				Captions.say(self, "Thirteen cards, twelve regrets.")
-		, place)
-
-
-func capture() -> Variant:
-	return {"read": read}
-
-
-func restore(state: Variant) -> void:
-	read.clear()
-	for i: Variant in (state as Dictionary).get("read", []):
-		read.append(int(i))
+		turn.parallel().tween_property(card, ^"position:y", 0.0, 0.3), place)

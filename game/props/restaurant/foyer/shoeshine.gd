@@ -4,9 +4,9 @@ extends Prop
 
 const BOX := Vector3(0.31, 0.395, 0.34)
 const TOOLS: Array[Dictionary] = [
-	{"id": "wax", "prompt": "Rub in the wax", "sound": "hotel_wipe", "line": "Black wax, from a tin with a peacock on it."},
-	{"id": "brush", "prompt": "Brush your shoes", "sound": "bowling_brush", "line": "Quick, light strokes. The leather begins to wake up."},
-	{"id": "cloth", "prompt": "Snap the cloth", "sound": "airport_cloth", "line": "You can see the ceiling in them. It can see you."},
+	{"id": "wax", "prompt": "Rub in the wax", "sound": "hotel_wipe"},
+	{"id": "brush", "prompt": "Brush your shoes", "sound": "bowling_brush"},
+	{"id": "cloth", "prompt": "Snap the cloth", "sound": "airport_cloth"},
 ]
 
 ## How far along the shine is, from 0 to 3.
@@ -52,13 +52,11 @@ func _work(i: int) -> void:
 	stroke.tween_property(_tools[i], "position", home, 0.3)
 	for k: int in 3:
 		get_tree().create_timer(0.16 + k * 0.32, false).timeout.connect(func() -> void: sound(TOOLS[i].sound, Vector3(0, 0.5, 0.3), -9.0, randf_range(0.92, 1.1)))
-	if shine >= 3 and i != 0:
-		Captions.say(self, "They cannot get any shinier. It would be rude to the silver.")
-	elif i == 0:
+	if i == 0:
 		shine = 1
-		Captions.say(self, TOOLS[0].line)
 	elif shine < i:
-		Captions.say(self, "Wax first, then the brush, then the cloth. There is an order to these things.", 4.0)
+		Captions.say(self, "Use the wax first, then the brush, then the cloth.")
 	else:
 		shine = maxi(shine, i + 1)
-		Captions.say(self, TOOLS[i].line, 4.0)
+	if shine == 3 and i == 2:
+		Captions.say(self, "Your shoes are polished.")

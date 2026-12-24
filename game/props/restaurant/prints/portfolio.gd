@@ -2,8 +2,6 @@ class_name RestPrintsPortfolio
 extends Prop
 ## A folder of posters and menus on a sloping stand, for leafing through: the sheets that found no
 ## place on a wall. The right side shows a print, and the left tells about it.
-##
-## Left alone, it is later found open at a menu that nobody has filled in.
 
 const PAGE := Vector2(0.5, 0.66)
 const PRINT := Vector2(0.44, 0.6)
@@ -12,8 +10,6 @@ const TOP := Vector3(0, 0.955, 0)
 const THICK := 0.02
 const CARD := "#cbbfa2 r0.9"
 const TURN_SECONDS := 0.6
-const AWAY_SECONDS := 40.0
-const NOBODY := "menu_haarzuylens"
 
 var page := 0
 
@@ -47,7 +43,6 @@ func _ready() -> void:
 	_station.field_of_view = 58.0
 	_station.wants_mouse = true
 	_station.pressed.connect(_on_pressed)
-	_station.finished.connect(_left_alone)
 	remember()
 	_draw()
 
@@ -176,14 +171,3 @@ func _along(way: float, out: float, lift: float) -> Vector2:
 		var here := angle - lag * (i + 0.5) / 8.0 * out / PAGE.x
 		at += Vector2(cos(here), sin(here)) * out / 8.0
 	return at
-
-
-func _left_alone() -> void:
-	await get_tree().create_timer(AWAY_SECONDS, false).timeout
-	var here := Personne.of(self) if is_inside_tree() else null
-	if here == null or _station.in_use():
-		return
-	here.when_unseen(self, TOP, func() -> void:
-		if not _station.in_use():
-			page = _prints.find(NOBODY)
-			_draw())

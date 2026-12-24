@@ -48,7 +48,7 @@ func crank() -> void:
 	if _turning:
 		return
 	if slices >= MOST:
-		Captions.say(self, "Eight slices, thin enough to read through.")
+		Captions.say(self, "There are eight slices on the paper. Take one first.")
 		return
 	_turning = true
 	sound("restaurant_larder_slicer", Vector3(0, 0.27, 0), -6.0)
@@ -75,7 +75,7 @@ func _give(player: Player) -> void:
 	slice.verb = "Eat"
 	slice.on_use = func(by: Player) -> void:
 		Sounds.play(slice, "bite", Vector3.ZERO, -10.0)
-		Captions.say(slice, "Smoke, salt and patience.")
+		Captions.say(slice, "The ham is smoky and salty.")
 		Hands.of(by).discard()
 	Hands.of(player).take(slice)
 

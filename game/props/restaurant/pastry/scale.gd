@@ -45,8 +45,6 @@ func _ready() -> void:
 	handle("Add a scoop of flour", Vector3(0.15, 0.2, 0.15), PIVOT_AT + Vector3(-ARM, -0.13, 0), func(_player: Player) -> void:
 		scoops = scoops + 1 if scoops < MOST else 0
 		sound("restaurant_pastry_sift", PIVOT_AT, -16.0, 1.3)
-		if scoops == 0:
-			Captions.say(self, "Back in the sack.")
 		_show())
 	Blocks.light_from_probes(self)
 	_show(true)
@@ -97,7 +95,7 @@ func _show(at_once := false) -> void:
 	if difference() == 0 and scoops > 0:
 		swing.tween_callback(func() -> void:
 			sound("order_bell", PIVOT_AT, -18.0, 1.4)
-			Captions.say(self, "%d grams. Not a grain more." % (scoops * SCOOP)))
+			Captions.say(self, "There are %d grams of flour in the pan." % (scoops * SCOOP)))
 
 
 func _tip(turn: float) -> void:

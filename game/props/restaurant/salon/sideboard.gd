@@ -1,7 +1,7 @@
 class_name RestSalonSideboard
 extends Prop
-## The salon's sideboard, whose body is in the data. It has three drawers: a letter that
-## was never sent, the register of the fourteenth guest, and what the fourteenth guest eats.
+## The salon's sideboard, whose body is in the data. It has three drawers: a letter, the
+## register of the fourteenth guest, and sardines to serve him.
 
 const WIDE := 0.39
 const FRONT := 0.215
@@ -54,8 +54,8 @@ func _make_tin() -> void:
 		fish.mesh = Shapes.sphere(Vector3(0.12, 0.022, 0.034), Blocks.material(RestSalonFourteenth.FISH), 14)
 		fish.position.y = 0.012
 		held.add_child(fish)
-		held.verb = "Think about it"
-		held.on_use = func(_player: Player) -> void: Captions.say(held, "It isn't for you. It is for the fourteenth.")
+		held.verb = "Look at it"
+		held.on_use = func(_player: Player) -> void: Captions.say(held, "This is for M. Quatorze's plate.")
 		sound("hotel_china", _drawers[2].position, -20.0, 1.5)
 		Hands.of(player).take(held), tin)
 

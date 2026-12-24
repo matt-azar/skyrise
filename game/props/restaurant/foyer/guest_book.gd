@@ -1,16 +1,14 @@
 class_name RestFoyerGuestBook
 extends Prop
-## The guest book on the console. The player can sign it. Later, when nobody has been
-## looking, somebody has signed underneath and left the line empty.
+## The guest book on the console. The player can sign it.
 
 const PAGE := Vector2(0.19, 0.25)
 const TILT := 0.12
 const LONGEST := 24
-const LEFT := "Dinner was a long quiet river.\nO. Vance\n\nMy husband wept at the sole.\nHe is a fishmonger.\nMme B.\n\nWe asked for nobody's table.\nIt was taken.\nThe Harrows"
-const RIGHT := "The oysters looked at me kindly.\nCapt. G.\n\nIvy was here.\nShe washed up.\n"
+const LEFT := "The sole was excellent.\nO. Vance\n\nThank you for a pleasant evening.\nMme Brun\n\nWe had a good table by the window.\nThe Harrows"
+const RIGHT := "The oysters were very fresh.\nCapt. Girard\n\nAn excellent dinner.\nM. Personne\n"
 
 var signed_name := ""
-var answered := false
 
 var _book: Node3D
 var _station: PropStation
@@ -43,18 +41,16 @@ func _ready() -> void:
 		_typing = false
 		_typed = ""
 		_show())
-	HotelPaper.every(self, 4.0, _maybe_answer)
 	_show()
 	Blocks.light_from_probes(self)
 
 
 func capture() -> Dictionary:
-	return {"name": signed_name, "answered": answered}
+	return {"name": signed_name}
 
 
 func restore(state: Dictionary) -> void:
 	signed_name = String(state.get("name", ""))
-	answered = bool(state.get("answered", false))
 	_show()
 
 
@@ -94,19 +90,10 @@ func write_name(text: String) -> void:
 	_typed = ""
 	signed_name = text.strip_edges()
 	if signed_name.is_empty():
-		signed_name = "Somebody"
+		signed_name = "A guest"
 	sound("hotel_pen", Vector3(0, 0.05, 0), -6.0)
-	Captions.say(self, "The ink dries at once.")
 	_show()
 	_say_keys()
-
-
-func _maybe_answer() -> void:
-	var restaurant := Personne.of(self)
-	if answered or signed_name.is_empty() or restaurant == null or _station.in_use() or HotelPaper.is_near(self, 6.0) or restaurant.is_watched(_book.global_position):
-		return
-	answered = true
-	_show()
 
 
 func _show() -> void:
@@ -117,6 +104,4 @@ func _show() -> void:
 		text += "\nx ........................"
 	else:
 		text += "\n" + signed_name
-	if answered:
-		text += "\n\nThe same evening.\nExcellent, as always.\n\n........................"
 	_page.text = text

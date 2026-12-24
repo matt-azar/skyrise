@@ -1,9 +1,8 @@
 extends Prop
-## An aneroid barometer in a carved case. Tap the glass and the needle thinks about it.
-## A second, brass hand is for marking where it stood. It never settles far from Change.
+## An aneroid barometer in a carved case. Tap the glass and the needle trembles.
+## A second, brass hand is for marking where it stood. It settles near Change.
 
 const WORDS: Array[String] = ["Storm", "Rain", "Change", "Fair", "Very dry"]
-const LINES: Array[String] = ["Change. It has said so since the opening.", "It trembles, and settles on Change.", "Fair, for a moment. Then Change.", "Change. Nobody has complained."]
 
 var taps := 0
 var marked := 0.0
@@ -48,7 +47,6 @@ func tap() -> void:
 	for i: int in 4:
 		_tween.tween_property(_needle, "rotation:z", swing * pow(-0.45, i), 0.28)
 	_tween.tween_property(_needle, "rotation:z", randf_range(-0.05, 0.05), 0.4)
-	Captions.say(self, LINES[taps % LINES.size()])
 	taps += 1
 
 

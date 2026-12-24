@@ -1,7 +1,7 @@
 class_name RestKitchenSink
 extends RestKitchenWork
 ## Washing up, by hand. Dirty plates wait on the left, each is scrubbed over the tub, and
-## clean ones go in the rack on the right. Plates that nobody used come back clean.
+## clean ones go in the rack on the right.
 
 const WASH := Vector3(-0.02, 0.985, 0.02)
 const PILE := Vector3(-1.15, 0.906, 0.04)
@@ -12,7 +12,7 @@ const PLATE_WIDE := 0.137
 const TILT := 0.42
 
 var waiting := 3
-## Plates that came back from Nobody's table.
+## Plates that came back from table 7. They have no dirt on them.
 var returned := 1
 var racked := 2
 ## What is left of each spot on the plate in hand, from 1 to 0. Empty with no plate.
@@ -29,7 +29,6 @@ var _taps: Array[Interactable] = []
 var _water: AudioStreamPlayer3D
 var _noise := 0.0
 var _busy := false
-var _was_returned := false
 
 
 func _ready() -> void:
@@ -39,9 +38,9 @@ func _ready() -> void:
 	_build()
 	open_station("Wash up", Vector3(1.1, 0.34, 0.5), Vector3(0, 1.06, 0.12), Vector3(0.0, 1.6, 0.52), Vector3(0.02, 0.97, 0.02), 58.0)
 	thing("plate", "", WASH, 0.2)
-	handle("Dirty plates", Vector3(0.44, 0.36, 0.5), PILE + Vector3(0, 0.18, 0), _add_plate)
-	handle("Clean plates", Vector3(0.6, 0.34, 0.5), RACK + Vector3(0.05, 0.17, 0), func(_player: Player) -> void:
-		Captions.say(self, "Nothing dry yet." if racked == 0 else ["Clean enough to see yourself, and only yourself.", "%d plates, all of them drier than wit." % racked, "Ivy stacks them by the lily, not by the rim."].pick_random()))
+	handle("Look at the dirty plates", Vector3(0.44, 0.36, 0.5), PILE + Vector3(0, 0.18, 0), _add_plate)
+	handle("Look at the clean plates", Vector3(0.6, 0.34, 0.5), RACK + Vector3(0.05, 0.17, 0), func(_player: Player) -> void:
+		Captions.say(self, "The rack is empty." if racked == 0 else "Number of clean plates in the rack: %d." % racked))
 	FloorManager.when_complete(func() -> void:
 		var restaurant := Personne.of(self)
 		if restaurant != null:
@@ -118,8 +117,6 @@ func _run(i: int, now: bool, quietly := false) -> void:
 	if quietly:
 		return
 	sound("hotel_tap_squeak", Vector3(-0.3 + 0.6 * i, 1.24, -0.2), -12.0)
-	if now and i == 0 and randf() < 0.3:
-		Captions.say(self, "It sticks. Then it runs hot at once.")
 
 
 func _add_plate(player: Player) -> void:
@@ -129,7 +126,7 @@ func _add_plate(player: Player) -> void:
 		sound("hotel_china", PILE, -6.0, 0.9)
 		_show()
 		return
-	Captions.say(self, "All washed." if waiting + returned == 0 else "%d to wash. Somebody has to, and Ivy says it needn't be her." % (waiting + returned))
+	Captions.say(self, "There are no plates to wash." if waiting + returned == 0 else "Number of plates to wash: %d." % (waiting + returned))
 
 
 # --- At work
@@ -153,7 +150,7 @@ func _next() -> void:
 		waiting -= 1
 		for i: int in SPOTS:
 			dirt.append(1.0 if i % 5 != 4 else 0.6)
-	elif returned > 0: # Clean already. One is supposed to scrub it all the same.
+	elif returned > 0:
 		returned -= 1
 		for i: int in SPOTS:
 			dirt.append(0.0)
@@ -189,8 +186,6 @@ func _work(_delta: float) -> void:
 func _rinse() -> void:
 	_busy = true
 	sound("restaurant_kitchen_squeak", WASH, -10.0, randf_range(0.95, 1.1))
-	if _was_returned:
-		Captions.say(self, "This one was clean already.")
 	var go := create_tween().set_trans(Tween.TRANS_SINE)
 	go.tween_interval(0.25)
 	go.tween_callback(func() -> void: sound("restaurant_kitchen_squeak", WASH, -10.0, 1.25))
@@ -205,7 +200,7 @@ func _rinse() -> void:
 		_busy = false
 		_next()
 		if dirt.is_empty():
-			Captions.say(self, "That is all of them. The sink looks surprised."))
+			Captions.say(self, "All the plates are washed."))
 
 
 func _draw_spots() -> void:
@@ -217,7 +212,6 @@ func _draw_spots() -> void:
 
 func _show() -> void:
 	_plate.visible = not dirt.is_empty()
-	_was_returned = not dirt.is_empty() and dirt.max() <= 0.0
 	_draw_spots()
 	for old: Node in _pile.get_children() + _rack.get_children():
 		old.queue_free()

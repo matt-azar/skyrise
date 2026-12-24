@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 081998e367132f4de11e9f0d038cbc7f as e768b966fa743b3a36415e4720693bd3
+; built from 3649f49bfb0cf0dcda3c6c0e96d260a6 as e768b966fa743b3a36415e4720693bd3
 
 [ext_resource type="Script" path="res://game/props/restaurant/place.gd" id="ext_1"]
 

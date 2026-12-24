@@ -2,7 +2,7 @@ class_name RestPastryChocolate
 extends RestPastryWork
 ## Tempering on marble. Spread the chocolate out and scrape it together until it has
 ## cooled to the first line on the thermometer, warm it a little to the second, and fill
-## the mold. Tempered well it comes out glossy and snaps. Otherwise it is only delicious.
+## the mold. Tempered well it comes out glossy and snaps.
 
 enum Step {COOL, WARM, FILL, KNOCK, DONE}
 
@@ -18,10 +18,10 @@ const KNOCKS := 3
 const MOST := 16
 ## Name, paint, and what it is like.
 const FILLINGS: Dictionary[String, Array] = {
-	"praline": ["Praline", "#b98a50 r0.8", "Hazelnuts, burnt just enough."],
-	"orange": ["Orange", "#e08a2a r0.5", "The peel does all the talking."],
-	"coffee": ["Coffee", "#4a2c1c r0.6", "Awake. Suddenly, and for hours."],
-	"cherry": ["Cherry in kirsch", "#8f1f2c r0.4", "Mostly kirsch. The cherry is a witness."],
+	"praline": ["Praline", "#b98a50 r0.8", "The chocolate is filled with hazelnut praline."],
+	"orange": ["Orange", "#e08a2a r0.5", "The chocolate is filled with candied orange peel."],
+	"coffee": ["Coffee", "#4a2c1c r0.6", "The chocolate is filled with strong coffee cream."],
+	"cherry": ["Cherry in kirsch", "#8f1f2c r0.4", "The chocolate is filled with a cherry in kirsch."],
 }
 
 var step := Step.COOL
@@ -156,7 +156,7 @@ func _answered(which: int) -> void:
 	if which < FILLINGS.size():
 		filling = FILLINGS.keys()[which]
 		sound("click", MOLD, -20.0)
-		Captions.say(self, FILLINGS[filling][0] + ".")
+		Captions.say(self, "You chose %s." % String(FILLINGS[filling][0]).to_lower())
 
 
 func _pressed() -> void:
@@ -218,7 +218,7 @@ func scrape(meters: float) -> void:
 		is_down = false
 		_spread = 0.0
 		sound("restaurant_pastry_glint", SLAB, -16.0, 0.8)
-		Captions.say(self, "Thick and cool. Now back over the pan, only for a moment.")
+		Captions.say(self, "The chocolate is cool enough. Now warm it briefly over the pan.")
 		if work.in_use():
 			_tell()
 	_show()
@@ -229,7 +229,7 @@ func _settle() -> void:
 	gloss = clampf(1.15 - 0.22 * off, 0.0, 1.0)
 	step = Step.FILL
 	is_down = false
-	Captions.say(self, "It shines like a piano." if gloss > 0.85 else "A little warm. It will bloom, like an old mirror." if degrees > WORK else "A little cool. Quickly, then.")
+	Captions.say(self, "The chocolate is at the right temperature." if gloss > 0.85 else "The chocolate is a little too warm, so it will set dull." if degrees > WORK else "The chocolate is a little too cool, so it will set dull.")
 	if work.in_use():
 		_tell()
 	_show()
@@ -255,12 +255,11 @@ func knock() -> void:
 	if knocks >= KNOCKS:
 		for each: String in filled:
 			tray.append([each, gloss])
-		while tray.size() > MOST: # Nobody has been eating.
+		while tray.size() > MOST:
 			tray.pop_front()
 		_show_tray()
 		filled = []
 		step = Step.DONE
-		Captions.say(self, "They fall out like buttons, shining." if gloss > 0.85 else "They fall out, a little gray. They will be eaten first.")
 		if work.in_use():
 			_tell()
 	_show()
@@ -268,7 +267,7 @@ func knock() -> void:
 
 func _taste(player: Player) -> void:
 	if tray.is_empty():
-		Captions.say(self, "Only a print of where they were.")
+		Captions.say(self, "The tray is empty. You can make more at the marble.")
 		return
 	var one: Array = tray.pop_back()
 	var made := Held.new("bonbon:" + String(one[0]), String(FILLINGS[one[0]][0]) + " bonbon", Vector3(0.05, 0.03, 0.05))
@@ -277,7 +276,7 @@ func _taste(player: Player) -> void:
 	made.verb = "Eat"
 	made.on_use = func(eater: Player) -> void:
 		Sounds.play(made, "restaurant_pastry_tink" if float(made.data.gloss) > 0.85 else "bite", Vector3.ZERO, -10.0, 0.7)
-		Captions.say(made, ("Snap. " if float(made.data.gloss) > 0.85 else "") + String(FILLINGS[made.data.filling][2]))
+		Captions.say(made, String(FILLINGS[made.data.filling][2]))
 		Hands.of(eater).discard()
 	_bonbon(made, one)
 	Hands.of(player).take(made)
@@ -321,4 +320,4 @@ func _show_tray() -> void:
 		var made := _bonbon(self, tray[i])
 		made.position = TRAY + Vector3(-0.17 + 0.048 * (i % 8), 0, -0.05 + 0.1 * (i / 8))
 		_bonbons.append(made)
-	_tray_handle.prompt = "Take a bonbon" if not tray.is_empty() else "An empty tray"
+	_tray_handle.prompt = "Take a bonbon" if not tray.is_empty() else "Look at the tray"

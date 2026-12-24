@@ -1,16 +1,15 @@
 class_name RestKitchenSilver
 extends RestKitchenWork
-## Polishing silver in the passage: rub the tarnish off a tray, then a cloche, until the
-## ceiling can be seen in them.
+## Polishing silver in the passage: rub the tarnish off a tray, then a cloche, until they shine.
 
 const LIES := Vector3(-0.08, 0.915, 0.03)
 const GRID := Vector2i(40, 28)
 const ENOUGH := 0.06 ## How much tarnish may be left, on average.
 
 const PIECES: Array[Dictionary] = [
-	{"name": "The oval tray", "reach": Vector2(0.3, 0.2), "lump": 0.012, "done": "The ceiling is in it, and a lamp. You are not where you expected."},
-	{"name": "The big cloche", "reach": Vector2(0.175, 0.175), "lump": 0.12, "done": "The whole passage, bent round like a smile."},
-	{"name": "The card tray", "reach": Vector2(0.16, 0.12), "lump": 0.01, "done": "Engraved on the back: M. P. It was always his."},
+	{"name": "The oval tray", "reach": Vector2(0.3, 0.2), "lump": 0.012},
+	{"name": "The big cloche", "reach": Vector2(0.175, 0.175), "lump": 0.12},
+	{"name": "The card tray", "reach": Vector2(0.16, 0.12), "lump": 0.01},
 ]
 
 var piece := 0
@@ -120,7 +119,7 @@ func _draw_mask() -> void:
 
 
 func _begin() -> void:
-	work.say_hint("Hold and rub until you can see the ceiling in it      [Q]  Step back")
+	work.say_hint("Hold and rub until it shines      [Q]  Step back")
 
 
 func _end() -> void:
@@ -160,8 +159,7 @@ func _shine() -> void:
 	_draw_mask()
 	sound("restaurant_kitchen_squeak", LIES, -12.0, 1.4)
 	sound("hotel_clink", LIES, -14.0, 1.6)
-	Captions.say(self, PIECES[piece].done, 5.0)
-	await get_tree().create_timer(4.0, false).timeout
+	await get_tree().create_timer(2.0, false).timeout
 	if not work.in_use(): # The next one is brought when the player is ready for it.
 		_busy = false
 		_new_piece((piece + 1) % PIECES.size())

@@ -12,7 +12,7 @@ const DOME_WIDE := 0.25
 const DISH := Vector3(0, TOP, 0.262)
 const LEAST := 3
 const MOST := 5
-const WEDGES := 5 # Before somebody has to bring another.
+const WEDGES := 5 # Before it is replaced.
 const WEDGE := 17.0 # Degrees.
 ## From left to right, the back row and then the front. They stand in no order, on purpose.
 const ROWS: Array[String] = ["comte", "roquefort", "valencay", "mimolette", "morbier", "livarot", "brie", "epoisses", "brillat", "reblochon"]
@@ -148,7 +148,6 @@ func _add_bread() -> void:
 		made.add_child(mesh)
 		made.on_use = func(who: Player) -> void:
 			sound("bite", Vector3.ZERO, -8.0)
-			Captions.say(self, "Crisp. Baked twice a day.")
 			Hands.of(who).discard()
 		Hands.of(player).take(made))
 	var fruit := pivot(Vector3(-0.56, TOP, 0.255))
@@ -162,8 +161,7 @@ func _add_bread() -> void:
 	parts.append([Shapes.tube(PackedVector3Array([Vector3(0, 0.08, 0), Vector3(0.012, 0.105, 0.004), Vector3(0.03, 0.112, 0)]), 0.002, Blocks.material("#6a5a2c r0.8"), 5), Vector3.ZERO])
 	part(RestCartsKit.gather(parts), Vector3.ZERO, fruit)
 	handle("Eat a grape", Vector3(0.22, 0.13, 0.19), Vector3(-0.6, TOP + 0.07, 0.3), func(_player: Player) -> void:
-		sound("bite", Vector3(-0.56, TOP, 0.255), -14.0, 1.4)
-		Captions.say(self, ["Cold and sweet.", "No seeds. Somebody took them out.", "Black ones. The good kind."].pick_random()))
+		sound("bite", Vector3(-0.56, TOP, 0.255), -14.0, 1.4))
 
 
 static func _slice_of_bread() -> Mesh:
@@ -200,12 +198,12 @@ func _take_state(saved: Dictionary) -> void:
 
 func _started() -> void:
 	open(true)
-	_station.say_hint("Take a knife, then point and cut. Mild first, clockwise from the top.   [Q]  Step back")
+	_station.say_hint("Take a knife, then cut three to five cheeses, from mild to strong.   [Q]  Step back")
 
 
 func _stopped() -> void:
 	open.call_deferred(false)
-	# A cheese that is nearly gone is replaced, by nobody, once nobody looks.
+	# A cheese that is nearly gone is replaced once nobody looks.
 	var restaurant := Personne.of(self)
 	for id: String in ROWS:
 		if gone[id] >= WEDGES and restaurant != null:
@@ -238,8 +236,8 @@ func _action_of(which: Thing) -> String:
 	if _tools.has(which.id):
 		return "In your hand" if which.id == knife else String(_facts.knives[which.id]["for"])
 	if picks.is_empty():
-		return "Empty. Three to five would be polite"
-	return "Take the plate" if picks.size() >= LEAST else "%s more, at least" % ["", "One", "Two"][LEAST - picks.size()]
+		return "Choose three to five cheeses"
+	return "Take the plate" if picks.size() >= LEAST else "Add at least %s more" % ["", "one", "two"][LEAST - picks.size()]
 
 
 func _press(which: Thing) -> void:
@@ -250,7 +248,7 @@ func _press(which: Thing) -> void:
 	elif picks.size() >= LEAST:
 		_serve()
 	elif not picks.is_empty():
-		Captions.say(self, "Three at least. This is a course, not an opinion.")
+		Captions.say(self, "The plate needs at least three cheeses.")
 
 
 func _take_knife(id: String) -> void:
@@ -262,13 +260,13 @@ func _take_knife(id: String) -> void:
 func _cut(id: String) -> void:
 	var facts: Dictionary = RestCartsDishCheese.cheeses()[id]
 	if knife.is_empty():
-		Captions.say(self, String(facts.remark))
+		Captions.say(self, "Take a knife first.")
 		return
 	if picks.size() >= MOST:
-		Captions.say(self, "Five is a plate. Six is a siege.")
+		Captions.say(self, "The plate holds five cheeses.")
 		return
 	if gone[id] >= WEDGES:
-		Captions.say(self, "Leave that for the kitchen cat.")
+		Captions.say(self, "Only the rind is left.")
 		return
 	var right := String(facts.knife) == knife
 	picks.append(id)
@@ -287,7 +285,8 @@ func _cut(id: String) -> void:
 		_draw_cheese(id)
 		_draw_plate(id))
 	tween.tween_property(tool, "transform", home.translated(Vector3(0, 0.03, 0)), 0.3).set_trans(Tween.TRANS_SINE)
-	Captions.say(self, String(facts.remark) if right else "It drags. That is not the knife for %s." % facts.name)
+	if not right:
+		Captions.say(self, "This is the wrong knife. %s needs the %s." % [facts.name, String(_facts.knives[facts.knife].name).to_lower()])
 
 
 ## Draws the wedges on the plate. The last one flies there from its cheese.

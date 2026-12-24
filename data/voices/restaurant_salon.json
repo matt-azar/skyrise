@@ -2,43 +2,25 @@
  "lines": {
   "bell_1": {
    "voice": "bm_george",
-   "text": "The private salon has rung. Somebody will be with you presently.",
+   "text": "Anselme here. A waiter will be with you shortly.",
    "effect": "phone",
    "speed": 0.92
   },
   "bell_2": {
    "voice": "bm_george",
-   "text": "Thirteen covers were ordered. Thirteen regrets were received. We laid the table all the same.",
+   "text": "Twelve of the thirteen guests have sent regrets. Please leave the table laid.",
    "effect": "phone",
    "speed": 0.92
   },
   "bell_3": {
    "voice": "bm_george",
-   "text": "The fourteenth guest is in his corner. He is made of wood, and very good company.",
-   "effect": "phone",
-   "speed": 0.92
-  },
-  "bell_4": {
-   "voice": "bm_george",
-   "text": "If it concerns the mirror, everybody has scratched it. You may, too.",
-   "effect": "phone",
-   "speed": 0.92
-  },
-  "bell_5": {
-   "voice": "bm_george",
-   "text": "I am sending somebody up. It is a long way round.",
+   "text": "The wooden cat is the fourteenth guest. Please seat him before dinner is served.",
    "effect": "phone",
    "speed": 0.92
   },
   "seated": {
    "voice": "bm_george",
-   "text": "Fourteen at table. Thank you. That is much better.",
-   "effect": "phone",
-   "speed": 0.92
-  },
-  "gone": {
-   "voice": "bm_george",
-   "text": "One moment. I count thirteen again. Would you see if he is in the garden?",
+   "text": "Thank you. That makes fourteen at table.",
    "effect": "phone",
    "speed": 0.92
   }

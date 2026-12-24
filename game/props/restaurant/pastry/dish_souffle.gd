@@ -62,12 +62,12 @@ static func paint(brown: float) -> String:
 
 static func taste(data: Dictionary) -> String:
 	if float(data.get("brown", 0.5)) > 0.85:
-		return "Smoke, eggs, regret. The middle is lovely."
+		return "The outside is burned, but the middle is good."
 	if float(data.get("rise", 1.0)) < 0.35:
-		return "It has sat down. It still tastes of a cloud."
+		return "The soufflé has sunk, but it still tastes good."
 	var quality := float(data.quality)
-	return "Hot air and butter. There is almost nothing there. It is perfect." if quality > 0.85 \
-			else "Light, and only a little sorry for itself." if quality > 0.55 else "Closer to an omelet. A proud one."
+	return "The soufflé is light and hot, and tastes of butter." if quality > 0.85 \
+			else "The soufflé is good, but a little heavy." if quality > 0.55 else "The soufflé is heavy, like an omelet."
 
 
 static func _turned(root: Node3D, title: String, outline: Array[Vector2], material: String) -> MeshInstance3D:

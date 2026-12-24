@@ -2,55 +2,55 @@
  "guests": [
   {
    "name": "Prof. Achille Rivet",
-   "says": "Our president. \"Saw a black cat on the stairs and took it as a coincidence. Took to my bed as another.\""
+   "says": "Sends his regrets. He has a cold."
   },
   {
    "name": "Mme Rivet",
-   "says": "\"My husband is staying home, and I will not walk past a ladder alone.\""
+   "says": "Sends her regrets. She is staying at home with her husband."
   },
   {
    "name": "Dr. Oscar Blin",
-   "says": "\"Superstition is a disease. I have caught it from a patient.\""
+   "says": "Sends his regrets. He has been called to a patient."
   },
   {
    "name": "Mlle Suzanne Aubry",
-   "says": "\"I would come gladly on any other date.\""
+   "says": "Sends her regrets. She asks if the dinner could be moved to the 14th."
   },
   {
    "name": "M. Paul Teyssier",
-   "says": "\"Broke a mirror while shaving. See you in seven years.\""
+   "says": "Sends his regrets. He is out of town."
   },
   {
    "name": "Col. Hubert Dax",
-   "says": "\"Afraid of nothing. Unable to attend. The two are not connected.\""
+   "says": "Sends his regrets. He has another engagement."
   },
   {
    "name": "Mme Clothilde Dax",
-   "says": "\"The colonel is under the bed. He says it is for the draft.\""
+   "says": "Sends her regrets. The colonel cannot come, and she does not go out alone."
   },
   {
    "name": "M. Émile Portal",
-   "says": "\"Delighted to be one of twelve.\" He has done the sum wrong."
+   "says": "Sends his regrets. He has work to finish."
   },
   {
    "name": "Mlle Irène Salvat",
-   "says": "\"I dreamed that I came. It was a lovely evening. I would rather not spoil it.\""
+   "says": "Sends her regrets. She has a headache."
   },
   {
    "name": "M. Gaston Lhomme",
-   "says": "\"I counted the guests, and then I counted the exits.\""
+   "says": "Sends his regrets. He missed his train."
   },
   {
    "name": "The Abbé Morin",
-   "says": "\"One of thirteen left a table early once. I know how that ended.\""
+   "says": "Sends his regrets. He has an evening service."
   },
   {
    "name": "Mme Louise Verne",
-   "says": "\"I have dined in that room before.\" Nothing else is written there."
+   "says": "Sends her regrets. She gives no reason."
   },
   {
    "name": "M. Personne",
-   "says": "No regrets. He is the only one who said he would come."
+   "says": "Has accepted."
   }
  ]
 }

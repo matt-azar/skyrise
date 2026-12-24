@@ -1,7 +1,8 @@
 class_name RestCellarBin
 extends Prop
 ## A bin of bottles lying on their sides, ends out. Each square hole holds a heap. One may be
-## taken out to read. A bin that `counts` has one more in it whenever somebody counts.
+## taken out to read. A bin that `counts` is full, with the number
+## of its bottles on a slate.
 
 @export var columns := 4
 @export var rows := 5
@@ -11,13 +12,9 @@ extends Prop
 
 const WIDE := 0.082 ## Between the middles of two bottles.
 const FRONT := 0.17
-const FIRST := 47
-
-var count := FIRST
+const COUNT := 47 ## In the bin with a slate.
 
 var _ends: MultiMeshInstance3D
-var _slate: Label3D
-var _capacity := 0
 
 static var _end: ArrayMesh
 
@@ -30,7 +27,6 @@ func _ready() -> void:
 		for row: int in rows:
 			var full := 4 if counts else dice.randi_range(1, 4)
 			spots.append_array(_heap(Vector2((column - (columns - 1) / 2.0) * hole.x, 0.1 + row * (hole.y + 0.02)), full, dice))
-	_capacity = spots.size()
 	_ends = MultiMeshInstance3D.new()
 	var many := MultiMesh.new()
 	many.transform_format = MultiMesh.TRANSFORM_3D
@@ -47,12 +43,9 @@ func _ready() -> void:
 	add_child(_ends)
 	var tall := rows * (hole.y + 0.02)
 	if counts:
-		remember()
-		_slate = words("", 0.075, Vector3(0, tall + 0.29, 0.02), Color("e9e6da"), "hand")
-		handle("Count the bottles", Vector3(columns * hole.x, tall * 0.85, 0.3), Vector3(0, tall * 0.55, 0.05), func(_player: Player) -> void: add_up())
-		_show()
-	else:
-		handle("Take a bottle", Vector3(columns * hole.x, 1.3, 0.3), Vector3(0, 1.1, 0.05), _give)
+		many.visible_instance_count = mini(COUNT, spots.size())
+		words(str(COUNT), 0.075, Vector3(0, tall + 0.29, 0.02), Color("e9e6da"), "hand")
+	handle("Take a bottle", Vector3(columns * hole.x, 1.3, 0.3), Vector3(0, 1.1, 0.05), _give)
 
 
 ## The places of bottles heaped in a square hole, filled to `high` layers.
@@ -96,42 +89,6 @@ static func _bottle_end() -> ArrayMesh:
 
 func _give(player: Player) -> void:
 	var which := absi(hash([seed_number, randi()]))
-	var held := RestCellarThings.family_bottle(which)
+	var held := RestCellarThings.labeled_bottle(which)
 	sound("hotel_clink", Vector3(0, 1.1, 0.2), -10.0, 0.75)
 	Hands.of(player).take(held)
-	Captions.say(self, "Dust, and a label.")
-
-
-## Counts them. There is one more than there was.
-func add_up() -> void:
-	count += 1
-	sound("hotel_clink", Vector3(0, 1.0, 0.2), -14.0, 0.8)
-	sound("office80_chalk", Vector3(0, 2.0, 0.1), -10.0)
-	var line := "%d." % count
-	if count == FIRST + 1:
-		line = "%d. The slate said %d." % [count, count - 1]
-	elif count == FIRST + 2:
-		line = "%d." % count
-	elif count == FIRST + 5:
-		line = "%d." % count
-	elif count == _capacity:
-		line = "%d. The bin is full. It holds %d." % [count, count - 1]
-	elif count > _capacity:
-		line = "%d." % count
-	Captions.say(self, line)
-	_show()
-
-
-func _show() -> void:
-	if counts:
-		_ends.multimesh.visible_instance_count = mini(count, _capacity)
-		_slate.text = str(count)
-
-
-func capture() -> Variant:
-	return count
-
-
-func restore(state: Variant) -> void:
-	count = int(state)
-	_show()

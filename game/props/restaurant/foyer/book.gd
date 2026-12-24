@@ -1,9 +1,8 @@
 extends Prop
-## The reservation book. One guest is in it every night since the opening. The last page
-## shows how the player has seated tonight.
+## The reservation book. The last page shows how the player has seated tonight.
 
 const PAGE := Vector2(0.23, 0.3)
-const LEFT := ["Opening night", "M. Personne, one\nTable 7, eight o'clock", "Everybody else, forty-one\nAll the other tables"]
+const LEFT := ["May 5, 1900", "M. Rivet, 13\nPrivate salon, eight o'clock", "M. Personne, 1\nTable 7, eight o'clock"]
 
 var _paper: HotelStoryPaper
 
@@ -44,9 +43,9 @@ func _pages(seating: Dictionary) -> Dictionary:
 	var book := Document.find("restaurant_foyer/book").duplicate(true)
 	var tonight: Array = [{"title": "Tonight", "center": true, "points": 60}, {"line": true}]
 	if seating.is_empty():
-		tonight.append({"hand": "Eight parties have asked. See the plan over the desk.", "points": 44})
+		tonight.append({"hand": "Eight more parties to be seated. The plan is over the desk.", "points": 44})
 	for id: String in seating:
 		tonight.append({"hand": "%s, %d. Table %d" % [RestFoyerSeating.party(id).name, int(RestFoyerSeating.party(id).guests), int(seating[id])], "points": 42})
-	tonight.append({"hand": "M. Personne, 1. Table 7", "points": 42, "color": "14565c"})
+	tonight.append({"hand": "M. Personne, 1. Table 7", "points": 42})
 	(book.pages as Array).append(tonight)
 	return book

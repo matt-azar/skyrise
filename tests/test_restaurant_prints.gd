@@ -77,11 +77,3 @@ func test_restaurant_prints_folder_turns_and_remembers() -> void:
 	folder.restore(state)
 	equal(folder.page, 2, "sheet after loading")
 	game.player.station.leave()
-
-
-func test_restaurant_prints_folder_opens_at_an_empty_menu() -> void:
-	var folder := await enter("PrintsPortfolio") as RestPrintsPortfolio
-	(folder.get_node(^"Station") as PropStation).use(game.player)
-	game.player.station.leave()
-	game.player.place(Vector3(0, game.player.global_position.y, 3.0), PI, 0.0) # In the foyer, looking away.
-	await wait_until(func() -> bool: return folder.showing() == RestPrintsPortfolio.NOBODY, RestPrintsPortfolio.AWAY_SECONDS + 10.0, "the folder to turn by itself")

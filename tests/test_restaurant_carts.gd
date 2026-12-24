@@ -110,7 +110,7 @@ func test_restaurant_carts_book_is_one_duck_ahead() -> void:
 	await reach(book, Vector3(0, 0, 0.8), book.get_node(^"Station") as Interactable, "the book")
 	var last: Array = book.pages().back()
 	equal(last.size(), 2, "the second duck, and the next")
-	equal(last[1][3], "The ink is already dry.", "the next line")
+	equal(last[1][2], "", "the next guest")
 	await press(&"left")
 	equal(book.spread, 1, "after turning back")
 	check(book._sheets[0].get_child_count() > 5, "the page is empty")

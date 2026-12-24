@@ -26,7 +26,6 @@ func _take(player: Player) -> void:
 		return
 	if left <= 0:
 		left = COUNT
-		Captions.say(self, "There are plenty.")
 		_show()
 		return
 	left -= 1
@@ -38,7 +37,7 @@ func _take(player: Player) -> void:
 	shape.position.y = 0.032
 	lemon.add_child(shape)
 	lemon.verb = "Smell"
-	lemon.on_use = func(_by: Player) -> void: Captions.say(lemon, "Somewhere south of here, in the morning.")
+	lemon.on_use = func(_by: Player) -> void: Captions.say(lemon, "The lemon smells fresh.")
 	hands.take(lemon)
 
 

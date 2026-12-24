@@ -1,18 +1,18 @@
 class_name RestCellarDesk
 extends Prop
 ## Odile's roll-top desk: the tambour goes up, six drawers slide, and the house telephone on
-## top reaches the kitchen. After the third star there is a letter that nobody delivered.
+## top reaches the kitchen. After the third star there is a letter from the Guide.
 
 const SLATS := 17
 const STEP := 0.0395
 const WRITE := 0.76 ## The height of the writing surface.
 const DRAWERS: Array[String] = [
-	"Ribbon, sealing wax, and one fork.",
-	"Bills, all paid. By whom isn't written down.",
-	"Forty-one thermometers, and a note: “All of them lie.”",
-	"Recipe cards. The one for the soufflé only says “Quietly.”",
-	"One gray glove. The label says “Anselme insists.”",
-	"A bell with no clapper, wrapped in a napkin.",
+	"The drawer holds ribbon and sealing wax.",
+	"The drawer holds paid bills from the butcher and the dairy.",
+	"The drawer holds spare oven thermometers.",
+	"The drawer holds recipe cards.",
+	"The drawer holds gray gloves for the waiters.",
+	"The drawer holds clean napkins.",
 ]
 
 var open := false

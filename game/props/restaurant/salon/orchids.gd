@@ -5,7 +5,6 @@ extends Prop
 const TOP := 0.8
 const ENOUGH := 3
 const PLACES: Array[Vector3] = [Vector3(-0.34, TOP, -0.02), Vector3(0.02, TOP, -0.05), Vector3(0.36, TOP, 0.0)]
-const NOTES: Array[String] = ["The white one opens another flower. It had been keeping it back.", "They lean toward the bottle.", "They have had enough. One of them bowed.", "Not another drop. They have a figure to think of."]
 
 var misted := 0
 
@@ -38,7 +37,7 @@ func _ready() -> void:
 	_make_puff()
 	handle("Mist the orchids", Vector3(0.14, 0.14, 0.18), _bottle.position + Vector3(0, 0.06, 0.02), func(_player: Player) -> void: mist())
 	handle("Look at the orchids", Vector3(0.95, 0.4, 0.2), Vector3(0, TOP + 0.32, -0.05), func(_player: Player) -> void:
-		Captions.say(self, "Moth orchids. They face whoever is speaking." if misted < ENOUGH else "All open. They look as if they had just been told something."))
+		Captions.say(self, "These are moth orchids."))
 	_show()
 	Blocks.light_from_probes(self)
 
@@ -102,7 +101,8 @@ func mist() -> void:
 	if misted <= ENOUGH:
 		for plant: Node3D in _plants:
 			create_tween().tween_property(plant, ^"scale", Vector3.ONE * _bloom(), 1.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	Captions.say(self, NOTES[mini(misted - 1, NOTES.size() - 1)])
+	else:
+		Captions.say(self, "The orchids have had enough water.")
 	await pump.finished
 	_busy = false
 

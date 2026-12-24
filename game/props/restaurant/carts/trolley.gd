@@ -88,7 +88,7 @@ func push(player: Player) -> void:
 	var way := -signf(to_local(player.global_position).x)
 	var to := clampf(rolled + way * 0.16, -ROOM_TO_ROLL, ROOM_TO_ROLL)
 	if is_equal_approx(to, rolled):
-		Captions.say(self, "It has gone as far as the carpet lets it.")
+		Captions.say(self, "The trolley can't go any farther.")
 		sound("restaurant_carts_tick", Vector3(0, 0.2, 0), -14.0, 0.7)
 		return
 	sound("restaurant_carts_push", Vector3(0, 0.4, 0), -6.0, randf_range(0.94, 1.05))

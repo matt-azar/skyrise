@@ -5,9 +5,8 @@ extends Prop
 @export_enum("ham", "sausage", "thyme", "lavender", "bay", "garlic") var what := "ham"
 
 const SMELLS: Dictionary[String, String] = {
-	"ham": "Two years in the smoke, and a little sorry to have left it.", "sausage": "Pepper, garlic, and something Gaspard will not discuss.",
-	"thyme": "Thyme. A dry hill, and bees.", "lavender": "Lavender. It is here against the moths. There are no moths.",
-	"bay": "Bay. Somebody won something once.", "garlic": "Garlic. No visitors of a certain kind, ever.",
+	"thyme": "The thyme smells of dry grass and earth.", "lavender": "The lavender keeps moths away.",
+	"bay": "The bay leaves smell dry and a little sharp.", "garlic": "The garlic is this year's.",
 }
 
 var _hung: Node3D
@@ -39,7 +38,8 @@ func push(player: Player) -> void:
 	_swing.tween_method(func(t: float) -> void:
 		_hung.basis = Basis(axis, -0.34 * sin(t * 4.2) * exp(-t * 0.55)), 0.0, 8.0, 8.0)
 	sound("restaurant_larder_hook" if what in ["ham", "sausage"] else "greenhouse_rustle", Vector3(0, -0.2, 0), -10.0)
-	Captions.say(self, SMELLS[what])
+	if SMELLS.has(what):
+		Captions.say(self, SMELLS[what])
 
 
 func _build() -> ArrayMesh:

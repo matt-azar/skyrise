@@ -29,7 +29,7 @@ func _ready() -> void:
 		sound("restaurant_dining_dip", bowl, -8.0)
 		var swirl := create_tween().set_trans(Tween.TRANS_SINE)
 		swirl.tween_property(_water, "rotation:y", _water.rotation.y + 1.4, 1.6)
-		Captions.say(self, "Warm, with lemon and a rose. One dips, and never drinks."))
+		Captions.say(self, "The water smells of lemon."))
 	var stick := Vector3(0.12, TOP, -0.08)
 	lathe([Vector2(0, 0), Vector2(0.045, 0), Vector2(0.05, 0.008), Vector2(0.012, 0.02), Vector2(0.01, 0.09), Vector2(0.022, 0.1), Vector2(0.013, 0.108), Vector2(0, 0.108)], stick, "#c9c8c2 r0.22 m0.95")
 	cylinder(0.01, 0.12, stick + Vector3.UP * 0.165, "#f4ecd8 r0.6")
@@ -57,14 +57,11 @@ func _use_scraper(player: Player) -> void:
 	if scraper_out:
 		if Hands.has(self, "crumb_scraper"):
 			hands.discard()
-		scraper_out = false # A second one was under the cloth all along.
+		scraper_out = false
 	else:
 		var held := Held.new(&"crumb_scraper", "Crumb scraper", Vector3(0.2, 0.03, 0.05))
 		held.pose = Transform3D(Basis(Vector3.UP, 0.5) * Basis(Vector3.RIGHT, 0.4), Vector3(0.14, -0.22, -0.45))
 		_draw_scraper(held)
-		held.verb = "Look at it"
-		held.on_use = func(_player: Player) -> void:
-			Captions.say(held, "Engraved: \"A crumb is a guest who stayed.\"")
 		scraper_out = true
 		hands.take(held)
 	sound("hotel_silver", _scraper.position, -14.0, 1.2)

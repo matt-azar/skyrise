@@ -22,7 +22,7 @@ static func draw(root: Node3D, data: Dictionary) -> void:
 
 static func taste(data: Dictionary) -> String:
 	var good := float(data.get("quality", 1.0))
-	return "Clear as a window, and deeper than it looks." if good > 0.85 else "Good broth. There is a little weather in it." if good > 0.55 else "It tastes of beef and hurry."
+	return "The broth is clear and tastes strongly of beef." if good > 0.85 else "The broth is good, but a little cloudy." if good > 0.55 else "The broth is cloudy and tastes of egg."
 
 
 static func _add(root: Node3D, mesh: Mesh, at: Vector3) -> MeshInstance3D:

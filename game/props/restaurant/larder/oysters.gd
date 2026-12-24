@@ -16,12 +16,12 @@ const NEAR := 0.15 ## Radians either side of the weak spot that will do.
 const HINTS: Dictionary[int, String] = {
 	Phase.WAITING: "Click for the next oyster.     [Q]  Step back",
 	Phase.FIND: "Move the point along the hinge until it catches. Then hold the button.",
-	Phase.ROCK: "It is in. Rock the knife from side to side.",
+	Phase.ROCK: "The knife is in. Rock it from side to side.",
 	Phase.CUT: "Slide the knife left, gently, to cut the muscle.",
 	Phase.LIFT: "Lift the lid. Push away from you, slowly.",
 	Phase.OPEN: "Click to set it on the ice.",
-	Phase.LEMON: "Six. Click for the lemon.",
-	Phase.SAUCE: "Click for the sauce.",
+	Phase.LEMON: "There are six. Click to add the lemon.",
+	Phase.SAUCE: "Click to add the sauce.",
 	Phase.DONE: "Click to take the plate.",
 }
 
@@ -93,7 +93,7 @@ func _ready() -> void:
 	_station.pressed.connect(_on_pressed)
 	handle("Look at the pearls", Vector3(0.1, 0.05, 0.1), DISH + Vector3(0, 0.02, 0), func(_player: Player) -> void:
 		sound("restaurant_larder_pearl", DISH, -14.0)
-		Captions.say(self, "An empty dish for pearls. There is always one in the end." if pearls == 0 else "One pearl. Gaspard's list says two." if pearls == 1 else "%d pearls. Gaspard's list says %d." % [pearls, pearls + 1]))
+		Captions.say(self, "This dish is for pearls. It is empty." if pearls == 0 else "Pearls in the dish: %d." % pearls))
 	_rest_knife()
 	_show_platter()
 	_show_pearls()
@@ -314,7 +314,7 @@ func _find(moved: Vector2, delta: float) -> void:
 			sound("restaurant_larder_slip", BOARD, -8.0, randf_range(0.9, 1.1))
 			_chip()
 			if _slips == 1:
-				Captions.say(self, "It slides off. The shell only gives where the two halves meet, and only in one place.")
+				Captions.say(self, "The knife slipped off. Move it along the hinge until it catches.")
 
 
 func _rocking(moved: Vector2) -> void:
@@ -364,11 +364,9 @@ func _lift(moved: Vector2, delta: float) -> void:
 		_busy = false
 		if _pearl.visible:
 			sound("restaurant_larder_pearl", BOARD, -6.0)
-			Captions.say(self, "A pearl. It goes in the dish. House rule.")
+			Captions.say(self, "There is a pearl in this one. It goes in the dish.")
 		elif _spilled > 0.6:
-			Captions.say(self, "Most of the water is on the board. Slower with the next one.")
-		elif _spilled + _slips * 0.2 < 0.05:
-			Captions.say(self, ["Clean as a whistle.", "Not a drop lost.", "It never knew."][kind % 3])
+			Captions.say(self, "Most of the water was spilled. Open the next one more slowly.")
 		_go(Phase.OPEN))
 
 

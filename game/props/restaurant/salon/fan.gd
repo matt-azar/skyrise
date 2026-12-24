@@ -83,7 +83,6 @@ func _stir(player: Player) -> void:
 		var way := candles.global_position + Vector3.UP * 0.5 - player.camera.global_position
 		if candles.lit and way.length() < REACH and way.normalized().dot(-player.camera.global_basis.z) > 0.7:
 			candles.burn(false)
-			Captions.say(self, "The candles were enjoying themselves.")
 			return
 
 

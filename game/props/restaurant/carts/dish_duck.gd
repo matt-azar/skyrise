@@ -113,13 +113,13 @@ static func taste(data: Dictionary) -> String:
 	var made := float(data.get("sauce", 1.0))
 	var spirit := int(data.get("cognac", 1))
 	if made < 0.6:
-		return "The duck is perfect. The sauce is still on its way."
+		return "The duck is tender, but the sauce is thin."
 	if made > 1.45:
-		return "Dark, bitter and very firm. The duck forgives it."
+		return "The sauce is burnt and bitter."
 	if spirit == 0:
-		return "Deep and rosy. Something is missing, and it was cognac."
+		return "It is good, but the sauce has no cognac in it."
 	if spirit > 2:
-		return "There is some duck in this cognac."
+		return "The sauce has too much cognac in it."
 	if float(data.get("quality", 1.0)) > 0.85:
-		return "Iron, pepper, smoke and butter. You have not had better."
-	return "Rich and dark. A little sooner, or a little later."
+		return "The duck is tender and the sauce is rich."
+	return "It is good, but the sauce is not quite right."

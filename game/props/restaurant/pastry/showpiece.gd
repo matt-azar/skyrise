@@ -14,7 +14,7 @@ static func held(data: Dictionary) -> Held:
 	made.data = data.duplicate(true)
 	made.verb = "Lick it"
 	made.on_use = func(_player: Player) -> void:
-		Captions.say(made, ["Sweet, and very fragile.", "You should not. You did.", "It tastes the way it shines."].pick_random())
+		Captions.say(made, "It tastes of plain sugar.")
 	draw(made, made.data)
 	return made
 

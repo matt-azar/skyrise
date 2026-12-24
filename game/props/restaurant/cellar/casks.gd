@@ -1,12 +1,10 @@
 class_name RestCellarCasks
 extends Prop
 ## Five barrels on a cradle. One has a tap, one is open at the bung for the wine thief, and
-## the others can be knocked on. One of them knocks back.
+## the others can be knocked on.
 
 const TAP := Vector3(0, 0.36, 0.47)
 const BUNG := Vector3(-0.38, 1.3, 0.02)
-
-var knocks := 0
 
 var _tap: Node3D
 var _drip: MeshInstance3D
@@ -15,7 +13,6 @@ var _busy := false
 
 
 func _ready() -> void:
-	remember()
 	# The tap, its glass below, and a tin that catches the drips.
 	tube([Vector3(0, 0.36, 0.42), Vector3(0, 0.36, 0.51), Vector3(0, 0.33, 0.53), Vector3(0, 0.31, 0.53)] as Array[Vector3], 0.011, "#b08a45 r0.34 m0.85")
 	_tap = pivot(TAP + Vector3(0, 0.02, 0.02))
@@ -52,7 +49,7 @@ func _draw_wine(player: Player) -> void:
 	_drip.visible = false
 	_tap.rotation.y = 0.0
 	_busy = false
-	Hands.of(player).take(RestCellarThings.served("wine", "Wine from the barrel", Color("6a1428"), "Purple, loud and very young. It has opinions."))
+	Hands.of(player).take(RestCellarThings.served("wine", "Wine from the barrel", Color("6a1428"), "The wine is young and sharp."))
 
 
 func _steal(player: Player) -> void:
@@ -69,21 +66,10 @@ func _steal(player: Player) -> void:
 	dip.tween_interval(0.5)
 	dip.tween_callback(func() -> void:
 		_busy = false
-		Hands.of(player).take(RestCellarThings.served("wine", "A thief's glass", Color("7a1a30"), "From the middle of the barrel, where he keeps his secrets.")))
+		Hands.of(player).take(RestCellarThings.served("wine", "Wine from the barrel", Color("7a1a30"), "The wine is softer than at the tap, and tastes of oak.")))
 	dip.tween_property(_thief, ^"position:y", BUNG.y, 0.4)
 
 
 func _knock(which: int, at: Vector3) -> void:
 	sound("freight_knock_wood", at, -6.0, [0.7, 0.85, 1.25][which])
-	if which < 2:
-		Captions.say(self, ["Full. It sounds pleased.", "Half full. Lucien says: half drunk."][which])
-		return
-	Captions.say(self, "Empty.")
-
-
-func capture() -> Variant:
-	return knocks
-
-
-func restore(state: Variant) -> void:
-	knocks = int(state)
+	Captions.say(self, ["The barrel is full.", "The barrel is half full.", "The barrel is empty."][which])

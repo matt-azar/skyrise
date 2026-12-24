@@ -171,7 +171,7 @@ func test_restaurant_kitchen_chops_for_the_pot() -> void:
 	equal(job.bowl, 9, "slices in the bowl")
 	job.work.leave()
 	await get_tree().create_timer(0.8).timeout # The eyes take a moment to come back up.
-	await reach(job, Vector3(0.86, 0, 0.9), find(job, "Bowl"), "the bowl")
+	await reach(job, Vector3(0.86, 0, 0.9), find(job, "Take the bowl"), "the bowl")
 	equal(_held(), "chopped", "in hand")
 	var stove := await enter("KitchenRange")
 	await reach(stove, Vector3(-1.35, 0, -1.2), find(stove, "Lift the lid"), "the stock pot")
@@ -211,7 +211,7 @@ func test_restaurant_kitchen_washing_up() -> void:
 	job.restore({"waiting": 0, "returned": 0, "racked": 0})
 	_hands().discard()
 	_hands().take(RestDish.held_from({"course": "sole", "quality": 1.0, "left": 0.0}))
-	await reach(job, Vector3(-1.15, 0, 0.95), find(job, "Dirty plates"), "the pile")
+	await reach(job, Vector3(-1.15, 0, 0.95), find(job, "Look at the dirty"), "the pile")
 	equal(job.waiting, 1, "plates waiting")
 	await use(find(job, "Turn on the hot"), "the hot tap")
 	check(job.running[0], "the tap should run")
@@ -249,9 +249,9 @@ func test_restaurant_kitchen_small_things_work() -> void:
 	var mortar := await enter("KitchenMortar")
 	await reach(mortar, Vector3(0, 0, 0.9), find(mortar, "Pound"), "the mortar")
 	await wait_until(func() -> bool: return int(mortar.get(&"pounded")) == 1, 4.0, "the pestle")
-	for each: Array in [["KitchenGrinder", "Turn the crank", 1.05, 0.0], ["KitchenScale", "Put on a lemon", 1.0, 0.19], ["KitchenSpices", "Smell the bay", 1.2, 0.63], ["KitchenKnives", "Try the slicer", 1.2, 0.0], ["KitchenTube", "Speak", 1.0, 0.0], ["KitchenSlate", "The evening", 1.2, 0.0],
+	for each: Array in [["KitchenGrinder", "Turn the crank", 1.05, 0.0], ["KitchenScale", "Put on a lemon", 1.0, 0.19], ["KitchenSpices", "Smell the bay", 1.2, 0.63], ["KitchenKnives", "Try the slicer", 1.2, 0.0], ["KitchenTube", "Speak", 1.0, 0.0], ["KitchenSlate", "Read", 1.2, 0.0],
 			["KitchenAprons", "Tie on", 1.0, 0.0], ["KitchenMirror", "Check", 1.0, 0.0], ["KitchenWarmer", "Open the plate", 1.0, 0.0], ["KitchenBells", "Ring the salon", 1.2, 0.0], ["KitchenSignOut", "Turn down", 1.3, 0.0],
-			["KitchenBrooms", "Sweep", 1.1, -0.1], ["KitchenMilkCans", "Knock", 1.0, 0.0], ["KitchenTrays", "Balance", 1.0, -0.16], ["KitchenBuckets", "Fire", 1.0, 0.0], ["KitchenHamper", "Lift", 1.0, 0.0], ["KitchenHungHam", "Push", 0.9, 0.0]]:
+			["KitchenBrooms", "Sweep", 1.1, -0.1], ["KitchenMilkCans", "Knock", 1.0, 0.0], ["KitchenTrays", "Balance", 1.0, -0.16], ["KitchenBuckets", "Look", 1.0, 0.0], ["KitchenHamper", "Lift", 1.0, 0.0], ["KitchenHungHam", "Push", 0.9, 0.0]]:
 		var prop := await enter(each[0])
 		await stand(prop, Vector3(each[3], -prop.position.y, each[2]))
 		await use(find(prop, each[1]), each[0])

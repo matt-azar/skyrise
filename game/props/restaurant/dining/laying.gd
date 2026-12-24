@@ -1,8 +1,8 @@
 class_name RestDiningLaying
 extends Prop
 ## An unlaid table, a tray and Monsieur Anselme's ruler. Each piece is picked up from the
-## tray, slid into place with the mouse and measured to the millimeter. The cloth has
-## been laid the same way so often that it shows where everything belongs.
+## tray, slid into place with the mouse and measured to the millimeter. Marks on the
+## cloth show where everything belongs.
 
 const TOP := 0.76
 const TRAY := 0.744
@@ -114,7 +114,7 @@ func _outline(id: String) -> PackedVector2Array:
 	return whole
 
 
-## The dent a piece has left in the cloth.
+## The mark for a piece on the cloth.
 func _build_mark(id: String) -> Node3D:
 	var at := MIDDLE + _belongs(id)
 	var mark := pivot(Vector3(at.x, TOP + 0.0006, at.y))
@@ -288,15 +288,15 @@ func set_down() -> void:
 
 
 func _remark(id: String, off: float) -> String:
-	var what := String(PIECES[id][0])
+	var what := "The " + String(PIECES[id][0]).to_lower()
 	var across := laid[id].x - MIDDLE.x - _belongs(id).x
 	if off < 1.5:
-		return "%s: exact. The ruler has nothing to say." % what
+		return "%s is in exactly the right place." % what
 	if off < 4.0:
-		return "%s: %d mm. He would let it pass, and remember it." % [what, roundi(off)]
+		return "%s is %d mm off." % [what, roundi(off)]
 	if off < 12.0:
-		return "%s: %d mm too far %s." % [what, roundi(off), ("right" if across > 0.0 else "left") if absf(across) * 1000.0 > off * 0.7 else ("near" if laid[id].y - MIDDLE.y - _belongs(id).y > 0.0 else "far")]
-	return "%s: %d mm. That is not a place, it is a direction." % [what, roundi(off)]
+		return "%s is %d mm too %s." % [what, roundi(off), ("far right" if across > 0.0 else "far left") if absf(across) * 1000.0 > off * 0.7 else ("near the edge" if laid[id].y - MIDDLE.y - _belongs(id).y > 0.0 else "far from the edge")]
+	return "%s is %d mm off. Move it to its mark on the cloth." % [what, roundi(off)]
 
 
 func score() -> float:
@@ -358,7 +358,7 @@ func _label() -> void:
 func _use_napkin(player: Player) -> void:
 	var hands := Hands.of(player)
 	if not Hands.has(self, "napkin"):
-		Captions.say(self, "It wants a folded napkin. There is a board for that, across the way." if napkin.is_empty() else "%s, just so." % RestDiningCloth.NAMES[napkin])
+		Captions.say(self, "Fold a napkin at the folding board first." if napkin.is_empty() else "You need another folded napkin to replace this one.")
 		return
 	var before := napkin
 	napkin = String(hands.item.data.kind)
@@ -401,6 +401,7 @@ func _show() -> void:
 	for node: Node in place.get_children():
 		if node is Interactable:
 			(node as Interactable).collision_layer = Interactable.LAYER if done else 0
+	_napkin_handle.prompt = "Set the napkin here" if napkin.is_empty() else "Replace the napkin"
 	_napkin.visible = done and not napkin.is_empty()
 	if not napkin.is_empty():
 		_napkin.mesh = RestDiningCloth.napkin(napkin)

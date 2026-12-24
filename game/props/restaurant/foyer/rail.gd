@@ -264,13 +264,13 @@ func _tell() -> void:
 		return
 	if settled.size() == claims().size():
 		_number.text = "All claimed"
-		_clue.text = "Eight coats, eight numbers, and not a hair on any of them."
+		_clue.text = "All eight coats have their numbers."
 	else:
 		_number.text = "No. %d" % int(current().number)
 		_clue.text = current().clue
 	var coat := _coats[front()]
 	if coat.is_empty():
-		_seen.text = "In front: a %s, hanging very straight." % _hung[front()].title.to_lower() if _hung.has(front()) else "In front: a spare hanger."
+		_seen.text = "In front: your %s." % _hung[front()].title.to_lower() if _hung.has(front()) else "In front: a spare hanger."
 		return
 	var own := _claim_of(coat.id)
 	var tagged := not own.is_empty() and settled.has(int(own.number))
@@ -333,23 +333,19 @@ func choose() -> void:
 			if player != null:
 				Hands.of(player).take(held)
 			sound("hotel_coat", Vector3(0, 1.4, 0.3), -8.0)
-		else:
-			Captions.say(self, "A hanger with nothing on it. Not the famous one.")
 		return
 	if settled.size() == claims().size():
-		Captions.say(self, coat.look)
 		return
 	if coat.id != current().coat:
 		sound("hotel_coat", Vector3(0, 1.3, 0.3), -14.0, 0.85)
 		var sway := create_tween().set_trans(Tween.TRANS_SINE)
 		for lean: float in [0.07, -0.06, 0.04, -0.02, 0.0]:
 			sway.tween_property(_hangers[at], "rotation:z", lean, 0.16)
-		Captions.say(self, "Not this one. " + String(coat.look))
+		Captions.say(self, "This is not the coat on the card.")
 		return
 	brushing = true
 	_say_hint()
 	sound("hotel_coat", Vector3(0, 1.3, 0.3), -6.0)
-	Captions.say(self, "That's the one. But look at the state of it.")
 	_make_motes(coat)
 	_brush.show()
 
@@ -418,7 +414,6 @@ func _settle() -> void:
 	settled.append(int(done.number))
 	_tag_coats()
 	sound("hotel_china", Vector3(0, 1.6, 0.3), -14.0, 1.6)
-	Captions.say(self, "No. %d. %s" % [int(done.number), done.done], 4.5)
 	if settled.size() == claims().size():
 		var restaurant := Personne.of(self)
 		if restaurant != null:

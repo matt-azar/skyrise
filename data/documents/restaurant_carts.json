@@ -3,32 +3,32 @@
     "name": "card on the duck press", "style": "deco", "size": [0.16, 0.2],
     "pages": [[
       { "title": "Pressed duck", "center": true, "points": 56 }, { "line": true },
-      { "text": "Lift off the breasts. Press what is left." }, { "text": "Thicken the juice until it is dark and coats a spoon." },
-      { "text": "One measure of cognac, or two. Never none." }, { "text": "Every duck has a number. Please do not ask for a better one." }
+      { "text": "1. Lift off the breasts. Put the carcass in the press and turn the wheel until it stops." }, { "text": "2. Pour the juice into the pan and light the lamp." },
+      { "text": "3. Add one or two measures of cognac. Stir until the sauce is dark and coats the spoon." }, { "text": "4. Spoon the sauce over the breasts and serve." }
     ]]
   },
   "suzette": {
     "name": "card on the crêpe trolley", "style": "deco", "size": [0.16, 0.2],
     "pages": [[
       { "title": "Crêpes Suzette", "center": true, "points": 56 }, { "line": true },
-      { "text": "Sugar, until it is amber. Then butter." }, { "text": "Rub a lump of sugar on an orange. Add it." }, { "text": "Crêpes, folded in four." },
-      { "text": "Warm the liqueur. Tilt the pan to the flame." }, { "text": "Mind the curtains. Anselme" }
+      { "text": "1. Melt the sugar until it is amber, then add the butter." }, { "text": "2. Rub a lump of sugar on an orange and add it." }, { "text": "3. Lay in four crêpes." },
+      { "text": "4. Warm the liqueur in the small pan and pour it over. Tilt the large pan to the flame." }, { "text": "Keep the trolley away from the curtains." }
     ]]
   },
   "cheese": {
     "name": "card on the cheese trolley", "style": "deco", "size": [0.16, 0.2],
     "pages": [[
       { "title": "Cheese", "center": true, "points": 56 }, { "line": true },
-      { "text": "Three to five. Begin at the top of the plate, with the mildest, and go round like a clock." },
-      { "text": "No two alike. One knife for each kind." }, { "text": "The blue comes late. The one in the box comes last, and is not discussed." }
+      { "text": "Cut three to five different cheeses. Start with the mildest and finish with the strongest." },
+      { "text": "Brillat-Savarin and goat cheese are the mildest. Roquefort, Livarot and Époisses are the strongest." }, { "text": "Use the right knife for each cheese." }
     ]]
   },
   "sweets": {
     "name": "card on the dessert trolley", "style": "letter", "size": [0.16, 0.2],
     "pages": [[
-      { "title": "To whoever it is", "points": 48 },
-      { "text": "The cake goes out whole. Nine slices." }, { "text": "Whoever takes one before service: I can count." },
-      { "text": "If you like it, say so." }, { "hand": "Bettine" }
+      { "title": "Desserts", "points": 48 },
+      { "text": "Chocolate cake, nine slices. The kitchen keeps one to taste." }, { "text": "Coffee éclairs, six." }, { "text": "Berry tart." }, { "text": "Floating island." },
+      { "text": "Please keep the glass covers closed." }, { "hand": "Bettine" }
     ]]
   }
 }

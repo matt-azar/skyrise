@@ -42,7 +42,7 @@ func _ready() -> void:
 		glass.position = Vector3(GLASSES[i], TOP + 0.012, 0.33)
 		add_child(glass)
 		_glasses.append(glass)
-		handle("A small glass", Vector3(0.12, 0.13, 0.12), glass.position + Vector3(0, 0.05, 0), func(player: Player) -> void: use_glass(player, i))
+		handle("Use the small glass", Vector3(0.12, 0.13, 0.12), glass.position + Vector3(0, 0.05, 0), func(player: Player) -> void: use_glass(player, i))
 	_build_drawer("left", -0.87)
 	_build_drawer("right", 0.29)
 	_build_tube()
@@ -88,7 +88,7 @@ func _use_bottle(player: Player, facts: Dictionary) -> void:
 		out.erase(id)
 		sound("hotel_clink", _shown[id].position, -18.0, 0.6)
 	elif out.has(id):
-		Captions.say(self, "The place for the %s. There is a ring in the dust." % String(facts.name).to_lower())
+		Captions.say(self, "This is the place for the %s." % String(facts.name).get_slice(",", 0).to_lower())
 	else:
 		out.append(id)
 		sound("hotel_clink", _shown[id].position, -20.0, 0.7)
@@ -114,7 +114,7 @@ func use_glass(player: Player, i: int) -> void:
 	var carried := String(hands.item.id) if hands.item != null else ""
 	if not String(poured[i]).is_empty():
 		if carried.begins_with("bar_bottle:"):
-			Captions.say(self, "One thing at a time. This glass is full.")
+			Captions.say(self, "This glass is already full.")
 			return
 		var facts := _facts(poured[i])
 		poured[i] = ""
@@ -125,9 +125,8 @@ func use_glass(player: Player, i: int) -> void:
 	elif carried == "empty_glass":
 		hands.discard()
 		sound("hotel_clink", _glasses[i].position, -16.0)
-		Captions.say(self, "Rinsed, dried and back where it was.")
 	else:
-		Captions.say(self, "A clean glass. It wants a bottle.")
+		Captions.say(self, "The glass is empty. Bring a bottle to fill it.")
 
 
 func _pour(player: Player, facts: Dictionary, i: int) -> void:
@@ -176,7 +175,7 @@ func _build_drawer(id: String, x: float) -> void:
 		box(Vector3(0.008, 0.2, 0.33), Vector3(side * 0.165, -0.02, -0.175), inside, box_)
 	box(Vector3(0.33, 0.2, 0.008), Vector3(0, -0.02, -0.335), inside, box_)
 	if id == "left":
-		for i: int in 14: # Corks, all of them dated.
+		for i: int in 14: # Corks.
 			var cork := cylinder(0.011, 0.042, Vector3(-0.1 + 0.047 * (i % 5) + 0.01 * (i / 5), -0.1 + 0.018 * (i / 5), -0.07 - 0.05 * (i / 5)), "#c39a68 r0.95", box_)
 			cork.rotation = Vector3(PI / 2.0, i * 1.1, 0)
 		var screw := pivot(Vector3(0.03, -0.1, -0.25), box_)

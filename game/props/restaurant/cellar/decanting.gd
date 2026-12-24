@@ -153,7 +153,7 @@ func _press(event: InputEvent) -> void:
 			_begin()
 	elif event.is_action_pressed(&"fire") or event.is_action_pressed(&"interact"):
 		if poured < 0.15:
-			Captions.say(self, "He has hardly said a word yet. Tilt him.")
+			Captions.say(self, "Hardly any wine has been poured yet. Tilt the bottle.")
 		else:
 			finish()
 
@@ -187,7 +187,7 @@ func _process(delta: float) -> void:
 		silt += run * cloud()
 	if not _warned and cloud() > 0.25 and flow > 0.0:
 		_warned = true
-		Captions.say(self, "There. The dark is in the neck. Stop soon." if left < 0.3 else "Too quick. The sediment is awake.")
+		Captions.say(self, "The sediment has reached the neck. Stop soon." if left < 0.3 else "The bottle moved too fast and stirred up the sediment.")
 	_flow(flow)
 	_show()
 	if left <= 0.005:

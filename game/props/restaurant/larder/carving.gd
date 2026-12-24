@@ -9,7 +9,6 @@ enum Tool { CHISEL, SAW, BALL }
 
 const BASE := Vector3(0, 0.975, 0.1) ## Where the block stands.
 const PATTERNS: Array[String] = ["lily", "shell", "swan", "none"]
-const NAMES: Dictionary[String, String] = {"lily": "a lily", "shell": "a shell", "swan": "a swan", "none": "nothing. It is up to you"}
 const HALF_WIDE := 0.032 ## Half the chisel's edge.
 const HALF_HIGH := 0.026
 const BITE := 0.085 ## Meters a second.
@@ -179,7 +178,7 @@ func _say() -> void:
 	if tool == Tool.BALL:
 		_station.say_hint("Hold to melt the cup.     [1] Chisel   [2] Saw   [3] Hot ball")
 	elif is_fine():
-		_station.say_hint("That will do nicely. [3] Hot ball, to melt a cup in it.")
+		_station.say_hint("The shape is finished.     [3] Hot ball, to melt a cup in it")
 	elif tool == Tool.SAW:
 		_station.say_hint("Hold, and move back and forth, to take off a slab.     [A] [D]  Turn     [1] Chisel   [2] Saw   [3] Hot ball")
 	else:
@@ -348,8 +347,6 @@ func _after_cut() -> void:
 	if not _told and is_fine():
 		_told = true
 		sound("restaurant_larder_ping", BASE, -8.0)
-		if pattern != "none":
-			Captions.say(self, "There it is: %s. It was in there all along." % NAMES[pattern])
 		_say()
 
 
@@ -394,7 +391,7 @@ func saw_off(line: Vector2) -> float:
 				at = maxf(at, _least(j * RestLarderIce.COLUMNS + i) * across + 0.001)
 				widest = maxf(widest, field[j * RestLarderIce.COLUMNS + i] * across)
 	if widest <= at + 0.001:
-		Captions.say(self, "There is nothing left to saw off there.")
+		Captions.say(self, "There is no ice left to saw off there.")
 		return 0.0
 	var lost := 0.0
 	for j: int in range(from, RestLarderIce.ROWS):
@@ -432,7 +429,7 @@ func _melt(held: bool, delta: float) -> void:
 	hold(false)
 	_hum(_hissing, false)
 	sound("restaurant_larder_ping", BASE, -10.0, 0.7)
-	Captions.say(self, "A cup for the sorbet. It wants one scoop, from the churn.")
+	Captions.say(self, "The cup is ready. Fill it with a scoop of sorbet from the churn.")
 	_station.leave()
 	_show()
 
@@ -443,7 +440,7 @@ func _melt(held: bool, delta: float) -> void:
 func _on_fill(player: Player) -> void:
 	var hands := Hands.of(player)
 	if hands.item == null or not String(hands.item.id).begins_with("scoop:"):
-		Captions.say(self, "It wants a scoop of sorbet from the churn.")
+		Captions.say(self, "You need a scoop of sorbet from the churn.")
 		return
 	var flavor := String(hands.item.id).get_slice(":", 1)
 	var smooth := float(hands.item.data.get("quality", 0.8))
@@ -457,7 +454,7 @@ func _on_fill(player: Player) -> void:
 	hollow = 0.0
 	_show()
 	hands.take(plate)
-	Captions.say(self, "The big one stays in the drip tray. The small one is for the table.")
+	Captions.say(self, "The large carving stays on the drip tray. The small one goes to the table.")
 
 
 func fresh_block() -> void:
@@ -488,7 +485,7 @@ func _show() -> void:
 	_lines.visible = has_block and pattern != "none" and hollow <= 0.0
 	_lines.show_shape(_goal)
 	_table.rotation.y = turned
-	_slate.text = {"lily": "A lily", "shell": "A shell", "swan": "A swan", "none": "Whatever\nyou like"}[pattern]
+	_slate.text = {"lily": "A lily", "shell": "A shell", "swan": "A swan", "none": "No pattern"}[pattern]
 	_only(_station, has_block and hollow < 1.0)
 	_only(_fill, has_block and hollow >= 1.0)
 	_only(_new_block, not has_block)

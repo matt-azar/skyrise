@@ -32,7 +32,7 @@ func _ready() -> void:
 		if not clean:
 			sound("restaurant_larder_brush", Vector3(0, 0.36, 0.3), -8.0)
 			_show(true)
-			Captions.say(self, "There is a watch in the ice. Gaspard says it keeps better time in there.")
+			Captions.say(self, "There is a pocket watch frozen in the ice.")
 		else:
 			sound("restaurant_larder_brush", Vector3(0, 0.36, 0.3), -8.0, 0.9)
 			_show(false))

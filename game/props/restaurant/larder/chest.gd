@@ -8,8 +8,6 @@ const GROUP := &"rest_larder_chest"
 const DOORS: Array[Array] = [["the ice door", Vector2(0.86, 1.5), Vector3(-0.47, 0.98, 0.35), false], ["the upper door", Vector2(0.8, 0.7), Vector3(0.47, 1.38, 0.35), true], ["the lower door", Vector2(0.8, 0.7), Vector3(0.47, 0.58, 0.35), true]]
 
 var open: Array[bool] = [false, false, false]
-var eaten := false
-var seen_plate := false
 
 var _hinges: Array[Node3D] = []
 var _latches: Array[Node3D] = []
@@ -33,8 +31,7 @@ func _ready() -> void:
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_supper = pivot(Vector3(0.4, 0.27, 0.08))
 	handle("Look at the plate", Vector3(0.3, 0.14, 0.24), Vector3(0, 0.05, 0), func(_player: Player) -> void:
-		seen_plate = true
-		Captions.say(self, "A clean plate." if eaten else "A ham sandwich. The label says: M. Personne. Please do not touch."), _supper)
+		Captions.say(self, "It is a ham sandwich with a label that says “Gaspard.”"), _supper)
 	_show(true)
 	Blocks.light_from_probes(self)
 
@@ -89,18 +86,7 @@ func swing(i: int, now: bool) -> void:
 		tween.tween_callback(func() -> void: sound("restaurant_larder_thud", DOORS[i][2], -8.0))
 	else:
 		sound("restaurant_larder_draft", DOORS[i][2], -10.0)
-	if i == 2 and not now and seen_plate and not eaten:
-		_eat_it()
 	_show()
-
-
-## Shut the door on a sandwich for M. Personne, and somebody has it.
-func _eat_it() -> void:
-	await get_tree().create_timer(1.2, false).timeout
-	if not open[2] and not eaten:
-		eaten = true
-		sound("bite", DOORS[2][2], -22.0, 0.7)
-		_show()
 
 
 func _show(instant := false) -> void:
@@ -115,19 +101,17 @@ func _show(instant := false) -> void:
 		if old is MeshInstance3D:
 			old.queue_free()
 	lathe([Vector2(0, 0), Vector2(0.075, 0), Vector2(0.115, 0.014), Vector2(0.113, 0.016), Vector2(0.07, 0.005), Vector2(0, 0.004)], Vector3.ZERO, "#efeadd r0.22", _supper)
-	if not eaten:
-		for i: int in 3:
-			rounded(Vector3(0.13, [0.018, 0.012, 0.018][i], 0.1), 0.005, Vector3(0, [0.014, 0.029, 0.043][i], 0), ["#d9b47c r0.85", "#d2828a r0.5", "#cfa468 r0.85"][i], _supper)
+	for i: int in 3:
+		rounded(Vector3(0.13, [0.018, 0.012, 0.018][i], 0.1), 0.005, Vector3(0, [0.014, 0.029, 0.043][i], 0), ["#d9b47c r0.85", "#d2828a r0.5", "#cfa468 r0.85"][i], _supper)
 	box(Vector3(0.09, 0.05, 0.002), Vector3(0.0, 0.028, 0.121), "#efe6cf r0.8", _supper).rotation.x = -0.3
 
 
 func capture() -> Dictionary:
-	return {"open": open.duplicate(), "eaten": eaten}
+	return {"open": open.duplicate()}
 
 
 func restore(state: Dictionary) -> void:
 	var saved: Array = state.get("open", [])
 	for i: int in 3:
 		open[i] = bool(saved[i]) if i < saved.size() else false
-	eaten = bool(state.get("eaten", false))
 	_show(true)

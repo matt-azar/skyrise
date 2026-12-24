@@ -1,17 +1,15 @@
 class_name RestSalonFountain
 extends Prop
 ## The lily basin in the winter garden. Its tiles and its bronze stem are in the data.
-## There is a goldfish in it, but only for as long as nobody looks straight at it.
+## A goldfish swims in it.
 
 const SURFACE := 0.42
 const WIDE := 0.98
 const JETS := 6
-const SHY := 0.955 # How nearly straight a look has to be, as a cosine.
 const NEAR := 6.0
 const ORANGE := "#e0701c r0.3 m0.25 g0.12"
 
 var running := true
-var seen := false
 
 var _fish: Node3D
 var _tail: Node3D
@@ -20,7 +18,6 @@ var _splash: AudioStreamPlayer3D
 var _tap: Interactable
 var _rings: Array[MeshInstance3D] = []
 var _round := 0.0
-var _there := 1.0
 
 
 func _ready() -> void:
@@ -146,7 +143,7 @@ func play(now: bool) -> void:
 		_splash.stop()
 
 
-## Rings spread from the edge nearest the player, and the fish comes to see.
+## Rings spread from the edge nearest the player, and the fish comes there.
 func touch(from: Vector3) -> void:
 	var at := Vector3(from.x, 0, from.z).normalized() * 0.7
 	sound("greenhouse_ripple", at + Vector3.UP * SURFACE, -10.0)
@@ -160,11 +157,6 @@ func touch(from: Vector3) -> void:
 		spread.tween_property(ring, ^"scale", Vector3.ONE * 2.6, 1.3).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 		spread.tween_callback(ring.hide)
 	_round = atan2(at.x, at.z) - 0.6
-	Captions.say(self, "Cold, and very clear.")
-
-
-func fish_is_there() -> bool:
-	return _fish.visible
 
 
 func _process(delta: float) -> void:
@@ -174,22 +166,11 @@ func _process(delta: float) -> void:
 	_fish.position = at
 	_fish.rotation.y = _round + PI / 2.0 + 0.12 * sin(_round * 9.0)
 	_tail.rotation.y = 0.55 * sin(_round * 24.0)
-	var camera := get_viewport().get_camera_3d()
-	if camera == null:
-		return
-	var look := (-camera.global_basis.z).dot((_fish.global_position - camera.global_position).normalized())
-	var shy := look > SHY
-	_there = move_toward(_there, 0.0 if shy else 1.0, delta * (9.0 if shy else 0.8))
-	_fish.visible = _there > 0.05
-	_fish.scale = Vector3.ONE * maxf(_there, 0.05)
-	if _fish.visible and look > 0.75:
-		seen = true
 
 
 func capture() -> Variant:
-	return {"running": running, "seen": seen}
+	return {"running": running}
 
 
 func restore(state: Variant) -> void:
-	seen = bool((state as Dictionary).get("seen", false))
 	play(bool((state as Dictionary).get("running", true)))

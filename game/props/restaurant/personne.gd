@@ -19,11 +19,11 @@ const FLOOR := "res://data/floors/restaurant.json"
 ## The tasting menu, in order: the course, its name, and the room it is made in.
 const COURSES: Dictionary[String, Array] = {
 	"oysters": ["Oysters on ice", "larder"],
-	"consomme": ["Consommé, very clear", "kitchen"],
+	"consomme": ["Consommé", "kitchen"],
 	"sole": ["Sole meunière", "kitchen"],
 	"sorbet": ["Sorbet in carved ice", "larder"],
 	"duck": ["Pressed duck", "carts"],
-	"cheese": ["The cheese trolley", "carts"],
+	"cheese": ["Cheese from the trolley", "carts"],
 	"souffle": ["Soufflé", "pastry"],
 }
 
@@ -79,7 +79,7 @@ func serve(course: String, quality: float) -> void:
 	all[course] = maxf(float(all.get(course, 0.0)), clampf(quality, 0.0, 1.0))
 	Facts.put("restaurant_courses", count_served())
 	if first:
-		Captions.say(self, "%s. %d of %d." % [COURSES[course][0], count_served(), COURSES.size()], 4.0)
+		Captions.say(self, "%d of %d courses served." % [count_served(), COURSES.size()], 4.0)
 	served.emit(course, quality)
 	if count_served() == COURSES.size() and before < COURSES.size():
 		tell(&"star") # The whole menu has been served: the Guide sends the third star.

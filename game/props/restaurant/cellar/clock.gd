@@ -77,7 +77,7 @@ func _look_for_key() -> void:
 
 func _take(player: Player) -> void:
 	key_here = false
-	var held := Held.new(StringName(RestCellarGrille.KEY), "Key tagged “M. P.”", Vector3(0.05, 0.02, 0.12))
+	var held := Held.new(StringName(RestCellarGrille.KEY), "Key to the cellar grille", Vector3(0.05, 0.02, 0.12))
 	var lying := Node3D.new()
 	lying.rotation.x = -PI / 2.0
 	lying.position.y = 0.005
@@ -86,7 +86,6 @@ func _take(player: Player) -> void:
 	held.pose = Transform3D(Basis.from_euler(Vector3(1.1, 0.5, 0)), Vector3(0.2, -0.2, -0.45))
 	sound("hotel_key", Vector3(0, -0.15, 0.05), -6.0)
 	Hands.of(player).take(held)
-	Captions.say(self, "The pendulum moves. It is five to eight, and then it isn't.")
 	_show()
 
 

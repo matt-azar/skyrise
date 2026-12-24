@@ -145,7 +145,7 @@ func _touch_key(player: Player) -> void:
 
 func choose(id: String) -> void:
 	if id == roll and playing:
-		Captions.say(self, "It is playing that one.")
+		Captions.say(self, "This roll is already playing.")
 		return
 	var was := playing
 	set_playing(false)
@@ -295,7 +295,7 @@ func open_doors(now: bool, instant := false) -> void:
 
 
 func _show() -> void:
-	_start.prompt = "Stop the machine" if playing else "Start the machine" if at <= 0.0 else "Let it go on"
+	_start.prompt = "Stop the machine" if playing else "Start the machine"
 	_lever.rotation.x = 0.9 if playing else 0.0
 	_door_handle.prompt = "Close the glass doors" if doors_open else "Open the glass doors"
 	_card.text = "%s, %s" % [_rolls[roll].title, _rolls[roll].composer]

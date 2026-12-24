@@ -5,7 +5,7 @@ extends Prop
 const LONG := 1.15
 const TOP := 2.42
 const TUBE := Vector3(0.24, 1.42, 0.1)
-const LINES := 5
+const LINES := 3
 
 var rung := 0
 

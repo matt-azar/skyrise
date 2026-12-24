@@ -2,10 +2,10 @@ extends Prop
 ## Gaspard's shelf of jars. Lift a lid and smell.
 
 const JARS: Array[Array] = [
-	["Bay", "#5c6b3a", "Bay leaves. Sunday, somewhere with a garden."], ["Juniper", "#262a44", "Juniper. A forest that somebody has just left."],
-	["Capers", "#6b7440", "Capers in salt. They look back."], ["Dill", "#7d8f4a", "Dill and vinegar. Your eyes open a little wider."],
-	["Anchovy", "#7a5a44", "Anchovies. A harbor at low tide, in August."], ["Mustard", "#c2982f", "Mustard. You can feel it in your ears."],
-	["Rope", "#b39a6a", "Old rope and tar. He keeps it for the smell."], ["Nothing", "#3a3f42", "Nothing at all. It is a very clean smell."],
+	["Bay", "#5c6b3a", "The bay leaves smell dry and a little sharp."], ["Juniper", "#262a44", "The juniper berries smell of pine."],
+	["Capers", "#6b7440", "The capers are packed in salt."], ["Dill", "#7d8f4a", "The dill is pickled in vinegar."],
+	["Anchovy", "#7a5a44", "The anchovies smell strongly of fish."], ["Mustard", "#c2982f", "The mustard smells hot and sharp."],
+	["Rope", "#b39a6a", "The jar holds old rope, and it smells of tar."], ["Salt", "#e8e6de", "The jar holds coarse salt."],
 ]
 
 
@@ -22,8 +22,7 @@ func _build_jar(i: int) -> void:
 	var wide := 0.07 + 0.012 * ((i * 3) % 4) / 3.0
 	var tall := 0.17 + 0.03 * ((i * 5) % 3) / 2.0
 	lathe([Vector2(0, 0), Vector2(wide * 0.92, 0), Vector2(wide, 0.012), Vector2(wide, tall * 0.85), Vector2(wide * 0.82, tall), Vector2(wide * 0.78, tall), Vector2(wide * 0.94, tall * 0.84), Vector2(wide * 0.94, 0.014), Vector2(0, 0.01)], Vector3.ZERO, "#cfe4da r0.05 a0.13", jar)
-	if i < 7:
-		cylinder(wide * 0.92, tall * (0.55 + 0.05 * (i % 3)), Vector3(0, 0.014 + tall * (0.55 + 0.05 * (i % 3)) / 2.0, 0), String(JARS[i][1]) + " r0.85", jar)
+	cylinder(wide * 0.92, tall * (0.55 + 0.05 * (i % 3)), Vector3(0, 0.014 + tall * (0.55 + 0.05 * (i % 3)) / 2.0, 0), String(JARS[i][1]) + " r0.85", jar)
 	var lid := pivot(Vector3(0, tall, 0), jar)
 	lathe([Vector2(0, -0.02), Vector2(wide * 0.74, -0.02), Vector2(wide * 0.76, 0.0), Vector2(wide * 0.9, 0.003), Vector2(wide * 0.86, 0.018), Vector2(0.016, 0.026), Vector2(0.022, 0.044), Vector2(0, 0.052)], Vector3.ZERO, "#14565c r0.25", lid)
 	var label := box(Vector3(0.095, 0.048, 0.002), Vector3(0, tall * 0.42, wide + 0.001), "#efe6cf r0.8", jar)

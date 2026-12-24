@@ -7,7 +7,7 @@ const INK := Color("1d1a18")
 const PEACOCK := Color("14565c")
 const DULL := Color("8d8372")
 const BORDERS: Array[String] = ["Whiplash", "Double rule", "Pearls", "Peacock eyes"]
-const ORNAMENTS: Array[String] = ["Lily", "Oyster", "Key", "Empty chair", "Two stars and a gap", "Cloche"]
+const ORNAMENTS: Array[String] = ["Lily", "Oyster", "Key", "Chair", "Stars", "Cloche"]
 
 var title := "Personne"
 var motto := "Everything is ready."

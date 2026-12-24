@@ -27,28 +27,28 @@ const STEPS: Dictionary[String, Array] = {
 	],
 	"fan": [
 		["Fold a strip over from the right.", Vector2(0.5, 0), Vector2(0.3, 0)],
-		["And the next one under.", Vector2(0.4, 0), Vector2(0.2, 0), "under"],
-		["Over again. Keep them even.", Vector2(0.3, 0), Vector2(0.1, 0)],
-		["Under.", Vector2(0.2, 0), Vector2(0, 0), "under"],
-		["Over, for the last time.", Vector2(0.1, 0), Vector2(-0.1, 0)],
+		["Fold the next strip under.", Vector2(0.4, 0), Vector2(0.2, 0), "under"],
+		["Fold the next strip over.", Vector2(0.3, 0), Vector2(0.1, 0)],
+		["Fold the next strip under.", Vector2(0.2, 0), Vector2(0, 0), "under"],
+		["Fold the last strip over.", Vector2(0.1, 0), Vector2(-0.1, 0)],
 		["Fold the whole strip in half.", Vector2(-0.2, 0.5), Vector2(-0.2, -0.5)],
 		["Prop up the tail and let go of the pleats.", "stand"],
 	],
 	"lily": [
 		["Fold it corner to corner.", Vector2(0, -0.707), Vector2(0, 0.707)],
 		["Bring the right corner up to the point.", Vector2(0.707, 0), Vector2(0, 0.707)],
-		["And the left one to meet it.", Vector2(-0.707, 0), Vector2(0, 0.707)],
+		["Bring the left corner up to meet it.", Vector2(-0.707, 0), Vector2(0, 0.707)],
 		["Fold the near point up.", Vector2(0, 0), Vector2(0, 0.46)],
-		["And its tip back down.", Vector2(0, 0.46), Vector2(0, 0.03), "last"],
+		["Fold its tip back down.", Vector2(0, 0.46), Vector2(0, 0.03), "last"],
 		["Tuck the sides together behind, and turn the petals out.", "stand"],
 	],
 	"swan": [
 		["Bring the far corner to the middle line.", Vector2(0, 0.707), Vector2(0.293, 0)],
-		["And the near corner to meet it.", Vector2(0, -0.707), Vector2(0.293, 0)],
-		["Once more from the far side, narrower.", Vector2(0.293, 0.414), Vector2(0.375, 0)],
-		["And from the near side.", Vector2(0.293, -0.414), Vector2(0.375, 0)],
-		["Fold the thin end across. That is the neck.", Vector2(-0.707, 0), Vector2(0.36, 0)],
-		["Fold its tip back. That is the beak.", Vector2(0.36, 0), Vector2(0.18, 0), "last"],
+		["Bring the near corner to meet it.", Vector2(0, -0.707), Vector2(0.293, 0)],
+		["Fold the far side in again, narrower.", Vector2(0.293, 0.414), Vector2(0.375, 0)],
+		["Fold the near side in to match.", Vector2(0.293, -0.414), Vector2(0.375, 0)],
+		["Fold the thin end across to make the neck.", Vector2(-0.707, 0), Vector2(0.36, 0)],
+		["Fold its tip back to make the beak.", Vector2(0.36, 0), Vector2(0.18, 0), "last"],
 		["Fold the back closed and lift the neck.", "stand"],
 	],
 }
@@ -472,7 +472,7 @@ func _stand_it_up() -> void:
 		if first == "swan" or quality > 0.75:
 			RestDiningTube.answer(self, "napkin_swan" if first == "swan" else "napkin_good")
 		else:
-			Captions.say(self, "It leans a little. So do most guests."))
+			Captions.say(self, "The napkin leans, because the folds were not even."))
 	fact("restaurant_napkin")
 
 
@@ -503,13 +503,13 @@ func _use_plate(player: Player) -> void:
 			quality = float(hands.item.data.get("quality", 1.0))
 			hands.discard()
 		else:
-			Captions.say(self, "An empty plate. It is waiting for a napkin.")
+			Captions.say(self, "Fold a napkin first.")
 			return
 	else:
 		var gone := made
 		made = ""
 		hands.take(RestDiningCloth.held(gone, quality))
-		Captions.say(self, "It will stand on any laid table.")
+		Captions.say(self, "You can set it on a laid table.")
 	sound("restaurant_dining_cloth", PLATE_AT, -12.0)
 	_show()
 
@@ -535,7 +535,7 @@ func _show() -> void:
 		_result.mesh = RestDiningCloth.napkin(made)
 		_result.position = PLATE_AT
 		_result.scale = Vector3.ONE
-	_take.prompt = "The plate" if made.is_empty() else "Take the " + RestDiningCloth.NAMES[made].to_lower()
+	_take.prompt = "Put a napkin here" if made.is_empty() else "Take the " + RestDiningCloth.NAMES[made].to_lower()
 	var folding := not kind.is_empty() and _station.in_use()
 	var drags := folding and now()[1] is Vector2
 	_grip.visible = drags
@@ -548,7 +548,7 @@ func _show() -> void:
 		_samples[id].scale = Vector3.ONE * (1.18 if id == _chosen and _station.in_use() and kind.is_empty() else 1.0)
 	if kind.is_empty():
 		_heading.text = RestDiningCloth.NAMES[_chosen] if _station.in_use() else "Napkins"
-		_card.text = "Choose one of the four, and take a square." if _station.in_use() else "Four folds are done in this house. A fifth is spoken of."
+		_card.text = "Choose one of the four folds." if _station.in_use() else "Copy one of the four samples."
 	else:
 		_heading.text = RestDiningCloth.NAMES[kind]
 		_card.text = "%d of %d\n%s" % [step + 1, STEPS[kind].size(), now()[0]]

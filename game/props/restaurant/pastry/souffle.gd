@@ -16,9 +16,9 @@ const FOLD_TURNS := 26.0
 const TOO_FAST := 8.5 # Radians a second that knock the air out of a fold.
 const HINTS: Array[String] = [
 	"Whisk in circles, or hold Space.   Click when the peaks stand",
-	"Fold slowly, round and round, or hold Space.   Click when it is one color",
+	"Fold slowly in circles, or hold Space.   Click when it is one color",
 	"Hold to fill the dish",
-	"Run a thumb round the rim, or hold Space",
+	"Run your thumb around the rim, or hold Space, so that it rises straight",
 	"Click to pick it up.   The oven is on the left",
 ]
 
@@ -219,8 +219,8 @@ func whisk(turn: float) -> void:
 
 
 func _stage() -> String:
-	return "Clear, and rather sad." if foam < 0.12 else "Bubbles, like soap." if foam < 0.4 else "Soft peaks. They bow." if foam < 0.78 \
-			else "Stiff peaks. Stop there." if foam < 1.1 else "Grainy. It has had enough of you."
+	return "The egg whites are still runny." if foam < 0.12 else "The egg whites are foamy." if foam < 0.4 else "The egg whites form soft peaks." if foam < 0.78 \
+			else "The egg whites form stiff peaks. Stop now." if foam < 1.1 else "The egg whites are grainy. You whisked them too long."
 
 
 ## Slow turns mix. Fast ones mix as well, and let the air out.
@@ -234,13 +234,13 @@ func fold(turn: float, speed: float) -> void:
 		if _said != "sigh":
 			_said = "sigh"
 			sound("restaurant_pastry_sigh", BOWL, -10.0)
-			Captions.say(self, "It sighs. Slower.")
+			Captions.say(self, "The foam is losing air. Fold more slowly.")
 	elif speed < TOO_FAST * 0.7:
 		_said = ""
 	if floorf(before * 9.0) != floorf(mixed * 9.0):
 		sound("restaurant_pastry_fold", BOWL, -14.0, randf_range(0.9, 1.1))
 	if before < 1.0 and mixed >= 1.0:
-		Captions.say(self, "One color. Still full of air." if air > 0.75 else "One color. It was taller.")
+		Captions.say(self, "The mixture is one color and full of air." if air > 0.75 else "The mixture is one color, but it has lost some air.")
 	_show()
 
 
@@ -248,7 +248,7 @@ func fold(turn: float, speed: float) -> void:
 func go_on() -> void:
 	if step == Step.WHISK:
 		if foam < 0.4:
-			Captions.say(self, "That would be soup. Keep whisking.")
+			Captions.say(self, "The egg whites are too thin. Keep whisking.")
 			return
 		step = Step.FOLD
 		mixed = 0.0
@@ -257,7 +257,7 @@ func go_on() -> void:
 		sound("restaurant_pastry_fold", BASE, -10.0, 0.8)
 	elif step == Step.FOLD:
 		if mixed < 0.55:
-			Captions.say(self, "There are still two colors in it.")
+			Captions.say(self, "There are still two colors in the mixture. Keep folding.")
 			return
 		step = Step.FILL
 		fill = 0.0
@@ -278,7 +278,6 @@ func pour(delta: float) -> void:
 		step = Step.RIM
 		rim = 0.0
 		work.say_hint(HINTS[step])
-		Captions.say(self, "Full to the rim. Now the thumb, so it rises straight.")
 		var back := create_tween()
 		back.tween_property(_bowl, "position", BOWL, 0.5).set_trans(Tween.TRANS_SINE)
 		back.parallel().tween_property(_bowl, "rotation:z", 0.0, 0.5).set_trans(Tween.TRANS_SINE)
@@ -293,7 +292,6 @@ func thumb(turn: float) -> void:
 	if rim >= 1.0:
 		step = Step.READY
 		work.say_hint(HINTS[step])
-		Captions.say(self, "A neat little ditch. The oven is hot.")
 	_show()
 
 

@@ -23,7 +23,7 @@ func _ready() -> void:
 			open[i] = not open[i]
 			sound("cupboard_open" if open[i] else "cupboard_close", door.position, -12.0, 1.2)
 			if open[i]:
-				Captions.say(self, "Plates for forty, warm as hands." if lit else "Plates for forty, and cold ones.")
+				Captions.say(self, "The plates are warm." if lit else "The plates are cold. The lamp under the cabinet is out.")
 			_show(), door))
 	part(RestKitchen.turned([0, 0, 0.06, 0, 0.065, 0.03, 0.02, 0.045, 0.014, 0.06, 0, 0.06], RestKitchen.BRASS, 18), Vector3(0, 0.0, 0.14))
 	_flame = part(RestKitchen.turned([0, 0, 0.011, 0.01, 0.007, 0.03, 0, 0.055], "#6a9cff r1 g2.6 a0.7", 8), Vector3(0, 0.058, 0.14))

@@ -1,7 +1,7 @@
 class_name RestKitchenBoard
 extends RestKitchenWork
 ## The chopping board. The knife follows the hand and cuts where it falls, so the slices
-## are as even as the player is. Odile has views on that. What is cut goes in the bowl,
+## are as even as the player is. What is cut goes in the bowl,
 ## and the bowl can go in the stock pot.
 
 const BOARD := Vector3(0.28, 0.9, 0.08)
@@ -45,7 +45,7 @@ func _ready() -> void:
 	thing("basket", "", Vector3(-0.95, 0.98, 0.0), 0.2)
 	thing("near_basket", "", Vector3(-0.2, 0.93, 0.05), 0.12)
 	thing("bowl", "", BOWL + Vector3(0, 0.05, 0), 0.13)
-	handle("Bowl of vegetables", Vector3(0.24, 0.16, 0.24), BOWL + Vector3(0, 0.08, 0.14), _use_bowl)
+	handle("Take the bowl of vegetables", Vector3(0.24, 0.16, 0.24), BOWL + Vector3(0, 0.08, 0.14), _use_bowl)
 	Blocks.light_from_probes(self)
 	_lay()
 
@@ -69,7 +69,7 @@ static func knife_mesh() -> Mesh:
 
 
 func _begin() -> void:
-	work.say_hint("Click to cut where the knife is.  The bowl takes the slices      [Q]  Step back")
+	work.say_hint("Click to cut where the knife is.  Click the bowl to put the slices in it      [Q]  Step back")
 
 
 func _end() -> void:
@@ -114,7 +114,7 @@ func cut(x: float) -> void:
 			return
 
 
-## Adds the slices to the bowl, with a word about how even they are.
+## Adds the slices to the bowl, and says how even they are.
 func scrape() -> void:
 	_busy = true
 	var widths: Array[float] = []
@@ -137,7 +137,7 @@ func scrape() -> void:
 	green = (green + 1) % GREENS.size()
 	_busy = false
 	_lay()
-	Captions.say(self, "%d slices. " % count + ("Odile: “These could be sold as coins.”" if uneven < 0.14 and count > 5 else "Odile: “A family. You can see that they are related.”" if uneven < 0.35 else "Odile: “No two alike. Like snow, or excuses.”" if count > 4 else "Odile: “Those are not slices. Those are halves with ambition.”"), 5.0)
+	Captions.say(self, ("You cut %d even slices." if uneven < 0.2 else "You cut %d slices of different sizes.") % count)
 
 
 func _next() -> void:
@@ -149,7 +149,7 @@ func _next() -> void:
 
 func _use_bowl(player: Player) -> void:
 	if bowl <= 0:
-		Captions.say(self, "Empty. The board is right beside it.")
+		Captions.say(self, "The bowl is empty. Chop some vegetables on the board first.")
 		return
 	var held := Held.new(&"chopped", "Chopped vegetables", Vector3(0.22, 0.1, 0.22))
 	held.data = {"count": bowl}

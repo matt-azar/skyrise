@@ -68,12 +68,12 @@ func _ready() -> void:
 	thing("burner", "Spirit lamp", _flame.get_parent() as Node3D, Vector3(0, TOP + 0.05, 0.08), Vector2(0.2, 0.09))
 	thing("sugar", "Sugar", find_child("SugarBowl", false, false) as Node3D, SUGAR + Vector3(0, 0.04, 0), Vector2(0.14, 0.11))
 	thing("butter", "Butter", find_child("ButterDish", false, false) as Node3D, BUTTER + Vector3(0, 0.03, 0), Vector2(0.15, 0.08))
-	thing("orange", "Orange, and a lump of sugar", _orange, ORANGES + Vector3(0, 0.07, 0), Vector2(0.24, 0.16), true)
+	thing("orange", "Orange and a lump of sugar", _orange, ORANGES + Vector3(0, 0.07, 0), Vector2(0.24, 0.16), true)
 	thing("crepes", "Crêpes", find_child("CrepePlate", false, false) as Node3D, STACK + Vector3(0, 0.03, 0), Vector2(0.27, 0.12))
 	thing("bottle", "Orange liqueur", _bottle, LIQUEUR + Vector3(0, 0.13, 0), Vector2(0.11, 0.28))
-	thing("ladle", "Little copper pan", _ladle, LADLE + Vector3(-0.02, 0.02, 0), Vector2(0.18, 0.08), true)
+	thing("ladle", "Small copper pan", _ladle, LADLE + Vector3(-0.02, 0.02, 0), Vector2(0.18, 0.08), true)
 	thing("pan", "The pan", _pan, PAN + Vector3(0, 0.03, 0), Vector2(0.34, 0.12), true).lift = 0.14
-	thing("dish", "A warm plate", find_child("Dish", false, false) as Node3D, DISH + Vector3(0, 0.015, 0), Vector2(0.27, 0.09))
+	thing("dish", "Plate", find_child("Dish", false, false) as Node3D, DISH + Vector3(0, 0.015, 0), Vector2(0.27, 0.09))
 	Blocks.light_from_probes(self)
 	_refresh()
 
@@ -252,7 +252,7 @@ func _look_where() -> void:
 
 func _started() -> void:
 	_look_where()
-	_station.say_hint("Sugar, butter, orange, crêpes, liqueur, fire.   [Q]  Step back")
+	_station.say_hint("Light the lamp and start with the sugar. The card has the recipe.   [Q]  Step back")
 
 
 func _stopped() -> void:
@@ -273,23 +273,23 @@ func _action_of(which: Thing) -> String:
 		"burner":
 			return "Put it out" if lit else "Light it"
 		"sugar":
-			return "Into the pan" if not sugar else ""
+			return "Put some in the pan" if not sugar else ""
 		"butter":
-			return "" if butter or not sugar else "Into the pan" if caramel > 0.55 else "Wait for the sugar to turn amber"
+			return "" if butter or not sugar else "Put some in the pan" if caramel > 0.55 else "Wait for the sugar to turn amber"
 		"orange":
 			return "" if zest >= 1.0 else "Hold to rub the sugar on the peel"
 		"crepes":
 			return "Lay one in the pan" if crepes < MOST and not flamed and butter else ""
 		"bottle":
-			return "Pour some into the little pan" if spirit == 0 and not flamed else ""
+			return "Pour some into the small pan" if spirit == 0 and not flamed else ""
 		"ladle":
 			return "" if spirit != 1 else "Hold it over the flame" if warm < 0.7 else "Pour it over the crêpes"
 		"pan":
 			if spirit == 2 and not flamed:
 				return "Hold to tilt it to the flame" if _burn <= 0.0 else "Hold to swirl it"
 			if sugar and not butter:
-				return "White" if caramel < 0.3 else "Straw" if caramel < 0.62 else "Amber. Now the butter" if caramel < 1.2 else "Very brown" if caramel < 1.7 else "Black, nearly"
-			return "Empty and clean" if not sugar else "It smells like a good mistake"
+				return "The sugar is white" if caramel < 0.3 else "The sugar is pale yellow" if caramel < 0.62 else "The sugar is amber. Add the butter" if caramel < 1.2 else "The sugar is very brown" if caramel < 1.7 else "The sugar is burnt"
+			return "Empty" if not sugar else ""
 		"dish":
 			return "Serve them" if crepes > 0 and _burn <= 0.0 else ""
 	return ""
@@ -309,12 +309,12 @@ func _press(which: Thing) -> void:
 				sound("penthouse_kitchen_pour", PAN, -18.0, 1.5)
 				_refresh()
 				if not lit:
-					Captions.say(self, "Now some heat under it.")
+					Captions.say(self, "Light the lamp under the pan.")
 		"butter":
 			_add_butter()
 		"orange":
 			if zest >= 1.0:
-				Captions.say(self, "That one has given everything.")
+				Captions.say(self, "The orange sugar is already in the pan.")
 		"crepes":
 			_add_crepe()
 		"bottle":
@@ -330,9 +330,9 @@ func _press(which: Thing) -> void:
 
 func _add_butter() -> void:
 	if not sugar:
-		Captions.say(self, "Sugar first. Butter is patient.")
+		Captions.say(self, "Put the sugar in first.")
 	elif not butter and caramel < 0.55:
-		Captions.say(self, "The sugar is still white. Let it color.")
+		Captions.say(self, "Wait until the sugar is amber.")
 	elif not butter:
 		butter = true
 		sound("restaurant_carts_plop", PAN, -8.0)
@@ -346,10 +346,10 @@ func _add_butter() -> void:
 
 func _add_crepe() -> void:
 	if not butter:
-		Captions.say(self, "They want something to swim in first.")
+		Captions.say(self, "Put the butter in first.")
 		return
 	if crepes >= MOST or flamed:
-		Captions.say(self, "Four is a portion. Five is a confession." if not flamed else "Not after the fire.")
+		Captions.say(self, "The pan holds four crêpes." if not flamed else "These crêpes are ready to serve.")
 		return
 	var crepe := _folded[crepes]
 	var end := _resting(crepes)
@@ -377,7 +377,7 @@ func _resting(i: int) -> Transform3D:
 
 func _fill_ladle() -> void:
 	if spirit > 0:
-		Captions.say(self, "One measure. The other is for the cook.")
+		Captions.say(self, "One measure is enough.")
 		return
 	spirit = 1
 	warm = 0.0
@@ -389,7 +389,7 @@ func _fill_ladle() -> void:
 
 func _pour_ladle() -> void:
 	if crepes == 0 or not butter:
-		Captions.say(self, "There is nothing under it yet but copper.")
+		Captions.say(self, "Put the crêpes in the pan first.")
 		return
 	spirit = 2
 	fly(_ladle, RestCartsKit.set_at(PAN + Vector3(0.05, 0.12, 0.02), Vector3(0, 0, 70)), 0.45, 0.08, func() -> void:
@@ -424,7 +424,7 @@ func _let_go(which: Thing) -> void:
 		"ladle":
 			fly(_ladle, Transform3D(Basis.IDENTITY, LADLE), 0.35, 0.03)
 			if spirit == 1:
-				Captions.say(self, "Warm. It will catch now." if warm >= 0.7 else "There is no flame under it." if not lit else "Barely warm. A little longer.")
+				Captions.say(self, "The liqueur is warm. Pour it over the crêpes." if warm >= 0.7 else "Light the lamp first." if not lit else "The liqueur is not warm enough yet.")
 		"orange":
 			var home := find("orange").home
 			if zest < 1.0:
@@ -447,13 +447,12 @@ func _rub(delta: float) -> void:
 		sound("restaurant_carts_plop", PAN, -10.0, 1.2)
 		fly(_lump, Transform3D(Basis.IDENTITY, PAN + Vector3(-0.03, 0.015, 0.04)), 0.45, 0.1, _refresh)
 		fly(_orange, find("orange").home, 0.5, 0.05)
-		Captions.say(self, "The sugar has taken all the perfume." if butter else "Orange sugar. It goes in with the butter.")
 
 
 func _try_to_light() -> void:
 	if not lit:
 		if fmod(_clock, 2.5) < 0.05:
-			Captions.say(self, "There is no flame to tilt it to.")
+			Captions.say(self, "Light the lamp first.")
 		return
 	if warm < 0.6:
 		return # The pan is warming it. See _work.
@@ -483,7 +482,7 @@ func _work(delta: float) -> void:
 			flamed = true
 			lit = false
 			_refresh()
-			Captions.say(self, "Out by itself. That was the whole trick.")
+			Captions.say(self, "The fire is out. The crêpes are ready to serve.")
 	_show_fire()
 	_show_sauce()
 
@@ -622,14 +621,14 @@ static func draw(on: Held) -> void:
 static func taste(data: Dictionary) -> String:
 	var brown := float(data.get("caramel", 1.0))
 	if brown > 1.55:
-		return "Bitter, in a grown-up way."
+		return "The caramel is burnt and tastes bitter."
 	if not bool(data.get("flamed", false)):
-		return "Lovely, and quite drunk. The fire would have helped."
+		return "The sauce tastes strongly of alcohol, because it was not flamed."
 	if float(data.get("zest", 0.0)) < 1.0:
-		return "Butter, sugar, smoke. The orange was only watching."
+		return "The sauce is sweet, but it has little orange in it."
 	if float(data.get("quality", 0.0)) > 0.85:
-		return "Orange, butter and a little smoke. Suzette was lucky."
-	return "Sweet and warm, and gone too soon."
+		return "The sauce is sweet, with orange and butter."
+	return "It is good, but the caramel is not quite right."
 
 
 ## Goes to a moment of the work, for pictures. See data/views.json.

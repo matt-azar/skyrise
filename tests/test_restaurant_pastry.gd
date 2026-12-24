@@ -188,9 +188,6 @@ func test_restaurant_pastry_tower_stands() -> void:
 	equal(tower.puffs.size(), 0, "puffs in an empty save")
 	tower.restore(kept)
 	check(tower.is_veiled() and tower.puffs.size() == RestPastryTower.TOTAL, "the tower was not kept")
-	# Out of the room, nobody sees it change its mind.
-	game.player.place(Vector3(0, Building.elevation(LEVEL) + 0.02, 3.0), PI)
-	await wait_until(func() -> bool: return tower.lean < -0.5, 20.0, "it to lean the other way")
 
 
 func test_restaurant_pastry_chocolate_shines() -> void:

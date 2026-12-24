@@ -26,11 +26,11 @@ static func draw(root: Node3D, data: Dictionary) -> void:
 
 static func taste(data: Dictionary) -> String:
 	var words: String = {
-		"pear": "Pear, and cold enough to hear.", "lemon": "Lemon. It clears the mouth, and most of the head.",
-		"cassis": "Black currant, dark as the harbor.", "absinthe": "Absinthe. It tastes green, and a little of somebody else's evening."
-	}.get(String(data.get("flavor", "pear")), "Cold.")
+		"pear": "The pear sorbet is sweet and very cold.", "lemon": "The lemon sorbet is sour and very cold.",
+		"cassis": "The sorbet tastes of black currants.", "absinthe": "The sorbet tastes of absinthe and anise."
+	}.get(String(data.get("flavor", "pear")), "The sorbet is very cold.")
 	if float(data.get("quality", 0.5)) < 0.45:
-		words += " The dish is mostly a block. An honest block."
+		words += " The ice dish was barely carved."
 	return words
 
 

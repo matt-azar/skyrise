@@ -35,24 +35,22 @@ func use(player: Player) -> void:
 	var hands := Hands.of(player)
 	if hands.item != null and hands.item.id == &"absinthe":
 		if not drink.is_empty() and float(drink.get("left", 0.0)) > 0.01:
-			Captions.say(self, "There is a glass there already.")
+			Captions.say(self, "There is already a glass here.")
 			return
 		drink = hands.item.data.duplicate(true)
 		hands.discard()
 		coin = false
 		sound("hotel_clink", Vector3.ZERO, -14.0)
-		Captions.say(self, "For M. Personne.")
 		_show()
 		_wait_for_nobody()
 	elif coin:
 		coin = false
 		sound("bowling_bar_coin", Vector3.ZERO, -14.0)
-		Captions.say(self, "One franc, 1899. It goes in the till.")
 		_show()
 	elif drink.is_empty():
-		Captions.say(self, "Kept for M. Personne. One absinthe a night, always paid.")
+		Captions.say(self, "This place is reserved for M. Personne. He drinks absinthe.")
 	elif float(drink.get("left", 0.0)) > 0.01:
-		Captions.say(self, "Kept for M. Personne.")
+		Captions.say(self, "This glass is for M. Personne.")
 	else:
 		drink = {}
 		sound("hotel_clink", Vector3.ZERO, -16.0, 1.1)
@@ -92,4 +90,4 @@ func _show() -> void:
 	if _glass.visible:
 		_glass.set_state(drink)
 	_coin.visible = coin
-	_handle.prompt = "Pick up the coin" if coin else "M. Personne's place" if drink.is_empty() else "Clear his glass" if float(drink.get("left", 0.0)) <= 0.01 else "M. Personne's glass"
+	_handle.prompt = "Pick up the coin" if coin else "Serve M. Personne" if drink.is_empty() else "Clear the glass" if float(drink.get("left", 0.0)) <= 0.01 else "Look at the glass"

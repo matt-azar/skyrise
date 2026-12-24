@@ -46,11 +46,10 @@ func use() -> void:
 		tween.tween_property(_spoon, "position", Vector3(0, 0.3, 0.25), 0.3)
 		tween.tween_property(_spoon, "position", home, 0.35)
 		sound("restaurant_larder_eggs", Vector3(0, 0.1, 0), -10.0)
-		Captions.say(self, ["Salt, then butter, then the sea floor.", "Each one goes off like a very small bell.", "It costs more than the spoon. The spoon costs more than the chair.", "You are not the inspector. But you could be."][left % 4])
+		Captions.say(self, "The caviar is salty and tastes a little of butter.")
 	else:
 		is_open = false
 		left = FULL
-		Captions.say(self, "You scrape the tin, and close it.")
 	_show()
 
 
@@ -58,7 +57,7 @@ func _show() -> void:
 	_lid.position = Vector3(-0.125, 0.052, 0.06) if is_open else Vector3(0, 0.094, 0)
 	_eggs.visible = is_open and left > 0
 	_eggs.position.y = 0.05 + 0.034 * left / float(FULL)
-	_handle.prompt = "Open the tin" if not is_open else "Taste it with the pearl spoon" if left > 0 else "Scrape the tin"
+	_handle.prompt = "Open the tin" if not is_open else "Taste it with the pearl spoon" if left > 0 else "Close the tin"
 
 
 func capture() -> Dictionary:

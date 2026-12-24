@@ -1,8 +1,7 @@
 class_name RestFoyerPlaque
 extends Prop
 ## The Guide's brass plaque. It has two stars and the holes for a third. When every course
-## has been served, the third is there the next time anybody looks, with a letter under it
-## that is addressed to nobody.
+## has been served, the third is there the next time anybody looks, with a letter under it.
 
 const BRASS := "#8a6c34 r0.4 m0.85"
 const STAR_AT := Vector3(0, 1.68, -0.16)
@@ -20,8 +19,8 @@ func _ready() -> void:
 	words("The Guide", 0.075, Vector3(0, 1.965, -0.161), ink, "script")
 	words("1900", 0.03, Vector3(0, 1.88, -0.161), ink, "deco")
 	words("PERSONNE", 0.062, Vector3(0, 1.815, -0.161), ink, "deco")
-	words("Worth crossing the sea for.\nWorth staying up for.", 0.031, Vector3(0, 1.505, -0.161), ink, "serif_italic").line_spacing = -8.0
-	words("Our inspectors are always anonymous.", 0.02, Vector3(0, 1.38, -0.161), ink, "serif_italic")
+	words("Excellent cooking\nand attentive service.", 0.031, Vector3(0, 1.505, -0.161), ink, "serif_italic").line_spacing = -8.0
+	words("Our inspectors do not give their names.", 0.02, Vector3(0, 1.38, -0.161), ink, "serif_italic")
 	for i: int in 3:
 		var at := STAR_AT + Vector3((i - 1) * 0.16, 0, 0)
 		if i < 2:
@@ -87,4 +86,4 @@ func _show() -> void:
 
 func _look() -> void:
 	sound("hotel_wipe", STAR_AT, -14.0)
-	Captions.say(self, "Three stars. The third is very new." if has_third else "Two stars, and two small holes where a third would go.", 5.0)
+	Captions.say(self, "The Guide has given the house three stars." if has_third else "The plaque has two stars and a place for a third.", 5.0)

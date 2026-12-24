@@ -46,7 +46,7 @@ static func _slice(from: float, to: float) -> PackedVector2Array:
 
 static func taste(data: Dictionary) -> String:
 	var good := float(data.get("quality", 1.0))
-	return "Butter, lemon, the sea. Nothing in the way." if good > 0.85 else "Very good sole. The butter arrived a moment before you did." if good > 0.55 else "The fish did its part."
+	return "The sole is tender and tastes of brown butter." if good > 0.85 else "The sole is good, but not evenly cooked." if good > 0.55 else "The sole is badly cooked."
 
 
 static func _add(root: Node3D, mesh: Mesh, at: Vector3) -> MeshInstance3D:

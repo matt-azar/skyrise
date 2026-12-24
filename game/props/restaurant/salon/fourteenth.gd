@@ -1,21 +1,21 @@
 class_name RestSalonFourteenth
 extends Prop
 ## The fourteenth chair, its card and its plate. The origin is the chair, and the table
-## is in front of it. M. Quatorze is seated here, and eats when nobody looks.
+## is in front of it. M. Quatorze is seated here and served like the
+## other guests, with a sardine from the sideboard.
 
 const PLATE := Vector3(0, 0.765, 0.44)
 const FISH := "#8f9ea2 r0.3 m0.45"
-const BONE := "#ece4cd r0.6"
 
 ## Set by the cat itself.
 var cat: RestSalonCat
-## 0 is a whole sardine, 2 only its bones.
-var eaten := 0
+var is_served := false
 
 var _food: Node3D
 var _card: Label3D
 var _seat: Seat
 var _chair: Interactable
+var _plate: Interactable
 var _voice: Voice
 var _warned := false
 
@@ -25,8 +25,8 @@ func _ready() -> void:
 	for node: Node in get_children():
 		if node is Seat:
 			_seat = node as Seat
-	_chair = handle("The fourteenth chair", Vector3(0.46, 0.5, 0.12), Vector3(0, 0.76, -0.25), _use_chair)
-	handle("The fourteenth plate", Vector3(0.26, 0.08, 0.2), PLATE + Vector3(0, 0.03, 0), _use_plate)
+	_chair = handle("Look at the fourteenth chair", Vector3(0.46, 0.5, 0.12), Vector3(0, 0.76, -0.25), _use_chair)
+	_plate = handle("", Vector3(0.26, 0.08, 0.2), PLATE + Vector3(0, 0.03, 0), _use_plate)
 	var card := pivot(PLATE + Vector3(0, 0.0, 0.2))
 	card.rotation = Vector3(0, PI, 0)
 	rounded(Vector3(0.105, 0.052, 0.0025), 0.001, Vector3(0, 0.026, 0), "#f4eedd r0.7", card).rotation.x = -0.25
@@ -36,6 +36,8 @@ func _ready() -> void:
 	handle("Read the fourteenth card", Vector3(0.12, 0.07, 0.05), PLATE + Vector3(0, 0.03, 0.2), func(_player: Player) -> void:
 		Captions.say(self, "\"M. Quatorze.\""))
 	_voice = Voice.add_to(self, Vector3(-0.6, 1.4, 6.2), -4.0)
+	HotelPaper.every(self, 0.4, _name_it)
+	_make_food()
 	_show()
 
 
@@ -49,7 +51,12 @@ func show_guest() -> void:
 	if _seat != null:
 		_seat.enabled = not taken
 		_seat.collision_layer = 0 if taken else Seat.SEAT_LAYER
-	_chair.prompt = "M. Quatorze's chair" if taken else "The fourteenth chair"
+	_name_it()
+
+
+func _name_it() -> void:
+	_chair.prompt = "Seat M. Quatorze" if cat != null and Hands.has(self, "salon_cat") else "Look at the fourteenth chair"
+	_plate.prompt = "Serve the sardine" if not is_served and Hands.has(self, "sardine") else "Look at the fourteenth plate"
 
 
 func _use_chair(player: Player) -> void:
@@ -57,64 +64,46 @@ func _use_chair(player: Player) -> void:
 		cat.seat(player)
 		sound("restaurant_salon_cat", Vector3(0, 0.5, 0), -8.0)
 		show_guest()
-		Captions.say(self, "Fourteen at table.")
 		if not _warned:
 			_warned = true
 			await get_tree().create_timer(1.8, false).timeout
 			_voice.speak("restaurant_salon/seated")
 	elif cat != null and cat.is_at_table():
-		Captions.say(self, ["He sits very straight. He has had practice.", "A black cat, carved in wood, with a napkin.", "Good company, for wood."][randi() % 3])
+		Captions.say(self, "M. Quatorze is the fourteenth guest.")
 	else:
-		Captions.say(self, "Thirteen at table is bad luck. This chair is for the fourteenth. He is the cat in the corner.")
+		Captions.say(self, "Thirteen at table is bad luck, so the wooden cat in the corner is seated here as the fourteenth guest.")
 
 
 func _use_plate(player: Player) -> void:
-	if Hands.has(self, "sardine"):
-		if eaten == 0:
-			Captions.say(self, "There is one on the plate.")
-			return
+	if is_served:
+		Captions.say(self, "M. Quatorze has been served.")
+	elif Hands.has(self, "sardine"):
 		Hands.of(player).discard()
-		eaten = 0
+		is_served = true
 		sound("hotel_china", PLATE, -14.0, 1.2)
 		_show()
 	else:
-		Captions.say(self, ["One sardine, on Sunday china.", "Half a sardine.", "Bones, very neatly left."][eaten])
-
-
-## The cat eats some of what is there. Only call it unseen. False if nothing is left.
-func bite() -> bool:
-	if eaten >= 2:
-		return false
-	eaten += 1
-	_show()
-	return true
+		Captions.say(self, "M. Quatorze is served sardines. There is a tin in the sideboard.")
 
 
 func _show() -> void:
-	if _food != null:
-		_food.queue_free()
+	_name_it()
+	_food.visible = is_served
+
+
+func _make_food() -> void:
 	_food = pivot(PLATE + Vector3(0, 0.012, 0))
 	_food.rotation.y = 0.35
-	if eaten == 0:
-		part(Shapes.sphere(Vector3(0.12, 0.022, 0.034), Blocks.material(FISH), 16), Vector3(0, 0.01, 0), _food)
-	elif eaten == 1:
-		part(Shapes.sphere(Vector3(0.06, 0.022, 0.034), Blocks.material(FISH), 16), Vector3(-0.03, 0.01, 0), _food)
-	if eaten > 0:
-		tube([Vector3(-0.045, 0.006, 0), Vector3(0.062, 0.006, 0)], 0.0013, BONE, _food)
-		for i: int in 5:
-			var long := 0.013 - i * 0.0015
-			tube([Vector3(0.0 + i * 0.011, 0.006, -long), Vector3(0.005 + i * 0.011, 0.007, 0), Vector3(0.0 + i * 0.011, 0.006, long)], 0.0008, BONE, _food)
-	if eaten == 2:
-		ball(0.012, Vector3(-0.05, 0.008, 0), FISH, _food)
-	part(Shapes.prism(PackedVector2Array([Vector2(0.055, 0), Vector2(0.083, 0.017), Vector2(0.076, 0), Vector2(0.083, -0.017)]), 0.003, Blocks.material(FISH if eaten < 2 else BONE)), Vector3(0, 0.007, 0), _food).rotation.x = PI / 2.0
+	part(Shapes.sphere(Vector3(0.12, 0.022, 0.034), Blocks.material(FISH), 16), Vector3(0, 0.01, 0), _food)
+	part(Shapes.prism(PackedVector2Array([Vector2(0.055, 0), Vector2(0.083, 0.017), Vector2(0.076, 0), Vector2(0.083, -0.017)]), 0.003, Blocks.material(FISH)), Vector3(0, 0.007, 0), _food).rotation.x = PI / 2.0
 	Blocks.light_from_probes(_food)
 
 
 func capture() -> Variant:
-	return {"eaten": eaten}
+	return {"served": is_served}
 
 
 func restore(state: Variant) -> void:
-	eaten = clampi(int((state as Dictionary).get("eaten", 0)), 0, 2)
+	is_served = bool((state as Dictionary).get("served", false))
 	_warned = true
 	_show()

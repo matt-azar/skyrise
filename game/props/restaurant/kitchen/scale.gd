@@ -57,8 +57,6 @@ func _set_down() -> void:
 	_show()
 	var from := _beam.rotation.z
 	create_tween().tween_method(_tip, from, _angle(), 1.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	if weights == lemons and weights > 0:
-		Captions.say(self, "It balances, to the gram.")
 
 
 func _show() -> void:

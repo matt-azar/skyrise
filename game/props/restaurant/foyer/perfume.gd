@@ -1,15 +1,14 @@
 class_name RestFoyerPerfume
 extends Prop
-## Six flasks with silk bulbs. Each spray has something to say, and the scent stays on
-## until another is tried.
+## Six flasks with silk bulbs. The scent stays on until another is tried.
 
 const SCENTS: Array[Dictionary] = [
-	{"name": "Violets at Nine", "glass": "#7a4a9a r0.05 a0.7", "bulb": "#4b2440 r0.7", "line": "Violets. A good evening, some time ago."},
-	{"name": "The Last Train", "glass": "#3a4a5a r0.05 a0.75", "bulb": "#2a2622 r0.7", "line": "Coal smoke, wet wool and an orange. You had nearly stayed."},
-	{"name": "Aunt", "glass": "#d8b0b0 r0.05 a0.7", "bulb": "#a84a5a r0.7", "line": "Powder and peppermint. You stand up straighter."},
-	{"name": "Peacock", "glass": "#1b7a7e r0.05 a0.75", "bulb": "#c79a4a r0.6", "line": "It enters before you do, and turns round to look at itself."},
-	{"name": "Butter", "glass": "#e0b84a r0.05 a0.7", "bulb": "#8a5a24 r0.7", "line": "It is only butter. Several people would follow you anywhere."},
-	{"name": "Personne", "glass": "#e4efe8 r0.03 a0.35", "bulb": "#e4d8bb r0.7", "line": "You smell nothing at all. It is very well made."},
+	{"name": "Violets", "glass": "#7a4a9a r0.05 a0.7", "bulb": "#4b2440 r0.7", "line": "It smells of violets and face powder."},
+	{"name": "Cologne", "glass": "#3a4a5a r0.05 a0.75", "bulb": "#2a2622 r0.7", "line": "It smells of lemon and rosemary."},
+	{"name": "Rose", "glass": "#d8b0b0 r0.05 a0.7", "bulb": "#a84a5a r0.7", "line": "It smells of roses and pepper."},
+	{"name": "Jasmine", "glass": "#1b7a7e r0.05 a0.75", "bulb": "#c79a4a r0.6", "line": "It smells of jasmine and orange blossom."},
+	{"name": "Vanilla", "glass": "#e0b84a r0.05 a0.7", "bulb": "#8a5a24 r0.7", "line": "It smells of vanilla and tobacco."},
+	{"name": "Iris", "glass": "#e4efe8 r0.03 a0.35", "bulb": "#e4d8bb r0.7", "line": "It smells of iris root and clean linen."},
 ]
 
 ## The scent the player wears, or -1.
@@ -77,12 +76,5 @@ func spray(i: int) -> void:
 		drift.tween_property(puff, "scale", Vector3.ONE * randf_range(2.0, 3.6), 0.8)
 		drift.tween_property(puff, "transparency", 1.0, 1.1)
 		drift.chain().tween_callback(puff.queue_free)
-	var again := worn == i
-	var over := worn >= 0 and not again
 	worn = i
-	var line := String(SCENTS[i].line)
-	if again:
-		line = "More of the same. That was enough before."
-	elif over and i != 5:
-		line += " It is arguing with the last one."
-	Captions.say(self, line, 4.5)
+	Captions.say(self, SCENTS[i].line, 4.0)

@@ -2,8 +2,7 @@ class_name RestPastryTower
 extends RestPastryWork
 ## The croquembouche: a tower of cream puffs round a cone, stuck with caramel, and a veil
 ## of sugar threads at the end. Where a puff lands follows the hand, so a careless tower
-## leans. It never falls while anybody watches, or at all. Once nobody looks, it leans the
-## other way.
+## leans. It never falls.
 
 const RINGS: Array[int] = [8, 7, 6, 5, 4, 3, 2, 1]
 const TOTAL := 36
@@ -14,7 +13,6 @@ const BOWL := Vector3(0.36, 0.9, 0.16)
 const VEIL_TURNS := 50.0 # Radians.
 const THREADS := 14
 const SECOND := 0.55 # In the caramel is about right.
-const WAIT := 12.0
 
 ## For each puff that has been set: [how long it was dipped, how far to one side it landed].
 var puffs: Array = []
@@ -36,7 +34,6 @@ var _turned_now := 0.0
 var _angle := 0.0
 var _eat: Interactable
 var _spinning: AudioStreamPlayer3D
-var _visit := 0
 
 
 func _ready() -> void:
@@ -58,7 +55,7 @@ func _ready() -> void:
 	rounded(Vector3(0.024, 0.02, 0.003), 0.001, Vector3(0, 0.058, 0), "#c9c8c2 r0.2 m0.9", _fork)
 	cylinder(0.004, 0.12, Vector3(0, 0.125, 0), "#c9c8c2 r0.2 m0.9", _fork)
 	_spinning = loop("loop_restaurant_pastry_threads", BASE + Vector3.UP * 0.3, -14.0, 7.0)
-	_eat = handle("Take a puff from the back", Vector3(0.24, 0.2, 0.2), BASE + Vector3(0.0, 0.1, -0.14), _use_back)
+	_eat = handle("Take a cream puff", Vector3(0.24, 0.2, 0.2), BASE + Vector3(0.0, 0.1, -0.14), _use_back)
 	open_work("Build a tower of cream puffs", Vector3(0.8, 0.42, 0.24), Vector3(0, 1.12, 0.16), Vector3(0, 1.52, 1.0), Vector3(0, 1.09, 0))
 	plane = 1.05
 	Blocks.light_from_probes(self)
@@ -88,21 +85,19 @@ func is_veiled() -> bool:
 
 
 func _begun() -> void:
-	_visit += 1
 	_tell()
 
 
 func _ended() -> void:
 	_spinning.stop()
 	_fork.visible = false
-	_later()
 
 
 func _tell() -> void:
 	if not is_built():
 		work.say_hint("Hold to dip a puff, let go to set it.   %d to go" % (TOTAL - puffs.size()))
 	elif not is_veiled():
-		work.say_hint("Spin the threads: circles round the tower, or hold Space")
+		work.say_hint("Move in circles around the tower to spin sugar threads, or hold Space")
 	else:
 		work.say_hint("Click to clear the plate and start another")
 
@@ -180,13 +175,13 @@ func set_puff(dipped: float, off: float) -> void:
 		sound("restaurant_pastry_set", BASE + goal.origin, -12.0, 0.9 + 0.3 * i / TOTAL))
 	_lean_now(false)
 	if dipped < 0.15:
-		Captions.say(self, "Hardly any caramel. It is holding on by faith.")
+		Captions.say(self, "There is hardly any caramel on that one. Dip the next one longer.")
 	elif dipped > 1.4:
-		Captions.say(self, "That one is mostly caramel. Nobody will object.")
+		Captions.say(self, "There is too much caramel on that one. Dip the next one for less time.")
 	elif i + 1 == TOTAL:
-		Captions.say(self, "The last one. It stands." if absf(lean) < 0.35 else "The last one. It leans, like all good towers.")
+		Captions.say(self, "The tower is finished and stands straight." if absf(lean) < 0.35 else "The tower is finished, but it leans.")
 	elif i + 1 == 15 and absf(lean) > 0.3:
-		Captions.say(self, "It has begun to lean. Aim for the middle.")
+		Captions.say(self, "The tower has begun to lean. Aim for the middle.")
 	_coat.visible = false
 	_in_hand.visible = not is_built()
 	if work.in_use():
@@ -200,7 +195,6 @@ func spin(turn: float) -> void:
 		_spinning.stop()
 		_fork.visible = false
 		sound("restaurant_pastry_glint", BASE + Vector3.UP * 0.3, -8.0)
-		Captions.say(self, "A veil of sugar. For a wedding.")
 		_tell()
 
 
@@ -214,25 +208,10 @@ func _clear() -> void:
 	_tell()
 
 
-## From behind, where it does not show.
 func _use_back(player: Player) -> void:
 	Hands.of(player).take(RestPastryTreats.held("puff"))
 	sound("pier_food_crack", BASE, -14.0)
 	eaten += 1
-	Captions.say(self, "From the bowl. The tower has none to spare." if puffs.size() < 8 else "The gap hardly shows.")
-
-
-## Once everybody has gone, a tower that leans is found leaning the other way.
-func _later() -> void:
-	var restaurant := Personne.of(self)
-	if restaurant == null or absf(lean) < 0.2 or not is_built():
-		return
-	var visit := _visit
-	await get_tree().create_timer(WAIT, false).timeout
-	restaurant.when_unseen(self, BASE + Vector3.UP * 0.2, func() -> void:
-		if visit == _visit and not work.in_use():
-			lean = -lean
-			_lean_now(true))
 
 
 func _lean_now(at_once: bool) -> void:

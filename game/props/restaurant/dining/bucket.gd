@@ -38,22 +38,15 @@ func _use(player: Player) -> void:
 	if taken:
 		if Hands.has(self, "dining_wine"):
 			hands.discard()
-			taken = false
-			sound("ice_drop", AT, -8.0)
-		else:
-			taken = false # A house like this has another.
-			sound("ice_drop", AT, -12.0)
-			Captions.say(self, "Another one, just as cold.")
+		taken = false
+		sound("ice_drop", AT, -8.0)
 		_show()
 		return
 	var restaurant := Personne.of(self)
 	var chosen: Dictionary = restaurant.memory.get("wine", {}) if restaurant != null else {}
-	var held := Held.new(&"dining_wine", String(chosen.get("name", "The house white")), Vector3(0.09, 0.3, 0.09))
+	var held := Held.new(&"dining_wine", String(chosen.get("name", "House wine")), Vector3(0.09, 0.3, 0.09))
 	held.pose = Transform3D(Basis(Vector3.BACK, 0.15), Vector3(0.2, -0.38, -0.5))
 	_draw_bottle(held)
-	held.verb = "Read the label"
-	held.on_use = func(_player: Player) -> void:
-		Captions.say(held, "%s. Bottled for M. Personne." % held.title)
 	taken = true
 	hands.take(held)
 	sound("ice_drop", AT, -8.0, 1.1)
@@ -71,4 +64,4 @@ func restore(state: Variant) -> void:
 
 func _show() -> void:
 	_bottle.visible = not taken
-	_handle.prompt = "The bucket, all ice" if taken else "Take the bottle"
+	_handle.prompt = "Put a bottle in the bucket" if taken else "Take the bottle"

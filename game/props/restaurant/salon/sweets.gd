@@ -1,12 +1,8 @@
 extends Prop
-## Petits fours on three gilt plates. Somebody sees that there are always some.
+## Petits fours on three gilt plates. They are filled again while nobody looks.
 
 const SPOTS: Array[Array] = [[0.012, 0.105, 6], [0.142, 0.075, 4], [0.262, 0.035, 2]] # Height, radius and how many.
-const KINDS: Array[Array] = [
-	["A small green cake", "Pistachio. Gone before you had decided."], ["A pink square", "Rose. It tastes the way the room looks."],
-	["A coffee éclair", "One bite, with a clear conscience."], ["A lemon tart", "Sharp. Bettine was in a hurry, or in love."],
-	["A chocolate dome", "It cracks, and then it forgives you."], ["A candied violet", "Mostly manners."],
-]
+const KINDS: Array[String] = ["Pistachio cake", "Rose cake", "Coffee éclair", "Lemon tart", "Chocolate dome", "Candied violet"]
 const TICK := 7.0
 
 var left := 12
@@ -64,12 +60,12 @@ static func draw(root: Node3D, kind: int) -> void:
 
 func _on_take(player: Player) -> void:
 	if left <= 0:
-		Captions.say(self, "All gone.")
+		Captions.say(self, "The plates are empty.")
 		return
 	left -= 1
 	_show()
 	var kind := left % KINDS.size()
-	var held := Held.new(&"petit_four", KINDS[kind][0], Vector3(0.04, 0.03, 0.04))
+	var held := Held.new(&"petit_four", KINDS[kind], Vector3(0.04, 0.03, 0.04))
 	var cake := Node3D.new()
 	cake.scale = Vector3.ONE * 1.4
 	held.add_child(cake)
@@ -78,7 +74,6 @@ func _on_take(player: Player) -> void:
 	held.verb = "Eat"
 	held.on_use = func(by: Player) -> void:
 		sound("bite", Vector3.ZERO, -8.0, 1.2)
-		Captions.say(self, KINDS[kind][1])
 		Hands.of(by).discard()
 	Hands.of(player).take(held)
 

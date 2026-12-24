@@ -26,11 +26,7 @@ func _ready() -> void:
 		var to := a.lerp(b, 0.8)
 		tube([Vector3(from.x, from.y, 0), Vector3(to.x, to.y, 0)] as Array[Vector3], 0.0016, "#d9ceb0 r0.9", _outline)
 	handle("Look at the stars", Vector3(0.8, 0.36, 0.06), Vector3(0, 0, 0.02), func(_player: Player) -> void:
-		if _third.visible:
-			sound("hotel_silver", PLACES[2], -14.0, 1.4)
-			Captions.say(self, "Three. The last one is very new.")
-		else:
-			Captions.say(self, "Two stars, polished daily, and a space."))
+		Captions.say(self, "The restaurant has %s stars in the Guide." % ("three" if _third.visible else "two")))
 	var home := Personne.of(self)
 	if home != null:
 		home.news.connect(func(what: StringName, _about: Dictionary) -> void:

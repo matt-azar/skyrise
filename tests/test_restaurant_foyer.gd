@@ -19,7 +19,7 @@ func test_restaurant_foyer_seating_has_rules() -> void:
 	var bad := SEATS.duplicate()
 	bad["finch"] = 7
 	bad["professor"] = 10
-	check(not RestFoyerSeating.trouble("professor", bad).is_empty(), "a comet can be seen from the middle of the room")
+	check(not RestFoyerSeating.trouble("professor", bad).is_empty(), "table 10 counts as a window table")
 	bad["professor"] = 5
 	bad["colonel"] = 10
 	check(not RestFoyerSeating.trouble("colonel", bad).is_empty(), "the Colonel has no wall")
@@ -122,8 +122,6 @@ func test_restaurant_foyer_guest_book_is_signed() -> void:
 	book._on_pressed(_enter_key())
 	equal(book.signed_name, "OK", "the name in the book")
 	book._station.leave()
-	game.player.place(Vector3(-9, 0.02, 3) + Vector3.UP * Building.elevation(LEVEL))
-	await wait_until(func() -> bool: return book.answered, 12.0, "somebody else to sign")
 	var kept := saved(book)
 	book.restore({})
 	book.restore(kept)
@@ -212,7 +210,7 @@ func test_restaurant_foyer_hats_and_hook() -> void:
 	check(hat._hat.visible and not other._hat.visible, "the hats on the shelf are wrong")
 	var pegs := await enter("FoyerPegs") as RestFoyerPegs
 	await reach(pegs, Vector3(0.4, 0, 0.9), find(pegs, "Look at hook 7"), "hook 7")
-	check(not Captions.showing(pegs).is_empty(), "nothing was said about the hanger")
+	check(pegs._voice.is_speaking(), "Madame Rose said nothing about hook 7")
 	var lost := await enter("FoyerHatCabinet")
 	await reach(lost, Vector3(0, 0, 0.9), find(lost, "Open the drawer"), "a drawer")
 	check(saved_list(lost).has(true), "no drawer is open")

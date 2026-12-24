@@ -1,11 +1,7 @@
 extends Prop
 ## A ship's barometer, with a thermometer under it. A tap on the glass moves the needle.
-## What it says has less to do with the weather than it should.
 
 const WORDS: Array[String] = ["STORM", "RAIN", "CHANGE", "FAIR", "VERY DRY"]
-const SAYS: Array[String] = [
-	"Storm. There is not a sound outside.", "Rain. Take a coat, if one of them is yours.", "Change. It has said that since the opening.",
-	"Fair. Gaspard never trusted it when it was fair.", "Very dry. It may mean the cellar."]
 const ORDER: Array[int] = [2, 3, 1, 2, 4, 0]
 
 var taps := 0
@@ -20,7 +16,7 @@ func _ready() -> void:
 		var a := (i - 2) * 0.66
 		var word := words(WORDS[i], 0.0125, Vector3(sin(a) * 0.076, cos(a) * 0.076, 0.047), Color("1d1a18"), "deco")
 		word.rotation.z = -a
-	words("Holds at sea", 0.012, Vector3(0, -0.055, 0.047), Color("14565c"), "script")
+	words("Baromètre", 0.012, Vector3(0, -0.055, 0.047), Color("14565c"), "script")
 	for i: int in 33:
 		var a := (i - 16) * 0.09
 		box(Vector3(0.0012, 0.008 if i % 4 == 0 else 0.005, 0.0008), Vector3(sin(a) * 0.096, cos(a) * 0.096, 0.0465), "#1d1a18 r0.8").rotation.z = -a
@@ -32,11 +28,10 @@ func _ready() -> void:
 	handle("Tap the glass", Vector3(0.26, 0.26, 0.08), Vector3(0, 0, 0.04), func(_player: Player) -> void:
 		taps += 1
 		sound("restaurant_larder_tap_glass", Vector3(0, 0, 0.05), -6.0)
-		Captions.say(self, SAYS[ORDER[taps % ORDER.size()]])
 		_show(false))
 	handle("Read the thermometer", Vector3(0.1, 0.24, 0.06), Vector3(0, -0.26, 0.03), func(_player: Player) -> void:
 		var degrees := _degrees()
-		Captions.say(self, "%d degrees. %s" % [degrees, "Somebody left the ice door open." if degrees < 34 else "Right for oysters, and for Gaspard."]))
+		Captions.say(self, ("It is %d degrees Fahrenheit." % degrees) + (" The ice door is open." if degrees < 34 else "")))
 	_show(true)
 	Blocks.light_from_probes(self)
 
