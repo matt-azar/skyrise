@@ -4,10 +4,12 @@
   "lobby_height": 8.0,
   "start": { "level": 1, "at": [0, 12.5], "yaw": 0 },
   "elevator": { "door_width": 1.2, "door_height": 2.2, "wall_z": 1.3 },
+  "moved": [
+    { "floor": "food_court", "from": 3, "to": 14, "now": "mall" }
+  ],
   "stops": [
     { "level": 1, "label": "L", "name": "Lobby", "floor": "lobby" },
     { "level": 2, "label": "2", "name": "Mezzanine", "floor": "lobby", "storey": 1, "lift": 3.6 },
-    { "level": 3, "label": "3", "name": "Food Court", "floor": "food_court" },
     { "level": 4, "label": "4", "name": "Full Fathom Aquarium", "floor": "aquarium" },
     { "level": 5, "label": "5", "name": "Full Fathom Aquarium", "floor": "aquarium", "storey": 1 },
     { "level": 6, "label": "6", "name": "Natural History Museum", "floor": "museum", "storey": 0 },
@@ -17,6 +19,10 @@
     { "level": 10, "label": "10", "name": "Movie theater", "floor": "theater" },
     { "level": 11, "label": "11", "name": "Movie theater balcony", "floor": "theater", "storey": 1 },
     { "level": 12, "label": "12", "name": "Arcade", "floor": "arcade" },
+    { "level": 14, "label": "14", "name": "Perpetua Food Court", "floor": "mall" },
+    { "level": 15, "label": "15", "name": "Perpetua Galleria", "floor": "mall", "storey": 1 },
+    { "level": 16, "label": "16", "name": "Perpetua Galleria", "floor": "mall", "storey": 2 },
+    { "level": 17, "label": "17", "name": "Perpetua Galleria", "floor": "mall", "storey": 3 },
     { "level": 22, "label": "22", "name": "The Evenholm", "floor": "hotel" },
     { "level": 23, "label": "23", "name": "The Evenholm, mezzanine", "floor": "hotel", "storey": 1 },
     { "level": 24, "label": "24", "name": "The Evenholm, rooms 2401 to 2413", "floor": "hotel", "storey": 2 },

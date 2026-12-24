@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 54b3fb460b18bb387545e8f836b315f8 as ca35da76c896f03208a15baa6fd3e389
+
+[ext_resource type="Script" path="res://game/props/mall/west15/snow_button.gd" id="ext_1"]
+
+[node name="MallW15SnowButton" type="StaticBody3D" unique_id=1844418330]
+script = ExtResource("ext_1")

@@ -1,4 +1,5 @@
 path,description,source,author,licence
+art/textures/mall_atrium/posters.webp,Drawn by tools/mall/atrium_art.py,Made for Skyrise,Skyrise,Own work
 art/blue_hour.tres,Sky and lighting settings,Made for Skyrise,Skyrise,Own work
 art/films/haunted_house.jpg,Stills from The Haunted House (1908),https://archive.org/details/NawiedzonyDom1908ReSegundoDeChomon,Segundo de Chomón,"Public domain in the US (published 1908, before 1931)"
 art/films/haunted_house.ogv,"The Haunted House (1908), silent, converted by tools/theater/films.py",https://archive.org/details/NawiedzonyDom1908ReSegundoDeChomon,Segundo de Chomón,"Public domain in the US (published 1908, before 1931)"
@@ -163,6 +164,7 @@ art/sounds/loop_freezer.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyri
 art/sounds/loop_muzak.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_ride.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_sizzle.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_escalator.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_soda.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_water_tap.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/order_bell.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
@@ -1276,6 +1278,305 @@ art/textures/pent_collection/nocturne.jpg,Nocturne: Blue and Gold—Southampton 
 art/textures/pent_collection/bedroom.jpg,The Bedroom (1889),https://www.artic.edu/artworks/28560,Vincent van Gogh,CC0 1.0
 art/textures/pent_collection/closed_eyes.jpg,Closed Eyes (1890),https://clevelandart.org/art/1927.306,"Odilon Redon (French, 1840–1916)",CC0 1.0
 art/textures/pent_collection/flower_clouds.jpg,Flower Clouds (c. 1903),https://www.artic.edu/artworks/76395,Odilon Redon,CC0 1.0
+art/sounds/loop_mall_candy_chocolate.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_candy_pull.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_toys_claw.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_toys_clockwork.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_toys_rolling.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_toys_train.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_candy_bag.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_candy_chew.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_candy_crackle.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_candy_key.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_candy_lid.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_candy_register.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_candy_scoop.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_candy_win.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_toys_bell.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_toys_boom.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_toys_chime.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_toys_crash.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_toys_drum.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_toys_glass.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_toys_grab.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_toys_key.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_toys_marble.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_toys_prize.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_toys_spring.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_toys_squeak.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_toys_tap.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_toys_whistle.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_toys_wind.ogg,Made by tools/audio/mall/east15.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_east15/floor_candy.webp,Made by tools/mall/east15_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_east15/floor_toys.webp,Made by tools/mall/east15_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_east15/games.webp,Made by tools/mall/east15_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_east15/posters_candy.webp,Made by tools/mall/east15_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_east15/posters_toys.webp,Made by tools/mall/east15_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_east15/toys.webp,Made by tools/mall/east15_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_east15/wall_candy.webp,Made by tools/mall/east15_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_east15/wall_toys.webp,Made by tools/mall/east15_art.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_alarm.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_engrave.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_ladder.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_movement.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_purr.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_tank.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_ticking.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_wheel.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_museum_small_cicada.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_museum_small_conehead.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_museum_small_field.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_museum_small_katydid.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_museum_small_peeper.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_museum_small_tree.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_museum_small_whir.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_ball.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_blip.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_book_shut.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_book_slide.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_brush.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_cuckoo.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_flap.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_gear.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_jingle.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_kibble.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_ladder_bell.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_latch.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_metronome.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_nibble.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_receiver.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_rustle_0.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_rustle_1.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_rustle_2.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_sand.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_scratch.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_squeak_0.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_squeak_1.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_squeak_2.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_squeak_3.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_stamp.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_strike_0.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_strike_1.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_strike_2.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_strike_3.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_tick.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_till.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_tock.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_winding.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/museum_small_drawer.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/museum_small_objective.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/museum_small_rustle.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/museum_small_tap.ogg,Made by tools/audio/mall/east16.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_east16/books.webp,Drawn by tools/mall/east16_art.py for the shops on the east side of level 16,Made for Skyrise,Skyrise,Own work
+art/textures/mall_east16/books_posters.webp,Drawn by tools/mall/east16_art.py for the shops on the east side of level 16,Made for Skyrise,Skyrise,Own work
+art/textures/mall_east16/clocks.webp,Drawn by tools/mall/east16_art.py for the shops on the east side of level 16,Made for Skyrise,Skyrise,Own work
+art/textures/mall_east16/clocks_posters.webp,Drawn by tools/mall/east16_art.py for the shops on the east side of level 16,Made for Skyrise,Skyrise,Own work
+art/textures/mall_east16/pets.webp,Drawn by tools/mall/east16_art.py for the shops on the east side of level 16,Made for Skyrise,Skyrise,Own work
+art/textures/mall_east16/pets_posters.webp,Drawn by tools/mall/east16_art.py for the shops on the east side of level 16,Made for Skyrise,Skyrise,Own work
+art/voices/mall_east16/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+data/documents/mall_east16.json,"Excerpts from nine books published before 1931, with invented margin notes",https://www.gutenberg.org,"Melville, Thoreau, Dickinson, Whitman, Wells, Gilman, Jerome, Carroll",Public domain in the US
+art/sounds/loop_mall_beds_alarm_beep.ogg,Perchance bed shop sound: alarm beep (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_beds_alarm_bell.ogg,Perchance bed shop sound: alarm bell (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_beds_alarm_buzz.ogg,Perchance bed shop sound: alarm buzz (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_beds_alarm_chime.ogg,Perchance bed shop sound: alarm chime (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_beds_alarm_rooster.ogg,Perchance bed shop sound: alarm rooster (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_beds_alarm_soft.ogg,Perchance bed shop sound: alarm soft (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_beds_fan.ogg,Perchance bed shop sound: fan (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_beds_fire.ogg,Perchance bed shop sound: fire (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_beds_massage.ogg,Perchance bed shop sound: massage (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_beds_motor.ogg,Perchance bed shop sound: motor (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_beds_next_door.ogg,Perchance bed shop sound: next door (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_beds_rain.ogg,Perchance bed shop sound: rain (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_beds_ring.ogg,Perchance bed shop sound: ring (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_beds_room.ogg,Perchance bed shop sound: room (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_beds_surf.ogg,Perchance bed shop sound: surf (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_beds_train.ogg,Perchance bed shop sound: train (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_golf_rocket.ogg,Crater Nine mini golf sound: rocket (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_golf_roll.ogg,Crater Nine mini golf sound: roll (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_golf_space.ogg,Crater Nine mini golf sound: space (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_golf_swirl.ogg,Crater Nine mini golf sound: swirl (loops); made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_beds_baa.ogg,Perchance bed shop sound: baa; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_beds_cloth.ogg,Perchance bed shop sound: cloth; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_beds_counter.ogg,Perchance bed shop sound: counter; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_beds_lie.ogg,Perchance bed shop sound: lie; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_beds_pillow.ogg,Perchance bed shop sound: pillow; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_beds_plank.ogg,Perchance bed shop sound: plank; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_beds_rip.ogg,Perchance bed shop sound: rip; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_beds_slosh.ogg,Perchance bed shop sound: slosh; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_beds_spring.ogg,Perchance bed shop sound: spring; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_golf_bank.ogg,Crater Nine mini golf sound: bank; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_golf_cup.ogg,Crater Nine mini golf sound: cup; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_golf_land.ogg,Crater Nine mini golf sound: land; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_golf_lights.ogg,Crater Nine mini golf sound: lights; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_golf_putt.ogg,Crater Nine mini golf sound: putt; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_golf_register.ogg,Crater Nine mini golf sound: register; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_golf_rise.ogg,Crater Nine mini golf sound: rise; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_golf_scale.ogg,Crater Nine mini golf sound: scale; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_golf_splash.ogg,Crater Nine mini golf sound: splash; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_golf_star.ogg,Crater Nine mini golf sound: star; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_golf_swallow.ogg,Crater Nine mini golf sound: swallow; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_golf_torch.ogg,Crater Nine mini golf sound: torch; made by tools/audio/mall/golf.py,Made for Skyrise,Skyrise,Own work
+art/voices/mall_golf/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/sounds/*mall_magic_*.ogg,"Magic shop, office and grotto sounds and two short tunes, made by tools/audio/mall/magic.py",Made for Skyrise,Skyrise,Own work
+art/voices/mall_magic/*.ogg,"Voices of the fortune machine, announcements, phone and radio, made by tools/audio/voices.py with Kokoro",Made for Skyrise,Skyrise,Own work
+art/textures/mall_magic_posters.jpg,Magic show posters drawn by tools/mall/magic_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_magic_jokes.jpg,Joke shop posters drawn by tools/mall/magic_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_magic_office.jpg,Office and Santa posters drawn by tools/mall/magic_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_magic_boxes.jpg,Magic trick boxes drawn by tools/mall/magic_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_magic_cards.jpg,Playing cards drawn by tools/mall/magic_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_magic_shade.jpg,Checker shadow illusion drawn by tools/mall/magic_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_magic_village.jpg,Snowy village backdrop drawn by tools/mall/magic_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_magic_advent.jpg,Advent calendar drawn by tools/mall/magic_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_magic_checker.jpg,Checkered floor drawn by tools/mall/magic_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_magic_night.jpg,Night ceiling drawn by tools/mall/magic_art.py,Made for Skyrise,Skyrise,Own work
+art/mall/video_covers.webp,"Covers of 72 invented video tapes, drawn by tools/mall/video_pictures.gd",tools/mall/video_pictures.gd,Skyrise,Own work
+art/mall/video_posters.webp,"Posters for invented films, drawn by tools/mall/video_pictures.gd",tools/mall/video_pictures.gd,Skyrise,Own work
+art/mall/travel_posters.webp,"Travel posters for invented places, drawn by tools/mall/video_pictures.gd",tools/mall/video_pictures.gd,Skyrise,Own work
+art/mall/salon_styles.webp,"Pages of the salon style book, drawn by tools/mall/video_pictures.gd",tools/mall/video_pictures.gd,Skyrise,Own work
+art/mall/travel_map.webp,"Map of the world for the travel agency, redrawn from the Blue Marble by tools/mall/travel_map.py",https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/,NASA Earth Observatory,Public domain
+art/sounds/loop_mall_v_cabin.ogg,"Sound for the level 17 video store, travel agency and salon: cabin. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/loop_mall_v_clippers.ogg,"Sound for the level 17 video store, travel agency and salon: clippers. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/loop_mall_v_flaps.ogg,"Sound for the level 17 video store, travel agency and salon: flaps. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/loop_mall_v_hold.ogg,"Sound for the level 17 video store, travel agency and salon: hold. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/loop_mall_v_hood.ogg,"Sound for the level 17 video store, travel agency and salon: hood. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/loop_mall_v_salon.ogg,"Sound for the level 17 video store, travel agency and salon: salon. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/loop_mall_v_static.ogg,"Sound for the level 17 video store, travel agency and salon: static. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/loop_mall_v_tape_wind.ogg,"Sound for the level 17 video store, travel agency and salon: tape wind. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/loop_mall_v_trailer_action.ogg,"Sound for the level 17 video store, travel agency and salon: trailer action. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/loop_mall_v_trailer_comedy.ogg,"Sound for the level 17 video store, travel agency and salon: trailer comedy. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/loop_mall_v_trailer_horror.ogg,"Sound for the level 17 video store, travel agency and salon: trailer horror. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/loop_mall_v_trailer_romance.ogg,"Sound for the level 17 video store, travel agency and salon: trailer romance. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/loop_mall_v_trailer_scifi.ogg,"Sound for the level 17 video store, travel agency and salon: trailer scifi. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/loop_mall_v_trailer_training.ogg,"Sound for the level 17 video store, travel agency and salon: trailer training. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/loop_mall_v_trailer_workout.ogg,"Sound for the level 17 video store, travel agency and salon: trailer workout. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_blow.ogg,"Sound for the level 17 video store, travel agency and salon: blow. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_broom.ogg,"Sound for the level 17 video store, travel agency and salon: broom. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_brush.ogg,"Sound for the level 17 video store, travel agency and salon: brush. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_can.ogg,"Sound for the level 17 video store, travel agency and salon: can. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_candy.ogg,"Sound for the level 17 video store, travel agency and salon: candy. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_cardboard.ogg,"Sound for the level 17 video store, travel agency and salon: cardboard. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_cart.ogg,"Sound for the level 17 video store, travel agency and salon: cart. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_chair_spin.ogg,"Sound for the level 17 video store, travel agency and salon: chair spin. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_drawer.ogg,"Sound for the level 17 video store, travel agency and salon: drawer. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_fanfare.ogg,"Sound for the level 17 video store, travel agency and salon: fanfare. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_flap.ogg,"Sound for the level 17 video store, travel agency and salon: flap. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_hair.ogg,"Sound for the level 17 video store, travel agency and salon: hair. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_hiss.ogg,"Sound for the level 17 video store, travel agency and salon: hiss. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_horn.ogg,"Sound for the level 17 video store, travel agency and salon: horn. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_keys.ogg,"Sound for the level 17 video store, travel agency and salon: keys. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_latch.ogg,"Sound for the level 17 video store, travel agency and salon: latch. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_phone_down.ogg,"Sound for the level 17 video store, travel agency and salon: phone down. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_phone_up.ogg,"Sound for the level 17 video store, travel agency and salon: phone up. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_pin.ogg,"Sound for the level 17 video store, travel agency and salon: pin. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_pump.ogg,"Sound for the level 17 video store, travel agency and salon: pump. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_rack.ogg,"Sound for the level 17 video store, travel agency and salon: rack. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_register.ogg,"Sound for the level 17 video store, travel agency and salon: register. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_scale.ogg,"Sound for the level 17 video store, travel agency and salon: scale. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_shade.ogg,"Sound for the level 17 video store, travel agency and salon: shade. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_sizzle.ogg,"Sound for the level 17 video store, travel agency and salon: sizzle. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_slide.ogg,"Sound for the level 17 video store, travel agency and salon: slide. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_snip.ogg,"Sound for the level 17 video store, travel agency and salon: snip. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_spray.ogg,"Sound for the level 17 video store, travel agency and salon: spray. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_stamp.ogg,"Sound for the level 17 video store, travel agency and salon: stamp. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_switch.ogg,"Sound for the level 17 video store, travel agency and salon: switch. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_tape_click.ogg,"Sound for the level 17 video store, travel agency and salon: tape click. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_tape_in.ogg,"Sound for the level 17 video store, travel agency and salon: tape in. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_tape_out.ogg,"Sound for the level 17 video store, travel agency and salon: tape out. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_tape_take.ogg,"Sound for the level 17 video store, travel agency and salon: tape take. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_ticket.ogg,"Sound for the level 17 video store, travel agency and salon: ticket. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/sounds/mall_v_whoosh.ogg,"Sound for the level 17 video store, travel agency and salon: whoosh. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
+art/voices/mall_video/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/models/mall_west15/*.glb,"Mannequins, clothes, hats and shoes, made by tools/mall/west15_models.py",Made for Skyrise,Skyrise,Own work
+art/textures/mall_west15/*.webp,"Posters, window backdrops and wrapping paper, made by tools/mall/west15_posters.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*mall_w15_*.ogg,Made by tools/audio/mall/west15.py,Made for Skyrise,Skyrise,Own work
+art/materials/mall_west16_checker.tres,Material for the shops on the west side of level 16,Made for Skyrise,Skyrise,Own work
+art/materials/mall_west16_photo_floor.tres,Material for the shops on the west side of level 16,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_pop.ogg,Made by tools/audio/mall/halls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_beat_1.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_beat_2.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_beat_3.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_crackle.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_dial.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_minilab.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_plasma.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_rec_alarm.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_rec_aunt.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_rec_door.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_rec_fern.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_rec_five.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_rec_gino.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_rec_kath.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_rec_leak.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_rec_mezz.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_rec_toll.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_robot.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_static.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_tape_whir.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_beep.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_blind.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_channel.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_dial_0.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_dial_1.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_dial_2.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_dial_3.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_dial_4.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_dial_5.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_dial_6.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_dial_7.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_dial_8.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_dial_9.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_flip.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_key.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_needle_drop.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_needle_lift.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_busy.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_ring.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_crumb.ogg,Made by tools/audio/mall/phone.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_key.ogg,Made by tools/audio/mall/phone.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_lost.ogg,Made by tools/audio/mall/phone.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_snap.ogg,Made by tools/audio/mall/phone.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_tune_elise.ogg,"Für Elise (Beethoven), a public domain tune. Made by tools/audio/mall/phone.py",Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_tune_king.ogg,"In the Hall of the Mountain King (Grieg), a public domain tune. Made by tools/audio/mall/phone.py",Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_tune_nobody.ogg,Made by tools/audio/mall/phone.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_tune_ode.ogg,"Ode to Joy (Beethoven), a public domain tune. Made by tools/audio/mall/phone.py",Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_tune_toccata.ogg,"Toccata in D minor (Bach), a public domain tune. Made by tools/audio/mall/phone.py",Made for Skyrise,Skyrise,Own work
+art/sounds/mall_print_drop.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_register.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_shutter.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_slosh.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_synth_bass.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_synth_bell.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_synth_brass.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_synth_choir.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_tape_clunk.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_timer.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_wind.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/backdrops.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/checker.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/gino.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/photo_floor.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/photo_posters.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/plug_posters.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/prints.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/records_posters.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/records_small.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/sleeve_alarm.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/sleeve_aunt.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/sleeve_button.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/sleeve_calm.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/sleeve_door.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/sleeve_escal.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/sleeve_fern.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/sleeve_five.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/sleeve_gino.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/sleeve_kath.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/sleeve_leak.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/sleeve_mezz.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/sleeve_office.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/sleeve_speak.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/sleeve_stereo.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/sleeve_toll.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/mall_west16/sleeves.webp,Drawn by tools/mall/west16_art.py,Made for Skyrise,Skyrise,Own work
 art/artwork/blue_morning.jpg,Blue Morning (1909),https://www.nga.gov/artworks/46557,George Bellows,"CC0 (National Gallery of Art, open access)"
 art/artwork/lone_tenement.jpg,The Lone Tenement (1909),https://www.nga.gov/artworks/46558,George Bellows,"CC0 (National Gallery of Art, open access)"
 art/artwork/rio_de_luz.jpg,El Rio de Luz (The River of Light) (1877),https://www.nga.gov/artworks/50299,Frederic Edwin Church,"CC0 (National Gallery of Art, open access)"

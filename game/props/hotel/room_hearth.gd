@@ -20,6 +20,10 @@ func _ready() -> void:
 			return parts), Vector3.ZERO)
 		if hot:
 			_bars = bars
+			var glow := ShaderMaterial.new()
+			glow.shader = load("res://game/props/hotel/ember.gdshader") as Shader
+			glow.set_shader_parameter(&"even", 1.0)
+			_bars.material_override = glow
 		else:
 			_cold = bars
 	_light = lamp(Vector3(0, 0.45, 0.45), Color(1, 0.55, 0.26), 1.6, 3.8)
