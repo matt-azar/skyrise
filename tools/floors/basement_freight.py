@@ -408,6 +408,9 @@ add(P("wait_benches", "freight_bench", 52.0, 21.4, 180, rep=(3, 1, 2.0, 0)), P("
 sign("sign_wait", 54, 21.86, 180, 2.1, "DRIVERS WAIT HERE", small="YOUR TRUCK WILL BE CALLED", width=2.6, height=0.46)
 bulb("wait_bulb", 54, 18.4, 3.0, 0.8, 7, rep=(1, 1, 0, 0)); emergency("wait", 50.14, 20.6, 90)
 
+for w_ in walls: # Openings have to come in order.
+    if "openings" in w_: w_["openings"].sort(key=lambda o: o["at"])
+
 # ---- The shipping orders ----
 at = lambda x, y, z, nx, nz: dict(at=[x, y, z], near=[nx, nz])
 rack_at = lambda r_, b_, l_: at(BAYS[b_ - 1], LEVEL[l_], dict((a, c) for a, c, _ in RACKS)[r_], 1.35, 0.55)

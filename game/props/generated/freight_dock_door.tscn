@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="Script" path="res://game/props/basement/freight/dock_door.gd" id="ext_1"]
+
 [sub_resource type="StandardMaterial3D" id="paint_00be49e0cf"]
 resource_name = "#5f6d5c r0.5 m0.2"
 albedo_color = Color(0.37254903, 0.42745098, 0.36078432, 1)
@@ -64,6 +66,7 @@ size = Vector3(3.06, 0.5, 0.46)
 size = Vector3(0.28, 0.9, 0.22)
 
 [node name="FreightDockDoor" type="StaticBody3D" unique_id=228412370]
+script = ExtResource("ext_1")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")
