@@ -1812,3 +1812,7 @@ art/models/rome_brutus/,"Fruit trees, grass, ivy, cloaks, hats and fruit grown b
 art/pictures/rome_brutus/,"Letters in several hands written by tools/rome/brutus_letters.py, and the garden table and calendar drawn by brutus_boards.py",Made for Skyrise,Skyrise,Own work
 art/sounds/*rome_brutus_*.ogg,"The orchard, the clock and the street behind the door, made by tools/audio/rome_brutus.py",Made for Skyrise,Skyrise,Own work
 art/voices/rome_brutus/,"Lines of the play, spoken by kokoro voices with tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_capitol_*/,"Empty cloaks and Caesar's mantle made by tools/rome/capitol_cloth.py",Made for Skyrise,Skyrise,Own work
+art/textures/rome_capitol/,"Floor medallion, lantern figures and drawings of portents made by tools/rome/capitol_pictures.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_capitol_*.ogg,"Sounds of the Capitol made by tools/audio/rome_capitol.py",Made for Skyrise,Skyrise,Own work
+art/voices/rome_capitol*/,Made by tools/audio/voices.py,Made for Skyrise,Skyrise,Own work

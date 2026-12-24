@@ -1,0 +1,21 @@
+{
+  "title": "Acted Over",
+  "quote": "How many ages hence\nShall this our lofty scene be acted over\nIn States unborn, and accents yet unknown!",
+  "pages": [
+    { "voice": "accent_marsh", "rows": [
+      ["The Free Marshes, 61st year of the canal", "Accent: damp. Caesar fell in the right place. So did the stage."],
+      ["Upper Vandrel, the third winter", "Accent: chiefly vowels. Brutus could not be got to stop weeping."],
+      ["The Republic of Osk", "Accent: denied. Closed by the police at the interval. The second half was given at the border."]] },
+    { "voice": "accent_relay", "rows": [
+      ["Station Nine", "Accent: by relay, four minutes late. Caesar was dead before he was struck."],
+      ["A ship. The name has worn off", "Accent: rope. Caesar was seasick, and bled regardless."],
+      ["Halden-over-the-Ice", "Accent: through scarves. Eleven Romans, one cloak."]] },
+    { "voice": "accent_school", "rows": [
+      ["The Two Rivers, before they were one", "Accent: disputed. Both sides brought their own Caesar."],
+      ["A school at Port Ambry", "Accent: loud. Caesar went home at four. They finished without him."],
+      ["The Late Kingdom of Sel", "Accent: French, by treaty. The Crowd, all of it, was a Miss I."]] },
+    { "voice": "accent_unborn", "rows": [
+      ["(Not yet a state. Leave room.)", "Accent: unknown. It is said to be beautiful."],
+      ["(Leave more room than that.)", "Accent: none, by then. They do it with lights."]] }
+  ]
+}
