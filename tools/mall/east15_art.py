@@ -2,6 +2,8 @@
 """Paints the box art, posters and patterns of the toy store and the candy shop on level 15.
 
 Writes art/textures/mall_east15/. Everything on them is invented.
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import math
 import random

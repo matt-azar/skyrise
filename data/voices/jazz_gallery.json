@@ -1,0 +1,71 @@
+{
+ "lines": {
+  "time_1": {
+   "voice": "bf_emma",
+   "effect": "phone",
+   "text": "At the tone, the time will be one forty-seven."
+  },
+  "time_2": {
+   "voice": "bf_emma",
+   "effect": "phone",
+   "text": "At the tone, the time will still be one forty-seven."
+  },
+  "time_3": {
+   "voice": "bf_emma",
+   "effect": "phone",
+   "text": "One forty-seven. Do try us again later."
+  },
+  "weather": {
+   "voice": "bf_emma",
+   "effect": "phone",
+   "text": "The weather. Tonight, a light rain on the street and a moon over it. Tomorrow has not been reported."
+  },
+  "none": {
+   "voice": "bf_emma",
+   "effect": "phone",
+   "text": "I am sorry. There is nobody at that number, or at most of the others."
+  },
+  "operator": {
+   "voice": "bf_emma",
+   "effect": "phone",
+   "text": "Operator. All my lines are open. It is very quiet tonight."
+  },
+  "book_1": {
+   "voice": "am_michael",
+   "effect": "phone",
+   "speed": 1.05,
+   "text": "Tonight's results. First race, number four. Second race, number four. Third race, number six. Fourth race, number seven."
+  },
+  "book_2": {
+   "voice": "am_michael",
+   "effect": "phone",
+   "speed": 1.05,
+   "text": "If you know what to do with those, do it in the second booth. Then hang up like a gentleman."
+  },
+  "wrong": {
+   "voice": "af_bella",
+   "effect": "phone",
+   "text": "Hello? No, dear, this is a bakery. You want the club. Everybody does. Rye or white?"
+  },
+  "hats_1": {
+   "voice": "af_kore",
+   "effect": "phone",
+   "text": "Hat check, Dolly speaking. Yes, it's here. It's been here since you walked in."
+  },
+  "hats_2": {
+   "voice": "af_kore",
+   "effect": "phone",
+   "text": "Hat check. Same hat, same hook. She always comes back for it."
+  },
+  "gin": {
+   "voice": "am_onyx",
+   "effect": "phone",
+   "text": "Thank you. Hang up, and mind your elbow."
+  },
+  "gin_wrong": {
+   "voice": "am_onyx",
+   "effect": "phone",
+   "text": "Right number. Wrong booth. Next door."
+  }
+ }
+}
