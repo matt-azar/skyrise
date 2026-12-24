@@ -148,7 +148,7 @@ def shelter():
             x=(u-(n-1)/2)*.98; o+=[b(.045,2.2,.045,x+k*.4,0,z,DARK) for k in (-1,1) for z in (-long/2,long/2)]
             for t,h in enumerate((.42,1.12,1.82)):
                 o+=[b(.76,.03,long,x,h-.03,0,DARK),b(.72,.09,long-.08,x,h,0,CANVAS,r=.03),b(.74,.03,long*.62,x,h+.075,long*.17,dice.choice(["#5b6467 r0.95","#5b6467 r0.95","#6a5f4c r0.95"]),r=.012),b(.5,.08,.3,x,h+.07,-long/2+.24,"#c9c4b2 r0.9",r=.035)]
-                o.append(b(.76,.36,long,x,h-.05,0,"none",solid=True))
+                o.append(b(.76,.16,long,x,h-.05,0,"none",solid=True)) # Low enough for a head on the pillow.
         return o
     for n in (4,1): P["vault_bunks"+("" if n==4 else "_one")]=prop(bunk_run(n),script=S+"bunks",merge=True)
     cot=lambda sheet,blanket:[b(.7,.34,1.9,0,.2,0,"none",solid=True),*[b(.04,.5,.04,x,0,z,"#c9ccc4 r0.4 m0.3") for x in (-.33,.33) for z in (-.92,.92)],*[tube([[-.33,.5,0],[-.33,.95,0],[.33,.95,0],[.33,.5,0]],.018,"#c9ccc4 r0.4 m0.3",0,0,z) for z in (-.92,)],b(.7,.05,1.88,0,.38,0,"#c9ccc4 r0.4 m0.3"),b(.68,.12,1.84,0,.42,0,sheet,r=.04),b(.71,.03,1.1,0,.525,.36,blanket,r=.012),b(.5,.09,.3,0,.53,-.68,"#e6e3d6 r0.9",r=.04)]

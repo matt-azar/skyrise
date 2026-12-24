@@ -38,6 +38,14 @@ func _ready() -> void:
 	_on_floor_changed.call_deferred()
 
 
+## Quitting in the middle of a load prints errors, so this waits for it.
+func _exit_tree() -> void:
+	for path: String in _coming:
+		if _coming[path] == null:
+			ResourceLoader.load_threaded_get(path)
+	_coming.clear()
+
+
 func power() -> bool:
 	return not Facts.has(POWER_OFF) or not Facts.value(POWER_OFF)
 

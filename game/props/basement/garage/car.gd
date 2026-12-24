@@ -95,6 +95,7 @@ static func specs() -> Dictionary:
 func _ready() -> void:
 	spec = specs()[model]
 	add_to_group(GROUP)
+	add_to_group(&"hollow")
 	home = global_transform
 	miles = 100.0 * (absi(plate.hash()) % 900) + 1204.6
 	key_in = key == "in"

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 8af8a2145a3e8132a76945ae713e5f60 as bc07629367711d0b0fe72a4ec658e575
+; built from 663b7d4a7caa449ee44d322d82e7190e as 9e7e774edbd72baf5cb9814a8b2a9a23
 
 [ext_resource type="Script" path="res://game/props/basement/vault/bunks.gd" id="ext_1"]
 
@@ -89,7 +89,7 @@ _surfaces = [{
 }]
 
 [sub_resource type="BoxShape3D" id="box_2"]
-size = Vector3(0.76, 0.36, 1.95)
+size = Vector3(0.76, 0.16, 1.95)
 
 [node name="VaultBunksOne" type="StaticBody3D" unique_id=860499461]
 script = ExtResource("ext_1")
@@ -98,13 +98,13 @@ script = ExtResource("ext_1")
 mesh = SubResource("box_1")
 
 [node name="Box9Shape" type="CollisionShape3D" parent="." unique_id=956209525]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 shape = SubResource("box_2")
 
 [node name="Box14Shape" type="CollisionShape3D" parent="." unique_id=657951905]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1500001, 0)
 shape = SubResource("box_2")
 
 [node name="Box19Shape" type="CollisionShape3D" parent="." unique_id=853628870]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
 shape = SubResource("box_2")

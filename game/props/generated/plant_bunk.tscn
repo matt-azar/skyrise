@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 97e484441136023ac5f44b4be0158ffa as 5fd3ab5e8b924d181431c9320111a707
+; built from cb5dc13df71ae6512ab32d55e485bb77 as 3926aa89b4045087ee99b42958085848
 
 [ext_resource type="Material" path="res://art/materials/plant_enamel.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
@@ -121,7 +121,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3299999, 0)
 shape = SubResource("box_3")
 
 [node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.62, 0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.42, 0.2)
 collision_layer = 4
 collision_mask = 0
 monitoring = false

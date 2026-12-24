@@ -25,8 +25,8 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 13 | TV studio, two storeys | Read the news, work cameras, switch the show, light the set, win a quiz, puppets, sound effects, tapes, a satellite dish |
 | 14 | Amusement park, Cloud Pier (four stories) | Drive the bumper cars, ride a wooden coaster, a wheel, a carousel, airships, teacups, a slide and a boat to the moon, eleven games for prize tickets, a fun house, snacks to make |
 | 15 | Suite for One | A dinner, a bed and a bath that each belong to a later age, a stranded capsule, and the gallery, office, stores and failed attempts of whoever built it |
+| 16 | The basement (nine levels, B1 to B9) | Drive the parked cars, sort parcels and lost things with a forklift, start the building's generator, open a bank vault, live in a fallout shelter, run a subway train, and row through flooded tunnels to the oldest part |
 | Later | Auditorium | Lighting desk, microphone, slides |
-| Later | Mechanical floor | Breakers |
 
 ## Look
 
@@ -81,6 +81,8 @@ Each floor has one look, and new things on it keep to that.
 **The radio station.** Halflight 108.3 (level 52) sits just past the end of the dial: walnut, burnt orange, cream and teal, about 1975. `RadioAir` is the station's one signal, with five channels, a desk, a carrier and a monitor in every room, so a record, a caller, a radio play or a theremin all go out the same way. The host, Del Marrow, is only ever a recorded voice, and fills any silence longer than 50 seconds. IVY turns up in the logs and requests, and line 4 was never connected.
 
 **The Suite for One.** Level 21 is a room that something built to keep one person comfortable, from things it had seen through windows. `WhiteRoom` holds the visitor's age, which moves on through four ages when the player sleeps, and only while nobody is looking at what changes. At the last one a slab stands at the foot of the bed, and touching it begins the visit again. The mirrors run one age ahead. The gallery behind the largest one has a dial for the age, and past the stores are the makers' three earlier attempts. It is an homage in our own words, props and sounds, and nothing in it comes from a film.
+
+**The basement.** Nine levels below the street, in six floors that get older on the way down: a parking garage, a freight and lost property hall, machine halls, a bank with a fallout shelter built round its vault, a subway station that never opened, and flooded waterworks over the first foundations. The elevator stops at each, and two stairs join each section to the next, which are swapped while the player is in a closed stairwell. What happens in one reaches the others: `Basement` keeps the power that the machine halls make. The look, story and plan are in [basement.md](basement.md).
 
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 

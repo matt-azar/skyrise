@@ -83,6 +83,8 @@ func _ready() -> void:
 ## Oil lamps don't mind a power cut. Basement puts out all baked light, so this
 ## lights it again.
 func _keep_burning() -> void:
+	if not is_inside_tree(): # This floor is the one that left.
+		return
 	await get_tree().process_frame
 	if not is_inside_tree() or Basement.of(self).power():
 		return

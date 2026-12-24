@@ -6,6 +6,7 @@ var _calling := false
 
 
 func _ready() -> void:
+	add_to_group(&"hollow")
 	_cord = pivot(Vector3(-0.34, 1.98, 0.42))
 	tube([Vector3.ZERO, Vector3(0, -0.24, 0)], 0.007, "#b7a16c r0.8", _cord)
 	ball(0.022, Vector3(0, -0.26, 0), "#7a2018 r0.5", _cord)

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from f6e2240aa39e3861d1572d3a03cba7b8 as 34c082ee266725346fa0ddbbfaaa1ace
+; built from d173e3b3fdfeebc6669fb6f099ab993c as 8ddfffb450783bee3d096412453e6aa2
 
 [ext_resource type="Script" path="res://game/props/basement/vault/bunks.gd" id="ext_1"]
 
@@ -89,7 +89,7 @@ _surfaces = [{
 }]
 
 [sub_resource type="BoxShape3D" id="box_2"]
-size = Vector3(0.76, 0.36, 1.95)
+size = Vector3(0.76, 0.16, 1.95)
 
 [node name="VaultBunks" type="StaticBody3D" unique_id=1833783875]
 script = ExtResource("ext_1")
@@ -98,49 +98,49 @@ script = ExtResource("ext_1")
 mesh = SubResource("box_1")
 
 [node name="Box9Shape" type="CollisionShape3D" parent="." unique_id=956209525]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.47, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.47, 0.45, 0)
 shape = SubResource("box_2")
 
 [node name="Box14Shape" type="CollisionShape3D" parent="." unique_id=657951905]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.47, 1.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.47, 1.1500001, 0)
 shape = SubResource("box_2")
 
 [node name="Box19Shape" type="CollisionShape3D" parent="." unique_id=853628870]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.47, 1.95, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.47, 1.85, 0)
 shape = SubResource("box_2")
 
 [node name="Box28Shape" type="CollisionShape3D" parent="." unique_id=2105961446]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 0.45, 0)
 shape = SubResource("box_2")
 
 [node name="Box33Shape" type="CollisionShape3D" parent="." unique_id=1054268802]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 1.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 1.1500001, 0)
 shape = SubResource("box_2")
 
 [node name="Box38Shape" type="CollisionShape3D" parent="." unique_id=1249945767]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 1.95, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 1.85, 0)
 shape = SubResource("box_2")
 
 [node name="Box47Shape" type="CollisionShape3D" parent="." unique_id=354794695]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49, 0.45, 0)
 shape = SubResource("box_2")
 
 [node name="Box52Shape" type="CollisionShape3D" parent="." unique_id=1450585699]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49, 1.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49, 1.1500001, 0)
 shape = SubResource("box_2")
 
 [node name="Box57Shape" type="CollisionShape3D" parent="." unique_id=1646262664]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49, 1.95, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49, 1.85, 0)
 shape = SubResource("box_2")
 
 [node name="Box66Shape" type="CollisionShape3D" parent="." unique_id=751111592]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.47, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.47, 0.45, 0)
 shape = SubResource("box_2")
 
 [node name="Box71Shape" type="CollisionShape3D" parent="." unique_id=1846902596]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.47, 1.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.47, 1.1500001, 0)
 shape = SubResource("box_2")
 
 [node name="Box76Shape" type="CollisionShape3D" parent="." unique_id=2042579561]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.47, 1.95, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.47, 1.85, 0)
 shape = SubResource("box_2")
