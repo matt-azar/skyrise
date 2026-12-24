@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="paint_e322d3ec0e"]
+resource_name = "#3f8f5f r0.5"
+albedo_color = Color(0.24705882, 0.56078434, 0.37254903, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(46, 52)
+material = SubResource("paint_e322d3ec0e")
+add_uv2 = true
+size = Vector3(4.2, 0.19999999, 0.006)
+
+[sub_resource type="StandardMaterial3D" id="paint_0df97a820a"]
+resource_name = "#f2b632 r0.5"
+albedo_color = Color(0.9490196, 0.7137255, 0.19607843, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(46, 52)
+material = SubResource("paint_0df97a820a")
+add_uv2 = true
+size = Vector3(4.2, 0.19999999, 0.006)
+
+[sub_resource type="StandardMaterial3D" id="paint_7786e26eca"]
+resource_name = "#7fb9e0 r0.5"
+albedo_color = Color(0.49803922, 0.7254902, 0.8784314, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(46, 52)
+material = SubResource("paint_7786e26eca")
+add_uv2 = true
+size = Vector3(4.2, 0.19999999, 0.006)
+
+[node name="GymBathsLinesC" type="StaticBody3D" unique_id=1476489905]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0.003)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35999998, 0.003)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.003)
+mesh = SubResource("box_3")
