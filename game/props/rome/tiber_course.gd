@@ -73,7 +73,7 @@ func _touch() -> void:
 	var off := to_local(player.global_position)
 	if Vector2(off.x, off.z).length() < 1.2:
 		player.rumble = 0.016
-		get_tree().create_timer(0.35, false).timeout.connect(func() -> void: player.rumble = 0.0)
+		player.create_tween().tween_property(player, ^"rumble", 0.0, 0.35)
 		Captions.say(self, "Something light touches your sleeve. It is meant to be lucky.", 4.0)
 	var rome := Rome.of(self)
 	if rome != null:

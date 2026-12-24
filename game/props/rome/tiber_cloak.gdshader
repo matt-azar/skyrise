@@ -37,7 +37,9 @@ void fragment() {
 	vec3 to_light = normalize(light_at - place);
 	float warm = max(dot(up, to_light) * 0.6 + 0.4, 0.0);
 	float gleam = pow(max(dot(reflect(normalize(place - eye), up), to_light), 0.0), 20.0);
-	vec3 color = vec3(0.30, 0.012, 0.018) * (0.55 + 0.45 * up.y) * (0.75 + 0.25 * fold);
-	color += vec3(0.36, 0.05, 0.02) * warm * 0.6 + vec3(0.9, 0.35, 0.18) * gleam * 0.5;
+	// Wet wool: small creases, dark where the water lies in them.
+	float crease = sin(UV.x * 71.0 + sin(UV.y * 23.0 + UV.x * 9.0) * 1.6) * 0.5 + sin(UV.y * 57.0 + sin(UV.x * 31.0) * 1.3) * 0.5;
+	vec3 color = vec3(0.085, 0.004, 0.008) * (0.45 + 0.55 * up.y) * (0.72 + 0.28 * fold) * (0.82 + 0.18 * crease);
+	color += vec3(0.115, 0.012, 0.007) * warm * warm * (0.8 + 0.2 * crease) + vec3(0.9, 0.35, 0.18) * gleam * 0.30 * (0.6 + 0.4 * crease);
 	ALBEDO = color * (1.0 + bolt * 2.2) + vec3(0.2, 0.2, 0.26) * bolt * max(up.y, 0.0) * 0.4;
 }

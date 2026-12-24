@@ -14,6 +14,7 @@ var rubs := 0
 
 var _bright: ShaderMaterial
 var _name: Label3D
+var _handle: Interactable
 var _voice: Voice
 var _tween: Tween
 var _shine := 0.0
@@ -40,7 +41,7 @@ func _ready() -> void:
 	_name = words(secret, 0.13, Vector3(0, 1.45, 0.046), Color("ffdc9a"), "serif_bold")
 	_name.shaded = false
 	_voice = Voice.add_to(self, Vector3(0, 1.5, 0.3))
-	handle("Rub the bronze with your sleeve", Vector3(0.75, 0.8, 0.25), Vector3(0, 1.45, 0.08), _rub)
+	_handle = handle("Rub the bronze with your sleeve", Vector3(0.75, 0.8, 0.25), Vector3(0, 1.45, 0.08), _rub)
 	_show(0.0)
 	remember()
 
@@ -78,6 +79,7 @@ func _glide(to: float, seconds: float) -> void:
 
 func _show(shine: float) -> void:
 	_shine = shine
+	_handle.enabled = rubs < RUBS
 	_bright.set_shader_parameter(&"polish", shine)
 	_name.modulate.a = smoothstep(0.55, 1.0, shine) * 0.85
 

@@ -64,12 +64,24 @@ vec4 towers(float u, float v) {
 	return vec4(vec3(0.030, 0.036, 0.052) + lit * pane * mix(vec3(0.42, 0.40, 0.32), vec3(0.28, 0.36, 0.46), hash(cell)) * 0.55, 1.0);
 }
 
-float glare(vec3 from, vec3 way, vec3 light, float size) {
+// The fire on yonder point: a flame above, a bowl and a post under it, and its glare.
+vec4 beacon(vec3 from, vec3 way, vec3 light) {
 	vec3 to = light - from;
-	float far = length(to);
-	float off = length(cross(way, to / far)) + step(dot(way, to), 0.0) * 9.0;
-	float wide = size / far;
-	return smoothstep(wide * 1.3, wide * 0.5, off) * 3.0 + 0.0022 / (off * off + 0.0012) * 0.16;
+	float far = dot(way, to);
+	if (far < 0.0) {
+		return vec4(0.0);
+	}
+	vec3 miss = from + way * far - light;
+	float tall = miss.y + 0.5;
+	float across = length(miss.xz);
+	float lick = sin(clock * 9.0 + miss.y * 5.0) * 0.06 * max(tall, 0.0) + sin(clock * 5.3) * 0.05 * max(tall, 0.0);
+	float wide = 0.42 * smoothstep(-0.10, 0.25, tall) * smoothstep(1.75 + 0.2 * sin(clock * 7.0), 0.2, tall);
+	float flame = smoothstep(wide, wide * 0.25, abs(across + lick)) * step(0.02, wide);
+	vec3 color = mix(vec3(0.95, 0.30, 0.05), vec3(2.2, 1.35, 0.55), flame * smoothstep(1.4, 0.0, tall)) * flame;
+	float post = step(across, 0.45 - smoothstep(0.0, -0.3, tall) * 0.36) * step(tall, 0.05);
+	float off = length(miss) / length(to);
+	color += vec3(1.0, 0.55, 0.20) * 0.00035 / (off * off + 0.0012) * (0.88 + 0.12 * sin(clock * 11.0));
+	return vec4(color, post);
 }
 
 // What a ray meets that never meets the water.
@@ -110,7 +122,8 @@ vec3 around(vec3 from, vec3 way) {
 			color += vec3(1.0, 0.46, 0.13) * 0.12 / (dot(torch, torch) + 0.12);
 		}
 	}
-	color += vec3(1.0, 0.55, 0.20) * glare(from, way, vec3(point_at.x, 4.2, point_at.y), 0.55) * (0.88 + 0.12 * sin(clock * 11.0));
+	vec4 fire = beacon(from, way, vec3(point_at.x, 4.2, point_at.y));
+	color = mix(color, vec3(0.022, 0.016, 0.013), fire.a) + fire.rgb;
 	return color;
 }
 
@@ -122,13 +135,14 @@ void fragment() {
 	// Drops running down the eyes bend what is behind them.
 	if (wet > 0.01) {
 		vec2 run = vec2(atan(way.x, -way.z) * 7.0, way.y * 5.0);
+		float sheet = noise2(run * 0.7 + vec2(0.0, clock * 0.7)) - 0.5;
 		run.y += clock * (0.6 + hash(vec2(floor(run.x), 1.0)));
 		vec2 drop = fract(run) - 0.5;
-		float here = step(1.0 - wet * 0.7, hash(floor(run))) * smoothstep(0.42, 0.1, length(drop * vec2(1.0, 0.7)));
-		way = normalize(way + vec3(drop.x, drop.y, -drop.x) * here * 0.7 + vec3(0.0, noise2(run * 0.7) - 0.5, 0.0) * wet * 0.25);
+		float here = step(1.0 - wet * 0.7, hash(floor(run))) * smoothstep(0.40, 0.1, length(drop));
+		way = normalize(way + vec3(drop.x, drop.y, -drop.x) * here * 0.7 + vec3(0.0, sheet, 0.0) * wet * 0.22);
 	}
 	vec3 color;
-	float far = 13.0;
+	float far = 10.0;
 	float over = eye.y - river(eye.xz);
 	if (over < 0.0) { // Under the water
 		vec3 bent = way + 0.12 * vec3(noise2(way.xy * 6.0 + clock * 0.7) - 0.5, noise2(way.yz * 6.0 - clock * 0.8) - 0.5, 0.0);
@@ -200,8 +214,8 @@ void fragment() {
 				foam += left * smoothstep(wide * 1.15, wide * 0.3, ring) * 1.1;
 				slope += normalize(off + 0.0001) * sin((ring - wide) * 13.0) * exp(-abs(ring - wide) * 4.0) * left * 0.55;
 			}
-			float lace = noise2(p.xz * 5.0 + clock * 0.15) * 0.65 + noise2(p.xz * 17.0) * 0.5;
-			foam = clamp(foam, 0.0, 1.0) * smoothstep(0.42, 0.85, lace + foam * 0.3);
+			float lace = noise2(p.xz * vec2(3.0, 5.5) + clock * 0.15 + slope * 0.4) * 0.65 + noise2(p.xz * vec2(11.0, 17.0) - clock * 0.3) * 0.5;
+			foam = clamp(foam, 0.0, 1.0) * smoothstep(0.50, 0.98, lace + min(foam, 1.0) * 0.16) * (0.55 + 0.45 * smoothstep(0.4, 0.9, noise2(p.xz * 1.3)));
 			vec3 up = normalize(vec3(-slope.x, 1.0, -slope.y));
 			vec3 back = reflect(way, up);
 			back.y = abs(back.y) + 0.01;
@@ -214,7 +228,7 @@ void fragment() {
 			color += vec3(1.0, 0.50, 0.17) * shine * 0.9;
 			color = mix(color, vec3(0.115, 0.135, 0.16) + vec3(0.16, 0.08, 0.03) * exp(-length(to_light) * 0.05) + vec3(0.5, 0.58, 0.7) * bolt, foam);
 			color = mix(color, vec3(0.045, 0.052, 0.072), 1.0 - exp(-t * 0.0065));
-			far = min(t, 13.0);
+			far = min(t, 10.0);
 		} else {
 			color = around(eye, way);
 		}

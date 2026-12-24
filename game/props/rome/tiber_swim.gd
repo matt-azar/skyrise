@@ -12,7 +12,7 @@ enum { IDLE, DARED, LEAPING, OUT, SEEKING, HOME, ASHORE }
 
 const RIVER := preload("res://game/props/rome/tiber_swim.gdshader")
 const CLOAK := preload("res://game/props/rome/tiber_cloak.gdshader")
-const GLOBE := 1.8 # Meters, and nothing in the room may be nearer.
+const GLOBE := 1.4 # Meters, and nothing in the room may be nearer.
 const POINT := Vector2(4.0, -100.0)
 const HELP_AT := 38.0 # Meters from the point.
 const REACHED := 4.0
@@ -23,7 +23,7 @@ const DRAG := 0.55
 const COMMON := "[A] [D]  Swim, one arm and then the other      "
 
 ## The middle of the river in the room, from here.
-@export var out := Vector3(2.9, 1.75, -1.8)
+@export var out := Vector3(4.1, 1.75, -1.2)
 
 var seat: PropStation
 var phase := IDLE
@@ -148,6 +148,8 @@ func _end() -> void:
 	set_process(false)
 	var swam := phase >= OUT
 	phase = IDLE
+	if not _voice.is_inside_tree(): # The whole floor is going.
+		return
 	_voice.quiet()
 	var rome := Rome.of(self)
 	if rome != null and rome.lightning.is_connected(_on_lightning):
@@ -472,21 +474,41 @@ func _show(delta: float) -> void:
 	_under.volume_db = lerpf(_under.volume_db, 2.0 if deep else -60.0, 1.0 - exp(-7.0 * delta))
 
 
-## What stays on the jetty afterwards: his cloak on the post, wet through.
+## What stays on the jetty afterwards: his cloak thrown over the tall post, wet through.
 func _hang_cloak() -> Node3D:
-	var hung := pivot(Vector3(-0.62, 0, 0.12))
-	var folds := PackedVector2Array()
-	for i: int in 28: # Seen from above, gathered at the post.
-		var a := TAU * i / 28.0
-		var r := 0.105 + 0.032 * sin(a * 7.0)
-		folds.append(Vector2(cos(a), sin(a)) * r)
-	var cloth := part(Shapes.prism(folds, 0.72, Blocks.material("rome_crimson")), Vector3(0, 0.72, 0), hung)
-	cloth.rotation.x = PI / 2.0
-	var hem := part(Shapes.lathe(PackedVector2Array([Vector2(0.12, 0.0), Vector2(0.17, 0.05), Vector2(0.13, 0.16)]), Blocks.material("rome_crimson"), 14), Vector3(0, 0.33, 0), hung)
-	hem.scale = Vector3(1, 1, 0.9)
-	ball(0.13, Vector3(0, 1.08, 0), "rome_crimson", hung).scale.y = 0.6
-	cylinder(0.24, 0.004, Vector3(0.03, 0.045, 0.02), "#0b0d10 r0.05 a0.6", hung)
+	var hung := pivot(Vector3(-0.70, 0, -0.27))
+	const AROUND := 72
+	const DOWN := 16
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for j: int in DOWN + 1:
+		for i: int in AROUND + 1:
+			tool.set_uv(Vector2(i / float(AROUND) * 3.0, j / float(DOWN) * 2.0))
+			tool.add_vertex(_drape(TAU * i / AROUND, j / float(DOWN)))
+	for j: int in DOWN:
+		for i: int in AROUND:
+			var k := j * (AROUND + 1) + i
+			for corner: int in [k, k + 1, k + AROUND + 1, k + 1, k + AROUND + 2, k + AROUND + 1]:
+				tool.add_index(corner)
+	tool.generate_normals()
+	var wool := StandardMaterial3D.new()
+	wool.albedo_color = Color(0.22, 0.018, 0.026)
+	wool.roughness = 0.42
+	wool.cull_mode = BaseMaterial3D.CULL_DISABLED
+	tool.set_material(wool)
+	Blocks.light_from_probes(part(tool.commit(), Vector3.ZERO, hung))
+	var pool := cylinder(0.27, 0.004, Vector3(0.12, 0.004, 0.10), "#0b0d10 r0.05 a0.5", hung)
+	pool.scale.z = 0.7
 	return hung
+
+
+## The cloak at an angle round the post, from its top (0) to its hem (1).
+static func _drape(angle: float, down: float) -> Vector3:
+	var fall := maxf(down - 0.12, 0.0) / 0.88
+	var wide := 0.095 * smoothstep(0.0, 0.16, down) + 0.075 * fall
+	wide += fall * (0.030 * sin(angle * 5.0 + 0.6) + 0.020 * sin(angle * 9.0 + 2.0 + fall)) + 0.012 * fall * sin(angle * 14.0)
+	var long := 0.66 + 0.13 * sin(angle + 0.8) + 0.07 * sin(angle * 2.0 + 2.2) + 0.02 * sin(angle * 5.0)
+	return Vector3(cos(angle) * wide, 1.085 - 0.03 * smoothstep(0.0, 0.16, down) - long * fall, sin(angle) * wide)
 
 
 ## Black water over the eyes, between the room and the river.

@@ -38,5 +38,6 @@ void fragment() {
 	float brushed = 0.92 + 0.08 * value(vec2(length(at) * 90.0, atan(at.y, at.x) * 2.0));
 	vec3 color = room * bronze * dull * brushed * 1.25;
 	color = mix(color, vec3(0.035, 0.055, 0.042), smoothstep(0.62, 0.8, stain) * (1.0 - polish) * 0.7); // Verdigris
+	color += vec3(0.42, 0.24, 0.10) * polish * (0.55 + 0.45 * smoothstep(0.9, -0.6, length(at + vec2(0.35, 0.45)))) * brushed; // Bright metal, warm from the torches
 	ALBEDO = color * mix(0.55, 1.0, smoothstep(1.0, 0.86, length(at)));
 }

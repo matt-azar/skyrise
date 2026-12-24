@@ -123,7 +123,7 @@ PROPS["rome_tiber_altar"] = prop([
     # Fluting on the ledge
     *[b(0.05, 0.5, 0.02, 0.15 + i * 0.1, 0.14, -0.185, CARVED, r=0.008) for i in range(9)],
     # The river's height, cut in a slab that goes down into it
-    s(0.2, 2.1, 0.12, 1.20, -0.62, 0.48, CARVED, r=0.02), *[b(0.12 if i % 5 else 0.17, 0.007, 0.006, 1.20, -0.262 + 0.09 + i * 0.032, 0.541, "#5b2119 r0.6") for i in range(6)],
+    s(0.26, 2.1, 0.12, 1.47, -0.62, 0.48, CARVED, r=0.02), *[b(0.12 if i % 5 else 0.17, 0.007, 0.006, 1.47, -0.262 + 0.09 + i * 0.032, 0.541, "#5b2119 r0.6") for i in range(6)],
 ], models=[figure("seated", -0.62, 0.44, -0.25)], script="rome/tiber_altar", merge=True)
 PROPS["rome_tiber_tears"] = prop([], script="rome/tiber_tears")
 PROPS["rome_tiber_stones"] = prop(stones() + [
@@ -229,6 +229,9 @@ def curb(long):
 
 
 PROPS["rome_tiber_curb"] = prop(curb(16.0), merge=True)
+
+
+ARCH_PIER = 1.9 # From the middle of the arch to the middle of a pier.
 
 
 def arch():
@@ -427,7 +430,7 @@ def place():
         *[W(f"tiber_side_{i}", "rome_tiber_side", x, -12.5) for i, x in enumerate((-7.93, 7.93))],
         P("tiber_fishing", "rome_tiber_fishing", 0.35, -9.72), P("tiber_pebbles", "rome_tiber_pebbles", 3.3, -9.75),
         W("tiber_stones", "rome_tiber_stones", 5.2, -11.45), W("tiber_altar", "rome_tiber_altar", 5.35, -13.75, 0, -0.09), W("tiber_tears", "rome_tiber_tears", 5.90, -14.08, 0, 0.75),
-        carve("tiber_high_mark", 6.55, -13.205, 0, 0, "EXALTED", 0.042), carve("tiber_low_mark", 6.55, -13.205, 0, 0, "LOWEST", 0.042),
+        carve("tiber_high_mark", 6.82, -13.205, 0, 0, "EXALTED", 0.042), carve("tiber_low_mark", 6.82, -13.205, 0, 0, "LOWEST", 0.042),
         W("tiber_tears_note", "document", 6.17, -13.99, -12, 0.755, text="rome_tiber/tears"),
         *[W(f"tiber_reeds_{i}", "rome_tiber_reeds", x, z, yaw, -0.5) for i, (x, z, yaw) in enumerate(((7.3, -12.6, 20), (3.2, -12.9, 80), (7.0, -11.5, 140), (-7.4, -13.6, 0), (2.9, -11.3, 200), (-0.9, -13.9, 60)))],
         # Behind the quay
@@ -441,6 +444,8 @@ def place():
         # The triumphal way
         P("tiber_dais", "rome_tiber_dais", 15.2, -13.2), P("tiber_arch", "rome_tiber_arch", 15.2, -5.75),
         carve("tiber_arch_words", 15.2, -4.985, 0, 3.33, "S·P·Q·R·CAESARI·THRICE", 0.19, spacing=0.05), carve("tiber_arch_back", 15.2, -6.515, 180, 3.33, "WE·PVT·IT·BY", 0.19, spacing=0.1),
+        *[carve(f"tiber_arch_ask_{i}", 15.2 + x, z, yaw, y, words, 0.085 if len(words) < 9 else 0.062) for i, (x, z, yaw, y, words) in enumerate((x, z, yaw, y, words) for x, z, yaw, lines in (
+            (-ARCH_PIER, -4.966, 0, ("WHAT", "CONQVEST")), (ARCH_PIER, -4.966, 0, ("BRINGS", "HE·HOME")), (ARCH_PIER, -6.534, 180, ("WHAT", "TRIBVTARIES")), (-ARCH_PIER, -6.534, 180, ("FOLLOW", "HIM·TO·ROME"))) for y, words in zip((0.88, 0.74), lines))],
         *[P(f"tiber_curb_{i}", "rome_tiber_curb", x, 4.0) for i, x in enumerate((13.2, 17.2))],
         *[P(f"tiber_hurdle_{i}", "rome_tiber_hurdle", x, z, yaw) for i, (x, z, yaw) in enumerate(((11.95, -13.6, 84), (11.85, -11.95, 95), (18.45, -13.6, 96), (18.55, -11.95, 85)))],
         P("tiber_image_0", "rome_tiber_image_standing", 18.75, -2.7, -90, figure="standing", medal=[0.099, 1.366, 0.215]),

@@ -12,6 +12,25 @@ func thing(prop: Node, prompt: String) -> Interactable:
 	return null
 
 
+## Puts the player down once they have got up from whatever they were at, and lets them settle.
+func go(prop: Node3D, at: Vector3) -> void:
+	await seconds(0.7)
+	await stand(prop, at)
+	await seconds(0.3)
+
+
+## Uses something from a seat, where the eyes are lower.
+func use_seated(thing_to_use: Interactable, what: String) -> void:
+	await seconds(0.7)
+	var player := game.player
+	var way := (thing_to_use.global_position - player.camera.global_position).normalized()
+	player.yaw = atan2(-way.x, -way.z)
+	player.pitch = asin(way.y)
+	await settle()
+	equal(player.target, thing_to_use, "looking from the seat at " + what)
+	await press(&"interact")
+
+
 func away_and_back() -> void:
 	await game.floors.load_floor(1)
 	await game.floors.load_floor(31)
@@ -202,7 +221,7 @@ func test_rome_tiber_chariot_runs_seven_laps() -> void:
 
 func test_rome_tiber_river_gives_and_takes() -> void:
 	var rod := await enter("TiberFishing")
-	await stand(rod, Vector3(0, 0, 0.9))
+	await go(rod, Vector3(0, 0, 0.9))
 	await use(rod.get("line") as Interactable, "the rod")
 	await press(&"fire")
 	await wait_until(func() -> bool: return int(rod.get("state")) == 2, 9.0, "a bite")
@@ -210,12 +229,12 @@ func test_rome_tiber_river_gives_and_takes() -> void:
 	await wait_until(func() -> bool: return int(rod.get("caught")) == 1, 7.0, "the catch")
 	await press(&"leave")
 	var heap := await enter("TiberPebbles")
-	await stand(heap, Vector3(0, 0, 0.9))
+	await go(heap, Vector3(0, 0, 0.9))
 	await use(thing(heap, "Take a flat pebble"), "the pebbles")
 	check(Hands.has(heap, "rome_tiber_pebble"), "no pebble in the hand")
-	await stand(heap, Vector3(-1.0, 0, 0.2))
-	game.player.yaw = 0.9
-	game.player.pitch = -0.12
+	await go(heap, Vector3(-1.0, 0, 0.2))
+	game.player.yaw = 0.35
+	game.player.pitch = -0.2
 	await settle()
 	await press(Hands.USE)
 	await wait_until(func() -> bool: return (heap.get("_flying") as Array).is_empty(), 6.0, "the pebble")
@@ -223,7 +242,7 @@ func test_rome_tiber_river_gives_and_takes() -> void:
 	var tears := await enter("TiberTears")
 	var river := RomeTiberRiver.of(tears)
 	var low := river.level
-	await stand(tears, Vector3(-0.15, -0.75, 1.05))
+	await go(tears, Vector3(-0.15, -0.75, 1.05))
 	for i: int in 5:
 		await use(thing(tears, "Pour"), "the vials")
 	check(river.level > low + 0.12, "the river did not rise")
@@ -236,22 +255,22 @@ func test_rome_tiber_river_gives_and_takes() -> void:
 
 func test_rome_tiber_boat_laurel_and_course() -> void:
 	var boat := await enter("TiberBoat")
-	await stand(boat, Vector3(1.55, 0.1, 0.55))
+	await go(boat, Vector3(1.55, 0.1, 0.55))
 	var bench := boat.get("seat") as Seat
 	bench.use(game.player) # From the stones beside it; every_seat walks there.
 	await physics_frames(3)
 	equal(game.player.seat, bench, "in the boat")
-	await use(thing(boat, "Dip"), "the oar")
+	await use_seated(thing(boat, "Dip"), "the oar")
 	equal(int(boat.get("dips")), 1, "dips")
 	await press(&"leave")
 	var stall := await enter("TiberStall")
-	await stand(stall, Vector3(-0.3, 0, 1.1))
+	await go(stall, Vector3(-0.3, 0, 1.1))
 	await use(thing(stall, "Take a paper laurel"), "the laurels")
 	await press(Hands.USE)
 	var worn := RomeTiberWreath.worn_by(game.player)
 	check(worn != null and not worn.gilt, "the laurel is not worn")
 	var mark := await enter("TiberCourse")
-	await stand(mark, Vector3.ZERO)
+	await go(mark, Vector3.ZERO)
 	await wait_until(func() -> bool: return int(mark.get("touched")) == 1, 12.0, "Antony")
 	await away_and_back()
 	equal(int((await enter("TiberCourse")).get("touched")), 1, "the touch is remembered")

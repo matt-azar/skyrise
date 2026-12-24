@@ -1,7 +1,7 @@
 extends Prop
 ## A heap of flat pebbles. One in the hand is thrown with F, and thrown low and level it skips.
 
-const THROW := 7.5
+const THROW := 9.5
 
 var best := 0
 
@@ -35,7 +35,7 @@ func _throw(player: Player) -> void:
 	Hands.of(player).discard()
 	var stone := _stone(self)
 	stone.top_level = true
-	stone.global_position = player.camera.global_position - player.camera.global_basis.z * 0.4
+	stone.global_position = player.camera.global_position - player.camera.global_basis.z * 0.4 + Vector3.DOWN * 0.7 # Sidearm
 	var speed := -player.camera.global_basis.z * THROW + Vector3.UP * 0.4
 	_flying.append({"stone": stone, "speed": speed, "skips": 0, "time": 0.0})
 	set_physics_process(true)
