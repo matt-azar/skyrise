@@ -64,13 +64,13 @@ func _use(_by: Player) -> void:
 	Captions.say(self, "Snap. It sets itself again, slowly. Somewhere, somebody small laughs.")
 
 
-# --- The rat runs along the wall from the icebox to the dresser and back.
+# --- The rat runs along the wall between the icebox and the potatoes.
 
 
 func _add_rat() -> void:
 	_rat = pivot(Vector3.ZERO)
 	_rat.top_level = true
-	var fur := "#2a2420 r1"
+	var fur := "#4a3e36 r1"
 	HotelFood.ball(_rat, Vector3(0.07, 0.065, 0.14), Vector3(0, 0.038, -0.02), fur, 14)
 	HotelFood.ball(_rat, Vector3(0.05, 0.048, 0.08), Vector3(0, 0.045, 0.07), fur, 12)
 	HotelFood.ball(_rat, Vector3(0.012, 0.011, 0.014), Vector3(0, 0.043, 0.112), "#8a5a54 r0.5", 8)
@@ -88,7 +88,7 @@ func scurry() -> void:
 	if _run != null and _run.is_running():
 		return
 	var here := (get_parent() as Node3D).global_position.y + position.y + 0.002
-	var path: Array[Vector3] = [Vector3(19.7, here, 2.3), Vector3(19.72, here, 3.4), Vector3(19.6, here, 4.4), Vector3(18.7, here, 4.35)]
+	var path: Array[Vector3] = [Vector3(19.7, here, 2.3), Vector3(19.4, here, 3.05), Vector3(19.72, here, 3.95)]
 	if visits % 2:
 		path.reverse()
 	_rat.global_position = path[0]
@@ -98,7 +98,7 @@ func scurry() -> void:
 	for i: int in range(1, path.size()):
 		var way := path[i] - path[i - 1]
 		_run.tween_property(_rat, ^"global_rotation:y", atan2(way.x, way.z), 0.08)
-		_run.tween_property(_rat, ^"global_position", path[i], way.length() / 2.4)
+		_run.tween_property(_rat, ^"global_position", path[i], way.length() / 1.8)
 		if i == 1:
 			_run.tween_interval(0.9) # Stops to look at you.
 	_run.tween_callback(_rat.hide)

@@ -11,8 +11,8 @@ func _ready() -> void:
 		drawers.append(add_drawer(Vector2(0.58, 0.16), Vector3(-0.63 + 0.63 * i, 0.81, 0.245), 0.38, ["left", "middle", "right"][i] + " drawer"))
 	# Soup plates, and one on top to take.
 	for i: int in 7:
-		HotelFood.turned(self, [0.0, 0.0, 0.06, 0.0, 0.085, 0.022, 0.118, 0.03, 0.119, 0.033, 0.084, 0.026, 0.0, 0.01], Vector3(-0.66, 0.395 + 0.012 * i, 0.02), HauntedSupper.CHINA)
-	add_supply("soup_plate", Vector3(-0.66, 0.48, 0.02), self, Vector3(0.24, 0.1, 0.24))
+		HotelFood.turned(self, [0.0, 0.0, 0.06, 0.0, 0.085, 0.022, 0.118, 0.03, 0.119, 0.033, 0.084, 0.026, 0.0, 0.01], Vector3(-0.66, 0.395 + 0.012 * i, 0.08), HauntedSupper.CHINA)
+	add_supply("soup_plate", Vector3(-0.66, 0.48, 0.08), self, Vector3(0.3, 0.18, 0.16), 0.1)
 	for i: int in 4:
 		HotelFood.turned(self, [0.0, 0.0, 0.05, 0.0, 0.1, 0.05, 0.13, 0.055, 0.1, 0.045, 0.0, 0.01], Vector3(-0.62, 0.1 + 0.02 * i, 0), HauntedSupper.CHINA)
 	# A row of decanters on the right, empty since the Reverend.

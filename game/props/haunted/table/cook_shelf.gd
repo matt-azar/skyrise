@@ -8,6 +8,7 @@ var is_open := false
 
 var _board: Node3D
 var _handle: Interactable
+var _take: Interactable
 
 
 func _ready() -> void:
@@ -34,7 +35,7 @@ func _ready() -> void:
 		var at := Vector3(0.3 + 0.16 * i, 0.952, 0.2)
 		HotelFood.turned(self, [0.0, 0.0, 0.055, 0.0, 0.055, 0.15, 0.058, 0.15, 0.058, 0.165, 0.0, 0.165], at, "#28405a r0.7", 16)
 		words("SALT", 0.028, at + Vector3(0, 0.08, 0.057), Color("e0d8c0"), "serif_bold")
-	handle("Shake the salt", Vector3(0.46, 0.2, 0.14), Vector3(0.46, 1.03, 0.22), func(_by: Player) -> void:
+	handle("Shake the salt", Vector3(0.46, 0.13, 0.14), Vector3(0.46, 1.0, 0.22), func(_by: Player) -> void:
 		sound("greenhouse_sow", Vector3(0.46, 1.03, 0.2), -12.0)
 		Captions.say(self, "Full, all three. A board behind them is a different color, or was."))
 	# Crocks and a basket.
@@ -68,30 +69,30 @@ func _add_board() -> void:
 	HotelFood.turned(gift, [0.0, 0.0, 0.005, 0.0, 0.005, 0.07, 0.0, 0.07], Vector3(0.04, 0.0, 0), "#c8a0a8 r0.5", 8)
 	box(Vector3(0.09, 0.055, 0.002), Vector3(-0.045, 0.03, 0), "#d8ceb0 r1", gift)
 	words("P.  8", 0.028, Vector3(-0.045, 0.03, 0.0015), Color("5a1f34"), "hand", gift)
-	var take := handle("Take the birthday candle", Vector3(0.22, 0.16, 0.05), Vector3(0, 0.08, 0), func(player: Player) -> void:
+	var take := handle("Take the birthday candle", Vector3(0.22, 0.16, 0.05), Vector3(0, 0.08, 0.13), func(player: Player) -> void:
 		var candle := HotelFood.held("birthday_candle", "Birthday candle", Vector3(0.04, 0.08, 0.04))
 		HotelFood.turned(candle, [0.0, 0.0, 0.005, 0.0, 0.005, 0.07, 0.0, 0.07], Vector3.ZERO, "#c8a0a8 r0.5", 8)
 		HotelFood.disc(candle, 0.0008, 0.008, Vector3(0, 0.073, 0), "#1c1612 r1")
 		candle.verb = "Look"
 		candle.on_use = func(_by: Player) -> void: Captions.say(self, "Never lit. There is a cake in the dining room.")
 		Hands.of(player).take(candle), gift)
-	take.enabled = false
+	# Both are in front of the shelves' solid back, and the candle in front of the board.
 	_board = pivot(BOARD + Vector3(-0.11, 0.09, 0))
 	box(Vector3(0.26, 0.21, 0.012), Vector3(0.11, -0.09, 0), "haunted_boards", _board)
 	var marks := pivot(Vector3(0.11, -0.09, 0.008), _board)
 	words("here", 0.08, Vector3(0, 0.02, 0), Color(0.62, 1.0, 0.8), "hand", marks)
 	var ring := tube([Vector3(0.05, -0.06, 0), Vector3(0.07, -0.055, 0.012), Vector3(0.09, -0.06, 0)], 0.004, "#a0ffd0 r0.4 g1.5", marks)
 	ring.name = "Ring"
-	_handle = handle("Push the loose board", Vector3(0.24, 0.2, 0.05), Vector3(0, 0, 0), func(_by: Player) -> void:
-		_open(not is_open)
-		take.enabled = is_open, marks)
+	_handle = handle("Push the loose board", Vector3(0.24, 0.2, 0.05), Vector3(0, 0, 0.09), func(_by: Player) -> void: _open(not is_open), marks)
 	HauntedVeil.over(marks)
-	set_meta(&"take", take)
+	_take = take
+	_open(false, 0.0)
 
 
 func _open(now: bool, seconds := 0.5) -> void:
 	is_open = now
-	(get_meta(&"take") as Interactable).enabled = now
+	_take.enabled = now
+	_take.collision_layer = Interactable.LAYER if now else 0
 	if seconds > 0.0:
 		sound("bowling_wood", BOARD, -12.0)
 		create_tween().tween_property(_board, ^"rotation:z", 1.9 if now else 0.0, seconds).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)

@@ -45,11 +45,11 @@ func add_drawer(size: Vector2, at: Vector3, deep: float, title: String, paint :=
 
 
 ## Something to take from here for the table, as often as anybody likes.
-func add_supply(id: String, at: Vector3, parent: Node3D, reach := Vector3(0.14, 0.14, 0.14)) -> void:
+func add_supply(id: String, at: Vector3, parent: Node3D, reach := Vector3(0.14, 0.14, 0.14), forward := 0.0) -> void:
 	var shown := pivot(at, parent)
 	HauntedSupper.draw(shown, id)
 	var title := String(HauntedSupper.want(id).title).to_lower()
-	handle("Take a " + title, reach, Vector3(0, reach.y / 2.0, 0), func(player: Player) -> void:
+	handle("Take a " + title, reach, Vector3(0, reach.y / 2.0, forward), func(player: Player) -> void:
 		if Hands.has(self, id):
 			Hands.of(player).discard()
 			sound("hotel_china", shown.position, -16.0)

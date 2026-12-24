@@ -53,6 +53,7 @@ func test_haunted_table_supper() -> void:
 	await use(_find(sideboard, "soup plate"), "the soup plates")
 	check(Hands.has(table, "soup_plate"), "no plate in hand")
 	await _go_to("TableTable", Vector3(-0.3, 0, -1.6))
+	await get_tree().process_frame
 	await use(_find(table, "Lay the soup plate"), "the plate's place")
 	check(HauntedSupper.is_laid(table, "soup_plate"), "the plate was not laid")
 	check(Hands.of(player).item == null, "the plate is still in hand")
@@ -98,6 +99,7 @@ func test_haunted_table_kitchen() -> void:
 	var first := await _go_to("TableKitchenHatch", Vector3(0, 0, 1.0)) as HauntedDumbwaiter
 	var second := _props().get_node(^"TableHatch") as HauntedDumbwaiter
 	Hands.of(player).take(HauntedSupper.held("soup_plate"))
+	await get_tree().process_frame # Its words follow what is in hand.
 	await use(_find(first, "Put it in"), "the dumbwaiter")
 	await use(_find(first, "rope"), "the rope")
 	await wait_until(func() -> bool: return second.load_held != null, 8.0, "the plate upstairs")
@@ -122,13 +124,14 @@ func test_haunted_table_kitchen() -> void:
 	var shelf := await _go_to("TableKitchenNorth", Vector3(0.6, 0, 1.0))
 	var board := _find(shelf, "loose board")
 	check(not board.enabled, "the board shows without the lantern")
+	Hands.of(player).discard()
 	var lantern := HauntedLantern.new()
 	Hands.of(player).take(lantern)
 	lantern.turn(true)
 	await wait_until(func() -> bool: return board.enabled, 3.0, "the board to show")
 	await use(board, "the board")
 	await get_tree().create_timer(0.7).timeout
-	_find(shelf, "birthday candle").use(player)
+	await use(_find(shelf, "birthday candle"), "the birthday candle")
 	check(Hands.has(shelf, "birthday_candle"), "no birthday candle")
 
 
@@ -148,7 +151,8 @@ func test_haunted_table_garden() -> void:
 	Hands.of(player).discard()
 	var horace := await _go_to("TableGardenFlytrap", Vector3(0, 0, 1.4)) as HauntedFlytrap
 	Hands.of(player).take(HauntedSupper.morsel("bun", "Bun", ["Good."]))
-	await use(_find(horace, "Horace") if _find(horace, "Horace") != null else null, "Horace")
+	await get_tree().process_frame
+	await use(_find(horace, "Feed him"), "Horace")
 	await wait_until(func() -> bool: return horace.meals == 1, 4.0, "Horace")
 	var roses := await _go_to("TableGardenRoses", Vector3(0, 0, 1.1)) as HauntedRoses
 	var lantern := HauntedLantern.new()

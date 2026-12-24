@@ -175,7 +175,7 @@ static func rose(root: Node3D, open: float) -> Node3D:
 ## Rings of petals to open and shut with `bloom`.
 static func rose_head(size := 1.0) -> Node3D:
 	var head := Node3D.new()
-	var petal := Shapes.sphere(Vector3(0.034, 0.042, 0.007) * size, Blocks.material("#1c0d14 r0.55"), 8)
+	var petal := Shapes.sphere(Vector3(0.034, 0.042, 0.007) * size, Blocks.material("#2c1019 r0.55"), 8)
 	for ring: int in 3:
 		for i: int in 5:
 			var hinge := Node3D.new()
