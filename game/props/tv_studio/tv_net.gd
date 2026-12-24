@@ -46,6 +46,9 @@ void fragment() {
 ## Which source is on air, and which is lined up next.
 var program: StringName = &"card"
 var preview: StringName = &"cam1"
+## A camera somebody is operating. While its viewfinder is in sight it is drawn
+## every frame and the others hold their pictures. Empty for none.
+var hot: StringName = &""
 ## Whether the studio is live. Signs and tally lights follow it.
 var on_air := false
 ## The name strap over the program picture: {"title": ..., "line": ...}, or empty.
@@ -297,6 +300,8 @@ func _process(_delta: float) -> void:
 	_turn += 1
 	# The one on air gets every other turn, so it moves more smoothly.
 	var id := program if _turn % 2 == 0 and program in cameras else cameras[(_turn / 2) % cameras.size()]
+	if hot in cameras:
+		id = hot
 	var line := _lines[id]
 	line.camera.global_transform = line.mount.global_transform.orthonormalized()
 	line.raw.render_target_update_mode = SubViewport.UPDATE_ONCE
