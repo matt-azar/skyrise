@@ -186,12 +186,6 @@ func _drop(piece: Node3D, from: Vector3, noise: String, pitch: float) -> void:
 
 
 ## The bed is made without the cart, so its line is looked at here.
-func _look() -> void:
-	super()
-	if inside and done(0) != _ticks[0].visible:
-		_check()
-
-
 func _check() -> void:
 	for i: int in _ticks.size():
 		if done(i) and not _ticks[i].visible:

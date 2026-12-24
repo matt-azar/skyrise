@@ -1,5 +1,5 @@
 extends Prop
-## A half-full cup, still warm.
+## A half-full cup of tea.
 
 var _tea: MeshInstance3D
 var _sips := 0
@@ -16,4 +16,4 @@ func _ready() -> void:
 		_tea.position.y -= 0.009
 		_tea.scale = Vector3(1.0 - _sips * 0.09, 1, 1.0 - _sips * 0.09)
 		_tea.visible = _sips < 3
-		Captions.say(self, ["The tea is still warm.", "There is honey in it.", "The cup is empty."][_sips - 1]))
+		Captions.say(self, ["The tea has gone cold.", "There is honey in it.", "The cup is empty."][_sips - 1]))

@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" uid="uid://cl2shmn4u1blg" path="res://floors/reststop/light.lmbake" id="2_jcruv"]
 
 [node name="Reststop" type="Node3D" unique_id=1130675464]
-metadata/bake_key = "a32d67218bf5f5f5948e186c75d3e78c"
+metadata/bake_key = "ada42fd48799ca84e23e1433d367ff29"
 
 [node name="Floor" parent="." unique_id=926944978 instance=ExtResource("1_2t72h")]
 

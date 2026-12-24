@@ -19,7 +19,7 @@ func _ready() -> void:
 			sound(S + "cloth", Vector3.ZERO, -10.0)
 			return
 		if _left == 0:
-			Captions.say(self, "The shelf is still warm.")
+			Captions.say(self, "There are no more towels.")
 			return
 		_left -= 1
 		_pile.get_child(_left).call(&"hide")

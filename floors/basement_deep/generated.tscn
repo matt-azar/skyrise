@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 0b703cc2a3a234aa0e346f1e4847c6c2 as a781dd71fdeaa2043dc17a55c5304e53
+; built from 1872dbc5dbb33d166d69f258af3983e5 as dea0aa2fbac95c9c241ea60dc6805e21
 
 [ext_resource type="Material" path="res://art/materials/deep_ashlar.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/deep_bed.tres" id="ext_2"]
@@ -8063,14 +8063,13 @@ text = "TOWER COMPANY"
 [node name="Stone1664" parent="Props" unique_id=937004930 instance=ExtResource("ext_42")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 0, 5.82)
 year = "1664"
-text = "for the well
-and the way up"
+text = "for the well"
 
 [node name="Stone1791" parent="Props" unique_id=937006115 instance=ExtResource("ext_42")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, 9.52)
 year = "1791"
 text = "raised on
-what was here"
+the old wall"
 
 [node name="Stone1846" parent="Props" unique_id=937007044 instance=ExtResource("ext_42")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, -14.43)
@@ -8079,15 +8078,14 @@ text = "Hale & Daughter"
 [node name="Stone1609" parent="Props" unique_id=937004737 instance=ExtResource("ext_42")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -24.2, 0, 21.72)
 year = "1609"
-text = "they were
-here before us"
+text = "new piles"
 material = "deep_wood_own"
 
 [node name="Stone2091" parent="Props" unique_id=937034429 instance=ExtResource("ext_42")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.68, 0, 20)
 year = "2091"
-text = "for whoever
-digs next"
+text = "Tower
+Company"
 
 [node name="Matches0" parent="Props" unique_id=2128979389 instance=ExtResource("ext_63")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14.94, 5.35, -6.4)
@@ -8237,7 +8235,7 @@ straight on, left, left"
 [node name="SignOld" parent="Props" unique_id=1148303768 instance=ExtResource("ext_141")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.75, 4.72)
 text = "OLD FOOTINGS
-older the farther in"
+low ceiling"
 high = 0.13
 
 [node name="SignOldBench" parent="Props" unique_id=618728760 instance=ExtResource("ext_25")]
