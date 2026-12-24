@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/mall/magic/pictures.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_7e59390f85"]
+resource_name = "#5a3a24 r0.8"
+albedo_color = Color(0.3529412, 0.22745098, 0.14117648, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(53, 108)
+material = SubResource("paint_7e59390f85")
+add_uv2 = true
+size = Vector3(4.9, 2.6599998, 0.049999997)
+
+[node name="MallMagicVillageWall" type="StaticBody3D" unique_id=1439667055]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.61, -0.03)
+mesh = SubResource("box_1")
