@@ -1,0 +1,515 @@
+{
+ "bill_fates": {
+  "name": "bill",
+  "style": "letter",
+  "size": [
+   0.3,
+   0.28
+  ],
+  "paper": "d3c6a2",
+  "ink": "2a241e",
+  "accent": "3b2a20",
+  "pages": [
+   [
+    {
+     "text": "Grand Contested Election for the Presidency of the United States.",
+     "points": 34,
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "title": "WHALING VOYAGE BY ONE ISHMAEL.",
+     "points": 66,
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "title": "BLOODY BATTLE IN AFFGHANISTAN.",
+     "points": 52,
+     "center": true
+    },
+    {
+     "gap": 10
+    },
+    {
+     "small": "Under the management of the Fates. No money returned.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "bill_pequod": {
+  "name": "ship’s bill",
+  "style": "letter",
+  "size": [
+   0.32,
+   0.31
+  ],
+  "paper": "d3c6a2",
+  "ink": "2a241e",
+  "accent": "3b2a20",
+  "pages": [
+   [
+    {
+     "title": "PEQUOD",
+     "points": 120,
+     "center": true
+    },
+    {
+     "text": "of Nantucket",
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "For the Pacific and round the world. Three years, or as it falls out.",
+     "center": true
+    },
+    {
+     "title": "HANDS WANTED",
+     "points": 60,
+     "center": true
+    },
+    {
+     "text": "Green hands taken. Greener ones spoken to.",
+     "center": true
+    },
+    {
+     "small": "Apply to Captains Peleg and Bildad, in the lane. Mind the harpoons in the fence.",
+     "center": true
+    },
+    {
+     "small": "The Captain is not at home to visitors.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "bill_devil_dam": {
+  "name": "ship’s bill",
+  "style": "letter",
+  "size": [
+   0.28,
+   0.22
+  ],
+  "paper": "d3c6a2",
+  "ink": "2a241e",
+  "accent": "3b2a20",
+  "pages": [
+   [
+    {
+     "title": "DEVIL-DAM",
+     "points": 88,
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Up for a three-years’ voyage. A dry forecastle, a cheerful cook, and no opinions about any whale in particular.",
+     "center": true
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "All berths taken",
+     "points": 58,
+     "center": true
+    }
+   ]
+  ]
+ },
+ "bill_tit_bit": {
+  "name": "ship’s bill",
+  "style": "letter",
+  "size": [
+   0.26,
+   0.22
+  ],
+  "paper": "d3c6a2",
+  "ink": "2a241e",
+  "accent": "3b2a20",
+  "pages": [
+   [
+    {
+     "title": "TIT-BIT",
+     "points": 104,
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Up for a three-years’ voyage. Every man of her last crew came home, and most have asked to go again.",
+     "center": true
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Sailed this morning",
+     "points": 54,
+     "center": true
+    }
+   ]
+  ]
+ },
+ "chapel_notice": {
+  "name": "notice",
+  "style": "letter",
+  "size": [
+   0.28,
+   0.2
+  ],
+  "paper": "d3c6a2",
+  "ink": "2a241e",
+  "accent": "3b2a20",
+  "pages": [
+   [
+    {
+     "title": "To-night",
+     "points": 76,
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Father Mapple will preach. All shipmates may sit where they like, though most like to sit apart.",
+     "center": true
+    },
+    {
+     "gap": 10
+    },
+    {
+     "small": "Hats off. Harpoons in the porch.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "recipe": {
+  "name": "recipe",
+  "style": "letter",
+  "size": [
+   0.3,
+   0.36
+  ],
+  "paper": "d3c6a2",
+  "ink": "2a241e",
+  "accent": "3b2a20",
+  "pages": [
+   [
+    {
+     "title": "Clam",
+     "points": 70,
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "“It was made of small juicy clams, scarcely bigger than hazel nuts, mixed with pounded ship biscuit, and salted pork cut up into little flakes; the whole enriched with butter, and plentifully seasoned with pepper and salt.”",
+     "points": 38
+    },
+    {
+     "gap": 12
+    },
+    {
+     "hand": "Cod: the same, with cod. H.H.",
+     "points": 50
+    }
+   ]
+  ]
+ },
+ "accounts": {
+  "name": "account book",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.27
+  ],
+  "paper": "d3c6a2",
+  "ink": "2a241e",
+  "accent": "3b2a20",
+  "pages": [
+   [
+    {
+     "title": "H. Hussey, his Book",
+     "points": 56
+    },
+    {
+     "small": "Bound in superior old shark-skin. Do not stroke it upward."
+    },
+    {
+     "line": 1
+    },
+    {
+     "hand": "Chowder, breakfast     41 bowls",
+     "points": 42
+    },
+    {
+     "hand": "Chowder, dinner        58 bowls",
+     "points": 42
+    },
+    {
+     "hand": "Chowder, supper        63 bowls",
+     "points": 42
+    },
+    {
+     "hand": "Not chowder             0",
+     "points": 42
+    },
+    {
+     "line": 1
+    },
+    {
+     "hand": "Milk, complaints of       7",
+     "points": 42
+    },
+    {
+     "hand": "The cow says nothing.",
+     "points": 42
+    }
+   ],
+   [
+    {
+     "title": "Owing",
+     "points": 56
+    },
+    {
+     "line": 1
+    },
+    {
+     "hand": "Peter Coffin, cousin: 1 bed, 1 favor",
+     "points": 42
+    },
+    {
+     "hand": "Mr. Queequeg: paid, clam and cod both. Asked for herring too.",
+     "points": 42
+    },
+    {
+     "hand": "His friend: paid with Mr. Queequeg’s money.",
+     "points": 42
+    },
+    {
+     "hand": "Capt. Bildad: 1 bowl, 2 spoons. Says 1 spoon.",
+     "points": 42
+    },
+    {
+     "hand": "Ivy: cod. Paid with a shell. It is a good shell.",
+     "points": 42
+    },
+    {
+     "hand": "Young Stiggs: first floor back. Not to be asked for it now.",
+     "points": 42
+    }
+   ]
+  ]
+ },
+ "stores": {
+  "name": "list of stores",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.29
+  ],
+  "paper": "d3c6a2",
+  "ink": "2a241e",
+  "accent": "3b2a20",
+  "pages": [
+   [
+    {
+     "title": "WANTED, and brought",
+     "points": 52
+    },
+    {
+     "line": 1
+    },
+    {
+     "hand": "beef, bread, water, fuel   X",
+     "points": 42
+    },
+    {
+     "hand": "iron hoops and staves   X",
+     "points": 42
+    },
+    {
+     "hand": "spare boats   X",
+     "points": 42
+    },
+    {
+     "hand": "spare spars   X",
+     "points": 42
+    },
+    {
+     "hand": "spare lines and harpoons   X",
+     "points": 42
+    },
+    {
+     "hand": "nut-crackers   X",
+     "points": 42
+    },
+    {
+     "hand": "1 night-cap, for Mr. Stubb   X",
+     "points": 42
+    },
+    {
+     "hand": "spare Captain",
+     "points": 42
+    },
+    {
+     "hand": "duplicate ship",
+     "points": 42
+    },
+    {
+     "line": 1
+    },
+    {
+     "small": "Bildad. Every item paid for once."
+    }
+   ]
+  ]
+ },
+ "bible": {
+  "name": "Bible",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.24
+  ],
+  "paper": "d3c6a2",
+  "ink": "2a241e",
+  "accent": "3b2a20",
+  "pages": [
+   [
+    {
+     "small": "ST. MATTHEW, VI.",
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "19  Lay not up for yourselves treasures upon earth, where moth and rust doth corrupt, and where thieves break through and steal:"
+    },
+    {
+     "text": "20  But lay up for yourselves treasures in heaven, where neither moth nor rust doth corrupt, and where thieves do not break through nor steal:"
+    },
+    {
+     "text": "21  For where your treasure is, there will your heart be also."
+    },
+    {
+     "hand": "In the margin: 777 x 1 = quite enough",
+     "points": 40
+    }
+   ]
+  ]
+ },
+ "tract": {
+  "name": "tract",
+  "style": "letter",
+  "size": [
+   0.12,
+   0.17
+  ],
+  "paper": "d3c6a2",
+  "ink": "2a241e",
+  "accent": "3b2a20",
+  "pages": [
+   [
+    {
+     "title": "THE LATTER DAY COMING;",
+     "points": 56,
+     "center": true
+    },
+    {
+     "text": "or",
+     "center": true
+    },
+    {
+     "title": "NO TIME TO LOSE",
+     "points": 66,
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Friend, thou hast thy sea-boots on. Hast thou looked to the rest?",
+     "center": true
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "Six for a cent. To be handed round and handed back.",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "Of Time",
+     "points": 54
+    },
+    {
+     "text": "There is none to lose. This tract has been made short on that account."
+    },
+    {
+     "gap": 20
+    },
+    {
+     "small": "Capt. Bildad, at his own expense, which was considerable.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "lading": {
+  "name": "bill of lading",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.28
+  ],
+  "paper": "d3c6a2",
+  "ink": "2a241e",
+  "accent": "3b2a20",
+  "pages": [
+   [
+    {
+     "title": "SHIPPED, in good order",
+     "points": 56,
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "by Peleg and Bildad, in the good ship PEQUOD, whereof the Master, under God, for this voyage is"
+    },
+    {
+     "hand": "Ahab",
+     "points": 72,
+     "center": true
+    },
+    {
+     "text": "these goods: casks, empty, about two thousand eight hundred; to be delivered at this same wharf, full."
+    },
+    {
+     "text": "The dangers of the seas only excepted."
+    },
+    {
+     "hand": "And one other, says Capt. Peleg, but would not have it written.",
+     "points": 40
+    }
+   ]
+  ]
+ }
+}

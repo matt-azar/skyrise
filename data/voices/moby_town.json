@@ -1,0 +1,242 @@
+{
+ "lines": {
+  "elijah_ship": {
+   "voice": "bm_fable",
+   "speed": 0.88,
+   "text": "Shipmates, have ye shipped in that ship?"
+  },
+  "elijah_that": {
+   "voice": "bm_fable",
+   "speed": 0.88,
+   "text": "Aye, the Pequod—that ship there.",
+   "say": "Aye, the Peequod. That ship there."
+  },
+  "elijah_feet": {
+   "voice": "bm_fable",
+   "speed": 0.88,
+   "text": "Then ye may go home to your supper on both your feet. Look well at 'em."
+  },
+  "elijah_souls": {
+   "voice": "bm_fable",
+   "speed": 0.88,
+   "text": "Anything down there about your souls?"
+  },
+  "elijah_fifth": {
+   "voice": "bm_fable",
+   "speed": 0.88,
+   "text": "Oh, perhaps you hav’n’t got any. No matter though, I know many chaps that hav’n’t got any,—good luck to ’em; and they are all the better off for it. A soul’s a sort of a fifth wheel to a wagon.",
+   "say": "Oh, perhaps you haven't got any. No matter though, I know many chaps that haven't got any, good luck to 'em; and they are all the better off for it. A soul's a sort of a fifth wheel to a wagon."
+  },
+  "elijah_thunder": {
+   "voice": "bm_fable",
+   "speed": 0.88,
+   "text": "Ye said true—ye hav’n’t seen Old Thunder yet, have ye?",
+   "say": "Ye said true. Ye haven't seen Old Thunder yet, have ye?"
+  },
+  "elijah_ahab": {
+   "voice": "bm_fable",
+   "speed": 0.88,
+   "text": "Captain Ahab.",
+   "say": "Captain Ayhab."
+  },
+  "elijah_name": {
+   "voice": "bm_fable",
+   "speed": 0.88,
+   "text": "Aye, among some of us old sailor chaps, he goes by that name."
+  },
+  "elijah_arm": {
+   "voice": "bm_fable",
+   "speed": 0.88,
+   "text": "Look ye; when Captain Ahab is all right, then this left arm of mine will be all right; not before.",
+   "say": "Look ye; when Captain Ayhab is all right, then this left arm of mine will be all right; not before."
+  },
+  "elijah_calabash": {
+   "voice": "bm_fable",
+   "speed": 0.88,
+   "text": "Nothing about the silver calabash he spat into? And nothing about his losing his leg last voyage, according to the prophecy."
+  },
+  "elijah_signed": {
+   "voice": "bm_fable",
+   "speed": 0.88,
+   "text": "Well, well, what’s signed, is signed; and what’s to be, will be; and then again, perhaps it won’t be, after all."
+  },
+  "elijah_elijah": {
+   "voice": "bm_fable",
+   "speed": 0.88,
+   "text": "Elijah."
+  },
+  "elijah_morning": {
+   "voice": "bm_fable",
+   "speed": 0.88,
+   "text": "Morning to ye, shipmates, morning; the ineffable heavens bless ye; I’m sorry I stopped ye."
+  },
+  "elijah_men": {
+   "voice": "bm_fable",
+   "speed": 0.88,
+   "text": "Did ye see anything looking like men going towards that ship a while ago?"
+  },
+  "elijah_dim": {
+   "voice": "bm_fable",
+   "speed": 0.88,
+   "text": "Very dim, very dim."
+  },
+  "elijah_find": {
+   "voice": "bm_fable",
+   "speed": 0.88,
+   "text": "See if you can find ’em now, will ye?"
+  },
+  "elijah_frost": {
+   "voice": "bm_fable",
+   "speed": 0.88,
+   "text": "Oh! I was going to warn ye against—but never mind, never mind—it’s all one, all in the family too;—sharp frost this morning, ain’t it?",
+   "say": "Oh! I was going to warn ye against... but never mind, never mind. It's all one, all in the family too. Sharp frost this morning, ain't it?"
+  },
+  "peleg_what": {
+   "voice": "am_fenrir",
+   "speed": 1.04,
+   "text": "Supposing it be the captain of the Pequod, what dost thou want of him?",
+   "say": "Supposing it be the captain of the Peequod, what dost thou want of him?"
+  },
+  "peleg_stove": {
+   "voice": "am_fenrir",
+   "speed": 1.04,
+   "text": "Thou wast, wast thou? I see thou art no Nantucketer—ever been in a stove boat?"
+  },
+  "peleg_nothing": {
+   "voice": "am_fenrir",
+   "speed": 1.04,
+   "text": "Dost know nothing at all about whaling, I dare say—eh?"
+  },
+  "peleg_merchant": {
+   "voice": "am_fenrir",
+   "speed": 1.04,
+   "text": "Merchant service be damned. Talk not that lingo to me. Dost see that leg?—I’ll take that leg away from thy stern, if ever thou talkest of the marchant service to me again."
+  },
+  "peleg_harpoon": {
+   "voice": "am_fenrir",
+   "speed": 1.04,
+   "text": "Now, art thou the man to pitch a harpoon down a live whale’s throat, and then jump after it? Answer, quick!"
+  },
+  "peleg_good": {
+   "voice": "am_fenrir",
+   "speed": 1.04,
+   "text": "Good again."
+  },
+  "peleg_lay": {
+   "voice": "am_fenrir",
+   "speed": 1.04,
+   "text": "Well, Captain Bildad, what d’ye say, what lay shall we give?",
+   "say": "Well, Captain Bildad, what d'ye say, what lay shall we give?"
+  },
+  "bildad_777": {
+   "voice": "bm_george",
+   "speed": 0.82,
+   "text": "Thou knowest best, the seven hundred and seventy-seventh wouldn’t be too much, would it?—‘where moth and rust do corrupt, but lay—’"
+  },
+  "peleg_blast": {
+   "voice": "am_fenrir",
+   "speed": 1.04,
+   "text": "Why, blast your eyes, Bildad!"
+  },
+  "bildad_treasure": {
+   "voice": "bm_george",
+   "speed": 0.82,
+   "text": "Seven hundred and seventy-seventh, for where your treasure is, there will your heart be also."
+  },
+  "peleg_300": {
+   "voice": "am_fenrir",
+   "speed": 1.04,
+   "text": "Do ye hear that, Bildad! The three hundredth lay, I say."
+  },
+  "bildad_widows": {
+   "voice": "bm_george",
+   "speed": 0.82,
+   "text": "Captain Peleg, thou hast a generous heart; but thou must consider the duty thou owest to the other owners of this ship—widows and orphans, many of them."
+  },
+  "peleg_conscience": {
+   "voice": "am_fenrir",
+   "speed": 1.04,
+   "text": "Thou Bildad! Blast ye, Captain Bildad, if I had followed thy advice in these matters, I would afore now had a conscience to lug about that would be heavy enough to founder the largest ship that ever sailed round Cape Horn."
+  },
+  "bildad_leaky": {
+   "voice": "bm_george",
+   "speed": 0.82,
+   "text": "Captain Peleg, thy conscience may be drawing ten inches of water, or ten fathoms, I can’t tell; but as thou art still an impenitent man, Captain Peleg, I greatly fear lest thy conscience be but a leaky one."
+  },
+  "peleg_pit": {
+   "voice": "am_fenrir",
+   "speed": 1.04,
+   "text": "Fiery pit! fiery pit! ye insult me, man; past all natural bearing, ye insult me."
+  },
+  "peleg_goat": {
+   "voice": "am_fenrir",
+   "speed": 1.04,
+   "text": "I’ll swallow a live goat with all his hair and horns on. Out of the cabin, ye canting, drab-coloured son of a wooden gun—a straight wake with ye!"
+  },
+  "peleg_squall": {
+   "voice": "am_fenrir",
+   "speed": 1.04,
+   "text": "The squall’s gone off to leeward, I think. Bildad, thou used to be good at sharpening a lance, mend that pen, will ye."
+  },
+  "bildad_content": {
+   "voice": "bm_george",
+   "speed": 0.82,
+   "text": "The seven hundred and seventy-seventh, and content with it. Peleg, I have waited thirty years to hear that said."
+  },
+  "peleg_sign": {
+   "voice": "am_fenrir",
+   "speed": 1.04,
+   "text": "Dost thou sign thy name or make thy mark?"
+  },
+  "bildad_duty": {
+   "voice": "bm_george",
+   "speed": 0.82,
+   "text": "I must do my duty by thee; I am part owner of this ship, and feel concerned for the souls of all its crew."
+  },
+  "bildad_tract": {
+   "voice": "bm_george",
+   "speed": 0.82,
+   "text": "There is a tract by thy hand. It is thine for the voyage. We should want it back."
+  },
+  "peleg_again": {
+   "voice": "am_fenrir",
+   "speed": 1.04,
+   "text": "Thy name is down, and the ink is dry. What more dost thou want of us?"
+  },
+  "peleg_three": {
+   "voice": "am_fenrir",
+   "speed": 1.04,
+   "text": "She sails for three years. Four, if the fish are shy. Look for her on Christmas."
+  },
+  "hussey_1": {
+   "voice": "bf_emma",
+   "speed": 1.12,
+   "text": "Clam or Cod?"
+  },
+  "scold_1": {
+   "voice": "bf_emma",
+   "speed": 1.12,
+   "text": "Get along with ye, or I’ll be combing ye!",
+   "effect": "far"
+  },
+  "scold_2": {
+   "voice": "bf_emma",
+   "speed": 1.12,
+   "text": "And that is my cow's own milk, I will thank ye, and if ye taste fish ye have fish in your mouth!",
+   "effect": "far"
+  },
+  "scold_3": {
+   "voice": "bf_emma",
+   "speed": 1.12,
+   "text": "Four years and a half! With only three barrels of ile!",
+   "say": "Four years and a half! With only three barrels of ile!",
+   "effect": "far"
+  },
+  "scold_4": {
+   "voice": "bf_emma",
+   "speed": 1.12,
+   "text": "There is somebody at the door. There is! Well, ask them, clam or cod?",
+   "effect": "far"
+  }
+ }
+}

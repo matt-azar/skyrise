@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 72efe21cdb465493731e39c9e41f254a as 611e4ba835134e6c8c7339194d3809e6
+
+[ext_resource type="Script" path="res://game/props/moby/town_snow.gd" id="ext_1"]
+
+[node name="MobyTownSnowStreet" type="StaticBody3D" unique_id=402146225]
+script = ExtResource("ext_1")

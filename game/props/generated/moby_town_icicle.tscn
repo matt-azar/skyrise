@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b4db356cfc12b2443bd6a18f08abb4d4 as e0e62e19d5f6dfc759cd453de7dacdd1
+
+[ext_resource type="Script" path="res://game/props/moby/town_icicle.gd" id="ext_1"]
+
+[node name="MobyTownIcicle" type="StaticBody3D" unique_id=47463644]
+script = ExtResource("ext_1")
