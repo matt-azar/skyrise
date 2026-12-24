@@ -33,7 +33,7 @@ func _ready() -> void:
 			_suggest(floor_id)
 		else:
 			await _record(floor_id)
-	get_tree().quit(1 if failed else 0)
+	_game.quit(1 if failed else 0)
 
 
 func _record(floor_id: String) -> void:

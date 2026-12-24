@@ -2,6 +2,8 @@
   "$schema": "../schema/floor.schema.json",
   "id": "security",
   "height": 3.75,
+  "light_detail": 0.7,
+  "faint_light": {"color": "#a9b0bf", "energy": 0.12},
   "rooms": [
     {"id": "t1_south", "rect": [-14.6, 1.3, 14.6, 15], "floor": "security_floor", "ceiling": "security_ceiling"},
     {"id": "t1_north", "rect": [-14.6, -15, 14.6, -1.6], "floor": "security_floor", "ceiling": "security_ceiling"},

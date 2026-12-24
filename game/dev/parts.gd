@@ -40,7 +40,7 @@ func _ready() -> void:
 			if station != null:
 				camera.global_transform = station.view.global_transform
 			print(await _parts(game.floors.floor_root, point))
-	get_tree().quit()
+	game.quit()
 
 
 func _parts(root: Node3D, point: Array) -> String:
