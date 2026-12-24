@@ -104,6 +104,7 @@ art/textures/office80_archive/,Boxes and ledgers drawn by tools/office80/archive
 art/textures/office80_posters/,"Posters, a wall calendar and desk photos drawn by tools/assets/office80_posters.py",Made for Skyrise,Skyrise,Own work
 art/sounds/switch.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/tile.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/textures/arcade_art/,"Posters, box art, cartridge labels and marquees for invented games, painted by tools/arcade/art.py",Made for Skyrise,Skyrise,Own work
 art/textures/arcade_carpet/,Arcade carpet drawn by tools/arcade/carpet.py,Made for Skyrise,Skyrise,Own work
 art/textures/carpet/,Carpet012,https://ambientcg.com/view?id=Carpet012,Lennart Demes,CC0
 art/textures/ceiling/,OfficeCeiling001,https://ambientcg.com/view?id=OfficeCeiling001,Lennart Demes,CC0
@@ -683,3 +684,34 @@ art/textures/bowling/,"Bowling posters, photographs and labels made by tools/flo
 art/textures/bowling_carpet/,Bowling alley carpets drawn by tools/floors/bowling_carpet.py,Made for Skyrise,Skyrise,Own work
 art/sounds/bowling_*.ogg,All other bowling sounds made by tools/audio/bowling_*.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_bowling_*.ogg,All other bowling loops made by tools/audio/bowling_*.py,Made for Skyrise,Skyrise,Own work
+art/textures/museum_prints/hall.webp (elephant),"An Elephant with Howdah (c. 1485), Cleveland Museum of Art",https://clevelandart.org/art/1927.199,"Martin Schongauer (German, c. 1450–1491)",CC0
+art/textures/museum_prints/hall.webp (rhinoceros),"The Rhinoceros (1515), Cleveland Museum of Art",https://clevelandart.org/art/1993.9,"Albrecht Dürer (German, 1471–1528)",CC0
+art/textures/museum_prints/hall.webp (deer),"Cervus Virginianus (1848), Art Institute of Chicago",https://www.artic.edu/artworks/104328,"John Woodhouse Audubon, American, 1812-1862",CC0 (public domain)
+art/textures/museum_prints/hall.webp (north_sky),"Celestial Map of the Northern Sky with the Twelve Zodiac Signs (1515), Art Institute of Chicago",https://www.artic.edu/artworks/106550,"Albrecht Dürer, German, 1471-1528",CC0 (public domain)
+art/textures/museum_prints/hall.webp (south_sky),"Celestial Map of the Southern Sky (Imagines coeli meridionales) (1515), Art Institute of Chicago",https://www.artic.edu/artworks/106549,"Albrecht Dürer, German, 1471-1528",CC0 (public domain)
+art/textures/museum_prints/hall.webp (world),"Map of the World (1889), Art Institute of Chicago",https://www.artic.edu/artworks/152509,"Unknown Artist (English, 19th century), after John Paul Cimerlin (Italian, active c. 1566)",CC0 (public domain)
+art/textures/museum_prints/hall.webp (winds),"Map of the World: Tradewinds (1511, reprinted 1889), Art Institute of Chicago",https://www.artic.edu/artworks/31867,"Unknown Artist (English, 19th century), published by Bernardi Sylvani (Italian, active 1511)",CC0 (public domain)
+art/textures/museum_prints/hall.webp (rose),"The Roses: China or Bengal Rose (1817–24), Cleveland Museum of Art",https://clevelandart.org/art/1943.138,"Henri Joseph Redouté (French, 1766–1853); Bessin (French); Pierre-Joseph Redouté",CC0
+art/textures/museum_prints/wildlife.webp (antelopes),"Kunstformen der Natur (1904), page image 494",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/museum_prints/wildlife.webp (bats),"Kunstformen der Natur (1904), page image 330",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/museum_prints/wildlife.webp (duck),"Harlequin Duck (1826/39), Art Institute of Chicago",https://www.artic.edu/artworks/183041,"Robert Havell (English, 1793-1878), after John James Audubon (American, 1785-1851)",CC0 (public domain)
+art/textures/museum_prints/wildlife.webp (hummingbirds),"Kunstformen der Natur (1904), page image 490",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/museum_prints/wildlife.webp (jay),"Florida Jay (1830), Art Institute of Chicago",https://www.artic.edu/artworks/18878,"Robert Havell (English, 1793-1878), after John James Laforest Audubon (American, 1785-1851)",CC0 (public domain)
+art/textures/museum_prints/wildlife.webp (pepper),"Histoire générale des insects de Suriname et de toute l'Europe:  Vol I, No. 55 - Poivre d'inde (1771), Cleveland Museum of Art",https://clevelandart.org/art/1955.320,"Maria Sibylla Merian (German, active Netherlands, 1647–1717)",CC0
+art/textures/museum_prints/wildlife.webp (insects),"Muscarum Scarabeorum, vermiumque Variae Figure & Formae: A Moth, Three Butterflies and Two Beetles (1646), Cleveland Museum of Art",https://clevelandart.org/art/2006.120,"Wenceslaus Hollar (Bohemian, 1607–1677)",CC0
+art/textures/museum_prints/wildlife.webp (bindweed),"Convolvulus and Metamorphosis of the Convolvulus Hawk Moth (c. 1670–90), Cleveland Museum of Art",https://clevelandart.org/art/2019.9,"Maria Sibylla Merian (German, active Netherlands, 1647–1717)",CC0
+art/textures/museum_prints/wildlife.webp (radiolaria),"Kunstformen der Natur (1904), page image 14",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/museum_prints/earth.webp (crystal),"British Mineralogy, volume 2 (1806), page image 81",https://archive.org/details/britishmineralog02sowe,James Sowerby,"Public domain (published about 1806, author died 1822)"
+art/textures/museum_prints/earth.webp (coal),"Geology and Mineralogy, volume 2 (1837), page image 288",https://archive.org/details/geologymineralog02buckuoft,William Buckland,"Public domain (published 1837, author died 1856)"
+art/textures/museum_prints/earth.webp (calcite),"British Mineralogy, volume 2 (1806), page image 195",https://archive.org/details/britishmineralog02sowe,James Sowerby,"Public domain (published about 1806, author died 1822)"
+art/textures/museum_prints/earth.webp (vesuvius),"Eruption of Mount Vesuvius in 1769 (1808), Cleveland Museum of Art",https://clevelandart.org/art/1959.294,"Thomas Sutherland (British, 1785–1838); Berardo Galiani (Italian, 1724–1774); Robert John Thornton (British, 1768–1837)",CC0
+art/textures/museum_prints/earth.webp (ammonites),"Kunstformen der Natur (1904), page image 212",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/museum_prints/earth.webp (trilobites),"Kunstformen der Natur (1904), page image 226",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/museum_prints/earth.webp (plesiosaur),"Geology and Mineralogy, volume 2 (1837), page image 162",https://archive.org/details/geologymineralog02buckuoft,William Buckland,"Public domain (published 1837, author died 1856)"
+art/textures/museum_prints/earth.webp (sea_lily),"Geology and Mineralogy, volume 2 (1837), page image 258",https://archive.org/details/geologymineralog02buckuoft,William Buckland,"Public domain (published 1837, author died 1856)"
+art/textures/museum_prints/earth.webp (shell),"Shells:  Mitra papalis L (c. 1640s), Cleveland Museum of Art",https://clevelandart.org/art/1991.219,"Wenceslaus Hollar (Bohemian, 1607–1677)",CC0
+art/textures/museum_prints/posters.webp (whales),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
+art/textures/museum_prints/posters.webp (ferns),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
+art/textures/museum_prints/posters.webp (ice),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
+art/textures/museum_prints/posters.webp (beetles),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
+art/textures/museum_prints/posters.webp (comet),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
