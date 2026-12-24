@@ -6,7 +6,7 @@
 [resource]
 resource_name = "lab_concrete"
 albedo_texture = ExtResource("1")
-albedo_color = Color(0.84, 0.8, 0.72, 1)
+albedo_color = Color(0.8, 0.81, 0.78, 1)
 normal_enabled = true
 normal_texture = ExtResource("2")
 normal_scale = 0.4
