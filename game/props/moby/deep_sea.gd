@@ -108,7 +108,7 @@ func _make_weeds() -> void:
 			for i: int in 6:
 				var at := spot + Vector3(dice.randf_range(-1, 1), 0, dice.randf_range(-1, 1)) * 0.75
 				at.x = clampf(at.x, -19.6, 19.6)
-				at.z = minf(at.z, 14.6)
+				at.z = clampf(at.z, 2.0 if at.x < 8.0 else -4.2, 14.4) # Leaves mustn't reach through into the rooms behind
 				var tall := dice.randf_range(0.6, 1.75)
 				places.append(Transform3D(Basis(Vector3.UP, dice.randf() * TAU).scaled(Vector3(1.1, tall, 1.1)), at))
 				luck.append(Color(9, 0, 0, 0))
