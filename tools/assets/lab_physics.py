@@ -77,7 +77,7 @@ def dials():
     dial("volts", "D.C. VOLTS", "SUPPLY", n(0, 50, 100, 150), 5, spots[9], dark=True)
     dial("amps", "AMPERES", "FIELD", n(0, 5, 10, 15, 20), 1, spots[10], dark=True)
     # A clock with 24 hours, for the racks
-    dial("hours", "HOURS", "RUN SINCE 1951", n(0, 2, 4, 6, 8), 0.5, spots[11], dark=True)
+    dial("hours", "HOURS", "ELAPSED", n(0, 2, 4, 6, 8), 0.5, spots[11], dark=True)
 
 
 # --- The periodic table, as of 1962
@@ -102,7 +102,7 @@ def periodic():
     p = new(1280, 800, "#ded6bd")
     d = ImageDraw.Draw(p)
     text(d, 640, 30, "PERIODIC CHART OF THE ELEMENTS", "sign", 34)
-    text(d, 640, 62, "Annex Print Shop, 1962.  103 elements.  Corrections in pencil, please.", "sign_light", 17)
+    text(d, 640, 62, "Revised January 1962.  103 elements.", "sign_light", 17)
     w = 68.5
     tint = {0: "#d9a58c", 1: "#e0c48f", 17: "#b9bfcb", 16: "#c9cf9c"}
     for item in TABLE:
@@ -116,8 +116,6 @@ def periodic():
         text(d, x + 5, y + 4, str(n), "sign_light", 13, anchor="la")
         text(d, x + w / 2 - 1, y + 36, symbol, "sign", 29)
         text(d, x + w / 2 - 1, y + 57, weight, "sign_light", 11)
-    text(d, 23 + 6.9 * w, 86 + 1.0 * w, "Lightest at the top.\nHeaviest at the bottom.\nNo exceptions have been found.", "serif_italic", 21, "#4a463c")
-    d.line([(23 + 4.7 * w) * S, (86 + 1.26 * w) * S, (23 + 9.1 * w) * S, (86 + 1.26 * w + 2) * S], fill="#3a4a8a", width=2 * S) # Somebody has crossed out the last line.
     put("periodic", p, 0, 0)
 
 
@@ -145,7 +143,7 @@ def signs():
         d.line([128 * S, 145 * S, x * S, y * S], fill=MAGENTA, width=11 * S)
         l, r = math.radians(a + 90), math.radians(a)
         d.polygon([((x + 16 * math.cos(l)) * S, (y + 16 * math.sin(l)) * S), ((x - 16 * math.cos(l)) * S, (y - 16 * math.sin(l)) * S), ((x + 24 * math.cos(r)) * S, (y + 24 * math.sin(r)) * S)], fill=MAGENTA)
-    text(d, 128, 256, "DOWN\nMAY VARY", "sign", 33, MAGENTA); put("down", p, 256, 800)
+    text(d, 128, 256, "OBJECTS\nMAY MOVE", "sign", 33, MAGENTA); put("down", p, 256, 800)
     p = new(256, 320, YELLOW); d = ImageDraw.Draw(p); border(d, 256, 320, MAGENTA)
     text(d, 128, 45, "CAUTION", "sign", 42, MAGENTA)
     d.polygon([(x * S, y * S) for x, y in ((142, 72), (88, 150), (124, 150), (108, 212), (170, 128), (132, 128), (156, 72))], fill=MAGENTA)
@@ -155,14 +153,14 @@ def signs():
     d.arc([70 * S, 82 * S, 186 * S, 198 * S], 150, 60, fill=MAGENTA, width=11 * S)
     d.polygon([(x * S, y * S) for x, y in ((170, 206), (133, 194), (166, 168))], fill=MAGENTA)
     d.rounded_rectangle([104 * S, 116 * S, 152 * S, 164 * S], 8 * S, fill=MAGENTA)
-    text(d, 128, 256, "ARM\nSWINGS", "sign", 33, MAGENTA); put("arm", p, 768, 800)
-    for name, words, small, at in (("wall", "WALL", "SOMETIMES FLOOR", (0, 1120)), ("ceiling", "CEILING", "SOMETIMES FLOOR", (0, 1248)), ("floor", "FLOOR", "USUALLY", (512, 1120))):
+    text(d, 128, 256, "ROTATING\nARM", "sign", 33, MAGENTA); put("arm", p, 768, 800)
+    for name, words, small, at in (("wall", "EAST WALL", "KEEP CLEAR WHEN THE FIELD IS ON", (0, 1120)),):
         p = new(512, 128, IVORY); d = ImageDraw.Draw(p); border(d, 512, 128, INK, 6, 3)
         text(d, 256, 48, words, "sign", 58); text(d, 256, 98, small, "sign_light", 24); put(name, p, *at)
-    # What a guest can expect of the centrifuge
+    # The effects of the centrifuge
     p = new(384, 320, IVORY); d = ImageDraw.Draw(p); border(d, 384, 320, INK, 6, 3)
-    text(d, 192, 34, "WHAT TO EXPECT", "sign", 29)
-    for i, (g, words) in enumerate((("1", "This. You are doing it now."), ("2", "Your hat is heavy."), ("3", "Your arms are heavy."), ("4", "The edges go gray."), ("5", "Your hat is very heavy."))):
+    text(d, 192, 34, "EFFECTS OF G", "sign", 29)
+    for i, (g, words) in enumerate((("1", "Normal weight"), ("2", "Hands and feet feel heavy"), ("3", "Difficult to lift the arms"), ("4", "Loss of side vision"), ("5", "Difficult to breathe"))):
         text(d, 54, 88 + i * 45, g + " G", "sign", 29, MAGENTA if i == 4 else INK); text(d, 100, 88 + i * 45, words, "sign_light", 22, anchor="lm")
     put("expect", p, 512, 1248)
 
@@ -184,7 +182,7 @@ def charts():
         text(d, x0 + i * w / 5, y0 + h + 13, words, "typed", 12)
     for i in range(6):
         text(d, x0 - 18, y0 + h - i * h / 5, str(i * 20), "typed", 13)
-    text(d, 208, 305, "WEIGHT", "typed", 15); text(d, 208, 14, "SETTING AT WHICH IT STOPS FALLING", "typed", 14)
+    text(d, 208, 305, "MASS", "typed", 15); text(d, 208, 14, "SETTING FOR ZERO WEIGHT", "typed", 14)
     put("chart", p, 896, 1248)
     p = new(512, 256, "#101213"); d = ImageDraw.Draw(p) # Behind the tunnel's smoke
     for i in range(33):
@@ -264,7 +262,7 @@ def scale(d, y, up, decades, ink="#23211d", back=False):
 
 def rule():
     white = "#efeadb"
-    p = new(2048, 60, white); d = ImageDraw.Draw(p); scale(d, 60, True, 2); text(d, 26, 40, "A", "sign", 24); text(d, 1024, 11, "ANNEX STANDARD.  LOANED TO DR. L. VAIL.  LOANED MEANS LOANED.", "sign_light", 13); put("rule_top", p, 0, 1808)
+    p = new(2048, 60, white); d = ImageDraw.Draw(p); scale(d, 60, True, 2); text(d, 26, 40, "A", "sign", 24); text(d, 1024, 11, "ISSUED TO DR. L. VAIL, PHYSICS", "sign_light", 13); put("rule_top", p, 0, 1808)
     p = new(2048, 100, white); d = ImageDraw.Draw(p); scale(d, 0, False, 2); scale(d, 100, True, 1); text(d, 26, 22, "B", "sign", 24); text(d, 26, 78, "C", "sign", 24); put("rule_slide", p, 0, 1868)
     p = new(2048, 60, white); d = ImageDraw.Draw(p); scale(d, 0, False, 1); text(d, 26, 22, "D", "sign", 24); put("rule_bottom", p, 0, 1968)
 
@@ -285,15 +283,14 @@ def chalk():
         points = [(x + dice.uniform(-0.6, 0.6), y + dice.uniform(-0.6, 0.6)) for x, y in points]
         d.line([(x * k, y * k) for x, y in points], fill=fill, width=int(wide * k), joint="curve")
 
-    say(24, 44, "Weight is a suggestion.", 38)
-    line([(24, 54), (150, 51), (292, 55)])
-    say(28, 98, "W = m g      until setting S", 29)
-    say(28, 134, "S = 14 log m + 56   (kg)", 29)
-    say(28, 172, "past S + 1.5:   down = east", 27)
-    say(28, 208, "past S + 11:    down = up", 27)
-    say(28, 262, "why east?", 36); say(170, 262, "the elevator is that way?  no.", 23, 170)
-    say(170, 288, "the ocean?  no.", 23, 170)
-    say(28, 326, "a = w w r     5.5 G = 49 rpm", 26, 195)
+    say(24, 44, "Sample 9, zero weight", 36)
+    line([(24, 54), (150, 51), (270, 55)])
+    say(28, 98, "S = setting,  m = mass in kg", 29)
+    say(28, 134, "S = 14 log m + 56", 29)
+    say(28, 172, "above S + 1.5:   force is east", 27)
+    say(28, 208, "above S + 9.5:   force is up", 27)
+    say(28, 262, "Centrifuge:  a = w w r,  r = 2.0 m", 25, 195)
+    say(28, 298, "5.5 G at 49 rpm", 25, 195)
     # The straight line and the mug
     def cross(m, s): return 455 + (math.log10(m) + 3) * 58, 262 - s * 2.45
 
@@ -303,12 +300,12 @@ def chalk():
     for x, y in (cross(m, 14 * math.log10(m) + 56) for m in (0.001, 0.0027, 0.15, 0.6, 2.3, 5, 30)):
         line([(x - 5, y - 5), (x + 5, y + 5)], 2.4, 245); line([(x - 5, y + 5), (x + 5, y - 5)], 2.4, 245)
     line([(mug[0] + 9 * math.cos(a / 10 * math.tau), mug[1] + 9 * math.sin(a / 10 * math.tau)) for a in range(12)], 2.2)
-    say(mug[0] - 88, mug[1] - 8, "MUG??", 27, 245)
+    say(mug[0] - 88, mug[1] - 8, "mug, 71", 27, 245)
     say(690, 284, "log m", 23); say(404, 30, "S", 25)
-    # The craft, from the side, and the only question
+    # The craft, from the side
     line([(470, 316), (510, 303), (560, 298), (610, 303), (650, 316), (600, 325), (560, 327), (516, 325), (470, 316)], 2.2)
     line([(530, 299), (540, 288), (560, 284), (580, 288), (590, 299)], 2.2)
-    say(662, 318, "11 tons,", 20, 185); say(662, 338, "mornings.", 20, 185)
+    say(662, 322, "31 ft 6 in", 22, 185)
     p = p.resize((w, h), Image.LANCZOS)
     a = np.asarray(p).astype(float)
     grain = dice.uniform(0.35, 1.15, a.shape)

@@ -20,7 +20,7 @@ const EYE := Vector3(0, 0.21, 0.24) # From the trunnions.
 const MOST := 5.5 # G
 const CREEP := 0.8
 const LAMPS := 7
-const LINES: Array[Array] = [[1.95, "two"], [2.95, "three"], [3.95, "four"], [5.4, "five"]]
+const LINES: Array[Array] = [[3.95, "four"], [5.4, "five"]]
 const STAMP_FROM := 2.95
 
 ## How far the lever is pushed, 0 to 1.
@@ -114,7 +114,7 @@ func _fit_out() -> void:
 	_g_needle = LabPhysicsKit.dial(self, "g", 0.125, Vector3(0, 0.02, 0), board, true)
 	_speed_needle = LabPhysicsKit.dial(self, "rpm", 0.072, Vector3(-0.235, 0.05, 0), board, true)
 	_amp_needle = LabPhysicsKit.dial(self, "amps", 0.072, Vector3(0.235, 0.05, 0), board, true)
-	LabPhysicsKit.label(self, "PRESS WHEN YOU SEE A LAMP", 0.017, Vector3(0, -0.195, 0.004), board, Color("e9e4d2"))
+	LabPhysicsKit.label(self, "PRESS WHEN A LAMP LIGHTS", 0.017, Vector3(0, -0.195, 0.004), board, Color("e9e4d2"))
 	var button := cylinder(0.022, 0.02, Vector3(0, -0.235, 0.008), "#e0b01c r0.35", board)
 	button.rotation.x = PI / 2.0
 	for i: int in LAMPS: # From edge to edge of what a rider can see.
@@ -244,7 +244,7 @@ func _get_in() -> void:
 	_wind.play()
 	_breath.play()
 	_voice.speak("lab_physics/seat")
-	seat.say_hint("[W] [S]  Heavier, lighter      [Space]  I see a lamp      Mouse  Look      [Esc]  Get out")
+	seat.say_hint("[W] [S]  Faster, slower      [Space]  Report a lamp      Mouse  Look      [Esc]  Get out")
 	_wake()
 
 
@@ -252,9 +252,9 @@ func _get_out() -> void:
 	if _peak > 1.5:
 		rides += 1
 		best = maxf(best, _peak)
-		var line := "%.1f G." % _peak
+		var line := "Maximum: %.1f G." % _peak
 		if lamps_lit > 0:
-			line += " %d of %d lamps seen." % [lamps_seen, lamps_lit]
+			line += " Lamps reported: %d of %d." % [lamps_seen, lamps_lit]
 		Captions.say(self, line, 4.0)
 	elif _voice.is_speaking():
 		_voice.quiet()

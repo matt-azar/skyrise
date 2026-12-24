@@ -112,7 +112,7 @@ func _speak() -> void:
 		return
 	_spoken = id
 	if not id.is_empty():
-		Captions.say(self, "Setting %d. The %s hangs still." % [roundi(_cell.power), String(LabPhysicsCell.THINGS[id][0]).trim_prefix("Dr. Vail's ").to_lower()], 3.0)
+		Captions.say(self, "Setting %d. The %s is weightless." % [roundi(_cell.power), String(LabPhysicsCell.THINGS[id][0]).trim_prefix("Dr. Vail's ").to_lower()], 3.0)
 
 
 func _show() -> void:

@@ -1,5 +1,5 @@
 extends Prop
-## Dr. Vail's desk: a lamp, two drawers and a dictating machine with three belts.
+## Dr. Vail's desk: a lamp, two drawers and a dictating machine with two belts.
 
 const LAMP := Vector3(-0.6, 0.76, -0.2)
 const MACHINE := Vector3(0.5, 0.76, -0.12)
@@ -41,7 +41,7 @@ func _ready() -> void:
 		if _voice.is_speaking():
 			_voice.quiet()
 			return
-		heard = heard % 3 + 1
+		heard = heard % 2 + 1
 		_voice.speak("lab_physics/tape_%d" % heard))
 	player_of.name = "Dictation"
 	_show()
@@ -74,7 +74,7 @@ func _slide(which: int, now: bool) -> void:
 	sound("lab_physics_slide", _drawers[which].position, -6.0, 0.7)
 	create_tween().tween_property(_drawers[which], ^"position:z", 0.3 if now else 0.0, 0.4).set_trans(Tween.TRANS_SINE)
 	if now:
-		Captions.say(self, ["Pencils, all sharpened. A box marked THE GOOD CHALK.", "A teaspoon, a clean collar, and a mug with a chip in it. It is on the line."][which])
+		Captions.say(self, ["The drawer holds pencils and a box of chalk.", "The drawer holds a second coffee mug and a teaspoon."][which])
 
 
 func _process(delta: float) -> void:
