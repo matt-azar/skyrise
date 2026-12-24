@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bofkva5mkq0bx"
-path="res://.godot/imported/marble_bouquet.webp-a979afd471513c259f2ebb90cf811cd9.ctex"
+path.s3tc="res://.godot/imported/marble_bouquet.webp-a979afd471513c259f2ebb90cf811cd9.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/bindery/marble_bouquet.webp"
-dest_files=["res://.godot/imported/marble_bouquet.webp-a979afd471513c259f2ebb90cf811cd9.ctex"]
+dest_files=["res://.godot/imported/marble_bouquet.webp-a979afd471513c259f2ebb90cf811cd9.s3tc.ctex"]
 
 [params]
 

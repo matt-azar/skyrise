@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxrqi7cmdrxju"
-path="res://.godot/imported/cat.webp-ed527095413842b82da62c733d5a8d53.ctex"
+path.s3tc="res://.godot/imported/cat.webp-ed527095413842b82da62c733d5a8d53.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/bindery/ornaments/cat.webp"
-dest_files=["res://.godot/imported/cat.webp-ed527095413842b82da62c733d5a8d53.ctex"]
+dest_files=["res://.godot/imported/cat.webp-ed527095413842b82da62c733d5a8d53.s3tc.ctex"]
 
 [params]
 

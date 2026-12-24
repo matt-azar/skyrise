@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://e3wcrna5l5gm"
-path="res://.godot/imported/marble_garnet.webp-a536c26b8850420ecdc23eb4c38eb84e.ctex"
+path.s3tc="res://.godot/imported/marble_garnet.webp-a536c26b8850420ecdc23eb4c38eb84e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/bindery/marble_garnet.webp"
-dest_files=["res://.godot/imported/marble_garnet.webp-a536c26b8850420ecdc23eb4c38eb84e.ctex"]
+dest_files=["res://.godot/imported/marble_garnet.webp-a536c26b8850420ecdc23eb4c38eb84e.s3tc.ctex"]
 
 [params]
 

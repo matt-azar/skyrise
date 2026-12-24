@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://40cm6erst8bx"
-path="res://.godot/imported/crow.webp-e386326e8cd7f763415872f29b03aab4.ctex"
+path.s3tc="res://.godot/imported/crow.webp-e386326e8cd7f763415872f29b03aab4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/bindery/ornaments/crow.webp"
-dest_files=["res://.godot/imported/crow.webp-e386326e8cd7f763415872f29b03aab4.ctex"]
+dest_files=["res://.godot/imported/crow.webp-e386326e8cd7f763415872f29b03aab4.s3tc.ctex"]
 
 [params]
 

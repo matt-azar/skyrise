@@ -91,13 +91,23 @@ func test_lib_bindery_a_book_from_first_word_to_shelf() -> void:
 	await round_trip()
 	check(shelf.is_home("own_1") and shelf.handle_of("own_1") != null, "the book was lost")
 	await stand(shelf, shelf.to_local(shelf.place_of("own_1")) * Vector3(1, 0, 1) + Vector3(0, 0, 0.9))
-	await use(shelf.handle_of("own_1"), "the player's book on its shelf")
+	var hold := shelf.handle_of("own_1")
+	await look_at_point(hold.global_position)
+	var eye := game.player.camera.global_position
+	var ray := PhysicsRayQueryParameters3D.create(eye, eye - game.player.camera.global_basis.z * 2.2)
+	ray.collide_with_areas = true
+	print("DEBUG ", shelf.name, " ", shelf.case_id, " ", hold.global_position, " ", eye, " ", game.player.get_world_3d().direct_space_state.intersect_ray(ray), " ", game.player.camera.global_basis.z)
+	await use(hold, "the player's book on its shelf")
 	check(Hands.has(library, "book:own_1"), "cannot take the book down")
 	var reader := LibReader.open(game.player, "own_1")
 	await settle()
-	if reader != null:
-		reader.queue_free()
-	await settle()
+	check(reader != null and LibReader.is_open(library), "the book will not open")
+	var words := ""
+	for page: int in range(reader.book.first_page(), reader.book.last_page() + 1):
+		words += reader.book.text_on(page).replace("\n", " ")
+	check("nobody was there" in words and "left alone" in words, "not the player's words: " + words.left(80))
+	reader.close()
+	await wait_until(func() -> bool: return not LibReader.is_open(library), 3.0, "the book to close")
 
 
 func test_lib_bindery_every_step_waits_for_the_binder() -> void:

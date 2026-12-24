@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ga8m37pu14of"
-path="res://.godot/imported/marble_fancy.webp-23e78867e6f64f2f318aa7ce00ee41a6.ctex"
+path.s3tc="res://.godot/imported/marble_fancy.webp-23e78867e6f64f2f318aa7ce00ee41a6.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/bindery/marble_fancy.webp"
-dest_files=["res://.godot/imported/marble_fancy.webp-23e78867e6f64f2f318aa7ce00ee41a6.ctex"]
+dest_files=["res://.godot/imported/marble_fancy.webp-23e78867e6f64f2f318aa7ce00ee41a6.s3tc.ctex"]
 
 [params]
 

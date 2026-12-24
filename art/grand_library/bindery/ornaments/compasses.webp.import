@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://csyn61tk1jel1"
-path="res://.godot/imported/compasses.webp-82bff857bd1da3999df17bac196beaee.ctex"
+path.s3tc="res://.godot/imported/compasses.webp-82bff857bd1da3999df17bac196beaee.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/bindery/ornaments/compasses.webp"
-dest_files=["res://.godot/imported/compasses.webp-82bff857bd1da3999df17bac196beaee.ctex"]
+dest_files=["res://.godot/imported/compasses.webp-82bff857bd1da3999df17bac196beaee.s3tc.ctex"]
 
 [params]
 

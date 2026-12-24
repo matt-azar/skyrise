@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://u6ismo5v1on6"
-path="res://.godot/imported/print_printers.webp-fe6a046fff9e532188cb8e6cc85091a4.ctex"
+path.s3tc="res://.godot/imported/print_printers.webp-fe6a046fff9e532188cb8e6cc85091a4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/bindery/print_printers.webp"
-dest_files=["res://.godot/imported/print_printers.webp-fe6a046fff9e532188cb8e6cc85091a4.ctex"]
+dest_files=["res://.godot/imported/print_printers.webp-fe6a046fff9e532188cb8e6cc85091a4.s3tc.ctex"]
 
 [params]
 

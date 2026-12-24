@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1qk4isp8nlfi"
-path="res://.godot/imported/olive.webp-20cc3df045858106e68f2d5a16a4870f.ctex"
+path.s3tc="res://.godot/imported/olive.webp-20cc3df045858106e68f2d5a16a4870f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/bindery/ornaments/olive.webp"
-dest_files=["res://.godot/imported/olive.webp-20cc3df045858106e68f2d5a16a4870f.ctex"]
+dest_files=["res://.godot/imported/olive.webp-20cc3df045858106e68f2d5a16a4870f.s3tc.ctex"]
 
 [params]
 

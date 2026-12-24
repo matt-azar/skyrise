@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://nlpn6xbjohed"
-path="res://.godot/imported/time.webp-087b2e99521321358e65a95d74699027.ctex"
+path.s3tc="res://.godot/imported/time.webp-087b2e99521321358e65a95d74699027.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/bindery/ornaments/time.webp"
-dest_files=["res://.godot/imported/time.webp-087b2e99521321358e65a95d74699027.ctex"]
+dest_files=["res://.godot/imported/time.webp-087b2e99521321358e65a95d74699027.s3tc.ctex"]
 
 [params]
 

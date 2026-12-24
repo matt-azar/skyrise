@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://un3ugy4t2n8x"
-path="res://.godot/imported/caxton.webp-7e57f36eb2f7cc5c27780eb7b0bd52ea.ctex"
+path.s3tc="res://.godot/imported/caxton.webp-7e57f36eb2f7cc5c27780eb7b0bd52ea.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/bindery/ornaments/caxton.webp"
-dest_files=["res://.godot/imported/caxton.webp-7e57f36eb2f7cc5c27780eb7b0bd52ea.ctex"]
+dest_files=["res://.godot/imported/caxton.webp-7e57f36eb2f7cc5c27780eb7b0bd52ea.s3tc.ctex"]
 
 [params]
 

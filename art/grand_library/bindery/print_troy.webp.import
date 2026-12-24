@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cs0x1ejs8h8av"
-path="res://.godot/imported/print_troy.webp-6a911383f9ed64737fd065855d9e642a.ctex"
+path.s3tc="res://.godot/imported/print_troy.webp-6a911383f9ed64737fd065855d9e642a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/bindery/print_troy.webp"
-dest_files=["res://.godot/imported/print_troy.webp-6a911383f9ed64737fd065855d9e642a.ctex"]
+dest_files=["res://.godot/imported/print_troy.webp-6a911383f9ed64737fd065855d9e642a.s3tc.ctex"]
 
 [params]
 

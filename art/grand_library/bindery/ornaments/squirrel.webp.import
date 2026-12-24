@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c16e577xjcnax"
-path="res://.godot/imported/squirrel.webp-9373bce368e74ae7d8b40f50ce90a449.ctex"
+path.s3tc="res://.godot/imported/squirrel.webp-9373bce368e74ae7d8b40f50ce90a449.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/bindery/ornaments/squirrel.webp"
-dest_files=["res://.godot/imported/squirrel.webp-9373bce368e74ae7d8b40f50ce90a449.ctex"]
+dest_files=["res://.godot/imported/squirrel.webp-9373bce368e74ae7d8b40f50ce90a449.s3tc.ctex"]
 
 [params]
 

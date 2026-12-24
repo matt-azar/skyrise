@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dehp2gcrkvj5o"
-path="res://.godot/imported/angler.webp-7154170197aa03df6c73aa1d3f3a9752.ctex"
+path.s3tc="res://.godot/imported/angler.webp-7154170197aa03df6c73aa1d3f3a9752.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/bindery/ornaments/angler.webp"
-dest_files=["res://.godot/imported/angler.webp-7154170197aa03df6c73aa1d3f3a9752.ctex"]
+dest_files=["res://.godot/imported/angler.webp-7154170197aa03df6c73aa1d3f3a9752.s3tc.ctex"]
 
 [params]
 
