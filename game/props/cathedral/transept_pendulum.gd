@@ -157,12 +157,12 @@ func set_fast(now: bool) -> void:
 	fast = now
 	sound("cathedral_transept_tie", _lever.position, -8.0, 0.7)
 	_show_lever()
-	Captions.say(self, "An hour goes by in a minute." if fast else "It keeps true time. A pin falls every half hour.", 4.0)
+	Captions.say(self, "An hour passes in a minute." if fast else "The pendulum keeps true time. A pin falls every half hour.", 4.0)
 
 
 func _show_lever() -> void:
 	_lever.rotation.z = 0.5 if fast else -0.5
-	(get_node(^"Lever") as Interactable).prompt = "Set the ring to true time" if fast else "Let an hour go by in a minute"
+	(get_node(^"Lever") as Interactable).prompt = "Set the ring to true time" if fast else "Speed up time"
 
 
 func _take() -> void:
@@ -189,7 +189,7 @@ func _let_go() -> void:
 		_bob.basis = Basis.IDENTITY
 		return
 	release(false)
-	Captions.say(self, "You let it go by hand. It wanders, just a little, in a long thin loop.", 5.0)
+	Captions.say(self, "Letting go by hand gave it a push. It swings in a narrow oval.", 5.0)
 
 
 func _show_hint() -> void:

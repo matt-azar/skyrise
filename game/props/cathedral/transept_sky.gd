@@ -62,19 +62,19 @@ static func moon_words(at: float) -> String:
 	var days := age(at)
 	var words := "New moon"
 	if days > 1.0 and days < 6.4:
-		words = "A thin moon, growing"
+		words = "Waxing crescent moon"
 	elif days >= 6.4 and days < 8.4:
-		words = "Half a moon, growing"
+		words = "First quarter moon"
 	elif days >= 8.4 and days < 13.8:
-		words = "Most of a moon, growing"
+		words = "Waxing gibbous moon"
 	elif days >= 13.8 and days < 15.8:
 		words = "Full moon"
 	elif days >= 15.8 and days < 21.1:
-		words = "Most of a moon, going"
+		words = "Waning gibbous moon"
 	elif days >= 21.1 and days < 23.1:
-		words = "Half a moon, going"
+		words = "Last quarter moon"
 	elif days >= 23.1 and days < 28.5:
-		words = "A thin moon, going"
+		words = "Waning crescent moon"
 	return "%s. %d days old." % [words, roundi(days)]
 
 

@@ -9,7 +9,7 @@ from cathedral_kit import *
 CRANE = (12.4, 5.3)
 LANE = 6.35 # The attic's middle, under the ridge
 TRUSSES = [-16.65, -13.3, -9.5, -5.7, -1.9, 1.9, 5.7, 9.5, 15.3]
-CUT = ["I", "II", "III", "IIII", "V", "VI", "VI", "VIII", "VIIII"] # The carpenters' own count. There are two sixes.
+CUT = ["I", "II", "III", "IIII", "V", "VI", "VI", "VIII", "VIIII"] # The carpenters' own count, with a mistake in it.
 POST = 4.85 # z of the attic's north posts
 PLANK, OLD = "#8d6f4a r0.85", "#7a5d3c r0.85"
 STRAW = "#c4a45c r0.95"
@@ -347,9 +347,8 @@ PROPS = {
 def roof_walk():
     u = CLERESTORY
     beast = lambda id, x, turn, lines, **k: K(id, f"beast_{id}", x, 14.87, 180+turn, 1.2, u, beast=id, lines=lines, **k)
-    a = [beast("angler", -15.0, -12, ["Somebody keeps its lamp lit. Nobody has said who.", "It is smiling. That is only the shape of it."]), beast("mason", -11.4, 14, ["The mason with the toothache. He has had it since 1390.", "The cloth is damp. It is the weather. It is probably the weather."]),
-         beast("gull", -7.6, -8, ["It is made of stone, and it is not speaking to you.", "You have been forgiven, or else it has forgotten.", "It would like it known that it was here first."], sulks=True), beast("crab", 0.0, 10, ["The crab has been asked to mind a boat. It is taking this seriously.", "The boat is empty. It is holding it up very carefully all the same."]),
-         beast("octopus", 3.3, -14, ["The octopus is still on the same page.", "One arm is keeping the place."]), beast("walrus", 7.6, 6, ["Asleep. You find you are whispering.", "It has snored a small hollow in the parapet."]), beast("catfish", 18.0, 18, ["A catfish. The mason was told to carve one, and did not like to ask.", "It would purr, if it were a cat all the way down."])]
+    a = [beast("angler", -15.0, -12, []), beast("mason", -11.4, 14, ["A mason with a toothache, carved about 1390."]), beast("gull", -7.6, -8, [], sulks=True), beast("crab", 0.0, 10, []),
+         beast("octopus", 3.3, -14, []), beast("walrus", 7.6, 6, []), beast("catfish", 18.0, 18, [])]
     a += [K("bench_west", "bench", -7.6, 11.98, 0, None, u), K("bench_middle", "bench", 3.8, 11.98, 0, None, u), K("bench_east", "bench", 18.2, 11.98, 0, None, u)]
     a += [K("spout", "spout", -13.3, 11.66, 0, None, u), K("niche", "niche", -1.9, 11.67, 0, None, u), K("vane", "vane", -18.3, 14.15, 180, None, u), K("telescope", "telescope", -3.8, 14.25, 180, None, u), K("kite", "kite", 5.7, 14.92, 0, None, u), K("shoes", "shoes", -9.5, 13.35, 0, None, u)]
     a += [K("live_gull_1", "gull", -5.0, 14.9, 160, 1.2, u, sidles=[.35, 0, 0]), K("live_gull_2", "gull", 1.35, 14.9, 40, 1.2, u, sidles=[-.3, 0, 0]), K("live_gull_3", "gull", 8.4, 14.2, 120, None, u, sidles=[.5, 0, .2]), K("live_gull_4", "gull", -16.0, 14.9, 200, 1.2, u, sidles=[-.3, 0, 0])]

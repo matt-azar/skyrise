@@ -90,7 +90,7 @@ func _take_leaves() -> void:
 	sound("cathedral_roof_leaves", HOPPER, -6.0, randf_range(0.9, 1.1))
 	if leaves == 0:
 		sound("cathedral_roof_gurgle", HOPPER, -4.0)
-		Captions.say(self, "The roof clears its throat.", 3.0)
+		Captions.say(self, "The hopper is clear and the water runs.", 3.0)
 		fact("cathedral_gargoyle")
 	_show()
 
@@ -100,7 +100,7 @@ func _pump() -> void:
 	sound("cathedral_roof_pump", PUMP + Vector3.UP * 0.8, -6.0, randf_range(0.95, 1.05))
 	water = minf(water + 9.0, 90.0)
 	if leaves > 0:
-		Captions.say(self, "You can hear it rise as far as the hopper, and stop. Something is in the way.", 3.5)
+		Captions.say(self, "The hopper is blocked with leaves.", 3.5)
 	_show()
 
 

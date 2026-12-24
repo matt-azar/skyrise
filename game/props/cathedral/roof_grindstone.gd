@@ -104,6 +104,6 @@ func _process(delta: float) -> void:
 		if keen > KEEN and not _done:
 			_done = true
 			fact("cathedral_grindstone")
-			Captions.say(self, "It takes the hair off your arm. The stone upstairs will notice.", 4.0)
+			Captions.say(self, "The chisel is sharp.", 4.0)
 	if _speed <= 0.0 and not _station.in_use():
 		set_process(false)

@@ -70,7 +70,7 @@ func turn() -> void:
 	if _moving:
 		return
 	if not lowered and _someone_under():
-		Captions.say(self, "Somebody is standing under it.", 2.5)
+		Captions.say(self, "You are standing under the corona.", 2.5)
 		return
 	lowered = not lowered
 	_moving = true
@@ -116,8 +116,6 @@ func touch() -> void:
 		if put_out:
 			out.append(i)
 		get_tree().create_timer(0.07 * i, false).timeout.connect(func() -> void: _flames.light(i, i not in out))
-	if put_out:
-		Captions.say(self, "Eighteen, one after another. The roof comes a little closer.", 3.5)
 	_name_things()
 
 

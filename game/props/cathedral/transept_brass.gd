@@ -175,7 +175,7 @@ func _process(delta: float) -> void:
 	if not _told and coverage() > WHOLE:
 		_told = true
 		_show_hint()
-		Captions.say(self, "There is no metal here. The paper has found something anyway." if which == "lost" else "%s, whole." % NAMES[which], 5.0)
+		Captions.say(self, "%s. The rubbing is finished." % NAMES[which], 5.0)
 
 
 ## Takes the sheet up and hangs it on the rail.
@@ -188,6 +188,6 @@ func keep() -> void:
 	_paper.hide()
 	_weights(false)
 	_station.leave()
-	Captions.say(self, "It hangs on the rail by the west wall.", 4.0)
+	Captions.say(self, "The rubbing is on the rail by the west wall.", 4.0)
 	Cathedral.keep(self, "brass")
 	fact("cathedral_brass")

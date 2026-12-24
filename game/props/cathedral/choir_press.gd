@@ -4,11 +4,11 @@ extends Prop
 ## them. Each shelf hands out something Dr. Hale wrote in one.
 
 const NOTES: Array[String] = [
-	"Treble part, Tallis. In pencil: “This is a CANON. You are not lost, the tenors are following you.”",
-	"Alto part, Gibbons. In pencil: “E natural. E NATURAL. Thank you.”",
-	"Tenor part, Dykes. In pencil, underlined twice: “Those in PERIL. Not those in Purley.”",
-	"Bass part, plainsong. In pencil: “Breathe with your neighbor. Not at the same time as your neighbor.”",
-	"A treble’s copy. In a round hand: “Dr. Hale has 41 peppermints and I have counted.”",
+	"Treble part, Tallis. In pencil: “Tenors enter four beats later.”",
+	"Alto part, Gibbons. In pencil: “E natural.”",
+	"Tenor part, Dykes. In pencil: “Breathe after ‘Thee’.”",
+	"Bass part, plainsong. In pencil: “Stagger the breathing.”",
+	"Treble part, second copy, Tallis. In pencil: “Practice is Thursday at four.”",
 ]
 
 var is_open := false

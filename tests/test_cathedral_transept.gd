@@ -119,7 +119,7 @@ func test_transept_chapels() -> void:
 	await use(_find(lamps, "Light the Homeward"), "the twelfth lamp")
 	check(CathedralTranseptLamps.LAST in lamps.lit, "it did not light")
 	game.player.place(game.player.global_position, lamps.global_rotation.y + PI, 0.0) # Look away
-	await wait_until(func() -> bool: return not CathedralTranseptLamps.LAST in lamps.lit, 14.0, "the twelfth lamp to go out")
+	await wait_until(func() -> bool: return not CathedralTranseptLamps.LAST in lamps.lit, CathedralTranseptLamps.SOON + 10.0, "the twelfth lamp to go out")
 	var harbor := await enter("TranseptHarbor") as CathedralTranseptHarbor
 	await stand(harbor, Vector3(0, 0, 0.8))
 	await use(_find(harbor, "Fold"), "the paper")
@@ -143,15 +143,16 @@ func test_transept_booth() -> void:
 	await stand(booth, Vector3(-0.62, 0, 1.6))
 	var seat := booth._seats.filter(func(q: Seat) -> bool: return q.position.x < 0.0)[0] as Seat
 	seat.use(game.player)
-	await wait_until(func() -> bool: return Captions.is_asking(booth), 20.0, "somebody to ask")
-	booth.answer(0)
-	await wait_until(func() -> bool: return Captions.is_asking(booth), 25.0, "a second question")
-	booth.answer(2)
-	await wait_until(func() -> bool: return booth.warm == 1, 20.0, "them to go")
+	await wait_until(func() -> bool: return Captions.is_asking(booth), 20.0, "the list of recordings")
+	booth.play(2)
+	check(booth._voice.is_speaking(), "nothing plays")
+	await wait_until(func() -> bool: return Captions.is_asking(booth), 90.0, "the recording to end")
+	booth.play(0)
 	game.player.stand()
 	await physics_frames(5)
 	equal(booth.side, -1, "who sits there")
-	check(not Captions.is_asking(booth), "the answers stayed on screen")
+	check(not Captions.is_asking(booth), "the list stayed on screen")
+	check(not booth._voice.is_speaking(), "the recording went on")
 
 
 func test_transept_guilds() -> void:

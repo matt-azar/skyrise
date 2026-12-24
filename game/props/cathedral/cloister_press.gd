@@ -4,12 +4,12 @@ extends Prop
 ## the stand beside it.
 
 const COLORS: Array[Array] = [ # Id, the label, the cloth, what to know about it
-	["white", "White", "#cfc8b6", "White, for feasts. It has met every candle in the building."],
-	["blue", "Blue", "#0f2260", "Blue, for Maren’s day, December 13, and for no other day of the year."],
-	["red", "Red", "#6e1018", "Red, for the brave. There is a mended place over the heart. It is only moth."],
-	["green", "Green", "#17402a", "Green, for all the ordinary Sundays. It is worn through at the elbows."],
-	["violet", "Violet", "#33194e", "Violet, for waiting. The hem has walked a long way."],
-	["rose", "Rose", "#9a4a58", "Rose, two Sundays a year. The canons draw lots, and the loser wears it."],
+	["white", "White", "#cfc8b6", "White, for feasts."],
+	["blue", "Blue", "#0f2260", "Blue, for Saint Maren’s day, December 13."],
+	["red", "Red", "#6e1018", "Red, for martyrs. The lining has been mended."],
+	["green", "Green", "#17402a", "Green, for ordinary Sundays."],
+	["violet", "Violet", "#33194e", "Violet, for Advent and Lent. The hem is worn."],
+	["rose", "Rose", "#9a4a58", "Rose, for two Sundays a year."],
 ]
 const WIDE := 1.94
 const HIGH := 0.146

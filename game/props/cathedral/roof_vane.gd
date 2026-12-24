@@ -13,8 +13,6 @@ var _crank: Node3D
 var _station: PropStation
 var _speed := 0.0
 var _squeal: AudioStreamPlayer3D
-var _turned := 0.0
-var _told := false
 
 
 ## Which way the wind blows, along the ground.
@@ -70,15 +68,10 @@ func _show() -> void:
 func _process(delta: float) -> void:
 	_speed = move_toward(_speed, -_station.stick().x * 0.9, delta * 2.4)
 	heading = wrapf(heading + _speed * delta, -PI, PI)
-	_turned += absf(_speed) * delta
 	_show()
 	var moving := absf(_speed) > 0.05
 	if moving != _squeal.playing:
 		_squeal.playing = moving
 	_squeal.pitch_scale = 0.75 + 0.3 * absf(_speed)
-	if _turned > 1.2 and not _told:
-		_told = true
-		sound("cathedral_roof_gust", Vector3(0, 2, 0), -3.0)
-		Captions.say(self, "You turn the bird. A moment later, the wind comes round to match.", 4.0)
 	if not _station.in_use() and not moving:
 		set_process(false)

@@ -5,7 +5,7 @@ extends Prop
 
 const LAST := 11
 const GLASS: Array[String] = ["#7d1d2a r0.25", "#b07a28 r0.25", "#2c5c46 r0.25"]
-const SOON := 7.0 ## Seconds the twelfth burns at least.
+const SOON := 90.0 ## Seconds the twelfth burns at least.
 
 var lit: Array = [0, 1, 3, 4, 6, 8]
 var relit := 0 ## Times the last one has been lit.
@@ -52,10 +52,7 @@ func use_lamp(i: int) -> void:
 		sound("cathedral_transept_match", spots()[i], -8.0)
 		if i == LAST:
 			relit += 1
-			Captions.say(self, "The Homeward's lamp. It takes a while to catch.", 4.0)
 			_lose_it()
-		elif lit.size() == LAST and not LAST in lit:
-			Captions.say(self, "Eleven lamps.", 3.0)
 	_show()
 
 
@@ -67,7 +64,6 @@ func _lose_it() -> void:
 	here.when_unseen(self, spots()[LAST], func() -> void:
 		if LAST in lit:
 			lit.erase(LAST)
-			sound("cathedral_transept_puff", spots()[LAST], -16.0)
 			_show())
 
 

@@ -1,7 +1,7 @@
 class_name CathedralSchoolBird
 extends Prop
 ## One of the stone sea birds. Each is hollow, with a hole in its back, and whistles
-## one note of a scale. Blown in order, the eight are answered by a ninth.
+## one note of a scale. Blown in order, the eight set off the ninth, in the passage above.
 
 const FLOCK := &"cathedral_school_birds"
 const NOTES: Array[int] = [74, 76, 78, 79, 81, 83, 85, 86, 90]
@@ -19,7 +19,7 @@ func _ready() -> void:
 	add_to_group(FLOCK)
 	var said: Array = CathedralSchoolKit.words().birds[number]
 	handle("Blow in the %s’s back" % said[0], Vector3(0.36, 0.5, 0.34), Vector3(0, 0.18, 0.17), func(_player: Player) -> void:
-		Captions.say(self, said[1], 4.0)
+		Captions.say(self, said[1], 2.0)
 		whistle()
 		get_tree().call_group(FLOCK, &"heard", number))
 
@@ -39,8 +39,7 @@ func heard(which: int) -> void:
 	await get_tree().create_timer(1.8, false).timeout
 	if not is_inside_tree():
 		return
-	Captions.say(self, CathedralSchoolKit.words().ninth, 6.0)
 	for bird: Node in get_tree().get_nodes_in_group(FLOCK):
-		if (bird as CathedralSchoolBird).number in [0, 2, 4, 7, 8]:
-			(bird as CathedralSchoolBird).whistle(-9.0 if (bird as CathedralSchoolBird).number < 8 else 2.0)
+		if (bird as CathedralSchoolBird).number > LAST:
+			(bird as CathedralSchoolBird).whistle()
 	answered.emit()

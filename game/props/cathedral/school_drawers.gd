@@ -1,6 +1,6 @@
 class_name CathedralSchoolDrawers
 extends Prop
-## The library's catalogue. Each of thirty drawers slides out and has a card worth reading.
+## The library's catalogue. Each of thirty drawers slides out and shows one card.
 
 const WIDE := 0.22
 const HIGH := 0.15

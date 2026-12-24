@@ -83,12 +83,12 @@ func _count() -> void:
 		return
 	var left := Cathedral.ROUND.keys().filter(func(id: String) -> bool: return not _here.has_kept(id))
 	if left.is_empty():
-		Captions.say(self, "Twenty-four, and the lamp. Everyone is home.")
+		Captions.say(self, "All 24 candles are lit.")
 		return
 	var next := String(left[_asked % left.size()])
 	_asked += 1
 	var many := "None of the 24 is lit." if lit == 0 else "%d of 24 %s." % [lit, "is lit" if lit == 1 else "are lit"]
-	Captions.say(self, "%s Still dark: “%s”" % [many, Cathedral.ROUND[next]], 5.0)
+	Captions.say(self, "%s Next in the round book: %s" % [many, Cathedral.ROUND[next]], 5.0)
 
 
 ## Waits for somebody to be near before the crown begins to turn.
@@ -112,7 +112,7 @@ func _come_home() -> void:
 	sound("cathedral_choir_chime", Vector3(0, LAMP, 0), -4.0)
 	if not is_home:
 		is_home = true
-		Captions.say(self, "Twenty-four. For as long as they burn, everyone is home.", 6.0)
+		Captions.say(self, "All 24 candles are lit.", 6.0)
 
 
 func _process(delta: float) -> void:

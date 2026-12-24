@@ -14,8 +14,6 @@ const DEEP := 0.12
 const BURNING: Array[int] = [1, 4, 5, 9, 12, 15, 16, 19, 23, 26, 28, 29, 32, 35, 37, 38, 42] ## Lit by others.
 const BEFORE := 1304 ## What the count says before the player adds to it.
 const WICK := 0.058
-const FOR: Array[String] = ["Someone here", "Someone away", "The twelfth boat"]
-const SAID: Array[String] = ["It leans toward the next one along.", "It burns just as bright from this far off.", "The one nobody ever lights the last lamp for. Thank you."]
 
 var mine: Array[int] = [] ## Glasses the player lit since the stand was last cleared.
 var total := 0 ## Candles the player ever lit.
@@ -27,7 +25,6 @@ var _taper: Node3D
 var _taper_flame: CathedralNaveFlames
 var _count: Label3D
 var _busy := false
-var _asking := false
 var _light: OmniLight3D
 
 
@@ -46,7 +43,7 @@ func _ready() -> void:
 	_taper_flame = CathedralNaveFlames.add_to(_taper, [Vector3.ZERO], 0.022)
 	_taper.hide()
 	_count = words("", 0.052, Vector3(0, 1.305, -0.250), Color("2a1f14"), "serif_bold")
-	words("LIT SO FAR", 0.024, Vector3(0, 1.361, -0.250), Color("2a1f14"), "serif_bold")
+	words("CANDLES LIT", 0.024, Vector3(0, 1.361, -0.250), Color("2a1f14"), "serif_bold")
 	_light = lamp(Vector3(0, 1.45, 0.25), Color("ffb56b"), 0.9, 4.5)
 	_show()
 
@@ -84,7 +81,7 @@ func light(_player: Player, i: int) -> void:
 	if _busy:
 		return
 	if is_lit(i):
-		Captions.say(self, "You lit that one. It is doing well." if i in mine else "Somebody lit that one.", 2.5)
+		Captions.say(self, "You lit this candle." if i in mine else "This candle was already lit.", 2.5)
 		return
 	var from := BURNING[0]
 	for other: int in _cups.instance_count:
@@ -115,37 +112,10 @@ func _lit(i: int) -> void:
 	_flames.light(i, true)
 	_show(false)
 	Cathedral.keep(self, "candle")
-	_ask()
 	if mine.size() + BURNING.size() >= _cups.instance_count:
 		var here := Cathedral.of(self)
 		if here != null:
 			here.when_unseen(self, Vector3(0, 1.0, 0), _clear)
-
-
-func _ask() -> void:
-	Captions.offer(self, FOR)
-	_asking = true
-	await get_tree().create_timer(7.0, false).timeout
-	if _asking:
-		_asking = false
-		Captions.offer(self, [])
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if not _asking:
-		return
-	var pick := Captions.picked(event)
-	if pick >= 0 and pick < FOR.size():
-		_asking = false
-		Captions.offer(self, [])
-		Captions.say(self, SAID[pick], 4.0)
-		get_viewport().set_input_as_handled()
-
-
-func _exit_tree() -> void:
-	if _asking:
-		_asking = false
-		Captions.offer(self, [])
 
 
 ## Fresh candles in every glass but those that others keep burning.

@@ -74,7 +74,7 @@ func _pull() -> void:
 	sound("cathedral_pipes_tracker", tracker_at, -10.0)
 	var wind := CathedralPipesKit.wind(self)
 	if wind != null and not wind.is_on():
-		Captions.say(self, "A click, and nothing. There is no wind.", 2.5)
+		Captions.say(self, "There is no wind.", 2.5)
 		return
 	sound(voice, tracker_at + Vector3(0, 0.8, -0.2), -7.0, pow(2.0, TUNE[_next] / 12.0))
 	_next = (_next + 1) % TUNE.size()

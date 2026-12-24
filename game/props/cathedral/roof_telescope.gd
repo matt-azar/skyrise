@@ -95,7 +95,6 @@ func _process(delta: float) -> void:
 		if _watched > 6.0 and not seen:
 			seen = true
 			fact("cathedral_far_lamp")
-			Captions.say(self, "A lamp on a far roof. Eleven, and then a wait, as if for one more.", 5.0)
 
 
 func turn(by: Vector2) -> void:

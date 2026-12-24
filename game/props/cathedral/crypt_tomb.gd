@@ -5,8 +5,7 @@ extends Prop
 
 const GROUP := &"cathedral_crypt_tomb"
 const WHO: Array[String] = ["the boatman", "the mason", "the abbess", "the carpenter", "the bellfounder", "the lampkeeper"]
-const NOW: Array[String] = ["The boatman, who found the rock empty. First.", "The mason, who came over in the boat.", "The abbess, who was carried to the mason's font.",
-	"The carpenter, who was paid in eels.", "The bellfounder, who slept under the new roof.", "The lampkeeper, who still had their faces to look at. Last."]
+const NOW: Array[String] = ["The boatman, first.", "The mason, second.", "The abbess, third.", "The carpenter, fourth.", "The bellfounder, fifth.", "The lampkeeper, sixth."]
 
 @export var order := 0
 
@@ -31,11 +30,11 @@ func _call_on() -> void:
 		Captions.say(self, NOW[order])
 		return
 	if not Hands.has(self, CathedralCryptSprigs.ID):
-		Captions.say(self, "There is rosemary in a jar at the end of the room.")
+		Captions.say(self, "The rosemary is in a jar at the end of the room.")
 		return
 	var before := called()
 	if order != before:
-		Captions.say(self, "Not yet. Somebody here came before %s." % WHO[order])
+		Captions.say(self, "Another founder came before %s." % WHO[order])
 		return
 	laid = true
 	sound("cathedral_crypt_sprig", Vector3(0, 0.95, 0), 0.0)

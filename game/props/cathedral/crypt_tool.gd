@@ -114,12 +114,12 @@ func fill() -> void:
 
 func _drink(player: Player) -> void:
 	if float(item.data["water"]) <= 0.0:
-		Captions.say(player, "Empty. The spring is just there.")
+		Captions.say(player, "The dipper is empty. Fill it at the spring.")
 		return
 	item.data["water"] = 0.0
 	_water.visible = false
 	Sounds.play(player, "cathedral_crypt_swallow", Vector3(0, 1.5, 0), -8.0)
-	Captions.say(player, "Very cold. A little salt.")
+	Captions.say(player, "The water is cold and slightly salt.")
 
 
 func _show(now: bool) -> void:

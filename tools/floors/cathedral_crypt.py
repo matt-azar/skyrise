@@ -458,7 +458,7 @@ PROPS = {
 
 SCENES = [ # Along the south wall from the east, as they are read walking west
     ("lamp", "Maren keeps the harbor lamp on Sund."), ("frost", "One midwinter night the oil freezes."), ("harbor", "Twelve boats are still out."), ("rope", "She takes the bell rope in her hands."),
-    ("eleven", "They steer by ear. Eleven come home."), ("morning", "In the morning there is a gap at the quay."), ("ringing", "She never stopped. It only got harder to hear."), ("twelfth", "One boat by itself. The stone is polished where people have touched it."),
+    ("eleven", "They steer by ear. Eleven come home."), ("morning", "In the morning one boat is missing."), ("ringing", "The bell is still rung on December 13."), ("twelfth", "The twelfth boat."),
 ]
 
 
@@ -488,7 +488,7 @@ def place():
         put("tool_" + kind, "tool", 2.55, z + dz, 0, .8, tool=kind)
     put("candles", "candles", -2.6, z, -90)
     put("kneeler_west", "kneeler", -1.55, 10.05, 180), put("kneeler_east", "kneeler", 1.55, 10.05, 180)
-    put("cupboard", "cupboard", -5.9, 1.42, leaves=CUPBOARD, title="cupboard", says="Candles, oil, a bucket. Every label is in the same hand.")
+    put("cupboard", "cupboard", -5.9, 1.42, leaves=CUPBOARD, title="cupboard", says="Candles, oil and a bucket.")
     read("lamp_note", "lamp", -5.02, 1.42, 0, 1.45, standing=True)
     put("organ", "organ", 5.9, 1.43), put("stool", "stool", 5.9, 2.62, 180)
     for i, (scene, says) in enumerate(SCENES):
@@ -514,7 +514,7 @@ def place():
         x, z = TOMB_X[column], TOMB_Z[row]
         put("tomb_" + who, "tomb_" + who, x, z, 90, order=order)
         read("words_" + who, who, x + 1.104, z, 90, .365, standing=True)
-    for i, (text, fx, fz) in enumerate((("vergers", -15.4, 6.3), ("ropes", -15.4, 10.1), ("cat", -10.2, 6.6))): # Floor stones
+    for i, (text, fx, fz) in enumerate((("vergers", -15.4, 6.3), ("ropes", -15.4, 10.1))): # Floor stones
         read("floor_" + text, text, fx, fz, 0, .003, fixed=True)
     put("founders_table", "founders_table", -15.4, 14.5, 180)
     put("sprigs", "sprigs", -14.95, 14.48, 0, .94)
@@ -546,18 +546,18 @@ def place():
     # --- The treasury
     put("gate", "gate", 15, 1.3, 180, leaves=[{"size": [.84, 2.44, .03], "hinge": [side * .85, 1.3, 0], "middle": [-side * .42, 0, 0], "angle": side * 88, "bars": True} for side in (-1, 1)], title="gate", open=True, plays="cathedral_crypt_gate")
     put("span_treasury_0", "span", 13.98, -5.6), put("span_treasury_1", "span", 13.98, -11.2)
-    put("silver", "showcase", 17.4, -3.0, **look("Look at the silver", ["Two cups, a plate, a jug. Polished last week, by the look of it.", "There is a dent in the plate the size of a thumb."], (0, 1.15, .1), (1.3, .5, .56)))
+    put("silver", "showcase", 17.4, -3.0, **look("Look at the silver", ["Two cups, a plate and a jug."], (0, 1.15, .1), (1.3, .5, .56)))
     put("silver_glass", "glass", 17.4, -3.0, 0, .86)
     put("crowns", "crowns", 12.5, -3.0), put("crown", "crown", 12.5, -3.0, 0, .85), read("crowns_card", "crowns", 12.76, -2.77, 0, .851)
     put("relic_shelf", "relic_shelf", 19.85, -8.4, -90)
-    for name, dz, says in (("rope", -1.45, "The end of a bell rope, worn through by two hands."), ("oil", 0, "One drop of lamp oil. It froze that night, and has not thawed."), ("pin", 1.45, "A wooden oar pin. Eleven boats kept theirs. This one washed up.")):
+    for name, dz, says in (("rope", -1.45, "The end of a bell rope."), ("oil", 0, "One drop of lamp oil, kept in glass."), ("pin", 1.45, "A wooden oar pin, found on the shore in 1391.")):
         put("relic_" + name, "relic_" + name, 19.58, -8.4 + dz, -90, .95, leaves=RELIC_DOOR, title="little door", material=SILVER, plays="cathedral_crypt_casket", says=says)
     put("bell", "bell", 15, -13.3), read("bell_card", "bell", 16.4, -14.84, 0, 1.0, standing=True)
     p.append(flames("crypt_boats", "boats", BOAT_FLAMES, 15, -5.6, 0, 2.95, thing="lights in the boats", size=1.0))
     put("lectern", "lectern", 17.7, .55, 180), read("ledger", "ledger", 17.7, .56, 180, 1.125)
-    put("chest", "chest", 8.55, -12.6, 90, leaves=CHEST, title="chest", says="An altar cloth in blue, and a white one. The locks are for show.")
-    put("print_coast", "print_coast", 12.3, -14.85, 0, 1.62, picture="coast", width=1.02, height=.8, says="A coast in the north, 1819. Not Sund, but someone has written \"like this\" on the back.")
-    put("print_wind", "print_wind", 18.4, -14.85, 0, 1.62, picture="wind", width=1.01, height=.8, says="\"A great and strong wind,\" 1620. Under the ship somebody drew a very small bell.")
+    put("chest", "chest", 8.55, -12.6, 90, leaves=CHEST, title="chest", says="A blue altar cloth and a white one.")
+    put("print_coast", "print_coast", 12.3, -14.85, 0, 1.62, picture="coast", width=1.02, height=.8, says="A northern coast, 1819.")
+    put("print_wind", "print_wind", 18.4, -14.85, 0, 1.62, picture="wind", width=1.01, height=.8, says="\"A great and strong wind,\" 1620.")
     put("banner", "banner", 19.85, -13.3, -90, .9), put("procession", "procession", 8.1, -6.6, 90)
     put("treasury_border", "treasury_border", 15, -7.6, y=.002)
     for i, x in enumerate((13.4, 16.6)):
@@ -574,10 +574,10 @@ def place():
     put("easel", "easel", 2.35, -11.6, 125), read("drawing", "drawing", 2.375, -11.615, 125, 1.21, standing=True)
     for id, kind, x, z, yaw in (("stack_1", "stack_a", -6.2, -14.35, 0), ("stack_2", "stack_b", -4.1, -14.35, 0), ("stack_3", "stack_c", -2.3, -14.4, 0), ("stack_4", "stack_a", 4.4, -14.35, 0), ("stack_5", "stack_b", 6.6, -14.35, 0), ("stack_6", "stack_c", 7.4, -11.8, -90), ("stack_7", "stack_b", -7.4, -12.6, 90), ("stack_8", "stack_c", -7.35, -6.6, 90)):
         put(id, kind, x, z, yaw)
-    for id, kind, x, z, yaw, paint, says in (("crate_1", "crate_bird", 4.3, -12.9, 0, DEAL3, "A stone gull, packed in straw. Its label says ROOF, and then, ROOF?"), ("crate_2", "crate_cups", -4.4, -12.9, 0, DEAL, "The masons' tea things. Never unpacked."), ("crate_3", "crate_boss", 6.3, -6.2, 180, DEAL2, "A boss from the vault, with a bell on it. There was one too many.")):
+    for id, kind, x, z, yaw, paint, says in (("crate_1", "crate_bird", 4.3, -12.9, 0, DEAL3, "A stone gull for the roof, packed in straw."), ("crate_2", "crate_cups", -4.4, -12.9, 0, DEAL, "The masons' tea things."), ("crate_3", "crate_boss", 6.3, -6.2, 180, DEAL2, "A spare boss for the vault, with a bell on it.")):
         put(id, kind, x, z, yaw, leaves=lid(paint), title="crate", material=paint, says=says)
-    put("casts_1", "casts", -3.4, -5.1, 180, **look("Tap a cast", ["Plaster. Hollow, and a little out of tune.", "Every leaf on the building was cast before it was moved, in case."], (0, 1.15, .3), (3.3, 1.5, .3), plays="cathedral_crypt_tap"))
-    put("casts_2", "casts", 2.6, -5.1, 180, **look("Tap a cast", ["Plaster. The pencil on the back says: better than the real one.", "This one has a thumbprint in it, from 1911."], (0, 1.15, .3), (3.3, 1.5, .3), plays="cathedral_crypt_tap"))
+    put("casts_1", "casts", -3.4, -5.1, 180, **look("Tap a cast", ["The cast is hollow plaster.", "The carvings were cast before they were moved, in case any broke."], (0, 1.15, .3), (3.3, 1.5, .3), plays="cathedral_crypt_tap"))
+    put("casts_2", "casts", 2.6, -5.1, 180, **look("Tap a cast", ["The cast is hollow plaster.", "The date on the back is 1911."], (0, 1.15, .3), (3.3, 1.5, .3), plays="cathedral_crypt_tap"))
     put("rubble", "rubble", -5.9, -8.0, 40), put("rubble_2", "rubble", 3.6, -8.2, -20)
     put("crate_seat_1", "crate_seat", 2.2, -8.35, 230), put("crate_seat_2", "crate_seat", 3.6, -11.0, -70), put("crate_seat_3", "crate_seat", -2.3, -11.3, 100)
     read("manifest", "manifest", -7.88, -7.7, 90, 1.5, standing=True)
@@ -590,7 +590,7 @@ def place():
     # --- The foot of the stairs
     put("sign", "sign", -9.9, -14.85, 0, 1.75)
     p.append(carve("crypt_sign_1", -9.9, -14.81, 0, 1.87, "FOUNDERS   SAINT MAREN   SPRING", .062, material=GILT, depth=.003)), p.append(carve("crypt_sign_2", -9.9, -14.81, 0, 1.73, "TREASURY   OSSUARY", .062, material=GILT, depth=.003))
-    p.append(carve("crypt_sign_3", -9.9, -14.81, 0, 1.6, "Please leave the lamp as you would wish to find it.", .05, material="#cbb88c r0.8", depth=.002, font="serif", spacing=0))
+    p.append(carve("crypt_sign_3", -9.9, -14.81, 0, 1.6, "Please do not put out the lamp.", .05, material="#cbb88c r0.8", depth=.002, font="serif", spacing=0))
     put("stairs_bench", "oak_bench", -9.9, -14.55, 0)
     put("lantern_shelf", "shelf", -12.2, -12.6, 90, 1.05), put("lantern", "tool", -12.07, -12.45, 90, 1.09, tool="lantern"), read("lantern_card", "lantern", -12.19, -12.6, 90, 1.5, standing=True)
     p.append(flames("crypt_sconce_stairs", "sconce", SCONCE[1], -8.1, -12.8, -90, 1.8, thing="candle")), p.append(flames("crypt_sconce_stairs_2", "sconce", SCONCE[1], -12.2, -7.3, 90, 1.8, thing="candle"))

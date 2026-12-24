@@ -7,7 +7,7 @@ const DECK := 1.3
 const GLASS := Vector3(0.42, DECK + 1.075, -0.40)
 const RUNS := 60.0 ## Seconds for the sand.
 const BACK: Array[Vector3] = [Vector3(-7.0, 1.5, -2.0), Vector3(-15.0, 2.5, -1.0)] ## Where the echoes come from.
-const SAY: Array[String] = ["“Good evening.”", "“Is anyone there?”", "“How many are here tonight?”"]
+const SAY: Array[String] = ["“Good evening.”", "“Is anyone there?”", "“Matins is at eleven.”"]
 const ANSWER: Array[String] = ["echo_evening", "echo_there", "echo_eleven"]
 
 var _preacher: Player
@@ -48,7 +48,7 @@ func _ready() -> void:
 	var papers := pivot(Vector3(-0.06, DECK + 1.088, -0.62))
 	papers.rotation_degrees = Vector3(-14, 180, 0)
 	part(made.build(), Vector3.ZERO, papers)
-	words("On being\nin time.\n\nKeep it short.", 0.022, Vector3(0.012, 0.0095, 0.008), Color("2c2a48"), "hand", papers).rotation.x = -PI / 2.0
+	words("Sunday\n\nPsalm 107\nv. 23 to 30", 0.022, Vector3(0.012, 0.0095, 0.008), Color("2c2a48"), "hand", papers).rotation.x = -PI / 2.0
 	_build_glass()
 
 
@@ -89,7 +89,7 @@ func turn_glass() -> void:
 		_sand.hide()
 		_stream.hide()
 		if _preacher != null:
-			Captions.say(self, "The sand is out. Amen, and home to supper.", 3.5))
+			Captions.say(self, "The sand has run out.", 3.5))
 
 
 ## The nave gives each step back, twice.

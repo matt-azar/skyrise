@@ -16,7 +16,6 @@ var _busy := false
 var _crank: Interactable
 var _drink: Interactable
 var _turning: AudioStreamPlayer3D
-var _asked := 0
 
 
 func _ready() -> void:
@@ -84,7 +83,7 @@ func _wind(_player: Player) -> void:
 		await get_tree().create_timer(1.1, false).timeout
 	else:
 		sound("cathedral_cloister_drips", Vector3(0, 0.9, 0), -8.0)
-		Captions.say(self, "It comes up brim full and very cold.")
+		Captions.say(self, "The bucket is full.")
 	_busy = false
 	CathedralCloister.allow(_crank, true)
 	_show()
@@ -97,20 +96,18 @@ func _use_bucket(player: Player) -> void:
 		can.data["water"] = 1.0
 		full = false
 		sound("greenhouse_pour", Vector3(0, TOP, 0), -5.0, 0.85)
-		Captions.say(self, "The can is full. That will do three beds.")
+		Captions.say(self, "The can is full. It is enough for three beds.")
 		Hands.of(player).describe()
 	else:
 		sound("slurp", Vector3(0, TOP, 0), -14.0)
-		Captions.say(self, ["Cold enough to hear.", "It tastes of stone, and a little of bells."][_asked % 2])
-		_asked += 1
+		Captions.say(self, "The water is very cold.")
 	_show()
 	_ask()
 
 
 func _listen(_player: Player) -> void:
 	sound("cathedral_cloister_drips", Vector3(0, 0.1, 0), -4.0, 0.7)
-	Captions.say(self, ["A drop, a long way down. Then another, later than you expect.", "The well stands 260 feet above the street. It has not been told.", "Something down there hums on one note. It may be the crypt."][_asked % 3])
-	_asked += 1
+	Captions.say(self, "Water is dripping a long way down.")
 
 
 func _show() -> void:

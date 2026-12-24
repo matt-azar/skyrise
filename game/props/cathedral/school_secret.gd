@@ -1,7 +1,7 @@
 class_name CathedralSchoolSecret
 extends Prop
 ## A bay of the bookcase that is a door. One of its books is the latch. Behind it is
-## everything the library forbids.
+## a heater and a blanket for whoever works in the cold library.
 
 const WIDE := 1.14
 const TALL := 2.30
@@ -73,14 +73,14 @@ func _ready() -> void:
 	note.rotation.x = -0.08
 	add_child(note)
 	handle("Warm your hands", Vector3(0.36, 0.42, 0.1), Vector3(0.28, 0.33, 0.38), func(_player: Player) -> void: Captions.say(self, CathedralSchoolKit.words().heater, 5.0))
-	handle("Take the blanket", Vector3(0.46, 0.26, 0.3), Vector3(-0.28, 1.0, 0.24), func(_player: Player) -> void:
+	handle("Feel the blanket", Vector3(0.46, 0.26, 0.3), Vector3(-0.28, 1.0, 0.24), func(_player: Player) -> void:
 		sound("cathedral_school_cloth", Vector3(0, 1, 0.3), -6.0)
 		Captions.say(self, CathedralSchoolKit.words().blanket, 5.0))
 
 
 func _pull() -> void:
 	if not is_open and _in_the_way():
-		Captions.say(self, "The ladder is standing in the way of it.", 3.0)
+		Captions.say(self, "The ladder is in the way.", 3.0)
 		return
 	var tween := create_tween().set_trans(Tween.TRANS_SINE)
 	tween.tween_property(_book, "rotation:x", 0.35, 0.25)

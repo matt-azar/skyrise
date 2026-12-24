@@ -36,7 +36,7 @@ func _ready() -> void:
 func set_in() -> void:
 	var design := desk.design
 	if design.colored() < mini(FEWEST, design.pieces.size()):
-		desk.say("It needs more glass first.")
+		desk.say("Lay more glass first.")
 		sound("cathedral_glass_tap", MIDDLE)
 		return
 	made = design.capture()
@@ -46,7 +46,7 @@ func set_in() -> void:
 	if not is_inside_tree():
 		return
 	sound("cathedral_glass_set_in", MIDDLE)
-	Captions.say(self, "Leaded, soldered and puttied. It is in the south gallery, across from the elevator.", 5.0)
+	Captions.say(self, "Your window is in the south gallery, across from the elevator.", 5.0)
 	Cathedral.keep(self, "window")
 	var here := Cathedral.of(self)
 	if here != null:

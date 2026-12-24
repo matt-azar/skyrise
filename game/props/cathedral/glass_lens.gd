@@ -11,11 +11,11 @@ const POWER := 3.4
 const NEAR := 0.03 ## How close, in meters, the lens must be to find something.
 ## Where things are, in meters from the panel's lower left. The order is that of `found`.
 const FINDS: Array[Array] = [
-	["mouse", Vector2(0.375, 0.238), "A mouse, eating the lead. Nobody ordered a mouse."],
-	["cold", Vector2(0.517, 0.381), "\"So cold the paint froze.\" It is very small, and it has been up a wall for 500 years."],
-	["thumb", Vector2(0.679, 0.077), "A thumbprint in the brown paint, fired in for good."],
-	["twelve", Vector2(0.231, 0.542), "Twelve boats, each no bigger than a grain of barley."],
-	["lamp", Vector2(0.082, 0.394), "One word of a sentence. The rest of the window is gone."],
+	["mouse", Vector2(0.375, 0.238), "A mouse."],
+	["cold", Vector2(0.517, 0.381), "The words “so cold the paint froze.”"],
+	["thumb", Vector2(0.679, 0.077), "A thumbprint in the paint."],
+	["twelve", Vector2(0.231, 0.542), "Twelve boats."],
+	["lamp", Vector2(0.082, 0.394), "The word “lamp.”"],
 ]
 
 var found: Array[String] = []
@@ -47,7 +47,7 @@ func _ready() -> void:
 		rim.append(Vector3(cos(TAU * i / 28.0), sin(TAU * i / 28.0), 0) * LENS + Vector3(0, 0, 0.004))
 	tube(rim, 0.006, "#a8843f r0.32 m0.9", _lens)
 	tube([Vector3(LENS, -0.01, 0.004), Vector3(LENS + 0.03, -0.02, 0.006), Vector3(LENS + 0.12, -0.06, 0.008)], 0.009, "#33231a r0.5", _lens)
-	_station = station("Look closer", "[Mouse]  Move the lens", Vector3(PANEL.x, 0.5, 0.5), MIDDLE, MIDDLE + _lean * Vector3(0, -0.03, 0.62), MIDDLE)
+	_station = station("Look through the lens", "[Mouse]  Move the lens", Vector3(PANEL.x, 0.5, 0.5), MIDDLE, MIDDLE + _lean * Vector3(0, -0.03, 0.62), MIDDLE)
 	_station.field_of_view = 62.0
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(func() -> void: set_process(true))

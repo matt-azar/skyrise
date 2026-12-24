@@ -172,7 +172,7 @@ func turn(by: int) -> void:
 		_shut()
 		return
 	if to >= spreads():
-		Captions.say(self, "That is the last leaf that has kept its place.", 3.0)
+		Captions.say(self, "That is the last leaf.", 3.0)
 		return
 	_busy = true
 	spread = to

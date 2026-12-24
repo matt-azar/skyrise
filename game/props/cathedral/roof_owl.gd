@@ -9,7 +9,6 @@ var _open := false
 var _time := 0.0
 var _want := 0.0
 var _next := 1.5
-var _looked := 0
 
 
 func _ready() -> void:
@@ -39,8 +38,6 @@ func _knock() -> void:
 		_next = 1.6
 		await get_tree().create_timer(0.6, false).timeout
 		sound("cathedral_roof_owl", Vector3(0, 0.3, 0), -8.0)
-		_looked += 1
-		Captions.say(self, ["The owl looks at you as a librarian would.", "The owl has not moved. You are fairly sure it has not moved.", "The owl shuts one eye."][mini(_looked - 1, 2)], 3.5)
 
 
 func _process(delta: float) -> void:

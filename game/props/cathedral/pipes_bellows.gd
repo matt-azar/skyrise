@@ -60,7 +60,7 @@ func restore(state: Variant) -> void:
 
 func pump(i: int) -> void:
 	if _up[i] > 0.12 or _rising[i]:
-		Captions.say(self, "It is still full. Try the next one.", 2.5)
+		Captions.say(self, "This bellows is still full. Pull the next lever.", 2.5)
 		return
 	strokes += 1
 	_rising[i] = true
@@ -80,9 +80,9 @@ func pump(i: int) -> void:
 	for k: int in 4: # It gives its wind as it goes down.
 		get_tree().create_timer(1.0 + k * 0.8, false).timeout.connect(wind.fill.bind(GIVES / 4.0))
 	if wind.blower:
-		Captions.say(self, "The blower is doing this already. Stop it, and the organ is yours to hold up.", 4.0)
+		Captions.say(self, "The blower is running. Stop it to supply the organ by hand.", 4.0)
 	elif strokes % 40 == 0:
-		Captions.say(self, "That's %d strokes. A Sunday took 1,100." % strokes, 4.0)
+		Captions.say(self, "%d strokes." % strokes, 4.0)
 
 
 func _show(now: float, i: int) -> void:

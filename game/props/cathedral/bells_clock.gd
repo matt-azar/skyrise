@@ -248,9 +248,9 @@ func _on_top(i: int) -> void:
 	sound("cathedral_bells_lift", _weights[i].position, -6.0)
 	_cranks[i].say_hint("The weight is at the top.")
 	if wound[1 - i] < 0.97:
-		Captions.say(self, "That is the %s weight, up for eight days. The %s one is still low." % (["going", "striking"] if i == 0 else ["striking", "going"]))
+		Captions.say(self, "The %s weight is wound. The %s weight is still low." % (["going", "striking"] if i == 0 else ["striking", "going"]))
 	else:
-		Captions.say(self, "Both weights are up. Good for eight days." + ("" if is_right() else " The hands are %s." % _error()))
+		Captions.say(self, "Both weights are wound. They will run for eight days." + ("" if is_right() else " The hands are %s." % _error()))
 		Cathedral.keep(self, "clockwork")
 
 
@@ -373,7 +373,7 @@ func set_by(minutes: float) -> bool:
 	if caught:
 		offset = 0.0
 		sound("cathedral_bells_pawl", SET_AT, -6.0, 1.2)
-		Captions.say(self, "Right to the minute.", 3.0)
+		Captions.say(self, "The hands are right.", 3.0)
 	_hour_at = int(_hands_at() / 3600.0)
 	_shown = -1
 	_show_hands()
@@ -407,10 +407,10 @@ func _build_lever() -> void:
 
 func _trip() -> void:
 	if _left > 0:
-		Captions.say(self, "It has to finish counting.")
+		Captions.say(self, "The clock is still striking.")
 		return
 	if wound[1] <= 0.0:
-		Captions.say(self, "The striking weight is on the floor. Wind it.")
+		Captions.say(self, "The striking weight has run down. Wind it.")
 		return
 	strike(posmod(int(_hands_at() / 3600.0) - 1, 12) + 1)
 

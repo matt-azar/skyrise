@@ -239,7 +239,8 @@ func test_cathedral_organ_quiet_and_wind() -> void:
 		console.player_down(2, note)
 		await frames(2)
 		console.player_up(2, note)
-	await get_tree().create_timer(4.2).timeout
+	console._since = CathedralOrganConsole.QUIET
+	await frames(4)
 	var quiet := heard.filter(func(one: Array) -> bool: return one[0] == &"organ_quiet")
 	check(quiet.size() == 1 and quiet[0][1].notes == [60, 62, 64], "the echo was not asked: %s" % [quiet])
 	console.draw_stop(CathedralOrganStops.NAMELESS, false)

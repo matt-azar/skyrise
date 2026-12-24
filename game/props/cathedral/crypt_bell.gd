@@ -20,7 +20,7 @@ func _ready() -> void:
 	Blocks.light_from_probes(_bell)
 	handle("Ring Sund's bell", Vector3(0.3, 0.7, 0.3), HANG + Vector3(0, -0.8, 0.05), func(_player: Player) -> void: _ring())
 	handle("Look at the bell", Vector3(0.66, 0.5, 0.66), HANG - Vector3(0, 0.18, 0), func(_player: Player) -> void:
-		Captions.say(self, "The clapper has worn through one side of the lip. It must have been rung for a very long time."))
+		Captions.say(self, "The clapper has worn through one side of the lip."))
 
 
 func _ring() -> void:

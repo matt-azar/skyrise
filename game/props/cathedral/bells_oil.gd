@@ -8,4 +8,4 @@ func _ready() -> void:
 		sound("cathedral_bells_oil", Vector3(0, 0.1, 0), -6.0)
 		if clock != null:
 			clock.oil()
-		Captions.say(self, "One drop to a pivot. It ticks a little softer."))
+		Captions.say(self, "The pivots are oiled."))

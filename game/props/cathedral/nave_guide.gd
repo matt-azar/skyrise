@@ -52,7 +52,7 @@ func _paint(on: Control) -> void:
 	on.draw_rect(Rect2(middle + Vector2(-8, -5) * DOTS, Vector2(16, 6.3) * DOTS), ink, false, 4.0)
 	CathedralNaveLeaves.write(on, "ELEVATOR", middle + Vector2(-8, -3.2) * DOTS, 16 * DOTS, "serif", 26, ink, HORIZONTAL_ALIGNMENT_CENTER)
 	on.draw_circle(middle + Vector2(0, 2.4) * DOTS, 9, Color("a8301f"), true, -1.0, true)
-	CathedralNaveLeaves.write(on, "The red dot is where you got out.", Vector2(60, on.size.y - 78), 700, "serif_italic", 27, Color("5a4c3c"))
+	CathedralNaveLeaves.write(on, "The red dot marks the elevator door.", Vector2(60, on.size.y - 78), 700, "serif_italic", 27, Color("5a4c3c"))
 	var y := 60.0
 	for i: int in (plan.keys as Array).size():
 		var key: Array = plan.keys[i]

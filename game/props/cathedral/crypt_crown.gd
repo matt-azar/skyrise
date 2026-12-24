@@ -40,7 +40,7 @@ func _use(player: Player) -> void:
 	_set_worn(false)
 	hands.take(_crown)
 	_handle.prompt = "Put the crown back"
-	Captions.say(self, "It weighs nothing, and smells of low tide.")
+	Captions.say(self, "It is light, and smells of the sea.")
 
 
 func _wear(player: Player) -> void:
@@ -48,8 +48,6 @@ func _wear(player: Player) -> void:
 	_crown.transform = _crown.pose
 	Hands.of(player).describe()
 	Sounds.play(player, "cathedral_crypt_sprig", Vector3(0, 1.7, 0), -6.0, 0.7)
-	if _worn:
-		Captions.say(self, "It fits. It would fit anyone.")
 
 
 func _set_worn(now: bool) -> void:

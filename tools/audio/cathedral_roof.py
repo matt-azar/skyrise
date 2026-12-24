@@ -90,12 +90,6 @@ def loop_cathedral_roof_draft(): return _wind(9, 180, 900, 0.9)
 def cathedral_roof_gust(): return shape(band(noise(2.4), 150, 1300), 0.9, 1.2)
 
 
-def loop_cathedral_roof_sea():
-    t = times(12)
-    surge = np.maximum(np.sin(2 * np.pi * t / 6), -0.35) + 0.4
-    return seamless(band(noise(12), 80, 520) * surge + 0.3 * band(noise(12), 700, 3200) * np.maximum(np.sin(2 * np.pi * t / 6 - 0.8), 0) ** 2, 1.5)
-
-
 def loop_cathedral_roof_kite():
     t = times(5)
     return seamless(band(noise(5), 500, 3800) * (0.25 + 0.75 * np.abs(np.sin(2 * np.pi * (11 * t + 0.6 * np.sin(2 * np.pi * t / 2.5)))) ** 3), 0.8)

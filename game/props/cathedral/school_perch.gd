@@ -82,7 +82,7 @@ func _process(delta: float) -> void:
 
 func _pour(player: Player) -> void:
 	if cups == 0:
-		Captions.say(self, "Empty, and still warm.")
+		Captions.say(self, "The flask is empty.")
 		return
 	cups -= 1
 	sound("cathedral_school_pour", CRATE, -8.0, 1.2)

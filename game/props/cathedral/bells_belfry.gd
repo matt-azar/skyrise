@@ -10,7 +10,6 @@ const MOUTHS: Array[float] = [0.70, 0.73, 0.78, 0.85, 0.93, 0.98, 1.08, 1.20]
 const AXLE := 1.42
 const NAMES: Array[String] = ["the Lamp", "Frost", "Harbor", "the Rope", "Eleven", "Morning", "the Ringing", "Maren"]
 const WEIGHTS: Array[String] = ["5 hundredweight", "5 hundredweight", "6 hundredweight", "7 hundredweight", "9 hundredweight", "10 hundredweight", "14 hundredweight", "19 hundredweight"]
-const WORDS: Array[String] = ["I am small and seen from far.", "I hold my breath.", "Come in, come in.", "Hands made me ready.", "I count them home.", "I tell the end of night.", "I have not stopped.", "I call the twelfth."]
 
 @export var places: Array = [] ## [x, z] of each bell, treble to tenor
 
@@ -51,7 +50,7 @@ func _name(i: int) -> void:
 	box(Vector3(0.36, 0.13, 0.008), Vector3(0, 0, 0.0), "cathedral_bells_brass", plate)
 	words("%d   %s" % [i + 1, NAMES[i].to_upper().trim_prefix("THE ")], 0.05, Vector3(0, 0, 0.006), Color("1d1a18"), "serif_bold", plate).visibility_range_end = 9.0
 	handle("Read the bell", Vector3(0.42, 0.24, 0.06), Vector3(0, 0, 0.02), func(_player: Player) -> void:
-		Captions.say(self, "%s, %s. Cast around the lip: \"%s\"" % [NAMES[i][0].to_upper() + NAMES[i].substr(1), WEIGHTS[i], WORDS[i]]), plate)
+		Captions.say(self, "%s, %s." % [NAMES[i][0].to_upper() + NAMES[i].substr(1), WEIGHTS[i]]), plate)
 
 
 func place_of(bell: int) -> Vector3:

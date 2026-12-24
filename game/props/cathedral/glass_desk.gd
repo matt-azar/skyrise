@@ -207,7 +207,7 @@ func _draw() -> void:
 	_button(&"after", ">")
 	_button(&"undo", "Undo")
 	_button(&"rest", "Fill the rest")
-	_button(&"ines", "As Ines would")
+	_button(&"ines", "Suggested colors")
 	_button(&"set_in", "Lead it up and put it in", true)
 	_words("%d of %d pieces have glass" % [design.colored(), design.pieces.size()], Rect2(640, 704, 600, 40), 22, "serif")
 

@@ -107,16 +107,16 @@ func wanted() -> Array[int]:
 
 func _set_stone(player: Player) -> void:
 	if set_stones.size() == STONES.size():
-		Captions.say(self, "It is holding itself up. Nothing else in here does." if stands else "Every stone is in. The wedges can come out.")
+		Captions.say(self, "The arch stands." if stands else "Every stone is in. Knock out the wedges.")
 		return
 	var held := Hands.of(player).item
 	if held == null or not String(held.id).begins_with(HELD):
-		Captions.say(self, "Seven stones, and a drawing on the easel.")
+		Captions.say(self, "Bring one of the seven stones. The drawing is on the easel.")
 		return
 	var number := String(held.id).get_slice(":", 1).to_int()
 	if not number in wanted():
 		sound("cathedral_crypt_rock", Vector3(0, SPRING + 0.5, 0), -2.0)
-		Captions.say(self, "It rocks. This isn't the next one up." if number != STONES[KEY] else "That one goes in last, from above.")
+		Captions.say(self, "This is not the next stone." if number != STONES[KEY] else "The keystone goes in last.")
 		return
 	Hands.of(player).give()
 	add_child(held)
@@ -130,7 +130,7 @@ func _set_stone(player: Player) -> void:
 
 func _strike() -> void:
 	if set_stones.size() < STONES.size():
-		Captions.say(self, "Not until the last stone is in.")
+		Captions.say(self, "Set every stone first.")
 		return
 	stands = true
 	sound("cathedral_crypt_knock", Vector3(0, SPRING, 0), 0.0)
@@ -140,7 +140,7 @@ func _strike() -> void:
 	drop.tween_callback(func() -> void: sound("cathedral_crypt_settle", Vector3(0, SPRING + 0.8, 0), 2.0))
 	drop.tween_interval(1.6)
 	drop.tween_callback(func() -> void:
-		Captions.say(self, "It drops an inch, thinks about it, and stands.")
+		Captions.say(self, "The arch stands.")
 		_clear_later())
 	_show()
 

@@ -6,7 +6,6 @@ const REST := Transform3D(Basis.IDENTITY, Vector3(0, 0.07, 0.075))
 
 var _here: Node3D
 var _use: Interactable
-var _taps := 0
 
 
 func _ready() -> void:
@@ -34,7 +33,7 @@ func _on_used(player: Player) -> void:
 			sound("cathedral_nave_latch", Vector3(0, 1.3, 0.1), -8.0, 1.2)
 			_show(true)
 		else:
-			Captions.say(self, "The staff is out for a walk.", 2.5)
+			Captions.say(self, "The staff is not on its pegs.", 2.5)
 		return
 	var staff := Held.new(&"cathedral_staff", "Verger's staff", Vector3(0.07, 1.4, 0.07))
 	staff.add_child(MeshInstance3D.new())
@@ -48,7 +47,6 @@ func _on_used(player: Player) -> void:
 
 
 func _tap(player: Player) -> void:
-	_taps += 1
 	var staff := Hands.of(player).item
 	if staff != null:
 		var down := staff.create_tween()
@@ -61,8 +59,6 @@ func _tap(player: Player) -> void:
 	var here := Cathedral.of(self)
 	if here != null:
 		here.tell(&"tapped")
-		if _taps == 1:
-			Captions.say(self, "It goes all the way to the altar, and comes back sounding important.", 4.0)
 		await get_tree().create_timer(0.55, false).timeout
 		if is_inside_tree() and is_instance_valid(player):
 			Sounds.play(player, "cathedral_nave_echo", Vector3(0, 2, -14), -8.0, 0.8)

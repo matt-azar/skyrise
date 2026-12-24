@@ -190,7 +190,7 @@ CLOISTER = {
     "plants": prop([], script=SCRIPT + "plants"), "birds": prop([], script=SCRIPT + "birds"), "moths": prop([], script=SCRIPT + "moths"), "evening": prop([], script=SCRIPT + "evening"),
     "herbal": prop([b(0.44, 0.02, 0.3, 0, 0, 0, OAK_LOOSE, r=0.006)], script=SCRIPT + "herbal"),
     "ladder": look([tube([[-0.2, 0, 0.42], [-0.17, 2.9, 0.0]], 0.02, PALEOAK), tube([[0.2, 0, 0.42], [0.17, 2.9, 0.0]], 0.02, PALEOAK), *[tube([[-0.195 + i * 0.003, 0.3 + i * 0.29, 0.377 - i * 0.042], [0.195 - i * 0.003, 0.3 + i * 0.29, 0.377 - i * 0.042]], 0.014, PALEOAK, sides=6) for i in range(9)], cyl(0.15, 0.13, 0.33, 0, 0.3, TIN), cyl(0.135, 0.004, 0.33, 0.115, 0.3, "#24365e r0.4"), tube([[0.33, 0.1, 0.3], [0.38, 0.28, 0.33]], 0.008, PALEOAK), hit(0.4, 1.8, 0.35, 0, 0, 0.25)], "Look at the paint can", (0.33, 0.1, 0.3), (0.24, 0.3, 0.24),
-                   ["Dusk, number four. The sky is due another coat.", "Under the lid someone has tried three blues and written “no” by two of them.", "Stars are touched in with the end of the brush."]),
+                   ["The label says Dusk, number four.", "The lid has three test patches of blue."]),
 }
 
 

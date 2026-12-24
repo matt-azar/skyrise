@@ -1,7 +1,7 @@
 class_name CathedralTranseptBook
 extends Prop
-## The book of remembrance. The player types a name and it stays there. Later, when nobody is
-## looking, somebody lays a sprig of heather on the page.
+## The book of remembrance. The player types a name and it stays there. By the
+## next visit somebody has laid a sprig of heather on the page.
 
 const SPREAD := Vector2(0.56, 0.38)
 const PIXELS := Vector2i(1320, 896)
@@ -35,7 +35,7 @@ class Page extends Control:
 		for page: int in 2:
 			var left := page * half + 56.0
 			var wide := half - 112.0
-			draw_string(Lettering.font("serif_bold"), Vector2(left, 88), "Remember" if page == 0 else "these", HORIZONTAL_ALIGNMENT_CENTER, wide, 46, Color("22438f") if page == 0 else Color("8a2430"))
+			draw_string(Lettering.font("serif_bold"), Vector2(left, 88), "In Remembrance", HORIZONTAL_ALIGNMENT_CENTER, wide, 46, Color("22438f") if page == 0 else Color("8a2430"))
 			draw_line(Vector2(left + wide * 0.3, 112), Vector2(left + wide * 0.7, 112), Color("a8843f"), 2.5)
 			for row: int in ROWS:
 				var y := 200.0 + row * 92.0
@@ -114,18 +114,6 @@ func write(name_written: String) -> void:
 	_at = _last()
 	_show()
 	fact("cathedral_remembered")
-	if not heather:
-		_lay_heather()
-
-
-func _lay_heather() -> void:
-	await get_tree().create_timer(20.0, false).timeout
-	var here := Cathedral.of(self) if is_inside_tree() else null
-	if here != null:
-		here.when_unseen(self, Vector3(0, 0.05, 0), func() -> void:
-			if not _station.in_use():
-				heather = true
-				_show())
 
 
 func _last() -> int:

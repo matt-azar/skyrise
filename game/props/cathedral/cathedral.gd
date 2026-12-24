@@ -18,25 +18,25 @@ const GROUP := &"cathedral"
 ## The verger's duties by id, in the order of the book.
 const ROUND: Dictionary[String, String] = {
 	"organ": "Play the great organ.",
-	"wind": "Raise the wind.",
-	"tune": "Tune the pipe that wandered.",
+	"wind": "Give the organ wind.",
+	"tune": "Tune the pipe that is out of tune.",
 	"candle": "Light a candle.",
-	"labyrinth": "Walk the labyrinth to its middle.",
-	"font": "Mend the names in the font book.",
-	"evensong": "Bring in the choir.",
-	"altar": "Dress the high altar.",
-	"pendulum": "Set the pendulum swinging.",
-	"clock": "Let the clock's procession out.",
+	"labyrinth": "Walk the labyrinth to the center.",
+	"font": "Restore the names in the font book.",
+	"evensong": "Conduct the choir at evensong.",
+	"altar": "Set out the high altar.",
+	"pendulum": "Start the pendulum.",
+	"clock": "Start the clock's procession.",
 	"brass": "Take a rubbing of a brass.",
 	"garden": "Water the cloister garden.",
-	"incense": "Fill the thurible and swing it.",
-	"crypt": "Call on the founders.",
-	"lamp": "See to Saint Maren's lamp.",
-	"spring": "Draw from the spring.",
-	"echo": "Answer the echo organ.",
+	"incense": "Fill and swing the thurible.",
+	"crypt": "Visit the founders' tombs.",
+	"lamp": "Trim and fill Saint Maren's lamp.",
+	"spring": "Draw water from the spring.",
+	"echo": "Play the echo organ.",
 	"bells": "Ring the last change.",
 	"clockwork": "Wind the great clock.",
-	"carillon": "Play the bells by hand.",
+	"carillon": "Play the carillon.",
 	"window": "Make a window.",
 	"scribe": "Finish the scribe's page.",
 	"handbells": "Ring the handbells in order.",
@@ -63,7 +63,7 @@ static func keep(from: Node, id: String) -> void:
 	(here.memory.get_or_add("kept", []) as Array).append(id)
 	here.tell(&"kept", {"id": id})
 	here.changed.emit()
-	Captions.say(from, "Ticked in the round book: %s  %d of %d." % [ROUND[id], here.kept().size(), ROUND.size()], 4.0)
+	Captions.say(from, "Round book: %s  %d of %d done." % [ROUND[id], here.kept().size(), ROUND.size()], 4.0)
 
 
 func _enter_tree() -> void:

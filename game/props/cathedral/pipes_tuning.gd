@@ -52,7 +52,7 @@ func _ready() -> void:
 	_mark = box(Vector3(0.05, 0.004, 0.02), Vector3.ZERO, "#1f3f94 r0.5")
 	_true = loop("loop_cathedral_pipes_principal", Vector3(0, 1.3, 0), -13.0, 9.0)
 	_other = loop("loop_cathedral_pipes_principal", Vector3(0, 1.3, 0), -13.0, 9.0)
-	_station = station("Tune the pipes", "[A] [D]  Pipe     [W] [S]  Slide up, slide down. Tap for a hair, hold for more     Tune until the beating stops",
+	_station = station("Tune the pipes", "[A] [D]  Pipe     [W] [S]  Move the slide. Tap for a small step     Tune until the beating stops",
 			Vector3(0.95, 0.9, 0.3), Vector3(0, TOP + 0.35, 0), Vector3(0, TOP + 0.62, 0.95), Vector3(0, TOP + 0.4, 0))
 	_station.field_of_view = 62.0
 	_station.began.connect(_begin)
@@ -98,7 +98,7 @@ func _begin() -> void:
 	_still = 0.0
 	_show()
 	if not _has_wind:
-		_station.say_hint("There is no wind. The blower is in the engine room, down in the crypt.")
+		_station.say_hint("There is no wind. The blower is in the engine room, level 75")
 		return
 	_true.play()
 	_other.play()
@@ -132,7 +132,7 @@ func nudge(by: float) -> void:
 		return
 	if chosen != stray: # A pipe the player meddles with becomes the one that is out.
 		if absf(cents) > TRUE_ENOUGH:
-			Captions.say(self, "This one is true. Leave it, and find the one that beats.", 3.0)
+			Captions.say(self, "This pipe is in tune. Another one is not.", 3.0)
 			return
 		stray = chosen
 		cents = 0.0
@@ -157,7 +157,7 @@ func _process(delta: float) -> void:
 		_is_done = true
 		cents = 0.0
 		_show()
-		Captions.say(self, "The beating slows, and stops. One sound where there were two.", 4.0)
+		Captions.say(self, "The pipe is in tune.", 4.0)
 		Cathedral.keep(self, "tune")
 
 
@@ -173,5 +173,5 @@ func _show() -> void:
 	_other.pitch_scale = base * pow(2.0, error() / 1200.0)
 	if _station.in_use() and _has_wind:
 		var rate := beats()
-		var pace := "true" if rate < 0.35 else "beating slowly" if rate < 2.5 else "beating" if rate < 6.0 else "beating fast"
+		var pace := "in tune" if rate < 0.35 else "beating slowly" if rate < 2.5 else "beating" if rate < 6.0 else "beating fast"
 		_station.say_hint("%s: %s     [A] [D]  Pipe     [W] [S]  Slide up, down" % [NAMES[chosen], pace])

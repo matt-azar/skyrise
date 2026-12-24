@@ -6,7 +6,6 @@ const ID := &"cathedral_flowers"
 const KINDS: Array[String] = ["rose", "lily", "holly", "lavender", "fern", "marigold"]
 const NAMES := {"rose": "a rose", "lily": "a lily", "holly": "sea holly", "lavender": "lavender", "fern": "a fern", "marigold": "a marigold"}
 const MOST := 11
-const SAYS: Array[String] = ["One is a statement.", "", "Three. Always odd numbers, said the lady who did this.", "", "Five. It is beginning to lean on itself.", "", "Seven. That would do for a Sunday.", "", "Nine. A wedding.", "", "Eleven, and room for one more that is never put in."]
 
 var stems: Array = []
 var gone := false # The vase is somewhere else.
@@ -42,17 +41,14 @@ func _ask() -> void:
 
 func _add(_player: Player, kind: String) -> void:
 	if gone:
-		Captions.say(self, "The vase is out. There are more under the bench.")
+		Captions.say(self, "Take a new vase first.")
 		return
 	if stems.size() >= MOST:
-		Captions.say(self, "It is full. Taking one out is harder than putting one in.")
+		Captions.say(self, "The vase is full.")
 		return
 	stems.append(kind)
 	sound("greenhouse_leaves", _vase.position, -14.0, 1.3)
 	_show()
-	var says := SAYS[stems.size() - 1]
-	if not says.is_empty():
-		Captions.say(self, says)
 
 
 func _carry(player: Player) -> void:
@@ -65,7 +61,7 @@ func _carry(player: Player) -> void:
 		stems = []
 		gone = false
 	elif stems.is_empty():
-		Captions.say(self, "A plain blue vase, waiting to be told.")
+		Captions.say(self, "The vase is empty.")
 		return
 	else:
 		Hands.of(player).take(make(stems))

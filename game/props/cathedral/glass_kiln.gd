@@ -50,14 +50,14 @@ func _on_used(player: Player) -> void:
 			is_open = true
 			state = LOADED
 			sound("cathedral_glass_kiln_door", HOLE)
-			Captions.say(self, "A painted roundel on a bed of whiting. The paint is only dust yet.", 3.5)
+			Captions.say(self, "The painted roundel has not been fired.", 3.5)
 		LOADED:
 			is_open = false
 			state = FIRING
 			sound("cathedral_glass_kiln_door", HOLE, 0.0, 0.85)
 			_fire()
 		FIRING:
-			Captions.say(self, "Not yet. Open it now and it cracks.", 2.5)
+			Captions.say(self, "The kiln is still firing.", 2.5)
 		DONE:
 			if is_open:
 				Hands.of(player).take(_fired())
@@ -67,7 +67,6 @@ func _on_used(player: Player) -> void:
 			else:
 				is_open = true
 				sound("cathedral_glass_kiln_door", HOLE)
-				Captions.say(self, "The paint has sunk in. It will outlast the wall it goes in.", 3.5)
 	_show()
 
 
@@ -82,7 +81,7 @@ func _fire() -> void:
 	state = DONE
 	_roar.stop()
 	sound("cathedral_glass_done", HOLE)
-	Captions.say(self, "Tick, tick. The kiln is cooling.", 2.5)
+	Captions.say(self, "The roundel has been fired.", 2.5)
 	_show()
 
 

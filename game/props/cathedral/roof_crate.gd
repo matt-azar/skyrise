@@ -50,4 +50,4 @@ func _shift(now: bool, instant := false) -> void:
 	sound("cathedral_roof_lid", Vector3(0, HIGH, 0), -7.0, 0.9 if now else 0.8)
 	create_tween().tween_property(_lid, "transform", to, 0.5).set_trans(Tween.TRANS_SINE)
 	if now:
-		Captions.say(self, "Waves, packed in Sund straw. It still smells of the sea.", 4.0)
+		Captions.say(self, "A roof boss carved with waves, packed in straw.", 4.0)

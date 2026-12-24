@@ -1,30 +1,106 @@
 {
-  "boats": ["Skua", "Patience", "Twin Sisters", "Bonny Day", "Tern", "Herring Queen", "Little Lamp", "Selkie", "Morning Wind", "Kittiwake", "Old Bet", "Homeward"],
+  "boats": [
+    "Skua",
+    "Patience",
+    "Twin Sisters",
+    "Bonny Day",
+    "Tern",
+    "Herring Queen",
+    "Little Lamp",
+    "Selkie",
+    "Morning Wind",
+    "Kittiwake",
+    "Old Bet",
+    "Homeward"
+  ],
   "bosses": {
     "lamp": "The first boss: the lamp.",
     "frost": "The second boss: the frost.",
     "harbor": "The third boss: the dark harbor.",
-    "rope": "The fourth boss: the rope. The pendulum hangs from her hands.",
-    "eleven": "The fifth boss: the eleven. Count them.",
+    "rope": "The fourth boss: the rope. The pendulum hangs from this stone.",
+    "eleven": "The fifth boss: the eleven boats.",
     "morning": "The sixth boss: the morning.",
-    "ringing": "The seventh boss: the ringing. It has no end carved on it."
+    "ringing": "The seventh boss: the ringing."
   },
   "remembered": [
-    ["", "My grandmother, who hummed"],
-    ["", "All in the twelfth boat"],
-    ["", "Whoever painted the numbers"],
-    ["", "Biscuit, a good dog"],
-    ["", "The ones nobody wrote down"],
-    ["", "My brother"],
-    ["", "Dad (he hated churches, he liked this one)"]
+    [
+      "",
+      "My grandmother"
+    ],
+    [
+      "",
+      "The crew of the Homeward"
+    ],
+    [
+      "",
+      "The masons of Sund"
+    ],
+    [
+      "",
+      "Biscuit, our dog"
+    ],
+    [
+      "",
+      "My brother"
+    ],
+    [
+      "",
+      "Dad"
+    ]
   ],
-  "speak": [
-    {"ask": "speak_hello", "answers": [["I'm tired.", "speak_tired"], ["I miss someone.", "speak_miss"], ["I was unkind to somebody.", "speak_unkind"], ["I only wanted to sit.", "speak_sit"]]},
-    {"ask": "speak_more", "answers": [["Is somebody there?", "speak_there"], ["I don't know what to do.", "speak_do"], ["Thank you.", "speak_thanks"]]}
-  ],
-  "listen": [
-    {"ask": "listen_peppermints", "answers": [["He won't mind.", "listen_mind"], ["Put one back.", "listen_back"], ["(Say nothing.)", "listen_nothing"]]},
-    {"ask": "listen_number", "answers": [["It's still holding.", "listen_holding"], ["I like it that way.", "listen_like"], ["(Say nothing.)", "listen_nothing"]]},
-    {"ask": "listen_quiet", "answers": [["Not at all.", "listen_glad"], ["Stay as long as you like.", "listen_glad"], ["(Say nothing.)", "listen_nothing"]]}
+  "booth": [
+    [
+      {
+        "title": "Psalm 23",
+        "lines": [
+          "psalm_23_1",
+          "psalm_23_2",
+          "psalm_23_3",
+          "psalm_23_4",
+          "psalm_23_5"
+        ]
+      },
+      {
+        "title": "Psalm 107, verses 23 to 30",
+        "lines": [
+          "psalm_107_1",
+          "psalm_107_2",
+          "psalm_107_3",
+          "psalm_107_4"
+        ]
+      },
+      {
+        "title": "Psalm 121",
+        "lines": [
+          "psalm_121_1",
+          "psalm_121_2",
+          "psalm_121_3",
+          "psalm_121_4"
+        ]
+      }
+    ],
+    [
+      {
+        "title": "The lamp",
+        "lines": [
+          "lamp_1",
+          "lamp_2"
+        ]
+      },
+      {
+        "title": "The bell",
+        "lines": [
+          "bell_1",
+          "bell_2"
+        ]
+      },
+      {
+        "title": "Saint Maren's day",
+        "lines": [
+          "day_1",
+          "day_2"
+        ]
+      }
+    ]
   ]
 }

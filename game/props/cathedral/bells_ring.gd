@@ -69,7 +69,6 @@ var _page: SubViewport
 var _voice: Voice
 var _asked := 0
 var _ask: Interactable
-var _ghost := -1.0
 
 
 static func of(node: Node) -> CathedralBellsRing:
@@ -107,7 +106,7 @@ func _ready() -> void:
 	_voice = Voice.add_to(self, Vector3(0, 1.6, 0))
 	_voice.earshot = 7.0
 	_build_lantern()
-	_ask = handle("Let them ring", Vector3(0.9, 0.84, 0.9), Vector3(0, 2.29, 0), func(_player: Player) -> void: ask())
+	_ask = handle("Set the bells ringing", Vector3(0.9, 0.84, 0.9), Vector3(0, 2.29, 0), func(_player: Player) -> void: ask())
 	_place_ropes()
 	set_process(false)
 
@@ -134,8 +133,8 @@ func remark() -> String:
 
 func advice() -> Array[String]:
 	if mine > 0:
-		return ["Follow the blue line, place by place.", "Pull when your lamp turns gold.", "The bell speaks a moment after.", "If you are late, they wait."]
-	return ["Take a rope.", "The other seven know their places."]
+		return ["Follow the blue line, place by place.", "Pull when your lamp turns gold.", "The bell sounds a moment later.", "If you are late, the others wait."]
+	return ["Take a rope.", "Or set all eight bells ringing."]
 
 
 func my_place() -> int:
@@ -261,7 +260,7 @@ func begin(id: String) -> bool:
 	if _running:
 		return false
 	if id == "last" and mine == 1:
-		Captions.say(self, "The treble is taken. Try another rope for the last change.")
+		Captions.say(self, "The last change is rung from ropes 2 to 8.")
 		return false
 	touch = id
 	var made := CathedralBellsMethods.touch(id)
@@ -313,7 +312,7 @@ func _run(from: float) -> void:
 	_late = ""
 	_waited = 0.0
 	_running = true
-	_ask.prompt = "Ask them to stand"
+	_ask.prompt = "Stop the bells"
 	_wake()
 	_show()
 
@@ -365,10 +364,6 @@ func _process(delta: float) -> void:
 	while not _queue.is_empty() and float(_queue[0][0]) <= _now:
 		var blow: Array = _queue.pop_front()
 		_sound(int(blow[1]), int(blow[2]))
-	if _ghost > 0.0:
-		_ghost -= delta
-		if _ghost <= 0.0 and up and not _running: # Whoever has the treble is pleased.
-			_queue.append([_now + _swing(1, 180.0 if _to[0] < 0.0 else -180.0, 0.55), 1, -1])
 	if _running and _next >= rows.size() * 8 and _queue.is_empty() and (mine == 0 or _lowering or _my_row >= rows.size()):
 		_end()
 	if _here() == 0:
@@ -395,7 +390,7 @@ func _count(delta: float) -> void:
 			_waited += delta
 			if _waited > 20.0:
 				_waited = 0.0
-				Captions.say(self, "They stand, and wait for you to be ready.")
+				Captions.say(self, "The ringing has stopped.")
 				_joined = false
 				_pull_row(HOLD)
 				stand()
@@ -462,7 +457,7 @@ func _is_still(bell: int) -> bool:
 
 func _end() -> void:
 	_running = false
-	_ask.prompt = "Let them ring"
+	_ask.prompt = "Set the bells ringing"
 	if _lowering:
 		_lowering = false
 		rows.clear()
@@ -478,7 +473,7 @@ func _end() -> void:
 		if touch == "last":
 			_come_home()
 		else:
-			Captions.say(self, "\"Stand.\"  Clean blows: %d of %d." % [clean, pulled], 5.0)
+			Captions.say(self, "Clean blows: %d of %d." % [clean, pulled], 5.0)
 	rows.clear()
 	_offer()
 	_show()
@@ -486,8 +481,7 @@ func _end() -> void:
 
 
 func _come_home() -> void:
-	Captions.say(self, "5,040. The bells have come home.", 5.0)
-	_ghost = 7.0
+	Captions.say(self, "5,040 changes. The peal is complete.", 5.0)
 	var here := Cathedral.of(self)
 	if here != null:
 		here.memory["bells_home"] = true

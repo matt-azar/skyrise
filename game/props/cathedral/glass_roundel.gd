@@ -41,7 +41,7 @@ func _turn(ring: int) -> void:
 	var whole := turned.count(0) == 3
 	if whole and not is_whole:
 		sound("cathedral_glass_done", AT)
-		Captions.say(self, "There. A lamp, a boat going home, and a small one behind it.", 4.0)
+		Captions.say(self, "The picture is restored.", 4.0)
 	is_whole = whole
 	_show(0.45)
 

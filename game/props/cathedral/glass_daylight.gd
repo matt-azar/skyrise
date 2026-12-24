@@ -2,12 +2,12 @@ class_name CathedralGlassDaylight
 extends Prop
 ## Two old lights in a cabinet, with a crank that turns the day behind them.
 
-const TIMES: Array[Array] = [ # Name, color, brightness, what to notice
-	["Noon", "fff6e4", 1.35, "Noon. The reds shout and the whites burn."],
-	["Evening", "ffc08a", 0.95, "Evening. The gold has its hour."],
-	["Dusk", "6f8fe0", 0.62, "Dusk. The reds go out first. The blues stay up."],
-	["Night", "8a6a44", 0.16, "Night. Now it is a picture for people outside."],
-	["Dawn", "c4d4ff", 0.8, "Dawn. The blues are up before anyone."],
+const TIMES: Array[Array] = [ # Name, color, brightness
+	["Noon", "fff6e4", 1.35],
+	["Evening", "ffc08a", 0.95],
+	["Dusk", "6f8fe0", 0.62],
+	["Night", "8a6a44", 0.16],
+	["Dawn", "c4d4ff", 0.8],
 ]
 
 var hour := 0
@@ -26,7 +26,7 @@ func _ready() -> void:
 	_crank.rotation.z = 0.0
 	tube([Vector3(0, 0, 0), Vector3(0, 0, 0.05), Vector3(0, 0.1, 0.05)], 0.008, "#a8843f r0.32 m0.9", _crank)
 	cylinder(0.014, 0.05, Vector3(0, 0.1, 0.085), "#33231a r0.5", _crank).rotation.x = PI / 2.0
-	var turn := handle("Turn the day", Vector3(0.95, 0.24, 0.16), Vector3(0, 0.8, 0.2), func(_player: Player) -> void: _turn())
+	var turn := handle("Turn the crank", Vector3(0.95, 0.24, 0.16), Vector3(0, 0.8, 0.2), func(_player: Player) -> void: _turn())
 	turn.name = "Crank"
 	_show(0.0)
 
@@ -36,7 +36,7 @@ func _turn() -> void:
 	sound("cathedral_glass_shutter", _crank.position)
 	create_tween().tween_property(_crank, "rotation:z", _crank.rotation.z - TAU, 1.1).set_trans(Tween.TRANS_SINE)
 	_show(1.2)
-	Captions.say(self, String(TIMES[hour][3]), 3.5)
+	Captions.say(self, String(TIMES[hour][0]), 3.5)
 
 
 func _show(seconds: float) -> void:

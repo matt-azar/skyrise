@@ -21,9 +21,9 @@ func _ready() -> void:
 	for side: float in [-1.0, 1.0]:
 		Blocks.add_shape(self, "Box%d" % side, Vector3(0.36, 1.1, 0.36), Vector3(-16.075 + side * 1.12, 0.55, -8.15))
 		Blocks.add_shape(self, "Ball%d" % side, Vector3(0.4, 0.5, 0.4), Vector3(-16.075 + side * 1.2, 0.25, -5.62))
-	_talk("Smell the roses", Vector3(0.5, 1.4, 0.4), Vector3(-14.42, 1.75, -9.98), ["They smell of roses. It is a relief when things do.", "“St. Maren’s Blush.” It came over in a boot."])
-	_talk("Smell the roses", Vector3(0.6, 1.3, 0.4), Vector3(-17.75, 1.6, -7.70), ["An old climber. It was here before the wall, if you ask it.", "One bloom has already opened toward the elevator."])
-	_talk("Pick a medlar", Vector3(0.7, 0.7, 0.7), Vector3(-16.75, 1.95, -12.05), ["Hard as a doorknob. Medlars are eaten rotten, in November, by the patient.", "You put it back where nobody will notice.", "The tree has lost one limb and kept the grudge."])
+	_talk("Smell the roses", Vector3(0.5, 1.4, 0.4), Vector3(-14.42, 1.75, -9.98), ["The label says “St. Maren’s Blush.”"])
+	_talk("Smell the roses", Vector3(0.6, 1.3, 0.4), Vector3(-17.75, 1.6, -7.70), ["It is an old climbing rose."])
+	_talk("Pick a medlar", Vector3(0.7, 0.7, 0.7), Vector3(-16.75, 1.95, -12.05), ["It is too hard to eat. Medlars are picked in November and kept until they are soft."])
 
 
 func _talk(prompt: String, size: Vector3, at: Vector3, lines: Array[String]) -> void:

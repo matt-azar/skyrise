@@ -90,8 +90,8 @@ func test_crypt_organ_plays_and_is_answered() -> void:
 	# Nobody looks, and it plays.
 	game.player.place(organ.to_global(Vector3(-2.5, 0.02, 3.5)), PI, 0.0)
 	organ._alone = CathedralCryptOrgan.WAIT - 1.0
-	await wait_until(func() -> bool: return organ.waiting and organ.is_playing_by_itself(), 4.0, "the organ to play by itself")
-	check(not organ._slip.text.is_empty(), "nothing written down")
+	await wait_until(func() -> bool: return organ.is_playing_by_itself(), 4.0, "the organ to play by itself")
+	check(not organ._slip.text.is_empty(), "no line on the card")
 	played[0] = true
 	await wait_until(func() -> bool: return not organ.is_playing_by_itself(), 8.0, "it to stop")
 	await stand(organ, Vector3(-0.6, 0, 1.2))

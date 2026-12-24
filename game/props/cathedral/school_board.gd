@@ -118,7 +118,7 @@ func sing() -> void:
 	_pointer.visible = singing
 	set_process(singing)
 	if singing and notes.is_empty():
-		Captions.say(self, "The choir breathes in, looks at the board, and breathes out again.")
+		Captions.say(self, "There are no notes on the board.")
 
 
 func _note(note: int, seconds: float) -> void:

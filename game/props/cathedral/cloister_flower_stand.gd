@@ -30,9 +30,8 @@ func _used(player: Player) -> void:
 	elif Hands.has(self, CathedralCloisterFlowers.ID):
 		stems = (Hands.of(player).item.data["stems"] as Array).duplicate()
 		Hands.of(player).discard()
-		Captions.say(self, "The room is better for it. The minutes will say so.")
 	else:
-		Captions.say(self, "A ring of old water marks. Flowers are done in the sacristy, through the screen.")
+		Captions.say(self, "Flowers are arranged in the sacristy, through the screen.")
 		return
 	sound("clink", Vector3(0, 0.95, 0), -14.0, 0.8)
 	_show()

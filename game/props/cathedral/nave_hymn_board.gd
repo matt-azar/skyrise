@@ -40,8 +40,6 @@ func change(_player: Player, i: int) -> void:
 	var here := Cathedral.of(self)
 	if here != null:
 		here.memory["hymn"] = int(rows[i])
-	if int(rows[i]) == 222:
-		Captions.say(self, "222. The one for those at sea.", 2.5)
 
 
 func _show() -> void:

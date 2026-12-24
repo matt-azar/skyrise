@@ -15,8 +15,8 @@ const LANDING := -0.85 ## The trolley's Z over the floor
 const WALK := 1.25 ## Meters a second
 const SLOTS: Array[Vector3] = [Vector3(-4.75, 0, -0.85), Vector3(-7.75, 0, -0.85), Vector3(-9.0, 0, -0.8), Vector3(-9.0, 0, -2.3)]
 const LOADS: Array[String] = ["crate", "boss", "gull", "chair"]
-const WORDS: Array[String] = ["Crate 10,902, from Sund. It has only taken since 1911.", "A boss for the crossing. The bell, and nobody to hang it.",
-		"A stone gull. It is not on the list. It does not look sorry.", "An armchair. The label says: Tolliver, attic, and about time."]
+const WORDS: Array[String] = ["Crate 10,902, from Sund.", "The roof boss carved with a bell.",
+		"A stone gull for the parapet.", "An armchair. The label says “Tolliver, attic.”"]
 
 ## How many loads are up, and how high the next one hangs.
 var landed := 0
@@ -176,7 +176,7 @@ func _begin() -> void:
 	_look = Vector2(1.45, -0.06)
 	_told = false
 	if landed >= LOADS.size():
-		Captions.say(self, "Nothing left down there. It still turns nicely.", 3.0)
+		Captions.say(self, "There are no more loads to raise.", 3.0)
 
 
 func _process(delta: float) -> void:
@@ -208,7 +208,7 @@ func _process(delta: float) -> void:
 		if is_up() and landed < LOADS.size() and not _told:
 			_told = true
 			sound("cathedral_roof_pawl", AXLE, -4.0, 0.7)
-			Captions.say(self, "The pawl drops and holds. Step out and swing it in.", 4.0)
+			Captions.say(self, "The load is up. Step out and swing it in.", 4.0)
 
 
 func _bring_in() -> void:

@@ -49,10 +49,10 @@ func weigh(by: int) -> void:
 	set_process(true)
 	_show()
 	if loaves == DOZEN - 1 and by > 0:
-		Captions.say(self, "Twelve loaves, and still a little short.", 4.0)
+		Captions.say(self, "Twelve loaves are not enough.", 4.0)
 	elif loaves == DOZEN:
 		sound("cathedral_transept_glass_tap", Vector3(0, TOP + BEAM, 0), -8.0, 0.7)
-		Captions.say(self, "Thirteen. Level.", 4.0)
+		Captions.say(self, "Thirteen loaves balance the weight.", 4.0)
 		fact("cathedral_dozen")
 
 

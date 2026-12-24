@@ -12,7 +12,6 @@ var _lid: Node3D
 var _petals: CPUParticles3D
 var _station: PropStation
 var _draft: AudioStreamPlayer3D
-var _left := 5
 
 
 func _ready() -> void:
@@ -74,6 +73,3 @@ func drop() -> void:
 		return
 	_petals.restart()
 	sound("cathedral_roof_petals", UNDER, -14.0)
-	_left -= 1
-	if _left == 4:
-		Captions.say(self, "They take their time. Somebody will wonder, tomorrow, about the petals.", 4.0)

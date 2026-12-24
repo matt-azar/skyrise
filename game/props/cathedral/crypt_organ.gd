@@ -4,8 +4,9 @@ extends Prop
 ## three stops of wood and a lever for the bellows. The player sits at +Z.
 ##
 ## The great organ's stop with no name sounds here. When the player up there stops and waits, it
-## answers with the end of what they played. Left alone in the crypt it plays a few notes by
-## itself, writes them down, and waits for them to be played back. It never does so watched.
+## answers with the end of what they played. A card on it gives a short line. When the player
+## plays that, it softly plays the second half. Once in a long while it plays the line alone,
+## when nobody is looking.
 
 const LOW := 36 # C to C
 const HIGH := 84
@@ -32,14 +33,13 @@ const PHRASES: Array[Array] = [
 const NAMES: Array[String] = ["C", "C sharp", "D", "E flat", "E", "F", "F sharp", "G", "A flat", "A", "B flat", "B"]
 const BEAT := 0.62
 const MOST := 7 # Notes it answers the great organ with
-const FIRST_WAIT := 14.0
-const WAIT := 55.0
+const WAIT := 600.0 # Seconds in the crypt between the times it plays alone
+const SOFT := -9.0 # How much quieter it is by itself, in decibels
 
 var wind := 0.0
 var drawn: Array[bool] = [true, false, false]
 var bottom := 48
-var phrase := 0 ## Which it plays next
-var waiting := false ## It has played, and nobody has answered yet
+var phrase := 0 ## The line on the card
 var answered := 0
 
 var _station: PropStation
@@ -120,7 +120,7 @@ func _ready() -> void:
 	_station.finished.connect(_let_go)
 	handle("Pump the bellows", Vector3(0.14, 0.2, 0.3), LEVER + Vector3(0.02, 0.02, 0.38), func(_player: Player) -> void: pump())
 	handle("Look at the scratches", Vector3(0.05, 0.4, 0.34), Vector3(-0.60, 0.42, 0.22), func(_player: Player) -> void:
-		Captions.say(self, "The boys and girls who pumped it cut their marks here. T.H. 1802. J.R. 1841. M.B., a year too worn to read. And Ivy, every time."))
+		Captions.say(self, "Names of the bellows pumpers, cut in the wood: T.H. 1802, J.R. 1841, M.B. 1877."))
 	_slip = words("", 0.021, Vector3(0.12, 1.085, 0.338), Color("2a3352"), "hand")
 	_slip.rotation.x = -0.2
 	_slip.visibility_range_end = 4.0
@@ -131,7 +131,6 @@ func _ready() -> void:
 	timer.autostart = true
 	timer.timeout.connect(_wait)
 	add_child(timer)
-	_alone = WAIT - FIRST_WAIT
 	_show()
 	set_process(false)
 	FloorManager.when_complete(func() -> void:
@@ -216,10 +215,10 @@ func draw_stop(i: int, out: bool) -> void:
 func _show() -> void:
 	for i: int in STOPS.size():
 		_knobs[i].position = _knob_place(i) + (Vector3(0.03, 0, 0) if drawn[i] else Vector3.ZERO)
-	_slip.text = "\n".join([_written(), "Your turn."]) if waiting else ""
+	_slip.text = "Evening response\n" + _written()
 
 
-## The names of the notes it is waiting for.
+## The names of the notes on the card.
 func _written() -> String:
 	var names := PackedStringArray()
 	for note: int in PHRASES[phrase][0]:
@@ -241,9 +240,9 @@ func _sound(note: int, by_itself := false) -> void:
 		if not _files.has(own):
 			_files[own] = Sounds.stream("loop_cathedral_crypt_flute_%d" % own)
 		var loud := float(STOPS[i][2])
-		var id := _pipes.play_stream(_files[own], randf(), loud + (0.0 if by_itself else _breath()), pow(2.0, (wanted - own) / 12.0), AudioServer.PLAYBACK_TYPE_DEFAULT, Sounds.ROOM_BUS)
+		var id := _pipes.play_stream(_files[own], randf(), loud + (SOFT if by_itself else _breath()), pow(2.0, (wanted - own) / 12.0), AudioServer.PLAYBACK_TYPE_DEFAULT, Sounds.ROOM_BUS)
 		if id != AudioStreamPlaybackPolyphonic.INVALID_ID:
-			pipes.append([id, loud])
+			pipes.append([id, loud + (SOFT if by_itself else 0.0)])
 	_sounding[note] = pipes
 	if by_itself or wind > 0.05:
 		sound("cathedral_crypt_chiff", KEYS_AT + Vector3(0, 0.5, -0.3), -24.0, clampf(pow(2.0, (note - 66) / 24.0), 0.6, 1.6))
@@ -364,20 +363,13 @@ func _wait() -> void:
 	if _alone < WAIT or _is_watched() or player.global_position.distance_to(global_position) < 2.5:
 		return
 	_alone = 0.0
-	if not waiting:
-		phrase = answered % PHRASES.size()
-	waiting = true
-	_played.clear()
-	_show()
 	var notes: Array[int] = []
 	notes.assign(PHRASES[phrase][0])
 	play_by_itself(notes, 0.2)
 
 
-## Listens for its own phrase, in any octave.
+## Listens for the line on the card, in any octave.
 func _listen(note: int) -> void:
-	if not waiting:
-		return
 	_played.append(note % 12)
 	var wanted: Array = PHRASES[phrase][0]
 	if _played.size() > wanted.size():
@@ -387,21 +379,20 @@ func _listen(note: int) -> void:
 	for i: int in wanted.size():
 		if _played[i] != int(wanted[i]) % 12:
 			return
-	waiting = false
 	answered += 1
 	_played.clear()
 	_alone = 0.0
 	var more: Array[int] = []
 	more.assign(PHRASES[phrase][1])
+	phrase = answered % PHRASES.size()
 	_seen_stops_it = false
 	_answer(more)
 
 
-## It goes on where the player left off. No key moves.
+## It plays the second half of the line.
 func _answer(notes: Array[int]) -> void:
 	await get_tree().create_timer(1.3, false).timeout
 	play_by_itself(notes, 0.1, false)
-	Captions.say(self, "It goes on from there. None of the keys move.")
 	_show()
 	Cathedral.keep(self, "echo")
 
@@ -500,7 +491,7 @@ func _note_under(at: Vector2) -> int:
 
 
 func capture() -> Dictionary:
-	return {"drawn": drawn, "phrase": phrase, "waiting": waiting, "answered": answered}
+	return {"drawn": drawn, "phrase": phrase, "answered": answered}
 
 
 func restore(state: Dictionary) -> void:
@@ -508,6 +499,5 @@ func restore(state: Dictionary) -> void:
 	for i: int in mini(out.size(), drawn.size()):
 		drawn[i] = bool(out[i])
 	phrase = clampi(int(state.get("phrase", 0)), 0, PHRASES.size() - 1)
-	waiting = bool(state.get("waiting", false))
 	answered = int(state.get("answered", 0))
 	_show()

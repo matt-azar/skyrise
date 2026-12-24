@@ -7,7 +7,7 @@ const INK := "#aab4c0 r0.45 m0.3"
 const OWN := Vector3(0.0, 0, 0)
 ## Where, which way, how long, whose. All of them trades that have been up here.
 const TRACED: Array = [[Vector3(-1.5, 0, -0.5), 0.3, 0.28, "J.S.", "1912"], [Vector3(-1.2, 0, 0.35), -0.5, 0.25, "R.O.", "1912"], [Vector3(-0.75, 0, -0.6), 2.4, 0.3, "BIG TAM", "1926"],
-	[Vector3(0.75, 0, 0.42), 0.15, 0.27, "O.L.", "1951"], [Vector3(1.0, 0, 0.4), 0.05, 0.27, "O.L.", "1983"], [Vector3(1.25, 0, 0.44), 0.2, 0.26, "O.L.", "NOW"], [Vector3(1.35, 0, -0.5), -1.1, 0.26, "W.", "1974"], [Vector3(-2.0, 0, 0.3), 1.2, 0.29, "T. PLUMBER", "1938"]]
+	[Vector3(0.75, 0, 0.42), 0.15, 0.27, "O.L.", "1951"], [Vector3(1.0, 0, 0.4), 0.05, 0.27, "O.L.", "1983"], [Vector3(1.25, 0, 0.44), 0.2, 0.26, "O.L.", "1998"], [Vector3(1.35, 0, -0.5), -1.1, 0.26, "W.", "1974"], [Vector3(-2.0, 0, 0.3), 1.2, 0.29, "T. PLUMBER", "1938"]]
 
 var traced := false
 
@@ -22,7 +22,7 @@ func _ready() -> void:
 	var all := part(made.build(), Vector3.ZERO)
 	all.visibility_range_end = 12.0
 	var own := BowlingAssembly.new()
-	_trace(own, OWN, -0.12, 0.28, "YOU", "WERE HERE")
+	_trace(own, OWN, -0.12, 0.28, "GUEST", str(Time.get_date_dict_from_system().year))
 	_mine = part(own.build(), Vector3.ZERO)
 	_mine.hide()
 	handle("Trace your shoe in the lead", Vector3(0.5, 0.06, 0.6), OWN + Vector3(0, 0.03, 0), func(_player: Player) -> void: _leave())
@@ -39,12 +39,11 @@ func restore(state: Variant) -> void:
 
 func _leave() -> void:
 	if traced:
-		Captions.say(self, "Your shoe. It looks as if it had always been here.", 3.0)
+		Captions.say(self, "You have already traced your shoe here.", 3.0)
 		return
 	traced = true
 	_mine.show()
 	sound("cathedral_roof_scratch", OWN, -5.0)
-	Captions.say(self, "Heel, side, toe, side. Now the roof knows you.", 4.0)
 	fact("cathedral_shoe")
 
 

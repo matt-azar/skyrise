@@ -6,12 +6,12 @@ extends Prop
 const ALL := 6
 const TITLES := {"rosemary": "Rosemary", "lavender": "Lavender", "sage": "Sage", "chamomile": "Chamomile", "fennel": "Fennel", "marigold": "Marigold"}
 const SMELL := {
-	"rosemary": ["Rosemary. For remembering. The gardener has forgotten to prune it.", "It smells of roast dinners and good intentions."],
-	"lavender": ["Lavender. For linen, moths, and choristers who cannot sleep.", "The bees have asked for more of this one."],
-	"sage": ["Sage. The old books say no one need die who grows it. The authors are all dead.", "Soft as a cat’s ear."],
-	"chamomile": ["Chamomile. Walk on it and it grows better. Do not test this.", "Apples and hay."],
-	"fennel": ["Fennel. Chewed during long sermons. There is a worn patch on this side.", "It smells of licorice and patience."],
-	"marigold": ["Marigolds. They open with the sun. Here they go by the elevator bell.", "Peppery, and proud of it."],
+	"rosemary": ["Rosemary, for remembrance.", "It smells of pine."],
+	"lavender": ["Lavender. It is dried and laid with the linen.", "It smells sweet and sharp."],
+	"sage": ["Sage, for coughs.", "The leaves are soft."],
+	"chamomile": ["Chamomile, for tea.", "It smells of apples and hay."],
+	"fennel": ["Fennel. The seeds were chewed during long sermons.", "It smells of licorice."],
+	"marigold": ["Marigolds, for dyeing wool.", "They smell of pepper."],
 }
 
 @export var herb := "rosemary"
@@ -63,7 +63,7 @@ func _used(player: Player) -> void:
 	var can := Hands.carried(self)
 	if can == null or can.id != CathedralCloisterCan.ID or watered:
 		var lines: Array = SMELL[herb]
-		Captions.say(self, String(lines[_smelled % lines.size()]) if watered else String(lines[_smelled % lines.size()]) + " It could use some water.")
+		Captions.say(self, String(lines[_smelled % lines.size()]) if watered else String(lines[_smelled % lines.size()]) + " The soil is dry.")
 		_smelled += 1
 		sound("greenhouse_leaves", Vector3.UP * 0.3, -18.0, 1.2)
 		return
@@ -83,9 +83,9 @@ func _used(player: Player) -> void:
 	if left == 0:
 		Cathedral.keep(self, "garden")
 	elif float(can.data.water) < 0.1:
-		Captions.say(self, "The can is empty. %d to go." % left)
+		Captions.say(self, "The can is empty. %d more beds to water." % left)
 	else:
-		Captions.say(self, "It drinks. %d to go." % left)
+		Captions.say(self, "%d more beds to water." % left)
 	Hands.of(player).describe()
 
 

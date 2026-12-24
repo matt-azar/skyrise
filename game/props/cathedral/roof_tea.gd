@@ -72,7 +72,7 @@ func _boil(now: bool) -> void:
 
 func _pour(player: Player) -> void:
 	if not _boiled:
-		Captions.say(self, "Not yet." if lit else "Cold. The stove under it wants lighting.", 2.0)
+		Captions.say(self, "The water has not boiled yet." if lit else "The kettle is cold. Light the stove first.", 2.0)
 		return
 	sound("cathedral_roof_pour", Vector3(0, high, 0), -8.0)
 	_light(false)
@@ -83,5 +83,5 @@ func _pour(player: Player) -> void:
 	mug.add_child(tea)
 	MobyCraft.eaten(mug, "Drink", 4, "cathedral_roof_sip", func(left: int) -> void:
 		tea.position.y = 0.012 + 0.016 * left
-		tea.visible = left > 0, "Strong enough to stand a chisel in.")
+		tea.visible = left > 0, "The mug is empty.")
 	Hands.of(player).take(mug)

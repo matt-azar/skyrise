@@ -28,8 +28,7 @@ func _ready() -> void:
 	var rag := handle("Polish the pipe", Vector3(2.4, 0.34, 0.36), Vector3(0.5, HIGH, 0), func(_player: Player) -> void: _rub())
 	rag.name = "Polish"
 	handle("Speak into the foot", Vector3(0.4, 0.3, 0.3), Vector3(-LONG / 2.0 - 0.35, HIGH, 0), func(_player: Player) -> void:
-		sound("cathedral_pipes_blow_deep", Vector3(-1.0, HIGH, 0), -8.0, 1.12)
-		Captions.say(self, "You say hello. It thinks about it, and says it lower.", 3.5))
+		sound("cathedral_pipes_blow_deep", Vector3(-1.0, HIGH, 0), -8.0, 1.12))
 	_show()
 
 
@@ -45,7 +44,7 @@ func restore(state: Variant) -> void:
 func _rub() -> void:
 	sound("cathedral_pipes_plane", Vector3(0, HIGH, 0), -16.0, 0.7)
 	if rubs >= RUBS:
-		Captions.say(self, "You can see the windows in it, and somebody holding a rag.", 3.0)
+		Captions.say(self, "The pipe is fully polished.", 3.0)
 		return
 	rubs += 1
 	_show()

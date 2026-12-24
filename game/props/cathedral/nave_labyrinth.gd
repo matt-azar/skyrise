@@ -125,7 +125,7 @@ func follow(at: Vector2) -> void:
 	if best <= walked:
 		return
 	if walked < 12 and best >= 12 and times == 0:
-		Captions.say(self, "There is only one path. It lights up behind you.", 4.0)
+		Captions.say(self, "Follow the pale stone to the middle.", 4.0)
 	walked = best
 	if walked >= _path.size() - 3:
 		_arrive()
@@ -135,7 +135,7 @@ func _arrive() -> void:
 	walked = _path.size() - 1
 	times += 1
 	sound("cathedral_nave_middle", Vector3(0, 0.4, 0), 0.0)
-	Captions.say(self, "The middle. For a moment even the candles hold still." if times == 1 else "The middle again. It is never quite as far as last time.", 5.0)
+	Captions.say(self, "You have reached the middle.", 3.0)
 	create_tween().tween_method(func(now: float) -> void: _look.set_shader_parameter(&"shine", now), 1.0, 0.0, 7.0).set_ease(Tween.EASE_IN)
 	Cathedral.keep(self, "labyrinth")
 	remember()

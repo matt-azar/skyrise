@@ -39,7 +39,7 @@ func _used(player: Player) -> void:
 		_here.hide()
 		var can := make()
 		Hands.of(player).take(can)
-		Captions.say(self, "It is empty. The well is in the middle of the garden.")
+		Captions.say(self, "The can is empty. Fill it at the well.")
 	_look()
 
 

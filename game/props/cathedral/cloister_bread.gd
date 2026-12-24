@@ -8,7 +8,7 @@ func _ready() -> void:
 	handle("Take a loaf", Vector3(1.15, 0.36, 0.34), Vector3(0, 0.68, 0.29), _take)
 	var next := [0]
 	handle("Look in the crocks", Vector3(1.15, 0.32, 0.34), Vector3(0, 1.42, 0.29), func(_player: Player) -> void:
-		Captions.say(self, ["Flour. Salt. A tin marked “Not biscuits.”", "Biscuits."][next[0] % 2])
+		Captions.say(self, ["Flour and salt.", "Biscuits."][next[0] % 2])
 		next[0] += 1)
 
 
@@ -41,10 +41,10 @@ static func _break(player: Player) -> void:
 	if birds != null and GARDEN.has_point(Vector2(at.x, at.z)) and absf(at.y - birds.global_position.y) < 1.0:
 		Sounds.play(player.camera, "crunch", Vector3(0, -0.3, -0.5), -16.0)
 		birds.feed(at + Basis(Vector3.UP, player.yaw) * Vector3(0, 0, -1.7))
-		Captions.say(player, "You scatter some crumbs, and keep still.")
+		Captions.say(player, "You scatter some crumbs.")
 	else:
 		Sounds.play(player.camera, "bite", Vector3(0, -0.2, -0.3), -12.0)
-		Captions.say(player, ["Good bread. It could do with some of the bees’ work.", "Chewy. Made by someone who was thinking."][left % 2])
+		Captions.say(player, ["It is rye bread.", "It is a day old and still good."][left % 2])
 	if left <= 0:
 		Hands.of(player).discard()
 	else:

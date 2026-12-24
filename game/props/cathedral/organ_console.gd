@@ -43,7 +43,7 @@ const NAMES: Array[String] = ["Pedals", "Choir", "Great", "Swell"]
 const HINT := "[Z]–[/]  [Q]–[ ] ]  Play      [↑] [↓]  Keyboard      [←] [→]  Octave      [A]  Feet      [Space]  Hold      Click knobs, pushes and the book"
 const TAPE_MOST := 6000
 const DUTY_NOTES := 12 # Playing this many by hand is playing the organ.
-const QUIET := 3.5 # Seconds before the nameless stop answers.
+const QUIET := 12.0 # Seconds before the nameless stop answers. Long enough that few people wait for it.
 const NEAR := 11.0
 const LAST := 8 # Notes it is told.
 const GOLD := "#c79a45 r0.35 m0.9"
@@ -484,7 +484,7 @@ func player_down(d: int, note: int) -> bool:
 		sound("cathedral_organ_key", KEYS_AT[d], -8.0, randf_range(0.94, 1.06))
 		if not _warned:
 			_warned = true
-			Captions.say(self, "Only the click of the keys. The organ has no wind. The blower is far below, in the crypt.", 5.0)
+			Captions.say(self, "The organ has no wind. The blower is in the engine room, level 75.", 5.0)
 	else:
 		sound("cathedral_organ_key", KEYS_AT[d], -25.0 if d != PEDAL else -19.0, randf_range(0.94, 1.06) * (0.7 if d == PEDAL else 1.0))
 		_played += 1
@@ -523,7 +523,6 @@ func draw_stop(id: String, out: bool) -> void:
 	sound("cathedral_organ_draw" if out else "cathedral_organ_push", at, -9.0, randf_range(0.95, 1.05))
 	if id == CathedralOrganStops.NAMELESS and out:
 		_last.clear()
-		Captions.say(self, "Nothing up here answers to it. Somewhere below, a shutter opens.", 4.0)
 	_show_stops()
 	_write([TAPE_STOPS, drawn.keys()])
 
@@ -719,7 +718,6 @@ func roll_ended() -> void:
 	_tell_piece(roll.id, false)
 	if not roll.data.is_empty() and roll.step > 0:
 		Cathedral.keep(self, "organ")
-		Captions.say(self, "All of it. The room holds the last chord a little longer.", 4.0)
 	_end_roll()
 
 

@@ -29,9 +29,8 @@ func _wear(i: int) -> void:
 	var said: Dictionary = CathedralSchoolKit.words().robes
 	if worn == i:
 		worn = -1
-		Captions.say(self, said.back)
 	else:
-		Captions.say(self, said.ruff if LONG[i] == 0.0 else (said.robe as Array)[i % (said.robe as Array).size()])
+		Captions.say(self, said.ruff if LONG[i] == 0.0 else said.solo if i == 2 else said.robe)
 		worn = i
 	_name_all()
 

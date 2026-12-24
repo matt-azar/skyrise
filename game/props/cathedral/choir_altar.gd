@@ -9,9 +9,9 @@ const ORDER: Array[String] = ["frontal", "linen", "candles", "flowers"]
 const DOES: Dictionary[String, String] = {"frontal": "Hang the frontal", "linen": "Lay the fair linen", "candles": "Set out the candles", "flowers": "Set out the flowers"}
 ## Why something has to wait, by what is missing.
 const FIRST: Dictionary[String, String] = {
-	"frontal": "The frontal goes on before anything. It hangs from under the cloth.",
-	"linen": "Not on bare stone. The fair linen first.",
-	"candles": "Candles before flowers. The flowers are set to suit them.",
+	"frontal": "The frontal goes on first.",
+	"linen": "The fair linen goes on next.",
+	"candles": "The candles go on next.",
 }
 const TOP := 1.0
 
@@ -94,7 +94,7 @@ func _bring(player: Player) -> void:
 	if laid >= ORDER.size():
 		return
 	if id.is_empty():
-		Captions.say(self, "Bare stone. The hangings are in the chest in the south aisle." if laid == 0 else "Next, the %s." % {"linen": "fair linen", "candles": "candles", "flowers": "flowers"}[ORDER[laid]])
+		Captions.say(self, "The altar cloths are in the chest in the south aisle." if laid == 0 else "Bring the %s next." % {"linen": "fair linen", "candles": "candles", "flowers": "flowers"}[ORDER[laid]])
 		return
 	if id != ORDER[laid]:
 		Captions.say(self, FIRST[ORDER[laid]])
@@ -114,7 +114,7 @@ func _bring(player: Player) -> void:
 	else:
 		create_tween().tween_property(made, ^"position:y", 0.0, 0.35).set_trans(Tween.TRANS_SINE)
 	if laid == ORDER.size():
-		Captions.say(self, "Dressed, and in the right order. Tolliver would have moved one flower.", 4.0)
+		Captions.say(self, "The altar is dressed.", 4.0)
 		_burn(true)
 		Cathedral.keep(self, "altar")
 

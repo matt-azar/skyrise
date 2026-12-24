@@ -17,13 +17,13 @@
      "line": 1
     },
     {
-     "text": "A brass bob on 42 feet of wire. One swing out and back takes a little over 7 seconds."
+     "text": "A brass bob on 42 feet of wire. One full swing takes a little over 7 seconds."
     },
     {
-     "text": "Nothing turns it. It keeps to one line, and the floor turns under it, because the earth does. In New York that is 9.8 degrees an hour."
+     "text": "The pendulum keeps swinging in the same line while the earth turns under it. In New York the line appears to move 9.8 degrees an hour."
     },
     {
-     "text": "The lever by the ring lets an hour go by in a minute, for people with trains to catch."
+     "text": "The lever by the ring speeds the pendulum up, so that an hour passes in a minute."
     }
    ],
    [
@@ -48,11 +48,7 @@
      "gap": 10
     },
     {
-     "text": "Never just let go. However still your hand is, it gives a push, and the bob will remember it."
-    },
-    {
-     "hand": "I have tried. It does.   Tolliver",
-     "points": 44
+     "text": "Do not let go of the bob by hand. That pushes it sideways, and the swing becomes an oval."
     }
    ]
   ]
@@ -84,7 +80,7 @@
      "text": "Blue wheel: the stars. The sun's hand crosses the sign the sun is in."
     },
     {
-     "text": "The wheel goes round 366 times a year, the sun 365. Nobody has ever found the missing turn."
+     "text": "The wheel goes round 366 times a year, and the sun 365."
     }
    ],
    [
@@ -97,17 +93,13 @@
      "line": 1
     },
     {
-     "text": "Common hours, the moon's age, the day of the year, and the tide at Sund."
+     "text": "The four small dials show the hour, the moon's age, the day of the year, and the tide at Sund."
     },
     {
      "text": "The red mark is December 13, Saint Maren's day."
     },
     {
-     "text": "The crank lets the boats out by hand. Count them, and wait for the last."
-    },
-    {
-     "hand": "The tide is right. I telephoned.   T.",
-     "points": 44
+     "text": "Turn the crank to send the twelve boats round."
     }
    ]
   ]
@@ -130,7 +122,7 @@
      "line": 1
     },
     {
-     "text": "Six are set in this floor. You may walk on them. Everybody has."
+     "text": "There are six brasses in this floor. You may walk on them."
     },
     {
      "text": "To take a rubbing, lay paper on the brass and rub it with wax. The metal comes up dark and the cuts stay white."
@@ -139,8 +131,7 @@
      "text": "Finished rubbings hang on this rail."
     },
     {
-     "hand": "One has lost its metal. Rub it anyway.   T.",
-     "points": 44
+     "text": "The sixth has lost its metal. The stone under it can still be rubbed."
     }
    ]
   ]
@@ -155,26 +146,26 @@
   "pages": [
    [
     {
-     "title": "LISTENING",
+     "title": "LISTENING BOOTH",
      "center": true,
-     "points": 56
+     "points": 44
     },
     {
      "line": 1
     },
     {
-     "text": "Sit on the left to be heard.",
+     "text": "Left seat: readings from the Psalms.",
      "center": true
     },
     {
-     "text": "Sit on the right to hear somebody.",
+     "text": "Right seat: the story of Saint Maren.",
      "center": true
     },
     {
      "gap": 8
     },
     {
-     "small": "Nobody keeps a list.",
+     "small": "Recorded by the readers of this church.",
      "center": true
     }
    ]
@@ -190,12 +181,8 @@
   "pages": [
    [
     {
-     "hand": "One lamp for each boat.",
-     "points": 62
-    },
-    {
-     "hand": "The Homeward's never stays in. Light it anyway. I do, every evening.",
-     "points": 56
+     "hand": "There is one lamp for each boat. Please light any that are out.",
+     "points": 58
     },
     {
      "hand": "Tolliver",
@@ -222,13 +209,13 @@
      "line": 1
     },
     {
-     "text": "Sailors who came home made these ships and hung them here. It was the usual way to say thank you."
+     "text": "Sailors made these ships in thanks for a safe return, and hung them here."
     },
     {
-     "text": "The little white one was not made by a sailor. It has nobody in it. It was here before the others."
+     "text": "The small white one is a rowing boat of the kind used on Sund."
     },
     {
-     "text": "Paper is by the harbor. Boats that sink are mended on Mondays."
+     "text": "Paper for boats is beside the model harbor."
     }
    ]
   ]
@@ -251,7 +238,7 @@
      "line": 1
     },
     {
-     "text": "For whoever is hungry. There is nothing to sign.",
+     "text": "Free to anyone who is hungry. Filled every morning.",
      "center": true
     },
     {
@@ -279,13 +266,13 @@
      "line": 1
     },
     {
-     "text": "Carved for the people who would never see them."
+     "text": "The carved stones along the roof tell the story of Saint Maren."
     },
     {
-     "text": "The lamp\nThe frost\nThe dark harbor\nThe rope\nThe eleven\nThe morning\nThe ringing"
+     "text": "1. The lamp\n2. The frost\n3. The dark harbor\n4. The rope\n5. The eleven\n6. The morning\n7. The ringing"
     },
     {
-     "small": "The first is by the crossing. The last is over your head."
+     "small": "The first is by the crossing. The last is over the bridge."
     }
    ]
   ]
@@ -308,11 +295,11 @@
      "line": 1
     },
     {
-     "text": "The brass weight is twelve honest loaves. Loaves are not always honest.",
+     "text": "The brass weight equals twelve loaves of full weight.",
      "center": true
     },
     {
-     "text": "Short weight was a fine. So bakers put in one more.",
+     "text": "Bakers were fined for selling short weight, so they added a thirteenth loaf.",
      "center": true
     }
    ]
@@ -328,11 +315,11 @@
   "pages": [
    [
     {
-     "hand": "Give the line a push. When it stops, the floor is right.",
-     "points": 56
+     "hand": "Push the line. If it comes to rest on the mark, the floor is level.",
+     "points": 54
     },
     {
-     "hand": "Same every year. It is the building round it that moves.",
+     "hand": "Checked every January.",
      "points": 52
     },
     {

@@ -34,32 +34,32 @@ func _ready() -> void:
 	_oil = cylinder(0.078, 0.004, WICK - Vector3(0, 0.05, 0), "#5a3c12 r0.08")
 	_handle = handle("See to the lamp", Vector3(0.3, 0.34, 0.3), WICK, _tend)
 	handle("Look into the boat", Vector3(0.7, 0.16, 0.6), Vector3(-0.35, 0.99, 0), func(_player: Player) -> void:
-		Captions.say(self, "A folded coat and a coil of rope, all in stone. Room for one more."))
+		Captions.say(self, "A folded coat and a coil of rope, carved in stone."))
 	handle("Look at the little lamps", Vector3(2.6, 0.3, 0.9), Vector3(0, 0.27, 0), func(_player: Player) -> void:
-		Captions.say(self, "Twelve niches, and eleven lamps. The twelfth is swept clean."))
+		Captions.say(self, "There are twelve niches and eleven lamps."))
 	_show(true)
 
 
 func _tend(player: Player) -> void:
 	if kept:
 		_dip()
-		Captions.say(self, "You cup a hand around it. It dips, and comes up again.")
+		Captions.say(self, "The lamp is trimmed and full.")
 	elif not trimmed:
 		if Hands.has(self, "cathedral_crypt_trimmers"):
 			trimmed = true
 			sound("cathedral_crypt_trim", WICK, -4.0)
-			Captions.say(self, "The black end comes away. The flame shrinks to a blue bead.")
+			Captions.say(self, "The wick is trimmed. The lamp needs oil.")
 			_show()
 		else:
-			Captions.say(self, "The wick is long and crusted. There are trimmers on the table.")
+			Captions.say(self, "The wick needs trimming. The trimmers are on the table.")
 	elif not filled:
 		if Hands.has(self, "cathedral_crypt_oil"):
 			filled = true
 			sound("cathedral_crypt_oil", WICK, -4.0)
-			Captions.say(self, "It takes nearly the whole can.")
+			Captions.say(self, "The lamp is full. It needs a flame.")
 			_show()
 		else:
-			Captions.say(self, "Trimmed, but nearly dry. It wants oil.")
+			Captions.say(self, "The lamp needs oil.")
 	elif Hands.has(self, "cathedral_crypt_taper"):
 		kept = true
 		sound("cathedral_crypt_bloom", WICK, -2.0)
@@ -69,7 +69,7 @@ func _tend(player: Player) -> void:
 		if here != null:
 			here.tell(&"lamp")
 	else:
-		Captions.say(self, "Trimmed and full. Now it only wants a flame.")
+		Captions.say(self, "The lamp needs a flame. The taper is on the table.")
 	player.velocity = Vector3.ZERO
 
 

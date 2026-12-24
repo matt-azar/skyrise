@@ -1,7 +1,7 @@
 class_name CathedralRoofBeast
 extends Prop
-## One of the stone beasts on the roof walk. It says something about itself when patted, and one of
-## them minds: it turns its back once nobody is looking.
+## One of the stone beasts on the roof walk. A caption may say what the carving shows, and one of
+## them turns a little to one side once nobody is looking.
 
 @export var beast := "gull"
 @export var lines: Array[String] = []
@@ -32,7 +32,7 @@ func capture() -> Variant:
 
 func restore(state: Variant) -> void:
 	turned = bool(state)
-	_body.rotation.y = PI if turned else 0.0
+	_body.rotation.y = 0.2 if turned else 0.0
 
 
 func _pat() -> void:

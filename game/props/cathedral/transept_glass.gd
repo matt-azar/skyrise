@@ -31,7 +31,7 @@ func _ready() -> void:
 	_top = lathe([Vector2(0, -1), Vector2(0.1, -0.96), Vector2(0.75, -0.4), Vector2(1, 0), Vector2(0.4, -0.04), Vector2(0, -0.12)], Vector3.ZERO, sand)
 	_low = lathe([Vector2(1, 0), Vector2(0.9, 0.35), Vector2(0.4, 0.8), Vector2(0, 1)], Vector3.ZERO, sand)
 	_thread = cylinder(0.0012, HALF * 0.9, Vector3(0, HALF * 0.55 + 0.02, 0), sand)
-	_use = handle("Keep a minute of quiet", Vector3(0.16, 0.3, 0.16), Vector3(0, 0.14, 0), func(_player: Player) -> void: turn())
+	_use = handle("Turn the sandglass", Vector3(0.16, 0.3, 0.16), Vector3(0, 0.14, 0), func(_player: Player) -> void: turn())
 	_loop = loop("loop_cathedral_transept_sand", Vector3(0, 0.14, 0), -10.0, 5.0)
 	_show()
 	set_process(false)
@@ -62,7 +62,7 @@ func _process(delta: float) -> void:
 		set_process(false)
 		if CathedralTransept.is_near(self, 12.0):
 			sound("cathedral_transept_bell_last", Vector3(0, 0.2, 0), -14.0, 1.5)
-			Captions.say(self, "One minute.", 3.0)
+			Captions.say(self, "A minute has passed.", 3.0)
 			fact("cathedral_quiet")
 
 

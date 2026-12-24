@@ -76,7 +76,7 @@ func _take(player: Player, which: String) -> void:
 			Hands.of(by).discard()
 			_show(which)
 		else:
-			Captions.say(self, "The rail is on the west wall of the north transept.", 3.0)
+			Captions.say(self, "Hang it on the rail on the west wall.", 3.0)
 	Hands.of(player).take(held)
 	sound("cathedral_transept_paper", _place(which), -6.0)
 

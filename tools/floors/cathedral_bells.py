@@ -239,10 +239,10 @@ PROPS = {
     "cathedral_bells_belfry": BELFRY, "cathedral_bells_louver": louver(), "cathedral_bells_beams": beams(), "cathedral_bells_carillon": carillon(), "cathedral_bells_tube": tube_stand(), "cathedral_bells_nest": nest_shelf(),
 }
 
-SHORT = [["One Short", .085, .03], ["On the longest night there was rung in this tower", .03, .012], ["5,039 changes of Plain Bob Triples", .052, .014], ["in three hours and one minute", .03, .035],
+SHORT = [["Plain Bob Triples", .075, .03], ["Rung in this tower on December 21", .03, .012], ["5,039 changes", .052, .014], ["in three hours and one minute", .03, .035],
          ["1  Ivy", .04, .008], ["2  Ines Sorrel", .04, .008], ["3  Anselm Fay", .04, .008], ["4  Fenwick Hale", .04, .008], ["5  Ambrose Quill", .04, .008], ["6  Tolliver", .04, .008], ["7  Hester Vane, conductor", .04, .008], ["8  Osric Lund", .04, .02]]
-FIRST = [["The First Night", .062, .02], ["In 1912 these bells were rung for the first time", .029, .01], ["in this city:", .029, .014], ["1,260 changes of Plain Bob Triples", .037, .02], ["Three hundred people wrote to complain.", .029, .01], ["In the spring, when the bells were being oiled,", .029, .01], ["four hundred wrote to ask where they had gone.", .029, .01]]
-HALF = [["For the Twelfth Boat", .062, .024], ["Every year on the night of December 12", .029, .012], ["one hour of rounds, half muffled", .044, .02], ["handstroke clear, backstroke like an answer", .029, .012], ["from a long way off.", .029, .03], ["Nobody speaks until it is morning.", .029, .01]]
+FIRST = [["The First Night", .062, .02], ["In 1912 these bells were rung for the first time", .029, .01], ["in this city:", .029, .014], ["1,260 changes of Plain Bob Triples", .037, .02], ["by the Ringers of Saint Maren", .029, .01], ["Hester Vane, conductor", .029, .01]]
+HALF = [["For the Twelfth Boat", .062, .024], ["Every year on the night of December 12", .029, .012], ["one hour of rounds, half muffled", .044, .02], ["handstroke clear, backstroke muffled", .029, .01]]
 
 
 def place():

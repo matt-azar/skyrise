@@ -9,30 +9,30 @@
   "pages": [
    [
     {
-     "title": "TO THOSE WHO BLOW",
-     "center": true,
-     "points": 58
+     "title": "BELLOWS",
+     "points": 58,
+     "center": true
     },
     {
      "line": true
     },
     {
-     "text": "One pulls the first lever, then the second, then the third. Never two at once."
+     "text": "Pull the three levers in turn, one at a time."
     },
     {
-     "text": "Let each bellows sink by itself. It knows how."
+     "text": "Let each bellows sink by itself. Do not push it down."
     },
     {
-     "text": "Watch the pointer. If it falls below the red mark in a psalm, the whole church will turn round."
+     "text": "Keep the pointer above the red mark while the organ is playing."
     },
     {
-     "text": "No whistling."
+     "text": "Do not talk or whistle during services."
     },
     {
      "line": true
     },
     {
-     "small": "Put up in 1911. The blower was fitted in 1926, and the levers were kept oiled in case.",
+     "small": "Put up in 1911. An electric blower was fitted in 1926. The bellows are for use when the power is off.",
      "center": true
     }
    ]
@@ -48,16 +48,12 @@
   "pages": [
    [
     {
-     "hand": "Up is on.",
-     "points": 64
-    },
-    {
-     "hand": "It takes a moment, then the big lid floats up. That is the wind.",
+     "hand": "The switch is on when it is up. The reservoir takes about ten seconds to fill.",
      "points": 50
     },
     {
-     "hand": "If the lights go, three levers, one after another. I have done it alone. I would not call it music, but nobody noticed.",
-     "points": 46
+     "hand": "If the power fails, use the three levers by the bellows.",
+     "points": 50
     },
     {
      "hand": "Tolliver",
@@ -77,8 +73,8 @@
    [
     {
      "title": "STROKES",
-     "center": true,
-     "points": 52
+     "points": 52,
+     "center": true
     },
     {
      "line": true
@@ -98,8 +94,8 @@
        "2,300"
       ],
       [
-       "Mr. Quill practicing",
-       "too many"
+       "Organ practice, 1 hour",
+       "700"
       ]
      ],
      "points": 32
@@ -108,11 +104,7 @@
      "gap": 10
     },
     {
-     "small": "Two men, or three boys, or Hester Vane."
-    },
-    {
-     "hand": "He plays the last hymn slower when he knows I'm on the levers. H.V.",
-     "points": 44
+     "small": "Two people are needed for a full service."
     }
    ]
   ]
@@ -127,18 +119,21 @@
   "pages": [
    [
     {
-     "title": "ONE OF THEM WANDERS",
-     "center": true,
-     "points": 44
+     "title": "TUNING",
+     "points": 44,
+     "center": true
     },
     {
-     "text": "The church was cold on Tuesday, and one of these eight has slipped. Sound each with the true pipe. If the two agree you hear one note. If not, it throbs."
+     "text": "One of these eight pipes went out of tune when the church was cold on Tuesday. Sound each one with the reference pipe. A pipe that is out of tune makes the sound beat."
     },
     {
-     "text": "Tap the slide. Slower throbbing is closer. When it stops, take your hand away. The heat of your hand will move it again."
+     "text": "Move the slide in small steps until the beating stops. Slower beating means you are closer."
     },
     {
-     "small": "The candle knows before you do. Watch it."
+     "text": "Do not hold the pipe. The heat of your hand changes the pitch."
+    },
+    {
+     "small": "The candle flame moves with the beating."
     },
     {
      "hand": "A. Quill",
@@ -157,12 +152,12 @@
   "pages": [
    [
     {
-     "hand": "The slats: shut for prayers, open for weddings.",
-     "points": 54
+     "hand": "This lever opens and shuts the swell shutters. Leave them open when the organ is not in use.",
+     "points": 50
     },
     {
-     "hand": "The little wooden tails under the chest are the notes. Look when somebody plays.",
-     "points": 48
+     "hand": "The wooden trackers under the chest move when a key is played.",
+     "points": 50
     },
     {
      "hand": "A.S.",
@@ -182,8 +177,8 @@
    [
     {
      "title": "THE GREAT CASE",
-     "center": true,
-     "points": 60
+     "points": 60,
+     "center": true
     },
     {
      "small": "For the west wall of the Cathedral of Saint Maren. A. Strake, organ builder, 1911",
@@ -211,7 +206,7 @@
        "34 pipes"
       ],
       [
-       "All pipes, seen and not",
+       "Total pipes",
        "2,406"
       ]
      ],
@@ -221,21 +216,13 @@
      "line": true
     },
     {
-     "text": "The hollow follows the window. From the crossing the rose must sit in it like the moon in a boat."
+     "text": "The hollow follows the edge of the rose window. The whole window must be visible from the crossing."
     },
     {
-     "text": "North tower: a lamp. South tower: a bell."
+     "text": "Carving: a lamp on the north tower, a bell on the south tower, and oak boats with gilt sails along the hollow."
     },
     {
-     "text": "Along the hollow, boats. Oak hulls, gilt sails."
-    },
-    {
-     "small": "Middle of the chair organ no higher than the stone, or the organist will complain."
-    },
-    {
-     "hand": "He did anyway.",
-     "points": 50,
-     "color": "dce8f2"
+     "small": "The middle of the chair organ must be no higher than the stone parapet, so that the organist can see the choir."
     }
    ]
   ]
@@ -253,16 +240,22 @@
      "text": "Dear Miss Strake,"
     },
     {
-     "text": "I have now played your organ for a week and I am obliged to report the following."
+     "text": "I have now played the organ for a week since your repairs."
     },
     {
-     "text": "1. The Great is magnificent.  2. The pedals are the best I have met, and I have met most of them.  3. There is a knob on the left with nothing written on it. My assistant says it does nothing. My assistant is wrong. Kindly tell me what it does."
+     "text": "The Great sounds much better, and the pedals no longer rattle. Two things still need attention."
     },
     {
-     "text": "4. The boy who tunes the trebles hums. Please ask him to hum in tune."
+     "text": "1. The Oboe is slow to speak below tenor C."
     },
     {
-     "text": "Yours, with some feeling,"
+     "text": "2. The swell shutters stick when the church is cold."
+    },
+    {
+     "text": "Could you come before Advent? Any weekday morning would suit me."
+    },
+    {
+     "text": "Yours sincerely,"
     },
     {
      "hand": "Ambrose Quill",
@@ -272,7 +265,7 @@
   ]
  },
  "strake": {
-  "name": "an answer, never sent",
+  "name": "a letter from Augusta Strake",
   "style": "letter",
   "size": [
    0.21,
@@ -284,23 +277,17 @@
      "text": "Dear Mr. Quill,"
     },
     {
-     "text": "Thank you for 1 and 2. I will speak to the boy about 4."
+     "text": "Thank you for your letter. I can come on November 18 and will bring new springs for the Oboe."
     },
     {
-     "text": "As to 3: I turned the knobs myself and lettered every one of them. You have one more than I made."
+     "text": "The shutters stick because the frame swells in damp weather. I will plane the edges and grease the pivots. Please leave the shutters open until then."
     },
     {
-     "text": "I followed its tracker as far as the floor. It goes down. I did not bring a long enough lamp."
-    },
-    {
-     "text": "If you find out what it does, I should like to know, and I should like it in writing."
+     "text": "The work should take one day."
     },
     {
      "hand": "Augusta Strake",
      "points": 60
-    },
-    {
-     "small": "Pinned to it: No stamp. Ask again on Monday."
     }
    ]
   ]
@@ -315,23 +302,27 @@
   "pages": [
    [
     {
-     "hand": "Low mouth: thin and bright.",
+     "hand": "Low mouth: thin, bright tone.",
      "points": 48
     },
     {
-     "hand": "High mouth: round and dull.",
+     "hand": "High mouth: round, dull tone.",
      "points": 48
     },
     {
-     "hand": "A few nicks: it stops coughing.",
+     "hand": "Nicks: a cleaner start to the note.",
      "points": 48
     },
     {
-     "hand": "More wind: louder, then an octave of nonsense.",
+     "hand": "More wind: louder. Too much sounds the octave.",
      "points": 48
     },
     {
-     "hand": "You can cut metal off. You can't put it back. A.S.",
+     "hand": "Cut a little at a time. Metal can't be put back.",
+     "points": 48
+    },
+    {
+     "hand": "A.S.",
      "points": 48
     }
    ]
@@ -361,11 +352,11 @@
       ],
       [
        "5 parts tin",
-       "principals. Look for spots"
+       "principals (spotted)"
       ],
       [
        "8 parts tin",
-       "the front, where it shows"
+       "front pipes"
       ]
      ],
      "points": 30
@@ -374,17 +365,18 @@
      "line": true
     },
     {
-     "text": "Skim it. Ladle it. Walk, don't run. One pace from end to end, and no stopping to admire it.",
+     "text": "Skim the pot before filling the box. Move the box along the bench at a slow, even pace without stopping.",
      "points": 32
     },
     {
-     "small": "The spots come by themselves as it cools. Nobody has ever made two sheets the same."
+     "text": "Leave the sheet to cool before rolling it.",
+     "points": 32
     }
    ]
   ]
  },
  "twelfth": {
-  "name": "a note under the glue pot",
+  "name": "a note about the carving",
   "style": "letter",
   "size": [
    0.15,
@@ -393,15 +385,11 @@
   "pages": [
    [
     {
-     "text": "Eleven boats for the big case, with sails. Counted twice.",
+     "text": "Boats for the great case: eleven, with gilt sails.",
      "points": 40
     },
     {
-     "text": "The twelfth goes on the small one, by itself, facing home. No sail and nobody in it.",
-     "points": 40
-    },
-    {
-     "text": "Don't gild that one.",
+     "text": "Boat for the small case: one, facing the altar. No sail, no gilding.",
      "points": 40
     },
     {

@@ -13,22 +13,22 @@ const HINGE := Vector3(0, STEP + 0.44, 0.075)
 const DEPTH := 0.37
 const MODELS := "res://art/models/cathedral/choir_%s.glb"
 const NAMES: Dictionary[String, String] = {
-	"boat": "A boat under sail. The whole ledge leans with it.",
-	"gull": "A gull, just landed or about to go.",
-	"cat": "The cathedral cat, asleep. Somebody has rubbed its back for five hundred years.",
-	"cook": "The cook, tasting. Nobody else is supposed to know.",
-	"bell": "A bell with its rope let go.",
-	"lamp": "The harbor lamp, and more light than a lamp that size gives.",
-	"fish": "Three herring. One of them is going the wrong way.",
-	"owl": "An owl, seen from behind. It kept awake for all of it.",
-	"snail": "A snail. This was the slowest tenor’s seat.",
-	"loaves": "A basket of loaves, one for each verse.",
-	"sleeper": "A chorister asleep on the psalms.",
-	"mouse": "A mouse with a stolen candle end.",
-	"shoes": "The organist’s shoes, and two notes that got away.",
-	"seal": "A seal, listening. They used to come in close for the bells.",
-	"knot": "A bell rope tied out of a child’s reach.",
-	"empty": "A boat with nobody in it. The ledge is worn deeper here than anywhere.",
+	"boat": "A boat under sail.",
+	"gull": "A gull with its wings half open.",
+	"cat": "The cathedral cat, asleep.",
+	"cook": "A cook tasting from a spoon.",
+	"bell": "A bell and its rope.",
+	"lamp": "The harbor lamp.",
+	"fish": "Three herring.",
+	"owl": "An owl, seen from behind.",
+	"snail": "A snail.",
+	"loaves": "A basket of loaves.",
+	"sleeper": "A chorister asleep on a psalm book.",
+	"mouse": "A mouse with a candle end.",
+	"shoes": "The organist’s shoes and two notes.",
+	"seal": "A seal.",
+	"knot": "A knotted bell rope.",
+	"empty": "An empty boat.",
 }
 
 ## The misericords from the sitters' right to their left, with commas between.
@@ -163,7 +163,7 @@ func _show(i: int) -> void:
 	_lamp.position = Vector3(x - 0.24, STEP + 0.93, 0.32)
 	_lamp.visible = true
 	_tip(i, true)
-	_station.say_hint("[A] [D]  Next seat      [Space]  Let it fall")
+	_station.say_hint("[A] [D]  Next seat      [Space]  Drop the seat")
 	Captions.say(self, NAMES[_names[i]], 5.0)
 
 
@@ -175,7 +175,6 @@ func _on_pressed(event: InputEvent) -> void:
 	elif event.is_action_pressed(&"fire"):
 		if tipped[_looking]:
 			_tip(_looking, false)
-			Captions.say(self, "It goes off like a gun. Every chorister has done it once.", 3.0)
 		else:
 			_show(_looking)
 

@@ -51,7 +51,7 @@ func _ready() -> void:
 	]), Vector3.ZERO, _fork)
 	handle("Strike the tuning fork", Vector3(0.12, 0.26, 0.18), _fork.position + Vector3(0, 0.13, 0), func(_player: Player) -> void:
 		sound("cathedral_school_fork", _fork.position, -6.0)
-		Captions.say(self, "A. It has always been A.", 2.5)
+		Captions.say(self, "The note is A.", 2.5)
 		var tween := create_tween()
 		for i: int in 8:
 			tween.tween_property(_fork, "rotation:z", 0.012 * (1.0 if i % 2 == 0 else -1.0) * (1.0 - i / 8.0), 0.03)
@@ -65,7 +65,7 @@ func _ready() -> void:
 	part(Ironwork.join([[Ironwork.rod(Vector3.ZERO, Vector3(0, 0.17, 0), 0.0018, steel, 6), Vector3.ZERO], [Shapes.prism(PackedVector2Array([Vector2(-0.009, 0), Vector2(0.009, 0), Vector2(0.013, 0.02), Vector2(-0.013, 0.02)]), 0.006, Blocks.material("#a8843f r0.32 m0.9")), Vector3(0, 0.1, 0)]]), Vector3.ZERO, _arm)
 	handle("Set the metronome", Vector3(0.15, 0.24, 0.12), at + Vector3(0, 0.12, 0), func(_player: Player) -> void:
 		_beat((tempo + 1) % TEMPOS.size())
-		Captions.say(self, "It stops, a little after you ask it to." if tempo == 0 else "%d to the minute." % TEMPOS[tempo], 2.5))
+		Captions.say(self, "The metronome is off." if tempo == 0 else "%d to the minute." % TEMPOS[tempo], 2.5))
 	# The drawer of taken things
 	_drawer = pivot(Vector3(0, 0.7, 0.0))
 	part(Ironwork.join([[Blocks.box_mesh(Vector3(0.54, 0.075, 0.016), "#4a3322 r0.6"), Vector3(0, 0, -0.312)], [Blocks.box_mesh(Vector3(0.5, 0.008, 0.36), "#7a5a3a r0.8"), Vector3(0, -0.03, -0.13)], [Shapes.sphere(Vector3.ONE * 0.026, Blocks.material("#a8843f r0.32 m0.9"), 8), Vector3(0, 0, -0.33)],
@@ -85,11 +85,11 @@ func _ready() -> void:
 
 func _take() -> void:
 	if mints == 0:
-		Captions.say(self, "The tin is empty. It smells as if it weren't.")
+		Captions.say(self, "The tin is empty.")
 		return
 	mints -= 1
 	sound("cathedral_school_wrapper", _sweets.position, -10.0)
-	Captions.say(self, (CathedralSchoolKit.words().mints as Array)[MINTS - 1 - mints], 3.5)
+	Captions.say(self, "Peppermints left in the tin: %d." % mints, 2.5)
 	_count()
 
 

@@ -1,7 +1,7 @@
 extends Prop
 ## The ringers' biscuit tin.
 
-const SAYINGS: Array[String] = ["Ginger. Hard enough to need the tea.", "One left for Tolliver. He counts.", "Shortbread, at the bottom, under the paper."]
+const SAYINGS: Array[String] = ["A ginger biscuit.", "A plain biscuit.", "A piece of shortbread."]
 
 var _lid: Node3D
 var _is_open := false

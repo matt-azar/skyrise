@@ -118,7 +118,7 @@ func roll() -> void:
 		here.memory["pipes_sheet"] = {"tin": tin, "waves": waves}
 		here.tell(&"pipes_sheet", {"tin": tin, "waves": waves})
 	sound("cathedral_pipes_slab", Vector3(0, TOP, 0), -5.0)
-	Captions.say(self, "Off the cloth and over to the planing bench.", 3.0)
+	Captions.say(self, "The sheet is on the planing bench.", 3.0)
 	stage = EMPTY
 	along = 0.0
 	_show()
@@ -167,20 +167,20 @@ func _end_run() -> void:
 
 
 func verdict() -> String:
-	var kind := "Mostly lead: soft and gray, good for flutes." if tin < 0.33 else "Spotted metal. Lead and tin can't agree, and it shows." if tin < 0.68 else "Nearly all tin: hard and bright, for the pipes people see."
-	return kind + (" The box was rushed, so it's all waves. The plane will tell." if waves > 0.45 else " Even as a pond." if waves < 0.12 else " A ripple or two. It will plane out.")
+	var kind := "Mostly lead, for flute pipes." if tin < 0.33 else "Spotted metal, for principal pipes." if tin < 0.68 else "Mostly tin, for the front pipes."
+	return kind + (" The surface is uneven and needs a lot of planing." if waves > 0.45 else " The surface is even." if waves < 0.12 else " The surface has a few ripples.")
 
 
 func _tell() -> void:
 	match stage:
 		EMPTY:
-			_station.say_hint("In the pot: %d parts tin, %d parts lead     [A] [D]  Change     [Space]  Ladle it in" % [roundi(tin * 10), 10 - roundi(tin * 10)])
+			_station.say_hint("In the pot: %d parts tin, %d parts lead     [A] [D]  Change     [Space]  Fill the box" % [roundi(tin * 10), 10 - roundi(tin * 10)])
 		FULL, RUNNING:
-			_station.say_hint("Hold [W] to walk the box along. Let go now and then: too fast and it waves, and stopping leaves a step")
+			_station.say_hint("Hold [W] to move the box. Let go now and then to keep it slow, but don't let it stop")
 		SETTING:
-			_station.say_hint("Hands off. It is setting")
+			_station.say_hint("The metal is setting")
 		COLD:
-			_station.say_hint("[Space]  Roll it up and take it to be planed")
+			_station.say_hint("[Space]  Move the sheet to the planing bench")
 
 
 func _show() -> void:

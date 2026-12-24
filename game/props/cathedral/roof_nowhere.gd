@@ -1,7 +1,6 @@
 class_name CathedralRoofNowhere
 extends Prop
-## A door in the transept attic's outer wall. The wall behind it has never been taken out, but the
-## stones there are numbered, and the sea can be heard through them. The front is +Z.
+## A door in the transept attic's outer wall. The doorway behind it is walled up. The front is +Z.
 
 const WIDE := 0.94
 const HIGH := 2.02
@@ -10,8 +9,6 @@ var is_open := false
 
 var _hinge: Node3D
 var _handle: Interactable
-var _sea: AudioStreamPlayer3D
-var _listened := false
 
 
 func _ready() -> void:
@@ -33,11 +30,7 @@ func _ready() -> void:
 			wall_.text(str(8801 + row * 2 + k), 0.055, Vector3(x, 0.17 + row * 0.29, 0.0706), "#5a2620 r0.95", "round", Vector3(0, 0, 180 if row == 3 and k == 1 else 0))
 	wall_.box(Vector3(0.98, 2.06, 0.02), Vector3(0, 1.03, 0.004), "#14110f r1")
 	part(wall_.build(), Vector3.ZERO)
-	_sea = loop("loop_cathedral_roof_sea", Vector3(0, 1.3, 0), -7.0, 7.0)
 	_handle = handle("Open the door", Vector3(WIDE, HIGH, 0.1), Vector3(WIDE / 2.0, HIGH / 2.0, 0), func(_player: Player) -> void: _swing(not is_open), _hinge)
-	handle("Listen", Vector3(0.9, 1.6, 0.04), Vector3(0, 1.1, 0.08), func(_player: Player) -> void:
-		Captions.say(self, "The numbers run on to stones that are not here. Behind them, waves." if not _listened else "It is coming in, by the sound of it.", 4.0)
-		_listened = true)
 
 
 func _swing(now: bool) -> void:
@@ -45,7 +38,3 @@ func _swing(now: bool) -> void:
 	_handle.prompt = "Close the door" if now else "Open the door"
 	sound("cathedral_roof_door", Vector3(0, 1, 0), -6.0, 1.0 if now else 0.88)
 	create_tween().tween_property(_hinge, "rotation:y", -1.75 if now else 0.0, 0.9).set_trans(Tween.TRANS_SINE)
-	if now:
-		_sea.play()
-	else:
-		_sea.stop()

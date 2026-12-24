@@ -11,10 +11,10 @@ const MIDDLE := Vector2(0, 0.52) ## The middle of the sheet, in the drawing's ow
 const HALF := 0.6
 const HINT := "[Mouse]  Move      [Space] or click  Set the pin, the point, the end      [A] [D]  Another drawing      [Q]  Rub out      [Esc]  Stand up"
 const TITLES: Array[String] = ["Round arch", "Pointed arch", "Lancet", "Trefoil", "Four-centered arch", "Your own"]
-const ADVICE: Array[String] = ["Pin in the middle of the line. One sweep, foot to foot.", "Pin on one foot, sweep from the other. Then change over.", "The same, with the pins outside the feet.",
-		"Three pins, three sweeps, each from cusp to cusp the long way round.", "Four pins. Two small sweeps at the feet, two great ones from far below.", "Every mark is yours."]
-const PRAISE: Array[String] = ["Round. Any fool with a cord can make one, he says, and every fool should.", "Pointed. The same cord twice, and it stands higher than it is wide.", "A lancet. Lean, and very pleased with itself.",
-		"A trefoil. The same three leaves are in the parapet outside.", "Four centers, flat as a sigh. It came in late and never quite left."]
+const ADVICE: Array[String] = ["Pin in the middle of the line. Draw one arc from foot to foot.", "Pin on one foot and draw from the other. Then swap feet.", "Draw it as the pointed arch, with the pins outside the feet.",
+		"Use three pins. Draw each arc from cusp to cusp, the long way round.", "Use four pins. Draw two small arcs at the feet and two large ones from far below.", "Draw any arcs you like."]
+const PRAISE: Array[String] = ["The round arch is complete.", "The pointed arch is complete.", "The lancet is complete.",
+		"The trefoil is complete.", "The four-centered arch is complete."]
 
 
 class Arc:
@@ -269,7 +269,7 @@ func _check() -> void:
 			return
 	solved.append(drawing)
 	sound("cathedral_roof_done", Vector3.ZERO, -6.0)
-	Captions.say(self, PRAISE[drawing] + (" That is all five." if solved.size() == 5 else ""), 6.0)
+	Captions.say(self, PRAISE[drawing] + (" All five are drawn." if solved.size() == 5 else ""), 6.0)
 	fact("cathedral_tracing_%d" % drawing)
 	_redraw()
 

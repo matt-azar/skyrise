@@ -2,7 +2,6 @@ extends Prop
 ## A chain with no book on it, and the tag that says who has it.
 
 var _links: Node3D
-var _read := 0
 
 
 func _ready() -> void:
@@ -16,12 +15,10 @@ func _ready() -> void:
 	tag.rotation.x = deg_to_rad(24.0)
 	tag.rotation.y = 0.12
 	box(Vector3(0.19, 0.002, 0.11), Vector3.ZERO, "#dccfae r0.9", tag)
-	var note := words("LENT\nA. Quill, 4 March\n“back Tuesday”", 0.026, Vector3(0, 0.0025, 0), Color("25356b"), "hand", tag)
+	var note := words("LENT\nA. Quill, 4 March\ndue 18 March", 0.026, Vector3(0, 0.0025, 0), Color("25356b"), "hand", tag)
 	note.rotation.x = -PI / 2.0
 	handle("Read the tag", Vector3(0.34, 0.34, 0.3), Vector3(0.02, 0.14, -0.02), func(_player: Player) -> void:
-		var said: Array = CathedralSchoolKit.words().gone
-		Captions.say(self, said[_read % said.size()], 5.0)
-		_read += 1
+		Captions.say(self, "The book is on loan to A. Quill, the organist.", 4.0)
 		sound("cathedral_school_chain", _links.position, -6.0)
 		var tween := create_tween()
 		for way: float in [0.12, -0.09, 0.05, 0.0]:

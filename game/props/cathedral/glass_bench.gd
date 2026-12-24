@@ -55,7 +55,6 @@ func _work() -> void:
 			create_tween().tween_property(_wheel, "position", AT + Vector3(0.03, 0.006, PANE.y / 2 + 0.02), 0.7)
 		2:
 			sound("cathedral_glass_snap", AT)
-			Captions.say(self, "It breaks where it was told to. Mostly.", 2.5)
 		_:
 			step = 0
 			glass = (glass + 5) % CathedralGlassDesign.GLASS.size()
@@ -67,7 +66,6 @@ func _stretch() -> void:
 	stretched = not stretched
 	if stretched:
 		sound("cathedral_glass_lead", Vector3(0.5, TOP, 0))
-		Captions.say(self, "It gives an inch or two, and then it is straight and stiff.", 3.0)
 	else:
 		sound("cathedral_glass_slide", Vector3(0.5, TOP, 0), -4.0, 0.7)
 	_show()

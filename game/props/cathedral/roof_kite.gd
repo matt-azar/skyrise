@@ -92,15 +92,15 @@ func tug() -> void:
 	_shake = 1.0
 	if gust() < 0.55:
 		sound("cathedral_roof_string", CAUGHT, -8.0, 0.85)
-		Captions.say(self, "It holds. Wait for the wind to get under it.", 2.5)
+		Captions.say(self, "The kite is caught. Pull when the wind rises.", 2.5)
 		return
 	tugs += 1
 	sound("cathedral_roof_string", CAUGHT, -4.0, 1.0 + 0.12 * tugs)
 	if not is_free():
-		Captions.say(self, "It lifts, and catches again lower down." if tugs == 1 else "Once more.", 2.5)
+		Captions.say(self, "The kite has caught again lower down." if tugs == 1 else "The kite is almost free.", 2.5)
 		return
 	sound("cathedral_roof_gust", CAUGHT, 0.0)
-	Captions.say(self, "Free. The string runs out through your fingers and holds.", 4.0)
+	Captions.say(self, "The kite is free.", 4.0)
 	fact("cathedral_kite")
 	_show()
 	_flutter.play()

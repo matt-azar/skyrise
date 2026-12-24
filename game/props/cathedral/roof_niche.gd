@@ -36,7 +36,7 @@ func _process(_delta: float) -> void:
 
 func _name_it() -> void:
 	if _voiced:
-		_place.prompt = "Set your stone in the niche" if stone.is_empty() else "Change the stones over"
+		_place.prompt = "Set your stone in the niche" if stone.is_empty() else "Swap the stones"
 	else:
 		_place.prompt = "Look at the empty niche" if stone.is_empty() else "Take your stone down"
 
@@ -60,7 +60,7 @@ func _show() -> void:
 func _use(player: Player) -> void:
 	if not Hands.has(self, "cathedral_stone"):
 		if stone.is_empty():
-			Captions.say(self, "Empty since it was built. The leaves stop two steps up the right side of the canopy.", 5.0)
+			Captions.say(self, "The niche is empty. The right side of its canopy is not finished.", 5.0)
 			return
 		var old := stone
 		stone = {}
@@ -80,6 +80,5 @@ func _use(player: Player) -> void:
 	var here := Cathedral.of(self)
 	if here != null:
 		here.tell(&"carved", {"design": stone.get("design", "")})
-	Captions.say(self, "It fits. He must have left the room for exactly this.", 4.0)
-	await get_tree().create_timer(3.0, false).timeout
+	await get_tree().create_timer(1.0, false).timeout
 	Cathedral.keep(self, "carving")

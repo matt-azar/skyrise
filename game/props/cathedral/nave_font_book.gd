@@ -24,12 +24,12 @@ func _ready() -> void:
 	var slope := pivot(Vector3(0, 1.043, 0))
 	slope.rotation_degrees.x = 22.0
 	_leaves = CathedralNaveLeaves.make(slope, Vector3.ZERO, Vector2(0.56, 0.40), _paint, "#4a2c1e r0.6")
-	_station = station("Mend the names", "[A] [D]  Choose a letter    [Space]  Lift it, and set it down    [W] [S]  Another name    [Esc]  Step away",
+	_station = station("Mend the names", "[A] [D]  Choose a letter    [Space]  Lift it or set it down    [W] [S]  Choose a name    [Esc]  Step away",
 			Vector3(0.6, 0.35, 0.5), Vector3(0, 1.12, 0.0), Vector3(0, 1.60, 0.36), Vector3(0, 1.055, 0.015))
 	_station.field_of_view = 58.0
 	_station.began.connect(func() -> void:
 		if is_mended():
-			Captions.say(self, "Every name is in order. The ink is dry.", 3.0)
+			Captions.say(self, "All the names are in order.", 3.0)
 		_leaves.redraw())
 	_station.finished.connect(func() -> void:
 		held = false
@@ -92,7 +92,7 @@ func lift() -> void:
 		sound("cathedral_nave_ink", _station.position, -6.0, 1.0 + 0.05 * row)
 		remember()
 		if is_mended():
-			Captions.say(self, "All of them, in order. They seem relieved.", 4.0)
+			Captions.say(self, "All the names are in order.", 4.0)
 			Cathedral.keep(self, "font")
 		else:
 			for i: int in range(1, entries.size()):
@@ -107,7 +107,7 @@ func _paint(on: Control) -> void:
 	CathedralNaveLeaves.fill(on)
 	var half := on.size.x / 2.0
 	CathedralNaveLeaves.write(on, "Names given at this font", Vector2(60, 34), half - 120, "serif_bold", 36, Color("7a2a22"), HORIZONTAL_ALIGNMENT_CENTER)
-	CathedralNaveLeaves.write(on, "The damp gets in, and they wander.", Vector2(half + 60, 38), half - 120, "hand", 40, INK, HORIZONTAL_ALIGNMENT_CENTER)
+	CathedralNaveLeaves.write(on, "Letters have come loose. Please reorder them.", Vector2(half + 60, 38), half - 120, "hand", 40, INK, HORIZONTAL_ALIGNMENT_CENTER)
 	for i: int in entries.size():
 		var entry: Dictionary = entries[i]
 		var x := 64.0 if i < 3 else half + 60.0

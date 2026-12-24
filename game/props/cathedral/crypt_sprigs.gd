@@ -16,7 +16,7 @@ func _ready() -> void:
 		add_child(stem)
 	handle("Take some rosemary", Vector3(0.22, 0.36, 0.22), Vector3(0, 0.2, 0), func(player: Player) -> void:
 		if Hands.has(self, ID):
-			Captions.say(self, "You have enough for all of them.")
+			Captions.say(self, "You have enough for all six tombs.")
 			return
 		var bunch := Held.new(ID, "Rosemary", Vector3(0.1, 0.22, 0.1))
 		for i: int in 5:

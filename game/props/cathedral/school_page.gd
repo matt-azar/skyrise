@@ -222,10 +222,8 @@ func _draw_word() -> void:
 func _draw_margins() -> void:
 	var hand := Lettering.font("hand")
 	var brown := Color("6b4326")
-	draw_string(hand, Vector2(440, 606), "My ink froze at this word.", HORIZONTAL_ALIGNMENT_LEFT, -1, 25, brown)
-	draw_string(hand, Vector2(440, 632), "I see the joke. I do not laugh.", HORIZONTAL_ALIGNMENT_LEFT, -1, 25, brown)
-	draw_string(hand, Vector2(98, 944), "Thin ink. Bad light. No feeling in either foot. A.F." if not signed else "Finished in another hand, and a warmer one. A.F.", HORIZONTAL_ALIGNMENT_LEFT, -1, 28, brown)
-	# A snail in mittens, going the other way
+	draw_string(hand, Vector2(440, 606), "My ink froze at this word. A.F.", HORIZONTAL_ALIGNMENT_LEFT, -1, 25, brown)
+	# A snail
 	var shell := PackedVector2Array()
 	for i: int in 40:
 		shell.append(Vector2(662, 440) + Vector2.from_angle(i * 0.42) * (i * 0.62))

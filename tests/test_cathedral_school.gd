@@ -151,18 +151,17 @@ func test_cathedral_school_ladder_and_shelves() -> void:
 	check(cases.book_count() > 800, "the shelves should be full")
 
 
-func test_cathedral_school_whispers_cross() -> void:
+func test_cathedral_school_shells_carry_sound() -> void:
 	var west := await enter("SchoolEarWest", 78) as CathedralSchoolEar
 	var east := west.other()
 	check(east != null and east.global_position.distance_to(west.global_position) > 20.0, "the shells should be far apart")
 	await stand(west, Vector3(0, 0, 0.9))
-	await use(prompted(west, "Whisper"), "the shell")
-	check(Captions.is_asking(self), "there should be words to choose from")
-	await tap(KEY_1)
-	check(not east.arrived.is_empty(), "the whisper should arrive")
-	await wait_until(func() -> bool: return west._voice.is_speaking(), 8.0, "an answer")
+	await use(prompted(west, "Tap"), "the shell")
+	await use(prompted(west, "Listen"), "the lower half of the shell")
+	equal(west.heard, "the clock in the transept", "what the west shell carries")
+	cathedral().tell(&"organ_note", {"note": 60, "down": true})
 	east.listen()
-	check(east.arrived.is_empty(), "it is heard once")
+	equal(east.heard, "the organ", "what the east shell carries while the organ plays")
 
 
 func test_cathedral_school_birds_answer() -> void:

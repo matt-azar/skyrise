@@ -254,7 +254,7 @@ def draw_brasses():
     p.fill([(136, 505), (160, 484), (184, 505)], 3, smooth=False)
     cowl(p, 256, 412, 36)
     waves(p, 90, 422, 925)
-    strip(p, ["SHE KEPT THE LAMP"]); p.save("maren")
+    strip(p, ["MAREN OF SUND"]); p.save("maren")
     # A shipmaster and his wife
     p = Plate(); canopy(p, wide=205)
     body(p, 176, 480, 890, 54, 76, 8, 5, belt=True); body(p, 336, 500, 890, 50, 84, 9, 8)
@@ -264,7 +264,7 @@ def draw_brasses():
     p.fill([(354, 706), (382, 706), (386, 738), (368, 752), (350, 738)], 3); p.line([(354, 718), (383, 718)], 2, smooth=False) # A purse
     cowl(p, 176, 438, 33); cowl(p, 336, 462, 31)
     boat(p, 256, 950, 0.5, False); waves(p, 70, 442, 930, 12, 2)
-    strip(p, ["A SHIPMASTER AND HIS WIFE", "THEY WAITED FOR EACH OTHER"]); p.save("shipmaster")
+    strip(p, ["A SHIPMASTER OF SUND", "AND HIS WIFE"]); p.save("shipmaster")
     # The baker
     p = Plate(); canopy(p)
     p.bar(343, 400, 355, 900, 3); p.fill([(318, 385), (380, 385), (386, 470), (366, 505), (332, 505), (312, 470)], 3.5)
@@ -283,7 +283,7 @@ def draw_brasses():
     cowl(p, 245, 412, 36)
     for i in range(12): # Twelve loaves at the foot
         p.round(96 + i * 29, 948, 13, 2.5); p.line([(89 + i * 29, 948), (103 + i * 29, 948)], 2, smooth=False)
-    strip(p, ["THE BAKER", "UP BEFORE THE GULLS"]); p.save("baker")
+    strip(p, ["A BAKER OF SUND"]); p.save("baker")
     # The mason
     p = Plate(); canopy(p)
     body(p, 262, 455, 905, 66, 92, 9, 21, belt=True)
@@ -299,7 +299,7 @@ def draw_brasses():
             x = 90 + i * 56 + r * 28 - 14
             p.bar(max(x, 90), 922 + r * 26, min(x + 54, 422), 946 + r * 26, 2.5)
     p.text("7", 936, 24, 217, "hand"); p.text("9", 936, 24, 329, "hand")
-    strip(p, ["THE MASON", "HE MEASURED TWICE"]); p.save("mason")
+    strip(p, ["A MASON OF THIS CHURCH"]); p.save("mason")
     # The ringer, from behind
     p = Plate(); canopy(p)
     rope(p, 256, 392, 800, 11); bell(p, 256, 352, 0.85)
@@ -315,7 +315,7 @@ def draw_brasses():
         p.line([(247, y + 5), (265, y - 5)], 4, smooth=False)
     for i in range(8):
         bell(p, 100 + i * 44.6, 948, 0.36 + i * 0.022)
-    strip(p, ["THE RINGER", "COUNT WITH ME"]); p.save("ringer")
+    strip(p, ["A RINGER OF THIS CHURCH"]); p.save("ringer")
     # The lost one. Only its bed and rivets are left, and what the rivets remember.
     p = Plate(); canopy(p)
     boat(p, 256, 720, 1.75, True); waves(p, 86, 426, 800, 22, 4)
@@ -325,7 +325,7 @@ def draw_brasses():
             a, r = math.pi / 4 * i, 16 if i % 2 == 0 else 5
             star.append((x + r * math.cos(a), y + r * math.sin(a)))
         p.fill(star, 2, smooth=False)
-    strip(p, ["THE TWELFTH", "STILL OUT"]); p.save("lost")
+    strip(p, ["THE TWELFTH BOAT"]); p.save("lost")
 
 
 # --- The clock ----------------------------------------------------------------------
@@ -621,7 +621,7 @@ def draw_plans(source):
     d.rectangle([446, 610, 514, 636], fill=INK); d.rectangle([474, 592, 492, 654], fill=INK) # The church
     d.ellipse([596, 402, 612, 418], fill=INK)
     note(d, 440, 575, "the church", 36, INK, "mm"); note(d, 626, 402, "the lamp", 36, INK)
-    note(d, 716, 640, "jetty", 32, INK); note(d, 160, 1000, "12 boats in 1911. Same as before, they say.", 38)
+    note(d, 716, 640, "jetty", 32, INK); note(d, 160, 1000, "12 boats in use in 1911.", 38)
     cx, cy = 170, 210
     for k in range(8):
         t, l = math.radians(k * 45), 62 if k % 2 == 0 else 34
@@ -633,7 +633,7 @@ def draw_plans(source):
     print_on(im, pick(a, "096.png"), (190, 160, 710, 930))
     for x, y, s in ((590, 270, "4,406"), (600, 420, "4,407"), (612, 560, "4,408"), (600, 690, "4,409"), (608, 820, "4,410")):
         d.line([(x + 6, y), (x - 70, y + 8)], fill=RED, width=2); note(d, x + 14, y, s, 40)
-    note(d, 90, 985, "Paint the number on the bed, never the face.", 38); note(d, 90, 1030, "Which way up? ASK.", 38)
+    note(d, 90, 985, "Paint the number on the bed, not the face.", 38); note(d, 90, 1030, "Mark which way is up.", 38)
     im.save(OUT / "plan_2.jpg", quality=88)
     # 3. Crates
     im, d = sheet("11,214 Crates", "Packing. Straw below, wool above", 3)
@@ -655,13 +655,13 @@ def draw_plans(source):
                 if layer == 2 and (i, j) == (2, 2):
                     continue
                 crate(-230 + i * 150, -120 + layer * 122, -230 + j * 150, 146, 118, 146, (206, 178, 132), next(names, None) if j == 2 else None)
-    rows = [("Walls and piers", "7,902"), ("Vaults and ribs", "1,688"), ("Windows, in lead", "640"), ("Organ", "511"), ("Bells", "9"), ("Hymnals", "463"), ("Not known", "1")]
+    rows = [("Walls and piers", "7,902"), ("Vaults and ribs", "1,688"), ("Windows, in lead", "640"), ("Organ", "511"), ("Bells", "9"), ("Hymnals", "463"), ("Tools", "1")]
     for i, (l, r) in enumerate(rows):
         d.text((250, 880 + i * 27), l, font=font("typed", 21), fill=INK, anchor="lm"); d.text((650, 880 + i * 27), r, font=font("typed", 21), fill=INK, anchor="rm")
-    note(d, 645, 170, "Bells: 8.", 40); note(d, 645, 210, "Who packed 9?", 40)
+    note(d, 62, 155, "Bells: 8 from the tower", 34); note(d, 62, 191, "and 1 from the harbor.", 34)
     im.save(OUT / "plan_3.jpg", quality=88)
     # 4. The ship
-    im, d = sheet("Stowage of the Steamer", "Heaviest lowest. Glass by the galley, for the warmth", 4)
+    im, d = sheet("Stowage of the Steamer", "Stone in the lower hold, glass above it", 4)
     side = curve([(90, 430), (110, 560), (190, 640), (450, 650), (720, 640), (800, 560), (826, 410)], 10)
     d.line(side, fill=INK, width=5); d.line([(90, 430), (300, 470), (620, 470), (826, 410)], fill=INK, width=4)
     d.rectangle([380, 350, 560, 470], outline=INK, width=3); d.polygon([(440, 230), (500, 226), (506, 350), (436, 350)], outline=INK, fill=(206, 190, 156), width=3)
@@ -681,14 +681,14 @@ def draw_plans(source):
         d.line([route[i], route[i + 1]], fill=RED, width=3)
     d.ellipse([732, 762, 748, 778], fill=INK); d.ellipse([182, 952, 198, 968], fill=INK)
     d.text((730, 738), "Sund", font=font("serif_italic", 28), fill=INK, anchor="mm"); d.text((190, 996), "New York", font=font("serif_italic", 28), fill=INK, anchor="mm")
-    note(d, 350, 1010, "Nine trips. On the last a small boat", 34); note(d, 350, 1046, "kept up with us for two days.", 34)
+    note(d, 350, 1010, "S.S. Halcyon. Nineteen voyages.", 34)
     im.save(OUT / "plan_4.jpg", quality=88)
     # 5. Lifting
     im, d = sheet("The Lifting Engine", "After an old French pattern", 5)
     print_on(im, pick(b, "215.png"), (110, 170, 790, 760))
-    note(d, 110, 830, "Two walk in the wheel. Nobody talks to them.", 38)
-    note(d, 110, 880, "Level 76 is 312 yards up. We asked for the", 38); note(d, 110, 924, "elevator. It takes 1 stone and it hums.", 38)
-    note(d, 110, 1000, "Osric asks to ride with the stones.  No.  Yes.", 38, INK)
+    note(d, 110, 830, "Two men walk in the wheel.", 38)
+    note(d, 110, 880, "Level 76 is 312 yards up. The elevator", 38); note(d, 110, 924, "takes one stone at a time.", 38)
+    note(d, 110, 1000, "Nobody may ride with the stones.", 38, INK)
     im.save(OUT / "plan_5.jpg", quality=88)
     # 6. The ribs
     im, d = sheet("Ribs First, Then the Web", "Centering stays up until the key is in", 6)
@@ -696,7 +696,7 @@ def draw_plans(source):
     for x, y, s in ((438, 205, "KEY"), (170, 330, "1"), (690, 330, "6"), (270, 270, "2"), (600, 262, "5")):
         note(d, x, y, s, 44, RED, "mm")
     print_on(im, pick(a, "116.png"), (170, 730, 730, 960), (0, 0, 343, 180))
-    note(d, 110, 1010, "Take the wood away and it stands.", 38); note(d, 110, 1050, "I still go and look every morning.   O.L.", 38, INK)
+    note(d, 110, 1010, "Set the ribs in this order, then the key.", 38)
     im.save(OUT / "plan_6.jpg", quality=88)
     # 7. One bay as it stands here, from the real sizes
     im, d = sheet("One Bay of the Transept", "As put up again. Finished, all but one niche", 7)
@@ -730,7 +730,7 @@ def draw_plans(source):
     for y1, y2, words in ((0, 5.0, "16 ft 5"), (5.0, 9.4, "14 ft 5"), (9.4, 14.2, "15 ft 9")):
         d.line([at(3.0, y1 + 0.06), at(3.0, y2 - 0.06)], fill=INK, width=2)
         d.text(at(3.2, (y1 + y2) / 2), words, font=font("serif_italic", 26), fill=INK, anchor="lm")
-    note(d, 70, 480, "this one is", 34); note(d, 70, 515, "upside down.", 34); note(d, 70, 550, "leave it.", 34)
+    note(d, 70, 480, "This stone is", 34); note(d, 70, 515, "upside down.", 34); note(d, 70, 550, "Leave it so.", 34)
     d.line([(196, 500), at(-1.5, 8.7)], fill=RED, width=3); d.rectangle([*at(-1.63, 9.0), *at(-0.91, 8.6)], outline=RED, width=4)
     im.save(OUT / "plan_7.jpg", quality=88)
 

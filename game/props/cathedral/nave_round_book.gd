@@ -34,7 +34,7 @@ func _paint(on: Control) -> void:
 	var each := ceili(ids.size() / 2.0)
 	var tall := (on.size.y - 190.0) / each
 	CathedralNaveLeaves.write(on, "The Round", Vector2(64, 26), half - 120, "serif_bold", 50, Color("7a2a22"))
-	CathedralNaveLeaves.write(on, "Any order. No hurry.", Vector2(half + 56, 36), half - 120, "hand", 44, Color("2a2a58"), HORIZONTAL_ALIGNMENT_RIGHT)
+	CathedralNaveLeaves.write(on, "In any order", Vector2(half + 56, 36), half - 120, "hand", 44, Color("2a2a58"), HORIZONTAL_ALIGNMENT_RIGHT)
 	on.draw_line(Vector2(64, 96), Vector2(half - 60, 96), Color("7a2a22"), 2.0)
 	on.draw_line(Vector2(half + 56, 96), Vector2(on.size.x - 64, 96), Color("7a2a22"), 2.0)
 	var done := 0
@@ -47,5 +47,5 @@ func _paint(on: Control) -> void:
 			on.draw_polyline(PackedVector2Array([Vector2(x + 4, y + 22), Vector2(x + 13, y + 38), Vector2(x + 25, y + 12), Vector2(x + 40, y - 4)]), Color("1f3f94"), 6.0, true)
 		CathedralNaveLeaves.write(on, Cathedral.ROUND[ids[i]], Vector2(x + 50, y), half - 170, "serif", 31)
 		CathedralNaveLeaves.write(on, _where.get(ids[i], ""), Vector2(x + 50, y + 37), half - 170, "serif_italic", 24, Color("6a5c48"))
-	var foot := "Nothing yet today. Start anywhere." if done == 0 else "All seen to. Thank you. Sit down a while. T." if done == ids.size() else "%d of %d seen to. Thank you. T." % [done, ids.size()]
+	var foot := "%d of %d done" % [done, ids.size()]
 	CathedralNaveLeaves.write(on, foot, Vector2(half + 56, on.size.y - 72), half - 120, "hand", 42, Color("2a2a58"), HORIZONTAL_ALIGNMENT_RIGHT)

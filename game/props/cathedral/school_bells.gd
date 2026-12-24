@@ -52,7 +52,7 @@ func _ready() -> void:
 		var tick := words("✓", 0.04, _spot(row, 8), Color("7a2a22"), "", _card)
 		tick.visible = false
 		_ticks.append(tick)
-	words("Hold every last note. F.H.", 0.024, Vector3(0, -0.153, 0.0155), Color("25356b"), "hand", _card)
+	words("Hold the last note of each line. F.H.", 0.024, Vector3(0, -0.153, 0.0155), Color("25356b"), "hand", _card)
 	_mark = box(Vector3(0.036, 0.046, 0.001), Vector3.ZERO, "#e0b860 r0.9 g0.15", _card)
 	_station = station("Ring from the card", HINT, Vector3(0.48, 0.4, 0.05), CARD, Vector3(0, 1.62, 1.12), Vector3(0, 0.98, -0.02))
 	_station.wants_mouse = true
@@ -99,7 +99,7 @@ static func _sized(points: Array[Vector2], k: float) -> PackedVector2Array:
 func ring(number: int, from: Node3D = null) -> void:
 	var i := number - 1
 	if from == null and _taken.has(i):
-		Captions.say(self, "There is only the mark it left on the cloth.", 2.0)
+		Captions.say(self, "That bell is not on the table.", 2.0)
 		return
 	Sounds.play(from if from != null else self, "cathedral_school_bell_%d" % NOTES[i], Vector3.ZERO if from != null else _home(i), -4.0)
 	if from == null:
@@ -131,12 +131,6 @@ func _finish_line() -> void:
 		Cathedral.keep(self, "handbells")
 	elif line == 0:
 		Captions.say(self, CathedralSchoolKit.words().bells_done, 6.0)
-		await get_tree().create_timer(1.6, false).timeout
-		if not is_inside_tree():
-			return
-		for i: int in [0, 3, 5, 7]: # The bells nobody touched ring on together.
-			Sounds.play(self, "cathedral_school_bell_%d" % NOTES[i], _home(i), -10.0)
-			await get_tree().create_timer(0.09, false).timeout
 
 
 func _show() -> void:

@@ -161,14 +161,7 @@ def staff():
     return church(mix(0.5, (0.0, thud(105, 0.25), 1.0), (0.0, ring(610, WOOD, 0.2), 0.9), (0.0, ring(1900, IRON, 0.2), 0.08)), 2.6, 0.5)
 
 
-def purr(): # From somewhere else, for a moment
-    t = times(2.6)
-    beat = np.maximum(0, np.sin(2 * np.pi * 25 * t)) ** 3
-    breath = 0.55 + 0.45 * np.sin(2 * np.pi * t / 1.3 - 1)
-    return shape(band(noise(2.6), 70, 420) * beat * breath, 0.4, 0.8)
-
-
-ALL = [book, hassock, middle, taper, wick, snuff, loop_winch, latch, chain, cover, drop, letter, ink, tile, coin, bar, wicket, brick, loop_wind, echo, staff, purr]
+ALL = [book, hassock, middle, taper, wick, snuff, loop_winch, latch, chain, cover, drop, letter, ink, tile, coin, bar, wicket, brick, loop_wind, echo, staff]
 
 if __name__ == "__main__":
     for make in ALL:

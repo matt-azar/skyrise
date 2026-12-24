@@ -3,7 +3,6 @@ extends Prop
 ## into the wall, and from there into the earth, or did when there was earth.
 
 var _water: MeshInstance3D
-var _times := 0
 
 
 func _ready() -> void:
@@ -18,9 +17,7 @@ func _ready() -> void:
 func _pour() -> void:
 	if _water.visible:
 		return
-	_times += 1
 	sound("cathedral_choir_water", Vector3(0, 0.95, 0.2), -4.0)
-	Captions.say(self, ["Cold enough to be from the island.", "It runs away into the wall and does not come out anywhere on 75. People have looked.", "Clean."][mini(_times - 1, 2)])
 	_water.show()
 	_water.position.y = 0.905
 	var tween := create_tween()

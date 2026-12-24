@@ -4,12 +4,12 @@ extends Prop
 
 const COPE := "res://art/models/cathedral/cloister_cope.glb"
 const SAYS := {
-	"white": "It is not a feast, as far as anyone knows. It could become one.",
-	"blue": "Saint Maren’s blue. It smells of lamp oil.",
-	"red": "Red. The gold thread is worn where hands have been folded over it.",
-	"green": "Green. An ordinary Sunday, whatever the day.",
-	"violet": "Violet. It hangs as though it were listening.",
-	"rose": "Rose. It would suit you. Everyone says that to the loser.",
+	"white": "The white cope, for feasts.",
+	"blue": "The blue cope, for Saint Maren’s day.",
+	"red": "The red cope. The gold thread is worn at the front.",
+	"green": "The green cope, for ordinary Sundays.",
+	"violet": "The violet cope, for Advent and Lent.",
+	"rose": "The rose cope, for two Sundays a year.",
 }
 
 var color := "green"

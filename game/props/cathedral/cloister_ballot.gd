@@ -114,12 +114,11 @@ func _take(player: Player, color: String) -> void:
 func _drop(player: Player) -> void:
 	var held := _held()
 	if _busy or held.is_empty() or not cast.is_empty():
-		Captions.say(self, "“%s” White is for, black is against. The box does not say which was yours." % String(_motions[motion].text))
+		Captions.say(self, "“%s” White is for and black is against." % String(_motions[motion].text))
 		return
 	Hands.of(player).discard()
 	cast = held
 	sound("cathedral_cloister_pebble_box", Vector3(BOX.x, 1.0, 0), -4.0)
-	Captions.say(self, "It rattles down among thirty-nine others.")
 	_show()
 
 
@@ -127,7 +126,7 @@ func _open(_player: Player) -> void:
 	if _busy:
 		return
 	if cast.is_empty():
-		Captions.say(self, "Thirty-nine so far. There are forty seats. It waits.")
+		Captions.say(self, "Thirty-nine of the forty votes are in. Take a pebble first.")
 		return
 	_busy = true
 	CathedralCloister.allow(_count, false)

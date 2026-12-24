@@ -8,12 +8,12 @@ const CELLS: Dictionary[String, Rect2] = { # Parts of the sheet
 	"tools": Rect2(0.0, 0.5, 0.3333, 0.5), "gothic": Rect2(0.3333, 0.5, 0.3333, 0.5), "small": Rect2(0.6667, 0.5, 0.3333, 0.5),
 }
 const ABOUT: Dictionary[String, String] = {
-	"bellows": "One plays, one pumps. Paris, 1849, after an older plate. Someone has written \"us\" under the one pumping.",
-	"inside": "Inside a great organ, seen from behind the pipes. The church is beyond. Paris, 1849.",
-	"case": "An organ case in the French taste. In pencil: \"Too many cherubs.\"",
-	"tools": "A builder's tools. The compasses and the tuning cones have not changed.",
-	"gothic": "A Gothic case. In pencil: \"This. But leave room for the window.\"",
-	"small": "Small organs, and a very old one worked by two men standing on the bellows.",
+	"bellows": "One man plays while another works the bellows. Paris, 1849, after an older plate.",
+	"inside": "The inside of a large organ, seen from behind the pipes. Paris, 1849.",
+	"case": "An organ case in the French style.",
+	"tools": "An organ builder's tools, with compasses and tuning cones.",
+	"gothic": "A Gothic organ case. In pencil: \"Leave room for the window.\"",
+	"small": "Small organs, and an early one with two men standing on the bellows.",
 }
 
 @export var picture := "case"

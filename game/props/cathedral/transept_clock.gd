@@ -246,8 +246,6 @@ func _finish_round() -> void:
 	get_tree().create_timer(2.4, false).timeout.connect(func() -> void:
 		if is_inside_tree(): # She rings once more, with nothing left to ring for.
 			sound("cathedral_transept_bell_last", _bell.position, -7.0))
-	if CathedralTransept.is_near(self, 16.0):
-		Captions.say(self, "Twelve boats. There was nobody in the last one.", 5.0)
 	if by_hand:
 		Cathedral.keep(self, "clock")
 		fact("cathedral_clock")

@@ -16,12 +16,12 @@
      "gap": 4
     },
     {
-     "text": "WHEN I CAME THERE WAS A ROCK AND THE NOISE OF THE SEA.",
+     "text": "THE BOATMAN. HE FOUND THIS ROCK EMPTY AND LANDED HERE.",
      "center": true,
      "points": 46
     },
     {
-     "text": "I ASK ONLY A SEAT NEAR THE DOOR.",
+     "text": "BURIED NEAR THE DOOR AT HIS OWN WISH.",
      "center": true,
      "points": 46
     }
@@ -45,12 +45,12 @@
      "gap": 4
     },
     {
-     "text": "THE BOATMAN ROWED ME OVER WITH MY TOOLS ON MY KNEES.",
+     "text": "THE MASON. THE BOATMAN ROWED HIM OVER WITH HIS TOOLS.",
      "center": true,
      "points": 46
     },
     {
-     "text": "I SET THE FIRST STONE WHERE HE USED TO SIT.",
+     "text": "HE LAID THE FIRST STONE OF THIS CHURCH.",
      "center": true,
      "points": 46
     }
@@ -74,12 +74,12 @@
      "gap": 4
     },
     {
-     "text": "I WAS CARRIED TO A FONT THE MASON HAD NOT FINISHED. IT LEAKED.",
+     "text": "THE ABBESS. BAPTIZED IN THE FONT THE MASON MADE.",
      "center": true,
      "points": 46
     },
     {
-     "text": "I BURIED HIM MYSELF, AND KEPT THE ROOF FUND.",
+     "text": "SHE BURIED HIM HERE AND PAID FOR THE ROOF.",
      "center": true,
      "points": 46
     }
@@ -103,12 +103,12 @@
      "gap": 4
     },
     {
-     "text": "THE ABBESS PAID ME IN EELS.",
+     "text": "THE CARPENTER. THE ABBESS HIRED HIM.",
      "center": true,
      "points": 46
     },
     {
-     "text": "I BUILT HER A GOOD SHIP AND TURNED IT OVER. YOU ARE UNDER IT.",
+     "text": "HE BUILT THE OAK ROOF.",
      "center": true,
      "points": 46
     }
@@ -132,12 +132,12 @@
      "gap": 4
     },
     {
-     "text": "I WAS A CHILD UNDER THE NEW OAK ROOF AND THOUGHT IT TOO QUIET.",
+     "text": "THE BELLFOUNDER. BAPTIZED UNDER THE NEW OAK ROOF.",
      "center": true,
      "points": 46
     },
     {
-     "text": "I CAST EIGHT BELLS. IT IS NOT QUIET NOW.",
+     "text": "HE CAST THE EIGHT BELLS.",
      "center": true,
      "points": 46
     }
@@ -161,12 +161,12 @@
      "gap": 4
     },
     {
-     "text": "THE BELLS BROUGHT ME IN, AND I STAYED TO SEE TO THE LAMP.",
+     "text": "THE LAMPKEEPER. CAME TO SUND WHEN THE BELLS WERE ALREADY HUNG.",
      "center": true,
      "points": 46
     },
     {
-     "text": "I KNEW THE OTHER FIVE BY THEIR STONE FACES. I AM THE LAST WHO DID.",
+     "text": "TENDED SAINT MAREN'S LAMP FOR FORTY YEARS.",
      "center": true,
      "points": 46
     }
@@ -187,7 +187,7 @@
   "pages": [
    [
     {
-     "gap": 120
+     "gap": 170
     },
     {
      "text": "HERE LIE",
@@ -203,14 +203,6 @@
      "text": "OF THIS CHURCH",
      "center": true,
      "points": 60
-    },
-    {
-     "gap": 60
-    },
-    {
-     "text": "THEY ALL KNEW WHERE THE KEYS WERE",
-     "center": true,
-     "points": 50
     }
    ]
   ]
@@ -229,54 +221,22 @@
   "pages": [
    [
     {
-     "gap": 120
+     "gap": 170
     },
     {
      "text": "A RINGER",
-     "center": true,
-     "points": 74
+     "points": 74,
+     "center": true
     },
     {
-     "gap": 40
+     "text": "OF THIS CHURCH",
+     "points": 60,
+     "center": true
     },
     {
-     "text": "COUNTED ALOUD FOR SIXTY YEARS",
-     "center": true,
-     "points": 54
-    },
-    {
-     "text": "AND STOPPED ON AN EVEN NUMBER",
-     "center": true,
-     "points": 54
-    }
-   ]
-  ]
- },
- "cat": {
-  "name": "the small stone",
-  "style": "plaque",
-  "size": [
-   0.45,
-   0.34
-  ],
-  "paper": "6f6a60",
-  "ink": "2b2824",
-  "accent": "3a332a",
-  "glow": 0.06,
-  "pages": [
-   [
-    {
-     "gap": 30
-    },
-    {
-     "text": "A CAT",
-     "center": true,
-     "points": 84
-    },
-    {
-     "text": "SHE CAUGHT WHAT SHE COULD",
-     "center": true,
-     "points": 50
+     "text": "FOR SIXTY YEARS",
+     "points": 60,
+     "center": true
     }
    ]
   ]
@@ -291,16 +251,12 @@
   "pages": [
    [
     {
-     "hand": "One sprig of rosemary each, please, in the order they lived.",
-     "points": 56
+     "hand": "Please lay one sprig of rosemary on each tomb, in the order the founders lived.",
+     "points": 54
     },
     {
-     "hand": "They won't tell you their names. They only say what they remember, and that is enough to go on.",
-     "points": 56
-    },
-    {
-     "hand": "Whoever goes first, goes first. They notice.",
-     "points": 56
+     "hand": "There are no dates. Each stone says something about who came before.",
+     "points": 54
     },
     {
      "hand": "T.",
@@ -336,11 +292,7 @@
      "text": "3. Give it a flame."
     },
     {
-     "text": "Tools are on the table by the boat. Put them back."
-    },
-    {
-     "hand": "It has never been out, so don't worry if it looks out.  T.",
-     "points": 50
+     "text": "The tools are on the table by the boat. Please put them back."
     }
    ]
   ]
@@ -360,7 +312,7 @@
      "points": 54
     },
     {
-     "text": "Take one. They are no use to the roof fund, and the spring isn't fussy.",
+     "text": "We cannot bank these. Please take one for the spring.",
      "center": true,
      "points": 42
     }
@@ -381,19 +333,19 @@
      "points": 40
     },
     {
-     "text": "Traced the wet to the bird on the east wall. Took the bird off. There is no pipe behind it. Put the bird back."
+     "text": "I traced the damp to the stone bird on the east wall. I took the bird off and found no pipe behind it. I have put it back."
     },
     {
-     "text": "Tank on 76 is dry, and has been since it was put in."
+     "text": "The tank on 76 is dry and is not the source."
     },
     {
-     "text": "Tested the water. It is salt, a little. It is also very good."
+     "text": "The water is slightly salt. It is safe to drink."
     },
     {
-     "text": "No charge."
+     "text": "No charge for this visit."
     },
     {
-     "hand": "It started eleven days after the last stone went up. I built it a basin.  O. Lund",
+     "hand": "The water started in 1913. I built the basin to hold it.  O. Lund",
      "points": 48
     }
    ]
@@ -428,24 +380,24 @@
        "silver"
       ],
       [
-       "The end of a rope",
-       "beyond price"
+       "End of a bell rope",
+       "hemp"
       ],
       [
-       "A drop of oil",
-       "still frozen"
+       "Drop of lamp oil",
+       "in glass"
       ],
       [
-       "An oar pin",
-       "found, 1391"
+       "Oar pin, found 1391",
+       "wood"
       ],
       [
        "Three crowns",
        "kelp"
       ],
       [
-       "One bell, from the quay at Sund",
-       "worn out"
+       "Harbor bell of Sund",
+       "bronze, worn"
       ]
      ],
      "points": 26
@@ -461,19 +413,19 @@
      "line": 1
     },
     {
-     "text": "Crown, small. To a child, for a pageant. Returned with a second crown.",
+     "text": "Crown, small. To the school, for a pageant. Returned.",
      "points": 26
     },
     {
-     "text": "Oar pin. To a widow, for one night. Returned dry.",
+     "text": "Oar pin. To the museum on Sund, for one month. Returned.",
      "points": 26
     },
     {
-     "text": "Bell. Asked for by nobody. Heard on December 13. Found where it was.",
+     "text": "Harbor bell. To the founders, for a new clapper rope. Returned.",
      "points": 26
     },
     {
-     "hand": "Checked, all here. I check it because I like to.  T.",
+     "hand": "Checked on December 14. Everything is here.  Tolliver",
      "points": 38
     }
    ]
@@ -494,7 +446,7 @@
      "points": 46
     },
     {
-     "text": "New ones are plaited each year. You may try the blue cushion's.",
+     "text": "New ones are plaited each year. You may try on the one on the blue cushion.",
      "center": true,
      "points": 42
     }
@@ -516,12 +468,12 @@
      "points": 46
     },
     {
-     "text": "Rung from dusk until morning, one midwinter night, by Maren, who kept the lamp.",
+     "text": "Maren rang this bell from dusk until morning, one midwinter night.",
      "center": true,
      "points": 40
     },
     {
-     "text": "Please ring it. It was not made to be looked at.",
+     "text": "You may ring it.",
      "center": true,
      "points": 40
     }
@@ -542,19 +494,19 @@
      "points": 36
     },
     {
-     "text": "Seven stones. Number toward you.",
+     "text": "Seven stones. Turn the numbers toward you.",
      "points": 28
     },
     {
-     "text": "Low numbers climb the LEFT side, lowest at the foot. High numbers climb the RIGHT, highest at the foot. The two sides may go up in any order.",
+     "text": "The low numbers go up the LEFT side, lowest at the foot. The high numbers go up the RIGHT side, highest at the foot. You may build either side first.",
      "points": 28
     },
     {
-     "text": "88 closes it. Last, from above. Then knock out the wedges.",
+     "text": "88 is the keystone. Set it last, from above. Then knock out the wedges.",
      "points": 28
     },
     {
-     "text": "THE BAR GOES UNDER THE NUMBER. A 66 on its head is a 99, and so on. I have lost a week to this.",
+     "text": "THE BAR GOES UNDER THE NUMBER. Without it, 66 upside down reads as 99.",
      "points": 28
     },
     {
@@ -607,11 +559,11 @@
      ]
     },
     {
-     "text": "The builders regret that the cathedral is finished and that these are not in it."
+     "text": "The crates and stones left over are stored on level 75."
     },
     {
-     "hand": "It is standing. Leave it alone.  O.L.",
-     "points": 50
+     "hand": "I have checked the building. It is sound without them.  O. Lund",
+     "points": 46
     }
    ]
   ]
@@ -626,7 +578,7 @@
   "pages": [
    [
     {
-     "text": "One lantern. It lights the way for one, or for two who get along.",
+     "text": "Please return the lantern to this shelf.",
      "center": true,
      "points": 46
     }

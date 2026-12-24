@@ -45,7 +45,7 @@ func _ready() -> void:
 	singers.line_began.connect(_on_line)
 	singers.last_chord.connect(func() -> void:
 		if _station.in_use():
-			Captions.say(self, "Hold it. Beat once more to close.", 5.0))
+			Captions.say(self, "Beat once more to end the last chord.", 5.0))
 	singers.finished.connect(_on_finished)
 	_make_music()
 	_station = station("Conduct the choir", "", Vector3(0.62, 0.34, 0.12), Vector3(0, 1.16, 0.12), EYE, EYE + Vector3(0, -0.12, -1.0))
@@ -87,8 +87,7 @@ func _make_music() -> void:
 		var id := BOOKS[i]
 		_takes.append(handle("Put up “%s”" % singers.about(id).title, Vector3(0.05, 0.23, 0.18), Vector3(0, 0.11, 0.02), func(_player: Player) -> void: _open(id), book))
 	handle("Take a peppermint", Vector3(0.13, 0.08, 0.13), Vector3(0.2, 0.735, 0.08), func(_player: Player) -> void:
-		sound("cathedral_choir_tin", Vector3(0.2, 0.76, 0.08), -6.0)
-		Captions.say(self, ["Very strong. Your ears ring a little.", "“For trebles who watch the beat,” says the lid.", "One left. There is always one left."].pick_random() as String))
+		sound("cathedral_choir_tin", Vector3(0.2, 0.76, 0.08), -6.0))
 
 
 func _make_baton() -> void:
@@ -103,7 +102,7 @@ func _make_baton() -> void:
 ## Puts a piece on the desk.
 func _open(id: String, quietly := false) -> void:
 	if singers.is_singing:
-		Captions.say(self, "Not in the middle of a piece.")
+		Captions.say(self, "The choir is still singing.")
 		return
 	singers.open(id)
 	var about := singers.about(id)
@@ -141,7 +140,7 @@ func _on_left() -> void:
 	if singers.is_singing:
 		singers.is_held = false
 		if singers.place < singers.beats():
-			Captions.say(self, "They will finish by themselves. Go and stand among them.", 5.0)
+			Captions.say(self, "The choir will finish the piece by itself.", 5.0)
 	else:
 		set_process(false)
 
@@ -215,7 +214,7 @@ func beat() -> void:
 	for part: String in singers.levels:
 		anyone = anyone or singers.levels[part] > 0.0
 	if not anyone:
-		Captions.say(self, "Nobody has been brought in. Raise a voice first.")
+		Captions.say(self, "All the voices are silent. Press [W] to raise one.")
 		return
 	is_conducting = true
 	singers.begin()
@@ -229,7 +228,7 @@ func _on_line(index: int) -> void:
 func _on_finished(piece: String, parts: Array[String]) -> void:
 	is_conducting = false
 	if parts.is_empty():
-		Captions.say(self, "Nobody was left to finish it.")
+		Captions.say(self, "The piece ended with all voices silent.")
 		return
 	if not piece in sung:
 		sung.append(piece)
@@ -237,7 +236,6 @@ func _on_finished(piece: String, parts: Array[String]) -> void:
 	if here != null:
 		here.tell(&"sung", {"piece": piece})
 	if parts.size() == 4:
-		Captions.say(self, "The last chord goes round the roof and comes back.", 4.0)
 		get_tree().create_timer(3.5, false).timeout.connect(func() -> void:
 			if is_inside_tree():
 				Cathedral.keep(self, "evensong"))
@@ -246,7 +244,7 @@ func _on_finished(piece: String, parts: Array[String]) -> void:
 		for part: String in CathedralChoirSingers.PARTS:
 			if not part in parts:
 				missing.append(NAMES[part].to_lower())
-		Captions.say(self, "Sung without the %s. Bring in all four." % " and the ".join(missing), 5.0)
+		Captions.say(self, "The %s did not sing. The piece needs all four voices." % " and the ".join(missing), 5.0)
 
 
 func _process(delta: float) -> void:

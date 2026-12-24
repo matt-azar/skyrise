@@ -10,32 +10,32 @@
    [
     {
      "hand": "Dear Tolliver,",
-     "color": "3a2c20",
-     "points": 40
+     "points": 40,
+     "color": "3a2c20"
     },
     {
      "gap": 8
     },
     {
-     "hand": "There is one niche on the south walk with nobody in it. It was on the drawings as somebody, but the sheet got wet in 1911 and the name ran.",
-     "color": "3a2c20",
-     "points": 40
+     "hand": "One niche on the south walk is still empty. Its drawing was spoiled by water in 1911, and there is no record of what it was to hold.",
+     "points": 40,
+     "color": "3a2c20"
     },
     {
      "gap": 8
     },
     {
-     "hand": "I put up the frame. I did one side of the canopy and began on the other. Then it came to me that if I finished it I should have to go home.",
-     "color": "3a2c20",
-     "points": 40
+     "hand": "I have built the frame and carved the left side of the canopy. I am going home at the end of the month and will not finish the right side.",
+     "points": 40,
+     "color": "3a2c20"
     },
     {
      "gap": 8
     },
     {
-     "hand": "So it wants a stone yet.\nO. Lund",
-     "color": "3a2c20",
-     "points": 40
+     "hand": "It needs a stone about 16 inches square.\nO. Lund",
+     "points": 40,
+     "color": "3a2c20"
     }
    ]
   ]
@@ -51,32 +51,24 @@
    [
     {
      "hand": "Tolliver,",
-     "color": "3a2c20",
-     "points": 40
+     "points": 40,
+     "color": "3a2c20"
     },
     {
      "gap": 8
     },
     {
-     "hand": "You ask what ought to go in it. I have tried a saint, a bishop's hat, and a very good cabbage. None of them would sit still.",
-     "color": "3a2c20",
-     "points": 40
+     "hand": "Any of the five drawings will do for the niche. They are pinned up at the banker, and the blocks beside it are sound.",
+     "points": 40,
+     "color": "3a2c20"
     },
     {
      "gap": 8
     },
     {
-     "hand": "I think it should be cut by somebody who has not done it before. The first stone is the only one where you look at every stroke.",
-     "color": "3a2c20",
-     "points": 40
-    },
-    {
-     "gap": 8
-    },
-    {
-     "hand": "There is a drawing on the banker, and blocks beside it. Leave the chisels sharp.\nO.",
-     "color": "3a2c20",
-     "points": 40
+     "hand": "I have left the point, the flat chisel and the rasp there. The flat chisel will need sharpening.\nO. Lund",
+     "points": 40,
+     "color": "3a2c20"
     }
    ]
   ]
@@ -91,33 +83,25 @@
   "pages": [
    [
     {
-     "hand": "Whoever you are,",
-     "color": "3a2c20",
-     "points": 40
+     "hand": "To whoever carves the stone:",
+     "points": 40,
+     "color": "3a2c20"
     },
     {
      "gap": 8
     },
     {
-     "hand": "Take the point first and get the waste off. Then the flat, along the shape and not across it. The rasp last, and less than you want to.",
-     "color": "3a2c20",
-     "points": 40
+     "hand": "Use the point first, to take off the waste. Then use the flat chisel, working along the shape. Use the rasp last, to smooth it.",
+     "points": 40,
+     "color": "3a2c20"
     },
     {
      "gap": 8
     },
     {
-     "hand": "If it goes wrong it will be a long way up and nobody will see it but gulls. That was a great comfort in 1390, I am told.",
-     "color": "3a2c20",
-     "points": 40
-    },
-    {
-     "gap": 8
-    },
-    {
-     "hand": "Carry it out to the roof walk and set it in the niche. Do not wait for me.\nOsric Lund, mason",
-     "color": "3a2c20",
-     "points": 40
+     "hand": "When it is finished, carry it out to the roof walk and set it in the empty niche.\nOsric Lund, mason",
+     "points": 40,
+     "color": "3a2c20"
     }
    ]
   ]
@@ -134,25 +118,25 @@
   "pages": [
    [
     {
-     "hand": "PIN. POINT. WALK.",
-     "color": "3a2c20",
-     "points": 52
+     "hand": "TO DRAW AN ARCH",
+     "points": 52,
+     "color": "3a2c20"
     },
     {
      "gap": 8
     },
     {
-     "hand": "1. Pin in the center.\n2. Point where the curve starts.\n3. Walk it round to where it ends.",
-     "color": "3a2c20",
-     "points": 42
+     "hand": "1. Set the pin in the center.\n2. Set the point where the curve starts.\n3. Walk it round to where the curve ends.",
+     "points": 42,
+     "color": "3a2c20"
     },
     {
      "gap": 8
     },
     {
-     "hand": "Five are begun. When one comes right I cut it in zinc.   O.L.",
-     "color": "3a2c20",
-     "points": 38
+     "hand": "Five arches are begun on the floor.   O.L.",
+     "points": 38,
+     "color": "3a2c20"
     }
    ]
   ]
@@ -177,28 +161,15 @@
      "line": true
     },
     {
-     "text": "1. Leaf\n2. Waves\n3. Boat\n4. Gull\n5. (blank)"
+     "text": "1. Leaf\n2. Waves\n3. Boat\n4. Gull\n5. Spare, not carved"
     },
     {
      "gap": 8
     },
     {
-     "hand": "The bell is still down in the vault's pocket. Use the wheel. T.",
-     "color": "25356b",
-     "points": 42
-    },
-    {
-     "gap": 8
-    },
-    {
-     "hand": "Who is no. 5 for? T.",
-     "color": "25356b",
-     "points": 42
-    },
-    {
-     "hand": "I will know when it is up there. O.",
-     "color": "3a2c20",
-     "points": 42
+     "hand": "The bell is still down in the vault's pocket. Raise it with the wheel. T.",
+     "points": 42,
+     "color": "25356b"
     }
    ]
   ]
@@ -214,14 +185,14 @@
   "pages": [
    [
     {
-     "hand": "This is where the lamp went down to be cleaned.",
-     "color": "3a2c20",
-     "points": 46
+     "hand": "The nave lamp is lowered through here for cleaning.",
+     "points": 46,
+     "color": "3a2c20"
     },
     {
-     "hand": "Petals are in the bowl. One handful a visitor. I sweep them up on Mondays.   Tolliver",
-     "color": "3a2c20",
-     "points": 42
+     "hand": "The petals are for visitors, one handful each.   Tolliver",
+     "points": 42,
+     "color": "3a2c20"
     }
    ]
   ]
@@ -238,21 +209,21 @@
    [
     {
      "hand": "THE GREAT WHEEL",
-     "color": "3a2c20",
-     "points": 54
+     "points": 54,
+     "color": "3a2c20"
     },
     {
-     "hand": "One walks, the load rises. Stop and the pawl holds it.",
-     "color": "3a2c20",
-     "points": 44
+     "hand": "Walk forward to raise the load. The pawl holds it when you stop.",
+     "points": 44,
+     "color": "3a2c20"
     },
     {
      "gap": 8
     },
     {
-     "hand": "It weighs two tons and will turn for a child. Do not run.   T.",
-     "color": "3a2c20",
-     "points": 44
+     "hand": "The wheel weighs two tons. Do not run.   T.",
+     "points": 44,
+     "color": "3a2c20"
     }
    ]
   ]
@@ -267,17 +238,17 @@
   "pages": [
    [
     {
-     "hand": "Tolliver. I have you, I think, in one. But I would rather you saw it yourself, so I am sending it as if you were White.",
-     "color": "3a2c20",
-     "points": 46
+     "hand": "Tolliver, it is your move. You are White, and you can mate in one.",
+     "points": 46,
+     "color": "3a2c20"
     },
     {
      "gap": 8
     },
     {
-     "hand": "Weather fine. Knees not.   O.",
-     "color": "3a2c20",
-     "points": 46
+     "hand": "Please send your answer by post.   O. Lund",
+     "points": 46,
+     "color": "3a2c20"
     }
    ]
   ]
@@ -293,17 +264,17 @@
   "pages": [
    [
     {
-     "hand": "If you are tired, the hammock is up. If you are cold, the kettle is on the shelf.",
-     "color": "3a2c20",
-     "points": 46
+     "hand": "Visitors may use the hammock and the stove.",
+     "points": 46,
+     "color": "3a2c20"
     },
     {
      "gap": 8
     },
     {
-     "hand": "I was going to put a lock on this door, and then I could not think who it would be for.   Tolliver",
-     "color": "3a2c20",
-     "points": 42
+     "hand": "Please put the stove out when you leave.   Tolliver",
+     "points": 42,
+     "color": "3a2c20"
     }
    ]
   ]
@@ -319,17 +290,17 @@
   "pages": [
    [
     {
-     "hand": "Owl. Knock first.",
-     "color": "3a2c20",
-     "points": 60
+     "hand": "An owl is nesting in the box.",
+     "points": 50,
+     "color": "3a2c20"
     },
     {
      "gap": 8
     },
     {
-     "hand": "She was here before the scaffolding. We built round her.   T.",
-     "color": "3a2c20",
-     "points": 44
+     "hand": "Please knock before you open it.   T.",
+     "points": 44,
+     "color": "3a2c20"
     }
    ]
   ]
@@ -349,11 +320,11 @@
      "points": 54
     },
     {
-     "text": "Mind the gulls. One of them is stone and takes offense.",
+     "text": "Do not climb on the parapet.",
      "center": true
     },
     {
-     "small": "The hopper by the third buttress wants clearing.  T.",
+     "small": "The hopper by the third buttress needs clearing.  T.",
      "center": true
     }
    ]

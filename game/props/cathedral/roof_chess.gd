@@ -5,7 +5,7 @@ extends Prop
 
 const SQUARE := 0.0579
 const BOARDS: Array[String] = ["6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1", "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1", "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1", "7k/R7/5N2/8/8/8/8/6K1 w - - 0 1"]
-const WORDS: Array[String] = ["Mate. You put it in an envelope for the mason.", "Mate. He wrote: I saw it as soon as I had licked the stamp.", "Mate, by one horse. He will not like that.", "Mate. That is the last of the season. He says thank you for the tea."]
+const WORDS: Array[String] = ["Checkmate. The next problem will come by post.", "Checkmate. The next problem will come by post.", "Checkmate. The next problem will come by post.", "Checkmate. That was the last problem."]
 const NAMES: Array[String] = ["", "pawn", "knight", "bishop", "rook", "queen", "king"]
 
 @export var high := 0.0
@@ -46,7 +46,7 @@ func _ready() -> void:
 	_station.began.connect(func() -> void:
 		_picked = -1
 		set_process(true)
-		Captions.say(self, "White to move, and mate in one." if not done else "That one is answered. The next comes by post.", 3.0))
+		Captions.say(self, "White to move and mate in one." if not done else "This problem is solved. The next will come by post.", 3.0))
 	_station.finished.connect(func() -> void:
 		_ring.hide()
 		_held_ring.hide()
@@ -126,7 +126,7 @@ func touch(at: int) -> void:
 			_show()
 			_judge()
 			return
-	Captions.say(self, "It does not go there.", 1.5)
+	Captions.say(self, "That piece cannot move there.", 1.5)
 
 
 func _judge() -> void:
@@ -135,7 +135,7 @@ func _judge() -> void:
 		fact("cathedral_chess_%d" % board)
 		Captions.say(self, WORDS[board], 5.0)
 		return
-	Captions.say(self, "Not mate. You can hear him being kind about it.", 3.0)
+	Captions.say(self, "That is not checkmate.", 3.0)
 	await get_tree().create_timer(1.4, false).timeout
 	if is_inside_tree() and not done:
 		_lay_out()

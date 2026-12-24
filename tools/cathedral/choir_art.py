@@ -112,8 +112,8 @@ def page():
                 d.text((x0 + 40 + (beat - line * 8) * 49, y0 + 87), word, fill=ink, font=font, anchor="mm")
         d.line([(x0, y0), (x0, y0 + 172)], fill=ink, width=2)
     d.text((w / 4, 40), "Tallis’s Canon", fill=(125, 29, 42), font=ImageFont.truetype(str(ROOT / "art/fonts/serif_bold.ttf"), 30), anchor="mm")
-    d.arc((700, 610, 860, 660), 190, 350, fill=(60, 66, 130), width=3) # Somebody's pencil: watch!
-    d.text((780, 672), "watch!", fill=(60, 66, 130), font=ImageFont.truetype(str(ROOT / "art/fonts/hand.ttf"), 34), anchor="mm")
+    d.arc((700, 610, 860, 660), 190, 350, fill=(60, 66, 130), width=3) # Somebody's pencil
+    d.text((780, 672), "slower", fill=(60, 66, 130), font=ImageFont.truetype(str(ROOT / "art/fonts/hand.ttf"), 34), anchor="mm")
     im.save(OUT / "page.webp", quality=86)
 
 

@@ -371,7 +371,7 @@ def place():
     put("cat_bed", "cat_bed", -19.35, 1.95, 60)
     doc("cat_note", "cat", -19.83, 2.05, 1.05, 90, lying=False, fixed=True)
     put("board", "board", -18.0, 1.46, 0, 1.12)
-    for id, x, y, turn in (("rota", -18.38, 1.62, 0), ("lost", -17.98, 1.68, 0), ("choir", -17.62, 1.60, 0), ("mice", -17.98, 1.30, 0)):
+    for id, x, y, turn in (("rota", -18.38, 1.62, 0), ("lost", -17.98, 1.68, 0), ("choir", -17.62, 1.60, 0)):
         doc(f"notice_{id}", id, x, 1.502, y, 0, lying=False, fixed=True)
     put("table", "table", -18.0, 1.72)
     doc("service", "service", -17.64, 1.72, .832)

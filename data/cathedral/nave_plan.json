@@ -66,27 +66,27 @@
    "keys": [
     [
      "The crypt",
-     "Saint Maren's shrine, and a lamp that is not allowed to go out."
+     "Saint Maren's shrine and lamp."
     ],
     [
      "The founders",
-     "They have worn very smooth."
+     "The founders' tombs."
     ],
     [
      "The spring",
-     "Good water, 75 floors up. Please don't ask."
+     "A spring with drinking water."
     ],
     [
      "The treasury",
-     "Cups, crowns and the spare keys."
+     "Cups, crowns and other plate."
     ],
     [
      "The stone store",
-     "What was left over when the church was finished."
+     "Stones and crates left from the rebuilding."
     ],
     [
      "The engine room",
-     "The organ's wind is made here."
+     "The organ's blower and bellows."
     ]
    ]
   },
@@ -160,15 +160,15 @@
    "keys": [
     [
      "The nave",
-     "Pews, pulpit, candles, and the labyrinth in the floor."
+     "Pews, pulpit, candles and the labyrinth."
     ],
     [
      "West end",
-     "The font. The great doors, which lead nowhere now."
+     "The font and the great doors."
     ],
     [
      "Choir and high altar",
-     "The stalls, and the big window."
+     "The stalls and the east window."
     ],
     [
      "North transept",
@@ -176,11 +176,11 @@
     ],
     [
      "The cloister",
-     "A garden, out of the wind."
+     "The garden."
     ],
     [
      "The chapter house",
-     "Round the back, behind the elevator."
+     "Behind the elevator."
     ]
    ]
   },
@@ -246,23 +246,23 @@
    "keys": [
     [
      "The organ loft",
-     "You may play it. Mr. Quill's note says how."
+     "The great organ. Visitors may play it."
     ],
     [
      "The organ workshop",
-     "Pipes being made well, or better."
+     "Pipes are cast, voiced and tuned here."
     ],
     [
      "The song school",
-     "Handbells and scales."
+     "Handbells and music."
     ],
     [
      "North gallery",
-     "For looking down into the nave."
+     "A view of the nave."
     ],
     [
      "The glass loft",
-     "Where the windows are painted."
+     "The glazier's workshop."
     ],
     [
      "South gallery",
@@ -323,23 +323,23 @@
    "keys": [
     [
      "The ringing room",
-     "Eight ropes. Mind your fingers."
+     "The ropes of the eight bells."
     ],
     [
      "The clock room",
-     "Wind it if it has stopped."
+     "The works of the great clock."
     ],
     [
      "The library",
-     "Some of the books are chained. They don't mind."
+     "Chained books and the scribe's desk."
     ],
     [
      "The passage",
-     "Narrow. Whispers travel."
+     "The whispering gallery."
     ],
     [
      "The roof walk",
-     "Outdoors. Hold on to your hat."
+     "Outdoors."
     ]
    ]
   },
@@ -391,19 +391,19 @@
    "keys": [
     [
      "The great attic",
-     "The top of the vault, and the timbers over it."
+     "The top of the vault and the roof timbers."
     ],
     [
      "Transept attic",
-     "The crane that lifted it all."
+     "The crane used for the rebuilding."
     ],
     [
      "The belfry",
-     "Eight bells and a keyboard. Loud."
+     "Eight bells and the carillon."
     ],
     [
      "The masons' lodge",
-     "Carve a stone. There is one place left."
+     "The stone carver's workshop."
     ]
    ]
   }

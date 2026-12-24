@@ -63,14 +63,14 @@ func _used(_player: Player) -> void:
 		if Hands.has(self, "cathedral_key:dovecote"):
 			unlocked = true
 			sound("hotel_key", Vector3(0, 0.7, 0.3), -6.0, 0.7)
-			Captions.say(self, "It turns. Some dovecote.")
+			Captions.say(self, "The key turns.")
 			_ask()
 		elif Hands.has(self, "cathedral_key"):
 			sound("office80_safe_locked", Vector3(0, 0.7, 0.3), -8.0)
-			Captions.say(self, "Not that key.")
+			Captions.say(self, "This is not the right key.")
 		else:
 			sound("office80_safe_locked", Vector3(0, 0.7, 0.3), -8.0)
-			Captions.say(self, "Locked. The keys are on the board by the way in.")
+			Captions.say(self, "The safe is locked. The keys are on the board by the way in.")
 		return
 	is_open = not is_open
 	sound("bowling_safe_open" if is_open else "hotel_safe_door", Vector3(0, 0.7, 0.3), -6.0)
@@ -79,11 +79,11 @@ func _used(_player: Player) -> void:
 
 func _rub(_player: Player) -> void:
 	if polished >= 3:
-		Captions.say(self, "You could shave in the great cup, if you were quick.")
+		Captions.say(self, "The silver is clean.")
 		return
 	polished += 1
 	sound("bowling_bar_cloth", Vector3(0, 0.5, 0.1), -6.0)
-	Captions.say(self, ["Eleven cups are dull. The twelfth is already bright.", "They are coming up. Somebody’s thumbprint goes, from 1911.", "All twelve match now."][polished - 1])
+	Captions.say(self, ["The cups are still dull.", "They are getting brighter.", "The silver is clean."][polished - 1])
 	_shine()
 
 

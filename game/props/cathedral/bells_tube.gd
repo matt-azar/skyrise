@@ -22,9 +22,9 @@ func _call_down(_player: Player) -> void:
 	if ring == null:
 		return
 	if ring.is_ringing():
-		Captions.say(self, "\"That will do, thank you.\"")
+		Captions.say(self, "You ask for the bells to be stopped.")
 	else:
-		Captions.say(self, "\"Whenever you are ready.\"  Somebody taps twice on the tube.")
+		Captions.say(self, "You ask for the bells to be rung.")
 	ring.ask()
 
 

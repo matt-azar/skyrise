@@ -71,11 +71,11 @@ func _run(down: bool, instant := false) -> void:
 
 func _trim(_player: Player) -> void:
 	if is_trimmed:
-		Captions.say(self, "Trimmed and full. Seven days’ oil. Up it goes.")
+		Captions.say(self, "The lamp is already trimmed and full.")
 		return
 	is_trimmed = true
 	sound("cathedral_choir_light", _bowl.position, -6.0)
-	Captions.say(self, "You nip the wick and top up the oil. It has not been out since 1390, or so they say.", 5.0)
+	Captions.say(self, "The wick is trimmed and the oil is full.", 5.0)
 	_show()
 
 

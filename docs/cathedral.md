@@ -14,10 +14,12 @@ Levels 75 to 79, floor id `cathedral`: the Cathedral of Saint Maren, a whole Got
 
 ## Tone
 
-- Skyrise's mood: quiet, kind, a little uneasy, sometimes dry and funny. A place that is looked after by people who have just stepped out.
+- Everything the player reads or hears is direct and minimalist, in plain, whole sentences: what that person would really have written, for the reason they had. No fragments, jokes, sayings, retorts or closing lines. A label or list may be as short as a real one.
+- Captions tell the player something useful or are left out. Prompts say what the key does.
+- The building is kept up, works and has nobody in it. That is enough unease. An oddity is a fact the player can find, with a possible ordinary cause, and no caption, note, light or sound points to it. Nothing speaks to the player as if it knew them, and nothing whispers.
 - **It is a church, so treat it with respect.** Saint Maren and her cathedral are invented and belong to no real denomination. No mockery, no gore, no demons, no real saint, bishop or parish, and no crucifixion scenes. The altar has lamps, candles and flowers. Words that are said or sung are old and in the public domain (the King James Version, the 1662 Prayer Book, old hymns, Latin), quoted exactly and only from a source you have fetched, or else our own.
 - No other faces: the glass and the statues show people simply, from behind, hooded or in outline. The great effigies in the crypt have worn smooth.
-- Player text is short, plain American English.
+- Player text is short American English.
 
 ## Saint Maren
 
@@ -25,25 +27,25 @@ Maren kept the harbor lamp on the island of Sund. One midwinter night the oil fr
 
 ## People who left things
 
-All gone home, or somewhere. Use these names and don't add more than one of your own.
+None of them is here now. They write about their work: dates, materials, repairs and requests. They differ in what they care about, not in wit. Use these names and don't add more than one of your own.
 
 | Who | What |
 |---|---|
-| Ambrose Quill | Organist for 41 years. Exact, vain about his pedaling, writes in the margins |
-| Tolliver | The verger. Keeps the round book, the keys and the candles. Leaves kind notes |
+| Ambrose Quill | Organist for 41 years. Notes on fingering, pedaling and stops |
+| Tolliver | The verger. Keeps the round book, the keys and the candles. Notes telling visitors what they may use |
 | Hester Vane | Captain of the bell ringers |
-| Dr. Fenwick Hale | Choirmaster. Peppermints, underlining |
-| Ines Sorrel | Glazier. Letters to a color merchant |
-| Osric Lund | The last mason. Never finished one niche |
-| Brother Anselm Fay | The scribe. Doodles in the margins, complains of the cold |
-| Ivy | Turns up on other floors and is never explained. See below |
+| Dr. Fenwick Hale | Choirmaster. Corrections on the singers' parts, in red |
+| Ines Sorrel | Glazier. Letters to a color merchant about matching the old blue |
+| Osric Lund | The last mason. Instructions for the one niche he did not finish |
+| Brother Anselm Fay | The scribe. A letter asking for a stove, small drawings in the margins |
+| Ivy | A name among others, and never explained. See below |
 
-**Two oddities, never explained.**
+**Two oddities, never explained in the game or remarked on.**
 
-- **One short.** The peal board says 5,039 changes, one short of the 5,040 a full peal needs, rung by eight, with *Ivy* on the treble. The player can ring the last one. The number 5,039 may turn up once elsewhere, lightly.
-- **The stop with no name.** One knob on the great organ is blank. Drawn, it sounds something in the crypt. If the player stops playing and waits, it answers with the end of what was played, and nobody is ever found at the echo organ.
+- **One short.** The peal board records 5,039 changes, one short of the 5,040 of a full peal, rung by eight, with *Ivy* on the treble. The player can ring the last one.
+- **The stop with no name.** One knob on the great organ is blank. It is connected to the echo organ in the crypt, which repeats the last few notes when the great organ falls silent.
 
-At most one light trace of Ivy in an area, and only in `organ`, `bells`, `school` and `crypt`.
+Ivy appears at most once on each storey, in the same writing as the names around it and never last.
 
 ## Sharing
 
@@ -98,7 +100,7 @@ Each has one owner file, `tools/floors/cathedral_<area>.py`.
 | `crypt` | storey 0 except the engine room | `crypt`, `lamp`, `spring`, `echo` | Founders' tombs, Saint Maren's shrine and lamp, a spring, the echo organ, a treasury, an ossuary of crates and casts, the numbered stones left over |
 | `bells` | `ringing_room`, `clock_room`, `belfry` | `bells`, `clockwork`, `carillon` | Eight ropes and change ringing, the great clock's works, eight swinging bells and a carillon's keyboard |
 | `glass` | `glass_loft`, every window, `south_gallery` | `window` | All the painted glass, its colored light on the floors, and the glazier's workshop, where the player designs a window that is put in |
-| `school` | `song_school`, `library`, both passages, `north_gallery` | `handbells`, `scribe` | Singing school and music library, handbells, the scriptorium and chained books, a model of the cathedral, a whispering gallery |
+| `school` | `song_school`, `library`, both passages, `north_gallery` | `handbells`, `scribe` | Singing school and music library, handbells, the scriptorium and chained books, a model of the cathedral, a whispering gallery that carries real sounds from one end to the other |
 | `roof` | `roof_walk`, `attic`, `transept_attic`, `lodge` | `carving` | Gargoyles, buttresses, the roof's timbers over the vault, a crane wheel, the masons' lodge and tracing floor, a stone to carve and put up |
 
 ## Building an area

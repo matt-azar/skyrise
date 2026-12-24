@@ -36,5 +36,5 @@ func _use(player: Player, which: int) -> void:
 		if made.id == &"cathedral_mallet":
 			Sounds.play(by.camera, "cathedral_roof_chisel_1", Vector3(0.1, -0.2, -0.5), -10.0, 0.7)
 		else:
-			Captions.say(by, "Sharp enough. There is a grindstone if you doubt it.", 2.5)
+			Captions.say(by, "The edge is sharp.", 2.5)
 	Hands.of(player).take(made)

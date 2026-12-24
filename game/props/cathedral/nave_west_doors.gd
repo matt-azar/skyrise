@@ -20,7 +20,6 @@ var _brick_handle: Interactable
 var _look: PropStation
 var _note: Document
 var _wind: AudioStreamPlayer3D
-var _tries := 0
 var _bar: Tween
 
 
@@ -53,7 +52,7 @@ func _ready() -> void:
 	_brick_handle = handle("Pull out the loose brick", Vector3(0.24, 0.11, 0.08), BRICK + Vector3(0, 0, 0.03), func(_player: Player) -> void: pull(not brick_out))
 	_look = station("Look out", "[Esc]  Step back", Vector3(0.24, 0.11, 0.06), BRICK + Vector3(0, 0, 0.03), Vector3(BRICK.x, BRICK.y + 0.012, 0.165), BRICK)
 	_look.field_of_view = 42.0
-	_look.began.connect(func() -> void: Captions.say(self, "The street. It is exactly where they left it, 76 floors down.", 4.0))
+	_look.began.connect(func() -> void: Captions.say(self, "The street is 76 floors below.", 4.0))
 	_look.finished.connect(func() -> void: pull(false)) # Nobody wants the draft.
 	_wind = loop("loop_cathedral_nave_wind", BRICK, -8.0, 9.0)
 	_show()
@@ -77,9 +76,8 @@ func _wicket_mesh() -> Mesh:
 
 
 func _try(_player: Player) -> void:
-	_tries += 1
 	sound("cathedral_nave_bar", Vector3(0, 1.6, 0.1), -2.0, randf_range(0.94, 1.05))
-	Captions.say(self, ["Barred. Nobody has needed to open them since 1913.", "Barred, and the bar is older than the building.", "There is a small door in the big one."][mini(_tries - 1, 2)], 3.5)
+	Captions.say(self, "The great doors are barred. The small door in them opens.", 3.5)
 
 
 func swing(now: bool) -> void:

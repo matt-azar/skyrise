@@ -4,7 +4,7 @@ extends Prop
 
 const KINDS: Dictionary[String, Array] = { # Sound, the note it was recorded at, what to call it
 	"principal": ["blow_principal", 69, "a principal pipe"], "flute": ["blow_flute", 69, "a flute pipe"], "string": ["blow_string", 69, "a string pipe"],
-	"wood": ["blow_wood", 57, "a wooden pipe"], "reed": ["blow_reed", 57, "a trumpet pipe"], "deep": ["blow_deep", 33, "the biggest pipe that fits indoors"],
+	"wood": ["blow_wood", 57, "a wooden pipe"], "reed": ["blow_reed", 57, "a trumpet pipe"], "deep": ["blow_deep", 33, "the largest pipe"],
 }
 
 @export var pipes: Array = []

@@ -47,7 +47,7 @@ func _ready() -> void:
 
 func light_one() -> void:
 	if burning >= ROWS * EACH:
-		Captions.say(self, "There isn't one left to light.")
+		Captions.say(self, "All the candles are lit.")
 		return
 	burning += 1
 	sound("cathedral_crypt_light", Vector3(0, 0.95, 0), -8.0, randf_range(0.94, 1.08))

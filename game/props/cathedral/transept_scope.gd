@@ -107,7 +107,7 @@ func _find(boss: String) -> void:
 	if not boss in seen:
 		seen.append(boss)
 		if seen.size() == BOSSES.size():
-			words += " That is all seven."
+			words += " You have found all seven."
 			fact("cathedral_bosses")
 	Captions.say(self, words, 5.0)
 

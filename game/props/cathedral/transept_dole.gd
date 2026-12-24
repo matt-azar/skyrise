@@ -69,7 +69,7 @@ func bread() -> Held:
 		sound("cathedral_transept_crust", to_local(player.camera.global_position), -8.0, randf_range(0.9, 1.1))
 		crumb.scale *= Vector3(0.8, 0.95, 0.86)
 		if int(held.data["bites"]) == 1:
-			Captions.say(player, "Still warm.", 2.5)
+			Captions.say(player, "It is fresh bread.", 2.5)
 		elif int(held.data["bites"]) > 3:
 			Hands.of(player).discard()
 	return held

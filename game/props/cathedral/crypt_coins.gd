@@ -4,8 +4,8 @@ extends Prop
 ## spring, they count for something.
 
 const ID := &"cathedral_crypt_coin"
-const SOME: Array[String] = ["with a hole in it", "with a whale on it", "worn flat", "with a queen on it that nobody has heard of",
-	"from a country that isn't there now", "made of tin", "with a bell on it", "cut in half, to give change"]
+const SOME: Array[String] = ["with a hole in it", "with a whale on it", "worn flat", "with a queen on it",
+	"with a ship on it", "made of tin", "with a bell on it", "cut in half"]
 const PAINT: Array[String] = ["#9a6a35 r0.4 m0.85", "#a9a7a0 r0.35 m0.85", "#b08d42 r0.35 m0.85"]
 const COUNT := 78
 
@@ -36,12 +36,12 @@ func _ready() -> void:
 	handle("Take a coin", Vector3(0.24, 0.12, 0.24), Vector3(0.5, 1.0, 0.18), _take)
 	handle("Look at the coins", Vector3(1.1, 0.08, 0.3), Vector3(-0.24, 0.98, 0.17), func(_player: Player) -> void:
 		sound("cathedral_crypt_coins", Vector3(-0.2, 0.96, 0.17), -8.0)
-		Captions.say(self, "Dozens of countries. Not one coin from here."))
+		Captions.say(self, "Coins from many countries."))
 
 
 func _take(player: Player) -> void:
 	if Hands.has(self, ID):
-		Captions.say(self, "One wish at a time.")
+		Captions.say(self, "You already have a coin.")
 		return
 	var coin := Held.new(ID, "Coin " + SOME[wishes % SOME.size()], Vector3(0.05, 0.02, 0.05))
 	var disc := lathe([Vector2(0, 0), Vector2(0.0125, 0), Vector2(0.0135, 0.0006), Vector2(0.0135, 0.0015), Vector2(0.0125, 0.002), Vector2(0, 0.0018)], Vector3.ZERO, PAINT[wishes % PAINT.size()], coin)
@@ -57,7 +57,7 @@ func _throw(player: Player) -> void:
 	var pool := CathedralCryptPool.of(self)
 	var to := pool.landing(player)
 	if to.distance_to(player.global_position) > 6.0:
-		Captions.say(self, "It wants water to land in.")
+		Captions.say(self, "Stand by the spring and look at the water.")
 		return
 	var coin := Hands.of(player).give()
 	var from := player.camera.global_position + player.camera.global_basis * Vector3(0.1, -0.12, -0.3)
@@ -72,9 +72,7 @@ func _throw(player: Player) -> void:
 		var at := pool.to_local(to)
 		pool.drop(Vector2(at.x, at.z), 1.0)
 		pool.sound("cathedral_crypt_coin", at, -2.0, randf_range(0.93, 1.08))
-		wishes += 1
-		if wishes == 12:
-			Captions.say(self, "That makes twelve."))
+		wishes += 1)
 
 
 func capture() -> Variant:

@@ -48,7 +48,7 @@ func _ready() -> void:
 	handle("Lift the cover", Vector3(0.7, 0.5, 0.7), Vector3(0, 0.27, 0), func(_player: Player) -> void:
 		if not is_open:
 			sound("cathedral_nave_cover", Vector3(0, SHUT, 0), -10.0, 1.3)
-			Captions.say(self, "It won't budge by hand. The lead gull by the wall is the other end of the chain.", 4.0), _cover)
+			Captions.say(self, "The cover is too heavy to lift by hand. Pull down the lead gull by the wall.", 4.0), _cover)
 	_dip = handle("Touch the water", Vector3(0.62, 0.10, 0.62), Vector3(0, 1.13, 0), _touch)
 	_carry(0.0)
 	_name_things()
@@ -110,7 +110,6 @@ func _touch(player: Player) -> void:
 	_water.set_shader_parameter(&"touched", 0.0)
 	set_process(true)
 	sound("cathedral_nave_drop", Vector3(at.x, WATER, at.y), -2.0, randf_range(0.93, 1.07))
-	Captions.say(self, ["Cold, and very clear. Somebody drew it this morning.", "The rings go out to the stone and come back.", "Twelve rings. The last one takes its time."][mini(touches - 1, 2)], 3.5)
 
 
 func _process(delta: float) -> void:

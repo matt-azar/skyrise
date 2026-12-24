@@ -27,34 +27,34 @@ FACES = {"bold": FONTS / "serif_bold.ttf", "roman": FONTS / "serif.ttf", "italic
 # id: score, title, composer, notes [(page, x, y, words, size, tilt)]
 OPENINGS = {
     "toccata": ("BachJS/BWV565/ToccataFugue/ToccataFugue", "Toccata and Fugue in D minor", "J. S. Bach", [
-        (0, 300, 150, "Everybody asks for this one.", 33, 2), (0, 40, 842, "Count the rests! The room is still playing.", 34, -1), (1, 330, 842, "Feet: excellent. A. Q.", 34, -2)]),
+        (0, 40, 842, "Count the rests in full. The echo is long.", 34, -1), (1, 330, 842, "Pedal solo: left foot first.", 34, -2)]),
     "canon": (None, "Canon in D", "J. Pachelbel, arranged", [
-        (0, 60, 760, "Two bars of bass, 28 times in the original.\nThe left foot has asked to be excused.", 33, -1), (1, 60, 90, "Weddings, 1961 to 1998: 412.\nBrides on time: 9.", 36, 1), (1, 60, 700, "The violins must never be louder than the crying.", 32, -1)]),
+        (0, 60, 760, "The bass repeats 28 times in the original.\nThis arrangement is shorter.", 33, -1), (1, 60, 700, "For weddings. Keep the upper parts soft.", 32, -1)]),
     "heaven": ("BachJS/BWV650/bwv650/bwv650", "Come thou, Jesus, from heaven to earth", "J. S. Bach", [
-        (0, 40, 846, "Right hand is a bird. The tune is in the FEET.", 33, -1), (1, 280, 846, "4-foot stop, so it sings above.", 33, 1)]),
+        (0, 40, 846, "The tune is in the pedals.", 33, -1), (1, 280, 846, "Use a 4-foot stop for it.", 33, 1)]),
     "adorn": ("BachJS/BWV654/bwv654/bwv654", "Deck thyself, my soul", "J. S. Bach", [
-        (0, 40, 846, "Slower than that. No, slower.", 36, -1), (1, 250, 850, "Hale wept. He says it was the peppermint.", 33, 1)]),
+        (0, 40, 846, "Slow.", 36, -1), (1, 250, 850, "Communion.", 33, 1)]),
     "weep": ("BachJS/BWV622/OMenschMut/OMenschMut", "O Man, bewail thy grievous sin", "J. S. Bach", [
-        (0, 40, 852, "Solo on the Choir. Tremulant, but not a wobble.", 31, -1), (1, 120, 800, "Last bar but one: do not hurry past that chord.\nNobody has ever been sorry they waited.", 33, -1)]),
+        (0, 40, 852, "Solo on the Choir, with Tremulant.", 31, -1), (1, 120, 800, "Hold the C-flat chord in the last bar but one.", 33, -1)]),
     "saviour": ("BachJS/BWV599/bwv599/bwv599", "Come now, Savior of the heathen", "J. S. Bach", [
-        (0, 40, 846, "First Sunday in Advent. Mittens off.", 35, -2), (1, 110, 640, "Good for warming up: one page, five voices,\nand the heat does not come on until eleven.", 33, 1)]),
+        (0, 40, 846, "First Sunday in Advent.", 35, -2)]),
     "prelude": ("FranckC/FWV30/PFMUT/PFMUT", "Prelude, op. 18", "C. Franck", [
-        (0, 40, 852, "Oboe. OBOE. Not the Vox Humana, whatever it says.", 31, -1), (1, 300, 850, "Box half open here, like a door.", 33, 1)]),
+        (0, 40, 852, "Oboe, not Vox Humana.", 31, -1), (1, 300, 850, "Swell box half open here.", 33, 1)]),
     "finale": ("Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6", "Finale of the Sixth Sonata", "F. Mendelssohn", [
-        (0, 40, 850, "Celeste for the last page. Then sit still.", 34, -1), (1, 260, 850, "For the end of the day.", 36, 1)]),
+        (0, 40, 850, "Celeste on the last page.", 34, -1)]),
     "rejoicing": ("HandelGF/BWV351/LaRej/LaRej", "The Rejoicing", "G. F. Handel", [
-        (0, 40, 854, "Chamade on the Choir. Warn the verger first.", 33, -1), (1, 80, 480, "Easter. The trumpets point straight down the nave.\nFourth pew says it parts their hair.", 34, 1)]),
+        (0, 40, 854, "Chamade on the Choir.", 33, -1), (1, 80, 480, "Easter. The trumpets are loud in the front pews.\nTell the verger beforehand.", 34, 1)]),
     "passacaglia": ("BachJS/BWV582/bwv582/bwv582", "Passacaglia in C minor", "J. S. Bach", [
-        (0, 40, 806, "Eight bars, alone, with the feet. This is why\none buys good shoes.", 32, -1), (1, 330, 850, "Twenty times. Vary it!", 35, 1)]),
+        (0, 40, 806, "The theme is eight bars, for pedals alone.", 32, -1), (1, 330, 850, "Twenty variations follow.", 35, 1)]),
     "hundredth": ("Anonymous/Old100-orig/Old100-orig", "Old Hundredth", "Tune of 1551", [
-        (0, 60, 690, "They can all sing this one. Let them.\nPlay the last verse with everything out.", 35, -1), (1, 70, 130, "For the pupil", 44, 0), (1, 70, 210, "Press the push marked LEARN. The next key\nlights. The other hand and the feet follow you,\nand they will wait.", 34, 0),
-        (1, 70, 420, "A wrong note is only a note nobody asked for.\nPlay the right one after it.", 34, 1), (1, 70, 600, "Pupils who finished:  Tolliver.  M.  Ivy.  Ivy.", 32, -1)]),
+        (0, 60, 690, "Last verse: full organ.", 35, -1), (1, 70, 130, "For the pupil", 44, 0), (1, 70, 210, "Press the push marked LEARN. The next key\nlights. The other hand and the feet follow you,\nand they will wait.", 34, 0),
+        (1, 70, 420, "After a wrong note, play the lit key.", 34, 1), (1, 70, 600, "Pupils who finished:  Ivy, Tolliver", 32, -1)]),
     "greensleeves": ("Traditional/greensleeves/greensleeves", "Greensleeves", "English, about 1580", [
-        (0, 60, 800, "Flutes, and the box nearly shut.", 35, -1), (1, 70, 140, "Hale says it is not a hymn.\nIt has words about Christmas now.\nI have told him to take it up with the choir.", 35, 1), (1, 70, 520, "Two in a bar, like somebody walking home.", 34, -1)]),
+        (0, 60, 800, "Flutes, with the swell box nearly shut.", 35, -1), (1, 70, 140, "In December, use the Christmas words:\nWhat Child Is This?", 35, 1), (1, 70, 520, "Two beats in a bar.", 34, -1)]),
     "rose": ("Anonymous/es_ist_ein_ros/es_ist_ein_ros", "Lo, how a rose", "M. Praetorius, 1609", [
-        (0, 60, 690, "Celeste. Shut the box. Breathe where they breathe.", 32, -1), (1, 70, 140, "The bar lines are only a suggestion.\nSo is the snow.", 38, 1), (1, 70, 420, "Played it once with the lights out by mistake.\nHave done it on purpose ever since.", 34, -1)]),
+        (0, 60, 690, "Celeste, swell box shut. Breathe with the choir.", 32, -1), (1, 70, 140, "The bar lines are the editor's.\nFollow the words.", 38, 1)]),
     "praise": ("Anonymous/lobe_den_Herren/lobe_den_Herren", "Praise to the Lord", "Stralsund, 1665", [
-        (0, 60, 690, "Saint Maren's day, going out.", 38, -1), (1, 70, 140, "Eleven boats: eleven chords at the end of verse 3.\nI leave a rest for the twelfth.", 34, 1), (1, 70, 470, "Congregation will drag. Do not wait for them.\nWait for them.", 36, -1)]),
+        (0, 60, 690, "Saint Maren's Day, last hymn.", 38, -1), (1, 70, 470, "Keep the pace steady. The congregation drags.", 36, -1)]),
 }
 
 
@@ -205,8 +205,8 @@ def main(folder):
     center(draw, 250, "MUSIC", font("bold", 74))
     center(draw, 335, "for the Great Organ", font("italic", 40))
     center(draw, 390, "of Saint Maren", font("italic", 40))
-    center(draw, 800, "Property of the loft. Not to be taken down to the choir.", font("roman", 19))
-    pencil(pages[0], 190, 520, "A. Quill\n41 years, and not one page lost.\n(One page lost.)", 38, -2)
+    center(draw, 800, "Property of the organ loft. Please do not remove.", font("roman", 19))
+    pencil(pages[0], 190, 520, "A. Quill", 38, -2)
     draw = ImageDraw.Draw(pages[1])
     center(draw, 84, "In this book", font("bold", 36))
     y = 150
@@ -215,7 +215,7 @@ def main(folder):
         draw.text((W - 58, y), str(i * 2 + 2), font=font("roman", 22), fill=INK, anchor="rm")
         draw.text((58, y + 23), composer, font=font("italic", 16), fill=(92, 80, 66), anchor="lm")
         y += 51
-    pencil(pages[1], 60, 868, "PLAY for the organ to do it. LEARN for you to.", 31, -1)
+    pencil(pages[1], 60, 868, "PLAY: the organ plays.  LEARN: you play.", 31, -1)
     save("contents", pages)
     pages = [paper(92), paper(93)]
     for page in pages:
@@ -224,7 +224,7 @@ def main(folder):
             for line in range(5):
                 y = 118 + system * 88 + line * 9
                 draw.line((46, y, W - 46, y), fill=(112, 98, 80), width=1)
-    pencil(pages[0], 60, 44, "This side up. The rest is yours.", 40, 0)
+    pencil(pages[0], 60, 44, "For your own music", 40, 0)
     save("own", pages)
 
 

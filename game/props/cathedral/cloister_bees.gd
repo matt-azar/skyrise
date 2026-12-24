@@ -4,7 +4,6 @@ extends Prop
 
 const WORDS := "res://data/cathedral/cloister.json"
 const FLIERS := 9
-const REPLIES: Array[String] = ["The hum drops half a tone. They are taking it in.", "A pause, and then the whole hive goes on together.", "One comes to the door, looks at you, and goes back to say so.", "They seem pleased. It is hard to tell with bees."]
 
 var told: Array = []
 
@@ -28,10 +27,10 @@ func _ready() -> void:
 	part(jar.build(), Vector3(0.62, 0.55, 0.12))
 	handle("Taste the honey", Vector3(0.14, 0.18, 0.16), Vector3(0.62, 0.62, 0.14), func(_player: Player) -> void:
 		if told.is_empty():
-			Captions.say(self, "It would be rude. You have not told them anything yet.")
+			Captions.say(self, "Tell the bees the news first.")
 			return
 		sound("slurp", Vector3(0.6, 0.7, 0.2), -16.0, 1.2)
-		Captions.say(self, ["Lavender, mostly, and something of candle.", "Thick and dark. The bees have been in the sacristy again."][told.size() % 2]))
+		Captions.say(self, "Lavender honey."))
 	_fliers = MultiMeshInstance3D.new()
 	var many := MultiMesh.new()
 	many.transform_format = MultiMesh.TRANSFORM_3D
@@ -55,10 +54,10 @@ func _speak(_player: Player) -> void:
 		return
 	var line := _next()
 	if line.is_empty():
-		Captions.say(self, "There is nothing new. You tell them that, and they take it well.")
+		Captions.say(self, "There is no more news.")
 		return
 	_busy = true
-	Captions.say(self, "You tell the bees, quietly: “%s”" % line, 3.6)
+	Captions.say(self, "You tell the bees: “%s”" % line, 3.6)
 	var swell := create_tween()
 	swell.tween_property(_hum, ^"pitch_scale", 0.88, 1.2)
 	swell.parallel().tween_property(_hum, ^"volume_db", -5.0, 1.2)
@@ -66,7 +65,6 @@ func _speak(_player: Player) -> void:
 	swell.tween_property(_hum, ^"pitch_scale", 1.0, 1.5)
 	swell.parallel().tween_property(_hum, ^"volume_db", -16.0, 1.5)
 	await get_tree().create_timer(3.7, false).timeout
-	Captions.say(self, REPLIES[(told.size() - 1) % REPLIES.size()])
 	_busy = false
 
 
@@ -79,7 +77,7 @@ func _next() -> String:
 	for id: String in ready:
 		if not told.has(id):
 			told.append(id)
-			return String(_news.get(id, "Something has been done, and done well."))
+			return String(_news.get(id, "The round book has a new tick."))
 	return ""
 
 

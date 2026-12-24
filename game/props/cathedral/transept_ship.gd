@@ -7,7 +7,6 @@ extends Prop
 @export var height := 2.55
 @export var ceiling := 4.3
 @export var scale_up := 1.0
-@export var saying := ""
 
 var _ship: Node3D
 var _tassel: Node3D
@@ -37,8 +36,6 @@ func push() -> void:
 	_swing = minf(_swing + 0.6, 1.0)
 	sound("cathedral_transept_creak", Vector3(0, height, 0), -4.0, 1.15 if scale_up < 1.0 else 1.0)
 	set_process(true)
-	if not saying.is_empty():
-		Captions.say(self, saying, 4.0)
 
 
 func _process(delta: float) -> void:

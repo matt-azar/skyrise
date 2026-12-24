@@ -18,10 +18,10 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "art/textures/cathedral_cloister"
 dice = np.random.default_rng(76)
 
-SEATS = ["The Dean", "The Precentor", "The Chancellor", "The Treasurer", "The Verger, standing", "Archdeacon of Sund", "Archdeacon of the Rocks", "Canon of the Harbor", "Canon of the Outer Harbor", "Canon of Low Water",
-         "Canon of High Water", "Canon of the Lamp", "Canon of the Oil", "Canon of the Rope", "The Almoner", "The Cellarer", "The Librarian", "Canon of Goat Hill", "Canon of the Other Hill", "Canon of the Ferry",
-         "Canon of the Last Ferry", "Canon of Kelp", "Canon of Herring", "Canon of Salt", "Canon of the North Wind", "The North Wind", "Canon of Peat", "Canon of Geese", "Canon of the Far Farm", "Canon of the Farther Farm",
-         "Canon of Fog", "Keeper of the Stove", "Canon Without a Place", "Visitor", "The Bishop, if Lost", "Canon of the Crates", "Canon of the Voyage", "Canon of Manhattan", "The Elevator Man", "The Twelfth Boat"]
+SEATS = ["The Dean", "The Precentor", "The Chancellor", "The Treasurer", "The Verger", "Archdeacon of Sund", "Archdeacon of the Rocks", "Canon of the Harbor", "Canon of the Outer Harbor", "Canon of Low Water",
+         "Canon of High Water", "Canon of the Lamp", "Canon of the Oil", "Canon of the Rope", "The Almoner", "The Cellarer", "The Librarian", "Canon of Goat Hill", "Canon of East Hill", "Canon of the Ferry",
+         "Canon of the North Shore", "Canon of the South Shore", "Canon of the Quay", "Canon of the Churchyard", "Canon of the North Farm", "Canon of the South Farm", "Canon of the Moor", "Canon of the Mill", "Canon of the Well", "Canon of the School",
+         "The Sub-Dean", "The Succentor", "The Sacristan", "The Organist", "The Choirmaster", "The Bishop", "The Clerk of Works", "The Registrar", "The Clerk", "Visitor"]
 
 HERBAL = [ # Object, picture and the part to keep. www.metmuseum.org/art/collection/search/<object>
     ("343820", 9, (0.045, 0.03, 0.955, 0.975)), ("357167", 0, (0.02, 0.02, 0.98, 0.98)), ("343821", 6, (0.06, 0.03, 0.97, 0.97)), ("343820", 3, (0.06, 0.02, 0.97, 0.97)),

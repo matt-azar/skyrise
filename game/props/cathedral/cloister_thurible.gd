@@ -11,9 +11,9 @@ const NEEDED := 8
 const WIDE := 0.42 # A swing this wide counts, in radians.
 const TOO_WIDE := 1.75
 const INCENSE := {
-	"sund": ["Sund", "#c9b07a", "Sund: peat, pine and salt. Somebody’s kitchen, a long way off."],
-	"rose": ["Rose", "#a86a5e", "Rose: sweeter than the roses, and more certain of itself."],
-	"plain": ["Plain", "#b8a88a", "Plain: it smells exactly like a church."],
+	"sund": ["Sund", "#c9b07a", "It smells of peat, pine and salt."],
+	"rose": ["Rose", "#a86a5e", "It smells of roses."],
+	"plain": ["Plain", "#b8a88a", "It smells of frankincense."],
 }
 const COAL := 1
 const LIT := 2
@@ -120,11 +120,10 @@ func _coal(_player: Player) -> void:
 	if _gone():
 		return
 	if stage >= COAL:
-		Captions.say(self, "Three coals is plenty.")
+		Captions.say(self, "Three coals are enough.")
 		return
 	stage = COAL
 	sound("cathedral_cloister_pebble_box", HOOK + Vector3(0, -0.6, 0), -14.0, 1.4)
-	Captions.say(self, "Three coals, side by side.")
 	_show()
 
 
@@ -132,13 +131,13 @@ func _light(_player: Player) -> void:
 	if _gone():
 		return
 	if stage < COAL:
-		Captions.say(self, "There is nothing in it to light. The charcoal is in the tin.")
+		Captions.say(self, "Put charcoal in the thurible first.")
 	elif stage >= LIT:
-		Captions.say(self, "It is lit. Blow on it if you doubt it.")
+		Captions.say(self, "The charcoal is already lit.")
 	else:
 		stage = LIT
 		sound("hotel_match", HOOK + Vector3(0, -0.5, 0.1), -6.0)
-		Captions.say(self, "It catches at one edge, and the red walks across.")
+		Captions.say(self, "The charcoal is lit.")
 		_show()
 
 
@@ -146,7 +145,7 @@ func _spoon(_player: Player, id: String) -> void:
 	if _gone():
 		return
 	if stage < LIT:
-		Captions.say(self, "It smells of very little cold. Light the coals first.")
+		Captions.say(self, "Light the charcoal first.")
 		return
 	stage = FILLED
 	scent = id
@@ -158,7 +157,7 @@ func _spoon(_player: Player, id: String) -> void:
 func _gone() -> bool:
 	if _away:
 		if Hands.has(self, "cathedral_thurible"):
-			Captions.say(self, "It is in your hand. Hang it up first.")
+			Captions.say(self, "Hang the thurible up first.")
 		else: # Left lying about, and brought back, as things are here.
 			_away = false
 			_show()
@@ -223,7 +222,7 @@ func _physics_process(delta: float) -> void:
 		_tilt = _tilt.normalized() * TOO_WIDE
 		_speed *= -0.25
 		sound("cathedral_cloister_clang", HAND, -6.0)
-		Captions.say(self, "The lid jumps. Gently. It has a long way to go tonight.")
+		Captions.say(self, "Swing it more gently.")
 		swings = maxi(swings - 2, 0)
 	# From the player's side: across is the prop's own -x, since they look along +z.
 	_censer.position = HAND + Vector3(-_hand.x, 0, -_hand.y)
@@ -238,10 +237,8 @@ func _turned() -> void:
 		return
 	swings += 1
 	sound("cathedral_cloister_chink", HAND + Vector3(0, -0.4, 0), -12.0 + minf(wide, 1.0) * 5.0, randf_range(0.95, 1.06))
-	if swings == 3:
-		Captions.say(self, "It has found its own time. You only remind it.")
 	if swings == NEEDED:
-		Captions.say(self, "The smoke goes up in one long ribbon, and turns under the beams.")
+		Captions.say(self, "The incense is burning well.")
 		Cathedral.keep(self, "incense")
 
 

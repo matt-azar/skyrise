@@ -1,25 +1,21 @@
 class_name CathedralTranseptBooth
 extends Prop
-## The listening booth. Whoever sits on the left is heard, by somebody kind. Whoever sits on
-## the right hears somebody shy. Nobody is ever found on the other side, but the cushion is warm.
+## The listening booth. Each seat has its own list of recordings: psalms on the left, and the
+## story of Saint Maren on the right. They are in data/cathedral/transept.json.
 
-enum { SPEAK, LISTEN }
+enum { PSALMS, STORY }
 
 const PLACES: Array[float] = [-0.625, 0.625] ## x of the two seats.
-const SETTLE := 2.2 ## Seconds before anybody comes.
+const SETTLE := 0.8 ## Seconds after sitting down before the list appears.
 
-var heard := 0 ## How many shy things have been told.
 var side := -1 ## Where the player sits, or -1.
-var warm := -1 ## Which cushion somebody has just left.
 
 var _seats: Array[Seat] = []
 var _voice: Voice
-var _light: OmniLight3D
 var _curtains: Array[MeshInstance3D] = []
 var _drawn: Array[bool] = [false, false]
-var _step := 0
-var _answers: Array = []
-var _visit := 0 # Counts sittings, so an old one's timers fall silent.
+var _left: Array = [] # Lines of the recording still to come.
+var _visit := 0 # Counts sittings, so an old one's timer falls silent.
 
 
 func _ready() -> void:
@@ -27,11 +23,9 @@ func _ready() -> void:
 	for node: Node in get_children():
 		if node is Seat:
 			_seats.append(node as Seat)
-			(node as Seat).used.connect(func(_player: Player) -> void: _sit(0 if (node as Seat).position.x < 0.0 else 1))
-	_voice = Voice.add_to(self, Vector3(0.4, 1.2, 0.4), -6.0)
-	_voice.said.connect(func(_id: String) -> void: _offer())
-	_light = lamp(Vector3(0.3, 1.5, 0.45), Color("ffb56b"), 0.45, 1.6)
-	_light.hide()
+			(node as Seat).used.connect(func(_player: Player) -> void: _sit(PSALMS if (node as Seat).position.x < 0.0 else STORY))
+	_voice = Voice.add_to(self, Vector3(0.4, 1.5, 0.3), -6.0)
+	_voice.said.connect(func(_id: String) -> void: _go_on())
 	for i: int in 2:
 		_build_curtain(i)
 	set_process(false)
@@ -62,75 +56,51 @@ func _hang(share: float, i: int) -> void:
 
 func _sit(where: int) -> void:
 	side = where
-	_step = 0
+	_left = []
 	_visit += 1
 	var visit := _visit
 	set_process(true)
 	set_process_unhandled_input(true)
-	if warm == where:
-		warm = -1
-		Captions.say(self, "The cushion is still warm.", 3.0)
+	_voice.position.x = PLACES[side]
 	await get_tree().create_timer(SETTLE, false).timeout
-	if visit != _visit or side < 0:
-		return
-	_voice.position.x = -PLACES[side] * 0.6
-	_light.position.x = -PLACES[side] * 0.5
-	sound("cathedral_transept_settle", Vector3(-PLACES[side], 0.7, 0.4), -2.0)
-	_light.show()
-	await get_tree().create_timer(1.6, false).timeout
 	if visit == _visit and side >= 0:
-		_ask()
+		_offer()
 
 
-func _talk() -> Dictionary:
-	var data := CathedralTransept.data()
-	if side == SPEAK:
-		var rounds: Array = data.speak
-		return rounds[_step] if _step < rounds.size() else {}
-	var told: Array = data.listen
-	return told[heard % told.size()] if _step == 0 else {}
+## The recordings for this seat: [{"title", "lines"}].
+func recordings() -> Array:
+	return (CathedralTransept.data().booth as Array)[side]
 
 
-func _ask() -> void:
-	var talk := _talk()
-	if talk.is_empty():
-		_answers = []
-		warm = 1 - side
-		_light.hide()
-		return
-	_answers = talk.answers
-	_voice.speak("cathedral_transept/" + String(talk.ask))
-
-
-## After a question the answers appear. After a reply comes the next question.
 func _offer() -> void:
+	Captions.offer(self, recordings().map(func(each: Dictionary) -> String: return each.title))
+
+
+func play(which: int) -> void:
+	if side < 0 or which < 0 or which >= recordings().size():
+		return
+	Captions.offer(self, [])
+	_left = (recordings()[which].lines as Array).duplicate()
+	fact("cathedral_booth")
+	_go_on()
+
+
+## The next line of the recording, or the list again after the last.
+func _go_on() -> void:
 	if side < 0:
 		return
-	if _answers.is_empty():
-		_ask()
+	if _left.is_empty():
+		_offer()
 	else:
-		Captions.offer(self, _answers.map(func(answer: Array) -> String: return answer[0]))
-
-
-func answer(which: int) -> void:
-	if which < 0 or which >= _answers.size():
-		return
-	var reply: String = _answers[which][1]
-	_answers = []
-	_step += 1
-	Captions.offer(self, [])
-	if side == LISTEN:
-		heard += 1
-	fact("cathedral_booth")
-	_voice.speak("cathedral_transept/" + reply)
+		_voice.speak("cathedral_transept/" + String(_left.pop_front()))
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if Captions.is_asking(self) and not _answers.is_empty():
+	if Captions.is_asking(self):
 		var which := Captions.picked(event)
-		if which >= 0 and which < _answers.size():
+		if which >= 0 and which < recordings().size():
 			get_viewport().set_input_as_handled()
-			answer(which)
+			play(which)
 
 
 func _process(_delta: float) -> void:
@@ -138,24 +108,20 @@ func _process(_delta: float) -> void:
 		if seat.sitter != null:
 			return
 	# They have got up.
-	if _light.visible:
-		warm = 1 - side
 	side = -1
 	_visit += 1
-	_light.hide()
-	if _voice.is_speaking() or not _answers.is_empty():
-		_voice.quiet()
-	_answers = []
+	_left = []
+	_voice.quiet()
+	Captions.offer(self, [])
 	set_process(false)
 	set_process_unhandled_input(false)
 
 
 func capture() -> Dictionary:
-	return {"heard": heard, "drawn": _drawn}
+	return {"drawn": _drawn}
 
 
 func restore(state: Dictionary) -> void:
-	heard = int(state.get("heard", 0))
 	var drawn: Array = state.get("drawn", [false, false])
 	for i: int in 2:
 		_drawn[i] = bool(drawn[i])

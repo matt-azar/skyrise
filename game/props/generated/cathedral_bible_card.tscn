@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d8aa064baff497496ba335c293068772 as 098558acf8cc505d735857913e475525
+
+[ext_resource type="Script" path="res://game/props/cathedral/bible_card.gd" id="ext_1"]
+
+[node name="CathedralBibleCard" type="StaticBody3D" unique_id=1369559092]
+script = ExtResource("ext_1")

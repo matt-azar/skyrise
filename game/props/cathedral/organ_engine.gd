@@ -195,7 +195,7 @@ func plan() -> void:
 			var stop := wanted[id]
 			voices.append({"id": id, "rank": String(stop.rank), "up": int(stop.up), "db": float(stop.db), "beat": float(stop.get("beat", 0.0)), "place": FRONT if id == "chamade" else d})
 		_plans[d] = voices
-	_plans[ECHO] = [{"id": "echo", "rank": "echo", "up": 0, "db": 1.0, "beat": 0.6, "place": ECHO}] if drawn.has(CathedralOrganStops.NAMELESS) else []
+	_plans[ECHO] = [{"id": "echo", "rank": "echo", "up": 0, "db": -6.0, "beat": 0.6, "place": ECHO}] if drawn.has(CathedralOrganStops.NAMELESS) else []
 	# The loudest manual, with what is coupled to it.
 	var most := 0.0
 	for d: int in 4:

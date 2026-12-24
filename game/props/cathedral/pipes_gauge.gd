@@ -22,8 +22,8 @@ func _ready() -> void:
 		_sides.append(water)
 	handle("Read the wind gauge", Vector3(0.3, 1.0, 0.1), at + Vector3(0, 0, 0.04), func(_player: Player) -> void:
 		var inches := _level * 3.75
-		Captions.say(self, "No wind at all." if inches < 0.05 else "%.1f inches of water. %s" % [inches,
-				"Right where Quill likes it." if inches > 3.4 else "Too little for the big pipes." if inches > 0.8 else "Hardly a breath."], 3.5))
+		Captions.say(self, "0 inches of water. There is no wind." if inches < 0.05 else "%.1f inches of water. %s" % [inches,
+				"The pressure is normal." if inches > 3.4 else "The pressure is low." if inches > 0.8 else "The pressure is very low."], 3.5))
 	_show(1.0)
 	FloorManager.when_complete(func() -> void:
 		var wind := CathedralPipesKit.wind(self)

@@ -36,4 +36,4 @@ func _process(delta: float) -> void:
 		_line.rotation.z = 0.0
 		set_process(false)
 		if CathedralTransept.is_near(self, 4.0):
-			Captions.say(self, "On the mark. Level, 76 floors up.", 3.5)
+			Captions.say(self, "The line rests on the mark. The floor is level.", 3.5)

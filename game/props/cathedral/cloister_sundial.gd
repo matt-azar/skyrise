@@ -38,7 +38,7 @@ func _ready() -> void:
 	_light = lamp(Vector3(0, 1.22, 0.33), Color("ffb56b"), 0.5, 2.6, _arm)
 	handle("Move the lantern", Vector3(0.6, 0.85, 0.6), Vector3(0, 1.0, 0), _move)
 	handle("Read the motto", Vector3(0.42, 0.42, 0.42), Vector3(0, 0.3, 0), func(_player: Player) -> void:
-		Captions.say(self, "Cut round the foot: NO SUN, NO OPINION."))
+		Captions.say(self, "Cut round the foot: SUND, 1702."))
 	_show(true)
 
 
@@ -51,7 +51,7 @@ func _move(_player: Player) -> void:
 	_show(false)
 	sound("creak", Vector3(0, 0.7, 0), -20.0, 1.6)
 	var words_ := "noon" if hour == 12 else "%d in the morning" % hour if hour < 12 else "%d in the afternoon" % (hour - 12)
-	Captions.say(self, "It is %s, if you say so." % words_, 2.5)
+	Captions.say(self, "The dial reads %s." % words_, 2.5)
 
 
 func _show(at_once: bool) -> void:

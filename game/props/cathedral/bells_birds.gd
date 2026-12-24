@@ -9,8 +9,8 @@ const NEAR := 2.3
 const FLIGHT := 1.5
 const NEST := 1.13
 const FINDS: Array[String] = [
-	"A chip of cobalt glass, from Sorrel's bench.", "Three peppermint wrappers, folded small.", "One lens from a pair of reading glasses. Quill is still looking.",
-	"A brass button with an anchor.", "A small gilt letter that fell from a peal board. An O.",
+	"A chip of cobalt glass.", "Three peppermint wrappers.", "A lens from a pair of reading glasses.",
+	"A brass button with an anchor.", "A small gilt letter O.",
 ]
 
 @export var low: Array = [] ## [x, y, z, yaw] of each bird by day, the jackdaw first

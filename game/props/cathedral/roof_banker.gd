@@ -130,7 +130,7 @@ func _pressed(event: InputEvent) -> void:
 	elif event.is_action_pressed(&"extra"):
 		_pick((tool + 1) % TOOLS.size())
 		sound("cathedral_roof_tool", _touching(), -14.0)
-		Captions.say(self, "You take up %s." % TOOLS[tool], 1.6)
+		Captions.say(self, "Tool: %s." % TOOLS[tool], 1.6)
 	elif not _touched and event.is_action_pressed(&"left"):
 		_choose(-1)
 	elif not _touched and event.is_action_pressed(&"right"):
@@ -182,7 +182,7 @@ func _process(delta: float) -> void:
 		if _touched and not _praised and stone.progress() >= DONE:
 			_praised = true
 			sound("cathedral_roof_done", _touching(), -6.0)
-			Captions.say(self, "That would stand in any weather. There is an empty niche on the roof walk.", 5.0)
+			Captions.say(self, "The stone is finished. There is an empty niche for it on the roof walk.", 5.0)
 			_show()
 
 
@@ -212,7 +212,7 @@ func _place_hand() -> void:
 func _anew() -> void:
 	if not gone and _touched and stone.progress() < DONE and _since >= 0.0:
 		_since = -1.0 # Asks once.
-		Captions.say(self, "There is a stone begun on the banker. Again to send it back to the heap.", 4.0)
+		Captions.say(self, "There is an unfinished stone on the banker. Set up a new block again to replace it.", 4.0)
 		return
 	var last := stone.design
 	stone = CathedralRoofRelief.new()
@@ -239,7 +239,7 @@ func _taken(player: Player) -> void:
 			_put_up()
 			_show()
 		else:
-			Captions.say(self, "Your stone is not here. There are fresh blocks beside the banker.", 3.0)
+			Captions.say(self, "The stone has been taken. There are new blocks beside the banker.", 3.0)
 		return
 	gone = true
 	sound("cathedral_roof_block", Vector3(0, TOP, 0), -9.0, 1.2)

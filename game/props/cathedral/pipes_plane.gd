@@ -93,7 +93,7 @@ func stroke() -> void:
 	if _busy:
 		return
 	if is_bare:
-		Captions.say(self, "Nothing on the bench. Cast a sheet first.", 3.0)
+		Captions.say(self, "There is no sheet on the bench. Cast one first.", 3.0)
 		return
 	_busy = true
 	sound("cathedral_pipes_plane", Vector3(0, TOP, 0), -5.0, randf_range(0.93, 1.05) + (RIGHT - thickness) * 0.15)
@@ -112,9 +112,9 @@ func stroke() -> void:
 		if thickness < TORN:
 			is_bare = true
 			sound("cathedral_pipes_cut", Vector3(0, TOP, 0), 0.0, 0.5)
-			Captions.say(self, "Too thin. It tears like paper, and back in the pot it goes.", 4.0)
+			Captions.say(self, "The sheet was planed too thin and tore. Cast another.", 4.0)
 		elif is_right():
-			Captions.say(self, "Flick it and it rings. That will make a pipe.", 3.0)
+			Captions.say(self, "The sheet is ready to roll into a pipe.", 3.0)
 		_show()
 		_tell())
 
@@ -128,23 +128,23 @@ func roll() -> void:
 	if is_bare or _busy:
 		return
 	if not is_right():
-		Captions.say(self, "Not yet. " + ("There are still waves in it." if waves >= 0.1 and thickness <= RIGHT + 0.05 else "It is too thick to roll."), 3.0)
+		Captions.say(self, ("The sheet is still uneven." if waves >= 0.1 and thickness <= RIGHT + 0.05 else "The sheet is too thick to roll."), 3.0)
 		return
 	var here := Cathedral.of(self)
 	if here != null:
 		here.memory["pipes_blank"] = tin
 	is_bare = true
 	sound("cathedral_pipes_slab", Vector3(0, TOP, 0), -6.0, 1.3)
-	Captions.say(self, "Rolled round the mandrel and soldered. It is on the voicing jack, with no voice yet.", 4.5)
+	Captions.say(self, "The new pipe is on the voicing jack.", 4.5)
 	_show()
 	_tell()
 
 
 func _tell() -> void:
 	if is_bare:
-		_station.say_hint("The bench is bare. New sheets come from the casting bench")
+		_station.say_hint("There is no sheet here. Cast one at the casting bench")
 	else:
-		_station.say_hint("%.1f mm. It should be %.1f     [Space]  A stroke of the plane     [Q]  Roll it into a pipe" % [thickness, RIGHT])
+		_station.say_hint("%.1f mm. Target %.1f mm     [Space]  Plane the sheet     [Q]  Roll it into a pipe" % [thickness, RIGHT])
 
 
 func _show() -> void:

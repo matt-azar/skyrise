@@ -4013,7 +4013,6 @@ art/sounds/loop_cathedral_roof_kettle.ogg,"Kettle, made by tools/audio/cathedral
 art/sounds/loop_cathedral_roof_kite.ogg,"Kite, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_roof_rasp.ogg,"Rasp, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_roof_scribe.ogg,"Scribe, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
-art/sounds/loop_cathedral_roof_sea.ogg,"Sea, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_roof_spout.ogg,"Spout, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_roof_static.ogg,"Static, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_roof_stone.ogg,"Stone, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
@@ -4051,7 +4050,6 @@ art/textures/cathedral_school_sky/sky.png,A globe of the stars drawn by tools/ca
 art/models/cathedral_school/,Sea birds and old instruments made by tools/cathedral/school_models.py,Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_school_*.ogg,"Bells, voices of the choir, paper, chalk and other small sounds made by tools/audio/cathedral_school.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_school_*.ogg,"Serpent, viol, hurdy-gurdy, fire and other steady sounds made by tools/audio/cathedral_school.py",Made for Skyrise,Skyrise,Own work
-art/voices/cathedral_school/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0) and whispered by tools/audio/cathedral_school_whisper.py,https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
 art/models/cathedral/transept_*.glb,"Parclose screen, listening booth, altar, Maren's seven emblems, her statue, votive ships and the clock's case and boats, from tools/cathedral/transept_models.py",Made for Skyrise,Skyrise,Own work
 art/pictures/cathedral_transept/brass_*.png,"Six brasses, drawn by tools/cathedral/transept_art.py",Made for Skyrise,Skyrise,Own work
 art/pictures/cathedral_transept/clock_*.jpg,"The astronomical clock's dials and harbor, drawn by tools/cathedral/transept_art.py",Made for Skyrise,Skyrise,Own work
@@ -4067,3 +4065,10 @@ art/sounds/cathedral_transept_*.ogg,"The transept's sounds, from tools/audio/cat
 art/sounds/loop_cathedral_transept_*.ogg,"The transept's repeating sounds, from tools/audio/cathedral_transept.py",Made for Skyrise,Skyrise,Own work
 art/voices/cathedral_transept/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
 art/materials/cathedral_transept_*.tres,"Plain paints, written by hand or by tools/cathedral/transept_models.py",Made for Skyrise,Skyrise,Own work
+data/cathedral/bible.json.gz,"The King James Bible, text of 1769 (tools/cathedral/bible_text.py), compared with Project Gutenberg #10",https://ebible.org/Scriptures/eng-kjv2006_usfm.zip,The translators of 1611; edited by Benjamin Blayney,Public domain
+art/models/cathedral/bible_eagle.glb,"The eagle lectern, modeled by tools/cathedral/bible_eagle.py",Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_bible_*.tres,Brass written by hand,Made for Skyrise,Skyrise,Own work
+art/fonts/garamond*.ttf,"EB Garamond, one weight (tools/library/type.py)",https://fonts.google.com/specimen/EB+Garamond,Georg Duffner and Octavio Pardo,SIL OFL 1.1
+art/fonts/symbols*.ttf,Signs from Noto Sans Symbols and Noto Sans Math (tools/library/type.py),https://fonts.google.com/noto/specimen/Noto+Sans+Symbols,The Noto Project Authors,SIL OFL 1.1
+art/fonts/hebrew.ttf,Hebrew letters from Frank Ruhl Libre (tools/library/type.py),https://fonts.google.com/specimen/Frank+Ruhl+Libre,Fontef,SIL OFL 1.1
+data/grand_library/hyphens.txt,"Hyphenation patterns for American English, the TeX project",https://github.com/hyphenation/tex-hyphen,Gerard D.C. Kuiken,"Copying and distribution allowed in any medium, with or without modification"

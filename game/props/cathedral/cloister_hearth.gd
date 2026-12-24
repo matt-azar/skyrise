@@ -8,7 +8,7 @@ const EARLY := 3.6
 const LATE := 7.0
 const MOST := 12
 const STAMPS: Array[String] = ["lamp", "bell", "boat"]
-const SAYS: Array[String] = ["A lamp, clear to the last ray.", "A bell. It came out of the irons without a mark.", "A boat, with somebody in it."]
+const SAYS: Array[String] = ["Two wafers, stamped with a lamp.", "Two wafers, stamped with a bell.", "Two wafers, stamped with a boat."]
 
 var done := 0 # Good wafers in the dish
 
@@ -24,7 +24,6 @@ var _stage := 0 # Empty, batter in, in the fire
 var _baked := 0.0
 var _time := 0.0
 var _near := false
-var _ate := 0
 
 
 func _ready() -> void:
@@ -56,7 +55,7 @@ func _ready() -> void:
 	_use = handle("", Vector3(0.36, 0.34, 0.7), Vector3(0.36, 0.7, 0.74), _work)
 	handle("Try a trimming", Vector3(0.28, 0.2, 0.24), TABLE + Vector3(0, 0.06, 0), _eat)
 	handle("Warm your hands", Vector3(0.5, 0.45, 0.2), FIRE + Vector3(-0.12, 0.05, 0.25), func(_player: Player) -> void:
-		Captions.say(self, "Apple wood. Somebody laid it well, and not long ago."))
+		Captions.say(self, "The fire is warm."))
 	_ask()
 
 
@@ -102,14 +101,14 @@ func _work(_player: Player) -> void:
 			_stage = 1
 			sound("greenhouse_pour", Vector3(0.36, 0.7, 0.7), -18.0, 1.5)
 			create_tween().tween_property(_upper, ^"rotation:x", -1.1, 0.25)
-			Captions.say(self, "Flour and water, and nothing else.")
+			Captions.say(self, "The batter is flour and water.")
 		1:
 			_stage = 2
 			_baked = 0.0
 			sound("cathedral_cloister_sizzle", FIRE, -6.0)
 			create_tween().tween_property(_upper, ^"rotation:x", 0.0, 0.2)
 			create_tween().tween_property(_irons, ^"position", Vector3(0.1, 0.52, 0.3), 0.5).set_trans(Tween.TRANS_SINE)
-			Captions.say(self, "It hisses. Wait for the smell of toast.")
+			Captions.say(self, "Wait until it smells of toast.")
 		2:
 			_open()
 	_ask()
@@ -121,26 +120,25 @@ func _open() -> void:
 	create_tween().tween_property(_irons, ^"position", Vector3(0.36, 0.62, 0.72), 0.5).set_trans(Tween.TRANS_SINE)
 	sound("cathedral_cloister_chink", Vector3(0.36, 0.7, 0.7), -12.0, 0.6)
 	if _baked < EARLY:
-		Captions.say(self, "Glue, with a bell on it. Longer next time.")
+		Captions.say(self, "It is not cooked. Leave it longer next time.")
 	elif _baked > LATE:
-		Captions.say(self, "Charcoal. It can go in the thurible.")
+		Captions.say(self, "It is burned. Take it out sooner next time.")
 	else:
 		if done >= MOST:
 			done = 0 # The dish has been emptied into the box.
 		var kind := done / 2 % 3
 		done = mini(done + 2, MOST)
 		sound("crunch", TABLE, -22.0, 1.5)
-		Captions.say(self, SAYS[kind] if done < MOST else "Twelve wafers, one for each boat. That is how many are always made.")
+		Captions.say(self, SAYS[kind] if done < MOST else "The dish is full. Twelve wafers are made for each service.")
 		_fill()
 
 
 func _eat(_player: Player) -> void:
 	if done == 0:
-		Captions.say(self, "An empty dish. The baker eats the trimmings, so there must first be a baker.")
+		Captions.say(self, "The dish is empty. Bake some wafers first.")
 		return
 	sound("crunch", TABLE, -16.0, 1.3)
-	Captions.say(self, ["Thin, plain, and gone at once.", "The trimmings are for whoever makes them. That is you."][_ate % 2])
-	_ate += 1
+	Captions.say(self, "It is thin and plain.")
 
 
 func _fill() -> void:
@@ -160,10 +158,10 @@ func _process(delta: float) -> void:
 		var before := _baked
 		_baked += delta
 		if before < EARLY and _baked >= EARLY:
-			Captions.say(self, "Toast.")
+			Captions.say(self, "It smells of toast.")
 		elif before < LATE and _baked >= LATE:
 			_smoke.emitting = true
-			Captions.say(self, "That is no longer toast.")
+			Captions.say(self, "It smells burned.")
 	if not near:
 		return
 	_time += delta

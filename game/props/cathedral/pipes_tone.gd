@@ -32,13 +32,13 @@ static func character(cut: float, nicks: int, wind: float) -> String:
 
 
 const SAYS: Dictionary[String, String] = {
-	"screamer": "It screams an octave high. Too much wind for so low a mouth.",
-	"sigh": "It only sighs. The mouth is too high for this wind.",
-	"soap": "Too many nicks. Smooth as soap, and about as interesting.",
-	"string": "Thin and bright. A string, or nearly.",
-	"principal": "A principal. Round, clear and sure of itself.",
-	"cough": "A principal, but it coughs before it speaks. A few nicks would settle it.",
-	"flute": "A flute. Soft, and a little sleepy.",
+	"screamer": "The pipe sounds an octave high. The wind is too strong for a mouth this low.",
+	"sigh": "The pipe hardly speaks. The mouth is too high for this wind.",
+	"soap": "The tone is dull. The mouth has too many nicks.",
+	"string": "A string tone, thin and bright.",
+	"principal": "A principal tone, clear and full.",
+	"cough": "A principal tone with a rough start. A few more nicks will correct it.",
+	"flute": "A flute tone, soft and round.",
 }
 
 

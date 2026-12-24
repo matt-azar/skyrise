@@ -170,7 +170,7 @@ func answer(note: int) -> bool:
 		_wrong += 1
 		if _wrong > PATIENCE:
 			_wrong = 0
-			Captions.say(_console, "It is waiting for %s." % PianoVoice.note_name(wanted_note()).rstrip("0123456789").replace("#", " sharp"), 2.5)
+			Captions.say(_console, "The next note is %s." % PianoVoice.note_name(wanted_note()).rstrip("0123456789").replace("#", " sharp"), 2.5)
 		return false
 	var due := float(_melody[step][0])
 	var before := float(_melody[step - 1][0]) if step > 0 else due - 1.0

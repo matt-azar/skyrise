@@ -56,4 +56,4 @@ func _strike() -> void:
 	await back.finished
 	_handle.enabled = blows < BLOWS
 	if blows >= BLOWS:
-		Captions.say(self, "Home. Six hundred years, give or take, before it wants another.", 4.0)
+		Captions.say(self, "The peg is in.", 4.0)

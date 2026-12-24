@@ -57,7 +57,6 @@ func float_one() -> void:
 	_new = 0.0
 	sound("cathedral_transept_float", Vector3(0, LEVEL, 0), -4.0)
 	if afloat == MOST:
-		Captions.say(self, "Twelve.", 2.5)
 		_lose_one()
 	_show_fold()
 

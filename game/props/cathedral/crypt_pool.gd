@@ -55,7 +55,7 @@ func _ready() -> void:
 		if _fill(player):
 			return
 		Sounds.play(player, "cathedral_crypt_swallow", Vector3(0, 1.5, 0), -8.0)
-		Captions.say(self, "Colder than the pool."))
+		Captions.say(self, "The water is cold and slightly salt."))
 	set_process(false)
 
 
@@ -71,7 +71,7 @@ func _reach(player: Player) -> void:
 		return
 	drop(_under(player), 0.6)
 	sound("cathedral_crypt_drip", Vector3(0, LEVEL, 0), -6.0)
-	Captions.say(self, "Cold enough to ache. It leaves a little salt on your fingers.")
+	Captions.say(self, "The water is very cold.")
 
 
 ## Fills what the player carries, if it holds water.
@@ -88,7 +88,6 @@ func _fill(player: Player) -> bool:
 	Hands.of(player).describe()
 	drop(_under(player), 1.0)
 	sound("cathedral_crypt_dip", Vector3(0, LEVEL, 0), -3.0)
-	Captions.say(self, "It fills without a sound of its own.")
 	Cathedral.keep(self, "spring")
 	return true
 

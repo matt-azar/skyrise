@@ -4,14 +4,14 @@ extends Prop
 
 const SHEET := "res://art/textures/cathedral_cloister/herbal.webp"
 const NOTES: Array[String] = [
-	"The physicians agree on the diagnosis. There is no patient in the picture.",
-	"The lily. In the margin: “Ours are better.”",
-	"The onion. In the margin: “For everything. Also for supper.”",
-	"Juniper. In the margin: “Against the cold. Take as a drink. Take again.”",
-	"The chaste tree. The margin has been cut away, neatly.",
-	"The teasel, for carding wool. In the margin: “My fingers, this week.”",
-	"The elephant, for ivory. In the margin: “Not in the garden. I have looked twice.”",
-	"Two sea snails, burned as incense. In the margin: “So that is what that was.”",
+	"Physicians in discussion.",
+	"The lily.",
+	"The onion. In the margin: “For earache.”",
+	"Juniper. In the margin: “For coughs. Steep in hot water.”",
+	"The chaste tree.",
+	"The teasel, for carding wool.",
+	"The elephant, for ivory.",
+	"Two sea snails, burned as incense.",
 ]
 
 var page := 0 # Which pair is open

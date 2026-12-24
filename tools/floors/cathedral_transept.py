@@ -256,7 +256,7 @@ def place():
     put("harbor", "harbor", 19.3, MARINERS, -90)
     put("ship_great", "ship", 17.2, MARINERS, 0, model="tall_ship", height=2.42, ceiling=4.35, scale_up=1.05)
     put("ship_blue", "ship", 18.55, MARINERS - 1.05, 90, model="herring_boat", height=2.25, ceiling=3.75)
-    put("ship_white", "ship", 18.55, MARINERS + 1.05, 0, model="rowing_boat", height=2.2, ceiling=3.75, saying="It turns a little further than the others.")
+    put("ship_white", "ship", 18.55, MARINERS + 1.05, 0, model="rowing_boat", height=2.2, ceiling=3.75)
     put("boats", "boat_board", 18.3, -3.13, 180, .95)
     for i, name in enumerate(["Skua", "Patience", "Twin Sisters", "Bonny Day", "Tern", "Herring Queen", "Little Lamp", "Selkie", "Morning Wind", "Kittiwake", "Old Bet", "Homeward"]):
         a.append(carve(f"transept_boat_{i + 1}", 18.3 - (.24 if i % 2 else -.24), -3.1415, 180, 1.99 - .165 * (i // 2), name, .052, NAVE, GILT if i < 11 else "#5a4a2c r0.7 m0.4", .04, .003))
@@ -296,7 +296,7 @@ def place():
     put("scope", "scope", 14.35, -13.55, 180, storey=GALLERIES, first=LAMP, apart=-1.99, over=MID)
     a.append(paper("transept_scope_card", 15.0, -14.83, 0, 1.5, "cathedral_transept/scope", GALLERIES, standing=True))
     b_ = carve("transept_words", 0, 0, 0, 0, "x") # Over the clock's face the case has no room, so the words are on the step.
-    a.append({**b_, "at": [MID, -14.158], "y": .07, "set": {**b_["set"], "text": "ONE HOUR AT A TIME", "height": .075, "material": GILT, "depth": .004, "spacing": .12}, "storey": NAVE})
+    a.append({**b_, "at": [MID, -14.158], "y": .07, "set": {**b_["set"], "text": "THE GREAT DIAL", "height": .075, "material": GILT, "depth": .004, "spacing": .12}, "storey": NAVE})
     lights = [glow("transept_lamps_light", 18.6, -.2, 1.7, .9, 4.5, storey=NAVE), glow("transept_lamp_altar_light", 19.1, LAMP, 1.6, .5, 3.5, storey=NAVE), glow("transept_mariners_light", 18.9, MARINERS, 1.5, .5, 4, storey=NAVE),
         glow("transept_quiet_light", 19.1, QUIET - .8, 1.5, .5, 3.5, storey=NAVE), glow("transept_guild_light", 19.0, GUILD, 1.5, .7, 4, storey=NAVE), glow("transept_clock_light", MID, -12.6, 3.6, .8, 5, storey=NAVE), glow("transept_pendulum_light", MID, -5.0, 2.2, .7, 5, storey=NAVE),
         glow("transept_rail_light", 9.0, -12.8, 2.3, .5, 4, storey=NAVE), glow("transept_gallery_light", 8.8, -12.4, 2.9, .6, 5, storey=GALLERIES, rep=(1, 3, 0, 5)), glow("transept_bridge_light", MID, -14.1, 2.8, .7, 5, storey=GALLERIES),

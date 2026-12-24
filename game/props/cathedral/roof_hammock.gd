@@ -59,8 +59,7 @@ func _ready() -> void:
 	_station.began.connect(func() -> void:
 		_push = 0.09
 		_creak.play()
-		set_process(true)
-		Captions.say(self, "Below you, the vault. Below that, everything.", 4.0))
+		set_process(true))
 	_station.finished.connect(func() -> void: _creak.stop())
 	set_process(false)
 

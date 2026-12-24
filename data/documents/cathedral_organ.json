@@ -13,40 +13,44 @@
 					"points": 52
 				},
 				{
-					"small": "Three keyboards, forty-one stops, and one more"
+					"small": "Three keyboards, pedals and forty-one stops"
 				},
 				{
 					"line": true
 				},
 				{
-					"text": "Sit down and play. Two rows of letters are two rows of keys.",
+					"text": "Visitors may play the organ.",
 					"points": 34
 				},
 				{
-					"text": "Up and Down change keyboard. A puts your feet on the pedals.",
+					"text": "The two rows of letters on your keyboard are two rows of keys.",
 					"points": 34
 				},
 				{
-					"text": "Draw a knob to add a sound. Push it in to take it away.",
+					"text": "Up and Down change the keyboard. A moves your feet to the pedals.",
 					"points": 34
 				},
 				{
-					"text": "A round button brings back a whole set. Press SET first to keep your own.",
+					"text": "Pull a knob out to add a sound. Push it in to remove it.",
 					"points": 34
 				},
 				{
-					"text": "Turn the book to a piece and press PLAY. The organ knows them all.",
+					"text": "Each numbered button draws a set of stops. To store your own set, press SET and then a number.",
 					"points": 34
 				},
 				{
-					"text": "LEARN lights the next key and waits for you.",
+					"text": "To hear a piece, turn the book to it and press PLAY.",
+					"points": 34
+				},
+				{
+					"text": "LEARN lights the next key and waits until you play it.",
 					"points": 34
 				},
 				{
 					"gap": 12
 				},
 				{
-					"hand": "Nobody will tell you to stop. A. Quill",
+					"hand": "A. Quill",
 					"points": 46
 				}
 			]
@@ -63,38 +67,38 @@
 		"pages": [
 			[
 				{
-					"title": "Stops, and what they are for",
+					"title": "Use of the stops",
 					"points": 46
 				},
 				{
 					"line": true
 				},
 				{
-					"text": "Principals: the organ's own voice. Start here.",
+					"text": "Principals: hymns and most other music.",
 					"points": 34
 				},
 				{
-					"text": "Flutes: for talking quietly.",
+					"text": "Flutes: quiet accompaniment and trios.",
 					"points": 34
 				},
 				{
-					"text": "Strings and Celeste: snow, evenings, the end of a service.",
+					"text": "Strings and Celeste: slow, soft pieces.",
 					"points": 34
 				},
 				{
-					"text": "Mixture: the light on top. Only over a chorus.",
+					"text": "Mixture: only with the full principal chorus.",
 					"points": 34
 				},
 				{
-					"text": "Reeds: when you mean it.",
+					"text": "Reeds: solos and last verses.",
 					"points": 34
 				},
 				{
 					"gap": 12
 				},
 				{
-					"hand": "Open the box slowly. Nobody is pushing you.",
-					"points": 44
+					"text": "Open the swell box gradually.",
+					"points": 34
 				}
 			],
 			[
@@ -106,62 +110,20 @@
 					"line": true
 				},
 				{
-					"text": "Stand on the left. Turn when I nod, not when I breathe.",
+					"text": "Stand on the left. Turn when I nod.",
 					"points": 34
 				},
 				{
-					"text": "If there is no wind, go down to the crypt and look at the blower before you look at me.",
+					"text": "If there is no wind, check the blower in the engine room on 75.",
 					"points": 34
 				},
 				{
-					"text": "The trumpets on the front rail are for feast days.",
+					"text": "The trumpets on the front rail are for feast days only.",
 					"points": 34
 				},
 				{
-					"gap": 12
-				},
-				{
-					"hand": "41 years on these pedals and I have never once looked down.",
-					"points": 44
-				},
-				{
-					"small": "In another hand:"
-				},
-				{
-					"hand": "He has. I hold the mirror. Tolliver",
-					"points": 44,
-					"color": "33507a"
-				}
-			],
-			[
-				{
-					"title": "The knob with no name",
-					"points": 46
-				},
-				{
-					"line": true
-				},
-				{
-					"text": "It was blank when I came. It makes no sound up here.",
+					"text": "The mirror on the console must stay angled toward the choir desk.",
 					"points": 34
-				},
-				{
-					"text": "Draw it. Play something short. Then take your hands away and wait.",
-					"points": 34
-				},
-				{
-					"gap": 12
-				},
-				{
-					"hand": "I have been down to look. The bench there is cold and the keys have dust on them. It plays rather well.",
-					"points": 44
-				},
-				{
-					"gap": 12
-				},
-				{
-					"hand": "Try it with a question.",
-					"points": 50
 				}
 			]
 		]

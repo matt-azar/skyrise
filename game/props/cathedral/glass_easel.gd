@@ -6,7 +6,6 @@ extends Prop
 const PIECES := 8
 const PANE := Vector2(0.86, 2.06)
 const AT := Vector3(0, 1.78, 0.03)
-const SAID: Array[String] = ["A drop of beeswax, and it holds.", "The puffin has its back.", "", "It leans a little. So do they.", "", "Nearly a bird.", "", "All the birds are home."]
 
 var on := 0
 
@@ -33,12 +32,9 @@ func _next() -> void:
 	if on >= PIECES: # Take them down again: a glazier's work is mostly this.
 		on = 0
 		sound("cathedral_glass_slide", AT)
-		Captions.say(self, "Back in the tray they go. The sky was better on that side anyway.", 3.5)
 	else:
 		on += 1
 		sound("cathedral_glass_wax", AT, 0.0, 0.9 + on * 0.03)
-		if not SAID[on - 1].is_empty():
-			Captions.say(self, SAID[on - 1], 3.0)
 	_show()
 
 

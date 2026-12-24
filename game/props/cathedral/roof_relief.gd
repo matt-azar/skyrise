@@ -48,7 +48,7 @@ static func title_of(id: String) -> String:
 	for one: Dictionary in _drawings:
 		if one.id == id:
 			return one.title
-	return "No drawing, your own"
+	return "none"
 
 
 func choose(id: String) -> void:

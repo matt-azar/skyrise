@@ -258,7 +258,7 @@ def place():
     put(G, "board", "board", 2.2, S, 180)
     for i, (x, z) in enumerate(((.95, -7.75), (3.45, -7.75), (.95, -8.75), (3.45, -8.75))):
         put(G, f"bench_{i + 1}", "bench", x, z)
-    put(G, "piano", "piano", -3.3, S - .38, 180, rolls=["prelude_in_c"], player_piano=False, finish="walnut", maker="Practice only. F.H.")
+    put(G, "piano", "piano", -3.3, S - .38, 180, rolls=["prelude_in_c"], player_piano=False, finish="walnut")
     put(G, "stove", "stove", -6.7, S, 180); put(G, "stove_chair", "chair", -5.55, -6.95, 125)
     put(G, "desk", "desk", -4.6, -12.9); put(G, "desk_chair", "chair", -4.6, -13.75)
     put(G, "robes", "pegs", WE + .03, -12.75, 90); put(G, "marks", "marks", EA - .045, -6.3, -90)
@@ -307,7 +307,7 @@ def place():
         put(C, f"passage_ledge_{i + 1}", "ledge", x, ARCH)
     put(C, "end_ledge", "ledge", 8.68, -14.5, scale=.72)
     put(C, "bird_9", "bird_petrel", 8.68, N, 0, 1.35, number=8)
-    a.append({**carve("school_whisper_west", -18.6, WALL_N - .015, 0, 1.86, "SPEAK LOW", .07), "storey": C}); a.append({**carve("school_whisper_east", 6.9, WALL_N - .015, 0, 1.86, "LISTEN LONG", .07), "storey": C})
+    a.append({**carve("school_whisper_west", -18.6, WALL_N - .015, 0, 1.86, "WHISPERING GALLERY", .07), "storey": C}); a.append({**carve("school_whisper_east", 6.9, WALL_N - .015, 0, 1.86, "WHISPERING GALLERY", .07), "storey": C})
     for storey, id, x, z, yaw in ((G, "a", -7.6, WALL_N, 0), (G, "b", 7.72, WALL_N, 0), (C, "c", -7.2, WALL_N, 0), (C, "d", 3.4, WALL_N, 0), (C, "e", -13.4, WALL_N, 0)):
         put(storey, "sconce_" + id, "sconce", x, z, yaw, 1.75)
     lights = [glow("school_stove", -6.6, -6.2, .8, .9, 5, "#ff9a55", G), glow("school_rings", -4.4, -9.6, 2.7, 1.2, 8, storey=G, rep=(2, 1, 7.8, 0)), glow("school_day", -3.6, -14.0, 2.4, .7, 6, DUSK, G, rep=(2, 1, 7.2, 0)), glow("school_library_rings", -3.7, -9.6, 3.2, 1.3, 9, storey=C, rep=(2, 1, 6.4, 0)), glow("school_library_day", -5, -14.1, 2.6, .8, 6, DUSK, C, rep=(3, 1, 5, 0)),

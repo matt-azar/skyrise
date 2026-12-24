@@ -22,10 +22,9 @@ func _ready() -> void:
 		node.scale = Vector3.ONE * (0.95 + 0.14 * sin(i * 2.0))
 		node.visibility_range_end = 22.0
 		_bats.append(bat)
-	handle("Wish the bats good night", Vector3(spread + 0.2, 0.3, 0.3), Vector3(0, -0.1, 0), func(_player: Player) -> void:
+	handle("Look at the bats", Vector3(spread + 0.2, 0.3, 0.3), Vector3(0, -0.1, 0), func(_player: Player) -> void:
 		_stirred = 1.0
-		sound("cathedral_roof_bat", Vector3.ZERO, -8.0)
-		Captions.say(self, "A rustle, and one very small reply.", 3.0))
+		sound("cathedral_roof_bat", Vector3.ZERO, -8.0))
 	MobyCraft.only_near(self, 6.0, func(near: bool) -> void:
 		if near:
 			_stirred = 0.6)

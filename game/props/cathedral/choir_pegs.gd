@@ -4,7 +4,7 @@ extends Prop
 ## as one mesh. Take one down and it is still warm, or it swings back.
 
 const NAMES: Array[String] = ["Trebles, 1st desk", "Trebles, 2nd desk", "Altos", "Altos", "Tenors", "Tenors", "Basses", "Dr. Hale"]
-const POCKETS: Array[String] = ["A conker, polished.", "A drawing of Dr. Hale as a heron. It is very like.", "Two bus tickets and a tuning fork.", "Half a peppermint, wrapped up for later.", "A note: “Breathe after ‘peril’.”", "A handkerchief with a treble clef on it.", "A bun. It is fresh.", "Peppermints. Of course."]
+const POCKETS: Array[String] = ["A polished chestnut.", "A pencil drawing of a heron.", "Two bus tickets and a tuning fork.", "A peppermint in a paper wrapper.", "A note: “Breathe after ‘peril’.”", "A handkerchief with a treble clef on it.", "A bread roll in a paper bag.", "A tin of peppermints."]
 
 var _hung: Array[Node3D] = []
 

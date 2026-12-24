@@ -176,7 +176,7 @@ func _finish_tune() -> void:
 	if not is_listening:
 		if not played.has(tune):
 			played.append(tune)
-		Captions.say(self, "%s, for whoever was listening." % title, 4.0)
+		Captions.say(self, "You played all of %s." % title, 4.0)
 		get_tree().create_timer(3.0, false).timeout.connect(func() -> void: Cathedral.keep(self, "carillon"))
 	tune = ""
 	next = 0

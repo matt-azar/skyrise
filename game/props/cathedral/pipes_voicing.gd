@@ -109,7 +109,7 @@ func speak(on: bool) -> void:
 
 func raise_mouth() -> void:
 	if cut >= CathedralPipesTone.HIGHEST_CUT:
-		Captions.say(self, "Any higher and there is no lip left.", 3.0)
+		Captions.say(self, "The mouth can't be cut any higher.", 3.0)
 		return
 	cut = minf(cut + 0.02, CathedralPipesTone.HIGHEST_CUT)
 	sound("cathedral_pipes_cut", PIPE_AT + Vector3(0, 0.3, 0), -8.0, randf_range(0.95, 1.05))
@@ -134,7 +134,7 @@ func finish() -> void:
 	speak(false)
 	var what := CathedralPipesTone.character(cut, nicks, wind)
 	if what in ["screamer", "sigh"]:
-		Captions.say(self, "Back in the pot with it. A new pipe, uncut.", 3.0)
+		Captions.say(self, "The pipe was melted down. A new one is on the jack.", 3.0)
 		sound("cathedral_pipes_slab", PIPE_AT, -10.0, 1.4)
 	else:
 		kept.append([cut, nicks, wind, tin])
@@ -142,7 +142,7 @@ func finish() -> void:
 			kept.pop_front()
 		_fill_rack()
 		sound("cathedral_pipes_tap", rack_at, -8.0)
-		Captions.say(self, "Into the rack. A new pipe, uncut.", 3.0)
+		Captions.say(self, "The pipe is in the rack. A new one is on the jack.", 3.0)
 	cut = CathedralPipesTone.LOWEST_CUT
 	nicks = 0
 	_show()
@@ -166,7 +166,7 @@ func _hush() -> void:
 
 
 func _tell() -> void:
-	_station.say_hint("[Space]  Speak     [A]  Cut the mouth higher     [D]  Nick     [W] [S]  Wind: %d mm     [Q]  Done with it" % int(wind))
+	_station.say_hint("[Space]  Sound     [A]  Cut the mouth higher     [D]  Nick     [W] [S]  Wind: %d mm     [Q]  Finish the pipe" % int(wind))
 
 
 func _show() -> void:

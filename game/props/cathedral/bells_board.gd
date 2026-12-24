@@ -24,7 +24,7 @@ func _ready() -> void:
 	var look := station("Read the board", "", Vector3(wide, tall, 0.08), Vector3.ZERO, Vector3(0, 0.0, 1.05), Vector3.ZERO)
 	look.field_of_view = 62.0
 	if one_short:
-		_added = words("and one more.  5,040.", 0.036, Vector3(0, -tall / 2.0 + 0.075, 0.032), Color("eccb7c"), "serif_italic")
+		_added = words("Completed later: 5,040 changes", 0.036, Vector3(0, -tall / 2.0 + 0.075, 0.032), Color("eccb7c"), "serif_italic")
 		_added.hide()
 		FloorManager.when_complete(_listen)
 
