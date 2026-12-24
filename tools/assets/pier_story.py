@@ -7,6 +7,8 @@
 prints.webp holds the posters (512 by 768, eight to a row), the maps (1024 by 768) and
 the painted signs (1024 by 160, four to a row). PRINTS in game/props/pier/story_prints.gd
 and SHEET here have the same order. The drawing is in pier_story_posters.py and _art.py.
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import sys
 
