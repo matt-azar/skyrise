@@ -88,7 +88,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - A prop's script extends `Prop`, which makes parts, lamps, sounds and words. `handle("Open", size, at, action)` is something to use, and `station(...)` holds the camera and sends keys to its `pressed` signal. Call `remember()` and write `capture()` and `restore(state)` to keep its state.
 - `game/props/` has parts for any floor: `hinged.gd` (cupboards, fridges, ovens), `tap.gd` and `waste_bin.gd`.
 - `Hands` items with `data["water"]` can be filled at a tap.
-- Floors come in one prop at a time while the elevator moves. In `_ready`, don't look for props beside you; use `FloorManager.when_complete(action)`. A long `_ready` calls `await FloorManager.breathe(self)` between its parts, or does work that needs no scene tree in `prepare()`, which runs on the reading thread. Where the player walks from one floor to another, `load_floor(level, false, true)` changes them in one frame.
+- Floors come in one prop at a time while the elevator moves. In `_ready`, don't look for props beside you; use `FloorManager.when_complete(action)`. A long `_ready` calls `await FloorManager.breathe(self)` between its parts, or does work that needs no scene tree in `prepare()`, which runs on the reading thread. Where the player walks from one floor to another, give `load_floor` its `underfoot`: it swaps what the player is shut in within one frame and brings the rest in behind it, so nothing may open or be seen through until `is_complete`.
 - Set a material up fully before giving it to a mesh, and read meshes with `Shapes.arrays_of()` or `Shapes.loose()`. Asking the card, or compiling a shader twice, holds up a frame. `scripts/bench --rides 22` measures the longest frame of a ride; run `scripts/bench --loads` when props load new things. Keep shaders in `.gdshader` files, as code inside a script can't be made ready ahead.
 - `Lettering` names the fonts in `art/fonts/`. Use them for signs, not for the game's own interface.
 - Give every variable, argument and return value a type. Tabs for indentation.
@@ -146,7 +146,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 - Levels -1 to -9 (B1 to B9), six floors whose ids start with `basement_`. Read `docs/basement.md` first.
 - `tools/floors/basement_<section>.py` lays out each section, using `basement_kit.py`. Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/basement/<section>/`.
-- Sections are swapped while the player is in a closed stairwell (`BasementStair`), which must stand at the same place in both. Keep the space behind those doors free.
+- Sections are swapped while the player is in a closed stairwell (`BasementStair`), which must stand at the same place in both. Only the stairwell is swapped at once. The rest comes in over the next second, and the door waits for it. Keep the space behind those doors free.
 - Things that run on power ask `Basement.of(self).power()` and listen to `power_changed`.
 - `Building.stops_above_ground()` is for anything that draws the tower. There is no level 0.
 - Garage: cars come from `tools/garage/cars.py`. A `GarageCar` that `drives` needs free space on its +X side, and handling is in `motion.gd`. `garage_keep_clear` patches tow cars left at doors, so give any new door one. Bay numbers must match `key_board`'s `bays`.

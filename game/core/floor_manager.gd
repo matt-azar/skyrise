@@ -64,7 +64,7 @@ var _lightmap: Node
 var _clearing := false
 var _old: Node3D # Out of the tree, and being freed.
 var _is_reading := false
-var _at_once := false
+var _is_swap := false
 var _doing := ""
 var _budget := BUDGET
 var _slice_began := 0
@@ -179,6 +179,11 @@ static func breathe(prop: Node) -> void:
 	_loading._waiting -= 1
 
 
+## True while the floor a node belongs to is still coming in.
+static func is_coming(node: Node) -> bool:
+	return _loading != null and _loading.is_ancestor_of(node)
+
+
 ## Waits until the floor is complete, or a frame if none is being loaded.
 static func completed(prop: Node) -> void:
 	await prop.get_tree().process_frame
@@ -244,7 +249,7 @@ func _let_go() -> Node3D:
 	is_complete = false
 	level = 0
 	base = 0
-	if not _at_once: # Then the next floor is there before anybody hears of it.
+	if not _is_swap: # Then `changed` comes once, when the next floor is complete.
 		changed.emit()
 	return old
 
@@ -253,11 +258,14 @@ func _let_go() -> Node3D:
 ## if it cannot be loaded. During a ride, each frame is kept short. Otherwise
 ## nobody is moving, and it takes longer steps to be done sooner.
 ##
-## With `at_once` the old floor stays until the new one has been read, and then they
-## change places within one frame, for a player who walks from one to the other.
-## That frame is as long as the whole floor takes to add, so keep such floors small.
-## `changed` is emitted once, with the new floor in place.
-func load_floor(new_level: int, riding := false, at_once := false) -> bool:
+## For a player who walks from one floor to the other, give `underfoot`. It gets a
+## node and says whether it belongs to what the player is shut in, such as a
+## stairwell that both floors have at the same place. The old floor then stays until
+## the new one has been read, and they change places within one frame, but only those
+## pieces of the new one are there and awake. The rest comes in short frames, so keep
+## the player from leaving or looking out until `is_complete`. `changed` is emitted
+## once, after that. Such a piece must do without `breathe()` and without the rest.
+func load_floor(new_level: int, riding := false, underfoot := Callable()) -> bool:
 	while _loading != null or _clearing or _is_reading: # One at a time.
 		await _frame
 	var stop := Building.stop_at(new_level)
@@ -284,16 +292,19 @@ func load_floor(new_level: int, riding := false, at_once := false) -> bool:
 		return false
 	if found.is_stale:
 		push_warning("Floor %s changed since it was baked. Run scripts/bake %s." % [stop.floor, stop.floor])
-	_at_once = at_once # From here to `changed`, _breathe() then never waits.
-	if at_once and is_complete:
+	_is_swap = underfoot.is_valid() and is_complete
+	if _is_swap:
 		capture()
 		remove_child(_holder)
 		_old = _let_go()
+		for group: Node in _groups_of(_old): # Godot goes on trying to draw one of these.
+			if group.name == &"Reflections":
+				group.free()
 	else:
 		unload_floor()
 	_loading = self
 	_doing = "adding"
-	_begin_slice(RIDE_BUDGET if riding else BUDGET)
+	_begin_slice(RIDE_BUDGET if riding or _is_swap else BUDGET)
 	level = new_level
 	base = Building.base_of(new_level)
 	coming.emit()
@@ -304,17 +315,17 @@ func load_floor(new_level: int, riding := false, at_once := false) -> bool:
 	_to_come = found.pieces
 	_lightmap = found.lightmap
 	add_child(_holder)
+	var awake: Array[Node] = []
+	if _is_swap:
+		for piece: Piece in _to_come.filter(func(piece: Piece) -> bool: return underfoot.call(piece.node)):
+			_to_come.erase(piece)
+			piece.node.process_mode = Node.PROCESS_MODE_PAUSABLE # Or it is not solid yet.
+			awake.append(piece.node)
+			await _add(piece)
+		await _breathe(true)
 	while not _to_come.is_empty():
 		await _breathe()
-		var piece: Piece = _to_come.pop_front()
-		_came[piece.node] = true
-		_longest_step = 0
-		_step_began = Time.get_ticks_usec()
-		piece.parent.add_child(piece.node)
-		piece.node.owner = piece.owner
-		while _waiting > 0:
-			await _frame
-		added.emit(piece.node, maxi(_longest_step, Time.get_ticks_usec() - _step_began))
+		await _add(_to_come.pop_front())
 	while _waiting > 0:
 		await _frame
 	_doing = "hanging cameras"
@@ -343,11 +354,13 @@ func load_floor(new_level: int, riding := false, at_once := false) -> bool:
 	_came.clear()
 	_doing = "waking"
 	_holder.process_mode = Node.PROCESS_MODE_INHERIT
+	for node: Node in awake:
+		node.process_mode = Node.PROCESS_MODE_INHERIT
 	is_complete = true
 	_loading = null
 	# Set here, because only tall floors have something to hide behind.
 	get_viewport().use_occlusion_culling = floor_root.find_child("Occluder", true, false) != null
-	_at_once = false
+	_is_swap = false
 	changed.emit()
 	if _old != null:
 		_begin_slice(RIDE_BUDGET)
@@ -356,6 +369,17 @@ func load_floor(new_level: int, riding := false, at_once := false) -> bool:
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	return true
+
+
+func _add(piece: Piece) -> void:
+	_came[piece.node] = true
+	_longest_step = 0
+	_step_began = Time.get_ticks_usec()
+	piece.parent.add_child(piece.node)
+	piece.node.owner = piece.owner
+	while _waiting > 0:
+		await _frame
+	added.emit(piece.node, maxi(_longest_step, Time.get_ticks_usec() - _step_began))
 
 
 ## Everything that needs no scene tree, on a thread of its own. That includes the
@@ -437,8 +461,6 @@ static func _read_together(paths: Array[String]) -> Array[Resource]:
 
 ## Lets a frame pass if this one has done its share, or in any case with `always`.
 func _breathe(always := false) -> void:
-	if _at_once and not _clearing:
-		return
 	if always or Time.get_ticks_usec() - _slice_began > _budget:
 		await _frame
 		_slice_began = Time.get_ticks_usec()
