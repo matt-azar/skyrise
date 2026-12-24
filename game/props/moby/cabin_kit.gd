@@ -106,3 +106,17 @@ static func may_go_home(prop: Node3D, id: String) -> bool:
 				return false
 			node.queue_free()
 	return true
+
+
+## Lets a handle be used, or not. One that can't be is out of the way of what is
+## behind it, which `enabled` alone doesn't do.
+static func enable(handle: Interactable, on: bool) -> void:
+	handle.enabled = on
+	handle.collision_layer = Interactable.LAYER if on else 0
+
+
+## Stops drawing a prop's small moving parts from across the ship.
+static func only_near(prop: Prop, reach := 9.0) -> void:
+	for node: Node in prop.find_children("*", "MeshInstance3D", true, false):
+		if node.owner != prop and (node as MeshInstance3D).visibility_range_end == 0.0:
+			(node as MeshInstance3D).visibility_range_end = reach

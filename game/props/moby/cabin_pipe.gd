@@ -27,7 +27,7 @@ func _ready() -> void:
 			_return()
 			sound("moby_cabin_hiss", Vector3(0, SURFACE, 0), -4.0)
 			Captions.say(self, "“The fire hissed in the waves.” It hisses every time."))
-	_throw.enabled = false
+	MobyCabinKit.enable(_throw, false)
 	MobyCabinKit.behind_back(self, 5.0, Vector3(0, SURFACE, 0), func() -> void:
 		if _out and MobyCabinKit.may_go_home(self, "moby_ahab_pipe"):
 			_return())
@@ -60,8 +60,8 @@ func _take(player: Player) -> void:
 	_out = true
 	_pipe.hide()
 	_smoke.emitting = false
-	_fish.enabled = false
-	_throw.enabled = true
+	MobyCabinKit.enable(_fish, false)
+	MobyCabinKit.enable(_throw, true)
 	sound("moby_cabin_splash", Vector3(0, SURFACE, 0), -10.0, 1.2)
 	Captions.say(self, "Still lit.")
 
@@ -70,5 +70,5 @@ func _return() -> void:
 	_out = false
 	_pipe.show()
 	_smoke.emitting = true
-	_fish.enabled = true
-	_throw.enabled = false
+	MobyCabinKit.enable(_fish, true)
+	MobyCabinKit.enable(_throw, false)

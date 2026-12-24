@@ -24,7 +24,7 @@ func _ready() -> void:
 			Hands.of(player).discard()
 			sound("moby_cabin_pewter", Vector3(0, 0.9, 0.1), -10.0, 0.8)
 			_home())
-	_back.enabled = false
+	MobyCabinKit.enable(_back, false)
 	MobyCabinKit.behind_back(self, 5.0, Vector3(0, 0.9, 0.1), func() -> void:
 		if _out and MobyCabinKit.may_go_home(self, "moby_leg"):
 			_home())
@@ -55,8 +55,8 @@ func _pull(player: Player) -> void:
 	Hands.of(player).take(held)
 	_out = true
 	_legs[1].hide()
-	_take.enabled = false
-	_back.enabled = true
+	MobyCabinKit.enable(_take, false)
+	MobyCabinKit.enable(_back, true)
 	sound("moby_cabin_pewter", Vector3(0, 0.9, 0.1), -12.0, 0.7)
 	Captions.say(self, "Whale's jaw. On the slate below the knee: 40° 45′, and a thumbprint.")
 
@@ -64,5 +64,5 @@ func _pull(player: Player) -> void:
 func _home() -> void:
 	_out = false
 	_legs[1].show()
-	_take.enabled = true
-	_back.enabled = false
+	MobyCabinKit.enable(_take, true)
+	MobyCabinKit.enable(_back, false)

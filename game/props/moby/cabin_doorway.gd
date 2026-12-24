@@ -4,6 +4,7 @@ extends Prop
 
 @export var width := 0.75
 @export var height := 2.05
+@export var one_way := false
 @export var paint := "moby_white_loose"
 
 
@@ -13,4 +14,5 @@ func _ready() -> void:
 	door.width = width
 	door.height = height
 	door.paint = paint
+	door.one_way = one_way
 	add_child(door)

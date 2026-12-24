@@ -33,6 +33,7 @@ func _ready() -> void:
 		if lit >= COUNT:
 			_burn(-1))
 	_burn(-1)
+	MobyCabinKit.only_near(self)
 
 
 static func _build() -> Array:

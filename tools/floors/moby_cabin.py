@@ -10,7 +10,7 @@ GOLD, STEEL, LEAD = "#a8874a r0.35 m0.9", "#54585b r0.35 m0.85", "#5d6266 r0.7 m
 WHITE_LOOSE, TIMBER_LOOSE, BEAM_LOOSE = WHITE + "_loose", TIMBER + "_loose", BEAM + "_loose"
 MAHOGANY, EBONY, LINEN, BLANKET = "#4a2416 r0.45", "#1d1512 r0.4", "#c9bd9f r0.95", "#4d5560 r0.95"
 CUSHION, CLOTH = "moby_cabin_leather", "moby_cabin_floorcloth"
-BOOKS = ["#5b4630 r0.8", "#3d2a1e r0.75", "#6a5a40 r0.85", "#4a2a22 r0.8", "#33382f r0.8", "#75664c r0.85"]
+BOOKS = ["#5b4630 r0.8", "#4a2a22 r0.8", "#6a5a40 r0.85", "#33382f r0.8"]
 HIGH = 2.75
 PROPS = {}
 
@@ -28,7 +28,7 @@ def books(x0, x1, y, z, seed, deep=.2, tall=.27):
     while x < x1 - .02:
         w = r.uniform(.028, .062); h = tall * r.uniform(.74, 1); lean = r.choice([0, 0, 0, 0, 5])
         if x + w > x1: break
-        out += [b(w, h, deep * r.uniform(.85, 1), x + w / 2, y, z, r.choice(BOOKS), r=.005, turn=[0, 0, -lean] if lean else None)]
+        out += [b(w, h, deep * r.uniform(.85, 1), x + w / 2, y, z, r.choice(BOOKS), turn=[0, 0, -lean] if lean else None)]
         if r.random() < .6: out += [b(w * .8, h * .16, .004, x + w / 2, y + h * .62, z + deep * .5, "#c9b98f r0.9", turn=[0, 0, -lean] if lean else None)]
         x += w + .003 + (.02 if lean else 0)
     return out
@@ -38,7 +38,7 @@ def books(x0, x1, y, z, seed, deep=.2, tall=.27):
 def paneling(L, gaps=(), low=False, mat=WHITE, back=False):
     parts, spans, x = [], [], -L / 2
     for a, c in gaps: # Casing around the door
-        parts += [b(.1, 2.14, .045, a - .02, 0, .022, mat, r=.006), b(.1, 2.14, .045, c + .02, 0, .022, mat, r=.006), b(c - a + .2, .12, .055, (a + c) / 2, 2.12, .027, mat, r=.008)]
+        parts += [b(.1, 2.14, .045, a - .02, 0, .022, mat), b(.1, 2.14, .045, c + .02, 0, .022, mat), b(c - a + .2, .12, .055, (a + c) / 2, 2.12, .027, mat)]
     for a, c in sorted(gaps):
         if a - x > .05: spans.append((x, a))
         x = c
@@ -46,15 +46,15 @@ def paneling(L, gaps=(), low=False, mat=WHITE, back=False):
     for a, c in spans:
         w, m = c - a, (a + c) / 2
         if back: parts.append(b(w, .9 if low else HIGH, .006, m, 0, .003, mat)) # Over the ship's side
-        parts += [b(w, .16, .035, m, 0, .017, mat), b(w, .05, .05, m, .86, .025, mat, r=.008), b(w, .1, .03, m, .76, .015, mat)]
+        parts += [b(w, .16, .035, m, 0, .017, mat), b(w, .05, .05, m, .86, .025, mat), b(w, .1, .03, m, .76, .015, mat)]
         n = max(1, round(w / .62)); step = w / n
         for i in range(n + 1):
             parts.append(b(.075, .62, .026, min(max(a + i * step, a + .037), c - .037), .15, .013, mat))
             if not low: parts.append(b(.075, 1.6, .026, min(max(a + i * step, a + .037), c - .037), .9, .013, mat))
         for i in range(n):
-            if step > .3: parts.append(b(step - .2, .46, .02, a + (i + .5) * step, .23, .01, mat, r=.008))
-            if step > .3 and not low: parts.append(b(step - .2, 1.36, .016, a + (i + .5) * step, 1.0, .008, mat, r=.007))
-        parts += [b(w, .09, .07, m, 2.6, .035, mat, r=.012), b(w, .05, .11, m, 2.69, .055, mat)]
+            if step > .3: parts.append(b(step - .2, .46, .02, a + (i + .5) * step, .23, .01, mat))
+            if step > .3 and not low: parts.append(b(step - .2, 1.36, .016, a + (i + .5) * step, 1.0, .008, mat))
+        parts += [b(w, .09, .07, m, 2.6, .035, mat), b(w, .05, .11, m, 2.69, .055, mat)]
     return prop(parts)
 
 
@@ -324,12 +324,12 @@ def opens(id, kind, x, z, yaw, style, size, at, title, lines=(), y=None, **k):
 def place():
     walls = [
         wall("cabin_state_south", [-20, 8.0], [-16.4, 8.0], WHITE, thickness=.08, height=HIGH),
-        wall("cabin_state_east", [-16.4, 5], [-16.4, 8.04], WHITE, [gap("cabin_state_way", 1.42, .78, 2.05)], thickness=.08, height=HIGH),
-        wall("cabin_starbuck_wall", [-16.9, 1.3], [-16.9, 5], WHITE, [gap("cabin_starbuck_way", 3.1, .78, 2.05)], thickness=.08, height=HIGH),
-        wall("cabin_mates_wall", [-16.9, 3.85], [-11.7, 3.85], WHITE, [gap("cabin_stubb_way", 2.35, .78, 2.05), gap("cabin_flask_way", 4.55, .75, 2.05)], thickness=.08, height=HIGH),
+        wall("cabin_state_east", [-16.4, 5], [-16.4, 8.04], WHITE, [gap("cabin_state_way", 1.42, .95, 2.05)], thickness=.08, height=HIGH),
+        wall("cabin_starbuck_wall", [-16.9, 1.3], [-16.9, 5], WHITE, [gap("cabin_starbuck_way", 3.1, .95, 2.05)], thickness=.08, height=HIGH),
+        wall("cabin_mates_wall", [-16.9, 3.85], [-11.7, 3.85], WHITE, [gap("cabin_stubb_way", 2.35, .95, 2.05), gap("cabin_flask_way", 4.55, .75, 2.05)], thickness=.08, height=HIGH),
         wall("cabin_stubb_wall", [-13.9, 1.3], [-13.9, 3.85], WHITE, thickness=.08, height=HIGH), wall("cabin_flask_wall", [-11.7, 1.3], [-11.7, 3.89], WHITE, thickness=.08, height=HIGH),
         wall("cabin_slop_wall", [-8.6, 1.3], [-8.6, 2.2], WHITE, thickness=.08, height=HIGH),
-        wall("cabin_pantry_south", [-12.5, 7.9], [-9.86, 7.9], WHITE, thickness=.08, height=HIGH), wall("cabin_pantry_east", [-9.9, 5], [-9.9, 7.9], WHITE, [gap("cabin_pantry_way", 2.15, .78, 2.05)], thickness=.08, height=HIGH),
+        wall("cabin_pantry_south", [-12.5, 7.9], [-9.86, 7.9], WHITE, thickness=.08, height=HIGH), wall("cabin_pantry_east", [-9.9, 5], [-9.9, 7.9], WHITE, [gap("cabin_pantry_way", 2.15, .95, 2.05)], thickness=.08, height=HIGH),
     ]
     props = [
         # Overhead and around
@@ -349,7 +349,7 @@ def place():
         P("cabin_bucket", "moby_cabin_bucket", -18.9, 8.4), P("cabin_muskets", "moby_cabin_muskets", -15.98, 5.1),
         doc("cabin_orders", "orders", -16.95, 1.5, 14.86, 180, True), doc("cabin_old_log", "old_log", -16.35, .785, 10.12, 80),
         # Ahab's stateroom
-        P("cabin_state_door", "moby_cabin_blind_door", -16.4, 6.42, 90, width=.76), P("cabin_cot", "moby_cabin_cot", -18.35, 5.52, top=.92, size=[1.8, .66], head=-1.0, swings=True, settling="The pillow is hot, as though a baked brick had been on it.", dreams=["You dream of a line across the sea. Everyone on it is waiting for you.", "You dream your leg is somewhere else, and doing well.", "“Stern all! Oh Moby Dick, I clutch thy heart at last!” It is your voice, but he is using it."]),
+        P("cabin_state_door", "moby_cabin_blind_door", -16.4, 6.42, 90, width=.95), P("cabin_cot", "moby_cabin_cot", -18.35, 5.52, top=.92, size=[1.8, .66], head=-1.0, swings=True, settling="The pillow is hot, as though a baked brick had been on it.", dreams=["You dream of a line across the sea. Everyone on it is waiting for you.", "You dream your leg is somewhere else, and doing well.", "“Stern all! Oh Moby Dick, I clutch thy heart at last!” It is your voice, but he is using it."]),
         look("cabin_washstand", "moby_cabin_washstand", -18.95, 7.96, 180, "Look at the washstand", ["The razor case is empty. The razors went into a harpoon.", "The looking-glass is turned to the wall. So was he."], (.6, .9, .4), (0, 1.15, .2), "moby_cabin_plate"),
         P("cabin_state_lamp", "moby_cabin_wall_lamp", -17.6, 7.96, 180, flame=[0, 1.785, .13]),
         # The passage and the slop closet
@@ -357,13 +357,13 @@ def place():
         look("cabin_oilskins", "moby_cabin_oilskins", -7.35, 4.9, 180, "Go through the pockets", ["A pipe stem, a length of marline, and sand from somewhere warm.", "Half a biscuit. That will be Mr. Flask's.", "A note: “Mr. Stubb, your turn to laugh first.”"], (1.4, 1.0, .3), (0, 1.25, .12), "moby_cabin_cloth"),
         P("cabin_passage_lamp", "moby_cabin_wall_lamp", -11.2 - .54, 2.6, 90, flame=[0, 1.785, .13]), P("cabin_passage_lamp_west", "moby_cabin_wall_lamp", -13.3, 3.89, 0, flame=[0, 1.785, .13]),
         # Starbuck
-        P("cabin_starbuck_door", "moby_cabin_blind_door", -16.9, 4.4, 90, width=.76), P("cabin_starbuck_bunk", "moby_cabin_bunk_starbuck", -18.88, 1.81, 0, top=.62, size=[1.9, .78], settling="The blanket is squared at the corners. It has been squared twice.", dreams=["You dream of a hill, and a window, and somebody small being held up to it.", "You dream you put it back in the rack. You dream it again, to be sure."]),
+        P("cabin_starbuck_door", "moby_cabin_blind_door", -16.9, 4.4, 90, width=.95), P("cabin_starbuck_bunk", "moby_cabin_bunk_starbuck", -18.88, 1.81, 0, top=.62, size=[1.9, .78], settling="The blanket is squared at the corners. It has been squared twice.", dreams=["You dream of a hill, and a window, and somebody small being held up to it.", "You dream you put it back in the rack. You dream it again, to be sure."]),
         look("cabin_starbuck_desk", "moby_cabin_desk", -19.85, 3.45, 90, "Look along the books", ["Navigation, sermons, and a book on keeping bees.", "One is about farming. It has been read more than the others."], (.5, .25, .16), (-.2, 1.05, .07), "page", flame=[-.36, .912, .16]), P("cabin_starbuck_chair", "moby_cabin_side_chair", -19.0, 3.5, -90),
         doc("cabin_letter", "letter_mary", -19.5, .757, 3.42, 84), doc("cabin_bible", "bible", -18.1, .67 + .035, 1.72, 160), look("cabin_drawing", "moby_cabin_boys_drawing", -19.85, 4.35, 90, "Look at the drawing", ["A hill, a person on it, and a ship, all the same size. On the back: “You.”"], (.26, .22, .06), (0, 1.45, .03)),
         opens("cabin_starbuck_chest", "moby_cabin_chest", -17.5, 2.2, -90, "lid", (.97, .035, .48), (0, .45, -.24), "sea chest", ["Flannel, folded. Spare flannel, folded. A carpenter's level.", "Everything in it is dry. He has seen to that."]),
         P("cabin_starbuck_lamp", "moby_cabin_wall_lamp", -18.2, 4.9, 180, flame=[0, 1.785, .13]),
         # Stubb
-        P("cabin_stubb_door", "moby_cabin_blind_door", -14.55, 3.85, 0, width=.76), P("cabin_stubb_bunk", "moby_cabin_bunk_stubb", -15.87, 1.81, 0, top=.62, size=[1.9, .78], settling="It smells of nine pipes and no worries.", pyramid=True, spoken=["dream_1", "dream_2", "dream_3"]),
+        P("cabin_stubb_door", "moby_cabin_blind_door", -14.55, 3.85, 180, width=.95, one_way=True), P("cabin_stubb_bunk", "moby_cabin_bunk_stubb", -15.87, 1.81, 0, top=.62, size=[1.9, .78], settling="It smells of nine pipes and no worries.", pyramid=True, spoken=["dream_1", "dream_2", "dream_3"]),
         P("cabin_stubb_rack", "moby_cabin_stubbs_rack", -15.9, 1.4), look("cabin_nightcap", "moby_cabin_nightcap", -16.86, 3.15, 90, "Look at the nightcap", ["From his sister-in-law, Aunt Charity. She rowed out after the ship to give it to him.", "The label says: “For Stubb. Not to be smoked in.” It has been smoked in."], (.22, .36, .2), (0, 1.56, .1), "moby_cabin_cloth"),
         P("cabin_stubb_locker", "moby_cabin_locker", -14.5, 1.4), opens("cabin_stubb_locker_door", "moby_cabin_cupboard_door", -14.5, 1.4, 0, "door", (.53, .68, .02), (-.265, .47, .4), "locker", ["Tobacco, a fiddle string, and a bottle marked “Snuff.” It isn't snuff.", "More tobacco, behind the tobacco."], material=WHITE_LOOSE, trim=GOLD, louvers=True, opening="cupboard_open", closing="cupboard_close"),
         P("cabin_stubb_lamp", "moby_cabin_wall_lamp", -13.94, 2.4, -90, flame=[0, 1.785, .13]),
@@ -379,7 +379,7 @@ def place():
         P("cabin_pegs", "moby_cabin_pegs", -11.9, 14.85, 180), P("cabin_mess_lamp_east", "moby_cabin_wall_lamp", -6.1, 9.0, -90, flame=[0, 1.785, .13]), P("cabin_mess_lamp_south", "moby_cabin_wall_lamp", -6.75, 14.85, 180, flame=[0, 1.785, .13]), P("cabin_mess_lamp_west", "moby_cabin_wall_lamp", -11.5, 7.94, 0, flame=[0, 1.785, .13]),
         P("cabin_mess_chest", "moby_cabin_mess_seat", -6.45, 6.35, -90),
         # The pantry
-        P("cabin_pantry_door", "moby_cabin_blind_door", -9.9, 7.15, 90, width=.76), P("cabin_crockery", "moby_cabin_crockery", -11.2, 5.1, 0), P("cabin_crockery_west", "moby_cabin_crockery", -12.4, 6.75, 90), P("cabin_sink", "moby_cabin_sink", -12.12, 6.75, 90), P("cabin_counter", "moby_cabin_counter", -11.0, 5.1, 0),
+        P("cabin_pantry_door", "moby_cabin_blind_door", -9.9, 7.15, 90, width=.95), P("cabin_crockery", "moby_cabin_crockery", -11.2, 5.1, 0), P("cabin_crockery_west", "moby_cabin_crockery", -12.4, 6.75, 90), P("cabin_sink", "moby_cabin_sink", -12.12, 6.75, 90), P("cabin_counter", "moby_cabin_counter", -11.0, 5.1, 0),
         opens("cabin_counter_left", "moby_cabin_cupboard_door", -11.0, 5.1, 0, "door", (.7, .78, .02), (-.715, .5, .445), "cupboard", ["Plates, and the pieces of plates. He means to glue them.", "Three sacks of flour. The son of a baker, and he can't look at it."], material=WHITE_LOOSE, trim=GOLD, louvers=True, opening="cupboard_open", closing="cupboard_close"),
         opens("cabin_counter_right", "moby_cabin_cupboard_door", -11.0, 5.1, 0, "door", (.7, .78, .02), (.715, .5, .445), "cupboard", ["Tins of coffee, tea and something with no label. Everyone has agreed not to ask."], material=WHITE_LOOSE, trim=GOLD, louvers=True, right=True, opening="cupboard_open", closing="cupboard_close"),
         P("cabin_breakages", "document", -9.945, 6.0, -90, y=1.5, text="moby_cabin/breakages", standing=True), P("cabin_pantry_lamp", "moby_cabin_wall_lamp", -12.0, 7.86, 180, flame=[0, 1.785, .13]),
@@ -398,12 +398,10 @@ PROPS["moby_cabin_medicine_stand"] = prop([s(.5, .035, .42, 0, .865, 0, BEAM_LOO
 PROPS["moby_cabin_mess_seat"] = prop([s(1.2, .4, .42, 0, 0, .0, WHITE, r=.008), b(1.24, .04, .46, 0, .4, 0, MAHOGANY, r=.01), b(1.16, .07, .4, 0, .44, 0, CUSHION, r=.03), *[b(.5, .24, .015, x, .09, .215, WHITE, r=.006) for x in (-.29, .29)]], seats=[{"at": [x, .5, .02], "size": [.58, .9, .46]} for x in (-.29, .29)])
 
 VIEWS = [
-    {"name": "x_window", "level": 54, "at": [-18.4, 1.5, 9.2], "yaw": 75, "pitch": -4}, {"name": "x_logs", "level": 54, "at": [-13.9, 1.55, 10.4], "yaw": -90, "pitch": -5}, {"name": "x_pipes", "level": 54, "at": [-15.6, 1.5, 2.6], "yaw": 10, "pitch": -10}, {"name": "x_flask", "level": 54, "at": [-12.3, 1.5, 2.6], "yaw": 110, "pitch": -35},
-    {"name": "x_legs", "level": 54, "at": [-14.0, 1.5, 13.4], "yaw": -90, "pitch": -15}, {"name": "x_desk", "level": 54, "at": [-18.4, 1.5, 3.1], "yaw": 95, "pitch": -25},
-    {"name": "stern", "level": 54, "at": [-13.2, 1.67, 13.4], "yaw": 74, "pitch": -6}, {"name": "table", "level": 54, "at": [-14.2, 1.67, 9.2], "yaw": 128, "pitch": -18}, {"name": "cabin_north", "level": 54, "at": [-18.9, 1.67, 13.6], "yaw": -38, "pitch": -5}, {"name": "cabin_east", "level": 54, "at": [-18.6, 1.67, 9.2], "yaw": -105, "pitch": -4},
+    {"name": "stern", "level": 54, "at": [-13.2, 1.67, 13.4], "yaw": 74, "pitch": -6}, {"name": "table", "level": 54, "at": [-14.2, 1.67, 9.2], "yaw": 128, "pitch": -18}, {"name": "cabin_east", "level": 54, "at": [-18.6, 1.67, 9.2], "yaw": -105, "pitch": -4},
     {"name": "cabin_south", "level": 54, "at": [-16.6, 1.67, 9.0], "yaw": 183, "pitch": -8}, {"name": "chart", "level": 54, "at": [-15.4, 1.67, 11.0], "yaw": 90, "pitch": -40, "station": "Generated/Props/CabinChartTable/Station", "use": True}, {"name": "log", "level": 54, "at": [-17.75, 1.67, 13.6], "yaw": 180, "pitch": -40, "station": "Generated/Props/CabinLog/Station", "use": True},
     {"name": "quadrant", "level": 54, "at": [-18.3, 1.67, 13.2], "yaw": 200, "pitch": -28}, {"name": "muskets", "level": 54, "at": [-14.6, 1.67, 7.4], "yaw": 30, "pitch": -8}, {"name": "stateroom", "level": 54, "at": [-16.75, 1.67, 7.0], "yaw": 84, "pitch": -14}, {"name": "overhead", "level": 54, "at": [-14.7, 1.3, 11.3], "yaw": 80, "pitch": 32},
-    {"name": "mess", "level": 54, "at": [-7.0, 1.67, 13.4], "yaw": 28, "pitch": -12}, {"name": "mess_north", "level": 54, "at": [-9.0, 1.67, 5.7], "yaw": 180, "pitch": -12}, {"name": "mess_table", "level": 54, "at": [-8.6, 1.35, 11.6], "yaw": 0, "pitch": -22}, {"name": "mess_south", "level": 54, "at": [-10.2, 1.67, 11.0], "yaw": 190, "pitch": -10}, {"name": "pantry", "level": 54, "at": [-10.2, 1.67, 7.3], "yaw": 50, "pitch": -12},
-    {"name": "lobby", "level": 54, "at": [-11.2, 1.67, 4.3], "yaw": -60, "pitch": -6}, {"name": "passage", "level": 54, "at": [-10.4, 1.67, 4.4], "yaw": 90, "pitch": -4}, {"name": "medicine", "level": 54, "at": [-7.2, 1.67, 3.0], "yaw": 5, "pitch": -22}, {"name": "starbuck", "level": 54, "at": [-17.2, 1.67, 4.4], "yaw": 55, "pitch": -12},
+    {"name": "mess", "level": 54, "at": [-7.0, 1.67, 13.4], "yaw": 28, "pitch": -12}, {"name": "mess_table", "level": 54, "at": [-8.6, 1.35, 11.6], "yaw": 0, "pitch": -22}, {"name": "mess_south", "level": 54, "at": [-10.2, 1.67, 11.0], "yaw": 190, "pitch": -10}, {"name": "pantry", "level": 54, "at": [-10.2, 1.67, 7.3], "yaw": 50, "pitch": -12},
+    {"name": "lobby", "level": 54, "at": [-11.2, 1.67, 4.3], "yaw": -60, "pitch": -6}, {"name": "medicine", "level": 54, "at": [-7.2, 1.67, 3.0], "yaw": 5, "pitch": -22}, {"name": "starbuck", "level": 54, "at": [-17.2, 1.67, 4.4], "yaw": 55, "pitch": -12},
     {"name": "stubb", "level": 54, "at": [-14.3, 1.67, 3.5], "yaw": 45, "pitch": -10}, {"name": "flask", "level": 54, "at": [-12.1, 1.67, 3.6], "yaw": 40, "pitch": -20},
 ]

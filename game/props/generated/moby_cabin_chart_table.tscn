@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from db68cf719d4ab7529afb0f9ea777b0ca as 961ab284755d841caff913db43c23a3a
+; built from b12e020369dfeef36553f85c6f4514b1 as 9adcff74c05c7d397532711fafb2f528
 
 [ext_resource type="Script" path="res://game/props/moby/cabin_chart.gd" id="ext_1"]
 
@@ -47,19 +47,19 @@ resource_name = "#d8caa6 r0.9"
 albedo_color = Color(0.84705883, 0.7921569, 0.6509804, 1)
 roughness = 0.9
 
-[sub_resource type="StandardMaterial3D" id="paint_abf8453ec2"]
-resource_name = "#3d2a1e r0.75"
-albedo_color = Color(0.23921569, 0.16470589, 0.11764706, 1)
-roughness = 0.75
+[sub_resource type="StandardMaterial3D" id="paint_a911410458"]
+resource_name = "#4a2a22 r0.8"
+albedo_color = Color(0.2901961, 0.16470589, 0.13333334, 1)
+roughness = 0.8
 
 [sub_resource type="StandardMaterial3D" id="paint_32fb3a24f6"]
 resource_name = "#6a5a40 r0.85"
 albedo_color = Color(0.41568628, 0.3529412, 0.2509804, 1)
 roughness = 0.85
 
-[sub_resource type="StandardMaterial3D" id="paint_a911410458"]
-resource_name = "#4a2a22 r0.8"
-albedo_color = Color(0.2901961, 0.16470589, 0.13333334, 1)
+[sub_resource type="StandardMaterial3D" id="paint_9c15327976"]
+resource_name = "#33382f r0.8"
+albedo_color = Color(0.2, 0.21960784, 0.18431373, 1)
 roughness = 0.8
 
 [sub_resource type="ArrayMesh" id="box_1"]
@@ -158,7 +158,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_abf8453ec2"),
+"material": SubResource("paint_a911410458"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -180,7 +180,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_a911410458"),
+"material": SubResource("paint_9c15327976"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,

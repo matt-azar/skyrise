@@ -45,7 +45,8 @@ static func place(point: Vector2) -> Vector2:
 
 
 static func in_words(where: Vector2) -> String:
-	return "%d° %s, %d° %s" % [roundi(absf(where.y)), "N" if where.y >= 0.0 else "S", roundi(absf(where.x)), "E" if where.x >= 0.0 else "W"]
+	var north := roundi(absf(where.y))
+	return "%d°%s, %d° %s" % [north, "" if north == 0 else " N" if where.y > 0.0 else " S", roundi(absf(where.x)), "E" if where.x >= 0.0 else "W"]
 
 
 static func _northing(lat: float) -> float:

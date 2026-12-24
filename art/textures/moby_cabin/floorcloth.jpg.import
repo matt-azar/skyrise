@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d2kd1s7sjhx2w"
-path="res://.godot/imported/floorcloth.jpg-400cc208db2324a40bd16d65a6daa5ea.ctex"
+path.s3tc="res://.godot/imported/floorcloth.jpg-400cc208db2324a40bd16d65a6daa5ea.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/moby_cabin/floorcloth.jpg"
-dest_files=["res://.godot/imported/floorcloth.jpg-400cc208db2324a40bd16d65a6daa5ea.ctex"]
+dest_files=["res://.godot/imported/floorcloth.jpg-400cc208db2324a40bd16d65a6daa5ea.s3tc.ctex"]
 
 [params]
 

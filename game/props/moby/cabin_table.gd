@@ -54,6 +54,7 @@ func _ready() -> void:
 		if _changing:
 			_relay())
 	_show()
+	MobyCabinKit.only_near(self, 11.0)
 
 
 func _listen() -> void:
@@ -202,7 +203,7 @@ func _show() -> void:
 		var left := 1.0 - eaten[i] / float(MOUTHFULS[i])
 		_food[i].visible = laid and left > 0.0
 		_food[i].scale = Vector3.ONE * (0.55 + 0.45 * left) * (1.35 if i > FLASK and i != 6 else 1.0)
-		_bites[i].enabled = _food[i].visible
+		MobyCabinKit.enable(_bites[i], _food[i].visible)
 	_joints[0].visible = sitting == OFFICERS
 	_joints[1].visible = sitting == HARPOONEERS
 

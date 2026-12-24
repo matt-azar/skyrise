@@ -23,7 +23,7 @@ func _ready() -> void:
 		if held != null and held.id == &"moby_musket":
 			Hands.of(player).discard()
 			_back(true))
-	_rack.enabled = false
+	MobyCabinKit.enable(_rack, false)
 	MobyCabinKit.behind_back(self, 4.0, SPOT + Vector3(0, 0.7, 0), func() -> void:
 		# Left lying anywhere, or carried off the floor, it finds its way home.
 		if taken and MobyCabinKit.may_go_home(self, "moby_musket"):
@@ -63,8 +63,8 @@ func _take_down(player: Player) -> void:
 	taken = true
 	_times = 0
 	_gun.hide()
-	_take.enabled = false
-	_rack.enabled = true
+	MobyCabinKit.enable(_take, false)
+	MobyCabinKit.enable(_rack, true)
 	sound("moby_cabin_musket", SPOT + Vector3(0, 0.6, 0), -8.0)
 	Captions.say(self, "“Strange, that I, who have handled so many deadly lances, strange, that I should shake so now.”", 5.5)
 
@@ -72,8 +72,8 @@ func _take_down(player: Player) -> void:
 func _back(heard: bool) -> void:
 	taken = false
 	_gun.show()
-	_take.enabled = true
-	_rack.enabled = false
+	MobyCabinKit.enable(_take, true)
+	MobyCabinKit.enable(_rack, false)
 	if heard:
 		sound("moby_cabin_musket", SPOT + Vector3(0, 0.6, 0), -6.0, 0.94)
 		Captions.say(self, "He “placed the death-tube in its rack, and left the place.” It is the best thing anybody does on this ship.", 5.5)

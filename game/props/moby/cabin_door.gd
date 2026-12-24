@@ -3,6 +3,8 @@ extends Door
 ## “A thin one, with fixed blinds inserted, in place of upper panels.”
 
 var paint := "moby_white_loose"
+## Always opens toward +Z, where a door the other way would block a passage.
+var one_way := false
 
 
 func _ready() -> void:
@@ -12,6 +14,10 @@ func _ready() -> void:
 	for node: Node in _hinge.get_children():
 		if node is MeshInstance3D and node != leaf:
 			node.queue_free()
+
+
+func open(from: Variant = null, instant := false) -> void:
+	super(null if one_way else from, instant)
 
 
 func _louvered() -> Array:

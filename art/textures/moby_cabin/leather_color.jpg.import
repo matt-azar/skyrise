@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bglipr0srkp2j"
-path="res://.godot/imported/leather_color.jpg-0faab4b1bca7dbde9b2881d24dfbaa31.ctex"
+path.s3tc="res://.godot/imported/leather_color.jpg-0faab4b1bca7dbde9b2881d24dfbaa31.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/moby_cabin/leather_color.jpg"
-dest_files=["res://.godot/imported/leather_color.jpg-0faab4b1bca7dbde9b2881d24dfbaa31.ctex"]
+dest_files=["res://.godot/imported/leather_color.jpg-0faab4b1bca7dbde9b2881d24dfbaa31.s3tc.ctex"]
 
 [params]
 

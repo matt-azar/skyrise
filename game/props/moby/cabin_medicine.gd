@@ -31,7 +31,7 @@ func _ready() -> void:
 	for i: int in COLUMNS * 2:
 		var bottle := pivot(_spot(i))
 		part(HotelParts.shared("moby_bottle %d" % (i % 4 if i != 10 else 9), _bottle.bind(i % 4 if i != 10 else 9)), Vector3.ZERO, bottle)
-		var label := words(str(i + 1), 0.021, Vector3(0, 0.045, 0.0262), Color("2a1f18"), "serif_bold", bottle)
+		var label := words(str(i + 1), 0.021, Vector3(0, 0.045, 0.0321), Color("2a1f18"), "serif_bold", bottle)
 		label.visibility_range_end = 4.0
 		_bottles.append(bottle)
 	_station = station("Open the medicine chest", "", Vector3(0.66, 0.3, 0.36), Vector3(0, SHELF + 0.1, 0), Vector3(0, SHELF + 0.36, 0.52), Vector3(0, SHELF + 0.06, 0))
@@ -46,6 +46,7 @@ func _ready() -> void:
 		_choose(chosen))
 	_station.pressed.connect(_press)
 	_choose(1)
+	MobyCabinKit.only_near(self)
 
 
 func _spot(index: int) -> Vector3:
@@ -55,7 +56,7 @@ func _spot(index: int) -> Vector3:
 static func _bottle(kind: int) -> Array:
 	var glass: String = {0: "#3a2a16 r0.12", 1: "#2c4034 r0.12", 2: "#6d7b74 r0.12", 3: "#223346 r0.12", 9: "#a7b0a8 r0.1 a0.45"}[kind]
 	return [HotelParts.lathe([Vector2(0, 0), Vector2(0.027, 0.001), Vector2(0.029, 0.01), Vector2(0.029, 0.075), Vector2(0.024, 0.09), Vector2(0.012, 0.1), Vector2(0.011, 0.118), Vector2(0.016, 0.121), Vector2(0.015, 0.127), Vector2(0, 0.127)], 0, 0, 0, glass),
-		HotelParts.cylinder(0.019, 0.02, 0, 0.12, 0, "#8a6a42 r0.95"), HotelParts.box(0.036, 0.034, 0.014, 0, 0.027, 0.0185, "#ddd0ac r0.9 g0.06", 0.006)]
+		HotelParts.cylinder(0.019, 0.02, 0, 0.12, 0, "#8a6a42 r0.95"), HotelParts.box(0.036, 0.034, 0.014, 0, 0.027, 0.0245, "#ddd0ac r0.9 g0.06", 0.006)]
 
 
 func _ask() -> void:

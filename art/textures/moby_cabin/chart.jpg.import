@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://3qg3kefs3laj"
-path="res://.godot/imported/chart.jpg-f8a5c9f17e3ead808f46f4a933ebf337.ctex"
+path.s3tc="res://.godot/imported/chart.jpg-f8a5c9f17e3ead808f46f4a933ebf337.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/moby_cabin/chart.jpg"
-dest_files=["res://.godot/imported/chart.jpg-f8a5c9f17e3ead808f46f4a933ebf337.ctex"]
+dest_files=["res://.godot/imported/chart.jpg-f8a5c9f17e3ead808f46f4a933ebf337.s3tc.ctex"]
 
 [params]
 

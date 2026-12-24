@@ -23,6 +23,7 @@ func _ready() -> void:
 		rattle()
 		Captions.say(self, "It hardly needed touching."))
 	_listen.call_deferred()
+	MobyCabinKit.only_near(self)
 	set_process(false)
 
 

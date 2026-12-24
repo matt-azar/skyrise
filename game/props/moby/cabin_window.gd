@@ -66,7 +66,7 @@ static func _leaf(lower: bool) -> Array:
 	for i: int in 4: # Frost in the corners of some panes
 		for row: int in 2:
 			if (i * 3 + row * 5 + int(lower)) % 4 < 2:
-				var side := -1.0 if i % 2 == 0 else 1.0
+				var side := -1.0 if i < 2 else 1.0
 				var x := (i - 1.5) * WIDE / 4.0 + side * (WIDE / 8.0 - 0.01)
 				var y := 0.05 + row * high / 2.0
 				parts.append([Shapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(-side * 0.13, 0), Vector2(-side * 0.07, 0.02), Vector2(-side * 0.025, 0.05), Vector2(0, 0.12)]), 0.004, Blocks.material("#c9d3da r0.95 a0.75")), Transform3D(Basis.IDENTITY, Vector3(x, y, -0.008))])

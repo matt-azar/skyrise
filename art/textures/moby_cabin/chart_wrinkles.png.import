@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://hnhuoryucrnb"
-path="res://.godot/imported/chart_wrinkles.png-9f129fcf5c515de6a5909b65774601ab.ctex"
+path.s3tc="res://.godot/imported/chart_wrinkles.png-9f129fcf5c515de6a5909b65774601ab.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/moby_cabin/chart_wrinkles.png"
-dest_files=["res://.godot/imported/chart_wrinkles.png-9f129fcf5c515de6a5909b65774601ab.ctex"]
+dest_files=["res://.godot/imported/chart_wrinkles.png-9f129fcf5c515de6a5909b65774601ab.s3tc.ctex"]
 
 [params]
 

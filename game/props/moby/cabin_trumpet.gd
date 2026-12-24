@@ -24,7 +24,7 @@ func _ready() -> void:
 			Hands.of(player).discard()
 			sound("moby_cabin_brass", HOOK, -8.0, 0.7)
 			_home())
-	_hang.enabled = false
+	MobyCabinKit.enable(_hang, false)
 	MobyCabinKit.behind_back(self, 5.0, HOOK, func() -> void:
 		if _gone and MobyCabinKit.may_go_home(self, "moby_trumpet"):
 			_home())
@@ -49,8 +49,8 @@ func _pick_up(player: Player) -> void:
 	Hands.of(player).take(held)
 	_gone = true
 	_horn.hide()
-	_take.enabled = false
-	_hang.enabled = true
+	MobyCabinKit.enable(_take, false)
+	MobyCabinKit.enable(_hang, true)
 	sound("moby_cabin_brass", HOOK, -10.0, 0.8)
 
 
@@ -71,5 +71,5 @@ func _hail(player: Player) -> void:
 func _home() -> void:
 	_gone = false
 	_horn.show()
-	_take.enabled = true
-	_hang.enabled = false
+	MobyCabinKit.enable(_take, true)
+	MobyCabinKit.enable(_hang, false)

@@ -109,7 +109,7 @@ func test_moby_cabin_quadrant() -> void:
 	await stand_on(1, -9.0, 13.0)
 	quadrant._turn_about()
 	check(quadrant.trampled, "it should be trampled")
-	await stand(quadrant, Vector3(0.6, 0, 1.5))
+	await stand(quadrant, Vector3(-0.3, 0, 0.75))
 	await use(_handle(quadrant, "Look at what"), "the pieces")
 	await stand_on(1, -9.0, 13.0)
 	quadrant._since = MobyCabinQuadrant.WAIT
@@ -125,9 +125,7 @@ func test_moby_cabin_things_to_carry() -> void:
 		await use(_handle(prop, each[1]), each[0])
 		check(Hands.has(prop, each[2]), "%s: not in hand" % each[0])
 		await press(&"use_held")
-		print("DBG ", game.player.global_position, " ", _handle(prop, each[3]).global_position, " ", game.player.target)
 		await use(_handle(prop, each[3]), each[0] + " to put back")
-		print("DBG ", game.player.pitch, " ", game.player.yaw, " ", game.player.global_position)
 		check(Hands.of(game.player).item == null, "%s: still in hand" % each[0])
 		# Put down elsewhere, it comes home, and there is still only one.
 		_handle(prop, each[1]).use(game.player)
@@ -184,7 +182,6 @@ func test_moby_cabin_mess() -> void:
 		await physics_frames(50)
 	var bell := await enter("CabinBell")
 	await stand(bell, Vector3(0.3, 0, 1.0))
-	print("DBG ", game.player.global_position, " ", _handle(bell, "Ring").global_position, " ", game.player.seat)
 	await use(_handle(bell, "Ring"), "the bell")
 	equal(table.sitting, MobyCabinTable.OFFICERS, "nobody lays a table while watched")
 	await _away_and_back(table)
@@ -208,6 +205,7 @@ func test_moby_cabin_bunks_and_dream() -> void:
 			await wait_until(func() -> bool: return bunk._dream != null, 5.0, "the pyramid")
 		await press(&"leave")
 		check(not bunk.asleep and not _station(bunk).in_use(), id + ": should be up again")
+		await physics_frames(50)
 
 
 func test_moby_cabin_pipes_and_medicine() -> void:

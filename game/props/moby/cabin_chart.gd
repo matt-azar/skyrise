@@ -130,6 +130,7 @@ func restore(state: Dictionary) -> void:
 	sheet.pricked = clampi(int(state.get("pricked", 0)), 0, sheet.sightings.size())
 	_ruled.clear()
 	sheet.lines.clear()
+	sheet.month = 6 if stage == MONTHS else 0
 	for kind: String in state.get("ruled", []):
 		_add_line(kind)
 	if stage == DONE:

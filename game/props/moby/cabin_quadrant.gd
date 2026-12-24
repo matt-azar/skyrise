@@ -125,9 +125,9 @@ func restore(state: Dictionary) -> void:
 
 func _show() -> void:
 	_whole.visible = not trampled and not _station.in_use()
-	_station.enabled = not trampled
+	MobyCabinKit.enable(_station, not trampled)
 	_pieces.visible = trampled
-	(_pieces.get_child(1) as Interactable).enabled = trampled
+	MobyCabinKit.enable((_pieces.get_child(1) as Interactable), trampled)
 	_index.rotation.z = deg_to_rad(arm / 2.0 - 15.0)
 
 
