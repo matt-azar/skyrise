@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/white_room/suite_notebook.gd" id="ext_1"]
+
+[node name="WrSuiteNotebook" type="StaticBody3D" unique_id=1709230056]
+script = ExtResource("ext_1")

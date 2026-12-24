@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/white_room/suite_mirror.gd" id="ext_1"]
+
+[node name="WrSuiteMirror" type="StaticBody3D" unique_id=933362242]
+script = ExtResource("ext_1")

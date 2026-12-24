@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://o4iwi2gpvi1c"
-path="res://.godot/imported/horse_statue_01_nor_gl_1k.jpg-957787a31fdb3bec3fbe246f4aa2ba67.ctex"
+path.s3tc="res://.godot/imported/horse_statue_01_nor_gl_1k.jpg-957787a31fdb3bec3fbe246f4aa2ba67.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/horse_statue_01/textures/horse_statue_01_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/horse_statue_01_nor_gl_1k.jpg-957787a31fdb3bec3fbe246f4aa2ba67.ctex"]
+dest_files=["res://.godot/imported/horse_statue_01_nor_gl_1k.jpg-957787a31fdb3bec3fbe246f4aa2ba67.s3tc.ctex"]
 
 [params]
 

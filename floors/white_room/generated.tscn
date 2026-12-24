@@ -22,6 +22,29 @@
 [ext_resource type="PackedScene" path="res://game/props/generated/wr_passage.tscn" id="ext_20"]
 [ext_resource type="PackedScene" path="res://game/props/generated/wr_slab.tscn" id="ext_21"]
 [ext_resource type="PackedScene" path="res://game/props/generated/wr_sofa.tscn" id="ext_22"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_books.tscn" id="ext_23"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_bowl.tscn" id="ext_24"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_bust.tscn" id="ext_25"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_cane.tscn" id="ext_26"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_clock.tscn" id="ext_27"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_desk.tscn" id="ext_28"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_dinner.tscn" id="ext_29"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_horse.tscn" id="ext_30"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_low_table.tscn" id="ext_31"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_medicine.tscn" id="ext_32"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_mirror.tscn" id="ext_33"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_notebook.tscn" id="ext_34"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_painting.tscn" id="ext_35"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_pedestal.tscn" id="ext_36"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_shawl.tscn" id="ext_37"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_slippers.tscn" id="ext_38"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_spectacles.tscn" id="ext_39"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_statue.tscn" id="ext_40"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_vase.tscn" id="ext_41"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_wall_east.tscn" id="ext_42"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_wall_north.tscn" id="ext_43"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_wall_south.tscn" id="ext_44"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_suite_wall_west.tscn" id="ext_45"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(277, 165)
@@ -1580,41 +1603,192 @@ first = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -14)
 waits = true
 
+[node name="WallNorth" parent="Props" unique_id=332550819 instance=ExtResource("ext_43")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.45, 0, 3.3)
+
+[node name="WallSouth" parent="Props" unique_id=338483691 instance=ExtResource("ext_44")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.45, 0, 14.85)
+
+[node name="WallWest" parent="Props" unique_id=661142491 instance=ExtResource("ext_45")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.8, 0, 9.075)
+
+[node name="WallEast" parent="Props" unique_id=660491269 instance=ExtResource("ext_42")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 17.1, 0, 9.075)
+
+[node name="Mirror" parent="Props" unique_id=1036815427 instance=ExtResource("ext_33")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 17.03, 1.7, 8)
+
 [node name="DiningTable" parent="Props" unique_id=986512777 instance=ExtResource("ext_13")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, 6)
 
 [node name="DiningChair" parent="Props" unique_id=966602504 instance=ExtResource("ext_12")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, 5.12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, 5.1)
 
-[node name="ArmchairWest" parent="Props" unique_id=1302406898 instance=ExtResource("ext_9")]
-transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 3.5, 0, 11.9)
+[node name="Dinner" parent="Props" unique_id=684448456 instance=ExtResource("ext_29")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0.74, 6)
+first = 1
 
-[node name="ArmchairEast" parent="Props" unique_id=1301755676 instance=ExtResource("ext_9")]
-transform = Transform3D(-0.1736482, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, -0.1736482, 6.9, 0, 11.9)
+[node name="ConsoleNorth" parent="Props" unique_id=603856230 instance=ExtResource("ext_11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9, 0, 3.53)
+
+[node name="VaseNorthWest" parent="Props" unique_id=1044533605 instance=ExtResource("ext_41")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.46, 0.88, 3.5)
+
+[node name="VaseNorthEast" parent="Props" unique_id=1043882383 instance=ExtResource("ext_41")]
+transform = Transform3D(-0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, -0.64278764, 9.34, 0.88, 3.5)
+
+[node name="PaintingDancers" parent="Props" unique_id=1245606882 instance=ExtResource("ext_35")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9, 2.24, 3.31)
+work = "dancers"
+long = 1.5
 
 [node name="Sofa" parent="Props" unique_id=103716657 instance=ExtResource("ext_22")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.2, 0, 13.75)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.2, 0, 14.2)
+
+[node name="ArmchairWest" parent="Props" unique_id=1302406898 instance=ExtResource("ext_9")]
+transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 3.4, 0, 12.5)
+
+[node name="ArmchairEast" parent="Props" unique_id=1301755676 instance=ExtResource("ext_9")]
+transform = Transform3D(-0.1736482, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, -0.1736482, 7, 0, 12.5)
+
+[node name="LowTable" parent="Props" unique_id=1312770466 instance=ExtResource("ext_31")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 12.75)
+
+[node name="Books" parent="Props" unique_id=1255015622 instance=ExtResource("ext_23")]
+transform = Transform3D(0.99939084, 0, 0.034899496, 0, 1, 0, -0.034899496, 0, 0.99939084, 4.8, 0.44, 12.75)
+
+[node name="Bowl" parent="Props" unique_id=103106300 instance=ExtResource("ext_24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.44, 12.78)
+mouth = 0.12
+tall = 0.2
+
+[node name="Shawl" parent="Props" unique_id=1274909863 instance=ExtResource("ext_37")]
+transform = Transform3D(-0.1736482, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, -0.1736482, 7, 0, 12.5)
+first = 2
+
+[node name="PaintingMusic" parent="Props" unique_id=1034025891 instance=ExtResource("ext_35")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.2, 2.15, 14.84)
+work = "music"
+long = 2.0
+
+[node name="PaintingSeeSaw" parent="Props" unique_id=2125910282 instance=ExtResource("ext_35")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.9, 2.15, 14.84)
+work = "see_saw"
+long = 1.85
+
+[node name="PaintingSwing" parent="Props" unique_id=1041202570 instance=ExtResource("ext_35")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.5, 2.15, 14.84)
+long = 1.85
 
 [node name="NightstandWest" parent="Props" unique_id=143096927 instance=ExtResource("ext_19")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.1, 0, 14.6)
 
 [node name="NightstandEast" parent="Props" unique_id=142445705 instance=ExtResource("ext_19")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.1, 0, 14.6)
+text = "white_room_suite/card"
 
 [node name="LampWest" parent="Props" unique_id=53584085 instance=ExtResource("ext_14")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, 0.64, 14.62)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.03, 0.64, 14.65)
 
 [node name="LampEast" parent="Props" unique_id=52932863 instance=ExtResource("ext_14")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.1, 0.64, 14.62)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.17, 0.64, 14.65)
+
+[node name="Medicine" parent="Props" unique_id=233174118 instance=ExtResource("ext_32")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.24, 0.64, 14.5)
+first = 2
+
+[node name="Slippers" parent="Props" unique_id=1048060442 instance=ExtResource("ext_38")]
+transform = Transform3D(0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.25881907, 11.15, 0, 13.6)
+prompt = "Try on the slippers"
+lines = "They are warm. Somebody was just in them.|They fit. They would have fit anybody."
+size = Vector3(0.3, 0.1, 0.32)
+at = Vector3(0, 0.05, 0)
+noise = "museum_cloth"
+first = 1
+
+[node name="Cane" parent="Props" unique_id=103126687 instance=ExtResource("ext_26")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.6, 0, 14.68)
+first = 2
 
 [node name="NicheWest" parent="Props" unique_id=552799858 instance=ExtResource("ext_18")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.7, 0, 14.85)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.7, 0, 14.84)
 
 [node name="NicheEast" parent="Props" unique_id=552148636 instance=ExtResource("ext_18")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.6, 0, 14.85)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.6, 0, 14.84)
 
-[node name="ConsoleNorth" parent="Props" unique_id=603856230 instance=ExtResource("ext_11")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9, 0, 3.52)
+[node name="StatueWest" parent="Props" unique_id=1046590785 instance=ExtResource("ext_40")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.7, 0.62, 14.67)
+prompt = "Look at the statue"
+lines = "Somebody holy. The label on the back says \"Person, standing.\"|There is another one just like it on the other side of the bed."
+size = Vector3(0.5, 1.5, 0.3)
+at = Vector3(0, 0.8, 0)
+
+[node name="StatueEast" parent="Props" unique_id=1045939563 instance=ExtResource("ext_40")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.6, 0.62, 14.67)
+prompt = "Look at the statue"
+lines = "The same statue again. Even the chips are the same.|They only had one to go by."
+size = Vector3(0.5, 1.5, 0.3)
+at = Vector3(0, 0.8, 0)
+
+[node name="ConsoleWest" parent="Props" unique_id=1645492798 instance=ExtResource("ext_11")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.03, 0, 5.6)
+
+[node name="Horse" parent="Props" unique_id=1262134665 instance=ExtResource("ext_30")]
+transform = Transform3D(-0.42261833, 0, 0.90630776, 0, 1, 0, -0.90630776, 0, -0.42261833, 2.03, 0.88, 5.6)
+prompt = "Look at the horse"
+lines = "A horse. They have been told it is a kind of chair."
+size = Vector3(0.3, 0.38, 0.22)
+at = Vector3(0, 0.19, 0)
+
+[node name="PaintingVineyard" parent="Props" unique_id=380546692 instance=ExtResource("ext_35")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.81, 2.26, 5.6)
+work = "vineyard"
+long = 1.75
+
+[node name="Pedestal" parent="Props" unique_id=1382810682 instance=ExtResource("ext_36")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 0, 11.05)
+
+[node name="Bust" parent="Props" unique_id=103112710 instance=ExtResource("ext_25")]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 2.15, 1.06, 11.05)
+prompt = "Look at the bust"
+lines = "Marble, and quite cold. It is the only face in the room.|It has the look of somebody waiting to be told who they are."
+size = Vector3(0.34, 0.6, 0.34)
+at = Vector3(0, 0.3, 0)
+
+[node name="ConsoleEast" parent="Props" unique_id=1644841576 instance=ExtResource("ext_11")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.87, 0, 12.3)
+
+[node name="Clock" parent="Props" unique_id=1256093460 instance=ExtResource("ext_27")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.87, 0.88, 12.3)
+
+[node name="PaintingDeclaration" parent="Props" unique_id=309213064 instance=ExtResource("ext_35")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 17.09, 2.26, 12.3)
+work = "declaration"
+long = 1.65
+
+[node name="Desk" parent="Props" unique_id=103167151 instance=ExtResource("ext_28")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, 0, 3.68)
+
+[node name="DeskChair" parent="Props" unique_id=928290262 instance=ExtResource("ext_12")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.6, 0, 4.42)
+
+[node name="DeskLamp" parent="Props" unique_id=1655327769 instance=ExtResource("ext_14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.12, 0.76, 3.52)
+
+[node name="Notebook" parent="Props" unique_id=553115177 instance=ExtResource("ext_34")]
+transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9945219, 15.58, 0.762, 3.78)
+
+[node name="Directory" parent="Props" unique_id=262969917 instance=ExtResource("ext_23")]
+transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, 16.02, 0.762, 3.8)
+texts = "directory"
+
+[node name="Spectacles" parent="Props" unique_id=2118279631 instance=ExtResource("ext_39")]
+transform = Transform3D(0.9135454, 0, 0.40673664, 0, 1, 0, -0.40673664, 0, 0.9135454, 15.38, 0.764, 3.82)
+prompt = "Try on the spectacles"
+lines = "Everything close comes closer.|They are your prescription. You don't have a prescription."
+size = Vector3(0.16, 0.06, 0.14)
+at = Vector3(0, 0.03, 0)
+first = 1
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/marble_bust_01/marble_bust_01.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/white_room/suite_remark.gd" id="ext_2"]
+
+[node name="WrSuiteBust" type="StaticBody3D" unique_id=1534673477]
+script = ExtResource("ext_2")
+
+[node name="MarbleBust010" parent="." unique_id=2016368612 instance=ExtResource("ext_1")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0, 0)
