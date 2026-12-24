@@ -36,7 +36,7 @@ func _ready() -> void:
 		box(Vector3(0.004, 0.1, 0.004), Vector3(-0.27 + 0.09 * i, -0.04, 0.166), "#34322f r0.6 m0.6", _box)
 	RomeHeavensKit.merge(_box)
 	_sound = loop("loop_rome_heavens_rain", AXLE, -8.0, 20.0)
-	_handle = handle("", Vector3(1.9, 0.6, 0.5), AXLE, func(_player: Player) -> void: work(not running))
+	_handle = handle("", Vector3(1.9, 0.6, 0.76), AXLE, func(_player: Player) -> void: work(not running))
 	remember()
 	_show()
 	set_process(false)

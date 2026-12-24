@@ -35,7 +35,7 @@ func _ready() -> void:
 	box(Vector3(0.018, 0.3, 0.012), Vector3(0, 0.12, 0), "#8a2a20 r0.6", _pointer)
 	ball(0.028, Vector3.ZERO, "#b8923f r0.35 m0.9", _pointer)
 	_sound = loop("loop_rome_heavens_winch", Vector3(0, 1, 0), -7.0)
-	_station = station("Turn the cloud windlass", "A and D wind the weather     Esc lets go", Vector3(1.0, 1.1, 0.5), Vector3(0, 1.1, 0.35), Vector3(0.1, 1.72, 1.6), Vector3(-0.35, 2.32, -1.2))
+	_station = station("Turn the cloud windlass", "A and D wind the weather     Esc lets go", Vector3(1.0, 1.1, 0.5), Vector3(0, 1.1, 0.35), Vector3(0.55, 1.78, 1.75), Vector3(-0.75, 2.4, -1.2))
 	_station.field_of_view = 80.0
 	_rome = Rome.of(self)
 	if _rome != null:

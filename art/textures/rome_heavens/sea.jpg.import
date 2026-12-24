@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6jtbtue6w42u"
-path="res://.godot/imported/sea.jpg-224193125d58cbfaac464e1f6ca117f9.ctex"
+path.s3tc="res://.godot/imported/sea.jpg-224193125d58cbfaac464e1f6ca117f9.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/rome_heavens/sea.jpg"
-dest_files=["res://.godot/imported/sea.jpg-224193125d58cbfaac464e1f6ca117f9.ctex"]
+dest_files=["res://.godot/imported/sea.jpg-224193125d58cbfaac464e1f6ca117f9.s3tc.ctex"]
 
 [params]
 

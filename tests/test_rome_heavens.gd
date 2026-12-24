@@ -12,6 +12,7 @@ func find(prop: Node, prompt: String) -> Interactable:
 
 ## Stands in front of a prop and uses one of its parts.
 func reach(prop: Node3D, from: Vector3, prompt: String) -> void:
+	await seconds(0.6) # The eyes take a moment to come back from a station.
 	await stand(prop, from)
 	await use(find(prop, prompt), prompt)
 
@@ -108,9 +109,9 @@ func test_machines_work_by_hand() -> void:
 
 func test_shot_rolls_the_whole_run_and_comes_back_up() -> void:
 	var run := await enter("HeavensRun", 34) as RomeHeavensRun
+	rome().set_storm(0.0) # Lightning lets shot go by itself.
 	equal(run.waiting(), 5, "shot in the rack")
-	game.player.place(Vector3(0.25, 12.02, 12.5))
-	await physics_frames(3)
+	await stand(run, Vector3(0.25, 0, 4.5))
 	await use(find(run, "Let go a cannonball"), "the rope")
 	equal(run.rolling(), 1, "shot rolling")
 	await wait_until(func() -> bool: return run.rolling() == 0, 40.0, "the shot to land")
@@ -179,7 +180,7 @@ func test_hoist_goes_up_among_the_stars() -> void:
 	var hoist := await enter("HeavensHoist", 34) as RomeHeavensHoist
 	await reach(hoist, Vector3(0, 0, 1.3), "Sit where the gods sit")
 	await wait_until(func() -> bool: return hoist.height() >= 1.0, 10.0, "the top")
-	check(game.player.camera.global_position.y > 12.0 + RomeHeavens.RIM, "the eyes are under the hoop")
+	check(game.player.camera.global_position.y > hoist.global_position.y + RomeHeavens.RIM, "the eyes are under the hoop")
 	await press(&"fire")
 	await wait_until(func() -> bool: return hoist.height() <= 0.0, 10.0, "the floor")
 	await press(&"leave")

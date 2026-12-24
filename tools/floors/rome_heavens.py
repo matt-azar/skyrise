@@ -212,8 +212,8 @@ def hills():
     for i, (seed, base, tall, z, color) in enumerate(((0.4, 0.2, 0.22, 0.02, "#4c4a63 r0.95"), (2.1, 0.12, 0.2, 0.09, "#3c4a44 r0.95"), (4.0, 0.05, 0.16, 0.16, "#2f3a2c r0.95"))):
         parts.append(prism(row(seed, base, tall), 0.012, 0, 0.96, z, color))
     for x in (0.55, 0.68, 0.81): # The Capitol, directly here.
-        parts.append(b(0.02, 0.09, 0.01, x, 1.27, 0.075, "#cfc6b2 r0.8"))
-    parts += [b(0.36, 0.02, 0.012, 0.68, 1.36, 0.075, "#cfc6b2 r0.8"), prism([[-0.19, 0], [0.19, 0], [0, 0.07]], 0.012, 0.68, 1.38, 0.075, "#cfc6b2 r0.8")]
+        parts.append(b(0.02, 0.09, 0.01, x, 1.19, 0.075, "#cfc6b2 r0.8"))
+    parts += [b(0.36, 0.02, 0.012, 0.68, 1.28, 0.075, "#cfc6b2 r0.8"), prism([[-0.19, 0], [0.19, 0], [0, 0.07]], 0.012, 0.68, 1.3, 0.075, "#cfc6b2 r0.8")]
     return parts
 
 
@@ -384,7 +384,7 @@ PROPS = {
 
 def place():
     cx, cz = DOME
-    lamps = [(-3.2, 7.6, 2.9), (3.2, 7.4, 2.9), (0, 12.6, 3.0), (-5.0, 11.8, 2.8), (4.7, 11.5, 2.8), (-9.6, 4.6, 2.9), (-16.2, 9.6, 2.6), (-18.4, 12.6, 2.3), (-10.8, 11.0, 2.9), (-18.2, 0.6, 2.8), (-13.2, -1.7, 2.7), (-10.6, -1.2, 2.7)]
+    lamps = [(6.2, 3.6, 2.7), (-5.8, 3.4, 2.7), (-3.2, 7.6, 2.9), (3.2, 7.4, 2.9), (0, 12.6, 3.0), (-5.0, 11.8, 2.8), (4.7, 11.5, 2.8), (-9.6, 4.6, 2.9), (-16.2, 9.6, 2.6), (-18.4, 12.6, 2.3), (-10.8, 11.0, 2.9), (-18.2, 0.6, 2.8), (-13.2, -1.7, 2.7), (-10.6, -1.2, 2.7)]
     props = [
         P("heavens_dome", "rome_heavens_dome", cx, cz), P("heavens_lantern", "rome_heavens_lantern", cx, cz), P("heavens_winch", "rome_heavens_winch", -10.4, -2.4), P("heavens_moon_box", "rome_heavens_moon_box", -15.9, -2.5), P("heavens_comet", "rome_heavens_comet", -13.2, -2.6), P("heavens_hoist", "rome_heavens_hoist", -17.3, -6.2, 180),
         P("heavens_run", "rome_heavens_run", 0, 8), P("heavens_desk", "rome_heavens_desk", 0, 7.2, 180), P("heavens_wind", "rome_heavens_wind", 3.9, 9.7, 180), P("heavens_rain", "rome_heavens_rain", 2.2, 12.4, 180), P("heavens_sheet", "rome_heavens_sheet", -2.3, 12.3, 180), P("heavens_lightning", "rome_heavens_lightning", -4.3, 10.6, 180),
