@@ -3841,6 +3841,77 @@ art/music/jazz_back/stomp.ogg,"New Orleans Stomp, Columbia 13003-D, 1923, trimme
 art/music/jazz_back/careless.ogg,"Careless Love Blues, Columbia, 1925, trimmed and made mono",https://archive.org/details/bessie-smith-careless-love-blues,Bessie Smith,"Public domain in the US (recording published 1925, before 1926)"
 art/voices/jazz_back/,"Little Hatch and the band room's telephone, made by tools/audio/voices.py with Kokoro-82M (Apache 2.0)",https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
 art/textures/jazz_back/slate.jpg,"The band room's blackboard, drawn by tools/jazz_club/back.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_alley/bill_hansel.webp,"Hansel and Gretel, WPA poster, 1936-1943; cropped by tools/jazz_club/alley_bills.py",https://www.loc.gov/pictures/resource/cph.3f05148/,Works Progress Administration artists,No known restrictions on publication (Library of Congress)
+art/textures/jazz_alley/bill_devil.webp,"The Devil Passes, WPA poster, 1936-1943; cropped by tools/jazz_club/alley_bills.py",https://www.loc.gov/pictures/resource/cph.3f05154/,Works Progress Administration artists,No known restrictions on publication (Library of Congress)
+art/textures/jazz_alley/bill_swing.webp,"Swing Parade, WPA poster, 1936-1943; cropped by tools/jazz_club/alley_bills.py",https://www.loc.gov/pictures/resource/cph.3f05160/,Works Progress Administration artists,No known restrictions on publication (Library of Congress)
+art/textures/jazz_alley/bill_amateur.webp,"Amateur Contest, WPA poster, 1936-1943; cropped by tools/jazz_club/alley_bills.py",https://www.loc.gov/pictures/resource/cph.3f05190/,Works Progress Administration artists,No known restrictions on publication (Library of Congress)
+art/textures/jazz_alley/bill_varsity.webp,"Southside Varsity Band Concert, WPA poster, 1936-1943; cropped by tools/jazz_club/alley_bills.py",https://www.loc.gov/pictures/resource/cph.3f05310/,Works Progress Administration artists,No known restrictions on publication (Library of Congress)
+art/textures/jazz_alley/bill_unusual.webp,"W.P.A. Concerts of Unusual Music, WPA poster, 1936-1943; cropped by tools/jazz_club/alley_bills.py",https://www.loc.gov/pictures/resource/cph.3f05340/,Works Progress Administration artists,No known restrictions on publication (Library of Congress)
+art/textures/jazz_alley/bill_native.webp,"Native Ground, WPA poster, 1936-1943; cropped by tools/jazz_club/alley_bills.py",https://www.loc.gov/pictures/resource/cph.3f05370/,Works Progress Administration artists,No known restrictions on publication (Library of Congress)
+art/textures/jazz_alley/bill_roof.webp,"8 Roof Garden Concerts, WPA poster, 1936-1943; cropped by tools/jazz_club/alley_bills.py",https://www.loc.gov/pictures/resource/cph.3f05394/,Works Progress Administration artists,No known restrictions on publication (Library of Congress)
+art/textures/jazz_alley/bill_lessons.webp,"Free Music Instruction, WPA poster, 1936-1943; cropped by tools/jazz_club/alley_bills.py",https://www.loc.gov/pictures/resource/cph.3f05406/,Works Progress Administration artists,No known restrictions on publication (Library of Congress)
+art/textures/jazz_alley/bill_frolic.webp,"Vaudeville Frolic, WPA poster, 1936-1943; cropped by tools/jazz_club/alley_bills.py",https://www.loc.gov/pictures/resource/cph.3f05466/,Works Progress Administration artists,No known restrictions on publication (Library of Congress)
+art/textures/jazz_alley/bill_carmen.webp,"Carmen, WPA poster, 1936-1943; cropped by tools/jazz_club/alley_bills.py",https://www.loc.gov/pictures/resource/cph.3f05502/,Works Progress Administration artists,No known restrictions on publication (Library of Congress)
+art/textures/jazz_alley/bill_puppets.webp,"Gala Puppet Circus, WPA poster, 1936-1943; cropped by tools/jazz_club/alley_bills.py",https://www.loc.gov/pictures/resource/cph.3f05526/,Works Progress Administration artists,No known restrictions on publication (Library of Congress)
+art/textures/jazz_alley/bill_soldier.webp,"The Chocolate Soldier, WPA poster, 1936-1943; cropped by tools/jazz_club/alley_bills.py",https://www.loc.gov/pictures/resource/cph.3f05616/,Works Progress Administration artists,No known restrictions on publication (Library of Congress)
+art/textures/jazz_alley/bill_contest.webp,"Senior Amateur Music Contest, WPA poster, 1936-1943; cropped by tools/jazz_club/alley_bills.py",https://www.loc.gov/pictures/resource/cph.3f05634/,Works Progress Administration artists,No known restrictions on publication (Library of Congress)
+art/textures/jazz_alley/on_wet.png,"The neon sign as puddles show it, drawn by tools/jazz_club/alley_art.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_alley/skyline.webp,"A painted flat of rooftops, drawn by tools/jazz_club/alley_art.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_alley/on_bricks.webp,"A painted advertisement for an invented brand, drawn by tools/jazz_club/alley_art.py",Made for Skyrise,Skyrise,Own work
+art/models/jazz_alley_cat/,"A cat, modeled by tools/jazz_club/alley_cat.py",Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_bell.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_bike_bell.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_bite.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_chirrup.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_cornet_55.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_cornet_59.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_cornet_63.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_cornet_67.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_cornet_71.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_cornet_75.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_cornet_79.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_dies.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_knock.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_ladder.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_lid.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_lid_on.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_mew.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_penny.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_penny_spin.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_penny_wall.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_pulley.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_rung.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_slot.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_strike.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_tap.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_tear.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_alley_tin.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_office_bolt.ogg,Made by tools/audio/jazz_office.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_office_buzz.ogg,Made by tools/audio/jazz_office.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_office_click.ogg,Made by tools/audio/jazz_office.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_office_door.ogg,Made by tools/audio/jazz_office.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_office_hear_alley.ogg,Made by tools/audio/jazz_office.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_office_hear_bar.ogg,Made by tools/audio/jazz_office.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_office_hear_cellar.ogg,Made by tools/audio/jazz_office.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_office_hear_kitchen.ogg,Made by tools/audio/jazz_office.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_office_hear_shop.ogg,Made by tools/audio/jazz_office.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_office_hear_stage.ogg,Made by tools/audio/jazz_office.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_office_key.ogg,Made by tools/audio/jazz_office.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_office_scope.ogg,Made by tools/audio/jazz_office.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_office_springs.ogg,Made by tools/audio/jazz_office.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_office_total.ogg,Made by tools/audio/jazz_office.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_office_tumbler.ogg,Made by tools/audio/jazz_office.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_alley_door_canary.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_alley_door_perdita.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_alley_door_stair.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_alley_drip.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_alley_freewheel.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_alley_lap.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_alley_neon.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_alley_perk.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_alley_rain.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_alley_steam.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_office_fan.ogg,Made by tools/audio/jazz_office.py,Made for Skyrise,Skyrise,Own work
 art/textures/mall_magic_posters.jpg (vintage poster kellar),"Kellar and his servants, 1894","https://commons.wikimedia.org/wiki/File:Flickr_-_%E2%80%A6trialsanderrors_-_Kellar_and_his_servants,_magician_poster,_ca._1894.jpg",Strobridge Litho. Co.,Public domain
 art/textures/mall_magic_posters.jpg (vintage poster thurston),"Thurston the Great Magician, 1915","https://commons.wikimedia.org/wiki/File:Flickr_-_%E2%80%A6trialsanderrors_-_Thurston_the_great_magician,_the_wonder_show_of_the_universe,_performing_arts_poster,_1915.jpg",Strobridge Litho. Co.,Public domain
 art/textures/mall_magic_posters.jpg (vintage poster alexander),"Alexander, Crystal Seer, 1910","https://commons.wikimedia.org/wiki/File:1910_poster_Alexander,_Crystal_Seer,_Sees_Your_Life_from_the_Cradle_to_the_Grave_-_LCCN2014636876_(cropped).jpg",Unknown artist,Public domain
