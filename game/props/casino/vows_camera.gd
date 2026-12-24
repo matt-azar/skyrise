@@ -64,7 +64,7 @@ func shoot() -> void:
 			layer.show()
 	picture = _develop(picture)
 	var about := notes(self)
-	var service := CasinoVowsService.of(self)
+	var service: CasinoVowsService = CasinoVowsService.of(self)
 	var pair: Array[String] = ["The Groom", "The Bride"]
 	if service != null:
 		pair = service.couple()

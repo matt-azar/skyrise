@@ -135,7 +135,7 @@ static func name_of(number: int) -> String:
 # The layout
 
 func _spot(at: Vector2, numbers: Array[int], label := "") -> void:
-	var names := numbers.map(func(n: int) -> String: return CasinoPitRoulette.name_of(n))
+	var names := numbers.map(func(n: int) -> String: return name_of(n))
 	spots[label if not label.is_empty() else "-".join(names)] = {"at": at, "wins": numbers, "pays": 36 / numbers.size() - 1}
 
 

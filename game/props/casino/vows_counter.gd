@@ -41,7 +41,7 @@ func _ready() -> void:
 	_build_choices()
 	when_restored(_show)
 	FloorManager.when_complete(func() -> void:
-		var service := CasinoVowsService.of(self)
+		var service: CasinoVowsService = CasinoVowsService.of(self)
 		if service != null:
 			service.changed.connect(_show))
 
@@ -266,11 +266,11 @@ func pick(what: String, i: int, says := "") -> void:
 		Captions.say(self, says, 4.0)
 	if what == "music":
 		var organ := CasinoVowsOrgan.of(self)
-		var service := CasinoVowsService.of(self)
+		var service: CasinoVowsService = CasinoVowsService.of(self)
 		if organ != null and organ.bench.player == null and service != null and not service.is_running:
 			organ.play(i, 7.0) # A taste of it.
 	_show()
-	var altar := CasinoVowsService.of(self)
+	var altar: CasinoVowsService = CasinoVowsService.of(self)
 	if altar != null:
 		altar.refresh()
 

@@ -47,8 +47,8 @@ var _time := 0.0
 var _you := false
 
 
-static func of(node: Node) -> CasinoVowsService:
-	return node.get_tree().get_first_node_in_group(GROUP) as CasinoVowsService if node.is_inside_tree() else null
+static func of(node: Node) -> Node: # Naming this class here makes Godot leak scripts at exit.
+	return node.get_tree().get_first_node_in_group(GROUP) if node.is_inside_tree() else null
 
 
 func _ready() -> void:

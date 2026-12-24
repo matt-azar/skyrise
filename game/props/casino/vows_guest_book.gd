@@ -37,7 +37,7 @@ func _ready() -> void:
 		_show())
 	when_restored(func() -> void:
 		_show()
-		var service := CasinoVowsService.of(self)
+		var service: CasinoVowsService = CasinoVowsService.of(self)
 		if service != null and not service.changed.is_connected(_show):
 			service.changed.connect(_show))
 

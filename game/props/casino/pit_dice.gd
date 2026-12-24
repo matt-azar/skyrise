@@ -66,7 +66,7 @@ static func pair(kind: String) -> Held:
 	var dice: Array[MeshInstance3D] = []
 	for i: int in 2:
 		var die := MeshInstance3D.new()
-		die.mesh = CasinoPitDice.mesh(kind)
+		die.mesh = mesh(kind)
 		die.position = Vector3(-0.018 + i * 0.037, SIZE / 2.0, 0.004 * i)
 		die.basis = showing(3 + i) * Basis.from_euler(Vector3(0.25, 0.5 + i, 0))
 		held.add_child(die)
