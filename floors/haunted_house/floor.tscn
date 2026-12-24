@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" path="res://floors/haunted_house/generated.tscn" id="1"]
 [ext_resource type="Script" path="res://game/props/haunted/haunted_house.gd" id="2"]
+[ext_resource type="Script" path="res://game/props/haunted/haunted_director.gd" id="3"]
+[ext_resource type="Script" path="res://game/props/haunted/haunted_wake.gd" id="4"]
 
 [node name="HauntedHouse" type="Node3D"]
 
@@ -9,3 +11,9 @@
 
 [node name="House" type="Node" parent="."]
 script = ExtResource("2")
+
+[node name="Hauntings" type="Node3D" parent="."]
+script = ExtResource("3")
+
+[node name="Wake" type="Node3D" parent="."]
+script = ExtResource("4")

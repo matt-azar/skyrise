@@ -3,8 +3,8 @@ extends Node
 ## Keeps something out of sight until the spirit lantern shines near it:
 ## writing on a wall, a hidden handle, a ghost. Add with HauntedVeil.over(node).
 ##
-## Meshes and Label3Ds under the node fade in and out. Interactables under it
-## only work while it can be seen.
+## Meshes, Label3Ds and ghosts under the node fade in and out, and lights go on and
+## off. Interactables under it only work while it can be seen.
 
 ## The first time it is fully seen since the floor loaded.
 signal seen
@@ -34,9 +34,13 @@ static func over(node: Node3D, reach := REACH) -> HauntedVeil:
 
 
 func _ready() -> void:
-	_parts = _over.find_children("*", "GeometryInstance3D", true, false) + _over.find_children("*", "Interactable", true, false)
+	_parts = _over.find_children("*", "GeometryInstance3D", true, false) + _over.find_children("*", "Interactable", true, false) \
+			+ _over.find_children("*", "Light3D", true, false)
 	if _over is GeometryInstance3D:
 		_parts.append(_over)
+	for i: int in _parts.size(): # A ghost fades as one.
+		if _parts[i].get_parent() is HauntedGhost:
+			_parts[i] = _parts[i].get_parent()
 	_show(0.0)
 
 
@@ -55,11 +59,16 @@ func _show(now: float) -> void:
 	for part: Node in _parts:
 		if not is_instance_valid(part):
 			continue
-		if part is Interactable:
+		if part is HauntedGhost:
+			(part as HauntedGhost).revealed = now
+		elif part is Light3D:
+			(part as Light3D).visible = now > 0.3
+		elif part is Interactable:
 			(part as Interactable).enabled = now > 0.5
 			(part as Interactable).collision_layer = Interactable.LAYER if now > 0.5 else 0
 		elif part is Label3D:
 			(part as Label3D).modulate.a = now
+			(part as Label3D).outline_modulate.a = now
 			(part as Label3D).visible = now > 0.01
 		else:
 			(part as GeometryInstance3D).transparency = 1.0 - now

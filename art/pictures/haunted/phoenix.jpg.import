@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ntajutqkdhqx"
-path="res://.godot/imported/phoenix.jpg-02bf06231aec5196ab810a1f59fb4d20.ctex"
+path.s3tc="res://.godot/imported/phoenix.jpg-02bf06231aec5196ab810a1f59fb4d20.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/phoenix.jpg"
-dest_files=["res://.godot/imported/phoenix.jpg-02bf06231aec5196ab810a1f59fb4d20.ctex"]
+dest_files=["res://.godot/imported/phoenix.jpg-02bf06231aec5196ab810a1f59fb4d20.s3tc.ctex"]
 
 [params]
 

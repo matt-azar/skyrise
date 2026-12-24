@@ -44,6 +44,12 @@ var warmth := 0.0:
 		warmth = value
 		_tell_color()
 
+## What a HauntedVeil lets through, from 0 to 1.
+var revealed := 1.0:
+	set(value):
+		revealed = value
+		_show(presence)
+
 var _figure: MeshInstance3D
 var _materials: Array[ShaderMaterial] = []
 var _tween: Tween
@@ -168,11 +174,11 @@ func _to(strength: float, seconds: float, done: Signal) -> void:
 
 func _show(now: float) -> void:
 	presence = now
-	visible = now > 0.005
+	visible = now * revealed > 0.005
 	set_process(visible)
 	if not visible:
 		_was = Vector3.INF
-	_tell(&"presence", now)
+	_tell(&"presence", now * revealed)
 
 
 func _shape() -> String:

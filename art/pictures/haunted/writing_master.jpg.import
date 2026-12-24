@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7j0hmt1vmxxo"
-path="res://.godot/imported/writing_master.jpg-fd39afe75a16d79d251ef740d65aed51.ctex"
+path.s3tc="res://.godot/imported/writing_master.jpg-fd39afe75a16d79d251ef740d65aed51.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/writing_master.jpg"
-dest_files=["res://.godot/imported/writing_master.jpg-fd39afe75a16d79d251ef740d65aed51.ctex"]
+dest_files=["res://.godot/imported/writing_master.jpg-fd39afe75a16d79d251ef740d65aed51.s3tc.ctex"]
 
 [params]
 

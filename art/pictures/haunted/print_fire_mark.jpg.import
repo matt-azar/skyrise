@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b4qj4crk3sw3u"
-path="res://.godot/imported/print_fire_mark.jpg-521e51084186fc95d06fdacbc46dcc6d.ctex"
+path.s3tc="res://.godot/imported/print_fire_mark.jpg-521e51084186fc95d06fdacbc46dcc6d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/print_fire_mark.jpg"
-dest_files=["res://.godot/imported/print_fire_mark.jpg-521e51084186fc95d06fdacbc46dcc6d.ctex"]
+dest_files=["res://.godot/imported/print_fire_mark.jpg-521e51084186fc95d06fdacbc46dcc6d.s3tc.ctex"]
 
 [params]
 

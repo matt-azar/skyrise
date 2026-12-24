@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqhj71ak7mncn"
-path="res://.godot/imported/cameron_julia.jpg-86f5abd95f27554a3c55c3794c69e242.ctex"
+path.s3tc="res://.godot/imported/cameron_julia.jpg-86f5abd95f27554a3c55c3794c69e242.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/cameron_julia.jpg"
-dest_files=["res://.godot/imported/cameron_julia.jpg-86f5abd95f27554a3c55c3794c69e242.ctex"]
+dest_files=["res://.godot/imported/cameron_julia.jpg-86f5abd95f27554a3c55c3794c69e242.s3tc.ctex"]
 
 [params]
 

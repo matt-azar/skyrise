@@ -1346,3 +1346,33 @@ art/pictures/haunted/print_finch.jpg,"A photographer's card, drawn by tools/asse
 art/pictures/haunted/print_block.jpg,"Map of the block, corrected in red, drawn by tools/assets/haunted_prints.py",Made for Skyrise,Skyrise,Own work
 art/pictures/haunted/print_fire_mark.jpg,"Fire mark of the Salamander Assurance Company, drawn by tools/assets/haunted_prints.py",Made for Skyrise,Skyrise,Own work
 art/models/haunted_ghosts/*.glb,The Merrow House's ghosts sculpted by tools/assets/haunted_ghosts.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_bounce.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_breath.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_far_note_0.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_far_note_1.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_far_note_2.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_groan_0.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_groan_1.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_groan_2.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_hum.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_knock_one.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_knock_three.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_laugh.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_step_0.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_step_1.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_step_2.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_step_3.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_waltz.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_whisper_bedroom.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_whisper_chapel.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_whisper_goodnight.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_whisper_kitchen.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_whisper_laboratory.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_whisper_music.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_whisper_nursery.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_whisper_stay.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_whisper_studio.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_cellar.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_rafters.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_shaft.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_still.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work

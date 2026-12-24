@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://wty0a3nb6csl"
-path="res://.godot/imported/curfew.jpg-5ff585f1cce1cad43acd68a6ffb9f262.ctex"
+path.s3tc="res://.godot/imported/curfew.jpg-5ff585f1cce1cad43acd68a6ffb9f262.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/curfew.jpg"
-dest_files=["res://.godot/imported/curfew.jpg-5ff585f1cce1cad43acd68a6ffb9f262.ctex"]
+dest_files=["res://.godot/imported/curfew.jpg-5ff585f1cce1cad43acd68a6ffb9f262.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://coq0onxi01ltb"
-path="res://.godot/imported/pronoia.jpg-08caeac1d2e5800d9a9a19d0f3863362.ctex"
+path.s3tc="res://.godot/imported/pronoia.jpg-08caeac1d2e5800d9a9a19d0f3863362.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/pronoia.jpg"
-dest_files=["res://.godot/imported/pronoia.jpg-08caeac1d2e5800d9a9a19d0f3863362.ctex"]
+dest_files=["res://.godot/imported/pronoia.jpg-08caeac1d2e5800d9a9a19d0f3863362.s3tc.ctex"]
 
 [params]
 

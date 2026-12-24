@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bs6dsixq06rrm"
-path="res://.godot/imported/breyer.jpg-51338eafe1b4bb917ff7b61ee33f8b29.ctex"
+path.s3tc="res://.godot/imported/breyer.jpg-51338eafe1b4bb917ff7b61ee33f8b29.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/breyer.jpg"
-dest_files=["res://.godot/imported/breyer.jpg-51338eafe1b4bb917ff7b61ee33f8b29.ctex"]
+dest_files=["res://.godot/imported/breyer.jpg-51338eafe1b4bb917ff7b61ee33f8b29.s3tc.ctex"]
 
 [params]
 

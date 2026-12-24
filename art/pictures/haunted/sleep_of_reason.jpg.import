@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c11w3ikc46soe"
-path="res://.godot/imported/sleep_of_reason.jpg-e9633c7df0176ced7b333b628b9cb46e.ctex"
+path.s3tc="res://.godot/imported/sleep_of_reason.jpg-e9633c7df0176ced7b333b628b9cb46e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/sleep_of_reason.jpg"
-dest_files=["res://.godot/imported/sleep_of_reason.jpg-e9633c7df0176ced7b333b628b9cb46e.ctex"]
+dest_files=["res://.godot/imported/sleep_of_reason.jpg-e9633c7df0176ced7b333b628b9cb46e.s3tc.ctex"]
 
 [params]
 

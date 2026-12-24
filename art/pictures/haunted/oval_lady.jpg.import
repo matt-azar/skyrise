@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c0wm7st1cktjw"
-path="res://.godot/imported/oval_lady.jpg-eb71ef162487cae84ec0e913ab95f7ac.ctex"
+path.s3tc="res://.godot/imported/oval_lady.jpg-eb71ef162487cae84ec0e913ab95f7ac.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/oval_lady.jpg"
-dest_files=["res://.godot/imported/oval_lady.jpg-eb71ef162487cae84ec0e913ab95f7ac.ctex"]
+dest_files=["res://.godot/imported/oval_lady.jpg-eb71ef162487cae84ec0e913ab95f7ac.s3tc.ctex"]
 
 [params]
 

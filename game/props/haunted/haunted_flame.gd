@@ -25,7 +25,13 @@ var _fire: MeshInstance3D
 var _halo: MeshInstance3D
 var _lamp: OmniLight3D
 var _energy := 0.0
-var _strength := 1.0
+var _strength := 1.0:
+	set(value):
+		_strength = value
+		if _fire != null:
+			_fire.set_instance_shader_parameter(&"strength", value)
+			_halo.transparency = clampf(1.0 - value, 0.0, 1.0)
+			_halo.scale = Vector3.ONE * maxf(value, 0.3)
 var _own := randf() * 100.0
 var _tween: Tween
 
@@ -42,7 +48,7 @@ static func add_to(parent: Node3D, at: Vector3, size := 1.0, energy := 0.0, reac
 
 ## Dips, and recovers after some seconds.
 func gutter(seconds := 1.4) -> void:
-	if not lit:
+	if not lit or not is_inside_tree():
 		return
 	if _tween != null:
 		_tween.kill()
@@ -52,16 +58,29 @@ func gutter(seconds := 1.4) -> void:
 	_tween.tween_property(self, ^"_strength", 1.0, seconds * 0.5).set_trans(Tween.TRANS_BOUNCE)
 
 
+## Stands tall and bright for some seconds, then settles.
+func flare(seconds := 4.0, height := 1.7) -> void:
+	if not lit or not is_inside_tree():
+		return
+	if _tween != null:
+		_tween.kill()
+	_tween = create_tween().set_trans(Tween.TRANS_SINE)
+	_tween.tween_property(self, ^"_strength", height, 0.7).set_ease(Tween.EASE_OUT)
+	_tween.tween_interval(maxf(seconds - 2.2, 0.1))
+	_tween.tween_property(self, ^"_strength", 1.0, 1.5)
+
+
 func _enter_tree() -> void:
 	add_to_group(HauntedHouse.FLAMES)
 
 
+func _ready() -> void:
+	set_process(_lamp != null)
+
+
+## Only flames with a real light need this.
 func _process(_delta: float) -> void:
-	if not lit:
-		return
-	_fire.set_instance_shader_parameter(&"strength", _strength)
-	_halo.transparency = 1.0 - _strength
-	if _lamp != null:
+	if lit:
 		var t := Time.get_ticks_msec() / 1000.0 + _own
 		_lamp.light_energy = _energy * _strength * (0.9 + 0.06 * sin(t * 9.1) + 0.05 * sin(t * 3.7 + 1.0))
 
@@ -91,6 +110,10 @@ func _build(size: float, energy: float, reach: float) -> void:
 		_lamp.distance_fade_begin = 14.0
 		_lamp.distance_fade_length = 4.0
 		add_child(_lamp)
+	for piece: GeometryInstance3D in [_fire, _halo]:
+		piece.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		piece.visibility_range_end = 30.0
+	set_process(_lamp != null)
 	_dress()
 
 
@@ -117,8 +140,8 @@ static func _glow(blue: bool) -> StandardMaterial3D:
 		var color := COLD if blue else WARM
 		var glow := GradientTexture2D.new()
 		glow.gradient = Gradient.new()
-		glow.gradient.set_color(0, Color(color, 0.4))
-		glow.gradient.set_color(1, Color(color, 0.0))
+		glow.gradient.offsets = PackedFloat32Array([0.0, 0.12, 0.4, 1.0]) # Bright at the heart, and a long soft edge.
+		glow.gradient.colors = PackedColorArray([Color(color, 0.55), Color(color, 0.26), Color(color, 0.07), Color(color, 0.0)])
 		glow.fill = GradientTexture2D.FILL_RADIAL
 		glow.fill_from = Vector2(0.5, 0.5)
 		glow.fill_to = Vector2(0.98, 0.5)

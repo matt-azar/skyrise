@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://f710o877h0g2"
-path="res://.godot/imported/print_galvanic.jpg-e1c5f28c304e97f865808a8c76c609d4.ctex"
+path.s3tc="res://.godot/imported/print_galvanic.jpg-e1c5f28c304e97f865808a8c76c609d4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/print_galvanic.jpg"
-dest_files=["res://.godot/imported/print_galvanic.jpg-e1c5f28c304e97f865808a8c76c609d4.ctex"]
+dest_files=["res://.godot/imported/print_galvanic.jpg-e1c5f28c304e97f865808a8c76c609d4.s3tc.ctex"]
 
 [params]
 

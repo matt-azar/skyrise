@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://4ldq0c6t4868"
-path="res://.godot/imported/memorial_walter.jpg-731f1c74940c75fcc5d772cbe9d69074.ctex"
+path.s3tc="res://.godot/imported/memorial_walter.jpg-731f1c74940c75fcc5d772cbe9d69074.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/memorial_walter.jpg"
-dest_files=["res://.godot/imported/memorial_walter.jpg-731f1c74940c75fcc5d772cbe9d69074.ctex"]
+dest_files=["res://.godot/imported/memorial_walter.jpg-731f1c74940c75fcc5d772cbe9d69074.s3tc.ctex"]
 
 [params]
 

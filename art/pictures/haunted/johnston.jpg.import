@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dp7kbupmwp55j"
-path="res://.godot/imported/johnston.jpg-fe1a52135b0c1ca26dac4d8ad26b131d.ctex"
+path.s3tc="res://.godot/imported/johnston.jpg-fe1a52135b0c1ca26dac4d8ad26b131d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/johnston.jpg"
-dest_files=["res://.godot/imported/johnston.jpg-fe1a52135b0c1ca26dac4d8ad26b131d.ctex"]
+dest_files=["res://.godot/imported/johnston.jpg-fe1a52135b0c1ca26dac4d8ad26b131d.s3tc.ctex"]
 
 [params]
 

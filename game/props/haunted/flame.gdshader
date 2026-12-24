@@ -14,8 +14,12 @@ void vertex() {
 	float lean = sin(TIME * 2.3 + own) * 0.6 + sin(TIME * 5.9 + own * 2.0) * 0.4;
 	VERTEX.x += lean * mix(0.011, 0.0035, strength) * high * high;
 	VERTEX.y *= (1.0 + 0.12 * sin(TIME * 7.7 + own) * high) * mix(0.3, 1.0, strength);
+	VERTEX.xz *= mix(0.75, 1.0, min(strength, 1.0));
 }
 
 void fragment() {
-	ALBEDO = mix(low, high_color, smoothstep(0.1, 0.55, high)) * mix(1.2, 2.6, smoothstep(0.0, 0.5, high)) * mix(0.5, 1.0, strength);
+	float heart = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
+	vec3 color = mix(low, high_color, smoothstep(0.1, 0.55, high) * mix(0.55, 1.0, heart));
+	color = mix(vec3(0.08, 0.16, 0.6), color, smoothstep(0.0, 0.16, high)); // Blue at the root.
+	ALBEDO = color * mix(1.0, 2.6, smoothstep(0.0, 0.5, high)) * mix(0.5, 1.0, strength);
 }

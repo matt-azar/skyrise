@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://clf0qtgjkk84n"
-path="res://.godot/imported/print_block.jpg-b8321a34fdff9afb558a0fa6973e7dad.ctex"
+path.s3tc="res://.godot/imported/print_block.jpg-b8321a34fdff9afb558a0fa6973e7dad.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/print_block.jpg"
-dest_files=["res://.godot/imported/print_block.jpg-b8321a34fdff9afb558a0fa6973e7dad.ctex"]
+dest_files=["res://.godot/imported/print_block.jpg-b8321a34fdff9afb558a0fa6973e7dad.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmet15jqtougx"
-path="res://.godot/imported/lady_1861.jpg-24b9c3612dfdb07b83a621379a0f3e3f.ctex"
+path.s3tc="res://.godot/imported/lady_1861.jpg-24b9c3612dfdb07b83a621379a0f3e3f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/lady_1861.jpg"
-dest_files=["res://.godot/imported/lady_1861.jpg-24b9c3612dfdb07b83a621379a0f3e3f.ctex"]
+dest_files=["res://.godot/imported/lady_1861.jpg-24b9c3612dfdb07b83a621379a0f3e3f.s3tc.ctex"]
 
 [params]
 

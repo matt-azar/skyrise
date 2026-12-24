@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cltjj05yt3a3c"
-path="res://.godot/imported/cameron_elaine.jpg-867d008b3e4d071192279d9fce4afe4d.ctex"
+path.s3tc="res://.godot/imported/cameron_elaine.jpg-867d008b3e4d071192279d9fce4afe4d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/cameron_elaine.jpg"
-dest_files=["res://.godot/imported/cameron_elaine.jpg-867d008b3e4d071192279d9fce4afe4d.ctex"]
+dest_files=["res://.godot/imported/cameron_elaine.jpg-867d008b3e4d071192279d9fce4afe4d.s3tc.ctex"]
 
 [params]
 

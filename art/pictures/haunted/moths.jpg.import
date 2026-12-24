@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dxi18be0f0q5l"
-path="res://.godot/imported/moths.jpg-00666a9eb5a9c909b5aa3162f6df5049.ctex"
+path.s3tc="res://.godot/imported/moths.jpg-00666a9eb5a9c909b5aa3162f6df5049.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/moths.jpg"
-dest_files=["res://.godot/imported/moths.jpg-00666a9eb5a9c909b5aa3162f6df5049.ctex"]
+dest_files=["res://.godot/imported/moths.jpg-00666a9eb5a9c909b5aa3162f6df5049.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bnnirv72j4k14"
-path="res://.godot/imported/print_seance.jpg-3266526c1cffb305bdb51f20392025d6.ctex"
+path.s3tc="res://.godot/imported/print_seance.jpg-3266526c1cffb305bdb51f20392025d6.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/print_seance.jpg"
-dest_files=["res://.godot/imported/print_seance.jpg-3266526c1cffb305bdb51f20392025d6.ctex"]
+dest_files=["res://.godot/imported/print_seance.jpg-3266526c1cffb305bdb51f20392025d6.s3tc.ctex"]
 
 [params]
 

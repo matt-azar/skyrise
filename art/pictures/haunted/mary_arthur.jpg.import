@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqdie7k84yjv0"
-path="res://.godot/imported/mary_arthur.jpg-727458baefe4d089592087bcaefe001b.ctex"
+path.s3tc="res://.godot/imported/mary_arthur.jpg-727458baefe4d089592087bcaefe001b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/mary_arthur.jpg"
-dest_files=["res://.godot/imported/mary_arthur.jpg-727458baefe4d089592087bcaefe001b.ctex"]
+dest_files=["res://.godot/imported/mary_arthur.jpg-727458baefe4d089592087bcaefe001b.s3tc.ctex"]
 
 [params]
 

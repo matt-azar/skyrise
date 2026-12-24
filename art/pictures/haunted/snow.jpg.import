@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://5pmwiqnfwrwe"
-path="res://.godot/imported/snow.jpg-ca0f8002c1d2c6f362cbf9c255324e61.ctex"
+path.s3tc="res://.godot/imported/snow.jpg-ca0f8002c1d2c6f362cbf9c255324e61.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/snow.jpg"
-dest_files=["res://.godot/imported/snow.jpg-ca0f8002c1d2c6f362cbf9c255324e61.ctex"]
+dest_files=["res://.godot/imported/snow.jpg-ca0f8002c1d2c6f362cbf9c255324e61.s3tc.ctex"]
 
 [params]
 

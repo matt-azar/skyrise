@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdygxjxilqh"
-path="res://.godot/imported/cameron_carlyle.jpg-cef2a67530152f091ea7e287919e333e.ctex"
+path.s3tc="res://.godot/imported/cameron_carlyle.jpg-cef2a67530152f091ea7e287919e333e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/cameron_carlyle.jpg"
-dest_files=["res://.godot/imported/cameron_carlyle.jpg-cef2a67530152f091ea7e287919e333e.ctex"]
+dest_files=["res://.godot/imported/cameron_carlyle.jpg-cef2a67530152f091ea7e287919e333e.s3tc.ctex"]
 
 [params]
 

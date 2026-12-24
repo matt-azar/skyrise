@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://t6qlcn5j2w0r"
-path="res://.godot/imported/fruit.jpg-77631abd5f5f26cc898d583b62e6ff89.ctex"
+path.s3tc="res://.godot/imported/fruit.jpg-77631abd5f5f26cc898d583b62e6ff89.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/fruit.jpg"
-dest_files=["res://.godot/imported/fruit.jpg-77631abd5f5f26cc898d583b62e6ff89.ctex"]
+dest_files=["res://.godot/imported/fruit.jpg-77631abd5f5f26cc898d583b62e6ff89.s3tc.ctex"]
 
 [params]
 

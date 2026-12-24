@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://drb65vptmlk4e"
-path="res://.godot/imported/ruins.jpg-1a3c02736abeb338195393ef38383510.ctex"
+path.s3tc="res://.godot/imported/ruins.jpg-1a3c02736abeb338195393ef38383510.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/ruins.jpg"
-dest_files=["res://.godot/imported/ruins.jpg-1a3c02736abeb338195393ef38383510.ctex"]
+dest_files=["res://.godot/imported/ruins.jpg-1a3c02736abeb338195393ef38383510.s3tc.ctex"]
 
 [params]
 

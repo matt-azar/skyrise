@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2oth1ltfaicf"
-path="res://.godot/imported/sibylle.jpg-d6f8193fe43162cecaa285f5d66b3173.ctex"
+path.s3tc="res://.godot/imported/sibylle.jpg-d6f8193fe43162cecaa285f5d66b3173.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/sibylle.jpg"
-dest_files=["res://.godot/imported/sibylle.jpg-d6f8193fe43162cecaa285f5d66b3173.ctex"]
+dest_files=["res://.godot/imported/sibylle.jpg-d6f8193fe43162cecaa285f5d66b3173.s3tc.ctex"]
 
 [params]
 

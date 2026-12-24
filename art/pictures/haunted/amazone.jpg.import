@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjlpd1u5bp884"
-path="res://.godot/imported/amazone.jpg-07fe9be1a5753e31d82672523f07b090.ctex"
+path.s3tc="res://.godot/imported/amazone.jpg-07fe9be1a5753e31d82672523f07b090.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/amazone.jpg"
-dest_files=["res://.godot/imported/amazone.jpg-07fe9be1a5753e31d82672523f07b090.ctex"]
+dest_files=["res://.godot/imported/amazone.jpg-07fe9be1a5753e31d82672523f07b090.s3tc.ctex"]
 
 [params]
 

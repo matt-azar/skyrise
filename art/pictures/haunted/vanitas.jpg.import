@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://rbsi0lstyy2b"
-path="res://.godot/imported/vanitas.jpg-75646b0497b1205213bdf5ba9cfb5bf1.ctex"
+path.s3tc="res://.godot/imported/vanitas.jpg-75646b0497b1205213bdf5ba9cfb5bf1.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/vanitas.jpg"
-dest_files=["res://.godot/imported/vanitas.jpg-75646b0497b1205213bdf5ba9cfb5bf1.ctex"]
+dest_files=["res://.godot/imported/vanitas.jpg-75646b0497b1205213bdf5ba9cfb5bf1.s3tc.ctex"]
 
 [params]
 

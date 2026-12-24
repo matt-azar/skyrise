@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dec2xxqo8yikc"
-path="res://.godot/imported/signora.jpg-a4ea2cdd8d9afd4da505c700b8f3dede.ctex"
+path.s3tc="res://.godot/imported/signora.jpg-a4ea2cdd8d9afd4da505c700b8f3dede.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/signora.jpg"
-dest_files=["res://.godot/imported/signora.jpg-a4ea2cdd8d9afd4da505c700b8f3dede.ctex"]
+dest_files=["res://.godot/imported/signora.jpg-a4ea2cdd8d9afd4da505c700b8f3dede.s3tc.ctex"]
 
 [params]
 

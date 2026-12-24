@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dll08bkyy7dev"
-path="res://.godot/imported/moonlight_marine.jpg-c6e66b339ab47fe9e1de7fe6374afa10.ctex"
+path.s3tc="res://.godot/imported/moonlight_marine.jpg-c6e66b339ab47fe9e1de7fe6374afa10.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/moonlight_marine.jpg"
-dest_files=["res://.godot/imported/moonlight_marine.jpg-c6e66b339ab47fe9e1de7fe6374afa10.ctex"]
+dest_files=["res://.godot/imported/moonlight_marine.jpg-c6e66b339ab47fe9e1de7fe6374afa10.s3tc.ctex"]
 
 [params]
 

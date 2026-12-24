@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4j4i41axbito"
-path="res://.godot/imported/strangler.jpg-bc98916b9270e7c7229419dbcc4582c2.ctex"
+path.s3tc="res://.godot/imported/strangler.jpg-bc98916b9270e7c7229419dbcc4582c2.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/strangler.jpg"
-dest_files=["res://.godot/imported/strangler.jpg-bc98916b9270e7c7229419dbcc4582c2.ctex"]
+dest_files=["res://.godot/imported/strangler.jpg-bc98916b9270e7c7229419dbcc4582c2.s3tc.ctex"]
 
 [params]
 

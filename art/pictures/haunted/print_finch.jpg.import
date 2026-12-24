@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8kom13i8be7w"
-path="res://.godot/imported/print_finch.jpg-9c4acb8f42c2356b67f2a56c8749f918.ctex"
+path.s3tc="res://.godot/imported/print_finch.jpg-9c4acb8f42c2356b67f2a56c8749f918.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/print_finch.jpg"
-dest_files=["res://.godot/imported/print_finch.jpg-9c4acb8f42c2356b67f2a56c8749f918.ctex"]
+dest_files=["res://.godot/imported/print_finch.jpg-9c4acb8f42c2356b67f2a56c8749f918.s3tc.ctex"]
 
 [params]
 

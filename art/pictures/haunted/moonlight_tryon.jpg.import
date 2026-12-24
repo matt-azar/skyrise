@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://l7toul5nfgh5"
-path="res://.godot/imported/moonlight_tryon.jpg-f5f56641efddd6ba4cb1d059a19774fc.ctex"
+path.s3tc="res://.godot/imported/moonlight_tryon.jpg-f5f56641efddd6ba4cb1d059a19774fc.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/moonlight_tryon.jpg"
-dest_files=["res://.godot/imported/moonlight_tryon.jpg-f5f56641efddd6ba4cb1d059a19774fc.ctex"]
+dest_files=["res://.godot/imported/moonlight_tryon.jpg-f5f56641efddd6ba4cb1d059a19774fc.s3tc.ctex"]
 
 [params]
 

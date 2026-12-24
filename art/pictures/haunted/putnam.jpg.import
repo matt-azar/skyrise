@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://rr7b5aaxja6x"
-path="res://.godot/imported/putnam.jpg-eaae876cebb4351c4de5d2dcdc0e2a67.ctex"
+path.s3tc="res://.godot/imported/putnam.jpg-eaae876cebb4351c4de5d2dcdc0e2a67.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/putnam.jpg"
-dest_files=["res://.godot/imported/putnam.jpg-eaae876cebb4351c4de5d2dcdc0e2a67.ctex"]
+dest_files=["res://.godot/imported/putnam.jpg-eaae876cebb4351c4de5d2dcdc0e2a67.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjexvf7ed28ki"
-path="res://.godot/imported/memorial_mary.jpg-c101a0b396dc1d8fc0512ee8464e1a6c.ctex"
+path.s3tc="res://.godot/imported/memorial_mary.jpg-c101a0b396dc1d8fc0512ee8464e1a6c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/memorial_mary.jpg"
-dest_files=["res://.godot/imported/memorial_mary.jpg-c101a0b396dc1d8fc0512ee8464e1a6c.ctex"]
+dest_files=["res://.godot/imported/memorial_mary.jpg-c101a0b396dc1d8fc0512ee8464e1a6c.s3tc.ctex"]
 
 [params]
 
