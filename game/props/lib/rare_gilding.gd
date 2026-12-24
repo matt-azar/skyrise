@@ -13,16 +13,16 @@ const HINT := "[1]–[0] or [A] [D]  Tools     [Mouse]  Hold to work     [Q]  Ha
 const CHOOSING := "[A] [D]  Leaf through the pattern book     [Click]  Take this one"
 ## Name, how far it reaches in dots, and what Miss Sorrel's card says of it.
 const TOOLS: Array[Array] = [
-	["Size", 26, "Size: glue, chalk, a little pink so that you can see it. Put it where gold will go."],
-	["Breathing tube", 60, "Breathe on the size. It has to be damp to hold anything."],
-	["Gold leaf", 52, "Lay a leaf. Don't sneeze."],
-	["Soft brush", 44, "Sweep off what doesn't hold. Keep it. It is gold."],
-	["Dog's tooth", 22, "Rub, gently and then less gently, until it shines."],
-	["Lapis", 19, "Lapis, from one valley in Afghanistan. It cost more than the gold."],
-	["Vermilion", 19, "Vermilion. Quicksilver and sulfur. Don't lick the brush."],
-	["Verdigris", 19, "Green, off a copper roof, more or less."],
-	["Rose", 19, "Rose, from brazilwood. It fades. Everyone knew, and used it anyway."],
-	["White lead", 24, "White lines, last of all. They wake the colors up."],
+	["Size", 26, "Size is a glue that holds gold. Paint it on the gold fields."],
+	["Breathing tube", 60, "Breathe on the size. It holds gold only while it is damp."],
+	["Gold leaf", 52, "Lay gold leaf on the damp size."],
+	["Soft brush", 44, "Sweep off the loose gold."],
+	["Dog's tooth", 22, "Rub the gold until it shines."],
+	["Lapis", 19, "Blue made from lapis lazuli."],
+	["Vermilion", 19, "Red made from mercury and sulfur."],
+	["Verdigris", 19, "Green made from copper."],
+	["Rose", 19, "Pink made from brazilwood."],
+	["White lead", 24, "Paint the white lines last."],
 ]
 const SOUNDS: Array[String] = ["loop_lib_rare_brush", "", "", "loop_lib_rare_brush", "loop_lib_rare_burnish", "loop_lib_rare_brush", "loop_lib_rare_brush", "loop_lib_rare_brush", "loop_lib_rare_brush", "loop_lib_rare_brush"]
 const PLACE := Vector3(0, 0.79, 0.03)
@@ -120,7 +120,7 @@ func pick(new_tool: int) -> void:
 func _started() -> void:
 	if choosing:
 		station_.say_hint(CHOOSING)
-		Captions.say(self, "A blank leaf, ruled and pricked. The pattern book is on your left.", 4.0)
+		Captions.say(self, "Choose a letter from the pattern book.", 4.0)
 	else:
 		page.open_fields()
 		pick(tool)
@@ -172,7 +172,7 @@ func _grip() -> void:
 	elif tool == Tool.BREATH:
 		sound("lib_rare_breath", PLACE, -8.0)
 	elif tool >= FIRST and tool != Tool.WHITE and _kind == LibRareInitial.GOLD:
-		Captions.say(self, "That field is for gold. The brush knows it, even if you don't.", 3.0)
+		Captions.say(self, "That field is for gold.", 3.0)
 	elif tool < Tool.SWEEP and _kind > LibRareInitial.GOLD:
 		_kind = -1
 
@@ -183,9 +183,9 @@ func lay(place: Vector2) -> void:
 	page.show_work()
 	sound("lib_rare_leaf", PLACE, -8.0, randf_range(0.9, 1.15))
 	if page.stuck == before and moist <= 0.0:
-		Captions.say(self, "It won't hold. The size is dry. Breathe on it.", 3.0)
+		Captions.say(self, "The size is dry. Breathe on it first.", 3.0)
 	elif page.stuck == before:
-		Captions.say(self, "Nothing there to hold it.", 2.0)
+		Captions.say(self, "There is no size here.", 2.0)
 
 
 ## One touch of the tool in hand, for the hand and for tests.
@@ -243,13 +243,13 @@ func _work(delta: float, held: bool) -> void:
 		Lanthorn.stamp(self, "gilded")
 	if not _said_finished and page.is_finished():
 		_said_finished = true
-		Captions.say(self, "That will do. That will do very well. There is a frame for it on the wall.", 5.0)
+		Captions.say(self, "The letter is finished. Press Q to hang it on the wall.", 5.0)
 
 
 ## Puts the work on the wall and a new leaf on the desk.
 func hang() -> void:
 	if page.stuck + page.painted < 400:
-		Captions.say(self, "There is nothing on it yet to hang.", 2.5)
+		Captions.say(self, "The letter is not started yet.", 2.5)
 		return
 	var wall := get_tree().get_first_node_in_group(LibRareFrames.GROUP) as LibRareFrames
 	if wall == null:

@@ -115,7 +115,7 @@ func test_the_letter_is_mended() -> void:
 	check(bench.step == 3, "the mending isn't kept")
 
 
-func test_a_letter_is_sealed_posted_and_answered() -> void:
+func test_a_letter_is_sealed_and_posted() -> void:
 	var desk := await enter("RareSealing", 1)
 	await stand(desk, Vector3(0, 0, 0.65))
 	await use(prompted(desk, "Seal"), "the wax")
@@ -140,14 +140,7 @@ func test_a_letter_is_sealed_posted_and_answered() -> void:
 	check(Hands.has(desk, "rare_letter"), "no letter in hand")
 	var post := await enter("RarePostbox", 1)
 	prompted(post, "Post").use(game.player)
-	check(not Hands.has(desk, "rare_letter") and post.waiting.size() == 1, "it isn't posted")
-	game.player.camera.look_at(post.global_position + Vector3(0, 0, 8))
-	await stand_on(1, 14, -7)
-	post._deliver()
-	game.player.rotation.y = PI
-	await physics_frames(3)
-	post._deliver()
-	check(post.has_answer(), "nobody answers")
+	check(not Hands.has(desk, "rare_letter") and post.posted == 1, "it isn't posted")
 
 
 func test_flowers_and_marks() -> void:
@@ -215,11 +208,6 @@ func test_signing_the_book() -> void:
 	check(book.is_signed(), "no name in the book")
 	book.restore(JSON.parse_string(JSON.stringify(book.capture())))
 	check(book.is_signed(), "the name isn't kept")
-	await stand_on(1, 14, -7.4)
-	game.player.rotation.y = -PI / 2.0
-	await physics_frames(3)
-	book._look_round()
-	check(book.visited, "nobody else signs")
 
 
 func test_the_rest_of_the_room() -> void:

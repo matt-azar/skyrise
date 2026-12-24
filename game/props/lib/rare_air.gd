@@ -71,8 +71,8 @@ func tick(seconds: float) -> void:
 func _read(_player: Player) -> void:
 	var now := roundi(reading)
 	if now >= int(GOOD):
-		Captions.say(self, "50. A card tucked in the frame: “Thank you. The books thank you. Lower your voice.”", 4.5)
+		Captions.say(self, "The humidity is 50 percent.", 4.5)
 	elif is_open():
-		Captions.say(self, "%d, and falling. The gate is open. A card says: “It must read 50. You know why. Shut the gate.”" % now, 5.0)
+		Captions.say(self, "The humidity is %d percent and falling. The gate is open." % now, 5.0)
 	else:
-		Captions.say(self, "%d, and rising. Vellum remembers being a calf. Too dry and it curls up to go home." % now, 5.0)
+		Captions.say(self, "The humidity is %d percent and rising. It should be 50." % now, 5.0)

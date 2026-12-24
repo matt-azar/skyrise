@@ -1,6 +1,6 @@
 {
  "title": "The Cipher Manuscript",
- "line": "Nobody knows where, 1404 to 1438 by the skin. Nobody has read a word.",
+ "line": "Central Europe, 1404 to 1438. The writing has not been deciphered.",
  "page": [
   0.16,
   0.2177
@@ -9,12 +9,12 @@
  "thick": 0.045,
  "openings": [
   {
-   "say": "The first page. Somebody's name was here once, and was washed off.",
+   "say": "The first page. An owner's name was here and has been washed off.",
    "left": "",
    "right": "p1r"
   },
   {
-   "say": "Leaf 1 and 2. Plants. Nobody has ever met one of them.",
+   "say": "Leaves 1 and 2. The plants have not been identified.",
    "left": "p1v",
    "right": "p2r",
    "leaf": "1"
@@ -26,7 +26,7 @@
    "leaf": "2"
   },
   {
-   "say": "The letters are quick and sure. Whoever wrote this was not making it up as they went. Or was very good at that.",
+   "say": "The writing has almost no corrections.",
    "left": "p3v",
    "right": "p4r",
    "leaf": "3"
@@ -62,7 +62,7 @@
    "leaf": "8"
   },
   {
-   "say": "A violet, says everybody, with relief. Then they read the next page.",
+   "say": "This plant is often identified as a violet.",
    "left": "p9v",
    "right": "p10r",
    "leaf": "9"
@@ -92,7 +92,7 @@
    "leaf": "15"
   },
   {
-   "say": "Look at the roots.",
+   "say": "",
    "left": "p33v",
    "right": "p34r",
    "leaf": "33"
@@ -110,7 +110,7 @@
    "leaf": "35"
   },
   {
-   "say": "Botany, of a sort.",
+   "say": "",
    "left": "p39v",
    "right": "p40r",
    "leaf": "39"
@@ -128,35 +128,35 @@
    "leaf": "55"
   },
   {
-   "say": "A circle. Four people in it, with things to say.",
+   "say": "A circular diagram with four figures.",
    "left": "p56v",
    "right": "p57r",
    "leaf": "56"
   },
   {
-   "say": "A tall plant with a flower like a broom. Beside its root, one short word. It would do.",
+   "say": "",
    "left": "p65v",
    "right": "p66r",
    "leaf": "65"
   },
   {
-   "say": "Two moons, or one, twice. This leaf folds out.",
+   "say": "A diagram with a sun or moon. This leaf folds out.",
    "wide": "w67r"
   },
   {
-   "say": "Stars, each with a name you can't read.",
+   "say": "Stars with labels.",
    "wide": "w68r"
   },
   {
-   "say": "More sky. Something spirals.",
+   "say": "More diagrams of the sky.",
    "wide": "w68v"
   },
   {
-   "say": "The Fish, in the middle of thirty women with stars on strings. Somebody later has written a month there, in words we do know: Mars.",
+   "say": "Pisces, surrounded by thirty women. The word “mars” was added later, in Latin letters.",
    "wide": "w70vpart"
   },
   {
-   "say": "Bathers in green water. The pipes seem to matter more than the bathers.",
+   "say": "Bathers, and pipes that join the pools.",
    "left": "p75v",
    "right": "p76r",
    "leaf": "75"
@@ -168,7 +168,7 @@
    "leaf": "76"
   },
   {
-   "say": "They wave.",
+   "say": "",
    "left": "p77v",
    "right": "p78r",
    "leaf": "77"
@@ -180,7 +180,7 @@
    "leaf": "78"
   },
   {
-   "say": "The plumbing goes on for ten leaves.",
+   "say": "",
    "left": "p79v",
    "right": "p80r",
    "leaf": "79"
@@ -192,7 +192,7 @@
    "leaf": "80"
   },
   {
-   "say": "They look quite well.",
+   "say": "",
    "left": "p81v",
    "right": "p82r",
    "leaf": "81"
@@ -210,29 +210,29 @@
    "leaf": "83"
   },
   {
-   "say": "The largest leaf: nine islands, joined by roads. There is a castle on the top right one. It is the only building in the book.",
+   "say": "The largest leaf: nine circles joined by paths. The one at the top right has a castle.",
    "wide": "w85vand86rfol"
   },
   {
-   "say": "The druggist's shelf.",
+   "say": "Jars and plants. This section may be about medicine.",
    "wide": "w88vand89r"
   },
   {
-   "say": "The plants again, as if nothing had happened.",
+   "say": "",
    "wide": "w94vand95r"
   },
   {
-   "say": "Jars, and roots to go in them. Recipes, says Mr. Pym. For what, says Miss Sorrel.",
+   "say": "",
    "left": "p99v",
    "right": "p100r",
    "leaf": "99"
   },
   {
-   "say": "Jars, roots, leaves. No measures.",
+   "say": "",
    "wide": "w100vand101r"
   },
   {
-   "say": "From here on, stars in the margin, one to a paragraph. A list, then. Of what?",
+   "say": "The last section. Each paragraph has a star in the margin.",
    "left": "p103v",
    "right": "p104r",
    "leaf": "103"
@@ -244,7 +244,7 @@
    "leaf": "104"
   },
   {
-   "say": "Page after page, and hardly a correction.",
+   "say": "",
    "left": "p107v",
    "right": "p108r",
    "leaf": "107"
@@ -256,7 +256,7 @@
    "leaf": "111"
   },
   {
-   "say": "It is nearly the end, and it does not feel like it.",
+   "say": "",
    "left": "p113v",
    "right": "p114r",
    "leaf": "113"
@@ -274,7 +274,7 @@
    "leaf": "115"
   },
   {
-   "say": "The last page. Three lines that are almost German, almost Latin, and a goat.",
+   "say": "The last page. The three lines at the top mix German, Latin and the unknown script.",
    "left": "p116v",
    "right": ""
   }

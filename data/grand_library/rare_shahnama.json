@@ -1,6 +1,6 @@
 {
  "title": "The Book of Kings",
- "line": "Tabriz, about 1525. Made for Shah Tahmasp, who grew tired of pictures. It opens from the other side.",
+ "line": "Tabriz, about 1525. Made for Shah Tahmasp of Iran. The book opens from the right.",
  "page": [
   0.25,
   0.357
@@ -10,7 +10,7 @@
  "backward": true,
  "openings": [
   {
-   "say": "The ship of faith, on a sea of seventy ships. Then the first feast, for the first fire.",
+   "say": "The Ship of Faith, and the feast for the discovery of fire.",
    "titles": [
     "Firdausi's Parable of the Ship of Shi'ism",
     "The Feast of Sada"
@@ -19,7 +19,7 @@
    "right": "00_right"
   },
   {
-   "say": "A king tames demons, who teach him to write in exchange for their lives. Another king hears how he will end.",
+   "say": "King Tahmuras defeats the demons. Zahhak hears his fate.",
    "titles": [
     "Tahmuras Defeats the Divs",
     "Zahhak is Told His Fate"
@@ -28,7 +28,7 @@
    "right": "01_right"
   },
   {
-   "say": "Rudaba lets down her hair for a ladder. Zal thanks her and uses a rope. Then he asks the wise men what they think.",
+   "say": "Rudaba lets down her hair for Zal. Zal consults the wise men.",
    "titles": [
     "Rudaba Makes a Ladder of Her Tresses",
     "Zal Consults the Magi"
@@ -37,7 +37,7 @@
    "right": "02_right"
   },
   {
-   "say": "They ask him riddles: twelve trees, two horses, a scythe. He has a good night, and a violent morning.",
+   "say": "Zal answers the riddles of the wise men, and kills Khazarvan.",
    "titles": [
     "Zal Expounds the Mysteries of the Magi",
     "Zal Slays Khazarvan"
@@ -46,7 +46,7 @@
    "right": "03_right"
   },
   {
-   "say": "Rustam and a witch, who had seemed so nice. Rustam and a white demon's king.",
+   "say": "Rustam kills a witch, and brings the king of the demons to be executed.",
    "titles": [
     "Rustam's Fourth Course, He Cleaves a Witch",
     "Rustam Brings the Div King to Kai Kavus for Execution"
@@ -55,7 +55,7 @@
    "right": "04_right"
   },
   {
-   "say": "A king ties four eagles to a chair. This works, up to a point.",
+   "say": "King Kai Kavus flies in a chair carried by eagles.",
    "titles": [
     "Kai Kavus Ascends to the Sky",
     "Rustam Pained Before Kai Kavus"
@@ -64,7 +64,7 @@
    "right": "05_right"
   },
   {
-   "say": "Siyavush is accused, and plays polo.",
+   "say": "Siyavush is accused by Sudaba. He plays polo before Afrasiyab.",
    "titles": [
     "Sudaba's Second Accusation Against Siyavush is Judged",
     "Siyavush Plays Polo before Afrasiyab"
@@ -73,7 +73,7 @@
    "right": "06_right"
   },
   {
-   "say": "He tells his wife a dream. It was that kind of dream.",
+   "say": "Siyavush tells Farangis his dream. Rustam blames the king for his death.",
    "titles": [
     "Siyavush Recounts His Nightmare to Farangis",
     "Rustam Blames Kai Kavus for the Death of Siyavush"
@@ -82,7 +82,7 @@
    "right": "07_right"
   },
   {
-   "say": "Seven years it takes to find the lost heir. His father's horse knows him at once.",
+   "say": "Giv finds the lost heir, Kai Khusrau, after seven years.",
    "titles": [
     "Kai Khusrau is Discovered by Giv",
     "Kai Khusrau Rides Bihzad for the First Time"
@@ -91,7 +91,7 @@
    "right": "08_right"
   },
   {
-   "say": "Mourning, and a camp that went to bed too cheerful.",
+   "say": "The Iranians mourn Farud. Their camp is attacked at night.",
    "titles": [
     "The Iranians Mourn Farud and Jarira",
     "The Besotted Iranian Camp Attacked by Night"
@@ -100,7 +100,7 @@
    "right": "09_right"
   },
   {
-   "say": "Two battles. Every face is a different face.",
+   "say": "The battle of Pashan. Bahram recovers a crown.",
    "titles": [
     "The Battle of Pashan Begins",
     "Bahram Recovers the Crown of Rivniz"
@@ -109,7 +109,7 @@
    "right": "10_right"
   },
   {
-   "say": "Rustam, on foot, against a man on a horse. Then an invitation, which should not have been accepted.",
+   "say": "Rustam fights Ashkabus on foot. Bizhan receives an invitation.",
    "titles": [
     "The Combat of Rustam and Ashkabus",
     "Bizhan Receives an Invitation through Manizha's Nurse"
@@ -118,7 +118,7 @@
    "right": "11_right"
   },
   {
-   "say": "A prince in disguise shows Caesar how to shoot. His son meets a dragon in a carriage with blades on it.",
+   "say": "Gushtasp shoots before Caesar. Isfandiyar kills a dragon.",
    "titles": [
     "Gushtasp Proves His Archery before Caesar",
     "Isfandiyar's Third Course: He Slays a Dragon"
@@ -127,7 +127,7 @@
    "right": "12_right"
   },
   {
-   "say": "Rustam's hardest fight. Then his last: from the pit where he is dying, he shoots his murderer through a tree.",
+   "say": "Rustam fights Isfandiyar. In the last picture he is dying, and shoots the man who trapped him.",
    "titles": [
     "Rustam and Isfandiyar Begin Their Combat",
     "Rustam Avenges His Own Impending Death"
@@ -136,7 +136,7 @@
    "right": "13_right"
   },
   {
-   "say": "A king crowned in his cradle. Another king puts one arrow through two wild asses, and hopes it was noticed.",
+   "say": "Shapur II is crowned as an infant. Bahram Gur shoots two onagers with one arrow.",
    "titles": [
     "The Coronation of the Infant Shapur II",
     "Bahram Gur Pins the Coupling Onagers"
@@ -145,7 +145,7 @@
    "right": "14_right"
   },
   {
-   "say": "Bahram and a wolf with a horn. Then a good king, reading out better laws.",
+   "say": "Bahram Gur kills a horned wolf. Nushirvan announces new laws.",
    "titles": [
     "Bahram Gur Slays the Rhino-Wolf",
     "Nushirvan Promulgates His Reforms"

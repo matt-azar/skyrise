@@ -1,6 +1,6 @@
 {
  "title": "The Hours of Jeanne d'Evreux",
- "line": "Paris, about 1325. A king's present to a queen of fourteen. It fits in the hand it was made for.",
+ "line": "Paris, about 1325. Painted by Jean Pucelle for Jeanne d'Evreux, Queen of France.",
  "page": [
   0.0615,
   0.0925
@@ -9,59 +9,59 @@
  "thick": 0.034,
  "openings": [
   {
-   "say": "January, and somebody's two faces. The holes are honest: this page was loved the most.",
+   "say": "The calendar page for January.",
    "wide": "00"
   },
   {
-   "say": "May. A man with a hawk, in no hurry. The Twins have one shield.",
+   "say": "The calendar page for May, with a man hawking.",
    "wide": "01"
   },
   {
-   "say": "December. The pig has seen the axe. The goat is mostly shell.",
+   "say": "The calendar page for December. The goat with a shell is Capricorn.",
    "wide": "02"
   },
   {
-   "say": "The Annunciation, and across from it an arrest. Under the angel, people play a game called Hot Cockles.",
+   "say": "The arrest of Christ, and the Annunciation. The people below are playing Hot Cockles.",
    "wide": "03"
   },
   {
-   "say": "Two cousins. Below them a joust, and a boy on a barrel.",
+   "say": "The Visitation. Two men joust on a goat and a ram in the margin.",
    "wide": "04"
   },
   {
-   "say": "Everything is gray but the walls. The painter was Jean Pucelle, and he used about as much color as a pencil.",
+   "say": "The Nativity. Pucelle painted the figures in shades of gray.",
    "wide": "05"
   },
   {
-   "say": "Shepherds, and under them other shepherds.",
+   "say": "The angel appears to the shepherds.",
    "wide": "06"
   },
   {
-   "say": "On this page alone he let the crowd out of its frame.",
+   "say": "The figures on this page stand outside the frame.",
    "wide": "07"
   },
   {
-   "say": "He is taken down. Three kings kneel. Underneath, monkeys.",
+   "say": "The Deposition from the Cross, and the Adoration of the Magi.",
    "wide": "08"
   },
   {
-   "say": "In the margin under the flight to Egypt, a harvest. He never leaves a margin alone.",
+   "say": "The Flight into Egypt. The margin shows a legend about a field of wheat.",
    "wide": "09"
   },
   {
-   "say": "A coronation, with musicians downstairs.",
+   "say": "The Coronation of the Virgin, with musicians.",
    "wide": "10"
   },
   {
-   "say": "Louis, a king and the queen's great-grandfather, at a window of his palace. She had never met him.",
+   "say": "Saint Louis, King of France. He was the queen's great-grandfather.",
    "wide": "11"
   },
   {
-   "say": "Even the plain pages have tenants. Count the noses.",
+   "say": "Text pages, with small figures in the margins.",
    "wide": "12"
   },
   {
-   "say": "The ends of the lines are filled in with dragons, so that no line should be lonely.",
+   "say": "Text pages. The ends of the lines are filled with animals.",
    "wide": "13"
   }
  ]

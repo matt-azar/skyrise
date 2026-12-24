@@ -1,6 +1,6 @@
 extends LibRareBench
 ## The visitors' book. The player signs with the pen, by hand. Earlier visitors
-## have left a line. Once, after a visit, there is one more.
+## have left a line.
 
 const PLACE := Vector3(0, 0.955, 0.02)
 const PAGE := Vector2(0.25, 0.33)
@@ -8,24 +8,21 @@ const LINE := Rect2(0.03, -0.01, 0.215, 0.075) ## Where to sign: from the book's
 const DOTS := Vector2i(720, 252)
 const NAMES := "[Mouse]  Hold to write     [Q]  Begin again     [Esc]  Done"
 const LEFT: Array[Array] = [
-	["Feb. 11", "Capt. R. Oyelaran", "Came for a chart. Stayed for the edges of it."],
-	["Mar. 3", "Dame Ottoline Fisk", "I was told there would be dragons. There were four."],
-	["Mar. 30", "The Great Lomax", "I know how it is done. It is still good."],
-	["June 8", "Prof. Yusuf Darwish", "Counted the letters. Bought a round. Counted again."],
-	["July 19", "Lena Marsh, 7", "The small book is the best one."],
-	["Aug. 2", "A gentleman", "I would prefer not to say."],
+	["Feb. 11", "Capt. R. Oyelaran", "Thank you for the chart of the harbor."],
+	["Mar. 3", "Ottoline Fisk", "I came to see the Book of Kings."],
+	["Mar. 30", "Paul and Ines Carrow", "The gold leaf is worth the climb."],
+	["June 8", "Prof. Yusuf Darwish", "Four days with the cipher manuscript. I will be back."],
+	["July 19", "Lena Marsh, age 7", "I like the small book best."],
+	["Aug. 2", "H. Pell", "A quiet room and helpful staff."],
 ]
 
 var strokes: Array[PackedVector2Array] = []
-var visited := false ## Whether the other line is there.
 
 var _image: Image
 var _ink: ImageTexture
 var _pen: Node3D
 var _drawing := false
-var _other: Label3D
 var _dirty := false
-var _timer: Timer
 
 
 func _ready() -> void:
@@ -45,9 +42,7 @@ func _ready() -> void:
 		_write(LEFT[i][0], 0.0075, Vector2(-0.236, z), "serif_italic", 0.04, Color("6d5a3c"))
 		_write(LEFT[i][1], 0.0105, Vector2(-0.19, z), "hand" if i != 4 else "sign", 0.18)
 		_write(LEFT[i][2], 0.0078, Vector2(-0.19, z + 0.018), "hand", 0.175, Color("4d3d28"))
-	_write("Please sign here. In ink. It is what ink is for.", 0.0088, Vector2(0.02, -0.12), "serif_italic", 0.21, Color("6d5a3c"))
-	_other = _write("and me", 0.0085, Vector2(0.15, 0.125), "hand", 0.08, Color("6f6552"))
-	_other.visible = false
+	_write("Please sign here in ink.", 0.0088, Vector2(0.02, -0.12), "serif_italic", 0.21, Color("6d5a3c"))
 	_image = Image.create(DOTS.x, DOTS.y, false, Image.FORMAT_RGBA8)
 	_image.fill(Color(0.1, 0.08, 0.16, 0.0))
 	_ink = ImageTexture.create_from_image(_image)
@@ -64,10 +59,6 @@ func _ready() -> void:
 	_pen = pivot(Vector3.ZERO)
 	part(Ironwork.join([[Ironwork.rod(Vector3(0, 0.016, 0), Vector3(0, 0.15, 0), 0.0036, "#1b1a19 r0.3"), Vector3.ZERO], [Ironwork.spun([Vector2(0, 0), Vector2(0.0008, 0.0), Vector2(0.0034, 0.017), Vector2(0, 0.018)], "#c39a4a r0.3 m0.9", 8), Vector3.ZERO]]), Vector3.ZERO, _pen)
 	_rest_pen()
-	_timer = Timer.new()
-	_timer.wait_time = 9.0
-	_timer.timeout.connect(_look_round)
-	add_child(_timer)
 
 
 func _write(text: String, high: float, at: Vector2, font: String, wide: float, ink := Color("2c2350")) -> Label3D:
@@ -90,7 +81,7 @@ func capture() -> Dictionary:
 			line.append(roundi(point.x))
 			line.append(roundi(point.y))
 		kept.append(line)
-	return {"strokes": kept, "visited": visited}
+	return {"strokes": kept}
 
 
 func restore(state: Dictionary) -> void:
@@ -105,10 +96,6 @@ func restore(state: Dictionary) -> void:
 		for i: int in stroke.size():
 			_line(stroke[maxi(i - 1, 0)], stroke[i], i)
 	_ink.update(_image)
-	visited = bool(state.get("visited", false))
-	_other.visible = visited
-	if is_signed() and not visited:
-		_timer.start()
 
 
 func is_signed() -> bool:
@@ -162,7 +149,7 @@ func clear() -> void:
 func _key(event: InputEvent) -> void:
 	if event.is_action_pressed(&"extra"):
 		clear()
-		Captions.say(self, "A fresh line. Nobody saw.", 2.0)
+		Captions.say(self, "You start again.", 2.0)
 
 
 func _let_go() -> void:
@@ -188,15 +175,5 @@ func _stopped() -> void:
 	_drawing = false
 	_rest_pen()
 	if is_signed():
-		if not visited:
-			Captions.say(self, "You are in the book.", 2.5)
-			_timer.start()
+		Captions.say(self, "You have signed the book.", 2.5)
 
-
-## Someone else signs, when nobody is looking.
-func _look_round() -> void:
-	var library := Lanthorn.of(self)
-	if library != null and not station_.in_use() and not library.is_watched(global_transform * PLACE):
-		visited = true
-		_other.visible = true
-		_timer.stop()

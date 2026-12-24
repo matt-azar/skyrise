@@ -4,9 +4,9 @@ extends LibRareBench
 
 const FLOWERS: Array[String] = ["fern", "pansy", "cornflower", "buttercup", "ginkgo leaf"]
 const LINES: Array[String] = [
-	"A fern. They were here before flowers, and disapprove of them.", "A pansy, for thoughts. Someone in a play says so, and means it.",
-	"A cornflower. The blue will hold for a hundred years if you keep the book shut.", "A buttercup. It is still a little bit yesterday.",
-	"A ginkgo leaf, from a street tree. The tree is older than the idea of leaves."]
+	"A fern frond.", "A pansy.",
+	"A cornflower. The blue keeps best in the dark.", "A buttercup.",
+	"A ginkgo leaf from a street tree."]
 const TURNS := 1.0
 const WAIT := 30.0 ## Seconds until it is dry.
 const TOP := 0.92
@@ -91,7 +91,7 @@ func _show() -> void:
 
 func choose(way: int) -> void:
 	if step > Step.SCREW:
-		Captions.say(self, "There is one in there already, thinking it over." if step == Step.DRYING else "It is done. Step back, and take it out.", 3.0)
+		Captions.say(self, "The flower in the press is still drying." if step == Step.DRYING else "The flower is dry. Step back to take it out.", 3.0)
 		return
 	flower = posmod(flower + way, FLOWERS.size())
 	turned = 0.0
@@ -113,7 +113,7 @@ func screw(delta: float) -> void:
 	if turned >= TURNS:
 		step = Step.DRYING
 		_timer.start()
-		Captions.say(self, "Tight. Now leave it alone. That is the hard part.", 4.0)
+		Captions.say(self, "The press is tight. The flower needs half a minute to dry.", 4.0)
 	_show()
 
 
@@ -126,7 +126,7 @@ func _started() -> void:
 	if step >= Step.DRYING:
 		choose(0)
 	else:
-		Captions.say(self, "A bowl of things from other people's window boxes. Choose one.", 3.5)
+		Captions.say(self, "Choose a flower to press.", 3.5)
 
 
 func _key(event: InputEvent) -> void:

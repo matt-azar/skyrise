@@ -56,10 +56,10 @@ func add(state: Dictionary) -> int:
 		list.pop_front()
 		list.append(state)
 		spot = FRAMES - 1
-		Captions.say(self, "It hangs in the last frame. The oldest has gone to the drawer, where Miss Sorrel looks at it.", 5.0)
+		Captions.say(self, "Hung in the last frame. The first one was taken down.", 5.0)
 	else:
 		list[spot] = state
-		Captions.say(self, "It hangs by the light table, behind glass that isn't there.", 4.0)
+		Captions.say(self, "Hung on the wall by the light table.", 4.0)
 	refresh()
 	return spot
 
@@ -89,7 +89,7 @@ func _use(player: Player, i: int) -> void:
 			sound("lib_rare_click", place(i), -12.0)
 			refresh()
 		else:
-			Captions.say(self, "It is waiting for a letter. The desk is under the middle window.", 3.0)
+			Captions.say(self, "This frame is for a letter from the gilding desk.", 3.0)
 		return
 	var state: Dictionary = list[i]
 	list[i] = hands.item.data.state if carries else null

@@ -4,9 +4,7 @@ extends Prop
 
 const TOP := 0.77
 const RINGS: Array[String] = [
-	"The bell makes no sound at all.",
-	"Nothing. Though somewhere behind the cases, a chair has been pushed back.",
-	"A card has been turned over beside it: “Once is enough. I heard you before you rang.”",
+	"The bell is silent. It lights a lamp in Miss Sorrel's office.",
 ]
 
 var open := false
@@ -65,7 +63,7 @@ func _show() -> void:
 	_drawer_handle.prompt = "Close the drawer" if open else "Open the drawer"
 	_gloves.visible = not worn
 	_gloves_handle.prompt = "Put on the white gloves" if not worn else "Put the gloves back"
-	_card.text = "Please ring. I shall hear it." if rung < RINGS.size() else "Once is enough. I heard you before you rang."
+	_card.text = "Please ring for help. The bell is silent and lights a lamp in my office. E. Sorrel"
 
 
 func _pull(_player: Player) -> void:
@@ -79,7 +77,7 @@ func _pull(_player: Player) -> void:
 func _wear(_player: Player) -> void:
 	worn = not worn
 	sound("lib_rare_parchment", _drawer.position, -18.0, 0.7)
-	Captions.say(self, "A note under them: “Clean dry hands are better. Gloves can't feel a tear coming. I keep these for photographers.”" if worn else "Off again. Now wash your hands, dry them, and touch things as if they were asleep.", 6.0)
+	Captions.say(self, "A note in the drawer says: “Clean, dry hands are better for paper. Gloves make it easier to tear. These are for photographs and metal. E. Sorrel.”" if worn else "You put the gloves back.", 6.0)
 	_show()
 
 

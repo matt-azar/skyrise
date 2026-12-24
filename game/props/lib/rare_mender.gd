@@ -8,7 +8,7 @@ const PLACE := Vector3(0, 0.79, 0.04)
 const TURN := 1.9 ## How fast a piece turns, in radians a second.
 const NEAR := 0.0095
 const HINTS: Array[String] = ["[Mouse]  Hold to slide a piece     [A] [D]  Turn it", "[Mouse]  Hold to brush paste along the tears", "[E]  Lay the tissue over it", "[Esc]  Leave it to dry"]
-const SAID: Array[String] = ["A letter in twelve pieces, found behind a drawer. Somebody tore it twice, and kept it.", "All of it. Now paste, thin, along every tear.", "Tissue next, lighter than breath. The words read through it.", "Whole again."]
+const SAID: Array[String] = ["This letter was found torn in twelve pieces. Put them together inside the gold marks.", "Brush paste along the tears.", "Lay the tissue over the letter.", "The letter is mended. Step back to read it."]
 
 var step := Step.FIT
 var places: PackedVector2Array = []

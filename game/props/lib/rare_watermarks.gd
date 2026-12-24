@@ -9,13 +9,13 @@ const NAMES: Array[String] = ["bull's head", "hand and star", "foolscap", "post 
 ## The order in the stack, and what the book says.
 const SHEETS: Array[int] = [2, 0, 5, 3, 1, 4, 6]
 const FACTS: Array[String] = [
-	"The bull's head. Germany and Italy, fourteen and fifteen hundreds. Gutenberg bought it by the bale.",
-	"The hand and star. Genoa. Half the letters of the sixteenth century were waved at by it.",
-	"Foolscap. The size is still called after the fool.",
-	"The post horn. It meant that the paper was good enough for a letter.",
-	"The anchor in a ring. Venice, and it went everywhere the ships did.",
-	"The pot. France, made for England, which had no paper of its own worth stealing.",
-	"A lantern. It isn't in the book. It is over the front door.",
+	"A bull's head. Italy and Germany, fifteenth century. Gutenberg used this paper.",
+	"A hand and star. Genoa and France, sixteenth century.",
+	"A fool's cap. The foolscap paper size is named after it.",
+	"A post horn. It was used on writing paper.",
+	"An anchor in a ring. Venice, sixteenth century.",
+	"A pot. Northern France, for sale in England.",
+	"A lantern. This paper was made for the Lanthorn Library, and is not in the book.",
 ]
 const HINT := "[A] [D]  Another sheet     [Mouse]  Find its mark in the book, and click it"
 
@@ -108,14 +108,14 @@ func point(mark: int) -> bool:
 		Captions.say(self, FACTS[mark], 5.0)
 		_show()
 		if matched.size() >= MARKS and not matched.has(MARKS):
-			Captions.say(self, FACTS[mark] + " One sheet is left over.", 6.0)
+			Captions.say(self, FACTS[mark] + " One sheet has a mark that is not in the book.", 6.0)
 		return true
 	_wrong += 1
 	if mine == MARKS and _wrong >= 2:
 		matched[MARKS] = true
 		Captions.say(self, FACTS[MARKS], 5.0)
 	else:
-		Captions.say(self, "Not the %s. Look where the paper is thin." % NAMES[mark], 3.0)
+		Captions.say(self, "This is not the %s." % NAMES[mark], 3.0)
 	return false
 
 

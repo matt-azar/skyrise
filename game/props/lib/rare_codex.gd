@@ -42,9 +42,7 @@ var _zoom_goal := 0.0
 var _look := Vector2.ZERO
 var _look_goal := Vector2.ZERO
 var _light: OmniLight3D
-var _stare := 0.0
 var _seen: Dictionary[int, bool] = {}
-var _word_read := false
 
 static var _sheet: ArrayMesh
 
@@ -101,12 +99,11 @@ func _title() -> String:
 
 
 func capture() -> Dictionary:
-	return {"opening": opening, "word": _word_read, "seen": _seen.keys()}
+	return {"opening": opening, "seen": _seen.keys()}
 
 
 func restore(state: Dictionary) -> void:
 	opening = clampi(int(state.get("opening", 0)), 0, count() - 1)
-	_word_read = bool(state.get("word", false))
 	for number: Variant in state.get("seen", []):
 		_seen[int(number)] = true
 	if is_node_ready():
@@ -247,17 +244,12 @@ func _process(delta: float) -> void:
 	stick += Vector2(float(Input.is_physical_key_pressed(KEY_KP_6)) - float(Input.is_physical_key_pressed(KEY_KP_4)), 0)
 	_look_goal = (_look_goal + stick * delta * 0.9).clampf(-1.0, 1.0)
 	_zoom = lerpf(_zoom, _zoom_goal, 1.0 - exp(-7.0 * delta))
-	var still := _look.distance_to(_look_goal) < 0.02
 	_look = _look.lerp(_look_goal, 1.0 - exp(-9.0 * delta))
 	var times := pow(DEEP, _zoom)
 	_station.field_of_view = rad_to_deg(2.0 * atan(tan(deg_to_rad(FIELD / 2.0)) / times))
 	var free := 1.0 - 1.0 / times
 	var at := Vector2(_look.x * _page.x, _look.y * _page.y / 2.0) * free
 	_station.view.position = Vector3(at.x, _page.y * 1.62, at.y)
-	_stare = _stare + delta if still and _zoom > 0.6 and not is_turning() else 0.0
-	if codex == "voynich" and not _word_read and seen() >= 5 and _stare > 5.0:
-		_word_read = true
-		Captions.say(self, "For a moment one word of this is plain. It says “stay.” You look again, and it is only ink.", 7.0)
 
 
 # Pictures

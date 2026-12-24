@@ -11,11 +11,11 @@ const FLAME := Vector2(-0.2, -0.05)
 const SEALS := ["lantern", "owl", "key", "whale", "moon", "bee"]
 const WAXES: Array[Color] = [Color("7d1016"), Color("16305f"), Color("245238"), Color("1c1a1a"), Color("a8813a")]
 const WAX_NAMES: Array[String] = ["Red", "Lapis", "Green", "Black", "Gold"]
-const ADDRESSES: Array[String] = ["Miss Clara Lanthorn\nBy hand, if she will come to the door", "The Keeper\nThe Light at the End of the Pier", "Whoever is on the night desk", "The Management\nAll floors", "Myself\nIn ten years"]
+const ADDRESSES: Array[String] = ["Miss Clara Lanthorn\n14 Harbor Street", "Mr. J. Fenn\nThe Lighthouse, Port Ellery", "Mrs. R. Adeyemi\nChildren's Room", "The Harbor Bookshop\n9 Mercer Row", "Miss E. Sorrel\nRare Books"]
 const HINT := "[A] [D]  Seal     [W] [S]  Color of wax     [Mouse]  Hold to work"
 const SAID: Dictionary[int, String] = {
-	Step.MELT: "Hold the spoon in the flame until the wax runs.", Step.POUR: "Now over the flap. Pour slowly. It forgives nothing.",
-	Step.PRESS: "Let it cloud over for a breath. Then press, straight down, and wait.", Step.DONE: "Sealed. The box is on the wall."}
+	Step.MELT: "Hold the spoon in the flame until the wax melts.", Step.POUR: "Pour the wax on the flap.",
+	Step.PRESS: "Wait a few seconds, then hold the seal in the wax.", Step.DONE: "The letter is sealed. You can post it in the box on the wall."}
 
 var step := Step.MELT
 var seal := 0
@@ -167,7 +167,7 @@ func _next(new_step: Step) -> void:
 func _grip() -> void:
 	if step == Step.PRESS and hand.distance_to(FLAP) < 0.07:
 		if heat > 0.8:
-			Captions.say(self, "Too hot. It would come away with the seal.", 2.5)
+			Captions.say(self, "The wax is still too hot.", 2.5)
 		else:
 			_holding = true
 			sound("lib_rare_wax", PLACE, -8.0)
@@ -176,7 +176,7 @@ func _grip() -> void:
 func _let_go() -> void:
 	if _holding and pressed < 1.0:
 		pressed = 0.0
-		Captions.say(self, "Too soon. Hold it until it sets.", 2.5)
+		Captions.say(self, "Hold the seal until the wax sets.", 2.5)
 	_holding = false
 	_show()
 

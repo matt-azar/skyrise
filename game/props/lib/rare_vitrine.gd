@@ -11,11 +11,11 @@ const LEAF := 0.86
 const TINY := Vector2(0.62, 0.03)
 ## What the lens finds: which leaf, where from 0 to 1, how near, and what to say.
 const FINDS: Array[Array] = [
-	[0, Vector2(0.19, 0.17), 0.05, "The gold and the blue were put in by hand. The press left a hole for them."],
-	[0, Vector2(0.32, 0.45), 0.09, "The ink stands up from the page. It is more varnish than ink, and as black as the day it dried, in 1455."],
-	[0, Vector2(0.52, 0.56), 0.05, "One red letter, by somebody paid by the hundred."],
-	[1, Vector2(0.5, 0.72), 0.1, "Two left sides to one coat. His friend wrote, on the page across from it: look not on his picture, but his book."],
-	[1, Vector2(0.5, 0.92), 0.08, "London, 1623. About 750 were printed, and about 235 are left."],
+	[0, Vector2(0.19, 0.17), 0.05, "This initial was painted by hand after printing."],
+	[0, Vector2(0.32, 0.45), 0.09, "Gutenberg made his ink from soot and linseed oil. It has not faded."],
+	[0, Vector2(0.52, 0.56), 0.05, "The red letters were added by hand."],
+	[1, Vector2(0.5, 0.72), 0.1, "Martin Droeshout engraved this portrait seven years after Shakespeare died."],
+	[1, Vector2(0.5, 0.92), 0.08, "About 750 copies were printed. About 235 survive."],
 ]
 const POEM: Array[String] = ["There is no frigate like a book", "To take us lands away,", "Nor any coursers like a page", "Of prancing poetry.", "This traverse may the poorest take", "Without oppress of toll;", "How frugal is the chariot", "That bears a human soul!"]
 
@@ -131,7 +131,7 @@ func _work(delta: float, _held: bool) -> void:
 		Captions.say(self, line, 3.0 + line.length() * 0.045)
 	if _on == 2 and not _told:
 		_told = true
-		Captions.say(self, "Made on a wager in 1897. Eight leaves, one line to each. The binder never read anything else.", 5.0)
+		Captions.say(self, "A poem by Emily Dickinson, with one line on each page.", 5.0)
 
 
 func _uv(which: int) -> Vector2:

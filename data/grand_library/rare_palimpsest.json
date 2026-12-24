@@ -2,24 +2,24 @@
  "title": "A leaf that was used twice",
  "leaves": [
   {
-   "ultraviolet": "I kept the list of the books of this house. It was long, and it was the only one.",
-   "infrared": "The prior needs the skin for a prayer. I am to scrape it clean myself.",
-   "raking": "If you can read this, you have brought a lamp."
+   "ultraviolet": "These are the books of this house, written down by Anselm, who keeps them. There are forty-one.",
+   "infrared": "The prior wants the parchment for a prayer. I am to scrape off this list.",
+   "raking": "Written at Michaelmas, 1311."
   },
   {
-   "ultraviolet": "I read each line once more before the knife. It is the slowest way to do it. Nobody has complained.",
-   "infrared": "A book of stars. A book of songs to sing to a child. They went to mend shoes.",
-   "raking": "Press lightly. Skin remembers."
+   "ultraviolet": "Sold this year: a book of stars, a book of songs and three books of sermons. The price was nine shillings.",
+   "infrared": "The boards went to the carpenter, and the leather to the shoemaker.",
+   "raking": "Thirty-six books are left."
   },
   {
-   "ultraviolet": "One book nobody ever asked for. I could not scrape that one. I put it in the wall and shut the wall.",
+   "ultraviolet": "One book was not sold because no buyer asked for it. I have put it in the small room behind the shelves.",
    "infrared": "The way in is behind what nobody asks for.",
-   "raking": "I have told no one. You are no one yet."
+   "raking": "The prior does not know this."
   },
   {
-   "ultraviolet": "Now there is a prayer on top. It is a good prayer. I wrote it as well as I can, and not too dark.",
-   "infrared": "Whoever you are, you are the last line of my list.",
-   "raking": "Good night. I left the lamp for you."
+   "ultraviolet": "I have scraped the list and written the prayer over it, as I was told. The last books are sold on Friday.",
+   "infrared": "This is the only record of the books. Please copy it.",
+   "raking": "Anselm, librarian of this house."
   }
  ]
 }

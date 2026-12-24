@@ -6,7 +6,7 @@ extends LibRareBench
 ## that were scored with no ink at all. The words are in rare_palimpsest.json.
 
 const LIGHTS: Array[String] = ["daylight", "raking", "ultraviolet", "infrared"]
-const SAID: Array[String] = ["Daylight. A prayer, in a careful hand.", "The lamp lies down. Every scratch throws a shadow.", "Ultraviolet. The skin glows, and old ink doesn't.", "Infrared. The new ink goes away, and leaves what was there."]
+const SAID: Array[String] = ["Daylight. The page shows a prayer.", "Raking light. Scratches cast shadows.", "Ultraviolet. Scraped ink looks dark.", "Infrared. The newer ink disappears."]
 const PAGE := Vector2(0.27, 0.371)
 const PLACE := Vector3(0, 0.83, 0.02)
 ## The part of the page, from 0 to 1, that each piece of writing is in.
@@ -95,7 +95,7 @@ func turn_leaf(step: int) -> void:
 	var found := 0
 	for kind: int in [1, 2, 3]:
 		found += int(read.has(leaf * 4 + kind))
-	Captions.say(self, "Leaf %d of %d.%s" % [leaf + 1, _words.size(), "" if found == 0 else " You have read all of it." if found == 3 else " There is more under this one."], 3.0)
+	Captions.say(self, "Leaf %d of %d.%s" % [leaf + 1, _words.size(), "" if found == 0 else " You have read all the older writing." if found == 3 else " There is more older writing on this leaf."], 3.0)
 
 
 func _started() -> void:

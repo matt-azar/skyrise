@@ -114,7 +114,7 @@ func _touch(player: Player, i: int) -> void:
 	_held.pose = Transform3D(Basis.from_euler(Vector3(deg_to_rad(48), deg_to_rad(-10), 0)), Vector3(0.18, -0.32, -0.56))
 	_held.on_use = func(reader: Player) -> void:
 		if _entry(i).is_empty():
-			Captions.say(self, "The clasps have rusted shut.", 2.5)
+			Captions.say(self, "This book is being repaired.", 2.5)
 		else:
 			LibReader.open(reader, BOOKS[i])
 	Hands.of(player).take(_held)
@@ -156,7 +156,7 @@ func _process(_delta: float) -> void:
 	var far := end.distance_to(Vector3(clampf(end.x, -0.85, 0.85), ROD.y, ROD.z))
 	if far > LONG + 0.35 or (Hands.of(player).item != _held and far > 1.0):
 		put_back(player)
-		Captions.say(self, "The chain is exactly as long as it needs to be. The book goes home.", 3.5)
+		Captions.say(self, "The chain does not reach any farther.", 3.5)
 		return
 	_hang(_which, end, clampf(1.0 - far / LONG, 0.0, 1.0))
 

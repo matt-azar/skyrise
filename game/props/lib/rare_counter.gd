@@ -8,10 +8,10 @@ const STEP := 0.0225
 const LONG := 0.0072 ## Of a bar, in meters for each one in a hundred.
 const NAMES: Array[String] = ["Latin", "English", "Italian", "German"]
 const VERDICTS: Dictionary[String, String] = {
-	"Latin": "Latin. Close, for the first three letters. Latin is always close.",
-	"English": "English. It has too many letters that work hard. This has a few that do everything.",
-	"Italian": "Italian. All four vowels at the top, as in a song. The cipher has nothing to sing.",
-	"German": "German leans on its e. The cipher leans on its o, and its words end alike, like people leaving.",
+	"Latin": "The first three letters fit Latin. The rest do not.",
+	"English": "English uses its letters more evenly than the manuscript does.",
+	"Italian": "Italian uses four vowels far more than any other letter. The manuscript has no such group.",
+	"German": "German uses E twice as often as N. The manuscript has no letter that far ahead.",
 }
 
 var card := 0
@@ -111,7 +111,7 @@ func slide_to(goal: float) -> void:
 	if goal == 0.0:
 		var name_ := NAMES[card]
 		tried[name_] = true
-		Captions.say(self, VERDICTS[name_] if tried.size() < NAMES.size() or name_ != "German" else VERDICTS[name_] + " That was the last card.", 6.0)
+		Captions.say(self, VERDICTS[name_], 6.0)
 
 
 func _key(event: InputEvent) -> void:
