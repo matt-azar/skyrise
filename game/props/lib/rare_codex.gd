@@ -61,6 +61,7 @@ func _ready() -> void:
 	_page = Vector2(about.page[0], about.page[1])
 	_thick = float(about.thick) * 0.5
 	_body = pivot(Vector3(0, high, 0))
+	_body.name = "Body"
 	_body.rotation.x = deg_to_rad(lean)
 	_cradle()
 	_left = _paint(1.0)

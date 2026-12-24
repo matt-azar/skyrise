@@ -1,0 +1,267 @@
+{
+ "clara": {
+  "name": "Augusta's letter to her sister",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "small": "March 3, 1929"
+    },
+    {
+     "hand": "Dear Clara,",
+     "points": 44
+    },
+    {
+     "hand": "You ask why it must never close, and whether I have thought about the gas bill. I have.",
+     "points": 40
+    },
+    {
+     "hand": "The winter Father died I walked about the city until four in the morning, because every door I knew was shut. Then there was a window with a light in it: a reading room that should have closed at nine. The man at the desk had fallen asleep. He woke and looked at me, and he said, “What would you like to read?”",
+     "points": 40
+    },
+    {
+     "hand": "He asked me nothing else. I have never forgotten it, and I can't remember the book.",
+     "points": 40
+    },
+    {
+     "hand": "So it stays open. Somebody will be out there at four. Let them come in.",
+     "points": 40
+    },
+    {
+     "hand": "Your Gussie",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "solutions": {
+  "name": "notebook of failed solutions",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "title": "Solutions",
+     "center": true
+    },
+    {
+     "small": "To the cipher manuscript. Staff only. In pencil, please.",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "1. It is Latin with the vowels left out. A. Pym.",
+     "points": 40
+    },
+    {
+     "hand": "It is not. Latin has endings. This has nothing but endings. E. Sorrel.",
+     "points": 40
+    },
+    {
+     "hand": "2. It is Latin with the vowels put back wrong. A. Pym.",
+     "points": 40
+    },
+    {
+     "hand": "Mr. Pym.",
+     "points": 40
+    }
+   ],
+   [
+    {
+     "hand": "3. I counted the letters. The commonest is a little o. I tried it as E, then A, then as a rest in music. It hums quite well. Mrs. Adeyemi.",
+     "points": 40
+    },
+    {
+     "hand": "4. The circles are not stars. They are islands, drawn by someone standing in the middle of one. I don't trust the edges. Dr. Halloran.",
+     "points": 40
+    }
+   ],
+   [
+    {
+     "hand": "5. It is a recipe book. The baths are soup. T. Wren, Bindery.",
+     "points": 40
+    },
+    {
+     "hand": "The binding is honest goat. Whoever made this meant it to last. That isn't what you do with nonsense. T. W.",
+     "points": 40
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "6. It is a hoax. A. Pym.",
+     "points": 40
+    },
+    {
+     "hand": "Then it is 234 pages of the most patient lie ever told, and I should like to have met the liar. E. S.",
+     "points": 40
+    }
+   ],
+   [
+    {
+     "hand": "7. Words repeat three times in a row. Nobody does that except children and people in love. Mrs. A.",
+     "points": 40
+    },
+    {
+     "hand": "8. Read it aloud, quickly, to someone asleep. They answer. Night desk.",
+     "points": 40
+    },
+    {
+     "hand": "Who is writing on the night desk's page? We have no night desk upstairs. E. S.",
+     "points": 40
+    },
+    {
+     "hand": "9. I understood one word. I was tired. When I looked again it was only ink. Dr. H.",
+     "points": 40
+    }
+   ],
+   [
+    {
+     "hand": "I have had it on this table for thirty years. Every few months someone runs up the stairs with the answer. They are always so happy.",
+     "points": 40
+    },
+    {
+     "hand": "I have stopped hoping it will be read. I should hate to lose the footsteps.",
+     "points": 44
+    },
+    {
+     "hand": "E. Sorrel",
+     "points": 40
+    },
+    {
+     "gap": 20
+    },
+    {
+     "hand": "10.",
+     "points": 40
+    }
+   ]
+  ]
+ },
+ "rules": {
+  "name": "Miss Sorrel's rules",
+  "style": "plain",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "Rare Books",
+     "center": true
+    },
+    {
+     "small": "(whispered)",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Everything here may be opened. That is what it is for."
+    },
+    {
+     "text": "Clean, dry hands."
+    },
+    {
+     "text": "Turn the leaf by its upper corner, as you would wake a child."
+    },
+    {
+     "text": "Pencils only. The visitors' book is the exception, and knows it."
+    },
+    {
+     "text": "Shut the gate. The air is part of the collection."
+    },
+    {
+     "text": "If a book will not open all the way, neither would you."
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "E. Sorrel, Keeper"
+    }
+   ]
+  ]
+ },
+ "chains": {
+  "name": "card on the chained books",
+  "style": "plain",
+  "size": [
+   0.15,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "text": "Chained, 1480 to 1700 or so. Not because readers were thieves. Because the books were expected to have so many."
+    },
+    {
+     "small": "You may take one down. You may go as far as it can."
+    }
+   ]
+  ]
+ },
+ "cases": {
+  "name": "card on the glass case",
+  "style": "plain",
+  "size": [
+   0.19,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "text": "Left: a leaf of the first book printed in the West, Mainz, about 1455. The opening of Saint Jerome's letter."
+    },
+    {
+     "text": "Middle: the title page of Shakespeare's plays, 1623. Without it, no Macbeth."
+    },
+    {
+     "text": "Right: smaller than it looks."
+    }
+   ]
+  ]
+ },
+ "gilding": {
+  "name": "card on the illuminator's desk",
+  "style": "plain",
+  "size": [
+   0.15,
+   0.19
+  ],
+  "pages": [
+   [
+    {
+     "title": "In this order",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Size where the gold will go. Breathe on it. Lay the leaf. Sweep off what is loose. Burnish."
+    },
+    {
+     "text": "Then the colors. Then the white, last."
+    },
+    {
+     "text": "The gold sits a little proud of the page. So should you."
+    },
+    {
+     "small": "E. S."
+    }
+   ]
+  ]
+ }
+}
