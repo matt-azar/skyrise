@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://nnl85jnbhjah"]
+
+[ext_resource type="PackedScene" path="res://floors/julius_caesar/floor.tscn" id="1_sshgr"]
+[ext_resource type="LightmapGIData" uid="uid://cmgds04ltfis0" path="res://floors/julius_caesar/light.lmbake" id="2_pc4vx"]
+
+[node name="JuliusCaesar" type="Node3D" unique_id=1660555412]
+metadata/bake_key = "01d264bc8cc09ce6fcc3fb69304f55ad"
+
+[node name="Floor" parent="." unique_id=16590946 instance=ExtResource("1_sshgr")]
+
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=1694806667]
+quality = 2
+texel_scale = 0.6
+light_data = ExtResource("2_pc4vx")
