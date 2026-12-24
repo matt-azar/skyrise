@@ -53,7 +53,6 @@ func _ready() -> void:
 	made.box(Vector3(0.02, 0.12, 0.03), Vector3(-0.88, 1.05, 0.025), LabHangarKit.STEEL)
 	part(made.build(), Vector3.ZERO, _screen)
 	_screen_handle = handle("", Vector3(0.88, 1.98, 0.05), Vector3(-0.46, 1.0, 0.0), func(_player: Player) -> void: _open_screen(not is_screen_open), _screen)
-	LabHangarKit.faces(self, [["porch_note", Vector2(0.3, 0.186), Vector3(DOOR_X, 1.45, 0.045)]])
 	_make_rocker()
 	_label()
 	FloorManager.when_complete(func() -> void: light(is_lit))

@@ -244,7 +244,7 @@ def porch():
     p += [b(.8, .014, .46, door, .02, .62, "#7d6a45 r0.98"), b(.7, .003, .36, door, .034, .62, "#8d7950 r0.98")]
     p += [b(.3, .2, .1, 1.42, 1.1, .11, "#3f5a4a r0.4 m0.3", r=.01), b(.32, .015, .12, 1.42, 1.3, .115, "#3f5a4a r0.4 m0.3")]
     # A small table with a glass on it, set out every evening
-    p += [lathe([[.14, 0], [.14, .015], [.025, .03], [.02, .5], [.2, .52], [.2, .54], [0, .54]], -.35, .02, 1.0, WHITE, sides=22), cyl(.06, .12, -.4, .56, .97, "#cfd6d2 r0.08"), cyl(.054, .09, -.4, .565, .97, "#e8d480 r0.1"), b(.13, .008, .19, -.27, .56, 1.04, "#6d3a2e r0.8", turn=[0, 20, 0]), hit(.3, .56, .3, -.35, 0, 1.0)]
+    p += [lathe([[.14, 0], [.14, .015], [.025, .03], [.02, .5], [.2, .52], [.2, .54], [0, .54]], -.35, .02, 1.0, WHITE, sides=22), cyl(.06, .12, -.4, .56, .97, "#cfd6d2 r0.08"), cyl(.054, .09, -.4, .565, .97, "#e8d480 r0.1"), hit(.3, .56, .3, -.35, 0, 1.0)]
     return prop(p, merge=True, lods=True, script=script("porch"))
 
 
@@ -308,18 +308,18 @@ def place():
             # The gallery
             P("hangar_seat_north", "lab_hangar_chair", 1.72, -10.75, -90, y=UP), P("hangar_seat_south", "lab_hangar_chair", 1.72, -8.0, -100, y=UP), P("hangar_racks", "lab_hangar_racks", 3.58, -11.6, -90, y=UP),
             P("hangar_table", "lab_hangar_table", 3.55, -8.9, -90, y=UP), P("hangar_tape", "lab_hangar_tape", 3.55, -9.0, -90, y=UP + .76), P("hangar_binders", "lab_hangar_binders", 3.72, -6.9, -90, y=UP), P("hangar_transit", "lab_hangar_transit", .85, -12.85, 90, y=UP),
-            doc("checklist", "checklist", 3.45, -8.45, -90, UP + .765), doc("observed", "observed", 3.9 - .012, -8.9, -90, UP + 1.62, True),
+            doc("checklist", "checklist", 3.45, -8.45, -90, UP + .765),
             # Along the west wall
             P("hangar_scrap", "lab_hangar_scrap", west + .42, -5.9, 90), P("hangar_chest", "lab_hangar_chest", west + .31, -7.78, 90), P("hangar_workbench", "lab_hangar_workbench", west + .4, -9.6, 90),
             P("hangar_locker_a", "lab_hangar_locker_0", west + .25, -11.1, 90, title="Rourke's locker", **locks), P("hangar_locker_b", "lab_hangar_locker_1", west + .25, -11.55, 90, title="the spare bulbs", **locks),
             P("hangar_tarp", "lab_hangar_tarp", -18.55, -13.5), P("hangar_scale", "lab_hangar_scale", -16.6, -10.6), doc("scrap_log", "scrap_log", west + .5, -5.12, 90, .925),
             # South wall
             P("hangar_flood", "lab_hangar_flood", -14.9, -4.6, 124), P("hangar_board", "lab_hangar_board", -14.2, south, 180), P("hangar_extinguisher", "lab_hangar_extinguisher", -12.85, south, 180), P("hangar_days", "lab_hangar_days", -4.1, south, 180),
-            doc("rules", "rules", -13.85, south - .036, 180, 1.62, True), doc("crane_card", "crane_card", -14.2, south - .036, 180, 1.6, True), doc("notice", "notice", -14.56, south - .036, 180, 1.63, True),
+            doc("rules", "rules", -13.98, south - .036, 180, 1.62, True), doc("crane_card", "crane_card", -14.42, south - .036, 180, 1.6, True),
             P("hangar_tractor", "lab_hangar_tractor", -2.65, -3.33, -90), P("hangar_trolley", "lab_hangar_trolley", -1.45, -8.72),
             # Under the gallery
             P("hangar_porch", "lab_hangar_porch", 3.9, -11.1, -90), P("hangar_plot", "lab_hangar_plot", 3.1, -7.25, -90), P("hangar_cartons", "lab_hangar_cartons", 3.05, -14.55, 0),
-            doc("bulb_log", "bulb_log", 2.86, -11.37, -78, .57), doc("plot_note", "plot_note", 3.9 - .012, -5.4, -90, 1.6, True),
+            doc("plot_note", "plot_note", 3.9 - .012, -5.4, -90, 1.6, True),
         ],
         "lights": [desk_glow("hangar_porch_glow", 3.3, -10.0, 1.9, .5, 3.2), tubes("hangar_under_light", 1.2, -6.9, 2.8, .5, 4), desk_glow("hangar_bench_glow", -19.3, -5.6, 1.6, .35, 2.2)],
         "walls": [],
@@ -332,7 +332,7 @@ def view(name, x, y, z, yaw, pitch, **k): return {"name": name, "at": [x, y, z],
 E = 1.67
 VIEWS = [
     view("wide", -1, 2.4, -3.0, 62, 2), view("arrival", -9, E, -1.2, 0, 8), view("west", -11.5, E, -3.2, 78, 0), view("scrap", -17.9, E, -5.6, 90, -18), view("bench", -17.6, E, -9.4, 90, -10), view("tarp", -16.3, E, -11.9, 48, -14), view("scale", -14.6, 1.8, -9.4, 60, -12),
-    view("south", -11, E, -7.5, 205, 2), view("southeast", -6.2, E, -6.6, 222, -8), view("east", -4.6, E, -7.6, 270, 2), view("porch", -.4, E, -11.2, 270, -4), view("porch_near", 2.1, E, -10.4, 280, -4), view("plot", 1.2, E, -7.2, 270, -14),
+    view("south", -15.6, E, -6.6, 195, 2), view("southeast", -3.6, E, -7.4, 160, 2), view("east", -3.7, E, -7.6, 270, 2), view("porch", -.4, E, -11.2, 270, -4), view("porch_near", 2.1, E, -10.4, 280, -4), view("plot", 1.2, E, -7.2, 270, -14),
     view("gallery", 2.6, UP + E, -13.7, 150, -14), view("gallery_back", 1.5, UP + E, -6.2, 335, -8), view("over", 1.6, UP + E, -9, 78, -20), view("chairs", -2.4, E, -12.6, 200, -12), view("roof", -12, E, -5, 320, 38),
     view("doors", -5, E, -10.5, 20, 4),
     view("up_0", 0, 5, 0, 0, 0, station="Generated/Props/HangarConsole/Field", call=["start_up", 1.0]), view("up_east", -5.5, E, -5.2, 290, 6), view("up_west", -11.5, E, -4.2, 85, 6), view("up_over", 1.0, UP + E, -5.9, 70, -14), view("up_tarp", -16.0, E, -11.6, 48, -4),

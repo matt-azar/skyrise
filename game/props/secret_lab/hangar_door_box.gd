@@ -51,7 +51,7 @@ func _press(_player: Player, which: int) -> void:
 	if which == 1:
 		_doors.stop()
 	elif which == 2 and _doors.is_away:
-		Captions.say(self, "The Article is out. Leave the door open for it.", 3.0)
+		Captions.say(self, "The doors stay open while the Article is out.", 3.0)
 	else:
 		var opens := which == 0
 		if opens and not _doors.wants_open and not hangs:

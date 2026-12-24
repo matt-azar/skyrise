@@ -1,9 +1,9 @@
 class_name LabHangarDays
 extends Prop
-## The board by the way in: "This hangar has gone 5614 days without a visitor". The
-## button under it does what it should.
+## The board by the way in: days since the craft arrived. The button under it adds
+## one.
 
-const DAYS := 5614 # From the summer of 1947 to November 1962
+const DAYS := 5610 # From July 8, 1947 to November 16, 1962
 
 var days := DAYS
 
@@ -15,25 +15,16 @@ func _ready() -> void:
 	LabHangarKit.faces(self, [["days", Vector2(1.1, 0.64), Vector3(0, 2.3, 0.03)]])
 	for i: int in 4:
 		_digits.append(part(null, Vector3(-0.263 + i * 0.175, 2.3 + 0.005, 0.034)))
-	handle("Press the button under the board", Vector3(0.16, 0.16, 0.12), Vector3(0, 1.5, 0.05), func(_player: Player) -> void: press())
+	handle("Advance the counter", Vector3(0.16, 0.16, 0.12), Vector3(0, 1.5, 0.05), func(_player: Player) -> void: press())
 	_show()
 
 
+## Counts one day more, as somebody did every morning.
 func press() -> void:
 	sound("button", Vector3(0, 1.5, 0.05), -6.0)
-	if days == 0:
-		sound("lab_hangar_flip", Vector3(0, 2.3, 0.05), -10.0)
-		return
-	var from := days
-	days = 0
-	var roll := create_tween()
-	for i: int in 9:
-		roll.tween_callback(func() -> void:
-			sound("lab_hangar_flip", Vector3(0, 2.3, 0.05), -6.0, randf_range(0.9, 1.1))
-			_draw(int(from * (1.0 - (i + 1) / 9.0))))
-		roll.tween_interval(0.13 + i * 0.02)
-	roll.tween_callback(_show)
-	roll.tween_callback(func() -> void: sound("desk_bell", Vector3(0, 2.3, 0), -12.0))
+	sound("lab_hangar_flip", Vector3(0, 2.3, 0.05), -8.0)
+	days = mini(days + 1, 9999)
+	_show()
 
 
 func _show() -> void:

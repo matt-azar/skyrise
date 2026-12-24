@@ -245,7 +245,7 @@ func _build_gate() -> void:
 				var way := b - a
 				made.box(Vector3(way.length() * 1.15, 0.026, 0.009) if link % 2 == 0 else Vector3(way.length() * 1.15, 0.009, 0.026), (a + b) / 2.0, LabHangarKit.YELLOW, Vector3(0, 0, rad_to_deg(atan2(way.y, way.x))))
 	made.box(Vector3(0.62, 0.2, 0.008), Vector3(0, 0.74, 0.035), LabHangarKit.YELLOW)
-	made.text("VIEW ENDS HERE", 0.055, Vector3(0, 0.74, 0.0395), LabHangarKit.MAGENTA, "sign")
+	made.text("KEEP BEHIND CHAIN", 0.055, Vector3(0, 0.74, 0.0395), LabHangarKit.MAGENTA, "sign")
 	part(made.build(), Vector3.ZERO, _gate)
 
 

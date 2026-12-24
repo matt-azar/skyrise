@@ -1,12 +1,8 @@
 {
   "lines": {
-    "vail_power": { "voice": "bf_emma", "effect": "speaker", "text": "Power is good. Now the coils, in opposite pairs. One, then five." },
-    "vail_coils": { "voice": "bf_emma", "effect": "speaker", "text": "The ring is balanced. Tune it. Listen for the beat to slow down." },
-    "vail_tuned": { "voice": "bf_emma", "effect": "speaker", "text": "There. They agree. You may raise the field. Slowly, please." },
-    "vail_field": { "voice": "bf_emma", "effect": "speaker", "text": "Field is up. Whatever is floating was not tied down. We did ask." },
-    "rourke_doors": { "voice": "am_michael", "effect": "speaker", "text": "Doors are opening. Mind the edge. There isn't any more building after that." },
-    "rourke_tape": { "voice": "am_michael", "effect": "tape", "text": "Pete Rourke, crew chief. The tractor starts, the crane works, and the coffee is fresh. Sit wherever you like. We oiled the chair." },
-    "vail_tape": { "voice": "bf_emma", "effect": "tape", "text": "Doctor Vail. For the record, I built the lifting field to see what the Article weighs. It weighs what it wants to. On Tuesdays it weighs less." },
-    "tull_tape": { "voice": "am_onyx", "effect": "tape", "text": "Colonel Tull. This hangar was cleaned for inspection. There is no inspection. I just thought it ought to look nice." }
+    "vail_field": { "voice": "bf_emma", "effect": "speaker", "text": "The field is at working level. Loose objects will float. Hold the setting and record it." },
+    "rourke_doors": { "voice": "am_michael", "effect": "speaker", "text": "The bay doors are opening. Stay behind the chain." },
+    "rourke_tape": { "voice": "am_michael", "effect": "tape", "text": "Rourke, hangar. November fifteenth, 1962. The crane and the tractor were serviced today. The bay doors were opened and shut twice. The hangar lights are to stay on." },
+    "vail_tape": { "voice": "bf_emma", "effect": "tape", "text": "Lenore Vail. October third, 1962. Lifting field, run eighty-seven. The Article lifted at thirty-eight per cent of full power. In run one, in May 1955, it lifted at sixty-one per cent. The coils have not been changed." }
   }
 }

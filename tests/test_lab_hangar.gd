@@ -258,9 +258,9 @@ func test_lab_hangar_small_things_work() -> void:
 	var player := (await enter("HangarDays")).get_tree().get_first_node_in_group(&"player") as Player
 	var days := await enter("HangarDays") as LabHangarDays
 	await stand(days, Vector3(0, 0, 0.9))
-	await use(_prompted(days, "Press the button"), "the button under the board")
-	equal(days.days, 0, "days without a visitor")
-	equal(JSON.parse_string(JSON.stringify(days.capture())) as float, 0.0, "days saved")
+	await use(_prompted(days, "Advance the counter"), "the button under the board")
+	equal(days.days, LabHangarDays.DAYS + 1, "days on the board")
+	equal(JSON.parse_string(JSON.stringify(days.capture())) as float, LabHangarDays.DAYS + 1.0, "days saved")
 	var tractor := await enter("HangarTractor") as LabHangarTractor
 	await stand(tractor, Vector3(1.0, 0, -0.35))
 	await use(tractor.get_node(^"Seat1") as Interactable, "the tractor's seat")
@@ -338,7 +338,7 @@ func test_lab_hangar_gallery_things_work() -> void:
 	check(racks.is_open, "the rectifier is shut")
 	var tape := await enter("HangarTape") as LabHangarTape
 	await stand_on(2.6, -9.0, 3.0)
-	await use(_prompted(tape, "Play the crew's tape"), "the tape")
+	await use(_prompted(tape, "Play the tape"), "the tape")
 	equal(tape.next, 1, "the next tape")
 	var transit := await enter("HangarTransit") as LabHangarTransit
 	await stand(transit, Vector3(0, 0, 1.0))

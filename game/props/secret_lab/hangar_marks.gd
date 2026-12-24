@@ -13,7 +13,6 @@ func _ready() -> void:
 	var made := BowlingAssembly.new()
 	made.text("1", 3.6, Vector3(WEST + 0.006, 4.9, -12.7), BLACK, "bold", Vector3(0, 90, 0))
 	made.text("BAY", 0.8, Vector3(WEST + 0.006, 6.0, -10.3), BLACK, "bold", Vector3(0, 90, 0))
-	made.text("LEAVE THE LIGHT ON", 0.42, Vector3(WEST + 0.006, 4.75, -6.6), BLACK, "bold", Vector3(0, 90, 0))
 	made.text("HANGAR", 0.62, Vector3(-9.0, 5.35, SOUTH - 0.006), BLACK, "bold", Vector3(0, 180, 0))
 	made.text("51", 1.5, Vector3(-17.4, 5.0, SOUTH - 0.006), BLACK, "bold", Vector3(0, 180, 0))
 	made.text("BAY DOORS", 0.24, Vector3(-17.2, 2.55, NORTH + 0.006), BLACK, "bold")

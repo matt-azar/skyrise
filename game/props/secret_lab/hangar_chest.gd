@@ -2,7 +2,7 @@ class_name LabHangarChest
 extends Prop
 ## The crew's tool chest. Every drawer slides, and a wrench can be borrowed.
 
-const LABELS: Array[String] = ["wrenches", "sockets", "files", "fuses", "odd_ones", "returned"]
+const LABELS: Array[String] = ["wrenches", "sockets", "files", "fuses", "samples", "lost_items"]
 const HIGH := 0.125
 const FIRST := 1.0 # The middle of the top drawer
 
@@ -84,7 +84,7 @@ func _fill(made: BowlingAssembly, i: int) -> void:
 		4: # What was left over after every inspection of the Article
 			for k: int in 5:
 				made.lathe([Vector2(0, 0), Vector2(0.018, 0.002), Vector2(0.02, 0.01), Vector2(0.012, 0.016), Vector2(0, 0.017)], Vector3(-0.24 + k * 0.12, floor_y, 0.1 + (k % 2) * 0.05), "#c9c8d8 r0.15 m0.9", Vector3.ZERO, 5 + k)
-		5: # Things it gave back
+		5: # A wallet, a dime, a glove
 			made.box(Vector3(0.05, 0.01, 0.09), Vector3(-0.22, floor_y + 0.006, 0.1), "#2b2a27 r0.6")
 			made.cylinder(0.014, 0.004, Vector3(-0.05, floor_y + 0.003, 0.12), "#a9712e r0.35 m0.8", Vector3.ZERO, 16)
 			made.rounded(Vector3(0.07, 0.035, 0.05), 0.012, Vector3(0.1, floor_y + 0.018, 0.1), "#7a2b22 r0.7")
@@ -94,8 +94,6 @@ func _fill(made: BowlingAssembly, i: int) -> void:
 func slide(i: int, now: bool) -> void:
 	open[i] = now
 	sound("office80_drawer_open" if now else "office80_drawer_close", _drawers[i].position + Vector3(0, 0, 0.3), -10.0, 1.1)
-	if i == 5 and now:
-		Captions.say(self, "A wallet, a dime, a glove. All returned.", 3.5)
 	_contents[i].show()
 	var glide := create_tween()
 	glide.tween_property(_drawers[i], "position:z", 0.33 if now else 0.0, 0.35).set_trans(Tween.TRANS_SINE)

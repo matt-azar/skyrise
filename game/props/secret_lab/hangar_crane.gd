@@ -134,7 +134,7 @@ func grab() -> void:
 	if carried < 0:
 		var found := under_hook()
 		if found < 0:
-			_station.say_hint("Nothing under the hook. Line up the yellow spot, then [Ctrl] down.")
+			_station.say_hint("There is nothing under the hook. Line up the yellow spot, then lower the hook with [Ctrl].")
 			sound("lab_hangar_chain", hook, -10.0)
 			return
 		carried = found
@@ -144,9 +144,9 @@ func grab() -> void:
 		_station.say_hint("%s. %s tons.      [Shift]  Up" % [LOADS[found].title, LOADS[found].tons])
 		return
 	if hook.y > _lowest() + 0.12:
-		_station.say_hint("Set it down first.      [Ctrl]  Down")
+		_station.say_hint("Lower the load to the floor first.      [Ctrl]  Down")
 	elif not is_clear(carried, Vector2(hook.x, hook.z)):
-		_station.say_hint("No room to stand it there.")
+		_station.say_hint("There is no room for the load here.")
 	else:
 		var let_go := carried
 		carried = -1
@@ -227,7 +227,7 @@ func move(by: Vector3) -> void:
 		else:
 			next = Vector3(hook.x, maxf(next.y, hook.y), hook.z)
 			if _station.in_use() and carried >= 0 and Vector2(hook.x, hook.z).distance_to(MIDDLE) < ROUND + 1.8:
-				_station.say_hint("Not over the Article, unless it hangs high.      [Shift]  Up")
+				_station.say_hint("Raise the load to pass over the Article.      [Shift]  Up")
 		_velocity *= 0.5
 	hook = next
 
@@ -329,7 +329,7 @@ func _build_load(i: int) -> void:
 				var way := Basis(Vector3.UP, deg_to_rad(turn))
 				var out := 0.425 if turn != 90.0 else 0.525
 				made.text("LIGHT BULBS", 0.085, way * Vector3(0, 0.68, out), "#2a2118 r0.9", "bold", Vector3(0, turn, 0))
-				made.text("100 W   5 GROSS   PORCH", 0.05, way * Vector3(0, 0.25, out), "#2a2118 r0.9", "bold", Vector3(0, turn, 0))
+				made.text("100 W   5 GROSS", 0.05, way * Vector3(0, 0.25, out), "#2a2118 r0.9", "bold", Vector3(0, turn, 0))
 		2:
 			for z: float in [-0.4, 0.0, 0.4]:
 				made.box(Vector3(1.0, 0.09, 0.1), Vector3(0, 0.045, z), "#8b6a3e r0.85")

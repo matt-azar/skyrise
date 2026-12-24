@@ -35,7 +35,7 @@ func _ready() -> void:
 	made.box(Vector3(0.02, 0.14, 0.03), Vector3(0.57, 0, 0.022), LabHangarKit.ALUMINUM)
 	made.box(Vector3(0.36, 0.12, 0.004), Vector3(0.31, 0.16, 0.012), LabHangarKit.YELLOW)
 	made.text("6000 VOLTS", 0.05, Vector3(0.31, 0.178, 0.0146), LabHangarKit.MAGENTA, "sign")
-	made.text("ALSO WARM", 0.028, Vector3(0.31, 0.13, 0.0146), LabHangarKit.MAGENTA, "sign")
+	made.text("OPEN BREAKER FIRST", 0.028, Vector3(0.31, 0.13, 0.0146), LabHangarKit.MAGENTA, "sign")
 	part(made.build(), Vector3.ZERO, _door)
 	_handle = handle("", Vector3(0.62, 1.7, 0.07), Vector3(0.31, 0, 0), func(_player: Player) -> void:
 		_swing(not is_open)

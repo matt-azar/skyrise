@@ -1,10 +1,6 @@
 {
- "rourke_doors": "df305cc60c",
- "rourke_tape": "00552465ca",
- "tull_tape": "14d2656781",
- "vail_coils": "ba3969bae1",
- "vail_field": "1f388e35e0",
- "vail_power": "499ae022ca",
- "vail_tape": "f41fc74839",
- "vail_tuned": "422becfdaa"
+ "rourke_doors": "353c340eff",
+ "rourke_tape": "bc4363f2d2",
+ "vail_field": "1e59336084",
+ "vail_tape": "af628f6c74"
 }

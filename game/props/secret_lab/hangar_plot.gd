@@ -5,9 +5,9 @@ extends Prop
 
 ## Points are parts of the map, from its upper left corner.
 const TRACKS: Array[Dictionary] = [
-	{"title": "July 1947. Arrival.", "path": [Vector2(0.0, 0.08), Vector2(0.2, 0.2), Vector2(0.36, 0.33), Vector2(0.44, 0.42), Vector2(0.49, 0.48), Vector2(0.5, 0.5)]},
-	{"title": "Before that. Same week. It seems to have looked around first.", "path": [Vector2(0.62, 0.0), Vector2(0.6, 0.25), Vector2(0.7, 0.42), Vector2(0.62, 0.62), Vector2(0.45, 0.66), Vector2(0.4, 0.5), Vector2(0.46, 0.38), Vector2(0.56, 0.4), Vector2(0.55, 0.52), Vector2(0.5, 0.5)]},
-	{"title": "Not dated. We do not know this trip. We do not know this date.", "path": [Vector2(0.5, 0.5), Vector2(0.54, 0.42), Vector2(0.52, 0.3), Vector2(0.42, 0.24), Vector2(0.34, 0.34), Vector2(0.36, 0.52), Vector2(0.46, 0.7), Vector2(0.6, 0.74), Vector2(0.68, 0.6), Vector2(0.6, 0.48), Vector2(0.5, 0.5)]},
+	{"title": "Track 1. July 8, 1947.", "path": [Vector2(0.0, 0.08), Vector2(0.2, 0.2), Vector2(0.36, 0.33), Vector2(0.44, 0.42), Vector2(0.49, 0.48), Vector2(0.5, 0.5)]},
+	{"title": "Track 2. July 6, 1947.", "path": [Vector2(0.62, 0.0), Vector2(0.6, 0.25), Vector2(0.7, 0.42), Vector2(0.62, 0.62), Vector2(0.45, 0.66), Vector2(0.4, 0.5), Vector2(0.46, 0.38), Vector2(0.56, 0.4), Vector2(0.55, 0.52), Vector2(0.5, 0.5)]},
+	{"title": "Track 3. Date not determined.", "path": [Vector2(0.5, 0.5), Vector2(0.54, 0.42), Vector2(0.52, 0.3), Vector2(0.42, 0.24), Vector2(0.34, 0.34), Vector2(0.36, 0.52), Vector2(0.46, 0.7), Vector2(0.6, 0.74), Vector2(0.68, 0.6), Vector2(0.6, 0.48), Vector2(0.5, 0.5)]},
 ]
 const MAP := Vector2(1.84, 1.4)
 const SECONDS := 9.0
@@ -75,14 +75,14 @@ func is_running() -> bool:
 func play_next() -> void:
 	sound("plant_throw", Vector3(0.6, 0.6, 0.6), -10.0)
 	if is_live:
-		Captions.say(self, "The pen is busy. The Article is out.", 3.0)
+		Captions.say(self, "The recorder is in use while the Article is out.", 3.0)
 		return
 	var count := TRACKS.size() + (1 if not _flown.is_empty() else 0)
 	track = _known % count
 	_known += 1
 	_along = 0.0
 	_drawn = PackedVector2Array()
-	Captions.say(self, String(TRACKS[track].title) if track < TRACKS.size() else "Today. Pilot not recorded.", 5.0)
+	Captions.say(self, String(TRACKS[track].title) if track < TRACKS.size() else "Track 4. November 16, 1962.", 5.0)
 	_motor.play()
 
 

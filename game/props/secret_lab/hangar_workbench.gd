@@ -1,7 +1,6 @@
 class_name LabHangarWorkbench
 extends Prop
-## The crew's bench: a drill press that turns, a vise that closes, and a pot of coffee
-## that has been hot since 1947.
+## The crew's bench: a drill press that turns, a vise that closes, and a pot of coffee.
 
 const TOP := 0.92
 
@@ -58,7 +57,7 @@ func _ready() -> void:
 func pour(player: Player) -> void:
 	var console := LabHangarConsole.on(self)
 	if console != null and console.power > 0.12:
-		Captions.say(self, "It will not pour. It stays right where it is.", 3.0)
+		Captions.say(self, "The coffee does not pour while the field is on.", 3.0)
 		sound("lab_hangar_splash", Vector3(-0.52, TOP + 0.2, 0), -10.0)
 		return
 	sound("office80_pour", Vector3(-0.5, TOP + 0.1, 0.1), -6.0)
