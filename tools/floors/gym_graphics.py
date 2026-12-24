@@ -241,7 +241,7 @@ w.done()
 # Level 18: people the size of people, where a wall between other things is free.
 w = Wall("boxing", 0, "x", -7.9, E, start=-10.0, end=-8.0)
 w.rings(-9.02, 1.2, [c_orange, c_white, c_orange], 0.32)
-w.figure("boxer", -8.95, 0.13, 1.95, c_ink, c_orange)
+w.figure("boxer", -8.95, 0.13, 1.95, c_ink, c_white)
 w.done()
 w = Wall("lockers", 0, "z", 14.85, N, start=-19.0, end=-8.6)
 w.figure("bather", -10.05, 0.13, 1.85, c_ink, c_green)
