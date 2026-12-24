@@ -1,0 +1,227 @@
+{
+ "lines": {
+  "film_welcome": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "Welcome to the Annex. You have signed forty-one forms. You may now sit down."
+  },
+  "film_walter": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "This is Walter. Walter has a hat, a pension, and a question. Walter may not ask it."
+  },
+  "film_article": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "This is the Article. It came down in 1947, with its door open and nobody home.",
+   "say": "This is the Article. It came down in nineteen forty-seven, with its door open and nobody home."
+  },
+  "film_polish": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "Do not polish the Article. It is clean. It was always clean. Something may be polishing it."
+  },
+  "film_measure": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "Do measure it. Measure it on Monday. Measure it on Friday. Write down both numbers, and do not compare them."
+  },
+  "film_porch": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "When someone is out late, what do we do? We leave a light on. That is the whole of Project Porchlight."
+  },
+  "film_ready": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "So we have made ready. We built it a chair. We built it forty chairs. We built it buttons, because everyone likes a button."
+  },
+  "film_rules": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "If it comes: do not wave. Do not salute. Do not offer it the pie until it has looked at the pie."
+  },
+  "film_home": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "Then put on your hat, Walter, and go home. It will want the place to itself."
+  },
+  "film_hello": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "Hello. This part is for you.",
+   "speed": 0.9
+  },
+  "film_elevator": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "You came up by yourself, in the elevator. You looked behind the cabinet. We hoped you would.",
+   "speed": 0.92
+  },
+  "film_room": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "We put out a great many chairs, so that you could choose. That is a good one.",
+   "speed": 0.92
+  },
+  "film_standing": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "We put out a great many chairs. You are standing. That is all right. We talked about that.",
+   "speed": 0.92
+  },
+  "film_nobody": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "Nobody is behind you. We all went home. We only wanted you to know that you were expected.",
+   "speed": 0.9
+  },
+  "film_time": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "Take your time. Touch anything. The light is on.",
+   "speed": 0.88
+  },
+  "film_last": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "And when you go home, please leave the door open. We would like to see how it is done.",
+   "speed": 0.86
+  },
+  "slide_1": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Slide one. Ridgeway, Nebraska. Nine lights in a row. It was geese. The geese were asked to stop."
+  },
+  "slide_2": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Slide two. This is a flaw in the lens. We have nineteen pictures of it, over nineteen states."
+  },
+  "slide_3": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "A hubcap, thrown by a boy. A good arm. That is Rourke, and he works here now."
+  },
+  "slide_4": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "The planet Venus. It has been reported eleven hundred times, and has never once apologized."
+  },
+  "slide_5": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "This one is in upside down. Or it isn't. That is what the file is about."
+  },
+  "slide_6": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "That is a trout. That is mine. Next slide."
+  },
+  "slide_7": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "The field, the morning after. The wheat is standing. That was what was wrong with it."
+  },
+  "slide_8": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "The Article, as found. Door open. The seat was still warm."
+  },
+  "slide_9": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "The elevator. Engineering asked me what floor it should stop at. I said, all of them."
+  },
+  "slide_10": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "This is this room. I don't have a date for this one. I don't have who took it."
+  },
+  "slide_11": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "That is the last slide. Lights, please."
+  },
+  "phone_dell": {
+   "voice": "am_puck",
+   "effect": "phone",
+   "text": "Front gate. Nobody's come in. Nobody's going to say they did, either. You have a good night, sir. Or ma'am. Or otherwise."
+  },
+  "phone_crane": {
+   "voice": "af_nicole",
+   "effect": "phone",
+   "text": "Weights and Measures, after hours. I'm at home, dear. Everything is where it should be. I measured."
+  },
+  "phone_okafor": {
+   "voice": "af_heart",
+   "effect": "phone",
+   "text": "Oh, you found the telephone. Good. You don't have to say anything. I'll just stay on a moment. There. That was nice."
+  },
+  "phone_rourke": {
+   "voice": "am_michael",
+   "effect": "phone",
+   "text": "Rourke. If it's humming, that's normal. If it stops humming, that's also normal."
+  },
+  "phone_vail": {
+   "voice": "bf_emma",
+   "effect": "phone",
+   "text": "If this is who I think it is, I have four hundred questions. If it's Amos, go to bed."
+  },
+  "phone_halasz": {
+   "voice": "bm_george",
+   "effect": "phone",
+   "text": "Don't speak. I would like to listen to the line. Yes. Thank you. That is what I thought."
+  },
+  "phone_tull": {
+   "voice": "am_onyx",
+   "effect": "phone",
+   "text": "Tull. I'm at home. We all are. I had them leave the red one connected. I thought somebody might like to be answered."
+  },
+  "phone_cleared": {
+   "voice": "am_onyx",
+   "effect": "phone",
+   "text": "Tull. That's eight stamps. Bottom drawer, on the left. It's for you."
+  },
+  "phone_porch": {
+   "voice": "am_onyx",
+   "effect": "phone",
+   "text": "Tull. The porch light's gone off. No harm done. Just turn it back on, would you?"
+  },
+  "phone_thanks": {
+   "voice": "am_onyx",
+   "effect": "phone",
+   "text": "There it is. I can see it from here. Thank you."
+  },
+  "letter_1": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Letter. To whom it may concern. No. Dear visitor. No. Dear friend. We have your vehicle. It is in good condition. Strike that. It is in better condition than we are."
+  },
+  "letter_2": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "July again. The mess made a cake. Nobody knew how many candles, so we used one, and called it the porch light."
+  },
+  "letter_3": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Memorandum, for the last man out. Leave the chairs. Leave the lights. Do not leave a note. I have left a note."
+  },
+  "practice_1": {
+   "voice": "am_puck",
+   "effect": "tape",
+   "text": "Good evening. I am the Visitor. I have come about the light."
+  },
+  "practice_2": {
+   "voice": "am_puck",
+   "effect": "tape",
+   "text": "No, thank you. I do not eat. Is that pie?"
+  },
+  "practice_3": {
+   "voice": "am_puck",
+   "effect": "tape",
+   "text": "This is a nice chair. I will now sit in the other one."
+  }
+ }
+}
