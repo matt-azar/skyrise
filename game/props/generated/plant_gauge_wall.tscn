@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/plant/gauge_wall.gd" id="ext_1"]
+
+[node name="PlantGaugeWall" type="StaticBody3D" unique_id=1001229452]
+script = ExtResource("ext_1")

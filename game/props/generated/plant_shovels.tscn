@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/plant/shovels.gd" id="ext_1"]
+
+[node name="PlantShovels" type="StaticBody3D" unique_id=565903383]
+script = ExtResource("ext_1")

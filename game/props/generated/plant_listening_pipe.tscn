@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/plant/listening_pipe.gd" id="ext_1"]
+
+[node name="PlantListeningPipe" type="StaticBody3D" unique_id=502827534]
+script = ExtResource("ext_1")
