@@ -4,6 +4,7 @@ extends TestSuite
 const PROPS := "Generated/Props/Training"
 
 
+# At real speed: the stills are unpacked in the background.
 func test_security_training_examination() -> void:
 	var console := await _find("Console") as SecurityExamConsole
 	var net := SecurityNet.of(console)

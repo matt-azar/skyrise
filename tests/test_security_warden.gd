@@ -68,6 +68,7 @@ func test_security_warden_desk() -> void:
 	check(not voice.is_speaking() and not machine.is_processing(), "it still runs")
 
 
+# At real speed: the stills are unpacked in the background.
 func test_security_warden_model_and_screens() -> void:
 	await _go(Vector3(-15.95, 0.02, 3.0))
 	var net := SecurityNet.of(game)
@@ -115,6 +116,7 @@ func test_security_warden_model_and_screens() -> void:
 	equal(screens.get(&"chosen"), chosen, "the camera after loading")
 
 
+# At real speed: the opponent thinks in the background.
 func test_security_warden_postal_chess() -> void:
 	await _go(Vector3(-17.8, 0.02, -2.6))
 	var table := _prop("WardenChess")

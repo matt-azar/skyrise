@@ -12,6 +12,7 @@ const REMARKS: Array[String] = ["No hurry.", "I had to think.", "You hummed whil
 ## Seconds before an answer can come.
 var post_time := 8.0
 
+var _thinking := -1 # The task that finds the reply.
 var _card: Document
 var _since := 0.0
 var _count := 15
@@ -82,14 +83,28 @@ func _is_watched() -> bool:
 	return camera != null and camera.global_position.distance_to(board) < 14.0 and camera.is_position_in_frustum(board)
 
 
+## A task that nobody waits for crashes the game when it closes.
+func _finish_thinking() -> void:
+	if _thinking >= 0:
+		WorkerThreadPool.wait_for_task_completion(_thinking)
+		_thinking = -1
+
+
+func _exit_tree() -> void:
+	_finish_thinking()
+
+
 func _reply() -> void:
 	var game := _game
 	var thinker := rules.copy()
 	var found: Array[Vector2i] = [Vector2i(-1, -1)]
+	_finish_thinking()
 	var task := WorkerThreadPool.add_task(func() -> void: found[0] = thinker.think(3))
-	while not WorkerThreadPool.is_task_completed(task):
+	_thinking = task
+	while _thinking == task and not WorkerThreadPool.is_task_completed(task):
 		await get_tree().process_frame
-	WorkerThreadPool.wait_for_task_completion(task)
+	if _thinking == task:
+		_finish_thinking()
 	if game != _game or not is_inside_tree():
 		return
 	var kind := absi(rules.squares[found[0].x])
