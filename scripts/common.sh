@@ -45,6 +45,8 @@ import_project() {
 		if ((code == 0)) && ! grep -qP "$errors" "$log.part"; then
 			rm -f "$log.part"
 			touch "$stamp"
+			# Light was once imported for each floor, 2.5 GB in all. Godot never clears that.
+			compgen -G "$root/floors/*/light.exr" >/dev/null || rm -f -- "$root"/.godot/imported/light.exr-*
 			return 0
 		fi
 	done

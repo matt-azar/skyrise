@@ -5,10 +5,13 @@ extends Node3D
 signal ready_to_play
 
 const AUTOSAVE_SECONDS := 30.0
+const LAST_FRAMES := 5 # Two more than Godot prepares ahead of the card.
 const OPEN_AIR := preload("res://art/blue_hour.tres")
 const UNDERGROUND := preload("res://art/underground.tres")
 
 var playing := false
+
+var _is_closing := false
 
 @onready var player: Player = $Player
 @onready var elevator: Elevator = $Elevator
@@ -66,7 +69,11 @@ func _notification(what: int) -> void:
 ## still queued in the background when it closes, Godot 4.7 can wait forever: a
 ## thread that wakes and sees them goes back to sleep without saying it may stop.
 func quit(code := 0) -> void:
+	if _is_closing:
+		return
+	_is_closing = true
 	store()
+	_go_dark()
 	# Playing sounds are only let go after the next mix, and Godot complains if
 	# it closes before then.
 	process_mode = Node.PROCESS_MODE_DISABLED
@@ -75,17 +82,51 @@ func quit(code := 0) -> void:
 			+ find_children("*", "AudioStreamPlayer3D", true, false):
 		sound.call(&"stop")
 	await get_tree().create_timer(0.1).timeout
-	# Drawing and new props ask for shaders. Frames must go on, or the last work for
-	# the card piles up and can crash the driver.
+	# Drawing and new props would ask for more shaders.
 	get_viewport().disable_3d = true
 	floors.hide()
 	await floors.halt()
-	# The queue is served in order, so all that was in it has begun once this is done.
+	_leave(get_tree(), self, code)
+
+
+## The last of closing, which outlives the game itself. Everything in it goes while
+## frames are still drawn, so that the card is done with it all before Godot stops.
+static func _leave(tree: SceneTree, game: Node, code: int) -> void:
+	await _finish_background_work(tree)
+	game.queue_free()
+	for i: int in LAST_FRAMES:
+		await tree.process_frame
+	await _finish_background_work(tree)
+	tree.quit(code)
+
+
+## The queue is served in order, so all that was in it has begun once this is done.
+static func _finish_background_work(tree: SceneTree) -> void:
 	var last := WorkerThreadPool.add_task(func() -> void: pass)
 	while not WorkerThreadPool.is_task_completed(last):
-		await get_tree().process_frame
+		await tree.process_frame
 	WorkerThreadPool.wait_for_task_completion(last)
-	get_tree().quit(code)
+
+
+## Closing in the middle of a ride can take a few seconds.
+func _go_dark() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	var layer := CanvasLayer.new()
+	layer.layer = 128
+	var black := ColorRect.new()
+	black.color = Color.BLACK
+	black.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(black)
+	var words := Label.new()
+	words.text = "Closing"
+	words.set_anchors_preset(Control.PRESET_FULL_RECT)
+	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	words.add_theme_font_size_override(&"font_size", 32)
+	words.modulate.a = 0.6
+	layer.add_child(words)
+	# Not at once: the window is busy while it tells everything that it is closing.
+	get_tree().root.add_child.call_deferred(layer)
 
 
 func _physics_process(_delta: float) -> void:
