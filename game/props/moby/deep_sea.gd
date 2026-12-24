@@ -75,6 +75,9 @@ func _ready() -> void:
 	water.size = HATCH.size + Vector2(0.3, 0.2)
 	water.material = surface()
 	part(water, Vector3(HATCH.get_center().x, SURFACE, HATCH.get_center().y))
+	var porch := MobyDeepLock.plank(PORCH.size.x, [Vector2(0, 0), Vector2(MobyDeepLock.SLOPE, MobyDeepLock.STEP), Vector2(PORCH.end.y - 1.3, MobyDeepLock.STEP), Vector2(PORCH.end.y - 1.3, 0)])
+	porch.position.z = 1.3
+	add_child(porch)
 	dress = MobyDeepDress.new()
 	add_child(dress)
 	remember()

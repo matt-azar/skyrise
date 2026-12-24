@@ -26,7 +26,7 @@ def made(script, *solid, seats=None):
 
 # The dry room outside the elevator, and the locks, which stand between a dry room and the sea.
 # Sizes as in deep_lock.gd: a lock's dry door is at its origin and its sea door LONG toward +Z.
-LONG, WIDE, HIGH, STEP = 1.8, 2.6, 2.9, 0.06
+LONG, WIDE, HIGH, STEP = 1.8, 2.6, 2.9, 0.1
 PLATE, FRAME, GLASS, RIVET = "#39423f r0.55 m0.5", "#2a302f r0.5 m0.6", "glass", "#4d5653 r0.45 m0.6"
 
 
@@ -45,13 +45,13 @@ def side(length, x, z, turn, door=False):
         for i in range(n + 1): add(0.07, HIGH, 0.09, low + 0.035 + (w - 0.07) * i / n, 0, FRAME)
         for i in range(int(w / 0.12)): add(0.022, 0.022, 0.066, low + 0.08 + i * 0.12, 0.78, RIVET)
     if door:
-        add(1.04, HIGH - 2.12, 0.05, 0, 2.12, PLATE, True); add(1.18, 0.08, 0.12, 0, 2.1, FRAME)
+        add(1.04, HIGH - 2.16, 0.05, 0, 2.16, PLATE, True); add(1.18, 0.08, 0.12, 0, 2.14, FRAME)
     return out
 
 
 def lock():
     return prop([*side(WIDE, 0, 0, 0, True), *side(WIDE, 0, LONG, 0, True), *side(LONG, -WIDE / 2, LONG / 2, 90), *side(LONG, WIDE / 2, LONG / 2, 90),
-        s(WIDE, STEP, LONG, 0, 0, LONG / 2, PLATE), s(WIDE + 0.12, 0.08, LONG + 0.12, 0, HIGH, LONG / 2, PLATE), *[b(0.03, 0.012, LONG - 0.1, x, STEP, LONG / 2, FRAME) for x in (-0.9, -0.6, -0.3, 0, 0.3, 0.6, 0.9)]], script="moby/deep_lock", merge=True)
+        b(WIDE, STEP, LONG, 0, 0, LONG / 2, PLATE), s(WIDE + 0.12, 0.08, LONG + 0.12, 0, HIGH, LONG / 2, PLATE), *[b(0.03, 0.012, LONG - 0.1, x, STEP, LONG / 2, FRAME) for x in (-0.9, -0.6, -0.3, 0, 0.3, 0.6, 0.9)]], script="moby/deep_lock", merge=True)
 
 
 PORCH = 1.75 # From the elevator's wall to its lock
@@ -59,7 +59,7 @@ PORCH = 1.75 # From the elevator's wall to its lock
 
 def porch():
     return prop([*side(PORCH, -2, PORCH / 2, 90), *side(PORCH, 2, PORCH / 2, 90), *side(0.7, -1.65, PORCH, 0), *side(0.7, 1.65, PORCH, 0),
-        s(4.05, STEP, PORCH, 0, 0, PORCH / 2, PLATE), s(4.12, 0.08, PORCH + 0.06, 0, HIGH, PORCH / 2, PLATE), *[b(3.9, 0.012, 0.03, 0, STEP, 0.15 + i * 0.3, FRAME) for i in range(6)],
+        b(4.05, STEP, PORCH, 0, 0, PORCH / 2, PLATE), s(4.12, 0.08, PORCH + 0.06, 0, HIGH, PORCH / 2, PLATE), *[b(3.9, 0.012, 0.03, 0, STEP, 0.15 + i * 0.3, FRAME) for i in range(6)],
         cyl(0.14, 0.05, 0, HIGH - 0.05, 0.9, "#9a7a3e r0.4 m0.85"), cyl(0.11, 0.1, 0, HIGH - 0.15, 0.9, "#ffd9a0 g1.6"),
         b(0.05, 0.14, PORCH, -0.7, HIGH - 0.14, PORCH / 2, FRAME), b(0.05, 0.14, PORCH, 0.7, HIGH - 0.14, PORCH / 2, FRAME)], merge=True)
 

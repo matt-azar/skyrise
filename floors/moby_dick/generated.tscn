@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from bd369c3eb46f5090a5a070f1a71c59e7 as 0b1fbf552cc76a38ef91c2ccab4e24ae
+; built from adad2a2de4dac33e066d02683aff748c as 53b5597f93b62e608d8e2b5b98fa254f
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_2"]
@@ -11857,7 +11857,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 1.33)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, -4.97)
 
 [node name="DeepRack" parent="Props" unique_id=1113577159 instance=ExtResource("ext_205")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.96, 0.06, 2.2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.96, 0.1, 2.2)
 
 [node name="DeepDiveSign" parent="Props" unique_id=817423551 instance=ExtResource("ext_19")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.94, 1.55, 2.2)

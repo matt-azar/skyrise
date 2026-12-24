@@ -153,6 +153,22 @@ func test_moby_deep_diver_sinks_and_rises() -> void:
 	check(slow < 1.2 and fast < Player.DIVE_SPEED + 0.1, "walking %.2f, then %.2f" % [slow, fast])
 
 
+## On foot: over the step from the elevator, through the lock and out.
+func test_moby_deep_walk_from_the_elevator() -> void:
+	var lock := await _lock("DeepLock")
+	await stand_on(0, 0, 0.3)
+	game.elevator.open_doors()
+	await wait_until(func() -> bool: return game.elevator.is_open(), 5.0, "the elevator")
+	game.player.yaw = PI
+	Input.action_press(&"forward")
+	await wait_until(func() -> bool: return lock.to_local(game.player.global_position).z > -0.7, 5.0, "the walk to the lock")
+	lock.ask(MobyDeepLock.DRY)
+	await wait_until(func() -> bool: return lock.to_local(game.player.global_position).z > 1.1, 6.0, "the walk into the lock")
+	await wait_until(func() -> bool: return lock.to_local(game.player.global_position).z > 3.0, 9.0, "the walk out")
+	Input.action_release(&"forward")
+	check(game.player.diving, "it is dry out there")
+
+
 func test_moby_deep_dress_comes_off_the_rack() -> void:
 	var rack := await enter("DeepRackUpper", 1) as MobyDeepRack
 	var sea := MobyDeepSea.of(rack)

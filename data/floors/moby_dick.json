@@ -400,7 +400,7 @@
     {"id": "deep_lock", "kind": "moby_deep_lock", "at": [0, 3.05]},
     {"id": "deep_lock_nursery", "kind": "moby_deep_lock", "at": [-14, 1.33]},
     {"id": "deep_lock_white", "kind": "moby_deep_lock", "at": [15.5, -4.97]},
-    {"id": "deep_rack", "kind": "moby_deep_rack", "at": [-1.96, 2.2], "y": 0.06, "yaw": 90},
+    {"id": "deep_rack", "kind": "moby_deep_rack", "at": [-1.96, 2.2], "y": 0.1, "yaw": 90},
     {"id": "deep_dive_sign", "kind": "document", "at": [1.94, 2.2], "y": 1.55, "yaw": -90, "set": {"text": "moby_deep/dive", "standing": true}},
     {"id": "deep_bell", "kind": "moby_deep_bell", "at": [-4.9, 4.3], "yaw": 24},
     {"id": "deep_table", "kind": "moby_deep_table", "at": [5.5, 5.5], "yaw": -8},

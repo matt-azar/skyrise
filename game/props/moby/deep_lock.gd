@@ -8,7 +8,8 @@ const GROUP := &"moby_deep_lock"
 const LONG := 1.8
 const WIDE := 2.6
 const HIGH := 2.9
-const STEP := 0.06 ## How thick its floor is.
+const STEP := 0.1 ## How thick its floor is.
+const SLOPE := 0.4
 const SECONDS := 2.4 ## To fill or empty it.
 const SHUTTING := 0.75
 const CLEAR := 1.1 ## This far from a door, it can swing shut past somebody.
@@ -41,9 +42,27 @@ func _ready() -> void:
 	sheet.material = MobyDeepSea.surface()
 	_surface = part(sheet, Vector3(0, 0, LONG / 2.0))
 	_surface.hide()
+	add_child(plank(WIDE, [Vector2(-SLOPE, 0), Vector2(0, STEP), Vector2(LONG, STEP), Vector2(LONG + SLOPE, 0)]))
 	lamp(Vector3(0, HIGH - 0.35, LONG / 2.0), Color("ffc98a"), 0.7, 3.4)
 	ball(0.07, Vector3(0, HIGH - 0.2, LONG / 2.0), "#ffd9a0 g2")
 	set_physics_process(false)
+
+
+## The solid part of an iron floor, with slopes that can be walked up. Its outline is
+## seen from the side: along Z, and up.
+static func plank(wide: float, outline: Array[Vector2]) -> StaticBody3D:
+	var shape := ConvexPolygonShape3D.new()
+	var points := PackedVector3Array()
+	for at: Vector2 in outline:
+		for side: float in [-0.5, 0.5]:
+			points.append(Vector3(side * wide, at.y, at.x))
+			points.append(Vector3(side * wide, -0.05, at.x))
+	shape.points = points
+	var body := StaticBody3D.new()
+	var solid := CollisionShape3D.new()
+	solid.shape = shape
+	body.add_child(solid)
+	return body
 
 
 ## True if a point, in the world, is in the room between the doors.
