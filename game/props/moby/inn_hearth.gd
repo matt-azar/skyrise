@@ -59,7 +59,7 @@ func _ready() -> void:
 	_smoke.scale_amount_min = 0.5
 	_smoke.scale_amount_max = 1.0
 	_smoke.mesh = MobyInnParts.puff()
-	_smoke.color_ramp = MobyInnParts.fading(0.11)
+	_smoke.color_ramp = MobyInnParts.fading(0.06)
 	add_child(_smoke)
 	handle("Feed the fire", Vector3(1.7, 1.0, 0.12), Vector3(0, 0.6, 0.10), _on_fire)
 	handle("Take a log", Vector3(0.5, 0.45, 0.5), Vector3(1.42, 0.24, 0.30), _on_basket)

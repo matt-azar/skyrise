@@ -1,8 +1,8 @@
 [gd_scene format=4]
-; built from 6499f72646a9f5ca35e2c2896ccafe92 as 243409836b5f7322cf3dbf11b663882d
+; built from 5cfa17b017128ad8a6fb11d501c4ee1e as 6d5f394d3ec609721d4e959504e715e9
 
 [ext_resource type="Material" path="res://art/materials/moby_beam.tres" id="ext_1"]
-[ext_resource type="Material" path="res://art/materials/moby_brick.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/moby_inn_brick.tres" id="ext_2"]
 [ext_resource type="Script" path="res://game/props/moby/inn_yojo.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_6037e1a348"]

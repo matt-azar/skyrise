@@ -86,6 +86,16 @@ static func picture(id: String, rough := 0.8) -> StandardMaterial3D:
 	return made
 
 
+static func sand() -> StandardMaterial3D:
+	if not _paints.has("sand"):
+		var made := StandardMaterial3D.new()
+		made.albedo_texture = load(PICTURES + "sand.png") as Texture2D
+		made.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		made.roughness = 1.0
+		_paints["sand"] = made
+	return _paints["sand"]
+
+
 ## A flat picture facing +Z.
 static func panel(to: Prop, size: Vector2, at: Vector3, look: Material, parent: Node3D = null) -> MeshInstance3D:
 	var sheet := QuadMesh.new()

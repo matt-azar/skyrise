@@ -66,8 +66,8 @@ func _ready() -> void:
 	for i: int in 5:
 		box(Vector3(0.10, 0.002, 0.016), Vector3(-0.18 - i * 0.19, 0, 0), "#e0d8c0 r1", _arrow)
 	_arrow.hide()
-	_station = station("Play at skittles", "[A] [D]  Move      Mouse  Aim      Hold and let go [Space]  Throw", Vector3(0.5, 0.35, 1.1), Vector3(-0.1, 0.18, 0), Vector3(0.95, 1.45, 0.0), Vector3(-3.4, 0.1, 0))
-	_station.field_of_view = 48.0
+	_station = station("Play at skittles", "[A] [D]  Move      Mouse  Aim      Hold and let go [Space]  Throw", Vector3(0.5, 0.35, 1.1), Vector3(-0.1, 0.18, 0), Vector3(1.05, 1.45, 0.0), Vector3(-2.3, 0.1, 0))
+	_station.field_of_view = 54.0
 	_station.began.connect(_on_began)
 	_station.finished.connect(_on_finished)
 	_station.pressed.connect(func(event: InputEvent) -> void:

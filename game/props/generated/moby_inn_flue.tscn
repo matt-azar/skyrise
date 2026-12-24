@@ -1,7 +1,7 @@
 [gd_scene format=3]
-; built from 2f077aa6fab526073e54cdd58db030f0 as 971a001a95b9e422654d5db79d39c8fb
+; built from 255fc8ea08fd40fd06ba695134c26dd8 as a755d4b7435ccd04a4e3558ae7e9fb22
 
-[ext_resource type="Material" path="res://art/materials/moby_brick.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/moby_inn_brick.tres" id="ext_1"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(26, 81)

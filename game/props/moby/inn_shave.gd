@@ -19,11 +19,15 @@ var _was := 0.0
 func _ready() -> void:
 	# A bit broken off a bigger glass, held by three nails.
 	var glass := StandardMaterial3D.new()
-	glass.albedo_color = Color("5c6664")
-	glass.metallic = 0.92
+	glass.albedo_color = Color("7d8886")
+	glass.metallic = 0.25
 	glass.roughness = 0.12
 	var scrap := Shapes.prism(PackedVector2Array([Vector2(-0.15, -0.13), Vector2(0.10, -0.17), Vector2(0.17, -0.02), Vector2(0.12, 0.17), Vector2(-0.05, 0.20), Vector2(-0.17, 0.08)]), 0.006, glass)
 	part(scrap, AT)
+	# Whoever looks in it, against the light from the window.
+	for shade: Array in [[Vector3(0, 0.022, 0.0042), Vector3(0.17, 0.23, 1)], [Vector3(0, -0.115, 0.0038), Vector3(0.085, 0.08, 1)]]:
+		var head := part(HotelParts.shared("moby_inn_shade", func() -> Array: return [HotelParts.turned(HotelParts.cylinder(1.0, 0.001, 0, -0.0005, 0, "#4b423b r0.6"), Vector3(90, 0, 0))]), AT + (shade[0] as Vector3))
+		head.scale = shade[1]
 	for nail: Vector2 in [Vector2(-0.16, 0.0), Vector2(0.14, -0.10), Vector2(0.03, 0.19)]:
 		ball(0.007, AT + Vector3(nail.x, nail.y, 0.004), MobyInnParts.IRON)
 	box(Vector3(0.46, 0.022, 0.13), Vector3(0, 1.21, 0.065), "moby_board_loose")

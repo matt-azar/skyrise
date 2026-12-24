@@ -67,7 +67,7 @@ func _ready() -> void:
 	part(HotelParts.shared("moby_inn_frame", _frame), Vector3(0, MIDDLE, 0))
 	_lamp = pivot(Vector3.ZERO)
 	part(HotelParts.shared("moby_inn_hand_lamp", _hand_lamp), Vector3.ZERO, _lamp)
-	_light = lamp(Vector3(0, 0.16, 0.06), Color("ffb870"), 0.85, 4.2, _lamp)
+	_light = lamp(Vector3(0, 0.42, 0.16), Color("ffb870"), 1.5, 4.2, _lamp)
 	_light.light_specular = 0.6
 	_cloth = part(HotelParts.shared("moby_inn_cloth", func() -> Array: return [HotelParts.box(0.17, 0.03, 0.13, 0, -0.015, 0, "#8f8468 r1", 0.014), HotelParts.turned(HotelParts.box(0.12, 0.025, 0.15, 0.03, 0.0, 0, "#7f7358 r1", 0.012), Vector3(8, 30, 12))]), Vector3.ZERO)
 	_cloth.rotation.x = PI / 2.0
@@ -192,7 +192,7 @@ func _process(delta: float) -> void:
 
 
 func _place() -> void:
-	_lamp.position = Vector3(_lamp_x, 0.90, 0.26 if _station.in_use() else 0.17)
+	_lamp.position = Vector3(_lamp_x, 0.648, 0.26 if _station.in_use() else 0.17)
 	# From close by, the eyes go where the cloth is.
 	var close := clampf(1.0 - (away - NEAR) / 1.4, 0.0, 1.0)
 	var eye := Vector3(_point.x * close * 0.7, 1.58 + _point.y * close * 0.45, away)
@@ -265,8 +265,8 @@ static func _frame() -> Array:
 			var out: float = step[2]
 			parts.append(HotelParts.box(WIDE + 0.2, w, d, 0, side * (HIGH / 2.0 + 0.05 + out) - w / 2.0, d / 2.0, step[3], 0.006))
 			parts.append(HotelParts.box(w, HIGH + 0.2, d, side * (WIDE / 2.0 + 0.05 + out), -HIGH / 2.0 - 0.1, d / 2.0, step[3], 0.006))
-		parts.append(HotelParts.box(0.3, 0.045, 0.16, side * 0.9, -0.71, 0.10, "#33241a r0.7")) # Brackets for the lamp
-	parts.append(HotelParts.box(2.75, 0.022, 0.17, 0, -0.672, 0.17, "#33241a r0.7", 0.005))
+		parts.append(HotelParts.box(0.3, 0.045, 0.16, side * 0.9, -0.965, 0.10, "#33241a r0.7")) # Brackets for the lamp
+	parts.append(HotelParts.box(2.75, 0.022, 0.17, 0, -0.925, 0.17, "#33241a r0.7", 0.005))
 	return parts
 
 

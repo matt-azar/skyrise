@@ -11,8 +11,8 @@ func _ready() -> void:
 	box(Vector3(0.16, 0.09, 0.02), Vector3(0, 1.71, 0.01), "moby_beam_loose")
 	_mat = pivot(Vector3(0, 1.30, 0.045))
 	var hung := MobyInnParts.add(self, "mat", Vector3.ZERO, _mat)
-	hung.rotation = Vector3(PI / 2.0, PI / 2.0, 0)
-	hung.scale = Vector3(0.9, 0.9, 0.9)
+	hung.basis = Basis(Vector3.RIGHT, PI / 2.0) * Basis(Vector3.UP, PI / 2.0)
+	hung.scale = Vector3.ONE * 0.9
 	_handle = handle("Try on the door mat", Vector3(0.75, 1.0, 0.16), Vector3(0, 1.30, 0.08), _on_used)
 
 

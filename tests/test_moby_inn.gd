@@ -109,6 +109,7 @@ func test_the_bench_and_its_shavings() -> void:
 	(bench.get_node("Bed") as Seat).use(game.player)
 	await physics_frames(5)
 	check((bench.get_node("Bed") as Seat).sitter != null, "it should be possible to lie on the bench")
+	game.player.stand()
 
 
 func _feed_the_fire() -> void:

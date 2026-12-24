@@ -762,6 +762,22 @@ def sign():
 
 
 ALL = [oil, gale, elements, heath, winter, stream, soot, quilt, scrimshaw, carving, fireboard, sign]
+def sand():
+    """Sand strewn on boards and trodden about: grains with nothing between them."""
+    r, n = np.random.default_rng(55), 512
+    y, x = np.mgrid[0:n, 0:n] / n - 0.5
+    lie = fbm(5, 60, shape=(n, n)); lie = (lie - lie.min()) / (lie.max() - lie.min())
+    thick = np.clip(1.15 - 2.6 * np.hypot(x, y * 1.15), 0, 1) * np.clip(2.4 * lie - 0.55, 0, 1.2)
+    grains = r.random((n, n)) < thick * 0.42
+    alpha = np.clip(gaussian_filter(grains.astype(float), 0.6) * 0.8 + 0.08 * thick, 0, 0.75)
+    tone = 0.75 + 0.25 * r.random((n, n))
+    out = np.dstack([tone * 0.78, tone * 0.67, tone * 0.47, alpha])
+    Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8)).save(OUT / "sand.png")
+    print("painted sand")
+
+
+ALL.append(sand)
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for make in ALL:

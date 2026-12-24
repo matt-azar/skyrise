@@ -18,10 +18,11 @@ void fragment() {
 	float rubbed = texture(wiped, UV).r;
 	vec3 truth = texture(oil, UV).rgb;
 	vec3 guess = mix(texture(idea_before, UV).rgb, texture(idea, UV).rgb, smoothstep(0.0, 1.0, turning + (grime.r - 0.5) * 0.7 * turning * (1.0 - turning) * 4.0));
+	guess *= 0.62 / (1.0 + 1.6 * dot(guess, vec3(0.33))); // Snow and ice are old varnish too.
 	// Without an idea it is only shades and shadows, the big dark shape among them.
 	float shade = dot(truth, vec3(0.33));
 	vec3 chaos = vec3(0.6, 0.47, 0.3) * (0.03 + shade * 0.55 + (grime.r - 0.5) * 0.10);
-	vec3 seen = mix(chaos, guess * 0.62, guessing);
+	vec3 seen = mix(chaos, guess, guessing);
 	float becoming = smoothstep(0.0, 1.0, known * 1.9 - (1.0 - shade * 2.2) * 0.9 * (1.0 - known));
 	seen = mix(seen, truth * 1.12, becoming);
 	float murk = clamp((0.62 + 0.55 * grime.r) * (1.0 - 0.93 * rubbed), 0.0, 1.0) * (1.0 - 0.35 * dawn) * (1.0 - 0.6 * known);

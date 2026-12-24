@@ -10,7 +10,7 @@ const TOP := 0.54
 const CANDLE := Vector3(-3.24, 0.49, 2.27) # On the sea chest across the room.
 const HARPOONS: Array[Transform3D] = [
 	Transform3D(Basis(Vector3(0, 0, 1), -0.05), Vector3(1.42, 0, 0.14)),
-	Transform3D(Basis(Vector3(1, 0, 0), 0.055), Vector3(1.60, 0, 2.55)),
+	Transform3D(Basis(Vector3(0, 0, 1), -0.05), Vector3(1.93, 0, 1.25)),
 ]
 
 var asleep := false
@@ -66,7 +66,7 @@ func _ready() -> void:
 	_voice = Voice.add_to(self, Vector3(0, 0.9, 0.5))
 	MobyInnParts.allow(_sleep, false)
 	handle("Look at the harpoon", Vector3(0.16, 2.2, 0.16), Vector3(1.42, 1.1, 0.14), func(_player: Player) -> void:
-		Captions.say(self, "“A tall harpoon standing at the head of the bed.” It has been sharpened until the edge is white." if nights % 2 == 0 else "It was here when you lay down. It is by the foot of the bed now, and the edge has soap on it."))
+		Captions.say(self, "“A tall harpoon standing at the head of the bed.” It has been sharpened until the edge is white." if nights % 2 == 0 else "It was here when you lay down. It is against the wall now, and the edge has soap on it."))
 	_show()
 	set_process(false)
 

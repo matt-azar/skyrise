@@ -12,7 +12,7 @@ const SECONDS := 4.2 # To pour a glass full.
 const BOTTLES: Array[Dictionary] = [
 	{"name": "Rum", "color": "#5a2a10 r0.1 a0.88", "glass": "#3d2514 r0.2", "taste": "Rum. It goes down like a lit match."},
 	{"name": "Gin and molasses", "color": "#160c06 r0.1 a0.96", "glass": "#2c3a2a r0.2", "taste": "Gin and molasses. “A sovereign cure for all colds and catarrhs whatsoever.” It looks like pitch, and it is trying."},
-	{"name": "Peppermint cordial", "color": "#a9c4a0 r0.1 a0.6", "glass": "#54585a r0.25", "taste": "Peppermint. Nobody at the bar says a word about it."},
+	{"name": "Peppermint", "color": "#a9c4a0 r0.1 a0.6", "glass": "#54585a r0.25", "taste": "Peppermint. Nobody at the bar says a word about it."},
 ]
 
 var bottle := 0
