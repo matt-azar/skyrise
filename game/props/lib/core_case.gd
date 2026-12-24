@@ -36,6 +36,7 @@ var _buffer: PackedFloat32Array = []
 var _count := 0
 var _real: Dictionary[String, Dictionary] = {} # Book id: {"at": Transform3D, "entry", "node", "handle"}
 var _where: Dictionary[String, Array] = {} # Book id: [side, bay, row]
+var _filling: MultiMesh
 
 
 ## Everything that needs no scene tree. FloorManager calls it on another thread.
@@ -128,7 +129,9 @@ func _ready() -> void:
 	books.mesh = _mesh()
 	books.instance_count = _count
 	books.buffer = _buffer
-	_buffer = []
+	_filling = books
+	if case_id.is_empty(): # Otherwise kept, to make room for the player's books.
+		_buffer = []
 	var near := MultiMeshInstance3D.new()
 	near.name = "Books"
 	near.multimesh = books
@@ -164,6 +167,7 @@ func _stand(id: String) -> void:
 	for mesh: Node in body.find_children("*", "GeometryInstance3D", true, false):
 		(mesh as GeometryInstance3D).visibility_range_end = 14.0
 	var hold := handle("Take down %s" % entry.title, Vector3(maxf(size.z + 0.008, 0.045), size.y, 0.06), Vector3(0, size.y / 2.0, 0.0), _touch.bind(id), node)
+	spot["node"] = node
 	spot["body"] = body
 	spot["handle"] = hold
 
@@ -194,12 +198,7 @@ func is_home(id: String) -> bool:
 
 ## Shows which of its books are here. Call it after taking one another way.
 func refresh() -> void:
-	var added := false
-	if not case_id.is_empty():
-		for book: Dictionary in LibBooks.in_case(case_id, self):
-			if not _real.has(String(book.id)):
-				_add_late(book)
-				added = true
+	var added := _find_own()
 	for id: String in _real:
 		var home := is_home(id)
 		(_real[id].body as Node3D).visible = home
@@ -209,13 +208,57 @@ func refresh() -> void:
 		Blocks.light_from_probes(self)
 
 
-## A book the player bound stands at the end of the last bay, in front of the others.
-func _add_late(book: Dictionary) -> void:
-	var late := _real.values().filter(func(one: Dictionary) -> bool: return one.has("late")).size()
-	var row := EYE_ROWS[0] if shelves > EYE_ROWS[0] else shelves - 1
-	var at := Vector3(((bays - 1) / 2.0) * BAY + 0.45 - late * 0.06, base + FIRST + row * STEP, depth * sides / 2.0 + 0.0)
-	_real[String(book.id)] = {"at": Transform3D(Basis.IDENTITY, at), "entry": book, "late": true}
-	_stand(String(book.id))
+## Stands the books the player bound in the last bay, from its right end, and makes
+## room among the others. True if anything changed.
+func _find_own() -> bool:
+	if case_id.is_empty():
+		return false
+	var mine: Array[Dictionary] = []
+	for book: Dictionary in LibBooks.own(self).values():
+		if book.case == case_id:
+			mine.append(book)
+	mine.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return LibBooks.is_before(a.mark, b.mark))
+	var old: Array[String] = []
+	for id: String in _real:
+		if _real[id].has("own"):
+			old.append(id)
+	var now: Array = mine.map(func(book: Dictionary) -> int: return hash([book.id, book.title, book.get("cloth"), book.get("size"), book.get("paper")]))
+	if now == old.map(func(id: String) -> int: return _real[id].own):
+		return false
+	for id: String in old:
+		(_real[id].node as Node3D).queue_free()
+		_real.erase(id)
+	var row := _free_row()
+	var right := ((bays - 1) / 2.0) * BAY + BAY / 2.0 - 0.05
+	var x := right
+	for i: int in range(mine.size() - 1, -1, -1):
+		var size := LibBooks.size(mine[i])
+		x -= size.z + 0.004
+		_real[String(mine[i].id)] = {"at": Transform3D(Basis.IDENTITY, Vector3(x + size.z / 2.0, base + FIRST + row * STEP, depth * sides / 2.0 - 0.013)), "entry": mine[i], "own": now[i]}
+	_clear(row, x, right)
+	for book: Dictionary in mine:
+		_stand(String(book.id))
+	return true
+
+
+## A row at hand in the last bay without real books in it.
+func _free_row() -> int:
+	for row: int in EYE_ROWS:
+		if row < shelves and not _where.values().has([0, bays - 1, row]):
+			return row
+	return mini(EYE_ROWS[0], shelves - 1)
+
+
+## Hides the others that stand between two places on a row, and shows the rest.
+func _clear(row: int, from: float, to: float) -> void:
+	for i: int in _count:
+		var b := i * 20
+		var middle := Vector3(_buffer[b + 3], _buffer[b + 7], _buffer[b + 11])
+		var t := Transform3D(Basis(Vector3(_buffer[b], _buffer[b + 4], _buffer[b + 8]), Vector3(_buffer[b + 1], _buffer[b + 5], _buffer[b + 9]), Vector3(_buffer[b + 2], _buffer[b + 6], _buffer[b + 10])), middle)
+		var half := absf(_buffer[b]) / 2.0 + 0.002
+		if to > from and middle.z > 0.0 and absf(middle.y - (base + FIRST + row * STEP)) < 0.03 and middle.x + half > from and middle.x - half < to:
+			t.basis = t.basis.scaled_local(Vector3.ONE * 0.001)
+		_filling.set_instance_transform(i, t)
 
 
 ## Where a book stands, for a hand, a lamp or a direction, or null.

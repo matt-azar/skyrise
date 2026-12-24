@@ -87,7 +87,34 @@ static func build(about: Dictionary) -> Node3D:
 	front.width = measure.x * 0.8 / front.pixel_size
 	front.transform = Transform3D(Basis(Vector3.RIGHT, -PI / 2.0), Vector3(0, measure.z + 0.0006, -measure.y * 0.2))
 	root.add_child(front)
+	if about.has("paper"):
+		_quarter(root, front, measure, LibBinderyPaper.of(String(about.paper)))
 	return root
+
+
+## Boards covered in marbled paper up to the cloth of the back, with the title on a label.
+static func _quarter(root: Node3D, front: Label3D, measure: Vector3, paint: Material) -> void:
+	var strip := measure.x * 0.24 # Of cloth.
+	for side: float in [1.0, -1.0]:
+		var quad := PlaneMesh.new()
+		quad.size = Vector2(measure.x - strip, measure.y)
+		quad.material = paint
+		var sheet := MeshInstance3D.new()
+		sheet.mesh = quad
+		sheet.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+		sheet.transform = Transform3D(Basis(Vector3.BACK, 0.0 if side > 0.0 else PI), Vector3(strip / 2.0, measure.z + 0.0004 if side > 0.0 else -0.0004, 0))
+		root.add_child(sheet)
+	front.width = measure.x * 0.6 / front.pixel_size
+	front.position.x = strip / 2.0
+	front.modulate = Color("2a2018")
+	front.position.y = measure.z + 0.0012
+	var lines := ceili(front.font.get_string_size(front.text, HORIZONTAL_ALIGNMENT_LEFT, -1, front.font_size).x / front.width)
+	var label := Ironwork.box(Vector3(measure.x * 0.66, 0.0006, 0.014 + lines * 0.0185), 0.0, "#e4d9bd r0.9")
+	var patch := MeshInstance3D.new()
+	patch.mesh = label
+	patch.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	patch.position = Vector3(strip / 2.0, measure.z + 0.0007, front.position.z)
+	root.add_child(patch)
 
 
 static func _words(text: String, height: float, room: float, color: Color) -> Label3D:
