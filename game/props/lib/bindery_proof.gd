@@ -8,8 +8,8 @@ const SHEET := Vector2(0.5, 0.68)
 const HEAD: Array[String] = ["THERE IS ONE", "MISTAKE IN THE", "THE PROOF BELOW"]
 ## From Areopagitica, https://www.gutenberg.org/ebooks/608
 const BODY := "Many a man lives a burden to the earth; but a good book is the precious life-blood of a master spirit, embalmed and treasured up on purpose to a life beyond life."
-const FOOT := "Find it and be paid a dollar. T. Wren"
-const WRONG: Array[String] = ["No. That one is right. I checked it in 1911.", "Right as rain. Look again.", "Mr. Pym thought so too, until Thursday.", "No, but thank you for doubting it.", "That is how Milton wanted it."]
+const FOOT := "One dollar to whoever finds the error. T. Wren"
+const WRONG: Array[String] = ["That word is correct."]
 
 var tries := 0
 
@@ -59,7 +59,7 @@ func found() -> bool:
 
 
 func _tell() -> void:
-	_station.say_hint("Found, after thirty-one years." if found() else "[A] [D] [W] [S]  Choose a word     [E]  Mark it     [Esc]  Give up, like everyone")
+	_station.say_hint("You found the error." if found() else "[A] [D] [W] [S]  Choose a word     [E]  Mark it     [Esc]  Leave")
 
 
 func _lines(line: String, face: String, height: float, y: float) -> void:
@@ -129,7 +129,7 @@ func _mark() -> void:
 		LibBinderyJob.shop(self)["found"] = true
 		_show()
 		_tell()
-		Captions.say(self, "“THE THE.” Thirty-one years. There is a dollar at the bottom of the paste. T. W.", 6.0)
+		Captions.say(self, "“The” is set twice. The dollar is in the paste mug.", 6.0)
 	else:
 		Captions.say(self, WRONG[tries % WRONG.size()], 3.0)
 

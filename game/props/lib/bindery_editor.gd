@@ -79,7 +79,7 @@ func _sheet() -> Control:
 	rule.color = Color(FAINT, 0.6)
 	rule.custom_minimum_size.y = 2
 	column.add_child(rule)
-	text.placeholder_text = "Begin anywhere."
+	text.placeholder_text = "Type or paste your text here."
 	text.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	text.scroll_smooth = true
@@ -100,8 +100,8 @@ func _sheet() -> Control:
 	_count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	feet.add_child(_count)
 	feet.add_child(_button("New chapter", _new_chapter, true))
-	feet.add_child(_button("Leave it here", func() -> void: closed.emit(), true))
-	feet.add_child(_button("To the type case", _send, true))
+	feet.add_child(_button("Save and close", func() -> void: closed.emit(), true))
+	feet.add_child(_button("Finish writing", _send, true))
 	title.text_submitted.connect(func(_words: String) -> void: author.grab_focus())
 	author.text_submitted.connect(func(_words: String) -> void: text.grab_focus())
 	title.text_changed.connect(func(_words: String) -> void: _keep())
@@ -174,28 +174,28 @@ func _heading(words: String) -> void:
 func _list() -> void:
 	for child: Node in _side.get_children():
 		child.queue_free()
-	_heading("A few lines to start from")
+	_heading("Start with")
 	for start: Dictionary in LibBinderyJob.data().starts:
 		_side.add_child(_button(start.name, _begin.bind(String(start.title), String(start.text))))
-	_side.add_child(_button("A commonplace book, from these shelves", _commonplace))
+	_side.add_child(_button("A book of quotations", _commonplace))
 	_side.add_child(_button("A blank book", _begin.bind("A Blank Book", "")))
 	var drawer: Array = LibBinderyJob.shop(_desk).get("drawer", [])
 	if not drawer.is_empty():
-		_heading("In the drawer")
+		_heading("Other drafts")
 	for i: int in drawer.size():
 		_side.add_child(_button(LibBinderyJob.title_of(drawer[i]), _swap.bind(i)))
 	var mine := LibBooks.own(_desk)
 	if not mine.is_empty():
-		_heading("On the shelves")
+		_heading("Your bound books")
 	for id: String in mine:
 		var asked := id == _asked
-		_side.add_child(_button(("Really take apart “%s”?" if asked else "Take apart “%s”") % mine[id].title, _unbind.bind(id)))
+		_side.add_child(_button(("Click again to unbind “%s”?" if asked else "Unbind “%s”") % mine[id].title, _unbind.bind(id)))
 
 
 ## Puts the words on the sheet. What was there goes in the drawer.
 func _begin(new_title: String, words: String) -> void:
 	if not LibBinderyJob.set_aside(_desk):
-		_say("The drawer is full. Finish something.")
+		_say("There is no room for another draft. Finish one first.")
 		return
 	var job := LibBinderyJob.book(_desk)
 	job.title = new_title
@@ -215,7 +215,7 @@ func _commonplace() -> void:
 	for quote: Dictionary in quotes.slice(0, 12):
 		var book := LibBooks.entry(String(quote.book))
 		pages.append("%s\n\n— %s, _%s_" % [quote.words, LibBooks.author(book), book.title])
-	_begin("A Commonplace Book", "\n\n".join(pages) if not pages.is_empty() else "Lines I found and wished to keep.")
+	_begin("A Book of Quotations", "\n\n".join(pages) if not pages.is_empty() else "No quotations yet.")
 
 
 func _swap(i: int) -> void:
@@ -233,7 +233,7 @@ func _unbind(id: String) -> void:
 		Sounds.play(_desk as Node3D, "lib_bindery_sheet", Vector3(0, 1, 0), -6.0)
 		_fill()
 	else:
-		_say("It isn't on its shelf. Put it back first." if LibVolume.is_out(id, _desk) else "The drawer is full. Finish something.")
+		_say("This book is not on its shelf. Put it back first." if LibVolume.is_out(id, _desk) else "There is no room for another draft. Finish one first.")
 		_list()
 
 
@@ -271,7 +271,7 @@ func _keep() -> void:
 func _tally() -> void:
 	var many := text.text.length()
 	var full := many >= LibBinderyJob.LONGEST
-	_count.text = "The thread will hold no more." if full else "About %d pages. A line that starts with # begins a chapter, and _so_ makes italics." % maxi(ceili(many / PAGE), 1)
+	_count.text = "This is the longest a book can be." if full else "About %d pages. A line that starts with # begins a chapter, and _underscores_ make italics." % maxi(ceili(many / PAGE), 1)
 
 
 func _say(words: String) -> void:
@@ -285,7 +285,7 @@ func _send() -> void:
 	job.author = author.text
 	job.text = text.text
 	if String(job.title).strip_edges().is_empty():
-		_say("It wants a title. I can't set nothing.")
+		_say("The book needs a title.")
 		title.grab_focus()
 		return
 	if job.stage == "write":

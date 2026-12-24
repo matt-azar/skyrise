@@ -98,7 +98,7 @@ func _on_began() -> void:
 	_fresh = false
 	_over = not _mine
 	if _over:
-		_station.say_hint("This is done.     [E]  Do it over, and all that came after     [Esc]  Leave it")
+		_station.say_hint("This is done.     [E]  Do it again from here     [Esc]  Leave it")
 	else:
 		_begin_step()
 	set_process(true)
@@ -114,7 +114,7 @@ func _begin_step() -> void:
 
 ## Shows what to do now. Override to add what is chosen.
 func tell_step() -> void:
-	_station.say_hint(String(steps[phase()].say) + "     [Esc]  Leave it for later")
+	_station.say_hint(String(steps[phase()].say) + "     [Esc]  Leave")
 
 
 func _process(delta: float) -> void:

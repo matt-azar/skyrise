@@ -130,7 +130,7 @@ func _close_order() -> void:
 
 
 func _tell() -> void:
-	_station.say_hint("Hold [E]: work the lever to ink it     [Esc]  Leave it for later" if step == 1 else "Hold [E]: pull, and print     [Esc]  Leave it for later")
+	_station.say_hint("Hold [E]: ink the type     [Esc]  Leave" if step == 1 else "Hold [E]: print the card     [Esc]  Leave")
 
 
 func _process(delta: float) -> void:

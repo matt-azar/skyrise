@@ -32,10 +32,10 @@ func _show() -> void:
 
 func _look(_player: Player) -> void:
 	if not _busy():
-		Captions.say(self, "Rag paper, made by hand. It takes ink the way people take gossip.", 3.0)
+		Captions.say(self, "This is handmade rag paper.", 3.0)
 		return
 	sound("lib_bindery_sheet", Vector3(0, 1, 0), -8.0)
-	Captions.say(self, "Your pages, every one, and the ink still wet. You put the cloth back.", 3.5)
+	Captions.say(self, "These are your printed pages. The ink is still wet.", 3.5)
 	var tween := create_tween()
 	tween.tween_property(_cloth, "position:y", 1.08, 0.3).set_trans(Tween.TRANS_SINE)
 	tween.tween_property(_cloth, "position:y", 0.985, 0.4).set_trans(Tween.TRANS_SINE)

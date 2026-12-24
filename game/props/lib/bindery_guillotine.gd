@@ -1,7 +1,7 @@
 extends Prop
 ## The guillotine. It is locked, and stays locked.
 
-const SAID: Array[String] = ["Locked. Good.", "Still locked.", "It is a very good lock.", "Somewhere in the map room, Dr. Halloran looks up."]
+const SAID: Array[String] = ["It is locked."]
 
 var _wheel: Node3D
 var _tries := 0

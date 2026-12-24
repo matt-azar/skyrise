@@ -33,11 +33,11 @@ func _ready() -> void:
 	_build_platen()
 	bench("Print the title page", Vector3(1.7, 0.7, 0.7), Vector3(-0.75, 1.05, 0.0), Vector3(-0.74, 1.9, 1.12), Vector3(-0.62, 0.96, -0.1), 62.0)
 	steps = [
-		{"say": "Hold [E]: roll the ink on, thinly", "seconds": 2.4, "beats": 3, "sound": "roll", "move": _ink},
-		{"say": "Hold [E]: lay a sheet, and fold the tympan over", "seconds": 1.3, "sound": "sheet", "move": _fold, "end": func() -> void: sound("lib_bindery_lid", _station.position, -5.0)},
+		{"say": "Hold [E]: roll the ink on", "seconds": 2.4, "beats": 3, "sound": "roll", "move": _ink},
+		{"say": "Hold [E]: lay a sheet and fold the tympan over", "seconds": 1.3, "sound": "sheet", "move": _fold, "end": func() -> void: sound("lib_bindery_lid", _station.position, -5.0)},
 		{"say": "Hold [E]: turn the rounce and run the bed in", "seconds": 1.3, "sound": "bed", "move": _run},
 		{"say": "Hold [E]: pull the bar", "seconds": 0.9, "sound": "bar", "springs": true, "move": _pull, "end": func() -> void: sound("lib_bindery_back", Vector3(0, 1.2, 0), -4.0)},
-		{"say": "Hold [E]: run it out again", "seconds": 1.2, "sound": "bed", "move": func(t: float) -> void:
+		{"say": "Hold [E]: run the bed out", "seconds": 1.2, "sound": "bed", "move": func(t: float) -> void:
 			_let_go(minf(t * 3.0, 1.0))
 			_run(1.0 - t)},
 		{"say": "Hold [E]: lift the sheet", "seconds": 1.6, "sound": "sheet", "move": _lift},

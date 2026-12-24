@@ -26,9 +26,9 @@ func _ready() -> void:
 	_rag = part(Ironwork.box(Vector3(0.07, 0.02, 0.05), 0.009, "#c9bfa6 r1"), AT + Vector3(0.2, -0.06, 0.12))
 	bench("Stamp the title in gold", Vector3(1.0, 0.36, 0.8), Vector3(0.68, 1.02, 0.02), AT + Vector3(0.02, 0.42, 0.36), AT + Vector3(0.01, 0, -0.02))
 	steps = [
-		{"say": "Hold [E]: lay on the gold leaf, and don't breathe", "seconds": 1.1, "sound": "brush", "move": _lay},
+		{"say": "Hold [E]: lay on the gold leaf", "seconds": 1.1, "sound": "brush", "move": _lay},
 		{"say": "Hold [E]: press the hot tool", "seconds": 2.2, "beats": 3, "sound": "stamp", "move": _stamp},
-		{"say": "Hold [E]: rub away what didn't take", "seconds": 1.6, "beats": 5, "sound": "rub", "move": _rub},
+		{"say": "Hold [E]: rub away the loose gold", "seconds": 1.6, "beats": 5, "sound": "rub", "move": _rub},
 		{"say": "", "pick": _pick, "start": _find_shelves, "move": func(_t: float) -> void: pass},
 	]
 
@@ -39,7 +39,7 @@ func idle_name() -> String:
 
 func tell_step() -> void:
 	if phase() == 3:
-		_station.say_hint("[A] [D]  Where it will live: %s     [E]  Finish it" % LibBinderyJob.SHELVES[String(job().case)])
+		_station.say_hint("[A] [D]  Shelf: %s     [E]  Finish it" % LibBinderyJob.SHELVES[String(job().case)])
 	else:
 		super()
 
@@ -120,7 +120,7 @@ func _done() -> void:
 		job().phase = 3
 		_mine = true
 		_station.leave()
-		Captions.say(self, "Twelve is as many as I can keep a card for. Take one apart at the desk first. T. W.", 5.0)
+		Captions.say(self, "The library keeps twelve of your books. Unbind one at the desk first.", 5.0)
 		_show()
 		return
 	_station.leave()
@@ -128,4 +128,4 @@ func _done() -> void:
 	if player != null:
 		Hands.of(player).take(LibVolume.make(id, self))
 		get_tree().call_group(&"lib_cases", &"refresh")
-	Captions.say(self, "%s. [F] to read it. Its place: %s." % [LibBooks.entry(id, self).mark, place], 6.0)
+	Captions.say(self, "Your book is %s. Press [F] to read it. It belongs here: %s." % [LibBooks.entry(id, self).mark, place], 6.0)

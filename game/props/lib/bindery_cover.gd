@@ -19,7 +19,7 @@ func _ready() -> void:
 	bench("Choose the cover", Vector3(1.0, 0.24, 0.8), Vector3(-0.62, 0.98, 0.08), AT + Vector3(0.02, 0.5, 0.36), AT + Vector3(0.01, 0, -0.01))
 	steps = [
 		{"say": "", "pick": _pick, "move": func(_t: float) -> void: pass, "start": _try},
-		{"say": "Hold [E]: draw it round the boards", "seconds": 1.8, "beats": 3, "sound": "rub", "move": _rub},
+		{"say": "Hold [E]: glue the cloth to the boards", "seconds": 1.8, "beats": 3, "sound": "rub", "move": _rub},
 	]
 
 
@@ -29,7 +29,7 @@ func idle_name() -> String:
 
 func tell_step() -> void:
 	if phase() == 0:
-		var paper := "Your own marbling" if not String(job().own_paper).is_empty() else String((LibBinderyJob.data().papers as Array)[int(job().paper)].name)
+		var paper := "Your marbled sheet" if not String(job().own_paper).is_empty() else String((LibBinderyJob.data().papers as Array)[int(job().paper)].name)
 		_station.say_hint("[A] [D]  Back: %s     [W] [S]  Paper: %s     [E]  These" % [LibBinderyJob.CLOTHS[int(job().cloth)][0], paper])
 	else:
 		super()

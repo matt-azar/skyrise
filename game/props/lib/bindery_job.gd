@@ -10,15 +10,15 @@ class_name LibBinderyJob
 ## The places a book goes through, in order.
 const STAGES: Array[String] = ["write", "set", "print", "fold", "sew", "glue", "boards", "cover", "gild"]
 const NEXT: Dictionary[String, String] = {
-	"write": "First the words. The typewriter is under the west window.",
+	"write": "Next: write the book at the typewriter, by the west windows.",
 	"set": "Next: set the title at the type case.",
-	"print": "Next: the iron press.",
-	"fold": "Next: fold the sheets, at the long bench under the window.",
-	"sew": "Next: the sewing frame, beside you.",
-	"glue": "Next: the glue and the nipping press, in the corner.",
-	"boards": "Next: cut the boards at the big shears.",
-	"cover": "Next: choose its coat at the island bench.",
-	"gild": "Next: the gold, at the other end of the bench.",
+	"print": "Next: print the title page on the iron press.",
+	"fold": "Next: fold the sheets at the long bench by the windows.",
+	"sew": "Next: sew the sheets at the sewing frame, on the same bench.",
+	"glue": "Next: glue the book at the nipping press, in the corner.",
+	"boards": "Next: cut the boards at the board shears.",
+	"cover": "Next: choose the cover at the large bench.",
+	"gild": "Next: stamp the title at the other end of the large bench.",
 }
 const MOST := 12
 const LONGEST := 20000
@@ -29,8 +29,8 @@ const FRESH: Dictionary[String, Variant] = {
 }
 ## Shelves a book can go to, with what the player reads. Only those that stand are offered.
 const SHELVES: Dictionary[String, String] = {
-	"bindery_case_1": "Here, with the bindery's own", "hall_west_1": "The Reading Room, among the novels", "hall_east_1": "The Reading Room, among the poets",
-	"hall_gallery_west": "The gallery, among the ghosts", "stacks_low_1": "The stacks, with the lives and travels", "children_case_1": "The children's room", "maps_case_1": "The map room", "rare_case_1": "Rare books. Miss Sorrel need not know",
+	"bindery_case_1": "The bindery", "hall_west_1": "The Reading Room, novels", "hall_east_1": "The Reading Room, poetry",
+	"hall_gallery_west": "The gallery", "stacks_low_1": "The stacks", "children_case_1": "The children's room", "maps_case_1": "The map room", "rare_case_1": "Rare books",
 }
 ## Cloth and leather, by the name on the roll.
 const CLOTHS: Array[Array] = [
@@ -166,10 +166,10 @@ static func chapters(words: String) -> Array:
 	if not (chapter.paragraphs as Array).is_empty() or not String(chapter.title).is_empty():
 		list.append(chapter)
 	if list.is_empty():
-		list.append({"title": "", "paragraphs": ["The rest of this book is blank. It is meant to be."]})
+		list.append({"title": "", "paragraphs": ["This page is blank."]})
 	for one: Dictionary in list:
 		if (one.paragraphs as Array).is_empty():
-			(one.paragraphs as Array).append("This chapter is not written yet.")
+			(one.paragraphs as Array).append("This chapter is blank.")
 	return list
 
 
@@ -204,7 +204,7 @@ static func entry(node: Node, number := 0) -> Dictionary:
 	return {
 		"id": "%s%d" % [LibBooks.OWN, number], "title": title, "author": author, "year": Time.get_date_dict_from_system().year, "mark": "Z %d" % number, "case": String(job.case),
 		"kind": "words", "cloth": cloth(job), "size": measure(job), "paper": paper(job), "subjects": ["Books made here"], "source": "Bound in this library",
-		"note": "Set, printed, sewn and bound on the premises. The ink is dry. I have checked. P.",
+		"note": "Printed and bound in the library's bindery.",
 		"text": {"front": [title, "by " + author, "Printed by hand and bound at the Lanthorn Library"], "chapters": chapters(String(job.text))},
 		"draft": {"title": job.title, "author": job.author, "text": job.text, "face": job.face, "ornament": job.ornament, "cloth": job.cloth, "paper": job.paper, "own_paper": job.own_paper},
 	}

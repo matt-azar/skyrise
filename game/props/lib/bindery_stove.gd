@@ -32,14 +32,14 @@ func _ready() -> void:
 		sound("lib_bindery_latch", DOOR, -5.0)
 		_show())
 	handle("Feel the kettle", Vector3(0.36, 0.2, 0.3), Vector3(0.2, 0.9, 0.0), func(_player: Player) -> void:
-		Captions.say(self, "Hot. Somebody meant to come back." if lit else "Lukewarm.", 2.5))
+		Captions.say(self, "The kettle is hot." if lit else "The kettle is lukewarm.", 2.5))
 	_show()
 
 
 func _show() -> void:
 	_glow.visible = lit
 	_light.visible = lit
-	_tap.prompt = "Bank the fire" if lit else "Wake the fire"
+	_tap.prompt = "Bank the fire" if lit else "Light the fire"
 	if lit:
 		_roar.play()
 	else:

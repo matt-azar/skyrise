@@ -90,13 +90,9 @@ func test_lib_bindery_a_book_from_first_word_to_shelf() -> void:
 	# It is still there after a save, and can be read.
 	await round_trip()
 	check(shelf.is_home("own_1") and shelf.handle_of("own_1") != null, "the book was lost")
+	await physics_frames(60) # The camera is still on its way back from the last bench.
 	await stand(shelf, shelf.to_local(shelf.place_of("own_1")) * Vector3(1, 0, 1) + Vector3(0, 0, 0.9))
 	var hold := shelf.handle_of("own_1")
-	await look_at_point(hold.global_position)
-	var eye := game.player.camera.global_position
-	var ray := PhysicsRayQueryParameters3D.create(eye, eye - game.player.camera.global_basis.z * 2.2)
-	ray.collide_with_areas = true
-	print("DEBUG ", shelf.name, " ", shelf.case_id, " ", hold.global_position, " ", eye, " ", game.player.get_world_3d().direct_space_state.intersect_ray(ray), " ", game.player.camera.global_basis.z)
 	await use(hold, "the player's book on its shelf")
 	check(Hands.has(library, "book:own_1"), "cannot take the book down")
 	var reader := LibReader.open(game.player, "own_1")
@@ -279,9 +275,9 @@ func test_lib_bindery_the_mistake_in_the_proof() -> void:
 	check(proof.found(), "the mistake was not found")
 	await press(&"leave")
 	var mugs := await enter("BinderyMugs")
-	prompted(mugs, "A white mug").use(game.player)
+	prompted(mugs, "Try the mug").use(game.player)
 	mugs.set(&"tea", 1)
-	prompted(mugs, "A white mug").use(game.player)
+	prompted(mugs, "Try the mug").use(game.player)
 	check(Hands.has(mugs, "bindery_dollar"), "no dollar in the paste")
 
 

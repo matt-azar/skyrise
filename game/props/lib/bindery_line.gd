@@ -51,7 +51,7 @@ func _touch(player: Player, i: int) -> void:
 	elif i < hung.size():
 		Hands.of(player).take(LibBinderyCard.new(hung.pop_at(i)))
 	else:
-		Captions.say(self, "A peg with nothing on it. The little press can fix that.", 2.5)
+		Captions.say(self, "Cards printed on the small press can hang here.", 2.5)
 		return
 	sound("lib_bindery_sort_2", Vector3(0, 0, 0.05), -10.0)
 	show_cards()

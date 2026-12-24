@@ -72,7 +72,7 @@ func _ready() -> void:
 	steps = [
 		{"say": "", "pick": _pick, "start": _refresh, "move": func(_t: float) -> void: pass},
 		{"say": "Hold [E], or type the title: set the line", "seconds": 5.0, "move": _set_type, "start": _split},
-		{"say": "Hold [E]: lock it up", "seconds": 1.6, "beats": 3, "sound": "knock", "move": _lock},
+		{"say": "Hold [E]: lock the type in place", "seconds": 1.6, "beats": 3, "sound": "knock", "move": _lock},
 	]
 
 

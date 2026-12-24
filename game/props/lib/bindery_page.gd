@@ -74,7 +74,7 @@ func _draw_page() -> void:
 		var side := clampf(room, 100.0, 300.0)
 		draw_texture_rect(load(ORNAMENTS % id) as Texture2D, Rect2((size.x - side) / 2.0, size.y - 112.0 - side, side, side), false, INK)
 	_lines(Lettering.font("serif_bold"), "THE LANTHORN LIBRARY", 25, size.y - 100.0, wide, 34.0)
-	_lines(Lettering.font("serif"), "Printed by hand on the premises", 20, size.y - 68.0, wide, 28.0)
+	_lines(Lettering.font("serif"), "Printed by hand", 20, size.y - 68.0, wide, 28.0)
 
 
 func _draw_card() -> void:

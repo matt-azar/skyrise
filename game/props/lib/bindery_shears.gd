@@ -22,8 +22,8 @@ func _ready() -> void:
 	] as Array[Array]), Vector3.ZERO, _arm)
 	bench("Cut the boards", Vector3(1.2, 0.5, 0.6), Vector3(0.05, 1.05, 0), Vector3(0.12, 1.78, 0.86), Vector3(0.24, 0.9, -0.05))
 	for i: int in 2:
-		steps.append({"say": "Board %d of 2. Hold [E]: slide it up to the edge" % [i + 1], "seconds": 0.6, "sound": "sheet", "move": _push.bind(i)})
-		steps.append({"say": "Board %d of 2. Fingers clear. Hold [E]: bring the blade down" % [i + 1], "seconds": 0.55, "sound": "chop", "move": _chop.bind(i)})
+		steps.append({"say": "Board %d of 2. Hold [E]: slide the board to the edge" % [i + 1], "seconds": 0.6, "sound": "sheet", "move": _push.bind(i)})
+		steps.append({"say": "Board %d of 2. Hold [E]: bring the blade down" % [i + 1], "seconds": 0.55, "sound": "chop", "move": _chop.bind(i)})
 
 
 func idle_name() -> String:

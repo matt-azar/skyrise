@@ -23,7 +23,7 @@ func _ready() -> void:
 	var prints := part(tool.commit(), Vector3.ZERO)
 	prints.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var look := handle("Look at the spoiled sheet", Vector3(0.3, 0.06, 0.4), Vector3(0.2, 0.93, 0.09), func(_player: Player) -> void:
-		Captions.say(self, "Tuesday's sheet, signed by the cat. In pencil: “Best hand in the building. T. W.”", 4.0))
+		Captions.say(self, "A cat has walked across this sheet with ink on its paws.", 4.0))
 	look.rotation.y = 0.12
 
 

@@ -1,187 +1,248 @@
 {
- "faces": [
-  {
-   "font": "serif",
-   "name": "Old Face"
-  },
-  {
-   "font": "serif_bold",
-   "name": "Old Face Bold"
-  },
-  {
-   "font": "serif_italic",
-   "name": "Italic"
-  },
-  {
-   "font": "masthead",
-   "name": "Black Letter"
-  },
-  {
-   "font": "deco",
-   "name": "Limelight"
-  },
-  {
-   "font": "bold",
-   "name": "Playbill"
-  },
-  {
-   "font": "typed",
-   "name": "Typewriter"
-  },
-  {
-   "font": "round",
-   "name": "Fat Face"
-  }
- ],
- "ornaments": [
-  {
-   "id": "anchor",
-   "name": "The anchor and dolphin of Aldus, Venice, 1502"
-  },
-  {
-   "id": "olive",
-   "name": "The olive tree of Robert Estienne, Paris"
-  },
-  {
-   "id": "vine",
-   "name": "The elm and vine of the Elzevirs, Leiden"
-  },
-  {
-   "id": "compasses",
-   "name": "The compasses of Plantin, Antwerp"
-  },
-  {
-   "id": "sunrise",
-   "name": "The sunrise of John Day, London"
-  },
-  {
-   "id": "caxton",
-   "name": "The mark of William Caxton, Westminster"
-  },
-  {
-   "id": "time",
-   "name": "Old Time, for Guillaume Chaudière, Paris"
-  },
-  {
-   "id": "squirrel",
-   "name": "The squirrel of David Nutt, London"
-  },
-  {
-   "id": "cat",
-   "name": "Bewick's cat"
-  },
-  {
-   "id": "hedgehog",
-   "name": "Bewick's hedgehog"
-  },
-  {
-   "id": "angler",
-   "name": "Bewick's angler"
-  },
-  {
-   "id": "crow",
-   "name": "Bewick's crow"
-  },
-  {
-   "id": "none",
-   "name": "Nothing at all"
-  }
- ],
- "papers": [
-  {
-   "id": "marble_peacock",
-   "name": "Peacock"
-  },
-  {
-   "id": "marble_autumn",
-   "name": "Autumn peacock"
-  },
-  {
-   "id": "marble_bouquet",
-   "name": "Bouquet"
-  },
-  {
-   "id": "marble_american",
-   "name": "American"
-  },
-  {
-   "id": "marble_fancy",
-   "name": "Fancy"
-  },
-  {
-   "id": "marble_vein",
-   "name": "Gray vein"
-  },
-  {
-   "id": "marble_garnet",
-   "name": "Garnet"
-  },
-  {
-   "id": "marble_stone",
-   "name": "Olive stone"
-  }
- ],
- "starts": [
-  {
-   "name": "The door that wasn't there",
-   "title": "The Door That Wasn't There",
-   "text": "# One\n\nThere were eleven doors in the hallway. I had lived there nine years and I had counted them, because I am the kind of person who counts.\n\nOn Tuesday there were twelve."
-  },
-  {
-   "name": "A letter to nobody",
-   "title": "To Whoever Finds This",
-   "text": "You don't know me. That makes this easier.\n\nI am writing from a room on the twenty-eighth floor. It is late, the lamps are lit, and I have been meaning to tell somebody"
-  },
-  {
-   "name": "What I know by heart",
-   "title": "Things I Know by Heart",
-   "text": "# A telephone number\n\nThe first one I ever learned was\n\n# A recipe\n\nYou will need\n\n# A way home\n\nTurn left at"
-  },
-  {
-   "name": "A history of one ordinary day",
-   "title": "A History of One Ordinary Day",
-   "text": "# Morning\n\nNothing happened, and I would like to set it down while I still have all of it.\n\n# Afternoon\n\n\n\n# Evening\n\n"
-  },
-  {
-   "name": "The lighthouse keeper's cat",
-   "title": "The Lighthouse Keeper's Cat",
-   "text": "The keeper wrote in the log every night. Wind, weather, ships.\n\nThe cat read it every morning, and made corrections."
-  },
-  {
-   "name": "Verses",
-   "title": "Short Verses",
-   "text": "# First\n\nThe city turns its windows on,\nand one by one"
-  },
-  {
-   "name": "A true account of the elevator",
-   "title": "A True Account of the Elevator",
-   "text": "I pressed the button for my own floor. I want that understood.\n\nWhen the doors opened"
-  },
-  {
-   "name": "A dream, before it goes",
-   "title": "Before It Goes",
-   "text": "Write quickly. Don't fix anything.\n\nI was in a house I knew, except that"
-  }
- ],
- "card_lines": [
-  [
-   "Your name here",
-   "Please return. I will notice."
-  ],
-  [
-   "Open to whoever is awake",
-   "The Lanthorn Library"
-  ],
-  [
-   "Do not disturb",
-   "Reading"
-  ],
-  [
-   "Ex Libris",
-   "And I want it back"
-  ]
- ],
- "quotes": [
+	"faces": [
+		{
+			"font": "serif",
+			"name": "Old Face"
+		},
+		{
+			"font": "serif_bold",
+			"name": "Old Face Bold"
+		},
+		{
+			"font": "serif_italic",
+			"name": "Italic"
+		},
+		{
+			"font": "masthead",
+			"name": "Black Letter"
+		},
+		{
+			"font": "deco",
+			"name": "Limelight"
+		},
+		{
+			"font": "bold",
+			"name": "Playbill"
+		},
+		{
+			"font": "typed",
+			"name": "Typewriter"
+		},
+		{
+			"font": "round",
+			"name": "Fat Face"
+		}
+	],
+	"ornaments": [
+		{
+			"id": "anchor",
+			"name": "The anchor and dolphin of Aldus, Venice, 1502"
+		},
+		{
+			"id": "olive",
+			"name": "The olive tree of Robert Estienne, Paris"
+		},
+		{
+			"id": "vine",
+			"name": "The elm and vine of the Elzevirs, Leiden"
+		},
+		{
+			"id": "compasses",
+			"name": "The compasses of Plantin, Antwerp"
+		},
+		{
+			"id": "sunrise",
+			"name": "The sunrise of John Day, London"
+		},
+		{
+			"id": "caxton",
+			"name": "The mark of William Caxton, Westminster"
+		},
+		{
+			"id": "time",
+			"name": "Old Time, for Guillaume Chaudière, Paris"
+		},
+		{
+			"id": "squirrel",
+			"name": "The squirrel of David Nutt, London"
+		},
+		{
+			"id": "cat",
+			"name": "Bewick's cat"
+		},
+		{
+			"id": "hedgehog",
+			"name": "Bewick's hedgehog"
+		},
+		{
+			"id": "angler",
+			"name": "Bewick's angler"
+		},
+		{
+			"id": "crow",
+			"name": "Bewick's crow"
+		},
+		{
+			"id": "none",
+			"name": "None"
+		}
+	],
+	"papers": [
+		{
+			"id": "marble_peacock",
+			"name": "Peacock"
+		},
+		{
+			"id": "marble_autumn",
+			"name": "Autumn peacock"
+		},
+		{
+			"id": "marble_bouquet",
+			"name": "Bouquet"
+		},
+		{
+			"id": "marble_american",
+			"name": "American"
+		},
+		{
+			"id": "marble_fancy",
+			"name": "Fancy"
+		},
+		{
+			"id": "marble_vein",
+			"name": "Gray vein"
+		},
+		{
+			"id": "marble_garnet",
+			"name": "Garnet"
+		},
+		{
+			"id": "marble_stone",
+			"name": "Olive stone"
+		}
+	],
+	"starts": [
+		{
+			"name": "A diary",
+			"title": "My Diary",
+			"text": "# Monday\n\nToday I\n\n# Tuesday\n\n"
+		},
+		{
+			"name": "A letter",
+			"title": "A Letter",
+			"text": "Dear \n\nI am writing to you from the library on the twenty-eighth floor.\n\nYours,\n"
+		},
+		{
+			"name": "A family history",
+			"title": "A Family History",
+			"text": "# My grandparents\n\nMy grandparents were born in\n\n# My parents\n\n\n\n# Our home\n\n"
+		},
+		{
+			"name": "A recipe book",
+			"title": "Recipes",
+			"text": "# Pancakes\n\n1 cup of flour\n1 cup of milk\n1 egg\n\nMix the batter and let it stand for ten minutes. Fry it in butter.\n\n# "
+		},
+		{
+			"name": "A travel journal",
+			"title": "A Journey",
+			"text": "# Setting out\n\nI left home at\n\n# Arriving\n\n"
+		},
+		{
+			"name": "A story",
+			"title": "A Story",
+			"text": "# Chapter 1\n\nThe night train left the city at ten past eleven with four passengers.\n\n# Chapter 2\n\n"
+		},
+		{
+			"name": "Poems",
+			"title": "Poems",
+			"text": "# First poem\n\n\n\n# Second poem\n\n"
+		}
+	],
+	"card_lines": [
+		[
+			"Your name",
+			"Please return this book."
+		],
+		[
+			"The Lanthorn Library",
+			"28th floor"
+		],
+		[
+			"Reading",
+			"Please do not disturb."
+		],
+		[
+			"Ex Libris",
+			"Please return this book."
+		]
+	],
+	"prints": {
+		"plain": [
+			"A page of The Story of the Glittering Plain. William Morris, Kelmscott Press, 1894.",
+			"Morris designed the type and the borders."
+		],
+		"title": [
+			"The Story of the Glittering Plain. Kelmscott Press, 1894.",
+			"Morris designed the title page himself."
+		],
+		"troy": [
+			"The Recuyell of the Historyes of Troye. Kelmscott Press, 1892.",
+			"Caxton printed the first edition in about 1473. It was the first book printed in English."
+		],
+		"caslon": [
+			"A specimen of W. Caslon and Son, London, 1764.",
+			"Caslon's type was used across Britain and its colonies."
+		],
+		"alphabet": [
+			"Caslon Oldstyle, roman and italic.",
+			"The long s was used inside words until about 1800."
+		],
+		"exhibition": [
+			"A poster by Frederic Goudy, New York, 1916.",
+			"Goudy designed more than a hundred typefaces."
+		],
+		"printers": [
+			"The printers. Woodcut by Jost Amman, 1564.",
+			"One man inks the type while the other changes the sheet."
+		],
+		"press": [
+			"The press of Badius, Paris. Woodcut, 1520.",
+			"It is one of the earliest pictures of a printing press."
+		],
+		"binder": [
+			"The bookbinder. Woodcut by Jost Amman, 16th century.",
+			"The man at the back is sewing a book on a frame."
+		],
+		"foundry": [
+			"Caslon's type foundry. Engraving, 1750.",
+			"The men are casting type by hand."
+		],
+		"upper": [
+			"The upper case, 1866.",
+			"Printers kept capitals in the upper of two cases."
+		],
+		"lower": [
+			"The lower case, 1866.",
+			"The most used letters have the largest boxes."
+		],
+		"thumb": [
+			"Thomas Bewick his mark.",
+			"Bewick printed his thumbprint on his receipts."
+		]
+	},
+	"drawers": [
+		"OLD FACE 24",
+		"OLD FACE 18",
+		"ITALIC 18",
+		"BLACK LETTER 24",
+		"MIXED TYPE, TO SORT",
+		"LIMELIGHT 36",
+		"PLAYBILL 60, WOOD",
+		"ORNAMENTS",
+		"SPACES",
+		"STRING AND TOOLS"
+	],
+	"quotes": [
 		{"book": "pride_and_prejudice", "words": "IT is a truth universally acknowledged, that a single man in possession of a good fortune must be in want of a wife."},
 		{"book": "jane_eyre", "words": "“I am no bird; and no net ensnares me; I am a free human being with an independent will, which I now exert to leave you.”"},
 		{"book": "walden", "words": "I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach, and not, when I came to die, discover that I had not lived."},
@@ -236,71 +297,5 @@
 		{"book": "songs_of_innocence", "words": "Tiger, tiger, burning bright\nIn the forests of the night,\nWhat immortal hand or eye\nCould frame thy fearful symmetry?"},
 		{"book": "tale_of_two_cities", "words": "It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the epoch of belief, it was the epoch of incredulity, it was the season of Light, it was the season of Darkness, it was the spring of hope, it was the winter of despair"},
 		{"book": "souls_of_black_folk", "words": "I sit with Shakespeare and he winces not. Across the color line I move arm in arm with Balzac and Dumas, where smiling men and welcoming women glide in gilded halls. From out the caves of evening that swing between the strong-limbed earth and the tracery of the stars, I summon Aristotle and Aurelius and what soul I will, and they come all graciously with no scorn nor condescension. So, wed with Truth, I dwell above the Veil. Is this the life you grudge us, O knightly America? Is this the life you long to change into the dull red hideousness of Georgia? Are you so afraid lest peering from this high Pisgah, between Philistine and Amalekite, we sight the Promised Land?"}
-	],
- "prints": {
-  "plain": [
-   "A page of The Story of the Glittering Plain. William Morris, Kelmscott Press, 1894.",
-   "He cut the type, made the paper and disliked the machines."
-  ],
-  "title": [
-   "The Story of the Glittering Plain. Kelmscott Press, 1894.",
-   "A title page that has never once been skipped."
-  ],
-  "troy": [
-   "The Recuyell of the Historyes of Troye. Kelmscott Press, 1892.",
-   "The first book printed in English, printed again by a man who missed it."
-  ],
-  "caslon": [
-   "A specimen of W. Caslon and Son, London, 1764.",
-   "When in doubt, use Caslon. T. W."
-  ],
-  "alphabet": [
-   "Caslon Oldstyle, roman and italic.",
-   "The long s is not an f. Please tell people."
-  ],
-  "exhibition": [
-   "A poster by Frederic Goudy, New York, 1916.",
-   "Nothing on it but type, and nothing missing."
-  ],
-  "printers": [
-   "The printers. Woodcut by Jost Amman, 1564.",
-   "They pulled about two hundred sheets an hour. So can I, for an hour."
-  ],
-  "press": [
-   "The press of Badius, Paris. Woodcut, 1520.",
-   "The man with the bar has my shoulder."
-  ],
-  "binder": [
-   "The bookbinder. Woodcut by Jost Amman, 16th century.",
-   "He is sewing on the same frame I use. The stool was no better."
-  ],
-  "foundry": [
-   "Caslon's type foundry. Engraving, 1750.",
-   "Everyone in it is making the letter e."
-  ],
-  "upper": [
-   "The upper case, 1866.",
-   "Capitals live upstairs. That is all it means."
-  ],
-  "lower": [
-   "The lower case, 1866.",
-   "The e has the big room. Note who has the attic."
-  ],
-  "thumb": [
-   "Thomas Bewick his mark.",
-   "He printed his own thumb on his receipts. Nobody has forged one since."
-  ]
- },
- "drawers": [
-  "OLD FACE 24. All here but one q, and we know who.",
-  "OLD FACE 18. In order. I would like that noticed.",
-  "ITALIC 18. Leaning, but sound.",
-  "BLACK LETTER 24. For diplomas, warnings and beer.",
-  "PIED. Do not ask. Do not help.",
-  "LIMELIGHT 36. For the theater, when it remembers to pay.",
-  "PLAYBILL 60, wood. Fat, loud and useful.",
-  "ORNAMENTS. Vine leaves, fists, and one very small whale.",
-  "SPACES. Nothing at all, in five widths.",
-  "SUNDRIES. String, a key to nothing, half a ginger cookie."
- ]
+	]
 }

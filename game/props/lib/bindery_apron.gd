@@ -22,7 +22,7 @@ func _ready() -> void:
 		worn = not worn
 		sound("lib_bindery_rub", Vector3(0, 1.3, 0.05), -10.0, 0.6)
 		_show()
-		Captions.say(self, "It fits. In the pocket: string, a bone folder, half a cookie." if worn else "Back on its hook, no cleaner.", 3.0))
+		Captions.say(self, "You put on the apron. There is a bone folder in the pocket." if worn else "You hang the apron on its hook.", 3.0))
 	_show()
 
 

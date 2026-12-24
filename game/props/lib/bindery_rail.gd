@@ -18,7 +18,7 @@ func _ready() -> void:
 		_sheets.append(sheet)
 	handle("Look at the marbled sheets", Vector3(1.4, 0.44, 0.06), Vector3(0, -0.18, 0.03), func(_player: Player) -> void:
 		var mine: int = (LibBinderyJob.shop(self).get("papers", []) as Array).size()
-		Captions.say(self, "Wren's, all of them. There is room for yours." if mine == 0 else ("One of these is yours, still damp." if mine == 1 else "The left ones are yours. You are getting better."), 3.0))
+		Captions.say(self, "These sheets are Mr. Wren's." if mine == 0 else ("One of these sheets is yours." if mine == 1 else "The sheets on the left are yours."), 3.0))
 	var library := Lanthorn.of(self)
 	if library != null:
 		library.restored.connect(_show)

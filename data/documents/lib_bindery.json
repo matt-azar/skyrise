@@ -12,23 +12,23 @@
   "pages": [
    [
     {
-     "title": "Rules of the Shop",
+     "title": "Bindery Rules",
      "center": true
     },
     {
      "line": true
     },
     {
-     "text": "Wash your hands before paper. Wash them again after ink."
+     "text": "Wash your hands before you handle paper."
     },
     {
-     "text": "Type goes back where it came from. So do people."
+     "text": "Return type to its case after use."
     },
     {
-     "text": "The guillotine is locked. You know why."
+     "text": "Keep the walk to the stacks clear."
     },
     {
-     "text": "Paste is in the white mug. Tea is in the white mug."
+     "text": "The guillotine is for staff only."
     },
     {
      "gap": 8
@@ -50,13 +50,13 @@
   "pages": [
    [
     {
-     "hand": "Write anything. A page will do. Twenty thousand letters is the most my thread can hold."
+     "hand": "Visitors may write, print and bind their own books. The slate by the bookcase lists the steps."
     },
     {
-     "hand": "A blank book is still a book. I have bound worse than nothing."
+     "hand": "A book can be up to 20,000 characters long."
     },
     {
-     "hand": "T. W."
+     "hand": "T. Wren"
     }
    ]
   ]
@@ -71,18 +71,14 @@
   "pages": [
    [
     {
-     "title": "To set a line",
+     "title": "Setting Type",
      "center": true
     },
     {
-     "text": "Left to right, and upside down. Mind your p’s and q’s, for they mind each other."
+     "text": "Set each line from left to right with the letters upside down."
     },
     {
-     "text": "If it looks wrong, it is right."
-    },
-    {
-     "small": "T. W.",
-     "center": true
+     "text": "The type reads backward. It prints the right way round."
     }
    ]
   ]
@@ -97,64 +93,10 @@
   "pages": [
    [
     {
-     "hand": "She is an Albion, and older than the building. Ink her thinly. Pull steadily. She does the rest."
+     "hand": "Print the title page here. I will print the other pages and leave them under the cloth."
     },
     {
-     "hand": "I do the rest of your pages under the cloth. Do not lift the cloth."
-    }
-   ]
-  ]
- },
- "sewing": {
-  "name": "a note by the thread",
-  "style": "note",
-  "size": [
-   0.15,
-   0.15
-  ],
-  "pages": [
-   [
-    {
-     "hand": "In at the head, round each tape, out at the tail."
-    },
-    {
-     "hand": "The needle in the cushion marked SHARP is the blunt one."
-    }
-   ]
-  ]
- },
- "glue": {
-  "name": "a note by the glue",
-  "style": "note",
-  "size": [
-   0.14,
-   0.16
-  ],
-  "pages": [
-   [
-    {
-     "hand": "The mug with the brush was the paste. I have moved the brush."
-    },
-    {
-     "hand": "If it is warm, it is tea. If it is tea, it is not warm. T."
-    }
-   ]
-  ]
- },
- "island": {
-  "name": "a note on the bench",
-  "style": "note",
-  "size": [
-   0.15,
-   0.16
-  ],
-  "pages": [
-   [
-    {
-     "hand": "Cloth for daily bread, leather for Sunday."
-    },
-    {
-     "hand": "Gold goes on hot, and once. Breathe afterward."
+     "hand": "T. Wren"
     }
    ]
   ]
@@ -169,10 +111,10 @@
   "pages": [
    [
     {
-     "hand": "Moss in water, then color thrown on. It floats because it does not know any better."
+     "hand": "Drop color on the tray, draw a comb through it, then lay a sheet of paper on top."
     },
     {
-     "hand": "No two sheets alike. I have tried to make two alike. That is my trouble, not yours."
+     "hand": "Sheets dry on the rail. You can use them on your book."
     }
    ]
   ]
@@ -193,7 +135,7 @@
      "center": true
     },
     {
-     "text": "The key is with Dr. Halloran, who has all ten fingers and a loud voice."
+     "text": "Ask Dr. Halloran for the key."
     }
    ]
   ]
@@ -208,28 +150,10 @@
   "pages": [
    [
     {
-     "hand": "For cards and bookplates. Pick a picture, say something short, pull the lever."
+     "hand": "Visitors may print cards and bookplates here."
     },
     {
-     "hand": "Peg it on the line. The line holds eight. The ninth takes the oldest down."
-    }
-   ]
-  ]
- },
- "stove": {
-  "name": "a note by the stove",
-  "style": "note",
-  "size": [
-   0.16,
-   0.17
-  ],
-  "pages": [
-   [
-    {
-     "hand": "The cat is not ours. She comes when the stove is lit and leaves when it is not."
-    },
-    {
-     "hand": "She signed the Tuesday sheets. Best hand in the building."
+     "hand": "Hang them on the line to dry. The line holds eight."
     }
    ]
   ]

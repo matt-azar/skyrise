@@ -9,8 +9,8 @@ const TRAY := Vector2(0.8, 0.6)
 const MOST := 120
 const KEPT := 6 ## Sheets of the player's.
 const TOOLS: Array[Array] = [ # Name, color
-	["Lamp black", "#17161a"], ["Lapis", "#22408a"], ["Madder red", "#9a2f22"], ["Ochre", "#c88f2e"], ["Verdigris", "#3f8070"], ["Chalk white", "#efe8d6"], ["Ox gall, which is clear", "#d9cdb0"],
-	["Stylus", ""], ["Wide comb, across", ""], ["Wide comb, toward you", ""], ["Fine comb", ""], ["Peacock comb", ""], ["Skim it clean", ""],
+	["Lamp black", "#17161a"], ["Lapis", "#22408a"], ["Madder red", "#9a2f22"], ["Ochre", "#c88f2e"], ["Verdigris", "#3f8070"], ["Chalk white", "#efe8d6"], ["Ox gall (clear)", "#d9cdb0"],
+	["Stylus", ""], ["Wide comb, across", ""], ["Wide comb, toward you", ""], ["Fine comb", ""], ["Peacock comb", ""], ["Skim the tray clean", ""],
 ]
 const COLORS := 7
 
@@ -78,7 +78,7 @@ func _ready() -> void:
 
 
 func _tell() -> void:
-	_station.say_hint("[A] [D]  %s     [Click]  %s     [Q]  Lay a sheet     [Esc]  Leave" % [TOOLS[tool][0], "Let it fall" if tool < COLORS else ("Hold and draw" if tool == 7 else "Pull it through")])
+	_station.say_hint("[A] [D]  %s     [Click]  %s     [Q]  Lay a sheet     [Esc]  Leave" % [TOOLS[tool][0], "Drop color" if tool < COLORS else ("Hold and draw" if tool == 7 else "Pull the comb")])
 
 
 func _on_pressed(event: InputEvent) -> void:
@@ -178,7 +178,7 @@ func _process(delta: float) -> void:
 
 func _add(op: Array) -> bool:
 	if ops.size() >= MOST:
-		Captions.say(self, "The size will take no more. Lay a sheet, or skim it.", 2.5)
+		Captions.say(self, "The tray is full. Lay a sheet or skim it.", 2.5)
 		return false
 	ops.append(op)
 	_redraw()
@@ -204,7 +204,7 @@ func lay_sheet() -> void:
 	if _busy:
 		return
 	if ops.is_empty():
-		Captions.say(self, "Clear water makes a clear sheet. Drop some color first.", 2.5)
+		Captions.say(self, "Drop some color first.", 2.5)
 		return
 	_busy = true
 	_down = false
@@ -232,7 +232,7 @@ func lay_sheet() -> void:
 		_redraw()
 		_busy = false
 		LibBinderyJob.tell(self)
-		Captions.say(self, "It is drying on the rail. The covering bench can use it.", 3.0))
+		Captions.say(self, "The sheet is drying on the rail. You can use it to cover a book.", 3.0))
 
 
 ## From leaning before the eyes, 0, to flat on the color, 1.

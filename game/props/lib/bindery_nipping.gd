@@ -45,8 +45,8 @@ func _ready() -> void:
 	steps = [
 		{"say": "Hold [E]: brush glue along the back", "seconds": 2.0, "beats": 4, "sound": "brush", "move": _brush_on},
 		{"say": "Hold [E]: slide it under the press", "seconds": 0.8, "sound": "sheet", "move": _slide},
-		{"say": "Hold [E]: spin the wheel down", "seconds": 1.8, "beats": 3, "sound": "screw", "move": _screw_down, "end": func() -> void: sound("lib_bindery_knock", PRESS, -8.0, 0.8)},
-		{"say": "Count to three, or don't. Hold [E]: let it up", "seconds": 1.0, "beats": 2, "sound": "screw", "move": func(t: float) -> void: _screw_down(1.0 - t)},
+		{"say": "Hold [E]: turn the wheel down", "seconds": 1.8, "beats": 3, "sound": "screw", "move": _screw_down, "end": func() -> void: sound("lib_bindery_knock", PRESS, -8.0, 0.8)},
+		{"say": "Hold [E]: raise the press", "seconds": 1.0, "beats": 2, "sound": "screw", "move": func(t: float) -> void: _screw_down(1.0 - t)},
 	]
 
 

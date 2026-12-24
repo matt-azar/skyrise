@@ -17,7 +17,7 @@ func _ready() -> void:
 			[Blocks.cylinder_mesh(Vector3(0.064, 0.003, 0.064), "#c9b48c r0.3"), Vector3(0, 0.07, 0)],
 		]
 		part(Ironwork.join(mug, "lib_bindery_mug"), at).rotation.y = 0.5 - i * 1.4
-		handle("A white mug", Vector3(0.12, 0.13, 0.12), at + Vector3(0, 0.06, 0), _try.bind(i))
+		handle("Try the mug", Vector3(0.12, 0.13, 0.12), at + Vector3(0, 0.06, 0), _try.bind(i))
 	set_process(false)
 
 
@@ -25,7 +25,7 @@ func _try(player: Player, i: int) -> void:
 	var library := Lanthorn.of(self)
 	var shop := LibBinderyJob.shop(self)
 	if i == tea:
-		Captions.say(self, "Tea. Cold, and strong enough to bind with." if tried else "Tea. Cold since Tuesday, but tea.", 3.0)
+		Captions.say(self, "This mug has cold tea in it." if tried else "This mug has cold tea in it.", 3.0)
 	elif library != null and bool(shop.get("found", false)) and not bool(shop.get("paid", false)):
 		shop["paid"] = true
 		var coin := Held.new(&"bindery_dollar", "Sticky silver dollar", Vector3(0.05, 0.02, 0.05))
@@ -34,9 +34,9 @@ func _try(player: Player, i: int) -> void:
 		coin.add_child(disk)
 		coin.pose = Transform3D(Basis.from_euler(Vector3(1.1, 0, 0.2)), Vector3(0.1, -0.12, -0.3))
 		Hands.of(player).take(coin)
-		Captions.say(self, "Paste, to the elbow. And at the bottom, a silver dollar.", 3.5)
+		Captions.say(self, "There is a silver dollar under the paste.", 3.5)
 	else:
-		Captions.say(self, "Paste. It is always the other one.", 3.0)
+		Captions.say(self, "This mug has paste in it.", 3.0)
 	sound("lib_bindery_sort_0", Vector3(0, 0.05, 0), -12.0, 0.7)
 	tried = true
 	_wait = 0.0
