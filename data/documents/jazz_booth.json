@@ -2,49 +2,62 @@
   "how": {
     "name": "card", "style": "typed", "size": [0.15, 0.2],
     "pages": [[
-      { "title": "TO CUT A RECORD", "points": 44 }, { "line": true },
-      { "text": "1. Blank on, shiny side up.", "points": 32 },
-      { "text": "2. Pick the tune. Cue the band.", "points": 32 },
-      { "text": "3. DROP THE CUTTER.", "points": 32 },
-      { "text": "4. Ride the desk. Or go and play.", "points": 32 },
-      { "text": "5. Watch the thread. If it misses the tube, brush it off.", "points": 32 },
-      { "text": "6. Label it before you forget what it was.", "points": 32 }, { "gap": 6 },
-      { "hand": "Shavings are NOT licorice. Hatch, I mean you.", "points": 46 }
+      {"title": "TO CUT A RECORD", "points": 44},
+      {"line": true},
+      {"text": "1. Put a blank on the lathe.", "points": 32},
+      {"text": "2. Choose the tune and cue the band.", "points": 32},
+      {"text": "3. Lower the cutter as they start.", "points": 32},
+      {"text": "4. Set the levels at the desk, or go and play.", "points": 32},
+      {"text": "5. If the thread misses the tube, brush it off the disc.", "points": 32},
+      {"text": "6. Write the label before you take the disc away.", "points": 32},
+      {"gap": 6},
+      {"hand": "Empty the jar every night. The thread burns easily.", "points": 46}
     ]]
   },
   "rules": {
     "name": "notice", "style": "letter", "size": [0.24, 0.3],
     "pages": [[
-      { "title": "WHEN THE RED LAMP IS ON", "center": true, "points": 46 }, { "line": true }, { "gap": 6 },
-      { "text": "No talking.", "center": true }, { "text": "No doors.", "center": true }, { "text": "No squeaky chairs.", "center": true }, { "text": "No clapping, however good it was.", "center": true }, { "gap": 14 },
-      { "small": "This room was built out of moving blankets, plywood and the storeroom, at a cost of $212.60, which I have written down.", "center": true }, { "small": "A. Lull", "center": true }
+      {"title": "WHEN THE RED LAMP IS ON", "center": true, "points": 46},
+      {"line": true},
+      {"gap": 6},
+      {"text": "Do not talk.", "center": true},
+      {"text": "Do not open the door.", "center": true},
+      {"text": "Do not move the chairs.", "center": true},
+      {"text": "Please hold your applause until the lamp goes out.", "center": true},
+      {"gap": 14},
+      {"small": "A. Lull", "center": true}
     ]]
   },
   "payroll": {
     "name": "envelope", "style": "typed", "size": [0.2, 0.15],
     "pages": [[
-      { "title": "PAYROLL, RECORDING", "points": 42 }, { "line": true },
-      { "columns": [["Eight players, one side", "$82.50"], ["One blank disc", "1.40"], ["One disc, dropped", "1.40"], ["Coffee", ".80"]], "points": 28 }, { "gap": 4 },
-      { "text": "If any one person should ever play all eight parts, pay them once and buy them dinner.", "points": 28 },
-      { "hand": "G.L.", "points": 44 }
+      {"title": "PAYROLL, RECORDING", "points": 42},
+      {"line": true},
+      {"columns": [["Eight players, one side", "$82.50"], ["Two blank discs", "2.80"], ["Coffee", ".80"]], "points": 28},
+      {"gap": 4},
+      {"text": "Paid to C. Vane for the band on Thursday.", "points": 28},
+      {"hand": "G.L.", "points": 44}
     ]]
   },
   "repairs": {
     "name": "repair book", "style": "note", "size": [0.16, 0.2],
     "pages": [[
-      { "hand": "MONITOR AMPLIFIER", "points": 54 }, { "line": true },
-      { "hand": "Dead again. Five tubes, one stays dark. Switch on, look, swap it for a new one from the carton.", "points": 46 },
-      { "hand": "Then the loose wire. Hold the iron to it and count two.", "points": 46 },
-      { "hand": "It will die again by tomorrow. We have an understanding.", "points": 46 }
+      {"hand": "MONITOR AMPLIFIER", "points": 54},
+      {"line": true},
+      {"hand": "One of the five tubes is dead. Switch on, see which one stays dark and put in a new one.", "points": 46},
+      {"hand": "One wire has come loose. Let the iron get hot and hold it to the joint for two seconds.", "points": 46},
+      {"hand": "It will not work until both are done.", "points": 46}
     ]]
   },
   "names": {
     "name": "list", "style": "typed", "size": [0.16, 0.2],
     "pages": [[
-      { "title": "WHO SIGNED FOR WIRE", "points": 40 }, { "line": true },
-      { "columns": [["C. Vane", "2 spools"], ["S. Ellery", "1"], ["Sal", "1"], ["Mrs. Tibbs", "none, she says"], ["P. Odom", "1, blank"], ["T. Marsh", "not yet in"]], "points": 28 }, { "gap": 8 },
-      { "text": "One wire is blank and it is for whoever is reading this.", "points": 30 },
-      { "text": "Say something. It keeps.", "points": 30 }
+      {"title": "RECORDING WIRE", "points": 40},
+      {"line": true},
+      {"columns": [["C. Vane", "2 spools"], ["S. Ellery", "1"], ["Sal", "1"], ["Mrs. Tibbs", "1"], ["P. Odom", "1"]], "points": 28},
+      {"gap": 8},
+      {"text": "The spool on the machine is blank. Anyone may use it.", "points": 30},
+      {"text": "Please sign here if you take a new one.", "points": 30}
     ]]
   }
 }

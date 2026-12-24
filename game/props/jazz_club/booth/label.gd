@@ -32,7 +32,7 @@ func _draw() -> void:
 		_write(tune, "typed", 22, 296.0, INK)
 		_write(credit, "typed", 19, 326.0, INK)
 		_write("No. %d" % number if number > 0 else "", "typed", 18, 366.0, INK)
-		_write("78 R.P.M.   1:47", "typed", 14, 396.0, INK)
+		_write("78 R.P.M.", "typed", 14, 396.0, INK)
 	draw_circle(middle, 9.0, Color("0b0b0d"), true, -1.0, true)
 
 

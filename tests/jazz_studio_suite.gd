@@ -99,3 +99,7 @@ func club() -> Lull:
 
 func band() -> LullBand:
 	return LullBand.of(self)
+
+
+func near(found: float, wanted: float, by: float, message: String) -> void:
+	check(absf(found - wanted) <= by, "%s is %.2f, not %.2f" % [message, found, wanted])

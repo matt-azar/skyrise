@@ -300,11 +300,11 @@ def place():
     props = [
         P("booth_console", "jazz_booth_console", 8.53, 11.3, 90), P("booth_stool", "jazz_booth_stool", 9.5, 11.3, 90),
         P("booth_lathe", "jazz_booth_lathe", 8.46, 13.0, 90), P("booth_player", "jazz_booth_player", 8.42, 14.15, 90),
-        P("booth_rack", "jazz_booth_rack", 9.45, 9.8), P("booth_scrap", "jazz_booth_scrap", 8.36, 9.98),
+        P("booth_rack", "jazz_booth_rack", 9.45, 9.8), P("booth_scrap", "jazz_booth_scrap", 10.3, 14.5, 180),
         P("booth_masters", "jazz_booth_masters", 13.69, 10.95, -90), P("booth_bench", "jazz_booth_bench", 12.45, 9.89),
         P("booth_wire", "jazz_booth_wire", 11.4, 14.42, 180), P("booth_couch", "jazz_booth_couch", 13.46, 13.2, -90), P("booth_ashtray", "jazz_booth_ashtray", 13.68, 12.02), P("booth_ashtray_desk", "jazz_booth_ashtray", 9.0, 12.35),
         P("booth_remote", "jazz_booth_remote", 8.1, 10.02, 90, 1.5),
-        P("booth_curtain", "jazz_booth_curtain", 11.4, 14.79, 180, windows=2, window_step=2.5, height=3.35, material="jazz_velvet_loose", drawn=True, cord_at=-2.35),
+        P("booth_curtain", "jazz_booth_curtain", 11.4, 14.73, 180, windows=2, window_step=2.5, height=3.35, material="jazz_velvet_loose", drawn=True, cord_at=-2.35),
         P("booth_sign", "jazz_booth_sign", 8.1, 12.2, 90, 2.85), P("booth_sign_door", "jazz_booth_sign", 11.0, 9.4, 180, 2.4), P("booth_sign_stage", "jazz_booth_sign", 7.9, 12.2, -90, 2.85),
         P("booth_clock", "jazz_booth_clock", 13.0, 9.6, 0, 2.55),
         P("booth_quilt_east", "jazz_booth_quilt_wide", 13.9, 13.2, -90, 2.3), P("booth_bows", "jazz_booth_bows", 9.4, 9.6, 0, 2.35), P("booth_cork", "jazz_booth_cork", 10.9, 12.3, 0, 3.55),

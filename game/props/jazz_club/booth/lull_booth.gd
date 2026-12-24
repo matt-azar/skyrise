@@ -102,7 +102,7 @@ static func played(disc: Dictionary) -> Array[StringName]:
 	return made
 
 
-## True if every chair on the disc was the player's.
+## True if the player has every part on the disc.
 static func is_all_theirs(disc: Dictionary) -> bool:
 	return played(disc).size() == LullBand.PARTS.size()
 
@@ -174,11 +174,11 @@ static func credit(disc: Dictionary) -> String:
 		return ""
 	var mine := played(disc)
 	if mine.size() == LullBand.PARTS.size():
-		return "Every chair: you"
+		return "All eight parts: you"
 	if mine.is_empty():
 		return "The house band"
 	if mine.size() > 3:
-		return "You on %d chairs" % mine.size()
+		return "You on %d parts" % mine.size()
 	return "With you on " + ", ".join(mine.map(func(part: StringName) -> String: return String(part)))
 
 
@@ -186,7 +186,7 @@ static func credit(disc: Dictionary) -> String:
 ## tune and takes that LullRecord needs, and LullBoothPlayback plays it with its levels too.
 static func held(node: Node, disc: Dictionary) -> Held:
 	var title := String(disc.title)
-	var made := Held.new(StringName(HELD + str(int(disc.id))), title if not title.is_empty() else "Disc with no label", Vector3(RADIUS * 2, 0.006, RADIUS * 2))
+	var made := Held.new(StringName(HELD + str(int(disc.id))), title if not title.is_empty() else "Unlabeled disc", Vector3(RADIUS * 2, 0.006, RADIUS * 2))
 	made.data = disc
 	made.mass = 0.3
 	made.set_meta(&"disc", int(disc.id))

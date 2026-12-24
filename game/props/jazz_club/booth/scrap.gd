@@ -8,7 +8,7 @@ var _look := 0.0
 
 
 func _ready() -> void:
-	words("SCRAP", 0.05, Vector3(0, 0.318, 0.1535), Color("7a2f26"), "bold").rotation.x = -0.05
+	words("SCRAP", 0.04, Vector3(0, 0.306, 0.157), Color("7a2f26"), "bold").rotation.x = -0.05
 	_handle = handle("", Vector3(0.34, 0.3, 0.34), Vector3(0, 0.42, 0), _use)
 	_show()
 
@@ -26,18 +26,18 @@ func _show() -> void:
 		_asked = -1
 		_handle.prompt = "Look in the barrel"
 	else:
-		_handle.prompt = "Yes, break it" if _asked == int(held.id) else "Scrap the record"
+		_handle.prompt = "Break the record" if _asked == int(held.id) else "Scrap the record"
 
 
 func _use(player: Player) -> void:
 	var held := LullBooth.of_held(Hands.of(player).item)
 	if held.is_empty():
-		Captions.say(self, "Broken lacquer. Eleven of them say “Take 1.”")
+		Captions.say(self, "Broken discs.")
 	elif int(held.id) == 0 or int(held.id) > 100:
-		Captions.say(self, "It bounces back out. It isn’t yours to throw away.")
+		Captions.say(self, "This disc belongs to the club.")
 	elif _asked != int(held.id):
 		_asked = int(held.id)
-		Captions.say(self, "“%s,” for good? There is only the one." % held.title)
+		Captions.say(self, "There is no other copy of “%s.”" % held.title)
 	else:
 		Hands.of(player).discard()
 		LullBooth.scrap(self, int(held.id))

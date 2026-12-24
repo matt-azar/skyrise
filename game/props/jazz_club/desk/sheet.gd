@@ -4,7 +4,7 @@ extends ScreenStation
 ## the keys, and heard on the piano beside it. See LullDeskPage for the paper itself.
 
 const TEMPO := 230.0
-const HINT := "[Click]  Write or rub out a note   [Wheel]  How long   [Q]  Hear it"
+const HINT := "[Click]  Write or erase a note   [Wheel]  How long   [Q]  Hear it"
 const KEYS_HINT := "[A] [D] [W] [S]  Move the pencil   [Space]  Write   [Q]  Hear it"
 
 var page: LullDeskPage
@@ -108,7 +108,7 @@ func _on_asked(what: StringName) -> void:
 				hear()
 		&"unison", &"harmony":
 			if page.notes.is_empty():
-				Captions.say(self, "There is nothing to copy yet.")
+				Captions.say(self, "Write some notes first.")
 				return
 			page.harmony = what == &"harmony"
 			page.copied = true
@@ -148,7 +148,7 @@ func _take_idea() -> void:
 	page.title = String(idea.title)
 	page.copied = false
 	page.sent = false
-	Captions.say(self, "One of his. Change what you don’t like.")
+	Captions.say(self, "This is one of Vane’s riffs. You can change it.")
 	_keep()
 	hear()
 
@@ -161,12 +161,12 @@ func hint_now(text: String) -> void:
 
 func send() -> void:
 	if page.notes.is_empty():
-		Captions.say(self, "The band can’t play an empty page. It has tried.")
+		Captions.say(self, "Write some notes first.")
 		return
 	if page.title.strip_edges().is_empty():
 		_sending = true
 		page.typing = true
-		Captions.say(self, "What’s it called?")
+		Captions.say(self, "Give the riff a name first.")
 		hint_now("Type its name   [Enter]  Send it")
 		_redraw()
 		return
@@ -201,7 +201,8 @@ func _station_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		if key.keycode in [KEY_ENTER, KEY_KP_ENTER]:
 			_end_title(true)
-		elif key.keycode == KEY_BACKSPACE:
+			return
+		if key.keycode == KEY_BACKSPACE:
 			page.title = page.title.left(-1)
 		elif key.unicode >= 32 and page.title.length() < LullDeskPage.LONGEST_TITLE:
 			page.title += char(key.unicode)
@@ -230,7 +231,7 @@ func _station_input(event: InputEvent) -> void:
 func hear() -> void:
 	stop()
 	if page.notes.is_empty():
-		Captions.say(self, "(Four bars of nothing. Not bad, for nothing.)")
+		Captions.say(self, "Write some notes first.")
 		return
 	var piano := Piano.near(self)
 	if piano != null:

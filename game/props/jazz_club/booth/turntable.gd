@@ -63,7 +63,8 @@ func start() -> void:
 	_player.setup(disc, true)
 	_player.play()
 	var name_ := String(disc.title)
-	Captions.say(self, "“%s”" % name_ if not name_.is_empty() else "No title. No number. It is warm.", 3.0)
+	if not name_.is_empty():
+		Captions.say(self, "“%s”" % name_, 3.0)
 	fact("jazz_booth_played")
 	_offer()
 
@@ -74,8 +75,6 @@ func stop() -> void:
 	playing = false
 	_player.stop()
 	sound("jazz_booth_needle", PLATTER, -14.0, 1.2)
-	if bool(disc.get("extra", false)):
-		Captions.say(self, "Eight players in the band. Count them again.", 4.0)
 	_offer()
 
 
@@ -120,7 +119,7 @@ func _offer() -> void:
 	_allow(_start, held.is_empty() and not disc.is_empty())
 	if not held.is_empty():
 		var name_ := String(held.title)
-		_put.prompt = "Play " + ("“%s”" % name_ if not name_.is_empty() else "the disc with no label")
+		_put.prompt = "Play " + ("“%s”" % name_ if not name_.is_empty() else "the unlabeled disc")
 	_start.prompt = "Lift the needle" if playing else "Set the needle down"
 
 

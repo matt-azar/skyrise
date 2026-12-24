@@ -44,8 +44,8 @@ func _ready() -> void:
 	_build_fork()
 	_build_sharpener()
 	handle("Take a pencil", Vector3(0.09, 0.2, 0.09), Vector3(0.8, 0.92, -0.2), _take_pencil)
-	LullBoothDrawer.add(self, "Top", Vector3(0.68, 0.62, 0.282), Vector3(0.4, 0.26, 0.44), "jazz_wood_loose", "papers", "Clean manuscript paper. He has written “hopeful” on the box.")
-	LullBoothDrawer.add(self, "Bottom", Vector3(0.68, 0.27, 0.282), Vector3(0.4, 0.4, 0.44), "jazz_wood_loose", "sandwich", "A sandwich, filed under S.")
+	LullBoothDrawer.add(self, "Top", Vector3(0.68, 0.62, 0.282), Vector3(0.4, 0.26, 0.44), "jazz_wood_loose", "papers")
+	LullBoothDrawer.add(self, "Bottom", Vector3(0.68, 0.27, 0.282), Vector3(0.4, 0.4, 0.44), "jazz_wood_loose", "scores")
 	FloorManager.when_complete(_fetch_draft)
 	var club := Lull.of(self)
 	if club != null:
@@ -82,7 +82,7 @@ func send(riff: Dictionary) -> void:
 		return
 	if not band.playing or band.tune != LullDeskRiffs.TUNE:
 		band.play(LullDeskRiffs.TUNE)
-	Captions.say(self, "It’s on the stand. Listen for it behind the solos.", 5.0)
+	Captions.say(self, "The horns have your riff. They play it in its own chorus and behind three of the solos.", 5.0)
 
 
 # --- The lamp
@@ -124,7 +124,6 @@ func _build_fork() -> void:
 func _strike(_by: Player) -> void:
 	_ringing = 3.0
 	sound("jazz_desk_fork", FORK, -6.0)
-	Captions.say(self, "A. The only one he allows in here, and he makes it lie down.")
 	var up := create_tween()
 	up.tween_property(_fork, "position:y", FORK.y + 0.09, 0.2)
 	up.parallel().tween_property(_fork, "rotation:z", 0.5, 0.2)
@@ -162,14 +161,12 @@ func _sharpen(player: Player) -> void:
 		held.data["long"] = float(held.data.long) - 0.024
 		if float(held.data.long) < 0.05:
 			Hands.of(player).discard()
-			Captions.say(self, "And that was the pencil. A very fine point, right to the end.")
+			Captions.say(self, "The pencil is used up.")
 			return
 		_draw_pencil(held)
 		held.title = "Sharp pencil"
 		Hands.of(player).describe()
 	_sharpened += 1
-	if _sharpened == 5:
-		Captions.say(self, "Five sharp pencils and no tune. You’re getting the hang of this.")
 	_show_shavings()
 
 

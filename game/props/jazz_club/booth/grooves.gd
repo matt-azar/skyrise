@@ -63,6 +63,6 @@ func _draw() -> void:
 		draw_polyline(line, Color("b9ab90"), 1.6, true)
 	if shown == 0:
 		var face := Lettering.font("typed")
-		draw_string(face, Vector2(middle.x - 170, middle.y), "Lacquer. Black glass, so far.", HORIZONTAL_ALIGNMENT_CENTER, 340, 18, Color("8a8172"))
+		draw_string(face, Vector2(middle.x - 170, middle.y), "No grooves yet.", HORIZONTAL_ALIGNMENT_CENTER, 340, 18, Color("8a8172"))
 	# Everything outside the eyepiece is dark.
 	draw_arc(middle, 330.0, 0.0, TAU, 72, Color.BLACK, 236.0, true)

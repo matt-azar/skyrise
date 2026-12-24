@@ -1,243 +1,85 @@
 {
   "letter_whitlock": {
-    "name": "letter",
-    "style": "typed",
-    "size": [
-      0.18,
-      0.24
-    ],
-    "pages": [
-      [
-        {
-          "title": "THE WHITLOCK HOTEL ORCHESTRA",
-          "points": 36,
-          "center": true
-        },
-        {
-          "line": true
-        },
-        {
-          "text": "Dear Vane,"
-        },
-        {
-          "text": "The arrangement you sent has eleven sharps in it. My men took a vote. They would like some of them back in the box."
-        },
-        {
-          "text": "Could we have it in a key the piano has heard of?"
-        },
-        {
-          "text": "Yours, with a headache,"
-        },
-        {
-          "hand": "Orrin Whitlock"
-        }
-      ]
-    ]
+    "name": "letter", "style": "typed", "size": [0.18, 0.24],
+    "pages": [[
+      {"title": "THE WHITLOCK HOTEL ORCHESTRA", "points": 36, "center": true},
+      {"line": true},
+      {"text": "Dear Mr. Vane,"},
+      {"text": "The arrangement you sent us is in F sharp, and my men are having trouble reading it."},
+      {"text": "Could you send it again in F? We need it by the twelfth."},
+      {"text": "Yours truly,"},
+      {"hand": "Orrin Whitlock"}
+    ]]
   },
   "letter_delacourt": {
-    "name": "letter",
-    "style": "letter",
-    "size": [
-      0.18,
-      0.24
-    ],
-    "pages": [
-      [
-        {
-          "text": "Cornelius,"
-        },
-        {
-          "text": "I will give you ninety dollars a week, a band of sixteen, a bus with springs, and your name on the drum."
-        },
-        {
-          "text": "You wrote back “No, thank you, I am in the middle of a bar.” That was in March."
-        },
-        {
-          "text": "Is it a long bar?"
-        },
-        {
-          "hand": "Inez Delacourt"
-        },
-        {
-          "small": "The Delacourt Sixteen. Now fifteen."
-        }
-      ]
-    ]
+    "name": "letter", "style": "letter", "size": [0.18, 0.24],
+    "pages": [[
+      {"text": "Dear Cornelius,"},
+      {"text": "I need a pianist who can arrange for sixteen players. The pay is ninety dollars a week, and we tour by bus from April to August."},
+      {"text": "Please let me know by the end of March."},
+      {"hand": "Inez Delacourt"},
+      {"small": "The Delacourt Sixteen"}
+    ]]
   },
   "letter_pruitt": {
-    "name": "postcard",
-    "style": "note",
-    "size": [
-      0.2,
-      0.15
-    ],
-    "pages": [
-      [
-        {
-          "hand": "Vane, heard your band through the wall of the shop next door while buying socks. Bought nine pair so as to stay to the end.",
-          "points": 48
-        },
-        {
-          "hand": "What was the last tune? H. Pruitt, bandleader (retired)",
-          "points": 48
-        }
-      ]
-    ]
+    "name": "postcard", "style": "note", "size": [0.2, 0.15],
+    "pages": [[
+      {"hand": "Dear Mr. Vane, I heard your band on Friday and enjoyed it. What was the last tune called? I would like to buy the music.", "points": 48},
+      {"hand": "H. Pruitt", "points": 48}
+    ]]
   },
   "rules": {
-    "name": "notice",
-    "style": "typed",
-    "size": [
-      0.22,
-      0.28
-    ],
-    "pages": [
-      [
-        {
-          "title": "FOR ANYONE WHO SITS DOWN HERE",
-          "points": 34
-        },
-        {
-          "line": true
-        },
-        {
-          "text": "1. A riff is four bars. Say one thing. Say it again."
-        },
-        {
-          "text": "2. Leave holes. The band lives in the holes."
-        },
-        {
-          "text": "3. Short notes jump. Long notes lean."
-        },
-        {
-          "text": "4. The middle line is home, or near enough."
-        },
-        {
-          "text": "5. If it’s good you will hum it on the stairs."
-        },
-        {
-          "text": "6. Sharpen the pencil when you’re done."
-        },
-        {
-          "hand": "C.V."
-        }
-      ]
-    ]
+    "name": "notice", "style": "typed", "size": [0.22, 0.28],
+    "pages": [[
+      {"title": "HOW TO WRITE A RIFF", "points": 34},
+      {"line": true},
+      {"text": "1. A riff is four bars long. The horns play it three times in each chorus."},
+      {"text": "2. Leave some rests so that the soloist can be heard."},
+      {"text": "3. Keep it simple enough to remember."},
+      {"text": "4. Listen to it on the piano."},
+      {"text": "5. Copy it out for the horns, together or in harmony."},
+      {"text": "6. Send it to the stand."},
+      {"hand": "C.V."}
+    ]]
   },
   "teddy": {
-    "name": "note",
-    "style": "note",
-    "size": [
-      0.15,
-      0.13
-    ],
-    "pages": [
-      [
-        {
-          "hand": "C. Running late. Start the Saints without me, I’ll come in marching.",
-          "points": 56
-        },
-        {
-          "hand": "Teddy",
-          "points": 60
-        }
-      ]
-    ]
+    "name": "note", "style": "note", "size": [0.15, 0.13],
+    "pages": [[
+      {"hand": "C., I will be late tonight. Please start without me.", "points": 56},
+      {"hand": "Teddy", "points": 60}
+    ]]
   },
   "key_of_a": {
-    "name": "petition",
-    "style": "typed",
-    "size": [
-      0.18,
-      0.24
-    ],
-    "pages": [
-      [
-        {
-          "title": "PETITION",
-          "center": true
-        },
-        {
-          "line": true
-        },
-        {
-          "text": "We, the band, ask that Mr. Vane write one (1) tune in the key of A."
-        },
-        {
-          "hand": "S. Ellery   P. Odom   L. Hatch   Mrs. Tibbs"
-        },
-        {
-          "text": "ANSWER:"
-        },
-        {
-          "hand": "No. It is a cold, bright, pushy key and it looks at you. C.V.",
-          "color": "a8321f"
-        }
-      ]
-    ]
+    "name": "request", "style": "typed", "size": [0.18, 0.24],
+    "pages": [[
+      {"title": "REQUEST", "center": true},
+      {"line": true},
+      {"text": "We would like Mr. Vane to write a tune in the key of A."},
+      {"hand": "S. Ellery   P. Odom   L. Hatch"},
+      {"text": "ANSWER:"},
+      {"hand": "No. I do not like the key of A. C.V.", "color": "a8321f"}
+    ]]
   },
   "riff_wanted": {
-    "name": "card",
-    "style": "plain",
-    "size": [
-      0.17,
-      0.12
-    ],
-    "paper": "f1e9a8",
-    "pages": [
-      [
-        {
-          "title": "WANTED: ONE RIFF",
-          "points": 52,
-          "center": true
-        },
-        {
-          "text": "Four bars. For the hole in “Nobody in Particular.” Anybody may apply.",
-          "center": true
-        }
-      ]
-    ]
+    "name": "card", "style": "plain", "size": [0.17, 0.12], "paper": "f1e9a8",
+    "pages": [[
+      {"title": "RIFF NEEDED", "points": 52, "center": true},
+      {"text": "Four bars in F for “Blues for Nobody in Particular.” Anyone may write one. Use the sheet on the desk.", "center": true}
+    ]]
   },
   "gus": {
-    "name": "memo",
-    "style": "typed",
-    "size": [
-      0.17,
-      0.15
-    ],
-    "pages": [
-      [
-        {
-          "title": "MEMO, A. LULL",
-          "points": 36
-        },
-        {
-          "line": true
-        },
-        {
-          "text": "Manuscript paper, this month: 412 sheets. Tunes, this month: 1. The tune is very nice. The paper is $6.18."
-        }
-      ]
-    ]
+    "name": "memo", "style": "typed", "size": [0.17, 0.15],
+    "pages": [[
+      {"title": "MEMO, A. LULL", "points": 36},
+      {"line": true},
+      {"text": "We bought 412 sheets of manuscript paper this month, for $6.18. Please use both sides."}
+    ]]
   },
   "cot": {
-    "name": "note",
-    "style": "note",
-    "size": [
-      0.14,
-      0.12
-    ],
-    "pages": [
-      [
-        {
-          "hand": "If asleep, do not wake.",
-          "points": 56
-        },
-        {
-          "hand": "If humming, bring paper.",
-          "points": 56
-        }
-      ]
-    ]
+    "name": "note", "style": "note", "size": [0.14, 0.12],
+    "pages": [[
+      {"hand": "Please do not wake me before noon.", "points": 56},
+      {"hand": "C.V.", "points": 56}
+    ]]
   }
 }

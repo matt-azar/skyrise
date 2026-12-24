@@ -1,7 +1,7 @@
 class_name LullBoothRack
 extends Prop
-## Nine places for discs: eight for the player's own and one that was taken before anybody
-## came. Whatever isn't in the player's hands, on a machine or lying about is here. Beside
+## Nine places for discs: eight for the player's own and one for a disc that was here
+## already. Whatever isn't in the player's hands, on a machine or lying about is here. Beside
 ## it hangs a frame that waits for a record with the same player in every chair.
 
 const LEDGE := Vector3(-0.58, 0.972, -0.128)
@@ -33,10 +33,9 @@ func _ready() -> void:
 	_put = handle("Put it in the rack", Vector3(1.0, 1.08, 0.08), Vector3(-0.26, 1.46, -0.08), _put_back)
 	for i: int in 6:
 		var at := Vector3((i % 3 - 1) * 0.5, 0.59 if i < 3 else 0.25, 0.222)
-		var made := LullBoothDrawer.add(self, str(i + 1), at, Vector3(0.47, 0.32, 0.32), "jazz_wood_loose", ["blanks", "needles", "papers", "cables", "spools", "papers"][i],
-				["Blank discs, twelve to a box.", "Needles and paste.", "Labels, printed by somebody who believed there would be a great many records.", "More cable.", "", "Letters from three record companies. All of them say yes. None of them is opened."][i])
+		var made := LullBoothDrawer.add(self, str(i + 1), at, Vector3(0.47, 0.32, 0.32), "jazz_wood_loose", ["blanks", "needles", "papers", "cables", "spools", "papers"][i])
 		var tag := box(Vector3(0.15, 0.032, 0.002), Vector3(0, 0.105, 0.0145), "#e8dcbc r0.85", made.get_child(0))
-		words(["BLANKS, 12 IN.", "NEEDLES, PASTE", "LABELS", "CABLE", "WIRE", "OFFERS"][i], 0.017, Vector3(0, 0, 0.0015), Color("241b18"), "typed", tag)
+		words(["BLANKS, 12 IN.", "NEEDLES, PASTE", "LABELS", "CABLE", "WIRE", "LETTERS"][i], 0.017, Vector3(0, 0, 0.0015), Color("241b18"), "typed", tag)
 	_build_frame()
 	_refresh()
 	FloorManager.when_complete(_refresh)
@@ -73,7 +72,7 @@ func _put_back(player: Player) -> void:
 	if disc.is_empty():
 		return
 	if int(disc.id) > 100:
-		Captions.say(self, "That one lives on the shelves.")
+		Captions.say(self, "This disc goes on the shelves.")
 		return
 	Hands.of(player).discard()
 	sound("jazz_booth_sleeve", LEDGE, -8.0, 0.9)
@@ -90,15 +89,14 @@ func hang(player: Player) -> void:
 		return
 	var disc := LullBooth.of_held(Hands.of(player).item)
 	if disc.is_empty():
-		Captions.say(self, "An empty frame. The card says: Reserved, for whoever fills every chair.")
+		Captions.say(self, "The frame is for a record with one player on all eight parts.")
 	elif not LullBooth.is_all_theirs(disc):
 		var left := LullBand.PARTS.size() - LullBooth.played(disc).size()
-		Captions.say(self, "Not yet. %d of the chairs on it are somebody else’s." % left if left > 1 else "Not yet. One chair on it is somebody else’s.")
+		Captions.say(self, "The band plays %d of the parts on this record." % left if left > 1 else "The band plays one of the parts on this record.")
 	else:
 		framed = int(disc.id)
 		Hands.of(player).discard()
 		sound("jazz_booth_gold", FRAME, -8.0)
-		Captions.say(self, "It fits. It was measured for you.")
 		fact("jazz_booth_framed")
 		_refresh.call_deferred()
 
@@ -133,7 +131,7 @@ func _refresh() -> void:
 				made.rotation.x = PI / 2.0
 				_slots[i].add_child(made)
 				Blocks.light_from_probes(made)
-			_takes[i].prompt = "Take " + ("“%s”" % disc.title if wanted > 0 else "the disc with no label")
+			_takes[i].prompt = "Take " + ("“%s”" % disc.title if wanted > 0 else "the unlabeled disc")
 		_allow(_takes[i], wanted >= 0 and carried.is_empty())
 	_allow(_put, not carried.is_empty())
 	_hang.prompt = "Take down your record" if framed >= 0 else ("Hang it in the frame" if not carried.is_empty() else "Look at the empty frame")
@@ -171,6 +169,6 @@ func _show_framed() -> void:
 		_hung.position = FRAME + Vector3(0, 0.045, 0.008)
 		_hung.rotation.x = PI / 2.0
 		add_child(_hung)
-	_card.text = "EVERY CHAIR\nONE PLAYER" if framed >= 0 else "RESERVED\nfor whoever fills every chair"
+	_card.text = "ALL EIGHT PARTS\nONE PLAYER" if framed >= 0 else "FOR A RECORD WITH\nONE PLAYER ON ALL PARTS"
 	_card.pixel_size = (0.021 if framed >= 0 else 0.0135) / 64.0
 	_lamp_glass.set_surface_override_material(0, Blocks.material("#ffd9a0 r0.4 g2.4" if framed >= 0 else "#8a6a48 r0.4"))

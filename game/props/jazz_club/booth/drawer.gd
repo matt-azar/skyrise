@@ -13,18 +13,16 @@ var _slide: Node3D
 var _handle: Interactable
 var _size := Vector3.ZERO
 var _inside: Node3D
-var _line := ""
 
 
 ## Adds a drawer to a prop. `size` is the front's width and height, and how far it goes in.
-## `what` is what lies in it, and `line` what the player thinks of that.
-static func add(prop: Prop, id: String, at: Vector3, size: Vector3, material: String, what := "", line := "") -> LullBoothDrawer:
+## `what` is what lies in it.
+static func add(prop: Prop, id: String, at: Vector3, size: Vector3, material: String, what := "") -> LullBoothDrawer:
 	var made := LullBoothDrawer.new()
 	made.name = "Drawer" + id
 	made.position = at
 	made._prop = prop
 	made._size = size
-	made._line = line
 	prop.add_child(made)
 	made._build(material, what)
 	return made
@@ -62,8 +60,6 @@ func move(now: bool, instant := false) -> void:
 		_inside.visible = now
 		return
 	Sounds.play(self, "jazz_desk_drawer", Vector3.ZERO, -10.0, (1.0 if now else 1.12) * randf_range(0.95, 1.05))
-	if now and not _line.is_empty():
-		Captions.say(self, _line)
 	var tween := create_tween()
 	tween.tween_property(_slide, "position:z", goal, 0.45).set_trans(Tween.TRANS_SINE)
 	if not now:

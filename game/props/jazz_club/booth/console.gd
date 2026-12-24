@@ -14,7 +14,7 @@ const FLAT := 7.0 # Where a knob leaves the part as loud as it is.
 const NAMES: Dictionary[StringName, String] = {&"piano": "PIANO", &"bass": "BASS", &"drums": "DRUMS", &"guitar": "GUITAR", &"trumpet": "TRUMPET", &"tenor": "TENOR", &"clarinet": "CLARINET", &"trombone": "TROMBONE"}
 ## How far each part pushes the needle.
 const WEIGHT: Dictionary[StringName, float] = {&"piano": 0.8, &"bass": 0.9, &"drums": 1.1, &"guitar": 0.5, &"trumpet": 1.2, &"tenor": 1.0, &"clarinet": 0.8, &"trombone": 1.0}
-const ASKS: Array[String] = ["“From the top, please.”", "“That’s the one. Thank you, everybody.”", "“Is everyone there?”", "“Could the drums be a little quieter?”"]
+const ASKS: Array[String] = ["“From the top, please.”", "“Stop there, please.”", "“One note each, please.”", "“Drums a little quieter, please.”"]
 const HOT := 0.8
 const CORD := 2.4 # How far the headphones reach.
 
@@ -57,7 +57,7 @@ func _ready() -> void:
 		_ask())
 	for i: int in 4:
 		LullBoothDrawer.add(self, str(i + 1), Vector3(-0.72 if i < 2 else 0.72, 0.5 if i % 2 == 0 else 0.2, 0.192), Vector3(0.37, 0.28, 0.4), "#222b47 r0.72 m0.15",
-				["cables", "sandwich", "papers", "spools"][i], ["Cable. Every studio is mostly cable.", "Half a sandwich, still fresh. The note says “Hatch’s.” The handwriting is not Hatch’s.", "Timings, to the second, of eleven takes of one tune.", "Wire, for the machine under the window."][i])
+				["cables", "sandwich", "papers", "spools"][i])
 	_turn_all()
 	FloorManager.when_complete(_connect)
 
@@ -233,7 +233,6 @@ func wear(now: bool, player: Player = null) -> void:
 			_ears.position = Vector3(0, 1.9, -3.4)
 			add_child(_ears)
 		_ears.make_current()
-		Captions.say(self, "The stage, as if you stood on it." if _band != null and _band.playing else "The stage. Eight chairs being quiet, each in its own way.")
 	else:
 		_ears.clear_current()
 
@@ -297,20 +296,20 @@ func _say(which: int) -> void:
 			if _band != null:
 				var lathe_ := LullBoothLathe.near(self)
 				_band.count_in(_band.tune if not _band.tune.is_empty() else (lathe_.tune() if lathe_ != null else _band.tunes()[0]))
-				Captions.say(self, "(A stick clicks. They were waiting to be asked.)")
 		1:
 			if busy:
 				_band.stop()
-			Captions.say(self, "(Eight chairs creak.)" if busy else "(They weren’t playing. They seem pleased all the same.)")
+			else:
+				Captions.say(self, "The band isn’t playing.")
 		2:
 			if busy:
-				Captions.say(self, "(They are, and they are busy.)")
+				Captions.say(self, "The band is playing. Stop it first.")
 			else:
 				sound("jazz_booth_reply_all", Vector3(0, 1.4, -3.4), -4.0)
-				Captions.say(self, "(Seven notes come back, one after another. Then, late, a trumpet.)", 5.0)
+				Captions.say(self, "(Each player sounds a note.)")
 		3:
 			sound("jazz_booth_reply_drums", Vector3(0, 1.4, -3.4), -4.0)
-			Captions.say(self, "(A cymbal, very gently, says no.)")
+			turn_knob(LullBand.PARTS.find(&"drums"), values[LullBand.PARTS.find(&"drums")] - 1.0)
 	fact("jazz_booth_talkback")
 
 

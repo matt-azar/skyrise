@@ -74,7 +74,7 @@ func test_jazz_booth_disc_with_no_label() -> void:
 	var turntable := await enter("BoothPlayer") as LullBoothTurntable
 	await stand(turntable, Vector3(0, 0, 0.8))
 	turntable._offer()
-	await use(handle_of(turntable, "Play the disc"), "the turntable")
+	await use(handle_of(turntable, "Play the unlabeled"), "the turntable")
 	check(turntable._player._record._next.has(LullBoothRecord.VOICE), "only eight on it")
 	turntable.stop()
 	turntable._mount({})
@@ -161,6 +161,11 @@ func test_jazz_booth_bench() -> void:
 	Input.action_release(&"fire")
 	check(bench.is_mended(), "still broken")
 	await leave()
+	var state: Variant = saved(bench)
+	bench.loose = true
+	bench.restore(state)
+	check(bench.is_mended() and bench.on, "broken after a break")
+	bench.switch_on(false)
 
 
 func test_jazz_booth_line_and_drawers() -> void:
@@ -177,3 +182,61 @@ func test_jazz_booth_line_and_drawers() -> void:
 	check(drawer.is_open, "the drawer is shut")
 	drawer.restore(false)
 	check(not drawer.is_open, "the drawer is open")
+
+
+## The knobs work on the band itself, and so does the microphone to the stage.
+func test_jazz_booth_desk_and_stage() -> void:
+	var console := await enter("BoothConsole") as LullBoothConsole
+	console.flatten()
+	await start(console, Vector3(0, 0, 0.8))
+	await press(&"fire")
+	near(band()._levels[&"piano"], -80.0, 0.1, "the piano's level on the stage")
+	await press(&"fire")
+	near(band()._levels[&"piano"], 0.0, 0.1, "the piano's level after bringing it back")
+	await press(&"extra")
+	console._say(3)
+	near(band()._levels[&"drums"], LullBoothConsole.decibels(LullBoothConsole.FLAT - 1.0), 0.1, "the drums' level after asking")
+	console._say(0)
+	await wait_until(func() -> bool: return band().playing, 6.0, "the band to play")
+	console._say(1)
+	check(not band().playing, "the band goes on")
+	await leave()
+	var state: Variant = saved(console)
+	console.flatten()
+	console.restore(state)
+	near(console.values[2], LullBoothConsole.FLAT - 1.0, 0.01, "the drums' knob after a break")
+	console.flatten()
+
+
+## What the player played with the band is on the record, and so is their riff.
+func test_jazz_booth_record_has_the_player() -> void:
+	var lathe := await enter("BoothLathe") as LullBoothLathe
+	var riffs := LullDeskRiffs.of(lathe)
+	var had := riffs.all().duplicate(true)
+	riffs.send({"title": "On Record", "notes": [[0, 5, 2], [8, 7, 2]], "harmony": true})
+	lathe._unmount()
+	lathe._go(LullBoothLathe.Step.EMPTY)
+	lathe.put_on_blank()
+	lathe.chosen = band().tunes().find(LullDeskRiffs.TUNE)
+	lathe.cue()
+	await wait_until(func() -> bool: return band().playing, 6.0, "the band to play")
+	lathe.drop()
+	band().sit_in(&"trumpet")
+	for i: int in 12:
+		band().sound_note(&"trumpet", 65 + i % 5, 0.7)
+		await physics_frames(4)
+		band().let_go(&"trumpet", 65 + i % 5)
+	await wait_until(func() -> bool: return lathe._second() > float(lathe.disc.from) + LullBoothLathe.SHORTEST + 0.5, 12.0, "enough music")
+	lathe.lift()
+	band().get_up()
+	equal(lathe.disc.mine, ["trumpet"], "the player's parts")
+	check((lathe.disc.takes.trumpet as Array).size() >= 12, "their notes are missing")
+	for part: String in ["tenor", "clarinet", "trombone"]:
+		equal(lathe.disc.takes[part].size(), 1 + 3 * 2, "notes of the riff for the " + part)
+	lathe.name_it("Trumpet", null)
+	var disc: Dictionary = LullBooth.discs(lathe)[-1]
+	equal(LullBooth.credit(disc), "With you on trumpet", "credit")
+	LullBooth.scrap(lathe, int(disc.id))
+	band().forget_take(LullDeskRiffs.TUNE, &"trumpet")
+	riffs.memory()["riffs"] = had
+	riffs.choose(-1)

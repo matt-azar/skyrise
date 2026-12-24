@@ -66,7 +66,7 @@ func _ready() -> void:
 	_station.pressed.connect(_on_pressed)
 	_put = handle("Put it back on the shelf", Vector3(1.6, 1.4, 0.1), Vector3(0, 1.3, 0.22), _put_back)
 	for i: int in 3:
-		words(["1931 TO 1939", "ASK C.V. FIRST", "1940 TO TONIGHT"][i], 0.0155, Vector3((i - 1) * 0.555, 0.862, 0.1745), Color("241b18"), "deco")
+		words(["1931 TO 1939", "ASK C. VANE", "SINCE 1940"][i], 0.0155, Vector3((i - 1) * 0.555, 0.862, 0.1745), Color("241b18"), "deco")
 	_offer()
 
 
@@ -108,7 +108,7 @@ func _on_pressed(event: InputEvent) -> void:
 func take(which: int, player: Player) -> void:
 	var master: Dictionary = _all[which]
 	if LullBooth.is_out(self, int(master.id)):
-		Captions.say(self, "The sleeve is empty. You had that one last.")
+		Captions.say(self, "This sleeve is empty.")
 		return
 	_station.leave()
 	Hands.of(player).take(LullBooth.held(self, disc_of(master)))

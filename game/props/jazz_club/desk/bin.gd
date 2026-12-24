@@ -1,6 +1,6 @@
 class_name LullDeskBin
 extends Prop
-## The ideas that weren't good enough. Uncrumple one, and the piano says why.
+## Rejected ideas. Uncrumple one, and the piano plays it.
 
 const MOUTH := Vector3(0, 0.36, 0)
 

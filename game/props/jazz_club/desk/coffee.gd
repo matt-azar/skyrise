@@ -1,13 +1,11 @@
 class_name LullDeskCoffee
 extends Prop
-## Coffee on an electric ring. It never runs out, and it never gets better.
+## Coffee on an electric ring.
 
 const POT := Vector3(-0.1, 0.041, 0)
 const CUP := Vector3(0.06, 0.012, 0.05)
-const REMARKS: Array[String] = ["Hot. Strong enough to hold the pencil up.", "It has been on since Tuesday. It doesn’t say which.", "Your hum goes up a third.", "You could write a whole tune now, or a very small, very fast part of one."]
 
 var level := 0.0
-var cups := 0
 
 var _pot: Node3D
 var _coffee: MeshInstance3D
@@ -34,12 +32,11 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return {"level": level, "cups": cups}
+	return {"level": level}
 
 
 func restore(state: Variant) -> void:
 	level = float((state as Dictionary).get("level", 0.0))
-	cups = int((state as Dictionary).get("cups", 0))
 	_show()
 
 
@@ -54,7 +51,7 @@ func _pour(_by: Player) -> void:
 	if _busy:
 		return
 	if level > 0.9:
-		Captions.say(self, "It’s full. So is the table, nearly.")
+		Captions.say(self, "The cup is full.")
 		return
 	_busy = true
 	var tween := create_tween()
@@ -81,8 +78,6 @@ func _sip(_by: Player) -> void:
 		level = maxf(level - 0.34, 0.0)
 		if level < 0.05:
 			level = 0.0
-			Captions.say(self, REMARKS[cups % REMARKS.size()])
-			cups += 1
 		_show())
 	tween.tween_interval(0.5)
 	tween.tween_property(_cup, "position", CUP, 0.35).set_trans(Tween.TRANS_SINE)

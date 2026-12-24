@@ -84,7 +84,7 @@ func turn() -> void:
 	riffs.choose(next if next < riffs.all().size() else -1)
 	Sounds.play(papers[0], "jazz_booth_sleeve", Vector3.ZERO, -12.0, 1.2)
 	var riff := riffs.current()
-	Captions.say(self, "On the stand: “%s”" % riff.title if not riff.is_empty() else "The band goes back to the riff it knows.")
+	Captions.say(self, "The horns have “%s.”" % riff.title if not riff.is_empty() else "The band will play its own riff.")
 
 
 class Page extends Control:
@@ -97,7 +97,7 @@ class Page extends Control:
 
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, PIXELS), Color("f3ecd8"))
-		var name_ := "“%s”" % riff.title if not riff.is_empty() else "(turned over)"
+		var name_ := "“%s”" % riff.title if not riff.is_empty() else "(no riff)"
 		var points := 70
 		while points > 30 and Lettering.font("hand").get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x > 620.0:
 			points -= 4

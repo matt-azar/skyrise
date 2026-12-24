@@ -1,7 +1,6 @@
 class_name LullBoothBench
 extends Prop
-## An amplifier that is always being mended. One of its five tubes stays dark, and one wire
-## is loose. Swap the tube, hold the iron to the wire, and it sings again until tomorrow.
+## An amplifier to mend. One of its five tubes stays dark, and one wire is loose.
 
 const FIRST := Vector3(-0.27, 0.891, -0.07)
 const GAP := 0.075
@@ -67,7 +66,7 @@ func _ready() -> void:
 	lathe([Vector2(0.014, 0.03), Vector2(0.07, 0.054)], Vector3.ZERO, "#2a2320 r0.95", _cone)
 	lathe([Vector2(0.018, 0.03), Vector2(0.012, 0.038), Vector2(0, 0.04)], Vector3.ZERO, "#4a3a2c r0.9", _cone)
 	words("MONITOR AMP.", 0.012, Vector3(-0.06, 0.859, 0.0745), Color("241b18"), "typed")
-	words("NOT AGAIN", 0.013, Vector3(-0.06, 0.842, 0.0745), Color("a8321f"), "hand")
+	words("NEEDS REPAIR", 0.013, Vector3(-0.06, 0.842, 0.0745), Color("a8321f"), "hand")
 	_hum = loop("loop_jazz_booth_amp", FIRST, -26.0, 5.0)
 	_station = station("Mend the amplifier", "", Vector3(0.66, 0.2, 0.34), Vector3(-0.2, 0.92, -0.02), Vector3(-0.08, 1.34, 0.42), Vector3(-0.1, 0.88, -0.02))
 	_station.field_of_view = 52.0
@@ -80,14 +79,18 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return {"mended": is_mended(), "chosen": chosen}
+	return {"tubes": tubes, "loose": loose, "on": on}
 
 
-## It dies again overnight, in another place.
 func restore(state: Variant) -> void:
-	tubes.assign([Tube.GOOD, Tube.GOOD, Tube.GOOD, Tube.GOOD, Tube.GOOD])
-	tubes[(int((state as Dictionary).get("chosen", 0)) + 2) % TUBES] = Tube.DEAD
-	loose = true
+	var saved: Array = (state as Dictionary).get("tubes", [])
+	for i: int in mini(saved.size(), TUBES):
+		tubes[i] = int(saved[i])
+		_bottles[i].visible = tubes[i] != Tube.OUT
+	loose = bool((state as Dictionary).get("loose", true))
+	on = bool((state as Dictionary).get("on", false))
+	if on:
+		_hum.play()
 	_show()
 
 
@@ -123,9 +126,9 @@ func swap() -> void:
 			tween.tween_property(bottle, "position:y", FIRST.y + 0.09, 0.25).set_trans(Tween.TRANS_SINE)
 			tween.tween_callback(func() -> void: bottle.visible = tubes[_bottles.find(bottle)] != Tube.OUT)
 			if on and _warmth > 0.4 and was == Tube.GOOD:
-				Captions.say(self, "Hot. And that one was working.")
+				Captions.say(self, "That tube was working.")
 			elif was == Tube.DEAD:
-				Captions.say(self, "Shake it: it rattles. That was the one.")
+				Captions.say(self, "This tube is dead.")
 	_show()
 
 
@@ -159,7 +162,7 @@ func _show() -> void:
 	if _station.in_use():
 		var line := "[A] [D]  Choose   "
 		if chosen == TUBES:
-			line += ("[Space]  Hold the iron to the loose wire   " if loose else "That joint is good.   ")
+			line += ("[Space]  Hold the iron to the loose wire   " if loose else "The wire is fixed.   ")
 		else:
 			line += "[Space]  %s   " % ("Put in a new tube" if tubes[chosen] == Tube.OUT else "Pull this tube")
 		_station.say_hint(line + "[Q]  Switch %s" % ("off" if on else "on"))
@@ -183,8 +186,7 @@ func _process(delta: float) -> void:
 		_done = good
 		_hum.pitch_scale = 1.0 if good else 0.94
 		if good:
-			var band := LullBand.of(self)
-			Captions.say(self, "It works. The stage comes out of it, the size of a saucer." if band != null and band.playing else "It works. A clean, warm hum. It will be dead again by tomorrow.")
+			Captions.say(self, "The amplifier works.")
 			fact("jazz_booth_mended")
 
 

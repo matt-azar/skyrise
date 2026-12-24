@@ -4,6 +4,7 @@ extends LullRecord
 ## end where the cutter went in and came out, and once, somebody who isn't in the band.
 
 const VOICE := &"voice"
+const FAINT_DB := -9.0 # Hardly there behind the band.
 
 var disc: Dictionary = {}
 
@@ -34,7 +35,7 @@ func play() -> void:
 		_live[VOICE] = LullNotes.make(VOICE)
 		add_child(_live[VOICE])
 		_live[VOICE].warm_up()
-		_live[VOICE].volume_db = volume_db + TOGETHER_DB
+		_live[VOICE].volume_db = volume_db + TOGETHER_DB + FAINT_DB
 		_next[VOICE] = 1
 	var from := float(disc.get("from", 0.0))
 	if from > 0.1:

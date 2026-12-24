@@ -17,6 +17,7 @@ func test_jazz_desk_writes_a_riff() -> void:
 	await click(table.sheet, LullDeskPage.point_of(6, 3), MOUSE_BUTTON_RIGHT)
 	equal(page.notes.size(), 2, "notes after rubbing one out")
 	await press(&"right")
+	await press(&"right")
 	await press(&"fire")
 	equal(page.notes.size(), 3, "notes after one with the keys")
 	await click(table.sheet, LullDeskPage.button_middle(&"harmony"))
@@ -126,3 +127,31 @@ func test_jazz_desk_small_things() -> void:
 	await use(board.get_node(NodePath(board.find_children("*", "Interactable", true, false)[2].name)) as Interactable, "the third line")
 	await wait_until(func() -> bool: return band().playing and band().tune == "royal_garden_blues", 3.0, "the band")
 	band().stop()
+
+
+## The band's horns lie out of the riff chorus, and play the player's riff there instead.
+func test_jazz_desk_band_plays_the_riff() -> void:
+	var table := await enter("DeskTable") as LullDeskTable
+	var riffs := table.riffs
+	riffs.send({"title": "Four Notes", "notes": [[0, 5, 2], [4, 7, 2], [8, 5, 2], [16, 3, 4]], "harmony": true})
+	band().play(LullDeskRiffs.TUNE)
+	var heard: Array[StringName] = []
+	band()._roll(LullTunes.seconds_at(band()._about, 99.0 * 4.0 + 2.0))
+	band().clock = LullTunes.seconds_at(band()._about, 99.0 * 4.0 + 2.0)
+	check(band().riff_now().is_empty(), "the riff chorus came early")
+	await wait_until(func() -> bool:
+		for held: Array in riffs._held:
+			if not heard.has(StringName(held[1])):
+				heard.append(StringName(held[1]))
+		return heard.size() == 4, 6.0, "all four horns to play the riff")
+	check(not band().riff_now().is_empty(), "not in the riff chorus")
+	for part: StringName in LullDeskRiffs.HORNS:
+		equal(band()._speakers[part].volume_db, LullBand.SILENT, "the band's own %s" % part)
+	band().stop()
+	await wait_until(func() -> bool: return riffs._held.is_empty(), 1.0, "the horns to stop")
+	var copies := table.get_node(^"Copies") as LullDeskCopies
+	check(copies.papers.size() >= 4, "no copies on the stands")
+	copies.turn()
+	check(riffs.current().is_empty(), "the band has not gone back to its own")
+	copies.turn()
+	check(not riffs.current().is_empty(), "the riff did not go back up")

@@ -13,6 +13,7 @@ const BARS: Array[int] = [5, 10, 5, 5, 10, 11, 5, 2, 7, 0, 5, 0] # The root of e
 const DIM := 11 # The bar on B is a diminished chord.
 const BEHIND: Array[StringName] = [&"trumpet", &"tenor", &"guitar"] # Solos with nothing written behind them.
 const HORNS: Array[StringName] = [&"trumpet", &"tenor", &"clarinet", &"trombone"]
+const QUIETLY := 0.5 # While the band plays by itself.
 
 ## The riff being heard, from 0 to 32 eighths, or -1.
 var at := -1.0
@@ -116,10 +117,13 @@ func _process(_delta: float) -> void:
 
 func _play(band: LullBand, riff: Dictionary, note: Array, bar: int, beat: float, chorus: Dictionary) -> void:
 	var sounds := voices(riff, note, bar)
+	var club := Lull.of(self)
+	var hiding := club != null and club.hiding
+	var force := (0.5 if chorus.solo != &"" else 0.8) * (QUIETLY if band.alone else 1.0)
 	for part: StringName in sounds:
-		if part == chorus.solo or not band.is_free(part):
+		if part == chorus.solo or not band.is_free(part) or hiding:
 			continue
-		band.sound_note(part, sounds[part], 0.5 if chorus.solo != &"" else 0.8)
+		band.sound_note(part, sounds[part], force)
 		_held.append([beat + float(note[2]) * 0.5 * 0.86, part, sounds[part]])
 
 

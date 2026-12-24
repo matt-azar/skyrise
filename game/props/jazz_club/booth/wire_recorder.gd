@@ -1,11 +1,11 @@
 class_name LullBoothWire
 extends Prop
-## A wire recorder in its case. Four spools were left with it. The fifth is blank, and
-## keeps whatever the player tells it, with every hesitation.
+## A wire recorder in its case, with four recorded spools. The fifth is blank and keeps what
+## the player types, at the pace they typed it.
 
 const CASE := Vector3(-0.1, 0.858, 0.0)
 const LONGEST := 90
-const MORE: Array[String] = ["Say something into it", "Let it listen to the room"]
+const MORE: Array[String] = ["Record a message", "Record the room"]
 
 ## The player's own wire: the words, and the second each letter came.
 var memo := ""
@@ -66,7 +66,7 @@ func titles() -> Array[String]:
 	var made: Array[String] = []
 	for wire: Dictionary in _wires:
 		made.append("Play “%s”" % wire.title)
-	made.append("Play your own" if not memo.is_empty() else "Play the blank one")
+	made.append("Play your recording" if not memo.is_empty() else "Play the blank wire")
 	made.append_array(MORE)
 	return made
 
@@ -129,7 +129,7 @@ func choose(which: int) -> void:
 		_busy_until = INF
 	elif which == _wires.size():
 		if memo.is_empty():
-			Captions.say(self, "(Wire. Then more wire. It is waiting for you.)", 4.0)
+			Captions.say(self, "The wire is blank.", 4.0)
 			_busy_until = 4.0
 		else:
 			_playing = 0
@@ -138,14 +138,14 @@ func choose(which: int) -> void:
 		_typed = ""
 		_taken = []
 		_light(true)
-		_station.say_hint("Speak by typing.   [Enter]  Stop recording")
-		Captions.say(self, "(The red lamp is on. The wire is turning.)", 60.0)
+		_station.say_hint("Type your message.   [Enter]  Stop recording")
+		Captions.say(self, "Recording", 60.0)
 	else:
 		_light(true)
 		var band := LullBand.of(self)
 		var on := band != null and band.playing
-		Captions.say(self, "(It listens. The band comes through the glass, small and exact.)" if on else "(It listens. A quiet room, and somebody near the microphone being quiet in it.)", 5.0)
-		record("(%s, through a window.)" % LullBooth.tune_title(self, band.tune) if on else "(A quiet room. A chair. Somebody nearly says something.)", [])
+		Captions.say(self, "Recording the band" if on else "Recording the room", 5.0)
+		record("(%s, heard through a window.)" % LullBooth.tune_title(self, band.tune) if on else "(A quiet room.)", [])
 		_busy_until = 5.0
 
 
@@ -168,9 +168,9 @@ func _type(event: InputEvent) -> void:
 		_light(false)
 		if not _typed.strip_edges().is_empty():
 			record(_typed, _taken)
-			Captions.say(self, "(Got it. It winds back.)", 2.0)
+			Captions.say(self, "The message is recorded.", 2.0)
 		else:
-			Captions.say(self, "(You breathe in. You think better of it.)", 2.5)
+			Captions.say(self, "Nothing was recorded.", 2.5)
 		_offer()
 		return
 	if key.keycode == KEY_BACKSPACE:

@@ -1,7 +1,7 @@
 class_name LullDeskWheel
 extends Prop
 ## A wheel of chords. Turn it and it plays the one at the top, and the card under it says
-## which notes fit. The A has tape over it.
+## which notes fit.
 
 const NAMES: Array[String] = ["C", "G", "D", "A", "E", "B", "G♭", "D♭", "A♭", "E♭", "B♭", "F"]
 const ROOTS: Array[int] = [0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10, 5]
@@ -32,10 +32,6 @@ func _ready() -> void:
 		part(Shapes.prism(outline, 0.006, Blocks.material(PAINTS[i % 3])), Vector3.ZERO, spoke)
 		words(NAMES[i], 0.062, Vector3(0, 0.225, 0.004), Color("f3e4cc") if i % 3 == 0 else Color("23252e"), "deco", spoke)
 		words(String(["", "♯", "♯♯", "♯♯♯", "♯4", "♯5", "♭6", "♭5", "♭4", "♭♭♭", "♭♭", "♭"][i]), 0.022, Vector3(0, 0.15, 0.004), Color("f3e4cc") if i % 3 == 0 else Color("23252e"), "serif", spoke)
-		if i == 3:
-			var tape := box(Vector3(0.13, 0.05, 0.002), Vector3(0, 0.228, 0.0045), "#e9dfb8 r0.95", spoke)
-			tape.rotation.z = 0.12
-			words("NO", 0.036, Vector3(0, 0.228, 0.007), Color("a8321f"), "hand", spoke).rotation.z = 0.12
 	cylinder(0.075, 0.012, Vector3(0, 0, 0.002), "#c77a55 r0.3 m0.9", _wheel).rotation.x = PI / 2.0
 	cylinder(0.02, 0.03, Vector3(0, 0, 0.01), "#141a2e r0.25", _wheel).rotation.x = PI / 2.0
 	var pointer := part(Shapes.prism(PackedVector2Array([Vector2(0, -0.03), Vector2(0.026, 0.02), Vector2(-0.026, 0.02)]), 0.008, Blocks.material("#a8321f r0.4")), Vector3(0, 0.312, 0.034))
@@ -84,8 +80,6 @@ func chord() -> void:
 	for note: int in [root, root + 10, root + 16, root + 19]:
 		piano.keys.press(note, 0.5)
 		_down.append(note)
-	if at == 3:
-		Captions.say(self, "Somewhere, Cornelius Vane has stopped with his fork halfway.")
 	get_tree().create_timer(1.6, false).timeout.connect(_let_go)
 
 
@@ -112,10 +106,9 @@ func _on_pressed(event: InputEvent) -> void:
 func _find() -> void:
 	var band := LullBand.of(self)
 	if band == null or not band.playing:
-		Captions.say(self, "The band isn’t playing. Every chord fits.")
+		Captions.say(self, "The band isn’t playing.")
 		return
 	turn_to(ROOTS.find(int(band.chord_now().get("root", 0))), false)
-	Captions.say(self, "That was the one. It has moved on.")
 
 
 func _show() -> void:
@@ -123,7 +116,7 @@ func _show() -> void:
 	for note: int in notes():
 		fit.append(_name(note))
 	var root := ROOTS[at]
-	_card.text = "%s7   %s\nlean on  %s  %s" % [NAMES[at], "  ".join(fit), _name(root + 3), _name(root + 6)]
+	_card.text = "%s7   %s\nalso try  %s  %s" % [NAMES[at], "  ".join(fit), _name(root + 3), _name(root + 6)]
 	if _station.in_use():
 		_station.say_hint("[A] [D]  Turn   [Space]  Play it   [Q]  Find the band’s chord")
 

@@ -67,7 +67,7 @@ func _ready() -> void:
 	_station.finished.connect(_leave)
 	for i: int in 2:
 		LullBoothDrawer.add(self, str(i + 1), Vector3(-0.24 + i * 0.48, 0.39, 0.3), Vector3(0.46, 0.6, 0.42), "#222b47 r0.72 m0.15",
-				["blanks", "needles"][i], ["Blanks. Aluminum inside, lacquer outside, and nothing on them at all.", "Cutting needles, sapphire. They are good for ten hours, or one trombone."][i])
+				["blanks", "needles"][i])
 	_show()
 	FloorManager.when_complete(_connect)
 
@@ -121,7 +121,7 @@ func put_on_blank() -> void:
 	if step != Step.EMPTY:
 		return
 	if LullBooth.is_full(self):
-		Captions.say(self, "The rack is full. One of its discs must go in the barrel first.")
+		Captions.say(self, "The rack is full. Break one of your discs in the barrel to make room.")
 		return
 	_mount({})
 	sound("jazz_booth_blank", MIDDLE, -8.0)
@@ -184,7 +184,7 @@ func lift() -> void:
 	sound("jazz_booth_lift", MIDDLE, -8.0)
 	LullBoothSign.light(self, &"cutting", false)
 	if float(disc.to) - float(disc.from) < SHORTEST:
-		Captions.say(self, "Too short for a record. It goes in the barrel, and a new blank goes on.")
+		Captions.say(self, "That was too short to keep. There is a new blank on the lathe.")
 		_mount({})
 		_go(Step.READY)
 		if _band != null and _band.counting:
@@ -199,7 +199,7 @@ func lift() -> void:
 	if riffs != null and String(disc.tune) == LullDeskRiffs.TUNE:
 		riffs.write_into(disc.takes, _band)
 	if not _station.in_use():
-		Captions.say(self, "The cutter lifts itself. There is a new record in the booth.")
+		Captions.say(self, "The record in the booth is finished.")
 	finished.emit(disc)
 
 
@@ -242,33 +242,33 @@ func name_it(title: String, player: Player) -> void:
 		Captions.say(self, _verdict(made), 5.0)
 
 
-## Every part on it was played by one person, and the lacquer noticed.
+## The player has every part on it. The lacquer is gold.
 func _all_yours() -> void:
 	sound("jazz_booth_gold", MIDDLE, -4.0)
-	Captions.say(self, "Eight chairs, and you are in every one. The lacquer has come out gold. There is a frame over the cabinet with a card in it: Reserved.", 9.0)
+	Captions.say(self, "You play all eight parts on this record. You can hang it in the frame beside the rack.", 6.0)
 	fact("jazz_booth_all_yours")
 
 
-## What an engineer would write in the book about a disc.
+## How the cut came out.
 func _verdict(made: Dictionary) -> String:
 	var desk := LullBoothConsole.near(self)
 	var words_ := PackedStringArray()
 	if float(made.to) - float(made.from) < _length * 0.6:
-		words_.append("Short, but so is the night.")
+		words_.append("This record is %d seconds long." % roundi(float(made.to) - float(made.from)))
 	elif float(made.from) > 3.0:
-		words_.append("Missed the first bars. Nobody will ever know.")
+		words_.append("The first %d seconds of the tune are missing." % roundi(float(made.from)))
 	if desk != null and desk.hot > 8.0:
-		words_.append("Hot. The needle spent %d seconds in the red." % roundi(desk.hot))
+		words_.append("The meter was in the red for %d seconds." % roundi(desk.hot))
 	var off := PackedStringArray()
 	for i: int in LullBand.PARTS.size():
 		if desk != null and desk.values[i] < 0.5:
 			off.append(String(LullBand.PARTS[i]))
 	if off.size() == 1:
-		words_.append("No %s. They will say they had a cold." % off[0])
-	elif off.size() > 5:
-		words_.append("Very intimate.")
+		words_.append("The %s was turned off." % off[0])
+	elif off.size() > 1:
+		words_.append("%d parts were turned off." % off.size())
 	if words_.is_empty():
-		words_.append(["That one is a keeper.", "Clean from the first bar to the last.", "They can take the rest of the break off."].pick_random())
+		words_.append("The whole tune is on it.")
 	return " ".join(words_)
 
 
@@ -344,7 +344,7 @@ func _describe() -> void:
 				line += "   [Q]  Cut what they are playing"
 		Step.ROLLING: line = "[Space]  Drop the cutter"
 		Step.CUTTING:
-			line = "[Q]  Brush the thread away!" if snarl > 0.0 else "Cutting. You can walk away: ride the desk, or take a chair on the stage.   [Space]  Lift the cutter"
+			line = "[Q]  Brush the thread away" if snarl > 0.0 else "You can leave it cutting and use the mixing desk or play on stage.   [Space]  Lift the cutter"
 		Step.DONE: line = "[Space]  Write the label"
 		Step.TITLE: line = "Type a title.   [Enter]  Paste it on"
 	_station.say_hint(line)

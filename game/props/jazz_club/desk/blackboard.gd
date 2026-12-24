@@ -69,14 +69,14 @@ func _show() -> void:
 		_ticks[i].visible = band != null and band.playing and band.tune == String(_set[i].tune)
 	var riffs := LullDeskRiffs.of(self)
 	var riff := riffs.current() if riffs != null else {}
-	_riff.text = "Riff for no. 5:  " + ("“%s”" % riff.title if not riff.is_empty() else "?  (see desk)")
+	_riff.text = "Riff for no. 5:  " + ("“%s”" % riff.title if not riff.is_empty() else "none yet")
 
 
-## While the club hides, it is a school for clerks.
+## While the club hides, the board has a penmanship lesson.
 func _on_raided(hiding: bool) -> void:
 	_title.text = "PENMANSHIP" if hiding else "TONIGHT"
 	for i: int in _lines.size():
 		_lines[i].visible = not hiding or i % 3 == 0
 		if i % 3 == 0:
-			_lines[i].text = String(["The cat sat on the mat.", "The cat sat on the mat.", "The cat sat in with the band.", "The cat sat on the mat.", "Neatness counts.", "So does Hatch."][i / 3]) if hiding else "%d.  %s" % [i / 3 + 1, _set[i / 3].title]
+			_lines[i].text = String(["Aa Bb Cc Dd Ee Ff Gg", "The cat sat on the mat.", "The dog ran to the gate.", "The boat is on the lake.", "Keep your lines straight.", "1 2 3 4 5 6 7 8 9 0"][i / 3]) if hiding else "%d.  %s" % [i / 3 + 1, _set[i / 3].title]
 	_riff.visible = not hiding

@@ -1,7 +1,7 @@
 class_name LullDeskTuesdays
 extends LullDeskPapers
 ## The drawer of unfinished songs, "Tuesday 1" to "Tuesday 31". Each is a bar long. Laid end
-## to end on the piano they are "The Lull", with one bar missing.
+## to end on the piano they are "The Lull" without its last bar.
 
 const TEMPO := 84.0
 const LAST := "Eb4:6"
@@ -32,11 +32,10 @@ func _ready() -> void:
 		var folder := box(Vector3(0.36, 0.005, 0.3), Vector3((i % 3 - 1) * 0.31, -0.042 + i / 3 * 0.006, -0.22), ["#efe6cf r0.9", "#e6dabd r0.9", "#dccfae r0.9"][i % 3], _slide)
 		folder.rotation.y = sin(i * 2.9) * 0.05
 	for i: int in 4:
-		LullBoothDrawer.add(self, str(i + 1), Vector3(0, 0.665 - i * 0.162, 0.292), Vector3(1.02, 0.146, 0.5), "jazz_wood_loose", ["scores", "papers", "scores", "papers"][i],
-				["Finished ones. They are thinner than the unfinished ones.", "Blank paper, already sorted by mood.", "Parts for a second trumpet. There has never been a second trumpet.", "The electric bill, set for strings."][i])
+		LullBoothDrawer.add(self, str(i + 1), Vector3(0, 0.665 - i * 0.162, 0.292), Vector3(1.02, 0.146, 0.5), "jazz_wood_loose", ["scores", "papers", "scores", "papers"][i])
 	const EYE := Vector3(0, 1.62, 0.62)
 	_make_page(Vector3(0, 1.22, 0.36), EYE, 0.46)
-	_station = station("Look through the Tuesdays", "[A] [D]  Leaf through   [Space]  Try it on the piano   [Q]  Lay them end to end", Vector3(1.02, 0.14, 0.08), FRONT + Vector3(0, 0, 0.02), EYE, Vector3(0, 1.22, 0.36))
+	_station = station("Look through the unfinished songs", "[A] [D]  Leaf through   [Space]  Try it on the piano   [Q]  Play them all in order", Vector3(1.02, 0.14, 0.08), FRONT + Vector3(0, 0, 0.02), EYE, Vector3(0, 1.22, 0.36))
 	_station.field_of_view = 60.0
 	_station.began.connect(_open.bind(true))
 	_station.finished.connect(_open.bind(false))
@@ -141,9 +140,8 @@ func _process(delta: float) -> void:
 		_miss()
 
 
-## It stops one bar short. Then somebody finishes it, softly, and no key goes down.
+## The last bar isn't written. After a while its chord sounds softly, with no key down.
 func _miss() -> void:
-	Captions.say(self, "It stops one bar short. There is no Tuesday 32.", 4.0)
 	await get_tree().create_timer(4.5, false).timeout
 	if not is_inside_tree():
 		return
