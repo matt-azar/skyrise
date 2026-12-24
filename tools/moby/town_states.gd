@@ -19,7 +19,8 @@ func _shot(title: String) -> void:
 	await _wait(4)
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(OS.get_environment("OUT").path_join(title + ".png"))
-	print("shot ", title)
+	print("shot %s  %d draws, %d thousand triangles" % [title, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1000])
 
 
 func _look(title: String, x: float, z: float, at: Vector3) -> void:
@@ -32,13 +33,19 @@ func _ready() -> void:
 	runner = self
 	await enter("TownDesk", 2)
 	await _wait(20)
-	if OS.get_environment("ONLY") == "papers":
+	if OS.get_environment("ONLY") == "wide":
+		await _look("wide_west", 0.5, 2.8, Vector3(-19, 1.4, 2.6))
+		await _look("wide_east", 0.5, 2.8, Vector3(19, 1.4, 2.6))
+		await _look("wide_lane", 10.9, 0.6, Vector3(10.4, 1.5, -14))
+		await _look("wide_pots", 13.0, -4.2, Vector3(18, 1.2, -14))
+		await _look("wide_owners", 12.8, -0.4, Vector3(19, 1.2, -1.4))
+	elif OS.get_environment("ONLY") == "papers":
 		await _look("bills", 3.6, 3.0, Vector3(4.3, 1.5, 1.4))
-		await _look("bills_2", -1.2, 2.8, Vector3(-1.6, 1.6, 1.4))
-		await _look("notice", 9.6, -6.9, Vector3(8, 1.6, -7.4))
+		await _look("bills_2", -1.6, 2.1, Vector3(-1.6, 1.6, 1.4))
+		await _look("notice", 8.8, -7.3, Vector3(8, 1.6, -7.4))
 		await _look("recipe", 18.4, -13.0, Vector3(19.9, 1.3, -13.3))
-		await _look("corner", 16.0, -1.4, Vector3(20, 1.7, 1.3))
-		await _look("core", 2.6, 3.4, Vector3(4.6, 1.8, 1.4))
+		await _look("small_model", 2.0, 2.9, Vector3(2.15, 0.7, 1.95))
+		await _look("core", 4.3, 2.1, Vector3(4.4, 1.7, 1.4))
 	elif OS.get_environment("ONLY") != "used":
 		await _places()
 	else:
