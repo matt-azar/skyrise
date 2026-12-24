@@ -5942,6 +5942,8 @@
       {"size": [0.42, 0.03, 0.42], "at": [0, 0.45, 0], "material": "radio_walnut", "solid": false, "shape": "cylinder"},
       {"size": [0.3, 0.45, 0.3], "at": [0, 0, 0], "material": "chrome", "solid": false, "shape": "lathe", "points": [[0, 0], [0.15, 0], [0.15, 0.012], [0.03, 0.03], [0.02, 0.45], [0, 0.45]], "sides": 20},
       {"size": [0.4, 0.48, 0.4], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "radio_print": {"script": "res://game/props/radio/decor.gd", "boxes": [
     ]}
   }
 }

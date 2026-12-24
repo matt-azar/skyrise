@@ -69,6 +69,8 @@ Each floor has one look, and new things on it keep to that.
 
 **The penthouse.** Levels 80 and 81 are the home of A. Voss, left as it was on the last good night of 1931: walnut, brass, green velvet and warm lamps, around a two-story salon with a stair. Voss counted the city's lit windows every night, from 4,112 down to "1. It is ours." Ivy was expected on Thursday, and every clock stopped at 9:40. The model room is behind a bookcase in the library.
 
+**The radio station.** Halflight 108.3 (level 52) sits just past the end of the dial: walnut, burnt orange, cream and teal, about 1975. `RadioAir` is the station's one signal, with five channels, a desk, a carrier and a monitor in every room, so a record, a caller, a radio play or a theremin all go out the same way. The host, Del Marrow, is only ever a recorded voice, and fills any silence longer than 50 seconds. IVY turns up in the logs and requests, and line 4 was never connected.
+
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 
 ## Milestones
