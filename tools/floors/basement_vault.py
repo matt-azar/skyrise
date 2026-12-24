@@ -282,7 +282,7 @@ stores=[
     P("water_shelf","vault_plank_shelf",-34.15,-14.1,180,1.17),
     sign("water_sign","DRINKING WATER\nONE CUP. THEN ONE MORE.",-31.5,-14.12,180,1.8,.09),
     P("water_emergency","basement_emergency",-34.9,-14.1,180,2.5),P("water_dynamo","vault_dynamo_lamp",-26.1,-18,270,2.3),
-    P("water_lamp_front","vault_cage_lamp",-32.6,-17,90,3.4),P("water_lamps","vault_cage_lamp",-40.5,-27,y=3.4,rep=(2,4,8.5,3.3)),
+    P("water_lamps","vault_cage_lamp",-40.5,-27,y=3.4,rep=(2,4,8.5,3.3)),
     P("ration_racks","vault_ration_rack",-22.6,-28.7,rep=(4,4,3.1,2.8)),
     P("ration_table","vault_mess_table",-22.6,-15.2),
     P("ration_crackers","vault_cracker_tins",-23.3,-15.1,y=.75,what="crackers",size=[.56,.36,.4],at=[0,.18,0]),
@@ -477,7 +477,7 @@ lights=[
     Lt("boxes_glow",-41.5,8.6,2.95,e=1.0,r=6,c=WARM,panel=False,rep=(1,2,0,4.6)),Lt("boxes_old_glow",-41.5,-1.6,2.95,e=.75,r=5.5,c=GOLD,panel=False,rep=(1,2,0,4.8)),
     Lt("cage_glow",-41.5,20,2.95,e=1.1,r=7,c=WARM,panel=False),
     *[Lt(f"gallery_{i}",x,-12.7,2.44,(1.2,.12),.75,5.2,COOL) for i,x in enumerate((-40,-28,-16,-4,8,20,26,38))],
-    cage("water",-40.5,-27,3.4,.9,6.5,rep=(2,2,8.5,6.6)),Lt("water_front",-32.6,-17,3.33,(1.2,.12),.8,5.5,COOL),cage("ration",-21,-24.5,3.0,.95,6.5,rep=(2,2,6.2,5.6)),
+    cage("water",-40.5,-27,3.4,.9,6.5,rep=(2,2,8.5,6.6)),Lt("water_front",-32,-17.1,3.33,(.12,1.2),.8,5.5,COOL),cage("ration",-21,-24.5,3.0,.95,6.5,rep=(2,2,6.2,5.6)),
     cage("air",-6,-18,4.6,1.5,9.5,rep=(2,2,8,7)),Lt("power",11,-25.5,4.53,(1.2,.12),1.5,9.5,COOL,rep=(1,2,0,7)),
     cage("north",22.6,-26.6,2.7,.8,6,rep=(3,2,8.2,7.8)),Lt("south",30.5,4.3,2.63,(1.2,.12),.8,5.5,COOL,rep=(2,3,6.7,3.6)),
     Lt("south_door",24,6,2.63,(.12,1.2),.6,5,COOL),Lt("command_l",14,-8.2,3.13,(1.2,.12),1.15,7.5,COOL,rep=(1,2,0,4)),cage("intake_l",11.5,2.6,2.7,.95,7,rep=(2,1,5,0)),
@@ -493,7 +493,7 @@ if __name__=="__main__":
     basement_floor("basement_vault",2.7,rooms,walls,props,lights)
     v=lambda name,x,y,z,yaw,pitch=0: {"name":"basement_vault_"+name,"level":L,"at":[x,y,z],"yaw":yaw,"pitch":pitch}
     H=1.67
-    views([v("a_vestibule",3.6,H,12.6,25),v("a_shelter_door",-3,H,8,-70),v("b_hall",-9,H,11,90,4),v("b_door",-23.5,H,11.6,95),v("b_tellers",-14,H,9.5,35),v("b_hall_back",-28.8,2.2,15.6,-60,4),v("b_dial",-28.6,1.7,10.6,95),
+    views([v("a_vestibule",3.6,H,12.6,25),v("a_shelter_door",-3,H,8,-70),v("b_hall",-9,H,11,90,4),v("b_door",-25.0,H,12.0,101,3),v("b_tellers",-14,H,9.5,35),v("b_hall_back",-28.8,2.2,15.6,-60,4),v("b_dial",-28.6,1.7,10.6,95),
         v("b_behind",-10,H,3.2,85,-8),v("c_books",-20,H,.4,35),v("c_manager",-17.6,H,.4,-30),v("c_booths",-9,H,18.4,95),v("c_booth",-24.6,H,21.2,180,-20),v("c_guard",-1,H,14.8,150),
         v("d_foyer",-32,H,9.2,115),v("d_boxes",-38,H,14.8,60),v("d_boxes_old",-38.4,H,5,45),v("d_cage",-38,H,16.8,140),v("d_breach",-41.5,H,1,0),v("d_breach_back",-41.8,H,-12.4,180),
         v("e_gallery",-44.6,H,-12.4,-90),v("e_gallery_b",9,H,-12.6,-90),v("f_water",-28,H,-15.5,55),v("f_ration",-11.4,H,-15.4,60),v("f_air",4.6,H,-15,40,4),v("f_air_desk",-6,H,-19.6,55),v("f_power",7.2,H,-15.6,-30),
