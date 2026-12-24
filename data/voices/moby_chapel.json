@@ -1,0 +1,423 @@
+{
+ "lines": {
+  "orders": {
+   "voice": "bm_lewis",
+   "text": "Starboard gangway, there! side away to larboard—larboard gangway to starboard! Midships! midships!",
+   "speed": 0.95,
+   "say": "Starboard gangway, there! Side away to larboard! Larboard gangway, to starboard! Midships! Midships!"
+  },
+  "hymn_1": {
+   "voice": "bm_lewis",
+   "text": "The ribs and terrors in the whale,\nArched over me a dismal gloom,\nWhile all God’s sun-lit waves rolled by,\nAnd lift me deepening down to doom.",
+   "speed": 0.88,
+   "say": "The ribs and terrors in the whale, Arched over me a dismal gloom, While all God's sun-lit waves rolled by, And lift me deepening down to doom."
+  },
+  "hymn_2": {
+   "voice": "bm_lewis",
+   "text": "I saw the opening maw of hell,\nWith endless pains and sorrows there;\nWhich none but they that feel can tell—\nOh, I was plunging to despair.",
+   "speed": 0.88,
+   "say": "I saw the opening maw of hell, With endless pains and sorrows there; Which none but they that feel can tell,  Oh, I was plunging to despair."
+  },
+  "hymn_3": {
+   "voice": "bm_lewis",
+   "text": "In black distress, I called my God,\nWhen I could scarce believe him mine,\nHe bowed his ear to my complaints—\nNo more the whale did me confine.",
+   "speed": 0.88,
+   "say": "In black distress, I called my God, When I could scarce believe him mine, He bowed his ear to my complaints,  No more the whale did me confine."
+  },
+  "hymn_4": {
+   "voice": "bm_lewis",
+   "text": "With speed he flew to my relief,\nAs on a radiant dolphin borne;\nAwful, yet bright, as lightning shone\nThe face of my Deliverer God.",
+   "speed": 0.98,
+   "say": "With speed he flew to my relief, As on a radiant dolphin borne; Awful, yet bright, as lightning shone The face of my Deliverer God."
+  },
+  "hymn_5": {
+   "voice": "bm_lewis",
+   "text": "My song for ever shall record\nThat terrible, that joyful hour;\nI give the glory to my God,\nHis all the mercy and the power.",
+   "speed": 0.98,
+   "say": "My song for ever shall record That terrible, that joyful hour; I give the glory to my God, His all the mercy and the power."
+  },
+  "text_01": {
+   "voice": "bm_lewis",
+   "text": "Beloved shipmates, clinch the last verse of the first chapter of Jonah—‘And God had prepared a great fish to swallow up Jonah.’",
+   "speed": 0.98,
+   "say": "Beloved shipmates, clinch the last verse of the first chapter of Jonah, And God had prepared a great fish to swallow up Jonah."
+  },
+  "text_02": {
+   "voice": "bm_lewis",
+   "text": "Shipmates, this book, containing only four chapters—four yarns—is one of the smallest strands in the mighty cable of the Scriptures. Yet what depths of the soul does Jonah’s deep sealine sound!",
+   "speed": 0.98,
+   "say": "Shipmates, this book, containing only four chapters, four yarns, is one of the smallest strands in the mighty cable of the Scriptures. Yet what depths of the soul does Jonah's deep sealine sound!"
+  },
+  "text_03": {
+   "voice": "bm_lewis",
+   "text": "What a pregnant lesson to us is this prophet! What a noble thing is that canticle in the fish’s belly! How billow-like and boisterously grand!",
+   "speed": 0.98,
+   "say": "what a pregnant lesson to us is this prophet! What a noble thing is that canticle in the fish's belly! How billow-like and boisterously grand!"
+  },
+  "text_04": {
+   "voice": "bm_lewis",
+   "text": "We feel the floods surging over us; we sound with him to the kelpy bottom of the waters; sea-weed and all the slime of the sea is about us!",
+   "speed": 0.98
+  },
+  "text_05": {
+   "voice": "bm_lewis",
+   "text": "But what is this lesson that the book of Jonah teaches? Shipmates, it is a two-stranded lesson; a lesson to us all as sinful men, and a lesson to me as a pilot of the living God.",
+   "speed": 0.98
+  },
+  "text_06": {
+   "voice": "bm_lewis",
+   "text": "But all the things that God would have us do are hard for us to do—remember that—and hence, he oftener commands us than endeavors to persuade.",
+   "speed": 0.98,
+   "say": "But all the things that God would have us do are hard for us to do, remember that, and hence, he oftener commands us than endeavors to persuade."
+  },
+  "text_07": {
+   "voice": "bm_lewis",
+   "text": "And if we obey God, we must disobey ourselves; and it is in this disobeying ourselves, wherein the hardness of obeying God consists.",
+   "speed": 0.98
+  },
+  "flight_01": {
+   "voice": "bm_lewis",
+   "text": "With this sin of disobedience in him, Jonah still further flouts at God, by seeking to flee from Him.",
+   "speed": 1.04
+  },
+  "flight_02": {
+   "voice": "bm_lewis",
+   "text": "He thinks that a ship made by men will carry him into countries where God does not reign, but only the Captains of this earth.",
+   "speed": 1.04
+  },
+  "flight_03": {
+   "voice": "bm_lewis",
+   "text": "He skulks about the wharves of Joppa, and seeks a ship that’s bound for Tarshish.",
+   "speed": 1.04,
+   "say": "He skulks about the wharves of Joppa, and seeks a ship that's bound for Tarshish."
+  },
+  "flight_04": {
+   "voice": "bm_lewis",
+   "text": "And where is Cadiz, shipmates? Cadiz is in Spain; as far by water, from Joppa, as Jonah could possibly have sailed in those ancient days, when the Atlantic was an almost unknown sea.",
+   "speed": 1.04
+  },
+  "flight_05": {
+   "voice": "bm_lewis",
+   "text": "See ye not then, shipmates, that Jonah sought to flee world-wide from God?",
+   "speed": 1.04
+  },
+  "flight_06": {
+   "voice": "bm_lewis",
+   "text": "Miserable man! Oh! most contemptible and worthy of all scorn; with slouched hat and guilty eye, skulking from his God; prowling among the shipping like a vile burglar hastening to cross the seas.",
+   "speed": 1.04
+  },
+  "flight_07": {
+   "voice": "bm_lewis",
+   "text": "How plainly he’s a fugitive! no baggage, not a hat-box, valise, or carpet-bag,—no friends accompany him to the wharf with their adieux.",
+   "speed": 1.04,
+   "say": "How plainly he's a fugitive! no baggage, not a hat-box, valise, or carpet-bag, no friends accompany him to the wharf with their adieux."
+  },
+  "flight_08": {
+   "voice": "bm_lewis",
+   "text": "Strong intuitions of the man assure the mariners he can be no innocent.",
+   "speed": 1.04
+  },
+  "flight_09": {
+   "voice": "bm_lewis",
+   "text": "In their gamesome but still serious way, one whispers to the other—‘Jack, he’s robbed a widow;’ or, ‘Joe, do you mark him; he’s a bigamist;’",
+   "speed": 1.04,
+   "say": "In their gamesome but still serious way, one whispers to the other, Jack, he's robbed a widow; or, Joe, do you mark him; he's a bigamist;"
+  },
+  "flight_10": {
+   "voice": "bm_lewis",
+   "text": "So he makes the best of it; and when the sailors find him not to be the man that is advertised, they let him pass, and he descends into the cabin.",
+   "speed": 1.04
+  },
+  "fare_01": {
+   "voice": "bm_lewis",
+   "text": "‘Who’s there?’ cries the Captain at his busy desk, hurriedly making out his papers for the Customs",
+   "speed": 1.04,
+   "say": "Who's there? cries the Captain at his busy desk, hurriedly making out his papers for the Customs"
+  },
+  "fare_02": {
+   "voice": "bm_lewis",
+   "text": "Oh! how that harmless question mangles Jonah! For the instant he almost turns to flee again. But he rallies.",
+   "speed": 1.04
+  },
+  "fare_03": {
+   "voice": "bm_lewis",
+   "text": "‘I seek a passage in this ship to Tarshish; how soon sail ye, sir?’",
+   "speed": 1.04,
+   "say": "I seek a passage in this ship to Tarshish; how soon sail ye, sir?"
+  },
+  "fare_04": {
+   "voice": "bm_lewis",
+   "text": "‘We sail with the next coming tide,’ at last he slowly answered, still intently eyeing him.",
+   "speed": 1.04,
+   "say": "We sail with the next coming tide, at last he slowly answered, still intently eyeing him."
+  },
+  "fare_05": {
+   "voice": "bm_lewis",
+   "text": "‘No sooner, sir?’—‘Soon enough for any honest man that goes a passenger.’",
+   "speed": 1.04,
+   "say": "No sooner, sir? Soon enough for any honest man that goes a passenger."
+  },
+  "fare_06": {
+   "voice": "bm_lewis",
+   "text": "Ha! Jonah, that’s another stab. But he swiftly calls away the Captain from that scent.",
+   "speed": 1.04,
+   "say": "Ha! Jonah, that's another stab. But he swiftly calls away the Captain from that scent."
+  },
+  "fare_07": {
+   "voice": "bm_lewis",
+   "text": "‘I’ll sail with ye,’—he says,—‘the passage money how much is that?—I’ll pay now.’",
+   "speed": 1.04,
+   "say": "I'll sail with ye, he says, the passage money how much is that? I'll pay now."
+  },
+  "fare_08": {
+   "voice": "bm_lewis",
+   "text": "Now Jonah’s Captain, shipmates, was one whose discernment detects crime in any, but whose cupidity exposes it only in the penniless.",
+   "speed": 1.04,
+   "say": "Now Jonah's Captain, shipmates, was one whose discernment detects crime in any, but whose cupidity exposes it only in the penniless."
+  },
+  "fare_09": {
+   "voice": "bm_lewis",
+   "text": "In this world, shipmates, sin that pays its way can travel freely, and without a passport; whereas Virtue, if a pauper, is stopped at all frontiers.",
+   "speed": 1.04
+  },
+  "fare_10": {
+   "voice": "bm_lewis",
+   "text": "He rings every coin to find a counterfeit. Not a forger, any way, he mutters; and Jonah is put down for his passage.",
+   "speed": 1.04
+  },
+  "fare_11": {
+   "voice": "bm_lewis",
+   "text": "‘Point out my state-room, Sir,’ says Jonah now, ‘I’m travel-weary; I need sleep.’ ‘Thou lookest like it,’ says the Captain, ‘there’s thy room.’",
+   "speed": 1.04,
+   "say": "Point out my state-room, Sir, says Jonah now, I'm travel-weary; I need sleep. Thou lookest like it, says the Captain, there's thy room."
+  },
+  "lamp_01": {
+   "voice": "bm_lewis",
+   "text": "All dressed and dusty as he is, Jonah throws himself into his berth, and finds the little state-room ceiling almost resting on his forehead."
+  },
+  "lamp_02": {
+   "voice": "bm_lewis",
+   "text": "The air is close, and Jonah gasps."
+  },
+  "lamp_03": {
+   "voice": "bm_lewis",
+   "text": "Screwed at its axis against the side, a swinging lamp slightly oscillates in Jonah’s room;",
+   "say": "Screwed at its axis against the side, a swinging lamp slightly oscillates in Jonah's room;"
+  },
+  "lamp_04": {
+   "voice": "bm_lewis",
+   "text": "And the ship, heeling over towards the wharf with the weight of the last bales received, the lamp, flame and all, though in slight motion, still maintains a permanent obliquity with reference to the room; though, in truth, infallibly straight itself, it but made obvious the false, lying levels among which it hung."
+  },
+  "lamp_05": {
+   "voice": "bm_lewis",
+   "text": "But that contradiction in the lamp more and more appals him. The floor, the ceiling, and the side, are all awry."
+  },
+  "lamp_06": {
+   "voice": "bm_lewis",
+   "text": "‘Oh! so my conscience hangs in me!’ he groans, ‘straight upwards, so it burns; but the chambers of my soul are all in crookedness!’",
+   "say": "Oh! so my conscience hangs in me! he groans, straight upwards, so it burns; but the chambers of my soul are all in crookedness!"
+  },
+  "lamp_07": {
+   "voice": "bm_lewis",
+   "text": "So, after sore wrestlings in his berth, Jonah’s prodigy of ponderous misery drags him drowning down to sleep.",
+   "say": "so, after sore wrestlings in his berth, Jonah's prodigy of ponderous misery drags him drowning down to sleep."
+  },
+  "storm_01": {
+   "voice": "bm_lewis",
+   "text": "And now the time of tide has come; the ship casts off her cables; and from the deserted wharf the uncheered ship for Tarshish, all careening, glides to sea.",
+   "speed": 1.06
+  },
+  "storm_02": {
+   "voice": "bm_lewis",
+   "text": "That ship, my friends, was the first of recorded smugglers! the contraband was Jonah.",
+   "speed": 1.06
+  },
+  "storm_03": {
+   "voice": "bm_lewis",
+   "text": "But the sea rebels; he will not bear the wicked burden. A dreadful storm comes on, the ship is like to break.",
+   "speed": 1.06
+  },
+  "storm_04": {
+   "voice": "bm_lewis",
+   "text": "But now when the boatswain calls all hands to lighten her; when boxes, bales, and jars are clattering overboard;",
+   "speed": 1.06
+  },
+  "storm_05": {
+   "voice": "bm_lewis",
+   "text": "When the wind is shrieking, and the men are yelling, and every plank thunders with trampling feet right over Jonah’s head; in all this raging tumult, Jonah sleeps his hideous sleep.",
+   "speed": 1.06,
+   "say": "when the wind is shrieking, and the men are yelling, and every plank thunders with trampling feet right over Jonah's head; in all this raging tumult, Jonah sleeps his hideous sleep."
+  },
+  "storm_06": {
+   "voice": "bm_lewis",
+   "text": "But the frightened master comes to him, and shrieks in his dead ear, ‘What meanest thou, O, sleeper! arise!’",
+   "speed": 1.06,
+   "say": "But the frightened master comes to him, and shrieks in his dead ear, What meanest thou, O, sleeper! arise!"
+  },
+  "storm_07": {
+   "voice": "bm_lewis",
+   "text": "But at that moment he is sprung upon by a panther billow leaping over the bulwarks.",
+   "speed": 1.06
+  },
+  "storm_08": {
+   "voice": "bm_lewis",
+   "text": "And ever, as the white moon shows her affrighted face from the steep gullies in the blackness overhead, aghast Jonah sees the rearing bowsprit pointing high upward, but soon beat downward again towards the tormented deep.",
+   "speed": 1.06
+  },
+  "storm_09": {
+   "voice": "bm_lewis",
+   "text": "The lot is Jonah’s; that discovered, then how furiously they mob him with their questions.",
+   "speed": 1.06,
+   "say": "The lot is Jonah's; that discovered, then how furiously they mob him with their questions."
+  },
+  "storm_10": {
+   "voice": "bm_lewis",
+   "text": "‘What is thine occupation? Whence comest thou? Thy country? What people?’",
+   "speed": 1.06,
+   "say": "What is thine occupation? Whence comest thou? Thy country? What people?"
+  },
+  "storm_11": {
+   "voice": "bm_lewis",
+   "text": "‘I am a Hebrew,’ he cries—and then—‘I fear the Lord the God of Heaven who hath made the sea and the dry land!’",
+   "speed": 1.06,
+   "say": "I am a Hebrew, he cries, and then, I fear the Lord the God of Heaven who hath made the sea and the dry land!"
+  },
+  "storm_12": {
+   "voice": "bm_lewis",
+   "text": "Fear him, O Jonah? Aye, well mightest thou fear the Lord God then!",
+   "speed": 1.06
+  },
+  "storm_13": {
+   "voice": "bm_lewis",
+   "text": "But all in vain; the indignant gale howls louder; then, with one hand raised invokingly to God, with the other they not unreluctantly lay hold of Jonah.",
+   "speed": 1.06
+  },
+  "storm_14": {
+   "voice": "bm_lewis",
+   "text": "And now behold Jonah taken up as an anchor and dropped into the sea;",
+   "speed": 1.06
+  },
+  "storm_15": {
+   "voice": "bm_lewis",
+   "text": "When instantly an oily calmness floats out from the east, and the sea is still, as Jonah carries down the gale with him, leaving smooth water behind.",
+   "speed": 1.06
+  },
+  "storm_16": {
+   "voice": "bm_lewis",
+   "text": "He goes down in the whirling heart of such a masterless commotion that he scarce heeds the moment when he drops seething into the yawning jaws awaiting him;",
+   "speed": 1.06
+  },
+  "storm_17": {
+   "voice": "bm_lewis",
+   "text": "And the whale shoots-to all his ivory teeth, like so many white bolts, upon his prison.",
+   "speed": 1.06,
+   "say": "and the whale shoots to all his ivory teeth, like so many white bolts, upon his prison."
+  },
+  "storm_18": {
+   "voice": "bm_lewis",
+   "text": "Then Jonah prayed unto the Lord out of the fish’s belly. But observe his prayer, and learn a weighty lesson.",
+   "speed": 1.06,
+   "say": "Then Jonah prayed unto the Lord out of the fish's belly. But observe his prayer, and learn a weighty lesson."
+  },
+  "storm_19": {
+   "voice": "bm_lewis",
+   "text": "And here, shipmates, is true and faithful repentance; not clamorous for pardon, but grateful for punishment.",
+   "speed": 1.06
+  },
+  "storm_20": {
+   "voice": "bm_lewis",
+   "text": "Sin not; but if you do, take heed to repent of it like Jonah.",
+   "speed": 1.06
+  },
+  "pilot_01": {
+   "voice": "bm_lewis",
+   "text": "Shipmates, God has laid but one hand upon you; both his hands press upon me."
+  },
+  "pilot_02": {
+   "voice": "bm_lewis",
+   "text": "And now how gladly would I come down from this mast-head and sit on the hatches there where you sit, and listen as you listen,"
+  },
+  "pilot_03": {
+   "voice": "bm_lewis",
+   "text": "But God is everywhere; Tarshish he never reached."
+  },
+  "pilot_04": {
+   "voice": "bm_lewis",
+   "text": "Yet even then beyond the reach of any plummet—‘out of the belly of hell’—when the whale grounded upon the ocean’s utmost bones, even then, God heard the engulphed, repenting prophet when he cried.",
+   "say": "Yet even then beyond the reach of any plummet, out of the belly of hell, when the whale grounded upon the ocean's utmost bones, even then, God heard the engulphed, repenting prophet when he cried."
+  },
+  "pilot_05": {
+   "voice": "bm_lewis",
+   "text": "Then God spake unto the fish; and from the shuddering cold and blackness of the sea, the whale came breeching up towards the warm and pleasant sun, and all the delights of air and earth;"
+  },
+  "pilot_06": {
+   "voice": "bm_lewis",
+   "text": "And ‘vomited out Jonah upon the dry land;’ when the word of the Lord came a second time; and Jonah, bruised and beaten—his ears, like two sea-shells, still multitudinously murmuring of the ocean—Jonah did the Almighty’s bidding.",
+   "say": "and vomited out Jonah upon the dry land; when the word of the Lord came a second time; and Jonah, bruised and beaten, his ears, like two sea-shells, still multitudinously murmuring of the ocean, Jonah did the Almighty's bidding."
+  },
+  "pilot_07": {
+   "voice": "bm_lewis",
+   "text": "And what was that, shipmates? To preach the Truth to the face of Falsehood! That was it!"
+  },
+  "pilot_08": {
+   "voice": "bm_lewis",
+   "text": "This, shipmates, this is that other lesson; and woe to that pilot of the living God who slights it."
+  },
+  "pilot_09": {
+   "voice": "bm_lewis",
+   "text": "Woe to him whom this world charms from Gospel duty! Woe to him who seeks to pour oil upon the waters when God has brewed them into a gale!"
+  },
+  "pilot_10": {
+   "voice": "bm_lewis",
+   "text": "Woe to him who seeks to please rather than to appal! Woe to him whose good name is more to him than goodness!"
+  },
+  "pilot_11": {
+   "voice": "bm_lewis",
+   "text": "Yea, woe to him who, as the great Pilot Paul has it, while preaching to others is himself a castaway!"
+  },
+  "delight_01": {
+   "voice": "bm_lewis",
+   "text": "But oh! shipmates! on the starboard hand of every woe, there is a sure delight; and higher the top of that delight, than the bottom of the woe is deep.",
+   "speed": 0.97
+  },
+  "delight_02": {
+   "voice": "bm_lewis",
+   "text": "Is not the main-truck higher than the kelson is low?",
+   "speed": 0.97
+  },
+  "delight_03": {
+   "voice": "bm_lewis",
+   "text": "Delight is to him—a far, far upward, and inward delight—who against the proud gods and commodores of this earth, ever stands forth his own inexorable self.",
+   "speed": 0.97,
+   "say": "Delight is to him, a far, far upward, and inward delight, who against the proud gods and commodores of this earth, ever stands forth his own inexorable self."
+  },
+  "delight_04": {
+   "voice": "bm_lewis",
+   "text": "Delight is to him whose strong arms yet support him, when the ship of this base treacherous world has gone down beneath him.",
+   "speed": 0.97
+  },
+  "delight_05": {
+   "voice": "bm_lewis",
+   "text": "Delight,—top-gallant delight is to him, who acknowledges no law or lord, but the Lord his God, and is only a patriot to heaven.",
+   "speed": 0.97,
+   "say": "Delight, top-gallant delight is to him, who acknowledges no law or lord, but the Lord his God, and is only a patriot to heaven."
+  },
+  "delight_06": {
+   "voice": "bm_lewis",
+   "text": "And eternal delight and deliciousness will be his, who coming to lay him down, can say with his final breath—O Father!—chiefly known to me by Thy rod—mortal or immortal, here I die.",
+   "speed": 0.97,
+   "say": "And eternal delight and deliciousness will be his, who coming to lay him down, can say with his final breath, O Father!, chiefly known to me by Thy rod, mortal or immortal, here I die."
+  },
+  "delight_07": {
+   "voice": "bm_lewis",
+   "text": "I have striven to be Thine, more than to be this world’s, or mine own.",
+   "speed": 0.97,
+   "say": "I have striven to be Thine, more than to be this world's, or mine own."
+  },
+  "delight_08": {
+   "voice": "bm_lewis",
+   "text": "Yet this is nothing: I leave eternity to Thee; for what is man that he should live out the lifetime of his God?",
+   "speed": 0.97
+  }
+ }
+}

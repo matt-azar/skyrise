@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 63640c7f5cfed17990dc1f1401d52775 as cafae406e6cdad4765af292603eae026
+
+[ext_resource type="Script" path="res://game/props/moby/chapel_prints.gd" id="ext_1"]
+
+[node name="MobyChapelPrints" type="StaticBody3D" unique_id=99719320]
+script = ExtResource("ext_1")

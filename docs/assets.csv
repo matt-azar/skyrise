@@ -1799,3 +1799,11 @@ art/models/treasure_chest/,treasure_chest,https://polyhaven.com/a/treasure_chest
 art/models/jug_01/,jug_01,https://polyhaven.com/a/jug_01,Kuutti Siitonen,CC0
 art/models/wooden_bowl_01/,wooden_bowl_01,https://polyhaven.com/a/wooden_bowl_01,Oliver Harries,CC0
 data/moby_dick/book.json,"Moby-Dick; or, The Whale, complete, converted by tools/moby/book.py",https://www.gutenberg.org/ebooks/2701,Herman Melville,Public domain (published 1851)
+art/pictures/moby_chapel/storm.jpg,"Ships in Distress off a Rocky Coast, 1667, with an angel of our own painted in by tools/assets/moby_chapel.py",https://www.nga.gov/artworks/65898-ships-distress-rocky-coast,Ludolf Backhuysen; National Gallery of Art,CC0 (NGA Open Access)
+art/pictures/moby_chapel/*.jpg and *.png,"Marble tablets, wet boot print and something white, drawn by tools/assets/moby_chapel.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_chapel/,"Pulpit, hanging model ship, coat, hat, overshoes and mitten, shaped by tools/assets/moby_chapel_models.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*moby_chapel_*.ogg,"Chapel sounds, reeds and wind made by tools/audio/moby_chapel.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_chapel_windham.ogg,"The tune Windham, 1785, set and played by tools/audio/moby_chapel.py",Made for Skyrise,Daniel Read (tune); Skyrise,Public domain tune; own work
+art/sounds/moby_chapel_hundredth.ogg,"The tune Old Hundredth, 1551, set and played by tools/audio/moby_chapel.py",Made for Skyrise,Loys Bourgeois (tune); Skyrise,Public domain tune; own work
+art/voices/moby_chapel/,"Father Mapple's sermon from chapter 9, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+data/documents/moby_chapel.json,"The Book of Jonah, King James Version, in the pulpit's Bible; the other papers are our own",https://www.gutenberg.org/ebooks/8032,King James Version,Public domain
