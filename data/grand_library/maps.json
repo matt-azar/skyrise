@@ -1,0 +1,50 @@
+{
+	"table": [
+		{"year": 1660, "title": "The Castello Plan", "maker": "Jacques Cortelyou's survey, redrawn in 1916", "note": "A town of 300 houses and a wall. Every edge on it is guesswork, but it was honest guesswork.", "here": "The tower stands off the paper. Nobody had been this far north with a pencil.", "rect": [185, 890, 635, 1250]},
+		{"year": 1767, "title": "Plan of the City of New York", "maker": "Bernard Ratzer", "note": "Lieutenant Ratzer drew every orchard. He stopped at the fortieth street because he was told to.", "here": "Still off the paper, by about a mile."},
+		{"year": 1782, "title": "The British Headquarters Map", "maker": "Army engineers, printed by B. F. Stevens in 1900", "note": "Drawn by people who expected to be shot at. It makes for careful work.", "here": "A wet hollow under a hill, two fields from the Bloomingdale Road."},
+		{"year": 1811, "title": "The Commissioners' Plan", "maker": "William Bridges, engraved by Peter Maverick", "note": "Three gentlemen ruled lines over the hills and went home to dinner.", "here": "A block with nothing on it. Mr. Dart has the farm across the way."},
+		{"year": 1836, "title": "Topographical Map of the City and County", "maker": "David H. Burr, for J. H. Colton", "note": "The streets are drawn. The trees had not been told.", "here": "Rough pasture, 14 trees and a slope."},
+		{"year": 1865, "title": "Topographical Map, Showing Original Water Courses", "maker": "Egbert L. Viele", "note": "Builders still ask for this one when a cellar floods. The brooks are all down there.", "here": "In a stream. Our cellar pumps agree with him."},
+		{"year": 1898, "title": "New Map of the Borough of Manhattan", "maker": "Colton, Ohman and Co.", "note": "Yellow, and very sure of itself.", "here": "The corner of West 53rd Street and the elevated railroad."},
+		{"year": 1921, "title": "Aerial Survey of Manhattan Island", "maker": "Fairchild Aerial Camera Corporation, August 4, 1921", "note": "A hundred photographs from 10,000 feet. I have counted them. There are a hundred and one.", "here": "A roof with washing on it. You would need a better glass than mine."},
+		{"year": 1931, "title": "Manhattan, As It Will Have Been", "maker": "Not yet drawn", "note": "I have not drawn this. It was on the table when I came in, and it is in my hand.", "here": "The tower is the one thing on it I can vouch for."}
+	],
+	"sheets": {
+		"marina": {"title": "Carta Marina", "about": "Olaus Magnus, 1539. This printing, Rome, 1572", "tab": "Carta Marina", "note": "Look in the sea off Norway. The worm with the ship in its coils was reported by sober men."},
+		"cordiform": {"title": "The World in Two Hearts", "about": "Gerard Mercator, 1538", "tab": "Double heart", "note": "The first map to give the Americas two names. The sea monsters had to be left out for lack of room."},
+		"waldseemuller": {"title": "Universalis Cosmographia", "about": "Martin Waldseemüller, 1507", "tab": "Waldseemüller", "note": "The word America, for the first time, low on the left. He took it back six years later. Nobody listened."},
+		"ortelius": {"title": "Typus Orbis Terrarum", "about": "Abraham Ortelius, Antwerp, 1579", "tab": "Ortelius", "note": "The whole bottom of the world is a continent not yet known. It says so. I admire that."},
+		"california": {"title": "America, with California an Island", "about": "Nicolaes Visscher, about 1650", "tab": "California", "note": "It was an island for a hundred years. A king had to forbid it by decree."},
+		"lion": {"title": "Leo Belgicus", "about": "The Low Countries as a lion, 1611", "tab": "Leo Belgicus", "note": "The coast gives him a perfectly good back. It is the reason I check every coast for animals."},
+		"roads": {"title": "Tabula Peutingeriana", "about": "The roads of Rome, printed in 1598 and cut here in three", "tab": "Roman roads", "note": "All the roads of the empire, squeezed flat to fit on a shelf. Every distance is right and every shape is wrong."},
+		"heavens": {"title": "Planisphaerium Coeleste", "about": "Tobias Conrad Lotter, Augsburg, 1772", "tab": "The heavens", "note": "Both halves of the sky. The seam between them is only paper."},
+		"aratus": {"title": "Planisphaerium Arateum", "about": "Andreas Cellarius, this printing 1708", "tab": "Aratus's planets", "note": "The earth sits in the middle with everything going around it. From this window it is hard to argue."},
+		"comets": {"title": "The Solar System, with the Comets", "about": "1747", "tab": "Comets", "note": "The paths of the comets that had kept their appointments, and some that had not."},
+		"moon": {"title": "Mappa Selenographica", "about": "Wilhelm Beer and Johann Mädler, Berlin, 1834", "tab": "The Moon", "note": "Six hundred nights at a small telescope on a roof. South is at the top, as they saw it. The varnish has gone, so I have helped the ink."},
+		"itself": {"title": "This Drawer", "about": "E. Halloran", "tab": "Drawer 12", "note": "Complete, and at full size. I am told it is the only map in the room without an error."},
+		"birds_eye": {"title": "The City of New York", "about": "Will L. Taylor, for Galt and Hoy, 1879", "tab": "Bird's-eye view", "note": "Every house in the city, drawn from a height nobody had been to. Many people have found their own window."},
+		"subway": {"title": "Rapid Transit Map", "about": "New York, 1908", "tab": "Rapid transit", "note": "The red lines were open. The others were promised."},
+		"korea": {"title": "Cheonsang Yeolcha Bunyajido", "about": "The order of the heavens, Korea, 1687", "tab": "Korean stars", "note": "1,467 stars, each in its right place and its right size. Copied from a stone, which was copied from an older stone, which is in a river."},
+		"gores": {"title": "Gores for a Globe", "about": "About 1615", "tab": "", "note": "Cut out and pasted on a ball, this would be the world. Nobody ever cut it out."},
+		"cook": {"title": "Chart of the World", "about": "On Mercator's projection, with the tracks of Captain Cook, 1799", "tab": "", "note": "Follow the line until it stops. I do not recommend the line that does not."},
+		"castello": {"title": "The Castello Plan", "about": "New Amsterdam in 1660, redrawn by John Wolcott Adams in 1916", "tab": "", "note": "The wall on the right is Wall Street. The street at the bottom that ends in the water has since got over it."}
+	},
+	"chests": {"west": ["marina", "cordiform", "waldseemuller", "ortelius", "california", "lion"], "east": ["roads", "heavens", "aratus", "comets", "moon", "itself"]},
+	"stereo": [
+		{"id": "chatham_square", "title": "Chatham Square", "year": 1865, "note": "The city, half asleep. The horses are waiting for the driver on the left."},
+		{"id": "olympic_theatre", "title": "Broadway, at the Olympic Theatre", "year": 1865, "note": "The tree at the end of the street is a real tree."},
+		{"id": "hamilton_ferry", "title": "The Hamilton Ferry House", "year": 1870, "note": "Six minutes to Brooklyn, and a dome for each of them."},
+		{"id": "broadway_grand", "title": "Broadway near Grand Street", "year": 1870, "note": "The traffic was said to be past bearing. It was 1870."},
+		{"id": "south_street", "title": "South Street", "year": 1892, "note": "A ship's bowsprit reaches across the road to look in at the second floor."},
+		{"id": "elevated", "title": "The Elevated Railroad", "year": 1896, "note": "Steam, three stories up. Wash was not hung on that side."},
+		{"id": "elizabeth_street", "title": "Carts on Elizabeth Street", "year": 1902, "note": "Looking south from Hester Street. Dinner is in here somewhere."},
+		{"id": "flatiron", "title": "Broadway and the Flatiron", "year": 1903, "note": "One year old. Bets were still being taken on whether it would blow over."},
+		{"id": "bowery", "title": "The Bowery, from Grand Street", "year": 1903, "note": "Shut one eye and it is flat again. That is all a map is."},
+		{"id": "orphans_outing", "title": "The Orphans' Automobile Outing", "year": 1906, "note": "City Hall Park. Each car was lent for the day. Nobody wished to give theirs back."},
+		{"id": "bridge_rush", "title": "Brooklyn Bridge Terminal, Six O'Clock", "year": 1907, "note": "They are all going home. It took them 40 minutes. It still does."},
+		{"id": "curb_brokers", "title": "The Curb Brokers, Broad Street", "year": 1909, "note": "An exchange with no roof. The rain was thought to keep them honest."},
+		{"id": "cortlandt_ferry", "title": "New York from the Cortlandt Street Ferry", "year": 1909, "note": "The tallest building in the world, for that year only."},
+		{"id": "from_the_flatiron", "title": "From the Top of the Flatiron", "year": 1920, "note": "The man at the rail is standing very still for the camera. He may be the only one who ever saw it round."}
+	]
+}

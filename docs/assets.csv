@@ -3513,3 +3513,90 @@ art/textures/lib_floor/,Cream and slate marble floor (tools/assets/grand_library
 art/textures/lib_stone/,Limestone courses (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
 art/textures/lib_carpet/,Lapis carpet with gold stars (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
 art/textures/lib_glass/,Glass lenses in an iron floor (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
+art/grand_library/maps/table/1660.webp,"Castello Plan redraft of New Amsterdam 1660, published 1916 (bent to fit the city table by tools/assets/lib_maps.py)",https://digitalcollections.nypl.org/search/index?keywords=54683,"John Wolcott Adams and I. N. Phelps Stokes, New York Public Library",Public domain
+art/grand_library/maps/table/1767.webp,"Plan of the City of New York, 1767 (bent to fit the city table by tools/assets/lib_maps.py)",https://digitalcollections.nypl.org/search/index?keywords=1711410,"Bernard Ratzer, New York Public Library",Public domain
+art/grand_library/maps/table/1782.webp,"British Headquarters Map about 1782, facsimile of 1900 in 24 sheets (bent to fit the city table by tools/assets/lib_maps.py)",https://collections.leventhalmap.org/search/commonwealth:4m90fn29f,"B. F. Stevens, Boston Public Library, Leventhal Map Center",Public domain
+art/grand_library/maps/table/1811.webp,"Map of the City of New York and Island of Manhattan, 1811 (bent to fit the city table by tools/assets/lib_maps.py)",https://www.loc.gov/item/2005625335/,"William Bridges and Peter Maverick, Library of Congress",Public domain
+art/grand_library/maps/table/1836.webp,"Topographical Map of the City and County of New-York, 1836 (bent to fit the city table by tools/assets/lib_maps.py)",https://www.loc.gov/item/2007627512/,"J. H. Colton, Library of Congress",Public domain
+art/grand_library/maps/table/1865.webp,"Topographical Map of the City of New York Showing Original Water Courses, 1865 (bent to fit the city table by tools/assets/lib_maps.py)",https://www.loc.gov/item/2006629795/,"Egbert L. Viele, Library of Congress",Public domain
+art/grand_library/maps/table/1898.webp,"New Map of the Borough of Manhattan, 1898 (bent to fit the city table by tools/assets/lib_maps.py)",https://www.loc.gov/item/2020587058/,"Colton, Ohman and Co., Library of Congress",Public domain
+art/grand_library/maps/table/1921.webp,"Aerial survey of Manhattan Island, August 4, 1921 (bent to fit the city table by tools/assets/lib_maps.py)",https://www.loc.gov/item/90680339/,"Fairchild Aerial Camera Corporation, Library of Congress",Public domain
+art/grand_library/maps/drawers/marina.webp,"Carta Marina, printing of 1572",https://www.loc.gov/item/2021668418/,"Olaus Magnus, Library of Congress",Public domain
+art/grand_library/maps/drawers/marina_small.webp,"Carta Marina, printing of 1572",https://www.loc.gov/item/2021668418/,"Olaus Magnus, Library of Congress",Public domain
+art/grand_library/maps/drawers/cordiform.webp,"Double cordiform map of the world, 1538",https://www.loc.gov/item/2021668435/,"Gerard Mercator, through the World Digital Library",Public domain
+art/grand_library/maps/drawers/cordiform_small.webp,"Double cordiform map of the world, 1538",https://www.loc.gov/item/2021668435/,"Gerard Mercator, through the World Digital Library",Public domain
+art/grand_library/maps/drawers/waldseemuller.webp,"Universalis Cosmographia, 1507",https://www.loc.gov/item/2003626426/,"Martin Waldseemüller, Library of Congress",Public domain
+art/grand_library/maps/drawers/waldseemuller_small.webp,"Universalis Cosmographia, 1507",https://www.loc.gov/item/2003626426/,"Martin Waldseemüller, Library of Congress",Public domain
+art/grand_library/maps/drawers/ortelius.webp,"Typus Orbis Terrarum, 1579",https://www.loc.gov/item/2017585794/,"Abraham Ortelius, Library of Congress",Public domain
+art/grand_library/maps/drawers/ortelius_small.webp,"Typus Orbis Terrarum, 1579",https://www.loc.gov/item/2017585794/,"Abraham Ortelius, Library of Congress",Public domain
+art/grand_library/maps/drawers/california.webp,"America with California as an island, about 1650",https://www.loc.gov/item/2021668303/,"Nicolaes Visscher, through the World Digital Library",Public domain
+art/grand_library/maps/drawers/california_small.webp,"America with California as an island, about 1650",https://www.loc.gov/item/2021668303/,"Nicolaes Visscher, through the World Digital Library",Public domain
+art/grand_library/maps/drawers/lion.webp,"Leo Belgicus, 1611",https://www.loc.gov/item/97683562/,Library of Congress,Public domain
+art/grand_library/maps/drawers/lion_small.webp,"Leo Belgicus, 1611",https://www.loc.gov/item/97683562/,Library of Congress,Public domain
+art/grand_library/maps/drawers/roads.webp,"Tabula Peutingeriana, printing of 1598",https://collections.leventhalmap.org/search/commonwealth:b564f009k,"Boston Public Library, Leventhal Map Center",Public domain
+art/grand_library/maps/drawers/roads_small.webp,"Tabula Peutingeriana, printing of 1598",https://collections.leventhalmap.org/search/commonwealth:b564f009k,"Boston Public Library, Leventhal Map Center",Public domain
+art/grand_library/maps/drawers/heavens.webp,"Planisphaerium Coeleste, 1772",https://www.loc.gov/item/2012589701/,"Tobias Conrad Lotter, Library of Congress",Public domain
+art/grand_library/maps/drawers/heavens_small.webp,"Planisphaerium Coeleste, 1772",https://www.loc.gov/item/2012589701/,"Tobias Conrad Lotter, Library of Congress",Public domain
+art/grand_library/maps/drawers/aratus.webp,"Planisphaerium Arateum, 1708",https://www.loc.gov/item/2013593140/,"Andreas Cellarius, Library of Congress",Public domain
+art/grand_library/maps/drawers/aratus_small.webp,"Planisphaerium Arateum, 1708",https://www.loc.gov/item/2013593140/,"Andreas Cellarius, Library of Congress",Public domain
+art/grand_library/maps/drawers/comets.webp,"Solar system with comets, 1747",https://www.loc.gov/item/2013593161/,Library of Congress,Public domain
+art/grand_library/maps/drawers/comets_small.webp,"Solar system with comets, 1747",https://www.loc.gov/item/2013593161/,Library of Congress,Public domain
+art/grand_library/maps/drawers/moon.webp,"Mappa Selenographica, 1834 (contrast raised)",https://www.loc.gov/item/79693572/,"Wilhelm Beer and Johann Mädler, Library of Congress",Public domain
+art/grand_library/maps/drawers/moon_small.webp,"Mappa Selenographica, 1834 (contrast raised)",https://www.loc.gov/item/79693572/,"Wilhelm Beer and Johann Mädler, Library of Congress",Public domain
+art/grand_library/maps/drawers/birds_eye.webp,"The City of New York, bird's-eye view, 1879",https://www.loc.gov/item/75694818/,"Will L. Taylor, for Galt and Hoy, Library of Congress",Public domain
+art/grand_library/maps/drawers/birds_eye_small.webp,"The City of New York, bird's-eye view, 1879",https://www.loc.gov/item/75694818/,"Will L. Taylor, for Galt and Hoy, Library of Congress",Public domain
+art/grand_library/maps/drawers/subway.webp,"Rapid transit map of New York, 1908",https://www.loc.gov/item/00554816/,Library of Congress,Public domain
+art/grand_library/maps/drawers/subway_small.webp,"Rapid transit map of New York, 1908",https://www.loc.gov/item/00554816/,Library of Congress,Public domain
+art/grand_library/maps/drawers/korea.webp,"Cheonsang yeolcha bunyajido, star map, 1687",https://collections.leventhalmap.org/search/commonwealth:2z116036n,"Boston Public Library, Leventhal Map Center",Public domain
+art/grand_library/maps/drawers/korea_small.webp,"Cheonsang yeolcha bunyajido, star map, 1687",https://collections.leventhalmap.org/search/commonwealth:2z116036n,"Boston Public Library, Leventhal Map Center",Public domain
+art/grand_library/maps/frames/gores.webp,"Globe gores, about 1615",https://www.loc.gov/resource/g3201b.ct000726/,Library of Congress,Public domain
+art/grand_library/maps/frames/cook.webp,"Chart of the World according to Mercator's Projection, 1799",https://collections.leventhalmap.org/search/commonwealth:9s161c696,"Boston Public Library, Leventhal Map Center",Public domain
+art/grand_library/maps/globe/earth.webp,"Twelve-inch globe gores, 1887, unwrapped (tools/assets/lib_maps.py)",https://www.loc.gov/resource/g3201b.ct001417/,"Rand, McNally and Co., Library of Congress",Public domain
+art/grand_library/maps/globe/stars.webp,"A Mercator Map of the Starry Heavens, 1810, unwrapped and recolored (tools/assets/lib_maps.py)",https://www.loc.gov/item/2009575940/,"William Croswell, Library of Congress",Public domain
+art/grand_library/maps/table/1931.webp,The city's streets going on into the rivers (tools/assets/lib_maps.py),https://data.cityofnewyork.us/d/inkn-q76z,"Skyrise, from NYC Open Data street centerlines",Own work; NYC Open Data
+art/grand_library/maps/drawers/itself.webp,A map of the drawer it lies in (tools/assets/lib_maps.py),Made for Skyrise,Skyrise,Own work
+art/grand_library/maps/drawers/itself_small.webp,A map of the drawer it lies in (tools/assets/lib_maps.py),Made for Skyrise,Skyrise,Own work
+art/grand_library/maps/stereo/chatham_square.webp,"Stereograph: Chatham Square, 1865",https://www.loc.gov/pictures/resource/stereo.1s04930/,Library of Congress,Public domain
+art/grand_library/maps/stereo/chatham_square_near.webp,"Stereograph: Chatham Square, 1865 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s04930/,Library of Congress,Public domain
+art/grand_library/maps/stereo/chatham_square_card.webp,"Stereograph: Chatham Square, 1865",https://www.loc.gov/pictures/resource/stereo.1s04930/,Library of Congress,Public domain
+art/grand_library/maps/stereo/olympic_theatre.webp,"Stereograph: Broadway, at the Olympic Theatre, 1865",https://www.loc.gov/pictures/resource/stereo.1s04932/,Library of Congress,Public domain
+art/grand_library/maps/stereo/olympic_theatre_near.webp,"Stereograph: Broadway, at the Olympic Theatre, 1865 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s04932/,Library of Congress,Public domain
+art/grand_library/maps/stereo/olympic_theatre_card.webp,"Stereograph: Broadway, at the Olympic Theatre, 1865",https://www.loc.gov/pictures/resource/stereo.1s04932/,Library of Congress,Public domain
+art/grand_library/maps/stereo/hamilton_ferry.webp,"Stereograph: The Hamilton Ferry House, 1870",https://www.loc.gov/pictures/resource/stereo.1s04973/,Library of Congress,Public domain
+art/grand_library/maps/stereo/hamilton_ferry_near.webp,"Stereograph: The Hamilton Ferry House, 1870 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s04973/,Library of Congress,Public domain
+art/grand_library/maps/stereo/hamilton_ferry_card.webp,"Stereograph: The Hamilton Ferry House, 1870",https://www.loc.gov/pictures/resource/stereo.1s04973/,Library of Congress,Public domain
+art/grand_library/maps/stereo/broadway_grand.webp,"Stereograph: Broadway near Grand Street, 1870",https://www.loc.gov/pictures/resource/stereo.1s06734/,Library of Congress,Public domain
+art/grand_library/maps/stereo/broadway_grand_near.webp,"Stereograph: Broadway near Grand Street, 1870 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s06734/,Library of Congress,Public domain
+art/grand_library/maps/stereo/broadway_grand_card.webp,"Stereograph: Broadway near Grand Street, 1870",https://www.loc.gov/pictures/resource/stereo.1s06734/,Library of Congress,Public domain
+art/grand_library/maps/stereo/south_street.webp,"Stereograph: South Street, 1892",https://www.loc.gov/pictures/resource/stereo.1s07726/,Library of Congress,Public domain
+art/grand_library/maps/stereo/south_street_near.webp,"Stereograph: South Street, 1892 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s07726/,Library of Congress,Public domain
+art/grand_library/maps/stereo/south_street_card.webp,"Stereograph: South Street, 1892",https://www.loc.gov/pictures/resource/stereo.1s07726/,Library of Congress,Public domain
+art/grand_library/maps/stereo/elevated.webp,"Stereograph: The Elevated Railroad, 1896",https://www.loc.gov/pictures/resource/stereo.1s07423/,Library of Congress,Public domain
+art/grand_library/maps/stereo/elevated_near.webp,"Stereograph: The Elevated Railroad, 1896 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s07423/,Library of Congress,Public domain
+art/grand_library/maps/stereo/elevated_card.webp,"Stereograph: The Elevated Railroad, 1896",https://www.loc.gov/pictures/resource/stereo.1s07423/,Library of Congress,Public domain
+art/grand_library/maps/stereo/elizabeth_street.webp,"Stereograph: Carts on Elizabeth Street, 1902",https://www.loc.gov/pictures/resource/stereo.1s07668/,Library of Congress,Public domain
+art/grand_library/maps/stereo/elizabeth_street_near.webp,"Stereograph: Carts on Elizabeth Street, 1902 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s07668/,Library of Congress,Public domain
+art/grand_library/maps/stereo/elizabeth_street_card.webp,"Stereograph: Carts on Elizabeth Street, 1902",https://www.loc.gov/pictures/resource/stereo.1s07668/,Library of Congress,Public domain
+art/grand_library/maps/stereo/flatiron.webp,"Stereograph: Broadway and the Flatiron, 1903",https://www.loc.gov/pictures/resource/stereo.1s06728/,Library of Congress,Public domain
+art/grand_library/maps/stereo/flatiron_near.webp,"Stereograph: Broadway and the Flatiron, 1903 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s06728/,Library of Congress,Public domain
+art/grand_library/maps/stereo/flatiron_card.webp,"Stereograph: Broadway and the Flatiron, 1903",https://www.loc.gov/pictures/resource/stereo.1s06728/,Library of Congress,Public domain
+art/grand_library/maps/stereo/bowery.webp,"Stereograph: The Bowery, from Grand Street, 1903",https://www.loc.gov/pictures/resource/stereo.1s06537/,Library of Congress,Public domain
+art/grand_library/maps/stereo/bowery_near.webp,"Stereograph: The Bowery, from Grand Street, 1903 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s06537/,Library of Congress,Public domain
+art/grand_library/maps/stereo/bowery_card.webp,"Stereograph: The Bowery, from Grand Street, 1903",https://www.loc.gov/pictures/resource/stereo.1s06537/,Library of Congress,Public domain
+art/grand_library/maps/stereo/orphans_outing.webp,"Stereograph: The Orphans' Automobile Outing, 1906",https://www.loc.gov/pictures/resource/stereo.1s07676/,Library of Congress,Public domain
+art/grand_library/maps/stereo/orphans_outing_near.webp,"Stereograph: The Orphans' Automobile Outing, 1906 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s07676/,Library of Congress,Public domain
+art/grand_library/maps/stereo/orphans_outing_card.webp,"Stereograph: The Orphans' Automobile Outing, 1906",https://www.loc.gov/pictures/resource/stereo.1s07676/,Library of Congress,Public domain
+art/grand_library/maps/stereo/bridge_rush.webp,"Stereograph: Brooklyn Bridge Terminal, Six O'Clock, 1907",https://www.loc.gov/pictures/resource/stereo.1s07662/,Library of Congress,Public domain
+art/grand_library/maps/stereo/bridge_rush_near.webp,"Stereograph: Brooklyn Bridge Terminal, Six O'Clock, 1907 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s07662/,Library of Congress,Public domain
+art/grand_library/maps/stereo/bridge_rush_card.webp,"Stereograph: Brooklyn Bridge Terminal, Six O'Clock, 1907",https://www.loc.gov/pictures/resource/stereo.1s07662/,Library of Congress,Public domain
+art/grand_library/maps/stereo/curb_brokers.webp,"Stereograph: The Curb Brokers, Broad Street, 1909",https://www.loc.gov/pictures/resource/stereo.1s07684/,Library of Congress,Public domain
+art/grand_library/maps/stereo/curb_brokers_near.webp,"Stereograph: The Curb Brokers, Broad Street, 1909 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s07684/,Library of Congress,Public domain
+art/grand_library/maps/stereo/curb_brokers_card.webp,"Stereograph: The Curb Brokers, Broad Street, 1909",https://www.loc.gov/pictures/resource/stereo.1s07684/,Library of Congress,Public domain
+art/grand_library/maps/stereo/cortlandt_ferry.webp,"Stereograph: New York from the Cortlandt Street Ferry, 1909",https://www.loc.gov/pictures/resource/stereo.1s07603/,Library of Congress,Public domain
+art/grand_library/maps/stereo/cortlandt_ferry_near.webp,"Stereograph: New York from the Cortlandt Street Ferry, 1909 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s07603/,Library of Congress,Public domain
+art/grand_library/maps/stereo/cortlandt_ferry_card.webp,"Stereograph: New York from the Cortlandt Street Ferry, 1909",https://www.loc.gov/pictures/resource/stereo.1s07603/,Library of Congress,Public domain
+art/grand_library/maps/stereo/from_the_flatiron.webp,"Stereograph: From the Top of the Flatiron, 1920",https://www.loc.gov/pictures/resource/stereo.1s07794/,Library of Congress,Public domain
+art/grand_library/maps/stereo/from_the_flatiron_near.webp,"Stereograph: From the Top of the Flatiron, 1920 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s07794/,Library of Congress,Public domain
+art/grand_library/maps/stereo/from_the_flatiron_card.webp,"Stereograph: From the Top of the Flatiron, 1920",https://www.loc.gov/pictures/resource/stereo.1s07794/,Library of Congress,Public domain
+art/sounds/lib_maps_*.ogg,Sounds of the map room (tools/audio/lib_maps.py),Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_maps_globe.ogg,The globe turning (tools/audio/lib_maps.py),Made for Skyrise,Skyrise,Own work
