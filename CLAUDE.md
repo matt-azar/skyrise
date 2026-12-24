@@ -2,6 +2,8 @@
 
 Read [docs/design.md](docs/design.md) first. The game is Godot 4.7, Forward+, in typed GDScript.
 
+Step-by-step instructions for common jobs are skills in `.claude/skills/`: `cloud` (set up a machine without a graphics card), `add-floor`, `add-prop`, `add-art`, `check-work`, `land-changes`, `dev-notes` and `bake-and-bench`. Use the one that fits before starting, and correct it when it turns out wrong.
+
 ## Rules
 
 - **This repository is public.** Only assets that may be redistributed (CC0, or fonts under an open licence) and our own work go in it. Add a line to `docs/assets.csv` in the same commit as any asset. Never add Fab, Megascans or other restricted files.
