@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/school/board.gd" id="ext_1"]
+
+[node name="SchoolPaint" type="StaticBody3D" unique_id=1205544216]
+script = ExtResource("ext_1")

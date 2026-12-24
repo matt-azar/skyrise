@@ -1,0 +1,29 @@
+{
+  "lines": {
+    "film_1": { "voice": "am_michael", "effect": "tape", "speed": 0.88, "text": "Your Friend, the Hallway. When you hear this sound, turn the knob." },
+    "film_2": { "voice": "am_michael", "effect": "tape", "speed": 0.88, "text": "This is Tim. Tim is in the hallway." },
+    "film_3": { "voice": "am_michael", "effect": "tape", "speed": 0.88, "text": "A hallway is a room that is mostly for leaving. Many people leave through this one every day." },
+    "film_4": { "voice": "am_michael", "effect": "tape", "speed": 0.86, "text": "When they have gone, the hallway is still there. It does not mind. It has no other plans." },
+    "film_5": { "voice": "am_michael", "effect": "tape", "speed": 0.88, "text": "How many doors can you count? Count them again. Good. The number is allowed to change." },
+    "film_6": { "voice": "am_michael", "effect": "tape", "speed": 0.86, "text": "When the lights go out one at a time, that is the hallway getting ready for bed. Walk toward the ones that are on." },
+    "film_7": { "voice": "am_michael", "effect": "tape", "speed": 0.88, "text": "Tim hears a class behind this door. They are doing their sevens. Tim does not need to open it." },
+    "film_8": { "voice": "am_michael", "effect": "tape", "speed": 0.86, "text": "If you are lost, stand still. The hallway will bring you something you know." },
+    "film_9": { "voice": "am_michael", "effect": "tape", "speed": 0.88, "text": "Look! Here is Tim's coat. And here is Tim's coat." },
+    "film_10": { "voice": "am_michael", "effect": "tape", "speed": 0.86, "text": "This is Tim, later. He is the same size. Isn't that handy?" },
+    "film_11": { "voice": "am_michael", "effect": "tape", "speed": 0.86, "text": "Every school year has a last day. This hallway has kept all of them." },
+    "film_12": { "voice": "am_michael", "effect": "tape", "speed": 0.88, "text": "Now, stop the record, and talk about these questions with your class. If your class is not there, begin without them." },
+    "film_13": { "voice": "am_michael", "effect": "tape", "speed": 0.84, "text": "Goodbye, Tim. Goodbye." },
+    "film_14": { "voice": "am_michael", "effect": "tape", "speed": 0.86, "text": "The end. Please rewind for the next class." },
+    "pa_bus": { "voice": "af_sarah", "effect": "speaker", "speed": 0.94, "text": "Your attention, please. Bus six is here. Bus six will wait." },
+    "pa_lost": { "voice": "af_sarah", "effect": "speaker", "speed": 0.94, "text": "A left mitten has been turned in to the office. It is still warm." },
+    "pa_chairs": { "voice": "af_sarah", "effect": "speaker", "speed": 0.94, "text": "Teachers, please have students put their chairs up. Students, please have teachers." },
+    "pa_summer": { "voice": "af_sarah", "effect": "speaker", "speed": 0.92, "text": "This is the last day of school. Have a wonderful summer. We will see you tomorrow." },
+    "pa_you": { "voice": "af_sarah", "effect": "speaker", "speed": 0.92, "text": "Would whoever is upstairs please come to the office. You are not in trouble." },
+    "far_bus": { "voice": "af_sarah", "effect": "far", "speed": 0.82, "text": "Bus six will wait." },
+    "far_lost": { "voice": "af_sarah", "effect": "far", "speed": 0.82, "text": "It is still warm." },
+    "far_chairs": { "voice": "af_sarah", "effect": "far", "speed": 0.82, "text": "Please have students." },
+    "far_summer": { "voice": "af_sarah", "effect": "far", "speed": 0.82, "text": "See you tomorrow." },
+    "far_you": { "voice": "af_nicole", "effect": "far", "speed": 0.82, "text": "We're coming." },
+    "pass_back": { "voice": "af_sarah", "effect": "speaker", "speed": 0.94, "text": "Whoever has the hall pass from Room 12, take your time." }
+  }
+}
