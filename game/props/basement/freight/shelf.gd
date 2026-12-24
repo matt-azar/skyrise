@@ -183,6 +183,9 @@ func _draw() -> void:
 		# Its paper tag hangs over the edge of the shelf.
 		var tag_at := Vector3((thing.at as Vector3).x + float(thing.half) * 0.3, (thing.at as Vector3).y - 0.05, 0.283)
 		all.look(0.0, 0.9).box(Vector3(0.042, 0.062, 0.002), tag_at, "#d9c594", Vector3(0, 0, thing.yaw * 60.0))
+	for level: Vector2 in LEVELS: # Card holders.
+		for x: float in [-0.5, 0.62]:
+			all.look(0.0, 0.9).box(Vector3(0.1, 0.05, 0.003), Vector3(x, level.x - 0.054, 0.276), "#e2d9c0")
 	_drawn.mesh = all.mesh()
 	if number > 0 and whole:
 		_shared[number] = _drawn.mesh as ArrayMesh

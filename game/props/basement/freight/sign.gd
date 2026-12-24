@@ -35,7 +35,7 @@ func _ready() -> void:
 
 
 func _fit(label: Label3D) -> void:
-	label.visibility_range_end = 45.0
+	label.visibility_range_end = clampf(label.get_aabb().size.y * 130.0, 7.0, 45.0)
 	var wide := label.get_aabb().size.x
 	if wide > width * 0.92:
 		label.pixel_size *= width * 0.92 / wide

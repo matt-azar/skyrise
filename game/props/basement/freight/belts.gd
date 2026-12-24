@@ -294,11 +294,13 @@ func _put(player: Player, path: int) -> void:
 	var at := nearest(path, eye + way * clampf((0.85 - eye.y) / minf(way.y, -0.05), 0.5, 2.4))
 	var hands := Hands.of(player)
 	var item := hands.give()
-	if board(item, path, at):
-		sound("freight_shelf_put", player.global_position + Vector3.UP - global_position, -10.0)
-	else:
-		hands.take(item)
-		Captions.say(self, "No room there.")
+	for i: int in 13: # Between the parcels that are there.
+		var beside := at + ceilf(i / 2.0) * 0.2 * (1.0 if i % 2 else -1.0)
+		if board(item, path, fposmod(beside, _length(path)) if path == 0 else clampf(beside, 0.0, _length(path) - 0.33)):
+			sound("freight_shelf_put", player.global_position + Vector3.UP - global_position, -10.0)
+			return
+	hands.take(item)
+	Captions.say(self, "No room. Wait for a gap.")
 
 
 ## The arm that sweeps things off the ring, pivoted on the far side of the belt.

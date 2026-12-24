@@ -94,7 +94,7 @@ func _on_finished() -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player != null and is_inside_tree() and not is_queued_for_deletion():
 		player.place(_free_spot(player), global_rotation.y + _turn.x, 0.0)
-	_dismounted()
+	_dismounted.call_deferred() # Not while the floor is being taken apart.
 
 
 func _on_pressed(event: InputEvent) -> void:

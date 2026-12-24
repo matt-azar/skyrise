@@ -24,8 +24,7 @@ def shelf():
     p = [b(0.045, 2.62, 0.045, x, 0, z, SHELF) for x in (-1.175, 1.175) for z in (-0.25, 0.25)]
     for y in decks:
         p += [b(2.36, 0.02, 0.54, 0, y, 0, SHELF), b(2.36, 0.045, 0.012, 0, y - 0.03, 0.268, SHELF)]
-    p += [b(2.36, 2.5, 0.012, 0, 0.08, -0.262, "#59634f r0.6 m0.2"), b(2.4, 0.02, 0.56, 0, 2.62, 0, SHELF)]
-    p += [b(0.1, 0.05, 0.003, x, y - 0.034, 0.276, PAPER) for y in decks for x in (-0.5, 0.62)]
+    p += [b(2.36, 2.5, 0.012, 0, 0.08, -0.262, SHELF), b(2.4, 0.02, 0.56, 0, 2.62, 0, SHELF)]
     return prop(p + [hit(2.4, 2.64, 0.5, 0, 0, -0.02)], script=S + "shelf", merge=True)
 
 
@@ -410,7 +409,7 @@ def cage_drum_fan():
 def crate_pile():
     p = []
     for i, (w, h, d, x, y, z, t) in enumerate([(1.0, .7, .8, -.5, 0, 0, 4), (.8, .8, .8, .55, 0, .05, -7), (.8, .5, .6, -.45, .7, 0, -11), (.6, .5, .5, .5, .8, 0, 13)]):
-        p += [b(w, h, d, x, y, z, "freight_planks", turn=[0, t, 0])] + [b(w + .03, .07, d + .03, x, y + k * (h - .062) - .004 * (1 - k), z, "#84643c r0.85", turn=[0, t, 0]) for k in (0, 1)]
+        p += [b(w, h, d, x, y, z, "freight_planks", turn=[0, t, 0])] + [b(w + .03, .07, d + .03, x, y + .004 + k * (h - .085), z, "#84643c r0.85", turn=[0, t, 0]) for k in (0, 1)]
         p.append(hit(w, h, d, x, y, z))
     return prop(p, merge=True)
 

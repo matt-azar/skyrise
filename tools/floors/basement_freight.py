@@ -183,7 +183,7 @@ add(P("break_urn_table", "freight_urn_table", -7.62, 14.4, 90), P("break_urn", "
     P("break_bench", "freight_bench", -4.2, 20.3, 180), P("break_plant", "small_plant", -7.5, 15.0, y=0.9), P("break_horse", "freight_mannequin", 7.4, 13.0, -60, hat="cap"),
     P("ticket_locker", "freight_claim", -3.55, 21.6, 180, y=1.52, number="3090"))
 note("note_roster", "roster", 4.1, 12.16, 0, 1.68, True); note("note_softball", "softball", 5.0, 12.16, 0, 1.66, True); note("note_lunch", "lunch", -3.0, 15.35, 12, 0.757)
-bulb("bulb_break", -3.2, 15.4, 3.1, 0.9, 7, long=True); bulb("bulb_break_b", 2.6, 15.4, 3.1, 0.9, 7, long=True); bulb("bulb_lockers", -3.6, 19.8, 3.1, 0.6, 6); bulb("bulb_sofa", 5.0, 19.6, 3.1, 0.6, 6)
+bulb("bulb_break", -3.2, 15.4, 3.1, 0.9, 7, long=True); bulb("bulb_break_b", 2.6, 15.4, 3.1, 0.9, 7, long=True); bulb("bulb_lockers", -3.6, 19.8, 3.1, 0.85, 7); bulb("bulb_sofa", 5.0, 19.6, 3.1, 0.9, 7)
 emergency("break", 7.88, 15.4, -90)
 
 # ---- Mail room ----
@@ -241,8 +241,8 @@ poster("wrap", -20.8, 1.42, 0); poster("tag", -27.6, 1.42, 0); poster("speed", -
 add(P("dead_cabinets", "freight_cabinet", -55.4, 9.6, 90, papers=2), P("dead_rug", "freight_rug", -47.2, 4.2, 90), P("dead_cases_mid", "freight_case_a", -50.6, 7.9, 0, rep=(2, 1, 1.75, 0)), P("dead_cartons", "freight_cartons_b", -53.0, 2.4, 0)); poster("address", -44.0, 1.42, 0)
 add(P("office_cabinets", "freight_cabinet", -47.55, 14.4, 90, papers=3), P("office_cabinets_b", "freight_cabinet", -47.55, 14.9, 90, papers=4), P("office_bench", "freight_bench", -39.0, 18.2, -90), P("office_mannequin", "freight_mannequin", -46.9, 19.8, 70, hat="fedora"), P("office_table", "freight_sort_table", -44.2, 19.2), P("office_parcel", "freight_loose", -44.9, 19.1, 8, y=0.915, goods="pell")); poster("quiet", -42.0, 21.88, 180)
 add(P("dispatch_benches", "freight_bench", -1.6, 8.6, 0, rep=(2, 1, 3.4, 0)), P("dispatch_benches_b", "freight_bench", -1.6, 9.3, 180, rep=(2, 1, 3.4, 0)), P("dispatch_cart", "freight_mail_cart", -6.4, 4.4, 20), P("dispatch_cabinets", "freight_cabinet", 4.3, 11.6, 180, papers=1), P("dispatch_plant", "tall_plant", -7.3, 2.1)); poster("horn", 7.86, 3.0, -90); poster("lost", -7.86, 3.2, 90)
-add(P("break_scale", "bowling_penny_scale", 7.4, 14.2, -90), P("break_table_low", "freight_drum_side", 3.6, 21.0), P("break_chair_sofa", "freight_chair", 3.4, 19.4, 60), P("lunch_c", "freight_lunch_table", 2.4, 18.6, 20), P("lunch_chair_8", "freight_chair", 1.7, 18.2, 110), P("break_bin", "waste_bin", -7.5, 12.9), P("break_cartons", "freight_cartons_a", -7.2, 20.8, 90)); poster("social", -1.8, 12.12, 0); poster("lift", -5.6, 12.12, 0); poster("speed_b", 1.8, 12.12, 0)
-add(P("showcase", "freight_showcase", -12.45, -7.4, -90), P("showcase_glass", "freight_showcase_glass", -12.45, -7.4, -90), P("claims_queue", "freight_queue", -18.0, -4.7, 90), P("claims_queue_b", "freight_queue", -18.0, -7.5, 90), P("claims_queue_c", "freight_queue", -16.9, -8.5, 0), P("claims_scale", "bowling_penny_scale", -19.4, -12.3, 45), P("claims_plant", "tall_plant", -19.4, 0.7))
+add(P("break_scale", "bowling_penny_scale", 7.4, 14.2, -90), P("break_table_low", "freight_drum_side", 3.6, 21.0), P("break_chair_sofa", "freight_chair", 3.4, 19.4, 60), P("lunch_c", "freight_lunch_table", 2.4, 18.6, 20), P("lunch_chair_8", "freight_chair", 1.7, 18.2, 110), P("break_cartons", "freight_cartons_a", -7.2, 20.8, 90)); poster("social", -1.8, 12.12, 0); poster("lift", -5.6, 12.12, 0); poster("speed_b", 1.8, 12.12, 0)
+add(P("showcase", "freight_showcase", -12.45, -6.55, -90), P("showcase_glass", "freight_showcase_glass", -12.45, -6.55, -90), P("claims_queue", "freight_queue", -18.0, -4.7, 90), P("claims_queue_b", "freight_queue", -18.0, -7.5, 90), P("claims_queue_c", "freight_queue", -16.9, -8.5, 0), P("claims_scale", "bowling_penny_scale", -19.4, -12.3, 45), P("claims_plant", "tall_plant", -19.4, 0.7))
 poster("ticket", -19.86, -3.2, 90); poster("hands", -13.0, 1.14, 180)
 add(P("west_cabinets", "freight_cabinet", -8.45, -16.4, -90, rep=(1, 3, 0, 0.5)), P("west_bench", "freight_bench", -11.6, -8.0, 90), P("east_cart", "freight_mail_cart", 11.2, 11.0, 5), P("east_cartons", "freight_cartons_b", 8.7, 19.4, 90)); poster("corridor", -11.86, -15.8, 90); poster("east", 8.14, 4.0, 90); poster("belt", -5.0, -5.62, 180)
 # Freight: lanes, and things too heavy to put anywhere else
@@ -300,13 +300,14 @@ THEMES = ["umbrellas", "hats", "small", "shoes", "cases", "paper", "clocks", "to
 NAMES = ["UMBRELLAS, CANES", "HATS", "GLOVES, GLASSES, TEETH", "SHOES, SINGLE AND PAIR", "BAGS AND CASES", "BOOKS, LETTERS, MACHINES", "CLOCKS, RADIOS, CAMERAS", "TOYS", "MUSIC", "HOUSEHOLD", "FROM UPSTAIRS", "UNSORTED"]
 WIDTHS = [2.1, 2.1, 2.0, 1.9, 1.8, 1.7, 1.6, 1.5, 1.45, 1.4]
 WEST, EAST = -52.9, -27.3 # Ends of the rows.
-z, rows = 1.2 - 0.29, []
+z, rows, AISLES = 1.2 - 0.29, [], []
 rows.append((z, 180, 0)) # Against the south wall, facing aisle 1.
 edge = z - 0.29
 for i, w in enumerate(WIDTHS):
     middle = edge - w
     rows += [(middle - 0.29, 0, i), (middle - 0.88, 180, i + 1)]
     aisle = edge - w / 2
+    AISLES.append(aisle)
     for side, x, yaw in (("e", EAST + 0.35, 90), ("w", WEST - 0.35, -90)):
         sign(f"aisle_{i + 1}_{side}", x + (0.25 if side == "e" else -0.25), middle - 0.585, yaw, 2.86, str(i + 1), small=NAMES[i], width=0.98, height=0.5)
     e = [0.8, 0.75, 0.7, 0.65, 0.58, 0.5, 0.44, 0.38, 0.34, 0.3][i]
@@ -470,11 +471,11 @@ basement_floor(ID, 3.2, rooms, walls, props, lights, **extra)
 V = lambda name, x, z, yaw, pitch=-4, y=1.67, **k: {"name": f"{ID}_{name}", "level": -3, "at": [x, y, z], "yaw": yaw, "pitch": pitch, **k}
 views([
     V("dispatch", 0, 2.6, 180), V("break", 7.2, 21.0, 40, -8), V("mail", -9.5, 3.0, 118), V("mail_west", -36.8, 3.2, -130, -6), V("sorting", -24, 4.3, 0, 0), V("cage", -13.0, 14.6, 150, -6), V("dead", -39.0, 2.4, 110), V("office", -39.2, 12.0, 145, -8),
-    V("west_corridor", -10, 0.6, 0), V("claims", -12.6, -1.4, 62), V("intake", -23.4, -1.6, -30, -6), V("oversize", -12.8, -17.2, 75), V("oversize_b", -23.2, -27.6, -130, -6),
-    V("stacks", -25.4, -0.6, 58), V("stacks_one", -27.0, -0.6, 90, -2), V("stacks_deep", -26.4, -20.6, 90, -2), V("stacks_far", -54.6, -28.9, -90), V("shelf", -33.0, -1.1, 0, -6, fov=60), V("behind", -57.2, -29.0, 178), V("twelve", -60.2, -15.55, 90, -2),
-    V("parcels", -7.0, -6.6, -38, -4), V("parcels_in", 0, -21.0, 180, -6), V("packing", 0.3, -17.0, 0, -24) if False else V("packing", -0.2, -12.6, 0, -18), V("corridor", 10, 20, 0),
+    V("west_corridor", -10, 0.6, 0), V("showcase", -14.6, -6.5, -90, -14), V("canceler", -24.6, 9.3, -25, -14), V("counter", -17.4, -6.3, 86, -8), V("aisle_end", -119.2, -15.55, 90, -12), V("claims", -12.6, -1.4, 62), V("intake", -23.4, -1.6, -30, -6), V("oversize", -12.8, -17.2, 75), V("oversize_b", -23.2, -27.6, -130, -6),
+    V("stacks", -25.4, -0.6, 58), V("stacks_one", -27.0, -0.6, 90, -2), V("stacks_deep", -28.6, round(AISLES[8], 2), 90, -2), V("stacks_far", -54.6, -28.9, -90), V("shelf", -31.2, round(AISLES[7] + 0.45, 2), 0, -14), V("behind", -57.2, -29.0, 178), V("twelve", -60.2, -15.55, 90, -2),
+    V("parcels", -7.0, -6.6, -38, -4), V("parcels_in", 0, -21.0, 180, -6), V("packing", -0.2, -12.6, 0, -18), V("corridor", 10, 20, 0),
     V("warehouse", 12.8, -11, -72, 2), V("warehouse_south", 20, 6.6, -40, 4), V("forklift", 27.6, -1.2, -48, -14), V("racks", 38, -20.0, 80, 6), V("mezzanine", 45, 7.4, -50, -8, y=5.47), V("mezz_view", 44.8, -5.0, 60, -14, y=5.5), V("under_mezz", 45.2, -3.4, -135, -6), V("hoist", 39.4, 7.0, -48, 4),
-    V("dock", 13.4, 11.0, -108, -2), V("dock_east", 48.6, 11.6, 120, -4), V("truck_five", 45, 21.0, 180, -4), V("truck_two", 25, 21.0, 180, -4), V("dock_office", 51.0, 14.4, -60, -8), V("waiting", 50.8, 15.8, -140, -8),
+    V("dock", 13.4, 11.0, -108, -2), V("dock_east", 48.6, 11.6, 120, -4), V("truck_five", 45, 21.0, 180, -4), V("truck_two", 25, 21.0, 180, -4), V("dock_office", 50.6, 10.6, -118, -10), V("waiting", 51.2, 21.0, -55, -8),
 ], ID + "_")
 path = R / "data/views.json"
 text = path.read_text()

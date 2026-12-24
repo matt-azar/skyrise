@@ -3,7 +3,7 @@ extends Prop
 ## Runs what the freight section shares: words on things the player points at,
 ## the stock of the shelves, and what the player has put down where.
 
-const BUILD_NEAR := 38.0
+const BUILD_NEAR := 27.5
 const PER_FRAME := 3
 
 var _bays: Array[FreightShelf] = []

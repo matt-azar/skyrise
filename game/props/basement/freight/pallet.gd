@@ -31,6 +31,9 @@ func _ready() -> void:
 	if not _meshes.has(cargo):
 		var made := FreightMesh.new()
 		_build(made)
+		made.look(0.0, 0.8)
+		for side: int in 4:
+			made.box(Vector3(0.2, 0.085, 0.004), Vector3(0.3, 0.085, 0.553).rotated(Vector3.UP, side * PI / 2.0), "#e2d9c0", Vector3(0, side * 90.0, 0))
 		_meshes[cargo] = made.mesh()
 	part(_meshes[cargo], Vector3.ZERO)
 	Blocks.add_shape(self, "Deck", Vector3(SIDE, DECK, SIDE), Vector3(0, DECK / 2.0, 0))
@@ -39,9 +42,8 @@ func _ready() -> void:
 	for side: int in 4:
 		var plate := pivot(Vector3.ZERO)
 		plate.rotation.y = side * PI / 2.0
-		box(Vector3(0.2, 0.085, 0.004), Vector3(0.3, 0.085, 0.553), "#e2d9c0 r0.8", plate)
-		var label := words(str(number), 0.085, Vector3(0.3, 0.085, 0.557), Color("25211c"), "sign", plate)
-		label.visibility_range_end = 16.0
+		var label := words(str(number), 0.085, Vector3(0.3, 0.1275, 0.557), Color("25211c"), "sign", plate)
+		label.visibility_range_end = 10.0
 
 
 func tall() -> float:

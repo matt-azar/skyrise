@@ -292,7 +292,7 @@ func test_basement_freight_belts() -> void:
 	var riding := belts.count()
 	var parcel := _held()
 	await press(&"interact")
-	check(_held() == null and belts.count() == riding + 1, "the parcel is not on the belt")
+	check(_held() == null and belts.count() == riding + 1, "the parcel is not on the belt: %s and %d of %d, %s" % [_held(), belts.count(), riding, target.prompt])
 	Engine.time_scale = 4.0
 	await wait_until(func() -> bool: return parcel.global_position.x < -18.0, 60.0, "the parcel to reach the lost and found")
 	Engine.time_scale = 1.0
@@ -504,10 +504,43 @@ func test_basement_freight_dock_doors() -> void:
 	check(jam._busy and not jam.is_open, "dock 1 does nothing")
 
 
+func test_basement_freight_canceler() -> void:
+	await _enter()
+	var machine := _prop("Canceler")
+	await _stand(machine, Vector3(0.12, 0, 1.3))
+	var before := int(machine.get("canceled"))
+	await use(_hold(machine, Vector3(0.12, 0.72, 0.34)), "the switch")
+	await wait_until(func() -> bool: return int(machine.get("canceled")) > before + 3, 8.0, "letters")
+	Basement.of(machine).set_power(false)
+	await wait_until(func() -> bool: return not machine.is_processing(), 6.0, "the machine to stop")
+	Basement.of(machine).set_power(true)
+	check(machine.is_processing(), "it did not start again")
+
+
+## Saving and loading at the wheel leaves the player beside the truck.
+func test_basement_freight_save_while_driving() -> void:
+	await _enter()
+	var truck := _prop("Forklift") as FreightForklift
+	await _stand(truck, Vector3(-1.3, 0, 0.8))
+	await use(_hold(truck, Vector3(-0.2, 1.0, 0.75)), "the forklift")
+	await wait_until(truck.is_driven, 3.0, "the seat")
+	var start := truck.global_position
+	await _hold_down(&"forward", func() -> bool: return truck.global_position.distance_to(start) > 1.0, "driving")
+	await wait_until(func() -> bool: return truck.speed == 0.0, 4.0, "stopping")
+	var place := truck.global_position
+	game.store()
+	await start_game(false)
+	truck = _prop("Forklift") as FreightForklift
+	check(truck.global_position.distance_to(place) < 0.05, "the truck is at %s, not %s" % [truck.global_position, place])
+	await settle()
+	check(game.player.station == null and absf(game.player.global_position.y + 12.0) < 0.1, "the player is at %s" % game.player.global_position)
+	check(truck.to_local(game.player.global_position).length() < 3.0 and truck.to_local(game.player.global_position).length() > 0.8, "the player is inside or far away")
+
+
 ## The smaller things answer, and what plays stops with the power.
 func test_basement_freight_small_things() -> void:
 	await _enter()
-	for place: Array in [["ClockIn", 1.0], ["DispatchPhone", 0.85], ["BreakUrn", 0.85], ["Gramophone", 1.1], ["OldClock", 1.1], ["BreakRadio", 0.85], ["Horse", 0.0]]:
+	for place: Array in [["ClockIn", 1.0], ["DispatchPhone", 0.85], ["BreakUrn", 0.85], ["Gramophone", 1.1], ["OldClock", 1.1], ["BreakRadio", 0.85], ["DeadCabinets", 0.95], ["Showcase", 0.95], ["Horse", 0.0]]:
 		var prop := _prop(place[0])
 		var reach: Interactable = null
 		for node: Node in prop.find_children("*", "Interactable", true, false):
