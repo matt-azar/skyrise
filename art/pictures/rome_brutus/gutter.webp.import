@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cfb6hevewetgs"
-path="res://.godot/imported/gutter.webp-b60a73ac093be2ae756eb23b12b7b9dd.ctex"
+path.s3tc="res://.godot/imported/gutter.webp-b60a73ac093be2ae756eb23b12b7b9dd.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/rome_brutus/gutter.webp"
-dest_files=["res://.godot/imported/gutter.webp-b60a73ac093be2ae756eb23b12b7b9dd.ctex"]
+dest_files=["res://.godot/imported/gutter.webp-b60a73ac093be2ae756eb23b12b7b9dd.s3tc.ctex"]
 
 [params]
 

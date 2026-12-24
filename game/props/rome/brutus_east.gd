@@ -29,7 +29,7 @@ func _ready() -> void:
 	var grip := cylinder(0.014, 0.1, Vector3(0, 0, 0.192), "#3a2018 r0.8", _sword)
 	grip.rotation.x = PI / 2.0
 	ball(0.021, Vector3(0, 0, 0.255), "#b8923f r0.35 m0.9", _sword)
-	station_ = station("Point the sword", "[A] [D]  Turn it      [Space]  “Here the sun arises”      [Esc]  Leave it", Vector3(1.1, 0.2, 1.1), Vector3(0, TOP, 0), Vector3(0, 1.86, 0.62), Vector3(0, TOP, 0.03))
+	station_ = station("Point the sword", "[A] [D]  Turn it      [Space]  Name the east      [Esc]  Leave it", Vector3(1.1, 0.2, 1.1), Vector3(0, TOP, 0), Vector3(0, 1.86, 0.62), Vector3(0, TOP, 0.03))
 	station_.pressed.connect(_pressed)
 	station_.began.connect(func() -> void: set_process(true))
 	station_.finished.connect(func() -> void: set_process(false))

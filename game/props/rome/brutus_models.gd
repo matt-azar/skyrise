@@ -47,3 +47,9 @@ static func allow(thing: Interactable, on: bool) -> void:
 static func player_near(node: Node3D, reach: float) -> bool:
 	var player := node.get_tree().get_first_node_in_group(&"player") as Node3D
 	return player != null and absf(player.global_position.y - node.global_position.y) < 3.0 and player.global_position.distance_to(node.global_position) < reach
+
+
+## Clears the numbered answers, unless the game is closing and they have already gone.
+static func unask(from: Node) -> void:
+	if is_instance_valid(Captions._shown) and Captions._shown.is_inside_tree():
+		Captions.offer(from, [])

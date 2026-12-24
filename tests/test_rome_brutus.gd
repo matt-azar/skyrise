@@ -134,6 +134,7 @@ func test_rome_brutus_outvotes_everyone_and_the_clock_strikes() -> void:
 	equal(game.player.station, null, "the station after it")
 	equal(int(saved(balance).times), 1, "times voted")
 	await wait_until(func() -> bool: return not bool(clock.get("is_striking")), 8.0, "the clock to stop")
+	await seconds(0.8) # The camera comes back from the balance first.
 	await reach(clock, Vector3(0.24, -2.62, 1.0), find(clock, "Pull the cord"), "the cord")
 	check(bool(clock.get("is_striking")), "the cord does nothing")
 
@@ -248,6 +249,7 @@ func test_rome_brutus_ladder_fruit_and_honey() -> void:
 		await press(Hands.USE)
 	equal(Hands.of(game.player).item, null, "the apple is eaten")
 	var pears := await enter("BrutusFallenPears", 32)
+	await seconds(0.8) # The camera comes down from the ladder first.
 	await stand(pears, Vector3(1.7, 0, 1.6))
 	await use(find(pears, "Pick up the pear"), "a pear")
 	check(Hands.has(self, "pear"), "no pear")

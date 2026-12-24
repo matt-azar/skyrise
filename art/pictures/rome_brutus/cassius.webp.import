@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bwyo1auelwdxe"
-path="res://.godot/imported/cassius.webp-b931f2b140858e00145cbbb1d7f39379.ctex"
+path.s3tc="res://.godot/imported/cassius.webp-b931f2b140858e00145cbbb1d7f39379.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/rome_brutus/cassius.webp"
-dest_files=["res://.godot/imported/cassius.webp-b931f2b140858e00145cbbb1d7f39379.ctex"]
+dest_files=["res://.godot/imported/cassius.webp-b931f2b140858e00145cbbb1d7f39379.s3tc.ctex"]
 
 [params]
 

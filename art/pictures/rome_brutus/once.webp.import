@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ggfb2j54e8f1"
-path="res://.godot/imported/once.webp-87233ffb1652ba5707f37767ed18aa24.ctex"
+path.s3tc="res://.godot/imported/once.webp-87233ffb1652ba5707f37767ed18aa24.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/rome_brutus/once.webp"
-dest_files=["res://.godot/imported/once.webp-87233ffb1652ba5707f37767ed18aa24.ctex"]
+dest_files=["res://.godot/imported/once.webp-87233ffb1652ba5707f37767ed18aa24.s3tc.ctex"]
 
 [params]
 

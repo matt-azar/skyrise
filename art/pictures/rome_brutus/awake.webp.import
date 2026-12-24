@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ccl4xt3o2q336"
-path="res://.godot/imported/awake.webp-23ce7e75ce31588be5a19ff919b9a229.ctex"
+path.s3tc="res://.godot/imported/awake.webp-23ce7e75ce31588be5a19ff919b9a229.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/rome_brutus/awake.webp"
-dest_files=["res://.godot/imported/awake.webp-23ce7e75ce31588be5a19ff919b9a229.ctex"]
+dest_files=["res://.godot/imported/awake.webp-23ce7e75ce31588be5a19ff919b9a229.s3tc.ctex"]
 
 [params]
 

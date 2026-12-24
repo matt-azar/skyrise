@@ -63,7 +63,7 @@ def bookcase(w, bays):
                 n = int((right - left) / 0.075)
                 for row in range(3):
                     for i in range(n - row):
-                        parts.append(cyl(0.062, 0.26, left + 0.04 + 0.037 * row + i * 0.075, y + 0.03 + row * 0.055 - 0.1, 0.0, dice.choice(["#d5c7a0 r0.95", "#c9b88c r0.95", "#bba878 r0.95"]), turn=[90, 0, 0]))
+                        parts.append(lathe([[0, 0], [0.031, 0], [0.031, 0.26], [0, 0.26]], left + 0.04 + 0.037 * row + i * 0.075, y + 0.03 + row * 0.055 - 0.1, 0.0, dice.choice(["#d5c7a0 r0.95", "#c9b88c r0.95", "#bba878 r0.95"]), turn=[90, 0, 0], sides=8))
                 continue
             x = left
             while x < right - 0.07:
@@ -275,6 +275,7 @@ PROPS = {
     "rome_brutus_painted_a": painted(5.3, panels=4), "rome_brutus_painted_b": painted(2.6, panels=2), "rome_brutus_painted_c": painted(3.4, panels=3), "rome_brutus_painted_d": painted(1.3, panels=1), "rome_brutus_painted_e": painted(4.6, panels=4), "rome_brutus_painted_f": painted(1.9, panels=2), "rome_brutus_painted_g": painted(1.9, panels=2, ground="#7c3324 r0.85"),
     # Plaster over the tower's own wall, with a painted dado, for the boy's corner
     "rome_brutus_plaster": prop([b(5.4, 3.75, 0.03, 0, 0, 0.015, LIME), b(5.4, 0.8, 0.036, 0, 0, 0.018, DADO), b(5.4, 0.03, 0.044, 0, 0.8, 0.02, LINE_)], merge=True),
+    "rome_brutus_plaster_short": prop([b(2.7, 3.75, 0.03, 0, 0, 0.015, LIME), b(2.7, 0.8, 0.036, 0, 0, 0.018, DADO), b(2.7, 0.03, 0.044, 0, 0.8, 0.02, LINE_)], merge=True),
     # Lucius' things: a tunic on a nail, a wooden sword, a top and a ball
     "rome_brutus_boy_things": prop([b(1.5, 0.07, 0.03, 0, 1.55, 0.02, WOOD), *[tube([[x, 1.6, 0.03], [x, 1.62, 0.1]], 0.011, WOOD) for x in (-0.55, 0, 0.55)],
                                     prism([[-0.2, 0], [0.2, 0], [0.17, 0.5], [0.3, 0.42], [0.35, 0.52], [0.12, 0.72], [0.05, 0.69], [-0.05, 0.69], [-0.12, 0.72], [-0.35, 0.52], [-0.3, 0.42], [-0.17, 0.5]], 0.035, -0.55, 0.92, 0.07, "#a08a63 r1"), b(0.36, 0.035, 0.045, -0.55, 1.22, 0.07, "#5a3a24 r0.8"),
@@ -319,7 +320,7 @@ def place():
         k(P("brutus_painted_study_3", "rome_brutus_painted_d", -19.15, 0.3, 180)),
         # The hall
         k(P("brutus_painted_hall_3", "rome_brutus_painted_c", -12.6, -14.85)), k(P("brutus_painted_hall_4", "rome_brutus_painted_g", -10.9, -10.55, -90)), k(P("brutus_painted_supper", "rome_brutus_painted_b", -9.45, -11.7, 180)),
-        k(P("brutus_plaster", "rome_brutus_plaster", -8.1, -2.4, -90)), k(P("brutus_boy_things", "rome_brutus_boy_things", -10.0, HOUSE - 0.1, 180)),
+        k(P("brutus_plaster", "rome_brutus_plaster", -8.1, -2.4, -90)), k(P("brutus_plaster_short", "rome_brutus_plaster_short", -9.47, -5.1)), k(P("brutus_boy_things", "rome_brutus_boy_things", -10.0, HOUSE - 0.1, 180)),
         k(P("brutus_ancestor", "rome_brutus_ancestor", -12.6, -14.15)), paper("brutus_waxed", -12.62, -13.63, 0, 0.5, "rome_brutus/waxed", n, standing=True, fixed=True),
         carve("brutus_ancestor_name", -12.6, -13.65, 0, 0.77, "L. IVNIVS BRVTVS", 0.075, n), k(P("brutus_calendar", "rome_brutus_calendar", -14.29, -5.1, 90, 1.55)), k(P("brutus_hall_bench", "rome_bench", -13.98, -7.6, 90)),
         k(P("brutus_door_shut", "rome_brutus_door_shut", STREET, -8.89, -90)), k(P("brutus_door_open", "rome_brutus_door_open", -11.0, -6.48, -90)), k(P("brutus_sandals", "rome_brutus_sandals", -11.45, -10.5, -90)),
@@ -327,11 +328,11 @@ def place():
         k(P("brutus_painted_hall_0", "rome_brutus_painted_e", -14.3, -7.0, 90)), k(P("brutus_painted_hall_1", "rome_brutus_painted_c", -14.3, -12.6, 90)), k(P("brutus_painted_hall_2", "rome_brutus_painted_d", -14.3, -1.4, 90)),
         k(P("brutus_lintel_supper", "rome_brutus_lintel_short", STREET, -13.3)), k(P("brutus_lintel_boy", "rome_brutus_lintel_long", STREET, -2.4)), k(P("brutus_post", "rome_brutus_post", STREET, -2.4)),
         look("brutus_supper", "rome_brutus_supper", -9.4, -13.35, 0, None, "Look at the supper", (0, 0.8, 0), (1.1, 0.2, 0.6), ["Two plates. One is finished. “Yesternight at supper, you suddenly arose, and walk’d about.”", "The stool lies where it fell. Nobody has liked to pick it up.", "He has eaten one olive."]),
-        k(P("brutus_supper_stool", "rome_stool", -9.9, -12.6, 10)), k(P("brutus_larder", "rome_brutus_larder", -9.4, -14.85)), k(P("brutus_supper_lamp", "rome_oil_lamp", -9.35, -13.62, 200, 0.73)), k(P("brutus_amphora_0", "rome_amphora", -8.5, -12.05)), k(P("brutus_amphora_1", "rome_amphora", -8.45, -12.55, 40)),
+        k(P("brutus_supper_stool", "rome_stool", -9.75, -12.9, 10)), k(P("brutus_larder", "rome_brutus_larder", -9.4, -14.85)), k(P("brutus_supper_lamp", "rome_oil_lamp", -9.35, -13.62, 200, 0.73)), k(P("brutus_amphora_0", "rome_amphora", -8.35, -11.95)),
         look("brutus_boy_bed", "rome_brutus_boy_bed", -8.58, -0.72, 0, None, "Look at Lucius’ bed", (0, 0.6, -0.55), (0.7, 0.3, 0.6), ["Lucius’ bed, still warm. “Enjoy the honey-heavy dew of slumber.”", "The pillow has a dent in it, and nothing in the dent.", "“Fast asleep? It is no matter.”"], noise="rustle"),
         look("brutus_lute_mark", "rome_brutus_lute_mark", -8.132, -3.0, -90, 1.62, "Look at the pale patch", (0, 0, 0.05), (0.5, 0.8, 0.1), ["A lute hung here for years. It has gone to the wars with him.", "The plaster remembers it better than anyone."]),
         look("brutus_tapers", "rome_brutus_tapers", -8.5, -4.55, 0, 0.45, "Count the tapers", (0, 0.05, 0), (0.36, 0.14, 0.22), ["Twelve tapers, all as tall as the one on the desk.", "Twelve. He must have used some.", "Twelve."]), k(P("brutus_boy_stool", "rome_stool", -8.5, -4.55)), k(P("brutus_boy_lamp", "rome_oil_lamp", -8.62, -1.95, -60, 0.45)), k(P("brutus_boy_stool_2", "rome_stool", -8.62, -1.95, 90)),
-        paper("brutus_list", -9.2, -5.09, 0, 1.45, "rome_brutus/list", n, standing=True, fixed=True),
+        paper("brutus_list", -9.2, -5.06, 0, 1.45, "rome_brutus/list", n, standing=True, fixed=True),
         # Portia's room
         k(P("brutus_screen", "rome_brutus_screen", -18.0, -13.1, 38)), k(P("brutus_screen_stool", "rome_stool", -16.75, -12.0, -140)), k(P("brutus_bed", "rome_brutus_bed", -18.75, -8.7, 90)), k(P("brutus_portia_rug", "rome_brutus_rug", -16.9, -9.6, 90)), *[k(P(f"brutus_curtain_{i}", "rome_brutus_curtain", -19.85, z, 90)) for i, z in enumerate((-12.55, -9.95))], k(P("brutus_loom", "rome_brutus_loom", -15.6, -14.45)),
         look("brutus_dresser", "rome_brutus_dresser", -16.3, -6.98, 180, None, "Look at the linen", (0.36, 0.8, 0.05), (0.3, 0.2, 0.36), ["Clean linen, folded in strips. She had it ready before she told him why.", "“Can I bear that with patience and not my husband’s secrets?”"]),

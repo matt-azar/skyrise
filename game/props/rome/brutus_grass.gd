@@ -11,7 +11,7 @@ extends Prop
 
 var size := Vector2.ZERO
 
-const STEP := 0.78
+const STEP := 0.88
 const CHUNKS := 3
 const KINDS: Array[String] = ["grass_long", "grass_mid", "grass_short"]
 
@@ -27,7 +27,7 @@ func _ready() -> void:
 			var near := 9.0
 			for circle: Array in bare:
 				near = minf(near, at.distance_to(Vector2(circle[0], circle[1])) - float(circle[2]))
-			if near < 0.3:
+			if near < 0.15:
 				continue
 			var thick := minf(minf(at.x, size.x - at.x), size.y - at.y) < 1.0
 			for circle: Array in wild:
@@ -36,7 +36,7 @@ func _ready() -> void:
 			var chunk := "%d %d %d" % [kind, int(at.x / size.x * CHUNKS), int(at.y / size.y * CHUNKS)]
 			var tall := dice.randf_range(0.8, 1.25)
 			(spots.get_or_add(chunk, []) as Array).append(Transform3D(
-					Basis(Vector3.UP, dice.randi_range(0, 3) * PI / 2.0 + dice.randf_range(-0.2, 0.2)).scaled(Vector3(0.95, tall, 0.95)), Vector3(at.x, 0, at.y)))
+					Basis(Vector3.UP, dice.randi_range(0, 3) * PI / 2.0 + dice.randf_range(-0.2, 0.2)).scaled(Vector3(1.07, tall, 1.07)), Vector3(at.x, 0, at.y)))
 	for chunk: String in spots:
 		var many := MultiMesh.new()
 		many.transform_format = MultiMesh.TRANSFORM_3D

@@ -55,7 +55,7 @@ func _init() -> void:
 	_letters = Building.read_json(FACTS).letters
 	for id: String in ["cassius"] + THROWN:
 		_pages[id] = load(PICTURES % id) as Texture2D
-	_wood = load("res://art/textures/rome_timber/color.jpg") as Texture2D
+	_wood = load("res://art/textures/pier_boards/color.jpg") as Texture2D
 	texture_repeat = CanvasItem.TEXTURE_REPEAT_DISABLED
 
 

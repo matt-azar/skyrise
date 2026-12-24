@@ -67,7 +67,7 @@ func _start() -> void:
 func _stop() -> void:
 	if _is_asking:
 		_is_asking = false
-		Captions.offer(self, [])
+		RomeBrutusModels.unask(self)
 	_ink.set_shader_parameter(&"gleam", 0.0)
 	_move(_lying())
 	set_process(false)

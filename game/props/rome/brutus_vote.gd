@@ -63,7 +63,7 @@ func _stop() -> void:
 	_turn += 1
 	if _is_waiting: # Otherwise nothing is on offer.
 		_is_waiting = false
-		Captions.offer(self, [])
+		RomeBrutusModels.unask(self)
 	_clear()
 	_tip(0.0)
 

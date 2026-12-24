@@ -10,7 +10,7 @@ var _near := false
 
 func _ready() -> void:
 	_hum = loop("loop_rome_brutus_bees", Vector3(0, 0.8, 0), -17.0, 5.0)
-	handle("Put an ear to the hive", Vector3(0.44, 0.4, 0.4), Vector3(0, 0.82, 0), func(_player: Player) -> void:
+	handle("Put an ear to the hive", Vector3(0.5, 0.48, 0.48), Vector3(0, 0.82, 0), func(_player: Player) -> void:
 		Captions.say(self, HEARD[_listened % HEARD.size()], 3.0)
 		_listened += 1
 		var swell := create_tween()
