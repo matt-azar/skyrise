@@ -232,7 +232,7 @@ def bare(script, **k):
 PROPS = {
     "lab_talks_table": interview_table(), "lab_talks_polygraph": polygraph(), "lab_talks_deck": deck(), "lab_talks_pendant": bare("pendant"), "lab_talks_glass": bare("glass"),
     "lab_talks_low_chair": low_chair(), "lab_talks_stool": stool(), "lab_talks_tall_chair": tall_chair(), "lab_talks_bench": bench(), "lab_talks_label": bare("label"),
-    "lab_talks_panel_long": panels(4.4, 1.2), "lab_talks_panel_short": panels(2.6, 1.2), "lab_talks_clock": clock(),
+    "lab_talks_panel_long": panels(4.4, 1.2), "lab_talks_clock": clock(),
     "lab_talks_booth": booth(), "lab_talks_recorder": recorder(), "lab_talks_typist": typist(), "lab_talks_swivel": swivel(), "lab_talks_tapes": tape_rack(), "lab_talks_cabinets": cabinets(), "lab_talks_sealed": bare("sealed"), "lab_talks_clipboard": clipboard(),
     "lab_talks_counter": counter(), "lab_talks_shelf": shelf(), "lab_talks_kitchen": bare("kitchen"), "lab_talks_pies": bare("pies", boxes=[hit(0.36, 0.55, 0.3, 0, 0, -0.03)]),
     "lab_talks_fridge": bare("fridge", boxes=[hit(0.74, 1.6, 0.05, 0, 0, -0.3), hit(0.05, 1.6, 0.6, -0.345, 0, -0.03), hit(0.05, 1.6, 0.6, 0.345, 0, -0.03), hit(0.74, 0.54, 0.6, 0, 0, -0.03), hit(0.74, 0.09, 0.6, 0, 1.53, -0.03)]),
