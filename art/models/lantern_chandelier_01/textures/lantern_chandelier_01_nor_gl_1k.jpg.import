@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0yofvpur3ul5"
-path="res://.godot/imported/lantern_chandelier_01_nor_gl_1k.jpg-7acf93524c694ad370e36289c6e7931b.ctex"
+path.s3tc="res://.godot/imported/lantern_chandelier_01_nor_gl_1k.jpg-7acf93524c694ad370e36289c6e7931b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/lantern_chandelier_01/textures/lantern_chandelier_01_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/lantern_chandelier_01_nor_gl_1k.jpg-7acf93524c694ad370e36289c6e7931b.ctex"]
+dest_files=["res://.godot/imported/lantern_chandelier_01_nor_gl_1k.jpg-7acf93524c694ad370e36289c6e7931b.s3tc.ctex"]
 
 [params]
 

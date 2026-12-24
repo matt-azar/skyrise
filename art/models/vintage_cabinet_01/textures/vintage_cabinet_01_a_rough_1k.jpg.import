@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://8dv14435t6je"
-path="res://.godot/imported/vintage_cabinet_01_a_rough_1k.jpg-99055dfb221dff3fc9150a97eaa9cc92.ctex"
+path.s3tc="res://.godot/imported/vintage_cabinet_01_a_rough_1k.jpg-99055dfb221dff3fc9150a97eaa9cc92.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/vintage_cabinet_01/textures/vintage_cabinet_01_a_rough_1k.jpg"
-dest_files=["res://.godot/imported/vintage_cabinet_01_a_rough_1k.jpg-99055dfb221dff3fc9150a97eaa9cc92.ctex"]
+dest_files=["res://.godot/imported/vintage_cabinet_01_a_rough_1k.jpg-99055dfb221dff3fc9150a97eaa9cc92.s3tc.ctex"]
 
 [params]
 
