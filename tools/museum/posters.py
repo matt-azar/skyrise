@@ -2,6 +2,8 @@
 
 tools/museum/prints.py calls this and packs the posters with the prints. To see one alone:
   python3 tools/museum/posters.py PROJECT_FOLDER whales out.png
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import math, sys
 import numpy as np

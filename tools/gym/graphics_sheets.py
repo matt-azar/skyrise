@@ -8,6 +8,8 @@ Writes three sheets and the pool's mosaic to art/textures/gym_graphics/, and whe
 print is on its sheet to data/gym/graphics.json. Vintage photographs come from the
 Library of Congress (Bain News Service, no known restrictions) the first time and are
 printed in two of the club's colors. Everything else is drawn here.
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import io
 import json

@@ -58,6 +58,12 @@ var miles := 0.0
 var ticketed := false
 ## True while the hoist has it.
 var held_up := false
+## A floor with cars of another time may change these before _ready.
+var plate_paint := PLATE
+var plate_ink := INK
+var cluster := "cluster.webp"
+var radio_face := "radio.webp"
+var stations: Array[Array] = GarageRadio.STATIONS
 
 var _visual: Node3D # Between physics steps.
 var _shell: Node3D # Leans and dips on its springs.
@@ -181,8 +187,8 @@ func _build_body() -> void:
 		var at := _at(spec.plates[i])
 		var facing := pivot(at, _shell)
 		facing.rotation.y = 0.0 if i == 0 else PI
-		box(Vector3(0.305, 0.155, 0.006), Vector3.ZERO, PLATE, facing).visibility_range_end = 30.0
-		var letters := words(number, 0.105, Vector3(0, -0.008, 0.0045), INK, "sign", facing)
+		box(Vector3(0.305, 0.155, 0.006), Vector3.ZERO, plate_paint, facing).visibility_range_end = 30.0
+		var letters := words(number, 0.105, Vector3(0, -0.008, 0.0045), plate_ink, "sign", facing)
 		letters.visibility_range_end = 14.0
 
 
@@ -219,6 +225,8 @@ func _build_solid() -> void:
 	hull.points = points
 	lower.shape = hull
 	add_child(lower)
+	if spec.get("open", false): # No roof.
+		return
 	var upper := CollisionShape3D.new()
 	upper.name = "Upper"
 	var cabin := ConvexPolygonShape3D.new()
@@ -279,8 +287,8 @@ func _build_reach() -> void:
 	_reach("Glove box", Vector3(0.34, 0.14, 0.06), _at(spec.glove), _open_glove)
 	# The dials.
 	var lean := Basis(Vector3.UP, PI) * Basis(Vector3.RIGHT, -float(spec.lean))
-	_dash.append(_card("cluster.webp", Vector2(0.4, 0.145), Transform3D(lean, _at(spec.dial) + Vector3(0, 0, -0.002)), 6.0))
-	_dash.append(_card("radio.webp", Vector2(0.18, 0.055), Transform3D(lean, radio + Vector3(0, 0, -0.002)), 5.0))
+	_dash.append(_card(cluster, Vector2(0.4, 0.145), Transform3D(lean, _at(spec.dial) + Vector3(0, 0, -0.002)), 6.0))
+	_dash.append(_card(radio_face, Vector2(0.18, 0.055), Transform3D(lean, radio + Vector3(0, 0, -0.002)), 5.0))
 
 
 func _reach(prompt: String, size: Vector3, at: Vector3, action: Callable) -> Interactable:
@@ -309,7 +317,7 @@ static func _card_material(picture: String, lit := false) -> StandardMaterial3D:
 	var id := picture + str(lit)
 	if not _cards.has(id):
 		var made := StandardMaterial3D.new()
-		made.albedo_texture = load(ART + picture)
+		made.albedo_texture = load(picture if picture.begins_with("res://") else ART + picture)
 		made.roughness = 0.35
 		if lit:
 			made.emission_enabled = true
@@ -484,6 +492,7 @@ func radio_player() -> GarageRadio:
 		_radio = GarageRadio.new()
 		_radio.name = "RadioSet"
 		_radio.position = _at(spec.radio)
+		_radio.stations = stations
 		_radio.station = tuned
 		_shell.add_child(_radio)
 		_radio.changed.connect(_show_lamps)
@@ -560,7 +569,7 @@ func _show_lamps() -> void:
 	var dash_lit := lights_on or engine_on
 	for i: int in _dash.size():
 		var glowing := dash_lit or (i == 1 and _radio != null and _radio.on)
-		_dash[i].material_override = _card_material("cluster.webp" if i == 0 else "radio.webp", true) if glowing else null
+		_dash[i].material_override = _card_material(cluster if i == 0 else radio_face, true) if glowing else null
 
 
 func _make_beam() -> SpotLight3D:
@@ -690,7 +699,7 @@ func park(at: Transform3D) -> void:
 
 func _physics_process(delta: float) -> void:
 	if not driven():
-		if occupied() and _seats[0].sitter == null and _seats[1].sitter == null:
+		if occupied() and not _seats.any(func(seat: Seat) -> bool: return seat.sitter != null):
 			_left()
 		elif not occupied() and _dome <= 0.0 and not _still_owed():
 			set_physics_process(false)

@@ -3,6 +3,8 @@
 safety lecture, the view through the periscope and the posters.
 
   tools/assets/basement_vault_pictures.py [NAME ...]
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import csv,math,sys
 from pathlib import Path
