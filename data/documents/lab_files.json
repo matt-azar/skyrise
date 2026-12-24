@@ -1,0 +1,871 @@
+{
+ "inventory": {
+  "name": "the crate inventory",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "small": "WEIGHTS AND MEASURES, ANNEX",
+     "center": true
+    },
+    {
+     "title": "CRATES",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Crates held: 4,116.\nCrates open: see floor.\nCrates believed to be the same crate: 2."
+    },
+    {
+     "text": "A crowbar hangs by the door. A second hangs by the gate, for getting back."
+    },
+    {
+     "text": "Please close what you open. If you are the Visitor, please don't trouble."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "They are all yours, in a way. E.C."
+    }
+   ],
+   [
+    {
+     "title": "OPEN SHELVES"
+    },
+    {
+     "columns": [
+      [
+       "47-001",
+       "Crate, containing crate"
+      ],
+      [
+       "47-019",
+       "Bulb, lit"
+      ],
+      [
+       "47-088",
+       "What it hummed"
+      ],
+      [
+       "48-017",
+       "Nothing"
+      ],
+      [
+       "49-104",
+       "Egg. Not ours"
+      ],
+      [
+       "50-230",
+       "Compasses, withdrawn"
+      ],
+      [
+       "51-012",
+       "Weather, one day of"
+      ],
+      [
+       "52-009",
+       "Saucer, tin. Say sorry"
+      ]
+     ],
+     "points": 27
+    }
+   ],
+   [
+    {
+     "title": "OPEN SHELVES, cont."
+    },
+    {
+     "columns": [
+      [
+       "53-310",
+       "Applause, canned"
+      ],
+      [
+       "54-066",
+       "Window, one"
+      ],
+      [
+       "55-140",
+       "Food, assorted guesses"
+      ],
+      [
+       "56-002",
+       "Official explanations"
+      ],
+      [
+       "57-551",
+       "Visitor, practice"
+      ],
+      [
+       "58-040",
+       "Chair, 1 of 40"
+      ],
+      [
+       "60-007",
+       "Hole, portable"
+      ],
+      [
+       "62-199",
+       "This list"
+      ]
+     ],
+     "points": 27
+    },
+    {
+     "gap": 12
+    },
+    {
+     "small": "Aisles 3 to 61 are through the gate. The gate is locked so that staff will come back."
+    }
+   ]
+  ]
+ },
+ "empty_1": {
+  "name": "the card in the crate",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "48-017",
+     "center": true
+    },
+    {
+     "text": "Contents: none.",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "1948  Checked. Empty."
+    },
+    {
+     "small": "1951  Checked. Empty."
+    },
+    {
+     "small": "1955  Checked. Emptier."
+    },
+    {
+     "small": "1959  Checked. Asked Dr. Vail. She says that is not a thing."
+    },
+    {
+     "small": "1960  Dr. Vail checked. Emptier."
+    }
+   ]
+  ]
+ },
+ "empty_2": {
+  "name": "the other card",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "48-017",
+     "center": true
+    },
+    {
+     "text": "Still empty.",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Thank you for checking again.",
+     "center": true
+    },
+    {
+     "gap": 20
+    },
+    {
+     "hand": "So did we.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "chair_tag": {
+  "name": "the chair's tag",
+  "style": "typed",
+  "size": [
+   0.11,
+   0.14
+  ],
+  "pages": [
+   [
+    {
+     "title": "CHAIR 1 OF 40",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "For the Visitor, if it sits.",
+     "center": true
+    },
+    {
+     "small": "Tested by Sgt. Dell, 1958. Comments: \"Zzz.\"",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "bulb_tag": {
+  "name": "the note in the straw",
+  "style": "typed",
+  "size": [
+   0.13,
+   0.13
+  ],
+  "pages": [
+   [
+    {
+     "title": "BULB, LIT",
+     "center": true
+    },
+    {
+     "text": "It was lit when we found it, and lit when we packed it. There is no switch. Dr. Okafor says to try thanking it."
+    }
+   ]
+  ]
+ },
+ "hole_tag": {
+  "name": "the label on the hole",
+  "style": "typed",
+  "size": [
+   0.16,
+   0.13
+  ],
+  "pages": [
+   [
+    {
+     "title": "HOLE, PORTABLE",
+     "center": true
+    },
+    {
+     "text": "Depth: Dropped a penny Tuesday. Will advise."
+    },
+    {
+     "hand": "Friday. Still no."
+    }
+   ]
+  ]
+ },
+ "speech": {
+  "name": "the colonel's notes",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "small": "BRIEFING, LAST. 15 NOV 1962"
+    },
+    {
+     "title": "REMARKS"
+    },
+    {
+     "text": "1. Thank everybody.\n2. Do not say \"abandon.\" Say \"make room.\"\n3. Fifteen years. Nobody missed a shift."
+    },
+    {
+     "text": "4. It may not look like anything. It may look like anybody. Be glad to see it either way."
+    },
+    {
+     "text": "5. Hats. Keys in the dish. Lights ON."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Pause here if voice goes."
+    }
+   ],
+   [
+    {
+     "small": "BRIEFING, LAST. PAGE 2"
+    },
+    {
+     "text": "6. Somebody will ask what if it never comes. Then we will have left a light on in an empty house, and there are worse things to have done with a budget."
+    },
+    {
+     "text": "7. Dismissed."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "7. Good night, all."
+    }
+   ]
+  ]
+ },
+ "attendance": {
+  "name": "the sign-in sheet",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "small": "BRIEFING ROOM",
+     "center": true
+    },
+    {
+     "title": "FILM NO. 1: SIGN-IN",
+     "center": true
+    },
+    {
+     "small": "15 Nov 1962. Annex staff on strength: seven"
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Amos Tull, Col.",
+     "points": 44
+    },
+    {
+     "hand": "L. Vail",
+     "points": 44,
+     "color": "3a2a2a"
+    },
+    {
+     "hand": "Iwo Halasz",
+     "points": 44
+    },
+    {
+     "hand": "June Okafor",
+     "points": 44,
+     "color": "3a2a2a"
+    },
+    {
+     "hand": "Pete Rourke",
+     "points": 44
+    },
+    {
+     "hand": "Edith Crane",
+     "points": 44
+    },
+    {
+     "hand": "Dell",
+     "points": 44,
+     "color": "3a2a2a"
+    },
+    {
+     "hand": "Ivy",
+     "points": 44,
+     "color": "3f6a3a"
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Chairs used: eight"
+    }
+   ]
+  ]
+ },
+ "film_label": {
+  "name": "the lid of the film can",
+  "style": "typed",
+  "size": [
+   0.2,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "FILM NO. 1",
+     "center": true
+    },
+    {
+     "text": "YOU AND THE ARTICLE",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "16 mm. Sound.\nReels 1 to 3: staff.\nLast reel: for the Visitor.",
+     "center": true
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "1. Thread it.  2. Motor.  3. Lamp.  4. Turn down the room.\nNever stop the motor with the lamp on. It has been spliced nine times."
+    }
+   ]
+  ]
+ },
+ "diary": {
+  "name": "the desk diary",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "1962"
+    },
+    {
+     "hand": "Mon. Haircut.",
+     "points": 44
+    },
+    {
+     "hand": "Tues. Dr. Vail wants a bigger magnet. Said no. She has one already.",
+     "points": 44
+    },
+    {
+     "hand": "Wed. Told June the chairs are fine. All forty.",
+     "points": 44
+    },
+    {
+     "hand": "Thurs. Could not sleep. Sat in it for an hour. It's quiet in there.",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "hand": "Changed the safe again so I'd remember it.",
+     "points": 44
+    },
+    {
+     "hand": "The hour the watch stopped.",
+     "points": 44
+    },
+    {
+     "hand": "Then how far across it is.",
+     "points": 44
+    },
+    {
+     "hand": "Then how many of us stayed.",
+     "points": 44
+    },
+    {
+     "gap": 14
+    },
+    {
+     "hand": "Fri. Send everyone home.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "letters": {
+  "name": "the letters he never sent",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "small": "July 19, 1948"
+    },
+    {
+     "text": "To the owner,"
+    },
+    {
+     "text": "You left something in a field. We have it indoors and out of the rain. Please call for it at any time. Ask for Tull."
+    },
+    {
+     "text": "Yours, etc.\nA. Tull, Maj."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "Where would I even mail it?"
+    }
+   ],
+   [
+    {
+     "small": "July 19, 1953"
+    },
+    {
+     "text": "Dear owner,"
+    },
+    {
+     "text": "They have asked me what you want. I said perhaps you only had to stop, and got out to stretch, and took a wrong turn walking back. I have done that myself."
+    },
+    {
+     "text": "There is a chair for you now. I am told it's a good one."
+    },
+    {
+     "text": "Amos Tull, Lt. Col."
+    }
+   ],
+   [
+    {
+     "small": "July 19, 1958"
+    },
+    {
+     "text": "Dear friend,"
+    },
+    {
+     "text": "My sister asks what I do. I say weights and measures. She says that sounds lonely. I said no, we're expecting someone."
+    },
+    {
+     "text": "Dell has learned to make pie."
+    },
+    {
+     "text": "Amos"
+    }
+   ],
+   [
+    {
+     "small": "November 15, 1962"
+    },
+    {
+     "text": "Dear friend,"
+    },
+    {
+     "text": "We're going home so you won't be shy. I have left everything on. If you'd like to be asked questions, there is a room for it. If you would not, there's pie."
+    },
+    {
+     "text": "I hope it was only a wrong turn."
+    },
+    {
+     "text": "Amos"
+    }
+   ]
+  ]
+ },
+ "roster": {
+  "name": "the photograph of the staff",
+  "style": "plaque",
+  "size": [
+   0.36,
+   0.27
+  ],
+  "paper": "d8d4c6",
+  "ink": "2a2622",
+  "accent": "4a3a28",
+  "pages": [
+   [
+    {
+     "title": "ALL WHO STAYED",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Tull   ·   Vail   ·   Halasz   ·   Okafor\nRourke   ·   Crane   ·   Dell",
+     "center": true
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "Forty came in 1947. These asked to stay.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "model_plate": {
+  "name": "the plate on the model",
+  "style": "plaque",
+  "size": [
+   0.2,
+   0.075
+  ],
+  "paper": "b9a06a",
+  "ink": "231c12",
+  "accent": "231c12",
+  "pages": [
+   [
+    {
+     "text": "THE ARTICLE. 31 FEET ACROSS.\nIt has been measured 780 times.",
+     "center": true,
+     "points": 32
+    }
+   ]
+  ]
+ },
+ "watch_card": {
+  "name": "the card by the watch",
+  "style": "typed",
+  "size": [
+   0.14,
+   0.09
+  ],
+  "pages": [
+   [
+    {
+     "text": "Stopped when I put my hand on it. I have not had it mended. A.T.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "porch_card": {
+  "name": "the card in the safe",
+  "style": "typed",
+  "size": [
+   0.16,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "title": "PORCH LIGHT",
+     "center": true
+    },
+    {
+     "text": "Leave it on.",
+     "center": true
+    },
+    {
+     "small": "If you must know what it does, it's a light.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "safe_memo": {
+  "name": "the most secret paper",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "small": "COPY 1 OF 1",
+     "center": true
+    },
+    {
+     "title": "PROJECT PORCHLIGHT",
+     "center": true
+    },
+    {
+     "stamp": "MOST SECRET",
+     "points": 52
+    },
+    {
+     "text": "Subject: What we know about it."
+    },
+    {
+     "text": "1. It has good manners. The hatch was left open and the seat was left warm."
+    },
+    {
+     "text": "2. It wasn't hurt. There were footprints, going away, not hurrying."
+    },
+    {
+     "text": "3. It left on foot, toward the city."
+    },
+    {
+     "text": "4. That is all. The rest is measuring."
+    }
+   ]
+  ]
+ },
+ "file_steps": {
+  "name": "the report",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "small": "FIELD REPORT, 20 JULY 1947"
+    },
+    {
+     "text": "Tracks lead from the hatch to the county road. Ordinary shoes. The stride is easy."
+    },
+    {
+     "text": "At the road they stop beside a bus sign. We asked the driver. He remembers someone. He can't say what they looked like. He says they looked glad to be going somewhere."
+    },
+    {
+     "text": "The bus goes to New York."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "hand": "So it could be anyone. Be nice to people. A.T."
+    }
+   ]
+  ]
+ },
+ "file_chairs": {
+  "name": "the chair survey",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "small": "DR. J. OKAFOR, 1958"
+    },
+    {
+     "title": "CHAIRS"
+    },
+    {
+     "text": "Forty chairs were offered to forty members of the public. Nobody was told why."
+    },
+    {
+     "text": "Every one of them sat in the first chair, got up, and tried another."
+    },
+    {
+     "text": "I believe the Visitor will do the same. I believe this is the best thing about everybody."
+    }
+   ]
+  ]
+ },
+ "file_pie": {
+  "name": "the pie correspondence",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "small": "SGT. DELL TO COL. TULL"
+    },
+    {
+     "text": "Sir. Apple or cherry?"
+    },
+    {
+     "gap": 6
+    },
+    {
+     "small": "COL. TULL TO SGT. DELL"
+    },
+    {
+     "text": "Both. We don't know what it's like out there."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "small": "SGT. DELL TO COL. TULL"
+    },
+    {
+     "text": "Sir. What if it doesn't eat?"
+    },
+    {
+     "gap": 6
+    },
+    {
+     "small": "COL. TULL TO SGT. DELL"
+    },
+    {
+     "text": "Then it can look at them."
+    }
+   ]
+  ]
+ },
+ "visitor_file": {
+  "name": "your file",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE VISITOR"
+    }
+   ]
+  ]
+ },
+ "key_tag": {
+  "name": "the tag on the key",
+  "style": "typed",
+  "size": [
+   0.1,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "text": "ANNEX\nFront door",
+     "center": true
+    },
+    {
+     "hand": "Come back any time.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "lunch_tin": {
+  "name": "the note in the can",
+  "style": "typed",
+  "size": [
+   0.12,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "text": "Out of film. Put pretzels.",
+     "center": true
+    },
+    {
+     "hand": "Dell",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "outtakes": {
+  "name": "the label on the can",
+  "style": "typed",
+  "size": [
+   0.18,
+   0.18
+  ],
+  "pages": [
+   [
+    {
+     "title": "NOT FOR SHOWING",
+     "center": true
+    },
+    {
+     "text": "Walter asks the question.",
+     "center": true
+    },
+    {
+     "small": "Destroyed 1956. Can kept.",
+     "center": true
+    }
+   ]
+  ]
+ }
+}
