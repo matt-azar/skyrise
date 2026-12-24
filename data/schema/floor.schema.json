@@ -9,6 +9,7 @@
     "$schema": { "type": "string" },
     "id": { "$ref": "#/$defs/id" },
     "height": { "type": "number", "minimum": 2.3, "description": "Default ceiling and wall height." },
+    "underground": { "type": "boolean", "description": "Reaches past the tower's outside walls, which only a basement can." },
     "walls_hide": { "type": "boolean", "description": "Skip drawing what is behind walls. For a floor of busy rooms. Always on with several storeys." },
     "baseboard": { "$ref": "#/$defs/material", "description": "Runs a baseboard of this material along every wall." },
     "rooms": {
@@ -81,7 +82,8 @@
                 "at": { "type": "number", "description": "Metres from the wall's start to the opening's centre." },
                 "width": { "type": "number", "minimum": 0.2 },
                 "height": { "type": "number", "minimum": 0.2 },
-                "sill": { "type": "number", "minimum": 0 }
+                "sill": { "type": "number", "minimum": 0 },
+                "material": { "$ref": "#/$defs/material", "description": "What a door is made of. Wood unless given." }
               }
             }
           }

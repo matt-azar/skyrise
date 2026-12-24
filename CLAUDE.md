@@ -129,6 +129,14 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Paintings are `hotel_painting` with a `work` from `data/hotel_paintings.json`. `tools/assets/hotel_paintings.py` fetches them from museums.
 - Every room has a telephone, `hotel_telephone` with its `extension`. The news `ring` with `to` and `say` makes one ring.
 
+## Basement
+
+- Levels -1 to -9 (B1 to B9), six floors whose ids start with `basement_`. Read `docs/basement.md` first.
+- `tools/floors/basement_<section>.py` lays out each section, using `basement_kit.py`. Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/basement/<section>/`.
+- Sections are swapped while the player is in a closed stairwell (`BasementStair`), which must stand at the same place in both. Keep the space behind those doors free.
+- Things that run on power ask `Basement.of(self).power()` and listen to `power_changed`.
+- `Building.stops_above_ground()` is for anything that draws the tower. There is no level 0.
+
 ## Arcade
 
 - To add a machine, add it to `data/arcade.json`, copy a scene in `game/props/arcade/`, and give it an entry in `data/props.json`.

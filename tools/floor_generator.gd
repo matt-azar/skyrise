@@ -269,6 +269,8 @@ func _check_wall(where: String, wall: Dictionary, default_height: float) -> void
 			problems.append("%s: opening %s overlaps or leaves the wall" % [where, opening.id])
 		if opening.get("sill", 0.0) + opening.height > height + 0.001:
 			problems.append("%s: opening %s is taller than the wall" % [where, opening.id])
+		if opening.has("material"):
+			_check_material(where, opening.material)
 		end = start + opening.width
 
 
@@ -741,6 +743,8 @@ func _build_wall(parent: Node3D, wall: Dictionary, default_height: float, basebo
 			door.name = id
 			door.set(&"width", width)
 			door.set(&"height", float(opening.height))
+			if opening.has("material"):
+				door.set(&"material", opening.material)
 			door.position = Vector3(middle, 0, 0)
 			body.add_child(door)
 		elif opening.kind == "window":

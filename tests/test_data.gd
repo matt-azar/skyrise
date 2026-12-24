@@ -13,10 +13,11 @@ func test_building_data_is_valid() -> void:
 	var schema := Building.read_json("res://data/schema/building.schema.json")
 	var problems := SchemaCheck.check(Building.data(), schema)
 	check(problems.is_empty(), "\n".join(problems))
-	var last := 0
+	var last := -1000
 	for stop: Dictionary in Building.stops():
 		check(int(stop.level) > last, "stops must be in order and unique")
 		last = int(stop.level)
+		check(last != 0, "there is no level 0")
 		check(ResourceLoader.exists(Building.scene_path(stop.floor)), "no scene for " + stop.floor)
 	check(not Building.stop_at(int(Building.data().start.level)).is_empty(), "start is not a stop")
 

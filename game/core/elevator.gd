@@ -249,7 +249,7 @@ func _show_landings() -> void:
 
 func _update_signs(shown: int) -> void:
 	for sign_label: Label3D in _signs:
-		sign_label.text = "L" if shown <= 1 else str(shown)
+		sign_label.text = Building.stop_at(shown).get("label", str(shown)) if shown > 1 or shown < 0 else "L"
 
 
 func _build_cab() -> void:
@@ -359,13 +359,16 @@ func _build_controls() -> void:
 	call_button.name = "CallButton"
 	call_button.prompt = "Call elevator"
 	call_button.used.connect(func(_by: Player) -> void: open_doors())
-	# One physical button per stop, in two columns, lowest at the bottom. Seen
-	# from inside the cab, +X is on the left.
+	# One physical button per stop, lowest at the bottom, in as many columns as
+	# they need. Seen from inside the cab, +X is on the left.
 	var stops := Building.stops()
+	var columns := clampi(ceili(stops.size() / 11.0), 2, 4)
+	var across := 0.17 if columns == 2 else 0.115
+	var up := minf(0.13, 1.35 / ceili(float(stops.size()) / columns))
 	for i: int in stops.size():
 		var stop := stops[i]
-		var at := Vector3(0.93 - (i % 2) * 0.17, 1.15 + (i / 2) * 0.13, CAB_FRONT - 0.01)
-		var button := _add_button(stop.label, at, true)
+		var at := Vector3(0.845 + ((columns - 1) / 2.0 - i % columns) * across, 1.12 + (i / columns) * up, CAB_FRONT - 0.01)
+		var button := _add_button(stop.label, at, true, self, Vector2(minf(across, 0.15), minf(up, 0.12)))
 		button.name = "Stop%d" % int(stop.level)
 		button.prompt = "%s  %s" % [stop.label, stop.name]
 		button.used.connect(func(_by: Player) -> void: ride_to(int(stop.level)))
@@ -380,7 +383,7 @@ func _build_controls() -> void:
 	close_button.used.connect(func(_by: Player) -> void: close_doors())
 
 
-func _add_button(text: String, at: Vector3, inside: bool, parent: Node3D = self) -> Interactable:
+func _add_button(text: String, at: Vector3, inside: bool, parent: Node3D = self, reach := Vector2(0.15, 0.12)) -> Interactable:
 	var button := Interactable.new()
 	button.position = at
 	if inside:
@@ -388,7 +391,7 @@ func _add_button(text: String, at: Vector3, inside: bool, parent: Node3D = self)
 	parent.add_child(button)
 	button.used.connect(func(_by: Player) -> void: Sounds.play(button, "button", Vector3.ZERO, -14.0))
 	Blocks.add_mesh(button, "Plate", Blocks.box_mesh(Vector3(0.1, 0.1, 0.02), "metal_dark"), Vector3.ZERO)
-	Blocks.add_shape(button, "Shape", Vector3(0.15, 0.12, 0.05), Vector3.ZERO)
+	Blocks.add_shape(button, "Shape", Vector3(reach.x, reach.y, 0.05), Vector3.ZERO)
 	var label := _label(text, 40)
 	label.name = "Label"
 	label.position.z = 0.012
