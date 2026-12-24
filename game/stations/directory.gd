@@ -1,6 +1,10 @@
 extends ActivityStation
 ## The lobby directory. Lists every elevator stop. Origin is the board's face.
 
+const ROOM := 1.06 # Height for the list, in meters.
+const LINE := 0.085 # The most room a line takes.
+const CREAM := Color("ece4cf")
+
 
 func _init() -> void:
 	super()
@@ -10,28 +14,33 @@ func _init() -> void:
 
 func _ready() -> void:
 	view = Marker3D.new()
-	view.position.z = 1.0
+	view.position = Vector3(0, -0.06, 1.0)
 	add_child(view)
 	Blocks.add_shape(self, "Shape", Vector3(1.1, 1.5, 0.06), Vector3.ZERO)
+	_label("SKYRISE", 0.12, Vector3(0, 0.6, 0.01), "deco", Color("dcb768"), HORIZONTAL_ALIGNMENT_CENTER)
 	var stops := Building.stops()
 	stops.reverse()
-	var labels := PackedStringArray()
-	var names := PackedStringArray()
+	var step := minf(LINE, ROOM / stops.size())
+	var y := 0.4
 	for stop: Dictionary in stops:
-		labels.append(stop.label)
-		names.append(stop.name)
-	_label("DIRECTORY", 90, Vector3(-0.45, 0.6, 0.01))
-	_label("\n".join(labels), 60, Vector3(-0.45, 0.42, 0.01))
-	_label("\n".join(names), 60, Vector3(-0.27, 0.42, 0.01))
+		var here := int(stop.level) == 1
+		var color := Color("7fd0a4") if here else CREAM
+		_label(stop.label, step * 0.62, Vector3(-0.47, y, 0.01), "sign", color)
+		_label(String(stop.name).to_upper(), step * 0.62, Vector3(-0.27, y, 0.01), "sign", color)
+		if here:
+			_label("YOU ARE HERE", step * 0.4, Vector3(0.5, y, 0.01), "sign", color, HORIZONTAL_ALIGNMENT_RIGHT)
+		y -= step
 
 
-func _label(text: String, size: int, at: Vector3) -> void:
+func _label(text: String, height: float, at: Vector3, font: String, color: Color,
+		side := HORIZONTAL_ALIGNMENT_LEFT) -> void:
 	var label := Label3D.new()
 	label.text = text
-	label.font_size = size
-	label.pixel_size = 0.001
+	label.font = Lettering.font(font)
+	label.font_size = 64
+	label.pixel_size = height / 64.0
 	label.outline_size = 0
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	label.modulate = color
+	label.horizontal_alignment = side
 	label.position = at
 	add_child(label)

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/lobby/parcel_scale.gd" id="ext_1"]
+
+[node name="ParcelScale" type="StaticBody3D" unique_id=669463283]
+script = ExtResource("ext_1")

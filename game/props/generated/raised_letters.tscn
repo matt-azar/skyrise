@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/raised_letters.gd" id="ext_1"]
+
+[node name="RaisedLetters" type="StaticBody3D" unique_id=1992607279]
+script = ExtResource("ext_1")

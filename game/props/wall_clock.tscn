@@ -1,7 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://game/props/lobby/wall_clock.gd" id="2_script"]
 [ext_resource type="PackedScene" path="res://art/models/wall_clock/wall_clock.gltf" id="1_ca7vx"]
 
 [node name="WallClock" type="StaticBody3D" unique_id=1751877421]
+script = ExtResource("2_script")
 
 [node name="WallClock" parent="." unique_id=1671772795 instance=ExtResource("1_ca7vx")]

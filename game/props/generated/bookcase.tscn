@@ -6,6 +6,7 @@
 [ext_resource type="Material" path="res://art/materials/fabric.tres" id="ext_4"]
 [ext_resource type="Material" path="res://art/materials/trim.tres" id="ext_5"]
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_6"]
+[ext_resource type="Script" path="res://game/props/office_machines/bookcase.gd" id="ext_7"]
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(206, 206)
@@ -90,6 +91,7 @@ size = Vector3(1.14, 0.024999999, 0.32)
 size = Vector3(1.1999999, 0.03, 0.34)
 
 [node name="Bookcase" type="StaticBody3D" unique_id=690181275]
+script = ExtResource("ext_7")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

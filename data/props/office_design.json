@@ -1,0 +1,111 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "slat_wall": {"merge": true, "boxes": [
+      {"size": [6, 3, 0.02], "at": [0, 0, 0.01], "material": "trim", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-2.94, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-2.82, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-2.7, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-2.58, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-2.46, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-2.34, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-2.22, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-2.1, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-1.98, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-1.86, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-1.74, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-1.62, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-1.5, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-1.38, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-1.26, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-1.14, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-1.02, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-0.9, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-0.78, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-0.66, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-0.54, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-0.42, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-0.3, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-0.18, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [-0.06, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [0.06, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [0.18, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [0.3, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [0.42, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [0.54, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [0.66, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [0.78, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [0.9, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [1.02, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [1.14, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [1.26, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [1.38, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [1.5, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [1.62, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [1.74, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [1.86, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [1.98, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [2.1, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [2.22, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [2.34, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [2.46, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [2.58, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [2.7, 0, 0.042], "material": "wood", "solid": false},
+      {"size": [0.06, 3, 0.045], "at": [2.82, 0, 0.042], "material": "wood", "solid": false}
+    ]},
+    "sign_board": {"merge": true, "boxes": [
+      {"size": [4.2, 0.72, 0.05], "at": [0, 0, 0.1], "material": "trim", "solid": false},
+      {"size": [4.2, 0.02, 0.055], "at": [0, -0.02, 0.1], "material": "#c98a2b r0.4 m0.6", "solid": false}
+    ]},
+    "linear_pendant": {"merge": true, "boxes": [
+      {"size": [3.6, 0.07, 0.09], "at": [0, 0, 0], "material": "trim", "solid": false},
+      {"size": [3.5, 0.012, 0.06], "at": [0, -0.008, 0], "material": "lamp_glow", "solid": false},
+      {"size": [0.008, 0.75, 0.008], "at": [-1.5, 0.07, 0], "material": "trim", "solid": false},
+      {"size": [0.008, 0.75, 0.008], "at": [1.5, 0.07, 0], "material": "trim", "solid": false}
+    ]},
+    "rug_office": {"merge": true, "boxes": [
+      {"size": [3.4, 0.008, 2.4], "at": [0, 0.001, 0], "material": "rug_amber", "solid": false},
+      {"size": [3.3, 0.004, 2.3], "at": [0, 0.009, 0], "material": "rug_navy", "solid": false},
+      {"size": [2.96, 0.002, 1.96], "at": [0, 0.013, 0], "material": "rug_amber", "solid": false},
+      {"size": [2.92, 0.003, 1.92], "at": [0, 0.013, 0], "material": "rug_navy", "solid": false}
+    ]},
+    "rug_reception": {"merge": true, "boxes": [
+      {"size": [4.6, 0.008, 2.6], "at": [0, 0.001, 0], "material": "rug_amber", "solid": false},
+      {"size": [4.5, 0.004, 2.5], "at": [0, 0.009, 0], "material": "rug_navy", "solid": false},
+      {"size": [4.16, 0.002, 2.16], "at": [0, 0.013, 0], "material": "rug_amber", "solid": false},
+      {"size": [4.12, 0.003, 2.12], "at": [0, 0.013, 0], "material": "rug_navy", "solid": false}
+    ]},
+    "print_1": {"merge": true, "boxes": [
+      {"size": [1.24, 0.92, 0.03], "at": [0, 0, 0.015], "material": "trim", "solid": false},
+      {"size": [1.16, 0.84, 0.006], "at": [0, 0.04, 0.032], "material": "#d9d2c4 r0.8", "solid": false},
+      {"size": [0.13, 0.3, 0.001], "at": [-0.42, 0.12, 0.0355], "material": "#1d2b44 r0.7", "solid": false},
+      {"size": [0.13, 0.52, 0.001], "at": [-0.25, 0.12, 0.0355], "material": "#7d4a2a r0.7", "solid": false},
+      {"size": [0.13, 0.66, 0.001], "at": [-0.08, 0.12, 0.0355], "material": "#c98a2b r0.7", "solid": false},
+      {"size": [0.13, 0.44, 0.001], "at": [0.09, 0.12, 0.0355], "material": "#1d2b44 r0.7", "solid": false},
+      {"size": [0.13, 0.6, 0.001], "at": [0.26, 0.12, 0.0355], "material": "#7d4a2a r0.7", "solid": false},
+      {"size": [0.13, 0.24, 0.001], "at": [0.43, 0.12, 0.0355], "material": "#c98a2b r0.7", "solid": false}
+    ]},
+    "print_2": {"merge": true, "boxes": [
+      {"size": [1.24, 0.92, 0.03], "at": [0, 0, 0.015], "material": "trim", "solid": false},
+      {"size": [1.16, 0.84, 0.006], "at": [0, 0.04, 0.032], "material": "#d9d2c4 r0.8", "solid": false},
+      {"size": [0.9, 0.05, 0.001], "at": [0, 0.14, 0.0355], "material": "#1d2b44 r0.7", "solid": false},
+      {"size": [0.9, 0.05, 0.001], "at": [0, 0.225, 0.0357], "material": "#7d4a2a r0.7", "solid": false},
+      {"size": [0.9, 0.05, 0.001], "at": [0, 0.31, 0.0359], "material": "#1d2b44 r0.7", "solid": false},
+      {"size": [0.9, 0.05, 0.001], "at": [0, 0.395, 0.0361], "material": "#c98a2b r0.7", "solid": false},
+      {"size": [0.9, 0.05, 0.001], "at": [0, 0.48, 0.0363], "material": "#1d2b44 r0.7", "solid": false},
+      {"size": [0.9, 0.05, 0.001], "at": [0, 0.565, 0.0365], "material": "#7d4a2a r0.7", "solid": false},
+      {"size": [0.9, 0.05, 0.001], "at": [0, 0.65, 0.0367], "material": "#1d2b44 r0.7", "solid": false},
+      {"size": [0.9, 0.05, 0.001], "at": [0, 0.735, 0.0369], "material": "#1d2b44 r0.7", "solid": false}
+    ]},
+    "print_3": {"merge": true, "boxes": [
+      {"size": [1.24, 0.92, 0.03], "at": [0, 0, 0.015], "material": "trim", "solid": false},
+      {"size": [1.16, 0.84, 0.006], "at": [0, 0.04, 0.032], "material": "#d9d2c4 r0.8", "solid": false},
+      {"size": [0.68, 0.6, 0.002], "at": [-0.12, 0.14, 0.0355], "material": "#1d2b44 r0.7", "solid": false, "shape": "prism", "points": [[-0.34, 0], [0.34, 0], [0, 0.6]]},
+      {"size": [0.6, 0.42, 0.002], "at": [0.2, 0.14, 0.0365], "material": "#7d4a2a r0.7", "solid": false, "shape": "prism", "points": [[-0.3, 0], [0.3, 0], [0, 0.42]]},
+      {"size": [0.2, 0.002, 0.2], "at": [0.3, 0.58, 0.0355], "material": "#c98a2b r0.7", "solid": false, "shape": "cylinder", "turn": [90, 0, 0]}
+    ]},
+    "side_table": {"merge": true, "boxes": [
+      {"size": [0.48, 0.5, 0.48], "at": [0, 0, 0], "material": "wood", "shape": "lathe", "points": [[0, 0], [0.17, 0], [0.17, 0.015], [0.02, 0.03], [0.02, 0.46], [0.24, 0.47], [0.24, 0.5], [0, 0.5]]}
+    ]}
+  }
+}

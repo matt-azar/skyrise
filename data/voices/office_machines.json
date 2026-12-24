@@ -1,0 +1,18 @@
+{
+  "lines": {
+    "wrong_number": { "voice": "af_nicole", "effect": "phone", "text": "The number you have dialed is not in service. Please hang up, and try to remember who you were calling." },
+    "operator": { "voice": "af_bella", "effect": "phone", "text": "Skyrise operator. All of our operators are you. Please hold." },
+    "front_desk": { "voice": "am_michael", "effect": "phone", "text": "Skyrise front desk. Nobody has signed in today. Nobody has signed out, either. Have a good evening." },
+    "food_court": { "voice": "af_nicole", "effect": "phone", "text": "Level three food court. Your usual is ready." },
+    "records": { "voice": "bm_george", "effect": "phone", "text": "Halvorsen Tate, Records. We have your file. We would rather not read it over the phone." },
+    "clock": { "voice": "af_bella", "effect": "phone", "text": "At the tone, the time will be the same." },
+    "directory": { "voice": "af_bella", "effect": "phone", "text": "Skyrise directory. For the front desk, one hundred. For the food court, one oh three. For the time, three hundred. For the floor between thirty and thirty-one, please stay on the line." },
+    "ivy": { "voice": "af_heart", "effect": "phone", "speed": 0.92, "text": "Hi. It's Ivy. You found the list. I can see your light from here. Don't get up." },
+    "nobody": { "voice": "bm_george", "effect": "phone", "speed": 0.9, "text": "Hello? Hello? No. Nobody there. It was ringing by itself again." },
+    "no_messages": { "voice": "af_bella", "effect": "phone", "text": "You have no new messages." },
+    "mailbox": { "voice": "af_bella", "effect": "phone", "text": "You have three new messages. Message one." },
+    "message_pell": { "voice": "am_michael", "effect": "phone", "text": "Ms. Halvorsen, it's Pell. I'm in the lobby. I took the elevator down and it's, well, it's our floor. I'll try the stairs." },
+    "message_pell_again": { "voice": "am_michael", "effect": "phone", "text": "Pell again. Stairs, same thing. I can see your lamp. I'll just come and knock." },
+    "message_quiet": { "voice": "bf_emma", "effect": "phone", "speed": 0.92, "text": "Marta, it's Marta. If you are hearing this, you've sat down at my desk. That's all right. Leave the lamp on." }
+  }
+}

@@ -2,6 +2,7 @@
 
 [ext_resource type="Material" path="res://art/materials/trim.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/white_gloss.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/office_machines/whiteboard.gd" id="ext_3"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(34, 62)
@@ -22,6 +23,7 @@ add_uv2 = true
 size = Vector3(2.3999999, 0.02, 0.08)
 
 [node name="Whiteboard" type="StaticBody3D" unique_id=1421677533]
+script = ExtResource("ext_3")
 
 [node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.01)
