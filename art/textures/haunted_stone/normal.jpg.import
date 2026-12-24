@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6y200u7dks57"
-path="res://.godot/imported/normal.jpg-6096f16778f3943afcc1f90a0fba3045.ctex"
+path.s3tc="res://.godot/imported/normal.jpg-6096f16778f3943afcc1f90a0fba3045.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_stone/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-6096f16778f3943afcc1f90a0fba3045.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-6096f16778f3943afcc1f90a0fba3045.s3tc.ctex"]
 
 [params]
 

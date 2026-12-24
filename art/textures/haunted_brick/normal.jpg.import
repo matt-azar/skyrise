@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlbxl80qv4wp6"
-path="res://.godot/imported/normal.jpg-20b0fb3a46430a78baf9972e9a166664.ctex"
+path.s3tc="res://.godot/imported/normal.jpg-20b0fb3a46430a78baf9972e9a166664.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_brick/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-20b0fb3a46430a78baf9972e9a166664.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-20b0fb3a46430a78baf9972e9a166664.s3tc.ctex"]
 
 [params]
 

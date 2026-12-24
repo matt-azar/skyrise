@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://26a4x3dg8cdi"
-path="res://.godot/imported/gothic_coffee_table_diff_1k.jpg-d7aa5374173a0e1dbd215d13201852b1.ctex"
+path.s3tc="res://.godot/imported/gothic_coffee_table_diff_1k.jpg-d7aa5374173a0e1dbd215d13201852b1.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/gothic_coffee_table/textures/gothic_coffee_table_diff_1k.jpg"
-dest_files=["res://.godot/imported/gothic_coffee_table_diff_1k.jpg-d7aa5374173a0e1dbd215d13201852b1.ctex"]
+dest_files=["res://.godot/imported/gothic_coffee_table_diff_1k.jpg-d7aa5374173a0e1dbd215d13201852b1.s3tc.ctex"]
 
 [params]
 

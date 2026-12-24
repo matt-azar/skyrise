@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://btts00k30wxf"
-path="res://.godot/imported/arm.jpg-cddd6a3c61f96b48e31d66a4f5ac983b.ctex"
+path.s3tc="res://.godot/imported/arm.jpg-cddd6a3c61f96b48e31d66a4f5ac983b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_cobbles/arm.jpg"
-dest_files=["res://.godot/imported/arm.jpg-cddd6a3c61f96b48e31d66a4f5ac983b.ctex"]
+dest_files=["res://.godot/imported/arm.jpg-cddd6a3c61f96b48e31d66a4f5ac983b.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyqkny15tmt5h"
-path="res://.godot/imported/Chandelier_01_nor_gl_1k.jpg-da6252c6f54a2622345665b4b5f4cb01.ctex"
+path.s3tc="res://.godot/imported/Chandelier_01_nor_gl_1k.jpg-da6252c6f54a2622345665b4b5f4cb01.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/Chandelier_01/textures/Chandelier_01_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/Chandelier_01_nor_gl_1k.jpg-da6252c6f54a2622345665b4b5f4cb01.ctex"]
+dest_files=["res://.godot/imported/Chandelier_01_nor_gl_1k.jpg-da6252c6f54a2622345665b4b5f4cb01.s3tc.ctex"]
 
 [params]
 
