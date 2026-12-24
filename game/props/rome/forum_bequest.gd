@@ -4,7 +4,7 @@ extends Prop
 
 const SHARE := 75
 const PILE := 5
-const BOARD := Vector3(0.38, 0.838, 0.06)
+const BOARD := Vector3(0.3, 0.838, 0.06)
 const CUP := Vector3(0.05, 0.832, -0.2)
 
 var count := 0
@@ -37,7 +37,7 @@ func _ready() -> void:
 	_coins.multimesh = many
 	_coins.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	add_child(_coins)
-	_station = station("Count out one citizen's share", "Hold [Space]  Count      [Q]  Put them back      [Esc]  Stop counting", Vector3(0.5, 0.14, 0.42), BOARD + Vector3(-0.04, 0.05, -0.04), Vector3(0.34, 1.42, 0.36), BOARD + Vector3(-0.05, 0, -0.02))
+	_station = station("Count out one citizen's share", "Hold [Space]  Count      [Q]  Put them back      [Esc]  Stop counting", Vector3(0.5, 0.14, 0.42), BOARD + Vector3(-0.04, 0.05, -0.04), Vector3(0.28, 1.42, 0.36), BOARD + Vector3(-0.05, 0, -0.02))
 	_station.pressed.connect(func(event: InputEvent) -> void:
 		if event.is_action_pressed(&"fire") and _station.is_held():
 			_count()

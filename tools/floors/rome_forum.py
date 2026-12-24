@@ -131,7 +131,7 @@ def bequest():
     return prop([s(1.5, 0.05, 0.62, 0, 0.77, 0, WOOD, r=0.01), *[b(0.05, 0.98, 0.05, x, -0.1, z, DARKWOOD, turn=[t, 0, 0]) for x in (-0.62, 0.62) for z, t in ((0, 32), (0, -32))], b(1.24, 0.04, 0.04, 0, 0.36, 0, DARKWOOD), hit(1.4, 0.77, 0.4, 0, 0, 0),
                  b(0.6, 0.006, 0.66, -0.42, 0.821, 0.01, CANVAS), b(0.6, 0.16, 0.006, -0.42, 0.665, 0.338, CANVAS),
                  # The money: a bronze cup and a counting board
-                 b(0.44, 0.018, 0.3, 0.38, 0.82, 0.06, DARKWOOD, r=0.006), *[b(0.42, 0.004, 0.004, 0.38, 0.838, 0.06 + z, "#c9b27c r0.8") for z in (-0.1, 0, 0.1)],
+                 b(0.44, 0.018, 0.3, 0.3, 0.82, 0.06, DARKWOOD, r=0.006), *[b(0.42, 0.004, 0.004, 0.3, 0.838, 0.06 + z, "#c9b27c r0.8") for z in (-0.1, 0, 0.1)],
                  b(0.09, 0.012, 0.09, 0.05, 0.82, -0.2, "#cfc4a4 r0.8")], script=S + "bequest", merge=True)
 
 
@@ -288,7 +288,7 @@ def place():
     put("bier", mine("bier"), 0, 8.4)
     put("mantle", mine("mantle"), 2.75, 8.5, 180)
     put("bequest", mine("bequest"), -2.85, 8.6, 180)
-    props += [paper("forum_will", -2.43, 8.6, 180, 0.829, "rome_forum/will"), paper("forum_tally", -3.42, 8.42, 172, 0.832, "rome_forum/tally")]
+    props += [paper("forum_will", -2.43, 8.6, 180, 0.829, "rome_forum/will"), paper("forum_tally", -3.485, 8.56, 177, 0.8215, "rome_forum/tally")]
     put("naval_column", mine("naval_column"), 4.9, 13.5)
     put("stall", mine("stall"), 5.15, 6.6, -90)
     props += [paper("forum_handbill", 4.98, 6.78, -100, 0.872, "rome_forum/plebeians"), paper("forum_handbill_lost", 5.12, 7.02, -75, 0.873, "rome_forum/slippers"), paper("forum_handbill_house", 5.2, 7.85, -80, 0.622, "rome_forum/to_let")]
