@@ -2,7 +2,7 @@
   "$schema": "../schema/props.schema.json",
   "props": {
     "mall_toys_shelf": {"merge": true, "script": "res://game/props/mall/east15/stock.gd", "boxes": [
-      {"size": [2, 2.3, 0.03], "at": [0, 0, -0.195], "material": "#1f8a86 r0.4"},
+      {"size": [2, 2.3, 0.03], "at": [0.0015, 0, -0.1965], "material": "#1f8a86 r0.4"},
       {"size": [0.04, 2.36, 0.42], "at": [-0.98, 0, 0], "material": "#f0b040 r0.4", "radius": 0.012},
       {"size": [0.04, 2.36, 0.42], "at": [0.98, 0, 0], "material": "#f0b040 r0.4", "radius": 0.012},
       {"size": [1.92, 0.03, 0.39], "at": [0, 0.1, 0.015], "material": "#f4e3cc r0.5"},
@@ -19,7 +19,7 @@
       {"size": [1.96, 0.14, 0.03], "at": [0, 2.18, 0.195], "material": "#4a2246 r0.5", "radius": 0.01, "solid": false}
     ]},
     "mall_toys_low_shelf": {"merge": true, "script": "res://game/props/mall/east15/stock.gd", "boxes": [
-      {"size": [2, 0.9, 0.03], "at": [0, 0, -0.195], "material": "#1f8a86 r0.4"},
+      {"size": [2, 0.9, 0.03], "at": [0.0015, 0, -0.1965], "material": "#1f8a86 r0.4"},
       {"size": [0.04, 0.96, 0.42], "at": [-0.98, 0, 0], "material": "#f0b040 r0.4", "radius": 0.012},
       {"size": [0.04, 0.96, 0.42], "at": [0.98, 0, 0], "material": "#f0b040 r0.4", "radius": 0.012},
       {"size": [1.92, 0.03, 0.39], "at": [0, 0.1, 0.015], "material": "#f4e3cc r0.5"},
@@ -30,7 +30,7 @@
       {"size": [2.02, 0.03, 0.44], "at": [0, 0.9, 0], "material": "#f4e3cc r0.5"}
     ]},
     "mall_toys_gondola": {"merge": true, "script": "res://game/props/mall/east15/stock.gd", "boxes": [
-      {"size": [2, 1.4, 0.03], "at": [0, 0, 0], "material": "#1f8a86 r0.4"},
+      {"size": [2, 1.4, 0.03], "at": [0.0015, 0, 0], "material": "#1f8a86 r0.4"},
       {"size": [0.04, 1.46, 0.8], "at": [-0.98, 0, 0], "material": "#f0b040 r0.4", "radius": 0.012},
       {"size": [0.04, 1.46, 0.8], "at": [0.98, 0, 0], "material": "#f0b040 r0.4", "radius": 0.012},
       {"size": [1.92, 0.03, 0.78], "at": [0, 0.1, 0], "material": "#f4e3cc r0.5"},
@@ -43,10 +43,10 @@
       {"size": [1.92, 0.045, 0.012], "at": [0, 0.975, -0.395], "material": "#d86c9c r0.4", "solid": false},
       {"size": [1.92, 0.045, 0.012], "at": [0, 0.975, 0.395], "material": "#d86c9c r0.4", "solid": false},
       {"size": [1.92, 0.1, 0.74], "at": [0, 0, 0], "material": "#4a2246 r0.5", "solid": false},
-      {"size": [2, 0.03, 0.3], "at": [0, 1.43, 0], "material": "#4a2246 r0.5"}
+      {"size": [2, 0.03, 0.3], "at": [0.0015, 1.4315, 0], "material": "#4a2246 r0.5"}
     ]},
     "mall_toys_piano": {"merge": true, "script": "res://game/props/mall/east15/floor_piano.gd", "boxes": [
-      {"size": [4.96, 0.02, 1.56], "at": [0, 0, 0], "material": "#1d1f24 r0.5", "solid": false},
+      {"size": [4.96, 0.02, 1.56], "at": [0, 0, -0.0015], "material": "#1d1f24 r0.5", "solid": false},
       {"size": [4.96, 0.03, 0.06], "at": [0, 0, 0.78], "material": "#f0b040 r0.4", "solid": false},
       {"size": [0.06, 0.03, 1.56], "at": [2.48, 0, 0], "material": "#f0b040 r0.4", "solid": false},
       {"size": [0.06, 0.03, 1.56], "at": [-2.48, 0, 0], "material": "#f0b040 r0.4", "solid": false},
@@ -437,7 +437,7 @@
     ]},
     "mall_candy_bins": {"merge": true, "script": "res://game/props/mall/east15/bins.gd", "boxes": [
       {"size": [3.1, 0.56, 0.62], "at": [0, 0, -0.13], "material": "#4a2246 r0.5", "radius": 0.02},
-      {"size": [3.1, 0.1, 0.5], "at": [0, 0, -0.16], "material": "#1d1f24 r0.5", "solid": false},
+      {"size": [3.1, 0.1, 0.5], "at": [-0.0015, 0, -0.16], "material": "#1d1f24 r0.5", "solid": false},
       {"size": [3, 0.02, 0.44], "at": [0, 0.6, -0.06], "material": "#f4e3cc r0.5", "solid": false},
       {"size": [3, 0.36, 0.03], "at": [0, 0.62, -0.26], "material": "#f4e3cc r0.5"},
       {"size": [3, 0.4, 0.42], "at": [0, 0.6, -0.05], "material": "none"},
@@ -480,7 +480,7 @@
     "mall_candy_taffy": {"merge": true, "script": "res://game/props/mall/east15/taffy.gd", "boxes": [
       {"size": [1, 0.84, 0.62], "at": [0, 0, 0], "material": "#f4e3cc r0.5", "radius": 0.03},
       {"size": [1.02, 0.05, 0.64], "at": [0, 0.83, 0], "material": "chrome", "radius": 0.01, "solid": false},
-      {"size": [1, 0.09, 0.63], "at": [0, 0, 0], "material": "#1d1f24 r0.5", "solid": false},
+      {"size": [1, 0.09, 0.63], "at": [0.0015, 0, 0], "material": "#1d1f24 r0.5", "solid": false},
       {"size": [0.62, 0.66, 0.14], "at": [0, 0.86, 0.02], "material": "#d86c9c r0.4", "radius": 0.05},
       {"size": [0.66, 0.05, 0.16], "at": [0, 1.5, 0.02], "material": "#f0b040 r0.4", "radius": 0.02, "solid": false},
       {"size": [0.5, 0.02, 0.34], "at": [0, 0.875, 0.13], "material": "#d8dce4 r0.2 m0.6", "radius": 0.005, "solid": false},
@@ -509,7 +509,7 @@
     "mall_candy_lollipops": {"merge": true, "script": "res://game/props/mall/east15/lollipops.gd", "boxes": [
       {"size": [2.9, 1.62, 0.03], "at": [0, 0.62, 0], "material": "#1f8a86 r0.8", "radius": 0.01},
       {"size": [2.96, 0.05, 0.05], "at": [0, 2.22, 0.01], "material": "#d86c9c r0.4", "radius": 0.01, "solid": false},
-      {"size": [2.96, 0.05, 0.05], "at": [0, 0.6, 0.01], "material": "#d86c9c r0.4", "radius": 0.01, "solid": false},
+      {"size": [2.96, 0.05, 0.05], "at": [0, 0.6, 0.0085], "material": "#d86c9c r0.4", "radius": 0.01, "solid": false},
       {"size": [0.3, 0.42, 0.02], "at": [1.57, 1.12, 0], "material": "#f4e3cc r0.5", "radius": 0.01, "solid": false}
     ]},
     "mall_candy_chocolate": {"script": "res://game/props/mall/east15/chocolate.gd", "boxes": [
@@ -575,8 +575,8 @@
     "mall_candy_jars": {"merge": true, "script": "res://game/props/mall/east15/still.gd", "boxes": [
       {"size": [2.4, 0.03, 0.26], "at": [0, 0, 0], "material": "#f4e3cc r0.5"},
       {"size": [2.4, 0.03, 0.26], "at": [0, 0.5, 0], "material": "#f4e3cc r0.5"},
-      {"size": [2.4, 0.04, 0.02], "at": [0, -0.01, 0.13], "material": "#d86c9c r0.4", "solid": false},
-      {"size": [2.4, 0.04, 0.02], "at": [0, 0.49, 0.13], "material": "#d86c9c r0.4", "solid": false},
+      {"size": [2.4, 0.04, 0.02], "at": [0, -0.0085, 0.13], "material": "#d86c9c r0.4", "solid": false},
+      {"size": [2.4, 0.04, 0.02], "at": [0, 0.4915, 0.13], "material": "#d86c9c r0.4", "solid": false},
       {"size": [0.21, 0.23, 0.21], "at": [-1.02, 0.03, 0], "material": "#d8443c r0.4", "solid": false, "shape": "lathe", "points": [[0, 0], [0.1, 0], [0.105, 0.03], [0.105, 0.2], [0.09, 0.23], [0, 0.23]], "sides": 14},
       {"size": [0.2, 0.1, 0.2], "at": [-1.02, 0.27, 0], "material": "#4a2246 r0.5", "solid": false, "shape": "lathe", "points": [[0.092, 0], [0.1, 0.02], [0.1, 0.05], [0.02, 0.07], [0.02, 0.09], [0, 0.1]], "sides": 14},
       {"size": [0.1, 0.07, 0.004], "at": [-1.02, 0.11, 0.106], "material": "#f4e3cc r0.5", "solid": false},

@@ -3498,6 +3498,209 @@ art/sounds/haunted_table_snap.ogg,Made by tools/audio/haunted_table.py,Made for 
 art/sounds/loop_haunted_table_breath.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
+art/textures/diner/checker.jpg,Checked linoleum drawn for the Comet Diner,Made for Skyrise,Skyrise,Own work
+art/textures/diner/flutes.png,Fluted steel drawn for the Comet Diner,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_yard_beep.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_yard_bell.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_yard_breaker.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_yard_coin.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_yard_dial.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_yard_dog.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_yard_highway.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_yard_hook.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_yard_knob.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_yard_moth.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_yard_pencil.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_yard_sand.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_yard_seesaw.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_yard_slide.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_yard_stars_out.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_yard_swing.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_yard_train.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_yard_band.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_yard_beep.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_yard_inside.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_yard_lot.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_yard_morse.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_yard_neon.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_yard_night.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_yard_rocket.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_yard_round.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_yard_static.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_yard_time.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_yard_whistle.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work
+art/textures/diner_counter/formica.jpg,Boomerang laminate for the diner's counter and tables. Drawn by tools/diner/counter_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/diner_counter/menu.jpg,The Comet Diner's open menu. Drawn by tools/diner/counter_art.py from data/diner/menu.json,Made for Skyrise,Skyrise,Own work
+art/textures/diner_counter/menu_front.jpg,The front of the menu. Drawn by tools/diner/counter_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/diner_counter/labels.png,Labels for bottles and boxes on the diner's counter. Drawn by tools/diner/counter_art.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_bell.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_bike_bell.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_bottle.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_bump.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_coins.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_crackle.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_drop.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_jar.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_laces.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_lid.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_locker.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_plate.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_punch.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_push.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_rattle.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_scale.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_slot.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_tray_down.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_tray_up.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_uncap.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_hop_wash.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_hop_gravel.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_hop_horse.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_hop_roll.ogg,Made by tools/audio/diner_hop.py,Made for Skyrise,Skyrise,Own work
+art/voices/diner_hop/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/models/garage_cars/star57.glb,"The 1957 Corvane Celeste convertible, an invented make, shaped by tools/diner/cars.py",Made for Skyrise,Skyrise,Own work
+art/models/garage_cars/hardtop57.glb,"The 1957 Corvane Celeste hardtop, an invented make, shaped by tools/diner/cars.py",Made for Skyrise,Skyrise,Own work
+art/models/garage_cars/dome48.glb,"The 1948 Marlow Doyenne sedan, an invented make, shaped by tools/diner/cars.py",Made for Skyrise,Skyrise,Own work
+art/models/garage_cars/stepside51.glb,"The 1951 Tolliver Farmhand pickup, an invented make, shaped by tools/diner/cars.py",Made for Skyrise,Skyrise,Own work
+art/models/garage_cars/woodie49.glb,"The 1949 Corvane Homestead wood-sided wagon, an invented make, shaped by tools/diner/cars.py",Made for Skyrise,Skyrise,Own work
+art/textures/diner_cars/,"Dials, radio face, steamed window and glove box papers for the drive-in's cars, drawn by tools/diner/car_art.py",Made for Skyrise,Skyrise,Own work
+art/sounds/diner_cars_top.ogg,Made by tools/audio/diner_cars.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_cars_slow.ogg,Tune written and played by tools/audio/diner_cars.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_cars_fast.ogg,Tune written and played by tools/audio/diner_cars.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_cars_static.ogg,Made by tools/audio/diner_cars.py,Made for Skyrise,Skyrise,Own work
+art/voices/diner_yard/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/sounds/diner_bite.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_click.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_cloth.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_coins.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_crank.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_cream.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_cut.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_ding.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_dip.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_drawer.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_dump.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_fork.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_gum.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_ice.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_key.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_lid.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_match.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_napkin.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_paper.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_pencil.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_plop.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_pour.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_puff.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_pump.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_rattle.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_set.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_shake.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_sit.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_slide.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_spike.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_spin.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_squirt.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_tear.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_counter_till.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_sip.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_counter_mixer.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_counter_pour.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_counter_soda.ogg,Made by tools/audio/diner_counter.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_basket_up.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_bell.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_can.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_china.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_chipper.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_chop.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_cloth.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_dip.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_drip.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_flip.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_gulp.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_latch.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_lay.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_lift.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_milk.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_mop.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_paper.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_pencil.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_plop.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_press.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_punch.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_rack.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_rattle.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_salt.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_scrape.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_shake.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_shut.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_squirt.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_switch.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_ticket.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_tin.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_tip.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_toast_down.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_toast_pop.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_wheel.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_grill_wring.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_grill_cold.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_grill_fan.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_grill_fryer.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_grill_hood.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_grill_mixer.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_grill_sizzle.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_grill_washer.ogg,Made by tools/audio/diner_grill.py,Made for Skyrise,Skyrise,Own work
+art/voices/diner_grill/,"Dot at the pass, recorded by tools/audio/voices.py with the Kokoro voice",https://github.com/thewh1teagle/kokoro-onnx,Skyrise,Own work
+art/textures/diner/grill_labels.png,Labels of invented brands drawn by tools/assets/diner_grill_labels.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_signs_*.ogg,"Clock, stall, towel, coin, comb and fence of the Comet Diner, made by tools/audio/diner_signs.py",Made for Skyrise,Skyrise,Own work
+art/textures/diner_signs/signs.webp,"Painted signs and menus, drawn by tools/diner/signs_art.py",Made for Skyrise,Skyrise,Own work
+art/textures/diner_signs/glow_*.png,"The light of the neon signs, drawn by tools/diner/signs_art.py",Made for Skyrise,Skyrise,Own work
+art/textures/diner_signs/tin_normal.png,"Pressed tin ceiling, drawn by tools/diner/signs_art.py",Made for Skyrise,Skyrise,Own work
+art/textures/diner_signs/tile_*.png,"Pink and black tiles, drawn by tools/diner/signs_art.py",Made for Skyrise,Skyrise,Own work
+art/sounds/diner_juke_saloon.ogg,"Saloon Spitoon, cut like an old record by tools/audio/diner_juke.py",https://freemusicarchive.org/music/John_Bartmann/western-skies/saloon-spitoon/,John Bartmann,CC0 1.0
+art/sounds/diner_juke_gypsy.ogg,"Gypsy Doo Wop, cut like an old record by tools/audio/diner_juke.py",https://freemusicarchive.org/music/John_Bartmann/picnic-on-the-seine-euro-vacation-sounds/gypsy-doo-wop/,John Bartmann,CC0 1.0
+art/sounds/diner_juke_wagon.ogg,"Back on the Wagon, cut like an old record by tools/audio/diner_juke.py",https://freemusicarchive.org/music/John_Bartmann/western-skies/back-on-the-wagon/,John Bartmann,CC0 1.0
+art/sounds/diner_juke_ghost_surf.ogg,"Ghost Surf Rock, cut like an old record by tools/audio/diner_juke.py",https://freemusicarchive.org/music/Loyalty_Freak_Music/WITCHY_BATTY_SPOOKY_HALLOWEEN_IN_SEPTEMBER_/Ghost_Surf_Rock/,Loyalty Freak Music,CC0 1.0
+art/sounds/diner_juke_turkey.ogg,"Turkey in the Straw (traditional, before 1834), cut by tools/audio/diner_juke.py",https://archive.org/details/TurkeyInTheStraw,United States Air Force Band,Public domain (work of the United States federal government; the tune is out of copyright)
+art/sounds/diner_juke_*.ogg,"All other records and sounds of the jukebox, written and played by tools/audio/diner_juke.py on CC0 samples: Meatbass (karoryfer), Virtuosity Drums (Versilian Studios), VCSL (Versilian Studios) and FSBS electric guitar (FreePats)",Made for Skyrise; https://github.com/sfzinstruments and https://github.com/sgossner/VCSL and https://freepats.zenvoid.org,Skyrise,"Own work, from CC0 1.0 samples"
+art/textures/diner_juke/photos.webp,"Five photographs of dances, 1942 and 1943, cropped and toned by tools/assets/diner_juke.py",https://www.loc.gov/item/2017852477/ https://www.loc.gov/item/2017844404/ https://www.loc.gov/item/2017817816/ https://www.loc.gov/item/2017844423/ https://www.loc.gov/item/2017852476/,Farm Security Administration / Office of War Information photographers,Public domain (work of the United States federal government)
+art/textures/diner_juke/sleeves.webp,"Ten picture sleeves, drawn by tools/assets/diner_juke.py",Made for Skyrise,Skyrise,Own work
+art/textures/diner_signs/posters_0.webp#eat,"Eat These Every Day: old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/98518333/,"WPA, about 1941",Public domain: work of the US government (WPA). Library of Congress: no known restrictions on publication
+art/textures/diner_signs/posters_0.webp#elephant,"Visit the Zoo: old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/94502738/,"WPA Federal Art Project, Pennsylvania, about 1937",Public domain: work of the US government (WPA). Library of Congress: no known restrictions on publication
+art/textures/diner_signs/posters_0.webp#grand_canyon,"Grand Canyon National Park: old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/2007676131/,"WPA for the National Park Service, 1938",Public domain: work of the US government (WPA). Library of Congress: no known restrictions on publication
+art/textures/diner_signs/posters_0.webp#heron,"Visit the Zoo: old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/92500639/,"WPA Federal Art Project, Pennsylvania, about 1937",Public domain: work of the US government (WPA). Library of Congress: no known restrictions on publication
+art/textures/diner_signs/posters_0.webp#hippo,"Information. Brookfield Zoo: old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/96501239/,"WPA Federal Art Project, Illinois, about 1938",Public domain: work of the US government (WPA). Library of Congress: no known restrictions on publication
+art/textures/diner_signs/posters_0.webp#lassen,"Lassen Volcanic National Park: old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/2007676132/,"WPA for the National Park Service, 1938",Public domain: work of the US government (WPA). Library of Congress: no known restrictions on publication
+art/textures/diner_signs/posters_1.webp#lunch,"A Good Lunch: old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/98517081/,"WPA school lunch program, about 1940",Public domain: work of the US government (WPA). Library of Congress: no known restrictions on publication
+art/textures/diner_signs/posters_1.webp#milk,"Milk for Warmth: old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/98518820/,"WPA for the Cleveland Division of Health, 1941",Public domain: work of the US government (WPA). Library of Congress: no known restrictions on publication
+art/textures/diner_signs/posters_1.webp#montana,"See America: old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/96503125/,"WPA for the United States Travel Bureau, about 1937",Public domain: work of the US government (WPA). Library of Congress: no known restrictions on publication
+art/textures/diner_signs/posters_1.webp#new_york,"New York. Fly TWA: old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/2011645088/,"Trans World Airlines, painted by David Klein, 1956",Public domain in the US: published there without a copyright notice. Library of Congress: no known restrictions on publication
+art/textures/diner_signs/posters_1.webp#panda,"Brookfield Zoo. By the ""L"": old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/98513301/,"WPA Federal Art Project, Illinois, about 1938",Public domain: work of the US government (WPA). Library of Congress: no known restrictions on publication
+art/textures/diner_signs/posters_1.webp#philadelphia,"Philadelphia. Go by Pennsylvania Railroad: old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/2004665782/,"Pennsylvania Railroad, about 1955",Public domain in the US. Library of Congress: no known restrictions on publication
+art/textures/diner_signs/posters_1.webp#ringling,"Ringling Bros.: old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/2019634226/,"Ringling Brothers circus, 1898",Public domain in the US: copyright expired. Library of Congress: no known restrictions on publication
+art/textures/diner_signs/posters_2.webp#sea_cliff,"Just One Long Step to Sea Cliff, L.I.: old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/98514124/,"WPA Federal Art Project, New York, about 1939",Public domain: work of the US government (WPA). Library of Congress: no known restrictions on publication
+art/textures/diner_signs/posters_2.webp#season,"Season's Best Way to Travel: old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/2004665781/,"Pennsylvania Railroad, about 1955",Public domain in the US. Library of Congress: no known restrictions on publication
+art/textures/diner_signs/posters_2.webp#stop,"Can You Stop?: old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/98510235/,"WPA for the Iowa State Safety Council, about 1938",Public domain: work of the US government (WPA). Library of Congress: no known restrictions on publication
+art/textures/diner_signs/posters_2.webp#yellowstone,"Yellowstone National Park: old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/2007676133/,"WPA for the National Park Service, 1938",Public domain: work of the US government (WPA). Library of Congress: no known restrictions on publication
+art/textures/diner_signs/posters_2.webp#zion,"Zion National Park: old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/2007676134/,"WPA for the National Park Service, 1938",Public domain: work of the US government (WPA). Library of Congress: no known restrictions on publication
+art/textures/diner_signs/posters_2.webp#zoo,"Visit the Zoo. Philadelphia: old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/94502736/,"WPA Federal Art Project, Pennsylvania, about 1937",Public domain: work of the US government (WPA). Library of Congress: no known restrictions on publication
+art/textures/diner_signs/posters_0.webp#thurston,"Thurston, Master Magician. All Out of a Hat: old poster, packed by tools/diner/posters.py",https://www.loc.gov/item/2014636958/,"Strobridge or Otis lithograph, early 1900s",Public domain in the US. Library of Congress: no known restrictions on publication
+art/films/diner_sputnik.ogv,"New Moon (1957), with its own sound, converted by tools/diner/films.py",https://archive.org/details/un-un-v30-r82-s1-2,Universal Newsreel,"Public domain in the US: Universal gave its newsreels to the nation, which put them in the public domain"
+art/films/diner_phantom.ogv,"Phantom from Space: Coming Soon (1953), with its own sound, converted by tools/diner/films.py",https://archive.org/details/PhantomFromSpace-Trailer,W. Lee Wilder,"Public domain in the US (published 1953, trailer for LP2564, not renewed)"
+art/films/diner_destination.ogv,"Destination Earth (1956), the best parts, with its own sound, converted by tools/diner/films.py",https://archive.org/details/Destinat1956,Carl Urbano for John Sutherland,"Public domain in the US (published 1956, not renewed; Prelinger Archives)"
+art/films/diner_balloon.ogv,"Balloon Land (1935), with its own sound, converted by tools/diner/films.py",https://archive.org/details/UBIwerksComiColorCartoonBalloonLand1935,Ub Iwerks,"Public domain in the US (published 1935, not renewed)"
+art/films/diner_duck.ogv,"Duck and Cover (1951), the best parts, with its own sound, converted by tools/diner/films.py",https://archive.org/details/DuckandC1951,Federal Civil Defense Administration,"Public domain in the US (official film of the US Civil Defense Administration, 1951, not renewed), without its song"
+art/films/diner_design.ogv,"Design for Dreaming (1956), the best parts, with its own sound, converted by tools/diner/films.py",https://archive.org/details/Designfo1956,MPO Productions,"Public domain in the US (published 1956, MP7798 not renewed; Prelinger Archives)"
+art/films/diner_killers.ogv,"Killers from Space (1954), the best parts, with its own sound, converted by tools/diner/films.py",https://archive.org/details/KillersFromSpace,W. Lee Wilder,"Public domain in the US (published 1954, LP3543 not renewed)"
+art/sounds/diner_show_hook.ogg,Made by tools/audio/diner_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_show_twang.ogg,Made by tools/audio/diner_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_show_change.ogg,Made by tools/audio/diner_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_show_strike.ogg,Made by tools/audio/diner_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_show_trim.ogg,Made by tools/audio/diner_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/diner_show_slide.ogg,Made by tools/audio/diner_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_show_arc.ogg,Made by tools/audio/diner_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_diner_show_interval.ogg,Made by tools/audio/diner_show.py,Made for Skyrise,Skyrise,Own work
+art/voices/diner_show/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
 art/textures/mall_magic_posters.jpg (vintage poster kellar),"Kellar and his servants, 1894","https://commons.wikimedia.org/wiki/File:Flickr_-_%E2%80%A6trialsanderrors_-_Kellar_and_his_servants,_magician_poster,_ca._1894.jpg",Strobridge Litho. Co.,Public domain
 art/textures/mall_magic_posters.jpg (vintage poster thurston),"Thurston the Great Magician, 1915","https://commons.wikimedia.org/wiki/File:Flickr_-_%E2%80%A6trialsanderrors_-_Thurston_the_great_magician,_the_wonder_show_of_the_universe,_performing_arts_poster,_1915.jpg",Strobridge Litho. Co.,Public domain
 art/textures/mall_magic_posters.jpg (vintage poster alexander),"Alexander, Crystal Seer, 1910","https://commons.wikimedia.org/wiki/File:1910_poster_Alexander,_Crystal_Seer,_Sees_Your_Life_from_the_Cradle_to_the_Grave_-_LCCN2014636876_(cropped).jpg",Unknown artist,Public domain

@@ -15,6 +15,8 @@ const STATIONS: Array[Array] = [
 
 var on := false
 var station := 0
+## The dial. A car of another time has its own.
+var stations: Array[Array] = STATIONS
 
 var _speaker: AudioStreamPlayer3D
 var _needle: MeshInstance3D
@@ -46,7 +48,7 @@ func switch(now: bool) -> void:
 
 
 func tune() -> void:
-	station = (station + 1) % STATIONS.size()
+	station = (station + 1) % stations.size()
 	if not on:
 		on = true
 	Sounds.play(self, "garage_click", Vector3.ZERO, -16.0, 1.4)
@@ -61,8 +63,8 @@ func _show() -> void:
 	if not on:
 		_speaker.stop()
 		return
-	_speaker.stream = Sounds.stream(STATIONS[station][0])
+	_speaker.stream = Sounds.stream(stations[station][0])
 	_speaker.play(fmod(Time.get_ticks_msec() / 1000.0, _speaker.stream.get_length())) # It was on all along.
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player != null and player.global_position.distance_to(global_position) < 3.0:
-		Captions.say(self, STATIONS[station][1])
+		Captions.say(self, stations[station][1])

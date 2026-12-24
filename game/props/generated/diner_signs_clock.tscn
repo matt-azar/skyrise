@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c1fdb465aad1db11195197cb41d5903e as c31c9b0e339dcb4cc7a79fb17ae382e4
+
+[ext_resource type="Script" path="res://game/props/diner/signs_clock.gd" id="ext_1"]
+
+[node name="DinerSignsClock" type="StaticBody3D" unique_id=1068880438]
+script = ExtResource("ext_1")

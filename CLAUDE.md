@@ -37,6 +37,7 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - To replace a grey-box prop with a finished model, give its entry in `data/props.json` a `scene`.
 - After changing a floor or `data/props.json`, run `scripts/bake FLOOR` for each floor affected and commit `lit.tscn`, `light.lmbake` and `light.res`. If a `light.exr` is left over, run `scripts/pack_light`. Until then the game warns and shows that floor without baked light. Changing only a material's color doesn't trigger the warning, but the bounced light will be out of date.
 - Baked light stays in the public repository for good, so bake a floor once its data is finished. A floor whose `light.res` is over about 15 MB should set `"light_detail"` below 1. Where baking leaves black corners on a dark floor, `"faint_light"` in its data adds a little light everywhere.
+- Two boxes of a prop whose surfaces lie in the same plane flicker. Before baking a floor, run `python3 tools/floors/apart.py FLOOR --check`. Without `--check` it moves them a little apart in the JSON. Where a Python layout writes the props, pass `apart=True` to `wprops` instead.
 - Prop shapes in `data/props.json` can be boxes, cylinders or rounded boxes. Give a prop with many small parts `"merge": true` so it draws as one mesh, and `"lods": true` too if its shapes are round or fine, which adds plainer versions for far away. Props made from downloaded models are small scenes in `game/props/`.
 - A floor with many props of its own keeps them in `data/props/<floor>.json`, in the same format as `data/props.json`.
 - Other shapes are `lathe` (spun outline), `sphere`, `tube` (bar along a path) and `prism` (cut-out outline). A lathe is drawn from one side only: its outline must run upward on the outside, or the shape is inside out. A material can also be plain paint written in place, such as `"#a03020 r0.3 m1 g2"`: roughness, metal and glow.
@@ -274,6 +275,13 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `python3 tools/floors/julius_caesar.py` puts the floor together from `tools/floors/rome_<area>.py`, one file for each area. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/rome/`.
 - `Rome.of(node)` holds `memory`, `tell` and `news`, the storm and `when_unseen`. `Rome.play(self, "3.2")` marks a scene as played, and `Rome.speeches("3.2")` gives its words.
 - The painted sky and horizon are shaders, `rome_sky` and `rome_horizon`. Veiled statues are draped by `tools/rome/statues.py`.
+
+## 1957 diner and drive-in
+
+- Level 57, floor `diner`. Read `docs/diner.md` before changing it: it has the look, the plan and who tells what.
+- `python3 tools/floors/diner.py` puts the floor together from `tools/floors/diner_<area>.py`: `shell`, `show` (films and booth), `cars`, `hop` (carhops and snack bar), `grill`, `counter`, `juke`, `signs` and `yard` (with the office and store room). Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/diner/` and start with their area.
+- `Diner.of(node)` holds `memory`, `news`, orders and tips. Food is a `DinerDish`, drawn from its `data`. The menu is `data/diner/menu.json`; after changing it run `tools/diner/counter_art.py` and `signs_art.py`, which draw it.
+- `tools/diner/films.py` cuts the films, `tools/diner/cars.py` builds the cars (models of the garage's `GarageCar`), and `tools/audio/diner_<area>.py` makes the sounds and records.
 
 ## Security cameras
 

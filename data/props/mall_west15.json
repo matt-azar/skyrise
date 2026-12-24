@@ -2,7 +2,7 @@
   "$schema": "../schema/props.schema.json",
   "props": {
     "mall_w15_bed_a": {"merge": true, "boxes": [
-      {"size": [1.2, 0.32, 3], "at": [0, 0, 0], "material": "#b8603a r0.8"},
+      {"size": [1.2, 0.32, 3], "at": [0.0015, 0, 0.0045], "material": "#b8603a r0.8"},
       {"size": [1.22, 0.05, 3.02], "at": [0, 0.24, 0], "material": "brass", "solid": false},
       {"size": [0.07, 3, 3], "at": [-0.6, 0, 0], "material": "#4a2246 r0.55"},
       {"size": [0.09, 0.07, 3.02], "at": [-0.6, 3, 0], "material": "brass", "solid": false},
@@ -13,7 +13,7 @@
       {"size": [0.01, 0.05, 3], "at": [-0.64, 0.95, 0], "material": "#f0b040 r0.4", "solid": false}
     ]},
     "mall_w15_bed_b": {"merge": true, "boxes": [
-      {"size": [1.2, 0.32, 3.4], "at": [0, 0, 0], "material": "#dfe6f2 r0.9"},
+      {"size": [1.2, 0.32, 3.4], "at": [0.0015, 0, 0.0045], "material": "#dfe6f2 r0.9"},
       {"size": [1.22, 0.05, 3.42], "at": [0, 0.24, 0], "material": "brass", "solid": false},
       {"size": [0.07, 3, 3.4], "at": [-0.6, 0, 0], "material": "#4a2246 r0.55"},
       {"size": [0.09, 0.07, 3.42], "at": [-0.6, 3, 0], "material": "brass", "solid": false},
@@ -24,7 +24,7 @@
       {"size": [0.01, 0.05, 3.4], "at": [-0.64, 0.95, 0], "material": "#f0b040 r0.4", "solid": false}
     ]},
     "mall_w15_bed_c": {"merge": true, "boxes": [
-      {"size": [1.2, 0.32, 3], "at": [0, 0, 0], "material": "#ecd09a r0.95"},
+      {"size": [1.2, 0.32, 3], "at": [0.0015, 0, 0.0045], "material": "#ecd09a r0.95"},
       {"size": [1.22, 0.05, 3.02], "at": [0, 0.24, 0], "material": "brass", "solid": false},
       {"size": [0.07, 3, 3], "at": [-0.6, 0, 0], "material": "#4a2246 r0.55"},
       {"size": [0.09, 0.07, 3.02], "at": [-0.6, 3, 0], "material": "brass", "solid": false},
@@ -153,12 +153,12 @@
       {"size": [0.06, 2.3, 1.5], "at": [-1.3, 0, 0], "material": "#f0dcc4 r0.6"},
       {"size": [0.06, 2.3, 1.5], "at": [0, 0, 0], "material": "#f0dcc4 r0.6"},
       {"size": [0.06, 2.3, 1.5], "at": [1.3, 0, 0], "material": "#f0dcc4 r0.6"},
-      {"size": [0.06, 2.3, 1.5], "at": [2.6, 0, 0], "material": "#f0dcc4 r0.6"},
-      {"size": [5.26, 2.3, 0.05], "at": [0, 0, -0.75], "material": "#6a3a62 r0.6"},
+      {"size": [0.06, 2.3, 1.5], "at": [2.6, 0, 0.0045], "material": "#f0dcc4 r0.6"},
+      {"size": [5.26, 2.3, 0.05], "at": [0.0045, 0.0015, -0.75], "material": "#6a3a62 r0.6"},
       {"size": [5.26, 0.05, 0.05], "at": [0, 2.08, 0.72], "material": "brass", "solid": false},
       {"size": [5.32, 0.34, 0.08], "at": [0, 2.3, 0.72], "material": "#4a2246 r0.55", "solid": false},
       {"size": [5.34, 0.03, 0.1], "at": [0, 2.3, 0.72], "material": "brass", "solid": false},
-      {"size": [5.34, 0.03, 0.1], "at": [0, 2.61, 0.72], "material": "brass", "solid": false},
+      {"size": [5.34, 0.03, 0.1], "at": [0, 2.6115, 0.72], "material": "brass", "solid": false},
       {"size": [0.1, 2.6, 0.06], "at": [-2.68, 0, 0.72], "material": "#4a2246 r0.55", "solid": false},
       {"size": [0.1, 2.6, 0.06], "at": [2.6, 0, 0.72], "material": "#4a2246 r0.55", "solid": false},
       {"size": [1, 0.07, 0.36], "at": [-1.95, 0.42, -0.54], "material": "wood"},
@@ -399,7 +399,7 @@
       {"size": [0.06, 0.74, 0.06], "at": [-0.62, 0, 0.42], "material": "brass", "solid": false},
       {"size": [0.06, 0.74, 0.06], "at": [0.62, 0, -0.42], "material": "brass", "solid": false},
       {"size": [0.06, 0.74, 0.06], "at": [0.62, 0, 0.42], "material": "brass", "solid": false},
-      {"size": [1.3, 0.03, 0.9], "at": [0, 0.22, 0], "material": "wood", "solid": false},
+      {"size": [1.3, 0.03, 0.9], "at": [0.0015, 0.22, 0.0045], "material": "wood", "solid": false},
       {"size": [1.3, 0.74, 0.9], "at": [0, 0, 0], "material": "none"},
       {"size": [0.01, 0.01, 0.01], "at": [0, 0.3, 0], "material": "wood", "solid": false}
     ]},
@@ -409,7 +409,7 @@
       {"size": [0.06, 0.74, 0.06], "at": [-0.62, 0, 0.42], "material": "brass", "solid": false},
       {"size": [0.06, 0.74, 0.06], "at": [0.62, 0, -0.42], "material": "brass", "solid": false},
       {"size": [0.06, 0.74, 0.06], "at": [0.62, 0, 0.42], "material": "brass", "solid": false},
-      {"size": [1.3, 0.03, 0.9], "at": [0, 0.22, 0], "material": "wood", "solid": false},
+      {"size": [1.3, 0.03, 0.9], "at": [0.0015, 0.22, 0.0045], "material": "wood", "solid": false},
       {"size": [1.3, 0.74, 0.9], "at": [0, 0, 0], "material": "none"},
       {"size": [0.01, 0.01, 0.01], "at": [0, 0.3, 0], "material": "wood", "solid": false}
     ]},
@@ -430,7 +430,7 @@
       {"size": [0.04, 0.17, 0.04], "at": [0.82, 0.93, -0.18], "material": "#1f8a86 r0.5", "radius": 0.006, "solid": false, "shape": "tube", "points": [[0, 0, 0], [-0.02, 0.17, 0.02]], "sides": 8}
     ]},
     "mall_w15_rolls": {"merge": true, "boxes": [
-      {"size": [2.2, 0.06, 0.3], "at": [0, 0, 0], "material": "#1d1f24 r0.4"},
+      {"size": [2.2, 0.06, 0.3], "at": [0.0015, 0, 0], "material": "#1d1f24 r0.4"},
       {"size": [0.06, 2, 0.06], "at": [-1.07, 0, 0], "material": "wood", "solid": false},
       {"size": [0.06, 2, 0.06], "at": [1.07, 0, 0], "material": "wood", "solid": false},
       {"size": [2.2, 2, 0.25], "at": [0, 0, 0], "material": "none"},
@@ -532,7 +532,7 @@
       {"size": [1.1, 0.6, 0.45], "at": [-0.18, 0, 0], "material": "none"}
     ]},
     "mall_w15_shoe_wall": {"merge": true, "script": "res://game/props/mall/west15/try_on.gd", "models": [{"scene": "res://art/models/mall_west15/wall_shoes_0.glb", "at": [0, 1.55, 0.19]}, {"scene": "res://art/models/mall_west15/wall_shoes_1.glb", "at": [0, 1.98, 0.19]}, {"scene": "res://art/models/mall_west15/wall_shoes_2.glb", "at": [0, 2.41, 0.19]}], "boxes": [
-      {"size": [6.1, 2.95, 0.06], "at": [0, 0, 0.03], "material": "#1f7a78 r0.6"},
+      {"size": [6.1, 2.95, 0.06], "at": [0, 0, 0.027], "material": "#1f7a78 r0.6"},
       {"size": [6.14, 0.08, 0.42], "at": [0, 2.95, 0.2], "material": "#eaa888 r0.6", "solid": false},
       {"size": [6.14, 0.03, 0.02], "at": [0, 2.92, 0.4], "material": "#fff0d8 g2", "solid": false},
       {"size": [6.1, 0.1, 0.4], "at": [0, 0, 0.2], "material": "#1d1f24 r0.4"},
