@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 006c506b02dbf98479c4a948e12fb008 as f19a7ed2a57a3ef50545cb3e3f81e165
+
+[ext_resource type="Script" path="res://game/props/pier/food_fireflies.gd" id="ext_1"]
+
+[node name="PierFoodFireflies" type="StaticBody3D" unique_id=414854053]
+script = ExtResource("ext_1")

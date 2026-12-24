@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/hotel_marble_white/color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/hotel_marble_white/normal.jpg" id="2"]
+
+[resource]
+resource_name = "white_room_bath_marble"
+albedo_color = Color(0.86, 0.9, 0.93, 1)
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_scale = 0.4
+normal_texture = ExtResource("2")
+roughness = 0.24
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 8.0
+uv1_world_triplanar = true

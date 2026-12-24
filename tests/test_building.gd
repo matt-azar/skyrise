@@ -31,7 +31,19 @@ func test_every_stop_is_reachable(part: String) -> void:
 		equal(game.floors.get_child_count(), 1, "floors loaded at once")
 		check(_doorway_is_clear(level), "nobody can leave the elevator on level %d" % level)
 		if level == lowest:
+			_check_baked_light(stop.floor)
 			await _check_reachable(stop)
+
+
+## Baked light finds its meshes by name, so a script that removes or renames one
+## leaves it dark, and Godot warns about it.
+func _check_baked_light(floor_id: String) -> void:
+	var lightmap := game.floors.floor_root.get_parent().get_node_or_null(^"Lightmap") as LightmapGI
+	if lightmap == null or lightmap.light_data == null:
+		return
+	for i: int in lightmap.light_data.get_user_count():
+		var path := lightmap.light_data.get_user_path(i)
+		check(lightmap.has_node(path), "%s: a script took away %s, which has baked light" % [floor_id, path])
 
 
 func _doorway_is_clear(level: int) -> bool:

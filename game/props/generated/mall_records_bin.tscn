@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 76e95f073a996fe2da38018b89b79d72 as 783d66b011f2931fb16bec4cc3086e72
+
+[ext_resource type="Script" path="res://game/props/mall/west16/record_bin.gd" id="ext_1"]
+
+[node name="MallRecordsBin" type="StaticBody3D" unique_id=1913438597]
+script = ExtResource("ext_1")

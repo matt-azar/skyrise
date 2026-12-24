@@ -179,13 +179,13 @@ func test_security_desk_shows_live_cameras() -> void:
 	var program := _os().active.program
 	equal(program.id, "cameras", "first program at the security desk")
 	var cameras: Array[SecurityCamera] = program.get(&"cameras")
-	equal(cameras.size(), 6, "cameras")
+	equal(cameras.size(), 7, "cameras, with the elevator's")
 	var room := {"Front doors": "hall", "Elevators": "hall", "Mail room": "mail_room", "West wing": "west_wing",
-			"East wing": "east_wing", "Service hall": "service_hall"}
+			"East wing": "east_wing", "Service hall": "service_hall", "Elevator car": ""}
 	var picker := ScenePicker.new(game)
 	for camera: SecurityCamera in cameras:
 		equal(picker.room_at(camera.lens().origin), room[camera.feed], "room of the camera called " + camera.feed)
-	equal(_station.find_children("Eye*", "SubViewport", true, false).size(), 6, "views while watching")
+	equal(_station.find_children("Eye*", "SubViewport", true, false).size(), 7, "views while watching")
 	await _click(program.find_child("Camera4", true, false) as Control)
 	equal(program.get(&"chosen"), 3, "the enlarged camera")
 	var before := cameras[3].lens()

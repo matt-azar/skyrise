@@ -1,0 +1,28 @@
+{
+  "lines": {
+    "welcome": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "There you are. Sit anywhere. There is one seat." },
+    "welcome_back": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "Back so soon. I kept your place. Nobody asked for it." },
+    "goodbye": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "Off you go. Mind the step. I do." },
+    "check_1": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "Checklist. Item one, seat. You are in it. Well done." },
+    "check_2": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "Item two, air. There is some." },
+    "check_3": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "Item three, window. Clean on this side." },
+    "check_4": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "Item four, landing. Already done. I missed it too." },
+    "check_5": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "Item five, location. Indoors. I will put down indoors." },
+    "check_6": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "Checklist complete. Nothing happens next. Lovely work." },
+    "hatch_open": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "Hatch open. Outside is level, well lit, and has furniture." },
+    "hatch_shut": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "Hatch shut. Snug." },
+    "flood_on": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "Floodlamps on. It was already quite bright, but now it is our doing." },
+    "air_full": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "That is all the air. I counted it twice." },
+    "air_low": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "Any lower and there is a form. Let us not." },
+    "contact": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "One contact. Very close. Oh, it is us." },
+    "contact_again": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "Still us. We are holding formation beautifully." },
+    "table": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "Somebody is having dinner. I would not interrupt." },
+    "help_1": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "How may I help? Wonderful. I have made a note that you asked." },
+    "help_2": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "Most questions of that kind are answered by the window." },
+    "help_3": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "Home is a long way behind us, unless we turned. I was not told about turning." },
+    "help_4": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "The clock is right. I check it every day against the clock." },
+    "sing": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "Entertainment. There is one tune. I do hope it is a favorite." },
+    "sing_flat": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "The band has gone home. There is a handle, if you want them back." },
+    "wound": { "voice": "bf_lily", "effect": "radio", "speed": 1.12, "text": "Full. The band says thank you. The band is a drawer." }
+  }
+}

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2f49b351362ab7e937e46ff2f46a9493 as e06492bf35ba5ddcb3172a4780654e5e
+
+[ext_resource type="Script" path="res://game/props/mall/video/curtain.gd" id="ext_1"]
+
+[node name="MallVideoCurtain" type="StaticBody3D" unique_id=1337924903]
+script = ExtResource("ext_1")

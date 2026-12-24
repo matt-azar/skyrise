@@ -32,7 +32,8 @@ var _wanted := 0.0
 var _idle := 0.0
 var _leaves: Array[AnimatableBody3D] = []
 var _signs: Array[Label3D] = []
-var _button_labels: Dictionary[int, Label3D] = {}
+var _panel: ElevatorPanel
+var _directory: ElevatorDirectory
 var _motor: AudioStreamPlayer3D
 var _landings: Dictionary[int, Node3D] = {}
 
@@ -41,6 +42,7 @@ func _ready() -> void:
 	_build_cab()
 	_build_doors()
 	_build_controls()
+	_decorate_cab()
 	Blocks.light_from_probes(self)
 	_update_signs(level)
 	_motor = AudioStreamPlayer3D.new()
@@ -201,8 +203,7 @@ func _cancel_ride() -> void:
 
 
 func _light_button(for_level: int, lit: bool) -> void:
-	if _button_labels.has(for_level):
-		_button_labels[for_level].modulate = Color(1.0, 0.72, 0.3) if lit else Color.WHITE
+	_panel.light(for_level, lit)
 
 
 ## Shut doors, a sign and a call button for each storey of the loaded floor.
@@ -229,7 +230,7 @@ func _build_landings() -> void:
 		for side: float in [-1.0, 1.0]:
 			_add_door_panel(landing, Vector3(side * _door_width / 4.0, 0, 1.14))
 		_add_sign(Vector3(0, _door_height + 0.28, 1.42), false, landing)
-		var button := _add_button("▲▼", Vector3(_door_width / 2 + 0.35, 1.1, 1.42), false, landing)
+		var button := _add_button("▲▼", Vector3(_door_width / 2 + 0.35, 1.1, 1.42), landing)
 		button.name = "CallButton"
 		button.prompt = "Call elevator"
 		button.used.connect(func(_by: Player) -> void: call_to(at_level))
@@ -249,7 +250,9 @@ func _show_landings() -> void:
 
 func _update_signs(shown: int) -> void:
 	for sign_label: Label3D in _signs:
-		sign_label.text = Building.stop_at(shown).get("label", str(shown)) if shown > 1 or shown < 0 else "L"
+		sign_label.text = Building.label_of(shown)
+	_panel.show_level(shown)
+	_directory.show_level(shown)
 
 
 func _build_cab() -> void:
@@ -355,43 +358,65 @@ func _build_doors() -> void:
 func _build_controls() -> void:
 	_add_sign(Vector3(0, _door_height + 0.2, CAB_FRONT - 0.01), true)
 	_add_sign(Vector3(0, _door_height + 0.28, 1.42), false)
-	var call_button := _add_button("▲▼", Vector3(_door_width / 2 + 0.35, 1.1, 1.42), false)
+	var call_button := _add_button("▲▼", Vector3(_door_width / 2 + 0.35, 1.1, 1.42))
 	call_button.name = "CallButton"
 	call_button.prompt = "Call elevator"
 	call_button.used.connect(func(_by: Player) -> void: open_doors())
-	# One physical button per stop, lowest at the bottom, in as many columns as
-	# they need. Seen from inside the cab, +X is on the left.
-	var stops := Building.stops()
-	var columns := clampi(ceili(stops.size() / 11.0), 2, 4)
-	var across := 0.17 if columns == 2 else 0.115
-	var up := minf(0.13, 1.35 / ceili(float(stops.size()) / columns))
-	for i: int in stops.size():
-		var stop := stops[i]
-		var at := Vector3(0.845 + ((columns - 1) / 2.0 - i % columns) * across, 1.12 + (i / columns) * up, CAB_FRONT - 0.01)
-		var button := _add_button(stop.label, at, true, self, Vector2(minf(across, 0.15), minf(up, 0.12)))
-		button.name = "Stop%d" % int(stop.level)
-		button.prompt = "%s  %s" % [stop.label, stop.name]
-		button.used.connect(func(_by: Player) -> void: ride_to(int(stop.level)))
-		_button_labels[int(stop.level)] = button.get_node(^"Label")
-	var open_button := _add_button("◀▶", Vector3(0.93, 0.98, CAB_FRONT - 0.01), true)
-	open_button.name = "OpenButton"
-	open_button.prompt = "Open doors"
-	open_button.used.connect(func(_by: Player) -> void: open_doors())
-	var close_button := _add_button("▶◀", Vector3(0.76, 0.98, CAB_FRONT - 0.01), true)
-	close_button.name = "CloseButton"
-	close_button.prompt = "Close doors"
-	close_button.used.connect(func(_by: Player) -> void: close_doors())
+	_panel = ElevatorPanel.new()
+	_panel.name = "Panel"
+	_panel.position.z = CAB_FRONT
+	_panel.rotation.y = PI
+	_panel.may_type = func() -> bool:
+		return destination == 0 and player.station == null and not player.frozen and passenger_in_cab() \
+				and not Captions.is_asking(self)
+	add_child(_panel)
+	_panel.chosen.connect(ride_to)
+	_panel.doors_wanted.connect(func(open: bool) -> void: open_doors() if open else close_doors())
 
 
-func _add_button(text: String, at: Vector3, inside: bool, parent: Node3D = self, reach := Vector2(0.15, 0.12)) -> Interactable:
+## What hangs on the cab's walls: a picture, a relief, the directory and a camera.
+func _decorate_cab() -> void:
+	_directory = ElevatorDirectory.new()
+	_directory.name = "Directory"
+	_directory.position = Vector3(1.079, 1.73, -0.03)
+	_directory.rotation.y = -PI / 2.0
+	add_child(_directory)
+	var relief := (load("res://game/props/artwork/elevator_relief.gd") as GDScript).new() as Node3D
+	relief.name = "Relief"
+	relief.position = Vector3(-1.079, 1.73, -0.03)
+	relief.rotation.y = PI / 2.0
+	add_child(relief)
+	var picture := FramedPicture.new()
+	picture.name = "Picture"
+	# One of the painter's hours, whichever comes next on the computer's clock.
+	var hour := int(Time.get_time_dict_from_system().hour)
+	for next: int in [6, 9, 12, 15, 18, 24]:
+		if hour < next:
+			picture.picture = "hour_%02d" % next
+			break
+	picture.width = 1.02
+	picture.frame = "brass"
+	picture.room = 1.5
+	picture.position = Vector3(0, 1.74, -0.979)
+	add_child(picture)
+	var camera := (load("res://game/props/security_camera.tscn") as PackedScene).instantiate() as SecurityCamera
+	camera.name = "Camera"
+	camera.feed = "Elevator car"
+	camera.order = 90
+	camera.tilt = 34.0
+	camera.field = 82.0
+	camera.position = Vector3(0.86, 2.2, -0.99)
+	camera.rotation.y = -0.5
+	add_child(camera)
+
+
+func _add_button(text: String, at: Vector3, parent: Node3D = self) -> Interactable:
 	var button := Interactable.new()
 	button.position = at
-	if inside:
-		button.rotation.y = PI
 	parent.add_child(button)
 	button.used.connect(func(_by: Player) -> void: Sounds.play(button, "button", Vector3.ZERO, -14.0))
 	Blocks.add_mesh(button, "Plate", Blocks.box_mesh(Vector3(0.1, 0.1, 0.02), "metal_dark"), Vector3.ZERO)
-	Blocks.add_shape(button, "Shape", Vector3(reach.x, reach.y, 0.05), Vector3.ZERO)
+	Blocks.add_shape(button, "Shape", Vector3(0.15, 0.12, 0.05), Vector3.ZERO)
 	var label := _label(text, 40)
 	label.name = "Label"
 	label.position.z = 0.012

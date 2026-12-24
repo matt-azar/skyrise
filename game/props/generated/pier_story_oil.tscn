@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ddea7944e5ab40e5c470c1fe41effb9d as aa18c8eaa7e894a5bc9956300d692f03
+
+[ext_resource type="Script" path="res://game/props/pier/story_oil.gd" id="ext_1"]
+
+[node name="PierStoryOil" type="StaticBody3D" unique_id=2081552841]
+script = ExtResource("ext_1")

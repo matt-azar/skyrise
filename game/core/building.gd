@@ -23,6 +23,13 @@ static func read_json(path: String) -> Dictionary:
 	return json.data
 
 
+## Floors that changed place: each has the floor's old name, from, to and now.
+static func moved() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	result.assign(data().get("moved", []))
+	return result
+
+
 ## Elevator stops, lowest first. Each has level, label, floor and name.
 static func stops() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
@@ -41,6 +48,13 @@ static func stop_at(level: int) -> Dictionary:
 		if int(stop.level) == level:
 			return stop
 	return {}
+
+
+## What signs call a level: L, 12 or B3.
+static func label_of(level: int) -> String:
+	if level < 0:
+		return "B%d" % -level
+	return str(level) if level > 1 else "L"
 
 
 ## The level of the lowest storey of the floor that a level belongs to.
@@ -103,6 +117,10 @@ static func bake_key(floor_id: String) -> String:
 	for file: String in ["generated.tscn", "floor.tscn"]:
 		text += without_stamp(FileAccess.get_file_as_string("res://floors/%s/%s" % [floor_id, file]))
 	var scenes := RegEx.create_from_string("type=\"PackedScene\".* path=\"(res://game/[^\"]+)\"")
+	# The same as one long text's md5_text(), without the long text.
+	var sum := HashingContext.new()
+	sum.start(HashingContext.HASH_MD5)
+	sum.update(text.to_utf8_buffer())
 	for found: RegExMatch in scenes.search_all(text):
-		text += without_stamp(FileAccess.get_file_as_string(found.get_string(1)))
-	return text.md5_text()
+		sum.update(without_stamp(FileAccess.get_file_as_string(found.get_string(1))).to_utf8_buffer())
+	return sum.finish().hex_encode()

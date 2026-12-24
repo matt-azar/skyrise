@@ -14,7 +14,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 2 | Corporate office | SkyOS computers, a working kitchen, phones, copier, whiteboard, slides |
 | 3 | Arcade | Five original games with saved high scores, six public domain ones |
 | 4 | Movie theater | Projector and six public domain films, cutting room, foley room, player piano, photo booth, coat check. Upstairs: balcony, feature film, stop-motion stage, museum of moving pictures, manager's office |
-| 5 | Food court | Order from four stalls or cook it yourself, photo booth, rocket ride, a party nobody came to |
+| 5 | Perpetua Galleria (four stories) | A food court around a fountain, and sixteen shops and rooms above it on escalators: nine holes of space golf, records, toys, tapes, magic, clocks, books and more |
 | 6 | Penthouse (two stories and a terrace) | Grand piano, telescope, record player, cooking and dinner, billiards, a safe, a dollhouse of the floor, painting, a bath |
 | 7 | Natural history museum (two stories) | Audio guide, seven dioramas, fossil preparation, a skeleton to complete, microscope, great globe and star show |
 | 8 | Aquarium (two stories) | Diving bell, feeding and lighting eight tanks, touch pool, hydrophones, jellyfish that play notes, scraping Exhibit 9 clear, spotter's card |
@@ -23,6 +23,8 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 11 | Greenhouse, three storeys | Planting that grows between visits, bells, tea, a microscope, a sand garden, night at a switch |
 | 12 | Grand hotel, The Evenholm (four stories) | Check in, keys, room service cooked and delivered, a switchboard shift, chess, cocktails, blackjack and roulette, a waltz, thirteen guests' rooms |
 | 13 | TV studio, two storeys | Read the news, work cameras, switch the show, light the set, win a quiz, puppets, sound effects, tapes, a satellite dish |
+| 14 | Amusement park, Cloud Pier (four stories) | Drive the bumper cars, ride a wooden coaster, a wheel, a carousel, airships, teacups, a slide and a boat to the moon, eleven games for prize tickets, a fun house, snacks to make |
+| 15 | Suite for One | A dinner, a bed and a bath that each belong to a later age, a stranded capsule, and the gallery, office, stores and failed attempts of whoever built it |
 | Later | Auditorium | Lighting desk, microphone, slides |
 | Later | Mechanical floor | Breakers |
 
@@ -44,6 +46,7 @@ Each floor has one look, and new things on it keep to that.
 |---|---|
 | Lobby | A grand 1970s corporate lobby: grey stone, travertine, walnut, brass and cognac leather, with deep green as the accent |
 | Corporate office | Halvorsen Tate, a comfortable firm in decline: navy carpet, warm white walls, walnut slats, black leather, with amber as the accent |
+| Suite for One | An eighteenth-century bedroom from memory: a floor of light, pale green walls, white and gilt, one black slab. Behind the walls, charcoal, raw plaster and work lamps |
 
 ## How it fits together
 
@@ -69,11 +72,15 @@ Each floor has one look, and new things on it keep to that.
 
 **The Eleventh Frame.** Levels 8 and 9 are one floor: six lanes and a billiard hall below, and a lounge on a balcony over the lanes. The balls and pins are real physics, stepped 240 times a second only while a ball rolls, and pool and shuffleboard share their own simulation in `table_sim.gd`. The score sheets are penciled in by nobody. IVY bowled on lane four every Tuesday and always stopped after nine frames. Lane six sends back a ball nobody threw. The owner, Mr. Pell, the counter's Dot, Sal at the bar and Walt in the workshop left the notes.
 
+**Cloud Pier.** Levels 35 to 38 are a seaside amusement pier that closed for the winter in 1961. The paint has peeled and the iron has rusted, but every ride still works. Four wells through all the storeys hold the coaster, the carousel, the wheel and the slide. `Pier` keeps the ride card, the prize tickets and what each area remembers, and a `PierSeat` carries the rider's eyes along in the car. The look, story and plan are in [amusement_park.md](amusement_park.md).
+
 **The TV studio.** Levels 45 and 46 are Vesper Television, Channel 45, whose slogan is "Stay with us." Two studios open through both storeys, with the control room and a lighting catwalk above. Its live feeds share one wiring, `TvNet`, so what the player films, lights and switches is what every set shows. Every clock reads 5:59, a minute before Evening Edition. Cameras and mirrors never show the player, and Ivy is a very good quiz contestant.
 
 **The penthouse.** Levels 80 and 81 are the home of A. Voss, left as it was on the last good night of 1931: walnut, brass, green velvet and warm lamps, around a two-story salon with a stair. Voss counted the city's lit windows every night, from 4,112 down to "1. It is ours." Ivy was expected on Thursday, and every clock stopped at 9:40. The model room is behind a bookcase in the library.
 
 **The radio station.** Halflight 108.3 (level 52) sits just past the end of the dial: walnut, burnt orange, cream and teal, about 1975. `RadioAir` is the station's one signal, with five channels, a desk, a carrier and a monitor in every room, so a record, a caller, a radio play or a theremin all go out the same way. The host, Del Marrow, is only ever a recorded voice, and fills any silence longer than 50 seconds. IVY turns up in the logs and requests, and line 4 was never connected.
+
+**The Suite for One.** Level 21 is a room that something built to keep one person comfortable, from things it had seen through windows. `WhiteRoom` holds the visitor's age, which moves on through four ages when the player sleeps, and only while nobody is looking at what changes. At the last one a slab stands at the foot of the bed, and touching it begins the visit again. The mirrors run one age ahead. The gallery behind the largest one has a dial for the age, and past the stores are the makers' three earlier attempts. It is an homage in our own words, props and sounds, and nothing in it comes from a film.
 
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 

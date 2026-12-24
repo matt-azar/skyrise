@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e981749c519fea3c604abca998ce547e as a801b2b237c0e7da8afc7e26167d68a7
+
+[ext_resource type="Script" path="res://game/props/mall/video/salon/style_book.gd" id="ext_1"]
+
+[node name="MallSalonBook" type="StaticBody3D" unique_id=507750498]
+script = ExtResource("ext_1")

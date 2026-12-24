@@ -11,6 +11,7 @@
     "height": { "type": "number", "minimum": 2.3, "description": "Default ceiling and wall height." },
     "underground": { "type": "boolean", "description": "Reaches past the tower's outside walls, which only a basement can." },
     "walls_hide": { "type": "boolean", "description": "Skip drawing what is behind walls. For a floor of busy rooms. Always on with several storeys." },
+    "light_detail": { "type": "number", "minimum": 0.2, "maximum": 1, "description": "How fine the baked light is. Below 1 for a floor of many storeys, whose light would take too much memory." },
     "baseboard": { "$ref": "#/$defs/material", "description": "Runs a baseboard of this material along every wall." },
     "rooms": {
       "type": "array",

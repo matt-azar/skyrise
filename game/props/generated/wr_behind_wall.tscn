@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 164d03dedf551a63ea90b42278c0425d as 93d349265823877423b5e6a7edc081d7
+
+[ext_resource type="Script" path="res://game/props/white_room/behind_wall.gd" id="ext_1"]
+
+[node name="WrBehindWall" type="StaticBody3D" unique_id=444159159]
+script = ExtResource("ext_1")

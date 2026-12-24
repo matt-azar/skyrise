@@ -1,0 +1,16 @@
+{
+  "lines": {
+    "step_up": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Step right up. Or step sort of up. Whatever the knees allow." },
+    "winner": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Every player wins a prize. That is what the sign says, and I painted the sign." },
+    "bottles": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Three balls, six bottles. Your grandmother could do it. Mine did, and we are still short a bear." },
+    "balloons": { "voice": "am_puck", "effect": "speaker", "speed": 0.93, "text": "The balloons are fresh this week. It has been a long week." },
+    "ducks": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Shoot a duck, folks. They get back up. I wish I knew how they do it." },
+    "rings": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "The rings do fit the bottles. I have seen it with this very eye." },
+    "bear": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Win the lady a bear. Win the bear a lady. We are not fussy at this hour." },
+    "straight": { "voice": "am_puck", "effect": "speaker", "speed": 0.93, "text": "All the rifles shoot straight. It is the straight that wanders." },
+    "striker": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "High striker, one deck down. It is all in the timing. So is everything." },
+    "supper": { "voice": "am_puck", "effect": "speaker", "speed": 0.9, "text": "This is a recording. I am at supper. Play fair." },
+    "won_bell": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "We have a winner. Somebody tell the winner." },
+    "won_again": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Look at that. A steady hand. You do not see many of those up here." }
+  }
+}

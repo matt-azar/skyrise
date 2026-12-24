@@ -1,0 +1,44 @@
+{
+  "lines": {
+    "tickets": {
+      "voice": "af_nicole",
+      "effect": "phone",
+      "text": "Cloud Pier, tickets. We're closed for the winter. We open again in the spring. If you're already inside, please stay where you are, and I'll count again."
+    },
+    "tickets_2": {
+      "voice": "af_nicole",
+      "effect": "phone",
+      "text": "Two thousand, two hundred and twelve. Two thousand, two hundred and thirteen. Would you hold? I've lost my place."
+    },
+    "lost": {
+      "voice": "bf_emma",
+      "effect": "phone",
+      "text": "Lost children. No, dear, nobody's reported you missing. Would you like me to write you down anyway?"
+    },
+    "lost_2": {
+      "voice": "bf_emma",
+      "effect": "phone",
+      "text": "Lost children. She's just stepped out. She always just stepped out. Try her again at closing."
+    },
+    "workshop": {
+      "voice": "am_michael",
+      "effect": "phone",
+      "text": "Workshop. If it's squealing, it wants oil. If it's humming, leave it be. If it's laughing, that's not one of mine."
+    },
+    "workshop_2": {
+      "voice": "am_michael",
+      "effect": "phone",
+      "text": "Workshop. I'm up a ladder. Put it down gently, will you? The bell sets the bulbs off."
+    },
+    "office": {
+      "voice": "bm_george",
+      "effect": "phone",
+      "text": "Marchbanks. Sixty floors, I tell you. Sixty! Who is this? This is my telephone."
+    },
+    "office_2": {
+      "voice": "bm_george",
+      "effect": "phone",
+      "text": "Marchbanks. Has it stopped raining in there?"
+    }
+  }
+}

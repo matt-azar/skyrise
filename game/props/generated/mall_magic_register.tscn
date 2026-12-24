@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 90013c37b6d5214a238aaa63d6c5d6f3 as eff26b790effc4a33571af34963bb8e9
+
+[ext_resource type="Script" path="res://game/props/mall/magic/register.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.44, 0.4, 0.42)
+
+[node name="MallMagicRegister" type="StaticBody3D" unique_id=233670464]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("box_1")

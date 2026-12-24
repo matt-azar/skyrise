@@ -1,0 +1,21 @@
+[gd_scene format=3]
+; built from d1916180911f453dca6f0ef10697a654 as 6a169478582c1ab848661b4aec044bc3
+
+[ext_resource type="Script" path="res://game/props/mall/beds/decor.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(4, 0.32, 0.7)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.8, 1.9, 0.56)
+
+[node name="MallBedsDecor" type="StaticBody3D" unique_id=832909413]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0.16, -7.93)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 1.25, -7.95)
+shape = SubResource("box_2")
