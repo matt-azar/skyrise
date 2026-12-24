@@ -27,7 +27,7 @@ def tall(*walls):
 
 
 rooms = [
-    room("lobby", [-8, 1.3, 8, 15], "terrazzo", "gym_ceiling"),
+    room("lobby", [-8, 1.3, 8, 15], "gym_terrazzo", "gym_ceiling"),
     room("locker_room", [-20, 3, -8, 15], "gym_deck_tile", "gym_ceiling"),
     room("baths", [-20, -15, -8, 3], "gym_deck_tile", "gym_ceiling"),
     room("boxing_room", [-8, -15, 0.5, -5], "gym_rubber", "gym_ceiling"),

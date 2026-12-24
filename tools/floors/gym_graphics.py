@@ -252,7 +252,7 @@ w.done()
 KINDS["gym_graphics_court_badge"] = prop([{**cut([(x, y) for x, y in shape], color, 0.003, 0.004 + i * 0.0004, True)} for i, (color, shape) in enumerate(fig.moved(fig.badge(), 0, 2, 1.6))], merge=True)
 for piece in KINDS["gym_graphics_court_badge"]["boxes"]: # Drawn 2 m up so every height is above 0, then moved back.
     piece["at"][2] = rn(piece["at"][2] + 2)
-PROPS += up(1, P("graphics_court_badge", "gym_graphics_court_badge", -13.3, 0, 90))
+PROPS += up(1, P("graphics_court_badge", "gym_graphics_court_badge", -13.3, 0, 90, 0.006))
 KINDS["gym_graphics_badge"] = prop([cut(shape, color, 0.03, 0.03 + i * 0.0015) for i, (color, shape) in enumerate(fig.moved(fig.badge(), 0, 1.1, 1.1))], merge=True)
 PROPS.append(P("graphics_badge", "gym_graphics_badge", 0, 9.6, 180, 1.47)) # On the screen wall behind the front desk.
 KINDS["gym_graphics_pool_badge"] = prop(script="gym/graphics_mosaic")
@@ -356,7 +356,7 @@ photo(1, "rowers", "rowers", 7.9, 1.73, 270, 1.65)
 look(1, "climb", "climb", -9.4, -14.85, 0, 1.65)
 look(1, "gala", "gala", -9.4, 14.85, 180, 1.65)
 look(1, "falling", "falling", -7.9, -13.3, 90, 1.65)
-photo(1, "falling_class", "falling_class", -7.9, -14.2, 90, 1.65)
+photo(1, "falling_class", "falling_class", -10.25, -14.85, 0, 1.65)
 look(1, "rings", "rings", 7.9, -12.4, 270, 1.75)
 
 wprops("gym_graphics", KINDS)
@@ -370,6 +370,6 @@ VIEWS = [
     seen("lobby_out", 18, 0, 1.9, 180, -14), seen("lobby_back", 18, 0.6, 9.0, 0, 2), seen("lobby_west", 18, -1.6, 9.2, 62, 2), seen("lobby_east", 18, 1.5, 8.0, -52, 0), seen("badge", 18, 0, 4.5, 180, 2),
     seen("training_back", 19, 0.5, 9.0, 0, 2), seen("training_west", 19, -2.0, 6.5, 60), seen("training_east", 19, 1.5, 6.5, -60), seen("cardio", 20, 0.3, 9.0, 0, 2), seen("runners", 20, -3.6, 4.6, 12, 6),
     seen("court", 19, -18.4, 0.5, -95, 16), seen("court_badge", 19, -8.9, 0, 90, -24), seen("court_track", 20, -19.0, -4.0, -100, -4), seen("pool", 19, 19.2, -2.0, 86, 12), seen("pool_floor", 19, 10.0, 9.0, -60, -25),
-    seen("boxing", 18, -3.6, -8.3, 90, -4), seen("studio", 18, 3.0, -8.5, -120, 0), seen("figures", 18, -12.0, 8.4, 180, -4), seen("gallery", 18, 9.5, 2.0, 18), seen("gallery_prints", 18, 9.9, -2.0, 90, 0), seen("hall", 19, 5.6, -11.5, 100, 28), seen("hall_east", 19, -5.6, -11.5, -100, 28), seen("court_south", 19, -14.5, 6.0, 165, 0), seen("team", 19, -9.05, -2.9, -90, -3, 1.65), seen("lockers", 18, -11.0, 6.0, -40),
+    seen("boxing", 18, -3.6, -8.3, 90, -4), seen("studio", 18, 3.0, -8.5, -120, 0), seen("gallery", 18, 9.5, 2.0, 18), seen("gallery_prints", 18, 9.9, -2.0, 90, 0), seen("hall", 19, 5.6, -11.5, 100, 28), seen("hall_east", 19, -5.6, -11.5, -100, 28), seen("court_south", 19, -14.5, 6.0, 165, 0), seen("team", 19, -9.05, -2.9, -90, -3, 1.65), seen("lockers", 18, -11.0, 6.0, -40),
     seen("poster", 19, -9.2, 0.4, -90, 0), seen("signs", 19, -4.5, 3.9, 90, 5),
 ]

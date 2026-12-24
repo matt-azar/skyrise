@@ -37,7 +37,7 @@ func turn() -> void:
 
 
 func _read() -> void:
-	var lights := GymRingLights.of(self)
+	var lights: GymRingLights = GymRingLights.of(self)
 	if lights == null:
 		return
 	for i: int in LEVELS.size():

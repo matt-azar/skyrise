@@ -181,7 +181,7 @@ func _get_up() -> void:
 	_breath_goal = 0.0
 	_cover.visible = false
 	_voice.quiet()
-	var lights := GymRingLights.of(self)
+	var lights: GymRingLights = GymRingLights.of(self)
 	if lights != null:
 		lights.breathe(1.0)
 

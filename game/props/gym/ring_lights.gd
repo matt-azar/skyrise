@@ -25,8 +25,8 @@ var _glass: StandardMaterial3D
 
 
 ## The lamps of the floor `from` is on, or null.
-static func of(from: Node) -> GymRingLights:
-	return from.get_tree().get_first_node_in_group(GROUP) as GymRingLights
+static func of(from: Node) -> Node: # Naming this class here makes Godot leak scripts at exit.
+	return from.get_tree().get_first_node_in_group(GROUP)
 
 
 func _ready() -> void:

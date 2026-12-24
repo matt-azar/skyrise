@@ -52,7 +52,6 @@ def markings():
     q = [stripe(-HALF, s * END, HALF, s * END) for s in (-1, 1)] + [stripe(s * HALF, -END, s * HALF, END) for s in (-1, 1)]
     q.append(stripe(-HALF, 0, HALF, 0))
     q += [disc(0, 0, 1.8, PAINT, MAPLE_PAINT), band(0, 0, 1.8, 0.05, 0, 180, LINE, WHITE_PAINT), band(0, 0, 1.8, 0.05, 180, 360, LINE, WHITE_PAINT)]
-    q += [disc(0, 0, 1.12, LINE + 0.002, WHITE_PAINT), disc(0, 0, 1.02, LINE + 0.004, INK)]
     for s in (-1, 1):
         q.append(b(KEY * 2, 0.004, END - LINE_Z, 0, PAINT - 0.004, s * (END + LINE_Z) / 2, MAPLE_PAINT))
         q += [stripe(-KEY, s * LINE_Z, KEY, s * LINE_Z)] + [stripe(x, s * LINE_Z, x, s * END) for x in (-KEY, KEY)]
@@ -73,7 +72,7 @@ def markings():
     return q
 
 
-add("markings", markings(), script="gym/court_badge")
+add("markings", markings(), script="gym/court_hall")
 
 # Baskets. The origin is on the floor under the edge of the track; +Z is into the court.
 frame = []
