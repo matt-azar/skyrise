@@ -4,6 +4,8 @@
   tools/mall/east16_art.py    Writes art/textures/mall_east16/*.webp and data/mall_east16_sheets.json
 
 Each sheet is 1024 square. The JSON file says where each picture is, as [left, top, width, height] from 0 to 1.
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import json, math, random
 from pathlib import Path
