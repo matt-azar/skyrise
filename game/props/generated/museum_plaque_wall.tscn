@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/museum/plaque.gd" id="ext_1"]
+
+[node name="MuseumPlaqueWall" type="StaticBody3D" unique_id=1314719368]
+script = ExtResource("ext_1")

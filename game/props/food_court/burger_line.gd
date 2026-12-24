@@ -22,7 +22,7 @@ func _ready() -> void:
 	_stack = pivot(Vector3(0, 0.925, 0.12))
 	var paper := pivot(Vector3(0, 1.34, -0.2))
 	box(Vector3(0.24, 0.36, 0.002), Vector3.ZERO, "#f6f2e4 r0.9", paper)
-	_ticket = words("", 0.024, Vector3(0, 0, 0.004), Color("26241f"), "typed", paper)
+	_ticket = words("", 0.03, Vector3(0, 0, 0.004), Color("26241f"), "typed", paper)
 	_bar = box(Vector3(0.22, 0.008, 0.004), Vector3(0, 0.186, 0.002), "#c02828 r0.5", paper)
 	for i: int in PARTS.size():
 		var at := Vector3((i - 3.5) * 0.17, 0.94, -0.1)
@@ -31,6 +31,8 @@ func _ready() -> void:
 			layer.position = at + Vector3(0.003 * j, j * HEIGHTS[PARTS[i]], 0)
 			layer.rotation.y = j
 			add_child(layer)
+			for mesh: Node in layer.find_children("*", "GeometryInstance3D", true, false):
+				(mesh as GeometryInstance3D).visibility_range_end = SMALL_REACH
 		words(str(i + 1), 0.03, Vector3(at.x, 0.93, -0.02), Color("2a2a2e"), "bold").rotation.x = -PI / 2.0
 	Blocks.light_from_probes(self)
 	_sizzle = loop("loop_sizzle", Vector3(1.2, 0.95, 0), -22.0, 8.0)

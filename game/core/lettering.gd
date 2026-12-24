@@ -3,10 +3,14 @@ class_name Lettering
 
 const FOLDER := "res://art/fonts/"
 
+static var _fonts: Dictionary[String, Font] = {} # Kept, or text drawn by hand turns into blocks.
+
 
 static func font(id: String) -> Font:
-	var path := FOLDER + id + ".ttf"
-	return load(path) as Font if ResourceLoader.exists(path) else ThemeDB.fallback_font
+	if not _fonts.has(id):
+		var path := FOLDER + id + ".ttf"
+		_fonts[id] = load(path) as Font if ResourceLoader.exists(path) else ThemeDB.fallback_font
+	return _fonts[id]
 
 
 static func apply(label: Control, id: String, size: int, color: Color) -> void:

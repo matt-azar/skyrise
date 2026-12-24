@@ -1,0 +1,717 @@
+{
+  "mammoth": {
+    "name": "mammoth plaque",
+    "style": "plaque",
+    "size": [
+      0.38,
+      0.26
+    ],
+    "pages": [
+      [
+        {
+          "title": "Woolly Mammoth"
+        },
+        {
+          "small": "Mammuthus primigenius"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "A grazer of cold, dry grassland. The last small herd lived on Wrangel Island until about 4,000 years ago, when the pyramids at Giza were already old."
+        },
+        {
+          "small": "Skeleton. 3.4 meters tall, 5.1 meters long."
+        }
+      ]
+    ]
+  },
+  "timeline": {
+    "name": "timeline plaque",
+    "style": "plaque",
+    "size": [
+      0.36,
+      0.26
+    ],
+    "pages": [
+      [
+        {
+          "title": "The Line"
+        },
+        {
+          "small": "Everything that was here, in order"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Each brass mark is one age of the Earth. Stand on a mark, or use the levers on the dial, and the hall will turn to it. The marks are evenly spaced. The ages were not."
+        },
+        {
+          "small": "Laid by the museum, 1931."
+        }
+      ]
+    ]
+  },
+  "tracks": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "title": "A Walk on the Beach"
+        },
+        {
+          "small": "Climactichnites, Cambrian, 510 million years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "The track of a soft, slug-like animal, crossing wet sand before any animal had legs to stand on."
+        },
+        {
+          "small": "Cast."
+        }
+      ]
+    ]
+  },
+  "trilobite": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "title": "Trilobite"
+        },
+        {
+          "small": "Psychopyge elegans, Devonian, 400 million years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "From the old seabed of Morocco. Nobody has settled what the long snout was for."
+        },
+        {
+          "small": "In its original rock."
+        }
+      ]
+    ]
+  },
+  "neo": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "title": "Mind Your Fingers"
+        },
+        {
+          "small": "Neopteroplax, Carboniferous, 305 million years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "A swamp hunter from Ohio, built like a crocodile and related to none. It could grip hard. It could not chew."
+        },
+        {
+          "small": "Skull and lower jaw. Pull the lever."
+        }
+      ]
+    ]
+  },
+  "diplocaulus": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "title": "Boomerang Head"
+        },
+        {
+          "small": "Diplocaulus magnicornis, Permian, 280 million years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "A salamander-like swimmer from Texas. The wide skull may have worked as a wing in running water."
+        },
+        {
+          "small": "Skull. Part of one side was never found."
+        }
+      ]
+    ]
+  },
+  "diademodon": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "title": "Nearly a Mammal"
+        },
+        {
+          "small": "Diademodon tetragonus, Triassic, 245 million years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "From South Africa. It had different teeth for different work, as you do, and may have had whiskers."
+        },
+        {
+          "small": "Skull."
+        }
+      ]
+    ]
+  },
+  "archaeopteryx": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "title": "First Feathers"
+        },
+        {
+          "small": "Archaeopteryx siemensii, Jurassic, 150 million years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Wings and feathers, but also teeth, claws and a long bony tail. The feather marks are still in the stone."
+        },
+        {
+          "small": "Cast of the Berlin specimen."
+        }
+      ]
+    ]
+  },
+  "allosaurus": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "title": "Allosaurus"
+        },
+        {
+          "small": "Allosaurus fragilis, Jurassic, 150 million years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Part of the upper jaw, and one claw from the hand. New teeth pushed up under the old ones for its whole life."
+        },
+        {
+          "small": "Upper jaw and claw."
+        }
+      ]
+    ]
+  },
+  "brachyceratops": {
+    "name": "Brachyceratops plaque",
+    "style": "plaque",
+    "size": [
+      0.36,
+      0.25
+    ],
+    "pages": [
+      [
+        {
+          "title": "A Young One"
+        },
+        {
+          "small": "Brachyceratops montanensis, Cretaceous, 74 million years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Five young horned dinosaurs were found together in Montana in 1913. This skeleton was built from them. It may be the child of a species we know by another name."
+        },
+        {
+          "small": "Skeleton."
+        }
+      ]
+    ]
+  },
+  "heteromorph": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "title": "Coming Undone"
+        },
+        {
+          "small": "Exiteloceras jenneyi, Cretaceous, 75 million years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "An ammonite that stopped coiling tightly. It drifted over Colorado and South Dakota when they were sea."
+        },
+        {
+          "small": "Shell."
+        }
+      ]
+    ]
+  },
+  "boavus": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "title": "Snake, Asleep"
+        },
+        {
+          "small": "Boavus occidentalis, Eocene, 48 million years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "A small boa from Wyoming, which was then warm and wet. Whole snakes are rare. Their bones are easily scattered."
+        },
+        {
+          "small": "Partial skeleton in rock."
+        }
+      ]
+    ]
+  },
+  "uinta": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "title": "Tusk"
+        },
+        {
+          "small": "Uintatherium anceps, Eocene, 45 million years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "From a rhinoceros-sized plant eater with six horns, saber teeth and a very small brain."
+        },
+        {
+          "small": "Upper canine."
+        }
+      ]
+    ]
+  },
+  "hoplophoneus": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "title": "Not a Cat"
+        },
+        {
+          "small": "Hoplophoneus primaevus, Oligocene, 33 million years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "It had saber teeth, sheathed claws and a cat's face, and it was not a cat. The shape has been invented more than once."
+        },
+        {
+          "small": "Skull."
+        }
+      ]
+    ]
+  },
+  "archaeotherium": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "title": "Terrible Pig"
+        },
+        {
+          "small": "Archaeotherium mortoni, Oligocene, 33 million years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Not a pig either. Its nearest living relatives are hippos and whales. One is known to have stored its kills."
+        },
+        {
+          "small": "Skull."
+        }
+      ]
+    ]
+  },
+  "megalodon": {
+    "name": "megalodon plaque",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "title": "Please Touch"
+        },
+        {
+          "small": "Megalodon, Miocene, about 10 million years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "The largest shark that ever lived. It shed teeth by the thousand, so this one was not missed."
+        },
+        {
+          "small": "Tooth. The counter is accurate."
+        }
+      ]
+    ]
+  },
+  "smilodon": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "title": "Saber"
+        },
+        {
+          "small": "Smilodon fatalis, Pleistocene, 20 thousand years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "One upper canine. More than half of it sat inside the skull. It was strong front to back and broke easily from the side."
+        },
+        {
+          "small": "Tooth."
+        }
+      ]
+    ]
+  },
+  "molar": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "title": "Millstone"
+        },
+        {
+          "small": "Woolly mammoth, Pleistocene, 20 thousand years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "A mammoth grew six sets of these in its life. When the sixth wore flat, it starved."
+        },
+        {
+          "small": "Molar."
+        }
+      ]
+    ]
+  },
+  "zebra": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.21
+    ],
+    "pages": [
+      [
+        {
+          "title": "Zebra"
+        },
+        {
+          "small": "Equus quagga burchellii, today"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "A bone from a plains zebra. The ancestors of horses and zebras grew up in North America, left, and died out behind themselves."
+        },
+        {
+          "small": "On loan from the present."
+        }
+      ]
+    ]
+  },
+  "reserved": {
+    "name": "plate",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.12
+    ],
+    "pages": [
+      [
+        {
+          "gap": 14
+        },
+        {
+          "title": "Reserved",
+          "center": true
+        }
+      ]
+    ]
+  },
+  "cat": {
+    "name": "running cat plaque",
+    "style": "plaque",
+    "size": [
+      0.38,
+      0.27
+    ],
+    "pages": [
+      [
+        {
+          "title": "The Running Cat"
+        },
+        {
+          "small": "Miracinonyx inexpectatus, Pleistocene"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "An American cat built like a cheetah, but closer kin to the puma. Pronghorn still run far faster than any hunter alive today. This may be why."
+        },
+        {
+          "small": "Five bones are out of their cradles. Each has a tag. Please return any you find."
+        }
+      ]
+    ]
+  },
+  "scale": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.3,
+      0.17
+    ],
+    "pages": [
+      [
+        {
+          "title": "How Do You Measure Up?"
+        },
+        {
+          "small": "Stand against the board"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Please remove hats. Horns are measured separately."
+        }
+      ]
+    ]
+  },
+  "glass": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.19
+    ],
+    "pages": [
+      [
+        {
+          "title": "Viewing Glass"
+        },
+        {
+          "small": "No coin needed"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Look a mammoth in the eye. The left tusk is more worn than the right. Mammoths had a favorite side, as people do."
+        }
+      ]
+    ]
+  },
+  "hunters": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.21
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hunter and Hunted"
+        },
+        {
+          "small": "Dinictis and Merycoidodon, 33 million years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "The first ate the second. Both were common in the Badlands of South Dakota. They are kept in one case because they always were."
+        },
+        {
+          "small": "Two skulls."
+        }
+      ]
+    ]
+  },
+  "crinoid": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.32,
+      0.19
+    ],
+    "pages": [
+      [
+        {
+          "title": "Sea Lily"
+        },
+        {
+          "small": "Decadocrinus coreyi, 345 million years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "An animal, not a flower. It stood on a stalk and combed the water with its arms."
+        },
+        {
+          "small": "In its original rock."
+        }
+      ]
+    ]
+  },
+  "spike": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.32,
+      0.18
+    ],
+    "pages": [
+      [
+        {
+          "title": "Tail Spike"
+        },
+        {
+          "small": "Stegosaurus stenops, Jurassic, 150 million years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "One of four. An Allosaurus backbone has been found with a hole that fits."
+        },
+        {
+          "small": "Spike."
+        }
+      ]
+    ]
+  },
+  "footprint": {
+    "name": "plaque",
+    "style": "plaque",
+    "size": [
+      0.34,
+      0.22
+    ],
+    "pages": [
+      [
+        {
+          "title": "Somebody Was Here"
+        },
+        {
+          "small": "Eubrontes, Early Jurassic, 200 million years ago"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "The footprint of a hunting dinosaur in the Connecticut Valley. Tracks and bones are almost never found together, so nobody can be sure whose it was."
+        },
+        {
+          "small": "Cast. You may compare shoes."
+        }
+      ]
+    ]
+  }
+}

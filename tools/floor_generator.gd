@@ -5,6 +5,8 @@ class_name FloorGenerator
 ##   generated.tscn  rebuilt from data every time. Never edit it.
 ##   floor.tscn      instances generated.tscn and belongs to people. It is
 ##                   created once and never written again.
+## Rooms, walls, props and lights can sit on higher storeys of one tall scene,
+## joined by wells, stairs and landings.
 ## The same data always gives the same bytes, so a rebuild shows only real changes.
 
 const PROPS := "res://data/props.json"
@@ -21,8 +23,15 @@ const BASEBOARD := Vector2(0.09, 0.012) # Height, and depth out from the wall.
 const FRAME := Vector2(0.05, 0.09) # Width and depth of a window's bars.
 const WIDE_WINDOW := 2.0 # Wider windows get a bar down the middle.
 const MERGED_TEXEL := 0.05 # Lightmap detail for merged props, in metres.
+const ENLARGED := 20.0 # How much larger thin parts are while they are unwrapped.
 const NOTHING := "none" # The material of a part that is solid but unseen.
 const SILL := Vector2(0.03, 0.05) # Height, and depth out from the wall.
+const RISER := 0.178 # About how high one stair is.
+const STAIR_DEPTH := 0.3 # From a step's inner corner down to the underside.
+const STEEPEST := 0.9 # Rise over run. The player slips at 1.
+const RAIL_HEIGHT := 0.95
+const RAIL_GAP := 0.12 # Between balusters.
+const HIDING := 0.5 # Walls and slabs smaller than this do not hide what is behind.
 
 var problems := PackedStringArray()
 ## Where floor scenes go. Tests point this at a temporary folder.
@@ -31,6 +40,7 @@ var floors_out := "res://floors/"
 var _meshes: Dictionary[String, Mesh] = {}
 var _shapes: Dictionary[String, BoxShape3D] = {}
 var _props: Dictionary = {}
+var _floor: Dictionary = {} # The one being built.
 
 
 ## Writes every generated scene that changed. Returns the paths written.
@@ -145,15 +155,20 @@ func _read(path: String, schema: String) -> Dictionary:
 ## Checks what the schema cannot: unique ids, known props and materials, and
 ## openings that fit their walls.
 func _check_names(id: String, data: Dictionary) -> void:
-	for list: String in ["rooms", "walls", "props", "lights"]:
+	var storeys := Building.storeys(id).size()
+	for list: String in ["rooms", "walls", "props", "lights", "wells", "stairs", "landings", "rails"]:
 		var seen := {}
 		for item: Dictionary in data.get(list, []):
 			var where := "%s.json: %s/%s" % [id, list, item.id]
 			if seen.has(item.id):
 				problems.append("%s is used twice" % where)
 			seen[item.id] = true
-			for key: String in ["material", "floor", "ceiling"]:
-				if item.has(key):
+			if item.get("storey", item.get("to", 0) if list == "wells" else 0) >= maxi(storeys, 1):
+				problems.append("%s: data/building.json has no stop for that storey" % where)
+			if list == "stairs" and _slant(item) > STEEPEST:
+				problems.append("%s is too steep to climb" % where)
+			for key: String in ["material", "floor", "ceiling", "runner", "rail", "panel"]:
+				if item.get(key) is String: # A light's "panel" is a yes or no.
 					_check_material(where, item[key])
 			if item.has("kind") and not _props.has(item.kind):
 				problems.append("%s: no prop called %s" % [where, item.kind])
@@ -244,6 +259,8 @@ func _merge(root: Node3D, kind: String) -> void:
 		var arrays := part.mesh.surface_get_arrays(0)
 		for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 			arrays[extra] = null
+		if arrays[Mesh.ARRAY_INDEX] == null: # Or it would be dropped beside parts that have them.
+			arrays[Mesh.ARRAY_INDEX] = PackedInt32Array(range((arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()))
 		var plain := ArrayMesh.new()
 		plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 		tools[material].append_from(plain, 0, part.transform)
@@ -252,7 +269,7 @@ func _merge(root: Node3D, kind: String) -> void:
 	var merged := ArrayMesh.new()
 	for material: Material in tools:
 		tools[material].commit(merged)
-	merged.lightmap_unwrap(Transform3D.IDENTITY, MERGED_TEXEL)
+	merged = _with_light_uvs(merged)
 	_meshes.clear()
 	_meshes["merged " + kind] = merged
 	var model := Blocks.add_mesh(root, "Model", merged, Vector3.ZERO)
@@ -262,6 +279,7 @@ func _merge(root: Node3D, kind: String) -> void:
 func _build_floor(data: Dictionary) -> Node3D:
 	var root := Node3D.new()
 	root.name = String(data.id).to_pascal_case()
+	_floor = data
 	var rooms := _group(root, "Rooms")
 	for room: Dictionary in data.rooms:
 		_build_room(rooms, room, data.height)
@@ -275,7 +293,7 @@ func _build_floor(data: Dictionary) -> Node3D:
 		for copy: Dictionary in _copies(prop):
 			var node := _instance(path)
 			node.name = copy.name
-			node.position = Vector3(copy.at.x, ground_at(data.rooms, copy.at) + prop.get("y", 0.0), copy.at.y)
+			node.position = Vector3(copy.at.x, _lift(prop) + ground_at(data.rooms, copy.at, prop.get("storey", 0)) + prop.get("y", 0.0), copy.at.y)
 			var turn := float(prop.get("yaw", 0.0))
 			if prop.has("yaw_vary"): # From the name, so a rebuild never moves anything.
 				turn += prop.yaw_vary * (float(String(copy.name).md5_text().left(4).hex_to_int()) / 0x7fff - 1.0)
@@ -285,7 +303,7 @@ func _build_floor(data: Dictionary) -> Node3D:
 			for key: String in prop.get("set", {}):
 				if not key in node:
 					problems.append("%s: %s has no value called %s" % [data.id, prop.id, key])
-				node.set(key, prop.set[key])
+				node.set(key, _like(node.get(key), prop.set[key]))
 			props.add_child(node)
 	var lights := _group(root, "Lights")
 	for light: Dictionary in data.get("lights", []):
@@ -293,23 +311,264 @@ func _build_floor(data: Dictionary) -> Node3D:
 			_build_light(lights, light, copy)
 	var reflections := _group(root, "Reflections")
 	for room: Dictionary in data.rooms:
-		_build_reflection(reflections, room, data.height)
+		if room.ceiling != NOTHING: # Open rooms mirror the sky.
+			_build_reflection(reflections, room, data.height)
+	for group: Array in [["wells", _build_well], ["stairs", _build_stairs], ["landings", _build_landing], ["rails", _build_rail]]:
+		if data.has(group[0]):
+			var parent := _group(root, String(group[0]).to_pascal_case())
+			for item: Dictionary in data[group[0]]:
+				(group[1] as Callable).call(parent, item)
+	if Building.storeys(data.id).size() > 1 or data.get("walls_hide", false):
+		_build_occluder(root)
 	return root
+
+
+## The height of an item's storey above the floor's lowest one.
+func _lift(item: Dictionary) -> float:
+	return Building.lift(_floor.get("id", ""), item.get("storey", 0))
 
 
 func _build_room(parent: Node3D, room: Dictionary, default_height: float) -> void:
 	var rect: Array = room.rect
-	var size := Vector3(rect[2] - rect[0], SLAB, rect[3] - rect[1])
 	var height := float(room.get("height", default_height))
 	var body := StaticBody3D.new()
 	body.name = String(room.id).to_pascal_case()
-	body.position = Vector3((rect[0] + rect[2]) / 2.0, 0, (rect[1] + rect[3]) / 2.0)
+	body.position = Vector3((rect[0] + rect[2]) / 2.0, _lift(room), (rect[1] + rect[3]) / 2.0)
 	parent.add_child(body)
 	if room.has("slope"):
 		_build_slope(body, room)
 	else:
-		_box(body, "Floor", size, Vector3(0, -SLAB / 2.0, 0), room.floor)
-	_box(body, "Ceiling", size, Vector3(0, height + SLAB / 2.0, 0), room.ceiling)
+		_build_slab(body, "Floor", room, false, -SLAB / 2.0, room.floor)
+	if room.ceiling != NOTHING:
+		_build_slab(body, "Ceiling", room, true, height + SLAB / 2.0, room.ceiling)
+
+
+## A floor or ceiling, in pieces around any wells that pass through it.
+func _build_slab(body: StaticBody3D, id: String, room: Dictionary, above: bool, y: float, material: String) -> void:
+	var whole := _rect(room.rect)
+	var pieces: Array[Rect2] = [whole]
+	var storey := int(room.get("storey", 0)) + (1 if above else 0)
+	for well: Dictionary in _floor.get("wells", []):
+		if storey > int(well.from) and storey <= int(well.to):
+			var left: Array[Rect2] = []
+			for piece: Rect2 in pieces:
+				left.append_array(_without(piece, _rect(well.rect)))
+			pieces = left
+	for i: int in pieces.size():
+		var center := pieces[i].get_center() - whole.get_center()
+		_box(body, id if pieces.size() == 1 else "%s%d" % [id, i + 1], Vector3(pieces[i].size.x, SLAB, pieces[i].size.y),
+				Vector3(center.x, y, center.y), material)
+
+
+## What is left of a rectangle outside a hole, in up to four pieces.
+static func _without(whole: Rect2, hole: Rect2) -> Array[Rect2]:
+	var cut := whole.intersection(hole)
+	if not cut.has_area():
+		return [whole]
+	var pieces: Array[Rect2] = [
+		Rect2(whole.position, Vector2(whole.size.x, cut.position.y - whole.position.y)),
+		Rect2(whole.position.x, cut.end.y, whole.size.x, whole.end.y - cut.end.y),
+		Rect2(whole.position.x, cut.position.y, cut.position.x - whole.position.x, cut.size.y),
+		Rect2(cut.end.x, cut.position.y, whole.end.x - cut.end.x, cut.size.y),
+	]
+	return pieces.filter(func(piece: Rect2) -> bool: return minf(piece.size.x, piece.size.y) > 0.001)
+
+
+## Lines the edge of a well, from each ceiling to the floor above it.
+func _build_well(parent: Node3D, well: Dictionary) -> void:
+	var rect := _rect(well.rect)
+	var body := StaticBody3D.new()
+	body.name = String(well.id).to_pascal_case()
+	body.position = Vector3(rect.get_center().x, 0, rect.get_center().y)
+	parent.add_child(body)
+	# Not solid, or it would trip people at the top of a flight.
+	for storey: int in range(int(well.from), int(well.to)):
+		for side: int in 4:
+			var out := Vector2.RIGHT.rotated(side * PI / 2.0).round()
+			var reach := absf(out.dot(rect.size)) / 2.0
+			var ceiling := _ceiling_at(rect.get_center() + out * (reach + 0.05), storey)
+			var top := Building.lift(_floor.id, storey + 1)
+			var bottom := Building.lift(_floor.id, storey) + ceiling - 0.03
+			if ceiling <= 0.0 or top - bottom < 0.05:
+				continue # Nothing above there, or one tall room.
+			var length := absf(out.y) * rect.size.x + absf(out.x) * rect.size.y
+			var size := Vector3(length, top - bottom, 0.03) if out.x == 0.0 else Vector3(0.03, top - bottom, length)
+			var at := out * (reach - 0.015)
+			_box(body, "Edge_%d_%d" % [storey, side + 1], size, Vector3(at.x, (top + bottom) / 2.0 - 0.001, at.y), well.material, false)
+
+
+## The ceiling height over a point on a storey, or 0 outside every room.
+func _ceiling_at(at: Vector2, storey: int) -> float:
+	for room: Dictionary in _floor.rooms:
+		if int(room.get("storey", 0)) == storey and _rect(room.rect).has_point(at):
+			return float(room.get("height", _floor.height))
+	return 0.0
+
+
+static func _slant(flight: Dictionary) -> float:
+	var steps := roundi(flight.rise / RISER)
+	return (float(flight.rise) / steps) / (float(flight.run) / (steps - 1))
+
+
+## One straight flight. Its body sits at the lowest riser with +X climbing.
+func _build_stairs(parent: Node3D, flight: Dictionary) -> void:
+	var rise := float(flight.rise)
+	var run := float(flight.run)
+	var width := float(flight.width)
+	var steps := roundi(rise / RISER)
+	var high := rise / steps
+	var deep := run / (steps - 1)
+	var body := StaticBody3D.new()
+	body.name = String(flight.id).to_pascal_case()
+	body.position = Vector3(flight.at[0], _lift(flight) + flight.get("y", 0.0), flight.at[1])
+	body.rotation.y = deg_to_rad(float(flight.get("yaw", 0.0)) + 90.0)
+	parent.add_child(body)
+	var zigzag := PackedVector2Array()
+	for i: int in steps:
+		zigzag.append(Vector2(i * deep, i * high))
+		zigzag.append(Vector2(i * deep, (i + 1) * high))
+	var outline := zigzag.duplicate()
+	outline.append(Vector2(run, rise - STAIR_DEPTH))
+	outline.append(Vector2(run - (rise - STAIR_DEPTH) * deep / high, 0))
+	_mesh(body, "Steps", "steps %s" % [flight], Vector3.ZERO, _unwrapped.bind(
+			Shapes.prism.bind(outline, width, Blocks.material(flight.material))))
+	if flight.has("runner"):
+		var carpet := PackedVector2Array()
+		for point: Vector2 in zigzag:
+			carpet.append(point + Vector2(-0.012, 0.012))
+		carpet[0].y = 0.0
+		carpet[-1].x = run
+		carpet.append(Vector2(run, rise))
+		zigzag.reverse()
+		carpet.append_array(zigzag.slice(1))
+		_mesh(body, "Runner", "runner %s" % [flight], Vector3.ZERO, _unwrapped.bind(
+				Shapes.prism.bind(carpet, width * 0.66, Blocks.material(flight.runner))))
+	# People walk on a ramp that touches every step's edge.
+	var foot := Vector3(-deep, 0, 0)
+	var head := Vector3(run, rise, 0)
+	var turn := Basis(Vector3.BACK, atan2(high, deep))
+	_solid(body, "Ramp", Vector3(foot.distance_to(head), SLAB, width), (foot + head) / 2.0 - turn.y * SLAB / 2.0)
+	(body.get_node(^"RampShape") as Node3D).basis = turn
+	var sides: String = flight.get("rails", "both")
+	for side: Array in [["left", -1.0], ["right", 1.0]]:
+		if sides == "both" or sides == side[0]:
+			var z: float = side[1] * (width / 2.0 - 0.05)
+			_rail(body, String(side[0]).capitalize() + "Rail", Vector3(deep / 2.0, high, z), Vector3(run, rise + high / 2.0, z), flight, high)
+
+
+## A platform between flights.
+func _build_landing(parent: Node3D, landing: Dictionary) -> void:
+	var rect := _rect(landing.rect)
+	var body := StaticBody3D.new()
+	body.name = String(landing.id).to_pascal_case()
+	body.position = Vector3(rect.get_center().x, _lift(landing) + landing.y, rect.get_center().y)
+	parent.add_child(body)
+	_box(body, "Floor", Vector3(rect.size.x, STAIR_DEPTH, rect.size.y), Vector3(0, -STAIR_DEPTH / 2.0, 0), landing.material)
+
+
+func _build_rail(parent: Node3D, rail: Dictionary) -> void:
+	var from := _point(rail.from)
+	var along := _point(rail.to) - from
+	var body := StaticBody3D.new()
+	body.name = String(rail.id).to_pascal_case()
+	body.position = Vector3(from.x, _lift(rail) + rail.get("y", 0.0), from.y)
+	body.rotation.y = -along.angle()
+	parent.add_child(body)
+	_rail(body, "Rail", Vector3.ZERO, Vector3(along.length(), 0, 0), rail, 0.0)
+
+
+## Posts, a handrail and balusters or a panel between two points, as one mesh.
+## On stairs the balusters reach `below` further down, onto the steps.
+func _rail(body: Node3D, id: String, from: Vector3, to: Vector3, item: Dictionary, below: float) -> void:
+	var material: String = item.get("rail", item.material)
+	var flat := Vector2(to.x - from.x, to.y - from.y)
+	var turn := Basis(Vector3.BACK, flat.angle())
+	var middle := (from + to) / 2.0
+	var build := func() -> Mesh:
+		var tool := SurfaceTool.new()
+		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+		tool.set_material(Blocks.material(material))
+		var up := Vector3.UP * RAIL_HEIGHT
+		tool.append_from(_plain_box(Vector3(flat.length() + 0.05, 0.05, 0.06)), 0, Transform3D(turn, middle + up))
+		for end: Vector3 in [from, to]:
+			tool.append_from(_plain_box(Vector3(0.08, RAIL_HEIGHT + 0.12 + below, 0.08)), 0,
+					Transform3D(Basis.IDENTITY, end + Vector3.UP * (RAIL_HEIGHT + 0.12 - below) / 2.0))
+		if not item.has("panel"):
+			var count := maxi(roundi(flat.x / RAIL_GAP), 1)
+			for i: int in range(1, count):
+				var at := from.lerp(to, float(i) / count)
+				tool.append_from(_plain_box(Vector3(0.018, RAIL_HEIGHT + below, 0.018)), 0,
+						Transform3D(Basis.IDENTITY, at + Vector3.UP * (RAIL_HEIGHT - below) / 2.0))
+		return tool.commit()
+	_mesh(body, id, "rail %s %s %s %s %s" % [from, to, material, below, item.has("panel")], Vector3.ZERO, _unwrapped.bind(build))
+	if item.has("panel"):
+		var size := Vector3(flat.length() - 0.1, RAIL_HEIGHT - 0.18, 0.02)
+		_box(body, id + "Panel", size, middle + Vector3.UP * (RAIL_HEIGHT / 2.0 + 0.03), item.panel, false)
+		(body.get_node(id + "Panel") as Node3D).basis = turn
+	_solid(body, id, Vector3(flat.length(), RAIL_HEIGHT + 0.15, 0.08), middle + Vector3.UP * (RAIL_HEIGHT + 0.15) / 2.0)
+	(body.get_node(id + "Shape") as Node3D).basis = turn
+
+
+func _plain_box(size: Vector3) -> BoxMesh:
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	return mesh
+
+
+## Gives a mesh made here the second UV set that baking needs.
+func _unwrapped(build: Callable) -> Mesh:
+	var made := build.call() as ArrayMesh
+	var arrays := made.surface_get_arrays(0)
+	for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
+		arrays[extra] = null
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	mesh.surface_set_material(0, made.surface_get_material(0))
+	mesh.lightmap_unwrap(Transform3D.IDENTITY, MERGED_TEXEL)
+	return mesh
+
+
+## Lets walls and slabs hide what is behind them, so a tall floor only draws the
+## part in view. Each counts as a sheet at its middle, clear of anything hung on it.
+func _build_occluder(root: Node3D) -> void:
+	var points := PackedVector3Array()
+	var triangles := PackedInt32Array()
+	for group: String in ["Rooms", "Walls", "Landings"]:
+		for body: Node in root.get_node(group).get_children() if root.has_node(group) else []:
+			for node: Node in body.get_children():
+				var part := node as MeshInstance3D
+				var box := part.mesh as BoxMesh if part != null else null
+				if box == null or _is_clear(box.material):
+					continue
+				var thin := box.size.min_axis_index()
+				var across := Vector3.ZERO
+				var up := Vector3.ZERO
+				across[(thin + 1) % 3] = box.size[(thin + 1) % 3] / 2.0
+				up[(thin + 2) % 3] = box.size[(thin + 2) % 3] / 2.0
+				if minf(across.length(), up.length()) * 2.0 < HIDING:
+					continue
+				var place := (body as Node3D).transform * part.transform
+				var first := points.size()
+				for corner: Vector3 in [-across - up, across - up, across + up, -across + up]:
+					points.append((place * corner).snappedf(0.001))
+				for step: int in [0, 1, 2, 0, 2, 3]:
+					triangles.append(first + step)
+	var shape := ArrayOccluder3D.new()
+	shape.set_arrays(points, triangles)
+	shape.set_scene_unique_id("occluder")
+	var occluder := OccluderInstance3D.new()
+	occluder.name = "Occluder"
+	occluder.occluder = shape
+	root.add_child(occluder)
+
+
+static func _is_clear(material: Material) -> bool:
+	var standard := material as BaseMaterial3D
+	return standard == null or standard.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED
+
+
+static func _rect(of: Array) -> Rect2:
+	return Rect2(of[0], of[1], of[2] - of[0], of[3] - of[1])
 
 
 ## A level part, a ramp and a lower level part. Parts with no length are left out.
@@ -343,11 +602,11 @@ func _build_slope(body: StaticBody3D, room: Dictionary) -> void:
 		(body.get_child(i) as Node3D).basis = basis
 
 
-## The height of the floor at a point on the plan: 0, or less on a slope.
-static func ground_at(rooms: Array, at: Vector2) -> float:
+## The height of a storey's floor at a point on the plan: 0, or less on a slope.
+static func ground_at(rooms: Array, at: Vector2, storey := 0) -> float:
 	for room: Dictionary in rooms:
 		var rect: Array = room.rect
-		if room.has("slope") and at.x >= rect[0] and at.x <= rect[2] and at.y >= rect[1] and at.y <= rect[3]:
+		if room.has("slope") and int(room.get("storey", 0)) == storey and at.x >= rect[0] and at.x <= rect[2] and at.y >= rect[1] and at.y <= rect[3]:
 			var slope: Dictionary = room.slope
 			var along := at.x if slope.axis == "x" else at.y
 			return -float(slope.drop) * clampf(inverse_lerp(slope.from, slope.to, along), 0.0, 1.0)
@@ -361,7 +620,7 @@ func _build_reflection(parent: Node3D, room: Dictionary, default_height: float) 
 	var low: float = -room.slope.drop if room.has("slope") else 0.0
 	var probe := ReflectionProbe.new()
 	probe.name = String(room.id).to_pascal_case()
-	probe.position = Vector3((rect[0] + rect[2]) / 2.0, (height + low) / 2.0, (rect[1] + rect[3]) / 2.0)
+	probe.position = Vector3((rect[0] + rect[2]) / 2.0, _lift(room) + (height + low) / 2.0, (rect[1] + rect[3]) / 2.0)
 	probe.size = Vector3(rect[2] - rect[0], height - low, rect[3] - rect[1]) + Vector3.ONE * 0.3
 	probe.box_projection = true
 	probe.blend_distance = 0.2
@@ -380,7 +639,7 @@ func _build_wall(parent: Node3D, wall: Dictionary, default_height: float, basebo
 	var material := String(wall.get("material", "plaster"))
 	var body := StaticBody3D.new()
 	body.name = String(wall.id).to_pascal_case()
-	body.position = Vector3(from.x, 0, from.y)
+	body.position = Vector3(from.x, _lift(wall), from.y)
 	body.rotation.y = -along.angle()
 	parent.add_child(body)
 	# Run past each end so corners meet, just short of the next wall's face.
@@ -487,7 +746,7 @@ func _build_light(parent: Node3D, light: Dictionary, copy: Dictionary) -> void:
 		node = omni
 	var drop := LIGHT_DROP if light.get("panel", true) else 0.0
 	node.name = copy.name
-	node.position = Vector3(copy.at.x, light.y - drop, copy.at.y)
+	node.position = Vector3(copy.at.x, _lift(light) + light.y - drop, copy.at.y)
 	node.light_color = Color(String(light.color)) if light.has("color") else Color(1.0, 0.95, 0.87)
 	node.light_energy = light.get("energy", 1.0) * LIGHT_ENERGY
 	node.light_size = 0.3
@@ -517,6 +776,13 @@ func _openings(wall: Dictionary, length: float) -> Array[Dictionary]:
 	result.assign(wall.get("openings", []))
 	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.at < b.at)
 	return result
+
+
+## Turns a list from the data into a vector if that is what the script wants.
+func _like(old: Variant, new: Variant) -> Variant:
+	if old is Vector3 and new is Array:
+		return Vector3(new[0], new[1], new[2])
+	return new
 
 
 ## Where each copy of a repeated item goes. Names depend only on the item's id
@@ -586,8 +852,50 @@ func _turned_mesh(shape: String, part: Dictionary, size: Vector3) -> Mesh:
 				mesh = Shapes.lathe(outline, material, int(part.get("sides", 24)))
 			else:
 				mesh = Shapes.prism(outline, size.z, material)
-	mesh.lightmap_unwrap(Transform3D.IDENTITY, MERGED_TEXEL)
-	return mesh
+	return _with_light_uvs(mesh)
+
+
+## Gives a mesh its second UV set, for baked light. Unwrapping throws away every
+## triangle with an edge shorter than about 0.35 mm, so thin wires would vanish.
+## A mesh that would lose something you can see is unwrapped as if it were larger.
+func _with_light_uvs(mesh: ArrayMesh) -> ArrayMesh:
+	var made := mesh.duplicate() as ArrayMesh
+	made.lightmap_unwrap(Transform3D.IDENTITY, MERGED_TEXEL)
+	if _keeps(made, mesh):
+		return made
+	made = mesh.duplicate() as ArrayMesh
+	made.lightmap_unwrap(Transform3D.IDENTITY.scaled(Vector3.ONE * ENLARGED), MERGED_TEXEL * ENLARGED)
+	return made
+
+
+## True if every surface still has nearly all of its area.
+func _keeps(after: ArrayMesh, before: ArrayMesh) -> bool:
+	if after.get_surface_count() != before.get_surface_count():
+		return false
+	for i: int in before.get_surface_count():
+		if _corners(after, i).size() != _corners(before, i).size() and _area(after, i) < _area(before, i) * 0.99:
+			return false
+	return true
+
+
+## The corners of a surface's triangles, three for each.
+func _corners(mesh: ArrayMesh, surface: int) -> PackedVector3Array:
+	var arrays := mesh.surface_get_arrays(surface)
+	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	if arrays[Mesh.ARRAY_INDEX] == null:
+		return points
+	var corners := PackedVector3Array()
+	for i: int in arrays[Mesh.ARRAY_INDEX] as PackedInt32Array:
+		corners.append(points[i])
+	return corners
+
+
+func _area(mesh: ArrayMesh, surface: int) -> float:
+	var corners := _corners(mesh, surface)
+	var area := 0.0
+	for i: int in range(0, corners.size(), 3):
+		area += (corners[i + 1] - corners[i]).cross(corners[i + 2] - corners[i]).length() / 2.0
+	return area
 
 
 func _box(parent: Node3D, id: String, size: Vector3, at: Vector3, material: String, solid := true) -> void:

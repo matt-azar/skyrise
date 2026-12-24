@@ -5,9 +5,22 @@ const CELL := 0.25
 const STEPS: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 
 
-func test_every_stop_loads_and_is_reachable() -> void:
-	await start_game()
+## One part for each floor, named by its lowest level and its id: "04_aquarium".
+func parts(_test: String) -> Array[String]:
+	var made: Array[String] = []
 	for stop: Dictionary in Building.stops():
+		if int(stop.get("storey", 0)) == 0:
+			made.append("%02d_%s" % [stop.level, stop.floor])
+	return made
+
+
+func test_every_stop_is_reachable(part: String) -> void:
+	await start_game()
+	var lowest := part.get_slice("_", 0).to_int()
+	var stops := Building.stops().filter(func(stop: Dictionary) -> bool:
+		return int(stop.level) - int(stop.get("storey", 0)) == lowest)
+	check(not stops.is_empty(), "no stops for %s" % part)
+	for stop: Dictionary in stops:
 		var level := int(stop.level)
 		if level != game.floors.level:
 			await ride_to(level)
@@ -16,9 +29,20 @@ func test_every_stop_loads_and_is_reachable() -> void:
 				"player is at the wrong height on level %d" % level)
 		check(Facts.has("floor_entered:%d" % level), "no floor_entered for level %d" % level)
 		equal(game.floors.get_child_count(), 1, "floors loaded at once")
-		await _check_reachable(stop)
+		check(_doorway_is_clear(level), "nobody can leave the elevator on level %d" % level)
+		if level == lowest:
+			await _check_reachable(stop)
 
 
+func _doorway_is_clear(level: int) -> bool:
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = _body()
+	query.collision_mask = 1
+	query.transform.origin = Vector3(0, Building.elevation(level) + 0.95, 2.0)
+	return game.get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+
+## Every storey of the floor has to be in reach by its stairs.
 func _check_reachable(stop: Dictionary) -> void:
 	for node: Node in game.floors.floor_root.find_children("*", "Door", true, false):
 		(node as Door).open(null, true)
@@ -26,20 +50,25 @@ func _check_reachable(stop: Dictionary) -> void:
 	await wait_until(game.elevator.is_open, 5.0, "the elevator doors")
 	await physics_frames(2)
 	var data := Building.read_json("res://data/floors/%s.json" % stop.floor)
-	var reached := _flood(Building.elevation(int(stop.level)), data.rooms)
+	var reached := _flood(Building.elevation(int(stop.level)))
 	for room: Dictionary in data.rooms:
 		var rect: Array = room.rect
+		var ground := Building.elevation(game.floors.base) + Building.lift(data.id, room.get("storey", 0))
+		var low: float = ground - (room.slope.drop if room.has("slope") else 0.0) - 0.3
 		var inside := 0
-		for cell: Vector2i in reached:
-			var at := Vector2(cell) * CELL
-			if at.x > rect[0] and at.x < rect[2] and at.y > rect[1] and at.y < rect[3]:
+		for at: Vector3 in reached.values():
+			if at.x > rect[0] and at.x < rect[2] and at.z > rect[1] and at.z < rect[3] and at.y > low and at.y < ground + 0.3:
 				inside += 1
 		var area: float = (rect[2] - rect[0]) * (rect[3] - rect[1])
+		for well: Dictionary in data.get("wells", []): # Nobody can walk where the floor is open.
+			if int(room.get("storey", 0)) > int(well.from) and int(room.get("storey", 0)) <= int(well.to):
+				var hole := Rect2(well.rect[0], well.rect[1], well.rect[2] - well.rect[0], well.rect[3] - well.rect[1])
+				area -= hole.intersection(Rect2(rect[0], rect[1], rect[2] - rect[0], rect[3] - rect[1])).get_area()
 		var share := inside * CELL * CELL / area
 		check(share > 0.25, "%s: only %d%% of %s can be walked to" % [stop.floor, share * 100, room.id])
-	for cell: Vector2i in reached:
-		if absf(cell.x * CELL) > 20.0 or absf(cell.y * CELL) > 15.0:
-			check(false, "%s: the player can get outside at %s" % [stop.floor, Vector2(cell) * CELL])
+	for at: Vector3 in reached.values():
+		if absf(at.x) > 20.0 or absf(at.z) > 15.0:
+			check(false, "%s: the player can get outside at %s" % [stop.floor, at])
 			break
 	for node: Node in game.floors.floor_root.find_children("*", "Area3D", true, false):
 		if not node is ActivityStation:
@@ -47,34 +76,60 @@ func _check_reachable(stop: Dictionary) -> void:
 		var at := (node as Node3D).global_position
 		var facing := (node as Node3D).global_basis.z
 		var near := false
-		for cell: Vector2i in reached:
-			var away := Vector3(cell.x * CELL - at.x, 0, cell.y * CELL - at.z)
+		for spot: Vector3 in reached.values():
+			var away := spot - at
+			if away.y > 0.5 or away.y < -2.6:
+				continue # Another storey.
+			away.y = 0.0
 			if away.length() < 1.5 and away.dot(facing) > 0.0:
 				near = true
 				break
 		check(near, "%s: cannot get to %s" % [stop.floor, (node as ActivityStation).station_key()])
 
 
-## Walks a grid from the elevator cab, testing the player's size at each step.
-func _flood(height: float, rooms: Array) -> Dictionary[Vector2i, bool]:
-	var shape := CylinderShape3D.new()
+func _body() -> CapsuleShape3D:
+	var shape := CapsuleShape3D.new()
 	shape.radius = Player.RADIUS
 	shape.height = 1.6
+	return shape
+
+
+## Walks a grid from the elevator cab, up and down ramps and stairs, testing the
+## player's size at each step. Returns where the feet can be.
+func _flood(height: float) -> Dictionary[Vector3i, Vector3]:
 	var query := PhysicsShapeQueryParameters3D.new()
-	query.shape = shape
+	query.shape = _body()
 	query.collision_mask = 1
 	var space := game.get_world_3d().direct_space_state
-	var reached: Dictionary[Vector2i, bool] = {Vector2i.ZERO: true}
-	var edge: Array[Vector2i] = [Vector2i.ZERO]
+	var start := Vector3(0, height, 0)
+	var reached: Dictionary[Vector3i, Vector3] = {_cell(start): start}
+	var edge: Array[Vector3] = [start]
 	while not edge.is_empty():
-		var cell: Vector2i = edge.pop_back()
+		var from: Vector3 = edge.pop_back()
 		for step: Vector2i in STEPS:
-			var next := cell + step
-			if reached.has(next) or next.length() * CELL > 40.0:
+			var next := from + Vector3(step.x, 0, step.y) * CELL
+			if reached.has(_cell(next)) or Vector2(next.x, next.z).length() > 40.0:
 				continue
-			var at := Vector2(next) * CELL
-			query.transform.origin = Vector3(at.x, height + FloorGenerator.ground_at(rooms, at) + 0.95, at.y)
-			if space.intersect_shape(query, 1).is_empty():
-				reached[next] = true
+			var ground := _ground(space, next)
+			var halfway := _ground(space, (from + next) / 2.0)
+			# A slope passes through the middle. A step up onto something does not.
+			if is_nan(ground) or is_nan(halfway) or absf(ground - from.y) > 0.24 \
+					or absf(halfway - (ground + from.y) / 2.0) > 0.06:
+				continue
+			next.y = ground
+			query.transform.origin = next + Vector3.UP * 0.95
+			if not reached.has(_cell(next)) and space.intersect_shape(query, 1).is_empty():
+				reached[_cell(next)] = next
 				edge.append(next)
 	return reached
+
+
+func _ground(space: PhysicsDirectSpaceState3D, near: Vector3) -> float:
+	var query := PhysicsRayQueryParameters3D.create(near + Vector3.UP * 0.4, near + Vector3.DOWN * 0.4, 1)
+	var hit := space.intersect_ray(query)
+	return hit.position.y if not hit.is_empty() else NAN
+
+
+## Places above each other count as different ones.
+func _cell(at: Vector3) -> Vector3i:
+	return Vector3i(roundi(at.x / CELL), floori(at.y / 2.0 + 0.25), roundi(at.z / CELL))

@@ -183,6 +183,8 @@ func _process(delta: float) -> void:
 			if not _items[channel].is_empty() and not _items[channel].told:
 				_items[channel].told = true
 				aired.emit(_items[channel].kind, _items[channel].id)
+	# Instruments in the live room use the open microphone without a channel.
+	heard = heard or (is_open(Channel.MIC) and level(Channel.MIC) > 0.02)
 	dead_air = 0.0 if heard or not carrier else dead_air + delta
 	if dead_air > PATIENCE:
 		_fill()

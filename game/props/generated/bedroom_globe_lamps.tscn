@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/penthouse/bedroom_lamp.gd" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 18)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.012, 0.59999996, 0.012)
+
+[node name="BedroomGlobeLamps" type="StaticBody3D" unique_id=1971583298]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 0.44, 0.02)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49, 0.44, 0.02)
+mesh = SubResource("box_1")

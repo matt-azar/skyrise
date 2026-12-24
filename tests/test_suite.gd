@@ -15,6 +15,12 @@ func equal(found: Variant, wanted: Variant, message: String) -> void:
 	check(found == wanted, "%s: found %s, wanted %s" % [message, found, wanted])
 
 
+## Splits a long test in parts that scripts/test can run side by side. The test is
+## called once with each of these. A test that takes no argument has none.
+func parts(_test: String) -> Array[String]:
+	return []
+
+
 ## Starts the real main scene. With `fresh`, forgets any earlier save.
 func start_game(fresh := true) -> void:
 	await clean_up()
@@ -41,6 +47,14 @@ func clean_up() -> void:
 func physics_frames(count: int) -> void:
 	for i: int in count:
 		await get_tree().physics_frame
+
+
+## Lets both the game and its physics catch up, however busy the computer is.
+func settle() -> void:
+	for i: int in 3:
+		await get_tree().process_frame
+		await get_tree().physics_frame
+	await get_tree().process_frame
 
 
 ## Waits for something to become true. Fails the test after `seconds`.
@@ -71,7 +85,7 @@ func look_at_point(point: Vector3) -> void:
 	var way := (point - eye).normalized()
 	player.yaw = atan2(-way.x, -way.z)
 	player.pitch = asin(way.y)
-	await physics_frames(3)
+	await settle()
 
 
 ## Looks at something and uses it the way a person would.

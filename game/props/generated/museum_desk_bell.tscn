@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/museum/hall/bell.gd" id="ext_1"]
+
+[node name="MuseumDeskBell" type="StaticBody3D" unique_id=1827134486]
+script = ExtResource("ext_1")

@@ -100,7 +100,7 @@ func _ask() -> void:
 	for line: Array in LINES:
 		answers.append(line[0])
 	var held := Hands.carried(self)
-	if held != null and String(held.id).begins_with("bulletin:"):
+	if _can_read(held):
 		answers.append("Read the %s." % held.title.to_lower())
 	Captions.offer(self, answers)
 
@@ -123,7 +123,7 @@ func _on_pressed(event: InputEvent) -> void:
 		return
 	if which < LINES.size():
 		speak(which)
-	elif which == LINES.size() and Hands.has(self, "bulletin"):
+	elif which == LINES.size() and _can_read(Hands.carried(self)):
 		_read_bulletin(Hands.carried(self))
 
 
@@ -144,6 +144,11 @@ func speak(which: int) -> void:
 		_asked += 1
 		if _asked >= 3:
 			_answer()
+
+
+## Wire bulletins, and pages typed in the newsroom.
+func _can_read(held: Held) -> bool:
+	return held != null and (String(held.id).begins_with("bulletin:") or held.id == &"page:typed")
 
 
 func _read_bulletin(held: Held) -> void:

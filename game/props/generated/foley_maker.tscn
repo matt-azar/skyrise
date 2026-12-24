@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/theater/foley_prop.gd" id="ext_1"]
+
+[node name="FoleyMaker" type="StaticBody3D" unique_id=783293603]
+script = ExtResource("ext_1")
+reach = PackedFloat32Array(0.5, 0.5, 0.4)
+middle = PackedFloat32Array(0, 1.1, 0)

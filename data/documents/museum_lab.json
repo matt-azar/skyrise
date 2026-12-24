@@ -1,0 +1,37 @@
+{
+  "lab": { "name": "plaque", "style": "plaque", "size": [0.36, 0.24], "pages": [[
+    { "title": "Fossil Laboratory" }, { "line": true },
+    { "text": "Digging up a fossil takes days. Cleaning it can take years. Please touch anything that is not labeled." }]] },
+  "bench": { "name": "plaque", "style": "plaque", "size": [0.36, 0.24], "pages": [[
+    { "title": "Preparation" }, { "line": true },
+    { "text": "Five blocks are waiting. Remove everything that is not the fossil, and stop just before the fossil." }]] },
+  "jacket": { "name": "plaque", "style": "plaque", "size": [0.36, 0.24], "pages": [[
+    { "title": "Field Jacket" }, { "line": true },
+    { "text": "Bone is wrapped in burlap and plaster before it travels. This one was sealed in 1958. The hoist lifts it." }]] },
+  "xray": { "name": "plaque", "style": "plaque", "size": [0.36, 0.24], "pages": [[
+    { "title": "Seeing Inside" }, { "line": true },
+    { "text": "X-rays show what is in the rock before anyone cuts it. Press a pane to change the film." }]] },
+  "rules": { "name": "bench rules", "style": "typed", "size": [0.2, 0.25], "pages": [[
+    { "title": "At the Bench" }, { "line": true },
+    { "text": "1. PICK takes off rock." }, { "text": "2. AIR blows off chips. Do this before you brush. Grit scratches." }, { "text": "3. BRUSH takes off dust." },
+    { "text": "4. When you see bone, slow down." }, { "gap": 6 }, { "hand": "5. Slower than that.  - R.A." }]] },
+  "recipe": { "name": "casting recipe", "style": "note", "size": [0.17, 0.15], "pages": [[
+    { "hand": "Plaster into water, never water into plaster." }, { "hand": "Pour. Wait for the bell. Paint it any color you like. Nobody knows what color they were buried." }]] },
+  "log": { "name": "preparation log", "style": "letter", "size": [0.22, 0.29], "pages": [
+    [{ "title": "Preparation Log" }, { "line": true },
+     { "hand": "Oct 3.  Trilobite, W.1934.021. All spines present. I counted twice." },
+     { "hand": "Oct 19.  Ammonite cluster. They come apart if you look at them." },
+     { "hand": "Nov 2.  Practice cast of the bird is back from the school group. Feathers fine. One bite mark." }],
+    [{ "hand": "Nov 20.  Block five came up from the foundations crew. They want it dated." },
+     { "hand": "Nov 21.  The rock is about 450 million years old. Told them so." },
+     { "hand": "Nov 28.  Found an edge. It is straight." },
+     { "hand": "Dec 4.  Filled it back in. Someone else can have a turn." }]] },
+  "memo": { "name": "memo", "style": "typed", "size": [0.2, 0.2], "pages": [[
+    { "title": "To the Lab" }, { "line": true },
+    { "text": "Block 5 is to be described, numbered and shelved like any other specimen." },
+    { "text": "If it lights up, please note the time." }, { "gap": 6 }, { "hand": "M. Wexcombe" }]] },
+  "crate": { "name": "crate label", "style": "plain", "size": [0.3, 0.2], "pages": [[
+    { "title": "Crate 9", "center": true }, { "text": "Do not open before cataloging.", "center": true }, { "small": "Do not catalog before opening.", "center": true }]] },
+  "sorting": { "name": "sorting slip", "style": "note", "size": [0.15, 0.13], "pages": [[
+    { "hand": "Tail, in order. Big end first. One is missing." }, { "hand": "Now it isn't.  - R.A." }]] }
+}

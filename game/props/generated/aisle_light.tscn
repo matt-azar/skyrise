@@ -1,0 +1,42 @@
+[gd_scene format=4]
+
+[ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_9e5bcc6072"]
+resource_name = "#ffb060 g1.6"
+albedo_color = Color(1, 0.6901961, 0.3764706, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(1, 0.6901961, 0.3764706, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(22, 18)
+_surfaces = [{
+"aabb": AABB(-0.01, 0, -0.089999996, 0.02, 0.12, 0.17999999),
+"attribute_data": PackedByteArray("6aJLPwAAQD8AAEA/AABAP+miSz8cx/E+AABAPxzH8T4AAIA+q6pqPwAAgD6O43g/jC66PKuqaj+MLro8juN4P4wuujzHcZw+jC66PDmO4zwAAIA+x3GcPgAAgD45juM8RhcdPzmO4zxGFx0/x3GcPnTRxT45juM8dNHFPsdxnD7poks/x3GcPgAAQD/HcZw+6aJLPzmO4zwAAEA/OY7jPEYXHT+O43g/RhcdP6uqaj900cU+juN4P3TRxT6rqmo/"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": ExtResource("ext_1"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("CtcjvI/C9T3rUbg9CtcjPI/C9T3rUbg9CtcjvAAAAADrUbg9CtcjPAAAAADrUbg9CtcjPI/C9T3rUbi9CtcjvI/C9T3rUbi9CtcjPAAAAADrUbi9CtcjvAAAAADrUbi9CtcjPI/C9T3rUbg9CtcjPI/C9T3rUbi9CtcjPAAAAADrUbg9CtcjPAAAAADrUbi9CtcjvI/C9T3rUbi9CtcjvI/C9T3rUbg9CtcjvAAAAADrUbi9CtcjvAAAAADrUbg9CtcjPI/C9T3rUbg9CtcjvI/C9T3rUbg9CtcjPI/C9T3rUbi9CtcjvI/C9T3rUbi9CtcjvAAAAADrUbg9CtcjPAAAAADrUbg9CtcjvAAAAADrUbi9CtcjPAAAAADrUbi9/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}, {
+"aabb": AABB(0.006, 0.030000001, -0.06, 0.011999999, 0.049999997, 0.12),
+"attribute_data": PackedByteArray("jC56P6uqqj2ji24/q6qqPYwuej85juM8o4tuPzmO4zzpoks/juN4PwAAQD+O43g/6aJLP6uqaj8AAEA/q6pqPwAAgD4cx/E+jC66PBzH8T4AAIA+chwHP4wuujxyHAc/jC66PAAAQD8AAIA+AABAP4wuujwcxzE/AACAPhzHMT9GFx0/AABAP0YXHT8cxzE/dNHFPgAAQD900cU+HMcxP0YXHT9yHAc/RhcdPxzH8T500cU+chwHP3TRxT4cx/E+"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": SubResource("paint_9e5bcc6072"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("ppvEOwrXoz2PwnU9vHSTPArXoz2PwnU9ppvEO5DC9TyPwnU9vHSTPJDC9TyPwnU9vHSTPArXoz2PwnW9ppvEOwrXoz2PwnW9vHSTPJDC9TyPwnW9ppvEO5DC9TyPwnW9vHSTPArXoz2PwnU9vHSTPArXoz2PwnW9vHSTPJDC9TyPwnU9vHSTPJDC9TyPwnW9ppvEOwrXoz2PwnW9ppvEOwrXoz2PwnU9ppvEO5DC9TyPwnW9ppvEO5DC9TyPwnU9vHSTPArXoz2PwnU9ppvEOwrXoz2PwnU9vHSTPArXoz2PwnW9ppvEOwrXoz2PwnW9ppvEO5DC9TyPwnU9vHSTPJDC9TyPwnU9ppvEO5DC9TyPwnW9vHSTPJDC9TyPwnW9/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}]
+
+[node name="AisleLight" type="StaticBody3D" unique_id=1098918330]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")

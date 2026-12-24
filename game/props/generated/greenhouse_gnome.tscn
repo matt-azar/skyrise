@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/garden_gnome/garden_gnome.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/greenhouse/gnome.gd" id="ext_2"]
+
+[node name="GreenhouseGnome" type="StaticBody3D" unique_id=988454047]
+script = ExtResource("ext_2")
+
+[node name="GardenGnome0" parent="." unique_id=611715769 instance=ExtResource("ext_1")]

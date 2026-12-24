@@ -1,0 +1,22 @@
+{
+ "lines": {
+  "sound": {
+   "voice": "bm_george",
+   "effect": "phone",
+   "stop": 80,
+   "text": "These are wax cylinders. A needle cut each groove from the sound itself, so nothing stands between you and the waves at Montauk in 1909 except a little scratching. Each playing wears the groove down. We play them anyway."
+  },
+  "catalogue": {
+   "voice": "bm_george",
+   "effect": "phone",
+   "stop": 81,
+   "text": "One card for each thing we hold. If you would like to know where something is, look it up. If you would like to know whether something is here at all, look that up too. The newest cards are in the last drawer."
+  },
+  "skulls": {
+   "voice": "bm_george",
+   "effect": "phone",
+   "stop": 82,
+   "text": "Look at the teeth first. The gorilla's great canines were for argument, not for meat. Then look at the bony ring around each eye. Every monkey and ape has one. Now touch the edge of your own."
+  }
+ }
+}

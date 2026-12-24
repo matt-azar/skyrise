@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/museum/hall/portrait.gd" id="ext_1"]
+
+[node name="MuseumPortrait" type="StaticBody3D" unique_id=2894565]
+script = ExtResource("ext_1")

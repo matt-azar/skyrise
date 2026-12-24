@@ -1,7 +1,8 @@
 extends Node
 ## Saves a picture from each fixed view in data/views.json, then quits.
 ## Use through scripts/shots. With --note=ID it takes that dev note's view instead,
-## and with --only=TEXT just the views with that in their name.
+## and with --only=TEXT just the views with that in their name. --quick waits less,
+## for slow software rendering.
 
 const SETTLE_FRAMES := 20
 const REFLECTION_FRAMES := 120 # Reflection probes draw one at a time after a floor loads.
@@ -65,6 +66,8 @@ func _ready() -> void:
 
 
 func _frames(count: int) -> void:
+	if Args.has("quick"):
+		count = ceili(count / 6.0)
 	for i: int in count:
 		await get_tree().process_frame
 

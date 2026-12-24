@@ -1,0 +1,26 @@
+[gd_scene format=4]
+
+[ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/penthouse/bedroom_door_hanger.gd" id="ext_2"]
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(10, 10)
+_surfaces = [{
+"aabb": AABB(-0.004, -0.012794733, -0.00039801488, 0.008, 0.020280296, 0.040111918),
+"attribute_data": PackedByteArray("SG7mPsj2CD8KduY+eyEFP7MHBz/oxgU/c84HP35JCT8ijhk+ZmbmPpqZGT7WBQA/M7tTPU4FAD8DzUw9ZmbmPhWOGT7NzAw/zcxMPc3MDD9iK3M/qtj1PVMvcz+GRAo+A5heP2CPCz6zXl8/DQT7PTMzcz+amRk+Q9FdP5qZGT7Ym1k/zcwMP5qZWT9i+P8+MzNzPwb5/z5z0nI/zcwMP9qbWT9mZuY+c9JyP2Zm5j5mZuY+zcwMPyOVCD/NzAw/rhgJP2Zm5j7F8go/wJToPpqZGT7NzEw98KISPjZXzD3NzEw98wXMPVr2Tz3NzEw9kpUZPpqZGT425k89mpkZPrJzWz+TS149uk1dP83MTD2amVk/1r1vPaWk6D6amRk+ZmbmPq0dzT3NzAw/ZkLNPTKzDD+amRk+CqXoPs3MTD1lsww/zcxMPc3MDD+IxOo+AAAAP2ZmZj9LTQU/mplZP83MDD8bGWE/amX1PpqZWT9mZuY+GxlhP2Zm5j6ys2s/amX1PjMzcz9LTQU/MzNzP83MDD+ys2s/0MzMPWZmZj91YqI9mplZPyY39z2amVk/mpkZPhsZYT+amRk+srNrPy039z0zM3M/eGKiPTMzcz/NzEw9s7NrP9rMTD0bGWE/"),
+"format": 34359742503,
+"index_count": 144,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcABQAIAAkABQAJAAYACgALAAwACgAMAA0ACwAOAA8ACwAPAAwAEAARABIAEAASABMAEQAUABUAEQAVABIAFgAAAAMAFgADABcAAwACABgAAwAYABkAGgAbABwAGgAcAB0AGwAeAB8AGwAfABwADQAMACAADQAgACEADAAPACIADAAiACAAIwAkACUAIwAlACYAJAAnACgAJAAoACUAFwADABkAFwAZACkAKgArACwAKgAtACsAKgAuAC0AKgAvAC4AKgAwAC8AKgAxADAAKgAyADEAKgAsADIAMwA0ADUAMwA1ADYAMwA2ADcAMwA3ADgAMwA4ADkAMwA5ADoAMwA6ADsAMwA7ADQA"),
+"material": ExtResource("ext_1"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 60,
+"vertex_data": PackedByteArray("bxKDu6abxLsAAAAAIl05u6rFULsajpM5Il05u3j8zrvPbu48bxKDu7x0E7yPwvU8Il05u6rFULsajpM5r5SQoHpfBLunrNA5r5SQoPCQqrvZZes8Il05u3j8zrvPbu48Il05O6rFULsajpM5Il05O3j8zrvPbu48Il05O6rFULsajpM5bxKDO6abxLtjLmYfbxKDO7x0E7yPwvU8Il05O3j8zrvPbu48Il05OzxqELwajpO5Il05OzxrP7xPFv08Il05OzxqELwajpO5Bd9YIciDI7ynrNC5Bd9YIQChUbyjDwA9Il05OzxrP7xPFv08Il05uzxqELwajpO5Il05uzxrP7xPFv08Il05uzxqELwajpO5Il05uzxrP7xPFv08Il05u3kH5zsKswg9bxKDu6abxDu8dBM9Il05u3j8zrvPbu48r5SQoPCQqrvZZes8r5SQoHRJ9TtsPgQ9Il05u3kH5zsKswg9Il05O3j8zrvPbu48Il05O3kH5zsKswg9bxKDO6abxDu8dBM9Il05O3kH5zsKswg9Il05O9MvojtuNh49Il05OzxrP7xPFv08Bd9YIQChUbyjDwA9Bd9YIdjtkzsMqyI9Il05O9MvojtuNh49Il05uzxrP7xPFv08Il05u9MvojtuNh49Il05u9MvojtuNh49AAAAAKabxLsAAAAAIl05u6rFULsajpM5bxKDu6abxLsAAAAAr5SQoHpfBLunrNA5Il05O6rFULsajpM5bxKDO6abxLtjLmYfIl05OzxqELwajpO5Bd9YIciDI7ynrNC5Il05uzxqELwajpO5AAAAAKabxDu8dBM9bxKDu6abxDu8dBM9Il05u3kH5zsKswg9r5SQoHRJ9TtsPgQ9Il05O3kH5zsKswg9bxKDO6abxDu8dBM9Il05O9MvojtuNh49Bd9YIdjtkzsMqyI9Il05u9MvojtuNh49AAAAgP9//7/jQs687lmFqpw1e8d+S1ypAAAAgP9//7/jQs687lmFqv9/XPSvDGu/AKD//9gJTqycNXvHfktcqRu9zrwNVNzTYcp7x/Vcd9kbvc68DVTc0///AID/f/+///8AgP9//79hynvH9Vx32TDDHD3uWYWqgrhiSn5LXKkwwxw97lmFqqKLAACvDGu//3//H9gJTqyCuGJKfktcqc48HD0NVNzTe0diSvVcd9nOPBw9DVTc03tHYkr1XHfZqhRXyM5RSKUAAACA/3//v5w1e8d+S1ypAKD//9gJTqxt2///DFKPhqoUV8jOUUilYcp7x/Vcd9lT61fIQbTHr///AID/f/+/U+tXyEG0x6+nt1RrzlFIpYK4Ykp+S1yp/3//H9gJTqz/f21bDFKPhqe3VGvOUUile0diSvVcd9lXSFRrQbTHr1dIVGtBtMevXPT//1Bzk4Bc9P//UHOTgFz0//9Qc5OAXPT//1Bzk4Bc9P//UHOTgFz0//9Qc5OAXPT//1Bzk4Bc9P//UHOTgFz0//9Qc5OA/39r2/Etbrn/f2vb8S1uuf9/a9vxLW65/39r2/Etbrn/f2vb8S1uuf9/a9vxLW65/39r2/Etbrn/f2vb8S1uuf9/a9vxLW65")
+}]
+
+[node name="BedroomDoorHanger" type="StaticBody3D" unique_id=1415238469]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+mesh = SubResource("box_1")

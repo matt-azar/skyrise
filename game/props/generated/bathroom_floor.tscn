@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/penthouse_bath_floor.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(96, 52)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(4.6, 0.0039999997, 4.6)
+
+[node name="BathroomFloor" type="StaticBody3D" unique_id=907841938]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, 0)
+mesh = SubResource("box_1")

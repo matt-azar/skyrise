@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://floors/office80/generated.tscn" id="1"]
+
+[node name="Office80" type="Node3D"]
+
+[node name="Generated" parent="." instance=ExtResource("1")]

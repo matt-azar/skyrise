@@ -9,6 +9,7 @@
     "$schema": { "type": "string" },
     "id": { "$ref": "#/$defs/id" },
     "height": { "type": "number", "minimum": 2.3, "description": "Default ceiling and wall height." },
+    "walls_hide": { "type": "boolean", "description": "Skip drawing what is behind walls. For a floor of busy rooms. Always on with several storeys." },
     "baseboard": { "$ref": "#/$defs/material", "description": "Runs a baseboard of this material along every wall." },
     "rooms": {
       "type": "array",
@@ -20,6 +21,7 @@
         "required": ["id", "rect", "floor", "ceiling"],
         "properties": {
           "id": { "$ref": "#/$defs/id" },
+          "storey": { "$ref": "#/$defs/storey" },
           "rect": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" }, "description": "[west, north, east, south]" },
           "height": { "type": "number", "minimum": 2.3 },
           "slope": {
@@ -35,7 +37,7 @@
             }
           },
           "floor": { "$ref": "#/$defs/material" },
-          "ceiling": { "$ref": "#/$defs/material" }
+          "ceiling": { "$ref": "#/$defs/material", "description": "\"none\" leaves the room open above." }
         }
       }
     },
@@ -48,6 +50,7 @@
         "required": ["id", "from", "to"],
         "properties": {
           "id": { "$ref": "#/$defs/id" },
+          "storey": { "$ref": "#/$defs/storey" },
           "from": { "$ref": "#/$defs/point" },
           "to": { "$ref": "#/$defs/point" },
           "height": { "type": "number", "minimum": 0.1 },
@@ -93,6 +96,7 @@
         "required": ["id", "kind", "at"],
         "properties": {
           "id": { "$ref": "#/$defs/id" },
+          "storey": { "$ref": "#/$defs/storey" },
           "kind": { "type": "string", "description": "A key in data/props.json." },
           "at": { "$ref": "#/$defs/point" },
           "y": { "type": "number" },
@@ -113,6 +117,7 @@
         "required": ["id", "at", "y", "size"],
         "properties": {
           "id": { "$ref": "#/$defs/id" },
+          "storey": { "$ref": "#/$defs/storey" },
           "at": { "$ref": "#/$defs/point" },
           "y": { "type": "number" },
           "size": { "$ref": "#/$defs/point" },
@@ -127,9 +132,84 @@
           "repeat": { "$ref": "#/$defs/repeat" }
         }
       }
+    },
+    "wells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "A hole through the ceilings and floors between two storeys, for stairs or an atrium.",
+        "additionalProperties": false,
+        "required": ["id", "rect", "from", "to", "material"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "rect": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" }, "description": "[west, north, east, south]" },
+          "from": { "type": "integer", "minimum": 0 },
+          "to": { "type": "integer", "minimum": 1 },
+          "material": { "$ref": "#/$defs/material", "description": "Lines the cut edges." }
+        }
+      }
+    },
+    "stairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "One straight flight. Join two with a landing to turn.",
+        "additionalProperties": false,
+        "required": ["id", "at", "width", "rise", "run", "material"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "storey": { "$ref": "#/$defs/storey" },
+          "at": { "$ref": "#/$defs/point", "description": "Middle of the lowest riser." },
+          "y": { "type": "number", "description": "Height of the foot above the storey's floor." },
+          "yaw": { "type": "number", "description": "The way it climbs: 0 is north (-Z), 90 is west (-X)." },
+          "width": { "type": "number", "minimum": 0.8 },
+          "rise": { "type": "number", "minimum": 0.4 },
+          "run": { "type": "number", "minimum": 0.4, "description": "From the lowest riser to the highest, where the next floor or landing starts." },
+          "material": { "$ref": "#/$defs/material" },
+          "runner": { "$ref": "#/$defs/material", "description": "A strip of carpet down the middle." },
+          "rails": { "enum": ["both", "left", "right", "none"], "description": "Sides as seen climbing. Both unless given." },
+          "rail": { "$ref": "#/$defs/material" },
+          "panel": { "$ref": "#/$defs/material", "description": "A sheet, such as glass, instead of balusters." }
+        }
+      }
+    },
+    "landings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "A platform between flights.",
+        "additionalProperties": false,
+        "required": ["id", "rect", "y", "material"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "storey": { "$ref": "#/$defs/storey" },
+          "rect": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" }, "description": "[west, north, east, south]" },
+          "y": { "type": "number", "description": "Height of its top above the storey's floor." },
+          "material": { "$ref": "#/$defs/material" }
+        }
+      }
+    },
+    "rails": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "A railing along an edge.",
+        "additionalProperties": false,
+        "required": ["id", "from", "to", "material"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "storey": { "$ref": "#/$defs/storey" },
+          "from": { "$ref": "#/$defs/point" },
+          "to": { "$ref": "#/$defs/point" },
+          "y": { "type": "number" },
+          "material": { "$ref": "#/$defs/material" },
+          "panel": { "$ref": "#/$defs/material", "description": "A sheet, such as glass, instead of balusters." }
+        }
+      }
     }
   },
   "$defs": {
+    "storey": { "type": "integer", "minimum": 0, "description": "Which storey it is on, counting from 0. Heights count from that storey's floor." },
     "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "Unique in its list. Hand edits and saves refer to it, so do not rename it lightly." },
     "point": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
     "material": { "type": "string", "description": "A file name in art/materials." },

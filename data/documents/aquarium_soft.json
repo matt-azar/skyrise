@@ -1,0 +1,39 @@
+{
+  "jar": {
+    "name": "jar log", "style": "plain", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Prospera: Jar Log" }, { "line": true },
+      { "columns": [["Jar", "Lid", "Time"], ["1", "Loose", "4 min"], ["2", "Tight", "2 min"], ["3", "Tight, taped", "1 min"], ["4", "Child-proof", "50 sec"]] },
+      { "gap": 10 },
+      { "text": "Shrimp inside. Drop it through the flap and let her work. She likes to be watched, up to a point." },
+      { "gap": 8 },
+      { "hand": "Lid was on the floor again. The tank was shut. I checked it twice." },
+      { "gap": 6 },
+      { "hand": "Then where did you find the jar?" },
+      { "hand": "On the shelf." }
+    ]]
+  },
+  "whereabouts": {
+    "name": "keeper's list", "style": "plain", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "If She Is Not in the Den" }, { "line": true },
+      { "text": "1. Do not run." },
+      { "text": "2. Follow the floor." },
+      { "text": "3. Look in the cupboard, the sink and the coats." },
+      { "text": "4. Leave her be. She is back by morning." },
+      { "gap": 10 },
+      { "hand": "She was in my coat. She had done up the buttons." }
+    ]]
+  },
+  "lullaby": {
+    "name": "music card", "style": "plain", "size": [0.24, 0.2],
+    "pages": [[
+      { "title": "Lullaby for Seven Columns", "center": true }, { "line": true },
+      { "text": "Slowly, like breathing. Let every note finish before you miss it." },
+      { "gap": 10 },
+      { "hand": "The last bar is empty on every copy. Please stop writing in." },
+      { "gap": 6 },
+      { "hand": "It isn't us. We hear it on the stairs." }
+    ]]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "log": {
+    "name": "the Well log", "style": "typed", "size": [0.21, 0.28],
+    "pages": [
+      [
+        { "title": "The Well: Keeper's Log" }, { "line": true },
+        { "columns": [["Shaft", "6.0 by 5.4 m"], ["Water", "50 degrees, always"], ["Bell", "No. 2, for one"], ["Cable", "43 m"], ["Depth", ""]] },
+        { "gap": 12 },
+        { "text": "Write down what you did, not what you saw." },
+        { "gap": 8 },
+        { "hand": "Mon. Skimmed the top. One leaf. No trees in this room." },
+        { "hand": "Tues. Bell oiled. Lamp good. Phone good." }
+      ],
+      [
+        { "hand": "Weds. Two sardines, 9:10. Three knocks, 9:16. It is getting quicker." },
+        { "hand": "Thurs. Water up 4 cm. Down again by lunch. Left a note for Building Services." },
+        { "hand": "Fri. Building Services say the shaft ends at Basement 3. Asked them to come and look. They would rather not." }
+      ],
+      [
+        { "hand": "Mon. Lost my good pen off the rail. Found it by the gate, wet. Said thank you." },
+        { "hand": "Tues. New cable came. Same length as the old one. Same length as the order before." },
+        { "hand": "Weds. Turned the lamp off at the bottom to save the bulb. Counted 118 lights. Went back up." }
+      ],
+      [
+        { "hand": "Thurs. 117." },
+        { "hand": "Fri. Nothing to report. It went by twice." },
+        { "hand": "Sat. Please feed it before you go down and not after. That is only manners." },
+        { "gap": 10 },
+        { "hand": "Where is No. 1?", "color": "8c2c20" },
+        { "hand": "In use.", "color": "25356b" }
+      ]
+    ]
+  }
+}

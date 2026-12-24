@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/office80/archive_cart.gd" id="ext_1"]
+
+[node name="Office80ArchiveCart" type="StaticBody3D" unique_id=41880884]
+script = ExtResource("ext_1")
