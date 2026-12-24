@@ -32,6 +32,8 @@ static func model(path: String) -> Dictionary[String, Mesh]:
 static func dress(node: GeometryInstance3D, pictures := false) -> void:
 	node.material_override = load("res://art/materials/pier_carousel_%s.tres" % ("pictures" if pictures else "paint")) as Material
 	node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF # Lamps here cast none, so it would only cost time.
+	node.lod_bias = 0.7
 
 
 func painted(mesh: Mesh, parent: Node3D, pictures := false) -> MeshInstance3D:

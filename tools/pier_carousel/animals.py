@@ -109,9 +109,9 @@ class Beast:
         """A twisted brass pole. It turns three leaves around as it climbs."""
         sleeve, top = 0.3, self.pole_top
         rows = []
-        for h in np.linspace(sleeve, top - 0.3, 34):
+        for h in np.linspace(sleeve, top - 0.3, 42):
             rows.append([(math.cos(a) * r, h, math.sin(a) * r) for a in np.arange(9) / 9 * math.tau
-                         for r in [0.0195 + 0.0065 * math.cos(3 * (a - h * 17))]])
+                         for r in [0.0185 + 0.0055 * math.cos(3 * (a - h * 17))]])
         self.mesh.grid(rows, BRASS, GILT, ring=True, rub=0.7, flip=True)
         self.mesh.tube([(0, top - 0.31, 0), (0, top, 0)], 0.018, rgb("55504a"), GILT, 8)
         self.mesh.tube([(0, bottom, 0), (0, sleeve + 0.01, 0)], 0.022, BRASS, GILT, 9)
@@ -265,6 +265,12 @@ def mane(beast, color, side=1, wild=1.0, locks=15, seed=0, pose=None):
             out = c.slope(path)
             out[0] = [side * 0.3, 1, 0]
             beast.mesh.lock(path, dice.uniform(0.058, 0.074), 0.03, color * dice.uniform(0.85, 1.1), out, clay=c, steps=2, sides=5)
+    for i in range(locks): # A short row over the crest, so that a rider sees no bare neck
+        t = (i + 0.3) / locks
+        f, u = [np.interp(t * (len(neck) - 1), np.arange(len(neck)), neck[:, k]) for k in (0, 1)]
+        long = dice.uniform(0.07, 0.11)
+        path = c.hug([P(f + 0.01, u, 0.03 * side), P(f, u, -0.012 * side), P(f - 0.015, u - long * 0.5, -0.05 * side), P(f - 0.05, u - long, -0.062 * side)], 0.014)
+        beast.mesh.lock(path, 0.072, 0.024, color * dice.uniform(0.85, 1.08), c.slope(path), clay=c, steps=2, sides=5)
     H, L, D, S, _, _ = beast.head
     for i in range(6):
         s = (i - 2.5) / 2.5

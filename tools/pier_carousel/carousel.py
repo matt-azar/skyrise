@@ -99,6 +99,9 @@ def rotor():
                     drop = lambda s, on: 0.05 * on * math.sin(math.pi * min((1 - s) * 1.1, 1))
                     q = np.array([(edge * a[0], a[1] - drop(a[0], sag0), z0 * a[0]), (edge * a[0], a[1] - drop(a[0], sag1), z1 * a[0]), (edge * b[0], b[1] - drop(b[0], sag1), z1 * b[0]), (edge * b[0], b[1] - drop(b[0], sag0), z0 * b[0])])
                     m.quad(q, tone * (1.0 if u0 else 0.96), LEATHER, open_=1.0, rub=0.1)
+                    if (k, j, a[0]) in ((0, 1, 0.72), (7, 2, 1.0), (5, 0, 0.46)) and not u0: # Patches
+                        mid = q.mean(0)
+                        m.quad(mid + (q - mid) * (0.62, 1, 0.8) * 1.1 + np.array([0, 0.012, 0]) , rgb("8d8468") if j % 2 else rgb("7a5a48"), LEATHER, rub=0.4)
                     m.quad(q[::-1] - np.array([0, 0.012, 0]), tone * 0.55, LEATHER, open_=0.75, rub=0.1)
             for h in range(2): # Scallops
                 z0, z1 = cuts[j] + (cuts[j + 1] - cuts[j]) * h / 2, cuts[j] + (cuts[j + 1] - cuts[j]) * (h + 1) / 2
@@ -396,7 +399,7 @@ def airship():
         for i in range(4):
             for j in (0, 3):
                 p = np.array(rows[i][j])
-                m.box((0.012, 0.004, 0.03), p + unit(p - (0, H, p[2])) * 0.003, DARK)
+                m.box((0.024, 0.004, 0.008), p + unit(p - (0, H, p[2])) * 0.003, rgb("5a4c3a"), LEATHER)
     m.ball((0, H, -L - 0.0), 0.07, brass, GILT, 10, (1, 1, 1.5))
     m.ball((0, H, L), 0.05, brass, GILT, 8)
     for a in (0, 1, 2, 3): # Tail fins
@@ -405,8 +408,8 @@ def airship():
     m.tube([(0, H + R + 0.01, -0.45), (0, H + 0.58, 0), (0, H + R + 0.01, 0.45)], 0.014, IRON, GILT, 6)
     m.tube([(0.03 * math.sin(a), H + 0.555 + 0.03 * math.cos(a), 0) for a in np.linspace(0, math.tau, 9)], 0.009, IRON, GILT, 5)
     # Gondola: a clinker-built boat
-    line = np.linspace(-0.82, 0.78, 13)
-    wide = lambda z: 0.34 * max(1 - (abs(z) / 0.86) ** 3.2, 0.0) ** 0.7 + 0.02
+    line = 0.86 * np.sin(np.linspace(-1, 1, 15) * math.pi / 2)
+    wide = lambda z: 0.33 * max(1 - (abs(z) / 0.861) ** 2.6, 0.0) ** 0.62 + 0.013
     rim = lambda z: 0.44 + 0.12 * (z / 0.8) ** 2
     rows_out, tones = [], []
     for s in (-1, 1):
@@ -417,6 +420,8 @@ def airship():
             m.grid([[at(f0, z, 0.012), at(f1, z, 0.0)] for z in line], tone, PAINT, flip=s < 0, rub=0.4)
             m.grid([[at(f0, z, -0.012), at(f1, z, -0.012)] for z in line], tone * 0.7, PAINT, flip=s > 0, open_=0.75)
         m.tube([(s * (wide(z)), rim(z) + 0.008, z) for z in line], 0.017, BRASS, GILT, 6)
+    for e in (-1, 1): # Stem and stern posts
+        m.tube([(0, -0.02, e * 0.84), (0, 0.3, e * 0.875), (0, rim(0.86) + 0.05, e * 0.87)], 0.02, rgb("5d4632"), PAINT, 6, 2, caps=True)
     m.quad([(-0.2, 0.004, 0.7), (0.2, 0.004, 0.7), (0.2, 0.004, -0.7), (-0.2, 0.004, -0.7)], WOOD * 0.7, LEATHER, open_=0.6)
     m.quad([(-0.2, 0.0, -0.7), (0.2, 0.0, -0.7), (0.2, 0.0, 0.7), (-0.2, 0.0, 0.7)], WOOD * 0.5, LEATHER)
     m.box((0.6, 0.05, 0.3), (0, 0.27, 0.25), rgb("7b2a2c"), LEATHER, 0.02, open_=0.8)

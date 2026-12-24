@@ -73,6 +73,7 @@ func _ready() -> void:
 	clock.autostart = true
 	clock.timeout.connect(_behind_back)
 	add_child(clock)
+	if Args.has("shots"): _count() #TEMP
 
 
 func capture() -> Variant:
@@ -114,7 +115,7 @@ func _build() -> void:
 		var mount := pivot(Vector3.ZERO, arm)
 		var small := 1.0 if int(about[2]) == 0 else 0.86
 		mount.scale = Vector3.ONE * small
-		painted(model(about[0])[about[0]], mount)
+		painted(model(about[0])[about[0]], mount).lod_bias = 0.6 if small == 1.0 else 0.4
 		handle("Ride %s" % about[3], Vector3(0.6, 0.8, 1.2), Vector3(0, 0.05, 0), _climb.bind(i), mount)
 		_mounts.append(mount)
 		_block(Vector3(0.24, 1.2, 1.0), arm.transform * Vector3(_row(i), 1.2, 0), arm.rotation.y)
@@ -375,7 +376,7 @@ func _take_seat() -> void:
 	_picked = false
 	var mount := _mounts[chosen]
 	seat.view.reparent(mount, false)
-	seat.view.position = Vector3(0.11, 0.88, 0.17) if chosen < ANIMALS.size() else Vector3(0.24, 1.24, 0.36)
+	seat.view.position = Vector3(0.17, 0.9, 0.31) if chosen < ANIMALS.size() else Vector3(0.24, 1.24, 0.36)
 	seat.say_hint(_hint())
 
 
@@ -491,3 +492,12 @@ func _behind_back() -> void:
 	var crank := THROW * cos(angle * 4.0 + int(ANIMALS[GRAY][1]) * 2.4 + PI)
 	_gray_lift = ([-THROW, 0.0, THROW] as Array[float]).pick_random() - crank
 	_pose(0.0)
+
+
+func _count() -> void: #TEMP
+	await get_tree().create_timer(8.0).timeout #TEMP
+	var all: Array[Node3D] = [self, get_parent().get_node(^"CarouselOrgan") as Node3D, get_parent().get_node(^"CarouselAirships") as Node3D] #TEMP
+	for show_it: bool in [true, false, true]: #TEMP
+		for one: Node3D in all: one.visible = show_it #TEMP
+		for i: int in 3: await RenderingServer.frame_post_draw #TEMP
+		print("shot stats ", show_it, " ", get_viewport().get_camera_3d().global_position, " ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)) #TEMP

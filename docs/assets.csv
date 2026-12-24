@@ -1251,3 +1251,5 @@ art/textures/pier_boards/,"weathered_planks, bleached and stained by tools/asset
 art/textures/pier_canvas_*/,Stained awning canvas drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
 art/textures/pier_rust/,Rusting painted iron drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
 art/textures/pier_sky/,Painted night sky drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
+art/models/pier_carousel/,"The carousel, its animals, band organ and airships, carved by tools/pier_carousel",Made for Skyrise,Skyrise,Own work
+art/textures/pier_carousel/,Painted scenes and wear drawn by tools/pier_carousel/art.py,Made for Skyrise,Skyrise,Own work
