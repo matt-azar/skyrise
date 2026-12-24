@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from f5ae7e70f3a791060b7cce2453f35d92 as 9d8cc2bbfea70d5eef31088e1551481b
+; built from ba6da6e5e79ccbd45ea8b6989fd41f58 as 3857a80d0a49e65990fb76cce47066ea
 
 [ext_resource type="Material" path="res://art/materials/rest_wood_loose.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/restaurant/cellar/theories.gd" id="ext_2"]
@@ -12,7 +12,7 @@ roughness = 0.95
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(62, 62)
 _surfaces = [{
-"aabb": AABB(-0.68, -0.48999998, 0, 1.36, 0.97999996, 0.012),
+"aabb": AABB(-0.68, -0.48999998, -0.0015000002, 1.36, 0.97999996, 0.012),
 "attribute_data": PackedByteArray("lVLKPuec8z6VUso+CCEEPPjeOz/nnPM++N47PwghBDxjjLE+CCEEPGOMsT7nnPM+CCEEPAghBDwIIQQ855zzPgghBDx8730/CCEEPHTOeT9jjLE+fO99P2OMsT50znk/+N47P3TOeT/43js/fO99P5VSyj50znk/lVLKPnzvfT9ba20/55zzPltrbT8IIQQ8U0ppP+ec8z5TSmk/CCEEPOec8z5ba20/CCEEPFtrbT/nnPM+U0ppPwghBDxTSmk/"),
 "format": 34359742503,
 "index_count": 36,
@@ -21,7 +21,7 @@ _surfaces = [{
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
-"vertex_data": PackedByteArray("exQuv0fh+j6mm0Q8exQuP0fh+j6mm0Q8exQuv0fh+r6mm0Q8exQuP0fh+r6mm0Q8exQuP0fh+j4AAAAAexQuv0fh+j4AAAAAexQuP0fh+r4AAAAAexQuv0fh+r4AAAAAexQuP0fh+j6mm0Q8exQuP0fh+j4AAAAAexQuP0fh+r6mm0Q8exQuP0fh+r4AAAAAexQuv0fh+j4AAAAAexQuv0fh+j6mm0Q8exQuv0fh+r4AAAAAexQuv0fh+r6mm0Q8exQuP0fh+j6mm0Q8exQuv0fh+j6mm0Q8exQuP0fh+j4AAAAAexQuv0fh+j4AAAAAexQuv0fh+r6mm0Q8exQuP0fh+r6mm0Q8exQuv0fh+r4AAAAAexQuP0fh+r4AAAAA/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+"vertex_data": PackedByteArray("exQuv0fh+j4xCCw8exQuP0fh+j4xCCw8exQuv0fh+r4xCCw8exQuP0fh+r4xCCw8exQuP0fh+j6om8S6exQuv0fh+j6om8S6exQuP0fh+r6om8S6exQuv0fh+r6om8S6exQuP0fh+j4xCCw8exQuP0fh+j6om8S6exQuP0fh+r4xCCw8exQuP0fh+r6om8S6exQuv0fh+j6om8S6exQuv0fh+j4xCCw8exQuv0fh+r6om8S6exQuv0fh+r4xCCw8exQuP0fh+j4xCCw8exQuv0fh+j4xCCw8exQuP0fh+j6om8S6exQuv0fh+j6om8S6exQuv0fh+r4xCCw8exQuP0fh+r4xCCw8exQuv0fh+r6om8S6exQuP0fh+r6om8S6/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
 }, {
 "aabb": AABB(-0.71, -0.52, 9.313226e-10, 1.42, 1.04, 0.028),
 "attribute_data": PackedByteArray("W2ttP1trbT9TSmk/W2ttP1trbT+ttRY/U0ppP621Fj8RQkg/W2ttPxljTD9ba20/EUJIP621Fj8ZY0w/rbUWP++9Nz+ttRY/+N47P621Fj/vvTc/W2ttP/jeOz9ba20/OudcP1trbT8yxlg/W2ttPzrnXD+ttRY/MsZYP621Fj90znk/vvdePnTOeT+dc04+fO99P773Xj58730/nXNOPnTOeT865xw+dM55PxljDD58730/OuccPnzvfT8ZYww+55zzPjrnXD8IIQQ8OudcP+ec8z4yxlg/CCEEPDLGWD8ZY0w/CCEEPBljTD/nnPM+EUJIPwghBDwRQkg/55zzPnTOeT8IIQQ8fO99PwghBDx0znk/jDHGPHzvfT+MMcY8fO99P2uttT10znk/a621PXzvfT8ppZQ9dM55PymllD0yxlg/55zzPjLGWD8IIQQ8OudcP+ec8z4651w/CCEEPOec8z4RQkg/CCEEPBFCSD/nnPM+GWNMPwghBDwZY0w/11orP1trbT/OOSc/W2ttP9daKz+ttRY/zjknP621Fj9ba20/jDEGP1trbT+VUgo/rbUWP4wxBj+ttRY/lVIKP4wxBj+MMQY/lVIKP4wxBj+MMQY/OudcP5VSCj8651w/ttYaP1trbT+ttRY/W2ttP7bWGj+ttRY/rbUWP621Fj9TSmk/fO99P1NKaT90znk/W2ttP3zvfT9ba20/dM55PzLGWD98730/MsZYP3TOeT8651w/fO99PzrnXD90znk/55zzPvjeOz8IIQQ8+N47P+ec8z7vvTc/CCEEPO+9Nz8IIQQ8lVIKP+ec8z6VUgo/CCEEPIwxBj/nnPM+jDEGP4wxBj9TSmk/lVIKP1NKaT+MMQY/W2ttP5VSCj9ba20/GWNMP3zvfT8RQkg/fO99PxljTD90znk/EUJIP3TOeT/nnPM+zjknPwghBDzOOSc/55zzPtdaKz8IIQQ811orP+ec8z6ttRY/CCEEPK21Fj/nnPM+ttYaPwghBDy21ho/"),

@@ -22,7 +22,7 @@ import shell
 
 LEVEL, FLOOR = 3, "restaurant"
 places, lights, walls, views, broken = list(shell.PLACES), list(shell.LIGHTS), list(shell.WALLS), list(shell.VIEWS), []
-floor_kit.wprops("restaurant", shell.PROPS)
+floor_kit.wprops("restaurant", shell.PROPS, apart=True)
 for path in sorted(HERE.glob("*.py")):
     area = path.stem
     if area in ("build", "kit", "shell"):
@@ -37,7 +37,7 @@ for path in sorted(HERE.glob("*.py")):
         assert item["id"].startswith(area + "_"), f"{path.name}: {item['id']} must start with {area}_"
     for name in module.PROPS:
         assert name.startswith(f"rest_{area}_"), f"{path.name}: {name} must start with rest_{area}_"
-    floor_kit.wprops(f"restaurant_{area}", module.PROPS)
+    floor_kit.wprops(f"restaurant_{area}", module.PROPS, apart=True)
     places += module.PLACES
     lights += module.LIGHTS
     walls += getattr(module, "WALLS", [])

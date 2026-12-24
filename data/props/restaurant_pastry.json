@@ -257,9 +257,9 @@
     ]},
     "rest_pastry_rack": {"merge": true, "script": "res://game/props/restaurant/pastry/rack.gd", "lods": true, "boxes": [
       {"size": [0.03, 1.9, 0.03], "at": [-0.5, 0, -0.22], "material": "#1e1f21 r0.55 m0.5", "solid": false},
-      {"size": [0.03, 1.9, 0.03], "at": [-0.5, 0, 0.22], "material": "#1e1f21 r0.55 m0.5", "solid": false},
+      {"size": [0.03, 1.9, 0.03], "at": [-0.5, 0, 0.2215], "material": "#1e1f21 r0.55 m0.5", "solid": false},
       {"size": [0.03, 1.9, 0.03], "at": [0.5, 0, -0.22], "material": "#1e1f21 r0.55 m0.5", "solid": false},
-      {"size": [0.03, 1.9, 0.03], "at": [0.5, 0, 0.22], "material": "#1e1f21 r0.55 m0.5", "solid": false},
+      {"size": [0.03, 1.9, 0.03], "at": [0.5, 0, 0.2215], "material": "#1e1f21 r0.55 m0.5", "solid": false},
       {"size": [1, 0.012, 0.46], "at": [0, 0.15, 0], "material": "#a9adae r0.3 m0.85", "solid": false},
       {"size": [1, 0.03, 0.01], "at": [0, 0.15, 0.23], "material": "#a9adae r0.3 m0.85", "solid": false},
       {"size": [1, 0.012, 0.46], "at": [0, 0.55, 0], "material": "#a9adae r0.3 m0.85", "solid": false},

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from ae32656714cae7ffa2feaf6d953f1d91 as 91c8a355493bfb90045fbd2fe4ac6010
+; built from a534cbad923b05368833aad8cc39b6b8 as c98606ca6a0fa41a6de69b123629a7d8
 
 [ext_resource type="Material" path="res://art/materials/rest_wood_loose.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/restaurant/salon/slot.gd" id="ext_2"]
@@ -18,7 +18,7 @@ roughness = 0.34
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(42, 38)
 _surfaces = [{
-"aabb": AABB(-0.16, 1.43, -0.006, 0.32, 0.26, 0.012),
+"aabb": AABB(-0.1585, 1.4345, -0.006, 0.32, 0.26, 0.012),
 "attribute_data": PackedByteArray("MQwDPwAAgD6GYZg+AACAPjEMAz82lFc8hmGYPjaUVzx6nmc+NpRXPHqeZz4AAIA+MQxDPDaUVzwxDEM8AACAPkmSZD/YUN4+6HleP9hQ3j5JkmQ/G8orP+h5Xj8byis/MQwDP4fyWj8xDAM/KK9hP4ZhmD6H8lo/hmGYPiivYT/DMEw/KK9hP1VVFT8or2E/wzBMP4fyWj9VVRU/h/JaP3qeZz4or2E/MQxDPCivYT96nmc+h/JaPzEMQzyH8lo/"),
 "format": 34359742503,
 "index_count": 36,
@@ -27,7 +27,7 @@ _surfaces = [{
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
-"vertex_data": PackedByteArray("CtcjvutR2D+mm8Q7CtcjPutR2D+mm8Q7Ctcjvj0Ktz+mm8Q7CtcjPj0Ktz+mm8Q7CtcjPutR2D+mm8S7CtcjvutR2D+mm8S7CtcjPj0Ktz+mm8S7Ctcjvj0Ktz+mm8S7CtcjPutR2D+mm8Q7CtcjPutR2D+mm8S7CtcjPj0Ktz+mm8Q7CtcjPj0Ktz+mm8S7CtcjvutR2D+mm8S7CtcjvutR2D+mm8Q7Ctcjvj0Ktz+mm8S7Ctcjvj0Ktz+mm8Q7CtcjPutR2D+mm8Q7CtcjvutR2D+mm8Q7CtcjPutR2D+mm8S7CtcjvutR2D+mm8S7Ctcjvj0Ktz+mm8Q7CtcjPj0Ktz+mm8Q7Ctcjvj0Ktz+mm8S7CtcjPj0Ktz+mm8S7/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+"vertex_data": PackedByteArray("000ivmDl2D+mm8Q7QWAlPmDl2D+mm8Q7000ivrKdtz+mm8Q7QWAlPrKdtz+mm8Q7QWAlPmDl2D+mm8S7000ivmDl2D+mm8S7QWAlPrKdtz+mm8S7000ivrKdtz+mm8S7QWAlPmDl2D+mm8Q7QWAlPmDl2D+mm8S7QWAlPrKdtz+mm8Q7QWAlPrKdtz+mm8S7000ivmDl2D+mm8S7000ivmDl2D+mm8Q7000ivrKdtz+mm8S7000ivrKdtz+mm8Q7QWAlPmDl2D+mm8Q7000ivmDl2D+mm8Q7QWAlPmDl2D+mm8S7000ivmDl2D+mm8S7000ivrKdtz+mm8Q7QWAlPrKdtz+mm8Q7000ivrKdtz+mm8S7QWAlPrKdtz+mm8S7/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
 }, {
 "aabb": AABB(-0.095, 1.5325, 0.0005000001, 0.19, 0.055000067, 0.006),
 "attribute_data": PackedByteArray("SZJkPw3ltT5iGEY/DeW1PkmSZD95DWU+YhhGP3kNZT5JkmQ/NpRXPEmSZD/lNRQ+YhhGPzaUVzxiGEY/5TUUPsMwTD/YUN4+YhhGP9hQ3j7DMEw/lNcQP2IYRj+U1xA/YhgGPg3ldT9iGAY+r6F8PzEMQzwN5XU/MQxDPK+hfD9JkqQ+r6F8P/Q8Tz6voXw/SZKkPg3ldT/0PE8+DeV1P0mSZD8or2E/SZJkPwAAQD/oeV4/KK9hP+h5Xj8AAEA/"),

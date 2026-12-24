@@ -56,7 +56,7 @@
     ]},
     "rest_cellar_bin": {"merge": true, "script": "res://game/props/restaurant/cellar/bin.gd", "boxes": [
       {"size": [1.84, 0.1, 0.44], "at": [0, 0, 0], "material": "#3f2918 r0.8", "solid": false},
-      {"size": [1.76, 2, 0.02], "at": [0, 0.1, -0.2], "material": "#171310 r1", "solid": false},
+      {"size": [1.76, 2, 0.02], "at": [0, 0.1, -0.2015], "material": "#171310 r1", "solid": false},
       {"size": [1.88, 0.05, 0.47], "at": [0, 2.1, 0], "material": "deep_wood", "radius": 0.012, "solid": false},
       {"size": [1.8, 2.1, 0.4], "at": [0, 0, -0.02], "material": "none"},
       {"size": [0.03, 2, 0.42], "at": [-0.88, 0.1, 0], "material": "deep_wood", "solid": false},
@@ -71,7 +71,7 @@
     ]},
     "rest_cellar_count_bin": {"merge": true, "script": "res://game/props/restaurant/cellar/bin.gd", "boxes": [
       {"size": [0.96, 0.1, 0.44], "at": [0, 0, 0], "material": "#3f2918 r0.8", "solid": false},
-      {"size": [0.88, 1.6, 0.02], "at": [0, 0.1, -0.2], "material": "#171310 r1", "solid": false},
+      {"size": [0.88, 1.6, 0.02], "at": [0, 0.1, -0.2015], "material": "#171310 r1", "solid": false},
       {"size": [1, 0.05, 0.47], "at": [0, 1.7, 0], "material": "deep_wood", "radius": 0.012, "solid": false},
       {"size": [0.92, 1.7, 0.4], "at": [0, 0, -0.02], "material": "none"},
       {"size": [0.03, 1.6, 0.42], "at": [-0.44, 0.1, 0], "material": "deep_wood", "solid": false},
@@ -434,7 +434,7 @@
       {"size": [0.8, 0.84, 0.58], "at": [0, 0, 0], "material": "none"}
     ]},
     "rest_cellar_clock": {"merge": true, "script": "res://game/props/restaurant/cellar/clock.gd", "boxes": [
-      {"size": [0.34, 0.92, 0.012], "at": [0, -0.42, 0.006], "material": "#2a1a12 r0.8", "solid": false},
+      {"size": [0.34, 0.92, 0.012], "at": [0, -0.42, 0.0045], "material": "#2a1a12 r0.8", "solid": false},
       {"size": [0.03, 0.62, 0.075], "at": [-0.145, -0.33, 0.04], "material": "rest_wood_loose", "solid": false},
       {"size": [0.03, 0.62, 0.075], "at": [0.145, -0.33, 0.04], "material": "rest_wood_loose", "solid": false},
       {"size": [0.34, 0.04, 0.09], "at": [0, -0.35, 0.045], "material": "rest_wood_loose", "radius": 0.01, "solid": false},
@@ -450,7 +450,7 @@
       {"size": [2.52, 1.7, 0.02], "at": [0, 0.12, -0.215], "material": "#14565c r0.5", "solid": false},
       {"size": [2.55, 0.03, 0.47], "at": [0, 1.8, 0], "material": "#14565c r0.5", "solid": false},
       {"size": [2.54, 0.12, 0.44], "at": [0, 0, 0], "material": "#0f4247 r0.5", "solid": false},
-      {"size": [2.52, 0.02, 0.42], "at": [0, 0.12, 0], "material": "#0f4247 r0.5", "solid": false},
+      {"size": [2.52, 0.02, 0.42], "at": [0, 0.12, 0.0015], "material": "#0f4247 r0.5", "solid": false},
       {"size": [2.52, 1.82, 0.4], "at": [0, 0, -0.02], "material": "none"},
       {"size": [0.02, 1.7, 0.42], "at": [-1.26, 0.12, 0], "material": "#14565c r0.5", "solid": false},
       {"size": [0.02, 1.7, 0.42], "at": [-0.9, 0.12, 0], "material": "#14565c r0.5", "solid": false},
@@ -590,11 +590,11 @@
       {"size": [2, 0.46, 0.78], "at": [0, 0, 0], "material": "none"}
     ]},
     "rest_cellar_key_cabinet": {"merge": true, "script": "res://game/props/hinged.gd", "boxes": [
-      {"size": [0.5, 0.62, 0.012], "at": [0, -0.31, 0.006], "material": "#5a3a22 r0.8", "solid": false},
+      {"size": [0.5, 0.62, 0.012], "at": [0.0045, -0.31, 0.0015], "material": "#5a3a22 r0.8", "solid": false},
       {"size": [0.02, 0.62, 0.13], "at": [-0.24, -0.31, 0.065], "material": "rest_wood_loose", "solid": false},
       {"size": [0.02, 0.62, 0.13], "at": [0.24, -0.31, 0.065], "material": "rest_wood_loose", "solid": false},
       {"size": [0.5, 0.02, 0.13], "at": [0, -0.31, 0.065], "material": "rest_wood_loose", "solid": false},
-      {"size": [0.5, 0.02, 0.13], "at": [0, 0.29, 0.065], "material": "rest_wood_loose", "solid": false},
+      {"size": [0.5, 0.02, 0.13], "at": [0, 0.2915, 0.065], "material": "rest_wood_loose", "solid": false},
       {"size": [0.34, 0.21, 0.072], "at": [0, 0, 0], "material": "#b08a45 r0.34 m0.85", "solid": false, "shape": "tube", "points": [[-0.17, 0.2, 0.012], [-0.17, 0.196, 0.03], [-0.17, 0.21, 0.036]], "sides": 5},
       {"size": [0.024, 0.003, 0.024], "at": [-0.17, 0.185, 0.03], "material": "#a9adae r0.3 m0.85", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0.007, 0], [0.012, 0], [0.012, 0.003], [0.007, 0.003]], "sides": 10},
       {"size": [0.005, 0.055, 0.004], "at": [-0.17, 0.122, 0.03], "material": "#a9adae r0.3 m0.85", "solid": false},
@@ -643,7 +643,7 @@
       {"size": [0.024, 0.036, 0.002], "at": [0.158, -0.06, 0.036], "material": "#e4d8bb r0.9", "turn": [0, 0, 12], "solid": false}
     ]},
     "rest_cellar_notices": {"merge": true, "boxes": [
-      {"size": [1.15, 0.8, 0.012], "at": [0, -0.4, 0.006], "material": "#a9824e r0.95", "solid": false},
+      {"size": [1.15, 0.8, 0.012], "at": [0, -0.4, 0.0045], "material": "#a9824e r0.95", "solid": false},
       {"size": [0.04, 0.86, 0.028], "at": [-0.575, -0.43, 0.014], "material": "rest_wood_loose", "solid": false},
       {"size": [1.21, 0.04, 0.028], "at": [0, -0.42, 0.014], "material": "rest_wood_loose", "solid": false},
       {"size": [0.04, 0.86, 0.028], "at": [0.575, -0.43, 0.014], "material": "rest_wood_loose", "solid": false},
@@ -654,7 +654,7 @@
       {"size": [0.014, 0.014, 0.014], "at": [0.44, -0.1, 0.018], "material": "#1f6468 r0.3", "solid": false, "shape": "sphere", "sides": 8}
     ]},
     "rest_cellar_theories": {"merge": true, "script": "res://game/props/restaurant/cellar/theories.gd", "boxes": [
-      {"size": [1.36, 0.98, 0.012], "at": [0, -0.49, 0.006], "material": "#a9824e r0.95", "solid": false},
+      {"size": [1.36, 0.98, 0.012], "at": [0, -0.49, 0.0045], "material": "#a9824e r0.95", "solid": false},
       {"size": [0.04, 1.04, 0.028], "at": [-0.68, -0.52, 0.014], "material": "rest_wood_loose", "solid": false},
       {"size": [1.42, 0.04, 0.028], "at": [0, -0.51, 0.014], "material": "rest_wood_loose", "solid": false},
       {"size": [0.04, 1.04, 0.028], "at": [0.68, -0.52, 0.014], "material": "rest_wood_loose", "solid": false},
@@ -961,14 +961,14 @@
       {"size": [0.396, 0.2, 0.396], "at": [0, 1.438, 0], "material": "#f3e2bc r0.5 g0.5", "solid": false, "shape": "lathe", "points": [[0, 0.2], [0.075, 0.168], [0.155, 0.088], [0.198, 0]]}
     ]},
     "rest_cellar_frame": {"merge": true, "boxes": [
-      {"size": [0.35, 0.43, 0.008], "at": [0, -0.215, -0.006], "material": "#1d1a18 r0.8", "solid": false},
+      {"size": [0.35, 0.43, 0.008], "at": [0, -0.215, -0.0075], "material": "#1d1a18 r0.8", "solid": false},
       {"size": [0.03, 0.44, 0.03], "at": [-0.165, -0.22, 0.005], "material": "#b08a45 r0.34 m0.85", "solid": false},
       {"size": [0.36, 0.03, 0.03], "at": [0, -0.22, 0.005], "material": "#b08a45 r0.34 m0.85", "solid": false},
       {"size": [0.03, 0.44, 0.03], "at": [0.165, -0.22, 0.005], "material": "#b08a45 r0.34 m0.85", "solid": false},
       {"size": [0.36, 0.03, 0.03], "at": [0, 0.19, 0.005], "material": "#b08a45 r0.34 m0.85", "solid": false}
     ]},
     "rest_cellar_frame_wide": {"merge": true, "boxes": [
-      {"size": [0.47, 0.35, 0.008], "at": [0, -0.175, -0.006], "material": "#1d1a18 r0.8", "solid": false},
+      {"size": [0.47, 0.35, 0.008], "at": [0, -0.175, -0.0075], "material": "#1d1a18 r0.8", "solid": false},
       {"size": [0.03, 0.36, 0.03], "at": [-0.225, -0.18, 0.005], "material": "#b08a45 r0.34 m0.85", "solid": false},
       {"size": [0.48, 0.03, 0.03], "at": [0, -0.18, 0.005], "material": "#b08a45 r0.34 m0.85", "solid": false},
       {"size": [0.03, 0.36, 0.03], "at": [0.225, -0.18, 0.005], "material": "#b08a45 r0.34 m0.85", "solid": false},
