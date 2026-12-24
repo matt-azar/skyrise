@@ -1,5 +1,5 @@
 class_name HauntedFrontGrave
-extends Prop
+extends HauntedProp
 ## A small stone in the pet cemetery. The words are in data/haunted_front.json.
 ## The tortoise's has a bell on a string, in case of a mistake.
 

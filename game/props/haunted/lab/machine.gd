@@ -1,5 +1,5 @@
 class_name HauntedLifeMachine
-extends Prop
+extends HauntedProp
 ## Dr. Merrow's life machine. Pour in the electrolyte, crank until eight jars
 ## are lit, set three dials, and throw the switch in the thunder it makes. Then
 ## a small brass heart beats, and Ambrose can rest.
@@ -169,7 +169,7 @@ func _make_heart() -> void:
 	var red := "#8a2420 r0.28 m0.55"
 	var brass := "haunted_brass"
 	for side: float in [-1.0, 1.0]:
-		var lobe := part(Shapes.sphere(Vector3(0.105, 0.16, 0.115), Blocks.material(red)), Vector3(side * 0.026, 0, 0), _heart)
+		var lobe := part(HauntedShapes.sphere(Vector3(0.105, 0.16, 0.115), Blocks.material(red)), Vector3(side * 0.026, 0, 0), _heart)
 		lobe.rotation.z = side * 0.28
 	lathe([Vector2(0.076, -0.006), Vector2(0.08, 0), Vector2(0.076, 0.006)], Vector3(0, 0.012, 0), brass, _heart)
 	tube([Vector3(0.0, 0.06, 0), Vector3(0.0, 0.11, 0), Vector3(0.02, 0.135, 0), Vector3(0.055, 0.13, 0), Vector3(0.068, 0.1, 0)] as Array[Vector3], 0.014, brass, _heart)
@@ -229,7 +229,7 @@ func _make_globes() -> void:
 		var threads := ShaderMaterial.new()
 		threads.shader = preload("res://game/props/haunted/lab/globe.gdshader")
 		_globes.append(threads)
-		var glass := part(Shapes.sphere(Vector3.ONE * 0.4, null), at)
+		var glass := part(HauntedShapes.sphere(Vector3.ONE * 0.4, null), at)
 		glass.material_override = threads
 		glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		ball(0.03, at, "#d8c8ff g2.5")

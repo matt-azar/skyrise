@@ -1,5 +1,5 @@
 class_name HauntedMine
-extends Prop
+extends HauntedProp
 ## A mine painted on the cellar wall, with rails that run up to the paint and a
 ## cart. Touch it, and it is paint. Look away, and it is not.
 

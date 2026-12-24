@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9880c9c3b1f1a519b4d9fc8efe532565 as 9572e16f082b1f5be1809f2606ce95a9
+
+[ext_resource type="Script" path="res://game/props/haunted/nursery/medicine.gd" id="ext_1"]
+
+[node name="HauntedNurseryBathMedicine" type="StaticBody3D" unique_id=1029220242]
+script = ExtResource("ext_1")

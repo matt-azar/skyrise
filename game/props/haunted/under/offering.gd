@@ -93,11 +93,11 @@ static func _gift(what: String) -> Held:
 	var made := Held.new(&"grave_gift", what.trim_prefix("a ").capitalize() if not "," in what else "Milk tooth", Vector3(0.05, 0.03, 0.05))
 	made.pose = Transform3D(Basis.from_euler(Vector3(0.9, 0, 0)), Vector3(0.1, -0.13, -0.34))
 	if what.ends_with("marble"):
-		Blocks.add_mesh(made, "Marble", Shapes.sphere(Vector3.ONE * 0.022, Blocks.material("#3a7a9a r0.05")), Vector3(0, 0.011, 0))
+		Blocks.add_mesh(made, "Marble", HauntedShapes.sphere(Vector3.ONE * 0.022, Blocks.material("#3a7a9a r0.05")), Vector3(0, 0.011, 0))
 	elif what.contains("tooth"):
 		Blocks.add_mesh(made, "Paper", Blocks.box_mesh(Vector3(0.05, 0.002, 0.04), "#d8ccb0 r0.9"), Vector3(0, 0.001, 0))
-		Blocks.add_mesh(made, "Tooth", Shapes.sphere(Vector3(0.008, 0.01, 0.007), Blocks.material("#f0ead8 r0.3"), 10), Vector3(0, 0.006, 0))
+		Blocks.add_mesh(made, "Tooth", HauntedShapes.sphere(Vector3(0.008, 0.01, 0.007), Blocks.material("#f0ead8 r0.3"), 10), Vector3(0, 0.006, 0))
 	else:
 		var disc := "haunted_brass" if what.contains("button") else "#7a4426 r0.35 m1"
-		Blocks.add_mesh(made, "Disc", Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.012, 0), Vector2(0.0125, 0.0025), Vector2(0.01, 0.002), Vector2(0, 0.003)]), Blocks.material(disc)), Vector3.ZERO)
+		Blocks.add_mesh(made, "Disc", HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.012, 0), Vector2(0.0125, 0.0025), Vector2(0.01, 0.002), Vector2(0, 0.003)]), Blocks.material(disc)), Vector3.ZERO)
 	return made

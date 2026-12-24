@@ -27,7 +27,7 @@ func _ready() -> void:
 	rounded(Vector3(0.25, 0.035, 0.3), 0.014, Vector3(-0.14, 0.083, 0), "#5a6472 r0.95", body)
 	box(Vector3(0.07, 0.004, 0.09), Vector3(-0.14, 0.102, -0.08), "#e6e0d0 r0.95", body)
 	for i: int in 3:
-		part(Shapes.sphere(Vector3(0.085, 0.07, 0.085), Blocks.material(["#2a2a30 r1", "#4a3030 r1", "#2c3a34 r1"][i]), 12), Vector3(0.09 + 0.09 * i, 0.05, 0.12), body)
+		part(HauntedShapes.sphere(Vector3(0.085, 0.07, 0.085), Blocks.material(["#2a2a30 r1", "#4a3030 r1", "#2c3a34 r1"][i]), 12), Vector3(0.09 + 0.09 * i, 0.05, 0.12), body)
 	rounded(Vector3(0.13, 0.03, 0.19), 0.004, Vector3(0.11, 0.032, -0.06), "book_green", body)
 	tube([Vector3(0.21, 0.025, -0.14), Vector3(0.215, 0.025, 0.02)] as Array[Vector3], 0.004, "haunted_bone", body)
 	fuse(body)

@@ -1,5 +1,5 @@
 class_name HauntedDig
-extends Prop
+extends HauntedProp
 ## Soft earth in the coal cellar. A few shovelfuls down is a tin box that Miss
 ## Merrow buried where nobody afraid of dirt would look.
 
@@ -21,8 +21,8 @@ func _ready() -> void:
 	remember()
 	for i: int in SPADEFULS:
 		var a := i * 2.2
-		_soil.append(part(Shapes.sphere(Vector3(0.62, 0.24, 0.5), Blocks.material("haunted_earth"), 12), Vector3(cos(a) * 0.2 * minf(i, 1), 0.02 + 0.012 * i, sin(a) * 0.16 * minf(i, 1))))
-	_aside = part(Shapes.sphere(Vector3(0.8, 0.4, 0.6), Blocks.material("haunted_earth"), 14), Vector3(0.78, -0.05, -0.12))
+		_soil.append(part(HauntedShapes.sphere(Vector3(0.62, 0.24, 0.5), Blocks.material("haunted_earth"), 12), Vector3(cos(a) * 0.2 * minf(i, 1), 0.02 + 0.012 * i, sin(a) * 0.16 * minf(i, 1))))
+	_aside = part(HauntedShapes.sphere(Vector3(0.8, 0.4, 0.6), Blocks.material("haunted_earth"), 14), Vector3(0.78, -0.05, -0.12))
 	box(Vector3(0.72, 0.004, 0.56), Vector3(0, 0.008, 0), "#0c0908 r1")
 	_box = pivot(Vector3(0, 0.012, 0))
 	for wall: Array in [[Vector3(0.46, 0.13, 0.01), Vector3(0, 0.065, 0.15)], [Vector3(0.46, 0.13, 0.01), Vector3(0, 0.065, -0.15)], [Vector3(0.01, 0.13, 0.3), Vector3(0.23, 0.065, 0)], [Vector3(0.01, 0.13, 0.3), Vector3(-0.23, 0.065, 0)], [Vector3(0.46, 0.01, 0.3), Vector3(0, 0.005, 0)]]:

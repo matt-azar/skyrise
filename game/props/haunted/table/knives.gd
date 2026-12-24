@@ -25,7 +25,7 @@ func _ready() -> void:
 		var knife := pivot(Vector3(0, 0, 0.03))
 		var long := LENGTHS[i]
 		var blade := PackedVector2Array([Vector2(-0.018, 0.02), Vector2(0.018, 0.02), Vector2(0.018, -long * 0.35), Vector2(-0.006, -long * 0.62), Vector2(-0.018, -long * 0.62)])
-		HotelFood.mesh(knife, Shapes.prism(blade, 0.003, Blocks.material("haunted_silver")))
+		HotelFood.mesh(knife, HauntedShapes.prism(blade, 0.003, Blocks.material("haunted_silver")))
 		HotelFood.soft(knife, Vector3(0.024, 0.11, 0.018), 0.008, Vector3(0, 0.075, 0), "#1c1410 r0.4")
 		for k: int in 2:
 			HotelFood.ball(knife, Vector3(0.007, 0.007, 0.022), Vector3(0, 0.05 + 0.045 * k, 0), "haunted_brass", 8)

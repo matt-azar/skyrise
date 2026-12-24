@@ -171,7 +171,7 @@ func _person(paint: String) -> Node3D:
 	var made := pivot(Vector3.ZERO)
 	part(loft([Vector3(0, 0, 0), Vector3(0, 0.03, 0), Vector3(0, 0.055, 0), Vector3(0, 0.06, 0)], [Vector2(0.013, 0.012), Vector2(0.009, 0.008), Vector2(0.01, 0.007), Vector2(0.003, 0.003)], Blocks.material(paint), 12), Vector3.ZERO, made)
 	ball(0.0075, Vector3(0, 0.067, 0), "#d8b89a r0.6", made)
-	part(Shapes.sphere(Vector3(0.017, 0.014, 0.017), Blocks.material("#2a1a12 r0.8"), 10), Vector3(0, 0.071, -0.002), made)
+	part(HauntedShapes.sphere(Vector3(0.017, 0.014, 0.017), Blocks.material("#2a1a12 r0.8"), 10), Vector3(0, 0.071, -0.002), made)
 	return made
 
 
@@ -269,7 +269,7 @@ func _make_roof() -> void:
 	var outline := PackedVector2Array()
 	for point: Vector2 in slope:
 		outline.append(Vector2(-point.x, point.y) * SCALE)
-	part(Shapes.prism(outline, half * 2.0, Blocks.material("#343842 r0.8")), Vector3.ZERO, root).rotation.y = PI / 2.0
+	part(HauntedShapes.prism(outline, half * 2.0, Blocks.material("#343842 r0.8")), Vector3.ZERO, root).rotation.y = PI / 2.0
 	rounded(Vector3(half * 2.0, 0.012, 0.03), 0.004, Vector3(0, 3.6 * SCALE, 8.2 * SCALE), "haunted_iron", root)
 	for x: float in [-14.0, -5.0, 5.0, 14.0]:
 		rounded(Vector3(0.05, 0.12, 0.04), 0.003, Vector3(x * SCALE, 0.2, 11.5 * SCALE), "#6a3c30 r0.9", root)

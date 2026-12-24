@@ -1,5 +1,5 @@
 class_name HauntedIceBlock
-extends Prop
+extends HauntedProp
 ## A block of ice with something ticking in it, and a pick. The origin is the
 ## top of the table it stands on.
 

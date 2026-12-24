@@ -1,5 +1,5 @@
 class_name HauntedWashing
-extends Prop
+extends HauntedProp
 ## The washing on its line by the furnace. It dries in the furnace's heat, and
 ## when nobody is looking the nightgown has somebody in it.
 

@@ -1,5 +1,5 @@
 class_name HauntedBracket
-extends Prop
+extends HauntedProp
 ## A gas bracket with a flame to turn up or off. Only a few in a room should
 ## have `shines`, which is a real light.
 

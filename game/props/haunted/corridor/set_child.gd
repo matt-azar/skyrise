@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## A child's room. Nobody has said whose.
 
 const NOTES: Array[float] = [1.0, 1.122, 1.26, 1.335, 1.498, 1.682]
@@ -63,7 +63,7 @@ func play(i: int) -> void:
 	tween.tween_property(_bars[i], "position:y", 0.504, 0.04)
 	tween.tween_property(_bars[i], "position:y", 0.51, 0.08)
 	_played.append(i)
-	if _played.size() >= 3 and _played.slice(-3) == [2, 1, 0] as Array[int]:
+	if _played.size() >= 3 and _played.slice(-3) == ([2, 1, 0] as Array[int]):
 		_played.clear()
 		_answer()
 

@@ -17,7 +17,7 @@ func _ready() -> void:
 	var china := "#e2ded2 r0.12"
 	var root := pivot(Vector3.ZERO)
 	lathe([Vector2(0, 0), Vector2(0.15, 0), Vector2(0.155, 0.02), Vector2(0.12, 0.06), Vector2(0.085, 0.16), Vector2(0.075, 0.4), Vector2(0.09, 0.58), Vector2(0.13, 0.66)], Vector3(0, 0, 0.24), china, root)
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.09, 0.64), Vector2(0.2, 0.7), Vector2(0.285, 0.79), Vector2(0.3, RIM - 0.01), Vector2(0.292, RIM), Vector2(0.24, RIM), Vector2(0.226, RIM - 0.02), Vector2(0.18, 0.74), Vector2(0.03, 0.71), Vector2(0, 0.708)]), Blocks.material(china), 36, Vector2(1.0, 0.76)), Vector3(0, 0, 0.27), root)
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.09, 0.64), Vector2(0.2, 0.7), Vector2(0.285, 0.79), Vector2(0.3, RIM - 0.01), Vector2(0.292, RIM), Vector2(0.24, RIM), Vector2(0.226, RIM - 0.02), Vector2(0.18, 0.74), Vector2(0.03, 0.71), Vector2(0, 0.708)]), Blocks.material(china), 36, Vector2(1.0, 0.76)), Vector3(0, 0, 0.27), root)
 	rounded(Vector3(0.58, 0.03, 0.14), 0.012, Vector3(0, RIM - 0.012, 0.075), china, root)
 	rounded(Vector3(0.6, 0.12, 0.02), 0.008, Vector3(0, RIM + 0.05, 0.012), china, root)
 	cylinder(0.018, 0.004, Vector3(0, 0.712, 0.27), "haunted_brass", root)

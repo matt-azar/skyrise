@@ -1,5 +1,5 @@
 class_name HauntedTrapdoor
-extends Prop
+extends HauntedProp
 ## A trapdoor to a cellar that is not on any plan. Something knocks on it from
 ## below, until it is opened.
 

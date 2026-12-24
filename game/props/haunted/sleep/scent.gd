@@ -12,7 +12,7 @@ func _ready() -> void:
 	lathe([Vector2(0, 0.068), Vector2(0.013, 0.068), Vector2(0.012, 0.082), Vector2(0.005, 0.088), Vector2(0.005, 0.1), Vector2(0, 0.103)] as Array[Vector2], Vector3.ZERO, "haunted_brass", bottle)
 	tube([Vector3(0, 0.094, 0), Vector3(0, 0.094, 0.022)] as Array[Vector3], 0.003, "haunted_brass", bottle)
 	tube([Vector3(0, 0.094, 0), Vector3(0.012, 0.1, -0.02), Vector3(0.035, 0.08, -0.028), Vector3(0.05, 0.05, -0.02)] as Array[Vector3], 0.0025, "haunted_velvet_plum", bottle)
-	part(Shapes.sphere(Vector3(0.028, 0.04, 0.028), Blocks.material("haunted_velvet_plum"), 14), Vector3(0.052, 0.03, -0.018), bottle)
+	part(HauntedShapes.sphere(Vector3(0.028, 0.04, 0.028), Blocks.material("haunted_velvet_plum"), 14), Vector3(0.052, 0.03, -0.018), bottle)
 	fuse(bottle)
 	var cloud := mist(Vector3(0, 0.1, 0.05), Color(0.86, 0.8, 0.92, 0.3), 14, Vector3.ONE * 0.012, 0.14, 2.6, 0.14)
 	cloud.one_shot = true

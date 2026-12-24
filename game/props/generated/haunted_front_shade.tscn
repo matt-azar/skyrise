@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f03230d6055b1a5016d4db16d4a96218 as c2bd85c1a907ca192d8f739881d982bb
+
+[ext_resource type="Script" path="res://game/props/haunted/front/front_shade.gd" id="ext_1"]
+
+[node name="HauntedFrontShade" type="StaticBody3D" unique_id=163174507]
+script = ExtResource("ext_1")

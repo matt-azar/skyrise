@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## The cook's table: bread to cut, and flour that somebody writes in.
 
 const TOP := 0.86
@@ -13,9 +13,9 @@ var _next := 0
 
 func _ready() -> void:
 	remember()
-	_flour = part(Shapes.sphere(Vector3(0.74, 0.008, 0.44), Blocks.material("#d8d2c2 r1"), 24), PATCH)
+	_flour = part(HauntedShapes.sphere(Vector3(0.74, 0.008, 0.44), Blocks.material("#d8d2c2 r1"), 24), PATCH)
 	for i: int in 9:
-		part(Shapes.sphere(Vector3(0.07, 0.004, 0.05) * (0.5 + 0.2 * (i % 4)), Blocks.material("#d8d2c2 r1"), 8), PATCH + Vector3(cos(i * 2.4) * 0.45, 0, sin(i * 2.4) * 0.27))
+		part(HauntedShapes.sphere(Vector3(0.07, 0.004, 0.05) * (0.5 + 0.2 * (i % 4)), Blocks.material("#d8d2c2 r1"), 8), PATCH + Vector3(cos(i * 2.4) * 0.45, 0, sin(i * 2.4) * 0.27))
 	_writing = words("", 0.1, PATCH + Vector3(0, 0.0055, 0), Color("4a3a2c"), "hand")
 	_writing.rotation.x = -PI / 2.0
 	_writing.line_spacing = -14.0

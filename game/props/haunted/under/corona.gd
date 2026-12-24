@@ -1,5 +1,5 @@
 class_name HauntedCorona
-extends Prop
+extends HauntedProp
 ## An iron ring of candles around a column. They light by themselves as somebody
 ## comes near, and go out behind them one at a time.
 

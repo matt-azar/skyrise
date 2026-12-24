@@ -17,7 +17,7 @@ var _tween: Tween
 func _ready() -> void:
 	_brush = pivot(Vector3.ZERO)
 	var made := pivot(Vector3.ZERO, _brush)
-	part(Shapes.sphere(Vector3(0.066, 0.02, 0.11), Blocks.material("haunted_silver"), 18), Vector3(0, 0.032, -0.05), made)
+	part(HauntedShapes.sphere(Vector3(0.066, 0.02, 0.11), Blocks.material("haunted_silver"), 18), Vector3(0, 0.032, -0.05), made)
 	rounded(Vector3(0.052, 0.022, 0.09), 0.005, Vector3(0, 0.013, -0.05), "#2a201a r1", made)
 	tube([Vector3(0, 0.031, 0), Vector3(0, 0.028, 0.04), Vector3(0, 0.026, 0.08), Vector3(0, 0.027, 0.115)] as Array[Vector3], 0.007, "haunted_silver", made)
 	ball(0.01, Vector3(0, 0.027, 0.12), "haunted_silver", made)

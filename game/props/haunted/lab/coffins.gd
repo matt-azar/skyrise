@@ -1,5 +1,5 @@
 class_name HauntedCoffinStack
-extends Prop
+extends HauntedProp
 ## Coffins waiting for the wagon. The top one opens. What is in it changes
 ## while nobody looks.
 
@@ -20,9 +20,9 @@ func _ready() -> void:
 	remember()
 	_lid = pivot(Vector3(0, TOP, -0.31))
 	var shape := outline(0.33, 0.95)
-	var board := part(Shapes.prism(shape, 0.03, Blocks.material("haunted_wood")), Vector3(0, 0.015, 0.31), _lid)
+	var board := part(HauntedShapes.prism(shape, 0.03, Blocks.material("haunted_wood")), Vector3(0, 0.015, 0.31), _lid)
 	board.rotation = Vector3(PI / 2.0, 0, PI / 2.0)
-	var rise := part(Shapes.prism(outline(0.26, 0.88), 0.03, Blocks.material("haunted_wood")), Vector3(0, 0.045, 0.31), _lid)
+	var rise := part(HauntedShapes.prism(outline(0.26, 0.88), 0.03, Blocks.material("haunted_wood")), Vector3(0, 0.045, 0.31), _lid)
 	rise.rotation = board.rotation
 	rounded(Vector3(0.26, 0.012, 0.1), 0.004, Vector3(0.2, 0.066, 0.31), "haunted_brass", _lid)
 	words("THIS WAY UP", 0.03, Vector3(0.2, 0.0735, 0.31), Color("2a1c0c"), "serif_bold", _lid).rotation.x = -PI / 2.0
@@ -34,7 +34,7 @@ func _ready() -> void:
 		lathe([Vector2(0, 0.004), Vector2(0.07, 0.003), Vector2(0.12, 0.016), Vector2(0.12, 0.019), Vector2(0.07, 0.007)], Vector3(-0.3 if k < 4 else 0.12, 0.015 + 0.012 * (k % 4 if k < 4 else k - 4), 0), "hotel_china", _things[2])
 	rounded(Vector3(0.3, 0.07, 0.26), 0.03, Vector3(-0.55, 0.05, 0), "#ece4d4 r0.95", _things[3])
 	rounded(Vector3(0.7, 0.04, 0.44), 0.018, Vector3(0.1, 0.04, 0), "haunted_velvet_green", _things[3])
-	var small := part(Shapes.prism(outline(0.1, 0.2), 0.1, Blocks.material("wood")), Vector3(0.05, 0.07, 0), _things[4])
+	var small := part(HauntedShapes.prism(outline(0.1, 0.2), 0.1, Blocks.material("wood")), Vector3(0.05, 0.07, 0), _things[4])
 	small.rotation = Vector3(PI / 2.0, 0, PI / 2.0)
 	_use = handle("", Vector3(1.9, 0.24, 0.7), Vector3(0, TOP + 0.02, 0), func(_by: Player) -> void: swing(not is_open))
 	HauntedHouse.behind_back(self, 30.0, Vector3(0, TOP, 0), func() -> void:

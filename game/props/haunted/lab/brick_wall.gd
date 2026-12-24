@@ -1,5 +1,5 @@
 class_name HauntedNiche
-extends Prop
+extends HauntedProp
 ## A niche somebody began to brick up. Lay the last bricks. Whoever is inside
 ## is grateful.
 
@@ -48,7 +48,7 @@ func _ready() -> void:
 		(_pile[-1] as MeshInstance3D).visibility_range_end = 0.0
 	_trowel = pivot(Vector3(0.28, 0.36, 0.7))
 	_trowel.rotation = Vector3(0.2, 0.7, 0)
-	part(Shapes.prism(PackedVector2Array([Vector2(-0.05, 0), Vector2(0.05, 0), Vector2(0, 0.15)]), 0.003, Blocks.material("#a8a8a4 r0.4 m1")), Vector3(0, 0, 0), _trowel).rotation.x = -PI / 2.0
+	part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.05, 0), Vector2(0.05, 0), Vector2(0, 0.15)]), 0.003, Blocks.material("#a8a8a4 r0.4 m1")), Vector3(0, 0, 0), _trowel).rotation.x = -PI / 2.0
 	tube([Vector3(0, 0, 0), Vector3(0, 0.03, 0.02), Vector3(0, 0.035, 0.05)] as Array[Vector3], 0.005, "haunted_iron", _trowel)
 	var grip := lathe([Vector2(0, 0), Vector2(0.012, 0.004), Vector2(0.015, 0.05), Vector2(0.01, 0.1), Vector2(0, 0.104)], Vector3(0, 0.035, 0.05), "haunted_wood", _trowel)
 	grip.rotation.x = PI / 2.0

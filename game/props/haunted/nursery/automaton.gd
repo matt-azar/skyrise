@@ -40,7 +40,7 @@ func _ready() -> void:
 	_arm = pivot(Vector3(0, TOP + 0.09 + 0.135 * 1.5, -0.12))
 	_pen = pivot(Vector3.ZERO, desk)
 	tube([Vector3(0, 0.002, 0), Vector3(0.012, 0.05, -0.02)], 0.0022, "haunted_bone", _pen)
-	part(Shapes.sphere(Vector3(0.026, 0.018, 0.03), Blocks.material("#ecceBc r0.32"), 12), Vector3(0.012, 0.022, -0.012), _pen)
+	part(HauntedShapes.sphere(Vector3(0.026, 0.018, 0.03), Blocks.material("#ecceBc r0.32"), 12), Vector3(0.012, 0.022, -0.012), _pen)
 	_clicks = loop("loop_" + N + "clockwork", Vector3(0, TOP - 0.2, 0), -14.0, 9.0)
 	handle("Wind the Writing Boy", Vector3(0.12, 0.14, 0.2), Vector3(0.33, TOP - 0.2, 0.08), func(_by: Player) -> void: write())
 	handle("Read what he wrote", Vector3(0.3, 0.06, 0.24), Vector3(0, TOP + 0.29, 0.16), func(_by: Player) -> void:

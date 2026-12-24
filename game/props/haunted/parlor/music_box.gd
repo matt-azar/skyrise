@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## A music box with a moth that turns to the start of the waltz, and slows as the
 ## spring runs down. A strip of the last page is folded in its lid.
 
@@ -35,9 +35,9 @@ func _ready() -> void:
 	_moth = pivot(Vector3(0.085, 0.055, 0))
 	cylinder(0.034, 0.005, Vector3.ZERO, "#8fa6a8 r0.08 m0.9", _moth)
 	cylinder(0.0015, 0.05, Vector3(0, 0.025, 0), "haunted_brass", _moth)
-	part(Shapes.sphere(Vector3(0.008, 0.032, 0.008), Blocks.material("#2a2024 r0.6"), 10), Vector3(0, 0.058, 0), _moth)
+	part(HauntedShapes.sphere(Vector3(0.008, 0.032, 0.008), Blocks.material("#2a2024 r0.6"), 10), Vector3(0, 0.058, 0), _moth)
 	for side: float in [-1.0, 1.0]:
-		var wing := part(Shapes.prism(PackedVector2Array([Vector2(0, 0.0), Vector2(side * 0.012, -0.018), Vector2(side * 0.022, -0.012), Vector2(side * 0.018, 0.0), Vector2(side * 0.036, 0.016), Vector2(side * 0.032, 0.026), Vector2(0, 0.012)]), 0.0012, Blocks.material("#e6d3a0 r0.6")), Vector3(0, 0.056, 0), _moth)
+		var wing := part(HauntedShapes.prism(PackedVector2Array([Vector2(0, 0.0), Vector2(side * 0.012, -0.018), Vector2(side * 0.022, -0.012), Vector2(side * 0.018, 0.0), Vector2(side * 0.036, 0.016), Vector2(side * 0.032, 0.026), Vector2(0, 0.012)]), 0.0012, Blocks.material("#e6d3a0 r0.6")), Vector3(0, 0.056, 0), _moth)
 		wing.rotation.y = side * 0.4
 	_lid = pivot(Vector3(0, 0.1, -0.1))
 	box(Vector3(0.306, 0.014, 0.206), Vector3(0, 0.008, 0.1), wood, _lid)

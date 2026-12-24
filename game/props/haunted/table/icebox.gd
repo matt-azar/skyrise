@@ -53,6 +53,6 @@ func _draw_leftover(i: int, at: Vector3) -> void:
 			var outline := PackedVector2Array([Vector2(-0.12, 0), Vector2(0.12, 0)])
 			for k: int in range(1, 12):
 				outline.append(Vector2.from_angle(PI * k / 12.0) * 0.12)
-			HotelFood.mesh(self, Shapes.prism(outline, 0.045, Blocks.material(LEFTOVERS[1][2])), at + Vector3(0, 0.036, 0)).rotation.x = -PI / 2.0
+			HotelFood.mesh(self, HauntedShapes.prism(outline, 0.045, Blocks.material(LEFTOVERS[1][2])), at + Vector3(0, 0.036, 0)).rotation.x = -PI / 2.0
 		2:
 			HotelFood.turned(self, [0.0, 0.0, 0.05, 0.0, 0.1, 0.08, 0.0, 0.1], at + Vector3(0, 0.012, 0), LEFTOVERS[2][2])

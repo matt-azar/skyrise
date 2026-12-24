@@ -1,5 +1,5 @@
 class_name HauntedFrontDrapes
-extends Prop
+extends HauntedProp
 ## A pair of heavy curtains on a brass rod, to draw and open. The origin is the
 ## middle of the rod, on the wall.
 

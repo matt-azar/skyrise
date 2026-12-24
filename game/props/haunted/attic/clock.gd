@@ -54,8 +54,8 @@ func _build_dial() -> void:
 		bar.rotation.z = -angle
 	_hour = pivot(DIAL + Vector3(0, 0, -0.03))
 	_minute = pivot(DIAL + Vector3(0, 0, -0.045))
-	part(Shapes.prism(PackedVector2Array([Vector2(-0.018, -0.16), Vector2(0.018, -0.16), Vector2(0.024, 0.3), Vector2(0.075, 0.4), Vector2(0.03, 0.47), Vector2(0, 0.62), Vector2(-0.03, 0.47), Vector2(-0.075, 0.4), Vector2(-0.024, 0.3)]), 0.012, Blocks.material(iron)), Vector3.ZERO, _hour)
-	part(Shapes.prism(PackedVector2Array([Vector2(-0.016, -0.24), Vector2(0.016, -0.24), Vector2(0.014, 0.6), Vector2(0.045, 0.68), Vector2(0, 0.98), Vector2(-0.045, 0.68), Vector2(-0.014, 0.6)]), 0.01, Blocks.material(iron)), Vector3.ZERO, _minute)
+	part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.018, -0.16), Vector2(0.018, -0.16), Vector2(0.024, 0.3), Vector2(0.075, 0.4), Vector2(0.03, 0.47), Vector2(0, 0.62), Vector2(-0.03, 0.47), Vector2(-0.075, 0.4), Vector2(-0.024, 0.3)]), 0.012, Blocks.material(iron)), Vector3.ZERO, _hour)
+	part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.016, -0.24), Vector2(0.016, -0.24), Vector2(0.014, 0.6), Vector2(0.045, 0.68), Vector2(0, 0.98), Vector2(-0.045, 0.68), Vector2(-0.014, 0.6)]), 0.01, Blocks.material(iron)), Vector3.ZERO, _minute)
 	# The rod from the works, down the side of the window.
 	tube([DIAL + Vector3(0, 0, -0.03), DIAL + Vector3(0, 0, -0.2), DIAL + Vector3(1.3, 0, -0.2), Vector3(WORKS.x, DIAL.y, -0.2), Vector3(WORKS.x, 1.45, WORKS.z)], 0.014, "haunted_brass")
 	lathe([Vector2(0.0, -0.03), Vector2(0.07, -0.03), Vector2(0.07, 0.03), Vector2(0, 0.03)], DIAL + Vector3(0, 0, -0.2), "haunted_brass").rotation.x = PI / 2.0
@@ -84,7 +84,7 @@ func _gear(out: float, teeth: int, parent: Node3D) -> void:
 	for i: int in teeth * 4:
 		var angle := TAU * i / (teeth * 4.0)
 		outline.append(Vector2(cos(angle), sin(angle)) * (out if i % 4 < 2 else out * 0.92))
-	part(Shapes.prism(outline, 0.022, Blocks.material("haunted_brass")), Vector3.ZERO, parent)
+	part(HauntedShapes.prism(outline, 0.022, Blocks.material("haunted_brass")), Vector3.ZERO, parent)
 	for k: int in 5: # Dark cut-outs between the spokes.
 		var angle := TAU * k / 5.0
 		for side: float in [-1.0, 1.0]:

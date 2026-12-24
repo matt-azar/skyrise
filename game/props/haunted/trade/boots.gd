@@ -1,5 +1,5 @@
 class_name HauntedBoots
-extends Prop
+extends HauntedProp
 ## Four pairs of boots under a bench, toes to the wall. Turn your back and they
 ## face the room. One pair is always a step farther out than before.
 
@@ -24,9 +24,9 @@ func _ready() -> void:
 
 ## Toes toward +Z.
 func _boot(parent: Node3D, at: Vector3, size: float, leather: String) -> void:
-	var shaft := part(Shapes.lathe(PackedVector2Array([Vector2(0.034, 0.02), Vector2(0.036, 0.06), Vector2(0.034, 0.1), Vector2(0.044, 0.2), Vector2(0.046, 0.25), Vector2(0.042, 0.25), Vector2(0.03, 0.12), Vector2(0, 0.1)]), Blocks.material(leather), 14, Vector2(1.0, 1.15)), at + Vector3(0, 0, -0.05 * size), parent)
+	var shaft := part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.034, 0.02), Vector2(0.036, 0.06), Vector2(0.034, 0.1), Vector2(0.044, 0.2), Vector2(0.046, 0.25), Vector2(0.042, 0.25), Vector2(0.03, 0.12), Vector2(0, 0.1)]), Blocks.material(leather), 14, Vector2(1.0, 1.15)), at + Vector3(0, 0, -0.05 * size), parent)
 	shaft.scale = Vector3.ONE * size
-	part(Shapes.sphere(Vector3(0.078, 0.085, 0.2) * size, Blocks.material(leather), 14), at + Vector3(0, 0.048, 0.025) * size, parent)
+	part(HauntedShapes.sphere(Vector3(0.078, 0.085, 0.2) * size, Blocks.material(leather), 14), at + Vector3(0, 0.048, 0.025) * size, parent)
 	rounded(Vector3(0.076, 0.016, 0.2) * size, 0.006, at + Vector3(0, 0.01, 0.022) * size, "#0a0807 r0.8", parent)
 	rounded(Vector3(0.066, 0.03, 0.06) * size, 0.006, at + Vector3(0, 0.015, -0.058) * size, "#0a0807 r0.8", parent)
 

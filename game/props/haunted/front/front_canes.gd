@@ -1,5 +1,5 @@
 class_name HauntedFrontCanes
-extends Prop
+extends HauntedProp
 ## A stand of canes to borrow. F taps one on the floor. In a restless house
 ## something under the floor taps back.
 
@@ -62,7 +62,7 @@ func _build(root: Node3D, i: int) -> void:
 	var top := String(KINDS[i][1])
 	if i == 0:
 		for side: float in [-1.0, 1.0]:
-			part(Shapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(side * 0.05, 0.03), Vector2(side * 0.055, 0.005), Vector2(side * 0.03, -0.03), Vector2(0, -0.02)]), 0.006, Blocks.material(top)), Vector3(0, 0.85, 0), root)
-		part(Shapes.sphere(Vector3(0.022, 0.09, 0.022), Blocks.material(top)), Vector3(0, 0.84, 0), root)
+			part(HauntedShapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(side * 0.05, 0.03), Vector2(side * 0.055, 0.005), Vector2(side * 0.03, -0.03), Vector2(0, -0.02)]), 0.006, Blocks.material(top)), Vector3(0, 0.85, 0), root)
+		part(HauntedShapes.sphere(Vector3(0.022, 0.09, 0.022), Blocks.material(top)), Vector3(0, 0.84, 0), root)
 	else:
 		lathe([Vector2(0.012, 0), Vector2(0.015, 0.01), Vector2(0.012, 0.025), Vector2(0.027, 0.05), Vector2(0.024, 0.075), Vector2(0, 0.088)], Vector3(0, 0.79, 0), top, root)

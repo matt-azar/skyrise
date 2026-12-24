@@ -38,15 +38,15 @@ func _ready() -> void:
 
 func _bird(coat: String, at: Vector3) -> Node3D:
 	var bird := pivot(at)
-	part(Shapes.sphere(Vector3(0.12, 0.12, 0.2), Blocks.material(coat), 14), Vector3(0, 0.1, 0), bird).rotation.x = -0.35
-	part(Shapes.prism(PackedVector2Array([Vector2(-0.03, 0), Vector2(0.03, 0), Vector2(0.045, 0.13), Vector2(-0.045, 0.13)]), 0.012, Blocks.material(coat)), Vector3(0, 0.075, -0.07), bird).rotation.x = -1.75
+	part(HauntedShapes.sphere(Vector3(0.12, 0.12, 0.2), Blocks.material(coat), 14), Vector3(0, 0.1, 0), bird).rotation.x = -0.35
+	part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.03, 0), Vector2(0.03, 0), Vector2(0.045, 0.13), Vector2(-0.045, 0.13)]), 0.012, Blocks.material(coat)), Vector3(0, 0.075, -0.07), bird).rotation.x = -1.75
 	for side: float in [-1.0, 1.0]:
-		part(Shapes.sphere(Vector3(0.03, 0.09, 0.17), Blocks.material("#3a3e46 r0.8"), 10), Vector3(side * 0.055, 0.105, -0.015), bird).rotation.x = -0.4
+		part(HauntedShapes.sphere(Vector3(0.03, 0.09, 0.17), Blocks.material("#3a3e46 r0.8"), 10), Vector3(side * 0.055, 0.105, -0.015), bird).rotation.x = -0.4
 		cylinder(0.004, 0.05, Vector3(side * 0.025, 0.02, 0.01), "#a04a3a r0.7", bird)
 	var head := pivot(Vector3(0, 0.15, 0.07), bird)
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.042, -0.03), Vector2(0.03, 0.02), Vector2(0.02, 0.05)]), Blocks.material("#3f6a5e r0.35 m0.3"), 12), Vector3.ZERO, head)
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.042, -0.03), Vector2(0.03, 0.02), Vector2(0.02, 0.05)]), Blocks.material("#3f6a5e r0.35 m0.3"), 12), Vector3.ZERO, head)
 	ball(0.027, Vector3(0, 0.065, 0.006), coat, head)
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.008, 0), Vector2(0, 0.026)]), Blocks.material("#2a2622 r0.6"), 8), Vector3(0, 0.062, 0.029), head).rotation.x = PI / 2.0
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.008, 0), Vector2(0, 0.026)]), Blocks.material("#2a2622 r0.6"), 8), Vector3(0, 0.062, 0.029), head).rotation.x = PI / 2.0
 	for side: float in [-1.0, 1.0]:
 		ball(0.005, Vector3(side * 0.023, 0.07, 0.016), "#d86a2a r0.2 g0.3", head)
 	_heads.append(head)

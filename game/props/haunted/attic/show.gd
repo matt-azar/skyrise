@@ -64,7 +64,7 @@ func _ready() -> void:
 func _build_paper() -> void:
 	_moon = paint(Color("f6ecd0"), 1.4)
 	var moon := _piece("moon", -0.78)
-	part(Shapes.prism(_disc(0.17, 40), 0.004, _moon), Vector3.ZERO, moon)
+	part(HauntedShapes.prism(_disc(0.17, 40), 0.004, _moon), Vector3.ZERO, moon)
 	var hills := _piece("hills", -0.7)
 	_cut([[-1.4, 0], [1.4, 0], [1.4, 0.32], [0.9, 0.42], [0.4, 0.3], [-0.2, 0.36], [-0.7, 0.5], [-1.1, 0.36], [-1.4, 0.4]], "#2c3440 r1", hills)
 	for i: int in 3: # Trees with no leaves.
@@ -114,12 +114,12 @@ func _build_paper() -> void:
 	var you := _piece("you", -0.3)
 	_cut([[-0.34, 0], [0.34, 0], [0.34, 0.1], [-0.34, 0.1]], "#2c2018 r1", you)
 	_cut([[-0.11, 0.1], [0.11, 0.1], [0.12, 0.26], [0.05, 0.34], [-0.05, 0.34], [-0.12, 0.26]], "#23262e r1", you, 0.004)
-	part(Shapes.prism(_disc(0.062, 20), 0.006, Blocks.material("#2e241c r1")), Vector3(0, 0.4, 0.004), you)
+	part(HauntedShapes.prism(_disc(0.062, 20), 0.006, Blocks.material("#2e241c r1")), Vector3(0, 0.4, 0.004), you)
 	var crowd := _piece("crowd", -0.12)
 	for i: int in 7:
 		var x := -1.05 + i * 0.35
 		_cut([[x - 0.12, 0], [x + 0.12, 0], [x + 0.11, 0.16 + 0.05 * (i % 2)], [x + 0.04, 0.24 + 0.05 * (i % 2)], [x - 0.04, 0.24 + 0.05 * (i % 2)], [x - 0.11, 0.16 + 0.05 * (i % 2)]], "#dfe6e6 r1 g0.2", crowd)
-		part(Shapes.prism(_disc(0.055, 18), 0.006, Blocks.material("#dfe6e6 r1 g0.2")), Vector3(x, 0.3 + 0.05 * (i % 2), 0.002), crowd)
+		part(HauntedShapes.prism(_disc(0.055, 18), 0.006, Blocks.material("#dfe6e6 r1 g0.2")), Vector3(x, 0.3 + 0.05 * (i % 2), 0.002), crowd)
 
 
 func _piece(id: String, depth: float) -> Node3D:
@@ -133,7 +133,7 @@ func _cut(points: Array, color: String, parent: Node3D, forward := 0.0) -> void:
 	var outline := PackedVector2Array()
 	for point: Array in points:
 		outline.append(Vector2(point[0], point[1]))
-	part(Shapes.prism(outline, 0.005, Blocks.material(color)), Vector3(0, 0, forward), parent)
+	part(HauntedShapes.prism(outline, 0.005, Blocks.material(color)), Vector3(0, 0, forward), parent)
 
 
 static func _disc(out: float, sides: int) -> PackedVector2Array:
@@ -145,7 +145,7 @@ static func _disc(out: float, sides: int) -> PackedVector2Array:
 
 func _man(who: Node3D, coat: String, tall: bool) -> void:
 	_cut([[-0.06, 0], [-0.015, 0], [0, 0.17], [0.015, 0], [0.06, 0], [0.085, 0.3], [0.05, 0.42], [-0.05, 0.42], [-0.085, 0.3]], coat, who)
-	part(Shapes.prism(_disc(0.044, 18), 0.005, Blocks.material("#e2c8a4 r1")), Vector3(0, 0.465, 0.002), who)
+	part(HauntedShapes.prism(_disc(0.044, 18), 0.005, Blocks.material("#e2c8a4 r1")), Vector3(0, 0.465, 0.002), who)
 	if tall:
 		_cut([[-0.075, 0.495], [0.075, 0.495], [0.075, 0.507], [0.046, 0.507], [0.05, 0.62], [-0.05, 0.62], [-0.046, 0.507], [-0.075, 0.507]], "#0e0d11 r1", who, 0.004)
 	else:
@@ -155,7 +155,7 @@ func _man(who: Node3D, coat: String, tall: bool) -> void:
 
 func _lady(who: Node3D, gown: String) -> void:
 	_cut([[-0.13, 0], [0.13, 0], [0.04, 0.27], [0.06, 0.39], [0.03, 0.42], [-0.03, 0.42], [-0.06, 0.39], [-0.04, 0.27]], gown, who)
-	part(Shapes.prism(_disc(0.04, 18), 0.005, Blocks.material("#e8d0b0 r1")), Vector3(0, 0.46, 0.002), who)
+	part(HauntedShapes.prism(_disc(0.04, 18), 0.005, Blocks.material("#e8d0b0 r1")), Vector3(0, 0.46, 0.002), who)
 	_cut([[-0.05, 0.46], [-0.045, 0.51], [0, 0.535], [0.045, 0.51], [0.05, 0.46], [0.03, 0.49], [-0.03, 0.49]], "#33221a r1", who, 0.004)
 	_cut([[0.05, 0.3], [0.13, 0.36], [0.17, 0.35], [0.14, 0.4], [0.17, 0.44], [0.12, 0.42], [0.1, 0.46], [0.1, 0.38], [0.04, 0.33]], "#efe8dc r1", who, 0.006) # Lilies.
 

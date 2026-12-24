@@ -30,7 +30,7 @@ func _fill(tray: Node3D, what: String) -> void:
 			for side: float in [-1.0, 1.0]:
 				var hand := pivot(Vector3(side * 0.06, 0.012, 0.02), tray)
 				hand.rotation.y = side * -0.25
-				part(Shapes.sphere(Vector3(0.07, 0.022, 0.09), Blocks.material("#141012 r0.8"), 12), Vector3.ZERO, hand)
+				part(HauntedShapes.sphere(Vector3(0.07, 0.022, 0.09), Blocks.material("#141012 r0.8"), 12), Vector3.ZERO, hand)
 				for f: int in 4:
 					tube([Vector3((f - 1.5) * 0.017, 0, -0.03), Vector3((f - 1.5) * 0.02, 0.012, -0.075), Vector3((f - 1.5) * 0.02, 0.004, -0.1)] as Array[Vector3], 0.0075, "#141012 r0.8", hand)
 				tube([Vector3(side * -0.03, 0, 0), Vector3(side * -0.055, 0.006, -0.035)] as Array[Vector3], 0.008, "#141012 r0.8", hand)
@@ -64,7 +64,7 @@ func _fill(tray: Node3D, what: String) -> void:
 				box(Vector3(0.144, 0.014, 0.003), Vector3(0, 0.012 + 0.018 * i, 0.0405), "#4a2c1a r0.5", tray)
 				ball(0.003, Vector3(0, 0.012 + 0.018 * i, 0.044), "haunted_brass", tray)
 		"dust":
-			part(Shapes.sphere(Vector3(wide * 1.6, 0.012, size.z * 0.5), Blocks.material("#5a554c r1"), 12), Vector3(0, 0.004, 0), tray)
+			part(HauntedShapes.sphere(Vector3(wide * 1.6, 0.012, size.z * 0.5), Blocks.material("#5a554c r1"), 12), Vector3(0, 0.004, 0), tray)
 
 
 static func _ring(radius: float, at: Vector3, flat := false) -> Array[Vector3]:

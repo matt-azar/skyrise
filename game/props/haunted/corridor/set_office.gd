@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## An office from about floor 30, with the lights on and the desk of somebody who
 ## is expected back.
 

@@ -23,7 +23,7 @@ func _ready() -> void:
 	HotelFood.bar(_bar, [Vector3(-0.034, 0, 0), Vector3(-0.034, 0.002, -0.07), Vector3(0.034, 0.002, -0.07), Vector3(0.034, 0, 0)], 0.002, "haunted_iron")
 	HotelFood.bar(self, [Vector3(-0.036, 0.016, 0), Vector3(0.036, 0.016, 0)], 0.005, "haunted_iron")
 	box(Vector3(0.03, 0.003, 0.03), Vector3(0, 0.015, 0.045), "haunted_brass")
-	_cheese = part(Shapes.prism(PackedVector2Array([Vector2(-0.015, 0), Vector2(0.015, 0), Vector2(0.015, 0.016)]), 0.02, Blocks.material("#c89a38 r0.6")), Vector3(0, 0.017, 0.045))
+	_cheese = part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.015, 0), Vector2(0.015, 0), Vector2(0.015, 0.016)]), 0.02, Blocks.material("#c89a38 r0.6")), Vector3(0, 0.017, 0.045))
 	_gift = cylinder(0.008, 0.003, Vector3(0, 0.019, 0.045), "#3a5a6a r0.3")
 	_gift.hide()
 	_handle = handle("", Vector3(0.2, 0.12, 0.26), Vector3(0, 0.05, 0), _use)

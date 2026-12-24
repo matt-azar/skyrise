@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 274ad5644d73ab9b01405fddf374489e as 9a9e63b5288143ac497dc3abf0479e8a
 
 [ext_resource type="Material" path="res://art/materials/haunted_wood.tres" id="ext_1"]
 

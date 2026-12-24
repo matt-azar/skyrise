@@ -57,7 +57,7 @@ func build() -> void:
 	var face: String = look.get("face", "rose")
 	_mesh(skull, _head_mesh()).material_override = HauntedNursery.pictured("face_%s.png" % face, Color.WHITE, 0.32, true)
 	if face == "dummy":
-		_mesh(skull, Shapes.sphere(Vector3(0.6, 0.7, 0.6), Blocks.material("#160a0a r0.9"), 12)).position = Vector3(0, -0.06, 0.02)
+		_mesh(skull, HauntedShapes.sphere(Vector3(0.6, 0.7, 0.6), Blocks.material("#160a0a r0.9"), 12)).position = Vector3(0, -0.06, 0.02)
 		_jaw = _mesh(skull, _head_mesh())
 		_jaw.material_override = HauntedNursery.pictured("face_dummy_jaw.png", Color.WHITE, 0.32, true)
 		_jaw.position.z = -0.002
@@ -231,23 +231,23 @@ static func _hair_mesh(style: String) -> ArrayMesh:
 			if style == "fringe":
 				for i: int in 9:
 					var at := skin_at(lerpf(-0.42, 0.42, i / 8.0), 0.36) * 1.09
-					whole.append_from(HauntedNursery.indexed(Shapes.sphere(Vector3(0.1, 0.13, 0.07), null, 10), true), 0, Transform3D(Basis(Vector3.UP, atan2(at.x, at.z)), at + Vector3(0, -0.02, 0)))
+					whole.append_from(HauntedNursery.indexed(HauntedShapes.sphere(Vector3(0.1, 0.13, 0.07), null, 10), true), 0, Transform3D(Basis(Vector3.UP, atan2(at.x, at.z)), at + Vector3(0, -0.02, 0)))
 		"braids":
 			for side: float in [-1.0, 1.0]:
 				var at := skin_at(side * 0.72, -0.3) * 1.1
 				for i: int in 9:
 					var fat := 0.115 - i * 0.006
 					var spot := at + Vector3(side * (0.02 + i * 0.004) + 0.014 * (1.0 if i % 2 == 0 else -1.0), -0.04 - i * 0.075, 0.03 + i * 0.012)
-					whole.append_from(HauntedNursery.indexed(Shapes.sphere(Vector3(fat, 0.105, fat * 0.9), null, 9), true), 0, Transform3D(Basis(Vector3.BACK, 0.4 if i % 2 == 0 else -0.4), spot))
+					whole.append_from(HauntedNursery.indexed(HauntedShapes.sphere(Vector3(fat, 0.105, fat * 0.9), null, 9), true), 0, Transform3D(Basis(Vector3.BACK, 0.4 if i % 2 == 0 else -0.4), spot))
 		"bun":
 			for i: int in 3:
-				whole.append_from(HauntedNursery.indexed(Shapes.sphere(Vector3(0.36 - i * 0.09, 0.13, 0.36 - i * 0.09), null, 14), true), 0, Transform3D(Basis.IDENTITY, Vector3(0, 0.5 + i * 0.06, -0.16)))
+				whole.append_from(HauntedNursery.indexed(HauntedShapes.sphere(Vector3(0.36 - i * 0.09, 0.13, 0.36 - i * 0.09), null, 14), true), 0, Transform3D(Basis.IDENTITY, Vector3(0, 0.5 + i * 0.06, -0.16)))
 		"bob":
 			for i: int in 15:
 				var u := lerpf(0.47, 1.53, i / 14.0)
 				u = u if u <= 1.0 else u - 2.0
 				var at := skin_at(u, -0.2) * 1.07
-				whole.append_from(HauntedNursery.indexed(Shapes.sphere(Vector3(0.15, 0.4, 0.12), null, 9), true), 0, Transform3D(Basis(Vector3.UP, atan2(at.x, at.z)), at + Vector3(0, -0.02, 0)))
+				whole.append_from(HauntedNursery.indexed(HauntedShapes.sphere(Vector3(0.15, 0.4, 0.12), null, 9), true), 0, Transform3D(Basis(Vector3.UP, atan2(at.x, at.z)), at + Vector3(0, -0.02, 0)))
 	_meshes[key] = whole.commit()
 	return _meshes[key]
 
@@ -261,7 +261,7 @@ static func _ringlet(top: Vector3, drop: float, thick: float, seeds: int) -> Arr
 		var angle := t * TAU * 3.6 + seeds
 		var wide := 0.032 * sin(clampf(t * 1.15, 0.0, 1.0) * PI * 0.85 + 0.2)
 		path.append(top + Vector3(cos(angle) * wide, -t * drop, sin(angle) * wide) + Vector3(top.x, 0, top.z) * 0.18 * t)
-	return Shapes.tube(path, thick, null, 6)
+	return HauntedShapes.tube(path, thick, null, 6)
 
 
 # --- Clothes
@@ -292,8 +292,8 @@ func _dress(root: Node3D) -> void:
 	var hip := 0.02 if sits else 0.2 # Where the legs begin.
 	var neck := NECK_SITTING if sits else NECK
 	var waist := neck - 0.12
-	_put(root, Shapes.lathe(PackedVector2Array([Vector2(0.034, waist - 0.03), Vector2(0.038, waist), Vector2(0.044, neck - 0.065), Vector2(0.041, neck - 0.032), Vector2(0.02, neck - 0.012), Vector2(0.015, neck - 0.006)]), cloth, 20, Vector2(1.0, 0.8)))
-	_put(root, Shapes.lathe(PackedVector2Array([Vector2(0.018, neck - 0.02), Vector2(0.016, neck), Vector2(0.018, neck + 0.02), Vector2(0, neck + 0.03)]), Blocks.material(skin), 14))
+	_put(root, HauntedShapes.lathe(PackedVector2Array([Vector2(0.034, waist - 0.03), Vector2(0.038, waist), Vector2(0.044, neck - 0.065), Vector2(0.041, neck - 0.032), Vector2(0.02, neck - 0.012), Vector2(0.015, neck - 0.006)]), cloth, 20, Vector2(1.0, 0.8)))
+	_put(root, HauntedShapes.lathe(PackedVector2Array([Vector2(0.018, neck - 0.02), Vector2(0.016, neck), Vector2(0.018, neck + 0.02), Vector2(0, neck + 0.03)]), Blocks.material(skin), 14))
 	if boy:
 		for side: float in [-1.0, 1.0]:
 			_put(root, HauntedNursery.loft([Vector3(side * 0.02, waist - 0.01, 0), Vector3(side * 0.024, hip + 0.02, 0.01), Vector3(side * 0.028, hip + (0.012 if sits else -0.09), 0.09 if sits else 0.004)], [Vector2(0.024, 0.028), Vector2(0.03, 0.032), Vector2(0.03, 0.03)], sash))
@@ -305,13 +305,13 @@ func _dress(root: Node3D) -> void:
 		_put(root, PenthouseRoom.folded(hem, stretch, 11, 0.07, cloth), Vector3(0, 0, 0.018 if sits else 0.0))
 		var under: Array[Vector2] = [Vector2(hem[0].x + 0.004, hem[0].y - 0.014), Vector2(hem[0].x + 0.002, hem[0].y + 0.004), Vector2(hem[0].x - 0.006, hem[0].y + 0.008)]
 		_put(root, PenthouseRoom.folded(under, stretch, 22, 0.05, trim), Vector3(0, 0, 0.018 if sits else 0.0))
-		_put(root, Shapes.lathe(PackedVector2Array([Vector2(0.0385, waist - 0.008), Vector2(0.041, waist - 0.005), Vector2(0.041, waist + 0.012), Vector2(0.0385, waist + 0.015)]), sash, 20, Vector2(1.0, 0.86)))
+		_put(root, HauntedShapes.lathe(PackedVector2Array([Vector2(0.0385, waist - 0.008), Vector2(0.041, waist - 0.005), Vector2(0.041, waist + 0.012), Vector2(0.0385, waist + 0.015)]), sash, 20, Vector2(1.0, 0.86)))
 		for side: float in [-1.0, 1.0]:
-			_put(root, Shapes.sphere(Vector3(0.05, 0.034, 0.018), sash, 10), Vector3(side * 0.024, waist + 0.004, -0.044), Vector3(0, 0, side * 0.35))
+			_put(root, HauntedShapes.sphere(Vector3(0.05, 0.034, 0.018), sash, 10), Vector3(side * 0.024, waist + 0.004, -0.044), Vector3(0, 0, side * 0.35))
 	# A lace collar, and buttons.
 	_put(root, PenthouseRoom.folded([Vector2(0.046, neck - 0.034), Vector2(0.036, neck - 0.022), Vector2(0.018, neck - 0.008)], Vector2(1.0, 0.86), 14, 0.08, trim))
 	for i: int in 3:
-		_put(root, Shapes.sphere(Vector3(0.006, 0.006, 0.004), Blocks.material("haunted_bone"), 8), Vector3(0, neck - 0.045 - i * 0.022, 0.035))
+		_put(root, HauntedShapes.sphere(Vector3(0.006, 0.006, 0.004), Blocks.material("haunted_bone"), 8), Vector3(0, neck - 0.045 - i * 0.022, 0.035))
 	# Stockings and buttoned boots.
 	for side: float in [-1.0, 1.0]:
 		var top := Vector3(side * 0.022, hip, 0.03 if sits else 0.0)
@@ -324,7 +324,7 @@ func _dress(root: Node3D) -> void:
 	# Puffed sleeves, bisque arms and small hands. "arms": "tea", "write", "wide".
 	for side: float in [-1.0, 1.0]:
 		if side < 0.0 and look.get("one_arm", false):
-			_put(root, Shapes.sphere(Vector3(0.036, 0.04, 0.036), cloth, 12), Vector3(side * 0.05, neck - 0.045, 0))
+			_put(root, HauntedShapes.sphere(Vector3(0.036, 0.04, 0.036), cloth, 12), Vector3(side * 0.05, neck - 0.045, 0))
 			continue
 		var shoulder := Vector3(side * 0.045, neck - 0.04, 0)
 		var elbow := shoulder + Vector3(side * 0.028, -0.052, 0.012)
@@ -342,7 +342,7 @@ func _dress(root: Node3D) -> void:
 		_put(root, HauntedNursery.loft([elbow, elbow.lerp(hand, 0.45), hand], [Vector2(0.0095, 0.0095), Vector2(0.0092, 0.0092), Vector2(0.007, 0.007)], Blocks.material(skin), 10))
 		var way := (hand - elbow).normalized()
 		_put(root, HauntedNursery.loft([hand - way * 0.003, hand + way * 0.006, hand + way * 0.018, hand + way * 0.027], [Vector2(0.007, 0.0055), Vector2(0.0105, 0.0055), Vector2(0.0095, 0.0045), Vector2(0.004, 0.003)], Blocks.material(skin), 10))
-		_put(root, Shapes.sphere(Vector3(0.007, 0.007, 0.016), Blocks.material(skin), 8), hand + way * 0.008 + Vector3(side * -0.01, 0.002, 0))
+		_put(root, HauntedShapes.sphere(Vector3(0.007, 0.007, 0.016), Blocks.material(skin), 8), hand + way * 0.008 + Vector3(side * -0.01, 0.002, 0))
 
 
 func _hat_mesh() -> ArrayMesh:
@@ -353,16 +353,16 @@ func _hat_mesh() -> ArrayMesh:
 	if look.get("bonnet", false):
 		var straw := HauntedNursery.dress_cloth("plain", Color("d8c8a4"), 4.0)
 		_put(root, PenthouseRoom.folded([Vector2(0.72, 0.0), Vector2(0.56, 0.05), Vector2(0.46, 0.06), Vector2(0.44, 0.2), Vector2(0.36, 0.32), Vector2(0.0, 0.36)], Vector2.ONE, 16, 0.05, straw), Vector3(0, 0.24, -0.1), Vector3(-0.55, 0, 0))
-		_put(root, Shapes.lathe(PackedVector2Array([Vector2(0.45, 0.06), Vector2(0.475, 0.06), Vector2(0.47, 0.15), Vector2(0.44, 0.15)]), HauntedNursery.dress_cloth("plain", Color(String(look.get("sash", "2c2a34")))), 28), Vector3(0, 0.24, -0.1), Vector3(-0.55, 0, 0))
+		_put(root, HauntedShapes.lathe(PackedVector2Array([Vector2(0.45, 0.06), Vector2(0.475, 0.06), Vector2(0.47, 0.15), Vector2(0.44, 0.15)]), HauntedNursery.dress_cloth("plain", Color(String(look.get("sash", "2c2a34")))), 28), Vector3(0, 0.24, -0.1), Vector3(-0.55, 0, 0))
 	if look.has("bow"):
 		var silk := HauntedNursery.dress_cloth("plain", Color(String(look.bow)))
 		for side: float in [-1.0, 1.0]:
-			_put(root, Shapes.sphere(Vector3(0.3, 0.2, 0.1), silk, 12), Vector3(0.12 + side * 0.15, 0.53, 0.05), Vector3(0, 0, side * 0.45))
-		_put(root, Shapes.sphere(Vector3(0.09, 0.09, 0.1), silk, 10), Vector3(0.12, 0.52, 0.06))
+			_put(root, HauntedShapes.sphere(Vector3(0.3, 0.2, 0.1), silk, 12), Vector3(0.12 + side * 0.15, 0.53, 0.05), Vector3(0, 0, side * 0.45))
+		_put(root, HauntedShapes.sphere(Vector3(0.09, 0.09, 0.1), silk, 10), Vector3(0.12, 0.52, 0.06))
 	if look.has("cap"):
 		var felt := HauntedNursery.dress_cloth("plain", Color(String(look.cap)))
-		_put(root, Shapes.lathe(PackedVector2Array([Vector2(0.43, 0.0), Vector2(0.44, 0.03), Vector2(0.42, 0.34), Vector2(0.4, 0.36), Vector2(0, 0.37)]), felt, 28), Vector3(0, 0.3, -0.04), Vector3(-0.12, 0, 0.06))
-		_put(root, Shapes.lathe(PackedVector2Array([Vector2(0.44, 0.0), Vector2(0.6, -0.01), Vector2(0.6, 0.015), Vector2(0.44, 0.03)]), felt, 28), Vector3(0, 0.3, -0.04), Vector3(-0.12, 0, 0.06))
+		_put(root, HauntedShapes.lathe(PackedVector2Array([Vector2(0.43, 0.0), Vector2(0.44, 0.03), Vector2(0.42, 0.34), Vector2(0.4, 0.36), Vector2(0, 0.37)]), felt, 28), Vector3(0, 0.3, -0.04), Vector3(-0.12, 0, 0.06))
+		_put(root, HauntedShapes.lathe(PackedVector2Array([Vector2(0.44, 0.0), Vector2(0.6, -0.01), Vector2(0.6, 0.015), Vector2(0.44, 0.03)]), felt, 28), Vector3(0, 0.3, -0.04), Vector3(-0.12, 0, 0.06))
 	HauntedNursery.fuse(root)
 	_meshes[key] = (root.get_child(0) as MeshInstance3D).mesh as ArrayMesh
 	root.free()

@@ -43,7 +43,7 @@ ROOMS = {
         "wine": ([8, -15, 20, -5], FLAGS, BRICK, 3.0, None),
     },
     GROUND: {
-        "yard": ([-12, 1.3, 12, 7.5], "haunted_cobbles", "none", 3.75, None),
+        "yard": ([-12, 1.3, 12, 7.5], "haunted_cobbles", "none", 4.0, None),
         "hall": ([-4, 7.5, 4, 15], FLOOR, CEILING, 3.6, "panel"),
         "parlor": ([-12, 7.5, -4, 15], FLOOR, CEILING, 3.5, "panel"),
         "music": ([-20, 5, -12, 15], FLOOR, CEILING, 3.5, "panel"),

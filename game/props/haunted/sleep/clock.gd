@@ -120,7 +120,7 @@ func _say_hint() -> void:
 
 func _hand(length: float, wide: float, out: float) -> Node3D:
 	var hand := pivot(FACE + Vector3(0, 0, out))
-	part(Shapes.prism(PackedVector2Array([Vector2(-wide / 3.0, -0.014), Vector2(wide / 3.0, -0.014), Vector2(wide / 2.0, length * 0.6), Vector2(0, length), Vector2(-wide / 2.0, length * 0.6)]), 0.0015, Blocks.material("#14100c r0.4")), Vector3.ZERO, hand)
+	part(HauntedShapes.prism(PackedVector2Array([Vector2(-wide / 3.0, -0.014), Vector2(wide / 3.0, -0.014), Vector2(wide / 2.0, length * 0.6), Vector2(0, length), Vector2(-wide / 2.0, length * 0.6)]), 0.0015, Blocks.material("#14100c r0.4")), Vector3.ZERO, hand)
 	return hand
 
 

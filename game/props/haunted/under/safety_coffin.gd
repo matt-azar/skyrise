@@ -1,5 +1,5 @@
 class_name HauntedSafetyCoffin
-extends Prop
+extends HauntedProp
 ## A coffin with a bell on top and a cord inside, for customers who change their
 ## minds. Pull the cord, and it is answered. It always wants the last word.
 

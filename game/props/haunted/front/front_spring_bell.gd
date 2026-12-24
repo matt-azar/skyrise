@@ -1,5 +1,5 @@
 class_name HauntedFrontSpringBell
-extends Prop
+extends HauntedProp
 ## The bell on a coiled spring over the inside of the front door. It shakes for
 ## the bell pull outside, and once in a while for nobody.
 

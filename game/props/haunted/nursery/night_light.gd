@@ -23,7 +23,7 @@ func _ready() -> void:
 	remember()
 	lathe([Vector2(0, 0), Vector2(0.075, 0), Vector2(0.08, 0.012), Vector2(0.06, 0.02), Vector2(0.03, 0.03), Vector2(0, 0.03)], Vector3.ZERO, "haunted_brass")
 	_drum = pivot(Vector3(0, 0.035, 0))
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.066, 0), Vector2(0.068, 0), Vector2(0.068, 0.15), Vector2(0.03, 0.19), Vector2(0.03, 0.2), Vector2(0.066, 0.15)]), Blocks.material("#5a4a34 r0.4 m0.7"), 24), Vector3.ZERO, _drum)
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.066, 0), Vector2(0.068, 0), Vector2(0.068, 0.15), Vector2(0.03, 0.19), Vector2(0.03, 0.2), Vector2(0.066, 0.15)]), Blocks.material("#5a4a34 r0.4 m0.7"), 24), Vector3.ZERO, _drum)
 	for i: int in 6:
 		var hole := pivot(Vector3.ZERO, _drum)
 		hole.rotation.y = TAU * i / 6.0

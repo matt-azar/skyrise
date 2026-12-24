@@ -20,7 +20,7 @@ var _hum: AudioStreamPlayer3D
 func _ready() -> void:
 	_paint = ShaderMaterial.new()
 	_paint.shader = load("res://game/props/haunted/parlor/crystal_ball.gdshader") as Shader
-	part(Shapes.sphere(Vector3.ONE * RADIUS * 2.0, _paint, 40), MIDDLE)
+	part(HauntedShapes.sphere(Vector3.ONE * RADIUS * 2.0, _paint, 40), MIDDLE)
 	_hum = loop("loop_haunted_parlor_ball", MIDDLE, -14.0, 8.0)
 	_station = station("Gaze into the ball", "[A] [D]  Look elsewhere      [Esc]  Look away", Vector3(0.24, 0.24, 0.24), MIDDLE, MIDDLE + Vector3(0, 0.07, 0.34), MIDDLE)
 	_station.field_of_view = 50.0

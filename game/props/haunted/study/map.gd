@@ -38,7 +38,7 @@ func _ready() -> void:
 	part(plane, Vector3(0, 0.003, 0))
 	for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]: # Lead weights, shaped like small coffins.
 		var at := Vector3(corner.x * (PRINT.x / 2.0 - 0.05), 0.003, corner.y * (PRINT.y / 2.0 - 0.05))
-		var weight := part(Shapes.prism(PackedVector2Array([Vector2(-0.014, -0.036), Vector2(0.014, -0.036), Vector2(0.021, 0.014), Vector2(0.012, 0.036), Vector2(-0.012, 0.036), Vector2(-0.021, 0.014)]), 0.018,
+		var weight := part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.014, -0.036), Vector2(0.014, -0.036), Vector2(0.021, 0.014), Vector2(0.012, 0.036), Vector2(-0.012, 0.036), Vector2(-0.021, 0.014)]), 0.018,
 				Blocks.material("#3a3c40 r0.45 m0.7")), at + Vector3(0, 0.009, 0))
 		weight.rotation = Vector3(-PI / 2.0, corner.x * corner.y * 0.4, 0)
 	_glass = pivot(Vector3.ZERO)

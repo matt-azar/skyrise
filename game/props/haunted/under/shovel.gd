@@ -12,15 +12,15 @@ func _init(is_wide := false) -> void:
 	pose = Transform3D(Basis.from_euler(Vector3(0.35, 0.25, 0.1)), Vector3(0.24, -0.36, -0.42))
 	mass = 1.5
 	var iron := "haunted_iron"
-	Blocks.add_mesh(self, "Shaft", Shapes.tube(PackedVector3Array([Vector3(0, 0.05, 0.62), Vector3(0, 0.05, -0.1), Vector3(0, 0.03, -0.24)]), 0.015, Blocks.material("haunted_boards")), Vector3.ZERO)
-	Blocks.add_mesh(self, "Grip", Shapes.tube(PackedVector3Array([Vector3(-0.055, 0.05, 0.64), Vector3(0.055, 0.05, 0.64)]), 0.014, Blocks.material("haunted_boards")), Vector3.ZERO)
+	Blocks.add_mesh(self, "Shaft", HauntedShapes.tube(PackedVector3Array([Vector3(0, 0.05, 0.62), Vector3(0, 0.05, -0.1), Vector3(0, 0.03, -0.24)]), 0.015, Blocks.material("haunted_boards")), Vector3.ZERO)
+	Blocks.add_mesh(self, "Grip", HauntedShapes.tube(PackedVector3Array([Vector3(-0.055, 0.05, 0.64), Vector3(0.055, 0.05, 0.64)]), 0.014, Blocks.material("haunted_boards")), Vector3.ZERO)
 	var wide := 0.25 if is_wide else 0.17
 	var blade := Blocks.add_mesh(self, "Blade", Blocks.box_mesh(Vector3(wide, 0.006, 0.3), iron), Vector3(0, 0.018, -0.36))
 	blade.rotation.x = 0.06
 	for side: float in [-1.0, 1.0]:
 		var lip := Blocks.add_mesh(self, "Lip", Blocks.box_mesh(Vector3(0.006, 0.035 if is_wide else 0.014, 0.28), iron), Vector3(side * wide / 2.0, 0.03, -0.35))
 		lip.rotation.x = 0.06
-	_heap = Blocks.add_mesh(self, "Load", Shapes.sphere(Vector3(wide * 0.85, 0.1, 0.24), Blocks.material("haunted_under_coal"), 9), Vector3(0, 0.035, -0.36))
+	_heap = Blocks.add_mesh(self, "Load", HauntedShapes.sphere(Vector3(wide * 0.85, 0.1, 0.24), Blocks.material("haunted_under_coal"), 9), Vector3(0, 0.035, -0.36))
 	fill("")
 
 

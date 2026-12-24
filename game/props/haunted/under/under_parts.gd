@@ -49,9 +49,9 @@ static func lily(parent: Node3D, at := Vector3.ZERO, yaw := 0.0) -> Node3D:
 	flower.rotation.y = yaw
 	parent.add_child(flower)
 	var green := Blocks.material("#3d5a2c r0.7")
-	Blocks.add_mesh(flower, "Stem", Shapes.tube(PackedVector3Array([Vector3(-0.2, 0.008, 0), Vector3(-0.05, 0.02, 0.01), Vector3(0.1, 0.035, 0)]), 0.004, green, 6), Vector3.ZERO)
+	Blocks.add_mesh(flower, "Stem", HauntedShapes.tube(PackedVector3Array([Vector3(-0.2, 0.008, 0), Vector3(-0.05, 0.02, 0.01), Vector3(0.1, 0.035, 0)]), 0.004, green, 6), Vector3.ZERO)
 	for i: int in 3:
-		var leaf := Blocks.add_mesh(flower, "Leaf%d" % i, Shapes.sphere(Vector3(0.12, 0.004, 0.022), green, 8), Vector3(-0.12 + i * 0.06, 0.018, 0.02 * (1 if i % 2 == 0 else -1)))
+		var leaf := Blocks.add_mesh(flower, "Leaf%d" % i, HauntedShapes.sphere(Vector3(0.12, 0.004, 0.022), green, 8), Vector3(-0.12 + i * 0.06, 0.018, 0.02 * (1 if i % 2 == 0 else -1)))
 		leaf.rotation = Vector3(0, 0.6 * (1 if i % 2 == 0 else -1), 0.25)
 	var bloom := Node3D.new()
 	bloom.position = Vector3(0.1, 0.036, 0)
@@ -62,10 +62,10 @@ static func lily(parent: Node3D, at := Vector3.ZERO, yaw := 0.0) -> Node3D:
 		var arm := Node3D.new()
 		arm.rotation.y = TAU * i / 6.0
 		bloom.add_child(arm)
-		var petal := Blocks.add_mesh(arm, "Petal", Shapes.sphere(Vector3(0.036, 0.1, 0.008), white, 10), Vector3(0, 0.045, 0.024))
+		var petal := Blocks.add_mesh(arm, "Petal", HauntedShapes.sphere(Vector3(0.036, 0.1, 0.008), white, 10), Vector3(0, 0.045, 0.024))
 		petal.rotation.x = 0.55
 	for i: int in 3:
-		var thread := Blocks.add_mesh(bloom, "Thread%d" % i, Shapes.tube(PackedVector3Array([Vector3.ZERO, Vector3(0.012, 0.075, 0).rotated(Vector3.UP, i * 2.1)]), 0.0015, Blocks.material("#c8862a r0.7"), 4), Vector3.ZERO)
+		var thread := Blocks.add_mesh(bloom, "Thread%d" % i, HauntedShapes.tube(PackedVector3Array([Vector3.ZERO, Vector3(0.012, 0.075, 0).rotated(Vector3.UP, i * 2.1)]), 0.0015, Blocks.material("#c8862a r0.7"), 4), Vector3.ZERO)
 		thread.visibility_range_end = 6.0
 	Blocks.light_from_probes(flower)
 	return flower

@@ -1,5 +1,5 @@
 class_name HauntedJewelCase
-extends Prop
+extends HauntedProp
 ## Mourning jewelry on velvet, under glass. The player's side is +Z.
 
 const TRAY := 0.86
@@ -51,7 +51,7 @@ func _build() -> void:
 	const HAIR := "#5a3a1e r0.5"
 	# A brooch with plaited hair.
 	var at := Vector3(_x(0), TRAY, 0)
-	part(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.026, 0), Vector2(0.028, 0.005), Vector2(0.022, 0.008), Vector2(0.021, 0.004), Vector2(0, 0.004)]), Blocks.material(GOLD), 28, Vector2(1.0, 0.78)), at)
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.026, 0), Vector2(0.028, 0.005), Vector2(0.022, 0.008), Vector2(0.021, 0.004), Vector2(0, 0.004)]), Blocks.material(GOLD), 28, Vector2(1.0, 0.78)), at)
 	for i: int in 7:
 		var x := (i - 3) * 0.0055
 		tube([at + Vector3(x - 0.004, 0.0055, -0.011), at + Vector3(x + 0.004, 0.0075, 0), at + Vector3(x - 0.004, 0.0055, 0.011)], 0.0016, HAIR)
@@ -74,10 +74,10 @@ func _build() -> void:
 	at = Vector3(_x(3), TRAY, 0)
 	for side: float in [-1.0, 1.0]:
 		var half := at + Vector3(side * 0.0185, 0, 0)
-		part(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.017, 0), Vector2(0.018, 0.004), Vector2(0.015, 0.004), Vector2(0.0145, 0.002), Vector2(0, 0.002)]), Blocks.material(GOLD), 24, Vector2(1.0, 1.25)), half)
+		part(HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.017, 0), Vector2(0.018, 0.004), Vector2(0.015, 0.004), Vector2(0.0145, 0.002), Vector2(0, 0.002)]), Blocks.material(GOLD), 24, Vector2(1.0, 1.25)), half)
 		cylinder(0.0142, 0.0006, half + Vector3(0, 0.0026, 0), "#cbbb98 r0.7")
-		part(Shapes.sphere(Vector3(0.009, 0.0012, 0.0115), Blocks.material("#7a5a40 r0.8"), 12), half + Vector3(side * -0.001, 0.003, -0.003))
-		part(Shapes.sphere(Vector3(0.018, 0.0012, 0.011), Blocks.material("#2a2028 r0.8"), 12), half + Vector3(0, 0.003, 0.0085))
+		part(HauntedShapes.sphere(Vector3(0.009, 0.0012, 0.0115), Blocks.material("#7a5a40 r0.8"), 12), half + Vector3(side * -0.001, 0.003, -0.003))
+		part(HauntedShapes.sphere(Vector3(0.018, 0.0012, 0.011), Blocks.material("#2a2028 r0.8"), 12), half + Vector3(0, 0.003, 0.0085))
 	var chain: Array[Vector3] = []
 	for i: int in 24:
 		chain.append(at + Vector3(sin(i * 0.9) * 0.006 + (i - 12) * 0.002, 0.002, -0.028 - 0.022 * sin(PI * i / 23.0)))

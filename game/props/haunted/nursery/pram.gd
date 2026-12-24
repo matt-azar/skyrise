@@ -18,7 +18,7 @@ func _ready() -> void:
 		for side: float in [-1.0, 1.0]:
 			var wheel := pivot(Vector3(side * 0.24, 0.17, z), frame)
 			wheel.rotation.z = PI / 2.0
-			part(Shapes.lathe(PackedVector2Array([Vector2(0.158, -0.008), Vector2(0.17, -0.008), Vector2(0.17, 0.008), Vector2(0.158, 0.008), Vector2(0.158, -0.008)]), Blocks.material("#1a1614 r0.6"), 28), Vector3.ZERO, wheel)
+			part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.158, -0.008), Vector2(0.17, -0.008), Vector2(0.17, 0.008), Vector2(0.158, 0.008), Vector2(0.158, -0.008)]), Blocks.material("#1a1614 r0.6"), 28), Vector3.ZERO, wheel)
 			cylinder(0.016, 0.03, Vector3.ZERO, "haunted_brass", wheel)
 			for i: int in 5:
 				cylinder(0.0028, 0.32, Vector3.ZERO, "haunted_brass", wheel).rotation = Vector3(PI / 2.0, i * PI / 5.0, 0)
@@ -38,8 +38,8 @@ func _ready() -> void:
 	hull.surface_set_material(0, skin)
 	part(hull, Vector3(0, -0.02, 0), shell)
 	part(loft([Vector3(0, 0.0, -0.18), Vector3(0, 0.0, 0.18)], [Vector2(0.13, 0.02), Vector2(0.13, 0.02)], Blocks.material("haunted_wood"), 10), Vector3.ZERO, shell)
-	part(Shapes.sphere(Vector3(0.31, 0.09, 0.56), Blocks.material("#b8b0a0 r0.95"), 20), Vector3(0, 0.115, 0), shell)
-	part(Shapes.sphere(Vector3(0.2, 0.06, 0.12), Blocks.material("#d8d0c0 r0.95"), 14), Vector3(0, 0.16, -0.17), shell)
+	part(HauntedShapes.sphere(Vector3(0.31, 0.09, 0.56), Blocks.material("#b8b0a0 r0.95"), 20), Vector3(0, 0.115, 0), shell)
+	part(HauntedShapes.sphere(Vector3(0.2, 0.06, 0.12), Blocks.material("#d8d0c0 r0.95"), 14), Vector3(0, 0.16, -0.17), shell)
 	var hood: Array[Vector3] = []
 	for rib: int in 5: # A folding hood.
 		var lean := lerpf(-0.05, 1.45, rib / 4.0)
@@ -102,7 +102,7 @@ func _make_cat() -> void:
 		path.append(Vector3(cos(angle) * 0.075, 0.0, sin(angle) * 0.07))
 		fat.append(Vector2(lerpf(0.05, 0.012, pow(maxf(t - 0.35, 0.0) / 0.65, 0.8)) * sqrt(clampf(t * 6.0 + 0.25, 0.0, 1.0)), lerpf(0.055, 0.012, pow(maxf(t - 0.35, 0.0) / 0.65, 0.8)) * sqrt(clampf(t * 6.0 + 0.25, 0.0, 1.0))))
 	part(loft(path, fat, glow, 14), Vector3.ZERO, _cat)
-	part(Shapes.sphere(Vector3(0.07, 0.058, 0.074), glow, 14), Vector3(0.076, 0.012, -0.045), _cat)
+	part(HauntedShapes.sphere(Vector3(0.07, 0.058, 0.074), glow, 14), Vector3(0.076, 0.012, -0.045), _cat)
 	for side: float in [-1.0, 1.0]:
 		part(loft([Vector3(0.076 + side * 0.02, 0.03, -0.05), Vector3(0.076 + side * 0.026, 0.062, -0.054)], [Vector2(0.013, 0.007), Vector2(0.001, 0.001)], glow, 8), Vector3.ZERO, _cat)
 	var veil := HauntedVeil.over(_cat)

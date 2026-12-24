@@ -1,5 +1,5 @@
 class_name HauntedCasket
-extends Prop
+extends HauntedProp
 ## A coffin for sale. It opens, and it can be tried. Whoever lies down has the lid
 ## closed for them, and after a while somebody knocks.
 ##

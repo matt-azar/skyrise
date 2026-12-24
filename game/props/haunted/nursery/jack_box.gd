@@ -27,7 +27,7 @@ func _ready() -> void:
 		for edge: float in [-1.0, 1.0]:
 			box(Vector3(0.2, 0.012, 0.003), Vector3(0, 0.1 + edge * 0.088, 0.1015), "haunted_brass", side)
 			box(Vector3(0.012, 0.2, 0.003), Vector3(edge * 0.093, 0.1, 0.1015), "haunted_brass", side)
-		part(Shapes.prism(_star(), 0.003, Blocks.material("#d8b464 r0.5")), Vector3(0, 0.1, 0.1015), side)
+		part(HauntedShapes.prism(_star(), 0.003, Blocks.material("#d8b464 r0.5")), Vector3(0, 0.1, 0.1015), side)
 	fuse(root)
 	_lid = pivot(Vector3(0, 0.2, -0.096))
 	rounded(Vector3(0.206, 0.014, 0.206), 0.004, Vector3(0, 0.007, 0.096), "#7a2622 r0.5", _lid)

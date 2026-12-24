@@ -1,5 +1,5 @@
 class_name HauntedFrontPail
-extends Prop
+extends HauntedProp
 ## Joe's lunch pail, packed on a Friday in 1927. The sandwich is still fresh.
 
 const BITES: Array[String] = ["Ham and mustard. The bread is soft.", "You feel you should leave some for Joe.", "Joe's initials are on the crust. You have eaten the J."]
@@ -21,7 +21,7 @@ func _ready() -> void:
 	for i: int in 11:
 		vault.append(Vector2(-cos(PI * i / 10.0) * 0.075, sin(PI * i / 10.0) * 0.07))
 	vault.append(Vector2(0.075, 0))
-	var top := part(Shapes.prism(vault, 0.27, Blocks.material(tin)), Vector3(0, 0, 0.075), _lid)
+	var top := part(HauntedShapes.prism(vault, 0.27, Blocks.material(tin)), Vector3(0, 0, 0.075), _lid)
 	top.rotation.y = PI / 2.0
 	tube([Vector3(-0.05, 0.068, 0.075), Vector3(-0.045, 0.1, 0.075), Vector3(0.045, 0.1, 0.075), Vector3(0.05, 0.068, 0.075)], 0.005, "haunted_iron", _lid)
 	_food = pivot(Vector3(-0.03, 0.1, 0))

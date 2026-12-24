@@ -40,7 +40,7 @@ func _ready() -> void:
 			for k: int in 4:
 				rounded(Vector3(0.09, 0.008, 0.03), 0.003, Vector3(0.18, high + 0.055, 0.055), "haunted_brass", root).rotation.z = k * PI / 4.0
 	var bowl := Vector3(-WIDE * 0.42, -0.62, 0.075)
-	part(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.05, 0.004), Vector2(0.075, 0.035), Vector2(0.08, 0.05), Vector2(0.074, 0.05), Vector2(0.068, 0.036), Vector2(0.046, 0.012), Vector2(0, 0.009)]), Blocks.material("haunted_brass"), 24), bowl, root)
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.05, 0.004), Vector2(0.075, 0.035), Vector2(0.08, 0.05), Vector2(0.074, 0.05), Vector2(0.068, 0.036), Vector2(0.046, 0.012), Vector2(0, 0.009)]), Blocks.material("haunted_brass"), 24), bowl, root)
 	fuse(root)
 	_path.append(bowl + Vector3(0, 0.024, 0))
 	_marble = pivot(bowl + Vector3(0, 0.024, 0))

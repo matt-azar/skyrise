@@ -1,5 +1,5 @@
 class_name HauntedLidBench
-extends Prop
+extends HauntedProp
 ## The coffin maker's bench: six nails to drive in a lid, a plane, and a vise
 ## with a handle.
 

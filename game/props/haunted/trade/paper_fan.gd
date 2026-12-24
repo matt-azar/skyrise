@@ -8,11 +8,11 @@ static func build() -> Node3D:
 	for i: int in 13:
 		var angle := PI * i / 12.0
 		paper.append(Vector2(cos(angle) * 0.105, 0.19 + sin(angle) * 0.095))
-	Blocks.add_mesh(fan, "Edge", Shapes.prism(paper, 0.002, Blocks.material("#15100f r0.9")), Vector3.ZERO)
+	Blocks.add_mesh(fan, "Edge", HauntedShapes.prism(paper, 0.002, Blocks.material("#15100f r0.9")), Vector3.ZERO)
 	var inner := PackedVector2Array()
 	for point: Vector2 in paper:
 		inner.append((point - Vector2(0, 0.18)) * 0.92 + Vector2(0, 0.18))
-	Blocks.add_mesh(fan, "Paper", Shapes.prism(inner, 0.003, Blocks.material("#e6dcc4 r0.95")), Vector3.ZERO)
+	Blocks.add_mesh(fan, "Paper", HauntedShapes.prism(inner, 0.003, Blocks.material("#e6dcc4 r0.95")), Vector3.ZERO)
 	Blocks.add_mesh(fan, "Stick", Blocks.box_mesh(Vector3(0.012, 0.2, 0.005), "#8d6a44 r0.8"), Vector3(0, 0.1, 0))
 	for way: float in [0.0, PI]:
 		var label := Label3D.new()

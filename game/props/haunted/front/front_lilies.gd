@@ -1,5 +1,5 @@
 class_name HauntedFrontLilies
-extends Prop
+extends HauntedProp
 ## Seven lilies along the front path, one for each spirit. They are shut and
 ## grey until theirs is at rest, and then open white.
 
@@ -45,7 +45,7 @@ func _plant(who: String, at: Vector3, i: int) -> void:
 	var tall := 0.62 + 0.13 * sin(i * 2.3)
 	tube([Vector3.ZERO, Vector3(0.012, tall * 0.5, 0.01), Vector3(0.03, tall * 0.92, 0.0), Vector3(0.055, tall, 0.0)], 0.0065, "#3c4a34 r0.9", root)
 	for leaf: int in 7:
-		var blade := part(Shapes.prism(PackedVector2Array([Vector2(-0.011, 0), Vector2(0.011, 0), Vector2(0.016, 0.1), Vector2(0, 0.27), Vector2(-0.016, 0.1)]), 0.002, Blocks.material("#34432f r0.9")), Vector3(0, 0.02 + leaf * tall * 0.095, 0), root)
+		var blade := part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.011, 0), Vector2(0.011, 0), Vector2(0.016, 0.1), Vector2(0, 0.27), Vector2(-0.016, 0.1)]), 0.002, Blocks.material("#34432f r0.9")), Vector3(0, 0.02 + leaf * tall * 0.095, 0), root)
 		blade.rotation = Vector3(0.75, leaf * 2.4, 0)
 		blade.rotation_order = EULER_ORDER_YXZ
 	var head := pivot(Vector3(0.055, tall, 0), root)
@@ -54,7 +54,7 @@ func _plant(who: String, at: Vector3, i: int) -> void:
 	for petal: int in 6:
 		var turn := pivot(Vector3.ZERO, head)
 		turn.rotation.y = TAU * petal / 6.0
-		petals.append(part(Shapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(0.017, 0.045), Vector2(0.021, 0.09), Vector2(0.0, 0.155), Vector2(-0.021, 0.09), Vector2(-0.017, 0.045)]), 0.0025, _grey), Vector3.ZERO, turn))
+		petals.append(part(HauntedShapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(0.017, 0.045), Vector2(0.021, 0.09), Vector2(0.0, 0.155), Vector2(-0.021, 0.09), Vector2(-0.017, 0.045)]), 0.0025, _grey), Vector3.ZERO, turn))
 	_petals[who] = petals
 	_throats[who] = lathe([Vector2(0, 0), Vector2(0.004, 0.02), Vector2(0.003, 0.08), Vector2(0.007, 0.088), Vector2(0, 0.095)], Vector3.ZERO, "#d09030 r0.8 g0.3", head)
 	_open(who, 0.0)

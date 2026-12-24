@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## An elevator car, or the inside of one. It goes a long way for something that
 ## is not in a shaft.
 

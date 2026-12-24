@@ -18,7 +18,7 @@ func _ready() -> void:
 		var turn := i * 0.75
 		var wide := 0.012 + i * 0.0011
 		path.append(Vector3(cos(turn) * wide, sin(turn) * wide, i * 0.0022))
-	var curl := Shapes.tube(path, 0.0028, Blocks.material("#d6b27c r0.85"), 4)
+	var curl := HauntedShapes.tube(path, 0.0028, Blocks.material("#d6b27c r0.85"), 4)
 	_curls = MultiMeshInstance3D.new()
 	_curls.multimesh = MultiMesh.new()
 	_curls.multimesh.transform_format = MultiMesh.TRANSFORM_3D

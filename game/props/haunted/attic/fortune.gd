@@ -28,7 +28,7 @@ func _ready() -> void:
 	_figure()
 	_bulb = paint(Color("ffd08a"), 0.05)
 	for x: float in [-0.3, 0.3]:
-		part(Shapes.sphere(Vector3.ONE * 0.05, _bulb, 12), Vector3(x, 1.93, 0.13))
+		part(HauntedShapes.sphere(Vector3.ONE * 0.05, _bulb, 12), Vector3(x, 1.93, 0.13))
 	_light = lamp(Vector3(0, 1.78, 0.2), Color("ffb870"), 0.0, 1.7)
 	_light.visible = false
 	_voice = Voice.add_to(self, Vector3(0, 1.4, 0.3))
@@ -61,7 +61,7 @@ func _figure() -> void:
 		tube([Vector3(side * 0.2, 0.3, 0), Vector3(side * 0.27, 0.1, 0.1), Vector3(side * 0.13, 0.03, 0.27)], 0.045, "haunted_velvet_plum", _chest)
 	for side: float in [-1.0, 1.0]:
 		var hand := pivot(Vector3(side * 0.13, 0.03, 0.28), _chest)
-		part(Shapes.sphere(Vector3(0.055, 0.03, 0.08), Blocks.material(wax), 12), Vector3.ZERO, hand)
+		part(HauntedShapes.sphere(Vector3(0.055, 0.03, 0.08), Blocks.material(wax), 12), Vector3.ZERO, hand)
 		for i: int in 4:
 			tube([Vector3(-0.018 + i * 0.012, 0, 0.03), Vector3(-0.02 + i * 0.013, 0.004, 0.06), Vector3(-0.022 + i * 0.014, -0.012, 0.085)], 0.006, wax, hand)
 		if side < 0.0:

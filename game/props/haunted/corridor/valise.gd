@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## A packed bag with its lid up. Shut it and look away, and it is a little nearer
 ## the door. Open it and it goes back to being in no hurry.
 

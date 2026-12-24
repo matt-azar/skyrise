@@ -14,8 +14,8 @@ static func key() -> Node3D:
 	var made := Node3D.new()
 	var brass := Blocks.material("haunted_brass")
 	var bow := PackedVector3Array(range(11).map(func(i: int) -> Vector3: return Vector3(sin(TAU * i / 10.0) * 0.007, 0, cos(TAU * i / 10.0) * 0.007 - 0.018)))
-	Blocks.add_mesh(made, "Bow", Shapes.tube(bow, 0.0014, brass, 6), Vector3(0, 0.002, 0))
-	Blocks.add_mesh(made, "Stem", Shapes.tube(PackedVector3Array([Vector3(0, 0, -0.011), Vector3(0, 0, 0.018)]), 0.0014, brass, 6), Vector3(0, 0.002, 0))
+	Blocks.add_mesh(made, "Bow", HauntedShapes.tube(bow, 0.0014, brass, 6), Vector3(0, 0.002, 0))
+	Blocks.add_mesh(made, "Stem", HauntedShapes.tube(PackedVector3Array([Vector3(0, 0, -0.011), Vector3(0, 0, 0.018)]), 0.0014, brass, 6), Vector3(0, 0.002, 0))
 	Blocks.add_mesh(made, "Bit", Blocks.box_mesh(Vector3(0.006, 0.002, 0.005), "haunted_brass"), Vector3(0.003, 0.002, 0.0145))
 	return made
 

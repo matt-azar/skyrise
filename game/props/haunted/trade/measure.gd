@@ -1,5 +1,5 @@
 class_name HauntedMeasure
-extends Prop
+extends HauntedProp
 ## A height gauge. The bar comes down to the top of whoever stands there.
 
 const REST := 2.02

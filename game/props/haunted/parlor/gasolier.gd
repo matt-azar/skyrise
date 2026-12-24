@@ -1,5 +1,5 @@
 class_name HauntedGasolier
-extends Prop
+extends HauntedProp
 ## A brass gaslight on a rod from the ceiling, with a chain to turn it down.
 ## The origin is at the ceiling.
 

@@ -1,5 +1,5 @@
 class_name HauntedStudyWriting
-extends Prop
+extends HauntedProp
 ## Writing, and handprints, that only a spirit lantern's green light shows. The origin is
 ## on the wall, or on whatever it is written on, and it faces +Z.
 

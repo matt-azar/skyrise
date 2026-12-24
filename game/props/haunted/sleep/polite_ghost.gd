@@ -29,7 +29,7 @@ func _ready() -> void:
 	part(folded([Vector2(0.44, 0), Vector2(0.38, 0.25), Vector2(0.3, 0.6), Vector2(0.27, 0.95), Vector2(0.26, 1.12), Vector2(0.17, 1.24), Vector2(0.135, 1.34), Vector2(0.135, 1.44), Vector2(0.1, 1.55), Vector2(0.04, 1.61), Vector2(0.0, TALL)] as Array[Vector2],
 			Vector2(1.0, 0.8), 8, 0.14, look), Vector3.ZERO, _figure)
 	for side: float in [-1.0, 1.0]:
-		var hole := part(Shapes.sphere(Vector3(0.052, 0.08, 0.02), Blocks.material("#020202 r1"), 16), Vector3(side * 0.05, 1.4, 0.099), _figure)
+		var hole := part(HauntedShapes.sphere(Vector3(0.052, 0.08, 0.02), Blocks.material("#020202 r1"), 16), Vector3(side * 0.05, 1.4, 0.099), _figure)
 		hole.rotation.y = side * 0.3
 	_voice = Voice.add_to(self, Vector3(0, 1.8, 0.1))
 	_use = handle("Take the top sheet", Vector3(0.5, 0.26, 0.42), Vector3(0, 0.56, 0), func(_player: Player) -> void: rise())

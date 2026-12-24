@@ -1,5 +1,5 @@
 class_name HauntedLongWalk
-extends Prop
+extends HauntedProp
 ## The long walk: pull the bell, and the corridor goes on for as long as you do.
 ##
 ## The corridor's walls repeat every 10 m. Walking east past `WRAP`, the player is
@@ -309,7 +309,7 @@ func _gather() -> void:
 	var house := get_parent()
 	for node: Node in house.get_children():
 		var at := (node as Node3D).position
-		if at.z > -4.9 or at.z < -7.5 or absf(at.y - position.y) > 2.5:
+		if at.z > -4.9 or at.z < -7.5 or absf(at.y - position.y) > 2.2:
 			continue
 		if node is HauntedWalkPicture and at.x > SHOWN.x and at.x < SHOWN.y:
 			_pictures.append(node as HauntedWalkPicture)
@@ -404,8 +404,8 @@ func _set_away(away: bool) -> void:
 	for node: Node in get_parent().get_children():
 		if node is HauntedWheelchair:
 			(node as HauntedWheelchair).put_away(away)
-		elif node is HauntedWatcher:
-			(node as HauntedWatcher).is_away = away
+		elif node is HauntedCorridorWatcher:
+			(node as HauntedCorridorWatcher).is_away = away
 
 
 func _blacken(to: float, seconds: float) -> void:

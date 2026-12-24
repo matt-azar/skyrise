@@ -6,7 +6,9 @@ extends TestSuite
 func test_haunted_house_spirits_rest() -> void:
 	var house := await _enter()
 	var heard: Array[String] = []
-	house.news.connect(func(what: StringName, about: Dictionary) -> void: heard.append("%s %s" % [what, about.get("spirit", "")]))
+	house.news.connect(func(what: StringName, about: Dictionary) -> void:
+		if what == &"rested": # A table bell may ring by itself at any moment.
+			heard.append("%s %s" % [what, about.get("spirit", "")]))
 	house.rest("pip")
 	house.rest("pip")
 	house.rest("nobody")

@@ -1,5 +1,5 @@
 class_name HauntedSampleBoard
-extends Prop
+extends HauntedProp
 ## Woods, handles and linings to try on the display coffin, The Particular.
 
 const ROWS: Array[Array] = [["Wood", "woods", "wood", 1.52], ["Handles", "handles", "metal", 1.24], ["Lining", "linings", "lining", 0.96]]

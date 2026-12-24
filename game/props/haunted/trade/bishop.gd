@@ -21,11 +21,11 @@ var _busy := false
 
 func _ready() -> void:
 	var pale := ShaderMaterial.new()
-	pale.shader = load(HauntedGhost.SHADER) as Shader
+	pale.shader = load("res://game/props/haunted/trade/pale.gdshader") as Shader
 	pale.set_shader_parameter(&"presence", 0.75)
 	var body := pivot(Vector3.ZERO)
 	# A barrel, a chest and a rump, spun lengthwise as one.
-	var barrel := Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.16, 0.03), Vector2(0.27, 0.12), Vector2(0.32, 0.28), Vector2(0.31, 0.48), Vector2(0.29, 0.7), Vector2(0.3, 0.95), Vector2(0.31, 1.15), Vector2(0.27, 1.34), Vector2(0.17, 1.48), Vector2(0, 1.54)]), pale, 24, Vector2(0.92, 1.12))
+	var barrel := HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.16, 0.03), Vector2(0.27, 0.12), Vector2(0.32, 0.28), Vector2(0.31, 0.48), Vector2(0.29, 0.7), Vector2(0.3, 0.95), Vector2(0.31, 1.15), Vector2(0.27, 1.34), Vector2(0.17, 1.48), Vector2(0, 1.54)]), pale, 24, Vector2(0.92, 1.12))
 	var laid := _plain(barrel, Vector3(0, 1.22, -0.78), body)
 	laid.rotation.x = PI / 2.0
 	for way: float in [-1.0, 1.0]:
@@ -34,9 +34,9 @@ func _ready() -> void:
 			var x := side * 0.17
 			var path := PackedVector3Array([Vector3(x, 1.15, -0.5), Vector3(x, 0.78, -0.48), Vector3(x, 0.55, -0.66), Vector3(x, 0.16, -0.62), Vector3(x, 0.06, -0.57)]) if hind \
 					else PackedVector3Array([Vector3(x, 1.1, 0.5), Vector3(x, 0.8, 0.5), Vector3(x, 0.55, 0.52), Vector3(x, 0.16, 0.51), Vector3(x, 0.06, 0.56)])
-			_plain(Shapes.tube(path, 0.05, pale), Vector3.ZERO, body)
-			_plain(Shapes.sphere(Vector3(0.2, 0.52, 0.27) if hind else Vector3(0.17, 0.42, 0.2), pale, 14), Vector3(x, 0.98, path[0].z), body)
-			_plain(Shapes.lathe(PackedVector2Array([Vector2(0.075, 0), Vector2(0.055, 0.09), Vector2(0, 0.09)]), pale, 12), Vector3(x, 0, path[4].z + 0.02), body)
+			_plain(HauntedShapes.tube(path, 0.05, pale), Vector3.ZERO, body)
+			_plain(HauntedShapes.sphere(Vector3(0.2, 0.52, 0.27) if hind else Vector3(0.17, 0.42, 0.2), pale, 14), Vector3(x, 0.98, path[0].z), body)
+			_plain(HauntedShapes.lathe(PackedVector2Array([Vector2(0.075, 0), Vector2(0.055, 0.09), Vector2(0, 0.09)]), pale, 12), Vector3(x, 0, path[4].z + 0.02), body)
 	_head = pivot(Vector3(0, 1.36, 0.5), body)
 	var bust := (load(HEAD) as PackedScene).instantiate() as Node3D
 	for mesh: Node in bust.find_children("*", "MeshInstance3D", true, false):
@@ -46,11 +46,11 @@ func _ready() -> void:
 	bust.free()
 	for i: int in 5: # His plume.
 		var lean := (i - 2) * 0.07
-		_plain(Shapes.tube(PackedVector3Array([Vector3(0, 0.8, 0.1), Vector3(lean * 0.4, 0.98, 0.1), Vector3(lean, 1.1, 0.06), Vector3(lean * 1.7, 1.12, -0.04), Vector3(lean * 2.0, 1.04, -0.12)]), 0.022, pale), Vector3.ZERO, _head)
-	var neck := _plain(Shapes.sphere(Vector3(0.36, 0.8, 0.5), pale, 18), Vector3(0, 1.42, 0.52), body)
+		_plain(HauntedShapes.tube(PackedVector3Array([Vector3(0, 0.8, 0.1), Vector3(lean * 0.4, 0.98, 0.1), Vector3(lean, 1.1, 0.06), Vector3(lean * 1.7, 1.12, -0.04), Vector3(lean * 2.0, 1.04, -0.12)]), 0.022, pale), Vector3.ZERO, _head)
+	var neck := _plain(HauntedShapes.sphere(Vector3(0.36, 0.8, 0.5), pale, 18), Vector3(0, 1.42, 0.52), body)
 	neck.rotation.x = 0.5
 	_tail = pivot(Vector3(0, 1.36, -0.76), body)
-	_plain(Shapes.tube(PackedVector3Array([Vector3.ZERO, Vector3(0, -0.05, -0.1), Vector3(0, -0.35, -0.17), Vector3(0, -0.8, -0.13)]), 0.055, pale), Vector3.ZERO, _tail)
+	_plain(HauntedShapes.tube(PackedVector3Array([Vector3.ZERO, Vector3(0, -0.05, -0.1), Vector3(0, -0.35, -0.17), Vector3(0, -0.8, -0.13)]), 0.055, pale), Vector3.ZERO, _tail)
 	handle("Pat him", Vector3(0.7, 1.0, 1.9), Vector3(0, 1.3, 0.1), _pat, body)
 	veil = HauntedVeil.over(body)
 	_offer = handle("Hold out the apple", Vector3(0.7, 0.7, 0.8), MOUTH, _feed)
@@ -65,7 +65,7 @@ func _plain(mesh: Mesh, at: Vector3, parent: Node3D) -> MeshInstance3D:
 	var pale := mesh.surface_get_material(0)
 	if not pale is ShaderMaterial:
 		var ghostly := ShaderMaterial.new()
-		ghostly.shader = load(HauntedGhost.SHADER) as Shader
+		ghostly.shader = load("res://game/props/haunted/trade/pale.gdshader") as Shader
 		ghostly.set_shader_parameter(&"presence", 0.75)
 		node.material_override = ghostly
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

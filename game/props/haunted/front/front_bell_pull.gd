@@ -1,5 +1,5 @@
 class_name HauntedFrontBellPull
-extends Prop
+extends HauntedProp
 ## A bell pull. The brass kind is a knob in a dish by the front door; the cloth
 ## kind is a sash in the hall. Both tell the house "bell" {"from": ...}.
 

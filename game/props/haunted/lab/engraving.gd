@@ -1,5 +1,5 @@
 class_name HauntedEngraving
-extends Prop
+extends HauntedProp
 ## Something to put a name on: a blank headstone with a chisel, or a toe tag
 ## with a pen. `tag` is the second. Type, and Enter starts a new line.
 

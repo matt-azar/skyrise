@@ -1,5 +1,5 @@
 class_name HauntedLabChart
-extends Prop
+extends HauntedProp
 ## A wall chart on two wooden rods. Set `chart` to a picture in
 ## art/pictures/haunted/ and `words_said` to what is noticed about it.
 
@@ -23,7 +23,7 @@ func _ready() -> void:
 	plane.size = Vector2(wide, high)
 	part(plane, Vector3(0, -high / 2.0, 0.008), _sheet).material_override = paper
 	for y: float in [0.0, -high]:
-		var rod := part(Shapes.lathe(PackedVector2Array([Vector2(0, -0.03), Vector2(0.016, -0.02), Vector2(0.018, -0.008), Vector2(0.01, 0), Vector2(0.01, wide), Vector2(0.018, wide + 0.008), Vector2(0.016, wide + 0.02), Vector2(0, wide + 0.03)]), Blocks.material("haunted_wood"), 10), Vector3(wide / 2.0, y, 0.01), _sheet)
+		var rod := part(HauntedShapes.lathe(PackedVector2Array([Vector2(0, -0.03), Vector2(0.016, -0.02), Vector2(0.018, -0.008), Vector2(0.01, 0), Vector2(0.01, wide), Vector2(0.018, wide + 0.008), Vector2(0.016, wide + 0.02), Vector2(0, wide + 0.03)]), Blocks.material("haunted_wood"), 10), Vector3(wide / 2.0, y, 0.01), _sheet)
 		rod.rotation.z = PI / 2.0
 		rod.visibility_range_end = 0.0
 	tube([Vector3(-wide * 0.4, 0.0, 0), Vector3(0, 0.13, -0.01), Vector3(wide * 0.4, 0.0, 0)] as Array[Vector3], 0.0025, "#8a7450 r0.9", _sheet)

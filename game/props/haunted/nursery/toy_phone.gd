@@ -18,7 +18,7 @@ func _ready() -> void:
 	rounded(Vector3(0.13, 0.2, 0.05), 0.01, Vector3(0, 0.1, 0), "#7a2622 r0.5")
 	rounded(Vector3(0.16, 0.016, 0.1), 0.006, Vector3(0, 0.008, 0.015), "haunted_wood")
 	for side: float in [-1.0, 1.0]:
-		part(Shapes.sphere(Vector3(0.036, 0.036, 0.02), Blocks.material("haunted_brass"), 14), Vector3(side * 0.026, 0.165, 0.026))
+		part(HauntedShapes.sphere(Vector3(0.036, 0.036, 0.02), Blocks.material("haunted_brass"), 14), Vector3(side * 0.026, 0.165, 0.026))
 	lathe([Vector2(0, 0), Vector2(0.008, 0), Vector2(0.01, 0.02), Vector2(0.024, 0.04), Vector2(0.02, 0.04), Vector2(0, 0.024)], Vector3(0, 0.095, 0.022), "#1c1512 r0.35").rotation.x = PI / 2.0
 	_receiver = pivot(Vector3(-0.078, 0.12, 0.01))
 	part(loft([Vector3(0, 0.055, 0), Vector3(0, 0.04, 0), Vector3(0, 0.0, 0), Vector3(0, -0.05, 0)], [Vector2(0.018, 0.018), Vector2(0.011, 0.011), Vector2(0.008, 0.008), Vector2(0.011, 0.011)], Blocks.material("#1c1512 r0.35"), 12), Vector3.ZERO, _receiver)

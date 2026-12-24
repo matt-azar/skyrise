@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 8035b5f72fad6ee3818bbf451c9a03bf as 4d7da8e90124e263c66b15b77be17005
+
+[ext_resource type="Script" path="res://game/props/haunted/parlor/waltz_piano.gd" id="ext_1"]
+
+[node name="HauntedParlorPiano" type="StaticBody3D" unique_id=2089863140]
+script = ExtResource("ext_1")
+rolls = PackedStringArray()

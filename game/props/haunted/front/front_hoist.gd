@@ -1,5 +1,5 @@
 class_name HauntedFrontHoist
-extends Prop
+extends HauntedProp
 ## The builders' hoist on the scaffold. The bucket goes down to the yard and
 ## never comes up the way it went. The origin is the planks beside the rail.
 

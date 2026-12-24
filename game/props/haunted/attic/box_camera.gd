@@ -35,11 +35,11 @@ static func build(parent: Node3D) -> void:
 	Blocks.add_mesh(parent, "Body", Blocks.rounded_mesh(Vector3(0.1, 0.13, 0.16), 0.006, "#17130f r0.75"), Vector3(0, 0.065, 0))
 	for x: float in [-0.051, 0.051]:
 		Blocks.add_mesh(parent, "Edge", Blocks.box_mesh(Vector3(0.002, 0.118, 0.148), "#2a211a r0.8"), Vector3(x, 0.065, 0))
-	var ring := Blocks.add_mesh(parent, "Lens", Shapes.lathe(PackedVector2Array([Vector2(0.0, 0.004), Vector2(0.014, 0.003), Vector2(0.016, 0.01), Vector2(0.024, 0.01), Vector2(0.026, 0)]), Blocks.material("haunted_brass")), Vector3(0, 0.075, -0.08))
+	var ring := Blocks.add_mesh(parent, "Lens", HauntedShapes.lathe(PackedVector2Array([Vector2(0.0, 0.004), Vector2(0.014, 0.003), Vector2(0.016, 0.01), Vector2(0.024, 0.01), Vector2(0.026, 0)]), Blocks.material("haunted_brass")), Vector3(0, 0.075, -0.08))
 	ring.rotation.x = -PI / 2.0
 	Blocks.add_mesh(parent, "Finder", Blocks.box_mesh(Vector3(0.026, 0.004, 0.02), "#a8c0c8 r0.05 m0.3"), Vector3(0.026, 0.131, -0.055))
 	Blocks.add_mesh(parent, "Key", Blocks.box_mesh(Vector3(0.012, 0.02, 0.006), "haunted_brass"), Vector3(0.058, 0.09, 0.03))
-	var strap := Shapes.tube(PackedVector3Array([Vector3(0, 0.13, 0.055), Vector3(0, 0.155, 0.03), Vector3(0, 0.155, -0.02), Vector3(0, 0.13, -0.04)]), 0.005, Blocks.material("#3a2416 r0.7"))
+	var strap := HauntedShapes.tube(PackedVector3Array([Vector3(0, 0.13, 0.055), Vector3(0, 0.155, 0.03), Vector3(0, 0.155, -0.02), Vector3(0, 0.13, -0.04)]), 0.005, Blocks.material("#3a2416 r0.7"))
 	Blocks.add_mesh(parent, "Strap", strap, Vector3.ZERO)
 
 

@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## Shelves of preserves with odd labels. Some are lit from behind by a lamp
 ## that nobody filled, and two of them look back.
 ##
@@ -27,7 +27,7 @@ func _ready() -> void:
 		var crowd := MultiMeshInstance3D.new()
 		crowd.multimesh = MultiMesh.new()
 		crowd.multimesh.transform_format = MultiMesh.TRANSFORM_3D
-		crowd.multimesh.mesh = Shapes.lathe(_outline(0.0), Blocks.material(["#7a4a18", "#5a1424", "#6a6a30"][kind] + (GLOW % 0.3 if glows else " r0.15")), 10)
+		crowd.multimesh.mesh = HauntedShapes.lathe(_outline(0.0), Blocks.material(["#7a4a18", "#5a1424", "#6a6a30"][kind] + (GLOW % 0.3 if glows else " r0.15")), 10)
 		crowd.multimesh.instance_count = spots.size()
 		for i: int in spots.size():
 			crowd.multimesh.set_instance_transform(i, spots[i])
@@ -46,10 +46,10 @@ static func _outline(inset: float) -> PackedVector2Array:
 func _add_jar(told: Array, at: Vector3, size: float) -> void:
 	var jar := pivot(at)
 	jar.scale = Vector3.ONE * size
-	part(Shapes.lathe(_outline(0.0), Blocks.material("#c8d4d0 r0.05 a0.1"), 18), Vector3.ZERO, jar)
+	part(HauntedShapes.lathe(_outline(0.0), Blocks.material("#c8d4d0 r0.05 a0.1"), 18), Vector3.ZERO, jar)
 	var filling := PackedVector2Array([Vector2(0, 0.004), Vector2(0.051, 0.004), Vector2(0.052, 0.12), Vector2(0, 0.124)])
-	part(Shapes.lathe(filling, Blocks.material(String(told[1]) + (GLOW % 0.35 if glows else " r0.2 a0.92")), 18), Vector3.ZERO, jar)
-	part(Shapes.lathe(PackedVector2Array([Vector2(0, 0.168), Vector2(0.044, 0.168), Vector2(0.052, 0.15), Vector2(0.056, 0.14), Vector2(0.046, 0.18), Vector2(0, 0.186)]), Blocks.material(["#7a3a34 r1", "#b8ac90 r1", "#3a4a34 r1"][int(at.x * 100.0) % 3]), 12), Vector3.ZERO, jar)
+	part(HauntedShapes.lathe(filling, Blocks.material(String(told[1]) + (GLOW % 0.35 if glows else " r0.2 a0.92")), 18), Vector3.ZERO, jar)
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0.168), Vector2(0.044, 0.168), Vector2(0.052, 0.15), Vector2(0.056, 0.14), Vector2(0.046, 0.18), Vector2(0, 0.186)]), Blocks.material(["#7a3a34 r1", "#b8ac90 r1", "#3a4a34 r1"][int(at.x * 100.0) % 3]), 12), Vector3.ZERO, jar)
 	box(Vector3(0.086, 0.04, 0.002), Vector3(0, 0.055, 0.0555), "#d8ceb0 r1", jar)
 	var text: String = told[0]
 	var label := words(text.replace(", ", ",\n") if text.length() > 11 else text, 0.0165 if text.length() < 10 else 0.0125, Vector3(0, 0.055, 0.0575), Color("2a1a14"), "serif_bold", jar)

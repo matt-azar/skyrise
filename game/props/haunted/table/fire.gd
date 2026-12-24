@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## The dining room's fire.
 
 var lit := true

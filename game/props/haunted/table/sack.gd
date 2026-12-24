@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## Something breathing at the back of the pantry. It is only a bag of flour.
 ## It holds its breath when anybody comes close.
 

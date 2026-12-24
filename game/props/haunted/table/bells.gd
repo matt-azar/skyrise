@@ -1,5 +1,5 @@
 class_name HauntedServantBells
-extends Prop
+extends HauntedProp
 ## Bells on springs, one for each room upstairs and down. Now and then one
 ## rings, though nobody is in the room to ring it. Ring one, and the room
 ## answers.

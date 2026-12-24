@@ -1,5 +1,5 @@
 class_name HauntedBellRope
-extends Prop
+extends HauntedProp
 ## The rope to the bell in the belfry. Seven pulls are one step of the service.
 ## Tells the house &"toll" {"count"} each time the bell sounds.
 

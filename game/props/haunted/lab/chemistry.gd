@@ -1,5 +1,5 @@
 class_name HauntedChemistry
-extends Prop
+extends HauntedProp
 ## Ten reagents and a beaker. Any two do something. Three of them, named in the
 ## notebook, make the life machine's electrolyte. Q takes the beaker's contents
 ## away in a flask.
@@ -300,8 +300,8 @@ func take(player: Player) -> void:
 	flask.data = {"right": right, "color": _color}
 	flask.verb = "Sniff"
 	flask.on_use = func(by: Player) -> void: Captions.say(by, "It smells of %s." % " and ".join(smells))
-	Blocks.add_mesh(flask, "Glass", Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.055, 0), Vector2(0.056, 0.008), Vector2(0.018, 0.1), Vector2(0.018, 0.16), Vector2(0.024, 0.17)]), Blocks.material("#d4e4e4 r0.03 a0.25")), Vector3.ZERO)
-	var inside := Blocks.add_mesh(flask, "Inside", Shapes.lathe(PackedVector2Array([Vector2(0, 0.003), Vector2(0.051, 0.004), Vector2(0.032, 0.055), Vector2(0, 0.055)]), null), Vector3.ZERO)
+	Blocks.add_mesh(flask, "Glass", HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.055, 0), Vector2(0.056, 0.008), Vector2(0.018, 0.1), Vector2(0.018, 0.16), Vector2(0.024, 0.17)]), Blocks.material("#d4e4e4 r0.03 a0.25")), Vector3.ZERO)
+	var inside := Blocks.add_mesh(flask, "Inside", HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0.003), Vector2(0.051, 0.004), Vector2(0.032, 0.055), Vector2(0, 0.055)]), null), Vector3.ZERO)
 	inside.material_override = _paint.duplicate() as Material
 	added.clear()
 	_shine = 0.0

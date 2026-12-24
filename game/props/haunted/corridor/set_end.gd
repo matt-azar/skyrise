@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## The room at the end of the long walk. On the table is the corridor, 1 to 19,
 ## with its lamps lit, and whoever is in it.
 

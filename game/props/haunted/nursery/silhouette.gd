@@ -15,12 +15,12 @@ var _cut: Node3D
 
 func _ready() -> void:
 	var root := pivot(Vector3.ZERO)
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.118, 0), Vector2(0.15, 0), Vector2(0.154, 0.01), Vector2(0.146, 0.022), Vector2(0.132, 0.018), Vector2(0.126, 0.024), Vector2(0.12, 0.018), Vector2(0.118, 0.008)]), Blocks.material("haunted_wood"), 36, Vector2(1.0, 1.28)), Vector3.ZERO, root).rotation.x = PI / 2.0
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.121, 0), Vector2(0.121, 0.012), Vector2(0.117, 0.012)]), Blocks.material("haunted_brass"), 36, Vector2(1.0, 1.28)), Vector3.ZERO, root).rotation.x = PI / 2.0
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.12, 0.004), Vector2(0, 0.004)]), Blocks.material("#d8cdb2 r0.9"), 36, Vector2(1.0, 1.28)), Vector3.ZERO, root).rotation.x = PI / 2.0
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.118, 0), Vector2(0.15, 0), Vector2(0.154, 0.01), Vector2(0.146, 0.022), Vector2(0.132, 0.018), Vector2(0.126, 0.024), Vector2(0.12, 0.018), Vector2(0.118, 0.008)]), Blocks.material("haunted_wood"), 36, Vector2(1.0, 1.28)), Vector3.ZERO, root).rotation.x = PI / 2.0
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.121, 0), Vector2(0.121, 0.012), Vector2(0.117, 0.012)]), Blocks.material("haunted_brass"), 36, Vector2(1.0, 1.28)), Vector3.ZERO, root).rotation.x = PI / 2.0
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.12, 0.004), Vector2(0, 0.004)]), Blocks.material("#d8cdb2 r0.9"), 36, Vector2(1.0, 1.28)), Vector3.ZERO, root).rotation.x = PI / 2.0
 	fuse(root)
 	_cut = pivot(Vector3(0, 0.0, 0.0065))
-	part(Shapes.prism(_profile(), 0.002, Blocks.material("#14100f r0.9")), Vector3(0, 0.008, 0), _cut)
+	part(HauntedShapes.prism(_profile(), 0.002, Blocks.material("#14100f r0.9")), Vector3(0, 0.008, 0), _cut)
 	_cut.scale = Vector3.ONE * (0.98 if who == "pip" else 1.12)
 	handle("Look at the picture", Vector3(0.3, 0.38, 0.05), Vector3(0, 0, 0.02), func(_by: Player) -> void:
 		say(title if _cut.visible else "The frame is empty. She is out."))

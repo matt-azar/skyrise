@@ -23,9 +23,9 @@ func _ready() -> void:
 	rounded(Vector3(0.44, 0.09, 0.5), 0.02, Vector3(0, 0.05, 0.12), "#26201e r0.4", root)
 	lathe([Vector2(0.12, 0), Vector2(0.12, 0.02), Vector2(0.07, 0.06), Vector2(0.05, 0.1), Vector2(0.045, 1.05), Vector2(0.065, 1.1), Vector2(0.07, 1.14), Vector2(0.05, 1.18), Vector2(0, 1.19)], Vector3(0, 0.09, -0.06), "#26201e r0.4", root)
 	for ring: float in [0.2, 1.2]:
-		part(Shapes.lathe(PackedVector2Array([Vector2(0.046, 0), Vector2(0.056, 0.008), Vector2(0.046, 0.016)]), Blocks.material("haunted_brass"), 24), Vector3(0, ring, -0.06), root)
-	part(Shapes.lathe(PackedVector2Array([Vector2(0, -0.05), Vector2(0.2, -0.05), Vector2(0.215, -0.03), Vector2(0.215, 0.0), Vector2(0.2, 0.014), Vector2(0.186, 0.006), Vector2(0.186, 0.0), Vector2(0, 0.0)]), Blocks.material("haunted_brass"), 40), MIDDLE, root).rotation.x = PI / 2.0
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.186, 0.001), Vector2(0, 0.001)]), Blocks.material("#ebe3cd r0.6"), 40), MIDDLE, root).rotation.x = PI / 2.0
+		part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.046, 0), Vector2(0.056, 0.008), Vector2(0.046, 0.016)]), Blocks.material("haunted_brass"), 24), Vector3(0, ring, -0.06), root)
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0, -0.05), Vector2(0.2, -0.05), Vector2(0.215, -0.03), Vector2(0.215, 0.0), Vector2(0.2, 0.014), Vector2(0.186, 0.006), Vector2(0.186, 0.0), Vector2(0, 0.0)]), Blocks.material("haunted_brass"), 40), MIDDLE, root).rotation.x = PI / 2.0
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.186, 0.001), Vector2(0, 0.001)]), Blocks.material("#ebe3cd r0.6"), 40), MIDDLE, root).rotation.x = PI / 2.0
 	for i: int in 61:
 		var angle := _angle(i * 5.0)
 		var long := 0.022 if i % 10 == 0 else (0.014 if i % 2 == 0 else 0.008)
@@ -38,7 +38,7 @@ func _ready() -> void:
 	words("HONEST WEIGHT", 0.013, MIDDLE + Vector3(0, 0.055, 0.002), Color("6a1f1c"), "serif_bold")
 	words("one person at a time", 0.012, MIDDLE + Vector3(0, -0.075, 0.002), Color("2a201a"), "script")
 	_needle = pivot(MIDDLE + Vector3(0, 0, 0.006))
-	part(Shapes.prism(PackedVector2Array([Vector2(-0.004, -0.04), Vector2(0.004, -0.04), Vector2(0.0025, 0.15), Vector2(0, 0.162), Vector2(-0.0025, 0.15)]), 0.002, Blocks.material("#14100e r0.4")), Vector3.ZERO, _needle)
+	part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.004, -0.04), Vector2(0.004, -0.04), Vector2(0.0025, 0.15), Vector2(0, 0.162), Vector2(-0.0025, 0.15)]), 0.002, Blocks.material("#14100e r0.4")), Vector3.ZERO, _needle)
 	cylinder(0.011, 0.008, Vector3.ZERO, "haunted_brass", _needle).rotation.x = PI / 2.0
 	_plate = pivot(Vector3(0, 0.1, 0.16))
 	rounded(Vector3(0.38, 0.02, 0.36), 0.006, Vector3.ZERO, "haunted_brass", _plate)

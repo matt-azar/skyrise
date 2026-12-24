@@ -105,16 +105,16 @@ func _lay_track() -> void:
 	# The tunnel is a shoebox with a hill painted on it.
 	var spot := _oval(TUNNEL)
 	var arch := PackedVector2Array([Vector2(-0.12, 0), Vector2(-0.055, 0), Vector2(-0.055, 0.1), Vector2(-0.03, 0.13), Vector2(0.03, 0.13), Vector2(0.055, 0.1), Vector2(0.055, 0), Vector2(0.12, 0), Vector2(0.12, 0.15), Vector2(0.07, 0.19), Vector2(-0.05, 0.2), Vector2(-0.12, 0.14)])
-	part(Shapes.prism(arch, 0.44, Blocks.material("#4a5638 r0.95")), Vector3(spot.x, 0, spot.y), root)
+	part(HauntedShapes.prism(arch, 0.44, Blocks.material("#4a5638 r0.95")), Vector3(spot.x, 0, spot.y), root)
 	for i: int in 5:
-		part(Shapes.sphere(Vector3(0.09, 0.07, 0.1), Blocks.material("#3c4a2e r1"), 8), Vector3(spot.x + sin(i * 2.2) * 0.07, 0.185, spot.y + (i - 2) * 0.09), root)
+		part(HauntedShapes.sphere(Vector3(0.09, 0.07, 0.1), Blocks.material("#3c4a2e r1"), 8), Vector3(spot.x + sin(i * 2.2) * 0.07, 0.185, spot.y + (i - 2) * 0.09), root)
 	for z: float in [-0.221, 0.221]:
 		words("PIP'S HILL", 0.018, Vector3(spot.x, 0.16, spot.y + z), Color("e8dcc0"), "hand").rotation.y = 0.0 if z > 0.0 else PI
 	# A station, and one passenger.
 	var stop := Vector3(-0.42, 0, HALF.y - 0.15)
 	rounded(Vector3(0.3, 0.03, 0.1), 0.004, stop + Vector3(0, 0.015, 0), "#8a7a5c r0.8", root)
 	rounded(Vector3(0.2, 0.09, 0.06), 0.004, stop + Vector3(0, 0.075, -0.01), "#8c3a2c r0.7", root)
-	part(Shapes.prism(PackedVector2Array([Vector2(-0.06, 0), Vector2(0.06, 0), Vector2(0, 0.045)]), 0.24, Blocks.material("#2c3038 r0.7")), stop + Vector3(0, 0.12, -0.005), root).rotation.y = PI / 2.0
+	part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.06, 0), Vector2(0.06, 0), Vector2(0, 0.045)]), 0.24, Blocks.material("#2c3038 r0.7")), stop + Vector3(0, 0.12, -0.005), root).rotation.y = PI / 2.0
 	part(loft([stop + Vector3(0.12, 0.03, 0.02), stop + Vector3(0.12, 0.06, 0.02), stop + Vector3(0.12, 0.072, 0.02)], [Vector2(0.011, 0.011), Vector2(0.007, 0.007), Vector2(0.002, 0.002)], Blocks.material("#1a1614 r0.8"), 8), Vector3.ZERO, root)
 	ball(0.007, stop + Vector3(0.12, 0.078, 0.02), "#d8b89a r0.6", root)
 	words("LAST STOP", 0.02, stop + Vector3(0, 0.1, 0.022), Color("efe2c4"), "serif_bold")
@@ -154,6 +154,6 @@ func _car(i: int) -> Node3D:
 		rounded(Vector3(0.056, 0.008, 0.128), 0.004, Vector3(0, 0.084, 0), "#100e10 r0.25", car)
 		for x: float in [-0.022, 0.022]:
 			for z: float in [-0.054, 0.054]:
-				part(Shapes.sphere(Vector3(0.012, 0.026, 0.012), Blocks.material("#181418 r0.9"), 8), Vector3(x, 0.1, z), car)
+				part(HauntedShapes.sphere(Vector3(0.012, 0.026, 0.012), Blocks.material("#181418 r0.9"), 8), Vector3(x, 0.1, z), car)
 	fuse(car)
 	return car

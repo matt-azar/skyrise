@@ -1,5 +1,5 @@
 class_name HauntedUrns
-extends Prop
+extends HauntedProp
 ## Eight urns in a wall, fired to eight notes. The score is carved above them.
 ## Played through, a stone that was never mortared slides out.
 

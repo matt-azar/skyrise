@@ -1,5 +1,5 @@
 class_name HauntedFrontSpade
-extends Prop
+extends HauntedProp
 ## A spade standing in the family plot, which is four inches deep.
 
 const LINES: Array[String] = ["Concrete.", "Still concrete.", "Somebody on the floor below asks you to stop.", "You have moved a teaspoon of earth. It moves back."]
@@ -15,7 +15,7 @@ func _ready() -> void:
 	_spade.rotation = Vector3(0.16, 0.3, 0.05)
 	cylinder(0.016, 0.72, Vector3(0, 0.62, 0), "haunted_boards", _spade)
 	rounded(Vector3(0.13, 0.03, 0.03), 0.01, Vector3(0, 1.0, 0), "haunted_boards", _spade)
-	part(Shapes.prism(PackedVector2Array([Vector2(-0.09, 0.28), Vector2(0.09, 0.28), Vector2(0.088, 0.08), Vector2(0.05, 0.015), Vector2(0, 0), Vector2(-0.05, 0.015), Vector2(-0.088, 0.08)]), 0.006, Blocks.material("haunted_iron")), Vector3(0, 0, 0), _spade)
+	part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.09, 0.28), Vector2(0.09, 0.28), Vector2(0.088, 0.08), Vector2(0.05, 0.015), Vector2(0, 0), Vector2(-0.05, 0.015), Vector2(-0.088, 0.08)]), 0.006, Blocks.material("haunted_iron")), Vector3(0, 0, 0), _spade)
 	handle("Dig", Vector3(0.24, 0.9, 0.24), Vector3(0, 0.55, 0), dig)
 
 

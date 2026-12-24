@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## The lodger's wardrobe. One dress, four hangers, and a hat box.
 
 var is_open := false

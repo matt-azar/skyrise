@@ -1,5 +1,5 @@
 class_name HauntedStudySafe
-extends Prop
+extends HauntedProp
 ## Adelaide's strongbox. Its three numbers are on the study's walls, on one of
 ## her cylinders, and above it for whoever has a lantern. The dial also drops
 ## lower on the right number, for a patient ear.
@@ -87,7 +87,7 @@ func _build_door() -> void:
 			var number := words(str(i), 0.0165, Vector3(sin(angle), cos(angle), 0) * 0.09 + Vector3(0, 0, 0.0048), Color("e8dcb8"), "sign", _dial)
 			number.rotation.z = -angle
 			number.visibility_range_end = 4.0
-	part(Shapes.prism(PackedVector2Array([Vector2(-0.009, 0.014), Vector2(0.009, 0.014), Vector2(0, -0.004)]), 0.004, Blocks.material("haunted_brass")), middle + Vector3(0, 0.17, 0.032), _door)
+	part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.009, 0.014), Vector2(0.009, 0.014), Vector2(0, -0.004)]), 0.004, Blocks.material("haunted_brass")), middle + Vector3(0, 0.17, 0.032), _door)
 	_wheel = pivot(middle + Vector3(0, -0.2, 0.032), _door) # Three spokes with ball ends.
 	for i: int in 3:
 		var way := Vector3(sin(i * TAU / 3.0), cos(i * TAU / 3.0), 0)
@@ -102,9 +102,9 @@ func _build_door() -> void:
 
 static func _roll(parent: Node3D) -> void:
 	var paper := Blocks.material("#e6dab6 r0.95")
-	var roll := Blocks.add_mesh(parent, "Roll", Shapes.lathe(PackedVector2Array([Vector2(0.012, 0), Vector2(0.024, 0), Vector2(0.024, 0.28), Vector2(0.012, 0.28)]), paper, 18), Vector3(-0.14, 0, 0))
+	var roll := Blocks.add_mesh(parent, "Roll", HauntedShapes.lathe(PackedVector2Array([Vector2(0.012, 0), Vector2(0.024, 0), Vector2(0.024, 0.28), Vector2(0.012, 0.28)]), paper, 18), Vector3(-0.14, 0, 0))
 	roll.rotation.z = -PI / 2.0
-	var ribbon := Blocks.add_mesh(parent, "Ribbon", Shapes.lathe(PackedVector2Array([Vector2(0.0245, 0), Vector2(0.0255, 0.012), Vector2(0.0245, 0.024)]), Blocks.material("#7a2030 r0.6"), 18), Vector3(-0.012, 0, 0))
+	var ribbon := Blocks.add_mesh(parent, "Ribbon", HauntedShapes.lathe(PackedVector2Array([Vector2(0.0245, 0), Vector2(0.0255, 0.012), Vector2(0.0245, 0.024)]), Blocks.material("#7a2030 r0.6"), 18), Vector3(-0.012, 0, 0))
 	ribbon.rotation.z = -PI / 2.0
 
 

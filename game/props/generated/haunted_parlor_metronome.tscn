@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a0d2d4f1c4050fd1bddb7e76b9588f1a as 359e043e17e299a58c6d52907c8a0dbe
+
+[ext_resource type="Script" path="res://game/props/haunted/parlor/metronome.gd" id="ext_1"]
+
+[node name="HauntedParlorMetronome" type="StaticBody3D" unique_id=392351875]
+script = ExtResource("ext_1")

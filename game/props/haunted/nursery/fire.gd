@@ -19,7 +19,7 @@ func _ready() -> void:
 	for i: int in 26:
 		var paint := "#e8501c r0.9 g2.2" if i % 3 == 0 else ("#7a2410 r0.9 g0.7" if i % 3 == 1 else "#1a1514 r0.9")
 		var large := 0.045 + 0.02 * absf(sin(i * 3.3))
-		part(Shapes.sphere(Vector3(large, large * 0.8, large * 1.1), Blocks.material(paint), 7), Vector3(sin(i * 5.1) * 0.13, 0.01 + 0.012 * (i % 4), cos(i * 2.9) * 0.05), heap)
+		part(HauntedShapes.sphere(Vector3(large, large * 0.8, large * 1.1), Blocks.material(paint), 7), Vector3(sin(i * 5.1) * 0.13, 0.01 + 0.012 * (i % 4), cos(i * 2.9) * 0.05), heap)
 	_coals = fuse(heap)
 	for i: int in 5:
 		_flames.append(HauntedFlame.add_to(self, grate + Vector3(-0.1 + i * 0.05, 0.045, 0.012 * (i % 2)), [3.2, 4.6, 5.6, 4.2, 3.0][i], 1.5 if i == 2 else 0.0, 5.5))

@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## The pantry's far shelves: candles, salt boxes, and a loose board behind them
 ## that only the spirit lantern shows.
 

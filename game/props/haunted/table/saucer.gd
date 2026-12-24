@@ -20,9 +20,9 @@ func _ready() -> void:
 	for i: int in 12: # Paw prints in milk, going off toward the shelves.
 		var print_ := pivot(Vector3(-0.12 - 0.11 * i, 0.002, 0.05 * (1 if i % 2 else -1) + 0.012 * i))
 		print_.rotation.y = PI / 2.0
-		part(Shapes.sphere(Vector3(0.026, 0.002, 0.022), Blocks.material("#c8c4b8 r0.3"), 8), Vector3.ZERO, print_)
+		part(HauntedShapes.sphere(Vector3(0.026, 0.002, 0.022), Blocks.material("#c8c4b8 r0.3"), 8), Vector3.ZERO, print_)
 		for toe: int in 4:
-			part(Shapes.sphere(Vector3(0.01, 0.002, 0.012), Blocks.material("#c8c4b8 r0.3"), 6), Vector3(-0.015 + 0.01 * toe, 0, 0.018 - 0.004 * absf(toe - 1.5)), print_)
+			part(HauntedShapes.sphere(Vector3(0.01, 0.002, 0.012), Blocks.material("#c8c4b8 r0.3"), 6), Vector3(-0.015 + 0.01 * toe, 0, 0.018 - 0.004 * absf(toe - 1.5)), print_)
 		_prints.append(print_)
 	HauntedHouse.behind_back(self, 5.0, Vector3(0, 0.03, 0), _drink)
 	_show()

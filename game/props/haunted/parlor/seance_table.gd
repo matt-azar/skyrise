@@ -1,5 +1,5 @@
 class_name HauntedSeanceTable
-extends Prop
+extends HauntedProp
 ## A round table for talking to the dead. The board spells answers, and knows
 ## which spirits still wait and what they want. The table knocks back, tips
 ## under your hands, and keeps a trumpet and a tambourine that hang in the air
@@ -371,7 +371,7 @@ func _build_board() -> void:
 	for i: int in range(20, -1, -1):
 		if i < 20:
 			outline.append(Vector2(-outline[i].x, outline[i].y))
-	var body := part(Shapes.prism(outline, 0.008, Blocks.material("#caa878 r0.35")), Vector3.ZERO, _planchette)
+	var body := part(HauntedShapes.prism(outline, 0.008, Blocks.material("#caa878 r0.35")), Vector3.ZERO, _planchette)
 	body.rotation.x = -PI / 2.0
 	lathe([Vector2(0.012, 0.004), Vector2(0.004, 0.009), Vector2(0.005, 0.016), Vector2(0, 0.022)], Vector3(0, 0, 0.074), GOLD, _planchette)
 	for foot: Vector3 in [Vector3(0, -0.01, 0.105), Vector3(0.04, -0.01, 0.05), Vector3(-0.04, -0.01, 0.05)]:
@@ -417,7 +417,7 @@ func _build_hands() -> void:
 		for side: float in [-1.0, 1.0]:
 			var hand := pivot(Vector3(side * 0.1, 0, RADIUS - 0.13), place)
 			hand.rotation.y = side * 0.18
-			part(Shapes.sphere(Vector3(0.075, 0.001, 0.085), Blocks.material(pale), 14), Vector3.ZERO, hand)
+			part(HauntedShapes.sphere(Vector3(0.075, 0.001, 0.085), Blocks.material(pale), 14), Vector3.ZERO, hand)
 			for finger: int in 4:
 				var x := (finger - 1.5) * 0.019
 				tube([Vector3(x, 0, -0.035), Vector3(x * 1.25, 0, -0.1 + absf(finger - 1.4) * 0.009)], 0.0065, pale, hand).scale.y = 0.1

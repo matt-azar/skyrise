@@ -5,8 +5,8 @@ var _stems: Array[Node3D] = []
 
 
 func _ready() -> void:
-	var petal := Shapes.sphere(Vector3(0.05, 0.007, 0.15), Blocks.material("#d8d4cc r0.6"), 8)
-	var blade := Shapes.sphere(Vector3(0.05, 0.5, 0.008), Blocks.material("#26361e r0.7"), 8)
+	var petal := HauntedShapes.sphere(Vector3(0.05, 0.007, 0.15), Blocks.material("#d8d4cc r0.6"), 8)
+	var blade := HauntedShapes.sphere(Vector3(0.05, 0.5, 0.008), Blocks.material("#26361e r0.7"), 8)
 	for i: int in 9:
 		var stem := pivot(Vector3(-0.95 + 0.235 * i, 0.35, 0.28 + 0.1 * (i % 2)))
 		var high := 0.62 + 0.09 * (i * 3 % 4)

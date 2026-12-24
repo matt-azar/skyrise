@@ -29,7 +29,7 @@ func _ready() -> void:
 		tube([Vector3(0, 0.03, 0), tip * 0.6 + Vector3(0, 0.05, 0), tip], 0.0025, "haunted_brass", _arms)
 		tube([tip, tip + Vector3(0, -0.12 - 0.03 * (i % 2), 0)], 0.0007, "#d8d0c0 r0.8", _arms)
 		var one := pivot(tip + Vector3(0, -0.18 - 0.03 * (i % 2), 0), _arms)
-		part(Shapes.prism(shapes[i], 0.006, Blocks.material(paints[i])), Vector3.ZERO, one)
+		part(HauntedShapes.prism(shapes[i], 0.006, Blocks.material(paints[i])), Vector3.ZERO, one)
 		_hung.append(one)
 	handle("Wind the music box", Vector3(0.62, 0.5, 0.62), Vector3(0, -DROP - 0.08, 0), func(_by: Player) -> void: wind())
 	set_process(false)

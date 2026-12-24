@@ -1,5 +1,5 @@
 class_name HauntedStudyOffers
-extends Prop
+extends HauntedProp
 ## The company's later offers, and the stamp she kept for them. Each press
 ## stamps the one on top. The last one is different.
 

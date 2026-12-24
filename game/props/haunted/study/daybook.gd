@@ -1,5 +1,5 @@
 class_name HauntedStudyDaybook
-extends Prop
+extends HauntedProp
 ## The book on the big desk that writes about the player. It keeps a line for
 ## each room they enter and some of what they do, and a pen that nobody holds
 ## adds to it. The words are in data/haunted_study.json.
@@ -170,7 +170,7 @@ func _build_pen() -> void:
 	_pen = pivot(INKWELL)
 	var feather: Array[Vector2] = [Vector2(0.0, 0.05), Vector2(0.012, 0.075), Vector2(0.021, 0.12), Vector2(0.022, 0.17), Vector2(0.012, 0.215), Vector2(-0.004, 0.235),
 		Vector2(-0.012, 0.2), Vector2(-0.013, 0.13), Vector2(-0.006, 0.08)]
-	part(Shapes.prism(PackedVector2Array(feather), 0.0012, Blocks.material("#2b2730 r0.8")), Vector3.ZERO, _pen)
+	part(HauntedShapes.prism(PackedVector2Array(feather), 0.0012, Blocks.material("#2b2730 r0.8")), Vector3.ZERO, _pen)
 	tube([Vector3.ZERO, Vector3(0, 0.07, 0), Vector3(0.002, 0.15, 0), Vector3(-0.003, 0.225, 0)], 0.0019, "#c9bfa4 r0.5", _pen)
 	_pen.rotation = Vector3(-0.25, 0.4, -0.35)
 	# The inkwell it rests in.

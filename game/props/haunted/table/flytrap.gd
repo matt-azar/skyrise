@@ -1,5 +1,5 @@
 class_name HauntedFlytrap
-extends Prop
+extends HauntedProp
 ## Horace, who eats anything. Three mouths on long stems turn to look at you.
 
 const MOUTHS: Array[Vector3] = [Vector3(0.02, 1.35, 0.12), Vector3(-0.3, 0.98, 0.16), Vector3(0.32, 1.08, 0.1)]
@@ -28,7 +28,7 @@ func _ready() -> void:
 		tube([Vector3(at.x * 0.2, 0.4, 0.0), Vector3(at.x * 0.7, 0.4 + at.y * 0.25, -0.12), Vector3(at.x * 1.1, at.y * 0.85, -0.08), at + Vector3(0, -0.05, -0.05)], 0.024 if i == 0 else 0.017, "#33502a r0.6")
 		_add_head(at, 1.0 if i == 0 else 0.68)
 	for i: int in 9: # Leaves around the foot.
-		var leaf := part(Shapes.sphere(Vector3(0.12, 0.012, 0.42), Blocks.material("#2e4826 r0.6"), 10), Vector3(cos(i * 0.7) * 0.2, 0.52 + 0.03 * (i % 3), sin(i * 0.7) * 0.2))
+		var leaf := part(HauntedShapes.sphere(Vector3(0.12, 0.012, 0.42), Blocks.material("#2e4826 r0.6"), 10), Vector3(cos(i * 0.7) * 0.2, 0.52 + 0.03 * (i % 3), sin(i * 0.7) * 0.2))
 		leaf.rotation = Vector3(-0.55, PI / 2.0 - i * 0.7, 0)
 	box(Vector3(0.24, 0.09, 0.012), Vector3(0, 0.3, 0.34), "haunted_boards").rotation.x = -0.08
 	words("HORACE", 0.045, Vector3(0, 0.3, 0.349), Color("e8dcc0"), "hand").rotation.x = -0.08
@@ -50,8 +50,8 @@ func _add_head(at: Vector3, size: float) -> void:
 	for side: float in [1.0, -1.0]:
 		var jaw := pivot(Vector3.ZERO, head)
 		var shell := PackedVector2Array([Vector2(0, 0.075), Vector2(0.07, 0.068), Vector2(0.125, 0.04), Vector2(0.15, 0.0), Vector2(0.14, 0.0), Vector2(0.115, 0.03), Vector2(0.065, 0.054), Vector2(0, 0.06)])
-		var outside := part(Shapes.lathe(shell, Blocks.material("#3e5a2c r0.5"), 22), Vector3(0, 0, 0.14), jaw)
-		var inside := part(Shapes.lathe(PackedVector2Array([Vector2(0, 0.056), Vector2(0.063, 0.05), Vector2(0.112, 0.027), Vector2(0.138, -0.002)]), Blocks.material("#8a1c30 r0.3"), 22), Vector3(0, 0, 0.14), jaw)
+		var outside := part(HauntedShapes.lathe(shell, Blocks.material("#3e5a2c r0.5"), 22), Vector3(0, 0, 0.14), jaw)
+		var inside := part(HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0.056), Vector2(0.063, 0.05), Vector2(0.112, 0.027), Vector2(0.138, -0.002)]), Blocks.material("#8a1c30 r0.3"), 22), Vector3(0, 0, 0.14), jaw)
 		(inside.mesh.surface_get_material(0) as StandardMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
 		outside.scale.y = side
 		inside.scale.y = side

@@ -16,12 +16,12 @@ func _ready() -> void:
 			var way := cane * 2.4 + bush
 			var top := root + Vector3(cos(way) * 0.17, 0.55 + 0.13 * (cane * 3 % 4) + 0.05 * (bush % 3), sin(way) * 0.13 + 0.04)
 			var bend := root.lerp(top, 0.5) + Vector3(cos(way) * 0.05, 0.03, sin(way) * 0.04)
-			tool.append_from(Shapes.tube(PackedVector3Array([root, bend, top]), 0.006, null, 5), 0, Transform3D.IDENTITY)
+			tool.append_from(HauntedShapes.tube(PackedVector3Array([root, bend, top]), 0.006, null, 5), 0, Transform3D.IDENTITY)
 			for leaf: int in 6:
 				var at := bend.lerp(top, leaf / 7.0) + Vector3(sin(leaf * 2.4), 0, cos(leaf * 2.4)) * 0.035
-				tool.append_from(Shapes.sphere(Vector3(0.07, 0.004, 0.036), null, 6), 0, Transform3D(Basis.from_euler(Vector3(0.4, leaf * 2.4 + 1.57, 0.5)), at))
+				tool.append_from(HauntedShapes.sphere(Vector3(0.07, 0.004, 0.036), null, 6), 0, Transform3D(Basis.from_euler(Vector3(0.4, leaf * 2.4 + 1.57, 0.5)), at))
 			for thorn: int in 4:
-				tool.append_from(Shapes.sphere(Vector3(0.022, 0.004, 0.004), null, 4), 0, Transform3D(Basis(Vector3.UP, thorn * 1.9), root.lerp(bend, 0.2 + thorn * 0.2)))
+				tool.append_from(HauntedShapes.sphere(Vector3(0.022, 0.004, 0.004), null, 4), 0, Transform3D(Basis(Vector3.UP, thorn * 1.9), root.lerp(bend, 0.2 + thorn * 0.2)))
 			if cane < 4:
 				var head := HauntedSupper.rose_head(1.9)
 				head.position = top

@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## Mrs. Tansy's funeral cake under its dome. Take as many slices as you like:
 ## it is whole again when nobody has looked for a moment. It has waited a long
 ## time for its candle.
@@ -36,7 +36,7 @@ static func _draw_slice(root: Node3D) -> void:
 	for k: int in 5:
 		outline.append(Vector2.from_angle(TAU / SLICES * k / 4.0) * 0.105)
 	for layer: Array in [[0.0, 0.034, "#2a1712 r0.95"], [0.034, 0.008, "#c8b48a r0.6"], [0.042, 0.03, "#2a1712 r0.95"], [0.072, 0.01, "#14101a r0.4"]]:
-		var mesh := HotelFood.mesh(root, Shapes.prism(outline, layer[1], Blocks.material(layer[2])), Vector3(0, float(layer[0]) + float(layer[1]) / 2.0, 0))
+		var mesh := HotelFood.mesh(root, HauntedShapes.prism(outline, layer[1], Blocks.material(layer[2])), Vector3(0, float(layer[0]) + float(layer[1]) / 2.0, 0))
 		mesh.rotation.x = -PI / 2.0
 	var middle := Vector2.from_angle(TAU / SLICES / 2.0) * 0.085
 	HotelFood.ball(root, Vector3(0.016, 0.014, 0.016), Vector3(middle.x, 0.087, -middle.y), "#d8ccb0 r0.5", 8)

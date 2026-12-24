@@ -1,5 +1,5 @@
 class_name HauntedBottleCandle
-extends Prop
+extends HauntedProp
 ## A candle stuck in a wine bottle, to light and to snuff.
 
 @export var lit := true

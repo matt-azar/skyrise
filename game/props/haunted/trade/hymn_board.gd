@@ -1,5 +1,5 @@
 class_name HauntedHymnBoard
-extends Prop
+extends HauntedProp
 ## Three hymn numbers on cards that slide into a board. The ones Josiah wants are
 ## marked in the hymnal in the pews.
 

@@ -1,5 +1,5 @@
 class_name HauntedBottleOrgan
-extends Prop
+extends HauntedProp
 ## Eight bottles filled to different heights. Blow across them, one note each.
 ## Play the tune on the card, and somebody joins in.
 

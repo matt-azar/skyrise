@@ -1,5 +1,5 @@
 class_name HauntedMagicLantern
-extends Prop
+extends HauntedProp
 ## A magic lantern with six slides, each with a lever that moves the picture. The
 ## lens points along +Z, at a screen `throw` meters away.
 
@@ -48,7 +48,7 @@ func _ready() -> void:
 	haze.distance_fade_min_distance = 0.2
 	haze.distance_fade_max_distance = 1.2
 	var long := Vector2(throw - LENS.z, high - LENS.y).length()
-	_beam = part(Shapes.lathe(PackedVector2Array([Vector2(0.02, 0), Vector2(wide * 0.47, long)]), haze, 28), LENS)
+	_beam = part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.02, 0), Vector2(wide * 0.47, long)]), haze, 28), LENS)
 	_beam.rotation.x = PI / 2.0 - atan2(high - LENS.y, throw - LENS.z)
 	_beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_glow = lamp(Vector3(0, high, throw - 0.7), Color(0.95, 0.82, 0.66), 0.45, 3.2)

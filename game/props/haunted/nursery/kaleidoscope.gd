@@ -16,10 +16,10 @@ func _ready() -> void:
 	lathe([Vector2(0, 0), Vector2(0.06, 0), Vector2(0.062, 0.008), Vector2(0.02, 0.02), Vector2(0.01, 0.04), Vector2(0.008, 0.12), Vector2(0.014, 0.13), Vector2(0, 0.14)], Vector3.ZERO, "haunted_brass")
 	_tube = pivot(Vector3(0, 0.15, 0))
 	_tube.rotation.x = 0.3
-	var barrel := part(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.012, 0), Vector2(0.02, 0.008), Vector2(0.022, 0.016), Vector2(0.026, 0.02), Vector2(0.026, 0.2), Vector2(0.031, 0.203), Vector2(0.031, 0.235), Vector2(0.027, 0.24), Vector2(0, 0.236)]), Blocks.material("#54283c r0.35"), 24), Vector3(0, 0, 0.11), _tube)
+	var barrel := part(HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.012, 0), Vector2(0.02, 0.008), Vector2(0.022, 0.016), Vector2(0.026, 0.02), Vector2(0.026, 0.2), Vector2(0.031, 0.203), Vector2(0.031, 0.235), Vector2(0.027, 0.24), Vector2(0, 0.236)]), Blocks.material("#54283c r0.35"), 24), Vector3(0, 0, 0.11), _tube)
 	barrel.rotation.x = -PI / 2.0
 	for z: float in [0.088, -0.08, -0.1]:
-		part(Shapes.lathe(PackedVector2Array([Vector2(0.026, -0.004), Vector2(0.0285, -0.003), Vector2(0.0285, 0.003), Vector2(0.026, 0.004)]), Blocks.material("haunted_brass"), 24), Vector3(0, 0, z), _tube).rotation.x = PI / 2.0
+		part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.026, -0.004), Vector2(0.0285, -0.003), Vector2(0.0285, 0.003), Vector2(0.026, 0.004)]), Blocks.material("haunted_brass"), 24), Vector3(0, 0, z), _tube).rotation.x = PI / 2.0
 	_station = station("Look into the kaleidoscope", "A and D: turn it", Vector3(0.16, 0.24, 0.3), Vector3(0, 0.14, 0), Vector3(0, 0.19, 0.17), Vector3(0, 0.12, -0.2))
 	_look = ShaderMaterial.new()
 	_look.shader = load("res://game/props/haunted/nursery/kaleidoscope.gdshader") as Shader

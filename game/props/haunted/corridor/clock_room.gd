@@ -1,5 +1,5 @@
 class_name HauntedClockRoom
-extends Prop
+extends HauntedProp
 ## The clockmaker's bench, which keeps the time of every clock in the room.
 ##
 ## Wind the family's seven clocks and they fall into step, and the house gets an
@@ -269,7 +269,7 @@ func _gather() -> void:
 		var paint := StandardMaterial3D.new()
 		paint.vertex_color_use_as_albedo = true
 		paint.roughness = 0.4
-		hands.multimesh.mesh = Shapes.prism(outline, 0.012, paint)
+		hands.multimesh.mesh = HauntedShapes.prism(outline, 0.012, paint)
 		hands.multimesh.instance_count = _clocks.size() + 1
 		hands.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 		hands.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

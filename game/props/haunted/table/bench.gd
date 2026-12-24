@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## The potting bench. Its watering can wakes the plants here.
 
 const SEEDS: Array[Array] = [["Forget-me-nots", "They come up in the shape of your initials."], ["Snapdragons", "Best kept apart."], ["Mourning glory", "Opens at dusk. It has been dusk for a while."], ["Sweet peas", "The good kind of quiet."]]

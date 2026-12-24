@@ -20,7 +20,7 @@ func _ready() -> void:
 	tube([Vector3.ZERO, Vector3(0, -drop, 0)] as Array[Vector3], 0.004, "#3a2c20 r0.9", still)
 	lathe([Vector2(0, 0.0), Vector2(0.018, -0.002), Vector2(0.021, -0.03), Vector2(0.021, -0.06), Vector2(0, -0.062)] as Array[Vector2], Vector3(0, -drop, 0), "haunted_brass", still)
 	fuse(still)
-	_bulb = part(Shapes.lathe(PackedVector2Array([Vector2(0.012, 0), Vector2(0.016, -0.02), Vector2(0.032, -0.055), Vector2(0.03, -0.078), Vector2(0.012, -0.094), Vector2(0, -0.1)]), Blocks.material("#ffcf90 g3"), 20), Vector3(0, -drop - 0.06, 0))
+	_bulb = part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.012, 0), Vector2(0.016, -0.02), Vector2(0.032, -0.055), Vector2(0.03, -0.078), Vector2(0.012, -0.094), Vector2(0, -0.1)]), Blocks.material("#ffcf90 g3"), 20), Vector3(0, -drop - 0.06, 0))
 	_string = pivot(Vector3(0.03, -drop - 0.04, 0))
 	tube([Vector3.ZERO, Vector3(0, -0.42, 0)] as Array[Vector3], 0.0018, "#b8ac90 r1", _string)
 	ball(0.009, Vector3(0, -0.425, 0), "haunted_bone", _string)
@@ -30,7 +30,7 @@ func _ready() -> void:
 		var moth := pivot(Vector3.ZERO)
 		for side: float in [-1.0, 1.0]:
 			var wing := pivot(Vector3.ZERO, moth)
-			part(Shapes.prism(PackedVector2Array([Vector2(0, -0.004), Vector2(0.02 * side, 0.004), Vector2(0.015 * side, 0.016), Vector2(0, 0.008)]), 0.0006, Blocks.material("#a89470 r1")), Vector3.ZERO, wing)
+			part(HauntedShapes.prism(PackedVector2Array([Vector2(0, -0.004), Vector2(0.02 * side, 0.004), Vector2(0.015 * side, 0.016), Vector2(0, 0.008)]), 0.0006, Blocks.material("#a89470 r1")), Vector3.ZERO, wing)
 		_wings.append(moth)
 	_use = handle("", Vector3(0.14, 0.5, 0.14), _string.position + Vector3(0, -0.24, 0), func(_player: Player) -> void:
 		_set_lit(not lit)

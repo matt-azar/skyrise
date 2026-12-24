@@ -1,5 +1,5 @@
 class_name HauntedSingingGlasses
-extends Prop
+extends HauntedProp
 ## Twelve glasses of water that sing when a rim is rubbed. The player's side is +Z.
 
 const TOP := 0.8

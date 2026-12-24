@@ -1,5 +1,5 @@
 class_name HauntedStudyFlier
-extends Prop
+extends HauntedProp
 ## A book that thinks it is a bat. While nobody looks it is somewhere else, and
 ## now and then it goes there in plain sight, slowly, beating its covers.
 ##

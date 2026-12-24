@@ -1,5 +1,5 @@
 class_name HauntedUpsideRoom
-extends Prop
+extends HauntedProp
 ## Room 2. Its furniture stands on the ceiling, all but one chair. Sit in that
 ## and the view turns over, and then the room is the right way up and the player
 ## walks on what used to be the ceiling. The chair overhead, or the door, turns
@@ -21,6 +21,12 @@ const ROLL := 3.4
 const TABLE := Vector3(1.5, 0.762, -0.3)
 const MARBLES := 14
 const PIECES := "res://game/props/generated/haunted_corridor_rooms_%s.tscn"
+## Loaded with the floor, in the background, so that arriving here doesn't stop
+## the game while they are read.
+const EARLY: Array[PackedScene] = [
+		preload("res://game/props/generated/haunted_corridor_rooms_furniture.tscn"),
+		preload("res://game/props/generated/haunted_corridor_rooms_your_chair.tscn"),
+		preload("res://game/props/generated/haunted_corridor_rooms_overdoor.tscn")]
 
 var is_over := false
 

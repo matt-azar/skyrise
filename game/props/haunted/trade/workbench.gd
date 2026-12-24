@@ -32,11 +32,11 @@ func _ready() -> void:
 	remember()
 	_lid = pivot(Vector3(-0.08, TOP, -0.03))
 	var outline := PackedVector2Array([Vector2(-0.84, -0.13), Vector2(-0.4, -0.26), Vector2(0.84, -0.14), Vector2(0.84, 0.14), Vector2(-0.4, 0.26), Vector2(-0.84, 0.13)])
-	part(Shapes.prism(outline, 0.026, Blocks.material("#9a7850 r0.95")), Vector3(0, 0.014, 0), _lid).rotation.x = -PI / 2.0
+	part(HauntedShapes.prism(outline, 0.026, Blocks.material("#9a7850 r0.95")), Vector3(0, 0.014, 0), _lid).rotation.x = -PI / 2.0
 	var inner := PackedVector2Array()
 	for point: Vector2 in outline:
 		inner.append(point * 0.96)
-	_smooth = part(Shapes.prism(inner, 0.002, Blocks.material("#d0aa74 r0.45")), Vector3(0, 0.028, 0), _lid)
+	_smooth = part(HauntedShapes.prism(inner, 0.002, Blocks.material("#d0aa74 r0.45")), Vector3(0, 0.028, 0), _lid)
 	_smooth.rotation.x = -PI / 2.0
 	for i: int in NAILS:
 		var nail := pivot(Vector3(-0.66 + (i / 2) * 0.62, 0.05, (0.13 if i % 2 else -0.13)), _lid)

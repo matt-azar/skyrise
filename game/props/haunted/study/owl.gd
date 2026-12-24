@@ -1,5 +1,5 @@
 class_name HauntedStudyOwl
-extends Prop
+extends HauntedProp
 ## A stuffed owl on a perch. Its head turns to keep the player in sight, but
 ## only while nobody looks. Stroking it helps nothing.
 
@@ -49,9 +49,9 @@ func _build() -> void:
 		var eye := ball(0.026, Vector3(side * 0.047, 0.012, 0.077), "#e09020 r0.05 g0.25", _head)
 		eye.rotation.y = side * 0.2
 		ball(0.0145, Vector3(side * 0.05, 0.012, 0.0915), "#050403 r0.03", _head)
-		var tuft := part(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.022, 0.0), Vector2(0.012, 0.05), Vector2(0, 0.085)]), Blocks.material(DARK), 8), Vector3(side * 0.062, 0.068, 0.02), _head)
+		var tuft := part(HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.022, 0.0), Vector2(0.012, 0.05), Vector2(0, 0.085)]), Blocks.material(DARK), 8), Vector3(side * 0.062, 0.068, 0.02), _head)
 		tuft.rotation = Vector3(-0.15, 0, -side * 0.45)
-	var beak := part(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.012, 0.012), Vector2(0.01, 0.03), Vector2(0, 0.045)]), Blocks.material("#1c1712 r0.3"), 10), Vector3(0, 0.0, 0.092), _head)
+	var beak := part(HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.012, 0.012), Vector2(0.01, 0.03), Vector2(0, 0.045)]), Blocks.material("#1c1712 r0.3"), 10), Vector3(0, 0.0, 0.092), _head)
 	beak.rotation.x = PI - 0.35
 	_lids = pivot(Vector3.ZERO, _head)
 	for side: float in [-1.0, 1.0]:

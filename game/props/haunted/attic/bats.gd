@@ -27,7 +27,7 @@ func _ready() -> void:
 	for i: int in COUNT:
 		var beam: Array = beams[i % beams.size()]
 		_homes.append(Vector3(float(beam[0]) + dice.randf_range(-0.05, 0.05), -0.02, float(beam[1]) + dice.randf_range(-0.9, 0.9)))
-	var body := Shapes.lathe(PackedVector2Array([Vector2(0, -0.17), Vector2(0.014, -0.16), Vector2(0.022, -0.13), Vector2(0.034, -0.1), Vector2(0.036, -0.05), Vector2(0.02, -0.01), Vector2(0.006, 0.0)]), Blocks.material("#1a1512 r0.95"), 9)
+	var body := HauntedShapes.lathe(PackedVector2Array([Vector2(0, -0.17), Vector2(0.014, -0.16), Vector2(0.022, -0.13), Vector2(0.034, -0.1), Vector2(0.036, -0.05), Vector2(0.02, -0.01), Vector2(0.006, 0.0)]), Blocks.material("#1a1512 r0.95"), 9)
 	var many := MultiMesh.new()
 	many.transform_format = MultiMesh.TRANSFORM_3D
 	many.mesh = body

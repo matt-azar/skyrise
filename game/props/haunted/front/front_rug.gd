@@ -1,5 +1,5 @@
 class_name HauntedFrontRug
-extends Prop
+extends HauntedProp
 ## The hall's rug: a moth over a lily. Its corner is always turned up.
 
 @export var size := Vector2(3.0, 2.25)

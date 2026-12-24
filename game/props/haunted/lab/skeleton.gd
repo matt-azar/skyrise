@@ -1,5 +1,5 @@
-class_name HauntedBones
-extends Prop
+class_name HauntedLabBones
+extends HauntedProp
 ## Bartholomew, a skeleton on a stand. Shake hands, or pose him. He doesn't
 ## always keep the pose once nobody is looking.
 
@@ -118,13 +118,13 @@ func _process(delta: float) -> void:
 
 func _bone(long: float, thick: float, parent: Node3D) -> void:
 	var half := thick * 0.5
-	part(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(half * 1.7, -0.006), Vector2(half * 2.0, -0.02), Vector2(half * 1.1, -0.045), Vector2(half, -long * 0.5), Vector2(half * 1.1, -long + 0.045), Vector2(half * 2.0, -long + 0.018), Vector2(half * 1.6, -long), Vector2(0, -long)]), Blocks.material(BONE), 8), Vector3.ZERO, parent)
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(half * 1.7, -0.006), Vector2(half * 2.0, -0.02), Vector2(half * 1.1, -0.045), Vector2(half, -long * 0.5), Vector2(half * 1.1, -long + 0.045), Vector2(half * 2.0, -long + 0.018), Vector2(half * 1.6, -long), Vector2(0, -long)]), Blocks.material(BONE), 8), Vector3.ZERO, parent)
 
 
 func _build() -> void:
 	for i: int in 17: # The spine.
 		var y := HIP + 0.05 + i * 0.034
-		var bead := part(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.019, 0.002), Vector2(0.016, 0.013), Vector2(0.019, 0.024), Vector2(0, 0.026)]), Blocks.material(BONE), 8), Vector3(0, y, -0.03 + 0.018 * sin(i * 0.32)))
+		var bead := part(HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.019, 0.002), Vector2(0.016, 0.013), Vector2(0.019, 0.024), Vector2(0, 0.026)]), Blocks.material(BONE), 8), Vector3(0, y, -0.03 + 0.018 * sin(i * 0.32)))
 		bead.visibility_range_end = 0.0
 	for i: int in 8: # Ribs, tied to the breastbone.
 		var y := 1.4 - i * 0.04
@@ -134,24 +134,24 @@ func _build() -> void:
 			for step: int in 8:
 				var angle := PI * step / 7.0 * (1.0 if i < 6 else 0.72)
 				path.append(Vector3(side * wide * sin(angle), y - 0.055 * step / 7.0, -0.04 - cos(angle) * 0.075 + 0.05))
-			part(Shapes.tube(PackedVector3Array(path), 0.0065, Blocks.material(BONE), 5), Vector3.ZERO).visibility_range_end = 0.0
+			part(HauntedShapes.tube(PackedVector3Array(path), 0.0065, Blocks.material(BONE), 5), Vector3.ZERO).visibility_range_end = 0.0
 	rounded(Vector3(0.03, 0.17, 0.012), 0.005, Vector3(0, 1.26, 0.088), BONE)
 	for side: float in [-1.0, 1.0]:
 		tube([Vector3(side * 0.012, 1.395, 0.07), Vector3(side * 0.09, 1.42, 0.05), Vector3(side * 0.165, 1.41, -0.01)] as Array[Vector3], 0.008, BONE)
-		var blade := part(Shapes.prism(PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.075, 0.15), Vector2(-0.02, 0.15)]), 0.008, Blocks.material(BONE)), Vector3(side * 0.09, 1.25, -0.085))
+		var blade := part(HauntedShapes.prism(PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.075, 0.15), Vector2(-0.02, 0.15)]), 0.008, Blocks.material(BONE)), Vector3(side * 0.09, 1.25, -0.085))
 		blade.rotation.y = side * 0.25
 		blade.scale.x = side
 		# Half of the hips.
-		var hip := part(Shapes.lathe(PackedVector2Array([Vector2(0.034, 0), Vector2(0.06, 0.04), Vector2(0.092, 0.1), Vector2(0.086, 0.104), Vector2(0.052, 0.045), Vector2(0.028, 0.004)]), Blocks.material(BONE), 12), Vector3(side * 0.05, HIP - 0.035, -0.015))
+		var hip := part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.034, 0), Vector2(0.06, 0.04), Vector2(0.092, 0.1), Vector2(0.086, 0.104), Vector2(0.052, 0.045), Vector2(0.028, 0.004)]), Blocks.material(BONE), 12), Vector3(side * 0.05, HIP - 0.035, -0.015))
 		hip.rotation.z = -side * 0.3
 	_head = pivot(Vector3(0, NECK, 0))
-	part(Shapes.sphere(Vector3(0.145, 0.165, 0.185), Blocks.material(BONE)), Vector3(0, 0.12, -0.012), _head)
+	part(HauntedShapes.sphere(Vector3(0.145, 0.165, 0.185), Blocks.material(BONE)), Vector3(0, 0.12, -0.012), _head)
 	rounded(Vector3(0.1, 0.075, 0.07), 0.02, Vector3(0, 0.058, 0.045), BONE, _head)
 	for side: float in [-1.0, 1.0]:
-		var socket := part(Shapes.sphere(Vector3(0.045, 0.042, 0.02), Blocks.material("#0c0a08 r1")), Vector3(side * 0.031, 0.1, 0.076), _head)
+		var socket := part(HauntedShapes.sphere(Vector3(0.045, 0.042, 0.02), Blocks.material("#0c0a08 r1")), Vector3(side * 0.031, 0.1, 0.076), _head)
 		socket.visibility_range_end = 0.0
 		tube([Vector3(side * 0.05, 0.075, 0.07), Vector3(side * 0.068, 0.078, 0.035), Vector3(side * 0.07, 0.085, -0.01)] as Array[Vector3], 0.007, BONE, _head)
-	part(Shapes.prism(PackedVector2Array([Vector2(-0.011, 0), Vector2(0.011, 0), Vector2(0, 0.026)]), 0.006, Blocks.material("#0c0a08 r1")), Vector3(0, 0.062, 0.079), _head)
+	part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.011, 0), Vector2(0.011, 0), Vector2(0, 0.026)]), 0.006, Blocks.material("#0c0a08 r1")), Vector3(0, 0.062, 0.079), _head)
 	for i: int in 9:
 		box(Vector3(0.0085, 0.013, 0.006), Vector3((i - 4) * 0.0095, 0.021, 0.079 - 0.0012 * (i - 4) * (i - 4)), "#e8dcc0 r0.3", _head)
 	_jaw = pivot(Vector3(0, 0.055, 0.0), _head)

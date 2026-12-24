@@ -1,5 +1,5 @@
 class_name HauntedStudyDrawers
-extends Prop
+extends HauntedProp
 ## Drawers that slide open, each with something in it. The prop's boxes are the
 ## furniture around them.
 ##

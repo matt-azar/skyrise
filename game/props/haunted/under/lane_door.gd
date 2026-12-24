@@ -1,5 +1,5 @@
 class_name HauntedLaneDoor
-extends Prop
+extends HauntedProp
 ## The last front door on Merrow Lane, sixty-five floors up and underground. It
 ## has a knocker, and somebody is in.
 

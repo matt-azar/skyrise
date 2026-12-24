@@ -1,5 +1,5 @@
 class_name HauntedQuartet
-extends Prop
+extends HauntedProp
 ## Two violins, a viola and a cello, left on four chairs. They play Quill's
 ## quartet for whoever turns their back, and stop when looked at. Once Odile is
 ## at rest they no longer mind being watched. The players face +Z.
@@ -196,8 +196,8 @@ func _build_body(at: Node3D, big: float, pin: bool) -> void:
 		rib.append(Vector2(-half[i].x * 0.965, half[i].y * 0.965 + 0.006))
 	var deep := 0.034 if not pin else 0.05
 	for side: float in [-1.0, 1.0]:
-		part(Shapes.prism(plate, 0.0045, Blocks.material(WOOD)), Vector3(0, 0, side * deep / 2.0), shell)
-	part(Shapes.prism(rib, deep, Blocks.material("#5a2410 r0.3")), Vector3.ZERO, shell)
+		part(HauntedShapes.prism(plate, 0.0045, Blocks.material(WOOD)), Vector3(0, 0, side * deep / 2.0), shell)
+	part(HauntedShapes.prism(rib, deep, Blocks.material("#5a2410 r0.3")), Vector3.ZERO, shell)
 	var front := deep / 2.0 + 0.003
 	for side: float in [-1.0, 1.0]: # Sound holes.
 		tube([Vector3(side * 0.034, 0.16, front), Vector3(side * 0.03, 0.165, front), Vector3(side * 0.036, 0.185, front), Vector3(side * 0.03, 0.206, front), Vector3(side * 0.035, 0.211, front)], 0.0022, DARK, shell)
@@ -213,14 +213,14 @@ func _build_body(at: Node3D, big: float, pin: bool) -> void:
 	for i: int in 4:
 		tube([Vector3((-0.026 if i % 2 else 0.026), 0.51 + 0.012 * i, front - 0.003), Vector3((0.012 if i % 2 else -0.012), 0.51 + 0.012 * i, front - 0.003)], 0.0026, DARK, shell)
 	box(Vector3(0.042, 0.026, 0.003), Vector3(0, 0.178, front + 0.013), "#c9a06a r0.5", shell)
-	part(Shapes.prism(PackedVector2Array([Vector2(-0.009, 0), Vector2(0.009, 0), Vector2(0.02, 0.095), Vector2(-0.02, 0.095)]), 0.005, Blocks.material(DARK)), Vector3(0, 0.022, front + 0.012), shell)
+	part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.009, 0), Vector2(0.009, 0), Vector2(0.02, 0.095), Vector2(-0.02, 0.095)]), 0.005, Blocks.material(DARK)), Vector3(0, 0.022, front + 0.012), shell)
 	for i: int in 4:
 		var x := (i - 1.5) * 0.0085
 		tube([Vector3(x, 0.117, front + 0.015), Vector3(x, 0.19, front + 0.027), Vector3(x * 0.62, 0.507, front + 0.012)], 0.0006 + 0.0002 * (3 - i), "#d8d4c8 r0.25 m0.9", shell)
 	if pin:
 		tube([Vector3(0, 0.0, 0), Vector3(0, -0.07, 0.0)], 0.0032, "#c8c8c8 r0.2 m1", shell)
 	else:
-		part(Shapes.sphere(Vector3(0.09, 0.05, 0.022), Blocks.material(DARK), 14), Vector3(-0.055, 0.035, front + 0.012), shell)
+		part(HauntedShapes.sphere(Vector3(0.09, 0.05, 0.022), Blocks.material(DARK), 14), Vector3(-0.055, 0.035, front + 0.012), shell)
 
 
 ## Lies along X, hair down.

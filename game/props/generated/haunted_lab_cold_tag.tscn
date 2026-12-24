@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from fa7f5884210b032b18ceada31f0d5c8a as ad25d93144a55731820946902110686b
+
+[ext_resource type="Script" path="res://game/props/haunted/lab/engraving.gd" id="ext_1"]
+
+[node name="HauntedLabColdTag" type="StaticBody3D" unique_id=1852697226]
+script = ExtResource("ext_1")

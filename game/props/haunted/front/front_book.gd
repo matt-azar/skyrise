@@ -1,5 +1,5 @@
 class_name HauntedFrontBook
-extends Prop
+extends HauntedProp
 ## The visitors' book. Guests can read sixty years of visits, sign, and ask for
 ## a quiet night or a restless one, which the whole house goes by.
 

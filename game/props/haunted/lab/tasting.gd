@@ -1,5 +1,5 @@
 class_name HauntedTasting
-extends Prop
+extends HauntedProp
 ## Five glasses and a spittoon. Sip what is poured, or bring a bottle from the
 ## racks and pour that.
 

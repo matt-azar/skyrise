@@ -51,7 +51,7 @@ func _build(which: int, wide: float) -> void:
 		hinge.add_child(wing)
 		_wings.append(hinge)
 	var body := MeshInstance3D.new()
-	body.mesh = Shapes.sphere(Vector3(0.09, 0.08, 0.36) * wide, Blocks.material("#4a3a2c r1"), 10)
+	body.mesh = HauntedShapes.sphere(Vector3(0.09, 0.08, 0.36) * wide, Blocks.material("#4a3a2c r1"), 10)
 	body.position.z = 0.02 * wide
 	body.visibility_range_end = 8.0
 	add_child(body)

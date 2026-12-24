@@ -1,5 +1,5 @@
 class_name HauntedOrgan
-extends Prop
+extends HauntedProp
 ## The chapel's reed organ. It needs wind: pump the pedals, or run out and see who
 ## does it for you. The last stop, Vox Nemo, plays the hymn by itself.
 

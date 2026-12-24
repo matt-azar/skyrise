@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## A metronome that will not stay stopped. Odile's rent is under it, and with it
 ## a strip of the last page.
 
@@ -20,7 +20,7 @@ func _ready() -> void:
 	remember()
 	_body = pivot(Vector3.ZERO)
 	var wood := "haunted_wood"
-	part(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.085, 0), Vector2(0.088, 0.012), Vector2(0.076, 0.02), Vector2(0.03, 0.225), Vector2(0.02, 0.24), Vector2(0, 0.245)]), Blocks.material(wood), 4), Vector3.ZERO, _body).rotation.y = PI / 4.0
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.085, 0), Vector2(0.088, 0.012), Vector2(0.076, 0.02), Vector2(0.03, 0.225), Vector2(0.02, 0.24), Vector2(0, 0.245)]), Blocks.material(wood), 4), Vector3.ZERO, _body).rotation.y = PI / 4.0
 	var face := box(Vector3(0.05, 0.17, 0.003), Vector3(0, 0.115, 0.0405), "#c9b88e r0.7", _body)
 	face.rotation.x = -0.158
 	for i: int in 8:

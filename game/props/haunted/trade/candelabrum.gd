@@ -1,5 +1,5 @@
 class_name HauntedCandelabrum
-extends Prop
+extends HauntedProp
 ## Three tall candles by Josiah's coffin. When all of these in the chapel are lit,
 ## the first step of his service is done.
 

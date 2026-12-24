@@ -1,5 +1,5 @@
 class_name HauntedBoiler
-extends Prop
+extends HauntedProp
 ## The furnace under the house. Feed it coal with the draft open and it wakes:
 ## its eyes open, the gas in the cellar burns brighter, and it has opinions.
 ##

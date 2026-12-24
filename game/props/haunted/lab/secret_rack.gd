@@ -44,7 +44,7 @@ func _build_rack() -> void:
 		add.call(Vector3(0.018, 2.02, 0.2), Vector3(0.71 + (i - 2.5) * 0.2, 1.06, -0.01))
 	part(wood.commit(), Vector3.ZERO, _door).material_override = Blocks.material("haunted_wood")
 	var glass := SurfaceTool.new()
-	var end := Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.026, 0.004), Vector2(0.035, 0), Vector2(0.037, 0.01), Vector2(0.037, 0.15), Vector2(0, 0.15)]), Blocks.material("#1a2c1c r0.08"), 10)
+	var end := HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.026, 0.004), Vector2(0.035, 0), Vector2(0.037, 0.01), Vector2(0.037, 0.15), Vector2(0, 0.15)]), Blocks.material("#1a2c1c r0.08"), 10)
 	for column: int in 7:
 		for row: int in 10:
 			if column == 3 and row == 6 or (column * 5 + row * 3) % 11 == 0:

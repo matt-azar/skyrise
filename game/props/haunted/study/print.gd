@@ -1,5 +1,5 @@
 class_name HauntedStudyPrint
-extends Prop
+extends HauntedProp
 ## A picture on a wall to step up to and look at. The origin is its middle.
 
 @export var picture := ""

@@ -49,7 +49,7 @@ func _ready() -> void:
 	for side: float in [-1.0, 1.0]:
 		rounded(Vector3(0.055, SIZE.y + 0.1, 0.035), 0.012, Vector3(side * (SIZE.x / 2.0 + 0.022), 0, 0.017), "haunted_wood", frame)
 		rounded(Vector3(SIZE.x + 0.1, 0.055, 0.035), 0.012, Vector3(0, side * (SIZE.y / 2.0 + 0.022), 0.017), "haunted_wood", frame)
-	part(Shapes.prism(HauntedToyTheater.moth(0.11), 0.014, Blocks.material("haunted_brass")), Vector3(0, SIZE.y / 2.0 + 0.1, 0.022), frame)
+	part(HauntedShapes.prism(HauntedToyTheater.moth(0.11), 0.014, Blocks.material("haunted_brass")), Vector3(0, SIZE.y / 2.0 + 0.1, 0.022), frame)
 	fuse(frame)
 	_near = VisibleOnScreenNotifier3D.new()
 	_near.aabb = AABB(-Vector3(SIZE.x, SIZE.y, 0.1) / 2.0, Vector3(SIZE.x, SIZE.y, 0.1))

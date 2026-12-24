@@ -1,5 +1,5 @@
 class_name HauntedFrontChandelier
-extends Prop
+extends HauntedProp
 ## The stairwell's chandelier, on a chain through two storeys. The windlass in
 ## the gallery lowers it to the hall, where its candles can be lit. The origin
 ## is the hall floor under it, and its still parts are data on another prop.
@@ -98,7 +98,7 @@ func _make() -> void:
 			lathe([Vector2(0, 0), Vector2(0.012, 0), Vector2(0.011, 0.1), Vector2(0, 0.102)], end + Vector3(0, 0.05, 0), "haunted_wax", _body)
 			_flames.append(HauntedFlame.add_to(_body, end + Vector3(0, 0.155, 0), 1.3))
 			for drop: int in 2: # Jet beads instead of crystal: this is a house of business.
-				part(Shapes.sphere(Vector3(0.018, 0.034, 0.018), Blocks.material("#0a0a0e r0.06"), 8), end + Vector3(0, -0.03 - drop * 0.036, 0), _body)
+				part(HauntedShapes.sphere(Vector3(0.018, 0.034, 0.018), Blocks.material("#0a0a0e r0.06"), 8), end + Vector3(0, -0.03 - drop * 0.036, 0), _body)
 		var ring: Array[Vector3] = []
 		for i: int in 33:
 			var around := TAU * i / 32.0

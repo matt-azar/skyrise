@@ -1,5 +1,5 @@
 class_name HauntedTrickCabinet
-extends Prop
+extends HauntedProp
 ## The medium's cabinet. Behind its curtain is a chair, and behind a loose panel
 ## are the levers that worked her miracles. All but one of them have a wire.
 

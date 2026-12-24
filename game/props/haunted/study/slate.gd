@@ -1,5 +1,5 @@
 class_name HauntedStudySlate
-extends Prop
+extends HauntedProp
 ## A slate and a planchette with chalk in it. Ask it something and it writes
 ## the answer by itself. It is the house's plainest source of hints.
 
@@ -24,7 +24,7 @@ func _ready() -> void:
 	_planchette = pivot(Vector3(0.13, Y, 0.1))
 	var heart: Array[Vector2] = [Vector2(0, 0.062), Vector2(-0.022, 0.03), Vector2(-0.045, -0.01), Vector2(-0.044, -0.04), Vector2(-0.022, -0.055), Vector2(0, -0.045),
 		Vector2(0.022, -0.055), Vector2(0.044, -0.04), Vector2(0.045, -0.01), Vector2(0.022, 0.03)]
-	var plate := part(Shapes.prism(PackedVector2Array(heart), 0.007, Blocks.material("#4a2f1a r0.35")), Vector3(0, 0.02, 0), _planchette)
+	var plate := part(HauntedShapes.prism(PackedVector2Array(heart), 0.007, Blocks.material("#4a2f1a r0.35")), Vector3(0, 0.02, 0), _planchette)
 	plate.rotation.x = -PI / 2.0
 	for at: Vector2 in [Vector2(-0.028, 0.025), Vector2(0.028, 0.025)]:
 		ball(0.008, Vector3(at.x, 0.008, at.y), "haunted_brass", _planchette)

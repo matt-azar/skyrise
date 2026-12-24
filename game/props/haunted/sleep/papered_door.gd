@@ -18,7 +18,7 @@ func _ready() -> void:
 			box(Vector3(0.005, row[1], 0.003), Vector3(side * 0.3, row[0], 0), LINE, shape)
 			for end: float in [-1.0, 1.0]:
 				box(Vector3(0.6, 0.005, 0.003), Vector3(0, float(row[0]) + end * float(row[1]) / 2.0, 0), LINE, shape)
-	part(Shapes.sphere(Vector3(0.06, 0.06, 0.03), Blocks.material(LINE), 14), Vector3(0.34, -0.06, 0.01), shape)
+	part(HauntedShapes.sphere(Vector3(0.06, 0.06, 0.03), Blocks.material(LINE), 14), Vector3(0.34, -0.06, 0.01), shape)
 	words("ADELAIDE'S WAY OUT", 0.045, Vector3(0, 0.02, 0.006), Color("a8ffd6"), "deco", shape)
 	handle("Knock on the papered door", Vector3(0.84, 1.95, 0.08), Vector3(0, 0, 0.02), _on_knocked, shape)
 	HauntedVeil.over(shape)

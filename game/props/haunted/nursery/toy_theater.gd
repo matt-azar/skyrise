@@ -132,13 +132,13 @@ func _build_stage() -> void:
 		var t := i / 12.0
 		top.append(Vector2(lerpf(WIDE / 2.0 + 0.06, -WIDE / 2.0 - 0.06, t), 0.07 + 0.15 * sin(t * PI) + 0.012 * absf(sin(t * PI * 6.0))))
 	top.append(Vector2(-WIDE / 2.0 - 0.13, 0.06))
-	part(Shapes.prism(top, 0.04, Blocks.material(red)), Vector3(0, TALL, 0.02), root)
+	part(HauntedShapes.prism(top, 0.04, Blocks.material(red)), Vector3(0, TALL, 0.02), root)
 	box(Vector3(WIDE + 0.28, 0.018, 0.07), Vector3(0, TALL + 0.005, 0.03), gold, root)
 	box(Vector3(WIDE + 0.24, TALL + 0.1, 0.01), Vector3(0, TALL / 2.0, -DEEP), "#28324a r0.9", root)
 	box(Vector3(WIDE + 0.02, 0.012, DEEP), Vector3(0, TALL + 0.05, -DEEP / 2.0), "haunted_wood", root)
-	part(Shapes.prism(moth(0.1), 0.012, Blocks.material(gold)), Vector3(0, TALL + 0.12, 0.044), root)
+	part(HauntedShapes.prism(moth(0.1), 0.012, Blocks.material(gold)), Vector3(0, TALL + 0.12, 0.044), root)
 	for i: int in 7: # Footlights.
-		part(Shapes.sphere(Vector3(0.03, 0.03, 0.012), Blocks.material(gold), 10), Vector3((i - 3) * 0.12, 0.012, 0.028), root)
+		part(HauntedShapes.sphere(Vector3(0.03, 0.03, 0.012), Blocks.material(gold), 10), Vector3((i - 3) * 0.12, 0.012, 0.028), root)
 	for i: int in 24: # Stars on the backdrop.
 		box(Vector3(0.005, 0.005, 0.001), Vector3(sin(i * 7.7) * 0.4, 0.3 + 0.25 * absf(sin(i * 3.1)), -DEEP + 0.006), "#e8dcb0 g0.5", root)
 	fuse(root)
@@ -192,4 +192,4 @@ func _figure(id: String) -> Node3D:
 
 
 func _paper(parent: Node3D, outline: Array[Vector2], paint: String) -> void:
-	part(Shapes.prism(PackedVector2Array(outline), 0.003, Blocks.material(paint)), Vector3.ZERO, parent)
+	part(HauntedShapes.prism(PackedVector2Array(outline), 0.003, Blocks.material(paint)), Vector3.ZERO, parent)

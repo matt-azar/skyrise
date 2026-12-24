@@ -1,5 +1,5 @@
 class_name HauntedStudyCylinders
-extends Prop
+extends HauntedProp
 ## Adelaide's dictating machine and her five wax cylinders. Pick one from the
 ## rack and it plays. The case and the horn come from data.
 

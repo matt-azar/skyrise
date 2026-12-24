@@ -1,5 +1,5 @@
 class_name HauntedStudyPeriscope
-extends Prop
+extends HauntedProp
 ## A periscope that Adelaide had put through the wall, to see who was coming.
 ## It looks into the yard, and at the city past the end of the house.
 

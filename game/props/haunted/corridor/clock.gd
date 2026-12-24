@@ -1,5 +1,5 @@
 class_name HauntedClock
-extends Prop
+extends HauntedProp
 ## One of the clocks in the first room. The seven with an owner stopped at the
 ## hour their owner did. HauntedClockRoom turns the hands of them all.
 

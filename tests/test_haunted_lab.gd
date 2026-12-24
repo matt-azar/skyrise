@@ -88,7 +88,7 @@ func test_haunted_lab_telegraph() -> void:
 
 
 func test_haunted_lab_toys() -> void:
-	var bones := await _go_to("LabSkeleton", Vector3(0, 0, 1.0)) as HauntedBones
+	var bones := await _go_to("LabSkeleton", Vector3(0, 0, 1.0)) as HauntedLabBones
 	if bones == null:
 		return
 	for thing: Node in bones.find_children("*", "Interactable", true, false):
@@ -109,7 +109,7 @@ func test_haunted_lab_toys() -> void:
 	var board := _props().get_node(^"LabBlackboard") as HauntedBlackboard
 	board.correct_one()
 	equal(board.fixed, [0], "sums put right")
-	var player_of_wax := _props().get_node(^"LabPhonograph") as HauntedPhonograph
+	var player_of_wax := _props().get_node(^"LabPhonograph") as HauntedLabPhonograph
 	player_of_wax.start(game.player, 3)
 	check(player_of_wax.playing, "the cylinder is not turning")
 	player_of_wax.stop()
@@ -167,7 +167,7 @@ func test_haunted_lab_cellar_things() -> void:
 	var rat := _props().get_node(^"LabCellarRat") as HauntedRat
 	rat.run()
 	await wait_until(func() -> bool: return rat._way < 0.0, 12.0, "the rat to turn back")
-	var lift := _props().get_node(^"LabCellarDumbwaiter") as HauntedDumbwaiter
+	var lift := _props().get_node(^"LabCellarDumbwaiter") as HauntedLabDumbwaiter
 	lift.ring(game.player)
 	await wait_until(func() -> bool: return lift._is_open and not lift._took, 15.0, "dinner")
 

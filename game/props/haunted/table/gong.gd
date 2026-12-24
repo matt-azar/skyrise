@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## The dinner gong. The chairs know what it means.
 
 var _disc: Node3D

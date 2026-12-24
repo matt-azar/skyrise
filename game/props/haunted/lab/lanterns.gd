@@ -1,5 +1,5 @@
 class_name HauntedLanternRack
-extends Prop
+extends HauntedProp
 ## A row of storm lanterns on hooks. Turn each one up or down. The middle one
 ## is a real light.
 
@@ -30,12 +30,12 @@ static func _frame(paint: String) -> ArrayMesh:
 	var made := ArrayMesh.new()
 	var iron := Blocks.material(paint)
 	var pieces: Array[Mesh] = [
-		Shapes.lathe(PackedVector2Array([Vector2(0, -0.31), Vector2(0.062, -0.31), Vector2(0.068, -0.3), Vector2(0.066, -0.262), Vector2(0.04, -0.245), Vector2(0.034, -0.226), Vector2(0, -0.226)]), iron, 16),
-		Shapes.lathe(PackedVector2Array([Vector2(0.034, -0.115), Vector2(0.05, -0.108), Vector2(0.036, -0.085), Vector2(0.026, -0.06), Vector2(0.034, -0.05), Vector2(0, -0.035)]), iron, 16),
+		HauntedShapes.lathe(PackedVector2Array([Vector2(0, -0.31), Vector2(0.062, -0.31), Vector2(0.068, -0.3), Vector2(0.066, -0.262), Vector2(0.04, -0.245), Vector2(0.034, -0.226), Vector2(0, -0.226)]), iron, 16),
+		HauntedShapes.lathe(PackedVector2Array([Vector2(0.034, -0.115), Vector2(0.05, -0.108), Vector2(0.036, -0.085), Vector2(0.026, -0.06), Vector2(0.034, -0.05), Vector2(0, -0.035)]), iron, 16),
 	]
 	for side: float in [-1.0, 1.0]:
-		pieces.append(Shapes.tube(PackedVector3Array([Vector3(side * 0.06, -0.28, 0), Vector3(side * 0.073, -0.2, 0), Vector3(side * 0.066, -0.11, 0), Vector3(side * 0.03, -0.072, 0)]), 0.005, iron, 6))
-		pieces.append(Shapes.tube(PackedVector3Array([Vector3(side * 0.07, -0.13, 0), Vector3(side * 0.074, -0.05, 0), Vector3(side * 0.04, 0.0, 0), Vector3(0, 0.012, 0)]), 0.0025, iron, 5))
+		pieces.append(HauntedShapes.tube(PackedVector3Array([Vector3(side * 0.06, -0.28, 0), Vector3(side * 0.073, -0.2, 0), Vector3(side * 0.066, -0.11, 0), Vector3(side * 0.03, -0.072, 0)]), 0.005, iron, 6))
+		pieces.append(HauntedShapes.tube(PackedVector3Array([Vector3(side * 0.07, -0.13, 0), Vector3(side * 0.074, -0.05, 0), Vector3(side * 0.04, 0.0, 0), Vector3(0, 0.012, 0)]), 0.0025, iron, 5))
 	for piece: Mesh in pieces:
 		made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, piece.surface_get_arrays(0))
 		made.surface_set_material(made.get_surface_count() - 1, iron)

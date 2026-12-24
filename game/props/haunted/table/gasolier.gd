@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## Six gas jets over the table on one tap.
 
 @export var lit := true

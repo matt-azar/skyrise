@@ -345,7 +345,7 @@ func _make_ball() -> void:
 	_ball = pivot(Vector3(-0.55, 0.09, 0.35))
 	ball(0.09, Vector3.ZERO, "#8e2320 r0.35", _ball)
 	for turn: float in [0.0, PI / 2.0]:
-		part(Shapes.lathe(PackedVector2Array([Vector2(0.089, -0.008), Vector2(0.0912, -0.008), Vector2(0.0912, 0.008), Vector2(0.089, 0.008)]), Blocks.material("#e0cfa0 r0.5"), 28), Vector3.ZERO, _ball).rotation.x = turn
+		part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.089, -0.008), Vector2(0.0912, -0.008), Vector2(0.0912, 0.008), Vector2(0.089, 0.008)]), Blocks.material("#e0cfa0 r0.5"), 28), Vector3.ZERO, _ball).rotation.x = turn
 	fuse(_ball)
 	handle("Roll the ball", Vector3.ONE * 0.2, Vector3.ZERO, func(player: Player) -> void:
 		_bounce_toward(_ball.global_position + Vector3(-sin(player.yaw), 0, -cos(player.yaw)) * 3.0)

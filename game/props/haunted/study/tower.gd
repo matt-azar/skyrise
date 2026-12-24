@@ -1,5 +1,5 @@
 class_name HauntedStudyTower
-extends Prop
+extends HauntedProp
 ## Adelaide's model of the tower. Each turn of the crank slides five floors in
 ## under the house, until it stands on the sixty-fifth. Then the rest of the
 ## tower goes up around it.
@@ -69,9 +69,9 @@ func _build_house(parent: Node3D) -> void:
 	var siding := "#c8c0ac r0.8"
 	var roof := "#2c2a30 r0.7"
 	box(Vector3(0.2, 0.09, 0.12), Vector3(0, 0.045, 0), siding, parent)
-	part(Shapes.prism(PackedVector2Array([Vector2(-0.112, 0), Vector2(0.112, 0), Vector2(0.075, 0.045), Vector2(-0.075, 0.045)]), 0.135, Blocks.material(roof)), Vector3(0, 0.09, 0), parent)
+	part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.112, 0), Vector2(0.112, 0), Vector2(0.075, 0.045), Vector2(-0.075, 0.045)]), 0.135, Blocks.material(roof)), Vector3(0, 0.09, 0), parent)
 	box(Vector3(0.07, 0.125, 0.03), Vector3(0, 0.0625, 0.06), siding, parent)
-	part(Shapes.prism(PackedVector2Array([Vector2(-0.043, 0), Vector2(0.043, 0), Vector2(0, 0.045)]), 0.07, Blocks.material(roof)), Vector3(0, 0.125, 0.045), parent)
+	part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.043, 0), Vector2(0.043, 0), Vector2(0, 0.045)]), 0.07, Blocks.material(roof)), Vector3(0, 0.125, 0.045), parent)
 	for x: float in [-0.075, 0.075]:
 		box(Vector3(0.016, 0.05, 0.016), Vector3(x, 0.145, -0.02), "#6a3a2a r0.9", parent)
 	for at: Vector3 in [Vector3(-0.07, 0.065, 0.061), Vector3(-0.07, 0.026, 0.061), Vector3(0.07, 0.065, 0.061), Vector3(0.07, 0.026, 0.061), Vector3(0, 0.1, 0.076), Vector3(0, 0.068, 0.076)]:

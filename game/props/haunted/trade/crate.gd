@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## A crate whose lid lifts off its straw.
 
 const MODEL := "res://art/models/wooden_crate_01/wooden_crate_01.gltf"

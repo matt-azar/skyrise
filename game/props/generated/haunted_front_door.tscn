@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7906cc8ac55b7018f687badecfebf7f7 as f34b1595e8fdb3df4b1b35f101a05cbf
+
+[ext_resource type="Script" path="res://game/props/haunted/front/front_door.gd" id="ext_1"]
+
+[node name="HauntedFrontDoor" type="StaticBody3D" unique_id=1110693178]
+script = ExtResource("ext_1")

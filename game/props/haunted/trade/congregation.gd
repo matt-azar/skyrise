@@ -23,12 +23,12 @@ var _staring := 0.0
 
 func _ready() -> void:
 	var pale := ShaderMaterial.new()
-	pale.shader = load(HauntedGhost.SHADER) as Shader
+	pale.shader = load("res://game/props/haunted/trade/pale.gdshader") as Shader
 	pale.set_shader_parameter(&"presence", 0.55)
-	var bust := Shapes.lathe(PackedVector2Array([Vector2(0.17, 0), Vector2(0.15, 0.2), Vector2(0.2, 0.42), Vector2(0.17, 0.5), Vector2(0.06, 0.55), Vector2(0.05, 0.6)]), pale, 14)
-	var skull := Shapes.sphere(Vector3(0.17, 0.23, 0.2), pale, 14)
-	var top_hat := Shapes.lathe(PackedVector2Array([Vector2(0.15, 0), Vector2(0.09, 0.01), Vector2(0.09, 0.17), Vector2(0, 0.17)]), pale, 14)
-	var bonnet := Shapes.sphere(Vector3(0.24, 0.24, 0.22), pale, 12)
+	var bust := HauntedShapes.lathe(PackedVector2Array([Vector2(0.17, 0), Vector2(0.15, 0.2), Vector2(0.2, 0.42), Vector2(0.17, 0.5), Vector2(0.06, 0.55), Vector2(0.05, 0.6)]), pale, 14)
+	var skull := HauntedShapes.sphere(Vector3(0.17, 0.23, 0.2), pale, 14)
+	var top_hat := HauntedShapes.lathe(PackedVector2Array([Vector2(0.15, 0), Vector2(0.09, 0.01), Vector2(0.09, 0.17), Vector2(0, 0.17)]), pale, 14)
+	var bonnet := HauntedShapes.sphere(Vector3(0.24, 0.24, 0.22), pale, 12)
 	for i: int in PLACES.size():
 		var person := pivot(Vector3(PLACES[i].x, 0.47, PLACES[i].y * 0.0 + PLACES[i].x * 0.0))
 		person.position = Vector3(PLACES[i].y, 0.47, PLACES[i].x * ROW)

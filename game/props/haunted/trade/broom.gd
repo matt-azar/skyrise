@@ -16,10 +16,10 @@ func _ready() -> void:
 func _broom() -> Node3D:
 	var broom := Node3D.new()
 	Blocks.add_mesh(broom, "Handle", Blocks.cylinder_mesh(Vector3(0.028, 1.1, 0.028), "#8d6a44 r0.8"), Vector3(0, 0.9, 0))
-	var brush := Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.11, 0), Vector2(0.095, 0.14), Vector2(0.045, 0.34), Vector2(0.03, 0.42), Vector2(0, 0.42)]), Blocks.material("#7a6236 r1"), 12, Vector2(1.0, 0.55))
+	var brush := HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.11, 0), Vector2(0.095, 0.14), Vector2(0.045, 0.34), Vector2(0.03, 0.42), Vector2(0, 0.42)]), Blocks.material("#7a6236 r1"), 12, Vector2(1.0, 0.55))
 	Blocks.add_mesh(broom, "Brush", brush, Vector3.ZERO)
 	for y: float in [0.3, 0.36]:
-		Blocks.add_mesh(broom, "Band", Shapes.lathe(PackedVector2Array([Vector2(0.056 - (y - 0.3) * 0.25, 0), Vector2(0.056 - (y - 0.3) * 0.25, 0.012)]), Blocks.material("#5a1a2a r0.9"), 12, Vector2(1.0, 0.6)), Vector3(0, y, 0))
+		Blocks.add_mesh(broom, "Band", HauntedShapes.lathe(PackedVector2Array([Vector2(0.056 - (y - 0.3) * 0.25, 0), Vector2(0.056 - (y - 0.3) * 0.25, 0.012)]), Blocks.material("#5a1a2a r0.9"), 12, Vector2(1.0, 0.6)), Vector3(0, y, 0))
 	return broom
 
 

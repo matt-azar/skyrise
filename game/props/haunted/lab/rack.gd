@@ -50,9 +50,9 @@ static func bottle(wine: Dictionary) -> Held:
 static func build(wine: Dictionary, on: Node3D) -> void:
 	var glass := "#1a2c1c r0.06 a0.9" if wine.kind != "white" else "#8a9a5a r0.05 a0.55"
 	var outline := PackedVector2Array([Vector2(0, 0), Vector2(0.034, 0), Vector2(0.037, 0.006), Vector2(0.037, 0.17), Vector2(0.031, 0.2), Vector2(0.015, 0.225), Vector2(0.0135, 0.285), Vector2(0.016, 0.287), Vector2(0.015, 0.295), Vector2(0, 0.295)])
-	Blocks.add_mesh(on, "Glass", Shapes.lathe(outline, Blocks.material(glass), 16), Vector3.ZERO)
-	Blocks.add_mesh(on, "Seal", Shapes.lathe(PackedVector2Array([Vector2(0.0145, 0.245), Vector2(0.017, 0.246), Vector2(0.017, 0.298), Vector2(0, 0.299)]), Blocks.material("#%s r0.4" % Color(String(wine.color)).to_html(false)), 14), Vector3.ZERO)
-	Blocks.add_mesh(on, "Paper", Shapes.lathe(PackedVector2Array([Vector2(0.0376, 0.05), Vector2(0.0376, 0.135)]), Blocks.material("#e8dcbc r0.9"), 16), Vector3.ZERO)
+	Blocks.add_mesh(on, "Glass", HauntedShapes.lathe(outline, Blocks.material(glass), 16), Vector3.ZERO)
+	Blocks.add_mesh(on, "Seal", HauntedShapes.lathe(PackedVector2Array([Vector2(0.0145, 0.245), Vector2(0.017, 0.246), Vector2(0.017, 0.298), Vector2(0, 0.299)]), Blocks.material("#%s r0.4" % Color(String(wine.color)).to_html(false)), 14), Vector3.ZERO)
+	Blocks.add_mesh(on, "Paper", HauntedShapes.lathe(PackedVector2Array([Vector2(0.0376, 0.05), Vector2(0.0376, 0.135)]), Blocks.material("#e8dcbc r0.9"), 16), Vector3.ZERO)
 	for line: Array in [[String(wine.name), 0.0135, 0.105], [str(int(wine.year)), 0.02, 0.075]]:
 		var label := Label3D.new()
 		label.text = String(line[0]).replace(" ", "\n") if String(line[0]).length() > 9 else String(line[0])

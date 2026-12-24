@@ -29,7 +29,7 @@ func _ready() -> void:
 		knot.position = post + Vector3(0, i * 0.02, 0)
 	var hole := Vector3(to[0], 0, to[1])
 	var way := hole.normalized()
-	var arch := part(Shapes.prism(PackedVector2Array([Vector2(-0.07, 0), Vector2(0.07, 0), Vector2(0.06, 0.09), Vector2(0, 0.13), Vector2(-0.06, 0.09)]), 0.012, Blocks.material("#050404 r1")), hole + way * 0.03)
+	var arch := part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.07, 0), Vector2(0.07, 0), Vector2(0.06, 0.09), Vector2(0, 0.13), Vector2(-0.06, 0.09)]), 0.012, Blocks.material("#050404 r1")), hole + way * 0.03)
 	arch.rotation.y = atan2(way.x, way.z)
 	_slipper = pivot(hole - way * 0.55)
 	_slipper.rotation.y = 0.8

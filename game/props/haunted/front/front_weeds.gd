@@ -12,12 +12,12 @@ var _veil: CanvasLayer
 
 static func build(parent: Node3D) -> void:
 	var cloth := Blocks.material("haunted_velvet_black")
-	Blocks.add_mesh(parent, "Crown", Shapes.lathe(PackedVector2Array([Vector2(0.15, 0.0), Vector2(0.115, 0.02), Vector2(0.1, 0.05), Vector2(0.085, 0.1), Vector2(0.05, 0.125), Vector2(0, 0.13)]), cloth), Vector3.ZERO)
+	Blocks.add_mesh(parent, "Crown", HauntedShapes.lathe(PackedVector2Array([Vector2(0.15, 0.0), Vector2(0.115, 0.02), Vector2(0.1, 0.05), Vector2(0.085, 0.1), Vector2(0.05, 0.125), Vector2(0, 0.13)]), cloth), Vector3.ZERO)
 	var lace := StandardMaterial3D.new()
 	lace.albedo_color = Color(0.02, 0.018, 0.025, 0.62)
 	lace.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	lace.cull_mode = BaseMaterial3D.CULL_DISABLED
-	Blocks.add_mesh(parent, "Lace", Shapes.lathe(PackedVector2Array([Vector2(0.17, -0.36), Vector2(0.155, -0.2), Vector2(0.15, 0.0)]), lace, 24), Vector3.ZERO)
+	Blocks.add_mesh(parent, "Lace", HauntedShapes.lathe(PackedVector2Array([Vector2(0.17, -0.36), Vector2(0.155, -0.2), Vector2(0.15, 0.0)]), lace, 24), Vector3.ZERO)
 
 
 func _ready() -> void:

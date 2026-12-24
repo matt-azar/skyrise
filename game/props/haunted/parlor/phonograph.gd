@@ -1,5 +1,5 @@
 class_name HauntedPhonograph
-extends Prop
+extends HauntedProp
 ## A phonograph and six wax cylinders of people who talked into it.
 ## The words are in data/voices/haunted_parlor.json. The player's side is +Z.
 
@@ -38,9 +38,9 @@ func _ready() -> void:
 	var inner: Array[Vector2] = []
 	for i: int in range(bell.size() - 1, -1, -1):
 		inner.append(bell[i] - Vector2(0.003, 0))
-	part(Shapes.lathe(PackedVector2Array(bell), Blocks.material("#241318 r0.25 m0.3"), 12), Vector3.ZERO, horn)
-	part(Shapes.lathe(PackedVector2Array(inner), Blocks.material("#7a2338 r0.3 m0.4"), 12), Vector3.ZERO, horn)
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.232, 0.431), Vector2(0.24, 0.435), Vector2(0.232, 0.439)]), Blocks.material(gold), 12), Vector3.ZERO, horn)
+	part(HauntedShapes.lathe(PackedVector2Array(bell), Blocks.material("#241318 r0.25 m0.3"), 12), Vector3.ZERO, horn)
+	part(HauntedShapes.lathe(PackedVector2Array(inner), Blocks.material("#7a2338 r0.3 m0.4"), 12), Vector3.ZERO, horn)
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.232, 0.431), Vector2(0.24, 0.435), Vector2(0.232, 0.439)]), Blocks.material(gold), 12), Vector3.ZERO, horn)
 	var listed: Array = HauntedParlorArt.words().cylinders
 	for i: int in listed.size():
 		var at := RACK + Vector3((i - 2.5) * 0.095, 0, 0)

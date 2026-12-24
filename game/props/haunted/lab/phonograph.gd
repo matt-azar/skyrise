@@ -1,4 +1,4 @@
-class_name HauntedPhonograph
+class_name HauntedLabPhonograph
 extends Prop
 ## Dr. Merrow's spoken notebook, on five wax cylinders.
 

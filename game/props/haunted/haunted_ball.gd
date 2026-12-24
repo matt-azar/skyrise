@@ -25,12 +25,12 @@ static func drop(parent: Node3D) -> HauntedBall:
 
 
 static func make(parent: Node3D, at := Vector3.ZERO) -> void:
-	Blocks.add_mesh(parent, "Rubber", Shapes.sphere(Vector3.ONE * RADIUS * 2.0, Blocks.material("#8f1d1a r0.45"), 20), at)
+	Blocks.add_mesh(parent, "Rubber", HauntedShapes.sphere(Vector3.ONE * RADIUS * 2.0, Blocks.material("#8f1d1a r0.45"), 20), at)
 	for tilt: float in [0.0, PI / 2.0]:
 		var ring := PackedVector3Array()
 		for i: int in 25:
 			ring.append(Vector3(cos(TAU * i / 24.0), 0, sin(TAU * i / 24.0)) * (RADIUS - 0.0012))
-		Blocks.add_mesh(parent, "Stripe%d" % roundi(tilt), Shapes.tube(ring, 0.0035, Blocks.material("#e8dcc0 r0.5")), at).rotation.x = tilt
+		Blocks.add_mesh(parent, "Stripe%d" % roundi(tilt), HauntedShapes.tube(ring, 0.0035, Blocks.material("#e8dcc0 r0.5")), at).rotation.x = tilt
 
 
 func _init() -> void:

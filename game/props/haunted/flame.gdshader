@@ -5,7 +5,7 @@ render_mode unshaded, shadows_disabled;
 
 uniform vec3 low : source_color = vec3(1.0, 0.45, 0.12);
 uniform vec3 high_color : source_color = vec3(1.0, 0.82, 0.48);
-instance uniform float strength = 1.0;
+uniform float strength = 1.0;
 varying float high;
 
 void vertex() {

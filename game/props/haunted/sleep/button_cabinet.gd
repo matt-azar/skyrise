@@ -88,8 +88,8 @@ func _fill(tray: Node3D, what: String, seeds: int) -> void:
 			for i: int in 9:
 				var eye := pivot(Vector3((i % 3 - 1) * 0.052, 0.014, (i / 3 - 1) * 0.06 + 0.02), tray)
 				ball(0.013, Vector3.ZERO, "#dcd8d0 r0.06", eye)
-				part(Shapes.sphere(Vector3(0.013, 0.013, 0.004), Blocks.material(["#4a6a7a r0.05", "#5a3a20 r0.05", "#4a6a4a r0.05"][i % 3]), 12), Vector3(0, 0, 0.0115), eye)
-				part(Shapes.sphere(Vector3(0.006, 0.006, 0.003), Blocks.material("#050505 r0.05"), 10), Vector3(0, 0, 0.0132), eye)
+				part(HauntedShapes.sphere(Vector3(0.013, 0.013, 0.004), Blocks.material(["#4a6a7a r0.05", "#5a3a20 r0.05", "#4a6a4a r0.05"][i % 3]), 12), Vector3(0, 0, 0.0115), eye)
+				part(HauntedShapes.sphere(Vector3(0.006, 0.006, 0.003), Blocks.material("#050505 r0.05"), 10), Vector3(0, 0, 0.0132), eye)
 				eye.rotation = Vector3(-0.75, 0, 0) # All of them look up at you.
 			return # Not fused, so that they shine.
 		"pins", "hooks", "hair", "string":
@@ -116,7 +116,7 @@ func _fill(tray: Node3D, what: String, seeds: int) -> void:
 			for i: int in 7:
 				var at: Vector3 = spot.call()
 				for side: float in [-1.0, 1.0]:
-					part(Shapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(0.018 * side, 0.004), Vector2(0.014 * side, 0.016), Vector2(0.002 * side, 0.01)]), 0.0008, Blocks.material("#8a7a5c r1")), at, tray).rotation.x = -PI / 2.0
+					part(HauntedShapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(0.018 * side, 0.004), Vector2(0.014 * side, 0.016), Vector2(0.002 * side, 0.01)]), 0.0008, Blocks.material("#8a7a5c r1")), at, tray).rotation.x = -PI / 2.0
 		"drawer":
 			rounded(Vector3(0.12, 0.06, 0.07), 0.003, Vector3(0, 0.032, 0.02), "haunted_wood", tray)
 			for i: int in 6:
@@ -129,5 +129,5 @@ func _fill(tray: Node3D, what: String, seeds: int) -> void:
 
 
 func _button(tray: Node3D, at: Vector3, radius: float, paint: String) -> void:
-	var one := part(Shapes.lathe(PackedVector2Array([Vector2(0, 0.001), Vector2(radius * 0.7, 0), Vector2(radius, 0.002), Vector2(radius, 0.0032), Vector2(radius * 0.75, 0.0028), Vector2(0, 0.0022)]), Blocks.material(paint), 12), at, tray)
+	var one := part(HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0.001), Vector2(radius * 0.7, 0), Vector2(radius, 0.002), Vector2(radius, 0.0032), Vector2(radius * 0.75, 0.0028), Vector2(0, 0.0022)]), Blocks.material(paint), 12), at, tray)
 	one.rotation = Vector3(sin(at.x * 900.0) * 0.25, 0, cos(at.z * 700.0) * 0.25)

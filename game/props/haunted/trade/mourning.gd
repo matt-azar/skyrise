@@ -1,5 +1,5 @@
 class_name HauntedMourning
-extends Prop
+extends HauntedProp
 ## A hat and veil to borrow from the dress form. The world is dimmer from inside.
 
 const VEIL := "res://game/props/haunted/trade/veil.gdshader"

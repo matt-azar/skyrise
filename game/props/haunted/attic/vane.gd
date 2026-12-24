@@ -24,7 +24,7 @@ func _ready() -> void:
 	_rod = pivot(Vector3(0, 0.83, 0))
 	cylinder(0.012, 2.8, Vector3(0, 1.4, 0), "haunted_iron", _rod)
 	_moth = pivot(Vector3(0, 0.03, 0), _rod)
-	part(Shapes.prism(PackedVector2Array([Vector2(-0.014, -0.3), Vector2(0.014, -0.3), Vector2(0.012, 0.2), Vector2(0.05, 0.2), Vector2(0, 0.34), Vector2(-0.05, 0.2), Vector2(-0.012, 0.2)]), 0.008, Blocks.material("haunted_brass")), Vector3.ZERO, _moth).rotation.x = -PI / 2.0
+	part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.014, -0.3), Vector2(0.014, -0.3), Vector2(0.012, 0.2), Vector2(0.05, 0.2), Vector2(0, 0.34), Vector2(-0.05, 0.2), Vector2(-0.012, 0.2)]), 0.008, Blocks.material("haunted_brass")), Vector3.ZERO, _moth).rotation.x = -PI / 2.0
 	var wings := paint(Color("d8c49a"))
 	wings.albedo_texture = load(ART + "moth.png") as Texture2D
 	wings.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR

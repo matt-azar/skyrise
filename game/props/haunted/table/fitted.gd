@@ -1,5 +1,5 @@
 class_name HauntedFitted
-extends Prop
+extends HauntedProp
 ## Old furniture whose doors swing and drawers slide. Extend it and call
 ## `add_door` and `add_drawer`, and which are open is remembered.
 

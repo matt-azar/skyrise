@@ -36,7 +36,7 @@ var _dozing := false
 func _ready() -> void:
 	remember()
 	_cast_iron()
-	_water = part(Shapes.lathe(PackedVector2Array([Vector2(1.0, 0.0), Vector2(0.5, 0.0), Vector2(0.0, 0.0)]), null, 40), Vector3.ZERO)
+	_water = part(HauntedShapes.lathe(PackedVector2Array([Vector2(1.0, 0.0), Vector2(0.5, 0.0), Vector2(0.0, 0.0)]), null, 40), Vector3.ZERO)
 	var wet := ShaderMaterial.new()
 	wet.shader = load("res://game/props/penthouse/bedroom_water.gdshader") as Shader
 	_water.material_override = wet
@@ -215,8 +215,8 @@ func _show() -> void:
 func _cast_iron() -> void:
 	var root := pivot(Vector3.ZERO)
 	var stretch := Vector2(1.0, LONG)
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.24, 0.13), Vector2(0.32, 0.17), Vector2(0.385, 0.28), Vector2(0.41, 0.46), Vector2(0.418, 0.58)]), Blocks.material("#3b2430 r0.35"), 48, stretch), Vector3.ZERO, root)
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.418, 0.58), Vector2(0.45, 0.595), Vector2(0.462, 0.615), Vector2(0.455, 0.638), Vector2(0.43, 0.645), Vector2(0.405, 0.635),
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.24, 0.13), Vector2(0.32, 0.17), Vector2(0.385, 0.28), Vector2(0.41, 0.46), Vector2(0.418, 0.58)]), Blocks.material("#3b2430 r0.35"), 48, stretch), Vector3.ZERO, root)
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.418, 0.58), Vector2(0.45, 0.595), Vector2(0.462, 0.615), Vector2(0.455, 0.638), Vector2(0.43, 0.645), Vector2(0.405, 0.635),
 			Vector2(0.392, 0.56), Vector2(0.378, 0.42), Vector2(0.35, 0.28), Vector2(0.29, 0.2), Vector2(0.0, 0.195)]), Blocks.material("#ddd9cc r0.12"), 48, stretch), Vector3.ZERO, root)
 	for x: float in [-1.0, 1.0]:
 		for z: float in [-1.0, 1.0]:

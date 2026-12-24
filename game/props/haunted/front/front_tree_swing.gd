@@ -1,5 +1,5 @@
 class_name HauntedFrontSwing
-extends Prop
+extends HauntedProp
 ## A swing hung from the dead tree. It carries whoever sits on it, can be
 ## pushed, and is sometimes found moving after a look away. The origin is on the
 ## ground under it, and it swings toward +Z.

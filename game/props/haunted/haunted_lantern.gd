@@ -86,12 +86,12 @@ func _build() -> void:
 	var iron := "haunted_iron"
 	var brass := "haunted_brass"
 	var turned := func(id: String, outline: Array[Vector2], at: Vector3, material: String, parent: Node3D = self) -> void:
-		Blocks.add_mesh(parent, id, Shapes.lathe(PackedVector2Array(outline), Blocks.material(material)), at)
+		Blocks.add_mesh(parent, id, HauntedShapes.lathe(PackedVector2Array(outline), Blocks.material(material)), at)
 	# The foot, with the oil in it, on three small feet.
 	turned.call("Foot", [Vector2(0, 0.006), Vector2(0.052, 0.006), Vector2(0.064, 0.01), Vector2(0.066, 0.016), Vector2(0.06, 0.022), Vector2(0.056, 0.024),
 		Vector2(0.058, 0.034), Vector2(0.05, 0.044), Vector2(0.052, 0.05), Vector2(0, 0.05)] as Array[Vector2], Vector3.ZERO, brass)
 	for i: int in 3:
-		Blocks.add_mesh(self, "Toe%d" % i, Shapes.sphere(Vector3.ONE * 0.016, Blocks.material(brass), 10), Vector3(0.05, 0.006, 0).rotated(Vector3.UP, TAU * i / 3.0))
+		Blocks.add_mesh(self, "Toe%d" % i, HauntedShapes.sphere(Vector3.ONE * 0.016, Blocks.material(brass), 10), Vector3(0.05, 0.006, 0).rotated(Vector3.UP, TAU * i / 3.0))
 	_glass = Blocks.add_mesh(self, "Glass", Blocks.cylinder_mesh(Vector3(0.082, 0.108, 0.082), "#ffffff"), Vector3(0, 0.105, 0))
 	_flame = HauntedFlame.add_to(self, Vector3(0, 0.074, 0), 1.5)
 	turned.call("Wick", [Vector2(0, 0), Vector2(0.018, 0), Vector2(0.016, 0.012), Vector2(0.006, 0.02), Vector2(0.004, 0.026), Vector2(0, 0.026)] as Array[Vector2], Vector3(0, 0.05, 0), brass)
@@ -116,7 +116,7 @@ func _build() -> void:
 	for i: int in 21:
 		var angle := PI * i / 20.0
 		loop.append(Vector3(cos(angle) * 0.057, 0.168 + sin(angle) * 0.112, 0))
-	Blocks.add_mesh(self, "Ring", Shapes.tube(loop, 0.0028, Blocks.material(iron)), Vector3.ZERO)
+	Blocks.add_mesh(self, "Ring", HauntedShapes.tube(loop, 0.0028, Blocks.material(iron)), Vector3.ZERO)
 	turned.call("Grip", [Vector2(0.004, 0), Vector2(0.008, 0.004), Vector2(0.0085, 0.03), Vector2(0.008, 0.056), Vector2(0.004, 0.06)] as Array[Vector2], Vector3(0, 0, 0), "haunted_wood")
 	var grip := get_node(^"Grip") as Node3D
 	grip.transform = Transform3D(Basis(Vector3.BACK, PI / 2.0), Vector3(0.03, 0.28, 0))

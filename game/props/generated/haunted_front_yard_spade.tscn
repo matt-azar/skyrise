@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 28657b337dee5214922199cb70b10cdd as 7eae60d4eeba664d9a185c42599a85aa
+
+[ext_resource type="Script" path="res://game/props/haunted/front/front_spade.gd" id="ext_1"]
+
+[node name="HauntedFrontYardSpade" type="StaticBody3D" unique_id=1798000099]
+script = ExtResource("ext_1")

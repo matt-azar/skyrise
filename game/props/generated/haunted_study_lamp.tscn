@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ffd416397d22061ccca5f7898672268d as 004b102f00e284d666c66f33117f66a0
+
+[ext_resource type="Script" path="res://game/props/haunted/study/lamp.gd" id="ext_1"]
+
+[node name="HauntedStudyLamp" type="StaticBody3D" unique_id=1005696000]
+script = ExtResource("ext_1")

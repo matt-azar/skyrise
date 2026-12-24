@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from ca972cc92270543000b71f72e4779cb9 as ba0627ca43135a6ba1fce6f6144e40b8
+
+[ext_resource type="PackedScene" path="res://art/models/vintage_suitcase/vintage_suitcase.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.5, 0.4, 0.2)
+
+[node name="HauntedUnderMazeCase" type="StaticBody3D" unique_id=35997764]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("box_1")
+
+[node name="VintageSuitcase1" parent="." unique_id=1325348866 instance=ExtResource("ext_1")]

@@ -1,5 +1,5 @@
 class_name HauntedKnocker
-extends Prop
+extends HauntedProp
 ## A brass number and a knocker on the nearest door. Knock, and somebody knocks
 ## back from the other side. They always knock once more than you did.
 

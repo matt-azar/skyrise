@@ -46,10 +46,10 @@ static func build(kind: String, parent: Node3D) -> void:
 		"undertaker":
 			_lathe([Vector2(0.27, 0.42), Vector2(0.24, 0.8), Vector2(0.17, 1.06), Vector2(0.21, 1.3), Vector2(0.19, 1.41), Vector2(0.07, 1.47)], "#15141a r0.8", parent, Vector2(1, 0.72))
 			for side: float in [-1.0, 1.0]:
-				_mesh(Shapes.tube(PackedVector3Array([Vector3(side * 0.2, 1.38, 0), Vector3(side * 0.27, 1.12, 0.02), Vector3(side * 0.25, 0.86, 0.08)]), 0.055, Blocks.material("#15141a r0.8")), parent)
-				_mesh(Shapes.tube(PackedVector3Array([Vector3(side * 0.1, 0.82, 0), Vector3(side * 0.1, 0.04, 0.01)]), 0.075, Blocks.material("#1c1b20 r0.8")), parent)
-				_mesh(Shapes.prism(PackedVector2Array([Vector2(side * 0.02, 1.08), Vector2(side * 0.1, 1.3), Vector2(side * 0.05, 1.44), Vector2(0, 1.12)]), 0.012, Blocks.material("haunted_velvet_black")), parent, Vector3(0, 0, 0.152))
-			_mesh(Shapes.prism(PackedVector2Array([Vector2(-0.05, 1.42), Vector2(0.05, 1.42), Vector2(0, 1.12)]), 0.01, Blocks.material("#e6dfd0 r0.8")), parent, Vector3(0, 0, 0.146))
+				_mesh(HauntedShapes.tube(PackedVector3Array([Vector3(side * 0.2, 1.38, 0), Vector3(side * 0.27, 1.12, 0.02), Vector3(side * 0.25, 0.86, 0.08)]), 0.055, Blocks.material("#15141a r0.8")), parent)
+				_mesh(HauntedShapes.tube(PackedVector3Array([Vector3(side * 0.1, 0.82, 0), Vector3(side * 0.1, 0.04, 0.01)]), 0.075, Blocks.material("#1c1b20 r0.8")), parent)
+				_mesh(HauntedShapes.prism(PackedVector2Array([Vector2(side * 0.02, 1.08), Vector2(side * 0.1, 1.3), Vector2(side * 0.05, 1.44), Vector2(0, 1.12)]), 0.012, Blocks.material("haunted_velvet_black")), parent, Vector3(0, 0, 0.152))
+			_mesh(HauntedShapes.prism(PackedVector2Array([Vector2(-0.05, 1.42), Vector2(0.05, 1.42), Vector2(0, 1.12)]), 0.01, Blocks.material("#e6dfd0 r0.8")), parent, Vector3(0, 0, 0.146))
 			_lathe([Vector2(0.16, 1.755), Vector2(0.158, 1.745), Vector2(0.1, 1.74), Vector2(0.098, 1.84), Vector2(0.108, 1.93), Vector2(0.0001, 1.932)], "#101014 r0.3", parent, Vector2(0.92, 1.05))
 			_lathe([Vector2(0.102, 1.75), Vector2(0.101, 1.79)], "haunted_velvet_black", parent, Vector2(0.94, 1.07))
 		"bride", "widow":
@@ -58,15 +58,15 @@ static func build(kind: String, parent: Node3D) -> void:
 			_folds(cloth, parent)
 			_lathe([Vector2(0.13, 1.04), Vector2(0.19, 1.26), Vector2(0.17, 1.38), Vector2(0.075, 1.44), Vector2(0.066, 1.53)], cloth, parent, Vector2(1, 0.8))
 			for side: float in [-1.0, 1.0]:
-				_mesh(Shapes.tube(PackedVector3Array([Vector3(side * 0.18, 1.36, 0), Vector3(side * 0.25, 1.14, 0.03), Vector3(side * 0.13, 0.98, 0.16)]), 0.042, Blocks.material(cloth)), parent)
-				_mesh(Shapes.sphere(Vector3(0.17, 0.17, 0.17), Blocks.material(cloth), 14), parent, Vector3(side * 0.19, 1.34, 0))
+				_mesh(HauntedShapes.tube(PackedVector3Array([Vector3(side * 0.18, 1.36, 0), Vector3(side * 0.25, 1.14, 0.03), Vector3(side * 0.13, 0.98, 0.16)]), 0.042, Blocks.material(cloth)), parent)
+				_mesh(HauntedShapes.sphere(Vector3(0.17, 0.17, 0.17), Blocks.material(cloth), 14), parent, Vector3(side * 0.19, 1.34, 0))
 			for i: int in 6:
-				_mesh(Shapes.sphere(Vector3.ONE * 0.016, Blocks.material("haunted_bone" if kind == "bride" else "#26262c r0.2"), 8), parent, Vector3(0, 1.1 + i * 0.055, 0.135 + minf(i, 3) * 0.006))
+				_mesh(HauntedShapes.sphere(Vector3.ONE * 0.016, Blocks.material("haunted_bone" if kind == "bride" else "#26262c r0.2"), 8), parent, Vector3(0, 1.1 + i * 0.055, 0.135 + minf(i, 3) * 0.006))
 			_lathe([Vector2(0.21, 1.2), Vector2(0.17, 1.5), Vector2(0.12, 1.72), Vector2(0.06, 1.78), Vector2(0.0001, 1.79)], lace, parent, Vector2(1, 0.95))
 			if kind == "bride":
 				for i: int in 9:
 					var angle := PI * i / 8.0
-					_mesh(Shapes.sphere(Vector3.ONE * 0.034, Blocks.material("#e9dfc6 r0.9"), 8), parent, Vector3(cos(angle) * 0.1, 1.72 + sin(angle) * 0.02, 0.03 + sin(angle) * 0.09))
+					_mesh(HauntedShapes.sphere(Vector3.ONE * 0.034, Blocks.material("#e9dfc6 r0.9"), 8), parent, Vector3(cos(angle) * 0.1, 1.72 + sin(angle) * 0.02, 0.03 + sin(angle) * 0.09))
 			else:
 				_lathe([Vector2(0.12, 1.72), Vector2(0.115, 1.7), Vector2(0.1, 1.78), Vector2(0.05, 1.83), Vector2(0.0001, 1.84)], "haunted_velvet_black", parent)
 
@@ -95,7 +95,7 @@ static func _folds(cloth: String, parent: Node3D) -> void:
 
 
 static func _lathe(outline: Array[Vector2], paint: String, parent: Node3D, stretch := Vector2.ONE) -> void:
-	_mesh(Shapes.lathe(PackedVector2Array(outline), Blocks.material(paint), 24, stretch), parent)
+	_mesh(HauntedShapes.lathe(PackedVector2Array(outline), Blocks.material(paint), 24, stretch), parent)
 
 
 static func _mesh(mesh: Mesh, parent: Node3D, at := Vector3.ZERO) -> void:

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9b34cbeff1503d6877e6118c6ae57178 as 51faa6a8b3b0c3ab340a02f483c4c8b1
+
+[ext_resource type="Script" path="res://game/props/haunted/nursery/kaleidoscope.gd" id="ext_1"]
+
+[node name="HauntedNurseryKaleidoscope" type="StaticBody3D" unique_id=481553800]
+script = ExtResource("ext_1")

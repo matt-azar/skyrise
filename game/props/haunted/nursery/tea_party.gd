@@ -164,7 +164,7 @@ func _lay(root: Node3D) -> void:
 		var at := _cup_at(i)
 		lathe([Vector2(0, 0), Vector2(0.03, 0), Vector2(0.05, 0.006), Vector2(0.052, 0.008), Vector2(0.03, 0.004), Vector2(0, 0.004)], at, "#e8e2d4 r0.15", root)
 		lathe([Vector2(0.012, 0), Vector2(0.014, 0.004), Vector2(0.022, 0.014), Vector2(0.027, 0.034), Vector2(0.03, 0.04), Vector2(0.026, 0.036), Vector2(0.019, 0.014), Vector2(0, 0.008)], at + Vector3(0, 0.006, 0), "#e8e2d4 r0.15", root)
-		part(Shapes.lathe(PackedVector2Array([Vector2(0.0275, 0.033), Vector2(0.0285, 0.033), Vector2(0.0295, 0.038), Vector2(0.0285, 0.038)]), Blocks.material("#b0893c r0.3 m0.8"), 18), at + Vector3(0, 0.006, 0), root)
+		part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.0275, 0.033), Vector2(0.0285, 0.033), Vector2(0.0295, 0.038), Vector2(0.0285, 0.038)]), Blocks.material("#b0893c r0.3 m0.8"), 18), at + Vector3(0, 0.006, 0), root)
 		tube([at + Vector3(0.026, 0.036, 0), at + Vector3(0.042, 0.034, 0), at + Vector3(0.036, 0.018, 0), at + Vector3(0.02, 0.016, 0)], 0.0022, "#e8e2d4 r0.15", root)
 		var tea := cylinder(0.0255, 0.001, at + Vector3(0, 0.035, 0), "#5a2c10 r0.05")
 		_tea.append(tea)
@@ -185,7 +185,7 @@ func _lay(root: Node3D) -> void:
 	lathe([Vector2(0.03, 0), Vector2(0.034, 0.008), Vector2(0.05, 0.025), Vector2(0.06, 0.055), Vector2(0.052, 0.085), Vector2(0.034, 0.1), Vector2(0.032, 0.104), Vector2(0.03, 0.108), Vector2(0.012, 0.118), Vector2(0.006, 0.122), Vector2(0.01, 0.13), Vector2(0.006, 0.137), Vector2(0, 0.138)], Vector3.ZERO, "#e8e2d4 r0.15", _pot)
 	part(loft([Vector3(0.05, 0.035, 0), Vector3(0.08, 0.05, 0), Vector3(0.092, 0.08, 0), Vector3(0.108, 0.098, 0)], [Vector2(0.014, 0.018), Vector2(0.01, 0.012), Vector2(0.007, 0.008), Vector2(0.0065, 0.006)], Blocks.material("#e8e2d4 r0.15"), 12, Vector3.BACK), Vector3.ZERO, _pot)
 	tube([Vector3(-0.05, 0.085, 0), Vector3(-0.09, 0.09, 0), Vector3(-0.1, 0.06, 0), Vector3(-0.085, 0.035, 0), Vector3(-0.055, 0.035, 0)], 0.005, "#e8e2d4 r0.15", _pot)
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.0605, 0.05), Vector2(0.0615, 0.055), Vector2(0.0605, 0.06)]), Blocks.material("#8a2e3c r0.3"), 24), Vector3.ZERO, _pot)
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.0605, 0.05), Vector2(0.0615, 0.055), Vector2(0.0605, 0.06)]), Blocks.material("#8a2e3c r0.3"), 24), Vector3.ZERO, _pot)
 	fuse(_pot)
 
 
@@ -194,7 +194,7 @@ func _chair(at: Vector3, yaw: float, seat: float, back: float, root: Node3D) -> 
 	var chair := pivot(at, root)
 	chair.rotation.y = yaw
 	var wood := "#2c1a12 r0.4"
-	part(Shapes.lathe(PackedVector2Array([Vector2(0, -0.025), Vector2(0.17, -0.025), Vector2(0.185, -0.012), Vector2(0.18, 0), Vector2(0, 0.004)]), Blocks.material(wood), 20), Vector3(0, seat, 0), chair)
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0, -0.025), Vector2(0.17, -0.025), Vector2(0.185, -0.012), Vector2(0.18, 0), Vector2(0, 0.004)]), Blocks.material(wood), 20), Vector3(0, seat, 0), chair)
 	for corner: Vector2 in [Vector2(-1, 1), Vector2(1, 1), Vector2(-1, -1), Vector2(1, -1)]:
 		tube([Vector3(corner.x * 0.12, seat - 0.02, corner.y * 0.12), Vector3(corner.x * 0.16, 0, corner.y * 0.16)], 0.013, wood, chair)
 	for reach: float in [0.17, 0.11]:

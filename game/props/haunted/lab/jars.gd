@@ -1,5 +1,5 @@
 class_name HauntedSpecimens
-extends Prop
+extends HauntedProp
 ## A shelf of specimen jars. Some of them look back.
 
 const GAP := 0.3
@@ -40,7 +40,7 @@ func _fill(kind: String, jar: Node3D) -> void:
 				_eye(spot.w, Vector3(spot.x, spot.y, spot.z), jar)
 		"house":
 			box(Vector3(0.085, 0.075, 0.06), Vector3(0, 0.05, 0), "#8a8478 r0.9", jar)
-			var roof := part(Shapes.prism(PackedVector2Array([Vector2(-0.05, 0), Vector2(0.05, 0), Vector2(0, 0.045)]), 0.07, Blocks.material("#2c2a30 r0.8")), Vector3(0, 0.0875, 0), jar)
+			var roof := part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.05, 0), Vector2(0.05, 0), Vector2(0, 0.045)]), 0.07, Blocks.material("#2c2a30 r0.8")), Vector3(0, 0.0875, 0), jar)
 			roof.name = "Roof"
 			box(Vector3(0.012, 0.04, 0.012), Vector3(0.026, 0.12, 0), "#6a3a2a r0.9", jar)
 			for i: int in 5:
@@ -50,13 +50,13 @@ func _fill(kind: String, jar: Node3D) -> void:
 		"moth":
 			for side: float in [-1.0, 1.0]:
 				var wing := pivot(Vector3(0, 0.13, 0), jar)
-				var fore := part(Shapes.prism(PackedVector2Array([Vector2(0, 0.012), Vector2(0.062, 0.055), Vector2(0.078, 0.036), Vector2(0.056, -0.006), Vector2(0, -0.006)]), 0.0015, Blocks.material("#b8a684 r0.9")), Vector3.ZERO, wing)
+				var fore := part(HauntedShapes.prism(PackedVector2Array([Vector2(0, 0.012), Vector2(0.062, 0.055), Vector2(0.078, 0.036), Vector2(0.056, -0.006), Vector2(0, -0.006)]), 0.0015, Blocks.material("#b8a684 r0.9")), Vector3.ZERO, wing)
 				fore.scale.x = side
-				var hind := part(Shapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(0.056, -0.004), Vector2(0.046, -0.042), Vector2(0.018, -0.046)]), 0.0015, Blocks.material("#93805e r0.9")), Vector3(0, 0, -0.002), wing)
+				var hind := part(HauntedShapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(0.056, -0.004), Vector2(0.046, -0.042), Vector2(0.018, -0.046)]), 0.0015, Blocks.material("#93805e r0.9")), Vector3(0, 0, -0.002), wing)
 				hind.scale.x = side
 				ball(0.0085, Vector3(side * 0.045, 0.022, 0.002), "#3a2a1c r0.9", wing).scale.z = 0.2
 				_moth.append(wing)
-			part(Shapes.sphere(Vector3(0.018, 0.075, 0.018), Blocks.material("#6a5a42 r1")), Vector3(0, 0.125, 0.003), jar)
+			part(HauntedShapes.sphere(Vector3(0.018, 0.075, 0.018), Blocks.material("#6a5a42 r1")), Vector3(0, 0.125, 0.003), jar)
 		"hand":
 			_glove = pivot(Vector3(0, 0.02, 0), jar)
 			lathe([Vector2(0.034, 0), Vector2(0.024, 0.05), Vector2(0.034, 0.08), Vector2(0.032, 0.115), Vector2(0, 0.12)], Vector3.ZERO, "#e8e2d4 r0.8", _glove).scale.z = 0.5
@@ -80,7 +80,7 @@ func _fill(kind: String, jar: Node3D) -> void:
 				lathe([Vector2(0, 0), Vector2(0.007, 0.006), Vector2(0.014, 0.045), Vector2(0, 0.05)], Vector3(side * 0.014, 0.052, 0), "#f4ead0 r0.2", jar)
 			ball(0.006, Vector3(0.012, 0.13, 0.03), "#d04060 r0.3", jar)
 		"star":
-			_star = part(Shapes.prism(_star_shape(0.05, 0.021), 0.016, Blocks.material("#ffe9a0 g1.6")), Vector3(0, 0.12, 0), jar)
+			_star = part(HauntedShapes.prism(_star_shape(0.05, 0.021), 0.016, Blocks.material("#ffe9a0 g1.6")), Vector3(0, 0.12, 0), jar)
 
 
 static func _star_shape(large: float, small: float) -> PackedVector2Array:
@@ -95,10 +95,10 @@ func _eye(radius: float, at: Vector3, jar: Node3D) -> void:
 	var eye := pivot(at, jar)
 	ball(radius, Vector3.ZERO, "#efe8da r0.12", eye)
 	var iris: String = ["#4a7a5a r0.1", "#6a4a24 r0.1", "#3a5a8a r0.1"][_eyes.size() % 3]
-	part(Shapes.sphere(Vector3(1.05, 1.05, 0.3) * radius, Blocks.material(iris)), Vector3(0, 0, radius * 0.87), eye)
-	part(Shapes.sphere(Vector3(0.5, 0.5, 0.2) * radius, Blocks.material("#080606 r0.05")), Vector3(0, 0, radius * 0.97), eye)
+	part(HauntedShapes.sphere(Vector3(1.05, 1.05, 0.3) * radius, Blocks.material(iris)), Vector3(0, 0, radius * 0.87), eye)
+	part(HauntedShapes.sphere(Vector3(0.5, 0.5, 0.2) * radius, Blocks.material("#080606 r0.05")), Vector3(0, 0, radius * 0.97), eye)
 	var lid := pivot(Vector3.ZERO, eye)
-	part(Shapes.lathe(PackedVector2Array([Vector2(radius * 1.07, 0), Vector2(radius * 0.99, radius * 0.42), Vector2(radius * 0.74, radius * 0.77), Vector2(radius * 0.38, radius), Vector2(0, radius * 1.07)]), Blocks.material("#c89a84 r0.6"), 14), Vector3.ZERO, lid)
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(radius * 1.07, 0), Vector2(radius * 0.99, radius * 0.42), Vector2(radius * 0.74, radius * 0.77), Vector2(radius * 0.38, radius), Vector2(0, radius * 1.07)]), Blocks.material("#c89a84 r0.6"), 14), Vector3.ZERO, lid)
 	lid.rotation.x = -1.25
 	eye.set_meta(&"lid", lid)
 	_eyes.append(eye)

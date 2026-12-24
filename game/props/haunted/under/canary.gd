@@ -1,5 +1,5 @@
 class_name HauntedCanary
-extends Prop
+extends HauntedProp
 ## A clockwork canary. Wound up, it sings, unless something in the room is not
 ## alive: then it stops and looks straight at it.
 

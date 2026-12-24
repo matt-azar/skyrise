@@ -25,7 +25,7 @@ func _ready() -> void:
 	_paint.emission_texture = _paint.albedo_texture
 	_paint.emission = Color.BLACK
 	_paint.roughness = 1.0
-	_globe = part(Shapes.sphere(Vector3.ONE * radius * 2.0, _paint, 32), Vector3.ZERO)
+	_globe = part(HauntedShapes.sphere(Vector3.ONE * radius * 2.0, _paint, 32), Vector3.ZERO)
 	_globe.rotation = Vector3(0, 1.9, 0.2)
 	_globe.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_light = lamp(Vector3(0, -0.1, 0.55), PALE, 1.5, 11.0)

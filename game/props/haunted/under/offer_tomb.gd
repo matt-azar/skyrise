@@ -1,5 +1,5 @@
 class_name HauntedOfferTomb
-extends Prop
+extends HauntedProp
 ## The sarcophagus of the offer Adelaide Merrow refused. The lid slides, and
 ## there is no bottom: only the shaft the house came up, sixty-five floors of it.
 

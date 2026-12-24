@@ -1,5 +1,5 @@
 class_name HauntedWalkPhone
-extends Prop
+extends HauntedProp
 ## The telephone on the long walk. It rings until it is answered or passed.
 
 var _is_ringing := false

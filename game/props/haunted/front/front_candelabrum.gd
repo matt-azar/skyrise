@@ -1,5 +1,5 @@
 class_name HauntedFrontCandelabrum
-extends Prop
+extends HauntedProp
 ## Seven candles, one for each spirit. Each lights by itself when its spirit is
 ## at rest. Once all seven burn, the player can hold the wake: it is told as
 ## &"wake" and remembered as memory["wake"].

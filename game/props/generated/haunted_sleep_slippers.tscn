@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 11931da51559ab4dfab4540c55642e55 as 73b93823019219f64fa83fd52b85c38f
+
+[ext_resource type="Script" path="res://game/props/haunted/sleep/slippers.gd" id="ext_1"]
+
+[node name="HauntedSleepSlippers" type="StaticBody3D" unique_id=1332215848]
+script = ExtResource("ext_1")

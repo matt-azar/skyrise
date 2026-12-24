@@ -30,7 +30,7 @@ func _ready() -> void:
 	green.roughness = 0.6
 	green.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var outline := PackedVector2Array([Vector2(0, -0.035), Vector2(0.03, -0.022), Vector2(0.042, 0.004), Vector2(0.022, 0.01), Vector2(0.0, 0.05), Vector2(-0.022, 0.01), Vector2(-0.042, 0.004), Vector2(-0.03, -0.022)])
-	_leaves.multimesh.mesh = Shapes.prism(outline, 0.002, green)
+	_leaves.multimesh.mesh = HauntedShapes.prism(outline, 0.002, green)
 	add_child(_leaves)
 	_handle = handle("Read the ivy", Vector3(2.9, 1.0, 0.12), Vector3(0, 0, 0.05), func(_by: Player) -> void:
 		sound("greenhouse_leaves", Vector3.ZERO, -14.0)
@@ -67,7 +67,7 @@ func grow(to: int) -> void:
 			for k: int in range(0, stroke.size(), 2):
 				var at := left + Vector2(stroke[k], stroke[k + 1]) * unit
 				path.append(Vector3(at.x, at.y, 0.016))
-			tool.append_from(Shapes.tube(path, 0.007, null, 5), 0, Transform3D.IDENTITY)
+			tool.append_from(HauntedShapes.tube(path, 0.007, null, 5), 0, Transform3D.IDENTITY)
 			for k: int in path.size() - 1:
 				var steps := ceili(path[k].distance_to(path[k + 1]) / 0.012)
 				for n: int in steps:

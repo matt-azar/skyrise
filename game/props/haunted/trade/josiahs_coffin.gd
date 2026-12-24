@@ -1,5 +1,5 @@
 class_name HauntedJosiahsCoffin
-extends Prop
+extends HauntedProp
 ## Josiah's coffin on its bier. When the rest of his service is done he comes to
 ## see the lid closed, and that lays him to rest.
 

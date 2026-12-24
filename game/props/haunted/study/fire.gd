@@ -1,5 +1,5 @@
 class_name HauntedStudyFire
-extends Prop
+extends HauntedProp
 ## The library's coal fire. It takes a shovel of coal, and a deed.
 
 const FULL := 1.4

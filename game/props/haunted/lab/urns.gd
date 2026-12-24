@@ -1,5 +1,5 @@
-class_name HauntedUrns
-extends Prop
+class_name HauntedLabUrns
+extends HauntedProp
 ## Five urns on a shelf, none of them what you think. Lift a lid.
 
 const GAP := 0.34

@@ -1,5 +1,5 @@
 class_name HauntedWeb
-extends Prop
+extends HauntedProp
 ## A cobweb across a corner. The origin is in the corner; it hangs to +X and
 ## down. `size` is how far it reaches.
 
@@ -31,7 +31,7 @@ func _ready() -> void:
 
 func _make_spider() -> void:
 	_spider = pivot(Vector3(size * 0.35, -size * 0.35, 0.03))
-	part(Shapes.sphere(Vector3(0.022, 0.03, 0.018), Blocks.material("#1a1410 r0.5")), Vector3.ZERO, _spider)
+	part(HauntedShapes.sphere(Vector3(0.022, 0.03, 0.018), Blocks.material("#1a1410 r0.5")), Vector3.ZERO, _spider)
 	ball(0.007, Vector3(0, -0.018, 0.002), "#1a1410 r0.5", _spider)
 	for side: float in [-1.0, 1.0]:
 		for i: int in 4:

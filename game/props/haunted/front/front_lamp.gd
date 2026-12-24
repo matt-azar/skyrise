@@ -1,5 +1,5 @@
 class_name HauntedFrontLamp
-extends Prop
+extends HauntedProp
 ## A gas lamp to light: the post in the yard, and the lamps on the newels.
 ## Its still parts are data. The origin is the ground, or the newel's top.
 
@@ -66,7 +66,7 @@ func _process(_delta: float) -> void:
 func _moth() -> Node3D:
 	var body := pivot(flame_at)
 	for side: float in [-1.0, 1.0]:
-		var wing := part(Shapes.prism(PackedVector2Array([Vector2(0, -0.012), Vector2(side * 0.032, -0.02), Vector2(side * 0.036, 0.008), Vector2(0, 0.012)]), 0.0006, Blocks.material("#b0a084 r1")), Vector3.ZERO, body)
+		var wing := part(HauntedShapes.prism(PackedVector2Array([Vector2(0, -0.012), Vector2(side * 0.032, -0.02), Vector2(side * 0.036, 0.008), Vector2(0, 0.012)]), 0.0006, Blocks.material("#b0a084 r1")), Vector3.ZERO, body)
 		wing.rotation_order = EULER_ORDER_ZXY
 		wing.rotation.x = PI / 2.0
 	return body

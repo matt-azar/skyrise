@@ -27,7 +27,7 @@ func _ready() -> void:
 		var high := (0.42 + 0.09 * (i % 3)) * _size
 		var path: Array[Vector3] = [out * 0.02, out * 0.06 + Vector3(0, high * 0.7, 0), out * 0.16 + Vector3(0, high, 0), out * 0.27 + Vector3(0, high * 0.75, 0)]
 		HotelFood.bar(_dead, path, 0.004, "#4a3a26 r1")
-		var leaf := part(Shapes.sphere(Vector3(0.05, 0.12, 0.01), Blocks.material("#5a4428 r1"), 8), out * 0.28 + Vector3(0, high * 0.62, 0), _dead)
+		var leaf := part(HauntedShapes.sphere(Vector3(0.05, 0.12, 0.01), Blocks.material("#5a4428 r1"), 8), out * 0.28 + Vector3(0, high * 0.62, 0), _dead)
 		leaf.rotation = Vector3(0.2, -way, 0.3)
 	_alive = pivot(Vector3(0, TOP * _size, 0))
 	_wet = cylinder(0.172 * _size, 0.003, Vector3(0, (TOP + 0.012) * _size, 0), "#14100c r0.15")
@@ -97,7 +97,7 @@ func _grow() -> void:
 				twig.scale = Vector3.ONE * 1.5
 				twig.rotation = Vector3(0.25 * sin(i * 1.26), i * 1.26, 0.25)
 		_:
-			var petal := Shapes.sphere(Vector3(0.045, 0.006, 0.13), Blocks.material("#e8e4dc r0.6"), 8)
+			var petal := HauntedShapes.sphere(Vector3(0.045, 0.006, 0.13), Blocks.material("#e8e4dc r0.6"), 8)
 			for i: int in 5:
 				var stem := pivot(Vector3(cos(i * 1.26), 0, sin(i * 1.26)) * 0.05, _alive)
 				stem.rotation = Vector3(sin(i * 1.26) * 0.25, 0, -cos(i * 1.26) * 0.25)
@@ -108,7 +108,7 @@ func _grow() -> void:
 					hinge.rotation.y = TAU * k / 6.0
 					part(petal, Vector3(0, 0.05, 0.04), hinge).rotation.x = -0.9
 				for k: int in 3:
-					var leaf := part(Shapes.sphere(Vector3(0.05, 0.34, 0.008), Blocks.material("#2c4422 r0.7"), 8), Vector3(cos(k * 2.1) * 0.04, 0.16, sin(k * 2.1) * 0.04), stem)
+					var leaf := part(HauntedShapes.sphere(Vector3(0.05, 0.34, 0.008), Blocks.material("#2c4422 r0.7"), 8), Vector3(cos(k * 2.1) * 0.04, 0.16, sin(k * 2.1) * 0.04), stem)
 					leaf.rotation = Vector3(sin(k * 2.1) * 0.3, -k * 2.1, -cos(k * 2.1) * 0.3)
 
 
@@ -117,5 +117,5 @@ func _flowers(count: int, paint: String, high: float) -> void:
 		var out := Vector3(cos(i * 2.4), 0, sin(i * 2.4)) * (0.08 + 0.025 * i)
 		HotelFood.bar(_alive, [out * 0.3, out + Vector3(0, high + 0.03 * (i % 3), 0)], 0.003, "#2c4422 r0.7")
 		for k: int in 5:
-			var petal := part(Shapes.sphere(Vector3(0.03, 0.008, 0.022), Blocks.material(paint), 8), out + Vector3(cos(k * TAU / 5.0) * 0.018, high + 0.03 * (i % 3), sin(k * TAU / 5.0) * 0.018), _alive)
+			var petal := part(HauntedShapes.sphere(Vector3(0.03, 0.008, 0.022), Blocks.material(paint), 8), out + Vector3(cos(k * TAU / 5.0) * 0.018, high + 0.03 * (i % 3), sin(k * TAU / 5.0) * 0.018), _alive)
 			petal.rotation.y = -k * TAU / 5.0

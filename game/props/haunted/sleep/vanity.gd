@@ -49,9 +49,9 @@ func _glass(size: Vector2, at: Vector3, turn: float, reach: float) -> void:
 	box(Vector3(size.x, size.y, 0.012), Vector3(0, 0, -0.004), "haunted_wood", frame)
 	if turn == 0.0: # A crest of two wings and a lily's three petals.
 		for side: float in [-1.0, 1.0]:
-			part(Shapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(0.27 * side, 0), Vector2(0.24 * side, 0.045), Vector2(0.13 * side, 0.09), Vector2(0.05 * side, 0.065)]), 0.026, Blocks.material("haunted_wood")), Vector3(0, size.y / 2.0 + 0.04, 0.01), frame)
+			part(HauntedShapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(0.27 * side, 0), Vector2(0.24 * side, 0.045), Vector2(0.13 * side, 0.09), Vector2(0.05 * side, 0.065)]), 0.026, Blocks.material("haunted_wood")), Vector3(0, size.y / 2.0 + 0.04, 0.01), frame)
 		for i: int in 3:
-			var petal := part(Shapes.sphere(Vector3(0.034, 0.12, 0.03), Blocks.material("haunted_brass"), 10), Vector3((i - 1) * 0.028, size.y / 2.0 + 0.11 - 0.012 * absi(i - 1), 0.02), frame)
+			var petal := part(HauntedShapes.sphere(Vector3(0.034, 0.12, 0.03), Blocks.material("haunted_brass"), 10), Vector3((i - 1) * 0.028, size.y / 2.0 + 0.11 - 0.012 * absi(i - 1), 0.02), frame)
 			petal.rotation.z = (1 - i) * 0.5
 	fuse(frame)
 

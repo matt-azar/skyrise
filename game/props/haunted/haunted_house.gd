@@ -192,7 +192,7 @@ static func _panel(door: Door) -> void:
 				var middle := Vector3(x, float(row[0]) + size.y / 2.0, out)
 				Blocks.add_mesh(leaf, "Panel", Blocks.box_mesh(Vector3(size.x, size.y, 0.008), "haunted_wood"), middle)
 				Blocks.add_mesh(leaf, "Field", Blocks.box_mesh(Vector3(size.x - 0.07, size.y - 0.07, 0.016), "haunted_wood"), middle)
-		var knob := Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.028, 0), Vector2(0.028, 0.004), Vector2(0.01, 0.008), Vector2(0.01, 0.026), Vector2(0.026, 0.036), Vector2(0.03, 0.05), Vector2(0.022, 0.062), Vector2(0, 0.066)]), Blocks.material("haunted_brass"))
+		var knob := HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.028, 0), Vector2(0.028, 0.004), Vector2(0.01, 0.008), Vector2(0.01, 0.026), Vector2(0.026, 0.036), Vector2(0.03, 0.05), Vector2(0.022, 0.062), Vector2(0, 0.066)]), Blocks.material("haunted_brass"))
 		var made := Blocks.add_mesh(leaf, "Knob", knob, Vector3(door.width - 0.07, 0.86, side * Door.THICKNESS / 2.0))
 		made.rotation.x = side * PI / 2.0
 	Blocks.light_from_probes(leaf)

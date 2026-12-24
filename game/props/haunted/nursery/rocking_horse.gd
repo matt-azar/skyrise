@@ -92,14 +92,14 @@ func _carve() -> void:
 		var x := (i - 4) * 0.008
 		part(loft([Vector3(x * 0.5, 0.81, -0.44), Vector3(x, 0.83, -0.53), Vector3(x * 1.8, 0.7, -0.62 - 0.01 * (i % 3)), Vector3(x * 2.4, 0.48 - 0.02 * (i % 4), -0.66)], [Vector2(0.012, 0.012), Vector2(0.018, 0.016), Vector2(0.018, 0.014), Vector2(0.003, 0.003)], Blocks.material("#4a3f38 r0.9"), 7), Vector3.ZERO, root)
 	part(loft([Vector3(0, 0.88, -0.27), Vector3(0, 0.885, -0.24), Vector3(0, 0.862, -0.12), Vector3(0, 0.862, 0.02), Vector3(0, 0.9, 0.1), Vector3(0, 0.915, 0.13)], [Vector2(0.09, 0.02), Vector2(0.135, 0.035), Vector2(0.14, 0.03), Vector2(0.13, 0.03), Vector2(0.08, 0.03), Vector2(0.03, 0.015)], Blocks.material("#5a2418 r0.35"), 16), Vector3.ZERO, root)
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.151, -0.02), Vector2(0.156, -0.02), Vector2(0.156, 0.02), Vector2(0.151, 0.02)]), Blocks.material("#3a1a14 r0.5"), 28), Vector3(0, 0.735, -0.02), root).rotation.x = PI / 2.0
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.151, -0.02), Vector2(0.156, -0.02), Vector2(0.156, 0.02), Vector2(0.151, 0.02)]), Blocks.material("#3a1a14 r0.5"), 28), Vector3(0, 0.735, -0.02), root).rotation.x = PI / 2.0
 	for ring: Array in [[Vector3(0, 1.13, 0.605), 0.045, 0.95], [Vector3(0, 1.225, 0.47), 0.062, 0.95]]:
-		part(Shapes.lathe(PackedVector2Array([Vector2(float(ring[1]), -0.007), Vector2(float(ring[1]) + 0.004, -0.007), Vector2(float(ring[1]) + 0.004, 0.007), Vector2(float(ring[1]), 0.007)]), Blocks.material("#6e1a1a r0.4"), 24, Vector2(1, 1.3)), ring[0], root).rotation.x = float(ring[2])
+		part(HauntedShapes.lathe(PackedVector2Array([Vector2(float(ring[1]), -0.007), Vector2(float(ring[1]) + 0.004, -0.007), Vector2(float(ring[1]) + 0.004, 0.007), Vector2(float(ring[1]), 0.007)]), Blocks.material("#6e1a1a r0.4"), 24, Vector2(1, 1.3)), ring[0], root).rotation.x = float(ring[2])
 	var rein: Array[Vector3] = [Vector3(0.052, 1.12, 0.6), Vector3(0.1, 0.98, 0.42), Vector3(0.08, 0.95, 0.2), Vector3(0, 0.96, 0.15), Vector3(-0.08, 0.95, 0.2), Vector3(-0.1, 0.98, 0.42), Vector3(-0.052, 1.12, 0.6)]
 	tube(rein, 0.005, "#6e1a1a r0.4", root)
 	for i: int in 34: # Dapples.
 		var angle := lerpf(-1.1, 1.1, fmod(i * 0.618, 1.0)) + (0.0 if i % 2 == 0 else PI)
 		var z := lerpf(-0.38, 0.24, fmod(i * 0.377, 1.0))
 		var wide := lerpf(0.138, 0.15, absf(z))
-		part(Shapes.sphere(Vector3(0.008, 0.035 + 0.02 * sin(i), 0.04), Blocks.material("#8a857c r0.5"), 8), Vector3(cos(angle) * wide, 0.74 + sin(angle) * wide * 0.98, z), root).rotation.z = angle
+		part(HauntedShapes.sphere(Vector3(0.008, 0.035 + 0.02 * sin(i), 0.04), Blocks.material("#8a857c r0.5"), 8), Vector3(cos(angle) * wide, 0.74 + sin(angle) * wide * 0.98, z), root).rotation.z = angle
 	fuse(root)

@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## Five urns whose lids lift, and a cupboard of the smaller sizes below.
 
 const SHAPES: Array[Array] = [
@@ -68,7 +68,7 @@ func _lift(i: int, lid: Node3D, by: Player) -> void:
 
 func _biscuit() -> Held:
 	var held := Held.new(&"biscuit", "Biscuit", Vector3(0.07, 0.015, 0.07))
-	Blocks.add_mesh(held, "Biscuit", Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.032, 0), Vector2(0.035, 0.006), Vector2(0.03, 0.012), Vector2(0, 0.013)]), Blocks.material("#b98a4e r0.95")), Vector3.ZERO)
+	Blocks.add_mesh(held, "Biscuit", HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.032, 0), Vector2(0.035, 0.006), Vector2(0.03, 0.012), Vector2(0, 0.013)]), Blocks.material("#b98a4e r0.95")), Vector3.ZERO)
 	held.verb = "Eat"
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.9, 0, 0)), Vector3(0.18, -0.24, -0.45))
 	held.on_use = func(player: Player) -> void:

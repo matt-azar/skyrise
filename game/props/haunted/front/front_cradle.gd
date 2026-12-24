@@ -1,5 +1,5 @@
 class_name HauntedFrontCradle
-extends Prop
+extends HauntedProp
 ## A hooded cradle that rocks by itself until somebody comes near. Rocked by
 ## hand, a voice upstairs hushes it. The blanket is warm.
 
@@ -23,7 +23,7 @@ func _ready() -> void:
 			rocker.append(Vector3(sin(turn) * CURVE, CURVE - cos(turn) * CURVE + 0.016, end * 0.33))
 		tube(rocker, 0.017, wood, _bed)
 		var high := 0.32 if end > 0.0 else 0.52
-		part(Shapes.prism(PackedVector2Array([Vector2(-0.17, 0.1), Vector2(0.17, 0.1), Vector2(0.24, 0.1 + high * 0.8), Vector2(0.12, 0.1 + high), Vector2(-0.12, 0.1 + high), Vector2(-0.24, 0.1 + high * 0.8)]), 0.022, Blocks.material(wood)), Vector3(0, 0, end * 0.4), _bed)
+		part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.17, 0.1), Vector2(0.17, 0.1), Vector2(0.24, 0.1 + high * 0.8), Vector2(0.12, 0.1 + high), Vector2(-0.12, 0.1 + high), Vector2(-0.24, 0.1 + high * 0.8)]), 0.022, Blocks.material(wood)), Vector3(0, 0, end * 0.4), _bed)
 	for side: float in [-1.0, 1.0]:
 		var wall := box(Vector3(0.018, 0.3, 0.8), Vector3(side * 0.205, 0.24, 0), wood, _bed)
 		wall.rotation.z = -side * 0.22

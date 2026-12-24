@@ -24,14 +24,14 @@ func _ready() -> void:
 	_leaves = pivot(Vector3(0.04, 0.044, 0.004))
 	for side: float in [-1.0, 1.0]:
 		var leaf := pivot(Vector3.ZERO, _leaves)
-		part(Shapes.sphere(Vector3(0.03, 0.007, 0.038), Blocks.material("haunted_brass"), 16), Vector3(side * 0.0, 0.003, 0), leaf)
-		part(Shapes.sphere(Vector3(0.022, 0.003, 0.03), Blocks.material("#d8cbb0 r0.6" if side < 0.0 else "#aab4b8 r0.08 m1"), 12), Vector3(0, 0.0068, 0), leaf)
+		part(HauntedShapes.sphere(Vector3(0.03, 0.007, 0.038), Blocks.material("haunted_brass"), 16), Vector3(side * 0.0, 0.003, 0), leaf)
+		part(HauntedShapes.sphere(Vector3(0.022, 0.003, 0.03), Blocks.material("#d8cbb0 r0.6" if side < 0.0 else "#aab4b8 r0.08 m1"), 12), Vector3(0, 0.0068, 0), leaf)
 		leaf.name = "Left" if side < 0.0 else "Right"
 	tube([Vector3(0, 0.002, -0.02), Vector3(0.03, 0.001, -0.035), Vector3(0.04, 0.001, 0.01), Vector3(0.02, 0.001, 0.04)] as Array[Vector3], 0.0012, "haunted_brass", _leaves)
 	var hinge := pivot(Vector3(0, 0.078, -0.064))
 	rounded(Vector3(0.204, 0.022, 0.132), 0.008, Vector3(0, 0.01, 0.064), "haunted_wood", hinge)
 	box(Vector3(0.18, 0.002, 0.108), Vector3(0, -0.0015, 0.064), "haunted_velvet_plum", hinge)
-	part(Shapes.sphere(Vector3(0.05, 0.008, 0.03), Blocks.material("haunted_brass"), 12), Vector3(0, 0.021, 0.064), hinge)
+	part(HauntedShapes.sphere(Vector3(0.05, 0.008, 0.03), Blocks.material("haunted_brass"), 12), Vector3(0, 0.021, 0.064), hinge)
 	_lid = Moving.new()
 	_lid.node = hinge
 	_lid.property = ^"rotation:x"

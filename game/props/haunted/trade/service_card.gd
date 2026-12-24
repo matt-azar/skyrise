@@ -1,5 +1,5 @@
 class_name HauntedServiceCard
-extends Prop
+extends HauntedProp
 ## The order of service, on an easel. It ticks off what has been done.
 
 const INKED := Color("2a1c20")

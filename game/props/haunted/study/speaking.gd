@@ -1,5 +1,5 @@
 class_name HauntedStudySpeaking
-extends Prop
+extends HauntedProp
 ## Three speaking tubes with whistles in them. Blow into one and somebody
 ## answers. The brass comes from data.
 

@@ -1,5 +1,5 @@
 class_name HauntedCardPress
-extends Prop
+extends HauntedProp
 ## Prints black-bordered cards for a funeral. Type a name and press Enter.
 
 const LONGEST := 20

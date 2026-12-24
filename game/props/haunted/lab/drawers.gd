@@ -1,5 +1,5 @@
 class_name HauntedDrawers
-extends Prop
+extends HauntedProp
 ## The cold room's fifteen drawers. Most hold something that is not a body.
 ## Number 8 sticks: knock back as often as it knocks, three times, and it opens.
 
@@ -86,7 +86,7 @@ func _fill(i: int, tray: Node3D) -> void:
 			rounded(Vector3(0.3, 0.2, 0.3), 0.02, Vector3(0, 0.11, 0.1), "#c4e2f0 r0.04 a0.55", tray)
 			lathe([Vector2(0, 0.16), Vector2(0.09, 0.155), Vector2(0.086, 0.02), Vector2(0.145, 0.0), Vector2(0.147, 0.006), Vector2(0.098, 0.012), Vector2(0.098, 0.162), Vector2(0, 0.168)], Vector3(0, 0.21, 0.1), "#14100e r0.7", tray)
 		2:
-			var loaf := part(Shapes.sphere(Vector3(0.3, 0.17, 0.17), Blocks.material("#b8743a r0.8")), Vector3(0, 0.085, 0.15), tray)
+			var loaf := part(HauntedShapes.sphere(Vector3(0.3, 0.17, 0.17), Blocks.material("#b8743a r0.8")), Vector3(0, 0.085, 0.15), tray)
 			loaf.visibility_range_end = 0.0
 			for n: int in 3:
 				tube([Vector3(-0.07 + n * 0.07, 0.14, 0.09), Vector3(-0.05 + n * 0.07, 0.172, 0.15), Vector3(-0.07 + n * 0.07 + 0.04, 0.14, 0.21)] as Array[Vector3], 0.008, "#e8c890 r0.9", tray)
@@ -133,9 +133,9 @@ func _fill(i: int, tray: Node3D) -> void:
 			lathe([Vector2(0.06, 0), Vector2(0.13, 0.05), Vector2(0.14, 0.11), Vector2(0.11, 0.18), Vector2(0.09, 0.2), Vector2(0.1, 0.215)], Vector3(0, 0.01, 0.12), "#c8e0e4 r0.03 a0.22", tray)
 			lathe([Vector2(0, 0.004), Vector2(0.06, 0.004), Vector2(0.126, 0.05), Vector2(0.134, 0.11), Vector2(0.11, 0.165), Vector2(0, 0.165)], Vector3(0, 0.01, 0.12), "#8ac0d0 r0.05 a0.25", tray)
 			_fish = pivot(Vector3(0, 0.1, 0.12), tray)
-			part(Shapes.sphere(Vector3(0.028, 0.045, 0.075), Blocks.material("#e8762a r0.3")), Vector3(0, 0, 0.055), _fish).rotation.y = PI / 2.0
-			part(Shapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(-0.035, 0.024), Vector2(-0.028, 0), Vector2(-0.035, -0.024)]), 0.002, Blocks.material("#f09a4a r0.4")), Vector3(-0.032, 0, 0.055), _fish)
-			var lens := part(Shapes.tube(PackedVector3Array(range(13).map(func(k: int) -> Vector3: return Vector3(cos(TAU * k / 12.0), sin(TAU * k / 12.0), 0) * 0.009)), 0.0013, Blocks.material("haunted_brass")), Vector3(0.024, 0.006, 0.069), _fish)
+			part(HauntedShapes.sphere(Vector3(0.028, 0.045, 0.075), Blocks.material("#e8762a r0.3")), Vector3(0, 0, 0.055), _fish).rotation.y = PI / 2.0
+			part(HauntedShapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(-0.035, 0.024), Vector2(-0.028, 0), Vector2(-0.035, -0.024)]), 0.002, Blocks.material("#f09a4a r0.4")), Vector3(-0.032, 0, 0.055), _fish)
+			var lens := part(HauntedShapes.tube(PackedVector3Array(range(13).map(func(k: int) -> Vector3: return Vector3(cos(TAU * k / 12.0), sin(TAU * k / 12.0), 0) * 0.009)), 0.0013, Blocks.material("haunted_brass")), Vector3(0.024, 0.006, 0.069), _fish)
 			lens.name = "Monocle"
 			ball(0.0035, Vector3(0.024, 0.006, 0.068), "#0a0806 r0.1", _fish)
 		13:
@@ -174,7 +174,7 @@ static func _shoe_line(long: float) -> PackedVector2Array:
 
 
 func _shoe(tray: Node3D, at: Vector3, color: String) -> void:
-	var shoe := part(Shapes.prism(_shoe_line(0.2), 0.062, Blocks.material(color)), at + Vector3(0, 0.008, 0), tray)
+	var shoe := part(HauntedShapes.prism(_shoe_line(0.2), 0.062, Blocks.material(color)), at + Vector3(0, 0.008, 0), tray)
 	shoe.rotation.y = -PI / 2.0
 	shoe.visibility_range_end = 8.0
 	box(Vector3(0.066, 0.01, 0.21), at + Vector3(0, 0.005, 0), "#100c0a r0.8", tray)
@@ -184,7 +184,7 @@ func _moth(tray: Node3D, at: Vector3, n: int) -> void:
 	var moth := pivot(at, tray)
 	moth.rotation.y = n * 1.9
 	for side: float in [-1.0, 1.0]:
-		var wing := part(Shapes.prism(PackedVector2Array([Vector2(0, 0.01), Vector2(0.032, 0.018), Vector2(0.04, 0.004), Vector2(0.02, -0.02), Vector2(0, -0.012)]), 0.001, Blocks.material("#c8b690 r0.95" if n % 2 == 0 else "#8a7a94 r0.95")), Vector3.ZERO, moth)
+		var wing := part(HauntedShapes.prism(PackedVector2Array([Vector2(0, 0.01), Vector2(0.032, 0.018), Vector2(0.04, 0.004), Vector2(0.02, -0.02), Vector2(0, -0.012)]), 0.001, Blocks.material("#c8b690 r0.95" if n % 2 == 0 else "#8a7a94 r0.95")), Vector3.ZERO, moth)
 		wing.scale.x = side
 		wing.rotation.x = -PI / 2.0 + 0.1
 	moth.set_meta(&"home", at)

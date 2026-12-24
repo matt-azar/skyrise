@@ -57,13 +57,13 @@ func _forge(leaf: Node3D, way: float) -> void:
 	var iron := Blocks.material("haunted_iron")
 	tool.set_material(iron)
 	var bar := func(points: Array[Vector3], thick: float) -> void:
-		tool.append_from(Shapes.tube(PackedVector3Array(points), thick, iron, 6), 0, Transform3D.IDENTITY)
+		tool.append_from(HauntedShapes.tube(PackedVector3Array(points), thick, iron, 6), 0, Transform3D.IDENTITY)
 	for y: float in [0.06, 0.16, 1.0, 1.12, 1.92]:
 		bar.call([Vector3(0, y, 0), Vector3(way * (WIDE - 0.03), y, 0)] as Array[Vector3], 0.012)
 	for i: int in 7:
 		var x := way * (0.02 + i * (WIDE - 0.07) / 6.0)
 		bar.call([Vector3(x, 0.02, 0), Vector3(x, HIGH - 0.06, 0)] as Array[Vector3], 0.016 if i in [0, 6] else 0.009)
-		tool.append_from(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.02, 0.02), Vector2(0.014, 0.05), Vector2(0, 0.12)]), iron, 6), 0, Transform3D(Basis.IDENTITY, Vector3(x, HIGH - 0.08, 0)))
+		tool.append_from(HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.02, 0.02), Vector2(0.014, 0.05), Vector2(0, 0.12)]), iron, 6), 0, Transform3D(Basis.IDENTITY, Vector3(x, HIGH - 0.08, 0)))
 	for i: int in 6:
 		var middle := way * (0.02 + (i + 0.5) * (WIDE - 0.07) / 6.0)
 		for turn: float in [-1.0, 1.0]:

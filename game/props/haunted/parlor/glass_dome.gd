@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## Wax flowers under a glass dome, which lifts off and stands beside them.
 
 var lifted := false

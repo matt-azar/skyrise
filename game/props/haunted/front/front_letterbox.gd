@@ -1,5 +1,5 @@
 class_name HauntedFrontLetterbox
-extends Prop
+extends HauntedProp
 ## The letterbox by the gate, stuffed with four years of offers for the house.
 
 var is_open := false
@@ -18,7 +18,7 @@ func _ready() -> void:
 	for i: int in 9:
 		face.append(Vector2(cos(PI * i / 8.0) * 0.098, 0.12 + sin(PI * i / 8.0) * 0.098))
 	face.append(Vector2(-0.098, 0.12))
-	part(Shapes.prism(face, 0.008, Blocks.material(tin)), Vector3.ZERO, _door)
+	part(HauntedShapes.prism(face, 0.008, Blocks.material(tin)), Vector3.ZERO, _door)
 	rounded(Vector3(0.03, 0.02, 0.03), 0.006, Vector3(0, 0.19, 0.015), "haunted_brass", _door)
 	words("MERROW", 0.045, Vector3(0, 0.09, 0.006), Color("c9a258"), "serif_bold", _door).shaded = true
 	_flag = pivot(Vector3(0.112, 1.16, -0.05))

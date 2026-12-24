@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## The coffin maker's tools on their hooks. The origin is the middle of the board.
 
 const STEEL := "haunted_silver"
@@ -8,8 +8,8 @@ const SAYS: Array[String] = ["The teeth are sharp. Somebody has been at them thi
 
 func _ready() -> void:
 	var saw := _hang(Vector3(-0.62, 0.17, 0.045))
-	part(Shapes.prism(PackedVector2Array([Vector2(-0.03, -0.12), Vector2(0.05, -0.12), Vector2(0.02, -0.62), Vector2(-0.03, -0.62)]), 0.003, Blocks.material(STEEL)), Vector3.ZERO, saw)
-	part(Shapes.prism(PackedVector2Array([Vector2(-0.05, 0.02), Vector2(0.05, 0.02), Vector2(0.075, -0.06), Vector2(0.055, -0.14), Vector2(-0.045, -0.14), Vector2(-0.065, -0.05)]), 0.022, Blocks.material(GRIP)), Vector3.ZERO, saw)
+	part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.03, -0.12), Vector2(0.05, -0.12), Vector2(0.02, -0.62), Vector2(-0.03, -0.62)]), 0.003, Blocks.material(STEEL)), Vector3.ZERO, saw)
+	part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.05, 0.02), Vector2(0.05, 0.02), Vector2(0.075, -0.06), Vector2(0.055, -0.14), Vector2(-0.045, -0.14), Vector2(-0.065, -0.05)]), 0.022, Blocks.material(GRIP)), Vector3.ZERO, saw)
 	_use(saw, Vector3(0.18, 0.66, 0.06), Vector3(0, -0.3, 0), "Take down the saw", 0, "haunted_trade_plane", 1.5)
 	var brace := _hang(Vector3(-0.28, 0.17, 0.06))
 	tube([Vector3(0, 0, 0), Vector3(0, -0.1, 0), Vector3(0.07, -0.13, 0), Vector3(0.07, -0.25, 0), Vector3(0, -0.28, 0), Vector3(0, -0.4, 0)], 0.008, STEEL, brace)
@@ -27,7 +27,7 @@ func _ready() -> void:
 	cylinder(0.013, 0.24, Vector3(0, -0.27, 0), GRIP, mallet)
 	_use(mallet, Vector3(0.14, 0.42, 0.12), Vector3(0, -0.18, 0), "Heft the mallet", 3, "haunted_trade_nail_2", 0.7)
 	# A place where a drawknife was, painted round so that it would be missed.
-	part(Shapes.prism(PackedVector2Array([Vector2(-0.18, 0), Vector2(0.18, 0), Vector2(0.18, -0.12), Vector2(0.15, -0.12), Vector2(0.15, -0.045), Vector2(-0.15, -0.045), Vector2(-0.15, -0.12), Vector2(-0.18, -0.12)]), 0.002, Blocks.material("#1d1712 r0.95")), Vector3(0.68, 0.1, 0.028))
+	part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.18, 0), Vector2(0.18, 0), Vector2(0.18, -0.12), Vector2(0.15, -0.12), Vector2(0.15, -0.045), Vector2(-0.15, -0.045), Vector2(-0.15, -0.12), Vector2(-0.18, -0.12)]), 0.002, Blocks.material("#1d1712 r0.95")), Vector3(0.68, 0.1, 0.028))
 	handle("Look for the drawknife", Vector3(0.4, 0.2, 0.05), Vector3(0.68, 0.04, 0.04), func(_by: Player) -> void: Captions.say(self, SAYS[4]))
 
 

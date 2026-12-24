@@ -31,7 +31,7 @@ func _doll(kind: String, at: Vector3) -> Dictionary:
 	if bone:
 		cylinder(0.01, 0.17, Vector3(0, -0.06, 0), skin, body)
 		for i: int in 4:
-			var rib := part(Shapes.tube(PackedVector3Array([Vector3(-0.045 + i * 0.004, 0, 0), Vector3(0, 0.004, 0.034), Vector3(0.045 - i * 0.004, 0, 0)]), 0.005, Blocks.material(skin), 6), Vector3(0, 0.0 - i * 0.026, 0), body)
+			var rib := part(HauntedShapes.tube(PackedVector3Array([Vector3(-0.045 + i * 0.004, 0, 0), Vector3(0, 0.004, 0.034), Vector3(0.045 - i * 0.004, 0, 0)]), 0.005, Blocks.material(skin), 6), Vector3(0, 0.0 - i * 0.026, 0), body)
 			rib.name = "Rib%d" % i
 		rounded(Vector3(0.08, 0.03, 0.04), 0.012, Vector3(0, -0.15, 0), skin, body)
 	elif kind == "bride":
@@ -39,12 +39,12 @@ func _doll(kind: String, at: Vector3) -> Dictionary:
 	else:
 		lathe([Vector2(0.07, -0.17), Vector2(0.056, -0.08), Vector2(0.06, 0.0), Vector2(0.02, 0.03)], Vector3.ZERO, cloth, body)
 	var head := pivot(Vector3(0, 0.05, 0), body)
-	part(Shapes.sphere(Vector3(0.1, 0.12, 0.105), Blocks.material(skin), 16), Vector3(0, 0.045, 0), head)
+	part(HauntedShapes.sphere(Vector3(0.1, 0.12, 0.105), Blocks.material(skin), 16), Vector3(0, 0.045, 0), head)
 	if kind != "visitor": # That one has no face yet.
 		for side: float in [-1.0, 1.0]:
 			ball(0.013 if bone else 0.009, Vector3(side * 0.022, 0.055, 0.044), "#0c0a0a r0.1", head)
 		if not bone:
-			part(Shapes.sphere(Vector3(0.018, 0.03, 0.024), Blocks.material(skin), 8), Vector3(0, 0.038, 0.054), head)
+			part(HauntedShapes.sphere(Vector3(0.018, 0.03, 0.024), Blocks.material(skin), 8), Vector3(0, 0.038, 0.054), head)
 			box(Vector3(0.028, 0.004, 0.004), Vector3(0, 0.014, 0.047), "#7a2a24 r0.6", head)
 	match kind:
 		"undertaker":
@@ -76,7 +76,7 @@ func _doll(kind: String, at: Vector3) -> Dictionary:
 		limbs.append(leg)
 		limbs.append(shin)
 	for string: Array in [[-0.012, 0.0, -0.61], [0.012, 0.0, -0.61], [-0.12, 0.0, -0.94], [0.12, 0.0, -0.94]]:
-		part(Shapes.tube(PackedVector3Array([Vector3(float(string[0]), 0, 0), Vector3(float(string[0]) * 0.62, float(string[2]), 0.01)]), 0.0012, Blocks.material("#c8bca0 r1"), 4), Vector3.ZERO, top)
+		part(HauntedShapes.tube(PackedVector3Array([Vector3(float(string[0]), 0, 0), Vector3(float(string[0]) * 0.62, float(string[2]), 0.01)]), 0.0012, Blocks.material("#c8bca0 r1"), 4), Vector3.ZERO, top)
 	return {"top": top, "body": body, "head": head, "limbs": limbs, "dance": 0.0}
 
 

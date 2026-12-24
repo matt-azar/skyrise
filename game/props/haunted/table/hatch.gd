@@ -1,5 +1,5 @@
 class_name HauntedDumbwaiter
-extends Prop
+extends HauntedProp
 ## One end of the house's dumbwaiter. What goes in at one end comes out at the
 ## other. Sent empty, it brings back something nobody asked for.
 
@@ -137,8 +137,8 @@ func _surprise() -> void:
 		3: HauntedSupper.candle(thing, 0.05)
 		4:
 			var outline := PackedVector2Array([Vector2(-0.03, -0.1), Vector2(0.03, -0.1), Vector2(0.05, 0.04), Vector2(0.03, 0.1), Vector2(-0.03, 0.1), Vector2(-0.05, 0.04)])
-			HotelFood.mesh(thing, Shapes.prism(outline, 0.05, Blocks.material("haunted_silver")), Vector3(0, 0.025, 0)).rotation.x = -PI / 2.0
-			HotelFood.mesh(thing, Shapes.prism(outline, 0.012, Blocks.material("haunted_brass")), Vector3(0, 0.056, 0)).rotation.x = -PI / 2.0
+			HotelFood.mesh(thing, HauntedShapes.prism(outline, 0.05, Blocks.material("haunted_silver")), Vector3(0, 0.025, 0)).rotation.x = -PI / 2.0
+			HotelFood.mesh(thing, HauntedShapes.prism(outline, 0.012, Blocks.material("haunted_brass")), Vector3(0, 0.056, 0)).rotation.x = -PI / 2.0
 		6: HotelFood.cake_slice(thing)
 		7: HotelFood.turned(thing, [0.05, 0.0, 0.048, 0.006, 0.03, 0.03, 0.026, 0.05, 0.01, 0.062, 0.008, 0.11, 0.0, 0.115], Vector3.ZERO, "haunted_brass")
 

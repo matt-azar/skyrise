@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4c26d8cf87ab07a8491582e7aa29f1fd as 5ea6313d254a8341cf66ad7f75f7dc55
+
+[ext_resource type="Script" path="res://game/props/haunted/attic/bells.gd" id="ext_1"]
+
+[node name="HauntedAtticBelfryBells" type="StaticBody3D" unique_id=1602402120]
+script = ExtResource("ext_1")

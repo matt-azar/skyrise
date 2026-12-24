@@ -13,8 +13,8 @@ func _ready() -> void:
 	for side: float in [-1.0, 1.0]:
 		var one := pivot(Vector3(side * 0.07, 0, 0.01 * side), _pair)
 		one.rotation.y = side * 0.06
-		part(Shapes.sphere(Vector3(0.095, 0.02, 0.26), Blocks.material("#3a2418 r0.9"), 14), Vector3(0, 0.01, 0), one)
-		part(Shapes.sphere(Vector3(0.1, 0.085, 0.15), Blocks.material("haunted_velvet_green"), 16), Vector3(0, 0.032, 0.05), one)
+		part(HauntedShapes.sphere(Vector3(0.095, 0.02, 0.26), Blocks.material("#3a2418 r0.9"), 14), Vector3(0, 0.01, 0), one)
+		part(HauntedShapes.sphere(Vector3(0.1, 0.085, 0.15), Blocks.material("haunted_velvet_green"), 16), Vector3(0, 0.032, 0.05), one)
 	fuse(_pair)
 	handle("Try on the slippers", Vector3(0.3, 0.14, 0.32), Vector3(0, 0.07, 0), func(_player: Player) -> void:
 		sound("rustle", Vector3.ZERO, -16.0)

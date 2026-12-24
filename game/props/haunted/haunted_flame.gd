@@ -22,6 +22,7 @@ var lit := true:
 		visible = value
 
 var _fire: MeshInstance3D
+var _own_look: ShaderMaterial
 var _halo: MeshInstance3D
 var _lamp: OmniLight3D
 var _energy := 0.0
@@ -29,7 +30,7 @@ var _strength := 1.0:
 	set(value):
 		_strength = value
 		if _fire != null:
-			_fire.set_instance_shader_parameter(&"strength", value)
+			_burn()
 			_halo.transparency = clampf(1.0 - value, 0.0, 1.0)
 			_halo.scale = Vector3.ONE * maxf(value, 0.3)
 var _own := randf() * 100.0
@@ -87,7 +88,7 @@ func _process(_delta: float) -> void:
 
 func _build(size: float, energy: float, reach: float) -> void:
 	_fire = MeshInstance3D.new()
-	_fire.mesh = Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.0045, 0.006), Vector2(0.005, 0.012), Vector2(0.003, 0.024), Vector2(0, 0.036)]), null, 10)
+	_fire.mesh = HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.0045, 0.006), Vector2(0.005, 0.012), Vector2(0.003, 0.024), Vector2(0, 0.036)]), null, 10)
 	_fire.scale = Vector3.ONE * size
 	_fire.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_fire)
@@ -118,10 +119,25 @@ func _build(size: float, energy: float, reach: float) -> void:
 
 
 func _dress() -> void:
-	_fire.material_override = _material(cold)
+	_own_look = null
+	_burn()
 	_halo.material_override = _glow(cold)
 	if _lamp != null:
 		_lamp.light_color = COLD if cold else WARM
+
+
+## Flames that burn well share a material. One that dips or flares has its own
+## until it settles. An instance uniform would do, but the Compatibility
+## renderer has room for only 256 things with those, and the house has more.
+func _burn() -> void:
+	if is_equal_approx(_strength, 1.0):
+		_own_look = null
+		_fire.material_override = _material(cold)
+		return
+	if _own_look == null:
+		_own_look = _material(cold).duplicate() as ShaderMaterial
+		_fire.material_override = _own_look
+	_own_look.set_shader_parameter(&"strength", _strength)
 
 
 static func _material(blue: bool) -> ShaderMaterial:

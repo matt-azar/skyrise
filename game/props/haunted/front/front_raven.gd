@@ -1,5 +1,5 @@
 class_name HauntedFrontRaven
-extends Prop
+extends HauntedProp
 ## A stuffed raven that was taught one word, for use on builders. The origin is
 ## under its perch. Its body is data; the head turns.
 
@@ -17,10 +17,10 @@ var _busy := false
 func _ready() -> void:
 	var black := "#0c0d12 r0.42"
 	_head = pivot(head_at)
-	part(Shapes.sphere(Vector3(0.075, 0.075, 0.09), Blocks.material(black)), Vector3(0, 0.02, 0.005), _head)
-	part(Shapes.sphere(Vector3(0.082, 0.09, 0.075), Blocks.material(black)), Vector3(0, -0.02, -0.012), _head)
+	part(HauntedShapes.sphere(Vector3(0.075, 0.075, 0.09), Blocks.material(black)), Vector3(0, 0.02, 0.005), _head)
+	part(HauntedShapes.sphere(Vector3(0.082, 0.09, 0.075), Blocks.material(black)), Vector3(0, -0.02, -0.012), _head)
 	for half: float in [1.0, -1.0]:
-		var beak := part(Shapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(0, 0.014 * half + 0.006), Vector2(0.045, 0.012 * half + 0.004), Vector2(0.078, -0.008)]), 0.017, Blocks.material("#17161a r0.3")), Vector3(0, 0.014, 0.038), _head)
+		var beak := part(HauntedShapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(0, 0.014 * half + 0.006), Vector2(0.045, 0.012 * half + 0.004), Vector2(0.078, -0.008)]), 0.017, Blocks.material("#17161a r0.3")), Vector3(0, 0.014, 0.038), _head)
 		beak.rotation.y = -PI / 2.0
 	for side: float in [-1.0, 1.0]:
 		ball(0.0068, Vector3(side * 0.031, 0.032, 0.026), "#c08a30 r0.1 g0.25", _head)

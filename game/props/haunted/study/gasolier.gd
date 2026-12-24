@@ -1,5 +1,5 @@
 class_name HauntedStudyGasolier
-extends Prop
+extends HauntedProp
 ## The library's hanging gas lamp, with a chain to turn it down. Its arms come from data.
 
 const REACH := 0.42

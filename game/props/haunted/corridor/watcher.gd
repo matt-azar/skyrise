@@ -1,5 +1,5 @@
-class_name HauntedWatcher
-extends Prop
+class_name HauntedCorridorWatcher
+extends HauntedProp
 ## Somebody at the window at the far end of the corridor, looking out. There is
 ## nobody there by the time you arrive, except on the glass.
 

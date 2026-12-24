@@ -1,4 +1,4 @@
-extends Prop
+extends HauntedProp
 ## Bishop's harness on the wall, with a strap of bells to shake. He knows them.
 
 var _strap: Node3D

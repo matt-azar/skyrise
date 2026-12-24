@@ -1,5 +1,5 @@
 class_name HauntedFrontPlumb
-extends Prop
+extends HauntedProp
 ## A plumb line that hangs a little toward the house instead of down. Pushed,
 ## it swings and settles there again.
 

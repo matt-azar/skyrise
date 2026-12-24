@@ -1,5 +1,5 @@
 class_name HauntedTradePhone
-extends Prop
+extends HauntedProp
 ## A candlestick telephone on the order desk, with four places to call. Now and
 ## then it rings. The caller is at +Z.
 

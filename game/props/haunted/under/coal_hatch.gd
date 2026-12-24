@@ -1,5 +1,5 @@
 class_name HauntedCoalHatch
-extends Prop
+extends HauntedProp
 ## The coal chute's hatch. It opens on a square of summer sky and a street in
 ## the 1890s, whatever is above it. A delivery comes down if you wait.
 

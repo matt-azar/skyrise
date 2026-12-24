@@ -1,5 +1,5 @@
 class_name HauntedLunch
-extends Prop
+extends HauntedProp
 ## The watchman's lunch: a pail with a sandwich in it and a mug of tea. Somebody
 ## makes another as soon as you go.
 

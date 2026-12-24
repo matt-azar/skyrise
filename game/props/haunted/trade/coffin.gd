@@ -60,7 +60,7 @@ func build() -> void:
 	_walls(_plan(-WALL), deep - 0.045, 0.035, 0.014, model.lining)
 	_lay(_plan(-WALL - 0.01), 0.05, 0.055, model.lining, _body)
 	for i: int in 9: # Tufts.
-		_add(Shapes.sphere(Vector3(0.018, 0.008, 0.018), Blocks.material(model.metal), 8), Vector3((i % 3 - 1) * 0.12, 0.082, -0.1 + (i / 3) * 0.3), _body)
+		_add(HauntedShapes.sphere(Vector3(0.018, 0.008, 0.018), Blocks.material(model.metal), 8), Vector3((i % 3 - 1) * 0.12, 0.082, -0.1 + (i / 3) * 0.3), _body)
 	if model.get("partition", false):
 		_add(Blocks.box_mesh(Vector3(0.03, deep - 0.05, long - 0.06), wood), Vector3(0, 0.03 + (deep - 0.05) / 2.0, 0), _body)
 		for way: float in [-1.0, 1.0]:
@@ -107,7 +107,7 @@ func _lay(points: PackedVector2Array, thick: float, y: float, material: String, 
 	var outline := PackedVector2Array()
 	for point: Vector2 in points:
 		outline.append(Vector2(point.x, -point.y))
-	_add(Shapes.prism(outline, thick, Blocks.material(material)), Vector3(0, y, 0) + shift, parent, Basis(Vector3.RIGHT, -PI / 2.0))
+	_add(HauntedShapes.prism(outline, thick, Blocks.material(material)), Vector3(0, y, 0) + shift, parent, Basis(Vector3.RIGHT, -PI / 2.0))
 
 
 func _walls(points: PackedVector2Array, high: float, from: float, thick: float, material: String) -> void:
@@ -139,16 +139,16 @@ func _handles(plan: PackedVector2Array) -> void:
 		if model.handles == "bar":
 			var from := a + along * 0.18
 			var to := b - along * 0.18
-			_add(Shapes.tube(PackedVector3Array([Vector3(from.x, y, from.y) + out * 0.06, Vector3(to.x, y, to.y) + out * 0.06]), 0.014, paint), Vector3.ZERO, _body)
+			_add(HauntedShapes.tube(PackedVector3Array([Vector3(from.x, y, from.y) + out * 0.06, Vector3(to.x, y, to.y) + out * 0.06]), 0.014, paint), Vector3.ZERO, _body)
 		for t: float in [0.14, 0.5, 0.86]:
 			var on := a.lerp(b, t)
 			var at := Vector3(on.x, y, on.y) + out * 0.012
 			if model.handles == "rope":
-				_add(Shapes.tube(PackedVector3Array([Vector3(-0.08, 0.02, 0), Vector3(-0.07, -0.04, 0.03 * outward), Vector3(0, -0.075, 0.04 * outward), Vector3(0.07, -0.04, 0.03 * outward), Vector3(0.08, 0.02, 0)]), 0.012, paint, 6), at, _body, turn)
+				_add(HauntedShapes.tube(PackedVector3Array([Vector3(-0.08, 0.02, 0), Vector3(-0.07, -0.04, 0.03 * outward), Vector3(0, -0.075, 0.04 * outward), Vector3(0.07, -0.04, 0.03 * outward), Vector3(0.08, 0.02, 0)]), 0.012, paint, 6), at, _body, turn)
 				continue
 			_add(Blocks.rounded_mesh(Vector3(0.14 if model.handles == "bail" else 0.05, 0.07, 0.014), 0.006, metal), at, _body, turn)
 			if model.handles == "bail":
-				_add(Shapes.tube(PackedVector3Array([Vector3(-0.055, 0.0, 0.012 * outward), Vector3(-0.055, -0.045, 0.03 * outward), Vector3(0.055, -0.045, 0.03 * outward), Vector3(0.055, 0.0, 0.012 * outward)]), 0.007, paint, 6), at, _body, turn)
+				_add(HauntedShapes.tube(PackedVector3Array([Vector3(-0.055, 0.0, 0.012 * outward), Vector3(-0.055, -0.045, 0.03 * outward), Vector3(0.055, -0.045, 0.03 * outward), Vector3(0.055, 0.0, 0.012 * outward)]), 0.007, paint, 6), at, _body, turn)
 			else:
 				_add(Blocks.box_mesh(Vector3(0.02, 0.02, 0.05), metal), at + out * 0.025, _body, turn)
 
@@ -156,11 +156,11 @@ func _handles(plan: PackedVector2Array) -> void:
 func _safety_bell() -> void:
 	var brass := Blocks.material("haunted_brass")
 	var at := Vector3(float(model.wide[0]) / 2.0 + 0.03, 0, -long / 2.0 + 0.16)
-	_add(Shapes.tube(PackedVector3Array([Vector3(0, 0.1, 0), Vector3(0, deep + 0.38, 0), Vector3(0.03, deep + 0.44, 0), Vector3(0.08, deep + 0.43, 0)]), 0.008, brass), at, _body)
-	_add(Shapes.lathe(PackedVector2Array([Vector2(0.045, 0), Vector2(0.036, 0.02), Vector2(0.026, 0.05), Vector2(0.012, 0.065), Vector2(0, 0.068)]), brass), at + Vector3(0.08, deep + 0.355, 0), _body)
-	_add(Shapes.sphere(Vector3.ONE * 0.016, brass, 8), at + Vector3(0.08, deep + 0.35, 0), _body)
-	_add(Shapes.tube(PackedVector3Array([Vector3(0.08, deep + 0.36, 0), Vector3(0.05, deep + 0.1, 0.02), Vector3(-0.02, deep * 0.6, 0.02)]), 0.002, Blocks.material("#c9b48a r0.9"), 4), at, _body)
-	_add(Shapes.lathe(PackedVector2Array([Vector2(0.02, 0), Vector2(0.02, 0.4), Vector2(0.034, 0.44), Vector2(0.03, 0.44), Vector2(0.016, 0.4)]), brass, 12), Vector3(-at.x, deep * 0.4, at.z), _body)
+	_add(HauntedShapes.tube(PackedVector3Array([Vector3(0, 0.1, 0), Vector3(0, deep + 0.38, 0), Vector3(0.03, deep + 0.44, 0), Vector3(0.08, deep + 0.43, 0)]), 0.008, brass), at, _body)
+	_add(HauntedShapes.lathe(PackedVector2Array([Vector2(0.045, 0), Vector2(0.036, 0.02), Vector2(0.026, 0.05), Vector2(0.012, 0.065), Vector2(0, 0.068)]), brass), at + Vector3(0.08, deep + 0.355, 0), _body)
+	_add(HauntedShapes.sphere(Vector3.ONE * 0.016, brass, 8), at + Vector3(0.08, deep + 0.35, 0), _body)
+	_add(HauntedShapes.tube(PackedVector3Array([Vector3(0.08, deep + 0.36, 0), Vector3(0.05, deep + 0.1, 0.02), Vector3(-0.02, deep * 0.6, 0.02)]), 0.002, Blocks.material("#c9b48a r0.9"), 4), at, _body)
+	_add(HauntedShapes.lathe(PackedVector2Array([Vector2(0.02, 0), Vector2(0.02, 0.4), Vector2(0.034, 0.44), Vector2(0.03, 0.44), Vector2(0.016, 0.4)]), brass, 12), Vector3(-at.x, deep * 0.4, at.z), _body)
 
 
 func _make_lid() -> void:
@@ -179,15 +179,15 @@ func _make_lid() -> void:
 		outline.append_array([Vector2(wide, 0.03), Vector2(wide, 0)])
 		var split: bool = model.get("split", false)
 		var head := long * (0.5 if split else 1.0) + 0.024 - (0.006 if split else 0.0)
-		var mesh := Shapes.prism(outline, head, Blocks.material(wood))
+		var mesh := HauntedShapes.prism(outline, head, Blocks.material(wood))
 		_add(mesh, shift + Vector3(0, 0.002, -long / 2.0 - 0.012 + head / 2.0), lid)
 		_add(Blocks.box_mesh(Vector3(wide * 2 - 0.06, 0.012, head - 0.05), model.lining), shift + Vector3(0, -0.004, -long / 2.0 - 0.012 + head / 2.0), lid)
 		if split:
 			_add(mesh, Vector3(0, deep + 0.002, long / 2.0 + 0.012 - head / 2.0), still)
 			for k: int in 3: # A spray of flowers on the foot.
-				_add(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.02, 0.06), Vector2(0.07, 0.1), Vector2(0.012, 0.05), Vector2(0, 0.045)]), Blocks.material("#e6dfcd r0.8"), 7),
+				_add(HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.02, 0.06), Vector2(0.07, 0.1), Vector2(0.012, 0.05), Vector2(0, 0.045)]), Blocks.material("#e6dfcd r0.8"), 7),
 						Vector3((k - 1) * 0.12, deep + dome + 0.03, long * 0.24 + (k % 2) * 0.12), still, Basis(Vector3(0.4, 0, -float(k - 1)).normalized(), 0.7))
-				_add(Shapes.sphere(Vector3(0.3, 0.03, 0.1), Blocks.material("#3f5238 r0.85"), 8), Vector3(0, deep + dome + 0.035, long * 0.26), still, Basis(Vector3.UP, k * 1.1))
+				_add(HauntedShapes.sphere(Vector3(0.3, 0.03, 0.1), Blocks.material("#3f5238 r0.85"), 8), Vector3(0, deep + dome + 0.035, long * 0.26), still, Basis(Vector3.UP, k * 1.1))
 	else:
 		_lay(_plan(0.02), 0.024, 0.014, wood, lid, shift)
 		_lay(_plan(-0.035), 0.018, 0.034, wood, lid, shift)
@@ -197,7 +197,7 @@ func _make_lid() -> void:
 			_add(Blocks.rounded_mesh(Vector3(0.17, 0.008, 0.11), 0.003, model.metal), shift + Vector3(0, 0.058, -long * 0.2), lid)
 		for i: int in 6: # Screws.
 			var corner := _plan(-0.012)[i % _plan(0.0).size()]
-			_add(Shapes.sphere(Vector3(0.022, 0.012, 0.022), Blocks.material(model.metal), 8), shift + Vector3(corner.x, 0.028, corner.y), lid)
+			_add(HauntedShapes.sphere(Vector3(0.022, 0.012, 0.022), Blocks.material(model.metal), 8), shift + Vector3(corner.x, 0.028, corner.y), lid)
 	HauntedJoin.merge(lid)
 	HauntedJoin.merge(still)
 	if not String(model.get("inside", "")).is_empty(): # Read from below, by whoever is lying there.

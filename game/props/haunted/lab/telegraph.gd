@@ -1,5 +1,5 @@
 class_name HauntedTelegraph
-extends Prop
+extends HauntedProp
 ## A telegraph key. Tap and hold to send Morse. Wait, and the other end answers.
 
 const CODE: Dictionary[String, String] = {

@@ -1,4 +1,4 @@
-class_name HauntedPhonograph
+class_name HauntedAtticPhonograph
 extends HauntedAtticProp
 ## Josiah's dictating machine. It plays wax cylinders by clockwork: a waltz,
 ## his own advice, and one that nobody labeled.

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 97020f375bbf7ade8ce711112240f7ec as dab4fb5d061929e1f8c6b6cdbde159df
+
+[ext_resource type="Script" path="res://game/props/haunted/sleep/breathing_stack.gd" id="ext_1"]
+
+[node name="HauntedSleepBreathingStack" type="StaticBody3D" unique_id=839535456]
+script = ExtResource("ext_1")

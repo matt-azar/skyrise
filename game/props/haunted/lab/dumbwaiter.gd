@@ -1,5 +1,5 @@
-class_name HauntedDumbwaiter
-extends Prop
+class_name HauntedLabDumbwaiter
+extends HauntedProp
 ## A dumbwaiter to the pantry. Ring once, wait, and see what Mrs. Tansy sends.
 ## Anything in your hands can go up.
 
@@ -44,7 +44,7 @@ func _make_food() -> void:
 		_things.append(pivot(Vector3(0, 0.016, 0.02), _tray))
 		_things[-1].visible = false
 	lathe([Vector2(0.012, 0), Vector2(0.026, 0.004), Vector2(0.02, 0.026), Vector2(0.026, 0.04)], Vector3.ZERO, "hotel_china", _things[0])
-	part(Shapes.sphere(Vector3(0.042, 0.056, 0.042), Blocks.material("#f0dcc4 r0.5")), Vector3(0, 0.06, 0), _things[0])
+	part(HauntedShapes.sphere(Vector3(0.042, 0.056, 0.042), Blocks.material("#f0dcc4 r0.5")), Vector3(0, 0.06, 0), _things[0])
 	lathe([Vector2(0.034, 0), Vector2(0.034, 0.002), Vector2(0.019, 0.003), Vector2(0.02, 0.034), Vector2(0, 0.034)], Vector3(0, 0.08, 0), "#14100e r0.7", _things[0])
 	rounded(Vector3(0.1, 0.014, 0.1), 0.006, Vector3(0, 0.012, 0), "#c88c48 r0.9", _things[1])
 	rounded(Vector3(0.082, 0.004, 0.082), 0.0018, Vector3(0, 0.02, 0), "#f0cc80 r0.5", _things[1])

@@ -23,7 +23,7 @@ func _ready() -> void:
 	var root := pivot(Vector3.ZERO)
 	part(loft([Vector3(0, 0.0, -0.06), Vector3(0, 0.05, -0.05), Vector3(0, 0.2, -0.02), Vector3(0, 0.32, 0.03), Vector3(0, 0.395, 0.05), Vector3(0, 0.41, 0.05)], [Vector2(0.13, 0.17), Vector2(0.11, 0.15), Vector2(0.12, 0.16), Vector2(0.17, 0.215), Vector2(0.19, 0.24), Vector2(0.185, 0.235)], Blocks.material(china), 24), Vector3.ZERO, root)
 	for i: int in 5: # Blue lilies on the pan.
-		part(Shapes.prism(HauntedMobile._lily(), 0.002, Blocks.material("#3a5888 r0.2")), Vector3((i - 2) * 0.055, 0.25, 0.225 - absf(i - 2.0) * 0.022), root).rotation = Vector3(0.24, (i - 2) * 0.33, 0)
+		part(HauntedShapes.prism(HauntedMobile._lily(), 0.002, Blocks.material("#3a5888 r0.2")), Vector3((i - 2) * 0.055, 0.25, 0.225 - absf(i - 2.0) * 0.022), root).rotation = Vector3(0.24, (i - 2) * 0.33, 0)
 	rounded(Vector3(0.5, 0.2, 0.2), 0.01, Vector3(0, TANK + 0.1, -0.02), "haunted_wood", root)
 	rounded(Vector3(0.54, 0.025, 0.24), 0.008, Vector3(0, TANK + 0.21, -0.02), "haunted_wood", root)
 	for side: float in [-1.0, 1.0]:
@@ -35,9 +35,9 @@ func _ready() -> void:
 	_water = cylinder(0.11, 0.003, Vector3(0, 0.3, 0.05), "#7a9a98 r0.03")
 	var bowl := part(Shapes.lathe(PackedVector2Array([Vector2(0.19, 0.0), Vector2(0.15, -0.004), Vector2(0.13, -0.1), Vector2(0.05, -0.19), Vector2(0, -0.2)]), Blocks.material(china), 24, Vector2(1.0, 1.22)), Vector3(0, 0.413, 0.05))
 	bowl.mesh.surface_set_material(0, _both_sides(china))
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.115, 0), Vector2(0.19, 0), Vector2(0.196, 0.012), Vector2(0.185, 0.024), Vector2(0.13, 0.022), Vector2(0.115, 0.01), Vector2(0.115, 0)]), Blocks.material("haunted_wood"), 28, Vector2(1.0, 1.22)), Vector3(0, 0.414, 0.05))
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.115, 0), Vector2(0.19, 0), Vector2(0.196, 0.012), Vector2(0.185, 0.024), Vector2(0.13, 0.022), Vector2(0.115, 0.01), Vector2(0.115, 0)]), Blocks.material("haunted_wood"), 28, Vector2(1.0, 1.22)), Vector3(0, 0.414, 0.05))
 	_lid = pivot(Vector3(0, 0.442, -0.18))
-	part(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.192, 0), Vector2(0.197, 0.008), Vector2(0.188, 0.018), Vector2(0, 0.022)]), Blocks.material("haunted_wood"), 28, Vector2(1.0, 1.22)), Vector3(0, 0, 0.23), _lid)
+	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.192, 0), Vector2(0.197, 0.008), Vector2(0.188, 0.018), Vector2(0, 0.022)]), Blocks.material("haunted_wood"), 28, Vector2(1.0, 1.22)), Vector3(0, 0, 0.23), _lid)
 	_pull = pivot(Vector3(0.21, TANK + 0.05, 0.05))
 	for i: int in 26:
 		ball(0.0045, Vector3(0, -0.02 - i * 0.03, 0), "haunted_brass", _pull)

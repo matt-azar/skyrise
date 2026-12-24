@@ -20,12 +20,12 @@ func _ready() -> void:
 	remember()
 	var heap := pivot(Vector3.ZERO)
 	for i: int in 26:
-		var lump := part(Shapes.sphere(Vector3(0.07, 0.05, 0.06) * (0.75 + 0.5 * fposmod(i * 0.37, 1.0)), Blocks.material("#1a1512 r0.95"), 7),
+		var lump := part(HauntedShapes.sphere(Vector3(0.07, 0.05, 0.06) * (0.75 + 0.5 * fposmod(i * 0.37, 1.0)), Blocks.material("#1a1512 r0.95"), 7),
 				Vector3(sin(i * 2.4) * 0.018 * i * 0.45, 0.2 + 0.055 * exp(-i * 0.09), 0.2 + cos(i * 2.4) * 0.006 * i * 0.5), heap)
 		lump.rotation = Vector3(i, i * 1.7, 0)
 	fuse(heap)
 	var hot := pivot(Vector3(0, 0.188, 0.2))
-	part(Shapes.sphere(Vector3(0.42, 0.06, 0.2), Blocks.material("#ff5a1c g1.6"), 14), Vector3.ZERO, hot)
+	part(HauntedShapes.sphere(Vector3(0.42, 0.06, 0.2), Blocks.material("#ff5a1c g1.6"), 14), Vector3.ZERO, hot)
 	_coals = hot.get_child(0) as MeshInstance3D
 	for i: int in 7:
 		_flames.append(HauntedFlame.add_to(self, Vector3((i - 3) * 0.055, 0.225 + 0.015 * (i % 2), 0.2 + 0.025 * sin(i * 2.1)), 3.4 + 1.5 * sin(i * 1.9 + 1.0) + (2.0 if i == 3 else 0.0)))

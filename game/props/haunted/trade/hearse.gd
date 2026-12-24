@@ -1,5 +1,5 @@
 class_name HauntedHearse
-extends Prop
+extends HauntedProp
 ## The Merrows' hearse. The lamps light, the back opens, and there is room on the
 ## box or inside. With the reins in hand it goes for a drive without leaving the
 ## house: the wheels turn, and somebody is between the shafts.

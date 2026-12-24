@@ -1,5 +1,5 @@
 class_name HauntedRat
-extends Prop
+extends HauntedProp
 ## A rat with a front door. It crosses the floor along the wall, and answers a
 ## knock. `path` is where it runs, from its door, as [x, z] pairs.
 
@@ -18,7 +18,7 @@ var _lengths: Array[float] = []
 
 func _ready() -> void:
 	_door = pivot(Vector3(-0.055, 0.0, 0.012))
-	part(Shapes.prism(_arch(0.055, 0.14), 0.008, Blocks.material("#4a1c22 r0.6")), Vector3(0.055, 0, 0), _door)
+	part(HauntedShapes.prism(_arch(0.055, 0.14), 0.008, Blocks.material("#4a1c22 r0.6")), Vector3(0.055, 0, 0), _door)
 	ball(0.006, Vector3(0.092, 0.06, 0.008), "haunted_brass", _door)
 	words("W. RAT", 0.014, Vector3(0.055, 0.1, 0.005), Color("e8d8a8"), "serif", _door)
 	_eyes = pivot(Vector3(0, 0.045, 0.006))
@@ -27,11 +27,11 @@ func _ready() -> void:
 	_eyes.visible = false
 	_rat = pivot(Vector3.ZERO)
 	var fur := "#3a322c r0.95"
-	part(Shapes.sphere(Vector3(0.075, 0.07, 0.15), Blocks.material(fur)), Vector3(0, 0.045, 0), _rat)
-	part(Shapes.sphere(Vector3(0.048, 0.045, 0.075), Blocks.material(fur)), Vector3(0, 0.05, 0.085), _rat)
+	part(HauntedShapes.sphere(Vector3(0.075, 0.07, 0.15), Blocks.material(fur)), Vector3(0, 0.045, 0), _rat)
+	part(HauntedShapes.sphere(Vector3(0.048, 0.045, 0.075), Blocks.material(fur)), Vector3(0, 0.05, 0.085), _rat)
 	ball(0.006, Vector3(0, 0.047, 0.124), "#c88880 r0.5", _rat)
 	for side: float in [-1.0, 1.0]:
-		var ear := part(Shapes.sphere(Vector3(0.022, 0.024, 0.006), Blocks.material("#8a6058 r0.8")), Vector3(side * 0.018, 0.075, 0.07), _rat)
+		var ear := part(HauntedShapes.sphere(Vector3(0.022, 0.024, 0.006), Blocks.material("#8a6058 r0.8")), Vector3(side * 0.018, 0.075, 0.07), _rat)
 		ear.rotation.y = side * 0.4
 		ball(0.004, Vector3(side * 0.016, 0.056, 0.108), "#0c0806 r0.1", _rat)
 		for z: float in [-0.04, 0.05]:

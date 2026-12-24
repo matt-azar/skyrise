@@ -1,5 +1,5 @@
 class_name HauntedStudyBust
-extends Prop
+extends HauntedProp
 ## A bust that turns on its stand and clicks when it looks at what suits it.
 ## When all four are suited, the bookcase opens.
 
@@ -50,7 +50,7 @@ func _ready() -> void:
 func _add_helmet() -> void:
 	var bronze := "#5c4a2c r0.35 m0.85"
 	lathe([Vector2(0.104, 0.0), Vector2(0.106, 0.02), Vector2(0.104, 0.07), Vector2(0.085, 0.12), Vector2(0.05, 0.15), Vector2(0, 0.16)], Vector3(0.005, 0.37, 0.0), bronze, _head).scale = Vector3(0.95, 1, 1.12)
-	var crest := part(Shapes.prism(PackedVector2Array([Vector2(-0.16, 0.02), Vector2(-0.12, 0.14), Vector2(-0.02, 0.2), Vector2(0.09, 0.17), Vector2(0.13, 0.08),
+	var crest := part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.16, 0.02), Vector2(-0.12, 0.14), Vector2(-0.02, 0.2), Vector2(0.09, 0.17), Vector2(0.13, 0.08),
 			Vector2(0.1, 0.09), Vector2(0.04, 0.125), Vector2(-0.03, 0.13), Vector2(-0.09, 0.09), Vector2(-0.12, 0.0)]), 0.028, Blocks.material("#6a1f2c r0.8")), Vector3(0.005, 0.4, -0.005), _head)
 	crest.rotation.y = -PI / 2.0
 

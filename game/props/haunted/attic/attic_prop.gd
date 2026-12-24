@@ -1,5 +1,5 @@
 class_name HauntedAtticProp
-extends Prop
+extends HauntedProp
 ## Small helpers that the attic's props share.
 
 const FACTS := "res://data/haunted_attic.json"

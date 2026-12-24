@@ -12,7 +12,8 @@ var _asked := 0
 
 func _ready() -> void:
 	add_to_group(GROUP)
-	ghost = HauntedGhost.add_to(self, "adelaide", Vector3(0, -0.4, 0.06))
+	ghost = HauntedGhost.add_to(self, "adelaide", Vector3(0, 0, 0.06))
+	ghost.pose = &"sitting"
 	ghost.watches = true
 	_voice = Voice.add_to(self, Vector3(0, 1.15, 0.1))
 	(find_children("*", "Seat", true, false)[0] as Seat).used.connect(_on_sat)

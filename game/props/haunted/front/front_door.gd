@@ -1,5 +1,5 @@
 class_name HauntedFrontDoor
-extends Prop
+extends HauntedProp
 ## What hangs on the front door: a crepe wreath, a brass moth to knock with and
 ## a letter slot to look through. It finds the door in the wall and moves with it.
 ##
@@ -101,11 +101,11 @@ func _hang_wreath() -> void:
 		lump.scale = Vector3(1.0, 0.55, 0.8)
 		lump.rotation.z = turn + 0.6
 	for side: float in [-1.0, 1.0]:
-		var tail := part(Shapes.prism(PackedVector2Array([Vector2(-0.03, 0), Vector2(0.03, 0), Vector2(0.04, -0.13), Vector2(0.0, -0.1), Vector2(-0.04, -0.13)]), 0.006, Blocks.material("haunted_velvet_black")), Vector3(side * 0.02, 1.68, 0.09), _set)
+		var tail := part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.03, 0), Vector2(0.03, 0), Vector2(0.04, -0.13), Vector2(0.0, -0.1), Vector2(-0.04, -0.13)]), 0.006, Blocks.material("haunted_velvet_black")), Vector3(side * 0.02, 1.68, 0.09), _set)
 		tail.rotation.z = side * 0.55
 	for i: int in 3: # Dried lilies.
 		for petal: int in 5:
-			var leaf := part(Shapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(0.014, 0.03), Vector2(0, 0.075), Vector2(-0.014, 0.03)]), 0.002, Blocks.material("#b8a888 r0.9")), Vector3((i - 1) * 0.06, 1.69 + absf(i - 1) * 0.02, 0.105), _set)
+			var leaf := part(HauntedShapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(0.014, 0.03), Vector2(0, 0.075), Vector2(-0.014, 0.03)]), 0.002, Blocks.material("#b8a888 r0.9")), Vector3((i - 1) * 0.06, 1.69 + absf(i - 1) * 0.02, 0.105), _set)
 			leaf.rotation = Vector3(0.5, 0, TAU * petal / 5.0 + i)
 
 
@@ -120,10 +120,10 @@ func _hang_moth() -> void:
 			var outline := PackedVector2Array()
 			for point: Vector2 in wing:
 				outline.append(Vector2(point.x * side, point.y))
-			part(Shapes.prism(outline, 0.008, Blocks.material(brass)), Vector3(0, 0, 0.004), _moth).rotation.y = -side * 0.18
+			part(HauntedShapes.prism(outline, 0.008, Blocks.material(brass)), Vector3(0, 0, 0.004), _moth).rotation.y = -side * 0.18
 		ball(0.009, Vector3(side * 0.08, 0.012, 0.018), "#2a1c10 r0.5", _moth)
 		tube([Vector3(0, 0.01, 0.01), Vector3(side * 0.02, 0.04, 0.016), Vector3(side * 0.035, 0.05, 0.012)], 0.002, brass, _moth)
-	part(Shapes.sphere(Vector3(0.03, 0.15, 0.03), Blocks.material(brass)), Vector3(0, -0.05, 0.012), _moth)
+	part(HauntedShapes.sphere(Vector3(0.03, 0.15, 0.03), Blocks.material(brass)), Vector3(0, -0.05, 0.012), _moth)
 	ball(0.017, Vector3(0, -0.125, 0.012), brass, _moth)
 	ball(0.012, Vector3(0, 1.32, 0.006), brass, _set)
 	handle("Knock", Vector3(0.28, 0.26, 0.06), Vector3(0, 1.4, 0.05), knock, _set)
