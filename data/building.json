@@ -95,6 +95,11 @@
     { "level": 72, "label": "72", "name": "Exit 72", "floor": "reststop" },
     { "level": 73, "label": "73", "name": "Halfway Motel", "floor": "reststop", "storey": 1 },
     { "level": 74, "label": "74", "name": "Bureau of Pending Matters", "floor": "waiting" },
+    { "level": 75, "label": "75", "name": "Crypt", "floor": "cathedral" },
+    { "level": 76, "label": "76", "name": "Cathedral of Saint Maren", "floor": "cathedral", "storey": 1, "lift": 4.0 },
+    { "level": 77, "label": "77", "name": "Organ Loft and Galleries", "floor": "cathedral", "storey": 2, "lift": 9.0 },
+    { "level": 78, "label": "78", "name": "Roof Walk and Ringing Room", "floor": "cathedral", "storey": 3, "lift": 13.4 },
+    { "level": 79, "label": "79", "name": "Belfry", "floor": "cathedral", "storey": 4, "lift": 18.4 },
     { "level": 80, "label": "80", "name": "Penthouse", "floor": "penthouse" },
     { "level": 81, "label": "81", "name": "Penthouse, upstairs", "floor": "penthouse", "storey": 1 }
   ]
