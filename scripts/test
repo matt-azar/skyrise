@@ -10,8 +10,10 @@ work="$(mktemp -d)"
 trap 'rm -rf -- "$work"' EXIT
 
 run_godot() { # NAME ARGS...
+	local on=()
+	[[ "$1" != test_data.* ]] || on=(on_one_core) # These run the generator.
 	mkdir -p "$work/$1"
-	XDG_DATA_HOME="$work/$1" timeout 600 "$godot" --headless --path "$root" res://tests/run.tscn \
+	XDG_DATA_HOME="$work/$1" "${on[@]}" timeout 600 "$godot" --headless --path "$root" res://tests/run.tscn \
 		-- --save-dir="$work/$1/save" "${@:2}" >"$work/$1/log" 2>&1
 }
 
