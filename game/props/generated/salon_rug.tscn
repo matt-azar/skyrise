@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 4afc68d456f6a9eaae1ed8850aa18593 as 2f7355862d96ad8a78eaef118e37ab0f
 
 [ext_resource type="Script" path="res://game/props/penthouse/salon_rug.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 95da643e4b8775c4c2697fb8b3b0ad26 as 6eb4ddc192ce7fcfd482d67797dec97f
 
 [ext_resource type="Script" path="res://game/props/food_court/rocket_ride.gd" id="ext_1"]
 

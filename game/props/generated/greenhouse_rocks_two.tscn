@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 1c050a020ef19fcda69c7edc5ce022dc as fb2d5b9dc79a9c80ccf1fd9561f7f51b
 
 [ext_resource type="Material" path="res://art/materials/greenhouse_moss.tres" id="ext_1"]
 

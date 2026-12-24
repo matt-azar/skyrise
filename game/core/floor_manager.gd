@@ -172,6 +172,13 @@ static func breathe(prop: Node) -> void:
 	_loading._waiting -= 1
 
 
+## Waits until the floor is complete, or a frame if none is being loaded.
+static func completed(prop: Node) -> void:
+	await prop.get_tree().process_frame
+	while _loading != null and _loading.is_ancestor_of(prop):
+		await prop.get_tree().process_frame
+
+
 ## A node and the others under its parent, with those that have not come in yet.
 static func siblings(node: Node) -> Array[Node]:
 	var result := node.get_parent().get_children()

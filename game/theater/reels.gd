@@ -14,7 +14,7 @@ static func can(id: String) -> Node3D:
 		var paper := Blocks.add_mesh(root, "Label", Blocks.box_mesh(Vector3(0.2, 0.001, 0.09), "#d9cfb4 r0.9"), Vector3(0, 0.0452, 0))
 		paper.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 		var label := Label3D.new()
-		label.text = Theater.reel_title(id) if id == Theater.HOUSE_CUT else "%s\n%d" % [Theater.reel_title(id), int(FilmPrint.films()[id].year)]
+		label.text = Theater.reel_title(id) if id in [Theater.HOUSE_CUT, Theater.TRICK] else "%s\n%d" % [Theater.reel_title(id), int(FilmPrint.films()[id].year)]
 		label.font = Lettering.font("typed")
 		label.font_size = 40
 		label.pixel_size = 0.00036

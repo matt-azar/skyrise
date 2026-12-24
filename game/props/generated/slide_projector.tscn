@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c72b296247fb3c1184d18836ccc7ef98 as 783b61d9920b9b278fdb95cd7ef5fdf4
 
 [ext_resource type="Material" path="res://art/materials/plastic_black.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/office_machines/projector.gd" id="ext_2"]

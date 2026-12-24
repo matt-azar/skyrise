@@ -44,9 +44,10 @@ static func watch_hands(node: Node, changed: Callable) -> void:
 		changed.call(null)
 		return
 	var hands := Hands.of(player)
-	hands.child_order_changed.connect(func() -> void:
-		if is_instance_valid(node) and node.is_inside_tree():
-			changed.call(hands.item))
+	var look := func() -> void: changed.call(hands.item)
+	hands.child_order_changed.connect(look)
+	# The hands outlive the floor, so stop calling back once the prop is gone.
+	node.tree_exiting.connect(func() -> void: hands.child_order_changed.disconnect(look), CONNECT_ONE_SHOT)
 	changed.call(hands.item)
 
 
@@ -66,7 +67,7 @@ static func merge(parts: Array) -> ArrayMesh:
 			for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 				arrays[extra] = null
 			var plain := LooseMesh.of(arrays)
-			tools[material].append_from(plain, 0, entry[1])
+			tools[material].append_from(Shapes.loose(plain), 0, entry[1])
 	var merged := ArrayMesh.new()
 	for material: Material in tools:
 		tools[material].commit(merged)

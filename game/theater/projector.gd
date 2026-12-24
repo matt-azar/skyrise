@@ -127,6 +127,8 @@ func _process(delta: float) -> void:
 	_window.emission_energy_multiplier = 5.0 if _theater.lamp_on else 0.0
 	_beam_mesh.visible = glow > 0.004
 	_beam.set_shader_parameter(&"strength", glow)
+	if _beam_mesh.visible:
+		_theater.shade(to_global(LENS))
 	_lamp_arm.rotation.x = lerp_angle(_lamp_arm.rotation.x, 0.6 if _theater.lamp_on else -0.6, 1.0 - exp(-14.0 * delta))
 	_motor_arm.rotation.x = lerp_angle(_motor_arm.rotation.x, 0.6 if _theater.motor_on else -0.6, 1.0 - exp(-14.0 * delta))
 	if not _theater.motor_on:

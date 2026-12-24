@@ -1,0 +1,28 @@
+{
+ "lines": {
+  "backward": {
+   "voice": "af_nicole",
+   "effect": "tape",
+   "speed": 0.85,
+   "text": "There you are. I was in the room the whole time. I kept very still, so I wouldn't spoil it."
+  },
+  "headphones": {
+   "voice": "af_nicole",
+   "effect": "far",
+   "speed": 0.9,
+   "text": "There's nothing on. I just like to know when somebody's listening."
+  },
+  "bell": {
+   "voice": "af_nicole",
+   "effect": "far",
+   "speed": 0.9,
+   "text": "One moment."
+  },
+  "bell_again": {
+   "voice": "af_nicole",
+   "effect": "far",
+   "speed": 0.9,
+   "text": "It has been one moment."
+  }
+ }
+}

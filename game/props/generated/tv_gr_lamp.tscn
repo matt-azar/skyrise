@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from dbfa30bab3b912dfb6f265b9be42b7f7 as e787a1a9c1773627222a2d0d2e6ce419
+
+[ext_resource type="Script" path="res://game/props/tv_studio/green/switch_lamp.gd" id="ext_1"]
+
+[node name="TvGrLamp" type="StaticBody3D" unique_id=62892705]
+script = ExtResource("ext_1")

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 8795c42de968bc731baecf636b55c24f as 8e2e24dab1f2a3c57b93829927d8b778
 
 [ext_resource type="Material" path="res://art/materials/museum_walnut.tres" id="ext_1"]
 

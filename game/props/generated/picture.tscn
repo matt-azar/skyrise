@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from d8c02ffd345195a271f36b3dd9916dc2 as deafb8cf7c0dc2698b5bf25d2429728b
 
 [ext_resource type="Material" path="res://art/materials/book_green.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/book_red.tres" id="ext_2"]

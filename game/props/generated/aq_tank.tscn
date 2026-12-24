@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from e4603eb688068f431e8905eeae4fbbb5 as bfa8bd353d0427ff4c7fe0496e043515
 
 [ext_resource type="Script" path="res://game/props/aquarium/tank.gd" id="ext_1"]
 

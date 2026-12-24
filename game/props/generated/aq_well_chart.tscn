@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b2fe232237e32c6acef0cbbec7d4960d as ae25771f748a2ab1e421ab956c8a7fa8
 
 [ext_resource type="Material" path="res://art/materials/aq_brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/aquarium/well_chart.gd" id="ext_2"]

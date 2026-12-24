@@ -1,0 +1,98 @@
+{
+  "office_memo": {
+    "name": "memo to the relief manager",
+    "style": "typed",
+    "size": [0.21, 0.24],
+    "pages": [[
+      {"title": "To the relief manager"},
+      {"line": true},
+      {"text": "The safe is behind the picture. Its dial has sixty marks, like a clock."},
+      {"text": "LEFT to the row. Row A is 1.\nRIGHT to the seat.\nLEFT to the minute the last show begins."},
+      {"text": "Rest on each one until it clunks."},
+      {"hand": "You will know which seat. It is the only one we sell.", "points": 40},
+      {"small": "O. Vane, Manager"}
+    ]]
+  },
+  "show_times": {
+    "name": "show times",
+    "style": "deco",
+    "paper": "e6d8b4",
+    "ink": "34090e",
+    "accent": "7a1a18",
+    "size": [0.3, 0.4],
+    "pages": [[
+      {"title": "The Halcyon", "center": true, "points": 84},
+      {"text": "Every night of the year", "center": true},
+      {"line": true},
+      {"gap": 24},
+      {"columns": [["Matinee", "2:15"], ["Early show", "5:30"], ["Evening show", "8:10"], ["Last show", "11:40"]], "points": 50},
+      {"gap": 24},
+      {"line": true},
+      {"text": "The last show has never been canceled.", "center": true},
+      {"small": "Doors close when everyone is seated.", "center": true}
+    ]]
+  },
+  "safe_letter": {
+    "name": "letter",
+    "style": "letter",
+    "size": [0.17, 0.22],
+    "pages": [
+      [
+        {"small": "October 9, 1927"},
+        {"text": "To whoever has the office after me,"},
+        {"text": "We built the Halcyon for a full house. On opening night we sold one ticket. I walked down with my flashlight to say we would refund it."},
+        {"text": "The seat was down. Nobody was in it. I waited until the picture ended, and it went up by itself."}
+      ],
+      [
+        {"text": "Every night since has been the same. I tried once not to open. The phone from the balcony rang until I did."},
+        {"text": "So sell the ticket. Run the last show. Leave the cushion alone."},
+        {"text": "It is a good job. You are never the only one here."},
+        {"hand": "Oswin Vane"}
+      ]
+    ]
+  },
+  "first_program": {
+    "name": "program",
+    "style": "deco",
+    "paper": "34090e",
+    "size": [0.16, 0.22],
+    "pages": [
+      [
+        {"gap": 90},
+        {"title": "The Halcyon", "center": true, "points": 96},
+        {"line": true},
+        {"text": "Opening Night", "center": true, "points": 52},
+        {"text": "Saturday, October 8, 1927", "center": true},
+        {"gap": 40},
+        {"text": "One hundred forty-four seats on the main floor. One hundred forty-four good ones.", "center": true},
+        {"gap": 80},
+        {"small": "This program was printed for Row F, Seat 9.", "center": true}
+      ],
+      [
+        {"title": "Tonight", "center": true},
+        {"line": true},
+        {"text": "1.  The Skyscrapers of New York"},
+        {"text": "2.  Interior New York Subway"},
+        {"text": "3.  The Haunted House"},
+        {"text": "INTERMISSION", "center": true},
+        {"text": "4.  A picture of the audience, taken this evening"},
+        {"gap": 24},
+        {"small": "The last reel carries no label. Please do not look for yourself in it."}
+      ]
+    ]
+  },
+  "usher_rules": {
+    "name": "rules for ushers",
+    "style": "typed",
+    "size": [0.19, 0.25],
+    "pages": [[
+      {"title": "Rules for ushers"},
+      {"line": true},
+      {"text": "1.  Point the light at the floor, never at faces."},
+      {"text": "2.  Walk ahead of the guest. Do not turn around."},
+      {"text": "3.  Row F is shown to its seat last."},
+      {"text": "4.  Count the house. If you count more than you seated, count again."},
+      {"hand": "Put the flashlight back!", "points": 46}
+    ]]
+  }
+}

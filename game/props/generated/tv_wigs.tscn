@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a17afc56daea5e4c4b0144cf64470220 as b9c2fcd5be7a2611efed470581838f47
+
+[ext_resource type="Script" path="res://game/props/tv_studio/dressing/wig_stands.gd" id="ext_1"]
+
+[node name="TvWigs" type="StaticBody3D" unique_id=1915414136]
+script = ExtResource("ext_1")

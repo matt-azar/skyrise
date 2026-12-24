@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 0260bd102892753c35ac4d261d57aaee as 6e42534589c4d74a21190c070d24c10b
 
 [ext_resource type="Script" path="res://game/props/penthouse/library_ladder.gd" id="ext_1"]
 

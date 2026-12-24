@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 2016d1dbfec495ec5493c9d6a822d912 as 43985d63aee1d5c1d8a30ec4b6a6c422
 
 [ext_resource type="Script" path="res://game/props/museum/office/ladder.gd" id="ext_1"]
 

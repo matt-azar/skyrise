@@ -1,0 +1,697 @@
+{
+ "drawer_a": {
+  "name": "card, A to B",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "title": "APPLAUSE",
+     "points": 38
+    },
+    {
+     "small": "SFX 0112   1 disc, 12 inch"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Polite, 40 seconds. Polite, 3 minutes. Sincere, 4 seconds."
+    },
+    {
+     "text": "See also: RAIN."
+    }
+   ],
+   [
+    {
+     "title": "BIRDS",
+     "points": 38
+    },
+    {
+     "small": "SFX 0140   See: KELP, ARTHUR"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Not birds."
+    }
+   ],
+   [
+    {
+     "title": "BLUE HOUR, STANDING",
+     "points": 38
+    },
+    {
+     "small": "LL 1001   Pryor, Ansel"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Station copy. Do not refile. It is already playing."
+    }
+   ]
+  ]
+ },
+ "drawer_c": {
+  "name": "card, C to D",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "title": "CLAPPING, ONE PERSON",
+     "points": 38
+    },
+    {
+     "small": "SFX 0113"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Recorded in this building. Floor not noted."
+    }
+   ],
+   [
+    {
+     "title": "DEAD AIR",
+     "points": 38
+    },
+    {
+     "small": "No call number"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "See: SILENCE. See: MARROW, DEL. See: whoever is nearest the microphone."
+    }
+   ],
+   [
+    {
+     "title": "DOORS",
+     "points": 38
+    },
+    {
+     "small": "SFX 0201 to 0288"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Closing: 87 discs. Opening: 1 disc, on loan."
+    }
+   ]
+  ]
+ },
+ "drawer_e": {
+  "name": "card, E to F",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "title": "ELEVATOR MUSIC",
+     "points": 38
+    },
+    {
+     "small": "See: ELEVATORS, MUSIC FOR"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The elevators here do not have music. If you heard some, please fill out a card."
+    }
+   ],
+   [
+    {
+     "title": "FOOTSTEPS, UPSTAIRS",
+     "points": 38
+    },
+    {
+     "small": "SFX 0310   1 disc"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "We are aware of what is upstairs. It is not in the catalog."
+    }
+   ]
+  ]
+ },
+ "drawer_g": {
+  "name": "card, G to H",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "title": "GAP",
+     "points": 38
+    },
+    {
+     "small": "Shelf 4, row 4"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "One record wide. Dusted Fridays. Do not close it up."
+    }
+   ],
+   [
+    {
+     "title": "HOLD MUSIC",
+     "points": 38
+    },
+    {
+     "small": "SO 0600   30 discs"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Lent to the switchboard. Line 4 says it has not finished listening."
+    }
+   ]
+  ]
+ },
+ "drawer_i": {
+  "name": "card, I",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "title": "ICE",
+     "points": 38
+    },
+    {
+     "small": "SFX 0355"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Cracking. Not cracking (side two)."
+    }
+   ],
+   [
+    {
+     "title": "INTERMISSION",
+     "points": 38
+    },
+    {
+     "small": "See: DEAD AIR"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Fifteen minutes. Allow fifteen minutes."
+    }
+   ],
+   [
+    {
+     "title": "IVY",
+     "points": 38
+    },
+    {
+     "small": "1 disc, 12 inch   Shelf 4, row 4"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Recorded: not yet. Length: until morning. Players: to be announced; one is reading this."
+    },
+    {
+     "text": "Hold for pickup."
+    }
+   ]
+  ]
+ },
+ "drawer_j": {
+  "name": "card, J to K",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "title": "JINGLES",
+     "points": 38
+    },
+    {
+     "small": "SO 0777"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "\"Halflight, Halflight, just past the end.\" 41 versions. The singer on number 41 was not hired."
+    }
+   ],
+   [
+    {
+     "title": "KELP, ARTHUR",
+     "points": 38
+    },
+    {
+     "small": "M 2204"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Moth Lagoon. For insects, ask at the desk."
+    }
+   ]
+  ]
+ },
+ "drawer_l": {
+  "name": "card, L",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "title": "LAUGHTER",
+     "points": 38
+    },
+    {
+     "small": "SFX 0402   4 discs"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Audience of 200. Audience of 12. Audience of 1. Audience of 0."
+    }
+   ],
+   [
+    {
+     "title": "LIBRARIAN",
+     "points": 38
+    },
+    {
+     "small": "No call number"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Out. Back soon. This card is from 1974."
+    }
+   ]
+  ]
+ },
+ "drawer_m": {
+  "name": "card, M",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "title": "MARROW, DEL",
+     "points": 38
+    },
+    {
+     "small": "Overnight host   See: OVERDUE"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Has 6 records out. Says they are \"on the desk.\" We have looked on the desk."
+    }
+   ],
+   [
+    {
+     "title": "MISFILED",
+     "points": 38
+    },
+    {
+     "small": "See: elsewhere"
+    },
+    {
+     "line": true
+    }
+   ]
+  ]
+ },
+ "drawer_n": {
+  "name": "card, N to P",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "title": "NOTE, ONE",
+     "points": 38
+    },
+    {
+     "small": "SO 1979   See: RAIN"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "It is an A. We asked everybody."
+    }
+   ],
+   [
+    {
+     "title": "PARTY, NEXT DOOR",
+     "points": 38
+    },
+    {
+     "small": "SFX 0519"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Muffled. Do not play after ten. Do not knock. There is no next door."
+    }
+   ]
+  ]
+ },
+ "drawer_q": {
+  "name": "card, Q to R",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "title": "QUIET",
+     "points": 38
+    },
+    {
+     "small": "See: SHELF. See: DESK."
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Please."
+    }
+   ],
+   [
+    {
+     "title": "RAIN",
+     "points": 38
+    },
+    {
+     "small": "SFX 0600 to 0641"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Roof, street, umbrella, hat. See also: APPLAUSE. It is the same recording."
+    }
+   ]
+  ]
+ },
+ "drawer_s": {
+  "name": "card, S to T",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "title": "SILENCE",
+     "points": 38
+    },
+    {
+     "small": "SO 1204   3 discs"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Room, 4 A.M. Room, noon. Room, occupied."
+    }
+   ],
+   [
+    {
+     "title": "SPUN BACKWARD, RECORDS THAT SHOULD NOT BE",
+     "points": 38
+    },
+    {
+     "small": "1 disc"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "All records may be spun backward except the one with nobody on it."
+    }
+   ],
+   [
+    {
+     "title": "TELEPHONES",
+     "points": 38
+    },
+    {
+     "small": "SFX 0700"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Ringing. For answering, see the control room."
+    }
+   ]
+  ]
+ },
+ "drawer_v": {
+  "name": "card, U to Z",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "title": "VOICES, UNIDENTIFIED",
+     "points": 38
+    },
+    {
+     "small": "1 drawer"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Moved to the I drawer at her request."
+    }
+   ],
+   [
+    {
+     "title": "WALTZES",
+     "points": 38
+    },
+    {
+     "small": "LL 1003 and others"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "For two. For one: see COAT CHECK."
+    }
+   ],
+   [
+    {
+     "title": "ZITHER",
+     "points": 38
+    },
+    {
+     "small": "None"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "We are as surprised as you are."
+    }
+   ]
+  ]
+ },
+ "overdue": {
+  "name": "overdue list",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "Overdue"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Marrow, D.",
+       "6 records"
+      ],
+      [
+       "Newsroom",
+       "1 record (weather)"
+      ],
+      [
+       "Drama",
+       "SFX: DOOR, OPENING"
+      ],
+      [
+       "Line 4",
+       "Hold Music, disc 4"
+      ],
+      [
+       "Ivy",
+       "-"
+      ]
+     ]
+    },
+    {
+     "gap": 12
+    },
+    {
+     "text": "Fines are five cents a night. Mr. Marrow owes $109.50 and one coffee."
+    },
+    {
+     "hand": "Ivy brings them back before she takes them. How do I file that?"
+    }
+   ]
+  ]
+ },
+ "rules": {
+  "name": "library rules",
+  "style": "plain",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "accent": "b8532a",
+  "pages": [
+   [
+    {
+     "title": "Record Library"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Playing copies are in the bins. Take one at a time."
+    },
+    {
+     "text": "Tall shelves are reference only. You may look."
+    },
+    {
+     "text": "Put records back in the slot at the desk. Or don't. They come back."
+    },
+    {
+     "text": "Hold discs by the edge."
+    },
+    {
+     "text": "One person on the ladder. If there are two, get off."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "small": "Halflight 108.3"
+    }
+   ]
+  ]
+ },
+ "listening": {
+  "name": "listening log",
+  "style": "note",
+  "paper": "efe3c6",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "Listening Log"
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Mon  Coat Check Waltz. Cried a bit."
+    },
+    {
+     "hand": "Tue  Test record. Band 4 WAS behind me."
+    },
+    {
+     "hand": "Wed  Coat Check Waltz."
+    },
+    {
+     "hand": "Thu  Room, 4 A.M. Who sat down?"
+    }
+   ],
+   [
+    {
+     "hand": "Fri  Same record. I turned it back with my finger. Don't."
+    },
+    {
+     "hand": "Sat  Chair on the left was warm."
+    },
+    {
+     "gap": 60
+    },
+    {
+     "hand": "Sun  You don't have to write it down.   - I.",
+     "color": "7a2a22"
+    }
+   ]
+  ]
+ }
+}

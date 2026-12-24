@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 687d7e95327929f3a61d164acbddb5e1 as c44bcac7b394cef69c9c79fef8c2b7a5
 
 [ext_resource type="PackedScene" path="res://art/models/mantel_clock_01/mantel_clock_01.gltf" id="ext_1"]
 

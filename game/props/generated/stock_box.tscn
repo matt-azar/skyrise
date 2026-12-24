@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from f159b3e39370eb7d659a5654cc3748ad as 6140fec01fa78a81705e03f465248800
 
 [ext_resource type="Script" path="res://game/props/lobby/stock_box.gd" id="ext_1"]
 

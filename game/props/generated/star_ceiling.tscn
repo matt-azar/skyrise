@@ -1,0 +1,18 @@
+[gd_scene format=3]
+; built from dc49b76f739d54d3b750271253a296e5 as 3af92421d2992dd1e5f283dbcdfb1b76
+
+[ext_resource type="Material" path="res://art/materials/walnut.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/theater/star_ceiling.gd" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(123, 126)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(11.799999, 0.12, 0.19999999)
+
+[node name="StarCeiling" type="StaticBody3D" unique_id=1482755849]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, -11.6)
+mesh = SubResource("box_1")

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 8e509eb44a205ddcc0cfadb98e9626e2 as 2b2e03d206b5a7a9d153de9825939578
 
 [ext_resource type="Script" path="res://game/props/hotel/kitchen_silver.gd" id="ext_1"]
 

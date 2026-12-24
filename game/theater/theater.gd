@@ -16,11 +16,13 @@ const BURN_AFTER := 3.5 # Seconds a still frame lasts in front of the lamp.
 const ONLY_ON_FILM := 6 # Render layer for what the camera saw and you do not.
 const HOUSE_CUT := "house_cut"
 const UNLABELED := "unlabeled"
+const TRICK := "trick_film"
 ## What the piano plays along with each film. The unlabeled one runs in silence.
 const MUSIC: Dictionary[String, String] = {
 	"skyscrapers": "entertainer", "subway": "daisy_bell", "haunted_house": "mountain_king",
-	"moon": "prelude_in_c", "manhatta": "gymnopedie_1", "usher": "moonlight", "house_cut": "fur_elise",
+	"moon": "prelude_in_c", "manhatta": "gymnopedie_1", "usher": "moonlight", "house_cut": "fur_elise", "trick_film": "mountain_king",
 }
+const SCONCES: Array[Vector2] = [Vector2(5.2, 3.9), Vector2(9.8, 3.9), Vector2(14.4, 3.9), Vector2(19.0, 3.9), Vector2(18.6, 6.9)] # The last is over the balcony.
 const HOUSE_LIGHTS: Array[float] = [1.0, 0.35, 0.0]
 
 ## The reel on the projector, or "" for none.
@@ -70,6 +72,8 @@ static func reel_title(id: String) -> String:
 			return "House Cut"
 		UNLABELED:
 			return "No label"
+		TRICK:
+			return "Trick Film"
 	return FilmPrint.films()[id].title
 
 
@@ -187,8 +191,8 @@ func _build_house_lights() -> void:
 	_shade.emission_enabled = true
 	_shade.emission = Color(1.0, 0.72, 0.4)
 	for side: float in [-1.0, 1.0]:
-		for i: int in 4:
-			var at := Vector3(side * 5.86, 3.9, 5.2 + i * 4.6)
+		for place: Vector2 in SCONCES:
+			var at := Vector3(side * 5.86, place.y, place.x)
 			var sconce := pivot(at)
 			sconce.rotation.y = -side * PI / 2.0
 			box(Vector3(0.24, 0.7, 0.03), Vector3(0, 0, 0.015), "brass", sconce)
@@ -304,6 +308,8 @@ func _on_film_ended() -> void:
 func _update_print() -> void:
 	film.card = ""
 	film.live = null
+	film.live_seconds = 0.0
+	film.live_show = Callable()
 	film.running = false
 	_take = []
 	if _camera != null:
@@ -318,6 +324,14 @@ func _update_print() -> void:
 			film.load_clips([])
 			_build_camera()
 			film.live = _camera.get_texture()
+		TRICK:
+			film.load_clips([])
+			var trick := TrickFilm.of(self)
+			if trick != null and trick.has_film():
+				film.card = "The Halcyon\npresents"
+				film.live = trick.texture()
+				film.live_seconds = trick.seconds()
+				film.live_show = trick.show_at
 		HOUSE_CUT:
 			var cut: Array[Dictionary] = []
 			cut.assign(CuttingBench.saved_cut())
@@ -382,7 +396,7 @@ func _process(delta: float) -> void:
 	_apply_curtains(delta)
 	_light = lerpf(_light, (film.light() if threaded and not finished else 1.0) if lamp_on else 0.0, 1.0 - exp(-9.0 * delta))
 	_picture.visible = _light > 0.004
-	_screen.set_shader_parameter(&"lamp", clampf(_light * 6.0, 0.0, 1.0) if lamp_on else _light)
+	_screen.set_shader_parameter(&"lamp", clampf(_light * 9.0, 0.0, 1.0) if lamp_on else _light)
 	_screen.set_shader_parameter(&"running", 1.0 if film.running else 0.0)
 	_screen.set_shader_parameter(&"blur", pow(absf(focus - 0.42) * 2.0, 1.3))
 	_screen.set_shader_parameter(&"burn", burn)
@@ -467,3 +481,28 @@ func restore(state: Dictionary) -> void:
 	film.running = motor_on and threaded and not finished
 	_seek_take()
 	changed.emit()
+
+
+## The house lights now, from 0 to 1.
+func house_level() -> float:
+	return _house_level
+
+
+## Anyone standing in the beam throws a shadow on the picture.
+func shade(lens: Vector3) -> void:
+	var shaded := 0.0
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player != null:
+		var from := to_local(lens)
+		var feet := to_local(player.global_position)
+		var head := feet + Vector3.UP * clampf(to_local(player.camera.global_position).y - feet.y + 0.13, 0.6, 1.9)
+		var near := from.z - head.z
+		if near > 0.3 and head.z > 0.5:
+			var grown := (from.z - 0.1) / near
+			var top := from + (head - from) * grown
+			var low := from + (feet - from) * grown
+			var place := Vector4(top.x / WIDE + 0.5, 0.5 - (top.y - MIDDLE) / TALL, 0.5 - (low.y - MIDDLE) / TALL, 0.22 * grown / TALL)
+			if absf(place.x - 0.5) < 0.5 + place.w and place.y < 1.0:
+				_screen.set_shader_parameter(&"shade", place)
+				shaded = 1.0
+	_screen.set_shader_parameter(&"shaded", shaded)

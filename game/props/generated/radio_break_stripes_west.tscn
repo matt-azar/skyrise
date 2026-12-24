@@ -1,0 +1,75 @@
+[gd_scene format=4]
+; built from bd61119ce40bded645a1e55840a20fa2 as 6b0f697039bbdd0672ac8cd47fca6e9f
+
+[sub_resource type="StandardMaterial3D" id="paint_182531277a"]
+resource_name = "#1f4a4c r0.7"
+albedo_color = Color(0.12156863, 0.2901961, 0.29803923, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="paint_c6ca2d2142"]
+resource_name = "#e0a93a r0.7"
+albedo_color = Color(0.8784314, 0.6627451, 0.22745098, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="paint_15f0eabe87"]
+resource_name = "#c8743c r0.7"
+albedo_color = Color(0.78431374, 0.45490196, 0.23529412, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="paint_e63422ee1c"]
+resource_name = "#8a3a20 r0.7"
+albedo_color = Color(0.5411765, 0.22745098, 0.1254902, 1)
+roughness = 0.7
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(98, 118)
+_surfaces = [{
+"aabb": AABB(-2.8, 1.02, -0.006, 5.6, 0.13000011, 0.012),
+"attribute_data": PackedByteArray("L6cgP07qfj8vpyA/ETQcPYOXEz9O6n4/g5cTPxE0HD1OwQs/89iKO07BCz+/PHY/RGP9PvPYijtEY/0+vzx2P6Kxfj8RNBw95hR8PxE0HD2isX4/oeGkPeYUfD+h4aQ95hR8Pz22oj6isX4/PbaiPuYUfD9XBI0+orF+P1cEjT6yPnQ/vzx2P7I+dD/z2Io79qFxP788dj/2oXE/89iKO8HLaT9O6n4/wctpPxE0HD0FL2c/Tup+PwUvZz8RNBw9"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": SubResource("paint_182531277a"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("MzMzwDQzkz+mm8Q7MzMzQDQzkz+mm8Q7MzMzwFyPgj+mm8Q7MzMzQFyPgj+mm8Q7MzMzQDQzkz+mm8S7MzMzwDQzkz+mm8S7MzMzQFyPgj+mm8S7MzMzwFyPgj+mm8S7MzMzQDQzkz+mm8Q7MzMzQDQzkz+mm8S7MzMzQFyPgj+mm8Q7MzMzQFyPgj+mm8S7MzMzwDQzkz+mm8S7MzMzwDQzkz+mm8Q7MzMzwFyPgj+mm8S7MzMzwFyPgj+mm8Q7MzMzQDQzkz+mm8Q7MzMzwDQzkz+mm8Q7MzMzQDQzkz+mm8S7MzMzwDQzkz+mm8S7MzMzwFyPgj+mm8Q7MzMzQFyPgj+mm8Q7MzMzwFyPgj+mm8S7MzMzQFyPgj+mm8S7/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}, {
+"aabb": AABB(-2.8, 1.1499999, -0.006, 5.6, 0.13000011, 0.012),
+"attribute_data": PackedByteArray("27btPr88dj/btu0+89iKO4OX0z6/PHY/g5fTPvPYijsa68M+89iKOxrrwz6/PHY/wcupPvPYijvBy6k+vzx2Pz80Vj5O6n4/PzRWPuq+fD94OYU+Tup+P3g5hT7qvnw/+9DYPuq+fD/70Ng+Tup+P6Kxvj7qvnw/orG+Pk7qfj/RWF8/Tup+P9FYXz8RNBw9FbxcP07qfj8VvFw/ETQcPeHlVD+/PHY/4eVUP/PYijslSVI/vzx2PyVJUj/z2Io7"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": SubResource("paint_c6ca2d2142"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("MzMzwArXoz+mm8Q7MzMzQArXoz+mm8Q7MzMzwDIzkz+mm8Q7MzMzQDIzkz+mm8Q7MzMzQArXoz+mm8S7MzMzwArXoz+mm8S7MzMzQDIzkz+mm8S7MzMzwDIzkz+mm8S7MzMzQArXoz+mm8Q7MzMzQArXoz+mm8S7MzMzQDIzkz+mm8Q7MzMzQDIzkz+mm8S7MzMzwArXoz+mm8S7MzMzwArXoz+mm8Q7MzMzwDIzkz+mm8S7MzMzwDIzkz+mm8Q7MzMzQArXoz+mm8Q7MzMzwArXoz+mm8Q7MzMzQArXoz+mm8S7MzMzwArXoz+mm8S7MzMzwDIzkz+mm8Q7MzMzQDIzkz+mm8Q7MzMzwDIzkz+mm8S7MzMzQDIzkz+mm8S7/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}, {
+"aabb": AABB(-2.8, 1.28, -0.006, 5.6, 0.13000011, 0.012),
+"attribute_data": PackedByteArray("WR+aPr88dj9ZH5o+89iKOwAAgD6/PHY/AACAPvPYijsvp2A+89iKOy+nYD6/PHY/fWgsPvPYijt9aCw+vzx2P0Rj/T5O6n4/RGP9Puq+fD9OwQs/Tup+P07BCz/qvnw/HxorP/PYijsfGis/bEVQPHMKHj/z2Io7cwoeP2xFUDwAAEA/vzx2PwAAQD/z2Io7RGM9P788dj9EYz0/89iKO/BySj9O6n4/8HJKPxE0HD001kc/Tup+PzTWRz8RNBw9"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": SubResource("paint_15f0eabe87"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("MzMzwOJ6tD+mm8Q7MzMzQOJ6tD+mm8Q7MzMzwArXoz+mm8Q7MzMzQArXoz+mm8Q7MzMzQOJ6tD+mm8S7MzMzwOJ6tD+mm8S7MzMzQArXoz+mm8S7MzMzwArXoz+mm8S7MzMzQOJ6tD+mm8Q7MzMzQOJ6tD+mm8S7MzMzQArXoz+mm8Q7MzMzQArXoz+mm8S7MzMzwOJ6tD+mm8S7MzMzwOJ6tD+mm8Q7MzMzwArXoz+mm8S7MzMzwArXoz+mm8Q7MzMzQOJ6tD+mm8Q7MzMzwOJ6tD+mm8Q7MzMzQOJ6tD+mm8S7MzMzwOJ6tD+mm8S7MzMzwArXoz+mm8Q7MzMzQArXoz+mm8Q7MzMzwArXoz+mm8S7MzMzQArXoz+mm8S7/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}, {
+"aabb": AABB(-2.8, 1.4099998, -0.006, 5.6, 0.13000011, 0.012),
+"attribute_data": PackedByteArray("rA8NPr88dj+sDw0+89iKO/ahsT2/PHY/9qGxPfPYijun4GU989iKO6fgZT2/PHY/BS+nO/PYijsFL6c7vzx2P+HllD5O6n4/4eWUPuq+fD85Ba8+Tup+PzkFrz7qvnw/rA8NPuq+fD+sDw0+Tup+P/ahsT3qvnw/9qGxPU7qfj8QjTU/Tup+PxCNNT8RNBw9VPAyP07qfj9U8DI/ETQcPR8aKz9O6n4/HxorPxE0HD1jfSg/Tup+P2N9KD8RNBw9"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": SubResource("paint_e63422ee1c"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("MzMzwLgexT+mm8Q7MzMzQLgexT+mm8Q7MzMzwOB6tD+mm8Q7MzMzQOB6tD+mm8Q7MzMzQLgexT+mm8S7MzMzwLgexT+mm8S7MzMzQOB6tD+mm8S7MzMzwOB6tD+mm8S7MzMzQLgexT+mm8Q7MzMzQLgexT+mm8S7MzMzQOB6tD+mm8Q7MzMzQOB6tD+mm8S7MzMzwLgexT+mm8S7MzMzwLgexT+mm8Q7MzMzwOB6tD+mm8S7MzMzwOB6tD+mm8Q7MzMzQLgexT+mm8Q7MzMzwLgexT+mm8Q7MzMzQLgexT+mm8S7MzMzwLgexT+mm8S7MzMzwOB6tD+mm8Q7MzMzQOB6tD+mm8Q7MzMzwOB6tD+mm8S7MzMzQOB6tD+mm8S7/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}]
+
+[node name="RadioBreakStripesWest" type="StaticBody3D" unique_id=1422826805]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")

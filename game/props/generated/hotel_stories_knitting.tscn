@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 0de0c9e0da55aaa4860d475e245639d9 as 7d72df65321b7e3e74b2320e83d7ecec
 
 [ext_resource type="Script" path="res://game/props/hotel/knitting.gd" id="ext_1"]
 

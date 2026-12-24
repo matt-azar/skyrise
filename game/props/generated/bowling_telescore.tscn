@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 70af3675d139b8ac8623b7dc67ea5ed3 as 69c3703cee8ae420f6df42fef9342a2c
 
 [ext_resource type="Material" path="res://art/materials/bowling_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/bowling/lane_telescore.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 17c7d40332a8dd674c1e0ae1365f898e as 548b6f8519105fda72a06720cefa30ec
 
 [ext_resource type="Script" path="res://game/props/hotel/laundry_press.gd" id="ext_1"]
 

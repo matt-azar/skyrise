@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 7d65f489d25348d74303f4f3ea53e335 as 32c0308445115d08b0e04ce48ff71a80
 
 [ext_resource type="Material" path="res://art/materials/greenhouse_copper.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/greenhouse_iron.tres" id="ext_2"]

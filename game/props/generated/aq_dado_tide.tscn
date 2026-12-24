@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 6a2c5e7cfc1a1e230d380ef9afcd7e2c as 21bddf1d55a870f75a0ef34fbbd28cb8
 
 [ext_resource type="Material" path="res://art/materials/aq_brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/aq_tile_black.tres" id="ext_2"]
