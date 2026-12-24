@@ -161,8 +161,7 @@ func _sweep(rim: Array[Vector2], outline: Array[Vector2], material: String) -> A
 	for i: int in count:
 		var next := (i + 1) % count
 		for j: int in outline.size() - 1:
-			var slope := (outline[j + 1] - outline[j]).orthogonal() * -1.0 # Outward and up from the outline.
-			slope = slope.normalized() if slope.y > 0.0 or outline[j + 1].y < outline[j].y else -slope.normalized()
+			var slope := -(outline[j + 1] - outline[j]).orthogonal().normalized() # Up from the outline.
 			var corners: Array[Vector3] = []
 			var normals: Array[Vector3] = []
 			for step: Array in [[i, j], [next, j], [next, j + 1], [i, j + 1]]:
@@ -171,7 +170,7 @@ func _sweep(rim: Array[Vector2], outline: Array[Vector2], material: String) -> A
 				var way := rim[int(step[0]) * 2 + 1] if smooth else (rim[i * 2 + 1] + rim[next * 2 + 1]).normalized()
 				corners.append(Vector3(flat.x, flat.y, point.y))
 				normals.append(Vector3(way.x * slope.x, way.y * slope.x, slope.y).normalized())
-			for at: int in [0, 2, 1, 0, 3, 2]:
+			for at: int in [0, 1, 2, 0, 2, 3]:
 				tool.set_normal(normals[at])
 				tool.set_uv(Vector2(corners[at].x + corners[at].y, outline[j].x))
 				tool.add_vertex(corners[at])

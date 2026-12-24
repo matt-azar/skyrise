@@ -47,6 +47,7 @@ var _house: HauntedHouse
 var _wait: Timer
 var _airs: Dictionary[String, AudioStreamPlayer] = {}
 var _doorways: Array[Vector3] = [] # In the floor's space.
+var _outward: Array[Vector3] = [] # Square to the wall of each doorway.
 var _doors: Array[Door] = []
 
 
@@ -68,7 +69,7 @@ func _ready() -> void:
 	_wait.one_shot = true
 	_wait.timeout.connect(_on_wait_over)
 	add_child(_wait)
-	_wait.start(randf_range(SHORTEST, LONGEST))
+	_wait.start(randf_range(SHORTEST, LONGEST) + SHORTEST) # Let them take their coat off.
 
 
 func _process(delta: float) -> void:
@@ -406,6 +407,7 @@ func _find_doorways() -> void:
 				continue
 			var at := from + way * float(opening.at)
 			_doorways.append(Vector3(at.x, Building.lift("haunted_house", wall.get("storey", 0)), at.y))
+			_outward.append(Vector3(-way.y, 0, way.x))
 	for door: Node in get_parent().find_children("*", "Door", true, false):
 		_doors.append(door as Door)
 
@@ -414,12 +416,13 @@ func _find_doorways() -> void:
 func _far_doorway() -> Vector3:
 	var good: Array[Vector3] = []
 	var eye := _house.player().camera.global_position
-	for doorway: Vector3 in _doorways:
-		var at := to_global(doorway)
+	for i: int in _doorways.size():
+		var at := to_global(_doorways[i])
 		var away := (_player_at() - at) * Vector3(1, 0, 1)
 		if away.length() < 6.0 or away.length() > 16.0 or absf(at.y - _player_at().y) > 1.0:
 			continue
-		at += away.normalized() * 0.5 # In front of it, if it is shut.
+		var out := global_basis * _outward[i]
+		at += out * (0.5 if out.dot(away) > 0.0 else -0.5) # On the player's side of it, clear of the frame.
 		var query := PhysicsRayQueryParameters3D.create(eye, at + EYES * 0.85, 1)
 		if _house.is_watched(at + EYES * 0.85) and get_world_3d().direct_space_state.intersect_ray(query).is_empty():
 			good.append(at)

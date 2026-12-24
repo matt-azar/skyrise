@@ -90,6 +90,9 @@ func test_haunted_house_hauntings() -> void:
 					ran += 1
 			await get_tree().create_timer(0.4).timeout
 	check(ran > 60, "only %d hauntings found a place" % ran)
+	game.player.place(_floor().to_global(Vector3(14, 8.03, -6.2)), PI / 2.0, 0.0) # Every door is in a side wall.
+	await physics_frames(3)
+	check(director.play("figure"), "no figure in the upstairs corridor")
 	for id: String in director.events:
 		director.lately.clear()
 		var event := director.events[id]

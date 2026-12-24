@@ -73,7 +73,7 @@ func begin() -> void:
 	_music.volume_db = -3.0
 	_music.attenuation_filter_cutoff_hz = 3500.0
 	add_child(_music)
-	Captions.say(self, "Somewhere in the hall, a small band begins to tune." if not _house.player_place() in ["hall", "gallery"] else "They have come down for the last time.", 4.0)
+	Captions.say(self, "Somewhere in the hall, a small band begins to tune." if not _house.player_place() in ["hall", "gallery"] else "They have all come down.", 4.0)
 	set_process(true)
 
 

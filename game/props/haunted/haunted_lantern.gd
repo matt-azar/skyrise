@@ -50,7 +50,7 @@ func _enter_tree() -> void:
 func turn(spirit: bool, heard := true) -> void:
 	is_spirit = spirit
 	var color := SPIRIT if spirit else PLAIN
-	_glass.material_override = Blocks.paint("#%s r0.15 g%s a0.42" % [color.to_html(false), "1.5" if spirit else "0.9"])
+	_glass.material_override = Blocks.paint("#%s r0.15 g%s a0.3" % [color.to_html(false), "1.1" if spirit else "0.6"])
 	_halo.material_override = _glow(spirit)
 	_halo.scale = Vector3.ONE * (1.5 if spirit else 1.0)
 	_flame.cold = spirit
@@ -93,7 +93,7 @@ func _build() -> void:
 	for i: int in 3:
 		Blocks.add_mesh(self, "Toe%d" % i, Shapes.sphere(Vector3.ONE * 0.016, Blocks.material(brass), 10), Vector3(0.05, 0.006, 0).rotated(Vector3.UP, TAU * i / 3.0))
 	_glass = Blocks.add_mesh(self, "Glass", Blocks.cylinder_mesh(Vector3(0.082, 0.108, 0.082), "#ffffff"), Vector3(0, 0.105, 0))
-	_flame = HauntedFlame.add_to(self, Vector3(0, 0.074, 0), 1.0)
+	_flame = HauntedFlame.add_to(self, Vector3(0, 0.074, 0), 1.5)
 	turned.call("Wick", [Vector2(0, 0), Vector2(0.018, 0), Vector2(0.016, 0.012), Vector2(0.006, 0.02), Vector2(0.004, 0.026), Vector2(0, 0.026)] as Array[Vector2], Vector3(0, 0.05, 0), brass)
 	# Plates which turn between the bars.
 	_shutter = Node3D.new()
@@ -104,7 +104,7 @@ func _build() -> void:
 		var bar := Blocks.add_mesh(self, "Bar%d" % i, Blocks.box_mesh(Vector3(0.006, 0.12, 0.006), brass), Vector3(sin(way), 0, cos(way)) * 0.05 + Vector3(0, 0.107, 0))
 		bar.rotation.y = way
 		if i % 2 == 0:
-			var plate := Blocks.add_mesh(_shutter, "Plate%d" % i, Blocks.box_mesh(Vector3(0.026, 0.108, 0.0015), iron), Vector3(sin(way), 0, cos(way)) * 0.0445 + Vector3(0, 0.105, 0))
+			var plate := Blocks.add_mesh(_shutter, "Plate%d" % i, Blocks.box_mesh(Vector3(0.017, 0.108, 0.0015), iron), Vector3(sin(way), 0, cos(way)) * 0.0445 + Vector3(0, 0.105, 0))
 			plate.rotation.y = way
 	for y: float in [0.052, 0.158]:
 		turned.call("Hoop%d" % roundi(y * 1000), [Vector2(0.047, 0), Vector2(0.055, 0), Vector2(0.055, 0.007), Vector2(0.047, 0.007)] as Array[Vector2], Vector3(0, y, 0), brass)
@@ -123,7 +123,7 @@ func _build() -> void:
 	_halo = MeshInstance3D.new()
 	_halo.name = "Halo"
 	var sheet := QuadMesh.new()
-	sheet.size = Vector2.ONE * 0.34
+	sheet.size = Vector2.ONE * 0.42
 	_halo.mesh = sheet
 	_halo.position.y = 0.105
 	_halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -142,7 +142,7 @@ static func _glow(spirit: bool) -> StandardMaterial3D:
 		var glow := GradientTexture2D.new()
 		glow.gradient = Gradient.new()
 		glow.gradient.offsets = PackedFloat32Array([0.0, 0.2, 0.5, 1.0])
-		glow.gradient.colors = PackedColorArray([Color(color, 0.3), Color(color, 0.16), Color(color, 0.045), Color(color, 0.0)])
+		glow.gradient.colors = PackedColorArray([Color(color, 0.42), Color(color, 0.22), Color(color, 0.06), Color(color, 0.0)])
 		glow.fill = GradientTexture2D.FILL_RADIAL
 		glow.fill_from = Vector2(0.5, 0.5)
 		glow.fill_to = Vector2(0.98, 0.5)
