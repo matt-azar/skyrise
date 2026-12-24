@@ -17,7 +17,7 @@ MATERIALS = [
     ("moby_wharf", "moby_timber", 0.4, (0.85, 0.92, 1.0)), # Planks bleached by salt: the wharf and stairs
     ("moby_beam", "moby_timber", 0.8, (0.5, 0.42, 0.35)), # Beams, posts and furniture
     ("moby_board", "moby_board", 0.5, (1.05, 0.98, 0.9)), # Upright boards: the inn, the chowder house
-    ("moby_siding", "moby_siding", 0.5, (1.5, 1.55, 1.6)), # Gray weathered siding on house fronts
+    ("moby_siding", "moby_siding", 0.5, (1.3, 1.55, 1.75)), # Gray weathered siding on house fronts
     ("moby_white", "moby_white", 0.5, (0.85, 0.84, 0.8)), # White paneling: the chapel, Ahab's cabin
     ("moby_cobble", "moby_cobble", 0.45, (0.55, 0.58, 0.62)), # The town's street
     ("moby_snow", "moby_snow", 0.4, (0.85, 0.9, 1.0)),

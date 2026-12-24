@@ -39,7 +39,9 @@ func test_lowering_is_ridden_down_and_left_at_any_moment() -> void:
 	var boat := await _boat()
 	var before := _shown()
 	var heard: Array[StringName] = []
-	ship().news.connect(func(what: StringName, _about: Dictionary) -> void: heard.append(what))
+	ship().news.connect(func(what: StringName, _about: Dictionary) -> void:
+		if what in [&"lowered", &"returned"]: # The rest of the floor has news of its own.
+			heard.append(what))
 	await stand(boat, Vector3(0, 0, -1.2))
 	var body := game.player.global_position
 	look_at_point(boat.to_global(Vector3(0, 1.0, 0)))

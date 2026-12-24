@@ -154,6 +154,23 @@ new("casks_two", cask(-0.36, 0, 0, 0.3, 0.84, lying=False) + cask(0.34, 0, 0.05,
 new("barrels", cask(-0.36, 0, 0, 0.3, 0.84, lying=False) + cask(0.34, 0, 0.05, 0.28, 0.78, lying=False) + [hit(0.6, 0.86, 0.6, -0.36, 0, 0), hit(0.56, 0.8, 0.56, 0.34, 0, 0.05), b(0.16, 0.06, 0.1, -0.36, 0.83, 0, OAK, r=0.02), cyl(0.3, 0.02, 0.34, 0.77, 0.05, OAK)])
 new("bollard", [lathe([[0.17, 0], [0.17, 0.05], [0.12, 0.09], [0.11, 0.42], [0.17, 0.5], [0.18, 0.55], [0.13, 0.62], [0, 0.64]], 0, 0, 0, IRON, 16), hit(0.32, 0.62, 0.32, 0, 0, 0), snow(0.28, 0.28, 0, 0.605, 0, 0.07),
     *[tube([[0.135 * math.cos(a / 12 * math.tau), 0.16 + k * 0.045 + a / 12 * 0.02, 0.135 * math.sin(a / 12 * math.tau)] for a in range(13)], 0.02, ROPE, sides=5) for k in range(4)]])
+
+
+def quay_rope(long):
+    """Low posts along the edge of the wharf with two slack ropes between them, and something unseen to lean on."""
+    spans = round(long / 2.3)
+    step = long / spans
+    out = [hit(long, 1.05, 0.08, 0, 0, 0)]
+    for i in range(spans + 1):
+        x = -long / 2 + min(max(i * step, 0.07), long - 0.07)
+        out += [lathe([[0.075, 0], [0.075, 0.82], [0.055, 0.87], [0.085, 0.92], [0.07, 0.99], [0, 1.0]], x, 0, 0, "moby_beam", 10), snow(0.13, 0.13, x, 0.98, 0, 0.05), snow(0.3, 0.24, x, -0.01, 0, 0.06)]
+        for y in (0.84, 0.46):
+            out.append(tube([[x + math.cos(a / 8 * math.tau) * 0.085, y + (a % 2) * 0.008, math.sin(a / 8 * math.tau) * 0.085] for a in range(9)], 0.018, ROPE, sides=5))
+            if i < spans:
+                sag = 0.13 if y > 0.6 else 0.1
+                out.append(tube([[x + step * k / 8, y - sag * 4 * k / 8 * (1 - k / 8), 0] for k in range(9)], 0.016, ROPE, sides=5))
+    return out
+new("quay_rope_west", quay_rope(11.0)); new("quay_rope_east", quay_rope(27.4))
 new("anchors", [
     # Two anchors lying one on the other, with their wooden stocks
     b(1.75, 0.1, 0.11, 0, 0.1, 0.05, IRON, r=0.03, turn=[0, 8, 3]), tube([[-0.62, 0.14, 0.62], [-0.8, 0.13, 0.36], [-0.9, 0.12, 0.06], [-0.84, 0.13, -0.26], [-0.68, 0.14, -0.5]], 0.05, IRON), *[b(0.2, 0.025, 0.2, x, 0.16, z, IRON, turn=[14, yaw, 0]) for x, z, yaw in ((-0.63, 0.55, 40), (-0.7, -0.44, -30))],
@@ -320,6 +337,7 @@ def place():
     put("pots_board", "sign_board", LANE_E - 0.1, -12, -90, 2.62, picture="try_pots", width=1.5); put("finger_post", "finger_post", 7.55, 1.42)
     # The wharf
     put("casks_west", "casks", -18.7, 3.75); put("crane", "crane", -15.2, 3.75); put("casks_inn", "casks_two", -12.6, 1.8); put("bench_inn", "bench", -16.1, 1.72)
+    put("quay_rope_west", "quay_rope_west", -14.5, 4.35); put("quay_rope_east", "quay_rope_east", 6.3, 4.35)
     put("bollard_1", "bollard", -10.55, 4.0); put("spars", "spars", -12.75, 4.03); put("bollard_2", "bollard", -3.2, 4.0); put("bollard_3", "bollard", 3.2, 4.0); put("bollard_4", "bollard", 11.4, 4.0)
     put("charity", "charity", -6.7, 3.95); look("charity_look", -6.7, 3.95, 0.25, "Look in Aunt Charity's basket", "A jar of pickles for the steward’s pantry. A bunch of quills for the chief mate’s desk. A roll of flannel for the small of some one’s rheumatic back.", [0.5, 0.5, 0.5])
     put("barrow", "barrow", -7.3, 2.05, 90)

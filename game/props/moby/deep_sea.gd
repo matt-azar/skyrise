@@ -9,6 +9,7 @@ const HEIGHT := 5.6
 const WEST_EAST := 19.83 # Just inside the outer walls
 const SOUTH := 14.83
 const STEPS := 8
+const NO_WINDOWS := 3.4 # Below this nothing outside the tower can be seen from anywhere
 const KEEL := 9.4 # The line of it, on the plan
 const WATER := Color(0.056, 0.132, 0.165) # As far off as anyone can see
 const THICK := 0.13 # As in deep_water.gdshaderinc
@@ -46,6 +47,7 @@ var _squid_age := -1.0
 var _squid_seen := false
 var _dry_feet := true
 var _brit: AudioStreamPlayer3D
+var _city: Node3D # While it is hidden
 
 
 func _ready() -> void:
@@ -172,6 +174,7 @@ func _process(delta: float) -> void:
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
 		return
+	_hide_city(camera)
 	var deep := depth_at(camera.global_position)
 	if deep <= 0.0 and wet <= 0.0:
 		if not _dry_feet:
@@ -201,6 +204,29 @@ func _process(delta: float) -> void:
 	_brit.volume_linear = move_toward(_brit.volume_linear, clampf(going / 2.6, 0.0, 1.0) * 0.6 if in_brit else 0.0, delta * 2.0)
 	if _brit.playing != (_brit.volume_linear > 0.0):
 		_brit.playing = _brit.volume_linear > 0.0
+
+
+## No room down here has a window, so the city needn't be drawn behind the walls.
+func _hide_city(camera: Camera3D) -> void:
+	var height := camera.global_position.y - _bed
+	var shut_in := height > -1.0 and height < NO_WINDOWS
+	if shut_in == (_city != null) or not is_visible_in_tree(): # Out in the boat the whole floor is away.
+		return
+	if not shut_in:
+		_show_city()
+		return
+	var player := MobyDeep.player_near(self)
+	var city := player.get_parent().get_node_or_null(^"City") as Node3D if player != null else null
+	if city != null and city.visible:
+		_city = city
+		_city.hide()
+
+
+func _show_city() -> void:
+	if is_instance_valid(_city):
+		var floors := FloorManager.containing(self) # By now it may have gone on to the basement
+		_city.visible = floors == null or floors.level > 0
+	_city = null
 
 
 ## Gives the camera an air of its own, so the building's is never touched.
@@ -334,5 +360,6 @@ func restore(state: Dictionary) -> void:
 
 
 func _exit_tree() -> void:
+	_show_city()
 	_dry_off()
 	MobyDeep.forget()

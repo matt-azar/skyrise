@@ -177,8 +177,9 @@ func test_lying_down_in_every_bunk_and_hammock() -> void:
 	await enter("HoldLeak", HOLD)
 	var props := game.floors.floor_root.get_node("Generated/Props")
 	var beds := 0
-	for berth: MobyHoldBerth in props.find_children("Berth*", "Area3D", true, false):
-		if berth.name == "Berth": # The coffin and Pip's, tried elsewhere.
+	for node: Node in props.find_children("Berth*", "Area3D", true, false):
+		var berth := node as MobyHoldBerth
+		if berth == null or berth.name == "Berth": # Other areas', and the coffin and Pip's, tried elsewhere.
 			continue
 		var middle := berth.to_global(Vector3(0, 0.1, 0.62))
 		var out := berth.global_basis.x

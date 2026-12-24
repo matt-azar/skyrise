@@ -30,11 +30,15 @@ What the player does is entered once in the ship's log, which lies open in the c
 | News | From | About |
 |---|---|---|
 | `logged` | shell | `{"id"}`, after an entry |
-| `rang` | ship, chapel | `{"bell": "ship"}` or `"chapel"` |
+| `rang` | ship, chapel | `{"bell": "ship"}` `"chapel"` or `"deep"` |
 | `hailed` | masthead | "There she blows" was called |
 | `fires` | works | `{"lit": bool}`, the try-works |
 | `sails` | masthead | `{"set": bool}`. The ship area shows or furls them |
 | `lowered`, `returned` | chase | the whaleboat leaves and comes back |
+| `chase_day` | chase | `{"day": 1}` to 3, as each day begins |
+| `chain` | deep | `{"hauls"}`, someone hauled on the anchor chain |
+| `line_hauled` | deep | `{"times"}`, someone hauled on the harpoon line |
+| `leak_stopped` | hold | the leaking cask is mended |
 | `whale_moved` | deep | the white whale is somewhere else |
 
 ## Plan

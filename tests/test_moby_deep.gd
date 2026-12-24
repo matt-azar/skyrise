@@ -55,6 +55,26 @@ func test_moby_deep_water_comes_and_goes() -> void:
 	equal(AudioServer.get_bus_effect_count(AudioServer.get_bus_index(Sounds.ROOM_BUS)), effects, "effects left on the bus")
 
 
+func test_moby_deep_hides_the_city_only_down_there() -> void:
+	await _sea()
+	var city := game.get_node(^"City") as Node3D
+	await stand_on(0, 15.5, -8)
+	await wait_until(func() -> bool: return not city.visible, 3.0, "the city to go")
+	await stand_on(1, 0, 5)
+	await wait_until(func() -> bool: return city.visible, 3.0, "the city below decks")
+	await stand_on(0, 0, 5)
+	await wait_until(func() -> bool: return not city.visible, 3.0, "the city to go again")
+	await game.floors.load_floor(1)
+	check(city.visible, "the lobby has no city")
+	await enter("DeepSea")
+	await stand_on(0, 0, 5)
+	await wait_until(func() -> bool: return not city.visible, 3.0, "the city to go a third time")
+	await game.floors.load_floor(-1)
+	for i: int in 5:
+		await game.get_tree().process_frame
+	check(not city.visible, "the city shows in the basement")
+
+
 func test_moby_deep_stairs_come_out_of_the_water() -> void:
 	var sea := await _sea()
 	equal(sea.depth_at(sea.to_global(Vector3(9.1, 1.6, 3.5))), 1.0, "at the foot of the stairs")

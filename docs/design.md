@@ -33,6 +33,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 21 | Exit 72, a rest stop (two stories) | A car and its radio, a store, laundry, motel rooms and keys, a phone booth, a road that comes back |
 | 22 | Bureau of Pending Matters | Take a number and see your matter through forms, stamps and windows; clerks' offices, an endless corridor |
 | 23 | The basement (nine levels, B1 to B9) | Drive the parked cars, sort parcels and lost things with a forklift, start the building's generator, open a bank vault, live in a fallout shelter, run a subway train, and row through flooded tunnels to the oldest part |
+| 24 | Moby-Dick, The Pequod (four stories) | Row out of the tower after the whale for three days, climb to the masthead, light the try-works, hammer a harpoon, stop a leak, hear the sermon, sleep at the Spouter-Inn, read the whole novel, and walk the sea floor under the white whale |
 | Later | Auditorium | Lighting desk, microphone, slides |
 
 ## Look
@@ -55,6 +56,7 @@ Each floor has one look, and new things on it keep to that.
 | Corporate office | Halvorsen Tate, a comfortable firm in decline: navy carpet, warm white walls, walnut slats, black leather, with amber as the accent |
 | Suite for One | An eighteenth-century bedroom from memory: a floor of light, pale green walls, white and gilt, one black slab. Behind the walls, charcoal, raw plaster and work lamps |
 | Haunted house | An undertaker's home of the 1880s that the tower was built around: moth wallpaper in jewel colors, dark wood, gaslight and clapboard under a painted moon. When its spirits rest, the house turns kind |
+| The *Pequod* | New Bedford in snow, built inside the tower around a whole ship: tarred timber, bone, worn deck and whale-oil lamps against blue dusk. Under her, black-green water and one great white shape |
 | The thirteenth floor | Office space that never had a tenant: aged yellow striped wallpaper, damp tan carpet, stained drop ceiling, even humming light, one warm lamp |
 | Concourse D | Speckled terrazzo, dark green confetti carpet, black vinyl seats, off-white panels, yellow and black signs, dim cove light |
 | Harrow Pond Elementary | Cream over seafoam block, green and cream checked vinyl, ochre lockers, maple, every other tube lit, amber frosted windows |
