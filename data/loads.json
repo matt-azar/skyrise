@@ -509,9 +509,9 @@
     "res://art/sounds/loop_museum_off_clock.ogg",
     "res://art/models/museum_off_mandrill/museum_off_mandrill.gltf",
     "res://art/sounds/museum_tick.ogg",
-    "res://art/sounds/museum_small_rustle.ogg",
     "res://art/sounds/elevator_ding.ogg",
-    "res://art/sounds/elevator_doors.ogg"
+    "res://art/sounds/elevator_doors.ogg",
+    "res://art/sounds/museum_small_rustle.ogg"
   ],
   "bowling": [
     "res://art/models/CashRegister_01/CashRegister_01.gltf",
@@ -1325,9 +1325,9 @@
     "res://art/sounds/loop_microwave.ogg",
     "res://art/artwork/thirtieth_floor.jpg",
     "res://art/artwork/hour_06.jpg",
+    "res://art/artwork/hour_12.jpg",
     "res://art/artwork/hour_24.jpg",
     "res://art/artwork/hour_09.jpg",
-    "res://art/artwork/hour_15.jpg",
     "res://art/artwork/hour_18.jpg",
     "res://art/artwork/tightrope.jpg",
     "res://art/artwork/take_your_choice.jpg",
