@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f6241b458d3535d5d41e972d12b9ea09 as 7a08ca46da8e83d5d23cc4091a690f79
+
+[ext_resource type="Script" path="res://game/props/haunted/under/whispers.gd" id="ext_1"]
+
+[node name="HauntedUnderMazeWhispers" type="StaticBody3D" unique_id=574422301]
+script = ExtResource("ext_1")

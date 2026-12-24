@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 16a9708c203155518837bc7974aabfa8 as 3593270034a62512986e637fdb0bb575
+
+[ext_resource type="Script" path="res://game/props/haunted/nursery/veiled.gd" id="ext_1"]
+
+[node name="HauntedNurseryVeiled" type="StaticBody3D" unique_id=1335653134]
+script = ExtResource("ext_1")

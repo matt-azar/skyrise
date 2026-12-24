@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0aabcb8646ca6536d894e8d6164c69c2 as 4f84432b6bf6e38f0571da6045ccf2ee
+
+[ext_resource type="Script" path="res://game/props/haunted/attic/bats.gd" id="ext_1"]
+
+[node name="HauntedAtticBelfryBats" type="StaticBody3D" unique_id=569155648]
+script = ExtResource("ext_1")

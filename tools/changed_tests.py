@@ -14,6 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # What a floor's files and tests are called when it isn't the floor's own id.
 OTHER_NAMES = {
     "amusement_park": ["pier"],
+    "haunted_house": ["haunted"],
     "lobby": ["mezzanine"],
     "office": ["kitchen", "computers", "office_machines"],
     "mall": ["food_court", "food"],

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 1f51c05bd958b92f4f27a36e77281c25 as 191d11a91c5d889415df853bf4550c5a
+
+[ext_resource type="Script" path="res://game/props/haunted/study/clock.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.6, 2.2, 0.36)
+
+[node name="HauntedStudyClock" type="StaticBody3D" unique_id=965437154]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("box_1")

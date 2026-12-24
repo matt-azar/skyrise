@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ec3a6a03b3f3059d28752dfa53f0e6f2 as aa5442e95f88fc7c1a5550a063f8d0fd
+
+[ext_resource type="Script" path="res://game/props/haunted/corridor/watcher.gd" id="ext_1"]
+
+[node name="HauntedCorridorWatcher" type="StaticBody3D" unique_id=1869346319]
+script = ExtResource("ext_1")

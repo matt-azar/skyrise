@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c0333cd6a922d7bac32319b9882d0b52 as f6052750921fe0d1ec068c6b003b79a1
+
+[ext_resource type="Script" path="res://game/props/haunted/table/figure.gd" id="ext_1"]
+
+[node name="HauntedTableGardenFigure" type="StaticBody3D" unique_id=1839407896]
+script = ExtResource("ext_1")

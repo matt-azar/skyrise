@@ -1,0 +1,21 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "haunted_house_bracket": {"merge": true, "script": "res://game/props/haunted/bracket.gd", "boxes": [
+      {"size": [0.13, 0.02, 0.13], "at": [0, -0.01, 0.01], "material": "haunted_brass", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.07, 0.03, 0.07], "at": [0, -0.015, 0.025], "material": "haunted_brass", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.01, 0.17, 0.42], "at": [0, -0.12, 0], "material": "haunted_brass", "radius": 0.008, "solid": false, "shape": "tube", "points": [[0, 0.12, 0.02], [0, 0.08, 0.09], [0, 0.05, 0.16], [0, 0.09, 0.21], [0, 0.17, 0.21]], "sides": 8},
+      {"size": [0.01, 0.08, 0.32], "at": [0, -0.12, 0], "material": "haunted_brass", "radius": 0.005, "solid": false, "shape": "tube", "points": [[0, 0.05, 0.16], [0, 0.02, 0.12], [0, 0.05, 0.09], [0, 0.08, 0.11]], "sides": 8},
+      {"size": [0.09, 0.03, 0.09], "at": [0, 0.05, 0.21], "material": "haunted_brass", "solid": false, "shape": "lathe", "points": [[0, 0], [0.04, 0.005], [0.045, 0.012], [0.014, 0.02], [0.012, 0.03], [0, 0.03]]}
+    ]},
+    "haunted_house_candle": {"script": "res://game/props/haunted/candle.gd", "boxes": [
+      {"size": [0.112, 0.05, 0.112], "at": [0, 0, 0], "material": "haunted_brass", "solid": false, "shape": "lathe", "points": [[0, 0], [0.05, 0], [0.056, 0.012], [0.05, 0.014], [0.02, 0.01], [0.016, 0.03], [0.014, 0.05], [0, 0.05]]}
+    ]},
+    "haunted_house_picture": {"script": "res://game/props/haunted/picture.gd", "boxes": [
+    ]},
+    "haunted_house_lantern": {"script": "res://game/props/haunted/lantern_hook.gd", "boxes": [
+      {"size": [0.2, 0.32, 0.02], "at": [0, -0.16, 0.01], "material": "haunted_wood", "radius": 0.008, "solid": false},
+      {"size": [0.01, 0.03, 0.24], "at": [0, 0.1, 0], "material": "haunted_iron", "radius": 0.006, "solid": false, "shape": "tube", "points": [[0, 0.02, 0.02], [0, 0, 0.1], [0, 0.03, 0.12]], "sides": 8}
+    ]}
+  }
+}

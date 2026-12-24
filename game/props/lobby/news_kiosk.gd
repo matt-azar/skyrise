@@ -1,12 +1,14 @@
 extends Prop
 ## The lobby's news and coffee stand: a paper to read, coffee to pour, postcards
-## on a rack that spins, and a register that opens. It faces +Z.
+## on a rack that spins, and a register that opens. It faces +Z, with room to
+## stand behind the counter.
 
 const TOP := 1.03
 const URN := Vector3(-0.78, TOP, -0.02)
 const RACK := Vector3(-0.2, TOP, 0.02)
 const REGISTER := Vector3(0.86, TOP, -0.06)
 const CARDS := 12
+const BACK := -1.38 # The shelves behind the counter.
 
 var _rack: Node3D
 var _stream: MeshInstance3D
@@ -46,30 +48,30 @@ func _build_shell() -> void:
 		box(Vector3(2.62, 0.02, 0.76), Vector3(0, y, 0), Lobby.BRASS)
 	for i: int in 9: # Reeded front.
 		box(Vector3(0.018, 0.72, 0.012), Vector3(-1.2 + i * 0.3, 0.54, 0.375), Lobby.BRASS_DARK)
-	box(Vector3(2.6, 2.3, 0.05), Vector3(0, 1.15, -0.62), "wood") # The back, with shelves.
+	box(Vector3(2.6, 2.3, 0.05), Vector3(0, 1.15, BACK - 0.14), "wood") # The back, with shelves.
 	for y: float in [1.18, 1.5, 1.82]:
-		box(Vector3(2.5, 0.025, 0.16), Vector3(0, y, -0.52), "wood")
-		box(Vector3(2.5, 0.012, 0.012), Vector3(0, y + 0.06, -0.445), Lobby.BRASS)
+		box(Vector3(2.5, 0.025, 0.16), Vector3(0, y, BACK - 0.04), "wood")
+		box(Vector3(2.5, 0.012, 0.012), Vector3(0, y + 0.06, BACK + 0.035), Lobby.BRASS)
 	for x: float in [-1.28, 1.28]:
 		cylinder(0.022, 1.3, Vector3(x, TOP + 0.65, 0.34), Lobby.BRASS)
-		box(Vector3(0.04, 2.3, 0.3), Vector3(x, 1.15, -0.48), "wood")
+		box(Vector3(0.04, 2.3, 0.3), Vector3(x, 1.15, BACK), "wood")
 	# A green canopy, scalloped by its stripes.
-	box(Vector3(2.76, 0.05, 1.16), Vector3(0, 2.34, -0.1), "wood")
+	box(Vector3(2.76, 0.05, 2.06), Vector3(0, 2.34, -0.55), "wood")
 	box(Vector3(2.76, 0.3, 0.04), Vector3(0, 2.2, 0.46), Lobby.GREEN)
 	for x: float in [-1.36, 1.36]:
-		box(Vector3(0.04, 0.3, 1.1), Vector3(x, 2.2, -0.1), Lobby.GREEN)
+		box(Vector3(0.04, 0.3, 2.0), Vector3(x, 2.2, -0.55), Lobby.GREEN)
 	box(Vector3(2.78, 0.018, 0.05), Vector3(0, 2.055, 0.46), Lobby.BRASS)
 	box(Vector3(2.3, 0.02, 0.1), Vector3(0, 2.305, 0.1), "#ffe2b0 g1.6") # Strip light.
 	# Magazines, cigar tins and cups on the shelves. Colors repeat, so few surfaces.
 	var paints: Array[String] = [Lobby.GREEN, Lobby.COGNAC, "#c9b98a r0.6", "#262a2c r0.4", "#7c2a20 r0.5"]
 	for row: int in 2:
 		for i: int in 11:
-			var cover := box(Vector3(0.17, 0.225, 0.006), Vector3(-1.1 + i * 0.22, [1.31, 1.63][row], -0.505), paints[(i * 2 + row * 3) % 5])
+			var cover := box(Vector3(0.17, 0.225, 0.006), Vector3(-1.1 + i * 0.22, [1.31, 1.63][row], BACK - 0.025), paints[(i * 2 + row * 3) % 5])
 			cover.rotation.x = -0.16
-			var strip := box(Vector3(0.12, 0.03, 0.007), Vector3(-1.1 + i * 0.22, [1.38, 1.70][row], -0.516), "#e8dfc8 r0.7")
+			var strip := box(Vector3(0.12, 0.03, 0.007), Vector3(-1.1 + i * 0.22, [1.38, 1.70][row], BACK - 0.036), "#e8dfc8 r0.7")
 			strip.rotation.x = -0.16
 	for i: int in 9:
-		cylinder(0.05, 0.07 + 0.03 * (i % 3), Vector3(-1.05 + i * 0.26, 1.8325 + (0.07 + 0.03 * (i % 3)) / 2.0, -0.52), paints[(i * 3) % 5])
+		cylinder(0.05, 0.07 + 0.03 * (i % 3), Vector3(-1.05 + i * 0.26, 1.8325 + (0.07 + 0.03 * (i % 3)) / 2.0, BACK - 0.04), paints[(i * 3) % 5])
 	for layer: int in 7: # A pile of papers.
 		var sheet := box(Vector3(0.32, 0.0062, 0.42), Vector3(0.32 + 0.003 * sin(layer * 3.0), TOP + 0.0035 + layer * 0.0064, 0.06), "#d8cfb8 r0.95" if layer % 2 == 0 else "#c9bfa6 r0.95")
 		sheet.rotation.y = 0.02 * sin(layer * 5.0)
@@ -90,7 +92,7 @@ func _build_urn() -> void:
 func _build_words() -> void:
 	words("SKYRISE NEWS", 0.17, Vector3(-0.28, 2.2, 0.482), Color("dcb768"), "deco")
 	words("COFFEE", 0.1, Vector3(0.98, 2.195, 0.482), Color("e8dfc8"), "deco")
-	words("HELP YOURSELF. PAY WHAT YOU REMEMBER.", 0.034, Vector3(0, 2.02, -0.59), Color("dcb768"), "sign")
+	words("HELP YOURSELF. PAY WHAT YOU REMEMBER.", 0.034, Vector3(0, 2.02, BACK - 0.11), Color("dcb768"), "sign")
 
 
 ## Four sides of postcards on a brass spindle.
@@ -149,11 +151,12 @@ func _take_card(player: Player) -> void:
 func _build_register() -> void:
 	var model := (load("res://art/models/CashRegister_01/CashRegister_01.gltf") as PackedScene).instantiate() as Node3D
 	model.scale = Vector3.ONE * 0.8
-	model.position = REGISTER + Vector3(-0.06, 0, 0)
+	model.position = REGISTER + Vector3(0.06, 0, 0.06)
+	model.rotation.y = PI # Toward whoever works here.
 	add_child(model)
 	_drawer = model.find_child("CashRegister_011_drawer", true, false) as Node3D
 	_drawer_home = _drawer.position.z
-	handle("Ring the register", Vector3(0.5, 0.5, 0.36), REGISTER + Vector3(0, 0.25, 0.03), func(_player: Player) -> void:
+	handle("Ring the register", Vector3(0.5, 0.5, 0.36), REGISTER + Vector3(0, 0.25, 0.06), func(_player: Player) -> void:
 		_drawer_open = not _drawer_open
 		sound("order_bell" if _drawer_open else "door_close", REGISTER + Vector3(0, 0.3, 0.1), -10.0, 1.3)
 		create_tween().tween_property(_drawer, "position:z", _drawer_home + (0.2 if _drawer_open else 0.0), 0.25).set_trans(Tween.TRANS_BACK if _drawer_open else Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
@@ -161,7 +164,8 @@ func _build_register() -> void:
 			_iou = Document.new()
 			_iou.text = "lobby/iou"
 			_iou.scale = Vector3.ONE * 0.8
-			_iou.position = REGISTER + Vector3(-0.04, 0.105, 0.33)
+			_iou.position = REGISTER + Vector3(0.04, 0.105, -0.27)
+			_iou.rotation.y = PI
 			add_child(_iou)
 		elif _iou != null:
 			_iou.queue_free()

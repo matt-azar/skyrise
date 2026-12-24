@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 075797b95a77fcd09e22d9729b35912d as 9b28fdc0cf646bdf7bbcad8b8bdb31a2
+
+[ext_resource type="Script" path="res://game/props/haunted/attic/box_camera.gd" id="ext_1"]
+
+[node name="HauntedAtticStudioBoxCamera" type="StaticBody3D" unique_id=453297852]
+script = ExtResource("ext_1")

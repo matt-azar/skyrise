@@ -1,0 +1,43 @@
+[gd_scene format=3]
+; built from bc72682014ac4c4bd44495b03e31e8d4 as 9c67be99b65bac9ec92d9f38b4cdf343
+
+[ext_resource type="Material" path="res://art/materials/haunted_boards.tres" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/haunted_under_scrap/haunted_under_scrap.gltf" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/haunted/under/coal_heap.gd" id="ext_3"]
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.1, 0.25, 0.5)
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(12, 21)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.049999997, 0.39999998, 0.79999995)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.049999997, 0.39999998, 0.79999995)
+
+[node name="HauntedUnderFireScrap" type="StaticBody3D" unique_id=315004730]
+script = ExtResource("ext_3")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0.3)
+shape = SubResource("box_2")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.2, 0.4)
+mesh = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.2, 0.4)
+shape = SubResource("box_3")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0.2, 0.4)
+mesh = SubResource("box_1")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0.2, 0.4)
+shape = SubResource("box_3")
+
+[node name="HauntedUnderScrap5" parent="." unique_id=948973175 instance=ExtResource("ext_2")]

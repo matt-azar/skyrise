@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 39a475af6ce90484f8ca4c883abc198f as e4785739b35a8b2f04ac989854aa740b
+
+[ext_resource type="Script" path="res://game/props/haunted/trade/casket.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.74, 2.05, 0.42)
+
+[node name="HauntedTradeShopCasketUpright" type="StaticBody3D" unique_id=1921746117]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0.21)
+shape = SubResource("box_1")

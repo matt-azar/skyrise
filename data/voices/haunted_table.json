@@ -1,0 +1,16 @@
+{
+  "lines": {
+    "tansy_come": { "voice": "bf_isabella", "effect": "far", "speed": 0.9, "text": "Is that thirteen? Let me look at you all." },
+    "tansy_sit": { "voice": "bf_isabella", "effect": "far", "speed": 0.9, "text": "Forty years I laid this table. I never once sat down at it." },
+    "tansy_eat": { "voice": "bf_isabella", "effect": "far", "speed": 0.9, "text": "Well, go on. It's getting cold, and so are you." },
+    "tansy_bye": { "voice": "bf_isabella", "effect": "far", "speed": 0.88, "text": "Not a crumb left. Bless you." },
+    "tansy_left": { "voice": "bf_isabella", "effect": "far", "speed": 0.9, "text": "Nearly, dear. There's still something wanting." },
+    "tansy_kettle": { "voice": "bf_isabella", "effect": "far", "speed": 0.9, "text": "I'll have mine black." },
+    "talk_1": { "voice": "bm_george", "effect": "far", "text": "Who has the salt? Ambrose has the salt." },
+    "talk_2": { "voice": "bf_emma", "effect": "far", "text": "Elbows, Obadiah." },
+    "talk_3": { "voice": "bm_lewis", "effect": "far", "text": "I must say, I have not been this hungry since I died." },
+    "talk_4": { "voice": "ff_siwis", "effect": "far", "text": "In Paris we would call this a broth." },
+    "talk_5": { "voice": "bm_fable", "effect": "far", "text": "Nobody move. Oh, never mind. I left the camera upstairs." },
+    "talk_6": { "voice": "bf_lily", "effect": "far", "speed": 1.08, "text": "Is there cake? Is there cake after?" }
+  }
+}

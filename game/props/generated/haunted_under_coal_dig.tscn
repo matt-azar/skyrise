@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 50b59819972f81c5b4c2a2cac7631ae1 as cbefb0bb229ce89cbec55d80eebfaa1e
+
+[ext_resource type="Script" path="res://game/props/haunted/under/dig.gd" id="ext_1"]
+
+[node name="HauntedUnderCoalDig" type="StaticBody3D" unique_id=1270716558]
+script = ExtResource("ext_1")

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from 37913f30e2d51e1e905474d9b1db37ac as 10e3277a3a9fb961edd67eeccfb5df54
+
+[ext_resource type="Material" path="res://art/materials/greenhouse_tile.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(179, 104)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(7.74, 0.006, 9.84)
+
+[node name="HauntedNurseryBathFloor" type="StaticBody3D" unique_id=833905878]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0)
+mesh = SubResource("box_1")

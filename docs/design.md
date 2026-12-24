@@ -25,6 +25,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 13 | TV studio, two storeys | Read the news, work cameras, switch the show, light the set, win a quiz, puppets, sound effects, tapes, a satellite dish |
 | 14 | Amusement park, Cloud Pier (four stories) | Drive the bumper cars, ride a wooden coaster, a wheel, a carousel, airships, teacups, a slide and a boat to the moon, eleven games for prize tickets, a fun house, snacks to make |
 | 15 | Suite for One | A dinner, a bed and a bath that each belong to a later age, a stranded capsule, and the gallery, office, stores and failed attempts of whoever built it |
+| 16 | Haunted house, The Merrow House (four stories) | Seven spirits to lay to rest, a seance, a corridor that doesn't end, a bedroom that changes, a crypt and catacombs, a mad laboratory, hide and seek, bell ringing, a toy theater show, and a wake at the end |
 | Later | Auditorium | Lighting desk, microphone, slides |
 | Later | Mechanical floor | Breakers |
 
@@ -47,6 +48,7 @@ Each floor has one look, and new things on it keep to that.
 | Lobby | A grand 1970s corporate lobby: grey stone, travertine, walnut, brass and cognac leather, with deep green as the accent |
 | Corporate office | Halvorsen Tate, a comfortable firm in decline: navy carpet, warm white walls, walnut slats, black leather, with amber as the accent |
 | Suite for One | An eighteenth-century bedroom from memory: a floor of light, pale green walls, white and gilt, one black slab. Behind the walls, charcoal, raw plaster and work lamps |
+| Haunted house | An undertaker's home of the 1880s that the tower was built around: moth wallpaper in jewel colors, dark wood, gaslight and clapboard under a painted moon. When its spirits rest, the house turns kind |
 
 ## How it fits together
 

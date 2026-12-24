@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 2495491891c07b351ca180eb4dcde482 as d8654d6e6a4b43445cb7683ddbe83bb5
+
+[ext_resource type="Script" path="res://game/props/haunted/sleep/portrait.gd" id="ext_1"]
+
+[node name="HauntedSleepPortrait" type="StaticBody3D" unique_id=114888203]
+script = ExtResource("ext_1")
+lines = PackedStringArray()
