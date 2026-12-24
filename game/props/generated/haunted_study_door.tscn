@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from e7b5637ef47d381878332e5b4fdd1e63 as c404edfd4033a62aee74e92e3b87a7f9
+; built from 4304c4966af46149636280e5b9e5072c as c404edfd4033a62aee74e92e3b87a7f9
 
 [ext_resource type="Material" path="res://art/materials/haunted_brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/haunted_wood.tres" id="ext_2"]

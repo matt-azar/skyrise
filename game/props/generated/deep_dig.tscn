@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ab4a67f053751b13195c50ffbd2e5f43 as 4ce543826783ae926103506a4d0d7277
+
+[ext_resource type="Script" path="res://game/props/basement/deep/dig.gd" id="ext_1"]
+
+[node name="DeepDig" type="StaticBody3D" unique_id=1094504102]
+script = ExtResource("ext_1")

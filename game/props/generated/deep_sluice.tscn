@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e5df4b16762093a4a39e4af290127347 as cdff7bc8b2862440cc78ce2d2734df3c
+
+[ext_resource type="Script" path="res://game/props/basement/deep/sluice.gd" id="ext_1"]
+
+[node name="DeepSluice" type="StaticBody3D" unique_id=474626295]
+script = ExtResource("ext_1")

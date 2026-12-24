@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 5a2f6f95436b5ad7864346072516a2af as b4a379736cf9ebe83be453bb0f957b65
+
+[ext_resource type="Script" path="res://game/props/basement/plant/autostart.gd" id="ext_1"]
+
+[node name="PlantAutostart" type="StaticBody3D" unique_id=1017368378]
+script = ExtResource("ext_1")

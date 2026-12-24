@@ -1,0 +1,116 @@
+{
+	"orders": [
+		{
+			"number": "7714",
+			"hint": "Three pallets. The numbers are on their sides, the letters on the racks.",
+			"say": "Order filled. A door is opening on the dock.",
+			"lines": [
+				{
+					"pallet": 214,
+					"text": "Pallet 214: floor scale",
+					"at": [
+						24.0,
+						0.03,
+						0.5
+					],
+					"near": [
+						0.7,
+						0.7
+					]
+				},
+				{
+					"pallet": 308,
+					"text": "Pallet 308: rack C2, yellow",
+					"at": [
+						22.25,
+						1.75,
+						-16.95
+					],
+					"near": [
+						1.35,
+						0.55
+					]
+				},
+				{
+					"pallet": 117,
+					"text": "Pallet 117: dock 3",
+					"at": [
+						32.0,
+						0,
+						19.0
+					],
+					"near": [
+						0.75,
+						0.75
+					]
+				}
+			]
+		},
+		{
+			"number": "7715",
+			"hint": "The third shelf is the red one.",
+			"say": "Order filled. The scale can rest.",
+			"lines": [
+				{
+					"pallet": 214,
+					"text": "Pallet 214: rack B4, red",
+					"at": [
+						27.75,
+						3.5,
+						-22.6
+					],
+					"near": [
+						1.35,
+						0.55
+					]
+				},
+				{
+					"pallet": 309,
+					"text": "Pallet 309: floor scale",
+					"at": [
+						24.0,
+						0.03,
+						0.5
+					],
+					"near": [
+						0.7,
+						0.7
+					]
+				},
+				{
+					"pallet": 117,
+					"text": "Pallet 117: dock 1",
+					"at": [
+						18.0,
+						0,
+						19.0
+					],
+					"near": [
+						0.75,
+						0.75
+					]
+				}
+			]
+		},
+		{
+			"number": "7716",
+			"hint": "One line. It does not give a pallet number.",
+			"say": "Received in good condition.",
+			"lines": [
+				{
+					"pallet": 0,
+					"text": "One visitor: dock 4, stand still",
+					"at": [
+						39.0,
+						0,
+						19.0
+					],
+					"near": [
+						0.75,
+						0.75
+					]
+				}
+			]
+		}
+	]
+}

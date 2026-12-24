@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7bfead36c3cd7be5ecb63ba6b0481329 as af6be502578a5bb29bbc04ae07e5a9a4
+
+[ext_resource type="Script" path="res://game/props/basement/garage/sign.gd" id="ext_1"]
+
+[node name="GarageSign" type="StaticBody3D" unique_id=20727084]
+script = ExtResource("ext_1")

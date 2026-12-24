@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 829a7b58511819f9e0ac5308e6afc3bb as f3d676082da345aca7770533e6ce9968
+
+[ext_resource type="Script" path="res://game/props/basement/deep/chalk.gd" id="ext_1"]
+
+[node name="DeepChalk" type="StaticBody3D" unique_id=60317717]
+script = ExtResource("ext_1")

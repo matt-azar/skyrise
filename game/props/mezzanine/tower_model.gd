@@ -27,7 +27,7 @@ func _ready() -> void:
 	_build_tower()
 	var desk := pivot(DESK)
 	desk.rotation.x = TILT
-	var stops := Building.stops()
+	var stops := Building.stops_above_ground()
 	stops.reverse()
 	var columns := clampi(ceili(stops.size() / 7.0), 2, 3)
 	var rows := ceili(float(stops.size()) / columns)
@@ -133,7 +133,7 @@ func _build_tower() -> void:
 	_many(Vector3(0.0022, tall, 0.0022), fins, "#cbbfa5 r0.5")
 	box(Vector3(WIDE * 0.6, 0.03, DEEP * 0.6), Vector3(0, BASE + tall + 0.015, 0), "#8f8672 r0.7")
 	cylinder(0.0015, 0.16, Vector3(0, BASE + tall + 0.1, 0), "#a9854a r0.32 m1")
-	for stop: Dictionary in Building.stops():
+	for stop: Dictionary in Building.stops_above_ground():
 		var level := int(stop.level)
 		if level > FLOORS:
 			continue

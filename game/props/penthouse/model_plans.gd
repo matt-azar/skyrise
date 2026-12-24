@@ -129,7 +129,7 @@ class Drawing extends Control:
 			draw_rect(Rect2(middle - wide / 2.0, top - float(step[1]) * unit, wide, float(step[1]) * unit), LINE, false, 2.5)
 		draw_line(Vector2(middle, top - 0.07 * unit), Vector2(middle, top - 0.17 * unit), LINE, 3.0)
 		var last := INF
-		for stop: Dictionary in Building.stops():
+		for stop: Dictionary in Building.stops_above_ground():
 			if String(stop.floor) == "penthouse" and int(stop.get("storey", 0)) > 0:
 				continue
 			var y := foot - Building.elevation(int(stop.level)) * 0.01 * unit - 0.02 * unit

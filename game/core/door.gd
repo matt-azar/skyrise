@@ -10,6 +10,7 @@ const SECONDS := 0.7
 
 @export var width := 0.95
 @export var height := 2.1
+@export var material := "wood"
 
 var is_open := false
 var _hinge: AnimatableBody3D
@@ -23,7 +24,7 @@ func _ready() -> void:
 	_hinge.position.x = -width / 2.0
 	add_child(_hinge)
 	var size := Vector3(width - 0.01, height - 0.015, THICKNESS)
-	Blocks.add_box(_hinge, "Leaf", size, Vector3(width / 2.0, height / 2.0, 0), "wood")
+	Blocks.add_box(_hinge, "Leaf", size, Vector3(width / 2.0, height / 2.0, 0), material)
 	for side: float in [-1.0, 1.0]:
 		Blocks.add_mesh(_hinge, "Handle", Blocks.box_mesh(Vector3(0.13, 0.02, 0.03), "metal"),
 				Vector3(width - 0.12, 1.02, side * 0.05))

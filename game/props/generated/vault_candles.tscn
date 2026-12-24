@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 55ff5165d362d3d6155178d3684af181 as a7dbbd2e449dcab22549d09a8f75c13f
+
+[ext_resource type="Script" path="res://game/props/basement/vault/candle.gd" id="ext_1"]
+
+[node name="VaultCandles" type="StaticBody3D" unique_id=339351610]
+script = ExtResource("ext_1")

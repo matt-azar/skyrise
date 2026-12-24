@@ -1,0 +1,47 @@
+[gd_scene format=3]
+; built from f95170e6e5389c2aff3add8b6f01993d as b0f6a62c4f791b64f1fe440c3ca00d30
+
+[ext_resource type="Material" path="res://art/materials/deep_ashlar.tres" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/barrel_stove/barrel_stove.gltf" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.6, 0.86, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="paint_6bde1bd20c"]
+resource_name = "#2b3131 r0.5 m0.35"
+albedo_color = Color(0.16862746, 0.19215687, 0.19215687, 1)
+metallic = 0.35
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(6, 27)
+material = SubResource("paint_6bde1bd20c")
+add_uv2 = true
+top_radius = 0.065
+bottom_radius = 0.065
+height = 2.2
+radial_segments = 32
+rings = 0
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(19, 15)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.79999995, 0.049999997, 0.79999995)
+
+[node name="DeepStove" type="StaticBody3D" unique_id=79739267]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+shape = SubResource("box_3")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9000001, -0.18)
+mesh = SubResource("box_1")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+mesh = SubResource("box_2")
+
+[node name="BarrelStove3" parent="." unique_id=284790078 instance=ExtResource("ext_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)

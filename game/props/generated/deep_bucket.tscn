@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 2e8a51a61a9a8c11fb6f5644e83801ce as bd39051783a85942afb785faaa28f31d
+
+[ext_resource type="PackedScene" path="res://art/models/wooden_bucket_01/wooden_bucket_01.gltf" id="ext_1"]
+
+[node name="DeepBucket" type="StaticBody3D" unique_id=1966836944]
+
+[node name="WoodenBucket010" parent="." unique_id=1905504701 instance=ExtResource("ext_1")]

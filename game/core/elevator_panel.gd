@@ -62,7 +62,7 @@ func light(level: int, lit: bool) -> void:
 func show_level(level: int) -> void:
 	_level = level
 	if _typed.is_empty():
-		_display("L" if level <= 1 and level > 0 else str(level), "")
+		_display(Building.label_of(level), "")
 
 
 ## What a stop is called on the way there.

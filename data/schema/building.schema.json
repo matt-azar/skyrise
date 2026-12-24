@@ -57,7 +57,7 @@
         "additionalProperties": false,
         "required": ["level", "label", "name", "floor"],
         "properties": {
-          "level": { "type": "integer", "minimum": 1 },
+          "level": { "type": "integer", "description": "1 is the lobby and -1 the first basement. There is no 0." },
           "label": { "type": "string", "description": "Text on the elevator button." },
           "name": { "type": "string" },
           "floor": { "type": "string", "description": "A file name in data/floors. Several levels may share one." },

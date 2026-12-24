@@ -63,7 +63,7 @@ static func read(sizes: Dictionary, shapes := true) -> Array[Storey]:
 static func floors() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	var done: Array[String] = []
-	for stop: Dictionary in Building.stops():
+	for stop: Dictionary in Building.stops_above_ground():
 		var id := String(stop.floor)
 		if id.begins_with("penthouse") and not id in done:
 			done.append(id)

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 05613c9646b0f1502538d3ff3b11f643 as 540c80914e15a9a4080c1add924805e3
+
+[ext_resource type="Script" path="res://game/props/basement/plant/listening_pipe.gd" id="ext_1"]
+
+[node name="PlantListeningPipe" type="StaticBody3D" unique_id=502827534]
+script = ExtResource("ext_1")

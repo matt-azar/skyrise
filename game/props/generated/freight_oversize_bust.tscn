@@ -1,0 +1,41 @@
+[gd_scene format=3]
+; built from d4958e0da60817b27df7b5e47e6613cd as b5a00af9aca4aa11149f46eb9960f94c
+
+[ext_resource type="PackedScene" path="res://art/models/marble_bust_01/marble_bust_01.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.45, 1.3, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="paint_caf30cb05b"]
+resource_name = "#d8cfb8 r0.8"
+albedo_color = Color(0.84705883, 0.8117647, 0.72156864, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(11, 27)
+material = SubResource("paint_caf30cb05b")
+add_uv2 = true
+size = Vector3(0.39999998, 0.9, 0.39999998)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(13, 11)
+material = SubResource("paint_caf30cb05b")
+add_uv2 = true
+size = Vector3(0.45999998, 0.049999997, 0.45999998)
+
+[node name="FreightOversizeBust" type="StaticBody3D" unique_id=314143026]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("box_3")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("box_1")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92499995, 0)
+mesh = SubResource("box_2")
+
+[node name="MarbleBust013" parent="." unique_id=2016368615 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97, 0)

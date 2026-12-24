@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4a9e8b58a7b363daa8065ab9706b2232 as a4336bbbb7f762888859f3b46f9e8f40
+
+[ext_resource type="Script" path="res://game/props/basement/deep/coin_well.gd" id="ext_1"]
+
+[node name="DeepCoinWell" type="StaticBody3D" unique_id=1591986095]
+script = ExtResource("ext_1")

@@ -33,8 +33,8 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 21 | Exit 72, a rest stop (two stories) | A car and its radio, a store, laundry, motel rooms and keys, a phone booth, a road that comes back |
 | 22 | Bureau of Pending Matters | Take a number and see your matter through forms, stamps and windows; clerks' offices, an endless corridor |
 | 23 | Building security (four stories) | A round tower of screens that shows every camera in the building, a watch desk, a great searchlight, visitor registration with a badge and an X-ray, a tape library, switchboard, repair workshop, watcher's exam and the warden's rooms |
+| 24 | The basement (nine levels, B1 to B9) | Drive the parked cars, sort parcels and lost things with a forklift, start the building's generator, open a bank vault, live in a fallout shelter, run a subway train, and row through flooded tunnels to the oldest part |
 | Later | Auditorium | Lighting desk, microphone, slides |
-| Later | Mechanical floor | Breakers |
 
 ## Look
 
@@ -108,6 +108,8 @@ Each floor has one look, and new things on it keep to that.
 - **Evening Acres** (70 and 71) is a cul-de-sac of model homes built indoors under a painted sky, always ten to seven. Two houses open and are the same house, turned around. All the mail is for one person. Upstairs in No. 6 a plain door leads behind the sky, where the hour is set.
 - **Exit 72** (72 and 73) is an all-night highway rest stop, always 2:41 a.m. Three pumps and a car stand under one white canopy, with a store, a laundry and the Halfway Motel around it. The road runs both ways into fog and comes back here.
 - **The Bureau of Pending Matters** (74) is a waiting room where nobody is ahead of you, with clerks who are only voices. Your matter can be stated, photographed, approved, denied and left pending, then kept in a small dry drawer until you want it.
+
+**The basement.** Nine levels below the street, in six floors that get older on the way down: a parking garage, a freight and lost property hall, machine halls, a bank with a fallout shelter built round its vault, a subway station that never opened, and flooded waterworks over the first foundations. The elevator stops at each, and two stairs join each section to the next, which are swapped while the player is in a closed stairwell. What happens in one reaches the others: `Basement` keeps the power that the machine halls make. The look, story and plan are in [basement.md](basement.md).
 
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 

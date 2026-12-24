@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9dec5f2087bb4cfd63920fc062bea4b8 as 428b51c9a1d2a6f6cf153e0abb535d66
+
+[ext_resource type="Script" path="res://game/props/basement/garage/key_board.gd" id="ext_1"]
+
+[node name="GarageKeyBoard" type="StaticBody3D" unique_id=874156044]
+script = ExtResource("ext_1")
