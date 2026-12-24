@@ -29,7 +29,7 @@ ROOMS = [
     ("camera_studio", [-16, -15, -8, -9], BOARDS, CREAM, LOW), ("camera_darkroom", [-20, -15, -16, -9], BOARDS, NIGHT, LOW),
     ("cellar", [-8, -15, 8, -5], "deep_flags", NIGHT, LOW),
     ("alley", [8, -15, 20, -6], "haunted_cobbles", NIGHT, HIGH),
-    ("back_corridor", [8, -6, 10, 1.3], BOARDS, CREAM, LOW), ("desk_room", [10, -6, 15, 1.3], BOARDS, CREAM, LOW), ("desk_office", [15, -6, 20, 1.3], CARPET, CREAM, LOW),
+    ("back_corridor", [8, -6, 10, 1.3], BOARDS, CREAM, LOW), ("desk_room", [10, -6, 15, 1.3], BOARDS, CREAM, LOW), ("office_room", [15, -6, 20, 1.3], CARPET, CREAM, LOW),
     ("back_band_room", [8, 1.3, 20, 9.5], BOARDS, CREAM, LOW), ("booth", [8, 9.5, 14, 15], BOARDS, CREAM, LOW), ("back_dressing", [14, 9.5, 20, 15], CARPET, CREAM, LOW),
 ]
 

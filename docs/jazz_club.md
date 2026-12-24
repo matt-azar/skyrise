@@ -38,7 +38,8 @@ One storey. Coordinates are `[x, z]`, +x east, +z south. The elevator opens at (
 | Alley, built indoors | 8, -15, 20, -6 | 5.2 | `alley` |
 | Band room, corridor, star's dressing room | 8, 1.3, 20, 9.5 · 8, -6, 10, 1.3 · 14, 9.5, 20, 15 | 3.6 | `back` |
 | Recording booth, with a window on the stage | 8, 9.5, 14, 15 | 3.6 | `booth` |
-| Arranger's room, Gus Lull's office | 10, -6, 15, 1.3 · 15, -6, 20, 1.3 | 3.6 | `desk` |
+| Arranger's room | 10, -6, 15, 1.3 | 3.6 | `desk` |
+| Gus Lull's office | 15, -6, 20, 1.3 | 3.6 | `office` |
 
 Openings are in `WALLS` in `tools/floors/jazz_club.py`. Keep 1.2 m clear in front of every one, and a 1.2 m walk through every room. Clear the way from the foyer (x -9.5) and the kitchen door (x -15.2) into the hall, and along the hall's north side to the stage way (x 8, z 6.4). The tier under the booths is 0.3 m high, from (-11.5, 12.7) to (1.6, 14.85). Outside walls have windows on the west (kitchen, washrooms, darkroom), the south (hall, booth, dressing room) and the east (office, band room, dressing room). Cover them where a dark room or a club would: with something that opens, if it can.
 
