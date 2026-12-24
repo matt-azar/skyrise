@@ -203,7 +203,7 @@ func _build_tray(tray: Node3D, number: int) -> void:
 	BarMesh.merge(tray)
 	var entry: Dictionary = data().boxes.get(str(number), {})
 	if entry.has("doc"):
-		var page := (load("res://game/props/document.tscn") as PackedScene).instantiate() as Document
+		var page := Document.new()
 		page.name = "Page%d" % number
 		page.text = "basement_vault/" + String(entry.doc)
 		page.scale = Vector3.ONE * 0.62

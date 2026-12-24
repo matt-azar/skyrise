@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlcdo4dmlvvvr"
-path="res://.godot/imported/shelter_floor.jpg-61c905f3243b39876c2cfc32887300db.ctex"
+path.s3tc="res://.godot/imported/shelter_floor.jpg-61c905f3243b39876c2cfc32887300db.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/basement_vault/shelter_floor.jpg"
-dest_files=["res://.godot/imported/shelter_floor.jpg-61c905f3243b39876c2cfc32887300db.ctex"]
+dest_files=["res://.godot/imported/shelter_floor.jpg-61c905f3243b39876c2cfc32887300db.s3tc.ctex"]
 
 [params]
 

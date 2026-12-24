@@ -108,7 +108,12 @@ func _hang_up() -> void:
 	_receiver.show()
 	_tone.stop()
 	_voice.quiet()
-	sound("phone_hang", Vector3.ZERO, -8.0)
+	_click_down.call_deferred()
+
+
+func _click_down() -> void:
+	if is_inside_tree():
+		sound("phone_hang", Vector3.ZERO, -8.0)
 
 
 func _on_pressed(event: InputEvent) -> void:

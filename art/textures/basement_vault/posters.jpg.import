@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cujhm2dqry6nc"
-path="res://.godot/imported/posters.jpg-0f1c340bf7de86b190b153b1c0dcedd3.ctex"
+path.s3tc="res://.godot/imported/posters.jpg-0f1c340bf7de86b190b153b1c0dcedd3.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/basement_vault/posters.jpg"
-dest_files=["res://.godot/imported/posters.jpg-0f1c340bf7de86b190b153b1c0dcedd3.ctex"]
+dest_files=["res://.godot/imported/posters.jpg-0f1c340bf7de86b190b153b1c0dcedd3.s3tc.ctex"]
 
 [params]
 

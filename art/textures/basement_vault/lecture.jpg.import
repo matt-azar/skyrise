@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://qq1s7gpvh2cm"
-path="res://.godot/imported/lecture.jpg-66b4ba4f2537cfd075811ffa96aeffa6.ctex"
+path.s3tc="res://.godot/imported/lecture.jpg-66b4ba4f2537cfd075811ffa96aeffa6.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/basement_vault/lecture.jpg"
-dest_files=["res://.godot/imported/lecture.jpg-66b4ba4f2537cfd075811ffa96aeffa6.ctex"]
+dest_files=["res://.godot/imported/lecture.jpg-66b4ba4f2537cfd075811ffa96aeffa6.s3tc.ctex"]
 
 [params]
 

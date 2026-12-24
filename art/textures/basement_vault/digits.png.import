@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://7wji5ipiuyrd"
-path="res://.godot/imported/digits.png-5b15bc426719470a2fe7b80ccadecdfd.ctex"
+path.s3tc="res://.godot/imported/digits.png-5b15bc426719470a2fe7b80ccadecdfd.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/basement_vault/digits.png"
-dest_files=["res://.godot/imported/digits.png-5b15bc426719470a2fe7b80ccadecdfd.ctex"]
+dest_files=["res://.godot/imported/digits.png-5b15bc426719470a2fe7b80ccadecdfd.s3tc.ctex"]
 
 [params]
 

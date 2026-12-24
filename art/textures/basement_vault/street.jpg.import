@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dff70ik6r35i1"
-path="res://.godot/imported/street.jpg-08d14c017edda7faf3d86f3bc9d3edeb.ctex"
+path.s3tc="res://.godot/imported/street.jpg-08d14c017edda7faf3d86f3bc9d3edeb.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/basement_vault/street.jpg"
-dest_files=["res://.godot/imported/street.jpg-08d14c017edda7faf3d86f3bc9d3edeb.ctex"]
+dest_files=["res://.godot/imported/street.jpg-08d14c017edda7faf3d86f3bc9d3edeb.s3tc.ctex"]
 
 [params]
 
