@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/arcade/decor/pennants.gd" id="ext_1"]
+
+[node name="MemoPennants" type="StaticBody3D" unique_id=1284179529]
+script = ExtResource("ext_1")
