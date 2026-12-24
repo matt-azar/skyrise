@@ -98,6 +98,7 @@ func test_play_billiards() -> void:
 	check(table.rules.at[4].distance_to(Vector2(0.2, 0.2)) < 0.001, "the last ball moved")
 
 
+# At real speed: Ivy thinks on another thread.
 func test_chess_against_nobody() -> void:
 	var table := await enter("GamesChess")
 	await stand(table, Vector3(0.9, 0, 1.0))
