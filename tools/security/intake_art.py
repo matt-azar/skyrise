@@ -6,6 +6,8 @@
 Needs Pillow. It writes to art/textures/security/:
   intake_xray.webp    Eight bags as the X-ray sees them, 512 by 320, four to a row
   intake_prints.webp  Eight posters of 512 by 720, then sixteen signs of 512 by 152
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import math
 import random

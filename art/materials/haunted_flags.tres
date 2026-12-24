@@ -1,8 +1,8 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
-[ext_resource type="Texture2D" path="res://art/textures/haunted_flags/color.jpg" id="1"]
-[ext_resource type="Texture2D" path="res://art/textures/haunted_flags/normal.jpg" id="2"]
-[ext_resource type="Texture2D" path="res://art/textures/haunted_flags/arm.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://art/textures/deep_flags/color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/deep_flags/normal.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/deep_flags/arm.jpg" id="3"]
 
 [resource]
 resource_name = "haunted_flags"

@@ -10,7 +10,7 @@ Step-by-step instructions for common jobs are skills in `.claude/skills/`: `clou
 - Matt plays and approves each milestone before the next one starts.
 - The target is dellpc: GTX 1660 Ti (6 GB, no ray tracing hardware), Core i7-9750H. High must hold 60 fps at 1080p.
 - Story can add things. It must never block a floor, an elevator stop or an activity.
-- All brands, games and posters are invented.
+- Posters are real vintage ones wherever a public domain one fits (Matt asked for this). `tools/assets/vintage_posters.py` fetches them and puts them into the floors' pictures; run it again after any tool that redraws one of those pictures. A poster is invented only when it belongs to a floor's own story. Other brands and games are invented.
 - Player text uses American English and stays short.
 
 ## Dev notes
@@ -33,8 +33,8 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - Never edit `generated.tscn` or anything in `game/props/generated/`. Hand edits go in `floors/<id>/floor.tscn`, which the generator creates once and never writes again.
 - Ids become node names. Hand edits and saves refer to them, so renaming one breaks both.
 - To replace a grey-box prop with a finished model, give its entry in `data/props.json` a `scene`.
-- After changing a floor or `data/props.json`, run `scripts/bake FLOOR` for each floor affected and commit `lit.tscn`, `light.lmbake`, `light.exr` and `light.exr.import`. Until then the game warns and shows that floor without baked light. Changing only a material's color doesn't trigger the warning, but the bounced light will be out of date.
-- Baked light stays in the public repository for good, so bake a floor once its data is finished. A floor whose `light.exr` is over about 40 MB should set `"light_detail"` below 1. Where baking leaves black corners on a dark floor, `"faint_light"` in its data adds a little light everywhere.
+- After changing a floor or `data/props.json`, run `scripts/bake FLOOR` for each floor affected and commit `lit.tscn`, `light.lmbake` and `light.res`. If a `light.exr` is left over, run `scripts/pack_light`. Until then the game warns and shows that floor without baked light. Changing only a material's color doesn't trigger the warning, but the bounced light will be out of date.
+- Baked light stays in the public repository for good, so bake a floor once its data is finished. A floor whose `light.res` is over about 15 MB should set `"light_detail"` below 1. Where baking leaves black corners on a dark floor, `"faint_light"` in its data adds a little light everywhere.
 - Prop shapes in `data/props.json` can be boxes, cylinders or rounded boxes. Give a prop with many small parts `"merge": true` so it draws as one mesh, and `"lods": true` too if its shapes are round or fine, which adds plainer versions for far away. Props made from downloaded models are small scenes in `game/props/`.
 - A floor with many props of its own keeps them in `data/props/<floor>.json`, in the same format as `data/props.json`.
 - Other shapes are `lathe` (spun outline), `sphere`, `tube` (bar along a path) and `prism` (cut-out outline). A lathe is drawn from one side only: its outline must run upward on the outside, or the shape is inside out. A material can also be plain paint written in place, such as `"#a03020 r0.3 m1 g2"`: roughness, metal and glow.
@@ -77,6 +77,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `tools/city/fetch.py` downloads building outlines and streets from NYC Open Data into `data/city/`. `scripts/city` turns them into `game/city/generated/blocks.scn`. Both are committed, so neither is needed to play.
 - The city is on render layer 2, and its sky light only reaches that layer.
 - Run `tools/assets/compress.py FOLDER` on new pictures. Godot imports them uncompressed, which takes four to eight times the memory.
+- Then run `tools/assets/sizes.py`, which limits textures sharper than anyone can see: 512 dots a meter on surfaces, 1024 on models. It keeps the files whole, and leaves signs and pictures alone. Before fetching a texture, look in `docs/assets.csv` for its source: if another floor has it, use that copy in your material.
 - `tools/assets/fetch.py` downloads the textures, models and sounds listed in `docs/assets.csv`.
 
 ## Code
@@ -173,7 +174,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - The projector's lens, the screen and the balcony rail are lined up so the beam clears the rail. People standing in it throw a shadow (`Theater.shade`).
 - Render layer 6 (`Theater.ONLY_ON_FILM`) is seen by the camera behind the screen and never by the player.
 - A new noise for the foley room is a `foley_maker` with a sound from `art/sounds/`. Whatever is recorded there plays with The Haunted House.
-- For another poster, add its words to `data/theater/posters.json` and a function of the same name to `poster_art.gd`, then hang a `poster_case` with that `film`. Lobby cards, portraits, photographs, display cases and the clock are the `decor_*` props. `tools/theater/decor.py` makes their pictures.
+- For another poster, add it to `tools/assets/vintage_posters.json` and to the films in `vintage_posters.py`, run that, add its caption to `data/theater/posters.json`, then hang a `poster_case` with that `film`. Lobby cards, portraits, photographs, display cases and the clock are the `decor_*` props. `tools/theater/decor.py` makes their pictures.
 - `tools/theater/sounds.py`, `patterns.py` and `flipbooks.py` make the theater's sounds, wallpaper, carpet and flip books.
 
 ## Bowling

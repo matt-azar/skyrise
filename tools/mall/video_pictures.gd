@@ -21,7 +21,7 @@ func _run() -> void:
 	var chosen := ["patient_snail", "moon_office", "escalator", "forklift", "canoe", "potato", "denise", "elevator", "toast", "goose_unit"]
 	await _sheet("video_posters", chosen.map(func(id: String) -> Dictionary: return tapes.filter(func(tape: Dictionary) -> bool: return tape.id == id)[0]),
 			Vector2i(288, 432), 5, Art.cover.bind(true))
-	await _sheet("travel_posters", travel.places, Vector2i(288, 432), 5, Art.travel_poster)
+	await _sheet("travel_places", travel.places, Vector2i(288, 432), 5, Art.travel_poster)
 	await _sheet("salon_styles", salon.styles, Vector2i(288, 432), 5, Art.hairdo)
 	quit()
 

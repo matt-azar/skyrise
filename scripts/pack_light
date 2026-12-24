@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Compresses baked light for the graphics card, once, so nobody has to import it.
+#   scripts/pack_light                Every floor that still has a light.exr
+#   scripts/pack_light FLOOR...       Only these
+# scripts/bake does this itself. Use it on floors baked before that, or merged from
+# an older branch. It takes seconds to minutes for each floor, on the processor.
+set -euo pipefail
+source "$(dirname "$(readlink -f "$0")")/common.sh"
+isolate
+import_project
+floors=("$@")
+if [[ $# -eq 0 ]]; then
+	for file in "$root"/floors/*/light.exr; do
+		[[ -e "$file" ]] && floors+=("$(basename "$(dirname "$file")")")
+	done
+fi
+[[ ${#floors[@]} -gt 0 ]] || { echo "No floor has a light.exr."; exit 0; }
+pack=("$godot" --path "$root" --audio-driver Dummy --script res://tools/pack_light.gd -- "${floors[@]}")
+if command -v sway >/dev/null; then
+	SKYRISE_TIMEOUT="${SKYRISE_TIMEOUT:-3600}" "$root/scripts/offscreen" "${pack[@]}"
+else
+	xvfb-run -a "${pack[@]}"
+fi
