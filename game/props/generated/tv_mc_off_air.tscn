@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 86f87b2b75e834a9355f807e20b5797b as 54359601f7eacfe6123bbb968a154847
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tv_studio/tapes/off_air.gd" id="ext_2"]

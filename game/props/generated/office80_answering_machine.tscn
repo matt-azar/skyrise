@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 24f983e36379c15398adb1efbe532e19 as f3706f6940053d3f79133f9ae1a24034
 
 [ext_resource type="Material" path="res://art/materials/plastic_black.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/office80/office80_answering_machine.gd" id="ext_2"]

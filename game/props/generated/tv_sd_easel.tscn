@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 296ba0c714d8342deaeb01435b1a8ff3 as 0fe7780a0c12b6620e25ab3215fbb504
 
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tv_studio/dock/paint_flat.gd" id="ext_2"]

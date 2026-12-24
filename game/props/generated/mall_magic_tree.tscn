@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 5dfa1b3437064766812275dd7b3a0ffa as 44538dc2c86fddb6078485af3c83c945
 
 [ext_resource type="Script" path="res://game/props/mall/magic/tree.gd" id="ext_1"]
 

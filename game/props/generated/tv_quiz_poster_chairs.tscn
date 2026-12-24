@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from ab7c7e8b85c70f89f4ecff22a5ec274c as a6061fa1a1c41df11900e9454ae54eb2
 
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tv_studio/quiz/quiz_sign.gd" id="ext_2"]

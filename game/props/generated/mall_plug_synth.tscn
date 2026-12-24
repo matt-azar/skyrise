@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 6db804a7c43ef74fb87910a808709707 as 24475b4dc5bdb91c7f63b98f78b89ed0
 
 [ext_resource type="Script" path="res://game/props/mall/west16/synth.gd" id="ext_1"]
 

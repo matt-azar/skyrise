@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 6d25f16c98d34e6c12980dfb8aa736b5 as 0e37ae24e2e8138fb53933d710afa9f0
 
 [ext_resource type="Script" path="res://game/props/mall/west16/camcorder.gd" id="ext_1"]
 

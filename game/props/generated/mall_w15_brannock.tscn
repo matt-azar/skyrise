@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 5409ee08443866347c7f497ebd8bb6ef as aac609870cfe2df78b06c43528104224
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/west15/brannock.gd" id="ext_2"]

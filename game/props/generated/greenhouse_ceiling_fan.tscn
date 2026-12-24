@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 656aa2bf4037597db8bae40693602b09 as 246ef761758224a51d7b7275f48d7978
 
 [ext_resource type="Script" path="res://game/props/greenhouse/ceiling_fan.gd" id="ext_1"]
 

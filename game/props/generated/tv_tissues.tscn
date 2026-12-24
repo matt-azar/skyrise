@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b20fbb3b3bc3b1b1c09cb660a852c3ed as b10e8c23ee80eb786706f2da24189d26
 
 [ext_resource type="Script" path="res://game/props/tv_studio/dressing/makeup_tools.gd" id="ext_1"]
 

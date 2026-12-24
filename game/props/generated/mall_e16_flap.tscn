@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e35c0aa045d4cd21936f8eb445d370ba as 40c49bef4bebb2d68e5e33b7eac1e4a7
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/east16/flap.gd" id="ext_2"]

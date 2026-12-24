@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from eee22b920ad2a5e0a463dda6f6402549 as fc0d90683d5386d873430a4d9a86106c
 
 [ext_resource type="Script" path="res://game/props/mall/magic/snow.gd" id="ext_1"]
 

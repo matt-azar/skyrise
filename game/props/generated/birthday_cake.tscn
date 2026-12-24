@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 65cf26d4a7486f9809bfb42d3f774f85 as 9645aa1efbee7983141a9d4630bdceba
 
 [ext_resource type="Material" path="res://art/materials/cake.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lamp_glow.tres" id="ext_2"]

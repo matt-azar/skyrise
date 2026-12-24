@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 85affc2b8cdc901ea2917975cd619a1b as 9153d4c860627713d567be2a345ff436
 
 [ext_resource type="Material" path="res://art/materials/greenhouse_iron.tres" id="ext_1"]
 

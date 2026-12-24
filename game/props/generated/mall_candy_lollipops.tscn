@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from ceaac97120227b676d11c1ce500a3ee6 as b66cf2d34bc5741f95177d036d95adab
 
 [ext_resource type="Script" path="res://game/props/mall/east15/lollipops.gd" id="ext_1"]
 

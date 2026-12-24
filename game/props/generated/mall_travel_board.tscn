@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 4501a753fa49a6c779cc6bb56e3a3f85 as 51c1952805fd91a6455b5d1e1e5dff12
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/video/travel/flap_board.gd" id="ext_2"]

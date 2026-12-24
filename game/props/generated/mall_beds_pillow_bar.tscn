@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 35cb1eb1c1fa9ef33c9cbd70ea03cf52 as 35c971ff3d2c6fc6e30528a06087fad2
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/beds/pillow_bar.gd" id="ext_2"]

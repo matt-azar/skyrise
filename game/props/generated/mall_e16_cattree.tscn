@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from bb7e04f657c50d329ca818b36d20db4c as 59ff447bcc7d8ece4a4fd205d887af91
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/east16/cat_tree.gd" id="ext_2"]

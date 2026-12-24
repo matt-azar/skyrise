@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 91b9d7e6ab649953c04d1b69b8ae6900 as 742d603c055a2589d5acc78d32a8bb7a
 
 [ext_resource type="Script" path="res://game/props/mall/east15/plush_shelf.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from fe50840765070ea3690ca8f7cc6353b3 as f5fce8b7726c8b6cc6aab3a25f7f7def
 
 [ext_resource type="Material" path="res://art/materials/walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/video/vcr.gd" id="ext_2"]

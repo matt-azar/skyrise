@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 0ee4171e90ac7f4c36f582e2a4e39622 as 3e4a6670be4d156589c59868b2130f8f
 
 [ext_resource type="Script" path="res://game/props/mall/beds/sleep_machine.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from ad92b6e2f8899b868ca04ef1d0b197b6 as 37769dd2d6840a2cd66029c09793a348
 
 [ext_resource type="Script" path="res://game/props/mall/video/card_maker.gd" id="ext_1"]
 

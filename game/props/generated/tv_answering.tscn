@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 1eab04dfe8b9da0a442edc3dd1d197b4 as 0243ca5f953093dcf8cfa93cf09a19d4
 
 [ext_resource type="Script" path="res://game/props/tv_studio/dressing/answering_machine.gd" id="ext_1"]
 

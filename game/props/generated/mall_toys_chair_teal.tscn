@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 4fc01ae0b75ff3eaaeb5ebfae628ffd1 as 4cbe684f9088f4e50c44fdf08838b1b8
 
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/east15/still.gd" id="ext_2"]

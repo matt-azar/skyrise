@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 1ff064adba20ee691229053c27528bb6 as 8929371e784d09c8413e0826414132c6
 
 [ext_resource type="Script" path="res://game/props/mall/east16/bowls.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 8e008caa433e7e39e9f6ac4e080bb320 as e86c3a285124cc0ea1970492fb8af147
 
 [ext_resource type="Script" path="res://game/props/mall/west16/envelopes.gd" id="ext_1"]
 

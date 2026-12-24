@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 411773b155342176a2184d1b8fba27cd as 5387ec4446261dccc4af63f9adcc639b
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/mall_magic_night.tres" id="ext_2"]

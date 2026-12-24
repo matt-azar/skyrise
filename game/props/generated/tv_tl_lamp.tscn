@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 70f521fa39d2b7771726e938de5b3232 as abf6116bbe0acae44ad4622eaa4aeb4e
 
 [ext_resource type="Script" path="res://game/props/tv_studio/tapes/switch_lamp.gd" id="ext_1"]
 

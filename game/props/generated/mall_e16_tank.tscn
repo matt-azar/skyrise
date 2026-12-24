@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 73dc28ee628b651bc941de3354f8d9b0 as 21c341cfc245bdbb4a2dfec25e73a301
 
 [ext_resource type="Script" path="res://game/props/mall/east16/tank.gd" id="ext_1"]
 

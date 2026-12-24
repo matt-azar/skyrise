@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 891684ae2e093c4b714c94924e3cb274 as 0fcdf91ec03114ab69a63dd50e3c4b8e
 
 [ext_resource type="Script" path="res://game/props/mall/east15/horse.gd" id="ext_1"]
 

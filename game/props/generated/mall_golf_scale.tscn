@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from f9fbc8b9cda4c9af9006bed925ba828f as 227917ca0f6a8f5545a38bd3003b0d2e
 
 [ext_resource type="Script" path="res://game/props/mall/golf/scale.gd" id="ext_1"]
 

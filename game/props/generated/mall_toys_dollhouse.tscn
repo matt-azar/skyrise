@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 928442ff740d7825df6576b2afc75fda as 722674d81adc79239f9a8059d1c1bf3a
 
 [ext_resource type="Script" path="res://game/props/mall/east15/dollhouse.gd" id="ext_1"]
 

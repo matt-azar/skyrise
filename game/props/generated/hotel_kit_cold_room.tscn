@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 300eef85728fc108b12901f864c580e8 as cf2bc291e06cc15e2a9ed9e22f42834e
 
 [ext_resource type="Material" path="res://art/materials/hotel_brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hotel_china.tres" id="ext_2"]

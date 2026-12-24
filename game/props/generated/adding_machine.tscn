@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 7db339213a16cf0e3962840660d55a44 as 5e6b53750e48fb6ef614e3ee3e178e3d
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/theater/manager_adding_machine.gd" id="ext_2"]

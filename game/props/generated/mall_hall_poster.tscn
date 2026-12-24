@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 187f545e4f662025d8a3c11266862fb8 as 3c662e24ebac299c5aab024c3220128c
 
 [ext_resource type="Script" path="res://game/props/mall/hall_poster.gd" id="ext_1"]
 

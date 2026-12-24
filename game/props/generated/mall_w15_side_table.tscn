@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from d632e9f33942fbb3e7f3636acf7a2510 as c60e6ee391a66e38714cbe774aeb4a20
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/museum_marble.tres" id="ext_2"]

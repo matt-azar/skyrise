@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from d0a4d4861656e652262b22150bdf1260 as 262629a4bbac146be55cb3ec71fbb141
 
 [ext_resource type="Script" path="res://game/props/office80/reach.gd" id="ext_1"]
 

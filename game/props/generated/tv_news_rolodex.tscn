@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 1c3bb132f2b4ebf31be6382d73611f63 as 867a3033ba6c470398dcd6d0f7fc6698
 
 [ext_resource type="Script" path="res://game/props/tv_studio/news/rolodex.gd" id="ext_1"]
 

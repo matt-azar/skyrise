@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from aa9712c052f8264a4e3e72cd58552922 as 8ab9393d4a474c54c1b0c4d29bf50c0b
 
 [ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/penthouse/bedroom_lamp.gd" id="ext_2"]

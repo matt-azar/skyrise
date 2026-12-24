@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 4c4016769cd8b77666e63c02f2b2f2f0 as 5cabf9129f62997c2cba85ce152696df
 
 [ext_resource type="Material" path="res://art/materials/walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/west16/late_tv.gd" id="ext_2"]

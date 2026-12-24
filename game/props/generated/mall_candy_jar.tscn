@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 2ccb3e44c9480f8cc3dd03be4b2bd134 as 843d8b40d3745c97a72d98c47cd0b0ef
 
 [ext_resource type="Script" path="res://game/props/mall/east15/jar.gd" id="ext_1"]
 

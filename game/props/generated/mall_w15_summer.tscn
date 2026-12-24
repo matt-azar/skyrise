@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 6921be3a46cdb22fd3f02d73c9693732 as 170aec7cefc5a377b1c27d79f7dd900e
 
 [ext_resource type="Material" path="res://art/materials/white_gloss.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_2"]

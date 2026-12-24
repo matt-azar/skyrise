@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 1ecca0c6324deb35d664cf5ad02e505a as 81904b06b3b6e9fee77b4283cb7a16cd
 
 [ext_resource type="Script" path="res://game/props/mall/golf/course.gd" id="ext_1"]
 

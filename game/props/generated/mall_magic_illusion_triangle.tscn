@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 33be96a4a3bb03034e8dc0c73eb84b1b as 0006459d372879d7f64a99d82d601d3a
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/magic/illusion.gd" id="ext_2"]

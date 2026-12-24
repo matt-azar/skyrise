@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 64768281b6baed336b920cdc8d3ad78d as fd6a53cbcc63799982ac2f906c821d58
 
 [ext_resource type="Script" path="res://game/props/mall/magic/cards.gd" id="ext_1"]
 

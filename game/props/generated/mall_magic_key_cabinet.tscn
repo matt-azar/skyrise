@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 9d26877c8d2368f30df9b46061e8a1d1 as 77e155e76d4026d7e4f7e11211fad819
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/magic/keys.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 65b3a6cde48a22dbbc30ec28500e3d2c as 89b0fec8ac0e397cbfb6c17ec919cf29
 
 [ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/travertine.tres" id="ext_2"]

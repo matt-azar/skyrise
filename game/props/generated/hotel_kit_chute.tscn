@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 3502456b475c709c3c0d8b2cbf3bd572 as da40645d82c8bfb77d1372a932a2481f
 
 [ext_resource type="Material" path="res://art/materials/hotel_brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hotel_gold.tres" id="ext_2"]

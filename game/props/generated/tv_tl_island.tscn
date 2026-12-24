@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c3df7107d17c5d8110b67485d3fc1c4f as 2044f3c1eae0ad15d6d9d91e24c52e72
 
 [ext_resource type="Script" path="res://game/props/tv_studio/tapes/tape_rack.gd" id="ext_1"]
 

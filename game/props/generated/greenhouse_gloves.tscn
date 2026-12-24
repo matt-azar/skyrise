@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 7193bf1ff946eff3fc2a6bbc8a2d1cdf as 5d5df65a0d3073a2c7e232ef985d6710
 
 [ext_resource type="PackedScene" path="res://art/models/garden_gloves_01/garden_gloves_01.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/greenhouse/tool.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 83dc5b8db5f212f15780682ad46dc3eb as 6499e7efc1b5e0912e746d9431954eb1
 
 [ext_resource type="Script" path="res://game/props/mall/west15/snow_window.gd" id="ext_1"]
 

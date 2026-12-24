@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 75c2db81866844b775c3e639d4e5b9fc as ef055b8139f6591f1ea4c606daa6bde3
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/east16/register.gd" id="ext_2"]

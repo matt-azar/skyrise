@@ -81,7 +81,7 @@
       {"id": "ephemeral", "q": "What does ephemeral mean?", "a": ["Gone before long", "Made of iron", "Hard to climb", "Twice a year"]},
       {"id": "letter_e", "q": "Which letter is used most in English?", "a": ["E", "S", "T", "Z"]},
       {"id": "homophones", "q": "Which words sound alike but mean different things?", "a": ["Homophones", "Acronyms", "Vowels", "Limericks"]},
-      {"id": "ambiguous", "q": "What does ambiguous mean?", "a": ["Having two meanings", "Using both hands", "Living in water", "Walking slowly"]},
+      {"id": "ambiguous", "q": "What does ambiguous mean?", "a": ["Having more than one meaning", "Using both hands", "Living in water", "Walking slowly"]},
       {"id": "vision", "q": "Tele is Greek for far. What is the Latin half of television?", "a": ["Sight", "Sound", "Box", "Friend"]},
       {"id": "letter_q", "q": "Which letter is in no American state's name?", "a": ["Q", "J", "X", "Z"]}
     ] }

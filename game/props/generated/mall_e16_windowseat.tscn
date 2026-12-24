@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 416f493716cd285b05b3af28f673005b as 22ff3122c9e0f01302495d33b71126f0
 
 [ext_resource type="Material" path="res://art/materials/walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

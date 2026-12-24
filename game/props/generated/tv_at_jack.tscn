@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 5f8602af4f3ddd76f92555e430f1134e as 89ce1a9ce9b2759317fafd1f47cb9cc2
 
 [ext_resource type="Script" path="res://game/props/tv_studio/attic/jack_box.gd" id="ext_1"]
 

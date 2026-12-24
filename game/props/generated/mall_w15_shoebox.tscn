@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 3b0bca1ff9295c5b611d915821629ff5 as 6a3b68592bc98bc31b862ff6ce19f571
 
 [ext_resource type="Script" path="res://game/props/mall/west15/shoebox.gd" id="ext_1"]
 

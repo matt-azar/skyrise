@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from bb8e951fcc22baa97011401f54ed1cd3 as 4bb823646ff9404fbcd5fd22fad3d56e
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tv_studio/tapes/splicer.gd" id="ext_2"]

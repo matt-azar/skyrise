@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 5a93966f5c4b25097718a54121d76344 as 07b0efe5ee09d518bfb384bb631727d7
 
 [ext_resource type="Material" path="res://art/materials/plastic_black.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/office80/desk_fan.gd" id="ext_2"]

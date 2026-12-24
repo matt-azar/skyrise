@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from ce38603275b0795f4d0b67c4f23c8bd7 as bdb3630d3b402bfffeffa50166c5947e
 
 [ext_resource type="Script" path="res://game/props/greenhouse/bonsai.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 147132b50730cf9453cd404b0bf0da7d as c1ddfecbb4c9c51645069c4ac9320ad3
 
 [ext_resource type="Script" path="res://game/props/tv_studio/news/trash.gd" id="ext_1"]
 

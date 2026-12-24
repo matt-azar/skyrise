@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b06da14a030c8ffa52f08f4134c4d21e as 924ed373136260aba86877f2d1d4c795
 
 [ext_resource type="Script" path="res://game/props/tv_studio/studio_a/weather_wall.gd" id="ext_1"]
 

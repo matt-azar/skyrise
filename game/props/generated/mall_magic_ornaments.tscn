@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 5507af0e4d9a2ac18b0a2fede76536ec as fd54313d4dc4cd8f98f966864e6752be
 
 [ext_resource type="Script" path="res://game/props/mall/magic/ornaments.gd" id="ext_1"]
 

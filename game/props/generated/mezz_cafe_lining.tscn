@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 3dd238ad3b69db4511ff98361b33e39c as 94893adaddc6119899014d8fa24d0f94
 
 [ext_resource type="Material" path="res://art/materials/marble_black.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_2"]

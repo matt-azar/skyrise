@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 2fee54581b0390b697c81fe8758b542f as 58fe20a214183fe0f6b6ff97fa9ad1d1
 
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/west16/massage_chair.gd" id="ext_2"]

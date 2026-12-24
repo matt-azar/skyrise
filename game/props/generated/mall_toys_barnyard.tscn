@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 19e7c7a1b5ae61d828e1dae19a338001 as 161b9928f09b8f19313dec9c26ce1535
 
 [ext_resource type="Script" path="res://game/props/mall/east15/barnyard.gd" id="ext_1"]
 

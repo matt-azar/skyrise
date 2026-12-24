@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 4e020c1650ecc33c66f2d56c425c39a8 as 528c085ccd45ad23552b08d515e550ce
 
 [ext_resource type="Script" path="res://game/props/mall/east15/still.gd" id="ext_1"]
 

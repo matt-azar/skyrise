@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 69921f7e560a83b9d9e12a2abb7c3565 as 965bca3c9cde4c7db311d14904f6bc49
 
 [ext_resource type="Material" path="res://art/materials/lamp_glow.tres" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 9c4d2207be125a1ef40c544cfc7e0522 as 7ea04be0ca7896dd2f3ce1d44bf446d2
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/plastic_black.tres" id="ext_2"]

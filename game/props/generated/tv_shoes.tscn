@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 80c3a4d141e87f8d91fd0195b673ca01 as 4d177d3707800bcbb57201150a5840c9
 
 [ext_resource type="Script" path="res://game/props/tv_studio/dressing/shoes.gd" id="ext_1"]
 

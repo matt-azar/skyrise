@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b22378a5d67e22264cc2e73df61dab5f as 82fbde7b40df84d5520aa988efc40e77
 
 [sub_resource type="StandardMaterial3D" id="paint_813b3958ab"]
 resource_name = "#d86c9c r0.5"

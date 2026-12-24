@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e211a234a05297136227e3f5bc68c1ea as 60fcafecf38392a9fd2bc41dccb70525
 
 [ext_resource type="Material" path="res://art/materials/walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mezzanine/signed_beam.gd" id="ext_2"]

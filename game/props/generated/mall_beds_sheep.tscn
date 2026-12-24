@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 454728587cf3e9e53f81f73046e71c6b as 54d0f27b3f0c3d5d04601339ffcf0171
 
 [ext_resource type="Script" path="res://game/props/mall/beds/sheep.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 9a63b0277c9883e583ccfdca0c4d04bf as 99cd0a15dd2f7daa71edf1aba97eaac1
 
 [ext_resource type="Script" path="res://game/props/tv_studio/studio_a/cue_sign.gd" id="ext_1"]
 

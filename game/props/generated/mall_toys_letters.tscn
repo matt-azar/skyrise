@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from b1bc2ac11bbf7795d9c52d365a848204 as a275cef4e60cd0524fe0394c3b6766c4
 
 [ext_resource type="Script" path="res://game/props/mall/east15/letters.gd" id="ext_1"]
 

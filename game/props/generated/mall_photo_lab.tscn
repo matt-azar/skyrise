@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 494cadd5fde14df74d4df9bdcf8925c1 as f1bb0eaa5edade19b725b7e81f4b79b5
 
 [ext_resource type="Script" path="res://game/props/mall/west16/minilab.gd" id="ext_1"]
 

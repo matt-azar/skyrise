@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 5271dd9ba3b7e40f9112152d7dfc09cb as aa8210d21b6a46600ced899948684dc6
 
 [ext_resource type="Script" path="res://game/props/mall/west16/standee.gd" id="ext_1"]
 

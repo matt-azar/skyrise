@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from a9836cc85094ed46ffde8587f5d5d680 as 3acd6b154cbfb12cf6431fedbcf8e0e0
 
 [ext_resource type="Script" path="res://game/props/tv_studio/tapes/putting.gd" id="ext_1"]
 

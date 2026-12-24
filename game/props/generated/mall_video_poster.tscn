@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from b615d39d4811e99dea0011d6c4278a9c as 21cfa21b5f5ad9c11a0395d2b1b0d5a0
 
 [ext_resource type="Script" path="res://game/props/mall/video/poster.gd" id="ext_1"]
 

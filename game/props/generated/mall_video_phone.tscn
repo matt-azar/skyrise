@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from de5231707f15939e366641ddf29245a1 as 5a9e3f08ee4a3bc148f91b8ecba41f48
 
 [ext_resource type="Script" path="res://game/props/mall/video/phone.gd" id="ext_1"]
 

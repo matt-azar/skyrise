@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 15c57d9e754357a973e46ce391adec71 as ef72e8efdde7918ee4ae6b48f05bf543
 
 [ext_resource type="Script" path="res://game/props/mall/magic/microphone.gd" id="ext_1"]
 

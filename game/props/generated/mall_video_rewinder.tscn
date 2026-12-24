@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 42d4703710f2720c8ccb238d2722eea8 as c48b290a61bdbda539af3ef076a8e63b
 
 [ext_resource type="Script" path="res://game/props/mall/video/rewinder.gd" id="ext_1"]
 

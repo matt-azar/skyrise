@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from a60b6113010e2b24d85d7d8be2c91095 as d779c944f6bcc3411b3ca6622e707121
 
 [ext_resource type="Script" path="res://game/props/mall/video/salon/mirror.gd" id="ext_1"]
 

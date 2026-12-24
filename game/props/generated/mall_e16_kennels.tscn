@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 37a096125153579752db2baeef07b409 as 7c3dc62770c4414f608c1dface9c9c12
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/east16/kennels.gd" id="ext_2"]

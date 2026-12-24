@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 7799910f9b3926dc4c4098875ec60a23 as 8ebbd89a2fadbb70bb6548c6d5df6e1c
 
 [ext_resource type="Script" path="res://game/props/mall/west16/home_computer.gd" id="ext_1"]
 

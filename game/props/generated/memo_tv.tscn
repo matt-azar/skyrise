@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 7fd119307a396be1c6bb6da8299f0d74 as 9ba169b3f193154ddb423effd4688b23
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/walnut.tres" id="ext_2"]

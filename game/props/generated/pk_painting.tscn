@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 7de891d5750ffc774264fbe0dc02cfb5 as 03db643bdebeeea8a0e54820802412a2
 
 [ext_resource type="Script" path="res://game/props/penthouse/dining_painting.gd" id="ext_1"]
 

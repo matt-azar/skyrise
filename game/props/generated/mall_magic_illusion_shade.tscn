@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 26cd83ef36db29f0927870a397d96e8f as 33d4520a47aca97f91f6819f8dc9f586
 
 [ext_resource type="Script" path="res://game/props/mall/magic/illusion.gd" id="ext_1"]
 

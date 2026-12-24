@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 447b3c2a6ef445e35248fdd0c8f76cb0 as 2a337ba58698550e473796c1dbb48e85
 
 [ext_resource type="Script" path="res://game/props/mall/magic/throne_camera.gd" id="ext_1"]
 

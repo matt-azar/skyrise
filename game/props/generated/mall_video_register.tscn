@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 2705653acdf70bcac383ae035232312c as 1958a987aaecf14e81fc2695ddcb3028
 
 [ext_resource type="Script" path="res://game/props/mall/video/register.gd" id="ext_1"]
 

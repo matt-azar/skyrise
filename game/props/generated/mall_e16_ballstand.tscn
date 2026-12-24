@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 39a3e4ecd468ac47dfa1684ee35e4e77 as 701ca5c81b995a8ebc3d407cbc8ed937
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/east16/ball_box.gd" id="ext_2"]

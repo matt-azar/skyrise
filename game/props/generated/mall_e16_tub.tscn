@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from a1895644f0ab7fa1afc2f1609056335a as 5795f0e6246adc5a84a4d7a98531e671
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/east16/poke.gd" id="ext_2"]

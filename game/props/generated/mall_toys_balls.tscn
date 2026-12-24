@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 891eee081485e33c380daf3285d502df as 6bef946f04f80674066ddbc076b37c6a
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/east15/ball_bin.gd" id="ext_2"]

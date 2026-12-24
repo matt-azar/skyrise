@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 75db905716c93035e1725d18d95fed47 as d212aea3754281c321d73c81b20b1d3b
 
 [ext_resource type="Script" path="res://game/props/tv_studio/news/raised.gd" id="ext_1"]
 

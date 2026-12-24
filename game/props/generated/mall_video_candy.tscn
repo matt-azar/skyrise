@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 70847b5f61d5dea90e6eb095ea9b4e3b as 3e48639b19b29d9ec6544f2de24986c2
 
 [ext_resource type="Script" path="res://game/props/mall/video/candy.gd" id="ext_1"]
 

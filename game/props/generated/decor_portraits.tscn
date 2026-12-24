@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 5717bfd114a6b437776cb313e32c4e0c as 1f6922be94becfb2469220499920aac6
 
 [ext_resource type="Script" path="res://game/theater/decor_portraits.gd" id="ext_1"]
 

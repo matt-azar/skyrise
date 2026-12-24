@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from dcb12227036feff62779d78dbfe7ec10 as 32c83e3a1cd331fa88012156fdb02319
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/east15/claw.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 86279639a4996be53ca4f21db104c257 as b5318c81c73afc03fba301d11c4149df
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tv_studio/control/fountain.gd" id="ext_2"]

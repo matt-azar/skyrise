@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 9ffae7ef2a88643178dcf81e53fd78f0 as 447fba8fd09942c28a2cf43747b89b1a
 
 [ext_resource type="Script" path="res://game/props/mall/video/travel/booking.gd" id="ext_1"]
 

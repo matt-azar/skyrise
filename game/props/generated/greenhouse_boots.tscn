@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from a5d24a0762d5eea4e317763f34e2f49c as 5acf7007da44ab27a04f968a091a07a6
 
 [ext_resource type="PackedScene" path="res://art/models/rubber_boots/rubber_boots.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/greenhouse/look.gd" id="ext_2"]
