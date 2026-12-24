@@ -1,6 +1,6 @@
 extends Prop
-## A builder's half-model of the Essex on a board: only one side of her, which is
-## all that was needed afterward.
+## A builder's half-model of the Essex on a board: only one side of her,
+## as builders made them.
 
 const LONG := 1.5
 
@@ -19,4 +19,4 @@ func _ready() -> void:
 	part(Ironwork.join(pieces, "moby_library_essex"), Vector3.ZERO)
 	handle("Look at the half-model", Vector3(1.9, 0.75, 0.25), Vector3(0, 0.08, 0.1), func(_player: Player) -> void:
 		sound("moby_library_ivory", Vector3.ZERO, -16.0, 0.6)
-		Captions.say(self, "The Essex, of Nantucket. The other half was not required."))
+		Captions.say(self, "The whaleship Essex, of Nantucket, built in 1799."))

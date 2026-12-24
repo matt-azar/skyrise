@@ -1,5 +1,5 @@
 extends Prop
-## High card, against whoever left the other hand on the table.
+## High card. The house's score counts too.
 
 const RANKS := "2 3 4 5 6 7 8 9 10 J Q K A"
 const SUITS: Array[Array] = [["Spades", "#1a1a1c"], ["Hearts", "#a01c1c"], ["Clubs", "#1a1a1c"], ["Diamonds", "#a01c1c"]]
@@ -61,5 +61,5 @@ func _on_used(_player: Player) -> void:
 		mine += 1
 	else:
 		theirs += 1
-	Captions.say(self, "%s You %d, the empty chair %d." % ["Yours." if won else "Theirs.", mine, theirs])
+	Captions.say(self, "%s You have won %d, the house %d." % ["Yours is higher." if won else "The house wins.", mine, theirs])
 	_busy = false

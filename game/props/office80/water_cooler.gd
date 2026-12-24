@@ -71,7 +71,7 @@ func _process(delta: float) -> void:
 		var kind := "cold" if i == 0 else "hot"
 		_taps[i].prompt = "Fill with %s water" % kind if held != null and held.data.has("water") else "Press the %s tap" % kind
 	_quiet -= delta
-	if _quiet <= 0.0: # It does this by itself, always when it is quiet.
+	if _quiet <= 0.0: # A bubble goes up now and then, as they do.
 		_quiet = randf_range(35.0, 90.0)
 		glug(1)
 

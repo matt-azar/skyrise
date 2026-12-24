@@ -36,7 +36,7 @@ static func cupboard(prop: Prop, inside: Node3D, holds: String, width: float, sh
 			_mesh(inside, "jars", _jars, Vector3.ZERO)
 			PenthouseLarder.offer(prop, PenthouseLarder.make("olives"), Vector3(-0.12, up, 0.06), inside)
 			PenthouseLarder.offer(prop, PenthouseLarder.make("olives"), Vector3(-0.02, up, 0.04), inside)
-			_one_for_ivy(prop, inside, Vector3(0.14, up, 0.05))
+			_cherry_jar(prop, inside, Vector3(0.14, up, 0.05))
 		"biscuits":
 			_tin(inside, "GINGER", Vector3(-0.13, 0, -0.03), 9)
 			_stack(inside, 1, Vector3(0.08, 0, 0.05), 0.095)
@@ -79,7 +79,7 @@ static func cupboard(prop: Prop, inside: Node3D, holds: String, width: float, sh
 			for i: int in 3:
 				PenthouseLarder.offer(prop, PenthouseLarder.glass(), Vector3((i - 1) * 0.14, up, 0.02), inside)
 		"bare":
-			_note(prop, inside, "Saved for the good service.", Vector3(0, up, 0.05))
+			_note(prop, inside, "The shelf is empty.", Vector3(0, up, 0.05))
 		_:
 			pass
 
@@ -101,10 +101,10 @@ static func drawer(prop: Prop, inside: Node3D, holds: String) -> void:
 			_mesh(inside, "linen", _linen, Vector3(0, 0, 0.02))
 		"cards":
 			_mesh(inside, "cards", _cards, Vector3.ZERO)
-			_note(prop, inside, "Every card says Thursday.", Vector3(0.0, 0, 0.05))
+			_note(prop, inside, "Invitations to dinner on Thursday.", Vector3(0.0, 0, 0.05))
 		"odds":
 			_mesh(inside, "odds", _odds, Vector3.ZERO)
-			_note(prop, inside, "A key for a room on a floor that stops at noon.", Vector3(-0.1, 0, 0.06), "Look at the key", 0.14)
+			_note(prop, inside, "A small brass key without a tag.", Vector3(-0.1, 0, 0.06), "Look at the key", 0.14)
 		"rope":
 			PenthouseLarder.offer(prop, PenthouseLarder.make("chocolate"), Vector3(0.05, 0, 0.05), inside, 0.3)
 			_mesh(inside, "string", func() -> Mesh: return PenthouseLarder.gather([[PenthouseLarder.orb(Vector3(0.08, 0.07, 0.08), "#c8b48a r0.95"), Vector3(-0.12, 0.034, 0.06)]]), Vector3.ZERO)
@@ -223,18 +223,18 @@ static func _shaker() -> Mesh:
 		[PenthouseLarder.turned([Vector2(0, 0.004), Vector2(0.06, 0), Vector2(0.075, 0.02), Vector2(0.08, 0.13), Vector2(0.084, 0.135), Vector2(0.078, 0.135), Vector2(0.07, 0.02), Vector2(0, 0.012)], PenthouseLarder.SILVER, 28), Vector3(0.1, 0, 0.0)]])
 
 
-## Something set aside with a tag on it.
-static func _one_for_ivy(prop: Prop, inside: Node3D, at: Vector3) -> void:
-	_mesh(inside, "ivys jar", func() -> Mesh: return PenthouseLarder.gather([
+## A jar with a label on it.
+static func _cherry_jar(prop: Prop, inside: Node3D, at: Vector3) -> void:
+	_mesh(inside, "cherry jar", func() -> Mesh: return PenthouseLarder.gather([
 		[PenthouseLarder.disc(0.04, 0.09, "#7a1420 r0.25"), Vector3(0, 0.049, 0)],
 		[PenthouseLarder.turned([Vector2(0.042, 0), Vector2(0.044, 0.005), Vector2(0.044, 0.11), Vector2(0.034, 0.125)], "#cfe0dc r0.05 a0.2", 20), Vector3.ZERO],
 		[PenthouseLarder.disc(0.038, 0.018, PenthouseLarder.BRASS), Vector3(0, 0.132, 0)],
 		[Blocks.box_mesh(Vector3(0.05, 0.03, 0.001), "#efe6cc r0.9"), Vector3(0, 0.06, 0.0455)]]), at)
-	var tag := prop.words("Ivy's.", 0.018, at + Vector3(0, 0.06, 0.0465), Color("25356b"), "hand", inside)
+	var tag := prop.words("Cherries", 0.012, at + Vector3(0, 0.06, 0.0465), Color("25356b"), "hand", inside)
 	tag.pixel_size = 0.0003
-	prop.handle("Open Ivy's jar", Vector3(0.1, 0.15, 0.1), at + Vector3(0, 0.07, 0), func(_player: Player) -> void:
+	prop.handle("Look at the jar", Vector3(0.1, 0.15, 0.1), at + Vector3(0, 0.07, 0), func(_player: Player) -> void:
 		prop.sound("click", at, -10.0, 0.7)
-		Captions.say(prop, "Cherries. The lid won't turn. It is not your jar."), inside)
+		Captions.say(prop, "Cherries in syrup. The lid is stuck."), inside)
 
 
 static func _note(prop: Prop, inside: Node3D, line: String, at: Vector3, prompt := "Look closer", wide := 0.2) -> void:

@@ -87,4 +87,4 @@ func _shoot(by: Player) -> void:
 		held.pose = rest
 	_busy = false
 	var left := EXPOSURES - room.film().size()
-	Captions.say(self, "%d left on the roll." % left if left != 1 else "One left on the roll.")
+	Captions.say(self, "%d left on the roll." % left if left != 1 else "1 left on the roll.")

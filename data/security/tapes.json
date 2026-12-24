@@ -2,86 +2,86 @@
   "lost": [
     {
       "id": "none_basement",
-      "number": "B2",
-      "name": "Lower basement"
+      "number": "X1",
+      "name": "Loading dock"
     },
     {
       "id": "none_13",
-      "number": "13½",
-      "name": "Between"
+      "number": "X2",
+      "name": "Stairwell C"
     },
     {
       "id": "none_33",
-      "number": "33",
-      "name": "The other one"
+      "number": "X3",
+      "name": "Service hall"
     },
     {
       "id": "none_82",
-      "number": "82",
+      "number": "X4",
       "name": "Roof garden"
     },
     {
       "id": "none_0",
-      "number": "0",
-      "name": "No title"
+      "number": "X5",
+      "name": "Test recording"
     },
     {
       "id": "none_47",
-      "number": "47",
-      "name": "This one, before"
+      "number": "X6",
+      "name": "Old guard room"
     }
   ],
   "labels": [
-    "LEVEL 9. OCT. 3, 1956. Nothing. Initialed E.P.",
-    "LEVEL 12. A chair. See card index, CHAIRS.",
-    "LOBBY. Rain, eight hours. Initialed R.O.",
-    "LEVEL 30. Plant moved. Plant moved back.",
-    "LEVEL 22. Corridor. Tape is two minutes longer than the night.",
-    "LEVEL 5. Fish. All present.",
-    "LEVEL 45. Nobody on set. Applause.",
-    "LEVEL 17. Clean. Too clean? Initialed IVY.",
-    "ELEVATOR. Doors open, doors close. 1,140 times.",
-    "LEVEL 10. The film ran. Nobody ran it.",
-    "LEVEL 58. Leaves.",
-    "LEVEL 27. One box, going home by itself.",
-    "The label says SEE OTHER SIDE. The other side says the same.",
-    "LEVEL 80. Party. No guests.",
-    "Your floor. Your birthday. Nothing."
+    "LEVEL 9. October 3, 1956. Initialed E.P.",
+    "LEVEL 12. January 9, 1962. Two cameras out.",
+    "LOBBY. August 14, 1959. Initialed R.O.",
+    "LEVEL 30. May 2, 1964. Plants delivered.",
+    "LEVEL 22. November 20, 1966. Corridor only.",
+    "LEVEL 5. June 1, 1967. Tank cleaning.",
+    "LEVEL 45. March 8, 1970. Studio A.",
+    "LEVEL 17. July 19, 1958. Initialed D.L.",
+    "ELEVATOR. February 11, 1969. Inspection day.",
+    "LEVEL 10. September 5, 1965. New projector.",
+    "LEVEL 58. April 30, 1968. Watering, 6 to 7.",
+    "LEVEL 27. October 12, 1970. Furniture moved in.",
+    "LEVEL 3. The date on this label has faded.",
+    "LEVEL 80. December 31, 1969. Private party.",
+    "LEVEL 14. March 27, 1963. Initialed M.A."
   ],
   "returns": [
-    "Returned: LOBBY. Remark: \"Watched to the end. Would not again.\"",
-    "Returned: LEVEL 12, by the night watch. Remark: none.",
-    "Returned before it was borrowed. File under OTHER.",
-    "Returned: LEVEL 52. Remark: \"There is no sound on it. I heard it.\"",
-    "Returned: blank. It was not blank when it left.",
-    "Returned: LEVEL 6. Remark: \"The whale is fine.\""
+    "Returned: LOBBY, August 14. Borrowed by the front desk.",
+    "Returned: LEVEL 12, January 9. Borrowed by the night watch.",
+    "Returned: LEVEL 22, November 20. Please rewind before returning.",
+    "Returned: LEVEL 52, May 6. The sound is missing on this tape.",
+    "Returned: one blank tape. Send it to the eraser bench.",
+    "Returned: LEVEL 6, April 18. Borrowed by the museum."
   ],
   "high": [
-    "Top shelf. NEW YEAR'S EVE, every year. The same balloon.",
-    "Top shelf. DO NOT REWIND. Somebody has.",
-    "Top shelf. A lunch, in wax paper, dated 1961. It still looks good.",
-    "Top shelf. TEST PATTERN, REELS 1 TO 40.",
-    "Top shelf. WINDOWS, OUTSIDE OF. The view is from too far out.",
-    "Top shelf. THIS SHELF. It shows a ladder.",
-    "Top shelf. PRUITT, FIRST DAY. PRUITT, LAST DAY. The dates are in the wrong order.",
-    "Top shelf. SPARE HOUR, FOR EMERGENCIES.",
-    "Top shelf. Dust, with one clean square."
+    "The box is marked NEW YEAR'S EVE, 1955 TO 1970.",
+    "The box is marked DO NOT REWIND. TAPE IS TORN.",
+    "The box is marked TRAINING FILMS.",
+    "The box is marked TEST PATTERN, REELS 1 TO 40.",
+    "The box is marked WINDOW CLEANING, 1961.",
+    "The box is marked EMPTY REELS.",
+    "The box is marked WARDEN'S OFFICE, 1969.",
+    "The box is marked SPARE LABELS.",
+    "The box is marked FIRE DRILLS, 1958 TO 1972."
   ],
   "trims": [
-    "Short ends of tape. One shows half a door.",
-    "A trim marked 3:10 TO 3:25. There are a lot of those.",
-    "A strip of the lobby. The clock in it has no hands yet.",
-    "Four frames of a chair, facing the camera.",
-    "A strip marked KEEP. It was in the bin."
+    "The bin has short ends of tape in it.",
+    "This trim is marked LEVEL 9, START.",
+    "This trim is marked LOBBY, 6:00 TO 6:15.",
+    "This trim is a strip of blank leader.",
+    "This trim is marked KEEP."
   ],
   "files": [
-    "Loan slips, 1968. All signed out to the same name, in different hands.",
-    "A folder marked NOTHING TO REPORT. It is the thickest one.",
-    "Camera positions. One arrow points at this cabinet.",
-    "Letters of thanks. Most are for finding umbrellas.",
-    "Hangers. No folders.",
-    "Complaints about the chair. Filed under CHAIR, not under COMPLAINTS.",
-    "A drawer of spare drawer labels.",
-    "Floor plans. The security floor has a room on its plan that says TAPES, and one behind it that says TAPES."
+    "The folder has loan slips from 1968.",
+    "The folder has daily reports from the tape library.",
+    "The folder has a list of camera positions for each floor.",
+    "The folder has letters from tenants about lost umbrellas.",
+    "The drawer has empty hangers in it.",
+    "The folder has complaints about the armchair and an order for a new one.",
+    "The drawer has spare drawer labels in it.",
+    "The folder has floor plans of the tape library."
   ]
 }

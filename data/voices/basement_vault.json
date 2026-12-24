@@ -2,94 +2,94 @@
  "lines": {
   "lecture_1": {
    "voice": "am_michael",
-   "text": "So you are downstairs. Good. That was the hard part. A lecture for tenants, in twelve pictures.",
+   "text": "This is a lecture for tenants, in twelve pictures. It covers the rules of the shelter.",
    "effect": "tape",
    "speed": 0.92
   },
   "lecture_2": {
    "voice": "am_michael",
-   "text": "This is Mortimer. Mortimer has lived downstairs all his life, and he has never once been surprised.",
+   "text": "This is Mortimer. He will show you what to do when the siren sounds.",
    "effect": "tape",
    "speed": 0.92
   },
   "lecture_3": {
    "voice": "am_michael",
-   "text": "When the siren sounds, Mortimer walks. He does not ride the elevator. The elevator has somewhere else to be.",
+   "text": "When the siren sounds, Mortimer walks down the stairs. He does not ride the elevator.",
    "effect": "tape",
    "speed": 0.92
   },
   "lecture_4": {
    "voice": "am_michael",
-   "text": "He washes, one minute each side. He does not ask what he is washing off.",
+   "text": "He washes in the shower, one minute on each side.",
    "effect": "tape",
    "speed": 0.92
   },
   "lecture_5": {
    "voice": "am_michael",
-   "text": "He finds his bunk by its number. One bunk, one person. That is the rule about bunks.",
+   "text": "He finds his bunk by its number. There is one bunk for each person.",
    "effect": "tape",
    "speed": 0.92
   },
   "lecture_6": {
    "voice": "am_michael",
-   "text": "He drinks one quart a day. If it tastes of the drum, that is the drum.",
+   "text": "He drinks one quart of water a day.",
    "effect": "tape",
    "speed": 0.92
   },
   "lecture_7": {
    "voice": "am_michael",
-   "text": "He eats six crackers. They are the same as yesterday's crackers. That is the good news about them.",
+   "text": "He eats six crackers a day, two at each meal.",
    "effect": "tape",
    "speed": 0.92
   },
   "lecture_8": {
    "voice": "am_michael",
-   "text": "He takes his turn at the crank. Air does not come down here by itself.",
+   "text": "He takes his turn at the crank, which brings in fresh air.",
    "effect": "tape",
    "speed": 0.92
   },
   "lecture_9": {
    "voice": "am_michael",
-   "text": "And twice a day, Mortimer counts everybody. If the numbers do not agree, he counts again.",
+   "text": "Twice a day, Mortimer counts everybody. If the number is wrong, he counts again.",
    "effect": "tape",
    "speed": 0.92
   },
   "lecture_10": {
    "voice": "am_michael",
-   "text": "If there is one too many, he makes room. He does not ask who. It would only embarrass everyone.",
+   "text": "If somebody comes late, he finds them a bunk and adds them to the roll.",
    "effect": "tape",
    "speed": 0.92
   },
   "lecture_11": {
    "voice": "am_michael",
-   "text": "One day, somebody will knock. Once is the pipes. Let them knock twice.",
+   "text": "The all clear is two knocks on the door. Mortimer waits for the second.",
    "effect": "tape",
    "speed": 0.92
   },
   "lecture_12": {
    "voice": "am_michael",
-   "text": "That is the end. Now go back to the first picture. There is time.",
+   "text": "That is the end of the lecture. Please rewind it for the next group.",
    "effect": "tape",
    "speed": 0.92
   },
   "cd_1": {
    "voice": "am_adam",
-   "text": "This is Civil Defense. This is not a test. It is also not anything else. Please stand by.",
+   "text": "This is Civil Defense. This is not a test. Go to your shelter and stand by.",
    "effect": "radio"
   },
   "cd_2": {
    "voice": "am_adam",
-   "text": "Tenants below the tenth floor should go down. Tenants above the tenth floor should have thought of that.",
+   "text": "Tenants in tall buildings should go down by the stairs. Do not use the elevators.",
    "effect": "radio"
   },
   "cd_3": {
    "voice": "am_adam",
-   "text": "Bring a blanket, a flashlight, and one thing you would miss. Do not bring the piano.",
+   "text": "Bring a blanket, a flashlight and any medicine you need. Leave large bags at home.",
    "effect": "radio"
   },
   "cd_4": {
    "voice": "am_adam",
-   "text": "The weather, for those who still have it: fair.",
+   "text": "The weather for the city is fair.",
    "effect": "radio"
   },
   "cd_5": {
@@ -99,7 +99,7 @@
   },
   "cd_6": {
    "voice": "am_adam",
-   "text": "We can see that the lamps are on.",
+   "text": "This message will be repeated.",
    "effect": "radio"
   },
   "numbers_1": {
@@ -116,83 +116,77 @@
   },
   "numbers_3": {
    "voice": "af_nicole",
-   "text": "Eight. Seven. Three. Four. Six. Two. Put it by.",
+   "text": "Eight. Seven. Three. Four. Six. Two. End.",
    "effect": "radio",
    "speed": 0.8
   },
   "band_1": {
    "voice": "am_puck",
-   "text": "That was the orchestra. This is also the orchestra. We are coming to you live from a room a good deal like yours.",
+   "text": "That was the orchestra, live from the hotel ballroom. The program continues after the news.",
    "effect": "radio"
   },
   "answer_1": {
    "voice": "bf_emma",
-   "text": "Hello, shelter. We have you.",
+   "text": "Hello, shelter. I hear you.",
    "effect": "radio",
    "speed": 0.92
   },
   "answer_2": {
    "voice": "bf_emma",
-   "text": "How many are you? We make it one.",
+   "text": "How many are you, please?",
    "effect": "radio",
    "speed": 0.92
   },
   "answer_3": {
    "voice": "bf_emma",
-   "text": "No, stay where you are. You are doing very well.",
+   "text": "Please stay where you are and leave the set on.",
    "effect": "radio",
    "speed": 0.92
   },
   "answer_4": {
    "voice": "bf_emma",
-   "text": "It is lovely out. Everybody is on the roof.",
+   "text": "The weather is fine here.",
    "effect": "radio",
    "speed": 0.92
   },
   "answer_5": {
    "voice": "bf_emma",
-   "text": "You sound just like the last one.",
+   "text": "Is that Mr. Zabel?",
    "effect": "radio",
    "speed": 0.92
   },
   "answer_6": {
    "voice": "bf_emma",
-   "text": "Is somebody turning the crank? Tell them thank you.",
+   "text": "Is somebody at the crank? Please check.",
    "effect": "radio",
    "speed": 0.92
   },
   "answer_7": {
    "voice": "bf_emma",
-   "text": "Go to bed, dear. We will listen for both of us.",
+   "text": "I am closing for tonight. Please call tomorrow.",
    "effect": "radio",
    "speed": 0.92
   },
   "phone_wrong": {
    "voice": "af_bella",
-   "text": "There is nobody at that extension. There is a chair.",
+   "text": "There is nobody at that extension.",
    "effect": "phone"
   },
   "phone_9a": {
    "voice": "am_onyx",
-   "text": "You're early. I only just swept.",
+   "text": "Night crank. One moment, please.",
    "effect": "phone",
    "speed": 0.85
   },
   "phone_9b": {
    "voice": "am_onyx",
-   "text": "Air's good.",
+   "text": "The air's fine.",
    "effect": "phone",
    "speed": 0.85
   },
   "phone_9c": {
    "voice": "am_onyx",
-   "text": "No, I don't need anything. Turn the crank a while, if you like.",
-   "effect": "phone",
-   "speed": 0.85
-  },
-  "phone_call": {
-   "voice": "am_onyx",
-   "text": "Leave the kettle. I'll get it.",
+   "text": "No, I don't need anything, thank you.",
    "effect": "phone",
    "speed": 0.85
   }

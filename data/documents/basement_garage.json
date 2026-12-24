@@ -21,16 +21,16 @@
           "text": "2. Every key gets its own hook."
         },
         {
-          "text": "3. The arm goes up for anybody who asks politely."
+          "text": "3. Raise the arm by hand if the ticket machine is out of paper."
         },
         {
-          "text": "4. If the shutter is down, tell them tomorrow."
+          "text": "4. When the shutter is down, the garage is closed to the street."
         },
         {
           "gap": 10
         },
         {
-          "hand": "It has always been down. I always say tomorrow."
+          "hand": "Shutter motor reported December 12. No date for the repair yet."
         }
       ],
       [
@@ -68,7 +68,7 @@
           "gap": 14
         },
         {
-          "hand": "Twelve and 23 are on the lower deck. If you take one out, bring it home."
+          "hand": "Bays 12 and 23 are on the lower deck. Hang the key back up afterward."
         }
       ],
       [
@@ -79,16 +79,13 @@
           "line": true
         },
         {
-          "text": "Ring the hose. Down the west ramp, across the bottom, up the east ramp, ring it again."
+          "text": "Start at the bell hose. Go down the west ramp, across the lower deck and up the east ramp. The time stops at the hose."
         },
         {
           "gap": 10
         },
         {
-          "hand": "Management says there is no lap."
-        },
-        {
-          "hand": "Management's best is 52.1."
+          "hand": "Not while customers are on the ramps. - Sal"
         }
       ]
     ]
@@ -103,72 +100,54 @@
     "pages": [
       [
         {
-          "title": "Night log"
+          "title": "Night log, Monday"
         },
         {
           "line": true
         },
         {
-          "columns": [
-            [
-              "11:00",
-              "All quiet."
-            ],
-            [
-              "12:00",
-              "All quiet."
-            ],
-            [
-              "1:00",
-              "Car in the corner bay, B2. Black."
-            ],
-            [
-              "1:10",
-              "Went down. Bay is empty."
-            ],
-            [
-              "1:15",
-              "Came up. Car is on the screen."
-            ],
-            [
-              "2:00",
-              "All quiet."
-            ]
-          ]
+          "text": "11:00  All quiet."
+        },
+        {
+          "text": "12:00  All quiet."
+        },
+        {
+          "text": "1:00  Black sedan in bay 107, B2."
+        },
+        {
+          "text": "1:10  Checked the bay on foot. There was no car in it."
+        },
+        {
+          "text": "1:20  The sedan is still on the bay 107 camera. Asked for the camera to be repaired."
+        },
+        {
+          "text": "2:00  All quiet."
         }
       ],
       [
         {
-          "title": "Night log"
+          "title": "Night log, Friday"
         },
         {
           "line": true
         },
         {
-          "columns": [
-            [
-              "1:00",
-              "Black car again."
-            ],
-            [
-              "1:10",
-              "Took a chair down and sat in the bay."
-            ],
-            [
-              "1:40",
-              "Nothing. Cold."
-            ],
-            [
-              "1:45",
-              "Looked at the tape."
-            ]
-          ]
+          "text": "11:00  All quiet."
         },
         {
-          "gap": 12
+          "text": "11:30  The bay 107 camera was tested on Tuesday. No fault found."
         },
         {
-          "text": "On the tape I am sitting in the back seat."
+          "text": "12:00  All quiet."
+        },
+        {
+          "text": "1:00  Black sedan in bay 107. Checked the bay. It was empty."
+        },
+        {
+          "text": "2:00  All quiet."
+        },
+        {
+          "text": "3:00  Replaced the flashlight batteries."
         }
       ]
     ]
@@ -207,8 +186,8 @@
             ],
             [
               "Thu",
-              "Ivy",
-              ""
+              "Moe",
+              "Big Dennis"
             ],
             [
               "Fri",
@@ -217,13 +196,13 @@
             ],
             [
               "Sat",
-              "Ivy",
-              ""
+              "Sal",
+              "Big Dennis"
             ],
             [
               "Sun",
-              "Nobody",
-              "Nobody"
+              "Closed",
+              ""
             ]
           ]
         },
@@ -231,10 +210,7 @@
           "gap": 14
         },
         {
-          "hand": "Who is on with Nobody? - Sal"
-        },
-        {
-          "hand": "He's very good. - Moe"
+          "hand": "Moe and I are trading Friday for Saturday. - Big Dennis"
         }
       ]
     ]
@@ -249,16 +225,16 @@
     "pages": [
       [
         {
-          "hand": "Fellas - the fins in 41 was warm when I came on. Which one of you had it out?"
+          "hand": "Who had the car in 41 out last night? Please write it in the key book."
         },
         {
           "gap": 8
         },
         {
-          "hand": "Not me. Battery's flat. - M"
+          "hand": "Not me. - Moe"
         },
         {
-          "hand": "Not me. No gas in it. - S"
+          "hand": "Not me. It needs a battery. - Sal"
         }
       ]
     ]
@@ -282,23 +258,23 @@
           "columns": [
             [
               "Make",
-              "I would know it"
+              "Halcyon sedan"
             ],
             [
               "Color",
-              "It was dark"
+              "Dark green"
             ],
             [
               "Bay",
-              "Near a column"
+              "Not sure"
             ],
             [
               "Level",
-              "This one"
+              "B1"
             ],
             [
               "Last seen",
-              "When I left it"
+              "Monday, 8:40"
             ]
           ]
         },
@@ -312,7 +288,7 @@
           "gap": 8
         },
         {
-          "hand": "Owner not found."
+          "hand": "B2, bay 66. Owner called."
         }
       ]
     ]
@@ -330,19 +306,19 @@
     "pages": [
       [
         {
-          "title": "Before you say it is stolen"
+          "title": "Before you report a lost car"
         },
         {
           "line": true
         },
         {
-          "text": "Is it on the other deck?"
+          "text": "Check your ticket for the bay number."
         },
         {
-          "text": "Is it behind the column?"
+          "text": "Look on both decks."
         },
         {
-          "text": "Did you come by train?"
+          "text": "Then ask the attendant."
         }
       ]
     ]
@@ -371,18 +347,18 @@
             ],
             [
               "2",
-              "Not a car",
+              "Chairs, no car",
               "Paid to 1980"
             ],
             [
               "3",
               "Coupe, 4 miles",
-              "Paid forever"
+              "Paid to 1999"
             ],
             [
               "4",
               "Coupe",
-              "Do not wash"
+              "Paid to 1978"
             ]
           ]
         },
@@ -390,7 +366,7 @@
           "gap": 12
         },
         {
-          "hand": "No. 3 pays by mail each spring. There is no return address, only a street that used to run through here."
+          "hand": "No. 3 is paid by mail each April. There is no return address on the envelope."
         }
       ]
     ]
@@ -422,11 +398,11 @@
             ],
             [
               "Found",
-              "Nothing"
+              "Alignment is good"
             ],
             [
               "Done",
-              "Drained the oil. Looked at it."
+              "Oil change started"
             ]
           ]
         },
@@ -434,7 +410,7 @@
           "gap": 10
         },
         {
-          "hand": "Pulls toward the elevator, whichever way it is parked. Told him it is a feature."
+          "hand": "Test drive showed the same pull. Check the left front brake next."
         }
       ]
     ]
@@ -458,13 +434,13 @@
           "hand": "Left fender, any"
         },
         {
-          "hand": "Horseshoes, 4 ??"
+          "hand": "Oil filters, 6"
         },
         {
           "gap": 8
         },
         {
-          "hand": "Who keeps writing this on my list"
+          "hand": "Ordered Monday"
         }
       ]
     ]
@@ -479,19 +455,19 @@
     "pages": [
       [
         {
-          "hand": "If you found the chair, sit in it."
+          "hand": "I keep the chair here because the radio gets a signal in this corner."
         },
         {
           "gap": 6
         },
         {
-          "hand": "You hear every car that comes down. After a while you know them by their tires."
+          "hand": "Please put it back if you move it."
         },
         {
           "gap": 6
         },
         {
-          "hand": "There is one that only ever comes down."
+          "hand": "Moe"
         }
       ]
     ]
@@ -516,10 +492,10 @@
           "line": true
         },
         {
-          "text": "The hoist is for feed and carriages. Horses are to use the ramp."
+          "text": "The hoist is for feed and carriages. Horses use the ramp."
         },
         {
-          "text": "They will not go near the hoist. Do not make them."
+          "text": "Feed is at six in the morning and six in the evening."
         },
         {
           "gap": 10
@@ -546,10 +522,7 @@
           "line": true
         },
         {
-          "text": "Takes the bad air out."
-        },
-        {
-          "hand": "Out where?"
+          "text": "Runs whenever the garage is open. Do not switch off."
         }
       ]
     ]

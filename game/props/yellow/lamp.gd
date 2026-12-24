@@ -1,5 +1,5 @@
 extends YellowProp
-## The standing lamp in the quiet room. The room keeps it on.
+## The standing lamp in the quiet room.
 
 const UP := Vector3(0, 1.42, 0)
 
@@ -21,9 +21,6 @@ func _ready() -> void:
 	tube([Vector3(0.06, 1.31, 0), Vector3(0.06, 1.12, 0)], 0.0015, "#8a6a34 r0.4")
 	handle("Turn the lamp off", Vector3(0.46, 0.5, 0.46), Vector3(0, 1.36, 0), func(_by: Player) -> void: switch(not is_on))
 	FloorManager.when_complete(switch.bind(true, true))
-	every(4.0, func() -> void:
-		if not is_on and player_distance() > 7.0:
-			switch(true, true))
 
 
 func switch(on: bool, silent := false) -> void:

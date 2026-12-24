@@ -33,4 +33,4 @@ func wear(now: bool) -> void:
 		add_child(_worn)
 	_worn.visible = now
 	if now:
-		Captions.say(self, "Black net. The room looks as if you were remembering it.")
+		Captions.say(self, "It is black silk net.")

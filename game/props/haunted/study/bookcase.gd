@@ -94,9 +94,6 @@ func _swing(opening: bool, angle: float, instant: bool) -> void:
 		return
 	if opening and not was:
 		HauntedStudy.tell(self, &"bookcase", {"open": true})
-		var house := HauntedHouse.of(self)
-		if house != null:
-			house.gutter(global_position + Vector3.UP * 1.5, 7.0)
 	_tween = create_tween()
 	if opening:
 		Sounds.play(_book, "penthouse_library_tilt", Vector3.ZERO, -6.0)

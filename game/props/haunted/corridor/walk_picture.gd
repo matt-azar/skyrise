@@ -1,22 +1,22 @@
 class_name HauntedWalkPicture
 extends Prop
-## A framed picture in the corridor. It hangs crooked again as soon as nobody is
-## looking, and the long walk puts other pictures in its frame.
+## A framed picture in the corridor. It hangs crooked again after a
+## while, and the long walk puts other pictures in its frame.
 
 const SIZE := Vector2(0.5, 0.64)
 const PORTRAITS := "res://art/pictures/haunted/corridor_%s.jpg"
 const WALKS := "res://art/textures/haunted_corridor/%s.jpg"
-## What the plate under each says, more or less.
+## What the plate under each says.
 const REMARKS: Dictionary[String, String] = {
-	"waugh": "Great-aunt Hester. She disapproved of the frame, the light, and you.",
-	"stefanina": "Mrs. Pell, lodger. \"The bed is adequate. The walls are attentive.\"",
-	"beard": "Uncle Silas. He went to see what was at the end of the corridor.",
-	"draftsman": "Mr. Lowe drew the plans for this floor. He drew them again every morning.",
-	"count": "Alderman Voss, a satisfied customer. Oak, with silver handles.",
-	"sheet": "Cousin Edwin, dressed to leave. The coat is still downstairs.",
-	"window": "Mr. Abel Crouch, lodger. He paid for a room with a view, and watched it.",
-	"thinking": "Nobody remembers her name. She is trying to, as well.",
-	"mandolin": "Miss Orr, lodger, room 3. It was room 3 at the time.",
+	"waugh": "Great-aunt Hester Merrow, 1791 to 1870.",
+	"stefanina": "Mrs. Pell, lodger, 1884 to 1889.",
+	"beard": "Uncle Silas Merrow. Last seen in 1891.",
+	"draftsman": "Mr. Lowe, who drew the plans for this floor.",
+	"count": "Alderman Voss, a customer. Oak, with silver handles.",
+	"sheet": "Cousin Edwin Merrow, in his traveling coat.",
+	"window": "Mr. Abel Crouch, lodger, room 4.",
+	"thinking": "There is no name on the plate.",
+	"mandolin": "Miss Orr, lodger, room 3.",
 }
 
 @export var work := "waugh"
@@ -41,7 +41,7 @@ func _ready() -> void:
 	_handle = handle("", Vector3(0.6, 0.76, 0.06), Vector3(0, 0, 0.03), _on_used)
 	show_work(work)
 	lean(0.045 if hash(String(name)) % 3 == 0 else 0.0)
-	HauntedHouse.behind_back(self, randf_range(20.0, 40.0), Vector3.ZERO, func() -> void: lean([-0.05, 0.035, 0.06, 0.0].pick_random()))
+	HauntedHouse.behind_back(self, randf_range(200.0, 400.0), Vector3.ZERO, func() -> void: lean([-0.05, 0.035, 0.06, 0.0].pick_random()))
 
 
 ## Puts another picture in the frame.
@@ -62,7 +62,7 @@ func lean(angle: float) -> void:
 func remark() -> String:
 	if shown.begins_with("walk_"):
 		var step := shown.trim_prefix("walk_").to_int()
-		return "It is this corridor. " + ("There is nobody in it." if step == 0 else "There is somebody in it, a long way off." if step < 4 else "Somebody is standing in it." if step < 7 else "You know that coat.")
+		return "It is a painting of this corridor." if step == 0 else "It is a painting of this corridor, with somebody at the far end."
 	return REMARKS.get(shown, "")
 
 

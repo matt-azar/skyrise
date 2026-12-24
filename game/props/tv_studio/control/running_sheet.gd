@@ -1,7 +1,7 @@
 extends Prop
 ## The director's running sheet. After a show it has the marks on it.
 
-const REMARKS: Array[String] = ["", "Stayed where we were. Nobody wrote in.", "A breath late.", "On the beat."]
+const REMARKS: Array[String] = ["", "Not taken", "Late", "On time"]
 
 var marks: Array[int] = []
 
@@ -39,15 +39,11 @@ func fill_in(new_marks: Array[int]) -> void:
 	for i: int in marks.size():
 		total += marks[i]
 		rows.append([str(i + 1), String(TvShow.CUES[i].sheet), REMARKS[clampi(marks[i], 0, 3)]])
-	var verdict := "No show tonight."
+	var verdict := "Clean show. Thank you."
 	if marks.size() < TvShow.CUES.size():
-		verdict = "Went home early. The show went on, as far as we know."
-	elif total >= TvShow.CUES.size() * 3 - 3:
-		verdict = "Lovely switching. Whoever you are, same time tomorrow."
-	elif total >= TvShow.CUES.size() * 2:
-		verdict = "A good clean show. Go and have something warm."
-	else:
-		verdict = "A thoughtful, unhurried show. Six people called to say so."
+		verdict = "Stopped early."
+	elif total < TvShow.CUES.size() * 2:
+		verdict = "Several late cuts."
 	var page: Array[Dictionary] = [
 		{"title": "Running Sheet", "points": 44}, {"line": true}, {"columns": rows, "points": 21},
 		{"gap": 6}, {"text": "%d of %d" % [total, TvShow.CUES.size() * 3], "points": 28},

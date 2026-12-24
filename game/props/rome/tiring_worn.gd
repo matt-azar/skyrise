@@ -43,7 +43,7 @@ static func change(player: Player, id: String) -> bool:
 	else:
 		on = worn.garment != id
 		worn.garment = id if on else ""
-	Captions.say(player, String(RomeTiringClothes.HATS[id][2] if RomeTiringClothes.HATS.has(id) else RomeTiringClothes.GARMENTS[id][4]) if on else "Back where it hangs.")
+	Captions.say(player, String(RomeTiringClothes.HATS[id][2] if RomeTiringClothes.HATS.has(id) else RomeTiringClothes.GARMENTS[id][4]) if on else "You hang it up again.")
 	worn._show()
 	player.get_tree().call_group(GROUP, &"show_clothes")
 	return on

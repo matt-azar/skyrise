@@ -1,5 +1,5 @@
 extends Prop
-## A rocking chair that has only just been left.
+## A rocking chair.
 
 var _amount := 0.0
 var _seat: Seat
@@ -10,9 +10,6 @@ func _ready() -> void:
 	_seat.position = Vector3(0, 0.42, 0.05)
 	_seat.size = Vector3(0.6, 1.1, 0.7)
 	add_child(_seat)
-	HauntedHouse.behind_back(self, 6.0, Vector3(0, 0.6, 0), func() -> void:
-		if HauntedHouse.of(self).distance(global_position) < 9.0:
-			_amount = 1.0)
 
 
 func _process(delta: float) -> void:

@@ -25,7 +25,7 @@ func _ready() -> void:
 	handle("Write a postcard", Vector3(0.5, 0.12, 0.3), Vector3(0, 1.0, 0), func(player: Player) -> void:
 		var card := Hands.carried(self)
 		if card == null or not card.data.has("words"):
-			Captions.say(self, "It wants a postcard. The rack is right there.")
+			Captions.say(self, "Take a postcard from the rack first.")
 			return
 		_writing.show()
 		_writing.enabled = true

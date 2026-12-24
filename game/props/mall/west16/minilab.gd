@@ -89,14 +89,14 @@ func load_film(taken: Array[Image]) -> void:
 func _on_slot(player: Player) -> void:
 	var held := Hands.of(player).item
 	if held == null or held.id != Disposable.ID:
-		Captions.say(self, "It takes disposable cameras, whole. The rack is by the door." if step == Step.EMPTY else "It has a roll in it.")
+		Captions.say(self, "It takes disposable cameras. The rack is by the door." if step == Step.EMPTY else "It has a roll in it.")
 		return
 	if step != Step.EMPTY and step != Step.READY:
 		Captions.say(self, "One roll at a time.")
 		return
 	var works := held.get_node(^"Works")
 	if (works.get(&"shots") as Array).is_empty():
-		Captions.say(self, "Nothing has been taken yet. It wants something to look at.")
+		Captions.say(self, "There are no pictures on this camera yet.")
 		return
 	var taken: Array[Image] = works.call(&"finish")
 	Hands.of(player).discard()
@@ -107,7 +107,7 @@ func _on_slot(player: Player) -> void:
 
 func _begin() -> void:
 	if step == Step.EMPTY:
-		Captions.say(self, "The machine is warm. It would like some film.")
+		Captions.say(self, "There is no film in the machine.")
 	_show()
 
 
@@ -244,9 +244,9 @@ func _show() -> void:
 			_station.say_hint("[A] [D]  Cooler, warmer      [W] [S]  Lighter, darker      [Q]  Next picture      [Space]  Print them all")
 		Step.PRINTING:
 			_title.text = "PRINTING"
-			_note.text = "Do not say how long."
+			_note.text = "Printing."
 			_station.say_hint("[Esc]  Leave")
 		Step.READY:
 			_title.text = "READY"
-			_note.text = "That was one hour."
+			_note.text = "Done."
 			_station.say_hint("[Space]  Take your pictures      [Esc]  Leave")

@@ -1,8 +1,7 @@
 extends Prop
-## The owners' brougham, waiting for its horse. Its bell cord calls one.
+## The owners' brougham, with a bell cord to call the coachman.
 
 var _cord: Node3D
-var _calling := false
 
 
 func _ready() -> void:
@@ -18,16 +17,4 @@ func _ring() -> void:
 	var pull := create_tween()
 	pull.tween_property(_cord, ^"position:y", 1.9, 0.12)
 	pull.tween_property(_cord, ^"position:y", 1.98, 0.2)
-	if _calling:
-		return
-	_calling = true
-	await get_tree().create_timer(3.5).timeout
-	if not is_inside_tree():
-		return
-	# From behind the bricked-up arch, a few meters in front of the shafts.
-	sound("subway_horse", Vector3(7.0, 1.0, 0), 2.0)
-	await get_tree().create_timer(9.0).timeout
-	if is_inside_tree():
-		Captions.say(self, "It has stopped on the other side of the bricks.")
-		fact("subway_carriage")
-	_calling = false
+	fact("subway_carriage")

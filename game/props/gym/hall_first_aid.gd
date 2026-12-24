@@ -1,6 +1,6 @@
 extends Prop
-## A first-aid box on the wall. The door opens, and there is more in it than a
-## closed gym should need.
+## A first-aid box on the wall. The door opens, and there are
+## bandages inside.
 
 var open := false
 var bandages := 5

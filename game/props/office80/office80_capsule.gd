@@ -88,7 +88,7 @@ func take_out() -> Held:
 ## Opening it by hand leaves the empty capsule where the player looks.
 func open(player: Player) -> void:
 	if contents == null:
-		Captions.say(player, "Empty. It smells of felt and pennies.")
+		Captions.say(player, "The capsule is empty.")
 		return
 	Sounds.play(player, "office80_tube_open", Vector3.ZERO, -8.0)
 	Hands.of(player).take(take_out())

@@ -49,7 +49,7 @@ func refresh() -> void:
 	var fresh := (Document.find(text).pages as Array).duplicate(true)
 	var counts: Array = Facts.value(PenthouseModelKit.COUNTS, [])
 	for count: Variant in counts.slice(-LATEST):
-		(fresh[2] as Array).append({"hand": "%s.   (another hand)" % _with_commas(int(count)), "color": "7a2a22", "points": 46})
+		(fresh[2] as Array).append({"hand": "%s." % _with_commas(int(count)), "color": "7a2a22", "points": 46})
 	if waiting() > 0:
 		(fresh[2] as Array).append({"small": "Tonight, not yet written:  %d" % waiting()})
 	var seen := PenthouseModelKit.seen()
@@ -59,7 +59,7 @@ func refresh() -> void:
 		var words: String = sight.said if is_seen else sight.hint
 		(fresh[3 + i / 6] as Array).append({"hand": ("X   " if is_seen else "__   ") + words, "color": "7a5a4a" if is_seen else "25356b", "points": 42})
 	if seen.size() == PenthouseSights.LIST.size():
-		(fresh[5] as Array).append_array([{"gap": 20}, {"hand": "All twelve. Then you look the way I look.\n\nWe have been keeping a chair for you.", "points": 50}])
+		(fresh[5] as Array).append_array([{"gap": 20}, {"hand": "All twelve found.", "points": 50}])
 	data.pages = fresh
 	_draw_page()
 

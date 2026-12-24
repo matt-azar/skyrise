@@ -11,7 +11,7 @@ Nine levels below the lobby, B1 to B9. The tower above is 40 by 30 m. The baseme
 | B7 | Abandoned subway | `basement_subway` | 1904: white and oxblood tile, mosaics, cast iron, varnished wood |
 | B8, B9 | Waterworks and the footings | `basement_deep` | 1840s brick vaults and black water, then dressed stone older than the city |
 
-**What it says.** Each section belonged to whatever stood here before. All of them kept the same shaft in the same place. At the bottom are the footings of the first building, and they fit the tower exactly. Nobody explains it.
+**What it says.** Each section belonged to whatever stood here before. All of them kept the same shaft in the same place. At the bottom are the footings of the first building, and they fit the tower exactly. No text explains this.
 
 ## How it fits together
 

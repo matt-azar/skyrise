@@ -2,10 +2,10 @@ extends Prop
 ## The equipment rack's monitor selector. It listens in on the station's lines.
 
 const LINES: Array[Array] = [
-	["PROGRAM", "Program. What goes out."],
-	["OFF AIR", "Off air. What comes back. It's a little ahead of what goes out."],
-	["LINE 3", "Line 3. A dial tone, in no hurry."],
-	["LINE 4", "Line 4. Not connected. It stops humming when you listen."],
+	["PROGRAM", "Program: the sound leaving the desk."],
+	["OFF AIR", "Off air: the broadcast, picked up again by a receiver."],
+	["LINE 3", "Line 3: a dial tone."],
+	["LINE 4", "Line 4: not connected."],
 ]
 const KNOB := Vector3(0.0, 1.25, 0.292)
 

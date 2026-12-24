@@ -113,7 +113,7 @@ PLACED = [
     P("lab_cold_lamp_1", "haunted_lab_cold_lamp", -17.4, -1.8, 0, y=2.99),
     P("lab_cold_lamp_2", "haunted_lab_cold_lamp", -14.6, -1.8, 0, y=2.99),
     P("lab_cold_rules", "document", -14.6, 1.208, 180, y=1.6, text="haunted_lab/cold_rules", standing=True, fixed=True),
-    P("lab_cold_hidden", "haunted_lab_words", -17.6, 1.205, 180, y=1.7, text="we were only resting", height=.17, color="8affc8", face="hand", hidden=True),
+    P("lab_cold_hidden", "haunted_lab_words", -17.6, 1.205, 180, y=1.7, text="Hoboken|June 4, 1901", height=.17, color="8affc8", face="hand", hidden=True),
     P("lab_cold_web", "haunted_lab_web", -19.84, .98, 90, y=2.98, size=.6, seed_number=9.0),
 ]
 LIGHTS = [

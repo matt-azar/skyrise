@@ -3,7 +3,7 @@ extends HauntedSleep
 ## empty it. The stand is data. The origin is on the floor at the wall.
 
 const RIM := Vector3(-0.1, 0.84, 0.25)
-const WASHED: Array[String] = ["Cold. Wider awake than you meant to be.", "The water is gray. You were not that dirty.", "Somebody holds out a towel. You take it before you think."]
+const WASHED: Array[String] = ["The water is cold."]
 
 var full := false
 
@@ -71,7 +71,7 @@ func _pour(_player: Player) -> void:
 
 func _use_basin(_player: Player) -> void:
 	if not full:
-		Captions.say(self, "A crack shaped like a river. The jug is full. It is always full.")
+		Captions.say(self, "The basin is cracked. The jug is full.")
 		return
 	sound("hotel_splash", RIM, -10.0, 1.2)
 	say_next(WASHED, _washes)

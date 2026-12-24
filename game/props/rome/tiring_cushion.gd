@@ -1,14 +1,7 @@
 extends Prop
-## Three cushions, one of which a cat has just left. It is never the same one, and there
-## is never a cat.
+## Three cushions, one of which a cat has just left. It is not always the same one.
 
 const S := "rome_tiring_"
-const LINES: Array[String] = [
-	"Still warm. Some gray hairs, and no cat.",
-	"Warm. The hollow is exactly the size of a cat.",
-	"Warm again. A bell rings, once, in another room.",
-	"Warm. You are not going to see it, and it is not going to apologize.",
-]
 
 ## Where the cushions lie, from this prop: x, y, z and the next one after a semicolon.
 @export var spots := "0,0,0"
@@ -18,7 +11,6 @@ var times := 0
 
 var _places: Array[Vector3] = []
 var _hollow: MeshInstance3D
-var _purr: AudioStreamPlayer3D
 
 
 func _ready() -> void:
@@ -37,36 +29,20 @@ func _ready() -> void:
 	for i: int in 12:
 		hair.append([RomeTiringShapes.block(0.034, 0.0008, 0.0014), RomeTiringShapes.at(sin(i * 2.4) * 0.09, 0.142, cos(i * 2.4) * 0.07, Vector3(0, i * 47.0, 0)), "#b9b6b0"])
 	_hollow = part(RomeTiringShapes.joined(hair), Vector3.ZERO)
-	_purr = loop("loop_hotel_purr", Vector3.ZERO, -20.0, 3.2)
 	remember()
 	_show()
-	var near := Timer.new()
-	near.wait_time = 0.4
-	near.autostart = true
-	near.timeout.connect(_listen)
-	add_child(near)
 
 
 func _show() -> void:
 	_hollow.position = _places[at]
-	_purr.position = _places[at] + Vector3(0, 0.1, 0)
-
-
-## It can be heard from a little way off, and stops as somebody comes up.
-func _listen() -> void:
-	var player := get_tree().get_first_node_in_group(&"player") as Node3D
-	var far := player.global_position.distance_to(to_global(_places[at])) if player != null else 99.0
-	var on := far > 1.6 and far < 3.4
-	if on != _purr.playing:
-		_purr.playing = on
 
 
 func _feel(which: int) -> void:
 	sound(S + "cloth", _places[which], -16.0, 0.9)
 	if which != at:
-		Captions.say(self, "Cold. A few gray hairs.")
+		Captions.say(self, "There are a few gray hairs on the cushion.")
 		return
-	Captions.say(self, LINES[mini(times, LINES.size() - 1)])
+	Captions.say(self, "The cushion is warm. There are gray hairs on it.")
 	times += 1
 	var rome := Rome.of(self)
 	if rome == null:
@@ -78,7 +54,6 @@ func _feel(which: int) -> void:
 func _move() -> void:
 	at = (at + 1) % _places.size()
 	_show()
-	sound(S + "bell", _places[at], -14.0)
 
 
 func capture() -> Dictionary:

@@ -41,13 +41,6 @@ def haunted_trade_pew_2():
     return mix(0.6, (0, ring(140, WOOD, 0.3), 1), (0.08, creak(0.45, 330, 1200, 22), 0.5))
 
 
-def haunted_trade_cough():
-    def bark(f, n):
-        x = band(noise(n), 250, 2400) * 0.8 + sine(slide(f, f * 0.7, n), n) * 0.5
-        return decay(x, n * 0.8, 0.012)
-    return room(mix(0.9, (0, bark(170, 0.16), 1), (0.24, bark(150, 0.2), 0.7)), 1.0, 0.5, 2500)
-
-
 def haunted_trade_lid_open():
     return mix(1.4, (0, decay(band(noise(0.1), 200, 1800), 0.03), 0.7), (0.05, creak(1.2, 180, 620, 16), 0.9), (0.02, ring(160, WOOD, 0.3), 0.5))
 

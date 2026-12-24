@@ -1,8 +1,5 @@
 extends Prop
-## A bed of lilies that lean toward whoever is in the room.
-
-var _stems: Array[Node3D] = []
-
+## A bed of lilies.
 
 func _ready() -> void:
 	var petal := HauntedShapes.sphere(Vector3(0.05, 0.007, 0.15), Blocks.material("#d8d4cc r0.6"), 8)
@@ -23,19 +20,5 @@ func _ready() -> void:
 			leaf.rotation.x = -0.85
 		for k: int in 3:
 			HotelFood.bar(bloom, [Vector3.ZERO, Vector3(cos(k * 2.1) * 0.02, 0.1, sin(k * 2.1) * 0.02)], 0.002, "#b8701c r0.7")
-		_stems.append(stem)
 	handle("Smell the lilies", Vector3(2.1, 0.7, 0.5), Vector3(0, 0.85, 0.34), func(_by: Player) -> void:
-		Captions.say(self, ["Sweet, and cold.", "They smell of every funeral the house ever gave.", "One of them smells you back."].pick_random()))
-
-
-func _process(delta: float) -> void:
-	var house := HauntedHouse.of(self)
-	if house == null or house.player() == null or house.distance(global_position) > 8.0:
-		return
-	var toward := to_local(house.player().global_position)
-	for i: int in _stems.size():
-		var way := (toward - _stems[i].position) * Vector3(1, 0, 1)
-		var lean := way.normalized() * 0.22
-		var ease_ := 1.0 - exp(-(0.4 + 0.07 * i) * delta)
-		_stems[i].rotation.x = lerpf(_stems[i].rotation.x, lean.z, ease_)
-		_stems[i].rotation.z = lerpf(_stems[i].rotation.z, -lean.x, ease_)
+		Captions.say(self, "They have a strong, sweet smell."))

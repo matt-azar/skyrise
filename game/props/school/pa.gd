@@ -1,9 +1,9 @@
 extends Prop
 ## The microphone on the principal's desk. Press a card's number, and it is said
-## for you, in every hall, and once more from the far end.
+## for you from the nearest loudspeaker.
 
 const LINES: Array[String] = ["bus", "lost", "chairs", "summer", "you"]
-const CARDS: Array[String] = ["Bus six", "The mitten", "Chairs", "Summer", "Whoever is upstairs"]
+const CARDS: Array[String] = ["Bus six", "Lost mitten", "Chairs", "Summer", "Mrs. Okun"]
 
 var _lit: MeshInstance3D
 var _station: PropStation
@@ -27,6 +27,6 @@ func announce(which: int) -> void:
 	sound("school_mic_key", Vector3(0.06, 0.05, 0.05), -6.0)
 	fact("school_pa")
 	_lit.mesh.surface_set_material(0, Blocks.material("#ff4a30 r0.3 g3"))
-	await school.announce("pa_" + LINES[which], "far_" + LINES[which])
+	await school.announce("pa_" + LINES[which])
 	if is_inside_tree():
 		_lit.mesh.surface_set_material(0, Blocks.material("#5a1a14 r0.3"))

@@ -1,5 +1,5 @@
 extends Prop
-## A tray of visitor badges. A pinned badge stays in the corner of your eye.
+## A tray of visitor badges. A pinned badge stays in the corner of the view.
 
 const NUMBERS: Array[int] = [57, 58, 59, 45]
 
@@ -40,7 +40,7 @@ static func pin(player: Player, number: int) -> void:
 	badge.transform = Transform3D(Basis(Vector3.RIGHT, 1.25), Vector3(-0.27, -0.215, -0.33))
 	Blocks.light_from_probes(badge)
 	Facts.put("tv_studio.visitor", number)
-	Captions.say(player, "Visitor %d. You are expected." % number)
+	Captions.say(player, "Visitor badge %d." % number)
 
 
 func _badge(number: int, parent: Node3D) -> Node3D:

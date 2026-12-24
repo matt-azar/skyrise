@@ -41,7 +41,7 @@ func _ready() -> void:
 	for i: int in 5:
 		_seams.append(box(Vector3(0.46, 0.02, 0.03), Vector3(-0.92 + i * 0.46, 1.045, 0.335), "#0c0b0a r0.9"))
 		_seams[-1].rotation.x = 0.8
-	_name = words("I V Y", 0.15, Vector3(0.05, 0.9, 0.56), Color("d8cda8"), "serif_bold")
+	_name = words("NELL", 0.15, Vector3(0.05, 0.9, 0.56), Color("d8cda8"), "serif_bold")
 	_name.rotation.x = -0.5
 	# The pitch pot over its fire.
 	var at := Vector3(2.3, 0, 0.2)
@@ -70,25 +70,25 @@ func _on_hull(_player: Player) -> void:
 		1:
 			_stroke("deep_mallet")
 		2:
-			Captions.say(self, "The seam is packed. It wants hot pitch now.")
+			Captions.say(self, "The seam is packed. Next it needs hot pitch.")
 		3:
 			if hot < 1.0:
-				Captions.say(self, "The pitch is still stiff. Give the fire a minute.")
+				Captions.say(self, "The pitch is still too stiff to brush.")
 			else:
 				_stroke("deep_brush")
 		_:
 			sound("deep_mallet", Vector3(0, 1, 0.4), -8.0, 0.8)
-			Captions.say(self, "Tight as a drum. She'd float.")
+			Captions.say(self, "The seam is tight.")
 
 
 func _on_pot(_player: Player) -> void:
 	if step < 2:
-		Captions.say(self, "Cold pitch. The seam has to be packed first.")
+		Captions.say(self, "The pitch is cold. Pack the seam first.")
 	elif step == 2:
 		if DeepMatches.ready(self):
 			_next_step()
 	else:
-		Captions.say(self, "It bubbles slowly." if hot >= 1.0 else "It is starting to run.")
+		Captions.say(self, "The pitch is ready to brush." if hot >= 1.0 else "The pitch is starting to melt.")
 
 
 func _stroke(id: String) -> void:
@@ -104,13 +104,13 @@ func _next_step() -> void:
 	strokes = 0
 	match step:
 		1:
-			Captions.say(self, "There is a name under the paint.")
+			Captions.say(self, "The old paint is off.")
 		3:
 			fact("deep_pitch")
 		DONE:
 			fact("deep_patched_boat")
 			DeepWaters.of(self).note("patched")
-			Captions.say(self, "That will hold. She only wants somebody to row her.", 4.0)
+			Captions.say(self, "The seam is sealed.", 4.0)
 	_show()
 
 

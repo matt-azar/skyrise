@@ -3,62 +3,60 @@
     "name": "the duty roster", "style": "typed", "size": [0.3, 0.37],
     "pages": [[
       { "title": "Duty Roster" }, { "small": "Concourse D. All shifts." }, { "line": true },
-      { "columns": [["Post", "On duty", "Relief"], ["Check-in", "Vacant", "Vacant"], ["Security", "Vacant", "Vacant"], ["Gate D1", "Vacant", "Vacant"], ["Gate D2", "Vacant", "Vacant"], ["Gate D3", "Vacant", "Vacant"], ["Gate D4", "Vacant", "See Gate D4"], ["Baggage", "Vacant", "Vacant"], ["Voice", "On duty", "None requested"]] },
-      { "gap": 12 }, { "text": "All posts are fully staffed." },
-      { "hand": "Then who is taking the good chair?" }
+      { "columns": [["Post", "Until 3:30", "From 5:00"], ["Check-in", "Costa", "Juno"], ["Security", "Doyle", "Evers"], ["Gate D1", "Brisk", "Finch"], ["Gate D2", "Brisk", "Finch"], ["Gate D3", "Gray", "Hollis"], ["Gate D4", "Gray", "Hollis"], ["Baggage", "Marsh", "Lowe"], ["Announcements", "Tape", "Tape"]] },
+      { "gap": 12 }, { "text": "To trade a shift, see the office by Thursday." },
+      { "hand": "Please rewind the tape before you leave." }
     ]]
   },
   "ledger": {
     "name": "the Lost and Found ledger", "style": "letter", "size": [0.26, 0.34],
     "pages": [[
       { "title": "Found" }, { "line": true },
-      { "columns": [["Item", "Where", "Claimed"], ["Umbrella, wet", "D1", "No"], ["Umbrella, wet", "D1", "No"], ["A set of teeth", "Row 9", "Yes"], ["Tuba", "Restrooms", "No"], ["Restrooms", "", "No"], ["One hour", "Walkway", "Returned"], ["Child's shoe", "D3", "Grown out of"]] },
-      { "gap": 10 }, { "hand": "Whoever found the restrooms: please say where." }
+      { "columns": [["Item", "Where", "Claimed"], ["Umbrella", "Gate D1", "No"], ["Umbrella", "Gate D1", "No"], ["Reading glasses", "Row 9", "Yes"], ["Tuba", "Gate D2", "No"], ["Glove, right", "Checkpoint", "No"], ["Watch", "Walkway", "No"], ["Child's shoe", "Gate D3", "No"]] },
+      { "gap": 10 }, { "hand": "Please write down the date as well." }
     ], [
       { "title": "Lost" }, { "line": true },
-      { "columns": [["Item", "Where", "Found"], ["Passport", "Pocket", "Pocket"], ["Voice", "D2", "On the tape"], ["Way", "Here", "No"], ["Concourse C", "Overnight", "No"], ["Interest", "Gate D3", "No"], ["This ledger", "This desk", "Yes"]] },
-      { "gap": 10 }, { "hand": "Concourse C is not to be entered twice.   - Mgmt." }
+      { "columns": [["Item", "Where", "Found"], ["Passport", "Check-in", "Yes"], ["Hearing aid", "Gate D2", "No"], ["Camera", "Walkway", "No"], ["House keys", "Gate D3", "No"], ["Raincoat, child's", "Stairs", "No"], ["Grey suitcase", "Carousel 1", "Yes"]] },
+      { "gap": 10 }, { "hand": "Mr. Holt called again about the camera." }
     ], [
       { "title": "Today" }, { "line": true },
-      { "columns": [["Item", "Where", "Claimed"], ["One passenger", "At this desk", "Pending"]] },
-      { "gap": 20 }, { "hand": "Reading over my shoulder does not count as a claim." }
+      { "columns": [["Item", "Where", "Claimed"], ["Set of keys", "Gate D2", "No"]] },
+      { "gap": 20 }, { "hand": "There are four keys, one of them for a car." }
     ]]
   },
   "visitors": {
     "name": "the quiet room's book", "style": "note", "size": [0.2, 0.26], "paper": "efe8d6",
     "pages": [[
-      { "hand": "Thank you for the silence. I took some with me." },
-      { "gap": 14 }, { "hand": "Missed my flight. Best nap of my life.", "color": "7a2f2a" },
-      { "gap": 14 }, { "hand": "Is the window real?", "color": "3f6b5c" },
-      { "hand": "It is a real window. It is not a real outside.", "color": "26282b" }
+      { "hand": "Thank you. I slept for two hours before my flight." },
+      { "gap": 14 }, { "hand": "I missed my flight because I couldn't hear the announcements. Please put a speaker in here.", "color": "7a2f2a" },
+      { "gap": 14 }, { "hand": "The dial under the window changes the picture. My son liked it.", "color": "3f6b5c" }
     ], [
-      { "hand": "Third visit. The chair had been moved a little closer." },
-      { "gap": 14 }, { "hand": "I can hear the board from here, but only when I hold my breath.", "color": "3f6b5c" },
-      { "gap": 14 }, { "hand": "Please write quietly.", "color": "7a2f2a" }
+      { "hand": "This is my third visit. The chair is comfortable." },
+      { "gap": 14 }, { "hand": "The smoke from next door comes in under the door.", "color": "3f6b5c" },
+      { "gap": 14 }, { "hand": "Could we have a second blanket, please?", "color": "7a2f2a" }
     ]]
   },
   "carry_on": {
     "name": "the carry-on rules", "style": "plain", "size": [0.42, 0.56], "paper": "f4b80c", "ink": "121212", "accent": "121212",
     "pages": [[
       { "title": "You May Not Bring" }, { "line": true },
-      { "text": "Liquids that remember being ice." },
-      { "text": "More than one self." },
-      { "text": "Any bag you did not pack, or do not remember packing." },
-      { "text": "Weather." },
-      { "text": "Concourse C, in whole or in part." },
+      { "text": "Knives, tools or blades longer than 4 inches" },
+      { "text": "Fireworks, fuel or lighter fluid" },
+      { "text": "Paint, bleach or other chemicals" },
+      { "text": "Any bag that you did not pack yourself" },
       { "line": true },
-      { "text": "If you have already brought it, act naturally." },
-      { "small": "Your cooperation has been noted." }
+      { "text": "Put metal objects on the belt before you walk through." },
+      { "small": "Ask an agent if you are not sure about an item." }
     ]]
   },
   "claim": {
     "name": "the notice about baggage", "style": "plain", "size": [0.42, 0.5], "paper": "efeadb", "accent": "7a2f2a",
     "pages": [[
       { "title": "Many Bags Look Alike" }, { "line": true },
-      { "text": "Please check the tag. If the bag has your name but is not yours, it may be a different you." },
-      { "text": "Bags not claimed after thirty days will go round again." },
-      { "text": "Carousel 2 has been removed. Please do not stand where it was." },
-      { "line": true }, { "small": "Lost and Found is at the east end, where you left it." }
+      { "text": "Please check the name on the tag before you leave the claim area." },
+      { "text": "Bags not claimed on the day are taken to Lost and Found and kept for thirty days." },
+      { "text": "Carousel 2 has been removed. Its flights now use carousel 1." },
+      { "line": true }, { "small": "Lost and Found is at the east end of this level." }
     ]]
   }
 }

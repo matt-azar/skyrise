@@ -1,13 +1,12 @@
 extends Prop
 ## The long mirror by the showers. Hot water fogs it, and then a finger can write
-## on it. Written on and left alone, it writes one word back.
+## on it.
 
 @export var size := Vector2(2.2, 0.9)
 
 const DOTS := Vector2i(352, 144)
 const BRUSH := 5
 const CLEARS_IN := 100.0
-const STORY := "gym.baths.mirror"
 
 var fog := 0.0
 var ink := 0 ## Dots drawn since it was last clear.
@@ -20,15 +19,12 @@ var _finger := Vector2.ZERO
 var _last := Vector2(-1, -1)
 var _station: PropStation
 var _wipe: Interactable
-var _word: Label3D
 var _secret: Label3D
-var _answering := false
 var _squeak := 0.0
 
 
 func _ready() -> void:
 	add_to_group(GymBaths.MIRRORS)
-	remember()
 	var pane := QuadMesh.new()
 	pane.size = size
 	pane.material = Blocks.material("#8c9698 r0.05 m1")
@@ -40,9 +36,8 @@ func _ready() -> void:
 	cover.size = size
 	cover.material = _glass
 	part(cover, Vector3(0, 0, 0.024)).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	# Somebody else's finger, some other day. It opens locker 9.
+	# Written there some other day. It opens locker 9.
 	_secret = _label(GymBaths.data().mirror.old, 0.13, Vector3(-size.x * 0.3, size.y * 0.24, 0.0255))
-	_word = _label("", 0.24, Vector3(size.x * 0.16, -0.02, 0.0255))
 	_station = station("Write on the mirror", "Hold the mouse button and write, or [WASD] and [Space]      [Esc]  Done", Vector3(size.x, size.y, 0.05), Vector3(0, 0, 0.05), Vector3(0, 0.02, 0.98), Vector3.ZERO)
 	_station.field_of_view = 60.0
 	_station.wants_mouse = true
@@ -51,18 +46,9 @@ func _ready() -> void:
 		_last = Vector2(-1, -1)
 		_finger = Vector2(DOTS) / 2.0
 		set_process(true))
-	_station.finished.connect(_leave_it)
 	_wipe = handle("Wipe the mirror", Vector3(0.5, size.y, 0.05), Vector3(size.x * 0.5 - 0.25, 0, 0.09), func(_player: Player) -> void: wipe())
 	_show()
 	set_process(false)
-
-
-func capture() -> Variant:
-	return _word.text
-
-
-func restore(state: Variant) -> void:
-	_word.text = String(state)
 
 
 ## Called by every shower as it starts and stops.
@@ -79,7 +65,6 @@ func breathe(from: Node3D, now: bool) -> void:
 func wipe() -> void:
 	sound("hotel_wipe", Vector3.ZERO, -10.0)
 	fog = minf(fog, 0.12)
-	_word.text = ""
 	_clear()
 	_show()
 	set_process(true)
@@ -118,7 +103,6 @@ func _show() -> void:
 	_glass.set_shader_parameter("amount", fog)
 	var clear := smoothstep(0.35, 0.8, fog)
 	_secret.modulate.a = clear * 0.7
-	_word.modulate.a = clear * 0.85
 	_station.enabled = fog > 0.3
 	_wipe.enabled = fog > 0.3
 
@@ -163,28 +147,3 @@ func touch(at: Vector2) -> void:
 		sound("hotel_wipe", Vector3.ZERO, -24.0, randf_range(1.7, 2.1))
 	_last = at
 	_drawn.update(_sheet)
-
-
-## Answers once nobody is looking.
-func _leave_it() -> void:
-	if ink < 12 or _answering or not is_inside_tree():
-		return
-	_answering = true
-	while is_inside_tree():
-		await get_tree().create_timer(3.0, false).timeout
-		if not is_inside_tree():
-			return
-		if fog < 0.4:
-			break
-		if not _station.in_use() and not GymBaths.is_seen(self, global_position) and ink > 0:
-			answer()
-			break
-	_answering = false
-
-
-func answer() -> void:
-	var says: Array = GymBaths.data().mirror.answers
-	var count := int(Facts.value(STORY, 0))
-	Facts.put(STORY, count + 1)
-	_clear()
-	_word.text = says[count % says.size()]

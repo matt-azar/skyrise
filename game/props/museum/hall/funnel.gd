@@ -57,7 +57,7 @@ func _show() -> void:
 
 func _drop(player: Player) -> void:
 	if not Hands.has(self, "museum_coin"):
-		Captions.say(self, "The dish beside it has coins." if not is_rolling() else "It is still going.")
+		Captions.say(self, "The dish beside it has coins." if not is_rolling() else "The last coin is still rolling.")
 		return
 	if is_rolling():
 		return

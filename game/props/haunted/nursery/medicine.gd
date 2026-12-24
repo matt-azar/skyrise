@@ -1,19 +1,18 @@
 class_name HauntedMedicine
 extends HauntedNursery
-## The family's medicine cabinet. Undertakers' children are given a great many
-## tonics. Each bottle may be tried. The origin is on the wall, at the middle.
+## The family's medicine cabinet. Each bottle may be tried. The origin is on the wall, at the middle.
 
 const SIZE := Vector3(0.52, 0.62, 0.16)
 ## Title, color, shape, what the label says, what it does.
 const CURES: Array[Array] = [
-	["Merrow's Composing Syrup", "#6a2a14", 0, "For fidgets. One spoonful, and lie straight.", "You feel very composed."],
-	["Essence of Lily", "#dfe4d0", 1, "Keeps for years. So will you.", "It tastes of front parlors."],
-	["Dr. Ambrose's Reviver", "#2a5a4a", 2, "Do not exceed one drop. Do not use after the third day.", "Your heart beats twice for each beat, and stops doing it."],
-	["Sleeping Drops", "#24406a", 0, "Wakes in the morning guaranteed. Morning not specified.", "A yawn. It was not yours."],
-	["Growing Pills", "#8a7a3a", 3, "For P., aged seven. One each birthday until tall enough.", "The shelf looks lower."],
-	["Smelling Salts", "#c8d0d8", 1, "For the bereaved, the faint, and the prematurely buried.", "Oh! That works."],
-	["Cough Lozenges", "#7a2a3a", 3, "For mourners who must not cough until the hymn.", "Honey, coal and violets."],
-	["Eyebright", "#3a5a2a", 2, "Three drops to see clearly. Four to see who else is there.", "For a moment there are more people in the room."],
+	["Merrow's Composing Syrup", "#6a2a14", 0, "For fidgets and sleeplessness. One teaspoonful at bedtime.", "It is mostly sugar."],
+	["Essence of Lily", "#dfe4d0", 1, "For the handkerchief. Not to be taken.", "It tastes of soap."],
+	["Dr. Ambrose's Reviver", "#2a5a4a", 2, "For fainting. One drop in water.", "It is bitter, and it warms the chest."],
+	["Sleeping Drops", "#24406a", 0, "Ten drops in water. Keep from children.", "It is very bitter."],
+	["Growing Pills", "#8a7a3a", 3, "For P., aged seven. One each morning with milk.", "It tastes of chalk and iron."],
+	["Smelling Salts", "#c8d0d8", 1, "Hold under the nose. Do not touch the eyes.", "It makes the eyes water."],
+	["Cough Lozenges", "#7a2a3a", 3, "One as needed. Not more than six in a day.", "It tastes of honey and violets."],
+	["Eyebright", "#3a5a2a", 2, "Three drops in a glass of warm water, to bathe the eyes.", "It stings a little."],
 ]
 
 var _bottles: Array[Interactable] = []
@@ -78,9 +77,4 @@ func _bottle(i: int) -> void:
 			sound("hotel_cork", at, -14.0, 1.2)
 			say(cure[4])
 			_bottles[i].prompt = "Read " + String(cure[0])
-			if int(i) == 2:
-				for beat: int in 4:
-					sound(N + "heart", Vector3.ZERO, -4.0)
-					if not await pause(0.45):
-						return
 		tried[0] = not tried[0], one))

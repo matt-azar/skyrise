@@ -110,7 +110,7 @@ PROPS["pier_story_cot"] = prop([
 PROPS["pier_story_height_chart"] = prop([b(0.34, 1.95, 0.02, 0, 0, 0.01, CREAM, r=0.006), b(0.4, 0.05, 0.03, 0, 1.94, 0.015, OAK)], script="pier/story_height_chart")
 PROPS["pier_story_shelf"] = prop([
     s(1.6, 0.03, 0.32, 0, 0.06, 0.17, OAK), *[s(1.6, 0.026, 0.32, 0, y, 0.17, OAK) for y in (0.46, 0.88, 1.3)], *[s(0.03, 1.55, 0.33, x, 0, 0.165, OAK) for x in (-0.8, 0, 0.8)], b(1.6, 1.5, 0.015, 0, 0.05, 0.01, WALL["teal"]),
-    # What nobody asked for
+    # Small odd things
     b(0.34, 0.16, 0.22, -0.55, 0.09, 0.17, "#7b5a35 r0.95"), b(0.36, 0.03, 0.24, -0.55, 0.24, 0.17, "#8b6a43 r0.95"), cyl(0.28, 0.012, 0.32, 0.906, 0.17, DARK), cyl(0.18, 0.12, 0.32, 0.91, 0.17, DARK), cyl(0.184, 0.03, 0.32, 0.918, 0.17, CORAL),
     tube([[-0.68, 0.51, 0.17], [-0.2, 0.52, 0.2]], 0.012, OAK), tube([[-0.62, 0.52, 0.17], [-0.5, 0.52, 0.18], [-0.26, 0.52, 0.2]], 0.032, "#26343f r1"), tube([[-0.68, 0.51, 0.17], [-0.73, 0.52, 0.17], [-0.74, 0.55, 0.17], [-0.71, 0.57, 0.17]], 0.011, OAK),
     *[b(0.055, 0.1, 0.15, 0.2 + i * 0.075, 0.485, 0.16, c, turn=[0, 0, (i % 3 - 1) * 5], r=0.015) for i, c in enumerate((CORAL, TEAL, "#b9a878 r1", CORAL, NAVY, TEAL, "#b9a878 r1"))]], script="pier/story_shelf")
@@ -361,7 +361,7 @@ def place():
           P("story_boarded_0", "pier_story_boarded", -9.0, 14.84, 180), P("story_taped_0", "pier_story_taped", 9.0, 14.84, 180), P("story_sapling_0", "pier_story_sapling", -8.45, -10.4, 0),
           litter("story_litter_booth", -7.5, 6.75, 0.7, 0.5, 22, 60), litter("story_litter_lost", 19.4, -5.6, 0.5, 0.6, 10, 61), web("story_web_lost", 19.8, 3.72, -14.82, 180, 0.7, False)]
     p += on(1, P("story_drip_1", "pier_story_drip", 7.45, 1.95, -30), P("story_puddle_2", "pier_story_puddle", 7.0, 2.35, 10, 0, across=1.2), P("story_fallen_sign", "pier_story_fallen_sign", -8.36, -2.0, -90), P("story_boarded_1", "pier_story_boarded", 9.0, 14.84, 180), P("story_chairs_1", "pier_story_chairs", -7.4, 14.55, 180),
-            P("story_tarp_1", "pier_story_tarp", 17.0, -7.9, 0, 0, size=[0.7, 0.85, 0.7], cloth="#5f6350 r1", lands=[0.2, 0, 0.2], finding="Nothing under it but the shape of something."), litter("story_litter_workshop", 19.3, -14.3, 0.8, 0.7, 14, 62))
+            P("story_tarp_1", "pier_story_tarp", 17.0, -7.9, 0, 0, size=[0.7, 0.85, 0.7], cloth="#5f6350 r1", lands=[0.2, 0, 0.2], finding="There is a folded table under it."), litter("story_litter_workshop", 19.3, -14.3, 0.8, 0.7, 14, 62))
     p += on(2, P("story_drip_2", "pier_story_drip", -7.45, 1.95, 10), P("story_puddle_3", "pier_story_puddle", -7.2, 2.4, 60, 0, across=1.1), P("story_drip_3", "pier_story_drip", 16.75, -14.45, 40), P("story_boarded_2", "pier_story_boarded", -9.0, 14.84, 180), P("story_taped_1", "pier_story_taped", 17.0, -14.84, 0), P("story_sapling_1", "pier_story_sapling", 8.45, -10.3, 70))
     p += on(3, P("story_drip_4", "pier_story_drip", 7.45, 1.95, 0, height=5.0), P("story_puddle_4", "pier_story_puddle", 7.1, 2.5, 0, 0, across=1.4), P("story_puddle_5", "pier_story_puddle", -8.5, 12.8, 0, 0, across=1.4), P("story_taped_2", "pier_story_taped", -9.0, 14.84, 180), P("story_sapling_2", "pier_story_sapling", -8.4, 2.1, 140), P("story_chairs_2", "pier_story_chairs", -7.45, 1.98, 0))
     return {"props": p, "lights": l}

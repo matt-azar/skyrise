@@ -15,4 +15,4 @@ func _ready() -> void:
 	if backward:
 		home.scale.x = -1.0
 	handle("Look at the sampler", Vector3(0.5, 0.38, 0.05), Vector3(0, 0, 0.02), func(_by: Player) -> void:
-		Captions.say(self, "Cross stitch. It was made from the back." if backward else "Cross stitch. One stitch in the last word is red wool, still attached to the needle."))
+		Captions.say(self, "The sampler is cross stitch on linen."))

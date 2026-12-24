@@ -1,5 +1,5 @@
 extends Prop
-## It ticks. Turn the valve and it ticks about that.
+## A radiator with a valve. It ticks as it heats and cools.
 
 var is_on := true
 
@@ -22,7 +22,7 @@ func _ready() -> void:
 		_until = 0.8
 		_show())
 	handle("Warm your hands", Vector3(1.1, 0.7, 0.24), Vector3(-0.05, 0.4, 0.14), func(_player: Player) -> void:
-		Captions.say(self, "(Warm. It ticks when you take your hands away.)" if _warm > 0.5 else "(Nearly cold. It's thinking about it.)")
+		Captions.say(self, "(The radiator is warm.)" if _warm > 0.5 else "(The radiator is cold.)")
 		_until = 0.5)
 	_show()
 

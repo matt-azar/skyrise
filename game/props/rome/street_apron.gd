@@ -2,9 +2,9 @@ extends Prop
 ## The cobbler's leather apron and somebody's rule, on their pegs.
 
 const LINES: Array[String] = [
-	"“Where is thy leather apron and thy rule?” Here, and here. He went out without them.",
-	"It’s stiff as a board and smells of wax. It has knelt at more feet than any senator.",
-	"The rule is a foot long. Everyone’s foot, apparently.",
+	"“Where is thy leather apron and thy rule?”",
+	"The leather is stiff with wax.",
+	"The rule is a foot long.",
 ]
 
 var _next := 0

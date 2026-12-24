@@ -6,8 +6,7 @@ const DATA := "res://data/office_machines.json"
 const NOTEPADS := "res://art/models/office_notepads/office_notepads.gltf"
 const STATIONERY := "res://art/models/stationery_supplies/stationery_supplies.gltf"
 const ANSWERS: Array[String] = [
-	"Ask the elevator.", "Yes, but not on this floor.", "It has already happened.", "No.",
-	"Try the stairs.", "Someone else asked that.", "Not while you are holding me.", "Yes.",
+	"Yes.", "No.", "Probably.", "Not this week.", "Ask again later.", "It looks good.", "It is too early to tell.", "Not likely.",
 ]
 
 static var _data: Dictionary = {}
@@ -169,7 +168,7 @@ static func _shape(id: String, held: Held) -> void:
 					var bit := snow.get_child(i) as Node3D
 					bit.position.y = 0.062 + 0.026 * sin(i * 1.7)
 					bit.create_tween().tween_property(bit, "position:y", 0.027, 2.0 + (i % 7) * 0.4)
-				Captions.say(player, "Skyrise, very small, in the snow. One window is lit.")
+				Captions.say(player, "A small Skyrise in the snow.")
 		"rubber_band_ball":
 			held.size = Vector3(0.08, 0.08, 0.08)
 			_put(held, Shapes.sphere(Vector3.ONE * 0.072, Blocks.material("#b98a55 r0.8")), 0, 0.038, 0)
@@ -271,9 +270,7 @@ static func _shape(id: String, held: Held) -> void:
 			held.on_use = func(_player: Player) -> void:
 				var turn: int = held.data.get("turn", 0) + 1
 				held.data["turn"] = turn
-				digits.text = str(30 + turn) if turn < 6 else ["ALONE", "NOT ALONE", "30"][mini(turn - 6, 2)]
-				if turn >= 8:
-					held.data["turn"] = 0
+				digits.text = str(30 + turn)
 				Sounds.play(held, "click", Vector3.ZERO, -14.0, 1.5)
 		"music_box":
 			held.size = Vector3(0.08, 0.06, 0.07)
@@ -309,7 +306,7 @@ static func _shape(id: String, held: Held) -> void:
 			_put(held, Blocks.rounded_mesh(Vector3(0.088, 0.003, 0.058), 0.0014, "#f2f0ea r0.4"), 0, 0.0015, 0)
 			_put(held, Blocks.box_mesh(Vector3(0.088, 0.0006, 0.019), "#28415e r0.4"), 0, 0.0034, -0.0195)
 			_label(held, "HALVORSEN TATE", 0.0075, Vector3(0, 0.0042, -0.0195), Color("efe8d6"), "sign")
-			_label(held, "IVY", 0.024, Vector3(0, 0.0042, 0.009), Color("26304a"), "hand")
+			_label(held, "KATE", 0.024, Vector3(0, 0.0042, 0.009), Color("26304a"), "hand")
 		"left_shoe":
 			held.size = Vector3(0.1, 0.09, 0.27)
 			_put(held, Blocks.rounded_mesh(Vector3(0.088, 0.016, 0.26), 0.007, "#1a1512 r0.7"), 0, 0.008, 0)

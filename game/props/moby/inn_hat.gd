@@ -17,14 +17,14 @@ func _ready() -> void:
 	_hat.rotation = Vector3(0.12, 0, 0)
 	_handle = handle("", Vector3(0.34, 0.4, 0.34), Vector3(0, 1.72, 0.17), func(_player: Player) -> void:
 		if is_out:
-			Captions.say(self, "Only the peg. “He commenced dressing at top by donning his beaver hat.” He has got that far.")
+			Captions.say(self, "The peg is empty. “He commenced dressing at top by donning his beaver hat.”")
 			return
 		sound("hotel_sheets", Vector3(0, 1.7, 0.2), -16.0, 1.3)
 		var tween := create_tween().set_trans(Tween.TRANS_SINE)
 		tween.tween_property(_hat, "position", Vector3(0, 1.80, 0.32), 0.5)
 		tween.tween_interval(1.2)
 		tween.tween_property(_hat, "position", Vector3(0, 1.62, 0.17), 0.5)
-		Captions.say(self, "A new beaver hat, and very tall. In the crown, a card: Q. HIS HAT. NOT FOR SALE EITHER."))
+		Captions.say(self, "A new beaver hat, and a very tall one. The maker’s card is still inside."))
 	_show()
 
 

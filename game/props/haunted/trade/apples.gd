@@ -1,5 +1,5 @@
 extends Prop
-## A bucket of apples for Bishop. F eats one, and he would rather you didn't.
+## A bucket of apples for Bishop. F eats one.
 
 const MODEL := "res://art/models/food_apple_01/food_apple_01.gltf"
 
@@ -26,7 +26,7 @@ func _take(by: Player) -> void:
 	held.verb = "Take a bite"
 	held.on_use = func(player: Player) -> void:
 		Sounds.play(player, "crunch", Vector3(0, 1.5, 0), -8.0)
-		Captions.say(player, "Behind you, something sighs.")
+		Captions.say(player, "The apple is sweet.")
 		Hands.of(player).discard()
 	Hands.of(by).take(held)
 	sound("haunted_trade_slot", Vector3(0, 0.3, 0), -16.0)

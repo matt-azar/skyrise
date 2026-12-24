@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from e96a19b9b33427ccfb017c246e01b2d8 as b6f6d83a7ab0ca5df69264c5eec74512
+; built from a56b1afc35da5b5a31a3023b8b0c4f33 as b6f6d83a7ab0ca5df69264c5eec74512
 
 [ext_resource type="Script" path="res://game/props/moby/deep_figurehead.gd" id="ext_1"]
 

@@ -24,7 +24,7 @@ func _ready() -> void:
 	handle("Sunrise", Vector3(0.12, 0.05, 0.05), Vector3(0, -0.06, 0.025), func(_by: Player) -> void:
 		GymRingLights.of(self).sunrise()
 		sound(S + "key", Vector3.ZERO, -10.0)
-		tell("The lights go out. Then, very slowly, morning.", 3.5)
+		tell("The lights go down, then slowly come up again.", 3.5)
 		fact("gym_ring_sunrise"))
 	FloorManager.when_complete(_read)
 

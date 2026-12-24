@@ -56,7 +56,7 @@ func _crossed() -> void:
 		if best <= 0.0 or time < best:
 			Facts.put(BEST, time, ["garage"])
 		Facts.put(RUNNING, int(Facts.value(RUNNING, 0)) + 1, ["garage"])
-		Captions.say(self, "Once around: %s" % clock(time))
+		Captions.say(self, "Lap time: %s" % clock(time))
 		lapped.emit(time)
 	going = true
 	time = 0.0

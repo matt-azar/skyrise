@@ -81,7 +81,7 @@ func _ready() -> void:
 		_mint.hide()
 		_mint.process_mode = Node.PROCESS_MODE_DISABLED
 		Sounds.play(by, "hotel_crunch", Vector3(0, 1.5, 0), -16.0, 1.3)
-		Captions.say(self, "Peppermint. Somebody thinks you did a good job."), _mint)
+		Captions.say(self, "You ate the peppermint."), _mint)
 	begin_story()
 	_show_kept()
 
@@ -118,8 +118,8 @@ func done(i: int) -> bool:
 
 ## The bed is its own prop, which remembers whether it is made.
 func _bed() -> Node3D:
-	for other: Node in get_tree().get_nodes_in_group(&"hotel_night"):
-		if other.has_signal(&"woke") and (other as Node3D).global_position.distance_to(global_position) < 5.5:
+	for other: Node in get_tree().get_nodes_in_group(HotelBed.GROUP):
+		if (other as HotelBed).room == number:
 			return other as Node3D
 	return null
 
@@ -185,6 +185,7 @@ func _drop(piece: Node3D, from: Vector3, noise: String, pitch: float) -> void:
 	_check()
 
 
+## The bed is made without the cart, so its line is looked at here.
 func _check() -> void:
 	for i: int in _ticks.size():
 		if done(i) and not _ticks[i].visible:
@@ -194,4 +195,4 @@ func _check() -> void:
 		kept["finished"] = 1
 		Facts.put("hotel.cleaned")
 		sound("hotel_flourish", Vector3(0, 1, 0), -18.0)
-		Captions.say(self, "Room 2406 is ready. Nobody is due.", 4.0)
+		Captions.say(self, "Room 2406 is ready.", 4.0)

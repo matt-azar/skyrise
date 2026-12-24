@@ -9,7 +9,6 @@ const ROOM_FOR := 9
 var names: Array = []
 
 var _typed := ""
-var _signed_now := false
 var _station: PropStation
 var _sheet: SubViewport
 var _guests: Array = []
@@ -36,13 +35,10 @@ func _ready() -> void:
 	_station.pressed.connect(_pressed)
 	_station.began.connect(func() -> void:
 		_typed = ""
-		_signed_now = false
 		_station.say_hint("Type your name     [Enter]  Sign     [Esc]  Step away")
 		_draw_book())
 	_station.finished.connect(func() -> void:
 		_typed = ""
-		if _signed_now and names.size() < ROOM_FOR and not "Ivy" in names:
-			names.append("Ivy") # The ink is still wet.
 		_draw_book())
 	_draw_book()
 
@@ -63,7 +59,6 @@ func sign_name(new_name: String) -> void:
 	names.append(new_name)
 	while names.size() > ROOM_FOR:
 		names.pop_front()
-	_signed_now = true
 	sound("tv_attic_pen", Vector3(0, 1.1, 0), -6.0)
 	fact("tv_guest_book")
 
@@ -105,11 +100,10 @@ func _draw_book() -> void:
 			page.add_child(rule)
 	for i: int in _guests.size():
 		var guest: Dictionary = _guests[i]
-		_label(page, guest.name, Vector2(46, 82 + i * 60), 42, Color(String(guest.get("ink", "2a3a6a"))), guest.get("font", "hand"))
+		_label(page, guest.name, Vector2(46, 82 + i * 60), 42, Color(String(guest.get("ink", "2a3a6a"))), "hand")
 		_label(page, guest.get("line", ""), Vector2(300, 90 + i * 60), 28, Color("5a5648"), "hand")
 	for i: int in names.size():
-		var is_ivy: bool = names[i] == "Ivy"
-		_label(page, names[i], Vector2(PAGE.x / 2.0 + 46, 82 + i * 60), 42, Color("3f6a3a" if is_ivy else "1c2a5a"), "script" if is_ivy else "hand")
+		_label(page, names[i], Vector2(PAGE.x / 2.0 + 46, 82 + i * 60), 42, Color("1c2a5a"), "hand")
 	if _station != null and _station.in_use():
 		_label(page, _typed + "_", Vector2(PAGE.x / 2.0 + 46, 82 + mini(names.size(), ROOM_FOR) * 60), 42, Color("1c2a5a"), "hand")
 	_sheet.render_target_update_mode = SubViewport.UPDATE_ONCE

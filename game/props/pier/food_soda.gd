@@ -91,5 +91,5 @@ func _take_cup(player: Player) -> void:
 	remove_child(made)
 	_take.enabled = false
 	var title := String(FLAVORS[_mixed[0]][0]) if _mixed.size() == 1 else "A bit of everything" if _mixed.size() == 3 else "Mixed soda"
-	Hands.of(player).take(made.serve(title, 5, "Flat for sixty years, and then it wasn't." if _mixed.size() == 1 else "You were not the first to try that."))
+	Hands.of(player).take(made.serve(title, 5, "It is cold and fizzy." if _mixed.size() == 1 else "The flavors do not go together."))
 	fact("pier_soda")

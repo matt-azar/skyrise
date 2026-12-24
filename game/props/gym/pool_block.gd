@@ -51,6 +51,6 @@ func _on_pressed(event: InputEvent) -> void:
 	var pool := GymPool.of(self)
 	if _beep_in > 0.0:
 		pool.laps.start(lane)
-		Captions.say(self, "A false start. Nobody minds.", 2.0)
+		Captions.say(self, "False start.", 2.0)
 	sound("gym_pool_thunk", Vector3(0, 0.6, 0), -8.0)
 	_dive.begin(_station, pool.to_local(_station.view.global_position), Vector3(0, 1.5, 4.6), PI, "racing")

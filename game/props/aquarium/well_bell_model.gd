@@ -206,7 +206,7 @@ func _inside() -> WellKit:
 	kit.rounded(Vector3(0.085, 0.13, 0.018), 0.008, plate.origin, WellKit.BRASS, 1.0, plate.basis)
 	kit.words("LAMP", 0.017, plate.translated_local(Vector3(0, 0.043, 0.0105)), Color("#1a1408"))
 	kit.words("NO. 2 BELL   ONE PERSON", 0.02, _spot(0.0, 33.5, 0.7), Color("#14323a"), "sign")
-	kit.words("PLEASE DO NOT WAVE", 0.017, _spot(0.0, 36.5, 0.7), Color("#8c2c20"), "sign")
+	kit.words("KEEP HANDS INSIDE", 0.017, _spot(0.0, 36.5, 0.7), Color("#8c2c20"), "sign")
 	# The telephone's cradle and cord.
 	var rest := _spot(-42.0, 14.0, 0.66)
 	kit.rounded(Vector3(0.1, 0.17, 0.035), 0.012, rest.origin, Color("#1c1d1f"), 0.0, rest.basis)

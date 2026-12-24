@@ -1,11 +1,19 @@
 class_name HauntedAutomaton
 extends HauntedNursery
 ## The Writing Boy, a clockwork child at a desk. Wind him and he writes one line
-## with a real pen. He knows more than clockwork ought to. The origin is on the
+## with a real pen. He has six lines. The origin is on the
 ## floor and he faces +Z. The cabinet is the prop's boxes, 0.7 high.
 
 const TOP := 0.72
 const PAGE := Vector2(0.25, 0.17)
+const LINES: Array[String] = [
+	"I was made in Geneva by J. Favre and Son.",
+	"My first owner was a clockmaker in Lyon.",
+	"I have one hundred and ninety wheels.",
+	"Please do not turn the key more than twelve times.",
+	"The nights are long and the lamps are lit early.",
+	"I am, dear sir or madam, your obedient servant.",
+]
 
 var written := 0
 var line := ""
@@ -44,7 +52,7 @@ func _ready() -> void:
 	_clicks = loop("loop_" + N + "clockwork", Vector3(0, TOP - 0.2, 0), -14.0, 9.0)
 	handle("Wind the Writing Boy", Vector3(0.12, 0.14, 0.2), Vector3(0.33, TOP - 0.2, 0.08), func(_by: Player) -> void: write())
 	handle("Read what he wrote", Vector3(0.3, 0.06, 0.24), Vector3(0, TOP + 0.29, 0.16), func(_by: Player) -> void:
-		say(line if not line.is_empty() else "A clean sheet. He is waiting to be wound."))
+		say(line if not line.is_empty() else "The sheet is blank."))
 	tube([Vector3(0.27, TOP - 0.2, 0.08), Vector3(0.31, TOP - 0.2, 0.08), Vector3(0.313, TOP - 0.15, 0.08), Vector3(0.35, TOP - 0.148, 0.08)], 0.006, "haunted_brass")
 	ball(0.014, Vector3(0.36, TOP - 0.148, 0.08), "#1c1512 r0.3")
 	_reach(Vector2.ZERO)
@@ -62,7 +70,7 @@ func restore_more(saved: Variant) -> void:
 
 func write() -> void:
 	if _is_busy:
-		say("He is thinking.", 1.5)
+		say("He is still writing.", 1.5)
 		return
 	_is_busy = true
 	sound("hotel_crank", Vector3(0.33, TOP - 0.2, 0.08), -10.0, 1.2)
@@ -91,32 +99,13 @@ func write() -> void:
 			return
 	_clicks.stop()
 	_reach(Vector2(0.15, 0.03))
-	var camera := get_viewport().get_camera_3d()
-	if camera != null: # He looks up to see how you take it.
-		var tween := create_tween()
-		tween.tween_method(func(share: float) -> void: _boy.look_toward(camera.global_position, share * 0.2), 0.0, 1.0, 1.2)
 	say(line)
 	_is_busy = false
 
 
-## What he writes next. Most of it is true.
+## What he writes next.
 func _next() -> String:
-	var there := house()
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	var clock := Time.get_time_dict_from_system()
-	var lines: Array[String] = [
-		"My dear visitor, you are standing on the loose board.",
-		"It is %d minutes past %d. She counts them." % [clock.minute, (int(clock.hour) + 11) % 12 + 1],
-		"I am %d feet from you, and so is somebody else." % maxi(roundi(away() * 3.3), 2),
-		"Please do not turn round just yet.",
-		"There are seven in this family. %s." % ("%d are resting" % there.rested_count() if there != null and there.rested_count() != 1 else "One is resting"),
-		"I have written this before. You were taller.",
-	]
-	if player != null and Hands.carried(self) != null:
-		lines[3] = "You are holding a %s. It was mine." % Hands.carried(self).title.to_lower()
-	if there != null and there.is_rested("pip") and written % 4 == 3:
-		return "She says you took ages. She says it twice."
-	return lines[written % lines.size()]
+	return LINES[written % LINES.size()]
 
 
 ## Moves the pen to a place on the page, and his arm after it.

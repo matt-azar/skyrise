@@ -9,16 +9,16 @@ const TRAY := Vector3(-0.14, 0.4, 0.3)
 const CELL := Vector2i(160, 200)
 ## Name, size of the packet, paper, ink, and what each bite is like.
 const SNACKS: Array[Dictionary] = [
-	{"name": "Salted Hours", "paper": "b8532a", "ink": "f4e6c4", "bites": ["Pretzels, shaped like the number eight.", "Lying on its side."]},
-	{"name": "Hush Chips", "paper": "1f4a4c", "ink": "e8dcc0", "bites": ["They make no sound at all.", "Neither do you."]},
-	{"name": "Dusk Bar", "paper": "3a2018", "ink": "e0b050", "bites": ["Dark chocolate and something darker.", "It lasts until morning."]},
-	{"name": "Peanut Ledger", "paper": "d8a13a", "ink": "4a2414", "bites": ["Forty peanuts. You counted.", "Forty-one."]},
-	{"name": "Lemon Static", "paper": "e6d24a", "ink": "2a3a3c", "bites": ["It crackles.", "For a second you pick up a ball game."]},
-	{"name": "Two Crackers", "paper": "e8dcc0", "ink": "8a2a1a", "bites": ["One cracker.", "The other cracker."]},
-	{"name": "Overnight Oats", "paper": "8a9a6a", "ink": "f4ecd8", "bites": ["Oats, raisins, patience.", "It was ready before you were."]},
-	{"name": "Gum", "paper": "f0eee6", "ink": "3a3a3a", "bites": ["Mint, briefly.", "Now it is just something you are doing."]},
+	{"name": "Salted Hours", "paper": "b8532a", "ink": "f4e6c4", "bites": ["Small salted pretzels.", "The bag is empty."]},
+	{"name": "Hush Chips", "paper": "1f4a4c", "ink": "e8dcc0", "bites": ["Potato chips.", "The bag is empty."]},
+	{"name": "Dusk Bar", "paper": "3a2018", "ink": "e0b050", "bites": ["Dark chocolate with orange.", "The wrapper is empty."]},
+	{"name": "Peanut Ledger", "paper": "d8a13a", "ink": "4a2414", "bites": ["Salted peanuts.", "The bag is empty."]},
+	{"name": "Lemon Static", "paper": "e6d24a", "ink": "2a3a3c", "bites": ["Sour lemon candy.", "The bag is empty."]},
+	{"name": "Two Crackers", "paper": "e8dcc0", "ink": "8a2a1a", "bites": ["A cracker with cheese.", "The second cracker."]},
+	{"name": "Overnight Oats", "paper": "8a9a6a", "ink": "f4ecd8", "bites": ["Oats and raisins.", "The cup is empty."]},
+	{"name": "Gum", "paper": "f0eee6", "ink": "3a3a3a", "bites": ["Peppermint gum.", "The flavor has gone."]},
 ]
-const SANDWICH := {"name": "Sandwich", "paper": "efe9da", "ink": "9a8f78", "bites": ["Egg and cress. Still warm.", "The crusts were cut off, the way you like."]}
+const SANDWICH := {"name": "Sandwich", "paper": "efe9da", "ink": "9a8f78", "bites": ["Egg and cress on white bread.", "The second half of the sandwich."]}
 const HINT := "[A] [D] [W] [S]  Choose     [Space]  Buy"
 
 var slot := Vector2i.ZERO
@@ -164,7 +164,7 @@ func _on_take(player: Player) -> void:
 	held.on_use = func(eater: Player) -> void:
 		var bite: int = held.data.bites
 		held.data.bites = bite + 1
-		Sounds.play(eater.camera, "bite", Vector3(0, -0.1, -0.3), -80.0 if number == 1 else -8.0, 1.1)
+		Sounds.play(eater.camera, "bite", Vector3(0, -0.1, -0.3), -8.0, 1.1)
 		Captions.say(eater, snack.bites[mini(bite, 1)])
 		front.scale = Vector3(1.0, 0.62 if bite == 0 else 0.3, 1.0)
 		front.position.y = 0.0675 * front.scale.y

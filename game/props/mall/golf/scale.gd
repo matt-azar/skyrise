@@ -1,7 +1,7 @@
 extends Prop
 ## Tells you what you would weigh somewhere else.
 
-const PLACES: Array[Array] = [["THE MOON", 28], ["MARS", 64], ["JUPITER", 401], ["PLUTO", 10], ["THE SUN", 4594], ["HERE", 0]]
+const PLACES: Array[Array] = [["THE MOON", 28], ["MARS", 64], ["JUPITER", 401], ["PLUTO", 10], ["THE SUN", 4594], ["THE EARTH", 170]]
 const Painter := preload("res://game/props/mall/golf/painter.gd")
 
 var _which := -1
@@ -45,7 +45,3 @@ func _weigh(_player: Player) -> void:
 	await tween.finished
 	_pounds.text = "%d LB" % pounds
 	_busy = false
-	if PLACES[_which][0] == "HERE":
-		Captions.say(self, "Here: nothing. It must need a new spring.")
-	elif pounds > 420:
-		Captions.say(self, "The needle has gone as far as it goes.")

@@ -16,7 +16,7 @@ func _ready() -> void:
 			hands.discard()
 			sound("pier_food_bin", Vector3(0, 0.6, 0), -5.0)
 		else:
-			Captions.say(self, "Popcorn bags, sticks, and one good shoe.", 3.0))
+			Captions.say(self, "Popcorn bags, sticks and paper cups.", 3.0))
 	_use.prompt = "Look in the barrel"
 
 

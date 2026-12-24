@@ -1,5 +1,5 @@
 extends Prop
-## A doctor's scale with two sliding weights. It does not tell: the beam has to be
+## A doctor's scale with two sliding weights. The beam has to be
 ## balanced by hand.
 
 const OWN := 151

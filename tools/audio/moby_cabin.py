@@ -42,12 +42,8 @@ def paper(): return mix(1.1, *[(0.1 * i + dice.uniform(0, 0.05), shape(band(nois
 def glass_tap(): return mix(0.4, (0, ring(2100, GLASS, 0.25), 0.35), (0, knock(900, 0.08), 0.5), (0.13, ring(2100, GLASS, 0.2), 0.25), (0.13, knock(900, 0.08), 0.4))
 
 
-def leg(): # One ivory step on the deck, heard from below
+def leg(): # An ivory leg knocked on the deck
     return room(band(mix(0.5, (0, knock(230, 0.25, body=0.9), 1.0), (0, ring(95, [(1, 1, 0.12), (2.1, 0.5, 0.07)], 0.3), 0.8), (0.004, knock(1200, 0.05), 0.2)), None, 1500), 0.5, 0.35, 1100)
-
-
-def boot(): # And one that isn't ivory
-    return room(band(mix(0.45, (0, decay(band(noise(0.2), 60, 420), 0.09), 0.8), (0.05, decay(band(noise(0.2), 200, 900), 0.06), 0.3)), None, 800), 0.5, 0.3, 900)
 
 
 def window_up(): return mix(1.3, (0, knock(260, 0.2), 0.8), (0.12, shape(band(noise(0.8), 250, 1300) * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * times(0.8))), 0.05, 0.1), 0.35), (0.15, creaking(0.75, 480, 1100, 90), 0.5), (0.95, knock(330, 0.2), 0.7), (0.95, jingle([2900, 3300], 0.3, 6, 0.06), 0.2))
@@ -114,7 +110,7 @@ def loop_window():
     return seamless(x, 1.5)
 
 
-ONE_SHOT = [prick, pencil, quill, ruler, dividers, paper, glass_tap, leg, boot, window_up, window_down, bell, crockery, plate, pewter, susan, lid, cork, drops, sip, puff, match, pump, musket,
+ONE_SHOT = [prick, pencil, quill, ruler, dividers, paper, glass_tap, leg, window_up, window_down, bell, crockery, plate, pewter, susan, lid, cork, drops, sip, puff, match, pump, musket,
             chair_above, chair, kick, cot, smash, brass, ratchet, hiss, splash, latch, weevils, biscuit, chew, chest, cloth, dream]
 if __name__ == "__main__":
     wanted = sys.argv[1:]

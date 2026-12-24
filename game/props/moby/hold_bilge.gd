@@ -1,9 +1,9 @@
 class_name MobyHoldBilge
 extends Prop
-## The bilge under its grating by the mainmast. Now and then, when nobody has looked for a
-## while, something white is down there with an eye open. It goes the same way it came.
+## The bilge under its grating by the mainmast. Very rarely, when nobody has looked
+## for a while, there is something pale under the water. It goes when nobody is looking.
 
-const RARE := 0.22 ## The chance each time the player has been away from it.
+const RARE := 0.02 ## The chance for each 12 seconds that it goes unseen.
 
 @export var size := Vector2(1.8, 0.9)
 

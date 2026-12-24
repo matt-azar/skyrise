@@ -58,7 +58,7 @@ func _begin() -> void:
 	_eye = Vector2.ZERO
 	set_process(true)
 	if count() >= GreenhouseBotany.KINDS.size() * GreenhouseBotany.FORMS.size():
-		Captions.say(self, "Every place is filled. Someone has added one more empty pin.")
+		Captions.say(self, "Every place on the board is filled.")
 
 
 func _process(delta: float) -> void:

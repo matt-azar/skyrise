@@ -298,7 +298,7 @@ func _physics_process(delta: float) -> void:
 	if wet and not _wet and player.velocity.y < -0.5:
 		sound("deep_splash", local, -4.0, randf_range(0.92, 1.05))
 		ripple(at, 1.6)
-		Captions.say(self, "Cold, but not deep. Walk at the bank to climb out.", 3.0)
+		Captions.say(self, "Walk at the bank to climb out.", 3.0)
 	_wet = wet
 	if not wet:
 		_pushing = 0.0

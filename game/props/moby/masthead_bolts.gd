@@ -6,7 +6,7 @@ extends Prop
 const WIDE := 3.0
 const ROWS := 3
 const SAID: Array[String] = [
-	"No. 1. For storm sails. It could stand up by itself.", "No. 4. Topsails, and one shroud.", "No. 7. Light as a petticoat, says the label.",
+	"No. 1 canvas, for storm sails. It is very stiff.", "No. 4 canvas, for topsails.", "No. 7 canvas, the lightest.",
 ]
 
 var out: Array[float] = [0.0, 0.0, 0.0]

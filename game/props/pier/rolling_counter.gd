@@ -20,7 +20,6 @@ const PLACES: Dictionary[String, Array] = {
 	"bear": [Vector3(0.72, 1.12, -1.32), 0.0],
 }
 const CHEW := 1.7 # Seconds.
-const NECK := 1.0 # The farthest the bear's head turns, in radians.
 
 var picked := 0
 ## The big things that were bought. Their places stay empty.
@@ -48,11 +47,6 @@ func _ready() -> void:
 	desk.finished.connect(_stop)
 	desk.pressed.connect(_on_pressed)
 	# The bear is only ever looking somewhere else than he was.
-	var now_and_then := Timer.new()
-	now_and_then.wait_time = 1.3
-	now_and_then.autostart = true
-	now_and_then.timeout.connect(_look_round)
-	add_child(now_and_then)
 	set_process(false)
 	FloorManager.when_complete(_find_pier)
 
@@ -241,23 +235,6 @@ func _is_about(kind: String) -> bool:
 		if (lying as Hands.Dropped).item.id == StringName("pier_" + kind):
 			return true
 	return false
-
-
-## The bear's head turns toward the player, but never while anybody looks.
-func _look_round() -> void:
-	if not _shown.has("bear") or desk.in_use():
-		return
-	var pier := Pier.of(self)
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	if pier == null or player == null:
-		return
-	var head := _shown["bear"].head
-	var away := player.camera.global_position - head.global_position
-	if away.length() > 16.0 or absf(away.y) > 3.0 or pier.is_watched(head.global_position + global_basis.z * 0.2 + Vector3.UP * 0.1):
-		return
-	var way := _shown["bear"].global_basis.inverse() * away
-	head.rotation.y = clampf(atan2(way.x, way.z), -NECK, NECK)
-	head.rotation.x = clampf(-atan2(way.y, Vector2(way.x, way.z).length()), -0.25, 0.3)
 
 
 func _make_machine() -> void:

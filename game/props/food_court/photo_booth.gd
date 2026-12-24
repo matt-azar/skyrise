@@ -75,7 +75,6 @@ func _take_pictures() -> void:
 		_station.leave()
 		sound("printer", Vector3(0.3, 0.8, 0.5), -10.0)
 		Hands.of(player).take(_strip(shots))
-		Captions.say(self, "Four pictures of an empty booth. The last one is from where you were sitting.", 6.0)
 		Facts.put("food_court.photographed")
 
 

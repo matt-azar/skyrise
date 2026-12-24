@@ -54,7 +54,7 @@ func drop(jack: int, quietly := false) -> void:
 func clear() -> void:
 	sound("breaker", Vector3(0, -0.5, 0.05), -8.0, 1.3)
 	if dropped.is_empty():
-		Captions.say(self, "Nobody wants anything.", 1.8)
+		Captions.say(self, "The board is clear.", 1.8)
 	for flag: Node3D in _flags.values():
 		var tween := create_tween()
 		tween.tween_property(flag, "rotation:x", -1.5, 0.15)

@@ -8,7 +8,7 @@ const LOW := 0.75
 const PULL := 0.16 # How far it stretches, as a share of its length.
 const GRIP := 1.45
 const WAIT := 1.7
-const COUNTS: Array[String] = ["One.", "Two.", "Three.", "Four.", "Five.", "Six.", "Seven. That will do."]
+const COUNTS: Array[String] = ["One.", "Two.", "Three.", "Four.", "Five.", "Six.", "Seven."]
 
 var tolled := 0
 
@@ -56,5 +56,4 @@ func _toll() -> void:
 		return
 	house.tell(&"toll", {"count": tolled})
 	if tolled == 7:
-		house.gutter(global_position + Vector3.UP, 12.0, 2.5)
 		HauntedService.finish(self, "bell")

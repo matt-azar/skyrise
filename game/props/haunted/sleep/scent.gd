@@ -1,7 +1,7 @@
 extends HauntedSleep
-## An atomizer of scent. It goes on spraying a little after you stop.
+## An atomizer of scent. It is called Night Lily.
 
-const LINES: Array[String] = ["Night Lily. It smells of a front parlor with the blinds down.", "Under the lilies there is something sensible, like carbolic soap.", "Somebody behind you breathes in."]
+const LINES: Array[String] = ["It smells of lilies."]
 
 var _sprays := 0
 

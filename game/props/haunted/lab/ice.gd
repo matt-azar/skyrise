@@ -36,7 +36,7 @@ func _chip(_by: Player) -> void:
 	if left <= 0:
 		sound("clock_tick", _watch.position, -6.0)
 		var now := Time.get_datetime_dict_from_system()
-		Captions.say(self, "It says %d:%02d, which is right. The engraving: TO J. FROM E. BACK SOON." % [posmod(int(now.hour) - 1, 12) + 1, now.minute])
+		Captions.say(self, "It says %d:%02d. Engraved on the back: J. from E., 1874." % [posmod(int(now.hour) - 1, 12) + 1, now.minute])
 		return
 	left -= 1
 	sound("haunted_lab_ice", Vector3(0, 0.3, 0.1), -7.0, randf_range(0.9, 1.15))
@@ -49,10 +49,10 @@ func _chip(_by: Player) -> void:
 	stab.parallel().tween_property(_pick, ^"rotation", Vector3(0, 0.4, PI / 2.0), 0.25)
 	if left == 0:
 		sound("haunted_lab_freeze", Vector3(0, 0.1, 0), -6.0)
-		Captions.say(self, "The watch is out. It never stopped.")
+		Captions.say(self, "The watch is out of the ice. It is running.")
 		fact("haunted_lab_watch")
 	elif left == HITS - 1:
-		Captions.say(self, "Something gold in the ice. It is ticking.")
+		Captions.say(self, "There is a gold watch in the ice.")
 	_show()
 
 

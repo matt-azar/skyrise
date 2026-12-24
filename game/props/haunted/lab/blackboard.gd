@@ -1,15 +1,15 @@
 class_name HauntedBlackboard
 extends Prop
-## Sums that are wrong until you look away. Somebody corrects them.
+## Sums with mistakes in them. Now and then one is put right while nobody looks.
 
 ## Each is what was written, what it becomes, and a remark in the margin.
 const SUMS: Array[Array] = [
-	["7 x 8  =  54", "7 x 8  =  56", "Really."],
-	["dust + time  =  furniture", "dust + time  =  us", ""],
-	["heart  =  pump", "heart  =  pump + reasons", "See me."],
+	["7 x 8  =  54", "7 x 8  =  56", ""],
+	["12 x 19  =  218", "12 x 19  =  228", ""],
+	["3/8 + 1/4  =  4/12", "3/8 + 1/4  =  5/8", ""],
 	["1 soul  =  20 grams", "1 soul  =  21 grams", "Weigh again."],
-	["thunder  =  noise", "thunder  =  permission", "WAIT for it"],
-	["death  =  ∞", "death  =  ∞ - 1", "One is enough"],
+	["8 jars x 6  =  46", "8 jars x 6  =  48", ""],
+	["2 pints  =  30 oz", "2 pints  =  32 oz", ""],
 ]
 const LEFT := -1.02
 const CHALK := Color("e4e6dc")
@@ -34,10 +34,10 @@ func _ready() -> void:
 		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		note.shaded = true
 		_notes.append(note)
-	_last = words("IT BEATS.", 0.34, Vector3(0, 0.62, 0.031), CHALK, "hand")
+	_last = words("It beats.", 0.34, Vector3(0, 0.62, 0.031), CHALK, "hand")
 	_last.shaded = true
 	handle("Wipe the board", Vector3(2.3, 1.15, 0.12), Vector3(0, 0.66, 0.04), _wipe)
-	HauntedHouse.behind_back(self, 9.0, Vector3(0, 0.7, 0.1), correct_one)
+	HauntedHouse.behind_back(self, 150.0, Vector3(0, 0.7, 0.1), correct_one)
 	_show()
 
 
@@ -53,13 +53,13 @@ func correct_one() -> void:
 			if not i in fixed:
 				fixed.append(i)
 				break
-	sound("haunted_lab_chalk", Vector3(0, 0.7, 0), -14.0, randf_range(0.9, 1.1))
+	sound("haunted_lab_chalk", Vector3(0, 0.7, 0), -22.0, randf_range(0.9, 1.1))
 	_show()
 
 
 func _wipe(_by: Player) -> void:
 	sound("bowling_chalkboard" if _wiped else "hotel_wipe", Vector3(0, 0.7, 0), -10.0)
-	Captions.say(self, "The board is clean. It won't last." if not _wiped else "Clean enough. Look away for a bit.")
+	Captions.say(self, "The board is clean.")
 	_wiped = true
 	_show()
 

@@ -2,7 +2,7 @@ class_name HauntedWorkbench
 extends Prop
 ## Where the coffins are made. Plane the lid, then nail it: three blows to a nail.
 ## Finished ones are taken away, and there is always another. When the player is
-## elsewhere, somebody else does the planing.
+## elsewhere, planing can now and then be heard from here.
 
 const PLANE := "res://art/models/hand_plane_no4/hand_plane_no4.gltf"
 const HAMMER := "res://art/models/cross_pein_hammer/cross_pein_hammer.gltf"
@@ -10,6 +10,7 @@ const TOP := 0.89
 const STROKES := 6
 const NAILS := 6
 const BLOWS := 3
+const HEARD_FROM: Array[String] = ["chapel", "kitchen", "pantry"]
 const HAMMER_HOME := Vector3(0.75, TOP + 0.02, 0.27)
 
 var strokes := 0
@@ -26,6 +27,7 @@ var _plane_handle: Interactable
 var _nail_handle: Interactable
 var _work: AudioStreamPlayer3D
 var _busy := false
+var _rest := 120.0
 
 
 func _ready() -> void:
@@ -50,7 +52,7 @@ func _ready() -> void:
 	_plane_handle = handle("Plane the lid", Vector3(1.2, 0.2, 0.45), Vector3(-0.25, TOP + 0.12, 0), func(_by: Player) -> void: plane())
 	_nail_handle = handle("Drive a nail", Vector3(0.45, 0.2, 0.6), Vector3(0.72, TOP + 0.12, 0.08), func(_by: Player) -> void: hammer())
 	_tally = words("", 0.07, Vector3(0.45, 1.33, -0.36), Color("e8e4d8"), "hand")
-	_work = loop("loop_haunted_trade_planing", Vector3(0, 1.0, 0), -9.0, 18.0)
+	_work = loop("loop_haunted_trade_planing", Vector3(0, 1.0, 0), -18.0, 18.0)
 	var watch := Timer.new()
 	watch.wait_time = 1.0
 	watch.autostart = true
@@ -93,7 +95,7 @@ func hammer() -> void:
 	if _busy or blows >= NAILS * BLOWS:
 		return
 	if strokes < STROKES:
-		Captions.say(self, "Plane it first. It is still rough.")
+		Captions.say(self, "Plane the lid first.")
 		return
 	_busy = true
 	var nail := _nails[blows / BLOWS]
@@ -109,7 +111,7 @@ func hammer() -> void:
 		if is_done():
 			finished += 1
 			_show()
-			Captions.say(self, "Done. Three blows to a nail."))
+			Captions.say(self, "The lid is finished."))
 	tween.tween_property(_hammer, ^"position", HAMMER_HOME, 0.35)
 	tween.parallel().tween_property(_hammer, ^"rotation", Vector3(PI / 2.0, 0, 0.5), 0.35)
 	tween.tween_callback(func() -> void: _busy = false)
@@ -127,22 +129,24 @@ func _listen() -> void:
 	if house == null or house.player() == null:
 		return
 	var away := house.distance(global_position)
-	var should := away < 17.0 and house.player_place() in ["chapel", "kitchen", "pantry"] and not house.is_at_peace()
-	if should and not _work.playing:
-		_work.play()
-	elif not should and _work.playing:
+	_rest -= 1.0
+	if _work.playing and (_rest <= 0.0 or away >= 17.0 or not house.player_place() in HEARD_FROM):
 		_work.stop()
+		_rest = randf_range(240.0, 480.0)
+	elif not _work.playing and _rest <= 0.0 and away < 17.0 and house.player_place() in HEARD_FROM and not house.is_at_peace():
+		_work.play()
+		_rest = 14.0
 
 
 func _show() -> void:
 	_smooth.visible = strokes > 0
 	_smooth.transparency = 1.0 - strokes / float(STROKES)
-	_plane_handle.prompt = "Plane the lid" if strokes < STROKES else "Smooth as a cheek"
+	_plane_handle.prompt = "Plane the lid" if strokes < STROKES else "The lid is planed"
 	_plane_handle.enabled = strokes < STROKES
 	for i: int in NAILS:
 		_nails[i].visible = strokes >= STROKES
 		_nails[i].position.y = 0.068 - 0.0135 * clampi(blows - i * BLOWS, 0, BLOWS)
-	_nail_handle.prompt = "Drive a nail" if blows % BLOWS == 0 else "Again"
+	_nail_handle.prompt = "Drive a nail" if blows % BLOWS == 0 else "Hit the nail"
 	var marks := ""
 	for i: int in 23 + finished:
 		marks += "|" + (" " if i % 5 == 4 else "")

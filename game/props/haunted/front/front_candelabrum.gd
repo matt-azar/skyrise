@@ -82,7 +82,7 @@ func _on_used(_by: Player) -> void:
 	if house == null:
 		return
 	if house.is_at_peace():
-		Captions.say(self, "All seven burn, and none of them gets any shorter.")
+		Captions.say(self, "All seven candles are lit.")
 	elif house.rested_count() == _flames.size():
 		hold_wake()
 	else:
@@ -91,9 +91,9 @@ func _on_used(_by: Player) -> void:
 			if not house.is_rested(id):
 				left.append(_short(id))
 		if left.size() == _flames.size():
-			Captions.say(self, "Seven candles, all cold. Each has a name on it. No match will light them.")
+			Captions.say(self, "Seven candles with a name on each. None of them is lit.")
 		else:
-			Captions.say(self, "%d lit. Still waiting: %s." % [burning(), ", ".join(left)])
+			Captions.say(self, "%d lit. Not lit: %s." % [burning(), ", ".join(left)])
 
 
 static func _short(id: String) -> String:

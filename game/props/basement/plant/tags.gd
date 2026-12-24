@@ -6,7 +6,7 @@ extends Prop
 const MOST := 9
 const HOOKS := 6
 
-var hung: Array[String] = ["No. 6", "IVY", "", "", "", ""]
+var hung: Array[String] = ["HALLORAN", "DUFFY", "", "", "", ""]
 
 var _station: PropStation
 var _tag: Node3D
@@ -107,14 +107,12 @@ func _strike(pitch: float) -> void:
 func _finish() -> void:
 	var word := _word.strip_edges()
 	if word.is_empty():
-		_station.say_hint("It is still blank. Type a name.")
+		_station.say_hint("Type a name first.")
 		return
 	var player := _station.player
 	_station.leave()
 	Hands.of(player).take(tag(word))
 	fact("plant_tag")
-	if word == "IVY":
-		Captions.say(self, "There is already one of those on the board. It is older than the board.")
 
 
 static func tag(word: String) -> Held:
@@ -143,9 +141,6 @@ func _on_hook(i: int, player: Player) -> void:
 		hung[i] = String(hands.item.data.word)
 		hands.discard()
 	elif not hung[i].is_empty() and hands.item == null:
-		if hung[i] == "IVY":
-			Captions.say(self, "It won't come off the hook.")
-			return
 		hands.take(tag(hung[i]))
 		hung[i] = ""
 	else:

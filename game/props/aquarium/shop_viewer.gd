@@ -1,7 +1,7 @@
 extends Prop
 ## A coin-less stereoscope with five slides. The last one was taken in this room.
 
-const SLIDES: Array[Array] = [["scene_beach", "1. The shore, morning"], ["scene_pier", "2. The pier, noon"], ["scene_wreck", "3. The Marguerite, 40 m"], ["scene_deep", "4. Farther down"], ["scene_room", "5. The shop, today"]]
+const SLIDES: Array[Array] = [["scene_beach", "1. The shore, morning"], ["scene_pier", "2. The pier, noon"], ["scene_wreck", "3. The Marguerite, 40 m"], ["scene_deep", "4. The deep sea"], ["scene_room", "5. The shop, today"]]
 
 var _edges := _soft_edges()
 var _slide := 0

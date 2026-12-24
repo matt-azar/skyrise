@@ -1,5 +1,5 @@
 extends Prop
-## A steel well of ice behind the bar. It is always full.
+## A steel well of ice behind the bar.
 
 
 func _ready() -> void:
@@ -15,7 +15,7 @@ func _ready() -> void:
 		sound("ice_drop", Vector3(0, 0.75, 0), -8.0, randf_range(0.9, 1.1))
 		var glass := BarDrinks.glass_in_hand(self)
 		if glass == null:
-			Captions.say(self, "Cold, and clear all the way through.")
+			Captions.say(self, "You need a glass for the ice.")
 		elif glass.ice < 5 and glass.room_left() > BarGlass.CUBE_OUNCES:
 			glass.add_ice()
 		else:

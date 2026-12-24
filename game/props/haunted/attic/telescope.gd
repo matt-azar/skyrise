@@ -96,7 +96,7 @@ func _process(delta: float) -> void:
 	_arm.rotation.z = lerpf(_arm.rotation.z, -2.5 + sin(_clock * 6.0) * 0.3 if _held > 2.2 else 0.0, 1.0 - exp(-delta * 5.0))
 	if _held > 2.2 and not seen:
 		seen = true
-		Captions.say(self, "They have a telescope too. They were looking first. They wave.")
+		Captions.say(self, "The man in the balloon has a telescope too. He waves.")
 
 
 func capture() -> Variant:

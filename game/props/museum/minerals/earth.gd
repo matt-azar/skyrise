@@ -4,11 +4,11 @@ extends Prop
 const SIZE := 0.55
 ## Name, how far its middle is from the center (of 1), and what to say.
 const LAYERS: Array[Array] = [
-	["Inner core", 0.05, "Inner core. Solid iron, about as hot as the face of the Sun. It is squeezed too hard to melt."],
+	["Inner core", 0.05, "Inner core. Solid iron, about as hot as the face of the Sun. The pressure keeps it from melting."],
 	["Outer core", 0.37, "Outer core. Liquid iron, always moving. It makes the magnetic field."],
 	["Lower mantle", 0.72, "Lower mantle. Solid rock that flows about as fast as fingernails grow."],
 	["Upper mantle", 0.945, "Upper mantle. Most lava begins here."],
-	["Crust", 1.0, "Crust. At this size, about as thick as a coin. Everything anyone ever did is on it."],
+	["Crust", 1.0, "Crust. At this size, about as thick as a coin."],
 ]
 
 var is_open := false

@@ -680,7 +680,7 @@ def lost():
     s.box(222, 306, 282, 338, "#5a3322")
     s.blob([(214, 282), (234, 266), (252, 280), (270, 266), (290, 282), (270, 294), (252, 286), (234, 294)], CORAL)
     s.words("STAND BY THE BLUE LAMP.", 256, 584, 420, NAVY, "sign", 46)
-    s.words("SOMEBODY IS COMING.", 256, 630, 420, NAVY, "sign", 46)
+    s.words("WE WILL FIND YOUR PARTY.", 256, 630, 420, NAVY, "sign", 46)
     s.line([(110, 664), (402, 664)], 3, CORAL)
     s.words("Lost Children, Level 35. Mrs. Abernathy.", 256, 696, 400, INK, "sign_light", 26)
     return s

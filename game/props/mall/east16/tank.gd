@@ -1,5 +1,5 @@
 extends Prop
-## A tank of fish nobody can see. The food goes, and the weed parts for them.
+## A tank with no fish to be seen. Food disappears, and the weed moves.
 
 const Stock := preload("res://game/props/mall/east16/stock.gd")
 const FLAKES := 28
@@ -82,7 +82,6 @@ func _tap(_player: Player) -> void:
 	sound("museum_glass_tap", middle, -5.0)
 	for i: int in _bends.size():
 		_bends[i] = 0.7 * signf(_weeds[i].position.x + 0.01)
-	Captions.say(self, "Everyone in there goes somewhere else.")
 
 
 func _process(delta: float) -> void:
@@ -99,7 +98,7 @@ func _process(delta: float) -> void:
 		var size := 0.006 + 0.004 * (i % 3)
 		_bubbles.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * size), middle + at + Vector3(sin(at.y * 22.0 + i) * 0.02, 0, cos(at.y * 17.0 + i) * 0.02)))
 	_visit -= delta
-	if _visit < 0.0: # Someone swims through the weed.
+	if _visit < 0.0: # The weed moves by itself.
 		_visit = randf_range(1.5, 5.0)
 		_bends[randi() % _bends.size()] = randf_range(0.25, 0.5) * [-1.0, 1.0].pick_random()
 	for i: int in _weeds.size():
@@ -115,7 +114,7 @@ func _sink(delta: float) -> void:
 		var at: Vector3 = flake.at
 		at.y = maxf(at.y - delta * 0.045, -inside.y + 0.07)
 		at.x += sin(_clock * 1.5 + flake.turn) * delta * 0.02
-		if flake.life < 0.35: # Someone has it, and turns away with it.
+		if flake.life < 0.35: # Something pulls it aside before it goes.
 			if flake.pull == Vector3.ZERO:
 				flake.pull = Vector3(randf_range(-1, 1), randf_range(-0.2, 0.4), randf_range(-0.2, 0.2)).normalized()
 				sound("mall_nibble", middle + at, -16.0, randf_range(0.8, 1.5))
@@ -128,7 +127,7 @@ func _sink(delta: float) -> void:
 	if not _food.is_empty() and left.is_empty() and not _said:
 		_said = true
 		Facts.put("mall_east16.fed")
-		Captions.say(self, "All gone. There must be about a dozen of them.")
+		Captions.say(self, "The food is gone.")
 	_food = left
 	for i: int in FLAKES:
 		if i < _food.size():

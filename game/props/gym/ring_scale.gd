@@ -33,7 +33,7 @@ func weigh(by: Player) -> void:
 	for swing: float in [-0.05, 0.03, -0.015, 0.0]:
 		tween.tween_property(_beam, "rotation:z", swing, 0.28)
 	await tween.finished
-	var words_now := "%d pounds, with shoes. Middleweight, without." % roundi(pounds)
+	var words_now := "%d pounds, with shoes." % roundi(pounds)
 	if held != null:
 		words_now = "%d pounds, with shoes and the %s." % [roundi(pounds), held.title.to_lower()]
 	tell(words_now, 4.0)

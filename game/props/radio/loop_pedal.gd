@@ -2,36 +2,28 @@ class_name LiveLoopDeck
 extends Prop
 ## A tape loop. It keeps what is played on the instruments as notes in time,
 ## three layers of them, and plays the instruments again by itself.
-##
-## After a few turns there is one more note on it than anybody played.
 
 signal changed
 
 enum State {EMPTY, ARMED, FIRST, PLAYING, OVER, STOPPED}
 
 const LAYERS := 3
-const EXTRA := 3 # The lamp and layer of the note nobody played.
 const LONGEST := 60.0
 const SHORTEST := 0.8
 const MOST_NOTES := 1000
 const SLOT := 0.05 # Notes are looked up by the twentieth of a second.
-const PATIENCE := 4 # Turns before the extra note.
-const NAMES: Array[String] = ["1", "2", "3", ""]
 
 var state := State.EMPTY
 var length := 0.0
 var clock := 0.0
-var turns := 0
 ## Each layer is a list of [seconds, instrument, note].
 var layers: Array[Array] = []
-var extra: Array = []
 
 var _slots: Array[Dictionary] = []
 var _band: Dictionary[String, LiveInstrument] = {}
 var _reels: Array[Node3D] = []
 var _lamps: Array[StandardMaterial3D] = []
 var _counter: Label3D
-var _tag: Label3D
 var _hiss: AudioStreamPlayer3D
 var _station: PropStation
 
@@ -54,19 +46,14 @@ func _ready() -> void:
 		var hub := cylinder(0.022, 0.03, Vector3(0, 0, 0.012), "#b8532a r0.4", spin)
 		hub.rotation.x = PI / 2.0
 		_reels.append(spin)
-	for i: int in 4:
+	for i: int in LAYERS:
 		var glow := StandardMaterial3D.new()
 		glow.emission_enabled = true
 		glow.roughness = 0.3
 		_lamps.append(glow)
 		var bead := ball(0.0095, Vector3(-0.21 + i * 0.05, 0.845, 0.156), "chrome")
 		bead.material_override = glow
-		words(NAMES[i], 0.02, Vector3(-0.21 + i * 0.05, 0.818, 0.157), Color("e8dcc0"), "sign")
-	_tag = words("IVY", 0.03, Vector3(-0.058, 0.815, 0.158), Color("2a2622"), "hand")
-	_tag.rotation.z = 0.08
-	var tag_paper := box(Vector3(0.048, 0.022, 0.001), Vector3(0, 0, -0.001), "#ddd2b0 r0.8", _tag)
-	tag_paper.name = "Paper"
-	_tag.hide()
+		words(str(i + 1), 0.02, Vector3(-0.21 + i * 0.05, 0.818, 0.157), Color("e8dcc0"), "sign")
 	_counter = words("000", 0.042, Vector3(0.165, 0.838, 0.157), Color("ffb04a"), "terminal")
 	_hiss = loop("loop_radio_reels", Vector3(0, 1.0, 0.1), -26.0, 7.0)
 	_station = station("Run the tape loop", "", Vector3(0.62, 0.56, 0.12), Vector3(0, 1.0, 0.14), Vector3(0, 1.3, 0.78), Vector3(0, 0.98, 0.1))
@@ -78,20 +65,18 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return {"layers": layers.duplicate(true), "length": length, "turns": turns, "extra": extra.duplicate(true)}
+	return {"layers": layers.duplicate(true), "length": length}
 
 
 func restore(saved: Variant) -> void:
 	_stop_all()
 	length = float(saved.length)
-	turns = int(saved.turns)
 	layers.clear()
 	_slots.clear()
 	for layer: Array in saved.layers:
 		_add_layer()
 		for note: Array in layer:
 			_keep(layers.size() - 1, note)
-	extra = (saved.extra as Array).duplicate(true)
 	state = State.EMPTY if layers.is_empty() else State.STOPPED
 	set_process(false)
 	_show()
@@ -141,10 +126,8 @@ func erase() -> void:
 	_stop_all()
 	layers.clear()
 	_slots.clear()
-	extra = []
 	length = 0.0
 	clock = 0.0
-	turns = 0
 	state = State.EMPTY
 	set_process(false)
 	sound("radio_tape_clunk", Vector3(0, 0.9, 0.1), -8.0, 0.8)
@@ -209,9 +192,6 @@ func _process(delta: float) -> void:
 	else:
 		_sound_between(before, length)
 		clock = fmod(clock, length)
-		turns += 1
-		if turns >= PATIENCE and extra.is_empty() and state == State.PLAYING:
-			_leave_a_note()
 		_sound_between(-0.001, clock)
 	_counter.text = "%03d" % (int(maxf(clock, 0.0) * 10.0) % 1000)
 
@@ -223,10 +203,6 @@ func _sound_between(from: float, to: float) -> void:
 			for note: Array in _slots[layer].get(slot, []):
 				if float(note[0]) > from and float(note[0]) <= to:
 					_sound(note, layer)
-	if not extra.is_empty() and float(extra[0]) > from and float(extra[0]) <= to:
-		_sound(extra, EXTRA)
-		_lamps[EXTRA].emission_energy_multiplier = 2.6
-		create_tween().tween_property(_lamps[EXTRA], "emission_energy_multiplier", 0.5, 1.6)
 
 
 func _sound(note: Array, layer: int) -> void:
@@ -285,41 +261,8 @@ func _keep(layer: int, note: Array) -> void:
 	_slots[layer][slot].append(note)
 
 
-## One soft note, in the longest quiet part, that suits the others.
-func _leave_a_note() -> void:
-	var moments: Array[float] = []
-	var pitches: Array[int] = []
-	for layer: Array in layers:
-		for note: Array in layer:
-			moments.append(float(note[0]))
-			var player := _instrument(note[1])
-			var pitch := player.pitch_of(note[2]) if player != null else -1.0
-			if pitch > 0.0:
-				pitches.append(roundi(pitch))
-	if moments.is_empty():
-		return
-	moments.sort()
-	var at := 0.0
-	var widest := -1.0
-	for i: int in moments.size():
-		var next := moments[i + 1] if i + 1 < moments.size() else moments[0] + length
-		if next - moments[i] > widest:
-			widest = next - moments[i]
-			at = fmod(moments[i] + widest * 0.62, length)
-	var pitch := 76
-	if not pitches.is_empty():
-		pitch = pitches[pitches.size() / 2] + 7
-		while pitch < 72:
-			pitch += 12
-		while pitch > 86:
-			pitch -= 12
-	extra = [snappedf(at, 0.001), "vibes", [pitch, 0.32]]
-	Facts.put("radio.extra_note")
-	_show()
-
-
 func _stop_all() -> void:
-	for layer: int in EXTRA + 1:
+	for layer: int in LAYERS:
 		for who: String in ["theremin", "vibes", "bass", "drums"]:
 			var player := _instrument(who)
 			if player != null:
@@ -328,14 +271,13 @@ func _stop_all() -> void:
 
 func _show() -> void:
 	var turning := state in [State.FIRST, State.PLAYING, State.OVER]
-	for i: int in 4:
+	for i: int in LAYERS:
 		var recording := (i == 0 and state in [State.ARMED, State.FIRST]) or (state == State.OVER and i == layers.size() - 1)
-		var kept := i < layers.size() if i < EXTRA else not extra.is_empty()
+		var kept := i < layers.size()
 		var tint := Color("ff3020") if recording else Color("ffb04a")
 		_lamps[i].albedo_color = tint.darkened(0.0 if kept or recording else 0.75)
 		_lamps[i].emission = tint
-		_lamps[i].emission_energy_multiplier = 2.2 if recording else (1.2 if kept and i < EXTRA else (0.5 if kept else 0.0))
-	_tag.visible = not extra.is_empty()
+		_lamps[i].emission_energy_multiplier = 2.2 if recording else (1.2 if kept else 0.0)
 	if turning != _hiss.playing:
 		if turning:
 			_hiss.play()

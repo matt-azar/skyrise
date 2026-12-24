@@ -1,7 +1,7 @@
 class_name HauntedDollHospital
 extends HauntedNursery
 ## The bench at the dolls' hospital. The patient needs an arm, an eye and hair.
-## When she is whole she sits up, though not while you watch. The bench is the
+## Once she is whole she is found sitting up. The bench is the
 ## prop's boxes, 0.8 high.
 
 const TOP := 0.82
@@ -25,21 +25,21 @@ func _ready() -> void:
 	_lay_out()
 	handle("Fit an arm", Vector3(0.3, 0.12, 0.16), Vector3(-0.56, TOP + 0.06, 0.12), func(_by: Player) -> void:
 		if fitted.arm:
-			say("She has two. Best not to start her thinking.")
+			say("She has both arms.")
 			return
 		fitted.arm = true
-		_work("Left arm, size four. It takes hold of your finger, and lets go."))
+		_work("Left arm, size four."))
 	handle("Fit a glass eye", Vector3(0.2, 0.1, 0.14), Vector3(0.58, TOP + 0.05, 0.16), func(_by: Player) -> void:
 		var now := GLASS.find(String(fitted.eye))
 		fitted.eye = GLASS[(now + 1) % GLASS.size()]
-		_work("One %s eye. It looks round the room first." % fitted.eye))
+		_work("One %s eye." % fitted.eye))
 	handle("Try a wig", Vector3(0.36, 0.26, 0.16), Vector3(0.5, TOP + 0.2, -0.12), func(_by: Player) -> void:
 		fitted.wig = (int(fitted.wig) + 1) % (WIGS.size() * COLORS.size())
-		_work("That suits her." if int(fitted.wig) % 2 == 0 else "She would rather have the last one."))
+		_work("%s, size four." % ["Ringlets", "Braids", "A bun", "A fringe", "A bob"][int(fitted.wig) % WIGS.size()]))
 	handle("Look at the patient", Vector3(0.5, 0.16, 0.2), Vector3(0.05, TOP + 0.12, 0.1), func(_by: Player) -> void:
 		if is_well:
 			sound(N + "mama", Vector3(0, TOP + 0.2, 0.1), -10.0)
-			say("Discharged. She is only waiting for someone to fetch her.")
+			say("The card says that she may go home.")
 		else:
 			say(_needs()))
 	_card = words("", 0.022, Vector3(-0.12, TOP + 0.42, -0.2), Color("2a2230"), "hand")
@@ -47,7 +47,6 @@ func _ready() -> void:
 		if not is_well and fitted.arm and not String(fitted.eye).is_empty() and int(fitted.wig) >= 0:
 			is_well = true
 			_show()
-			sound(N + "mama", Vector3(0, TOP + 0.2, 0.1), -8.0)
 			fact("haunted_doll_mended"))
 	_show()
 
@@ -60,14 +59,6 @@ func restore_more(saved: Variant) -> void:
 	fitted = (saved.fitted as Dictionary).duplicate()
 	is_well = bool(saved.well)
 	_show()
-
-
-func _process(_delta: float) -> void:
-	if not is_well or away() > 8.0 or is_watched(Vector3(0.05, TOP + 0.3, 0.1)):
-		return
-	var camera := get_viewport().get_camera_3d()
-	if camera != null:
-		_patient.look_toward(camera.global_position)
 
 
 func _work(line: String) -> void:
@@ -84,7 +75,7 @@ func _needs() -> String:
 		wants.append("an eye")
 	if int(fitted.wig) < 0:
 		wants.append("some hair")
-	return "She needs %s." % " and ".join(wants) if not wants.is_empty() else "She is whole. Give her a moment to herself."
+	return "She needs %s." % " and ".join(wants) if not wants.is_empty() else "She is mended."
 
 
 func _look() -> Dictionary:
@@ -139,7 +130,7 @@ func _lay_out() -> void:
 		var blank := part(HauntedDoll._head_mesh(), Vector3.ZERO, head)
 		blank.material_override = Blocks.material("#e8dfd2 r0.35")
 	fuse(root)
-	for i: int in 8: # Glass eyes, all looking at you.
+	for i: int in 8: # Glass eyes.
 		var one := part(HauntedDoll._eye_mesh(), Vector3(0.51 + (i % 4) * 0.046, TOP + 0.02, 0.13 + (i / 4) * 0.05))
 		one.scale = Vector3.ONE * 0.012
 		one.rotation.x = -0.75

@@ -86,7 +86,7 @@ func _toggle(player: Player, how: String) -> void:
 		set_down()
 		return
 	if how == "shoulder" and Hands.of(player).item != null:
-		Captions.say(self, "It takes both hands.")
+		Captions.say(self, "You need both hands for the barrow.")
 		return
 	mode = how
 	_by = player
@@ -96,7 +96,7 @@ func _toggle(player: Player, how: String) -> void:
 		shape.set_deferred(&"disabled", true)
 	if how == "shoulder":
 		sound("moby_town_heave", Vector3(0, 0.5, 0), -5.0)
-		Captions.say(self, "It goes on your back like a house on a snail. Look up to set it down.")
+		Captions.say(self, "You carry it on your back. Look up to set it down.")
 	set_physics_process(true)
 
 
@@ -133,7 +133,7 @@ func set_down() -> void:
 			rotation = Vector3(0, atan2(ahead.x, ahead.z), 0)
 	if not _is_ashore(position):
 		transform = _home
-		Captions.say(self, "The barrow stays ashore.")
+		Captions.say(self, "The barrow can't leave the wharf.")
 	position.y = _storey
 	sound("moby_town_thump", Vector3(0, 0.1, 0), -9.0, 1.2)
 	_free_shapes()

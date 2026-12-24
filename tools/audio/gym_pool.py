@@ -91,15 +91,6 @@ def pad():
     return room(mix(0.4, (0, ring(190, WOOD, 0.3), 1), (0, wash(0.1, 800, 6000, 0.002, 0.02), 0.4), (0.03, ring(1900, METAL, 0.2), 0.12)), 0.9, 0.2)
 
 
-def lapwing():
-    """Pee-wit: the club's bird, far up under the ceiling."""
-    def call(at, high):
-        a = decay(sine(np.concatenate([slide(1500, 2100, 0.20, 0.6), slide(2100, 1750, 0.10)]), 0.30), 0.55, 0.03)
-        c = decay(sine(np.concatenate([slide(1650, 3300 * high, 0.16, 1.6), slide(3300 * high, 2500, 0.10)]), 0.26), 0.35, 0.02)
-        return [(at, a, 0.55), (at + 0.33, c, 0.8), (at, band(noise(0.3), 1800, 3400) * 0.1, 0.3)]
-    return room(mix(3.4, *call(0, 1.0), *call(1.0, 1.06), *[(1.9, call(0, 0.95)[0][1], 0.35), (2.23, call(0, 0.95)[1][1], 0.5)]), 2.4, 0.55, 6000)
-
-
 def board(hard):
     f = 21 if hard else 25
     n = 1.5 if hard else 0.9
@@ -230,7 +221,7 @@ MADE = {
     "gym_pool_splash_big": splash_big, "gym_pool_splash_small": splash_small, "gym_pool_splash_plop": splash_plop,
     "gym_pool_wade": wade, "gym_pool_stroke_1": stroke, "gym_pool_stroke_2": stroke, "gym_pool_stroke_3": stroke, "gym_pool_kick": kick,
     "gym_pool_breath": lambda: breath(False), "gym_pool_breath_deep": lambda: breath(True), "loop_gym_pool_under": under,
-    "gym_pool_pad": pad, "gym_pool_lapwing": lapwing, "gym_pool_board": lambda: board(False), "gym_pool_board_hard": lambda: board(True),
+    "gym_pool_pad": pad, "gym_pool_board": lambda: board(False), "gym_pool_board_hard": lambda: board(True),
     "gym_pool_beep": beep, "gym_pool_whistle": whistle, "gym_pool_siren": siren, "gym_pool_click": click, "gym_pool_thunk": thunk,
     "gym_pool_valve": valve, "gym_pool_rush": rush, "gym_pool_crank": crank, "gym_pool_flip": flip, "gym_pool_tick": tick,
     "gym_pool_clink": clink, "gym_pool_drop": drop, "gym_pool_chime": chime, "gym_pool_towel": towel, "gym_pool_quack": quack,

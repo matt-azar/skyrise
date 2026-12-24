@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
 		_left -= delta
 		if _left <= 0.0:
 			_handle.prompt = "Brush your shoes"
-			Captions.say(self, "Cleaner than the day you got them.")
+			Captions.say(self, "Your shoes are clean.")
 	_speed = move_toward(_speed, 16.0 if _left > 0.0 else 0.0, delta * 22.0)
 	_hum.pitch_scale = maxf(_speed / 16.0, 0.2)
 	for i: int in _brushes.size():

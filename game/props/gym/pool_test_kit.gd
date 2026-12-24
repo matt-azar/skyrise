@@ -85,7 +85,7 @@ func _fill() -> void:
 	tween.tween_callback(func() -> void:
 		_step = 1
 		_busy = false
-		_station.say_hint("[Space]  Add a drop.  Five in all"))
+		_station.say_hint("[Space]  Add a drop. It takes five."))
 
 
 func _drop() -> void:
@@ -132,17 +132,17 @@ func _choose(which: int) -> void:
 	if which == 0:
 		pool.put(&"chlorine", minf(float(pool.settings.chlorine) + 0.5, 3.0))
 		sound("gym_pool_towel", Vector3(-0.5, 1, 0), -10.0, 1.4)
-		Captions.say(self, "One scoop. Test it again to see.")
+		Captions.say(self, "You add a scoop of chlorine.")
 		_on_began()
 	elif which == 1:
-		Captions.say(self, "You write it on the card. Under yours, in the same column: 0064, every night.")
+		Captions.say(self, "You write the reading on the card.")
 		_on_began()
 
 
 func _verdict(amount: float) -> String:
 	if amount < 1.0:
-		return "%.1f. A little low." % amount
-	return "%.1f. Just right." % amount if amount <= 2.0 else "%.1f. Too much. Everybody will have pink eyes." % amount
+		return "%.1f. That is too low." % amount
+	return "%.1f. That is right." % amount if amount <= 2.0 else "%.1f. That is too much." % amount
 
 
 func _color_of(amount: float) -> Color:

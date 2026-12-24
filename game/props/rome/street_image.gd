@@ -55,7 +55,7 @@ func dress(now: bool) -> void:
 	if now:
 		if rome != null:
 			rome.memory.erase("street_silenced")
-		Captions.say(self, "Decked again. The laurel sits a little to one side.")
+		Captions.say(self, "The scarf and the laurel are back on.")
 		return
 	if all.all(func(one: Node) -> bool: return not (one as RomeStreetImage).dressed):
 		if rome != null:
@@ -64,7 +64,7 @@ func dress(now: bool) -> void:
 		Captions.say(self, NEWS, 6.0)
 		_dress_again()
 	else:
-		Captions.say(self, "“Disrobe the images, if you do find them deck’d with ceremonies.” That’s one.")
+		Captions.say(self, "“Disrobe the images, if you do find them deck’d with ceremonies.”")
 
 
 ## By the time anyone looks again, somebody has put it back.

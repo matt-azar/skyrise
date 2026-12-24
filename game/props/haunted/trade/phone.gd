@@ -1,17 +1,17 @@
 class_name HauntedTradePhone
 extends HauntedProp
-## A candlestick telephone on the order desk, with four places to call. Now and
-## then it rings. The caller is at +Z.
+## A candlestick telephone on the order desk, with three places to call. It rings
+## once, with a wrong number. The caller is at +Z.
 
-const NUMBERS: Array[Array] = [["The order desk", ["phone_order", "phone_order_2"]], ["Evergreen Hill Cemetery", ["phone_cemetery", "phone_cemetery_2"]], ["Doyle's Stable", ["phone_stable", "phone_stable_2"]], ["Yourself", ["phone_you"]]]
-const RINGS := 5
+const NUMBERS: Array[Array] = [["The order desk", ["phone_order", "phone_order_2"]], ["Evergreen Hill Cemetery", ["phone_cemetery", "phone_cemetery_2"]], ["Doyle's Stable", ["phone_stable", "phone_stable_2"]]]
+const RINGS := 4
 
 var is_ringing := false
 
 var _station: PropStation
 var _voice: Voice
 var _receiver: Node3D
-var _calls := [0, 0, 0, 0]
+var _calls := [0, 0, 0]
 var _left := 0
 var _busy := false
 var _rung := false
@@ -25,13 +25,13 @@ func _ready() -> void:
 	_receiver = pivot(Vector3(-0.055, 0.21, 0))
 	lathe([Vector2(0, 0), Vector2(0.026, 0), Vector2(0.03, 0.01), Vector2(0.016, 0.035), Vector2(0.014, 0.09), Vector2(0.018, 0.12), Vector2(0, 0.125)], Vector3(0, -0.07, 0.012), black, _receiver)
 	tube([Vector3(0, 0.01, -0.06), Vector3(0.07, 0.004, -0.1), Vector3(0.02, 0.004, -0.12), Vector3(-0.06, 0.004, -0.1), Vector3(-0.055, 0.12, -0.01)], 0.003, "#2a1c14 r0.95")
-	_station = station("Pick up the telephone", "[1]-[4]  Ask for a number      [Esc]  Hang up", Vector3(0.2, 0.3, 0.2), Vector3(0, 0.14, 0), Vector3(0.05, 0.42, 0.42), Vector3(0, 0.2, 0))
+	_station = station("Pick up the telephone", "[1]-[3]  Ask for a number      [Esc]  Hang up", Vector3(0.2, 0.3, 0.2), Vector3(0, 0.14, 0), Vector3(0.05, 0.42, 0.42), Vector3(0, 0.2, 0))
 	_station.began.connect(_lift)
 	_station.finished.connect(_hang_up, CONNECT_DEFERRED)
 	_station.pressed.connect(func(event: InputEvent) -> void: call_number(Captions.picked(event)))
 	_voice = Voice.add_to(self, Vector3(0, 0.3, 0.1))
 	var wait := Timer.new()
-	wait.wait_time = 20.0
+	wait.wait_time = 240.0
 	wait.autostart = true
 	wait.timeout.connect(_maybe_ring)
 	add_child(wait)
@@ -54,7 +54,7 @@ func _ring() -> void:
 		_station.prompt = "Pick up the telephone"
 		return
 	_left -= 1
-	sound("hotel_ring", Vector3(0, 0.1, 0), -5.0, 0.86)
+	sound("hotel_ring", Vector3(0, 0.1, 0), -12.0, 0.86)
 	get_tree().create_timer(3.4).timeout.connect(_ring)
 
 

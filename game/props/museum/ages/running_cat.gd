@@ -150,13 +150,13 @@ func _offer(player: Player, cradle: String) -> void:
 		return
 	var bone := String(held.id).get_slice(":", 1)
 	if not put(bone, cradle):
-		Captions.say(self, "The %s will not sit there." % CatBones.BONES[bone].to_lower())
+		Captions.say(self, "The %s does not fit this cradle." % CatBones.BONES[bone].to_lower())
 		return
 	Hands.of(player).discard()
 	sound("museum_ages_bone", _cradles[bone].position, -2.0)
 	var left := PLACES.size() - placed.size()
 	if left > 0:
-		Captions.say(self, "It clicks into place. %d to go." % left)
+		Captions.say(self, "The bone fits. %d left to find." % left)
 		return
 	sound("museum_ages_whole", Vector3(0, 1.4, 0.2))
 	_light_up(1.2)

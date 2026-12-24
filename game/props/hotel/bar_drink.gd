@@ -129,17 +129,17 @@ func verdict() -> Dictionary:
 func _remark(found: Dictionary) -> String:
 	var name: String = found.name
 	if found.glass != glass:
-		return "%s, in the wrong glass. It doesn't mind." % name
+		return "%s, but it belongs in another glass." % name
 	if found.method != method and not String(found.method).is_empty():
 		if method.is_empty():
-			return "%s, but it should have been %s. It tastes of parts." % [name, found.method]
-		return "%s, %s when it should have been %s. Somebody would have noticed." % [name, method, found.method]
+			return "%s, but it should have been %s." % [name, found.method]
+		return "%s, but it was %s and should have been %s." % [name, method, found.method]
 	if not String(found.method).is_empty() and not chilled:
-		return "%s, at the temperature of the room." % name
+		return "%s, but it is not cold enough." % name
 	if bool(found.ice) != (ice > 0):
-		return "%s, %s. Close." % [name, "and the ice is missing" if found.ice else "with ice it didn't ask for"]
+		return "%s, but it is served %s ice." % [name, "with" if found.ice else "without"]
 	if not String(found.garnish).is_empty() and not garnish.has(String(found.garnish)):
-		return "%s. All it wants is the %s." % [name, String(data().garnishes[found.garnish]).to_lower()]
+		return "%s. It needs the %s." % [name, String(data().garnishes[found.garnish]).to_lower()]
 	return found.line
 
 
@@ -152,8 +152,8 @@ func _plain_name() -> String:
 		return "Glass of ice" if ice > 0 else "Empty glass"
 	var name: String = liquid(most).name
 	if most == "unlabeled":
-		name = "Something dark"
-	return name if parts.size() == 1 else name + ", and company"
+		name = "Unlabeled bottle"
+	return name if parts.size() == 1 else name + ", mixed"
 
 
 func _dry_line() -> String:
@@ -164,29 +164,29 @@ func _dry_line() -> String:
 	var total := volume()
 	var share := func(kind: String) -> float: return kinds.get(kind, 0.0) / maxf(total, 0.01)
 	if parts.size() >= 7:
-		return "This is most of the shelf."
+		return "There are too many things in it to taste any of them."
 	if kinds.has("odd"):
-		return "The dark one is stronger than the rest. It always is." if parts.size() > 1 else "You remember this, but there was more of it."
+		return "It tastes mostly of black cherries."
 	if kinds.get("dash", 0.0) > 0.5:
-		return "That is not how much a dash is."
+		return "There are too many bitters in it."
 	if share.call("sour") > 0.6:
-		return "Your face has closed."
+		return "It is very sour."
 	if share.call("sugar") > 0.5:
-		return "A dentist somewhere sits up in bed."
+		return "It is much too sweet."
 	if share.call("soft") > 0.95:
-		return "Water, with ambitions."
+		return "Plain soda water."
 	if parts.size() == 1 and kinds.has("spirit"):
-		return "Neat. No one is here to be impressed." if total < 3.0 else "That is a great deal of one thing."
+		return "Neat, and quite strong." if total < 3.0 else "Neat, and a very large measure."
 	if parts.size() == 1:
-		return "Simple. The menu had suggestions."
+		return "It has only one thing in it."
 	if share.call("spirit") > 0.85:
-		return "Strong. The room leans in a little."
+		return "It is very strong."
 	if share.call("bitter") > 0.4:
-		return "Bitter. You feel older and better read."
+		return "It is very bitter."
 	if parts.has("violane") and parts.has("verdane"):
-		return "The color is a warning, and a fair one."
+		return "It tastes of violets and herbs."
 	if share.call("wine") > 0.6:
-		return "Mostly wine. It has manners."
+		return "It is light, and mostly wine."
 	if share.call("sour") > 0.0 and share.call("sugar") + share.call("sweet") > 0.0 and share.call("spirit") > 0.3:
-		return "Not on the menu. It could be."
-	return "You have invented something. Please don't write it down."
+		return "It is well balanced, but not on the menu."
+	return "It is not on the menu."

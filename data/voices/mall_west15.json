@@ -1,11 +1,11 @@
 {
   "lines": {
-    "welcome": { "voice": "bf_emma", "effect": "speaker", "text": "Good afternoon, and welcome to Marlowe's. If it is still afternoon." },
-    "hats": { "voice": "bf_emma", "effect": "speaker", "text": "Hats are by the mirror. Please try them on. Someone will want the ones you put back." },
-    "fitting": { "voice": "bf_emma", "effect": "speaker", "text": "Would the customer in fitting room three please take all the time they need." },
-    "gift": { "voice": "bf_emma", "effect": "speaker", "text": "Gift wrapping is at the back. We will wrap anything. We have wrapped worse." },
-    "level": { "voice": "bf_emma", "effect": "speaker", "text": "Marlowe's has always been on this level. Please disregard the other levels." },
-    "mannequin": { "voice": "bf_emma", "effect": "speaker", "text": "A reminder to the display team. Six mannequins. Please count them again." },
-    "closing": { "voice": "bf_emma", "effect": "speaker", "text": "Marlowe's will close shortly. It has been closing shortly for some time." }
+    "welcome": { "voice": "bf_emma", "effect": "speaker", "text": "Good afternoon, and welcome to Marlowe's." },
+    "hats": { "voice": "bf_emma", "effect": "speaker", "text": "Hats are by the mirror. Please try them on." },
+    "fitting": { "voice": "bf_emma", "effect": "speaker", "text": "Would a sales associate please come to the fitting rooms." },
+    "gift": { "voice": "bf_emma", "effect": "speaker", "text": "Gift wrapping is at the back of the store. There is no charge." },
+    "level": { "voice": "bf_emma", "effect": "speaker", "text": "Marlowe's is on level fifteen. The food court is one level down." },
+    "mannequin": { "voice": "bf_emma", "effect": "speaker", "text": "Would the display team please come to the front window." },
+    "closing": { "voice": "bf_emma", "effect": "speaker", "text": "Marlowe's will close in fifteen minutes. Please bring your purchases to the register." }
   }
 }

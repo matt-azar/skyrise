@@ -2,7 +2,7 @@ extends Prop
 ## A brass sign on a stand.
 
 @export var title := "EXHIBIT 9"
-@export var text := "is resting."
+@export var text := "is closed."
 @export var small := "Thank you for your patience."
 
 

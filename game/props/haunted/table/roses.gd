@@ -40,7 +40,7 @@ func _ready() -> void:
 			return
 		sound("greenhouse_snip", Vector3(0, 0.9, 0.4), -10.0)
 		Hands.of(player).take(HauntedSupper.held("black_rose"))
-		Captions.say(self, "It opens in your hand." if openness() < 0.5 else "In full bloom, and as black as the hearse."))
+		Captions.say(self, "A black rose, still in bud." if openness() < 0.5 else "A black rose in full bloom."))
 	Blocks.light_from_probes(self)
 
 

@@ -1,14 +1,13 @@
 class_name AirportXray
 extends Prop
 ## The checkpoint's X-ray machine. Whatever the player carries goes in at -X, and the
-## screen shows what is really in it. Run empty, it finds something anyway.
+## screen shows what is really in it.
 
 const LONG := 3.0
 const BELT := 0.72 # Height of the belt.
 const TUNNEL := Vector3(1.15, 0.62, 0.78)
 const SPEED := 0.36
 const SCREEN := Vector2i(384, 256)
-const GHOSTS: Array[String] = ["umbrella", "bell", "key", "flower", "umbrella"]
 
 var _belt: ShaderMaterial
 var _gone := 0.0
@@ -19,7 +18,6 @@ var _back: Interactable
 var _view: SubViewport
 var _stage: Node3D
 var _slide: Node3D
-var _ghost := 0
 var _hum: AudioStreamPlayer3D
 var _tints: Dictionary[String, ShaderMaterial] = {}
 var _screen: StandardMaterial3D
@@ -60,7 +58,7 @@ func _build() -> void:
 	for end: float in [-1.0, 1.0]:
 		for i: int in 6:
 			box(Vector3(0.005, 0.52, 0.108), Vector3(end * (TUNNEL.x / 2.0 - 0.02 - (i % 2) * 0.008), BELT + 0.28, -0.275 + i * 0.11), AirportKit.RUBBER)
-	words("NOTHING TO DECLARE IS ALSO A DECLARATION", 0.034, Vector3(0, BELT + 0.42, TUNNEL.z / 2.0 + 0.006), Color("121212"), "sign")
+	words("PLACE BAGS FLAT ON THE BELT", 0.05, Vector3(0, BELT + 0.42, TUNNEL.z / 2.0 + 0.006), Color("121212"), "sign")
 
 
 ## The screen shows a small world of its own, seen from above on pale glass.
@@ -113,8 +111,6 @@ func _start(player: Player) -> void:
 		add_child(item)
 		Blocks.light_from_probes(item)
 		_film(item)
-	else:
-		_film_ghost()
 	_at = 0.001
 	_feed.enabled = false
 	_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
@@ -136,41 +132,6 @@ func _film(item: Held) -> void:
 		AirportKit.trace(inside, copy, _through.bind(0.8))
 		inside.free()
 		shell.rotation.y = 0.0
-
-
-func _film_ghost() -> void:
-	var weld := Office80Weld.new()
-	match GHOSTS[_ghost % GHOSTS.size()]:
-		"umbrella":
-			weld.lathe([Vector2(0.004, 0), Vector2(0.034, 0.06), Vector2(0.012, 0.4), Vector2(0.004, 0.46)], Vector3(-0.23, 0, 0), "#b8643a", Vector3(0, 0, -90))
-			weld.tube(PackedVector3Array([Vector3(-0.3, 0, 0), Vector3(0.26, 0, 0), Vector3(0.3, 0, 0.03), Vector3(0.27, 0, 0.06)]), 0.007, AirportKit.STEEL)
-			for i: int in 5:
-				weld.tube(PackedVector3Array([Vector3(-0.2, 0, 0), Vector3(0.1, 0, (i - 2) * 0.012)]), 0.0015, AirportKit.STEEL)
-		"bell":
-			weld.lathe([Vector2(0.075, 0), Vector2(0.06, 0.02), Vector2(0.045, 0.09), Vector2(0.02, 0.12), Vector2(0, 0.122)], Vector3(-0.06, 0, 0), AirportKit.STEEL, Vector3(0, 0, -90))
-			weld.cylinder(0.014, 0.14, Vector3(0.13, 0, 0), "#b8643a", Vector3(0, 0, 90))
-			weld.add(Shapes.sphere(Vector3.ONE * 0.026, Blocks.material(AirportKit.STEEL), 12), Vector3(-0.045, 0, 0.02))
-		"key":
-			weld.tube(PackedVector3Array([Vector3(-0.1, 0, 0), Vector3(0.26, 0, 0)]), 0.012, AirportKit.STEEL)
-			var bow := PackedVector3Array()
-			for i: int in 21:
-				bow.append(Vector3(-0.17 + cos(TAU * i / 20.0) * 0.07, 0, sin(TAU * i / 20.0) * 0.055))
-			weld.tube(bow, 0.011, AirportKit.STEEL)
-			for i: int in 3:
-				weld.box(Vector3(0.018, 0.012, 0.05 + 0.02 * (i % 2)), Vector3(0.18 + i * 0.032, 0, 0.03), AirportKit.STEEL)
-		"flower":
-			weld.tube(PackedVector3Array([Vector3(-0.1, 0, 0), Vector3(0.05, 0, 0.015), Vector3(0.25, 0, -0.01)]), 0.004, "#3f7a46")
-			for i: int in 9:
-				var a := TAU * i / 9.0
-				weld.add(Shapes.sphere(Vector3(0.075, 0.01, 0.034), Blocks.material("#c08a5a"), 10), Vector3(-0.13 + cos(a) * 0.045, 0, sin(a) * 0.045), Vector3(0, -rad_to_deg(a), 0))
-			weld.add(Shapes.sphere(Vector3(0.1, 0.01, 0.03), Blocks.material("#3f7a46"), 10), Vector3(0.1, 0, 0.04), Vector3(0, 35, 0))
-	_ghost += 1
-	var plain := MeshInstance3D.new()
-	plain.mesh = weld.done()
-	var copy := Node3D.new()
-	_slide.add_child(copy)
-	AirportKit.trace(plain, copy, _through.bind(0.8))
-	plain.free()
 
 
 ## The machine's own colors: blue for metal, green for plastic, orange for the rest.
@@ -213,8 +174,6 @@ func _process(delta: float) -> void:
 		if _riding != null:
 			_back.prompt = "Take the " + _riding.title.to_lower()
 			fact("airport_xray")
-		else:
-			Captions.say(self, "Nothing comes out.")
 
 
 ## The thing and its picture move together.

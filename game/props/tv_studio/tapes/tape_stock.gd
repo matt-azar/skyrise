@@ -9,21 +9,21 @@ const FILMS := "res://art/film/tv_%s.ogv"
 
 ## `lines` are [seconds in, voice line].
 const TAPES: Dictionary[String, Dictionary] = {
-	"ident": {"title": "STATION IDENT", "note": "Star sets. Runs :14", "seconds": 14.0, "tint": "#c9652a", "lines": [[7.5, "ident"]]},
-	"signoff": {"title": "SIGN-OFF", "note": "Do not run before 6:00", "seconds": 32.0, "tint": "#14213d", "lines": [[3.0, "signoff_1"], [13.0, "signoff_2"]]},
+	"ident": {"title": "STATION IDENT", "note": "Color. Runs :14", "seconds": 14.0, "tint": "#c9652a", "lines": [[7.5, "ident"]]},
+	"signoff": {"title": "SIGN-OFF", "note": "Runs :32", "seconds": 32.0, "tint": "#14213d", "lines": [[3.0, "signoff_1"], [13.0, "signoff_2"]]},
 	"leader": {"title": "COUNTDOWN LEADER", "note": "Stops at 2. Splice?", "seconds": 13.0, "tint": "#5b5e63"},
-	"puppets": {"title": "THE BUTTON HOUR, NO. 13", "note": "LOST. Do not look for it", "seconds": 46.0, "tint": "#c79a3a",
+	"puppets": {"title": "THE BUTTON HOUR, NO. 13", "note": "Master. Return to library", "seconds": 46.0, "tint": "#c79a3a",
 			"lines": [[3.0, "puppet_1"], [9.0, "puppet_2"], [14.5, "puppet_3"], [21.0, "puppet_4"], [27.0, "puppet_5"], [33.5, "puppet_6"], [39.5, "puppet_7"]]},
-	"doors": {"title": "SECURITY: ELEVATOR", "note": "Level 45. Tonight's", "seconds": 34.0, "tint": "#121316"},
-	"evening": {"title": "EVENING EDITION", "note": "Undated. Both chairs warm", "seconds": 40.0, "tint": "#2f6f73",
+	"doors": {"title": "SECURITY: ELEVATOR", "note": "Level 45. Keep 30 days", "seconds": 34.0, "tint": "#121316"},
+	"evening": {"title": "EVENING EDITION", "note": "Transit strike ends", "seconds": 40.0, "tint": "#2f6f73",
 			"lines": [[4.0, "evening_1"], [13.0, "evening_2"], [24.0, "evening_3"]]},
-	"hearth": {"title": "HEARTH, HOLIDAY LOOP", "note": "4 hrs. Log never burns down", "seconds": 60.0, "tint": "#7a2f22"},
-	"quiz": {"title": "NAME THAT ROOM, PILOT", "note": "Contestant wins. Who?", "seconds": 36.0, "tint": "#c9652a"},
+	"hearth": {"title": "HEARTH, HOLIDAY LOOP", "note": "Loops every 60 seconds", "seconds": 60.0, "tint": "#7a2f22"},
+	"quiz": {"title": "NAME THAT ROOM, PILOT", "note": "Not for air", "seconds": 36.0, "tint": "#c9652a"},
 	"clouds": {"title": "KNOW YOUR CLOUDS", "note": "Reel 2, 1967. Weather dept.", "seconds": 28.0, "tint": "#2f6f73", "film": true},
-	"antenna": {"title": "CALLING THE MOON", "note": "1946. It answered", "seconds": 24.0, "tint": "#5b5e63", "film": true},
-	"earth": {"title": "HOME, FROM AWAY", "note": "1971. Return to: IVY", "seconds": 27.0, "tint": "#14213d", "film": true},
-	"airmail": {"title": "AIR MAIL, 1925", "note": "Count the towers", "seconds": 22.6, "tint": "#c79a3a", "film": true},
-	"blank": {"title": "BLANK", "note": "Not blank   - Ivy", "seconds": 40.0, "tint": "#d9cfb8"},
+	"antenna": {"title": "CALLING THE MOON", "note": "1946. Army film", "seconds": 24.0, "tint": "#5b5e63", "film": true},
+	"earth": {"title": "HOME, FROM AWAY", "note": "1971. Return to news film", "seconds": 27.0, "tint": "#14213d", "film": true},
+	"airmail": {"title": "AIR MAIL, 1925", "note": "Silent. Post Office film", "seconds": 22.6, "tint": "#c79a3a", "film": true},
+	"blank": {"title": "BLANK", "note": "Erased. OK to reuse", "seconds": 40.0, "tint": "#d9cfb8"},
 }
 ## What the shelf by the door holds. The blank one is somewhere higher up.
 const ON_SHELF: Array[String] = ["ident", "signoff", "leader", "evening", "puppets", "quiz", "doors", "hearth", "clouds", "antenna", "earth", "airmail"]

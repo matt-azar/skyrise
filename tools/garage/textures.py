@@ -167,18 +167,18 @@ def signs():
         text(d, (w / 2, 430), "One dollar a ticket. Monthly parkers only.", font("sign", 44), "#4a3c30")
         text(d, (w / 2, 520), "DRAWING DECEMBER 31, 1979", font("bold", 60), "#b3230f")
         d.line((90, 600, w - 90, 600), fill="#2a2320", width=4)
-        text(d, (w / 2, 665), "THE WINNER IS", font("sign", 40), "#4a3c30")
-        text(d, (w / 2, 755), "whoever has the time", font("hand", 92), "#25356b")
+        text(d, (w / 2, 665), "THE WINNER WILL BE", font("sign", 40), "#4a3c30")
+        text(d, (w / 2, 755), "called by telephone", font("hand", 92), "#25356b")
     card("raffle", (1100, 840), "#efe3c4", raffle)
     def rates(d, im):
         w, h = im.size
         text(d, (w / 2, 80), "TOWER PARKING", font("bold", 92), "#f2e6c6")
         for i, c in enumerate(("#e0a53a", "#d8782a", "#b3482a")): d.rectangle((0, 145 + i * 12, w, 157 + i * 12), fill=c)
-        rows = [("FIRST HALF HOUR", ".95"), ("EACH HOUR AFTER", "1.40"), ("ALL DAY", "6.50"), ("OVERNIGHT", "8.00"), ("MONTHLY", "95.00"), ("SINCE BEFORE", "ASK")]
+        rows = [("FIRST HALF HOUR", ".95"), ("EACH HOUR AFTER", "1.40"), ("ALL DAY", "6.50"), ("OVERNIGHT", "8.00"), ("MONTHLY", "95.00"), ("LOST TICKET", "6.50")]
         for i, (a, b) in enumerate(rows):
             y = 240 + i * 74
             text(d, (50, y), a, font("sign", 50), "#f2e6c6", "lm"); text(d, (w - 50, y), b, font("sign", 58), "#e0a53a", "rm")
-        text(d, (w / 2, 710), "Leave keys. Take ticket. Nobody walks up the ramp.", font("sign_light", 31), "#cdbf9d")
+        text(d, (w / 2, 710), "Take a ticket. Leave your keys. No walking on the ramp.", font("sign_light", 31), "#cdbf9d")
     card("rates", (820, 760), "#2b2320", rates)
     def record(d, im): # The lap board, chalked. The player's times are added in the game.
         w, h = im.size
@@ -189,7 +189,6 @@ def signs():
         for i, (a, b) in enumerate((("Ivy", "0:24.6"), ("Sal", "0:27.9"), ("Moe", "0:31.5"), ("Big Dennis", "0:47.3"))):
             y = 240 + i * 76
             text(d, (80, y), a, font("hand", 76), chalk, "lm"); text(d, (w - 80, y), b, font("hand", 76), chalk, "rm")
-        text(d, (w / 2, 545), "Who is Ivy?   Sal", font("hand", 46), "#e6c98a")
     card("laps", (760, 900), "#1d2a24", record)
     def soda(d, im):
         w, h = im.size
@@ -197,7 +196,7 @@ def signs():
             t = y / h; d.line((0, y, w, y), fill=(int(190 - 90 * t), int(70 - 30 * t), int(30 + 10 * t)))
         for r, c in ((330, "#e0a53a"), (270, "#d8782a"), (210, "#7d3b1c"), (150, "#efe3c4")): d.ellipse((w / 2 - r, 470 - r, w / 2 + r, 470 + r), fill=c)
         text(d, (w / 2, 470), "FIZZO", font("round", 100), "#b3230f")
-        text(d, (w / 2, 950), "COLD ENOUGH", font("bold", 84), "#efe3c4"); text(d, (w / 2, 1040), "20 cents", font("script", 92), "#efe3c4")
+        text(d, (w / 2, 950), "ICE COLD", font("bold", 84), "#efe3c4"); text(d, (w / 2, 1040), "20 cents", font("script", 92), "#efe3c4")
     card("soda", (640, 1140), "#a03020", soda)
     def tires(d, im):
         w, h = im.size
@@ -215,7 +214,7 @@ def signs():
     card("poster_van", (640, 920), "#8fb0a8", van)
     def calendar(d, im):
         w, h = im.size
-        d.rectangle((0, 0, w, 330), fill="#27323a"); text(d, (w / 2, 120), "SAL'S AUTO GLASS", font("bold", 62), "#e0a53a"); text(d, (w / 2, 210), "We see through you", font("script", 66), "#efe3c4")
+        d.rectangle((0, 0, w, 330), fill="#27323a"); text(d, (w / 2, 120), "SAL'S AUTO GLASS", font("bold", 62), "#e0a53a"); text(d, (w / 2, 210), "Windshields replaced", font("script", 66), "#efe3c4")
         text(d, (w / 2, 390), "DECEMBER 1979", font("bold", 56), "#b3230f")
         for i, c in enumerate("SMTWTFS"): text(d, (70 + i * 83, 460), c, font("sign", 34), "#4a3c30")
         for k in range(1, 32):

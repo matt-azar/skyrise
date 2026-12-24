@@ -4,14 +4,14 @@ extends Prop
 const DOOR := Vector3(0.56, 0.72, 0.022)
 const DOORS: Array[float] = [-1.89, -1.31, 1.31, 1.89]
 const LABELS: Array[String] = [
-	"Thornley Reserve. \"Bottled when it was ready.\"",
-	"Kestrel & Daughter, dry sherry. The daughter signed it.",
-	"Halloran's Tonic Wine. Two spoonfuls, says the label. Somebody has crossed out \"spoonfuls\".",
-	"A bottle with no label. It is the emptiest one.",
-	"St. Orrin Brandy. A present. The card says: For the view.",
-	"Greaves' Crème de Rien. It tastes of nothing, for a great deal of money.",
-	"Pell Gin, a full case of it. Someone was expecting a crowd.",
-	"Every bottle has been dusted. The shelf under them has not.",
+	"Thornley Reserve. Bottled in 1919.",
+	"Kestrel & Daughter, dry sherry. Bottled in Jerez.",
+	"Halloran's Tonic Wine. Two spoonfuls after dinner.",
+	"A bottle with no label, nearly empty.",
+	"St. Orrin Brandy. There is a gift card on it from the Harlows.",
+	"Greaves' Crème de Rien. A sweet cherry liqueur.",
+	"Pell Gin, a full case of it. Twelve bottles.",
+	"Halcyon Rum. Imported from Martinique.",
 ]
 
 var _hinges: Array[Node3D] = []

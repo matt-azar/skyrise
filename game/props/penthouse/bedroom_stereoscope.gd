@@ -4,7 +4,7 @@ extends PenthouseRoom
 
 const TITLES: Array[String] = [
 	"1.  The City, from the Terrace", "2.  The Car Arrives", "3.  The Arcade, Level 12",
-	"4.  Dinner for Two", "5.  The Observatory. One Light.", "6.  The Guest Room, with Stereoscope",
+	"4.  Dinner for Two", "5.  The Observatory at Night", "6.  The Guest Room",
 ]
 const DEPTHS: Array[float] = [7.0, 4.4, 2.9, 1.9]
 const FIELD := 40.0
@@ -117,8 +117,6 @@ func _change(next: int, way: int) -> void:
 		_fill()
 		_stage.position.x = way * 9.0)
 	_slide.tween_property(_stage, "position:x", 0.0, 0.26).set_ease(Tween.EASE_OUT)
-	if _card == TITLES.size() - 1:
-		Captions.say(self, "This room. That is you, in the doorway, taking the picture.", 4.5)
 
 
 func _fill() -> void:

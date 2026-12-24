@@ -40,7 +40,7 @@ func test_penthouse_bedroom_things_are_in_reach() -> void:
 	await _use_from(await _find("BedroomLamp"), Vector3(0.1, 0, 0.85), "Turn off")
 	await _use_from(await _find("BedroomClock"), Vector3(0.1, 0, 0.75), "Wind the clock")
 	await _use_from(await _find("BedroomDresser"), Vector3(0.2, 0, 1.0), "Open the drawer")
-	await _use_from(await _find("BedroomPerfume"), Vector3(-0.1, 0, 0.75), "Spray Ivy")
+	await _use_from(await _find("BedroomPerfume"), Vector3(-0.1, 0, 0.75), "Spray Summer Rain")
 	await _use_from(await _find("BedroomBrush"), Vector3(-0.6, 0, 0.7), "Brush")
 	await _use_from(await _find("BedroomMusicBox"), Vector3(0.1, 0, 0.75), "Open the jewelry")
 	await _use_from(await _find("BedroomMirror"), Vector3(0, 0, 1.0), "Lift")

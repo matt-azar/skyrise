@@ -77,7 +77,7 @@ func _ready() -> void:
 		add_child(boat)
 		boats.append(boat)
 	_mount = pivot(Vector3.ZERO)
-	seat = PierSeat.add(self, "Ride to the moon", "Look around. The boat knows the way.   [Esc] Get off", Vector3(1.0, 1.3, 0.22), Vector3(0.4, 0.85, -8.06), _mount, Vector3(0, 0.99, 0.16))
+	seat = PierSeat.add(self, "Ride to the moon", "Look around   [Esc] Get off", Vector3(1.0, 1.3, 0.22), Vector3(0.4, 0.85, -8.06), _mount, Vector3(0, 0.99, 0.16))
 	seat.began.connect(_board)
 	seat.finished.connect(_get_off)
 	_voice = Voice.add_to(self, Vector3.ZERO, -2.0)

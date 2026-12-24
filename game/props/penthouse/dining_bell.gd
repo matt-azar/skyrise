@@ -21,4 +21,4 @@ func _ready() -> void:
 		_rung += 1
 		await pause(1.6)
 		if is_inside_tree() and _rung % 2 == 1:
-			Captions.say(self, "A flag drops in the kitchen. Nothing else does."))
+			Captions.say(self, "A flag drops on the bell board in the kitchen."))

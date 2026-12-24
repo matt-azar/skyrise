@@ -10,7 +10,6 @@ var worn := false
 var _pair: Node3D
 var _handle: Interactable
 var _hush: AudioStreamPlayer
-var _alone := 0.0
 var _air: RadioAir
 
 
@@ -46,18 +45,17 @@ func wear(now: bool) -> void:
 	_pair.visible = not worn
 	_handle.prompt = "Hang up the headphones" if worn else "Put on the headphones"
 	sound("radio_ctl_spring", Vector3.ZERO, -16.0, 1.6)
-	_alone = 0.0
 	set_process(worn)
 	if not worn:
 		_hush.stop()
 		_level(false)
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Node3D
 	if player == null or player.global_position.distance_to(global_position) > CORD:
 		wear(false)
-		Captions.say(self, "The cord runs out before you do. You hang them up.")
+		Captions.say(self, "The cord does not reach any farther.")
 		return
 	var cued := _level(true)
 	if cued == _hush.playing:
@@ -65,10 +63,6 @@ func _process(delta: float) -> void:
 			_hush.stop()
 		else:
 			_hush.play()
-	if not cued:
-		_alone += delta
-		if _alone > 7.0 and _alone - delta <= 7.0:
-			Captions.say(self, "Nothing cued. Just a room, with someone in it.")
 
 
 ## Brings up the channels that are not on the air. Returns whether any plays.

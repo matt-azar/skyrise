@@ -49,8 +49,6 @@ var _reach := 12.0
 
 func _ready() -> void:
 	remember()
-	if big:
-		add_to_group(&"tv_follow_spot")
 	pitch = deg_to_rad(home_pitch)
 	beam = 7.0 if big else 16.0
 	_pan = pivot(Vector3(0, 1.42 if big else 1.36, 0))
@@ -118,21 +116,6 @@ func switch(now: bool) -> void:
 	on = now
 	_awake = 2.0
 	sound("tv_dimmer", _pan.position, -12.0, 1.25)
-
-
-## Turns by itself to a place in the world, and lights. Not while in use.
-func find(place: Vector3) -> void:
-	if _station.in_use():
-		return
-	var way := global_basis.inverse() * (place - _can.global_position)
-	var goal := Vector2(clampf(atan2(-way.x, -way.z), -TURN, TURN), clampf(atan2(way.y, Vector2(way.x, way.z).length()), DOWN, UP))
-	var tween := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	tween.tween_property(self, "yaw", goal.x, 3.0)
-	tween.tween_property(self, "pitch", goal.y, 3.0)
-	tween.tween_property(self, "beam", 5.0, 3.0)
-	if not on:
-		switch(true)
-	_awake = 6.0
 
 
 func _use_slot(player: Player) -> void:

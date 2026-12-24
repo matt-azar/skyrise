@@ -1,6 +1,5 @@
 extends HauntedSleep
-## A canary's cage on a stand, under a cloth. There has been no canary since
-## 1926. The swing is not aware of this.
+## A canary's cage on a stand, under a cloth. There is no canary in it.
 
 var covered := true
 
@@ -29,7 +28,8 @@ func _ready() -> void:
 		_set_covered(not covered)
 		sound("hotel_sheet", Vector3(0, 1.3, 0), -14.0, 1.2)
 		_sway = 0.0 if covered else 0.6
-		Captions.say(self, "Quiet, now." if covered else "Seed, water, a swing. No canary."))
+		if not covered:
+			Captions.say(self, "There is no bird in it."))
 	_set_covered(true)
 	tend(7.0)
 
@@ -51,9 +51,9 @@ func _set_covered(now: bool) -> void:
 func _process(delta: float) -> void:
 	_until -= delta
 	if _until <= 0.0:
-		_until = randf_range(9.0, 24.0)
+		_until = randf_range(90.0, 240.0)
 		if not covered:
-			_sway = 0.6 # Something has landed on it.
-			sound(A + "chirp", Vector3(0, 1.4, 0), -12.0, randf_range(0.96, 1.05))
+			_sway = 0.6
+			sound(A + "chirp", Vector3(0, 1.4, 0), -20.0, randf_range(0.96, 1.05))
 	_sway = lerpf(_sway, 0.0, delta * 0.28)
 	_swing.rotation.x = sin(Time.get_ticks_msec() / 1000.0 * 5.2) * _sway

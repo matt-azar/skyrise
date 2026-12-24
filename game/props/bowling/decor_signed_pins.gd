@@ -1,13 +1,13 @@
 extends Prop
-## Five pins from the end of something, each signed on the belly.
+## Five signed pins on a shelf.
 
 const STEP := 0.28
 const PINS: Array[Array] = [
-	["Otto", "279. One pin short of a free dinner."],
-	["Bea", "The only spare the Gutter Balls ever framed."],
-	["Third Shift", "Signed at six in the morning, all four of them."],
-	["Sal", "He says he knocked it over with a tray."],
-	["Ivy", "The ink comes off on your thumb. It is still wet."],
+	["Otto", "Signed by Otto. High game, 279, March 1968."],
+	["Bea", "Signed by Bea of the Gutter Balls, 1964."],
+	["Third Shift", "Signed by all four of the Third Shift, 1970."],
+	["Sal", "Signed by Sal, from the bar upstairs."],
+	["Gus", "Signed by Gus of the Gutter Balls, 1964."],
 ]
 
 

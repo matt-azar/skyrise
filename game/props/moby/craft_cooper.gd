@@ -164,7 +164,7 @@ func _process(delta: float) -> void:
 		staves += 1
 		sound("moby_craft_stave", Vector3(0, 0.5, 0), -5.0, randf_range(0.9, 1.12))
 		if staves >= STAVES:
-			_next("Eighteen staves, leaning on each other. Now the fire and the rope.")
+			_next("All eighteen staves are up. The fire and the rope are next.")
 		_show()
 	elif step == Step.DRAW:
 		drawn = minf(drawn + delta / 4.5, 1.0)
@@ -173,7 +173,7 @@ func _process(delta: float) -> void:
 			_creak = 0.9
 			sound("moby_craft_bend", Vector3(0, 0.3, 0), -4.0, 0.85 + 0.25 * drawn)
 		if drawn >= 1.0:
-			_next("It has gone where it was asked. Now the hoops.")
+			_next("The foot is drawn in. The hoops are next.")
 		_show()
 
 
@@ -207,7 +207,7 @@ func _drive() -> void:
 		if not _station.in_use() or step == Step.HEAD:
 			_hammer.transform = Transform3D(Basis.IDENTITY, Vector3(0.62, 0.02, 0.25)))
 	if blows >= BLOWS * 3:
-		_next("Rap, rap, all round. Tight as a drum.")
+		_next("The hoops are tight.")
 	_show()
 
 
@@ -225,9 +225,9 @@ func _finish_cask() -> void:
 		_busy = false
 		if casks < ROOM:
 			casks += 1
-			Captions.say(self, "One more cask, and nothing in it but air. It is good air.", 3.5)
+			Captions.say(self, "The cask is finished.", 3.5)
 		else:
-			Captions.say(self, "There is no more room at the wall, so it goes down to the hold.", 3.5)
+			Captions.say(self, "There is no more room at the wall, so the cask goes down to the hold.", 3.5)
 		step = Step.STAVES
 		staves = 0
 		drawn = 0.0

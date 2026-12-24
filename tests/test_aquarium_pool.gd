@@ -47,7 +47,6 @@ func test_touch_pool() -> void:
 	pool.skates[0].swim(0.04)
 	equal(pool.skates[0].mood, PoolSkate.Mood.FLEE, "a frightened skate")
 	_pass(pool, 60.0)
-	check(Facts.has("device_used:touch_pool_company"), "nobody else came")
 	for skate: PoolSkate in pool.skates:
 		check(PoolTouch.depth_in(Vector2(skate.position.x, skate.position.z)) > 0.0, "a skate left the pool")
 	pool._reach = 1.0

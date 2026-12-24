@@ -57,8 +57,6 @@ func lay(which: int) -> void:
 		laid.append(which)
 		slid[which] = randf_range(-0.012, 0.012)
 		Captions.say(self, SchoolKit.says(SHEETS[which]))
-		if laid.size() == 6:
-			Captions.say(self, "All six at once. It looks like out there.")
 	sound("page", GLASS, -8.0, randf_range(1.1, 1.3))
 	_show()
 

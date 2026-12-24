@@ -1,6 +1,6 @@
 extends Prop
 ## A blueprint in a brass frame. The picture is drawn from the building's own
-## data, so it always shows the building as it is. Or nearly.
+## data, so it always shows the building as it is.
 
 const DOTS := 620.0 # Pixels for each metre of paper.
 

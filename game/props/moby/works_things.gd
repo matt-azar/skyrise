@@ -50,7 +50,7 @@ static func _long(id: StringName, title: String, mesh: Mesh, length: float) -> H
 		throw.tween_callback(func() -> void: held.data["busy"] = false)
 		if not held.data.get("said", false):
 			held.data["said"] = true
-			Captions.say(held, "Good arm. Nothing here to dart at but New York.")
+			Captions.say(held, "There is nothing here to dart at.")
 	return held
 
 
@@ -62,7 +62,7 @@ static func _musket() -> Held:
 	held.verb = "Pull the trigger"
 	held.on_use = func(_player: Player) -> void:
 		Sounds.play(held, "moby_works_lock", Vector3.ZERO, -4.0)
-		Captions.say(held, "Click. Somebody has drawn the charge, and thought about it first.")
+		Captions.say(held, "The musket is not loaded.")
 	return held
 
 

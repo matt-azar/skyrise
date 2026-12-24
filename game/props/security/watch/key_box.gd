@@ -28,7 +28,7 @@ func _turn(player: Player) -> void:
 	var board := SecurityWatchBoard.of(self)
 	if board == null or not board.stamp(number, player):
 		sound("click", _key.position, -8.0)
-		Captions.say(self, "The key is on a chain. It wants the clock from the watch room, on tier 2.")
+		Captions.say(self, "This key stamps the watch clock. The clock is in the watch room, on level 48.")
 		return
 	turned += 1
 	sound("security_watch_key", _key.position, -2.0)

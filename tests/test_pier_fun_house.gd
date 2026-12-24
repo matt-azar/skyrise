@@ -203,7 +203,7 @@ func test_the_parlor() -> void:
 	await game.floors.load_floor(37)
 	parlor = game.floors.floor_root.get_node(^"Generated/Props/FunHouseParlor") as PierFunHouseParlor
 	check(not parlor.chandelier_on and not parlor.lamp_on and parlor.brick_open, "the parlor forgot how it was left")
-	check(not parlor.small_open, "somebody should have closed the very small door")
+	check(not parlor.small_open, "the very small door should be shut again")
 
 
 func test_mirrors_rest_when_nobody_looks() -> void:

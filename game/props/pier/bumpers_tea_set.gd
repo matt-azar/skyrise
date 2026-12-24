@@ -1,14 +1,14 @@
 class_name PierBumpersTeaSet
 extends Prop
-## Tea for two on one of the little tables: a pot that is never empty, and cups to
-## pick up, fill and drink from. The origin is on the tabletop.
+## Tea for two on one of the little tables: a pot, and cups to pick up,
+## fill and drink from. The origin is on the tabletop.
 
 const CUP := 0.056
 const HOLDS := 4 # Sips.
 const CUP_ID := &"pier_teacup"
 
 @export var pattern := 0
-## A place laid for one, with tea that is still warm.
+## A place laid for one, with warm tea.
 @export var warm := false
 
 var cups: Array[Interactable] = []
@@ -38,8 +38,6 @@ func _ready() -> void:
 		_spots.append(spot)
 		var use := handle("Pick up the cup", Vector3(0.17, 0.11, 0.17), Vector3(0, 0.05, 0), _touch.bind(spot), spot)
 		cups.append(use)
-	if warm:
-		_steam()
 
 
 func capture() -> Variant:
@@ -92,9 +90,9 @@ static func _sip(item: Held, player: Player) -> void:
 	_set_sips(item, int(item.data.sips) - 1)
 	Sounds.play(player.camera, "slurp", Vector3(0, -0.1, -0.3), -14.0, randf_range(0.95, 1.1))
 	if item.data.get("warm", false) and not item.data.has("tasted"):
-		Captions.say(item, "Still warm. Two sugars.")
+		Captions.say(item, "The tea is warm.")
 	elif not item.data.has("tasted"):
-		Captions.say(item, "Stone cold. Very strong.")
+		Captions.say(item, "The tea is cold.")
 	item.data["tasted"] = true
 	Hands.of(player).describe()
 
@@ -157,44 +155,3 @@ func _fill(player: Player) -> void:
 	tween.tween_property(_pot, "rotation", Vector3(0, way, 0), 0.4).set_delay(0.4)
 	tween.parallel().tween_property(_pot, "position:y", 0.004, 0.4).set_delay(0.4)
 	tween.tween_callback(func() -> void: _pour.enabled = true)
-
-
-func _steam() -> void:
-	var puff := QuadMesh.new()
-	puff.size = Vector2(0.05, 0.05)
-	var paint := StandardMaterial3D.new()
-	paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	paint.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	paint.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	paint.vertex_color_use_as_albedo = true
-	var soft := GradientTexture2D.new()
-	soft.fill = GradientTexture2D.FILL_RADIAL
-	soft.fill_from = Vector2(0.5, 0.5)
-	soft.fill_to = Vector2(0.5, 0.0)
-	soft.gradient = Gradient.new()
-	soft.gradient.set_color(0, Color(1, 1, 1, 0.16))
-	soft.gradient.set_color(1, Color(1, 1, 1, 0))
-	paint.albedo_texture = soft
-	puff.material = paint
-	var way := ParticleProcessMaterial.new()
-	way.direction = Vector3.UP
-	way.spread = 12.0
-	way.initial_velocity_min = 0.03
-	way.initial_velocity_max = 0.07
-	way.gravity = Vector3(0, 0.02, 0)
-	way.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
-	way.emission_sphere_radius = 0.015
-	var fade := GradientTexture1D.new()
-	fade.gradient = Gradient.new()
-	fade.gradient.offsets = PackedFloat32Array([0.0, 0.3, 1.0])
-	fade.gradient.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)])
-	way.color_ramp = fade
-	var steam := GPUParticles3D.new()
-	steam.amount = 8
-	steam.lifetime = 2.2
-	steam.process_material = way
-	steam.draw_pass_1 = puff
-	steam.position = Vector3(0, 0.05, 0)
-	steam.visibility_range_end = 8.0
-	add_child(steam)
-	(_on(_spots[0]) as Node).tree_exited.connect(func() -> void: steam.emitting = false)

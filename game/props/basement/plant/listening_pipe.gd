@@ -6,17 +6,16 @@ extends Prop
 const BUS := &"PlantPipe"
 ## Name on the selector, sound, loudness, speed, and what the ear makes of it.
 const FLOORS: Array[Array] = [
-	["LOBBY", "loop_muzak", -10.0, 0.96, "Music, and nobody to hear it."],
-	["4  AQUARIUM", "loop_aquarium_whale", -8.0, 0.9, "Something large, turning over."],
-	["8  LANES", "loop_bowling_roll", -8.0, 0.85, "A ball that never gets to the pins."],
-	["10  THEATER", "loop_projector", -10.0, 0.9, "The projector. The reel must have run out by now."],
-	["22  HOTEL", "loop_hotel_waltz", -8.0, 0.94, "A waltz, and feet."],
-	["30  OFFICE", "loop_copier", -10.0, 0.9, "One copy. Then one more."],
-	["58  GLASS", "loop_greenhouse_drips", -8.0, 0.9, "Water, and leaves that turn toward the sound."],
-	["80  PENTHOUSE", "loop_penthouse_music_box", -9.0, 0.95, "Somebody has wound it up."],
-	["B7  SUBWAY", "loop_ride", -8.0, 0.6, "A train. The line closed in 1945."],
-	["B9", "loop_aquarium_well_deep", -6.0, 0.7, "Water on stone. Very old water."],
-	["", "loop_plant_breath", -4.0, 0.8, "Someone with an ear to the other end."],
+	["LOBBY", "loop_muzak", -10.0, 0.96, "Lobby music."],
+	["4  AQUARIUM", "loop_aquarium_whale", -8.0, 0.9, "A whale."],
+	["8  LANES", "loop_bowling_roll", -8.0, 0.85, "A ball rolling down a lane."],
+	["10  THEATER", "loop_projector", -10.0, 0.9, "The projector, running."],
+	["22  HOTEL", "loop_hotel_waltz", -8.0, 0.94, "A waltz."],
+	["30  OFFICE", "loop_copier", -10.0, 0.9, "A copier."],
+	["58  GLASS", "loop_greenhouse_drips", -8.0, 0.9, "Dripping water."],
+	["80  PENTHOUSE", "loop_penthouse_music_box", -9.0, 0.95, "A music box."],
+	["B7  SUBWAY", "loop_ride", -8.0, 0.6, "A train."],
+	["B9", "loop_aquarium_well_deep", -6.0, 0.7, "Water on stone."],
 ]
 
 var chosen := 0

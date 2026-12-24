@@ -27,7 +27,7 @@ var state := REST
 ## "shelf", "held", "tank" or "open".
 var jar := "shelf"
 var progress := 0.0
-## The jar's lid lies on the floor outside. Nobody saw how.
+## The jar's lid lies on the floor outside.
 var lid_out := false
 ## Which of the places outside the tank she is in, or -1.
 var away := -1

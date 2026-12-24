@@ -33,7 +33,7 @@ def main():
     text = lambda x, y, words, name, points, color=INK, anchor="mm": d.text((x * S, y * S), words, color, font(name, points), anchor=anchor)
     box(16, 16, W - 32, H - 32, None, DEEP, 4); box(26, 26, W - 52, H - 52, None, DEEP, 1)
     text(W / 2, 72, "THE PANOPTICON", "deco", 56, DEEP)
-    text(W / 2, 122, "88 cells on four tiers, and one place to sit", "serif", 24)
+    text(W / 2, 122, "88 cells on four tiers", "serif", 24)
     # Roof and walls, cut through
     d.polygon([(x * S, y * S) for x, y in [(70, 190), (1130, 190), (1130, 176), (640, 148), (560, 148), (70, 176)]], fill=DEEP)
     box(70, 190, 26, 616, GREEN, INK); box(1104, 190, 26, 616, GREEN, INK); box(70, 790, 1060, 26, DEEP)
@@ -64,8 +64,8 @@ def main():
     for words, x, y, to in (("Lamp deck", 830, 212, (690, 262)), ("The Eye", 412, 416, (524, 420)), ("Gatehouse", 412, 706, (524, 730)), ("Elevator", 790, 600, (620, 590))):
         box(x - 62, y - 18, 124, 34, PAPER, INK, 1); text(x, y - 1, words, "serif", 22); line([(x + (62 if to[0] > x else -62), y), to], RED, 2)
     for t, y in enumerate(FLOORS): text(48, y - 60, "I II III IV".split()[t], "serif_bold", 28, DEEP); 
-    text(W / 2, 862, "SOMEBODY IS LOOKING AFTER YOU.", "sign", 32, DEEP)
-    text(W / 2, 904, "Section through the gate, looking north.  Not to scale.  Nothing is hidden.", "serif", 20)
+    text(W / 2, 862, "BUILDING SECURITY", "sign", 32, DEEP)
+    text(W / 2, 904, "Section through the gate, looking north.  Not to scale.", "serif", 20)
     image.resize((W, H), Image.LANCZOS).save(ROOT / "art/textures/security/gate_cutaway.webp", quality=88)
 
 

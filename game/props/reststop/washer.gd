@@ -68,7 +68,7 @@ func restore(state: Variant) -> void:
 
 func _start(_player: Player) -> void:
 	if left > 0.0:
-		Captions.say(self, "Eleven minutes. It has been eleven minutes for a while." if running else "Nearly done.")
+		Captions.say(self, "There are 11 minutes left." if running else "It is nearly done.")
 		return
 	if _door_open:
 		_swing(false)
@@ -79,7 +79,7 @@ func _start(_player: Player) -> void:
 
 func _use_door(player: Player) -> void:
 	if left > 0.0:
-		Captions.say(self, "Warm glass. You could stand here a while." if dries else "Somebody's things, going round.")
+		Captions.say(self, "The glass is warm." if dries else "There is a load of clothes in it.")
 		return
 	var held := Hands.carried(self)
 	if not _door_open:
@@ -87,7 +87,7 @@ func _use_door(player: Player) -> void:
 	elif inside:
 		inside = false
 		Hands.of(player).take(load_of_laundry())
-		Captions.say(self, "Still warm. The name tapes say IVY.")
+		Captions.say(self, "The clothes are dry. The name tapes say Ivy.")
 	elif held != null and held.id == &"reststop_laundry":
 		Hands.of(player).discard()
 		inside = true
@@ -117,7 +117,7 @@ func _show() -> void:
 	_lamp.visible = left > 0.0
 	_slot.prompt = "%s %d" % ["Dryer" if dries else "Washer", number] if left > 0.0 else "Put in a quarter"
 	if left > 0.0:
-		_handle.prompt = "Lean on the glass" if dries else "Watch it go round"
+		_handle.prompt = "Look inside"
 		if not _hum.playing:
 			_hum.play(randf() * 2.0)
 	else:

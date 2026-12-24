@@ -9,12 +9,6 @@ const GLASS_LAYER := 1 << 19
 const SHARP := 210.0 ## Dots for each meter from close by, and from across the room.
 const SOFT := 120.0
 const CLOSE := 3.6
-const LINES: Array[String] = [
-	"The room, exactly. You are not in it.",
-	"The table is there. The chair is there. You are not.",
-	"It shows the bed. You decide not to look for long.",
-	"Everything in the room, and the slab, which is only a gap in it.",
-]
 ## The frame's outline from the glass outward, as (distance, depth).
 const OUTLINE: Array[Vector2] = [Vector2(0, -0.01), Vector2(0.004, 0.018), Vector2(0.018, 0.022), Vector2(0.03, 0.012), Vector2(0.05, 0.03),
 	Vector2(0.09, 0.045), Vector2(0.12, 0.036), Vector2(0.13, 0.016), Vector2(0.15, 0.012), Vector2(0.155, -0.06)]
@@ -29,7 +23,6 @@ var _view: SubViewport
 var _eye: Camera3D
 var _seen: StandardMaterial3D
 var _plain: Material
-var _look: Interactable
 var _dots := 0.0
 
 
@@ -41,9 +34,6 @@ func _ready() -> void:
 	_plain = Blocks.material("#c8ccca r0.05 m1")
 	_glass.material_override = _plain
 	part(WhiteRoomMeshes.frame(quad.size, OUTLINE, "#c4a866 r0.38 m0.35"), Vector3.ZERO)
-	_look = handle("Look in the mirror", Vector3(wide, high, 0.03), Vector3(0, 0, 0.03), func(_player: Player) -> void:
-		var room := WhiteRoom.of(self)
-		Captions.say(self, LINES[room.age if room != null else 0]))
 	var near := VisibleOnScreenNotifier3D.new()
 	near.aabb = AABB(Vector3(-wide / 2.0, -high / 2.0, -0.05), Vector3(wide, high, 0.1))
 	near.screen_entered.connect(func() -> void: set_process(true))
@@ -59,7 +49,6 @@ func _process(_delta: float) -> void:
 	if camera == null:
 		return
 	var eye := to_local(camera.global_position)
-	_look.collision_layer = Interactable.LAYER if eye.z > 0.0 else 0
 	if not _is_in_front(eye):
 		_stop()
 		return

@@ -34,7 +34,7 @@ func restore(state: Variant) -> void:
 func push() -> void:
 	_find_home()
 	if _is_blocked():
-		Captions.say(self, "You're standing in its way.", 2.0)
+		Captions.say(self, "Step out of the way first.", 2.0)
 		return
 	rolled = not rolled
 	_push.enabled = false

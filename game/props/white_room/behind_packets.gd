@@ -9,14 +9,6 @@ const KINDS: Array[Array] = [
 	["Coffee", "Coffee tin", true, Vector3(0.11, 0.15, 0.11)], ["Beans", "Tin of beans", true, Vector3(0.085, 0.12, 0.085)],
 	["Peaches", "Tin of peaches", true, Vector3(0.11, 0.13, 0.11)], ["Supper", "Supper box", false, Vector3(0.24, 0.2, 0.06)],
 ]
-const TASTE: Dictionary[String, String] = {
-	"Cereal": "Smooth, pale and warm. It is crunchy the way a word is crunchy.",
-	"Soup": "The same paste. It is standing up by itself.",
-	"Coffee": "The same paste. You feel slightly more awake, to be fair.",
-	"Beans": "The same paste. One bean's worth of thought went into this.",
-	"Peaches": "The same paste. It is not pears.",
-	"Supper": "The same paste, and quite filling.",
-}
 const BITES := 3
 const WIDTH := 2.3
 const SHELVES: Array[float] = [0.46, 0.92, 1.38]
@@ -115,7 +107,7 @@ static func _use(player: Player, i: int) -> void:
 		item.transform = item.pose
 		item.verb = "Eat some"
 		Sounds.play(player.camera, "bowling_bar_tin" if KINDS[i][2] else "rustle", Vector3.ZERO, -10.0)
-		Captions.say(player, "It is full to the top with pale blue paste.", 3.5)
+		Captions.say(player, "It is full of pale blue paste.", 3.5)
 	else:
 		item.data["left"] = int(item.data["left"]) - 1
 		Sounds.play(player.camera, "white_room_behind_paste", Vector3.ZERO, -8.0)
@@ -123,12 +115,12 @@ static func _use(player: Player, i: int) -> void:
 		paste.position.y -= 0.012
 		paste.scale = Vector3.ONE * (0.98 if int(item.data["left"]) > 0 else 0.0001)
 		if int(item.data["left"]) == BITES - 1:
-			Captions.say(player, TASTE[KINDS[i][0]], 4.0)
+			Captions.say(player, "It tastes sweet.", 4.0)
 			var room := WhiteRoom.of(player)
 			if room != null:
 				room.tell(&"ate", {"what": "paste"})
 		elif int(item.data["left"]) <= 0:
-			Captions.say(player, "Empty. The inside is painted with a picture of more.", 3.5)
+			Captions.say(player, "It is empty.", 3.5)
 			item.title = "Empty " + String(KINDS[i][1]).to_lower()
 			item.verb = ""
 			item.on_use = Callable()

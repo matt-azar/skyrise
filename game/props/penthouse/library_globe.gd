@@ -5,9 +5,9 @@ const MIDDLE := Vector3(0, 0.98, 0)
 const RADIUS := 0.29
 ## What a finger on it finds, by the degrees east where each stretch ends.
 const PLACES: Array[Array] = [
-	[-150, "The Pacific. Nobody for two thousand miles."], [-122, "Still the Pacific. It is mostly this."], [-88, "The plains. One farmhouse, one lamp."],
-	[-68, "Here. This building, nearly."], [-20, "The Atlantic. One ship, dressed for dinner."], [12, "Europe, asleep."], [40, "Somewhere it is already Friday."],
-	[80, "A night train crossing the steppe."], [110, "Mountains. A light in one of them."], [150, "A harbor, with all its lamps on."], [181, "The Pacific again. You could just leave it here."],
+	[-150, "The Pacific Ocean."], [-122, "The Pacific, off California."], [-88, "The plains of North America."],
+	[-68, "New York."], [-20, "The Atlantic Ocean."], [12, "Europe."], [40, "East Africa and Arabia."],
+	[80, "India."], [110, "China."], [150, "Australia and Japan."], [181, "The Pacific Ocean."],
 ]
 
 var is_lit := false

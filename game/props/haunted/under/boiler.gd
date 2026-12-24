@@ -1,7 +1,7 @@
 class_name HauntedBoiler
 extends HauntedProp
-## The furnace under the house. Feed it coal with the draft open and it wakes:
-## its eyes open, the gas in the cellar burns brighter, and it has opinions.
+## The furnace under the house. Feed it coal with the draft open and it heats
+## up: its two round windows glow, and the gas in the cellar burns brighter.
 ##
 ## Its wheels send steam and knocking up the pipes, told to the house as
 ## "knock" {"at"}. "heat" {"level"} tells it how warm things are, from 0 to 1.
@@ -16,9 +16,8 @@ const DRAFT := Vector3(1.42, 1.15, 0.5)
 const SHELF := Vector3(2.6, 1.32, -1.24)
 const FULL := 6.0
 const BURN := 75.0 # Seconds for one shovelful.
-const AWAKE := 0.45
-const LINES: Array[String] = ["ship", "winters", "earth", "knock", "ash", "shaft", "watchman"]
-const FINDS: Array[String] = ["a wedding ring", "a china hand", "a door key marked 13", "a glass eye", "a set of false teeth", "a love letter, not even warm"]
+const HOT := 0.45
+const FINDS: Array[String] = ["a wedding ring", "a china hand", "a door key marked 13", "a glass eye", "a set of false teeth", "a letter"]
 
 var coal := 1.0
 var heat := 0.15
@@ -26,8 +25,6 @@ var is_open := false
 var draft_open := false
 var raked := 0
 
-var _voice: Voice
-var _said := 0
 var _has_woken := false
 var _door: Node3D
 var _door_handle: Interactable
@@ -44,7 +41,6 @@ var _finds: Array[Node3D] = []
 var _wheels: Array[Node3D] = []
 var _brackets: Array[HauntedBracket] = []
 var _band := -1
-var _next_flap := 0.0
 
 
 func _ready() -> void:
@@ -56,10 +52,9 @@ func _ready() -> void:
 	_make_gauge()
 	_make_pipes()
 	_make_ash_door()
-	_voice = Voice.add_to(self, MOUTH + Vector3(0, 0.6, 0.2), 1.0)
 	_roar = loop("loop_haunted_under_fire", MOUTH, -10.0, 12.0)
 	_glow = lamp(MOUTH + Vector3(0, 0.25, 0.75), Color(1.0, 0.45, 0.15), 0.0, 6.0)
-	handle("Talk to the furnace", Vector3(1.3, 0.5, 0.3), Vector3(0, 1.98, 0.85), func(_by: Player) -> void: talk())
+	handle("Look at the gauge", Vector3(1.3, 0.5, 0.3), Vector3(0, 1.98, 0.85), func(_by: Player) -> void: read_gauge())
 	_swing(is_open, true)
 	_set_draft(draft_open, true)
 	_show_finds()
@@ -84,27 +79,15 @@ func restore(state: Variant) -> void:
 func stoke(shovelfuls := 1.0) -> void:
 	coal = minf(coal + shovelfuls, FULL)
 	sound("haunted_under_throw", MOUTH, -3.0)
-	if coal >= FULL:
-		say("full")
 
 
-## Says the next thing on its mind, if it is awake.
-func talk() -> void:
-	if _voice.is_speaking():
-		return
-	var house := HauntedHouse.of(self)
-	if heat < AWAKE:
-		Captions.say(self, "It snores, faintly. The coal is next door." if draft_open else "It snores, faintly. The draft is shut, and it is nearly out of coal.")
-	elif house != null and house.is_at_peace() and _said % 3 == 0:
-		_said += 1
-		say("peace")
+func read_gauge() -> void:
+	if heat >= HOT:
+		Captions.say(self, "The furnace is hot.")
+	elif draft_open:
+		Captions.say(self, "The furnace is low. It needs coal.")
 	else:
-		say(LINES[_said % LINES.size()])
-		_said += 1
-
-
-func say(what: String) -> void:
-	_voice.speak("haunted_under/boiler_" + what)
+		Captions.say(self, "The furnace is low. The draft is shut.")
 
 
 func _process(delta: float) -> void:
@@ -117,9 +100,8 @@ func _process(delta: float) -> void:
 		return
 	_burn(delta)
 	_tell_the_house(house)
-	if heat >= AWAKE and not _has_woken:
+	if heat >= HOT and not _has_woken:
 		_has_woken = true
-		say("wake")
 		fact("haunted_boiler")
 	_point()
 
@@ -138,16 +120,11 @@ func _burn(_delta: float) -> void:
 		_flames[i].lit = is_open and heat > 0.12 + i * 0.13
 		_flames[i].scale = Vector3.ONE * (0.6 + heat * 0.9 + 0.1 * sin(t * 5.0 + i * 2.0))
 	for lid: Node3D in _lids:
-		lid.scale.y = clampf(1.0 - heat * 1.5, 0.12, 0.88) if absf(sin(t * 0.37)) > 0.03 else 0.95
+		lid.scale.y = clampf(1.0 - heat * 1.5, 0.12, 0.88)
 	_needle.rotation.z = lerpf(2.1, -2.1, clampf(heat + 0.015 * sin(t * 7.0), 0.0, 1.0))
 	if is_inside_tree() and not _roar.playing:
 		_roar.play()
 	_roar.volume_db = lerpf(-22.0, -4.0, heat)
-	if _voice.is_speaking() and not is_open and t > _next_flap: # Its jaw moves.
-		_next_flap = t + randf_range(0.12, 0.3)
-		var flap := create_tween()
-		flap.tween_property(_door, ^"rotation:y", -randf_range(0.1, 0.32), 0.08)
-		flap.tween_property(_door, ^"rotation:y", 0.0, 0.12)
 
 
 ## The gas burns higher as the cellar warms.
@@ -219,7 +196,7 @@ func _open_valve(i: int) -> void:
 	_wheels[i].create_tween().tween_property(_wheels[i], ^"rotation:z", _wheels[i].rotation.z - TAU * 0.75, 0.8).set_trans(Tween.TRANS_SINE)
 	await get_tree().create_timer(0.8).timeout
 	if heat < 0.3:
-		Captions.say(self, "A sigh, and a little rust. There is no steam to send.")
+		Captions.say(self, "There is no steam yet.")
 		return
 	sound("haunted_under_steam", PIPES + Vector3(0, 1.6, 0), -8.0)
 	heat = maxf(heat - 0.12, 0.0)
@@ -230,20 +207,16 @@ func _open_valve(i: int) -> void:
 		sound("haunted_under_pipe_knock", PIPES + Vector3(0, 2.4 + step * (1.6 if i < 2 else 0.1), 0), -4.0 - step * 3.0, 1.0 + step * 0.05)
 	if house != null:
 		house.tell(&"knock", {"at": (house.get_parent() as Node3D).to_global(to)})
-		await get_tree().create_timer(1.7).timeout
-		sound("haunted_under_pipe_knock", PIPES + Vector3(0, 2.6, 0), -16.0, 1.25) # Somebody knocks back.
-		await get_tree().create_timer(0.3).timeout
-		sound("haunted_under_pipe_knock", PIPES + Vector3(0, 2.6, 0), -16.0, 1.25)
 
 
 func _rake(_player: Player) -> void:
 	sound("haunted_under_rake", ASH, -5.0)
 	if raked >= FINDS.size():
-		Captions.say(self, "Ash. Clean, gray, and slightly smug.")
+		Captions.say(self, "There is only ash left.")
 		return
 	raked += 1
 	_show_finds()
-	Captions.say(self, "It would not burn: %s. You set it on the shelf." % FINDS[raked - 1])
+	Captions.say(self, "In the ash: %s. You put it on the shelf." % FINDS[raked - 1])
 
 
 func _show_finds() -> void:
@@ -292,7 +265,7 @@ func _make_gauge() -> void:
 	var dial := pivot(GAUGE)
 	cylinder(0.15, 0.06, Vector3.ZERO, "haunted_brass", dial).rotation.x = PI / 2.0
 	cylinder(0.13, 0.064, Vector3(0, 0, 0.002), "#e8dfc6 r0.4", dial).rotation.x = PI / 2.0
-	var marks: Array[String] = ["ASLEEP", "COLD", "WARM", "FOND", "FIERCE"]
+	var marks: Array[String] = ["OUT", "COLD", "WARM", "HOT", "DANGER"]
 	for i: int in 5:
 		var a := lerpf(2.1, -2.1, i / 4.0)
 		words(marks[i], 0.021, Vector3(-sin(a) * 0.086, cos(a) * 0.086, 0.036), Color("2a2018"), "serif_bold", dial)

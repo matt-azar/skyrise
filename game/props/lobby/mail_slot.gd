@@ -28,5 +28,5 @@ func _post(player: Player) -> void:
 		return
 	if hands.item.id == &"postcard":
 		Facts.put("lobby.mailed", int(Facts.value("lobby.mailed", 0)) + 1)
-	Captions.say(self, "It falls for a long time." if hands.item.data.has("stamped") else "It falls. It was not stamped.")
+	Captions.say(self, "Mailed." if hands.item.data.has("stamped") else "Mailed without a stamp.")
 	hands.discard()

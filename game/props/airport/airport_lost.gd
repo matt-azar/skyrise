@@ -1,9 +1,9 @@
 class_name AirportLost
 extends Prop
-## The Lost and Found counter. The player rings, says what they have lost, and turns
-## round. When they look again it is in the tray, with a tag.
+## The Lost and Found counter. The player fills in a form for what they have lost. Once
+## they have looked away it is in the tray, with a slip.
 
-const LOST: Array = [["An umbrella", "umbrella"], ["A glove", "glove"], ["The time", "watch"], ["Nothing", "nothing"]]
+const LOST: Array = [["An umbrella", "umbrella"], ["A glove", "glove"], ["A watch", "watch"], ["A parcel", "parcel"]]
 const TRAY := Vector3(0.62, 1.06, 0.05)
 
 var wanted := -1
@@ -52,11 +52,11 @@ func report(which: int) -> void:
 		_station.leave()
 	sound("airport_pen", Vector3(-0.2, 1.1, 0.05), -10.0)
 	if _found != null:
-		Captions.say(self, "One loss at a time, please. The last one is in the tray.")
+		Captions.say(self, "There is already something in the tray.")
 		return
 	wanted = which
 	_wait = 4.0
-	Captions.say(self, "You fill in the form. There is nobody to give it to.")
+	Captions.say(self, "The form says: Items that have been found are put in the tray.")
 
 
 func _process(delta: float) -> void:
@@ -73,7 +73,6 @@ func _process(delta: float) -> void:
 	_slip.show()
 	_tray.enabled = true
 	_tray.prompt = "Take the " + _found.title.to_lower()
-	sound("airport_bell", Vector3(0.2, 1.1, 0), -9.0)
 
 
 func _take(player: Player) -> void:

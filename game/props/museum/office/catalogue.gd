@@ -223,21 +223,14 @@ func _draw_card() -> void:
 	hole.size = Vector2(30, 30)
 	_page.add_child(hole)
 	_line(data.title, Vector2(44, 30), 42, "typed", "26241f", 610)
-	var number := _line(_filled(data.get("number", "")), Vector2(620, 40), 28, "typed", "26241f", 240)
+	var number := _line(data.get("number", ""), Vector2(620, 40), 28, "typed", "26241f", 240)
 	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_line(_filled(data.get("text", "")), Vector2(44, 132), 30, "typed", "26241f", 812)
+	_line(data.get("text", ""), Vector2(44, 132), 30, "typed", "26241f", 812)
 	_line("Location:  " + String(data.get("place", "")), Vector2(44, 446), 30, "typed", "7a2a22", 812)
 	if data.has("hand"):
 		var note := _line(data.hand, Vector2(500, 372), 44, "hand", "25356b", 380)
 		note.rotation_degrees = -4.0
 	_sheet.render_target_update_mode = SubViewport.UPDATE_ONCE
-
-
-## Writes the real date where a card asks for it.
-func _filled(text: String) -> String:
-	var now := Time.get_date_dict_from_system()
-	const MONTHS: Array[String] = ["Jan.", "Feb.", "Mar.", "Apr.", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
-	return text.replace("{today}", "%s %d, %d" % [MONTHS[int(now.month) - 1], now.day, now.year])
 
 
 func _line(text: String, at: Vector2, points: int, font: String, color: String, wide: float) -> Label:

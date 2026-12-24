@@ -1,5 +1,5 @@
 extends Prop
-## Tournament cups on glass shelves. Every one is for the same player.
+## Tournament cups on glass shelves.
 
 const GOLD := "#d9a93f"
 const SILVER := "#c3c9cf"
@@ -27,8 +27,7 @@ func _ready() -> void:
 	lamp(Vector3(-0.3, 1.2, 0.6), Color("ffdca8"), 0.8, 1.7)
 	lamp(Vector3(0.35, 1.72, 0.5), Color("ffdca8"), 0.7, 1.5)
 	handle("Ring the cup", Vector3(0.22, 0.4, 0.18), Vector3(0, 1.56, 0), func(_player: Player) -> void:
-		sound("museum_off_glass", Vector3(0, 1.6, 0), -4.0, 0.8)
-		Captions.say(self, "It hums for longer than it should."))
+		sound("museum_off_glass", Vector3(0, 1.6, 0), -4.0, 0.8))
 
 
 func _foot(kit: ModelKit, high: float) -> void:

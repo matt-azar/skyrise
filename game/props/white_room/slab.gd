@@ -1,11 +1,11 @@
 extends WhiteRoomProp
-## The black slab. Nothing on it, nothing in it. One stands in the dark room and
-## one, sometimes, at the foot of the bed. Touching either leads to the other.
+## The black slab. One stands in the dark room, and in the last age one stands at the
+## foot of the bed. Touching either leads to the other.
 
 const SECONDS := 7.5
 const NEAR := 4.5
 
-## This is the one in the dark, where nobody has ever lit it.
+## This is the one in the dark, in the unlit room.
 @export var waits := false
 
 var traveling := false
@@ -19,7 +19,7 @@ func _ready() -> void:
 	room_needed = 2.4
 	_tone = loop("loop_white_room_slab", Vector3(0, 1.4, 0), -60.0, 13.0)
 	handle("Touch it", Vector3(1.14, 2.4, 0.3), Vector3(0, 1.25, 0), _touch)
-	if waits: # Just enough light to see that something is missing from it.
+	if waits: # Just enough light to see its outline.
 		for side: float in [-1.0, 1.0]:
 			lamp(Vector3(side * 1.6, 0.4, -0.5), Color(0.55, 0.7, 1.0), 0.5, 3.2)
 	live()
@@ -30,13 +30,13 @@ func _process(_delta: float) -> void:
 	if player == null or not here:
 		_tone.stop()
 		return
-	# Voices, only to those who come close.
+	# A quiet chord of voices, only from close by.
 	var close := 1.0 - clampf((player.global_position.distance_to(global_position) - 0.8) / NEAR, 0.0, 1.0)
 	if close > 0.0 and not _tone.playing:
 		_tone.play()
 	elif close <= 0.0 and _tone.playing:
 		_tone.stop()
-	_tone.volume_db = lerpf(-34.0, -3.0, close)
+	_tone.volume_db = lerpf(-40.0, -14.0, close)
 
 
 func _touch(player: Player) -> void:

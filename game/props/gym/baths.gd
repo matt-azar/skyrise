@@ -1,5 +1,5 @@
 class_name GymBaths
-## What the locker room and the baths share: their data, steam, and who is looking.
+## What the locker room and the baths share: their data and steam.
 
 const FOLDER := "res://game/props/gym/"
 const PICTURES := "res://art/textures/gym_baths/"
@@ -61,20 +61,6 @@ static func set_steam(node: MultiMeshInstance3D, value: float) -> void:
 
 static func player_of(from: Node) -> Player:
 	return from.get_tree().get_first_node_in_group(&"player") as Player
-
-
-## True if the player could see this point now.
-static func is_seen(from: Node3D, at: Vector3, reach := 20.0) -> bool:
-	var player := from.get_tree().get_first_node_in_group(&"player") as Player
-	if player == null:
-		return false
-	var eye := player.camera.global_position
-	if eye.distance_to(at) > reach:
-		return false
-	if not player.camera.is_position_in_frustum(at) and eye.distance_to(at) > 0.6:
-		return false
-	var query := PhysicsRayQueryParameters3D.create(eye, eye.lerp(at, 0.97), 1, [player.get_rid()])
-	return from.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
 
 ## Tells the mirrors within reach how much hot water is running.

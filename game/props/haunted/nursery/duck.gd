@@ -1,6 +1,6 @@
 class_name HauntedDuck
 extends HauntedNursery
-## A rubber duck that is never where you left it. It has a list of places, in
+## A rubber duck that turns up in different places. It has a list of places, in
 ## plan coordinates with a height above the floor, and takes the next one
 ## whenever nobody can see it.
 
@@ -9,7 +9,6 @@ extends HauntedNursery
 var place := 0
 
 var _toy: Node3D
-var _moved := 0
 
 
 func _ready() -> void:
@@ -22,12 +21,9 @@ func _ready() -> void:
 		sound("penthouse_bedroom_duck", Vector3.ZERO, -6.0, randf_range(0.94, 1.08))
 		var tween := create_tween()
 		tween.tween_property(_toy, ^"scale", Vector3(0.4, 0.26, 0.4), 0.08)
-		tween.tween_property(_toy, ^"scale", Vector3.ONE * 0.36, 0.25).set_trans(Tween.TRANS_BACK)
-		_moved += 1
-		if _moved == 4:
-			say("It has your number."))
-	HauntedHouse.behind_back(self, 9.0, Vector3(0, 0.06, 0), func() -> void:
-		if away() > 2.0 and places.size() > 1:
+		tween.tween_property(_toy, ^"scale", Vector3.ONE * 0.36, 0.25).set_trans(Tween.TRANS_BACK))
+	HauntedHouse.behind_back(self, 90.0, Vector3(0, 0.06, 0), func() -> void:
+		if away() > 4.0 and places.size() > 1:
 			_go((place + 1) % places.size()))
 	if not places.is_empty():
 		_go(0)

@@ -3,10 +3,7 @@
 
   tools/audio/school.py              Make whatever is missing
   tools/audio/school.py bell dial    Make these again (names without "school_")
-
-The class behind the door of Room 23 needs $KOKORO, as voices.py does.
 """
-import os
 import sys
 from pathlib import Path
 
@@ -259,29 +256,6 @@ def loop_room():
     """A classroom after everyone has gone: a unit ventilator under the windows."""
     t = times(8)
     return seamless(band(noise(8), 90, 700) * (1 + 0.15 * np.sin(2 * np.pi * 0.5 * t)) + 0.05 * np.sin(2 * np.pi * 120 * t) + band(noise(8), 2500, 6000) * 0.05, 1.5)
-
-
-def loop_class():
-    """Twenty-six children saying the sevens, through a wall."""
-    import soundfile
-    from kokoro_onnx import Kokoro
-    from scipy.signal import resample
-    folder = Path(os.environ.get("KOKORO", Path.home() / ".cache/skyrise-tools"))
-    kokoro = Kokoro(str(folder / "kokoro-v1.0.onnx"), str(folder / "voices-v1.0.bin"))
-    said = ["Seven ones are seven.", "Seven twos are fourteen.", "Seven threes are twenty-one.", "Seven fours are twenty-eight.", "Seven fives are thirty-five.", "Seven sixes are twenty-seven."]
-    voices = [("af_sky", 1.3), ("af_bella", 1.36), ("am_puck", 1.62), ("af_nicole", 1.24), ("am_echo", 1.7), ("af_jessica", 1.4), ("af_sarah", 1.3)]
-    out = silence(26)
-    for i, line in enumerate(said):
-        start = 1.6 + i * 3.4
-        for voice, higher in voices:
-            x, rate = kokoro.create(line, voice=voice, speed=0.62, lang="en-us")
-            x = resample(x, int(len(x) * RATE / rate / higher * 1.0))
-            for copy in range(3):
-                out += mix(26, (start + dice.uniform(-0.09, 0.14), x, dice.uniform(0.2, 0.5)))
-    teacher, rate = kokoro.create("Good. Once more.", voice="af_heart", speed=0.85, lang="en-us")
-    out += mix(26, (22.8, resample(teacher, int(len(teacher) * RATE / rate)), 1.4))
-    shuffle = sum(mix(26, (dice.uniform(0, 25), thud(150, 0.05, high=900), dice.uniform(0.05, 0.25))) for _ in range(40))
-    return seamless(room(band(out + shuffle, 160, 950), 0.9, 0.5, 1200, tail=False), 0.8)
 
 
 SOUNDS = {name: made for name, made in list(globals().items()) if callable(made) and getattr(made, "__module__", "") == "__main__" and name not in ("thud", "main")}

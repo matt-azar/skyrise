@@ -4,7 +4,7 @@ extends Prop
 
 const BOOK := Vector3(-0.42, 0.79, 0.06)
 const PIXELS := Vector2i(1000, 700)
-const NAMES: Array[String] = ["Ashdown, T.", "Fenn, M.", "Ivy", "Pruitt, E.", "Reeves, O."]
+const NAMES: Array[String] = ["Ashdown, T.", "Fenn, M.", "Lund, D.", "Pruitt, E.", "Reeves, O."]
 const DAYS: Array[String] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 ## How many times the player has signed.
@@ -34,15 +34,14 @@ func _ready() -> void:
 		sound("security_training_bell", _bell.position, -4.0)
 		var nod := create_tween()
 		nod.tween_property(_bell, "scale:y", 0.88, 0.04)
-		nod.tween_property(_bell, "scale:y", 1.0, 0.1)
-		Captions.say(self, ["Nobody comes in. They are very punctual about it.", "Class is over.", "Somewhere below, a chair scrapes."].pick_random()))
+		nod.tween_property(_bell, "scale:y", 1.0, 0.1))
 	_drawer = pivot(Vector3(0.48, 0.64, 0.29))
 	rounded(Vector3(0.4, 0.13, 0.02), 0.005, Vector3.ZERO, "#7a4e2e r0.45", _drawer)
 	box(Vector3(0.37, 0.006, 0.4), Vector3(0, -0.05, -0.2), "#a07a50 r0.7", _drawer)
 	for side: float in [-1.0, 1.0]:
 		box(Vector3(0.008, 0.08, 0.4), Vector3(side * 0.182, -0.015, -0.2), "#a07a50 r0.7", _drawer)
 		ball(0.012, Vector3(side * 0.09, 0, 0.018), "brass", _drawer)
-	for i: int in 5: # Chalk, a red pencil and a confiscated pair of glasses.
+	for i: int in 5: # Chalk, a red pencil and a pair of glasses.
 		cylinder(0.006, 0.07, Vector3(-0.12 + i * 0.018, -0.04, -0.1), ["#e9ebe2 r1", "#f0c860 r1", "#ea9a86 r1", "#e9ebe2 r1", "#a03a2a r0.4"][i], _drawer).rotation.x = PI / 2.0
 	for side: float in [-1.0, 1.0]:
 		var hoop: Array[Vector3] = []
@@ -54,7 +53,7 @@ func _ready() -> void:
 		sound("security_workshop_drawer", _drawer.position, -8.0, 0.85)
 		_show(0.35), _drawer)
 	_inside = handle("Look inside", Vector3(0.34, 0.08, 0.2), Vector3(0, -0.01, -0.12), func(_player: Player) -> void:
-		Captions.say(self, "Chalk, a red pencil, and one pair of glasses. A tag says: SHE SAW TOO WELL WITH THEM."), _drawer)
+		Captions.say(self, "The drawer has chalk, a red pencil and a pair of glasses in it."), _drawer)
 	_show()
 
 
@@ -62,7 +61,6 @@ func sign_in() -> void:
 	signed += 1
 	sound("security_training_pen", BOOK, -6.0, randf_range(0.95, 1.05))
 	_page.repaint()
-	Captions.say(self, ["Present.", "Present again. The register prefers it that way.", "It believes you."][mini(signed - 1, 2)], 2.5)
 
 
 func _show(seconds := 0.0) -> void:
@@ -86,21 +84,19 @@ func _paint(on: Control) -> void:
 		on.draw_line(Vector2(30, 128 + row * 52), Vector2(970, 128 + row * 52), Color(0.35, 0.5, 0.5, 0.45), 2.0)
 	for column: int in 8:
 		on.draw_line(Vector2(284 + column * 92, 84), Vector2(284 + column * 92, 492), Color(0.6, 0.3, 0.25, 0.35), 2.0)
-	var marks: Array[String] = ["xx-xx  ", "x--xx  ", "xxxxxxx", "xxxxx  ", "xxxx-  "]
+	var marks: Array[String] = ["xx-xx  ", "x--xx  ", "xx-xx  ", "xxxxx  ", "xxxx-  "]
 	var today := posmod(int(Time.get_date_dict_from_system().weekday) - 1, 7)
 	for row: int in NAMES.size():
 		var y := 154.0 + row * 52
 		BackRoomArt.write(on, NAMES[row], Vector2(40, y), 42, ink, "hand", false)
-		for day: int in 7: # Only one of them has signed for the days still to come.
+		for day: int in 7:
 			var mark := marks[row][day]
-			if (day <= today or row == 2) and mark != " ":
+			if day <= today and mark != " ":
 				BackRoomArt.write(on, "/" if mark == "x" else "o", Vector2(330 + day * 92, y), 40, ink if mark == "x" else Color("a03a2a"), "hand")
 	if signed > 0:
 		BackRoomArt.write(on, "You", Vector2(40, 414), 42, Color("1f5a4a"), "hand", false)
 		BackRoomArt.write(on, "/", Vector2(330 + today * 92, 414), 44, Color("1f5a4a"), "hand")
-	BackRoomArt.write(on, "Present today:  %d" % (5 + signed), Vector2(40, 548), 42, ink, "hand", false)
-	BackRoomArt.write(on, "Seats taken:  %d" % (6 + signed), Vector2(40, 604), 42, ink, "hand", false)
-	BackRoomArt.write(on, "Count again.  E.P.", Vector2(560, 604), 46, Color("a03a2a"), "hand", false)
+	BackRoomArt.write(on, "Please sign in before the lesson starts.", Vector2(40, 560), 30, Color("4a4a42"), "typed", false)
 
 
 func capture() -> Dictionary:

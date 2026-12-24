@@ -10,7 +10,7 @@ static func make(kind: String) -> Held:
 			item = Held.new(&"airport_sandwich", "Sandwich", Vector3(0.12, 0.05, 0.1))
 			for layer: Array in [["#d9b98a r0.9", 0.012, 0.006], ["#7f9a4c r0.8", 0.004, 0.014], ["#e8cf7a r0.6", 0.005, 0.019], ["#d9b98a r0.9", 0.012, 0.028]]:
 				_add(item, Shapes.prism(PackedVector2Array([Vector2(-0.055, -0.03), Vector2(0.055, -0.03), Vector2(0, 0.03)]), layer[1], Blocks.material(layer[0])), Vector3(0, layer[2], 0), Vector3(-PI / 2.0, 0, 0))
-			_eaten(item, "Eat", "airport_bite", "Egg and cress. Somebody made this for somebody.")
+			_eaten(item, "Eat", "airport_bite", "The sandwich is egg and cress.")
 		"pillow":
 			item = Held.new(&"airport_pillow", "Neck pillow", Vector3(0.28, 0.1, 0.26))
 			var path := PackedVector3Array()
@@ -35,25 +35,24 @@ static func make(kind: String) -> Held:
 				["CONCOURSE D", "sign", 0.024, Vector2(0, 0.066), "7a2f2a"],
 				["Gate  Gate  Gate  Gate\n D1     D2     D3     D4", "sign_light", 0.016, Vector2(0, 0.028), "23272b"],
 				["YOU ARE HERE", "sign", 0.02, Vector2(0, -0.012), "b0302a"],
-				["All other parts of the airport are shown\non the other side.", "sign_light", 0.012, Vector2(0, -0.04), "23272b"],
-				["(The other side is blank.)", "hand", 0.017, Vector2(0.02, -0.068), "26304a"]])
+				["Baggage claim and Lost and Found\nare on the level below.", "sign_light", 0.012, Vector2(0, -0.048), "23272b"]])
 		"sock":
-			item = Held.new(&"airport_sock", "One sock", Vector3(0.1, 0.03, 0.18))
+			item = Held.new(&"airport_sock", "Travel socks", Vector3(0.1, 0.03, 0.18))
 			_add(item, Blocks.rounded_mesh(Vector3(0.062, 0.016, 0.13), 0.007, "#7c2f3a r0.95"), Vector3(0, 0.008, -0.03))
 			_add(item, Blocks.rounded_mesh(Vector3(0.12, 0.016, 0.06), 0.007, "#7c2f3a r0.95"), Vector3(0.03, 0.008, 0.05))
 			_add(item, Blocks.rounded_mesh(Vector3(0.064, 0.018, 0.026), 0.007, "#d9d2bd r0.95"), Vector3(0, 0.009, -0.09))
-			item.verb = "Look for the other"
-			item.on_use = func(player: Player) -> void: Captions.say(player, "It must be somewhere it makes sense.")
+			item.verb = "Read the label"
+			item.on_use = func(player: Player) -> void: Captions.say(player, "Wool and nylon, sizes 9 to 12.")
 		"air":
-			item = Held.new(&"airport_air", "Duty-free air", Vector3(0.07, 0.13, 0.07))
+			item = Held.new(&"airport_air", "Air freshener", Vector3(0.07, 0.13, 0.07))
 			_add(item, Blocks.cylinder_mesh(Vector3(0.064, 0.122, 0.064), "#d8dfe2 r0.3 m0.4"), Vector3(0, 0.061, 0))
 			_add(item, Blocks.cylinder_mesh(Vector3(0.0645, 0.05, 0.0645), "#2c6f78 r0.4"), Vector3(0, 0.07, 0))
-			_eaten(item, "Open", "airport_psst", "Smells of a much larger airport.", true)
+			_eaten(item, "Spray", "airport_psst", "It smells of pine.", true)
 		"warm":
 			item = Held.new(&"airport_warm", "Coffee, hot", Vector3(0.08, 0.1, 0.08))
 			_add(item, Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.026, 0), Vector2(0.036, 0.092), Vector2(0.033, 0.092), Vector2(0.032, 0.08), Vector2(0, 0.08)]), Blocks.material("#e9e4d4 r0.7")), Vector3.ZERO)
 			_add(item, Blocks.cylinder_mesh(Vector3(0.063, 0.002, 0.063), "#2a170d r0.2"), Vector3(0, 0.081, 0))
-			_eaten(item, "Drink", "airport_sip", "Two sugars. Not how you take it.")
+			_eaten(item, "Drink", "airport_sip", "The coffee has two sugars in it.")
 		"umbrella":
 			item = Held.new(&"airport_umbrella", "Umbrella", Vector3(0.08, 0.08, 0.7))
 			_add(item, Shapes.lathe(PackedVector2Array([Vector2(0.008, 0), Vector2(0.032, 0.05), Vector2(0.012, 0.46), Vector2(0.004, 0.52)]), Blocks.material("#1d2a3c r0.8"), 12), Vector3(0, 0.035, 0.08), Vector3(-PI / 2.0, 0, 0))
@@ -61,7 +60,7 @@ static func make(kind: String) -> Held:
 			item.pose = Transform3D(Basis.from_euler(Vector3(1.1, 0.2, 0)), Vector3(0.24, -0.36, -0.55))
 			item.data["metal"] = true
 			item.verb = "Shake it out"
-			item.on_use = func(player: Player) -> void: Captions.say(player, "It is raining on the inside of it.")
+			item.on_use = func(player: Player) -> void: Captions.say(player, "The umbrella is still wet.")
 		"glove":
 			item = Held.new(&"airport_glove", "Glove, right hand", Vector3(0.09, 0.03, 0.18))
 			_add(item, Blocks.rounded_mesh(Vector3(0.07, 0.018, 0.1), 0.008, "#7a2f36 r0.95"), Vector3(0, 0.009, 0.02))
@@ -69,7 +68,7 @@ static func make(kind: String) -> Held:
 				_add(item, Blocks.rounded_mesh(Vector3(0.015, 0.015, 0.06), 0.007, "#7a2f36 r0.95"), Vector3(-0.026 + finger * 0.017, 0.009, -0.05))
 			_add(item, Blocks.rounded_mesh(Vector3(0.017, 0.015, 0.05), 0.007, "#7a2f36 r0.95"), Vector3(-0.046, 0.009, 0.01), Vector3(0, 0.7, 0))
 			item.verb = "Try it on"
-			item.on_use = func(player: Player) -> void: Captions.say(player, "Its other half is going round downstairs.")
+			item.on_use = func(player: Player) -> void: Captions.say(player, "The label says size 8.")
 		"watch":
 			item = Held.new(&"airport_watch", "Wristwatch", Vector3(0.06, 0.03, 0.09))
 			_add(item, Shapes.lathe(PackedVector2Array([Vector2(0.034, 0), Vector2(0.034, 0.02), Vector2(0.032, 0.02), Vector2(0.032, 0)]), Blocks.material("#3a2618 r0.6")), Vector3(0, 0.034, 0), Vector3(0, 0, PI / 2.0))
@@ -80,13 +79,13 @@ static func make(kind: String) -> Held:
 			item.verb = "Wind it"
 			item.on_use = func(player: Player) -> void:
 				Sounds.play(player, "airport_wind", Vector3.UP * 1.3, -10.0)
-				Captions.say(player, "3:40. It has been right the whole time.")
-		"nothing":
-			item = Held.new(&"airport_nothing", "Nothing, in a box", Vector3(0.12, 0.09, 0.12))
+				Captions.say(player, "The watch says 3:40.")
+		"parcel":
+			item = Held.new(&"airport_parcel", "Small parcel", Vector3(0.12, 0.09, 0.12))
 			_add(item, Blocks.box_mesh(Vector3(0.12, 0.08, 0.12), "#a9835a r0.9"), Vector3(0, 0.04, 0))
 			_add(item, Blocks.box_mesh(Vector3(0.07, 0.001, 0.04), "#ece6d2 r0.8"), Vector3(0, 0.0805, 0))
-			item.verb = "Shake it"
-			item.on_use = func(player: Player) -> void: Captions.say(player, "Nothing rattles. The label says: Nothing, 1 of 2.")
+			item.verb = "Read the label"
+			item.on_use = func(player: Player) -> void: Captions.say(player, "The label says: Hold for collection at gate D2.")
 	if item == null:
 		push_error("No such thing as " + kind)
 		return null
@@ -102,16 +101,11 @@ static func _eaten(item: Held, verb: String, noise: String, line: String, keeps 
 	item.on_use = func(player: Player) -> void:
 		Sounds.play(player, noise, Vector3.UP * 1.4, -8.0)
 		Captions.say(player, line)
-		if keeps:
-			item.verb = ""
-			item.title += ", empty"
-			item.on_use = Callable()
-			Hands.of(player).describe()
-		else:
+		if not keeps:
 			Hands.of(player).discard()
 
 
-## A few seconds of dark. It is still twenty to four.
+## A few seconds of dark.
 static func _rest(player: Player) -> void:
 	if player.frozen:
 		return
@@ -126,7 +120,7 @@ static func _rest(player: Player) -> void:
 	var nap := dark.create_tween()
 	nap.tween_property(lids, "color:a", 1.0, 1.4)
 	nap.tween_interval(3.2)
-	nap.tween_callback(func() -> void: Captions.say(player, "You rest for hours. It is 3:40."))
+	nap.tween_callback(func() -> void: Captions.say(player, "You rest for a while."))
 	nap.tween_property(lids, "color:a", 0.0, 1.8)
 	nap.tween_callback(func() -> void:
 		player.frozen = false
@@ -140,4 +134,3 @@ static func _plug(player: Player, item: Held) -> void:
 	airport.plugged = not airport.plugged
 	item.verb = "Take them out" if airport.plugged else "Put them in"
 	Hands.of(player).describe()
-	Captions.say(player, "The terminal goes away. One small sound does not." if airport.plugged else "It all comes back at once.")

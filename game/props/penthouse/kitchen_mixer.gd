@@ -35,10 +35,10 @@ func _ready() -> void:
 		_show())
 	handle("Taste the cream", Vector3(0.22, 0.13, 0.2), Vector3(0, 0.1, 0.13), func(_player: Player) -> void:
 		if speed > 0:
-			Captions.say(self, "Not with the whisk going.")
+			Captions.say(self, "Switch the mixer off first.")
 			return
 		sound("slurp", _cream.position, -14.0, 1.3)
-		Captions.say(self, "Sweet, thin and cold." if whipped < 0.6 else ("Soft peaks and vanilla. Leave it there." if whipped < 1.5 else "That is butter now.")))
+		Captions.say(self, "It is still thin." if whipped < 0.6 else ("Whipped cream with vanilla." if whipped < 1.5 else "It has turned to butter.")))
 	_hum = loop("loop_penthouse_kitchen_mixer", Vector3(0, 0.3, 0), -14.0, 12.0)
 	_show()
 	mind_visits()
@@ -83,9 +83,9 @@ func _process(delta: float) -> void:
 	_cream.scale.y = 0.3 + minf(whipped, 1.2) * 1.5 - maxf(whipped - 1.2, 0.0)
 	_paint.albedo_color = Color("f6f0e2").lerp(Color("f0d470"), clampf(whipped - 1.0, 0.0, 1.0))
 	if before < 0.8 and whipped >= 0.8 and away() < CLOSE:
-		Captions.say(self, "The cream holds a peak. Stop there.")
+		Captions.say(self, "The cream is whipped.")
 	elif before < 1.6 and whipped >= 1.6 and away() < CLOSE:
-		Captions.say(self, "You have made butter.")
+		Captions.say(self, "The cream has turned to butter.")
 
 
 func _left_alone() -> void:

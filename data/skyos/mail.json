@@ -1,199 +1,199 @@
 {
   "office": [
-    {"at": "09-21 09:02", "from": "Colette Barnes", "subject": "Welcome to the new phone list", "body": "The new phone list is in Files, under Shared. Please check your own extension.\n\nIf you find a name you don't know, leave it. I'm told it's correct.\n\nColette"},
+    {"at": "09-21 09:02", "from": "Colette Barnes", "subject": "New phone list", "body": "The new phone list is in Files, under Shared. Please check your own extension and tell me if it is wrong.\n\nColette"},
     {"at": "09-24 16:40", "from": "Building Services", "subject": "Lights on after 7 PM", "body": "From Monday, lights on level 30 will switch off when nobody has moved for ten minutes.\n\nSkyrise Building Services"},
-    {"at": "09-29 08:15", "from": "Building Services", "subject": "Re: Lights on after 7 PM", "body": "We have had several reports that the lights on level 30 do not switch off at night.\n\nThe sensors have been tested and are working as they should.\n\nSkyrise Building Services"},
-    {"at": "10-01 11:30", "from": "Colette Barnes", "subject": "Fridge, again", "body": "Somebody is labeling their lunch with tomorrow's date. Very funny.\n\nThe fridge is emptied on Fridays. Anything with a date on it gets one more week.\n\nColette"},
-    {"at": "10-05 10:00", "from": "Edmund Halvorsen", "subject": "A good quarter", "body": "Thank you all for a fine quarter. I walked the floor last night and was pleased to see so many of you still at your desks.\n\nE. Halvorsen"},
-    {"at": "10-08 13:12", "from": "Dana Whitlock", "subject": "Cake!", "body": "Leftover cake in the kitchen from the birthday. Come quick.\n\nAlso, whose birthday was it? The card only has our names in it.\n\nDana"},
-    {"at": "10-13 09:45", "from": "Building Services", "subject": "Window cleaning", "body": "The outside of your windows will be cleaned on Thursday between 9 and 12. Please don't be alarmed.\n\nThe inside was done on Tuesday.\n\nSkyrise Building Services"},
-    {"at": "10-15 15:20", "from": "Colette Barnes", "subject": "Fire drill thank you", "body": "Thank you for leaving so quickly and quietly on Wednesday. The marshal counted 31 people on the sidewalk, which is all of us and one more.\n\nBetter than one fewer!\n\nColette"},
-    {"at": "10-16 17:42", "from": "Colette Barnes", "subject": "Have a good weekend", "body": "That's everybody. Lights are on a timer, coffee is off, plants are watered.\n\nSee you Monday.\n\nColette"},
-    {"at": "10-23 06:00", "from": "Building Services", "subject": "Weekly report, level 30", "body": "This message is automatic.\n\nAir filters: clean\nElevator calls: 212\nLights left on: all\nPlants watered: yes"},
-    {"at": "10-30 06:00", "from": "Building Services", "subject": "Weekly report, level 30", "body": "This message is automatic.\n\nAir filters: clean\nElevator calls: 212\nLights left on: all\nPlants watered: yes"}
+    {"at": "09-29 08:15", "from": "Building Services", "subject": "Re: Lights on after 7 PM", "body": "We have had several reports that the lights on level 30 do not switch off at night.\n\nThe sensors were tested on Monday and no fault was found.\n\nSkyrise Building Services"},
+    {"at": "10-01 11:30", "from": "Colette Barnes", "subject": "Fridge", "body": "Please write your name and today's date on food in the fridge.\n\nThe fridge is emptied on Fridays. Anything without a date will be thrown out.\n\nColette"},
+    {"at": "10-05 10:00", "from": "Roland Tate", "subject": "A good quarter", "body": "Thank you all for a fine quarter. Revenue is up 3 percent and we have four new clients.\n\nR. Tate"},
+    {"at": "10-08 13:12", "from": "Dana Whitlock", "subject": "Cake in the kitchen", "body": "There is cake left in the kitchen from the birthday. Please help yourselves.\n\nDana"},
+    {"at": "10-13 09:45", "from": "Building Services", "subject": "Window cleaning", "body": "The outside of your windows will be cleaned on Thursday between 9 and 12. Please close the blinds if you need privacy.\n\nSkyrise Building Services"},
+    {"at": "10-15 15:20", "from": "Colette Barnes", "subject": "Fire drill on Wednesday", "body": "Thank you for leaving quickly on Wednesday. It took six minutes. The marshal asks everybody to stay on the sidewalk until the count is finished.\n\nColette"},
+    {"at": "10-16 17:42", "from": "Colette Barnes", "subject": "Have a good weekend", "body": "The coffee machine is off and the plants are watered. Reception opens at 8:30 on Monday.\n\nColette"},
+    {"at": "10-23 06:00", "from": "Building Services", "subject": "Weekly report, level 30", "body": "This message is automatic.\n\nAir filters: clean\nElevator calls: 212\nLamps replaced: 0\nPlants watered: yes"},
+    {"at": "10-30 06:00", "from": "Building Services", "subject": "Weekly report, level 30", "body": "This message is automatic.\n\nAir filters: clean\nElevator calls: 212\nLamps replaced: 0\nPlants watered: yes"}
   ],
   "building": [
-    {"at": "10-02 07:00", "from": "Building Services", "subject": "Lamps in the lobby", "body": "Two lamps over the east wing were changed on Friday. If they flicker, give them a day.\n\nSkyrise Building Services"},
-    {"at": "10-09 07:00", "from": "Building Services", "subject": "Wet floor sign", "body": "The wet floor sign by the east column can come in now. The floor has been dry since August.\n\nSkyrise Building Services"},
-    {"at": "10-12 07:00", "from": "Building Services", "subject": "Re: Wet floor sign", "body": "Thank you for bringing in the sign. Please could whoever is putting it back out stop.\n\nSkyrise Building Services"},
-    {"at": "10-16 18:05", "from": "Building Services", "subject": "Quiet weekend", "body": "No deliveries, no visitors and no works booked. Doors stay unlocked as usual.\n\nSkyrise Building Services"},
+    {"at": "10-02 07:00", "from": "Building Services", "subject": "Lamps in the lobby", "body": "Two lamps over the east wing were changed on Friday. Please report any that flicker.\n\nSkyrise Building Services"},
+    {"at": "10-09 07:00", "from": "Building Services", "subject": "Wet floor sign", "body": "The wet floor sign by the east column can be put away once the floor is dry.\n\nSkyrise Building Services"},
+    {"at": "10-12 07:00", "from": "Building Services", "subject": "Re: Wet floor sign", "body": "The leak above the east column has been repaired. Please keep the sign in the service hall closet.\n\nSkyrise Building Services"},
+    {"at": "10-16 18:05", "from": "Building Services", "subject": "This weekend", "body": "No deliveries and no works are booked. The front doors stay unlocked from 7 AM to 11 PM.\n\nSkyrise Building Services"},
     {"at": "10-23 06:00", "from": "Building Services", "subject": "Weekly report, lobby", "body": "This message is automatic.\n\nVisitors in: 0\nVisitors out: 0\nElevator calls: 1,340\nPlants watered: yes"}
   ],
   "accounts": [
-    {"at": "09-22 10:10", "from": "Ruth Carmody", "subject": "Month end", "body": "Please have your sheets in by Wednesday noon. Rounding goes up, not down. Down is how we got last year.\n\nRuth"},
-    {"at": "10-02 14:30", "from": "Theo Marsh", "subject": "The seven cents", "body": "Found it! The seven cents was in the Brandt account all along.\n\nNow the Brandt account is out by seven cents.\n\nTheo"},
-    {"at": "10-07 09:20", "from": "Ruth Carmody", "subject": "Stamps", "body": "We spent $41 on stamps in September. Who is writing letters?\n\nRuth"},
-    {"at": "10-14 16:55", "from": "Gordon Pell", "subject": "Adding machine", "body": "The old adding machine in the cabinet has paper in it again. Please don't use it for real sums. It is right, but it's slow.\n\nGordon"}
+    {"at": "09-22 10:10", "from": "Ruth Carmody", "subject": "Month end", "body": "Please have your sheets in by Wednesday noon. Round to the nearest cent, not down.\n\nRuth"},
+    {"at": "10-02 14:30", "from": "Theo Marsh", "subject": "The seven cents", "body": "I found the missing seven cents. It was a postage charge on the Brandt account, entered twice.\n\nTheo"},
+    {"at": "10-07 09:20", "from": "Ruth Carmody", "subject": "Stamps", "body": "We spent $41 on stamps in September, and the budget is $10. Please use the mail room for client letters.\n\nRuth"},
+    {"at": "10-14 16:55", "from": "Gordon Pell", "subject": "Adding machine", "body": "The old adding machine in the cabinet has new paper. The 8 key sticks, so check your totals.\n\nGordon"}
   ],
   "records": [
-    {"at": "09-23 09:00", "from": "Alan Pryce", "subject": "Box 114", "body": "Box 114 is back. Nobody signed it out and nobody signed it in, so please just put it on the shelf and we'll say no more about it.\n\nAlan"},
-    {"at": "09-30 15:05", "from": "Frances Doyle", "subject": "Handwriting", "body": "Does anyone know whose handwriting is on the 1962 folders? It matches the labels I did last week, and I did not do 1962.\n\nFrances"},
-    {"at": "10-06 11:11", "from": "Winnie Cho", "subject": "Paper order", "body": "Forty reams arrived. We ordered four. I've stacked them by the door, so please go around.\n\nWinnie"},
-    {"at": "10-14 10:25", "from": "Alan Pryce", "subject": "Cabinet keys", "body": "The third cabinet from the window is not locked. It is only stiff. Lift, then pull, then wait.\n\nAlan"}
+    {"at": "09-23 09:00", "from": "Alan Pryce", "subject": "Box 114", "body": "Box 114 is back on shelf 4. Please sign boxes out in the register, including the short loans.\n\nAlan"},
+    {"at": "09-30 15:05", "from": "Frances Doyle", "subject": "1962 folders", "body": "I have started relabeling the 1962 folders. Please leave them on my desk until Friday.\n\nFrances"},
+    {"at": "10-06 11:11", "from": "Winnie Cho", "subject": "Paper order", "body": "Forty reams arrived today. We ordered four. I've stacked them by the door and asked for them to be collected.\n\nWinnie"},
+    {"at": "10-14 10:25", "from": "Alan Pryce", "subject": "Cabinet keys", "body": "The third cabinet from the window is not locked. The drawer sticks. Lift it a little, then pull.\n\nAlan"}
   ],
   "planning": [
-    {"at": "09-22 13:00", "from": "Vivian Stroud", "subject": "Whiteboard", "body": "Please don't clean the whiteboard in the meeting room. I know nobody understands the drawing. It is still the plan.\n\nVivian"},
-    {"at": "10-01 17:15", "from": "Peter Lund", "subject": "Meeting at 3", "body": "Good meeting today, thanks all. Short and to the point.\n\nWho set it up? It isn't in my calendar, but I had the room booked.\n\nPeter"},
-    {"at": "10-08 10:40", "from": "Vivian Stroud", "subject": "Floor plans", "body": "The plans we were sent show a staircase behind the kitchen. There isn't one. Please use the other plans.\n\nVivian"},
-    {"at": "10-15 12:00", "from": "Gwen Tilly", "subject": "Chairs", "body": "We are 24 desks and 24 chairs in the open plan. I counted 25 this morning and 24 after lunch. If you borrowed it, thank you for bringing it back.\n\nGwen"}
+    {"at": "09-22 13:00", "from": "Vivian Stroud", "subject": "Whiteboard", "body": "Please don't clean the whiteboard in the meeting room. I need the drawing until the end of the month.\n\nVivian"},
+    {"at": "10-01 17:15", "from": "Peter Lund", "subject": "Meeting at 3", "body": "Thanks for today. The next meeting is on Thursday at 3. Please bring the figures for the new floor layout.\n\nPeter"},
+    {"at": "10-08 10:40", "from": "Vivian Stroud", "subject": "Floor plans", "body": "The plans we were sent are the 1971 set. They show a staircase behind the kitchen that was never built. Please use the plans dated 1994.\n\nVivian"},
+    {"at": "10-15 12:00", "from": "Gwen Tilly", "subject": "Chairs", "body": "We are one chair short in the open plan. If you took one to the meeting room, please bring it back.\n\nGwen"}
   ],
   "security_desk": [
-    {"at": "10-04 22:10", "from": "Desmond Hale", "subject": "Handover", "body": "Quiet day. A man asked for level 13 and I told him we go from 12 to 30. He said that was fine and took the elevator.\n\nCoffee's fresh.\n\nDesmond"},
-    {"at": "10-11 21:55", "from": "Desmond Hale", "subject": "Camera 6", "body": "Service hall picture jumps now and then. I went and looked. It's a hall.\n\nDesmond"},
-    {"at": "10-13 02:30", "from": "Building Services", "subject": "Your request", "body": "You asked who has the other key to the service hall. According to our list, you do.\n\nSkyrise Building Services"},
-    {"at": "10-16 19:00", "from": "Marisol Ortiz", "subject": "Dinner", "body": "It's in the oven for when you get home. No hurry.\n\nM."},
+    {"at": "10-04 22:10", "from": "Desmond Hale", "subject": "Handover", "body": "It was a quiet day. The copier repair man still has a visitor badge, number 12. The new flashlight batteries are in the drawer.\n\nDesmond"},
+    {"at": "10-11 21:55", "from": "Desmond Hale", "subject": "Camera 6", "body": "The picture from the service hall jumps now and then. I checked the cable and it looks fine. I've asked for a technician.\n\nDesmond"},
+    {"at": "10-13 02:30", "from": "Building Services", "subject": "Re: Service hall key", "body": "There are two keys to the service hall. You have one and the cleaning crew has the other.\n\nSkyrise Building Services"},
+    {"at": "10-16 19:00", "from": "Marisol Ortiz", "subject": "Dinner", "body": "Dinner is in the oven for when you get home.\n\nM."},
     {"box": "Sent", "at": "10-13 02:12", "to": "Building Services", "subject": "Service hall key", "body": "Who has the other key to the service hall? Both locks were turned when I did my 2 o'clock round.\n\nLen"},
-    {"box": "Sent", "at": "10-11 22:20", "to": "Desmond Hale", "subject": "Re: Camera 6", "body": "It's a hall when you look at it, sure.\n\nLen"},
-    {"box": "Drafts", "at": "10-16 23:40", "to": "Desmond Hale", "subject": "Tonight", "body": "Desmond, when you come in, count the"}
+    {"box": "Sent", "at": "10-11 22:20", "to": "Desmond Hale", "subject": "Re: Camera 6", "body": "Thanks. It was fine all night. Please tell me when the technician is coming.\n\nLen"},
+    {"box": "Drafts", "at": "10-16 23:40", "to": "Desmond Hale", "subject": "Leave", "body": "Desmond, could you cover the first hour on the 23rd? I have a"}
   ],
   "concierge": [
-    {"at": "10-06 09:30", "from": "Len Ortiz", "subject": "Night notes", "body": "All quiet. Elevator 2 went up to 30 by itself at 3:10 and came back at 3:25. Same as always. I've stopped writing it in the book.\n\nLen"},
-    {"at": "10-12 12:15", "from": "Colette Barnes", "subject": "Visitor for us", "body": "Hi Desmond, the visitor you sent up hasn't arrived. Are you sure they got in the elevator?\n\nColette, level 30"},
-    {"at": "10-12 12:50", "from": "Colette Barnes", "subject": "Re: Visitor for us", "body": "Never mind! They've been in the meeting room the whole time.\n\nColette, level 30"},
-    {"at": "10-15 08:05", "from": "Vantage magazine", "subject": "Your subscription", "body": "Thank you for renewing. Three copies will be left on the table in the west wing, as you asked.\n\nVantage"},
-    {"box": "Sent", "at": "10-15 08:40", "to": "Vantage magazine", "subject": "Re: Your subscription", "body": "I don't think I asked for that, but they look nice there. Thank you.\n\nDesmond Hale"}
+    {"at": "10-06 09:30", "from": "Len Ortiz", "subject": "Night notes", "body": "Elevator 2 went up to 30 at 3:10 with nobody in it, and came back at 3:25. It did that last week too. Please tell the service company.\n\nLen"},
+    {"at": "10-12 12:15", "from": "Colette Barnes", "subject": "Visitor for us", "body": "Hi Desmond, has the visitor for Mr. Lund signed in yet? He was expected at 12.\n\nColette, level 30"},
+    {"at": "10-12 12:50", "from": "Colette Barnes", "subject": "Re: Visitor for us", "body": "He has arrived. He took the stairs from 28 by mistake.\n\nColette, level 30"},
+    {"at": "10-15 08:05", "from": "Vantage magazine", "subject": "Your subscription", "body": "Thank you for renewing. Three copies of each issue will be left on the table in the west wing.\n\nVantage"},
+    {"box": "Sent", "at": "10-15 08:40", "to": "Vantage magazine", "subject": "Re: Your subscription", "body": "Thank you. Please send the invoice to Building Services this year.\n\nDesmond Hale"}
   ],
   "reception": [
-    {"at": "10-09 08:30", "from": "Edmund Halvorsen", "subject": "No calls today", "body": "Please hold my calls. I'm in the building.\n\nE. Halvorsen"},
-    {"at": "10-12 12:30", "from": "Desmond Hale", "subject": "Re: Visitor for us", "body": "They got in. Doors closed, light went to 30. Nice hat.\n\nDesmond, front desk"},
-    {"at": "10-14 16:00", "from": "Margaret Tate", "subject": "Mr. Halvorsen", "body": "Colette, has anybody actually met Mr. Halvorsen this year? I only ask because he left me a very kind note, and the ink was wet.\n\nMargaret"},
-    {"box": "Sent", "at": "10-14 16:20", "to": "Margaret Tate", "subject": "Re: Mr. Halvorsen", "body": "I've always assumed you had.\n\nColette"}
+    {"at": "10-09 08:30", "from": "Roland Tate", "subject": "No calls today", "body": "Please hold my calls until Thursday.\n\nR. Tate"},
+    {"at": "10-12 12:30", "from": "Desmond Hale", "subject": "Re: Visitor for us", "body": "He signed in at 12:02 and I sent him up in the elevator.\n\nDesmond, front desk"},
+    {"at": "10-14 16:00", "from": "Margaret Halvorsen", "subject": "Mr. Tate", "body": "Colette, do you know when Roland will next be in the office? I have three letters here for him to sign.\n\nMargaret"},
+    {"box": "Sent", "at": "10-14 16:20", "to": "Margaret Halvorsen", "subject": "Re: Mr. Tate", "body": "He hasn't said. He telephones on Mondays. I'll ask him then.\n\nColette"}
   ],
   "carmody": [
-    {"at": "10-06 18:20", "from": "Theo Marsh", "subject": "Working late", "body": "I'll stay and finish the Brandt account. There are a few of us still here, so it's not lonely.\n\nTheo"},
-    {"at": "10-07 08:50", "from": "Theo Marsh", "subject": "Re: Working late", "body": "Funny, I was sure there were others. All done anyway.\n\nTheo"},
-    {"at": "10-15 09:10", "from": "Payroll", "subject": "October headcount", "body": "We have 31 people on level 30. You told us 30. We have paid 31, since the forms are all signed.\n\nPayroll"},
-    {"box": "Sent", "at": "10-15 09:35", "to": "Payroll", "subject": "Re: October headcount", "body": "Which one is the extra?\n\nRuth"}
+    {"at": "10-06 18:20", "from": "Theo Marsh", "subject": "Working late", "body": "I'll stay tonight and finish the Brandt account. You will have it by the morning.\n\nTheo"},
+    {"at": "10-07 08:50", "from": "Theo Marsh", "subject": "Re: Working late", "body": "The Brandt account is done. The folder is on your desk.\n\nTheo"},
+    {"at": "10-15 09:10", "from": "Payroll", "subject": "October headcount", "body": "We have forms for 31 people on level 30. Your list shows 30. Please tell us which is correct.\n\nPayroll"},
+    {"box": "Sent", "at": "10-15 09:35", "to": "Payroll", "subject": "Re: October headcount", "body": "I count 30 with Mr. Tate. Please send me your list of names.\n\nRuth"}
   ],
   "pryce": [
-    {"at": "10-05 14:00", "from": "Stanley Voss", "subject": "My retirement", "body": "Alan, thank you for the lovely send-off, and for the clock. I'll clear my desk by Friday.\n\nStanley"},
-    {"at": "10-12 08:58", "from": "Stanley Voss", "subject": "Morning", "body": "Bit late today, the train stopped for a while. At my desk now.\n\nStanley"},
-    {"at": "10-13 15:45", "from": "Bea Lindqvist", "subject": "The basement", "body": "The basement says they have no more room for our boxes. I said what boxes. They said the ones we send down each night.\n\nBea"}
+    {"at": "10-05 14:00", "from": "Stanley Voss", "subject": "My retirement", "body": "Alan, thank you for the lunch and for the clock. I'll clear my desk by Friday.\n\nStanley"},
+    {"at": "10-12 08:58", "from": "Stanley Voss", "subject": "Monday", "body": "I will come in on Monday to finish the shelf list with Bea. After that my desk is free.\n\nStanley"},
+    {"at": "10-13 15:45", "from": "Bea Lindqvist", "subject": "Boxes in the basement", "body": "The basement has room for 12 more boxes this month. I'll send down the leases first.\n\nBea"}
   ],
   "stroud": [
-    {"at": "10-02 09:00", "from": "Facilities", "subject": "Your office move", "body": "As planned, your office moves one door along on Monday. You shouldn't notice any difference.\n\nFacilities"},
-    {"at": "10-05 09:15", "from": "Facilities", "subject": "Re: Your office move", "body": "All done over the weekend. Everything is where you left it, only one door along.\n\nFacilities"},
-    {"box": "Sent", "at": "10-05 10:30", "to": "Facilities", "subject": "Re: Your office move", "body": "I can see the same tree from the window. Are we sure?\n\nVivian"},
-    {"at": "10-14 11:00", "from": "Sam Kowalski", "subject": "Desk 24", "body": "Is it all right if I ask Desk 24 to turn the radio down? I don't want to be rude, they're new.\n\nSam"}
+    {"at": "10-02 09:00", "from": "Facilities", "subject": "Your office move", "body": "As planned, your office moves one door along on Monday. Please put loose papers in the box we left.\n\nFacilities"},
+    {"at": "10-05 09:15", "from": "Facilities", "subject": "Re: Your office move", "body": "The move is finished. Your telephone extension stays the same.\n\nFacilities"},
+    {"box": "Sent", "at": "10-05 10:30", "to": "Facilities", "subject": "Re: Your office move", "body": "Thank you. The door handle is loose. Could somebody look at it?\n\nVivian"},
+    {"at": "10-14 11:00", "from": "Sam Kowalski", "subject": "Radio", "body": "Is it all right if I ask Desk 24 to turn the radio down? We haven't met yet.\n\nSam"}
   ],
   "tate": [
-    {"at": "10-05 10:02", "from": "Edmund Halvorsen", "subject": "The view", "body": "Margaret, I always liked your office best. You can see the park from the good chair.\n\nKeep the lamp on, would you?\n\nE."},
-    {"at": "10-13 17:30", "from": "Colette Barnes", "subject": "Your lamp", "body": "I switch your lamp off every evening at 6. Is it on a timer? It's on again when I get to the elevator.\n\nColette"},
-    {"at": "10-16 16:10", "from": "Travel desk", "subject": "Your ticket", "body": "Your seat is booked for Sunday. One way, as requested. Window.\n\nTravel desk"},
-    {"box": "Sent", "at": "10-14 16:31", "to": "Colette Barnes", "subject": "Re: Re: Mr. Halvorsen", "body": "Let's not mention it to him.\n\nM.T."},
-    {"box": "Drafts", "at": "10-16 17:20", "to": "Edmund Halvorsen", "subject": "Thank you", "body": "Edmund,\n\nI don't believe we've ever"}
+    {"at": "10-05 10:02", "from": "Roland Tate", "subject": "The Osgood contract", "body": "Margaret, please sign the Osgood contract for both of us. I will be away until the end of the month.\n\nRoland"},
+    {"at": "10-13 17:30", "from": "Colette Barnes", "subject": "Your lamp", "body": "I have been switching your lamp off at 6 when I leave. Please tell me if you would rather I left it on.\n\nColette"},
+    {"at": "10-16 16:10", "from": "Travel desk", "subject": "Your ticket", "body": "Your seat to Boston is booked for Sunday at 10:15, by the window. You can collect the ticket at the station.\n\nTravel desk"},
+    {"box": "Sent", "at": "10-14 16:31", "to": "Colette Barnes", "subject": "Re: Mr. Tate", "body": "Thank you. Please ask him about the auditors too.\n\nMargaret"},
+    {"box": "Drafts", "at": "10-16 17:20", "to": "Roland Tate", "subject": "The auditors", "body": "Roland,\n\nThe auditors are coming on the 14th and they want to see both of us. Can you"}
   ],
   "whitlock": [
-    {"at": "10-07 12:05", "from": "Lucia Ferrante", "subject": "Lunch?", "body": "Sandwich place or the kitchen? The kitchen has a table set already.\n\nLucia"},
-    {"at": "10-15 10:30", "from": "Copy Room", "subject": "Your copies", "body": "Your 300 copies are ready. The original was blank. We hope that's right.\n\nCopy Room"}
+    {"at": "10-07 12:05", "from": "Lucia Ferrante", "subject": "Lunch?", "body": "Would you like to get sandwiches at 12:30, or eat in the kitchen?\n\nLucia"},
+    {"at": "10-15 10:30", "from": "Copy Room", "subject": "Your copies", "body": "Your 300 copies are ready. Page 4 is faint on the original. Please check it before you send them out.\n\nCopy Room"}
   ],
   "marsh": [
-    {"at": "10-07 07:45", "from": "Ruth Carmody", "subject": "Go home", "body": "Theo, the Brandt account can wait. You sent me mail at 4 AM, 4:07 AM and 4:14 AM. All it said was \"done\".\n\nRuth"},
-    {"at": "10-12 14:20", "from": "Priya Raman", "subject": "Your mug", "body": "Your mug is on my desk again. I'm not taking it, I promise.\n\nPriya"}
+    {"at": "10-07 07:45", "from": "Ruth Carmody", "subject": "Brandt account", "body": "Theo, the Brandt account can wait until Thursday. Please don't stay late for it.\n\nRuth"},
+    {"at": "10-12 14:20", "from": "Priya Raman", "subject": "Your mug", "body": "Your mug was on my desk again. I've put it back on yours.\n\nPriya"}
   ],
   "raman": [
-    {"at": "10-12 14:35", "from": "Theo Marsh", "subject": "Re: Your mug", "body": "That's not my mug. Mine's here. Nice mug though.\n\nTheo"},
-    {"at": "10-14 09:05", "from": "Library", "subject": "Overdue", "body": "\"Tall Buildings and How to Leave Them\" was due on October 1. You may renew it as often as you like.\n\nThe library"}
+    {"at": "10-12 14:35", "from": "Theo Marsh", "subject": "Re: Your mug", "body": "Thanks, but that one isn't mine. Mine is blue. Maybe it's Walt's.\n\nTheo"},
+    {"at": "10-14 09:05", "from": "Library", "subject": "Overdue", "body": "\"A History of Tall Buildings\" was due on October 1. You may renew it once by phone.\n\nThe library"}
   ],
   "pell": [
-    {"at": "10-06 09:40", "from": "June Okada", "subject": "Crossword", "body": "14 across is \"elevator\". 14 down is also \"elevator\". Who makes these?\n\nJune"},
-    {"at": "10-13 13:00", "from": "Office Supply", "subject": "Adding machine paper", "body": "Thank you for your order of adding machine paper. This is your ninth roll this month.\n\nOffice Supply"}
+    {"at": "10-06 09:40", "from": "June Okada", "subject": "Crossword", "body": "Did you get 14 across? It has eight letters and starts with E.\n\nJune"},
+    {"at": "10-13 13:00", "from": "Office Supply", "subject": "Adding machine paper", "body": "Thank you for your order of adding machine paper, 6 rolls. It will arrive on Thursday.\n\nOffice Supply"}
   ],
   "ferrante": [
-    {"at": "10-07 12:09", "from": "Dana Whitlock", "subject": "Re: Lunch?", "body": "Kitchen! Who set the table?\n\nDana"},
-    {"at": "10-15 17:05", "from": "Mom", "subject": "Your window", "body": "I drove past and waved. You waved back! Which floor are you on again?\n\nMom"},
-    {"box": "Sent", "at": "10-15 17:40", "to": "Mom", "subject": "Re: Your window", "body": "Aw. I'm on the park side, Mom. You can't see me from the street.\n\nLucia"}
+    {"at": "10-07 12:09", "from": "Dana Whitlock", "subject": "Re: Lunch?", "body": "The kitchen is fine. I have leftovers.\n\nDana"},
+    {"at": "10-15 17:05", "from": "Mom", "subject": "Sunday", "body": "Dinner is at 5 on Sunday. Your brother is coming with the children. Can you bring dessert?\n\nMom"},
+    {"box": "Sent", "at": "10-15 17:40", "to": "Mom", "subject": "Re: Sunday", "body": "Yes, I'll bring a pie. I'll take the 3:40 train.\n\nLucia"}
   ],
   "hennessy": [
-    {"at": "10-05 08:20", "from": "Building Services", "subject": "Bicycle", "body": "Your bicycle is in the service hall. Please keep it in the rack outside.\n\nSkyrise Building Services"},
-    {"at": "10-05 11:00", "from": "Building Services", "subject": "Re: Bicycle", "body": "Understood that you do not own a bicycle. It has been put in the rack for you.\n\nSkyrise Building Services"}
+    {"at": "10-05 08:20", "from": "Building Services", "subject": "Bicycle", "body": "There is a bicycle in the service hall with your desk number on it. Please keep it in the rack outside.\n\nSkyrise Building Services"},
+    {"at": "10-05 11:00", "from": "Building Services", "subject": "Re: Bicycle", "body": "Thank you for telling us that it isn't yours. We will put up a notice.\n\nSkyrise Building Services"}
   ],
   "okada": [
-    {"at": "10-06 09:52", "from": "Gordon Pell", "subject": "Re: Crossword", "body": "Have you looked at 31 across?\n\nGordon"},
-    {"at": "10-14 18:30", "from": "Desk Plants Weekly", "subject": "Your fern is thriving", "body": "A fern that leans away from the window is not unwell. It is only looking at something else.\n\nDesk Plants Weekly"}
+    {"at": "10-06 09:52", "from": "Gordon Pell", "subject": "Re: Crossword", "body": "I think it's \"elevator\".\n\nGordon"},
+    {"at": "10-14 18:30", "from": "Desk Plants Weekly", "subject": "Caring for ferns", "body": "Ferns need damp soil and no direct sun. Mist the leaves twice a week in winter, when the heating is on.\n\nDesk Plants Weekly"}
   ],
   "sayers": [
-    {"at": "10-08 16:15", "from": "Ruth Carmody", "subject": "Your desk", "body": "Martin, you can put things on your desk, you know. It's been a year.\n\nRuth"},
-    {"at": "10-13 10:10", "from": "Walt Hennessy", "subject": "Bicycle", "body": "Do you want a bicycle?\n\nWalt"}
+    {"at": "10-08 16:15", "from": "Ruth Carmody", "subject": "Your review", "body": "Martin, your review is on Tuesday at 2 in my office. Please bring the September sheets.\n\nRuth"},
+    {"at": "10-13 10:10", "from": "Walt Hennessy", "subject": "Bicycle", "body": "Somebody has left a bicycle here with desk 6 on the tag, and it isn't mine. Is it yours?\n\nWalt"}
   ],
   "lindqvist": [
-    {"at": "10-13 15:20", "from": "Skyrise Storage", "subject": "Your boxes", "body": "Tonight's 12 boxes have arrived safely. We are full, but we'll manage.\n\nSkyrise Storage"},
-    {"at": "10-14 08:45", "from": "Omar Haddad", "subject": "Radio", "body": "Is that your radio? It's very quiet, I like it. Same song though.\n\nOmar"}
+    {"at": "10-13 15:20", "from": "Skyrise Storage", "subject": "Your boxes", "body": "Your 12 boxes have arrived. They are in bay 4. Please send us the list of contents.\n\nSkyrise Storage"},
+    {"at": "10-14 08:45", "from": "Omar Haddad", "subject": "Radio", "body": "Is that your radio? Could you turn it down a little in the mornings?\n\nOmar"}
   ],
   "haddad": [
-    {"at": "10-14 08:50", "from": "Bea Lindqvist", "subject": "Re: Radio", "body": "I thought it was yours.\n\nBea"},
-    {"at": "10-16 11:30", "from": "Rosa Delgado", "subject": "Poker night", "body": "Seven of us on Thursday, so bring chips. The eighth chair is just for coats.\n\nRosa"}
+    {"at": "10-14 08:50", "from": "Bea Lindqvist", "subject": "Re: Radio", "body": "It isn't mine. I think it's in Planning.\n\nBea"},
+    {"at": "10-16 11:30", "from": "Rosa Delgado", "subject": "Poker night", "body": "There are seven of us on Thursday. We start at 7 in the meeting room. Please bring chips.\n\nRosa"}
   ],
   "doyle": [
-    {"at": "09-30 15:30", "from": "Kit Moreau", "subject": "Re: Handwriting", "body": "It does look like yours. Even the little line through the sevens. Maybe an aunt?\n\nKit"},
-    {"at": "10-13 09:00", "from": "Records Office", "subject": "Folder 1962-F", "body": "You asked for folder 1962-F. It is signed out to F. Doyle. Please ask her to return it.\n\nRecords Office"}
+    {"at": "09-30 15:30", "from": "Kit Moreau", "subject": "Re: 1962 folders", "body": "I have three of the 1962 folders here. I'll bring them over this afternoon.\n\nKit"},
+    {"at": "10-13 09:00", "from": "Records Office", "subject": "Folder 1962-F", "body": "You asked for folder 1962-F. It was signed out to F. Doyle on May 2. Please check your shelves.\n\nRecords Office"}
   ],
   "moreau": [
-    {"at": "10-02 12:00", "from": "Winnie Cho", "subject": "Paper airplanes", "body": "One of yours landed on my desk. Very nice folding. It says \"not yet\" on the wing?\n\nWinnie"},
-    {"at": "10-15 13:30", "from": "Neil Abara", "subject": "Stairs", "body": "Tried the stairs for my health. Is it normal to pass the same fire extinguisher four times?\n\nNeil"}
+    {"at": "10-02 12:00", "from": "Winnie Cho", "subject": "Paper airplanes", "body": "One of your paper airplanes landed on my desk during a call. Please keep them on your side.\n\nWinnie"},
+    {"at": "10-15 13:30", "from": "Neil Abara", "subject": "Stairs", "body": "I walked up from 12 today. It took nine minutes. Do you want to try it on Friday?\n\nNeil"}
   ],
   "voss": [
-    {"at": "10-05 13:10", "from": "Records", "subject": "Happy retirement, Stanley!", "body": "Forty-one years! We'll miss you. Don't be a stranger.\n\nEverybody in Records"},
-    {"at": "10-12 09:10", "from": "Alan Pryce", "subject": "Re: Morning", "body": "Good to see you, Stanley. Did we not give you a clock?\n\nAlan"},
-    {"box": "Sent", "at": "10-12 09:14", "to": "Alan Pryce", "subject": "Re: Re: Morning", "body": "You did. It's a very good clock. It gets me here every day.\n\nStanley"}
+    {"at": "10-05 13:10", "from": "Records", "subject": "Your retirement", "body": "Thank you for forty-one years, Stanley. Lunch is at 12:30 in the kitchen, and there will be cake.\n\nEverybody in Records"},
+    {"at": "10-12 09:10", "from": "Alan Pryce", "subject": "Re: Monday", "body": "That would be a great help. Bea will be in from 9.\n\nAlan"},
+    {"box": "Sent", "at": "10-12 09:14", "to": "Alan Pryce", "subject": "Re: Re: Monday", "body": "Good. I'll get the 8:10 train.\n\nStanley"}
   ],
   "delgado": [
-    {"at": "10-16 11:42", "from": "Neil Abara", "subject": "Re: Poker night", "body": "I'm in. Who won last time? I remember losing, but not to whom.\n\nNeil"},
-    {"at": "10-09 14:00", "from": "Lost and Found", "subject": "Coat", "body": "A coat has been handed in with your name in it. It is a child's size.\n\nLost and Found"}
+    {"at": "10-16 11:42", "from": "Neil Abara", "subject": "Re: Poker night", "body": "I'll come. I can bring two more chairs from Records.\n\nNeil"},
+    {"at": "10-09 14:00", "from": "Lost and Found", "subject": "Coat", "body": "A coat with your name in it has been handed in. You can collect it at the front desk until 6.\n\nLost and Found"}
   ],
   "abara": [
-    {"at": "10-15 13:45", "from": "Kit Moreau", "subject": "Re: Stairs", "body": "Which stairs?\n\nKit"},
-    {"at": "10-12 07:50", "from": "Gym on 9", "subject": "Your visits", "body": "Well done! You came in 14 times last week.\n\nGym on 9"},
-    {"box": "Sent", "at": "10-12 08:30", "to": "Gym on 9", "subject": "Re: Your visits", "body": "I'm not a member, but thank you.\n\nNeil"}
+    {"at": "10-15 13:45", "from": "Kit Moreau", "subject": "Re: Stairs", "body": "Friday is fine. Let's start at 12.\n\nKit"},
+    {"at": "10-12 07:50", "from": "Athletic Club", "subject": "Your membership", "body": "Your trial membership ends on October 31. Please see us at reception to renew it.\n\nAthletic Club, Level 18"},
+    {"box": "Sent", "at": "10-12 08:30", "to": "Athletic Club", "subject": "Re: Your membership", "body": "I'd like to renew for six months, please.\n\nNeil"}
   ],
   "cho": [
-    {"at": "10-06 11:40", "from": "Office Supply", "subject": "Re: Paper order", "body": "Our records show four orders of four, then one of 24, all signed W. Cho in the same pen.\n\nOffice Supply"},
-    {"at": "10-14 15:00", "from": "Frances Doyle", "subject": "Pen", "body": "Can I borrow your pen? The nice one.\n\nFrances"}
+    {"at": "10-06 11:40", "from": "Office Supply", "subject": "Re: Paper order", "body": "The order we received says 40 reams. We will collect the extra 36 on Friday.\n\nOffice Supply"},
+    {"at": "10-14 15:00", "from": "Frances Doyle", "subject": "Labels", "body": "Do you have any more of the white labels? I need about 60 for the 1962 folders.\n\nFrances"}
   ],
   "jessup": [
-    {"at": "10-01 17:30", "from": "Peter Lund", "subject": "Notes from today", "body": "Could you send me your notes from the meeting? Mine are just a drawing of a chair.\n\nPeter"},
-    {"at": "10-13 12:12", "from": "Anita Bose", "subject": "Your calendar", "body": "Your calendar says \"wait\" from 2 to 4 every day. Can I book over it?\n\nAnita"},
-    {"box": "Sent", "at": "10-01 17:41", "to": "Peter Lund", "subject": "Re: Notes from today", "body": "Mine too. Yours has the armrests.\n\nCarl"}
+    {"at": "10-01 17:30", "from": "Peter Lund", "subject": "Notes from today", "body": "Could you send me your notes from the meeting? I missed the part about the lease.\n\nPeter"},
+    {"at": "10-13 12:12", "from": "Anita Bose", "subject": "Your calendar", "body": "Your calendar is blocked from 2 to 4 every day this week. Can I have half an hour on Wednesday?\n\nAnita"},
+    {"box": "Sent", "at": "10-01 17:41", "to": "Peter Lund", "subject": "Re: Notes from today", "body": "They're in the planning folder. The lease is on page 2.\n\nCarl"}
   ],
   "bose": [
-    {"at": "10-13 12:20", "from": "Carl Jessup", "subject": "Re: Your calendar", "body": "Better not.\n\nCarl"},
-    {"at": "10-15 14:10", "from": "Gwen Tilly", "subject": "Re: Chairs", "body": "25 again. I've put a sticker on mine.\n\nGwen"}
+    {"at": "10-13 12:20", "from": "Carl Jessup", "subject": "Re: Your calendar", "body": "Wednesday at 3 is fine.\n\nCarl"},
+    {"at": "10-15 14:10", "from": "Gwen Tilly", "subject": "Re: Chairs", "body": "I found it. It was in the copy room.\n\nGwen"}
   ],
   "lund": [
-    {"at": "10-01 16:58", "from": "Meeting Rooms", "subject": "Thank you", "body": "Thank you for using the meeting room. 9 people attended. The room was booked by: you.\n\nMeeting Rooms"},
-    {"at": "10-14 09:30", "from": "Hector Ruiz", "subject": "Clock", "body": "The clock over your desk is right now. I didn't fix it. I just waited.\n\nHector"}
+    {"at": "10-01 16:58", "from": "Meeting Rooms", "subject": "Your booking", "body": "The meeting room is booked for you on Thursday at 3, for 9 people. Please leave it as you found it.\n\nMeeting Rooms"},
+    {"at": "10-14 09:30", "from": "Hector Ruiz", "subject": "Clock", "body": "The clock over your desk was slow, so I set it and changed the battery.\n\nHector"}
   ],
   "tilly": [
-    {"at": "10-15 14:22", "from": "Anita Bose", "subject": "Re: Re: Chairs", "body": "There's a sticker on mine too. Same sticker.\n\nAnita"},
-    {"at": "10-09 10:00", "from": "Night Cleaning", "subject": "Your note", "body": "We got your note. We don't move the chairs. We thought you did.\n\nNight Cleaning"}
+    {"at": "10-15 14:22", "from": "Anita Bose", "subject": "Re: Re: Chairs", "body": "Good. The cleaners will have moved it.\n\nAnita"},
+    {"at": "10-09 10:00", "from": "Night Cleaning", "subject": "Your note", "body": "Thank you for your note. We will leave the chairs at the desks after vacuuming.\n\nNight Cleaning"}
   ],
   "ruiz": [
-    {"at": "10-08 11:05", "from": "Vivian Stroud", "subject": "Staircase", "body": "Before you ask: no, you can't go and knock on the wall behind the kitchen.\n\nVivian"},
-    {"at": "10-08 16:44", "from": "Maud Ellery", "subject": "Kitchen", "body": "Did you just knock? I'm in the kitchen. I knocked back.\n\nMaud"},
-    {"box": "Sent", "at": "10-08 16:50", "to": "Maud Ellery", "subject": "Re: Kitchen", "body": "I've been at my desk since lunch.\n\nHector"}
+    {"at": "10-08 11:05", "from": "Vivian Stroud", "subject": "Staircase", "body": "The staircase on the old plans is only a drawing. There is a pipe shaft behind that wall, so please leave it out of the layout.\n\nVivian"},
+    {"at": "10-08 16:44", "from": "Maud Ellery", "subject": "Pipes", "body": "Is the noise in the kitchen wall anything to do with your survey? It has been knocking since lunch.\n\nMaud"},
+    {"box": "Sent", "at": "10-08 16:50", "to": "Maud Ellery", "subject": "Re: Pipes", "body": "No, I've been at my desk. It's probably the heating. I'll tell Building Services.\n\nHector"}
   ],
   "ellery": [
-    {"at": "10-08 16:50", "from": "Hector Ruiz", "subject": "Re: Kitchen", "body": "I've been at my desk since lunch.\n\nHector"},
-    {"at": "10-16 09:15", "from": "Eye Clinic", "subject": "Your appointment", "body": "Your eyes are excellent. If you go on seeing it, sit somewhere else for a week.\n\nEye Clinic"}
+    {"at": "10-08 16:50", "from": "Hector Ruiz", "subject": "Re: Pipes", "body": "No, I've been at my desk. It's probably the heating. I'll tell Building Services.\n\nHector"},
+    {"at": "10-16 09:15", "from": "Eye Clinic", "subject": "Your appointment", "body": "Your new glasses are ready. We are open until 6 on weekdays.\n\nEye Clinic"}
   ],
   "kowalski": [
-    {"at": "10-14 11:30", "from": "Vivian Stroud", "subject": "Re: Desk 24", "body": "Of course. Just be polite, and don't wait for an answer.\n\nVivian"},
-    {"at": "10-14 11:52", "from": "Desk 24", "subject": "Re: Radio", "body": "Sorry!"}
+    {"at": "10-14 11:30", "from": "Vivian Stroud", "subject": "Re: Radio", "body": "Yes, of course. Just send a message.\n\nVivian"},
+    {"at": "10-14 11:52", "from": "Desk 24", "subject": "Re: Radio", "body": "Sorry! It's off now."}
   ],
   "desk_24": [
-    {"at": "09-14 09:00", "from": "Colette Barnes", "subject": "Welcome!", "body": "Welcome to Halvorsen Tate! Your badge is at reception whenever you're ready.\n\nColette"},
-    {"at": "09-28 09:00", "from": "Colette Barnes", "subject": "Your badge", "body": "Your badge is still at reception. No rush!\n\nColette"},
-    {"at": "10-14 11:35", "from": "Sam Kowalski", "subject": "Radio", "body": "Hi! Would you mind turning the radio down just a little? Lovely song.\n\nSam"},
-    {"at": "10-16 17:30", "from": "Colette Barnes", "subject": "Last one out", "body": "You're the last one here, so would you get the lights?\n\nColette"},
-    {"box": "Sent", "at": "10-14 11:52", "to": "Sam Kowalski", "subject": "Re: Radio", "body": "Sorry!"}
+    {"at": "09-14 09:00", "from": "Colette Barnes", "subject": "Welcome", "body": "Welcome to Halvorsen Tate. Your badge is at reception. Please collect it when you arrive.\n\nColette"},
+    {"at": "09-28 09:00", "from": "Colette Barnes", "subject": "Your badge", "body": "Your badge is still at reception. We are open from 8:30 to 5:30.\n\nColette"},
+    {"at": "10-14 11:35", "from": "Sam Kowalski", "subject": "Radio", "body": "Hi! Would you mind turning the radio down a little? Thank you.\n\nSam"},
+    {"at": "10-16 17:30", "from": "Colette Barnes", "subject": "Closing up", "body": "Please switch off the coffee machine if you are the last to leave.\n\nColette"},
+    {"box": "Sent", "at": "10-14 11:52", "to": "Sam Kowalski", "subject": "Re: Radio", "body": "Sorry! It's off now."}
   ],
   "away": [
-    "I am out of the office. If it's urgent, please call reception and let it ring.",
+    "I am out of the office. If it's urgent, please call reception.",
     "Thank you for your message. I'm away from my desk until Monday.",
-    "I'm out of the office today and will answer when I'm back.\n\nIf you can see me at my desk, please send this again.",
-    "I'm on vacation until the 19th with no phone. The weather is lovely. It's always about this time of evening.",
-    "This mailbox is looked after by a colleague while I'm away. They're away too.",
-    "I've stepped out for a minute.\n\nThis message was set 9 weeks ago.",
-    "I'm in a meeting. It should be over soon."
+    "I'm out of the office today and will answer when I'm back tomorrow.",
+    "I'm on vacation until the 19th. Please write to reception if it can't wait.",
+    "I'm away this week. A colleague is looking after my mail and will answer you.",
+    "I'm at lunch until 1:30.",
+    "I'm in a meeting until 4 and will answer after that."
   ]
 }

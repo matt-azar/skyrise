@@ -2,17 +2,17 @@ extends Prop
 ## A coin telescope at the window. A token from the dish buys ninety seconds.
 ##
 ## The plates of the penthouse's Field Guide to Lit Windows are across the
-## street. A card on the stand says where. The fifth has no bearing, because it
-## only appears once the other four have been seen.
+## street. A card on the stand says where. The fifth only appears once the other
+## four have been seen.
 
 const SECONDS := 90.0
 const EYES := Vector3(0, 1.42, 0.2)
 const SAYS: Dictionary[String, String] = {
-	"reader": "The Reader. One lamp, low, to the left.",
-	"supper": "The Supper. Two chairs, one table. One person.",
-	"party": "The Party. It has been going since 1931.",
-	"left_on": "The Left-On. Nobody home. Count it, but only once.",
-	"watcher": "The Watcher. It turns when you turn.",
+	"reader": "The Reader.",
+	"supper": "The Supper.",
+	"party": "The Party.",
+	"left_on": "The Left-On.",
+	"watcher": "The Watcher.",
 }
 
 ## How far it turns each way, in degrees.
@@ -30,7 +30,6 @@ var _aim := Vector2(0, 3)
 var _zoom := 1
 var _windows: Dictionary[String, LitWindow] = {}
 var _looking_at := ""
-var _reading := 0.0
 var _readout: Label
 
 
@@ -116,12 +115,8 @@ func _begin() -> void:
 	_mask.hide()
 	_shutter.modulate.a = 1.0
 	_looking_at = ""
-	_reading = 0.0
-	_windows["reader"].light(true)
 	for plate: String in _windows:
 		_windows[plate].visible = plate != "watcher" or others_seen()
-	if has_seen("watcher"):
-		_windows["supper"].seat_the_second()
 	_show_aim()
 	set_process(true)
 	await get_tree().create_timer(0.4, false).timeout
@@ -155,9 +150,8 @@ func _process(delta: float) -> void:
 		return
 	_station.field_of_view = lerpf(_station.field_of_view, [30.0, 14.0, 6.0][_zoom], 1.0 - exp(-9.0 * delta))
 	_turn(Vector2(-_station.stick().x, -_station.stick().y) * delta * _station.field_of_view * 1.1)
-	_windows["watcher"].mirror(_aim - bearing("watcher"))
 	if left > 0.0:
-		_notice(delta)
+		_notice()
 
 
 func has_seen(plate: String) -> bool:
@@ -176,7 +170,7 @@ func bearing(plate: String) -> Vector2:
 
 
 ## Says what is in the window being looked at, once it is close enough to tell.
-func _notice(delta: float) -> void:
+func _notice() -> void:
 	var now := ""
 	for plate: String in _windows:
 		if _zoom > 0 and _windows[plate].visible and _aim.distance_to(bearing(plate)) < [0.0, 2.2, 1.6][_zoom]:
@@ -185,24 +179,11 @@ func _notice(delta: float) -> void:
 		_looking_at = now
 		if now != "":
 			_find(now)
-	if now == "reader" and _reading < 7.0:
-		_reading += delta
-		if _reading >= 7.0:
-			_windows["reader"].light(false)
-			Captions.say(self, "The lamp went off in the middle of a chapter. Do not take it personally.", 6.0)
 
 
 func _find(plate: String) -> void:
-	var again := has_seen(plate)
-	var says := SAYS[plate]
-	if plate == "supper" and has_seen("watcher"):
-		says = "The Supper. The second person came."
-	elif plate == "left_on" and again:
-		says = "The Left-On. You have already counted that one."
-	elif plate == "reader" and _reading >= 7.0:
-		return
-	Captions.say(self, says, 6.0)
-	if again:
+	Captions.say(self, SAYS[plate], 4.0)
+	if has_seen(plate):
 		return
 	Facts.put("lit_window:" + plate, true, ["lit_window"])
 	sound("mezzanine/coin", EYES, -20.0, 1.7)
@@ -210,9 +191,6 @@ func _find(plate: String) -> void:
 		Facts.put("mezzanine.seen_through_telescope")
 	elif others_seen():
 		_windows["watcher"].show()
-		await get_tree().create_timer(6.0, false).timeout
-		if _station.in_use():
-			Captions.say(self, "That was four. A dark window, further right, has something long and thin in it.", 7.0)
 
 
 func _turn(by: Vector2) -> void:

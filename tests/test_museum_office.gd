@@ -9,12 +9,12 @@ func test_museum_office_catalogue_finds_cards() -> void:
 	for word: String in ["gorilla", "safe"]:
 		check(cards.look_up(word), "no card for " + word)
 	check(not cards.look_up("zzz"), "a card for nonsense")
-	check(cards.look_up("visitor, level"), "the newest card is missing")
-	equal(cards.current().get("place", ""), "", "where the visitor is")
+	check(cards.look_up("coin, one cent"), "the newest card is missing")
+	equal(cards.current().get("place", ""), "Collections, tray", "where the coin is")
 	var kept := cards.capture()
 	cards.pull_drawer(1)
 	cards.restore(kept)
-	check(String(cards.current().title).begins_with("VISITOR"), "the open card was not kept")
+	check(String(cards.current().title).begins_with("COIN"), "the open card was not kept")
 
 
 func test_museum_office_shelves_never_close_on_anyone() -> void:

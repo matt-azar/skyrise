@@ -1,8 +1,8 @@
 extends HauntedSleep
-## A suitcase already packed for the player. The tag has their name on it.
+## A packed suitcase, left in the guest room.
 
 const SIZE := Vector3(0.62, 0.17, 0.4)
-const SHIRT: Array[String] = ["Your size. Your buttons. You own this one already.", "It has been ironed. You have never ironed it."]
+const SHIRT: Array[String] = ["A white shirt, newly ironed. Size 15½."]
 
 var _looks := 0
 
@@ -48,7 +48,7 @@ func _ready() -> void:
 		handle("Read the ticket", Vector3(0.2, 0.08, 0.14), Vector3(0.12, 0.07, -0.06), func(player: Player) -> void: read(player, "ticket", Vector3(0.12, 0.07, -0.06))),
 	]
 	handle("Read the tag", Vector3(0.24, 0.1, 0.08), Vector3(0, 0.06, SIZE.z / 2.0 + 0.04), func(_player: Player) -> void:
-		Captions.say(self, "Your name. It is spelled right, which almost never happens."))
+		Captions.say(self, "The tag reads: Hold for collection."))
 	var tag := box(Vector3(0.085, 0.05, 0.002), Vector3(0.1, 0.04, SIZE.z / 2.0 + 0.012), "#e0d0a4 r0.9")
 	tag.rotation.z = -0.15
 	var lid := Moving.new()

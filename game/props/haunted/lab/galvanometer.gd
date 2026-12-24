@@ -1,8 +1,8 @@
 class_name HauntedGalvanometer
 extends Prop
-## Two brass grips and a needle that says what is holding them.
+## Two brass grips and a needle that measures whoever holds them.
 
-const READINGS: Array[String] = ["GONE", "COLD", "TEPID", "MORTAL", "LIVELY"]
+const READINGS: Array[String] = ["NIL", "FAINT", "LOW", "FAIR", "STRONG"]
 
 var _needle: Node3D
 var _tween: Tween
@@ -24,18 +24,14 @@ func _hold(_by: Player) -> void:
 	var spirit := HauntedLantern.shining_on(self, global_position) > 0.0
 	var machine := HauntedLab.machine(self)
 	var goal := 3
-	var said := "Mortal. It seems surprised."
 	if spirit:
 		goal = 0
-		said = "The needle looks at the lantern, and lies down."
 	elif machine != null and machine.done:
 		goal = 4
-		said = "Lively. So is something else in the room."
 	elif machine != null and machine.ghost.is_here():
 		goal = 1
-		said = "Cold. A second pair of hands is on the grips."
 	sound("haunted_lab_spark", Vector3(0, 0.1, 0.1), -20.0, 1.5)
-	Captions.say(self, said)
+	Captions.say(self, "The needle points to %s." % READINGS[goal].to_lower())
 	if _tween != null:
 		_tween.kill()
 	_tween = create_tween()

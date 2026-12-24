@@ -14,7 +14,7 @@ func _ready() -> void:
 	made.box(Vector3(0.05, 0.34, 0.01), Vector3(0, -0.04, 0.083), "#0c0c0b r0.9")
 	made.text("AUTOMATIC", 0.06, Vector3(0, 0.26, 0.083), "#e0bf74 r0.5", "deco")
 	made.text("START", 0.06, Vector3(0, 0.19, 0.083), "#e0bf74 r0.5", "deco")
-	made.text("FOR THE NIGHT MAN", 0.026, Vector3(0, -0.28, 0.083), "#e0bf74 r0.5", "sign")
+	made.text("SETS 1 AND 2", 0.026, Vector3(0, -0.28, 0.083), "#e0bf74 r0.5", "sign")
 	part(made.build(), Vector3.ZERO)
 	_lever = pivot(Vector3(0, -0.04, 0.05))
 	cylinder(0.014, 0.24, Vector3(0, 0, 0.13), PlantKit.STEEL, _lever).rotation.x = PI / 2.0
@@ -32,8 +32,8 @@ func _show(on: bool) -> void:
 func _on_used(_player: Player) -> void:
 	sound("plant_knife", Vector3.ZERO, -8.0, 1.3)
 	if _works.basement.power():
-		Captions.say(self, "It clicks. There is nothing left to start.")
+		Captions.say(self, "Both sets are already running.")
 	elif not _works.busy:
 		create_tween().tween_property(_lever, "rotation:x", 0.55, 0.35)
-		Captions.say(self, "Somewhere below, a valve opens by itself.")
+		Captions.say(self, "The sets are starting.")
 		_works.start_by_itself()

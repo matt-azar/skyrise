@@ -16,13 +16,6 @@
   },
   "outside": [["outside_1a", "outside_1b"], ["outside_2a"], ["outside_3a", "outside_3b"]],
   "wrong": "outside_wrong",
-  "rings": [["caller_cancel_a", "caller_cancel_b"], [], ["caller_late_a", "caller_late_b"], ["ivy_ring"], ["caller_gene_a", "caller_gene_b"], []],
-  "menu": { "1": ["services_hot", "services_hot"], "2": ["services_cold", "services_cold"], "3": ["services_door1", "services_door2"], "other": ["services_other", "services_other"] },
-  "deeds": {
-    "board": ["switchboard"], "tapes": ["answering", "dictaphone"], "radio": ["boombox", "radio", "music"],
-    "type": ["typewriter", "typed", "typing"], "copy": ["copier", "copied", "duplex", "photocop"],
-    "coffee": ["coffee"], "tube": ["tube"], "golf": ["putt", "golf", "safe", "brandt"],
-    "computer": ["computer", "terminal", "tessera", "keypunch", "mainframe"],
-    "files": ["archive", "microfi", "lumascan", "file", "drawer", "records", "request"]
-  }
+  "rings": [["caller_cancel_a", "caller_cancel_b"], ["caller_late_a", "caller_late_b"], ["caller_gene_a", "caller_gene_b"]],
+  "menu": { "1": ["services_hot", "services_hot"], "2": ["services_cold", "services_cold"], "3": ["services_door1", "services_door2"], "other": ["services_other", "services_other"] }
 }

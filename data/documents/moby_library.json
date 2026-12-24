@@ -19,16 +19,16 @@
      "line": true
     },
     {
-     "text": "Books must be returned before the ship sinks."
+     "text": "Books are lent for one watch. Sign the borrower’s card."
     },
     {
      "text": "The bar across each shelf is for weather. Lift it, and put it back."
     },
     {
-     "text": "Oil is for lamps. Butter is for bread. Neither is for pages."
+     "text": "Please wash your hands of oil before you handle the books."
     },
     {
-     "text": "Whales will be found in the order in which they were understood."
+     "text": "The books on whales are shelved by date."
     },
     {
      "gap": 10
@@ -64,7 +64,7 @@
      "gap": 8
     },
     {
-     "small": "Sworn before me, and I believed it."
+     "small": "From “Moby-Dick,” chapter 45."
     }
    ]
   ]
@@ -93,7 +93,7 @@
      "gap": 8
     },
     {
-     "small": "Sworn before me, and I believed it."
+     "small": "From “Moby-Dick,” chapter 45."
     }
    ]
   ]
@@ -122,7 +122,7 @@
      "gap": 8
     },
     {
-     "small": "Sworn before me, and I believed it."
+     "small": "From “Moby-Dick,” chapter 45."
     }
    ]
   ]
@@ -165,7 +165,7 @@
      "gap": 10
     },
     {
-     "hand": "Subs. are overdue from all five.",
+     "hand": "Dues for 1851 have not been received.",
      "points": 44
     }
    ]
@@ -193,7 +193,7 @@
      "points": 32
     },
     {
-     "hand": "I keep it by the door. It is good for perspective.",
+     "hand": "Given to the library by Captain Peleg.",
      "points": 42
     }
    ]
@@ -213,7 +213,7 @@
      "points": 36
     },
     {
-     "text": "It may be wound. It will think better of it.",
+     "text": "It may be wound, but it does not run for long. The mainspring is worn.",
      "points": 36
     }
    ]
@@ -230,13 +230,13 @@
   "pages": [
    [
     {
-     "hand": "Whales I have found in books: 4,306."
+     "hand": "Whales found in books so far: 4,306."
     },
     {
-     "hand": "Whales I have found: 0."
+     "hand": "Still to read: Scoresby, volume two, and the two boxes from New Bedford."
     },
     {
-     "hand": "Asked the mate if I might go up to the masthead. He said, what for? I said, for reference."
+     "hand": "I have asked the mate if I may go up to the masthead on a clear day."
     }
    ]
   ]
@@ -254,13 +254,13 @@
      "text": "Sir,"
     },
     {
-     "text": "I have read your book. I am in it for two pages, at the front, where nobody will look."
+     "text": "I have read your book. The first pages are about me."
     },
     {
      "text": "You call me a poor devil, and a grub-worm. You also say that you sometimes love to sit with me, and feel poor-devilish too."
     },
     {
-     "text": "I have kept a second glass here since. It is quite clean."
+     "text": "If you are ever aboard, there is a bottle of pale sherry in this library, and two glasses."
     },
     {
      "gap": 10
@@ -282,10 +282,10 @@
   "pages": [
    [
     {
-     "hand": "Do not look for the white one. It has no number, so I can’t have lost it."
+     "hand": "One volume has no title and no number. It is not in the catalog."
     },
     {
-     "hand": "It is never where I find it."
+     "hand": "Please leave it on the desk if you find it, so that I can enter it."
     }
    ]
   ]
@@ -301,10 +301,10 @@
   "pages": [
    [
     {
-     "hand": "Extracts, 80. I was told to find everything ever said about the whale."
+     "hand": "Extracts, 80. Every mention of the whale I have found, from Genesis on."
     },
     {
-     "hand": "Began with Genesis. It seemed quickest."
+     "hand": "File new ones at the back until I have numbered them."
     }
    ]
   ]
@@ -320,10 +320,10 @@
   "pages": [
    [
     {
-     "hand": "Shelved to the letter W and lay down."
+     "hand": "Shelved as far as the letter W today."
     },
     {
-     "hand": "When she rolls to leeward I read the backs of the Folios. When she rolls to windward, the Octavos. In a calm I sleep."
+     "hand": "The hammock is mine from eight bells to four. Others may use it at any other time."
     }
    ]
   ]
@@ -344,7 +344,7 @@
      "points": 44
     },
     {
-     "text": "Ivy, ship’s boy"
+     "text": "Stubb, second mate"
     },
     {
      "line": true
@@ -352,23 +352,23 @@
     {
      "columns": [
       [
-       "Atlas of the Pacific",
+       "Celebrated Knots",
        "returned"
       ],
       [
-       "Same, again",
+       "The Cook’s Companion",
        "returned"
       ],
       [
-       "Knots, and How to Leave Them",
+       "Bowditch, Navigator",
        "returned"
       ],
       [
-       "The lower half of the ladder",
+       "On Dreams",
        "returned"
       ],
       [
-       "Something white, no title",
+       "Lives of the Coopers",
        "out"
       ]
      ]
@@ -377,7 +377,7 @@
      "line": true
     },
     {
-     "hand": "She said it followed her up. I have written it down as a loan.",
+     "hand": "He was reminded on Sunday.",
      "points": 44
     }
    ]
@@ -398,11 +398,11 @@
      "center": true
     },
     {
-     "text": "A jaw, for its size. A tooth, for its weight. A blade of baleen, for its tune: run a thumb along the edge.",
+     "text": "A sperm whale’s jaw, a tooth, and a blade of baleen from a right whale. Run a thumb along the edge of the baleen to hear it.",
      "points": 32
     },
     {
-     "small": "All three were given back to the library by a whale who had done with them."
+     "small": "Please put the tooth back in its place."
     }
    ]
   ]
@@ -425,7 +425,7 @@
      "points": 34
     },
     {
-     "hand": "It says in the eighty-fifth that he has no voice. I leave this here without comment.",
+     "hand": "Turn it back to the first mark when you have finished.",
      "points": 42
     }
    ]

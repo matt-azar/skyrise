@@ -1,5 +1,5 @@
 extends Prop
-## Two slots, a lever, a dial, and a bag of bread that never gets smaller.
+## Two slots, a lever, a dial, and a bag of bread.
 
 const SLOTS: Array[Vector3] = [Vector3(0.05, 0.11, -0.028), Vector3(0.05, 0.11, 0.028)]
 const UP := 0.055
@@ -106,7 +106,7 @@ func _process(delta: float) -> void:
 
 func _use_slots(player: Player) -> void:
 	if _down:
-		Captions.say(self, "It takes as long as it takes.")
+		Captions.say(self, "It is still toasting.")
 		return
 	var held := Hands.of(player).item
 	if held != null and held.id == &"office80_bread" and not held.data.has("bitten") and -1 in _in:
@@ -123,7 +123,7 @@ func _use_slots(player: Player) -> void:
 			sound("page", SLOTS[i], -16.0, 0.8)
 			Hands.of(player).take(Office80Food.bread(shade))
 			return
-	Captions.say(self, "Crumbs, going back years.")
+	Captions.say(self, "The slots are empty.")
 
 
 func _press() -> void:

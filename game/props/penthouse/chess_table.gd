@@ -1,5 +1,5 @@
 extends Prop
-## A game of chess with Ivy, left in the middle. You are White, and Black only
+## A game of chess, left in the middle. You are White, and Black only
 ## moves while nobody is looking at the board.
 ##
 ## The game is kept as its list of moves, and played again when the floor loads.
@@ -13,8 +13,8 @@ const SO_FAR: Array[String] = ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5", "
 		"a2a4", "c5a7", "h2h3", "e8g8", "f1e1", "h7h6", "b1d2", "f8e8", "b2b4", "c8e6"]
 const NAMES: Array[String] = ["", "pawn", "knight", "bishop", "rook", "queen", "king"]
 const ENDS := {"stalemate": "Stalemate.", "fifty moves": "A draw. Fifty moves without a capture.",
-		"repetition": "A draw. You have both been here before.", "too few pieces": "A draw. There is not enough left to win with."}
-const THINK_SECONDS := 2.2 # Ivy never answers sooner.
+		"repetition": "A draw. The same position has come up three times.", "too few pieces": "A draw. There are too few pieces left to win."}
+const THINK_SECONDS := 2.2 # Black never answers sooner.
 const UNSEEN_SECONDS := 0.9
 
 var rules := PenthouseChess.new()
@@ -190,7 +190,7 @@ func _show_taken() -> void:
 			for i: int in missing:
 				var node := _beside[used]
 				node.mesh = _meshes[kind * side]
-				# White's losses stand on Ivy's right and Black's on yours.
+				# White's losses stand by Black and Black's by White.
 				node.position = Vector3(side * (0.305 + 0.04 * (row / 8)), 0, side * (-0.2 + 0.045 * (row % 8)))
 				node.rotation.y = row * 1.3
 				node.show()
@@ -205,13 +205,13 @@ func _write_score() -> void:
 	var pages := []
 	var rounds := (written.size() + 1) / 2
 	for start: int in range(0, maxi(rounds, 1), ROWS):
-		var rows := [["", "A.V.", "Ivy"]]
+		var rows := [["", "White", "Black"]]
 		for i: int in range(start, mini(start + ROWS, rounds)):
 			rows.append(["%d." % (i + 1), written[i * 2], written[i * 2 + 1] if i * 2 + 1 < written.size() else ""])
 		pages.append([{"title": "Thursdays", "center": true}, {"line": true}, {"columns": rows}])
 	var end := rules.ending()
 	if end == "checkmate":
-		(pages[-1] as Array).append({"hand": "I. wins." if rules.white else "A.V. wins. I. asks for another."})
+		(pages[-1] as Array).append({"hand": "Black wins." if rules.white else "White wins."})
 	elif not end.is_empty():
 		(pages[-1] as Array).append({"hand": "Drawn."})
 	PenthousePaper.write(_paper, pages, pages.size() - 1)
@@ -243,7 +243,7 @@ func _hint() -> void:
 		_station.say_hint("%s   Mouse or [W] [A] [S] [D]  Choose   [Space]  %s   [Esc]  Leave" % [
 				"Check. White to move." if rules.in_check() else "White to move.", "Pick up" if _picked < 0 else "Put down"])
 	else:
-		_station.say_hint("Black to move. Ivy will not move while you watch.   [Q]  Look away   [Esc]  Leave")
+		_station.say_hint("Black to move. Look away from the board.   [Q]  Look away   [Esc]  Leave")
 
 
 ## The eyes go to the board, or out of the window.
@@ -364,7 +364,7 @@ func _move(move: int) -> void:
 	fact("penthouse.chess")
 	var end := rules.ending()
 	if end == "checkmate":
-		_news = "Checkmate. Ivy's king is lying down. You did not see that."
+		_news = "Checkmate. White wins."
 	elif not end.is_empty():
 		_news = ENDS[end]
 	_tell_news()
@@ -378,7 +378,7 @@ func _tell_news() -> void:
 		_news = ""
 
 
-# Ivy
+# Black's moves
 
 func _next_turn() -> void:
 	if rules.white or not rules.ending().is_empty():
@@ -424,7 +424,7 @@ func _process(delta: float) -> void:
 	sound("penthouse_chess", MIDDLE, -5.0, 0.9)
 	var end := rules.ending()
 	if end == "checkmate":
-		_news = "Checkmate. It is only a game, says the scorebook."
+		_news = "Checkmate. Black wins."
 	elif not end.is_empty():
 		_news = ENDS[end]
 	if _station.in_use():

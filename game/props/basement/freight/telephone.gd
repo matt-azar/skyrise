@@ -1,7 +1,7 @@
 extends Prop
-## An inside telephone. Lifting it gets the operator's recording, more or less.
+## An inside telephone. Lifting it gets a short answer from another room.
 
-const LINES: Array[String] = ["\"Freight. Hold, please.\" Nobody comes back.", "\"Is that you? You're early.\"", "\"Lost property. Bring your ticket to the window and ring.\"", "A very long elevator ride, from the inside.", "\"There is no aisle twelve.\""]
+const LINES: Array[String] = ["\"Freight. Hold, please.\"", "\"The dock is closed. Deliveries go to the street entrance.\"", "\"Lost and Found. Bring your ticket to the window and ring.\"", "The line is busy."]
 
 var _calls := 0
 

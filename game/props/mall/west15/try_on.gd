@@ -5,13 +5,13 @@ extends Prop
 const Stock := preload("res://game/props/mall/west15/stock.gd")
 ## Model, name, what the shelf card says, sound, loudness, and pitch.
 const PAIRS: Array[Array] = [
-	["tap", "tap shoes", "They know what they want.", "tap", 3.0, 1.0],
-	["pump_red", "red pumps", "Alarm red. People will turn around, if there are people.", "heel", 4.0, 1.0],
-	["clog", "clogs", "Carved from a single excuse.", "clog", 4.0, 1.0],
-	["rubber", "rubber boots", "There is still some water in the left one.", "wet", 1.0, 1.0],
-	["sneaker_pink", "Gallop sneakers", "New soles. Everyone will know.", "squeak", -3.0, 1.0],
-	["slipper", "bedroom slippers", "You are no longer a customer. You live here.", "soft", 1.0, 1.0],
-	["brogue_tan", "secondhand brogues", "One careful owner, not far behind.", "stairs", 3.0, 0.95],
+	["tap", "tap shoes", "Steel toe and heel.", "tap", 3.0, 1.0],
+	["pump_red", "red pumps", "Three inch heel.", "heel", 4.0, 1.0],
+	["clog", "clogs", "Carved from one piece of poplar.", "clog", 4.0, 1.0],
+	["rubber", "rubber boots", "Lined, for wet weather.", "wet", 1.0, 1.0],
+	["sneaker_pink", "Gallop sneakers", "New this spring.", "squeak", -3.0, 1.0],
+	["slipper", "bedroom slippers", "Wool, with a soft sole.", "soft", 1.0, 1.0],
+	["brogue_tan", "secondhand brogues", "One owner. New soles.", "stairs", 3.0, 0.95],
 ]
 const STEP := 0.62
 const SHELF := 1.06
@@ -44,7 +44,7 @@ func _wear(player: Player, i: int) -> void:
 	sound("mall_w15_box", Vector3(_handles[i].position.x, SHELF, 0.2), -10.0, 1.2)
 	if Stock.worn == id:
 		Stock.worn = ""
-		Captions.say(self, "Your own shoes. They feel smaller now.")
+		Captions.say(self, "You put your own shoes back on.")
 	else:
 		Stock.worn = id
 		Captions.say(self, "You put on the %s. %s" % [PAIRS[i][1], PAIRS[i][2]], 6.0)
@@ -64,12 +64,5 @@ func _on_stepped(speed: float) -> void:
 		if info[0] == Stock.worn:
 			_last = (_last + 1 + randi() % 2) % 3
 			var volume := remap(clampf(speed, 1.0, 5.2), 1.0, 5.2, -16.0, -7.0) + float(info[4])
-			var at := Vector3.ZERO
-			if info[3] == "stairs": # A little behind, and a little late.
-				var back := _player.velocity.normalized() * -1.9
-				await get_tree().create_timer(0.43, false).timeout
-				if not is_inside_tree():
-					return
-				at = back
-			Sounds.play(_player, "mall_w15_step_%s_%d" % [info[3], _last], at, volume, float(info[5]) * randf_range(0.95, 1.05))
+			Sounds.play(_player, "mall_w15_step_%s_%d" % [info[3], _last], Vector3.ZERO, volume, float(info[5]) * randf_range(0.95, 1.05))
 			return

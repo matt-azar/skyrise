@@ -4,11 +4,6 @@ extends Prop
 const SPOTS: Array[Vector3] = [Vector3(-0.38, 1.03, -0.06), Vector3(0, 1.03, -0.06), Vector3(0.38, 1.03, -0.06),
 		Vector3(-0.38, 0.93, 0.1), Vector3(0, 0.93, 0.1), Vector3(0.38, 0.93, 0.1)]
 const ORDER: Array[String] = ["moth", "shade", "keeper", "cat", "lamp", "robot"]
-const SAYS: Dictionary[String, String] = {
-	"moth": "It turns toward the nearest light.", "shade": "It is a little nearer the edge than it was.",
-	"keeper": "\"Home, home, home,\" says a very small speaker.", "cat": "Something inside it purrs.",
-	"lamp": "The last one lit.", "robot": "Three steps out, three steps back. The key turns by itself.",
-}
 
 var _figures: Dictionary[String, Node3D] = {}
 var _lamp: OmniLight3D
@@ -41,7 +36,6 @@ func touch(id: String) -> void:
 func _touch(_player: Player, id: String) -> void:
 	if _busy.has(id) and _busy[id].is_running():
 		return
-	Captions.say(self, SAYS[id])
 	var figure := _figures[id]
 	var rest := SPOTS[ORDER.find(id)] + Vector3(0, 0.014, 0)
 	var tween := create_tween()
@@ -53,9 +47,10 @@ func _touch(_player: Player, id: String) -> void:
 			for i: int in 4:
 				tween.parallel().tween_property(figure, "position:y", rest.y + 0.012, 0.09).set_delay(i * 0.2)
 				tween.parallel().tween_property(figure, "position:y", rest.y, 0.09).set_delay(i * 0.2 + 0.1)
-		"shade": # It only moves when nobody is looking straight at it, so it is quick.
+		"shade":
 			sound("museum_cloth", rest, -8.0, 0.7)
-			tween.tween_property(figure, "position:z", minf(figure.position.z + 0.005, rest.z + 0.02), 0.05)
+			tween.tween_property(figure, "position:y", rest.y + 0.012, 0.5).set_trans(Tween.TRANS_SINE)
+			tween.tween_property(figure, "position:y", rest.y, 0.7).set_trans(Tween.TRANS_SINE)
 		"keeper":
 			sound("page", rest, -14.0, 1.6)
 			for i: int in 3:

@@ -1,6 +1,6 @@
 extends Prop
 ## The booth's folding door. Shut, the light in the roof comes on and the night
-## steps back a little.
+## is quieter.
 
 const WIDE := 0.84
 

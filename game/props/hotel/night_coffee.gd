@@ -1,7 +1,7 @@
 class_name HotelNightCoffee
 extends Prop
-## The night manager's coffee. It is always still warm, and when nobody is
-## looking it is full again.
+## The night manager's coffee. It is hot, and once the player has gone it is
+## poured again.
 
 var _coffee: MeshInstance3D
 var _is_full := true
@@ -52,11 +52,11 @@ func _ready() -> void:
 
 func _sip(_player: Player) -> void:
 	if not _is_full:
-		Captions.say(self, "Empty. The cup is still warm.", 2.0)
+		Captions.say(self, "The cup is empty.", 2.0)
 		return
 	_is_full = false
 	sound("slurp", Vector3(0, 0.07, 0), -12.0, 0.9)
-	Captions.say(self, "Still warm.", 2.0)
+	Captions.say(self, "The coffee is hot.", 2.0)
 	_steam.emitting = false
 	create_tween().tween_property(_coffee, "position:y", 0.012, 1.0)
 	_timer.start()

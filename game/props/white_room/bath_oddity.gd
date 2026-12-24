@@ -1,20 +1,20 @@
 class_name WhiteRoomBathOddity
 extends WhiteRoomBathFitting
-## Things that were copied a little too literally. Each use says the next line
-## about it, and the last one stays.
+## Copies of things, not all of which work. Each use shows the next line about it,
+## and the last one stays.
 
 ## prompt, sound, size and middle of the place to use, and the lines.
 const SORTS: Dictionary[String, Array] = {
-	"door_south": ["Open the door", "white_room_bath_knock", Vector3(0.96, 2.1, 0.1), Vector3(0, 1.05, 0.02), ["This one is only here to match the other one.", "It is painted very well."]],
-	"door_north": ["Open the door", "white_room_bath_knock", Vector3(0.96, 2.1, 0.1), Vector3(0, 1.05, 0.02), ["The handle turns. Nothing else was asked of it.", "There is wall behind it. It sounds proud."]],
-	"towel_rail": ["Take the towel", "white_room_sheets", Vector3(0.8, 0.7, 0.16), Vector3(0, 0.95, 0.08), ["It will not come off. The towel and the rail were woven in one piece.", "It still will not come off. It dries your hands where it is."]],
-	"towels": ["Use a towel", "white_room_sheets", Vector3(0.4, 0.26, 0.34), Vector3(0, 0.72, 0), ["Warm, as if from a line in the sun.", "It folds itself back almost correctly.", "Warm again."]],
-	"slippers": ["Try a slipper", "white_room_bath_robe", Vector3(2.4, 0.3, 0.32), Vector3(0, 0.15, 0.22), ["Left.", "Also left.", "Twelve slippers, all left. Somebody saw one very clearly."]],
-	"suitcase": ["Open the suitcase", "white_room_bath_knock", Vector3(0.62, 0.42, 0.24), Vector3(0, 0.21, 0), ["The latches do not move. It is solid all the way through.", "It was only ever seen closed."]],
-	"knits": ["Feel the sweaters", "white_room_sheets", Vector3(1.3, 0.36, 0.3), Vector3(0, 0.16, 0), ["One sweater in every size, folded by someone with a ruler.", "The smallest was knitted last."]],
-	"tissue": ["Look under the tissue", "white_room_sheets", Vector3(0.44, 0.16, 0.3), Vector3(0, 0.07, 0), ["New shirts, folded around nothing.", "The collar size is written as a drawing."]],
-	"scarf": ["Feel the scarf", "white_room_bath_robe", Vector3(0.44, 0.14, 0.3), Vector3(0, 0.06, 0), ["White silk. For dinner, if there is a dinner."]],
-	"shawl": ["Feel the shawl", "white_room_bath_robe", Vector3(0.44, 0.18, 0.3), Vector3(0, 0.08, 0), ["Wool, for someone who sits by a window. There is no window.", "It has been mended by someone who had only seen mending."]],
+	"door_south": ["Open the door", "white_room_bath_knock", Vector3(0.96, 2.1, 0.1), Vector3(0, 1.05, 0.02), ["The door is painted on the wall."]],
+	"door_north": ["Open the door", "white_room_bath_knock", Vector3(0.96, 2.1, 0.1), Vector3(0, 1.05, 0.02), ["There is a wall behind the door."]],
+	"towel_rail": ["Take the towel", "white_room_sheets", Vector3(0.8, 0.7, 0.16), Vector3(0, 0.95, 0.08), ["The towel is attached to the rail."]],
+	"towels": ["Use a towel", "white_room_sheets", Vector3(0.4, 0.26, 0.34), Vector3(0, 0.72, 0), ["The towel is warm."]],
+	"slippers": ["Try a slipper", "white_room_bath_robe", Vector3(2.4, 0.3, 0.32), Vector3(0, 0.15, 0.22), ["It is a left slipper.", "This one is a left slipper too."]],
+	"suitcase": ["Open the suitcase", "white_room_bath_knock", Vector3(0.62, 0.42, 0.24), Vector3(0, 0.21, 0), ["The suitcase is solid. It does not open."]],
+	"knits": ["Feel the sweaters", "white_room_sheets", Vector3(1.3, 0.36, 0.3), Vector3(0, 0.16, 0), ["They are wool sweaters in seven sizes."]],
+	"tissue": ["Look under the tissue", "white_room_sheets", Vector3(0.44, 0.16, 0.3), Vector3(0, 0.07, 0), ["There are new white shirts under the tissue."]],
+	"scarf": ["Feel the scarf", "white_room_bath_robe", Vector3(0.44, 0.14, 0.3), Vector3(0, 0.06, 0), ["It is white silk."]],
+	"shawl": ["Feel the shawl", "white_room_bath_robe", Vector3(0.44, 0.18, 0.3), Vector3(0, 0.08, 0), ["It is wool. One corner has been mended."]],
 }
 
 @export var sort := "towels"

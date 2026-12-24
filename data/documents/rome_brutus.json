@@ -20,7 +20,7 @@
       { "gap": 40 },
       { "hand": "“Brutus” will start a spirit as soon as “Caesar.”", "points": 62, "color": "2a201a", "center": true },
       { "gap": 20 },
-      { "hand": "Try it, &c.", "points": 46, "color": "2a201a", "center": true }
+      { "hand": "&c.", "points": 46, "color": "2a201a", "center": true }
     ]]
   },
   "thanks": {
@@ -30,9 +30,9 @@
     "size": [0.17, 0.12],
     "pages": [[
       { "gap": 10 },
-      { "hand": "It has stopped. I had asked everyone else first.", "points": 56, "color": "3a2c22" },
-      { "hand": "Take an onion.", "points": 56, "color": "3a2c22" },
-      { "hand": "— Ivy, a citizen", "points": 50, "color": "6a2f22" }
+      { "hand": "The gutter has stopped dripping. Thank you.", "points": 56, "color": "3a2c22" },
+      { "hand": "Please take an onion.", "points": 56, "color": "3a2c22" },
+      { "hand": "— The vegetable stall", "points": 50, "color": "6a2f22" }
     ]]
   },
   "day": {
@@ -42,12 +42,10 @@
     "pages": [[
       { "title": "The Ides", "points": 54 },
       { "line": true },
-      { "text": "First hour. The praetor hears petitions. Read them this time.", "points": 34 },
-      { "text": "Third hour. Ligarius, if he is well.", "points": 34 },
-      { "text": "By the eighth hour. The Capitol.", "points": 34 },
-      { "text": "Ninth hour.", "points": 34 },
-      { "gap": 20 },
-      { "small": "Nothing is written after the ninth hour, today or on any page behind it." }
+      { "text": "First hour. The praetor hears petitions.", "points": 34 },
+      { "text": "Third hour. Visit to Ligarius, who is ill.", "points": 34 },
+      { "text": "Eighth hour. The Capitol.", "points": 34 },
+      { "text": "Evening. Supper at home.", "points": 34 }
     ]]
   },
   "list": {
@@ -61,10 +59,10 @@
       { "hand": "Light the taper.", "points": 52, "color": "3a2c22" },
       { "hand": "Look in the calendar.", "points": 52, "color": "3a2c22" },
       { "hand": "See who knocks.", "points": 52, "color": "3a2c22" },
-      { "hand": "Run to the Capitol. Run back.", "points": 52, "color": "3a2c22" },
-      { "hand": "Sleep, if there is time.", "points": 52, "color": "3a2c22" },
+      { "hand": "Run to the Capitol and back.", "points": 52, "color": "3a2c22" },
+      { "hand": "Water the pear trees.", "points": 52, "color": "3a2c22" },
       { "gap": 10 },
-      { "hand": "Light the taper.", "points": 52, "color": "3a2c22" }
+      { "hand": "Put out the lamps.", "points": 52, "color": "3a2c22" }
     ]]
   }
 }

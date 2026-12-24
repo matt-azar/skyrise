@@ -1,6 +1,6 @@
 extends Prop
-## A height chart with the names of the children's class, year by year. Everyone
-## on it grows but one. The player can be measured too.
+## A height chart with the names of the children's class, year by year. The
+## player can be measured too.
 
 const FOOT := 0.3048
 const EXPECTED := 1.8
@@ -28,11 +28,6 @@ func _ready() -> void:
 	for child: Dictionary in CHILDREN:
 		for mark: Array in child.marks:
 			_mark(child.name + "  " + mark[1], child.x, float(mark[0]) * FOOT, Color(child.ink))
-	# One line, gone over again and again.
-	var ivy := 3.92 * FOOT
-	_mark("Ivy  Sept '74", -0.2, ivy, Color("5a4a8a"))
-	for i: int in 6:
-		_ink(["'75", "'76", "'78", "'81", "'86", "'94"][i], 0.038, Vector3(-0.33 + 0.05 * i, ivy - 0.022, 0.0135), Color("5a4a8a"), "hand").rotation.z = 0.05 * sin(i * 2.0)
 	_yours = pivot(Vector3.ZERO)
 	_yours.hide()
 	_mark("You", 0.2, EXPECTED, Color("1d1f24"), _yours)
@@ -68,7 +63,7 @@ func _measure(player: Player) -> void:
 	slide.tween_property(_slider, "position:y", EXPECTED + 0.017, 0.5)
 	slide.tween_interval(1.6)
 	slide.tween_property(_slider, "position:y", 1.93, 0.6)
-	Captions.say(player, "Five feet eleven." if not measured else "Five feet eleven. No change.", 3.0)
+	Captions.say(player, "Five feet eleven.", 3.0)
 	measured = true
 	_yours.show()
 	fact("gym_height")

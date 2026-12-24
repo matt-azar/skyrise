@@ -28,7 +28,7 @@ func _drink(player: Player) -> void:
 		held.data["water"] = 1.0
 		held.data["filled"] = true
 		Hands.of(player).describe()
-		Captions.say(self, "Filled to the top.")
+		Captions.say(self, "It is full.")
 	else:
 		sound("glug", Vector3(0, 1.2, 0.4), -12.0, 1.1)
 	_until = Time.get_ticks_msec() + 2600

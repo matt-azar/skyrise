@@ -6,13 +6,6 @@ const COLUMNS := 10
 const ROWS := 4
 const STEP := Vector2(0.39, 0.585)
 const SCALE := 0.94
-const SAID: Array[String] = [
-	"It looks like the others again.",
-	"Now they all look the same way. You are fairly sure they are looking at the door.",
-	"Forty. One of them was turned when you came in. It was not this one.",
-	"This one is colder than the rest.",
-	"Forty faces. They only ever saw one, and made certain.",
-]
 
 var turned := 23
 var helped := 0
@@ -37,7 +30,7 @@ func _ready() -> void:
 	_handle = handle("Turn it back", Vector3(0.36, 0.52, 0.3), Vector3.ZERO, _turn_back)
 	_handle.name = "Turned"
 	handle("Count them", Vector3(COLUMNS * STEP.x, ROWS * STEP.y, 0.04), Vector3(0, 0.12 + ROWS * STEP.y / 2.0, -0.02), func(_player: Player) -> void:
-		Captions.say(self, "Forty. You count again. Forty.", 3.5)).name = "Count"
+		Captions.say(self, "There are forty busts.", 3.5)).name = "Count"
 	_pose()
 
 
@@ -70,7 +63,6 @@ func _turn_back(_player: Player) -> void:
 	sound("museum_off_thud", _place(turned), -18.0, 1.3)
 	_busts[turned].create_tween().tween_property(_busts[turned], "rotation:y", TAU, 1.4).set_trans(Tween.TRANS_SINE)
 	fact("white_room_bust")
-	Captions.say(self, SAID[helped % SAID.size()], 4.5)
 	helped += 1
 	await get_tree().create_timer(3.0, false).timeout
 	var room := WhiteRoom.of(self)

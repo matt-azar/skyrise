@@ -1,16 +1,15 @@
 class_name HauntedSpinningWheel
 extends HauntedSleep
 ## A spinning wheel. Give it a push and it runs down slowly. The spindle is
-## sharp, as is traditional.
+## sharp.
 
-const PRICKED: Array[String] = ["A drop of blood, and then a hundred years. It felt like about a second.", "Another hundred years. The dust is no deeper. Somebody has been in.", "You know better by now. That makes three hundred."]
+const PRICKED: Array[String] = ["The spindle is sharp."]
 
 var _wheel: Node3D
 var _flyer: Node3D
 var _noise: AudioStreamPlayer3D
 var _speed := 0.0
 var _pricks := 0
-var _shade: HauntedSleepShade
 
 
 func _ready() -> void:
@@ -34,7 +33,6 @@ func _ready() -> void:
 	tube([Vector3(-0.1, 0, 0), Vector3(-0.16, 0, 0)] as Array[Vector3], 0.0025, "haunted_iron", _flyer)
 	fuse(_flyer)
 	_noise = loop("loop_haunted_sleep_wheel", HUB, -14.0, 9.0)
-	_shade = HauntedSleepShade.over(self)
 	handle("Spin the wheel", Vector3(0.16, 0.6, 0.62), HUB, func(_player: Player) -> void:
 		_speed = minf(_speed + 5.0, 11.0)
 		set_process(true)
@@ -58,12 +56,6 @@ func _process(delta: float) -> void:
 
 func _on_pricked(_player: Player) -> void:
 	sound(A + "prick", Vector3(0, 0.9, 0.26), -8.0)
-	_shade.to(1.3, 1.4)
-	_speed = 11.0
-	set_process(true)
-	if not await pause(3.0):
-		return
-	_shade.to(0.0, 1.6)
 	say_next(PRICKED, _pricks)
 	_pricks += 1
 	if house() != null:

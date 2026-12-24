@@ -12,8 +12,8 @@ const PLACES: Dictionary[String, String] = {
 	"5.1": "The field, 33rd", "5.2": "The field, 33rd", "5.3": "The field, 33rd, on the hill", "5.4": "The field, 33rd", "5.5": "The field, 33rd, by the rock",
 }
 const SPEECHES: Array[Array] = [
-	["AS BRVTVS", ""], ["Offered the crown he had just refused another", "crowned"], ["Believed, politely", "content"], ["Left talking to the pigeons", "deserted"],
-	["AS ANTONY", ""], ["Set Rome on fire", "mutiny"], ["Sent them home in tears", "tears"], ["Came too late to change a mind", "cold"], ["Never did read the will", "kept"], ["Read it far too soon", "sold"],
+	["AS BRVTVS", ""], ["Offered the crown", "crowned"], ["Believed", "content"], ["Left alone in the square", "deserted"],
+	["AS ANTONY", ""], ["Set Rome on fire", "mutiny"], ["Sent them home in tears", "tears"], ["Came too late to change a mind", "cold"], ["Did not read the will", "kept"], ["Read the will too soon", "sold"],
 ]
 
 @export var which := "playbill"
@@ -138,8 +138,8 @@ class Face extends Control:
 			_line(where, y, 23, Color(INK, 0.85), "serif", size.x - 56 - wide)
 			y += 43
 		_rule(y - 14)
-		_line("All the Parts by the Companie. The CROWD by one of them.", y + 26, 27)
-		_line("No Money taken at the Door. There is no Man at the Door.", y + 60, 27)
+		_line("All the Parts by the Companie, with Musick and Drums.", y + 26, 27)
+		_line("No Money taken at the Door.", y + 60, 27)
 
 	func _record() -> void:
 		_line("HEARD FROM THESE STEPS", 74, 50, RED, "serif_bold")
@@ -158,4 +158,4 @@ class Face extends Control:
 				var x := size.x - 60.0 - i * 13.0
 				draw_line(Vector2(x, y - 26), Vector2(x - 2, y + 4), INK, 4)
 			y += 56
-		_line("Spoken by whoever had the time.", size.y - 46, 28)
+		_line("Marked once for each speech.", size.y - 46, 28)

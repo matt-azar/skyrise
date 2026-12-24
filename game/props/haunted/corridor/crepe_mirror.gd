@@ -1,7 +1,7 @@
 class_name HauntedCrepeMirror
 extends Prop
 ## A mirror covered with black crepe, as they are while somebody in the house is
-## dead. Lift it and there is the corridor, and not only the corridor.
+## dead. Lift it and there is the corridor, sometimes with somebody at the far end.
 
 const AT := Vector3(0, 1.72, 0.145)
 const SIZE := Vector2(0.72, 1.0)
@@ -27,8 +27,8 @@ func _ready() -> void:
 	_cloth = part(_drape(), AT + Vector3(0, SIZE.y / 2.0 + 0.09, 0.03))
 	_handle = handle("", Vector3(0.84, 1.1, 0.12), AT + Vector3(0, 0, 0.03), func(_player: Player) -> void: lift(not is_lifted))
 	_show()
-	HauntedHouse.behind_back(self, 9.0, AT, func() -> void:
-		if is_lifted: # Somebody is particular about it.
+	HauntedHouse.behind_back(self, 90.0, AT, func() -> void:
+		if is_lifted:
 			is_lifted = false
 			_cloth.scale.y = 1.0
 			_show())
@@ -59,7 +59,7 @@ func lift(up: bool) -> void:
 func _show() -> void:
 	_handle.prompt = "Let the crepe fall" if is_lifted else "Lift the crepe"
 	if not is_lifted or _glass.albedo_texture == null:
-		_glass.albedo_texture = load(HauntedWalkPicture.WALKS % ("walk_%d" % (lifts % 9))) as Texture2D
+		_glass.albedo_texture = load(HauntedWalkPicture.WALKS % ("walk_%d" % (lifts % 3))) as Texture2D
 
 
 ## Cloth that hangs in folds from y = 0, over the frame.

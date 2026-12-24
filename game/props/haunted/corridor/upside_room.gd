@@ -113,7 +113,6 @@ func _arrive() -> void:
 	var spot := OVER * CHAIR if is_over else CHAIR + Basis(Vector3.UP, CHAIR_YAW) * Vector3(-0.75, 0, 0.35)
 	player.place(to_global(Vector3(spot.x, 0.02, spot.z)), atan2(-forward.x, -forward.z), clampf(asin(forward.y), -0.6, 0.6))
 	_station.leave()
-	Captions.say(self, "There. Mind the lamp." if is_over else "And back.")
 	fact("haunted_upside_down")
 
 
@@ -211,7 +210,7 @@ func _pour(_player: Player) -> void:
 	if _tea.visible:
 		_tea.visible = false
 		sound("greenhouse_sip", _set.transform * TABLE, -6.0)
-		Captions.say(self, "It tastes of bergamot and vertigo." if is_over else "It is easier than it looks, and then it is not.")
+		Captions.say(self, "It tastes of bergamot.")
 		return
 	_pouring = true
 	var tween := create_tween()
@@ -223,9 +222,7 @@ func _pour(_player: Player) -> void:
 	tween.tween_interval(1.5)
 	tween.tween_callback(func() -> void:
 		_stream.visible = false
-		_tea.visible = true
-		if not is_over:
-			Captions.say(self, "Up it goes."))
+		_tea.visible = true)
 	tween.tween_property(_pot, "rotation:z", 0.0, 0.3)
 	tween.tween_property(_pot, "position", TABLE + Vector3(0.02, 0, 0.12), 0.5).set_trans(Tween.TRANS_SINE)
 	tween.tween_callback(func() -> void: _pouring = false)

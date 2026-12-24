@@ -93,10 +93,8 @@ func _touch() -> void:
 	var fathoms := int(bottom) / 6
 	var feet := int(bottom) % 6
 	var said := "%d fathoms%s." % [fathoms, ", %d feet" % feet if feet > 0 else ""]
-	if readings.size() > 1:
-		said += " It was %d last time." % (int(readings[-2]) / 6)
 	if bottom >= 140.0:
-		said = "The line runs out. No bottom."
+		said = "The line ran out before it touched bottom."
 	Captions.say(self, said, 4.0)
 	sound("deep_tap", Vector3(0, 0, -1.35), -18.0, 0.6)
 	DeepWaters.of(self).note("sounding", readings.size())

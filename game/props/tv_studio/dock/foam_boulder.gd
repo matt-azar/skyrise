@@ -16,7 +16,7 @@ func _ready() -> void:
 		Hands.of(player).take(held)
 		if not Facts.has("tv.boulder"):
 			Facts.put("tv.boulder")
-			Captions.say(player, "It weighs about as much as a sandwich.")
+			Captions.say(player, "Painted foam.")
 		queue_free()).name = "Lift"
 
 

@@ -1,8 +1,7 @@
 class_name GreenhouseBells
 extends GreenhouseLiving
 ## The Bellflower Carillon: thirteen flowers tuned from C4 to C5. Touch one, or
-## play them from the music stand. One of the tunes has no ending, and if it is
-## left there, the flowers see to that themselves.
+## play them from the music stand.
 
 const COUNT := 13
 const NATURALS: Array[int] = [0, 2, 4, 5, 7, 9, 11, 12]
@@ -11,20 +10,17 @@ const RAIL := 2.22
 ## The frame bends around this point, a little in front of the player's place.
 const CENTER := Vector3(0, 0, 1.36)
 const HINT := "[1] – [8]  Ring     [Shift]  Sharp     Mouse  Touch     [A] [D]  Turn pages"
-const PATIENCE := 7.0
 ## Notes of a tune are numbered as on the keys. A # raises one.
 const TUNES: Array[Dictionary] = [
-	{"title": "First Watering", "mark": "Gently, before breakfast", "notes": "1 3 5 3 6 5 3 2 3 5 2 1", "bars": 4},
-	{"title": "Moth Waltz", "mark": "In three, by lamplight", "notes": "3 5 8 7 5 3 4 6 5 4 2 3 1", "bars": 3},
-	{"title": "Sixty Steps Down", "mark": "Walking. Do not look back", "notes": "8 7 6 5 4# 5 3 2 1# 2 5 3 1", "bars": 4},
-	{"title": "For One Who Sleeps Late", "mark": "Unfinished", "notes": "5 6 5 3 5 6 5 2 3 5 4 2", "bars": 4, "ending": "3 2 1"},
+	{"title": "First Watering", "mark": "Gently", "notes": "1 3 5 3 6 5 3 2 3 5 2 1", "bars": 4},
+	{"title": "Moth Waltz", "mark": "In three", "notes": "3 5 8 7 5 3 4 6 5 4 2 3 1", "bars": 3},
+	{"title": "Sixty Steps Down", "mark": "At a walk", "notes": "8 7 6 5 4# 5 3 2 1# 2 5 3 1", "bars": 4},
+	{"title": "For One Who Sleeps Late", "mark": "Slowly", "notes": "5 6 5 3 5 6 5 2 3 5 4 2 3 2 1", "bars": 4},
 ]
 
 static var _flowers: Array[ArrayMesh] = []
 
 var page := 0
-## The visit in which the unfinished tune got its ending, or 0.
-var ended := 0
 
 var _bells: Array[Node3D] = []
 var _bodies: Array[MeshInstance3D] = []
@@ -37,7 +33,6 @@ var _next := -1
 var _station: PropStation
 var _light: OmniLight3D
 var _sheet: Node3D
-var _waiting: Timer
 
 
 func _ready() -> void:
@@ -54,10 +49,6 @@ func _ready() -> void:
 	_station.finished.connect(_guide)
 	_sheet = pivot(Vector3(0, 1.115, 0.352))
 	_sheet.rotation.x = -0.42
-	_waiting = Timer.new()
-	_waiting.one_shot = true
-	_waiting.timeout.connect(_finish_tune)
-	add_child(_waiting)
 	_light = lamp(Vector3(0.1, 1.55, 0.75), Color("9fc4ff"), 0.0, 2.6)
 	_light.visible = false
 	Garden.of(self).changed.connect(func(key: StringName) -> void:
@@ -68,35 +59,30 @@ func _ready() -> void:
 	var plaque := pivot(CENTER + Vector3(sin(deg_to_rad(-13.714)), 0, -cos(deg_to_rad(-13.714))) * (RADIUS - 0.145) + Vector3.UP * 0.2)
 	plaque.rotation.y = deg_to_rad(13.714)
 	words("Bellflower Carillon", 0.031, Vector3(0, 0.014, 0.0), CREAM, "serif_bold", plaque)
-	words("Thirteen voices. Quiet please.", 0.018, Vector3(0, -0.02, 0.0), CREAM, "serif", plaque)
+	words("Thirteen notes, from C to C", 0.018, Vector3(0, -0.02, 0.0), CREAM, "serif", plaque)
 	set_process(false)
 
 
 func capture() -> Variant:
-	return {"page": page, "ended": ended}
+	return {"page": page}
 
 
 func restore(state: Variant) -> void:
-	ended = int((state as Dictionary).get("ended", 0))
 	_open(int((state as Dictionary).get("page", 0)))
 
 
-## Rings one flower, from 0 (C4) to 12 (C5). `alone` is when nobody touched it.
-func ring(note: int, alone := false) -> void:
-	sound("greenhouse_bell", _bells[note].position, -3.0 if not alone else -8.0, pow(2.0, note / 12.0))
+## Rings one flower, from 0 (C4) to 12 (C5).
+func ring(note: int) -> void:
+	sound("greenhouse_bell", _bells[note].position, -3.0, pow(2.0, note / 12.0))
 	_swings[note] = 0.3
 	_times[note] = 0.0
-	if not alone:
-		_glows[note] = 1.0
-		_played.append(note)
-		if _played.size() > 24:
-			_played.pop_front()
-		_waiting.stop()
-		if _just_played(notes_of(TUNES[3].notes)):
-			_waiting.start(PATIENCE)
-		elif page < 3 and _just_played(notes_of(TUNES[page].notes)):
-			_applaud.call_deferred()
-		_guide()
+	_glows[note] = 1.0
+	_played.append(note)
+	if _played.size() > 24:
+		_played.pop_front()
+	if _just_played(notes_of(TUNES[page].notes)):
+		_applaud.call_deferred()
+	_guide()
 	set_process(true)
 
 
@@ -198,16 +184,6 @@ func _applaud() -> void:
 			set_process(true))
 
 
-func _finish_tune() -> void:
-	_played.clear()
-	var ending := notes_of(TUNES[3].ending)
-	for i: int in ending.size():
-		after(i * 1.15 + (0.5 if i == ending.size() - 1 else 0.0), ring.bind(ending[i], true))
-	if ended == 0:
-		ended = Garden.of(self).visits
-	fact("greenhouse_carillon_ended")
-
-
 func _open(new_page: int, turned := false) -> void:
 	page = new_page
 	for old: Node in _sheet.get_children():
@@ -226,10 +202,6 @@ func _open(new_page: int, turned := false) -> void:
 		words(notes[i], 0.043, at, ink, "typed", _sheet)
 		if column == bars - 1:
 			box(Vector3(0.0012, 0.04, 0.001), at + Vector3(0.19 / (bars * 2), 0, -0.0005), "#6a6256 r0.9", _sheet)
-	if page == 3:
-		box(Vector3(0.15, 0.0012, 0.001), Vector3(0.1, -0.047, 0.004), "#6a6256 r0.9", _sheet)
-		if ended > 0 and Garden.of(self).visits > ended:
-			words(tune.ending, 0.047, Vector3(0.102, -0.025, 0.0048), Color("33508a"), "hand", _sheet).rotation.z = 0.05
 	words("%d" % (page + 1), 0.011, Vector3(0.2, -0.13, 0.0045), ink, "serif", _sheet)
 	words("# is a sharp" if String(tune.notes).contains("#") else "1 is the lowest flower", 0.0145, Vector3(0, -0.118, 0.0045), ink.lightened(0.2), "serif", _sheet)
 	Blocks.light_from_probes(_sheet)

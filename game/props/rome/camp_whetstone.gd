@@ -72,7 +72,7 @@ func _on_pressed(event: InputEvent) -> void:
 
 func stroke(way: int) -> void:
 	if way == _side:
-		_station.say_hint("The other way now. It has two sides.")
+		_station.say_hint("Now draw it the other way.")
 		return
 	var hurried := _since < 0.32
 	_side = way
@@ -81,7 +81,7 @@ func stroke(way: int) -> void:
 	_pose(Vector3(0.05 + way * 0.13, TOP, 0.03 + way * 0.012), Vector3(way * 0.16, way * 0.12, 0), 0.26 if hurried else 0.5)
 	if hurried:
 		_spark()
-		_station.say_hint("Slower. It is a sword, not a saw.")
+		_station.say_hint("That is too fast. Draw it more slowly.")
 		return
 	var before := edge
 	edge = minf(edge + 1.0 / STROKES, 1.0)
@@ -89,7 +89,7 @@ func stroke(way: int) -> void:
 		edge = 1.0
 	_show()
 	if edge == 1.0 and before < 1.0:
-		Captions.say(self, "An edge you could be proud of, if you did not think about it.")
+		Captions.say(self, "The edge is sharp.")
 		_station.say_hint(DONE)
 
 
@@ -125,7 +125,7 @@ func _cut() -> void:
 		fall.tween_property(half, ^"position", Vector3(-0.08, TOP - 0.03, 0.09 if i == 0 else -0.06), 0.45)
 		fall.tween_property(half, ^"rotation", Vector3(0.5 if i == 0 else -0.6, 0.4, 0), 0.45)
 	await get_tree().create_timer(0.7, false).timeout
-	Captions.say(self, ["The straw did not notice.", "Two straws. Then four. It is only arithmetic.", "“Hold then my sword,” somebody will say, before tomorrow is over."][mini(cuts - 1, 2)])
+	Captions.say(self, ["It does not cut the straw.", "It cuts the straw.", "It cuts the straw cleanly."][mini(cuts - 1, 2)])
 	_pose(Vector3(0.05, TOP, 0.04), Vector3.ZERO, 0.5)
 	_side = 0
 	_busy = false

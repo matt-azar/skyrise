@@ -1,9 +1,9 @@
 class_name HotelNotepaper
 extends Prop
-## Hotel notepaper and a pen. The player can leave one of three short notes, and
-## once they have been away or asleep there is an answer under it.
+## Hotel notepaper and a pen. The player can leave one of three short notes for
+## the maid, who answers under it once they have been away or asleep.
 
-const CHOICES: Array[String] = ["I was here.", "What time is it?", "Is anyone else staying?"]
+const CHOICES: Array[String] = ["Please bring an extra pillow.", "What time is breakfast?", "Could the window be fixed? It sticks."]
 const AWAY := 9.0
 const PAPER := Vector3(0.15, 0.004, 0.2)
 

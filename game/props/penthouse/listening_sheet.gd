@@ -45,7 +45,6 @@ func _draw_staves(art: Control) -> void:
 	for i: int in 5:
 		var x: float = [0.18, 0.68, 1.18, 1.68, 2.18][i]
 		art.draw_string(hand, Vector2(LEFT + x * 170.0 - 8, 306), ["A", "C", "F", "E", "D"][i], HORIZONTAL_ALIGNMENT_LEFT, -1, 40, PENCIL)
-	art.draw_string(hand, Vector2(LEFT + 10, 560), "Ivy knows this part.", HORIZONTAL_ALIGNMENT_LEFT, -1, 40, PENCIL)
 
 
 func _note(art: Control, at: Vector2, beats: int, step: int) -> void:

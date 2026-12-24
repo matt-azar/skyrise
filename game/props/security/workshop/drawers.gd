@@ -29,7 +29,7 @@ func _ready() -> void:
 		box(Vector3(0.17, 0.042, 0.002), Vector3(0, 0.03, 0.01), "#e6dcbc r0.7", tray)
 		words(_facts[i][0], 0.0165, Vector3(0, 0.03, 0.0118), Color("1c2422"), "typed", tray).visibility_range_end = 4.0
 		rounded(Vector3(0.07, 0.014, 0.018), 0.005, Vector3(0, -0.025, 0.016), "brass", tray)
-		if String(_facts[i][0]) != "IVY":
+		if String(_facts[i][0]) != "SPARE":
 			var color: String = ["#b9bdb8 r0.3 m0.8", "#c8a24a r0.35 m0.7", "#1a1c1b r0.4", "#a03a2a r0.4", "#cfe0dc r0.1 a0.5"][dice.randi() % 5]
 			for piece: int in 7:
 				var at := Vector3(dice.randf_range(-0.07, 0.07), -0.048, dice.randf_range(-0.21, -0.05))

@@ -1,13 +1,13 @@
 {
   "lines": {
-    "gull_start": { "voice": "am_puck", "effect": "tape", "speed": 1.08, "text": "Step up and defend your lunch! Every gull you see is a repeat offender." },
-    "gull_good": { "voice": "am_puck", "effect": "tape", "speed": 1.05, "text": "Would you look at that. Safe to eat a sandwich again." },
-    "duck_twelve": { "voice": "am_puck", "effect": "tape", "speed": 1.05, "text": "Number twelve! There is only one of him, folks, and he has been hooked." },
-    "claw_win": { "voice": "am_puck", "effect": "tape", "speed": 1.05, "text": "The Dredger gives one up! It does not do that for everybody." },
+    "gull_start": { "voice": "am_puck", "effect": "tape", "speed": 1.08, "text": "Step up and defend your lunch! Hit every gull you see!" },
+    "gull_good": { "voice": "am_puck", "effect": "tape", "speed": 1.05, "text": "Would you look at that! The gulls are on the run!" },
+    "duck_twelve": { "voice": "am_puck", "effect": "tape", "speed": 1.05, "text": "Number twelve! The best duck in the pond, folks, and we have a winner!" },
+    "claw_win": { "voice": "am_puck", "effect": "tape", "speed": 1.05, "text": "A winner on the Dredger! Take your prize from the tray!" },
     "alley_hundred": { "voice": "am_puck", "effect": "tape", "speed": 1.08, "text": "One hundred! Right in the top corner!" },
-    "race_start": { "voice": "am_puck", "effect": "tape", "speed": 1.12, "text": "And they are off! Aim for the laugh, folks!" },
-    "race_win": { "voice": "am_puck", "effect": "tape", "speed": 1.08, "text": "Home and dry! Well, home." },
-    "race_lose": { "voice": "am_puck", "effect": "tape", "speed": 1.0, "text": "So close. The other seats have had more practice." },
-    "bear_sold": { "voice": "am_puck", "effect": "tape", "speed": 0.95, "text": "The big bear. Well, I will be. Thirty years I have dusted that bear. You take care of him." }
+    "race_start": { "voice": "am_puck", "effect": "tape", "speed": 1.12, "text": "And they are off! Aim for the mouth, folks!" },
+    "race_win": { "voice": "am_puck", "effect": "tape", "speed": 1.08, "text": "First past the post! We have a winner!" },
+    "race_lose": { "voice": "am_puck", "effect": "tape", "speed": 1.0, "text": "So close! Try again, folks, the next race is free!" },
+    "bear_sold": { "voice": "am_puck", "effect": "tape", "speed": 0.95, "text": "The big bear! Ladies and gentlemen, somebody has won the big bear! Thirty years he has sat on that shelf!" }
   }
 }

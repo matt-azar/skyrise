@@ -8,12 +8,12 @@
 	},
 	"tanks": {
 		"ocean": {"depth": "Surface to 30 m", "blurb": "One hundred thousand gallons. The stairs go down beside it."},
-		"harbor": {"depth": "5 m", "blurb": "The water outside, brought inside and asked to wait."},
-		"reef": {"depth": "10 m", "blurb": "Every color here is being used for something."},
-		"kelp": {"depth": "10 to 30 m", "blurb": "Grows half a meter on a good day. Stand still and it wins."},
-		"nine": {"depth": "", "blurb": "This exhibit is resting."},
-		"jellies": {"depth": "200 m", "blurb": "They go where the water goes."},
-		"den": {"depth": "30 m", "blurb": "She is out more often than you would think."},
+		"harbor": {"depth": "5 m", "blurb": "Fish from the harbor outside. The water is pumped in and filtered."},
+		"reef": {"depth": "10 m", "blurb": "Corals and fish from the Indian and Pacific oceans."},
+		"kelp": {"depth": "10 to 30 m", "blurb": "Giant kelp can grow half a meter in a day."},
+		"nine": {"depth": "", "blurb": "This exhibit is closed."},
+		"jellies": {"depth": "200 m", "blurb": "Jellies drift with the current."},
+		"den": {"depth": "30 m", "blurb": "Prospera, a giant Pacific octopus, lives here."},
 		"well": {"depth": "", "blurb": "Please keep back from the edge."}
 	}
 }

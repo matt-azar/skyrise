@@ -83,7 +83,7 @@ func _physics_process(delta: float) -> void:
 		charge = minf(charge + _speed * delta / FULL_TURNS, 1.0)
 		if charge >= 1.0 and not _best:
 			_best = true
-			Captions.say(self, "White, all the way down the corridor. Somebody can sleep.")
+			Captions.say(self, "The lamps are white. You can stop for now.")
 	elif charge > 0.0:
 		charge = maxf(charge - delta / FADE_SECONDS, 0.0)
 	else:

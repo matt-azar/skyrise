@@ -1,6 +1,6 @@
 extends Prop
-## A metal detector to walk through. It minds what the player carries, and it
-## counts. Every fourth time it counts one too many.
+## A metal detector to walk through. It sounds an alarm when the player carries
+## metal, and it counts who comes through.
 
 const HALF := 0.5
 const GREEN := "#7fe0a0 g1.8"
@@ -62,16 +62,16 @@ func _process(delta: float) -> void:
 func walked() -> void:
 	var held := Hands.carried(self)
 	passes += 1
-	count += 2 if passes % 4 == 0 else 1
+	count += 1
 	_until = 3.0
 	SecurityIntake.of(self).finish(&"arch")
 	if SecurityThings.is_metal(held):
 		_reading.text = held.title.to_upper().left(22)
 		_show(RED)
 		sound("security_intake_alarm", Vector3(0, 2.1, 0), -8.0)
-		Captions.say(self, "It minds the %s. It lets you through." % held.title.to_lower())
+		Captions.say(self, "The %s set off the detector. You can leave it in the dish." % held.title.to_lower())
 	else:
-		_reading.text = "TWO PERSONS" if passes % 4 == 0 else ("NOTHING ON YOU" if held == null else "THAT IS ALLOWED")
+		_reading.text = "CLEAR"
 		_show(GREEN)
 		sound("security_intake_clear", Vector3(0, 2.1, 0), -10.0)
 

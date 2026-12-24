@@ -158,12 +158,12 @@ func _on_pressed(event: InputEvent) -> void:
 	if which == 2:
 		_looks += 1
 		if _looks < 2:
-			Captions.say(self, "Look, then. It is getting no lighter.")
+			Captions.say(self, "It is getting darker. Look along the hills now.")
 			_start_look()
 			_clock = CLOSED - 3.0
 			_said.append("enclosed")
 			return
-		_report(TAKEN, "Cassius decides for himself. He never did like waiting.")
+		_report(TAKEN, "Cassius will not wait. He decides for himself.")
 		return
 	_report(TAKEN if which == 0 else FRIENDS, "")
 
@@ -187,7 +187,7 @@ func _report(what: int, instead: String) -> void:
 			return 8.0)
 	else:
 		_after.append(func() -> float:
-			Captions.say(self, "It is quiet below. The next line in the book is Cassius’s, and for once he has nothing to say.", 6.0)
+			Captions.say(self, "Cassius knows that they are friends. He does not answer.", 6.0)
 			return 6.2)
 		_after.append(func() -> float:
 			_below.speak("rome_field/friends")

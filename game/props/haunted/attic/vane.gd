@@ -1,7 +1,7 @@
 class_name HauntedVane
 extends HauntedAtticProp
 ## The weathervane's rod comes down through the roof to a dial on a table. It
-## does not care for the wind. It points at whoever nearby is not at rest.
+## points at whoever nearby is not at rest, and north when all of them are.
 
 const PLACES: Dictionary[String, Array] = { # On the plan, and how many floors down.
 	"josiah": [0.0, -10.0, 2], "adelaide": [-8.0, 11.0, 1], "ambrose": [-16.0, 8.0, 3], "tansy": [16.0, 0.0, 2],
@@ -36,10 +36,7 @@ func _ready() -> void:
 		_angle += TAU * 2.0 + 1.0
 		sound("hotel_lib_globe", Vector3(0, 0.9, 0), -8.0, 1.3)
 		_wait = 0.0
-		if points_at == "you":
-			Captions.say(self, "It comes round to you every time.")
-		else:
-			Captions.say(self, "It goes round twice, and back to %s." % _name.text.replace("The ", "the ")))
+		Captions.say(self, "It goes round twice and stops where it was."))
 
 
 func _process(delta: float) -> void:
@@ -59,7 +56,7 @@ func _find() -> void:
 	var at_home := house()
 	var here := position
 	var best := INF
-	points_at = "you"
+	points_at = ""
 	if at_home != null:
 		for id: String in PLACES:
 			var place: Array = PLACES[id]
@@ -67,9 +64,9 @@ func _find() -> void:
 			if not at_home.is_rested(id) and away < best:
 				best = away
 				points_at = id
-	if points_at == "you":
-		_name.text = "You"
-		_under.text = "there is nobody else left"
+	if points_at.is_empty():
+		_name.text = "North"
+		_under.text = ""
 	else:
 		_name.text = String(HauntedHouse.spirit(points_at).get("room", ""))
 		_under.text = DOWN[int(PLACES[points_at][2])]
@@ -77,13 +74,7 @@ func _find() -> void:
 
 ## Which way to turn the rod so that its -Z end points there.
 func _bearing() -> float:
-	var way := Vector2.ZERO
-	if points_at == "you":
-		var player := get_tree().get_first_node_in_group(&"player") as Player
-		if player == null:
-			return 0.0
-		var from := player.global_position - global_position
-		way = Vector2(from.x, from.z)
-	elif not points_at.is_empty():
+	var way := Vector2.UP
+	if not points_at.is_empty():
 		way = Vector2(float(PLACES[points_at][0]) - position.x, float(PLACES[points_at][1]) - position.z)
 	return atan2(-way.x, -way.y) - rotation.y

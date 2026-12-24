@@ -31,7 +31,7 @@ func _ready() -> void:
 		_move(not is_open)
 		sound("moby_inn_scrape", Vector3(0, 0.3, 0.3), -8.0)
 		if is_open and offered == 0:
-			Captions.say(self, "“This fire-place made a very appropriate little shrine or chapel.” Somebody has left him his supper."), _board)
+			Captions.say(self, "“This fire-place made a very appropriate little shrine or chapel.” There is a biscuit in front of the figure."), _board)
 	for side: float in [-1.0, 1.0]:
 		tube([Vector3(side * 0.17, 0.27, 0.27), Vector3(side * 0.17, 0.05, 0.27), Vector3(side * 0.17, 0.06, 0.05)], 0.010, MobyInnParts.IRON)
 		ball(0.021, Vector3(side * 0.17, 0.285, 0.27), MobyInnParts.BRASS)
@@ -55,7 +55,7 @@ func _ready() -> void:
 		var tall := 0.035 + 0.01 * (i % 3)
 		tube([Vector3(x, 1.226, 0.24), Vector3(x + 0.008, 1.226, 0.24 + tall), Vector3(x + 0.03, 1.226, 0.25 + tall), Vector3(x + 0.036, 1.226, 0.265)], 0.0038, MobyInnParts.BONE)
 	handle("Look at the fish hooks", Vector3(0.6, 0.08, 0.2), Vector3(-0.2, 1.25, 0.26), func(_player: Player) -> void:
-		Captions.say(self, "“Outlandish bone fish hooks.” Each is carved a little differently, for a different fish. He could tell you which."))
+		Captions.say(self, "“Outlandish bone fish hooks.” Each is carved a little differently, for a different fish."))
 	_move(false, true)
 	set_process(false)
 
@@ -109,11 +109,11 @@ func _on_yojo(player: Player) -> void:
 		Hands.of(player).discard()
 		_offer()
 	elif offered > 0 and not has_biscuit:
-		Captions.say(self, "The biscuit is gone. Yojo has not moved, and has no crumbs.")
+		Captions.say(self, "The biscuit is gone.")
 	elif offered > 0:
-		Captions.say(self, "“He never moved his lips.” He seems content.")
+		Captions.say(self, "“He never moved his lips.”")
 	else:
-		Captions.say(self, "Yojo. He is small, he shines, and he has been carried a long way in a warm pocket. He likes a few shavings burnt, and a biscuit.")
+		Captions.say(self, "Yojo, Queequeg’s little god. Queequeg burns a few shavings in front of him and offers him a biscuit.")
 
 
 func _offer() -> void:
@@ -139,4 +139,4 @@ func _offer() -> void:
 	offered += 1
 	fact("moby_inn_yojo")
 	_show()
-	Captions.say(self, "You blow off the ashes and make “a polite offer of it.” He leaves it with you to think about.")
+	Captions.say(self, "You blow off the ashes and make “a polite offer of it.”")

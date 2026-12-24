@@ -28,7 +28,7 @@ func _ready() -> void:
 	loop("loop_moby_town_fire", Vector3(0, 0.7, 0), -14.0, 7.0).autoplay = true
 	handle("Warm your hands", Vector3(0.24, 0.84, 0.58), Vector3(0.17, 0.44, 0), func(_player: Player) -> void:
 		sound("moby_town_rub", Vector3(0, 0.8, 0), -8.0)
-		Captions.say(self, ["Better. Give them a minute.", "Now the front of you is in July and the back is still in December.", "This is what the crew is not doing, wherever they are."].pick_random() as String))
+		Captions.say(self, ["The coals are hot.", "Your hands are warm."].pick_random() as String))
 	handle("Take some chestnuts", Vector3(0.32, 0.12, 0.48), Vector3(-0.115, 0.8, 0), _take)
 	Blocks.light_from_probes(self)
 	PierFood.only_near(self, 14.0)
@@ -58,5 +58,5 @@ func _take(player: Player) -> void:
 	PierFood.edible(held, "Eat one", 5, "moby_town_nut", func(left: int) -> void:
 		nuts[left].hide()
 		if left == 4:
-			Captions.say(player, "Hot all the way through."))
+			Captions.say(player, "The chestnut is hot."))
 	Hands.of(player).take(held)

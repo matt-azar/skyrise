@@ -4,10 +4,10 @@ extends Prop
 ## boards above.
 
 const WRITING: Array[Array] = [
-	["COUNT THE WHEELS", "NOT THE SHEEP", "1 2 3 4 5 6"],
-	["4 WEEKS NIGHTS", "IIII IIII IIII IIII", "WHO TURNS IT OFF"],
-	["DEAR ROSE", "IT IS NOT DARK HERE", "IT IS ONLY FAR"],
-	["I SLEPT HERE", "SO DID IVY", "NOT THE SAME NIGHT"],
+	["ABEL  1931", "FAUST  1934", "ELIAS  1934"],
+	["4 WEEKS NIGHTS", "IIII IIII IIII IIII", "HOME MAY 9"],
+	["DEAR ROSE", "PAID ON FRIDAY", "HOME ON SUNDAY"],
+	["G. MARSH", "ONE NIGHT", "MAY 1952"],
 ]
 
 @export var writing := 0
@@ -38,6 +38,3 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_breath += delta
 	_station.view.position.y = 0.78 - _station.position.y + 0.006 * sin(_breath * 1.4)
-	if _breath > 14.0 and _breath - delta <= 14.0:
-		sound("plant_knock", Vector3(0, -2, 0), -12.0, 0.8)
-		Captions.say(self, "Through the pillow, the wheels. One of them is out of step.")

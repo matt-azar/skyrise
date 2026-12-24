@@ -1,14 +1,14 @@
 class_name HauntedMicroscope
 extends Prop
 ## The doctor's microscope and five slides: a tear, dust, a moth's wing, cellar
-## water, and something he could not name.
+## water, and the eye of a carp.
 
 const SLIDES: Array[Array] = [
-	["Dust, from the parlor", "It has furniture in it."],
-	["Moth, wing of", "Each scale has a small M on it."],
-	["Tear, my own", "Salt, mostly. The rest is on page four."],
-	["Cellar water", "Two of them are waltzing."],
-	["Unknown", "It was looking first."],
+	["Dust, from the parlor", "Magnified 60 times."],
+	["Moth, wing of", "Magnified 60 times."],
+	["Tear, dried", "Magnified 100 times."],
+	["Cellar water", "Magnified 200 times."],
+	["Carp, eye of", "Magnified 10 times."],
 ]
 
 var slide := 0
@@ -100,7 +100,7 @@ class Eye extends Control:
 			1: _wing(alpha)
 			2: _tear(alpha)
 			3: _pond(alpha)
-			4: _unknown(alpha)
+			4: _carp(alpha)
 
 	## Tiny chairs, a sofa, a lamp and a grandfather clock, with fluff.
 	func _dust(alpha: float) -> void:
@@ -162,7 +162,7 @@ class Eye extends Control:
 			var at := Vector2(_dice.randf_range(-0.9, 0.9), _dice.randf_range(-0.9, 0.9)) + Vector2(sin(time * 0.2 + i), cos(time * 0.17 + i * 2.0)) * 0.06
 			draw_arc(at, _dice.randf_range(0.015, 0.05), 0, TAU, 20, _ink(alpha * 0.6, Color("3a6a3a")), 0.006)
 			draw_circle(at, 0.007, _ink(alpha * 0.7, Color("3a6a3a")))
-		var turn := time * 0.7 # The two that dance.
+		var turn := time * 0.7 # Two of them turn together.
 		var place := Vector2(cos(time * 0.23), sin(time * 0.31)) * 0.3
 		for side: float in [-1.0, 1.0]:
 			var body := place + Vector2.from_angle(turn) * 0.1 * side
@@ -173,9 +173,9 @@ class Eye extends Control:
 				var out := Vector2.from_angle(TAU * i / 14.0 + 0.2 * sin(time * 6.0 + i))
 				draw_line(body + out * 0.085, body + out * 0.115, _ink(alpha * 0.8), 0.005)
 
-	## It fills the view, and it blinks.
-	func _unknown(alpha: float) -> void:
-		var look := Vector2(sin(time * 0.6), sin(time * 0.43)) * 0.1 * clampf(4.0 - time, 0.0, 1.0)
+	## It fills the view.
+	func _carp(alpha: float) -> void:
+		var look := Vector2.ZERO
 		draw_circle(Vector2.ZERO, 0.97, _ink(alpha, Color("d8cfae")))
 		for i: int in 40:
 			var way := Vector2.from_angle(TAU * i / 40.0 + _dice.randf() * 0.1)
@@ -184,9 +184,5 @@ class Eye extends Control:
 		for i: int in 60:
 			var way := Vector2.from_angle(TAU * i / 60.0)
 			draw_line(look + way * 0.2, look + way * _dice.randf_range(0.36, 0.45), _ink(alpha * 0.6, Color("9ac0a0")), 0.007)
-		draw_circle(look, 0.2 + 0.02 * sin(time * 1.3), _ink(alpha, Color.BLACK))
+		draw_circle(look, 0.2, _ink(alpha, Color.BLACK))
 		draw_circle(look + Vector2(-0.07, -0.08), 0.045, _ink(alpha, Color(1, 1, 1, 0.8)))
-		var shut := clampf(1.0 - absf(fmod(time, 5.0) - 4.6) * 9.0, 0.0, 1.0)
-		if shut > 0.0:
-			draw_rect(Rect2(-1.1, -1.1, 2.2, 1.1 * shut), _ink(alpha, Color("8a5a48")))
-			draw_rect(Rect2(-1.1, 1.1 - 1.1 * shut, 2.2, 1.1 * shut), _ink(alpha, Color("8a5a48")))

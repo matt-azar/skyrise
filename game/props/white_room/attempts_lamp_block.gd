@@ -1,12 +1,12 @@
 extends Prop
-## A gray lamp. Knock on it, and it lights once it has thought about it.
+## A gray lamp. Knock on it, and it lights a little later.
 
 const GRAY := "#8f9295 r0.95"
 const LIT := "#ffe9c4 r0.9 g1.6"
-const THINKING := 2.4
+const DELAY := 2.4
 
 var is_on := false
-var thinking := false
+var waiting := false
 
 var _head: MeshInstance3D
 var _light: OmniLight3D
@@ -22,13 +22,11 @@ func _ready() -> void:
 
 func _knock(_player: Player) -> void:
 	sound("white_room_attempts_knock", Vector3(0, 0.4, 0), -5.0, 1.25)
-	if thinking:
+	if waiting:
 		return
-	thinking = true
-	await get_tree().create_timer(THINKING * 0.35, false).timeout
-	Captions.say(self, "It thinks about it." if not is_on else "It had only just started.", 1.8)
-	await get_tree().create_timer(THINKING * 0.65, false).timeout
-	thinking = false
+	waiting = true
+	await get_tree().create_timer(DELAY, false).timeout
+	waiting = false
 	is_on = not is_on
 	sound("white_room_attempts_think", Vector3(0, 0.4, 0), -8.0, 1.0 if is_on else 0.7)
 	_show()

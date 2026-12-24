@@ -131,9 +131,9 @@ static func towel() -> Held:
 		Sounds.play(player, "gym_pool_towel", Vector3.ZERO, -6.0)
 		if pool != null and pool.is_wet():
 			pool.dry()
-			Captions.say(player, "Dry. Warm, too.")
+			Captions.say(player, "You are dry.")
 		else:
-			Captions.say(player, "You are dry already. It is still a good towel.")
+			Captions.say(player, "You are dry already.")
 	item.data["density"] = 1.1
 	item.mass = 0.5
 	return item
@@ -169,7 +169,7 @@ static func _reach(player: Player) -> void:
 			closest = way.normalized().dot(ahead)
 			best = body
 	if best == null:
-		Captions.say(player, "Nothing out there to reach.")
+		Captions.say(player, "There is nothing in reach.")
 		return
 	pool.ripple(pool.to_local(best.global_position), 0.4)
 	pool.sound("gym_pool_wade", pool.to_local(best.global_position), -8.0)

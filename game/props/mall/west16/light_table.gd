@@ -35,7 +35,7 @@ func _begin() -> void:
 		sound("page", Vector3(0, 0.9, 0), -6.0)
 	_lay_out()
 	if _prints.is_empty():
-		Captions.say(self, "Nothing on it but light. The machine makes the pictures.")
+		Captions.say(self, "There are no prints on it. Have a camera developed first.")
 
 
 func _on_key(event: InputEvent) -> void:

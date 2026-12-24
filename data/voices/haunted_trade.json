@@ -1,22 +1,15 @@
 {
   "lines": {
-    "josiah_begin": { "voice": "bm_lewis", "effect": "far", "speed": 0.88, "text": "Ah. Somebody has read the card." },
-    "josiah_bell": { "voice": "bm_lewis", "effect": "far", "speed": 0.88, "text": "Seven. Nobody bothers with all seven." },
-    "josiah_front": { "voice": "bm_lewis", "effect": "far", "speed": 0.88, "text": "I buried four thousand people from this room, and I was late to my own." },
-    "josiah_good": { "voice": "bm_lewis", "effect": "far", "speed": 0.85, "text": "Very good. Close the lid softly." },
-    "josiah_thanks": { "voice": "bm_lewis", "effect": "far", "speed": 0.85, "text": "There. That is how it is done." },
-    "josiah_slam": { "voice": "bm_lewis", "effect": "far", "speed": 0.88, "text": "Softly, I said. But thank you." },
-    "in_there_1": { "voice": "bf_emma", "effect": "far", "text": "Excuse me. Is somebody in there?" },
-    "in_there_2": { "voice": "bm_george", "effect": "far", "text": "Take your time. We are in no hurry." },
-    "in_there_3": { "voice": "bf_isabella", "effect": "far", "text": "Sorry. I thought this one was mine." },
-    "in_there_4": { "voice": "bm_daniel", "effect": "far", "text": "Do mind the varnish." },
-    "in_there_5": { "voice": "bf_emma", "effect": "far", "text": "It suits you. Everybody says so." },
-    "phone_order": { "voice": "bf_emma", "effect": "phone", "text": "Merrow and Daughter, order desk. No, you called us. People do." },
-    "phone_order_2": { "voice": "bf_emma", "effect": "phone", "text": "We have you down for one. No date yet. Would you like to leave it open?" },
-    "phone_cemetery": { "voice": "bm_george", "effect": "phone", "text": "Evergreen Hill. Yes, we have room. We have nothing but room. It is very quiet since the trolley stopped." },
-    "phone_cemetery_2": { "voice": "bm_george", "effect": "phone", "text": "Evergreen Hill again. They were asking after you. I said you were well." },
-    "phone_stable": { "voice": "am_michael", "effect": "phone", "text": "Doyle's Stable. Bishop? No, he never came back to us. He stayed with the hearse. He liked the work." },
-    "phone_stable_2": { "voice": "am_michael", "effect": "phone", "text": "He was fond of an apple. Hold it out flat. He is polite about fingers." },
-    "phone_you": { "voice": "af_heart", "effect": "phone", "speed": 0.95, "text": "Hello? Oh, good. It is you. I was hoping you would not answer." }
+    "josiah_front": { "voice": "bm_lewis", "effect": "far", "speed": 0.88, "text": "Thank you for doing it over. It was too short the first time." },
+    "josiah_good": { "voice": "bm_lewis", "effect": "far", "speed": 0.85, "text": "You may close the lid now. Softly, please." },
+    "josiah_thanks": { "voice": "bm_lewis", "effect": "far", "speed": 0.85, "text": "Thank you. That was well done." },
+    "josiah_slam": { "voice": "bm_lewis", "effect": "far", "speed": 0.88, "text": "A little hard, but thank you." },
+    "phone_order": { "voice": "bf_emma", "effect": "phone", "text": "Merrow and Daughter, order desk. The office is closed until Monday. You may leave a message with the chapel." },
+    "phone_order_2": { "voice": "bf_emma", "effect": "phone", "text": "Order desk. The plain pine is eighteen dollars, and we deliver below Fourteenth Street." },
+    "phone_cemetery": { "voice": "bm_george", "effect": "phone", "text": "Evergreen Hill Cemetery. The gate is open from eight to five. The trolley no longer stops here, so please send a carriage." },
+    "phone_cemetery_2": { "voice": "bm_george", "effect": "phone", "text": "Evergreen Hill. The Merrow plot was paid for in 1871 and is in good order." },
+    "phone_stable": { "voice": "am_michael", "effect": "phone", "text": "Doyle's Stable. Bishop? He is not here. The Merrows bought him outright, and he was kept at the house." },
+    "phone_stable_2": { "voice": "am_michael", "effect": "phone", "text": "He likes an apple. Hold it out on a flat hand." },
+    "phone_you": { "voice": "af_heart", "effect": "phone", "speed": 0.95, "text": "Hello, is this Doyle's Stable? I beg your pardon. I asked the operator for Doyle's." }
   }
 }

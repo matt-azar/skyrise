@@ -220,7 +220,7 @@ func test_small_things() -> void:
 	trap.restore(saved(trap))
 	equal(trap.crowd, 1, "the pegs")
 	var trumpet := await enter("HeavensTrumpet")
-	await reach(trumpet, Vector3(0, 0, 0.9), "Be the crowd")
+	await reach(trumpet, Vector3(0, 0, 0.9), "Shout for the crowd")
 	check(Captions.showing(self).contains("satisfied"), "the crowd is silent")
 	var bench := await enter("HeavensBench")
 	for i: int in 2:

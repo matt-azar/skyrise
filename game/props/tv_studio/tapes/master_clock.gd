@@ -41,7 +41,7 @@ func _process(delta: float) -> void:
 		return
 	_wait += 1.0
 	_left /= 2.0 if _left < 4.0 else 1.25
-	if _left < 0.01: # Nobody ever sees it go back.
+	if _left < 0.01: # It starts again.
 		_left = 60.0 - START
 	_point()
 	if get_viewport().get_camera_3d() != null and get_viewport().get_camera_3d().global_position.distance_to(global_position) < 6.0:

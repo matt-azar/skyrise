@@ -1,6 +1,6 @@
 extends Prop
 ## A floor pump with a gauge. With a ball in hand it goes into the ball, and the
-## flat one by the wall comes back to life after a few strokes.
+## flat one by the wall can be used after a few strokes.
 
 const FULL := 1.0
 const STROKE := 0.13
@@ -40,7 +40,7 @@ func _pump(player: Player) -> void:
 		ball.pump_up(minf(ball.air + STROKE, FULL + 0.08))
 		pounds = remap(ball.air, 0.5, 1.0, 1.0, 8.0)
 		if ball.air >= FULL + 0.07:
-			Captions.say(self, "Nine pounds. That will do.", 2.0)
+			Captions.say(self, "Nine pounds. The ball is full.", 2.0)
 	stroke.parallel().tween_method(_point, 0.0, pounds, 0.3)
 	stroke.tween_interval(0.9)
 	stroke.tween_method(_point, pounds, 0.0, 0.8)

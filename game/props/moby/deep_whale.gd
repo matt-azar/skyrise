@@ -24,10 +24,9 @@ const SOLID: Array[Array] = [
 	[Vector3(3.0, 3.9, 7.2), Vector3(0, 0.2, -6.4)], [Vector3(4.2, 4.6, 7.6), Vector3(0, 0, 1.0)], [Vector3(2.0, 3.2, 3.8), Vector3(0, 0.2, 6.6)],
 ]
 const FIRST := "west"
-const STAYS := Vector2(28.0, 70.0)
+const STAYS := Vector2(120.0, 300.0)
 const CLEAR := 1.6 # Metres he keeps from the player's body when he comes
 const NOTICES := 4.6 # How near his eye anyone must stand
-const TOO_SMALL := 0.02
 
 var pose := FIRST
 var met := false # He has looked at the player.
@@ -44,7 +43,6 @@ var _next := "" # Where he would like to be
 var _lid := 0.85
 var _gaze := Vector2.ZERO
 var _voice: AudioStreamPlayer3D
-var _rumbling := false
 var _hush := 0.0
 
 
@@ -176,8 +174,8 @@ func _touch(_player: Player) -> void:
 	_hush = 5.0
 	if not touched:
 		touched = true
-		Captions.say(self, "He is warm.", 3.5)
-	_wait = minf(_wait, 6.0) # And that is as much as he will have.
+		Captions.say(self, "His skin is warm.", 3.5)
+	_wait = minf(_wait, 6.0) # Then he goes, once nobody looks.
 	_next = "leaving"
 
 
@@ -192,7 +190,7 @@ func _process(delta: float) -> void:
 		_wait = 1.5
 		_try_to_leave()
 	if not near or not is_here():
-		_mutter(delta, player, 0.0)
+		_mutter(delta, 0.0)
 		return
 	_age += delta
 	whale.swim(delta, 0.055)
@@ -234,23 +232,17 @@ func _watch(delta: float, player: Player) -> void:
 	if sees and _lid < 0.3 and not met:
 		met = true
 		Pequod.enter(self, "deep")
-	_mutter(delta, player, clampf(1.6 - away / NOTICES, 0.0, 1.0) if away < NOTICES * 1.6 else 0.0)
+	_mutter(delta, clampf(1.6 - away / NOTICES, 0.0, 1.0) if away < NOTICES * 1.6 else 0.0)
 
 
-## A sound felt more than heard.
-func _mutter(delta: float, player: Player, loud: float) -> void:
+## His low voice, near his head.
+func _mutter(delta: float, loud: float) -> void:
 	var now := move_toward(_voice.volume_linear, loud, delta * 0.35)
 	if now > 0.0 and not _voice.playing:
 		_voice.play()
 	elif now <= 0.0 and _voice.playing:
 		_voice.stop()
 	_voice.volume_linear = now
-	if now > TOO_SMALL:
-		player.rumble = now * 0.0016
-		_rumbling = true
-	elif _rumbling:
-		player.rumble = 0.0
-		_rumbling = false
 
 
 func is_awake() -> bool:
@@ -266,10 +258,3 @@ func restore(state: Dictionary) -> void:
 	touched = bool(state.get("touched", false))
 	var was := String(state.get("pose", FIRST))
 	_go(was if POSES.has(was) else FIRST)
-
-
-func _exit_tree() -> void:
-	if _rumbling:
-		var player := MobyDeep.player_near(self) if is_inside_tree() else null
-		if player != null:
-			player.rumble = 0.0

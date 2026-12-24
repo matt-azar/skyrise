@@ -1,5 +1,5 @@
 extends Prop
-## Mt. Harrow. A spoon of soda, then the vinegar. After the first time, it knows.
+## Mt. Harrow. A spoon of soda, then the vinegar.
 
 const RIM := Vector3(0, 0.33, 0)
 
@@ -41,9 +41,6 @@ func use() -> void:
 	if _busy:
 		return
 	if not soda:
-		if times > 0 and times % 2 == 1: # It has had enough of waiting.
-			go_off()
-			return
 		soda = true
 		sound("school_pour", RIM, -14.0, 1.8)
 	else:
@@ -57,11 +54,9 @@ func go_off() -> void:
 	times += 1
 	soda = false
 	_show()
-	await get_tree().create_timer(0.7 if times % 2 == 1 else 0.05, false).timeout
+	await get_tree().create_timer(0.7, false).timeout
 	sound("school_volcano", RIM, -5.0)
 	fact("school_volcano")
-	if times % 2 == 0:
-		Captions.say(self, "You hadn't poured it yet.")
 	_foam.visible = true
 	_foam.scale = Vector3(0.12, 0.6, 0.12)
 	_foam.position.y = 0.12

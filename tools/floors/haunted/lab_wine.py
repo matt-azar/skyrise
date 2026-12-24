@@ -123,7 +123,7 @@ PLACED = [
     P("lab_wine_bracket_a", "haunted_house_bracket", 11.55, -5.08, 180, y=1.8, shines=True),
     P("lab_wine_bracket_b", "haunted_house_bracket", 19.85, -13.8, -90, y=1.8, shines=True, energy=.7),
     P("lab_wine_crates", "haunted_lab_cellar_crates", 19.0, -14.55),
-    P("lab_wine_hidden", "haunted_lab_words", 14.45, -14.84, 0, y=2.38, text="pull the eldest", height=.13, color="8affc8", face="hand", hidden=True),
+    P("lab_wine_hidden", "haunted_lab_words", 14.45, -14.84, 0, y=2.38, text="pull the 1871", height=.13, color="8affc8", face="hand", hidden=True),
     P("lab_wine_web_a", "haunted_lab_web", 8.1, -14.6, 60, y=2.6, size=.8, seed_number=4.0, spider=True),
     P("lab_wine_web_b", "haunted_lab_web", 17.0, -5.12, 180, y=2.6, size=.7, seed_number=6.0),
     P("lab_wine_web_c", "haunted_lab_web", 14.14, -14.0, -90, y=2.55, size=.5, seed_number=8.0),

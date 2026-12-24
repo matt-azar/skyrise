@@ -141,8 +141,8 @@ PLACES=[]
 def shelf(id,x,z,yaw,fill,**k): PLACES.append(P("library_"+id,"radio_library_shelf",x,z,yaw,fill=fill,**k))
 for i,x in enumerate((9.9,11.9,13.9)): shelf(f"north_{i+1}",x,3.26,0,i,sign_text=["SPOKEN WORD","REFERENCE ONLY","WEATHER"][i])
 for i,x in enumerate((11.2,13.2)):
-    shelf(f"row_a_n{i+1}",x,5.42,180,(i+1)%3,sign_text=["EASY LISTENING","DIFFICULT LISTENING"][i]); shelf(f"row_a_s{i+1}",x,5.78,0,(i+2)%3,sign_text=["DANCE","DO NOT DANCE"][i])
-    shelf(f"row_b_n{i+1}",x,7.52,180,(i+1)%3,sign_text=["ORGAN","MORE ORGAN"][i])
+    shelf(f"row_a_n{i+1}",x,5.42,180,(i+1)%3,sign_text=["EASY LISTENING","JAZZ"][i]); shelf(f"row_a_s{i+1}",x,5.78,0,(i+2)%3,sign_text=["DANCE","WALTZES"][i])
+    shelf(f"row_b_n{i+1}",x,7.52,180,(i+1)%3,sign_text=["ORGAN","CHOIRS"][i])
 shelf("row_b_s1",11.2,7.88,0,0,gap=True,sign_text="SHELF 4"); shelf("row_b_s2",13.2,7.88,0,2,sign_text="SHELF 5")
 for i in range(4): shelf(f"east_{i+1}",19.66,4.6+2*i,-90,i%3)
 PLACES+=[P("library_ladder","radio_library_ladder",19.66,7.6,-90),P("library_rail","radio_library_rail",19.66,7.6,-90),P("library_tin","radio_library_tin",19.66,10.05,-83,2.477)]

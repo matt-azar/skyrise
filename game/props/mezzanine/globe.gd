@@ -1,13 +1,11 @@
 extends Prop
-## A floor globe. However hard it is pushed, it comes to rest facing the same
-## stretch of empty ocean.
+## A floor globe that spins and slows to a stop.
 
 const MIDDLE := Vector3(0, 0.78, 0)
-const HOME := -0.62
+const START := -0.62
 
 var _ball: Node3D
 var _spin: Tween
-var _pushes := 0
 
 
 func _ready() -> void:
@@ -24,7 +22,7 @@ func _ready() -> void:
 	skin.roughness = 0.4
 	round_mesh.material = skin
 	part(round_mesh, Vector3.ZERO, _ball)
-	_ball.rotation.y = HOME
+	_ball.rotation.y = START
 	var ring: Array[Vector3] = []
 	for i: int in 25:
 		ring.append(Vector3(sin(i * PI / 24.0) * 0.255, cos(i * PI / 24.0) * 0.255, 0))
@@ -34,14 +32,9 @@ func _ready() -> void:
 
 
 func push() -> void:
-	_pushes += 1
 	if _spin != null:
 		_spin.kill()
 	sound("mezzanine/globe", MIDDLE, -6.0, randf_range(0.9, 1.1))
-	var turns := floorf((_ball.rotation.y - HOME) / TAU) + 3.0 + randi() % 2
+	_ball.rotation.y = fposmod(_ball.rotation.y, TAU)
 	_spin = create_tween().set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
-	_spin.tween_property(_ball, "rotation:y", HOME + turns * TAU, 5.0)
-	_spin.tween_callback(func() -> void:
-		_ball.rotation.y = HOME
-		if _pushes == 3:
-			Captions.say(self, "The same empty ocean. It is a very good bearing, or a very bad one."))
+	_spin.tween_property(_ball, "rotation:y", _ball.rotation.y + randf_range(2.5, 4.0) * TAU, 5.0)

@@ -1,6 +1,6 @@
 extends Prop
 ## A framed plan of one storey with the way out, drawn from the floor's own data.
-## Some of what it shows is not there, and one room that is there is missing.
+## It shows three rooms that were never built and leaves out 2508.
 
 @export var storey := 2
 ## Where this plan hangs, as x and z in the floor's plan.
@@ -95,7 +95,7 @@ class Plan extends Control:
 		draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-9, -16), tip + Vector2(9, -16)]), RED)
 		draw_circle(_at(here.x, here.y), 9.0, RED, true, -1.0, true)
 		_text("You are here", _at(here.x, here.y) + Vector2(side * 66, -14), 18, "serif", RED)
-		_text("Leave by the stairs. Walk. Close every door behind you, including the ones you did not open.", Vector2(520, 758), 20, "serif", INK)
+		_text("Leave by the stairs. Walk. Close every door behind you.", Vector2(520, 758), 20, "serif", INK)
 
 	func _at(x: float, z: float) -> Vector2:
 		return MIDDLE + Vector2(x, z) * Vector2(SCALE, SCALE)
@@ -109,7 +109,7 @@ class Plan extends Control:
 		gaps.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.at < b.at)
 		for gap: Dictionary in gaps:
 			if storey == 3 and wall.id == "motel_front":
-				break # Nobody has drawn a door here.
+				break # No door is drawn here.
 			_line(from + along * start, from + along * (gap.at - gap.width / 2.0))
 			start = gap.at + gap.width / 2.0
 		_line(from + along * start, to)

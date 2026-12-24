@@ -59,7 +59,7 @@ func _on_used(_player: Player) -> void:
 		_voice.speak("rome_field/eagles")
 		_next = 5.0
 	else:
-		Captions.say(self, "You wait. Nothing comes while you watch.")
+		Captions.say(self, "No birds come while you are standing here.")
 	_show()
 
 

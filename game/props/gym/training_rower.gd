@@ -1,7 +1,7 @@
 class_name GymRower
 extends Prop
 ## A rowing machine. Its board shows two boats on a river of bulbs: the player's,
-## and Tomi's best of 1974, which never has a bad day.
+## and Tomi's best of 1974.
 
 const METERS := 500.0
 const RECORD := "row_500"
@@ -138,7 +138,7 @@ func _finish() -> void:
 	sound("gym_training_bell", FACE, -12.0, 1.4)
 	var line := "500 meters in %s, %d strokes." % [GymClub.written(RECORD, clock), strokes]
 	if clock < float(GymClub.records()[RECORD].mark):
-		line += " Tomi will ask for a rematch."
+		line += " That beats Tomi."
 	elif is_best:
 		line += " Your best."
 	Captions.say(self, line)

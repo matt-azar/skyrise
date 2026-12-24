@@ -64,7 +64,7 @@ func _ready() -> void:
 	_glow.distance_fade_begin = 40.0
 	_voice = loop("loop_plant_unknown", CENTER, -3.0, 34.0)
 	_voice.unit_size = 6.0
-	handle("Touch it", Vector3(1.6, 1.1, 0.4), Vector3(0, 0.95, 2.45), _on_touched)
+	handle("Hold the brass wheel", Vector3(1.6, 1.1, 0.4), Vector3(0, 0.95, 2.45), _on_touched)
 	_show_count()
 
 
@@ -112,7 +112,7 @@ func _on_touched(_player: Player) -> void:
 	touched += 1
 	_hold = 3.2
 	fact("plant_unknown_touched")
-	Captions.say(self, ["It stops.", "It stops. It is warm where your hand is.", "It stops, a moment before you reach it.", "It waits. It has all the time there is."][mini(touched - 1, 3)])
+	Captions.say(self, "It stops while you hold it.")
 
 
 func _process(delta: float) -> void:

@@ -73,10 +73,8 @@ func _slide(now: bool, at_once := false) -> void:
 	_tween = create_tween()
 	_tween.tween_property(_lid, ^"position:x", to, 2.3).set_trans(Tween.TRANS_SINE)
 	_tween.tween_callback(_settle)
-	var house := HauntedHouse.of(self)
-	if now and house != null:
+	if now:
 		_draught.play()
-		house.gutter(global_position, 7.0, 3.0)
 	fact("haunted_offer")
 
 
@@ -99,7 +97,6 @@ func _on_dropped(_player: Player) -> void:
 		await get_tree().create_timer(FALL).timeout
 		sound("haunted_under_drop", Vector3(0, 0.6, 0), -10.0)
 		return
-	Captions.say(self, "You count. One. Two. Three. Four.", FALL - 1.0)
 	await get_tree().create_timer(FALL).timeout
 	sound("haunted_under_drop", Vector3(0, 0.6, 0), -8.0)
-	Captions.say(self, "Seven seconds. Sixty-five floors.")
+	Captions.say(self, "It fell for seven seconds.")

@@ -1,5 +1,5 @@
 extends Prop
-## The front desk's flap and drawer. Behind it is where Otis would be.
+## The front desk's flap and drawer.
 
 const INSIDE := Vector3(0.62, 0.86, 2.28) # The middle of the drawer's front.
 
@@ -83,10 +83,10 @@ func _build_drawer() -> void:
 	_thing(1, "Take the stopwatch", Vector3(-0.05, -0.081, -0.12), _stopwatch_mesh(), _take_stopwatch)
 	_thing(2, "Take a mint", Vector3(0.04, -0.081, -0.2), _tin_mesh(), func(_player: Player) -> void:
 		sound("crunch", _drawer.position, -14.0, 1.3)
-		Captions.say(self, "Peppermint. Older than it looks."))
+		Captions.say(self, "It is a peppermint."))
 	_things.append(handle("Tear off a ticket", Vector3(0.08, 0.05, 0.08), Vector3(-0.2, -0.06, -0.2), func(player: Player) -> void:
 		sound("greenhouse_snip", _drawer.position, -16.0, 1.3)
-		Hands.of(player).take(GymReception.paper(&"gym_ticket", "Ticket", Vector2(0.06, 0.034), "#e4572e r0.9", [["ADMIT ONE", 0.0095, 0.0, 0.003, GymClub.WHITE, "bold"], ["No. 000063", 0.0062, 0.0, -0.01, GymClub.WHITE, "typed"]], "Admit one. To what, it does not say.")), _drawer))
+		Hands.of(player).take(GymReception.paper(&"gym_ticket", "Ticket", Vector2(0.06, 0.034), "#e4572e r0.9", [["ADMIT ONE", 0.0095, 0.0, 0.003, GymClub.WHITE, "bold"], ["No. 000063", 0.0062, 0.0, -0.01, GymClub.WHITE, "typed"]], "Admit one. No. 000063.")), _drawer))
 
 
 func _thing(i: int, prompt: String, at: Vector3, mesh: Mesh, action: Callable) -> void:

@@ -1,5 +1,5 @@
 extends Prop
-## A door that somebody is always just behind.
+## The door to the store's back room. It is locked.
 
 
 func _ready() -> void:
@@ -7,4 +7,4 @@ func _ready() -> void:
 	box(Vector3(0.84, 0.008, 0.01), Vector3(0, 0.012, 0.04), "#ffe0b0 g1.2")
 	handle("Try the door", Vector3(0.9, 1.9, 0.08), Vector3(0, 1.05, 0.05), func(_player: Player) -> void:
 		sound("reststop_locked", Vector3(0.35, 1.0, 0.04), -6.0)
-		Captions.say(self, "There is a light on back there, and a radio."))
+		Captions.say(self, "The door is locked."))

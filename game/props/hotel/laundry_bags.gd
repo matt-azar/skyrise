@@ -2,12 +2,12 @@ extends Prop
 ## Pigeonholes of finished laundry, one for each guest room.
 
 const HOLES: Array[Array] = [
-	["2401", "2401. One nightshirt, new. The name tape is blank."], ["2402", "2402. Seven white shirts. Every one is missing the same button."],
-	["2403", "2403. Black towels only. Do not open near a window."], ["2404", "2404. Two bathrobes, wet. They were dry when they were folded."],
-	["2405", "2405. A green raincoat. Pickup was yesterday. It says so in ink that is still wet."], ["2407", "2407. A tablecloth for two, and one napkin."],
-	["2501", "2501. A black cape. Something in the lining moves over."], ["2502", "2502. Gloves, white. Oil on the fingertips."],
-	["2503", "2503. Dust sheets. Forty of them."], ["2504", "4052. Two bathrobes, inside out."],
-	["2505", "2505. Eleven pillowcases, one sock."], ["2506", "2506. A gray dress. The ticket is from 1931."]]
+	["2401", "2401. One new nightshirt."], ["2402", "2402. Seven white shirts. Two need buttons."],
+	["2403", "2403. Six black towels."], ["2404", "2404. Two bathrobes."],
+	["2405", "2405. A green raincoat. It was to be picked up yesterday."], ["2407", "2407. A tablecloth for two, and one napkin."],
+	["2501", "2501. A black cape with a red lining."], ["2502", "2502. White gloves, with oil on the fingertips."],
+	["2503", "2503. Forty dust sheets."], ["2504", "2504. Two bathrobes."],
+	["2505", "2505. Eleven pillowcases and one sock."], ["2506", "2506. A gray dress. The ticket is from 1931."]]
 
 var _parcels: Array[Node3D] = []
 

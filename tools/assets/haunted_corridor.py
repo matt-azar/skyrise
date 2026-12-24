@@ -254,7 +254,7 @@ def arc(cx, cy, rx, ry, start, stop, n=20):
 
 
 def tallies() -> Image.Image:
-	"""What Ivy penciled on the wall: eleven days, and who is winning at patience."""
+	"""What a lodger penciled on the wall: eleven days, and the scores at patience."""
 	picture = Image.new("RGBA", (900, 700), (0, 0, 0, 0))
 	draw = ImageDraw.Draw(picture)
 	gray = "#2b2825"
@@ -266,10 +266,10 @@ def tallies() -> Image.Image:
 			stroke(draw, [(x - 18, 135), (x + 98, 82)], gray, 5)
 		x += 165
 	hand = font("hand", 62)
-	draw.text((60, 190), "Days.  They said a week.", font=hand, fill=gray)
+	draw.text((60, 190), "Days", font=hand, fill=gray)
 	draw.text((60, 310), "PATIENCE, best scores", font=font("hand", 70), fill=gray)
 	stroke(draw, [(60, 392), (560, 386)], gray, 3)
-	for i, line in enumerate(["1.  Ivy   52", "2.  Ivy   52", "3.  the room   51"]):
+	for i, line in enumerate(["Nov. 2    31", "Nov. 4    52", "Nov. 9    44"]):
 		draw.text((80, 405 + i * 76), line, font=hand, fill=gray)
 	return picture
 
@@ -384,23 +384,12 @@ def far_window() -> Image.Image:
 	return Image.alpha_composite(halo, picture)
 
 
-def someone() -> Image.Image:
-	n = 256
-	picture = Image.new("RGBA", (n, n * 2), (0, 0, 0, 0))
-	draw = ImageDraw.Draw(picture)
-	c = n / 2
-	draw.ellipse([c - 25, 30, c + 25, 96], fill="#050507")
-	draw.polygon([(c - 10, 86), (c - 58, 120), (c - 66, 230), (c - 50, 300), (c - 74, 500), (c + 74, 500), (c + 50, 300), (c + 66, 230), (c + 58, 120), (c + 10, 86)], fill="#050507")
-	return picture.filter(ImageFilter.GaussianBlur(3))
-
-
 def main() -> None:
 	OUT.mkdir(parents=True, exist_ok=True)
 	if "paint" not in sys.argv:
 		portraits()
-	for i, near in enumerate((0, 26, 15, 9, 5.5, 3.4, 2.1, 1.35)):
-		save(corridor(near, door=i != 5), f"walk_{i}.jpg", "the corridor, painted")
-	save(corridor(1.9, facing_away=False), "walk_8.jpg", "the corridor, painted")
+	for i, near in enumerate((0, 26, 15, 9)):
+		save(corridor(near), f"walk_{i}.jpg", "the corridor, painted")
 	save(faces(), "faces.webp", "clock faces", 90)
 	save(moth(), "moth.webp", "a moth", 90)
 	save(runner(), "runner.jpg", "carpet")
@@ -411,7 +400,6 @@ def main() -> None:
 	save(crayon(), "crayon.jpg", "a child's drawing")
 	save(stars(), "stars.jpg", "wallpaper")
 	save(far_window(), "far_window.webp", "a window at dusk", 85)
-	save(someone(), "someone.webp", "a figure", 85)
 	path = ROOT / "docs/assets.csv"
 	have = {row[0] for row in csv.reader(path.open(encoding="utf-8"))}
 	with path.open("a", encoding="utf-8", newline="") as out:

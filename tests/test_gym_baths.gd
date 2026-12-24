@@ -179,39 +179,24 @@ func test_gym_baths_mirror() -> void:
 		mirror.touch(Vector2(60 + i * 4, 70 + (i % 5) * 6))
 	check(mirror.ink > 12, "nothing written")
 	station.leave()
-	game.player.yaw += PI
-	game.player.place(Vector3(-10, game.player.global_position.y, -4), 0.0)
-	await wait_until(func() -> bool: return not mirror._word.text.is_empty(), 9.0, "an answer")
+	mirror.wipe()
+	equal(mirror.ink, 0, "ink after wiping")
 	for i: int in 4:
 		_find(_prop("BathsShower%d" % (i + 1)), "Turn off").use(game.player)
 
 
-func test_gym_baths_unseen() -> void:
+func test_gym_baths_wet_floor() -> void:
 	await _go()
 	var prints := _prop("BathsFootprints")
-	prints._next = 0.0
-	prints._watch.wait_time = 0.02
-	prints._watch.start()
-	await wait_until(func() -> bool: return prints.made > 10, 5.0, "footprints")
-	# Watched, they stop.
-	prints._watch.stop()
-	var ahead: Vector3 = prints.to_global(prints._spots[prints.made].origin)
-	game.player.place(ahead + Vector3(0, 0.02, -0.9))
-	await look_at_point(ahead)
-	var made: int = prints.made
-	prints._watch.start()
-	await get_tree().create_timer(0.2).timeout
-	check(prints.made == made, "footprints made in front of the player")
-	# The puddle can be mopped, and comes back.
+	check(prints.is_wet(0), "no footprints")
+	prints.mopped(prints.to_global(prints._spots[0].origin))
+	check(not prints.is_wet(0), "the first print was not mopped")
+	check(prints.is_wet(prints._spots.size() - 1), "the last print was mopped too")
+	prints.restore(prints.DRY)
+	check(not prints.is_wet(prints._spots.size() - 1), "the prints never dry")
 	var puddle := _prop("BathsPuddle")
-	game.player.place(puddle.global_position + Vector3(1.2, 0.02, 0))
-	await look_at_point(puddle.global_position)
 	get_tree().call_group(GymBaths.WET, &"mopped", puddle.global_position)
 	check(not puddle.fresh, "not mopped")
-	await get_tree().create_timer(2.6).timeout
-	check(not puddle.fresh, "it came back while watched")
-	game.player.yaw += PI
-	await wait_until(func() -> bool: return puddle.fresh, 6.0, "the puddle to return")
 
 
 func test_gym_baths_small_things() -> void:

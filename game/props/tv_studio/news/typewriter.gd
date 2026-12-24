@@ -12,7 +12,7 @@ const KEYS: Array[String] = ["1234567890-", "QWERTYUIOP!", "ASDFGHJKL;'", "ZXCVB
 const KEY_GAP := 0.0235
 const HINT := "Type      [Enter]  Return      [Tab]  Take the sheet      [Esc]  Stand back"
 
-## The first draft of tonight's lead. It gets longer by itself while you are away.
+## The first draft of tonight's lead. It gets longer as the wire story does.
 @export var draft := false
 @export var enamel := "#c9652a r0.35"
 
@@ -46,7 +46,6 @@ func _ready() -> void:
 	_station = station("Type", HINT, Vector3(0.4, 0.26, 0.38), Vector3(0, 0.13, 0), Vector3(0, 0.46, 0.26), Vector3(0, 0.165, -0.03))
 	_station.field_of_view = 48.0
 	_station.pressed.connect(_on_key)
-	_station.finished.connect(func() -> void: NewsDesk.overheard(_last_line()))
 	_grow_draft()
 	_load_sheet()
 
@@ -69,7 +68,6 @@ func strike(letter: String) -> void:
 ## Returns false at the foot of the page.
 func carriage_return() -> bool:
 	_touched = true
-	NewsDesk.overheard(_line())
 	if lines.size() >= ROWS:
 		sound("tv_bell", PLATEN, -6.0, 0.8)
 		_station.say_hint("The sheet is full.      [Tab]  Take the sheet")
@@ -99,7 +97,6 @@ func rub_out() -> void:
 
 ## Takes the sheet out and rolls in a clean one.
 func tear(player: Player) -> void:
-	NewsDesk.overheard(_last_line())
 	var typed: Array = lines.map(func(line: String) -> String: return line)
 	var is_blank := "".join(typed).strip_edges().is_empty()
 	sound("tv_tear", PLATEN, -8.0)
@@ -151,13 +148,6 @@ func _on_key(event: InputEvent) -> void:
 
 func _line() -> String:
 	return String(lines[-1])
-
-
-func _last_line() -> String:
-	for i: int in range(lines.size() - 1, -1, -1):
-		if String(lines[i]).strip_edges().length() >= 6:
-			return lines[i] if _touched else ""
-	return ""
 
 
 func _grow_draft() -> void:

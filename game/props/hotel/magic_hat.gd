@@ -47,7 +47,7 @@ func _pull() -> void:
 	await tween.finished
 	_busy = false
 	if tally("pulls") == 1:
-		Captions.say(self, "Solid steel. There is no gap in any of them.")
+		Captions.say(self, "The rings are solid steel.")
 
 
 func _reach(by: Player) -> void:
@@ -63,21 +63,17 @@ func _reach(by: Player) -> void:
 		held.pose = Transform3D(Basis(Vector3.RIGHT, 1.25), Vector3(0.08, -0.07, -0.26))
 		Hands.of(by).take(held)
 		sound("hotel_flourish", Vector3(0, 0.2, 0), -12.0, 1.2)
-		Captions.say(self, "This one.")
 		return
 	while not inside_it.is_empty():
 		var lost: Held = inside_it.pop_front()
 		if is_instance_valid(lost):
 			Hands.of(by).take(lost)
 			sound("hotel_flourish", Vector3(0, 0.2, 0), -12.0, 1.2)
-			Captions.say(self, "%s, exactly as it was." % lost.title)
 			return
-	match (tally("reaches") - 1) % 5:
+	match (tally("reaches") - 1) % 3:
 		0:
 			_draw_silk()
 		1:
-			Captions.say(self, "Your arm goes in up to the shoulder. The hat is a foot tall.")
-		2:
 			var held := Held.new(&"silk_flowers", "Paper flowers", Vector3(0.14, 0.3, 0.14))
 			for i: int in 7:
 				var out := Vector3(cos(i * 2.4), 0, sin(i * 2.4)) * 0.045 * sqrt(i / 2.0)
@@ -85,10 +81,8 @@ func _reach(by: Player) -> void:
 				part(Shapes.sphere(Vector3(0.05, 0.034, 0.05), Blocks.material(SILK[i % 4])), Vector3(out.x, 0.25, out.z), held)
 			held.pose = Transform3D(Basis(Vector3.RIGHT, 0.25), Vector3(0.18, -0.36, -0.46))
 			Hands.of(by).take(held)
-		3:
-			Captions.say(self, "Something warm. It moves over to make room.")
-		4:
-			Captions.say(self, "A hand, gloved, which shakes yours and lets go.")
+		2:
+			Captions.say(self, "The hat is empty.")
 
 
 ## One silk after another, knotted together, longer than the hat is deep.
@@ -103,7 +97,6 @@ func _draw_silk() -> void:
 		for other: Node3D in chain.get_children():
 			create_tween().tween_property(other, "position:y", other.position.y + 0.12, 0.16)
 		await pause(0.17)
-	Captions.say(self, "That is more silk than there is hat.")
 	await pause(1.2)
 	var fall := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	for piece: Node3D in chain.get_children():

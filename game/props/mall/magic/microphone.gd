@@ -1,6 +1,6 @@
 extends Prop
 ## Public address. Four announcements, a chime before each, and every storey
-## hears them. One of them is for whoever is holding the microphone.
+## hears them.
 
 const Kit := preload("res://game/props/mall/magic/kit.gd")
 const SAYINGS: Array[String] = ["found", "santa", "report", "closing"]
@@ -30,7 +30,7 @@ func _ready() -> void:
 	_station = station("Speak to the mall", "", Vector3(0.34, 0.42, 0.3), Vector3(0, 0.2, 0.05), Vector3(0, 0.6, 0.66), Vector3(0, 0.2, -0.2))
 	_station.began.connect(func() -> void:
 		_station.say_hint("[Esc]  Let go of the button")
-		Captions.offer(self, ["We have found something of yours.", "Santa is in the building.", "Will whoever has the microphone...", "We are closing."]))
+		Captions.offer(self, ["Lost property", "Santa's hours", "Call the duty engineer", "Closing time"]))
 	_station.finished.connect(func() -> void:
 		if is_inside_tree():
 			Captions.offer(self, []))
@@ -54,6 +54,3 @@ func _say(id: String) -> void:
 	_lamp.mesh = Shapes.sphere(Vector3.ONE * 0.018, Blocks.material("#401010 r0.3"))
 	_busy = false
 	fact("mall_announcement:" + id)
-	if id == "report":
-		await get_tree().create_timer(3.0, false).timeout
-		get_tree().call_group(&"mall_magic_phone", &"start_ringing")

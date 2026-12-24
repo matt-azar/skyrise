@@ -1,5 +1,5 @@
 extends PierSuite
-## The Nor'easter: a whole ride, getting off on the lift, and trips with nobody aboard.
+## The Nor'easter: a whole ride, getting off on the lift, and the levers.
 
 const FRONT := Vector3(3.2, 0.54, 7.85) # Where people wait, from the ride's origin.
 const BACK := Vector3(3.2, 0.54, 3.3)
@@ -95,20 +95,6 @@ func test_levers() -> void:
 	await game.floors.load_floor(1)
 	await game.floors.load_floor(35)
 	equal((await enter("CoasterPhoto") as PierCoasterPhoto).number, 2, "trips after coming back")
-
-
-func test_it_goes_by_itself() -> void:
-	var ride := await _ride()
-	ride._go_alone()
-	equal(ride.state, PierCoasterRide.State.READY, "a trip by itself before anybody has ridden")
-	Pier.punch(ride, "coaster")
-	ride._go_alone()
-	Engine.time_scale = 4.0
-	await _until(ride.is_on_lift, 30.0)
-	Engine.time_scale = 1.0
-	check(ride.is_alone, "somebody sent it")
-	equal(ride._bars_down.count(true), 1, "lap bars down")
-	check(absf(ride._bars[0].rotation.x) < 0.01 and ride._bars[1].rotation.x < -1.0, "the wrong bar is down")
 
 
 func test_nothing_in_the_way() -> void:

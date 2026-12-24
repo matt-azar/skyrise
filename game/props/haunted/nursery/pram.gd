@@ -63,12 +63,9 @@ func _ready() -> void:
 		swing = 1.0
 		_petted += 1
 		if _petted == 1:
-			say("There is a dent in the pillow, and it is warm.")
+			say("There is a dent in the pillow.")
 		if not _purr.playing:
 			_purr.play())
-	HauntedHouse.behind_back(self, 17.0, Vector3(0, 0.6, 0), func() -> void:
-		if away() < 9.0:
-			swing = maxf(swing, 0.8))
 
 
 func _process(delta: float) -> void:
@@ -109,4 +106,4 @@ func _make_cat() -> void:
 	veil.seen.connect(func() -> void:
 		_purr.play()
 		swing = maxf(swing, 0.5)
-		say("A cat. It opens one eye, and lets you stay."))
+		say("There is a cat asleep on the pillow."))

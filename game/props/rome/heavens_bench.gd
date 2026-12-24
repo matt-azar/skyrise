@@ -42,7 +42,7 @@ func _stroke() -> void:
 		strokes = 0
 		_show()
 		sound("rome_heavens_thunk", Vector3(0, 0.9, 0), -10.0)
-		Captions.say(self, "Another board. There is always another board.", 3.0)
+		Captions.say(self, "That is another board.", 3.0)
 		return
 	sound("rome_heavens_plane", Vector3(0, 0.9, 0), -6.0, randf_range(0.93, 1.07))
 	_tween = create_tween()
@@ -51,7 +51,7 @@ func _stroke() -> void:
 		strokes += 1
 		_show()
 		if strokes == STROKES:
-			Captions.say(self, "Flat. From the stage nobody will know.", 3.0))
+			Captions.say(self, "The board is flat.", 3.0))
 	_tween.tween_property(_plane, "position:x", -0.42, 0.45)
 
 

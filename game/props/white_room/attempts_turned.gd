@@ -211,7 +211,6 @@ func _swap() -> void:
 	turned = not turned
 	_arrange()
 	fact("white_room_turned")
-	Captions.say(self, "There. Nothing was wrong with it." if turned else "And back. The bed is out of reach again.", 4.0)
 
 
 ## Walking away early finishes the turn, so nobody stands on half a room.
@@ -289,7 +288,7 @@ func _pour(_player: Player) -> void:
 	if pouring:
 		return
 	if wine > 0.5:
-		Captions.say(self, "The glass is full, as far as it can tell.")
+		Captions.say(self, "The glass is full.")
 		return
 	pouring = true
 	var way := (GOBLET - BOTTLE).normalized()
@@ -303,9 +302,7 @@ func _pour(_player: Player) -> void:
 	going.tween_property(_bottle, ^"transform", there, 0.7)
 	going.tween_callback(func() -> void:
 		_stream.visible = true
-		sound("white_room_attempts_pour", to_local(_ground.to_global(mouth)), -4.0)
-		if not turned:
-			Captions.say(self, "The wine falls up into the glass."))
+		sound("white_room_attempts_pour", to_local(_ground.to_global(mouth)), -4.0))
 	going.tween_method(func(share: float) -> void:
 		wine = share
 		_show_wine()
@@ -324,7 +321,6 @@ func _sip(_player: Player) -> void:
 	sound("white_room_attempts_sip", to_local(_drink.global_position), -4.0)
 	wine = 0.0
 	_show_wine()
-	Captions.say(self, "It tastes the same this way up." if turned else "You drink it upward. It takes some thought.")
 	fact("white_room_wine")
 
 
@@ -332,8 +328,7 @@ func _pear_home() -> Vector3:
 	return _on_table(Vector3(0.0, 0, 0.12))
 
 
-## In the room as it was made, it is the player who pulls the pear down, and the
-## room that wants it back.
+## In the room as it was made, the player pulls the pear down and it falls back up.
 func _take_pear(_player: Player) -> void:
 	if _pear_busy:
 		return
@@ -344,15 +339,13 @@ func _take_pear(_player: Player) -> void:
 	move.tween_interval(0.7)
 	if turned:
 		move.tween_callback(func() -> void:
-			sound("bite", to_local(_pear.global_position), -4.0, 1.0)
-			Captions.say(self, "It is a very good pear, now that it stays put."))
+			sound("bite", to_local(_pear.global_position), -4.0, 1.0))
 		move.tween_interval(0.5)
 		move.tween_property(_pear, ^"position", home, 0.5).set_trans(Tween.TRANS_SINE)
 	else:
 		move.tween_property(_pear, ^"position", home, 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		move.tween_callback(func() -> void:
-			sound("white_room_attempts_place", to_local(_pear.global_position), -6.0, 1.4)
-			Captions.say(self, "You let go, and it falls back up."))
+			sound("white_room_attempts_place", to_local(_pear.global_position), -6.0, 1.4))
 		move.tween_property(_pear, ^"position", home + Vector3(0, 0.06, 0), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		move.tween_property(_pear, ^"position", home, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	move.tween_callback(func() -> void: _pear_busy = false)
@@ -375,7 +368,7 @@ func _make_book() -> void:
 			var left := words("61", 0.016, Vector3(0.07, -0.001, 0.085), Color("2a2622"), "serif", leaf)
 			left.rotation = Vector3(PI / 2.0, 0, PI)
 		_leaves.append(leaf)
-	var text := words("Every page here\nis page 61.\n\nIt was the one\nthat lay open.", 0.0135, Vector3(0.072, 0.0185, -0.01), Color("2a2622"), "serif", shut)
+	var text := words("The rain stopped\nbefore noon, and\nthey walked to\nthe harbor.", 0.0135, Vector3(0.072, 0.0185, -0.01), Color("2a2622"), "serif", shut)
 	text.rotation.x = -PI / 2.0
 	_book = handle("", Vector3(0.34, 0.09, 0.24), Vector3(0, 0.03, 0), func(_player: Player) -> void: _open_book(not book_open), shut)
 	_open_book(false, true)
@@ -392,8 +385,6 @@ func _open_book(now: bool, instant := false) -> void:
 			create_tween().tween_property(_leaves[i], ^"rotation:z", angle, 0.55).set_delay((6 - i if now else i) * 0.09).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	if not instant:
 		sound("white_room_attempts_pages", to_local(_book.global_position), -4.0)
-		if now and not turned:
-			Captions.say(self, "Its pages fall open, upward.")
 
 
 func capture() -> Variant:

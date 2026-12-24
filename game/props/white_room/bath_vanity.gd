@@ -1,16 +1,16 @@
 extends WhiteRoomBathFitting
-## The double basin: four taps that all run the same, soap that never wears down,
-## a toothbrush for somebody else's teeth, and the things for shaving.
+## The double basin: four taps, soap that never wears down, a
+## toothbrush and the things for shaving.
 
 const TOP := 0.9 # The counter.
 const APART := 0.66
 const WATER_AT := TOP + 0.035
 const HAIR: Array[String] = ["#241a14 r0.6", "#6b655e r0.6", "#b4b2ae r0.6", "#fbfbf8 r0.5"]
 const HAIR_LINES: Array[String] = [
-	"Three hairs, dark. The basin was clean a moment ago.",
-	"Three hairs, gray.",
-	"Three hairs, nearly white.",
-	"White hairs. There are not many left to lose.",
+	"There are three dark hairs in the basin.",
+	"There are three gray hairs in the basin.",
+	"There are three light gray hairs in the basin.",
+	"There are three white hairs in the basin.",
 ]
 
 var washes := 0 # With the soap.
@@ -22,9 +22,6 @@ var _taps: Array[Interactable] = []
 var _hairs: Array[Node3D] = []
 var _soap: Node3D
 var _brush: Node3D
-var _tried_tap := -1
-var _said_same := false
-var _brushed := false
 var _busy := false
 
 
@@ -71,7 +68,7 @@ func _make_tap(number: int, at: Vector3) -> void:
 		_show()))
 
 
-## Fills a cup, if one is being held, and notices the temperature.
+## Fills a cup, if one is being held.
 func _feel(number: int) -> void:
 	if not _on[number]:
 		return
@@ -79,11 +76,7 @@ func _feel(number: int) -> void:
 	if held != null and held.data.has("water"):
 		held.data["water"] = 1.0
 		held.data["filled"] = true
-		Captions.say(self, "Filled to the top.")
-	elif _tried_tap >= 0 and _tried_tap % 2 != number % 2 and not _said_same:
-		_said_same = true
-		Captions.say(self, "Red and blue. Both are exactly as warm as each other.")
-	_tried_tap = number
+		Captions.say(self, "The cup is full.")
 
 
 func _show() -> void:
@@ -147,12 +140,6 @@ func _wash(_player: Player, sink: int) -> void:
 	layer.queue_free()
 	_on[sink * 2] = ran
 	_show()
-	Captions.say(self, by_age([
-		"The water is as warm as your hands.",
-		"The water is a little warmer than it was. Somebody noticed.",
-		"The water takes its time.",
-		"The water has been running for years.",
-	]))
 	if room != null:
 		room.tell(&"washed")
 	_busy = false
@@ -169,12 +156,8 @@ func _make_soap() -> void:
 		sound(S + "lather", _soap.position, -12.0, 1.2)
 		var turn := create_tween().set_trans(Tween.TRANS_SINE)
 		turn.tween_property(_soap, "rotation:y", _soap.rotation.y + PI, 0.6)
-		var line := "It lathers. It smells of the word lemon."
-		if washes == 3:
-			line = "The soap is the same size as before."
-		elif washes > 5:
-			line = "%d washes. The soap has not lost anything." % washes
-		Captions.say(self, line))
+		if washes == 1:
+			Captions.say(self, "The soap smells of lemon."))
 
 
 func _make_toothbrush() -> void:
@@ -197,9 +180,7 @@ func _make_toothbrush() -> void:
 		_brush.hide()
 		await get_tree().create_timer(2.2, false).timeout
 		_brush.show()
-		_busy = false
-		Captions.say(self, "It was made for something with more teeth." if not _brushed else "There are bristles left over.")
-		_brushed = true)
+		_busy = false)
 
 
 func _make_razor() -> void:

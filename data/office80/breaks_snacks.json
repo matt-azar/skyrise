@@ -13,7 +13,7 @@
    "pattern": "rays",
    "food": "#ff9a20 r0.8",
    "what": "CHEESE PUFFS",
-   "line": "Cheese, as remembered by an orange.",
+   "line": "Cheese dust gets on your fingers.",
    "font": "round",
    "burst": "NEW!"
   },
@@ -30,7 +30,7 @@
    "pattern": "bands",
    "food": "#f0cc70 r0.7",
    "what": "SOUR CREAM & ONION",
-   "line": "Crisp. They have been waiting for this.",
+   "line": "The chips are stale.",
    "font": "bold",
    "burst": "50¢"
   },
@@ -47,7 +47,7 @@
    "pattern": "checks",
    "food": "#a85a20 r0.6",
    "what": "TWISTED BY HAND",
-   "line": "Mostly salt. Pete meant well.",
+   "line": "They are very salty.",
    "font": "serif_bold",
    "burst": "PETE!"
   },
@@ -64,7 +64,7 @@
    "pattern": "bolts",
    "food": "#ffc030 r0.7",
    "what": "NACHO FLAVOR",
-   "line": "Loud. The whole floor heard that.",
+   "line": "The nacho flavor is strong.",
    "font": "bold",
    "burst": "ZAP!"
   },
@@ -81,7 +81,7 @@
    "pattern": "split",
    "food": "#f4d47c r0.7",
    "what": "POTATO CHIPS",
-   "line": "Salt, oil, and a sailor's promise.",
+   "line": "Plain potato chips.",
    "font": "script",
    "burst": "AHOY!"
   },
@@ -98,7 +98,7 @@
    "pattern": "stripes",
    "food": "#fff0b8 r0.9",
    "what": "BUTTERED POPCORN",
-   "line": "Still warm. The bag is not.",
+   "line": "The popcorn is stale.",
    "font": "deco",
    "burst": "POP!"
   },
@@ -115,7 +115,7 @@
    "pattern": "rings",
    "food": "#c84818 r0.7",
    "what": "HOT BARBECUE",
-   "line": "Not hot. Then, a minute later, hot.",
+   "line": "The heat comes a minute later.",
    "font": "bold",
    "burst": "HOT!"
   },
@@ -132,7 +132,7 @@
    "pattern": "sunset",
    "food": "#b87838 r0.6",
    "what": "PEANUTS & RAISINS",
-   "line": "Every handful is all raisins.",
+   "line": "It is mostly raisins.",
    "font": "serif_bold",
    "burst": "YUP!"
   },
@@ -149,7 +149,7 @@
    "pattern": "dots",
    "food": "#c08848 r0.8",
    "what": "CREME COOKIES",
-   "line": "The creme is structural.",
+   "line": "The filling has gone hard.",
    "font": "round",
    "burst": "2 PACK"
   },
@@ -166,7 +166,7 @@
    "pattern": "rays",
    "food": "#c88448 r0.6",
    "what": "BREAKFAST BUN",
-   "line": "Best before October 1986. So it is fine.",
+   "line": "It is dry, with plenty of cinnamon.",
    "font": "script",
    "burst": "SOFT!"
   },
@@ -183,7 +183,7 @@
    "pattern": "checks",
    "food": "#e88a20 r0.7",
    "what": "PEANUT BUTTER CRACKERS",
-   "line": "The orange comes off on everything.",
+   "line": "The orange coloring comes off on your fingers.",
    "font": "bold",
    "burst": "6 CT."
   },
@@ -200,7 +200,7 @@
    "pattern": "stars",
    "food": "#8a5a3a r0.8",
    "what": "FIG BARS",
-   "line": "Your grandmother would approve.",
+   "line": "The figs are still soft.",
    "font": "serif_bold",
    "burst": "FIGS!"
   },
@@ -217,7 +217,7 @@
    "pattern": "stars",
    "food": "#e8d8c0 r0.9",
    "what": "MARSHMALLOW PIE",
-   "line": "Light. You feel slightly lighter.",
+   "line": "The marshmallow sticks to your teeth.",
    "font": "round",
    "burst": "WOW!"
   },
@@ -234,7 +234,7 @@
    "pattern": "bands",
    "food": "#5a3018 r0.5",
    "what": "CARAMEL & NOUGAT",
-   "line": "It is a medium deal.",
+   "line": "Caramel, nougat and thin chocolate.",
    "font": "bold",
    "burst": "NEW!"
   },
@@ -251,7 +251,7 @@
    "pattern": "stars",
    "food": "#4a2814 r0.5",
    "what": "MILK CHOCOLATE",
-   "line": "Melts at the exact speed of a meeting.",
+   "line": "The chocolate has gone white at the edges.",
    "font": "deco",
    "burst": "NEW!"
   },
@@ -268,7 +268,7 @@
    "pattern": "stripes",
    "food": "#7a4820 r0.6",
    "what": "PEANUT BRITTLE BAR",
-   "line": "Your dentist sits up in bed somewhere.",
+   "line": "It is hard on the teeth.",
    "font": "round",
    "burst": "NEW!"
   },
@@ -285,7 +285,7 @@
    "pattern": "checks",
    "food": "#e8c898 r0.8",
    "what": "STRAWBERRY WAFERS",
-   "line": "Gone before you noticed it arrive.",
+   "line": "The wafers taste of strawberry jam.",
    "font": "serif_bold",
    "burst": "NEW!"
   },
@@ -302,7 +302,7 @@
    "pattern": "sunset",
    "food": "#f0e8dc r0.8",
    "what": "TOASTED COCONUT",
-   "line": "A vacation, one inch long.",
+   "line": "It tastes of coconut and sugar.",
    "font": "script",
    "burst": "NEW!"
   },
@@ -319,7 +319,7 @@
    "pattern": "split",
    "food": "#f0f8f8 r0.5",
    "what": "PEPPERMINTS",
-   "line": "You can feel your teeth. All of them.",
+   "line": "The peppermint is very strong.",
    "font": "bold",
    "burst": "NEW!"
   },
@@ -336,7 +336,7 @@
    "pattern": "dots",
    "food": "#f090b8 r0.5",
    "what": "BUBBLE GUM",
-   "line": "Nine good seconds. Then work.",
+   "line": "The gum loses its flavor quickly.",
    "font": "round",
    "burst": "NEW!"
   },
@@ -353,7 +353,7 @@
    "pattern": "rings",
    "food": "#c0e040 r0.5",
    "what": "SOUR DROPS",
-   "line": "Your face does something private.",
+   "line": "It is sour enough to make you wince.",
    "font": "round",
    "burst": "NEW!"
   },
@@ -370,7 +370,7 @@
    "pattern": "stripes",
    "food": "#d89040 r0.4",
    "what": "BUTTER RUM",
-   "line": "They taste like someone's desk drawer.",
+   "line": "It tastes of butter and rum.",
    "font": "serif_bold",
    "burst": "NEW!"
   }

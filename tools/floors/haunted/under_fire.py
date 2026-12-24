@@ -146,7 +146,7 @@ PLACED = [
     P("under_fire_bracket_3", "haunted_house_bracket", WEST, 12.4, 90, y=1.8),
     P("under_fire_bracket_4", "haunted_house_bracket", 17.2, NORTH, 0, y=1.8),
     P("under_fire_maker", "haunted_under_mark", BX - 0.89, BZ, -90, y=2.3, text="BRIMLEY & SONS  No. 3", letter=0.068, font="serif_bold", color="1c140c"),
-    P("under_fire_words", "haunted_under_mark", EAST, 6.4, -90, y=1.75, text="he likes company\nmore than coal", letter=0.13, color="8affc0", veiled=True),
+    P("under_fire_words", "haunted_under_mark", EAST, 6.4, -90, y=1.75, text="three shovels,\nand the draft open", letter=0.13, color="8affc0", veiled=True),
     P("under_fire_web", "haunted_under_mark", 12.33, 14.6, 135, y=2.75, picture="cobweb", wide=0.8, high=0.8, color="b8b4aa60"),
 ]
 WARM = "#ffb469"

@@ -1,31 +1,24 @@
 extends Prop
-## Wet footprints from the showers toward the stairs. They are made one at a time
-## at a walking pace, but only where nobody is looking, and they dry in a minute.
-## The path is in data/gym/baths.json, in the floor's own meters.
+## A line of wet footprints from the showers toward the stairs. They dry in some
+## minutes, and stay dry. The path is in data/gym/baths.json, in the floor's own meters.
 
 const STRIDE := 0.62
-const STEP_SECONDS := 0.55
-const DRY := 75.0
-const WAIT := Vector2(70.0, 160.0) # Between one walk and the next.
-const PATIENCE := 25.0 # Seen for this long, the walk ends where it is.
+const DRY := 600.0
+const TICK := 2.0
 const MOP := 0.75
 
-@export var first_wait := 12.0
-
-var walking := false
-var made := 0 ## Footprints in this walk.
+var clock := 0.0 ## Seconds since they were made.
 
 var _spots: Array[Transform3D] = []
+var _wiped: Dictionary[int, bool] = {}
 var _prints: MultiMesh
 var _look: ShaderMaterial
-var _clock := 0.0
-var _next := 0.0
-var _stopped := 0.0
-var _watch: Timer
+var _timer: Timer
 
 
 func _ready() -> void:
 	add_to_group(GymBaths.WET)
+	remember()
 	_plan()
 	_look = GymBaths.shader("prints", {"foot": GymBaths.picture("foot"), "dry": DRY})
 	var quad := QuadMesh.new()
@@ -39,18 +32,31 @@ func _ready() -> void:
 	_prints.instance_count = _spots.size()
 	for i: int in _spots.size():
 		_prints.set_instance_transform(i, _spots[i])
-		_prints.set_instance_custom_data(i, Color(-1000.0, 0, 0))
+		_prints.set_instance_custom_data(i, Color(0.0, 1.0 if i % 2 == 0 else 0.0, 0))
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = _prints
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	add_child(node)
-	_next = first_wait
-	_watch = Timer.new()
-	_watch.wait_time = STEP_SECONDS
-	_watch.timeout.connect(_tick)
-	add_child(_watch)
-	_watch.start()
+	_timer = Timer.new()
+	_timer.wait_time = TICK
+	_timer.autostart = true
+	_timer.timeout.connect(_tick)
+	add_child(_timer)
+
+
+func capture() -> Variant:
+	return clock
+
+
+func restore(state: Variant) -> void:
+	clock = float(state)
+	_look.set_shader_parameter("now", clock)
+
+
+## True while there is a print at this step of the path.
+func is_wet(i: int) -> bool:
+	return clock < DRY and not _wiped.has(i)
 
 
 func _plan() -> void:
@@ -73,33 +79,10 @@ func _plan() -> void:
 
 
 func _tick() -> void:
-	_clock += STEP_SECONDS
-	_look.set_shader_parameter("now", _clock)
-	if not walking:
-		if _clock < _next:
-			return
-		walking = true
-		made = 0
-		_stopped = 0.0
-	if GymBaths.is_seen(self, to_global(_spots[made].origin)) or _is_near(_spots[made].origin):
-		_stopped += STEP_SECONDS
-		if _stopped > PATIENCE:
-			_end()
-		return
-	_stopped = 0.0
-	_prints.set_instance_custom_data(made, Color(_clock, 1.0 if made % 2 == 0 else 0.0, 0))
-	made += 1
-	if made >= _spots.size():
-		_end()
-
-
-func _end() -> void:
-	walking = false
-	_next = _clock + randf_range(WAIT.x, WAIT.y)
-
-
-func _is_near(at: Vector3) -> bool:
-	return to_local(GymBaths.player_of(self).global_position).distance_to(at) < 1.6
+	clock += TICK
+	_look.set_shader_parameter("now", clock)
+	if clock >= DRY:
+		_timer.stop()
 
 
 ## Somebody mopped here.
@@ -107,4 +90,5 @@ func mopped(at: Vector3) -> void:
 	var here := to_local(at)
 	for i: int in _spots.size():
 		if _spots[i].origin.distance_to(here) < MOP:
-			_prints.set_instance_custom_data(i, Color(-1000.0, 0, 0))
+			_wiped[i] = true
+			_prints.set_instance_custom_data(i, Color(-DRY * 2.0, 0, 0))

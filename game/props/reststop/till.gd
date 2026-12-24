@@ -1,5 +1,5 @@
 extends Prop
-## The store's register. It takes money for gasoline, and gives it back.
+## The store's register. It rings up gasoline without charging the player.
 
 var _drawer: Node3D
 var _busy := false
@@ -18,12 +18,12 @@ func _ready() -> void:
 			owed += (node as RestStopPump).sale
 		if owed <= 0.0:
 			sound("reststop_toggle", Vector3.UP * 0.2, -8.0)
-			Captions.say(self, "NO SALE, it says. It sounds pleased.")
+			Captions.say(self, "Nothing is owed.")
 			return
 		_busy = true
 		shown.text = "$%.2f" % owed
 		sound("reststop_ding", Vector3.UP * 0.2, -6.0)
-		Captions.say(self, "$%.2f, it says, and then: PAID LAST TIME." % owed)
+		Captions.say(self, "The register shows $%.2f, paid." % owed)
 		var move := create_tween().set_trans(Tween.TRANS_SINE)
 		move.tween_property(_drawer, "position:z", 0.2, 0.2)
 		move.tween_interval(1.6)

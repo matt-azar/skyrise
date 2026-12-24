@@ -26,9 +26,9 @@ func _ready() -> void:
 			if item.has_meta(&"water"):
 				(item.get_meta(&"water") as Node3D).show()
 			Hands.of(player).describe()
-			Captions.say(self, "One cup. That leaves plenty.")
+			Captions.say(self, "The cup is full.")
 		else:
-			Captions.say(self, "Clear and cold. A cup would help.")
+			Captions.say(self, "You need a cup.")
 		await get_tree().create_timer(1.3, false).timeout
 		_stream.hide()
 		_busy = false)

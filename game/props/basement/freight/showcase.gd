@@ -2,13 +2,13 @@ extends Prop
 ## A glass case of what has been here longest. Each thing can be read about.
 
 const THINGS: Array[Array] = [
-	["dentures", "#cfc2a4", -0.62, 1.22, "Teeth. Found laughing, 1933."],
-	["ear_trumpet", "#b08a3c", -0.2, 1.22, "Ear trumpet. Returned twice. It heard us coming."],
-	["hotel_key", "#8f2f22", 0.2, 1.22, "Key, 2508. That room has its key."],
-	["spectacles", "#2a2622", 0.6, 1.22, "Glasses. Everything looks the same through them, only later."],
-	["doll", "#5d7f98", -0.58, 0.82, "Doll. She faced the other way on Friday."],
-	["bone", "#cfc2a4", 0.0, 0.82, "Bone. The museum has the other end."],
-	["trophy", "#b08a3c", 0.6, 0.82, "First prize. Winner to be found."],
+	["dentures", "#cfc2a4", -0.62, 1.22, "Dentures. Found 1933."],
+	["ear_trumpet", "#b08a3c", -0.2, 1.22, "Ear trumpet. Found 1912, in the lobby."],
+	["hotel_key", "#8f2f22", 0.2, 1.22, "Key to room 2508. The hotel has since changed the lock."],
+	["spectacles", "#2a2622", 0.6, 1.22, "Reading glasses. Found 1940."],
+	["doll", "#5d7f98", -0.58, 0.82, "Doll. Found 1951."],
+	["bone", "#cfc2a4", 0.0, 0.82, "Bone. Found 1949, on the subway platform."],
+	["trophy", "#b08a3c", 0.6, 0.82, "First prize, bowling. Not engraved."],
 ]
 
 

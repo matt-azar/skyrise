@@ -9,20 +9,20 @@ const LEATHERS: Array[Array] = [
 ]
 ## Who left each pair. `style` is boot, straps, sandal or buskin.
 const PAIRS: Array[Dictionary] = [
-	{"name": "senator’s boots", "style": "boot", "color": "#6a1c1c r0.5", "high": 0.21, "ticket": "A senator. Only the left one is worn. He has been turning that way lately."},
-	{"name": "soldier’s boots", "style": "straps", "color": "#5a3821 r0.75", "high": 0.17, "ticket": "Legion XIII. Walked home from Gaul. Would like to do it again, he says, for the peace and quiet."},
-	{"name": "actor’s boots", "style": "buskin", "color": "#8a6a34 r0.6", "high": 0.24, "ticket": "A player. Kings and ghosts. They squeak in the sad parts. Please see to it."},
-	{"name": "carpenter’s best shoes", "style": "boot", "color": "#2c2420 r0.45", "high": 0.09, "ticket": "A carpenter. Best pair, for holidays only. Third time this month."},
-	{"name": "soothsayer’s sandals", "style": "sandal", "color": "#7d6446 r0.85", "high": 0.07, "ticket": "A soothsayer. Needs them before the fifteenth. Wouldn’t say why, then said why."},
+	{"name": "senator’s boots", "style": "boot", "color": "#6a1c1c r0.5", "high": 0.21, "ticket": "A senator. Only the left one is worn."},
+	{"name": "soldier’s boots", "style": "straps", "color": "#5a3821 r0.75", "high": 0.17, "ticket": "Legion XIII. Worn through on the march from Gaul."},
+	{"name": "actor’s boots", "style": "buskin", "color": "#8a6a34 r0.6", "high": 0.24, "ticket": "A player. They squeak on the stage. Please see to it."},
+	{"name": "carpenter’s best shoes", "style": "boot", "color": "#2c2420 r0.45", "high": 0.09, "ticket": "A carpenter. His best pair, for holidays."},
+	{"name": "soothsayer’s sandals", "style": "sandal", "color": "#7d6446 r0.85", "high": 0.07, "ticket": "A soothsayer. Needs them before the fifteenth."},
 	{"name": "citizen’s sandals", "style": "sandal", "color": "#9a7a50 r0.8", "high": 0.1, "ticket": ""},
 ]
 const CROWD := 5
 ## The same pair every time.
 const CROWD_TICKETS: Array[String] = [
-	"First Citizen. Wears them out following people about.",
-	"Second Citizen. Wears them out following people about.",
-	"Third Citizen. These look familiar.",
-	"Fourth Citizen. It’s the same pair. It’s always the same pair.",
+	"First Citizen. New soles, and by tonight if possible.",
+	"Second Citizen. One strap is broken.",
+	"Third Citizen. Worn through at the heel.",
+	"Fourth Citizen. New soles. He will wait.",
 ]
 const EDGE: Array[Vector2] = [
 	Vector2(0, -0.135), Vector2(0.026, -0.125), Vector2(0.036, -0.09), Vector2(0.031, -0.03), Vector2(0.041, 0.035), Vector2(0.047, 0.078), Vector2(0.036, 0.115),

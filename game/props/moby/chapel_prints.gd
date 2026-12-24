@@ -63,7 +63,6 @@ func _leave() -> void:
 	_wait.stop()
 	gone = true
 	_out.visible = true
-	sound("moby_chapel_boots", Vector3(5.5, 0.3, -10.0), -14.0, 0.95)
 
 
 func _walk(walks: Array[Array], sole: Mesh) -> MultiMeshInstance3D:

@@ -1,14 +1,6 @@
 extends Prop
 ## A linen napkin folded into a fan. It can be opened and folded again.
 
-const REMARKS: PackedStringArray = [
-	"Embroidered in one corner: a very small 4.",
-	"Ironed this evening.",
-	"A name was unpicked here, stitch by stitch.",
-]
-
-@export var remark := -1
-
 var _open := false
 var _fan: Node3D
 var _flat: Node3D
@@ -29,14 +21,10 @@ func _ready() -> void:
 	_flat = pivot(Vector3.ZERO)
 	for i: int in 2:
 		rounded(Vector3(0.2, 0.004, 0.2), 0.0018, Vector3(0.004 * i, 0.007 + i * 0.004, -0.004 * i), "hotel_linen", _flat).rotation.y = 0.2 + i * 0.05
-	words("4" if _which() == 0 else "E", 0.02, Vector3(0.075, 0.0145, 0.075), Color("8a6a30"), "script", _flat).rotation = Vector3(-PI / 2.0, 0.22, 0)
+	words("E", 0.02, Vector3(0.075, 0.0145, 0.075), Color("8a6a30"), "script", _flat).rotation = Vector3(-PI / 2.0, 0.22, 0)
 	_flat.hide()
 	_handle = handle("Unfold the napkin", Vector3(0.24, 0.17, 0.16), Vector3(0, 0.08, 0), _on_used)
 	Blocks.light_from_probes(self)
-
-
-func _which() -> int:
-	return remark if remark >= 0 else String(name).md5_text().left(4).hex_to_int() % REMARKS.size()
 
 
 func _on_used(_player: Player) -> void:
@@ -45,5 +33,3 @@ func _on_used(_player: Player) -> void:
 	_flat.visible = _open
 	_handle.prompt = "Fold it into a fan" if _open else "Unfold the napkin"
 	sound("page", Vector3.ZERO, -14.0, 0.7)
-	if _open:
-		Captions.say(self, REMARKS[_which()])

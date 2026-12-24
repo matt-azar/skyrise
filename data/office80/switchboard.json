@@ -1,5 +1,5 @@
 {
-  "keys": ["100", "101", "107", "112", "114", "118", "126", "130", "141", "160", "", "ALL"],
+  "keys": ["100", "101", "107", "112", "114", "118", "126", "130", "141", "160", "226", "ALL"],
   "calls": [
     { "line": "board_fountain", "to": "118" },
     { "line": "board_tulsa", "to": "101" },
@@ -13,9 +13,9 @@
     { "line": "board_fountain2", "to": "118" },
     { "line": "board_picnic", "to": "114" },
     { "line": "board_elevator", "to": "160" },
-    { "line": "board_thanks", "to": "" },
+    { "line": "board_thanks", "to": "226" },
     { "line": "board_present", "to": "100" }
   ],
-  "last": { "line": "board_ivy", "to": "ALL" },
+  "last": { "line": "board_all", "to": "ALL" },
   "wrong": ["board_wrong1", "board_wrong2", "board_wrong3"]
 }

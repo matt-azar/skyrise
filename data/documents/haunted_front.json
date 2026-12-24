@@ -5,35 +5,35 @@
       { "title": "BRANDISH & COLE", "center": true }, { "small": "Builders of Tall Buildings", "center": true }, { "line": true },
       { "small": "March 1, 1927" },
       { "text": "Dear Miss Merrow," },
-      { "text": "We have bought your block. We find we have not bought your house." },
-      { "text": "This must be an oversight. We enclose a check for $40,000 to correct it." },
-      { "text": "Yours in progress,\nE. Cole" }
+      { "text": "We have now bought the other seventeen lots on your block, and should like to buy yours." },
+      { "text": "We enclose a check for $40,000." },
+      { "text": "Yours truly,\nE. Cole" }
     ], [
       { "title": "BRANDISH & COLE", "center": true }, { "small": "September 12, 1927", "center": true }, { "line": true },
       { "text": "Dear Miss Merrow," },
-      { "text": "Thank you for returning the check. It was folded into a very good swan." },
-      { "text": "We now offer $90,000. We must point out that we have started building, and that you are in the middle." }
+      { "text": "Thank you for returning the check." },
+      { "text": "We now offer $90,000. Excavation has begun on three sides of the house." }
     ], [
       { "title": "BRANDISH & COLE", "center": true }, { "small": "June 4, 1928", "center": true }, { "line": true },
       { "text": "Dear Miss Merrow," },
-      { "text": "We have built around you. We have put jacks under you. This morning you were on the fourteenth floor." },
-      { "text": "We offer $200,000 and any two floors you like, if you will come out and choose them." },
-      { "hand": "Mind the step. It is 160 feet.", "points": 46 }
+      { "text": "The house is on jacks, and we are ready to begin the steel beneath it. The men will be on the scaffold outside your windows from Monday." },
+      { "text": "We offer $200,000 and two floors of the tower." },
+      { "hand": "Please keep the front gate shut.", "points": 46 }
     ], [
       { "title": "BRANDISH & COLE", "center": true }, { "small": "February 2, 1929", "center": true }, { "line": true },
       { "text": "Dear Miss Merrow," },
-      { "text": "The men ask if you would stop waving. It unsettles the ones who know there is nobody at that window." },
-      { "text": "Mr. Brandish has retired to the seaside. He asks me to offer you the seaside." }
+      { "text": "The men thank you for the tea on Friday. Please return the tray by the hoist." },
+      { "text": "Mr. Brandish has retired. Our offer of $200,000 stands until the summer." }
     ], [
       { "small": "October 30, 1929", "center": true }, { "line": true },
       { "text": "Dear Miss Merrow," },
-      { "text": "You will have read the papers. We are no longer able to offer $200,000. We are able to offer $11 and a ladder." },
-      { "text": "The house is the only part of the building that is paid for." }
+      { "text": "You will have read the papers. We are no longer able to offer $200,000, and we withdraw it." },
+      { "text": "Work will go on. Gas and water will not be interrupted." }
     ], [
       { "small": "August 20, 1930", "center": true }, { "line": true },
       { "text": "Dear Adelaide," },
-      { "text": "You said you missed the moon. The men have hung you one. It runs off the site supply. The switch is by the notice board." },
-      { "text": "Please do not sell the house. We would not know what to stand the top on." },
+      { "text": "You said that you can't see the moon from the house now. The men have hung a lamp for you. The switch is by the notice board." },
+      { "text": "I will call on Sunday, if that suits you." },
       { "hand": "Edwin", "points": 60 }
     ]]
   },
@@ -41,69 +41,69 @@
     "name": "site notice", "style": "plain", "size": [0.3, 0.4], "paper": "d9d2bc", "accent": "8a2a1e",
     "pages": [[
       { "title": "SITE RULES", "center": true, "points": 70 }, { "line": true },
-      { "text": "1. Hats on.", "points": 38 },
-      { "text": "2. No whistling after dark. Something finishes the tune.", "points": 38 },
-      { "text": "3. The house is NOT part of the works. Knock first.", "points": 38 },
-      { "text": "4. If offered cake by the little girl, say thank you. Do not eat it. Do not say there is no little girl.", "points": 38 },
+      { "text": "1. Hats must be worn.", "points": 38 },
+      { "text": "2. No work after dark without lamps.", "points": 38 },
+      { "text": "3. The house is not part of the works. Knock before you go in.", "points": 38 },
+      { "text": "4. No tools or lunch pails on the window sills.", "points": 38 },
       { "gap": 6 },
-      { "small": "Days since anybody resigned: 0" }
+      { "small": "E. Cole, builder" }
     ]]
   },
   "count_notice": {
     "name": "crew list", "style": "typed", "size": [0.21, 0.29],
     "pages": [[
       { "title": "CREW, FLOOR 66" }, { "line": true },
-      { "columns": [["Went in", "14"], ["Came out", "15"], ["Counted again", "15"], ["Lunches eaten", "14"]] },
+      { "columns": [["Went in", "14"], ["Came out", "15"], ["Second count", "15"], ["Lunches eaten", "14"]] },
       { "gap": 12 },
-      { "hand": "Nobody will say which. All 15 are good workers. Leave it.", "points": 48 },
+      { "hand": "Lunches are 14. Please check the list.", "points": 48 },
       { "hand": "E.C.", "points": 48 }
     ]]
   },
   "moon_notice": {
     "name": "notice", "style": "plain", "size": [0.2, 0.13], "paper": "d9d2bc", "accent": "26304a",
-    "pages": [[{ "title": "MOON", "center": true, "points": 90 }, { "text": "Temporary. Do not leave off overnight. She notices.", "center": true, "points": 44 }]]
+    "pages": [[{ "title": "MOON", "center": true, "points": 90 }, { "text": "Miss Merrow's lamp. Leave it on overnight.", "center": true, "points": 44 }]]
   },
   "milk": {
     "name": "note to the milkman", "style": "note", "size": [0.11, 0.13], "paper": "ece4cc",
-    "pages": [[{ "gap": 40 }, { "hand": "No milk until further notice.", "points": 84 }, { "hand": "Cream on Fridays, for the cat. Do not ask which cat.", "points": 70 }, { "hand": "A.M.", "points": 70 }]]
+    "pages": [[{ "gap": 40 }, { "hand": "No milk until further notice.", "points": 84 }, { "hand": "Cream on Fridays as usual.", "points": 70 }, { "hand": "A.M.", "points": 70 }]]
   },
   "plot": {
     "name": "marker", "style": "plaque", "size": [0.24, 0.16],
-    "pages": [[{ "title": "FAMILY PLOT", "center": true, "points": 80 }, { "text": "Depth: 4 inches. Below that, a tax office.", "center": true, "points": 50 }]]
+    "pages": [[{ "title": "FAMILY PLOT", "center": true, "points": 80 }, { "text": "Four inches of soil. Do not dig.", "center": true, "points": 50 }]]
   },
   "cards": {
     "name": "calling cards", "style": "letter", "size": [0.12, 0.075],
     "pages": [[
-      { "gap": 30 }, { "title": "Mrs. Horace Pell", "center": true, "points": 72 }, { "small": "At home Thursdays. At rest since 1888.", "center": true }
+      { "gap": 30 }, { "title": "Mrs. Horace Pell", "center": true, "points": 72 }, { "small": "At home Thursdays", "center": true }
     ], [
-      { "gap": 30 }, { "title": "Mr. E. Cole", "center": true, "points": 72 }, { "small": "Brandish & Cole, Builders", "center": true }, { "hand": "Called. You were in. You always are.", "center": true }
+      { "gap": 30 }, { "title": "Mr. E. Cole", "center": true, "points": 72 }, { "small": "Brandish & Cole, Builders", "center": true }, { "hand": "Called Tuesday.", "center": true }
     ], [
-      { "gap": 30 }, { "title": "J. Finch", "center": true, "points": 72 }, { "small": "Photographs of the living, the dead and the undecided", "center": true }
+      { "gap": 30 }, { "title": "J. Finch", "center": true, "points": 72 }, { "small": "Photographer. Studio in the attic.", "center": true }
     ], [
-      { "gap": 30 }, { "title": "Ivy", "center": true, "points": 96 }, { "hand": "Came to see about my order. No rush.", "center": true }
+      { "gap": 30 }, { "title": "Miss L. Teague", "center": true, "points": 96 }, { "hand": "Will call again.", "center": true }
     ], [
-      { "gap": 20 }, { "small": "(This one has your name on it, in a hand you know.)", "center": true }, { "hand": "Sorry I missed me.", "center": true, "points": 76 }
+      { "gap": 20 }, { "small": "(blank card)", "center": true }
     ]]
   },
   "gallery_card": {
     "name": "hanging list", "style": "letter", "size": [0.2, 0.26],
     "pages": [[
       { "title": "The Family", "center": true }, { "small": "In the order they were hung", "center": true }, { "line": true },
-      { "text": "Visitors may look at the portraits. This is only fair." },
-      { "text": "Dust from the top down. Begin with Josiah. Never turn Aunt Prudence to the wall. It has been tried." },
-      { "hand": "The bust is of nobody in particular. Do not tell him.", "points": 48 }
+      { "text": "Josiah, Cordelia, Adelaide, Ambrose, Lemuel, Prudence." },
+      { "text": "Dust the frames on Mondays, from the top down. Do not use water on the gilt." },
+      { "hand": "The bust came with the house in Hudson Street.", "points": 48 }
     ]]
   },
   "plans": {
     "name": "builders' plan", "style": "blueprint", "size": [0.44, 0.32],
     "pages": [[
       { "title": "FLOORS 65 TO 68", "points": 54 }, { "line": true },
-      { "columns": [["Architect's drawing:", "offices"], ["As found:", "one house, clapboard, occupied"], ["As measured, May 3:", "20 rooms"], ["As measured, May 4:", "21 rooms"], ["As measured, May 5:", "please stop measuring"]], "points": 30 },
-      { "hand": "Plumb line will not hang straight here. It points at the front door.", "points": 40, "color": "f4e9b0" }
+      { "columns": [["Architect's drawing:", "offices"], ["As found:", "one house, clapboard, occupied"], ["Measured May 3:", "20 rooms"], ["Measured May 4:", "21 rooms"], ["Measured May 5:", "20 rooms"]], "points": 30 },
+      { "hand": "The plumb line on the scaffold hangs 7 degrees out. Replace it.", "points": 40, "color": "f4e9b0" }
     ]]
   },
   "hat_note": {
     "name": "note in the hat", "style": "note", "size": [0.12, 0.12],
-    "pages": [[{ "gap": 20 }, { "hand": "Joe,", "points": 72 }, { "hand": "gone in to ask for the hammer back. If I am not out by five, I like it here.", "points": 62 }, { "hand": "Walt", "points": 62 }]]
+    "pages": [[{ "gap": 20 }, { "hand": "Joe,", "points": 72 }, { "hand": "I have gone in to ask for the hammer back. I will be out by five.", "points": 62 }, { "hand": "Walt", "points": 62 }]]
   }
 }

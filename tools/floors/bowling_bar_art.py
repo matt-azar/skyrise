@@ -84,22 +84,22 @@ def emblem(draw, kind, x, y, r, ink, paper):
 
 # Name, font, kind, small print, emblem, paper, ink, accent.
 LABELS = [
-    ("Tollgate", "serif_bold", "DRY GIN", "Paid in full since 1911", "gate", "#e8e4d2", "#1f4a3c", "#a8392c"),
-    ("Old Exchange", "masthead", "STRAIGHT RYE", "Four years in the wood", "star", "#d9b98a", "#2c1a10", "#8a2a1c"),
-    ("Lantern Bay", "script", "GOLD RUM", "Keep one lit", "lantern", "#f0dfb4", "#5a2a12", "#c4702a"),
-    ("Vespertine", "deco", "SWEET VERMOUTH", "For the end of the day", "moon", "#3a1014", "#e8cf9a", "#c89048"),
-    ("Canto", "round", "ORANGE LIQUEUR", "Forty peels to the bottle", "sun", "#f3e6c4", "#c4561a", "#2c2a28"),
-    ("Night Swim", "script", "BLUE CURACAO", "Serve before the lights come on", "waves", "#dfe9ea", "#14408c", "#1a2440"),
-    ("Rosella", "script", "GRENADINE", "Contains no spirits", "rose", "#f6e3dc", "#b01c34", "#3a1a1c"),
+    ("Tollgate", "serif_bold", "DRY GIN", "Distilled since 1911", "gate", "#e8e4d2", "#1f4a3c", "#a8392c"),
+    ("Old Exchange", "masthead", "STRAIGHT RYE", "Aged four years", "star", "#d9b98a", "#2c1a10", "#8a2a1c"),
+    ("Lantern Bay", "script", "GOLD RUM", "Aged three years", "lantern", "#f0dfb4", "#5a2a12", "#c4702a"),
+    ("Vespertine", "deco", "SWEET VERMOUTH", "Serve chilled", "moon", "#3a1014", "#e8cf9a", "#c89048"),
+    ("Canto", "round", "ORANGE LIQUEUR", "Made with bitter oranges", "sun", "#f3e6c4", "#c4561a", "#2c2a28"),
+    ("Night Swim", "script", "BLUE CURACAO", "Imported", "waves", "#dfe9ea", "#14408c", "#1a2440"),
+    ("Rosella", "script", "GRENADINE", "Pomegranate syrup", "rose", "#f6e3dc", "#b01c34", "#3a1a1c"),
     ("LEMON", "hand", "today's", "", "", "#efe6c8", "#26304a", "#26304a"),
-    ("Grey Margin", "serif_bold", "BLENDED SCOTCH", "Bottled where it was left", "star", "#cfcabc", "#2a2c30", "#7a5a2a"),
+    ("Grey Margin", "serif_bold", "BLENDED SCOTCH", "Aged eight years", "star", "#cfcabc", "#2a2c30", "#7a5a2a"),
     ("Hotel Orchid", "deco", "CREME DE VIOLETTE", "By appointment", "rose", "#e9e0ee", "#54307c", "#8a5aa8"),
-    ("Sunday Best", "script", "FINE BRANDY", "Do not hurry", "sun", "#f0e2c0", "#6a2814", "#a8742c"),
-    ("No. 11", "bold", "BITTER AMARO", "Good for what it is", "eleven", "#1d6b6e", "#efe2c6", "#d9a030"),
+    ("Sunday Best", "script", "FINE BRANDY", "Aged ten years", "sun", "#f0e2c0", "#6a2814", "#a8742c"),
+    ("No. 11", "bold", "BITTER AMARO", "Bottled in 1961", "eleven", "#1d6b6e", "#efe2c6", "#d9a030"),
     ("Eleventh Frame", "script", "LAGER BEER", "Brewed for the house", "pin", "#efe2c6", "#1d6b6e", "#d4622a"),
-    ("Harbor Grey", "sign", "VODKA", "Tastes of nothing at all", "anchor", "#dfe5e6", "#2a3c4a", "#5a7a8a"),
-    ("Dos Faroles", "round", "TEQUILA", "Two lamps, one road", "lantern", "#efe0b0", "#2c5a3a", "#c4562a"),
-    ("Pell Reserve", "serif_bold", "BOURBON WHISKEY", "Not for pouring. P.", "pin", "#1c1a18", "#d8b46a", "#b08a3c"),
+    ("Harbor Grey", "sign", "VODKA", "Triple distilled", "anchor", "#dfe5e6", "#2a3c4a", "#5a7a8a"),
+    ("Dos Faroles", "round", "TEQUILA", "Imported from Mexico", "lantern", "#efe0b0", "#2c5a3a", "#c4562a"),
+    ("Pell Reserve", "serif_bold", "BOURBON WHISKEY", "Aged twelve years", "pin", "#1c1a18", "#d8b46a", "#b08a3c"),
 ]
 
 

@@ -41,10 +41,10 @@ func _ready() -> void:
 		var grab := handle("Take the " + food, Vector3(0.28, 0.3, 0.28), PLACES[food] + Vector3(0, 0.12, 0), _take.bind(food))
 		grab.name = String(food).capitalize()
 	var bowl := handle("Look in the bowl", Vector3(0.24, 0.14, 0.24), Vector3(0.72, 1.66, 0.05), func(_player: Player) -> void:
-		Captions.say(self, "It says 9 on the side. Washed, and put back."))
+		Captions.say(self, "It is a clean bowl with a 9 on the side."))
 	bowl.name = "Bowl"
 	words("9", 0.045, Vector3(0.72, 1.632, 0.142), Color("2c5a50"), "hand")
-	words("KEEP SHUT. THEY COUNT ON IT.", 0.05, Vector3(0, 2.31, 0.153), Color("f0f4ee"), "sign")
+	words("KEEP DOOR SHUT", 0.05, Vector3(0, 2.31, 0.153), Color("f0f4ee"), "sign")
 	loop("loop_freezer", Vector3(0, 2.2, 0), -22.0, 6.0).autoplay = true
 
 

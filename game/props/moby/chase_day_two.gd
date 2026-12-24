@@ -314,7 +314,7 @@ func run_ride(delta: float) -> void:
 			h.world.spray.throw(2, h.rig.transform * Vector3(0.45 * side, 0.15, -2.7), Vector3(0.1, 0.1, 0.4), h.right() * side * 2.8 + Vector3.UP * 2.6 + h.ahead() * h.speed * 0.72, 0.7, 0.8, 0.9, 0.8, 2, 0.9)
 	_crest -= delta
 	if _crest < 1.3 and _crest + delta >= 1.3:
-		h.hint("A sea! Hold Space: hold on.")
+		h.hint("A wave is coming. Hold Space: hold on.")
 	if _crest < 0.0:
 		_crest = 9.5
 		h.sound("splash", h.at + h.ahead() * 3.0, 6.0)

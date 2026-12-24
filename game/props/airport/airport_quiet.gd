@@ -4,7 +4,7 @@ extends Prop
 ## of glass, and the dial under it chooses what time of day is behind it.
 
 const SKIES: Array = [
-	["Dawn", "#2f3f63", "#f0b592", 0.9], ["Noon", "#6fa3cf", "#dcebf2", 1.3], ["Dusk", "#23304f", "#a88a8f", 0.6], ["Night", "#060912", "#141d30", 0.35], ["3:40", "#101a2c", "#33445c", 0.5],
+	["Dawn", "#2f3f63", "#f0b592", 0.9], ["Noon", "#6fa3cf", "#dcebf2", 1.3], ["Dusk", "#23304f", "#a88a8f", 0.6], ["Night", "#060912", "#141d30", 0.35], ["Overcast", "#101a2c", "#33445c", 0.5],
 ]
 
 @export var size := Vector3(2.8, 3.0, 3.9)

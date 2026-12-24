@@ -98,7 +98,7 @@ func test_play_billiards() -> void:
 	check(table.rules.at[4].distance_to(Vector2(0.2, 0.2)) < 0.001, "the last ball moved")
 
 
-# At real speed: Ivy thinks on another thread.
+# At real speed: Black thinks on another thread.
 func test_chess_against_nobody() -> void:
 	var table := await enter("GamesChess")
 	await stand(table, Vector3(0.9, 0, 1.0))
@@ -111,9 +111,9 @@ func test_chess_against_nobody() -> void:
 		table._choose()
 	equal(table.moves.size(), 23, "moves after yours")
 	await get_tree().create_timer(3.6).timeout
-	equal(table.moves.size(), 23, "Ivy moved while being watched")
+	equal(table.moves.size(), 23, "Black moved while being watched")
 	await press(&"extra") # Look away.
-	await wait_until(func() -> bool: return table.moves.size() == 24, 4.0, "Ivy to move")
+	await wait_until(func() -> bool: return table.moves.size() == 24, 4.0, "Black to move")
 	await press(&"extra")
 	await press(&"leave")
 	var state: Variant = JSON.parse_string(JSON.stringify(table.capture()))

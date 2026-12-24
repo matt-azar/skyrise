@@ -1,12 +1,10 @@
 class_name GymSignInBook
 extends Prop
-## The sign-in book. Whenever the player signs, Ivy's line is already above
-## theirs, a minute earlier. Nobody has ever written anything in her OUT column.
+## The sign-in book. The player can sign on the next line.
 
 const LINES := 13
 const STEP := 0.0218
 const TOP := 0.115
-const IVY := "Ivy"
 const START: Array[Array] = [
 	["7:58", "D. Marrow", "0007", "10:40"], ["9:15", "Mrs. Adair", "0118", "11:02"], ["12:00", "P. Wexler", "0304", "9:00"], ["4:31", "T. Okoro", "0031", "8:15"],
 	["5:20", "N. Fenn", "0012", "9:31"], ["6:05", "R. Kehoe", "0019", "8:58"], ["6:40", "The twins", "0350", "7:50"], ["7:02", "H. Castellano", "0231", "8:20"],
@@ -17,7 +15,6 @@ var entries: Array = []
 
 var _station: PropStation
 var _columns: Array[Label3D] = []
-var _hers: Array[Label3D] = []
 var _pen: Node3D
 var _busy := false
 
@@ -33,31 +30,19 @@ func _ready() -> void:
 	for column: Array in [["IN", -0.236], ["NAME", -0.16], ["NO.", -0.064], ["OUT", -0.026]]:
 		made.text(column[0], 0.0085, Vector3(column[1], 0.0348, -0.132), "#e4572e r0.8", "bold", Vector3(-90, 0, 0))
 	GymReception.handwrite(self, "Lines on this side are for", 0.016, Vector3(0.132, 0.0352, -0.156), "25356b")
-	GymReception.handwrite(self, "tomorrow. Do not get ahead of us.", 0.016, Vector3(0.132, 0.0352, -0.141), "25356b")
+	GymReception.handwrite(self, "tomorrow.", 0.016, Vector3(0.132, 0.0352, -0.141), "25356b")
 	part(made.build(), Vector3.ZERO)
 	for i: int in 4:
 		_columns.append(_column(i, Color("26304a")))
-		_hers.append(_column(i, Color("1f57b8")))
 	_pen = pivot(Vector3(0.2, 0.04, 0.12))
 	_pen.rotation = Vector3(0, 0.5, PI / 2.0)
 	cylinder(0.0042, 0.13, Vector3(0, 0.0, 0), GymClub.INK, _pen)
 	cylinder(0.0045, 0.02, Vector3(0, -0.055, 0), GymReception.CHROME, _pen)
 	_station = station("Sign in", "[Space]  Sign your name      [Esc]  Step back", Vector3(0.56, 0.05, 0.4), Vector3(0, 0.04, 0), Vector3(-0.1, 0.44, 0.17), Vector3(-0.1, 0.035, 0.01))
 	_station.field_of_view = 52.0
-	_station.began.connect(func() -> void:
-		_expect_her()
-		_write())
 	_station.pressed.connect(func(event: InputEvent) -> void:
 		if event.is_action_pressed(&"fire") and _station.is_held():
 			sign_in())
-	var glance := Timer.new() # She likes to have signed before anyone comes over.
-	glance.wait_time = 2.0
-	glance.autostart = true
-	glance.timeout.connect(func() -> void:
-		if GymReception.distance(self) < 12.0 and not _her_line_waits() and not GymReception.is_watched(self, Vector3(0, 0.05, 0)):
-			_expect_her()
-			_write())
-	add_child(glance)
 	_write()
 
 
@@ -75,7 +60,8 @@ func sign_in() -> void:
 	if _busy:
 		return
 	_busy = true
-	_expect_her()
+	if entries.size() > 60:
+		entries = entries.slice(-LINES - 4)
 	var member: bool = Facts.has("gym.member")
 	entries.append([GymReception.clock(), "", "0065" if member else "guest", ""])
 	fact("gym_sign_in")
@@ -94,29 +80,13 @@ func sign_in() -> void:
 	_station.say_hint("[Esc]  Step back")
 
 
-func _her_line_waits() -> bool:
-	return not entries.is_empty() and entries.back()[1] == IVY
-
-
-## Her line is always the last one before the player's.
-func _expect_her() -> void:
-	if not _her_line_waits():
-		entries.append([GymReception.clock(-1), IVY, "0064", ""])
-	entries.back()[0] = GymReception.clock(-1)
-	if entries.size() > 60:
-		entries = entries.slice(-LINES - 4)
-
-
 func _write() -> void:
 	var shown := entries.slice(-LINES)
 	for i: int in 4:
-		var plain := PackedStringArray()
-		var hers := PackedStringArray()
+		var lines := PackedStringArray()
 		for entry: Array in shown:
-			plain.append("" if entry[1] == IVY else String(entry[i]))
-			hers.append(String(entry[i]) if entry[1] == IVY else "")
-		_columns[i].text = "\n".join(plain)
-		_hers[i].text = "\n".join(hers)
+			lines.append(String(entry[i]))
+		_columns[i].text = "\n".join(lines)
 
 
 func _column(i: int, color: Color) -> Label3D:

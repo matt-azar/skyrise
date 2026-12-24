@@ -1,12 +1,12 @@
 class_name SubwayKeeper
 extends Prop
-## Looks after the floor as a whole: the dripping, trains that are not there, the
+## Looks after the floor as a whole: the dripping, a rumble far down the line, the
 ## lamps of Tallow Street, and where a player was when the game was saved below
 ## the elevator's level.
 
-const QUIET := Vector2(50, 140) ## Seconds between things heard far off.
+const QUIET := Vector2(400, 900) ## Seconds between rumbles.
 
-var _next := 40.0
+var _next := 300.0
 var _ghost: Array[OmniLight3D] = []
 var _floors: FloorManager
 
@@ -64,4 +64,4 @@ func _process(delta: float) -> void:
 	# Always from the end where the car is not.
 	var there := Vector3(330, -3, 45) if train.s < 200.0 else Vector3(-60, -3, 24)
 	var way := (to_global(there) - player.global_position).limit_length(26.0)
-	Sounds.play(self, "subway_far_train", to_local(player.global_position + way), -2.0)
+	Sounds.play(self, "subway_far_train", to_local(player.global_position + way), -14.0)

@@ -47,7 +47,7 @@ func _use(player: Player) -> void:
 	elif running:
 		_pop()
 	elif slices.is_empty():
-		Captions.say(self, "Two slots, both warm. The bread is beside it.")
+		Captions.say(self, "The toaster is empty. The bread is beside it.")
 	elif Hands.has(self, "plate"):
 		var done := 0.0
 		for slice: float in slices:
@@ -55,7 +55,7 @@ func _use(player: Player) -> void:
 		HotelFood.swap(player, HotelFood.held_dish({"id": "toast", "count": slices.size(), "done": done}))
 		slices.clear()
 		sound("hotel_china", Vector3.ZERO, -10.0)
-		Captions.say(self, "Bread, slightly warm." if done < 0.75 else "Golden, with butter." if done < 1.45 else "Very brown. Somebody will want it like that.")
+		Captions.say(self, "It is barely toasted." if done < 0.75 else "Golden toast with butter." if done < 1.45 else "The toast is very brown.")
 	else:
 		_push()
 	_show()
@@ -69,7 +69,7 @@ func _push() -> void:
 	_left = POPS_AFTER
 	sound("breaker", Vector3.UP * 0.1, -14.0, 1.4)
 	if slices.is_empty():
-		Captions.say(self, "Toasting nothing. It seems happy.")
+		Captions.say(self, "There is no bread in it.")
 	_hum.play()
 	set_process(true)
 	_show()

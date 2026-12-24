@@ -13,15 +13,12 @@ const GROUP := &"trick_set"
 const TOP := 0.9 # Height of the street.
 const FINDER := 8 # Render layer that only shows in the film camera's finder.
 const LAMPS := 2
-const FEWEST := 3 # Frames before it counts as a film somebody started.
 
 var film := TrickFilm.new()
 var puppets: Array[TrickPuppet] = []
 ## How the set stands now: eight numbers for each puppet, then two for each lamp.
 var now := PackedFloat32Array()
 var city_lit := true
-## True once the frame nobody took has been added.
-var looked := false
 
 var _street: Node3D
 var _ghosts: Array[TrickPuppet] = []
@@ -79,7 +76,7 @@ func first_places() -> PackedFloat32Array:
 
 
 func capture() -> Dictionary:
-	return {"now": TrickFilm.to_line(now), "film": film.pack(), "lit": city_lit, "looked": looked}
+	return {"now": TrickFilm.to_line(now), "film": film.pack(), "lit": city_lit}
 
 
 func restore(state: Dictionary) -> void:
@@ -89,27 +86,9 @@ func restore(state: Dictionary) -> void:
 	var lines: Variant = state.get("film", [])
 	film.unpack(lines if lines is Array else [], now.size())
 	city_lit = state.get("lit", true)
-	looked = state.get("looked", false)
-	_add_the_look()
 	_light_city()
 	show_now()
 	head_changed.emit(int(now[TrickPuppet.HEAD]))
-
-
-## Someone has been in. The film is a frame longer than it was, and in that frame
-## the monster has turned to face the lens.
-func _add_the_look() -> void:
-	if looked or film.frames.size() < FEWEST or film.frames.size() >= TrickFilm.MOST:
-		return
-	looked = true
-	var frame := film.frames[-1].duplicate()
-	var lens := _street.global_transform.affine_inverse() * lens_place().origin
-	frame[TrickPuppet.TURN] = atan2(lens.x - frame[TrickPuppet.X], lens.z - frame[TrickPuppet.Z])
-	frame[TrickPuppet.POSE] = 0.0
-	frame[TrickPuppet.POSE + 1] = 0.0
-	frame[TrickPuppet.POSE + 2] = 0.0
-	frame[TrickPuppet.POSE + 3] = 0.0
-	film.add(frame)
 
 
 ## The film camera's lens, in the world.

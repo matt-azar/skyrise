@@ -1,6 +1,6 @@
 extends Prop
-## The mall's cameras on one live monitor. The last of them is on the fifth
-## floor. The mall has four, and nobody has put a tree up.
+## The mall's cameras on one live monitor. The last of them shows a floor that
+## the mall does not have.
 
 const Kit := preload("res://game/props/mall/magic/kit.gd")
 ## Name, storey, where it hangs and what it looks at.
@@ -23,9 +23,7 @@ var _picture: SubViewport
 var _camera: Camera3D
 var _upstairs: SubViewport
 var _away: Camera3D
-var _presents: Array[Node3D] = []
 var _fairy: Array[StandardMaterial3D] = []
-var _visits := 0
 var _label: Label3D
 var _screen: StandardMaterial3D
 var _station: PropStation
@@ -56,9 +54,9 @@ func _ready() -> void:
 	_label = words("", 0.026, MIDDLE + Vector3(-0.34, 0.24, 0.006), Color("d8ffe0"), "terminal")
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_clock = words("", 0.04, Vector3(0, 1.705, 0.14), Color(1.6, 0.5, 0.3), "terminal")
-	for side: Array in [[-1.85, "ELEVATOR\n1 CAR\nWAITING"], [-1.05, "SHOPPERS\nTODAY\n1"], [1.05, "ESCALATORS\nUP 3\nDOWN 3"], [1.85, "FOUND\nCHILDREN\n0"]]:
+	for side: Array in [[-1.85, "ELEVATOR\n1 CAR\nIN SERVICE"], [-1.05, "SHOPPERS\nTODAY\n0"], [1.05, "ESCALATORS\nUP 3\nDOWN 3"], [1.85, "ALARMS\nTODAY\n0"]]:
 		words(side[1], 0.062, Vector3(side[0], 1.32, 0.137), Color(0.35, 1.1, 0.6), "terminal")
-	for side: Array in [[-1.45, "LEVEL 14\nOPEN"], [-0.72, "LEVEL 15\nOPEN"], [0.0, "LEVEL 16\nOPEN"], [0.72, "LEVEL 17\nOPEN"], [1.45, "LEVEL 18\nOPEN"]]:
+	for side: Array in [[-1.45, "LEVEL 14\nOPEN"], [-0.72, "LEVEL 15\nOPEN"], [0.0, "LEVEL 16\nOPEN"], [0.72, "LEVEL 17\nOPEN"], [1.45, "LEVEL 18\nCLUB"]]:
 		words(side[1], 0.066, Vector3(side[0], 2.03, 0.137), Color(1.2, 0.75, 0.3) if side[0] < 1.0 else Color(1.3, 0.3, 0.25), "terminal")
 	_station = station("Watch the cameras", "[A] [D]  Other cameras      [W] [S]  Turn the camera", Vector3(0.9, 0.8, 0.2), Vector3(0, 1.3, 0.2), Vector3(0, 1.36, 0.98), Vector3(0, 1.35, 0))
 	_station.field_of_view = 52.0
@@ -78,12 +76,7 @@ func show_camera(number: int) -> void:
 	if int(CAMERAS[number][1]) == 9:
 		if _upstairs == null:
 			_build_upstairs()
-		_visits += 1
-		for i: int in _presents.size():
-			_presents[i].visible = i < 2 + _visits
 		_screen.emission_texture = _upstairs.get_texture()
-		if _visits == 1:
-			Captions.say(self, "The elevator stops at 17.")
 	else:
 		_screen.emission_texture = _picture.get_texture()
 
@@ -115,7 +108,7 @@ func _process(delta: float) -> void:
 
 
 ## A gallery like the others, with its shops shut and its tree lit. It is in a
-## world of its own, which seems right.
+## world of its own, so it doesn't draw the mall.
 func _build_upstairs() -> void:
 	_upstairs = SubViewport.new()
 	_upstairs.size = Vector2i(480, 360)
@@ -185,7 +178,7 @@ func _build_upstairs() -> void:
 	glow.light_energy = 1.6
 	glow.omni_range = 8.0
 	hall.add_child(glow)
-	for i: int in 9:
+	for i: int in 4:
 		var gift := MeshInstance3D.new()
 		var size := Vector3(0.4 + 0.1 * (i % 3), 0.28 + 0.08 * (i % 4), 0.36)
 		gift.mesh = Kit.Join.new().box(size, Vector3(0, size.y / 2.0, 0), ["#a8282c r0.4", "#1f8a86 r0.4", "#f0b040 r0.4", "#d86c9c r0.4"][i % 4]).box(size * Vector3(0.15, 1.01, 1.02), Vector3(0, size.y / 2.0, 0), "#fbf6ea r0.5").done()
@@ -193,4 +186,3 @@ func _build_upstairs() -> void:
 		gift.position = Vector3(sin(angle) * 1.75, 0, cos(angle) * 1.5 - 4.4)
 		gift.rotation.y = i * 1.1
 		hall.add_child(gift)
-		_presents.append(gift)

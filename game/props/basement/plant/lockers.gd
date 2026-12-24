@@ -1,12 +1,12 @@
 extends Prop
-## Six lockers. Each opens on whatever its owner left.
+## Six lockers. Each holds what its owner left.
 
 const LEFT: Array[String] = [
-	"A cap, still warm.", "Two sandwiches. One bite.", "Empty.", "A calendar. Every Thursday is crossed out.", "Work gloves, both left.", "Boots, with the coal still wet on them.",
-	"A lunch pail. A note: \"Eat this one, Frank.\"", "Empty.", "A photograph of the crew. Eleven men, twelve shadows.", "A tin of hard candy. Down to the green ones.", "Empty, and very clean.", "A clean shirt, for afterward.",
-	"A harmonica.", "Coal dust, and a comb.", "Empty.", "Newspaper on the shelf: the tower opens Monday.", "A coat, sleeves tied together.", "A spare key. The tag says SIX.",
-	"Empty.", "A child's drawing of the big wheel. It has a face.", "A towel and a razor.", "A library book, due 1938.", "Somebody's supper, wrapped in string.", "A lady's scarf. The name tape says IVY.",
-	"Slippers.", "A deck of cards, no sixes.", "Empty.", "A clock, stopped at ten past three.", "Wool socks.", "Empty. The hook is swinging.",
+	"A cap.", "Two sandwiches in waxed paper.", "Empty.", "A calendar. Paydays are circled.", "A pair of work gloves.", "Boots, with coal dust on them.",
+	"A lunch pail. A note says it is for Frank.", "Empty.", "A photograph of the crew.", "A tin of hard candy.", "Empty.", "A clean shirt.",
+	"A harmonica.", "A comb and a bar of soap.", "Empty.", "A newspaper about the tower's opening.", "A coat.", "A spare key, tagged HOIST 6.",
+	"Empty.", "A child's drawing of the big wheel.", "A towel and a razor.", "A library book, due in 1938.", "A supper wrapped in paper.", "A gray scarf.",
+	"Slippers.", "A deck of cards.", "Empty.", "An alarm clock.", "Wool socks.", "Empty.",
 ]
 
 @export var first := 1

@@ -41,7 +41,7 @@ static func make_ticket() -> Held:
 	var card := MeshInstance3D.new()
 	card.mesh = Blocks.box_mesh(Vector3(0.075, 0.0012, 0.16), "#e8c98a r0.9")
 	item.add_child(card)
-	for line: Array in [["TOWER PARKING", 0.0095, -0.062, "sign"], ["No. 000001", 0.012, -0.04, "terminal"], ["IN", 0.02, -0.006, "bold"], ["12:00 AM\nJAN 1 1980", 0.0105, 0.026, "terminal"], ["Lose this and stay", 0.0065, 0.066, "sign_light"]]:
+	for line: Array in [["TOWER PARKING", 0.0095, -0.062, "sign"], ["No. 000001", 0.012, -0.04, "terminal"], ["IN", 0.02, -0.006, "bold"], ["12:00 AM\nJAN 1 1980", 0.0105, 0.026, "terminal"], ["Pay before you leave", 0.0065, 0.066, "sign_light"]]:
 		var label := Label3D.new()
 		label.text = line[0]
 		label.font = Lettering.font(line[3])
@@ -54,5 +54,5 @@ static func make_ticket() -> Held:
 		item.add_child(label)
 	item.on_use = func(player: Player) -> void:
 		var paid: bool = item.data.get("paid", false)
-		Captions.say(player, "No. 000001. In at 12:00 AM, January 1, 1980." + (" PAID." if paid else " It is the only number they ever printed."))
+		Captions.say(player, "No. 000001. In at 12:00 AM, January 1, 1980." + (" PAID." if paid else ""))
 	return item

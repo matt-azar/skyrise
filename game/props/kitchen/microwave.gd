@@ -163,8 +163,8 @@ func _cook(delta: float) -> void:
 		if _cooked > 4.0:
 			left = 0.0
 			_halt()
-			_screen.text = "NO."
-			Captions.say(self, "It has seen what you are doing, and it has stopped.")
+			_screen.text = "ERROR"
+			Captions.say(self, "The microwave has stopped. There is metal in it.")
 			sound("wrong", PLATE, -10.0, 1.3)
 			_cooked = 0.0
 		return
@@ -172,7 +172,7 @@ func _cook(delta: float) -> void:
 		inside.call(&"heat")
 	if before < TOO_LONG and _cooked >= TOO_LONG:
 		sound("splat", PLATE, -4.0, 0.9)
-		Captions.say(self, "Something in there just gave up.")
+		Captions.say(self, "The food has burst.")
 
 
 func _ding() -> void:
@@ -189,8 +189,8 @@ func _describe() -> void:
 	if running or left > 0.0:
 		var seconds := ceili(left)
 		_screen.text = "%d:%02d" % [seconds / 60, seconds % 60]
-	elif _screen.text != "NO.":
-		_screen.text = "HOT" if inside != null and inside.data.get("hot", false) else "12:00" # Nobody ever set it.
+	elif _screen.text != "ERROR":
+		_screen.text = "HOT" if inside != null and inside.data.get("hot", false) else "12:00" # The clock is not set.
 	_start.prompt = "Add 20 seconds" if running else "Start"
 	var held := Hands.carried(self) if is_inside_tree() else null
 	_spot.enabled = _door.open and (inside != null or can_heat(held))
