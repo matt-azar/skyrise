@@ -4586,7 +4586,7 @@ transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, 8.1)
 prompt = "Feel a sleeve"
 noise = "rustle"
-says = ["Stiff, and cold.", "This one is damp to the elbow.", "Five suits. Six hooks."]
+says = ["Stiff, and cold.", "This one is damp to the elbow.", "Five suits. The sign-out sheet says six."]
 size = Vector3(3, 1.4, 0.4)
 at = Vector3(0, 1.1, 0.15)
 
@@ -5715,10 +5715,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.5, 0, -4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.5, 0, -11.4)
 
 [node name="BreachRockW" parent="Props" unique_id=226236883 instance=ExtResource("ext_126")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -43.9, 0, -7.7)
+transform = Transform3D(-3.7591793e-08, 0, 0.86, 0, 0.86, 0, -0.86, 0, -3.7591793e-08, -43.9, 0, -7.7)
 
 [node name="BreachRockE" parent="Props" unique_id=226236865 instance=ExtResource("ext_126")]
-transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -39.1, 0, -7.7)
+transform = Transform3D(1.0255397e-08, 0, -0.86, 0, 0.86, 0, 0.86, 0, 1.0255397e-08, -39.1, 0, -7.7)
 
 [node name="BreachRubbleA" parent="Props" unique_id=1792158986 instance=ExtResource("ext_127")]
 transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, -43.1, 0, -10.2)
@@ -6020,6 +6020,9 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -34.
 
 [node name="WaterDynamo" parent="Props" unique_id=1864779603 instance=ExtResource("ext_81")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -26.1, 2.3, -18)
+
+[node name="WaterLampFront" parent="Props" unique_id=1568600670 instance=ExtResource("ext_47")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -32.6, 3.4, -17)
 
 [node name="WaterLamps_1_1" parent="Props" unique_id=1621216232 instance=ExtResource("ext_47")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.5, 3.4, -27)
@@ -6505,6 +6508,9 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22.7
 
 [node name="SouthDynamo" parent="Props" unique_id=1557720259 instance=ExtResource("ext_81")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 45.9, 2.2, 11.6)
+
+[node name="SouthLampDoor" parent="Props" unique_id=537131161 instance=ExtResource("ext_47")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2.7, 6)
 
 [node name="SouthLamps_1_1" parent="Props" unique_id=600554328 instance=ExtResource("ext_47")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 30.5, 2.7, 4.3)
@@ -7897,6 +7903,20 @@ omni_attenuation = 0.8
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
 mesh = SubResource("box_199")
 
+[node name="WaterFront" type="OmniLight3D" parent="Lights" unique_id=1147134443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.6, 2.98, -17)
+light_color = Color(0.9019608, 0.9254902, 0.85490197, 1)
+light_energy = 2.08
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 5.5
+omni_attenuation = 0.8
+
+[node name="Panel" type="MeshInstance3D" parent="Lights/WaterFront" unique_id=1547408938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("box_198")
+
 [node name="Ration_1_1" type="OmniLight3D" parent="Lights" unique_id=1608311916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 2.58, -24.5)
 light_color = Color(0.9019608, 0.9254902, 0.85490197, 1)
@@ -8204,6 +8224,19 @@ omni_attenuation = 0.8
 [node name="Panel" type="MeshInstance3D" parent="Lights/South_2_3" unique_id=638979764]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
 mesh = SubResource("box_198")
+
+[node name="SouthDoor" type="OmniLight3D" parent="Lights" unique_id=965177990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2.28, 6)
+light_color = Color(0.9019608, 0.9254902, 0.85490197, 1)
+light_energy = 1.56
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_attenuation = 0.8
+
+[node name="Panel" type="MeshInstance3D" parent="Lights/SouthDoor" unique_id=810675973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("box_199")
 
 [node name="CommandL_1_1" type="OmniLight3D" parent="Lights" unique_id=253211978]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 2.78, -8.2)

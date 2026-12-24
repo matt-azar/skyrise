@@ -256,7 +256,7 @@ vault=[
 ]
 breach=[
     P("breach_edge_a","vault_breach",-41.5,-4),P("breach_edge_b","vault_breach",-41.5,-11.4),
-    P("breach_rock_w","vault_rock_wall",-43.9,-7.7,90),P("breach_rock_e","vault_rock_wall",-39.1,-7.7,270),
+    P("breach_rock_w","vault_rock_wall",-43.9,-7.7,90,scale=.86),P("breach_rock_e","vault_rock_wall",-39.1,-7.7,270,scale=.86),
     P("breach_rubble_a","vault_rubble",-43.1,-10.2,70),P("breach_rubble_b","vault_rubble",-39.9,-5.4,100),P("breach_rubble_c","vault_rubble",-38.3,-3.35,10,scale=.8),
     P("breach_tools","vault_digging",-39.55,-8.6,270),
     P("breach_box","vault_crates",-43.2,-7.2,90),P("breach_lantern","vault_lantern",-43.2,-7.5,60,.98,title="lantern",is_on=True,glow_size=[.07,.13,.07],glow_at=[0,.15,0],light_at=[0,.3,0],reach=6.5,energy=1.7,hold_size=[.24,.4,.24],hold_at=[0,.18,0]),
@@ -282,7 +282,7 @@ stores=[
     P("water_shelf","vault_plank_shelf",-34.15,-14.1,180,1.17),
     sign("water_sign","DRINKING WATER\nONE CUP. THEN ONE MORE.",-31.5,-14.12,180,1.8,.09),
     P("water_emergency","basement_emergency",-34.9,-14.1,180,2.5),P("water_dynamo","vault_dynamo_lamp",-26.1,-18,270,2.3),
-    P("water_lamps","vault_cage_lamp",-40.5,-27,y=3.4,rep=(2,4,8.5,3.3)),
+    P("water_lamp_front","vault_cage_lamp",-32.6,-17,90,3.4),P("water_lamps","vault_cage_lamp",-40.5,-27,y=3.4,rep=(2,4,8.5,3.3)),
     P("ration_racks","vault_ration_rack",-22.6,-28.7,rep=(4,4,3.1,2.8)),
     P("ration_table","vault_mess_table",-22.6,-15.2),
     P("ration_crackers","vault_cracker_tins",-23.3,-15.1,y=.75,what="crackers",size=[.56,.36,.4],at=[0,.18,0]),
@@ -328,7 +328,7 @@ dorms=[
     P("south_crib","vault_crib",45.4,3.2,270),P("south_wash","vault_washline",44.6,8.5,90),
     doc("south_names","wall_names",22.72,6.2,90,1.55,True),doc("south_list","bunks",22.72,4.0,90,1.5,True),
     P("south_emergency","basement_emergency",30.2,1.3,0,2.3),P("south_emergency_b","basement_emergency",22.7,11.8,90,2.3),P("south_dynamo","vault_dynamo_lamp",45.9,11.6,270,2.2),
-    P("south_lamps","vault_cage_lamp",30.5,4.3,90,2.7,rep=(2,3,6.7,3.6)),
+    P("south_lamp_door","vault_cage_lamp",24,6,y=2.7),P("south_lamps","vault_cage_lamp",30.5,4.3,90,2.7,rep=(2,3,6.7,3.6)),
     poster("south_poster",1,45.88,6.2,270,1.5),
 ]
 command=[
@@ -449,7 +449,7 @@ more=[
     P("power_tank","vault_tank",14.0,-29.1),P("power_pipes","vault_pipes",15.9,-18.5,270,prompt="Turn the valve",noise="aquarium_valve",size=[1.4,.6,.4],at=[-.2,1.25,.2],says=["Fuel, or water, or something in between.","Quarter turn. The big tank gives one knock."]),P("power_pipes_b","vault_pipes",6.1,-27,90,prompt="Turn the valve",noise="aquarium_valve",size=[1.4,.6,.4],at=[-.2,1.25,.2],says=["Stiff. Then not."]),
     P("power_tools","vault_tools",15.9,-22.5,270,1.35),P("power_rack","vault_ration_rack",8.2,-14.45,180),P("power_crates","vault_crates",7.0,-22.6,90),P("power_drums_b","vault_drums",11.2,-29.2),P("power_seat","vault_folding_chair",9.2,-20.6,140),
     # The rooms people lived in
-    P("airlock_suits","vault_suits",11.6,8.1,0,prompt="Feel a sleeve",noise="rustle",size=[3.0,1.4,.4],at=[0,1.1,.15],says=["Stiff, and cold.","This one is damp to the elbow.","Five suits. Six hooks."]),
+    P("airlock_suits","vault_suits",11.6,8.1,0,prompt="Feel a sleeve",noise="rustle",size=[3.0,1.4,.4],at=[0,1.1,.15],says=["Stiff, and cold.","This one is damp to the elbow.","Five suits. The sign-out sheet says six."]),
     P("intake_desk_b","vault_steel_desk",16.4,1.6,180),P("intake_chair_b","vault_folding_chair",16.4,.7,0),P("intake_paper","vault_paper_stack",16.8,1.55,20,.76),P("intake_lockers","vault_locker_row",16.95,-.65,0,scale=.95),P("intake_crates","vault_crates",9.1,7.2,185),P("intake_bench_c","vault_long_bench",17.0,5.2,0,rep=(1,2,0,1.5)),
     P("command_desk_c","vault_steel_desk",11.4,-2.0,180),P("command_paper","vault_paper_stack",8.7,-3.9,100,.76),P("command_chairs_b","vault_folding_chair",12.6,-4.3,180,rep=(2,1,2.8,0)),P("command_lamp","vault_booth_lamp",8.55,-8.25,90,.76,title="desk lamp",is_on=True,glow_size=[.22,.012,.09],glow_at=[0,.328,.1],light_at=[0,.27,.14],reach=3.5,energy=1.2),P("command_rack","vault_book_rack",16.4,-11.1,0,prompt="Look along the shelf",noise="rustle",size=[1.2,1.3,.36],at=[0,.65,0],says=["Civil defense manuals, one to ten. Number seven is missing.","A telephone book for a city with this one's name."]),
     P("sick_screen","vault_screen",29.0,-8.6,90),P("sick_trolley","vault_trolley",29.3,-10.6,0),P("sick_trolley_b","vault_trolley",25.4,-6.9,90),P("sick_stool","vault_stool",30.6,-8.2,180),P("sick_cots","vault_cot",27.6,-10.2,0,says="Made up for somebody who is expected."),P("sick_crib","vault_crib",23.3,-4.3,90),P("sick_benches","vault_long_bench",28.9,-4.6,90),P("sick_mirror","vault_mirror_shelf",25.4,-1.3,180,1.35),
@@ -477,10 +477,10 @@ lights=[
     Lt("boxes_glow",-41.5,8.6,2.95,e=1.0,r=6,c=WARM,panel=False,rep=(1,2,0,4.6)),Lt("boxes_old_glow",-41.5,-1.6,2.95,e=.75,r=5.5,c=GOLD,panel=False,rep=(1,2,0,4.8)),
     Lt("cage_glow",-41.5,20,2.95,e=1.1,r=7,c=WARM,panel=False),
     *[Lt(f"gallery_{i}",x,-12.7,2.44,(1.2,.12),.75,5.2,COOL) for i,x in enumerate((-40,-28,-16,-4,8,20,26,38))],
-    cage("water",-40.5,-27,3.4,.9,6.5,rep=(2,2,8.5,6.6)),cage("ration",-21,-24.5,3.0,.95,6.5,rep=(2,2,6.2,5.6)),
+    cage("water",-40.5,-27,3.4,.9,6.5,rep=(2,2,8.5,6.6)),Lt("water_front",-32.6,-17,3.33,(1.2,.12),.8,5.5,COOL),cage("ration",-21,-24.5,3.0,.95,6.5,rep=(2,2,6.2,5.6)),
     cage("air",-6,-18,4.6,1.5,9.5,rep=(2,2,8,7)),Lt("power",11,-25.5,4.53,(1.2,.12),1.5,9.5,COOL,rep=(1,2,0,7)),
     cage("north",22.6,-26.6,2.7,.8,6,rep=(3,2,8.2,7.8)),Lt("south",30.5,4.3,2.63,(1.2,.12),.8,5.5,COOL,rep=(2,3,6.7,3.6)),
-    Lt("command_l",14,-8.2,3.13,(1.2,.12),1.15,7.5,COOL,rep=(1,2,0,4)),cage("intake_l",11.5,2.6,2.7,.95,7,rep=(2,1,5,0)),
+    Lt("south_door",24,6,2.63,(.12,1.2),.6,5,COOL),Lt("command_l",14,-8.2,3.13,(1.2,.12),1.15,7.5,COOL,rep=(1,2,0,4)),cage("intake_l",11.5,2.6,2.7,.95,7,rep=(2,1,5,0)),
     Lt("b_street_l",21.3,-5,2.44,(.12,1.2),.65,5,COOL,rep=(1,3,0,7)),Lt("a_street_l",26.5,0,2.44,(1.2,.12),.65,5,COOL,rep=(3,1,7.8,0)),
     Lt("sick_l",26,-6.4,2.63,(1.2,.12),1.15,7,"#e6f0ea",rep=(2,1,4.4,0)),cage("class_l",37.7,-8.6,2.7,.6,5,rep=(2,2,5,4.6)),
     Lt("airlock_l",10.8,11,2.63,(1.2,.12),.75,5,"#ffd87a"),Lt("showers_l",16.7,11,2.63,(1.2,.12),.9,5,"#e6f0ea"),
