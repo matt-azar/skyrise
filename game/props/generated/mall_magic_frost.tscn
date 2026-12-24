@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="paint_3995a3df43"]
+resource_name = "#dcebe8 r0.9 g0.25"
+albedo_color = Color(0.8627451, 0.92156863, 0.9098039, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.8627451, 0.92156863, 0.9098039, 1)
+emission_energy_multiplier = 0.25
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(44, 93)
+material = SubResource("paint_3995a3df43")
+add_uv2 = true
+size = Vector3(4, 2.35, 0.012)
+
+[sub_resource type="StandardMaterial3D" id="paint_22f76b137c"]
+resource_name = "#1f8a86 r0.4"
+albedo_color = Color(0.12156863, 0.5411765, 0.5254902, 1)
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(44, 47)
+material = SubResource("paint_22f76b137c")
+add_uv2 = true
+size = Vector3(4, 0.049999997, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="paint_7a2856dffb"]
+resource_name = "#d86c9c r0.4"
+albedo_color = Color(0.84705883, 0.42352942, 0.6117647, 1)
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(44, 47)
+material = SubResource("paint_7a2856dffb")
+add_uv2 = true
+size = Vector3(4, 0.049999997, 0.02)
+
+[node name="MallMagicFrost" type="StaticBody3D" unique_id=1240728233]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.525, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.125, 0)
+mesh = SubResource("box_3")
