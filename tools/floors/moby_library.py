@@ -59,7 +59,7 @@ add("ladder", script="ladder")
 cab = [hit(2.86, 2.25, .5, 0, 0, -.02), b(2.86, .1, .5, 0, 0, 0, DARK), b(2.8, .78, .46, 0, .1, 0, WOOD), b(2.9, .045, .54, 0, .88, 0, DARK, r=.012),
        b(2.8, 1.32, .02, 0, .92, -.2, WOOD), b(2.92, .06, .5, 0, 2.2, 0, DARK, r=.015)]
 for x in (-1.4, .1, 1.4): cab.append(b(.05, 1.3, .4 if x > 0 else .4, x, .92, -.02, DARK))
-for y in (.98, 1.49, 1.85): cab += [b(1.26, .03, .38, .75, y - .031, -.01, DARK), b(.94, .03, .004, .73, y - .031, .182, BRASS)]
+for y in (.98, 1.49, 1.85): cab += [b(1.26, .03, .38, .75, y - .031, -.01, DARK), b(.94, .036, .004, .73, y - .034, .182, PAPER)]
 for i in range(4):
     x = -1.05 + i * .7
     cab += [b(.64, .64, .02, x, .17, .235, WOOD, r=.006), b(.5, .5, .008, x, .24, .247, DARK), b(.46, .46, .012, x, .26, .247, WOOD, r=.004), lathe([[0, 0], [.008, 0], [.017, .015], [.012, .028], [0, .03]], x + (.27 if i % 2 == 0 else -.27), .49, .245, BONE, sides=12, turn=[90, 0, 0])]
@@ -134,7 +134,7 @@ add("mat", [b(1.7, .008, 1.3, 0, 0, 0, "#8c7350 r0.95", r=.003), b(1.6, .009, 1.
 
 # The stacks
 frames = [q for z in (-6.7, -4.2, 3.0, 5.3, 7.6) for q in (b(.16, 3.9, .18, -5.79, 0, z, WOOD), prism([[0, 0], [.1, 0], [.15, .25], [.3, .45], [.6, .55], [.6, .64], [0, .64]], .14, -5.71, 3.1, z, WOOD))]
-add("frames", frames + [b(11.75, .2, .22, 0, 3.7, z, WOOD) for z in (-6.7, -4.2, 3.0, 5.3, 7.6)] + [b(.03, .16, 16.0, -5.86, .6, .5, WOOD), b(.03, .16, 16.0, -5.86, 2.2, .5, WOOD)]) # Its origin is (-13.98, -7.4)
+add("frames", frames + [b(11.75, .2, .22, 0, 3.7, z, WOOD) for z in (-6.7, -4.2, 3.0, 5.3, 7.6)] + [b(.03, .16, 16.0, -5.86, .6, .5, WOOD), b(.03, .16, 16.0, -5.86, 2.2, .5, WOOD), b(.05, 3.9, .34, 5.875, 0, 2.4, WOOD), b(.05, 3.9, .2, 5.875, 0, -2.52, WOOD), b(.05, 3.9, .2, 5.875, 0, -.68, WOOD), b(.05, .16, 2.04, 5.875, 2.4, -1.6, WOOD)]) # Its origin is (-13.98, -7.4)
 add("essex", [b(2.0, .82, .025, 0, -.32, .0125, "#1f1812 r0.6", r=.006), b(2.06, .03, .035, 0, -.335, .0175, WOOD, r=.006), b(2.06, .03, .035, 0, .485, .0175, WOOD, r=.006), b(.5, .05, .006, 0, -.28, .028, BRASS)], script="essex")
 add("clock", [b(.42, .42, .03, 0, -.21, .0, WOOD, r=.008)], script="clock")
 add("lexicons", [b(2.5, .035, .27, 0, 1.165, .135, WOOD, r=.008), b(2.5, .5, .02, 0, 1.2, .01, WOOD), *[prism([[0, 0], [.02, 0], [.22, .2], [.22, .23], [0, .23]], .03, x, .935, .0, WOOD, turn=[0, -90, 0]) for x in (-1.1, 0, 1.1)],
@@ -187,8 +187,8 @@ def place():
         p("armchair", "armchair", -6.95, -6.0, 130), p("side_table", "side_table", -5.95, -5.42, 180), p("novel", "novel", -6.03, -5.42, 180, .6, page=.17, high=.0), p("lamp", "lamp", -5.72, -5.4, 180, .6, energy=.9, flame=[0, .235, 0]),
         d("rules", "rules", 2.4, -14.835, 0, 1.62, standing=True, fixed=True), d("roll", "roll", 4.8, -14.838, 0, 1.62, standing=True),
         p("clock", "clock", -2.4, -14.83, 0, 1.85), d("clock_note", "clock", -2.4, -14.838, 0, 1.42, standing=True),
-        *[p(f"sconce_{i}", "sconce", x, z, yaw, 1.95) for i, (x, z, yaw) in enumerate(((-4.8, -14.85, 0), (0, -14.85, 0), (7.15, -14.85, 0), (-7.9, -10.28, 90), (7.9, -10.8, -90), (7.9, -9.1, -90), (3.95, -5.1, 180), (-5.15, -5.1, 180)))],
-        *[p(f"print_{name}", "print", -7.9, -14.36 + i * .9, 90, 2.75 - r * .68, picture=name, long=.74 if name != "leviathan" else .6, gilt=i % 2 == r % 2) for name, i, r in PRINTS_WEST],
+        *[p(f"sconce_{i}", "sconce", x, z, yaw, 1.95) for i, (x, z, yaw) in enumerate(((-4.8, -14.85, 0), (0, -14.85, 0), (7.15, -14.85, 0), (-7.9, -10.24, 90), (7.9, -10.8, -90), (7.9, -9.1, -90), (3.95, -5.1, 180), (-5.15, -5.1, 180)))],
+        *[p(f"print_{name}", "print", -7.9, -14.36 + i * .885, 90, 2.75 - r * .68, picture=name, long=.74 if name != "leviathan" else .6, gilt=i % 2 == r % 2) for name, i, r in PRINTS_WEST],
         *[p(f"print_{name}", "print", -7.9, -7.3 + i * .85, 90, 1.95 if i != 1 else 2.35, picture=name, long=.66) for name, i in PRINTS_NOOK],
         *[p(f"print_{name}", "print", 7.9, -11.4 - (i + r * .5) * .92, -90, 2.72 - r * .66, picture=name, long=.72 if name != "leviathan" else .56, gilt=True) for name, i, r in PRINTS_EAST],
         p("pile_1", "pile", -7.62, -13.05, 80, 1.14), p("pile_2", "pile", -4.9, -6.3, 20), p("trunk", "trunk", 7.6, -6.2, -90),
@@ -196,7 +196,7 @@ def place():
         p("frames", "frames", -13.98, -7.4),
         *[p(f"row_{i + 1}", "row", -15.0, z, sort="row", titles=4 + i * 2, number=i + 2) for i, z in enumerate((-12.9, -10.5, -7.5, -5.1, -2.7))],
         p("white", "white", -15.0, -9.0),
-        *[p(f"stacks_lamp_{i}", "hung_lamp", x, z, 0, 3.7) for i, (x, z) in enumerate(((-18.95, -11.6), (-10.0, -11.6), (-15.0, -9.0), (-10.0, -4.4), (-18.95, -4.4), (-14.2, -.6), (-18.9, -.8), (-18.95, -8.4)))],
+        *[p(f"stacks_lamp_{i}", "hung_lamp", x, z, 0, 3.7) for i, (x, z) in enumerate(((-18.95, -11.6), (-10.0, -11.6), (-15.0, -9.0), (-10.0, -4.4), (-18.95, -4.4), (-14.2, -.6), (-18.9, -.8), (-18.95, -8.4), (-10.2, -1.2)))],
         p("horn", "horn", -19.85, -9.0, 90), d("horn_note", "horn", -19.832, -8.2, 90, 1.5, standing=True),
         p("lexicons", "lexicons", -8.1, -12.5, -90), p("scale", "scale", -8.1, -2.1, -90),
         p("essex", "essex", -14.3, 1.2, 180, 1.95), p("affidavits", "lectern_shelf", -14.3, 1.2, 180, 1.12), *[d(f"affidavit_{i + 1}", t, -13.9 - i * .4, 1.09, 180, 1.165) for i, t in enumerate(("essex", "union", "commodore"))],
@@ -207,7 +207,7 @@ def place():
     ]
     def L(id, x, z, y, e=1.0, r=5.0, c=OIL): return Lt("library_" + id, x, z, y, (.2, .2), e, r, c, panel=False)
     lights = [L("over_chart", 0, -7.9, 2.75, .9, 6.5), L("over_lectern", 0, -13.6, 2.6, .9, 5.5), L("over_cetology", 5.6, -6.9, 2.9, .9, 5.5), L("nook", -6.4, -6.6, 2.4, .55, 4.5), L("west", -6.6, -12.2, 2.7, .8, 5.5), L("east", 6.3, -11.6, 2.7, .8, 5.5), L("ladder", -2.8, -6.6, 2.7, .6, 5),
-        L("stacks_0", -18.95, -11.6, 2.9, 1.0, 5.5), L("stacks_6", -18.9, -.8, 2.7, .7, 4.5), L("stacks_7", -18.95, -8.4, 2.8, .8, 4.5), L("stacks_1", -10.0, -11.6, 2.9, .9, 5.5), L("stacks_2", -15.0, -9.0, 2.9, .8, 5.5), L("stacks_3", -10.0, -4.4, 2.9, .8, 5.5), L("stacks_4", -18.95, -4.4, 2.9, .7, 5.5), L("stacks_5", -14.2, -.6, 2.9, .8, 5.5)]
+        L("stacks_0", -18.95, -11.6, 2.9, 1.0, 5.5), L("stacks_6", -18.9, -.8, 2.7, .7, 4.5), L("stacks_7", -18.95, -8.4, 2.8, .8, 4.5), L("stacks_1", -10.0, -11.6, 2.9, .9, 5.5), L("stacks_2", -15.0, -9.0, 2.9, .8, 5.5), L("stacks_3", -10.0, -4.4, 2.9, .8, 5.5), L("stacks_8", -10.2, -1.2, 2.6, .8, 4.5), L("stacks_4", -18.95, -4.4, 2.9, .7, 5.5), L("stacks_5", -14.2, -.6, 2.9, .8, 5.5)]
     return {"props": on(BELOW, *things), "lights": on(BELOW, *lights)}
 
 
@@ -217,9 +217,9 @@ def view(name, x, z, yaw, pitch=0, y=1.67, **k): return {"name": name, "level": 
 VIEWS = [
     view("room", -6.6, -9.6, 285, -2), view("lectern", .9, -10.4, 20, -8), view("from_door", 7.3, -10.0, 95, 0), view("case", 1.8, -9.6, 165, 0), view("cetology", 5.6, -8.6, 180, 0), view("cetology_close", 5.95, -7.6, 180, 0, 1.55),
     view("heads", 3.6, -10.2, 0, -5), view("west", -4.6, -11.9, 90, 2), view("east", 5.2, -11.0, 285, 2), view("handling", 6.3, -12.0, 300, -18), view("jonah", 6.2, -8.0, 270, -10), view("nook", -4.6, -7.9, 135, -12), view("globe", -3.2, -10.6, 15, -10),
-    view("chart", .9, -9.4, 160, -22), view("clock", -2.4, -13.1, 0, 0), view("stacks", -9.2, -.6, 40, 0), view("stacks_aisle", -10.4, -9.0, 90, 0), view("stacks_row", -11.0, -11.7, 90, -3), view("books", -13.7, -9.6, 0, -4), view("desk", -18.6, -12.0, 32, -18), view("horn", -18.7, -8.3, 122, -6),
-    view("lexicons", -9.9, -12.4, 270, -3), view("scale", -11.0, -2.1, 270, 2), view("south", -14.6, -1.5, 185, -4), view("hammock", -16.3, -1.2, 130, -16), view("arch", -5.4, -9.0, 90, 4),
-    view("ribbon", 0, -11.75, 0, -38), view("cetology_use", 5.95, -7.6, 180, 0, use=True, station="Generated/Props/LibraryCetology/Station"), view("card", -6.5, -12.5, 90, -8, station="LibraryExtracts/Station"),
-    view("horn_use", -18.4, -9, 90, 0, use=True, station="Generated/Props/LibraryHorn/Station"), view("chart_use", 0, -9.4, 180, 0, use=True, station="Generated/Props/LibraryChart/Station"), view("globe_use", -3.6, -11, 0, 0, station="LibraryGlobe/Station"), view("print_use", -6.6, -12.4, 90, 0, station="LibraryPrintBerkhey/Station"),
-    view("reading", 0, -11.5, 0, -30, use=True, station="Generated/Props/LibraryLectern/Station"),
+    view("chart", .9, -9.4, 160, -22), view("clock", -2.4, -13.1, 0, 0), view("stacks", -9.2, -.6, 40, 0), view("stacks_aisle", -10.4, -9.0, 90, 0), view("stacks_row", -11.0, -11.7, 90, -3), view("books", -13.7, -9.6, 0, -4), view("desk", -18.6, -12.0, 32, -18), view("use_side_horn", -18.7, -8.2, 57, -6),
+    view("lexicons", -9.9, -12.4, 270, -3), view("use_scale", -11.0, -2.1, 270, 2), view("south", -14.6, -1.5, 185, -4), view("hammock", -16.3, -1.2, 130, -16), view("arch", -5.4, -9.0, 90, 4),
+    view("ribbon", 0, -11.75, 0, -38), view("use_cetology", 5.95, -7.6, 180, 0, use=True, station="Generated/Props/LibraryCetology/Station"), view("use_card", -6.5, -12.5, 90, -8, use=True, station="Generated/Props/LibraryExtracts/Station"),
+    view("use_horn", -18.4, -9, 90, 0, use=True, station="Generated/Props/LibraryHorn/Station"), view("use_chart", 0, -9.4, 180, 0, use=True, station="Generated/Props/LibraryChart/Station"), view("use_globe", -3.6, -11, 0, 0, use=True, station="Generated/Props/LibraryGlobe/Station"), view("use_print", -6.6, -12.4, 90, 0, use=True, station="Generated/Props/LibraryPrintBerkhey/Station"),
+    view("use_reading", 0, -11.5, 0, -30, use=True, station="Generated/Props/LibraryLectern/Station"),
 ]

@@ -10,7 +10,7 @@ const HEARD: Array[Array] = [
 	["loop_moby_library_far", "Something, a long way down"],
 ]
 const MOUTH := Vector3(0, 1.5, 0.38)
-const DIAL := Vector3(0.36, 1.32, 0.06)
+const DIAL := Vector3(0.43, 1.23, 0.03)
 const HINT := "[A] [D]  Turn the horn      [Esc]  Step away"
 const LOUD := -4.0
 const QUIET := -50.0
@@ -35,7 +35,7 @@ func _ready() -> void:
 	_needle = pivot(DIAL + Vector3(0, 0, 0.016))
 	part(Ironwork.join([[Shapes.prism(PackedVector2Array([Vector2(-0.007, -0.015), Vector2(0.007, -0.015), Vector2(0, 0.052)]), 0.003, Blocks.material("#6e2a22 r0.6")), Vector3.ZERO],
 		[Shapes.sphere(Vector3.ONE * 0.016, Blocks.material("#9a7a3e r0.4 m0.85"), 10), Vector3.ZERO]]), Vector3.ZERO, _needle)
-	_station = station("Listen at the horn", HINT, Vector3(0.5, 0.5, 0.45), MOUTH - Vector3(0, 0, 0.1), Vector3(-0.14, 1.52, 0.92), Vector3(0.12, 1.42, 0.0))
+	_station = station("Listen at the horn", HINT, Vector3(0.5, 0.5, 0.45), MOUTH - Vector3(0, 0, 0.1), Vector3(0.2, 1.47, 1.05), Vector3(0.14, 1.42, 0.0))
 	_station.began.connect(_begin)
 	_station.finished.connect(_end)
 	_station.pressed.connect(func(event: InputEvent) -> void:

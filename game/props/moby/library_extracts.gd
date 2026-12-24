@@ -18,6 +18,7 @@ static var _face: ArrayMesh
 var card := 0
 
 var _drawers: Array[Node3D] = []
+var _fronts: MultiMesh
 var _station: PropStation
 var _sheet: SubViewport
 var _words: RichTextLabel
@@ -29,11 +30,20 @@ var _held: Node3D
 func _ready() -> void:
 	remember()
 	var labels: Array = MobyLibraryShapes.words().extract_drawers
+	_fronts = MultiMesh.new() # All sixteen in one, or they would take most of the room's drawing.
+	_fronts.transform_format = MultiMesh.TRANSFORM_3D
+	_fronts.mesh = _front()
+	_fronts.instance_count = COLUMNS * ROWS
+	var all := MultiMeshInstance3D.new()
+	all.multimesh = _fronts
+	all.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	add_child(all)
 	for i: int in COLUMNS * ROWS:
 		var drawer := pivot(_home(i))
-		part(_front(), Vector3.ZERO, drawer)
+		_fronts.set_instance_transform(i, drawer.transform)
 		var label := words(labels[i], 0.021, Vector3(0, 0.042, 0.0135), Color("33291c"), "serif_bold", drawer)
 		label.shaded = true
+		label.pixel_size = minf(label.pixel_size, 0.24 / label.font.get_string_size(labels[i], HORIZONTAL_ALIGNMENT_LEFT, -1, label.font_size).x)
 		label.visibility_range_end = 4.0
 		handle("Open " + String(labels[i]), Vector3(SIZE.x, SIZE.y, 0.05), Vector3(0, 0, 0.02), func(player: Player) -> void:
 			card = i * EACH
@@ -110,7 +120,10 @@ func _pull(i: int, out: bool) -> void:
 	if not is_inside_tree():
 		return
 	sound("moby_library_drawer", _home(i), -8.0, randf_range(0.95, 1.06) * (1.0 if out else 1.1))
-	create_tween().tween_property(_drawers[i], "position:z", FRONT + (OPEN if out else 0.0), 0.32).set_trans(Tween.TRANS_SINE)
+	var slide := func(z: float) -> void:
+		_drawers[i].position.z = z
+		_fronts.set_instance_transform(i, _drawers[i].transform)
+	create_tween().tween_method(slide, _drawers[i].position.z, FRONT + (OPEN if out else 0.0), 0.32).set_trans(Tween.TRANS_SINE)
 
 
 func _on_pressed(event: InputEvent) -> void:

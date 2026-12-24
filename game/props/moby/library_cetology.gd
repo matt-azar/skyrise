@@ -56,7 +56,7 @@ func _ready() -> void:
 	_clue.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_clue.shaded = true
 	for i: int in 3:
-		var strip := words(String(MobyLibraryShapes.words().books[i].name).replace("BOOK ", "").to_upper(), 0.026, Vector3((LEFT + RIGHT) / 2.0, FLOORS[i] - 0.0155, 0.2005), Color("e2c27a"), "serif_bold")
+		var strip := words(String(MobyLibraryShapes.words().books[i].name).replace("BOOK ", "").to_upper(), 0.031, Vector3((LEFT + RIGHT) / 2.0, FLOORS[i] - 0.016, 0.1845), Color("2a2018"), "serif_bold")
 		strip.shaded = true
 		strip.visibility_range_end = 6.0
 	_mark = pivot(Vector3.ZERO)
