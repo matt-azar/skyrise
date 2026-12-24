@@ -1,0 +1,42 @@
+{
+  "rules": {
+    "name": "sign",
+    "style": "plaque",
+    "size": [0.34, 0.42],
+    "pages": [
+      [
+        { "title": "FOR THE COMFORT OF MOON TRAVELERS", "center": true },
+        { "line": true },
+        { "text": "Boats leave when you do." },
+        { "text": "Keep hands, hats and children inside the boat." },
+        { "text": "The boat will bump. It knows the way." },
+        { "text": "Do not feed the cat." },
+        { "text": "The return trip is included." },
+        { "gap": 8 },
+        { "small": "CLOUD PIER, 1924", "center": true }
+      ]
+    ]
+  },
+  "wendell_gears": {
+    "name": "note",
+    "style": "note",
+    "paper": "e6d9b8",
+    "size": [0.15, 0.2],
+    "pages": [
+      [
+        { "hand": "April 9, 1972" },
+        { "hand": "Main shaft: two drops each cup. Not three." },
+        { "hand": "Queen's arm sticks at the top. New string." },
+        { "hand": "Repainted the cat. She was fading and it bothered me." },
+        { "hand": "Repainted the crowd at the rail. Left the gap by the green coat. I don't know what goes there." }
+      ],
+      [
+        { "hand": "April 12, 1987" },
+        { "hand": "Everything turns. Boats ran a full trip empty and came home with the cushions warm on No. 3." },
+        { "hand": "The little one in the yellow coat has been moved again. I stopped putting her back." },
+        { "hand": "She does no harm. She is seeing the sights." },
+        { "hand": "W. Oake" }
+      ]
+    ]
+  }
+}

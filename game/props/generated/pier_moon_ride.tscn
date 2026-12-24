@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/pier/moon_ride.gd" id="ext_1"]
+
+[node name="PierMoonRide" type="StaticBody3D" unique_id=1900443105]
+script = ExtResource("ext_1")

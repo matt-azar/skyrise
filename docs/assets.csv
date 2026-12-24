@@ -1315,6 +1315,7 @@ art/textures/pier_boards/,"weathered_planks, bleached and stained by tools/asset
 art/textures/pier_bumpers/,"The bumper cars' floor and the Tea Party's china and canvas, drawn by tools/assets/pier_bumpers.py",Made for Skyrise,Skyrise,Own work
 art/textures/pier_canvas_*/,Stained awning canvas drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
 art/textures/pier_coaster_*/,"Peeling timber, laminated track, chain, train front and height chart, drawn by tools/assets/pier_coaster.py",Made for Skyrise,Skyrise,Own work
+art/textures/pier_moon/,Painted flats of A Trip to the Moon drawn by tools/assets/pier_moon.py,Made for Skyrise,Skyrise,Own work
 art/textures/pier_rust/,Rusting painted iron drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
 art/textures/pier_sky/,Painted night sky drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
 art/models/hand_truck/,hand_truck,https://polyhaven.com/a/hand_truck,Mutanzom3D,CC0
