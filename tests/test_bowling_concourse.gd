@@ -233,7 +233,7 @@ func test_bowling_concourse_clock_and_tools() -> void:
 	equal(_held(), null, "in hand after hanging it up")
 	var wrench := await _place("wrench")
 	_find(wrench, "Pick up").use(game.player)
-	_find(board, "7/16").use(game.player)
+	_find(board, "Hang up the 7/16 wrench").use(game.player)
 	check(_held() == null and (board.get(&"_hung")["wrench_7_16"] as Node3D).visible, "the wrench did not go back")
 
 

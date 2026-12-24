@@ -59,7 +59,7 @@
     "name": "keeper's card", "style": "note", "size": [0.15, 0.1],
     "pages": [[
       { "hand": "Number six has not hatched yet.", "points": 74 },
-      { "hand": "It needs warmth. Please leave the lamp on.", "points": 58 },
+      { "hand": "Please leave the lamp on.", "points": 58 },
       { "hand": "- O. Pell", "points": 58 }
     ]]
   }

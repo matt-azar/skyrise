@@ -9,30 +9,30 @@
       { "hand": "A. Voss", "points": 80, "center": true }
     ], [
       { "title": "The count" }, { "line": true },
-      { "hand": "4,112.   Clear.", "points": 46 },
-      { "hand": "4,096.   Warm. A band is playing in the park.", "points": 46 },
-      { "hand": "3,871.", "points": 46 },
-      { "hand": "3,240.", "points": 46 },
-      { "hand": "2,518.   Counted twice.", "points": 46 },
-      { "hand": "1,903.", "points": 46 },
-      { "hand": "1,120.   The bridge lights are off.", "points": 46 },
-      { "hand": "866.", "points": 46 },
-      { "hand": "409.   Counted twice.", "points": 46 },
-      { "hand": "188.", "points": 46 },
-      { "hand": "97.   Rain.", "points": 46 }
+      { "hand": "4,112.   Clear.", "points": 43 },
+      { "hand": "4,096.   Warm. A band is playing in the park.", "points": 43 },
+      { "hand": "3,871.", "points": 43 },
+      { "hand": "3,240.", "points": 43 },
+      { "hand": "2,518.   Counted twice.", "points": 43 },
+      { "hand": "1,903.", "points": 43 },
+      { "hand": "1,120.   The bridge lights are off.", "points": 43 },
+      { "hand": "866.", "points": 43 },
+      { "hand": "409.   Counted twice.", "points": 43 },
+      { "hand": "188.", "points": 43 },
+      { "hand": "97.   Rain.", "points": 43 }
     ], [
       { "title": "The count" }, { "line": true },
-      { "hand": "41.", "points": 46 }, { "hand": "12.", "points": 46 }, { "hand": "5.", "points": 46 },
-      { "hand": "2.   One of them is across the park.", "points": 46 },
-      { "hand": "1.   It is ours.", "points": 46 }, { "gap": 24 }
+      { "hand": "41.", "points": 43 }, { "hand": "12.", "points": 43 }, { "hand": "5.", "points": 43 },
+      { "hand": "2.   One of them is across the park.", "points": 43 },
+      { "hand": "1.   It is ours.", "points": 43 }, { "gap": 24 }
     ], [
       { "title": "Worth finding" }, { "small": "Things to look for with the telescope." }, { "line": true }
     ], [
       { "title": "Worth finding" }, { "line": true }
     ], [
       { "title": "Notes" }, { "line": true },
-      { "hand": "Turn the power down to find something and up to see it closely. Wait for it to come clear.", "points": 46 },
-      { "hand": "Some lights show only through the telescope. I do not count those.", "points": 46 }
+      { "hand": "Turn the power down to find something and up to see it closely. Wait for it to come clear.", "points": 43 },
+      { "hand": "Some lights show only through the telescope. I do not count those.", "points": 43 }
     ]]
   },
   "workshop": {

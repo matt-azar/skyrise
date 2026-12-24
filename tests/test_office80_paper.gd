@@ -65,7 +65,7 @@ func test_paper_moves_through_the_machines() -> void:
 		key.physical_keycode = OS.find_keycode_from_string(letter)
 		station._station_input(key)
 	var pages: Office80TypedSheet = typewriter.get(&"typed")
-	check(pages.lines()[-1].ends_with("isHi"), "typed " + pages.lines()[-1])
+	check(pages.lines()[-1].ends_with("andHi"), "typed " + pages.lines()[-1])
 	station.leave()
 	(typewriter as Office80PaperProp).give_to(player, typewriter.call(&"take_out"))
 

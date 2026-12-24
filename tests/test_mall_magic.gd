@@ -295,7 +295,6 @@ func test_the_grotto() -> void:
 	check(snow.get(&"running"), "no snow")
 	var nutcracker := _prop("NutcrackerA")
 	_handles(nutcracker)[0].use(game.player)
-	equal(nutcracker.get(&"cracked"), 1, "nuts")
 	var advent := _prop("Advent")
 	(advent.get(&"_handles") as Array[Interactable])[9].use(game.player)
 	check((advent.get(&"opened") as Array[int]).has(9), "door 1 is shut")

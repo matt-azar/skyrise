@@ -75,12 +75,12 @@
         {"title": "Claim for Loss", "center": true},
         {"small": "Vesper Mutual Assurance Co.   Form 26-C", "center": true},
         {"line": true},
-        {"columns": [["Policy", "26-0733"], ["Insured", "E. Marsh"], ["Item lost", "One (1) Tuesday"], ["Value", "See attached"]]},
+        {"columns": [["Policy", "26-0733"], ["Insured", "E. Marsh"], ["Item lost", "One raincoat, tan"], ["Value", "$45"]]},
         {"gap": 8},
         {"text": "How did the loss occur?", "points": 30},
-        {"hand": "I came to work on Monday, September 8, and when I went home it was Wednesday evening."},
+        {"hand": "I hung it in the coat closet on 26 on Monday, September 8. It was gone at five."},
         {"text": "Adjuster's notes", "points": 30},
-        {"hand": "Her time card has no punches for Tuesday. Personnel will give her a day's leave.  G. Talley", "color": "26241f"},
+        {"hand": "The closet has no lock. Pay the claim.  G. Talley", "color": "26241f"},
         {"stamp": "APPROVED", "color": "2f6a40"}
       ]
     ]

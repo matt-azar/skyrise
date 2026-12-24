@@ -83,10 +83,10 @@
     "name": "order book", "style": "letter", "size": [0.2, 0.26],
     "pages": [
       [ { "title": "Sewing Room" }, { "small": "Mourning made to measure" }, { "line": true },
-        { "columns": [["Shroud, linen", "Mr. Voss", "Done"], ["Gown, first year", "Mrs. Voss", "Done"], ["Gown, second year", "Mrs. Voss", "Done"], ["Gown, red", "Mrs. Voss", "Done"]] },
+        { "columns": [["Shroud, linen", "Mr. Voss", "Done"], ["Gown, first year", "Mrs. Voss", "Done"], ["Gown, gray", "Mrs. Voss", "Done"], ["Gown, red", "Mrs. Voss", "Done"]] },
         { "gap": 14 }, { "hand": "No. 3 dress form wants a new caster." } ],
       [ { "title": "Sewing Room" }, { "line": true },
-        { "columns": [["Shroud, linen", "Mr. H., 5 ft 8", "Pinned"], ["Buttons", "Black, 2 gross", "Ordered"], ["Gown, second year", "Miss Lunt", "Not collected"]] },
+        { "columns": [["Shroud, linen", "Mr. H., 5 ft 8", "Pinned"], ["Buttons", "Black, 2 gross", "Ordered"], ["Gown, gray", "Miss Lunt", "Not collected"]] },
         { "gap": 14 }, { "hand": "Mrs. Voss's red gown to be ready for Easter." } ]
     ]
   },
