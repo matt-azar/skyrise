@@ -18,7 +18,7 @@ MATERIALS = [
     ("moby_beam", "moby_timber", 0.8, (0.5, 0.42, 0.35)), # Beams, posts and furniture
     ("moby_board", "moby_board", 0.5, (1.05, 0.98, 0.9)), # Upright boards: the inn, the chowder house
     ("moby_siding", "moby_siding", 0.5, (1.3, 1.55, 1.75)), # Gray weathered siding on house fronts
-    ("moby_white", "moby_white", 0.5, (0.85, 0.84, 0.8)), # White paneling: the chapel, Ahab's cabin
+    ("moby_white", "moby_white", 0.5, (0.86, 0.83, 0.73)), # White paneling: the chapel, Ahab's cabin
     ("moby_cobble", "moby_cobble", 0.45, (0.55, 0.58, 0.62)), # The town's street
     ("moby_snow", "moby_snow", 0.4, (0.85, 0.9, 1.0)),
     ("moby_plaster", "moby_plaster", 0.4, (0.9, 0.87, 0.8)), # Old whitewash

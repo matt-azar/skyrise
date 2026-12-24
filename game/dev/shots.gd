@@ -28,7 +28,7 @@ func _ready() -> void:
 	if Args.has("note"):
 		views = [_view_of_note(Args.value("note"))]
 	for view: Dictionary in views:
-		if Args.has("only") and not String(view.name).contains(Args.value("only")):
+		if Args.has("only") and not Array(Args.value("only").split(",")).any(func(part: String) -> bool: return String(view.name).contains(part)):
 			continue
 		taken += 1
 		var level := int(view.level)
