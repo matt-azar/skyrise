@@ -760,7 +760,6 @@ art/mezzanine/globe.jpg,Globe map drawn from Natural Earth 1:110m land,https://w
 art/mezzanine/,Slides made from views of the game itself by game/props/mezzanine/make_slides.gd and make_art.py,Made for Skyrise,Skyrise,Own work
 art/sounds/mezzanine/,Made in code; the jukebox tunes are public domain works,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_fire.ogg,Made in code,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_projector.ogg,Made in code,Made for Skyrise,Skyrise,Own work
 art/sounds/hotel_curtain.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
 art/sounds/hotel_drawer.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
 art/sounds/hotel_flap.ogg,Made by tools/audio/hotel_common.py,Made for Skyrise,Skyrise,Own work
