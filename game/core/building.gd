@@ -21,6 +21,13 @@ static func read_json(path: String) -> Dictionary:
 	return json.data
 
 
+## Floors that changed place: each has the floor's old name, from, to and now.
+static func moved() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	result.assign(data().get("moved", []))
+	return result
+
+
 ## Elevator stops, lowest first. Each has level, label, floor and name.
 static func stops() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []

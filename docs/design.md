@@ -14,7 +14,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 2 | Corporate office | SkyOS: mail, files, notes, calculator, photos |
 | 3 | Arcade | Five original games with saved high scores, six public domain ones |
 | 4 | Movie theater | Projector and six public domain films, cutting room, foley room, player piano, photo booth |
-| 5 | Food court | Order from four stalls or cook it yourself, photo booth, rocket ride, a party nobody came to |
+| 5 | Perpetua Galleria (four stories) | A food court around a fountain, with three stories of shops above it on escalators |
 | 6 | Penthouse | Piano, telescope, record player |
 | 7 | Natural history museum (two stories) | Audio guide, seven dioramas, fossil preparation, a skeleton to complete, microscope, great globe and star show |
 | Later | Auditorium | Lighting desk, microphone, slides |
