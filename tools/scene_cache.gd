@@ -22,9 +22,9 @@ var _name := RegEx.create_from_string("\\b[A-Z]\\w+")
 
 func _init() -> void:
 	if FileAccess.file_exists(PATH):
-		var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH))
-		if saved is Dictionary:
-			_known = saved
+		var json := JSON.new()
+		if json.parse(FileAccess.get_file_as_string(PATH)) == OK and json.data is Dictionary:
+			_known = json.data
 	for entry: Dictionary in ProjectSettings.get_global_class_list():
 		_classes[entry.class] = entry.path
 	_always = "%s %s %s %s" % [Engine.get_version_info().string, Engine.get_version_info().hash,

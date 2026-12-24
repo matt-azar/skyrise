@@ -957,9 +957,12 @@ func _to_text(root: Node3D) -> String:
 	scene.pack(root)
 	root.free()
 	var temporary := "user://generated-%d.tscn" % OS.get_process_id()
-	ResourceSaver.save(scene, temporary)
+	var error := ResourceSaver.save(scene, temporary)
 	var text := FileAccess.get_file_as_string(temporary)
 	DirAccess.remove_absolute(temporary)
+	# A full disk cuts the file short, and Godot doesn't always say so.
+	if error != OK or text.count("\n[node ") != scene.get_state().get_node_count() or not text.ends_with("\n"):
+		problems.append("could not save %s" % temporary)
 	return _settle_ids(text)
 
 
