@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/cameras.schema.json",
+  "finish": "#5a4a38 r0.6",
+  "cameras": [
+    {"id": "forum", "name": "Forum", "at": [-6.75, 3.1, 1.75], "aim": [1.5, 0.9, 10]},
+    {"id": "river", "name": "Tiber", "at": [6.6, 3.3, -5.45], "aim": [-3, 0.4, -11]},
+    {"id": "way", "name": "Triumphal way", "at": [8.45, 3.3, 13.0], "aim": [14.5, 1, 0]},
+    {"id": "way_north", "name": "Dais", "at": [19.4, 3.3, -3], "aim": [13.5, 1.1, -14]},
+    {"id": "street", "name": "Street of shops", "at": [-10.85, 2.6, -5.5], "aim": [-12.4, 0.8, 3]},
+    {"id": "court", "name": "Laundry court", "at": [-8.45, 3.3, -14.55], "aim": [-14, 0.5, -11]},
+    {"id": "cookshop", "name": "Cookshop", "at": [-19.55, 2.7, 14.55], "aim": [-15, 0.9, 10.5]},
+    {"id": "cobbler", "name": "Cobbler", "at": [-19.55, 2.7, 3.05], "aim": [-15.5, 0.9, 7]},
+    {"id": "bakery", "name": "Bakery", "at": [-19.55, 2.7, -2.95], "aim": [-16.5, 0.9, 1.2]},
+    {"id": "poet", "name": "Cinna's room", "at": [-17.15, 2.7, -3.85], "aim": [-14.3, 0.8, -7.8]},
+    {"id": "gallery", "name": "Forum gallery", "storey": 1, "at": [-7.55, 3.3, 1.75], "aim": [4, 0.4, 8]},
+    {"id": "orchard", "name": "Brutus's orchard", "storey": 1, "at": [-8.45, 3.3, 14.55], "aim": [-15, 0.8, 6]},
+    {"id": "study", "name": "Brutus's study", "storey": 1, "at": [-14.85, 3.3, -6.15], "aim": [-18.5, 0.9, -1.5]},
+    {"id": "brutus_hall", "name": "Brutus's hall", "storey": 1, "at": [-14, 3.3, -0.1], "aim": [-12.2, 0.9, -9]},
+    {"id": "capitol", "name": "Capitol", "storey": 1, "at": [-7.55, 6.4, -14.55], "aim": [2, 0.6, -8]},
+    {"id": "atrium", "name": "Caesar's atrium", "storey": 1, "at": [19.55, 3.3, 14.55], "aim": [12.5, 0.8, 7.5]},
+    {"id": "caesar_study", "name": "Caesar's study", "storey": 1, "at": [13.05, 3.3, 3.45], "aim": [17.5, 0.9, -0.3]},
+    {"id": "dining", "name": "Caesar's dining room", "storey": 1, "at": [19.55, 3.3, -6.05], "aim": [15, 0.8, -3]},
+    {"id": "caesar_court", "name": "Kitchen court", "storey": 1, "at": [8.45, 3.3, -14.55], "aim": [11.5, 0.8, -9]},
+    {"id": "camp", "name": "Camp", "storey": 2, "at": [-8.45, 3.3, -4.6], "aim": [-14, 0.8, 8]},
+    {"id": "field", "name": "Philippi", "storey": 2, "at": [-7.55, 3.3, 1.75], "aim": [2, 0.6, 10]},
+    {"id": "hill", "name": "Hill", "storey": 2, "at": [8.45, 3.3, -4.6], "aim": [14.5, 0.6, -12]},
+    {"id": "desk", "name": "Storm desk", "storey": 3, "at": [-7.55, 4.4, 1.75], "aim": [1, 1, 9.5]},
+    {"id": "machines", "name": "Weather machines", "storey": 3, "at": [-19.55, 4.4, 14.55], "aim": [-13, 1, 4]},
+    {"id": "tiring", "name": "Tiring house", "storey": 3, "at": [19.55, 4.4, 14.55], "aim": [12, 0.9, 3]},
+    {"id": "theater", "name": "Toy theater", "storey": 3, "at": [7.5, 4.4, -5.5], "aim": [-3, 1, -11]}
+  ]
+}

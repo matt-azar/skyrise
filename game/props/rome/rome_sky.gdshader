@@ -11,6 +11,5 @@ void vertex() {
 }
 
 void fragment() {
-	vec2 edge = vec2(19.8, 14.8) - abs(world.xz); // The building's outside walls.
-	ALBEDO = mix(HAZE * (1.0 + flash), sky(world.xz), smoothstep(0.0, 3.2, min(edge.x, edge.y)));
+	ALBEDO = ceiling(world.xz);
 }
