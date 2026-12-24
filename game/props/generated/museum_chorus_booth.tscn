@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 003f250bda94d4d9c7977c315d4cf93d as cfe56782f5bfd99eb5b37fd731f0c7b7
+; built from 003f250bda94d4d9c7977c315d4cf93d as e74edf453145578c5b05f8fc3ccc263f
 
 [ext_resource type="Material" path="res://art/materials/carpet.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/museum_brass.tres" id="ext_2"]

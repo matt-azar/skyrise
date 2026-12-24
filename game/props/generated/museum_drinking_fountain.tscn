@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 4c09d530385a977fc344bc1e73fcbc2b as d8f36528a48798abff007906befb0382
+; built from 4c09d530385a977fc344bc1e73fcbc2b as a3da9cf2882812eb54f515ee8de6d442
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/travertine.tres" id="ext_2"]

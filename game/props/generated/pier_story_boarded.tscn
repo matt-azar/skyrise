@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 5ab14ee2871702a0471ffbae15922dfa as 0bf9d577f9a128c0dc11068da9360a13
 
 [ext_resource type="Material" path="res://art/materials/pier_wall_coral.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/pier/story_draft.gd" id="ext_2"]

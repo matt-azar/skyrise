@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from cb40a48a9cab08b26284c089daed5523 as 522858b5f4f59bf729a7326dd57d1ccb
 
 [ext_resource type="Material" path="res://art/materials/pier_iron_coral.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/pier/story_turnstile.gd" id="ext_2"]

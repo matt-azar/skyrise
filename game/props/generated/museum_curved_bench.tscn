@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 661fb49f7b0cf5f5c91a0c9563dad60e as 9d8d2478f3ba8f8c8b4cdc1df7fbe707
+; built from 661fb49f7b0cf5f5c91a0c9563dad60e as 7959332a3c05cc890fdcaa2361a70171
 
 [ext_resource type="Material" path="res://art/materials/museum_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

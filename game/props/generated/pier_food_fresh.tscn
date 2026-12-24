@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 8aef20c4b69b98b7dcf6a99e8e3604aa as 499ebc4e587e554786e41f41e13ddf7e
 
 [ext_resource type="Script" path="res://game/props/pier/food_fresh.gd" id="ext_1"]
 

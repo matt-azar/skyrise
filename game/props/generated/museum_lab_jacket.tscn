@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from f9013cf33aea704e89ffa852eebaabb8 as 2e3bbbf213af7f4a915abf1983ad877d
+; built from f9013cf33aea704e89ffa852eebaabb8 as 573390d7fe98aeae77caf196c579741f
 
 [ext_resource type="Material" path="res://art/materials/museum_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/museum/lab/jacket.gd" id="ext_2"]

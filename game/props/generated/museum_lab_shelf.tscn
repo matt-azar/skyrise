@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 1a5748651482af117e24227eaa3844e9 as ddb7922015ff6efe9b98e03ab49bb286
+; built from 1a5748651482af117e24227eaa3844e9 as 9349a91f8f131af1aea7cf355b90296a
 
 [ext_resource type="Material" path="res://art/materials/museum_walnut.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/museum_lab_crocodile/museum_lab_crocodile.gltf" id="ext_2"]

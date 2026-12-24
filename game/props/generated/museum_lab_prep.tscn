@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from dc52b2b2c4210c0cfccb1f218fded281 as 5760188707f706ae53a1e8bc0b0cab72
+; built from dc52b2b2c4210c0cfccb1f218fded281 as 42ab87ef567bfdfe029cc9194d7769f4
 
 [ext_resource type="Material" path="res://art/materials/museum_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/museum/lab/prep_bench.gd" id="ext_2"]

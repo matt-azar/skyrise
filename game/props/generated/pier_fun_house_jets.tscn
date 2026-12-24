@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e0b54940ae54fc8104c2160a5c40951a as 6ddc4e2f8508e176577f77f36a55b54c
 
 [ext_resource type="Script" path="res://game/props/pier/fun_house_jets.gd" id="ext_1"]
 

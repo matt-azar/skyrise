@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from bc2843de226c59a7f88f522644e31c85 as 13cb52ef8522451b3cddd2a8812efe96
+; built from bc2843de226c59a7f88f522644e31c85 as 323405cb5a28837a4d1495da1353cec4
 
 [ext_resource type="Material" path="res://art/materials/museum_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/museum/lab/casting.gd" id="ext_2"]

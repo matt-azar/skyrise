@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 6108f73ab26a488481b6f5251f764e60 as 9c9235a1372311baddcb9cd21d73ef45
+; built from 6108f73ab26a488481b6f5251f764e60 as 66695221476fabe46ff681bac1ec3107
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/museum_brass.tres" id="ext_2"]

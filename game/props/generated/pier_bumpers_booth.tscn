@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 54dc4253d2e41acd4bb5fc7162a464fb as 8208b07903e04577f54800398d1b6480
 
 [ext_resource type="Material" path="res://art/materials/pier_canvas_teal.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/pier_iron_iron.tres" id="ext_2"]

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 40301a893cce625acc782a6e36f60882 as ef7ac02101a4fd3b2dd1e75f4f2ceab8
+; built from 40301a893cce625acc782a6e36f60882 as 46184dad3a0814372c120c27d146e5e7
 
 [ext_resource type="Material" path="res://art/materials/museum_walnut.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/museum_off_babirusa/museum_off_babirusa.gltf" id="ext_2"]

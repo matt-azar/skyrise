@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 6e27c7e3d5ed2280e5d2060a2ba1db3c as b0387386a495d490ee18864709921ae4
 
 [ext_resource type="Script" path="res://game/props/pier/carousel_organ.gd" id="ext_1"]
 

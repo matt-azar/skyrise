@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 8b5ff5f7fd4f8e32da4a5f5138417bc0 as 3b65e1773f4267f4c55fd103cfcf4e70
 
 [ext_resource type="Material" path="res://art/materials/pier_wall_teal.tres" id="ext_1"]
 

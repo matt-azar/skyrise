@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 1cb1f1f78dc95c193358e3abe6f945c5 as a8eb7fc05496bcb03662286e535255de
 
 [ext_resource type="Script" path="res://game/props/pier/pier_sign.gd" id="ext_1"]
 

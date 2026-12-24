@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 9e94b00d5b8434f2c0e3c1d5145e077d as da85679c7304943884ca64619d55c040
 
 [ext_resource type="Material" path="res://art/materials/pier_car_cream.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/pier_car_teal.tres" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 0aa983462faf215e6a7b44e85654309f as b1dfa679f77a3095d2ea2e9cf8afb1f8
 
 [ext_resource type="Material" path="res://art/materials/pier_coaster_paint.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/pier_coaster_paint_flat.tres" id="ext_2"]

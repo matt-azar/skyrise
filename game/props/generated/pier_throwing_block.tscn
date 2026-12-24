@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 059e4f6b2ed01c7cb017beefece73a38 as 55679860d3b320a0d6b42811038e9926
 
 [ext_resource type="Material" path="res://art/materials/pier_canvas_navy.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/pier_canvas_red.tres" id="ext_2"]

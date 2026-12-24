@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 7b3379c63460c850880ece87311fb6ef as 711c3773c92b0229a967fcab096c735e
 
 [ext_resource type="Script" path="res://game/props/pier/throwing_darts.gd" id="ext_1"]
 

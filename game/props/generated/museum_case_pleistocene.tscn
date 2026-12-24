@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from e4ccf870fe4f03c783f8fff1cea0d5c8 as a7bc69a87d09b4c80859d66901572062
+; built from e4ccf870fe4f03c783f8fff1cea0d5c8 as ebe1d0c824e0a034ad71414967d5f3e0
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/museum_brass.tres" id="ext_2"]

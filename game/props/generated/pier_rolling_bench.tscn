@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 236a61fbe1c6739c4a38d6e01ca9437c as ff98c07c9d01a14831c82d91f912444c
 
 [ext_resource type="Material" path="res://art/materials/pier_wall_butter.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

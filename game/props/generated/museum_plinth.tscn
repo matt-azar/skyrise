@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from a2133e813989f7acb7433e5395c0f989 as 09d0f2b7afa9d6fab05b40b11a28359b
+; built from a2133e813989f7acb7433e5395c0f989 as c62ad946d47cd24f42589b9bea9f5d86
 
 [ext_resource type="Material" path="res://art/materials/museum_brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/museum_walnut.tres" id="ext_2"]

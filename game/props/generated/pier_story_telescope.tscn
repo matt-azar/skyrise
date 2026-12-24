@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 28b9a64225617718c483d53bb5e3ffd6 as efd034d945ba1265118bb5a0e359e61d
 
 [ext_resource type="Material" path="res://art/materials/pier_iron_teal.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/pier/story_telescope.gd" id="ext_2"]

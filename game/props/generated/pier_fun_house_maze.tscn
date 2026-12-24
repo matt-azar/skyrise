@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from eda41f158d3c8bfc31aa229154800b8d as 17153c525f5454398f0a086ae6bd5616
 
 [ext_resource type="Script" path="res://game/props/pier/fun_house_maze.gd" id="ext_1"]
 

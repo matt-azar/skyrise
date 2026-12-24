@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 566a1638a7c8f612643cc880f7c40e0f as 8de0512037a78c31f4fbf0dd9298f8f9
 
 [ext_resource type="Material" path="res://art/materials/pier_iron_cream.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

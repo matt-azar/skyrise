@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from e6c6319951466c6140f9cf09f9f29d3e as 19c15844a2cccc6aae62da938666640b
+; built from e6c6319951466c6140f9cf09f9f29d3e as 749523bedefbe8cd8bc7883b3d0ee3b6
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_2"]

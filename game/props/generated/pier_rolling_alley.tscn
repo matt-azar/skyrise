@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 6b18b4eef17f5dc882dbfc61179a3a48 as b3457dd87863fd896d8fd498b018d4a5
 
 [ext_resource type="Material" path="res://art/materials/pier_wall_butter.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/pier_wall_coral.tres" id="ext_2"]

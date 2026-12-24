@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c8eebb27dff20091c3dadc1e9115295b as 8e4790ab1b6ee3b2cc68b41a84594e9d
 
 [ext_resource type="Material" path="res://art/materials/pier_wall_navy.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/pier_wall_teal.tres" id="ext_2"]

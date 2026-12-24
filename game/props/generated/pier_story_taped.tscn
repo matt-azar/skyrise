@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 7d82e6b00c7768e6ef4c25176ab4a868 as ef0a5cb05c55211de755535c707496be
 
 [ext_resource type="Script" path="res://game/props/pier/story_draft.gd" id="ext_1"]
 

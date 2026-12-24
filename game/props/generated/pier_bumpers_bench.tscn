@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 69dd89f5ce215dc4691c772cf3538c3d as 855c3a971686ca03cbafb55062bba55e
 
 [ext_resource type="Material" path="res://art/materials/pier_iron_cream.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/pier_wall_coral.tres" id="ext_2"]

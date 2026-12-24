@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 66a6a71d31dc9e40697764e90e5ee80e as b8915d815542c6d7a726d07aecd4d997
 
 [ext_resource type="Material" path="res://art/materials/pier_canvas_red.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/pier_wall_butter.tres" id="ext_2"]

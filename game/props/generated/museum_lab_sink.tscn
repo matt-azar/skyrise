@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 72c7bff14efc2a7a1862965b5a4a7ade as d7716a5162fc0f035556ff05759b0a8d
+; built from 72c7bff14efc2a7a1862965b5a4a7ade as ee7b72f846d8108ed137262e6a2a0955
 
 [ext_resource type="Script" path="res://game/props/tap.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 810179bcdeb5f8119c6adf9c247c86ee as 440d3d90e09cfd42ad79d0b36727cd28
 
 [ext_resource type="Script" path="res://game/props/pier/story_still.gd" id="ext_1"]
 

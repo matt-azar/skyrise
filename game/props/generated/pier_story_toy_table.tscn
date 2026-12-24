@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 2b1c512b06a3e72c8cdb34e9a26bf148 as 7f95de6670486f7bbb1977f3d9586b1d
 
 [ext_resource type="Material" path="res://art/materials/pier_wall_teal.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/pier/story_still.gd" id="ext_2"]

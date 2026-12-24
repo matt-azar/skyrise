@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 008a5556f79f2938f394e2b861b2ef72 as bfbb0286367a362365eef4b580ee06b4
 
 [ext_resource type="Material" path="res://art/materials/pier_iron_teal.tres" id="ext_1"]
 

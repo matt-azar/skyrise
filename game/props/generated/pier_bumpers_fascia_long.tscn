@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 6fbc3722709f784bbdee6c29444558bc as 7e389d8740617d2a83f95d4ed30d9a56
 
 [ext_resource type="Material" path="res://art/materials/pier_wall_cream.tres" id="ext_1"]
 

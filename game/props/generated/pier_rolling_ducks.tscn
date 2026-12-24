@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 63352e7493093c9cfab8f1b2323b8add as b6970f3face9daee317f3e5be26a6014
 
 [ext_resource type="Material" path="res://art/materials/pier_wall_teal.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/pier/rolling_ducks.gd" id="ext_2"]

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 407f45352c5177d26ea62f9f9dbee11f as dfc68e96a704a03ac83c7658e4d42e7c
+; built from 407f45352c5177d26ea62f9f9dbee11f as 5e4f3907764100a465f5458d3a4240b5
 
 [ext_resource type="Material" path="res://art/materials/museum_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/museum/minerals/lithophone.gd" id="ext_2"]

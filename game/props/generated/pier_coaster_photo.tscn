@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 9647f468d77efdb01b4f75647ccce185 as 127cdf902a09afdd03e6a23cc3b363c2
 
 [ext_resource type="Material" path="res://art/materials/pier_wall_teal.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/pier/coaster_photo.gd" id="ext_2"]

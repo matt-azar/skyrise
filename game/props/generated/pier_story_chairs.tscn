@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 214cf27c90b6c4d7fef9f5344be52582 as d0b4656e846a44fab78ec75d1689c2e0
 
 [ext_resource type="Material" path="res://art/materials/pier_iron_teal.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/pier/story_still.gd" id="ext_2"]
