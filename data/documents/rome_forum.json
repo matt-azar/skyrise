@@ -1,0 +1,322 @@
+{
+  "will": {
+    "name": "the will",
+    "style": "letter",
+    "size": [
+      0.24,
+      0.34
+    ],
+    "paper": "e2d3a8",
+    "pages": [
+      [
+        {
+          "title": "THE WILL OF CAIVS CAESAR",
+          "center": true
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "To every Roman citizen he gives,\nTo every several man, seventy-five drachmas."
+        },
+        {
+          "gap": 10
+        },
+        {
+          "text": "Moreover, he hath left you all his walks,\nHis private arbors, and new-planted orchards,\nOn this side Tiber; he hath left them you,\nAnd to your heirs forever; common pleasures,\nTo walk abroad, and recreate yourselves."
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Found in his closet. Under his seal, which has been broken and pressed shut again with a thumb."
+        }
+      ]
+    ]
+  },
+  "tally": {
+    "name": "the tally",
+    "style": "letter",
+    "size": [
+      0.2,
+      0.26
+    ],
+    "paper": "4a1712",
+    "ink": "ecd9ac",
+    "accent": "f4e6c0",
+    "glow": 0.2,
+    "pages": [
+      [
+        {
+          "title": "IN THE FORVM",
+          "center": true
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Citizens, by the noise",
+          "color": "ecd9ac"
+        },
+        {
+          "hand": "MMMCC",
+          "color": "ecd9ac",
+          "points": 64
+        },
+        {
+          "hand": "Citizens, by the count",
+          "color": "ecd9ac"
+        },
+        {
+          "hand": "I",
+          "color": "ecd9ac",
+          "points": 78
+        },
+        {
+          "hand": "Counted again",
+          "color": "ecd9ac"
+        },
+        {
+          "hand": "I",
+          "color": "ecd9ac",
+          "points": 78
+        }
+      ]
+    ]
+  },
+  "schedule": {
+    "name": "Artemidorus's paper",
+    "style": "letter",
+    "size": [
+      0.21,
+      0.28
+    ],
+    "pages": [
+      [
+        {
+          "text": "Caesar, beware of Brutus; take heed of Cassius; come not near Casca; have an eye to Cinna; trust not Trebonius; mark well Metellus Cimber; Decius Brutus loves thee not; thou hast wrong’d Caius Ligarius. There is but one mind in all these men, and it is bent against Caesar. If thou be’st not immortal, look about you: security gives way to conspiracy. The mighty gods defend thee!",
+          "points": 32
+        },
+        {
+          "text": "Thy lover,",
+          "points": 32
+        },
+        {
+          "hand": "Artemidorus",
+          "points": 60
+        }
+      ]
+    ]
+  },
+  "plebeians": {
+    "name": "a handbill",
+    "style": "letter",
+    "size": [
+      0.16,
+      0.22
+    ],
+    "paper": "d8c8a0",
+    "pages": [
+      [
+        {
+          "title": "HOLIDAY!",
+          "center": true,
+          "points": 84
+        },
+        {
+          "text": "All shops shut in honor of CAESAR.",
+          "center": true
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Two speeches this afternoon, from the rostra. Hear both sides. The second is said to be longer.",
+          "center": true
+        },
+        {
+          "gap": 8
+        },
+        {
+          "small": "Bring no benches. Benches are provided, and are counted.",
+          "center": true
+        }
+      ]
+    ]
+  },
+  "slippers": {
+    "name": "a handbill",
+    "style": "letter",
+    "size": [
+      0.16,
+      0.22
+    ],
+    "paper": "cfc3a2",
+    "pages": [
+      [
+        {
+          "title": "LOST",
+          "center": true,
+          "points": 84
+        },
+        {
+          "text": "In the press of people on the feast of Lupercal, near the third crown:",
+          "center": true
+        },
+        {
+          "text": "ONE SANDAL, left.",
+          "center": true,
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "The owner still has the right one, and will show it to anybody who asks. Apply to the cobbler. He mends bad soles.",
+          "center": true
+        }
+      ]
+    ]
+  },
+  "to_let": {
+    "name": "a handbill",
+    "style": "letter",
+    "size": [
+      0.16,
+      0.22
+    ],
+    "paper": "dccda6",
+    "pages": [
+      [
+        {
+          "title": "TO LET",
+          "center": true,
+          "points": 80
+        },
+        {
+          "text": "A house with orchard, west of the square. Taper in the study. Quiet boy included.",
+          "center": true
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "The present owner expects to travel.",
+          "center": true
+        },
+        {
+          "gap": 8
+        },
+        {
+          "small": "Not to be let to Antony.",
+          "center": true
+        }
+      ]
+    ]
+  },
+  "vote": {
+    "name": "the painted notice",
+    "style": "letter",
+    "size": [
+      0.7,
+      0.8
+    ],
+    "paper": "d9cba6",
+    "pages": [
+      [
+        {
+          "title": "CAESAR ASKS FOR YOVR VOICE",
+          "center": true
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "He has it already. This is only polite.",
+          "center": true,
+          "points": 40
+        },
+        {
+          "gap": 20
+        },
+        {
+          "text": "The fruit sellers are for him.\nThe ferrymen are for him.\nThe late sleepers are for him, but not before noon.",
+          "center": true
+        },
+        {
+          "gap": 12
+        },
+        {
+          "hand": "I was not asked",
+          "points": 54,
+          "color": "8a1f1c"
+        }
+      ]
+    ]
+  },
+  "senate": {
+    "name": "the painted notice",
+    "style": "letter",
+    "size": [
+      0.6,
+      0.7
+    ],
+    "paper": "d6c7a0",
+    "pages": [
+      [
+        {
+          "title": "NO CROWNS",
+          "center": true
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "to be offered, refused, or left lying about in this Forum.",
+          "center": true,
+          "points": 42
+        },
+        {
+          "gap": 20
+        },
+        {
+          "text": "By order of the Tribunes.",
+          "center": true
+        },
+        {
+          "gap": 14
+        },
+        {
+          "hand": "What tribunes?",
+          "points": 56,
+          "color": "25356b"
+        }
+      ]
+    ]
+  },
+  "sky": {
+    "name": "the painted notice",
+    "style": "letter",
+    "size": [
+      0.74,
+      0.62
+    ],
+    "paper": "d9cba6",
+    "pages": [
+      [
+        {
+          "title": "IF IT SHOVLD RAIN FIRE",
+          "center": true,
+          "points": 58
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Stand under the gallery. Do not ask it what it means. It will be explained afterward, by several people, differently.",
+          "center": true
+        }
+      ]
+    ]
+  }
+}

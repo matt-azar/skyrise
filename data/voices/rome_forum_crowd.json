@@ -1,0 +1,124 @@
+{
+  "lines": {
+    "tyrant": {
+      "voice": "am_adam",
+      "text": "This Caesar was a tyrant.",
+      "say": "This Caesar was a tyrant."
+    },
+    "blest": {
+      "voice": "am_echo",
+      "text": "We are blest that Rome is rid of him.",
+      "say": "We are blest that Rome is rid of him."
+    },
+    "reason": {
+      "voice": "am_adam",
+      "text": "Methinks there is much reason in his sayings.",
+      "say": "Methinks there is much reason in his sayings."
+    },
+    "wrong": {
+      "voice": "af_nova",
+      "text": "Caesar has had great wrong.",
+      "say": "Caesar has had great wrong."
+    },
+    "poor_soul": {
+      "voice": "af_nova",
+      "text": "Poor soul, his eyes are red as fire with weeping.",
+      "say": "Poor soul, his eyes are red as fire with weeping."
+    },
+    "will": {
+      "voice": "am_echo",
+      "text": "The will, the will! We will hear Caesar’s will.",
+      "say": "The will, the will! We will hear Caesar's will."
+    },
+    "traitors": {
+      "voice": "af_kore",
+      "text": "They were traitors. Honourable men!",
+      "say": "They were traitors. Honourable men!"
+    },
+    "piteous": {
+      "voice": "am_adam",
+      "text": "O piteous spectacle!",
+      "say": "O piteous spectacle!"
+    },
+    "noble": {
+      "voice": "af_nova",
+      "text": "O noble Caesar!",
+      "say": "O noble Caesar!"
+    },
+    "revenged": {
+      "voice": "af_nova",
+      "text": "We will be revenged.",
+      "say": "We will be revenged."
+    },
+    "most_noble": {
+      "voice": "af_nova",
+      "text": "Most noble Caesar! We’ll revenge his death.",
+      "say": "Most noble Caesar! We'll revenge his death."
+    },
+    "never": {
+      "voice": "am_adam",
+      "text": "Never, never. Come, away, away!",
+      "say": "Never, never. Come, away, away!"
+    },
+    "fire": {
+      "voice": "af_nova",
+      "text": "Go, fetch fire.",
+      "say": "Go, fetch fire."
+    },
+    "none": {
+      "voice": "af_kore",
+      "text": "None, Brutus, none.",
+      "say": "None, Brutus, none."
+    },
+    "live": {
+      "voice": "am_adam",
+      "text": "Live, Brutus! live, live!",
+      "say": "Live, Brutus! live, live!"
+    },
+    "let_him": {
+      "voice": "am_echo",
+      "text": "Let him be Caesar.",
+      "say": "Let him be Caesar."
+    },
+    "compare": {
+      "voice": "af_nova",
+      "text": "I will hear Cassius; and compare their reasons,",
+      "say": "I will hear Cassius; and compare their reasons,"
+    },
+    "peace": {
+      "voice": "am_adam",
+      "text": "Peace, ho!",
+      "say": "Peace, ho!"
+    },
+    "stand": {
+      "voice": "am_eric",
+      "text": "Here will I stand till Caesar pass along,",
+      "say": "Here will I stand till Caesar pass along,"
+    },
+    "hail": {
+      "voice": "am_eric",
+      "text": "Hail, Caesar! Read this schedule.",
+      "say": "Hail, Caesar! Read this schedule."
+    },
+    "mine_first": {
+      "voice": "am_eric",
+      "text": "O Caesar, read mine first; for mine’s a suit\nThat touches Caesar nearer. Read it, great Caesar.",
+      "say": "O Caesar, read mine first; for mine's a suit That touches Caesar nearer. Read it, great Caesar."
+    },
+    "delay": {
+      "voice": "am_eric",
+      "text": "Delay not, Caesar. Read it instantly.",
+      "say": "Delay not, Caesar. Read it instantly."
+    },
+    "last": {
+      "voice": "bm_george",
+      "text": "What touches us ourself shall be last serv’d.",
+      "say": "What touches us ourself shall be last serv'd."
+    },
+    "mad": {
+      "voice": "bm_george",
+      "text": "What, is the fellow mad?",
+      "say": "What, is the fellow mad?"
+    }
+  }
+}
