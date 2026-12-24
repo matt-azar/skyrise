@@ -652,3 +652,8 @@ art/textures/bowling/,"Bowling posters, photographs and labels made by tools/flo
 art/textures/bowling_carpet/,Bowling alley carpets drawn by tools/floors/bowling_carpet.py,Made for Skyrise,Skyrise,Own work
 art/sounds/bowling_*.ogg,All other bowling sounds made by tools/audio/bowling_*.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_bowling_*.ogg,All other bowling loops made by tools/audio/bowling_*.py,Made for Skyrise,Skyrise,Own work
+art/mezzanine/globe.jpg,Globe map drawn from Natural Earth 1:110m land,https://www.naturalearthdata.com/,Natural Earth; drawn for Skyrise,Public domain
+art/mezzanine/,Slides made from views of the game itself by game/props/mezzanine/make_slides.gd and make_art.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mezzanine/,Made in code; the jukebox tunes are public domain works,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_fire.ogg,Made in code,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_projector.ogg,Made in code,Made for Skyrise,Skyrise,Own work
