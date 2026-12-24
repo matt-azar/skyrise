@@ -67,7 +67,7 @@ func _ready() -> void:
 			print("shot %s  %d draws, %d triangles" % [path, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
 	if taken == 0:
 		printerr("shots: no such view")
-	get_tree().quit(1 if failures > 0 or taken == 0 else 0)
+	game.quit(1 if failures > 0 or taken == 0 else 0)
 
 
 func _frames(count: int) -> void:
