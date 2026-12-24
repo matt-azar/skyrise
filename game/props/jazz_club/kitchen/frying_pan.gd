@@ -43,28 +43,28 @@ func _use(player: Player) -> void:
 	var held := Hands.of(player).item
 	if held != null and held.id == &"egg":
 		if not holds.is_empty() and holds.id != "eggs":
-			Captions.say(self, "One thing at a time. That pan is small.")
+			Captions.say(self, "Finish what is in the pan first.")
 			return
 		if int(holds.get("count", 0)) >= 3:
-			Captions.say(self, "Three is what it holds.")
+			Captions.say(self, "The pan holds three eggs.")
 			return
 		holds = {"id": "eggs", "count": int(holds.get("count", 0)) + 1, "done": float(holds.get("done", 0.0)) * 0.6}
 		Hands.of(player).discard()
 		noise("jazz_kitchen_egg", -8.0)
 	elif held != null and held.id == &"lull_chopped":
 		if not holds.is_empty():
-			Captions.say(self, "It’s full. Finish what’s in it.")
+			Captions.say(self, "Finish what is in the pan first.")
 			return
 		var things: Array = held.data.things
 		holds = {"id": "tomato" if things == ["tomato"] else "hash", "things": things, "done": 0.0}
 		Hands.of(player).discard()
 		noise("hotel_splash", -22.0, 1.6)
 	elif holds.is_empty():
-		Captions.say(self, "Clean, and black as a piano lid. An egg would do well in it.")
+		Captions.say(self, "The pan is empty. It is right for eggs, hash or tomatoes.")
 		return
 	elif float(holds.done) < 0.55:
 		if not range_.lit[LullKitchenRange.FRYING]:
-			Captions.say(self, "It would help to light the ring.")
+			Captions.say(self, "The ring under the pan is not lit.")
 		_toss()
 	else:
 		var times := int(holds.get("count", 2 if holds.id == "tomato" else 1))

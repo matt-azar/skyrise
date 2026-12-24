@@ -4,7 +4,7 @@ extends Prop
 ## pot. The meat grinder has nothing in it, and turns anyway.
 
 const TURNS := 4
-const GRINDER_LINES: Array[String] = ["Nothing in it but good intentions.", "It squeaks in F. Vane has complained.", "Clamped to the bench since 1928. It isn’t going anywhere."]
+const GRINDER_LINES: Array[String] = ["The grinder is empty.", "The grinder is empty and clean."]
 
 @export var grinder := false
 
@@ -36,7 +36,7 @@ func _ready() -> void:
 		_heap = LullKitchenFood.lump(_drawer, "coffee_heap", [[Vector3.ZERO, Vector3(0.1, 0.03, 0.11)]], Vector3(0, -0.01, 0.025), Color("3a2012"), 0.95)
 		handle("Take the ground coffee", Vector3(0.15, 0.09, 0.06), Vector3(0, 0.055, 0.1), func(player: Player) -> void:
 			if turned < TURNS:
-				Captions.say(self, "Not enough for a pot. Keep turning." if turned > 0 else "Empty. The beans are in the hopper.")
+				Captions.say(self, "There is not enough for a pot yet." if turned > 0 else "The drawer is empty. The beans are in the hopper.")
 				return
 			turned = 0
 			sound("cupboard_open", _drawer.position, -14.0, 1.6)
@@ -51,7 +51,7 @@ static func grounds_held() -> Held:
 	PenthouseLarder.show_mesh(PenthouseLarder.cached("lull_tin_cup", func() -> Mesh: return PenthouseLarder.turned([Vector2(0, 0), Vector2(0.03, 0), Vector2(0.036, 0.04), Vector2(0.038, 0.041), Vector2(0.033, 0.041), Vector2(0.028, 0.003), Vector2(0, 0.003)], "#b9bab4 r0.35 m0.85", 20)), Vector3.ZERO, held)
 	LullKitchenFood.lump(held, "coffee_cup", [[Vector3.ZERO, Vector3(0.066, 0.022, 0.066)]], Vector3.UP * 0.033, Color("3a2012"), 0.95)
 	held.verb = "Smell it"
-	held.on_use = func(player: Player) -> void: Captions.say(player, "That would wake a bass player.")
+	held.on_use = func(player: Player) -> void: Captions.say(player, "It smells strong and fresh.")
 	return held
 
 
@@ -70,7 +70,7 @@ func _turn(_player: Player) -> void:
 				Captions.say(self, GRINDER_LINES[_said % GRINDER_LINES.size()])
 				_said += 1
 		elif turned == TURNS:
-			Captions.say(self, "That’s a pot’s worth. It’s in the drawer.")
+			Captions.say(self, "There is enough for a pot. It is in the drawer.")
 		elif turned > TURNS:
 			turned = TURNS
 			Captions.say(self, "The drawer is full.")

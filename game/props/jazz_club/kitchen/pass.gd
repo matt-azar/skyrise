@@ -49,7 +49,7 @@ func _ready() -> void:
 		return PenthouseLarder.gather(parts)), Vector3.ZERO, _shutter)
 	handle("Knock on the shutter", Vector3(1.3, 0.42, 0.04), Vector3(0, TOP + 0.33, -0.15), func(_player: Player) -> void:
 		sound("doors_rattle", Vector3(0, 1.2, -0.17), -16.0, 1.2)
-		Captions.say(self, "It opens from the hall side. It’s never open when you look."))
+		Captions.say(self, "The shutter opens from the hall side."))
 	for i: int in SLIPS:
 		var slip := pivot(Vector3(-0.42 + i * 0.42, 1.815, -0.02))
 		slip.rotation.x = -0.06
@@ -66,7 +66,7 @@ func _ready() -> void:
 	part(PenthouseLarder.cached("lull_spike", func() -> Mesh: return PenthouseLarder.gather([[PenthouseLarder.disc(0.04, 0.012, "#1a1416 r0.4"), Vector3(0, 0.006, 0)], [PenthouseLarder.disc(0.0018, 0.13, LullKitchenFood.NICKEL), Vector3(0, 0.07, 0)]])), Vector3.ZERO, _spike)
 	_spiked = pivot(Vector3.ZERO, _spike)
 	handle("Look at the spike", Vector3(0.1, 0.15, 0.1), Vector3(0.6, TOP + 0.075, 0.05), func(_player: Player) -> void:
-		Captions.say(self, "Nothing served yet tonight." if served == 0 else "One plate out tonight." if served == 1 else "%d plates out tonight. Gus will want the slips." % served))
+		Captions.say(self, "No orders have gone out yet." if served == 0 else "One order has gone out." if served == 1 else "%d orders have gone out." % served))
 	_note = pivot(Vector3(0.13, TOP, 0.17))
 	_note.rotation.y = -0.25
 	_note_handle = handle("Read the note", Vector3(0.15, 0.06, 0.15), Vector3(0, 0.03, 0), func(_player: Player) -> void:
@@ -83,9 +83,9 @@ func ring() -> void:
 	press_.tween_property(_bell, "scale:y", 0.93, 0.05)
 	press_.tween_property(_bell, "scale:y", 1.0, 0.12)
 	if not out.is_empty():
-		Captions.say(self, "They’ve got it. Give them a minute.")
+		Captions.say(self, "That order has already been called.")
 	elif spot.plate == null or spot.plate.foods().is_empty():
-		Captions.say(self, "The bell says there’s food. There isn’t." if served == 0 else "Nothing up there yet.")
+		Captions.say(self, "Put a plate of food on the pass first.")
 	else:
 		var which := _best_match()
 		out = {"order": which, "words": reply(_orders[hung[which]] as Dictionary, spot.plate), "gone": false}
@@ -94,7 +94,7 @@ func ring() -> void:
 		_wait = GOES_AFTER
 		spot.busy = true
 		set_process(true)
-		Captions.say(self, "It will go. It only goes when you’re not looking.")
+		Captions.say(self, "The order is up. Leave the plate here for the waiter.")
 
 
 func _process(delta: float) -> void:
@@ -189,16 +189,16 @@ static func reply(order: Dictionary, plate: LullKitchenPlate) -> String:
 			worst = maxf(worst, float(food.get("done", 1.0)))
 			least = minf(least, float(food.get("done", 1.0)))
 	if "syrup" in wrong:
-		return order.get("syrup_words", "“You forgot the syrup. I found it. No hard feelings.” %s" % who)
+		return order.get("syrup_words", "“There was no syrup on it, so I got some from the bar.” %s" % who)
 	if "meat" in wrong:
-		return "“Wrong end of the chicken. Ate it anyway.” %s" % who
+		return "“This was the wrong meat, but I ate it.” %s" % who
 	for fault: String in wrong:
 		if fault.begins_with("no_") or fault.begins_with("few_"):
-			return "“Good. Where’s the %s?” %s" % [LullKitchenFood.NAMES[fault.get_slice("_", 1)].to_lower(), who]
+			return "“Thank you. I also ordered: %s.” %s" % [LullKitchenFood.NAMES[fault.get_slice("_", 1)].to_lower(), who]
 	if worst > 1.65:
-		return "“I like it burnt. I must, I’ve eaten it.” %s" % who
+		return "“Part of it was burnt. Please turn the fire down.” %s" % who
 	if least < 0.6:
-		return "“A little lively in the middle. Two more minutes.” %s" % who
+		return "“It was not cooked through. Please leave it in longer.” %s" % who
 	return order.thanks
 
 
@@ -237,7 +237,7 @@ func _show_note() -> void:
 	_note_handle.collision_layer = Interactable.LAYER if there else 0
 	if there:
 		var sheet := box(Vector3(0.12, 0.0012, 0.1), Vector3(0, 0.003, 0), "#f3ead2 r0.95", _note)
-		var scrawl := HotelFood.paper(sheet, "Read me", 0.026, Vector3(0, 0.001, 0), Color("2c3a72"), "hand")
+		var scrawl := HotelFood.paper(sheet, "Thank you", 0.026, Vector3(0, 0.001, 0), Color("2c3a72"), "hand")
 		scrawl.rotation.x = -PI / 2.0
 		Blocks.light_from_probes(_note)
 

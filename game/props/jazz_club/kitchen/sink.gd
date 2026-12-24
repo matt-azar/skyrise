@@ -93,14 +93,14 @@ func _use_tap(player: Player, which: int) -> void:
 		return
 	if held != null and held.id == &"lull_coffee_pot":
 		held.data["water"] = 1.0
-		Captions.say(self, "Full to the mark.")
+		Captions.say(self, "The pot is full.")
 	elif held is LullKitchenPlate and (held as LullKitchenPlate).is_dirty():
-		Captions.say(self, "Suds first. Mrs. Tibbs would know.")
+		Captions.say(self, "Wash it in the soapy water first.")
 		return
 	elif held != null and held.data.has("holds"):
 		if held.data.get("dirty", false):
 			held.data.erase("dirty")
-			Captions.say(self, "Rinsed.")
+			Captions.say(self, "You rinse the cup.")
 		else:
 			PenthouseLarder.pour(held, "water")
 	elif held != null and held.data.has("water"):
@@ -138,10 +138,10 @@ func _use_pile(player: Player) -> void:
 		Hands.of(player).discard()
 		pile += 1
 	elif grime >= 0.0:
-		Captions.say(self, "There’s one in the suds. Scrub that first.")
+		Captions.say(self, "There is a plate in the water already.")
 		return
 	elif pile <= 0:
-		Captions.say(self, "All done. Nobody will believe it.")
+		Captions.say(self, "All the plates are washed.")
 		return
 	else:
 		pile -= 1
@@ -157,7 +157,7 @@ func _scrub(player: Player) -> void:
 		grime = 1.0
 		sound("hotel_splash", SUDS, -20.0, 1.2)
 	elif grime < 0.0:
-		Captions.say(self, "Hot suds, up to the wrist. There’s always a plate to do.")
+		Captions.say(self, "The water is hot and soapy.")
 		return
 	elif not _busy:
 		_busy = true
@@ -175,7 +175,7 @@ func _scrub(player: Player) -> void:
 			grime = -1.0
 			racked = mini(racked + 1, 8)
 			sound("jazz_kitchen_plate", RACK, -10.0, 1.15)
-			Captions.say(self, "Clean. You could read the time in it." if racked < 8 else "The rack is full. Somebody owes you a beer.")
+			Captions.say(self, "The plate is clean." if racked < 8 else "The plate is clean, and the rack is full.")
 	_show()
 
 
@@ -188,7 +188,7 @@ func _use_rack(player: Player) -> void:
 		racked -= 1
 		Hands.of(player).take(LullKitchenPlate.new())
 	else:
-		Captions.say(self, "The rack is for clean plates." if held != null else "Empty, and dripping.")
+		Captions.say(self, "The rack is for clean plates." if held != null else "The rack is empty.")
 		return
 	sound("jazz_kitchen_plate", RACK, -12.0, 1.1)
 	_show()

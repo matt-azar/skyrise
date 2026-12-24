@@ -27,7 +27,7 @@ func _ready() -> void:
 				hands.discard()
 				sound("jazz_kitchen_plate", STACK, -12.0, 0.9)
 			else:
-				Captions.say(self, "One at a time. They’re heavier than they look.")
+				Captions.say(self, "You are already carrying a plate.")
 			return
 		if hands.item != null and hands.item.data.has("food"): # Straight onto it.
 			var plate := LullKitchenPlate.new()
@@ -57,11 +57,11 @@ func _add_dressing(what: String, prompt: String, at: Vector3, maker: Callable) -
 		if plate == null:
 			plate = spot.plate
 		if plate == null:
-			Captions.say(self, "It wants a plate first.")
+			Captions.say(self, "You need a plate of food first.")
 			return
 		var words_ := plate.dress(what)
 		sound("jazz_kitchen_mill" if what == "pepper" else "jazz_kitchen_fork", at, -18.0, 1.6 if what == "pepper" else 1.0)
-		Captions.say(self, words_ if not words_.is_empty() else "It slides, and starts to melt." if what == "butter" else "Three turns."))
+		Captions.say(self, words_ if not words_.is_empty() else "The butter starts to melt." if what == "butter" else "You add some pepper."))
 
 
 static func _butter_dish() -> Mesh:

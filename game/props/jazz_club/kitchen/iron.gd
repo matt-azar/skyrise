@@ -85,18 +85,18 @@ func _use(player: Player) -> void:
 	var batter := hands.item if Hands.has(self, "lull_batter") else null
 	if not is_open:
 		if batter != null and waffle.is_empty() and heat < 0.6:
-			Captions.say(self, "It’s cold iron yet. It needs a fire under it." if heat < 0.15 else "Not hot yet. Water should dance on it.")
+			Captions.say(self, "The iron is cold. Light the ring under it." if heat < 0.15 else "The iron is not hot enough yet.")
 		_swing(true)
 	elif waffle.is_empty():
 		if batter == null:
 			_swing(false)
 		elif heat < 0.6:
-			Captions.say(self, "Too cold. It would stick there until Thursday.")
+			Captions.say(self, "The iron is too cold. The batter would stick.")
 		else:
 			waffle = {"sides": [0.02, 0.02], "mixed": float(batter.data.get("mixed", 1.0))}
 			hands.discard()
 			noise("penthouse_kitchen_pour", -14.0, 0.8)
-			Captions.say(self, "Now close it, and turn it over halfway.")
+			Captions.say(self, "Close the iron, and turn it over halfway through.")
 			_said_so = false
 			_show()
 	elif done() > 0.45:
@@ -115,12 +115,12 @@ func _use(player: Player) -> void:
 
 static func done_words(food: Dictionary) -> String:
 	if float(food.done) > 1.65:
-		return "Black. The first one is for the pan. Everybody knows that."
+		return "The waffle is burnt."
 	if absf(float(food.top) - float(food.under)) > 0.6:
-		return "Gold on one side. Turn the iron, next time."
+		return "One side is pale. The iron needed turning."
 	if float(food.done) < 0.7:
-		return "Pale. The steam was still coming."
-	return "Gold, and it lets go clean." if float(food.done) < 1.35 else ""
+		return "The waffle is pale. It was still steaming."
+	return "The waffle is golden and comes away cleanly." if float(food.done) < 1.35 else ""
 
 
 func _swing(open: bool) -> void:

@@ -6,12 +6,12 @@ const SHELF := 0.94
 const WIDE := 0.62
 const HIGH := 0.6
 const COMES_UP: Array[Array] = [
-	["peaches", "A jar of peaches", "Put up in August, by the label. “For pie. NOT FOR GUS.”", "#e8a050"],
-	["cork", "One cork", "Dated 1928. Somebody has kept it dry.", ""],
-	["note", "A note", "It says: “Whoever sent the biscuits: more biscuits.”", ""],
-	["pickles", "A jar of pickles", "Sour enough to turn a page.", "#6a8a34"],
-	["mute", "A trumpet mute", "Teddy has been looking for this since spring. It smells of plums.", ""],
-	["syrup", "A small bottle, no label", "Dark, sweet, and strong enough to say so. For the syrup, no doubt.", "#5a2a10"],
+	["peaches", "A jar of peaches", "The label says “Peaches, August.”", "#e8a050"],
+	["cork", "One cork", "The cork has “1928” printed on it.", ""],
+	["note", "A note", "The note says: “Please send down six more biscuits. Sal”", ""],
+	["pickles", "A jar of pickles", "The pickles are very sour.", "#6a8a34"],
+	["mute", "A trumpet mute", "“T. Marsh” is scratched inside it.", ""],
+	["syrup", "A small bottle, no label", "It is dark rum.", "#5a2a10"],
 ]
 
 var is_open := false
@@ -61,7 +61,7 @@ func pull() -> void:
 	if _busy:
 		return
 	if is_open:
-		Captions.say(self, "Shut the door first. It’s a long way down for a spoon.")
+		Captions.say(self, "Shut the door first.")
 		return
 	_busy = true
 	sound("jazz_kitchen_rope", _rope.position, -8.0, 0.9 if is_down else 1.0)
@@ -76,12 +76,12 @@ func pull() -> void:
 	is_down = not is_down
 	if is_down:
 		holding = -1
-		Captions.say(self, "Down it goes. Nobody is in the cellar. Give it a minute.")
+		Captions.say(self, "The lift is down in the cellar.")
 	else:
 		holding = next % COMES_UP.size()
 		next += 1
 		sound("order_bell", Vector3(0, 1.7, 0.1), -20.0, 1.3)
-		Captions.say(self, "It comes up heavier.")
+		Captions.say(self, "There is something in the lift.")
 	_show()
 
 

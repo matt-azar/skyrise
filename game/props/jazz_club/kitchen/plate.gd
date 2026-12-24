@@ -45,12 +45,12 @@ func is_bare() -> bool:
 ## Adds something to eat. Returns why not, or "".
 func add(food: Dictionary) -> String:
 	if is_dirty():
-		return "That plate has been used. The sink is under the window."
+		return "That plate is dirty. The sink is under the window."
 	var id: String = food.id
 	if count(id) >= LullKitchenFood.MOST[id]:
-		return "That plate has all the %s it can hold." % LullKitchenFood.NAMES[id].to_lower()
+		return "There is no room for more %s." % LullKitchenFood.NAMES[id].to_lower()
 	if (id == "pie") != (count("pie") > 0) and not foods().is_empty():
-		return "Pie goes on a plate of its own. House rule."
+		return "Pie needs a plate of its own."
 	foods().append(food)
 	redraw()
 	return ""
@@ -59,13 +59,13 @@ func add(food: Dictionary) -> String:
 ## Dresses it: "butter", "syrup" or "pepper". Returns what to say.
 func dress(with: String, warm := 1.0) -> String:
 	if foods().is_empty():
-		return "Food first."
+		return "There is no food on the plate."
 	if with == "syrup":
 		data["syrup"] = minf(float(data.get("syrup", 0.0)) + 0.5, 1.0)
 		redraw()
-		return "It runs into every square." if warm > 0.6 else "Cold syrup. It leaves the jug when it’s ready."
+		return "The warm syrup runs over the plate." if warm > 0.6 else "The syrup is cold and pours slowly."
 	if data.get(with, false):
-		return "That’s enough butter. There is such a thing." if with == "butter" else "It has been peppered."
+		return "There is butter on it already." if with == "butter" else "There is pepper on it already."
 	data[with] = true
 	redraw()
 	return ""

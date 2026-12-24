@@ -199,7 +199,7 @@ func _add_oven() -> void:
 		[PenthouseLarder.slab(Vector3(0.6, 0.006, 0.36), 0.002, "#3c3a3a r0.5 m0.6"), Vector3.ZERO], [PenthouseLarder.slab(Vector3(0.6, 0.022, 0.008), 0.003, "#3c3a3a r0.5 m0.6"), Vector3(0, 0.008, 0.18)]])), Vector3.ZERO, _tray)
 	_tray_handle = handle("", Vector3(0.58, 0.1, 0.34), Vector3(0, 0.04, 0), func(player: Player) -> void:
 		if baked < 0.5:
-			Captions.say(self, "Six rounds of dough. She cut them before the break." if not oven_lit else "Rising. Leave the door shut and they’ll hurry.")
+			Captions.say(self, "There are six biscuits here, ready to bake." if not oven_lit else "The biscuits are still baking. They bake faster with the door shut.")
 			return
 		if LullKitchenFood.serve(player, {"id": "biscuit", "done": baked}):
 			biscuits -= 1

@@ -1,16 +1,16 @@
 {
   "orders": [
-    {"who": "Hatch", "slip": "Double. Of everything.\nHe played hard.", "wants": {"waffle": 2, "chicken": 2, "syrup": true}, "words": "Double everything, and syrup. He says he played hard.", "thanks": "“That’s the stuff. Tell her I’d marry her if she’d have a drummer.” Hatch"},
-    {"who": "Pearl", "slip": "Dark meat, one waffle.\nNo syrup. She means it.", "wants": {"waffle": 1, "chicken": 1, "meat": "dark", "syrup": false}, "words": "Dark meat, one waffle, no syrup. She means it.", "thanks": "“Exactly right. You may stay.” Pearl", "syrup_words": "“Whose hand slipped?” Pearl. The syrup has been scraped off, thoroughly."},
-    {"who": "Smoke", "slip": "White meat, one waffle,\nsyrup on the side of\ngenerous", "wants": {"waffle": 1, "chicken": 1, "meat": "white", "syrup": true}, "words": "White meat, one waffle, and plenty of syrup.", "thanks": "“Mm.” Smoke. It’s the longest review he has given."},
-    {"who": "Mr. Vane", "slip": "Two eggs. Nothing touching.", "wants": {"eggs": 2}, "words": "Two eggs. Nothing touching anything.", "thanks": "“Correct.” C. V."},
-    {"who": "Teddy", "slip": "Whatever’s left.\nSorry I’m late.", "wants": {"chicken": 1, "grits": 1}, "words": "Chicken and grits, whatever’s left. He’s sorry he’s late.", "thanks": "“You saved me some! You never save me some.” Teddy"},
-    {"who": "Dolly", "slip": "Biscuit and coffee face.\nJust the biscuit, hon.", "wants": {"biscuit": 1}, "words": "One biscuit, hon. She’s watching the hats.", "thanks": "“Heaven. I’ve put your coat by the warm pipe.” Dolly"},
-    {"who": "Sal", "slip": "Hash, two eggs on top.\nLong night.", "wants": {"hash": 1, "eggs": 2}, "words": "Hash with two eggs on top. It’s been a long night.", "thanks": "“There’s a ginger beer in the icebox with your name on it.” Sal"},
-    {"who": "Birdie", "slip": "Pie. It’s for a picture.\nThen it’s for me.", "wants": {"pie": 1}, "words": "A slice of pie, for a picture. Then for her.", "thanks": "“It held still beautifully. Then it didn’t.” Birdie"},
-    {"who": "Gus", "slip": "One waffle. Count it.", "wants": {"waffle": 1}, "words": "One waffle. He’ll count it.", "thanks": "“One (1) waffle, received. .20.” G. Lull"},
-    {"who": "Hatch", "slip": "Same again.", "wants": {"waffle": 2, "chicken": 2, "syrup": true}, "words": "The same again. All of it.", "thanks": "“I can feel my feet. Thank you.” Hatch"},
-    {"who": "Smoke", "slip": "Fried tomato, two.\nGrits.", "wants": {"tomato": 2, "grits": 1}, "words": "Two fried tomatoes, and grits.", "thanks": "“Mm-hm.” Smoke. He got up and played after."},
-    {"who": "Table 4", "slip": "Waffle, leg, no butter.\nShe’s waiting on\nthe Tuesday set", "wants": {"waffle": 1, "chicken": 1, "meat": "dark"}, "words": "A waffle and a leg, no butter. She’s waiting on the Tuesday set.", "thanks": "No note. The fork is laid exactly straight."}
+    {"who": "Hatch", "slip": "Two waffles, two pieces\nof chicken, syrup", "wants": {"waffle": 2, "chicken": 2, "syrup": true}, "words": "Two waffles and two pieces of chicken, with syrup.", "thanks": "“Thank you. That was plenty.” Hatch"},
+    {"who": "Pearl", "slip": "One waffle, dark meat.\nNo syrup.", "wants": {"waffle": 1, "chicken": 1, "meat": "dark", "syrup": false}, "words": "One waffle and one piece of dark meat, without syrup.", "thanks": "“This was just what I ordered. Thank you.” Pearl", "syrup_words": "“I asked for no syrup. I scraped it off.” Pearl"},
+    {"who": "Smoke", "slip": "One waffle, white meat,\nextra syrup", "wants": {"waffle": 1, "chicken": 1, "meat": "white", "syrup": true}, "words": "One waffle and one piece of white meat, with syrup.", "thanks": "“This was very good.” Smoke"},
+    {"who": "Mr. Vane", "slip": "Two fried eggs,\nnothing else", "wants": {"eggs": 2}, "words": "Two fried eggs and nothing else.", "thanks": "“The eggs were done correctly. Thank you.” C. Vane"},
+    {"who": "Teddy", "slip": "One piece of chicken\nand grits", "wants": {"chicken": 1, "grits": 1}, "words": "One piece of chicken and grits.", "thanks": "“Thank you for keeping the kitchen open.” Teddy"},
+    {"who": "Dolly", "slip": "One biscuit", "wants": {"biscuit": 1}, "words": "One biscuit.", "thanks": "“Thank you. It was still hot.” Dolly"},
+    {"who": "Sal", "slip": "Hash with two eggs", "wants": {"hash": 1, "eggs": 2}, "words": "Hash with two fried eggs.", "thanks": "“Thank you. I left you a ginger beer in the icebox.” Sal"},
+    {"who": "Birdie", "slip": "One slice of pie", "wants": {"pie": 1}, "words": "One slice of pie.", "thanks": "“I took a picture of it before I ate it.” Birdie"},
+    {"who": "Gus", "slip": "One waffle", "wants": {"waffle": 1}, "words": "One waffle.", "thanks": "“Received one waffle, 20 cents.” G. Lull"},
+    {"who": "Hatch", "slip": "Same as before", "wants": {"waffle": 2, "chicken": 2, "syrup": true}, "words": "Two waffles and two pieces of chicken, with syrup, the same as before.", "thanks": "“Thank you. I am finished for tonight.” Hatch"},
+    {"who": "Smoke", "slip": "Two fried tomatoes\nand grits", "wants": {"tomato": 2, "grits": 1}, "words": "Two fried tomatoes and grits.", "thanks": "“The tomatoes were very good.” Smoke"},
+    {"who": "Table 4", "slip": "One waffle, white meat", "wants": {"waffle": 1, "chicken": 1, "meat": "white"}, "words": "One waffle and one piece of white meat.", "thanks": "“Thank you to the cook.” Table 4"}
   ]
 }

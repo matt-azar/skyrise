@@ -10,7 +10,7 @@ const BOARD := Vector3(-0.76, TOP, 0.12)
 const BASKET := Vector3(-0.2, TOP, -0.3)
 const SIFTER := Vector3(0.28, TOP, -0.02)
 const LADLES := 4
-const GOES: Dictionary[String, String] = {"flour": "Sifted. Salt, sugar and baking powder are in with it.", "eggs": "Two.", "milk": "To the blue line. There is a blue line.", "butter": "Melted, and more than you’d think."}
+const GOES: Dictionary[String, String] = {"flour": "You sift in the flour, with salt, sugar and baking powder.", "eggs": "You crack in two eggs.", "milk": "You pour in milk up to the blue line.", "butter": "You add the melted butter."}
 const VEGETABLES: Dictionary[String, Vector3] = {"onion": Vector3(-0.98, TOP, -0.3), "potato": Vector3(-0.76, TOP, -0.33), "tomato": Vector3(-0.56, TOP, -0.31)}
 
 ## What is in the bowl.
@@ -145,7 +145,7 @@ func _add_basket() -> void:
 			sound("jazz_kitchen_plate", BASKET, -12.0, 0.7)
 			_show()
 		else:
-			Captions.say(self, "Room for the basket. Eggs, milk and butter are in the refrigerator."))
+			Captions.say(self, "The eggs, milk and butter are in the refrigerator."))
 
 
 ## The wire basket with the morning's eggs, milk and butter in it.
@@ -184,10 +184,10 @@ func _add(what: String) -> void:
 	if _busy:
 		return
 	if ladles > 0 and _is_mixed():
-		Captions.say(self, "There’s batter in the bowl. Use that first.")
+		Captions.say(self, "Use the batter in the bowl first.")
 		return
 	if what in went_in:
-		Captions.say(self, "That’s in already.")
+		Captions.say(self, "That is in the bowl already.")
 		return
 	_busy = true
 	if what == "flour":
@@ -209,14 +209,14 @@ func _add(what: String) -> void:
 	went_in.append(what)
 	ladles = LADLES if went_in.size() == GOES.size() else 0
 	mixed = 0.0
-	Captions.say(self, GOES[what] if went_in.size() < GOES.size() else "That’s everything. Beat it, but leave some lumps.")
+	Captions.say(self, GOES[what] if went_in.size() < GOES.size() else "Everything is in. Beat it, but leave a few lumps.")
 	_show()
 
 
 func _use_bowl(player: Player) -> void:
 	if ladles > 0 and _is_mixed():
 		if Hands.has(self, "lull_batter"):
-			Captions.say(self, "One ladle at a time.")
+			Captions.say(self, "You are already carrying a ladle of batter.")
 			return
 		ladles -= 1
 		sound("moby_town_splat", BOWL, -18.0, 0.8)
@@ -226,13 +226,13 @@ func _use_bowl(player: Player) -> void:
 			mixed = 0.0
 		_show()
 	elif went_in.is_empty():
-		Captions.say(self, "A clean bowl. Flour, two eggs, milk, butter." if has_basket else "A clean bowl. The eggs, milk and butter are in the refrigerator.")
+		Captions.say(self, "The bowl is clean. Batter takes flour, two eggs, milk and butter." if has_basket else "The bowl is clean. The eggs, milk and butter are in the refrigerator.")
 	elif went_in.size() < GOES.size():
 		var missing := PackedStringArray()
 		for what: String in GOES:
 			if what not in went_in:
 				missing.append(what)
-		Captions.say(self, "It still wants %s." % " and ".join(missing) if missing.size() < 3 else "It still wants most things.")
+		Captions.say(self, "It still needs %s." % " and ".join(missing) if missing.size() < 3 else "It still needs most of the ingredients.")
 	else:
 		station_.use(player)
 
@@ -265,7 +265,7 @@ func _process(delta: float) -> void:
 	var step := 0 if mixed < 0.35 else 1 if mixed < 0.75 else 2 if mixed < 1.45 else 3
 	if step != _told and station_.in_use():
 		_told = step
-		station_.say_hint(["[Space]  Turn the beater. Flour and lumps, so far", "Coming together      [Space]  Keep turning", "A few lumps left. That’s right. Stop there      [Esc]  Step away", "Smooth as paint, and it will be as tough      [Esc]  Step away"][step])
+		station_.say_hint(["[Space]  Turn the beater", "The batter is still lumpy      [Space]  Keep turning", "The batter is ready      [Esc]  Step away", "The batter is too smooth and will be tough      [Esc]  Step away"][step])
 	if not station_.in_use():
 		_whirr.stop()
 		_beater.position = BOWL + Vector3(0.02, 0.02, 0)
@@ -335,16 +335,16 @@ static func show_raw(held: Held) -> void:
 func _dredge(player: Player) -> void:
 	var held := Hands.of(player).item
 	if held == null or held.id != &"lull_raw_chicken":
-		Captions.say(self, "Flour, black pepper, red pepper, salt. Chicken is in the icebox, in buttermilk.")
+		Captions.say(self, "The flour has salt and pepper in it. The chicken is in the icebox.")
 		return
 	if float(held.data.coat) > 0.9:
-		Captions.say(self, "Both sides. Shake it, and into the fat.")
+		Captions.say(self, "Both sides are floured. It is ready for the skillet.")
 		return
 	sound("jazz_kitchen_pat", TRAY, -8.0, randf_range(0.95, 1.05))
 	held.data["coat"] = float(held.data.coat) + 0.5
 	show_raw(held)
 	Hands.of(player).describe()
-	Captions.say(self, "Now the other side." if held.data.coat < 0.9 else "Pat it on. It should look like snow with opinions.")
+	Captions.say(self, "One side is floured." if held.data.coat < 0.9 else "Both sides are floured. It is ready for the skillet.")
 	var puff := LullKitchenRange.wisp(self, TRAY + Vector3.UP * 0.03, 0.08, 14, Color(1, 0.98, 0.93))
 	puff.one_shot = true
 	puff.explosiveness = 0.9
@@ -371,9 +371,9 @@ func _add_board() -> void:
 	for what: String in VEGETABLES:
 		handle("Put %s on the board" % {"onion": "an onion", "potato": "a potato", "tomato": "a tomato"}[what], Vector3(0.18, 0.16, 0.2), VEGETABLES[what] + Vector3.UP * 0.08, func(_player: Player) -> void:
 			if chops > 0:
-				Captions.say(self, "Finish what’s there first.")
+				Captions.say(self, "Finish what is on the board first.")
 			elif on_board.size() >= 3 or what in on_board:
-				Captions.say(self, "That’s plenty of %s." % what if what in on_board else "The board is full.")
+				Captions.say(self, "There is enough %s on the board." % what if what in on_board else "The board is full.")
 			else:
 				on_board.append(what)
 				sound("jazz_kitchen_chop", BOARD, -20.0, 0.7)
@@ -398,7 +398,7 @@ static func _vegetables() -> Mesh:
 
 func _use_board(player: Player) -> void:
 	if on_board.is_empty():
-		Captions.say(self, "Clean, and dished in the middle from twenty years of onions.")
+		Captions.say(self, "The board is clean. It can take an onion, a potato and a tomato.")
 	elif chops < 6:
 		if _busy:
 			return
@@ -412,10 +412,7 @@ func _use_board(player: Player) -> void:
 		cut.tween_callback(func() -> void:
 			sound("jazz_kitchen_chop", BOARD, -6.0, randf_range(0.93, 1.07))
 			_busy = false
-			_show_board()
-			if chops == 6:
-				if "onion" in on_board:
-					Captions.say(self, "It’s only the onion."))
+			_show_board())
 		if chops == 6:
 			cut.tween_property(_knife, "position", BOARD + Vector3(0.15, 0.03, 0.02), 0.2)
 			cut.parallel().tween_property(_knife, "rotation", Vector3(0, PI / 2.0, 0), 0.2)

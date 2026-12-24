@@ -79,9 +79,9 @@ func _use(player: Player, i: int) -> void:
 	if pieces[i].is_empty():
 		if Hands.has(self, "lull_raw_chicken"):
 			if float(hands.item.data.get("coat", 0.0)) < 0.9:
-				Captions.say(self, "Flour first, both sides. The tray is on the table behind you.")
+				Captions.say(self, "The chicken needs flour on both sides first. The tray is on the table.")
 			elif heat < 0.6:
-				Captions.say(self, "Listen. The fat is quiet. It isn’t ready.")
+				Captions.say(self, "The fat is not hot enough yet.")
 			else:
 				pieces[i] = {"kind": hands.item.data.kind, "sides": [0.02, 0.02], "over": false}
 				hands.discard()
@@ -89,7 +89,7 @@ func _use(player: Player, i: int) -> void:
 				_said_so = false
 				_show()
 		else:
-			Captions.say(self, "Fat, two inches deep. %s" % ("It shimmers." if heat > 0.6 else "It needs a fire." if heat < 0.1 else "Warming."))
+			Captions.say(self, "The fat is two inches deep. %s" % ("It is hot." if heat > 0.6 else "It is cold." if heat < 0.1 else "It is getting warm."))
 	elif _is_ready(i):
 		var over: bool = pieces[i].over
 		var food := {"id": "chicken", "kind": pieces[i].kind, "done": done(i), "top": pieces[i].sides[0 if over else 1], "under": pieces[i].sides[1 if over else 0]}
@@ -98,11 +98,11 @@ func _use(player: Player, i: int) -> void:
 			noise("jazz_kitchen_fork", -8.0)
 			_show()
 			if float(food.done) > 1.65:
-				Captions.say(self, "Well. It is certainly done.")
+				Captions.say(self, "The chicken is burnt.")
 			elif float(food.done) > 0.7:
-				Captions.say(self, "Gold, and quiet. That’s how you know.")
+				Captions.say(self, "The chicken is golden and has stopped sizzling.")
 	elif float(pieces[i].sides[_down(i)]) < 0.45:
-		Captions.say(self, "It sticks. It will let go when it’s ready.")
+		Captions.say(self, "The chicken sticks to the pan. It needs longer.")
 	else:
 		_flip(i)
 	range_.wake()
@@ -127,9 +127,9 @@ func _test(_player: Player) -> void:
 	noise("jazz_kitchen_fork", -16.0, 0.6)
 	if heat > 0.6:
 		noise("hotel_splash", -26.0, 2.0)
-		Captions.say(self, "Bubbles run up the spoon. It’s ready.")
+		Captions.say(self, "Bubbles run up the spoon. The fat is ready.")
 	else:
-		Captions.say(self, "A bubble. One. Give it a minute." if heat > 0.25 else "Nothing at all. Is the ring lit?")
+		Captions.say(self, "There are a few bubbles. The fat needs another minute." if heat > 0.25 else "Nothing happens. The fat is cold.")
 
 
 func _cook(delta: float, lit: bool) -> void:
@@ -150,7 +150,7 @@ func _cook(delta: float, lit: bool) -> void:
 			worst = maxf(worst, done(i))
 			if done(i) > 0.92 and not _said_so:
 				_said_so = true
-				Captions.say(self, "The roar has thinned to a crackle.")
+				Captions.say(self, "The sizzling has died down.")
 			_draw(i)
 		_bubbles[i].visible = foam > 0.0
 		if foam > 0.0:

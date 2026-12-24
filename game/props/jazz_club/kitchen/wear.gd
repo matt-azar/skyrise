@@ -30,12 +30,12 @@ func _ready() -> void:
 	_apron_handle = handle("", Vector3(0.36, 0.95, 0.12), Vector3(-0.2, 1.2, 0.06), func(_player: Player) -> void:
 		apron_on = not apron_on
 		sound("hotel_sheets", Vector3(0, 1.3, 0), -12.0, 1.2)
-		Captions.say(self, "Tied twice around. You look like you know what you’re doing." if apron_on else "Back on its hook.")
+		Captions.say(self, "You tie the apron on." if apron_on else "You hang the apron up.")
 		_show())
 	_cap_handle = handle("", Vector3(0.28, 0.3, 0.26), Vector3(0.2, 1.56, 0.12), func(_player: Player) -> void:
 		cap_on = not cap_on
 		sound("hotel_sheets", Vector3(0, 1.6, 0), -14.0, 1.5)
-		Captions.say(self, "It fits. It always fits whoever stayed late." if cap_on else "Back on its hook.")
+		Captions.say(self, "The cap fits." if cap_on else "You hang the cap up.")
 		_show())
 	Blocks.light_from_probes(self)
 	_show()

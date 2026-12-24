@@ -101,13 +101,13 @@ func _use(player: Player) -> void:
 	var held := hands.item
 	if held is LullKitchenPlate:
 		if plate != null:
-			Captions.say(self, "There’s a plate here already.")
+			Captions.say(self, "There is a plate here already.")
 			return
 		lay(hands.give() as LullKitchenPlate)
 		_prop.sound("jazz_kitchen_plate", position, -10.0)
 	elif held != null and held.data.has("food"):
 		if plate == null:
-			Captions.say(self, "It wants a plate under it.")
+			Captions.say(self, "It needs a plate under it.")
 			return
 		var refusal := plate.add(held.data.food as Dictionary)
 		if not refusal.is_empty():
@@ -121,7 +121,7 @@ func _use(player: Player) -> void:
 	elif held != null and held.data.has("holds") and cups and cup == null:
 		_use_cup(player)
 	elif plate == null:
-		Captions.say(self, "It wants a plate. They’re by the range, keeping warm." if not for_eating else "Somebody’s place. It could be yours.")
+		Captions.say(self, "The warm plates are by the range." if not for_eating else "There is room here for a plate.")
 		return
 	elif for_eating and not plate.foods().is_empty():
 		plate.bite(player)

@@ -295,36 +295,36 @@ static func tasted(food: Dictionary, on: Dictionary) -> String:
 	match String(food.id):
 		"waffle":
 			if done > 1.65:
-				return "Charcoal, in squares. Mrs. Tibbs has served worse to better."
+				return "The waffle is burnt."
 			if absf(float(food.get("top", done)) - float(food.get("under", done))) > 0.6:
-				return "One side is perfect. The other side is an opinion."
+				return "One side is crisp and the other is pale."
 			if done < 0.65:
-				return "Soft in the middle. It could have used a minute more."
+				return "The middle is still soft. It needed another minute."
 			if done > 1.3:
-				return "Dark at the edges. Teddy would ask for it that way."
+				return "The edges are a little dark."
 			if float(food.get("mixed", 1.0)) > 1.5:
-				return "Gold, and a little tough. It was beaten too long."
-			return "Crisp, then soft, and the syrup finds every square." if float(on.get("syrup", 0.0)) > 0.0 else "Crisp outside, soft inside. It could stand syrup."
+				return "It is golden but tough. The batter was beaten too long."
+			return "The waffle is crisp, and the syrup has soaked in." if float(on.get("syrup", 0.0)) > 0.0 else "The waffle is crisp outside and soft inside."
 		"chicken":
 			if done > 1.65:
-				return "It crunches all the way down. Even the bone looks sorry."
+				return "The chicken is burnt."
 			if done < 0.65:
-				return "Pink at the bone. Back in the fat, next time."
+				return "It is pink at the bone. It needed longer in the fat."
 			if done > 1.3:
-				return "Dark and loud. Still good."
-			return "It shatters. Pepper, salt, and somebody’s patience." if String(food.get("kind", "")) == "dark" else "Crisp as a snare, and it runs down your wrist."
+				return "The crust is dark, but it tastes good."
+			return "The crust is crisp and peppery, and the meat is tender." if String(food.get("kind", "")) == "dark" else "The crust is crisp and the meat is juicy."
 		"grits":
-			return "Lumpy. Stir them next time. Butter forgives it." if float(food.get("lumps", 0.0)) > 0.6 else "Smooth, hot, and mostly butter."
+			return "The grits are lumpy. They needed stirring." if float(food.get("lumps", 0.0)) > 0.6 else "The grits are smooth and hot."
 		"eggs":
-			return "Lace all the way through." if done > 1.4 else "Still thinking about being an egg." if done < 0.55 else "The yolk runs into everything, as it should."
+			return "The egg is brown and hard." if done > 1.4 else "The white is still runny." if done < 0.55 else "The white is set and the yolk is soft."
 		"hash":
 			if done > 1.6:
-				return "Ash, with onions."
-			return "Crisp at the bottom, soft on top. Good with an egg." if done > 0.6 else "The potatoes are still arguing."
+				return "The hash is burnt."
+			return "The hash is crisp underneath and soft on top." if done > 0.6 else "The potatoes are still hard."
 		"biscuit":
-			return "Hollow and black. It would make a fine drum." if done > 1.65 else "Doughy. A little early." if done < 0.6 else "It comes apart in layers, and is gone."
+			return "The biscuit is burnt." if done > 1.65 else "The middle is still dough." if done < 0.6 else "The biscuit is light and full of layers."
 		"pie":
-			return "Nutmeg, and something she won’t write down."
+			return "The pie is sweet, with a lot of nutmeg."
 		"tomato":
-			return "Sharp, then sweet. The cornmeal does the talking."
-	return "Good."
+			return "The tomato is sharp, and the cornmeal is crisp."
+	return "It tastes good."

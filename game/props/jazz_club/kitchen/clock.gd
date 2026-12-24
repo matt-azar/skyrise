@@ -1,9 +1,6 @@
 class_name LullKitchenClock
 extends Prop
-## The kitchen clock, at 1:47. Its red hand tries, and falls back.
-
-var _hand: Node3D
-var _tries := 0
+## The kitchen clock, at 1:47.
 
 
 func _ready() -> void:
@@ -18,20 +15,9 @@ func _ready() -> void:
 			var turn := Basis(Vector3.UP, -TAU * float(hand[0]))
 			parts.append([Blocks.box_mesh(Vector3(hand[2], 0.002, hand[1]), "#22222a r0.5"), Transform3D(turn, turn * Vector3(0, hand[3], -float(hand[1]) / 2.0 + 0.012))])
 		return PenthouseLarder.gather(parts)), Vector3.ZERO, face)
-	_hand = pivot(Vector3(0, 0.058, 0), face)
-	box(Vector3(0.004, 0.0015, 0.17), Vector3(0, 0, -0.055), "#d9694f r0.5", _hand)
-	_hand.rotation.y = -TAU * 0.62
+	var hand := pivot(Vector3(0, 0.058, 0), face)
+	box(Vector3(0.004, 0.0015, 0.17), Vector3(0, 0, -0.055), "#d9694f r0.5", hand)
+	hand.rotation.y = -TAU * 0.62
 	handle("Look at the clock", Vector3(0.4, 0.4, 0.08), Vector3(0, 0, 0.04), func(_player: Player) -> void:
-		Captions.say(self, ["One forty-seven.", "Still one forty-seven. The red hand is doing its best.", "Time enough for breakfast."][_tries % 3])
-		_tries += 1)
+		Captions.say(self, "The clock says 1:47."))
 	Blocks.light_from_probes(self)
-	var beat := Timer.new()
-	beat.wait_time = 1.0
-	beat.autostart = true
-	beat.timeout.connect(func() -> void:
-		if not HotelFood.is_near(self, 8.0):
-			return
-		var twitch := create_tween()
-		twitch.tween_property(_hand, "rotation:y", -TAU * 0.62 - 0.07, 0.05)
-		twitch.tween_property(_hand, "rotation:y", -TAU * 0.62, 0.12))
-	add_child(beat)

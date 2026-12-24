@@ -34,14 +34,14 @@ class Grits extends LullKitchenPan:
 	func _use(player: Player) -> void:
 		if Hands.of(player).item is LullKitchenPlate:
 			if done < 0.7:
-				Captions.say(self, "Sand, so far. They want twenty minutes, or what passes for it." if range_.lit[LullKitchenRange.GRITS] else "Cold grits. Light the ring.")
+				Captions.say(self, "The grits are not cooked yet." if range_.lit[LullKitchenRange.GRITS] else "The grits are cold. Light the ring under them.")
 			elif LullKitchenFood.serve(player, {"id": "grits", "done": 1.0, "lumps": lumps}):
 				noise("moby_town_splat", -16.0, 1.2)
 			return
 		lumps = maxf(lumps - 0.5, 0.0)
 		noise("jazz_kitchen_iron", -22.0, 0.8)
 		create_tween().tween_property(_spoon, "rotation:y", _spoon.rotation.y + TAU, 1.0).set_trans(Tween.TRANS_SINE)
-		Captions.say(self, "They’d stiffen up cold. Light the ring." if heat < 0.2 else "Round and round. Smooth." if lumps < 0.2 else "Lumps. Once more round.")
+		Captions.say(self, "The grits are cold. Light the ring under them." if heat < 0.2 else "The grits are smooth." if lumps < 0.2 else "The grits are still lumpy.")
 
 	func _cook(delta: float, _lit: bool) -> void:
 		_time += delta
@@ -117,10 +117,10 @@ class Coffee extends LullKitchenPan:
 				_stand_pot()
 				noise("jazz_kitchen_iron", -14.0, 1.4)
 				if water > 0.9 and not grounds:
-					Captions.say(self, "Now it wants coffee. The mill is in the corner.")
+					Captions.say(self, "The pot has water. Now it needs ground coffee, from the mill in the corner.")
 		elif held != null and held.id == &"lull_grounds":
 			if grounds:
-				Captions.say(self, "There’s coffee in the basket already.")
+				Captions.say(self, "There is coffee in the basket already.")
 				return
 			grounds = true
 			brewed = 0.0
@@ -128,7 +128,7 @@ class Coffee extends LullKitchenPan:
 			noise("jazz_kitchen_sift", -20.0, 0.7)
 		elif PenthouseLarder.can_fill(held):
 			if brewed < 0.6:
-				Captions.say(self, "Not yet. Watch the glass knob: it should go brown." if range_.lit[LullKitchenRange.COFFEE] else "It’s hot water with hopes. Light the ring.")
+				Captions.say(self, "The coffee is ready when the glass knob turns brown." if range_.lit[LullKitchenRange.COFFEE] else "The coffee has not brewed. Light the ring under it.")
 				return
 			PenthouseLarder.pour(held, "coffee")
 			noise("penthouse_kitchen_pour", -12.0)
@@ -138,7 +138,7 @@ class Coffee extends LullKitchenPan:
 				water = 0.0
 				grounds = false
 				brewed = 0.0
-				Captions.say(self, "That was the last cup. The pot wants filling at the sink.")
+				Captions.say(self, "That was the last cup. The pot can be filled at the sink.")
 				_tint()
 		elif water < 0.1:
 			var taken := pot
@@ -147,7 +147,7 @@ class Coffee extends LullKitchenPan:
 			taken.data["water"] = 0.0
 			hands.take(taken)
 		else:
-			Captions.say(self, "Strong, and hot. A cup from the hooks would do." if brewed > 0.6 else "Water and coffee in it. It only wants a fire." if grounds else "It wants fresh coffee. The mill is in the corner.")
+			Captions.say(self, "The coffee is ready. The cups hang over the counter." if brewed > 0.6 else "The pot is filled. Light the ring under it." if grounds else "The pot needs ground coffee, from the mill in the corner.")
 		range_.wake()
 
 	func left_alone() -> void:
@@ -207,7 +207,7 @@ class Syrup extends LullKitchenPan:
 		held.verb = "Taste it"
 		held.on_use = func(player: Player) -> void:
 			Sounds.play(player.camera, "slurp", Vector3(0, -0.1, -0.3), -12.0, 1.2)
-			Captions.say(player, "Maple, and a spoon of something from Gus’s cellar.")
+			Captions.say(player, "It is maple syrup with a little rum in it.")
 		PenthouseLarder.show_mesh(PenthouseLarder.cached("lull_jug", func() -> Mesh: return PenthouseLarder.gather([
 			[PenthouseLarder.turned([Vector2(0, 0), Vector2(0.042, 0), Vector2(0.05, 0.012), Vector2(0.052, 0.05), Vector2(0.04, 0.095), Vector2(0.034, 0.125), Vector2(0.041, 0.155), Vector2(0.037, 0.155), Vector2(0.03, 0.125), Vector2(0.03, 0.12), Vector2(0, 0.12)], "#e6dabd r0.2", 26), Vector3.ZERO],
 			[PenthouseLarder.turned([Vector2(0.0525, 0.028), Vector2(0.0535, 0.032), Vector2(0.0525, 0.046)], "#d9694f r0.3", 26), Vector3.ZERO],
@@ -240,7 +240,7 @@ class Syrup extends LullKitchenPan:
 			_stand_jug()
 			noise("jazz_kitchen_plate", -14.0, 0.7)
 		else:
-			Captions.say(self, "The jug stands in it, so the syrup never burns.")
+			Captions.say(self, "The water keeps the jug of syrup warm.")
 		range_.wake()
 
 	func left_alone() -> void:

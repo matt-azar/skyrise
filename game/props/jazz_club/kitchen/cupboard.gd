@@ -188,15 +188,15 @@ func _stock_fridge() -> void:
 		[PenthouseLarder.bent([Vector3(0.05, 0.17, 0), Vector3(0.095, 0.16, 0), Vector3(0.09, 0.07, 0), Vector3(0.06, 0.05, 0)], 0.006, "#dfeaea r0.04 a0.4", 8), Vector3.ZERO]]), Vector3(0.25, 0.635, 0.05))
 	handle("Drink some iced tea", Vector3(0.15, 0.2, 0.13), Vector3(0.26, 0.73, 0.05), func(player: Player) -> void:
 		Sounds.play(player.camera, "slurp", Vector3(0, -0.1, -0.3), -10.0)
-		Captions.say(self, "Iced tea. Sweet enough to stand a spoon in."), _stock)
+		Captions.say(self, "The tea is cold and very sweet."), _stock)
 	for i: int in 4:
 		PenthouseLarder.offer(self, PenthouseLarder.make("egg"), Vector3(-0.315 + i * 0.055, 1.133, 0.05), _stock)
 	PenthouseLarder.offer(self, PenthouseLarder.make("cheese"), Vector3(-0.08, 1.133, 0.02), _stock, 0.4)
 	PenthouseLarder.offer(self, PenthouseLarder.make("lemon"), Vector3(0.03, 1.133, 0.05), _stock)
 	PenthouseLarder.offer(self, PenthouseLarder.make("lemon"), Vector3(0.09, 1.133, -0.04), _stock, 1.0)
 	_shown("crock", _crock, Vector3(0.24, 1.133, 0.0))
-	_tag("Cole slaw. BAND.", Vector3(0.24, 1.183, 0.088))
-	_look("Lift the lid", Vector3(0.17, 0.15, 0.17), Vector3(0.24, 1.198, 0.0), "Cole slaw. A fork has been here before you.")
+	_tag("Slaw for the band", Vector3(0.24, 1.183, 0.088))
+	_look("Lift the lid", Vector3(0.17, 0.15, 0.17), Vector3(0.24, 1.198, 0.0), "The crock is full of coleslaw.")
 	_shown("peaches", func() -> Mesh:
 		var parts: Array = [[PenthouseLarder.turned([Vector2(0, 0), Vector2(0.1, 0), Vector2(0.14, 0.055), Vector2(0.137, 0.055), Vector2(0.095, 0.008), Vector2(0, 0.006)], "#dfeaea r0.05 a0.35", 24), Vector3.ZERO]]
 		for i: int in 9:
@@ -204,10 +204,10 @@ func _stock_fridge() -> void:
 		return PenthouseLarder.gather(parts), Vector3(-0.2, 0.29, 0.0))
 	handle("Eat a peach", Vector3(0.28, 0.13, 0.26), Vector3(-0.2, 0.35, 0.0), func(player: Player) -> void:
 		Sounds.play(player.camera, "bite", Vector3(0, -0.1, -0.3), -8.0, 0.9)
-		Captions.say(self, "Cold, and ripe to the stone. In October."), _stock)
+		Captions.say(self, "The peach is cold and ripe."), _stock)
 	_shown("dish", _covered_dish, Vector3(0.18, 0.29, 0.02))
-	_tag("Teddy: NO", Vector3(0.18, 0.335, 0.124))
-	_look("Lift the lid", Vector3(0.28, 0.14, 0.2), Vector3(0.18, 0.36, 0.02), "Potato salad. One spoonful is gone, very neatly.")
+	_tag("For Sunday", Vector3(0.18, 0.335, 0.124))
+	_look("Lift the lid", Vector3(0.28, 0.14, 0.2), Vector3(0.18, 0.36, 0.02), "The dish is full of potato salad.")
 	box(Vector3(0.3, 0.02, 0.05), Vector3(0, 1.36, 0.16), "#fff2dc r0.4 g1.4", _stock)
 
 
@@ -231,9 +231,9 @@ func _stock_icebox() -> void:
 			PenthouseLarder.pour(held, "water")
 			held.title = "Cup of ice water"
 			Hands.of(player).describe()
-			Captions.say(self, "Ice water. It rings against the cup.")
+			Captions.say(self, "You fill the cup with ice and water.")
 		else:
-			Captions.say(self, ["Twenty-five pounds, delivered by Fenwick & Daughters.", "A chip for you. Cold, and gone.", "Mrs. Tibbs keeps the icebox for the chicken. She doesn’t trust the motor."][randi() % 3]), _stock)
+			Captions.say(self, "A chip of ice comes off. An empty cup would hold some."), _stock)
 	_shown("chicken_crock", func() -> Mesh:
 		var parts: Array = [[PenthouseLarder.turned([Vector2(0, 0), Vector2(0.12, 0), Vector2(0.135, 0.02), Vector2(0.14, 0.12), Vector2(0.145, 0.13), Vector2(0.13, 0.13), Vector2(0.125, 0.09), Vector2(0, 0.09)], "#c9b48c r0.3", 28), Vector3.ZERO],
 			[PenthouseLarder.turned([Vector2(0, 0.1), Vector2(0.128, 0.1)], "#f8f2e0 r0.2", 24), Vector3.ZERO], [PenthouseLarder.turned([Vector2(0.1385, 0.06), Vector2(0.1405, 0.065), Vector2(0.1395, 0.075)], "#1c2a5a r0.3", 28), Vector3.ZERO]]
@@ -248,10 +248,10 @@ func _stock_icebox() -> void:
 	handle("Open a ginger beer", Vector3(0.44, 0.23, 0.2), Vector3(-0.14, 0.31, 0.0), func(player: Player) -> void:
 		sound("penthouse_kitchen_pop", Vector3(-0.1, 0.4, 0.1), -14.0, 1.4)
 		Sounds.play(player.camera, "slurp", Vector3(0, -0.1, -0.3), -12.0)
-		Captions.say(self, "It bites back. Sal sends them down when he’s sorry."), _stock)
+		Captions.say(self, "The ginger beer is cold and sharp."), _stock)
 	_shown("lard", func() -> Mesh: return PenthouseLarder.gather([[PenthouseLarder.turned([Vector2(0, 0), Vector2(0.08, 0), Vector2(0.08, 0.15), Vector2(0.084, 0.152), Vector2(0.084, 0.17), Vector2(0, 0.172)], "#c23a28 r0.35 m0.2", 24), Vector3.ZERO], [PenthouseLarder.turned([Vector2(0.0805, 0.045), Vector2(0.081, 0.047), Vector2(0.081, 0.11), Vector2(0.0805, 0.112)], "#f0e4c4 r0.5", 24), Vector3.ZERO]]), Vector3(0.26, 0.2, 0.0))
 	words("PURE LARD", 0.017, Vector3(0.26, 0.28, 0.083), Color("7a1c14"), "deco", _stock)
-	_look("Look in the can", Vector3(0.18, 0.2, 0.18), Vector3(0.26, 0.3, 0.0), "Lard, very clean. The skillet is full already.")
+	_look("Look in the can", Vector3(0.18, 0.2, 0.18), Vector3(0.26, 0.3, 0.0), "The can is full of lard. The skillet already has enough.")
 
 
 func _stock_pie() -> void:
@@ -266,7 +266,7 @@ func _stock_pie() -> void:
 				_counted.append(slice)
 			handle("Take a slice of sweet potato pie", Vector3(0.3, 0.14, 0.3), Vector3(0, y + 0.07, 0), func(player: Player) -> void:
 				if left <= 0:
-					Captions.say(self, "Crumbs, and a clean fork.")
+					Captions.say(self, "The pie is finished.")
 					return
 				if LullKitchenFood.serve(player, {"id": "pie", "done": 1.0}):
 					left -= 1
@@ -274,7 +274,7 @@ func _stock_pie() -> void:
 					_count(), _stock)
 		else:
 			_shown("whole_pie%d" % shelf, _whole_pie.bind("#7c2030 r0.3" if shelf == 0 else "#c88a30 r0.5"), Vector3(0, y, 0.0))
-			_look("Look at the pie", Vector3(0.3, 0.14, 0.3), Vector3(0, y + 0.07, 0), "Cherry, for Sunday. It has been counted." if shelf == 0 else "Apple. The crust has a quarter note cut in it.", "jazz_kitchen_fork")
+			_look("Look at the pie", Vector3(0.3, 0.14, 0.3), Vector3(0, y + 0.07, 0), "This is a whole cherry pie." if shelf == 0 else "This is a whole apple pie.", "jazz_kitchen_fork")
 	_count()
 
 

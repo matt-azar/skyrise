@@ -83,7 +83,7 @@ def month():
     pen.rectangle([0, 0, w, 250], fill=NAVY)
     pen.ellipse([w / 2 - 78, 24, w / 2 + 78, 180], fill="#f0dca0")
     pen.ellipse([w / 2 - 40, 8, w / 2 + 110, 158], fill=NAVY)
-    pen.text((w / 2, 212), "FENWICK & DAUGHTERS   ICE   COAL   PATIENCE", font=font("deco", 23), fill="#f0dca0", anchor="mm")
+    pen.text((w / 2, 212), "FENWICK & DAUGHTERS   ICE AND COAL", font=font("deco", 23), fill="#f0dca0", anchor="mm")
     pen.text((w / 2, 300), "OCTOBER 1947", font=font("deco", 52), fill=CORAL, anchor="mm")
     left, top, cell, tall = 40, 372, 80, 78
     for i, day in enumerate(("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")):
@@ -95,12 +95,7 @@ def month():
             if day:
                 pen.text((box[0] + 9, box[1] + 5), str(day), font=font("serif_bold", 27), fill=CORAL if i == 0 else INK)
     pencil = "#3a4a86"
-    for row in range(5):  # Every Tuesday has a ring round it.
-        if calendar.Calendar(6).monthdayscalendar(1947, 10)[row][2]:
-            x, y = left + cell * 2.5, top + tall * (row + 0.5)
-            for k in range(2):
-                pen.ellipse([x - 36 + k * 2, y - 32 + k, x + 35 + k, y + 33 - k * 2], outline=pencil, width=2)
-    for col, row, words in ((1, 2, "flour"), (4, 1, "ICE"), (5, 2, "Gus pays\n(he says)"), (3, 3, "sharpen\nknives"), (0, 4, "sleep"), (6, 1, "40 covers!")):
+    for col, row, words in ((1, 2, "flour"), (4, 1, "ice"), (4, 3, "ice"), (5, 2, "payday"), (5, 4, "payday"), (3, 3, "knives\nsharpened"), (6, 1, "party of 40")):
         pen.multiline_text((left + cell * col + 7, top + tall * row + 36), words, font=font("hand", 21), fill=pencil, spacing=-2)
     for _ in range(46):
         x, y, r = dice.uniform(0, w), dice.uniform(0, h) ** 0.98, dice.uniform(0.8, 2.2)

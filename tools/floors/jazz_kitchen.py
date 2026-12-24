@@ -279,7 +279,7 @@ def bucket(paint, inside, handle=True):
 
 
 def crate():
-    """Empties for the milkman and for whoever Sal knows."""
+    """Empty bottles, waiting to go back."""
     p = [hit(0.44, 0.3, 0.34, 0, 0, 0), s(0.44, 0.012, 0.34, 0, 0, 0, "#a88452 r0.85")] + [b(0.44, 0.075, 0.012, 0, y, z, "#a88452 r0.85") for y in (0.015, 0.11, 0.205) for z in (-0.164, 0.164)] + [b(0.012, 0.075, 0.33, x, y, 0, "#96733f r0.85") for y in (0.015, 0.11, 0.205) for x in (-0.214, 0.214)]
     p += [b(0.03, 0.28, 0.02, x, 0, z, "#8a6a42 r0.85") for x in (-0.2, 0.2) for z in (-0.15, 0.15)] + [b(0.2, 0.05, 0.004, 0, 0.122, 0.172, CORAL)]
     for i in range(12):
@@ -326,18 +326,18 @@ def place():
     q = [P("kitchen_lining", "jazz_kitchen_lining", OX, OZ), P("kitchen_doors", "jazz_kitchen_doors", -15.2, 5.6)]
     # East: the range, the counter and the pie safe.
     q += [at("range", "jazz_kitchen_range", A("e", -0.35, 0.36)), at("hood", "jazz_kitchen_hood", A("e", -0.35, 0.36), 2.04), at("tuesday", "jazz_kitchen_tuesday", A("e", 0.2, 0.15), 1.526),
-          at("salt", "jazz_kitchen_salt", A("e", -0.35, 0.17), 1.526, title="Look in the salt crock", lines="Salt. A pinch is what you think, and then less.|There’s a chess piece in the salt. A black knight.", noise="jazz_kitchen_plate", wide=0.13, high=0.16, deep=0.13),
+          at("salt", "jazz_kitchen_salt", A("e", -0.35, 0.17), 1.526, title="Look in the salt crock", lines="The crock is full of salt.", noise="jazz_kitchen_plate", wide=0.13, high=0.16, deep=0.13),
           at("mat", "jazz_kitchen_mat", (-15.42, 0.25, -90)),
           at("counter", "jazz_kitchen_counter", A("e", 1.37, 0.3)), at("spices", "jazz_kitchen_spices", A("e", 1.37, 0.09), 1.42), at("pie_safe", "jazz_kitchen_pie_safe", A("e", 2.68, 0.21), doors="L -0.205 0.895 0.222 0.4 1.12;R 0.205 0.895 0.222 0.4 1.12", stock="pie", style="tin", title="pie safe", noise="cupboard_open")]
     q += [words_("card_%d" % i, A("e", 1.42 + i * 0.2, 0.012), 0.965, name) for i, name in enumerate(("grits", "biscuits", "hash", "pie"))]
-    q += [at("wear", "jazz_kitchen_wear", A("e", 3.75)), at("fire_bucket", "jazz_kitchen_fire_bucket", A("e", 5.12, 0.16), title="Look in the fire bucket", lines="Sand, raked smooth.|A matchbook, a cork and a B flat reed. Nobody has had a fire.", noise="page", wide=0.32, high=0.4, deep=0.32)]
-    q += [at("crate", "jazz_kitchen_crate", A("e", 4.5, 0.18), title="Count the empties", lines="Nine for the dairy, three for whoever Sal knows.|One has a violet in it. Somebody couldn’t wait for a vase.", noise="jazz_kitchen_plate", wide=0.46, high=0.32, deep=0.36)]
+    q += [at("wear", "jazz_kitchen_wear", A("e", 3.75)), at("fire_bucket", "jazz_kitchen_fire_bucket", A("e", 5.12, 0.16), title="Look in the fire bucket", lines="The bucket is full of sand.|There is a cork in the sand.", noise="page", wide=0.32, high=0.4, deep=0.32)]
+    q += [at("crate", "jazz_kitchen_crate", A("e", 4.5, 0.18), title="Look in the crate", lines="There are nine milk bottles and three green ones.", noise="jazz_kitchen_plate", wide=0.46, high=0.32, deep=0.36)]
     q += [words_("menu_%d" % year, A("e", 4.38 + i * 0.21, 0.012), 1.62, "menu_%d" % year, fixed=True) for i, year in enumerate((1928, 1934, 1943))]
     # North: cold things, and the lift to the cellar.
     q += [at("fridge", "jazz_kitchen_fridge", A("n", -15.4, 0.34), stock="fridge", style="enamel", title="refrigerator", doors="L 0 0.85 0.36 0.8 1.26"),
           at("icebox", "jazz_kitchen_icebox", A("n", -16.52, 0.26), stock="icebox", style="oak", title="icebox", doors="L -0.24 0.985 0.268 0.455 0.45;R 0.24 0.985 0.268 0.455 0.45;L -0.24 0.44 0.268 0.455 0.54;R 0.24 0.44 0.268 0.455 0.54"),
           at("radio", "jazz_kitchen_radio", (-16.76, -2.6, 8), 1.297), at("fan", "brass_fan", (-16.27, -2.58, -12), 1.297), at("chalkboard", "jazz_kitchen_chalkboard", A("n", -16.52), 2.38), at("lift", "jazz_kitchen_lift", A("n", -17.92, 0.15)),
-          at("mop", "mop_bucket", (-14.55, -2.4, 215)), at("irons", "jazz_kitchen_irons", A("e", -2.0), 1.75, title="Tap the pans", lines="Older than the club. Never once seen soap.|Hatch has been told about the pans.", noise="jazz_kitchen_iron", wide=1.0, high=0.45, deep=0.12, up=-0.42)]
+          at("mop", "mop_bucket", (-14.55, -2.4, 215)), at("irons", "jazz_kitchen_irons", A("e", -2.0), 1.75, title="Tap the pans", lines="The pan rings when you tap it.|The small pan has a higher note.", noise="jazz_kitchen_iron", wide=1.0, high=0.45, deep=0.12, up=-0.42)]
     # West: the bench, the sinks and the band's own table, under the windows.
     q += [at("bench", "jazz_kitchen_bench", A("w", -2.06, 0.25)), at("mill", "jazz_kitchen_mill", (WEST + 0.27, -1.72, 80), 0.9), at("grinder", "jazz_kitchen_grinder", (WEST + 0.2, -2.12, 90), 0.9, grinder=True), at("bread_box", "jazz_kitchen_bread_box", (WEST + 0.16, -2.57, 90), 0.9, stock="bread", style="bread", title="bread box", noise="cupboard_open", doors="D 0 0.11 0.129 0.42 0.19"),
           at("sink", "jazz_kitchen_sink", A("w", 0.45, 0.29)), at("dining", "jazz_kitchen_dining", (-19.36, 3.2, 0)), at("chair_north", "jazz_kitchen_chair", (-19.36, 2.22, 0)), at("chair_south", "jazz_kitchen_chair", (-19.36, 4.18, 180)), at("chair_east", "jazz_kitchen_chair", (-18.72, 3.2, -90))]
@@ -362,7 +362,7 @@ VIEWS = [
     {"name": "range", "at": [-16.0, 1.67, 0.1], "yaw": -72, "pitch": -24},
     {"name": "table", "at": [-15.6, 1.67, 0.1], "yaw": 90, "pitch": -26},
     {"name": "west", "at": [-16.4, 1.67, 3.6], "yaw": 72, "pitch": -12},
-    {"name": "pass", "at": [-17.2, 1.67, 3.5], "yaw": 184, "pitch": -10},
+    {"name": "pass", "at": [-17.2, 1.67, 2.6], "yaw": 184, "pitch": -4},
     {"name": "north", "at": [-16.9, 1.67, 1.9], "yaw": 14, "pitch": -5},
     {"name": "corner", "at": [-18.6, 1.67, -0.9], "yaw": 50, "pitch": -20},
     {"name": "counter", "at": [-15.4, 1.67, 1.5], "yaw": -90, "pitch": -14},
