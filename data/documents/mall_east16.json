@@ -1,0 +1,2070 @@
+{
+ "moby": {
+  "name": "Moby-Dick",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 150
+    },
+    {
+     "title": "Moby-Dick",
+     "center": true,
+     "points": 64
+    },
+    {
+     "line": true
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "Herman Melville, 1851",
+     "center": true
+    },
+    {
+     "gap": 90
+    },
+    {
+     "hand": "Property of no one in particular",
+     "color": "25356b",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "text": "Call me Ishmael. Some years ago—never mind how long precisely—having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world. It is a way I have of driving off the spleen and regulating the circulation."
+    },
+    {
+     "hand": "Same, but the escalator.",
+     "color": "25356b",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "text": "There now is your insular city of the Manhattoes, belted round by wharves as Indian isles by coral reefs—commerce surrounds it with her surf. Right and left, the streets take you waterward. [...] Look at the crowds of water-gazers there."
+    },
+    {
+     "hand": "What crowds?",
+     "color": "a83234",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "text": "But look! here come more crowds, pacing straight for the water, and seemingly bound for a dive. Strange! Nothing will content them but the extremest limit of the land; [...]"
+    },
+    {
+     "hand": "Whoever has the red pen: hello.  — Blue",
+     "color": "25356b",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "walden": {
+  "name": "Walden",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 150
+    },
+    {
+     "title": "Walden",
+     "center": true,
+     "points": 64
+    },
+    {
+     "line": true
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "Henry D. Thoreau, 1854",
+     "center": true
+    }
+   ],
+   [
+    {
+     "text": "I have a great deal of company in my house; especially in the morning, when nobody calls. [...] I am no more lonely than the loon in the pond that laughs so loud, or than Walden Pond itself. What company has that lonely lake, I pray?"
+    },
+    {
+     "hand": "Hello, Blue. Do you come here often?",
+     "color": "a83234",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "text": "I am no more lonely than the Mill Brook, or a weathercock, or the north star, or the south wind, or an April shower, or a January thaw, or the first spider in a new house."
+    },
+    {
+     "hand": "Every day. I have never seen anyone. Have you?",
+     "color": "25356b",
+     "points": 44
+    },
+    {
+     "hand": "Only the cat.",
+     "color": "a83234",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "gap": 420
+    },
+    {
+     "small": "MARGINALIA  Level 16",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "dickinson": {
+  "name": "Poems",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 150
+    },
+    {
+     "title": "Poems",
+     "center": true,
+     "points": 64
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "as printed after her death",
+     "center": true
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "Emily Dickinson, 1890",
+     "center": true
+    }
+   ],
+   [
+    {
+     "text": "I'm nobody! Who are you?\nAre you nobody, too?\nThen there's a pair of us — don't tell!\nThey'd banish us, you know."
+    },
+    {
+     "text": "How dreary to be somebody!\nHow public, like a frog\nTo tell your name the livelong day\nTo an admiring bog!"
+    },
+    {
+     "hand": "Then there's a pair of us, Red.",
+     "color": "25356b",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "text": "Hope is the thing with feathers\nThat perches in the soul,\nAnd sings the tune without the words,\nAnd never stops at all,"
+    },
+    {
+     "text": "And sweetest in the gale is heard;\nAnd sore must be the storm\nThat could abash the little bird\nThat kept so many warm."
+    },
+    {
+     "hand": "The pet shop has one of these. It bites.",
+     "color": "a83234",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "gap": 420
+    },
+    {
+     "small": "MARGINALIA  Level 16",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "whitman": {
+  "name": "Leaves of Grass",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 150
+    },
+    {
+     "title": "Leaves of Grass",
+     "center": true,
+     "points": 64
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "from \"Crossing Brooklyn Ferry\"",
+     "center": true
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "Walt Whitman",
+     "center": true
+    }
+   ],
+   [
+    {
+     "text": "Crowds of men and women attired in the usual costumes, how curious you are to me!"
+    },
+    {
+     "text": "And you that shall cross from shore to shore years hence are more to me, and more in my meditations, than you might suppose."
+    },
+    {
+     "hand": "He means us. He's looking right at us.",
+     "color": "a83234",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "text": "What is it then between us?\nWhat is the count of the scores or hundreds of years between us?"
+    },
+    {
+     "text": "Whatever it is, it avails not — distance avails not, and place avails not,\nI too lived, Brooklyn of ample hills was mine,\nI too walk'd the streets of Manhattan island, and bathed in the waters around it."
+    },
+    {
+     "hand": "Let's meet, Red. Tuesday, by the ladder?",
+     "color": "25356b",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "gap": 420
+    },
+    {
+     "small": "MARGINALIA  Level 16",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "machine": {
+  "name": "The Time Machine",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 150
+    },
+    {
+     "title": "The Time Machine",
+     "center": true,
+     "points": 64
+    },
+    {
+     "line": true
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "H. G. Wells, 1895",
+     "center": true
+    }
+   ],
+   [
+    {
+     "text": "I am afraid I cannot convey the peculiar sensations of time travelling. They are excessively unpleasant. There is a feeling exactly like that one has upon a switchback—of a helpless headlong motion! [...] As I put on pace, night followed day like the flapping of a black wing."
+    },
+    {
+     "hand": "I came on Tuesday.",
+     "color": "a83234",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "text": "Presently, as I went on, still gaining velocity, the palpitation of night and day merged into one continuous greyness; the sky took on a wonderful deepness of blue, a splendid luminous colour like that of early twilight..."
+    },
+    {
+     "hand": "So did I. All day. By the ladder.",
+     "color": "25356b",
+     "points": 44
+    },
+    {
+     "hand": "I was ON the ladder.",
+     "color": "a83234",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "gap": 420
+    },
+    {
+     "small": "MARGINALIA  Level 16",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "bartleby": {
+  "name": "Bartleby, the Scrivener",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 150
+    },
+    {
+     "title": "Bartleby, the Scrivener",
+     "center": true,
+     "points": 64
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "A Story of Wall-Street",
+     "center": true
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "Herman Melville, 1853",
+     "center": true
+    }
+   ],
+   [
+    {
+     "text": "In this very attitude did I sit when I called to him, rapidly stating what it was I wanted him to do—namely, to examine a small paper with me. Imagine my surprise, nay, my consternation, when without moving from his privacy, Bartleby in a singularly mild, firm voice, replied, \"I would prefer not to.\""
+    }
+   ],
+   [
+    {
+     "text": "I sat awhile in perfect silence, rallying my stunned faculties. [...] I repeated my request in the clearest tone I could assume. But in quite as clear a one came the previous reply, \"I would prefer not to.\""
+    },
+    {
+     "hand": "They'd have loved him upstairs on 30.",
+     "color": "25356b",
+     "points": 44
+    },
+    {
+     "hand": "I think he still works there.",
+     "color": "a83234",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "gap": 420
+    },
+    {
+     "small": "MARGINALIA  Level 16",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "wallpaper": {
+  "name": "The Yellow Wallpaper",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 150
+    },
+    {
+     "title": "The Yellow Wallpaper",
+     "center": true,
+     "points": 64
+    },
+    {
+     "line": true
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "Charlotte Perkins Gilman, 1892",
+     "center": true
+    }
+   ],
+   [
+    {
+     "text": "On a pattern like this, by daylight, there is a lack of sequence, a defiance of law, that is a constant irritant to a normal mind."
+    },
+    {
+     "text": "The color is hideous enough, and unreliable enough, and infuriating enough, but the pattern is torturing."
+    },
+    {
+     "hand": "See: carpet, bowling alley.",
+     "color": "a83234",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "text": "You think you have mastered it, but just as you get well under way in following, it turns a back somersault and there you are. It slaps you in the face, knocks you down, and tramples upon you. It is like a bad dream."
+    },
+    {
+     "hand": "Does the ladder ever move when you aren't on it?",
+     "color": "25356b",
+     "points": 44
+    },
+    {
+     "hand": "I thought that was you.",
+     "color": "a83234",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "gap": 420
+    },
+    {
+     "small": "MARGINALIA  Level 16",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "boat": {
+  "name": "Three Men in a Boat",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 150
+    },
+    {
+     "title": "Three Men in a Boat",
+     "center": true,
+     "points": 64
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "(To Say Nothing of the Dog)",
+     "center": true
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "Jerome K. Jerome, 1889",
+     "center": true
+    }
+   ],
+   [
+    {
+     "text": "I like work: it fascinates me. I can sit and look at it for hours. I love to keep it by me: the idea of getting rid of it nearly breaks my heart."
+    },
+    {
+     "text": "You cannot give me too much work; to accumulate work has almost become a passion with me: my study is so full of it now, that there is hardly an inch of room for any more."
+    },
+    {
+     "hand": "Ha!",
+     "color": "25356b",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "text": "And I am careful of my work, too. Why, some of the work that I have by me now has been in my possession for years and years, and there isn't a finger-mark on it. I take a great pride in my work; I take it down now and then and dust it."
+    },
+    {
+     "hand": "Ha!",
+     "color": "a83234",
+     "points": 44
+    },
+    {
+     "hand": "I heard that. Where ARE you?",
+     "color": "25356b",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "gap": 420
+    },
+    {
+     "small": "MARGINALIA  Level 16",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "alice": {
+  "name": "Alice's Adventures in Wonderland",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 150
+    },
+    {
+     "title": "Alice's Adventures in Wonderland",
+     "center": true,
+     "points": 64
+    },
+    {
+     "line": true
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "Lewis Carroll, 1865",
+     "center": true
+    }
+   ],
+   [
+    {
+     "text": "\"Would you tell me, please, which way I ought to go from here?\""
+    },
+    {
+     "text": "\"That depends a good deal on where you want to get to,\" said the Cat."
+    },
+    {
+     "text": "\"I don't much care where—\" said Alice."
+    },
+    {
+     "text": "\"Then it doesn't matter which way you go,\" said the Cat."
+    },
+    {
+     "hand": "I'm in the armchair, Blue. Left one.",
+     "color": "a83234",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "text": "\"—so long as I get somewhere,\" Alice added as an explanation."
+    },
+    {
+     "text": "\"Oh, you're sure to do that,\" said the Cat, \"if you only walk long enough.\""
+    },
+    {
+     "hand": "I'm in the right one.",
+     "color": "25356b",
+     "points": 44
+    },
+    {
+     "hand": "Oh.",
+     "color": "a83234",
+     "points": 44
+    },
+    {
+     "hand": "Well. It's nice, isn't it?",
+     "color": "25356b",
+     "points": 44
+    },
+    {
+     "hand": "Yes. Pass the lamp.",
+     "color": "a83234",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "gap": 420
+    },
+    {
+     "small": "MARGINALIA  Level 16",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "mole": {
+  "name": "The Mole Who Knew",
+  "style": "plain",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 150
+    },
+    {
+     "title": "The Mole Who Knew",
+     "center": true,
+     "points": 64
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Pictures by the same mole",
+     "center": true
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "A. Noone",
+     "center": true
+    }
+   ],
+   [
+    {
+     "text": "Mole knew where the spoons went.",
+     "points": 44
+    },
+    {
+     "gap": 30
+    },
+    {
+     "text": "Mole knew who lived behind the wall.",
+     "points": 44
+    },
+    {
+     "gap": 30
+    },
+    {
+     "text": "\"Shall I tell you?\" said Mole.",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "text": "\"No thank you,\" said Rabbit, who had been asked before.",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "text": "Mole knew what the elevator did at night.",
+     "points": 44
+    },
+    {
+     "gap": 30
+    },
+    {
+     "text": "Mole knew why there was one chair too many.",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "text": "\"Is it bad?\" asked Owl.",
+     "points": 44
+    },
+    {
+     "gap": 30
+    },
+    {
+     "text": "\"It is only odd,\" said Mole. \"But it is very odd.\"",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "text": "So Mole dug a hole, and told the hole.",
+     "points": 44
+    },
+    {
+     "gap": 30
+    },
+    {
+     "text": "And the hole said:",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "gap": 300
+    },
+    {
+     "text": "\"Yes. I know.\"",
+     "points": 60,
+     "center": true
+    }
+   ],
+   [
+    {
+     "text": "After that they were friends.",
+     "points": 44
+    },
+    {
+     "gap": 60
+    },
+    {
+     "small": "THE END. Good night. Keep your feet in."
+    }
+   ]
+  ],
+  "paper": "dfe6f4"
+ },
+ "where": {
+  "name": "Where Did Everybody Go?",
+  "style": "plain",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 150
+    },
+    {
+     "title": "Where Did Everybody Go?",
+     "center": true,
+     "points": 64
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "A lift-and-look book. Most flaps have been lifted.",
+     "center": true
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "I. Pelt",
+     "center": true
+    }
+   ],
+   [
+    {
+     "text": "The baker is not at the bakery.",
+     "points": 46
+    },
+    {
+     "text": "The bread is still warm.",
+     "points": 46
+    }
+   ],
+   [
+    {
+     "text": "The driver is not in the bus.",
+     "points": 46
+    },
+    {
+     "text": "The door goes hiss.",
+     "points": 46
+    }
+   ],
+   [
+    {
+     "text": "The teacher is not at the school.",
+     "points": 46
+    },
+    {
+     "text": "The chalk is halfway through a word.",
+     "points": 46
+    }
+   ],
+   [
+    {
+     "text": "The word is",
+     "points": 46
+    },
+    {
+     "gap": 80
+    },
+    {
+     "text": "PLEA",
+     "points": 90,
+     "center": true
+    }
+   ],
+   [
+    {
+     "text": "Are they under the table?",
+     "points": 46
+    },
+    {
+     "text": "No.",
+     "points": 46
+    },
+    {
+     "gap": 30
+    },
+    {
+     "text": "Are they in the cupboard?",
+     "points": 46
+    },
+    {
+     "text": "No. That is where the cups go.",
+     "points": 46
+    }
+   ],
+   [
+    {
+     "text": "Are they behind you?",
+     "points": 46
+    },
+    {
+     "gap": 200
+    },
+    {
+     "text": "(It is all right to look.)",
+     "points": 40
+    }
+   ],
+   [
+    {
+     "text": "Somebody is still here.",
+     "points": 46
+    },
+    {
+     "text": "Somebody is holding a book.",
+     "points": 46
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "There you are!",
+     "points": 60
+    }
+   ]
+  ],
+  "paper": "f4dfcf",
+  "ink": "4a2246",
+  "accent": "a83c50"
+ },
+ "sheet": {
+  "name": "How to Fold a Fitted Sheet",
+  "style": "plain",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 150
+    },
+    {
+     "title": "How to Fold a Fitted Sheet",
+     "center": true,
+     "points": 64
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Volume IV: The Third Corner",
+     "center": true
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "M. Draft",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "Chapter 31"
+    },
+    {
+     "text": "By now you will have questions. The author asks that you hold them until Volume V."
+    },
+    {
+     "text": "Place your right hand inside the third corner. If you are already holding the third corner, you are holding the first corner, and should return to Volume II."
+    },
+    {
+     "small": "Fig. 88: The sheet, resting."
+    }
+   ],
+   [
+    {
+     "title": "Chapter 32"
+    },
+    {
+     "text": "Some folders report a feeling of being watched at this stage. This is normal. It is the fourth corner."
+    },
+    {
+     "text": "Roll the whole thing into a ball. Put the ball in a closet. Close the closet gently, and speak of it to no one."
+    },
+    {
+     "small": "This concludes the method."
+    }
+   ],
+   [
+    {
+     "gap": 420
+    },
+    {
+     "small": "MARGINALIA  Level 16",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "parking": {
+  "name": "The Duke of Parking",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 150
+    },
+    {
+     "title": "The Duke of Parking",
+     "center": true,
+     "points": 64
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "A Romance in Five Levels",
+     "center": true
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "O. Pell",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "Chapter One"
+    },
+    {
+     "text": "Lady Arabella had never been towed before."
+    },
+    {
+     "text": "\"This space,\" said a voice like good gravel, \"is reserved.\""
+    },
+    {
+     "text": "She turned. He stood between Levels B and C, his cape lit red, then green, then red by the ticket machine."
+    },
+    {
+     "text": "\"Reserved for whom?\" she breathed."
+    }
+   ],
+   [
+    {
+     "text": "\"Compact cars,\" said the Duke."
+    },
+    {
+     "text": "Their eyes met. Somewhere below, an alarm began, thought better of it, and stopped."
+    },
+    {
+     "text": "\"I can validate you,\" he said, more softly than any man had ever said anything about parking."
+    },
+    {
+     "text": "She had been waiting eleven minutes to hear it. The first ten were free."
+    }
+   ],
+   [
+    {
+     "title": "Chapter Nineteen"
+    },
+    {
+     "text": "\"I must go up,\" said Arabella. \"My ticket. It says I was never here.\""
+    },
+    {
+     "text": "\"Then stay,\" said the Duke. \"We are open all night. We have no choice. Nobody has ever found the switch.\""
+    }
+   ]
+  ]
+ },
+ "toast": {
+  "name": "Toast",
+  "style": "plain",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 150
+    },
+    {
+     "title": "Toast",
+     "center": true,
+     "points": 64
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The First Ten Thousand Years",
+     "center": true
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "I. Pelt",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "1. Bread"
+    },
+    {
+     "text": "Toast begins as bread. The reader who has no bread may skip to Chapter 9, \"Regret.\""
+    },
+    {
+     "text": "Cut the bread to the width of the slot. In earlier times there was no slot, and people simply stood near the fire, holding bread, and called this supper."
+    }
+   ],
+   [
+    {
+     "title": "2. Waiting"
+    },
+    {
+     "text": "Do not look at it. Toast is shy. It has been shown that a watched slice takes four minutes, and that an unwatched slice takes four minutes and is on fire."
+    },
+    {
+     "text": "Butter goes on the top. If you have buttered the bottom, turn the kitchen over."
+    }
+   ],
+   [
+    {
+     "gap": 420
+    },
+    {
+     "small": "MARGINALIA  Level 16",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "carpets": {
+  "name": "Know Your Carpets",
+  "style": "plain",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 150
+    },
+    {
+     "title": "Know Your Carpets",
+     "center": true,
+     "points": 64
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "A Pocket Field Guide",
+     "center": true
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "M. Draft",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "The Lobby Gray"
+    },
+    {
+     "text": "Common. Found wherever two chairs face the same way. Does not show dirt, but knows about it."
+    },
+    {
+     "gap": 20
+    },
+    {
+     "title": "The Arcade Nebula"
+    },
+    {
+     "text": "Nocturnal. Glows when threatened by ultraviolet. Do not follow the pattern with your eyes. It goes somewhere."
+    }
+   ],
+   [
+    {
+     "title": "The Hotel Corridor"
+    },
+    {
+     "text": "Migratory. Often seen again outside a door you have already passed."
+    },
+    {
+     "gap": 20
+    },
+    {
+     "title": "The Bare Patch"
+    },
+    {
+     "text": "Rare. A path worn between two places where nobody is known to walk. Three are recorded in this building."
+    },
+    {
+     "small": "Tick each one when seen."
+    }
+   ],
+   [
+    {
+     "gap": 420
+    },
+    {
+     "small": "MARGINALIA  Level 16",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "elevators": {
+  "name": "Elevators of the World",
+  "style": "plain",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 150
+    },
+    {
+     "title": "Elevators of the World",
+     "center": true,
+     "points": 64
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "A Companion for the Upright Traveler",
+     "center": true
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "A. Noone",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "Etiquette"
+    },
+    {
+     "text": "Face the doors. If the doors open behind you, you have been facing the wall, and everyone has been too polite to say."
+    },
+    {
+     "text": "Do not count the floors aloud. It upsets the floors."
+    },
+    {
+     "text": "If the elevator stops where nobody has pressed, wait a moment. Let whoever it is get on."
+    }
+   ],
+   [
+    {
+     "title": "Notable Rides"
+    },
+    {
+     "columns": [
+      [
+       "Lisbon",
+       "45 m, wrought iron"
+      ],
+      [
+       "Oslo",
+       "Smells of cloves"
+      ],
+      [
+       "New York",
+       "See overleaf"
+      ]
+     ]
+    },
+    {
+     "gap": 30
+    },
+    {
+     "small": "The next page has been removed, neatly, with a ruler."
+    },
+    {
+     "hand": "It was already gone when I bought it.",
+     "color": "a83234",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "gap": 420
+    },
+    {
+     "small": "MARGINALIA  Level 16",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "quiet": {
+  "name": "The Quiet Shopper",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 150
+    },
+    {
+     "title": "The Quiet Shopper",
+     "center": true,
+     "points": 64
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "An Inspector Lorne Mystery",
+     "center": true
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "O. Pell",
+     "center": true
+    }
+   ],
+   [
+    {
+     "text": "Inspector Lorne stood at the foot of the escalator and looked at the bag."
+    },
+    {
+     "text": "\"Nobody touched it?\""
+    },
+    {
+     "text": "\"Nobody was here to touch it, sir,\" said the guard. \"That's what's troubling us.\""
+    },
+    {
+     "text": "Four hundred shoppers at noon. By one minute past, not one. No screams, no crush at the doors. Only the music, and a bag from Hats."
+    }
+   ],
+   [
+    {
+     "text": "\"And in the bag?\""
+    },
+    {
+     "text": "\"Another bag, sir.\""
+    },
+    {
+     "text": "Lorne had been afraid of that."
+    },
+    {
+     "text": "He thought of the woman in gray on the camera tapes. She paid cash. She thanked the register. She was the only one who had looked up."
+    }
+   ],
+   [
+    {
+     "text": "\"I know who did it,\" said Lorne, in the food court, to the assembled chairs."
+    },
+    {
+     "text": "\"It was not the guard, who was asleep. It was not the woman in gray, who was merely early. It was the one person in this whole affair whom none of us thought to suspect, because we had been looking through their eyes since page one. The culprit is"
+    }
+   ],
+   [
+    {
+     "gap": 300
+    },
+    {
+     "text": "[The last page has been torn out.]",
+     "center": true
+    },
+    {
+     "gap": 50
+    },
+    {
+     "small": "A scrap still in the binding smells faintly of birdseed.",
+     "center": true
+    }
+   ],
+   [
+    {
+     "gap": 420
+    },
+    {
+     "small": "MARGINALIA  Level 16",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "quiet_end": {
+  "name": "torn page",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "small": "The Quiet Shopper    299"
+    },
+    {
+     "text": "... the reader!\""
+    },
+    {
+     "text": "The chairs were silent."
+    },
+    {
+     "text": "\"You came in alone,\" said Lorne, turning to face the page. \"You touched everything. You have been in every shop, and you never once asked where the people were. You only read on, to see how it came out.\""
+    },
+    {
+     "text": "He closed his notebook."
+    },
+    {
+     "text": "\"Well. This is how it comes out.\""
+    },
+    {
+     "text": "He held the elevator for you, all the same."
+    },
+    {
+     "text": "THE END",
+     "center": true
+    },
+    {
+     "hand": "Lined the perch with this. Sorry, whoever.",
+     "color": "25356b",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "errand": {
+  "name": "You Decide! The Errand",
+  "style": "plain",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "accent": "c8442c",
+  "pages": [
+   [
+    {
+     "gap": 120
+    },
+    {
+     "title": "YOU DECIDE!",
+     "center": true,
+     "points": 90
+    },
+    {
+     "text": "No. 9",
+     "center": true
+    },
+    {
+     "title": "THE ERRAND",
+     "center": true,
+     "points": 70
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "Twelve pages. Five endings. One list.",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "How to play"
+    },
+    {
+     "text": "Read the left page. Choose on the right. Press the number of what you decide."
+    },
+    {
+     "text": "There are no wrong choices, only short ones."
+    },
+    {
+     "text": "No peeking. (Everybody peeks.)"
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "1.  Begin.",
+     "go": 1
+    }
+   ],
+   [
+    {
+     "small": "1"
+    },
+    {
+     "title": "The Errand"
+    },
+    {
+     "text": "You have a list. It has one thing on it. You can't read your own writing.",
+     "points": 38
+    },
+    {
+     "text": "It might say MILK.",
+     "points": 38
+    }
+   ],
+   [
+    {
+     "gap": 260
+    },
+    {
+     "text": "1.  Go out for milk.",
+     "go": 2,
+     "points": 40
+    },
+    {
+     "text": "2.  Turn the list over.",
+     "go": 3,
+     "points": 40
+    }
+   ],
+   [
+    {
+     "small": "2"
+    },
+    {
+     "title": "The Street"
+    },
+    {
+     "text": "The street is empty, which makes parking easy. You do not have a car. The lights change for you anyway.",
+     "points": 38
+    },
+    {
+     "text": "The shop is ahead. A bus is waiting with its door open.",
+     "points": 38
+    }
+   ],
+   [
+    {
+     "gap": 260
+    },
+    {
+     "text": "1.  Go into the shop.",
+     "go": 4,
+     "points": 40
+    },
+    {
+     "text": "2.  Get on the bus.",
+     "go": 5,
+     "points": 40
+    }
+   ],
+   [
+    {
+     "small": "3"
+    },
+    {
+     "title": "The Other Side"
+    },
+    {
+     "text": "On the back of the list, in handwriting that is not yours: DON'T GO TO THE SHOP.",
+     "points": 38
+    },
+    {
+     "text": "Below that, in yours: OK.",
+     "points": 38
+    }
+   ],
+   [
+    {
+     "gap": 260
+    },
+    {
+     "text": "1.  Go out anyway.",
+     "go": 2,
+     "points": 40
+    },
+    {
+     "text": "2.  Stay in and have toast.",
+     "go": 6,
+     "points": 40
+    }
+   ],
+   [
+    {
+     "small": "4"
+    },
+    {
+     "title": "The Shop"
+    },
+    {
+     "text": "Every shelf holds one carton of milk. Every carton says BEST BEFORE YOU GOT HERE.",
+     "points": 38
+    },
+    {
+     "text": "The register opens by itself and waits.",
+     "points": 38
+    }
+   ],
+   [
+    {
+     "gap": 260
+    },
+    {
+     "text": "1.  Pay.",
+     "go": 7,
+     "points": 40
+    },
+    {
+     "text": "2.  Put it back and say sorry.",
+     "go": 8,
+     "points": 40
+    }
+   ],
+   [
+    {
+     "small": "5"
+    },
+    {
+     "title": "The Bus"
+    },
+    {
+     "text": "There is no driver. It is a smooth ride. The next stop is announced in your mother's voice, and it is your name.",
+     "points": 38
+    }
+   ],
+   [
+    {
+     "gap": 260
+    },
+    {
+     "text": "1.  Get off.",
+     "go": 9,
+     "points": 40
+    },
+    {
+     "text": "2.  Stay on until the end.",
+     "go": 10,
+     "points": 40
+    }
+   ],
+   [
+    {
+     "small": "6"
+    },
+    {
+     "title": "Toast"
+    },
+    {
+     "text": "You make toast. It is good toast. Outside, something the size of a bus goes slowly by, looking for you.",
+     "points": 38
+    },
+    {
+     "text": "YOU WIN. Score: 6 out of 10. The milk is still out there.",
+     "points": 38
+    }
+   ],
+   [
+    {
+     "gap": 260
+    },
+    {
+     "text": "1.  Begin again.",
+     "go": 1,
+     "points": 40
+    }
+   ],
+   [
+    {
+     "small": "7"
+    },
+    {
+     "title": "Exact Change"
+    },
+    {
+     "text": "It wants two dollars and one secret. You have the two dollars.",
+     "points": 38
+    }
+   ],
+   [
+    {
+     "gap": 260
+    },
+    {
+     "text": "1.  Tell it a secret.",
+     "go": 11,
+     "points": 40
+    },
+    {
+     "text": "2.  Say you haven't any.",
+     "go": 8,
+     "points": 40
+    }
+   ],
+   [
+    {
+     "small": "8"
+    },
+    {
+     "title": "Sorry"
+    },
+    {
+     "text": "\"That's all right,\" says the shop. It really means it. You feel better than you have in years.",
+     "points": 38
+    },
+    {
+     "text": "YOU WIN. Score: 9 out of 10. You forgot the milk.",
+     "points": 38
+    }
+   ],
+   [
+    {
+     "gap": 260
+    },
+    {
+     "text": "1.  Begin again.",
+     "go": 1,
+     "points": 40
+    }
+   ],
+   [
+    {
+     "small": "9"
+    },
+    {
+     "title": "Your Stop"
+    },
+    {
+     "text": "You get off at your own front door. The bus lowers itself so that you can step down. On the mat there is a carton of milk.",
+     "points": 38
+    },
+    {
+     "text": "YOU WIN. Score: 10 out of 10. Do not ask.",
+     "points": 38
+    }
+   ],
+   [
+    {
+     "gap": 260
+    },
+    {
+     "text": "1.  Begin again.",
+     "go": 1,
+     "points": 40
+    }
+   ],
+   [
+    {
+     "small": "10"
+    },
+    {
+     "title": "The End of the Line"
+    },
+    {
+     "text": "The last stop is a bookshop. It is on the sixteenth floor. A person is standing in it, reading a book like this one.",
+     "points": 38
+    }
+   ],
+   [
+    {
+     "gap": 260
+    },
+    {
+     "text": "1.  Say hello.",
+     "go": 12,
+     "points": 40
+    },
+    {
+     "text": "2.  Close the book quietly.",
+     "go": 1,
+     "points": 40
+    }
+   ],
+   [
+    {
+     "small": "11"
+    },
+    {
+     "title": "The Secret"
+    },
+    {
+     "text": "You lean in and whisper it. The register thinks about it for a long time. Then it gives you change.",
+     "points": 38
+    },
+    {
+     "text": "YOU WIN. Score: 7 out of 10. It will tell the others.",
+     "points": 38
+    }
+   ],
+   [
+    {
+     "gap": 260
+    },
+    {
+     "text": "1.  Begin again.",
+     "go": 1,
+     "points": 40
+    }
+   ],
+   [
+    {
+     "small": "12"
+    },
+    {
+     "title": "Hello"
+    },
+    {
+     "text": "They look up. They look all around. They can't see you.",
+     "points": 38
+    },
+    {
+     "text": "But they do smile a little, and turn the page, and feel sure for a moment that somebody was there. THE END.",
+     "points": 38
+    }
+   ],
+   [
+    {
+     "gap": 260
+    },
+    {
+     "text": "1.  Begin again.",
+     "go": 1,
+     "points": 40
+    }
+   ]
+  ]
+ },
+ "margin_rules": {
+  "name": "house rules",
+  "size": [
+   0.3,
+   0.38
+  ],
+  "style": "menu",
+  "pages": [
+   [
+    {
+     "title": "House Rules"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Read as much as you like."
+    },
+    {
+     "text": "2. Put it back, or don't."
+    },
+    {
+     "text": "3. The ladder is for reaching, not for racing."
+    },
+    {
+     "text": "4. If you race it, ring the bell."
+    },
+    {
+     "text": "5. Writing in the margins is encouraged."
+    },
+    {
+     "text": "6. The cat is not for sale. The cat is not in."
+    }
+   ]
+  ]
+ },
+ "cat_note": {
+  "name": "card by the cat bed",
+  "size": [
+   0.13,
+   0.11
+  ],
+  "style": "note",
+  "pages": [
+   [
+    {
+     "hand": "FOLIO sleeps here.",
+     "points": 60
+    },
+    {
+     "hand": "She lost her tag. If you find one with a name on it, hang it on the collar.",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "repair_1": {
+  "name": "repair ticket",
+  "size": [
+   0.14,
+   0.19
+  ],
+  "style": "typed",
+  "pages": [
+   [
+    {
+     "title": "REPAIR TICKET"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Three movements in the tray. Each has lost some wheels."
+    },
+    {
+     "text": "Wheels on a train must touch: teeth to teeth, no gap, no squeeze. Big wheels go slow. Small ones hurry."
+    },
+    {
+     "text": "Count the holes, not the hours."
+    }
+   ]
+  ]
+ },
+ "clock_policy": {
+  "name": "shop policy",
+  "size": [
+   0.3,
+   0.36
+  ],
+  "style": "deco",
+  "pages": [
+   [
+    {
+     "title": "SECOND HAND"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "All clocks sold as seen."
+    },
+    {
+     "text": "All clocks set daily by the tall one in the middle."
+    },
+    {
+     "text": "We do not discuss the one on the north wall that goes the other way."
+    },
+    {
+     "text": "It is right twice a day. So are you."
+    }
+   ]
+  ]
+ },
+ "watch_card": {
+  "name": "card for the pocket watch",
+  "size": [
+   0.14,
+   0.1
+  ],
+  "style": "letter",
+  "pages": [
+   [
+    {
+     "title": "Pocket watch, c. 1912",
+     "points": 44
+    },
+    {
+     "text": "Keeps perfect time on Level 16. Elsewhere it does its best.",
+     "points": 38
+    },
+    {
+     "small": "Free to whoever mends all three movements."
+    }
+   ]
+  ]
+ },
+ "feeding": {
+  "name": "feeding rota",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "style": "plain",
+  "pages": [
+   [
+    {
+     "title": "Feeding Rota"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Fish",
+       "A pinch, when asked"
+      ],
+      [
+       "Hamster",
+       "He sees to himself"
+      ],
+      [
+       "Bowls 1 to 3",
+       "Fill, then look away"
+      ],
+      [
+       "Parrot",
+       "Do not teach him"
+      ],
+      [
+       "Kennel 6",
+       "Leave it by the flap"
+      ]
+     ]
+    },
+    {
+     "gap": 30
+    },
+    {
+     "hand": "Who is in Kennel 6?   Jo"
+    },
+    {
+     "hand": "We only have five.   D."
+    }
+   ]
+  ],
+  "accent": "1f8a86"
+ },
+ "pet_receipt": {
+  "name": "complaint",
+  "size": [
+   0.14,
+   0.2
+  ],
+  "style": "typed",
+  "pages": [
+   [
+    {
+     "title": "COMPLAINT",
+     "points": 44
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Bought one (1) hamster on the 4th."
+    },
+    {
+     "text": "Cage was empty when I got home. Wheel turns all night."
+    },
+    {
+     "text": "Do NOT want a refund. He is very good company. Can he have a friend?"
+    }
+   ]
+  ]
+ },
+ "mall_grooming": {
+  "name": "wash and brush card",
+  "size": [
+   0.28,
+   0.2
+  ],
+  "style": "plain",
+  "pages": [
+   [
+    {
+     "title": "Wash & Brush"
+    },
+    {
+     "columns": [
+      [
+       "Small",
+       "$8"
+      ],
+      [
+       "Medium",
+       "$12"
+      ],
+      [
+       "Large",
+       "$20"
+      ],
+      [
+       "Unseen",
+       "By feel"
+      ]
+     ]
+    },
+    {
+     "small": "Tip: brush the way it grows."
+    }
+   ]
+  ],
+  "accent": "1f8a86"
+ },
+ "adoption": {
+  "name": "adoption certificate",
+  "size": [
+   0.28,
+   0.2
+  ],
+  "style": "letter",
+  "pages": [
+   [
+    {
+     "title": "Certificate of Adoption",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "This certifies that somebody now belongs to somebody.",
+     "center": true
+    },
+    {
+     "small": "Handle the carrier gently. Speak to it. Give it a name before the weekend.",
+     "center": true
+    }
+   ]
+  ]
+ }
+}

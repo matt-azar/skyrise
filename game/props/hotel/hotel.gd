@@ -21,6 +21,7 @@ var memory: Dictionary = {}
 var is_restored := false
 
 var _rooms: Array = []
+var _grounds := PackedFloat32Array() ## The height of each room's floor. Many props ask every moment.
 
 
 static func data() -> Dictionary:
@@ -41,6 +42,8 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	add_to_group(FloorManager.PERSIST)
 	_rooms = Building.read_json("res://data/floors/hotel.json").rooms
+	for candidate: Dictionary in _rooms:
+		_grounds.append(Building.lift("hotel", candidate.get("storey", 0)))
 	_add_locks()
 	FloorManager.when_complete(_start)
 
@@ -81,9 +84,10 @@ func place_of(point: Vector3) -> String:
 	var local := (get_parent() as Node3D).to_local(point)
 	var found := ""
 	var highest := -INF
-	for candidate: Dictionary in _rooms:
+	for i: int in _rooms.size():
+		var candidate: Dictionary = _rooms[i]
 		var rect: Array = candidate.rect
-		var ground := Building.lift("hotel", candidate.get("storey", 0))
+		var ground := _grounds[i]
 		if local.x >= rect[0] and local.x <= rect[2] and local.z >= rect[1] and local.z <= rect[3] \
 				and ground < local.y + 0.5 and ground > highest:
 			highest = ground

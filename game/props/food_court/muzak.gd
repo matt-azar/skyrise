@@ -20,8 +20,9 @@ func _ready() -> void:
 		volume = (volume + 1) % 4
 		sound("click", Vector3(0, 0.1, 0.1), -8.0)
 		_show())
-	for at: Vector3 in [Vector3(-13, 3.4, 8), Vector3(13, 3.4, 8), Vector3(0, 3.4, 9), Vector3(-6, 3.4, -10), Vector3(12, 3.4, -10)]:
-		var speaker := loop("loop_muzak", Vector3.ZERO, -20.0, 20.0)
+	for at: Vector3 in [Vector3(-13, 3.4, 8), Vector3(13, 3.4, 8), Vector3(0, 3.4, 9), Vector3(-6, 3.4, -10), Vector3(12, 3.4, -10),
+			Vector3(0, 7.4, 3), Vector3(0, 11.4, 3), Vector3(0, 15.4, 3)]: # The last three are up in the mall.
+		var speaker := loop("loop_mall_pop", Vector3.ZERO, -20.0, 20.0)
 		speaker.set_meta(&"at", at)
 		_speakers.append(speaker)
 	_show()

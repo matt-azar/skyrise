@@ -77,6 +77,12 @@ def splat():
     return mix(0.35, (0, decay(band(noise(0.2), 150, 1200), 0.09), 1), (0.01, decay(sine(slide(240, 90, 0.15), 0.15), 0.1), 0.6))
 
 
+def loop_escalator():
+    t = times(4)
+    x = band(noise(4), 60, 420) * 0.8 + sine(98, 4) * 0.12 + sine(147, 4) * 0.06
+    return seamless(x * (0.8 + 0.2 * np.sin(2 * np.pi * 1.5 * t)), 0.4)
+
+
 def breaker():
     return mix(0.4, (0, decay(band(noise(0.06), 400, 3500), 0.03), 1), (0.015, ring(320, METAL, 0.3), 0.5))
 

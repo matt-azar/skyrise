@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dhwre5sxicy6d"]
+
+[ext_resource type="PackedScene" path="res://floors/radio/floor.tscn" id="1_asgul"]
+[ext_resource type="LightmapGIData" uid="uid://ikee5aqh2f1e" path="res://floors/radio/light.lmbake" id="2_gb5bv"]
+
+[node name="Radio" type="Node3D" unique_id=605735694]
+metadata/bake_key = "c57f85ca824febf8ed46a16e0fbad5c5"
+
+[node name="Floor" parent="." unique_id=821273441 instance=ExtResource("1_asgul")]
+
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=1318687022]
+quality = 2
+light_data = ExtResource("2_gb5bv")

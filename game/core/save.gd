@@ -20,7 +20,8 @@ func path() -> String:
 
 
 func reset() -> void:
-	data = {"version": VERSION, "player": {}, "floors": {}, "stations": {}, "facts": {}}
+	data = {"version": VERSION, "player": {}, "floors": {}, "stations": {}, "facts": {},
+			"moved": Building.moved().map(func(move: Dictionary) -> String: return move.floor)}
 
 
 func section(id: String) -> Dictionary:
@@ -39,9 +40,34 @@ func read() -> bool:
 		push_warning("Save could not be read. Kept as %s.bad" % path())
 		DirAccess.rename_absolute(path(), path() + ".bad")
 		return false
+	data.erase("moved")
 	data.merge(json.data, true)
+	_follow_moves()
 	Facts.restore(section("facts"))
 	return true
+
+
+## Takes what was saved on a floor along when the floor has changed place.
+func _follow_moves() -> void:
+	var done: Array = data.get_or_add("moved", [])
+	for move: Dictionary in Building.moved():
+		if move.floor in done:
+			continue
+		done.append(move.floor)
+		var from := str(int(move.from))
+		var to := str(int(move.to))
+		var floors := section("floors")
+		if floors.has(from):
+			floors[to] = floors[from]
+			floors.erase(from)
+		var stations := section("stations")
+		for key: String in stations.keys():
+			if key.begins_with(from + "/"):
+				stations[to + key.trim_prefix(from)] = stations[key]
+				stations.erase(key)
+		var player := section("player")
+		if int(player.get("level", 0)) == int(move.from):
+			player["level"] = int(move.to)
 
 
 func write() -> bool:

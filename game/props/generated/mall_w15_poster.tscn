@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8c42dcd15a8e3cc6e8b2578e61d8fda1 as 6cd59f334f735316d6bf7ba7399f0d62
+
+[ext_resource type="Script" path="res://game/props/mall/west15/poster.gd" id="ext_1"]
+
+[node name="MallW15Poster" type="StaticBody3D" unique_id=1375179860]
+script = ExtResource("ext_1")

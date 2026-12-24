@@ -23,6 +23,8 @@ func _ready() -> void:
 	_camera.make_current()
 	var results: Array[Dictionary] = []
 	for route: Dictionary in Building.read_json("res://data/views.json").routes:
+		if Args.value("route") not in String(route.name):
+			continue
 		results.append(await _fly(route, screen))
 	var size := get_viewport().get_visible_rect().size
 	var report := {
@@ -50,8 +52,21 @@ func _fly(route: Dictionary, screen: RID) -> Dictionary:
 	# Fly it once first, so compiling shaders does not count.
 	await _pass(route, WARM_UP_SECONDS, screen)
 	var frames := await _pass(route, route.seconds, screen)
+	if Args.has("scripts"):
+		var watcher: Node = (load("res://game/dev/script_times.gd") as GDScript).new()
+		add_child(watcher)
+		watcher.watch(_game.floors.floor_root)
+		await _pass(route, route.seconds, screen)
+		print(route.name, "\n  ", "\n  ".join(watcher.report()))
+		watcher.queue_free()
 	var times: PackedFloat64Array = frames.times
 	var gpu: PackedFloat64Array = frames.gpu
+	# Where the longest frames were, and how much of each was scripts, to find their cause.
+	var order: Array = range(times.size())
+	order.sort_custom(func(a: int, b: int) -> bool: return times[a] > times[b])
+	var worst: Array[String] = []
+	for i: int in order.slice(0, 8):
+		worst.append("%.1f ms, %.1f in scripts, %.1f on the card, at %s" % [times[i], frames.scripts[i], gpu[i], frames.places[i]])
 	var total := 0.0
 	for time: float in times:
 		total += time
@@ -64,6 +79,7 @@ func _fly(route: Dictionary, screen: RID) -> Dictionary:
 		"median_ms": snappedf(times[times.size() / 2], 0.01),
 		"slowest_1_percent_ms": snappedf(times[int(times.size() * 0.99)], 0.01),
 		"slowest_ms": snappedf(times[-1], 0.01),
+		"slowest_at": worst,
 		"median_gpu_ms": snappedf(gpu[gpu.size() / 2], 0.01),
 		"draw_calls": RenderingServer.get_rendering_info(
 				RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
@@ -75,6 +91,8 @@ func _fly(route: Dictionary, screen: RID) -> Dictionary:
 func _pass(route: Dictionary, seconds: float, screen: RID) -> Dictionary:
 	var times := PackedFloat64Array()
 	var gpu := PackedFloat64Array()
+	var scripts := PackedFloat64Array()
+	var places := PackedStringArray()
 	var path: Array = route.path
 	var up := Building.elevation(int(route.level))
 	var start := Time.get_ticks_usec()
@@ -91,5 +109,8 @@ func _pass(route: Dictionary, seconds: float, screen: RID) -> Dictionary:
 		var now := Time.get_ticks_usec()
 		times.append((now - last) / 1000.0)
 		gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(screen))
+		scripts.append(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
+		places.append("%.1f s, [%.1f, %.1f, %.1f]" % [(last - start) / 1000000.0,
+				_camera.position.x, _camera.position.y - up, _camera.position.z])
 		last = now
-	return {"times": times, "gpu": gpu}
+	return {"times": times, "gpu": gpu, "scripts": scripts, "places": places}

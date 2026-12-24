@@ -1,0 +1,291 @@
+{
+ "train": {
+  "name": "timetable",
+  "style": "plain",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "accent": "1f5a7a",
+  "pages": [
+   [
+    {
+     "title": "Tumble & Hill Railway"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Tumble Halt",
+       "front line"
+      ],
+      [
+       "Hill End",
+       "behind the hill"
+      ],
+      [
+       "Middling",
+       "through the middle"
+      ]
+     ]
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "Stop at the station with the green lamp, engine beside it. Set the points before the right-hand curve."
+    },
+    {
+     "text": "The middle line bends sharply. Notch 3 is brisk. Notch 4 is an incident."
+    },
+    {
+     "small": "Six stops earns the whistle."
+    }
+   ]
+  ]
+ },
+ "derby": {
+  "name": "rules of the Derby",
+  "style": "menu",
+  "size": [
+   0.21,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "title": "Wind-Up Derby"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Wind your runner."
+    },
+    {
+     "text": "2. Every extra turn makes it faster."
+    },
+    {
+     "text": "3. Every extra turn may be the last."
+    },
+    {
+     "text": "4. Pull the lever. It winds the rest."
+    },
+    {
+     "small": "The snail has never won. The snail has never minded."
+    }
+   ]
+  ]
+ },
+ "marbles": {
+  "name": "marble run card",
+  "style": "plain",
+  "size": [
+   0.24,
+   0.16
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Long Way Down"
+    },
+    {
+     "text": "It's a round. Let one marble go. When the lamp turns green, let go another."
+    },
+    {
+     "small": "Record: four voices. Nobody singing."
+    }
+   ]
+  ]
+ },
+ "dollhouse": {
+  "name": "card on the model",
+  "style": "plaque",
+  "size": [
+   0.26,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "title": "This Mall"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Scale 1:32. Please do not tap on the roof."
+    },
+    {
+     "small": "The figure was not included. We have asked."
+    }
+   ]
+  ]
+ },
+ "plush": {
+  "name": "note by the plush",
+  "style": "note",
+  "size": [
+   0.15,
+   0.15
+  ],
+  "pages": [
+   [
+    {
+     "hand": "To whoever turns them all to face the door at night: please stop. It takes me an hour."
+    },
+    {
+     "hand": "- mornings"
+    }
+   ]
+  ]
+ },
+ "toys_note": {
+  "name": "closing list",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "Closing"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "[x] Sweep under the train"
+    },
+    {
+     "text": "[x] Unwind the teeth"
+    },
+    {
+     "text": "[x] Count the answer balls (5?)"
+    },
+    {
+     "text": "[x] Do not ask the balls about the count"
+    },
+    {
+     "text": "[x] Say good night to the shelf"
+    },
+    {
+     "text": "[  ] Lights"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Can't find the switch. They've always been on?"
+    }
+   ]
+  ]
+ },
+ "jar": {
+  "name": "contest rules",
+  "style": "plain",
+  "size": [
+   0.21,
+   0.25
+  ],
+  "accent": "b03a68",
+  "pages": [
+   [
+    {
+     "title": "How Many?"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Guess the gobstoppers. Guess as often as you like. The jar isn't going anywhere."
+    },
+    {
+     "text": "Winners get their picture taken, and may add one."
+    },
+    {
+     "small": "Hint: they were put in neatly, 14 layers deep, by someone with a great deal of time. Then one more went on top."
+    }
+   ]
+  ]
+ },
+ "half_pound": {
+  "name": "scale challenge",
+  "style": "menu",
+  "size": [
+   0.2,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Exact Half Pound"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Fill a bag to 8.0 ounces, on the nose, and win a ribbon."
+    },
+    {
+     "small": "Eating the difference is allowed. It is most of the sport."
+    }
+   ]
+  ]
+ },
+ "taffy": {
+  "name": "taffy instructions",
+  "style": "plain",
+  "size": [
+   0.2,
+   0.24
+  ],
+  "accent": "b03a68",
+  "pages": [
+   [
+    {
+     "title": "The Puller"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Start it. Wait. The needle climbs."
+    },
+    {
+     "text": "In the pink band the taffy is satin. Stop, and cut a piece."
+    },
+    {
+     "text": "Past it, the taffy gives up."
+    },
+    {
+     "small": "Do not name the taffy."
+    }
+   ]
+  ]
+ },
+ "candy_note": {
+  "name": "note under the counter",
+  "style": "note",
+  "size": [
+   0.15,
+   0.15
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Jar was 519 when I locked up."
+    },
+    {
+     "hand": "Jar was 519 when I opened."
+    },
+    {
+     "hand": "So who is in the pictures?"
+    }
+   ]
+  ]
+ }
+}

@@ -173,7 +173,8 @@ func _physics_process(delta: float) -> void:
 	_was = _now
 	_now = global_position
 	if is_on_floor():
-		var speed_now := Vector2(get_real_velocity().x, get_real_velocity().z).length()
+		var walked := get_real_velocity() - get_platform_velocity() # Not while carried.
+		var speed_now := Vector2(walked.x, walked.z).length()
 		var steps := floori(_bob / STEP_LENGTH)
 		_bob += speed_now * delta
 		if floori(_bob / STEP_LENGTH) > steps:

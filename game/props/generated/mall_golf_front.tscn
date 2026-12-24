@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 508976dc00c8d8c2f7554575768f5e15 as 6e32e851e2506b34f4f0b662e110e04e
+
+[ext_resource type="Script" path="res://game/props/mall/golf/front.gd" id="ext_1"]
+
+[node name="MallGolfFront" type="StaticBody3D" unique_id=2085621995]
+script = ExtResource("ext_1")
