@@ -1,4 +1,5 @@
 path,description,source,author,licence
+art/textures/mall_atrium/posters.webp,Drawn by tools/mall/atrium_art.py,Made for Skyrise,Skyrise,Own work
 art/blue_hour.tres,Sky and lighting settings,Made for Skyrise,Skyrise,Own work
 art/films/haunted_house.jpg,Stills from The Haunted House (1908),https://archive.org/details/NawiedzonyDom1908ReSegundoDeChomon,Segundo de Chomón,"Public domain in the US (published 1908, before 1931)"
 art/films/haunted_house.ogv,"The Haunted House (1908), silent, converted by tools/theater/films.py",https://archive.org/details/NawiedzonyDom1908ReSegundoDeChomon,Segundo de Chomón,"Public domain in the US (published 1908, before 1931)"
