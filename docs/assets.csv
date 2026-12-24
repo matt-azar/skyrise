@@ -3506,3 +3506,6 @@ art/sounds/loop_haunted_table_breath.ogg,Made by tools/audio/haunted_table.py,Ma
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
 art/textures/jazz_carpet/color.jpg,"The club's carpet, drawn by tools/jazz_club/carpet.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_hall/,"The hall's wallpaper, small prints and the shadows of nobody, drawn by tools/jazz_club/hall.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*jazz_hall_*.ogg,"Sounds of the jazz club's hall, and the dancing lesson's rhythm section, made by tools/audio/jazz_hall.py",Made for Skyrise,Skyrise,Own work
+art/voices/jazz_hall/,"The jazz club's table telephones, our own lines, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
