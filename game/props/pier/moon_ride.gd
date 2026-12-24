@@ -149,7 +149,7 @@ func _board() -> void:
 
 
 func _get_off() -> void:
-	if not is_inside_tree(): # The floor is being taken away.
+	if not _voice.is_inside_tree(): # The floor is being taken away.
 		return
 	var share := (clock - _left_at) / maxf(_home_at - _left_at, 0.01)
 	if share > 0.6: # Most of the way to the moon counts.

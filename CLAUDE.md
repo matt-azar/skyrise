@@ -179,6 +179,12 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `tools/audio/radio.py` makes the sounds and `radio_music.py` the albums. Real records must be out of copyright, with a line in `docs/assets.csv`.
 - Posters and stickers are `radio_print`, drawn by `tools/floors/radio/prints.py`.
 
+## Amusement park
+
+- Levels 35 to 38, floor `amusement_park`, "Cloud Pier". Read `docs/amusement_park.md` before changing it: it is run down, but every ride works.
+- `python3 tools/floors/amusement_park.py` puts the floor together from `tools/floors/pier_<area>.py`, one file for each area. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views.
+- Scripts are in `game/props/pier/`. Rides and games go through `Pier`: `Pier.punch(self, "wheel")` marks the ride card and `Pier.pay(self, "water_race", 4)` gives prize tickets. A ride's seat is a `PierSeat`, which can be left at any moment.
+
 ## Checking
 
 - Run `scripts/test` after every change. It takes about 20 seconds and tests real walking, riding, saving and reachability of every room.

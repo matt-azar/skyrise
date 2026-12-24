@@ -422,7 +422,7 @@ VIEWS = [
     {"name": "station", "level": 35, "at": [-10.0, 1.67, -6.2], "yaw": 200, "pitch": 6},
     {"name": "platform", "level": 35, "at": [-11.1, 2.2, 1.3], "yaw": 150, "pitch": -4},
     {"name": "under", "level": 35, "at": [-13.2, 1.67, -11.2], "yaw": 150, "pitch": 14},
-    {"name": "gallery", "level": 37, "at": [-9.6, 1.67, 9.5], "yaw": 60, "pitch": -6},
+    {"name": "gallery", "level": 37, "at": [-7.0, 1.67, 9.5], "yaw": 60, "pitch": -6},
     {"name": "top", "level": 38, "at": [-9.8, 1.67, 3.0], "yaw": 50, "pitch": -12},
     {"name": "ride", "level": 35, "at": [-11.6, 1.67, 7.7], "yaw": 180, "pitch": 0, "station": "Generated/Props/CoasterRide/FrontSeat", "use": True},
 ]

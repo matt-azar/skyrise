@@ -190,10 +190,11 @@ func test_alley_keys() -> void:
 func test_race() -> void:
 	var race := await _sit("RollingRace", "Station3") as PierRollingRace
 	var before := pier().tickets()
-	_run(race, 3.0)
-	equal(race.phase, PierRollingRace.Phase.RACE, "phase after the bell")
+	_run(race, 1.0)
 	Input.action_press(&"fire")
 	await settle()
+	_run(race, 2.0)
+	equal(race.phase, PierRollingRace.Phase.RACE, "phase after the bell")
 	_run(race, 46.0, func() -> void:
 		var aim := race.aim_for(2)
 		race.lanes[2].yaw = aim.x

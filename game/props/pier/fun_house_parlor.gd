@@ -73,10 +73,6 @@ func build() -> void:
 func woke() -> void:
 	if playing:
 		_music.playing = awake
-	if awake: # TEMP
-		_open_small(true) # TEMP
-		_small_left = 999.0 # TEMP
-		playing = true # TEMP
 	if not awake:
 		_open_small(false)
 		if guide() != null:

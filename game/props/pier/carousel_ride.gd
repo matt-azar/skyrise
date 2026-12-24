@@ -73,7 +73,6 @@ func _ready() -> void:
 	clock.autostart = true
 	clock.timeout.connect(_behind_back)
 	add_child(clock)
-	if Args.has("shots"): _count() #TEMP
 
 
 func capture() -> Variant:
@@ -492,12 +491,3 @@ func _behind_back() -> void:
 	var crank := THROW * cos(angle * 4.0 + int(ANIMALS[GRAY][1]) * 2.4 + PI)
 	_gray_lift = ([-THROW, 0.0, THROW] as Array[float]).pick_random() - crank
 	_pose(0.0)
-
-
-func _count() -> void: #TEMP
-	await get_tree().create_timer(8.0).timeout #TEMP
-	var all: Array[Node3D] = [self, get_parent().get_node(^"CarouselOrgan") as Node3D, get_parent().get_node(^"CarouselAirships") as Node3D] #TEMP
-	for show_it: bool in [true, false, true]: #TEMP
-		for one: Node3D in all: one.visible = show_it #TEMP
-		for i: int in 3: await RenderingServer.frame_post_draw #TEMP
-		print("shot stats ", show_it, " ", get_viewport().get_camera_3d().global_position, " ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)) #TEMP

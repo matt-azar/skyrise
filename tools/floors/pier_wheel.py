@@ -516,10 +516,7 @@ def place():
 
 VIEWS = [
     {"name": "gate", "level": 35, "at": [12.2, 1.67, 7.6], "yaw": -72, "pitch": 8},
-    {"name": "side", "level": 37, "at": [13.9, 1.67, 12.4], "yaw": -40, "pitch": -6},
-    {"name": "under", "level": 35, "at": [14.4, 1.67, 11.5], "yaw": -40, "pitch": 32},
     {"name": "board", "level": 35, "at": [13.9, 1.67, 6.2], "yaw": -90, "pitch": 0},
-    {"name": "deck", "level": 38, "at": [12.6, 1.67, 3.2], "yaw": -115, "pitch": 0},
     {"name": "ride", "level": 35, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/WheelRide/Seat", "use": True},
     {"name": "lighthouse", "level": 38, "at": [13.6, 1.67, -5.3], "yaw": 14, "pitch": 6},
     {"name": "slide_mid", "level": 37, "at": [9.0, 1.67, -7.2], "yaw": -40, "pitch": -4},

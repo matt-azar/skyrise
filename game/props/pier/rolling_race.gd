@@ -108,7 +108,7 @@ func _line_up() -> void:
 	_rung = -1
 	for lane: Lane in lanes:
 		lane.place = 0
-		lane.skill = randf_range(0.5, 0.86)
+		lane.skill = randf_range(0.4, 0.72)
 		lane.wobble = randf() * TAU
 	desk.say_hint(HINT + "     The bell starts the race")
 
