@@ -3,20 +3,19 @@
 importer="2d_array_texture"
 type="CompressedTexture2DArray"
 uid="uid://de5fqe4lkvnis"
-path.bptc="res://.godot/imported/light.exr-1af20e6b7e8c5c18bcdb3e04baff4b58.bptc.ctexarray"
+path="res://.godot/imported/light.exr-1af20e6b7e8c5c18bcdb3e04baff4b58.ctexarray"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://floors/greenhouse/light.exr"
-dest_files=["res://.godot/imported/light.exr-1af20e6b7e8c5c18bcdb3e04baff4b58.bptc.ctexarray"]
+dest_files=["res://.godot/imported/light.exr-1af20e6b7e8c5c18bcdb3e04baff4b58.ctexarray"]
 
 [params]
 
-compress/mode=2
+compress/mode=3
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
