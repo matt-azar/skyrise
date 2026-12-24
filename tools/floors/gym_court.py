@@ -14,7 +14,7 @@ LINE_Z = 7.0 # The free throw line
 KEY = 1.83 # Half its width
 ARC = 6.2
 PAINT, LINE = 0.003, 0.0055 # Heights of paint and of the lines over it
-MAPLE_PAINT, WHITE_PAINT = "#e4572e r0.26", "#f4f0e4 r0.26"
+MAPLE_PAINT, WHITE_PAINT = "#dc4a22 r0.26", "#f4f0e4 r0.26"
 FELT, IRON, PAPER = "#1c2b4a r0.95", "#8d9296 r0.4 m0.8", "#f2efe4 r0.9"
 kinds = {}
 
@@ -93,7 +93,7 @@ for i in range(8):
     x = -2.1 + i * 0.6
     if abs(x - 2.6) < 0.4:
         continue
-    pads += [b(0.585, 1.85, 0.075, x, 0.12, 0.04, VINYL_ORANGE if i % 2 == 0 else "#f1ece0 r0.38", r=0.03)]
+    pads += [b(0.585, 1.85, 0.075, x, 0.12, 0.04, VINYL_ORANGE if i % 2 == 0 else "#1c2b4a r0.38", r=0.03)]
 pads += [hit(4.8, 1.95, 0.08, 0, 0.1, 0.04)]
 add("pads", pads, script="gym/court_soft")
 
@@ -162,10 +162,11 @@ add("lamps", lamps, script="gym/court_lamps")
 add("switches", [b(0.24, 0.27, 0.025, 0, 1.12, 0.0125, "chrome", r=0.01), b(0.225, 0.255, 0.003, 0, 1.128, 0.025, "#f1ece0 r0.4")], script="gym/court_switches")
 
 # Banners and numbers.
-for name, felt, trim in (("orange", "#f1ece0 r0.95", ORANGE), ("ink", FELT, "#f2b632 r0.8")):
+for name, felt, trim in (("orange", "#e4572e r0.95", "#f1ece0 r0.9"), ("ink", FELT, "#f2b632 r0.8")):
     cloth = [[-0.75, 0.3], [0, 0], [0.75, 0.3], [0.75, 2.4], [-0.75, 2.4]]
     q = [prism(cloth, 0.012, 0, 0, 0.012, felt), tube([[-0.84, 2.42, 0.015], [0.84, 2.42, 0.015]], 0.014, "chrome")]
-    q += [b(1.5, 0.07, 0.006, 0, 0.36, 0.019, trim), b(1.5, 0.035, 0.006, 0, 0.46, 0.019, trim if name == "ink" else INK), b(1.5, 0.07, 0.006, 0, 2.27, 0.019, trim)]
+    q += [tube([[x, 2.42, -0.07], [x, 2.42, 0.015]], 0.008, "chrome") for x in (-0.7, 0.7)]
+    q += [b(1.5, 0.07, 0.006, 0, 0.36, 0.019, trim), b(1.5, 0.035, 0.006, 0, 0.46, 0.019, trim), b(1.5, 0.07, 0.006, 0, 2.27, 0.019, trim)]
     add("banner_" + name, q, script="gym/court_banner")
 
 # Along the walls.
@@ -216,15 +217,15 @@ PROPS = up(1,
     P("court_mop", "gym_court_mop", -19.85, 9.4, 90), P("court_pump", "gym_court_pump", -17.35, 14.45, 180),
     P("court_play_board", "gym_court_play_board", -19.84, 11.4, 90, y=1.5), P("court_whistle", "gym_court_whistle", -19.85, 12.55, 90, y=1.6),
     P("court_feeder", "gym_court_feeder", CENTER, -14.2), P("court_cooler", "gym_court_cooler", -8.27, 1.95, -90),
-    P("court_champions", "gym_court_banner_orange", -8.06, -12.1, -90, y=4.75, top="CLUB CHAMPIONS", big="1975", below="BY ONE POINT"),
-    P("court_runners_up", "gym_court_banner_orange", -8.06, -10.3, -90, y=4.75, top="RUNNERS-UP", big="76 77", below="78 AND 79"),
-    P("court_number_seven", "gym_court_banner_ink", -8.06, -8.5, -90, y=4.75, top="RETIRED", big="7", below="D. MARROW"),
-    P("court_number", "gym_court_banner_ink", -8.06, -6.7, -90, y=4.75, top="RETIRED", big="64", below=""),
+    P("court_champions", "gym_court_banner_orange", -8.13, -12.1, -90, y=4.75, top="CLUB CHAMPIONS", big="1975", below="BY ONE POINT"),
+    P("court_runners_up", "gym_court_banner_orange", -8.13, -10.3, -90, y=4.75, top="RUNNERS-UP", big="76 77", below="78 AND 79"),
+    P("court_number_seven", "gym_court_banner_ink", -8.13, -8.5, -90, y=4.75, top="RETIRED", big="7", below="D. MARROW"),
+    P("court_number", "gym_court_banner_ink", -8.13, -6.7, -90, y=4.75, top="RETIRED", big="64", below=""),
     P("court_scorebook", "document", TABLE_X + 0.02, -0.72, -90, y=TABLE_Y + 0.004, text="gym_court/scorebook"),
     P("court_clipboard", "document", TABLE_X + 0.0, 0.74, -83, y=TABLE_Y + 0.004, text="gym_court/clipboard"),
     P("court_tooth", "gym_court_tooth", TABLE_X + 0.16, 0.44, -100, y=TABLE_Y), P("court_tooth_note", "document", TABLE_X - 0.13, 0.42, -96, y=TABLE_Y + 0.003, text="gym_court/tooth"),
     P("court_feeder_sign", "document", CENTER - 1.35, -14.76, 0, y=1.5, standing=True, fixed=True, text="gym_court/ball_boy"),
-    P("court_rules", "document", -8.065, 2.42, -90, y=1.6, standing=True, fixed=True, text="gym_court/rules"),
+    P("court_rules", "document", -8.075, 2.42, -90, y=1.6, standing=True, fixed=True, text="gym_court/rules"),
     P("court_abel", "document", -19.84, 10.15, 90, y=1.5, standing=True, text="gym_court/abel"),
 )
 STRIP = "#fff8ea r0.5 g1.5"
@@ -232,11 +233,11 @@ LIGHTS = up(1,
     Lt("court_west_strip", -19.1, -12, 3.74, (0.16, 2.6), 0.62, 6, mat=STRIP, rep=(1, 7, 0, 4)),
     Lt("court_north_strip", -15.6, -14.1, 3.74, (2.4, 0.16), 0.55, 5.5, mat=STRIP, rep=(2, 1, 4.9, 0)),
     Lt("court_south_strip", -15.6, 14.1, 3.74, (2.4, 0.16), 0.55, 5.5, mat=STRIP, rep=(2, 1, 4.9, 0)),
-    Lt("court_fill", CENTER, -8.4, 6.6, (0.1, 0.1), 0.75, 10, panel=False, rep=(1, 3, 0, 8.4)),
+    Lt("court_fill", CENTER, -8.4, 5.0, (0.1, 0.1), 0.6, 10, panel=False, rep=(1, 3, 0, 8.4)),
 )
 VIEWS = [
     {"name": "gym_court_" + n, "level": l, "at": [x, y, z], "yaw": yaw, "pitch": p}
     for n, l, x, z, yaw, p, y in (
         ("hoop", 19, CENTER, -6.6, 0, 14, 1.67), ("side", 19, -9.0, 4.0, 62, 2, 1.67), ("board", 19, -18.6, 5.6, -60, 14, 1.67), ("table", 19, -16.9, 2.2, 52, -18, 1.67),
-        ("things", 19, -16.6, 9.6, 90, -8, 1.67), ("console", 19, -19.2, 0.0, -90, -42, 1.35), ("over", 20, -19.0, 14.1, -28, -28, 1.67), ("feeder", 19, -12.0, -11.8, 28, -8, 1.5))
+        ("things", 19, -16.6, 9.6, 90, -8, 1.67), ("console", 19, -19.2, 0.0, -90, -42, 1.35), ("over", 20, -19.0, 14.1, -28, -28, 1.67), ("feeder", 19, -12.0, -11.8, 28, -8, 1.5), ("rim", 19, CENTER + 1.5, -9.4, 39, 28, 1.67), ("banners", 19, -16.5, -9.4, -90, 24, 1.67))
 ]

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://uv0ax2i7r0mk"
-path="res://.godot/imported/ball.jpg-64f49fbcf01f5c3f974546c98ad9b5a0.ctex"
+path.s3tc="res://.godot/imported/ball.jpg-64f49fbcf01f5c3f974546c98ad9b5a0.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/gym_court/ball.jpg"
-dest_files=["res://.godot/imported/ball.jpg-64f49fbcf01f5c3f974546c98ad9b5a0.ctex"]
+dest_files=["res://.godot/imported/ball.jpg-64f49fbcf01f5c3f974546c98ad9b5a0.s3tc.ctex"]
 
 [params]
 

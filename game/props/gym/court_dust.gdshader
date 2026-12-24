@@ -29,5 +29,5 @@ void fragment() {
 	ALBEDO = vec3(0.74, 0.7, 0.64);
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
-	ALPHA = dust * thick * edge.x * edge.y * 0.2;
+	ALPHA = dust * thick * edge.x * edge.y * 0.065;
 }

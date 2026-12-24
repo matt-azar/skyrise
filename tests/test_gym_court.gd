@@ -222,6 +222,22 @@ func test_gym_court_furniture() -> void:
 	check((Hands.of(game.player).item as GymHeldBall).air > 1.0, "the ball is still flat")
 
 
+## A ball taken home on the elevator is only a ball there.
+func test_gym_court_ball_leaves_the_floor() -> void:
+	var court := await _enter()
+	court.give(game.player)
+	await game.floors.load_floor(30)
+	await physics_frames(4)
+	Input.action_press(&"forward")
+	await physics_frames(20)
+	Input.action_release(&"forward")
+	await press(Hands.USE)
+	check(Hands.of(game.player).item != null, "the ball vanished")
+	Hands.of(game.player).put_down()
+	await physics_frames(10)
+	equal(game.floors.floor_root.find_children("Dropped*", "", true, false).size(), 1, "balls on the office floor")
+
+
 func test_gym_court_alone() -> void:
 	var court := await _enter()
 	court._visits = 30.0

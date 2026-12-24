@@ -32,6 +32,7 @@ func _ready() -> void:
 		ball.basis = Basis.from_euler(Vector3(i * 2.1, i * 1.3, 0.4))
 		add_child(ball)
 		_hopper.append(ball)
+	words("BALL BOY", 0.13, Vector3(0, 0.52, 0.315), Color("f1ece0"), "round")
 	_arm = pivot(Vector3(0, 1.12, 0.1))
 	cylinder(0.1, 0.02, Vector3(0, 0, 0.16), "#b9bdc2 r0.35 m1", _arm).rotation.x = PI / 2.0
 	_lever = pivot(Vector3(0.47, 0.98, 0.12))

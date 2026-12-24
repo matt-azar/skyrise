@@ -45,15 +45,27 @@ func _init(home: GymCourt, new_air := 1.0) -> void:
 func _enter_tree() -> void:
 	var loose := get_parent() as Hands.Dropped
 	if loose != null: # Put down: a real ball takes over.
-		_let_fall.call_deferred(loose)
+		if _find_court():
+			_let_fall.call_deferred(loose)
+		else:
+			_look.top_level = false
+			_look.transform = Transform3D(Basis.IDENTITY, Vector3.UP * GymShot.RADIUS)
 		return
-	_player = court.player if court.player != null else get_tree().get_first_node_in_group(&"player") as Player
+	_look.top_level = true
+	_player = get_tree().get_first_node_in_group(&"player") as Player
 
 
 func _exit_tree() -> void:
-	if _held >= 0.0:
+	if _held >= 0.0 and is_instance_valid(court):
 		court.meter.clear()
 	_held = -1.0
+
+
+## The court the ball belongs to. A ball taken along to another floor has none.
+func _find_court() -> bool:
+	if not is_instance_valid(court):
+		court = GymCourt.of(self)
+	return court != null
 
 
 func _let_fall(loose: Hands.Dropped) -> void:
@@ -74,7 +86,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _is_free() -> bool:
-	return get_parent() is Hands and _player != null and _player.station == null and not _player.frozen and not _dunking
+	return get_parent() is Hands and _find_court() and _player != null and _player.station == null and not _player.frozen and not _dunking
 
 
 static func _is_pressed() -> bool:
@@ -88,7 +100,8 @@ func _process(delta: float) -> void:
 	if not _is_free():
 		if _held >= 0.0:
 			_held = -1.0
-			court.meter.clear()
+			if is_instance_valid(court):
+				court.meter.clear()
 		if not _dunking:
 			_place(delta)
 		return
@@ -109,7 +122,7 @@ func _process(delta: float) -> void:
 func _place(delta: float) -> void:
 	var camera := _player.camera
 	var speed := Vector2(_player.velocity.x, _player.velocity.z).length()
-	var may_bounce := _held < 0.0 and _player.is_on_floor() and _player.seat == null and not _player.swimming and _player.station == null
+	var may_bounce := _held < 0.0 and is_instance_valid(court) and _player.is_on_floor() and _player.seat == null and not _player.swimming and _player.station == null
 	var near_top := absf(_beat - 0.5) > 0.36
 	if speed > 0.7 and may_bounce:
 		_walking = true

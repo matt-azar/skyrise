@@ -63,7 +63,7 @@ func _ready() -> void:
 		for i: int in 5:
 			_letters.append(words("HORSE"[i], 0.32, Vector3(x + (i - 2) * 0.34, 0.5, FACE - 0.02), Color("33425f"), "bold"))
 	words("PERIOD", 0.13, Vector3(0, 0.92, FACE - 0.02), Color("f1ece0"), "round")
-	_title = words("", 0.19, Vector3(0, 2.07, FACE - 0.02), Color("f2b632"), "round")
+	_title = words("", 0.24, Vector3(0, 2.07, FACE - 0.02), Color("f2b632"), "round")
 
 
 func show_state(home: int, visitor: int, period: int, clock: float, letters: Array[int], title: String) -> void:

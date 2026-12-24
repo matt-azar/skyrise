@@ -30,7 +30,7 @@ func _ready() -> void:
 	for i: int in 4:
 		var angle := _turn(i)
 		var way := Vector3(-sin(angle), 0, -cos(angle))
-		words(["OPEN", "FREE\nTHROWS", "ONE\nMINUTE", "HORSE"][i], 0.0125, Vector3(0.215, 0.004, 0.01) + way * 0.068, Color("1c2b4a"), "bold", _panel).rotation.x = -PI / 2.0
+		words(["OPEN", "FREE\nTHROWS", "ONE\nMINUTE", "HORSE"][i], 0.015, Vector3(0.215, 0.004, 0.01) + way * 0.068, Color("1c2b4a"), "bold", _panel).rotation.x = -PI / 2.0
 	var turn := handle("Pick a game", Vector3(0.1, 0.07, 0.1), Vector3(0.215, 0.03, 0.01), func(_player: Player) -> void:
 		var court := GymCourt.of(self)
 		if court != null:
@@ -59,7 +59,7 @@ func _button(prompt: String, label: String, x: float, z: float, color: String, r
 	var cap := cylinder(radius, 0.016, Vector3(x, 0.01, z), color, _panel)
 	cylinder(radius + 0.006, 0.006, Vector3(x, 0.003, z), "chrome", _panel)
 	if not label.is_empty():
-		words(label, 0.014, Vector3(x, 0.004, z - radius - 0.018), Color("1c2b4a"), "bold", _panel).rotation.x = -PI / 2.0
+		words(label, 0.019, Vector3(x, 0.004, z - radius - 0.018), Color("1c2b4a"), "bold", _panel).rotation.x = -PI / 2.0
 	var use := handle(prompt, Vector3(radius * 2.0 + 0.02, 0.05, radius * 2.0 + 0.02), Vector3(x, 0.02, z), func(_player: Player) -> void:
 		var court := GymCourt.of(self)
 		if court != null:
