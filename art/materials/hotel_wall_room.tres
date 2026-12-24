@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/hotel_wall_room/color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/hotel_wall_room/normal.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/hotel_wall_room/roughness.jpg" id="3"]
+
+[resource]
+resource_name = "hotel_wall_room"
+albedo_color = Color(1, 1, 1, 1)
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_scale = 1.0
+normal_texture = ExtResource("2")
+roughness_texture = ExtResource("3")
+roughness_texture_channel = 0
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 40.0
+uv1_world_triplanar = true

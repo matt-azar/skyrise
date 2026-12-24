@@ -1,0 +1,32 @@
+{
+  "mail_reply": {
+    "name": "reply",
+    "style": "typed",
+    "size": [0.16, 0.21],
+    "pages": [
+      [
+        { "title": "THE EVENHOLM", "center": true },
+        { "small": "Letters and parcels", "center": true },
+        { "line": true },
+        { "text": "Dear guest," },
+        { "text": "Thank you for your letter. We have read it with care and put it with the others." },
+        { "text": "No stamp is needed. Nothing sent from this building has had far to go." },
+        { "gap": 10 },
+        { "hand": "Do write again." }
+      ]
+    ]
+  },
+  "shoe_thanks": {
+    "name": "card",
+    "style": "note",
+    "paper": "efe8d6",
+    "size": [0.14, 0.1],
+    "pages": [
+      [
+        { "hand": "Thank you for the shoes.", "center": true },
+        { "hand": "I heard you walk up and down in them. You have a light step.", "center": true, "points": 44 },
+        { "hand": "2409", "center": true, "color": "7a2a22" }
+      ]
+    ]
+  }
+}

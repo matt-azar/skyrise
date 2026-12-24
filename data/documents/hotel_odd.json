@@ -1,0 +1,47 @@
+{
+  "card": {
+    "name": "registration card", "style": "typed", "size": [0.2, 0.15],
+    "pages": [[
+      { "title": "Sunup Motor Court" }, { "line": true },
+      { "hand": "You", "points": 66 },
+      { "columns": [["Arrived", "6:10 AM"], ["Leaving", "Noon"], ["Nights", "1  1  1  1  1"], ["Car", "One"]] }
+    ]]
+  },
+  "notice": {
+    "name": "notice", "style": "plain", "size": [0.2, 0.26],
+    "pages": [[
+      { "title": "Welcome, Friend", "center": true }, { "line": true },
+      { "text": "Checkout is at noon." },
+      { "text": "Ice is by the office. The office is past the last door." },
+      { "text": "The bed takes quarters. Quarters are in the dish." },
+      { "text": "Please don't wait up for the sun. It is up." },
+      { "gap": 8 },
+      { "small": "In case of fire, use the parking lot.", "center": true }
+    ]]
+  },
+  "book": {
+    "name": "book", "style": "letter", "size": [0.15, 0.21],
+    "pages": [[
+      { "gap": 40 }, { "title": "The Good Traveler", "center": true }, { "line": true },
+      { "small": "Placed in this drawer by the Society for Pleasant Journeys. Please leave it for whoever has the room next.", "center": true }
+    ], [
+      { "title": "On Setting Out" },
+      { "text": "Take less than you think. Leave the light on if it was on. Every road was somebody's idea of a short one." }
+    ], [
+      { "title": "On Stopping" },
+      { "text": "Stop while it is still morning, and it may stay so. Sit on the edge of the bed. Drink the coffee. Look at the car and wonder whose it is." }
+    ], [
+      { "title": "On Going Up" },
+      { "text": "If you came by elevator, go back by elevator. If you came by car, you will know." },
+      { "gap": 10 },
+      { "hand": "It was dusk when I came in." }
+    ]]
+  },
+  "postcard": {
+    "name": "postcard", "style": "note", "size": [0.15, 0.105], "paper": "efe6cc",
+    "pages": [[
+      { "hand": "Weather lovely. It has been morning since I got here. Two trucks so far.", "points": 58 },
+      { "hand": "Back before noon.   I.", "points": 58 }
+    ]]
+  }
+}

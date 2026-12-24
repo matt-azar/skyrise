@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/vintage_suitcase/vintage_suitcase.gltf" id="ext_1"]
+
+[node name="HotelHallCases" type="StaticBody3D" unique_id=1782219168]
+
+[node name="VintageSuitcase0" parent="." unique_id=1325348865 instance=ExtResource("ext_1")]

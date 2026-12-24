@@ -1,0 +1,10 @@
+{
+  "lines": {
+    "tube_1": { "voice": "bf_emma", "effect": "speaker", "text": "Two eggs for 2404, please. No hurry. The water is still warm." },
+    "tube_2": { "voice": "am_michael", "effect": "speaker", "text": "Is that the kitchen? Oh. I was hoping for someone else." },
+    "tube_3": { "voice": "bf_isabella", "effect": "speaker", "text": "Cake for 2401. They have not arrived yet. They will be hungry when they do." },
+    "tube_4": { "voice": "af_heart", "effect": "speaker", "text": "I can hear you cooking. It sounds nice." },
+    "tube_5": { "voice": "bm_george", "effect": "speaker", "text": "Soup for Mrs. Strand. She says you make it the way you used to." },
+    "tube_6": { "voice": "bm_lewis", "effect": "speaker", "text": "Is that the kitchen? This is the kitchen." }
+  }
+}

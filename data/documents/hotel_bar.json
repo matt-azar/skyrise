@@ -1,0 +1,91 @@
+{
+  "menu": {
+    "name": "drinks menu", "style": "deco", "size": [0.15, 0.24],
+    "pages": [[
+      { "title": "The Long Hour", "center": true, "points": 66 }, { "small": "House cocktails, in ounces", "center": true }, { "line": true },
+      { "text": "The Long Hour", "points": 32 }, { "small": "2 rye, 1 rosso vermouth, 2 dashes bitters. Stirred. Coupe, cherry." },
+      { "text": "Seven Bells", "points": 32 }, { "small": "2 gin, 1/2 dry vermouth. Stirred. Coupe, olive." },
+      { "text": "Wet Umbrella", "points": 32 }, { "small": "1 1/2 gin, 3/4 Violane, 3/4 lemon. Shaken. Coupe, twist." },
+      { "text": "Night Porter", "points": 32 }, { "small": "2 brandy, 1 Orangerie, 3/4 lemon. Shaken. Coupe, twist." },
+      { "text": "Paper Moth", "points": 32 }, { "small": "1 gin, 1 Verdane, 1 lime. Shaken. Coupe, cherry." }
+    ], [
+      { "title": "The Long Hour", "center": true, "points": 66 }, { "small": "House cocktails, continued", "center": true }, { "line": true },
+      { "text": "Second Elevator", "points": 32 }, { "small": "1 gin, 1 Tessera, 1 rosso. Stirred. Short glass, ice, orange." },
+      { "text": "Room Service", "points": 32 }, { "small": "2 rum, 1 lime, 3/4 syrup. Shaken. Coupe." },
+      { "text": "Brass Button", "points": 32 }, { "small": "2 rye, 3/4 lemon, 3/4 syrup. Shaken. Short glass, ice, cherry." },
+      { "text": "Twenty-Second Floor", "points": 32 }, { "small": "2 vodka, 3/4 lime, 1/2 syrup. Shaken. Tall glass, ice, 3 soda, mint." },
+      { "text": "Late Checkout", "points": 32 }, { "small": "1/2 brandy, 1/2 Orangerie, 4 brut. Flute, twist." }
+    ], [
+      { "title": "To mix it yourself", "center": true, "points": 58 }, { "line": true },
+      { "text": "The bar is open to guests when the barman is away. The barman is away.", "points": 34 }, { "gap": 10 },
+      { "small": "Pour into the mixing glass and add ice. Shake or stir. Strain into the right glass. Soda and brut go in last." }, { "gap": 24 },
+      { "hand": "2 of the bottle with no label, short glass, no ice.", "points": 42, "color": "e0b050" }, { "hand": "For them, always.", "points": 42, "color": "e0b050" }
+    ]]
+  },
+  "tab": {
+    "name": "tab book", "style": "letter", "size": [0.17, 0.25],
+    "pages": [[{ "title": "Your tab", "center": true }]]
+  },
+  "coaster_stool": {
+    "name": "coaster", "style": "letter", "size": [0.1, 0.1],
+    "pages": [[{ "gap": 90 }, { "hand": "Keep my seat warm.", "points": 92 }, { "gap": 20 }, { "hand": "I'm only two floors up.", "points": 70 }]]
+  },
+  "coaster_fire": {
+    "name": "coaster", "style": "letter", "size": [0.1, 0.1],
+    "pages": [[{ "gap": 60 }, { "hand": "Things that burn here:", "points": 70 }, { "hand": "logs\nletters\nnever the time", "points": 70 }]]
+  },
+  "coaster_booth": {
+    "name": "coaster", "style": "letter", "size": [0.1, 0.1],
+    "pages": [[{ "gap": 40 }, { "hand": "Noughts and crosses. I left you a turn.", "points": 58 }, { "gap": 16 }, { "columns": [["X", "O", "X"], ["O", "X", "O"], ["O", "X", "_"]], "points": 70 }]]
+  },
+  "coaster_elevator": {
+    "name": "coaster", "style": "letter", "size": [0.1, 0.1],
+    "pages": [[{ "gap": 70 }, { "hand": "She plays every night and nobody has seen her lose.", "points": 66 }, { "gap": 10 }, { "hand": "Room 2405.", "points": 66 }]]
+  },
+  "coaster_clock": {
+    "name": "coaster", "style": "letter", "size": [0.1, 0.1],
+    "pages": [[{ "gap": 80 }, { "hand": "The clock is right. It is waiting for you to sit down to dinner.", "points": 68 }]]
+  },
+  "coaster_window": {
+    "name": "coaster", "style": "letter", "size": [0.1, 0.1],
+    "pages": [[{ "gap": 70 }, { "hand": "Lit windows, north side:", "points": 66 }, { "hand": "Tues 41\nWed 41\nThurs 41", "points": 66 }]]
+  },
+  "dinner": {
+    "name": "dinner menu", "style": "letter", "size": [0.17, 0.25],
+    "pages": [[
+      { "title": "The Palm Court", "center": true, "points": 66 }, { "small": "Dinner, eight o'clock", "center": true }, { "line": true }, { "gap": 8 },
+      { "text": "Clear soup", "center": true }, { "small": "with a little of everything in it", "center": true }, { "gap": 8 },
+      { "text": "Roast beef", "center": true }, { "small": "cut the way you like it", "center": true }, { "gap": 8 },
+      { "text": "Lemon custard", "center": true }, { "small": "under burnt sugar", "center": true }, { "gap": 8 },
+      { "line": true }, { "small": "There is no choice of dishes. Guests have never minded.", "center": true },
+      { "small": "The kitchen asks that you not watch the door.", "center": true }
+    ]]
+  },
+  "reserved": {
+    "name": "place card", "style": "letter", "size": [0.09, 0.06],
+    "pages": [[{ "gap": 30 }, { "title": "Reserved", "center": true, "points": 120 }, { "hand": "8:00, for two", "center": true, "points": 80 }]]
+  },
+  "bill": {
+    "name": "bill", "style": "letter", "size": [0.13, 0.18],
+    "pages": [[
+      { "title": "The Palm Court", "center": true, "points": 60 }, { "small": "Table 4", "center": true }, { "line": true },
+      { "columns": [["Clear soup", "2"], ["Roast beef", "2"], ["Lemon custard", "2"], ["Conversation", "0"]] }, { "gap": 10 }, { "line": true },
+      { "stamp": "PAID" }, { "gap": 6 },
+      { "hand": "My treat. You were quiet tonight. Tomorrow, then.", "points": 50 }
+    ]]
+  },
+  "reservations": {
+    "name": "reservation book", "style": "letter", "size": [0.42, 0.27],
+    "pages": [[
+      { "title": "This evening", "points": 44 }, { "line": true },
+      { "columns": [["6:00", "Mr. and Mrs. Harrow", "2", "Room 2404"], ["6:30", "The Great Lomax", "1", "Needs a hat stand"], ["7:00", "Dr. M. Quill", "1", "Asleep. Hold the table"], ["7:30", "Mrs. E. Strand", "1", "Her table"], ["8:00", "You", "2", "Table 4"], ["8:00", "A small guest", "1", "Table 6. Cushions"]], "points": 27 }
+    ], [
+      { "title": "Tomorrow evening", "points": 44 }, { "line": true },
+      { "columns": [["6:00", "Mr. and Mrs. Harrow", "2", "Room 2404"], ["7:30", "Mrs. E. Strand", "1", "Her table"], ["8:00", "You", "2", "Table 4"]], "points": 27 },
+      { "gap": 20 }, { "hand": "They always say they won't be here tomorrow.", "points": 38 }
+    ], [
+      { "title": "Every evening after", "points": 44 }, { "line": true },
+      { "columns": [["8:00", "You", "2", "Table 4"]], "points": 27 }
+    ]]
+  }
+}
