@@ -5,8 +5,9 @@
   tools/assets/sizes.py --check    Only lists textures that should be smaller, and fails if any
 
 Standing 1.5 m from a wall at 1080p, a meter of it covers about 470 dots of the screen.
-So a surface gets at most 512 dots a meter. Bumps and roughness go to 256 where that hardly
-changes them, as on marble, but not on rough stone, which goes soft. Three kinds of texture can be judged without a person:
+So a surface gets at most 512 dots a meter, and a model, which may be small, 1024. Bumps
+and roughness get half that where it hardly changes them, as on marble, but not on rough
+stone, which would go soft. Three kinds of texture can be judged without a person:
 
   materials   Those laid out in meters (uv1_world_triplanar) say how large a tile is.
   models      Those in art/models show how much of the texture covers how much of the thing.
@@ -26,11 +27,15 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 COLOR = 512  # Dots a meter
-RELIEF = 256 # Only for bumps and roughness as smooth as SMOOTH
-SMOOTH = 4.0 # Change from halving, of 255
+HELD = 1024  # For models, which can be looked at from half a meter
+RELIEF = 256  # Only for bumps and roughness as smooth as SMOOTH
+SMOOTH = 4.0  # Change from halving, of 255
 SMALLEST = 128
 RELIEF_NAME = re.compile(r"normal|nor_gl|(^|_)(arm|rough|roughness|metal|metallic|metalness|ao|orm|occlusion)", re.I)
-KEEP: dict[str, str] = {}
+WEAVE = "Its weave turns to stripes when halved"
+KEEP: dict[str, str] = {f"art/textures/{name}.jpg": WEAVE for name in (
+	"freight_canvas/color", "freight_canvas/normal", "pent_velvet/color", "pent_velvet/normal",
+	"pent_velvet/arm")}
 
 Image.MAX_IMAGE_PIXELS = None
 
@@ -116,7 +121,7 @@ def needs_of_models() -> dict[str, float]:
 			continue # Its size isn't plain from its points.
 		for picture, meters in cover_of(ROOT / name).items():
 			path = str((ROOT / name).parent.joinpath(picture).resolve().relative_to(ROOT))
-			needs[path] = max(needs.get(path, 0.0), COLOR * meters)
+			needs[path] = max(needs.get(path, 0.0), HELD * meters)
 	return needs
 
 

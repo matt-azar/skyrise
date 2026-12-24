@@ -37,9 +37,10 @@ Look in `art/` first. A new material is a small `.tres` in `art/materials/`, cop
 
 ## Before committing
 
-1. Keep textures at 1K or less, and small props' textures at 512.
+1. Keep textures at 1K or less, and small props' textures at 512. Look in `docs/assets.csv` first: if another floor already has that texture, point your material at its copy.
 2. Let Godot import the new files by running any script here, such as `scripts/generate`.
 3. Run `tools/assets/compress.py FOLDER` on every folder with new pictures. Without it they take four to eight times the graphics memory.
+   Then run `tools/assets/sizes.py`, which limits what is sharper than anyone can see and keeps the files whole. If a fabric or fine pattern looks different afterwards, list it in `KEEP` there.
 4. Commit the `.import` files with the assets.
 5. Look at it in the game, not only in the file.
 

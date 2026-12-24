@@ -77,6 +77,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `tools/city/fetch.py` downloads building outlines and streets from NYC Open Data into `data/city/`. `scripts/city` turns them into `game/city/generated/blocks.scn`. Both are committed, so neither is needed to play.
 - The city is on render layer 2, and its sky light only reaches that layer.
 - Run `tools/assets/compress.py FOLDER` on new pictures. Godot imports them uncompressed, which takes four to eight times the memory.
+- Then run `tools/assets/sizes.py`, which limits textures sharper than anyone can see: 512 dots a meter on surfaces, 1024 on models. It keeps the files whole, and leaves signs and pictures alone. Before fetching a texture, look in `docs/assets.csv` for its source: if another floor has it, use that copy in your material.
 - `tools/assets/fetch.py` downloads the textures, models and sounds listed in `docs/assets.csv`.
 
 ## Code
