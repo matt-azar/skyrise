@@ -53,7 +53,7 @@ func _ready() -> void:
 		var car := pivot(Vector3((i - 1) * WIDTH / 3.0, LOW, 0.4))
 		rounded(Vector3(0.27, 0.3, 0.09), 0.02, Vector3.ZERO, "#b08a45 r0.3 m1", car)
 		box(Vector3(0.21, 0.22, 0.012), Vector3(0, 0, 0.042), "#" + QuizSet.COLORS[i].to_html(false) + " g1.6", car)
-		var letter := words(QuizSet.NAMES[i].left(1), 0.13, Vector3(0, 0, 0.052), QuizSet.NAVY, "bold", car)
+		var letter := words(QuizSet.NAMES[i].left(1), 0.2, Vector3(0, 0, 0.052), QuizSet.NAVY, "bold", car)
 		letter.render_priority = 1
 		_cars.append(car)
 	for side: float in [-1.0, 1.0]:

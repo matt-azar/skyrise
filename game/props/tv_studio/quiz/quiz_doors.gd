@@ -172,9 +172,12 @@ func _furnish(which: int) -> void:
 			for node: Node in chair.find_children("*", "MeshInstance3D", true, false):
 				var mesh := node as MeshInstance3D
 				for i: int in mesh.mesh.get_surface_count():
-					var cloth := mesh.mesh.surface_get_material(i).duplicate() as StandardMaterial3D
-					cloth.albedo_color = Color("#e8b030") * 1.6
-					mesh.set_surface_override_material(i, cloth)
+					var cloth := mesh.mesh.surface_get_material(i) as StandardMaterial3D
+					if cloth.resource_name.ends_with("pillow"): # New covers. The wood stays as it was.
+						cloth = cloth.duplicate()
+						cloth.albedo_texture = null
+						cloth.albedo_color = QuizSet.MUSTARD
+						mesh.set_surface_override_material(i, cloth)
 		"plant":
 			_pedestal(stage, 0.45)
 			var plant := (load("res://game/props/small_plant.tscn") as PackedScene).instantiate() as Node3D

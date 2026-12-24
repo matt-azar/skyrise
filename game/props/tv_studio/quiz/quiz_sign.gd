@@ -3,13 +3,14 @@ extends Prop
 
 @export var title := "TOP FLOOR"
 @export var line := ""
-@export var title_at := Vector3(0, 0.3, 0.03)
-@export var title_size := 0.16
-@export var line_at := Vector3(0, 0.16, 0.03)
-@export var line_size := 0.05
+@export var title_height := 0.24
+@export var title_size := 0.1
+@export var line_height := 0.115
+@export var line_size := 0.045
+@export var front := 0.045 # How far out the lettering stands.
 
 
 func _ready() -> void:
-	words(title, title_size, title_at, QuizSet.CREAM * 0.92, "deco")
+	words(title, title_size, Vector3(0, title_height, front), QuizSet.CREAM * 0.92, "deco")
 	if not line.is_empty():
-		words(line, line_size, line_at, Color("#e8a060"), "sign")
+		words(line, line_size, Vector3(0, line_height, front), Color("#e8a060"), "sign")

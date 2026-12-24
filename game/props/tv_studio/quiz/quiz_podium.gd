@@ -20,8 +20,8 @@ func _ready() -> void:
 	var tint := QuizSet.COLORS[place]
 	_name = words(QuizSet.NAMES[place], 0.1, Vector3(0, 0.86, 0.318), QuizSet.CREAM, "bold")
 	_score = words("L", 0.27, Vector3(0, 0.655, 0.318), tint, "bold")
-	_own = words("L", 0.07, Vector3(0.3, 1.112, -0.0), tint, "bold")
-	_own.rotation = Vector3(-0.9, PI, 0)
+	_own = words("L", 0.07, Vector3(0.3, 1.142, 0.014), tint, "bold")
+	_own.rotation = Vector3(-0.873, PI, 0)
 	var rim: Array[Vector3] = [Vector3(-0.5, 0.06, 0.3), Vector3(-0.5, 0.98, 0.3), Vector3(0.5, 0.98, 0.3), Vector3(0.5, 0.06, 0.3)]
 	QuizSet.bulbs(self, QuizSet.along(rim, 0.092), Color("#ffd9a0"), 0.034)
 	_dome = part(Shapes.sphere(Vector3(0.13, 0.11, 0.13), Blocks.material("#c03020 r0.25")), Vector3(0, 1.1, -0.1))
