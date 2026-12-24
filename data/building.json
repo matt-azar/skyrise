@@ -37,6 +37,7 @@
     { "level": 60, "label": "60", "name": "Moon Garden", "floor": "greenhouse", "storey": 2 },
     { "level": 72, "label": "72", "name": "Exit 72", "floor": "reststop" },
     { "level": 73, "label": "73", "name": "Halfway Motel", "floor": "reststop", "storey": 1 },
+    { "level": 74, "label": "74", "name": "Bureau of Pending Matters", "floor": "waiting" },
     { "level": 80, "label": "80", "name": "Penthouse", "floor": "penthouse" },
     { "level": 81, "label": "81", "name": "Penthouse, upstairs", "floor": "penthouse", "storey": 1 }
   ]

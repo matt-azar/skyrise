@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/waiting/lost.gd" id="ext_1"]
+
+[node name="WaitingLost" type="StaticBody3D" unique_id=526393289]
+script = ExtResource("ext_1")

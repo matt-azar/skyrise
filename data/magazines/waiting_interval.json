@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/magazine.schema.json", "id": "waiting_interval", "title": "Interval", "tagline": "The quarterly of the time between", "issue": "Spring 1973",
+  "paper": "#ece0c4", "ink": "#33291d", "accent": "#b2582a",
+  "cover": {"art": "clock", "lines": ["A lobby worth the trip", "Five to Nine: a history", "Your pauses, rated"]},
+  "pages": [
+    {"blocks": [{"kicker": "From the editor"}, {"title": "Hold, please"}, {"text": "This issue was meant to be out in the winter. We waited to see if it would improve. It did, a little, and then it was spring."}, {"text": "People ask what we do with the time between issues. We'd like to point out that you're holding it."}, {"by": "The editor, from the hall"}]},
+    {"blocks": [{"art": "elevator", "height": 430}, {"kicker": "Travel"}, {"title": "A lobby worth the trip"}, {"text": "Bring a book you've already read. Sit on the left, where the light is. Nobody will ask if you're being helped. By four o'clock you'll feel that you are."}, {"text": "Three pauses out of four."}]},
+    {"blocks": [{"kicker": "History"}, {"title": "Five to nine"}, {"text": "Before clocks, people waited for a thing to happen. After clocks, they waited for a number. Our correspondent believes the first kind was better, but it didn't have chairs."}, {"quote": "My grandmother waited for a ship. I wait for the kettle. I think she had more to look at."}]},
+    {"blocks": [{"art": "windows", "height": 420}, {"kicker": "Readers' pauses"}, {"list": ["Between the flash and the thunder. Four.", "Before he said \"fine.\" One and a half.", "Between the last box and the first night. Four, and a note from the judges.", "On hold with the gas company. Not rated. The judge hasn't come back."]}]},
+    {"blocks": [{"kicker": "Try it at home"}, {"title": "Do nothing, in six steps"}, {"list": ["1.  Sit.", "2.  Notice the first thing you were about to do.", "3.  Don't.", "4.  Notice the second thing. It's quieter.", "5.  Stay for that one.", "6.  There's no step six. This is it."]}]},
+    {"blocks": [{"kicker": "Next quarter"}, {"title": "Coming"}, {"text": "The long red light on Route 9. Queues of the North. A crossword with no clues, for when you have an afternoon."}, {"text": "Subscriptions take six to eight weeks to begin. Many readers tell us this is their favorite part."}, {"art": "lamp", "height": 380}]}
+  ]
+}

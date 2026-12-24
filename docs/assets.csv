@@ -821,6 +821,9 @@ art/theater_decor/cards_bat_whispers.jpg,"Lobby cards with stills from The Bat W
 art/theater_decor/strip.jpg,"Twelve frames of The Bat Whispers (1930) on a light table, made by tools/theater/decor.py",https://archive.org/details/THEBATWHISPERSstanard35mmVersion,Roland West,"Public domain in the US since January 1, 2026 (published 1930, before 1931)"
 art/theater_decor/papers.jpg,"Usher rules, programs and tickets",Made by tools/theater/decor.py,Skyrise,Own work
 art/theater_decor/clock.jpg,Clock face,Made by tools/theater/decor.py,Skyrise,Own work
+art/textures/waiting_*/,"Vinyl tile, ceiling tile, laminate, carpet and light diffuser of the Bureau, drawn by tools/waiting/textures.py",Made for Skyrise,Skyrise,Own work
+art/sounds/waiting_*.ogg,Sounds of the Bureau made by tools/audio/waiting.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_waiting_*.ogg,"Loops of the Bureau made by tools/audio/waiting.py, the hold music an original tune",Made for Skyrise,Skyrise,Own work
 art/mezzanine/globe.jpg,Globe map drawn from Natural Earth 1:110m land,https://www.naturalearthdata.com/,Natural Earth; drawn for Skyrise,Public domain
 art/mezzanine/,Slides made from views of the game itself by game/props/mezzanine/make_slides.gd and make_art.py,Made for Skyrise,Skyrise,Own work
 art/sounds/mezzanine/,Made in code; the jukebox tunes are public domain works,Made for Skyrise,Skyrise,Own work
