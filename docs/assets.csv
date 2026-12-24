@@ -1804,3 +1804,30 @@ art/fonts/serif_greek.ttf,"Six Greek letters from GFS Didot, renamed",https://fo
 art/fonts/serif_hebrew.ttf,Two Hebrew letters from Frank Ruhl Libre,https://fonts.google.com/specimen/Frank+Ruhl+Libre,Fontef,SIL OFL 1.1
 data/moby_dick/hyphens.json,"Where the novel's words may be parted, by the TeX patterns for American English (tools/moby/book.py)",https://github.com/hyphenation/tex-hyphen,Gerard D.C. Kuiken,"Copying permitted with this notice: Copyright (C) 1990, 2004, 2005 Gerard D.C. Kuiken"
 art/textures/moby_library/paper.jpg,Old paper (tools/assets/moby_library_paper.py),Made for Skyrise,Skyrise,Own work
+art/pictures/moby_library/angel.jpg,"""Jonah and the Whale"", Folio Probably from a Jami al-Tavarikh (Compendium of Chronicles)",https://www.metmuseum.org/art/collection/search/453683,Unknown,CC0
+art/pictures/moby_library/initial.jpg,Single Leaf from a Bible: Initial E[t factum est] with Jonah Swallowed by the Whale,https://clevelandart.org/art/1959.271,Unknown,CC0
+art/pictures/moby_library/storm.jpg,Landscape with a Ship and Jonah and the Whale,https://www.metmuseum.org/art/collection/search/349348,Lucas Gassel,CC0
+art/pictures/moby_library/zandvoort.jpg,"A beached pilot whale near Zandvoort on 21 November, 1594",https://www.metmuseum.org/art/collection/search/343569,Hendrick Goltzius,CC0
+art/pictures/moby_library/wijk.jpg,Beached Whale at Wijk aan Zee,https://www.metmuseum.org/art/collection/search/857626,Jan (Pietersz.) Saenredam,CC0
+art/pictures/moby_library/berkhey.jpg,"Sperm whale beached near Berkhey on 3 February, 1598",https://www.metmuseum.org/art/collection/search/349137,Jacob Matham,CC0
+art/pictures/moby_library/leviathan.jpg,"Behemoth and Leviathan, from Illustrations of the Book of Job",https://www.metmuseum.org/art/collection/search/383509,William Blake,CC0
+art/pictures/moby_library/greenland.jpg,"Greenland: above, indigenous fish including seals; centre, three different whales; below, whale fisher in their attire. Coloured engraving.",https://wellcomecollection.org/works/qxrs79nu,Unknown,Public domain
+art/pictures/moby_library/common.jpg,"A common whale, a dolphin and a porpoise. Coloured engraving by P Dixon, ca 1824.",https://wellcomecollection.org/works/adg22vre,"Dixon, P., active 1824.",Public domain
+art/pictures/moby_library/large.jpg,A narwhal and large sperm whale. Engraving.,https://wellcomecollection.org/works/butfpab8,Unknown,Public domain
+art/pictures/moby_library/flat.jpg,"The top side of a large, flat whale coloured black with a white snout. Coloured engraving.",https://wellcomecollection.org/works/gvcfjbup,Unknown,Public domain
+art/pictures/moby_library/fountain.jpg,"A beaked whale blowing a fountain of water through its snout. Coloured engraving, ca 1815.",https://wellcomecollection.org/works/j5qjyv3x,Unknown,Public domain
+art/pictures/moby_library/blunt.jpg,A blunt headed cachalot. Coloured engraving.,https://wellcomecollection.org/works/zdn33wgy,Unknown,Public domain
+art/pictures/moby_library/huggins.jpg,Fishermen in boats have been attacking a whale but one boat is upset and a man is falling out. Coloured aquatint by E. Duncan after W.J. Huggins.,https://wellcomecollection.org/works/pg2sz6w9,"William John Huggins, Edward Duncan",Public domain
+art/pictures/moby_library/turner.jpg,Whalers,https://www.metmuseum.org/art/collection/search/437854,Joseph Mallord William Turner,CC0
+art/pictures/moby_library/attack.jpg,"The Whale Fishery: Attacking a ""Right Whale"" --and ""Cutting In""",https://www.metmuseum.org/art/collection/search/769243,Currier & Ives,CC0
+art/pictures/moby_library/greenlanders.jpg,"Whaling: sailors arriving at Greenland to kill whales, their ships being out at sea. Aquatint by R. Dodd, 1789.",https://wellcomecollection.org/works/ft3y9ujt,Robert Dodd,Public domain
+art/pictures/moby_library/ice.jpg,An Incident of Whaling,https://www.metmuseum.org/art/collection/search/13452,William Bradford,CC0
+art/pictures/moby_library/nets.jpg,Whale Fishing,https://www.metmuseum.org/art/collection/search/56412,Unidentified artist,CC0
+art/pictures/moby_library/rorqual.jpg,A stranded whale is examined by two fishermen. Engraving by A. M. Fournier after E. Traviès.,https://wellcomecollection.org/works/xaf5ke9n,"Édouard Traviès, Fournier, Amable-Nicolas, 1789-1854.",Public domain
+art/textures/moby_library/plates.jpg,"The fourteen whales of chapter 32, engraved (tools/assets/moby_library.py)",Made for Skyrise,Skyrise,Own work
+art/textures/moby_library/globe.jpg,A globe of whale roads. Land from Natural Earth (tools/assets/moby_library.py),Made for Skyrise,Skyrise,Own work
+art/textures/moby_library/chart.jpg,A whale chart in districts of five degrees. Land from Natural Earth (tools/assets/moby_library.py),Made for Skyrise,Skyrise,Own work
+art/textures/moby_library/spines.png,The backs of thirty-two books (tools/assets/moby_library.py),Made for Skyrise,Skyrise,Own work
+art/textures/moby_library/flags.jpg,A handkerchief of flags (tools/assets/moby_library.py),Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_library_*.ogg,"Whales and the hull, heard through a horn (tools/audio/moby_library.py)",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_library_*.ogg,Sounds of the ship's library (tools/audio/moby_library.py),Made for Skyrise,Skyrise,Own work

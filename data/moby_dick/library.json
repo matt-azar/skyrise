@@ -1,0 +1,288 @@
+{
+ "whales": [
+  {
+   "id": "sperm",
+   "name": "Sperm Whale",
+   "book": 0,
+   "clue": "He is, without doubt, the largest inhabitant of the globe; the most formidable of all whales to encounter; the most majestic in aspect; and lastly, by far the most valuable in commerce; he being the only creature from which that valuable substance, spermaceti, is obtained."
+  },
+  {
+   "id": "right",
+   "name": "Right Whale",
+   "book": 0,
+   "clue": "In one respect this is the most venerable of the leviathans, being the one first regularly hunted by man. … It is the whale which for more than two centuries past has been hunted by the Dutch and English in the Arctic seas; it is the whale which the American fishermen have long pursued in the Indian ocean, on the Brazil Banks"
+  },
+  {
+   "id": "fin",
+   "name": "Fin-Back",
+   "book": 0,
+   "clue": "This fin is some three or four feet long, growing vertically from the hinder part of the back, of an angular shape, and with a very sharp pointed end. … Very shy; always going solitary; unexpectedly rising to the surface in the remotest and most sullen waters; his straight and single lofty jet rising like a tall misanthropic spear upon a barren plain"
+  },
+  {
+   "id": "hump",
+   "name": "Hump-Back",
+   "book": 0,
+   "clue": "He has a great pack on him like a peddler; or you might call him the Elephant and Castle whale. … He is the most gamesome and light-hearted of all the whales, making more gay foam and white water generally than any other of them."
+  },
+  {
+   "id": "razor",
+   "name": "Razor Back",
+   "book": 0,
+   "clue": "Of a retiring nature, he eludes both hunters and philosophers. Though no coward, he has never yet shown any part of him but his back, which rises in a long sharp ridge. Let him go. I know little more of him, nor does anybody else."
+  },
+  {
+   "id": "sulphur",
+   "name": "Sulphur Bottom",
+   "book": 0,
+   "clue": "Another retiring gentleman, with a brimstone belly, doubtless got by scraping along the Tartarian tiles in some of his profounder divings. … He is never chased; he would run away with rope-walks of line. Prodigies are told of him."
+  },
+  {
+   "id": "grampus",
+   "name": "Grampus",
+   "book": 1,
+   "clue": "Though this fish, whose loud sonorous breathing, or rather blowing, has furnished a proverb to landsmen, is so well known a denizen of the deep, yet is he not popularly classed among whales. … varying from fifteen to twenty-five feet in length"
+  },
+  {
+   "id": "black",
+   "name": "Black Fish",
+   "book": 1,
+   "clue": "His voracity is well known, and from the circumstance that the inner angles of his lips are curved upwards, he carries an everlasting Mephistophelean grin on his face. … This whale averages some sixteen or eighteen feet in length."
+  },
+  {
+   "id": "narwhale",
+   "name": "Narwhale",
+   "book": 1,
+   "clue": "The creature is some sixteen feet in length, while its horn averages five feet, though some exceed ten, and even attain to fifteen feet. … it would certainly be very convenient to him for a folder in reading pamphlets."
+  },
+  {
+   "id": "killer",
+   "name": "Killer",
+   "book": 1,
+   "clue": "… about the bigness of a grampus … He sometimes takes the great Folio whales by the lip, and hangs there like a leech, till the mighty brute is worried to death."
+  },
+  {
+   "id": "thrasher",
+   "name": "Thrasher",
+   "book": 1,
+   "clue": "This gentleman is famous for his tail, which he uses for a ferule in thrashing his foes. He mounts the Folio whale’s back, and as he swims, he works his passage by flogging him; as some schoolmasters get along in the world by a similar process. Still less is known of the ——— than of the ———. Both are outlaws, even in the lawless seas."
+  },
+  {
+   "id": "huzza",
+   "name": "Huzza Porpoise",
+   "book": 2,
+   "clue": "he always swims in hilarious shoals, which upon the broad sea keep tossing themselves to heaven like caps in a Fourth-of-July crowd. … They are the lads that always live before the wind. They are accounted a lucky omen."
+  },
+  {
+   "id": "algerine",
+   "name": "Algerine Porpoise",
+   "book": 2,
+   "clue": "A pirate. Very savage. He is only found, I think, in the Pacific. … Provoke him, and he will buckle to a shark. I have lowered for him many times, but never yet saw him captured."
+  },
+  {
+   "id": "mealy",
+   "name": "Mealy-mouthed Porpoise",
+   "book": 2,
+   "clue": "indeed, he is of quite a neat and gentleman-like figure. … The white comprises part of his head, and the whole of his mouth, which makes him look as if he had just escaped from a felonious visit to a meal-bag."
+  }
+ ],
+ "books": [
+  {
+   "name": "BOOK I. THE FOLIO WHALE",
+   "hint": "Folios are the largest."
+  },
+  {
+   "name": "BOOK II. THE OCTAVO WHALE",
+   "hint": "These embrace the whales of middling magnitude."
+  },
+  {
+   "name": "BOOK III. THE DUODECIMO WHALE",
+   "hint": "fishes not commonly exceeding four or five feet."
+  }
+ ],
+ "unfinished": "But I now leave my cetological System standing thus unfinished, even as the great Cathedral of Cologne was left, with the crane still standing upon the top of the uncompleted tower.",
+ "copestone": "God keep me from ever completing anything. This whole book is but a draught—nay, but the draught of a draught.",
+ "heads": {
+  "sperm": [
+   [
+    "the whole head",
+    "you are struck by the general contrast between these heads. Both are massive enough in all conscience; but there is a certain mathematical symmetry in the Sperm Whale’s which the Right Whale’s sadly lacks."
+   ],
+   [
+    "eye",
+    "a lashless eye, which you would fancy to be a young colt’s eye; so out of all proportion is it to the magnitude of the head."
+   ],
+   [
+    "ear",
+    "into the hole itself you can hardly insert a quill, so wondrously minute is it."
+   ],
+   [
+    "jaw",
+    "this portentous lower jaw, which seems like the long narrow lid of an immense snuff-box, with the hinge at one end, instead of one side."
+   ],
+   [
+    "forehead",
+    "the front of the Sperm Whale’s head is a dead, blind wall, without a single organ or tender prominence of any sort whatsoever."
+   ]
+  ],
+  "right": [
+   [
+    "the whole head",
+    "the Right Whale’s head bears a rather inelegant resemblance to a gigantic galliot-toed shoe."
+   ],
+   [
+    "bonnet",
+    "you would take the head for the trunk of some huge oak, with a bird’s nest in its crotch."
+   ],
+   [
+    "spout-holes",
+    "If you stand on its summit and look at these two F-shaped spoutholes, you would take the whole head for an enormous bass-viol, and these spiracles, the apertures in its sounding-board."
+   ],
+   [
+    "baleen",
+    "those wondrous, half vertical, scimetar-shaped slats of whalebone, say three hundred on a side."
+   ],
+   [
+    "whiskers",
+    "Sometimes these tufts impart a rather brigandish expression to his otherwise solemn countenance."
+   ]
+  ]
+ },
+ "jonah": [
+  [
+   "In his mouth.",
+   "It is not necessary, hints the Bishop, that we consider Jonah as tombed in the whale’s belly, but as temporarily lodged in some part of his mouth."
+  ],
+  [
+   "At whist.",
+   "the Right Whale’s mouth would accommodate a couple of whist-tables, and comfortably seat all the players."
+  ],
+  [
+   "In a tooth.",
+   "Jonah might have ensconced himself in a hollow tooth; but, on second thoughts, the Right Whale is toothless."
+  ],
+  [
+   "In a dead whale.",
+   "a German exegetist supposes that Jonah must have taken refuge in the floating body of a dead whale."
+  ],
+  [
+   "Aboard The Whale.",
+   "he straightway effected his escape to another vessel near by, some vessel with a whale for a figure-head."
+  ],
+  [
+   "On a life-preserver.",
+   "the whale mentioned in the book of Jonah merely meant a life-preserver—an inflated bag of wind."
+  ],
+  [
+   "By the Cape of Good Hope.",
+   "He might have carried him round by the way of the Cape of Good Hope."
+  ]
+ ],
+ "spout": "fifteen and a quarter minutes past one o’clock P.M. of this sixteenth day of December, A.D. 1851",
+ "mist": "My hypothesis is this: that the spout is nothing but mist.",
+ "unpainted": "the great Leviathan is that one creature in the world which must remain unpainted to the last.",
+ "globe": [],
+ "lexicons": [
+  [
+   "חו,",
+   "_Hebrew_."
+  ],
+  [
+   "ϰητος,",
+   "_Greek_."
+  ],
+  [
+   "CETUS,",
+   "_Latin_."
+  ],
+  [
+   "WHŒL,",
+   "_Anglo-Saxon_."
+  ],
+  [
+   "HVALT,",
+   "_Danish_."
+  ],
+  [
+   "WAL,",
+   "_Dutch_."
+  ],
+  [
+   "HWAL,",
+   "_Swedish_."
+  ],
+  [
+   "HVALUR,",
+   "_Icelandic_."
+  ],
+  [
+   "WHALE,",
+   "_English_."
+  ],
+  [
+   "BALEINE,",
+   "_French_."
+  ],
+  [
+   "BALLENA,",
+   "_Spanish_."
+  ],
+  [
+   "PEKEE-NUEE-NUEE,",
+   "_Fegee_."
+  ],
+  [
+   "PEHEE-NUEE-NUEE,",
+   "_Erromangoan_."
+  ]
+ ],
+ "usher": "He loved to dust his old grammars; it somehow mildly reminded him of his mortality.",
+ "extract_drawers": [
+  "GENESIS – ISAIAH",
+  "PLUTARCH – SEBOND",
+  "RABELAIS – K. HENRY",
+  "HAMLET – WALLER",
+  "HOBBES – FULLER",
+  "DRYDEN – GREENLAND",
+  "FIFE – ULLOA",
+  "THE LOCK – ICELAND",
+  "JEFFERSON – SHIPWRECK",
+  "COWPER – COLNETT",
+  "MONTGOMERY – A MONUMENT",
+  "COOPER – SCORESBY",
+  "BEALE – TYERMAN",
+  "WEBSTER – SOMETHING",
+  "THE NAVY – A TAIL",
+  "DARWIN – A SONG"
+ ],
+ "extracts_left_out": [
+  72
+ ],
+ "scale": [
+  [
+   "Aldrovandus’s whale",
+   800,
+   "eight hundred feet in length"
+  ],
+  [
+   "An Iceland whale, by a Danish gentleman",
+   360,
+   "three hundred and sixty feet"
+  ],
+  [
+   "The Right Whale, by Lacépède",
+   328,
+   "three hundred and twenty-eight feet"
+  ],
+  [
+   "A Sperm Whale, by whalemen",
+   100,
+   "near a hundred feet long"
+  ],
+  [
+   "The Alabama fossil, by tape",
+   70,
+   "less than seventy feet"
+  ]
+ ],
+ "scale_verdict": "But will any whaleman believe these stories? No. The whale of to-day is as big as his ancestors in Pliny’s time."
+}
