@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 213dc48f984c7207fc096d20cdb7386a as 4466104e875e0e587cd12ae8df0dbb7c
 
 [ext_resource type="Material" path="res://art/materials/plastic_black.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/radio/live_mic.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 318815d0d3ed8db6d4821c533162e987 as 6a26600b4b997a22d799501eb8f58bac
 
 [ext_resource type="Material" path="res://art/materials/radio_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/radio/foley_thunder.gd" id="ext_2"]

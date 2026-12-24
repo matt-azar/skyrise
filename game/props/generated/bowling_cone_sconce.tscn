@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 6b93693a37825b2aeb83e941cae856b3 as e4b2219a1e6a1ad9b9dad53cfe49cc91
 
 [ext_resource type="Material" path="res://art/materials/bowling_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/bowling/bar_sconce.gd" id="ext_2"]

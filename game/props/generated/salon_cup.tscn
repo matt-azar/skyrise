@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 2b5eadeedd0d98e7138462f912f9d836 as c8c582ac603d91c1ded6a06d02386adb
 
 [ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/penthouse/salon_cup.gd" id="ext_2"]

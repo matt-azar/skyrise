@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b29170a111367551bb670bea70a59869 as 0326903ea2f37568a31fd30d9709c342
 
 [ext_resource type="Material" path="res://art/materials/aq_brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/aq_shop_oak.tres" id="ext_2"]

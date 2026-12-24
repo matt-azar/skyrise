@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 5ff42e525a45cb482f7c28cc5b18618b as 211593087f0879f4367de8c3abc92769
 
 [ext_resource type="Material" path="res://art/materials/radio_teal.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/radio/lobby_dial.gd" id="ext_2"]

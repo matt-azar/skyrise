@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from a66a37c140567a1d53946b553b783590 as 3b9b941261c675a1f4bdfa59ce00d4e7
 
 [ext_resource type="Material" path="res://art/materials/radio_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/radio/break_cupboard.gd" id="ext_2"]

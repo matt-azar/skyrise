@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 3e19fc11cd40dc71a186ab6b2308d3ef as c88b26519d9a5daef8ba8d635a157ff6
 
 [ext_resource type="Script" path="res://game/props/radio/live_curtain.gd" id="ext_1"]
 

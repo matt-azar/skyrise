@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from d74c257452a94fbfa7e1c9c4d0658e61 as 5805c77f390d02caa4720d85be068aa5
 
 [ext_resource type="Material" path="res://art/materials/radio_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/radio/control_headphones.gd" id="ext_2"]

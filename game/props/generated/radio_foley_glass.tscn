@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 8dae68c86d10bdfe816a56f5707ecf70 as 5420d991d1dd47fc5c87ba63c31f2e8d
 
 [ext_resource type="Script" path="res://game/props/radio/foley_glass.gd" id="ext_1"]
 

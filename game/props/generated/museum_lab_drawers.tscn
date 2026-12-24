@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 8e65ff23f940098c4568f795e6670c53 as e23848d945b29b115d2aa28cf690f635
 
 [ext_resource type="Material" path="res://art/materials/museum_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/museum/lab/drawers.gd" id="ext_2"]

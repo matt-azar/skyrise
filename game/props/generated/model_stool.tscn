@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 24008983f0339b84673ede3c65a229ce as 4db4f1483fcafe6cb679615560742626
 
 [ext_resource type="PackedScene" path="res://art/models/wooden_stool_01/wooden_stool_01.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

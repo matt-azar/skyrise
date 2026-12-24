@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 0dee5bd2c36b29d8eab39ab1440b5ee5 as 3dde2a16974439d68320f0a9dc81a23b
 
 [ext_resource type="Material" path="res://art/materials/radio_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/radio/drama_applause.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from a44e1bd51fbc05beb83d96a29e8ee395 as 0419da1db5781543abbe44809bed11e5
 
 [ext_resource type="Material" path="res://art/materials/greenhouse_iron.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

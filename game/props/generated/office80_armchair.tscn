@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 79d99d656c7c6f39dcfb15fda170d6f4 as 4e882289f081e3f2ebb30525b2d74371
 
 [ext_resource type="Material" path="res://art/materials/office80_fabric_brown.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/office80_fabric_rust.tres" id="ext_2"]

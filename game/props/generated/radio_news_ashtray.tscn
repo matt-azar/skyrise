@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e1fcf221dd49a71edf05a3a51a65963e as 1a9834b77c795fec2994da4001c68e19
 
 [ext_resource type="Script" path="res://game/props/radio/news_ashtray.gd" id="ext_1"]
 

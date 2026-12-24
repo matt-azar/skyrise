@@ -1,6 +1,8 @@
 class_name SchemaCheck
 ## Checks data against the parts of JSON Schema that data/schema uses.
 
+static var _patterns: Dictionary[String, RegEx] = {}
+
 
 ## Returns one line per problem. Empty means valid.
 static func check(value: Variant, schema: Dictionary) -> PackedStringArray:
@@ -26,7 +28,9 @@ static func _check(
 	if (value is float or value is int) and value > schema.get("maximum", INF):
 		problems.append("%s: above %s" % [at, schema.maximum])
 	if value is String and schema.has("pattern"):
-		if RegEx.create_from_string(schema.pattern).search(value) == null:
+		if not _patterns.has(schema.pattern):
+			_patterns[schema.pattern] = RegEx.create_from_string(schema.pattern)
+		if _patterns[schema.pattern].search(value) == null:
 			problems.append("%s: '%s' does not match %s" % [at, value, schema.pattern])
 	if value is Array:
 		if value.size() < schema.get("minItems", 0) or value.size() > schema.get("maxItems", INF):

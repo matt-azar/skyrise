@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 10c53a0c27f9bb8facd3cc254d94c66e as dd9e1304c6029b9b0946eaeeb75b5989
 
 [ext_resource type="Script" path="res://game/props/radio/air_mic.gd" id="ext_1"]
 

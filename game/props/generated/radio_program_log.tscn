@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b0d5ef3e482b1fe79cb18cac027d7d98 as 585fa00fa747d66b3949c561519a971c
 
 [ext_resource type="Material" path="res://art/materials/radio_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/radio/program_log.gd" id="ext_2"]

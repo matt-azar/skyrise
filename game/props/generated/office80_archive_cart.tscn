@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 2de662fcd0b2297eeda6b7d689bb8cb0 as 8a52047f4fd0ab9950b8ff7b616996f2
 
 [ext_resource type="Script" path="res://game/props/office80/archive_cart.gd" id="ext_1"]
 

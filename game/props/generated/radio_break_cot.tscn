@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from ead795d389fef78e453c66b188177780 as e099da3ca4b061c6d2ba267da43b672d
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/radio_teal.tres" id="ext_2"]

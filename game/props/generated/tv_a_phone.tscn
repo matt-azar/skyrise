@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b1ebed72aac06f97cf0a2bf744c4e270 as d804ede7d6df3aebc3bb351c29a45348
+
+[ext_resource type="Script" path="res://game/props/tv_studio/studio_a/desk_phone.gd" id="ext_1"]
+
+[node name="TvAPhone" type="StaticBody3D" unique_id=1936264185]
+script = ExtResource("ext_1")

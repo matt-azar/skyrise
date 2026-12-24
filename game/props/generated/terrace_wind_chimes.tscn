@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 1123982631e7334bad2519d13d9ddf44 as e4bcd7cab615f77bf30d54a676391fa7
 
 [ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/penthouse/terrace_chimes.gd" id="ext_2"]

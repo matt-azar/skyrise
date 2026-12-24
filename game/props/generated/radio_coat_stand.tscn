@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c900f781898c6ee83525abb509fb2fac as 0d0ffba285ee4d68daf567eb41199110
 
 [ext_resource type="Material" path="res://art/materials/radio_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/radio/lobby_umbrella.gd" id="ext_2"]

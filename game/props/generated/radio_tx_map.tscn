@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 8e1b7482ef13b24d8334bfa6e293fc8b as 2f66d0c54604bb8202cd27edab64da1d
 
 [ext_resource type="Material" path="res://art/materials/radio_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/radio/break_poster.gd" id="ext_2"]

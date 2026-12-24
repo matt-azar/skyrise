@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b2059f2a58e390a6c4c6b394e088015e as 6c59dd5c46de58650efdae1087618790
 
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/radio_walnut.tres" id="ext_2"]

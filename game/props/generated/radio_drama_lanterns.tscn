@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 721736a1f57d22954240c50a79e1beb2 as d9df7c258fd9240022637bd268a84a0d
 
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_1"]
 

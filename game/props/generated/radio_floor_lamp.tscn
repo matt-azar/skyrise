@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 4dae99badeaa9e03f331ca2a508ab485 as a8dd0d6358f71326c5ae9f5715be521c
 
 [ext_resource type="Script" path="res://game/props/radio/live_lamp.gd" id="ext_1"]
 

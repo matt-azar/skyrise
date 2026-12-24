@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from f17a0d14d5f0216d07d362dbe8e2adf9 as d6dd6fc3bddae86667a0d474d1c96a1c
 
 [ext_resource type="Script" path="res://game/props/radio/lobby_tote.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from f50356d7cbf86d8a6ee91375d9ed9bde as bbe3929cbfa4a117b50caffec9ce608a
 
 [ext_resource type="Script" path="res://game/props/aquarium/pool_hum.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from f406a87b55f630360a2224d37d929859 as 1c8b83fe469045412112a0b7662dfee0
 
 [ext_resource type="Material" path="res://art/materials/hotel_gold.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hotel_marble_cream.tres" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 2c480f6de7c503989be432bd4ddc13ba as 8f80376ab91213156023b9048e7e2dee
 
 [ext_resource type="Script" path="res://game/props/radio/lobby_portrait.gd" id="ext_1"]
 

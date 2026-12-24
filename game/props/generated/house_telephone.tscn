@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c95b46631fff54f7598dc60d4fd6bf17 as 7e54e45b18392617d63a6c4564450b94
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/theater/manager_telephone.gd" id="ext_2"]

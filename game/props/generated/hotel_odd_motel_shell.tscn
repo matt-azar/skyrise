@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 9d952ea6a0671553f8e475ef349ad01b as 3195a8439b5657745b881952f9f84d7a
 
 [ext_resource type="Material" path="res://art/materials/hotel_odd_paneling.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hotel_odd_popcorn.tres" id="ext_2"]

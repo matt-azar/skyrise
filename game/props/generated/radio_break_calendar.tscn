@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 9cccd0c7f4acf5d07cf76d027935e364 as de0a4746196e544767ff632ee2c2fbd4
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/radio/break_calendar.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from be600b4fc005a182239d7f1dcd968146 as 4695bec7df1af8f2f9da3a265d3cd2d8
 
 [ext_resource type="Material" path="res://art/materials/penthouse_guest_rug.tres" id="ext_1"]
 

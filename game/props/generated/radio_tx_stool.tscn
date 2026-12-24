@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b3055b981eb556ee7072b71d4a9a5e4b as 28568c073fb5e17c6caf35d9064f433c
 
 [ext_resource type="Material" path="res://art/materials/radio_orange.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

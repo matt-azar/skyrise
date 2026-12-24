@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 2d3b8641cee339a30c429bf2028cf34d as 3a477ca33d54477d94d01df343c53d8a
 
 [ext_resource type="Material" path="res://art/materials/radio_baffle.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/radio_walnut.tres" id="ext_2"]

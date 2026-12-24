@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 80b5c85159c9116767f4f52123dc3d88 as 3a723c583ed9c00f71465b8ffb6ef6b0
 
 [ext_resource type="PackedScene" path="res://art/models/Ottoman_01/Ottoman_01.gltf" id="ext_1"]
 

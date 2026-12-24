@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 744f0705fe5f7ce584d697bcd6479c6a as fddff095d87df804e5c5106bc705e44d
 
 [ext_resource type="Script" path="res://game/props/radio/lobby_guest_book.gd" id="ext_1"]
 

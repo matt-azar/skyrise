@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from f809ad40e60cf00d1808230350cb089a as cf6db06bdd90cb9aaab706c3370cba12
 
 [ext_resource type="Material" path="res://art/materials/radio_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/radio/shortwave.gd" id="ext_2"]

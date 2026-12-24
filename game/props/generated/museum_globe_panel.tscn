@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from b37ac83e73d2d30d788e78b087bd7d71 as 5ba1d664ade0be8293afb3c4020a085d
 
 [ext_resource type="Material" path="res://art/materials/museum_wall_dark.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/museum_walnut.tres" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c9408812ca34c6c14be1e196cb31851d as 98f55c5ac19f6a9c14687b78c3956c2d
 
 [ext_resource type="Material" path="res://art/materials/museum_brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/museum/small/sign.gd" id="ext_2"]

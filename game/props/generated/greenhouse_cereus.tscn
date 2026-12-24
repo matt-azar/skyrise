@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 80df7a94d8979c834d7d6b2f10d3c904 as 0c4f1657dd3c49564f1d8a7c6b3418d8
 
 [ext_resource type="Script" path="res://game/props/greenhouse/cereus.gd" id="ext_1"]
 

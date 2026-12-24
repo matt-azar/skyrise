@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from baa9566adfa8f639bf9f861f4be9aba9 as 7cf4f2543c8eb1c944598f86cb68c3d2
+
+[ext_resource type="Script" path="res://game/props/tv_studio/quiz/quiz_home_game.gd" id="ext_1"]
+
+[node name="TvQuizHomeGame" type="StaticBody3D" unique_id=247017194]
+script = ExtResource("ext_1")

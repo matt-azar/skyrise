@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c1c225efcfa5a1a25d0cd649a9bf3703 as 1384ad58d447796e96bea79705332386
 
 [ext_resource type="Script" path="res://game/props/radio/library_easel.gd" id="ext_1"]
 

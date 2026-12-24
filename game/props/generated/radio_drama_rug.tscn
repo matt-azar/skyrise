@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from baf8301965b14463372e14da825e688d as 950c2549fe1b38dffe07f14dfae2d959
 
 [ext_resource type="Material" path="res://art/materials/radio_orange.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/radio_teal.tres" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 6e851d7b6f6ef545ef3b9937007c8cc1 as 5db7d92706c0f73d136d46c3e213d207
 
 [ext_resource type="Material" path="res://art/materials/plastic_black.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/radio_walnut.tres" id="ext_2"]

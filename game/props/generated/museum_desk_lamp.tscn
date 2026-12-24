@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 11b05874b03020731759cc5a4cd5c56f as 876e5c84b7c75ebef64c9b776a097fa2
 
 [ext_resource type="Script" path="res://game/props/museum/hall/desk_lamp.gd" id="ext_1"]
 

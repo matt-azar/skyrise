@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from aa0921af7af5d774e80a2589f2beea75 as 3f42ddba7a8b4f792a70836f61808aed
 
 [ext_resource type="Material" path="res://art/materials/radio_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/radio/drama_curtain.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from c0b72751acabaecf1b31366c97b81407 as cf36b158418cd4c0226548ebaeb41f26
 
 [ext_resource type="Script" path="res://game/props/food_court/present.gd" id="ext_1"]
 

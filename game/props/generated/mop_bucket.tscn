@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 5e9b30513152fd5259bef3d331b024b5 as bb73691500864e8ce5f062c79475c003
 
 [ext_resource type="Script" path="res://game/props/lobby/mop_bucket.gd" id="ext_1"]
 

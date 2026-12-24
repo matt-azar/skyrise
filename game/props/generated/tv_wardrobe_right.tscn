@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ebd8642bf81fd3b6b7b93cb3227afa30 as d5d5975df2521f72f8d47cc72835b0c9
+
+[ext_resource type="Script" path="res://game/props/tv_studio/dressing/wardrobe_door.gd" id="ext_1"]
+
+[node name="TvWardrobeRight" type="StaticBody3D" unique_id=350561746]
+script = ExtResource("ext_1")

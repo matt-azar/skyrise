@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 6cfbed434fe29a51e1487e6eadaa6522 as 0a2f4dd6d01c812674a0dd42a31e76ff
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/radio_walnut.tres" id="ext_2"]

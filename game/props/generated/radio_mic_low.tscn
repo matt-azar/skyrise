@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c377a8a02c10c15e05fac776b9ead104 as 5db5492619e0e0ddc5404f857d04501b
 
 [ext_resource type="Script" path="res://game/props/radio/live_mic.gd" id="ext_1"]
 

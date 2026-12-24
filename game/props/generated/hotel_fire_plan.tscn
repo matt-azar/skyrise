@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from d1cc20bb74267b75410a89b1521fe7f1 as eb65cf6a937ee1be91513f336dcd4bec
 
 [ext_resource type="Material" path="res://art/materials/hotel_gold.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/hotel/fire_plan.gd" id="ext_2"]

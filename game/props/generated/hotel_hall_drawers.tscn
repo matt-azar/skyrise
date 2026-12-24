@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 5117584df7ae63503681334bf3e95642 as c98911b9269e7f55c29c4736267bcaf6
 
 [ext_resource type="Script" path="res://game/props/hotel/desk_drawers.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 3e7129bd2666770815439d7b50389be4 as 54a8320b6653af211dce74c24187e634
 
 [ext_resource type="Script" path="res://game/props/radio/drama_curtain.gd" id="ext_1"]
 
