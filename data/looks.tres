@@ -344,38 +344,15 @@ alpha_scissor_threshold = 0.5
 alpha_antialiasing_mode = 0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v0s76"]
-blend_mode = 1
-shading_mode = 0
-vertex_color_use_as_albedo = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sk4e5"]
-transparency = 1
-no_depth_test = true
-shading_mode = 0
-billboard_mode = 1
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uhjl1"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-billboard_mode = 1
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gunlv"]
 transparency = 4
 cull_mode = 2
-emission_enabled = true
-emission_operator = 1
+vertex_color_use_as_albedo = true
+metallic_texture_channel = 2
+roughness_texture_channel = 1
+normal_enabled = true
 metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e6u5t"]
-transparency = 1
-shading_mode = 0
-billboard_mode = 3
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l7b83"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sk4e5"]
 transparency = 1
 shading_mode = 0
 vertex_color_use_as_albedo = true
@@ -385,7 +362,43 @@ particles_anim_h_frames = 1
 particles_anim_v_frames = 1
 particles_anim_loop = false
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uhjl1"]
+transparency = 1
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gunlv"]
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e6u5t"]
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+billboard_mode = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l7b83"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+billboard_mode = 1
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y3m68"]
+transparency = 4
+cull_mode = 2
+emission_enabled = true
+emission_operator = 1
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6taiv"]
+transparency = 1
+shading_mode = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mrpm1"]
 transparency = 2
 alpha_scissor_threshold = 0.5
 alpha_antialiasing_mode = 0
@@ -393,19 +406,15 @@ cull_mode = 2
 texture_filter = 5
 texture_repeat = false
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6taiv"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8vkwn"]
 cull_mode = 2
 shading_mode = 0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mrpm1"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ile1o"]
 shading_mode = 0
 vertex_color_use_as_albedo = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8vkwn"]
-transparency = 1
-texture_filter = 5
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ile1o"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_igidh"]
 transparency = 2
 alpha_scissor_threshold = 0.5
 alpha_antialiasing_mode = 0
@@ -414,56 +423,55 @@ metallic_texture_channel = 2
 roughness_texture_channel = 1
 metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_igidh"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qiliy"]
 normal_enabled = true
 texture_filter = 5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qiliy"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4t4ex"]
 vertex_color_use_as_albedo = true
 roughness_texture_channel = 1
 normal_enabled = true
 ao_enabled = true
 uv1_triplanar = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4t4ex"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oq3e4"]
 vertex_color_use_as_albedo = true
 vertex_color_is_srgb = true
 texture_filter = 5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oq3e4"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u7v6l"]
 metallic_texture_channel = 2
 roughness_texture_channel = 1
 normal_enabled = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u7v6l"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cvdbe"]
+normal_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iseln"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+backlight_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s4l1i"]
 transparency = 1
 rim_enabled = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cvdbe"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rkfun"]
 vertex_color_use_as_albedo = true
 emission_enabled = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iseln"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_laqsm"]
 transparency = 1
 blend_mode = 3
 cull_mode = 2
 shading_mode = 0
 disable_fog = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s4l1i"]
-transparency = 4
-cull_mode = 2
-vertex_color_use_as_albedo = true
-metallic_texture_channel = 2
-roughness_texture_channel = 1
-normal_enabled = true
-metadata/_gltf_primary_texture_coord = 0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rkfun"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f3mv1"]
 vertex_color_use_as_albedo = true
 texture_filter = 5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_laqsm"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rgson"]
 cull_mode = 2
 roughness_texture_channel = 1
 normal_enabled = true
@@ -471,7 +479,7 @@ ao_enabled = true
 uv1_triplanar = true
 uv1_world_triplanar = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f3mv1"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o6s7f"]
 transparency = 1
 vertex_color_use_as_albedo = true
 billboard_mode = 3
@@ -479,7 +487,7 @@ particles_anim_h_frames = 1
 particles_anim_v_frames = 1
 particles_anim_loop = false
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rgson"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gbpwp"]
 transparency = 1
 shading_mode = 0
 vertex_color_use_as_albedo = true
@@ -490,35 +498,35 @@ particles_anim_v_frames = 1
 particles_anim_loop = false
 distance_fade_mode = 1
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o6s7f"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oa4yv"]
 uv1_triplanar = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gbpwp"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_013sb"]
 transparency = 4
 cull_mode = 2
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oa4yv"]
-normal_enabled = true
-
 [resource]
-metadata/looks = [SubResource("StandardMaterial3D_ql0jk"), SubResource("StandardMaterial3D_6snce"), SubResource("StandardMaterial3D_16pho"), SubResource("StandardMaterial3D_87f5w"), SubResource("StandardMaterial3D_o2crj"), SubResource("StandardMaterial3D_ro785"), SubResource("StandardMaterial3D_70l13"), SubResource("StandardMaterial3D_eb1rt"), SubResource("StandardMaterial3D_wg8r0"), SubResource("StandardMaterial3D_p7dof"), SubResource("StandardMaterial3D_0bbjn"), SubResource("StandardMaterial3D_2361i"), SubResource("StandardMaterial3D_erbow"), SubResource("StandardMaterial3D_iu7a4"), SubResource("StandardMaterial3D_61u1i"), SubResource("StandardMaterial3D_nyj5y"), SubResource("StandardMaterial3D_4eksw"), SubResource("StandardMaterial3D_uy7gt"), SubResource("StandardMaterial3D_crc7f"), SubResource("StandardMaterial3D_jvqos"), SubResource("StandardMaterial3D_5mohb"), SubResource("StandardMaterial3D_x04iy"), SubResource("StandardMaterial3D_4cpyu"), SubResource("StandardMaterial3D_i552d"), SubResource("StandardMaterial3D_t07y0"), SubResource("StandardMaterial3D_yjl7a"), SubResource("StandardMaterial3D_fncyl"), SubResource("StandardMaterial3D_afjbh"), SubResource("StandardMaterial3D_qa8mn"), SubResource("StandardMaterial3D_j6iqq"), SubResource("StandardMaterial3D_n185w"), SubResource("StandardMaterial3D_w2r5i"), SubResource("StandardMaterial3D_khdut"), SubResource("StandardMaterial3D_plalo"), SubResource("StandardMaterial3D_xgtj1"), SubResource("StandardMaterial3D_ley8k"), SubResource("StandardMaterial3D_8u3yq"), SubResource("StandardMaterial3D_gbdhc"), SubResource("StandardMaterial3D_om4vs"), SubResource("StandardMaterial3D_ahj5g"), SubResource("StandardMaterial3D_g8v6q"), SubResource("StandardMaterial3D_qi0fu"), SubResource("StandardMaterial3D_6vgmu"), SubResource("StandardMaterial3D_ejd41"), SubResource("StandardMaterial3D_c7u5x"), SubResource("StandardMaterial3D_yxe8s"), SubResource("StandardMaterial3D_50fje"), SubResource("StandardMaterial3D_84dua"), SubResource("StandardMaterial3D_hoogu"), SubResource("StandardMaterial3D_wm3wi"), SubResource("StandardMaterial3D_u30jb"), SubResource("StandardMaterial3D_0asyf"), SubResource("StandardMaterial3D_n1xww"), SubResource("StandardMaterial3D_kwmoq"), SubResource("StandardMaterial3D_sh7t5"), SubResource("StandardMaterial3D_eaamw"), SubResource("StandardMaterial3D_p6x75"), SubResource("StandardMaterial3D_4x2j3"), SubResource("StandardMaterial3D_n7jg8"), SubResource("StandardMaterial3D_kxgeb"), SubResource("StandardMaterial3D_jlgtf"), SubResource("StandardMaterial3D_h41j0"), SubResource("StandardMaterial3D_21gcf"), SubResource("StandardMaterial3D_uxrgr"), SubResource("StandardMaterial3D_h0uba"), SubResource("StandardMaterial3D_q6i5o"), SubResource("StandardMaterial3D_v0s76"), SubResource("StandardMaterial3D_sk4e5"), SubResource("StandardMaterial3D_uhjl1"), SubResource("StandardMaterial3D_gunlv"), SubResource("StandardMaterial3D_e6u5t"), SubResource("StandardMaterial3D_l7b83"), SubResource("StandardMaterial3D_y3m68"), SubResource("StandardMaterial3D_6taiv"), SubResource("StandardMaterial3D_mrpm1"), SubResource("StandardMaterial3D_8vkwn"), SubResource("StandardMaterial3D_ile1o"), SubResource("StandardMaterial3D_igidh"), SubResource("StandardMaterial3D_qiliy"), SubResource("StandardMaterial3D_4t4ex"), SubResource("StandardMaterial3D_oq3e4"), SubResource("StandardMaterial3D_u7v6l"), SubResource("StandardMaterial3D_cvdbe"), SubResource("StandardMaterial3D_iseln"), SubResource("StandardMaterial3D_s4l1i"), SubResource("StandardMaterial3D_rkfun"), SubResource("StandardMaterial3D_laqsm"), SubResource("StandardMaterial3D_f3mv1"), SubResource("StandardMaterial3D_rgson"), SubResource("StandardMaterial3D_o6s7f"), SubResource("StandardMaterial3D_gbpwp"), SubResource("StandardMaterial3D_oa4yv")]
+metadata/looks = [SubResource("StandardMaterial3D_ql0jk"), SubResource("StandardMaterial3D_6snce"), SubResource("StandardMaterial3D_16pho"), SubResource("StandardMaterial3D_87f5w"), SubResource("StandardMaterial3D_o2crj"), SubResource("StandardMaterial3D_ro785"), SubResource("StandardMaterial3D_70l13"), SubResource("StandardMaterial3D_eb1rt"), SubResource("StandardMaterial3D_wg8r0"), SubResource("StandardMaterial3D_p7dof"), SubResource("StandardMaterial3D_0bbjn"), SubResource("StandardMaterial3D_2361i"), SubResource("StandardMaterial3D_erbow"), SubResource("StandardMaterial3D_iu7a4"), SubResource("StandardMaterial3D_61u1i"), SubResource("StandardMaterial3D_nyj5y"), SubResource("StandardMaterial3D_4eksw"), SubResource("StandardMaterial3D_uy7gt"), SubResource("StandardMaterial3D_crc7f"), SubResource("StandardMaterial3D_jvqos"), SubResource("StandardMaterial3D_5mohb"), SubResource("StandardMaterial3D_x04iy"), SubResource("StandardMaterial3D_4cpyu"), SubResource("StandardMaterial3D_i552d"), SubResource("StandardMaterial3D_t07y0"), SubResource("StandardMaterial3D_yjl7a"), SubResource("StandardMaterial3D_fncyl"), SubResource("StandardMaterial3D_afjbh"), SubResource("StandardMaterial3D_qa8mn"), SubResource("StandardMaterial3D_j6iqq"), SubResource("StandardMaterial3D_n185w"), SubResource("StandardMaterial3D_w2r5i"), SubResource("StandardMaterial3D_khdut"), SubResource("StandardMaterial3D_plalo"), SubResource("StandardMaterial3D_xgtj1"), SubResource("StandardMaterial3D_ley8k"), SubResource("StandardMaterial3D_8u3yq"), SubResource("StandardMaterial3D_gbdhc"), SubResource("StandardMaterial3D_om4vs"), SubResource("StandardMaterial3D_ahj5g"), SubResource("StandardMaterial3D_g8v6q"), SubResource("StandardMaterial3D_qi0fu"), SubResource("StandardMaterial3D_6vgmu"), SubResource("StandardMaterial3D_ejd41"), SubResource("StandardMaterial3D_c7u5x"), SubResource("StandardMaterial3D_yxe8s"), SubResource("StandardMaterial3D_50fje"), SubResource("StandardMaterial3D_84dua"), SubResource("StandardMaterial3D_hoogu"), SubResource("StandardMaterial3D_wm3wi"), SubResource("StandardMaterial3D_u30jb"), SubResource("StandardMaterial3D_0asyf"), SubResource("StandardMaterial3D_n1xww"), SubResource("StandardMaterial3D_kwmoq"), SubResource("StandardMaterial3D_sh7t5"), SubResource("StandardMaterial3D_eaamw"), SubResource("StandardMaterial3D_p6x75"), SubResource("StandardMaterial3D_4x2j3"), SubResource("StandardMaterial3D_n7jg8"), SubResource("StandardMaterial3D_kxgeb"), SubResource("StandardMaterial3D_jlgtf"), SubResource("StandardMaterial3D_h41j0"), SubResource("StandardMaterial3D_21gcf"), SubResource("StandardMaterial3D_uxrgr"), SubResource("StandardMaterial3D_h0uba"), SubResource("StandardMaterial3D_q6i5o"), SubResource("StandardMaterial3D_v0s76"), SubResource("StandardMaterial3D_sk4e5"), SubResource("StandardMaterial3D_uhjl1"), SubResource("StandardMaterial3D_gunlv"), SubResource("StandardMaterial3D_e6u5t"), SubResource("StandardMaterial3D_l7b83"), SubResource("StandardMaterial3D_y3m68"), SubResource("StandardMaterial3D_6taiv"), SubResource("StandardMaterial3D_mrpm1"), SubResource("StandardMaterial3D_8vkwn"), SubResource("StandardMaterial3D_ile1o"), SubResource("StandardMaterial3D_igidh"), SubResource("StandardMaterial3D_qiliy"), SubResource("StandardMaterial3D_4t4ex"), SubResource("StandardMaterial3D_oq3e4"), SubResource("StandardMaterial3D_u7v6l"), SubResource("StandardMaterial3D_cvdbe"), SubResource("StandardMaterial3D_iseln"), SubResource("StandardMaterial3D_s4l1i"), SubResource("StandardMaterial3D_rkfun"), SubResource("StandardMaterial3D_laqsm"), SubResource("StandardMaterial3D_f3mv1"), SubResource("StandardMaterial3D_rgson"), SubResource("StandardMaterial3D_o6s7f"), SubResource("StandardMaterial3D_gbpwp"), SubResource("StandardMaterial3D_oa4yv"), SubResource("StandardMaterial3D_013sb")]
 metadata/floors = {
+"amusement_park": Array[int]([0, 55, 3, 1, 4, 5, 31, 19, 8, 9, 32, 82, 13, 24, 83, 6, 27, 10, 18, 11]),
 "aquarium": Array[int]([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]),
 "arcade": Array[int]([41, 1, 0, 3, 4, 5, 13, 54, 16, 11, 6, 8, 27]),
 "bowling": Array[int]([41, 1, 0, 3, 4, 11, 12, 13, 8, 5, 10, 6, 42, 43, 44, 45, 28, 46, 19, 47, 24, 48, 23]),
-"greenhouse": Array[int]([4, 41, 0, 3, 1, 11, 5, 24, 8, 87, 88, 20, 6, 12, 27, 9, 15, 61]),
-"hotel": Array[int]([0, 2, 1, 3, 4, 46, 5, 8, 66, 61, 27, 23, 13, 31, 67, 68, 11, 12, 69, 22, 35, 28, 6, 37, 24, 9, 39, 55, 18, 70, 71, 72, 73]),
+"greenhouse": Array[int]([4, 41, 0, 3, 1, 11, 5, 24, 8, 89, 90, 20, 6, 12, 27, 9, 15, 61]),
+"hotel": Array[int]([0, 2, 1, 3, 4, 46, 5, 8, 69, 61, 27, 23, 13, 31, 70, 71, 11, 12, 72, 22, 35, 28, 6, 37, 24, 9, 39, 55, 18, 73, 67, 74, 75]),
 "lobby": Array[int]([2, 0, 4, 3, 1, 20, 11, 5, 12, 21, 22, 23, 8, 6, 24, 13, 19, 25]),
 "mall": Array[int]([0, 1, 41, 55, 2, 3, 4, 20, 5, 11, 22, 12, 8, 35, 21, 24, 56, 13, 27, 54, 57, 23, 19, 58, 59, 10, 6, 60, 33, 61, 62, 18, 63, 64, 65]),
 "museum": Array[int]([2, 0, 3, 1, 4, 26, 8, 5, 6, 11, 27, 22, 14, 28, 29, 30, 31, 24, 32, 33, 9, 21, 34, 19, 35, 36, 13, 37, 38, 39, 40, 12]),
-"office": Array[int]([2, 0, 3, 1, 4, 20, 11, 5, 8, 80, 33, 47, 22, 21, 24]),
-"office80": Array[int]([0, 2, 3, 1, 4, 27, 5, 8, 6, 52, 11, 47, 74, 13, 75, 22, 76, 24, 14, 77, 28, 78, 79]),
-"penthouse": Array[int]([0, 1, 4, 2, 3, 55, 27, 8, 89, 86, 5, 6, 11, 84, 35, 71, 31, 22, 24, 9, 13, 39, 90, 91, 10, 82, 14, 40, 28]),
-"radio": Array[int]([0, 4, 2, 3, 1, 5, 46, 11, 8, 85, 27, 22, 35, 9, 6, 33, 21, 86, 24, 13, 40]),
+"office": Array[int]([2, 0, 3, 1, 4, 20, 11, 5, 8, 81, 33, 47, 22, 21, 24]),
+"office80": Array[int]([0, 2, 3, 1, 4, 27, 5, 8, 6, 52, 11, 47, 76, 13, 68, 22, 77, 24, 14, 78, 28, 79, 80]),
+"penthouse": Array[int]([0, 1, 4, 2, 3, 55, 27, 8, 91, 88, 5, 6, 11, 66, 35, 67, 31, 22, 24, 9, 13, 39, 92, 82, 10, 85, 14, 40, 28]),
+"radio": Array[int]([0, 4, 2, 3, 1, 5, 46, 11, 8, 87, 27, 22, 35, 9, 6, 33, 21, 88, 24, 13, 40]),
 "theater": Array[int]([0, 1, 4, 3, 2, 23, 49, 5, 20, 11, 12, 50, 35, 19, 33, 28, 13, 51, 8, 52, 40, 6, 53, 24]),
-"tv_studio": Array[int]([0, 1, 4, 3, 6, 5, 20, 11, 81, 8, 82, 28, 83, 9, 27, 35, 84, 23, 40, 12, 10, 22, 44, 21])
+"tv_studio": Array[int]([0, 1, 4, 3, 6, 5, 20, 11, 84, 8, 85, 28, 86, 9, 27, 35, 66, 23, 40, 12, 10, 22, 44, 21]),
+"white_room": Array[int]([1, 0, 4, 3, 5, 6, 8, 35, 11, 66, 67, 27, 68])
 }
 metadata/shaders = {
+"amusement_park": Array[String](["res://game/props/pier/bumpers_canvas.gdshader", "res://game/props/pier/bumpers_china.gdshader", "res://game/props/pier/bumpers_worn.gdshader", "res://game/props/pier/carousel_paint.gdshader", "res://game/props/pier/carousel_pictures.gdshader", "res://game/props/pier/food_fireflies.gdshader", "res://game/props/pier/food_heap.gdshader", "res://game/props/pier/food_steam.gdshader", "res://game/props/pier/food_taffy.gdshader", "res://game/props/pier/food_threads.gdshader", "res://game/props/pier/food_web.gdshader", "res://game/props/pier/fun_house_glass.gdshader", "res://game/props/pier/fun_house_lean.gdshader", "res://game/props/pier/fun_house_maze.gdshader", "res://game/props/pier/fun_house_mirror.gdshader", "res://game/props/pier/moon_flat.gdshader", "res://game/props/pier/moon_stars.gdshader", "res://game/props/pier/moon_water.gdshader", "res://game/props/pier/pier_bulbs.gdshader", "res://game/props/pier/rolling_cells.gdshader", "res://game/props/pier/rolling_clown.gdshader", "res://game/props/pier/rolling_mold.gdshader", "res://game/props/pier/rolling_reels.gdshader", "res://game/props/pier/rolling_water.gdshader", "res://game/props/pier/story_litter.gdshader", "res://game/props/pier/story_puddle.gdshader", "res://game/props/pier/throwing_bulbs.gdshader", "res://game/props/pier/throwing_ring.gdshader", "res://game/props/pier/wheel_beam.gdshader", "res://game/theater/mutoscope_card.gdshader"]),
 "aquarium": Array[String](["res://game/props/aquarium/fish.gdshader", "res://game/props/aquarium/fish_dry.gdshader", "res://game/props/aquarium/keepers_algae.gdshader", "res://game/props/aquarium/keepers_gauge.gdshader", "res://game/props/aquarium/keepers_lamp.gdshader", "res://game/props/aquarium/keepers_locker_sea.gdshader", "res://game/props/aquarium/keepers_screen.gdshader", "res://game/props/aquarium/pane.gdshader", "res://game/props/aquarium/pool_dry.gdshader", "res://game/props/aquarium/pool_hand.gdshader", "res://game/props/aquarium/pool_print.gdshader", "res://game/props/aquarium/pool_ripple_light.gdshader", "res://game/props/aquarium/pool_sand.gdshader", "res://game/props/aquarium/pool_scope.gdshader", "res://game/props/aquarium/pool_surface.gdshader", "res://game/props/aquarium/pool_tide.gdshader", "res://game/props/aquarium/pool_tide_surface.gdshader", "res://game/props/aquarium/pool_wet.gdshader", "res://game/props/aquarium/scenery.gdshader", "res://game/props/aquarium/scenery_backdrop.gdshader", "res://game/props/aquarium/scenery_brass.gdshader", "res://game/props/aquarium/scenery_drift.gdshader", "res://game/props/aquarium/scenery_dry.gdshader", "res://game/props/aquarium/scenery_shaft.gdshader", "res://game/props/aquarium/scenery_soft.gdshader", "res://game/props/aquarium/shop_globe.gdshader", "res://game/props/aquarium/shop_steam.gdshader", "res://game/props/aquarium/soft_arm.gdshader", "res://game/props/aquarium/soft_arm_dry.gdshader", "res://game/props/aquarium/soft_body.gdshader", "res://game/props/aquarium/soft_cloak.gdshader", "res://game/props/aquarium/soft_column.gdshader", "res://game/props/aquarium/soft_deep.gdshader", "res://game/props/aquarium/soft_eye.gdshader", "res://game/props/aquarium/soft_glass.gdshader", "res://game/props/aquarium/soft_gulper.gdshader", "res://game/props/aquarium/soft_jelly.gdshader", "res://game/props/aquarium/soft_lure.gdshader", "res://game/props/aquarium/soft_rod.gdshader", "res://game/props/aquarium/surface.gdshader", "res://game/props/aquarium/well_giant.gdshader", "res://game/props/aquarium/well_inside.gdshader", "res://game/props/aquarium/well_pane.gdshader", "res://game/props/aquarium/well_snow.gdshader", "res://game/props/aquarium/well_surface.gdshader", "res://game/props/aquarium/well_thing.gdshader", "res://game/props/aquarium/well_tower.gdshader", "res://game/props/aquarium/well_wall.gdshader"]),
 "arcade": Array[String](["res://game/arcade/screen.gdshader"]),
 "bowling": Array[String](["res://game/music/paper.gdshader", "res://game/props/bowling/ball.gdshader", "res://game/props/bowling/bar_bottle.gdshader", "res://game/props/bowling/bar_neon.gdshader", "res://game/props/bowling/bar_neon_glow.gdshader", "res://game/props/bowling/drink_glass.gdshader", "res://game/props/bowling/drink_liquid.gdshader", "res://game/props/bowling/jukebox_bubbles.gdshader", "res://game/props/bowling/lane_wood.gdshader", "res://game/props/bowling/pin.gdshader", "res://game/props/bowling/pool_ball.gdshader"]),
@@ -532,5 +540,6 @@ metadata/shaders = {
 "penthouse": Array[String](["res://game/props/penthouse/bedroom_falling.gdshader", "res://game/props/penthouse/bedroom_water.gdshader", "res://game/props/penthouse/billiard_ball.gdshader", "res://game/props/penthouse/card.gdshader", "res://game/props/penthouse/globe.gdshader", "res://game/props/penthouse/model_paper_window.gdshader", "res://game/props/penthouse/model_spectrum.gdshader", "res://game/props/penthouse/model_tower.gdshader", "res://game/props/penthouse/salon_flame.gdshader", "res://game/props/penthouse/terrace_eyepiece.gdshader", "res://game/props/penthouse/terrace_flame.gdshader", "res://game/props/penthouse/terrace_leaf.gdshader", "res://game/props/penthouse/terrace_water.gdshader"]),
 "radio": Array[String](["res://game/props/radio/foley_sheet.gdshader"]),
 "theater": Array[String](["res://game/music/paper.gdshader", "res://game/theater/beam.gdshader", "res://game/theater/decor_loupe.gdshader", "res://game/theater/decor_paper.gdshader", "res://game/theater/kinema_disc.gdshader", "res://game/theater/kinema_drum.gdshader", "res://game/theater/kinema_mirror.gdshader", "res://game/theater/kinema_plates.gdshader", "res://game/theater/kinema_shadows.gdshader", "res://game/theater/kinema_sheet.gdshader", "res://game/theater/kinema_strip.gdshader", "res://game/theater/kinema_thaumatrope.gdshader", "res://game/theater/mutoscope_card.gdshader", "res://game/theater/screen.gdshader", "res://game/theater/star_ceiling.gdshader", "res://game/theater/trick_dusk.gdshader", "res://game/theater/trick_finder.gdshader", "res://game/theater/trick_windows.gdshader"]),
-"tv_studio": Array[String]([])
+"tv_studio": Array[String]([]),
+"white_room": Array[String](["res://game/props/white_room/bath_water.gdshader", "res://game/props/white_room/behind_program.gdshader", "res://game/props/white_room/capsule_hull.gdshader", "res://game/props/white_room/capsule_quilt.gdshader", "res://game/props/white_room/far_point.gdshader", "res://game/props/white_room/light_wall.gdshader", "res://game/props/white_room/lit_floor.gdshader"])
 }

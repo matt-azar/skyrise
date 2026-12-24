@@ -61,6 +61,9 @@ var _reader: Thread
 var _to_come: Array[Piece] = []
 var _lightmap: Node
 var _clearing := false
+var _old: Node3D # Out of the tree, and being freed.
+var _is_reading := false
+var _at_once := false
 var _doing := ""
 var _budget := BUDGET
 var _slice_began := 0
@@ -142,6 +145,8 @@ func _notification(what: int) -> void:
 				piece.node.free()
 		if is_instance_valid(_lightmap) and not _lightmap.is_inside_tree():
 			_lightmap.free()
+		if is_instance_valid(_old):
+			_old.free()
 		if _loading == self:
 			_loading = null
 			_when_complete.clear()
@@ -200,6 +205,8 @@ func unload_floor() -> void:
 
 ## Unloads the floor over several frames, so the elevator keeps moving.
 func clear_floor() -> void:
+	while _loading != null or _clearing or _is_reading:
+		await _frame
 	if floor_root == null or not is_complete:
 		return
 	_clearing = true
@@ -208,18 +215,24 @@ func clear_floor() -> void:
 	await _breathe(true)
 	_doing = "taking out the old floor"
 	remove_child(_holder) # First, as leaving props may still ask where they are.
-	var old := _let_go()
+	_old = _let_go()
 	_begin_slice(RIDE_BUDGET)
 	await _breathe(true)
+	await _free_old()
+
+
+func _free_old() -> void:
+	_clearing = true
 	_doing = "freeing"
 	# Freeing a floor in one go takes about as long as building it.
-	var pieces: Array[Node] = _groups_of(old)
+	var pieces: Array[Node] = _groups_of(_old)
 	pieces.reverse()
 	for group: Node in pieces:
 		for i: int in range(group.get_child_count() - 1, -1, -1):
 			group.get_child(i).free()
 			await _breathe()
-	old.free()
+	_old.free()
+	_old = null
 	_clearing = false
 
 
@@ -230,15 +243,21 @@ func _let_go() -> Node3D:
 	is_complete = false
 	level = 0
 	base = 0
-	changed.emit()
+	if not _at_once: # Then the next floor is there before anybody hears of it.
+		changed.emit()
 	return old
 
 
 ## Loads a level in the background and adds it a little at a time. Returns false
 ## if it cannot be loaded. During a ride, each frame is kept short. Otherwise
 ## nobody is moving, and it takes longer steps to be done sooner.
-func load_floor(new_level: int, riding := false) -> bool:
-	while _loading != null or _clearing: # One at a time.
+##
+## With `at_once` the old floor stays until the new one has been read, and then they
+## change places within one frame, for a player who walks from one to the other.
+## That frame is as long as the whole floor takes to add, so keep such floors small.
+## `changed` is emitted once, with the new floor in place.
+func load_floor(new_level: int, riding := false, at_once := false) -> bool:
+	while _loading != null or _clearing or _is_reading: # One at a time.
 		await _frame
 	var stop := Building.stop_at(new_level)
 	if stop.is_empty():
@@ -247,7 +266,7 @@ func load_floor(new_level: int, riding := false) -> bool:
 	if new_level != level and holds(new_level):
 		level = new_level
 		return true
-	_loading = self
+	_is_reading = true # The old floor goes on as usual meanwhile.
 	_doing = "reading"
 	var found: Reading
 	if reads_ahead:
@@ -259,12 +278,19 @@ func load_floor(new_level: int, riding := false) -> bool:
 		_reader = null
 	else:
 		found = _read(stop.floor)
+	_is_reading = false
 	if found.holder == null:
-		_loading = null
 		return false
 	if found.is_stale:
 		push_warning("Floor %s changed since it was baked. Run scripts/bake %s." % [stop.floor, stop.floor])
-	unload_floor()
+	_at_once = at_once # From here to `changed`, _breathe() then never waits.
+	if at_once and is_complete:
+		capture()
+		remove_child(_holder)
+		_old = _let_go()
+	else:
+		unload_floor()
+	_loading = self
 	_doing = "adding"
 	_begin_slice(RIDE_BUDGET if riding else BUDGET)
 	level = new_level
@@ -317,7 +343,11 @@ func load_floor(new_level: int, riding := false) -> bool:
 	_loading = null
 	# Set here, because only tall floors have something to hide behind.
 	get_viewport().use_occlusion_culling = floor_root.find_child("Occluder", true, false) != null
+	_at_once = false
 	changed.emit()
+	if _old != null:
+		_begin_slice(RIDE_BUDGET)
+		_free_old()
 	# Let physics see the new floor before anyone stands on it.
 	await get_tree().physics_frame
 	await get_tree().physics_frame
@@ -403,6 +433,8 @@ static func _read_together(paths: Array[String]) -> Array[Resource]:
 
 ## Lets a frame pass if this one has done its share, or in any case with `always`.
 func _breathe(always := false) -> void:
+	if _at_once and not _clearing:
+		return
 	if always or Time.get_ticks_usec() - _slice_began > _budget:
 		await _frame
 		_slice_began = Time.get_ticks_usec()
@@ -439,7 +471,7 @@ func announce() -> void:
 
 ## What the loading is at, for measuring.
 func doing() -> String:
-	return _doing if _loading == self or _clearing else "resting"
+	return _doing if _loading == self or _clearing or _is_reading else "resting"
 
 
 ## Copies the loaded floor's state into the save.

@@ -5,6 +5,7 @@ extends Node
 ##   --rides=22,1,80   Levels to ride to, one after another, from the lobby
 ##   --loads           Reads floors on the main thread and prints what comes in, for
 ##                     scripts/bench --loads
+##   --at-once         Changes the floor in one frame instead, as on stairs between floors
 ##   --pieces          Also lists the long frames and the slowest things to add
 
 const LONG_MS := 50.0
@@ -42,7 +43,7 @@ func _ready() -> void:
 	var results: Array[Dictionary] = []
 	await get_tree().create_timer(2.0).timeout
 	for level: String in Args.value("rides").split(","):
-		results.append(await _ride(level.to_int()))
+		results.append(await _swap(level.to_int()) if Args.has("at-once") else await _ride(level.to_int()))
 		print("ride ", JSON.stringify(results[-1]))
 		if Args.has("pieces"):
 			_print_pieces()
@@ -230,6 +231,27 @@ func _ride(level: int) -> Dictionary:
 		"over_50_ms_after": long_after,
 		"asked_the_card": Shapes.asked,
 		"nodes": int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),
+	}
+
+
+## Changes the floor without the elevator. The frame that does it is the longest.
+func _swap(level: int) -> Dictionary:
+	_times.clear()
+	_long_frames.clear()
+	_watching = true
+	var began := Time.get_ticks_msec()
+	await _game.floors.load_floor(level, false, true)
+	var seconds := (Time.get_ticks_msec() - began) / 1000.0
+	await get_tree().create_timer(3.0).timeout
+	_watching = false
+	_times.sort()
+	return {
+		"to": level,
+		"floor": Building.stop_at(level).floor,
+		"at_once": true,
+		"seconds": snappedf(seconds, 0.1),
+		"longest_ms": snappedf(_times[-1], 0.1),
+		"second_longest_ms": snappedf(_times[-2], 0.1),
 	}
 
 
