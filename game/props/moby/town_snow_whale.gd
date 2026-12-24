@@ -33,8 +33,8 @@ func _ready() -> void:
 	var head := BowlingAssembly.new()
 	head.rounded(Vector3(0.6, 0.42, 0.44), 0.17, Vector3(-0.52, 0.24, 0), snowy)
 	head.ball(Vector3(0.4, 0.36, 0.42), Vector3(-0.72, 0.27, 0), snowy, Vector3.ZERO, 16)
-	head.box(Vector3(0.52, 0.008, 0.02), Vector3(-0.64, 0.115, 0.206), "#5e6f7d r1", Vector3(0, 0, -4))
-	head.box(Vector3(0.52, 0.008, 0.02), Vector3(-0.64, 0.115, -0.206), "#5e6f7d r1", Vector3(0, 0, -4))
+	head.box(Vector3(0.36, 0.008, 0.02), Vector3(-0.56, 0.115, 0.206), "#5e6f7d r1", Vector3(0, 0, -4))
+	head.box(Vector3(0.36, 0.008, 0.02), Vector3(-0.56, 0.115, -0.206), "#5e6f7d r1", Vector3(0, 0, -4))
 	var tail := BowlingAssembly.new()
 	tail.ball(Vector3(0.72, 0.26, 0.26), Vector3(0.66, 0.17, 0), snowy, Vector3(0, 0, -6), 14)
 	for side: float in [-1.0, 1.0]:

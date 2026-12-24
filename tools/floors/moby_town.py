@@ -124,12 +124,12 @@ new("front_chapel", skirting(-5, 5, "#8f9089 r0.8", skip=[(-1.95, -0.45)]) + [
     *[b(0.2, 2.6, 0.09, x, 0, F + 0.045, "#8f9089 r0.8") for x in (-2.1, -0.3)], b(2.3, 0.3, 0.12, -1.2, 2.6, F + 0.06, "#8f9089 r0.8"),
     prism([[-1.25, 0], [1.25, 0], [0, 0.46]], 0.14, -1.2, 2.9, F + 0.07, "#8f9089 r0.8"), prism([[-1.0, 0.04], [1.0, 0.04], [0, 0.38]], 0.16, -1.2, 2.92, F + 0.07, "#6d716e r0.8"),
     *[b(1.38, 0.05, 0.18, -1.2 + s * 0.63, 3.13, F + 0.08, SNOWY, r=0.02, turn=[0, 0, -s * 20]) for s in (-1, 1)], b(1.4, 0.05, 0.34, -1.2, 0, F + 0.17, GRANITE)])
-new("front_chowder", skirting(-6, 6, skip=[(-1.6, -0.4)]) + surround(-1.0) + casing(3.0, 1.6, 1.3, 0.9) + [
+new("front_chowder", skirting(-6, 6, skip=[(0.4, 1.6)]) + surround(1.0) + casing(-3.0, 1.6, 1.3, 0.9) + [
     # The clams, cod and lost gear a fishing house nails to its wall
-    *[tube([[0.9 + i * 0.19, 2.5, F + 0.05], [0.93 + i * 0.19, 2.1, F + 0.06], [0.9 + i * 0.19, 1.75 - 0.1 * (i % 2), F + 0.05]], 0.004, ROPE, sides=4) for i in range(5)], *[tube([[0.86, 2.44 - i * 0.18, F + 0.055], [1.3, 2.38 - i * 0.18, F + 0.07], [1.72, 2.44 - i * 0.18, F + 0.055]], 0.004, ROPE, sides=4) for i in range(5)],
-    *[sph(0.09, 0.09, 0.09, 0.95 + i * 0.24, 2.36, F + 0.06, "#6b5a3e r0.7") for i in range(4)],
-    b(0.03, 0.03, 0.4, -1.0, 2.62, F + 0.2, IRON), tube([[-1.0, 2.3, F], [-1.0, 2.62, F + 0.36]], 0.01, IRON)])
-new("front_office", skirting(-2.15, 2.15, skip=[(-0.65, 0.55)]) + surround(-0.05) + [
+    *[tube([[-1.7 + i * 0.19, 2.5, F + 0.05], [-1.67 + i * 0.19, 2.1, F + 0.06], [-1.7 + i * 0.19, 1.75 - 0.1 * (i % 2), F + 0.05]], 0.004, ROPE, sides=4) for i in range(5)], *[tube([[-1.74, 2.44 - i * 0.18, F + 0.055], [-1.3, 2.38 - i * 0.18, F + 0.07], [-0.88, 2.44 - i * 0.18, F + 0.055]], 0.004, ROPE, sides=4) for i in range(5)],
+    *[sph(0.09, 0.09, 0.09, -1.65 + i * 0.24, 2.36, F + 0.06, "#6b5a3e r0.7") for i in range(4)],
+    b(0.03, 0.03, 0.4, 1.0, 2.62, F + 0.2, IRON), tube([[1.0, 2.3, F], [1.0, 2.62, F + 0.36]], 0.01, IRON)])
+new("front_office", skirting(-2.15, 2.15, skip=[(-0.55, 0.65)]) + surround(0.05) + [
     b(0.32, 0.22, 0.012, 0.95, 1.45, F + 0.006, BRASS), b(0.03, 0.14, 0.26, 0.75, 0, F + 0.16, IRON), b(0.24, 0.012, 0.02, 0.75, 0.13, F + 0.16, IRON)])
 
 # The gallery overhead stands on these. x is the post's, and the edge above runs along x.
@@ -151,6 +151,7 @@ def pile(rows, r=0.34, long=0.9):
     return out
 new("casks", pile((3, 2, 1)) + [hit(2.05, 0.6, 0.9, 0, 0, 0), hit(1.2, 1.7, 0.9, 0, 0, 0), snow(0.5, 0.6, 0, 1.84, 0, 0.07), snow(0.4, 0.5, 0.7, 1.24, 0.05, 0.05), snow(0.36, 0.5, -0.72, 1.25, -0.02, 0.05), b(0.12, 0.1, 0.8, -1.02, 0, 0, OAK, turn=[0, 0, 20]), b(0.12, 0.1, 0.8, 1.02, 0, 0, OAK, turn=[0, 0, -20])])
 new("casks_two", cask(-0.36, 0, 0, 0.3, 0.84, lying=False) + cask(0.34, 0, 0.05, 0.28, 0.78, lying=False) + [hit(0.6, 0.86, 0.6, -0.36, 0, 0), hit(0.56, 0.8, 0.56, 0.34, 0, 0.05), snow(0.46, 0.46, -0.36, 0.81, 0, 0.09), snow(0.42, 0.42, 0.34, 0.75, 0.05, 0.05)])
+new("barrels", cask(-0.36, 0, 0, 0.3, 0.84, lying=False) + cask(0.34, 0, 0.05, 0.28, 0.78, lying=False) + [hit(0.6, 0.86, 0.6, -0.36, 0, 0), hit(0.56, 0.8, 0.56, 0.34, 0, 0.05), b(0.16, 0.06, 0.1, -0.36, 0.83, 0, OAK, r=0.02), cyl(0.3, 0.02, 0.34, 0.77, 0.05, OAK)])
 new("bollard", [lathe([[0.17, 0], [0.17, 0.05], [0.12, 0.09], [0.11, 0.42], [0.17, 0.5], [0.18, 0.55], [0.13, 0.62], [0, 0.64]], 0, 0, 0, IRON, 16), hit(0.32, 0.62, 0.32, 0, 0, 0), snow(0.28, 0.28, 0, 0.605, 0, 0.07),
     *[tube([[0.135 * math.cos(a / 12 * math.tau), 0.16 + k * 0.045 + a / 12 * 0.02, 0.135 * math.sin(a / 12 * math.tau)] for a in range(13)], 0.02, ROPE, sides=5) for k in range(4)]])
 new("anchors", [
@@ -235,12 +236,12 @@ new("mess_table", [s(2.3, 0.06, 0.8, 0, 0.7, 0, "moby_beam"), *[b(0.09, 0.7, 0.6
 new("mess_bench", [s(2.1, 0.045, 0.3, 0, 0.42, 0, "moby_beam"), *[b(0.06, 0.42, 0.26, x, 0, 0, "moby_beam") for x in (-0.8, 0.8)], b(1.6, 0.07, 0.035, 0, 0.27, 0, "moby_beam")], seats=[{"at": [x, 0.465, 0], "size": [0.65, 0.6, 0.4]} for x in (-0.68, 0, 0.68)])
 new("settle", [s(1.7, 0.05, 0.45, 0, 0.42, 0.03, "moby_beam"), s(1.7, 1.3, 0.04, 0, 0, -0.2, "moby_board"), b(1.7, 0.4, 0.03, 0, 0, 0.22, "moby_board"), *[prism([[-0.24, 0], [0.24, 0], [0.24, 0.62], [0.06, 0.74], [0.0, 1.3], [-0.24, 1.3]], 0.05, x, 0, 0, "moby_beam", turn=[0, -90, 0], solid=True) for x in (-0.86, 0.86)]], seats=[{"at": [x, 0.47, 0.05], "size": [0.75, 0.7, 0.5]} for x in (-0.42, 0.42)])
 new("prep_table", [s(1.7, 0.06, 0.72, 0, 0.8, 0, "moby_beam"), *[b(0.08, 0.8, 0.08, x, 0, z, "moby_beam") for x in (-0.76, 0.76) for z in (-0.28, 0.28)], b(1.56, 0.03, 0.6, 0, 0.18, 0, "moby_beam"), hit(1.6, 0.8, 0.6, 0, 0, 0),
-    *[lathe([[0, 0], [0.12, 0], [0.16, 0.2], [0.15, 0.21], [0.11, 0.02], [0, 0.02]], x, 0.21, 0, CLAY, 14) for x in (-0.5, -0.1)], b(0.4, 0.26, 0.4, 0.45, 0.21, 0, "moby_canvas", r=0.09)], script=SCRIPT + "recipe")
+    *[lathe([[0, 0], [0.12, 0], [0.16, 0.2], [0.15, 0.21], [0.11, 0.02], [0, 0.02]], x, 0.21, 0, CLAY, 14) for x in (-0.5, -0.1)], b(0.4, 0.26, 0.4, 0.45, 0.21, 0, "#8a7c5e r1", r=0.09), b(0.12, 0.08, 0.12, 0.45, 0.45, 0, "#8a7c5e r1", r=0.03)], script=SCRIPT + "recipe")
 new("dresser", [s(1.25, 0.85, 0.42, 0, 0, 0, "moby_board"), s(1.3, 0.05, 0.46, 0, 0.85, 0, "moby_beam"), *[b(0.05, 1.3, 0.26, x, 0.9, -0.08, "moby_beam") for x in (-0.62, 0.62)], *[b(1.2, 0.03, 0.24, 0, y, -0.08, "moby_beam") for y in (1.28, 1.64, 2.0)], b(1.35, 0.06, 0.32, 0, 2.2, -0.06, "moby_beam"), b(1.24, 1.3, 0.02, 0, 0.9, -0.2, "moby_board"),
     *[q for side in (-1, 1) for q in (b(0.55, 0.62, 0.02, side * 0.3, 0.12, 0.215, "moby_beam"), sph(0.03, 0.03, 0.03, side * 0.06, 0.45, 0.235, IRON, 8))],
     *[cyl(0.23, 0.012, -0.46 + i * 0.23, y + 0.145, -0.13, ["#8f8b7c r0.35", "#566a74 r0.35"][(i + k) % 2], turn=[78, 0, 0]) for k, y in enumerate((1.28, 1.64)) for i in range(5)],
     *[cyl(0.075, 0.09, -0.45 + i * 0.18, 2.03, -0.06, [CLAY, PEWTER, "#5f5a50 r0.5"][i % 3]) for i in range(6)], cyl(0.2, 0.05, 0.35, 0.9, 0.05, "#a07c48 r0.9"), cyl(0.26, 0.3, -0.35, 0.9, 0.02, "#6d675c r0.5"), cyl(0.27, 0.025, -0.35, 1.2, 0.02, OAK)])
-new("harpoon_rack", [b(1.5, 0.1, 0.09, 0, 1.75, 0.05, "moby_beam"), b(1.5, 0.1, 0.14, 0, 0.12, 0.07, "moby_beam"), *[b(0.03, 0.05, 0.08, -0.65 + i * 0.26, 1.77, 0.13, "moby_beam") for i in range(6)]], script=SCRIPT + "harpoons")
+new("harpoon_rack", [b(1.8, 0.1, 0.09, 0.08, 1.75, 0.05, "moby_beam"), b(1.8, 0.1, 0.14, 0.08, 0.12, 0.07, "moby_beam"), *[b(0.03, 0.05, 0.08, -0.65 + i * 0.26, 1.77, 0.13, "moby_beam") for i in range(6)]], script=SCRIPT + "harpoons")
 herring = [b(3.0, 0.03, 0.03, 0, -0.03, 0, OAK)]
 for i in range(15):
     x = -1.4 + i * 0.2 + dice.uniform(-0.03, 0.03)
@@ -274,7 +275,7 @@ for i in range(26): # "A circle of these slabs laced together", ten feet high, w
     lean, long = 17.2, 2.86
     bx, bz = math.sin(a) * 0.86, math.cos(a) * 0.86
     wig += [prism([[-0.115, 0], [0.115, 0], [0.022, long], [-0.022, long]], 0.014, bx * 0.51, 0.0, bz * 0.51, ["#1b1a18 r0.35", "#26231f r0.4", "#141413 r0.35"][i % 3], turn=[-lean, math.degrees(a), 0])]
-for y, r in ((0.5, 0.78), (1.15, 0.585), (1.8, 0.39)):
+for y, r in ((0.5, 0.725), (1.15, 0.525), (1.8, 0.325)):
     wig += [tube([[math.sin(math.radians(38 + i * 284 / 24)) * r, y, math.cos(math.radians(38 + i * 284 / 24)) * r] for i in range(25)], 0.011, ROPE, sides=5)]
 wig += [tube([[math.sin(i * 0.7) * 0.03, 2.7, math.cos(i * 0.7) * 0.03], [math.sin(i * 0.7) * 0.08, 2.95, math.cos(i * 0.7) * 0.08], [math.sin(i * 0.7) * 0.17, 2.98 - 0.04 * (i % 3), math.cos(i * 0.7) * 0.17]], 0.005, "#3a332a r1", sides=4) for i in range(18)]
 wig += [hit(0.36, 1.9, 0.1, math.sin(math.radians(a)) * 0.74, 0, math.cos(math.radians(a)) * 0.74) | {"turn": [0, a, 0]} for a in range(50, 320, 24)]
@@ -290,13 +291,13 @@ new("stool", [cyl(0.32, 0.05, 0, 0.66, 0, "moby_beam", solid=True), *[tube([[mat
 
 def half_model(long, tone, mat2):
     """A half model as builders made them: boards the shape of each waterline, pinned one on the other."""
-    out = [b(long + 0.14, 0.24, 0.015, 0, 0, 0.007, OAK)]
+    out = [b(long + 0.14, 0.3, 0.015, 0, 0, 0.007, OAK)]
     for i, (wide, back, fore) in enumerate(((0.012, 0.9, 0.84), (0.034, 0.93, 0.9), (0.05, 0.96, 0.94), (0.058, 0.99, 0.97), (0.062, 1, 1))):
         pts = [[-long / 2 * back, 0], [long / 2 * fore, 0], [long / 2 * fore * 0.93, wide * 0.35], [long / 2 * fore * 0.72, wide * 0.8], [long * 0.1, wide], [-long * 0.28, wide * 0.94], [-long / 2 * back * 0.9, wide * 0.62], [-long / 2 * back, wide * 0.3]]
-        out.append(prism(pts, 0.022, 0, 0.05 + i * 0.022 - wide / 2 + 0.011, 0.015 + wide / 2, tone if i > 2 else mat2, turn=[90, 0, 0]))
-    return out + [b(long * 0.97, 0.008, 0.05, 0, 0.16, 0.04, BONE)] + [cyl(0.01, 0.055, x * long, 0.165, 0.028, OAK) for x in (-0.28, 0.02, 0.3)] + [tube([[long * 0.48, 0.165, 0.02], [long * 0.6, 0.2, 0.02]], 0.004, OAK)]
+        out.append(prism(pts, 0.034, 0, 0.05 + i * 0.034 - wide / 2 + 0.017, 0.015 + wide / 2, tone if i > 2 else mat2, turn=[90, 0, 0]))
+    return out + [b(long * 0.97, 0.008, 0.05, 0, 0.222, 0.04, BONE)] + [cyl(0.01, 0.055, x * long, 0.226, 0.028, OAK) for x in (-0.28, 0.02, 0.3)] + [tube([[long * 0.48, 0.226, 0.02], [long * 0.6, 0.26, 0.02]], 0.004, OAK)]
 new("half_model", half_model(0.95, "#1d1f1e r0.4", "#7a4a34 r0.5")); new("half_model_small", half_model(0.7, "#3a2f22 r0.4", "#8b7a58 r0.5"))
-new("counting_beams", [b(7.9, 0.2, 0.18, 0, 3.68, z, "moby_beam") for z in (-1.1, 1.1)] + [b(7.9, 0.1, 0.03, 0, 0.0, s * 2.07, "moby_beam") for s in (-1, 1)] + [b(7.9, 0.06, 0.05, 0, 1.0, -2.06, "moby_beam")])
+new("counting_beams", [b(7.9, 0.2, 0.18, 0, 3.68, z, "moby_beam") for z in (-1.1, 1.1)] + [b(7.9, 0.1, 0.03, 0, 0.0, s * 2.07, "moby_beam") for s in (-1, 1)] + [b(7.9, 0.06, 0.05, 0, 1.0, -2.06, "moby_beam")] + [b(0.16, 3.72, 0.16, 3.9, 0, z, "moby_beam") for z in (-2.05, 2.05)])
 new("snuff_lamp", [lathe([[0, 0], [0.07, 0], [0.075, 0.012], [0.02, 0.03], [0.016, 0.12], [0.05, 0.15], [0.055, 0.19], [0.03, 0.22], [0, 0.225]], 0, 0, 0, BRASS, 16)], script=SCRIPT + "lamp")
 
 LANE_W, LANE_E = 8.0, 12.0
@@ -343,14 +344,14 @@ def place():
     put("bowls", "bowls", 14.35, -11.25, 0, 1.0); put("milk", "jug", 15.85, -11.35, 0, 1.0); look("milk_look", 15.85, -11.35, 1.12, "Taste the milk", "There was a fishy flavor to the milk, too, which I could not at all account for.", [0.24, 0.26, 0.24], sound="moby_town_sip")
     paper("accounts", "accounts", 18.2, -11.25, 0, 1.03); put("necklace", "necklace", 19.2, -11.35, 0, 1.0); look("necklace_look", 19.2, -11.3, 1.14, "Try on the necklace", "Codfish vertebra, polished. It is cold, and then it is not.", [0.26, 0.3, 0.2], sound="moby_town_beads")
     put("counter_lamp", "snuff_lamp", 17.3, -11.4, 0, 1.0); put("slate", "print", 16.6, -11.3, 0, 2.45, picture="slate", width=0.7, chains=True)
-    put("harpoon_rack", "harpoon_rack", 12.08, -10.0, 90); put("rule", "sign_board", 12.1, -10.0, 90, 2.35, picture="rule", width=1.05)
+    put("harpoon_rack", "harpoon_rack", 12.08, -10.0, 90); put("rule", "sign_board", 12.1, -10.0, 90, 2.68, picture="rule", width=1.05)
     put("dresser", "dresser", 12.32, -13.95, 90); put("prep_table", "prep_table", 19.55, -13.3, -90); paper("recipe", "recipe", 19.91, -13.3, -90, 1.62, standing=True, fixed=True)
-    put("biscuit_barrel", "casks_two", 13.4, -14.55); put("tub", "tub", 18.4, -14.55)
+    put("biscuit_barrel", "barrels", 13.4, -14.55); put("tub", "tub", 18.4, -14.55)
     for i, z in enumerate((-8.6, -5.6)):
         put(f"table_{i + 1}", "mess_table", 16.9, z); put(f"mess_bench_{i + 1}a", "mess_bench", 16.9, z - 0.66); put(f"mess_bench_{i + 1}b", "mess_bench", 16.9, z + 0.66, 180); put(f"lamp_{i + 1}", "hanging_lamp", 16.9, z, 0, 3.5)
     put("beams", "beams", 16, -9); put("herring_1", "herring", 17.8, -10.2, 0, 3.4); put("herring_2", "herring", 14.0, -12.6, 0, 3.4)
     put("cow", "print", 16.4, -3.09, 180, 1.75, picture="cow", width=1.05, framed=True, note="Hosea’s brindled cow, looking very slip-shod."); put("nantucket", "print", 14.2, -3.09, 180, 2.0, picture="nantucket", width=0.62, framed=True, note="Nantucket! Take out your map and look at it.")
-    put("settle", "settle", 14.2, -3.36, 180); put("scold", "door", 18.95, -3.08, 180, what="scold"); put("shirt", "shirt", 17.75, -3.08, 180); put("nets", "nets", 19.9, -8.1, -90, 1.7); put("oar_1", "oar", 19.86, -5.55, -86, 0); put("oar_2", "oar", 19.86, -5.75, -92, 0)
+    put("settle", "settle", 14.2, -3.36, 180); put("scold", "door", 18.95, -3.08, 180, what="scold"); put("shirt", "shirt", 17.75, -3.08, 180); put("nets", "nets", 19.84, -8.1, -90, 1.7); put("oar_1", "oar", 19.78, -5.5, -86, 0); put("oar_2", "oar", 19.78, -5.72, -92, 0)
     # The counting house
     put("desk", "desk", 16.0, -1.15); put("chair_peleg", "chair_peleg", 16.55, -2.1); put("chair_bildad", "chair_bildad", 15.35, -2.15); put("wigwam", "wigwam", 18.75, 0.15, -100); put("wigwam_chair", "chair_peleg", 18.95, 0.13, -95)
     put("mail", "mail", 13.75, -2.75); put("safe", "safe", 19.45, -2.55); put("chart", "print", 16.1, -2.91, 0, 1.95, picture="chart", width=1.5, framed=True, note="The Line runs through the middle of it. So does a dotted one, in ink.")
@@ -359,7 +360,7 @@ def place():
     paper("stores", "stores", 16.0, 0.94, 180, 1.075); paper("bible", "bible", 15.27, -1.4, 0, 0.845); paper("tract", "tract", 15.45, -0.92, 14, 0.795); paper("lading", "lading", 16.7, -0.86, -10, 0.795); put("desk_lamp", "snuff_lamp", 16.12, -1.4, 0, 0.79)
 
     lights = [Lt(f"town_{id}", x, z, y, (0.2, 0.2), e, r, c, panel=False) for id, x, z, y, e, r, c in (
-        *[(f"street_{i + 1}", x, 4.0, 2.4, 1.3, 7, OIL) for i, x in enumerate((-17.4, -12.7, -5.3, 5.3, 12.7, 18.9))], ("window", -5.4, 2.1, 1.7, 0.7, 3.5, OIL), ("lane_dusk", 10, -11.5, 3.5, 0.9, 8, DUSK), ("lane_lamp", 11.3, -8, 2.3, 0.9, 5, "#ff6a48"), ("sword_fish", 8.6, -13.35, 1.7, 0.6, 3.5, "#ff5a40"), ("lane_mouth", 11.4, 0.4, 2.8, 0.8, 5, OIL),
+        *[(f"street_{i + 1}", x, 4.0, 2.4, 1.3, 7, OIL) for i, x in enumerate((-17.4, -12.7, -5.3, 5.3, 12.7, 18.9))], ("window", -5.4, 2.1, 1.7, 0.7, 3.5, OIL), ("lane_dusk", 10, -11.5, 3.5, 0.9, 8, DUSK), ("lane_lamp", 11.3, -8, 2.3, 0.9, 5, "#ff6a48"), ("sword_fish", 8.6, -13.35, 1.7, 0.6, 3.5, "#ff5a40"), ("pots", 9.9, -6.4, 1.7, 0.7, 3, OIL), ("lane_mouth", 11.4, 0.4, 2.8, 0.8, 5, OIL),
         ("table_1", 16.9, -8.6, 2.3, 1.5, 6.5, OIL), ("table_2", 16.9, -5.6, 2.3, 1.5, 6.5, OIL), ("kitchen", 16.6, -12.4, 2.6, 1.2, 6, OIL), ("pots_door", 13.2, -8, 2.6, 0.6, 5, OIL), ("bar", 13.4, -12.8, 2.5, 0.8, 4.5, OIL),
         ("desk", 16.0, -0.5, 2.6, 1.2, 5.5, OIL), ("mail", 13.7, -1.5, 2.4, 0.9, 4, OIL), ("wigwam", 18.3, -0.9, 2.3, 0.7, 4, OIL))]
     return {"props": on(WHARF, *q), "lights": on(WHARF, *lights)}
@@ -367,5 +368,5 @@ def place():
 
 def V(name, x, z, yaw, pitch=0, y=1.67, **k): return {"name": name, "level": 55, "at": [x, y, z], "yaw": yaw, "pitch": pitch, **k}
 VIEWS = [V("arrival", 0.3, 1.9, 205, 0), V("west", -3.5, 2.7, 82, 0), V("east", 3.0, 3.0, 285, 0), V("inn", -13.4, 3.4, 330, 8), V("crane", -11.5, 2.4, 105, 2), V("shop", -5.4, 3.5, 0, 0), V("organ", -2.7, 3.4, 5, -4), V("pump", 5.4, 3.3, 345, -4), V("whale", 14.6, 2.9, 245, -14),
-    V("counting_front", 15.4, 4.1, 350, 8), V("lane", 11.0, 0.6, 5, 2), V("pots", 9.2, -8.8, 300, 14), V("lane_back", 10.2, -14, 170, 0), V("sword_fish", 10.8, -11.6, 60, 0), V("chowder", 12.8, -4.2, 325, -4), V("hearth", 14.0, -12.6, 330, -8), V("counter", 16.4, -9.6, 0, -8), V("cow", 16.6, -6.6, 200, 2),
+    V("counting_front", 15.4, 4.1, 350, 8), V("lane", 11.0, 0.6, 5, 2), V("pots", 9.0, -7.9, 303, 24), V("lane_back", 10.2, -14, 170, 0), V("sword_fish", 10.8, -11.6, 60, 0), V("chowder", 12.8, -4.2, 325, -4), V("hearth", 14.0, -12.6, 330, -8), V("counter", 16.4, -9.6, 0, -8), V("cow", 16.6, -6.6, 200, 2),
     V("harpoons", 14.0, -9.6, 95, 0), V("counting", 12.7, -0.2, 285, -4), V("desk", 16.0, 0.35, 0, -20), V("wigwam", 16.6, -0.6, 262, 0), V("mail", 13.7, -1.0, 0, -4), V("kitchen", 17.4, -12.3, 290, -10), V("tracks", 1.0, 4.0, 20, -42)]

@@ -26,7 +26,7 @@ func _ready() -> void:
 			var way := Vector2.from_angle(dice.randf() * TAU) * sqrt(dice.randf()) * 0.2
 			var size := Vector3(0.022, 0.012, 0.018) if kind == "clam" else Vector3(0.045, 0.012, 0.03)
 			made.ball(size, at + Vector3(way.x, 0.324, way.y), ["#cbbd9c r0.5", "#8f5b48 r0.5", "#d6cdb4 r0.4"][i % 3], Vector3(0, dice.randf() * 180.0, 0), 7)
-		PierFood.steam(self, at + Vector3(0, 0.33, 0.02), 0.5, 1.0, 0.2)
+		PierFood.steam(self, at + Vector3(0, 0.33, 0.02), 0.4, 0.9, 0.12)
 		var ladle := pivot(at + Vector3(0.08, 0.33, 0.06))
 		var spoon := BowlingAssembly.new()
 		spoon.lathe([Vector2(0, -0.035), Vector2(0.032, -0.025), Vector2(0.045, 0), Vector2(0.041, 0), Vector2(0.028, -0.02), Vector2(0, -0.03)], Vector3.ZERO, "#7d7f80 r0.45 m0.8", Vector3.ZERO, 14)
@@ -42,7 +42,7 @@ func _ready() -> void:
 		embers.ball(Vector3(0.09, 0.06, 0.07) * dice.randf_range(0.6, 1.2), Vector3(dice.randf_range(-0.95, 0.95), 0.13, dice.randf_range(-0.16, 0.2)), "#ff5216 g1.5" if i % 3 else "#2a1a14 r1", Vector3(0, dice.randf() * 180.0, 0), 7)
 	part(embers.build(), Vector3.ZERO)
 	HotelFlames.lay(self, Vector3(0, 0.12, 0.02), Vector2(2.1, 0.62))
-	_light = lamp(Vector3(0, 0.75, 0.75), Color("ff8a3c"), 1.6, 5.5)
+	_light = lamp(Vector3(0, 0.75, 0.75), Color("ffa05c"), 1.2, 5.5)
 	loop("loop_moby_town_fire", Vector3(0, 0.4, 0.2), -9.0, 12.0).autoplay = true
 	loop("loop_moby_town_boil", Vector3(0, 0.9, 0.2), -15.0, 6.0).autoplay = true
 	Blocks.light_from_probes(self)
@@ -51,7 +51,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_clock += delta
-	_light.light_energy = 1.6 + 0.22 * sin(_clock * 8.0) * sin(_clock * 3.1) + 0.12 * sin(_clock * 15.0)
+	_light.light_energy = 1.2 + 0.22 * sin(_clock * 8.0) * sin(_clock * 3.1) + 0.12 * sin(_clock * 15.0)
 
 
 func _ladle(_player: Player, kind: String) -> void:

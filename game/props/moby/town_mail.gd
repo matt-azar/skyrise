@@ -33,8 +33,8 @@ func _ready() -> void:
 	_letters = Building.read_json(WORDS).letters
 	for i: int in 10:
 		var bag := pivot(_spot(i))
-		part(_bag(), Vector3.ZERO, bag)
-		part(MobyTownPrint.sheet("bag_%d" % i, 0.25), Vector3(0, 0.02, 0.128), bag).visibility_range_end = 12.0
+		part(_bag(i), Vector3.ZERO, bag)
+		part(MobyTownPrint.sheet("bag_%d" % i, 0.24), Vector3(0, -0.09, 0.128), bag).visibility_range_end = 12.0
 		_bags.append(bag)
 	for i: int in _letters.size():
 		var one := part(Blocks.box_mesh(Vector3(0.15, 0.004, 0.095), ["#c5b68e r0.95", "#b8aa86 r0.95", "#cbbd98 r0.95"][i % 3]), Vector3(-0.7 + sin(i * 2.3) * 0.012, 0.749 + i * 0.0045, 0.24 + cos(i * 1.9) * 0.01))
@@ -79,7 +79,7 @@ func wanted() -> int:
 
 func choose(bag: int) -> void:
 	chosen = posmod(bag, 10)
-	_marker.position = _spot(chosen) + Vector3(0, 0.03, 0.13)
+	_marker.position = _spot(chosen) + Vector3(0, -0.08, 0.13)
 
 
 ## Puts the letter in the chosen bag.
@@ -173,12 +173,27 @@ func _spot(i: int) -> Vector3:
 	return FIRST + Vector3(i % ACROSS * SLOT.x, 0.635 * (1 - floori(float(i) / ACROSS)) - 0.05, 0)
 
 
-## A canvas bag slumped in its pigeonhole, with its neck open.
-func _bag() -> Mesh:
+## A canvas bag slumped in its pigeonhole, tied at the neck. No two sag alike.
+func _bag(which: int) -> Mesh:
 	var made := BowlingAssembly.new()
-	made.whole(Shapes.lathe(PackedVector2Array([Vector2(0, -0.28), Vector2(0.12, -0.28), Vector2(0.15, -0.23), Vector2(0.155, -0.08), Vector2(0.14, 0.06), Vector2(0.105, 0.13), Vector2(0.12, 0.2), Vector2(0.11, 0.2), Vector2(0.095, 0.13), Vector2(0, 0.08)]),
-			Blocks.material("moby_canvas_loose"), 16, Vector2(1.0, 0.78)), Transform3D.IDENTITY)
-	made.whole(Shapes.lathe(PackedVector2Array([Vector2(0.1, 0.12), Vector2(0.115, 0.128), Vector2(0.115, 0.14), Vector2(0.1, 0.148)]), Blocks.material("#8f7a55 r0.95"), 16, Vector2(1.0, 0.78)), Transform3D.IDENTITY)
+	var cloth: String = ["#8f8263 r1", "#857658 r1", "#978a6d r1"][which % 3]
+	var fold := "#6a5d43 r1"
+	var dice := RandomNumberGenerator.new()
+	dice.seed = which + 3
+	var lean := dice.randf_range(-7.0, 7.0)
+	var full := dice.randf_range(0.86, 1.04)
+	made.rounded(Vector3(0.29, 0.2, 0.22), 0.085, Vector3(0, -0.18, 0), cloth)
+	made.ball(Vector3(0.28, 0.3 * full, 0.21), Vector3(sin(lean) * 0.01, -0.09, 0), cloth, Vector3(0, 0, lean), 16)
+	made.ball(Vector3(0.13, 0.13, 0.12), Vector3(-0.09, -0.19, 0.04), cloth, Vector3.ZERO, 10)
+	made.ball(Vector3(0.12, 0.11, 0.12), Vector3(0.09, -0.2, 0.045), cloth, Vector3.ZERO, 10)
+	var neck := Vector3(-lean * 0.004, 0.055 * full, 0)
+	made.lathe([Vector2(0.075, -0.03), Vector2(0.038, 0.012), Vector2(0.036, 0.03), Vector2(0.05, 0.06), Vector2(0, 0.05)], neck, cloth, Vector3.ZERO, 14)
+	made.lathe([Vector2(0.03, 0.008), Vector2(0.046, 0.012), Vector2(0.046, 0.028), Vector2(0.03, 0.034)], neck, "#4b3d28 r0.95", Vector3.ZERO, 12)
+	for i: int in 7: # The gathered mouth, and the creases that run down from the tie.
+		var turn := i * TAU / 7.0 + dice.randf_range(-0.2, 0.2)
+		var way := Vector3(sin(turn), 0, cos(turn))
+		made.ball(Vector3(0.05, 0.075, 0.02), neck + way * 0.045 + Vector3(0, 0.07, 0), cloth, Vector3(-20, rad_to_deg(turn), 0), 8)
+		made.tube([neck + way * 0.038, neck + way * 0.066 + Vector3(0, -0.04, 0), neck + way * 0.098 * Vector3(1, 1, 0.85) + Vector3(0, -0.1, 0)], 0.004, fold, 5)
 	return made.build()
 
 

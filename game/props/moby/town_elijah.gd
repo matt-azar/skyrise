@@ -13,7 +13,7 @@ var _asks: Label3D
 
 func _ready() -> void:
 	part(MobyTownPrint.sheet("finger_hand", 0.98), Vector3(0.05, 1.4, 0.017))
-	_asks = words("", 0.062, Vector3(0, 1.72, 0.018), Color("b9bbb2"), "hand")
+	_asks = words("", 0.085, Vector3(0, 1.72, 0.018), Color("b9bbb2"), "hand")
 	_asks.line_spacing = -8.0
 	station_here = station("Answer the voice", "[1] [2]  Answer      [E]  Go on      [Esc]  Walk away", Vector3(1.4, 0.7, 0.08), Vector3(0, 1.47, 0.02), Vector3(0.0, 1.62, 1.45), Vector3(0.02, 1.47, 0))
 	station_here.field_of_view = 55.0
@@ -50,4 +50,4 @@ func _end() -> void:
 
 func _write(text: String) -> void:
 	_asks.text = text
-	_asks.position.y = 1.735 if "\n" in text else 1.76
+	_asks.position.y = 1.72 if "\n" in text else 1.76
