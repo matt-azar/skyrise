@@ -22,6 +22,9 @@ MARK = re.compile(r"^\s*[\[({]?\s*(\d{1,3}|[A-Za-z]|[ivx]+|[IVXL]+|[*†‡§]+)
 FRACTIONS = {"1/2": "½", "1/4": "¼", "3/4": "¾", "1/3": "⅓", "2/3": "⅔", "1/8": "⅛", "3/8": "⅜", "5/8": "⅝", "7/8": "⅞", "1/5": "⅕", "2/5": "⅖", "3/5": "⅗", "4/5": "⅘", "1/6": "⅙", "5/6": "⅚"}
 
 
+RAISED = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+
+
 def fetch(url, name):
     """A file from Gutenberg, kept in the cache."""
     path = CACHE / name
@@ -43,6 +46,8 @@ def plain(number):
 
 
 def picture(number, src):
+    if src.startswith("https://"):
+        return fetch(src, f"pictures/{number}/{Path(src).name}")
     return fetch(f"{SITE}{number}/{src}", f"pictures/{number}/{src.replace('/', '_')}")
 
 
@@ -231,6 +236,7 @@ class Reader:
     def finish(text):
         """Settles spaces, emphasis and fractions."""
         text = re.sub(r"(\d*)\s?\ue006sup:\s*(\d+)\s*\ue007\s*[/⁄]\s*\ue006sub:\s*(\d+)\s*\ue007", fraction, text)
+        text = re.sub(r"(?<=\S)\ue006sup:(\d{1,2})\ue007", lambda m: m.group(1).translate(RAISED), text)
         text = re.sub(r"\ue006sup:(.*?)\ue007", r"\1", text)
         text = re.sub(r"\ue006sub:(.*?)\ue007", r"\1", text)
         text = re.sub(r"(\d*)\b[ ]?(\d+)⁄(\d+)", fraction, text)
