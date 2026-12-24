@@ -10,3 +10,4 @@ game/props/generated/*.tscn linguist-generated=true
 *.ogv binary
 *.res binary
 *.lmbake binary
+docs/assets.csv merge=union

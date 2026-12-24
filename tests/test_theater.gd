@@ -122,3 +122,41 @@ func test_seats_tip_down_and_up() -> void:
 	await wait_until(func() -> bool: return absf(row.angle(2)) < 0.05, 2.0, "the cushion to come down")
 	game.player.stand()
 	await wait_until(func() -> bool: return absf(row.angle(2) - up) < 0.05, 2.0, "the cushion to tip up")
+
+
+func test_somebody_in_the_beam_shades_the_picture() -> void:
+	await _visit()
+	theater.mount("subway")
+	theater.thread()
+	theater.set_curtains(true)
+	theater.set_lamp(true)
+	theater.start()
+	await wait_until(func() -> bool: return theater.beam() > 0.05, 8.0, "the beam")
+	equal(theater._screen.get_shader_parameter(&"shaded"), 0.0, "shade with nobody in the beam")
+	game.player.place(game.floors.floor_root.global_position + Vector3(14, 3.2, 5.2), 0.0, 0.0)
+	await physics_frames(4)
+	await get_tree().process_frame
+	equal(theater._screen.get_shader_parameter(&"shaded"), 1.0, "shade from the balcony")
+	var shade: Vector4 = theater._screen.get_shader_parameter(&"shade")
+	check(shade.x > 0.4 and shade.x < 0.6 and shade.y > 0.0 and shade.y < 1.0, "the head is off the screen: %s" % shade)
+	theater.stop()
+	await get_tree().create_timer(1.0).timeout
+
+
+func test_the_trick_film_reaches_the_screen() -> void:
+	await _visit()
+	var trick := TrickFilm.of(self)
+	check(not trick.has_film(), "a film before anybody made one")
+	for i: int in 6:
+		trick.add(trick.stage.first_places())
+	theater.mount(Theater.TRICK)
+	theater.thread()
+	theater.set_curtains(true)
+	theater.set_lamp(true)
+	theater.film.with_leader = false
+	theater.start()
+	check(absf(theater.film.length() - 6 / TrickFilm.RATE - 2.0 * FilmPrint.CARD) < 0.01, "the reel lasts %s" % theater.film.length())
+	await wait_until(func() -> bool: return theater.finished, 15.0, "the trick film to end")
+	theater.stop()
+	theater.film.with_leader = true
+	await get_tree().create_timer(1.0).timeout

@@ -114,6 +114,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 - Levels 6 and 7. Each gallery has its own files: `game/props/museum/<gallery>/`, and `museum_<gallery>.json` in `data/props`, `data/documents` and `data/voices`. Its props' ids on the floor start with the gallery's name.
 - `museum_plaque_wall` and `museum_plaque_stand` show a document and a button for the audio guide. A voice line with a two-digit `"stop"` can be dialed anywhere while wearing the guide (`MuseumGuide`).
+- `museum_print` is a framed picture. `"set": {"picture": "rhinoceros"}` names one from `tools/museum/prints.py`, which fetches the prints, writes their captions and packs them into sheets. `tools/museum/posters.py` paints the exhibition posters.
 - `tools/assets/scan.py` fetches Smithsonian scans, CC0 only. Sounds are made in `tools/audio/museum/`, and painted pictures in `tools/museum/`.
 
 ## Aquarium
@@ -135,13 +136,17 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - A new game extends `ArcadeGame` and lives in `game/arcade/games/`. Override `_setup`, `_start`, `_tick` and `_paint`. It ticks 60 times a second, reads `stick`, `fire` and the rest instead of `Input`, and draws in its own dots.
 - Sprites are rows of letters (`PixelArt`), words use `PixelFont`, and sounds are arithmetic (`ArcadeSound`), so games need no asset files.
 - CHIP-8 programs must be CC0. Each needs a line in `docs/assets.csv` and its author on the title page.
+- `tools/arcade/art.py` paints the posters, box art, cartridge labels and signs. `ArcadeArt.panel("poster/moth_hour", height)` shows one, and the prop `arcade_poster` hangs a framed one. The collector's things are in `game/props/arcade/decor/`, with their facts in `data/arcade_decor.json`.
 
 ## Theater
 
 - Everything in `game/theater/` finds the auditorium through `Theater.of(node)`, which holds the reel, lamp, motor, focus, curtain and house lights and emits `changed`.
 - To add a film, check the rights of the exact print, add it to `tools/theater/films.py` and run that. It writes the Theora file, a sheet of stills and `data/theater/films.json`. Then add its id to the reel rack in `data/floors/theater.json`, its music to `Theater.MUSIC` and its rows to `docs/assets.csv`.
+- A film too big for the repository is a release file (tag `films-1`) with its `url`, size and `sha256` in `data/theater/films.json`. The feature locker downloads it once to `user://films/`.
+- The projector's lens, the screen and the balcony rail are lined up so the beam clears the rail. People standing in it throw a shadow (`Theater.shade`).
 - Render layer 6 (`Theater.ONLY_ON_FILM`) is seen by the camera behind the screen and never by the player.
 - A new noise for the foley room is a `foley_maker` with a sound from `art/sounds/`. Whatever is recorded there plays with The Haunted House.
+- For another poster, add its words to `data/theater/posters.json` and a function of the same name to `poster_art.gd`, then hang a `poster_case` with that `film`. Lobby cards, portraits, photographs, display cases and the clock are the `decor_*` props. `tools/theater/decor.py` makes their pictures.
 - `tools/theater/sounds.py`, `patterns.py` and `flipbooks.py` make the theater's sounds, wallpaper, carpet and flip books.
 
 ## Bowling
