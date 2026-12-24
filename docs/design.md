@@ -16,11 +16,11 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 4 | Movie theater | Projector and six public domain films, cutting room, foley room, player piano, photo booth |
 | 5 | Food court | Order from four stalls or cook it yourself, photo booth, rocket ride, a party nobody came to |
 | 6 | Penthouse | Piano, telescope, record player |
-| 8, 9 | Bowling alley and lounge | Real bowling, pool, darts, a jukebox and a cocktail bar |
-| Later | Greenhouse, three storeys | Planting that grows between visits, bells, tea, a microscope, a sand garden, night at a switch |
 | 7 | Natural history museum (two stories) | Audio guide, seven dioramas, fossil preparation, a skeleton to complete, microscope, great globe and star show |
 | 8 | Aquarium (two stories) | Diving bell, feeding and lighting eight tanks, touch pool, hydrophones, jellyfish that play notes, scraping Exhibit 9 clear, spotter's card |
 | 9 | 1980s office and archive (two stories) | Text adventure, pneumatic tubes, microfilm, case files |
+| 10 | Bowling alley and lounge | Real bowling, pool, darts, a jukebox and a cocktail bar |
+| 11 | Greenhouse, three storeys | Planting that grows between visits, bells, tea, a microscope, a sand garden, night at a switch |
 | Later | Auditorium | Lighting desk, microphone, slides |
 | Later | Mechanical floor | Breakers |
 
