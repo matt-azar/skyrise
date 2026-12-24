@@ -12,6 +12,8 @@ Step-by-step instructions for common jobs are skills in `.claude/skills/`: `clou
 - Story can add things. It must never block a floor, an elevator stop or an activity.
 - Posters are real vintage ones wherever a public domain one fits (Matt asked for this). `tools/assets/vintage_posters.py` fetches them and puts them into the floors' pictures; run it again after any tool that redraws one of those pictures. A poster is invented only when it belongs to a floor's own story. Other brands and games are invented.
 - Player text uses American English and stays short.
+- Writing in the game is direct and minimalist, in full sentences. Matt's words: "Avoid the constant sentence fragments that aim to mimic a "casual" writing/conversation style. Make all writing direct and minimalist. Let the intrigue come from the situation, not the writing. "Show dont tell"". This covers everything read or heard: documents, voices, signs, prompts, mail and magazines.
+- Eeriness is subtle. Matt's words: "in general I want the eeriness to be subtle. A lot of it is very heavy-handed and obvious."
 
 ## Dev notes
 
