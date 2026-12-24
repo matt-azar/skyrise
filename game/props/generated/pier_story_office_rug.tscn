@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/pier/story_still.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_4304c37c32"]
+resource_name = "#5e2f2c r1"
+albedo_color = Color(0.36862746, 0.18431373, 0.17254902, 1)
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(48, 31)
+material = SubResource("paint_4304c37c32")
+add_uv2 = true
+size = Vector3(2.5, 0.01, 1.9)
+
+[sub_resource type="StandardMaterial3D" id="paint_d032f785d6"]
+resource_name = "#8d7850 r1"
+albedo_color = Color(0.5529412, 0.47058824, 0.3137255, 1)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(44, 29)
+material = SubResource("paint_d032f785d6")
+add_uv2 = true
+size = Vector3(2.3, 0.011, 1.6999999)
+
+[sub_resource type="StandardMaterial3D" id="paint_9d3f6d2734"]
+resource_name = "#2c4442 r1"
+albedo_color = Color(0.17254902, 0.26666668, 0.25882354, 1)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(42, 28)
+material = SubResource("paint_9d3f6d2734")
+add_uv2 = true
+size = Vector3(2.2, 0.012, 1.5999999)
+
+[node name="PierStoryOfficeRug" type="StaticBody3D" unique_id=1139110879]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0055, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+mesh = SubResource("box_3")

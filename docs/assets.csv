@@ -1419,3 +1419,6 @@ art/models/pier_wheel/,Bed of the Lighthouse Slide made by tools/assets/pier_whe
 art/models/pier_carousel/,"The carousel, its animals, band organ and airships, carved by tools/pier_carousel",Made for Skyrise,Skyrise,Own work
 art/textures/pier_carousel/,Painted scenes and wear drawn by tools/pier_carousel/art.py,Made for Skyrise,Skyrise,Own work
 art/textures/pier_throwing/,"Signs, tin targets, a painted lake and the high striker's ranks, painted by tools/assets/pier_throwing.py",Made for Skyrise,Skyrise,Own work
+art/textures/pier_story/,"Posters, signs, litter and pressed pennies drawn by tools/assets/pier_story.py",Made for Skyrise,Skyrise,Own work
+art/theater/flipbooks/pier.jpg,A Day at Cloud Pier drawn by tools/assets/pier_story.py,Made for Skyrise,Skyrise,Own work
+game/props/pier/story_models.glb,"Carousel horse, fortune teller, jester and bear made by tools/assets/pier_story_models.py",Made for Skyrise,Skyrise,Own work

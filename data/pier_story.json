@@ -1,0 +1,184 @@
+{
+ "fortunes": [
+  {
+   "text": "You will go round again, and mean it this time."
+  },
+  {
+   "text": "Someone at a rail is about to wave. Wave back."
+  },
+  {
+   "text": "Do not trust the third horse from the organ."
+  },
+  {
+   "text": "A small prize is better company than a large one."
+  },
+  {
+   "text": "What you dropped from the top is still falling."
+  },
+  {
+   "text": "You will be handed the wrong hat, and keep it."
+  },
+  {
+   "text": "The sea is looking for you, but it cannot climb."
+  },
+  {
+   "text": "You are not lost. You are early."
+  },
+  {
+   "text": "A door marked EXIT will be honest for once."
+  },
+  {
+   "text": "An old song will find you on the stairs."
+  },
+  {
+   "text": "Your lucky number has already been called."
+  },
+  {
+   "text": "Someone saved you the seat facing backward."
+  },
+  {
+   "text": "Beware of men who guess your weight correctly."
+  },
+  {
+   "text": "You will count something twice and get it right the first time."
+  },
+  {
+   "text": "The gulls speak of you."
+  },
+  {
+   "text": "Good news, sticky, on a stick."
+  },
+  {
+   "text": "You will leave by the way you came in. Most people do."
+  },
+  {
+   "text": "A letter was sent. It is taking the slow boat."
+  },
+  {
+   "text": "Something you repaired will outlast you by a summer."
+  },
+  {
+   "text": "You have the hands of a person holding a card."
+  },
+  {
+   "text": "Tonight, a lamp will go out behind you. It is only being polite."
+  },
+  {
+   "text": "The best view is the one going down."
+  },
+  {
+   "text": "Somebody small admires your shoes."
+  },
+  {
+   "text": "You asked a machine. That was sensible. We listen."
+  },
+  {
+   "text": "Two hundred feet of track, and you left your stomach on the second hill. It is being kept for you.",
+   "if": "ridden:coaster"
+  },
+  {
+   "text": "The horse you rode has asked after you.",
+   "if": "ridden:carousel"
+  },
+  {
+   "text": "From the top of the wheel you looked at one window. It looked back.",
+   "if": "ridden:wheel"
+  },
+  {
+   "text": "You have been to the moon today and told nobody. They noticed the dust.",
+   "if": "ridden:moon"
+  },
+  {
+   "text": "You hit someone smaller than yourself with a car. All is forgiven.",
+   "if": "ridden:bumpers"
+  },
+  {
+   "text": "Your tea will be cold and the room will not be still.",
+   "if": "ridden:teacups"
+  },
+  {
+   "text": "You came down faster than you went up. Remember how that felt.",
+   "if": "ridden:slide"
+  },
+  {
+   "text": "You have walked on a ceiling. The floor has not been told.",
+   "if": "ridden:fun_house"
+  },
+  {
+   "text": "The airship will come back for you. It is on a cable. It has no choice.",
+   "if": "ridden:airships"
+  },
+  {
+   "text": "The bell remembers you, one way or the other.",
+   "if": "ridden:striker"
+  },
+  {
+   "text": "You have ridden nothing. Even I get out more.",
+   "if": "none"
+  },
+  {
+   "text": "All ten. Take your card to the window. She left the lamp on.",
+   "if": "all"
+  },
+  {
+   "text": "You have more tickets than friends. Both can be spent.",
+   "if": "tickets:20"
+  },
+  {
+   "text": "The horse in the workshop thanks you for its color.",
+   "if": "painted"
+  },
+  {
+   "text": "You asked before. It is still true.",
+   "if": "asked:3"
+  },
+  {
+   "text": "A child of seven has had this same card.",
+   "if": "asked:6"
+  }
+ ],
+ "opinions": [
+  {
+   "pounds": 48,
+   "says": "YOU WEIGH LESS THAN YOU THINK YOU DO"
+  },
+  {
+   "pounds": 322,
+   "says": "TWO PEOPLE. PLEASE STEP ON SEPARATELY"
+  },
+  {
+   "pounds": 611,
+   "says": "A SMALL HORSE. WELL KEPT"
+  },
+  {
+   "pounds": 9,
+   "says": "MOSTLY COAT"
+  },
+  {
+   "pounds": 4,
+   "says": "TOO HEAVY FOR A GULL"
+  },
+  {
+   "pounds": 155,
+   "says": "ABOUT RIGHT FOR A TUESDAY"
+  },
+  {
+   "pounds": 49,
+   "says": "ONE CHILD, 44 INCHES. NOT WORRIED"
+  },
+  {
+   "pounds": 207,
+   "says": "I HAVE SEEN WORSE"
+  }
+ ],
+ "grip": [
+  "CLAMMY",
+  "POLITE",
+  "LUKEWARM",
+  "HOPEFUL",
+  "TOASTY",
+  "SMITTEN",
+  "DANGEROUS",
+  "CALL A FIREMAN"
+ ]
+}
