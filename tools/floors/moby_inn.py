@@ -385,7 +385,7 @@ def place():
         ceiling("up_beams_bedroom", -20, -5.95, -15.8, 1.3, 3.0, "x", 1.25, 10, size=(0.17, 0.2), slab=False), ceiling("up_beams_bulkington", -15.8, -5.95, -10.9, 1.3, 3.0, "x", 1.5, 11, size=(0.14, 0.17), slab=False), ceiling("up_beams_bunks", -20, -12.1, -13.6, -7.3, 3.0, "z", 1.6, 12, size=(0.15, 0.18), slab=False),
         I("up_lantern_stairs", "sconce", -17.6, -12.17, 180, 1.9), I("up_lantern_east", "sconce", -9.83, -9.4, 90, 1.9), I("up_lantern_middle", "sconce", -14.4, -7.23, 0, 1.9), I("up_lantern_front", "sconce", -10.83, -2.0, 90, 1.9),
         # Queequeg's room, and half of it yours
-        I("bed", "bed", X + 0.06, Z, 90), I("bedroom_fireplace", "fireplace", -15.87, Z, -90), I("bedroom_chest", "sea_chest", -18.1, -0.35, 0), I("bedroom_mirror", "mirror", -15.87, -1.45, -90),
+        I("bed", "bed", X + 0.06, Z, 90), I("bedroom_fireplace", "fireplace", -15.87, Z, -90), I("bedroom_chest", "sea_chest", -18.1, -0.35, 0, basin=[-0.27, 0.49, -0.04]), I("bedroom_mirror", "mirror", -15.87, -1.45, -90),
         I("bedroom_chair", "grego_chair", -16.45, 0.55, 215), I("bedroom_bag", "bag", -19.55, 0.75, 60), I("bedroom_mat", "mat", -15.87, -5.12, -90), I("bedroom_hat", "hat", -15.87, -5.68, -90),
         I("bedroom_hammock", "things", -19.55, -0.55, 82, things=[T_("hammock", (0, 0, 0))], hit=[[1.3, 0.3, 0.35], [0, 0.15, 0]], look="Try the hammock", say=["“There was a hammock lashed up, and thrown upon the floor in one corner.” Seven turns, all the same. He doesn't sleep in it here. He says it would be rude to the bed."]),
         I("bedroom_book", "book", -17.88, -0.30, 0, 0.49), I("bedroom_wallet", "wallet", -18.12, -0.22, 0, 0.49), I("bedroom_pipe", "pipe", -18.05, -0.50, 0, 0.49), I("bedroom_rug", "rug", -17.2, Z, 90),

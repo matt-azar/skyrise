@@ -125,3 +125,37 @@ static func give_shavings(player: Player) -> void:
 	held.add_child(heap)
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.1, 0.3, 0)), Vector3(0.18, -0.3, -0.5))
 	Hands.of(player).take(held)
+
+
+## A soft round puff for smoke.
+static func puff() -> QuadMesh:
+	var glow := GradientTexture2D.new()
+	glow.gradient = Gradient.new()
+	glow.gradient.set_color(0, Color(1, 1, 1, 1))
+	glow.gradient.set_color(1, Color(1, 1, 1, 0))
+	glow.fill = GradientTexture2D.FILL_RADIAL
+	glow.fill_from = Vector2(0.5, 0.5)
+	glow.fill_to = Vector2(0.98, 0.5)
+	glow.width = 64
+	glow.height = 64
+	var look := StandardMaterial3D.new()
+	look.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	look.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	look.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	look.vertex_color_use_as_albedo = true
+	look.albedo_color = Color("a89a88")
+	look.albedo_texture = glow
+	look.proximity_fade_enabled = true
+	look.proximity_fade_distance = 0.25
+	var sheet := QuadMesh.new()
+	sheet.size = Vector2.ONE * 0.7
+	sheet.material = look
+	return sheet
+
+
+## Smoke that comes and goes, at its thickest `most`.
+static func fading(most: float) -> Gradient:
+	var ramp := Gradient.new()
+	ramp.offsets = PackedFloat32Array([0.0, 0.25, 1.0])
+	ramp.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, most), Color(1, 1, 1, 0)])
+	return ramp

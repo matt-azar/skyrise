@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1c9cc29476b4db434591a2bebc40dadb as 99c4d1ffb78f334c8e20908f9c5da665
+
+[ext_resource type="Script" path="res://game/props/moby/inn_painting.gd" id="ext_1"]
+
+[node name="MobyInnPainting" type="StaticBody3D" unique_id=471267754]
+script = ExtResource("ext_1")

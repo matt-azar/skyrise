@@ -142,6 +142,8 @@ func _on_began() -> void:
 
 
 func _on_finished() -> void:
+	if not is_inside_tree(): # The floor is being left.
+		return
 	_cloth.hide()
 	_voice.quiet()
 	_lamp_x = -0.9 if _lamp_x < 0.0 else 0.9

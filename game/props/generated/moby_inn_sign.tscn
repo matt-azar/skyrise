@@ -1,0 +1,52 @@
+[gd_scene format=4]
+; built from 3973c4987417889cf78f83c858904fcb as a6644d345545793d13c9e257854f0697
+
+[ext_resource type="Script" path="res://game/props/moby/inn_sign.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_83cc56d0c7"]
+resource_name = "#26282a r0.6 m0.6"
+albedo_color = Color(0.14901961, 0.15686275, 0.16470589, 1)
+metallic = 0.6
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(13, 16)
+material = SubResource("paint_83cc56d0c7")
+add_uv2 = true
+size = Vector3(0.049999997, 0.06, 0.91999996)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(5, 13)
+material = SubResource("paint_83cc56d0c7")
+add_uv2 = true
+size = Vector3(0.099999994, 0.34, 0.03)
+
+[sub_resource type="ArrayMesh" id="box_3"]
+lightmap_size_hint = Vector2i(18, 14)
+_surfaces = [{
+"aabb": AABB(-0.012, -0.17688996, 0.028378641, 0.024, 0.18253656, 0.47715762),
+"attribute_data": PackedByteArray("Yyg/PzdYlT7KvD4/jj6vPjwJ3T59+0A+0v/cPiK6DD7jUD4/kCTJPlL/3D77PHU+RboMPW7bdj/O/gU9eOdpP20wsT6xikI/OzqxPu6bTz9Og/48ePNcP8M5sT51eTU/lf/wPI7/Tz8IQ7E+mXMoPzmO4zxSC0M/gDmxPrdtGz8AAEA/OxdDPkeUPz8Q5HY+cvbcPqVMsT0ZAN0+JUkSPcCmAT27Jq8+UrP4PCoplT4g8gY9kiTJPsECPz+L22k/Sq4+P2vbdj8RVz8/rdtcP4+rPz//208/AABAP0bcQj+AG+4811V2PjmO4zyJWkI+HMdxPyVJkj0ruXQ/t23bPQ7Vbj+3bds9juN4Px6VsD2O43g/VfpnPSm5dD8lSRI9DtVuPyVJEj2rqmo/VfpnPauqaj8glbA9HMdxP2/btj6rqmo/bm6+Pquqaj9wSK8+DtVuP0uSpD4ruXQ/SZKkPo7jeD9xSK8+juN4P25uvj4ruXQ/kiTJPg7Vbj+SJMk+"),
+"format": 34359742503,
+"index_count": 144,
+"index_data": PackedByteArray("AAABAAIAAAACAAMAAQAEAAUAAQAFAAIABgAHAAgABgAIAAkABwAKAAsABwALAAgACgAMAA0ACgANAAsADAAOAA8ADAAPAA0AEAARABIAEAASABMAEQAAAAMAEQADABIAAwACABQAAwAUABUAAgAFABYAAgAWABQACQAIABcACQAXABgACAALABkACAAZABcACwANABoACwAaABkADQAPABsADQAbABoAEwASABwAEwAcAB0AEgADABUAEgAVABwAHgAfACAAHgAhAB8AHgAiACEAHgAjACIAHgAkACMAHgAlACQAHgAmACUAHgAgACYAJwAoACkAJwApACoAJwAqACsAJwArACwAJwAsAC0AJwAtAC4AJwAuAC8AJwAvACgA"),
+"material": SubResource("paint_83cc56d0c7"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("pptEvML1KL6PwvU82QULvMpZIL47Xuw82QULvL4DAr4rM30+pptEvHA9Cr4AAIA+Bd9YoeDIHL5Teug8Bd9YoRI3/b0/Cnw+Bd9YoeDIHL5Teug82QULPMpZIL47Xuw82QULPL4DAr4rM30+Bd9YoRI3/b0/Cnw+pptEPML1KL6PwvU8pptEPHA9Cr4AAIA+2QULPLqRMb7jJv882QULPCJ3Er5rZoE+Q6ciIqQiNb5mhQE9Q6ciIlffFb7h+oE+Q6ciIqQiNb5mhQE92QULvLqRMb7jJv882QULvCJ3Er5rZoE+Q6ciIlffFb7h+oE+2QULvJKxJTvk/v0+pptEvArXo7sAAAA/Bd9YoSIHuTtbKv0+2QULPJKxJTvk/v0+Bd9YoSIHuTtbKv0+pptEPArXo7sAAAA/2QULPG5DTbyOAAE/Q6ciIk4tgLzTagE/2QULvG5DTbyOAAE/Q6ciIk4tgLzTagE/AAAAAML1KL6PwvU82QULvMpZIL47Xuw8pptEvML1KL6PwvU8Bd9YoeDIHL5Teug82QULPMpZIL47Xuw8pptEPML1KL6PwvU82QULPLqRMb7jJv88Q6ciIqQiNb5mhQE92QULvLqRMb7jJv88AAAAAArXo7sAAAA/pptEvArXo7sAAAA/2QULvJKxJTvk/v0+Bd9YoSIHuTtbKv0+2QULPJKxJTvk/v0+pptEPArXo7sAAAA/2QULPG5DTbyOAAE/Q6ciIk4tgLzTagE/2QULvG5DTbyOAAE/AAAAgP9//7+nO8nDOFBpqmc1lcdhS1CpAAAAgP9//79cj///DgJpt4Gg//8uCvGrXI///w4CabdXxMnDpFct15fKlcc2XYrZgaD//y4K8av//wCA/3//v///AID/f/+/NLxXRDhQaappuJhKYUtQqf9/XA8OAmm3/3+BIC4K8av/f1wPDgJpt8pDV0SkVy3XlUeXSjZditn/f4EgLgrxq1kwfsmgSQuoAAAAgP9//7/Kq///VBO+o6TPfsnIZSDbyqv//1QTvqP//wCA/3//v3+2pE+gSQuo/3/JK1QTvqN/SaRPyGUg2/9/yStUE76jovAAAO99lYii8AAA732ViKLwAADvfZWIovAAAO99lYii8AAA732ViKLwAADvfZWIovAAAO99lYii8AAA732ViKLwAADvfZWI/3/Jq6psQJz/f8mrqmxAnP9/yauqbECc/3/Jq6psQJz/f8mrqmxAnP9/yauqbECc/3/Jq6psQJz/f8mrqmxAnP9/yauqbECc")
+}]
+
+[node name="MobyInnSign" type="StaticBody3D" unique_id=1903287137]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.44)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.015)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+mesh = SubResource("box_3")
