@@ -1,5 +1,5 @@
 """The pit of the Desert Comet on level 61: craps, roulette, three blackjack tables, a birdcage,
-the pit boss's stand, and the table that is kept for Ivy.
+the pit boss's stand, and the reserved table in the corner.
 
 The tables stand around the pit with their players outside it. Heights of the cloths are in the
 scripts too (TOP), and the pictures on them come from tools/casino/pit_layouts.py.
@@ -138,9 +138,9 @@ def ivy():
         slab(ring, 0.035, 0, top - 0.035, 0, WALNUT), slab([[x * 0.93, z * 0.92] for x, z in ring], 0.003, 0, top - 0.001, 0, "casino_felt_night"),
         tube([[x * 0.965, 0, z * 0.96] for x, z in ring + ring[:1]], 0.012, BRASS, 0, top, 0, sides=6), *splayed_legs(0.72, 0.56, top - 0.03), hit(0.94, 0.8, 0.72, 0, 0, 0),
         *grille(0, top, -0.33),
-        # A gimlet that is always fresh
+        # A gimlet
         lathe([[0.03, 0], [0.004, 0.006], [0.004, 0.06], [0.03, 0.09], [0.042, 0.12]], 0.33, top + 0.002, 0.04, "#dfe8e4 r0.1 a0.35", sides=16), lathe([[0.004, 0.0], [0.028, 0.028], [0.034, 0.036], [0.0001, 0.036]], 0.33, top + 0.064, 0.04, "#b9d98a r0.1 a0.8", sides=16),
-        # Her chair
+        # The chair
         b(0.5, 0.09, 0.48, 0, 0.4, 0.78, VINYL["teal"], r=0.035), b(0.5, 0.42, 0.09, 0, 0.52, 1.0, VINYL["teal"], r=0.035), *[tube([[x, 0.42, 0.78 + z], [x * 1.2, 0, 0.78 + z * 1.2]], 0.014, BRASS, sides=6) for x in (-0.2, 0.2) for z in (-0.19, 0.19)],
         hit(0.5, 0.48, 0.5, 0, 0, 0.8), hit(0.5, 0.9, 0.08, 0, 0, 1.0),
     ]
@@ -228,7 +228,7 @@ def place():
         sign("pit_sign_craps", 14.5, 9.85, 0, 2.72, "CRAPS", 1.7, 0.5, both_sides=True, chase=3.0), P("pit_wires_craps", "casino_pit_wires", 14.5, 9.88, 0, 3.2),
         sign("pit_sign_blackjack", 14.5, 1.2, 180, 2.72, "BLACKJACK", 1.9, 0.5, both_sides=True), P("pit_wires_blackjack", "casino_pit_wires", 14.5, 1.17, 0, 3.2),
         sign("pit_sign_roulette", 10.9, 5.6, -90, 2.72, "ROULETTE", 1.9, 0.5, both_sides=True), P("pit_wires_roulette", "casino_pit_wires", 10.87, 5.6, 90, 3.2),
-        sign("pit_sign_hurry", 11.6, 14.84, 180, 1.95, "NO CLOCKS\nNO WINDOWS\nNO HURRY", 2.4, 1.15, style="neon", letters=0.2),
+        sign("pit_sign_hurry", 11.6, 14.84, 180, 1.95, "OPEN\nALL NIGHT", 2.4, 1.15, style="neon", letters=0.2),
         sign("pit_sign_cage", 18.3, 14.84, 180, 2.3, "CHUCK-A-LUCK", 1.5, 0.4, style="plain"),
     ]
     for name, table in (("long", LONG), ("short", SHORT), ("quiet", QUIET)):

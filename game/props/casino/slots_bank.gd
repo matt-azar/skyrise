@@ -22,7 +22,6 @@ const GLASS: Dictionary[String, Rect2] = {
 
 @export var theme := "mule"
 @export var first_number := 1 ## The number of the first machine, which also sets where the counters begin.
-@export var seat_kept := -1 ## The machine that somebody else is playing, if any.
 
 var stops: Array = [] # Three for each machine.
 var left: Array[int] = [] # Pulls until each machine must pay its jackpot.
@@ -52,9 +51,6 @@ var _stopped := 0
 var _falling := -1.0 # Seconds since the first coin fell, or below 0.
 var _rests: Array[Transform3D] = []
 var _coins_at := 0
-var _owed := 0
-var _chip: HotelChipStack
-var _chip_handle: Interactable
 
 
 func _ready() -> void:
@@ -64,8 +60,6 @@ func _ready() -> void:
 	_make_moving()
 	for machine: int in 8:
 		_make_station(machine)
-	if seat_kept >= 0:
-		_keep_seat()
 	remember()
 	set_process(false)
 	_show_all()
@@ -76,14 +70,11 @@ func _listen() -> void:
 	var casino := Casino.of(self)
 	if casino == null:
 		return
-	casino.news.connect(func(what: StringName, about: Dictionary) -> void:
+	casino.news.connect(func(what: StringName, _about: Dictionary) -> void:
 		if what == &"comet":
 			for row: CasinoBulbs in _bulbs:
 				row.chase(12.0)
-			get_tree().create_timer(40.0, false).timeout.connect(_calm)
-		elif what == &"slots_pull" and seat_kept >= 0 and not about.get("kept", false):
-			_owed = mini(_owed + 1, 3)
-			get_tree().create_timer(2.5, false).timeout.connect(_other_player))
+			get_tree().create_timer(40.0, false).timeout.connect(_calm))
 
 
 ## Where a machine stands: 0 to 3 along the front, 4 to 7 behind them.
@@ -194,7 +185,7 @@ func _settle() -> void:
 	CasinoSlots.catch_coins(self, won)
 	var casino := Casino.of(self)
 	if casino != null:
-		casino.tell(&"slots_pull", {"coins": coins, "kept": playing == seat_kept})
+		casino.tell(&"slots_pull", {"coins": coins})
 	if won > 0:
 		_drop_coins(playing, won)
 	if jackpot:
@@ -261,53 +252,6 @@ func _station_hint() -> void:
 		return
 	_stations[playing].say_hint("Chips %d      [A] [D]  Coins: %d      [Space]  Pull the lever      The jackpot comes within %d pull%s" % [
 			Casino.chips(self), coins, left[playing], "" if left[playing] == 1 else "s"])
-
-
-# --- The kept seat
-
-## Somebody plays one machine along with the player, a pull for a pull, but never while it is in view.
-func _other_player() -> void:
-	if _owed <= 0 or playing == seat_kept:
-		return
-	var casino := Casino.of(self)
-	var at := to_global(place_of(seat_kept) * Vector3(0, 1.2, FRONT))
-	if casino == null or casino.is_watched(at):
-		return
-	_owed -= 1
-	var near := place_of(seat_kept) * Vector3(0, 1.2, 0.3)
-	sound("casino_slots_lever", near, -13.0, 0.94)
-	var line := _choose(seat_kept)
-	stops[seat_kept] = line
-	var jackpot := CasinoSlots.line_at(_data, line) == [0, 0, 0]
-	left[seat_kept] = int(_data.within) if jackpot else maxi(left[seat_kept] - 1, 1)
-	_show(seat_kept)
-	_show_chip(true)
-	if jackpot:
-		_ring(seat_kept, 4.0)
-
-
-func _keep_seat() -> void:
-	var at := place_of(seat_kept)
-	left[seat_kept] = 14
-	var plate := box(Vector3(0.17, 0.034, 0.006), at * Vector3(0, 1.672, 0.439), "#f6e0a0 g0.35")
-	plate.basis = at.basis
-	var label := words("RESERVED", 0.02, at * Vector3(0, 1.672, 0.4435), Color("2a1a10"), "sign")
-	label.basis = at.basis
-	_chip = HotelChipStack.new()
-	_chip.position = at * (TRAY + Vector3(0.05, 0, 0.02))
-	add_child(_chip)
-	_chip_handle = handle("Take the chip", Vector3(0.3, 0.12, 0.2), at * (TRAY + Vector3(0, 0.05, 0.04)), func(_player: Player) -> void:
-		Casino.pay(self, 1)
-		_show_chip(false)
-		sound("clink", _chip.position, -10.0)
-		Captions.say(self, "One chip. It's still warm.", 3.5))
-	_show_chip(true)
-
-
-func _show_chip(there: bool) -> void:
-	_chip.show_amount(1 if there else 0)
-	_chip_handle.enabled = there
-	_chip_handle.collision_layer = Interactable.LAYER if there else 0
 
 
 # --- What shows

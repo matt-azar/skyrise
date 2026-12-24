@@ -81,17 +81,13 @@ func test_casino_back_vault_opens_and_lights_its_star() -> void:
 	check(not vault.is_open and vault._station.enabled, "an empty save left it open")
 	vault.restore(state)
 	check(vault.is_open and vault.known and not vault._station.enabled, "the vault forgot that it was open")
-	# In through the door, to Ivy's place.
+	# In through the door, to Ivy's drawer.
 	var hoard := game.floors.floor_root.get_node(^"Generated/Props/BackHoard") as CasinoBackHoard
 	await stand(hoard, Vector3(0, 0, -0.5))
-	var ivy := hoard.get_children().filter(func(one: Node) -> bool: return one is Interactable)[0] as Interactable
-	await use(ivy, "Ivy's chips")
-	check(Captions.showing(hoard).contains("brass ring"), "nothing said about Ivy's chips")
-	check(not hoard._chip.visible, "the last chip is there too early")
-	game.player.place(vault.to_global(Vector3(0, 0.02, 3.0)), PI / 2.0)
-	await physics_frames(4)
-	casino().tell(&"comet")
-	await wait_until(func() -> bool: return hoard._chip.visible, 4.0, "the last chip")
+	await use(hoard._handle, "Ivy's drawer")
+	check(hoard.is_open and Captions.showing(hoard).contains("7,920"), "Ivy's drawer doesn't open")
+	hoard.restore(kept(hoard))
+	check(hoard.is_open, "the drawer forgot that it was open")
 
 
 func test_casino_back_clues_agree_with_the_vault() -> void:

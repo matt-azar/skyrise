@@ -16,7 +16,6 @@ const NAMES: Array[String] = ["Paper Moon", "Hob's Fuse", "Sunday Hat", "Tall St
 const CLASS: Array[float] = [0.45, -0.25, 0.9, 0.0, 0.2, -0.55, -0.9]
 const STAYS: Array[float] = [-0.1, -0.35, 0.05, 0.25, -0.15, 0.1, 0.35] # Better over two laps, or worse.
 const STYLE: Array[float] = [0.05, 0.16, 0.0, -0.08, 0.06, -0.02, -0.15] # Goes out fast, or comes late.
-const PATIENCE := "Patience"
 const TURF := 0.8
 const HALF := 1.12 # Half of each straight.
 const INNER := 0.29
@@ -26,7 +25,6 @@ const CLOTH := Vector3(0, 0.846, 1.2)
 const LAP := 15.0 # Seconds for the winner, for one lap.
 const STRIDE := 0.24 # Seconds lost for each stride behind.
 const CHIP := 5
-const COMING := 5 # Photographs taken before the gray horse is there.
 
 const RACE_VIEW: Array[Vector3] = [Vector3(0, 2.0, 1.5), Vector3(0, 0.8, 0.0)]
 const LINE_VIEW: Array[Vector3] = [Vector3(0.75, 1.42, 1.3), Vector3(0.5, 0.82, 0.5)]
@@ -44,7 +42,6 @@ var prices: Array[Array] = []
 var bets: Dictionary[String, int] = {} # "horse:kind"
 var photos := 0
 var photo: Dictionary = {}
-var is_gray_here := false
 var oiled := -1
 ## Turns of the crank a second while somebody holds it; below 0 when the motor drives.
 var hand_speed := -1.0
@@ -137,7 +134,7 @@ static func find(near: Node) -> CasinoKenoDerby:
 
 
 func capture() -> Dictionary:
-	return {"race": race, "laps": laps, "feeling": feeling, "remarks": remarks, "form": form, "looks": looks, "photos": photos, "photo": photo, "gray": is_gray_here, "oiled": oiled}
+	return {"race": race, "laps": laps, "feeling": feeling, "remarks": remarks, "form": form, "looks": looks, "photos": photos, "photo": photo, "oiled": oiled}
 
 
 func restore(state: Dictionary) -> void:
@@ -152,8 +149,6 @@ func restore(state: Dictionary) -> void:
 			remarks[i] = int(state.remarks[i])
 			form[i] = (state.form[i] as Array).map(func(place: Variant) -> int: return int(place))
 	var kept: Array = state.get("looks", [])
-	if bool(state.get("gray", false)):
-		_bring_gray()
 	for i: int in kept.size():
 		if i < looks.size():
 			dress(i, {"coat": int(kept[i].coat), "silks": int(kept[i].silks), "cap": int(kept[i].cap)})
@@ -207,20 +202,17 @@ func _price() -> void:
 
 ## Today's notes, and what each horse has done lately.
 func _write_notes() -> Dictionary:
-	var blocks: Array = [{"title": "Stable notes", "center": true, "points": 46}, {"small": "Race %d, %s. Written at the rail this morning." % [race, "one lap" if laps == 1 else "two laps"], "center": true}, {"line": true}]
+	var blocks: Array = [{"title": "Stable notes", "center": true, "points": 46}, {"small": "Race %d, %s. Written this morning." % [race, "one lap" if laps == 1 else "two laps"], "center": true}, {"line": true}]
 	for i: int in NAMES.size():
 		blocks.append({"text": "%d  %s" % [i + 1, NAMES[i]], "points": 27})
-		blocks.append({"hand": "Oiled. Runs quietly." if oiled == i else CasinoKenoRace.remark(feeling[i], remarks[i]), "points": 34})
-	if is_gray_here:
-		blocks.append({"text": "8  Patience", "points": 27})
-		blocks.append({"hand": "Not entered. Fed anyway.", "points": 34})
+		blocks.append({"hand": "Oiled." if oiled == i else CasinoKenoRace.remark(feeling[i], remarks[i]), "points": 34})
 	var past: Array = [{"title": "Form", "center": true, "points": 46}, {"small": "The last five races, newest first", "center": true}, {"line": true}]
 	var rows: Array = [["", "Horse", "Finished", "Likes"]]
 	for i: int in NAMES.size():
 		rows.append([str(i + 1), NAMES[i], " ".join(form[i].slice(0, 5).map(func(place: int) -> String: return str(place))), "two laps" if STAYS[i] > 0.15 else "one lap" if STAYS[i] < -0.12 else "either"])
 	past.append({"columns": rows})
 	past.append({"gap": 14})
-	past.append({"small": "The odds are made from form and distance. They are chalked before anybody has been down to the stable, so they never know who squeaks."})
+	past.append({"small": "The odds are made from form and distance. They do not take the morning's stable notes into account."})
 	return {"name": "the stable notes", "style": "typed", "size": [0.24, 0.32], "pages": [blocks, past]}
 
 
@@ -252,7 +244,7 @@ func bet(horse: int, kind: int, by := CHIP) -> bool:
 	if phase != Phase.BETS:
 		return false
 	if staked() + by > Casino.chips(self):
-		Captions.say(self, "Every chip you have is down already.", 2.5)
+		Captions.say(self, "You have no more chips to bet.", 2.5)
 		return false
 	var key := "%d:%d" % [horse, kind]
 	bets[key] = bets.get(key, 0) + by
@@ -346,8 +338,6 @@ func start_race() -> void:
 	_long = LAP * laps * (1.0 if laps == 1 else 0.92)
 	_late = CasinoKenoRace.run(rigged if not rigged.is_empty() else weights(true))
 	rigged = []
-	if is_gray_here:
-		_late.append(maxf(_late.max(), 1.0) + 1.0) # Always last, and never far.
 	_wobble.clear()
 	for i: int in _late.size():
 		_wobble.append([STYLE[i] if i < STYLE.size() else -0.05, randf_range(-0.06, 0.06), randf_range(-0.06, 0.06), randf_range(-0.05, 0.05)])
@@ -487,7 +477,7 @@ func _finish() -> void:
 	var behind: Array[float] = []
 	for i: int in NAMES.size(): # In lengths of a horse, on the table.
 		behind.append(_late[i] * STRIDE / (_long / laps) * _lap_length(3.0) / CasinoKenoHorse.LONG)
-	photo = {"race": race, "names": NAMES, "behind": behind, "has_guest": photos >= 1 or is_gray_here, "guest": maxf(3.2 - photos * 0.8, -0.05)}
+	photo = {"race": race, "names": NAMES, "behind": behind, "has_guest": photos >= 1, "guest": maxf(3.2 - photos * 0.6, 0.4)}
 	var close: bool = behind[order[1]] < 0.2
 	var change := 0
 	var won := 0
@@ -562,65 +552,33 @@ func _take_photo(player: Player) -> void:
 		held.pose.origin = Vector3(0.1, -0.09, -0.27) if near else Vector3(0.0, -0.01, -0.19)
 		if near:
 			return
-		if not bool(shown.has_guest):
-			Captions.say(by, "Seven horses, and the line down the middle.", 3.5)
-		elif float(shown.guest) > 0.0:
-			Captions.say(by, "There is an eighth horse in the picture. Gray, with nobody up.", 4.5)
-		else:
-			Captions.say(by, "The gray one has it by a nose. No bets were taken on the gray one.", 4.5)
+		Captions.say(by, "The finish of race %d." % int(shown.race), 3.5)
 	Hands.of(player).take(held)
 	sound("page", _tray.position, -10.0)
 	photos += 1
 	photo = {}
 	_show_photo()
-	if photos >= COMING and not is_gray_here:
-		_await_gray()
-
-
-## The gray horse is put in the eighth slot when nobody sees it done.
-func _await_gray() -> void:
-	var timer := Timer.new()
-	timer.wait_time = 1.0
-	add_child(timer)
-	timer.timeout.connect(func() -> void:
-		var casino := Casino.of(self)
-		if is_gray_here:
-			timer.queue_free()
-		elif phase == Phase.BETS and not _station.in_use() and (casino == null or not casino.is_watched(to_global(_spot(NAMES.size(), 0.0).origin))):
-			_bring_gray()
-			_notes.refresh()
-			timer.queue_free())
-	timer.start()
-
-
-func _bring_gray() -> void:
-	if is_gray_here:
-		return
-	is_gray_here = true
-	looks.append(CasinoKenoHorse.GRAY.duplicate())
-	_at.append(0.0)
-	_add_horse(NAMES.size())
 
 
 func _oil(horse: int, player: Player) -> void:
 	var held := Hands.of(player).item
 	if held == null or held.id != &"casino_keno_oil":
-		Captions.say(self, "A brass cup, for oil. There is a can on the paint bench." if feeling[horse] >= 0 else "A brass cup, and dry. There is an oil can on the paint bench.", 3.5)
+		Captions.say(self, "This cup oils the horse in slot %d. The oil can is on the paint bench." % (horse + 1), 3.5)
 		return
 	if phase != Phase.BETS:
-		Captions.say(self, "Not while they're running.", 2.5)
+		Captions.say(self, "You cannot oil a horse during a race.", 2.5)
 		return
 	sound("plant_oil", _cups[horse].position, -6.0)
 	if feeling[horse] >= 0:
-		Captions.say(self, "%s was running sweetly already." % NAMES[horse], 3.0)
+		Captions.say(self, "%s does not need oil." % NAMES[horse], 3.0)
 		return
 	if oiled >= 0:
-		Captions.say(self, "House rule: one drop a race. %s had it." % NAMES[oiled], 3.5)
+		Captions.say(self, "Only one horse may be oiled for each race. You oiled %s." % NAMES[oiled], 3.5)
 		return
 	feeling[horse] = 0
 	oiled = horse
 	_notes.refresh()
-	Captions.say(self, "%s stops squeaking. The odds don't know." % NAMES[horse], 3.5)
+	Captions.say(self, "You oil %s. The odds stay the same." % NAMES[horse], 3.5)
 
 
 func _make_crank() -> void:

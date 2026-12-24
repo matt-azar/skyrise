@@ -24,7 +24,7 @@ func _ready() -> void:
 		set_process(true)
 		sound("casino_lounge_jiggle", Vector3(0, 0.3, 0), -4.0)
 		if CasinoLoungePlate.in_hand(player) == null:
-			Captions.say(self, "It says no, for quite some time.")
+			Captions.say(self, "You need a plate first.")
 		else:
 			CasinoLoungePlate.add(player, "jello", self))
 	serve.name = "Serve"

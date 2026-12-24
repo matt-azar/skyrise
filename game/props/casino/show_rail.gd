@@ -17,7 +17,7 @@ static func held(which: int) -> Held:
 	made.pose = Transform3D(Basis.from_euler(Vector3(0.5, 0.5, 0.1)), Vector3(0.26, -0.36, -0.62))
 	made.verb = "Hold it up"
 	made.on_use = func(player: Player) -> void:
-		Captions.say(player, "%s, against yourself. Somewhere, a drum rolls." % CasinoShowLook.GOWNS[which][0], 3.0)
+		Captions.say(player, "You hold up %s." % CasinoShowLook.GOWNS[which][0], 3.0)
 		Sounds.play(player, "casino_show_glitter", Vector3.ZERO, -14.0)
 	return made
 
@@ -57,5 +57,5 @@ func _swap(player: Player, which: int) -> void:
 		hands.take(held(which))
 		sound("hotel_coat", Vector3(0, 1.4, 0), -8.0)
 	else:
-		Captions.say(self, "She's already dressed.", 2.5)
+		Captions.say(self, "That gown is on a form.", 2.5)
 	get_tree().call_group(&"casino_show_wardrobe", &"refresh")

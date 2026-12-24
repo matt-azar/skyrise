@@ -84,7 +84,7 @@ func set_down() -> void:
 		houses += 1
 		call_out("house", true)
 		fact("casino_card_house")
-		_station.say_hint("It stands.      [Esc]  Step back, gently")
+		_station.say_hint("The house is finished.      [Esc]  Step back")
 		return
 	_next()
 
@@ -103,7 +103,7 @@ func collapse() -> void:
 		for card: Node3D in piece.get_children():
 			fall.tween_property(card, "rotation", Vector3(0, _dice.randf_range(-2.0, 2.0), PI * _dice.randi_range(0, 1)), down)
 			fall.tween_property(card, "position", Vector3(card.position.x, 0.002, 0), down)
-	Captions.say(self, "Down it comes." if pieces < _plan.size() else "And that is why nobody sneezes in here.", 2.5)
+	Captions.say(self, "The cards fall down.", 2.5)
 	pieces = 0
 	lean = 0.0
 	await pause(1.6)
@@ -118,7 +118,7 @@ func collapse() -> void:
 func _sit() -> void:
 	_let_blow(false)
 	if pieces == _plan.size():
-		_station.say_hint("It stands. Leave it, or blow on it.")
+		_station.say_hint("The house is finished. Step back to leave it or blow on it.")
 	elif not _falling:
 		_next()
 

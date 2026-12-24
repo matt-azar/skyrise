@@ -1,13 +1,12 @@
 class_name CasinoLoungeGauge
 extends Prop
-## The Stack Gauge: a brass rule that measures a plate, and over it the wall of fame. Ivy's
-## plate has been at the top since the first night.
+## The Stack Gauge: a brass rule that measures a plate, and over it the record board.
 ##
 ## The origin is on the floor against the wall behind it.
 
 signal measured(tall: float)
 
-const FAME: Array[Array] = [["IVY", 14.25], ["BUZZ HARKER", 12.5], ["FERRIS TOLL", 11.0], ["BEV LARK", 9.25], ["LENA QUILL", 6.5], ["GUS MARLOWE", 1.7]]
+const FAME: Array[Array] = [["WALT DENNEY", 14.25], ["BUZZ HARKER", 12.5], ["FERRIS TOLL", 11.0], ["BEV LARK", 9.25], ["LENA QUILL", 6.5], ["GUS MARLOWE", 1.7]]
 const TOP := 0.9
 const PRIZE := 62
 
@@ -63,7 +62,7 @@ func measure(player: Player) -> void:
 	if _busy:
 		return
 	if held == null:
-		Captions.say(self, "It measures plates. Ivy's is the one to beat: 14¼ inches.")
+		Captions.say(self, "Bring a full plate to measure it. The record is 14¼ inches.")
 		return
 	_busy = true
 	var pile := CasinoLoungePlate.plate_of(held).pile.duplicate()
@@ -90,8 +89,6 @@ func measure(player: Player) -> void:
 
 func _judge(tall: float, pile: Array) -> void:
 	var said := CasinoLoungePlate.measure(tall)
-	if not pile.is_empty():
-		Casino.book(self, "lounge")["plate"] = {"pile": pile}
 	if tall > float(FAME[0][1]) and not beaten:
 		beaten = true
 		best = tall
@@ -103,7 +100,7 @@ func _judge(tall: float, pile: Array) -> void:
 			casino.tell(&"won", {"id": "tall_plate", "by": PRIZE})
 	elif tall > best:
 		best = tall
-		Captions.say(self, "%s. Your name goes on the wall." % said if place(tall) < FAME.size() else "%s. A start." % said)
+		Captions.say(self, "%s. You are on the board." % said if place(tall) < FAME.size() else "%s." % said)
 	else:
 		Captions.say(self, "%s. Your best is %s." % [said, CasinoLoungePlate.measure(best)])
 	_show()

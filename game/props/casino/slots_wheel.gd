@@ -104,7 +104,7 @@ func spin(strength: float) -> void:
 	_gauge.visible = false
 	_frame.visible = false
 	sound("casino_slots_whoosh", HUB, -6.0, 0.8 + strength * 0.3)
-	_station.say_hint("Around it goes")
+	_station.say_hint("The wheel is turning")
 	set_process(true)
 
 
@@ -210,7 +210,7 @@ func _on_pressed(event: InputEvent) -> void:
 		put(chosen, -CHIP)
 	elif event.is_action_pressed(&"fire"):
 		if total() == 0:
-			Captions.say(self, "Put something down first. The wheel likes to be asked.", 3.0)
+			Captions.say(self, "Place a bet first.", 3.0)
 			return
 		phase = Phase.WINDING
 		power = 0.0

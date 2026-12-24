@@ -3,12 +3,11 @@ extends Prop
 ## radio, the pencil cup, a racing form or the losing tickets on the floor.
 
 const LOSERS: Array[String] = [
-	"\"5 to win, Sunday Hat.\" On the back: \"She looked at me.\"",
-	"\"2 to show, Slow Waltz.\" It has been folded eight times, once for each race.",
-	"\"100 to win, Hob's Fuse, two laps.\" On the back, a sum that ends in zero.",
-	"A keno ticket with one number marked: 62. Somebody has gone round it again and again.",
-	"\"5 to win, number 8.\" The clerk's stamp says NO SUCH HORSE. The ticket was sold anyway.",
-	"\"10 to place, Tall Story.\" Fourth, by a nose. The nose has been drawn on.",
+	"A losing ticket: 5 to win on Sunday Hat.",
+	"A losing ticket: 2 to show on Slow Waltz.",
+	"A losing ticket: 100 to win on Hob's Fuse, two laps.",
+	"A losing keno ticket with one number marked: 62.",
+	"A losing ticket: 10 to place on Tall Story.",
 ]
 const WORDS: Array[String] = ["radio_1", "radio_2", "radio_3"]
 
@@ -74,7 +73,7 @@ func _spike(player: Player) -> void:
 		_spiked += 1
 		_fill_spike()
 		sound("paper_bin", Vector3(0, 0.1, 0), -6.0, 1.3)
-		Captions.say(self, "Spiked. If it was a winner, the window still knows.", 3.0)
+		Captions.say(self, "You put the ticket on the spike. Winners can still be cashed at the window.", 3.0)
 		return
 	sound("page", Vector3(0, 0.1, 0), -14.0)
 	Captions.say(self, LOSERS[_turn % LOSERS.size()], 5.0)
@@ -117,7 +116,7 @@ func _take_pencil(player: Player) -> void:
 		for i: int in derby.form.size():
 			if _sum(derby.form[i]) < _sum(derby.form[best]):
 				best = i
-		Captions.say(by, "On your cuff: the last five derbies favor %s. That says nothing about this morning." % CasinoKenoDerby.NAMES[best], 5.0)
+		Captions.say(by, "%s has the best finishes over the last five races." % CasinoKenoDerby.NAMES[best], 5.0)
 	Hands.of(player).take(held)
 	sound("suburb_pencil", Vector3(0, 0.1, 0), -16.0, 1.3)
 

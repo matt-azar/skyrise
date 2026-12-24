@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 05e8528792f6613552118c1bb4ee2133 as 1571d6cac48471de9476b46a14a6ad6a
+; built from f1e24452a2e37f9a0241512e7d9653fb as 1571d6cac48471de9476b46a14a6ad6a
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_2"]

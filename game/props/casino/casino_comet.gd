@@ -109,7 +109,7 @@ func burn() -> void:
 	_sparks.emitting = true
 	_tail.chase(5.0)
 	sound("casino_comet", HEAD, 2.0)
-	Captions.say(self, "It's back.", 6.0)
+	Captions.say(self, "All sixteen stars are lit.", 6.0)
 	set_process(true)
 
 
@@ -130,7 +130,7 @@ func _read(_player: Player) -> void:
 		if not Casino.has_star(self, id):
 			left.append(Casino.STARS[id])
 	if left.is_empty():
-		Captions.say(self, "Sixteen stars, all lit. Under them: \"House beaten in full.\"", 6.0)
+		Captions.say(self, "All sixteen stars are lit.", 6.0)
 		if burning <= 0.0:
 			burn()
 		return

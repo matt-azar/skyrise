@@ -50,7 +50,7 @@ func refusal(id: String, amount: int) -> String:
 			if point != 0:
 				return "Line bets wait for the next come-out."
 			if bets.has("dont_pass" if id == "pass" else "pass"):
-				return "You are on the other side of the line already."
+				return "You already have a bet on the other side of the line."
 		"come", "dont_come":
 			if point == 0:
 				return "Come bets wait until there is a point."

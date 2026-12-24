@@ -3,11 +3,11 @@ extends Prop
 
 const HEAD := Vector3(0, 1.5, 0.02)
 const LINES: Array[String] = [
-	"\"Good evening. Is this on?\" It has been on since 1962.",
-	"\"I came here with a small fortune. I started with a large one.\"",
-	"\"My doctor told me to stop gambling. I bet I could, and lost.\"",
-	"\"This place never closes. I asked the door. It didn't know how.\"",
-	"\"You've been wonderful. Whoever you are.\"",
+	"\"Good evening, ladies and gentlemen. Welcome to the Tail Light.\"",
+	"\"I came to Las Vegas with a small fortune. I started with a large one.\"",
+	"\"My doctor told me to stop gambling. I bet him fifty dollars I could.\"",
+	"\"Please welcome the Tail Light Trio.\"",
+	"\"Thank you. Good night.\"",
 ]
 
 var said := 0

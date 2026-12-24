@@ -32,7 +32,7 @@ func _ready() -> void:
 		var held := Held.new(&"casino_keno_oil", "Oil can", Vector3(0.1, 0.18, 0.1))
 		held.pose = Transform3D(Basis(Vector3.UP, 0.7), Vector3(0.2, -0.27, -0.42))
 		held.verb = "Try the spout"
-		held.on_use = func(by: Player) -> void: Captions.say(by, "It is full. The derby table has a brass cup for each slot, along the far side.", 4.0)
+		held.on_use = func(by: Player) -> void: Captions.say(by, "Oil a horse at the derby table. The cups are along the far side.", 4.0)
 		add_can(held)
 		Hands.of(player).take(held)
 		sound("plant_oil", _can.position, -14.0, 1.3))
@@ -69,7 +69,7 @@ func _show() -> void:
 	if derby == null:
 		return
 	var look := derby.looks[horse]
-	var title := CasinoKenoDerby.NAMES[horse] if horse < CasinoKenoDerby.NAMES.size() else CasinoKenoDerby.PATIENCE
+	var title := CasinoKenoDerby.NAMES[horse]
 	Captions.say(self, "%d  %s" % [horse + 1, title], 3.0)
 	Captions.offer(self, ["Coat: %s" % CasinoKenoHorse.COAT_NAMES[int(look.coat)], "Silks: %s" % (CasinoKenoHorse.SILK_NAMES[int(look.silks)] if int(look.silks) >= 0 else "none"), "Cap: %s" % (CasinoKenoHorse.SILK_NAMES[int(look.cap)] if int(look.cap) >= 0 else "none")])
 	set_process(true)

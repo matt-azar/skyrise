@@ -43,9 +43,8 @@ func _ready() -> void:
 	handle("Powder", Vector3(0.13, 0.11, 0.13), Vector3(-0.2, 0.05, 0), func(_player: Player) -> void:
 		sound("casino_show_powder", pad.position, -8.0, randf_range(0.9, 1.1))
 		_puff.restart()
-		create_tween().tween_property(pad, "position:y", 0.05, 0.3).from(0.12)
-		Captions.say(self, ["Matte.", "More matte.", "That is all the powder there is. There is always more."].pick_random(), 2.0))
+		create_tween().tween_property(pad, "position:y", 0.05, 0.3).from(0.12))
 	handle("Spray the scent", Vector3(0.14, 0.13, 0.1), Vector3(0.22, 0.06, 0.02), func(_player: Player) -> void:
 		sound("casino_show_spray", bulb.position, -8.0)
 		create_tween().tween_property(bulb, "scale", Vector3.ONE, 0.4).from(Vector3(0.6, 0.6, 0.6))
-		Captions.say(self, ["Gardenia, and hot dust on a lamp.", "Orange blossom. Somebody just left the room.", "Rain on the desert. It says so on the bottle."].pick_random(), 2.5))
+		Captions.say(self, "It smells of gardenia.", 2.5))

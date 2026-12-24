@@ -1,22 +1,20 @@
 {
   "lines": {
-    "trio_1": { "voice": "af_bella", "effect": "speaker", "text": "That was the Tail Light Trio. They thank you. I am sure they do." },
-    "trio_2": { "voice": "af_bella", "effect": "speaker", "text": "Lovely. The trio will take a short break, and then nobody will come back on." },
-    "trio_3": { "voice": "af_bella", "effect": "speaker", "text": "The trio takes requests. Leave them in the jar. They know three." },
-    "phone_desk_1": { "voice": "af_bella", "effect": "phone", "text": "Desert Comet, good evening. Your room is ready whenever you are finished. Nobody has ever been finished, but it is ready." },
-    "phone_desk_2": { "voice": "af_bella", "effect": "phone", "text": "Front desk. Yes, we can hold your calls. We have been holding one for you since April." },
-    "phone_time_1": { "voice": "am_michael", "effect": "phone", "text": "At the tone, it will be late. The temperature indoors is just right. Outdoors, we would have to go and look." },
-    "phone_time_2": { "voice": "am_michael", "effect": "phone", "text": "At the tone, it will be a little later than last time. You are doing fine." },
-    "phone_comet_1": { "voice": "am_adam", "effect": "phone", "text": "This is the comet line. As of tonight the comet is past Neptune, and has turned around. Please keep a light on." },
-    "phone_comet_2": { "voice": "am_adam", "effect": "phone", "text": "This is the comet line. It is closer than when you last called. So is everything." },
-    "phone_ivy_1": { "voice": "af_bella", "effect": "phone", "text": "You have reached the end of the bar. She has stepped away. Whatever you are having is on her." },
-    "phone_ivy_2": { "voice": "af_bella", "effect": "phone", "text": "She says take the coat off and stay a while. She says that to everyone. She means it about half the time." },
-    "order_1": { "voice": "am_michael", "effect": "speaker", "text": "Adam and Eve on a plate, eyes open! Do not turn them!" },
-    "order_2": { "voice": "am_michael", "effect": "speaker", "text": "Two hen fruit, over easy! Easy, I said!" },
-    "order_3": { "voice": "am_michael", "effect": "speaker", "text": "Wreck a pair of tires! Turn them and forget them!" },
-    "order_4": { "voice": "am_michael", "effect": "speaker", "text": "Blindfold a couple! Leave them where they lie, and let them think it over!" },
-    "order_up_1": { "voice": "am_michael", "effect": "speaker", "text": "Order up! That is how it is done." },
-    "order_up_2": { "voice": "am_michael", "effect": "speaker", "text": "Beautiful. Somebody marry this cook. Eleven minutes, third floor." },
-    "record": { "voice": "af_bella", "effect": "speaker", "text": "Ladies and gentlemen, the tall plate club has a new top. She would like to shake your hand. Put the plate down first." }
+    "trio_1": { "voice": "af_bella", "effect": "speaker", "text": "That was the Tail Light Trio. Thank you." },
+    "trio_2": { "voice": "af_bella", "effect": "speaker", "text": "The trio will take a short break." },
+    "trio_3": { "voice": "af_bella", "effect": "speaker", "text": "The trio will be back shortly. Tips go in the jar by the stage." },
+    "phone_desk_1": { "voice": "af_bella", "effect": "phone", "text": "Desert Comet, front desk. The Chuck Wagon is on sixty-two and the pool is on sixty-four." },
+    "phone_desk_2": { "voice": "af_bella", "effect": "phone", "text": "Desert Comet, front desk. There are no messages for you." },
+    "phone_time_1": { "voice": "am_michael", "effect": "phone", "text": "The temperature is seventy-two degrees indoors and ninety-one degrees outdoors. For the correct time, please ask the front desk." },
+    "phone_time_2": { "voice": "am_michael", "effect": "phone", "text": "The temperature is seventy-two degrees indoors and eighty-eight degrees outdoors. For the correct time, please ask the front desk." },
+    "phone_comet_1": { "voice": "am_adam", "effect": "phone", "text": "This is the comet information line. The comet was closest to the sun on April first, nineteen sixty-two." },
+    "phone_comet_2": { "voice": "am_adam", "effect": "phone", "text": "This is the comet information line. The comet can no longer be seen without a telescope." },
+    "order_1": { "voice": "am_michael", "effect": "speaker", "text": "Adam and Eve on a plate, eyes open!" },
+    "order_2": { "voice": "am_michael", "effect": "speaker", "text": "Two hen fruit, over easy!" },
+    "order_3": { "voice": "am_michael", "effect": "speaker", "text": "Wreck a pair of tires!" },
+    "order_4": { "voice": "am_michael", "effect": "speaker", "text": "Blindfold a couple!" },
+    "order_up_1": { "voice": "am_michael", "effect": "speaker", "text": "Order up." },
+    "order_up_2": { "voice": "am_michael", "effect": "speaker", "text": "Order up. Good work." },
+    "record": { "voice": "af_bella", "effect": "speaker", "text": "Ladies and gentlemen, we have a new record at the Tall Plate Club." }
   }
 }

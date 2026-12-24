@@ -239,8 +239,7 @@ PROPS |= {"casino_slots_giant": giant(), "casino_slots_wheel": wheel(), "casino_
 def place():
     props = []
     for id, *colors, (x, z) in ISLANDS:
-        kept = {"seat_kept": 7} if id == "rabbit" else {}
-        props.append(P(f"slots_{id}", f"casino_slots_{id}", x, z, 90, theme=id, first_number=island(id, *colors)[1], **kept))
+        props.append(P(f"slots_{id}", f"casino_slots_{id}", x, z, 90, theme=id, first_number=island(id, *colors)[1]))
     props += [
         P("slots_comet", "casino_slots_giant", -14, -14.05),
         P("slots_wheel", "casino_slots_wheel", 0, 14.4, 180),
@@ -249,19 +248,18 @@ def place():
         P("slots_booth", "casino_slots_booth", -13.6, 14.05, 180),
         sign("slots_change_sign", -13.6, 13.34, 180, 2.24, "CHANGE", 1.5, 0.42, chase=2.0),
         P("slots_card", "document", -13.2, 13.4, 184, 1.071, text="casino_slots/how_to"),
-        P("slots_counting", "casino_slots_counter", -16.1, 14.5, 180), sign("slots_counting_sign", -16.1, 14.83, 180, 1.75, "COINS COUNTED", 1.3, 0.36, small="WHILE YOU SMILE", style="plain", board="#12595c r0.4"),
+        P("slots_counting", "casino_slots_counter", -16.1, 14.5, 180), sign("slots_counting_sign", -16.1, 14.83, 180, 1.75, "COINS COUNTED", 1.3, 0.36, small="FULL CUPS EARN EXTRA CHIPS", style="plain", board="#12595c r0.4"),
         P("slots_gum", "casino_slots_gum", -11.2, 14.55, 180), P("slots_prizes", "casino_slots_prizes", -10.5, 14.6, 180, sells="prizes"), P("slots_gum_2", "casino_slots_gum", -9.8, 14.55, 180),
         sign("slots_prizes_sign", -10.5, 14.83, 180, 1.7, "PRIZES", 0.9, 0.3, style="neon"),
         P("slots_board", "casino_slots_board", -19.84, 10.8, 90, 1.5),
         sign("slots_hall_sign", -8.25, 4.1, 90, 2.85, "SLOTS", 1.9, 0.6, both_sides=True, chase=3.0),
         P("slots_prize", "casino_slots_prize", -11.3, 9.2, 90),
-        P("slots_car", "garage_car", -11.3, 9.2, 62, 0.12, model="fins", paint="c8452f", second="ecdcb6", dust=0.0, rust=0.0, plate="COMET 62", glove="An owner's manual, a map of the desert, and one glove."),
-        sign("slots_car_sign", -11.3, 9.2, 90, 2.62, "WIN THIS CAR", 2.6, 0.72, small="THREE COMETS ON THE COMET TAKES IT", both_sides=True, chase=4.0),
+        P("slots_car", "garage_car", -11.3, 9.2, 62, 0.12, model="fins", paint="c8452f", second="ecdcb6", dust=0.0, rust=0.0, plate="COMET 62", glove="An owner's manual and a road map of Nevada."),
+        sign("slots_car_sign", -11.3, 9.2, 90, 2.62, "WIN THIS CAR", 2.6, 0.72, small="STOP THREE COMETS ON THE COMET", both_sides=True, chase=4.0),
         P("slots_burst_1", "casino_slots_burst", -17.7, -14.84, 0, 1.0), P("slots_burst_2", "casino_slots_burst", -10.3, -14.84, 0, 1.0),
         P("slots_ash_1", "casino_slots_ash", -19.55, -1.6), P("slots_ash_2", "casino_slots_ash", -15.6, -1.55), P("slots_ash_3", "casino_slots_ash", -12.2, -1.55),
         P("slots_ash_4", "casino_slots_ash", -17.3, 3.8), P("slots_ash_5", "casino_slots_ash", -12.2, 3.8), P("slots_ash_6", "casino_slots_ash", -11.9, -13.9), P("slots_ash_7", "casino_slots_ash", 1.75, 6.4),
         P("slots_log", "document", -16.42, 14.45, 170, 0.931, text="casino_slots/mechanic"),
-        P("slots_ivy_note", "document", -15.62, -1.42, 100, 0.02, text="casino_slots/ivy"),
     ]
     glow = lambda id, x, z, e=1.1, r=6.5, c=WARM, y=3.4: Lt(f"slots_{id}", x, z, y, (0.25, 0.25), e, r, c, panel=False)
     lights = [glow("comet_light", -14, -11.6, 1.4, 7, WARM), glow("north_east", -10, -9.2, 0.9, 6, ROSE), glow("aisle_1", -15.6, -4.3), glow("aisle_2", -12.2, -4.3), glow("aisle_3", -15.6, 1.4), glow("aisle_4", -12.2, 1.4),
@@ -275,7 +273,6 @@ VIEWS = [
     {"name": "comet", "level": 61, "at": [-13.2, 1.67, -9.6], "yaw": 8, "pitch": 2},
     {"name": "stool", "level": 61, "at": [-12.35, 1.5, -5.2], "yaw": 62, "pitch": -10},
     {"name": "machine", "fov": 66, "level": 61, "at": [-12.2, 1.6, -4.3], "yaw": 0, "pitch": 0, "station": "Generated/Props/SlotsRabbit/Machine10", "use": True},
-    {"name": "kept", "level": 61, "at": [-15.5, 1.6, -3.1], "yaw": -90, "pitch": -8},
     {"name": "giant", "fov": 66, "level": 61, "at": [-14, 1.67, -11], "yaw": 0, "pitch": 0, "station": "Generated/Props/SlotsComet/Station", "use": True},
     {"name": "wheel", "level": 61, "at": [1.6, 1.67, 11.0], "yaw": 155, "pitch": 0},
     {"name": "wheel_play", "fov": 64, "level": 61, "at": [0, 1.67, 13.3], "yaw": 0, "pitch": 0, "station": "Generated/Props/SlotsWheel/Station", "use": True},

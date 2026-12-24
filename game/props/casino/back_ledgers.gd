@@ -3,13 +3,13 @@ extends Prop
 ## cage ledgers, or the Eye's cans of film.
 
 const LEDGERS: Array[String] = [
-	"\"Counted the vault. Counted it back in again.\"", "\"Man wanted to buy the counter. Gave him a price. He is thinking.\"", "\"One button, taken in as a nickel. Kept it. It's a good button.\"",
-	"\"Lena brought down a list of names. I brought up a pie.\"", "\"New bags. The red one is the heavy one.\"", "\"Painted the gold bars again.\"", "\"Asked G.M. when we close. He asked me what I meant.\"",
+	"\"Vault counted twice. Balanced.\"", "\"Marker, Mr. Abbott, 200. Paid.\"", "\"One button found among the nickels. Drawer short 5 cents.\"",
+	"\"New coin bags from Reno: red, green and blue.\"", "\"Gold bars repainted for the display.\"", "\"Dollars delivered, 1,000. Signed, F. Toll.\"",
 ]
 
 const CANS: Array[String] = [
-	"\"Reel 9. Table four, an ordinary night. Nothing happens. Beautifully lit.\"", "\"Reel 12. The Professor's hands, twenty minutes of them.\"", "\"Reel 17. IVY. Watched eleven times. Do not lend out.\"",
-	"\"Reel 20. Gus, alone, putting a chip on 35. It wins. He leaves it there.\"", "\"Reel 23. The same as reel 9. Different night.\"", "\"Reel 31. Mostly somebody's hat.\"",
+	"\"Reel 9. Blackjack, table 4.\"", "\"Reel 12. O. Tull, hands.\"", "\"Reel 17. Craps, late shift.\"",
+	"\"Reel 20. Roulette, wheel check.\"", "\"Reel 23. D. Halloran at craps.\"", "\"Reel 31. Camera test.\"",
 ]
 
 @export var cans := false

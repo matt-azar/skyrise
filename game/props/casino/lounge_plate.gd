@@ -7,22 +7,22 @@ extends Node3D
 
 ## Name, inches, how it sits, and what there is to say about it.
 const DISHES: Dictionary[String, Array] = {
-	"flapjacks": ["flapjacks", 1.3, "flat", "Three deep, and the butter found its own way."],
-	"cornbread": ["cornbread", 1.7, "flat", "Square, yellow and structural."],
-	"steak": ["Salisbury steak", 1.0, "flat", "It has never been to Salisbury."],
-	"rib": ["prime rib", 0.9, "flat", "You carved it. It tastes like credit."],
-	"pie": ["pie", 1.6, "flat", "The case turned all night for this."],
-	"eggs": ["eggs", 0.4, "flat", "Fresh off the griddle."],
-	"mash": ["mashed potatoes", 1.6, "soft", "With a lake in it. The lake is gravy."],
-	"chili": ["Fallout chili", 0.8, "soft", "It glows a little, going down."],
-	"beans": ["wagon beans", 0.8, "soft", "Trail food, from a very short trail."],
-	"mac": ["macaroni", 1.2, "soft", "Orange in a way nature gave up on."],
-	"slaw": ["slaw", 1.0, "soft", "The vegetable. You have done your duty."],
-	"jello": ["jello", 2.2, "soft", "It left before you could chew."],
-	"corn": ["corn on the cob", 1.5, "round", "Left to right, like a typewriter."],
-	"chicken": ["fried chicken", 1.8, "round", "The crunch turns no heads. No heads."],
-	"meatballs": ["meatballs", 1.4, "round", "Atomic size. That is what the card says."],
-	"rolls": ["dinner rolls", 1.7, "round", "Warm. They are always warm."],
+	"flapjacks": ["flapjacks", 1.3, "flat", "The flapjacks are buttered."],
+	"cornbread": ["cornbread", 1.7, "flat", "The cornbread is dense and a little sweet."],
+	"steak": ["Salisbury steak", 1.0, "flat", "The steak is covered in brown gravy."],
+	"rib": ["prime rib", 0.9, "flat", "The prime rib is rare."],
+	"pie": ["pie", 1.6, "flat", "The pie is still warm."],
+	"eggs": ["eggs", 0.4, "flat", "The eggs are fresh off the griddle."],
+	"mash": ["mashed potatoes", 1.6, "soft", "The mashed potatoes have gravy on them."],
+	"chili": ["Fallout chili", 0.8, "soft", "The chili is very hot."],
+	"beans": ["wagon beans", 0.8, "soft", "The beans are cooked with molasses."],
+	"mac": ["macaroni", 1.2, "soft", "The macaroni is baked with cheese."],
+	"slaw": ["slaw", 1.0, "soft", "The slaw is cold and sharp."],
+	"jello": ["jello", 2.2, "soft", "The jello tastes of cherry."],
+	"corn": ["corn on the cob", 1.5, "round", "The corn is buttered."],
+	"chicken": ["fried chicken", 1.8, "round", "The chicken is crisp."],
+	"meatballs": ["meatballs", 1.4, "round", "The meatballs are in tomato sauce."],
+	"rolls": ["dinner rolls", 1.7, "round", "The roll is warm."],
 }
 const INCH := 0.0254
 const STEADY := 9.0 ## The lean a low pile takes.
@@ -207,7 +207,7 @@ static func hold(player: Player, with: Array = []) -> Held:
 	held.verb = "Eat"
 	held.on_use = func(by: Player) -> void:
 		if by.seat == null:
-			Captions.say(by, "Find a chair first. Gus had rules.")
+			Captions.say(by, "Sit down at a table to eat.")
 			return
 		eat(by, plate)
 		_describe(by, held)
@@ -233,11 +233,11 @@ static func _describe(player: Player, held: Held) -> void:
 static func add(player: Player, id: String, from: Node3D) -> bool:
 	var held := in_hand(player)
 	if held == null:
-		Captions.say(from, "Take a plate first. They are at the start of the line.")
+		Captions.say(from, "Take a plate first. They are at the left end of the wagon.")
 		return false
 	var plate := plate_of(held)
 	if plate.pile.has(id):
-		Captions.say(from, "One helping of each to a plate. Plates are free.")
+		Captions.say(from, "You already have a helping of that on this plate.")
 		return false
 	var next: Array[String] = plate.pile.duplicate()
 	next.append(id)
@@ -246,14 +246,14 @@ static func add(player: Player, id: String, from: Node3D) -> bool:
 		next.resize(maxi(next.size() - LOST, 0))
 		plate.set_pile(next)
 		Sounds.play(player.camera, "casino_lounge_topple", Vector3(0, -0.3, -0.4), 0.0)
-		Captions.say(from, "The top comes off. Under it, %s still stand." % measure(inches(next)) if not next.is_empty() else "All of it goes. The plate is fine.")
+		Captions.say(from, "The top of the pile falls off. %s are left." % measure(inches(next)) if not next.is_empty() else "Everything falls off the plate.")
 		_describe(player, held)
 		return false
 	plate.set_pile(next)
 	_describe(player, held)
 	var name: String = DISHES[id][0]
 	var left := margin(next)
-	Captions.say(from, "%s. %s" % [name.left(1).to_upper() + name.substr(1), "It is leaning. Something flat would help." if left < 1.2 else "The pile shifts." if left < 2.5 else measure(inches(next)) + "."], 3.0)
+	Captions.say(from, "%s. %s" % [name.left(1).to_upper() + name.substr(1), "The pile is leaning. Something flat would steady it." if left < 1.2 else "The pile shifts." if left < 2.5 else measure(inches(next)) + "."], 3.0)
 	return true
 
 
@@ -267,5 +267,5 @@ static func eat(player: Player, plate: CasinoLoungePlate) -> bool:
 	plate.set_pile(next)
 	var book := Casino.book(player, "lounge")
 	book["eaten"] = int(book.get("eaten", 0)) + 1
-	Captions.say(player, String(DISHES[id][3]) + (" That's the plate. There is always another." if next.is_empty() else ""))
+	Captions.say(player, String(DISHES[id][3]) + (" The plate is empty." if next.is_empty() else ""))
 	return true

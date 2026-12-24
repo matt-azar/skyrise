@@ -88,7 +88,7 @@ func _sit() -> void:
 	_said = ""
 	if _stage.is_on() and not _stage.called: # The tape hands over.
 		_stage.called = true
-		_station.say_hint("The tape lets go. It's yours.")
+		_station.say_hint("You have taken over from the tape.")
 
 
 func _on_pressed(event: InputEvent) -> void:
@@ -171,7 +171,7 @@ func _process(delta: float) -> void:
 
 
 func _tell(wait: float) -> void:
-	var text := "That's the show. Listen to them."
+	var text := "That was the last cue."
 	if wait < INF:
 		var line := CasinoShowCues.SHEET[_stage.next]
 		var count := "NOW" if wait < CasinoShowCues.SPOT_ON else "in %d" % ceili(wait)

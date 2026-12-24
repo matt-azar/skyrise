@@ -27,7 +27,7 @@ func _ready() -> void:
 	for y: float in [0.3, 1.7]:
 		rounded(Vector3(0.18, 0.06, 0.02), 0.008, Vector3(0.09, y, 0.052), "chrome", _door)
 	tube([Vector3(WIDE - 0.1, 0.95, 0.05), Vector3(WIDE - 0.1, 0.97, 0.1), Vector3(WIDE - 0.1, 1.25, 0.1), Vector3(WIDE - 0.1, 1.27, 0.05)], 0.014, "chrome", _door)
-	words("COLD.\nSTAYS COLD.", 0.075, Vector3(WIDE / 2.0, 1.62, 0.047), Color("12595c"), "sign", _door).line_spacing = -6.0
+	words("COLD STORAGE\nKEEP SHUT", 0.075, Vector3(WIDE / 2.0, 1.62, 0.047), Color("12595c"), "sign", _door).line_spacing = -6.0
 	_use = handle("Open the cooler", Vector3(WIDE, 1.2, 0.14), Vector3(WIDE / 2.0, 1.1, 0.03), func(_player: Player) -> void: swing(not open), _door)
 	handle("Take a glass of milk", Vector3(0.5, 0.3, 0.3), Vector3(-0.42, 1.12, -1.12), func(player: Player) -> void:
 		if open:

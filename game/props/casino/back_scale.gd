@@ -119,7 +119,7 @@ func _use_scale(player: Player) -> void:
 		var ounces := chips / 5.0 * 0.4
 		sound("hotel_chips", PAN, -8.0)
 		_settle(false, ounces / 16.0, chips)
-		Captions.say(self, "Your chips: %s, and worth %d. You put them back in your pocket." % ["%d ounces" % roundi(ounces) if ounces < 32.0 else "%.1f pounds" % (ounces / 16.0), chips], 5.0)
+		Captions.say(self, "Your chips weigh %s and are worth %d." % ["%d ounces" % roundi(ounces) if ounces < 32.0 else "%.1f pounds" % (ounces / 16.0), chips], 5.0)
 		await get_tree().create_timer(3.0, false).timeout
 		if on.is_empty():
 			_settle()

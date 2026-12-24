@@ -1,14 +1,13 @@
 extends Prop
 ## The ice machine: shaved ice in a paper cone, with one of three syrups.
 
-const SYRUPS: Array[Array] = [["cherry", "#d0342c", "Cherry. Your tongue is red until further notice."], ["lime", "#58b04a", "Lime. It bites, but it means well."], ["blue", "#2f7fe0", "Blue. Nobody has ever said what flavor that is."]]
+const SYRUPS: Array[Array] = [["cherry", "#d0342c", "Cherry."], ["lime", "#58b04a", "Lime."], ["blue", "#2f7fe0", "Blue raspberry."]]
 
 var _busy := false
 
 
 func _ready() -> void:
 	words("SNOW CONES", 0.09, Vector3(0, 0.77, 0.296), Color("ecdcb6"), "round")
-	words("made of last winter", 0.03, Vector3(0, 0.69, 0.287), Color("7c1e26"), "script")
 	for i: int in SYRUPS.size():
 		var x := 0.04 + i * 0.135
 		var pump := pivot(Vector3(x, 0.95, 0.12))

@@ -209,7 +209,7 @@ PROPS |= {
     "casino_neon_tape": prop([b(.44, .33, .14, 0, 0, 0, TEAL, r=.015), b(.4, .2, .006, 0, .1, .072, "#c9bfa6 r0.4 m0.3"), *[b(.045, .02, .015, x, .035, .075, CREAM) for x in (-.12, -.06, 0, .06)], cyl(.02, .02, 0, .115, .08, CHROME, turn=[90, 0, 0])], script="casino/neon_things", merge=True),
     "casino_neon_chair": prop([*[tube([[x, .02, .28], [x, .42, .24], [x, .46, -.2], [x, .98, -.42]], .013, CHROME, sides=6) for x in (-.27, .27)], *[tube([[x, .02, -.3], [x, .42, .1], [x, .62, .24], [x, .64, -.24]], .011, CHROME, sides=6) for x in (-.29, .29)],
         *[b(.54, .008, .055, 0, .425 + .0045 * i, .2 - i * .072, (TURQUOISE, CREAM)[i % 2]) for i in range(6)], *[b(.54, .055, .008, 0, .52 + i * .075, -.225 - i * .032, (TURQUOISE, CREAM)[i % 2], turn=[-23, 0, 0]) for i in range(6)], hit(.56, .42, .5, 0, 0, 0)],
-        script="casino/neon_chair", seats=[{"at": [0, .45, 0], "size": [.6, 1.0, .6]}], merge=True),
+        seats=[{"at": [0, .45, 0], "size": [.6, 1.0, .6]}], merge=True),
     "casino_neon_perch": prop([*[tube([[x, 0, .55], [x * .75, 1.5, .12]], .022, PINE, sides=6) for x in (-.3, .3)], *[tube([[x, 0, -.5], [x * .75, 1.5, -.1]], .02, PINE, sides=6) for x in (-.3, .3)], b(.5, .035, .34, 0, 1.5, 0, PINE),
         *[b(.56 - i * .035, .03, .13, 0, .27 + i * .3, .475 - i * .087, PINE) for i in range(4)], b(.36, .003, .22, 0, 1.536, 0, CORAL), hit(.5, 1.5, .7, 0, 0, 0)], seats=[{"at": [0, 1.54, 0], "size": [.7, 1.9, 1.1]}], merge=True),
     "casino_neon_flip_stand": prop([*[tube([[x, 0, .22], [x * .7, 1.75, -.02]], .016, IRON, sides=6) for x in (-.32, .32)], tube([[0, 0, -.4], [0, 1.72, -.04]], .016, IRON, sides=6), b(.62, .03, .06, 0, .84, .09, IRON), b(.6, .84, .015, 0, .87, .045, WALNUT, turn=[-7, 0, 0]), hit(.6, 1.6, .3, 0, 0, 0)], merge=True),
@@ -248,14 +248,14 @@ for c, tall, y, paint in LOOSE:
     PROPS[f"casino_neon_letter_{ {'&': 'and'}.get(c, c.lower()) }"] = letter(c, tall, y, paint)
 
 SAYS = {
-    "slipper": "Every bride on the highway had her picture taken in it. Size four hundred.",
-    "horse": "He has been about to come down since 1949.",
-    "martini": "The olive always worked. Everything else took turns.",
-    "motel": "The NO burned out the first winter. Business was never better.",
-    "duck": "He tipped his hat to every car, and some of them waved.",
-    "lamp": "Three wishes, and one of them was always for more ice.",
-    "diver": "She dives every three seconds and has never once been wet.",
-    "rocket": "It was going to the moon. There was a two-drink minimum.",
+    "slipper": "The Slipper, 1951, from the Glass Heel.",
+    "horse": "The Rearing Horse, 1949, from the Bronco Room.",
+    "martini": "The Tipsy Martini, 1955, from the Second Olive.",
+    "motel": "The Last Leg Motel, 1948.",
+    "duck": "The Duck in the Hat, 1953, from Drake's Dress Rentals.",
+    "lamp": "Aladdin's Other Lamp, 1957.",
+    "diver": "Miss Marjorie, 1952, from the Lido Pines Motor Court.",
+    "rocket": "The Launch Pad, 1958.",
 }
 
 
@@ -278,7 +278,7 @@ def place():
         yard("duck", 2.5, -6.1, 180, (.85, .95, .35), .95, "#ffb93a", 3.4),
         yard("rocket", 5.6, -6.05, 180, (1.2, 1.0, 0), 1.0, "#ff6a4a", 3.6),
         P("neon_old_sign", "casino_neon_old_sign", 15.55, -13.15, -6),
-        *[P(f"neon_letter_{c.lower()}", f"casino_neon_letter_{c.lower()}", x, z, round(math.degrees(math.atan2(CHAIR[0] - x, CHAIR[1] - z)), 1), letter=c, warm=True, at=[0, rn(y), 0], tall=rn(tall)) for c, x, z, tall, y in IVY],
+        *[P(f"neon_letter_{c.lower()}", f"casino_neon_letter_{c.lower()}", x, z, round(math.degrees(math.atan2(CHAIR[0] - x, CHAIR[1] - z)), 1), letter=c, at=[0, rn(y), 0], tall=rn(tall)) for c, x, z, tall, y in IVY],
         P("neon_letter_k", "casino_neon_letter_k", 13.3, -14.2, 12, letter="K", at=[0, .02, 0], tall=1.5),
         P("neon_letter_7", "casino_neon_letter_7", 19.2, -11.9, -70, letter="7", at=[0, .02, 0], tall=1.25),
         P("neon_letter_g", "casino_neon_letter_g", .75, -11.3, 100, letter="G", at=[0, .02, 0], tall=1.0),
@@ -300,8 +300,8 @@ def place():
         P("neon_flip_stand", "casino_neon_flip_stand", .85, -10.35, 90), P("neon_flip_chart", "document", .93, -10.35, 90, 1.29, text="casino_neon/histories", standing=True, fixed=True),
         P("neon_note_bench", "document", -5.42, -10.42, 20, .912, text="casino_neon/bending"), P("neon_note_flasher", "document", -3.32, -5.33, 170, .782, text="casino_neon/painter"),
         P("neon_note_old", "document", -4.72, -5.4, 175, 1.265, text="casino_neon/old_sign"),
-        sign("neon_shed_sign", .2, -11.9, 90, 3.72, "H. PICKETT", 2.6, .62, small="NEON BENT AND MENDED", style="neon", ink="#ff6a4a"),
-        sign("neon_yard_sign", 8.16, -8.4, 90, 2.72, "SIGN YARD", 2.3, .56, small="MIND YOUR HEAD. SOME OF THEM ARE LIVE", style="plain", board="#17585c", chase=0),
+        sign("neon_shed_sign", .2, -11.9, 90, 3.72, "H. PICKETT", 2.6, .62, small="NEON MADE AND REPAIRED", style="neon", ink="#ff6a4a"),
+        sign("neon_yard_sign", 8.16, -8.4, 90, 2.72, "SIGN YARD", 2.3, .56, small="CAUTION: LIVE WIRING", style="plain", board="#17585c", chase=0),
     ]
     height = 5.2
     walls = [{"id": "neon_shed_front", "from": [0, -15], "to": [0, -5], "material": METAL("aqua"), "height": height, "thickness": .14, "openings": [gap("side", 2.3, 1.35, 2.3), gap("front", 6.9, 3.0, 2.6)]}]

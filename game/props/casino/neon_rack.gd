@@ -19,7 +19,7 @@ func _ready() -> void:
 	_o.rotation.x = -0.12
 	add_child(_o)
 	_o.power(0.0)
-	words("O, for the old sign.\nWhen I get to it. H.P.", 0.032, O_AT + Vector3(0, -0.245, 0.17), Color("2a2018"), "hand")
+	words("O for the old sign.\nH.P.", 0.032, O_AT + Vector3(0, -0.245, 0.17), Color("2a2018"), "hand")
 	_o_handle = handle("Take the spare O", Vector3(0.44, 0.44, 0.2), O_AT, func(player: Player) -> void:
 		Hands.of(player).take(CasinoNeonPiece.held(spare_o()))
 		sound("casino_neon_glass", O_AT)
@@ -42,8 +42,7 @@ func _ready() -> void:
 			item.add_child(knob)
 		item.pose = Transform3D(Basis(Vector3.UP, -0.3), Vector3(0.12, -0.52, -0.62))
 		Hands.of(player).take(item)
-		sound("casino_neon_heave", IRON_AT)
-		Captions.say(self, "Heavier than it looks. They all are.", 3.0))
+		sound("casino_neon_heave", IRON_AT))
 
 
 func _have(now: bool) -> void:

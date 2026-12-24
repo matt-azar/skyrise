@@ -14,9 +14,9 @@ const SHOW := 2
 const KINDS: Array[String] = ["win", "place", "show"]
 ## The odds a bookmaker chalks: how much, to how much.
 const LADDER: Array[Vector2i] = [Vector2i(1, 5), Vector2i(2, 5), Vector2i(1, 2), Vector2i(3, 5), Vector2i(4, 5), Vector2i(1, 1), Vector2i(6, 5), Vector2i(7, 5), Vector2i(8, 5), Vector2i(9, 5), Vector2i(2, 1), Vector2i(5, 2), Vector2i(3, 1), Vector2i(7, 2), Vector2i(4, 1), Vector2i(9, 2), Vector2i(5, 1), Vector2i(6, 1), Vector2i(7, 1), Vector2i(8, 1), Vector2i(9, 1), Vector2i(10, 1), Vector2i(12, 1), Vector2i(15, 1), Vector2i(20, 1), Vector2i(25, 1), Vector2i(30, 1), Vector2i(40, 1), Vector2i(50, 1)]
-const GOOD: Array[String] = ["Worked like a dream this morning.", "Ate everything, then looked for more.", "Pulling at the chain. Wants to go.", "Never ran sweeter.", "Bright eye, loose stride. Fit."]
-const FAIR: Array[String] = ["Same as ever.", "No news.", "Slept well enough.", "Nothing to report.", "Seen worse, seen better."]
-const POOR: Array[String] = ["Squeaks on the turn.", "Left half the oats.", "Stiff behind. Needs oil.", "Sulking.", "Coughed twice, then once more."]
+const GOOD: Array[String] = ["Worked well this morning.", "Ate all its feed. Fit.", "Pulling hard. Eager to run.", "Running better than usual.", "Long, easy stride."]
+const FAIR: Array[String] = ["No change.", "Sound.", "Slept and ate normally.", "Nothing to report.", "Worked at its usual pace."]
+const POOR: Array[String] = ["Squeaks on the turn.", "Left half its feed.", "Stiff behind. Needs oil.", "Slow to start this morning.", "Coughed twice."]
 
 
 ## The chance of each horse to win, to come in the first two and in the first three.

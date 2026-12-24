@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 90b4eda223c5ca4a7e4527839a951480 as e697a8a696880f060e5827ec7233c69c
+; built from 62df0aee74653b5caf16672faca98388 as e697a8a696880f060e5827ec7233c69c
 
 [ext_resource type="Script" path="res://game/props/casino/back_flip.gd" id="ext_1"]
 

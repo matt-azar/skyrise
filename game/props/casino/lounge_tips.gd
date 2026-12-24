@@ -1,5 +1,5 @@
 extends Prop
-## The tip jar at the foot of the stage. A chip in it gets a flourish from whoever is not there.
+## The tip jar at the foot of the stage. A chip in it starts a tune, or gets a flourish.
 
 var tips := 3
 
@@ -24,7 +24,7 @@ func restore(state: Variant) -> void:
 
 func _tip(_player: Player) -> void:
 	if Casino.chips(self) < 1:
-		Captions.say(self, "Your pockets are empty. They play for that too.")
+		Captions.say(self, "You have no chips.")
 		return
 	Casino.pay(self, -1)
 	tips += 1
@@ -39,7 +39,7 @@ func _tip(_player: Player) -> void:
 		var notes: Array[int] = [77, 81, 84, 89]
 		for i: int in notes.size():
 			get_tree().create_timer(0.35 + i * 0.09, false).timeout.connect(vibes.play.bind([notes[i], 0.4], -1))
-	Captions.say(self, ["Four notes, just for you.", "The vibraphone takes a bow.", "Much obliged, says the vibraphone."][tips % 3])
+	Captions.say(self, "You tip the trio 1 chip.")
 
 
 func _show() -> void:

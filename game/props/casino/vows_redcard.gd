@@ -122,9 +122,9 @@ func deal() -> void:
 	await _pause(0.75)
 	var gap := absi(height(cards[0].code) - height(cards[1].code)) - 1
 	if gap == 0:
-		_finish(0, "Neighbors. Nothing fits between. A push.")
+		_finish(0, "The cards are neighbors. The bet is a push.")
 	elif gap < 0:
-		Captions.say(self, "A pair. A third pays 11 to 1.", 2.0)
+		Captions.say(self, "You have a pair. A third pays 11 to 1.", 2.0)
 		_third()
 	elif Casino.chips(self) >= bet * 2:
 		phase = Phase.RAISE
@@ -153,9 +153,9 @@ func _third() -> void:
 	await _pause(0.9)
 	var times := outcome(cards[0].code, cards[1].code, cards[2].code)
 	var stake := bet * (2 if raised else 1)
-	var said := "In between. It pays %d to 1." % times if times > 0 else "Just a pair. A push." if times == 0 else "Outside. Not this time."
+	var said := "The card falls between. You win at %d to 1." % times if times > 0 else "The third card does not match. The bet is a push." if times == 0 else "The card does not fall between. You lose."
 	if times == 11:
-		said = "Three of a kind. That pays 11 to 1."
+		said = "Three of a kind pays 11 to 1."
 	_finish(stake * times, said)
 
 

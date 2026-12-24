@@ -22,7 +22,7 @@ func _ready() -> void:
 		_dress.mesh = CasinoShowLook.gown_mesh(CasinoShowLook.DINAH)
 		handle("Look at the gown", Vector3(0.45, 1.0, 0.4), Vector3(0, 0.95, 0), func(_player: Player) -> void:
 			sound("casino_show_glitter", Vector3(0, 1.2, 0), -14.0)
-			Captions.say(self, "“Perihelion.” Eleven thousand sequins, sewn by hand. It hums if you stand close.", 4.5))
+			Captions.say(self, "This is Dinah Vale's gown for the second number.", 4.5))
 		return
 	_gown_use = handle("", Vector3(0.45, 0.95, 0.4), Vector3(0, 0.95, 0), _on_gown)
 	_hat_use = handle("", Vector3(0.5, 0.5, 0.4), Vector3(0, 1.75, 0), _on_hat)
@@ -54,14 +54,14 @@ func _on_gown(player: Player) -> void:
 		hands.discard()
 		CasinoShowLook.dress(self, "gowns", form, gown)
 		sound("casino_show_glitter", Vector3(0, 1.2, 0), -10.0)
-		Captions.say(self, "%s. She goes on at midnight." % CasinoShowLook.GOWNS[gown][0], 3.5)
+		Captions.say(self, "%s will be worn in the show." % CasinoShowLook.GOWNS[gown][0], 3.5)
 	elif old >= 0:
 		CasinoShowLook.dress(self, "gowns", form, -1)
 		hands.take(CasinoShowRail.held(old))
 		sound("hotel_coat", Vector3(0, 1.2, 0), -10.0)
 		refresh()
 	else:
-		Captions.say(self, "Bare. On stage tonight there will only be gloves and shoes.", 3.5)
+		Captions.say(self, "There is no gown on this form.", 3.5)
 
 
 func _on_hat(_player: Player) -> void:
@@ -70,8 +70,7 @@ func _on_hat(_player: Player) -> void:
 	if mine >= 0:
 		CasinoShowLook.wear(self, -1)
 		CasinoShowLook.dress(self, "hats", form, mine)
-		Captions.say(self, "%s. It comes down in the second chorus." % CasinoShowLook.HATS[mine][0], 3.5)
+		Captions.say(self, "%s will be worn in the show." % CasinoShowLook.HATS[mine][0], 3.5)
 	elif old >= 0:
 		CasinoShowLook.dress(self, "hats", form, -1)
 		CasinoShowLook.wear(self, old)
-		Captions.say(self, CasinoShowHat.FEEL[old], 3.5)

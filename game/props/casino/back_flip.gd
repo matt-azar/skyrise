@@ -9,7 +9,7 @@ const LEAN := -0.42
 const CHEATS: Array[String] = ["daub", "late", "palm", "load"]
 
 @export var sheet := "file"
-@export var pages := 7
+@export var pages := 6
 @export var title := "Known faces"
 
 var page := 0

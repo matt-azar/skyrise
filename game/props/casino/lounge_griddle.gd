@@ -12,9 +12,9 @@ const SPOTS := 3
 ## What the ticket says, whether they are turned, and how done the last side should be.
 const ORDERS: Array[Array] = [
 	["Adam and Eve, eyes open", false, 0.7, 1.6, "Two eggs, sunny side up"],
-	["Two hen fruit, over easy", true, 0.25, 0.95, "Two eggs, turned, barely"],
-	["Wreck a pair of tires", true, 1.0, 2.2, "Two eggs, turned, hard"],
-	["Blindfold a couple", false, 1.1, 2.0, "Two eggs, unturned, well done"],
+	["Two hen fruit, over easy", true, 0.25, 0.95, "Two eggs, turned, cooked briefly"],
+	["Wreck a pair of tires", true, 1.0, 2.2, "Two eggs, turned, cooked hard"],
+	["Blindfold a couple", false, 1.1, 2.0, "Two eggs, not turned, well done"],
 ]
 const FIRST_SIDE := 7.0 # Seconds until a side is done.
 const OTHER_SIDE := 6.0
@@ -85,7 +85,7 @@ func work(i: int, player: Player) -> void:
 		pair.turned = true
 		sound("casino_lounge_scoop", _nodes[i].position, -8.0, 1.3)
 	elif not pair.turned and float(pair.done) < 0.55:
-		Captions.say(self, "Leave them be. They'll let go when they're ready.", 3.0)
+		Captions.say(self, "The eggs are not ready to turn yet.", 3.0)
 	else:
 		_plate(i, player)
 	_show()
@@ -105,7 +105,7 @@ func _plate(i: int, player: Player) -> void:
 			eggs[i] = {}
 		return
 	if order < 0:
-		Captions.say(self, "They want a plate. Bring one, or ring the bell for somebody hungry.")
+		Captions.say(self, "You need a plate for these, or an order. Ring the bell for an order.")
 		return
 	var wanted: Array = ORDERS[order]
 	var done := float(pair.over if pair.turned else pair.done)
@@ -119,7 +119,7 @@ func _plate(i: int, player: Player) -> void:
 		_voice.speak("casino_lounge/order_up_%d" % (1 + filled % 2))
 		Casino.book(self, "lounge")["orders"] = filled
 	else:
-		Captions.say(self, "Sent back: \"%s\" They ate it anyway." % ("I said turn them." if bool(wanted[1]) and not pair.turned else "I said look at me." if pair.turned and not bool(wanted[1]) else "Still clucking." if done < float(wanted[2]) else "I could sole a boot."))
+		Captions.say(self, "The order was sent back: %s" % ("the eggs should have been turned." if bool(wanted[1]) and not pair.turned else "the eggs should not have been turned." if pair.turned and not bool(wanted[1]) else "the eggs were undercooked." if done < float(wanted[2]) else "the eggs were overcooked."))
 	put_up.emit(right)
 
 

@@ -58,6 +58,6 @@ func _read(_player: Player) -> void:
 	sound("page", HEAD, -12.0, 1.3)
 	var wire := CasinoKenoWire.find(self)
 	if wire == null or wire.tape.is_empty():
-		Captions.say(self, "The tape is blank as far down as the basket.", 3.5)
+		Captions.say(self, "The tape is blank.", 3.5)
 		return
 	Captions.say(self, "\n".join(wire.tape.slice(-3)), 8.0)

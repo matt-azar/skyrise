@@ -198,8 +198,7 @@ def place():
             p.append(P(f"keno_chair_{row * 4 + i + 1}", f"casino_keno_chair_{'red' if (row + i) % 2 else 'teal'}", x, z, -90, 0, pad=[-0.42, 0.628, 0.14], pad_yaw=0.0))
         for i, z in enumerate((5.45, 10.55)):
             p += [P(f"keno_table_{row * 2 + i + 1}", "casino_keno_table", x + 0.1, z, 0, 0), P(f"keno_pays_{row * 2 + i + 1}", "document", x + 0.06, z - 0.03, -80, 0.528, text="casino_keno/pays")]
-    p += [P("keno_runner_note", "document", WEST + 2.1, 10.35, 80, 1.028, text="casino_keno/runner_note"),
-          sign("keno_sign", -8.6, 7.6, 90, 2.75, "KENO", 2.2, 0.62, small="A GAME EVERY MINUTE OR SO", both_sides=True, chase=2.0),
+    p += [sign("keno_sign", -8.6, 7.6, 90, 2.75, "KENO", 2.2, 0.62, small="PLAY 1 TO 10 NUMBERS", both_sides=True, chase=2.0),
           sign("keno_race_sign", -14, 0.35, 0, 2.7, "RACE BOOK", 3.0, 0.66, small="THE DERBY   THREE TRACKS BY WIRE", both_sides=True, chase=2.0, board="#12595c r0.4"),
           P("keno_derby", "casino_keno_derby", -14, -3.6, 0, 0),
           P("keno_wire", "casino_keno_wire", -14.4, -14.84, 0, 0),

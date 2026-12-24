@@ -133,7 +133,7 @@ func aim(to: Vector2, delta: float, running: bool) -> void:
 	_show()
 	if before > 0.0 and dirt.max() <= 0.0:
 		Casino.pay(self, 2)
-		Captions.say(self, "Eight plates, eight moons. Two chips from the till.")
+		Captions.say(self, "All eight plates are clean. You are paid 2 chips.")
 
 
 func _water(running: bool) -> void:

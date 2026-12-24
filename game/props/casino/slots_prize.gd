@@ -45,17 +45,15 @@ func _hear(what: StringName, about: Dictionary) -> void:
 		return
 	won = true
 	get_tree().create_timer(9.0, false).timeout.connect(func() -> void:
-		Captions.say(self, "The car is yours too. Getting it down from level 61 is your affair.", 6.0))
+		Captions.say(self, "You also win the car.", 6.0))
 
 
 func _start(_player: Player) -> void:
 	var car := _car()
 	if car != null and car.occupied():
-		Captions.say(self, "Not while somebody is in it.")
+		Captions.say(self, "The platform does not turn while somebody is in the car.")
 		return
 	sound("button", POST + Vector3(0, 1.08, 0), -6.0)
-	if won:
-		Captions.say(self, "It's yours. Have a good look.", 3.0)
 	if _left <= 0.0:
 		_left = SECONDS
 		_hum.play()

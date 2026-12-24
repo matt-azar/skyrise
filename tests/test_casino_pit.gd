@@ -1,5 +1,5 @@
 extends CasinoSuite
-## The pit: craps, roulette, blackjack, the birdcage, the pit boss's stand and Ivy's table.
+## The pit: craps, roulette, blackjack, the birdcage, the pit boss's stand and the reserved table.
 
 
 func _click(station: PropStation, what: StringName) -> void:
@@ -271,17 +271,14 @@ func test_casino_pit_stand_birdcage_and_ivy() -> void:
 	await get_tree().create_timer(0.7, false).timeout
 	# Ivy
 	var ivy := await enter("PitIvy") as CasinoPitIvy
-	chips = Casino.chips(ivy)
 	await stand(ivy, Vector3(-0.75, 0, 0.75))
-	await use(ivy._handle, "her chips")
-	equal(ivy.beside, 5, "chips beside hers")
+	await look_at_point(ivy.to_global(CasinoPitIvy.HERS))
 	var before := ivy.step
 	await get_tree().create_timer(5.0, false).timeout
 	equal(ivy.step, before, "it moved while watched")
 	game.player.yaw += PI
-	await wait_until(func() -> bool: return ivy.step != before, 8.0, "her cards to turn unseen")
+	await wait_until(func() -> bool: return ivy.step != before, 8.0, "the cards to turn unseen")
 	ivy.advance()
-	equal(ivy.beside, 10, "chips after her hand won")
+	var step := ivy.step
 	ivy.restore(JSON.parse_string(JSON.stringify(ivy.capture())))
-	ivy.touch()
-	equal(Casino.chips(ivy), chips + 5, "chips won beside Ivy")
+	equal(ivy.step, step, "the reserved table after loading")

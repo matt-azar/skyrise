@@ -116,13 +116,13 @@ def note(value, words, tint, dark):
     p.text(512, 56, "THE DESERT COMET", "deco", 30, dark)
     p.text(256, 206, words, "script", 34, dark)
     p.text(256, 244, "COMET DOLLARS", "sign", 24, dark)
-    p.text(774, 190, "Good for nothing,", "script", 22, dark)
-    p.text(774, 218, "and honored everywhere", "script", 22, dark)
-    p.text(774, 246, "within these walls", "script", 22, dark)
+    p.text(774, 190, "Redeemable in chips", "script", 22, dark)
+    p.text(774, 218, "at the cage of", "script", 22, dark)
+    p.text(774, 246, "the Desert Comet", "script", 22, dark)
     p.text(256, 292, "F. Toll", "hand", 46, "#1f3f6b")
     p.text(256, 324, "CASHIER", "sign_light", 14, dark)
     p.text(768, 288, "DC 0401 %s 62" % value.rjust(3, "0"), "typed", 24, CORAL)
-    p.text(512, 382, "PAYABLE UPON ITS RETURN", "sign", 18, dark)
+    p.text(512, 382, "PAYABLE AT THE CAGE", "sign", 18, dark)
     return aged(p.done(), 7, int(value))
 
 
@@ -133,14 +133,14 @@ def marker():
     p.text(180, 78, "MARKER", "deco", 58, TEAL, "lm")
     p.text(182, 122, "The Desert Comet, the cage", "serif", 24, INK, "lm")
     p.text(980, 80, "200 CHIPS", "typed", 38, CORAL, "rm")
-    y = p.wrap(60, 196, "I owe the house two hundred. The house is in no hurry, and neither am I.", "serif", 32, INK, 880)
+    y = p.wrap(60, 196, "I owe the Desert Comet two hundred chips, to be repaid at the cage.", "serif", 32, INK, 880)
     p.line([(60, 334), (470, 334)], INK, 1.5)
     p.text(60, 356, "THE PLAYER", "sign_light", 16, INK, "lm")
-    p.text(80, 308, "you, evidently", "hand", 46, "#1f3f6b", "lm")
+    p.text(80, 308, "Guest", "hand", 46, "#1f3f6b", "lm")
     p.line([(560, 334), (960, 334)], INK, 1.5)
     p.text(560, 356, "FOR THE HOUSE", "sign_light", 16, INK, "lm")
     p.text(580, 308, "F. Toll", "hand", 46, "#1f3f6b", "lm")
-    p.text(60, 392, "Interest: none that he would admit to.", "serif_italic", 20, INK, "lm")
+    p.text(60, 392, "No interest is charged.", "serif_italic", 20, INK, "lm")
     return aged(p.done(), 6, 8)
 
 
@@ -196,19 +196,18 @@ def face(p, x, y, spec):
 
 
 FILE = [
-    dict(name="ORRIN TULL", alias='"Professor"', does="Marks cards", tell="A smudge of blue on the backs, after he has had a look at them.", leaves="Leaves: a tin of peppermints", item="tin", note="Washes his hands more than he should.",
+    dict(name="ORRIN TULL", alias='"Professor"', does="Marks cards", tell="A smudge of blue on the backs, after he has had a look at them.", leaves="Leaves: a tin of peppermints", item="tin", note="Barred from the blackjack tables.",
          look=dict(skin="#d9ab86", shade="#b98663", hair="#8b8577", coat="#4b4438", tie="#1f5f8a", top="bald", glasses=True, brow=-2)),
-    dict(name="MABEL FRANE", alias='"The Duchess"', does="Bets late", tell="Chips go down after the cards are up, or the dice are still.", leaves="Leaves: one long glove", item="glove", note="Has never once been sorry.",
+    dict(name="MABEL FRANE", alias='"The Duchess"', does="Bets late", tell="Chips go down after the cards are up, or the dice are still.", leaves="Leaves: one long glove", item="glove", note="Close betting before the cards turn.",
          look=dict(skin="#e3b896", shade="#c48f6c", hair="#8e2f20", coat="#1b4f52", top="wave", pearls=True, lips="#b8322a", look=4, smile=2, wide=42)),
-    dict(name="WES TEAGUE", alias='"Buttons"', does="Palms chips", tell="A neighbor's bet gets one shorter. His own row gets one longer.", leaves="Leaves: a bag of peanuts", item="peanuts", note="Lovely manners. Count your rings.",
+    dict(name="WES TEAGUE", alias='"Buttons"', does="Palms chips", tell="A neighbor's bet gets one shorter. His own row gets one longer.", leaves="Leaves: a bag of peanuts", item="peanuts", note="Seat him away from other players.",
          look=dict(skin="#a8714a", shade="#875536", hair="#231a14", coat="#7a6a3c", band="#2a211a", top="fedora", moustache=True, look=-4, smile=3)),
-    dict(name="DEKE HALLORAN", alias='"Sixes"', does="Loads dice", tell="One die of his two comes up six. Every throw, all night.", leaves="Leaves: a rabbit's foot", item="foot", note="The rabbit was not consulted.",
+    dict(name="DEKE HALLORAN", alias='"Sixes"', does="Loads dice", tell="One of his two dice comes up six on every throw.", leaves="Leaves: a rabbit's foot", item="foot", note="Change the dice when he plays.",
          look=dict(skin="#e0a988", shade="#bd7f60", hair="#b5702c", coat="#8a2f2a", tie=GOLD, top="slick", smile=4, wide=49, jaw=1.0, brow=3)),
-    dict(name="LOU PELT", alias="No alias", does="Nothing", tell="Watched for a month. He is only lucky, and loud about it.", leaves="Leaves: a cigar", item="cigar", note="Clean. Stop writing him up.  L.Q.",
+    dict(name="LOU PELT", alias="No alias", does="Nothing", tell="Watched for a month. No cheating seen.", leaves="Leaves: a cigar", item="cigar", note="Clean.  L.Q.",
          look=dict(skin="#dba27c", shade="#b97d58", hair="#4a3a2c", coat="#39465e", tie=CORAL, top="slick", moustache=True, wide=52, jaw=1.04, smile=3)),
-    dict(name="OPAL REYES", alias="No alias", does="Nothing", tell="Knits between hands. We checked the knitting.", leaves="Leaves: a ball of yarn", item="yarn", note="Clean. The scarf fits, thank you.  L.Q.",
+    dict(name="OPAL REYES", alias="No alias", does="Nothing", tell="Knits between hands. No cheating seen.", leaves="Leaves: a ball of yarn", item="yarn", note="Clean.  L.Q.",
          look=dict(skin="#b87f57", shade="#96623f", hair="#d8d2c2", coat="#6b3f63", top="bun", glasses=True, smile=2, wide=42)),
-    dict(name="IVY", alias="No other name given", does="Nothing", tell="Every table, one night. We ran the film eleven times. She was only good.", leaves="Leaves: everything but one chip", item="", note="Not a cheat. Kept here so nobody else files her.  G.M.", look=None),
 ]
 
 
@@ -218,13 +217,7 @@ def file_card(one):
     p.line([(20, 58), (492, 58)], CORAL, 2)
     p.text(24, 36, one["name"], "typed", 27, INK, "lm")
     p.text(488, 38, one["alias"], "typed", 16, INK, "rm")
-    if one["look"]:
-        face(p, 118, 190, one["look"])
-    else:
-        p.box(26, 72, 184, 236, "#d9cdae", "#b3a582", 2) # Only the corners of a photograph.
-        for x, y, a, b in ((26, 72, 1, 1), (210, 72, -1, 1), (26, 308, 1, -1), (210, 308, -1, -1)):
-            p.poly([(x, y), (x + 26 * a, y), (x, y + 26 * b)], INK)
-        p.text(118, 190, "did not take", "hand", 34, "#1f3f6b")
+    face(p, 118, 190, one["look"])
     p.text(228, 84, one["does"].upper(), "sign", 23, CORAL if one["does"] != "Nothing" else TEAL, "lm")
     y = p.wrap(228, 116, one["tell"], "typed", 16, INK, 258)
     p.wrap(228, max(y + 12, 226), one["leaves"], "typed", 17, TEAL, 258)
@@ -280,7 +273,7 @@ def cover():
     p.star(256, 118, 66, "#c9a45a")
     p.text(256, 226, "THE BOOK OF TRICKS", "deco", 36, "#e6c98a")
     p.text(256, 270, "for the use of the Eye", "script", 32, "#e6c98a")
-    p.text(256, 330, "PROPERTY OF L. QUILL. SHE KNOWS HOW MANY PAGES.", "sign_light", 14, "#e6c98a")
+    p.text(256, 330, "PROPERTY OF L. QUILL", "sign_light", 14, "#e6c98a")
     return aged(p.done(), 8, 3)
 
 
@@ -317,11 +310,11 @@ def tricks():
                 chip(p, 90 + i * 150 + j * 26, 150, c)
 
     return [cover(),
-            trick("1  Marked cards", "Backs are alike until somebody makes one different. Look at a corner, while the cards are still face down.", "Nobody looks at the back of a card. So do.", daub),
-            trick("2  The late bet", "Count the bet when it goes down. Count it again once the cards are up. It should not have grown.", "It is always just two more.", late),
-            trick("3  The palmed chip", "One seat's bet shrinks and another seat's row grows. Accuse the row that grew.", "It goes while the cards lie still.", palm),
-            trick("4  The loaded die", "A fair pair changes its mind. One of these won't. Watch the same pair for three throws.", "Six is a number. It is not a habit.", load),
-            trick("5  All square", "Often there is nothing wrong. A known face can have an honest night. Say so, and mean it.", "The hardest call in the house.  L.Q.", clean)]
+            trick("1  Marked cards", "The cheat puts ink on the backs of cards after looking at them. Look at the corners while the cards are face down.", "Watch for blue ink.", daub),
+            trick("2  The late bet", "Count the bet when it goes down. Count it again once the cards are up. It should be the same.", "Usually two chips are added.", late),
+            trick("3  The palmed chip", "One seat's bet shrinks and another seat's row grows. Call the seat whose row grew.", "Watch while the cards are down.", palm),
+            trick("4  The loaded die", "One die lands on six every time. Watch the same pair for three throws.", "Watch each die separately.", load),
+            trick("5  No cheating", "Sometimes nobody is cheating, even when a known cheat is at the table. If you see no trick, call nobody.", "Watch a full round first.", clean)]
 
 
 def atlas(cards, across, name):

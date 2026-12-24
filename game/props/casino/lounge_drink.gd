@@ -136,13 +136,13 @@ func verdict(showy: bool) -> Dictionary:
 	var comets := 2 + int(showy)
 	var line: String = found.line
 	if found.glass != glass:
-		line = "In the wrong glass, but it knows who it is."
+		line = "The recipe calls for a different glass."
 	elif found.method != method:
-		line = "It wanted to be %s. It will get over it." % found.method
+		line = "The recipe says it should be %s." % found.method
 	elif bool(found.ice) != ice:
-		line = "It misses its ice." if found.ice else "The ice wasn't invited, but it can stay."
+		line = "The recipe calls for ice." if found.ice else "The recipe has no ice."
 	elif found.garnish != garnish:
-		line = "All it wants is the %s." % ("flame" if found.garnish == "peel" else String(data().garnishes[found.garnish]).to_lower())
+		line = "The garnish should be: %s." % String(data().garnishes[found.garnish]).to_lower()
 	else:
 		comets += 1
 	if is_dead_on(found):
@@ -162,21 +162,21 @@ func _plain_name() -> String:
 	if most.is_empty():
 		return "Empty glass"
 	var name: String = liquid(most).name if most != "soda" else "Soda"
-	return name if parts.size() == 1 else name + " Surprise"
+	return name if parts.size() == 1 else name + " cocktail"
 
 
 func _plain_line() -> String:
 	if parts.size() >= 7:
-		return "That is most of the rail. Somebody will be proud of you."
+		return "It has too many ingredients to taste any of them."
 	if parts.size() == 1:
-		return "Straight. Nobody could call it fussy."
+		return "Served straight."
 	if parts.get("bitters", 0.0) > 0.5:
-		return "A dash is smaller than that."
+		return "It has too much bitters."
 	if parts.has("blue") and parts.has("grenadine"):
-		return "Purple. The house has never had a purple one."
+		return "It is purple."
 	if parts.get("lemon", 0.0) + parts.get("lime", 0.0) > volume() * 0.55:
-		return "That woke something up."
-	return "Not in the book. The book has room."
+		return "It is very sour."
+	return "It is not in the recipe book."
 
 
 func pack() -> Dictionary:

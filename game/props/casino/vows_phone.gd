@@ -1,11 +1,11 @@
 extends CasinoVowsProp
-## A house telephone. It has no dial to speak of: pick it up, and somebody asks.
+## A house telephone. Pick it up, and the front desk answers.
 ## The one in the suite gets room service first, and the dumbwaiter brings it.
 
 const REST := Vector3(0, 0.115, -0.01)
 ## What to say, and the answer.
 const HOUSE: Array[Array] = [["“The showroom, please.”", "desk_show"], ["“The bar, please.”", "desk_bar"], ["“We'd like to get married.”", "desk_chapel"], ["“What's in the suite?”", "desk_suite"], ["“What time is it?”", "desk_time"]]
-const ORDERS: Array[Array] = [["“A club sandwich.”", "rs_sandwich", "sandwich"], ["“A shrimp cocktail.”", "rs_shrimp", "shrimp"], ["“A baked Alaska.”", "rs_alaska", "alaska"], ["“Surprise me.”", "rs_surprise", "surprise"]]
+const ORDERS: Array[Array] = [["“A club sandwich.”", "rs_sandwich", "sandwich"], ["“A shrimp cocktail.”", "rs_shrimp", "shrimp"], ["“A baked Alaska.”", "rs_alaska", "alaska"], ["“Whatever is fresh today.”", "rs_surprise", "surprise"]]
 
 @export var paint := "#12595c r0.25"
 @export var room_service := false

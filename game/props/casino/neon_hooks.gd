@@ -40,14 +40,13 @@ func _use(player: Player, i: int) -> void:
 		return
 	var piece := CasinoNeonPiece.carried(self)
 	if piece.is_empty():
-		Captions.say(self, "Two hooks and a cord, waiting. Bend something at the bench.", 3.5)
+		Captions.say(self, "The hooks are empty. Make a sign at the bench.", 3.5)
 		return
 	Hands.of(player).discard()
 	signs[i] = {"piece": piece, "on": true}
 	sound("casino_neon_hang", _places[i].position)
 	_show()
 	_pieces[i].strike()
-	Captions.say(self, "It hangs a little crooked. It will do that until you stop looking at it.", 4.0)
 
 
 func _take(player: Player, i: int) -> void:

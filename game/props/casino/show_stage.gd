@@ -298,11 +298,10 @@ func _finish() -> void:
 		book["best"] = maxi(int(book.get("best", 0)), percent)
 		Casino.pay(self, 50 if first else 10)
 		Casino.win(self, "show", 50 if first else 10)
-		Captions.say(self, "%s  %d of %d tables lit. An envelope on the desk holds %d chips." % [
-				"Not an empty seat." if percent >= 85 else "They liked it." if percent >= 50 else "A show is a show.",
+		Captions.say(self, "The show is over. You lit %d of %d tables, and you are paid %d chips." % [
 				tables_lit, get_tree().get_nodes_in_group(&"casino_show_tables").size(), 50 if first else 10], 6.0)
 	elif called:
-		Captions.say(self, "The show ran itself, more or less. It would rather have company at the desk.", 5.0)
+		Captions.say(self, "The show is over. You threw too few of the cues to be paid.", 5.0)
 	fact("casino_show")
 	ended.emit(called)
 
@@ -654,7 +653,7 @@ func _make_microphone() -> void:
 	var speak := handle("Speak into the microphone", Vector3(0.2, 0.4, 0.2), Vector3(0, 1.45, 0.02), func(_player: Player) -> void:
 		sound("hotel_mic_tap", MICROPHONE + Vector3.UP * 1.4, -4.0)
 		if not is_on() and not _speaker.is_speaking():
-			_speaker.speak("casino_show/mic_%d" % (randi() % 4)), _microphone)
+			_speaker.speak("casino_show/mic_%d" % (randi() % 2)), _microphone)
 	speak.name = "Speak"
 
 

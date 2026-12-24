@@ -4,11 +4,11 @@ extends CasinoVowsProp
 const RAIL := 1.92
 ## Name, cloth, lapels, and what it does for you.
 const JACKETS: Array[Array] = [
-	["Leopard jacket", "spots", "#17130f r0.4", "It fits. That's the worrying part."],
-	["Tangerine jacket", "#e2732a r0.5", "#7a2a1a r0.5", "You can be seen from the pool. From orbit, possibly."],
-	["Gold lamé jacket", "#e8b23e r0.22 m0.8", "#f3ead2 r0.6", "It rustles when you think."],
-	["Turquoise paisley jacket", "swirls", "#12595c r0.4", "Nobody will ask what you do for a living."],
-	["Comet jacket", "stars", "#0f1830 r0.35", "Midnight blue, with every star sewn on by hand."],
+	["Leopard jacket", "spots", "#17130f r0.4", "You put on the leopard jacket."],
+	["Tangerine jacket", "#e2732a r0.5", "#7a2a1a r0.5", "You put on the tangerine jacket."],
+	["Gold lamé jacket", "#e8b23e r0.22 m0.8", "#f3ead2 r0.6", "You put on the gold lamé jacket."],
+	["Turquoise paisley jacket", "swirls", "#12595c r0.4", "You put on the turquoise paisley jacket."],
+	["Comet jacket", "stars", "#0f1830 r0.35", "You put on the comet jacket."],
 ]
 
 var worn := -1
@@ -96,7 +96,6 @@ func _at_hanger(i: int, player: Player) -> void:
 	sound("hotel_coat", Vector3(0, 1.5, 0), -6.0)
 	if worn == i:
 		worn = -1
-		Captions.say(self, "Back on its hanger. The room feels quieter.", 3.0)
 	elif Hands.has(self, "casino_vows_jacket:%d" % i):
 		Hands.of(player).discard()
 	elif _hung[i].visible:

@@ -60,7 +60,7 @@ func toggle() -> void:
 	_busy = false
 	_handle.prompt = "Tip them out" if stacked else "Stack the chips"
 	if stacked:
-		Captions.say(self, "Sixty chips, five colors, no thumbs.", 2.5)
+		Captions.say(self, "Sixty chips are stacked by color.", 2.5)
 
 
 func capture() -> Dictionary:

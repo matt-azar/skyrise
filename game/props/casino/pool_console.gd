@@ -75,7 +75,6 @@ func _stand() -> void:
 	Captions.offer(self, [])
 	if playing:
 		_stop()
-		Captions.say(self, "The music stops. She finishes the turn anyway, and goes back to her clam.", 4.0)
 	if mermaid() != null:
 		mermaid().rest()
 
@@ -106,7 +105,7 @@ func pull(i: int) -> void:
 			sound("casino_pool_cue", Vector3(0, 1.1, 0), -12.0, 1.0 + hits * 0.03)
 		else:
 			mermaid().perform(NAMES[wanted].to_lower())
-			Captions.say(self, "She does %s instead. She knows the show." % ["the swim", "the loop", "the wave", "the bubbles", "the kiss"][wanted], 2.5)
+			Captions.say(self, "Missed. The cue was %s." % NAMES[wanted], 2.5)
 		_show_score()
 	elif mermaid() != null:
 		mermaid().perform(NAMES[i].to_lower())

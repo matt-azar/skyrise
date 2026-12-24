@@ -1,7 +1,7 @@
 class_name CasinoBackVault
 extends Prop
 ## The vault's round door. Its lock really works: see CasinoBackLock. A small window over
-## the dial shows the wheels, so a patient eye can open it without the numbers. The wall's
+## the dial shows the wheels, so it can be opened without the numbers. The wall's
 ## frame is in the data, and +Z faces the count room.
 
 ## What Ivy bought in with, what the red bag weighs, and her drawer.
@@ -56,7 +56,7 @@ func _ready() -> void:
 	art.rounded(Vector3(0.44, 0.24, 0.03), 0.01, home + DIAL + Vector3(0, 0.36, -0.01), "#d9a441 r0.35 m0.75")
 	art.rounded(Vector3(0.96, 0.17, 0.014), 0.006, home + Vector3(0, 1.985, 0.318), "#d9a441 r0.35 m0.75")
 	art.text("HESPER VAULT & LOCK", 0.066, home + Vector3(0, 2.01, 0.3265), "#2a211a r0.35 m0.75", "deco")
-	art.text("OF NO FIXED ADDRESS", 0.03, home + Vector3(0, 1.943, 0.3265), "#2a211a r0.35 m0.75", "sign")
+	art.text("RENO, NEVADA", 0.03, home + Vector3(0, 1.943, 0.3265), "#2a211a r0.35 m0.75", "sign")
 	art.cylinder(0.2, 0.02, home + DIAL + Vector3(0, 0, -0.012), "#d9a441 r0.35 m0.75", Vector3(90, 0, 0), 40)
 	art.prism(PackedVector2Array([Vector2(-0.014, 0.026), Vector2(0.014, 0.026), Vector2(0, -0.004)]), 0.012, home + DIAL + Vector3(0, 0.168, 0.004), "#c8362c r0.35 m0.75")
 	_hinge_part(art.build(), Vector3.ZERO)
@@ -139,7 +139,7 @@ func try_wheel() -> bool:
 		tween.tween_property(_wheel, "rotation:z", 0.14, 0.06)
 		tween.tween_property(_wheel, "rotation:z", 0.0, 0.14)
 		var up := range(3).filter(func(i: int) -> bool: return absf(lock.off(i)) <= CasinoBackLock.SLACK).size()
-		Captions.say(self, ["It won't give.", "It won't give. One of the three notches is up.", "It won't give. Two of the three notches are up."][up], 3.0)
+		Captions.say(self, ["The wheel won't turn.", "The wheel won't turn. One of the three notches is lined up.", "The wheel won't turn. Two of the three notches are lined up."][up], 3.0)
 		return false
 	known = true
 	_station.leave()
@@ -196,7 +196,7 @@ func _swing(now: bool) -> void:
 	is_open = now
 	if now:
 		sound("casino_back_vault", WHEEL, 0.0)
-		Captions.say(self, "Six bolts, one after another. The door weighs four tons and moves like a curtain.", 6.0)
+		Captions.say(self, "The vault is open.", 6.0)
 	else:
 		sound("casino_back_vault", WHEEL, -4.0, 1.25)
 	_pose()

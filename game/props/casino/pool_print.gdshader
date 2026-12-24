@@ -1,11 +1,15 @@
 shader_type spatial;
-// The mark of a wet foot. These ones don't dry.
+// The mark of a wet foot, which dries. The first prints from the water stay wet longest.
 render_mode blend_mix, depth_draw_never, shadows_disabled;
 
+uniform float dried = 0.0; // 0 to 1
+
 varying float side;
+varying float place; // Along the walk, 0 to 1
 
 void vertex() {
 	side = INSTANCE_CUSTOM.x;
+	place = INSTANCE_CUSTOM.y;
 }
 
 float round_part(vec2 at, vec2 middle, vec2 size) {
@@ -22,5 +26,5 @@ void fragment() {
 	}
 	ALBEDO = vec3(0.02, 0.05, 0.08);
 	ROUGHNESS = 0.05;
-	ALPHA = foot * 0.55;
+	ALPHA = foot * 0.55 * (1.0 - smoothstep(0.55 - 0.45 * place, 1.0 - 0.45 * place, dried));
 }

@@ -1,7 +1,7 @@
 class_name CasinoShowChampagne
 extends Prop
-## The waiter's station at the back of the showroom: champagne to open and pour. The bottle
-## is never empty. The front is +Z.
+## The waiter's station at the back of the showroom: champagne to open and pour. The
+## front is +Z.
 
 var _busy := false
 
@@ -33,7 +33,7 @@ func pour() -> void:
 		if not wine.visible:
 			return
 		Sounds.play(player, "hotel_clink", Vector3.ZERO, -12.0)
-		Captions.say(player, "Cold, dry, and exactly as old as it was in 1962.", 3.0)
+		Captions.say(player, "The champagne is cold and dry.", 3.0)
 		wine.visible = false
 		glass.title = "Empty glass"
 		glass.verb = ""

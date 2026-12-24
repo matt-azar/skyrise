@@ -98,7 +98,7 @@ func play_tune(which: int) -> void:
 	_speaker.play()
 	_calm = 0.0
 	set_process(true)
-	Captions.say(self, "The trio plays \"%s\". Sit in, and they leave you room." % _notes[id].title, 4.0)
+	Captions.say(self, "The trio plays \"%s\". You can sit down at an instrument and play along." % _notes[id].title, 4.0)
 	_show()
 
 

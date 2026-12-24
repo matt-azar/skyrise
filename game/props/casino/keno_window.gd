@@ -29,7 +29,7 @@ func _ready() -> void:
 	handle("Cash your tickets", Vector3(0.7, 0.7, 0.2), Vector3(1.4, 1.4, 0.6), _cash)
 	handle("Ask about the rules", Vector3(0.7, 0.7, 0.2), Vector3(-1.4, 1.4, 0.6), func(_player: Player) -> void:
 		sound("desk_bell", Vector3(-1.4, 1.1, 0.6), -8.0)
-		Captions.say(self, "A card in the window: \"To win only. The odds on your ticket are the odds you get. No credit, no clocks, no hard feelings.\"", 6.0))
+		Captions.say(self, "\"Win bets only. Tickets pay the odds printed on them. No credit.\"", 6.0))
 	_paid = HotelChipStack.new()
 	_paid.position = Vector3(1.35, 1.085, 0.58)
 	add_child(_paid)
@@ -78,7 +78,7 @@ func buy() -> bool:
 	if wire == null:
 		return false
 	if not wire.is_open(track):
-		Captions.say(self, "%s is between races. The next card goes up in a moment." % CasinoKenoWire.TRACKS[track].capitalize(), 3.0)
+		Captions.say(self, "%s is between races. The next race will be posted shortly." % CasinoKenoWire.TRACKS[track].capitalize(), 3.0)
 		return false
 	var ticket := wire.sell(track, horse, BETS[bet])
 	if ticket.is_empty():
@@ -87,7 +87,7 @@ func buy() -> bool:
 	sound("hotel_chips", SLOT, -8.0)
 	sound("casino_keno_print", SLOT, -4.0)
 	var by := _station.player
-	Captions.say(self, "%d on %s to win at %s. The wire will have it in a moment." % [BETS[bet], ticket.name, CasinoKenoRace.written(wire.price(track, horse))], 4.0)
+	Captions.say(self, "%d on %s to win at %s. The result will come in by wire." % [BETS[bet], ticket.name, CasinoKenoRace.written(wire.price(track, horse))], 4.0)
 	if by != null:
 		_station.leave()
 		Hands.of(by).take(paper(ticket))
@@ -134,11 +134,11 @@ func _cash(player: Player) -> void:
 		if Hands.has(self, "casino_keno_tote"):
 			Hands.of(player).discard()
 	elif made[1] > 0:
-		Captions.say(self, "No winner there. The spike is for those.", 3.5)
+		Captions.say(self, "You have no winning tickets.", 3.5)
 	elif open > 0:
-		Captions.say(self, "Your race isn't in yet. Watch the ticker.", 3.0)
+		Captions.say(self, "Your race has not finished yet.", 3.0)
 	else:
-		Captions.say(self, "This window pays. The middle one sells.", 3.0)
+		Captions.say(self, "You have no tickets to cash. They are sold at the middle window.", 3.0)
 
 
 class Slip extends Control:

@@ -87,7 +87,7 @@ def storey(n):
 def shell_props():
     """What belongs to no area: the way in, and the comet that hangs in the well."""
     props = [P("comet", "casino_comet", 0, 8.5, 0, 0)]
-    props.append(sign("arrival_sign", 0, 1.42, 0, 2.42, "THE DESERT COMET", 4.2, 0.95, small="OPEN UNTIL IT COMES BACK", chase=3.0))
+    props.append(sign("arrival_sign", 0, 1.42, 0, 2.42, "THE DESERT COMET", 4.2, 0.95, small="OPEN ALL NIGHT", chase=3.0))
     for n, (text, small) in enumerate((("MEZZANINE", "POKER   KENO   RACES   BUFFET"), ("THE PERIHELION ROOM", "SHOWROOM   PORTHOLE BAR   CHAPEL"), ("OASIS DECK", "POOL   STARS   SIGN YARD")), 1):
         props.append(sign(f"arrival_sign_{n}", 0, 1.42, 0, 2.5, text, 3.4, 0.72, n, small=small))
     return props
@@ -121,7 +121,7 @@ if __name__ == "__main__":
             parts.setdefault(key, []).extend(items)
         shots += [{**v, "name": f"casino_{area}_{v['name']}"} for v in getattr(module, "VIEWS", [])]
     for area, props in kits.items():
-        wprops(f"casino_{area}", props)
+        wprops(f"casino_{area}", props, apart=True)
     for n, name in enumerate(STOPS):
         stop(61 + n, name, FLOOR, n)
     wfloor(FLOOR, 3.75, parts.pop("rooms"), parts.pop("walls"), parts.pop("props"), parts.pop("lights"),

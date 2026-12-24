@@ -58,7 +58,7 @@ func turn(seat: int) -> void:
 		var best := 0
 		for i: int in 4:
 			best = i if _worth(i) > _worth(best) else best
-		line += " The 48 in the middle were %s's." % SIDES[best]
+		line += " %s wins." % SIDES[best].capitalize()
 	Captions.say(self, line, 4.0)
 
 

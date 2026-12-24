@@ -72,15 +72,6 @@ void fragment() {
 	p = sky - vec2(-12.0, -10.0);
 	vec2 round_way = vec2(cos(TIME * 0.2), sin(TIME * 0.2)) * 0.55;
 	color += vec3(1.9, 1.1, 0.4) * exp(-dot(p - round_way, p - round_way) / (0.02 + blur * 0.6)) + vec3(0.6, 1.0, 2.2) * exp(-dot(p + round_way, p + round_way) / (0.015 + blur * 0.6));
-	// Something with one lit window, at (2, 17)
-	p = sky - vec2(2.0, 17.0);
-	if (max(abs(p.x) * 0.9, abs(p.y) - 1.8) < 0.5) {
-		vec2 cell = fract(p * vec2(4.0, 4.0)) - 0.5;
-		color = vec3(0.03, 0.035, 0.06);
-		vec2 id = floor(p * 4.0);
-		float lit = id == vec2(0.0, 3.0) ? 1.6 : 0.09;
-		color += vec3(1.0, 0.75, 0.4) * lit * step(max(abs(cell.x), abs(cell.y)), 0.28);
-	}
 	// Cross hairs and the edge of the tube
 	float hair = 1.0 - smoothstep(0.002, 0.005, min(abs(at.x), abs(at.y)));
 	color = mix(color, vec3(0.35, 0.08, 0.05), hair * step(0.06, away) * 0.55);

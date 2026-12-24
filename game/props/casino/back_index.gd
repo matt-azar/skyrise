@@ -5,11 +5,10 @@ extends Prop
 const ACROSS := 26
 const DOWN := 13
 const SAYS: Array[String] = [
-	"\"Man in brown hat. Loses politely. Watch him.\"", "\"Table six: the felt is worn in the shape of a hand.\"", "\"Honeymooners. Won forty, tipped fifty.\"",
-	"\"Lady, seat 4, talks to her cards. They seem to listen.\"", "\"Somebody has been feeding the ficus.\"", "\"Twins at craps. Or one man, hurrying.\"",
-	"\"Nobody at roulette for two hours. Red came up nine times.\"", "\"Waiter carries an empty tray, very well.\"", "\"Gentleman asked the time. Was told there wasn't any.\"",
-	"\"Seat kept empty at blackjack. Do not ask who for. (Ivy.)\"", "\"Dropped chip, pool deck. Leave it. Somebody will want something to do.\"", "\"G.M. on the floor at some hour, looking at the ceiling. At us?\"",
-	"\"Sixes H. is back. New dice, same rabbit.\"", "\"Opal R. finished the scarf. It is for the Eye. It fits.\"",
+	"\"Man in brown hat, table 2. Third night running. No cheating seen.\"", "\"Felt worn at table 6. Reported to L. Quill.\"", "\"Honeymooners at roulette. Won 40, tipped 50.\"",
+	"\"D. Halloran at craps again. Dice changed after each throw.\"", "\"Twins at craps. Both barred from the Sands.\"", "\"Waiter seen palming a tip. Spoken to.\"",
+	"\"M. Frane, blackjack. Two late bets. Asked to leave.\"", "\"Opal Reyes, blackjack. Won 85. Clean.\"", "\"O. Tull asked for a new deck three times. Watch his hands.\"",
+	"\"Glass 4 needs cleaning.\"",
 ]
 
 var _order: Array[int] = []

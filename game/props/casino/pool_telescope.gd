@@ -6,12 +6,11 @@ extends Prop
 const REACH := Vector2(30, 21) # How far it turns from the comet, in degrees
 const SPEED := 9.0
 const THINGS: Dictionary[String, Array] = {
-	"comet": [Vector2(0, 0), 1.6, "The comet. It isn't due, and it's a little larger than yesterday."],
-	"rings": [Vector2(24, 9), 1.6, "Saturn, tipped just so. The rings look cut out with scissors."],
-	"moons": [Vector2(-21, 12), 1.7, "Jupiter and four moons. Marlowe took bets on which would hide first."],
-	"moon": [Vector2(13, -11), 2.6, "The Moon. April 1962: nobody has been there yet."],
-	"pair": [Vector2(-12, -10), 1.2, "Two stars going round each other, one gold and one blue. They never touch."],
-	"window": [Vector2(2, 17), 1.2, "That isn't a star. It's a tall building, a very long way up, with one window lit."],
+	"comet": [Vector2(0, 0), 1.6, "The comet."],
+	"rings": [Vector2(24, 9), 1.6, "Saturn and its rings."],
+	"moons": [Vector2(-21, 12), 1.7, "Jupiter and four of its moons."],
+	"moon": [Vector2(13, -11), 2.6, "The Moon."],
+	"pair": [Vector2(-12, -10), 1.2, "A double star, one gold and one blue."],
 }
 
 var found: Array[String] = []

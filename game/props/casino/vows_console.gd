@@ -2,7 +2,7 @@ extends CasinoVowsProp
 ## A television on top of a long walnut stereo. The records and the pictures are separate.
 
 const TUNES: Array[Array] = [["Orbit for Two", "loop_casino_vows_orbit"], ["Room 6300", "loop_casino_vows_room"], ["Slow Neon", "loop_casino_vows_neon"]]
-const SHOWS: Array[String] = ["", "A test card. The star is very sure of itself.", "Live from the roof, the caption says. It must be a slow comet.", "Snow. In Nevada.", "The pool, by the look of it. Nobody is in it but the fish."]
+const SHOWS: Array[String] = ["", "This channel shows a test card.", "This channel shows a film of a comet.", "There is no signal on this channel.", "This channel shows the pool."]
 
 var tune := -1
 var channel := 0

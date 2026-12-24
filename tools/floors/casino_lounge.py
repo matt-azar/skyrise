@@ -512,7 +512,6 @@ PROPS |= {
     "casino_lounge_phone_booth": prop(phone_booth()),
     "casino_lounge_phone": prop(phone(), script="casino/lounge_phone"),
     "casino_lounge_lamp": prop([lathe([[0, 0], [.06, 0], [.062, .01], [.02, .03], [.014, .11], [.036, .12], [.036, .132], [0, .132]], 0, 0, 0, "chrome", sides=16), fin(.13, .1, .008, .03, .012, 0, "chrome")], script="casino/lounge_lamp"),
-    "casino_lounge_usual": prop([cyl(.1, .003, 0, 0, 0, "#c8452f r0.8")], script="casino/lounge_usual"),
     "casino_lounge_wainscot": prop(wainscot(2.0), lods=True),
     "casino_lounge_wainscot_short": prop(wainscot(1.0)),
     "casino_lounge_fin_lamp": prop(fin_lamp()),
@@ -550,7 +549,7 @@ def lounge():
     for i, a in enumerate(range(50, 121, 12)):
         x, z = pol(4.42, a)
         p.append(P(f"lounge_stool_{i}", "casino_lounge_stool", BAR[0] + x, BAR[1] + z, 270 - a))
-    p += [at_bar("lounge_dice", "casino_lounge_dice", 62), at_bar("lounge_usual_drink", "casino_lounge_usual", 50, 3.76, what="drink"), at_bar("lounge_matches", "casino_lounge_matches", 113, 3.7), at_bar("lounge_book", "document", 107, 3.72, 1.095, text="casino_lounge/recipes"),
+    p += [at_bar("lounge_dice", "casino_lounge_dice", 62), at_bar("lounge_matches", "casino_lounge_matches", 113, 3.7), at_bar("lounge_book", "document", 107, 3.72, 1.095, text="casino_lounge/recipes"),
           at_bar("lounge_lamp_bar", "casino_lounge_lamp", 117.5, 3.7), at_bar("lounge_lamp_bar_east", "casino_lounge_lamp", 40, 3.7)]
     # The stage
     p += [P("lounge_stage", "casino_lounge_stage", 19.84, -5.08, 0), P("lounge_vibes", "radio_vibraphone", 17.05, -6.05, 12, .18), P("lounge_drums", "radio_drum_kit", 18.4, -6.55, 45, .18), P("lounge_bass", "radio_upright_bass", 19.0, -8.35, -50, .18),
@@ -570,7 +569,7 @@ def lounge():
     p += [P("lounge_screen_north", "casino_lounge_screen", 11.6, -13.75, 90), P("lounge_beads", "casino_lounge_beads", 11.6, -11.7, 90), P("lounge_screen_middle", "casino_lounge_screen", 11.6, -9.6, 90),
           P("lounge_phone_booth", "casino_lounge_phone_booth", 8.62, -14.36), P("lounge_phone", "casino_lounge_phone", 8.62, -14.74, 0, 1.2), P("lounge_numbers", "document", 8.92, -14.775, 0, 1.38, text="casino_lounge/numbers", standing=True), P("lounge_smokes", "casino_lounge_smokes", 10.0, -14.78),
           sign("lounge_sign", 11.5, -6.7, -90, 2.5, "TAIL LIGHT", 2.6, .62, small="COCKTAILS   MUSIC", style="neon", ink="#ff6a4a"), sign("lounge_sign_bar", 16.5, -14.84, 0, 2.7, "TAIL LIGHT LOUNGE", 3.2, .5, style="neon", ink="#ff6a4a"),
-          sign("lounge_sign_pit", 16.4, -4.9, 0, 2.55, "TAIL LIGHT LOUNGE", 3.4, .6, small="THE FIRST ONE FINDS YOU", chase=2.0)]
+          sign("lounge_sign_pit", 16.4, -4.9, 0, 2.55, "TAIL LIGHT LOUNGE", 3.4, .6, small="COCKTAILS   MUSIC", chase=2.0)]
     # Walls
     p += [P("lounge_wainscot_e", "casino_lounge_wainscot", 19.84, -12.75, -90), P("lounge_wainscot_e2", "casino_lounge_wainscot", 19.84, -10.75, -90), P("lounge_wainscot_e3", "casino_lounge_wainscot_short", 19.84, -9.25, -90),
           P("lounge_wainscot_n", "casino_lounge_wainscot", 12.7, -14.84), P("lounge_wainscot_s", "casino_lounge_wainscot", 15.2, -5.1, 180), P("lounge_wainscot_s2", "casino_lounge_wainscot_short", 13.7, -5.1, 180),
@@ -589,13 +588,13 @@ def buffet():
     p = [P("lounge_wagon", "casino_lounge_wagon", 15.5, -11.4), P("lounge_pass", "casino_lounge_pass", 15.5, -11.92), P("lounge_sweets", "casino_lounge_sweets", 19.5, -8.75, -90),
          P("lounge_pies", "casino_lounge_pies", 19.5, -9.85, -90, .92), P("lounge_jello", "casino_lounge_jello", 19.5, -9.2, -90, .92), P("lounge_urn", "casino_lounge_urn", 19.5, -8.55, -90, .92), P("lounge_soft_serve", "casino_lounge_soft_serve", 19.55, -7.8, -90, .92)]
     p += [P("lounge_table_1", "casino_lounge_table", 13.6, -8.4), P("lounge_table_2", "casino_lounge_table", 16.3, -8.4)]
-    p += [P("lounge_table_3", "casino_lounge_wagon_booth", 13.6, -5.72, 180), P("lounge_table_4", "casino_lounge_wagon_booth", 15.75, -5.72, 180), P("lounge_usual_plate", "casino_lounge_usual", 15.82, -6.0, 90, .757, what="plate"), P("lounge_usual_note", "document", 15.6, -5.42, 200, .757, text="casino_lounge/usual"),
+    p += [P("lounge_table_3", "casino_lounge_wagon_booth", 13.6, -5.72, 180), P("lounge_table_4", "casino_lounge_wagon_booth", 15.75, -5.72, 180),
           P("lounge_gauge", "casino_lounge_gauge", 18.4, -5.11, 180), P("lounge_club_rules", "document", 17.32, -5.105, 180, 1.5, text="casino_lounge/tall_plate", standing=True)]
     p += [P("lounge_mural", "casino_lounge_mural", 15.0, -5.1, 180, 2.05, scale=.7), P("lounge_neon_cactus", "casino_lounge_cactus_neon", 19.84, -7.9, -90, 2.15), P("lounge_wheel_1", "casino_lounge_wheel_lamp", 13.6, -8.4, 0, 2.5), P("lounge_wheel_2", "casino_lounge_wheel_lamp", 16.3, -8.4, 11, 2.5),
           P("lounge_cactus_1", "casino_lounge_cactus", 12.2, -11.3), P("lounge_cactus_2", "casino_lounge_cactus_small", 19.5, -6.7), P("lounge_menu", "document", 12.49, -12.55, -90, 1.5, text="casino_lounge/wagon_menu", standing=True),
           sign("lounge_wagon_sign", 12.5, -14.0, -90, 2.15, "CHUCK WAGON", 1.7, .95, letters=.33, small="ALL YOU CAN EAT\nALL NIGHT  99¢", chase=2.0), sign("lounge_wagon_sign_canvas", 15.2, -10.52, 0, 2.18, "ALL YOU CAN EAT, ALL NIGHT, 99¢", 3.6, .34, letters=.185, style="plain", ink="#ffe2a4"),
           sign("lounge_wagon_sign_poker", 16.2, -4.9, 0, 2.5, "CHUCK WAGON", 3.4, .7, small="ALL YOU CAN EAT   ALL NIGHT   99¢", chase=2.0)]
-    p += [P("lounge_griddle", "casino_lounge_griddle", 14.05, -14.45), P("lounge_dish_pit", "casino_lounge_dish_pit", 16.5, -14.46), P("lounge_cooler", "casino_lounge_cooler", 18.92, -13.3), P("lounge_cooler_note", "document", 18.22, -13.24, 0, 1.45, text="casino_lounge/cooler", standing=True)]
+    p += [P("lounge_griddle", "casino_lounge_griddle", 14.05, -14.45), P("lounge_dish_pit", "casino_lounge_dish_pit", 16.5, -14.46), P("lounge_cooler", "casino_lounge_cooler", 18.92, -13.3)]
     lights = [Lt("lounge_wagon_light_a", 14.3, -10.4, 2.6, (.2, .2), 1.1, 5, WARM, panel=False), Lt("lounge_wagon_light_b", 17.0, -10.4, 2.6, (.2, .2), 1.1, 5, WARM, panel=False), Lt("lounge_wagon_light_c", 13.6, -7.6, 2.4, (.2, .2), 1.1, 5.5, WARM, panel=False), Lt("lounge_wagon_light_d", 16.3, -7.6, 2.4, (.2, .2), 1.1, 5.5, WARM, panel=False),
               Lt("lounge_wagon_light_e", 18.7, -6.6, 2.9, (.2, .2), 1.0, 5, WARM, panel=False), Lt("lounge_wagon_light_f", 10.0, -11.5, 3.2, (.2, .2), .9, 6, ROSE, panel=False), Lt("lounge_kitchen_light_a", 14.3, -13.3, 3.4, (1.2, .3), 1.2, 5, "#fff2dc"), Lt("lounge_kitchen_light_b", 17.0, -13.3, 3.4, (1.2, .3), 1.2, 5, "#fff2dc")]
     T = "hotel_kitchen_tile"

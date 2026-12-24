@@ -108,19 +108,6 @@ func test_casino_lounge_perihelion_lights_the_star() -> void:
 		held.on_use.call(game.player)
 	equal(held.verb, "", "verb of an empty glass")
 	Hands.of(game.player).discard()
-	# The same again waits at the end of the bar, laid while nobody looks.
-	var place := await enter("LoungeUsualDrink") as CasinoLoungeUsual
-	game.player.place(place.global_position + Vector3(-1.0, 0.02 - 1.09, 1.0), PI)
-	await physics_frames(3)
-	place.look_in(10.0)
-	check(not place.there, "laid with the player beside it")
-	game.player.place(Vector3(9.6, 0.02 + Building.elevation(61), -6.4), PI)
-	await physics_frames(3)
-	place.look_in(10.0)
-	check(place.there, "the usual was not laid")
-	place._use(game.player)
-	equal(Hands.of(game.player).item.title, "Perihelion", "the usual")
-	Hands.of(game.player).discard()
 
 
 func test_casino_lounge_bottles_are_tossed_and_caught() -> void:
@@ -233,7 +220,7 @@ func test_casino_lounge_small_things() -> void:
 	check(not lamp.get(&"on"), "the lamp stayed on")
 
 
-func test_casino_lounge_tall_plate_beats_ivy() -> void:
+func test_casino_lounge_tall_plate_beats_the_record() -> void:
 	var tall: Array[String] = ["mash", "pie", "jello", "corn", "steak", "beans", "rolls", "cornbread", "eggs", "rib", "chicken"]
 	check(CasinoLoungePlate.inches(tall) > float(CasinoLoungeGauge.FAME[0][1]), "that plate is too short: %.2f" % CasinoLoungePlate.inches(tall))
 	var wagon := await enter("LoungeWagon") as CasinoLoungeBuffet

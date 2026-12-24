@@ -50,5 +50,3 @@ func _hook(i: int, now: bool, instant := false) -> void:
 	(one.handle as Interactable).prompt = "Unhook the rope" if now else "Hook up the rope"
 	if not instant:
 		sound("clink", Vector3(i * APART, HOOK, 0), -8.0, 1.1 if now else 0.9)
-		if not now:
-			Captions.say(self, "No line tonight. Go right through.", 2.5)

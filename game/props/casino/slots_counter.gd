@@ -35,10 +35,10 @@ func _pour(_player: Player) -> void:
 		return
 	var cup := Hands.carried(self) as CasinoSlotsCup
 	if cup == null:
-		Captions.say(self, "It counts coins. The cups are at the change booth.")
+		Captions.say(self, "This machine counts coins. Take a cup at the change booth.")
 		return
 	if cup.coins == 0:
-		Captions.say(self, "The cup is empty. The machines have a cure for that.")
+		Captions.say(self, "The cup is empty.")
 		return
 	_cup = cup.pour_out()
 	counting = true
@@ -63,9 +63,9 @@ func _process(delta: float) -> void:
 	fact("casino_slots_counter")
 	if _cup >= CasinoSlotsCup.FULL:
 		Casino.pay(self, BONUS)
-		Captions.say(self, "%d coins, all yours already. A full cup earns %d chips more." % [_cup, BONUS], 5.0)
+		Captions.say(self, "%d coins counted. You earn %d extra chips for a full cup." % [_cup, BONUS], 5.0)
 	else:
-		Captions.say(self, "%d coin%s, already on your side of the book. A full cup is %d." % [_cup, "" if _cup == 1 else "s", CasinoSlotsCup.FULL], 5.0)
+		Captions.say(self, "%d coin%s counted. A full cup of %d earns extra chips." % [_cup, "" if _cup == 1 else "s", CasinoSlotsCup.FULL], 5.0)
 
 
 func capture() -> Dictionary:

@@ -1,7 +1,7 @@
 class_name CasinoShowTable
 extends Prop
 ## A table in the showroom with a small lamp. The lamps come on one by one as the midnight
-## show goes well, as if somebody had been shown to each table.
+## show goes well.
 
 @export var lamp_at := Vector3(0, 0.74, 0)
 @export var on := false

@@ -1,9 +1,9 @@
 extends Prop
-## The Eye's coffee: a percolator on a hot plate, and four cups. It is not good coffee.
+## The Eye's coffee: a percolator on a hot plate, and four cups.
 
 const SIPS := 3
 const CUPS := 4
-const SAYS: Array[String] = ["Hot, at least.", "It has been on since the opening.", "You are now extremely awake."]
+const SAYS: Array[String] = ["The coffee is hot.", "The coffee is strong and bitter.", "You finish the coffee."]
 
 var _cups: Array[MeshInstance3D] = []
 
@@ -35,7 +35,7 @@ func _pour(player: Player) -> void:
 		Hands.of(player).describe()
 		sound("casino_back_pour", Vector3(-0.2, 0.2, 0), -8.0)
 		return
-	for cup: MeshInstance3D in _cups: # They are washed and back by the time the last one goes.
+	for cup: MeshInstance3D in _cups: # The last one brings them all back.
 		if cup == _cups.back() and not cup.visible:
 			for one: MeshInstance3D in _cups:
 				one.show()
@@ -50,17 +50,14 @@ func _pour(player: Player) -> void:
 	held.add_child(mesh)
 	held.verb = "Drink"
 	held.data = {"sips": SIPS}
-	held.on_use = func(who: Player) -> void:
+	held.on_use = func(_who: Player) -> void:
 		var left := int(held.data.sips)
 		if left <= 0:
-			Captions.say(held, "Empty. There is a ring at the bottom, and a comet.", 3.0)
+			Captions.say(held, "Empty.", 3.0)
 			return
 		held.data["sips"] = left - 1
 		Sounds.play(held, "freight_sip", Vector3.ZERO, -8.0)
 		Captions.say(held, SAYS[SIPS - left], 3.0)
-		if left == 1:
-			held.verb = "Look in the cup"
-			Hands.of(who).describe()
 	Hands.of(player).take(held)
 
 

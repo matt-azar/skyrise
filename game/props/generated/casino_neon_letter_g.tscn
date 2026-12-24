@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from d1b19b089339ebe75dfdc257a504834f as 4630462db7dc7822da4c9997bafef561
+; built from 922013847d84350bd3b07d6f999ed7f7 as 4630462db7dc7822da4c9997bafef561
 
 [ext_resource type="Material" path="res://art/materials/casino_neon_pink.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/casino_neon_steel.tres" id="ext_2"]

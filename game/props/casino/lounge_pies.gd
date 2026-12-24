@@ -55,8 +55,8 @@ static func _give(player: Player) -> void:
 		Sounds.play(by.camera, "bite", Vector3(0, -0.1, -0.3), -10.0)
 		food.scale.x = float(held.data.left) / 3.0
 		if int(held.data.left) == 2:
-			Captions.say(by, ["Cherry. The kind that stains a shirt and is forgiven.", "Lemon, under two inches of weather.", "Blackberry. Somebody picked these. In a desert."][kind])
+			Captions.say(by, ["Cherry pie, tart and still warm.", "Lemon pie with meringue.", "Blackberry pie with a thick crust."][kind])
 		if int(held.data.left) <= 0:
 			Hands.of(by).discard()
-			Captions.say(by, "Gone, and the case has already turned.")
+			Captions.say(by, "You finish the pie.")
 	Hands.of(player).take(held)

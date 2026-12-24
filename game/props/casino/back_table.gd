@@ -187,7 +187,7 @@ func show_how(what: String) -> void:
 	set_case(what, 1, "dice" if what == "load" else "cards")
 	play(true)
 	Captions.say(self, {"daub": "The gold seat. Watch the corners of the backs after they are looked at.", "late": "The gold seat. Count the bet, then count it again when the cards are up.",
-			"palm": "The gold seat. Watch the neighbors' bets while the cards lie still.", "load": "The gold seat. One of those dice has made up its mind."}[what], 8.0)
+			"palm": "The gold seat. Watch the neighbors' bets while the cards lie still.", "load": "The gold seat. One of the dice always lands on six."}[what], 8.0)
 
 
 ## Lights the edge of a seat, or none for -1.

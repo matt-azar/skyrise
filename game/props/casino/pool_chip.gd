@@ -1,7 +1,7 @@
 class_name CasinoPoolChip
 extends Prop
 ## The gold chip on the heart of the comet, at the bottom of the pool. Dive, take it and come up
-## with it. Later, when nobody is looking, there is one lying there again.
+## with it. Another is put down later, out of sight.
 
 const PAYS := 100
 const AWAY := 45.0 # Seconds before it may come back.
@@ -34,7 +34,7 @@ func _take(player: Player) -> void:
 	_handle.enabled = false
 	_gone_for = 0.0
 	sound("hotel_chips", Vector3.ZERO, -8.0, 0.8)
-	Captions.say(self, "Heavier than it looks. Take it up.", 3.0)
+	Captions.say(self, "Take the chip to the surface.", 3.0)
 	set_physics_process(true)
 
 
@@ -64,11 +64,9 @@ func _surface(player: Player) -> void:
 	_gone_for = 0.0
 	_fetched += 1
 	sound("casino_pool_chip", to_local(player.camera.global_position), -4.0)
-	var first := not Casino.has_star(self, "pool")
 	Casino.pay(self, PAYS)
 	Casino.win(self, "pool", PAYS)
-	Captions.say(self, "Up, with a breath to spare. The gold chip is good for %d.  +%d" % [PAYS, PAYS] if first
-			else "The gold chip again. The house pays for it again.  +%d" % PAYS, 5.0)
+	Captions.say(self, "You turn in the gold chip.  +%d" % PAYS, 5.0)
 
 
 func capture() -> Dictionary:

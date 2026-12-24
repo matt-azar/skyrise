@@ -31,14 +31,12 @@ func _use(player: Player) -> void:
 	if held != null and not laid:
 		pile = CasinoLoungePlate.plate_of(held).pile.duplicate()
 		laid = true
-		if not pile.is_empty():
-			Casino.book(self, "lounge")["plate"] = {"pile": pile.duplicate()}
 		Hands.of(player).discard()
 		sound("hotel_china", spot, -8.0)
 		if player.seat == null:
-			Captions.say(self, "Pull up a chair.")
+			Captions.say(self, "Sit down to eat.")
 	elif not laid:
-		Captions.say(self, "The table is ready. The line starts at the wagon.")
+		Captions.say(self, "Take a plate from the wagon first.")
 	elif pile.is_empty() or player.seat == null:
 		CasinoLoungePlate.hold(player, pile)
 		pile = []

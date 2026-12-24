@@ -1,8 +1,8 @@
 extends CasinoVowsProp
 ## The round bed. It turns, once in ninety seconds, with whoever lies on it.
 ##
-## It is always turned down for two. There is a chocolate on one pillow, and on the other
-## only the wrapper. While nobody is looking, somebody puts it right again.
+## It is turned down, with a chocolate on one pillow. While nobody is looking it is put right
+## again. Nothing in the game mentions it.
 
 const TURN := TAU / 90.0
 const TOP := 0.58
@@ -17,7 +17,6 @@ var _eat: Interactable
 var _seats: Array[Seat] = []
 var _hum: AudioStreamPlayer3D
 var _button: Interactable
-var _noticed := false
 
 
 func _ready() -> void:
@@ -70,11 +69,7 @@ func _ready() -> void:
 	_chocolate = pivot(Vector3(-0.4, TOP + 0.19, -0.6), _bed)
 	rounded(Vector3(0.045, 0.02, 0.045), 0.007, Vector3.ZERO, "#e8b84a r0.2 m0.8", _chocolate)
 	_mine = _wrapper(Vector3(-0.38, TOP + 0.185, -0.58))
-	_wrapper(Vector3(0.42, TOP + 0.185, -0.6))
 	_eat = handle("Eat the chocolate", Vector3(0.18, 0.14, 0.18), Vector3(-0.4, TOP + 0.25, -0.58), func(_player: Player) -> void: eat(), _bed)
-	var card := box(Vector3(0.1, 0.07, 0.002), Vector3(0.0, TOP + 0.13, -0.5), "#f3ead2 r0.9", _bed)
-	card.rotation.x = -0.35
-	words("Turned down for two.", 0.011, Vector3(0, 0, 0.002), Color("22305c"), "hand", card)
 	# The bed's own switch, on the platform's edge.
 	cylinder(0.05, 0.05, Vector3(1.42, 0.165, 0.2), BRASS)
 	cylinder(0.035, 0.03, Vector3(1.42, 0.2, 0.2), "#ff5f7e g0.8")
@@ -123,8 +118,6 @@ func eat() -> void:
 	eaten = true
 	sound("bite", _bed.basis * _chocolate.position, -8.0)
 	_show()
-	Captions.say(self, "Dark, with orange. On the other pillow there's only a wrapper." if not _noticed else "Dark, with orange. The other one is gone again. You didn't see who.", 5.0)
-	_noticed = true
 
 
 func _show() -> void:

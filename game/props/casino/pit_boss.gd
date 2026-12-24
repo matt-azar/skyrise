@@ -3,16 +3,15 @@ extends Prop
 ## The pit boss's stand: the switchboard of the Quill System, a telephone, a slate with tonight's
 ## tally, and a drawer of spare dice and decks.
 ##
-## The last switch has no label. It plays what Lena recorded and no game ever needed.
+## The last switch plays the announcements that Lena recorded for the floor.
 
 const DRAWER := Vector3(0.0, 0.93, 0.02)
 const BOARD := Vector3(-0.02, 1.36, -0.262)
 const EXTRAS := 5
 const REPLIES: Dictionary[String, String] = {
-	"owed": "\"You signed for a rack tonight. Nobody here is counting. The book is, but it is patient.\"",
-	"fine": "\"The cage says you are good for it. The cage has always had a soft spot.\"",
-	"quiet": "\"Quiet night, honey. Same as the last one.\"",
-	"ivy": "A long breath at the other end. \"Her chair's in the corner. We dust it.\"",
+	"owed": "\"You already have a marker out. You can sign another when you have fewer than 50 chips.\"",
+	"fine": "\"You can sign for a rack when you have fewer than 50 chips.\"",
+	"quiet": "\"You have not played blackjack or craps tonight.\"",
 }
 
 var is_open := false
@@ -64,13 +63,13 @@ func _build_switches() -> void:
 	var made: Array[Array] = [
 		["lena", "LENA", "Switch Lena's calls", -0.36, func() -> void:
 			CasinoPitHouse.book(self)["lena"] = not CasinoPitHouse.talks(self)
-			_lena.call_out(["dice_out"] as Array[String], "Lena calls every game." if CasinoPitHouse.talks(self) else "The grilles go quiet. The games go on.", 3.5)],
+			_lena.call_out(["dice_out"] as Array[String], "The table calls are on." if CasinoPitHouse.talks(self) else "The table calls are off.", 3.5)],
 		["pace", "PACE", "Change the pace of the deal", -0.18, func() -> void:
 			CasinoPitHouse.book(self)["pace"] = (CasinoPitHouse.pace(self) + 1) % 3
 			Captions.say(self, "%s play." % CasinoPitHouse.PACE_NAMES[CasinoPitHouse.pace(self)], 2.5)],
 		["signs", "SIGNS", "Switch the signs", 0.0, func() -> void:
 			CasinoPitHouse.book(self)["signs"] = not bool(CasinoPitHouse.book(self).get("signs", true))],
-		["last", "", "Turn the last switch", 0.18, play_extra],
+		["last", "TAPE", "Play an announcement", 0.18, play_extra],
 	]
 	for one: Array in made:
 		var id: String = one[0]
@@ -89,7 +88,7 @@ func _build_switches() -> void:
 			_show_settings())
 
 
-## What she recorded that no game ever needed, one line at a time.
+## Plays the recorded announcements, one at a time.
 func play_extra() -> void:
 	_next_extra = _next_extra % EXTRAS + 1
 	_lena.insist("extra_%d" % _next_extra)
@@ -116,7 +115,7 @@ func _show_settings() -> void:
 
 
 func _show_tally() -> void:
-	_slate.text = "Tonight     party of 1\nHands  %d     won  %d\nRolls  %d     points made  %d\nSpins  %d     the house, still here" % [
+	_slate.text = "Tonight\nHands  %d     won  %d\nRolls  %d     points made  %d\nSpins  %d" % [
 			CasinoPitHouse.tally(self, "hands"), CasinoPitHouse.tally(self, "hands_won"), CasinoPitHouse.tally(self, "rolls"),
 			CasinoPitHouse.tally(self, "passes"), CasinoPitHouse.tally(self, "spins")]
 
@@ -228,7 +227,7 @@ func _build_phone() -> void:
 		sound("phone_lift", base, -4.0)
 		create_tween().tween_property(_handset, "position", base + Vector3(-0.1, 0.36, 0.3), 0.3)
 		Captions.offer(self, _questions())
-		_lena.call_out([] as Array[String], "\"Pit.\" It is Lena's voice, a little farther away.", 4.0))
+		_lena.call_out([] as Array[String], "\"Quill speaking.\"", 4.0))
 	_phone.finished.connect(func() -> void:
 		sound("phone_hang", base, -4.0)
 		create_tween().tween_property(_handset, "position", base + Vector3(0, 0.082, -0.05), 0.25)
@@ -237,7 +236,7 @@ func _build_phone() -> void:
 
 
 func _questions() -> Array[String]:
-	return ["Ask the cage for chips", "Ask how the pit is doing", "Ask about Ivy", "Hang up"]
+	return ["Ask the cage for chips", "Ask about your play tonight", "Hang up"]
 
 
 func ask(question: int) -> void:
@@ -248,14 +247,12 @@ func ask(question: int) -> void:
 				purse["markers"] = int(purse.get("markers", 0)) + 1
 				Casino.pay(self, 100)
 				sound("hotel_chips", Vector3(0.1, 1.1, 0), -4.0)
-				Captions.say(self, "\"Signed for.\" A rack of 100 is waiting beside the telephone.", 4.5)
+				Captions.say(self, "\"Signed for.\" You receive a rack of 100 chips.", 4.5)
 			else:
 				Captions.say(self, REPLIES["owed" if int(Casino.book(self, "purse").get("markers", 0)) > 0 else "fine"], 5.0)
 		1:
 			var hands := CasinoPitHouse.tally(self, "hands")
-			Captions.say(self, REPLIES.quiet if hands == 0 else "\"You have won %d hands of %d, and thrown the dice %d times. I have seen worse. I have seen better, once.\"" % [
+			Captions.say(self, REPLIES.quiet if hands == 0 and CasinoPitHouse.tally(self, "rolls") == 0 else "\"You have won %d hands of %d, and thrown the dice %d times.\"" % [
 					CasinoPitHouse.tally(self, "hands_won"), hands, CasinoPitHouse.tally(self, "rolls")], 6.0)
 		2:
-			Captions.say(self, REPLIES.ivy, 5.5)
-		3:
 			_phone.leave()

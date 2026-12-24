@@ -154,7 +154,7 @@ def lining():
 
 
 def hoard():
-    """Shelves down both sides and a place for Ivy at the end. Faces the vault's door."""
+    """Shelves down both sides and a cabinet at the end, whose drawer is in the script. Faces the vault's door."""
     dice = random.Random(17)
     p, bar, coin = [], "#e0b04a r0.28 m0.9", "#c9ccd0 r0.3 m0.9"
     for side in (-1, 1):
@@ -184,9 +184,7 @@ def hoard():
                     for i in range(6):
                         p.append(b(0.17, 0.05, 0.075, x, y + (i // 3) * 0.052, z + (i % 3) * 0.085, dice.choice(("#c9d2b4 r0.8", "#d8cfae r0.8", "#c5d3d6 r0.8"))))
                     z += 0.38
-    # Ivy's place: a walnut stand with a velvet top under its own small light
-    p += [s(0.9, 0.86, 0.46, 0, 0, -1.75, WALNUT), b(0.96, 0.03, 0.52, 0, 0.86, -1.75, BRASS), b(0.86, 0.02, 0.42, 0, 0.885, -1.75, "#2c4a34 r0.95"), starburst(0.2, 0.014, 0, 0.3, -1.513, BRASS),
-          b(1.0, 1.1, 0.03, 0, 1.2, -2.02, "#2c4a34 r0.95"), b(1.06, 0.03, 0.05, 0, 2.3, -2.01, BRASS), b(1.06, 0.03, 0.05, 0, 1.18, -2.01, BRASS), b(0.8, 0.02, 0.05, 0, 2.275, -1.97, "#ffd9a0 g2.2")]
+    p += [s(0.9, 0.86, 0.46, 0, 0, -1.75, WALNUT), b(0.96, 0.03, 0.52, 0, 0.86, -1.75, BRASS)]
     # A tub of loose coin by the way in
     p += [lathe([[0.18, 0], [0.24, 0.03], [0.27, 0.5], [0.25, 0.5], [0.23, 0.4], [0.001, 0.44]], 1.42, 0, 1.55, "#5b3a24 r0.6", sides=16), sph(0.47, 0.16, 0.47, 1.42, 0.38, 1.55, coin, sides=14), hit(0.5, 0.5, 0.5, 1.42, 0, 1.55)]
     return prop(p, script="casino/back_hoard")
@@ -296,7 +294,7 @@ def place():
     bench_y, bench_z = 0.92, -14.5
     x, z = REHEARSAL
     hall = [
-        P("back_cage", "casino_back_cage", CAGE, NORTH), sign("back_cage_sign", CAGE, NORTH + 0.16, 0, 2.82, "THE CAGE", 3.4, 0.72, small="WE HAVE ALL NIGHT", chase=2.0),
+        P("back_cage", "casino_back_cage", CAGE, NORTH), sign("back_cage_sign", CAGE, NORTH + 0.16, 0, 2.82, "THE CAGE", 3.4, 0.72, small="CHIPS AND MARKERS", chase=2.0),
         *[P(f"back_window_{job}", "casino_back_window", CAGE + w, NORTH, job=job) for w, job in zip(BAYS, ("cash", "marker", "bell"))],
         P("back_ledger", "document", CAGE + 3.62, NORTH + 0.17, 0, 1.085, text="casino_back/ledger"),
         P("back_board", "casino_back_board", 5.85, NORTH + 0.1, 0, 0.75),
@@ -313,7 +311,7 @@ def place():
         *[P(f"back_player_chair_{i}", "casino_back_chair", x + (i - 1) * 0.56, z + 0.92, 180) for i in range(3)],
         P("back_lamp", "casino_back_lamp", -1.12, -12.68, 0, 0.77), P("back_count_chair", "casino_back_chair", -1.7, -11.75, 180),
         P("back_clerk_stool", "casino_back_stool", CAGE - 2.4, -10.95), P("back_clerk_stool_b", "casino_back_stool", CAGE + 2.2, -10.95),
-        P("back_ledgers", "casino_back_ledgers", -5.3, -14.83, 0, 1.45), sign("back_twice", -1.6, -14.84, 0, 1.95, "COUNT IT TWICE", 2.2, 0.5, style="plain", board="#12595c r0.5", small="THEN ONCE FOR THE PLEASURE"),
+        P("back_ledgers", "casino_back_ledgers", -5.3, -14.83, 0, 1.45), sign("back_twice", -1.6, -14.84, 0, 1.95, "COUNT IT TWICE", 2.2, 0.5, style="plain", board="#12595c r0.5", small=""),
         P("back_count_bulb", "casino_back_bulb", -1.6, -12.5, 0, 3.1), P("back_bench_bulb", "casino_back_bulb", -3.0, -14.2, 0, 3.1, rep=(2, 1, 2.6, 0)),
         P("back_vault", "casino_back_vault", *VAULT, -90), P("back_vault_plate", "document", 3.48, -10.72, -90, 1.55, text="casino_back/plate", standing=True),
         P("back_lining", "casino_back_lining", 5.8, -12.6), P("back_hoard", "casino_back_hoard", 5.8, -12.6, -90),
@@ -328,12 +326,12 @@ def place():
         P("back_phone", "casino_back_phone", -0.38, -5.45, 180, 0.77), P("back_log", "document", -1.12, -5.68, 184, 0.776, text="casino_back/log"),
         P("back_desk_lamp", "casino_back_lamp", -1.32, -5.32, 180, 0.77),
         P("back_index", "casino_back_index", -5.4, -5.15, 180), P("back_stand", "casino_back_stand", 2.4, -5.42, 180),
-        P("back_file", "casino_back_flip", 2.95, -5.42, 180, 0.96, sheet="file", pages=7, title="Known faces"), P("back_tricks", "casino_back_flip", 1.85, -5.42, 180, 0.96, sheet="tricks", pages=6, title="The book of tricks"),
+        P("back_file", "casino_back_flip", 2.95, -5.42, 180, 0.96, sheet="file", pages=6, title="Known faces"), P("back_tricks", "casino_back_flip", 1.85, -5.42, 180, 0.96, sheet="tricks", pages=6, title="The book of tricks"),
         P("back_side_table", "casino_back_side_table", 5.3, -5.42, 180), P("back_coffee", "casino_back_coffee", 5.3, -5.42, 180, 0.76),
         P("back_rules", "document", 4.1, -5.15, 180, 1.62, text="casino_back/rules", standing=True),
         P("back_bulb", "casino_back_bulb", -5.55, -9.3, 0, 2.98, rep=(2, 1, 11.1, 0)), P("back_bulb_desk", "casino_back_bulb", -1.0, -6.0, 0, 2.98), P("back_bulb_stand", "casino_back_bulb", 2.6, -6.0, 0, 2.98), P("back_bulb_walk", "casino_back_bulb", 0, -11.3, 0, 2.98),
         P("back_reels", "casino_back_reels", 7.6, -6.3, -90, cans=True),
-        sign("back_hush", 1.85, -14.78, 0, 2.2, "WALK SOFTLY", 2.4, 0.62, style="plain", board="#3a1730 r0.6", small="THEY NEVER LOOK UP"),
+        sign("back_hush", 1.85, -14.78, 0, 2.2, "WALK SOFTLY", 2.4, 0.62, style="plain", board="#3a1730 r0.6", small=""),
     )
     lights = [
         Lt("back_hall", -5, -7.4, 2.95, (0.3, 0.3), 1.1, 6.5, WARM, panel=False, rep=(3, 1, 5, 0)),

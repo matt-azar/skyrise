@@ -1,37 +1,27 @@
 {
   "seating_book": {"name": "seating book", "style": "letter", "size": [0.28, 0.36], "pages": [
     [{"title": "The Perihelion Room", "center": true}, {"small": "Reservations. Midnight show.", "center": true}, {"line": true},
-     {"columns": [["Table", "Party", "Name"], ["1", "1", "Reserved"], ["2", "2", "Mr. Marlowe"], ["5", "4", "The Rev. Lark"], ["9", "2", "H. Pickett"], ["12", "1", "F. Toll"]]},
-     {"gap": 16}, {"hand": "All confirmed.", "points": 46}, {"hand": "None seated. Curtain at midnight anyway.", "points": 46}],
-    [{"title": "Table 1"}, {"line": true}, {"text": "Party of one. Every night since April 1, 1962."}, {"gap": 8},
-     {"hand": "Asked what name.", "points": 46}, {"hand": "She said the seat knows.", "points": 46}, {"gap": 20},
-     {"text": "Please do not seat anyone at Table 1. Please do not turn off the lamp."}, {"hand": "I turned off the lamp. It is on.", "points": 46}],
-    [{"title": "House rules"}, {"line": true}, {"text": "Jackets are preferred. Applause is appreciated."}, {"gap": 8},
-     {"text": "Nobody is ever told the room is full."}, {"gap": 8}, {"text": "If a guest asks the time, tell them which song it is."}]]},
+     {"columns": [["Table", "Party", "Name"], ["2", "2", "Mr. Marlowe"], ["5", "4", "The Rev. Lark"], ["9", "2", "H. Pickett"], ["12", "1", "F. Toll"]]}],
+    [{"title": "House rules"}, {"line": true}, {"text": "Gentlemen are asked to wear jackets."}, {"gap": 8},
+     {"text": "Drinks are served until the curtain goes up and again after the show."}, {"gap": 8}, {"text": "Please do not take photographs during the show."}]]},
   "cue_sheet": {"name": "cue sheet", "style": "typed", "size": [0.26, 0.34], "pages": [
     [{"title": "THE MIDNIGHT SHOW"}, {"small": "Stage manager's copy. How to run it."}, {"line": true},
-     {"text": "Start the show. The band does not wait."}, {"text": "The paper roll brings each cue to the red wire. The small lamp turns green. Throw it THEN."},
-     {"text": "Every cue has a lever, 1 to 6. The big key throws whichever is next."}, {"text": "Miss one and the house will cover for you. It always has."},
-     {"hand": "Do it well and watch the tables.", "points": 44}],
-    [{"title": "RUNNING ORDER"}, {"line": true}, {"columns": [["", "Number", "Look for"], ["1", "Open All Night", "gowns, hats"], ["2", "Perihelion", "one white spot"], ["3", "Till It Comes Back", "THE COMET"]]},
-     {"gap": 14}, {"text": "LEVERS. 1 Curtain. 2 Lights. 3 Scenery. 4 Wires. 5 Stage. 6 Comet."}, {"gap": 10},
-     {"hand": "Do not rush her bow. Nobody rushes her bow.", "points": 44}]]},
+     {"text": "Press the big key to start the show. The band starts at once."}, {"text": "The paper roll carries each cue to the red wire. When the small lamp turns green, throw the lever."},
+     {"text": "Every cue has a lever, 1 to 6. The big key throws whichever is next."}, {"text": "If you miss a cue, the stage does it for you a little late, and it does not count."},
+     {"text": "Each good cue lights the lamp on one of the tables."}],
+    [{"title": "RUNNING ORDER"}, {"line": true}, {"columns": [["", "Number", "Look for"], ["1", "Open All Night", "gowns, hats"], ["2", "Perihelion", "one white spot"], ["3", "Till It Comes Back", "the comet"]]},
+     {"gap": 14}, {"text": "LEVERS. 1 Curtain. 2 Lights. 3 Scenery. 4 Wires. 5 Stage. 6 Comet."}]]},
   "call_board": {"name": "call board", "style": "typed", "size": [0.3, 0.4], "paper": "f0ead6", "pages": [
-    [{"title": "COMPANY NOTICES"}, {"line": true}, {"text": "The gowns and headdresses on the three forms in the dressing room are the ones that go on tonight. If you change a form, you have changed the show."},
-     {"text": "A bare form is a choice."}, {"text": "The turntable does not stop for hats."}, {"text": "Whoever is whistling, stop."},
-     {"gap": 10}, {"small": "There is no clock backstage. When you hear the drum, it is time."}, {"hand": "It is always the drum. - D.", "points": 46}]]},
+    [{"title": "COMPANY NOTICES"}, {"line": true}, {"text": "The gowns and headdresses on the three forms in the dressing room are the ones used in tonight's show. To change the show, change what is on the forms."},
+     {"text": "Return all gowns to the rail after use."}, {"text": "Please be quiet in the passage while the red lamp is lit."}]]},
   "telegram_marlowe": {"name": "telegram from Gus Marlowe", "style": "typed", "size": [0.22, 0.15], "paper": "f0d98c", "pages": [
-    [{"title": "TELEGRAM"}, {"line": true}, {"text": "MISS VALE STOP THE COMET IS LATE STOP YOU NEVER ARE STOP HOLD THE LAST NOTE UNTIL ONE OF YOU ARRIVES"}, {"small": "G. MARLOWE"}]]},
-  "telegram_pickett": {"name": "telegram from Hob Pickett", "style": "typed", "size": [0.22, 0.15], "paper": "f0d98c", "pages": [
-    [{"title": "TELEGRAM"}, {"line": true}, {"text": "STARS ON BACKCLOTH ARE NOT TO SCALE STOP SORRY STOP THEY ARE THE RIGHT COLOR"}, {"small": "HOB, FOUR DOORS DOWN"}]]},
-  "telegram_ivy": {"name": "telegram", "style": "typed", "size": [0.22, 0.15], "paper": "f0d98c", "pages": [
-    [{"title": "TELEGRAM"}, {"line": true}, {"text": "SAME TABLE STOP SAME SONG STOP DO NOT STOP"}, {"small": "IVY"}]]},
+    [{"title": "TELEGRAM"}, {"line": true}, {"text": "MISS VALE STOP CONGRATULATIONS ON YOUR OPENING NIGHT STOP THE ROSES ARE FROM ALL OF US"}, {"small": "G. MARLOWE"}]]},
   "dinah": {"name": "page in Dinah Vale's hand", "style": "letter", "size": [0.21, 0.28], "pages": [
-    [{"hand": "Things to remember", "points": 60}, {"line": true}, {"hand": "The second number has no words.", "points": 46}, {"hand": "I wrote some. They were all about waiting, so I hummed it, and people cried in the right places.", "points": 46},
-     {"hand": "Breathe before the high one.", "points": 46}, {"hand": "Sing to Table 1. The rest of the room will think it is them.", "points": 46}]]},
+    [{"hand": "Second number", "points": 60}, {"line": true}, {"hand": "There are no words. Hum it all the way through.", "points": 46},
+     {"hand": "Breathe before the high note.", "points": 46}, {"hand": "Bow, then stay still until the curtain is closed.", "points": 46}]]},
   "booth_note": {"name": "note from the booth", "style": "note", "size": [0.18, 0.2], "pages": [
-    [{"hand": "The spots will follow her by themselves.", "points": 50}, {"hand": "Take one anyway. She likes to be followed by a person.", "points": 50}, {"hand": "- Hob", "points": 56}]]},
+    [{"hand": "Both spots follow the show automatically.", "points": 50}, {"hand": "You can also take one and aim it by hand.", "points": 50}, {"hand": "Hob", "points": 56}]]},
   "program": {"name": "program", "style": "deco", "size": [0.17, 0.25], "pages": [
-    [{"title": "THE MIDNIGHT SHOW", "center": true}, {"line": true}, {"title": "Miss Dinah Vale", "center": true}, {"text": "The Perihelions, in gowns by the house", "center": true}, {"text": "The Tailcoat Boys, on the turntable", "center": true}, {"text": "and the Comet, as itself", "center": true},
-     {"gap": 24}, {"small": "There will be no intermission. There has not been one yet.", "center": true}]]}
+    [{"title": "THE MIDNIGHT SHOW", "center": true}, {"line": true}, {"title": "Miss Dinah Vale", "center": true}, {"text": "with the Perihelions", "center": true}, {"text": "and the Tailcoat Boys", "center": true},
+     {"gap": 24}, {"small": "Open All Night. Perihelion. Till It Comes Back.", "center": true}, {"small": "There is no intermission.", "center": true}]]}
 }

@@ -419,7 +419,7 @@
     "casino_neon_hooks": {"merge": true, "script": "res://game/props/casino/neon_hooks.gd", "boxes": [
       {"size": [6.7, 1.95, 0.03], "at": [0, 0.95, 0.02], "material": "#1b2030 r0.8", "solid": false},
       {"size": [6.8, 0.05, 0.05], "at": [0, 2.9, 0.03], "material": "walnut", "solid": false},
-      {"size": [6.8, 0.05, 0.05], "at": [0, 0.92, 0.03], "material": "walnut", "solid": false},
+      {"size": [6.8, 0.05, 0.05], "at": [0, 0.92, 0.0285], "material": "walnut", "solid": false},
       {"size": [0.014, 0.05, 0.014], "at": [-2.55, 2.6, 0.05], "material": "pent_brass", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
       {"size": [0.014, 0.05, 0.014], "at": [-2.31, 2.6, 0.05], "material": "pent_brass", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
       {"size": [0.014, 0.05, 0.014], "at": [-0.93, 2.6, 0.05], "material": "pent_brass", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
@@ -493,7 +493,7 @@
       {"size": [0.045, 0.02, 0.015], "at": [0.06, 0.035, 0.075], "material": "#ecdcb6 r0.6", "solid": false},
       {"size": [0.02, 0.02, 0.02], "at": [0, 0.115, 0.08], "material": "chrome", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"}
     ]},
-    "casino_neon_chair": {"merge": true, "script": "res://game/props/casino/neon_chair.gd", "seats": [{"at": [0, 0.45, 0], "size": [0.6, 1.0, 0.6]}], "boxes": [
+    "casino_neon_chair": {"merge": true, "seats": [{"at": [0, 0.45, 0], "size": [0.6, 1.0, 0.6]}], "boxes": [
       {"size": [0.54, 0.98, 0.84], "at": [0, 0, 0], "material": "chrome", "radius": 0.013, "solid": false, "shape": "tube", "points": [[-0.27, 0.02, 0.28], [-0.27, 0.42, 0.24], [-0.27, 0.46, -0.2], [-0.27, 0.98, -0.42]], "sides": 6},
       {"size": [0.54, 0.98, 0.84], "at": [0, 0, 0], "material": "chrome", "radius": 0.013, "solid": false, "shape": "tube", "points": [[0.27, 0.02, 0.28], [0.27, 0.42, 0.24], [0.27, 0.46, -0.2], [0.27, 0.98, -0.42]], "sides": 6},
       {"size": [0.58, 0.64, 0.6], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.29, 0.02, -0.3], [-0.29, 0.42, 0.1], [-0.29, 0.62, 0.24], [-0.29, 0.64, -0.24]], "sides": 6},

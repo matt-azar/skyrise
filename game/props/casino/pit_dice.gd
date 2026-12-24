@@ -14,7 +14,7 @@ const PIPS: Array[Array] = [
 const KINDS: Dictionary[String, Array] = {
 	"red": ["Red dice", "#b3202a r0.12", "#f7efdc r0.5"],
 	"turquoise": ["Turquoise dice", "#1f8f8a r0.12", "#f7efdc r0.5"],
-	"ivory": ["Ivory dice, a little warm", "#e8dcbc r0.3", "#1a171b r0.5"],
+	"ivory": ["Ivory dice", "#e8dcbc r0.3", "#1a171b r0.5"],
 }
 const LOADED := "ivory"
 
@@ -78,5 +78,5 @@ static func pair(kind: String) -> Held:
 		for i: int in 2:
 			dice[i].basis = Basis.from_euler(Vector3(0.45, 0.3 - i * 0.5, 0)) * showing(spots[i])
 		Sounds.play(player, "casino_pit_dice_shake", Vector3(0, 1.3, 0), -10.0)
-		Captions.say(player, "%d and %d.%s" % [spots[0], spots[1], " Again." if spots == [6, 5] and kind == LOADED else ""], 2.5)
+		Captions.say(player, "%d and %d." % [spots[0], spots[1]], 2.5)
 	return held

@@ -8,7 +8,6 @@ const COATS: Array[Color] = [Color("5a3018"), Color("8c4a22"), Color("2a211d"), 
 const COAT_NAMES: Array[String] = ["bay", "chestnut", "black", "dun", "gray", "white", "blood bay", "turquoise"]
 const SILKS: Array[Color] = [Color("c22a22"), Color("f0ead8"), Color("2350a8"), Color("eec02e"), Color("2b8a45"), Color("1c1a1e"), Color("e2701f"), Color("e58ba6"), Color("35b0a6"), Color("6b2f86")]
 const SILK_NAMES: Array[String] = ["red", "white", "blue", "yellow", "green", "black", "orange", "pink", "turquoise", "purple"]
-const GRAY := {"coat": 4, "silks": -1, "cap": -1}
 
 static var _paint: StandardMaterial3D
 static var _parts: Array[Array] = [] # Surface arrays and what they are painted with.

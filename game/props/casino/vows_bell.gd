@@ -23,8 +23,8 @@ func _ready() -> void:
 	rounded(Vector3(0.05, 0.26, 0.05), 0.022, Vector3(0, 1.2, 0), "#c8452f r1", _rope)
 	lathe([Vector2(0.03, -0.12), Vector2(0.026, -0.03), Vector2(0.02, 0.0), Vector2(0, 0.02)], Vector3(0, 0.95, 0), GOLD, _rope)
 	merge_parts(_rope)
-	words("RING FOR THEM", 0.045, Vector3(0, 1.82, -0.42), Color("ffe2a4"), "sign")
-	words("AFTER, NOT BEFORE", 0.024, Vector3(0, 1.765, -0.42), Color("ffe2a4"), "sign_light")
+	words("CHAPEL BELL", 0.045, Vector3(0, 1.82, -0.42), Color("ffe2a4"), "sign")
+	words("RING AFTER THE SERVICE", 0.024, Vector3(0, 1.765, -0.42), Color("ffe2a4"), "sign_light")
 	handle("Pull the bell rope", Vector3(0.26, 0.8, 0.26), Vector3(0, 1.2, 0.24), func(_player: Player) -> void: pull())
 	set_process(false)
 
@@ -41,12 +41,11 @@ func pull() -> void:
 	if bool(about.get("bell", false)):
 		about["bell"] = false
 		about["rung"] = int(about.get("rung", 0)) + 1
-		var pair: Array = about.get("license", [0, "They", "they"])
-		Captions.say(self, "For %s and %s. They heard that at the bar." % [pair[1], pair[2]], 4.5)
+		Captions.say(self, "You ring the bell for the newlyweds.", 3.5)
 		Casino.win(self, "vows")
 		fact("casino_vows_bell")
 	elif int(about.get("rung", 0)) == 0:
-		Captions.say(self, "A good bell. It would mean more after a wedding.", 3.5)
+		Captions.say(self, "The bell is rung after a wedding.", 3.5)
 
 
 func _process(delta: float) -> void:

@@ -5,7 +5,7 @@ extends Prop
 ##
 ## The origin is the middle of the glass, facing +Z.
 
-const SCRAWLS: Array[String] = ["Knock 'em dead", "XXX", "Smile, D.", "11:52 — BREATHE", ""]
+const SCRAWLS: Array[String] = ["Good luck", "XXX", "Love, Dinah", "Break a leg", ""]
 
 @export var wide := 0.95
 @export var high := 0.72

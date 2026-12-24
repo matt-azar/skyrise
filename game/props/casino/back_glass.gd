@@ -10,8 +10,8 @@ const CATCHES := 3
 const NEAREST := 15.0
 const WITH_BINOCULARS := 7.0
 const WIDEST := 68.0
-const CALLS: Array[String] = ["Marked cards", "A late bet", "A palmed chip", "A loaded die", "Nobody. All square."]
-const IDLE: Array[String] = ["Nothing to call. Nobody is cheating, because nobody is there.", "A card turns over by itself. It is allowed to.", "You wait for somebody to look up. Nobody does.", "Quiet. The kind with music in it."]
+const CALLS: Array[String] = ["Marked cards", "A late bet", "A palmed chip", "A loaded die", "Nobody is cheating"]
+const IDLE := "There is nobody to call here. Cases are called at glass 1."
 
 enum Phase { WATCH, CALL, TOLD }
 
@@ -34,7 +34,6 @@ var _through := false
 var _table: CasinoBackTable
 var _voice: Voice
 var _called := 0
-var _said := 0
 var _visit := 0
 
 
@@ -177,8 +176,7 @@ func _on_pressed(event: InputEvent) -> void:
 			call_it(_called, CasinoBackTable.TRICKS[Captions.picked(event)])
 	elif event.is_action_pressed(&"fire") and _station.is_held():
 		if table() == null:
-			_said += 1
-			Captions.say(self, IDLE[_said % IDLE.size()], 4.0)
+			Captions.say(self, IDLE, 4.0)
 		elif phase == Phase.WATCH:
 			_ask()
 		elif phase == Phase.CALL:
@@ -209,7 +207,7 @@ func _ask() -> void:
 	phase = Phase.CALL
 	Captions.offer(self, CALLS)
 	sound("click", Vector3.ZERO, -10.0)
-	_station.say_hint("The %s seat. What are they doing?      [Space]  Keep watching" % CasinoBackTable.NAMES[_called])
+	_station.say_hint("The %s seat. What do you call?      [Space]  Keep watching" % CasinoBackTable.NAMES[_called])
 
 
 func _watch() -> void:

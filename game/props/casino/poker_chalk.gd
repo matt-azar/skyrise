@@ -34,8 +34,7 @@ func _write(stacks: Array[int], won: int) -> void:
 		names.append(String(CasinoPokerChairs.FEATURE[i].name).capitalize())
 		var has := stacks[i + 1] if stacks.size() > i + 1 else 100
 		sums.append(str(has) if has > 0 else "gone")
-	names.append_array(["Ivy", "You"] as Array[String])
-	sums.append("1")
+	names.append("You")
 	sums.append("%d pot%s" % [won, "" if won == 1 else "s"] if won > 0 else "seat open")
 	_names.text = "\n".join(names)
 	_sums.text = "\n".join(sums)

@@ -386,7 +386,6 @@ def cactus(tall, arms, bloom=None):
 add("desert", desert())
 add("adobe", adobe())
 add("lounger", lounger(), seats=[{"at": [0, 0.38, -0.12], "size": [0.7, 0.75, 1.7]}])
-add("warm_lounger", lounger(), script="casino/pool_warm", seats=[{"at": [0, 0.38, -0.12], "size": [0.7, 0.75, 1.7]}])
 add("cabana", cabana(), script="casino/pool_cabana", seats=[{"at": [-0.55, 0.45, 0.5], "yaw": 180, "size": [0.95, 0.8, 0.8]}, {"at": [0.55, 0.45, 0.5], "yaw": 180, "size": [0.95, 0.8, 0.8]}])
 add("table", table())
 add("bench", bench(), seats=[{"at": [rn(1.6 * math.cos(math.radians(a))), 0.52, rn(1.6 * math.sin(math.radians(a)))], "yaw": rn(270 - a), "size": [0.62, 0.8, 0.62]} for a in (25, 65)])
@@ -429,20 +428,17 @@ def place():
     bar += [P(f"pool_floats_{i + 1}", "casino_pool_floats", x, z, i * 70, 3.72) for i, (x, z) in enumerate(((10.0, 7.0), (10.0, 11.2), (17.6, 11.4), (18.9, 0.6), (18.9, 6.0)))]
     bar += [P(f"pool_port_{i + 1}", "casino_pool_port_light", 19.85, z, 270, 1.5) for i, z in enumerate((2.0, 4.2, 6.4, 8.6))]
     bar += [P(f"pool_port_south_{i + 1}", "casino_pool_port_light", x, 14.85, 180, 1.75) for i, x in enumerate((8.55, 11.85, 15.35, 18.75))]
-    bar += [sign("pool_porthole_sign", 8.11, 3.4, 90, 2.62, "THE PORTHOLE", 2.0, 0.5, letters=0.2, style="neon", ink="4fe3e0"), sign("pool_bar_sign", 16.3, -4.2, 0, 2.9, "MIND THE FISH", 1.9, 0.42, letters=0.185, style="neon", ink="ff8f78"),
-            sign("pool_show_sign", 13.6, 14.84, 180, 2.75, "MERMAID AT EVERY HOUR", 3.4, 0.5, small="AND BETWEEN THEM, IF YOU WORK THE PANEL", chase=2.0)]
-    i = min(range(N // 2), key=lambda i: abs(RIM[i][1] - 1.75) + (99 if RIM[i][0] > 14 else 0))
-    n = normal(i)
-    bar.append(sign("pool_fishing_sign", *map(rn, off(i, 0.34)), rn(math.degrees(math.atan2(*n))), 1.62, "NO FISHING", 1.3, 0.62, letters=0.165, small="SHE HAS ASKED NICELY", style="neon", ink="ffc14a"))
+    bar += [sign("pool_porthole_sign", 8.11, 3.4, 90, 2.62, "THE PORTHOLE", 2.0, 0.5, letters=0.2, style="neon", ink="4fe3e0"), sign("pool_bar_sign", 16.3, -4.2, 0, 2.9, "COCKTAILS", 1.9, 0.42, letters=0.185, style="neon", ink="ff8f78"),
+            sign("pool_show_sign", 13.6, 14.84, 180, 2.75, "MERMAID SHOW", 3.4, 0.5, small="WORK HER FROM THE PANEL", chase=2.0)]
     bar += [P("pool_menu", "document", 15.6, -2.0, 0, 1.052, text="casino_pool/menu"), P("pool_contract", "document", 19.0, -2.05, 12, 1.052, text="casino_pool/contract"),
-            P("pool_booth_note", "document", 13.85, 13.15, 200, 0.747, text="casino_pool/booth"), P("pool_console_card", "document", 12.55, 14.84, 180, 1.35, text="casino_pool/cues", standing=True)]
+            P("pool_console_card", "document", 12.55, 14.84, 180, 1.35, text="casino_pool/cues", standing=True)]
     # The deck
     deck += [P("pool_desert", "casino_pool_desert", 0, 0), P("pool_adobe", "casino_pool_adobe", 16.5, -4.8), P("pool_springboard", "casino_pool_springboard", 13.6, 9.95), P("pool_raft", "casino_pool_raft", 16.4, 5.0, y=-0.1)]
     i = min(range(N // 2, N), key=lambda i: abs(RIM[i][1] - 7.0))
     n = normal(i)
     deck.append(P("pool_ladder", "casino_pool_ladder", *off(i, 0.02), rn(math.degrees(math.atan2(-n[0], -n[1]))), 0))
     deck += [P(f"pool_lounger_{i + 1}", "casino_pool_lounger", x, -2.4) for i, x in enumerate((13.4, 15.1, 16.9, 18.6))]
-    deck += [P("pool_lounger_5", "casino_pool_lounger", 9.7, 4.6, 90), P("pool_warm_lounger", "casino_pool_warm_lounger", 9.7, 7.0, 90)]
+    deck += [P("pool_lounger_5", "casino_pool_lounger", 9.7, 4.6, 90), P("pool_lounger_6", "casino_pool_lounger", 9.7, 7.0, 90)]
     deck += [P("pool_umbrella_1", "casino_pool_umbrella", 14.25, -3.1, stripe="#c8452f"), P("pool_umbrella_2", "casino_pool_umbrella", 17.75, -3.1, stripe="#2a8f8a"), P("pool_umbrella_3", "casino_pool_umbrella", 9.0, 5.8, stripe="#d9a441")]
     deck += [P("pool_table_1", "casino_pool_table", 14.25, -2.3), P("pool_table_2", "casino_pool_table", 17.75, -2.3), P("pool_table_3", "casino_pool_table", 9.9, 5.8)]
     deck += [P("pool_radio", "casino_pool_radio", 17.75, -2.3, 10, 0.46)]
@@ -452,7 +448,7 @@ def place():
              P("pool_towels", "casino_pool_towels", 10.65, -1.0, 90), P("pool_prints", "casino_pool_prints", 0, 0)]
     deck += [P(f"pool_palm_{i + 1}", "casino_pool_palm", x, z, yaw, size=h) for i, (x, z, yaw, h) in enumerate(((-6.9, 2.6, 0, 3.9), (6.9, 9.6, 130, 4.1), (19.0, 11.6, 60, 4.2), (19.0, 1.0, 200, 3.8), (7.0, 13.4, 300, 3.7), (12.2, -3.9, 90, 4.0)))]
     deck += [P("pool_cactus_1", "casino_pool_cactus_tall", -3.4, 1.95, 0), P("pool_cactus_2", "casino_pool_cactus_small", -7.2, 11.0, 40), P("pool_cactus_3", "casino_pool_cactus_tall", 13.75, 14.1, 0), P("pool_cactus_4", "casino_pool_cactus_small", 19.1, 8.4, 0), P("pool_cactus_5", "casino_pool_cactus_small", 19.1, 4.6, 90)]
-    deck += [P("pool_rules", "document", 10.65, -1.62, 90, 1.0, text="casino_pool/rules", standing=True), P("pool_dive_note", "document", 9.9, 5.86, 80, 0.462, text="casino_pool/lounger"), P("pool_scope_note", "document", 14.25, -2.3, 20, 0.462, text="casino_pool/scope")]
+    deck += [P("pool_rules", "document", 10.65, -1.62, 90, 1.0, text="casino_pool/rules", standing=True), P("pool_scope_note", "document", 14.25, -2.3, 20, 0.462, text="casino_pool/scope")]
     deck += [P(f"pool_star_{i + 1}", "casino_pool_starlight", x, z, yaw) for i, (x, z, yaw) in enumerate(((19.3, -1.4, 0), (8.6, 10.9, 45), (3.5, 14.2, 0), (-7.0, 14.0, 45)))]
     L = lambda id, x, z, y, c, e, r, **k: Lt("pool_" + id, x, z, y, (0.25, 0.25), e, r, c, panel=False, **k)
     lights = [L("bar_west", 10.0, 7.0, 2.6, SEA, 1.0, 6), L("bar_southwest", 10.2, 12.4, 2.7, SEA, 0.9, 6), L("bar_south", 14.4, 11.9, 3.2, "#5fc8e0", 0.9, 6), L("bar_southeast", 18.0, 11.6, 2.7, SEA, 0.9, 6), L("bar_east", 18.9, 5.0, 2.7, SEA, 0.8, 6),

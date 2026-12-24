@@ -2,7 +2,7 @@
   "$schema": "../schema/props.schema.json",
   "props": {
     "casino_back_cage": {"merge": true, "boxes": [
-      {"size": [9, 1.02, 0.5], "at": [0, 0, 0], "material": "walnut"},
+      {"size": [9, 1.02, 0.5], "at": [0.0015, 0, 0], "material": "walnut"},
       {"size": [9, 0.06, 0.74], "at": [0, 1.02, 0], "material": "#2a1a12 r0.28", "radius": 0.02},
       {"size": [9, 0.02, 0.76], "at": [0, 1.005, 0], "material": "pent_brass", "solid": false},
       {"size": [9, 0.09, 0.56], "at": [0, 0, 0], "material": "#17130f r0.6", "solid": false},
@@ -181,7 +181,7 @@
     ]},
     "casino_back_long_bench": {"merge": true, "boxes": [
       {"size": [4, 0.06, 0.65], "at": [0, 0.86, 0], "material": "walnut"},
-      {"size": [4, 0.02, 0.67], "at": [0, 0.845, 0], "material": "pent_brass", "solid": false},
+      {"size": [4, 0.02, 0.67], "at": [0.0015, 0.845, 0], "material": "pent_brass", "solid": false},
       {"size": [3.9, 0.04, 0.55], "at": [0, 0.28, 0], "material": "walnut"},
       {"size": [0.06, 0.86, 0.06], "at": [-1.95, 0, 0.27], "material": "walnut"},
       {"size": [0.06, 0.86, 0.06], "at": [-1.95, 0, -0.27], "material": "walnut"},
@@ -266,7 +266,7 @@
     ]},
     "casino_back_sorter": {"script": "res://game/props/casino/back_sorter.gd", "boxes": [
       {"size": [0.74, 0.07, 0.4], "at": [0, 0, 0], "material": "#ecdcb6 r0.6", "radius": 0.02, "solid": false},
-      {"size": [0.74, 0.02, 0.41], "at": [0, 0.03, 0], "material": "#d9a441 r0.35 m0.6", "solid": false},
+      {"size": [0.74, 0.02, 0.41], "at": [0.0015, 0.03, 0], "material": "#d9a441 r0.35 m0.6", "solid": false},
       {"size": [0.1, 0.4, 0.08], "at": [-0.26, 0.05, -0.12], "material": "#ecdcb6 r0.6", "radius": 0.02, "solid": false}
     ]},
     "casino_back_vault": {"merge": true, "script": "res://game/props/casino/back_vault.gd", "boxes": [
@@ -296,7 +296,7 @@
       {"size": [1.7, 0.6, 0.32], "at": [0, 2.25, 0], "material": "none"}
     ]},
     "casino_back_lining": {"merge": true, "boxes": [
-      {"size": [4.18, 0.02, 4.55], "at": [0, 0, 0], "material": "#6a6f70 r0.6", "solid": false},
+      {"size": [4.18, 0.02, 4.55], "at": [0.0015, 0, 0.0045], "material": "#6a6f70 r0.6", "solid": false},
       {"size": [4.18, 0.03, 4.55], "at": [0, 3, 0], "material": "vault_steel", "solid": false},
       {"size": [0.03, 3, 4.55], "at": [2.07, 0, 0], "material": "vault_steel", "solid": false},
       {"size": [4.18, 3, 0.03], "at": [0, 0, -2.26], "material": "vault_steel", "solid": false},
@@ -626,12 +626,6 @@
       {"size": [0.09, 0.05, 0.24], "at": [1.98, 1.89, 1.46], "material": "#e0b04a r0.28 m0.9", "turn": [0, 90, 0], "solid": false, "shape": "prism", "points": [[-0.045, 0], [0.045, 0], [0.034, 0.05], [-0.034, 0.05]]},
       {"size": [0.9, 0.86, 0.46], "at": [0, 0, -1.75], "material": "walnut"},
       {"size": [0.96, 0.03, 0.52], "at": [0, 0.86, -1.75], "material": "pent_brass", "solid": false},
-      {"size": [0.86, 0.02, 0.42], "at": [0, 0.885, -1.75], "material": "#2c4a34 r0.95", "solid": false},
-      {"size": [0.4, 0.4, 0.014], "at": [0, 0.3, -1.513], "material": "pent_brass", "solid": false, "shape": "prism", "points": [[0, 0.4], [-0.0122, 0.2296], [-0.082, 0.282], [-0.0296, 0.2122], [-0.2, 0.2], [-0.0296, 0.1878], [-0.082, 0.118], [-0.0122, 0.1704], [0, 0], [0.0122, 0.1704], [0.082, 0.118], [0.0296, 0.1878], [0.2, 0.2], [0.0296, 0.2122], [0.082, 0.282], [0.0122, 0.2296]]},
-      {"size": [1, 1.1, 0.03], "at": [0, 1.2, -2.02], "material": "#2c4a34 r0.95", "solid": false},
-      {"size": [1.06, 0.03, 0.05], "at": [0, 2.3, -2.01], "material": "pent_brass", "solid": false},
-      {"size": [1.06, 0.03, 0.05], "at": [0, 1.18, -2.01], "material": "pent_brass", "solid": false},
-      {"size": [0.8, 0.02, 0.05], "at": [0, 2.275, -1.97], "material": "#ffd9a0 g2.2", "solid": false},
       {"size": [0.54, 0.5, 0.54], "at": [1.42, 0, 1.55], "material": "#5b3a24 r0.6", "solid": false, "shape": "lathe", "points": [[0.18, 0], [0.24, 0.03], [0.27, 0.5], [0.25, 0.5], [0.23, 0.4], [0.001, 0.44]], "sides": 16},
       {"size": [0.47, 0.16, 0.47], "at": [1.42, 0.38, 1.55], "material": "#c9ccd0 r0.3 m0.9", "solid": false, "shape": "sphere", "sides": 14},
       {"size": [0.5, 0.5, 0.5], "at": [1.42, 0, 1.55], "material": "none"}

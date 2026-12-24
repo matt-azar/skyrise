@@ -92,7 +92,7 @@ func _on_pressed(event: InputEvent) -> void:
 		for way: float in [-0.07, 0.07, -0.05, 0.0]:
 			_stroke.tween_property(_brush, "position", home + Vector3(way, way * 0.4, 0), 0.11)
 		if not colors.has(-1):
-			Captions.say(self, "Finished. It would stop a car.", 3.5)
+			Captions.say(self, "The panel is finished.", 3.5)
 			fact("neon_panel")
 
 

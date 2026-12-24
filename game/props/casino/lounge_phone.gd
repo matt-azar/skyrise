@@ -1,11 +1,11 @@
 extends Prop
-## The telephone in the lounge's booth. The card beside it has four numbers, and somebody
-## picks up at every one.
+## The telephone in the lounge's booth. The card beside it has three numbers, each with
+## a recording.
 
-const NUMBERS: Array[String] = ["The front desk", "Time and temperature", "The comet line", "The number scratched in the paint"]
-const LINES: Array[String] = ["desk", "time", "comet", "ivy"]
+const NUMBERS: Array[String] = ["The front desk", "Time and temperature", "The comet line"]
+const LINES: Array[String] = ["desk", "time", "comet"]
 
-var calls: Array[int] = [0, 0, 0, 0]
+var calls: Array[int] = [0, 0, 0]
 
 var _station: PropStation
 var _receiver: Node3D
@@ -37,7 +37,7 @@ func _ready() -> void:
 	_station.pressed.connect(func(event: InputEvent) -> void:
 		if event.is_action_pressed(&"extra"):
 			_station.leave()
-		elif Captions.picked(event) in range(4):
+		elif Captions.picked(event) in range(LINES.size()):
 			dial(Captions.picked(event)))
 	_hum = loop("loop_bowling_bar_dial_tone", Vector3(0, 0.1, 0.3), -18.0, 3.0)
 	_voice = Voice.add_to(self, Vector3(0, 0.15, 0.4), -2.0)
@@ -49,7 +49,7 @@ func capture() -> Variant:
 
 func restore(state: Variant) -> void:
 	var old: Array = state.get("calls", calls)
-	for i: int in 4:
+	for i: int in mini(calls.size(), old.size()):
 		calls[i] = int(old[i])
 
 
@@ -58,7 +58,7 @@ func _lift() -> void:
 	_receiver.position = Vector3(-0.15, 0.13, 0.3)
 	_receiver.rotation = Vector3(0.2, 0.5, 0.15)
 	_hum.play()
-	_station.say_hint("[1] to [4]  Dial   [Q]  Hang up")
+	_station.say_hint("[1] to [3]  Dial   [Q]  Hang up")
 	Captions.offer(self, NUMBERS)
 
 

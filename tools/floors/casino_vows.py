@@ -183,7 +183,7 @@ def place():
         q("vows_foyer_card", "document", 5.42, 1.85, 12, .535, text="casino_vows/foyer_card"),
         # The passage to the chapel
         sign("vows_sign_chapel", 11.2, -7.2, -90, 2.44, "CHAPEL OF THE\nELEVEN MINUTES", 3.9, .95, S2, style="neon", ink="#ff738c"),
-        sign("vows_sign_passage", 9.9, -9.55, 0, 3.22, "WEDDINGS", 1.7, .5, S2, small="WALK IN   WALK OUT MARRIED", both_sides=True, chase=2.0),
+        sign("vows_sign_passage", 9.9, -9.55, 0, 3.22, "WEDDINGS", 1.7, .5, S2, small="WALK-INS WELCOME", both_sides=True, chase=2.0),
         q("vows_passage_photos", "casino_vows_photos", 8.09, -12.2, 90), q("vows_passage_bench", "casino_vows_bench", 9.6, -14.5), q("vows_passage_bench_b", "casino_vows_bench", 10.95, -11.6, -90),
         q("vows_passage_rules", "document", 11.21, -9.0, -90, 1.5, text="casino_vows/rules", standing=True),
         # The chapel

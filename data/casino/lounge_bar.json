@@ -26,13 +26,13 @@
   },
   "garnishes": { "olive": "Olives", "cherry": "Cherry", "orange": "Orange slice", "mint": "Mint", "peel": "Peel, over a flame" },
   "recipes": [
-    { "id": "martini", "name": "Martini", "parts": { "gin": 2.0, "dry": 0.5 }, "method": "stirred", "glass": "martini", "ice": false, "garnish": "olive", "line": "Cold, clear and sure of itself." },
-    { "id": "old_fashioned", "name": "Old Fashioned", "parts": { "rye": 2.0, "syrup": 0.25, "bitters": 0.1 }, "method": "stirred", "glass": "rocks", "ice": true, "garnish": "orange", "line": "It was old-fashioned in 1962 too." },
-    { "id": "sour", "name": "Whiskey Sour", "parts": { "rye": 2.0, "lemon": 0.75, "syrup": 0.75 }, "method": "shaken", "glass": "rocks", "ice": true, "garnish": "cherry", "line": "Bright, and a little argumentative." },
-    { "id": "tail_light", "name": "Tail Light", "parts": { "vodka": 1.5, "lime": 0.5, "grenadine": 0.5, "soda": 3.0 }, "method": "shaken", "glass": "tall", "ice": true, "garnish": "cherry", "line": "Red, and already leaving." },
-    { "id": "dry_lake", "name": "Dry Lake", "parts": { "tequila": 2.0, "lime": 1.0, "orange": 0.75 }, "method": "shaken", "glass": "coupe", "ice": false, "garnish": "orange", "line": "Forty miles of nothing, with salt air." },
-    { "id": "second_moon", "name": "Second Moon", "parts": { "rum": 1.5, "blue": 0.75, "lime": 0.75 }, "method": "shaken", "glass": "martini", "ice": false, "garnish": "mint", "line": "Blue all the way down." },
-    { "id": "marlowes_rule", "name": "Marlowe's Rule", "parts": { "brandy": 1.5, "sweet": 1.0, "bitters": 0.1 }, "method": "stirred", "glass": "rocks", "ice": true, "garnish": "cherry", "line": "The rule was one before midnight. There is no clock." },
-    { "id": "perihelion", "name": "Perihelion", "parts": { "gin": 1.5, "apricot": 1.0, "lemon": 0.75, "grenadine": 0.25 }, "method": "shaken", "glass": "coupe", "ice": false, "garnish": "peel", "line": "As close to the sun as anybody gets." }
+    { "id": "martini", "name": "Martini", "parts": { "gin": 2.0, "dry": 0.5 }, "method": "stirred", "glass": "martini", "ice": false, "garnish": "olive", "line": "Gin, dry vermouth and olives." },
+    { "id": "old_fashioned", "name": "Old Fashioned", "parts": { "rye": 2.0, "syrup": 0.25, "bitters": 0.1 }, "method": "stirred", "glass": "rocks", "ice": true, "garnish": "orange", "line": "Rye with a little sugar and bitters." },
+    { "id": "sour", "name": "Whiskey Sour", "parts": { "rye": 2.0, "lemon": 0.75, "syrup": 0.75 }, "method": "shaken", "glass": "rocks", "ice": true, "garnish": "cherry", "line": "Rye, lemon and sugar." },
+    { "id": "tail_light", "name": "Tail Light", "parts": { "vodka": 1.5, "lime": 0.5, "grenadine": 0.5, "soda": 3.0 }, "method": "shaken", "glass": "tall", "ice": true, "garnish": "cherry", "line": "Vodka, lime and grenadine, topped with soda." },
+    { "id": "dry_lake", "name": "Dry Lake", "parts": { "tequila": 2.0, "lime": 1.0, "orange": 0.75 }, "method": "shaken", "glass": "coupe", "ice": false, "garnish": "orange", "line": "Tequila, lime and orange liqueur." },
+    { "id": "second_moon", "name": "Second Moon", "parts": { "rum": 1.5, "blue": 0.75, "lime": 0.75 }, "method": "shaken", "glass": "martini", "ice": false, "garnish": "mint", "line": "Rum, lime and blue curacao." },
+    { "id": "marlowes_rule", "name": "Marlowe's Rule", "parts": { "brandy": 1.5, "sweet": 1.0, "bitters": 0.1 }, "method": "stirred", "glass": "rocks", "ice": true, "garnish": "cherry", "line": "Brandy, sweet vermouth and bitters." },
+    { "id": "perihelion", "name": "Perihelion", "parts": { "gin": 1.5, "apricot": 1.0, "lemon": 0.75, "grenadine": 0.25 }, "method": "shaken", "glass": "coupe", "ice": false, "garnish": "peel", "line": "Gin, apricot and lemon, with a flamed peel." }
   ]
 }

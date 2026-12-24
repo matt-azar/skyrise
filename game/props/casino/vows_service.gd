@@ -1,7 +1,7 @@
 class_name CasinoVowsService
 extends CasinoVowsProp
 ## The altar of the Chapel of the Eleven Minutes. The Reverend Bev Lark, on tape, marries
-## whoever stands on the two spots: a pair of hats, the player, or whatever they carry.
+## whoever the two spots stand for: a hat on a stand, the player, or something they carry.
 ##
 ## Nothing here has to be done. Bev waits for each part, and if nobody does it she sees to
 ## it herself. After a wedding the bell counts. `CasinoVowsProp.notes` holds the choices.
@@ -14,7 +14,7 @@ const FIRST_NUMBER := 11063
 const LEFT := Vector3(-0.62, 0, 0.95)
 const RIGHT := Vector3(0.62, 0, 0.95)
 const BUTTON := Vector3(0, 0.86, 0.085)
-const RINGS: Array[String] = ["two gold bands", "two cigar bands", "two brass washers", "two drilled chips"]
+const RINGS: Array[String] = ["two gold bands", "two cigar bands", "two brass rings", "two rings cut from chips"]
 const VOWS: Array[String] = ["vows_short", "vows_long", "vows_honest"]
 const LAMP_ON := 1.5
 
@@ -216,7 +216,7 @@ func _show_places() -> void:
 		if task == ["left", "right"][i]:
 			_places[i].prompt = "Say “I do”"
 		elif i == 0:
-			_places[0].prompt = "Give the place back to the hat" if _you else "Take the hat's place yourself"
+			_places[0].prompt = "Give up this place" if _you else "Take this place yourself"
 		else:
 			_places[1].prompt = "Take back the %s" % _thing.title.to_lower() if _thing != null else "Put what you carry here"
 		_places[i].enabled = not is_running or task == ["left", "right"][i]
@@ -227,12 +227,12 @@ func _at_place(i: int, player: Player) -> void:
 		if task == ["left", "right"][i]:
 			finish_task(task)
 			_voice.quiet()
-			Captions.say(self, "“I do.”" if (i == 0 and _you) else "“I do,” you say, on behalf of the %s." % (_thing.title.to_lower() if i == 1 and _thing != null else "hat"), 2.5)
+			Captions.say(self, "“I do.”", 2.5)
 		return
 	if i == 0:
 		_you = not _you
 		if _you:
-			Captions.say(self, "The hat steps aside. Stand in the light when Bev starts.", 3.5)
+			Captions.say(self, "This is your place. Stand in the ring of light.", 3.5)
 		sound("bowling_bar_cloth", LEFT + Vector3.UP * 1.5, -10.0)
 	elif _thing != null:
 		var back := _thing
@@ -244,9 +244,8 @@ func _at_place(i: int, player: Player) -> void:
 		add_child(_thing)
 		_thing.transform = Transform3D(Basis.IDENTITY, RIGHT + Vector3(0, 1.56, 0))
 		sound("bowling_bar_cloth", RIGHT + Vector3.UP * 1.5, -10.0)
-		Captions.say(self, "The %s stands up very straight." % _thing.title.to_lower(), 3.5)
 	else:
-		Captions.say(self, "A hat with a veil. Bring something you're fond of, and it can stand here instead.", 4.5)
+		Captions.say(self, "You can bring something to this place to stand in for someone.", 4.5)
 	_show_places()
 
 
@@ -255,7 +254,7 @@ func couple() -> Array[String]:
 	var about := notes(self)
 	var left := String(about.get("left", ""))
 	var right := String(about.get("right", ""))
-	return [left if not left.is_empty() else "You" if _you else "A Hat", right if not right.is_empty() else _thing.title if _thing != null else "Another Hat"]
+	return [left if not left.is_empty() else "A Guest" if _you else "The Groom", right if not right.is_empty() else _thing.title if _thing != null else "The Bride"]
 
 
 # --- The wedding
@@ -405,7 +404,7 @@ func _ring_handle() -> void:
 		sound("casino_star", _cushion.position, -16.0, 1.6)
 		finish_task("rings")
 		return
-	Captions.say(self, "On the cushion: %s. They can be changed at the counter." % RINGS[clampi(int(notes(self).get("rings", 0)), 0, 3)] if _bands[0].visible else "An empty cushion. They were a good fit.", 3.5)
+	Captions.say(self, "On the cushion: %s. They can be changed at the counter." % RINGS[clampi(int(notes(self).get("rings", 0)), 0, 3)] if _bands[0].visible else "The cushion is empty.", 3.5)
 
 
 func throw_rice() -> void:
@@ -440,10 +439,9 @@ func _toss(player: Player) -> void:
 			if best == null or pew.global_position.distance_to(thrown.global_position) < best.global_position.distance_to(thrown.global_position):
 				best = pew
 	if best == null or best.global_position.distance_to(thrown.global_position) > 1.4:
-		Captions.say(self, "Nobody was ready. It landed very nicely, though.", 3.5)
 		return
 	var row := clampi(roundi((to_local(best.global_position).z - 2.15) / 1.0), 0, 2)
-	Captions.say(self, "Caught by the %s pew on the %s. It will be next." % [["front", "middle", "back"][row], "left" if to_local(best.global_position).x < 0.0 else "right"], 4.0)
+	Captions.say(self, "The bouquet landed by the %s pew on the %s." % [["front", "middle", "back"][row], "left" if to_local(best.global_position).x < 0.0 else "right"], 4.0)
 
 
 ## Runs only during a wedding: the reels turn and the hearts beat.

@@ -165,7 +165,7 @@ class Drawing extends Control:
 			if ticket.cursor == number:
 				draw_rect(Rect2(at, CELL).grow(-3), Color(0.1, 0.55, 0.55, 0.35))
 				draw_rect(Rect2(at, CELL).grow(-3), Color(0.05, 0.4, 0.42), false, 4.0)
-		CasinoKenoKit.write(self, "THE COMET COMES BACK. SO WILL YOUR NUMBER.", Vector2(340, CORNER.y + CELL.y * 4.0 + GAP / 2.0), 18, "sign_light", PRINT)
+		CasinoKenoKit.write(self, "TICKETS MUST BE HANDED IN BEFORE THE GAME", Vector2(340, CORNER.y + CELL.y * 4.0 + GAP / 2.0), 18, "sign_light", PRINT)
 		for number: int in ticket.strokes:
 			_wax(ticket.strokes[number])
 			if ticket.drawn.has(number):

@@ -128,7 +128,7 @@ func run(delta: float, held: bool, push: float) -> void:
 	if absf(_center) > LEAN and turns > 1.5:
 		_done = true
 		sound("casino_lounge_topple", NOZZLE, -10.0, 1.4)
-		Captions.say(self, "It leaves the cone at %d turns, sideways." % int(turns))
+		Captions.say(self, "It fell off the cone at %d turns." % int(turns))
 		_run.stop()
 		_stream.hide()
 		get_tree().create_timer(1.6, false).timeout.connect(_start)
@@ -143,7 +143,7 @@ func finish() -> void:
 	var line := "%d turns." % int(made)
 	if made > best:
 		best = made
-		line += " Your best." if made < MOST - 1.0 else " It touches the nozzle. Nobody has ever needed more."
+		line += " Your best." if made < MOST - 1.0 else " That is as tall as it can go."
 	var leaning := _center
 	_station.leave()
 	Captions.say(self, line)
@@ -165,7 +165,7 @@ static func give(player: Player, count: float, leaning: float) -> Held:
 		held.data.left = float(held.data.left) - 2.0
 		if float(held.data.left) <= 0.0:
 			Sounds.play(by.camera, "crunch", Vector3(0, -0.1, -0.3), -12.0)
-			Captions.say(by, "Then the cone. Vanilla, all the way to the point.")
+			Captions.say(by, "You finish the cone.")
 			Hands.of(by).discard()
 			return
 		Sounds.play(by.camera, "slurp", Vector3(0, -0.1, -0.3), -14.0, 1.2)

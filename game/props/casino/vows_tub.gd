@@ -183,7 +183,7 @@ func is_working() -> bool:
 
 func run(now: bool) -> void:
 	if now and level >= 1.0:
-		Captions.say(self, "It's full. Any more would be a swimming pool, and that's next door.", 3.5)
+		Captions.say(self, "The bath is full.", 3.5)
 		return
 	is_running = now
 	is_draining = false
@@ -195,15 +195,13 @@ func add_foam() -> void:
 	sound("hotel_pour", Vector3(-1.4, RIM, 0), -14.0, 1.3)
 	_foam_goal = minf(_foam_goal + 0.5, 1.0)
 	if level < 0.1:
-		Captions.say(self, "A pink puddle, for now. It wants water.", 3.0)
-	elif _foam_goal >= 1.0:
-		Captions.say(self, "That was the whole bottle. It was full again when you put it down.", 4.0)
+		Captions.say(self, "The bubble bath needs water.", 3.0)
 	set_process(true)
 
 
 func drain() -> void:
 	if level <= 0.0:
-		Captions.say(self, "The plug is out. There's nothing in there.", 2.5)
+		Captions.say(self, "The bath is already empty.", 2.5)
 		return
 	is_running = false
 	is_draining = true
@@ -215,7 +213,7 @@ func drain() -> void:
 func run_jets(now: bool, instant := false) -> void:
 	if now and level < 0.9:
 		if not instant:
-			Captions.say(self, "The jets want a full tub.", 2.5)
+			Captions.say(self, "Fill the bath before you start the jets.", 2.5)
 		now = false
 	jets = now
 	if not instant:
@@ -265,7 +263,7 @@ func _process(delta: float) -> void:
 		level = minf(level + delta / FILL_SECONDS, 1.0)
 		if level >= 1.0:
 			is_running = false
-			Captions.say(self, "Full, and exactly warm enough. It turned itself off.", 3.0)
+			Captions.say(self, "The bath is full, and the water has shut off.", 3.0)
 			_show()
 	if is_draining:
 		level = maxf(level - delta / 6.0, 0.0)

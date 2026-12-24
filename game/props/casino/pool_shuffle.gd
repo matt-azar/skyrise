@@ -249,13 +249,13 @@ func _score() -> void:
 	if results[0] > results[1]:
 		wins += 1
 		Casino.pay(self, 20)
-		line += "Yours.  +20"
+		line += "You win.  +20"
 		sound("hotel_chips", Vector3(4.0, 0.5, 0), -8.0)
 		var casino := Casino.of(self)
 		if casino != null:
 			casino.tell(&"won", {"id": "shuffleboard", "by": 20})
 	else:
-		line += "All even." if results[0] == results[1] else "The house takes it, politely."
+		line += "A tie." if results[0] == results[1] else "The house wins."
 	Captions.say(self, line, 5.0)
 	_station.say_hint("[Space]  Again     [Esc]  Leave")
 

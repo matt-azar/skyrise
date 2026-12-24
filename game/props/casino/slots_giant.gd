@@ -91,7 +91,7 @@ func pull() -> void:
 	stopped = 0
 	_ringing = minf(_ringing, 0.01)
 	sound("casino_slots_lever", LEVER, 2.0, 0.72)
-	_station.say_hint("Here they come")
+	_station.say_hint("The reels are turning")
 	set_process(true)
 
 
@@ -182,7 +182,7 @@ func _settle() -> void:
 	if jackpot:
 		_ring(9.0, true)
 		sound("casino_slots_payout", Vector3(0, 0.5, 0.6), 4.0, 0.8)
-		Captions.say(self, "Three comets. The meter is yours: %d chips." % won, 7.0)
+		Captions.say(self, "Three comets. You win the meter: %d chips." % won, 7.0)
 		var casino := Casino.of(self)
 		if casino != null:
 			casino.tell(&"slots_jackpot", {"name": _data.name, "chips": won})
@@ -192,8 +192,7 @@ func _settle() -> void:
 		get_tree().create_timer(2.0, false).timeout.connect(_voice.speak.bind("casino_slots/jackpot_comet"))
 	elif won > 0:
 		sound("casino_slots_payout" if won > 20 else "casino_slots_clink", Vector3(0, 0.5, 0.6), 0.0, 0.85)
-		var comets := line.count(0)
-		Captions.say(self, "Pays %d.%s" % [won, "  One comet short." if comets == 2 else ""], 3.0)
+		Captions.say(self, "Pays %d." % won, 3.0)
 	_show_buttons()
 	_ready_hint()
 

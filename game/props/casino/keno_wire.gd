@@ -161,7 +161,7 @@ func _result(track: int) -> void:
 	for ticket: Dictionary in tickets:
 		if int(ticket.track) == track and int(ticket.race) == int(card.number) and ticket.state != "open":
 			if CasinoKenoKit.is_near(self, 20.0):
-				Captions.say(self, "Off the wire from %s: %s wins.%s" % [TRACKS[track].capitalize(), card.names[order[0]], " Your ticket is good. Cash it at the window." if ticket.state == "won" else " Your ticket had %s." % ticket.name], 6.0)
+				Captions.say(self, "Result from %s: %s wins.%s" % [TRACKS[track].capitalize(), card.names[order[0]], " Your ticket is good. Cash it at the window." if ticket.state == "won" else " Your ticket had %s." % ticket.name], 6.0)
 			break
 	posted.emit(track)
 
@@ -196,7 +196,7 @@ func _new_card(number: int) -> Dictionary:
 	for i: int in HORSES:
 		weights.append(exp(ranks[i]))
 		today.append(CasinoKenoRace.feeling())
-		remarks.append(CasinoKenoRace.remark(today[i], randi() % 5).replace("Pulling at the chain. ", "Pulls hard. ").replace("Stiff behind. Needs oil.", "Stiff behind."))
+		remarks.append(CasinoKenoRace.remark(today[i], randi() % 5).replace("Stiff behind. Needs oil.", "Stiff behind."))
 	var past: Array[Array] = []
 	for i: int in 4:
 		past.append(CasinoKenoRace.order(CasinoKenoRace.run(weights)))
@@ -217,7 +217,7 @@ func write_form() -> Dictionary:
 			blocks.append({"text": "%d  %s   %s   last: %s" % [i + 1, card.names[i], CasinoKenoRace.written(odds), card.form[i]], "points": 27})
 			blocks.append({"small": "      " + String(card.remark[i])})
 		blocks.append({"line": true})
-		blocks.append({"small": "Our man at the rail sees them each morning. The bookmaker sleeps late."})
+		blocks.append({"small": "Remarks are from the morning workouts. The odds are set the night before."})
 		pages.append(blocks)
 	return {"name": "the racing form", "style": "newspaper", "size": [0.25, 0.33], "pages": pages}
 
@@ -235,7 +235,7 @@ func _take_chalk(player: Player) -> void:
 		if at.z > 3.0 or absf(at.x) > 5.0:
 			Captions.say(by, "Stand at the board to write on it.", 2.5)
 		elif not is_open(track) or _is_backed(track):
-			Captions.say(by, "The board is spoken for until this race is in.", 3.0)
+			Captions.say(by, "You cannot change the board during a race.", 3.0)
 		else: # Rubs the card out and has another sent.
 			_running[track] = false
 			_clocks[track] = INF

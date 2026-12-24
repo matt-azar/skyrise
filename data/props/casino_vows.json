@@ -17,7 +17,7 @@
     "casino_vows_phone_shelf": {"merge": true, "boxes": [
       {"size": [1.7, 1.35, 0.04], "at": [0, 0.75, 0.02], "material": "walnut", "radius": 0.01, "solid": false},
       {"size": [1.66, 0.05, 0.36], "at": [0, 0.92, 0.2], "material": "walnut", "radius": 0.02},
-      {"size": [1.7, 0.02, 0.38], "at": [0, 0.97, 0.2], "material": "#c8452f r0.45", "solid": false},
+      {"size": [1.7, 0.02, 0.38], "at": [0.0015, 0.97, 0.2], "material": "#c8452f r0.45", "solid": false},
       {"size": [0.035, 0.75, 0.36], "at": [-0.83, 0.97, 0.2], "material": "#1a6a6b r0.35", "radius": 0.015},
       {"size": [0.035, 0.75, 0.36], "at": [0, 0.97, 0.2], "material": "#1a6a6b r0.35", "radius": 0.015},
       {"size": [0.035, 0.75, 0.36], "at": [0.83, 0.97, 0.2], "material": "#1a6a6b r0.35", "radius": 0.015},

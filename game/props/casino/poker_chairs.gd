@@ -1,6 +1,5 @@
 class_name CasinoPokerChairs
-## Who used to sit in the card room's chairs. Nobody does now, but the chairs still play
-## the way they did, and each has a habit that gives it away.
+## The players the card room's chairs are set to play like. Each has a habit that gives it away.
 ##
 ## "gives" is the mood that shows (see CasinoPokerMind), "charm" the thing in front of the
 ## chair that shows it, and "habit" the words for it.
@@ -23,14 +22,14 @@ const PARLOR: Array[Dictionary] = [
 ]
 ## What to say when a habit showed and the cards were turned over.
 const LINES: Dictionary[String, String] = {
-	"ice": "The ice had moved",
-	"lamp": "The lamp had flickered",
-	"cigar": "The cigar had glowed",
-	"chair": "The chair had creaked",
-	"dollar": "The dollar had spun",
-	"charm": "The rabbit's foot had turned over",
+	"ice": "The ice moved",
+	"lamp": "The lamp flickered",
+	"cigar": "The cigar glowed",
+	"chair": "The chair creaked",
+	"dollar": "The dollar spun",
+	"charm": "The rabbit's foot turned over",
 }
-const MOODS: Dictionary[String, String] = {"bluff": "bluffing", "strong": "loaded", "hoping": "one card short"}
+const MOODS: Dictionary[String, String] = {"bluff": "bluffing", "strong": "holding a strong hand", "hoping": "one card short"}
 
 
 ## Whether a chair in this mood lets its habit show.

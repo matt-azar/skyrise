@@ -65,7 +65,7 @@ func pull() -> void:
 	_packs[2].scale.y = 0.05
 	for i: int in 2:
 		_packs[i].scale.y = 1.0
-	Captions.say(self, "A fresh pack. The machine guarantees it is in no order at all.", 3.0)
+	Captions.say(self, "The pack is shuffled.", 3.0)
 	running = false
 	_tray.enabled = true
 

@@ -4,7 +4,7 @@ extends Prop
 ## boxes in tools/floors/casino_slots.py.
 
 const COUNTER := 1.07
-const LINES := ["booth_welcome", "booth_counters", "booth_comet", "booth_cup", "booth_clock", "booth_ivy"]
+const LINES := ["booth_welcome", "booth_counters", "booth_comet", "booth_cup"]
 
 var rung := 0
 
@@ -28,10 +28,10 @@ func _ready() -> void:
 
 func _take_cup(player: Player) -> void:
 	if Hands.has(self, "coin_cup"):
-		Captions.say(self, "One is enough. They're optimistic cups.")
+		Captions.say(self, "You already have a cup.")
 		return
 	Hands.of(player).take(CasinoSlotsCup.new())
-	Captions.say(self, "A paper cup. What the machines pay will fall into it.")
+	Captions.say(self, "You take a paper cup. Coins that the machines pay go into it.")
 
 
 func _ring(_player: Player) -> void:

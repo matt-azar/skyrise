@@ -189,7 +189,7 @@ func _peek() -> void:
 		await _pause(0.5)
 	var theirs := value(_dealer_codes()) == 21
 	if insurance > 0 and not theirs:
-		Captions.say(self, "No blackjack. The insurance goes to the house.", 3.0)
+		Captions.say(self, "No blackjack. You lose the insurance bet.", 3.0)
 		_side.show_amount(0)
 	if theirs or value(_codes(0)) == 21:
 		await _pause(0.3)
@@ -262,13 +262,13 @@ func _sit() -> void:
 	if held != null and held.id == &"casino_pit_deck" and phase == Phase.BET:
 		if decks == 1:
 			Hands.of(_station.player).discard()
-			Captions.say(self, "A fresh deck, by special request.", 3.0)
+			Captions.say(self, "The table deals from your deck.", 3.0)
 			phase = Phase.BUSY
 			await _clear()
 			await shuffle()
 			phase = Phase.BET
 		else:
-			Captions.say(self, "This table deals from a shoe. The one-deck table would take that.", 4.0)
+			Captions.say(self, "This table deals from a shoe. You can use the deck at the one-deck table.", 4.0)
 	match phase:
 		Phase.BET:
 			_hint_bet()
@@ -369,7 +369,7 @@ func _finish_round() -> void:
 		CasinoPitHouse.count(self, "hands")
 		if mine > 21:
 			won = -stake
-			words_.append("%d. Too many." % mine)
+			words_.append("%d. You go over." % mine)
 			call_ = "bj_bust"
 		elif natural and not theirs:
 			won = floori(stake * 1.5)

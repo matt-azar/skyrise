@@ -38,7 +38,7 @@ func _ready() -> void:
 		tween.tween_property(dove, "rotation:y", dove.rotation.y + 0.9, 0.4)
 		tween.tween_interval(1.4)
 		tween.tween_property(dove, "position:y", 0.02, 0.35)
-		Captions.say(self, "A dove. Plaster. It still looks around first.", 3.0))
+		Captions.say(self, "There is a plaster dove in the hat.", 3.0))
 	_cane = pivot(Vector3(0.86, 0.02, 0.0))
 	_make_cane(_cane, Basis(Vector3.RIGHT, PI / 2.0))
 	handle("Take the cane", Vector3(0.2, 0.12, 0.8), Vector3(0.86, 0.04, 0), func(player: Player) -> void:

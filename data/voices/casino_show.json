@@ -1,19 +1,17 @@
 {
   "effects": {},
   "lines": {
-    "open_0": {"voice": "am_michael", "effect": "speaker", "text": "Ladies and gentlemen, the Desert Comet presents: the midnight show!"},
-    "open_1": {"voice": "am_michael", "effect": "speaker", "text": "Ladies and gentlemen, wherever you are: Miss Dinah Vale!"},
-    "open_2": {"voice": "am_michael", "effect": "speaker", "text": "Good evening, everybody. And good evening, Table One."},
-    "mic_0": {"voice": "af_heart", "effect": "far", "text": "You're on, honey. Lean in."},
-    "mic_1": {"voice": "af_heart", "effect": "far", "text": "Say it to one person. Never the room."},
-    "mic_2": {"voice": "af_heart", "effect": "far", "text": "That's a nice voice. Is it yours?"},
-    "mic_3": {"voice": "af_heart", "effect": "far", "text": "Thank you. You're too kind. Whoever you are."},
+    "open_0": {"voice": "am_michael", "effect": "speaker", "text": "Ladies and gentlemen, the Desert Comet presents the midnight show!"},
+    "open_1": {"voice": "am_michael", "effect": "speaker", "text": "Ladies and gentlemen, Miss Dinah Vale!"},
+    "open_2": {"voice": "am_michael", "effect": "speaker", "text": "Good evening, everybody, and welcome to the Perihelion Room."},
+    "mic_0": {"voice": "am_puck", "effect": "radio", "text": "This is the light booth. Your microphone is on."},
+    "mic_1": {"voice": "am_puck", "effect": "radio", "text": "Please stand about six inches from the microphone."},
     "call_0": {"voice": "am_puck", "effect": "radio", "text": "Fifteen minutes, ladies. Fifteen minutes."},
-    "call_1": {"voice": "am_puck", "effect": "radio", "text": "Whoever has the left flamingo, please return the left flamingo."},
-    "call_2": {"voice": "am_puck", "effect": "radio", "text": "Places, please. If you don't know your place, take any."},
-    "call_3": {"voice": "am_puck", "effect": "radio", "text": "Full house tonight. I counted the chairs."},
-    "seat_0": {"voice": "af_bella", "effect": "speaker", "text": "Your table is ready. Any table but the one with the lamp."},
-    "seat_1": {"voice": "af_bella", "effect": "speaker", "text": "The show begins at midnight. Midnight begins when somebody starts it."},
-    "seat_2": {"voice": "af_bella", "effect": "speaker", "text": "The stage manager's desk is through the small door beside the stage. We are between stage managers."}
+    "call_1": {"voice": "am_puck", "effect": "radio", "text": "Please return all props to the prop table after your number."},
+    "call_2": {"voice": "am_puck", "effect": "radio", "text": "Five minutes to curtain. Five minutes."},
+    "call_3": {"voice": "am_puck", "effect": "radio", "text": "Places, please. Places for the opening number."},
+    "seat_0": {"voice": "af_bella", "effect": "speaker", "text": "Good evening. Please take any table you like."},
+    "seat_1": {"voice": "af_bella", "effect": "speaker", "text": "The midnight show is started from the stage manager's desk."},
+    "seat_2": {"voice": "af_bella", "effect": "speaker", "text": "The stage manager's desk is through the small door beside the stage."}
   }
 }

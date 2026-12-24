@@ -6,9 +6,9 @@ extends CasinoVowsProp
 const GROUP := &"casino_vows_photos"
 const PIXELS := 320
 const OTHERS: Array[Array] = [ # Where, what is in it, and the words under it.
-	[Vector2(-1.2, 1.72), "lamp", "No. 9,204. The lamps from 6114."], [Vector2(-0.72, 1.3), "shoes", "No. 10,377. They came in separately."],
-	[Vector2(-0.68, 1.95), "chips", "No. 8,850. A pair of fives. Never split."], [Vector2(0.72, 1.95), "cactus", "No. 10,931. Neither would be hugged."],
-	[Vector2(0.68, 1.3), "cups", "No. 11,002. It started with a refill."], [Vector2(1.2, 1.72), "stars", "No. 9,999. Both say it was the comet."],
+	[Vector2(-1.2, 1.72), "lamp", "No. 9,204. Paul and June Ward."], [Vector2(-0.72, 1.3), "shoes", "No. 10,377. Leo and Grace Finley."],
+	[Vector2(-0.68, 1.95), "chips", "No. 8,850. Victor and Anna Russo."], [Vector2(0.72, 1.95), "cactus", "No. 10,931. Dale and Connie Hughes."],
+	[Vector2(0.68, 1.3), "cups", "No. 11,002. Martin and Joan Bell."], [Vector2(1.2, 1.72), "stars", "No. 9,999. Roy and Ellen Carver."],
 ]
 
 var _newest: MeshInstance3D
@@ -31,7 +31,7 @@ func _ready() -> void:
 	_newest = part(QuadMesh.new(), Vector3(0, 1.72, 0.037))
 	(_newest.mesh as QuadMesh).size = Vector2(0.46, 0.46)
 	_newest.hide()
-	_caption = words("THIS SPACE IS YOURS", 0.03, Vector3(0, 1.42, 0.038), Color("3a2a20"), "hand")
+	_caption = words("YOUR PHOTOGRAPH HERE", 0.03, Vector3(0, 1.42, 0.038), Color("3a2a20"), "hand")
 	when_restored(show_newest)
 
 
@@ -41,7 +41,7 @@ func show_newest() -> void:
 	var picture := Image.new()
 	if saved.is_empty() or picture.load_jpg_from_buffer(Marshalls.base64_to_raw(saved)) != OK:
 		_newest.hide()
-		_caption.text = "THIS SPACE IS YOURS"
+		_caption.text = "YOUR PHOTOGRAPH HERE"
 		return
 	_newest.material_override = paper(picture)
 	_newest.show()

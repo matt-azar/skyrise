@@ -1,13 +1,13 @@
 extends CasinoVowsProp
-## The suite's bar. Three decanters, one glass, and names for whatever comes of it.
+## The suite's bar. Three decanters, one glass, and a name for each mix.
 
 const TOP := 1.07
 const POURS: Array[Array] = [["Rye", "#9a4a16 r0.1", Color("a8541c")], ["Orange", "#d8761e r0.1", Color("e88a28")], ["Blue", "#1c62a0 r0.1", Color("2a7ec0")]]
 ## What three measures make, by how many of each: rye, orange, blue.
 const DRINKS: Dictionary[String, String] = {
-	"300": "Three Ryes|That's not a drink. That's a decision.", "030": "An Orange, Mostly|Breakfast, in Nevada.", "003": "Deep Space|It tastes the way the pool looks.",
-	"210": "The Apogee|The house drink of the highest room. Farthest point from the ground.", "201": "The Cold Front|It arrives from the north and stays all evening.", "120": "Sunrise at Nine Miles|Sweet, then not.",
-	"021": "Green Light|Two wrongs, one color.", "102": "Midnight Show|Best had sitting down.", "012": "The Lagoon|There ought to be an umbrella.", "111": "The Even Break|One of each. The only fair thing in the house.",
+	"300": "Triple Rye|Three parts rye.", "030": "Triple Orange|Three parts orange.", "003": "Deep Space|Three parts blue.",
+	"210": "The Apogee|Two parts rye, one part orange.", "201": "The Cold Front|Two parts rye, one part blue.", "120": "Desert Sunrise|One part rye, two parts orange.",
+	"021": "Green Light|Two parts orange, one part blue.", "102": "Midnight Show|One part rye, two parts blue.", "012": "The Lagoon|One part orange, two parts blue.", "111": "The Even Break|Equal parts rye, orange and blue.",
 }
 
 var _glass: Array[int] = [0, 0, 0]
@@ -84,7 +84,7 @@ func measures() -> int:
 
 func pour(which: int) -> void:
 	if measures() >= 3:
-		Captions.say(self, "It's full. Somebody ought to drink it.", 2.5)
+		Captions.say(self, "The glass is full.", 2.5)
 		return
 	_glass[which] += 1
 	sound("hotel_pour", _tumbler.position, -8.0, 1.0 + measures() * 0.08)
@@ -144,7 +144,6 @@ func take(player: Player) -> void:
 			held.title = "Empty glass"
 			held.verb = ""
 			held.on_use = Callable()
-			Captions.say(by, "Gone. The bar has already put out a clean glass.", 3.0)
 		Hands.of(by).describe()
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.1, 0, 0)), Vector3(0.18, -0.24, -0.42))
 	_glass = [0, 0, 0]

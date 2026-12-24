@@ -274,14 +274,15 @@ func test_casino_poker_feature_table_and_bracelet() -> void:
 			await get_tree().physics_frame
 	equal(table.stacks[1], 0, "Dutch's chips")
 	check(display.is_open, "an empty table does not open the case")
-	check(not table.ivy.codes.is_empty(), "Ivy got no cards")
+	check(not table.ivy.codes.is_empty(), "the reserved seat got no cards")
+	check(CasinoPokerHand.score(table.ivy.codes + table.game.board) < table.game.worth(0), "the reserved seat would have won")
 	equal(Casino.chips(table), 606, "chips after taking the last of Dutch's")
 	await press(&"leave")
 	await get_tree().create_timer(0.6).timeout
 	var looks := table.ivy.looks
 	await stand(table, Vector3(0.0, 0, -1.75))
-	await use(table.ivy._look, "Ivy's cards")
-	equal(table.ivy.looks, looks + 1, "looking at Ivy's cards")
+	await use(table.ivy._look, "the reserved seat's cards")
+	equal(table.ivy.looks, looks + 1, "looking at the reserved seat's cards")
 	await stand(display, Vector3(0, 0, 0.9))
 	await use(display._use, "the bracelet")
 	check(display.worn, "the bracelet stayed in the case")

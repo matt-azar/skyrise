@@ -25,6 +25,6 @@ func pull(line: int) -> void:
 	tween.tween_property(_ropes[line], "position:y", -0.22, 0.25)
 	tween.tween_property(_ropes[line], "position:y", 0.0, 0.6).set_trans(Tween.TRANS_SINE)
 	if stage.is_on():
-		Captions.say(self, "It's tied off for the show.")
+		Captions.say(self, "The ropes are tied off during the show.")
 	else:
 		stage.nudge(int(LINES[line][1]))

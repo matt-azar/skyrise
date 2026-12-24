@@ -13,21 +13,21 @@
      "points": 44
     },
     {
-     "hand": "The reels want a drop of oil at Easter. Keep the candle dry and the rice drier.",
+     "hand": "Please oil the reels every Easter, and keep the candles and the rice dry.",
      "points": 44
     },
     {
      "gap": 8
     },
     {
-     "hand": "I have said the words 11,062 times and I meant them each time, so you needn't worry that the machine doesn't.",
+     "hand": "If a couple only wants to sit in a pew for a while, please let them.",
      "points": 44
     },
     {
      "gap": 8
     },
     {
-     "hand": "If two of them only want to sit in a pew a while, that counts too.",
+     "hand": "Thank you for looking after the chapel.",
      "points": 44
     },
     {
@@ -59,25 +59,25 @@
      "line": true
     },
     {
-     "text": "1.  Type a license at the counter. Any two names. Any two things."
+     "text": "1.  Type your license at the counter."
     },
     {
-     "text": "2.  Pick rings, flowers, music and vows. Or don't. Bev will."
+     "text": "2.  Choose a service, rings, flowers, music and vows."
     },
     {
-     "text": "3.  Bring somebody. If there's nobody, bring something. The hats are always willing."
+     "text": "3.  Stand at the altar and press the pink button."
     },
     {
-     "text": "4.  Press the pink button."
+     "text": "4.  Answer when Reverend Lark asks you."
     },
     {
-     "text": "5.  Ring the bell. That's the part that takes."
+     "text": "5.  Ring the chapel bell after the service."
     },
     {
      "gap": 10
     },
     {
-     "small": "No waiting. No blood test. No refunds, as there is no charge.",
+     "small": "There is no waiting, no blood test and no charge.",
      "center": true
     }
    ]
@@ -119,13 +119,6 @@
      "text": "The Apogee Suite, ahead",
      "center": true,
      "points": 46
-    },
-    {
-     "gap": 10
-    },
-    {
-     "small": "There is no clock on this floor either. Please don't ask the bellhop.",
-     "center": true
     }
    ]
   ]
@@ -146,71 +139,25 @@
      "line": true
     },
     {
-     "text": "Apogee: the farthest point of an orbit. After it, everything is on its way back."
+     "text": "Welcome. The apogee is the point of an orbit farthest from the earth."
     },
     {
      "gap": 6
     },
     {
-     "text": "The control panel works what can be worked. The bed turns once in a minute and a half. The bath holds two. Room service comes up the shaft."
+     "text": "The control panel works the curtains, lights, fire, bed, music, television and bath. For room service, use the telephone. Your order will come up in the dumbwaiter."
     },
     {
      "gap": 6
     },
     {
-     "text": "You have the only windows in the house. I argued against them. Guests lose track of the hour with a curtain, and find it again with a view."
+     "text": "The bed makes one full turn in a minute and a half. The bath holds two."
     },
     {
      "gap": 6
     },
     {
      "hand": "G. Marlowe"
-    }
-   ],
-   [
-    {
-     "title": "Guests of the suite"
-    },
-    {
-     "line": true
-    },
-    {
-     "columns": [
-      [
-       "1962",
-       "The opening night party, all nineteen"
-      ],
-      [
-       "1962",
-       "A man with one very good hat"
-      ],
-      [
-       "1963",
-       "Mr. and Mrs. Encore"
-      ],
-      [
-       "1964",
-       "Miss Vale, resting"
-      ],
-      [
-       "1964",
-       "Nobody. The bed was slept in"
-      ],
-      [
-       "1971",
-       "Ivy, one night. Paid in one chip"
-      ],
-      [
-       "",
-       "Kept ready"
-      ]
-     ]
-    },
-    {
-     "gap": 14
-    },
-    {
-     "small": "Do not strike the last line.  L. Q."
     }
    ]
   ]
@@ -233,12 +180,12 @@
      "line": true
     },
     {
-     "text": "Two cards. The third must fall between.",
+     "text": "Two cards are dealt. You win if the third falls between them. Aces are high.",
      "points": 42,
      "center": true
     },
     {
-     "text": "Aces are high. Raise once, after you see the gap.",
+     "text": "You may raise once, after the first two cards.",
      "points": 42,
      "center": true
     },
@@ -246,7 +193,7 @@
      "gap": 8
     },
     {
-     "small": "The narrower the gap, the better it pays. That is not a hint.",
+     "small": "A narrower gap pays more. Odds are on the table.",
      "center": true
     }
    ]

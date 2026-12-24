@@ -21,7 +21,7 @@ const LAMPS: Array[Vector3] = [Vector3(13.1, 3.42, 4.33), Vector3(12.72, 3.42, 8
 @export var outline: Array = []
 
 const OF_THE_BAR: Array[String] = ["PoolBarStool", "PoolBooth", "PoolBackBar", "PoolCounter", "PoolMixer", "PoolPortSouth", "PoolBarSign", "PoolShowSign", "PoolConsoleCard", "PoolMenu", "PoolContract"]
-const OF_THE_DECK: Array[String] = ["PoolLounger", "PoolWarmLounger", "PoolUmbrella", "PoolTable", "PoolRadio", "PoolCabana", "PoolFire", "PoolBench", "PoolTelescope", "PoolShuffle", "PoolMusicBox", "PoolIce", "PoolStar", "PoolAdobe", "PoolDiveNote", "PoolScopeNote"]
+const OF_THE_DECK: Array[String] = ["PoolLounger", "PoolUmbrella", "PoolTable", "PoolRadio", "PoolCabana", "PoolFire", "PoolBench", "PoolTelescope", "PoolShuffle", "PoolMusicBox", "PoolIce", "PoolStar", "PoolAdobe", "PoolScopeNote"]
 
 var water: Water
 

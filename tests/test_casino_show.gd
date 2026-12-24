@@ -1,5 +1,5 @@
 extends CasinoSuite
-## The Perihelion Room: the midnight show, the desks, the lamps, the wardrobe and Table 1.
+## The Perihelion Room: the midnight show, the desks, the lamps, the wardrobe and the table set for one.
 
 
 func test_casino_show_run_by_hand_lights_the_star() -> void:
@@ -136,9 +136,8 @@ func test_casino_show_first_table_keeps_its_lamp() -> void:
 	check(not table.on, "the lamp came on in plain sight")
 	await look_at_point(game.player.global_position + Vector3(1.0, 1.5, -6.0))
 	await wait_until(func() -> bool: return table.on, 3.0, "the lamp behind the player's back")
-	var kept: Dictionary = JSON.parse_string(JSON.stringify({"on": false, "seen": 3}))
-	table.restore(kept)
-	check(table.on and table.seen == 3 and table._things.get_child_count() > 0, "nothing was left on the table")
+	table.restore({"on": false})
+	check(table.on, "the lamp is out after loading")
 
 
 ## The camera takes a moment to come back.

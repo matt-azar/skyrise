@@ -1,7 +1,7 @@
 extends Prop
 ## The fire pit, with a tin of marshmallows on its rim. Toast one for as long as you dare.
 
-const STAGES: Array[Array] = [["Marshmallow", "#fbf6ea r0.8", "Cold and sweet. It wanted fire."], ["Golden marshmallow", "#e0a45a r0.7", "Crisp outside, and a cloud within."], ["Brown marshmallow", "#8a5228 r0.8", "On the edge of ruin, which is where they're best."], ["Burnt marshmallow", "#1c1512 r0.95", "Charcoal. You eat it anyway."]]
+const STAGES: Array[Array] = [["Marshmallow", "#fbf6ea r0.8", "Cold and sweet."], ["Golden marshmallow", "#e0a45a r0.7", "Crisp outside and soft inside."], ["Brown marshmallow", "#8a5228 r0.8", "Dark, sweet and very soft."], ["Burnt marshmallow", "#1c1512 r0.95", "It tastes of charcoal."]]
 
 var lit := true
 
@@ -72,13 +72,13 @@ func _give(player: Player) -> void:
 func _toast(held: Held) -> void:
 	var stage := mini(int(held.data.stage) + 1, STAGES.size() - 1)
 	if stage == int(held.data.stage):
-		Captions.say(self, "It can't get any more burnt.", 2.5)
+		Captions.say(self, "It is already burnt.", 2.5)
 		return
 	held.data.stage = stage
 	held.title = STAGES[stage][0]
 	(held.get_node(^"Sweet") as MeshInstance3D).material_override = Blocks.material(STAGES[stage][1])
 	sound("casino_pool_sizzle", Vector3(0, 0.6, 0), -8.0, 0.9 + stage * 0.08)
-	Captions.say(self, ["", "Golden.", "Brown. Stop there.", "It's on fire. It was on fire."][stage], 2.5)
+	Captions.say(self, ["", "Golden.", "Brown.", "Burnt."][stage], 2.5)
 	Hands.of(get_tree().get_first_node_in_group(&"player") as Player).describe()
 
 

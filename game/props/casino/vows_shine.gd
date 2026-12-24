@@ -1,5 +1,5 @@
 extends CasinoVowsProp
-## The shoeshine stand. Climb up and sit, or take the cloth to the pair somebody left.
+## The shoeshine stand. Climb up and sit, or take the cloth to the pair on the step.
 
 const STROKES := 18
 
@@ -16,7 +16,7 @@ var _glint: CPUParticles3D
 func _ready() -> void:
 	remember()
 	words("SHINE", 0.3, Vector3(0, 2.26, 0.06), Color("ffe2a4"), "sign")
-	words("SHOES DONE WHILE YOU WAIT.  OR DO THEM YOURSELF.", 0.04, Vector3(0, 2.04, 0.06), Color("ffe2a4"), "sign_light")
+	words("SHOES SHINED WHILE YOU WAIT", 0.04, Vector3(0, 2.04, 0.06), Color("ffe2a4"), "sign_light")
 	_leather = Blocks.paint("#5a2a18 r0.95").duplicate() as StandardMaterial3D
 	_white = Blocks.paint("#d9ceb4 r0.95").duplicate() as StandardMaterial3D
 	for paint: StandardMaterial3D in [_leather, _white]:
@@ -78,10 +78,8 @@ func stroke(way: int) -> void:
 	_show()
 	if shine == STROKES:
 		sound("casino_star", _cloth.position, -14.0, 1.3)
-		Captions.say(self, "You could read a menu in them. Nobody has come for them since 1962, but they look ready.", 5.0)
+		Captions.say(self, "The shoes are shined.", 3.0)
 		fact("casino_vows_shine")
-	elif shine == STROKES / 2:
-		Captions.say(self, "There is a shoe under there.", 2.5)
 
 
 func _show() -> void:

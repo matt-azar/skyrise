@@ -363,7 +363,7 @@ def place():
     main += [P(f"show_table_{7 + i}", "casino_show_table_teal" if i % 2 else "casino_show_table", x, 2.5, 0, 0.14) for i, x in enumerate((-18.5, -15.9, -13.3))]
     main += [P(f"show_booth_{i + 1}", "casino_show_booth", (-18.1, -14.9, -11.8)[i % 3], 6.9 if i < 3 else 10.9, 0, 0.28, lamp_at=[0, 0.74, 0]) for i in range(6)]
     main += [P("show_stand", "casino_show_stand", -10.75, 3.75, 90, 0.14), doc("book", -10.76, 3.75, 1.232, 90, "seating_book"), P("show_stand_bell", "casino_show_box", -10.52, 3.75, 90, 0.86, lines="seat", count=3, prompt="Ring for a table"),
-             P("show_waiter", "casino_show_waiter", -15, 14.5, 180, 0.28), doc("program", -14.0, 14.42, 1.226, 200, "program"), doc("program_seat", -13.98, -3.55, 0.748, 195, "program")]
+             P("show_waiter", "casino_show_waiter", -15, 14.5, 180, 0.28), doc("program", -14.0, 14.42, 1.226, 200, "program")]
     # The wing
     main += [P("show_desk", "casino_show_desk", -9.5, -10.6, 90, DECK), P("show_ropes", "casino_show_ropes", -8.1, -13.2, -90, DECK), doc("cues_wing", -8.09, -10.6, DECK + 1.5, -90, "cue_sheet", True)]
     # Backstage
@@ -387,7 +387,7 @@ def place():
     main += [P("show_star", "casino_show_star", 4.5, -9.6), P("show_vanity", "casino_show_vanity", 5.3, -14.5), P("show_mirror_dinah", "casino_show_mirror", 5.3, -14.76, 0, 1.36, wide=1.05, high=0.85, room=[2.4, 1.45, 4.4], scrawl=2),
              P("show_stool_dinah", "casino_show_stool", 5.3, -13.7, 180), P("show_makeup_dinah", "casino_show_makeup", 5.2, -14.4, 0, 0.752), P("show_form_dinah", "casino_show_form", 7.2, -13.9, -40, dinah=True),
              P("show_chaise", "casino_show_chaise", 7.35, -11.3, -90), P("show_screen", "casino_show_screen", 3.4, -13.2, 30), P("show_wig_shelf", "casino_show_ledge", 3.3, -14.6),
-             doc("telegram_1", 4.75, -14.32, 0.752, 12, "telegram_marlowe"), doc("telegram_2", 5.62, -14.35, 0.752, -20, "telegram_pickett"), doc("telegram_3", 5.02, -14.735, 1.0, 0, "telegram_ivy", True), doc("dinah", 7.3, -11.75, 0.485, -70, "dinah")]
+             doc("telegram_1", 4.75, -14.32, 0.752, 12, "telegram_marlowe"), doc("dinah", 7.3, -11.75, 0.485, -70, "dinah")]
     PROPS["casino_show_ledge"] = prop([s(0.95, 0.03, 0.3, 0, 0.92, 0, WALNUT), b(0.03, 0.14, 0.24, -0.4, 0.78, -0.03, BRASS), b(0.03, 0.14, 0.24, 0.4, 0.78, -0.03, BRASS)])
     # The balcony and the booth
     up = [P("show_booth_desk", "casino_show_desk", SX, 5.15), P("show_spot_1", "casino_show_spot", -17.5, 4.9, which=0), P("show_spot_2", "casino_show_spot", -11.7, 4.9, which=1),

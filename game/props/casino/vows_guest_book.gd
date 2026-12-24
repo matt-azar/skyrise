@@ -3,7 +3,7 @@ extends CasinoVowsProp
 
 const LINES := 8
 const LONGEST := 24
-const BEFORE: Array[Array] = [["11,058", "R. Finch and the Yellow Umbrella"], ["11,059", "Two Strangers, now one party of two"], ["11,060", "The Horizon & a Cadillac"], ["11,061", "Mr. and Mrs. Encore, again"], ["11,062", "Hob P. and a sign he made for her"]]
+const BEFORE: Array[Array] = [["11,058", "Robert Finch & Edna Moore"], ["11,059", "Carl Jensen & Lorraine Hill"], ["11,060", "Manuel Reyes & Teresa Luna"], ["11,061", "Harold Price & Vera Stone"], ["11,062", "James Whitfield & Ann Lowry"]]
 
 var signed: Array[String] = []
 
@@ -98,7 +98,7 @@ func _show() -> void:
 		var wide := label.get_aabb().size.x
 		if wide > 0.17:
 			label.pixel_size *= 0.17 / wide
-	var shown: Array[String] = ["L. Quill", "G. M. (twice)", "The band"]
+	var shown: Array[String] = ["Lena Quill", "Gus Marlowe", "Ferris Toll"]
 	shown.append_array(signed)
 	shown = shown.slice(maxi(shown.size() - LINES + 1, 0))
 	for i: int in LINES:

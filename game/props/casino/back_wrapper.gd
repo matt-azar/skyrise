@@ -122,7 +122,7 @@ func _fold() -> void:
 	var home := roll.position
 	roll.position = Vector3(0.08, 0.12, 0.06)
 	create_tween().tween_property(roll, "position", home, 0.35).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-	Captions.say(self, "%d %s, $%d. %s" % [KINDS[kind].count, KINDS[kind].name, KINDS[kind].sum, ["Very satisfying.", "A good, heavy sound.", "Toll would nod.", "The paper folds itself."][total % 4]], 3.0)
+	Captions.say(self, "One roll of %d %s, $%d." % [KINDS[kind].count, KINDS[kind].name, KINDS[kind].sum], 3.0)
 	fact("casino_wrapper")
 	await get_tree().create_timer(0.4, false).timeout
 	_folding = false

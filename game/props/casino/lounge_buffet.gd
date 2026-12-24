@@ -90,11 +90,11 @@ func _build_plates() -> void:
 		rounded(Vector3(0.38, 0.01, 0.28), 0.004, Vector3(-2.36, TOP + 0.006 + 0.012 * i, 0.25), "#c8452f r0.4", _food)
 	handle("Take a tray and a plate", Vector3(0.46, 0.24, 0.72), Vector3(-2.36, TOP + 0.1, 0.05), func(player: Player) -> void:
 		if CasinoLoungePlate.in_hand(player) != null:
-			Captions.say(self, "You have one. Fill it, then come back for another.")
+			Captions.say(self, "You already have a plate.")
 			return
 		CasinoLoungePlate.hold(player)
 		sound("hotel_china", Vector3(-2.36, TOP, 0), -6.0)
-		Captions.say(self, "Take all you want. Eat all you take."))
+		Captions.say(self, "You take a tray and a plate."))
 
 
 ## The joint, on its board under a lamp.

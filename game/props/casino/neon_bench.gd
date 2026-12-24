@@ -154,7 +154,7 @@ func _enter(now: Stage) -> void:
 		Stage.READY:
 			hint = "Space: throw the switch"
 		Stage.LIT:
-			offers = ["Take it", "Leave it burning here", "Break it up and start again"]
+			offers = ["Take it", "Leave it lit here", "Break it up and start again"]
 			hint = "The wall behind the bench has hooks"
 	if _station.in_use():
 		_station.say_hint(hint)
@@ -268,13 +268,13 @@ func _heat_glass(delta: float, held: bool) -> void:
 	if _was_held and not held:
 		if heat < SOFT:
 			if heat > 0.1:
-				Captions.say(self, "Still stiff. Hold it in the flame until it glows orange.", 2.5)
+				Captions.say(self, "The glass is still stiff. Heat it until it glows orange.", 2.5)
 		elif piece.kind == "word":
 			_bend_letter()
 			return
 		else:
 			if heat > SAGS:
-				Captions.say(self, "Too long in the flame. It sagged. Bend it back while it's soft.", 3.0)
+				Captions.say(self, "The glass got too hot and sagged. Bend it back while it is soft.", 3.0)
 				angle = -signf(_target()) * 14.0
 				heat = 1.0
 			var keep := heat
@@ -321,7 +321,7 @@ func _set_bend(off: float) -> void:
 	angles.append(snappedf(angle, 0.1))
 	if not puffed:
 		piece["pinched"] = int(piece.get("pinched", 0)) + 1
-		Captions.say(self, "It set, a little flat. Next time, blow.", 2.5)
+		Captions.say(self, "The bend set a little flat. Blow while you bend.", 2.5)
 	sound("casino_neon_set", PAPER, -5.0, randf_range(0.95, 1.05))
 	if angles.size() == (CasinoNeonPiece.pattern(piece.id).turns as Array).size():
 		welds = 0
@@ -338,7 +338,7 @@ func _bend_letter() -> void:
 	wobble.append(snappedf(off, 0.01))
 	sound("casino_neon_bend", PAPER, -6.0, 1.1)
 	sound("casino_neon_set", PAPER, -8.0)
-	Captions.say(self, "%s. %s" % [word[wobble.size() - 1], "Clean as a whistle." if off < 0.05 else "It leans a little. So did Hob's." if off < 0.5 else "That one has character."], 2.0)
+	Captions.say(self, "%s. %s" % [word[wobble.size() - 1], "The bend is clean." if off < 0.05 else "It leans a little." if off < 0.5 else "It is crooked."], 2.0)
 	if wobble.size() < word.length() and word[wobble.size()] == " ":
 		wobble.append(0.0)
 	if wobble.size() >= word.length():
@@ -357,9 +357,9 @@ func _weld(delta: float, held: bool) -> void:
 	heat = clampf(heat + delta * (0.75 if held else -0.5), 0.0, 1.4)
 	if _was_held and not held and heat > 0.15:
 		if heat < 0.7:
-			Captions.say(self, "A cold joint. It would leak by morning.", 2.5)
+			Captions.say(self, "The joint is too cold and would leak. Heat it longer.", 2.5)
 		elif heat > 1.2:
-			Captions.say(self, "It dripped. Trim it and go again.", 2.5)
+			Captions.say(self, "The glass got too hot and dripped. Try again.", 2.5)
 			heat = 0.2
 		else:
 			welds += 1
@@ -384,7 +384,7 @@ func _pump_out(delta: float, held: bool) -> void:
 	if air <= 0.0:
 		_pump.stop()
 		sound("casino_neon_set", GAUGE)
-		Captions.say(self, "Empty. Emptier than anywhere else in the house.", 3.0)
+		Captions.say(self, "The air is out of the tube.", 3.0)
 		_enter(Stage.GAS)
 
 
@@ -399,7 +399,7 @@ func light_it() -> void:
 	for off: Variant in piece.get("wobble", []):
 		wobble = maxf(wobble, float(off))
 	Captions.say(self, "%s. %s" % [CasinoNeonPiece.title_of(piece).capitalize() if piece.kind != "word" else CasinoNeonPiece.title_of(piece),
-			"Hob would have signed it." if flat == 0 and wobble < 0.05 else "Nobody will ever make another just like it."], 5.0)
+			"The bends are clean." if flat == 0 and wobble < 0.05 else "Some of the bends are uneven."], 5.0)
 
 
 func take() -> void:

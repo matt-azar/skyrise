@@ -76,7 +76,7 @@ static func stake(from: Node) -> bool:
 	var purse := book(from, "purse")
 	purse["markers"] = int(purse.get("markers", 0)) + 1
 	pay(from, START - chips(from))
-	Captions.say(from, "A fresh rack of chips is waiting. The marker is already signed.", 5.0)
+	Captions.say(from, "You are given %d chips on credit." % START, 5.0)
 	return true
 
 
@@ -134,7 +134,7 @@ func light(id: String) -> void:
 	if left > 0:
 		# After whatever the game itself has to say.
 		get_tree().create_timer(4.5, false).timeout.connect(func() -> void:
-			Captions.say(self, "Somewhere over the tables, a star comes on. %d to go." % left, 4.0))
+			Captions.say(self, "A star on the comet is lit. %d left." % left, 4.0))
 	else:
 		get_tree().create_timer(5.0, false).timeout.connect(tell.bind(&"comet"))
 

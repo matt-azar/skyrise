@@ -64,9 +64,9 @@ func _read(_player: Player) -> void:
 		elif next.is_empty():
 			next = Casino.STARS[id].to_lower()
 	if next.is_empty():
-		Captions.say(self, "All sixteen. The board has run out of things to ask of you.", 5.0)
+		Captions.say(self, "All sixteen stars are lit.", 5.0)
 	else:
-		Captions.say(self, "%d of %d stars. You could %s." % [lit, Casino.STARS.size(), next], 5.0)
+		Captions.say(self, "%d of %d stars are lit. Next: %s." % [lit, Casino.STARS.size(), next], 5.0)
 
 
 class Face extends Control:
@@ -92,7 +92,7 @@ class Face extends Control:
 			var at := Vector2(94 + (i / 8) * 560, 336 + (i % 8) * 65)
 			_star(at, 27.0, Color("ffd98a") if lit else Color("3a456a"))
 			_write(Casino.STARS[ids[i]], at + Vector2(44, 13), 36, cream if lit else Color("8792b4"), "sign_light")
-		_write("SIXTEEN STARS.  IT WILL KNOW WHEN.", Vector2(0, 868), 24, gold, "sign", size.x)
+		_write("SIXTEEN STARS TO LIGHT", Vector2(0, 868), 24, gold, "sign", size.x)
 
 	func _write(line: String, at: Vector2, points: int, tint: Color, font: String, wide := -1.0) -> void:
 		draw_string(Lettering.font(font), at, line, HORIZONTAL_ALIGNMENT_CENTER if wide > 0.0 else HORIZONTAL_ALIGNMENT_LEFT, wide, points, tint)

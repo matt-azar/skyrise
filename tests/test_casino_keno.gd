@@ -217,21 +217,14 @@ func test_casino_keno_photographs_and_the_gray_horse() -> void:
 	await use(derby._tray, "the photograph")
 	check(Hands.has(derby, "casino_keno_photo"), "no photograph in hand")
 	Hands.carried(derby).on_use.call(game.player)
-	check(Captions.showing(derby).begins_with("Seven"), "the first photograph shows too much")
-	for i: int in 4:
-		derby.photo = {"race": i, "names": CasinoKenoDerby.NAMES, "behind": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0], "has_guest": true, "guest": 0.0}
-		derby._show_photo()
-		derby._take_photo(game.player)
+	check(Captions.showing(derby).begins_with("The finish"), "the photograph says nothing")
 	Hands.of(game.player).discard()
-	game.player.place(game.elevator.global_position + Vector3(0, 0.02, 0), PI, 0.0) # Where it can't be seen.
-	await wait_until(func() -> bool: return derby.is_gray_here, 6.0, "the eighth horse")
-	equal(derby._horses.size(), 8, "horses on the table")
-	_reload(derby)
-	equal(derby._horses.size(), 8, "horses after loading")
 	await wait_until(func() -> bool: return derby.phase == CasinoKenoDerby.Phase.BETS, 8.0, "the gate")
 	derby.start_race()
-	equal(derby._late.max(), derby._late[7], "the gray horse is not last")
-	await wait_until(func() -> bool: return derby.phase == CasinoKenoDerby.Phase.AFTER, 40.0, "a race of eight")
+	await wait_until(func() -> bool: return derby.phase == CasinoKenoDerby.Phase.AFTER, 40.0, "a second race")
+	check(derby.photo.has_guest, "the gray horse is not in the second photograph")
+	_reload(derby)
+	equal(derby._horses.size(), 7, "horses after loading")
 
 
 func test_casino_keno_oil_crank_and_paint() -> void:

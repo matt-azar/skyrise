@@ -175,7 +175,7 @@ func take(id: String) -> void:
 	if not book.bets.has(had):
 		return
 	if book.take(had) == 0:
-		Captions.say(self, "That one stays until the dice decide.", 3.0)
+		Captions.say(self, "That bet stays on the table until it is decided.", 3.0)
 		return
 	sound("hotel_chips", _middle(id), -14.0, 0.85)
 	_show_bets()
@@ -190,7 +190,7 @@ func _come_up() -> void:
 		var before := kind
 		use_dice(String(held.id).get_slice(":", 1))
 		Hands.of(_station.player).discard()
-		Captions.say(self, "%s are in. The %s pair goes back in the drawer." % [CasinoPitDice.KINDS[kind][0].get_slice(",", 0), before], 4.0)
+		Captions.say(self, "The table now uses the %s. The %s pair goes back in the drawer." % [String(CasinoPitDice.KINDS[kind][0]).to_lower(), before], 4.0)
 		_put_dice_back(true)
 	_check_purse()
 	_frame.show()
@@ -350,7 +350,7 @@ func pick_up() -> void:
 		_station.say_hint("Mouse or [A] [D]  Aim     Hold [Space] or click  Swing, let go to throw     [Q]  Put them down")
 	sound("casino_pit_dice_clack", REST, -8.0)
 	if book.point == 0:
-		_lena.call_out(["dice_out"] as Array[String], "Dice are out." if book.staked() > 0 else "Dice are out. Nothing on the line.", 2.5)
+		_lena.call_out(["dice_out"] as Array[String], "Dice are out." if book.staked() > 0 else "Dice are out. You have no bet on the table.", 2.5)
 	set_process(true)
 
 

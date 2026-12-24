@@ -123,14 +123,14 @@
     "loaded": {
       "voice": "af_bella",
       "effect": "speaker",
-      "speed": 0.95,
-      "text": "Those two are from my drawer, honey. I'll take them back now."
+      "speed": 1.0,
+      "text": "Those dice belong in the drawer. The table will use the red pair."
     },
     "bj_blackjack": {
       "voice": "af_bella",
       "effect": "speaker",
       "speed": 1.0,
-      "text": "Blackjack. Nicely done."
+      "text": "Blackjack."
     },
     "bj_insurance": {
       "voice": "af_bella",
@@ -201,44 +201,38 @@
     "extra_1": {
       "voice": "af_bella",
       "effect": "speaker",
-      "speed": 0.92,
-      "text": "Evening, Ivy. Your seat's warm."
+      "speed": 1.0,
+      "text": "Good evening, and welcome to the Desert Comet."
     },
     "extra_2": {
       "voice": "af_bella",
       "effect": "speaker",
-      "speed": 0.95,
-      "text": "I read that one forty times, and they still cut it."
+      "speed": 1.0,
+      "text": "Mr. Pickett, please call the pit. Mr. Pickett, please call the pit."
     },
     "extra_3": {
       "voice": "af_bella",
       "effect": "speaker",
-      "speed": 0.9,
-      "text": "Ivy, honey, you only took the one. The rest is still here."
+      "speed": 1.0,
+      "text": "The Chuck Wagon buffet is open, one floor up."
     },
     "extra_4": {
       "voice": "af_bella",
       "effect": "speaker",
-      "speed": 0.95,
-      "text": "Gus says nobody walks out of here that far ahead. She held the door for me."
+      "speed": 1.0,
+      "text": "Chips may be cashed at the cage, at the north end of the floor."
     },
     "extra_5": {
       "voice": "af_bella",
       "effect": "speaker",
-      "speed": 0.92,
-      "text": "If you are hearing this, somebody turned the last switch. Hello. Stay as long as you like."
-    },
-    "ivy_kept": {
-      "voice": "af_bella",
-      "effect": "speaker",
-      "speed": 0.93,
-      "text": "That chair's kept, sweetheart. Keep it warm."
+      "speed": 1.0,
+      "text": "The late show in the Perihelion Room is about to begin."
     },
     "comet": {
       "voice": "af_bella",
       "effect": "speaker",
-      "speed": 0.9,
-      "text": "There she is. Right on time."
+      "speed": 1.0,
+      "text": "All sixteen stars are lit. Congratulations."
     }
   }
 }

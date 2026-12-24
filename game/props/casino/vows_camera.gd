@@ -65,7 +65,7 @@ func shoot() -> void:
 	picture = _develop(picture)
 	var about := notes(self)
 	var service := CasinoVowsService.of(self)
-	var pair: Array[String] = ["A Hat", "Another Hat"]
+	var pair: Array[String] = ["The Groom", "The Bride"]
 	if service != null:
 		pair = service.couple()
 	var words_ := "%s & %s" % [pair[0], pair[1]]
@@ -80,7 +80,7 @@ func shoot() -> void:
 		if _station.player == player:
 			_station.leave()
 		Hands.of(player).take(photograph(picture, words_))
-		Captions.say(self, "It comes out warm. There's a copy on the wall outside.", 4.5)
+		Captions.say(self, "A copy of the photograph is on the wall in the passage.", 4.5)
 	is_busy = false
 
 

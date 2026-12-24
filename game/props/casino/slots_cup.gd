@@ -1,7 +1,7 @@
 class_name CasinoSlotsCup
 extends Held
 ## A paper coin cup. What the machines pay falls into it, and the counting machine empties it.
-## The chips are the player's already: the cup is for the weight and the noise.
+## The chips are the player's already.
 
 const FULL := 60
 
@@ -21,10 +21,10 @@ func _init() -> void:
 	verb = "Rattle"
 	on_use = func(player: Player) -> void:
 		if coins == 0:
-			Captions.say(player, "Empty. What the machines pay will fall in here.")
+			Captions.say(player, "The cup is empty. Coins that the machines pay go into it.")
 			return
 		Sounds.play(player, "casino_slots_rattle", Vector3(0, 1.3, -0.4), -6.0)
-		Captions.say(player, "That sounds like %d coins. The counting machine will want to see it." % coins if coins > 1 else "One coin. It does its best.")
+		Captions.say(player, "There %s in the cup." % ("are %d coins" % coins if coins > 1 else "is one coin"))
 
 
 ## A cup's paper, for the stack on the booth's counter too.

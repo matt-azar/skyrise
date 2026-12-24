@@ -135,8 +135,6 @@ func _fly(delta: float) -> void:
 	var pool := CasinoPoolBasin.of(self)
 	if pool != null:
 		pool.splash(pool.to_local(to_global(_at)), 1.6 if _wants == "bomb" else 0.7)
-	if _wants == "bomb":
-		Captions.say(self, "A cannonball. Somewhere below, a drink slides along the bar.", 3.5)
 	_way = Vector3(0, -2.6 if _wants == "dive" else -1.4, -1.3)
 
 

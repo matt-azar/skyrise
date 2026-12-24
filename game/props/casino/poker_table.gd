@@ -361,7 +361,7 @@ func _finish(show: bool) -> void:
 	for i: int in range(1, stacks.size()):
 		if rules == "holdem" and stacks[i] == 0 and before[i] > 0:
 			_note(i, "gone")
-			Captions.say(self, "%s is out of chips. The chair draws back." % _name(i), 3.5)
+			Captions.say(self, "%s is out of chips." % _name(i), 3.5)
 			call_out("chair_out")
 			_push_back(i, true)
 			await pause(2.0)
@@ -389,7 +389,7 @@ func _tell() -> void:
 		pair[1] += 1 if right else 0
 		_write_notes()
 		Captions.say(self, "%s. %s" % [CasinoPokerChairs.LINES[chair.habit],
-				"%s was %s." % [_name(seat), CasinoPokerChairs.MOODS[chair.gives]] if right else "This time it meant nothing."], 4.0)
+				"%s was %s." % [_name(seat), CasinoPokerChairs.MOODS[chair.gives]] if right else "It meant nothing this time."], 4.0)
 		await pause(1.6)
 		return
 
@@ -457,7 +457,7 @@ func mark(place: int) -> void:
 	elif throwing.size() < CasinoPokerGame.MOST_THROWN:
 		throwing.append(place)
 	else:
-		Captions.say(self, "Three at most. House rule.", 2.0)
+		Captions.say(self, "You may throw away three cards at most.", 2.0)
 	var card: HotelPlayingCard = _held[0][place]
 	card.slide(_card_at(0, place) + (Vector3(0, 0.004, -0.07) if throwing.has(place) else Vector3.ZERO), true)
 	_offer_cards()
@@ -577,8 +577,8 @@ func _write_notes() -> void:
 	var lines: Array[String] = []
 	for chair: Dictionary in names:
 		if noted.has(chair.name):
-			lines.append("%s: %s\n   %s, %d of %d" % [String(chair.name).capitalize(), chair.habit, CasinoPokerChairs.MOODS[chair.gives], noted[chair.name][1], noted[chair.name][0]])
-	_pad.text = "Watch the chairs.\nThey give things away." if lines.is_empty() else "\n".join(lines)
+			lines.append("%s: %s\n   %s, %d of %d" % [String(chair.name).capitalize(), chair.habit, {"bluff": "bluffing", "strong": "strong", "hoping": "one short"}[chair.gives], noted[chair.name][1], noted[chair.name][0]])
+	_pad.text = "Habits seen:" if lines.is_empty() else "\n".join(lines)
 	_pad.pixel_size = (0.019 if lines.size() < 4 else 0.0158) / 64.0
 
 

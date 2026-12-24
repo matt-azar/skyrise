@@ -183,7 +183,7 @@ func test_casino_neon_old_sign_lights_its_star() -> void:
 	check(sign_.on and sign_.faults() == 0, "the sign went out while loading")
 
 
-func test_casino_neon_yard_switches_letters_and_paint() -> void:
+func test_casino_neon_yard_switches_and_paint() -> void:
 	for id: String in ["Horse", "Lamp", "Slipper", "Martini", "Diver", "Motel", "Duck", "Rocket"]:
 		var one := await _enter_yard("Neon" + id) as CasinoNeonSign
 		var was := one.on
@@ -193,19 +193,6 @@ func test_casino_neon_yard_switches_letters_and_paint() -> void:
 		check(one.on != was, id + " did not change")
 		one.restore(JSON.parse_string(JSON.stringify(one.capture())))
 		check(one.on != was, id + " forgot")
-	var chair := await _enter_yard("NeonChair") as CasinoNeonChair
-	var letter := await _enter_yard("NeonLetterV") as CasinoNeonLetter
-	check(not letter.lit, "the letter was lit already")
-	await stand(chair, Vector3(0, 0, 0.9))
-	await look_at_point(letter.to_global(letter.at))
-	(chair.get_node(^"Seat1") as Seat).use(game.player)
-	game.player.yaw = (chair.get_node(^"Seat1") as Seat).facing()
-	await physics_frames(30)
-	check(not letter.lit, "the letter came on while somebody looked")
-	game.player.yaw += PI
-	await wait_until(func() -> bool: return letter.lit, 3.0, "the letters, behind the player's back")
-	game.player.stand()
-	await _look_up()
 	var panel := await _enter_yard("NeonEasel") as CasinoNeonPaint
 	await _sit(panel.get_node(^"Station") as PropStation, Vector3(0, 0, 1.1))
 	await press(&"forward")

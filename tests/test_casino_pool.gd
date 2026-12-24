@@ -331,17 +331,27 @@ func test_casino_pool_small_things() -> void:
 	equal(radio.at, 0, "the first station")
 
 
-func test_casino_pool_prints_move_only_unwatched() -> void:
+func test_casino_pool_prints_dry() -> void:
 	var prints := await enter("PoolPrints") as CasinoPoolPrints
 	if prints == null:
 		return
-	prints.restore({"walk": 0})
-	_put(9.6, 4.03, 9.4, atan2(-1.9, 2.3)) # Looking at them
+	prints.restore({"age": 0.0})
+	check(prints._marks.visible, "the prints should be wet")
+	prints.pass_time(CasinoPoolPrints.DRY)
+	check(not prints._marks.visible, "the prints should dry")
+	_put(18.4, 4.03, 5.4, PI, -0.4) # Looking at the place
 	await physics_frames(5)
-	check(prints.is_seen(), "the prints lie in plain view")
-	check(not prints.move_on(), "they moved while watched")
+	prints.restore(_copy({"age": CasinoPoolPrints.AGAIN}))
+	check(prints.is_seen(), "the place lies in plain view")
+	prints.pass_time(2.0)
+	check(not prints._marks.visible, "new prints came while somebody looked")
 	_put(-7.0, 4.03, 12.0, PI / 2.0)
 	await physics_frames(5)
-	check(prints.move_on(), "they should move when nobody looks")
-	prints.restore(_copy(prints.capture()))
-	equal(prints.walk, 1, "the walk after loading")
+	prints.restore(_copy({"age": CasinoPoolPrints.AGAIN}))
+	prints.pass_time(2.0)
+	check(prints._marks.visible, "new prints should come when nobody looks")
+	prints.pass_time(10.0)
+	var kept := _copy(prints.capture())
+	prints.restore({"age": 0.0})
+	prints.restore(kept)
+	equal(prints.age, 10.0, "age of the prints after loading")

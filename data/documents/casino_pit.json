@@ -17,28 +17,28 @@
           "line": true
         },
         {
-          "text": "Put a chip on the PASS LINE. Pick up the dice. Throw them at the far wall."
+          "text": "Put a chip on the PASS LINE. Pick up the dice and throw them against the far wall."
         },
         {
-          "text": "First roll, 7 or 11 wins. 2, 3 or 12 loses. Anything else is your point."
+          "text": "On the first roll, 7 or 11 wins and 2, 3 or 12 loses. Any other number becomes your point."
         },
         {
-          "text": "Throw until the point comes back and you win. If a 7 comes first, you don't."
+          "text": "Keep throwing. If you roll the point again before a 7, you win. If you roll a 7 first, you lose."
         },
         {
           "gap": 10
         },
         {
-          "text": "Once there is a point, put odds behind your line. It is the only bet in the house that is perfectly fair, so we don't mention it much."
+          "text": "Once there is a point, you can add free odds behind your line bet, up to double. Odds pay the true odds, with no advantage to the house."
         },
         {
-          "small": "Turn over for the rest of the cloth.",
+          "small": "Other bets are on the next page.",
           "center": true
         }
       ],
       [
         {
-          "title": "The rest",
+          "title": "Other bets",
           "points": 60
         },
         {
@@ -48,11 +48,11 @@
           "columns": [
             [
               "Come",
-              "A pass line of its own, started late"
+              "A pass line bet made after the point is set"
             ],
             [
               "Don't pass",
-              "The same bet, from the other side"
+              "Wins when the pass line loses. 12 is a push"
             ],
             [
               "Field",
@@ -64,11 +64,11 @@
             ],
             [
               "Hardways",
-              "Doubles, before the easy way or a 7"
+              "A pair, before a 7 or the same number any other way"
             ],
             [
               "Center",
-              "One roll, long odds, short lives"
+              "One-roll bets at longer odds"
             ]
           ]
         },
@@ -95,9 +95,6 @@
           "points": 52
         },
         {
-          "small": "Worked out by four men with adding machines. Lena checked it."
-        },
-        {
           "line": true
         },
         {
@@ -115,8 +112,12 @@
               "Double on 3 to 6"
             ],
             [
-              "10, 11",
-              "Double, unless the dealer shows as much"
+              "10",
+              "Double on 2 to 9"
+            ],
+            [
+              "11",
+              "Double on 2 to 10"
             ],
             [
               "12 to 16",
@@ -176,10 +177,10 @@
           "line": true
         },
         {
-          "text": "Insurance is a bet that somebody else is lucky. Decline it."
+          "text": "Do not take insurance."
         },
         {
-          "small": "Keep this card. You may use it at the table."
+          "small": "You may use this card at the table."
         }
       ]
     ]
@@ -232,22 +233,19 @@
             ],
             [
               "Miss Vale",
-              "none",
-              "tips well"
+              "roulette",
+              "+20"
             ]
           ]
-        },
-        {
-          "gap": 8
-        },
-        {
-          "small": "Hob, that is your lunch money. L.Q."
         }
       ],
       [
         {
-          "title": "The one night",
+          "title": "Players' ledger",
           "points": 50
+        },
+        {
+          "small": "Pit, main floor. L. Quill"
         },
         {
           "line": true
@@ -256,28 +254,33 @@
           "columns": [
             [
               "Player",
-              "Table",
+              "Game",
               "Result"
             ],
             [
               "Ivy",
               "blackjack",
-              "+650"
-            ],
-            [
-              "Ivy",
-              "roulette",
-              "+1,400"
+              "+140"
             ],
             [
               "Ivy",
               "craps",
-              "+975"
+              "+910"
             ],
             [
               "Ivy",
-              "all others",
-              "won"
+              "roulette",
+              "+1,750"
+            ],
+            [
+              "Mr. Abbott",
+              "craps",
+              "-120"
+            ],
+            [
+              "The Hansens",
+              "blackjack",
+              "+30"
             ]
           ]
         },
@@ -285,59 +288,7 @@
           "gap": 8
         },
         {
-          "text": "Asked for her surname. She said there was only the one of her."
-        },
-        {
-          "text": "Cashed nothing. Left every chip on the corner table but one, thanked each machine, and went up in the elevator."
-        }
-      ],
-      [
-        {
-          "title": "Since",
-          "points": 50
-        },
-        {
-          "line": true
-        },
-        {
-          "columns": [
-            [
-              "Player",
-              "Table",
-              "Result"
-            ],
-            [
-              "Ivy",
-              "corner",
-              "held"
-            ],
-            [
-              "Ivy",
-              "corner",
-              "held"
-            ],
-            [
-              "Ivy",
-              "corner",
-              "+25"
-            ],
-            [
-              "Ivy",
-              "corner",
-              "+25"
-            ],
-            [
-              "Ivy",
-              "corner",
-              "+25"
-            ]
-          ]
-        },
-        {
-          "gap": 8
-        },
-        {
-          "text": "G.M. says to stop entering these. Entered."
+          "small": "Ivy gave no surname. Corner table reserved for her."
         }
       ]
     ]
@@ -364,19 +315,16 @@
           "points": 34
         },
         {
-          "text": "The machines never tire, never steal and never fall for a sad story. That leaves three things only you can do. Put them on the tape as well.",
+          "text": "The speakers at the tables are installed. Please record the calls for craps, roulette and blackjack this week, and the announcements for the floor. Read each line twice.",
           "points": 34
         },
         {
-          "text": "Read everything twice. If you run out of script, keep talking. The tape is cheap.",
+          "text": "The ivory dice in your drawer are loaded. Keep them off the tables.",
           "points": 34
         },
         {
-          "hand": "Gus",
+          "hand": "Gus Marlowe",
           "points": 60
-        },
-        {
-          "small": "P.S. The ivory dice in the drawer are evidence. Do not play with them."
         }
       ]
     ]
@@ -391,20 +339,12 @@
     "pages": [
       [
         {
-          "gap": 10
+          "gap": 24
         },
         {
-          "title": "Kept for Ivy",
+          "title": "Reserved",
           "center": true,
           "points": 88
-        },
-        {
-          "line": true
-        },
-        {
-          "text": "The house remembers.",
-          "center": true,
-          "points": 42
         }
       ]
     ]
@@ -419,7 +359,7 @@
     "pages": [
       [
         {
-          "title": "On this floor",
+          "title": "House rules",
           "center": true,
           "points": 72
         },
@@ -427,16 +367,16 @@
           "line": true
         },
         {
-          "text": "There are no clocks, because nobody here is late."
+          "text": "Bet limits are printed on each table."
         },
         {
-          "text": "There are no windows, because it is always about nine in the evening."
+          "text": "The tables deal automatically. Please keep your hands off the cards."
         },
         {
-          "text": "Every table deals itself. Please don't help."
+          "text": "Players with fewer than 5 chips receive a new rack against a marker."
         },
         {
-          "text": "If you run short, sit down. Somebody will have signed for you."
+          "text": "There are no clocks on this floor."
         },
         {
           "gap": 12

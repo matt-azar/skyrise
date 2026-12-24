@@ -5,8 +5,8 @@ extends Prop
 @export var thing := "radio" ## radio, coffee, apron, tape, gases, patterns or cactus
 
 const TUNES: Array[String] = ["loop_hotel_radio_music", "loop_radio_lonely", "loop_radio_between"]
-const TUNE_WORDS: Array[String] = ["A dance band, from a very long way off.", "Somebody's guitar, out past the last streetlight.", "Nothing now but the desert between stations."]
-const TAPES := 7
+const TUNE_WORDS: Array[String] = ["Dance band music.", "Guitar music.", "Static."]
+const TAPES := 6
 
 var state := 0
 
@@ -27,8 +27,7 @@ func _ready() -> void:
 				var mug := BreakMug.new("HOB", "#2fa39b")
 				mug.pour()
 				Hands.of(player).take(mug)
-				sound("radio_pour")
-				Captions.say(self, "Still hot. It's always still hot.", 3.0))
+				sound("radio_pour"))
 		"apron":
 			_apron()
 		"tape":
@@ -82,7 +81,6 @@ func _apron() -> void:
 	_handle = handle("Put on the apron", Vector3(0.6, 1.0, 0.16), Vector3(0, -0.5, 0.06), func(_player: Player) -> void:
 		state = 1 - state
 		sound("casino_neon_cloth")
-		Captions.say(self, "It ties twice around. The burns are all in places you'd expect." if state == 1 else "Back on its nail.", 3.5)
 		_show_apron())
 	remember()
 
@@ -126,8 +124,8 @@ func _gases() -> void:
 
 
 func _try_gas(_player: Player, i: int) -> void:
-	const SAYS: Array[String] = ["Neon. Red-orange, and the only one that's really neon.", "Argon, with a drop of mercury. Blue. Give it coated glass and it's nearly anything.",
-			"Helium. Peach, and it runs hot.", "Krypton. Pale, expensive, and a little sad."]
+	const SAYS: Array[String] = ["Neon. Red-orange in clear glass, amber in green, ruby in rose.", "Argon with a drop of mercury. Blue in clear glass, green in green, pink in rose.",
+			"Helium. Peach in clear glass, lime in green, salmon in rose.", "Krypton. Pale violet in clear glass, ice green in green, blush in rose."]
 	sound("casino_neon_strike", Vector3((i - 1.5) * 0.3, 1.5, 0), -8.0)
 	Captions.say(self, SAYS[i], 4.0)
 	var fade := create_tween()
@@ -157,7 +155,7 @@ func _patterns() -> void:
 			var bench := get_tree().get_first_node_in_group(&"casino_neon_bench") as CasinoNeonBench
 			var took := bench != null and bench.lay_out(patterns[i].id)
 			sound("casino_neon_paper", at)
-			Captions.say(self, "%s. It's on the bench." % String(patterns[i].title).get_slice(",", 0) if took else "Something is on the bench already. Finish that first.", 3.0))
+			Captions.say(self, "%s. It's on the bench." % String(patterns[i].title).get_slice(",", 0) if took else "The bench is in use. Finish that piece first.", 3.0))
 	paper.set_material(Blocks.material("#d9cfb4 r0.95"))
 	ink.set_material(Blocks.material("#2c4f9a r0.9"))
 	part(paper.commit(), Vector3.ZERO)

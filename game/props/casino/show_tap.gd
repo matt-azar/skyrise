@@ -14,7 +14,7 @@ var _busy := false
 func _ready() -> void:
 	for i: int in 2:
 		_feet.append(part(CasinoShowLook.shoe_mesh(), Vector3(-0.08 + i * 0.16, 0.056, 0.05)))
-	handle("Ask for a routine", Vector3(0.5, 0.3, 0.45), Vector3(0, 0.16, 0.05), func(_player: Player) -> void: dance())
+	handle("Start the tap routine", Vector3(0.5, 0.3, 0.45), Vector3(0, 0.16, 0.05), func(_player: Player) -> void: dance())
 
 
 func dance() -> void:
@@ -33,5 +33,4 @@ func dance() -> void:
 		sound("bowling_music_rim", to, -6.0 - (i % 3) * 2.0, randf_range(1.25, 1.4) if STEPS[i].x == 0 else randf_range(1.05, 1.15))
 		await get_tree().create_timer(STEPS[i].y * 0.095, false).timeout
 	_feet[1].position = Vector3(0.08, 0.056, 0.05)
-	Captions.say(self, ["They'd like you to clap.", "Twenty-one steps. They always do twenty-one.", "Somebody taught them that."].pick_random(), 2.5)
 	_busy = false

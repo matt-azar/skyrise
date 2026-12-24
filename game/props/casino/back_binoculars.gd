@@ -22,7 +22,7 @@ func _ready() -> void:
 			sound("casino_back_receiver", HOOK, -10.0, 0.7)
 		else:
 			_pair.show() # Wherever they were left, somebody has brought them back.
-			Captions.say(self, "There they are again.", 2.5)
+			Captions.say(self, "The binoculars are back on the rail.", 2.5)
 		strap.visible = _pair.visible
 		_handle.prompt = "Take the binoculars" if _pair.visible else "Hang up the binoculars")
 
@@ -35,7 +35,7 @@ func _held() -> Held:
 	held.add_child(mesh)
 	held.verb = "Look"
 	held.on_use = func(_player: Player) -> void:
-		Captions.say(held, "Boards, very close. Take them to one of the mirrors.", 3.5)
+		Captions.say(held, "Use these at one of the mirrors to see twice as close.", 3.5)
 	held.pose = Transform3D(Basis(Vector3.RIGHT, 0.35), Vector3(0.13, -0.24, -0.42))
 	return held
 

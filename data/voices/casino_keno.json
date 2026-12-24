@@ -186,7 +186,7 @@
       "voice": "af_bella",
       "effect": "speaker",
       "speed": 1.05,
-      "text": "Game closing. Eyes on the glass."
+      "text": "This game is closed."
     },
     "over": {
       "voice": "af_bella",
@@ -198,31 +198,31 @@
       "voice": "af_bella",
       "effect": "speaker",
       "speed": 1.0,
-      "text": "Twenty balls. There is something for you at the counter."
+      "text": "Twenty balls. You have a winning ticket."
     },
     "over_none": {
       "voice": "af_bella",
       "effect": "speaker",
       "speed": 1.0,
-      "text": "Twenty balls. The comet comes back, and so can you."
+      "text": "Twenty balls. No winning tickets."
     },
     "c4": {
       "voice": "af_bella",
       "effect": "speaker",
       "speed": 1.0,
-      "text": "Four on one ticket. Well caught."
+      "text": "Four on one ticket."
     },
     "c5": {
       "voice": "af_bella",
       "effect": "speaker",
       "speed": 1.0,
-      "text": "Five. Look at you."
+      "text": "Five on one ticket."
     },
     "c6": {
       "voice": "af_bella",
       "effect": "speaker",
       "speed": 1.0,
-      "text": "Six or better. Somebody wake the cage."
+      "text": "Six or more on one ticket."
     },
     "h1": {
       "voice": "af_bella",
@@ -265,12 +265,6 @@
       "effect": "speaker",
       "speed": 1.15,
       "text": "Slow Waltz"
-    },
-    "h8": {
-      "voice": "af_bella",
-      "effect": "speaker",
-      "speed": 1.15,
-      "text": "And the gray one"
     },
     "off": {
       "voice": "af_bella",
@@ -330,7 +324,7 @@
       "voice": "af_bella",
       "effect": "speaker",
       "speed": 1.18,
-      "text": "is last, and in no hurry."
+      "text": "is last."
     },
     "stretch": {
       "voice": "af_bella",
@@ -360,13 +354,13 @@
       "voice": "am_michael",
       "effect": "radio",
       "speed": 1.12,
-      "text": "I can't read the number. It's gray, folks, it's just gray, and it's coming on like it has all the time in the world."
+      "text": "Brass Verdict and Copper Whistle, neck and neck. And at the wire, it's Copper Whistle."
     },
     "radio_3": {
       "voice": "am_michael",
       "effect": "radio",
       "speed": 1.05,
-      "text": "We'll have the official result for you after this. Stay right where you are. You've stayed this long."
+      "text": "We'll have the official result from Gila Downs after this message."
     }
   }
 }

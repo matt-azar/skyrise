@@ -1,5 +1,5 @@
 extends CasinoVowsProp
-## A small writing desk with one drawer. There is a chip in it, for luck.
+## A small writing desk with one drawer. There is a chip in it.
 
 var is_open := false
 var taken := false
@@ -30,7 +30,7 @@ func _ready() -> void:
 		taken = true
 		Casino.pay(self, 5)
 		sound("hotel_chips", _drawer.position, -10.0)
-		Captions.say(self, "Five dollars, for luck. The drawer has been doing this for years.  +5", 4.0)
+		Captions.say(self, "You take the five-dollar chip.  +5", 4.0)
 		_show(), _drawer)
 	_show()
 

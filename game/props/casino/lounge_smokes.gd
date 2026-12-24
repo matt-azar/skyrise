@@ -3,9 +3,9 @@ extends Prop
 ## would not have smoke between him and the ceiling. One chip a pull.
 
 const BRANDS: Array[Array] = [
-	["Orbits", "#1b2340", "Peppermint. \"Twenty round trips.\""], ["Red Fins", "#b8352b", "Cinnamon, with a red tip."],
-	["Dry Lakes", "#d9a441", "Chalk, mostly. An acquired taste."], ["Lady Luck", "#2fa39b", "Rose water. Your aunt smoked these."],
-	["Marlowe 61", "#ecdcb6", "Vanilla, and one licorice for bad news."], ["Last Call", "#3a1730", "Dark chocolate. The pack is always half gone."]]
+	["Orbits", "#1b2340", "It tastes of peppermint."], ["Red Fins", "#b8352b", "It tastes of cinnamon."],
+	["Dry Lakes", "#d9a441", "It tastes of plain sugar."], ["Lady Luck", "#2fa39b", "It tastes of rose water."],
+	["Marlowe 61", "#ecdcb6", "It tastes of vanilla."], ["Last Call", "#3a1730", "It is dark chocolate."]]
 
 var pulls := 0
 
@@ -18,7 +18,7 @@ var _busy := false
 func _ready() -> void:
 	remember()
 	words("CIGARETTES", 0.12, Vector3(0, 1.62, 0.197), Color("7c1e26"), "sign")
-	words("CANDY, EVERY ONE", 0.045, Vector3(0, 1.5, 0.197), Color("7c1e26"), "sign_light")
+	words("CANDY", 0.045, Vector3(0, 1.5, 0.197), Color("7c1e26"), "sign_light")
 	for i: int in BRANDS.size():
 		var x := -0.325 + i * 0.13
 		pack(pivot(Vector3(x, 1.2, 0.2)), i, 1.4)
@@ -56,7 +56,7 @@ func pull(i: int) -> void:
 		Captions.say(self, "There is a pack in the tray.")
 		return
 	if Casino.chips(self) < 1:
-		Captions.say(self, "It wants a chip.")
+		Captions.say(self, "The machine takes one chip.")
 		return
 	Casino.pay(self, -1)
 	pulls += 1

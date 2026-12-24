@@ -8,7 +8,7 @@ const TRAY := Vector3(0, 1.0885, 0.12)
 const UNDER := Vector3(0, 1.0885, -0.26)
 const SUMS: Array[int] = [5, 25, 100]
 const MOST_MARKERS := 5
-const LINES := 6
+const LINES := 4
 
 @export var job := "cash"
 
@@ -99,7 +99,7 @@ func cash(sum: int) -> void:
 	book["dollars"] = _dollars() + sum
 	sound("hotel_chips", TRAY, -8.0)
 	await _slide(sum, true)
-	Captions.say(self, {5: "Five Comet dollars, in coin. They ring true, whatever that proves.", 25: "Twenty-five, in green. It smells of new ink.", 100: "One hundred. The engraver was clearly enjoying himself."}[sum], 4.0)
+	Captions.say(self, {5: "You receive five Comet dollars in coin.", 25: "You receive a note for 25 Comet dollars.", 100: "You receive a note for 100 Comet dollars."}[sum], 4.0)
 	_begin()
 
 
@@ -110,7 +110,7 @@ func buy_back() -> void:
 	Casino.book(self, "back")["dollars"] = 0
 	Casino.pay(self, sum)
 	sound("hotel_chips", TRAY, -6.0)
-	Captions.say(self, "%d in chips. Nobody asks why you changed your mind." % sum, 4.0)
+	Captions.say(self, "You receive %d in chips." % sum, 4.0)
 	if _in_tray > 0:
 		await _slide(_in_tray, false)
 	_begin()
@@ -119,7 +119,7 @@ func buy_back() -> void:
 func sign_for() -> void:
 	if _markers() >= MOST_MARKERS:
 		sound("casino_back_wrong", TRAY, -12.0)
-		Captions.say(self, "Five markers out. \"See me first,\" says the pad, in Toll's hand.", 5.0)
+		Captions.say(self, "You have five markers out, which is the limit.", 5.0)
 		return
 	(Casino.book(self, "purse") as Dictionary)["markers"] = _markers() + 1
 	Casino.pay(self, Casino.START)
@@ -127,7 +127,7 @@ func sign_for() -> void:
 	await _slide(-1, false)
 	sound("casino_back_stamp", UNDER, -4.0)
 	sound("hotel_chips", TRAY, -8.0)
-	Captions.say(self, "Two hundred chips. The house is in no hurry.", 4.0)
+	Captions.say(self, "You receive 200 chips.", 4.0)
 	_begin()
 
 
@@ -139,7 +139,7 @@ func pay_one() -> void:
 	sound("hotel_chips", TRAY, -8.0)
 	await _slide(-1, true)
 	sound("casino_back_stamp", TRAY, -4.0)
-	Captions.say(self, "Stamped PAID. He'll be almost sorry." if _markers() == 0 else "Stamped PAID. %d still out." % _markers(), 4.0)
+	Captions.say(self, "The marker is stamped PAID. You have none left." if _markers() == 0 else "The marker is stamped PAID. You have %d left." % _markers(), 4.0)
 	await get_tree().create_timer(0.8, false).timeout
 	_lay(0)
 	_begin()
@@ -219,7 +219,7 @@ func money(sum: int) -> Held:
 		held.verb = "Ring one"
 		held.on_use = func(_player: Player) -> void:
 			Sounds.play(held, "casino_back_coin", Vector3.ZERO, -4.0, randf_range(0.95, 1.05))
-			Captions.say(held, "A comet on one side. On the other, the same comet, going the other way.", 5.0)
+			Captions.say(held, "There is a comet on each side of the coin.", 5.0)
 	else:
 		var note := MeshInstance3D.new()
 		note.mesh = CasinoBackPaper.picture("money", 1, 4, 0 if sum == 25 else 1, Vector2(0.235, 0.1))
@@ -229,7 +229,7 @@ func money(sum: int) -> Held:
 		held.verb = "Hold it to the light"
 		held.on_use = func(_player: Player) -> void:
 			Sounds.play(held, "casino_back_paper", Vector3.ZERO, -12.0)
-			Captions.say(held, "There is a watermark: a chair, with nobody in it.", 5.0)
+			Captions.say(held, "The watermark is a comet.", 5.0)
 	held.pose = Transform3D(Basis(Vector3.RIGHT, 0.95), Vector3(0.12, -0.17, -0.42))
 	return held
 

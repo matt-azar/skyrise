@@ -241,25 +241,6 @@ func test_casino_slots_booth_cup_and_counter() -> void:
 	await wait_until(func() -> bool: return not ash.is_processing(), 8.0, "the ash stand to stop")
 
 
-func test_casino_slots_kept_seat_plays_along() -> void:
-	var rabbit := await enter("SlotsRabbit") as CasinoSlotsBank
-	if rabbit == null:
-		check(false, "rabbit has lost its script")
-		return
-	var mule := await enter("SlotsMule") as CasinoSlotsBank
-	var left := rabbit.left[7]
-	rabbit._show_chip(false)
-	await _sit(mule, 4) # On the far side of the mules, with a wall in front of them.
-	await press(&"fire")
-	await wait_until(func() -> bool: return not mule.turning, 5.0, "a pull")
-	await wait_until(func() -> bool: return rabbit.left[7] != left, 6.0, "the other player's pull")
-	mule.station_of(4).leave()
-	var had := Casino.chips(rabbit)
-	await _walk(rabbit, CasinoSlotsBank.place_of(7) * Vector3(0.3, 0, 1.4))
-	await use(rabbit._chip_handle, "the chip in the tray")
-	equal(Casino.chips(rabbit), had + 1, "chips after taking the one in the tray")
-
-
 func test_casino_slots_prize_car_turns_once_around() -> void:
 	var prize := await enter("SlotsPrize") as CasinoSlotsPrize
 	var car := await enter("SlotsCar") as GarageCar

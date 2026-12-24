@@ -5,17 +5,17 @@ extends CasinoVowsProp
 
 const TOP := 0.95
 const LONGEST := 22
-const LEFTS: Array[String] = ["A Hat", "The Elevator", "One Red Shoe", "A Good Lamp", "The Left Glove", "Dinah's Microphone", "Room Service", "Tuesday", "A Cactus", "The Night Shift"]
-const RIGHTS: Array[String] = ["Another Hat", "The Stairs", "One Blue Shoe", "The Light Switch", "The Right Glove", "The Quiet After", "Breakfast", "Wednesday", "A Balloon", "The Morning"]
+const LEFTS: Array[String] = ["Walter Hayes", "Eddie Romano", "Frank Doyle", "Ruth Keller", "Arthur Lane", "George Tanaka", "Helen Marsh", "Raymond Ortiz", "Stanley Burke", "Louis Bennett"]
+const RIGHTS: Array[String] = ["June Parker", "Rose Castillo", "Marie Costa", "Alice Monroe", "Betty Olson", "Norma Fields", "Clara Webb", "Dolores Vega", "Peggy Sloan", "Sam Whitaker"]
 const PACKAGES: Array[Array] = [
-	["THE QUICK ORBIT", "For parties with a cab waiting", "The Quick Orbit. A song, a promise and out the door."],
-	["THE ELEVEN MINUTES", "Our best seller.  Actual time: about two", "The Eleven Minutes. It takes about two. The other nine are for the photographs."],
-	["THE PERIHELION", "With words about a comet, and stars that fall", "The Perihelion. Everything, with stars."],
+	["THE QUICK ORBIT", "A short service with vows and rings", "You chose the Quick Orbit, a short service with vows and rings."],
+	["THE ELEVEN MINUTES", "The full service, with a candle", "You chose the Eleven Minutes, the full service with a candle."],
+	["THE PERIHELION", "The full service, a reading and falling stars", "You chose the Perihelion, the full service with a reading and falling stars."],
 ]
-const RINGS: Array[Array] = [["Two gold bands", "#ffcf6a r0.18 m1"], ["Two cigar bands", "#a33a2a r0.5"], ["Two brass washers", "#b08d4a r0.4 m0.9"], ["Two five-dollar chips, drilled", "#f3ead2 r0.4"]]
+const RINGS: Array[Array] = [["Two gold bands", "#ffcf6a r0.18 m1"], ["Two cigar bands", "#a33a2a r0.5"], ["Two brass rings", "#b08d4a r0.4 m0.9"], ["Two rings cut from chips", "#f3ead2 r0.4"]]
 const SONGS: Array[String] = ["BRIDAL CHORUS", "ODE TO JOY", "CANON IN D", "BEV'S OWN"]
-const PROMISES: Array[Array] = [["SHORT", "Kind, on time, and the last of the coffee."], ["LONG", "Stay when it's dull, laugh when it isn't funny, hold the elevator."], ["HONEST", "Nobody knows how this goes. Find out together."]]
-const BUDS: Array[String] = ["Paper. They were cut from old keno tickets.", "Silk. Dusted every night, by whoever dusts.", "Plastic. Guaranteed to outlast everyone."]
+const PROMISES: Array[Array] = [["SHORT", "To love one another and be faithful."], ["LONG", "To love in good years and hard ones, in sickness and in health."], ["HONEST", "To face the years together and tell each other the truth."]]
+const BUDS: Array[String] = ["You chose paper flowers.", "You chose silk flowers.", "You chose plastic flowers."]
 
 var _station: PropStation
 var _names: Array[String] = ["", ""]
@@ -70,7 +70,7 @@ func _build_machine() -> void:
 	box(Vector3(0.27, 0.23, 0.0015), Vector3(0, 0.115, 0), "#f4ecd6 r0.95", paper)
 	box(Vector3(0.25, 0.21, 0.001), Vector3(0, 0.115, 0.0006), "#e7a99a r0.95", paper)
 	box(Vector3(0.246, 0.206, 0.001), Vector3(0, 0.115, 0.0009), "#f4ecd6 r0.95", paper)
-	for row: Array in [["LICENSE TO WED", 0.019, 0.197, "sign", "c8452f"], ["", 0.0095, 0.176, "typed", "26241f"], ["", 0.0155, 0.147, "typed", "26241f"], ["and", 0.013, 0.122, "script", "c8452f"], ["", 0.0155, 0.097, "typed", "26241f"], ["Good until the comet comes back", 0.009, 0.066, "serif_italic", "26241f"], ["Rev. Bev Lark", 0.016, 0.04, "hand", "22305c"]]:
+	for row: Array in [["LICENSE TO WED", 0.019, 0.197, "sign", "c8452f"], ["", 0.0095, 0.176, "typed", "26241f"], ["", 0.0155, 0.147, "typed", "26241f"], ["and", 0.013, 0.122, "script", "c8452f"], ["", 0.0155, 0.097, "typed", "26241f"], ["Clark County, State of Nevada", 0.009, 0.066, "serif_italic", "26241f"], ["Rev. Bev Lark", 0.016, 0.04, "hand", "22305c"]]:
 		_lines.append(words(row[0], row[1], Vector3(0, row[2], 0.0018), Color(row[4] as String), row[3], paper))
 	_stamp = words("MARRIED", 0.034, Vector3(0.05, 0.06, 0.0022), Color(0.78, 0.16, 0.14, 0.8), "sign", paper)
 	_stamp.rotation.z = 0.28
@@ -140,7 +140,7 @@ func accept() -> void:
 	sound("hotel_stamp", _station.position, -4.0)
 	fact("casino_vows_license")
 	_station.leave()
-	Captions.say(self, "%s and %s. Press Bev's button at the altar when everyone's ready." % [about.left, about.right], 5.0)
+	Captions.say(self, "The license is made out to %s and %s. Press the pink button at the altar to begin." % [about.left, about.right], 5.0)
 	_show()
 
 
@@ -161,7 +161,7 @@ static func paper_of(license: Array) -> Held:
 	var sheet := MeshInstance3D.new()
 	sheet.mesh = Blocks.box_mesh(Vector3(0.24, 0.18, 0.001), "#f4ecd6 r0.95")
 	held.add_child(sheet)
-	for row: Array in [["LICENSE TO WED", 0.018, 0.066, "sign", "c8452f"], ["No. " + number_text(int(license[0])), 0.009, 0.046, "typed", "26241f"], [license[1], 0.0145, 0.02, "typed", "26241f"], ["and", 0.012, -0.002, "script", "c8452f"], [license[2], 0.0145, -0.024, "typed", "26241f"], ["Good until the comet comes back", 0.0085, -0.05, "serif_italic", "26241f"], ["Rev. Bev Lark", 0.014, -0.071, "hand", "22305c"]]:
+	for row: Array in [["LICENSE TO WED", 0.018, 0.066, "sign", "c8452f"], ["No. " + number_text(int(license[0])), 0.009, 0.046, "typed", "26241f"], [license[1], 0.0145, 0.02, "typed", "26241f"], ["and", 0.012, -0.002, "script", "c8452f"], [license[2], 0.0145, -0.024, "typed", "26241f"], ["Clark County, State of Nevada", 0.0085, -0.05, "serif_italic", "26241f"], ["Rev. Bev Lark", 0.014, -0.071, "hand", "22305c"]]:
 		var label := Label3D.new()
 		label.text = String(row[0])
 		label.font = Lettering.font(row[3])
@@ -196,7 +196,7 @@ func _build_board() -> void:
 		words(PACKAGES[i][0], 0.062, Vector3(-0.56, y, -0.475), Color("f4e8cc"), "sign").horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		words(PACKAGES[i][1], 0.029, Vector3(-0.56, y - 0.064, -0.475), Color("8fe0da"), "sign_light").horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		_choice("package", i, Vector3(-0.63, y - 0.02, -0.468), PACKAGES[i][0].capitalize(), Vector3(1.36, 0.2, 0.05), Vector3(0, y - 0.03, -0.47), PACKAGES[i][2])
-	words("ALL ON THE HOUSE.  THE HOUSE CRIES AT WEDDINGS.", 0.024, Vector3(0, 1.595, -0.475), Color("ffd68a"), "sign_light")
+	words("THERE IS NO CHARGE FOR ANY SERVICE.", 0.024, Vector3(0, 1.595, -0.475), Color("ffd68a"), "sign_light")
 
 
 func _build_choices() -> void:
@@ -210,7 +210,7 @@ func _build_choices() -> void:
 		for side: float in [-1.0, 1.0]:
 			var band := part(Shapes.lathe(PackedVector2Array([Vector2(0.0125, 0), Vector2(0.0155, 0), Vector2(0.0155, 0.006), Vector2(0.0125, 0.006), Vector2(0.0125, 0)]), Blocks.material(RINGS[i][1]), 20), middle + Vector3(side * 0.02, 0, 0), still)
 			band.rotation.x = 0.25
-		_choice("rings", i, middle + Vector3(0, 0.0, 0.068), RINGS[i][0], Vector3(0.115, 0.1, 0.2), middle + Vector3(0, 0.03, 0), "%s. Bev will bring them to the altar." % RINGS[i][0])
+		_choice("rings", i, middle + Vector3(0, 0.0, 0.068), RINGS[i][0], Vector3(0.115, 0.1, 0.2), middle + Vector3(0, 0.03, 0), "You chose %s." % String(RINGS[i][0]).to_lower())
 	# The music box: four buttons that tell the organ what to play.
 	rounded(Vector3(0.46, 0.2, 0.16), 0.03, Vector3(0.28, TOP + 0.1, 0.02), "#c8452f r0.35", still)
 	box(Vector3(0.4, 0.13, 0.004), Vector3(0.28, TOP + 0.092, 0.101), "#f3ead2 r0.5", still)

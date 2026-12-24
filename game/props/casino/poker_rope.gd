@@ -35,9 +35,7 @@ func _ready() -> void:
 	add_child(_wall)
 	_hook = handle("Unhook the rope", Vector3(width, 0.4, 0.16), Vector3(0, 0.78, 0), func(_player: Player) -> void:
 		_show(not open)
-		sound("casino_poker_hook", Vector3(half, 0.9, 0), -6.0)
-		if open:
-			Captions.say(self, "Nobody checks your name."))
+		sound("casino_poker_hook", Vector3(half, 0.9, 0), -6.0))
 	remember()
 	_show(false)
 

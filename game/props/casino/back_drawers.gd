@@ -8,12 +8,12 @@ const SIZE := Vector3(0.295, 0.252, 0.32)
 const PULL := 0.24
 const IVY := 17
 const INSIDE: Array[String] = [
-	"A wedding ring, and a receipt for dinner for one.", "Nothing. It has been dusted.", "Thirty matchbooks, all from here.", "A letter that begins \"Dear Gus, you were right about the odds.\"",
-	"One left cufflink.", "A deed to nine acres of desert. The map is blank.", "Somebody's good teeth.", "A harmonica in a sock.",
-	"A system for roulette, in pencil. The last page says \"or not.\"", "A child's drawing of the comet. It is better than the sign.", "A wristwatch, face down. House rules.", "A lucky penny. There are eleven of them.",
-	"A dog's collar: DICE.", "The deck Lou Pelt swore was unlucky. It is short a queen.", "Hob Pickett's good pliers. A note says he knows.", "A photograph of the showroom, waving.",
-	"A pressed ivy leaf, and a card: \"In: 35. Out: one. The rest is hers whenever she likes.\"", "A corkscrew and an apology.", "A telephone number with too many digits.", "A paper crown.",
-	"The Reverend's spare sermon. It takes four minutes.", "Dinah Vale's second-best eyelashes.", "Sand.", "Another key to drawer 24.",
+	"A wedding ring in a velvet box.", "The drawer is empty.", "Thirty matchbooks from the Desert Comet.", "A bundle of letters addressed to Gus Marlowe.",
+	"One gold cufflink.", "The deed to nine acres of desert in Nye County.", "A set of false teeth in a glass jar.", "A harmonica in a sock.",
+	"A roulette system, written in pencil.", "A child's drawing of the comet.", "A gold wristwatch.", "A roll of pennies.",
+	"A dog collar with a tag that says DICE.", "A deck of cards with the queen of hearts missing.", "A pair of pliers marked H. PICKETT.", "A photograph of the showroom with a full house.",
+	"A pressed ivy leaf and a deposit card: \"Ivy. 7,920 chips, held in the vault.\"", "A corkscrew.", "A telephone number on a slip of paper.", "A paper crown from a New Year's party.",
+	"A sermon, typed, signed Rev. Bev Lark.", "A pair of false eyelashes.", "A bank book with a balance of $40.", "A spare key to drawer 24.",
 ]
 
 var open_ := 0 # The one that is out, counted from 1.

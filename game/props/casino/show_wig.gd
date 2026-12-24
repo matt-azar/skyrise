@@ -21,5 +21,4 @@ func _ready() -> void:
 		sound("casino_show_powder", Vector3(0, 0.3, 0), -14.0, 0.8)
 		var tween := create_tween().set_trans(Tween.TRANS_BACK)
 		tween.tween_property(wig, "rotation:y", wig.rotation.y + 0.5, 0.2)
-		tween.tween_property(wig, "rotation:y", wig.rotation.y, 0.35)
-		Captions.say(self, ["Better.", "It had an opinion about that.", "Not a hair out of place. There never is."].pick_random(), 2.0))
+		tween.tween_property(wig, "rotation:y", wig.rotation.y, 0.35))

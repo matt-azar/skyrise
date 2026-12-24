@@ -64,5 +64,5 @@ static func _strike(player: Player, held: Held) -> void:
 		if int(held.data.left) == 0:
 			held.title = "Empty matchbook"
 			held.verb = ""
-			Captions.say(player, "Inside the cover: \"Close cover. Come back.\"")
+			Captions.say(player, "That was the last match.")
 			Hands.of(player).describe())

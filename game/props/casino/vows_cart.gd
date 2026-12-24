@@ -11,7 +11,6 @@ var _lid: Node3D
 var _veil: Node3D
 var _box: Interactable
 var _opened := false
-var _rings := 0
 
 
 func _ready() -> void:
@@ -52,10 +51,8 @@ func _ready() -> void:
 	_veil.hide()
 	for end: float in [-1.0, 1.0]:
 		handle("Push the cart", Vector3(0.12, 0.9, 0.6), Vector3(end * 0.56, 1.0, 0), func(player: Player) -> void: push(player))
-	handle("Ring for the bellhop", Vector3(0.2, 0.14, 0.2), Vector3(-0.17, 0.66, 0.05), func(_player: Player) -> void:
-		sound("desk_bell", Vector3(-0.17, 0.65, 0), -6.0)
-		_rings += 1
-		Captions.say(self, ["Nobody comes. The cart looks willing, though.", "Still nobody. You could always push it yourself."][mini(_rings, 2) - 1], 3.5))
+	handle("Ring the bell", Vector3(0.2, 0.14, 0.2), Vector3(-0.17, 0.66, 0.05), func(_player: Player) -> void:
+		sound("desk_bell", Vector3(-0.17, 0.65, 0), -6.0))
 	_box = handle("Open the hatbox", Vector3(0.36, 0.3, 0.36), Vector3(0.33, 0.42, 0), _use_box)
 	set_physics_process(false)
 
@@ -67,12 +64,11 @@ func pillbox(at: Node3D) -> void:
 
 
 func capture() -> Variant:
-	return [position.x - _home.x, _opened, _rings]
+	return [position.x - _home.x, _opened]
 
 
 func restore(state: Variant) -> void:
 	position.x = _home.x + clampf(float(state[0]), REACH.x, REACH.y)
-	_rings = int(state[2])
 	_open(bool(state[1]), true)
 	_box.prompt = "Close the hatbox" if _opened else "Open the hatbox"
 
@@ -109,7 +105,7 @@ func _physics_process(delta: float) -> void:
 func _use_box(player: Player) -> void:
 	if not _opened:
 		_open(true)
-		Captions.say(self, "A veil. Somebody got as far as the elevator." if not Hands.has(self, "casino_vows_veil") else "Tissue paper, folded around nothing.", 4.0)
+		Captions.say(self, "There is a hat with a veil in the box." if not Hands.has(self, "casino_vows_veil") else "The hatbox is empty.", 4.0)
 		_box.prompt = "Take the veil" if _veil.visible else "Close the hatbox"
 	elif _veil.visible:
 		_veil.hide()

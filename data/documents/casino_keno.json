@@ -133,11 +133,11 @@
      "line": true
     },
     {
-     "small": "The house keeps about a quarter. It is the honest price of sitting down.",
+     "small": "The house keeps about a quarter of all bets.",
      "center": true
     },
     {
-     "small": "The more you mark, the more you catch. On ten, one game in five catches four.",
+     "small": "The more numbers you mark, the more you will catch.",
      "center": true
     }
    ]
@@ -172,32 +172,12 @@
      "points": 30
     },
     {
-     "text": "The odds are made from form. Read the stable notes: a horse that squeaks will not run to them, and one that ate everything might run past them.",
+     "text": "The odds are based on past races. The stable notes say how each horse is today. A horse with a poor report will run slower than its odds.",
      "points": 30
     },
     {
-     "text": "One drop of oil a race. The cups are on the far side.",
+     "text": "You may oil one horse for each race. Oil cures a poor report. The cups are on the far side of the table.",
      "points": 30
-    },
-    {
-     "text": "Seven horses are entered. There are eight slots. We bought the table that way.",
-     "points": 30
-    }
-   ]
-  ]
- },
- "runner_note": {
-  "name": "a note to the runner",
-  "style": "note",
-  "size": [
-   0.13,
-   0.13
-  ],
-  "pages": [
-   [
-    {
-     "text": "Ivy's chair is the one by the aisle, second row. She plays one ticket, one number, and tips when it doesn't come. L.Q.",
-     "points": 56
     }
    ]
   ]

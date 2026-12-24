@@ -1,7 +1,7 @@
 class_name CasinoNeonOldSign
 extends Prop
 ## The first sign of the Desert Comet, from beside the highway. Four things are wrong with it:
-## a dead transformer, a missing O, a flasher set in the wrong order, and a wire cut under a
+## a dead transformer, a missing O, a flasher set in the wrong order, and a broken wire under a
 ## bird's nest. They can be mended in any order, and the big switch shows what is still wrong.
 
 const GROUP := &"casino_neon_signs"
@@ -98,18 +98,18 @@ func _in_order() -> bool:
 func _build_o() -> void:
 	_o_handle = handle("Look at the O", Vector3(0.7, 0.7, 0.14), O_AT, func(player: Player) -> void:
 		if not o_piece.is_empty():
-			Captions.say(self, "It fits as if it had never been away.", 3.0)
+			Captions.say(self, "The O is in place.", 3.0)
 			return
 		if Hands.has(self, "casino_neon_tube:letter_o"):
 			o_piece = CasinoNeonPiece.carried(self)
 			Hands.of(player).discard()
 			sound("casino_neon_hang", O_AT)
-			Captions.say(self, "Two clips, two wires. The O is home." if faults() > 0 else "The O is home. That's everything.", 4.0)
+			Captions.say(self, "The O is in place." if faults() > 0 else "The O is in place. The sign is ready to switch on.", 4.0)
 			_show()
 		elif Hands.has(self, "casino_neon_tube"):
-			Captions.say(self, "Handsome. But the hole is the shape of an O.", 3.5)
+			Captions.say(self, "This doesn't fit. The sign needs an O.", 3.5)
 		else:
-			Captions.say(self, "The clips are here, and the paint. The glass O is gone. There's a pattern for it in the workshop, or a spare on the rack.", 6.0))
+			Captions.say(self, "The glass O is missing. The workshop has a spare on the shelf and a pattern for a new one.", 6.0))
 
 
 # --- The service box: the transformer and the flasher
@@ -154,7 +154,7 @@ func _build_box() -> void:
 	_flasher.began.connect(func() -> void:
 		_mark.visible = true
 		_place_tabs()
-		Captions.say(self, "Six contacts, one drum. The lamps should come on from left to right.", 5.0))
+		Captions.say(self, "The six lamps should come on from left to right.", 5.0))
 	_flasher.finished.connect(func() -> void: _mark.visible = false)
 	_flasher.pressed.connect(_on_flasher)
 
@@ -167,20 +167,20 @@ func _transformer(parent: Node3D, paint: String) -> void:
 
 func _use_transformer(player: Player) -> void:
 	if has_transformer:
-		Captions.say(self, "Fifteen thousand volts, and very polite about it.", 3.5)
+		Captions.say(self, "The new transformer is in place.", 3.5)
 	elif _iron.visible:
 		_iron.visible = false
 		sound("casino_neon_heave", _iron.position)
-		Captions.say(self, "Burned out, sometime in a hot July. There are good ones on Hob's shelf.", 5.0)
+		Captions.say(self, "The transformer is burned out. There are good ones on the shelf in the workshop.", 5.0)
 		_label()
 	elif Hands.has(self, SPARE):
 		Hands.of(player).discard()
 		has_transformer = true
 		sound("casino_neon_heave", _iron.position, 0.0, 0.9)
-		Captions.say(self, "It drops onto its bolts and gives a small hum, like someone about to speak.", 4.5)
+		Captions.say(self, "The transformer is in place.", 4.5)
 		_show()
 	else:
-		Captions.say(self, "Four bolts and no transformer. Hob kept spares on the shelf in the workshop.", 4.5)
+		Captions.say(self, "The transformer is missing. There are good ones on the shelf in the workshop.", 4.5)
 
 
 func _on_flasher(event: InputEvent) -> void:
@@ -216,7 +216,7 @@ func run_drum() -> void:
 		if not is_inside_tree():
 			return
 	_drum.rotation.x = 0.0
-	Captions.say(self, "Left to right, and then the star. That's it." if _in_order() else "Not yet. Each tab's number says when its lamp comes on.", 4.0)
+	Captions.say(self, "The order is correct." if _in_order() else "The order is wrong. Each tab's number says when its lamp comes on.", 4.0)
 	await get_tree().create_timer(0.9, false).timeout
 	for i: int in 6:
 		_light_pilot(i, false)
@@ -275,14 +275,13 @@ func _build_nest() -> void:
 
 func _ladder_words() -> void:
 	if not nest_moved:
-		_ladder.say_hint("Space: lift the nest, gently")
-		Captions.say(self, "A nest, on the warmest part of the sign. Three eggs, and nobody home.", 4.0)
+		_ladder.say_hint("Space: move the nest")
+		Captions.say(self, "A nest with three eggs is sitting on the wire.", 4.0)
 	elif wire < 1.0:
 		_ladder.say_hint("Hold Space: twist the wires together")
 		set_process(true)
 	else:
 		_ladder.say_hint("Esc: climb down")
-		Captions.say(self, "From up here the yard looks like a town at night.", 4.0)
 
 
 func move_nest() -> void:
@@ -291,7 +290,7 @@ func move_nest() -> void:
 	var lift := create_tween()
 	lift.tween_property(_nest, "position", NEST_AT + Vector3(-0.3, 0.55, 0.45), 0.7).set_trans(Tween.TRANS_SINE)
 	lift.tween_property(_nest, "position", NEST_HOME, 0.9).set_trans(Tween.TRANS_SINE)
-	Captions.say(self, "Up onto the comet's tail, where nothing will move it. There's a cut wire underneath.", 5.0)
+	Captions.say(self, "You move the nest onto the comet's tail. The wire underneath is broken.", 5.0)
 	_ladder.say_hint("Hold Space: twist the wires together")
 	set_process(true)
 
@@ -307,7 +306,7 @@ func _process(delta: float) -> void:
 		_place_wire()
 		if wire >= 1.0:
 			sound("casino_neon_set", NEST_AT)
-			Captions.say(self, "Twisted, capped and taped. Somebody chewed through it, a long time ago.", 4.5)
+			Captions.say(self, "The wire is joined and taped.", 4.5)
 			_ladder.say_hint("Esc: climb down")
 			set_process(false)
 
@@ -338,7 +337,6 @@ func throw() -> void:
 		on = false
 		_run += 1
 		_show()
-		Captions.say(self, "The yard goes quiet. It will come on again whenever you like.", 3.5)
 		return
 	if faults() == 0:
 		on = true
@@ -353,14 +351,14 @@ func _try() -> void:
 	var mine := _run
 	_switch.rotation.x = 0.0
 	if not has_transformer:
-		Captions.say(self, "Not even a hum. The power stops at the service box." if not _iron.visible else "Not even a hum. Something in the service box is dead.", 5.0)
+		Captions.say(self, "There is no power. The transformer in the service box is missing." if not _iron.visible else "There is no power. The transformer in the service box is burned out.", 5.0)
 		await get_tree().create_timer(0.9, false).timeout
 	else:
-		var word := "The letters are fine. Nothing gets past them to the star. Have a look up the ladder."
+		var word := "The letters light, but the star does not. Check the wire at the top of the ladder."
 		if o_piece.is_empty():
-			word = "It jumps at the gap where the O should be, and gives up."
+			word = "The O is missing."
 		elif not _in_order():
-			word = "It spells something, but not that. The flasher in the service box is out of order."
+			word = "The letters light in the wrong order. Set the flasher in the service box."
 		Captions.say(self, word, 6.0)
 		var lit := 0
 		for moment: int in 5:
@@ -413,7 +411,7 @@ func light_up() -> void:
 		return
 	sound("casino_neon_comet", Vector3(0, 3.8, 0.2), 3.0)
 	_start_tail()
-	Captions.say(self, "You could see it from forty miles out. People said it looked like something coming home.", 6.5)
+	Captions.say(self, "The first sign is lit.", 6.5)
 	Casino.win(self, "neon")
 
 

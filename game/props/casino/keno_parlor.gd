@@ -250,7 +250,7 @@ func _settle() -> void:
 func _take_ticket(player: Player) -> void:
 	var hands := Hands.of(player)
 	if hands.item == null or hands.item.id != &"casino_keno_ticket":
-		Captions.say(self, "Write a ticket first: at the slope on either side, or in one of the chairs.", 4.0)
+		Captions.say(self, "Write a ticket first, at a desk by the counter or in one of the chairs.", 4.0)
 		return
 	Casino.stake(self)
 	if hand_in(hands.item.data):
@@ -260,7 +260,7 @@ func _take_ticket(player: Player) -> void:
 func _read_history() -> void:
 	sound("page", Vector3(-0.5, 1.05, 2.2), -10.0)
 	if history.is_empty():
-		Captions.say(self, "The clipboard is ruled and dated. Nothing has been written on it today.", 4.0)
+		Captions.say(self, "No games have been played yet.", 4.0)
 		return
 	var counts: Dictionary[int, int] = {}
 	for past: Array in history:
@@ -269,7 +269,7 @@ func _read_history() -> void:
 	var hot: Array[int] = []
 	hot.assign(counts.keys())
 	hot.sort_custom(func(a: int, b: int) -> bool: return counts[a] > counts[b])
-	Captions.say(self, "Game %d: %s.\nSeen most in the last %d: %s. The balls don't know that." % [game, ", ".join(history[0].map(func(number: int) -> String: return str(number))), history.size(), ", ".join(hot.slice(0, 5).map(func(number: int) -> String: return str(number)))], 9.0)
+	Captions.say(self, "Game %d: %s.\nDrawn most often in the last %d games: %s." % [game, ", ".join(history[0].map(func(number: int) -> String: return str(number))), history.size(), ", ".join(hot.slice(0, 5).map(func(number: int) -> String: return str(number)))], 9.0)
 
 
 ## Everything the board tells.

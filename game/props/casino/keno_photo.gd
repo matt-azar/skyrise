@@ -38,7 +38,7 @@ func _draw() -> void:
 		var horse := lanes - 1 - lane
 		var y := 116.0 + lane * (330.0 / lanes)
 		if horse >= behind.size():
-			_horse(Vector2(LINE - guest * 150.0, y), Color("d2cfc6"), 0)
+			_horse(Vector2(LINE - guest * 150.0, y), Color("a9a69d"), 0)
 		elif behind[horse] < 5.0:
 			_horse(Vector2(LINE - behind[horse] * 150.0, y), Color("3a3833").lerp(Color("55524b"), float(horse % 3) / 2.0), horse + 1)
 	var first := behind.find(0.0)

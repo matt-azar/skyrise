@@ -89,7 +89,7 @@ func back(new_side: String, with: Array[int] = []) -> void:
 		shoe = HotelPlayingCard.shuffled(8)
 		shoe.resize(416 - 1 - HotelPlayingCard.rank_of(shoe[-1])) # The first card says how many to burn.
 		sound("hotel_shuffle", SHOE, -10.0)
-		Captions.say(self, "Eight decks, shuffled. The shoe is new.", 2.5)
+		Captions.say(self, "The shoe is reshuffled. It holds eight decks.", 2.5)
 		await pause(1.6)
 	if not with.is_empty():
 		shoe = with.duplicate()
@@ -266,7 +266,7 @@ func _felt_words() -> void:
 	var gold := Color(0.86, 0.68, 0.36, 0.95)
 	for line: Array in [["PLAYER", 0.06, Vector3(-0.3, 0, -0.13), "deco"], ["BANKER", 0.06, Vector3(0.3, 0, -0.13), "deco"],
 			["PLAYER", 0.026, Vector3(-0.3, 0, 0.3), "deco"], ["TIE  8 TO 1", 0.026, Vector3(0, 0, 0.3), "deco"], ["BANKER", 0.026, Vector3(0.3, 0, 0.3), "deco"],
-			["The banker pays a twentieth", 0.03, Vector3(0, 0, 0.44), "script"]]:
+			["Banker pays 5% commission", 0.03, Vector3(0, 0, 0.44), "script"]]:
 		words(line[0], line[1], line[2] + Vector3.UP * (TOP + 0.002), gold, line[3]).rotation.x = -PI / 2.0
 	for each: String in ["player", "banker"]:
 		var label := words("", 0.1, Vector3(-0.3 if each == "player" else 0.3, TOP + 0.002, -0.22), Color("ffe2a4"), "sign")

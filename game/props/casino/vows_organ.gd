@@ -60,7 +60,7 @@ func _ready() -> void:
 	add_child(keys)
 	keys.struck.connect(func(note: int, force: float) -> void:
 		if voice.drawn.is_empty():
-			Captions.say(self, "All the tabs are up. It breathes, but it doesn't speak.", 3.0)
+			Captions.say(self, "All the tabs are up. Press one down to hear the organ.", 3.0)
 			return
 		voice.wind = 1.0
 		voice.strike(note, force))

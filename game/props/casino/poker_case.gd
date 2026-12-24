@@ -35,7 +35,7 @@ func _ready() -> void:
 	box(Vector3(0.364, 0.01, 0.01), Vector3(0, 0.3, 0.337), "pent_brass", _lid)
 	_glow = ball(0.01, Vector3(0.13, 1.012, 0.12), "#ff4a38 g2")
 	_plate = words("", 0.028, Vector3(0, 0.86, 0.206), Color("2a1c10"), "deco")
-	words("EMPTY EVERY CHAIR AT THE FEATURE TABLE", 0.0135, Vector3(0, 0.815, 0.206), Color("2a1c10"), "bold")
+	words("CHAMPION OF THE FEATURE TABLE", 0.0135, Vector3(0, 0.815, 0.206), Color("2a1c10"), "bold")
 	_use = handle("Look at the bracelet", Vector3(0.4, 0.36, 0.4), Vector3(0, 1.16, 0), func(_player: Player) -> void: use_it())
 	remember()
 	_show(false)
@@ -64,18 +64,18 @@ func count_again() -> void:
 
 func use_it() -> void:
 	if not is_open:
-		Captions.say(self, "Champion of the card room, 1962. The last name on the plate is Ivy's.", 4.5)
+		Captions.say(self, "The champion's bracelet. Win every chip at the feature table to open the case.", 4.5)
 		return
 	worn = not worn
 	sound("hotel_clink", Vector3(0, 1.1, 0), -8.0)
 	_show(false)
-	Captions.say(self, "It fits. It has been waiting for a wrist." if worn else "Back on its cushion. Your name stays on the plate.", 4.0)
+	Captions.say(self, "You put on the bracelet." if worn else "You put the bracelet back.", 4.0)
 	if worn:
 		fact("casino_bracelet")
 
 
 func _show(slowly: bool) -> void:
-	_plate.text = "IVY  1962    YOU" if is_open else "IVY  1962"
+	_plate.text = "R. HOLLIS  1962    YOU" if is_open else "R. HOLLIS  1962"
 	_bracelet.visible = not worn
 	_use.prompt = "Look at the bracelet" if not is_open else "Take it off" if worn else "Put on the bracelet"
 	_glow.visible = not is_open

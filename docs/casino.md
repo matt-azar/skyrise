@@ -13,11 +13,11 @@ Atomic-age Las Vegas, looked after ever since. Walnut and brass, splayed legs, s
 
 ## Story (never required, never explained)
 
-- The Desert Comet opened on Sunday, April 1, 1962, the night the comet was closest to the sun, and was to stay open until it came back. Nobody ever closed it.
-- The owner was Gus Marlowe, who read astronomy and distrusted luck. Lena Quill was pit boss. Dinah Vale sang the midnight show. Ferris Toll kept the cage. Hob Pickett bent the neon. The Reverend Bev Lark married people in eleven minutes.
-- No table needs a dealer. Marlowe had the whole house automated: the Quill System, with Lena's voice on tape calling every game from a small brass grille. She recorded far more lines than the games need. Cards slide, dice come back and wheels turn by themselves.
-- Ivy is the one player who beat the house. She did it once, at every table, in one night, and left all her chips but one. Her name is in the ledgers, and the house has kept her seat.
-- Each area has one quiet oddity at most. It is a warm place that is a little too patient, not a sinister one.
+- The Desert Comet opened on Sunday, April 1, 1962, when a comet was closest to the sun.
+- The owner was Gus Marlowe. Lena Quill was pit boss. Dinah Vale sang the midnight show. Ferris Toll kept the cage. Hob Pickett made the neon. The Reverend Bev Lark ran the chapel.
+- Tables run without dealers: the Quill System, with Lena's voice on tape from a small brass grille. This is normal here and nobody remarks on it.
+- Ivy won at every table in one night. She appears only as a name in the pit's and the cage's ledgers and in the vault's clue. Don't add her elsewhere.
+- **Writing** is direct and minimalist, in full sentences: no quips, no closing jokes, no fragments for effect. **Oddities** are at most one small physical thing in each area, with no text, sound or light pointing to it.
 
 ## Chips and stars
 

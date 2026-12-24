@@ -2,10 +2,6 @@ class_name CasinoShowHat
 extends Prop
 ## A headdress on its stand in the dressing room, to try on. The mirrors show it.
 
-const FEEL: Array[String] = [
-	"It takes a certain walk.", "It looks back at everyone.", "Mind the doorway.",
-	"It leans the way the comet does.", "Heavy. Worth it."]
-
 @export var which := 0
 
 var _hat: MeshInstance3D
@@ -35,6 +31,5 @@ func _swap(_player: Player) -> void:
 		CasinoShowLook.wear(self, -1)
 	elif _hat.visible:
 		CasinoShowLook.wear(self, which)
-		Captions.say(self, FEEL[which], 3.0)
 	else:
-		Captions.say(self, "%s is out on a form." % CasinoShowLook.HATS[which][0], 2.5)
+		Captions.say(self, "%s is on a form." % CasinoShowLook.HATS[which][0], 2.5)

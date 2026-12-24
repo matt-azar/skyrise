@@ -1,9 +1,8 @@
 [gd_scene format=4]
-; built from 478c7e47715fadb68d16b22c0437e670 as d8cf918e06b0f3ef9218a9136bd2b960
+; built from 35bfec8561817adddec76a3a82fca821 as 71b6a804465e8bd8cd9b3e5ea598f981
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
-[ext_resource type="Script" path="res://game/props/casino/neon_chair.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_35382583ca"]
 resource_name = "#2fa39b r0.45"
@@ -56,7 +55,6 @@ _surfaces = [{
 size = Vector3(0.56, 0.42, 0.5)
 
 [node name="CasinoNeonChair" type="StaticBody3D" unique_id=242530184]
-script = ExtResource("ext_3")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

@@ -1,5 +1,5 @@
 extends Prop
-## The coffee urn. It holds sixty cups and has never been seen to be filled.
+## The coffee urn. It never runs out.
 
 var cups := 0
 

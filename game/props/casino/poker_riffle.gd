@@ -109,11 +109,11 @@ func _done() -> void:
 		passed = true
 		call_out("pass", true)
 	elif share >= 85:
-		Captions.say(self, "%d percent. Like water." % share, 3.0)
+		Captions.say(self, "%d percent. That is an even riffle." % share, 3.0)
 	elif share >= 55:
-		Captions.say(self, "%d percent. A few clumps. Again, and slower." % share, 3.0)
+		Captions.say(self, "%d percent. Some cards fell in clumps. Go more slowly." % share, 3.0)
 	else:
-		Captions.say(self, "%d percent. That pack is still in two halves." % share, 3.0)
+		Captions.say(self, "%d percent. The two halves are not mixed. Take turns with your thumbs." % share, 3.0)
 	_write()
 	if _station.in_use():
 		_station.say_hint("[Space]  Cut the pack and go again")

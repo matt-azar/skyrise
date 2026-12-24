@@ -1,16 +1,16 @@
 class_name CasinoPoolMixer
 extends Prop
 ## Where the Porthole's drinks are made. Take a mug, pour three things, blend them and carry the
-## drink off. The menu on the bar has four recipes. Anything else gets a name of its own.
+## drink off. The menu on the bar has four recipes. Anything else is a Shipwreck or a House Punch.
 ## Whoever makes the drinks stands at +Z.
 
 const MUGS: Array[String] = ["coconut", "idol", "shell"]
 const BOTTLES: Array[Array] = [["White rum", "#d8e6e0"], ["Dark rum", "#5a2c14"], ["Pineapple", "#e6c04a"], ["Coconut cream", "#f4efe2"], ["Lime", "#8fbf4a"], ["Blue curaçao", "#2a7fd0"]]
 const RECIPES: Dictionary[String, Dictionary] = {
-	"Tail Wind": {"mug": "coconut", "parts": ["White rum", "Pineapple", "Coconut cream"], "line": "Sweet, cold and gone. It goes where you're going, faster."},
-	"Drowned Comet": {"mug": "shell", "parts": ["White rum", "Lime", "Blue curaçao"], "line": "Blue all the way down. There is a light at the bottom."},
-	"Marlowe's Regret": {"mug": "idol", "parts": ["Dark rum", "Lime", "Pineapple"], "line": "Strong, then sour, then you'd do it again."},
-	"The Usual": {"mug": "coconut", "parts": ["Pineapple", "Coconut cream", "Lime"], "line": "No rum in it. Ivy liked to keep count."},
+	"Tail Wind": {"mug": "coconut", "parts": ["White rum", "Pineapple", "Coconut cream"], "line": "Sweet and cold, with pineapple."},
+	"Drowned Comet": {"mug": "shell", "parts": ["White rum", "Lime", "Blue curaçao"], "line": "Sour, with orange from the curaçao."},
+	"Marlowe's Regret": {"mug": "idol", "parts": ["Dark rum", "Lime", "Pineapple"], "line": "Strong and sour."},
+	"The Usual": {"mug": "coconut", "parts": ["Pineapple", "Coconut cream", "Lime"], "line": "Coconut and lime. There is no rum in it."},
 }
 const FULL := 3
 
@@ -89,14 +89,14 @@ func choose(kind: String) -> void:
 	_build_mug(kind, _glass)
 	sound("casino_pool_mug", _glass.position, -10.0)
 	Blocks.light_from_probes(_glass)
-	Captions.say(self, "Now three pours, in any order.", 2.5)
+	Captions.say(self, "Pour three ingredients, in any order.", 2.5)
 
 
 func pour(i: int) -> void:
 	if _pouring:
 		return
 	if mug.is_empty():
-		Captions.say(self, "A mug first, or it's just a wet bar.", 2.5)
+		Captions.say(self, "Choose a mug first.", 2.5)
 		return
 	if blended or parts.size() >= FULL:
 		Captions.say(self, "It's full. " + ("Take it." if blended else "Blend it."), 2.5)
@@ -116,7 +116,7 @@ func pour(i: int) -> void:
 	tween.tween_callback(func() -> void:
 		_pouring = false
 		if parts.size() == FULL:
-			Captions.say(self, "Three in. Now the blender.", 2.5))
+			Captions.say(self, "The mug is full. Blend it.", 2.5))
 
 
 func color() -> Color:
@@ -140,7 +140,7 @@ func blend() -> void:
 	if _pouring or blended:
 		return
 	if parts.is_empty():
-		Captions.say(self, "It blends air very well.", 2.5)
+		Captions.say(self, "The blender is empty.", 2.5)
 		sound("casino_pool_blender", _blender.position, -10.0, 1.3)
 		return
 	_pouring = true
@@ -171,7 +171,7 @@ func title() -> String:
 		wanted.sort()
 		if RECIPES[id].mug == mug and sorted_parts == wanted:
 			return id
-	return "Shipwreck" if parts.count("White rum") + parts.count("Dark rum") >= 2 else "House Mistake"
+	return "Shipwreck" if parts.count("White rum") + parts.count("Dark rum") >= 2 else "House Punch"
 
 
 func _garnish(parent: Node3D) -> void:
@@ -187,7 +187,7 @@ func _on_take(player: Player) -> void:
 	if not blended:
 		return
 	var called := title()
-	var line := String(RECIPES[called].line) if RECIPES.has(called) else "Somebody will ask for the recipe. Say no."
+	var line := String(RECIPES[called].line) if RECIPES.has(called) else "It isn't on the menu."
 	var held := Held.new(StringName("casino_pool_drink:" + called), called, Vector3(0.14, 0.16, 0.14))
 	held.verb = "Sip"
 	held.data = {"sips": 4}
@@ -205,14 +205,14 @@ func _on_take(player: Player) -> void:
 			held.verb = ""
 			held.on_use = Callable()
 			held.title = "Empty mug"
-			Captions.say(by, "Gone, but for the umbrella.", 2.5)
+			Captions.say(by, "The mug is empty.", 2.5)
 			Hands.of(by).describe()
 	Hands.of(player).take(held)
 	if RECIPES.has(called) and not made.has(called):
 		made.append(called)
 		if made.size() == RECIPES.size():
 			Casino.pay(self, 50)
-			Captions.say(self, "Four out of four on the menu. The till opens by itself.  +50", 5.0)
+			Captions.say(self, "You have made all four drinks on the menu.  +50", 5.0)
 	_empty()
 
 

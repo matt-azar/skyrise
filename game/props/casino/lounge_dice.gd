@@ -117,7 +117,7 @@ func _landed() -> void:
 	if throws == 1 and false in kept:
 		_show()
 		_hint()
-		Captions.say(self, "%s. Keep what you like." % HANDS[rank(faces)][0], 3.0)
+		Captions.say(self, "%s. Choose the dice to keep." % HANDS[rank(faces)][0], 3.0)
 		return
 	throws = 0
 	played += 1

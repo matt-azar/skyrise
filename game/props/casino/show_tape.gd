@@ -49,12 +49,12 @@ func play() -> void:
 	var stage := CasinoShowStage.of(self)
 	sound("office80_tape_key", Vector3(0, 1.0, 0.25), -8.0)
 	if stage.is_on():
-		Captions.say(self, "The show is on. Nobody stops the band.")
+		Captions.say(self, "The tape can't be stopped during the show.")
 	elif stage.is_playing():
 		stage.stop_music()
 	elif chosen == 3:
 		stage.begin(false)
-		Captions.say(self, "Curtain in eight seconds. Any seat you like.")
+		Captions.say(self, "The show begins in a few seconds.")
 	else:
 		stage.play_number(chosen)
 	set_process(true)
@@ -69,7 +69,7 @@ func wind() -> void:
 	chosen = (chosen + 1) % (4 if Casino.has_star(self, "show") else 3)
 	sound("office80_tape_load", Vector3(0, 1.3, 0.25), -10.0)
 	if chosen == 0 and not Casino.has_star(self, "show"):
-		Captions.say(self, "The last reel says WHOLE SHOW. It wants to see it done once by hand first.")
+		Captions.say(self, "The reel for the whole show can be played after you have run the show from the desk.")
 	_show()
 
 

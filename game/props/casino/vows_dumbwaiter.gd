@@ -5,10 +5,10 @@ extends CasinoVowsProp
 const RIDE_SECONDS := 6.0
 const FLOOR := Vector3(0, 0.78, 0.02)
 const DISHES: Dictionary[String, Array] = {
-	"sandwich": ["Club sandwich", ["Four corners. You start with the best one.", "Toast, turkey, and a toothpick with a flag.", "Nothing left but the toothpick."]],
-	"shrimp": ["Shrimp cocktail", ["Cold, sharp, and a long way from any sea.", "The sauce does most of the talking.", "Forty-nine cents, and worth fifty."]],
-	"alaska": ["Baked Alaska", ["Hot outside, cold inside. It's a trick, and it works.", "Meringue, then winter.", "Gone. It didn't melt once."]],
-	"surprise": ["Pineapple", ["A whole pineapple. It has been cut so you can get at it.", "Sweeter than you were ready for.", "All that remains is the hat."]],
+	"sandwich": ["Club sandwich", "It has turkey, bacon and tomato."],
+	"shrimp": ["Shrimp cocktail", "The shrimp are cold and the sauce is hot."],
+	"alaska": ["Baked Alaska", "The meringue is warm and the ice cream is cold."],
+	"surprise": ["Pineapple", "The pineapple is ripe and already cut."],
 }
 
 var dish := "" ## What is coming, or waiting inside.
@@ -86,9 +86,9 @@ func open(now: bool) -> void:
 	sound("hotel_hatch", _hatch.position, -8.0, 1.0 if now else 0.85)
 	_show(false)
 	if now and dish.is_empty():
-		Captions.say(self, "A tray and a cold draft from the kitchen. The telephone gets better results.", 4.0)
+		Captions.say(self, "The dumbwaiter is empty. Order by telephone.", 4.0)
 	elif now and not is_here:
-		Captions.say(self, "The rope is moving. Give it a moment.", 2.5)
+		Captions.say(self, "Your order is on its way up.", 2.5)
 
 
 func take(player: Player) -> void:
@@ -104,7 +104,8 @@ func take(player: Player) -> void:
 		var bite := int(held.data.bites)
 		held.data.bites = bite + 1
 		Sounds.play(held, "bite", Vector3.ZERO, -8.0)
-		Captions.say(by, DISHES[what][1][mini(bite, 2)], 3.5)
+		if bite == 0:
+			Captions.say(by, DISHES[what][1], 3.5)
 		for node: Node in held.get_children():
 			if String(node.name).begins_with("Bite%d" % bite):
 				(node as Node3D).hide()

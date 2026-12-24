@@ -405,7 +405,7 @@ func press(id: String) -> void:
 			_begin_clock()
 		"tin":
 			if tin.volume() < 0.05 or not tin.ice:
-				Captions.say(self, "Nothing to shake yet." if tin.volume() < 0.05 else "Ice first. The ice does the work.")
+				Captions.say(self, "The shaker is empty." if tin.volume() < 0.05 else "Add ice before shaking.")
 				return
 			_busy = item
 			_hits = 0
@@ -413,7 +413,7 @@ func press(id: String) -> void:
 			_shake(true)
 		"spoon":
 			if tin.volume() < 0.05 or not tin.ice:
-				Captions.say(self, "Nothing to stir yet." if tin.volume() < 0.05 else "Ice first. The ice does the work.")
+				Captions.say(self, "The shaker is empty." if tin.volume() < 0.05 else "Add ice before stirring.")
 				return
 			_busy = item
 			_stirred = 0.0
@@ -449,7 +449,7 @@ func _begin_clock() -> void:
 
 func _choose(id: String) -> void:
 	if drink.volume() > 0.05:
-		Captions.say(self, "There is a drink in that one. Serve it, or start over.")
+		Captions.say(self, "That glass already has a drink in it. Serve it or start over.")
 		return
 	if _glass != null:
 		_glass.queue_free()
@@ -538,7 +538,7 @@ func _shake(by_hand: bool) -> void:
 		tin.method = "shaken"
 		if _is_steady():
 			show += 1
-			Captions.say(self, "In time. Somebody at the back taps along.", 3.0)
+			Captions.say(self, "You kept an even rhythm.", 3.0)
 
 
 ## True if the shakes came by hand and evenly.
@@ -581,14 +581,13 @@ func serve() -> void:
 		var old: Dictionary = best.get(id, {})
 		best[id] = {"comets": maxi(comets, int(old.get("comets", 0))), "counts": mini(counts, int(old.get("counts", 999)))}
 		Casino.pay(self, comets)
-	Casino.book(self, "lounge")["drink"] = {"name": said.name, "what": made.pack()}
 	_refresh()
 	if player != null:
 		_station.leave()
 		CasinoLoungeGlass.hand_over(player, made, said.name, said.line)
 	sound("bowling_bar_clink", Vector3(0, TOP, -0.2), -4.0)
 	var stars := "★".repeat(comets)
-	Captions.say(self, "%s  %s\n%s  %d counts%s" % [said.name, stars, said.line, counts, ", and a show." if show_words(comets, showy) else "."], 6.0)
+	Captions.say(self, "%s  %s\n%s  %d counts%s" % [said.name, stars, said.line, counts, ", with a trick." if show_words(comets, showy) else "."], 6.0)
 	if made.is_a_perihelion():
 		sound("casino_star", Vector3(0, 1.4, 0), 0.0)
 		Casino.win(self, "cocktail", comets)
@@ -623,7 +622,7 @@ func _show_card() -> void:
 				found += 1
 				lines.append(["1½ gin, 1 apricot brandy", "¾ lemon, ¼ grenadine. Shake", "Coupe. A peel, over a flame"][i])
 		if found < 3:
-			lines.append("The coaster it was written on went three ways." if found == 0 else "%d of 3 pieces read." % found)
+			lines.append("The recipe is on a coaster torn in three pieces." if found == 0 else "%d of 3 pieces read." % found)
 	else:
 		lines.append(CasinoLoungeDrink.written(recipe.parts))
 		lines.append("%s. %s%s, %s." % ["Shake" if recipe.method == "shaken" else "Stir", CasinoLoungeDrink.data().glasses[recipe.glass].name, ", ice" if recipe.ice else "", String(CasinoLoungeDrink.data().garnishes[recipe.garnish]).to_lower()])
@@ -660,7 +659,7 @@ func _process(delta: float) -> void:
 			_shake(false)
 		elif not held and _since > 0.75:
 			if _hits < HITS:
-				Captions.say(self, "A few more. It isn't cold yet.")
+				Captions.say(self, "It is not cold yet. Keep shaking.")
 			_put_back()
 	elif _busy.kind == "spoon":
 		if held:
@@ -673,10 +672,10 @@ func _process(delta: float) -> void:
 			if _stirred >= 1.8 and tin.method != "stirred":
 				tin.method = "stirred"
 				sound("hotel_clink", Vector3(0, TOP, -0.2), -14.0, 1.5)
-				Captions.say(self, "Cold enough to frost the tin.", 2.5)
+				Captions.say(self, "The drink is cold.", 2.5)
 		else:
 			if _stirred < 1.8:
-				Captions.say(self, "A little longer. It isn't cold yet.")
+				Captions.say(self, "It is not cold yet. Keep stirring.")
 			_put_back()
 
 
@@ -692,7 +691,7 @@ func _fly(delta: float) -> void:
 		_air = -1.0
 		_tag.modulate = Color("fff0cc")
 		sound("casino_lounge_catch", Vector3(0, 1.0, -0.2), -10.0, 0.75)
-		Captions.say(self, "It lands on its feet. Bottles here always do.", 3.0)
+		Captions.say(self, "You missed the bottle. It did not break.", 3.0)
 		_put_back()
 
 

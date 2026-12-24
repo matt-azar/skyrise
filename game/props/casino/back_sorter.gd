@@ -103,7 +103,7 @@ func _process(delta: float) -> void:
 			_put(i, _path(i, minf(u, 1.0)))
 	if _clock > COUNT * EVERY + TRIP + 0.2:
 		_motor.stop()
-		Captions.say(self, "Ninety-six chips in %d seconds. Lena could do it in five." % roundi(COUNT * EVERY), 4.0)
+		Captions.say(self, "96 chips sorted in %d seconds." % roundi(COUNT * EVERY), 4.0)
 		_done(true)
 
 

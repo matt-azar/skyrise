@@ -6,12 +6,12 @@ extends Prop
 const FLAVORS: Array[Array] = [
 	["Cherry", "#d02f3a"], ["Lemon", "#f2cf3a"], ["Mint", "#6fd0a0"], ["Grape", "#7a3a8a"], ["Orange", "#ec7f28"], ["Blue", "#2f7fc4"], ["Licorice", "#1c171c"]]
 const TRINKETS: Array[Array] = [
-	["Comet ring", "Look at it", "Adjustable. It fits the moon, or a finger."],
-	["Tin sheriff's star", "Polish", "DEPUTY, it says. Of what, it doesn't say."],
-	["Pocket mule", "Push", "He won't budge."],
+	["Comet ring", "Look at it", "A brass ring with a comet on it. The size is adjustable."],
+	["Tin sheriff's star", "Polish", "The star says DEPUTY."],
+	["Pocket mule", "Push", "The mule does not move."],
 	["Pair of small dice", "Roll", ""],
-	["Bubble pipe", "Blow", "One perfect bubble. It outlasts most jackpots."],
-	["Tin whistle", "Blow", "Somewhere on this floor, a machine sits up."]]
+	["Bubble pipe", "Blow", "You blow a bubble."],
+	["Tin whistle", "Blow", "The whistle is loud."]]
 
 @export var sells := "gum"
 
@@ -87,7 +87,7 @@ func _buy(player: Player) -> void:
 	if _busy:
 		return
 	if _waiting != null:
-		Captions.say(self, "There's something in the tray already.")
+		Captions.say(self, "Take the last one out of the tray first.")
 		return
 	if Casino.chips(self) < 1:
 		Casino.stake(self)
@@ -126,7 +126,7 @@ func _gumball() -> Held:
 	part(Shapes.sphere(Vector3.ONE * 0.036, Blocks.material("%s r0.2" % flavor[1]), 14), Vector3(0, 0.018, 0), gum)
 	gum.on_use = func(player: Player) -> void:
 		Sounds.play(player, "bite", Vector3(0, 1.5, 0), -8.0)
-		Captions.say(player, "Blue is not a flavor, but here it is." if flavor[0] == "Blue" else "%s, for about a minute." % flavor[0])
+		Captions.say(player, "You chew the gumball. It is sweet." if flavor[0] == "Blue" else "You chew the gumball. It tastes of %s." % String(flavor[0]).to_lower())
 		Hands.of(player).discard()
 	return gum
 
@@ -141,7 +141,7 @@ func _next_trinket() -> int:
 	var pick: int = rest.pick_random()
 	got.append(pick)
 	var left := rest.size() - 1
-	Captions.say(self, "%s. %s" % [TRINKETS[pick][0], "That's all six. The machine looks lighter." if left == 0 else "%d of 6." % got.size()], 4.0)
+	Captions.say(self, "%s. %s" % [TRINKETS[pick][0], "You have all six prizes." if left == 0 else "%d of 6 prizes." % got.size()], 4.0)
 	return pick
 
 
