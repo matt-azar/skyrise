@@ -1,12 +1,8 @@
 [gd_scene format=4]
-; built from cf171c1e3fc28d3f965f0f2929e0efb9 as 30f605b8901a40f2a1997c7a076ce7b0
+; built from b200bad8a02ef1b7eb1292e3b1a00e30 as e8ead72106df5007b7cd1fa0f8a61c1f
 
-[ext_resource type="Script" path="res://game/props/moby/hold_thing.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_9ad90b03b4"]
-resource_name = "#4a3524 r0.75"
-albedo_color = Color(0.2901961, 0.20784314, 0.14117648, 1)
-roughness = 0.75
+[ext_resource type="Material" path="res://art/materials/moby_timber.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/moby/hold_thing.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_4a31eb2dd4"]
 resource_name = "#a88d66 r0.8"
@@ -46,7 +42,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_9ad90b03b4"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -120,7 +116,7 @@ _surfaces = [{
 }]
 
 [node name="MobyHoldOilskins" type="StaticBody3D" unique_id=1671879646]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

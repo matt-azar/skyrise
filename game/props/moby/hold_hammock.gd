@@ -49,28 +49,14 @@ func _build(kit: MobyHoldKit) -> void:
 		var share := float(i) / ALONG * 2.0 - 1.0
 		var row: Array[Vector3] = []
 		var wide := lerpf(0.42, 0.06, pow(absf(share), 3.0))
-		var y := low - high + 0.42 * pow(absf(share), 2.2)
+		var y := low - high + 0.42 * pow(absf(share), 3.4)
 		for j: int in ACROSS + 1:
 			var side := float(j) / ACROSS * 2.0 - 1.0
 			row.append(Vector3(share * (long / 2.0 - 0.28), y + absf(side) * absf(side) * wide * 0.55, side * wide * (0.9 - 0.12 * absf(side))))
 		points.append(row)
-	var tool := SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	tool.set_smooth_group(0)
-	for side: float in [1.0, -1.0]:
-		tool.set_smooth_group(0 if side > 0.0 else 1)
-		for i: int in ALONG:
-			for j: int in ACROSS:
-				var a := points[i][j] as Vector3
-				var b := points[i + 1][j] as Vector3
-				var c := points[i + 1][j + 1] as Vector3
-				var d := points[i][j + 1] as Vector3
-				for corner: Vector3 in ([a, b, c, a, c, d] if side > 0.0 else [a, c, b, a, d, c]) as Array[Vector3]:
-					tool.add_vertex(corner + Vector3(0, 0.004 * side, 0))
-	tool.generate_normals()
-	kit.add(tool.commit(), color)
-	kit.box(Vector3(0.36, 0.09, 0.4), Vector3(-0.56, low - high + 0.09, 0), "linen", 0.04, Vector3(0, 0, -14))
-	kit.box(Vector3(0.75, 0.05, 0.56), Vector3(0.32, low - high + 0.075, 0.03), "blanket", 0.022, Vector3(3, 6, 5))
+	kit.add(_sheet(points, 0, ALONG, 0, ACROSS, 0.004, -0.004), color)
+	kit.add(_sheet(points, 9, 15, 1, ACROSS - 1, 0.032, 0.012), "blanket") # Lying in it, so it bends the same way.
+	kit.box(Vector3(0.26, 0.08, 0.34), Vector3(-0.5, low - high + 0.13, 0), "linen", 0.036, Vector3(0, 0, -14))
 	for end: float in [-1.0, 1.0]:
 		var hook := Vector3(end * long / 2.0, 0, 0)
 		var last := points[0 if end < 0.0 else ALONG]
@@ -78,3 +64,21 @@ func _build(kit: MobyHoldKit) -> void:
 			kit.rod([last[j] as Vector3, hook + Vector3(-end * 0.06, -0.05, 0)], 0.0035, "rope", 4)
 		kit.rod([hook + Vector3(-end * 0.06, -0.05, 0), hook + Vector3(0, 0.02, 0)], 0.01, "rope", 6)
 		kit.rod([hook + Vector3(0, 0.1, 0), hook + Vector3(0, 0, 0), hook + Vector3(-end * 0.03, -0.02, 0), hook + Vector3(-end * 0.045, 0.02, 0)], 0.008, "iron", 6)
+
+
+## Part of the canvas's shape with two faces, `top` and `under` it.
+static func _sheet(points: Array[Array], from: int, to: int, near: int, far: int, top: float, under: float) -> ArrayMesh:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for side: float in [1.0, -1.0]:
+		tool.set_smooth_group(0 if side > 0.0 else 1)
+		for i: int in range(from, to):
+			for j: int in range(near, far):
+				var a := points[i][j] as Vector3
+				var b := points[i + 1][j] as Vector3
+				var c := points[i + 1][j + 1] as Vector3
+				var d := points[i][j + 1] as Vector3
+				for corner: Vector3 in ([a, b, c, a, c, d] if side > 0.0 else [a, c, b, a, d, c]) as Array[Vector3]:
+					tool.add_vertex(corner + Vector3(0, top if side > 0.0 else under, 0))
+	tool.generate_normals()
+	return tool.commit()

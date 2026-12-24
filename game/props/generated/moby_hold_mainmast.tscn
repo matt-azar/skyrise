@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from dc132bc1b2bd72da1cd3b508b48aeb61 as 481f2684eefde84462d5605f0c82adca
+; built from 2206f106ef9b16f2d60f3970f4a270b1 as e0404812ef0c9de08b556b83c9d10e73
 
 [ext_resource type="Material" path="res://art/materials/moby_beam.tres" id="ext_1"]
 
@@ -9,10 +9,10 @@ albedo_color = Color(0.14901961, 0.15686275, 0.16470589, 1)
 metallic = 0.6
 roughness = 0.6
 
-[sub_resource type="StandardMaterial3D" id="paint_f15599c9bd"]
-resource_name = "#15130f r0.55"
-albedo_color = Color(0.08235294, 0.07450981, 0.05882353, 1)
-roughness = 0.55
+[sub_resource type="StandardMaterial3D" id="paint_497cd7e534"]
+resource_name = "#17140f r0.92"
+albedo_color = Color(0.09019608, 0.078431375, 0.05882353, 1)
+roughness = 0.92
 
 [sub_resource type="StandardMaterial3D" id="paint_40825cef16"]
 resource_name = "#3b3127 r0.7"
@@ -49,7 +49,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 192,
 "index_data": PackedByteArray("AAABAAIAAAADAAEAAgAEAAUAAgABAAQABQAGAAcABQAEAAYABwAIAAkABwAGAAgACQAKAAsACQAIAAoACwAMAA0ACwAKAAwADQAOAA8ADQAMAA4ADwAQABEADwAOABAAEQASABMAEQAQABIAEwAUABUAEwASABQAFQAWABcAFQAUABYAFwAYABkAFwAWABgAGQAaABsAGQAYABoAGwAcAB0AGwAaABwAHQAeAB8AHQAcAB4AHwAgACEAHwAeACAAIgAjACQAIgAlACMAJAAmACcAJAAjACYAJwAoACkAJwAmACgAKgArACwAKgAtACsALAAuAC8ALAArAC4ALwAwADEALwAuADAAMgAzADQAMgA1ADMANAA2ADcANAAzADYANwA4ADkANwA2ADgAOQA6ADsAOQA4ADoAPAA9AD4APAA/AD0APgBAAEEAPgA9AEAAQQBCAEMAQQBAAEIAQwBEAEUAQwBCAEQARgBHAEgARgBJAEcASABKAEsASABHAEoA"),
-"material": SubResource("paint_f15599c9bd"),
+"material": SubResource("paint_497cd7e534"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 76,

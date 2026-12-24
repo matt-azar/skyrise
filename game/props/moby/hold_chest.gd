@@ -38,7 +38,7 @@ func _ready() -> void:
 	if _about.is_empty():
 		push_error("No sea chest for " + who)
 		return
-	var color := String(_about.paint)
+	var color := "#" + Color(String(_about.paint)).lerp(Color("5d4f3e"), 0.5).darkened(0.12).to_html(false) # Old paint
 	# Closed, it is drawn as one piece. Open, the lid is its own.
 	_closed = MobyHoldKit.show(MobyHoldKit.shared("chest closed " + color, func(kit: MobyHoldKit) -> void:
 		_build_body(kit, color)

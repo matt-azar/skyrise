@@ -1,13 +1,9 @@
 [gd_scene format=4]
-; built from c97b5d9f14d80eaf71647a72d1519eac as 569c6c7c7136a0a774c587999072d096
+; built from b2b2a1c4536d8b779023078f3675ac2b as 33ae12ed661f4279a12ac73bfa71ab4f
 
 [ext_resource type="Material" path="res://art/materials/moby_beam.tres" id="ext_1"]
-[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
-
-[sub_resource type="StandardMaterial3D" id="paint_9ad90b03b4"]
-resource_name = "#4a3524 r0.75"
-albedo_color = Color(0.2901961, 0.20784314, 0.14117648, 1)
-roughness = 0.75
+[ext_resource type="Material" path="res://art/materials/moby_timber.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_3"]
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(54, 54)
@@ -17,7 +13,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_9ad90b03b4"),
+"material": ExtResource("ext_2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -59,7 +55,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.45, 0)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("ext_2")
+script = ExtResource("ext_3")
 size = Vector3(0.6, 0.6, 0.34)
 prompt = "Sit down"
 
@@ -68,6 +64,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.45, 0)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("ext_2")
+script = ExtResource("ext_3")
 size = Vector3(0.6, 0.6, 0.34)
 prompt = "Sit down"

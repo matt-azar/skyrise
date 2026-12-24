@@ -4,6 +4,22 @@ extends MobySuite
 const HOLD := 1
 
 
+## Looks at a point on something until it is the target, and uses it.
+func _use_at(thing: Interactable, point: Vector3, what: String) -> void:
+	await look_at_point(point)
+	for i: int in 90: # The eyes take a moment to come back from a berth.
+		if game.player.target == thing:
+			break
+		await get_tree().physics_frame
+	equal(game.player.target, thing, "looking at " + what)
+	await press(&"interact")
+
+
+## A cask is used by its head.
+func _use_cask(stack: MobyHoldLeak, i: int, what: String) -> void:
+	await _use_at(stack.get_node("Cask%d/Use" % i) as Interactable, stack.to_global(stack._at[i] + Vector3(0, -0.12, 0.6)), what)
+
+
 func _above(node: Node3D, x: float, y: float, z: float) -> Vector3:
 	return node.to_global(Vector3(x, y, z))
 
@@ -13,20 +29,20 @@ func test_leak_is_found_and_mended() -> void:
 	equal(stack.leak, 3, "the first leak")
 	# A cask at the end is tight.
 	await stand(stack, Vector3(-1.64, 0, 1.45))
-	await use(stack.get_node("Cask1/Use") as Interactable, "a tight cask")
+	await _use_cask(stack, 1, "a tight cask")
 	check(not stack.found, "a tight cask was taken for the leak")
 	# The mallet and the lamp are on the post.
 	await stand(stack, stack.POST + Vector3(-0.8, 0, -0.5))
 	await use(stack.get_node("Mallet/Take") as Interactable, "the mallet")
 	check(Hands.has(stack, "moby_mallet"), "the mallet was not taken")
 	await stand(stack, Vector3(0, 0, 1.45))
-	await use(stack.get_node("Cask3/Use") as Interactable, "the leaking cask")
+	await _use_cask(stack, 3, "the leaking cask")
 	check(stack.found, "the leak was not found")
 	for round_now: int in 2:
 		equal(stack.covers(stack.leak).size(), 2 - round_now, "casks on top")
 		await stand(stack, Vector3(0, 0, 1.6))
 		var over := stack.covers(stack.leak)[0]
-		await use(stack.get_node("Cask%d/Use" % over) as Interactable, "the cask on top")
+		await _use_cask(stack, over, "the cask on top")
 		equal(stack.hooked, over, "the cask on the burton")
 		await wait_until(func() -> bool: return not stack.busy, 3.0, "the hook")
 		await stand(stack, stack.POST + Vector3(-0.7, 0, 0.75))
@@ -36,7 +52,7 @@ func test_leak_is_found_and_mended() -> void:
 	equal(stack.aside.size(), 2, "casks aside")
 	await stand(stack, Vector3(0, 0, 1.3))
 	for blow: int in stack.STROKES:
-		await use(stack.get_node("Cask3/Use") as Interactable, "the bung")
+		await _use_cask(stack, 3, "the bung")
 	check(stack.done, "the bung is not home")
 	check(ship().has_logged("leak"), "the leak was not logged")
 	await stand(stack, stack.POST + Vector3(-0.7, 0, 0.75))
@@ -112,10 +128,10 @@ func test_scrimshaw_is_cut_and_kept() -> void:
 	var points := bench.tooth.points
 	bench._choose(bench.BLACK)
 	for i: int in 40:
-		bench.move(Vector2(0.002 if i < 20 else -0.002, 0), true, 0.02)
+		bench.move(Vector2(-0.002 if i < 20 else 0.002, 0), true, 0.02)
 	bench._choose(bench.RAG)
 	for i: int in 60:
-		bench.move(Vector2(0.002 if i % 40 < 20 else -0.002, 0), true, 0.02)
+		bench.move(Vector2(-0.002 if i % 40 < 20 else 0.002, 0), true, 0.02)
 	bench.move(Vector2.ZERO, false, 0.02)
 	var state := bench.capture()
 	var again: Dictionary = JSON.parse_string(JSON.stringify(state))
@@ -131,7 +147,8 @@ func test_scrimshaw_is_cut_and_kept() -> void:
 	again = JSON.parse_string(JSON.stringify(bench.capture()))
 	bench.restore(again)
 	equal(bench.kept.size(), 1, "teeth on the shelf after a save")
-	await use(bench._shelf[0].get_node("Take") as Interactable, "the tooth on the shelf")
+	var take := bench._shelf[0].get_node("Take") as Interactable
+	await _use_at(take, take.global_position, "the tooth on the shelf")
 	check(Hands.has(bench, "moby_scrimshaw"), "the tooth was not taken down")
 
 
@@ -171,9 +188,7 @@ func test_lying_down_in_every_bunk_and_hammock() -> void:
 			out = -out
 		game.player.place(Vector3(middle.x, Building.elevation(53) + 6.02, middle.z) + out * 1.25)
 		await physics_frames(3)
-		await look_at_point(middle)
-		equal(game.player.target, berth, "looking at %s of %s" % [berth.name, berth.get_parent().get_path()])
-		await press(&"interact")
+		await _use_at(berth, middle, "%s of %s" % [berth.name, berth.get_parent().get_path()])
 		check(berth.sitter == game.player, "could not lie down")
 		await physics_frames(3)
 		game.player.stand()
@@ -200,7 +215,7 @@ func test_dice_and_concertina() -> void:
 		check((MobyHoldDice._showing(want + 1, 0.7) * MobyHoldDice._out(want + 1)).y > 0.99, "face %d is not up" % (want + 1))
 	var box := await enter("HoldConcertina", HOLD) as MobyHoldConcertina
 	await stand(box, Vector3(0, -0.745, 1.1))
-	await use(box._station, "the concertina")
+	await _use_at(box._station, box._station.global_position, "the concertina")
 	var before := box.opened
 	box.note(3)
 	await physics_frames(20)

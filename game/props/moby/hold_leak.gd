@@ -69,7 +69,7 @@ func _ready() -> void:
 		_nodes.append(node)
 		Blocks.add_shape(self, "Body%d" % i, Vector3(0.8, 0.8 if i < GROUND else 0.72, 1.16), _at[i])
 		_bodies.append(get_node("Body%d" % i) as CollisionShape3D)
-		var use := handle("Listen at the cask", Vector3(0.7, 0.72, 1.24), Vector3(0, 0.03, 0), _use_cask.bind(i), node)
+		var use := handle("Listen at the cask", Vector3(0.8, 0.76, 1.26), Vector3(0, 0.0, 0), _use_cask.bind(i), node)
 		use.name = "Use"
 		_handles.append(use)
 	add_child(MobyHoldKit.show(MobyHoldCasks.dunnage(GROUND)))
