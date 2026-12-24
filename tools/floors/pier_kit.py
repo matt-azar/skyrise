@@ -13,6 +13,7 @@ from floor_kit import *
 # paint, for small parts, is chalky and faded.
 WALL = {c: f"pier_wall_{c}" for c in ("cream", "teal", "coral", "butter", "navy")} # Peeling boards
 RUSTY = {c: f"pier_iron_{c}" for c in ("cream", "teal", "coral", "iron")} # Rusting painted iron
+CAR = {c: f"pier_car_{c}" for c in ("cream", "teal", "coral", "iron")} # The same for anything that moves
 CANVAS = {c: f"pier_canvas_{c}" for c in ("red", "teal", "navy")} # Stained awnings
 CREAM, CORAL, TEAL = "#cfc0a0 r0.8", "#a8503f r0.75", "#4b7f79 r0.75"
 BUTTER, NAVY, RUST = "#c9a05a r0.75", "#2a3752 r0.8", "#7a4027 r0.95"

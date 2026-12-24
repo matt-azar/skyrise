@@ -38,7 +38,7 @@ def save(name, color, height=None, depth=3.0):
         Image.fromarray((np.clip(picture, 0, 1) * 255).astype(np.uint8)).save(folder / f"{id}.jpg", quality=86)
 
 
-def material(name, texture, scale, tint=(1, 1, 1), rough=0.7, normal=True):
+def material(name, texture, scale, tint=(1, 1, 1), rough=0.7, normal=True, fixed=True):
     lines = ['[gd_resource type="StandardMaterial3D" format=3]', "",
              f'[ext_resource type="Texture2D" path="res://art/textures/{texture}/color.jpg" id="1"]']
     if normal:
@@ -48,7 +48,7 @@ def material(name, texture, scale, tint=(1, 1, 1), rough=0.7, normal=True):
     if normal:
         lines += ["normal_enabled = true", 'normal_texture = ExtResource("2")']
     lines += [f"uv1_scale = Vector3({scale}, {scale}, {scale})", "uv1_triplanar = true", "uv1_triplanar_sharpness = 8.0",
-              "uv1_world_triplanar = true"]
+              f"uv1_world_triplanar = {str(fixed).lower()}"]
     (ROOT / "materials" / f"{name}.tres").write_text("\n".join(lines) + "\n")
 
 
@@ -87,6 +87,7 @@ rust = (rgb("6e3a22") * (1 - noise(30, 30)[..., None]) + rgb("a35a2c") * noise(3
 save("pier_rust", rgb("e6e0d2") * (0.92 + 0.08 * noise(20, 20)[..., None]) * (1 - eaten) + rust * eaten, eaten[..., 0] * -0.4, 2.0)
 for name, tint in {"cream": (0.93, 0.85, 0.69), "teal": (0.33, 0.58, 0.55), "coral": (0.82, 0.38, 0.31), "iron": (0.45, 0.45, 0.47)}.items():
     material(f"pier_iron_{name}", "pier_rust", 0.8, tint, 0.68)
+    material(f"pier_car_{name}", "pier_rust", 1.1, tint, 0.62, fixed=False) # For parts that move, or the rust would slide over them.
 
 # Sun-bleached awning canvas, four stripes to the meter.
 weave = 0.96 + 0.04 * np.sin(X * 2 * np.pi * 256) * np.sin(Y * 2 * np.pi * 256)

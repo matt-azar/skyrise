@@ -7,6 +7,7 @@ Levels 35 to 38, floor id `amusement_park`: a seaside amusement pier built insid
 A pier from the 1920s, last painted around 1961 and left to the damp ever since. Peeling boards in cream, teal and coral. Rust through painted iron. Stained striped awnings with scallops, some torn or hanging by one corner. A painted night-sky ceiling with leaks and bare plaster. Bleached planks. Warm bulbs, a fifth of them dead and a few flickering. Blue dusk outside the windows. Rides creak, squeal, stick and hum before they run, and then run well.
 
 - Use the materials and helpers in `tools/floors/pier_kit.py` (`WALL`, `RUSTY`, `CANVAS`, `booth`, `fence`, `gate`, `sign`, `string`), and no bright or glossy colors. Add wear by hand too: a missing slat, a repair in the wrong color, a strip of tape, a leaning sign.
+- The textured materials are fixed to the world, so on anything that moves they would slide. Moving parts use `CAR` (`pier_car_teal` and so on) or flat paint.
 - In scripts: `PierBulbs` for bulbs that chase, `PierSign` for painted signs. Fonts: `sign`, `sign_light`, `deco`, `round`, `script`.
 - Real lamps cost speed. A ride may have two or three `lamp`s without shadows. Everything else glows only, or is a light in the floor's data, which gets baked.
 
