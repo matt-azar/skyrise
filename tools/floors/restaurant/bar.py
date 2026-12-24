@@ -264,6 +264,20 @@ def pendant():
                  lathe([[0.02, 0.0], [0.15, 0.0], [0.135, 0.035], [0.085, 0.1], [0.05, 0.17], [0, 0.19]], 0, 2.5, 0, OPAL, sides=18), lathe([[0, 0], [0.05, 0], [0.055, 0.015], [0.02, 0.04], [0, 0.045]], 0, 2.675, 0, GILT, sides=12)], merge=True)
 
 
+def beam(w=7.72, post=0.275):
+    """What the column holds up: a beam from wall to wall. Its underside is at 0, and the column stands at x = post."""
+    parts = [b(w, 0.17, 0.24, 0, 0, 0, WOOD, r=0.03), b(w, 0.05, 0.36, 0, 0.15, 0, WOOD, r=0.015), b(0.86, 0.05, 0.5, post, -0.005, 0, WOOD, r=0.02)]
+    for z in (-1, 1):
+        parts.append(tube([[-w / 2, 0.055, z * 0.122], [w / 2, 0.055, z * 0.122]], 0.012, GILT, sides=6))
+    for i, drop in ((-1, 1), (1, 0.42)): # Brackets on the walls, and braces that lash out from the column. The east one is short, to clear the arch.
+        a = i * w / 2
+        parts += [tube(bend([a - i * 0.03, -0.62 * drop, 0], [a - i * 0.05, -0.36 * drop, 0], [a - i * 0.2, -0.12 * drop, 0], [a - i * 0.48, -0.02, 0], [a - i * 0.72, 0.02, 0]), 0.04, WOOD, sides=8),
+                  tube(bend([a - i * 0.04, -0.4 * drop, 0], [a - i * 0.2, -0.28 * drop, 0], [a - i * 0.3, -0.14 * drop, 0], [a - i * 0.22, -0.07 * drop, 0], [a - i * 0.17, -0.13 * drop, 0]), 0.012, GILT, sides=6), b(0.05, 0.3 * drop, 0.16, a - i * 0.025, -0.68 * drop, 0, WOOD, r=0.02)]
+        parts += [tube(bend([post + i * 0.07, -0.95, 0], [post + i * 0.16, -0.5, 0], [post + i * 0.5, -0.13, 0], [post + i * 1.0, 0.0, 0], [post + i * 1.3, 0.01, 0]), 0.024, GILT, sides=8),
+                  tube(bend([post + i * 0.3, -0.29, 0], [post + i * 0.5, -0.3, 0], [post + i * 0.62, -0.2, 0], [post + i * 0.52, -0.15, 0], [post + i * 0.46, -0.21, 0]), 0.01, GILT, sides=6)]
+    return prop(parts, merge=True)
+
+
 def low_dado(w):
     """Paneling for under the windows, up to their sills."""
     return prop([b(w, 0.36, 0.02, 0, 0, 0, WOOD), b(w, 0.04, 0.045, 0, 0.36, 0.01, WOOD, r=0.01), b(w, 0.14, 0.035, 0, 0, 0.008, WOOD, r=0.008), tube(bend([-w * 0.46, 0.2, 0.014], [-w * 0.3, 0.31, 0.014], [-w * 0.1, 0.29, 0.014], [0, 0.22, 0.014], [w * 0.1, 0.29, 0.014], [w * 0.3, 0.31, 0.014], [w * 0.46, 0.2, 0.014]), 0.011, WOOD, sides=5)], merge=True)
@@ -279,7 +293,7 @@ def paper_rack():
 PROPS = {
     "rest_bar_counter": counter(), "rest_bar_back": back_bar(), "rest_bar_stool": stool(), "rest_bar_table": prop(cafe_table(), merge=True, lods=True), "rest_bar_chair": cafe_chair(),
     "rest_bar_banquette": banquette(), "rest_bar_violina": violina(), "rest_bar_violin": violin(), "rest_bar_absinthe": fountain(),
-    "rest_bar_dominoes": prop(cafe_table(0.42), merge=True, script="restaurant/bar/dominoes"), "rest_bar_coats": coat_stand(), "rest_bar_pendant": pendant(), "rest_bar_papers": paper_rack(),
+    "rest_bar_dominoes": prop(cafe_table(0.42), merge=True, script="restaurant/bar/dominoes"), "rest_bar_coats": coat_stand(), "rest_bar_pendant": pendant(), "rest_bar_beam": beam(), "rest_bar_papers": paper_rack(),
     "rest_bar_taps": prop([lathe([[0, 0], [0.09, 0], [0.095, 0.01], [0.06, 0.03], [0.04, 0.06], [0.034, 0.3], [0.05, 0.33], [0.034, 0.36], [0.03, 0.44], [0.012, 0.47], [0, 0.5]], 0, 0, 0, BRASS, sides=18), tube(bend([-0.17, 0.33, 0.02], [-0.08, 0.35, 0], [0.08, 0.35, 0], [0.17, 0.33, 0.02], steps=4), 0.02, BRASS, sides=8),
                            *[tube(bend([x, 0.33, 0.02], [x, 0.33, 0.09], [x, 0.3, 0.12], [x, 0.24, 0.12], steps=4), 0.012, BRASS, sides=8) for x in (-0.17, 0.17)], b(0.46, 0.012, 0.16, 0, 0, 0.12, ZINC, r=0.005), hit(0.12, 0.45, 0.12, 0, 0, 0)], merge=True, script="restaurant/bar/taps"),
     "rest_bar_tab": prop([], script="restaurant/bar/tab"), "rest_bar_last": prop([], script="restaurant/bar/last_stool"),
@@ -327,7 +341,7 @@ PLACES = [
     P("bar_banquette", "rest_bar_banquette", -19.56, 10.25, 90), P("bar_table_1", "rest_bar_table", -18.72, 9.66), P("bar_table_2", "rest_bar_table", -18.72, 10.86), P("bar_chair_1", "rest_bar_chair", -18.02, 9.6, -82), P("bar_chair_2", "rest_bar_chair", -18.0, 10.95, -101),
     P("bar_dominoes", "rest_bar_dominoes", -18.2, 13.15, 180), P("bar_chair_3", "rest_bar_chair", -18.2, 13.93, 180), P("bar_chair_4", "rest_bar_chair", -18.12, 12.36, 8),
     P("bar_table_3", "rest_bar_table", -14.35, 13.5), P("bar_chair_5", "rest_bar_chair", -15.02, 13.62, 78), P("bar_chair_6", "rest_bar_chair", -13.68, 13.4, -96),
-    P("bar_column", "rest_column", -15.7, 11.3), P("bar_table_4", "rest_bar_table", -16.45, 11.75), P("bar_chair_7", "rest_bar_chair", -16.5, 12.45, 184), P("bar_chair_8", "rest_bar_chair", -17.1, 11.5, 70),
+    P("bar_column", "rest_column", -15.7, 11.3), P("bar_beam", "rest_bar_beam", -15.975, 11.3, 0, 3.5), P("bar_table_4", "rest_bar_table", -16.45, 11.75), P("bar_chair_7", "rest_bar_chair", -16.5, 12.45, 184), P("bar_chair_8", "rest_bar_chair", -17.1, 11.5, 70),
     P("bar_coats", "rest_bar_coats", -19.45, 14.4), P("bar_papers", "rest_bar_papers", -12.78, 14.85, 180), P("bar_barometer", "rest_bar_barometer", -19.85, 6.28, 90, 1.32),
     P("bar_saucer", "rest_bar_saucer", -16.2, 14.55), P("bar_fern", "rest_bar_fern", -12.6, 6.02), P("bar_green", "rest_bar_green", -16, 10.25),
     P("bar_ashtray", "rest_bar_ashtray", -14.25, 13.58, 0, 0.74), P("bar_matches", "rest_bar_matches", -14.42, 13.36, 0, 0.74), P("bar_matches_2", "rest_bar_matches", -18.85, 10.98, 0, 0.74), P("bar_ashtray_2", "rest_bar_ashtray", -16.3, 11.65, 0, 0.74),
@@ -338,7 +352,7 @@ PLACES = [
     # Paneling for the foot of the walls, under the windows too low for it left out.
     dado("bar_dado_w1", SW, 6.28, 90, 100), dado("bar_dado_w2", SW, 14.2, 90, 100), dado("bar_dado_s1", -16.25, 14.835, 180, 100), dado("bar_dado_s2", -19.52, 14.835, 180, 100), dado("bar_dado_s3", -12.7, 14.835, 180, 100),
     P("bar_dado_low_1", "rest_bar_dado_low", SW, 8.0, 90), P("bar_dado_low_2", "rest_bar_dado_low", SW, 12.5, 90), P("bar_dado_low_3", "rest_bar_dado_low", -18.0, 14.835, 180), P("bar_dado_low_4", "rest_bar_dado_low", -14.5, 14.835, 180), P("bar_dado_e3", "rest_bar_dado_70", SE_, 12.58, -90),
-    P("bar_siphon", "rest_bar_siphon", -14.2, 13.36, 200, 0.74), P("bar_coffee_1", "rest_bar_coffee", -18.62, 10.78, 60, 0.74), P("bar_coffee_2", "rest_bar_coffee", -16.62, 11.68, 200, 0.74),
+    P("bar_siphon", "rest_bar_siphon", -14.56, 13.6, 0, 0.74), P("bar_coffee_1", "rest_bar_coffee", -18.62, 10.78, 60, 0.74), P("bar_coffee_2", "rest_bar_coffee", -16.62, 11.68, 200, 0.74),
     dado("bar_dado_e1", SE_, 13.95, -90, 200), dado("bar_dado_e2", SE_, 8.35, -90, 100), dado("bar_dado_n1", -12.85, SN, 0, 100),
 ]
 LIGHTS = [

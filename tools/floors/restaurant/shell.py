@@ -106,5 +106,4 @@ PLACES = [
     arch("arch_garden_west", "rest_arch_32", 11.91, 11, -90), arch("arch_garden_east", "rest_arch_32", 12.09, 11, 90),
 ]
 LIGHTS = [glow("arrival", 0, 2.6, 3.0, 0.8, 6)]
-VIEWS = [{"name": f"restaurant_{id}", "level": 3, "at": [x, 1.67, z], "yaw": yaw, "pitch": pitch} for id, x, z, yaw, pitch in (
-    ("arrival", 0, 2.0, 180, 3), ("dining_wide", -11, 14, -55, 2), ("dining_east", 11, 6.5, 120, 2), ("kitchen_wide", -7, -5.8, -50, -4), ("bar_wide", -13, 14, 30, 0), ("garden_wide", 13, 14, -40, 0))]
+VIEWS = [{"name": "restaurant_arrival", "level": 3, "at": [0, 1.67, 2.0], "yaw": 180, "pitch": 3}]

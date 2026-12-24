@@ -89,6 +89,26 @@
     "name": "note in the key cabinet", "style": "letter", "size": [0.12, 0.09],
     "pages": [[{ "hand": "Cellar grille: not here. The clock has it. That is why it is always five to eight.", "points": 64 }]]
   },
+  "butter": {
+    "name": "framed certificate", "style": "letter", "size": [0.3, 0.38], "accent": "14565c",
+    "pages": [[
+      { "gap": 20 }, { "title": "Butter", "center": true, "points": 90 }, { "line": true }, { "text": "The judges of 1911 award", "center": true }, { "title": "First Prize", "center": true, "points": 70 },
+      { "text": "to the kitchen of Personne.", "center": true }, { "gap": 14 }, { "text": "Second and third prize were also this butter.", "center": true }, { "gap": 20 }, { "hand": "O. Marchand did not attend. She was cooking." }
+    ]]
+  },
+  "clean": {
+    "name": "framed certificate", "style": "letter", "size": [0.42, 0.3], "accent": "4b2440",
+    "pages": [[
+      { "title": "Certificate of Cleanliness", "center": true, "points": 54 }, { "line": true }, { "text": "The plates were found clean before they were washed.", "center": true }, { "gap": 10 }, { "text": "We have no form for this.", "center": true }, { "gap": 10 }, { "small": "Health Inspector, 1923. Renewed every year since, unasked.", "center": true }
+    ]]
+  },
+  "brigade": {
+    "name": "framed list", "style": "letter", "size": [0.3, 0.38], "accent": "14565c",
+    "pages": [[
+      { "title": "The Brigade", "center": true, "points": 72 }, { "small": "Opening night, 1900", "center": true }, { "line": true }, { "columns": [["Chef", "Odile"], ["Room", "Anselme"], ["Cellar", "Lucien"], ["Pastry", "Bettine"], ["Ice", "Gaspard"], ["Coats", "Rose"]], "points": 42 },
+      { "line": true }, { "hand": "Same again tonight." }
+    ]]
+  },
   "guide": {
     "name": "the Guide", "style": "letter", "size": [0.2, 0.28], "accent": "14565c",
     "pages": [

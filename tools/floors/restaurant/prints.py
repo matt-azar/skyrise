@@ -57,8 +57,8 @@ PLACES = [
     hang("foyer_glace", "poster", "S", 5.35, 5.398, 2.15, "palais_de_glace", gilt=True), hang("foyer_cocoa", "poster", "N", 6.45, 1.402, 2.28, "van_houten", gilt=True),
     hang("foyer_zodiaque", "poster", "N", -4.17, 1.402, 1.95, "zodiaque", gilt=True),
     hang("washroom_powder", "poster", "S", -16.2, 5.398, 2.08, "diaphane", gilt=True), hang("washroom_cologne", "poster", "S", -12.75, 5.398, 1.95, "boldoot", gilt=True),
-    # The salon and the winter garden.
-    hang("salon_silence", "poster", "N", 16, 1.402, 1.95, "heure_du_silence", gilt=True), hang("garden_cocoa", "poster", "N", 14.35, 7.102, 1.85, "driessen"),
+    # The salon, whose north wall has a second skin of paper, and the winter garden.
+    hang("salon_silence", "poster", "N", 16, 1.422, 1.95, "heure_du_silence", gilt=True), hang("garden_flowers", "poster", "N", 14.35, 7.102, 1.92, "sagot", shrink=0.58),
     # The office.
     hang("office_ink", "poster", "S", -15.75, 1.198, 1.95, "marquet"), hang("office_bicycle", "pasted", "N", -17.95, -4.898, 2.2, "etendard", tilt=-1.0, tacks=True),
     P("prints_portfolio", "rest_prints_portfolio", -9.95, -4.5),

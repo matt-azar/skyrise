@@ -130,6 +130,7 @@ func _begun() -> void:
 
 func _ended() -> void:
 	_scraping.stop()
+	Captions.offer(self, [])
 
 
 func _tell() -> void:

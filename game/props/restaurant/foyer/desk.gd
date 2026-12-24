@@ -111,7 +111,8 @@ func _draw_plan() -> void:
 
 
 func _disc(radius: float, at: Vector3, paint: String, parent: Node3D) -> void:
-	cylinder(radius, 0.004, at, paint, parent).rotation.x = PI / 2.0
+	var facets := 8 if radius < 0.01 else 20
+	part(Shapes.lathe(PackedVector2Array([Vector2(radius, 0), Vector2(radius, 0.004), Vector2(0, 0.004)]), Blocks.material(paint), facets), at - Vector3(0, 0, 0.002), parent).rotation.x = PI / 2.0
 
 
 func _spot(place: Vector2) -> Vector3:
@@ -127,7 +128,7 @@ func _set_at(number: int) -> Vector3:
 func _name_card(parent: Node3D, text: String, at: Vector3, scale_by := 1.0) -> Node3D:
 	var card := pivot(at, parent)
 	card.scale = Vector3.ONE * scale_by
-	rounded(CARD, 0.0018, Vector3.ZERO, "#f6efdc r0.8", card)
+	box(CARD, Vector3.ZERO, "#f6efdc r0.8", card)
 	box(Vector3(CARD.x - 0.012, 0.0025, 0.0005), Vector3(0, -0.029, 0.0022), "#b08a45 r0.34 m0.85", card)
 	words(text, 0.041, Vector3(0, 0.002, 0.0026), Color("26201a"), "script", card)
 	return card
@@ -138,7 +139,7 @@ func _make_card(about: Dictionary, i: int) -> void:
 	var card := _name_card(self, about.name, home)
 	card.set_meta(&"home", home)
 	_cards[about.id] = card
-	var bead := ball(0.0085, Vector3(CARD.x / 2.0 - 0.003, CARD.y / 2.0 - 0.003, 0.004), "#6a675e r0.4", card)
+	var bead := part(Shapes.sphere(Vector3.ONE * 0.017, Blocks.material("#6a675e r0.4"), 10), Vector3(CARD.x / 2.0 - 0.003, CARD.y / 2.0 - 0.003, 0.004), card)
 	_beads[about.id] = bead
 	_item("party:" + String(about.id), home, Vector2(CARD.x, CARD.y))
 

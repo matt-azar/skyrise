@@ -11,7 +11,7 @@ func _ready() -> void:
 	letters.font_size = 72
 	letters.pixel_size = 0.4 / 64.0
 	letters.depth = 0.045
-	letters.curve_step = 1.5
+	letters.curve_step = 5.0
 	letters.material = Blocks.material(GILT)
 	part(letters, Vector3(0, -0.02, 0.05))
 	var stems := pivot(Vector3.ZERO)
@@ -28,7 +28,7 @@ func _ready() -> void:
 		tube(long, 0.013, GILT, stems)
 		tube(short, 0.008, GILT, stems)
 		for i: int in 5: # A lily grows from the end of the short stem.
-			var petal := rounded(Vector3(0.026, 0.12, 0.012), 0.005, Vector3(side * (1.97 + (i - 2) * 0.032), 0.2 - 0.006 * absi(i - 2), 0.03), GILT, stems)
+			var petal := box(Vector3(0.026, 0.12, 0.012), Vector3(side * (1.97 + (i - 2) * 0.032), 0.2 - 0.006 * absi(i - 2), 0.03), GILT, stems)
 			petal.rotation.z = -(i - 2) * 0.4
 	HotelPaper.merge(stems)
 	Blocks.light_from_probes(self)

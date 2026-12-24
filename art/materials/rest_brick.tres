@@ -6,7 +6,7 @@
 
 [resource]
 resource_name = "rest_brick"
-albedo_color = Color(0.66, 0.52, 0.42, 1)
+albedo_color = Color(0.56, 0.5, 0.45, 1)
 albedo_texture = ExtResource("1")
 normal_enabled = true
 normal_scale = 1.0

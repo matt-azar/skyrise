@@ -21,10 +21,10 @@ func _ready() -> void:
 	Blocks.add_shape(_hinge, "LeafShape", size, middle)
 	var leaf := Node3D.new()
 	_hinge.add_child(leaf)
-	Blocks.add_mesh(leaf, "Low", Blocks.rounded_mesh(Vector3(size.x, 1.02, 0.028), 0.006, "rest_wood_loose"), Vector3(middle.x, RAISED + 0.51, 0))
-	Blocks.add_mesh(leaf, "High", Blocks.rounded_mesh(Vector3(size.x, 0.13, 0.028), 0.006, "rest_wood_loose"), Vector3(middle.x, height - 0.075, 0))
+	Blocks.add_mesh(leaf, "Low", Blocks.box_mesh(Vector3(size.x, 1.02, 0.028), "rest_wood_loose"), Vector3(middle.x, RAISED + 0.51, 0))
+	Blocks.add_mesh(leaf, "High", Blocks.box_mesh(Vector3(size.x, 0.13, 0.028), "rest_wood_loose"), Vector3(middle.x, height - 0.075, 0))
 	for side: float in [-1.0, 1.0]:
-		Blocks.add_mesh(leaf, "Edge", Blocks.rounded_mesh(Vector3(0.07, size.y - 1.0, 0.028), 0.006, "rest_wood_loose"), Vector3(middle.x + side * (size.x / 2.0 - 0.035), RAISED + 0.5 + size.y / 2.0, 0))
+		Blocks.add_mesh(leaf, "Edge", Blocks.box_mesh(Vector3(0.07, size.y - 1.0, 0.028), "rest_wood_loose"), Vector3(middle.x + side * (size.x / 2.0 - 0.035), RAISED + 0.5 + size.y / 2.0, 0))
 	Blocks.add_mesh(leaf, "Glass", Blocks.box_mesh(Vector3(size.x - 0.12, size.y - 1.1, 0.008), "#f4e2b8 r0.5 g0.25"), Vector3(middle.x, RAISED + 1.02 + (size.y - 1.15) / 2.0, 0))
 	for face: float in [-1.0, 1.0]:
 		for side: float in [-1.0, 1.0]: # Stems, which part round the glass.
@@ -33,8 +33,8 @@ func _ready() -> void:
 				var t := i / 12.0
 				path.append(Vector3(middle.x + side * (0.03 + 0.2 * sin(t * PI) * (1.0 - 0.25 * t)), RAISED + 0.12 + t * (size.y - 0.3), face * 0.016))
 			Blocks.add_mesh(leaf, "Stem", Shapes.tube(path, 0.008, Blocks.material("#b08a45 r0.34 m0.85"), 6), Vector3.ZERO)
-		Blocks.add_mesh(leaf, "Knob", Shapes.sphere(Vector3.ONE * 0.042, Blocks.material("#b99a55 r0.28 m0.9"), 14), Vector3(width - 0.06, 1.0, face * 0.042))
-		Blocks.add_mesh(leaf, "Plate", Blocks.rounded_mesh(Vector3(0.17, 0.045, 0.004), 0.001, "#efe6cc r0.6"), Vector3(middle.x, 1.09, face * 0.018))
+		Blocks.add_mesh(leaf, "Knob", Shapes.sphere(Vector3.ONE * 0.042, Blocks.material("#b99a55 r0.28 m0.9"), 10), Vector3(width - 0.06, 1.0, face * 0.042))
+		Blocks.add_mesh(leaf, "Plate", Blocks.box_mesh(Vector3(0.17, 0.045, 0.004), "#efe6cc r0.6"), Vector3(middle.x, 1.09, face * 0.018))
 	HotelPaper.merge(leaf)
 	_sign = Label3D.new()
 	_sign.font = Lettering.font("script")

@@ -49,7 +49,7 @@ def oven():
     """Two decks behind doors that the script hangs. The openings are real."""
     z, d = 0, 0.9
     parts = [b(1.9, 0.14, 0.8, 0, 0, 0, IRON), b(1.9, 0.3, d, 0, 0.12, 0, ENAMEL, r=0.02), b(1.9, 0.14, d, 0, 0.84, 0, ENAMEL, r=0.012), b(1.9, 0.5, d, 0, 1.44, 0, ENAMEL, r=0.02),
-             b(0.12, 1.04, d - 0.01, -0.89, 0.41, 0, ENAMEL), b(0.7, 1.04, d - 0.01, 0.6, 0.41, 0, ENAMEL), b(1.7, 1.04, 0.1, -0.1, 0.41, -0.39, ENAMEL_IN)]
+             b(0.12, 1.04, d - 0.01, -0.89, 0.41, 0, ENAMEL), b(0.7, 1.04, d - 0.01, 0.6, 0.41, 0, ENAMEL), b(1.6, 1.04, 0.1, -0.05, 0.41, -0.385, ENAMEL_IN)]
     for y, h in ((0.42, 0.42), (0.98, 0.46)): # The linings.
         parts += [b(1.08, 0.006, 0.76, -0.29, y, 0.02, ENAMEL_IN), b(1.08, 0.006, 0.76, -0.29, y + h - 0.007, 0.02, ENAMEL_IN), b(0.006, h, 0.76, -0.827, y, 0.02, ENAMEL_IN), b(0.006, h, 0.76, 0.247, y, 0.02, ENAMEL_IN)]
         parts += [b(1.06, 0.008, 0.012, -0.29, y + 0.05, -0.3 + 0.07 * i, IRON) for i in range(10)]
@@ -238,7 +238,7 @@ PLACES = [
     paper("pastry_book", 15.95, -9.95, 8, TOP, "restaurant_pastry/book"), paper("pastry_note_souffle", 14.85, -14.35, 10, TOP, "restaurant_pastry/whisk"),
     paper("pastry_note_sugar", 19.3, -7.6, -96, TOP, "restaurant_pastry/sugar"), paper("pastry_note_chocolate", 19.25, -13.3, -84, TOP, "restaurant_pastry/chocolate"),
     paper("pastry_note_nobody", 14.35, -5.3, 176, TOP, "restaurant_pastry/plates"), paper("pastry_card_seven", 18.25, -5.3, 184, TOP, "restaurant_pastry/seven"),
-    paper("pastry_sign_oven", 13.03, -12.4, 90, 1.5, "restaurant_pastry/oven", standing=True), paper("pastry_sign_tower", 16.45, -11.75, 0, TOP, "restaurant_pastry/tower"),
+    paper("pastry_sign_oven", 13.035, -12.4, 90, 1.61, "restaurant_pastry/oven", standing=True), paper("pastry_sign_tower", 16.45, -11.75, 0, TOP, "restaurant_pastry/tower"),
 ]
 LIGHTS = [
     glow("pastry_glow_1", 14.7, -9.7, 2.4, 0.9, 6), glow("pastry_glow_2", 17.1, -9.7, 2.4, 0.9, 6), glow("pastry_glow_3", 16.1, -13.1, 2.4, 0.9, 6), glow("pastry_glow_4", 18.3, -12.4, 2.4, 0.7, 5),

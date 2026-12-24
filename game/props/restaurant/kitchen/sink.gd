@@ -83,7 +83,7 @@ func _build() -> void:
 		label.visibility_range_end = 5.0
 		part(RestKitchen.block(Vector3(0.54, 0.004, 0.6), "#a9c2bd r0.08 a0.75"), Vector3(x, 0.76, 0))
 		for k: int in 12: # Suds.
-			ball(0.02 + 0.012 * (k % 4), Vector3(x + 0.2 * sin(k * 2.4), 0.765, 0.22 * cos(k * 1.7)), "#f4f8f6 r0.3 a0.8").scale.y = 0.6
+			part(RestKitchen.orb(Vector3(1.0, 0.6, 1.0) * (0.04 + 0.024 * (k % 4)), "#f4f8f6 r0.3 a0.8", 12), Vector3(x + 0.2 * sin(k * 2.4), 0.765, 0.22 * cos(k * 1.7)))
 	_water = loop("loop_water_tap", Vector3(0, 1.0, 0), -14.0, 9.0)
 	_plate = pivot(WASH)
 	_plate.rotation.x = TILT

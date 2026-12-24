@@ -2,7 +2,7 @@
  "chat_noir": {
   "sheet": "front",
   "size": [
-   0.946,
+   0.956,
    1.35
   ],
   "title": "Tournée du Chat Noir",
@@ -12,7 +12,7 @@
   "at": [
    6,
    6,
-   477,
+   481,
    680
   ]
  },
@@ -44,7 +44,7 @@
   "year": "1891",
   "line": "His first poster. He was twenty-seven.",
   "at": [
-   495,
+   499,
    6,
    473,
    680
@@ -61,7 +61,7 @@
   "year": "1893",
   "line": "The singer is Yvette Guilbert. Her head did not fit.",
   "at": [
-   980,
+   984,
    6,
    520,
    680
@@ -95,7 +95,7 @@
   "year": "1896",
   "line": "A calendar. The months are out of date. The signs are not.",
   "at": [
-   1512,
+   1516,
    6,
    510,
    680
@@ -148,8 +148,8 @@
   "at": [
    6,
    6,
-   544,
-   780
+   572,
+   820
   ]
  },
  "odette_dulac": {
@@ -164,9 +164,9 @@
   "line": "She sang first. Later she wrote novels and made sculpture.",
   "at": [
    6,
-   798,
-   564,
-   780
+   838,
+   593,
+   820
   ]
  },
  "diaphane": {
@@ -180,10 +180,10 @@
   "year": "1890",
   "line": "Rice powder. Sarah Bernhardt lent it her name and her face.",
   "at": [
-   562,
+   590,
    6,
-   544,
-   780
+   572,
+   820
   ]
  },
  "boldoot": {
@@ -197,10 +197,10 @@
   "year": "about 1899",
   "line": "A Belgian drew it for a perfumer in Amsterdam.",
   "at": [
-   582,
-   798,
-   429,
-   780
+   611,
+   838,
+   451,
+   820
   ]
  },
  "heure_du_silence": {
@@ -214,10 +214,10 @@
   "year": "1897",
   "line": "\"The Hour of Silence.\" It does not say which hour.",
   "at": [
-   1552,
+   1477,
    6,
-   481,
-   702
+   506,
+   738
   ]
  },
  "van_houten": {
@@ -231,27 +231,27 @@
   "year": "1897",
   "line": "The words are English. The steam needs no translation.",
   "at": [
-   1023,
-   798,
-   321,
-   780
+   1074,
+   838,
+   338,
+   820
   ]
  },
- "driessen": {
+ "sagot": {
   "sheet": "guests",
   "size": [
-   0.416,
-   0.77
+   0.868,
+   2.45
   ],
-  "title": "Cacao A. Driessen",
-  "artist": "Privat-Livemont",
-  "year": "1900",
-  "line": "Cocoa, in 1900. Everybody has flowers in their hair.",
+  "title": "Librairie Ed. Sagot",
+  "artist": "Jules Chéret",
+  "year": "1891",
+  "line": "Sagot sold posters. This one tells you where.",
   "at": [
-   1118,
+   1174,
    6,
-   422,
-   780
+   291,
+   820
   ]
  },
  "amandines": {
@@ -265,10 +265,10 @@
   "year": "about 1900",
   "line": "They won a silver medal at the Paris Exposition of 1900.",
   "at": [
-   1356,
-   798,
-   554,
-   780
+   1424,
+   838,
+   582,
+   820
   ]
  },
  "marquet": {

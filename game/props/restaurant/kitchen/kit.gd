@@ -45,8 +45,9 @@ static func orb(size: Vector3, paint: String, sides := 10) -> ArrayMesh:
 	return Shapes.sphere(size, Blocks.material(paint), sides)
 
 
+## Rounds too small to see are left out, as a rounded box draws many times what a plain one does.
 static func block(size: Vector3, paint: String, radius := 0.0) -> Mesh:
-	return Blocks.rounded_mesh(size, radius, paint) if radius > 0.0 else Blocks.box_mesh(size, paint)
+	return Blocks.rounded_mesh(size, radius, paint) if radius >= 0.009 else Blocks.box_mesh(size, paint)
 
 
 static func turn(degrees: Vector3, at := Vector3.ZERO) -> Transform3D:

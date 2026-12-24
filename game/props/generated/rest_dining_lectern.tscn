@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 379e6a06659f941f8e952eccef069842 as e79c124bca7ba9ad539002d9b59e765f
+; built from 6b323b24d5b1eb0ed1bf1e284c6d62e1 as e03f3fe42968b07499eee5a2134e2a5c
 
 [ext_resource type="Material" path="res://art/materials/rest_wood.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/restaurant/dining/lectern.gd" id="ext_2"]
@@ -37,7 +37,7 @@ _surfaces = [{
 }]
 
 [sub_resource type="BoxShape3D" id="box_2"]
-size = Vector3(0.5, 1.3, 0.4)
+size = Vector3(0.5, 0.95, 0.36)
 
 [node name="RestDiningLectern" type="StaticBody3D" unique_id=704556280]
 script = ExtResource("ext_2")
@@ -46,5 +46,5 @@ script = ExtResource("ext_2")
 mesh = SubResource("box_1")
 
 [node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
 shape = SubResource("box_2")

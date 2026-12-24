@@ -211,6 +211,23 @@ func test_restaurant_cellar_office_things_work() -> void:
 	check(not lamp.on, "the lamp stayed on")
 
 
+func test_restaurant_cellar_office_has_company() -> void:
+	var said: Array[String] = []
+	for about: Array in [["CellarOfficeCookShelf", "Look through", 1.0], ["CellarOfficeCopper", "Tap", 1.0], ["CellarOfficeDominoes", "Look at the dom", 0.9], ["CellarOfficePegs", "Look at the coat", 1.1], ["CellarOfficePegs", "Look at the empty", 1.0]]:
+		var prop := await enter(about[0])
+		await stand(prop, Vector3(0, -prop.position.y, about[2]))
+		await use(find(prop, about[1]), about[0])
+		said.append(about[0])
+	equal(said.size(), 5, "things to look at")
+	for name: String in ["CellarOfficeButter", "CellarOfficeClean", "CellarOfficeBrigade"]:
+		var framed := await enter(name)
+		await reach(framed, Vector3(0, -framed.position.y, 0.9), framed as Interactable if framed is Interactable else framed.find_children("*", "Interactable", true, false)[0] as Interactable, name)
+		await press(&"leave")
+	var lamp := await enter("CellarOfficeFloorLamp") as RestCellarLamp
+	await reach(lamp, Vector3(0.1, 0, 0.9), find(lamp, "Turn off"), "the floor lamp")
+	check(not lamp.on, "the floor lamp stayed on")
+
+
 func test_restaurant_cellar_office_after_the_star() -> void:
 	var star := await enter("CellarOfficeStar") as RestCellarStar
 	var guide := await enter("CellarOfficeBookcase") as RestCellarGuide

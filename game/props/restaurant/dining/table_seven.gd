@@ -6,6 +6,7 @@ extends Prop
 const TOP := 0.76
 const EVERY := 11.0 # Seconds between two things that nobody does.
 const GLASS_AT := Vector3(0.205, TOP, 0.14)
+const BELL_AT := Vector3(0.355, TOP, 0.07) # To the right of the glass, or it hides the bell from the chair.
 const SERVED := Vector3(0, TOP + 0.008, 0.27)
 const LAID := 0
 const NAPKIN := 1
@@ -99,7 +100,7 @@ func _build_bread() -> void:
 
 
 func _build_bell() -> void:
-	var at := Vector3(0.3, TOP, -0.02)
+	var at := BELL_AT
 	lathe([Vector2(0, 0), Vector2(0.04, 0), Vector2(0.043, 0.006), Vector2(0.03, 0.012), Vector2(0, 0.012)], at, "#6b3a22 r0.4")
 	lathe([Vector2(0.036, 0.012), Vector2(0.035, 0.024), Vector2(0.024, 0.038), Vector2(0.008, 0.044), Vector2(0, 0.0445)], at, "#c9c8c2 r0.22 m0.95")
 	_button = cylinder(0.006, 0.012, at + Vector3.UP * 0.05, "#b08a45 r0.34 m0.85")
@@ -127,7 +128,7 @@ func restore(state: Variant) -> void:
 
 
 func ring() -> void:
-	sound("restaurant_dining_bell", Vector3(0.3, TOP, -0.02), -4.0)
+	sound("restaurant_dining_bell", BELL_AT, -4.0)
 	var press := create_tween()
 	press.tween_property(_button, "position:y", TOP + 0.045, 0.05)
 	press.tween_property(_button, "position:y", TOP + 0.05, 0.12)

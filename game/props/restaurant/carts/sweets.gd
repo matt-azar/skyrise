@@ -15,7 +15,6 @@ const MOST_ECLAIRS := 6
 const TILT := -1.0
 
 ## Slices taken from the cake, by number. Number `missing` was gone already.
-@export var look := false
 var taken: Array[int] = []
 var missing := 2
 var eclairs := MOST_ECLAIRS
@@ -60,7 +59,6 @@ func _ready() -> void:
 	await FloorManager.breathe(self)
 	_add_island()
 	Blocks.light_from_probes(self)
-	domes = [look, look, look]
 	_refresh()
 
 

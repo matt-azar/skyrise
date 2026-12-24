@@ -412,7 +412,7 @@ PLACES = [
     plant("salon_fern_1", "boston_fern", 14.8, 14.55, 0.745, "gilt", seed=2), plant("salon_fern_2", "maidenhair", 17.2, 14.55, 0.745, "gilt", 1.1), plant("salon_fern_3", "philodendron", 19.5, 12.2, 0.745, "gilt", 0.8),
     plant("salon_basket_1", "boston_fern", 19.0, 8.7, 3.5, "peacock", 0.9, 3, drop=0.8), plant("salon_basket_2", "pothos", 17.3, 14.0, 3.5, "peacock", 1.0, 1, drop=0.7), plant("salon_basket_3", "boston_fern", 14.6, 7.75, 3.5, "peacock", 0.9, 2, drop=0.75),
     P("salon_vines_1", "greenhouse_vines", 16, 7.24, 0, 3.25, width=1.8, length=0.75), P("salon_vines_2", "greenhouse_vines", 12.24, 13.75, 90, 3.2, width=1.8, length=1.1),
-    P("salon_tiles_n1", "rest_salon_tiles", 12.875, 7.112), P("salon_tiles_n2", "rest_salon_tiles", 14.45, 7.112), P("salon_tiles_n3", "rest_salon_tiles", 17.55, 7.112), P("salon_tiles_n4", "rest_salon_tiles", 19.07, 7.112),
+    P("salon_tiles_n1", "rest_salon_tiles", 12.888, 7.112), P("salon_tiles_n2", "rest_salon_tiles", 14.438, 7.112), P("salon_tiles_n3", "rest_salon_tiles", 17.55, 7.112), P("salon_tiles_n4", "rest_salon_tiles", 19.1, 7.112),
     P("salon_tiles_w1", "rest_salon_tiles_long", 12.112, 8.2, 90), P("salon_tiles_w2", "rest_salon_tiles_long", 12.112, 13.75, 90),
     *[P(f"salon_plinth_s{i + 1}", "rest_salon_plinth", 13.07 + 1.94 * i, 14.838, 180) for i in range(4)], *[P(f"salon_plinth_e{i + 1}", "rest_salon_plinth", 19.838, 8.07 + 1.94 * i, -90) for i in range(4)],
     P("salon_sconce_6", "rest_sconce", 17.05, 7.1, 0, 1.75),

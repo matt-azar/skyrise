@@ -6,6 +6,14 @@ their own that share its origin (RANGE), so their scripts count from the same pl
 """
 from kit import *
 
+rounded = b
+
+
+def b(*a, r=None, **k):
+    """A rounded box draws 40 times what a plain one does, so a round too small to see is left out."""
+    return rounded(*a, r=r if r and r >= 0.009 else None, **k)
+
+
 RANGE = (0.3, -10.3)
 BLACK, POLISHED = "#17181a r0.42 m0.55", "#34363a r0.3 m0.85"
 BRASS, MARBLE, OAK = "#c2994a r0.25 m0.9", "#e9e5dc r0.16", "#a57f50 r0.62"
@@ -446,6 +454,166 @@ def pass_counter():
     return out
 
 
+# --- What fills the corners
+
+CABBAGE, SLAT = ["#6f9a52 r0.8", "#86ab62 r0.8", "#7a4a6a r0.75"], "#b08a58 r0.85"
+
+
+def slats(w, h, d, x, y, z):
+    """An open crate."""
+    out = [b(w, 0.015, d, x, y, z, SLAT)] + [b(0.03, h, 0.03, x + i * (w / 2 - 0.02), y, z + j * (d / 2 - 0.02), SLAT) for i in (-1, 1) for j in (-1, 1)]
+    for k in range(3):
+        at = y + 0.01 + k * h / 3
+        out += [b(w, h / 3 - 0.02, 0.012, x, at, z + j * d / 2, SLAT) for j in (-1, 1)] + [b(0.012, h / 3 - 0.02, d, x + i * w / 2, at, z, SLAT) for i in (-1, 1)]
+    return out
+
+
+def crate_stack():
+    """What came up from the market this morning."""
+    out = slats(0.62, 0.3, 0.42, -0.34, 0, 0) + slats(0.62, 0.3, 0.42, -0.32, 0.31, 0.01) + slats(0.62, 0.3, 0.42, 0.36, 0, 0.02) + [hit(1.35, 0.62, 0.45, 0, 0, 0)]
+    out += [b(0.58, 0.2, 0.38, -0.34, 0.05, 0, "#5d6b3a r0.95")] # A lining of straw and leaves hides how little is in the lowest.
+    out += heap(-0.32, 0.48, 0.01, 0.17, 8, 0.17, CABBAGE, 0.85) + heap(0.36, 0.14, 0.02, 0.19, 15, 0.1, ["#c9a35c r0.85", "#b8904c r0.85"], 0.8)
+    return out + leeks(0.22, 0.285, 0.06, 7)
+
+
+def low_shelf():
+    """Low open shelves for the big coppers. A blackboard hangs over them."""
+    w, h, d = 1.7, 0.98, 0.42
+    out = [hit(w, h, d, 0, 0, 0), *[b(0.04, h, d, i * (w / 2 - 0.02), 0, 0, WOOD_, r=0.006) for i in (-1, 1)], b(w + 0.06, 0.04, d + 0.03, 0, h - 0.04, 0, WOOD_, r=0.012), b(w - 0.06, h - 0.1, 0.012, 0, 0.05, -d / 2 + 0.008, WOOD_)]
+    out += [b(w - 0.06, 0.03, d - 0.02, 0, y, 0, WOOD_) for y in (0.08, 0.53)]
+    for k in range(4):
+        out += pot(-0.6 + k * 0.4, 0.11, 0, 0.155 - 0.008 * (k % 3), 0.27 - 0.03 * (k % 2), k != 2, sides=18)
+    for k in range(5):
+        out += saucepan(-0.64 + k * 0.32, 0.56, 0.01, 0.12 - 0.006 * k, 0.13, 90, k % 2 == 0) if k < 3 else mould(-0.64 + k * 0.32, 0.56, 0, 0.12, 0.22, k)
+    out += bowl(-0.5, h, 0, 0.18, 0.13, COPPER) + bowl(-0.5, h + 0.045, 0, 0.18, 0.13, COPPER) + mould(0.08, h, 0, 0.1, 0.17, 1) + mould(0.34, h, 0, 0.085, 0.13, 2)
+    return out + [lid for k in range(4) for lid in lid_of(0.65, h + 0.014 * k, 0, 0.15 - 0.012 * k, sides=18)[:2 if k == 3 else 1]]
+
+
+def bins():
+    """Oak barrels of flour and salt, with a scoop, and a basket of loaves."""
+    out = [hit(1.6, 0.68, 0.5, 0, 0, 0)]
+    for x, r, h, m in ((-0.52, 0.25, 0.68, "#f3eee2 r0.95"), (0.02, 0.22, 0.58, "#e3ded6 r0.7")):
+        out += [lathe([[0, 0], [r * 0.82, 0], [r, h * 0.5], [r * 0.84, h], [r * 0.78, h], [r * 0.78, h - 0.05], [0, h - 0.03]], x, 0, 0, "#8a6238 r0.8", sides=18), cyl(r * 1.54, 0.012, x, h - 0.05, 0, m)]
+        out += [lathe([[r * q, 0], [r * q + 0.006, 0.004], [r * q + 0.006, 0.03], [r * q, 0.034]], x, h * y - 0.017, 0, IRON, sides=18) for y, q in ((0.12, 0.88), (0.3, 0.955), (0.7, 0.955), (0.88, 0.89))]
+        out += [sph(r * 1.1, 0.09, r * 1.1, x, h - 0.075, 0, m, sides=14)]
+    out += [cyl(0.02, 0.16, 0.06, 0.62, 0.03, OAK, turn=[52, 25, 0]), lathe([[0, 0], [0.04, 0.005], [0.045, 0.1], [0.04, 0.1], [0, 0.01]], 0.03, 0.55, -0.04, TIN, sides=12, turn=[52, 25, 0])]
+    out += basket(0.52, 0, 0, 0.22, 0.42) + [q for k in range(5) for q in (b(0.075, 0.62 + 0.05 * (k % 3), 0.075, 0.44 + 0.045 * k, 0.05, -0.05 + 0.05 * (k % 3), "#bd8142 r0.8", r=0.036, turn=[5 * (k % 3) - 5, k * 20, 7 - 4 * k]),)]
+    return out
+
+
+def butcher():
+    """A block of end grain, worn hollow, with a cleaver left standing in it."""
+    w, d = 1.9, 0.85
+    out = [hit(w, 0.9, d, 0, 0, 0), b(w, 0.2, d, 0, 0.7, 0, "#c0935c r0.7", r=0.02), *[b(0.012, 0.202, d + 0.004, -w / 2 + 0.19 * k, 0.699, 0, "#8f6638 r0.8") for k in range(1, 10)], *legs(w - 0.06, d - 0.04, 0.7, OAK, 0.13), b(w - 0.16, 0.03, d - 0.14, 0, 0.2, 0, OAK)]
+    out += [b(w + 0.01, 0.025, d + 0.01, 0, y, 0, IRON, r=0.003) for y in (0.73, 0.845)]
+    out += [b(0.26, 0.15, 0.007, 0.5, 0.88, 0.12, STEEL, turn=[0, 24, 9]), cyl(0.032, 0.17, 0.7, 0.925, 0.03, "#2b1a10 r0.5", turn=[0, 24, -81])]
+    # A ham with the first slices off, bread, and a pumpkin that is too big for anything.
+    out += [b(0.52, 0.025, 0.3, -0.42, 0.9, 0.12, "#a5794b r0.75", r=0.01), lathe([[0, 0], [0.085, 0], [0.105, 0.05], [0.1, 0.14], [0.06, 0.25], [0.032, 0.33], [0.026, 0.4], [0, 0.4]], -0.42, 0.82, 0.12, "#9a5a34 r0.5", sides=18, turn=[0, 0, -96]), cyl(0.165, 0.004, -0.621, 1.039, 0.12, "#c96a62 r0.4", turn=[0, 0, 84]), sph(0.045, 0.045, 0.045, -0.215, 0.976, 0.12, BONE, sides=8), *[cyl(0.13, 0.004, -0.6 + 0.02 * k, 0.926 + 0.004 * k, 0.24, "#c96a62 r0.4") for k in range(3)]]
+    out += [sph(0.14, 0.24, 0.2, 0.06 + 0.06 * math.cos(k * math.tau / 8), 0.9, -0.17 + 0.06 * math.sin(k * math.tau / 8), "#d0762c r0.6", sides=10) for k in range(8)] + [cyl(0.03, 0.07, 0.06, 1.12, -0.17, "#6d7a3e r0.8", turn=[12, 0, 8])]
+    out += basket(-0.6, 0.23, 0, 0.24, 0.2) + heap(-0.6, 0.33, 0, 0.17, 12, 0.1, ["#7a2f3c r0.4", "#a8512c r0.45"]) + pot(0.02, 0.23, 0, 0.19, 0.26, True) + basket(0.6, 0.23, 0, 0.24, 0.2) + heap(0.6, 0.32, 0, 0.15, 6, 0.16, CABBAGE, 0.85)
+    return out
+
+
+def settle():
+    """A bench with a back, where the brigade waits to be shouted at."""
+    w = 1.6
+    out = [hit(w, 0.46, 0.42, 0, 0, 0), hit(w, 0.95, 0.05, 0, 0, -0.2), b(w, 0.04, 0.42, 0, 0.42, 0, WOOD_, r=0.012), b(w - 0.1, 0.07, 0.03, 0, 0.35, 0.16, WOOD_), b(w, 0.08, 0.035, 0, 0.87, -0.2, WOOD_, r=0.014)]
+    out += [b(0.05, 0.9 if j < 0 else 0.42, 0.05, i * (w / 2 - 0.04), 0, j * 0.18 - (0.01 if j < 0 else 0), WOOD_, r=0.01) for i in (-1, 1) for j in (-1, 1)]
+    out += [tube(bend([x - 0.1, 0.46, -0.2], [x - 0.02, 0.6, -0.2], [x - 0.1, 0.74, -0.2], [x, 0.88, -0.2]), 0.011, WOOD_, sides=6) for x in (-0.54, -0.18, 0.18, 0.54)] + [tube(bend([x + 0.1, 0.46, -0.2], [x + 0.02, 0.6, -0.2], [x + 0.1, 0.74, -0.2], [x, 0.88, -0.2]), 0.011, WOOD_, sides=6) for x in (-0.54, -0.18, 0.18, 0.54)]
+    out += [b(0.34, 0.03, 0.26, 0.6, 0.46, 0.02, LINEN, r=0.012), b(0.33, 0.025, 0.25, 0.605, 0.488, 0.02, "#2a6166 r0.95", r=0.01)]
+    return prop(out, merge=True, lods=True, seats=[{"at": [x, 0.46, 0.03], "size": [0.5, 0.9, 0.42]} for x in (-0.5, 0.05)])
+
+
+def milk_cans():
+    out = [hit(0.72, 0.6, 0.36, 0, 0, 0)]
+    for x, k in ((-0.19, 1.0), (0.18, 0.86)):
+        out += [lathe([[0, 0], [0.15 * k, 0], [0.155 * k, 0.02], [0.15 * k, 0.36 * k], [0.09 * k, 0.47 * k], [0.09 * k, 0.55 * k], [0.12 * k, 0.56 * k], [0.12 * k, 0.6 * k], [0.03, 0.62 * k], [0, 0.62 * k]], x, 0, 0, ZINC, sides=22), lathe([[0.152 * k, 0], [0.158 * k, 0.005], [0.158 * k, 0.03], [0.152 * k, 0.035]], x, 0.1, 0, BRASS, sides=22)]
+        out += [tube(bend([i * 0.1 * k, 0.5 * k, 0], [i * 0.17 * k, 0.5 * k, 0], [i * 0.165 * k, 0.38 * k, 0], [i * 0.145 * k, 0.37 * k, 0], steps=3), 0.009, ZINC, x, 0, 0, sides=6) for i in (-1, 1)]
+    return out
+
+
+def lid_rail():
+    """Copper lids on a brass rail, in order of size. The origin is on the wall, at the rail."""
+    out = [tube([[-0.56, 0, 0.05], [0.56, 0, 0.05]], 0.009, BRASS, sides=6)] + [b(0.02, 0.05, 0.055, i * 0.5, -0.025, 0.025, BRASS, r=0.005) for i in (-1, 1)]
+    x = -0.52
+    for k in range(5):
+        r = 0.13 - 0.014 * k
+        out += [lathe([[r - 0.002, 0], [r, 0.006], [r * 0.9, 0.013], [r * 0.4, 0.024], [0, 0.026]], x + r, -0.075 - r, 0.03, COPPER, sides=20, turn=[90, 0, 0]), tube(bend([-0.035, 0, 0.05], [-0.03, 0, 0.08], [0.03, 0, 0.08], [0.035, 0, 0.05], steps=3), 0.006, BRASS, x + r, -0.075 - r, 0, sides=6), tube([[0, 0, 0.055], [0, -0.085, 0.045]], 0.004, IRON, x + r, 0, 0, sides=5)]
+        x += r * 2 + 0.02
+    return out
+
+
+def brooms():
+    """A rail of brooms, a mop in its pail, and a dustpan. The origin is on the wall."""
+    out = [b(1.0, 0.07, 0.025, 0, 1.42, 0.02, WOOD_, r=0.008), hit(0.95, 0.4, 0.25, 0, 0, 0.15)]
+    for x, m, wide in ((-0.38, "#b98f4c r0.95", 0.26), (-0.06, "#3a2c22 r0.95", 0.32)):
+        out += [cyl(0.024, 1.35, x, 0.17, 0.1, OAK), b(wide, 0.05, 0.07, x, 0.15, 0.1, WOOD_, r=0.012), b(wide - 0.02, 0.15, 0.055, x, 0.003, 0.1, m, r=0.01), b(0.05, 0.05, 0.07, x, 1.43, 0.06, BRASS, r=0.01)]
+    out += [lathe([[0, 0], [0.12, 0], [0.155, 0.26], [0.16, 0.265], [0.146, 0.26], [0.115, 0.012], [0, 0.012]], 0.32, 0, 0.18, ZINC, sides=18), cyl(0.024, 1.3, 0.32, 0.18, 0.15, OAK, turn=[-3, 0, 0]), *[tube(bend([0, 0.34, 0], [0.05 * math.cos(a), 0.3, 0.05 * math.sin(a)], [0.09 * math.cos(a), 0.12, 0.09 * math.sin(a)], steps=3), 0.012, "#d8d0bd r0.95", 0.32, 0, 0.17, sides=5) for a in (k * math.tau / 11 for k in range(11))]]
+    return out + [b(0.22, 0.2, 0.012, 0.13, 1.08, 0.03, "#8c2f24 r0.4", r=0.004), b(0.03, 0.14, 0.02, 0.13, 1.28, 0.03, "#8c2f24 r0.4", r=0.008)]
+
+
+def console():
+    """A narrow shelf in the passage: carafes, napkins and candlesticks, ready to be taken."""
+    w, d = 1.5, 0.3
+    out = [hit(w, 0.88, d, 0, 0, 0), b(w, 0.035, d, 0, 0.845, 0, MARBLE, r=0.01), b(w - 0.06, 0.07, d - 0.05, 0, 0.775, 0, WOOD_, r=0.006), b(w - 0.12, 0.025, d - 0.06, 0, 0.2, 0, WOOD_, r=0.006)]
+    out += [tube(bend([i * (w / 2 - 0.05), 0, j * 0.1], [i * (w / 2 - 0.1), 0.25, j * 0.08], [i * (w / 2 - 0.03), 0.6, j * 0.1], [i * (w / 2 - 0.08), 0.8, j * 0.1]), 0.02, WOOD_, sides=8) for i in (-1, 1) for j in (-1, 1)]
+    for k in range(3): # Carafes of water.
+        x = -0.6 + 0.15 * k
+        out += [lathe([[0, 0], [0.05, 0], [0.058, 0.05], [0.045, 0.11], [0.02, 0.15], [0.02, 0.2], [0.03, 0.225], [0, 0.225]], x, 0.88, 0.04 * (-1) ** k, GLASS, sides=16), lathe([[0, 0], [0.046, 0], [0.053, 0.05], [0.042, 0.1], [0, 0.1]], x, 0.886, 0.04 * (-1) ** k, "#cfe4e6 r0.05 a0.5", sides=14)]
+    out += [b(0.2, 0.012, 0.2, -0.05, 0.88 + 0.013 * k, 0, LINEN, r=0.005, turn=[0, 3 * (k % 3) - 3, 0]) for k in range(9)]
+    for x in (0.22, 0.36): # Candlesticks.
+        out += [lathe([[0, 0], [0.045, 0], [0.03, 0.015], [0.012, 0.04], [0.016, 0.11], [0.01, 0.16], [0.024, 0.175], [0, 0.18]], x, 0.88, 0, SILVER, sides=14), cyl(0.02, 0.16 if x < 0.3 else 0.09, x, 1.055, 0, "#f3ead4 r0.6")]
+    out += [lathe([[0, 0], [0.09, 0], [0.115, 0.13], [0.12, 0.2], [0.112, 0.2], [0.085, 0.01], [0, 0.01]], 0.59, 0.88, 0, SILVER, sides=22)]
+    for k in range(4): # Tureens and stacked plates below.
+        x = -0.51 + k * 0.34
+        out += lathe_tureen(x, 0.225, 0, 0.115) if k % 2 else [lathe([[0, 0], [0.075, 0], [0.12, 0.016], [0.122, 0.02], [0, 0.02]], x, 0.225 + 0.021 * j, 0, CHINA if j % 5 else DUTCH, sides=16) for j in range(9)]
+    return out
+
+
+def tray_stand():
+    """Trays on edge in an oak rack, and two folding stands for them."""
+    out = [hit(1.1, 0.85, 0.3, 0, 0, 0), b(0.76, 0.03, 0.28, -0.16, 0.12, 0, OAK), *[b(0.035, 0.7, 0.28, x, 0, 0, OAK, r=0.006) for x in (-0.54, 0.22)], b(0.76, 0.03, 0.03, -0.16, 0.62, -0.12, OAK), b(0.76, 0.03, 0.03, -0.16, 0.4, 0.12, OAK)]
+    for k in range(4):
+        out += [lathe([[0, 0], [0.26, 0], [0.285, 0.018], [0.288, 0.024], [0.255, 0.01], [0, 0.008]], -0.16, 0.44, -0.07 + 0.05 * k, SILVER if k % 2 == 0 else BRASS, sides=26, turn=[79, 0, 0])]
+    for k in range(2):
+        x = 0.36 + 0.13 * k
+        out += [tube([[x - 0.02, 0, 0.1], [x + 0.02, 0.84, -0.09]], 0.012, WOOD_, sides=6), tube([[x + 0.03, 0, 0.08], [x - 0.01, 0.84, -0.12]], 0.012, WOOD_, sides=6), b(0.09, 0.02, 0.02, x, 0.8, -0.1, WOOD_), b(0.05, 0.006, 0.16, x + 0.01, 0.82, -0.05, PEACOCK, turn=[62, 0, 0])]
+    return out
+
+
+def platters():
+    """Fish platters on a plate rail, too good to use. The origin is on the wall, at the rail."""
+    out = [b(1.9, 0.03, 0.13, 0, 0, 0.065, WOOD_, r=0.008), b(1.9, 0.02, 0.015, 0, 0.03, 0.12, WOOD_, r=0.004), *[tube(bend([x, -0.16, 0.01], [x, -0.12, 0.05], [x, -0.01, 0.1], steps=4), 0.011, BRASS, sides=6) for x in (-0.75, 0.75)]]
+    for k in range(5):
+        x, r = -0.74 + 0.37 * k, 0.165 if k % 2 == 0 else 0.13
+        m = SILVER if k % 2 == 0 else CHINA
+        out += [lathe([[0, 0], [r * 0.62, 0], [r * 0.97, 0.016], [r, 0.022], [r * 0.66, 0.01], [0, 0.008]], x, 0.032 + r * 0.98, 0.045, m, sides=26, turn=[80, 0, 0])]
+        if m == CHINA:
+            out += [lathe([[r * 0.84, 0.0165], [r * 0.95, 0.0215]][::-1], x, 0.032 + r * 0.98, 0.047, DUTCH, sides=26, turn=[80, 0, 0])]
+    return out
+
+
+def hamper():
+    m = "#a9824d r0.9"
+    out = [hit(0.66, 0.72, 0.48, 0, 0, 0), b(0.62, 0.62, 0.44, 0, 0.03, 0, m, r=0.03), b(0.67, 0.06, 0.49, 0, 0.65, 0, m, r=0.02)]
+    out += [b(0.635 + 0.004 * (k % 2), 0.02, 0.455 + 0.004 * (k % 2), 0, 0.06 + 0.052 * k, 0, "#8a6536 r0.9", r=0.008) for k in range(11)]
+    return out + [b(0.03, 0.62, 0.02, x, 0.03, 0.225, "#8a6536 r0.9", r=0.006) for x in (-0.24, -0.08, 0.08, 0.24)] + [b(0.2, 0.012, 0.16, 0.2, 0.64, 0.2, LINEN, r=0.005, turn=[14, 0, 0]), b(0.18, 0.2, 0.012, 0.2, 0.46, 0.258, LINEN, r=0.005), b(0.08, 0.05, 0.03, -0.1, 0.62, 0.245, BRASS, r=0.008)]
+
+
+def fire_buckets():
+    out = [b(0.72, 0.09, 0.025, 0, 0.3, 0.02, WOOD_, r=0.008)]
+    for x in (-0.19, 0.19):
+        out += [lathe([[0, 0], [0.09, 0], [0.125, 0.22], [0.13, 0.225], [0.118, 0.22], [0.085, 0.012], [0, 0.012]], x, 0, 0.15, "#a32a20 r0.35", sides=18), cyl(0.21, 0.01, x, 0.185, 0.15, "#c8b07c r0.95"), tube(bend([-0.12, 0.215, 0.15], [-0.08, 0.31, 0.1], [0, 0.34, 0.06], [0.08, 0.31, 0.1], [0.12, 0.215, 0.15], steps=4), 0.005, IRON, x, 0, 0, sides=5), b(0.02, 0.05, 0.05, x, 0.315, 0.05, BRASS, r=0.006)]
+    return out + [cyl(0.018, 0.07, 0.21, 0.19, 0.17, "#5a3a22 r0.9", turn=[24, 0, 40])]
+
+
+REMARK = "restaurant/cellar/remark" # Something handled for a moment, with a few words about it.
+
+
+def few_words(prompt, size, at, noise, *lines):
+    return dict(prompt=prompt, size=size, at=at, noise=noise, lines=list(lines))
+
+
 PROPS = {
     "rest_kitchen_range": prop(piano(), merge=True, lods=True, **script("range")),
     "rest_kitchen_rack": prop(rack(), merge=True, lods=True),
@@ -467,6 +635,10 @@ PROPS = {
     "rest_kitchen_silver": prop(silver_bench(), merge=True, lods=True, **script("silver")), "rest_kitchen_aprons": prop(coat_rail(), merge=True, **script("aprons")),
     "rest_kitchen_warmer": prop(warmer(), merge=True, lods=True, **script("warmer")), "rest_kitchen_bells": prop(bell_board(), merge=True, **script("bells")),
     "rest_kitchen_mirror": waiters_mirror(), "rest_kitchen_sign": prop([], **script("sign")),
+    "rest_kitchen_crates": prop(crate_stack(), merge=True, lods=True), "rest_kitchen_low_shelf": prop(low_shelf(), merge=True, lods=True), "rest_kitchen_bins": prop(bins(), merge=True, lods=True),
+    "rest_kitchen_butcher": prop(butcher(), merge=True, lods=True), "rest_kitchen_settle": settle(), "rest_kitchen_milk_cans": prop(milk_cans(), merge=True, lods=True, script=REMARK), "rest_kitchen_lids": prop(lid_rail(), merge=True, lods=True),
+    "rest_kitchen_brooms": prop(brooms(), merge=True, lods=True, script=REMARK), "rest_kitchen_console": prop(console(), merge=True, lods=True), "rest_kitchen_trays": prop(tray_stand(), merge=True, lods=True, script=REMARK),
+    "rest_kitchen_platters": prop(platters(), merge=True, lods=True), "rest_kitchen_hamper": prop(hamper(), merge=True, script=REMARK), "rest_kitchen_buckets": prop(fire_buckets(), merge=True, script=REMARK),
 }
 
 N, S, W, E = -14.84, -5.1, -7.9, 11.9 # The faces of the kitchen's walls.
@@ -500,7 +672,7 @@ PLACES = [
     P("kitchen_table", "rest_kitchen_table", -3.4, -7.55), P("kitchen_stool_c", "rest_kitchen_stool", -4.0, -6.8, yaw=30), P("kitchen_stool_d", "rest_kitchen_stool", -2.7, -8.32),
     P("kitchen_pass", "rest_kitchen_pass", 6.1, -7.9),
     *[P(f"kitchen_globe_{i}", "rest_kitchen_globe", x, z) for i, (x, z) in enumerate([(-5.5, -12.8), (-1.2, -13.0), (3.4, -13.0), (8.0, -12.4), (-5.6, -7.4), (-1.0, -7.6), (3.4, -7.4), (9.2, -7.2), (10, -3.0), (10, 0.4), (10, 3.9)])],
-    *bands("s", "x", -8, S, 180, *[2] * 8), *bands("n", "x", -8, N, 0, *[2] * 10), *bands("w1", "z", -15, W, 90, 2, 2), *bands("w2", "z", -8, W, 90, 2, 1), *bands("e1", "z", -15, E, -90, 2, 2, 1), *bands("e2", "z", -7.4, E, -90, 1.4, 1),
+    *bands("s", "x", -8, S, 180, *[2] * 8, 1.4), *bands("n", "x", -8, N, 0, *[2] * 10), *bands("w1", "z", -15, W, 90, 2, 2), *bands("w2", "z", -8, W, 90, 2, 1), *bands("e1", "z", -15, E, -90, 2, 2, 1), *bands("e2", "z", -7.4, E, -90, 1.4, 1),
     # Things to read.
     paper("kitchen_cookbook", 2.4, -5.42, 180, 1.075, "restaurant_kitchen/cookbook"), paper("kitchen_rota", 9.4, N + 0.02, 0, 1.62, "restaurant_kitchen/rota", standing=True, fixed=True),
     paper("kitchen_slip_a", -4.3, N + 0.02, 0, 1.52, "restaurant_kitchen/ivy_1", standing=True), paper("kitchen_slip_b", -4.05, N + 0.02, 0, 1.75, "restaurant_kitchen/ivy_2", standing=True), paper("kitchen_slip_c", -6.75, N + 0.02, 0, 1.56, "restaurant_kitchen/ivy_3", standing=True),
@@ -510,6 +682,20 @@ PLACES = [
     P("kitchen_bells", "rest_kitchen_bells", 11.9, 1.1, -90), P("kitchen_sign_out", "rest_kitchen_sign", 10, 5.4, 180, y=2.42, text="SORTIE"), P("kitchen_sign_in", "rest_kitchen_sign", 10, 5.6, 0, y=2.42, text="ENTRÉE"), P("kitchen_sign_kitchen", "rest_kitchen_sign", 10, -4.9, 0, y=2.42, text="CUISINE"), P("kitchen_sign_room", "rest_kitchen_sign", 10, -5.1, 180, y=2.42, text="SALLE"),
     paper("kitchen_manners", 11.88, -3.7, -90, 1.6, "restaurant_kitchen/manners", standing=True, fixed=True),
     *bands("p1", "z", -5, 8.1, 90, 2, 2, 2, 1.4), *bands("p2", "z", -5, E, -90, 2, 1), *bands("p3", "z", -0.8, E, -90, 2, 2),
+    # The south wall's east half, and the corner by the way out.
+    P("kitchen_low_shelf", "rest_kitchen_low_shelf", 6.2, S - 0.25, 180), P("kitchen_crates", "rest_kitchen_crates", 8.25, S - 0.27, 180), P("kitchen_bins", "rest_kitchen_bins", W + 0.32, -6.95, 90),
+    P("kitchen_brooms", "rest_kitchen_brooms", 11.3, S - 0.03, 180, **few_words("Sweep a little", [0.4, 1.0, 0.24], [-0.22, 0.9, 0.1], "bowling_sweep", "Nothing. The floor was clean already.", "One crumb. It was not there before.", "The brooms hang in order of rank.")),
+    # The butcher's block in the open floor, under hams and herbs, and the east wall.
+    P("kitchen_butcher", "rest_kitchen_butcher", 7.4, -10.9), P("kitchen_gantry", "rest_larder_gantry", 7.4, -10.9),
+    *[P(f"kitchen_hung_{n}", "rest_larder_hanging", 7.4 + x, -10.9, yaw, 2.6, what=w) for n, x, w, yaw in (("ham", -0.98, "ham", 60), ("bay", -0.62, "bay", 0), ("sausage", -0.2, "sausage", 30), ("thyme", 0.22, "thyme", 80), ("garlic", 0.6, "garlic", 0), ("ham_b", 0.98, "ham", 200))],
+    P("kitchen_settle", "rest_kitchen_settle", E - 0.27, -12.2, -90), P("kitchen_lids_a", "rest_kitchen_lids", E, -13.65, -90, 1.8), P("kitchen_lids_b", "rest_kitchen_lids", E, -10.65, -90, 1.8), P("kitchen_lids_c", "rest_kitchen_lids", W, -10.72, 90, 1.8),
+    P("kitchen_milk_cans", "rest_kitchen_milk_cans", E - 0.24, -10.65, -90, **few_words("Knock on a can", [0.76, 0.66, 0.42], [0, 0.32, 0.01], "hotel_cloche", "Full. It comes up at five, and nobody has seen who brings it.", "Milk. For the sauces, and for a cat.")),
+    # The passage's east side, kept shallow, and its south corners.
+    P("kitchen_console", "rest_kitchen_console", E - 0.2, 1.1, -90), P("kitchen_trays", "rest_kitchen_trays", E - 0.2, -3.3, -90, **few_words("Balance a tray", [0.76, 0.76, 0.36], [-0.16, 0.5, 0.01], "hotel_cloche", "Three fingers, shoulder high. Nobody applauds.", "It is heavier when it is empty.", "There. You have been promoted, and then forgiven.")),
+    P("kitchen_buckets", "rest_kitchen_buckets", E, -4.5, -90, 1.3, **few_words("Fire buckets", [0.7, 0.36, 0.26], [0, 0.17, 0.13], "restaurant_kitchen_rub", "Sand. And the end of a good cigar.", "Not for the crêpes. The crêpes are supposed to do that.")),
+    P("kitchen_platters_a", "rest_kitchen_platters", E, -3.3, -90, 2.1), P("kitchen_platters_b", "rest_kitchen_platters", 8.1, -1.75, 90, 2.1), P("kitchen_clock_b", "rest_kitchen_clock", 8.1, 1.05, 90, 2.35),
+    P("kitchen_hamper", "rest_kitchen_hamper", 8.55, 5.08, 180, **few_words("Lift the lid", [0.66, 0.2, 0.48], [0, 0.66, 0.02], "airport_cloth", "Napkins. One is still folded into a swan.", "Forty napkins, for one guest. He must cry at the duck.", "Ivy takes them down at midnight. They come back warm.")),
+    P("kitchen_chair", "rest_chair", 11.42, 4.92, 215),
 ]
 LIGHTS = [
     *[glow(f"kitchen_globe_{i}", x, z, 2.3, e, r) for i, (x, z, e, r) in enumerate([(-5.5, -12.8, 0.8, 6), (-1.2, -13.0, 0.85, 6), (3.4, -13.0, 0.85, 6), (8.0, -12.4, 0.8, 6), (-5.6, -7.4, 0.8, 6), (-1.0, -7.6, 0.85, 6), (3.4, -7.4, 0.8, 6), (9.2, -7.2, 0.8, 5), (10, -3.0, 0.7, 5), (10, 0.4, 0.7, 5), (10, 3.9, 0.7, 5)])],
@@ -521,4 +707,6 @@ VIEWS = [
     {"name": "pass", "at": [4.6, 1.67, -10.6], "yaw": -145, "pitch": -8}, {"name": "scullery", "at": [-3.2, 1.67, -12.4], "yaw": 55, "pitch": -12}, {"name": "saucier", "at": [1.2, 1.67, -12.3], "yaw": 10, "pitch": -8},
     {"name": "north", "at": [9.8, 1.67, -11.2], "yaw": 55, "pitch": -6}, {"name": "south", "at": [-0.6, 1.67, -8.6], "yaw": 180, "pitch": -6}, {"name": "desk", "at": [4.4, 1.67, -7.2], "yaw": 160, "pitch": -6}, {"name": "passage", "at": [11.3, 1.67, 4.8], "yaw": 22, "pitch": -6}, {"name": "silver", "at": [10.6, 1.67, -0.9], "yaw": 70, "pitch": -14},
 ]
+VIEWS += [{"name": "block", "at": [4.6, 1.67, -12.4], "yaw": -118, "pitch": -6}, {"name": "block_near", "at": [7.6, 1.67, -9.2], "yaw": 5, "pitch": -24}, {"name": "east", "at": [8.9, 1.67, -9.3], "yaw": -48, "pitch": -8}, {"name": "corner", "at": [7.6, 1.67, -7.0], "yaw": 195, "pitch": -12}, {"name": "west", "at": [-5.2, 1.67, -8.6], "yaw": 105, "pitch": -10},
+          {"name": "passage_east", "at": [9.3, 1.67, -0.9], "yaw": -110, "pitch": -8}, {"name": "passage_trays", "at": [9.6, 1.67, -1.9], "yaw": -50, "pitch": -8}, {"name": "passage_south", "at": [10.0, 1.67, 1.6], "yaw": 180, "pitch": -14}]
 VIEWS += [{"name": "at_" + job.lower(), "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": f"Generated/Props/Kitchen{job}/Station", "use": True} for job in ("Consomme", "Sole", "Sauces", "Board", "Sink", "Silver")]

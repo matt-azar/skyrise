@@ -9,7 +9,6 @@ from kit import *
 TOP = 0.84
 VERDE, ENAMEL, FROST = "#1f3a35 r0.14", "#0f4a50 r0.18 m0.1", "#e8f2ec r0.06 a0.09"
 MARBLE = "#cfc8b6 r0.22" # Under the cheese.
-SILVER = "#dcdad2 r0.2 m0.82" # Less of a mirror than the kit's, as these stand far from the reflection's middle.
 DARK = "#2a1a12 r0.4"
 
 
@@ -175,7 +174,7 @@ PROPS = {
 Z = 6.1
 PLACES = [
     P("carts_duck", "rest_carts_duck", -9.55, Z), P("carts_book", "rest_carts_book", -7.85, 5.98), P("carts_tube", "rest_carts_tube", -7.35, 5.56, 0, 1.4),
-    P("carts_suzette", "rest_carts_suzette", -5.75, Z), P("carts_cheese", "rest_carts_cheese", 5.05, Z + 0.1), P("carts_sweets", "rest_carts_sweets", 7.35, Z, look=True),
+    P("carts_suzette", "rest_carts_suzette", -5.75, Z), P("carts_cheese", "rest_carts_cheese", 5.05, Z + 0.1), P("carts_sweets", "rest_carts_sweets", 7.35, Z),
 ]
 LIGHTS = [] # The sconces of the dining room are right above.
 

@@ -131,6 +131,19 @@ def jar_shelf():
     return prop(parts, merge=True, script="restaurant/larder/jars")
 
 
+def terrine_shelf():
+    """Terrines, a raised pie and jellies, on a shelf over the counter. Its back is 0.14 behind."""
+    parts = [b(1.7, 0.035, 0.27, 0, 1.72, 0, WOOD_, r=0.01), tube([[-0.83, 1.8, 0.125], [0.83, 1.8, 0.125]], 0.006, BRASS, sides=6)]
+    for i in (-1, 1):
+        parts += [tube(bend([i * 0.7, 1.5, -0.12], [i * 0.7, 1.58, -0.04], [i * 0.7, 1.7, 0.09]), 0.013, BRASS, sides=7), tube([[i * 0.83, 1.75, 0.125], [i * 0.83, 1.8, 0.125]], 0.006, BRASS, sides=6)]
+    for x, m in ((-0.66, "#1f6468 r0.25"), (0.08, "#8a5a34 r0.3")): # Long ones with lids.
+        parts += [b(0.3, 0.1, 0.14, x, 1.755, 0, m, r=0.02), b(0.31, 0.03, 0.15, x, 1.85, 0, m, r=0.012), sph(0.035, 0.03, 0.035, x, 1.878, 0, GILT, sides=10)]
+    parts += [lathe([[0, 0], [0.1, 0], [0.108, 0.1], [0.118, 0.11], [0.1, 0.13], [0, 0.145]], -0.28, 1.755, 0, "#c98f4a r0.6", sides=20)] + [b(0.05, 0.006, 0.024, -0.28 + 0.05 * math.cos(k * 1.26), 1.89, 0.05 * math.sin(k * 1.26), "#a86c30 r0.6", r=0.002, turn=[0, -72 * k, 8]) for k in range(5)]
+    for x, m in ((0.44, "#c9862c r0.05 a0.8"), (0.68, "#a8323a r0.05 a0.8")): # Jellies that never quite stop moving.
+        parts += [lathe([[0, 0], [0.09, 0], [0.105, 0.01], [0, 0.012]], x, 1.755, 0, CHINA, sides=22), lathe([[0.08, 0], [0.074, 0.05], [0.055, 0.056], [0.05, 0.1], [0.03, 0.106], [0.024, 0.13], [0, 0.138]], x, 1.767, 0, m, sides=16)]
+    return prop(parts, merge=True, lods=True)
+
+
 def churn():
     parts = legs(1.5, 0.5, 0.36, WOOD_) + [b(1.56, 0.045, 0.56, 0, 0.355, 0, WOOD_, r=0.012)]
     # The bucket: staves under three hoops, and the can inside.
@@ -298,7 +311,7 @@ PROPS = {f"rest_larder_{k}": v for k, v in {
     "oyster_bench": oyster_bench(), "bench_pile": prop([], script="restaurant/larder/pile"), "counter": counter(), "island": island(), "gantry": gantry(), "herb_rail": herb_rail(), "pendant": pendant(), "chest": chest(), "jar_shelf": jar_shelf(),
     "churn": churn(), "ice_pile": ice_pile(), "tank": tank(), "stand": stand(), "desk": desk(), "stool": stool(), "phonograph": phonograph(), "desk_lamp": desk_lamp(), "barometer": barometer(), "knot_board": knot_board(),
     "ship": bottle_cradle(), "rope_coil": rope_coil(), "speaking_tube": tube_mouth(), "scale": scale(), "slicer": slicer(), "butter": butter(), "caviar": caviar(), "hanging": prop([], script="restaurant/larder/hanging"),
-    "band_775": band_(7.74), "band_610": band_(6.09), "drain": drain(), "cask": cask(), "crates": crates(), "tap": prop([], script="tap"), "lemons": lemons(),
+    "band_775": band_(7.74), "band_610": band_(6.09), "drain": drain(), "cask": cask(), "crates": crates(), "tap": prop([], script="tap"), "lemons": lemons(), "terrines": terrine_shelf(),
 }.items()}
 
 
@@ -324,6 +337,7 @@ PLACES = [
     sign("opening", 15.3, S - 0.012, 180, 1.45), L("speaking_tube", "speaking_tube", 14.25, S - 0.005, 180, 1.5),
     # The marble counter.
     L("counter", "counter", 18.2, S - 0.32, 180), L("slicer", "slicer", 18.95, S - 0.33, 180, TOP), L("scale", "scale", 18.3, S - 0.36, 180, TOP), L("butter", "butter", 17.85, S - 0.3, 180, TOP), L("tap", "tap", 17.3, S - 0.32, 180, spout=[0, 1.3, 0.03], fall=0.34),
+    L("terrines", "terrines", 18.35, S - 0.15, 180),
     # The sorbet and the ice.
     L("churn", "churn", 17.75, N + 0.29), sign("churn_card_churn", 18.72, N + 0.012, 0, 1.45), L("ice_pile", "ice_pile", 19.3, N + 0.47),
     L("tank", "tank", 19.47, -1.95, -90), sign("notice", E - 0.012, -1.12, -90, 1.86), L("stand", "stand", 19.55, 0.0, -90),

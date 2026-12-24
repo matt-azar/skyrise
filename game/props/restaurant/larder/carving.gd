@@ -72,6 +72,7 @@ func _ready() -> void:
 	_lines.look.shader = preload("res://game/props/restaurant/larder/ice_guide.gdshader")
 	_lines.look.render_priority = 2
 	_lines.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_lines.visibility_range_end = 2.6 # They show through things, so not as far as the next room.
 	_lines.set_hollow(1.0)
 	_table.add_child(_lines)
 	await FloorManager.breathe(self)

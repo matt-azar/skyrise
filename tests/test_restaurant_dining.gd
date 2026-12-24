@@ -116,6 +116,7 @@ func test_restaurant_dining_table_seven() -> void:
 	check(restaurant().has_star(), "no third star after seven courses")
 	equal(seven.stage, RestDiningSeven.PAID, "the end of dinner")
 	check(seven.crumbs, "no crumbs after dinner")
+	game.player.stand()
 
 
 func use_seated(thing: Interactable, what: String) -> void:

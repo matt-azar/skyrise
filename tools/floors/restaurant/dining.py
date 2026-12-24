@@ -257,7 +257,7 @@ PROPS = {
         *[b(0.2, 0.008, 0.2, -0.49 + 0.002 * (k % 3), 0.762 + 0.0085 * k, -0.12, LINEN, r=0.003, turn=[0, 2 * (k % 2), 0]) for k in range(12)],
         lathe([[0, 0], [0.09, 0], [0.138, 0.012], [0.14, 0.015], [0.09, 0.006], [0, 0.006]], 0.48, TOP, 0.0, CHINA, sides=28), lathe([[0.135, 0.0152], [0.118, 0.0118]], 0.48, TOP, 0, "#1f6468 r0.35", sides=28)], merge=True, script="restaurant/dining/folding"),
     "rest_dining_lectern": prop([
-        lathe([[0, 0], [0.2, 0], [0.21, 0.03], [0.1, 0.07], [0.05, 0.16], [0.036, 0.6], [0.05, 0.9], [0.09, 1.0], [0, 1.0]], 0, 0, 0, WOOD, sides=18), b(0.6, 0.03, 0.7, 0, 1.13, 0, WOOD, r=0.012, turn=[38, 0, 0]), hit(0.5, 1.3, 0.4, 0, 0, 0),
+        lathe([[0, 0], [0.2, 0], [0.21, 0.03], [0.1, 0.07], [0.05, 0.16], [0.036, 0.6], [0.05, 0.9], [0.09, 1.0], [0, 1.0]], 0, 0, 0, WOOD, sides=18), b(0.6, 0.03, 0.7, 0, 1.13, 0, WOOD, r=0.012, turn=[38, 0, 0]), hit(0.5, 0.95, 0.36, 0, 0, 0), # Below the page, whose lines are used.
         *[tube(bend([i * 0.04, 0.55, 0.02], [i * 0.16, 0.75, 0.04], [i * 0.2, 0.95, 0.05], [i * 0.1, 1.02, 0.05], [i * 0.08, 0.95, 0.05]), 0.012, GILT, sides=6) for i in (-1, 1)]], merge=True, script="restaurant/dining/lectern"),
     "rest_dining_violin": prop([ # A music stand of bronze stems, and a stool with an open case.
         *[tube(bend([0.25 * math.cos(a), 0.0, 0.25 * math.sin(a)], [0.12 * math.cos(a), 0.06, 0.12 * math.sin(a)], [0, 0.25, 0]), 0.012, BRONZE, sides=6) for a in (0.5, 2.6, 4.7)], tube([[0, 0.2, 0], [0, 1.05, 0]], 0.012, BRONZE, sides=8),
@@ -310,7 +310,7 @@ PLACES += [P("dining_laying", "rest_dining_laying", -2.05, 10.3, FLIP), P("dinin
 PLACES += [P("dining_lectern", "rest_dining_lectern", -2.95, 6.75, FLIP - 20), P("dining_violin", "rest_dining_violin", 2.65, 6.75, 0)]
 PLACES += [P("dining_grand_west", "rest_dining_grand", -9.55, 10.5), P("dining_grand_east", "rest_dining_grand", 9.55, 11.0, 60)]
 PLACES += [P("dining_buffet_west", "rest_dining_buffet", WEST + 0.29, 7.2, 90), P("dining_buffet_east", "rest_dining_buffet", EAST - 0.29, 7.9, -90)]
-PLACES += [P(f"dining_fern_{k}", "rest_dining_fern", x, z, 50 * k) for k, (x, z) in enumerate(((-8, 14.5), (8, 14.5), (-11.65, 5.85), (11.65, 5.85)))]
+PLACES += [P(f"dining_fern_{k}", "rest_dining_fern", x, z, 50 * k) for k, (x, z) in enumerate(((-8, 14.5), (8, 14.5), (-11.4, 6.15), (11.4, 6.15)))]
 # Walls.
 PLACES += [P(f"dining_window_{k + 1}", "rest_dining_window", x, SOUTH - 0.02, FLIP) for k, x in enumerate((-10, -6, -2, 2, 6, 10))]
 PLACES += [P(f"dining_under_{k + 1}", "rest_dining_under", x, SOUTH, FLIP) for k, x in enumerate((-10, -6, -2, 2, 6, 10))]

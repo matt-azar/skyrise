@@ -52,7 +52,7 @@ def frame(w, h, mat=WOOD, depth=0.07, thick=0.045, leaves=True):
         if leaves:
             parts.append(sph(0.035, 0.12, 0.02, i * (a + 0.05), h * 0.5, 0.03, GILT, sides=8))
     if leaves: # A lily over the middle.
-        parts += [b(0.05, 0.15, 0.018, 0.045 * i, h + 0.13 - 0.012 * abs(i), 0.05, GILT, r=0.008, turn=[0, 0, -22 * i]) for i in (-2, -1, 0, 1, 2)]
+        parts += [b(0.05, 0.15, 0.018, 0.045 * i, h + 0.13 - 0.012 * abs(i), 0.05, GILT, turn=[0, 0, -22 * i]) for i in (-2, -1, 0, 1, 2)]
     return parts
 
 

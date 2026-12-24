@@ -2,7 +2,7 @@ class_name RestCartsKit
 ## What the trolleys share: things cut from the solid, food paint, fire and sauce.
 
 const FOLDER := "res://game/props/restaurant/carts/"
-const SILVER := "#dcdad2 r0.2 m0.82"
+const SILVER := "#c9c8c2 r0.22 m0.95"
 const GILT := "#b08a45 r0.34 m0.85"
 const COPPER := "#b8663c r0.28 m0.85"
 const CHINA := "#efeadd r0.22"

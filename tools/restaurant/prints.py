@@ -27,7 +27,7 @@ CAPPIELLO, BONNARD = "Leonetto Cappiello", "Pierre Bonnard"
 WHOLE = (.012, .01, .988, .99)
 PRINTS = {
 	# For guests.
-	"chat_noir": ("front", 1000, rijks(200463545), (.016, .012, .954, .958), 1.35, "Tournée du Chat Noir", STEINLEN, "1896", "The cabaret closed a year later. The cat is still working."),
+	"chat_noir": ("front", 1000, rijks(200463545), (.016, .012, .963, .958), 1.35, "Tournée du Chat Noir", STEINLEN, "1896", "The cabaret closed a year later. The cat is still working."),
 	"absinthe": ("front", 1000, loc(2004666053), ((.115, .043), (.878, .054), (.857, .912), (.092, .902)), 1.25, "Absinthe J. Édouard Pernot", CAPPIELLO, "about 1902", "France banned absinthe in 1915."),
 	"moulin_rouge": ("front", 1000, rijks(200438286), (.036, .026, .965, .974), 1.7, "Moulin Rouge, La Goulue", LAUTREC, "1891", "His first poster. He was twenty-seven."),
 	"divan_japonais": ("front", 1000, rijks(200398741), (.032, .022, .97, .978), .8, "Divan Japonais", LAUTREC, "1893", "The singer is Yvette Guilbert. Her head did not fit."),
@@ -41,7 +41,7 @@ PRINTS = {
 	"boldoot": ("guests", 1000, aic(16876), (.02, .015, .98, .985), .71, "J.C. Boldoot, Eau de Cologne", LIVEMONT, "about 1899", "A Belgian drew it for a perfumer in Amsterdam."),
 	"heure_du_silence": ("guests", 900, cma(79261), WHOLE, .7, "L'Heure du silence", "Henri Meunier", "1897", "\"The Hour of Silence.\" It does not say which hour."),
 	"van_houten": ("guests", 1000, rijks(200445344), (.035, .02, .97, .98), 1.5, "Van Houten's Cocoa", LIVEMONT, "1897", "The words are English. The steam needs no translation."),
-	"driessen": ("guests", 1000, rijks(200442049), (.045, .028, .958, .975), .77, "Cacao A. Driessen", LIVEMONT, "1900", "Cocoa, in 1900. Everybody has flowers in their hair."),
+	"sagot": ("guests", 1000, cma(148502), WHOLE, 2.45, "Librairie Ed. Sagot", CHERET, "1891", "Sagot sold posters. This one tells you where."),
 	"amandines": ("guests", 1000, loc(2004665774), ((.12, .11), (.842, .105), (.837, .922), (.118, .917)), 1.35, "Amandines de Provence", CAPPIELLO, "about 1900", "They won a silver medal at the Paris Exposition of 1900."),
 	# For the people who work here.
 	"marquet": ("back", 768, rijks(200438288), (.04, .027, .968, .968), 1.21, "Encre L. Marquet", "Eugène Grasset", "1892", "\"The best of all inks.\" She is still thinking what to write."),

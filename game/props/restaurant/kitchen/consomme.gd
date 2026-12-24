@@ -110,7 +110,7 @@ func _build() -> void:
 		lump.rotation.y = way
 		_floats.append(lump)
 	for i: int in 9:
-		_bubbles.append(ball(0.011, POT + Vector3(cos(i * 2.4) * 0.05 * sqrt(float(i)), DEEP + 0.002, sin(i * 2.4) * 0.05 * sqrt(float(i))), "#efe4c6 r0.1 a0.6"))
+		_bubbles.append(part(RestKitchen.orb(Vector3.ONE * 0.022, "#efe4c6 r0.1 a0.6", 8), POT + Vector3(cos(i * 2.4) * 0.05 * sqrt(float(i)), DEEP + 0.002, sin(i * 2.4) * 0.05 * sqrt(float(i)))))
 	_flame = part(RestKitchen.flames(), POT - Vector3(0, 0.025, 0))
 	_flame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	cylinder(0.012, 0.05, VALVE + Vector3(0, 0.025, 0), RestKitchen.BRASS)

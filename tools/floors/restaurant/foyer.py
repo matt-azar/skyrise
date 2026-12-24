@@ -16,12 +16,21 @@ FACE = 0.105 # From a wall's middle line to its face.
 
 def lily(x, y, z, size, mat=OPAL, turn=None):
     """An opal lily shade that opens upward."""
-    return lathe([[0, 0], [size * 0.3, 0], [size * 0.42, size * 0.35], [size * 0.44, size * 0.8], [size * 0.62, size * 1.2], [size, size * 1.55], [size * 0.96, size * 1.56], [size * 0.5, size * 1.15], [size * 0.34, size * 0.7], [0, size * 0.3]], x, y, z, mat, sides=14, turn=turn)
+    return lathe([[0, 0], [size * 0.3, 0], [size * 0.42, size * 0.35], [size * 0.44, size * 0.8], [size * 0.62, size * 1.2], [size, size * 1.55], [size * 0.96, size * 1.56], [size * 0.5, size * 1.15], [size * 0.34, size * 0.7], [0, size * 0.3]], x, y, z, mat, sides=10, turn=turn)
 
 
 def fleuron(x, y, z, size, mat=GILT):
     """Five gilt petals, flat on a front."""
-    return [b(size * 0.26, size, 0.012, x + 0.24 * size * i, y - 0.06 * size * abs(i), z + 0.002 * (2 - abs(i)), mat, r=0.005, turn=[0, 0, -24 * i]) for i in (-2, -1, 0, 1, 2)]
+    petal = [[-0.05 * size, 0], [0.05 * size, 0], [0.13 * size, size * 0.6], [0.08 * size, size * 0.9], [0, size], [-0.08 * size, size * 0.9], [-0.13 * size, size * 0.6]]
+    return [prism(petal, 0.012, x + 0.24 * size * i, y - 0.06 * size * abs(i), z + 0.002 * (2 - abs(i)), mat, turn=[0, 0, -24 * i]) for i in (-2, -1, 0, 1, 2)]
+
+
+def plain(made):
+    """Edges of a few millimeters look the same sharp, and a rounded box costs 25 times a plain one."""
+    for part in made.get("boxes", []):
+        if part.get("radius", 1) <= 0.008:
+            del part["radius"]
+    return made
 
 
 def whip(points, thick, mat=GILT, x=0, y=0, z=0, sides=6):
@@ -58,7 +67,7 @@ def palm(fronds=11, tall=1.75):
                 tilt = 104
                 a, e = math.radians(yaw), math.radians(tilt)
                 mid = (long / 2 * math.sin(e) * math.sin(a), long / 2 * math.cos(e), long / 2 * math.sin(e) * math.cos(a))
-                parts.append(prism([[-0.002, 0], [-0.016, long * 0.35], [0, long], [0.016, long * 0.35], [0.002, 0]], 0.002, x + mid[0], y + mid[1] - long / 2, z + mid[2], LEAF if (i + k) % 2 else LEAF_2, turn=[tilt, yaw, 0]))
+                parts.append(prism([[0, 0], [-0.016, long * 0.35], [0, long], [0.016, long * 0.35]], 0.002, x + mid[0], y + mid[1] - long / 2, z + mid[2], LEAF if (i + k) % 2 else LEAF_2, turn=[tilt, yaw, 0]))
     return prop([*parts, hit(0.42, 0.95, 0.42, 0, 0, 0)], merge=True, lods=True)
 
 
@@ -334,6 +343,7 @@ PROPS = {
     "rest_foyer_tiles_100": tiles(1.0), "rest_foyer_tiles_200": tiles(2.0), "rest_foyer_basins": basins(), "rest_foyer_tap": prop([], script="tap"), "rest_foyer_long_mirror": mirror(3.6, 1.25, 1.1),
     "rest_foyer_stalls": stalls(), "rest_foyer_toilet": toilet(), "rest_foyer_dresser": dresser(), "rest_foyer_attendant": attendant(), "rest_foyer_scale": scale(), "rest_foyer_shoeshine": shoeshine(), "rest_foyer_low_stool": stool(0.46),
 }
+PROPS = {name: plain(made) for name, made in PROPS.items()}
 
 
 def facing(wall_, along, off=0.0):

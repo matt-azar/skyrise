@@ -55,9 +55,9 @@ static func hanger() -> Array:
 
 ## Cloth hanging in folds from an outline of [radius, height], bottom first. The folds
 ## are deepest at the hem. `gap` leaves it open in front, in radians, and shows the lining.
-static func drape(outline: Array[Vector2], folds: int, depth: float, paint: String, lining := "", gap := 0.0, stretch := FLAT) -> Array:
+static func drape(outline: Array[Vector2], folds: int, depth: float, paint: String, lining := "", gap := 0.0, stretch := FLAT, fine := 6) -> Array:
 	var made: Array = []
-	var around := maxi(folds * 6, 36)
+	var around := maxi(folds * fine, 36)
 	var rings: Array[PackedVector3Array] = []
 	for j: int in outline.size():
 		var loose := 1.0 - float(j) / (outline.size() - 1)
@@ -118,6 +118,11 @@ static func _button(x: float, y: float, z: float, paint: String, size := 0.022) 
 	return [Shapes.sphere(Vector3(size, size, size * 0.5), Blocks.material(paint), 8), Transform3D(Basis.IDENTITY, Vector3(x, y, z))]
 
 
+## A thread of a fringe, hanging from a point. Three sides are plenty.
+static func _thread(from: Vector3, long: float, thick: float, paint: String) -> Array:
+	return [Shapes.tube(PackedVector3Array([from, from - Vector3(0, long, 0)]), thick, Blocks.material(paint), 3), Transform3D.IDENTITY]
+
+
 static func _body(hem: float, wide := 0.225, waist := 0.185) -> Array[Vector2]:
 	return [Vector2(wide, hem), Vector2(wide * 0.97, lerpf(hem, -0.62, 0.5)), Vector2(waist, -0.6), Vector2(0.2, -0.34), Vector2(0.2, -0.21), Vector2(0.15, -0.15), Vector2(0.07, -0.115)]
 
@@ -131,7 +136,7 @@ static func _fur(outline: Array[Vector2], tufts: Array[String], high := 0.075) -
 		for i: int in outline.size() - 1:
 			if down >= outline[i].y and down <= outline[i + 1].y:
 				reach = lerpf(outline[i].x, outline[i + 1].x, inverse_lerp(outline[i].y, outline[i + 1].y, down))
-		made += drape([Vector2(reach + 0.028, down - 0.02), Vector2(reach + 0.026, down + high * 0.35), Vector2(reach + 0.004, down + high)] as Array[Vector2], 19 + row % 3, 0.055, tufts[(row + 1) % tufts.size()])
+		made += drape([Vector2(reach + 0.028, down - 0.02), Vector2(reach + 0.026, down + high * 0.35), Vector2(reach + 0.004, down + high)] as Array[Vector2], 19 + row % 3, 0.055, tufts[(row + 1) % tufts.size()], "", 0.0, FLAT, 4)
 		down += high * 0.78
 		row += 1
 	return made
@@ -152,7 +157,7 @@ static func _cut(about: Dictionary) -> Array:
 			for side: float in [-1.0, 1.0]:
 				for i: int in 7: # Sleeves of the same fur.
 					var at := Vector3(side * (0.225 + 0.045 * sin(i / 6.0 * PI * 0.6)), -0.24 - i * 0.085, 0.01 + i * 0.006)
-					made.append([Shapes.sphere(Vector3(0.13, 0.15, 0.13), Blocks.material(cloth if i % 2 == 0 else lining), 10), Transform3D(Basis.IDENTITY, at)])
+					made.append([Shapes.sphere(Vector3(0.13, 0.15, 0.13), Blocks.material(cloth if i % 2 == 0 else lining), 8), Transform3D(Basis.IDENTITY, at)])
 			for i: int in 9: # A big soft collar.
 				var turn := (i - 4) * 0.52
 				made.append([Shapes.sphere(Vector3(0.1, 0.12, 0.09), Blocks.material(lining if white else cloth), 10), Transform3D(Basis.IDENTITY, Vector3(sin(turn) * 0.11, -0.15 - 0.05 * cos(turn), cos(turn) * 0.085))])
@@ -160,7 +165,7 @@ static func _cut(about: Dictionary) -> Array:
 				for i: int in 34:
 					var turn := (i * 0.382 - floorf(i * 0.382)) * PI - PI / 2.0
 					var y := -0.3 - i * 0.0235
-					made.append([Shapes.sphere(Vector3(0.012, 0.045, 0.012), Blocks.material("#17151a r0.9"), 6), Transform3D(Basis.IDENTITY, Vector3(sin(turn) * 0.262, y, cos(turn) * 0.135))])
+					made.append([Shapes.sphere(Vector3(0.012, 0.045, 0.012), Blocks.material("#17151a r0.9"), 4), Transform3D(Basis.IDENTITY, Vector3(sin(turn) * 0.262, y, cos(turn) * 0.135))])
 		"officer":
 			made = drape(_body(-1.2, 0.25), 7, 0.05, cloth) + _sleeves(cloth, 1.0, 0.052, "#8a1f24 r0.8") + _lapels("#8a1f24 r0.8", -0.42)
 			for i: int in 11:
@@ -170,7 +175,7 @@ static func _cut(about: Dictionary) -> Array:
 			for side: float in [-1.0, 1.0]:
 				made.append(HotelParts.turned(HotelParts.box(0.11, 0.014, 0.085, side * 0.17, -0.165, 0.0, lining, 0.005), Vector3(0, 0, -side * 22)))
 				for i: int in 9:
-					made.append(HotelParts.cylinder(0.009, 0.05, side * 0.222, -0.235, -0.04 + i * 0.01, lining))
+					made.append(_thread(Vector3(side * 0.222, -0.185, -0.04 + i * 0.01), 0.05, 0.0045, lining))
 			made.append(HotelParts.tube([Vector3(-0.195, -0.61, 0.02), Vector3(-0.1, -0.62, 0.088), Vector3(0.1, -0.62, 0.088), Vector3(0.195, -0.61, 0.02)], 0.012, "#3a2a1c r0.5"))
 		"tails":
 			made = drape([Vector2(0.175, -0.6), Vector2(0.18, -0.5), Vector2(0.2, -0.32), Vector2(0.2, -0.21), Vector2(0.15, -0.15), Vector2(0.07, -0.115)] as Array[Vector2], 5, 0.02, cloth, "", 0.5) + _sleeves(cloth, 1.0, 0.046, "")
@@ -199,7 +204,7 @@ static func _cut(about: Dictionary) -> Array:
 					var out := Vector3(sin(turn) * FLAT.y, 0.12, cos(turn)).normalized()
 					var facing := Basis.looking_at(-out, Vector3.UP)
 					for disc: Array in [[0.034, 0.004, lining], [0.024, 0.008, "#1f8a86 r0.25"], [0.012, 0.012, "#101c4a r0.2"]]:
-						made.append([Shapes.sphere(Vector3(disc[0] * 2.0, float(disc[0]) * 2.5, disc[1] * 2.0), Blocks.material(disc[2]), 8), Transform3D(facing, at + out * 0.006)])
+						made.append([Shapes.lathe(PackedVector2Array([Vector2(disc[0], 0), Vector2(0, disc[1])]), Blocks.material(disc[2]), 10, Vector2(1, 1.25)), Transform3D(facing * Basis(Vector3.RIGHT, PI / 2.0), at + out * 0.006)])
 			made.append(HotelParts.tube([Vector3(-0.1, -0.19, 0.09), Vector3(-0.09, -0.09, 0.0), Vector3(0, -0.05, -0.06), Vector3(0.09, -0.09, 0.0), Vector3(0.1, -0.19, 0.09)], 0.022, lining))
 		"boa":
 			for side: float in [-1.0, 1.0]:
@@ -208,7 +213,7 @@ static func _cut(about: Dictionary) -> Array:
 					var at := Vector3(side * (0.05 + 0.09 * minf(t * 5.0, 1.0) + 0.02 * sin(t * 9.0 + side)), -0.11 - maxf(t - 0.1, 0.0) * 1.05, 0.03 + 0.02 * cos(t * 11.0))
 					var twist := Basis.from_euler(Vector3(i * 1.7, i * 0.9, i * 2.3))
 					for k: int in 3:
-						made.append([Shapes.sphere(Vector3(0.022, 0.13, 0.05), Blocks.material(cloth if (i + k) % 3 > 0 else lining), 6), Transform3D(twist * Basis.from_euler(Vector3(k * 1.05, 0, 0)), at)])
+						made.append([Shapes.sphere(Vector3(0.022, 0.13, 0.05), Blocks.material(cloth if (i + k) % 3 > 0 else lining), 4), Transform3D(twist * Basis.from_euler(Vector3(k * 1.05, 0, 0)), at)])
 		"diver":
 			made = drape([Vector2(0.13, -0.78), Vector2(0.2, -0.68), Vector2(0.205, -0.45), Vector2(0.21, -0.25), Vector2(0.14, -0.16)] as Array[Vector2], 6, 0.04, cloth) + _sleeves(cloth, 1.05, 0.058, "#2a2622 r0.8")
 			for side: float in [-1.0, 1.0]:
@@ -233,13 +238,13 @@ static func _cut(about: Dictionary) -> Array:
 			made = drape([Vector2(0.24, -0.86), Vector2(0.27, -0.62), Vector2(0.255, -0.4), Vector2(0.215, -0.24), Vector2(0.14, -0.155), Vector2(0.075, -0.115)] as Array[Vector2], 8, 0.07, cloth, cloth, 0.28)
 			for i: int in 30:
 				var turn := (i + 0.5) * TAU / 30.0
-				made.append(HotelParts.cylinder(0.005, 0.1, sin(turn) * 0.243, -0.95, cos(turn) * 0.112, cloth))
+				made.append(_thread(Vector3(sin(turn) * 0.243, -0.85, cos(turn) * 0.112), 0.1, 0.003, cloth))
 			for i: int in 11: # A darn for every winter.
 				var turn := (i * 0.618 - floorf(i * 0.618) - 0.5) * 2.3
 				var y := -0.3 - i * 0.05
 				var reach := lerpf(0.235, 0.268, minf(i / 7.0, 1.0))
 				var facing := Basis.looking_at(-Vector3(sin(turn) * FLAT.y, 0, cos(turn)).normalized(), Vector3.UP)
-				var patch := HotelParts.box(0.045, 0.045, 0.014, 0, -0.022, 0, PATCHES[i % PATCHES.size()], 0.003)
+				var patch := HotelParts.box(0.045, 0.045, 0.014, 0, -0.022, 0, PATCHES[i % PATCHES.size()])
 				made.append([patch[0], Transform3D(facing.rotated(Vector3.UP, 0.0) * Basis(Vector3.BACK, i * 0.7), Vector3(sin(turn) * reach, y, cos(turn) * reach * FLAT.y))])
 		"robe":
 			made = drape(_body(-1.12, 0.235, 0.19), 7, 0.05, cloth) + _sleeves(cloth, 0.95, 0.058, lining) + _lapels(lining, -0.6, 0.075)

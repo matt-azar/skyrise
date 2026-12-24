@@ -325,6 +325,152 @@ def drapes():
     return prop(parts, merge=True)
 
 
+def plinth():
+    """A course of stone along the foot of the cellar's walls. It hides the baseboard. From the middle of the cellar."""
+    ends = [(-5.85, -4.85, 5.84, -4.85), (-5.85, -4.85, -5.85, 4.9), (5.84, -4.85, 5.84, -0.05), (5.84, 1.05, 5.84, 4.9), (-5.85, 4.9, -0.475, 4.9), (0.475, 4.9, 5.84, 4.9)]
+    return prop([b(max(c - a, 0.06), 0.13, max(d - e, 0.06), (a + c) / 2, 0, (e + d) / 2, STONE) for a, e, c, d in ends], merge=True)
+
+
+def panel(w):
+    """The office's paneling: as in the dining rooms, but plainer, with a rail for pictures high above."""
+    parts = [b(w, 0.95, 0.02, 0, 0, 0, WOOD), b(w, 0.05, 0.05, 0, 0.95, 0.012, WOOD, r=0.012), b(w, 0.14, 0.035, 0, 0, 0.008, WOOD), b(w, 0.045, 0.035, 0, 2.95, 0.004, WOOD), b(w * 0.88, 0.02, 0.014, 0, 0.19, 0.014, WOOD)]
+    parts += [tube(bend([i * w * 0.44, 0.2, 0.016], [i * w * 0.46, 0.52, 0.016], [i * w * 0.4, 0.8, 0.016], [i * w * 0.2, 0.86, 0.016], [0, 0.76, 0.016], steps=4), 0.012, WOOD, sides=5) for i in (-1, 1)]
+    return prop(parts, merge=True)
+
+
+def low_panel():
+    """Under the window."""
+    return prop([b(2.1, 0.4, 0.02, 0, 0, 0, WOOD), b(2.1, 0.03, 0.045, 0, 0.4, 0.01, WOOD), b(2.1, 0.14, 0.035, 0, 0, 0.008, WOOD)], merge=True)
+
+
+def pan(r, h, x, y, z, handle=True, turn=None):
+    """A copper pan. Turned, it hangs with its bottom to the room and its handle up."""
+    outline = [[0, 0], [r * 0.94, 0], [r, 0.012], [r, h], [r + 0.006, h + 0.004], [r - 0.006, h + 0.002], [r - 0.008, 0.014], [0, 0.01]]
+    if turn:
+        return [lathe(outline, x, y - h / 2, z, COPPER, sides=20, turn=[-90, 0, 0]), tube([[x, y + r - 0.01, z - h / 2 + 0.02], [x, y + r + 0.05, z - h / 2 + 0.008], [x, y + r + 0.16, z - h / 2 + 0.008]], 0.009, IRON, sides=6)]
+    return [lathe(outline, x, y, z, COPPER, sides=20)] + ([tube([[x + r - 0.005, y + h * 0.75, z], [x + r + 0.05, y + h * 0.85, z], [x + r + 0.17, y + h * 0.95, z]], 0.009, IRON, sides=6)] if handle else [])
+
+
+def cook_shelf():
+    """A low bookcase of cookbooks, with the copper that is too good to use on it."""
+    w, h = 1.8, 0.86
+    parts = [s(w, 0.035, 0.36, 0, h, 0, WOOD, r=0.012), b(w - 0.04, h, 0.015, 0, 0, -0.16, WOOD), b(w, 0.08, 0.3, 0, 0, 0, WOOD), b(w - 0.04, 0.025, 0.3, 0, 0.44, 0, WOOD), *[b(0.035, h, 0.33, x, 0, 0, WOOD) for x in (-0.882, 0, 0.882)], hit(w, h, 0.33, 0, 0, 0)]
+    for low in (0.08, 0.465):
+        for side in (-1, 1):
+            x, end = (-0.86, -0.02) if side < 0 else (0.02, 0.86)
+            end -= dice.uniform(0.02, 0.16) # A gap where somebody took one.
+            while True:
+                thick, tall = dice.uniform(0.022, 0.055), dice.uniform(0.21, 0.32)
+                if x + thick > end:
+                    break
+                parts.append(b(thick - 0.002, tall, 0.2, x + thick / 2, low, 0.02, dice.choice(["#5a1c22 r0.7", "#3a4a2c r0.7", "#8f8260 r0.8", "#7a5a30 r0.7", "#14565c r0.6", "#4b2440 r0.7", "#d9ceb0 r0.9"])))
+                if thick > 0.035:
+                    parts.append(b(thick - 0.001, 0.012, 0.202, x + thick / 2, low + tall * 0.75, 0.02, GILT))
+                x += thick
+    top = h + 0.035
+    parts += pan(0.13, 0.13, -0.66, top, 0) + pan(0.1, 0.1, -0.3, top, 0.03) + pan(0.16, 0.2, 0.62, top, 0, handle=False)
+    parts += [tube(bend([0.62 + i * 0.158, top + 0.12, -0.03], [0.62 + i * 0.2, top + 0.14, -0.02], [0.62 + i * 0.2, top + 0.14, 0.02], [0.62 + i * 0.158, top + 0.12, 0.03], steps=3), 0.007, GILT, sides=5) for i in (-1, 1)]
+    parts += [lathe([[0, 0], [0.166, 0], [0.166, 0.008], [0.03, 0.03], [0.012, 0.05], [0.02, 0.07], [0, 0.078]], 0.62, top + 0.202, 0, COPPER, sides=20)]
+    parts += [b(0.24, 0.035, 0.18, 0.18, top, 0, "#5a1c22 r0.7", turn=[0, 12, 0]), b(0.2, 0.03, 0.16, 0.18, top + 0.035, 0, "#d9ceb0 r0.9", turn=[0, -8, 0]), lathe([[0, 0], [0.05, 0], [0.055, 0.09], [0.05, 0.09], [0.045, 0.01], [0, 0.01]], 0.19, top + 0.065, 0, CHINA, sides=14)]
+    parts += [tube([[0.19 + 0.012 * i, top + 0.08, 0], [0.19 + 0.035 * i, top + 0.28, 0.01 * i]], 0.005, OAK, sides=5) for i in (-1, 0, 1)] + [sph(0.045, 0.06, 0.018, 0.19 + 0.037 * i, top + 0.26, 0.01 * i, OAK, sides=8) for i in (-1, 0, 1)]
+    return prop(parts, script=S + "remark", merge=True)
+
+
+def copper_rail():
+    """A shelf of jars over a brass rail, with pans hung on it by size. The origin is on the wall."""
+    parts = [b(0.98, 0.03, 0.2, 0, 0.3, 0.1, WOOD), b(0.98, 0.1, 0.02, 0, 0.2, 0.01, WOOD), tube([[-0.47, 0.2, 0.07], [0.47, 0.2, 0.07]], 0.008, GILT, sides=8)]
+    parts += [tube(bend([x, 0.05, 0.01], [x, 0.12, 0.04], [x, 0.24, 0.1], [x, 0.3, 0.17], steps=3), 0.011, GILT, sides=6) for x in (-0.46, 0.46)]
+    for x, r in ((-0.34, 0.11), (-0.1, 0.09), (0.11, 0.075), (0.28, 0.06), (0.41, 0.045)):
+        parts += pan(r, 0.07, x, 0.03 - r, 0.075, turn=True)
+    for i, (color, tall) in enumerate((("#8a3a1c r0.9", 0.13), ("#d8c48a r0.9", 0.16), ("#3a2a1c r0.9", 0.13), ("#7a7a3a r0.9", 0.15), ("#e8e0cc r0.9", 0.12))):
+        x = -0.38 + i * 0.19
+        parts += [cyl(0.095, tall * 0.7, x, 0.335, 0.1, color), lathe([[0.052, 0], [0.054, 0.01], [0.054, tall], [0.04, tall + 0.015]], x, 0.332, 0.1, GLASS, sides=12), cyl(0.085, 0.025, x, 0.345 + tall, 0.1, CORK)]
+    return prop(parts, script=S + "remark", merge=True)
+
+
+def armchair():
+    """Worn velvet in a wooden shell, for whoever is on a break."""
+    parts = [b(0.6, 0.12, 0.62, 0, 0.22, 0, WOOD_, r=0.03), b(0.54, 0.15, 0.58, 0, 0.32, 0.03, VELVET_, r=0.055), b(0.56, 0.62, 0.13, 0, 0.42, -0.27, VELVET_, r=0.055, turn=[-9, 0, 0])]
+    parts += [tube(bend([-0.31, 0.4, -0.27], [-0.32, 0.8, -0.33], [-0.2, 1.06, -0.37], [0, 1.13, -0.38], [0.2, 1.06, -0.37], [0.32, 0.8, -0.33], [0.31, 0.4, -0.27], steps=5), 0.028, WOOD_, sides=8)]
+    for i in (-1, 1):
+        parts += [b(0.09, 0.3, 0.56, i * 0.32, 0.3, 0.0, VELVET_, r=0.04), tube(bend([i * 0.33, 0.62, -0.3], [i * 0.34, 0.63, 0.1], [i * 0.33, 0.58, 0.3], [i * 0.3, 0.3, 0.29], [i * 0.33, 0, 0.32], steps=5), 0.024, WOOD_, sides=8), tube(bend([i * 0.27, 0.25, -0.26], [i * 0.3, 0, -0.34], steps=4), 0.022, WOOD_, sides=6)]
+    return prop([*parts, hit(0.7, 0.46, 0.62, 0, 0, 0), hit(0.6, 0.6, 0.12, 0, 0.46, -0.3)], merge=True, lods=True, seats=[{"at": [0, 0.48, 0.06], "size": [0.54, 1.0, 0.5]}])
+
+
+def side_table():
+    """A little table with a game of dominoes on it, one of them still to play."""
+    parts = [lathe([[0, 0], [0.25, 0], [0.262, 0.012], [0.25, 0.026], [0, 0.026]], 0, 0.53, 0, WOOD_, sides=24), cyl(0.3, 0.03, 0, 0.2, 0, WOOD_), hit(0.42, 0.55, 0.42, 0, 0, 0)]
+    parts += [tube(bend([0.08 * math.cos(a), 0.54, 0.08 * math.sin(a)], [0.17 * math.cos(a), 0.4, 0.17 * math.sin(a)], [0.12 * math.cos(a), 0.2, 0.12 * math.sin(a)], [0.21 * math.cos(a), 0, 0.21 * math.sin(a)], steps=4), 0.014, WOOD_, sides=6) for a in (0.4, 0.4 + math.tau / 3, 0.4 + math.tau * 2 / 3)]
+    for i, (x, z, turn) in enumerate(((-0.13, -0.06, 0), (-0.075, -0.06, 0), (-0.02, -0.06, 0), (0.02, -0.035, 90), (0.02, 0.02, 90), (0.055, 0.06, 0), (0.12, 0.13, 25))):
+        parts += [b(0.05, 0.007, 0.025, x, 0.556, z, "#efe8d6 r0.3", turn=[0, turn, 0]), b(0.002, 0.001, 0.021, x, 0.563, z, INK, turn=[0, turn, 0])]
+        parts += [b(0.005, 0.001, 0.005, x + (d if not turn else 0), 0.563, z + (d if turn else 0), INK) for d in (-0.013, 0.013) if i < 6]
+    return prop(parts, script=S + "remark", merge=True)
+
+
+def floor_lamp():
+    """A brass stem beside the armchairs. Its shade and light are in lamp.gd."""
+    parts = [lathe([[0, 0], [0.14, 0], [0.145, 0.015], [0.09, 0.03], [0.03, 0.05], [0.014, 0.1], [0, 0.1]], 0, 0, 0, GILT, sides=20), tube(bend([0, 0.05, 0], [0.015, 0.5, 0], [-0.01, 1.0, 0], [0, 1.52, 0], steps=5), 0.011, GILT, sides=8), hit(0.16, 1.4, 0.16, 0, 0, 0)]
+    parts += [lathe([[0.2, 0], [0.205, 0.01], [0.16, 0.09], [0.08, 0.17], [0.045, 0.2], [0, 0.205]], 0, 1.44, 0, PLUM, sides=24), lathe([[0, 0.2], [0.075, 0.168], [0.155, 0.088], [0.198, 0.0]], 0, 1.438, 0, "#f3e2bc r0.5 g0.5", sides=24)]
+    return prop(parts, script=S + "lamp", merge=True)
+
+
+def round_rug():
+    rings = ((1.12, PLUM), (1.04, "#c8b27a r0.95"), (0.99, "#1b5f63 r0.95"), (0.66, "#c8b27a r0.95"), (0.62, "#5a2c4e r0.95"), (0.24, "#c8b27a r0.95"), (0.2, "#1b5f63 r0.95"))
+    return prop([lathe([[0, 0], [r, 0], [r, 0.003], [0, 0.003]], 0, 0.0015 * i, 0, mat, sides=36) for i, (r, mat) in enumerate(rings)], merge=True)
+
+
+def picture_frame(w, h):
+    """Round something that hangs on the wall. The origin is at its middle, as for a paper."""
+    parts = [b(w + 0.05, h + 0.05, 0.008, 0, -h / 2 - 0.025, -0.006, INK)]
+    for i in (-1, 1):
+        parts += [b(0.03, h + 0.06, 0.03, i * (w / 2 + 0.015), -h / 2 - 0.03, 0.005, GILT), b(w + 0.06, 0.03, 0.03, 0, i * (h / 2 + 0.015) - 0.015, 0.005, GILT)]
+    return prop(parts, merge=True)
+
+
+def staff_pegs():
+    """The hooks by the door. The coats are in pegs.gd."""
+    parts = [b(1.16, 0.14, 0.025, 0, -0.07, 0.012, WOOD), b(1.2, 0.025, 0.16, 0, 0.09, 0.08, WOOD)]
+    parts += [tube(bend([x, 0, 0.02], [x, -0.03, 0.09], [x, -0.02, 0.15], [x, 0.03, 0.17], steps=4), 0.008, GILT, sides=6) for x in (-0.48, -0.16, 0.16, 0.48)]
+    parts += [b(0.36, 0.2, 0.15, -0.3, 0.115, 0.08, "#7a5230 r0.9"), b(0.37, 0.05, 0.16, -0.3, 0.29, 0.08, "#6a4526 r0.9"), lathe([[0, 0], [0.1, 0], [0.105, 0.08], [0.14, 0.13], [0.13, 0.18], [0, 0.2]], 0.3, 0.115, 0.08, "#f6f2e6 r0.95", sides=16)]
+    return prop(parts, script=S + "pegs", merge=True)
+
+
+def log_basket():
+    parts = [lathe([[0, 0], [0.16, 0], [0.2, 0.26], [0.21, 0.27], [0.19, 0.26], [0.17, 0.12], [0, 0.12]], 0, 0, 0, "#8a6636 r0.95", sides=16), hit(0.34, 0.27, 0.34, 0, 0, 0)]
+    parts += [cyl(0.07, 0.34, x, y - 0.17, z, mat, turn=[14 * x / 0.1, 0, 90 - 60 * abs(z) / 0.1]) for x, y, z, mat in ((0, 0.25, -0.05, OAK), (0.02, 0.26, 0.05, "#6f5236 r0.95"), (-0.01, 0.31, 0, OAK_DARK))]
+    return prop(parts, merge=True)
+
+
+def around(name, wall_, spans):
+    """Paneling along a wall between its doors, in equal pieces of at most 1.35 m."""
+    out = []
+    for start, end in spans:
+        n = math.ceil((end - start) / 1.35)
+        w = (end - start) / n
+        kind = f"rest_cellar_panel_{round(w * 1000)}"
+        PANELS.setdefault(kind, panel(w))
+        for i in range(n):
+            at = start + w * (i + 0.5)
+            x, z, yaw = {"N": (at, -4.9, 0), "S": (at, 1.198, 180), "W": (-19.848, at, 90), "E": (-8.102, at, -90)}[wall_]
+            out.append(P(f"cellar_office_{name}_{len(out) + 1}", kind, x, z, yaw))
+    return out
+
+
+def plain(made):
+    """Edges of a few millimeters look the same sharp, and a rounded box costs 25 times a plain one."""
+    for part in made.get("boxes", []):
+        if part.get("radius", 1) <= 0.008:
+            del part["radius"]
+    return made
+
+
+PANELS = {}
+PANELING = around("panel_n", "N", [(-19.85, -14.61), (-13.39, -8.1)]) + around("panel_s", "S", [(-19.85, -10.61), (-9.39, -8.1)]) + around("panel_w", "W", [(-4.9, -2.9), (-0.8, 1.2)]) + around("panel_e", "E", [(-4.9, 1.2)])
+# The kitchen's tiles are on this wall, and its north wall ends 8 mm inside the room, so this covers both. Below 0 it gets no baseboard.
+LINING = wall("cellar_lining_wall", [-8.13, -14.85], [-8.13, -5.1], BRICK, [gap("kitchen", 5.35, 1.1, 2.1)], thickness=0.06)
+LINING["bottom"] = -0.01
+WALLS = [LINING]
+
 CHALKED = prop([], script=S + "chalk")
 PROPS = {
     "rest_cellar_vault_nave": vault(4.3, 3.2), "rest_cellar_vault_north": vault(3.02, 3.12), "rest_cellar_vault_south": vault(2.6, 3.1),
@@ -336,9 +482,13 @@ PROPS = {
     "rest_cellar_desk": desk(), "rest_cellar_press": press(), "rest_cellar_clock": clock(), "rest_cellar_lockers": lockers(), "rest_cellar_bookcase": bookcase(), "rest_cellar_stove": stove(),
     "rest_cellar_staff_table": staff_table(), "rest_cellar_bench": bench(), "rest_cellar_cot": cot(), "rest_cellar_key_cabinet": key_cabinet(), "rest_cellar_notices": notices(),
     "rest_cellar_theories": prop(corkboard(1.36, 0.98), script=S + "theories", merge=True), "rest_cellar_star": star_frame(), "rest_cellar_pendant": pendant(), "rest_cellar_drapes": drapes(),
-    "rest_cellar_lining_east": lining([(-4.85, -0.55, 0), (-0.55, 0.55, 2.1), (0.55, 4.9, 0)], 3.3, BRICK), "rest_cellar_lining_office": lining([(-5.85, -0.475, 0), (-0.475, 0.475, 2.1), (0.475, 5.9, 0)], 3.3, PLASTER),
-    "rest_cellar_rug": prop([b(3.1, 0.008, 2.3, 0, 0, 0, CARPET)]),
+    "rest_cellar_plinth": plinth(), "rest_cellar_lining_office": lining([(-5.85, -0.475, 0), (-0.475, 0.475, 2.1), (0.475, 5.9, 0)], 3.3, PLASTER),
+    "rest_cellar_rug": prop([b(3.1, 0.008, 2.3, 0, 0, 0, CARPET)]), "rest_cellar_round_rug": round_rug(),
+    "rest_cellar_low_panel": low_panel(), "rest_cellar_rail": prop([b(1.24, 0.045, 0.035, 0, 0, 0.004, WOOD)]), "rest_cellar_cook_shelf": cook_shelf(), "rest_cellar_copper": copper_rail(), "rest_cellar_armchair": armchair(), "rest_cellar_side_table": side_table(), "rest_cellar_floor_lamp": floor_lamp(),
+    "rest_cellar_frame": picture_frame(0.3, 0.38), "rest_cellar_frame_wide": picture_frame(0.42, 0.3), "rest_cellar_pegs": staff_pegs(), "rest_cellar_logs": log_basket(),
+    **PANELS,
 }
+PROPS = {name: plain(made) for name, made in PROPS.items()}
 
 
 def chalk(id, x, z, yaw, y, text, height=0.12, **k):
@@ -354,7 +504,7 @@ PLACES = [
     # The shell of the cellar.
     P("cellar_vault_nave", "rest_cellar_vault_nave", -14, -9.75, 90), P("cellar_vault_north", "rest_cellar_vault_north", -14, -13.38, 90), P("cellar_vault_south", "rest_cellar_vault_south", -14, -6.33, 90),
     P("cellar_arcade_north", "rest_cellar_arcade", -13.96, -11.9), P("cellar_arcade_south", "rest_cellar_arcade", -13.96, -7.6),
-    P("cellar_lining", "rest_cellar_lining_east", -8.1, -9.5, -90), P("cellar_office_lining", "rest_cellar_lining_office", -14, -4.9),
+    P("cellar_plinth", "rest_cellar_plinth", -14, -10), P("cellar_office_lining", "rest_cellar_lining_office", -14, -4.9),
     *[P(f"cellar_pier_{i + 1}", "rest_cellar_pier", x, z) for i, (x, z) in enumerate(PIERS)],
     *[P(f"cellar_bracket_{i + 1}", "rest_cellar_bracket", x, z + d * 0.25, 0 if d > 0 else 180, 1.32) for i, ((x, z), d) in enumerate(zip(PIERS, (1, 1, -1, -1)))],
     *[candle(f"cellar_candle_{i + 1}", x, z + d * 0.36, 1.334, shines=i in (0, 3), tall=0.08 + 0.02 * i) for i, ((x, z), d) in enumerate(zip(PIERS, (1, 1, -1, -1)))],
@@ -377,13 +527,13 @@ PLACES = [
     P("cellar_tasting", "rest_cellar_tasting", -17.35, -5.46, 180), paper("cellar_tasting_card", -16.71, -5.54, 170, 0.785, "restaurant_cellar/tasting_card"),
     P("cellar_decanting", "rest_cellar_decanting", -10.35, -5.66, 180), P("cellar_glass_2", "rest_cellar_wineglass", -10.71, -5.8, 0, 0.92), P("cellar_glass_3", "rest_cellar_wineglass", -9.99, -5.8, 0, 0.92),
     P("cellar_lectern", "rest_cellar_lectern", -8.36, -7.0, -90), paper("cellar_book", -8.36, -7.0, -90, 1.074, "restaurant_cellar/cellar_book"),
-    P("cellar_web_1", "haunted_lab_web", -19.83, -14.6, 90, 2.7, size=0.6, seed_number=3.0), P("cellar_web_2", "haunted_lab_web", -8.11, -5.2, -90, 2.7, size=0.55, seed_number=7.0, spider=True), P("cellar_web_3", "haunted_lab_web", -15.76, -11.68, 0, 1.86, size=0.35, seed_number=1.0),
+    P("cellar_web_1", "haunted_lab_web", -19.83, -14.6, 90, 2.7, size=0.6, seed_number=3.0), P("cellar_web_2", "haunted_lab_web", -8.17, -5.2, -90, 2.7, size=0.55, seed_number=7.0, spider=True), P("cellar_web_3", "haunted_lab_web", -15.76, -11.68, 0, 1.86, size=0.35, seed_number=1.0),
     # The office.
-    P("cellar_office_desk", "rest_cellar_desk", -17.95, -4.58), P("cellar_office_chair", "rest_chair", -17.95, -3.78, 170), P("cellar_office_keys", "rest_cellar_key_cabinet", -19.3, -4.898, 0, 1.5, door=[0.48, 0.6, 0.02], at=[0, 0, 0.142], material="rest_wood_loose", title="key cabinet"),
+    P("cellar_office_desk", "rest_cellar_desk", -17.95, -4.53), P("cellar_office_chair", "rest_chair", -17.95, -3.73, 170), P("cellar_office_keys", "rest_cellar_key_cabinet", -19.3, -4.898, 0, 1.5, door=[0.48, 0.6, 0.02], at=[0, 0, 0.142], material="rest_wood_loose", title="key cabinet"),
     paper("cellar_office_key_note", -19.27, -4.862, 0, 1.31, "restaurant_cellar/key_note", standing=True, fixed=True),
     P("cellar_office_clock", "rest_cellar_clock", -15.72, -4.898, 0, 1.75),
-    P("cellar_office_bookcase", "rest_cellar_bookcase", -11.55, -4.7), P("cellar_office_stove", "rest_cellar_stove", -8.75, -4.5, -20),
-    P("cellar_office_lockers", "rest_cellar_lockers", -8.31, -2.3, -90), P("cellar_office_notices", "rest_cellar_notices", -8.102, 0.12, -90, 1.55),
+    P("cellar_office_bookcase", "rest_cellar_bookcase", -11.55, -4.655), P("cellar_office_stove", "rest_cellar_stove", -8.75, -4.5, -20),
+    P("cellar_office_lockers", "rest_cellar_lockers", -8.37, -2.3, -90), P("cellar_office_notices", "rest_cellar_notices", -8.102, 0.12, -90, 1.55),
     paper("cellar_office_rota", -8.118, -0.18, -90, 1.56, "restaurant_cellar/rota", standing=True, fixed=True), paper("cellar_office_spotting", -8.118, 0.12, -90, 1.57, "restaurant_cellar/spotting", standing=True, fixed=True),
     P("cellar_office_theories", "rest_cellar_theories", -12.05, 1.198, 180, 1.58), P("cellar_office_star", "rest_cellar_star", -13.65, 1.198, 180, 1.75),
     P("cellar_office_press", "rest_cellar_press", -17.1, 0.88, 180), paper("cellar_office_press_card", -16.52, 1.196, 180, 1.45, "restaurant_cellar/press_card", standing=True, fixed=True),
@@ -392,7 +542,16 @@ PLACES = [
     P("cellar_office_rug", "rest_cellar_rug", -15.4, -1.75, 0, 0.001), P("cellar_office_table", "rest_cellar_staff_table", -15.4, -1.75), P("cellar_office_bench_1", "rest_cellar_bench", -15.4, -2.43), P("cellar_office_bench_2", "rest_cellar_bench", -15.4, -1.07, 180),
     P("cellar_office_lamp", "rest_cellar_pendant", -15.4, -1.75, 0, 3.29), paper("cellar_office_letters", -16.1, -1.7, 12, 0.762, "restaurant_cellar/letters"),
     P("cellar_office_place", "rest_dish_stand", -15.0, -1.95, 0, 0.761), P("cellar_office_glass_1", "rest_cellar_wineglass", -15.75, -2.0, 0, 0.76), P("cellar_office_glass_2", "rest_cellar_wineglass", -14.6, -1.95, 0, 0.76),
-    *[P(f"cellar_office_dado_{i + 1}", "rest_dado_200", x, 1.198, 180) for i, x in enumerate((-15.3, -13.3))], P("cellar_office_dado_3", "rest_dado_100", -11.75, 1.198, 180),
+    *PANELING, P("cellar_office_panel_window", "rest_cellar_low_panel", -19.848, -1.85, 90), P("cellar_office_door_n", "rest_door_frame", -14, -4.89), P("cellar_office_door_s", "rest_door_frame", -10, 1.19, 180), P("cellar_office_rail_n", "rest_cellar_rail", -14, -4.9, 0, 2.95), P("cellar_office_rail_s", "rest_cellar_rail", -10, 1.198, 180, 2.95),
+    P("cellar_office_cook_shelf", "rest_cellar_cook_shelf", -14.85, 0.98, 180, prompt="Look through the cookbooks", size=[1.7, 0.75, 0.1], at=[0, 0.46, 0.15], noise="page", lines=["\"Soups, volume nine.\" The first eight are upstairs, being used.", "One butter-stained page. The recipe says: until it is right.", "\"Cooking for One.\" The best-worn book on the shelf."]),
+    P("cellar_office_copper", "rest_cellar_copper", -12.83, -4.898, 0, 1.6, prompt="Tap the copper", size=[0.96, 0.34, 0.12], at=[0, -0.05, 0.1], noise="hotel_pan", lines=["They ring a scale. The smallest is a little sharp.", "Tinned every spring. By whom, it doesn't say.", "Your face, five times, each one smaller."]),
+    P("cellar_office_round_rug", "rest_cellar_round_rug", -11.35, -1.75, 0, 0.001), P("cellar_office_armchair_1", "rest_cellar_armchair", -11.95, -1.95, 110), P("cellar_office_armchair_2", "rest_cellar_armchair", -10.95, -1.05, 165),
+    P("cellar_office_dominoes", "rest_cellar_side_table", -11.2, -1.95, 20, prompt="Look at the dominoes", size=[0.46, 0.1, 0.46], at=[0, 0.58, 0], noise="hotel_card", lines=["Gaspard against nobody. Gaspard is losing.", "It is nobody's turn.", "The double blank is missing. Somebody is holding on to it."]),
+    P("cellar_office_floor_lamp", "rest_cellar_floor_lamp", -11.8, -1.15, 0, shade=1.5, bright=0.7),
+    P("cellar_office_pegs", "rest_cellar_pegs", -8.8, 1.198, 180, 1.86), P("cellar_office_logs", "rest_cellar_logs", -8.42, -3.88, 30),
+    P("cellar_office_palm", "rest_foyer_palm", -19.3, 0.68, 40), P("cellar_office_crate_1", "rest_cellar_crate", -18.4, 0.93, 178), P("cellar_office_crate_2", "rest_cellar_crate", -18.43, 0.93, 186, 0.31),
+    *[item for name, frame_, x, y in (("butter", "rest_cellar_frame", -16.75, 1.83), ("clean", "rest_cellar_frame_wide", -16.3, 1.62)) for item in (P(f"cellar_office_frame_{name}", frame_, x, -4.888, 0, y), paper(f"cellar_office_{name}", x, -4.884, 0, y, f"restaurant_cellar/{name}", standing=True, fixed=True))],
+    P("cellar_office_frame_brigade", "rest_cellar_frame", -10.97, 1.188, 180, 1.7), paper("cellar_office_brigade", -10.97, 1.184, 180, 1.7, "restaurant_cellar/brigade", standing=True, fixed=True),
     P("cellar_office_sconce_1", "rest_sconce", -14.75, 1.2, 180, 1.7), P("cellar_office_sconce_2", "rest_sconce", -9.95, -4.898, 0, 1.75),
 ]
 LIGHTS = [
@@ -414,7 +573,7 @@ def using(name, node, x, z, yaw):
 
 VIEWS = [
     view("nave", -9, -9.5, 88, 0), view("rack", -14, -8.6, 2, -8), view("north", -9.3, -12.6, 78, -3), view("grille", -10.3, -13.0, -92, -8), view("south", -12.8, -6.6, 75, -4), view("corner", -13.6, -6.7, -60, -4),
-    view("office", -9.0, 0.6, 65, -4), view("office_west", -13.4, -3.6, 118, -6), view("office_east", -15.2, -3.6, -75, -4), view("office_south", -13.6, -2.8, 180, -4),
+    view("office", -9.0, 0.3, 62, -4), view("office_corner", -13.0, -3.9, -128, -6), view("office_hearth", -12.4, 0.5, -40, -6), view("office_wall", -15.3, -0.4, 5, 0), view("office_west", -13.4, -3.6, 118, -6), view("office_east", -15.2, -3.6, -75, -4), view("office_south", -13.6, -2.8, 180, -4),
     view("office_board", -12.05, 0.3, 180, -3), view("office_desk", -18.2, -3.0, 5, -14), view("office_notices", -9.3, 0.0, -90, -5),
     using("use_saber", "CellarSabrage", -18.3, -9.75, 90), using("use_tasting", "CellarTasting", -17.35, -6.6, 180), using("use_decanting", "CellarDecanting", -10.35, -6.7, 180), using("use_press", "CellarOfficePress", -17.1, -0.2, 180),
 ]
