@@ -1,0 +1,22 @@
+extends Prop
+## The height board at the bumper cars' gate. Somebody has been measured here every summer.
+
+const TICKS: Array[int] = [36, 40, 44, 48, 52, 56, 60]
+const INCH := 0.0254
+
+
+func _ready() -> void:
+	rounded(Vector3(0.3, 1.62, 0.025), 0.01, Vector3(0, 0.83, 0), "pier_wall_cream")
+	box(Vector3(0.012, 1.56, 0.004), Vector3(-0.125, 0.82, 0.0135), "#2b2622 r0.9")
+	for tick: int in TICKS:
+		var wide := 0.07 if tick != 48 else 0.24
+		box(Vector3(wide, 0.006, 0.004), Vector3(-0.12 + wide / 2.0, tick * INCH, 0.0135), "#a8503f r0.8" if tick == 48 else "#2b2622 r0.9")
+		words(str(tick), 0.032, Vector3(-0.025, tick * INCH + 0.02, 0.0145), Color("2b2622"), "sign")
+	words("THIS TALL TO\nDRIVE ALONE", 0.03, Vector3(0.035, 48 * INCH + 0.06, 0.0145), Color("a8503f"), "sign")
+	for i: int in 11: # One pencil line on top of another
+		var at := Vector3(0.055 + 0.018 * sin(i * 2.3), 44 * INCH + (i % 4 - 1.5) * 0.0015, 0.0142)
+		box(Vector3(0.09 + 0.01 * (i % 3), 0.0008, 0.0006), at, "#4c4a48 r0.7").rotation.z = 0.02 * sin(i * 1.7)
+	var notes: Array[String] = ["Ivy 1924", "Ivy '27", "Ivy", "Ivy '33", "Ivy 1938", "Ivy", "Ivy '46", "Ivy '52", "Ivy again", "Ivy 1961"]
+	for i: int in notes.size():
+		var label := words(notes[i], 0.017, Vector3(0.028 + 0.07 * (i % 2), 44 * INCH - 0.016 - 0.0145 * i, 0.0143), Color("4c4a48"), "hand")
+		label.rotation.z = 0.05 * sin(i * 3.1)
