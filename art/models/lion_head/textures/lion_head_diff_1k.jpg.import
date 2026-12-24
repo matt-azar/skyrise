@@ -3,16 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqayhd3q1ewii"
-path.s3tc="res://.godot/imported/lion_head_diff_1k.jpg-471baa16be715ee65330eaecc6a212ba.s3tc.ctex"
+path="res://.godot/imported/lion_head_diff_1k.jpg-471baa16be715ee65330eaecc6a212ba.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/models/lion_head/textures/lion_head_diff_1k.jpg"
-dest_files=["res://.godot/imported/lion_head_diff_1k.jpg-471baa16be715ee65330eaecc6a212ba.s3tc.ctex"]
+dest_files=["res://.godot/imported/lion_head_diff_1k.jpg-471baa16be715ee65330eaecc6a212ba.ctex"]
 
 [params]
 

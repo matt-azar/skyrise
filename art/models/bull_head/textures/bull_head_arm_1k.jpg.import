@@ -3,16 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dxhn42v7gm3w5"
-path.s3tc="res://.godot/imported/bull_head_arm_1k.jpg-3e3e263d67fc6f6cfc1a063f0d4408b5.s3tc.ctex"
+path="res://.godot/imported/bull_head_arm_1k.jpg-3e3e263d67fc6f6cfc1a063f0d4408b5.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/models/bull_head/textures/bull_head_arm_1k.jpg"
-dest_files=["res://.godot/imported/bull_head_arm_1k.jpg-3e3e263d67fc6f6cfc1a063f0d4408b5.s3tc.ctex"]
+dest_files=["res://.godot/imported/bull_head_arm_1k.jpg-3e3e263d67fc6f6cfc1a063f0d4408b5.ctex"]
 
 [params]
 

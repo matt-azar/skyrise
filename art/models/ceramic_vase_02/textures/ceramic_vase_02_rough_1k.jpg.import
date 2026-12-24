@@ -3,16 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bsf82y2l08frn"
-path.s3tc="res://.godot/imported/ceramic_vase_02_rough_1k.jpg-ce8b8d4eaf7cd788ed279ec99f6b9a3b.s3tc.ctex"
+path="res://.godot/imported/ceramic_vase_02_rough_1k.jpg-ce8b8d4eaf7cd788ed279ec99f6b9a3b.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/models/ceramic_vase_02/textures/ceramic_vase_02_rough_1k.jpg"
-dest_files=["res://.godot/imported/ceramic_vase_02_rough_1k.jpg-ce8b8d4eaf7cd788ed279ec99f6b9a3b.s3tc.ctex"]
+dest_files=["res://.godot/imported/ceramic_vase_02_rough_1k.jpg-ce8b8d4eaf7cd788ed279ec99f6b9a3b.ctex"]
 
 [params]
 

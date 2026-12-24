@@ -3,16 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bl7iu5nialdii"
-path.s3tc="res://.godot/imported/normal.jpg-a970553603cc9662a518e1aa2e875417.s3tc.ctex"
+path="res://.godot/imported/normal.jpg-a970553603cc9662a518e1aa2e875417.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/textures/rome_earth/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-a970553603cc9662a518e1aa2e875417.s3tc.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-a970553603cc9662a518e1aa2e875417.ctex"]
 
 [params]
 

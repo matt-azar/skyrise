@@ -3,16 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvxw1xuwrjxfp"
-path.s3tc="res://.godot/imported/bull_head_diff_1k.jpg-4c4f8c05f93551697745deef4cb74c37.s3tc.ctex"
+path="res://.godot/imported/bull_head_diff_1k.jpg-4c4f8c05f93551697745deef4cb74c37.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/models/bull_head/textures/bull_head_diff_1k.jpg"
-dest_files=["res://.godot/imported/bull_head_diff_1k.jpg-4c4f8c05f93551697745deef4cb74c37.s3tc.ctex"]
+dest_files=["res://.godot/imported/bull_head_diff_1k.jpg-4c4f8c05f93551697745deef4cb74c37.ctex"]
 
 [params]
 

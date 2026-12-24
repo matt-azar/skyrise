@@ -3,16 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://shg4ubjxsxcb"
-path.s3tc="res://.godot/imported/lion_head_arm_1k.jpg-16b18c04ecf25c0d04c210aa8c71c434.s3tc.ctex"
+path="res://.godot/imported/lion_head_arm_1k.jpg-16b18c04ecf25c0d04c210aa8c71c434.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/models/lion_head/textures/lion_head_arm_1k.jpg"
-dest_files=["res://.godot/imported/lion_head_arm_1k.jpg-16b18c04ecf25c0d04c210aa8c71c434.s3tc.ctex"]
+dest_files=["res://.godot/imported/lion_head_arm_1k.jpg-16b18c04ecf25c0d04c210aa8c71c434.ctex"]
 
 [params]
 

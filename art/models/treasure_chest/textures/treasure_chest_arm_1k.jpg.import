@@ -3,16 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://0c743rrm8mqe"
-path.s3tc="res://.godot/imported/treasure_chest_arm_1k.jpg-2fa78f7b2932c04d99ce491c29651c2f.s3tc.ctex"
+path="res://.godot/imported/treasure_chest_arm_1k.jpg-2fa78f7b2932c04d99ce491c29651c2f.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/models/treasure_chest/textures/treasure_chest_arm_1k.jpg"
-dest_files=["res://.godot/imported/treasure_chest_arm_1k.jpg-2fa78f7b2932c04d99ce491c29651c2f.s3tc.ctex"]
+dest_files=["res://.godot/imported/treasure_chest_arm_1k.jpg-2fa78f7b2932c04d99ce491c29651c2f.ctex"]
 
 [params]
 

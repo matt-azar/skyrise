@@ -3,16 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3pnoryf2eyjh"
-path.s3tc="res://.godot/imported/treasure_chest_diff_1k.jpg-fc82e94c74ddd9f36e2ac7d8bf274ec8.s3tc.ctex"
+path="res://.godot/imported/treasure_chest_diff_1k.jpg-fc82e94c74ddd9f36e2ac7d8bf274ec8.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/models/treasure_chest/textures/treasure_chest_diff_1k.jpg"
-dest_files=["res://.godot/imported/treasure_chest_diff_1k.jpg-fc82e94c74ddd9f36e2ac7d8bf274ec8.s3tc.ctex"]
+dest_files=["res://.godot/imported/treasure_chest_diff_1k.jpg-fc82e94c74ddd9f36e2ac7d8bf274ec8.ctex"]
 
 [params]
 

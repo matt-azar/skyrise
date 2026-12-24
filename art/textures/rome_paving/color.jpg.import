@@ -3,16 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://chi3qbvna0ots"
-path.s3tc="res://.godot/imported/color.jpg-c5d90b351b45c6560020327d5dce82c3.s3tc.ctex"
+path="res://.godot/imported/color.jpg-c5d90b351b45c6560020327d5dce82c3.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/textures/rome_paving/color.jpg"
-dest_files=["res://.godot/imported/color.jpg-c5d90b351b45c6560020327d5dce82c3.s3tc.ctex"]
+dest_files=["res://.godot/imported/color.jpg-c5d90b351b45c6560020327d5dce82c3.ctex"]
 
 [params]
 

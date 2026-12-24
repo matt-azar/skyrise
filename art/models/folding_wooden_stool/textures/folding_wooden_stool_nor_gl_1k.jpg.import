@@ -3,16 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://8riebgm8yqm"
-path.s3tc="res://.godot/imported/folding_wooden_stool_nor_gl_1k.jpg-d564ee259456bf6241062095e027dc1c.s3tc.ctex"
+path="res://.godot/imported/folding_wooden_stool_nor_gl_1k.jpg-d564ee259456bf6241062095e027dc1c.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/models/folding_wooden_stool/textures/folding_wooden_stool_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/folding_wooden_stool_nor_gl_1k.jpg-d564ee259456bf6241062095e027dc1c.s3tc.ctex"]
+dest_files=["res://.godot/imported/folding_wooden_stool_nor_gl_1k.jpg-d564ee259456bf6241062095e027dc1c.ctex"]
 
 [params]
 

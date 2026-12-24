@@ -3,16 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3r6eaw7p1anx"
-path.s3tc="res://.godot/imported/color.jpg-99eaab96688b66a02969a1b02470132c.s3tc.ctex"
+path="res://.godot/imported/color.jpg-99eaab96688b66a02969a1b02470132c.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/textures/rome_grass/color.jpg"
-dest_files=["res://.godot/imported/color.jpg-99eaab96688b66a02969a1b02470132c.s3tc.ctex"]
+dest_files=["res://.godot/imported/color.jpg-99eaab96688b66a02969a1b02470132c.ctex"]
 
 [params]
 

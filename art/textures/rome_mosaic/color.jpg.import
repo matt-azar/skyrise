@@ -3,16 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dcjt8h78s6ksu"
-path.s3tc="res://.godot/imported/color.jpg-fb83762290dab94ca5ff49e77605846d.s3tc.ctex"
+path="res://.godot/imported/color.jpg-fb83762290dab94ca5ff49e77605846d.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/textures/rome_mosaic/color.jpg"
-dest_files=["res://.godot/imported/color.jpg-fb83762290dab94ca5ff49e77605846d.s3tc.ctex"]
+dest_files=["res://.godot/imported/color.jpg-fb83762290dab94ca5ff49e77605846d.ctex"]
 
 [params]
 

@@ -3,16 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://debr72v8pcboc"
-path.s3tc="res://.godot/imported/normal.jpg-76726d55d19e4f77c0aff9fb40b21118.s3tc.ctex"
+path="res://.godot/imported/normal.jpg-76726d55d19e4f77c0aff9fb40b21118.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/textures/rome_plaster/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-76726d55d19e4f77c0aff9fb40b21118.s3tc.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-76726d55d19e4f77c0aff9fb40b21118.ctex"]
 
 [params]
 

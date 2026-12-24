@@ -3,16 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bm708ky0d80af"
-path.s3tc="res://.godot/imported/normal.jpg-ff4894507616756fc8abe8ae376ab535.s3tc.ctex"
+path="res://.godot/imported/normal.jpg-ff4894507616756fc8abe8ae376ab535.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/textures/rome_roof/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-ff4894507616756fc8abe8ae376ab535.s3tc.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-ff4894507616756fc8abe8ae376ab535.ctex"]
 
 [params]
 
