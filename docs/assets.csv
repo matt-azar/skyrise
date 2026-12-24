@@ -1289,3 +1289,5 @@ art/sounds/white_room_behind_moving.ogg,Made by tools/audio/white_room_behind.py
 art/sounds/white_room_behind_paste.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
 art/sounds/white_room_behind_shutter.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
 art/sounds/white_room_behind_think.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_attempts_*.ogg,Sounds made by tools/audio/white_room_attempts.py,Made for Skyrise,Skyrise,Own work
+art/textures/white_room_attempts/dust.png,Footprints in dust drawn by tools/white_room/attempts_dust.py,Made for Skyrise,Skyrise,Own work
