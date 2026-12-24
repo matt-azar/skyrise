@@ -1,0 +1,9 @@
+{
+  "lines": {
+    "radio_weather": { "voice": "am_michael", "effect": "speaker", "text": "This is the late bulletin. Tomorrow will be mild, with some rain, and much like today." },
+    "radio_names": { "voice": "am_michael", "effect": "speaker", "text": "The following guests are asked to come to the front desk. There are no names on this list." },
+    "radio_time": { "voice": "am_michael", "effect": "speaker", "text": "At the tone, the time will be five minutes to eight. It has been a pleasure to say so." },
+    "radio_guest": { "voice": "am_michael", "effect": "speaker", "text": "Dinner at the Evenholm is served at eight. Table four has a view of the park, and is still waiting." },
+    "radio_band": { "voice": "am_michael", "effect": "speaker", "text": "We return now to the ballroom, where the band has not stopped." }
+  }
+}

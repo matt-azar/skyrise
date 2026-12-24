@@ -30,6 +30,7 @@ FILTERS = {
     "speaker": "highpass=f=300,lowpass=f=4500,aecho=0.8:0.6:45|110:0.25|0.15",
     "tape": "highpass=f=180,lowpass=f=5000,vibrato=f=0.7:d=0.04,volume=1.1",
     "far": "lowpass=f=1500,aecho=0.8:0.7:120|260:0.4|0.25,volume=0.8",
+    "backward": "areverse,highpass=f=350,lowpass=f=3000,acompressor=threshold=-20dB:ratio=6,volume=1.3",
     "slow": "rubberband=pitch=0.82:tempo=0.85,aecho=0.8:0.6:70:0.2",
 }
 

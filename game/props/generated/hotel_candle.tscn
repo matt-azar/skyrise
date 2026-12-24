@@ -1,0 +1,40 @@
+[gd_scene format=4]
+
+[ext_resource type="Material" path="res://art/materials/hotel_brass.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/hotel/candle.gd" id="ext_2"]
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 4)
+material = ExtResource("ext_1")
+add_uv2 = true
+top_radius = 0.0425
+bottom_radius = 0.0425
+height = 0.008
+radial_segments = 32
+rings = 0
+
+[sub_resource type="ArrayMesh" id="box_2"]
+lightmap_size_hint = Vector2i(10, 10)
+_surfaces = [{
+"aabb": AABB(-0.035, -0.0275, -0.035, 0.07, 0.055, 0.07),
+"attribute_data": PackedByteArray("7Vi0PQgwIj62bVs+3t6QPs3MTD2jI4A+fcpoPqG9gD62bVs+VVSiPs3MTD2QD7M+fcpoPpN1sj7rWLQ9LRviPqG9gD71zb4+CDAiPnwOAz/e3pA+WHzFPqMjgD7NzAw/VVSiPlh8xT6QD7M+zcwMP5N1sj71zb4+LRviPnwOAz/1zb4+k3WyPnwOAz8wG+I+WHzFPlVUoj7NzAw/kA+zPlh8xT7e3pA+zcwMP6QjgD71zb4+ob2APnwOAz8KMCI+k3WyPn3KaD4wG+I+7Vi0PVVUoj62bVs+kA+zPs3MTD3e3pA+tm1bPqQjgD7NzEw9ob2APn3KaD4KMCI+61i0PX3KaD6hvYA+7Vi0PQgwIj4zM3M/0noDPvDcaD/K7Mk9Rg1zP8rsyT3dAmk/0noDPgX4aD9bFIw9XShzP1sUjD3uRF4/zcwMP8ouYT8aJwI/jmNhP7jADD/WDl4/C4ECP+t7ZD8v/gE/qoFkPwKuDD9z02c/LgoCP8qZZz9mqgw/zRVrP5VJAj+grGo/ULYMP1sgbj+HtAI/prttP83MDD/+jY49MzNzP+0vpT1GmGg/vUWnPQMkcz9mb4w9uvloP1B2vz0zZ2g/kBXAPUofcz9zLdo9JmpoP+r12D3CGHM/DVj0Pd2gaD/2r/E94CBzP0puBj5mBGk/8yYFPjMzcz9mZuY+Ts9eP5ZD+z7ISmI//RXnPshKYj8AlPo+Ts9eP/aE+z4bb2Y/XVfnPhtvZj8uTvs+2ppqP5Mg5z7ammo/k6f6PnYrbj/6eeY+dituP61CXz/Gec094oFfP5qZGT7Qb18/zcxMPfpIXz+T3vE+8H5aP0Zr8z6m+WM/QjrxPpKiaD9oa/E+gkttP7tq8j7qCXI/k070PuZ8lD1WcF8/RkRdPShLYD/Vvrk9AAhfP4MH3z1AB18/YEYCPtVxXz/SdBU+M1FgP277Bj9lZ18/HGkGP5qZWT/pMQc/mk5mP0IEBz8tQm0/bHkGPzMzcz+amVk/xnnNPc3YWT+amRk+vcZZP83MTD0trl4/ZgrnPpqZWT+wPeg+a9xjP2Zm5j6aDmk/1q3mPkMtbj/gsuc+MzNzPzNB6T4Tio49VRFaP83MTD1Qwlo/0IK3PTOlWT86J+E9mplZPxVHBT5gBFo/mpkZPoO2Wj9Slgw/ZWdfPwAEDD+amVk/zcwMP5pOZj8mnww/LUJtP08UDD8zM3M/"),
+"format": 34359742503,
+"index_count": 384,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAgAEAAUAAgABAAQABQAGAAcABQAEAAYABwAIAAkABwAGAAgACQAKAAsACQAIAAoACwAMAA0ACwAKAAwADQAOAA8ADQAMAA4ADwAQABEADwAOABAAEQASABMAEQAQABIAEwAUABUAEwASABQAFQAWABcAFQAUABYAFwAYABkAFwAWABgAGQAaABsAGQAYABoAGwAcAB0AGwAaABwAHQAeAB8AHQAcAB4AHwAgACEAHwAeACAAIgAjACQAIgAlACMAJAAmACcAJAAjACYAKAApACoAKAArACkAKgAsAC0AKgApACwALQAuAC8ALQAsAC4ALwAwADEALwAuADAAMQAyADMAMQAwADIANAA1ADYANAA3ADUANgA4ADkANgA1ADgAOQA6ADsAOQA4ADoAOwA8AD0AOwA6ADwAPQA+AD8APQA8AD4AQABBAEIAQABDAEEAQgBEAEUAQgBBAEQARQBGAEcARQBEAEYARwBIAEkARwBGAEgAJQBKACMAJQBLAEoAIwBMACYAIwBKAEwAKwBNACkAKwBOAE0AKQBPACwAKQBNAE8ALABQAC4ALABPAFAALgBRADAALgBQAFEAMABSADIAMABRAFIANwBTADUANwBUAFMANQBVADgANQBTAFUAOABWADoAOABVAFYAOgBXADwAOgBWAFcAPABYAD4APABXAFgAQwBZAEEAQwBaAFkAQQBbAEQAQQBZAFsARABcAEYARABbAFwARgBdAEgARgBcAF0ASwBeAEoASwBfAF4ASgBgAEwASgBeAGAATgBhAE0ATgBiAGEATQBjAE8ATQBhAGMATwBkAFAATwBjAGQAUABlAFEAUABkAGUAUQBmAFIAUQBlAGYAVABnAFMAVABoAGcAUwBpAFUAUwBnAGkAVQBqAFYAVQBpAGoAVgBrAFcAVgBqAGsAVwBsAFgAVwBrAGwAWgBtAFkAWgBuAG0AWQBvAFsAWQBtAG8AWwBwAFwAWwBvAHAAXABxAF0AXABwAHEA"),
+"material": ExtResource("ext_1"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 114,
+"vertex_data": PackedByteArray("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//////9/AIBw63cfBpdxmo4Udx+rXbugAACB2pBeo5c5E2E261HCsgAA/79UVamqjhT4S0RbusMAAHylkF4SuZgZZmbneS/MAAAAgP9//78AAACA/3//vwY0cGvdoMXEfSX/f26hErmYGWZm53kvzJtJxWyps+ms/z//f6qqqaqHYHBraapukIJa/39uoaOX/39mZoVhC4P/f/9//38AgHefcGvNU12S/39mZoVhC4NitsVs61FGpPjLcGurXW2wYrbFbOtRRqRl5mZm53nOs3Dr+EsGlxCxxOxiNkOf0Kdw63cfBpdxmmXmAADneTyPcOt3HwaXcZqOFHcfq127oDkTYTbrUcKyjhT4S0RbusOYGWZm53kvzAY0cGvdoMXEmBlmZud5L8ybScVsqbPprIdgcGtpqm6Q/39mZoVhC4N8pf9/kF6jl/9//3//fwCA/7//f1RVqaqB2v9/kF4Suf+//39UVamq//8AgP9//7///3ylbqESuf///7+qqqmq//+B2m6ho5f//////38AgP//gdpuoaOXAACB2pBeo5cAAP+/VFWpqgAAfKWQXhK5AAAAgP9//799Jf9/bqESuQAAAID/f/+//z//f6qqqaqCWv9/bqGjl/9//3//fwCA")
+}]
+
+[node name="HotelCandle" type="StaticBody3D" unique_id=860461047]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0335, 0)
+mesh = SubResource("box_2")

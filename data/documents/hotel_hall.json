@@ -1,0 +1,1302 @@
+{
+ "mail_2401": {
+  "name": "the note in 2401's pigeonhole",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.22
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Evenholm",
+     "points": 60,
+     "center": true
+    },
+    {
+     "small": "Levels 22 to 25",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "To our guest,",
+     "points": 48
+    },
+    {
+     "hand": "Your room is made up. We put you at the front so you can see the lights.",
+     "points": 44
+    },
+    {
+     "hand": "Breakfast is whenever you wake. You have never been late for it.",
+     "points": 44
+    },
+    {
+     "hand": "The desk",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "mail_2402": {
+  "name": "message for Mr. Pell, 2402",
+  "style": "letter",
+  "size": [
+   0.14,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "title": "While you were out",
+     "points": 52,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "For: Mr. Pell, 2402"
+    },
+    {
+     "text": "From: Mr. Pell, 2402"
+    },
+    {
+     "text": "Time: Before breakfast"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Nobody is answering any of the doors. Will try again tomorrow.",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "mail_2403": {
+  "name": "message for Miss Vance, 2403",
+  "style": "letter",
+  "size": [
+   0.14,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "title": "While you were out",
+     "points": 52,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "For: Miss Vance, 2403"
+    },
+    {
+     "text": "From: The lab"
+    },
+    {
+     "text": "Time: Noon"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Your last roll came out. All 36 are of the same door, opening.",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "mail_2404": {
+  "name": "message for Mr. and Mrs. Harrow",
+  "style": "letter",
+  "size": [
+   0.14,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "title": "While you were out",
+     "points": 52,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "For: Mr. and Mrs. Harrow"
+    },
+    {
+     "text": "From: Room 2504"
+    },
+    {
+     "text": "Time: 6:40"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Your bath is running over into ours. We are above you, so we cannot think how.",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "mail_2405": {
+  "name": "messages for Ivy",
+  "style": "letter",
+  "size": [
+   0.14,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "title": "While you were out",
+     "points": 52,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "For: Ivy, 2405"
+    },
+    {
+     "text": "From: A gentleman"
+    },
+    {
+     "text": "Time: Evening"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "He says you cheated. He would like to play again.",
+     "points": 54
+    }
+   ],
+   [
+    {
+     "title": "While you were out",
+     "points": 52,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "For: Ivy, 2405"
+    },
+    {
+     "text": "From: Same gentleman"
+    },
+    {
+     "text": "Time: Later"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "He says he is sorry he said that. He would still like to play.",
+     "points": 54
+    }
+   ],
+   [
+    {
+     "title": "While you were out",
+     "points": 52,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "For: Ivy, 2405"
+    },
+    {
+     "text": "From: Level 12"
+    },
+    {
+     "text": "Time: Just now"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Somebody new has been at the machines. We thought you would want to know.",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "mail_2406": {
+  "name": "message for Housekeeping",
+  "style": "letter",
+  "size": [
+   0.14,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "title": "While you were out",
+     "points": 52,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "For: Housekeeping"
+    },
+    {
+     "text": "From: The desk"
+    },
+    {
+     "text": "Time: Every evening"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "2406 is asking for the bed again. Nobody is in 2406.",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "mail_2407": {
+  "name": "the dinner card for 2407",
+  "style": "deco",
+  "size": [
+   0.13,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "title": "Dinner for Two",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The Suite, 2407",
+     "center": true
+    },
+    {
+     "text": "Eight o'clock",
+     "center": true
+    },
+    {
+     "gap": 10
+    },
+    {
+     "small": "Both guests have sent word that they are already seated.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "mail_2501": {
+  "name": "telegram for the Great Lomax",
+  "style": "typed",
+  "size": [
+   0.19,
+   0.14
+  ],
+  "paper": "e8d9a0",
+  "pages": [
+   [
+    {
+     "title": "Cablegram",
+     "points": 54
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "LOMAX  ROOM 2501  EVENHOLM"
+    },
+    {
+     "text": "RABBIT ARRIVED SAFELY STOP HAT HAS NOT STOP PLEASE LOOK INSIDE THE RABBIT STOP"
+    }
+   ]
+  ]
+ },
+ "mail_2502": {
+  "name": "letter for Mr. Oriel",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.22
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Evenholm",
+     "points": 60,
+     "center": true
+    },
+    {
+     "small": "Levels 22 to 25",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Dear Mr. Oriel,",
+     "points": 48
+    },
+    {
+     "hand": "Thank you for seeing to the clocks behind the desk. Four of them are now perfect.",
+     "points": 44
+    },
+    {
+     "hand": "About the fifth: you wrote that it is the only one that is right. Could you explain?",
+     "points": 44
+    },
+    {
+     "hand": "The desk",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "mail_2503": {
+  "name": "the note about 2503",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.22
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Evenholm",
+     "points": 60,
+     "center": true
+    },
+    {
+     "small": "Levels 22 to 25",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Night staff,",
+     "points": 48
+    },
+    {
+     "hand": "Please leave the dust sheets on in 2503. If one has moved, put it back and do not look for the draft.",
+     "points": 44
+    },
+    {
+     "hand": "Thank you",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "mail_2504": {
+  "name": "message for 4052",
+  "style": "letter",
+  "size": [
+   0.14,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "title": "tuo erew uoy elihW",
+     "points": 52,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "4052 ,worraH .srM dna .rM :roF"
+    },
+    {
+     "text": "4042 mooR :morF"
+    },
+    {
+     "text": "04:6 :emiT"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": ".sruo otni nwod gninnur si htab ruoY",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "mail_2505": {
+  "name": "message for Dr. Quill, 2505",
+  "style": "letter",
+  "size": [
+   0.14,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "title": "While you were out",
+     "points": 52,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "For: Dr. Quill, 2505"
+    },
+    {
+     "text": "From: 2403, 2404, 2501, 2506"
+    },
+    {
+     "text": "Time: 4 AM"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "They would all like to talk to you about a dream. It is the same dream. You were in it, taking notes.",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "mail_2506": {
+  "name": "Mrs. Strand's bill",
+  "style": "typed",
+  "size": [
+   0.17,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Evenholm",
+     "points": 54
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Mrs. E. Strand, Room 2506"
+    },
+    {
+     "gap": 6
+    },
+    {
+     "columns": [
+      [
+       "Nights",
+       "34,071"
+      ],
+      [
+       "Breakfasts",
+       "34,071"
+      ],
+      [
+       "Telephone",
+       "1 call"
+      ],
+      [
+       "Late checkout",
+       "None"
+      ]
+     ]
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Total due on departure."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "No hurry, Mrs. Strand.",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "mail_2508": {
+  "name": "the card at 2508",
+  "style": "note",
+  "size": [
+   0.12,
+   0.09
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Key turned up. It is in the Lost and Found drawer, right behind you.",
+     "points": 70
+    }
+   ]
+  ]
+ },
+ "mail_2513": {
+  "name": "the damp letter",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.2
+  ],
+  "paper": "c9c6ac",
+  "pages": [
+   [
+    {
+     "title": "The Evenholm",
+     "points": 60,
+     "center": true
+    },
+    {
+     "small": "Levels 22 to 25",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "To 2513,",
+     "points": 48
+    },
+    {
+     "hand": "Guests on the floor below hear owls. We told them it was the pipes.",
+     "points": 46
+    },
+    {
+     "hand": "Please keep your door shut. There were leaves in the elevator again.",
+     "points": 46
+    },
+    {
+     "hand": "The desk",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "mail_house": {
+  "name": "notes for the night desk",
+  "style": "typed",
+  "size": [
+   0.18,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "Night Desk",
+     "points": 54
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Ring back if the bell upstairs rings. Do not go up."
+    },
+    {
+     "text": "2. The clock marked HERE is not broken."
+    },
+    {
+     "text": "3. Leave the front lamps on for late arrivals."
+    },
+    {
+     "text": "4. If somebody signs in twice, give them both rooms."
+    }
+   ],
+   [
+    {
+     "title": "Night Desk",
+     "points": 54
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "5. The luggage goes up by itself if you put it in the right room and stop looking at it."
+    },
+    {
+     "text": "6. You are doing a fine job."
+    },
+    {
+     "gap": 16
+    },
+    {
+     "hand": "Who writes these?",
+     "points": 54
+    },
+    {
+     "hand": "You do.",
+     "points": 54,
+     "color": "7a2a22"
+    }
+   ]
+  ]
+ },
+ "lost_list": {
+  "name": "lost and found list",
+  "style": "typed",
+  "size": [
+   0.16,
+   0.22
+  ],
+  "pages": [
+   [
+    {
+     "title": "Lost and Found",
+     "points": 50
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Gloves, gray, 1 pair. Still warm."
+    },
+    {
+     "text": "Spectacles. Everything looks closer than it is."
+    },
+    {
+     "text": "Key to 2508. Found on the stairs. Nobody has asked for it yet."
+    },
+    {
+     "text": "One hour, Sunday. Not claimed."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "small": "Please sign for anything you take. Nobody has."
+    }
+   ]
+  ]
+ },
+ "welcome": {
+  "name": "hotel guide",
+  "style": "deco",
+  "size": [
+   0.12,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 90
+    },
+    {
+     "title": "The Evenholm",
+     "points": 74,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "A guide for our guests",
+     "center": true
+    },
+    {
+     "gap": 40
+    },
+    {
+     "small": "Four floors in the sky, and always a room.",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "Where to Find Things",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "22  Front desk, bar, dining room"
+    },
+    {
+     "text": "23  Library, card room, barber, ballroom, cloakroom"
+    },
+    {
+     "text": "24  Rooms 2401 to 2407"
+    },
+    {
+     "text": "25  Rooms 2501 to 2513"
+    },
+    {
+     "gap": 14
+    },
+    {
+     "small": "There is no 2507. Please do not ask at the desk."
+    }
+   ],
+   [
+    {
+     "title": "Good to Know",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Room service answers any telephone."
+    },
+    {
+     "text": "The bar is open. Help yourself."
+    },
+    {
+     "text": "Dancing nightly in the ballroom."
+    },
+    {
+     "text": "Checkout is at eleven. No guest has needed it."
+    }
+   ]
+  ]
+ },
+ "swans": {
+  "name": "swan boat leaflet",
+  "style": "plain",
+  "size": [
+   0.1,
+   0.21
+  ],
+  "paper": "cfe0dc",
+  "ink": "1e3c40",
+  "accent": "a03c30",
+  "pages": [
+   [
+    {
+     "title": "Swan Boats",
+     "points": 80,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Holloway Park Lake",
+     "center": true
+    },
+    {
+     "gap": 24
+    },
+    {
+     "text": "Six white boats. Five for hire.",
+     "center": true
+    },
+    {
+     "text": "Please do not wave to the sixth.",
+     "center": true
+    },
+    {
+     "gap": 24
+    },
+    {
+     "small": "Half an hour, 25 cents. Closed in fog.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "lighthouse": {
+  "name": "lighthouse cruise leaflet",
+  "style": "plain",
+  "size": [
+   0.1,
+   0.21
+  ],
+  "paper": "22384c",
+  "ink": "f0e6cc",
+  "accent": "f0b860",
+  "pages": [
+   [
+    {
+     "title": "Gannet Light",
+     "points": 76,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Evening cruises around the lighthouse",
+     "center": true
+    },
+    {
+     "gap": 24
+    },
+    {
+     "text": "Leaves Pier 9 at dusk. Returns at dusk.",
+     "center": true
+    },
+    {
+     "gap": 24
+    },
+    {
+     "small": "Bring a coat. Bring a second coat.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "gardens": {
+  "name": "rooftop garden leaflet",
+  "style": "plain",
+  "size": [
+   0.1,
+   0.21
+  ],
+  "paper": "dde0b8",
+  "ink": "2c3a20",
+  "accent": "4a7030",
+  "pages": [
+   [
+    {
+     "title": "Marlow Glass Gardens",
+     "points": 62,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Palms, orchids and one very old fig.",
+     "center": true
+    },
+    {
+     "gap": 20
+    },
+    {
+     "text": "The night-blooming room opens at nine.",
+     "center": true
+    },
+    {
+     "text": "It closes when it likes.",
+     "center": true
+    },
+    {
+     "gap": 20
+    },
+    {
+     "small": "Children half price. Bees free.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "observatory": {
+  "name": "observatory leaflet",
+  "style": "deco",
+  "size": [
+   0.1,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "Pell Hill Observatory",
+     "points": 60,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "See Saturn through the great telescope.",
+     "center": true
+    },
+    {
+     "gap": 20
+    },
+    {
+     "text": "Tuesdays, Saturn sees you.",
+     "center": true
+    },
+    {
+     "gap": 20
+    },
+    {
+     "small": "Take the Hill trolley to the last stop, then keep going up.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "postcard_1": {
+  "name": "postcard",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "title": "Greetings from the Evenholm",
+     "points": 48
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Weather fine. Food fine. The view is just like the postcard, down to the person at the window.",
+     "points": 56
+    },
+    {
+     "small": "To: Everybody at home"
+    }
+   ]
+  ]
+ },
+ "postcard_2": {
+  "name": "postcard",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Grand Stair, by Night",
+     "points": 48
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Wish you were here. The desk says you are.",
+     "points": 56
+    },
+    {
+     "small": "To: Room 2508"
+    }
+   ]
+  ]
+ },
+ "postcard_3": {
+  "name": "postcard",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "title": "Ballroom of the Evenholm",
+     "points": 48
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "We danced until the music stopped, and then a while longer. Coming home soon, I expect.",
+     "points": 56
+    },
+    {
+     "small": "To: Mother, 14 June"
+    }
+   ]
+  ]
+ },
+ "newspaper": {
+  "name": "The Evening Lantern",
+  "style": "newspaper",
+  "size": [
+   0.28,
+   0.38
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Evening Lantern",
+     "points": 68,
+     "center": true
+    },
+    {
+     "small": "Late City Edition. Three cents. All the news that has happened so far.",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "title": "Lights Seen in Empty Tower",
+     "points": 50,
+     "center": true
+    },
+    {
+     "text": "Office workers across the avenue report a lit window that moves from floor to floor. \"It goes up, it stops, it goes up again,\" said one. \"Like somebody looking for something. Or enjoying themselves.\"",
+     "points": 36
+    },
+    {
+     "text": "The owners could not be reached. Their telephone was answered, but only by breathing and then, politely, a dial tone.",
+     "points": 36
+    },
+    {
+     "line": true
+    },
+    {
+     "title": "Weather",
+     "points": 36
+    },
+    {
+     "text": "Dusk, clearing to dusk. Tomorrow, the same.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "City News",
+     "points": 48
+    },
+    {
+     "line": true
+    },
+    {
+     "title": "Bridge Traffic Light, Then None",
+     "points": 36
+    },
+    {
+     "text": "Toll collectors counted nine cars on Tuesday and nine cars leaving. The cars were not the same nine.",
+     "points": 31
+    },
+    {
+     "title": "Record Falls at Arcade",
+     "points": 36
+    },
+    {
+     "text": "A player signing as IVY has again beaten the top score at a game that was switched off at the time.",
+     "points": 31
+    },
+    {
+     "title": "Hotel Keeps Its Record",
+     "points": 36
+    },
+    {
+     "text": "The Evenholm has marked another year without a single guest checking out. The management credits the beds.",
+     "points": 31
+    }
+   ],
+   [
+    {
+     "title": "Notices",
+     "points": 48
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "FOUND. One hour, on a Sunday. Describe to claim. Evenholm Hotel, front desk.",
+     "points": 31
+    },
+    {
+     "text": "WANTED. Night clerk. Must be used to quiet. Must already work here.",
+     "points": 31
+    },
+    {
+     "text": "FOR SALE. Grandfather clock, strikes thirteen. Owner has got used to it and no longer hears the others.",
+     "points": 31
+    },
+    {
+     "text": "PERSONAL. To the lady on the stairs: after you.",
+     "points": 31
+    },
+    {
+     "line": true
+    },
+    {
+     "title": "Tomorrow's Crossword",
+     "points": 36
+    },
+    {
+     "text": "1 Across. Where you are (4).",
+     "points": 31
+    },
+    {
+     "text": "1 Down. Who else is (8).",
+     "points": 31
+    }
+   ]
+  ]
+ },
+ "newspaper_late": {
+  "name": "The Evening Lantern",
+  "style": "newspaper",
+  "size": [
+   0.28,
+   0.38
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Evening Lantern",
+     "points": 68,
+     "center": true
+    },
+    {
+     "small": "Later City Edition. Three cents. A few things have changed.",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "title": "Guest Arrives at Evenholm",
+     "points": 50,
+     "center": true
+    },
+    {
+     "text": "A guest stepped out of the elevator this evening, crossed the hall, and stopped at the newspaper stand by the dining room. No luggage was seen.",
+     "points": 36
+    },
+    {
+     "text": "\"We are so pleased,\" said the front desk. The guest turned the stand once and read the front page, and is understood to be reading it still.",
+     "points": 36
+    },
+    {
+     "line": true
+    },
+    {
+     "title": "Weather",
+     "points": 36
+    },
+    {
+     "text": "Dusk. A draft on the left side.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "City News",
+     "points": 48
+    },
+    {
+     "line": true
+    },
+    {
+     "title": "Moving Light Found",
+     "points": 36
+    },
+    {
+     "text": "The window seen moving through the tower has come to rest on level 22. Neighbors say it suits it there.",
+     "points": 31
+    },
+    {
+     "title": "Corrections",
+     "points": 36
+    },
+    {
+     "text": "Yesterday's paper said the tower was empty. The Lantern regrets the error, and says good evening.",
+     "points": 31
+    },
+    {
+     "title": "Bowling",
+     "points": 36
+    },
+    {
+     "text": "No games were played. The pins won.",
+     "points": 31
+    }
+   ]
+  ]
+ },
+ "strand_list": {
+  "name": "packing list",
+  "style": "letter",
+  "size": [
+   0.12,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "title": "For two nights",
+     "points": 54
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "2 nightdresses",
+     "points": 50
+    },
+    {
+     "hand": "1 good dress, green",
+     "points": 50
+    },
+    {
+     "hand": "Pearls",
+     "points": 50
+    },
+    {
+     "hand": "Return ticket, June 14, 1931",
+     "points": 50
+    },
+    {
+     "gap": 14
+    },
+    {
+     "hand": "Must not stay longer!",
+     "points": 54,
+     "color": "a03028"
+    }
+   ]
+  ]
+ },
+ "thanks": {
+  "name": "thank-you note",
+  "style": "letter",
+  "size": [
+   0.13,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "hand": "So kind of you to bring it up. We had started to unpack without it.",
+     "points": 60
+    },
+    {
+     "small": "Something for your trouble. Do spend it downstairs."
+    }
+   ]
+  ]
+ },
+ "case_tag": {
+  "name": "small luggage tag",
+  "style": "letter",
+  "size": [
+   0.1,
+   0.06
+  ],
+  "paper": "e2cf9e",
+  "pages": [
+   [
+    {
+     "hand": "Property of the next person to open this.",
+     "points": 76
+    }
+   ]
+  ]
+ }
+}

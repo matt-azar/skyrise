@@ -1,0 +1,20 @@
+{
+  "name": "The Evenholm",
+  "rooms": {
+    "2401": { "door": "S2RoomsFront/Room2401", "guest": "", "note": "Made up and waiting. The player's room if they check in." },
+    "2402": { "door": "S2RoomsFront/Room2402", "guest": "Mr. A. Pell", "note": "A salesman of doorbells." },
+    "2403": { "door": "S2RoomsFront/Room2403", "guest": "Miss O. Vance", "locked": true, "note": "A photographer who made the bathroom a darkroom." },
+    "2404": { "door": "S2RoomsFront/Room2404", "guest": "Mr. and Mrs. Harrow", "note": "The bath is still running." },
+    "2405": { "door": "S2RoomsFront/Room2405", "guest": "Ivy", "locked": true, "note": "Holds the arcade's high scores." },
+    "2406": { "door": "S2RoomsFront/Room2406", "guest": "", "note": "Half cleaned. The bed needs making." },
+    "2407": { "door": "SuiteFront/Room2407", "guest": "The Evenholm family", "locked": true, "note": "The suite, set for a dinner for two." },
+    "2501": { "door": "S3RoomsFront/Room2501", "guest": "The Great Lomax", "note": "A stage magician." },
+    "2502": { "door": "S3RoomsFront/Room2502", "guest": "Mr. T. Oriel", "locked": true, "note": "A clockmaker with every clock running." },
+    "2503": { "door": "S3RoomsFront/Room2503", "guest": "", "note": "Under dust sheets since nobody remembers when." },
+    "2504": { "door": "S3RoomsFront/Room2504", "guest": "4052", "note": "2404 the other way around, lettering and all." },
+    "2505": { "door": "S3RoomsFront/Room2505", "guest": "Dr. M. Quill", "locked": true, "note": "Studies sleep." },
+    "2506": { "door": "S3RoomsFront/Room2506", "guest": "Mrs. E. Strand", "note": "Has stayed for a very long time." },
+    "2508": { "door": "MotelFront/Room2508", "guest": "You", "locked": true, "note": "A roadside motel room where it is always morning." },
+    "2513": { "door": "ForestFront/Room2513", "guest": "No vacancy", "locked": true, "note": "A forest at night, with a bed in it." }
+  }
+}

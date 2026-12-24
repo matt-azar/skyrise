@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/hotel/painting.gd" id="ext_1"]
+
+[node name="HotelPainting" type="StaticBody3D" unique_id=544665002]
+script = ExtResource("ext_1")

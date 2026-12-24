@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/hotel/ball_mirror_ball.gd" id="ext_2"]
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(6, 5)
+material = ExtResource("ext_1")
+add_uv2 = true
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.03
+radial_segments = 32
+rings = 0
+
+[node name="HotelBallMirrorBall" type="StaticBody3D" unique_id=558613249]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015, 0)
+mesh = SubResource("box_1")

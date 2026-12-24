@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="paint_ebc0778691"]
+resource_name = "#d8c4b0 r0.6"
+albedo_color = Color(0.84705883, 0.76862746, 0.6901961, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(13, 9)
+material = SubResource("paint_ebc0778691")
+add_uv2 = true
+top_radius = 0.18
+bottom_radius = 0.18
+height = 0.18
+radial_segments = 32
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="paint_e207edee12"]
+resource_name = "#6c2430 r0.6"
+albedo_color = Color(0.42352942, 0.14117648, 0.1882353, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="box_2"]
+lightmap_size_hint = Vector2i(13, 8)
+material = SubResource("paint_e207edee12")
+add_uv2 = true
+top_radius = 0.1875
+bottom_radius = 0.1875
+height = 0.05
+radial_segments = 32
+rings = 0
+
+[sub_resource type="CylinderMesh" id="box_3"]
+lightmap_size_hint = Vector2i(13, 7)
+material = SubResource("paint_e207edee12")
+add_uv2 = true
+top_radius = 0.1825
+bottom_radius = 0.1825
+height = 0.02
+radial_segments = 32
+rings = 0
+
+[node name="HotelHallHatbox" type="StaticBody3D" unique_id=1026883671]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.185, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.060000002, 0)
+mesh = SubResource("box_3")

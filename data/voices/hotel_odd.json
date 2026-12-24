@@ -1,0 +1,17 @@
+{
+  "lines": {
+    "radio_1": { "voice": "bm_george", "text": "Good evening. Here is the weather for tonight. Clear, and still. Tomorrow has been put back." },
+    "radio_2": { "voice": "bm_george", "text": "Ground mist until morning. There is no morning on this chart." },
+    "radio_3": { "voice": "bm_george", "text": "A light has been seen between the trees. It is keeping a sensible distance." },
+    "radio_4": { "voice": "bm_george", "text": "Guests are reminded that the front desk is open, and is behind them." },
+    "radio_5": { "voice": "bm_george", "text": "The owl has been counted. One owl." },
+    "radio_6": { "voice": "bm_george", "text": "That is the weather. Stay by the fire if you have one." },
+    "phone_1": { "voice": "af_nicole", "text": "Good morning. This is your wake-up call. The time is six ten." },
+    "phone_2": { "voice": "af_nicole", "text": "Checkout is at noon. You have plenty of time." },
+    "phone_3": { "voice": "af_nicole", "text": "The coffee is hot. The road is clear in both directions." },
+    "phone_4": { "voice": "af_nicole", "text": "No, nobody else has asked for you." },
+    "phone_5": { "voice": "af_nicole", "text": "Your car is where you left it. Is that your car?" },
+    "phone_6": { "voice": "af_nicole", "text": "We will call again at six ten." },
+    "weather": { "voice": "am_michael", "text": "Sunny here. Sunny there. A little dusk around the city, and it is not moving." }
+  }
+}

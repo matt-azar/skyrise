@@ -19,8 +19,10 @@ import_project() {
 			-type f \( -name '*.gd' -o -name '*.png' -o -name '*.jpg' -o -name '*.gltf' -o -name '*.glb' -o -name '*.ogg' -o -name '*.hdr' \
 			-o -name '*.gdshader' -o -name project.godot \) -newer "$stamp" -print -quit)" ]]; then
 		local log
-		if ! log="$("$godot" --headless --path "$root" --import 2>&1)" || grep -qE '^(SCRIPT )?ERROR' <<<"$log"; then
-			grep -E -A2 '^(SCRIPT )?ERROR' <<<"$log" >&2 || echo "$log" >&2
+		# Godot can leak a few things as it quits, which does no harm.
+		local errors='^(SCRIPT )?ERROR(?!: (\d+ resources still in use|Pages in use exist)( at exit)?)'
+		if ! log="$("$godot" --headless --path "$root" --import 2>&1)" || grep -qP "$errors" <<<"$log"; then
+			grep -P -A2 "$errors" <<<"$log" >&2 || echo "$log" >&2
 			return 1
 		fi
 		touch "$stamp"
