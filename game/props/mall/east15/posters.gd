@@ -4,7 +4,7 @@ extends Prop
 const Kit := preload("res://game/props/mall/east15/kit.gd")
 
 ## Where each sheet is dark, for the frames.
-const DARK: Dictionary[String, Vector2] = {"posters_toys": Vector2(712, 240), "posters_candy": Vector2(371, 762)}
+const DARK: Dictionary[String, Vector2] = {"posters_toys": Vector2(191, 237), "posters_candy": Vector2(615, 135)}
 
 @export var sheet := "posters_toys"
 ## Which ones, such as "0,3,5".
