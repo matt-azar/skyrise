@@ -53,26 +53,29 @@ func _listen() -> void:
 	var there := house()
 	if there == null:
 		return
-	there.news.connect(func(what: StringName, about: Dictionary) -> void:
-		match what:
-			&"pip_hides":
-				_next = "LOOK"
-			&"pip_found":
-				_next = "AGAIN" if int(about.get("times", 1)) < 3 else "THANKS"
-			&"rested":
-				_next = String(about.get("spirit", "bye")).to_upper().left(COUNT)
-			&"knock":
-				_next = "WHO"
-			&"tea":
-				_next = "SUGAR"
-			&"drawn":
-				_next = "PRETTY"
-			&"bath":
-				_next = "TOO HOT"
-			&"weighed":
-				_next = "TWO"
-			&"wake":
-				_next = "GOODBYE")
+	there.news.connect(_on_news)
+
+
+func _on_news(what: StringName, about: Dictionary) -> void:
+	match what:
+		&"pip_hides":
+			_next = "LOOK"
+		&"pip_found":
+			_next = "AGAIN" if int(about.get("times", 1)) < 3 else "THANKS"
+		&"rested":
+			_next = String(about.get("spirit", "bye")).to_upper().left(COUNT)
+		&"knock":
+			_next = "WHO"
+		&"tea":
+			_next = "SUGAR"
+		&"drawn":
+			_next = "PRETTY"
+		&"bath":
+			_next = "TOO HOT"
+		&"weighed":
+			_next = "TWO"
+		&"wake":
+			_next = "GOODBYE"
 
 
 func tumble() -> void:

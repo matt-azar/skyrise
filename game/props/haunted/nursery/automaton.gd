@@ -69,14 +69,13 @@ func write() -> void:
 	_clicks.play()
 	line = _next()
 	written += 1
-	_ink.text = line
-	_ink.visible_characters = 0
+	_ink.text = ""
 	if not await pause(1.0):
 		return
 	var font := _ink.font
 	var wide := _ink.width
 	for i: int in line.length():
-		_ink.visible_characters = i + 1
+		_ink.text = line.left(i + 1)
 		# Roughly where the pen has got to.
 		var so_far := font.get_string_size(line.left(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 64).x
 		var whole := font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 64).x

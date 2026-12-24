@@ -19,6 +19,7 @@ var _light: OmniLight3D
 
 
 func _ready() -> void:
+	set_process(false)
 	_build_stage()
 	for side: float in [-1.0, 1.0]:
 		var drape := pivot(Vector3(side * WIDE / 2.0, TALL, -0.03))
@@ -32,11 +33,22 @@ func _ready() -> void:
 	_handle = handle("Raise the curtain", Vector3(WIDE + 0.2, TALL + 0.3, 0.12), Vector3(0, TALL / 2.0, 0.02), func(_by: Player) -> void: play())
 
 
+## The wings are narrower than what waits in them.
+func _process(_delta: float) -> void:
+	_mind_the_wings()
+
+
+func _mind_the_wings() -> void:
+	for id: String in _cast:
+		_cast[id].visible = absf(_cast[id].position.x) < (0.41 if id.begins_with("tower") else 0.47)
+
+
 func play() -> void:
 	if is_playing:
 		say("Hush. It has started.", 1.6)
 		return
 	is_playing = true
+	set_process(true)
 	_handle.prompt = "Watch"
 	_home()
 	_light.show()
@@ -58,6 +70,7 @@ func play() -> void:
 		return
 	_light.hide()
 	is_playing = false
+	set_process(false)
 	_handle.prompt = "Raise the curtain"
 	fact("haunted_toy_theater")
 
@@ -89,6 +102,7 @@ func _scene(i: int) -> void:
 func _home() -> void:
 	for id: String in _cast:
 		_cast[id].position = {"house": Vector3(0, -0.45, -0.16), "adelaide": Vector3(0.62, 0, -0.07), "visitor": Vector3(0.62, 0, -0.04), "tower_left": Vector3(-0.72, 0, -0.12), "tower_right": Vector3(0.72, 0, -0.12)}.get(id, Vector3(-0.62, 0, -0.1))
+	_mind_the_wings()
 
 
 func _slide(id: String, to: Vector3, seconds := 1.6) -> void:

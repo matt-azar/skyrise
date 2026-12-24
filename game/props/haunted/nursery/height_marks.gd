@@ -18,7 +18,7 @@ var _hers: Label3D
 func _ready() -> void:
 	remember()
 	var root := pivot(Vector3.ZERO)
-	rounded(Vector3(0.17, TOP, 0.022), 0.004, Vector3(0, TOP / 2.0 + 0.02, 0.011), "#c9b48c r0.7", root)
+	rounded(Vector3(0.17, TOP, 0.022), 0.004, Vector3(0, TOP / 2.0 + 0.02, 0.011), "#7c6440 r0.75", root)
 	for i: int in 54:
 		var wide := 0.045 if i % 10 == 0 else (0.03 if i % 5 == 0 else 0.016)
 		box(Vector3(wide, 0.0016, 0.001), Vector3(-0.085 + wide / 2.0, 0.05 + i * 0.05, 0.0225), "#3a2c20 r0.9", root)

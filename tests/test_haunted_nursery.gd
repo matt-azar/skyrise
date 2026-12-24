@@ -100,7 +100,7 @@ func test_haunted_nursery_dolls() -> void:
 	var bench := _prop("NurseryDollsHospital") as HauntedDollHospital
 	for words: String in ["Fit an arm", "Fit a glass eye", "Try a wig"]:
 		_handle(bench, words).use(game.player)
-	var saved := bench.capture() as Variant
+	var saved: Variant = bench.capture()
 	check(bench.fitted.arm and bench.fitted.wig == 0 and not String(bench.fitted.eye).is_empty(), "the patient is not whole: %s" % bench.fitted)
 	bench.restore(saved)
 	var writer := _prop("NurseryDollsWriter") as HauntedAutomaton
@@ -150,8 +150,9 @@ func test_haunted_nursery_bathroom() -> void:
 	(_prop("NurseryBathToilet") as HauntedToilet).flush()
 	equal((_prop("NurseryBathToilet") as HauntedToilet).flushes, 1, "flushes")
 	var scale := _prop("NurseryBathScale")
-	game.player.place(scale.to_global(Vector3(0, 0.14, 0.16)), 0.0)
-	await wait_until(func() -> bool: return news.has(&"weighed"), 8.0, "the scale to weigh you")
+	(scale.find_children("*", "PropStation", true, false)[0] as PropStation).use(game.player)
+	await wait_until(func() -> bool: return news.has(&"weighed"), 8.0, "the scale to weigh you both")
+	await press(&"leave")
 	var duck := _prop("NurseryBathDuck") as HauntedDuck
 	check(duck.places.size() > 4, "the duck has nowhere to go")
 

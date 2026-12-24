@@ -38,8 +38,8 @@ func _ready() -> void:
 	hull.surface_set_material(0, skin)
 	part(hull, Vector3(0, -0.02, 0), shell)
 	part(loft([Vector3(0, 0.0, -0.18), Vector3(0, 0.0, 0.18)], [Vector2(0.13, 0.02), Vector2(0.13, 0.02)], Blocks.material("haunted_wood"), 10), Vector3.ZERO, shell)
-	rounded(Vector3(0.3, 0.05, 0.52), 0.024, Vector3(0, 0.1, 0.02), "#d8cfba r0.95", shell)
-	part(Shapes.sphere(Vector3(0.24, 0.07, 0.15), Blocks.material("#e6dfce r0.95"), 14), Vector3(0, 0.145, -0.2), shell)
+	part(Shapes.sphere(Vector3(0.31, 0.09, 0.56), Blocks.material("#b8b0a0 r0.95"), 20), Vector3(0, 0.115, 0), shell)
+	part(Shapes.sphere(Vector3(0.2, 0.06, 0.12), Blocks.material("#d8d0c0 r0.95"), 14), Vector3(0, 0.16, -0.17), shell)
 	var hood: Array[Vector3] = []
 	for rib: int in 5: # A folding hood.
 		var lean := lerpf(-0.05, 1.45, rib / 4.0)
