@@ -2,6 +2,7 @@
   "$schema": "../schema/floor.schema.json",
   "id": "amusement_park",
   "height": 3.75,
+  "faint_light": {"color": "#a9b0bf", "energy": 0.15},
   "rooms": [
     {"id": "l35_west", "rect": [-20, -15, -8, 15], "floor": "pier_boards", "ceiling": "pier_sky", "height": 3.75},
     {"id": "l35_middle", "rect": [-8, 1.3, 8, 15], "floor": "pier_boards", "ceiling": "pier_sky", "height": 3.75},
