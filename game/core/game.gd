@@ -62,7 +62,10 @@ func _notification(what: int) -> void:
 		quit()
 
 
-func quit() -> void:
+## Closes the game. Use this instead of SceneTree.quit(). If shaders or files are
+## still queued in the background when it closes, Godot 4.7 can wait forever: a
+## thread that wakes and sees them goes back to sleep without saying it may stop.
+func quit(code := 0) -> void:
 	store()
 	# Playing sounds are only let go after the next mix, and Godot complains if
 	# it closes before then.
@@ -72,7 +75,17 @@ func quit() -> void:
 			+ find_children("*", "AudioStreamPlayer3D", true, false):
 		sound.call(&"stop")
 	await get_tree().create_timer(0.1).timeout
-	get_tree().quit()
+	# Drawing and new props ask for shaders. Frames must go on, or the last work for
+	# the card piles up and can crash the driver.
+	get_viewport().disable_3d = true
+	floors.hide()
+	await floors.halt()
+	# The queue is served in order, so all that was in it has begun once this is done.
+	var last := WorkerThreadPool.add_task(func() -> void: pass)
+	while not WorkerThreadPool.is_task_completed(last):
+		await get_tree().process_frame
+	WorkerThreadPool.wait_for_task_completion(last)
+	get_tree().quit(code)
 
 
 func _physics_process(_delta: float) -> void:
