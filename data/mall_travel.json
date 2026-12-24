@@ -1,0 +1,48 @@
+{
+  "places": [
+    {"id": "sombra", "name": "PORT SOMBRA", "line": "Where the sun keeps its appointments.", "scene": "island", "look": "noon", "font": "script", "far": 1, "air": 0, "want": 1, "gate": "4", "hours": "9 H 10", "back": "The palm trees say hello. They say it all night.", "captain": "Port Sombra is on your left. The sand is eighty-one degrees. The palm trees have been told you are coming."},
+    {"id": "vellichor", "name": "LOWER VELLICHOR", "line": "Mind the step. It is water.", "scene": "canal", "look": "dusk", "font": "serif_bold", "far": 1, "air": 1, "want": 1, "gate": "11", "hours": "8 H 45", "back": "Bought a hat from a man in a boat. Then there was no boat.", "captain": "We are passing Lower Vellichor, at roof height. Please do not wave. They will want to wave back."},
+    {"id": "oden", "name": "THE FLATS OF ODEN", "line": "Nothing, as far as the eye can see.", "scene": "desert", "look": "sand", "font": "deco", "far": 1, "air": 0, "want": 0, "gate": "7", "hours": "11 H 30", "back": "I counted one cactus. It counted me.", "captain": "Below us are the flats of Oden. There is one road. There is one car. It has not moved since March."},
+    {"id": "agreeable", "name": "MOUNT AGREEABLE", "line": "Whatever you say.", "scene": "mountains", "look": "ice", "font": "serif_bold", "far": 0, "air": 1, "want": 2, "gate": "2", "hours": "2 H 05", "back": "Asked the mountain if it would snow. It said sure.", "captain": "Mount Agreeable, elevation fourteen thousand feet, or whatever you like."},
+    {"id": "antarctica", "name": "NEW ANTARCTICA", "line": "Like the old one, with parking.", "scene": "ice", "look": "ice", "font": "bold", "far": 2, "air": 1, "want": 0, "gate": "19", "hours": "16 H 20", "back": "So quiet here you can hear the lights.", "captain": "New Antarctica. The outside temperature is not something we like to say out loud."},
+    {"id": "tranquility", "name": "SEA OF TRANQUILITY", "line": "Bring your own sea.", "scene": "moon", "look": "night", "font": "neon", "far": 2, "air": 2, "want": 0, "gate": "31", "hours": "3 DAYS", "back": "One bag of footprints, please.", "captain": "That is the Moon, on the left and also on the right. Please keep your seat belt fastened for the next three days."},
+    {"id": "fernwick", "name": "GREATER FERNWICK", "line": "You will not be able to see it for the trees.", "scene": "forest", "look": "pine", "font": "masthead", "far": 0, "air": 1, "want": 0, "gate": "1", "hours": "55 MIN", "back": "Went for a walk. The path came with me.", "captain": "Greater Fernwick is under all those trees. We think."},
+    {"id": "however", "name": "LAKE HOWEVER", "line": "Lovely. On the other hand...", "scene": "sea", "look": "dusk", "font": "script", "far": 0, "air": 0, "want": 1, "gate": "3", "hours": "1 H 15", "back": "The water is warm, but.", "captain": "Lake However. A beautiful lake. There is a second half to that sentence."},
+    {"id": "ostra", "name": "OSTRAVAGANZA", "line": "The city that never sits down.", "scene": "city", "look": "neon", "font": "neon", "far": 1, "air": 2, "want": 2, "gate": "8", "hours": "7 H 00", "back": "Every window was lit. I did not see who paid for it.", "captain": "Ostravaganza by night. Four million lights and somebody has to switch them all off."},
+    {"id": "bottom", "name": "THE BOTTOM", "line": "All the way down. Lunch included.", "scene": "under", "look": "noon", "font": "round", "far": 2, "air": 0, "want": 1, "gate": "0", "hours": "6 H 40", "back": "Saw a fish. It saw me first.", "captain": "We have begun our descent. We are still descending. This is normal for the Bottom."},
+    {"id": "meadow", "name": "MEADOW NUMBER FIVE", "line": "Better than Four.", "scene": "meadow", "look": "noon", "font": "round", "far": 0, "air": 0, "want": 0, "gate": "5", "hours": "40 MIN", "back": "The bees have badges.", "captain": "Meadow Number Five. If you see Meadow Number Four, please do not mention it."},
+    {"id": "draught", "name": "CASTLE DRAUGHT", "line": "Bring a sweater. And a second sweater.", "scene": "castle", "look": "dusk", "font": "deco", "far": 1, "air": 1, "want": 2, "gate": "13", "hours": "10 H 25", "back": "Slept in the tower. So did something with cold feet.", "captain": "On the hill you will see Castle Draught. They have left a light on. They leave it on for everyone."},
+    {"id": "skyrise", "name": "SKYRISE, LEVEL 17", "line": "You could be here by now.", "scene": "tower", "look": "night", "font": "sign", "far": 3, "air": 3, "want": 3, "gate": "17", "hours": "0 MIN", "back": "Wish you were here. You are.", "captain": "We are now arriving where you left from. Please look for the window with the light on."}
+  ],
+  "questions": [
+    {"ask": "How far would you like to go?", "say": "ask_far", "answers": ["Not far", "Far", "Farther than that"]},
+    {"ask": "What should the air be like?", "say": "ask_air", "answers": ["Warm", "Cool", "Indoors, or none"]},
+    {"ask": "And what would you like when you get there?", "say": "ask_want", "answers": ["Quiet", "Water", "A view", "Nothing. I like it here."]}
+  ],
+  "flaps": [
+    "GREATER FERNWICK|1|ON TIME",
+    "MEADOW NO. 5|5|BOARDING",
+    "PORT SOMBRA|4|SUNNY",
+    "LAKE HOWEVER|3|HOWEVER",
+    "OSTRAVAGANZA|8|LOUD",
+    "THE BOTTOM|0|DESCENDING",
+    "CASTLE DRAUGHT|13|BRING SOCKS",
+    "FLATS OF ODEN|7|FLAT",
+    "NEW ANTARCTICA|19|FROZEN",
+    "TRANQUILITY|31|3 DAYS",
+    "MT. AGREEABLE|2|IF YOU LIKE",
+    "L. VELLICHOR|11|WET",
+    "EAST ANYWHERE|22|DELAYED",
+    "NORTH PUDDLE|6|SHALLOW",
+    "GRANDMA'S|12|SHE KNOWS",
+    "THE OTHER MALL|14|CLOSED",
+    "PORT SOMBRA|4|GATE MOVED",
+    "YESTERDAY|9|DEPARTED",
+    "OSLO, PROBABLY|15|WHOOPS",
+    "THE COAST|10|WAITING",
+    "UPSTAIRS|18|NO SUCH GATE",
+    "FERRY TO FERRY|23|DOCKED",
+    "AUNT CAROL|16|CALL FIRST",
+    "SOMEWHERE NICE|20|FULL"
+  ]
+}
