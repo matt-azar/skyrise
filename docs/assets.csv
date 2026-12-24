@@ -1800,6 +1800,15 @@ art/models/jug_01/,jug_01,https://polyhaven.com/a/jug_01,Kuutti Siitonen,CC0
 art/models/wooden_bowl_01/,wooden_bowl_01,https://polyhaven.com/a/wooden_bowl_01,Oliver Harries,CC0
 data/moby_dick/book.json,"Moby-Dick; or, The Whale, complete, converted by tools/moby/book.py",https://www.gutenberg.org/ebooks/2701,Herman Melville,Public domain (published 1851)
 art/models/moby_chase/,The white whale and what the chase needs: tools/moby/chase_whale.py and chase_models.py,Made for Skyrise,Skyrise,Own work
+art/pictures/moby_masthead/papers.jpg#eight_bells,"Eight Bells, 1887",https://www.artic.edu/artworks/14294,Winslow Homer,CC0
+art/pictures/moby_masthead/papers.jpg#three_master,"Three-Masted Ship Steering to the Right, c. 1467",https://www.artic.edu/artworks/84759,Master W with the Key,CC0
+art/pictures/moby_masthead/papers.jpg#stowing,"Stowing Sail, 1903",https://www.artic.edu/artworks/16831,Winslow Homer,CC0
+art/pictures/moby_masthead/papers.jpg#shipyard,"Shipyard with Two Sailors, n.d.",https://www.artic.edu/artworks/20705,Stefano della Bella,CC0
+art/pictures/moby_masthead/papers.jpg#breeze,"Liber Studiorum:  Ships in a Breeze, 1808",https://clevelandart.org/art/1917.364,"Joseph Mallord William Turner (British, 1775–1851)",CC0
+art/pictures/moby_masthead/,"Flags, spouts, sail plan and flag board made by tools/assets/moby_masthead.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_masthead_*.ogg,"Mastheads and sail loft, made by tools/audio/moby_masthead.py. The shanty is Haul on the Bowline, traditional",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_masthead_*.ogg,"Mastheads and sail loft, made by tools/audio/moby_masthead.py",Made for Skyrise,Skyrise,Own work
+art/voices/moby_masthead/,"Mastheads and sail loft, recorded by tools/audio/voices.py with the Kokoro voice",https://github.com/thewh1teagle/kokoro-onnx,Skyrise,Own work
 art/textures/moby_ship/,"The Pequod's planks, rope, sailcloth and painted sky, by tools/assets/moby_ship.py",Made for Skyrise,Skyrise,Own work
 art/models/moby_ship/,"The Pequod and her whaleboats, by tools/assets/moby_ship_meshes.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_moby_chase_gale.ogg,Big seas,Made by tools/audio/moby_chase.py,Skyrise,Own work

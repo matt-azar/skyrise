@@ -113,7 +113,7 @@ flights = [
 ]
 landings = on(WHARF, landing("gangway", [-9.0, 4.3, -7.4, 5.7], 0, DECK))
 rails = [q for n in (BELOW, WHARF, ALOFT) for q in on(n, rail(f"stair_edge_{53 + n}", [10.1, -4.9], [10.1, 1.3], BEAM))] + on(ALOFT,
-    rail("stair_end", [8.1, 1.35], [10.1, 1.35], BEAM), rail("aloft_edge", [-20, 3.55], [20, 3.55], BEAM), rail("gallery_edge", [-8, -7.55], [8, -7.55], WHITE),
+    rail("stair_end", [8.1, 1.35], [10.1, 1.35], BEAM), rail("aloft_edge_west", [-20, 3.55], [0.12, 3.55], BEAM), rail("aloft_edge_east", [1.08, 3.55], [20, 3.55], BEAM), rail("gallery_edge", [-8, -7.55], [8, -7.55], WHITE),
     rail("inn_stair_edge", [-15.0, -13.45], [-9.6, -13.45], BEAM), rail("inn_stair_end", [-9.55, -14.9], [-9.55, -13.45], BEAM),
 ) + on(WHARF,
     rail("quay_edge_west", [-20, 4.35], [-9.0, 4.35], BEAM), rail("quay_edge_east", [-7.4, 4.35], [20, 4.35], BEAM),

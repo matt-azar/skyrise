@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8432f33716fd26f16e4f856a3ed89e30 as b26b6a28212d4edf417672e322e58cdb
+
+[ext_resource type="Script" path="res://game/props/moby/masthead_climb.gd" id="ext_1"]
+
+[node name="MobyMastheadRigging" type="StaticBody3D" unique_id=1206093465]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 37f558494ef87d851d09eb877fc7673e as d47ca49b675ac65132028009fb4572e6
+
+[ext_resource type="Script" path="res://game/props/moby/masthead_telescope.gd" id="ext_1"]
+
+[node name="MobyMastheadTelescope" type="StaticBody3D" unique_id=62462870]
+script = ExtResource("ext_1")
