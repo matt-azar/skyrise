@@ -117,7 +117,8 @@ func _tufted() -> ArrayMesh:
 	var puff := func(x: float, y: float) -> float:
 		var u := absf(sin(PI * (x / 0.1667 + y / 0.27)))
 		var v := absf(sin(PI * (x / 0.1667 - y / 0.27)))
-		return 0.006 + 0.03 * pow(u * v, 0.45)
+		var edge := minf(WIDE / 2.0 - absf(x), TALL / 2.0 - absf(y)) # Tucked in behind the frame.
+		return 0.006 + 0.03 * pow(u * v, 0.45) * smoothstep(0.008, 0.055, edge)
 	for j: int in UP + 1:
 		for i: int in ACROSS + 1:
 			var x := lerpf(-WIDE / 2.0, WIDE / 2.0, float(i) / ACROSS)

@@ -138,8 +138,7 @@ func test_jazz_bar_mix_and_serve_at_the_bar() -> void:
 	# Somebody at the end of the bar wanted exactly that.
 	service.open.clear()
 	service.open.append({"table": 101, "order": "bites", "says": "Something cold that bites back."})
-	await _stand(Vector3(-16.6, 0, 11.0))
-	await _stand(Vector3(-16.7, 0, 9.65 + 0.7))
+	await _stand(Vector3(-16.25, 0, 10.35)) # Behind the stools.
 	await get_tree().create_timer(0.8).timeout
 	var place: Object = (service.get(&"_places") as Dictionary)[101]
 	await use(place.get(&"handle") as Interactable, "the coaster")

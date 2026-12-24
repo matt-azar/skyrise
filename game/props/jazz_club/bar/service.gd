@@ -14,8 +14,8 @@ const DRINK := 9.0 # Seconds to finish a drink, unwatched.
 const ENOUGH := 5
 const TITLES: Dictionary[int, String] = {101: "End of the bar", 102: "Third stool"}
 
-## Coasters on the bar, from this prop.
-@export var bar_places: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+## Coasters on the bar, from this prop, each as [x, y, z].
+@export var bar_places: Array = [[0.3, 0, 0], [0.6, 0, 0]]
 
 ## {"table": number, "order": id, "says": words}, the top slip first.
 var open: Array[Dictionary] = []
@@ -53,7 +53,7 @@ func _ready() -> void:
 	_paper = pivot(Vector3.ZERO)
 	_handle = handle("Read the slips", Vector3(0.2, 0.17, 0.2), Vector3(0, 0.085, 0), func(_player: Player) -> void: _read())
 	for i: int in bar_places.size():
-		_add_place(BAR + 1 + i, self, bar_places[i], true)
+		_add_place(BAR + 1 + i, self, Vector3(bar_places[i][0], bar_places[i][1], bar_places[i][2]), true)
 	var clock := Timer.new()
 	clock.wait_time = 0.5
 	clock.timeout.connect(_tick)

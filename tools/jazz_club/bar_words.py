@@ -201,9 +201,9 @@ DOCUMENTS = {
                      ["July 1941", "44 bottles", "Hatch leaned"], ["Aug. 1945", "71 bottles", "Joy again"], ["Tonight", "", ""]], "points": 32},
         {"gap": 14}, {"hand": "The chute goes to the cellar. The rags at the bottom need changing. G.L.", "points": 44}]]},
     "house_rules": {"name": "rules of the bar", "style": "deco", "size": [.36, .46], "paper": "14203f", "ink": "e6dabd", "accent": "e08a68", "pages": [[
-        {"title": "House rules", "points": 130, "center": True}, {"line": True}, {"gap": 26},
-        {"text": "No requests during a ballad.", "points": 62, "center": True}, {"text": "No ballads by request.", "points": 62, "center": True}, {"text": "Credit is a kind of music. We don't play it.", "points": 62, "center": True},
-        {"text": "If you must weep, there is a booth.", "points": 62, "center": True}, {"text": "The clock is right.", "points": 62, "center": True}, {"gap": 30}, {"small": "A. Lull, proprietor", "center": True}]]},
+        {"title": "House rules", "points": 130, "center": True}, {"line": True}, {"gap": 6},
+        {"text": "No requests during a ballad.", "points": 50, "center": True}, {"text": "No ballads by request.", "points": 50, "center": True}, {"text": "Credit is a kind of music. We don't play it.", "points": 50, "center": True},
+        {"text": "If you must weep, there is a booth.", "points": 50, "center": True}, {"text": "The clock is right.", "points": 50, "center": True}, {"gap": 6}, {"small": "A. Lull, proprietor", "center": True}]]},
 }
 
 
