@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 3a0f0a9fbd75cc3e3ba6cce01df21431 as 3e45bf4dc85acd12ac98fec2ed8f9d41
+; built from 0b703cc2a3a234aa0e346f1e4847c6c2 as a781dd71fdeaa2043dc17a55c5304e53
 
 [ext_resource type="Material" path="res://art/materials/deep_ashlar.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/deep_bed.tres" id="ext_2"]
@@ -7597,6 +7597,9 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.8
 [node name="LampFallen" parent="Props" unique_id=1848191524 instance=ExtResource("ext_56")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.16, 6, -15.4)
 
+[node name="LampFallenB" parent="Props" unique_id=860778214 instance=ExtResource("ext_55")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 6.2, -15.6)
+
 [node name="LampCisW0" parent="Props" unique_id=1744699224 instance=ExtResource("ext_56")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 20.66, 6.1, -15.5)
 
@@ -7641,6 +7644,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 6.4, -27.9)
 
 [node name="LampPorch" parent="Props" unique_id=1760331182 instance=ExtResource("ext_56")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.4, 5.95, 18.24)
+
+[node name="LampPorchB" parent="Props" unique_id=108870576 instance=ExtResource("ext_56")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.1, 5.95, 18.24)
 
 [node name="LampLodgeA" parent="Props" unique_id=2099313790 instance=ExtResource("ext_55")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 6.05, 22.6)
@@ -7932,6 +7938,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5, 2.3, 3.4)
 [node name="LampDigC" parent="Props" unique_id=52905193 instance=ExtResource("ext_55")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 2.3, -6)
 
+[node name="LampFinds" parent="Props" unique_id=1748252038 instance=ExtResource("ext_55")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.6, 2.1, -7.2)
+
 [node name="LampLow0" parent="Props" unique_id=53199732 instance=ExtResource("ext_56")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -37.84, 1.6, 10)
 
@@ -7947,6 +7956,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.5, 1.9, 11)
 [node name="LampPilesC" parent="Props" unique_id=101541970 instance=ExtResource("ext_56")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -22.9, 1.6, 21.72)
 
+[node name="LampPilesD" parent="Props" unique_id=101541971 instance=ExtResource("ext_55")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.2, 1.9, 17.6)
+
 [node name="LampFoot2" parent="Props" unique_id=1748469212 instance=ExtResource("ext_56")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 1.6, 27.2)
 
@@ -7955,6 +7967,9 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.8
 
 [node name="LampGlass" parent="Props" unique_id=1749532108 instance=ExtResource("ext_56")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 21, 1.6, 2.8)
+
+[node name="LampLastWay" parent="Props" unique_id=28224759 instance=ExtResource("ext_56")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.8, 16)
 
 [node name="LampLastDown" parent="Props" unique_id=930749534 instance=ExtResource("ext_56")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.2, -4.1, 17.2)
@@ -8811,7 +8826,7 @@ landing = "sump"
 [node name="LightLongN0" type="OmniLight3D" parent="Lights" unique_id=937760005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 6.07, 8.98)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -8821,7 +8836,7 @@ omni_attenuation = 0.8
 [node name="LightLongN1" type="OmniLight3D" parent="Lights" unique_id=937760006]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.5, 6.07, 8.98)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -8831,7 +8846,7 @@ omni_attenuation = 0.8
 [node name="LightLongN2" type="OmniLight3D" parent="Lights" unique_id=937760007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 6.07, 8.98)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -8841,7 +8856,7 @@ omni_attenuation = 0.8
 [node name="LightLongN3" type="OmniLight3D" parent="Lights" unique_id=937760008]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 6.07, 8.98)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -8851,7 +8866,7 @@ omni_attenuation = 0.8
 [node name="LightLongN4" type="OmniLight3D" parent="Lights" unique_id=937760009]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 6.07, 8.98)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -8861,7 +8876,7 @@ omni_attenuation = 0.8
 [node name="LightLongN5" type="OmniLight3D" parent="Lights" unique_id=937760010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 6.07, 8.98)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -8871,7 +8886,7 @@ omni_attenuation = 0.8
 [node name="LightLongN6" type="OmniLight3D" parent="Lights" unique_id=937760011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.5, 6.07, 8.98)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -8881,7 +8896,7 @@ omni_attenuation = 0.8
 [node name="LightLongS0" type="OmniLight3D" parent="Lights" unique_id=937760170]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.5, 6.07, 15.02)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -8891,7 +8906,7 @@ omni_attenuation = 0.8
 [node name="LightLongS1" type="OmniLight3D" parent="Lights" unique_id=937760171]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 6.07, 15.02)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -8901,7 +8916,7 @@ omni_attenuation = 0.8
 [node name="LightLongS2" type="OmniLight3D" parent="Lights" unique_id=937760172]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 6.07, 15.02)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -8911,7 +8926,7 @@ omni_attenuation = 0.8
 [node name="LightLongS3" type="OmniLight3D" parent="Lights" unique_id=937760173]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 6.07, 15.02)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -8921,7 +8936,7 @@ omni_attenuation = 0.8
 [node name="LightLongS4" type="OmniLight3D" parent="Lights" unique_id=937760174]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 6.07, 15.02)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -8931,7 +8946,7 @@ omni_attenuation = 0.8
 [node name="LightLongS5" type="OmniLight3D" parent="Lights" unique_id=937760175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.5, 6.07, 15.02)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -8941,7 +8956,7 @@ omni_attenuation = 0.8
 [node name="LightWest0" type="OmniLight3D" parent="Lights" unique_id=691861194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.38, 6.07, -13)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -8951,7 +8966,7 @@ omni_attenuation = 0.8
 [node name="LightWest1" type="OmniLight3D" parent="Lights" unique_id=691861195]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.38, 6.07, 4.6)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -8961,7 +8976,7 @@ omni_attenuation = 0.8
 [node name="LightNorth0" type="OmniLight3D" parent="Lights" unique_id=1016189554]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 6.07, -19.38)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -8971,7 +8986,7 @@ omni_attenuation = 0.8
 [node name="LightNorth1" type="OmniLight3D" parent="Lights" unique_id=1016189555]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 6.07, -19.38)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -8981,7 +8996,7 @@ omni_attenuation = 0.8
 [node name="LightNorth2" type="OmniLight3D" parent="Lights" unique_id=1016189556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 6.07, -19.38)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -8991,7 +9006,7 @@ omni_attenuation = 0.8
 [node name="LightNorth3" type="OmniLight3D" parent="Lights" unique_id=1016189557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 6.07, -19.38)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9001,7 +9016,7 @@ omni_attenuation = 0.8
 [node name="LightMid0" type="OmniLight3D" parent="Lights" unique_id=801513057]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.38, 6.07, -15)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9011,7 +9026,7 @@ omni_attenuation = 0.8
 [node name="LightMid1" type="OmniLight3D" parent="Lights" unique_id=801513058]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.38, 6.07, -4)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9021,7 +9036,7 @@ omni_attenuation = 0.8
 [node name="LightMid2" type="OmniLight3D" parent="Lights" unique_id=801513059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.38, 6.07, 4.5)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9031,7 +9046,7 @@ omni_attenuation = 0.8
 [node name="LightEast" type="OmniLight3D" parent="Lights" unique_id=801217412]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.98, 6.07, 6.4)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9041,7 +9056,7 @@ omni_attenuation = 0.8
 [node name="LightQuayA" type="OmniLight3D" parent="Lights" unique_id=685301240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 7.02, 4.6)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.093
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9051,7 +9066,7 @@ omni_attenuation = 0.8
 [node name="LightQuayB" type="OmniLight3D" parent="Lights" unique_id=685301241]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 7.02, 4.6)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.093
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9061,7 +9076,7 @@ omni_attenuation = 0.8
 [node name="LightQuayC" type="OmniLight3D" parent="Lights" unique_id=685301242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.02, 6.2)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9071,7 +9086,7 @@ omni_attenuation = 0.8
 [node name="LightPump0" type="OmniLight3D" parent="Lights" unique_id=684128073]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 8.52, -10)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 3.289
+light_energy = 5.434
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9081,7 +9096,7 @@ omni_attenuation = 0.8
 [node name="LightPump1" type="OmniLight3D" parent="Lights" unique_id=684128074]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 8.52, -10)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 3.289
+light_energy = 5.434
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9091,7 +9106,7 @@ omni_attenuation = 0.8
 [node name="LightPump2" type="OmniLight3D" parent="Lights" unique_id=684128075]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 8.52, 0)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.99
+light_energy = 4.94
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9101,7 +9116,7 @@ omni_attenuation = 0.8
 [node name="LightPump3" type="OmniLight3D" parent="Lights" unique_id=684128076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 8.52, 0)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.99
+light_energy = 4.94
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9111,7 +9126,7 @@ omni_attenuation = 0.8
 [node name="LightPumpLow" type="OmniLight3D" parent="Lights" unique_id=1986163563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.58, 6.22, -4)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.794
+light_energy = 2.964
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9121,7 +9136,7 @@ omni_attenuation = 0.8
 [node name="LightLinkS" type="OmniLight3D" parent="Lights" unique_id=678954104]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.25, 6.12, 6.8)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 0.897
+light_energy = 1.482
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9130,7 +9145,7 @@ omni_attenuation = 0.8
 [node name="LightLinkN" type="OmniLight3D" parent="Lights" unique_id=678954099]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.5, 6.12, -17)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 0.897
+light_energy = 1.482
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9139,7 +9154,7 @@ omni_attenuation = 0.8
 [node name="LightPassage0" type="OmniLight3D" parent="Lights" unique_id=1298448075]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 5.87, -9.78)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.2558
+light_energy = 2.0748
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9149,7 +9164,7 @@ omni_attenuation = 0.8
 [node name="LightPassage1" type="OmniLight3D" parent="Lights" unique_id=1298448076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.87, -9.78)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.2558
+light_energy = 2.0748
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9159,7 +9174,7 @@ omni_attenuation = 0.8
 [node name="LightPassage2" type="OmniLight3D" parent="Lights" unique_id=1298448077]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 5.87, -9.78)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.2558
+light_energy = 2.0748
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9169,7 +9184,7 @@ omni_attenuation = 0.8
 [node name="LightStore" type="OmniLight3D" parent="Lights" unique_id=687652196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 6.22, -15.4)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.6445
+light_energy = 2.717
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9179,7 +9194,7 @@ omni_attenuation = 0.8
 [node name="LightStairwell" type="OmniLight3D" parent="Lights" unique_id=1621445326]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.42, 6.12, -14)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.794
+light_energy = 2.964
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9189,17 +9204,27 @@ omni_attenuation = 0.8
 [node name="LightFallen" type="OmniLight3D" parent="Lights" unique_id=686279145]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.58, 6.12, -15.4)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
 omni_range = 8.0
 omni_attenuation = 0.8
 
+[node name="LightFallenB" type="OmniLight3D" parent="Lights" unique_id=1172375371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 6.32, -15.6)
+light_color = Color(1, 0.79607844, 0.5803922, 1)
+light_energy = 2.223
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 9.0
+omni_attenuation = 0.8
+
 [node name="LightCisW0" type="OmniLight3D" parent="Lights" unique_id=668285565]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.08, 6.22, -15.5)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.093
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9209,7 +9234,7 @@ omni_attenuation = 0.8
 [node name="LightCisW1" type="OmniLight3D" parent="Lights" unique_id=668285566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.08, 6.22, -4.5)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.093
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9219,7 +9244,7 @@ omni_attenuation = 0.8
 [node name="LightCisN0" type="OmniLight3D" parent="Lights" unique_id=668285268]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, 6.22, -25.42)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.093
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9229,7 +9254,7 @@ omni_attenuation = 0.8
 [node name="LightCisN1" type="OmniLight3D" parent="Lights" unique_id=668285269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 6.22, -25.42)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.093
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9239,7 +9264,7 @@ omni_attenuation = 0.8
 [node name="LightCisE0" type="OmniLight3D" parent="Lights" unique_id=668284971]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.92, 6.22, -17.5)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.093
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9249,7 +9274,7 @@ omni_attenuation = 0.8
 [node name="LightCisE1" type="OmniLight3D" parent="Lights" unique_id=668284972]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.92, 6.22, -4)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.093
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9259,7 +9284,7 @@ omni_attenuation = 0.8
 [node name="LightCisS0" type="OmniLight3D" parent="Lights" unique_id=668285433]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 6.22, 3.82)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.093
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9269,7 +9294,7 @@ omni_attenuation = 0.8
 [node name="LightCisS1" type="OmniLight3D" parent="Lights" unique_id=668285434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.5, 6.22, 3.82)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.093
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9279,7 +9304,7 @@ omni_attenuation = 0.8
 [node name="LightCol0" type="OmniLight3D" parent="Lights" unique_id=801160485]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.1667, 5.72, -5.56)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.2425
+light_energy = 3.705
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9289,7 +9314,7 @@ omni_attenuation = 0.8
 [node name="LightCol1" type="OmniLight3D" parent="Lights" unique_id=801160486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.1667, 5.72, -18.76)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.2425
+light_energy = 3.705
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9299,7 +9324,7 @@ omni_attenuation = 0.8
 [node name="LightCol2" type="OmniLight3D" parent="Lights" unique_id=801160487]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8333, 5.72, -14.36)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.2425
+light_energy = 3.705
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9309,7 +9334,7 @@ omni_attenuation = 0.8
 [node name="LightCol3" type="OmniLight3D" parent="Lights" unique_id=801160488]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.8333, 5.72, -5.56)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.2425
+light_energy = 3.705
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9319,7 +9344,7 @@ omni_attenuation = 0.8
 [node name="LightFarA" type="OmniLight3D" parent="Lights" unique_id=801253265]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.4, 6.52, -27.9)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.794
+light_energy = 2.964
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9329,7 +9354,7 @@ omni_attenuation = 0.8
 [node name="LightFarB" type="OmniLight3D" parent="Lights" unique_id=801253266]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 6.52, -27.9)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.794
+light_energy = 2.964
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9339,7 +9364,17 @@ omni_attenuation = 0.8
 [node name="LightPorch" type="OmniLight3D" parent="Lights" unique_id=683917523]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 6.07, 17.82)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.6445
+light_energy = 2.717
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.0
+omni_attenuation = 0.8
+
+[node name="LightPorchB" type="OmniLight3D" parent="Lights" unique_id=1094441845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 6.07, 17.82)
+light_color = Color(1, 0.79607844, 0.5803922, 1)
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9349,7 +9384,7 @@ omni_attenuation = 0.8
 [node name="LightLodgeA" type="OmniLight3D" parent="Lights" unique_id=937401411]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 6.17, 22.6)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.794
+light_energy = 2.964
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9359,7 +9394,7 @@ omni_attenuation = 0.8
 [node name="LightLodgeB" type="OmniLight3D" parent="Lights" unique_id=937401412]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 6.17, 23)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.794
+light_energy = 2.964
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9369,7 +9404,7 @@ omni_attenuation = 0.8
 [node name="LightBoatA" type="OmniLight3D" parent="Lights" unique_id=667296638]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 6.62, 21.5)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.093
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9379,7 +9414,7 @@ omni_attenuation = 0.8
 [node name="LightBoatB" type="OmniLight3D" parent="Lights" unique_id=667296639]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 6.62, 21.5)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.093
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9389,7 +9424,7 @@ omni_attenuation = 0.8
 [node name="LightPatching" type="OmniLight3D" parent="Lights" unique_id=1318862821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.4, 6.07, 27.42)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.093
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9399,7 +9434,7 @@ omni_attenuation = 0.8
 [node name="LightLockA" type="OmniLight3D" parent="Lights" unique_id=679157729]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.42, 6.07, 19.6)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.093
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9409,7 +9444,7 @@ omni_attenuation = 0.8
 [node name="LightIncline" type="OmniLight3D" parent="Lights" unique_id=1249903193]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.42, 5.02, 19.5)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9419,7 +9454,7 @@ omni_attenuation = 0.8
 [node name="LightSumpA" type="OmniLight3D" parent="Lights" unique_id=687685853]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 4.02, 33.42)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.093
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9429,7 +9464,7 @@ omni_attenuation = 0.8
 [node name="LightSumpB" type="OmniLight3D" parent="Lights" unique_id=687685854]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.42, 4.02, 28)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.093
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9439,7 +9474,7 @@ omni_attenuation = 0.8
 [node name="LightCove" type="OmniLight3D" parent="Lights" unique_id=801160868]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.58, 4.32, 20.5)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.691
+light_energy = 4.446
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9449,7 +9484,7 @@ omni_attenuation = 0.8
 [node name="LightSumpC" type="OmniLight3D" parent="Lights" unique_id=687685855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 4.22, 24.18)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9459,7 +9494,7 @@ omni_attenuation = 0.8
 [node name="LightSumpD" type="OmniLight3D" parent="Lights" unique_id=687685856]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.58, 3.92, 28)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.093
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9469,7 +9504,7 @@ omni_attenuation = 0.8
 [node name="LightLostA" type="OmniLight3D" parent="Lights" unique_id=679175450]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.2, 5.92, 32.38)
 light_color = Color(1, 0.72156864, 0.46666667, 1)
-light_energy = 1.6445
+light_energy = 2.717
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9479,7 +9514,7 @@ omni_attenuation = 0.8
 [node name="LightLostC" type="OmniLight3D" parent="Lights" unique_id=679175452]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.58, 5.72, 23)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.794
+light_energy = 2.964
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9489,7 +9524,7 @@ omni_attenuation = 0.8
 [node name="LightLostB" type="OmniLight3D" parent="Lights" unique_id=679175451]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 5.92, 32.38)
 light_color = Color(1, 0.72156864, 0.46666667, 1)
-light_energy = 2.093
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9499,7 +9534,7 @@ omni_attenuation = 0.8
 [node name="LightOld0" type="OmniLight3D" parent="Lights" unique_id=801588198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.82, 4.18)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9509,7 +9544,7 @@ omni_attenuation = 0.8
 [node name="LightOld1" type="OmniLight3D" parent="Lights" unique_id=801588199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.82, 4.18)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9519,7 +9554,7 @@ omni_attenuation = 0.8
 [node name="LightOld2" type="OmniLight3D" parent="Lights" unique_id=801588200]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.98, 1.82, -3)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9529,7 +9564,7 @@ omni_attenuation = 0.8
 [node name="LightOld3" type="OmniLight3D" parent="Lights" unique_id=801588201]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.98, 1.82, -4)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9539,7 +9574,7 @@ omni_attenuation = 0.8
 [node name="LightOld4" type="OmniLight3D" parent="Lights" unique_id=801588202]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, -7.58)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9549,7 +9584,7 @@ omni_attenuation = 0.8
 [node name="LightSecond0" type="OmniLight3D" parent="Lights" unique_id=927575331]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.82, 6.22)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9559,7 +9594,7 @@ omni_attenuation = 0.8
 [node name="LightSecond1" type="OmniLight3D" parent="Lights" unique_id=927575332]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.82, 8.08)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9569,7 +9604,7 @@ omni_attenuation = 0.8
 [node name="LightSecond2" type="OmniLight3D" parent="Lights" unique_id=927575333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.08, 1.82, -1)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9579,7 +9614,7 @@ omni_attenuation = 0.8
 [node name="LightSecond3" type="OmniLight3D" parent="Lights" unique_id=927575334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.08, 1.82, 1)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9589,7 +9624,7 @@ omni_attenuation = 0.8
 [node name="LightSecond4" type="OmniLight3D" parent="Lights" unique_id=927575335]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, -11.28)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9599,7 +9634,7 @@ omni_attenuation = 0.8
 [node name="LightSecond5" type="OmniLight3D" parent="Lights" unique_id=927575336]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.82, -11.28)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9609,7 +9644,7 @@ omni_attenuation = 0.8
 [node name="LightThird0" type="OmniLight3D" parent="Lights" unique_id=1242374722]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1.82, 9.92)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9619,7 +9654,7 @@ omni_attenuation = 0.8
 [node name="LightThird1" type="OmniLight3D" parent="Lights" unique_id=1242374723]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.82, 9.92)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9629,7 +9664,7 @@ omni_attenuation = 0.8
 [node name="LightThird2" type="OmniLight3D" parent="Lights" unique_id=1242374724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.82, 9.92)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9639,7 +9674,7 @@ omni_attenuation = 0.8
 [node name="LightThird3" type="OmniLight3D" parent="Lights" unique_id=1242374725]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.98, 1.82, 2)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9649,7 +9684,7 @@ omni_attenuation = 0.8
 [node name="LightThird4" type="OmniLight3D" parent="Lights" unique_id=1242374726]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.98, 1.82, 3)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9659,7 +9694,7 @@ omni_attenuation = 0.8
 [node name="LightThird5" type="OmniLight3D" parent="Lights" unique_id=1242374727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.82, -13.98)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9669,7 +9704,7 @@ omni_attenuation = 0.8
 [node name="LightThird6" type="OmniLight3D" parent="Lights" unique_id=1242374728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.82, -13.98)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9679,7 +9714,7 @@ omni_attenuation = 0.8
 [node name="LightFoot" type="OmniLight3D" parent="Lights" unique_id=801268463]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.42, 1.82, -16.2)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9689,7 +9724,7 @@ omni_attenuation = 0.8
 [node name="LightDigA" type="OmniLight3D" parent="Lights" unique_id=801189740]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.5, 2.42, -1.5)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.392
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9699,7 +9734,7 @@ omni_attenuation = 0.8
 [node name="LightDigB" type="OmniLight3D" parent="Lights" unique_id=801189741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5, 2.42, 3.4)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9709,7 +9744,17 @@ omni_attenuation = 0.8
 [node name="LightDigC" type="OmniLight3D" parent="Lights" unique_id=801189742]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 2.42, -6)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.0
+omni_attenuation = 0.8
+
+[node name="LightFinds" type="OmniLight3D" parent="Lights" unique_id=671838379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.6, 2.22, -7.2)
+light_color = Color(1, 0.79607844, 0.5803922, 1)
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9719,7 +9764,7 @@ omni_attenuation = 0.8
 [node name="LightLow0" type="OmniLight3D" parent="Lights" unique_id=801484281]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.42, 1.72, 10)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.196
+light_energy = 1.976
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9729,7 +9774,7 @@ omni_attenuation = 0.8
 [node name="LightLow1" type="OmniLight3D" parent="Lights" unique_id=801484282]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.42, 1.72, 23.5)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.196
+light_energy = 1.976
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9739,7 +9784,7 @@ omni_attenuation = 0.8
 [node name="LightPilesA" type="OmniLight3D" parent="Lights" unique_id=1087113237]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.6, 2.02, 15.4)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.093
+light_energy = 3.458
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9749,7 +9794,7 @@ omni_attenuation = 0.8
 [node name="LightPilesB" type="OmniLight3D" parent="Lights" unique_id=1087113238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.5, 2.02, 11)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.196
+light_energy = 1.976
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9759,17 +9804,27 @@ omni_attenuation = 0.8
 [node name="LightPilesC" type="OmniLight3D" parent="Lights" unique_id=1087113239]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.9, 1.72, 21.3)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.47
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
 omni_range = 6.0
 omni_attenuation = 0.8
 
+[node name="LightPilesD" type="OmniLight3D" parent="Lights" unique_id=1087113240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.2, 2.02, 17.6)
+light_color = Color(1, 0.79607844, 0.5803922, 1)
+light_energy = 2.47
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
 [node name="LightFoot2" type="OmniLight3D" parent="Lights" unique_id=672055553]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 1.72, 27.62)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.3455
+light_energy = 2.223
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9779,7 +9834,7 @@ omni_attenuation = 0.8
 [node name="LightLast" type="OmniLight3D" parent="Lights" unique_id=801468971]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.38, 1.72, 18.6)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.6445
+light_energy = 2.717
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9789,36 +9844,66 @@ omni_attenuation = 0.8
 [node name="LightGlass" type="OmniLight3D" parent="Lights" unique_id=673118449]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 1.72, 2.38)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 0.7475
+light_energy = 1.235
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
+omni_attenuation = 0.8
+
+[node name="LightLastWay" type="OmniLight3D" parent="Lights" unique_id=339821916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.68, 16.42)
+light_color = Color(1, 0.79607844, 0.5803922, 1)
+light_energy = 2.47
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.0
 omni_attenuation = 0.8
 
 [node name="LightLastDown" type="OmniLight3D" parent="Lights" unique_id=476037475]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.78, -3.98, 17.2)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.794
-light_size = 0.3
-light_specular = 0.0
-light_bake_mode = 1
-omni_range = 8.0
-omni_attenuation = 0.8
-
-[node name="LightChamber0" type="OmniLight3D" parent="Lights" unique_id=1048293337]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -4.08, 1.98)
-light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.2425
+light_energy = 3.952
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
 omni_range = 13.0
 omni_attenuation = 0.8
 
+[node name="LightChamber0" type="OmniLight3D" parent="Lights" unique_id=1048293337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -4.08, 1.98)
+light_color = Color(1, 0.79607844, 0.5803922, 1)
+light_energy = 3.705
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 18.0
+omni_attenuation = 0.8
+
 [node name="LightChamber1" type="OmniLight3D" parent="Lights" unique_id=1048293338]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -4.08, 1.98)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 2.2425
+light_energy = 3.705
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 18.0
+omni_attenuation = 0.8
+
+[node name="LightHarbor0" type="OmniLight3D" parent="Lights" unique_id=1614594821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, -3.6, -11.5)
+light_color = Color(0.43529412, 0.7019608, 0.6745098, 1)
+light_energy = 1.82
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 13.0
+omni_attenuation = 0.8
+
+[node name="LightHarbor1" type="OmniLight3D" parent="Lights" unique_id=1614594822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, -3.6, -11.5)
+light_color = Color(0.43529412, 0.7019608, 0.6745098, 1)
+light_energy = 1.82
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -9828,7 +9913,7 @@ omni_attenuation = 0.8
 [node name="LightOldSign" type="OmniLight3D" parent="Lights" unique_id=330792903]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.92, 4.3)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.196
+light_energy = 1.976
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
