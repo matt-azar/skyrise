@@ -225,5 +225,5 @@ def shelter():
 def write():
     props={**bank(),**shelter()}
     for k in ("vault_pen","vault_scope"): props.pop(k)
-    wprops("vault",{k:v for k,v in props.items()})
+    wprops("vault",props,apart=True)
 if __name__=="__main__": write()

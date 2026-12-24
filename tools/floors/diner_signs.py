@@ -258,4 +258,4 @@ VIEWS += [
     view("signs_fence", -14.5, 8.0, 100, 6), view("signs_fence_south", -3.5, 11.0, 200, 6), view("signs_loose", -5.2, 13.6, 180, -8), view("signs_east", 4.4, 1.8, 40, 14), view("signs_office", 14.6, -6.0, 330, 2),
 ]
 assert len(hung) >= 20, "Not enough posters"
-wprops("diner_signs", kinds)
+wprops(apart=True, name="diner_signs", props=kinds)

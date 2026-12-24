@@ -311,7 +311,7 @@ basket = [lathe([[.11, 0], [.15, .3], [.146, .3], [.107, .01], [0, .01]], 0, 0, 
 for i in range(9): basket.append(b(.085, .07, .08, .06 * math.cos(i * 2.2), .12 + .02 * i, .06 * math.sin(i * 2.2), "#efe9da r0.95", r=.03, turn=[i * 40, i * 70, i * 25]))
 add("basket", basket)
 
-wprops("diner_yard", K)
+wprops(apart=True, name="diner_yard", props=K)
 
 PROPS = [
     P("yard_sky", "diner_yard_sky", 0, 0), P("yard_night", "diner_yard_night", 0, 0),

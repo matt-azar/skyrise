@@ -34,7 +34,7 @@
       {"size": [0.48, 0.3, 0.48], "at": [0, 1.95, 0], "material": "#2b3131 r0.5 m0.35", "solid": false, "shape": "lathe", "points": [[0.1, 0], [0.14, 0.1], [0.24, 0.22], [0.24, 0.3]], "sides": 16},
       {"size": [0.3, 0.24, 7.1], "at": [0, 2.24, 0], "material": "#2b3131 r0.5 m0.35", "solid": false},
       {"size": [0.42, 0.05, 7.1], "at": [0, 2.2, 0], "material": "#2b3131 r0.5 m0.35", "solid": false},
-      {"size": [0.55, 0.1, 7.1], "at": [0, 2.4, 0], "material": "deep_ashlar", "solid": false}
+      {"size": [0.55, 0.1, 7.1], "at": [0, 2.4, 0.0015], "material": "deep_ashlar", "solid": false}
     ]},
     "deep_slip": {"merge": true, "boxes": [
       {"size": [2.6, 0.95, 1.2], "at": [0, -0.95, 0], "material": "deep_ashlar", "solid": false, "shape": "prism", "points": [[-1.3, 0], [0.8, 0.95], [1.3, 0.95], [1.3, 0]]},
@@ -120,7 +120,7 @@
     ]},
     "deep_low_arch": {"boxes": [
       {"size": [3, 1.9, 1.2], "at": [0, 0.6, 0], "material": "deep_brick"},
-      {"size": [3, 0.3, 1.32], "at": [0, 0.6, 0], "material": "deep_ashlar", "solid": false},
+      {"size": [3, 0.3, 1.32], "at": [0.0015, 0.6, 0], "material": "deep_ashlar", "solid": false},
       {"size": [0.02, 0.5, 0.02], "at": [0, 1.2, 0.7], "material": "#2b3131 r0.5 m0.35", "solid": false}
     ]},
     "deep_pile": {"merge": true, "boxes": [
@@ -243,7 +243,7 @@
       {"size": [0.3, 0.95, 3.2], "at": [-1.65, -0.95, 1.6], "material": "deep_brick"},
       {"size": [0.3, 0.95, 3.2], "at": [1.65, -0.95, 1.6], "material": "deep_brick"},
       {"size": [3, 2.6, 0.3], "at": [0, -3.15, 3.2], "material": "deep_brick"},
-      {"size": [3, 0.14, 0.5], "at": [0, -0.62, 3.2], "material": "deep_ashlar", "solid": false},
+      {"size": [3, 0.14, 0.5], "at": [0.0015, -0.62, 3.2], "material": "deep_ashlar", "solid": false},
       {"size": [3, 4.45, 0.3], "at": [0, 0, 3.2], "material": "deep_brick", "solid": false, "shape": "prism", "points": [[-1.5, 4.45], [-1.5, 1], [-1.4266, 1.2163], [-1.2135, 1.4114], [-0.8817, 1.5663], [-0.4635, 1.6657], [0, 1.7], [0.4635, 1.6657], [0.8817, 1.5663], [1.2135, 1.4114], [1.4266, 1.2163], [1.5, 1], [1.5, 4.45]]},
       {"size": [3, 0.05, 0.05], "at": [0, -0.05, 0.12], "material": "#2b3131 r0.5 m0.35", "solid": false},
       {"size": [3, 0.05, 0.05], "at": [0, -0.05, 0.27], "material": "#2b3131 r0.5 m0.35", "solid": false},
@@ -848,137 +848,137 @@
     ]},
     "deep_quay_1440": {"boxes": [
       {"size": [14.4, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [14.4, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [14.4, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [14.4, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_1500": {"boxes": [
       {"size": [15, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [15, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [15, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [15, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_900": {"boxes": [
       {"size": [9, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [9, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [9, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [9, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_2540": {"boxes": [
       {"size": [25.4, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [25.4, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [25.4, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [25.4, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_3800": {"boxes": [
       {"size": [38, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [38, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [38, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [38, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_2900": {"boxes": [
       {"size": [29, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [29, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [29, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [29, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_960": {"boxes": [
       {"size": [9.6, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [9.6, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [9.6, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [9.6, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_980": {"boxes": [
       {"size": [9.8, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [9.8, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [9.8, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [9.8, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_200": {"boxes": [
       {"size": [2, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [2, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [2, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [2, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_640": {"boxes": [
       {"size": [6.4, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [6.4, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [6.4, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [6.4, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_400": {"boxes": [
       {"size": [4, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [4, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [4, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [4, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_1200": {"boxes": [
       {"size": [12, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [12, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [12, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [12, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_160": {"boxes": [
       {"size": [1.6, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [1.6, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [1.6, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [1.6, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_2720": {"boxes": [
       {"size": [27.2, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [27.2, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [27.2, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [27.2, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_2340": {"boxes": [
       {"size": [23.4, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [23.4, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [23.4, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [23.4, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_3690": {"boxes": [
       {"size": [36.9, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [36.9, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [36.9, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [36.9, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_2280": {"boxes": [
       {"size": [22.8, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [22.8, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [22.8, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [22.8, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_2800": {"boxes": [
       {"size": [28, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [28, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [28, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [28, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_2640": {"boxes": [
       {"size": [26.4, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [26.4, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [26.4, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [26.4, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_1750": {"boxes": [
       {"size": [17.5, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [17.5, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [17.5, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [17.5, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_690": {"boxes": [
       {"size": [6.9, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [6.9, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [6.9, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [6.9, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_740": {"boxes": [
       {"size": [7.4, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [7.4, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [7.4, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [7.4, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_340": {"boxes": [
       {"size": [3.4, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [3.4, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [3.4, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [3.4, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_60": {"boxes": [
       {"size": [0.6, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [0.6, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [0.6, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [0.6, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_2300": {"boxes": [
       {"size": [23, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [23, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [23, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [23, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_840": {"boxes": [
       {"size": [8.4, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [8.4, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [8.4, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [8.4, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_quay_1600": {"boxes": [
       {"size": [16, 0.94, 0.34], "at": [0, -0.95, -0.17], "material": "deep_brick"},
-      {"size": [16, 0.16, 0.42], "at": [0, -0.145, -0.17], "material": "deep_ashlar"},
+      {"size": [16, 0.16, 0.42], "at": [0.0015, -0.145, -0.17], "material": "deep_ashlar"},
       {"size": [16, 0.13, 0.012], "at": [0, -0.47, 0.004], "material": "#20261f r0.35", "solid": false}
     ]},
     "deep_waters": {"script": "res://game/props/basement/deep/waters.gd", "boxes": [
@@ -1323,14 +1323,14 @@
     ]},
     "deep_strata": {"merge": true, "boxes": [
       {"size": [5.6, 0.224, 0.184], "at": [0, 2.53, 0.02], "material": "#2a2a2b r0.9", "solid": false},
-      {"size": [5.6, 0.304, 0.16], "at": [0, 2.23, 0.02], "material": "deep_flags", "solid": false},
+      {"size": [5.6, 0.304, 0.16], "at": [0.0015, 2.23, 0.02], "material": "deep_flags", "solid": false},
       {"size": [5.6, 0.284, 0.196], "at": [0, 1.95, 0.02], "material": "#5d4a34 r1", "solid": false},
-      {"size": [5.6, 0.164, 0.172], "at": [0, 1.79, 0.02], "material": "deep_wood", "solid": false},
+      {"size": [5.6, 0.164, 0.172], "at": [0.0015, 1.79, 0.02], "material": "deep_wood", "solid": false},
       {"size": [5.6, 0.344, 0.208], "at": [0, 1.45, 0.02], "material": "#3f3022 r1", "solid": false},
-      {"size": [5.6, 0.204, 0.16], "at": [0, 1.25, 0.02], "material": "#b0a68f r0.95", "solid": false},
-      {"size": [5.6, 0.404, 0.16], "at": [0, 0.85, 0.02], "material": "#4b3a2a r1", "solid": false},
-      {"size": [5.6, 0.224, 0.184], "at": [0, 0.63, 0.02], "material": "#6b5a40 r1", "solid": false},
-      {"size": [5.6, 0.584, 0.184], "at": [0, 0.05, 0.02], "material": "#241d17 r1", "solid": false},
+      {"size": [5.6, 0.204, 0.16], "at": [0.0015, 1.25, 0.02], "material": "#b0a68f r0.95", "solid": false},
+      {"size": [5.6, 0.404, 0.16], "at": [0, 0.85, 0.0245], "material": "#4b3a2a r1", "solid": false},
+      {"size": [5.6, 0.224, 0.184], "at": [0.0015, 0.63, 0.02], "material": "#6b5a40 r1", "solid": false},
+      {"size": [5.6, 0.584, 0.184], "at": [0, 0.05, 0.0245], "material": "#241d17 r1", "solid": false},
       {"size": [0.1, 0.03, 0.07], "at": [-2.6, 1.31, 0.11], "material": "#d5cfbf r0.5", "solid": false, "shape": "sphere", "sides": 7},
       {"size": [0.1, 0.03, 0.07], "at": [-2.36, 1.36, 0.11], "material": "#d5cfbf r0.5", "solid": false, "shape": "sphere", "sides": 7},
       {"size": [0.1, 0.03, 0.07], "at": [-2.12, 1.41, 0.11], "material": "#d5cfbf r0.5", "solid": false, "shape": "sphere", "sides": 7},

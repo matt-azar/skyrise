@@ -6,7 +6,7 @@
     ]},
     "diner_roof_edge": {"boxes": [
       {"size": [0.5, 0.22, 30], "at": [0, 0, 0], "material": "#c3c8cb r0.28 m0.9", "solid": false},
-      {"size": [0.52, 0.05, 30], "at": [0, 0.06, 0], "material": "#c4202b r0.3", "solid": false}
+      {"size": [0.52, 0.05, 30], "at": [0, 0.06, 0.0015], "material": "#c4202b r0.3", "solid": false}
     ]},
     "diner_sky_over_block": {"boxes": [
       {"size": [8.1, 0.05, 3.7], "at": [0, 0, 0], "material": "diner_sky", "solid": false}

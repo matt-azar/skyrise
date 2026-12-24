@@ -464,7 +464,7 @@ text["props"].update({
     "freight_drum_side": prop([cyl(.5, .6, 0, 0, 0, kit.OAK, solid=True)]),
     "freight_holiday_tree": prop([cyl(.4, .3, 0, 0, 0, "#7a2a22 r0.7"), *[lathe([[.72 - .13 * i, 0], [.3 - .05 * i, .5], [0, .62]], 0, .3 + i * .36, 0, "#2c4a34 r0.95", sides=14) for i in range(5)], *[sph(.07, .07, .07, (.66 - .13 * (i // 4)) * math.cos(i * 1.7), .33 + .36 * (i // 4), (.66 - .13 * (i // 4)) * math.sin(i * 1.7), ["#b0402e r0.2 m0.3", "#c2a040 r0.2 m0.5", "#8aa4b0 r0.2 m0.4"][i % 3], sides=8) for i in range(20)], hit(1.0, 2.0, 1.0, 0, 0, 0)], merge=True),
 })
-wprops("freight", text["props"])
+wprops("freight", text["props"], apart=True)
 props = [p for p in props if p]
 basement_floor(ID, 3.2, rooms, walls, props, lights, **extra)
 
