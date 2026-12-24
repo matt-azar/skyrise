@@ -300,3 +300,38 @@ func test_gym_training_rowing() -> void:
 	check(rower._done, "never finished")
 	check(rower.clock > 82.0 and rower.clock < 98.0, "500 meters took %.1f" % rower.clock)
 	equal(GymClub.best("row_500"), rower.clock, "on the board")
+
+
+## Stands all round everything usable of this area and looks at it, as players do.
+func test_gym_training_everything_is_in_reach() -> void:
+	await _go(19, Vector2(0, 4))
+	var space := game.get_world_3d().direct_space_state
+	var body := CapsuleShape3D.new()
+	body.radius = Player.RADIUS
+	body.height = 1.6
+	for prop: Node in game.floors.floor_root.find_children("S?Training*", "", true, false):
+		var ground := Building.elevation(19 if String(prop.name).begins_with("S1") else 20)
+		for node: Node in prop.find_children("*", "Interactable", true, false):
+			var thing := node as Interactable
+			if not thing.enabled:
+				continue
+			var shapes := thing.find_children("*", "CollisionShape3D", true, false)
+			var middle := (shapes[0] as Node3D).global_position
+			var found := false
+			for i: int in 72:
+				var way: Vector2 = Vector2.from_angle(i * TAU / 24.0) * [0.75, 1.1, 1.5][i / 24]
+				var feet := Vector3(middle.x + way.x, ground, middle.z + way.y)
+				var room := PhysicsShapeQueryParameters3D.new()
+				room.shape = body
+				room.collision_mask = 1
+				room.transform.origin = feet + Vector3.UP * 0.95
+				if not space.intersect_shape(room, 1).is_empty():
+					continue
+				var eye := feet + Vector3.UP * (Player.STAND_HEIGHT - Player.EYE_BELOW_TOP)
+				var layers := 1 | Interactable.LAYER | (Seat.SEAT_LAYER if thing is Seat else 0) # As Player._find_target does.
+				var query := PhysicsRayQueryParameters3D.create(eye, eye + (middle - eye).normalized() * Player.REACH, layers)
+				query.collide_with_areas = true
+				if space.intersect_ray(query).get("collider") == thing:
+					found = true
+					break
+			check(found, "%s: nobody can point at '%s'" % [prop.name, thing.prompt])

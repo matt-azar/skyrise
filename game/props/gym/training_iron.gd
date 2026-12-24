@@ -30,7 +30,7 @@ static func plate(pounds: float) -> Mesh:
 				Vector2(radius * 0.84, -half), Vector2(radius - 0.004, -half), Vector2(radius, -half + 0.004), Vector2(radius, half - 0.004), Vector2(radius - 0.004, half),
 				Vector2(radius * 0.84, half), Vector2(radius * 0.8, half * 0.45), Vector2(0.06, half * 0.45), Vector2(0.055, half * 0.8), Vector2(0.026, half * 0.8)] as Array[Vector2],
 				Vector3.ZERO, shape[2], Vector3(0, 0, -90), 36)
-		made.cylinder(0.034, thick * 0.84, Vector3.ZERO, "chrome", Vector3(0, 0, 90), 16)
+		made.cylinder(0.034, thick * 0.84, Vector3.ZERO, "#cfd2d6 r0.26 m0.5", Vector3(0, 0, 90), 16)
 		var ink := "#f1ece0 r0.6" if pounds != 2.5 and pounds != 10.0 else "#1c2b4a r0.6"
 		for side: float in [-1.0, 1.0]:
 			var turn := Vector3(0, 90.0 * side, 0)
@@ -63,7 +63,7 @@ static func bell(kind: String, pounds: float) -> Mesh:
 	if kind == "dumbbell":
 		var radius := 0.0185 * size + 0.012
 		var long := 0.016 * size + 0.022
-		made.cylinder(0.0145, 0.15, Vector3(0, radius, 0), "chrome", Vector3(0, 0, 90), 14)
+		made.cylinder(0.0145, 0.15, Vector3(0, radius, 0), "#cfd2d6 r0.26 m0.5", Vector3(0, 0, 90), 14)
 		for side: float in [-1.0, 1.0]:
 			var x := side * (0.062 + long / 2.0)
 			made.cylinder(radius, long, Vector3(x, radius, 0), "#1c2b4a r0.5", Vector3(0, 30, 90), 6)

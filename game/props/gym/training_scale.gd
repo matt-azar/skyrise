@@ -28,10 +28,10 @@ func _ready() -> void:
 	var made := BowlingAssembly.new()
 	made.box(Vector3(0.52, 0.022, 0.008), Vector3(0.02, 0.028, 0), "#f1ece0 r0.4")
 	made.box(Vector3(0.52, 0.018, 0.008), Vector3(0.02, -0.024, 0), "#f1ece0 r0.4")
-	made.box(Vector3(0.012, 0.09, 0.012), Vector3(LEFT - 0.045, 0, 0), "chrome")
-	made.box(Vector3(0.012, 0.09, 0.012), Vector3(RIGHT + 0.045, 0, 0), "chrome")
+	made.box(Vector3(0.012, 0.09, 0.012), Vector3(LEFT - 0.045, 0, 0), "#cfd2d6 r0.26 m0.5")
+	made.box(Vector3(0.012, 0.09, 0.012), Vector3(RIGHT + 0.045, 0, 0), "#cfd2d6 r0.26 m0.5")
 	made.box(Vector3(0.05, 0.004, 0.006), Vector3(RIGHT + 0.075, 0, 0), "#e4572e r0.5")
-	made.cylinder(0.02, 0.03, Vector3(LEFT - 0.045, 0, 0), "chrome", Vector3(90, 0, 0))
+	made.cylinder(0.02, 0.03, Vector3(LEFT - 0.045, 0, 0), "#cfd2d6 r0.26 m0.5", Vector3(90, 0, 0))
 	for i: int in 6:
 		made.text(str(i * 50), 0.013, Vector3(_big_at(i), 0.031, 0.0046), "#1c2b4a r0.6", "bold")
 	for i: int in range(0, 51):

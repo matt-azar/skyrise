@@ -34,7 +34,7 @@ func _ready() -> void:
 	cylinder(0.022, 0.024, Vector3(0, 0, 0.012), "#1c2b4a r0.35", _knob).rotation.x = PI / 2.0
 	box(Vector3(0.004, 0.018, 0.002), Vector3(0, 0.011, 0.025), "#f2b632 r0.5", _knob)
 	_gong = pivot(Vector3(0, 0.235, 0.03))
-	var bell := lathe([Vector2(0.07, 0.0), Vector2(0.074, 0.004), Vector2(0.066, 0.026), Vector2(0.04, 0.045), Vector2(0, 0.052)], Vector3.ZERO, "chrome", _gong)
+	var bell := lathe([Vector2(0.07, 0.0), Vector2(0.074, 0.004), Vector2(0.066, 0.026), Vector2(0.04, 0.045), Vector2(0, 0.052)], Vector3.ZERO, "#cfd2d6 r0.26 m0.5", _gong)
 	bell.rotation.x = PI / 2.0
 	handle("Ring the bell", Vector3(0.18, 0.18, 0.12), Vector3(0, 0.235, 0.05), func(_player: Player) -> void: _ring(0.0))
 	_handle = handle("", Vector3(0.24, 0.34, 0.1), Vector3(0, -0.05, 0.04), func(_player: Player) -> void:

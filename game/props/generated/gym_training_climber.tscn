@@ -1,8 +1,7 @@
 [gd_scene format=4]
 
-[ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
-[ext_resource type="Material" path="res://art/materials/gym_rubber.tres" id="ext_2"]
-[ext_resource type="Script" path="res://game/props/gym/training_climber.gd" id="ext_3"]
+[ext_resource type="Material" path="res://art/materials/gym_rubber.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/gym/training_climber.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_6acbea5624"]
 resource_name = "#f1ece0 r0.35"
@@ -23,6 +22,12 @@ roughness = 0.5
 resource_name = "#1c2b4a r0.6"
 albedo_color = Color(0.10980392, 0.16862746, 0.2901961, 1)
 roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="paint_9af8d77e1e"]
+resource_name = "#cfd2d6 r0.26 m0.5"
+albedo_color = Color(0.8117647, 0.8235294, 0.8392157, 1)
+metallic = 0.5
+roughness = 0.26
 
 [sub_resource type="StandardMaterial3D" id="paint_efe65da0b4"]
 resource_name = "#1d1f24 r0.7"
@@ -81,7 +86,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 576,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAQAEAAUAAQAFAAIABgAHAAgABgAIAAkABwAKAAsABwALAAgACgAMAA0ACgANAAsADgAPABAADgAQABEAEgATABQAEgAUABUAFgAXABgAFgAYABkAFwAaABsAFwAbABgAGgAcAB0AGgAdABsAHAAeAB8AHAAfAB0AIAAAAAMAIAADACEAIgAjACQAIgAkACUAAgAFACYAJwAoACkACQAIACoACQAqACsACAALACwACAAsACoALQARAC4ALQAuAC8AEQAQADAAEQAwAC4AEAAxADIAEAAyADAAGQAYADMAGQAzADQAGAAbADUAGAA1ADMAGwAdADYAGwA2ADUANwA4ADkANwA5ADoAOAAiACUAOAAlADkAOwA8AD0AOwA9AD4APwArAEAAPwBAAEEAKwAqAEIAKwBCAEAAKgAsAEMAKgBDAEIARABFAEYARABGAEcARQBIAEkARQBJAEYASABKAEsASABLAEkANAAzAEwANABMAE0AMwA1AE4AMwBOAEwANQA2AE8ANQBPAE4AUABRAFIAUABSAFMAUQA7AD4AUQA+AFIAVABVAFYAVABXAFUAVABYAFcAVABZAFgAVABaAFkAVABbAFoAVABcAFsAVABdAFwAVABeAF0AVABfAF4AVABgAF8AVABWAGAAYQBiAGMAYQBjAGQAYQBkAGUAYQBlAGYAYQBmAGcAYQBnAGgAYQBoAGkAYQBpAGoAYQBqAGsAYQBrAGwAYQBsAG0AYQBtAGIAbgBvAHAAbgBwAHEAbwByAHMAbwBzAHAAdAB1AHYAdAB2AHcAdQB4AHkAdQB5AHYAeAB6AHsAeAB7AHkAfAB9AH4AfAB+AH8AgACBAIIAgACCAIMAhACFAIYAhACGAIcAhQCIAIkAhQCJAIYAiACKAIsAiACLAIkAigCMAI0AigCNAIsAjgBuAHEAjgBxAI8AkACRAJIAkACSAJMAcABzAJQAlQCWAJcAdwB2AJgAdwCYAJkAdgB5AJoAdgCaAJgAmwB/AJwAmwCcAJ0AfwB+AJ4AfwCeAJwAfgCfAKAAfgCgAJ4AhwCGAKEAhwChAKIAhgCJAKMAhgCjAKEAiQCLAKQAiQCkAKMApQCmAKcApQCnAKgApgCQAJMApgCTAKcAqQCqAKsAqQCrAKwArQCZAK4ArQCuAK8AmQCYALAAmQCwAK4AmACaALEAmACxALAAsgCzALQAsgC0ALUAswC2ALcAswC3ALQAtgC4ALkAtgC5ALcAogChALoAogC6ALsAoQCjALwAoQC8ALoAowCkAL0AowC9ALwAvgC/AMAAvgDAAMEAvwCpAKwAvwCsAMAAwgDDAMQAwgDFAMMAwgDGAMUAwgDHAMYAwgDIAMcAwgDJAMgAwgDKAMkAwgDLAMoAwgDMAMsAwgDNAMwAwgDOAM0AwgDEAM4AzwDQANEAzwDRANIAzwDSANMAzwDTANQAzwDUANUAzwDVANYAzwDWANcAzwDXANgAzwDYANkAzwDZANoAzwDaANsAzwDbANAA"),
-"material": ExtResource("ext_1"),
+"material": SubResource("paint_9af8d77e1e"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 220,
@@ -103,7 +108,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": ExtResource("ext_2"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -120,7 +125,7 @@ size = Vector3(0.44, 1.32, 0.16)
 size = Vector3(0.5, 0.12, 0.3)
 
 [node name="GymTrainingClimber" type="StaticBody3D" unique_id=662554971]
-script = ExtResource("ext_3")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

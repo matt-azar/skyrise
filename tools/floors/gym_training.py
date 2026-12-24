@@ -6,6 +6,7 @@ and the numbers there match the shelves and posts here.
 from gym_kit import *
 
 G = "gym/training_"
+CHROME = "#cfd2d6 r0.26 m0.5" # Half metal, so it stays bright where there is little to mirror
 RED = "#a8432e r0.9"
 PAPER, DARK = "#f1ece0 r0.5", "#1d1f24 r0.7"
 PAD = "#f2b632 r0.38" # Vinyl
@@ -54,7 +55,7 @@ def squat_rack():
 
 
 def plate_tree():
-    q = [b(0.62, 0.05, 0.07, 0, 0, z, FRAME, r=0.012) for z in (-0.24, 0.24)] + [b(0.07, 0.05, 0.5, 0, 0, 0, FRAME, r=0.012), s(0.075, 1.42, 0.075, 0, 0.03, 0, FRAME, r=0.014), hit(0.7, 1.0, 0.44, 0, 0, 0)]
+    q = [b(0.62, 0.05, 0.07, 0, 0, z, FRAME, r=0.012) for z in (-0.24, 0.24)] + [b(0.07, 0.05, 0.5, 0, 0, 0, FRAME, r=0.012), s(0.075, 1.42, 0.075, 0, 0.03, 0, FRAME, r=0.014), hit(0.5, 1.0, 0.2, 0, 0, 0)]
     q += [cyl(0.045, 0.5, 0, 0.42 - 0.25, 0, CHROME, turn=R90), cyl(0.045, 0.42, 0, 0.95 - 0.21, 0, CHROME, turn=R90), cyl(0.045, 0.2, 0.08, 1.26 - 0.1, 0, CHROME, turn=R90)]
     q += [sph(0.06, 0.05, 0.06, 0, 1.44, 0, ORANGE)]
     return prop(q, script=G + "plate_tree")
@@ -66,12 +67,12 @@ def dumbbell_rack():
         q += [b(0.05, 0.86, 0.05, x, 0, -0.17, FRAME, r=0.01), b(0.05, 0.05, 0.62, x, 0, 0.06, FRAME, r=0.01), bar([[x, 0.84, -0.17], [x, 0.7, 0.2], [x, 0.05, 0.34]], 0.022, FRAME)]
     for y, z in ((0.79, -0.03), (0.4, 0.1)): # Tilted trays, five pairs on each.
         q += [b(2.36, 0.022, 0.4, 0, y - 0.03, z, CHROME, r=0.008, turn=[15, 0, 0]), b(2.36, 0.05, 0.02, 0, y - 0.072, z + 0.225, YELLOW, r=0.006)]
-    return prop(q + [hit(2.46, 0.9, 0.6, 0, 0, 0.04)], script=G + "rack")
+    return prop(q + [hit(2.46, 0.36, 0.6, 0, 0, 0.04), hit(2.46, 0.75, 0.2, 0, 0, -0.2)], script=G + "rack")
 
 
 def kettlebell_rack():
     q = [b(1.24, 0.04, 0.36, 0, 0.28, 0, OAK, r=0.01)] + [b(0.05, 0.28, 0.32, x, 0, 0, FRAME, r=0.012) for x in (-0.56, 0.56)]
-    return prop(q + [b(1.12, 0.05, 0.03, 0, 0.12, -0.12, FRAME, r=0.01), b(1.24, 0.03, 0.012, 0, 0.285, 0.183, YELLOW), hit(1.24, 0.55, 0.36, 0, 0, 0)], script=G + "rack")
+    return prop(q + [b(1.12, 0.05, 0.03, 0, 0.12, -0.12, FRAME, r=0.01), b(1.24, 0.03, 0.012, 0, 0.285, 0.183, YELLOW), hit(1.24, 0.31, 0.36, 0, 0, 0)], script=G + "rack")
 
 
 def ball_rack():
@@ -80,7 +81,7 @@ def ball_rack():
         q += [b(0.045, 1.02, 0.045, x, 0, z, FRAME, r=0.01) for z in (-0.13, 0.13)] + [b(0.045, 0.045, 0.3, x, 1.0, 0, FRAME, r=0.01)]
     for y in (0.4, 0.86):
         q += [cyl(0.024, 0.78, 0, y - 0.39 + 0.025, z, CHROME, turn=R90) for z in (-0.1, 0.1)]
-    return prop(q + [hit(0.84, 1.05, 0.34, 0, 0, 0)], script=G + "rack")
+    return prop(q + [hit(0.84, 1.05, 0.16, 0, 0, 0)], script=G + "rack")
 
 
 def pulldown():
@@ -319,10 +320,6 @@ def clipboard():
     return prop([b(0.25, 0.006, 0.34, 0, 0, 0, "#b07a45 r0.7", r=0.003), b(0.1, 0.014, 0.035, 0, 0.004, -0.15, CHROME, r=0.004)])
 
 
-def wall_clipboard():
-    return prop([b(0.25, 0.34, 0.008, 0, -0.17, 0.004, "#b07a45 r0.7", r=0.003), b(0.1, 0.035, 0.014, 0, 0.13, 0.012, CHROME, r=0.004), cyl(0.012, 0.02, 0, 0.16, 0.012, CHROME, turn=F90)])
-
-
 def frame(w, h, mat=CHROME):
     return prop([b(w, h, 0.012, 0, -h / 2, 0.006, PAPER)] + [b(w + 0.04, 0.022, 0.022, 0, y, 0.011, mat, r=0.006) for y in (-h / 2 - 0.011, h / 2 - 0.011)] + [b(0.022, h + 0.04, 0.022, x, -h / 2 - 0.02, 0.011, mat, r=0.006) for x in (-w / 2 - 0.009, w / 2 + 0.009)])
 
@@ -335,7 +332,7 @@ wprops("gym_training", {"gym_training_" + k: v for k, v in {
     "radio": radio(), "desk": desk(), "stool": stool(), "settee": settee(), "low_bench": low_bench(), "magazine_table": magazine_table(),
     "drum_light": drum_light(), "globes": globes(), "panel_light": panel_light(2.4), "gantry": gantry(), "pace_box": pace_box(), "jump_seat": jump_seat(),
     "baton": baton(), "wall_baton": wall_baton(), "stopwatch_hook": stopwatch_hook(), "telescope": telescope(), "timekeeper": timekeeper(), "view_plaque": view_plaque(),
-    "clipboard": clipboard(), "wall_clipboard": wall_clipboard(), "frame_chart": frame(0.9, 0.7), "frame_poster": frame(0.62, 0.86),
+    "clipboard": clipboard(), "frame_chart": frame(0.9, 0.7), "frame_poster": frame(0.62, 0.86),
 }.items()})
 
 A = "training_"
@@ -358,13 +355,13 @@ def framed(id, kind, text, x, z, yaw, y):
 WALL = 1.402 # The south face of the elevator's wall
 weights = [
     # Behind the elevator's wall: mirror and dumbbells to the west, Tomi's corner to the east.
-    T("mirror", "mirror", -4.25, WALL), T("dumbbells", "dumbbell_rack", -4.25, WALL + 0.3, stock="dumbbell"),
+    T("mirror", "mirror", -4.35, WALL), T("dumbbells", "dumbbell_rack", -4.35, WALL + 0.3, stock="dumbbell"),
     T("desk", "desk", 3.0, WALL + 0.34), T("stool", "stool", 3.0, 2.3), T("radio", "radio", 2.62, WALL + 0.24, 12, y=0.755),
     T("clip_a", "clipboard", 3.0, 1.82, -8, y=0.755), doc("plan_a", "plan_strength", 3.0, 1.83, -8, y=0.764),
-    *framed("chart", "frame_chart", "progress", 4.7, WALL, 0, 1.6),
+    *framed("chart", "frame_chart", "progress", -7.25, WALL, 0, 1.6),
     T("fountain", "fountain", 5.9, WALL), T("scale", "scale", 6.9, WALL + 0.34),
-    P(A + "clock", "wall_clock", 3.0, WALL + 0.03, y=2.35),
-    T("clip_wall", "wall_clipboard", 2.05, WALL, y=1.45), doc("plan_b", "plan_member", 2.05, WALL + 0.012, 0, 1.44, standing=True),
+    P(A + "clock", "wall_clock", 6.4, WALL + 0.03, y=2.12),
+    T("clip_bench", "clipboard", -4.9, 13.75, 80, y=0.45), doc("plan_b", "plan_member", -4.89, 13.75, 80, y=0.459),
     # Free weights, west of the aisle.
     T("bench", "bench_press", -3.9, 6.6), T("rack", "squat_rack", -3.9, 9.9, squat=True), T("tree", "plate_tree", -1.75, 8.1, 90), T("chalk", "chalk_stand", -1.75, 9.5),
     T("bells", "kettlebell_rack", -3.0, 13.1, stock="kettlebell"), T("bench_low", "low_bench", -4.9, 13.2, 90),
@@ -382,10 +379,10 @@ cardio = [
     *[T(f"bike_{i + 1}", "bike", -6.95, z, 90) for i, z in enumerate((2.5, 3.8, 5.1))],
     *[T(f"row_{i + 1}", "rower", -6.4, z, 90) for i, z in enumerate((6.7, 8.1))],
     T("climber", "climber", 4.9, 9.7, -90), T("balance", "balance", 3.3, 6.9), T("mat_a", "mat_yellow", 1.9, 8.6), T("mat_b", "mat_sky", 3.2, 9.3),
-    T("rail_seat", "settee", 7.35, 3.2, 90), T("rail_table", "magazine_table", 7.3, 4.75), P(A + "idle", "magazine_idle_hour", 7.25, 4.75, 70, y=0.415),
-    T("fountain_up", "fountain", 2.6, WALL), T("bell", "bell", -3.2, WALL, y=1.65), P(A + "clock_up", "wall_clock", -2.4, WALL + 0.03, y=2.3),
-    *framed("rules", "frame_poster", "track_rules", 3.7, WALL, 0, 1.62), *framed("wheel", "frame_poster", "rowing_ladder", -4.4, WALL, 0, 1.62), *framed("floors", "frame_poster", "floors_climbed", 4.75, WALL, 0, 1.62),
-    T("towel_shelf", "low_bench", 5.6, 1.85),
+    T("rail_seat", "settee", 7.35, 3.6, 90), T("rail_table", "magazine_table", 7.3, 4.95), P(A + "idle", "magazine_idle_hour", 7.25, 4.95, 70, y=0.415),
+    T("fountain_up", "fountain", 6.95, WALL), T("bell", "bell", -2.55, WALL, y=1.6), P(A + "clock_up", "wall_clock", 6.95, WALL + 0.03, y=2.1),
+    *framed("rules", "frame_poster", "track_rules", -4.6, WALL, 0, 1.62), *framed("wheel", "frame_poster", "rowing_ladder", -6.3, WALL, 0, 1.62), *framed("floors", "frame_poster", "floors_climbed", -5.45, WALL, 0, 1.62),
+    T("wall_bench", "low_bench", 3.9, 1.75),
     *[T(f"globes_{i}_{j}", "globes", x, z, y=2.98) for i, x in enumerate((-4.6, 0, 4.2)) for j, z in enumerate((3.8, 8.6))],
 ]
 track = [
@@ -417,9 +414,9 @@ def V(name, level, x, z, yaw, pitch=-6, y=1.67): return {"name": "gym_training_"
 
 
 VIEWS = [
-    V("door", 19, 0, 2.2, 180), V("back", 19, 0.3, 13.4, 0), V("free", 19, -0.6, 5.2, 130, -12), V("machines", 19, 0.4, 5.2, 235, -10), V("corner", 19, 1.0, 5.0, 330, -8),
-    V("dumbbells", 19, -3.2, 4.2, 25, -14), V("bench", 19, -2.6, 5.4, 140, -22), V("tree", 19, -0.6, 8.0, 95, -18), V("squat", 19, -2.9, 12.3, 25, -10), V("stack", 19, 3.2, 6.6, 270, -8), V("press", 19, 2.6, 8.0, 230, -14),
-    V("floor", 19, 0.2, 9.2, 215, -18), V("windows", 19, 0.6, 11.2, 165, -14), V("things", 19, 4.6, 3.6, 10, -10),
-    V("up", 20, 0, 3.2, 180), V("treadmills", 20, -3.6, 8.2, 165, -16), V("bikes", 20, -4.6, 3.6, 95, -16), V("rowers", 20, -4.9, 5.7, 120, -22), V("climb", 20, 2.7, 9.3, 265, -12), V("start", 20, -5.0, 14.1, 265, -12), V("keeper", 20, 2.4, 10.7, 190, -16),
-    V("corner_track", 20, 14.5, 14.1, 268, -14), V("east", 20, 19.0, 10, 2, -14), V("north", 20, 7, -14.1, 90, -12), V("walls", 20, 0.4, 5.0, 25, -4),
+    V("a_door", 19, 0, 2.2, 180), V("a_back", 19, 0.3, 13.4, 0), V("a_free", 19, -0.6, 5.2, 130, -12), V("a_machines", 19, 0.4, 5.2, 235, -10), V("b_corner", 19, 1.0, 5.0, 330, -8),
+    V("b_dumbbells", 19, -3.2, 4.2, 25, -14), V("b_bench", 19, -2.6, 5.4, 140, -22), V("b_tree", 19, -0.6, 8.0, 95, -18), V("c_squat", 19, -2.9, 12.3, 25, -10), V("c_stack", 19, 3.2, 6.6, 270, -8), V("c_press", 19, 2.6, 8.0, 230, -14),
+    V("c_floor", 19, 0.2, 9.2, 215, -18), V("d_windows", 19, 0.6, 11.2, 165, -14), V("d_things", 19, 4.6, 3.6, 10, -10),
+    V("d_up", 20, 0, 3.2, 180), V("d_treadmills", 20, -3.6, 8.2, 165, -16), V("e_bikes", 20, -4.6, 3.6, 95, -16), V("e_rowers", 20, -4.9, 5.7, 120, -22), V("e_climb", 20, 2.7, 9.3, 265, -12), V("e_start", 20, -5.0, 14.1, 265, -12), V("f_keeper", 20, 2.4, 10.7, 190, -16),
+    V("f_corner_track", 20, 14.5, 14.1, 268, -14), V("f_east", 20, 19.0, 10, 2, -14), V("f_north", 20, 7, -14.1, 90, -12), V("f_walls", 20, 0.4, 5.0, 25, -4),
 ]

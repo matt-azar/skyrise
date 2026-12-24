@@ -74,7 +74,7 @@ func _ready() -> void:
 		lamp_box.rotation.y = atan2(-ahead.x, -ahead.y)
 		var case := BowlingAssembly.new()
 		case.rounded(Vector3(0.92, 0.4, 0.07), 0.03, Vector3.ZERO, "#1c2b4a r0.45")
-		case.rounded(Vector3(0.96, 0.44, 0.04), 0.02, Vector3(0, 0, -0.02), "chrome")
+		case.rounded(Vector3(0.96, 0.44, 0.04), 0.02, Vector3(0, 0, -0.02), "#cfd2d6 r0.26 m0.5")
 		case.text("CORNER %d" % (i + 1), 0.075, Vector3(0, 0.125, 0.0365), "#f2b632 r0.5", "round")
 		part(case.build(), Vector3.ZERO, lamp_box)
 		var split := GymBulbs.new(Vector2i(32, 9), 0.8)

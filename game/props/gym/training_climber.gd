@@ -33,7 +33,7 @@ func _ready() -> void:
 		made.rounded(Vector3(0.21, 0.035, 0.38), 0.012, Vector3.ZERO, "#1d1f24 r0.85")
 		for i: int in 6:
 			made.box(Vector3(0.18, 0.004, 0.012), Vector3(0, 0.0185, -0.13 + i * 0.052), "#f2b632 r0.6")
-		made.box(Vector3(0.05, 0.03, 0.5), Vector3(0, -0.03, -0.24), "chrome")
+		made.box(Vector3(0.05, 0.03, 0.5), Vector3(0, -0.03, -0.24), "#cfd2d6 r0.26 m0.5")
 		part(made.build(), Vector3.ZERO, tread)
 		_treads.append(tread)
 	_board = GymBulbs.new(Vector2i(44, 18), 0.42)

@@ -36,7 +36,7 @@ func _ready() -> void:
 	for i: int in count():
 		var node := part(_plate_mesh(i), Vector3.ZERO)
 		_plates.append(node)
-	_rod = cylinder(0.009, 1.0, Vector3.ZERO, "chrome")
+	_rod = cylinder(0.009, 1.0, Vector3.ZERO, "#cfd2d6 r0.26 m0.5")
 	_pin = part(_pin_mesh(), Vector3.ZERO)
 	if press:
 		hardest = 380.0
@@ -47,24 +47,24 @@ func _ready() -> void:
 			shoe.rounded(Vector3(0.17, 0.3, 0.03), 0.012, Vector3(side * 0.13, 0.06, 0), "#1d1f24 r0.8", Vector3(-14, 0, 0))
 			for i: int in 5:
 				shoe.box(Vector3(0.14, 0.008, 0.006), Vector3(side * 0.13, -0.03 + i * 0.045, 0.02 - i * 0.012 + 0.012), "#f2b632 r0.6", Vector3(-14, 0, 0))
-		shoe.cylinder(0.02, 0.44, Vector3(0, 0.04, -0.03), "chrome", Vector3(0, 0, 90))
+		shoe.cylinder(0.02, 0.44, Vector3(0, 0.04, -0.03), "#cfd2d6 r0.26 m0.5", Vector3(0, 0, 90))
 		for side: float in [-1.0, 1.0]:
-			shoe.tube([Vector3(side * 0.2, 0.04, -0.03), Vector3(side * 0.2, -0.36, 0.1)] as Array[Vector3], 0.016, "chrome")
+			shoe.tube([Vector3(side * 0.2, 0.04, -0.03), Vector3(side * 0.2, -0.36, 0.1)] as Array[Vector3], 0.016, "#cfd2d6 r0.26 m0.5")
 		part(shoe.build(), Vector3.ZERO, _pedals)
 		build_lift("Sit and press", "Hold [Space] to push, let go when your legs are straight      [Esc]  Stand up", Vector3(0.5, 1.0, 0.7), Vector3(0, 0.6, 0.55))
 	else:
 		hardest = 260.0
 		_bar = pivot(Vector3(0, 1.86, 0.02))
 		var pull := BowlingAssembly.new()
-		pull.tube([Vector3(-0.56, -0.1, 0.02), Vector3(-0.46, -0.02, 0), Vector3(-0.3, 0, 0), Vector3(0.3, 0, 0), Vector3(0.46, -0.02, 0), Vector3(0.56, -0.1, 0.02)] as Array[Vector3], 0.014, "chrome", 12)
+		pull.tube([Vector3(-0.56, -0.1, 0.02), Vector3(-0.46, -0.02, 0), Vector3(-0.3, 0, 0), Vector3(0.3, 0, 0), Vector3(0.46, -0.02, 0), Vector3(0.56, -0.1, 0.02)] as Array[Vector3], 0.014, "#cfd2d6 r0.26 m0.5", 12)
 		for side: float in [-1.0, 1.0]:
 			pull.cylinder(0.019, 0.13, Vector3(side * 0.51, -0.06, 0.012), "#1d1f24 r0.8", Vector3(0, 0, side * 39.0))
-		pull.cylinder(0.012, 0.09, Vector3(0, 0.045, 0), "chrome")
+		pull.cylinder(0.012, 0.09, Vector3(0, 0.045, 0), "#cfd2d6 r0.26 m0.5")
 		part(pull.build(), Vector3.ZERO, _bar)
 		_cable = cylinder(0.0035, 1.0, Vector3.ZERO, "#1d1f24 r0.5")
 		build_lift("Sit and pull down", "Hold [Space] to pull, let go at the chest      [Esc]  Stand up", Vector3(0.6, 0.9, 0.5), Vector3(0, 0.75, 0.22))
 	var tall := count() * PLATE
-	GymOffer.add(self, Vector3(WIDE + 0.06, tall, 0.2), base() + Vector3(0, tall / 2.0, 0.03), _ask, _set_pin)
+	GymOffer.add(self, Vector3(WIDE + 0.06, tall, 0.2), base() + Vector3(0, tall / 2.0, 0.08), _ask, _set_pin)
 	show_part(0.0, 0.0)
 
 
@@ -136,6 +136,6 @@ func _plate_mesh(i: int) -> Mesh:
 
 func _pin_mesh() -> Mesh:
 	var made := BowlingAssembly.new()
-	made.cylinder(0.0055, 0.05, Vector3(0, 0, 0), "chrome", Vector3(90, 0, 0), 10)
+	made.cylinder(0.0055, 0.05, Vector3(0, 0, 0), "#cfd2d6 r0.26 m0.5", Vector3(90, 0, 0), 10)
 	made.ball(Vector3.ONE * 0.028, Vector3(0, 0, 0.03), "#e4572e r0.35")
 	return made.build()

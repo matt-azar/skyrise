@@ -18,10 +18,10 @@ func _ready() -> void:
 	for side: float in [-1.0, 1.0]:
 		made.lathe([Vector2(0, 0), Vector2(0.05, 0), Vector2(0.05, 0.05), Vector2(0.056, 0.06), Vector2(0.075, 0.36), Vector2(0.082, 0.37), Vector2(0.082, 0.42), Vector2(0.07, 0.42), Vector2(0.066, 0.39), Vector2(0, 0.39)], Vector3(side * 0.085, 0.06, 0.14), "#f1ece0 r0.4", Vector3(-90, 0, 0))
 		made.cylinder(0.03, 0.05, Vector3(side * 0.05, 0.06, 0.165), "#1d1f24 r0.6", Vector3(90, 0, 0))
-		made.cylinder(0.084, 0.02, Vector3(side * 0.085, 0.06, -0.245), "chrome", Vector3(90, 0, 0))
+		made.cylinder(0.084, 0.02, Vector3(side * 0.085, 0.06, -0.245), "#cfd2d6 r0.26 m0.5", Vector3(90, 0, 0))
 		made.cylinder(0.068, 0.004, Vector3(side * 0.085, 0.06, -0.262), "#2a3c4a r0.05 m0.5", Vector3(90, 0, 0))
 	made.rounded(Vector3(0.3, 0.16, 0.2), 0.05, Vector3(0, 0.02, 0), "#f2b632 r0.4")
-	made.box(Vector3(0.09, 0.05, 0.006), Vector3(0, -0.01, 0.102), "chrome")
+	made.box(Vector3(0.09, 0.05, 0.006), Vector3(0, -0.01, 0.102), "#cfd2d6 r0.26 m0.5")
 	made.box(Vector3(0.026, 0.012, 0.012), Vector3(0, -0.006, 0.108), "#e4572e r0.8") # The matchbook.
 	made.text("10¢", 0.026, Vector3(0, 0.045, 0.102), "#1c2b4a r0.6", "bold")
 	part(made.build(), Vector3.ZERO, _head)

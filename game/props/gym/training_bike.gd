@@ -32,15 +32,15 @@ func _ready() -> void:
 	for i: int in 10:
 		var turn := TAU * i / 10.0
 		fan.box(Vector3(0.085, 0.155, 0.004), Vector3(0, cos(turn), sin(turn)) * 0.13, "#f2b632 r0.5" if i % 2 == 0 else "#f1ece0 r0.5", Vector3(rad_to_deg(turn) , 0, 0))
-	fan.lathe([Vector2(0.21, -0.006), Vector2(0.222, -0.006), Vector2(0.222, 0.006), Vector2(0.21, 0.006)] as Array[Vector2], Vector3.ZERO, "chrome", Vector3(0, 0, 90), 32)
+	fan.lathe([Vector2(0.21, -0.006), Vector2(0.222, -0.006), Vector2(0.222, 0.006), Vector2(0.21, 0.006)] as Array[Vector2], Vector3.ZERO, "#cfd2d6 r0.26 m0.5", Vector3(0, 0, 90), 32)
 	part(fan.build(), Vector3.ZERO, _wheel)
 	_cranks = pivot(CRANK)
 	var arms := BowlingAssembly.new()
-	arms.cylinder(0.085, 0.006, Vector3(0.05, 0, 0), "chrome", Vector3(0, 0, 90), 28)
+	arms.cylinder(0.085, 0.006, Vector3(0.05, 0, 0), "#cfd2d6 r0.26 m0.5", Vector3(0, 0, 90), 28)
 	arms.cylinder(0.06, 0.007, Vector3(0.05, 0, 0), "#1c2b4a r0.5", Vector3(0, 0, 90), 24)
-	arms.cylinder(0.014, 0.2, Vector3.ZERO, "chrome", Vector3(0, 0, 90))
+	arms.cylinder(0.014, 0.2, Vector3.ZERO, "#cfd2d6 r0.26 m0.5", Vector3(0, 0, 90))
 	for side: float in [-1.0, 1.0]:
-		arms.rounded(Vector3(0.014, 0.18, 0.026), 0.006, Vector3(side * 0.1, side * 0.08, 0), "chrome")
+		arms.rounded(Vector3(0.014, 0.18, 0.026), 0.006, Vector3(side * 0.1, side * 0.08, 0), "#cfd2d6 r0.26 m0.5")
 	part(arms.build(), Vector3.ZERO, _cranks)
 	for side: float in [-1.0, 1.0]:
 		var pedal := pivot(Vector3.ZERO)

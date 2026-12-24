@@ -10,7 +10,7 @@ void vertex() {
 
 void fragment() {
 	float grip = step(0.12, abs(UV2.x)) * step(abs(UV2.x), 0.56);
-	ALBEDO = vec3(0.62) * mix(1.0, 0.82, grip);
-	METALLIC = 1.0;
+	ALBEDO = vec3(0.8) * mix(1.0, 0.82, grip);
+	METALLIC = 0.5;
 	ROUGHNESS = mix(0.22, 0.42, grip);
 }

@@ -12,7 +12,7 @@ func _ready() -> void:
 	_flap = pivot(Vector3(0, 0.43, 0.035))
 	var pad := BowlingAssembly.new()
 	pad.rounded(Vector3(0.44, 0.045, 0.34), 0.02, Vector3(0, 0.02, 0.17), "#f2b632 r0.38")
-	pad.box(Vector3(0.4, 0.012, 0.3), Vector3(0, -0.008, 0.16), "chrome")
+	pad.box(Vector3(0.4, 0.012, 0.3), Vector3(0, -0.008, 0.16), "#cfd2d6 r0.26 m0.5")
 	part(pad.build(), Vector3.ZERO, _flap)
 	_flap.rotation.x = -PI / 2.0
 	_seat = Seat.new()

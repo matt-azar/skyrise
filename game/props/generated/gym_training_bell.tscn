@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="Script" path="res://game/props/gym/training_bell.gd" id="ext_1"]
+
 [sub_resource type="StandardMaterial3D" id="paint_6acbea5624"]
 resource_name = "#f1ece0 r0.35"
 albedo_color = Color(0.94509804, 0.9254902, 0.8784314, 1)
@@ -36,6 +38,7 @@ _surfaces = [{
 }]
 
 [node name="GymTrainingBell" type="StaticBody3D" unique_id=1917812860]
+script = ExtResource("ext_1")
 
 [node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.019999996, 0.0275)

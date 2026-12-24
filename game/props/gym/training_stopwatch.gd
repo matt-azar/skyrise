@@ -34,9 +34,9 @@ func _use(player: Player) -> void:
 ## The case, facing +Z.
 func _dress(on: Node3D) -> void:
 	var made := BowlingAssembly.new()
-	made.cylinder(RIM + 0.003, 0.014, Vector3.ZERO, "chrome", Vector3(90, 0, 0), 28)
+	made.cylinder(RIM + 0.003, 0.014, Vector3.ZERO, "#cfd2d6 r0.26 m0.5", Vector3(90, 0, 0), 28)
 	made.cylinder(RIM, 0.0145, Vector3(0, 0, 0.0004), "#f1ece0 r0.6", Vector3(90, 0, 0), 28)
-	made.cylinder(0.005, 0.014, Vector3(0, RIM + 0.009, 0), "chrome", Vector3.ZERO, 12)
+	made.cylinder(0.005, 0.014, Vector3(0, RIM + 0.009, 0), "#cfd2d6 r0.26 m0.5", Vector3.ZERO, 12)
 	for i: int in 60:
 		var turn := TAU * i / 60.0
 		var long := 0.005 if i % 5 == 0 else 0.0025
