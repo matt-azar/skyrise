@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 05769e7c712ccc61f9ee658dbf35f0f9 as 415796c783a363fd2ab73758ff2039e1
+
+[ext_resource type="Script" path="res://game/props/tv_studio/dressing/photo.gd" id="ext_1"]
+
+[node name="TvPhoto" type="StaticBody3D" unique_id=923312168]
+script = ExtResource("ext_1")

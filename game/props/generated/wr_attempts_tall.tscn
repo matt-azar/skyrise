@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from ab1e995d3b4e31fdba747f995be1ba05 as a96abea9a5cf203a0dbc3783e59d4e5a
 
 [ext_resource type="Script" path="res://game/props/white_room/attempts_block.gd" id="ext_1"]
 

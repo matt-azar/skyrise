@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c1c7b7ae6220231834fd0cb4803667db as 223bdb311211e9a426f533dfea03a7c9
 
 [ext_resource type="Script" path="res://game/props/white_room/behind_viewer.gd" id="ext_1"]
 

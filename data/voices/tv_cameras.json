@@ -1,0 +1,17 @@
+{
+  "lines": {
+    "one_ready": { "voice": "am_onyx", "effect": "phone", "speed": 0.92, "text": "Camera one, you have the chair. Keep it." },
+    "two_ready": { "voice": "am_onyx", "effect": "phone", "speed": 0.92, "text": "Two, stay wide. Give them room to come in." },
+    "three_ready": { "voice": "am_onyx", "effect": "phone", "speed": 0.92, "text": "Three on the map, please. It is dusk again." },
+    "stand_by": { "voice": "am_onyx", "effect": "phone", "speed": 0.9, "text": "Stand by, studio. One minute." },
+    "hold_there": { "voice": "am_onyx", "effect": "phone", "speed": 0.9, "text": "Hold it there. Hold it. Lovely." },
+    "nobody_move": { "voice": "am_onyx", "effect": "phone", "speed": 0.88, "text": "Nobody move. Yes, that includes you." },
+    "drift": { "voice": "am_onyx", "effect": "phone", "speed": 0.9, "text": "You're drifting. Not the camera." },
+    "wait_for_it": { "voice": "am_onyx", "effect": "phone", "speed": 0.88, "text": "Wait for it. We have all the time there is." },
+    "empty_chair": { "voice": "am_onyx", "effect": "phone", "speed": 0.9, "text": "A little headroom. More. They sit up very straight." },
+    "still_rolling": { "voice": "am_onyx", "effect": "phone", "speed": 0.9, "text": "Still rolling. We never did say cut." },
+    "praise_1": { "voice": "am_onyx", "effect": "phone", "speed": 0.92, "text": "That's the shot. Thank you." },
+    "praise_2": { "voice": "am_onyx", "effect": "phone", "speed": 0.92, "text": "Good. You've done this before." },
+    "praise_3": { "voice": "am_onyx", "effect": "phone", "speed": 0.92, "text": "Very nice. Who is that on camera?" }
+  }
+}

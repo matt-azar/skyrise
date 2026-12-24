@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 76eaaf8dcaa39746a46b93f62df8d333 as c846515c91be2794e9ac69a671fabf1a
 
 [ext_resource type="Material" path="res://art/materials/hotel_gold.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hotel_kitchen_tile.tres" id="ext_2"]

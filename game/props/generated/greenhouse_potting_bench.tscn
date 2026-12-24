@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from d85a308d945357ca6f522cbd5b71cc23 as cd4717e40ecd35b5d01c7383c6cd8bff
 
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/greenhouse/potting_bench.gd" id="ext_2"]

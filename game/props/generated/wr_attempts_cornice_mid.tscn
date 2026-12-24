@@ -1,15 +1,16 @@
 [gd_scene format=4]
+; built from 633c92a6b56956c7c274b171c30cbfdc as 71ed1c7ebac6aafa4d54347548222f0b
 
 [sub_resource type="StandardMaterial3D" id="paint_5f3822950e"]
 resource_name = "#e6e8e0 r0.45"
 albedo_color = Color(0.9019608, 0.9098039, 0.8784314, 1)
 roughness = 0.45
 
-[sub_resource type="StandardMaterial3D" id="paint_400e3c99a2"]
-resource_name = "#a88f58 r0.35 m1"
-albedo_color = Color(0.65882355, 0.56078434, 0.34509805, 1)
-metallic = 1.0
-roughness = 0.35
+[sub_resource type="StandardMaterial3D" id="paint_068376c57c"]
+resource_name = "#c4a866 r0.38 m0.35"
+albedo_color = Color(0.76862746, 0.65882355, 0.4, 1)
+metallic = 0.35
+roughness = 0.38
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(130, 130)
@@ -30,7 +31,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_400e3c99a2"),
+"material": SubResource("paint_068376c57c"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,

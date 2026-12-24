@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from bac2ce3a0f7ffe6ccfa6a35242da26d0 as b88661340bf699882280bcf89794d8c3
 
 [ext_resource type="Script" path="res://game/props/office80/magic_ball.gd" id="ext_1"]
 

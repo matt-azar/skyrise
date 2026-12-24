@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 7bbb7182e6053281d9e51550e8779335 as f8cead5e3ee6100c89913735045f006b
 
 [ext_resource type="Material" path="res://art/materials/museum_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/museum/hall/visitors_book.gd" id="ext_2"]

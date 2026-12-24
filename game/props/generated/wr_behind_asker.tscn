@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from cc1738b98fab94cf568687967f83e9ec as f38a6e9c7639cba8fc82b7d1afbbeda1
 
 [ext_resource type="Script" path="res://game/props/white_room/behind_asker.gd" id="ext_1"]
 

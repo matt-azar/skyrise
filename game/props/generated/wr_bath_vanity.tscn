@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from d847f2a6a42ec469bb472ca4681e2825 as f5ba45d0301ccef171c5316b471b3ad1
 
 [ext_resource type="Material" path="res://art/materials/white_room_bath_marble_white.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/white_room/bath_vanity.gd" id="ext_2"]

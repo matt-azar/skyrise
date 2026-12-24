@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 53e74e48e91abb18fff365aadef98aa2 as b69bbc0168edca9b3475412d1dd88617
 
 [ext_resource type="Script" path="res://game/props/white_room/passage.gd" id="ext_1"]
 

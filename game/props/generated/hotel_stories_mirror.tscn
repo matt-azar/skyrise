@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 4ebbdc563761d41acb5de95b1e602c4b as 51ec4721db044bf1be362ecb46e89b93
 
 [ext_resource type="Script" path="res://game/props/hotel/steam_mirror.gd" id="ext_1"]
 

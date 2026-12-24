@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6659974c97a4179dea3267c499decc7e as ef1fb2682114d85269131d782158b916
+
+[ext_resource type="Script" path="res://game/props/museum/print.gd" id="ext_1"]
+
+[node name="MuseumPrint" type="StaticBody3D" unique_id=124750781]
+script = ExtResource("ext_1")

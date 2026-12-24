@@ -1,0 +1,1582 @@
+{
+ "callers": [
+  {
+   "id": "watchman",
+   "name": "Walt",
+   "place": "Lobby desk",
+   "after": [
+    "voice"
+   ],
+   "note": "Counts the rooms. We come up one over.",
+   "held": "watchman_held",
+   "nodes": {
+    "start": {
+     "says": [
+      "watchman_1",
+      {
+       "if": "on_air",
+       "say": "watchman_1a"
+      }
+     ],
+     "answers": [
+      {
+       "text": "I'm filling in for Del.",
+       "to": "filling"
+      },
+      {
+       "text": "Just somebody who picked up.",
+       "to": "somebody"
+      }
+     ]
+    },
+    "filling": {
+     "says": [
+      "watchman_2"
+     ],
+     "to": "screens"
+    },
+    "somebody": {
+     "says": [
+      "watchman_3"
+     ],
+     "to": "screens"
+    },
+    "screens": {
+     "says": [
+      "watchman_4"
+     ],
+     "answers": [
+      {
+       "text": "You can see me?",
+       "to": "see"
+      },
+      {
+       "text": "Is anyone else on there?",
+       "to": "else"
+      },
+      {
+       "text": "Where did they all go?",
+       "to": "gone"
+      }
+     ]
+    },
+    "see": {
+     "says": [
+      "watchman_5"
+     ],
+     "to": "wave"
+    },
+    "else": {
+     "says": [
+      "watchman_6"
+     ],
+     "to": "wave"
+    },
+    "gone": {
+     "says": [
+      "watchman_7"
+     ],
+     "to": "wave"
+    },
+    "wave": {
+     "says": [
+      "watchman_8"
+     ],
+     "answers": [
+      {
+       "text": "I'll wave.",
+       "to": "yes"
+      },
+      {
+       "text": "Come up. Bring a cup.",
+       "to": "up"
+      }
+     ]
+    },
+    "yes": {
+     "says": [
+      "watchman_9"
+     ],
+     "log": "Will wave. Tell him he's doing fine."
+    },
+    "up": {
+     "says": [
+      "watchman_10"
+     ],
+     "log": "Wants a chair saved. Not that one."
+    }
+   }
+  },
+  {
+   "id": "odette",
+   "name": "Odette",
+   "place": "Didn't say",
+   "after": [
+    "record"
+   ],
+   "note": "Wants a record. Don't promise a date.",
+   "nodes": {
+    "start": {
+     "says": [
+      "odette_1"
+     ],
+     "answers": [
+      {
+       "text": "I don't see it here.",
+       "to": "notsee"
+      },
+      {
+       "text": "Who are the Alder Sisters?",
+       "to": "who"
+      }
+     ]
+    },
+    "notsee": {
+     "says": [
+      "odette_2"
+     ],
+     "to": "know"
+    },
+    "who": {
+     "says": [
+      "odette_3"
+     ],
+     "to": "know"
+    },
+    "know": {
+     "says": [
+      "odette_4"
+     ],
+     "answers": [
+      {
+       "text": "How does it go?",
+       "to": "sing"
+      },
+      {
+       "text": "How do you know it already?",
+       "to": "how"
+      },
+      {
+       "text": "I could play something close.",
+       "to": "close"
+      }
+     ]
+    },
+    "sing": {
+     "says": [
+      "odette_5"
+     ],
+     "to": "bye"
+    },
+    "how": {
+     "says": [
+      "odette_6"
+     ],
+     "to": "bye"
+    },
+    "close": {
+     "says": [
+      "odette_7"
+     ],
+     "to": "bye"
+    },
+    "bye": {
+     "says": [
+      "odette_8"
+     ],
+     "answers": [
+      {
+       "text": "You're on the list.",
+       "to": "list"
+      },
+      {
+       "text": "What's today's date, where you are?",
+       "to": "date"
+      }
+     ]
+    },
+    "list": {
+     "says": [
+      "odette_9"
+     ],
+     "log": "Nine Quiet Rooms, Alder Sisters. When it's out."
+    },
+    "date": {
+     "says": [
+      "odette_10"
+     ],
+     "log": "Nine Quiet Rooms. Not out until spring. Which spring?"
+    }
+   }
+  },
+  {
+   "id": "gerald",
+   "name": "Gerald",
+   "place": "30th floor",
+   "after": [
+    "bulletin"
+   ],
+   "note": "Accounts. Still in the meeting.",
+   "held": "gerald_held",
+   "nodes": {
+    "start": {
+     "says": [
+      "gerald_1",
+      {
+       "if": "fact:floor_entered:30",
+       "say": "gerald_1b"
+      }
+     ],
+     "answers": [
+      {
+       "text": "This is the radio station.",
+       "to": "radio"
+      },
+      {
+       "text": "What's the matter, Gerald?",
+       "to": "matter"
+      }
+     ]
+    },
+    "radio": {
+     "says": [
+      "gerald_2"
+     ],
+     "to": "matter"
+    },
+    "matter": {
+     "says": [
+      "gerald_3"
+     ],
+     "answers": [
+      {
+       "text": "Where did she go?",
+       "to": "where"
+      },
+      {
+       "text": "What was the most important thing?",
+       "to": "thing"
+      }
+     ]
+    },
+    "where": {
+     "says": [
+      "gerald_4"
+     ],
+     "to": "wait"
+    },
+    "thing": {
+     "says": [
+      "gerald_5"
+     ],
+     "to": "wait"
+    },
+    "wait": {
+     "says": [
+      "gerald_6"
+     ],
+     "answers": [
+      {
+       "text": "Go home, Gerald.",
+       "to": "home"
+      },
+      {
+       "text": "Finish the sentence yourself.",
+       "to": "finish",
+       "echo": "ivy_echo_finish"
+      },
+      {
+       "text": "Stay a little longer.",
+       "to": "stay"
+      }
+     ]
+    },
+    "home": {
+     "says": [
+      "gerald_7"
+     ],
+     "log": "Going home. Has trouble with the coats."
+    },
+    "finish": {
+     "says": [
+      "gerald_8"
+     ],
+     "log": "Finishing a sentence for Joan. Drafting."
+    },
+    "stay": {
+     "says": [
+      "gerald_9"
+     ],
+     "log": "Staying. Play him something without a clock in it."
+    }
+   }
+  },
+  {
+   "id": "nell",
+   "name": "Nell",
+   "place": "A bedroom",
+   "after": [
+    "drama"
+   ],
+   "note": "Be nice.",
+   "held": "nell_held",
+   "nodes": {
+    "start": {
+     "says": [
+      "nell_1"
+     ],
+     "answers": [
+      {
+       "text": "Can't you sleep?",
+       "to": "sleep"
+      },
+      {
+       "text": "Where are your parents?",
+       "to": "parents"
+      }
+     ]
+    },
+    "sleep": {
+     "says": [
+      "nell_2"
+     ],
+     "to": "window"
+    },
+    "parents": {
+     "says": [
+      "nell_3"
+     ],
+     "to": "window"
+    },
+    "window": {
+     "says": [
+      "nell_4"
+     ],
+     "answers": [
+      {
+       "text": "That's my window.",
+       "to": "mine"
+      },
+      {
+       "text": "Count something longer.",
+       "to": "longer"
+      },
+      {
+       "text": "Is anything scaring you?",
+       "to": "scared"
+      }
+     ]
+    },
+    "mine": {
+     "says": [
+      "nell_5"
+     ],
+     "answers": [
+      {
+       "text": "What lady?",
+       "to": "lady"
+      },
+      {
+       "text": "I'll wave now.",
+       "to": "wave"
+      }
+     ]
+    },
+    "lady": {
+     "says": [
+      "nell_6"
+     ],
+     "to": "ask"
+    },
+    "wave": {
+     "says": [
+      "nell_7"
+     ],
+     "to": "ask"
+    },
+    "longer": {
+     "says": [
+      "nell_8"
+     ],
+     "to": "ask"
+    },
+    "scared": {
+     "says": [
+      "nell_9"
+     ],
+     "to": "ask"
+    },
+    "ask": {
+     "says": [
+      "nell_10"
+     ],
+     "answers": [
+      {
+       "text": "Good night.",
+       "to": "night",
+       "echo": "ivy_echo_night"
+      },
+      {
+       "text": "I'll leave the window on.",
+       "to": "light",
+       "echo": "ivy_echo_light"
+      }
+     ]
+    },
+    "night": {
+     "says": [
+      "nell_11"
+     ],
+     "log": "Seven. Say good night on air. No name."
+    },
+    "light": {
+     "says": [
+      "nell_12"
+     ],
+     "log": "Seven. Leave the light on. PLEASE leave it on."
+    }
+   }
+  },
+  {
+   "id": "roy",
+   "name": "Roy",
+   "place": "The bridge",
+   "after": [
+    "record",
+    "weather"
+   ],
+   "note": "On a bridge. Same bridge as last year.",
+   "nodes": {
+    "start": {
+     "says": [
+      "roy_1"
+     ],
+     "answers": [
+      {
+       "text": "Where are you headed?",
+       "to": "where"
+      },
+      {
+       "text": "Where's here?",
+       "to": "here"
+      }
+     ]
+    },
+    "where": {
+     "says": [
+      "roy_2"
+     ],
+     "to": "bridge"
+    },
+    "here": {
+     "says": [
+      "roy_3"
+     ],
+     "to": "bridge"
+    },
+    "bridge": {
+     "says": [
+      "roy_4"
+     ],
+     "answers": [
+      {
+       "text": "Can you see the other side?",
+       "to": "side"
+      },
+      {
+       "text": "Turn around, Roy.",
+       "to": "turn"
+      },
+      {
+       "text": "What's under it?",
+       "to": "under"
+      }
+     ]
+    },
+    "side": {
+     "says": [
+      "roy_5"
+     ],
+     "to": "company"
+    },
+    "turn": {
+     "says": [
+      "roy_6"
+     ],
+     "to": "company"
+    },
+    "under": {
+     "says": [
+      "roy_7"
+     ],
+     "to": "company"
+    },
+    "company": {
+     "says": [
+      "roy_8"
+     ],
+     "answers": [
+      {
+       "text": "Pull over a while.",
+       "to": "over"
+      },
+      {
+       "text": "Keep going. I'll keep talking.",
+       "to": "going",
+       "echo": "ivy_echo_talking"
+      }
+     ]
+    },
+    "over": {
+     "says": [
+      "roy_9"
+     ],
+     "log": "Pulled over. Ask who was in the other truck. No, don't."
+    },
+    "going": {
+     "says": [
+      "roy_10"
+     ],
+     "log": "Read him the weather. Any weather."
+    }
+   }
+  },
+  {
+   "id": "lenny",
+   "name": "Lenny Voss",
+   "place": "Caller nine",
+   "after": [
+    "cart",
+    "record"
+   ],
+   "note": "Contest. He is always nine.",
+   "held": "lenny_held",
+   "nodes": {
+    "start": {
+     "says": [
+      "lenny_1"
+     ],
+     "answers": [
+      {
+       "text": "You're caller ten!",
+       "to": "ten"
+      },
+      {
+       "text": "You're caller nine.",
+       "to": "nine"
+      },
+      {
+       "text": "Win what?",
+       "to": "what"
+      }
+     ]
+    },
+    "what": {
+     "says": [
+      "lenny_2"
+     ],
+     "answers": [
+      {
+       "text": "All right. You're caller ten!",
+       "to": "ten"
+      },
+      {
+       "text": "Sorry. You're caller nine.",
+       "to": "nine"
+      }
+     ]
+    },
+    "nine": {
+     "says": [
+      "lenny_3"
+     ],
+     "answers": [
+      {
+       "text": "Call back in a second.",
+       "to": "again"
+      },
+      {
+       "text": "There is no eight. It's only you.",
+       "to": "only"
+      }
+     ]
+    },
+    "again": {
+     "says": [
+      "lenny_4"
+     ],
+     "log": "Caller nine. Again."
+    },
+    "only": {
+     "says": [
+      "lenny_5"
+     ],
+     "log": "Caller nine. Asked who wins. Don't tell him."
+    },
+    "ten": {
+     "says": [
+      "lenny_6"
+     ],
+     "answers": [
+      {
+       "text": "Let's hear the speech.",
+       "to": "speech"
+      },
+      {
+       "text": "There's one question first.",
+       "to": "question"
+      }
+     ]
+    },
+    "speech": {
+     "says": [
+      "lenny_7"
+     ],
+     "to": "prize"
+    },
+    "question": {
+     "says": [
+      "lenny_8"
+     ],
+     "to": "prize"
+    },
+    "prize": {
+     "says": [
+      "lenny_9"
+     ],
+     "answers": [
+      {
+       "text": "Enjoy the pies, Lenny.",
+       "to": "pies"
+      },
+      {
+       "text": "You could still call.",
+       "to": "still",
+       "echo": "ivy_echo_call"
+      }
+     ]
+    },
+    "pies": {
+     "says": [
+      "lenny_10"
+     ],
+     "log": "WINNER. Finally. Has nowhere to put it."
+    },
+    "still": {
+     "says": [
+      "lenny_11"
+     ],
+     "log": "WINNER. Will call anyway."
+    }
+   }
+  },
+  {
+   "id": "abbott",
+   "name": "Mr. Abbott",
+   "place": "A hallway",
+   "after": [
+    "time",
+    "bulletin"
+   ],
+   "note": "Corrects the time. Let him.",
+   "nodes": {
+    "start": {
+     "says": [
+      "abbott_1"
+     ],
+     "answers": [
+      {
+       "text": "We didn't give the time.",
+       "to": "didnt"
+      },
+      {
+       "text": "What time is it?",
+       "to": "what"
+      }
+     ]
+    },
+    "didnt": {
+     "says": [
+      "abbott_2"
+     ],
+     "to": "what"
+    },
+    "what": {
+     "says": [
+      "abbott_3"
+     ],
+     "answers": [
+      {
+       "text": "Maybe your clock has stopped.",
+       "to": "stopped"
+      },
+      {
+       "text": "Eleven minutes to what?",
+       "to": "to_what"
+      }
+     ]
+    },
+    "stopped": {
+     "says": [
+      "abbott_4"
+     ],
+     "to": "listen"
+    },
+    "to_what": {
+     "says": [
+      "abbott_5"
+     ],
+     "to": "listen"
+    },
+    "listen": {
+     "says": [
+      "abbott_6"
+     ],
+     "answers": [
+      {
+       "text": "It's still getting dark.",
+       "to": "still"
+      },
+      {
+       "text": "I'd rather not look.",
+       "to": "not"
+      }
+     ]
+    },
+    "still": {
+     "says": [
+      "abbott_7"
+     ],
+     "to": "ask"
+    },
+    "not": {
+     "says": [
+      "abbott_8"
+     ],
+     "to": "ask"
+    },
+    "ask": {
+     "says": [
+      "abbott_9"
+     ],
+     "answers": [
+      {
+       "text": "It's nearly time, Mr. Abbott.",
+       "to": "nearly",
+       "echo": "ivy_echo_nearly"
+      },
+      {
+       "text": "I'll look into it.",
+       "to": "look"
+      }
+     ]
+    },
+    "nearly": {
+     "says": [
+      "abbott_10"
+     ],
+     "log": "Time is 11 minutes to. Do not argue."
+    },
+    "look": {
+     "says": [
+      "abbott_11"
+     ],
+     "log": "Time is 11 minutes to. Will put it in writing."
+    }
+   }
+  },
+  {
+   "id": "marguerite",
+   "name": "Marguerite",
+   "place": "Regular, Tuesdays",
+   "after": [
+    "record",
+    "voice"
+   ],
+   "note": "Del's regular. Ask what's cooking.",
+   "held": "marguerite_held",
+   "nodes": {
+    "start": {
+     "says": [
+      "marguerite_1"
+     ],
+     "answers": [
+      {
+       "text": "Did you know him?",
+       "to": "knew"
+      },
+      {
+       "text": "Del isn't here tonight.",
+       "to": "nothere"
+      }
+     ]
+    },
+    "nothere": {
+     "says": [
+      "marguerite_2"
+     ],
+     "to": "knew"
+    },
+    "knew": {
+     "says": [
+      "marguerite_3"
+     ],
+     "answers": [
+      {
+       "text": "What were you really cooking?",
+       "to": "cook"
+      },
+      {
+       "text": "What was he like?",
+       "to": "like"
+      },
+      {
+       "text": "When did you last talk to him?",
+       "to": "last"
+      }
+     ]
+    },
+    "cook": {
+     "says": [
+      "marguerite_4"
+     ],
+     "to": "four"
+    },
+    "like": {
+     "says": [
+      "marguerite_5"
+     ],
+     "to": "four"
+    },
+    "last": {
+     "says": [
+      "marguerite_6"
+     ],
+     "to": "four"
+    },
+    "four": {
+     "says": [
+      "marguerite_7"
+     ],
+     "answers": [
+      {
+       "text": "Who is she?",
+       "to": "who"
+      },
+      {
+       "text": "Should I answer it?",
+       "to": "should"
+      },
+      {
+       "text": "What are you cooking tonight?",
+       "to": "tonight"
+      }
+     ]
+    },
+    "who": {
+     "says": [
+      "marguerite_8"
+     ],
+     "log": "Knew Del. Ask her about the duck."
+    },
+    "should": {
+     "says": [
+      "marguerite_9"
+     ],
+     "log": "Knew Del. Says he answered it."
+    },
+    "tonight": {
+     "says": [
+      "marguerite_10"
+     ],
+     "log": "Tonight it was duck."
+    }
+   }
+  },
+  {
+   "id": "dot",
+   "name": "Dot",
+   "place": "Wrong number",
+   "after": [
+    "cart"
+   ],
+   "note": "Thinks we're Sal's. Take the order.",
+   "nodes": {
+    "start": {
+     "says": [
+      "dot_1"
+     ],
+     "answers": [
+      {
+       "text": "You've got the wrong number.",
+       "to": "wrong"
+      },
+      {
+       "text": "What do you want on the nothing?",
+       "to": "nothing"
+      },
+      {
+       "text": "Forty minutes.",
+       "to": "forty"
+      }
+     ]
+    },
+    "wrong": {
+     "says": [
+      "dot_2",
+      {
+       "if": "fact:floor_entered:3",
+       "say": "dot_2b"
+      }
+     ],
+     "to": "really"
+    },
+    "nothing": {
+     "says": [
+      "dot_3"
+     ],
+     "to": "really"
+    },
+    "forty": {
+     "says": [
+      "dot_4"
+     ],
+     "to": "really"
+    },
+    "really": {
+     "says": [
+      "dot_5"
+     ],
+     "answers": [
+      {
+       "text": "It's a radio station.",
+       "to": "radio"
+      },
+      {
+       "text": "I'm the only one here.",
+       "to": "only"
+      }
+     ]
+    },
+    "radio": {
+     "says": [
+      "dot_6",
+      {
+       "if": "on_air",
+       "say": "dot_6a"
+      }
+     ],
+     "answers": [
+      {
+       "text": "Halflight, just past the end of the dial.",
+       "to": "dial",
+       "echo": "ivy_echo_dial"
+      },
+      {
+       "text": "Half mushroom, half nothing.",
+       "to": "half"
+      }
+     ]
+    },
+    "dial": {
+     "says": [
+      "dot_7"
+     ],
+     "to": "bye"
+    },
+    "half": {
+     "says": [
+      "dot_8"
+     ],
+     "to": "bye"
+    },
+    "only": {
+     "says": [
+      "dot_9"
+     ],
+     "to": "bye"
+    },
+    "bye": {
+     "says": [
+      "dot_10"
+     ],
+     "answers": [
+      {
+       "text": "Don't answer it.",
+       "to": "dont"
+      },
+      {
+       "text": "Is it half nothing?",
+       "to": "ishalf"
+      }
+     ]
+    },
+    "dont": {
+     "says": [
+      "dot_11"
+     ],
+     "log": "Wrong number. Got her pizza anyway."
+    },
+    "ishalf": {
+     "says": [
+      "dot_12"
+     ],
+     "log": "Wrong number. Half mushroom, half nothing."
+    }
+   }
+  },
+  {
+   "id": "alden",
+   "name": "Alden",
+   "place": "Point Harrow Light",
+   "after": [
+    "weather",
+    "bulletin"
+   ],
+   "note": "Lighthouse. Not on any map we have.",
+   "nodes": {
+    "start": {
+     "says": [
+      "alden_1"
+     ],
+     "answers": [
+      {
+       "text": "What's it doing out there?",
+       "to": "doing"
+      },
+      {
+       "text": "I've never heard of Point Harrow.",
+       "to": "never"
+      }
+     ]
+    },
+    "never": {
+     "says": [
+      "alden_2"
+     ],
+     "to": "doing"
+    },
+    "doing": {
+     "says": [
+      "alden_3"
+     ],
+     "answers": [
+      {
+       "text": "Is anyone out in it?",
+       "to": "anyone"
+      },
+      {
+       "text": "Keep the light on.",
+       "to": "light"
+      },
+      {
+       "text": "What does it want?",
+       "to": "want"
+      }
+     ]
+    },
+    "anyone": {
+     "says": [
+      "alden_4"
+     ],
+     "to": "read"
+    },
+    "light": {
+     "says": [
+      "alden_5"
+     ],
+     "to": "read"
+    },
+    "want": {
+     "says": [
+      "alden_6"
+     ],
+     "to": "read"
+    },
+    "read": {
+     "says": [
+      "alden_7"
+     ],
+     "answers": [
+      {
+       "text": "Point Harrow, calm.",
+       "to": "calm"
+      },
+      {
+       "text": "Point Harrow, fog.",
+       "to": "fog"
+      }
+     ]
+    },
+    "calm": {
+     "says": [
+      "alden_8"
+     ],
+     "log": "ADD TO WEATHER: Point Harrow, calm."
+    },
+    "fog": {
+     "says": [
+      "alden_9"
+     ],
+     "log": "ADD TO WEATHER: Point Harrow, fog. He says it's fine."
+    }
+   }
+  },
+  {
+   "id": "isobel",
+   "name": "Isobel",
+   "place": "A house, she says",
+   "after": [
+    "drama"
+   ],
+   "note": "Listens to the plays. Lives a little behind them.",
+   "nodes": {
+    "start": {
+     "says": [
+      "isobel_1"
+     ],
+     "answers": [
+      {
+       "text": "How do you mean, ahead?",
+       "to": "mean"
+      },
+      {
+       "text": "I don't know how it ends.",
+       "to": "ends"
+      }
+     ]
+    },
+    "mean": {
+     "says": [
+      "isobel_2"
+     ],
+     "to": "knock"
+    },
+    "ends": {
+     "says": [
+      "isobel_3"
+     ],
+     "to": "knock"
+    },
+    "knock": {
+     "says": [
+      "isobel_4"
+     ],
+     "answers": [
+      {
+       "text": "I could stop the play.",
+       "to": "stop"
+      },
+      {
+       "text": "Maybe it's a friend.",
+       "to": "friend"
+      },
+      {
+       "text": "Give them a nice line.",
+       "to": "line"
+      }
+     ]
+    },
+    "stop": {
+     "says": [
+      "isobel_5"
+     ],
+     "to": "wish"
+    },
+    "friend": {
+     "says": [
+      "isobel_6"
+     ],
+     "to": "wish"
+    },
+    "line": {
+     "says": [
+      "isobel_7"
+     ],
+     "to": "wish"
+    },
+    "wish": {
+     "says": [
+      "isobel_8"
+     ],
+     "answers": [
+      {
+       "text": "Ask who it is.",
+       "to": "ask"
+      },
+      {
+       "text": "Turn the radio down first.",
+       "to": "down"
+      }
+     ]
+    },
+    "ask": {
+     "says": [
+      "isobel_9"
+     ],
+     "log": "Someone from the station called round. Who??"
+    },
+    "down": {
+     "says": [
+      "isobel_10"
+     ],
+     "log": "Lost her place. Leave the play on for her."
+    }
+   }
+  },
+  {
+   "id": "fenn",
+   "name": "Fenn",
+   "place": "Long distance",
+   "after": [
+    "anyone",
+    "voice"
+   ],
+   "note": "Only says yes. Wait for the rest.",
+   "held": "fenn_held",
+   "nodes": {
+    "start": {
+     "says": [
+      "fenn_1"
+     ],
+     "answers": [
+      {
+       "text": "Yes, what?",
+       "to": "what"
+      },
+      {
+       "text": "Hello?",
+       "to": "hello"
+      },
+      {
+       "text": "(Say nothing.)",
+       "to": "quiet"
+      }
+     ]
+    },
+    "what": {
+     "says": [
+      "fenn_2"
+     ],
+     "to": "me"
+    },
+    "hello": {
+     "says": [
+      "fenn_3"
+     ],
+     "to": "me"
+    },
+    "quiet": {
+     "says": [
+      "fenn_4"
+     ],
+     "to": "me"
+    },
+    "me": {
+     "says": [
+      "fenn_5"
+     ],
+     "answers": [
+      {
+       "text": "Where are you?",
+       "to": "where"
+      },
+      {
+       "text": "Thank you for answering.",
+       "to": "thanks",
+       "echo": "ivy_echo_thanks"
+      },
+      {
+       "text": "Are you the only one listening?",
+       "to": "only"
+      }
+     ]
+    },
+    "where": {
+     "says": [
+      "fenn_6"
+     ],
+     "to": "bye"
+    },
+    "thanks": {
+     "says": [
+      "fenn_7"
+     ],
+     "to": "bye"
+    },
+    "only": {
+     "says": [
+      "fenn_8"
+     ],
+     "to": "bye"
+    },
+    "bye": {
+     "says": [
+      "fenn_9"
+     ],
+     "answers": [
+      {
+       "text": "Is anyone there?",
+       "to": "ask"
+      },
+      {
+       "text": "Good night, Fenn.",
+       "to": "night"
+      }
+     ]
+    },
+    "ask": {
+     "says": [
+      "fenn_10"
+     ],
+     "log": "YES."
+    },
+    "night": {
+     "says": [
+      "fenn_11"
+     ],
+     "log": "Someone is there. Confirmed."
+    }
+   }
+  },
+  {
+   "id": "ivy",
+   "name": "Line 4",
+   "place": "Not connected",
+   "after": [],
+   "note": "DO NOT ANSWER.",
+   "nodes": {
+    "start": {
+     "says": [
+      "ivy_1"
+     ],
+     "answers": [
+      {
+       "text": "Who is this?",
+       "to": "who"
+      },
+      {
+       "text": "This line isn't connected.",
+       "to": "line"
+      },
+      {
+       "text": "(Say nothing.)",
+       "to": "nothing"
+      }
+     ]
+    },
+    "who": {
+     "says": [
+      "ivy_2"
+     ],
+     "to": "room"
+    },
+    "line": {
+     "says": [
+      "ivy_3"
+     ],
+     "to": "room"
+    },
+    "nothing": {
+     "says": [
+      "ivy_4"
+     ],
+     "to": "room"
+    },
+    "room": {
+     "says": [
+      "ivy_5",
+      {
+       "if": "dark",
+       "say": "ivy_6"
+      },
+      {
+       "if": "record",
+       "say": "ivy_7"
+      },
+      {
+       "if": "quiet",
+       "say": "ivy_8"
+      },
+      {
+       "if": "lamp",
+       "say": "ivy_9"
+      },
+      {
+       "if": "!lamp",
+       "say": "ivy_10"
+      },
+      {
+       "if": "door_open",
+       "say": "ivy_11"
+      },
+      {
+       "if": "!door_open",
+       "say": "ivy_12"
+      },
+      {
+       "if": "on_air",
+       "say": "ivy_13"
+      },
+      {
+       "if": "!seated",
+       "say": "ivy_14"
+      },
+      {
+       "if": "seated",
+       "say": "ivy_14b"
+      }
+     ],
+     "answers": [
+      {
+       "text": "Where are you?",
+       "to": "where",
+       "echo": "ivy_echo_where"
+      },
+      {
+       "text": "What do you want?",
+       "to": "want",
+       "echo": "ivy_echo_want"
+      },
+      {
+       "text": "I'm going to hang up.",
+       "to": "hang",
+       "echo": "ivy_echo_hang"
+      }
+     ]
+    },
+    "where": {
+     "says": [
+      "ivy_15"
+     ],
+     "to": "delay"
+    },
+    "want": {
+     "says": [
+      "ivy_16"
+     ],
+     "to": "delay"
+    },
+    "hang": {
+     "says": [
+      "ivy_17"
+     ],
+     "to": "delay"
+    },
+    "delay": {
+     "says": [
+      "ivy_18"
+     ],
+     "to": "echoes"
+    },
+    "echoes": {
+     "says": [],
+     "to": "last"
+    },
+    "last": {
+     "says": [
+      "ivy_19"
+     ],
+     "answers": [
+      {
+       "text": "Good night, Ivy.",
+       "to": "good"
+      },
+      {
+       "text": "(Put it down gently.)",
+       "to": "down"
+      }
+     ]
+    },
+    "good": {
+     "says": [
+      "ivy_20"
+     ],
+     "log": "no call. line is dead"
+    },
+    "down": {
+     "says": [
+      "ivy_21"
+     ],
+     "log": "no call. line is dead"
+    }
+   },
+   "line": 4
+  },
+  {
+   "id": "again",
+   "name": "Line 4",
+   "place": "Not connected",
+   "after": [],
+   "note": "DO NOT ANSWER.",
+   "nodes": {
+    "start": {
+     "says": [
+      "again_1",
+      {
+       "if": "dark",
+       "say": "again_2"
+      },
+      {
+       "if": "tape",
+       "say": "again_3"
+      },
+      {
+       "if": "holding",
+       "say": "again_4"
+      },
+      {
+       "if": "on_hold",
+       "say": "again_5"
+      },
+      {
+       "if": "!lamp",
+       "say": "again_6"
+      },
+      {
+       "if": "record",
+       "say": "again_7"
+      },
+      {
+       "if": "quiet",
+       "say": "again_8"
+      }
+     ],
+     "answers": [
+      {
+       "text": "Tell me something true.",
+       "to": "true"
+      },
+      {
+       "text": "Where's Del?",
+       "to": "del"
+      },
+      {
+       "text": "I just wanted to check.",
+       "to": "check"
+      }
+     ]
+    },
+    "true": {
+     "says": [
+      "again_9"
+     ],
+     "log": "line is dead. two cups"
+    },
+    "del": {
+     "says": [
+      "again_10"
+     ],
+     "log": "line is dead. he's on the air"
+    },
+    "check": {
+     "says": [
+      "again_11"
+     ],
+     "log": "line is dead. someone checked"
+    }
+   },
+   "line": 4
+  }
+ ]
+}

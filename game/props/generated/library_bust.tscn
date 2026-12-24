@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 5139f7f5834ba6150a8d981c409527a2 as ae902348bdd5a2fc23c396a2d4f07e23
 
 [ext_resource type="PackedScene" path="res://art/models/marble_bust_01/marble_bust_01.gltf" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 83c2dafa02b12b59fc95a687e29c50c6 as 637d9b6e0780e46f8b3857c03ac26abd
 
 [ext_resource type="Script" path="res://game/props/greenhouse/sound_spot.gd" id="ext_1"]
 

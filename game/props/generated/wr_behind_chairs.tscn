@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 138958da7aca5f5b5bfefdd56c225000 as dea6993109c2cc0c5fcb062c1b944902
 
 [ext_resource type="Script" path="res://game/props/white_room/behind_chairs.gd" id="ext_1"]
 

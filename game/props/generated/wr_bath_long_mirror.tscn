@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from fe8f3fb04d639c220b13446f889c3af0 as f2621273016c1281df7d0df5c2c31bab
 
 [ext_resource type="Script" path="res://game/props/white_room/bath_glass.gd" id="ext_1"]
 

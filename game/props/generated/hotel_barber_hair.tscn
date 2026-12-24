@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 91d7e70ba1f0c2d1b88d93d81675c388 as ad9b3cec41511a619290e54ff4f79c21
 
 [ext_resource type="Script" path="res://game/props/hotel/barber_hair.gd" id="ext_1"]
 

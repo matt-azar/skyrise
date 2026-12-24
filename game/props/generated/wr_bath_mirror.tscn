@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from a1fec2b3bcfc3bc5738a62a9d04bc0aa as 22b9f7b37e86bb1647484b72f2a13fab
 
 [ext_resource type="Script" path="res://game/props/white_room/bath_mirror.gd" id="ext_1"]
 

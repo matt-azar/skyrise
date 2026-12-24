@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 759e82b06bf6005ed8f8f8b35a689485 as 91f17e8a65e901597e5677d85f389213
+
+[ext_resource type="Script" path="res://game/props/arcade/poster.gd" id="ext_1"]
+
+[node name="ArcadePoster" type="StaticBody3D" unique_id=1860562513]
+script = ExtResource("ext_1")

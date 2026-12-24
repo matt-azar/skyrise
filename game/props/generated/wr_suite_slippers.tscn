@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 7302145d2d09d4598b823e695d36d354 as a5301c8c0aa40ead9be226ca1b93f3a4
 
 [ext_resource type="Script" path="res://game/props/white_room/suite_remark.gd" id="ext_1"]
 

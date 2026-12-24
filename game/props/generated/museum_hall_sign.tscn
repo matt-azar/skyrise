@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 33da3b6bee8ee9fb496f00d2df1cfe0a as 5948cfb8c3a7e8c8a8c25af3b2409f11
 
 [ext_resource type="Script" path="res://game/props/museum/hall/sign.gd" id="ext_1"]
 

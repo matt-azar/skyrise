@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from b9c6e5293119a989457b31f33cddca3a as 1a4941b9394392985b202099d0692e85
 
 [ext_resource type="Script" path="res://game/props/hotel/curtains.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b6ef9e9edc5bbe921f490fee8539da06 as cc6c09c2704d79792988f79f226de238
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hotel_brass.tres" id="ext_2"]

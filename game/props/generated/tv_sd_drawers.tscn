@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ef1d801364192e44d052e2c6c1bb8c59 as 9033dfd9a5c25e654a92dd53d2c7c232
+
+[ext_resource type="Script" path="res://game/props/tv_studio/green/tv_drawer.gd" id="ext_1"]
+
+[node name="TvSdDrawers" type="StaticBody3D" unique_id=103650509]
+script = ExtResource("ext_1")

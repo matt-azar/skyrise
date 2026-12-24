@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 2c3eb7e0390102bb52a820305a8cb508 as 4fe93428fafd45200a7a0614cf515cf5
 
 [ext_resource type="Material" path="res://art/materials/museum_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/museum/office/safe.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 5fed31b6a339556563929a90eb7b707c as 993138264f36c55d9d140925138bf11b
 
 [ext_resource type="PackedScene" path="res://art/models/marble_bust_01/marble_bust_01.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/white_room/suite_remark.gd" id="ext_2"]

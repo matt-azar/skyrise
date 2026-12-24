@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from a8bb501e65e6d5dabba4df3ca460e9a4 as 18bac3a9bdf1167467a729d8d22293bd
 
 [ext_resource type="Material" path="res://art/materials/greenhouse_soil.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/planter_box_01/planter_box_01.gltf" id="ext_2"]

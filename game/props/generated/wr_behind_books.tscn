@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 53b530f73d5d9086ce5dbc55ff9f532c as 2b51da52a90325769af0e8723c1d64e6
 
 [ext_resource type="Script" path="res://game/props/white_room/behind_books.gd" id="ext_1"]
 

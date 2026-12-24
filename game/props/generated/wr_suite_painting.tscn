@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 85785ef785a82597f7bbc1d43c361875 as 8e975c3d7248b69598d5d9b2e669c9ff
 
 [ext_resource type="Script" path="res://game/props/white_room/suite_painting.gd" id="ext_1"]
 

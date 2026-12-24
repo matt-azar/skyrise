@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 141b8534a88998e1882ef2e83a69a785 as 07366cc990b25cb32be3ec4b10fc2ae1
 
 [ext_resource type="Script" path="res://game/props/food_court/order_board.gd" id="ext_1"]
 

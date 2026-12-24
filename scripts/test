@@ -20,6 +20,12 @@ run_godot() { # NAME ARGS...
 run_one() {
 	local status=0
 	run_godot "$1" --only="$1" || status=$?
+	# Godot sometimes freezes for good. Nothing but its first line was printed then.
+	if [[ $status -eq 124 ]] && ! grep -qvE '^(Godot Engine .*)?$' "$work/$1/log"; then
+		echo "$1 froze. Trying once more." >&2
+		status=0
+		run_godot "$1" --only="$1" || status=$?
+	fi
 	# A script error can end a test early without failing it.
 	if [[ $status -ne 0 ]] || grep -qE '^(SCRIPT )?ERROR' "$work/$1/log"; then
 		cat "$work/$1/log"

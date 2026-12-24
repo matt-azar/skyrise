@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 992472edf350d838c7f470a4f7553697 as 7ef18d5ed476f3e84724e3330d0feb89
 
 [ext_resource type="Script" path="res://game/props/penthouse/salon_picture.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 2955da9014fa5c8db2fb7f2df9527cc2 as 3a9adb6ee8213730f87d33d53e5219c9
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/aquarium/keepers_clipboard.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 374601ac9b3f2b336c7b36bb35405f50 as 07bd5d9dcb978bddc7e40a0df3341e31
 
 [ext_resource type="Material" path="res://art/materials/white_room_bath_marble_white.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/white_room/bath_scale.gd" id="ext_2"]

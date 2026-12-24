@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 2add83e6afdb1576a15c9f7143e98521 as 8fb72f29b85c9e3188100f965599f503
 
 [ext_resource type="Script" path="res://game/props/white_room/suite_clock.gd" id="ext_1"]
 

@@ -2,7 +2,7 @@
 from floor_kit import *
 
 LIGHT = "white_room_light"
-GOLD, WHITE = "#a88f58 r0.35 m1", "#e6e8e0 r0.45"
+GOLD, WHITE = "#c4a866 r0.38 m0.35", "#e6e8e0 r0.45"
 QUILT, LINEN = "#6f8f78 r0.8", "#eef0ec r0.85"
 
 
@@ -44,7 +44,7 @@ KINDS = {
 }
 
 PROPS = [
-    P("light_west", "wr_light_west", -1.62, 0), P("light_east", "wr_light_east", 1.62, 0),
+    P("light_west", "wr_light_west", -1.57, 0), P("light_east", "wr_light_east", 1.57, 0),
     P("light_ceiling", "wr_light_ceiling", 0, 8.2, y=3.7),
     P("passage", "wr_passage", 0, 14.8, yaw=180),
     P("bed", "wr_bed", 12.6, 13.55, yaw=180),

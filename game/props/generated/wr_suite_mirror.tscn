@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from f4a0fd5a11a9868a84bbf687d7f42433 as 07b0866c970a4e506e47b86396bb4ba8
 
 [ext_resource type="Script" path="res://game/props/white_room/suite_mirror.gd" id="ext_1"]
 

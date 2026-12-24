@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from f06dd0ed3680421397e6a34b570482d2 as ddafc9ef5b568fd776383a56df7c3d67
 
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/white_room/attempts_block.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 5de7ef16efe4d97810a5920d49e056ca as 4a0fa13419db420e78ac972212a846bb
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/kitchen/napkins.gd" id="ext_2"]

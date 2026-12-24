@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 0c0c3353e66a3d7e6680db04fee34191 as c777ecae17da610b6d1fedd8c5a00cbd
 
 [ext_resource type="Script" path="res://game/props/white_room/behind_calm.gd" id="ext_1"]
 

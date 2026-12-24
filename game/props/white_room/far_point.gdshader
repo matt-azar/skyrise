@@ -29,6 +29,10 @@ void fragment() {
 	if (to_flat < to_side) {
 		light *= way.y < 0.0 ? 0.12 : 0.05;
 	}
-	float far = smoothstep(4.0, 60.0, reach);
-	ALBEDO = mix(light, vec3(0.8, 0.9, 1.0), far * far * 0.8);
+	light = min(light, vec3(1.6));
+	// Far off the streaks are finer than a pixel, so they melt into one glow.
+	float far = smoothstep(1.0, 16.0, reach);
+	vec3 glow = 0.35 + 0.25 * cos(6.28318 * (reach * 0.03 - TIME * 0.05 + vec3(0.1, 0.38, 0.62)));
+	light = mix(light, glow, far);
+	ALBEDO = mix(light, vec3(0.85, 0.93, 1.0), smoothstep(12.0, 70.0, reach));
 }

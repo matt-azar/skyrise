@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 2289fb653a7dd312cb1ca3321785f0fd as 1901b1fc0197fb09db2d1f032bb9d763
 
 [ext_resource type="Material" path="res://art/materials/museum_brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/museum/globe/house_lamp.gd" id="ext_2"]

@@ -42,10 +42,10 @@ func _ready() -> void:
 	part(WhiteRoomKit.join(still), Vector3.ZERO)
 	_slab = pivot(_spot(12.6, 9.7))
 	box(Vector3(1.12, 2.52, 0.28) * SCALE, Vector3.UP * 1.26 * SCALE, "#020203 r0.1", _slab)
-	_supper = pivot(_spot(6.6, 9.3))
+	_supper = pivot(_spot(8.4, 6.0))
 	cylinder(0.75 * SCALE, 0.03 * SCALE, Vector3.UP * 0.74 * SCALE, "#eef0ec r0.8", _supper)
 	cylinder(0.08 * SCALE, 0.74 * SCALE, Vector3.UP * 0.37 * SCALE, "#e6e8e0 r0.6", _supper)
-	_capsule = pivot(_spot(9.4, 9.2))
+	_capsule = pivot(_spot(5.4, 12.0))
 	ball(1.1 * SCALE, Vector3.UP * 1.1 * SCALE, "#e8ebe8 r0.4", _capsule)
 	_figure = pivot(_spot(18.6, -4.0))
 	lathe([Vector2(0.018, 0), Vector2(0.018, 0.004), Vector2(0.008, 0.012), Vector2(0.013, 0.07), Vector2(0.016, 0.082), Vector2(0.004, 0.092), Vector2(0, 0.092)], Vector3.ZERO, "#e8b45a r0.4 g0.35", _figure)
@@ -74,7 +74,7 @@ func _process(delta: float) -> void:
 	_next = STEP_SECONDS
 	_slab.visible = _room.age == WhiteRoom.SLAB
 	_supper.visible = _room.age == WhiteRoom.DINNER
-	_capsule.visible = _room.age == WhiteRoom.ARRIVED
+	_capsule.visible = _room.age <= WhiteRoom.DINNER
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player == null:
 		return

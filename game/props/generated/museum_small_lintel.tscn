@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from ef6c465078d0da80c2e7ec7bb35d1926 as bf2df3541f116b2f3a8e7b9f11487618
 
 [ext_resource type="Material" path="res://art/materials/museum_wall.tres" id="ext_1"]
 

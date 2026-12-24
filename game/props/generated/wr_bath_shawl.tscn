@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b2a0f443dd605cec53a2dbc54b45aa7b as a44956638f35aee6d519e02004ab7d99
 
 [ext_resource type="Script" path="res://game/props/white_room/bath_oddity.gd" id="ext_1"]
 

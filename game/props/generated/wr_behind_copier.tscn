@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 491c6b3eda1f8abe6c357102a4b8052d as 83ed137e93b7a8ed94816a081a4a21fc
 
 [ext_resource type="Script" path="res://game/props/white_room/behind_copier.gd" id="ext_1"]
 

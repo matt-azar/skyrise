@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 1547627b16ff52cc25d83e70b5ce09f2 as f8a7dd8160acb482a8c8349570c6779e
 
 [ext_resource type="Script" path="res://game/props/white_room/suite_notebook.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 07bea17c4a25b4c3dd257c225b80b76a as e22b65218c6c6c9ebe1822630e2c7add
 
 [ext_resource type="Material" path="res://art/materials/office80_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/office80/barometer.gd" id="ext_2"]

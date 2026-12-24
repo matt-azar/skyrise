@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e56ca8985064b5f7d0e498891c3f17da as af882064a750983dd7b4eafaa7e0aaea
 
 [ext_resource type="Script" path="res://game/props/food_court/order_kiosk.gd" id="ext_1"]
 

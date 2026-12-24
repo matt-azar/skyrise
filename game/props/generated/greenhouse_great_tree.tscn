@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 0b661895a87b4d66c8990a34b9ce16c7 as beb66c478fee7aa7f7e088fa977eee11
 
 [ext_resource type="Script" path="res://game/props/greenhouse/great_tree.gd" id="ext_1"]
 

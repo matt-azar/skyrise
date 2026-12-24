@@ -1,0 +1,48 @@
+{
+  "cues": {
+    "name": "cue cards", "style": "plain", "size": [0.2, 0.14],
+    "pages": [
+      [ { "title": "TOP FLOOR", "center": true }, { "text": "Hello. Smile. Say the name of the show. Wait for the applause to finish.", "points": 44 }, { "small": "1", "center": true } ],
+      [ { "text": "Welcome the champion.", "points": 44 }, { "text": "Welcome the other one.", "points": 44 }, { "text": "Welcome whoever is at two. Use their name if you can see it.", "points": 44 } ],
+      [ { "text": "If nobody answers, answer.", "points": 44 }, { "text": "If the clock comes up as a question, all answers are right.", "points": 44 } ],
+      [ { "text": "Goodnight. Stay with us.", "points": 48 }, { "gap": 12 }, { "hand": "Do not look at the empty seats. They can tell.", "points": 50 } ]
+    ]
+  },
+  "program": {
+    "name": "program", "style": "letter", "size": [0.14, 0.22], "paper": "14213d", "ink": "f0e6d0", "accent": "e08a48",
+    "pages": [
+      [ { "gap": 50 }, { "title": "Top Floor", "center": true, "points": 96 }, { "line": true }, { "text": "Studio B, Vesper Television", "center": true }, { "text": "Your seat is free. It always was.", "center": true }, { "gap": 330 }, { "small": "Channel 45. Stay with us.", "center": true } ],
+      [ { "title": "How to play" }, { "text": "Three contestants ride from the lobby to floor 100." }, { "text": "A right answer goes up. A wrong one slips three floors." }, { "text": "The Express runs forty-five seconds and makes no stops." }, { "text": "Then one curtain opens." }, { "gap": 14 }, { "line": true }, { "title": "Audience" }, { "text": "Clap when the sign is lit. Do not coach the contestants. Do not answer for the empty podiums." } ],
+      [ { "title": "Tonight" }, { "columns": [["One", "IVY, champion"], ["Two", "To be announced"], ["Three", "GUS, by request"]] }, { "gap": 14 }, { "text": "Doors close at 5:59. If you are reading this, they have closed, and you are very welcome." } ]
+    ]
+  },
+  "release": {
+    "name": "contestant release", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Contestant Release" }, { "line": true },
+      { "text": "I agree to appear on Top Floor." }, { "text": "I agree that I may not appear on the picture." },
+      { "text": "I will stand at podium two." }, { "text": "Prizes stay in the building." },
+      { "gap": 16 }, { "text": "Signed" }, { "hand": "Ivy", "points": 70 }, { "hand": "Gus T.", "points": 70 }, { "hand": "Ivy", "points": 70 }, { "text": "______________________" },
+      { "small": "Sign on the line. The pen is still wet." }
+    ]]
+  },
+  "rundown": {
+    "name": "floor manager's rundown", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Rundown, Studio B" }, { "line": true },
+      { "columns": [["5:30", "Doors, warm-up"], ["5:45", "Test fog"], ["5:50", "Lights: chase"], ["5:55", "Host to lectern"], ["5:59", "Top Floor"], ["5:59", "Top Floor"], ["5:59", "Top Floor"]] },
+      { "gap": 10 }, { "text": "Curtains: change prizes each time." }, { "text": "The pedestal is NOT broken. It is a prize." },
+      { "hand": "Host's voice is on time. Host is late. Go anyway." }
+    ]]
+  },
+  "cards": {
+    "name": "question writer's note", "style": "note", "size": [0.13, 0.13],
+    "pages": [[
+      { "title": "To the writers" }, { "text": "Six questions in the box are not ours. We take them out. They are back by air." }
+    ]]
+  },
+  "reserved": {
+    "name": "reserved sign", "style": "plain", "size": [0.2, 0.12],
+    "pages": [[ { "title": "RESERVED", "center": true, "points": 96 }, { "text": "for Ivy, when she is not playing", "center": true, "points": 40 } ]]
+  }
+}

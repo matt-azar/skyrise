@@ -3,11 +3,11 @@
 [ext_resource type="PackedScene" path="res://floors/arcade/floor.tscn" id="1_swbck"]
 [ext_resource type="LightmapGIData" uid="uid://bk74827opjvmw" path="res://floors/arcade/light.lmbake" id="2_6s8mh"]
 
-[node name="Arcade" type="Node3D" unique_id=1291595875]
-metadata/bake_key = "f411ddebc897f247466224eccf89f929"
+[node name="Arcade" type="Node3D" unique_id=1852443038]
+metadata/bake_key = "64220acacb6801f93bef6fff62f00a18"
 
-[node name="Floor" parent="." unique_id=1662619255 instance=ExtResource("1_swbck")]
+[node name="Floor" parent="." unique_id=1090131043 instance=ExtResource("1_swbck")]
 
-[node name="Lightmap" type="LightmapGI" parent="." unique_id=2087603607]
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=573230882]
 quality = 2
 light_data = ExtResource("2_6s8mh")

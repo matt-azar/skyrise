@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 2c05d028ea57edaddb5c0395d68d4f16 as c89ce516fabd345571dc0f6587f35363
 
 [ext_resource type="Material" path="res://art/materials/hotel_gold.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/hotel/library_ladder.gd" id="ext_2"]

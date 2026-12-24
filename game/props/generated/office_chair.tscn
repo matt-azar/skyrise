@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 507bb70c80298e80c63aff3752cd5b30 as b66644eadf04cd6166f71ee4df8b4157
 
 [ext_resource type="Material" path="res://art/materials/leather.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/metal.tres" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 6a4caaf22ea1f09b1be126cbab6c5f89 as 5ba5d42833ae32ac66036c75fb49c958
 
 [ext_resource type="Material" path="res://art/materials/hotel_gold.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hotel_walnut.tres" id="ext_2"]

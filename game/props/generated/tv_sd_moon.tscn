@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 37b7ef8739b3877a5079bc23786dfc7a as 1e484e1919355ee9829f126e35b39bbd
+
+[ext_resource type="Script" path="res://game/props/tv_studio/dock/paper_moon.gd" id="ext_1"]
+
+[node name="TvSdMoon" type="StaticBody3D" unique_id=515965774]
+script = ExtResource("ext_1")

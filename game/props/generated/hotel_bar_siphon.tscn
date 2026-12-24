@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e53b75c1abe476ac7a152a6e080036aa as 0b44da4deaebf3297ba8c4daf6d6c36d
 
 [ext_resource type="Script" path="res://game/props/hotel/bar_siphon.gd" id="ext_1"]
 

@@ -81,3 +81,15 @@ views([{"name": f"white_room_{name}", "level": 21, "at": at, "yaw": yaw, "pitch"
     ("attempt_two", [-12, 1.67, 14], 30, 0, {}),
     ("attempt_one", [-2.4, 1.67, 14], 40, -6, {}),
 ] + more_views], "white_room_")
+views_file = R / "data/views.json"
+text = views_file.read_text()
+if '"name": "white_room"' not in text:
+    route = """    {
+      "name": "white_room",
+      "level": 21,
+      "seconds": 16,
+      "path": [[0, 1.67, 2.5, 180], [0, 1.67, 9, 180], [2.6, 1.67, 9, 270], [11, 1.67, 7.6, 200], [13.3, 1.67, 4.4, 45], [12.6, 1.67, 1.4, 0], [9.4, 1.67, -7, 300], [18.6, 1.67, -4, 180], [18.8, 1.67, 9.9, 90]]
+    },
+"""
+    start = text.index('"routes": [') + len('"routes": [\n')
+    views_file.write_text(text[:start] + route + text[start:])
