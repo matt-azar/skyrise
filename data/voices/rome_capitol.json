@@ -1,0 +1,25 @@
+{
+  "lines": {
+    "amiss": { "voice": "bm_george", "text": "Are we all ready? What is now amiss That Caesar and his Senate must redress?" },
+    "suit": { "voice": "am_eric", "text": "Trebonius doth desire you to o’er-read, At your best leisure, this his humble suit.", "say": "Trebonius doth desire you to oar-read, at your best leisure, this his humble suit." },
+    "last": { "voice": "bm_george", "text": "What touches us ourself shall be last serv’d.", "say": "What touches us ourself shall be last served." },
+    "nearer": { "voice": "am_eric", "text": "O Caesar, read mine first; for mine’s a suit That touches Caesar nearer. Read it, great Caesar.", "speed": 1.1 },
+    "delay": { "voice": "am_eric", "text": "Delay not, Caesar. Read it instantly.", "speed": 1.1 },
+    "thrive": { "voice": "am_echo", "text": "I wish your enterprise today may thrive.", "speed": 0.85 },
+    "fare": { "voice": "am_echo", "text": "Fare you well.", "speed": 0.85 },
+    "puissant": { "voice": "am_adam", "text": "Most high, most mighty, and most puissant Caesar, Metellus Cimber throws before thy seat An humble heart.", "say": "Most high, most mighty, and most pwissant Caesar, Metellus Simber throws before thy seat an humble heart." },
+    "cause": { "voice": "bm_george", "text": "Know, Caesar dost not wrong, nor without cause Will he be satisfied." },
+    "cur": { "voice": "bm_george", "text": "I spurn thee like a cur out of my way." },
+    "what_brutus": { "voice": "bm_george", "text": "What, Brutus?" },
+    "kiss": { "voice": "bm_lewis", "text": "I kiss thy hand, but not in flattery, Caesar;", "speed": 0.95 },
+    "foot": { "voice": "bm_daniel", "text": "Pardon, Caesar; Caesar, pardon: As low as to thy foot doth Cassius fall," },
+    "star": { "voice": "bm_george", "text": "But I am constant as the northern star, Of whose true-fix’d and resting quality There is no fellow in the firmament.", "say": "But I am constant as the northern star, of whose true-fixed and resting quality there is no fellow in the firmament.", "speed": 0.92 },
+    "moved": { "voice": "bm_george", "text": "I could be well mov’d, if I were as you;", "say": "I could be well moved, if I were as you.", "speed": 0.92 },
+    "o_caesar": { "voice": "am_liam", "text": "O Caesar,—", "say": "O Caesar," },
+    "great": { "voice": "am_eric", "text": "Great Caesar,—", "say": "Great Caesar," },
+    "hands": { "voice": "am_fenrir", "text": "Speak, hands, for me!" },
+    "et_tu": { "voice": "bm_george", "text": "Et tu, Brute?—Then fall, Caesar!", "say": "Et too, Bru-tay? Then fall, Caesar.", "speed": 0.72 },
+    "liberty": { "voice": "am_liam", "text": "Liberty! Freedom! Tyranny is dead!", "effect": "far" },
+    "ages": { "voice": "bm_daniel", "text": "How many ages hence Shall this our lofty scene be acted over In States unborn, and accents yet unknown!", "speed": 0.92 }
+  }
+}
