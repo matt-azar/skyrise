@@ -64,7 +64,7 @@ func _ready() -> void:
 	_glow.distance_fade_begin = 40.0
 	_voice = loop("loop_plant_unknown", CENTER, -3.0, 34.0)
 	_voice.unit_size = 6.0
-	handle("Touch it", Vector3(1.6, 1.1, 0.4), Vector3(0, 0.95, 2.35), _on_touched)
+	handle("Touch it", Vector3(1.6, 1.1, 0.4), Vector3(0, 0.95, 2.45), _on_touched)
 	_show_count()
 
 
@@ -98,7 +98,7 @@ func _build_still() -> void:
 	part(made.build(), Vector3.ZERO)
 	var shape := CollisionShape3D.new()
 	var round_body := CylinderShape3D.new()
-	round_body.radius = 2.75
+	round_body.radius = 2.5
 	round_body.height = 2.6
 	shape.shape = round_body
 	shape.position.y = 1.3

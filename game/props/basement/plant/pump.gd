@@ -22,7 +22,7 @@ func _ready() -> void:
 	_beat = loop("loop_plant_pump", Vector3(0, 0.9, 0), -11.0, 13.0)
 	_beat.pitch_scale = 0.9 + 0.07 * (int(absf(position.z)) % 4)
 	if String(name).ends_with("_2"):
-		PlantSqueak.add(self, Vector3(0.2, 1.05, 0.3), func() -> bool: return true, 1.2)
+		PlantSqueak.add(self, Vector3(-0.65, 1.35, 0.3), func() -> bool: return true, 1.2)
 
 
 func _process(delta: float) -> void:

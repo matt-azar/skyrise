@@ -41,6 +41,7 @@ func _ready() -> void:
 	arm.box(Vector3(0.02, 0.03, 0.014), Vector3(0, -0.36, 0), "#8a2015 r0.4")
 	part(arm.build(), Vector3.ZERO, _pen)
 	_fill()
+	_draw()
 	handle("Change the chart", Vector3(0.8, 0.95, 0.12), Vector3(0, 1.47, 0.15), _on_used)
 	var timer := Timer.new()
 	timer.wait_time = 5.0

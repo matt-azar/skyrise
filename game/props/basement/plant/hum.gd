@@ -6,6 +6,7 @@ extends Prop
 @export var volume := -14.0
 @export var axle := Vector3.ZERO
 @export_enum("x", "z") var axis := "z"
+@export var dry := false ## Has a bearing that wants oil.
 
 var _shaft: Node3D
 var _hum: AudioStreamPlayer3D
@@ -18,6 +19,8 @@ func _ready() -> void:
 	_speed = 1.0 if _basement.power() else 0.0
 	if not sound_name.is_empty():
 		_hum = loop(sound_name, Vector3(0, 1.4, 0), volume, 16.0)
+	if dry:
+		PlantSqueak.add(self, Vector3(0, 1.14, 0.8), func() -> bool: return _speed > 0.1, 0.9)
 	if axle != Vector3.ZERO:
 		_shaft = pivot(axle)
 		if axis == "x":

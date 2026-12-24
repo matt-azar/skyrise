@@ -22,7 +22,9 @@ func _ready() -> void:
 	_shown = part(one.build(), Vector3.ZERO)
 	_glow = cylinder(0.105, 0.012, Vector3(0, 0.064, 0), "#ff5a24 r0.5 g1.6")
 	_steam = PlantKit.steam(self, Vector3(0.16, 0.36, 0), Vector3.UP, 7, 0.35)
-	_steam.scale = Vector3.ONE * 0.25
+	_steam.scale_amount_min = 0.12
+	_steam.scale_amount_max = 0.3
+	_steam.color = Color(1, 1, 1, 0.4)
 	_basement.power_changed.connect(_show)
 	_show(_basement.power())
 	handle("Pour some coffee", Vector3(0.66, 0.4, 0.36), Vector3(0.14, 0.18, 0), _on_used)
