@@ -130,6 +130,8 @@ def fill(g):
         put(f"lantern_{n}", "deep_lantern", x, z, 0, y, st, hung=hung)
     for i, (x, z, y) in enumerate([(-22.6, 13.2, wat), (14.2, -23.3, wat), (-45.9, -9.4, wat), (31, 24.6, wat - 2), (-37.8, 20.4, wat)]): put(f"bottle_{i + 1}", "deep_bottle", x, z, 0, y, note=f"bottle_{i + 1}")
     for n, x, z, yaw, text in SIGNS: put(f"sign_{n}", "deep_sign", x, z, yaw, 2.05 if n not in ("passage", "well") else 1.7, text=text)
+    put("sign_old", "deep_sign", 0, 4.72, 180, 1.75, 0, text="OLD FOOTINGS\nolder the farther in", high=.13); put("sign_old_bench", "deep_bench", 0, 4.45, 180, 0, 0)
+    lamp_ = g["lamp"]; lamp_("old_sign", 1.5, 4.72, 180, 1.8, .4, 6, 0)
     # Lodge
     put("map", "deep_map", -11.84, 22.6, 90, 1.55); put("lodge_desk", "deep_desk", -2.5, 19.2, 180); put("lodge_stool", "deep_stool", -2.5, 20.1, 180)
     put("doc_log", "document", -2.45, 19.22, 180, .78, text="basement_deep/log")
@@ -172,7 +174,7 @@ def fill(g):
 
 def shots():
     v = lambda n, l, x, z, yaw, pitch=-4, y=1.67, **k: {"name": "basement_deep_" + n, "level": l, "at": [x, y, z], "yaw": yaw, "pitch": pitch, **k}
-    views([v("arrival", -8, 0, 2.2, 180), v("quay", -8, -7, 9.2, 235), v("long_west", -8, 9, 9.2, 80), v("long_boat", -8, 8.6, 12, 90, -6, .75), v("bridge", -8, -14, 14.8, 290), v("mid", -8, -15.6, 6, 10), v("sluice", -8, -15.5, -4.5, 25),
+    views([v("arrival", -8, 0, 2.2, 180), v("quay", -8, -7, 9.2, 235), v("long_west", -8, 9, 9.2, 80), v("long_boat", -8, 8.6, 12, 90, -6, .75), v("rowing", -8, 5.02, 10.9, 90, -8, .63), v("bridge", -8, -14, 14.8, 290), v("mid", -8, -15.6, 6, 10), v("sluice", -8, -15.5, -4.5, 25),
            v("pumps", -8, -23, 3.6, 40, 4), v("pumps_fire", -8, -32, -2.6, 60), v("pumps_west", -8, -34, 3.4, 20), v("north", -8, 18, -19.6, 84), v("cistern", -8, 21.4, -3, 285), v("cistern_far", -8, 39, -27.6, 180), v("cistern_boat", -8, 26, -8, 280, -3, .75), v("island", -8, 30.5, -8.6, 285, -3, .75), v("cistern_down", -8, 29.5, -9, 270, -45, .9),
            v("passage", -8, 19.5, -10.6, 90), v("store", -8, -10, -12.8, 30), v("fallen", -8, 4, -13, 310), v("lodge", -8, -11.2, 19, 238), v("lodge_b", -8, -.2, 26, 50), v("map", -8, -9.6, 22.6, 90), v("porch", -8, -1, 17.6, 80), v("boathouse", -8, 4.2, 17, 220), v("boathouse_b", -8, 18.8, 16.6, 140), v("patch", -8, 13.6, 27.2, 330),
            v("lock", -8, 27.6, 16.4, 150), v("lock_low", -8, 23.6, 30.4, 0, 2, -1.2), v("sump", -8, 46.6, 24.6, 130, -4, -.33), v("fall", -8, 36.8, 30, 0, 2, -1.2), v("low_arch", -8, -30.5, 11.6, 180, -3, .7), v("lost", -8, -25.6, 30.6, 60), v("spill", -8, 40, 9.2, 160), v("wade", -8, -17.5, 12, 270, -4, .72),

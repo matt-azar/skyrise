@@ -8104,6 +8104,18 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 19.6
 text = "LODGE and QUAY
 straight on, left, left"
 
+[node name="SignOld" parent="Props" unique_id=1148303768 instance=ExtResource("ext_141")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.75, 4.72)
+text = "OLD FOOTINGS
+older the farther in"
+high = 0.13
+
+[node name="SignOldBench" parent="Props" unique_id=618728760 instance=ExtResource("ext_25")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 4.45)
+
+[node name="LampOldSign" parent="Props" unique_id=19195746 instance=ExtResource("ext_56")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.5, 1.8, 4.72)
+
 [node name="Map" parent="Props" unique_id=2085544326 instance=ExtResource("ext_62")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.84, 5.55, 22.6)
 
@@ -9661,21 +9673,31 @@ omni_attenuation = 0.8
 [node name="LightChamber0" type="OmniLight3D" parent="Lights" unique_id=1048293337]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -4.08, 1.98)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.2425
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
-omni_range = 9.0
+omni_range = 13.0
 omni_attenuation = 0.8
 
 [node name="LightChamber1" type="OmniLight3D" parent="Lights" unique_id=1048293338]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -4.08, 1.98)
 light_color = Color(1, 0.79607844, 0.5803922, 1)
-light_energy = 1.495
+light_energy = 2.2425
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
-omni_range = 9.0
+omni_range = 13.0
+omni_attenuation = 0.8
+
+[node name="LightOldSign" type="OmniLight3D" parent="Lights" unique_id=330792903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.92, 4.3)
+light_color = Color(1, 0.79607844, 0.5803922, 1)
+light_energy = 1.196
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 6.0
 omni_attenuation = 0.8
 
 [node name="LightBehind" type="OmniLight3D" parent="Lights" unique_id=534334529]

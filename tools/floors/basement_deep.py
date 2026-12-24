@@ -315,7 +315,7 @@ for i, z in enumerate([10, 23.5]): lamp(f"low{i}", -37.84, z, 90, 1.6, .4, 6, 0)
 lamp("piles_a", -27.6, 15.4, None, 1.9, .7, 9, 0); lamp("piles_b", -21.5, 11, None, 1.9, .4, 6, 0); lamp("foot2", -33, 27.2, 0, 1.6, .45, 7, 0)
 lamp("last", 19.8, 18.6, -90, 1.6, .55, 7, 0); lamp("glass", 21, 2.8, 180, 1.6, .25, 5, 0)
 lamp("last_down", -2.2, 17.2, 90, DEEP + 1.9, .6, 8, 0)
-for i, x in enumerate((-1.5, 1.5)): lamp(f"chamber{i}", x, 1.56, 0, DEEP + 1.8, .5, 9, 0)
+for i, x in enumerate((-1.5, 1.5)): lamp(f"chamber{i}", x, 1.56, 0, DEEP + 1.8, .75, 13, 0)
 
 # ---- What stands in it all
 import basement_deep_things

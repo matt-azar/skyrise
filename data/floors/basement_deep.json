@@ -709,6 +709,9 @@
     {"id": "sign_sump", "kind": "deep_sign", "at": [44.4, 15.44], "yaw": 180, "set": {"text": "SUMP  \u2192"}, "y": 2.05, "storey": 1},
     {"id": "sign_cistern", "kind": "deep_sign", "at": [38, 4.24], "yaw": 180, "set": {"text": "QUAY  \u2190"}, "y": 2.05, "storey": 1},
     {"id": "sign_passage", "kind": "deep_sign", "at": [19.6, -9.36], "yaw": 180, "set": {"text": "LODGE and QUAY\nstraight on, left, left"}, "y": 1.7, "storey": 1},
+    {"id": "sign_old", "kind": "deep_sign", "at": [0, 4.72], "yaw": 180, "set": {"text": "OLD FOOTINGS\nolder the farther in", "high": 0.13}, "y": 1.75},
+    {"id": "sign_old_bench", "kind": "deep_bench", "at": [0, 4.45], "yaw": 180},
+    {"id": "lamp_old_sign", "kind": "deep_lamp_wall", "at": [1.5, 4.72], "yaw": 180, "y": 1.8},
     {"id": "map", "kind": "deep_map", "at": [-11.84, 22.6], "yaw": 90, "y": 1.55, "storey": 1},
     {"id": "lodge_desk", "kind": "deep_desk", "at": [-2.5, 19.2], "yaw": 180, "storey": 1},
     {"id": "lodge_stool", "kind": "deep_stool", "at": [-2.5, 20.1], "yaw": 180, "storey": 1},
@@ -994,8 +997,9 @@
     {"id": "light_last", "at": [19.38, 18.6], "y": 1.72, "size": [0.1, 0.1], "energy": 0.6325, "range": 7, "color": "#ffcb94", "panel": false},
     {"id": "light_glass", "at": [21, 2.38], "y": 1.72, "size": [0.1, 0.1], "energy": 0.2875, "range": 5, "color": "#ffcb94", "panel": false},
     {"id": "light_last_down", "at": [-1.78, 17.2], "y": -3.98, "size": [0.1, 0.1], "energy": 0.69, "range": 8, "color": "#ffcb94", "panel": false},
-    {"id": "light_chamber0", "at": [-1.5, 1.98], "y": -4.08, "size": [0.1, 0.1], "energy": 0.575, "range": 9, "color": "#ffcb94", "panel": false},
-    {"id": "light_chamber1", "at": [1.5, 1.98], "y": -4.08, "size": [0.1, 0.1], "energy": 0.575, "range": 9, "color": "#ffcb94", "panel": false},
+    {"id": "light_chamber0", "at": [-1.5, 1.98], "y": -4.08, "size": [0.1, 0.1], "energy": 0.8624999999999999, "range": 13, "color": "#ffcb94", "panel": false},
+    {"id": "light_chamber1", "at": [1.5, 1.98], "y": -4.08, "size": [0.1, 0.1], "energy": 0.8624999999999999, "range": 13, "color": "#ffcb94", "panel": false},
+    {"id": "light_old_sign", "at": [1.5, 4.3], "y": 1.92, "size": [0.1, 0.1], "energy": 0.45999999999999996, "range": 6, "color": "#ffcb94", "panel": false},
     {"id": "light_behind", "at": [10.4, -18.75], "y": 0.9, "size": [0.1, 0.1], "energy": 0.5, "range": 4, "color": "#ffcb94", "panel": false, "storey": 1}
   ],
   "wells": [

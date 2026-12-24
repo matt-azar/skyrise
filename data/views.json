@@ -554,6 +554,7 @@
     { "name": "basement_deep_quay", "level": -8, "at": [-7, 1.67, 9.2], "yaw": 235, "pitch": -4 },
     { "name": "basement_deep_long_west", "level": -8, "at": [9, 1.67, 9.2], "yaw": 80, "pitch": -4 },
     { "name": "basement_deep_long_boat", "level": -8, "at": [8.6, 0.75, 12], "yaw": 90, "pitch": -6 },
+    { "name": "basement_deep_rowing", "level": -8, "at": [5.02, 0.63, 10.9], "yaw": 90, "pitch": -8 },
     { "name": "basement_deep_bridge", "level": -8, "at": [-14, 1.67, 14.8], "yaw": 290, "pitch": -4 },
     { "name": "basement_deep_mid", "level": -8, "at": [-15.6, 1.67, 6], "yaw": 10, "pitch": -4 },
     { "name": "basement_deep_sluice", "level": -8, "at": [-15.5, 1.67, -4.5], "yaw": 25, "pitch": -4 },
