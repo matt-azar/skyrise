@@ -89,7 +89,7 @@
      "gap": 300
     },
     {
-     "small": "Here a page has been left for births, deaths and sailings. It is full, and goes on along the margins.",
+     "small": "The gift of the Port Society to the Whaleman’s Chapel, 1832.",
      "center": true
     }
    ]
@@ -155,12 +155,7 @@
      "line": 1
     },
     {
-     "small": "Slow for three verses. At the fourth he will lift his arm, and then keep up with him.",
-     "center": true
-    },
-    {
-     "hand": "He means it. Watch the arm.  T.",
-     "points": 40,
+     "small": "The first three verses slow. The last two faster, when Father Mapple lifts his arm.",
      "center": true
     }
    ]
@@ -239,7 +234,7 @@
      "line": 1
     },
     {
-     "small": "A card like this one is on the back of every pew. Take a seat, or do not. Those who must catch a tide may go out at any verse. Those who must whisper may go out now.",
+     "small": "There is one of these cards on the back of every pew. Those who must catch the tide may go out between the parts.",
      "center": true
     }
    ]
@@ -257,7 +252,7 @@
   "pages": [
    [
     {
-     "hand": "For any man going out.\n\nThey are all left hands. I knit the right ones when he writes.\n\nThe gray wool is good. It was his.",
+     "hand": "For any sailor going out.\n\nThese are the left hands only. The right ones will be ready by New Year.\n\nMrs. Folger",
      "color": "2c2a33",
      "points": 56
     }
@@ -280,11 +275,11 @@
      "points": 56
     },
     {
-     "text": "Whatever you can spare, and one cent more.",
+     "text": "For the families of men lost at sea.",
      "center": true
     },
     {
-     "small": "Buttons are not cents. The Deacon has a jar of them.",
+     "small": "The box is emptied on Saturdays. Please do not put in buttons.",
      "center": true
     }
    ]
@@ -309,27 +304,27 @@
      "line": 1
     },
     {
-     "text": "Fill the lamps Saturday. Whale oil only. The irony has been pointed out.",
+     "text": "Fill the lamps on Saturday. Use whale oil only.",
      "points": 32
     },
     {
-     "text": "Dry the coat. It will not dry. Dry it anyway.",
+     "text": "Hang Father Mapple’s coat up to dry after service.",
      "points": 32
     },
     {
-     "text": "Ring for service, for fog, and for a sail with her colors right. Do not ring for a sail with her colors wrong. They will know.",
+     "text": "Ring the bell for service, for fog, and for any ship coming in.",
      "points": 32
     },
     {
-     "text": "Numbers on the board: 18 or 100. The organ knows no others, and has been asked.",
+     "text": "The numbers for the hymn board are 18 and 100. The organ has no other hymns.",
      "points": 32
     },
     {
-     "text": "Mop from the pulpit to the door. The wet comes in as fast as he preaches.",
+     "text": "Mop the floor from the pulpit to the door after service.",
      "points": 32
     },
     {
-     "hand": "Who left the small door open again?",
+     "hand": "The latch of the small door is worn.",
      "points": 44
     }
    ]
@@ -354,7 +349,7 @@
      "line": 1
     },
     {
-     "text": "To one tablet, best marble, black border, cut and hung before it is wanted.",
+     "text": "To one tablet, best marble, with a black border, cut and hung.",
      "points": 32
     },
     {
@@ -368,7 +363,7 @@
        "4.36"
       ],
       [
-       "A name",
+       "Name, to be cut later",
        "no charge"
       ]
      ]
@@ -377,12 +372,8 @@
      "line": 1
     },
     {
-     "text": "Chisel and mallet left below, in case the party should call in person.",
+     "text": "The chisel and mallet are left below the tablet.",
      "points": 32
-    },
-    {
-     "hand": "They do call.",
-     "points": 44
     }
    ]
   ]

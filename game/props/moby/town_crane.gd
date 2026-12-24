@@ -101,7 +101,7 @@ func _process(delta: float) -> void:
 			_sway_speed.x -= (next - angle) * 1.4
 			angle = next
 		elif Captions.showing(self).is_empty():
-			Captions.say(self, "Hoist it clear of the rail.")
+			Captions.say(self, "Hoist the cask clear of the rail.")
 	var hauling := absf(height - was) > 0.0001
 	if hauling != _ratchet.playing:
 		if hauling:
@@ -114,7 +114,7 @@ func _process(delta: float) -> void:
 		var wet := lowest(angle) == LOWEST
 		sound("moby_town_plunge" if wet else "moby_town_thump", _load.position + Vector3.UP * HIGH, -2.0)
 		if wet:
-			Captions.say(self, "It floats, being mostly oil.")
+			Captions.say(self, "The cask floats.")
 	_down = on_it
 	_sway_speed += -_swayed * 9.0 * delta
 	_sway_speed *= exp(-0.7 * delta)

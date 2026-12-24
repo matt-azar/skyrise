@@ -20,7 +20,7 @@ const MOST := 10 # Strokes that fit in a box on the card.
 const HINT := "[Mouse] or [A] [D]  Aim     [W] [S]  Tilt     hold [Space] or click, then let go  Putt     [Esc]  Step away"
 const BALLS: Array[Array] = [["Green", "#8dff4a"], ["Pink", "#ff4fa8"], ["Blue", "#35f0e4"], ["Orange", "#ff9a2e"], ["White", "#f4f6ff"]]
 ## The best rounds. Nobody remembers the first one being put up.
-const CREWS: Array[Array] = [["IVY", 8], ["GLENN W.", 19], ["COMET", 21], ["R. AND R.", 22], ["DAD", 26], ["DAD AGAIN", 25], ["KEV", 31]]
+const CREWS: Array[Array] = [["IVY", 8], ["GLENN W.", 19], ["COMET", 21], ["R. AND R.", 22], ["PETE", 26], ["MARIE", 25], ["KEV", 31]]
 ## Balls that were here before yours: x, z.
 const OLD_STARS: Array[Vector2] = [Vector2(-13.2, -8.1), Vector2(-13.9, -8.9), Vector2(-14.9, -9.3), Vector2(-16.0, -9.2), Vector2(-16.9, -8.6), Vector2(-17.5, -7.7), Vector2(-17.6, -6.6), Vector2(-17.2, -5.6)]
 
@@ -130,7 +130,7 @@ func play_hole(number: int, player: Player) -> void:
 	if playing.in_use() or doing == Doing.GONE:
 		return
 	if not Hands.has(self, "golf_putter"):
-		Captions.say(self, "It takes a putter. They are at the counter.")
+		Captions.say(self, "You need a putter. They are at the counter.")
 		return
 	if hole != number:
 		if not 0 in card:
@@ -270,7 +270,7 @@ func _roll(delta: float) -> void:
 			_rolling.stop()
 			_swirl.stop()
 			if strokes >= MOST:
-				Captions.say(self, "Ten strokes. The card will not hold more.")
+				Captions.say(self, "Ten strokes is the limit for a hole.")
 				_score(MOST)
 			else:
 				doing = Doing.AIMING if playing.in_use() else Doing.NOTHING
@@ -280,7 +280,7 @@ func _roll(delta: float) -> void:
 			_rolling.stop()
 			sound("mall_golf_splash", at, -4.0)
 			strokes += 1
-			Captions.say(self, "Splashdown. One more stroke.")
+			Captions.say(self, "In the water. One extra stroke.")
 			lane.place(lane.last_putt())
 			doing = Doing.AIMING if playing.in_use() else Doing.NOTHING
 			aim = Vector2(lane.data.aim[0], lane.data.aim[1]).angle()
@@ -310,9 +310,9 @@ func _score(count: int) -> void:
 	var lane := lanes[hole]
 	var over := count - int(lane.data.par)
 	card[hole] = mini(count, MOST)
-	var says := "One. In one."
+	var says := "Hole in one."
 	if count > 1:
-		says = {-2: "Two under. Show-off.", -1: "One under par.", 0: "Par.", 1: "One over."}.get(over, "%d over. It is a hard moon." % over)
+		says = {-2: "Two under par.", -1: "One under par.", 0: "Par.", 1: "One over par."}.get(over, "%d over par." % over)
 	if not 0 in card:
 		var sum := total()
 		rounds.append(sum)
@@ -350,16 +350,11 @@ func _swallow() -> void:
 	_look = star.position
 	rise.tween_method(func(_part: float) -> void: _look = star.position, 0.0, 1.0, 5.6)
 	await get_tree().create_timer(6.6, false).timeout
-	var says := "There is one more star than there was." if stars.size() == 1 else "Another one."
 	if not 0 in card:
-		says += "  Round complete: %d, against a par of %d." % [total(), par()]
-	Captions.say(self, says, 5.0)
+		Captions.say(self, "Round complete: %d, against a par of %d." % [total(), par()], 5.0)
 	await get_tree().create_timer(2.2, false).timeout
 	sound("mall_golf_lights", Vector3(-15, 2.5, -6), -2.0)
-	var wake := create_tween()
-	for level: float in [0.25, 0.1, 0.5, 0.35, 1.0]:
-		wake.tween_method(Painter.set_power, level * 0.8, level, 0.16)
-		wake.tween_interval(0.12)
+	create_tween().tween_method(Painter.set_power, 0.0, 1.0, 1.4).set_trans(Tween.TRANS_SINE)
 	hole = -1
 	strokes = 0
 	doing = Doing.NOTHING

@@ -136,7 +136,7 @@ def umbrella_bat():
 	s.label(170, 545, (mid - 160, top + 92), "waxed silk")
 	s.label(450, 560, (mid + 10, top + 150), "spine, steel", True)
 	s.label(450, 650, (mid + 50, 628), "crook", True)
-	s.foot("Roosts in hall stands. Opens indoors, out of spite.", "Generally left on trains.")
+	s.foot("Roosts in hall stands and under eaves.", "Collected at Newark, 1889.")
 	s.save("lab_umbrella_bat.jpg")
 
 
@@ -193,7 +193,7 @@ def candlefish():
 	s.disc(449, 688, 2.5, INK)
 	s.line([(548, 690), (564, 678), (560, 690), (564, 702), (548, 690)], 1.6)
 	s.words(505, 726, "young, unlit", "script", 22, FAINT)
-	s.foot("Found in cellars after rain. Reads by its own light.", "Poor eating. Excellent company.")
+	s.foot("Found in cellars after rain.", "Collected at Montauk, 1891.")
 	s.save("lab_candlefish.jpg")
 
 
@@ -212,7 +212,7 @@ def griffin():
 		picture = picture.resize((room[0], round(picture.height * room[0] / picture.width)), Image.LANCZOS)
 	tinted = ImageOps.colorize(picture, INK, (242, 226, 192))
 	s.page.paste(tinted, ((s.page.width - tinted.width) // 2, 140 * FINE))
-	s.foot("Guards the good spoons. Sheds.", "Let it smell your hand first.")
+	s.foot("Kept in pairs. Molts in August.", "Collected at Albany, 1886.")
 	s.save("lab_griffin.jpg")
 
 

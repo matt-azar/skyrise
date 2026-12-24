@@ -5,13 +5,13 @@ extends Prop
 const TOP := 0.825
 ## Name, what is known about it, and its shape.
 const TOOLS: Array[Array] = [
-	["probe", "The probe. It asks the question.", [[-0.08, 0.003], [0.075, 0.0025]], "bead"],
-	["forceps", "The forceps. For arrows, and once, a tooth.", [[-0.08, 0.003], [0.08, 0.003]], "pair"],
-	["scalpel", "The scalpel. The blade is steel and the handle is a spoon. Nothing is wasted.", [[-0.07, 0.0045], [0.03, 0.0045]], "blade"],
-	["hook", "The hook. It holds the door open, so to speak.", [[-0.08, 0.003], [0.06, 0.0025]], "hook"],
-	["cautery", "The iron. It is for afterward. Everybody remembers the iron.", [[-0.09, 0.006], [0.07, 0.005]], "bar"],
-	["needle", "The needle. He sews better than anyone's mother.", [[-0.05, 0.0014], [0.05, 0.0014]], "eye"],
-	["spoon", "The spoon. For powders. He also eats with it.", [[-0.08, 0.003], [0.05, 0.003]], "bowl"],
+	["probe", "The probe is for finding what is in a wound.", [[-0.08, 0.003], [0.075, 0.0025]], "bead"],
+	["forceps", "The forceps are for pulling out arrowheads.", [[-0.08, 0.003], [0.08, 0.003]], "pair"],
+	["scalpel", "The scalpel has a steel blade and a bronze handle.", [[-0.07, 0.0045], [0.03, 0.0045]], "blade"],
+	["hook", "The hook holds a wound open.", [[-0.08, 0.003], [0.06, 0.0025]], "hook"],
+	["cautery", "The iron is heated to stop bleeding.", [[-0.09, 0.006], [0.07, 0.005]], "bar"],
+	["needle", "The needle is for stitches.", [[-0.05, 0.0014], [0.05, 0.0014]], "eye"],
+	["spoon", "The spoon is for measuring powders.", [[-0.08, 0.003], [0.05, 0.003]], "bowl"],
 ]
 
 var packed: Array[bool] = []
@@ -68,7 +68,7 @@ func _use(i: int) -> void:
 	sound("rome_camp_leather" if packed[i] else "rome_camp_goblet", _tools[i].position, -10.0, 1.3)
 	_show(0.35)
 	if not packed.has(false):
-		Captions.say(self, "All seven in their loops, and clean. He would like it to stay that way.")
+		Captions.say(self, "All seven tools are in their loops.")
 	elif packed[i]:
 		Captions.say(self, TOOLS[i][1])
 

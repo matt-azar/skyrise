@@ -2,8 +2,8 @@ extends PenthouseRoom
 ## Two robes on two hooks, with initials.
 
 const ROBES: Array[Array] = [
-	["pent_cream", "A.V.", "Damp at the cuffs. A ticket for the cloakroom is still pinned to it."],
-	["pent_velvet", "I.", "Dry, folded once, tied with ribbon. It has never been worn."],
+	["pent_cream", "A.V.", "The robe is damp at the cuffs."],
+	["pent_velvet", "E.H.", "The robe is new, and still tied with ribbon."],
 ]
 
 

@@ -1,8 +1,7 @@
 class_name HotelBarberMirror
 extends Prop
 ## The barber's long mirror. It is a real one: a second camera draws the room
-## from behind the glass while somebody is near. Steam fogs it, a hand wipes it,
-## and what is written in the fog was not written by the player.
+## from behind the glass while somebody is near. Steam fogs it and a hand wipes it.
 ##
 ## The origin is on the floor at the wall, and the glass faces +Z.
 
@@ -11,17 +10,8 @@ const SIZE := Vector2(5.7, 1.36)
 const MIDDLE := Vector3(0, 1.84, 0.035)
 const MASK := Vector2i(456, 109)
 const FADE_SECONDS := 150.0
-## Letters as strokes in a box one wide and one tall, y down.
-const WORD: Array[Array] = [
-	[[0, 1], [0, 0], [0.7, 1], [0.7, 0]],
-	[[0.7, 0], [0, 0], [0, 0.5], [0.55, 0.5], [0, 0.5], [0, 1], [0.7, 1]],
-	[[0, 0], [0.7, 1]], [[0.7, 0], [0, 1]],
-	[[0, 0], [0.8, 0]], [[0.4, 0], [0.4, 1]],
-]
-const PLACES: Array[float] = [0.0, 1.0, 2.0, 2.0, 3.0, 3.0]
 
 var fog := 0.0
-var has_word := false
 
 var _view: SubViewport
 var _camera: Camera3D
@@ -31,7 +21,7 @@ var _wiped: Image
 var _texture: ImageTexture
 var _handle: Interactable
 var _steam := 0.0
-var _said := false
+var _is_wiped := false
 var _near: VisibleOnScreenNotifier3D
 
 
@@ -88,15 +78,10 @@ func _process(delta: float) -> void:
 	if can_wipe != _handle.enabled:
 		_handle.enabled = can_wipe
 		_handle.collision_layer = Interactable.LAYER if can_wipe else 0
-	if fog == 0.0 and (has_word or _said):
-		has_word = false
-		_said = false
+	if fog == 0.0 and _is_wiped:
+		_is_wiped = false
 		_wiped.fill(Color.BLACK)
 		_texture.update(_wiped)
-	if fog > 0.75 and not has_word:
-		var hotel := Hotel.of(self)
-		if hotel != null and not hotel.is_watched(to_global(MIDDLE + Vector3(-2.0, 0, 0))):
-			_write()
 	if not is_seen and fog == 0.0:
 		set_process(false)
 
@@ -106,22 +91,6 @@ func _place_camera(eye: Vector3) -> void:
 	var away := eye.z - MIDDLE.z
 	_camera.global_transform = global_transform * Transform3D(Basis(Vector3.UP, PI), Vector3(eye.x, eye.y, MIDDLE.z - away))
 	_camera.set_frustum(SIZE.y, Vector2(eye.x - MIDDLE.x, MIDDLE.y - eye.y), maxf(away, 0.05), away + 11.0)
-
-
-func _write() -> void:
-	has_word = true
-	var corner := Vector2(0.055, 0.3)
-	for i: int in WORD.size():
-		var stroke := WORD[i]
-		for j: int in stroke.size() - 1:
-			var from := Vector2(stroke[j][0], stroke[j][1])
-			var to := Vector2(stroke[j + 1][0], stroke[j + 1][1])
-			for step: int in 25:
-				var at := from.lerp(to, step / 24.0)
-				at.y += sin(at.x * 3.0 + PLACES[i]) * 0.03
-				_dab(corner + Vector2((at.x + PLACES[i] * 1.08) * 0.052, at.y * 0.36), 2.4, 0.85)
-	_texture.update(_wiped)
-	Facts.put("hotel.mirror_word")
 
 
 func _on_wiped(player: Player) -> void:
@@ -138,9 +107,7 @@ func wipe(at: Vector2) -> void:
 		_dab(at + Vector2(cos(angle) * 0.07, (sin(angle) + 0.7) * 0.2), 14.0, 0.5)
 	_texture.update(_wiped)
 	sound("hotel_lib_squeak", MIDDLE + Vector3((at.x - 0.5) * SIZE.x, 0, 0.05), -8.0, randf_range(0.85, 1.1))
-	if not _said:
-		_said = true
-		Captions.say(self, "You wipe the glass. The room is in it, and the chairs. You are not.")
+	_is_wiped = true
 
 
 func _dab(at: Vector2, radius: float, strength: float) -> void:

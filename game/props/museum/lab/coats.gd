@@ -25,16 +25,16 @@ func _ready() -> void:
 		sound("click", Vector3(0.62, 1.5, 0.1), -16.0, 0.8)
 		_show()
 		if goggles:
-			Captions.say(self, "Everything is a little more yellow, and a little more scientific.")))
+			Captions.say(self, "The lenses are yellow.")))
 	_take.append(handle("", Vector3(0.44, 1.1, 0.16), Vector3(0.25, 1.15, 0.1), func(_player: Player) -> void:
 		coat = not coat
 		sound("page", Vector3(0.25, 1.2, 0.1), -8.0, 0.6)
 		_show()
 		if coat:
-			Captions.say(self, "It fits. The name tag says PELL.")))
+			Captions.say(self, "The name tag says R. ABBOTT.")))
 	handle("Check the pockets", Vector3(0.44, 1.1, 0.16), Vector3(-0.4, 1.15, 0.1), func(_player: Player) -> void:
 		sound("page", Vector3(-0.4, 1.2, 0.1), -12.0, 0.9)
-		Captions.say(self, ["A dental pick, a pencil stub and half a peppermint.", "A bus transfer, good until midnight.", "Chalk dust. More chalk dust."].pick_random()))
+		Captions.say(self, ["A dental pick, a pencil stub and half a peppermint.", "A bus transfer and two paper clips.", "A stick of chalk."].pick_random()))
 	_show()
 
 

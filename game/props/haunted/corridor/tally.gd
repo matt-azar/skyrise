@@ -1,15 +1,14 @@
 extends Prop
-## Pencil on the wallpaper: eleven days and the best scores. The spirit lantern
-## shows that the counting did not stop there.
+## Pencil on the wallpaper: tally marks and scores. The spirit lantern shows a
+## great many more.
 
 
 func _ready() -> void:
 	_sheet("tallies", Vector2(0.81, 0.63), Vector3(0, 0, 0.004), 1.0)
 	var more := pivot(Vector3(-0.1, 0.0, 0.006))
 	_sheet("more_tallies", Vector2(2.3, 1.15), Vector3(0, 0.05, 0), 1.6, more)
-	words("still here. still winning.", 0.07, Vector3(0, -0.62, 0), Color("#b8ffd8"), "hand", more)
 	HauntedVeil.over(more)
-	handle("Read the wall", Vector3(0.8, 0.62, 0.04), Vector3(0, 0, 0.02), func(_player: Player) -> void: Captions.say(self, "Eleven days. The rent was for seven."))
+	handle("Read the wall", Vector3(0.8, 0.62, 0.04), Vector3(0, 0, 0.02), func(_player: Player) -> void: Captions.say(self, "Eleven tally marks, and scores for patience."))
 
 
 func _sheet(id: String, size: Vector2, at: Vector3, glow: float, parent: Node3D = self) -> void:

@@ -42,7 +42,7 @@ func _on_used(_player: Player) -> void:
 	if lit:
 		var count := waters.done.keys().filter(func(id: String) -> bool: return id.begins_with("lamp:") and waters.done[id]).size()
 		var all := get_tree().get_nodes_in_group(FloorManager.PERSIST).filter(func(node: Node) -> bool: return node is DeepLantern).size()
-		Captions.say(self, "Lamps lit: %d of %d." % [count, all] if count < all else "The last one. Somewhere, somebody ticks a list.", 3.0)
+		Captions.say(self, "Lamps lit: %d of %d." % [count, all], 3.0)
 
 
 func _show() -> void:

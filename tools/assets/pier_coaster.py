@@ -158,7 +158,7 @@ def face():
 
 
 def chart():
-    """The height chart: a sailor holding out an arm at 42 inches, and Ivy's name at 44. 0.6 by 1.8 m, foot at the bottom."""
+    """The height chart: a sailor holding out an arm at 42 inches, and children's names in pencil. 0.6 by 1.8 m, foot at the bottom."""
     w, h = 600, 1800
     inch = 1800 / (1.8 / 0.0254)
     p = Image.new("RGB", (w, h), "#d3c4a2")
@@ -195,19 +195,10 @@ def chart():
     p = worn(p, 0.35)
     d = ImageDraw.Draw(p)
     d.text((w / 2, 246), "TO RIDE THE NOR'EASTER", font=font("sign", 42), fill="#e2cfa4", anchor="ma")
-    ivy = h - 44 * inch
     pencil = Image.new("RGBA", p.size, (0, 0, 0, 0))
     q = ImageDraw.Draw(pencil)
-    # 38 summers will not fit on one line, so they crowd up around it.
-    for i, year in enumerate(range(1924, 1962)):
-        x = 92 + (i * 97) % 440 + rng.integers(-10, 10)
-        y = ivy - 10 - (i // 5) * 25 + rng.integers(-4, 4)
-        shade = int(rng.integers(120, 215))
-        q.text((x, y), f"Ivy '{year % 100}", font=font("hand", 27), fill=(58, 54, 60, shade), anchor="ls")
-    for i in range(9):
-        y = ivy + rng.integers(-3, 4)
-        q.line([72 + i * 4, y, 300 + rng.integers(0, 250), y + rng.integers(-2, 3)], fill=(58, 54, 60, 150), width=2)
-    for text, inches, x in (("Leo", 46.5, 80), ("Walt 1931", 38, 88), ("Ruth", 49.3, 420), ("Bobby '52", 33.5, 90), ("Sam, almost", 41.2, 330)):
+    for text, inches, x in (("Leo", 46.5, 80), ("Walt 1931", 38, 88), ("Ruth", 49.3, 420), ("Bobby '52", 33.5, 90), ("Sam", 41.2, 330), ("Dot '27", 44.1, 96),
+                            ("Frank '38", 45.2, 300), ("Peg", 43.2, 440), ("Al '46", 48.0, 110), ("Judy '58", 47.1, 410), ("Mary", 36.1, 100), ("Vince '49", 50.4, 90)):
         y = h - inches * inch
         q.line([x - 14, y, x + 60, y], fill=(70, 60, 58, 170), width=3)
         q.text((x + 4, y - 4), text, font=font("hand", 34), fill=(70, 60, 58, 170), anchor="ls")
@@ -216,4 +207,5 @@ def chart():
     p.save(OUT / "pier_coaster_chart/color.jpg", quality=90)
 
 
-timber(), track(), chain(), face(), chart()
+if __name__ == "__main__":
+    timber(), track(), chain(), face(), chart()

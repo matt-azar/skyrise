@@ -23,10 +23,10 @@ static func fortunes() -> Array:
 
 
 ## The card for a weight. `pick` chooses the fortune.
-static func card(pounds: int, pick: int, two := false) -> Dictionary:
+static func card(pounds: int, pick: int) -> Dictionary:
 	var list := fortunes()
 	return {"name": "weight card", "style": "letter", "size": [CARD.x, CARD.y], "paper": "f0dfb4", "accent": "9a2c1c", "pages": [[
-		{"small": "YOUR WEIGHT" if not two else "YOUR WEIGHT  (TWO PERSONS)", "center": true, "points": 40},
+		{"small": "YOUR WEIGHT", "center": true, "points": 40},
 		{"title": "%d LB" % pounds, "center": true, "points": 92}, {"line": true},
 		{"text": String(list[posmod(pick, list.size())]), "center": true, "points": 44},
 		{"small": "Lucky number %d" % (posmod(pick * 37 + 12, 88) + 1), "center": true, "points": 38}]]}
@@ -145,9 +145,6 @@ func weigh(carrying: Held) -> void:
 	_busy = true
 	weighed += 1
 	var pounds := YOU + int(Facts.value("office80.snacks_eaten", 0)) + (carrying.mass * 2.2 if carrying != null else 0.0)
-	var two := weighed % 4 == 0 # Now and then it counts one more.
-	if two:
-		pounds = minf(pounds + 118.0, MOST)
 	_station.say_hint("")
 	sound("office80_coin", SLOT, -6.0)
 	await get_tree().create_timer(0.7, false).timeout
@@ -156,7 +153,7 @@ func weigh(carrying: Held) -> void:
 	swing.tween_interval(0.25)
 	swing.tween_property(_needle, "rotation:z", _angle(pounds), 2.0).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	await swing.finished
-	_sheet = card(roundi(pounds), int(Facts.value("office80.fortune", 0)) * 7 + 3, two)
+	_sheet = card(roundi(pounds), int(Facts.value("office80.fortune", 0)) * 7 + 3)
 	Facts.put("office80.fortune", int(Facts.value("office80.fortune", 0)) + 1)
 	var mesh := QuadMesh.new()
 	mesh.size = CARD

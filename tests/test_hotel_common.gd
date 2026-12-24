@@ -36,7 +36,6 @@ func test_hotel_common_shoes_and_false_door() -> void:
 	await physics_frames(3)
 	await use(_named(door, "Knock"), "the false door")
 	equal(door.get(&"knocks"), 1, "knocks")
-	await wait_until(func() -> bool: return door.get(&"knocks") == 0, 4.0, "the pause after knocking")
 
 
 func test_hotel_common_things_run_and_remember() -> void:

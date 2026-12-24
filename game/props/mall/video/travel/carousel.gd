@@ -6,10 +6,10 @@ const RUN := 45.0
 const TOP := 0.4
 ## [size, paint, trim, tag]
 const BAGS: Array[Array] = [
-	[Vector3(0.52, 0.34, 0.2), "#b8583a r0.5", "#7a3420 r0.5", "SOMBRA KEY to PORT DRAUGHT, by way of SOMBRA KEY."],
-	[Vector3(0.44, 0.3, 0.22), "#6a3a62 r0.6", "#d86c9c r0.5", "The tag says HEAVY. It is empty."],
-	[Vector3(0.6, 0.38, 0.19), "#1f8a86 r0.45", "#e2bda4 r0.7", "The tag has today's date and LEVEL 17. It has been here for years."],
-	[Vector3(0.3, 0.26, 0.26), "#f0b040 r0.5", "#1d1f24 r0.4", "A hat box. Something in it rolls, slowly, to the other side."]]
+	[Vector3(0.52, 0.34, 0.2), "#b8583a r0.5", "#7a3420 r0.5", "The tag says PORT SOMBRA."],
+	[Vector3(0.44, 0.3, 0.22), "#6a3a62 r0.6", "#d86c9c r0.5", "The tag says HEAVY."],
+	[Vector3(0.6, 0.38, 0.19), "#1f8a86 r0.45", "#e2bda4 r0.7", "The tag says SKYRISE, LEVEL 17."],
+	[Vector3(0.3, 0.26, 0.26), "#f0b040 r0.5", "#1d1f24 r0.4", "The tag says FRAGILE. It is a hat box."]]
 
 var _belt: Node3D
 var _left := 0.0

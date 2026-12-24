@@ -31,11 +31,13 @@ func test_security_lamp_aims_and_cells_answer() -> void:
 	lamp.connect(&"answered", func(number: int, flashes: int) -> void: got.append([number, flashes]))
 	await wait_until(func() -> bool: return not got.is_empty(), 12.0, "an answer")
 	equal(got, [[int(cell.number), 2]], "the answer")
-	# 51 does not wait to be asked.
+	# The lamp in 51 flashes once too often.
 	got.clear()
 	_aim(lamp, net.cells[50])
+	lamp.call(&"_shut", true)
+	lamp.call(&"_shut", false)
 	await wait_until(func() -> bool: return not got.is_empty(), 12.0, "51")
-	equal(got, [[51, 1]], "what 51 says")
+	equal(got, [[51, 2]], "the answer from 51")
 	station.leave()
 	lamp.call(&"switch_on", false)
 	var state: Dictionary = JSON.parse_string(JSON.stringify(lamp.call(&"capture")))
@@ -58,7 +60,6 @@ func test_security_lamp_signals_glasses_and_siren() -> void:
 	var board := _prop("LampBoard")
 	await use(board.get_node(^"Lamp1") as Interactable, "the red lamp")
 	equal(board.call(&"capture"), [true, false, true], "the lamps")
-	await wait_until(func() -> bool: return Captions.showing(board) == "Nobody will say.", 9.0, "an answer")
 	await _walk_to(Vector3(3.4, 0.02, 0))
 	var glasses := _prop("LampGlasses").get_node(^"Station") as PropStation
 	await use(glasses, "the field glasses")

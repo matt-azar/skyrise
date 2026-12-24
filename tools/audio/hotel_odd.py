@@ -56,25 +56,6 @@ def loop_hotel_odd_road():
     return seamless(x + music * 1.1, 0.6)
 
 
-def loop_hotel_odd_murmur():
-    """A voice too quiet to follow, down a telephone line."""
-    out = silence(9)
-    at = 0.2
-    while at < 8.4:
-        for _ in range(dice.integers(3, 9)):
-            long = dice.uniform(0.08, 0.2)
-            pitch = dice.uniform(165, 215)
-            buzz = hum(pitch, long, 14, 0.7)
-            f = dice.uniform(320, 800)
-            said = band(buzz, f * 0.8, f * 1.25) + band(buzz, 1100, 2100 + dice.uniform(-400, 400)) * 0.6
-            out += mix(9, (at, shape(said, 0.02, 0.03), dice.uniform(0.5, 1)))
-            at += long + dice.uniform(0.01, 0.05)
-            if at > 8.4:
-                break
-        at += dice.uniform(0.35, 0.8)
-    return band(out, 400, 3000) + band(noise(9), 400, 3000) * 0.012
-
-
 def loop_hotel_odd_morning():
     """Two or three birds and a long way of nothing."""
     x = band(noise(14), 80, 500) * slow(14, 0.5, 0.1, 0.35)

@@ -1,6 +1,5 @@
 extends Prop
-## The front desk's visitor book. Type a name and press Enter to sign. Somebody
-## fills in the last column after the visitor has gone.
+## The front desk's visitor book. Type a name and press Enter to sign.
 
 const SPREAD := Vector2(0.44, 0.29)
 const PIXELS := Vector2i(1320, 870)
@@ -15,7 +14,6 @@ var _station: PropStation
 var _sheet: SubViewport
 var _paper: Paper
 var _pen: Node3D
-var _seen := 0 # Lines somebody has answered.
 var _at := 0
 
 
@@ -111,7 +109,6 @@ func capture() -> Variant:
 
 func restore(state: Variant) -> void:
 	signed = (state as Dictionary).get("signed", [])
-	_seen = signed.size()
 	_at = _last_spread()
 	_show()
 
@@ -119,8 +116,8 @@ func restore(state: Variant) -> void:
 ## Every line in the book: [date, name, here to see, ink].
 func lines() -> Array:
 	var all: Array = Lobby.data().visitors.duplicate()
-	for i: int in signed.size():
-		all.append([signed[i][0], signed[i][1], Lobby.data().visitor_reply if i < _seen else ""])
+	for line: Array in signed:
+		all.append([line[0], line[1], ""])
 	return all
 
 

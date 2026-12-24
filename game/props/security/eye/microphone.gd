@@ -1,6 +1,6 @@
 extends Prop
-## The announcer's microphone. A chime goes round the tiers, somebody reads a
-## notice, and the tiers answer a moment later than they should.
+## The announcer's microphone. A chime goes round the tiers, and
+## somebody reads a notice.
 
 const LINES: Array[String] = ["notice_1", "notice_2", "notice_3", "notice_4", "notice_5"]
 

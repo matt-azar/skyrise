@@ -53,7 +53,7 @@ func _push(player: Player) -> void:
 	_knock(Vector3(0.25, 0.7 * signf(from.x + 0.01), 0.35 * signf(from.z)))
 	sound("moby_chapel_chain", Vector3(0, -1.0, 0), -8.0)
 	if _pushes == 1:
-		Captions.say(self, "Every rope is there. Somebody who could not sleep has tied them all.")
+		Captions.say(self, "A model of a whaleship, with all her rigging.")
 
 
 func _knock(by: Vector3) -> void:

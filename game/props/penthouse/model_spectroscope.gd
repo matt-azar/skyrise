@@ -4,11 +4,11 @@ extends Prop
 
 ## Name, note, brightness, middle, lines of [place, width, strength].
 const LIGHTS: Array[Array] = [
-	["Candle", "Everything, mostly red. Warm and honest.", 1.2, 0.78, []],
-	["Neon, from the street", "Red and orange. It says HOTEL.", 0.02, 0.5, [[0.86, 0.004, 3.0], [0.82, 0.003, 2.2], [0.79, 0.003, 2.6], [0.75, 0.003, 1.8], [0.72, 0.003, 1.6], [0.9, 0.003, 1.4], [0.52, 0.002, 0.5]]],
-	["Sunlight, kept from March", "Dark lines where the sun leaves something out.", 1.3, 0.5, [[0.14, 0.004, -0.9], [0.27, 0.003, -0.85], [0.42, 0.003, -0.8], [0.5, 0.005, -0.8], [0.66, 0.0025, -0.95], [0.67, 0.0025, -0.95], [0.84, 0.004, -0.9], [0.93, 0.003, -0.8]]],
-	["Window across the park", "A lamp like ours. The same lamp, line for line.", 0.9, 0.7, [[0.31, 0.002, 1.2], [0.58, 0.002, 1.6], [0.665, 0.002, 1.4], [0.45, 0.02, -0.6]]],
-	["This room", "One line. It wasn't there before you came.", 0.0, 0.5, [[0.59, 0.003, 3.0]]],
+	["Candle", "A smooth band, mostly red.", 1.2, 0.78, []],
+	["Neon, from the street", "Red and orange lines, from a hotel sign.", 0.02, 0.5, [[0.86, 0.004, 3.0], [0.82, 0.003, 2.2], [0.79, 0.003, 2.6], [0.75, 0.003, 1.8], [0.72, 0.003, 1.6], [0.9, 0.003, 1.4], [0.52, 0.002, 0.5]]],
+	["Sunlight", "Dark lines, where gases in the sun absorb the light.", 1.3, 0.5, [[0.14, 0.004, -0.9], [0.27, 0.003, -0.85], [0.42, 0.003, -0.8], [0.5, 0.005, -0.8], [0.66, 0.0025, -0.95], [0.67, 0.0025, -0.95], [0.84, 0.004, -0.9], [0.93, 0.003, -0.8]]],
+	["Window across the park", "The same lines as the lamps in this room.", 0.9, 0.7, [[0.31, 0.002, 1.2], [0.58, 0.002, 1.6], [0.665, 0.002, 1.4], [0.45, 0.02, -0.6]]],
+	["This room", "A single line.", 0.0, 0.5, [[0.59, 0.003, 3.0]]],
 ]
 
 var source := 0

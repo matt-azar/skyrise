@@ -1,6 +1,6 @@
 extends Prop
-## The repair bench: a rack of spare tubes, and a tester that says how each one
-## is feeling.
+## The repair bench: a rack of spare tubes, and a tester that says how
+## good each one is.
 
 const PLACES := 5
 const RACK := Vector3(-0.62, 0.95, -0.14)
@@ -76,7 +76,7 @@ func _on_test(player: Player) -> void:
 	if _testing:
 		return
 	if held == null:
-		Captions.say(self, "Hold a tube and bring it here. It prefers to be asked nicely.")
+		Captions.say(self, "Bring a tube here to test it.")
 		return
 	_testing = true
 	var health := held.health()
@@ -90,10 +90,10 @@ func _on_test(player: Player) -> void:
 	var swing := create_tween()
 	swing.tween_property(_needle, "rotation:z", goal, 1.6).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	swing.tween_callback(func() -> void: Captions.say(self, {
-		"good": "Good. Better than good. Somebody has been keeping it warm.",
-		"weak": "Weak. It would try, and then it would stop trying.",
-		"odd": "Off the scale. The label says it was made next year.",
-		"dead": "Nothing at all.",
+		"good": "The tube is good.",
+		"weak": "The tube is weak. It will not last long.",
+		"odd": "The needle is off the scale. There is gas in the tube.",
+		"dead": "The tube is dead.",
 	}[health]))
 	swing.tween_interval(1.4)
 	swing.tween_property(_needle, "rotation:z", 0.9, 0.5)
@@ -121,6 +121,6 @@ func _paint_scale(canvas: Control) -> void:
 	for part: Array in [[0.9, 0.45, "a83224"], [0.45, -0.15, "d09a3a"], [-0.15, -0.9, "3f7a4a"]]:
 		canvas.draw_arc(hub, 160, -PI / 2.0 - part[0], -PI / 2.0 - part[1], 20, Color(String(part[2])), 26)
 	BackRoomArt.write(canvas, "BAD", hub + Vector2(-118, -70), 26, Color("3a2a20"), "bold")
-	BackRoomArt.write(canvas, "?", hub + Vector2(-18, -112), 30, Color("3a2a20"), "bold")
+	BackRoomArt.write(canvas, "WEAK", hub + Vector2(-18, -112), 24, Color("3a2a20"), "bold")
 	BackRoomArt.write(canvas, "GOOD", hub + Vector2(98, -88), 26, Color("3a2a20"), "bold")
 	BackRoomArt.write(canvas, "TUBE TESTER", hub + Vector2(0, -28), 24, Color("8a3a20"), "round")

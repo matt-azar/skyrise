@@ -1,9 +1,6 @@
 extends Prop
 ## The warden's bed. Lie down, and close your eyes if you like.
 
-const DREAMS: Array[String] = ["You dream of a round room. Every chair in it is turned to you, kindly.", "You dream that somebody is counting. They get to you, and they smile, and they start again.",
-	"You dream of nothing, and somebody writes it down."]
-
 var naps := 0
 
 var _station: PropStation
@@ -37,7 +34,7 @@ func _sleep() -> void:
 	closing.tween_property(lids, "color:a", 1.0, 1.6)
 	closing.tween_interval(0.6)
 	closing.tween_callback(func() -> void:
-		Captions.say(self, DREAMS[naps % DREAMS.size()], 5.0)
+		Captions.say(self, "You sleep for a few minutes.")
 		naps += 1)
 
 

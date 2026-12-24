@@ -28,7 +28,7 @@ func _take(player: Player) -> void:
 			sound("reststop_tongs", Vector3(0, 0.25, 0), -10.0)
 			Hands.of(player).take(RestStopThings.make("dog"))
 			return
-	Captions.say(self, "None left. Somebody will see to it.")
+	Captions.say(self, "There are none left.")
 
 
 func _process(delta: float) -> void:

@@ -1,9 +1,6 @@
 extends Prop
-## The desk bell. It works. Nobody comes.
+## The desk bell. It rings.
 
-const REPLIES: Array[String] = ["", "", "Somewhere below, a locker shuts.", "", "\"With you in a moment,\" says a card taped underneath.", ""]
-
-var _rings := 0
 var _top: Node3D
 
 
@@ -19,8 +16,3 @@ func ring() -> void:
 	var tween := create_tween()
 	tween.tween_property(_top, "position:y", 0.026, 0.04)
 	tween.tween_property(_top, "position:y", 0.03, 0.1)
-	var reply := REPLIES[_rings % REPLIES.size()]
-	_rings += 1
-	if not reply.is_empty():
-		await get_tree().create_timer(1.4, false).timeout
-		Captions.say(self, reply)

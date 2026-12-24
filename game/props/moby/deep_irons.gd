@@ -30,7 +30,7 @@ func _use(player: Player) -> void:
 		hands.take(_iron())
 		sound("moby_deep_draw", TAKE[0])
 	else:
-		Captions.say(self, "The rest are no use to anyone.", 3.0)
+		Captions.say(self, "The others are bent.", 3.0)
 	_show()
 
 

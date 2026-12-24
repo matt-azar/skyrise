@@ -3,11 +3,11 @@ extends Prop
 ## A brass horn through the ship's side, with a dial. An ear to it hears whales.
 
 const HEARD: Array[Array] = [
-	["loop_moby_library_hull", "The ship's own side, and the sea along it"],
-	["loop_moby_library_sperm", "Sperm whales. The clicks are for looking. The rhythms are for talking"],
-	["loop_moby_library_humpback", "A humpback, singing. He has no lips either"],
-	["loop_moby_library_right", "Right whales, calling each other in"],
-	["loop_moby_library_far", "Something, a long way down"],
+	["loop_moby_library_hull", "Water along the ship's side"],
+	["loop_moby_library_sperm", "Sperm whales, clicking"],
+	["loop_moby_library_humpback", "A humpback, singing"],
+	["loop_moby_library_right", "Right whales, calling"],
+	["loop_moby_library_far", "A low call, not identified"],
 ]
 const MOUTH := Vector3(0, 1.5, 0.38)
 const DIAL := Vector3(0.43, 1.23, 0.03)

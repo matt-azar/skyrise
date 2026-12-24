@@ -79,7 +79,7 @@ func _use(which: int) -> void:
 			states[which] = LIT
 			sound("moby_craft_match", _lamps[which].position, -10.0)
 			if not states.has(EMPTY) and not states.has(FULL):
-				Captions.say(self, "All burning. In the merchant service they would dress in the dark.", 3.5)
+				Captions.say(self, "All the lamps are burning.", 3.5)
 		LIT:
 			states[which] = FULL
 			sound("moby_craft_blow", _lamps[which].position, -10.0)

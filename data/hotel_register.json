@@ -39,13 +39,6 @@
      "pen": 1
     },
     {
-     "day": "Oct 31",
-     "name": "Ivy",
-     "from": "Downstairs",
-     "room": "2405",
-     "pen": 4
-    },
-    {
      "day": "Nov 1",
      "name": "F. Dunmore",
      "from": "Philadelphia",
@@ -60,7 +53,7 @@
     {
      "day": "Jan 4",
      "name": "Capt. R. Sorrel",
-     "from": "At sea",
+     "from": "Norfolk",
      "room": "2502",
      "pen": 3
     },
@@ -91,13 +84,6 @@
      "from": "Vienna",
      "room": "2505",
      "pen": 0
-    },
-    {
-     "day": "Oct 31",
-     "name": "Ivy",
-     "from": "Downstairs",
-     "room": "2405",
-     "pen": 4
     }
    ]
   },
@@ -121,7 +107,7 @@
     {
      "day": "June 14",
      "name": "Mr. Strand",
-     "from": "Albany, looking for his wife",
+     "from": "Albany",
      "room": "2505",
      "pen": 3
     },
@@ -133,16 +119,9 @@
      "pen": 1
     },
     {
-     "day": "Oct 31",
-     "name": "Ivy",
-     "from": "Downstairs",
-     "room": "2405",
-     "pen": 4
-    },
-    {
      "day": "Dec 24",
      "name": "N. Klaus",
-     "from": "North",
+     "from": "Duluth",
      "room": "2513",
      "pen": 3
     }
@@ -173,23 +152,16 @@
      "pen": 2
     },
     {
-     "day": "Oct 31",
-     "name": "Ivy",
-     "from": "Downstairs",
-     "room": "2405",
-     "pen": 4
-    },
-    {
      "day": "Nov 11",
-     "name": "Two gentlemen",
-     "from": "Would not say",
+     "name": "W. Harte & J. Coyle",
+     "from": "Washington",
      "room": "2404",
      "pen": 0
     },
     {
      "day": "Nov 12",
-     "name": "Three gentlemen",
-     "from": "Would not say",
+     "name": "L. Marsh",
+     "from": "Washington",
      "room": "2404",
      "pen": 0
     }
@@ -200,8 +172,8 @@
    "rows": [
     {
      "day": "July 13",
-     "name": "Everybody from the train",
-     "from": "The dark",
+     "name": "Party of 14, from the train",
+     "from": "Subway",
      "room": "2401 to 2407",
      "pen": 1
     },
@@ -220,13 +192,6 @@
      "pen": 2
     },
     {
-     "day": "Oct 31",
-     "name": "Ivy",
-     "from": "Downstairs, level 12",
-     "room": "2405",
-     "pen": 4
-    },
-    {
      "day": "Dec 8",
      "name": "T. Oriel, clocks",
      "from": "Providence",
@@ -240,22 +205,22 @@
    "rows": [
     {
      "day": "Feb 11",
-     "name": "The surveyors",
-     "from": "The city",
+     "name": "City surveyors, 2",
+     "from": "City Hall",
      "room": "2503",
      "pen": 1
     },
     {
      "day": "Feb 12",
-     "name": "The surveyors",
-     "from": "The city",
+     "name": "City surveyors, 2",
+     "from": "City Hall",
      "room": "2503",
      "pen": 1
     },
     {
      "day": "Feb 13",
-     "name": "The surveyors",
-     "from": "2503",
+     "name": "City surveyors, 2",
+     "from": "City Hall",
      "room": "2503",
      "pen": 1
     },
@@ -267,16 +232,9 @@
      "pen": 3
     },
     {
-     "day": "Oct 31",
-     "name": "Ivy",
-     "from": "Level 12",
-     "room": "2405",
-     "pen": 4
-    },
-    {
      "day": "Nov 2",
-     "name": "Night clerk",
-     "from": "The desk",
+     "name": "P. Lindqvist",
+     "from": "Night clerk",
      "room": "House",
      "pen": 0
     }
@@ -288,14 +246,14 @@
     {
      "day": "Monday",
      "name": "Mr. A. Pell",
-     "from": "Door to door",
+     "from": "Newark",
      "room": "2402",
      "pen": 1
     },
     {
      "day": "Monday",
      "name": "Olive Vance",
-     "from": "Here and there",
+     "from": "Chicago",
      "room": "2403",
      "pen": 2
     },
@@ -308,24 +266,24 @@
     },
     {
      "day": "Tuesday",
-     "name": "worraH .srM & .rM",
-     "from": "dnaltroP",
-     "room": "4052",
+     "name": "Mr. & Mrs. Harrow",
+     "from": "Portland",
+     "room": "2504",
      "pen": 0
+    },
+    {
+     "day": "Wednesday",
+     "name": "Ivy",
+     "from": "Level 12",
+     "room": "2405",
+     "pen": 2
     },
     {
      "day": "Friday",
      "name": "The Great Lomax",
-     "from": "Thin air",
+     "from": "On tour",
      "room": "2501",
      "pen": 3
-    },
-    {
-     "day": "Saturday",
-     "name": "Ivy",
-     "from": "You know where",
-     "room": "2405",
-     "pen": 4
     }
    ]
   },

@@ -12,8 +12,8 @@ const MISSING: Dictionary[String, Vector3] = {
 	"white_candle": Vector3(1.43, TOP + 0.3, 0), "black_rose": Vector3(0.62, TOP + 0.06, 0), "tureen": Vector3(0, TOP + 0.014, 0),
 }
 const CANDLES: Array[Vector3] = [Vector3(-1.43, TOP + 0.3, 0), Vector3(-1.3, TOP + 0.355, 0), Vector3(-1.17, TOP + 0.3, 0), Vector3(1.17, TOP + 0.3, 0), Vector3(1.3, TOP + 0.355, 0), Vector3(1.43, TOP + 0.3, 0)]
-const CARDS: Array[String] = ["Josiah", "Mrs. Merrow", "Dr. Ambrose", "Adelaide", "Pip", "Mlle. Odile", "", "Mr. Finch", "Uncle Obadiah", "Aunt Constance", "The Reverend", "Ivy,\nif she comes", "Mrs. Tansy"]
-const YOURS := 6 # The place whose card is blank until the soup is served.
+const CARDS: Array[String] = ["Josiah", "Mrs. Merrow", "Dr. Ambrose", "Adelaide", "Pip", "Mlle. Odile", "Guest", "Mr. Finch", "Uncle Obadiah", "Aunt Constance", "The Reverend", "Mr. Hale", "Mrs. Tansy"]
+const YOURS := 6 # The place laid for a guest.
 const HERS := 12
 const DOORWAY := Vector3(3.35, 0, 0)
 
@@ -24,11 +24,9 @@ var _handles: Dictionary[String, Interactable] = {}
 var _flames: Array[HauntedFlame] = []
 var _candles_lit := true
 var _soups: Array[MeshInstance3D] = []
-var _your_card: Array[Label3D] = []
 var _murmur: AudioStreamPlayer3D
 var _voice: Voice
 var _supper: Tween
-var _fruit := 0
 
 
 func _ready() -> void:
@@ -113,33 +111,28 @@ func _process(_delta: float) -> void:
 func _use(id: String, player: Player) -> void:
 	if id == "tureen" and HauntedSupper.is_laid(self, id):
 		if HauntedSupper.is_served(self):
-			Captions.say(self, "Scraped clean.")
+			Captions.say(self, "The tureen is empty.")
 		elif HauntedSupper.left(self) == 0:
 			serve()
 		else:
-			Captions.say(self, "Still hot. It waits for the rest: %d to go." % HauntedSupper.left(self))
+			Captions.say(self, "The soup is hot. The table still wants %d more." % HauntedSupper.left(self))
 		return
 	if not Hands.has(self, id):
 		var want := HauntedSupper.want(id)
 		var where := "in the " + String(want.where) if id != "tureen" else "on the range, in the kitchen"
-		Captions.say(self, "%s, for %s. Mrs. Tansy keeps it %s." % [want.title, want.at, where])
+		Captions.say(self, "%s, for %s. It is kept %s." % [want.title, want.at, where])
 		return
 	Hands.of(player).discard()
 	sound("hotel_silver" if id == "silver_spoon" else "hotel_china", MISSING[id], -10.0, 0.7 if id == "tureen" else 1.0)
 	HauntedSupper.lay(self, id)
 	var left := HauntedSupper.left(self)
-	var house := HauntedHouse.of(self)
-	if house != null:
-		house.gutter(global_position, 5.0, 1.0)
-	Captions.say(self, "That is everything. Lift the lid of the tureen." if left == 0 else "Somewhere, a slate is wiped. %d to go." % left)
+	Captions.say(self, "The table is ready. Lift the lid of the tureen to serve." if left == 0 else "%d still wanted. The slate has the list." % left)
 
 
 func _refresh() -> void:
 	for id: String in _spots:
 		_spots[id].visible = HauntedSupper.is_laid(self, id)
 	var served := HauntedSupper.is_served(self)
-	for label: Label3D in _your_card:
-		label.text = "You" if served else ""
 	if served and _supper == null: # They were eating when the game was saved.
 		for i: int in 13:
 			_soups[i].visible = i == YOURS and _soups[i].visible
@@ -177,14 +170,12 @@ func _add_place(i: int) -> void:
 		var label := words(CARDS[i], 0.019 if CARDS[i].contains("\n") else minf(0.024, 0.22 / maxi(CARDS[i].length(), 1)), Vector3(0, 0.026, side * 0.0145), Color("2a1a1c"), "script", card)
 		label.rotation = Vector3(-0.5, 0.0 if side > 0.0 else PI, 0)
 		label.visibility_range_end = 6.0
-		if i == YOURS:
-			_your_card.append(label)
 
 
 ## Tastes the soup at a place.
 func eat(i: int) -> void:
 	if not _soups[i].visible:
-		Captions.say(self, "Not a crumb left." if HauntedSupper.is_served(self) else "%s place. The plate is warm." % ("Your" if i == YOURS else CARDS[i].get_slice(",", 0) + "'s"))
+		Captions.say(self, "The plate is empty." if HauntedSupper.is_served(self) else "The place card says %s." % CARDS[i])
 		return
 	sound("slurp", place_at(i).origin, -8.0)
 	Captions.say(self, HauntedSupper.taste(self))
@@ -204,8 +195,7 @@ func _add_fruit() -> void:
 		HotelFood.ball(bowl, Vector3.ONE * 0.021, Vector3(0.1 + sin(i * 2.4) * 0.02, 0.03 - 0.007 * i + 0.01 * cos(i * 1.7), cos(i * 2.4) * 0.022), "#2e1430 r0.25", 8)
 	handle("Try the fruit", Vector3(0.32, 0.2, 0.3), at + Vector3(0, 0.05, 0), func(_by: Player) -> void:
 		sound("bite", at, -10.0)
-		Captions.say(self, ["Wax.", "Wax. Somebody has bitten the other side.", "Still wax. The tooth marks are very small.", "The grape was not wax."][_fruit % 4])
-		_fruit += 1)
+		Captions.say(self, "The fruit is wax."))
 
 
 # --- Supper
@@ -224,8 +214,6 @@ func serve() -> void:
 	var paint := Blocks.paint("#%s r0.15" % color.to_html(false))
 	_supper = create_tween()
 	_supper.tween_callback(func() -> void:
-		if house != null:
-			house.gutter(global_position, 9.0, 3.0)
 		HauntedSupper.tell(self, &"table_served"))
 	_supper.tween_interval(1.4)
 	for i: int in 13:
@@ -236,15 +224,12 @@ func serve() -> void:
 			create_tween().tween_property(_soups[i], ^"scale", Vector3.ONE, 0.7)
 			sound("hotel_pour", place_at(i).origin, -22.0, 1.4)
 			if i % 4 == 1:
-				_steam(place_at(i).origin + Vector3.UP * 0.04, 20.0)
-			if i == YOURS:
-				for label: Label3D in _your_card:
-					label.text = "You")
+				_steam(place_at(i).origin + Vector3.UP * 0.04, 20.0))
 		_supper.tween_interval(0.32)
 	_supper.tween_callback(func() -> void:
 		_murmur.volume_db = -30.0
 		_murmur.play()
-		create_tween().tween_property(_murmur, ^"volume_db", -7.0, 5.0)
+		create_tween().tween_property(_murmur, ^"volume_db", -16.0, 5.0)
 		ghost.position = DOORWAY
 		ghost.appear(3.0))
 	_supper.tween_interval(3.0)

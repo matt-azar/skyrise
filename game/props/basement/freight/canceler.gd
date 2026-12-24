@@ -62,7 +62,7 @@ func _throw() -> void:
 	sound("freight_lever", Vector3(0.12, 0.72, 0.34), -6.0)
 	running = not running
 	if running and not Basement.of(self).power():
-		Captions.say(self, "Nothing. The power is off.")
+		Captions.say(self, "The power is off.")
 	_check()
 
 

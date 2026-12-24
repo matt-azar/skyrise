@@ -93,7 +93,7 @@ func _next(player: Player) -> void:
 			_timer = SETTING_SECONDS
 			set_process(true)
 		Stage.SETTING:
-			Captions.say(self, "Still setting. The plaster is warm.")
+			Captions.say(self, "The plaster is still setting.")
 		Stage.SET:
 			stage = Stage.OPEN
 			sound("museum_lab_stone", Vector3(0, 0.95, 0.05), -14.0, 1.5)
@@ -127,7 +127,7 @@ func _show() -> void:
 func _paint(paint: Array) -> void:
 	var held := Hands.carried(self)
 	if held == null or held.id != &"cast_tooth":
-		Captions.say(self, "%s paint. It needs something to go on." % paint[0])
+		Captions.say(self, "%s paint. Take a cast first." % paint[0])
 		return
 	sound("museum_lab_stir", Vector3(0.4, 0.95, 0.16), -16.0, 1.5)
 	held.data["color"] = paint[1]
@@ -158,7 +158,7 @@ func _cast(color: String) -> Held:
 	held.data["color"] = color
 	held.verb = "Look closer"
 	held.on_use = func(_by: Player) -> void:
-		Captions.say(self, "Megalodon. The real one is safe in a drawer. The edge is still sharp enough to notice.")
+		Captions.say(self, "A plaster cast of a megalodon tooth.")
 	held.pose = Transform3D(Basis.from_euler(Vector3(deg_to_rad(65), 0.3, 0)), Vector3(0.17, -0.2, -0.45))
 	return held
 

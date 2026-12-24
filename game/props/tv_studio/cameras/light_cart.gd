@@ -24,7 +24,7 @@ func _ready() -> void:
 		cylinder(0.008, 0.05, Vector3(-0.22 + i * 0.03, -0.04, -0.06), "#d9cfb8 r0.3", _drawer).rotation.x = PI / 2.0
 	rounded(Vector3(0.10, 0.03, 0.07), 0.006, Vector3(0.18, -0.032, -0.05), "#c79a3a r0.5", _drawer)
 	words("FUSES", 0.02, Vector3(0.18, -0.0165, -0.05), Color("#14213d"), "bold", _drawer).rotation.x = -PI / 2.0
-	var note := words("Ivy, the one over\nthe desk is on\nits own circuit.\nDon't ask me whose.", 0.0125, Vector3(0.0, -0.0425, 0.08), Color("#14213d"), "hand", _drawer)
+	var note := words("The lamp over the\ndesk is on its own\ncircuit, no. 14.\nCheck it first.", 0.0125, Vector3(0.0, -0.0425, 0.08), Color("#14213d"), "hand", _drawer)
 	note.rotation = Vector3(-PI / 2.0, 0.1, 0)
 	box(Vector3(0.13, 0.001, 0.09), Vector3(0.0, -0.0445, 0.08), "#e2d8c2 r0.9", _drawer).rotation.y = 0.1
 	_pull = handle("", Vector3(0.60, 0.13, 0.08), Vector3(0, 0, 0.21), func(_player: Player) -> void:

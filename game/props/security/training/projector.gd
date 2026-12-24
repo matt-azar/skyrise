@@ -1,11 +1,10 @@
 extends Prop
-## The slide projector on its stand, with the course called Sitting and Looking.
+## The slide projector on its stand.
 
 const LENS := Vector3(0, 1.02, -0.24)
 
 var on := false
 var slide := 0
-var shown: Array = [] # How often each slide has been up.
 
 var _station: PropStation
 var _tray: Node3D
@@ -17,8 +16,6 @@ var _busy := false
 
 func _ready() -> void:
 	remember()
-	shown.resize(SecurityTrainingSlides.COUNT)
-	shown.fill(0)
 	_tray = pivot(Vector3(0.02, 1.105, 0.02))
 	lathe([Vector2(0.03, 0), Vector2(0.125, 0), Vector2(0.13, 0.006), Vector2(0.13, 0.012), Vector2(0.03, 0.012)], Vector3.ZERO, "#1a1c1b r0.4", _tray)
 	for i: int in 24:
@@ -70,8 +67,7 @@ func _show() -> void:
 	if not screen.taken.is_connected(_on_taken):
 		screen.taken.connect(_on_taken)
 	if on:
-		screen.show_page(self, SecurityTrainingSlides.paint.bind(slide, int(shown[slide])))
-		shown[slide] = int(shown[slide]) + 1
+		screen.show_page(self, SecurityTrainingSlides.paint.bind(slide))
 	else:
 		screen.leave(self)
 
@@ -94,13 +90,10 @@ func _on_pressed(event: InputEvent) -> void:
 
 
 func capture() -> Dictionary:
-	return {"on": on, "slide": slide, "shown": shown.duplicate()}
+	return {"on": on, "slide": slide}
 
 
 func restore(state: Dictionary) -> void:
 	on = bool(state.get("on", false))
 	slide = clampi(int(state.get("slide", 0)), 0, SecurityTrainingSlides.COUNT - 1)
-	var was: Array = state.get("shown", [])
-	for i: int in mini(was.size(), shown.size()):
-		shown[i] = int(was[i])
 	FloorManager.when_complete(_show)

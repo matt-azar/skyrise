@@ -93,7 +93,7 @@ func test_security_switch_fan_phone_and_racks() -> void:
 		await wait_until(func() -> bool: return voice.is_speaking(), 4.0, "number %d to answer" % number)
 		voice.quiet()
 	station.leave()
-	for id: String in ["time", "line_test", "ringback", "called_back", "the_watch", "supplies", "tier_five", "ivy", "nobody"]:
+	for id: String in ["time", "line_test", "ringback", "called_back", "the_watch", "supplies", "roof", "nobody"]:
 		check(not Voice.text_of("security_switch/" + id).is_empty(), "no line " + id)
 	var rack := _prop("SwitchRack1")
 	(rack.get_node(^"Relays") as Interactable).use(game.player)

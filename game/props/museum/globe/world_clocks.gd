@@ -23,7 +23,7 @@ func _ready() -> void:
 		_hands.append([hour, minute, second])
 		_set_clock(i, STOPPED)
 	handle("Look at the clocks", Vector3(SPACING * 6.0, 0.8, 0.1), Vector3(0, -0.05, 0.05), func(_player: Player) -> void:
-		Captions.say(self, "All of them are right but New York."))
+		Captions.say(self, "The New York clock has stopped."))
 
 
 func _process(_delta: float) -> void:

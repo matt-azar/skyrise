@@ -1,25 +1,18 @@
 extends Prop
-## A gray block that stands for something, with a paper tag tied to it by those who
-## made it and were not sure.
+## A gray block that stands for a piece of furniture, with a paper tag tied to it.
 
 const STRING := "#cfc8b6 r0.9"
 const PAPER := "#ece6d6 r0.9"
 const SIZE := Vector2(0.2, 0.15)
-const RING_NEAR := 3.2
-const RING_AGAIN := 90.0
 
 @export var tag := ""
-## Said when it is used. Empty if there is nothing to use.
+## Shown when it is used. Empty if there is nothing to use.
 @export var say := ""
 @export var prompt := ""
 @export var tag_at := Vector3(0, 1, 0.4)
 @export var tag_yaw := 0.0
-## "lie" is a bed and "ring" is a telephone.
+## "lie" is a bed.
 @export var acts := ""
-
-var rung := false
-
-var _since_ring := 0.0
 
 
 func _ready() -> void:
@@ -27,36 +20,17 @@ func _ready() -> void:
 		_tie_tag()
 	if acts == "lie":
 		var station := WhiteRoomCopy.lying(self, "Station", Vector3(0, 0.55, 0), 0.0, Vector2(2.0, 2.0), 0.7)
-		station.began.connect(func() -> void: Captions.say(self, say, 4.0))
+		if not say.is_empty():
+			station.began.connect(func() -> void: Captions.say(self, say, 4.0))
 	elif not say.is_empty():
 		var bounds := _bounds()
 		handle(prompt if not prompt.is_empty() else "Knock on it", bounds.size + Vector3.ONE * 0.02, bounds.get_center(), _answer)
-	set_process(acts == "ring")
 
 
 func _answer(_player: Player) -> void:
-	if acts == "ring":
-		sound("white_room_attempts_knock", _bounds().get_center(), -8.0, 1.5)
-		_since_ring = 0.0
-		rung = true
-	else:
-		sound("white_room_attempts_knock", _bounds().get_center(), -4.0, randf_range(0.85, 1.1))
+	sound("white_room_attempts_knock", _bounds().get_center(), -4.0, randf_range(0.85, 1.1))
 	Captions.say(self, say)
 	fact("white_room_block")
-
-
-## It rings once, for whoever comes near, and is then satisfied for a while.
-func _process(delta: float) -> void:
-	var player := get_tree().get_first_node_in_group(&"player") as Node3D
-	if player == null:
-		return
-	if rung:
-		_since_ring += delta
-		rung = _since_ring < RING_AGAIN or player.global_position.distance_to(global_position) < RING_NEAR * 2.0
-	elif player.global_position.distance_to(global_position) < RING_NEAR:
-		rung = true
-		_since_ring = 0.0
-		sound("white_room_attempts_ring", Vector3(0, 0.1, 0), -3.0)
 
 
 func _bounds() -> AABB:

@@ -1,7 +1,7 @@
 extends Prop
 ## The craft table's box of paper stars. Each one has a wish on the back.
 
-const WISHES: Array[String] = ["I wish it was six.", "I wish I was a pigeon.", "I wish for a dog or else a moon.", "I wish to be on TV. (I am?)", "I wish you were here. Oh, good."]
+const WISHES: Array[String] = ["I wish I was a pigeon.", "I wish for a dog or a rabbit.", "I wish to be on TV.", "I wish my tooth would come out.", "I wish it was summer."]
 
 var _given := 0
 

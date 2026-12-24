@@ -20,7 +20,7 @@ func _ready() -> void:
 	_handle = handle("Step into the slippers", Vector3(0.28, 0.14, 0.3), Vector3(0, 0.07, 0), func(_player: Player) -> void:
 		_wear(not _worn)
 		sound(S + "cloth", Vector3.ZERO, -10.0, 1.2)
-		Captions.say(self, "Warm already." if _worn else "You leave them as they were, toes out."))
+		Captions.say(self, "The slippers fit." if _worn else "You put the slippers back."))
 
 
 func more() -> Variant:

@@ -3,14 +3,14 @@ extends Prop
 ## wall, and each press drops the next slide.
 
 const SLIDES: Array[Array] = [
-	["1_pit", "1.  The hole. March 1968."],
-	["2_steel", "2.  Seventeen floors. Two weeks ahead of the drawings."],
-	["3_beam", "3.  Lunch on 58. Everybody had just stepped away."],
-	["4_glass", "4.  Glass to 41. August 1968."],
-	["5_top", "5.  Topping out, floor 84. November 1967."],
-	["6_lobby", "6.  Opening day. The doors had been open for an hour."],
-	["7_done", "7.  Finished. Taken from the park by a visitor."],
-	["8_room", "8.  This one is not labeled."],
+	["1_pit", "1.  Digging the foundation. March 1967."],
+	["2_steel", "2.  Steel at floor 17. September 1967."],
+	["3_beam", "3.  The crane at floor 58. May 1968."],
+	["4_glass", "4.  Glass to floor 41. August 1968."],
+	["5_top", "5.  Topping out, floor 84. May 1969."],
+	["6_lobby", "6.  The lobby on opening day. October 1971."],
+	["7_done", "7.  The finished tower, from the park."],
+	["8_room", "8.  Testing the projector in this room."],
 ]
 const LENS := Vector3(0, 1.08, -0.2)
 

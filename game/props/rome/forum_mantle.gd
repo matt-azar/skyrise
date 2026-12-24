@@ -13,7 +13,7 @@ const RENTS: Array[Vector4] = [
 	Vector4(0.34, 0.86, 0.045, 0.9), Vector4(1.3, 0.72, 0.05, 0.4), Vector4(0.72, 1.12, 0.05, -0.3), Vector4(1.16, 1.06, 0.045, 0.2),
 	Vector4(0.7, 0.36, 0.035, -0.4), Vector4(0.42, 0.33, 0.03, 0.6), Vector4(1.42, 0.45, 0.032, -0.2), Vector4(0.22, 0.6, 0.03, 0.1), Vector4(0.98, 0.52, 0.035, 1.1), Vector4(1.02, 1.28, 0.03, 0.5), Vector4(0.5, 1.2, 0.03, -0.8),
 ]
-const UNNAMED: Array[String] = ["Nobody has put a name to this one.", "This one had second thoughts.", "Somebody shut his eyes.", "A small knife, and a large opinion."]
+const UNNAMED: Array[String] = ["Antony does not say who made this one.", "This one is shallow.", "This one is crooked.", "This one was made with a small knife."]
 
 var seen: Array[int] = []
 
@@ -57,7 +57,7 @@ func look_at_rent(i: int) -> void:
 	if i < NAMED.size():
 		_voice.speak("rome_forum/" + NAMED[i])
 	elif seen.size() == 7:
-		Captions.say(self, "Three have names. The rest are only honourable.")
+		Captions.say(self, "Three have names. Antony does not name the rest.")
 	else:
 		Captions.say(self, UNNAMED[i - 3])
 

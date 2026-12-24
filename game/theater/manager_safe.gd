@@ -329,7 +329,7 @@ static func master_key() -> Held:
 	item.mass = 0.1
 	item.verb = "Read the tag"
 	item.on_use = func(player: Player) -> void:
-		Captions.say(player, "Every door in the house. The tag says: not the one behind the screen.")
+		Captions.say(player, "The tag says: master key. Doors, cases and ceiling switch.")
 	var model := key_model()
 	model.rotation.y = PI / 2.0
 	item.add_child(model)

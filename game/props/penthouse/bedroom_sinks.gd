@@ -46,7 +46,7 @@ func _turn(number: int) -> void:
 	if _on[number] and held != null and held.data.has("water"):
 		held.data["water"] = 1.0
 		held.data["filled"] = true
-		Captions.say(self, "Filled to the top.")
+		Captions.say(self, "The glass is full.")
 	_show()
 
 
@@ -83,7 +83,7 @@ func _use_dish(player: Player) -> void:
 		sound(S + "glass", _soap.position, -14.0)
 		return
 	if not _soap.visible: # It was put down somewhere else.
-		Captions.say(self, "An empty dish, still wet.")
+		Captions.say(self, "The dish is empty and wet.")
 		return
 	_soap.hide()
 	_dish.prompt = "Put back the soap"
@@ -93,9 +93,9 @@ func _use_dish(player: Player) -> void:
 	soap.pose = Transform3D(Basis(Vector3.RIGHT, 0.5), Vector3(0.15, -0.17, -0.38))
 	soap.on_use = func(by: Player) -> void:
 		if _on.has(true) and near(1.6):
-			Captions.say(by, "It lathers. Your hands were already clean.")
+			Captions.say(by, "You wash your hands.")
 			Sounds.play(by.camera, S + "cloth", Vector3(0, -0.2, -0.3), -10.0, 1.4)
 		else:
-			Captions.say(by, ["Cedar and lime.", "Somebody else's clean shirt.", "The V has hardly worn down at all."].pick_random())
+			Captions.say(by, "It smells of cedar and lime.")
 	hands.take(soap)
 	sound(S + "piece_up", _dish.position, -10.0)

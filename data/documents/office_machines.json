@@ -3,33 +3,33 @@
     "name": "seating plan", "style": "plain", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Seating, Level 30" }, { "line": true },
-      { "columns": [["Row 1", "Pell", "Amara", "Dunn"], ["Row 2", "Ortiz", "-", "Keane"], ["Row 3", "Voss", "Lind", "Hale"], ["Row 4", "-", "-", "Roth"], ["Row 5", "-", "-", "-"], ["Row 9", "Ivy", "Ivy", "Ivy"]] },
-      { "gap": 12 }, { "hand": "There are only eight rows." }
+      { "columns": [["Row 1", "Pell", "Amara", "Dunn"], ["Row 2", "Ortiz", "-", "Keane"], ["Row 3", "Voss", "Lind", "Hale"], ["Row 4", "Jessup", "-", "Roth"], ["Row 5", "-", "Delgado", "-"], ["Row 6", "Ellery", "-", "-"]] },
+      { "gap": 12 }, { "hand": "Rows 7 and 8 are for the new hires." }
     ]]
   },
   "resignation": {
     "name": "unsent letter", "style": "typed", "size": [0.21, 0.28],
     "pages": [[
       { "text": "Dear Ms. Halvorsen," },
-      { "text": "Please accept my resignation. My last day will be Friday." },
-      { "text": "Please accept my resignation. My last day was Friday." },
-      { "text": "I have resigned four times now. Each Monday my coffee is on the desk and it is still hot." },
-      { "gap": 12 }, { "text": "Yours sincerely," }, { "hand": "R. Pell" }
+      { "text": "Please accept my resignation from Accounts. My last day will be Friday, March 27." },
+      { "text": "The December ledgers are finished. K. Dunn has the keys to the filing cabinets and knows where the client folders are." },
+      { "text": "Thank you for eleven years." },
+      { "gap": 12 }, { "text": "Yours sincerely," }, { "hand": "G. Pell" }
     ]]
   },
   "birthday_card": {
     "name": "birthday card", "style": "letter", "size": [0.18, 0.15],
     "pages": [[
       { "title": "Happy birthday from all of us!", "points": 46 },
-      { "hand": "Best wishes, Accounts" }, { "hand": "Have a great day! - Dunn" }, { "hand": "Many happy returns. And returns." }
+      { "hand": "Best wishes, Accounts" }, { "hand": "Have a great day! - Dunn" }, { "hand": "Many happy returns. - G. Pell" }
     ]]
   },
   "review": {
     "name": "performance review", "style": "plain", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Annual Review" }, { "line": true },
-      { "columns": [["Punctual", "Always here"], ["Teamwork", "Not applicable"], ["Attitude", "Quiet"], ["Attendance", "412 days"]] },
-      { "gap": 10 }, { "text": "Goals for next year: go home." },
+      { "columns": [["Employee", "K. Dunn"], ["Punctuality", "Good"], ["Teamwork", "Very good"], ["Days absent", "3"]] },
+      { "gap": 10 }, { "text": "Goals for next year: finish the bookkeeping course." },
       { "gap": 10 }, { "stamp": "EXCEEDS" }
     ]]
   },
@@ -38,36 +38,36 @@
     "pages": [[
       { "title": "Memo" }, { "line": true },
       { "text": "To: All staff, Halvorsen Tate" }, { "text": "Re: Elevator" },
-      { "text": "The elevator does not stop between 30 and 31. If it does, please stay in the car. Do not hold the door for anyone." },
-      { "text": "Building management has been told and says this is normal for Skyrise." },
-      { "small": "Please initial and pass on." }, { "hand": "RP   AL   KD   I" }
+      { "text": "The elevator has stopped between 30 and 31 twice this month. If it happens to you, stay in the car and press the alarm button." },
+      { "text": "Building management has inspected it and found no fault." },
+      { "small": "Please initial and pass on." }, { "hand": "GP   AL   KD" }
     ]]
   },
   "password_note": {
     "name": "sticky note", "style": "note", "size": [0.1, 0.1],
-    "pages": [[ { "text": "New password: the old one" }, { "text": "Old password: ask Ivy" } ]]
+    "pages": [[ { "text": "Password changes on the 1st." }, { "text": "Records can reset it, ext. 200." } ]]
   },
   "expenses": {
     "name": "expense report", "style": "typed", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Expenses" }, { "line": true },
-      { "columns": [["Taxi to office", "14.00"], ["Taxi to office", "14.00"], ["Taxi to office", "14.00"], ["Lunch, for two", "31.50"], ["Flashlight", "9.95"], ["Batteries", "38.00"]] },
-      { "gap": 14 }, { "hand": "No taxis home?" }, { "stamp": "APPROVED" }
+      { "columns": [["Taxi to client", "14.00"], ["Taxi to office", "14.00"], ["Photocopies", "6.20"], ["Lunch, for two", "31.50"], ["Flashlight", "9.95"], ["Batteries", "4.80"]] },
+      { "gap": 14 }, { "hand": "Receipts attached" }, { "stamp": "APPROVED" }
     ]]
   },
   "lunch_poll": {
     "name": "lunch poll", "style": "note", "size": [0.13, 0.17],
     "pages": [[
       { "title": "Friday lunch?" },
-      { "text": "Noodles - 6" }, { "text": "Pizza - 5" }, { "text": "The other place - 1" }, { "text": "Who put the other place?" }
+      { "text": "Noodles - 6" }, { "text": "Pizza - 5" }, { "text": "Sandwiches - 1" }, { "text": "Give Dunn your order by 11." }
     ]]
   },
   "file_lease": {
     "name": "lease summary", "style": "plain", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Lease Summary" }, { "line": true },
-      { "columns": [["Tenant", "Halvorsen Tate"], ["Premises", "Skyrise, Level 30"], ["Area", "1,200 sq m"], ["Measured", "1,214 sq m"], ["Term", "Until vacated"]] },
-      { "gap": 10 }, { "text": "The tenant shall not enquire about the difference in area." }
+      { "columns": [["Tenant", "Halvorsen Tate"], ["Premises", "Skyrise, Level 30"], ["Area in lease", "1,200 sq m"], ["Area as measured", "1,214 sq m"], ["Term", "10 years"]] },
+      { "gap": 10 }, { "text": "Rent is charged on the area in the lease." }
     ]]
   },
   "file_keys": {
@@ -75,26 +75,26 @@
     "pages": [[
       { "title": "Key Register" }, { "line": true },
       { "columns": [["Office A", "in"], ["Office B", "in"], ["Office C", "in"], ["Office D", "in"], ["Records", "in"], ["30½", "out, corner office"]] },
-      { "gap": 10 }, { "hand": "Returned every night. Gone every morning." }
+      { "gap": 10 }, { "hand": "Please sign for keys at the front desk." }
     ]]
   },
   "file_complaints": {
     "name": "complaints file", "style": "typed", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Complaints" }, { "line": true },
-      { "text": "Mar 3. Typing after hours. Nobody at the desk." },
-      { "text": "Mar 4. Typing stopped. Complaint about the quiet." },
-      { "text": "Mar 9. Chair in cubicle 14 is always warm." },
-      { "text": "Mar 10. Chair moved to cubicle 15. Now 15 is warm." },
-      { "small": "Action: buy a cushion." }
+      { "text": "Mar 3. Typing heard after hours near row 5. The cleaner had not started." },
+      { "text": "Mar 4. Radiator by the window too hot." },
+      { "text": "Mar 9. Chair in cubicle 14 squeaks." },
+      { "text": "Mar 10. Chair replaced with one from cubicle 15." },
+      { "small": "Radiator reported to Building Services." }
     ]]
   },
   "file_drill": {
     "name": "fire drill report", "style": "plain", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Fire Drill" }, { "line": true },
-      { "columns": [["Left the floor", "31"], ["Counted outside", "32"], ["Returned", "31"], ["Time taken", "6 min"]] },
-      { "gap": 10 }, { "text": "The extra person was polite and helped with the doors." },
+      { "columns": [["Signed in", "31"], ["Counted outside", "32"], ["Returned", "31"], ["Time taken", "6 min"]] },
+      { "gap": 10 }, { "text": "The count outside probably included a visitor from another floor." },
       { "gap": 6 }, { "stamp": "PASSED" }
     ]]
   },
@@ -102,59 +102,58 @@
     "name": "letter to Level 31", "style": "letter", "size": [0.21, 0.28],
     "pages": [[
       { "text": "To our neighbors on Level 31," },
-      { "text": "Please could you walk more quietly between two and three in the morning?" },
+      { "text": "Our cleaner hears footsteps above between two and three in the morning. Could your staff walk more quietly?" },
       { "text": "With kind regards, Halvorsen Tate" },
-      { "gap": 20 }, { "stamp": "RETURN TO SENDER", "points": 48 },
-      { "small": "Vacant since the building opened." }
+      { "gap": 20 }, { "stamp": "RETURN TO SENDER", "points": 48 }
     ]]
   },
   "file_retention": {
     "name": "records policy", "style": "plain", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Records Policy" }, { "line": true },
-      { "text": "Keep invoices for 7 years." }, { "text": "Keep contracts for 10 years." }, { "text": "Keep photographs face down." },
-      { "text": "Do not keep a list of what was not kept." },
+      { "text": "Keep invoices for 7 years." }, { "text": "Keep contracts for 10 years." }, { "text": "Keep photographs in the flat drawer." },
+      { "text": "Write the date on every box that is destroyed." },
       { "small": "Halvorsen Tate Records, ext. 200" }
     ]]
   },
   "file_tate": {
     "name": "newspaper cutting", "style": "newspaper", "size": [0.15, 0.2],
     "pages": [[
-      { "title": "Partner Steps Out" }, { "line": true },
-      { "text": "Roland Tate, co-founder of Halvorsen Tate, left a meeting on Tuesday to take a call and has not returned. Colleagues are not worried." },
-      { "text": "\"He is on the floor somewhere,\" said Ms. Halvorsen. \"We hear him on the phone.\"" }
+      { "title": "Partner Steps Down" }, { "line": true },
+      { "text": "Roland Tate, co-founder of Halvorsen Tate, has left the firm. He gave no reason, and could not be reached on Tuesday." },
+      { "text": "Ms. Halvorsen said the firm would keep his name, and his office on Level 30." }
     ]]
   },
   "file_inventory": {
     "name": "furniture inventory", "style": "typed", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Inventory" }, { "line": true },
-      { "columns": [["Cubicles", "24"], ["Chairs", "41"], ["Desk lamps", "4"], ["Wall clocks", "1"], ["Doors", "7"], ["Doors, painted", "1"]] },
-      { "gap": 10 }, { "hand": "What does 'painted' mean? Painted what?" }
+      { "columns": [["Cubicles", "24"], ["Chairs", "41"], ["Desk lamps", "4"], ["Wall clocks", "1"], ["Filing cabinets", "12"], ["Doors", "8"]] },
+      { "gap": 10 }, { "hand": "I count 7 doors. - K. Dunn" }
     ]]
   },
   "file_payroll": {
     "name": "payroll page", "style": "typed", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Payroll, December" }, { "line": true },
-      { "columns": [["Pell, R.", "paid"], ["Lind, A.", "paid"], ["Dunn, K.", "paid"], ["You", "pending"]] },
-      { "gap": 14 }, { "small": "Collect in person from Level 30." }
+      { "columns": [["Pell, G.", "paid"], ["Lind, A.", "paid"], ["Dunn, K.", "paid"], ["Roth, S.", "pending"]] },
+      { "gap": 14 }, { "small": "Checks may be collected from Accounts." }
     ]]
   },
   "file_transfer": {
     "name": "transfer form", "style": "plain", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Staff Transfer" }, { "line": true },
-      { "columns": [["Name", "A. Lind"], ["From", "Level 30"], ["To", "Level 30"], ["Reason", "Requested"], ["Forwarding address", "Same"]] },
-      { "gap": 10 }, { "text": "The employee will not notice the change." }
+      { "columns": [["Name", "A. Lind"], ["From", "Accounts"], ["To", "Records"], ["Reason", "Requested"], ["Starts", "February 2"]] },
+      { "gap": 10 }, { "text": "Pay and hours stay the same." }
     ]]
   },
   "client_letter": {
     "name": "client letter", "style": "letter", "size": [0.21, 0.28],
     "pages": [[
       { "text": "Dear Halvorsen Tate," },
-      { "text": "Thank you for the prompt reply. It reached us the day before we wrote." },
-      { "text": "We agree to everything in it, and look forward to asking." },
+      { "text": "Thank you for your letter of the 9th. We agree to the fee." },
+      { "text": "Please send the contract to our Newark office, as this one will be closed for painting." },
       { "gap": 16 }, { "hand": "B. Osgood" }, { "small": "Osgood Umbrella Company" }
     ]]
   },
@@ -162,97 +161,96 @@
     "name": "staff list", "style": "plain", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Halvorsen Tate" }, { "line": true },
-      { "columns": [["Partner", "M. Halvorsen"], ["Partner", "R. Tate (on a call)"], ["Accounts", "R. Pell"], ["Records", "A. Lind"], ["Reception", "Rotates"], ["Everything else", "Ivy"]] }
+      { "columns": [["Partner", "M. Halvorsen"], ["Partner", "R. Tate"], ["Accounts", "R. Carmody"], ["Records", "A. Pryce"], ["Planning", "V. Stroud"], ["Reception", "C. Barnes"]] }
     ]]
   },
   "itinerary": {
     "name": "travel itinerary", "style": "typed", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Itinerary" }, { "line": true },
-      { "columns": [["8:00", "Depart Level 30"], ["8:01", "Lobby"], ["8:02", "Arrive Level 30"], ["8:03", "Depart Level 30"], ["8:04", "Lobby"], ["8:05", "Arrive Level 30"]] },
-      { "gap": 12 }, { "small": "Continues overleaf. The other side is the same." }
+      { "columns": [["8:00", "Taxi from Skyrise"], ["9:15", "Train to Newark"], ["10:00", "Osgood, contract"], ["12:30", "Lunch, Mr. Osgood"], ["2:10", "Train to New York"], ["3:30", "Arrive Level 30"]] },
+      { "gap": 12 }, { "small": "Tickets are in the envelope." }
     ]]
   },
   "founder_letter": {
     "name": "handwritten letter", "style": "letter", "size": [0.21, 0.28],
     "pages": [[
       { "hand": "Roland," },
-      { "hand": "The key is in the other drawer. I have stopped looking for the door. It is easier to find when you have a tray of coffee and both hands full." },
-      { "hand": "Come back for the meeting." }, { "hand": "M." }
+      { "hand": "The key to 30½ is in the other drawer. I have left your desk as it was. The auditors come on the 14th and I need your signature before then." },
+      { "hand": "Please telephone." }, { "hand": "M." }
     ]]
   },
   "annual_report": {
     "name": "annual report", "style": "letter", "size": [0.21, 0.28],
     "pages": [
       [{ "gap": 170 }, { "title": "Halvorsen Tate", "center": true }, { "line": true }, { "text": "Annual Report", "center": true }, { "gap": 260 }, { "small": "Level 30, Skyrise, New York", "center": true }],
-      [{ "title": "To our partners" }, { "text": "It was a steady year. We began it with forty-eight people and a full kitchen, and we end it with a full kitchen." }, { "text": "Revenue did not change. Nor did anything else we looked at twice." }],
-      [{ "title": "Figures" }, { "columns": [["Income", "Steady"], ["Costs", "Coffee"], ["Lights left on", "All"], ["Lights turned off", "None"]] }, { "gap": 16 }, { "text": "The auditors found no errors. They have not been found either." }]
+      [{ "title": "To our partners" }, { "text": "Revenue rose by 3 percent. We signed four new clients, the largest of them the Osgood Umbrella Company." }, { "text": "The firm employed 31 people at the end of the year, against 48 at the start." }],
+      [{ "title": "Figures" }, { "columns": [["Income", "$2,140,000"], ["Salaries", "$1,205,000"], ["Rent", "$388,000"], ["Other costs", "$211,000"]] }, { "gap": 16 }, { "text": "These accounts have been examined by Keane & Roth, who found them correct." }]
     ]
   },
   "turned_photo": {
     "name": "photograph's back", "style": "letter", "size": [0.18, 0.13],
     "pages": [[
-      { "hand": "Office party, the year we moved in." }, { "hand": "Left to right: Marta, Roland, Pell, and who is that?" }, { "small": "The front has been cut away." }
+      { "hand": "Office party, the year we moved in." }, { "hand": "Left to right: Margaret, Roland, Pell." }, { "small": "Four prints, 5 x 7" }
     ]]
   },
   "phone_list": {
     "name": "extension list", "style": "plain", "size": [0.12, 0.15],
     "pages": [[
       { "title": "Extensions" }, { "line": true },
-      { "columns": [["0", "Operator"], ["100", "Front desk"], ["103", "Food court"], ["200", "Records"], ["300", "Time"], ["411", "Directory"], ["700", "Voicemail"], ["101", "Ms. Halvorsen"], ["111-113", "Offices"], ["121-133", "Cubicles"]] },
-      { "hand": "489 - don't" }
+      { "columns": [["0", "Operator"], ["100", "Front desk"], ["103", "Food court"], ["200", "Records"], ["300", "Time"], ["411", "Directory"], ["489", "Ivy"], ["700", "Voicemail"], ["101", "Ms. Halvorsen"], ["111-113", "Offices"], ["121-133", "Cubicles"]] }
     ]]
   },
   "odd_plan": {
     "name": "floor plan", "style": "blueprint", "size": [0.21, 0.28],
     "pages": [[
-      { "title": "Level 30½" }, { "line": true },
-      { "columns": [["Ceiling", "1.1 m"], ["Rooms", "1"], ["Windows", "0"], ["Lamp", "On"], ["Coat hooks", "1"], ["Coats", "1"]] },
-      { "gap": 16 }, { "text": "Access: from below, when nobody is looking up." }, { "small": "Drawing 7 of 6" }
+      { "title": "Level 30, Store Room 30½" }, { "line": true },
+      { "columns": [["Ceiling", "1.9 m"], ["Shelves", "4"], ["Windows", "0"], ["Lamps", "1"], ["Coat hooks", "1"], ["Lock", "Key"]] },
+      { "gap": 16 }, { "text": "Access from the corner office." }, { "small": "Drawing 7 of 7" }
     ]]
   },
   "odd_hand": {
     "name": "printed page", "style": "typed", "size": [0.21, 0.28],
     "pages": [[
       { "text": "Test page" }, { "line": true },
-      { "text": "If you can read this, the copier is working." }, { "text": "If you can read this, you are standing at the copier." },
-      { "text": "If you can read this, please do not turn around quickly. It startles them." }
+      { "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ" }, { "text": "abcdefghijklmnopqrstuvwxyz" }, { "text": "0123456789" },
+      { "text": "If any line above is faint, replace the toner." }
     ]]
   },
   "odd_minutes": {
     "name": "printed minutes", "style": "typed", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Minutes" }, { "line": true },
-      { "text": "Present: one." }, { "text": "Apologies: everyone." },
-      { "text": "1. The visitor pressed the amber button." }, { "text": "2. The visitor read the minutes." }, { "text": "3. The visitor looked up." },
-      { "small": "Next meeting: this one." }
+      { "text": "Present: Halvorsen, Pell, Lind, Dunn." }, { "text": "Apologies: Tate." },
+      { "text": "1. The Osgood contract was approved." }, { "text": "2. Dunn will order new chairs." },
+      { "small": "Next meeting: Tuesday at 10." }
     ]]
   },
   "odd_you": {
     "name": "printed list", "style": "plain", "size": [0.21, 0.28],
     "pages": [[
-      { "title": "Queue" }, { "line": true },
-      { "columns": [["1", "Ceiling", "done"], ["2", "Plan", "done"], ["3", "Test page", "done"], ["4", "Minutes", "done"], ["5", "This", "printing"], ["6", "Ceiling", "waiting"]] },
-      { "gap": 14 }, { "small": "Sent from: Level 30, no workstation" }
+      { "title": "Print Report" }, { "line": true },
+      { "columns": [["1", "Plan, 1 page", "done"], ["2", "Test page", "done"], ["3", "Minutes, 1 page", "done"], ["4", "This report", "printing"]] },
+      { "gap": 14 }, { "small": "Copier 1, Level 30" }
     ]]
   },
   "locker_note": {
     "name": "locker note", "style": "note", "size": [0.13, 0.13],
-    "pages": [[ { "text": "Whoever borrows my flashlight: keep it. I don't do the lower levels any more." } ]]
+    "pages": [[ { "text": "I borrowed your flashlight for the lower levels. It needs batteries. - Marsh" } ]]
   },
   "night_log": {
     "name": "night log", "style": "typed", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Night Log" }, { "line": true },
-      { "columns": [["11:00", "All quiet"], ["12:00", "All quiet"], ["1:00", "All quiet"], ["2:10", "Elevator to 30, empty"], ["2:12", "Elevator back, empty"], ["2:13", "Held the door anyway"]] }
+      { "columns": [["11:00", "Doors locked"], ["12:00", "Round, L to 10"], ["1:00", "Round, 11 to 30"], ["2:10", "Elevator to 30, empty"], ["2:12", "Elevator back, empty"], ["3:00", "Round, L to 10"]] }
     ]]
   },
   "lost_tag": {
     "name": "property tag", "style": "typed", "size": [0.14, 0.1],
-    "pages": [[ { "text": "1 coat, dark. Found on a hook." }, { "small": "Skyrise lost property. The hook has not been found." } ]]
+    "pages": [[ { "text": "1 coat, dark, men's. Found on Level 30." }, { "small": "Skyrise lost property. Kept for 90 days." } ]]
   },
   "returned_mail": {
     "name": "returned envelope", "style": "letter", "size": [0.2, 0.11],
-    "pages": [[ { "text": "Resident, Level 30½" }, { "text": "Skyrise, New York" }, { "stamp": "NO SUCH FLOOR", "points": 52 } ]]
+    "pages": [[ { "text": "Mr. R. Tate, 30½" }, { "text": "Skyrise, New York" }, { "stamp": "NO SUCH FLOOR", "points": 52 } ]]
   }
 }

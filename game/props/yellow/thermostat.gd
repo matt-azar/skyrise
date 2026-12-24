@@ -1,6 +1,6 @@
 extends YellowProp
-## A round wall thermostat. The hum of the floor follows it. The other needle, the one that
-## reads the room, prefers to go the other way.
+## A round wall thermostat. The hum of the floor follows it. The other needle reads the room,
+## and follows slowly.
 
 const COLDEST := 55.0
 const HOTTEST := 85.0
@@ -51,7 +51,7 @@ func _ring() -> Mesh:
 
 func _recall() -> void:
 	_set_to = float(yellow().memory.get("heat", 72.0))
-	_reads = 72.0 - (_set_to - 72.0) * 0.35
+	_reads = _set_to
 
 
 func _on_pressed(event: InputEvent) -> void:
@@ -78,5 +78,5 @@ func _angle(heat: float) -> float:
 
 func _process(delta: float) -> void:
 	_knob.rotation.z = lerp_angle(_knob.rotation.z, _angle(_set_to), 1.0 - exp(-14.0 * delta))
-	_reads = move_toward(_reads, 72.0 - (_set_to - 72.0) * 0.35, delta * 0.4)
+	_reads = move_toward(_reads, _set_to, delta * 0.05)
 	_needle.rotation.z = _angle(_reads)

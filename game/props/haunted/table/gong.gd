@@ -1,5 +1,5 @@
 extends HauntedProp
-## The dinner gong. The chairs know what it means.
+## The dinner gong.
 
 var _disc: Node3D
 var _mallet: Node3D
@@ -30,11 +30,7 @@ func strike() -> void:
 		_swing = 0.3
 		_time = 0.0
 		set_process(true)
-		sound("foley_gong", Vector3(0, 0.8, 0), -6.0, 0.9)
-		var house := HauntedHouse.of(self)
-		if house != null:
-			house.gutter(global_position, 7.0, 1.8)
-		HauntedSupper.tell(self, &"table_gong"))
+		sound("foley_gong", Vector3(0, 0.8, 0), -6.0, 0.9))
 	hit.tween_property(_mallet, ^"position", Vector3(0.33, 0.62, 0.05), 0.5).set_trans(Tween.TRANS_SINE)
 	hit.parallel().tween_property(_mallet, ^"rotation:x", 0.0, 0.5)
 

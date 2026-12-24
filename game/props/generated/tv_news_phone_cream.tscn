@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 7e392fe89f901eeea510ab3271563786 as e60ffab0d6849337722a90c2714653ec
+; built from 18250989a2ac0595e3a3e9eb76fba5bb as e60ffab0d6849337722a90c2714653ec
 
 [ext_resource type="Script" path="res://game/props/tv_studio/news/news_phone.gd" id="ext_1"]
 

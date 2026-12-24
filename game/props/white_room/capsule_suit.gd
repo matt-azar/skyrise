@@ -1,13 +1,12 @@
 class_name WhiteRoomSuit
 extends WhiteRoomProp
 ## The space suit: on its stand beside the capsule, and later hung up tidily in the
-## wardrobe. The helmet and gloves can be worn. One boot does not care to stand.
+## wardrobe. The helmet and gloves can be worn. One boot falls over.
 
 const CLOTH := "#d5d9ca r0.9"
 const PIPING := "#4f7a5c r0.6"
 const STEEL := "#a3a69f r0.45 m0.25"
 const DARK := "#2b2f2e r0.6"
-const TUMBLES: Array[String] = ["It would rather lie down.", "It was made by someone who had only seen the other boot.", "It stands for a moment, to be polite."]
 
 @export var hanging := false
 
@@ -40,7 +39,7 @@ func _ready() -> void:
 	part(_suit, Vector3(0, _lift, 0))
 	_patch(Vector3(0.105, 1.29 + _lift, 0.163))
 	handle("Read the name", Vector3(0.14, 0.08, 0.05), Vector3(0.105, 1.29 + _lift, 0.17), func(_player: Player) -> void:
-		Captions.say(self, "It is very nearly a name."))
+		Captions.say(self, "The letters on the patch do not spell a name."))
 	_headgear = pivot(Vector3(0, 2.13, 0.0) if hanging else Vector3(0, 1.63, 0.01))
 	part(_shell, Vector3.ZERO, _headgear)
 	_wear = handle("Put on the helmet", Vector3(0.36, 0.36, 0.38), Vector3.ZERO, _put_on, _headgear)
@@ -141,14 +140,12 @@ func _stand_boot() -> void:
 	tween.parallel().tween_property(_boot, "position:y", home, 0.32)
 	tween.tween_callback(func() -> void:
 		boot_up = false
-		sound("white_room_capsule_boot", _boot.position, -4.0)
-		if tries % 2 == 0:
-			Captions.say(self, TUMBLES[(tries / 2 - 1) % TUMBLES.size()]))
+		sound("white_room_capsule_boot", _boot.position, -4.0))
 
 
 # --- Making it ---
 
-## Somebody copied the shapes of letters without knowing that they were letters.
+## Shapes that look like letters from a distance.
 func _patch(at: Vector3) -> void:
 	var patch := pivot(at)
 	patch.rotation.x = -0.12

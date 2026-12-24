@@ -40,17 +40,13 @@ static func give(item: Held) -> void:
 			item.verb = "Listen"
 			trick = func(player: Player, _item: Held) -> void:
 				Sounds.play(player, "freight_receiver", Vector3(0, 1.5, 0), -12.0)
-				Captions.say(player, "The cord ends in the air. Somebody is saying numbers, quietly.")
+				Captions.say(player, "It is not connected.")
 		"shell":
 			item.verb = "Listen"
-			trick = func(player: Player, _item: Held) -> void:
-				Sounds.play(player, "freight_shell", Vector3(0, 1.6, 0), -8.0)
-				Captions.say(player, "The elevator, going down.")
+			trick = func(player: Player, _item: Held) -> void: Sounds.play(player, "freight_shell", Vector3(0, 1.6, 0), -8.0)
 		"ear_trumpet":
 			item.verb = "Listen"
-			trick = func(player: Player, _item: Held) -> void:
-				Sounds.play(player, "freight_shell", Vector3(0, 1.6, 0), -10.0, 0.7)
-				Captions.say(player, "Footsteps. They stop when you stop.")
+			trick = func(player: Player, _item: Held) -> void: Sounds.play(player, "freight_shell", Vector3(0, 1.6, 0), -10.0, 0.7)
 		"snow_globe":
 			item.verb = "Shake"
 			trick = _snow
@@ -152,7 +148,6 @@ static func _snow(player: Player, item: Held) -> void:
 	for i: int in 4:
 		shake.tween_property(item, "rotation:z", 0.25 if i % 2 == 0 else -0.25, 0.07)
 	shake.tween_property(item, "rotation:z", 0.0, 0.1)
-	Captions.say(player, "Snow falls on a small tower. One window comes on.")
 
 
 static func _bounce(player: Player, item: Held) -> void:

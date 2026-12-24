@@ -1,14 +1,10 @@
 extends Prop
-## A pair of shoes left out to be polished. When nobody is looking they are
-## outside another door, or outside none. Polish them and somebody says thanks.
+## A pair of shoes left out to be polished. Once they are, their owner takes them
+## in while nobody is looking and leaves a card.
 
-## Where they stand by turns, from the prop's origin: x, z and which way the toes
-## point. Not at all at NAN. The last is one of the doors that never open.
-const PLACES: Array[Vector3] = [Vector3(0, 0, 0), Vector3(6, 0, 0.05), Vector3(NAN, 0, 0),
-		Vector3(12, 0, -0.04), Vector3(18.65, 17.5, PI / 2.0), Vector3(NAN, 0, 0)]
-const PATIENCE := 9 # Looks behind the player's back before they move.
+const PATIENCE := 9 # Looks behind the player's back before they are taken in.
 
-var place := 0
+var collected := false
 var taken := false
 var thanked := false
 
@@ -29,29 +25,22 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return [place, thanked]
+	return [int(collected), thanked]
 
 
 func restore(state: Variant) -> void:
-	place = int(state[0]) % PLACES.size()
 	thanked = state[1]
+	collected = thanked and int(state[0]) > 0
 	taken = false # Shoes left lying about find their own way home.
 	_show()
 
 
 func _on_unseen() -> void:
-	if taken or HotelBehindBack.distance(self) < 6.0:
-		return
-	var there := PLACES[place]
-	if not is_nan(there.x) and not HotelBehindBack.is_unseen(self, Vector3(there.x, 0.2, there.y)):
-		return
-	var next := (place + 1) % PLACES.size()
-	if not is_nan(PLACES[next].x) and not HotelBehindBack.is_unseen(self, Vector3(PLACES[next].x, 0.2, PLACES[next].y)):
+	if taken or collected or not thanked or HotelBehindBack.distance(self) < 6.0:
 		return
 	_waited += 1
 	if _waited >= PATIENCE:
-		_waited = 0
-		place = next
+		collected = true
 		_show()
 
 
@@ -67,7 +56,7 @@ func _take(player: Player) -> void:
 func _put(player: Player) -> void:
 	var held := Hands.carried(self)
 	if held == null or held.id != &"shoes":
-		Captions.say(self, "Two dents in the carpet, where shoes have stood.")
+		Captions.say(self, "Shoes were left here to be polished.")
 		return
 	if held.data.get("shined", false):
 		thanked = true
@@ -79,18 +68,12 @@ func _put(player: Player) -> void:
 
 
 func _show() -> void:
-	var at := PLACES[place]
-	_pair.visible = not taken and not is_nan(at.x)
+	_pair.visible = not taken and not collected
 	_handle.enabled = _pair.visible
 	_handle.collision_layer = Interactable.LAYER if _pair.visible else 0
 	_back.enabled = taken
 	_back.collision_layer = Interactable.LAYER if taken else 0
-	if not is_nan(at.x):
-		_pair.position = Vector3(at.x, 0, at.y)
-		_pair.rotation.y = at.z
-		_back.position = Vector3(at.x, 0.12, at.y)
-	# The thank-you waits until the shoes have gone.
-	if thanked and place > 0 and _card == null:
+	if collected and _card == null:
 		_card = Document.new()
 		_card.name = "Thanks"
 		_card.text = "hotel_common/shoe_thanks"

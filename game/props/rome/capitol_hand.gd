@@ -45,7 +45,7 @@ func _use(_player: Player) -> void:
 	touched += 1
 	if touched % 2 == 1:
 		if RomeCapitol.seen(self).has("hand"):
-			Captions.say(self, "You hold it. It is not warm at all, and neither are you.", 4.0)
+			Captions.say(self, "The flame does not burn your hand.", 4.0)
 		RomeCapitol.saw(self, "hand", _voice if not RomeCapitol.seen(self).has("hand") else null)
 		_touch.prompt = "Let go, and put it out"
 	else:

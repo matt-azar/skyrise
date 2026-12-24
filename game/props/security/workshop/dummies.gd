@@ -1,6 +1,5 @@
 extends Prop
-## Dummy cameras on hooks, to borrow. There is nothing inside them, and they
-## work very well.
+## Dummy cameras on hooks, to borrow. There is nothing inside them.
 
 const PLACES := 6
 
@@ -54,8 +53,7 @@ func _on_hook(player: Player, which: int) -> void:
 		held.verb = "Look inside"
 		held.pose = Transform3D(Basis(Vector3.UP, 0.5), Vector3(0.24, -0.26, -0.5))
 		held.on_use = func(by: Player) -> void:
-			held.data["looked"] = int(held.data.get("looked", 0)) + 1
-			Captions.say(by, ["Empty. You stand up a little straighter anyway.", "Still empty.", "A slip of paper: MADE YOU LOOK.  IVY"][mini(int(held.data.looked) - 1, 2)])
+			Captions.say(by, "The case is empty.")
 		hands.take(held)
 	elif Hands.has(self, "dummy_camera"):
 		there[which] = true

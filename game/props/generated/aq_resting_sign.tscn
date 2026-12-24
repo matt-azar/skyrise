@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 5bf88f737001f0f99e52d0dd97930cf3 as 76ba9e8b2828b140d81f019828a15048
+; built from b4b68d968f2e8093d9d5d305b0df4b06 as 76ba9e8b2828b140d81f019828a15048
 
 [ext_resource type="Material" path="res://art/materials/aq_brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/aquarium/keepers_sign.gd" id="ext_2"]

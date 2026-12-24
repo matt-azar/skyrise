@@ -1,16 +1,15 @@
 class_name HauntedSpecimens
 extends HauntedProp
-## A shelf of specimen jars. Some of them look back.
+## A shelf of specimen jars.
 
 const GAP := 0.3
 const ROW := 5
 
-var _eyes: Array[Node3D] = [] # Each has a lid that comes down over it.
+var _eyes: Array[Node3D] = []
 var _moth: Array[Node3D] = []
 var _star: MeshInstance3D
 var _windows: Array[MeshInstance3D] = []
 var _glove: Node3D
-var _next_blink := 2.0
 var _things: Dictionary[String, Node3D] = {}
 
 
@@ -100,7 +99,6 @@ func _eye(radius: float, at: Vector3, jar: Node3D) -> void:
 	var lid := pivot(Vector3.ZERO, eye)
 	part(HauntedShapes.lathe(PackedVector2Array([Vector2(radius * 1.07, 0), Vector2(radius * 0.99, radius * 0.42), Vector2(radius * 0.74, radius * 0.77), Vector2(radius * 0.38, radius), Vector2(0, radius * 1.07)]), Blocks.material("#c89a84 r0.6"), 14), Vector3.ZERO, lid)
 	lid.rotation.x = -1.25
-	eye.set_meta(&"lid", lid)
 	_eyes.append(eye)
 
 
@@ -108,31 +106,14 @@ func _tap(_by: Player, about: Dictionary) -> void:
 	sound("museum_glass_tap", _things[String(about.kind)].position + Vector3(0, 0.15, 0), -12.0)
 	Captions.say(self, String(about.label))
 	match String(about.kind):
-		"eye", "eyes":
-			for eye: Node3D in _eyes:
-				if eye.get_parent() == _things[String(about.kind)]:
-					_blink(eye)
 		"house":
 			for window: MeshInstance3D in _windows:
 				window.visible = false
 				get_tree().create_timer(randf_range(1.5, 4.0)).timeout.connect(func() -> void: window.visible = true)
-		"hand":
-			var wave := create_tween()
-			for i: int in 4:
-				wave.tween_property(_glove, ^"rotation:z", 0.3 if i % 2 == 0 else -0.3, 0.2)
-			wave.tween_property(_glove, ^"rotation:z", 0.0, 0.2)
 		"moth":
 			_flap()
 		"star":
 			sound("haunted_lab_glass_note", _star.get_parent_node_3d().position, -16.0, 1.5)
-
-
-func _blink(eye: Node3D) -> void:
-	var lid: Node3D = eye.get_meta(&"lid")
-	var shut := create_tween()
-	shut.tween_property(lid, ^"rotation:x", 1.35, 0.07)
-	shut.tween_interval(0.06)
-	shut.tween_property(lid, ^"rotation:x", -1.25, 0.12)
 
 
 func _flap() -> void:
@@ -147,15 +128,4 @@ func _flap() -> void:
 func _process(delta: float) -> void:
 	if not HauntedLab.is_near(self, 6.0):
 		return
-	var camera := get_viewport().get_camera_3d()
-	if camera == null:
-		return
-	for eye: Node3D in _eyes: # They follow whoever is there.
-		var way := to_local(camera.global_position) - to_local(eye.global_position)
-		eye.rotation.y = lerp_angle(eye.rotation.y, clampf(atan2(way.x, way.z), -1.1, 1.1), delta * 3.0)
-		eye.rotation.x = lerp_angle(eye.rotation.x, clampf(-atan2(way.y, Vector2(way.x, way.z).length()), -0.6, 0.6), delta * 3.0)
 	_star.rotation.y += delta * 0.5
-	_next_blink -= delta
-	if _next_blink < 0.0:
-		_next_blink = randf_range(1.2, 4.5)
-		_blink(_eyes.pick_random())

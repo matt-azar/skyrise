@@ -1,5 +1,5 @@
 extends Prop
-## A rain barrel under a pipe. It never rains in here, and it is always full.
+## A rain barrel under the pipe from the roof. It is always full.
 
 
 func _ready() -> void:
@@ -11,7 +11,7 @@ func _ready() -> void:
 			held.title = "Full watering can" if held.id == &"watering_can" else held.title
 			Hands.of(player).describe()
 			sound("glug", Vector3(0, 0.9, 0), -8.0)
-			Captions.say(self, "Filled to the top. The rain was from 1903.")
+			Captions.say(self, "The can is full.")
 			return
 		sound("aquarium_well_drip", Vector3(0, 0.9, 0), -10.0)
-		Captions.say(self, ["Your face, a little late.", "Black water, and one gold fish, who is busy.", "The sky is in it. A different sky."].pick_random()))
+		Captions.say(self, "The barrel is full of rainwater."))

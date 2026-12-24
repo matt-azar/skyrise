@@ -29,7 +29,7 @@ func _ready() -> void:
 		sound("bowling_bar_sip", Vector3(0.16, 0.08, 0), -8.0)
 		sips += 1
 		_tea.visible = sips % 4 != 0
-		Captions.say(self, ["Hot. Nobody has been here to boil a kettle.", "Two sugars. It knew.", "Still hot.", "All gone. The mug fills up behind your back."][(sips - 1) % 4]))
+		Captions.say(self, "The tea is hot, with two sugars." if sips % 4 != 0 else "The mug is empty."))
 	HauntedHouse.behind_back(self, 8.0, Vector3(0, 0.1, 0), func() -> void:
 		if bites >= 3 and not HauntedUnder.near(self, 4.0):
 			bites = 0
@@ -47,7 +47,7 @@ func _on_pail(_player: Player) -> void:
 		bites += 1
 		sound("bite", Vector3.ZERO, -6.0)
 		if bites == 1:
-			Captions.say(self, "Ham and mustard. Fresh this morning, whichever morning it is.")
+			Captions.say(self, "Ham and mustard. The bread is fresh.")
 	else:
 		is_open = false
 		sound("cupboard_close", Vector3.ZERO, -12.0, 1.5)

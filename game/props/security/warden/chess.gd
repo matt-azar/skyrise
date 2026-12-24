@@ -1,13 +1,12 @@
 extends "res://game/props/mezzanine/chess_table.gd"
-## The warden's game by post against "I.", fifteen moves in. White's moves go
-## down the brass flap on the table. The answers arrive while nobody looks.
+## The warden's game by post against J.H., fifteen moves in. White's moves go
+## down the mail chute beside the table. The answers arrive while nobody looks.
 
 const SO_FAR: Array[String] = ["e2e4", "e7e5", "g1f3", "b8c6", "f1b5", "a7a6", "b5a4", "g8f6", "e1g1", "f8e7", "f1e1", "b7b5", "a4b3", "d7d6",
 	"c2c3", "e8g8", "h2h3", "c6b8", "d2d4", "b8d7", "b1d2", "c8b7", "b3c2", "f8e8", "d2f1", "e7f8", "f1g3", "g7g6", "a2a4", "c7c5"]
 const LETTERS := "abcdefgh"
 const SIGNS: Array[String] = ["", "", "N", "B", "R", "Q", "K"]
 const FLAP := Vector3(0.33, 0.77, -0.2)
-const REMARKS: Array[String] = ["No hurry.", "I had to think.", "You hummed while you moved that.", "The Warden never plays there.", "It rained here. Did it, there?", "I like this one."]
 
 ## Seconds before an answer can come.
 var post_time := 8.0
@@ -55,13 +54,13 @@ func is_waiting() -> bool:
 	return _busy and not rules.white and not _over
 
 
-## White has moved: the card goes down the flap, and the wait begins.
+## White has moved: the card goes down the chute, and the wait begins.
 func _answer() -> void:
 	_busy = true
 	_since = 0.0
 	sound("security_warden_flap", FLAP, -8.0)
 	create_tween().set_trans(Tween.TRANS_BACK).tween_property(get_node(^"Flap"), "rotation:z", 0.0, 0.5).from(0.9)
-	Captions.say(self, "The move goes down the flap. An answer will come when you aren't looking.")
+	Captions.say(self, "The card with your move goes down the mail chute. The answer takes a few minutes.")
 	set_process(true)
 
 
@@ -122,7 +121,7 @@ func _reply() -> void:
 func _write_card() -> void:
 	var move := _told if not _told.is_empty() else "Your move."
 	_card.data = {"name": "the newest postcard", "style": "letter", "size": [0.15, 0.1], "pages": [[
-			{"hand": move, "points": 78, "color": "1f4a34"}, {"hand": REMARKS[_count % REMARKS.size()], "points": 60, "color": "1f4a34"}, {"hand": "I.", "points": 60, "color": "1f4a34"}]]}
+			{"hand": move, "points": 78, "color": "1f4a34"}, {"hand": "J.H.", "points": 60, "color": "1f4a34"}]]}
 	_card._draw_page()
 
 

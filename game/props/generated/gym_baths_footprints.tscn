@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 1ee74461bfe9c933c42f579105bb504d as d395ec54351f61d523245129a4e5ae1d
+; built from c3ea5955407d4153a478d00fe349fe71 as d395ec54351f61d523245129a4e5ae1d
 
 [ext_resource type="Script" path="res://game/props/gym/baths_footprints.gd" id="ext_1"]
 

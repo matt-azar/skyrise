@@ -1,120 +1,120 @@
 {
-  "about": "Words for the makers' rooms behind the suite on level 21: the card catalog, the machine that asks, the wall of questions and the samples of calm.",
+  "about": "Words for the staff's rooms behind the suite on level 21: the card catalog, the machine that asks, the wall of questions, the paint samples and the rooms across the street.",
   "drawers": [
     ["A - Ba", [
-      ["Apron", "A small wall worn on the front, against soup."],
-      ["Armchair", "A chair with sides, for those who might slide out."],
-      ["Ashtray", "A bowl for nothing. Often the heaviest thing in the room."],
-      ["Bath", "A small lake kept indoors. It gets in by itself and is not rescued."]
+      ["Apron", "Worn over clothes while cooking."],
+      ["Armchair", "A chair with arms. The suite has two."],
+      ["Ashtray", "A glass bowl for cigarette ash. Nobody has asked for one."],
+      ["Bath", "For washing. Fill it to 40 cm."]
     ]],
     ["Be - Bo", [
-      ["Bed", "For being flat. It does this for a third of all its time and will not say why."],
-      ["Bell", "Asks a question. The answer is always a person."],
-      ["Book", "Two covers. We have not found what the middle is for."],
-      ["Bowl", "A plate that has lost its nerve."]
+      ["Bed", "For sleeping. Used about eight hours in each day."],
+      ["Bell", "Rung to say that dinner is ready."],
+      ["Book", "Read by turning the pages. We have the covers of 48."],
+      ["Bowl", "For soup and cereal."]
     ]],
     ["Br - Ca", [
-      ["Broom", "Moves the floor's belongings to another part of the floor."],
-      ["Button", "Holds a shirt shut. Also calls elevators. Do not confuse these."],
-      ["Candle", "A light that is used up by being looked at."],
-      ["Carpet", "A soft floor, laid over the hard floor so that nobody will notice it."]
+      ["Broom", "Sweeps the floor. Kept in a cupboard."],
+      ["Button", "Fastens a shirt. Most shirts have seven."],
+      ["Candle", "Wax with a wick. Burns for about five hours."],
+      ["Carpet", "A woven floor covering. The suite does not have one."]
     ]],
     ["Ch - Cl", [
-      ["Chair", "Holds one in the middle, folded. Four legs, though we have left room for five."],
-      ["Chandelier", "All the lamps in one place, in case of theft."],
-      ["Clock", "A wheel that says when. It is asked many times a day and never believed."],
-      ["Closet", "A room for clothes to stand in, in the dark, together."]
+      ["Chair", "For one person. Four legs. Seat height 45 cm."],
+      ["Chandelier", "A ceiling light with many lamps."],
+      ["Clock", "Shows the time. Wind it on Sundays."],
+      ["Closet", "A small room for clothes."]
     ]],
     ["Co - Cu", [
-      ["Comb", "Counts hair. We do not know who keeps the total."],
-      ["Cup", "A hole with a handle."],
-      ["Curtain", "Keeps the window in."],
-      ["Cushion", "A chair's own small chair."]
+      ["Comb", "For hair. Replace it once a month."],
+      ["Cup", "For hot drinks. Has one handle."],
+      ["Curtain", "Cloth that covers a window."],
+      ["Cushion", "Put on a chair to make it softer."]
     ]],
     ["D - F", [
-      ["Door", "A piece of wall that can be persuaded."],
-      ["Drawer", "Where things go when they are finished being looked for."],
-      ["Envelope", "Clothing for a letter. Taken off once and never put on again."],
-      ["Fork", "A small rake. For harvesting supper."]
+      ["Door", "Opens inward. Handle height 1 m."],
+      ["Drawer", "A box that slides out of a desk or chest."],
+      ["Envelope", "Holds a letter. Sealed with glue."],
+      ["Fork", "For eating. Goes to the left of the plate."]
     ]],
     ["G - J", [
-      ["Glass", "A window for water."],
-      ["Hallway", "A room for people who are not in a room yet."],
-      ["Hook", "Holds a coat's place until the person comes back to it."],
-      ["Jug", "Water waits here to be a drink."]
+      ["Glass", "For cold drinks. Three have been broken so far."],
+      ["Hallway", "Joins the rooms of a house."],
+      ["Hook", "For hanging a coat or a robe."],
+      ["Jug", "For pouring water at the table."]
     ]],
     ["K - L", [
-      ["Key", "Kept with great care, and always being lost. It may be alive."],
-      ["Knob", "The door's hand. It is polite to shake it."],
-      ["Lamp", "Keeps one part of the evening from arriving."],
-      ["Lampshade", "The lamp's modesty."]
+      ["Key", "Opens a lock. None are in use."],
+      ["Knob", "Turns to open a door. Most are brass."],
+      ["Lamp", "Gives light. The guest leaves one on at night."],
+      ["Lampshade", "Covers the bulb. Usually cloth or paper."]
     ]],
     ["M - N", [
-      ["Mat", "Tells the feet that they are welcome. There is nothing for the hands."],
-      ["Mirror", "Contains one person. They come only when called."],
-      ["Mop", "Hair for the floor."],
-      ["Napkin", "A flag. Raised at the beginning of supper, lowered at the end."]
+      ["Mat", "For wiping shoes. Goes outside the door."],
+      ["Mirror", "Goes over a basin at eye height."],
+      ["Mop", "For washing floors. Use warm water."],
+      ["Napkin", "Folded beside the plate. Wash after each meal."]
     ]],
     ["P - R", [
-      ["Pajamas", "A suit for going nowhere."],
-      ["Picture", "A window that has made up its mind."],
-      ["Pillow", "A place to put the head down when it is too heavy with the day."],
-      ["Radio", "Someone is in another room and will not come out."]
+      ["Pajamas", "Worn in bed. Jacket and trousers."],
+      ["Picture", "Hangs at eye height. The suite has six."],
+      ["Pillow", "Goes under the head. Two to a bed."],
+      ["Radio", "Plays music and news. Not yet working."]
     ]],
     ["Sh - St", [
-      ["Shoes", "Two. They stay by the door and point outward."],
-      ["Soap", "Gets smaller each time it helps."],
-      ["Spoon", "A cup on a stick, for shy drinking."],
-      ["Suitcase", "A small room to take along, in case the next room is not enough."]
+      ["Shoes", "Worn in pairs, one left and one right."],
+      ["Soap", "For washing. One bar lasts about a month."],
+      ["Spoon", "For soup. Goes to the right of the knife."],
+      ["Suitcase", "For carrying clothes on a journey."]
     ]],
     ["T - W", [
-      ["Table", "Holds things up so that they can be near people."],
-      ["Telephone", "Rings. Then someone says that they are fine."],
-      ["Towel", "Remembers water."],
-      ["Window", "A wall that could not keep a secret."]
+      ["Table", "Height 74 cm. Seats four."],
+      ["Telephone", "For talking to people in other places. Not yet connected."],
+      ["Towel", "For drying. Change it every day."],
+      ["Window", "Lets in daylight. The suite does not have one."]
     ]]
   ],
   "questions": [
-    {"id": "corners", "ask": "Does it need all four corners?", "yes": "All four. We will stop saving one for ourselves.", "no": "Three, then. We were always fond of three."},
-    {"id": "curtain", "ask": "Is the curtain keeping something in?", "yes": "Then nobody touch the curtain.", "no": "Then it is only dressed as if it were."},
-    {"id": "dark", "ask": "When the lamp is off, is the room still there?", "yes": "Then we can stop checking.", "no": "We thought so. We have been keeping a hand on it."},
-    {"id": "bath", "ask": "Is the bath for thinking?", "yes": "Larger, then.", "no": "Then what is all the sitting for?"},
-    {"id": "chair", "ask": "Should the chair know who is sitting in it?", "yes": "We will tell the chair.", "no": "We will ask the chair to forget."},
-    {"id": "bed", "ask": "Is it dangerous, in the bed?", "yes": "We will stand nearer.", "no": "It closes its eyes. We had thought it was being brave."},
-    {"id": "mirror", "ask": "Is the one in the mirror also staying?", "yes": "Two suppers.", "no": "Then we need not learn its name."},
-    {"id": "pear", "ask": "Is one pear enough?", "yes": "We have made nine hundred. Thank you for being clear.", "no": "Good. Good. That is good news."},
-    {"id": "knock", "ask": "Should we knock?", "yes": "We will knock. It must not look to see who.", "no": "Then we will go on being quiet."},
-    {"id": "clock", "ask": "Is it rude to show it the time?", "yes": "We will take the hands off.", "no": "Then it already knows how late it is."},
-    {"id": "wall", "ask": "Do the walls have to stay where they are?", "yes": "All day? We will ask them.", "no": "That is what we told the walls."},
-    {"id": "lock", "ask": "Should the door lock?", "yes": "From which side?", "no": "Then it can leave. We had wondered about that."},
-    {"id": "alone", "ask": "Would it like there to be two?", "yes": "We only know how to make the room for one.", "no": "It said no very quickly. We wrote that down as well."},
-    {"id": "comfortable", "ask": "Are you comfortable?", "yes": "Thank you. Nobody has ever said.", "no": "Then we will begin again."}
+    {"id": "corners", "ask": "Is the room large enough?", "yes": "The walls will stay where they are.", "no": "The west wall can be moved by one meter."},
+    {"id": "curtain", "ask": "Should there be curtains?", "yes": "Curtains will be hung on the east wall.", "no": "There is no window, so there will be no curtains."},
+    {"id": "dark", "ask": "Is the floor too bright at night?", "yes": "It will be turned down at nine.", "no": "It will stay as it is."},
+    {"id": "bath", "ask": "Is the bath long enough?", "yes": "The bath will stay.", "no": "A longer bath will be ordered."},
+    {"id": "chair", "ask": "Is the armchair comfortable?", "yes": "The armchair will stay.", "no": "The seat will be raised by 2 cm."},
+    {"id": "bed", "ask": "Is the mattress too soft?", "yes": "A firmer one will be fitted.", "no": "The mattress will stay."},
+    {"id": "mirror", "ask": "Is the mirror at the right height?", "yes": "The mirror will stay.", "no": "The mirror cannot be moved. The gallery is behind it."},
+    {"id": "pear", "ask": "Does the guest like pears?", "yes": "There are 900 in the stores.", "no": "The pears will be sent back."},
+    {"id": "knock", "ask": "Should staff knock?", "yes": "Staff will knock twice and wait.", "no": "Staff will come in when the guest is asleep."},
+    {"id": "clock", "ask": "Should there be a clock?", "yes": "The clock will stay.", "no": "The clock will be taken out on Monday."},
+    {"id": "wall", "ask": "Should the pictures be changed?", "yes": "New pictures will be ordered.", "no": "The pictures will stay."},
+    {"id": "lock", "ask": "Should the door lock?", "yes": "A lock will be fitted on the inside.", "no": "The door will stay as it is."},
+    {"id": "alone", "ask": "Would the guest like company?", "yes": "The suite has one bed. We will look at the plans.", "no": "Dinner will be laid for one."},
+    {"id": "comfortable", "ask": "Is the guest comfortable?", "yes": "No changes are needed.", "no": "The room will be built again."}
   ],
   "wall": [
-    "What is under the bed? (We put nothing. Is that right?)",
-    "Why does it say good night to an empty room?",
-    "Which part of the soup is the soup?",
-    "If the towel is wet, whose is it?"
+    "How often should the flowers be changed?",
+    "Which side of the bed does the guest sleep on?",
+    "How hot should the soup be?",
+    "How many towels are needed?"
   ],
   "calm": [
-    ["Fog", "#aeb7bb", "Close. But it kept looking for the road."],
-    ["Milk", "#eceae0", "It waited for someone to spill it."],
-    ["Lung", "#d9a7a0", "Too much like being inside somebody."],
-    ["Moss", "#7d9470", "Used for the chairs. Do not lie down on the walls."],
-    ["Noon", "#f0cf6a", "Nobody has ever slept in this."],
-    ["Sea", "#4f8291", "Calm until told how deep."],
-    ["Plum", "#6a4a66", "A sad fruit. A brave wall."],
-    ["Paste", "#a9cfe0", "Delicious. Not calm."],
-    ["Apology", "#c9b9a4", "It asked what we had done."],
-    ["Alarm", "#c8402c", "This was put here by mistake. We are sorry. Look at the others."],
-    ["Dusk", "#59617c", "It put on its coat."],
-    ["Pale", "#c4ccc0", "It said nothing. It sat down. We made all the walls from this."]
+    ["Fog", "#aeb7bb", "Too dark at night."],
+    ["Milk", "#eceae0", "It shows every mark."],
+    ["Shell", "#d9a7a0", "Third choice for the walls."],
+    ["Moss", "#7d9470", "Used for the chairs and the bed cover."],
+    ["Noon", "#f0cf6a", "Too bright to sleep in."],
+    ["Sea", "#4f8291", "Second choice for the walls."],
+    ["Plum", "#6a4a66", "Too dark for a room without a window."],
+    ["Sky", "#a9cfe0", "Used for the packaged food."],
+    ["Stone", "#c9b9a4", "Used for the shawl."],
+    ["Red", "#c8402c", "Sent by mistake."],
+    ["Dusk", "#59617c", "Fourth choice for the walls."],
+    ["Pale", "#c4ccc0", "Used for all the walls."]
   ],
   "windows": [
-    ["Soup", "The one with the bowl. It lifts and lowers the spoon for as long as we watch. From this we made SUPPER."],
-    ["Sleeping", "The one who sleeps sitting up, in front of the light. From this we made THE CHAIR."],
-    ["Dancing", "It holds its arms around someone who is not there, and turns. From this we made THE MUSIC."],
-    ["Empty", "The lamp is on and the bed is made. Nobody has come in all this time. From this we made THE ROOM."],
-    ["Waving", "It saw us. It lifted one hand and moved it. We have nobody who can tell us what this means."]
+    ["Soup", "A person is eating soup at a table."],
+    ["Sleeping", "A person is asleep in front of a television."],
+    ["Dancing", "A person is dancing to a record."],
+    ["Empty", "The room is empty. The lamp is on and the bed is made."],
+    ["Washing", "A person is washing a window."]
   ]
 }

@@ -86,7 +86,7 @@ func _show_pack() -> void:
 
 func _use_lid() -> void:
 	if spinning or _speed > 0.05:
-		Captions.say(self, "The lid is locked while the disks turn. There is a switch.")
+		Captions.say(self, "The lid is locked while the disks turn.")
 		sound("office80_cabinet_latch", Vector3(0, 0.92, 0.38), -12.0, 1.4)
 		return
 	_set_lid(not _is_open)
@@ -114,7 +114,7 @@ func _use_pack(player: Player) -> void:
 		held.mass = 4.0
 		held.pose = Transform3D(Basis(Vector3.RIGHT, 0.35), Vector3(0.12, -0.42, -0.62))
 		held.verb = "Read label"
-		held.on_use = func(by: Player) -> void: Captions.say(by, "RECORDS A TO Z, 1891 TO DATE. 29 MB. DO NOT DROP.")
+		held.on_use = func(by: Player) -> void: Captions.say(by, "The label says: Records A to Z, 1891 to date.")
 		Hands.of(player).take(held)
 		sound("office80_cabinet_latch", WELL, -11.0, 0.7)
 	elif not has_pack and offered:

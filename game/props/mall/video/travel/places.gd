@@ -49,7 +49,7 @@ static func ticket(id: String, shop: Node) -> Held:
 	held.pose = Transform3D(Basis(Vector3.UP, -0.16) * Basis(Vector3.RIGHT, 1.35), Vector3(0.12, -0.14, -0.32))
 	held.data = {"place": id, "flown": false}
 	Blocks.add_mesh(held, "Card", Blocks.box_mesh(Vector3(0.19, 0.0012, 0.08), "#f6ecd4 r0.6"), Vector3(0, 0.001, 0))
-	var seat := "%d%s" % [randi_range(2, 31), ["A", "F"].pick_random()] if id != "skyrise" else "YOURS"
+	var seat := "%d%s" % [randi_range(2, 31), ["A", "F"].pick_random()] if id != "skyrise" else "ANY"
 	shop.call(&"canvas", Vector2i(760, 320), Vector2(0.19, 0.08), Vector3(0, 0.0018, 0), func(on: CanvasItem) -> void:
 		var p := Art.look(place.look)
 		on.draw_rect(Rect2(0, 0, 760, 320), Color("f6ecd4"))
@@ -58,11 +58,11 @@ static func ticket(id: String, shop: Node) -> Held:
 		on.draw_rect(Rect2(230, 0, 530, 62), Color("1f8a86"))
 		Art.write(on, "ELSEWHERE TRAVEL", "bold", 48, Vector2(495, 32), Color("fff4dc"), 480)
 		Art.write(on, place.name, "bold", 66, Vector2(495, 108), Color("4a2246"), 490)
-		var facts := [["FROM", "HERE"], ["GATE", String(place.gate)], ["SEAT", seat], ["TIME", String(place.hours)]]
+		var facts := [["FROM", "NYC"], ["GATE", String(place.gate)], ["SEAT", seat], ["TIME", String(place.hours)]]
 		for i: int in 4:
 			Art.write(on, facts[i][0], "sign", 22, Vector2(296 + i * 128, 168), Color("8a7a70"))
 			Art.write(on, facts[i][1], "sign", 38, Vector2(296 + i * 128, 204), Color("2a2030"), 118)
-		Art.write(on, "RETURN: " + ("NOT NEEDED" if id == "skyrise" else "ASK AT THE OTHER END"), "typed", 26, Vector2(495, 256), Color("a03028"), 480)
+		Art.write(on, "RETURN: " + ("NOT NEEDED" if id == "skyrise" else "OPEN"), "typed", 26, Vector2(495, 256), Color("a03028"), 480)
 		on.draw_dashed_line(Vector2(622, 278), Vector2(622, 320), Color("8a7a70"), 2.0, 6.0)
 		Art.write(on, "Try it first in our window seat.", "serif", 24, Vector2(420, 296), Color("4a3a3c"), 370), 0.25, held)
 	(held.get_node(^"Sheet") as Node3D).rotation.x = -PI / 2.0

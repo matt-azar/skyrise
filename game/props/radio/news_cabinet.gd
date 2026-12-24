@@ -8,7 +8,8 @@ const REACH := 0.4
 
 ## Four labels from the top, with | between them.
 @export var labels := "A-C|D-F|G-K|L-N"
-## What lies in each drawer: a document's name, "tomorrow" or nothing.
+## What lies in each drawer: a document's name, "tomorrow" for the
+## advance copy, or nothing.
 @export var inside := "|||"
 
 var open: Array[bool] = [false, false, false, false]
@@ -20,14 +21,9 @@ var _notes: Array[Interactable] = []
 
 func _ready() -> void:
 	remember()
-	add_to_group(RadioNews.WATCHED)
 	for i: int in 4:
 		_make_drawer(i, labels.get_slice("|", i), inside.get_slice("|", i))
 		_slide(i, false, true)
-
-
-func room_says() -> String:
-	return "drawer" if open.has(true) else ""
 
 
 func capture() -> Variant:
@@ -62,7 +58,7 @@ func _make_drawer(i: int, label: String, content: String) -> void:
 		box(Vector3(0.2, 0.002, 0.25), Vector3.ZERO, RadioNews.PAPER, paper)
 		var heading := words("TOMORROW", 0.024, Vector3(0, 0.002, -0.09), RadioNews.RED, "typed", paper)
 		heading.rotation.x = -PI / 2.0
-		_notes.append(handle("Take tomorrow's bulletin", Vector3(0.24, 0.05, 0.28), Vector3.ZERO, func(player: Player) -> void:
+		_notes.append(handle("Take the advance copy", Vector3(0.24, 0.05, 0.28), Vector3.ZERO, func(player: Player) -> void:
 			sound("page", drawer.position, -8.0)
 			Hands.of(player).take(RadioNews.bulletin(17)), paper))
 	elif not content.is_empty():

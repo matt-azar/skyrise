@@ -11,7 +11,7 @@ var _shown: Dictionary[String, Array] = {}
 
 
 func _ready() -> void:
-	words("BRING THEM BACK DRY", 0.05, Vector3(0, 1.17, -0.18), Color("f1ece0"), "round")
+	words("PLEASE DRY AFTER USE", 0.05, Vector3(0, 1.17, -0.18), Color("f1ece0"), "round")
 	for id: String in PLACES:
 		var place: Array = PLACES[id]
 		var all: Array = []
@@ -50,4 +50,4 @@ func _on_used(player: Player, id: String) -> void:
 			hands.take(GymPoolGear.make(id, i))
 			sound("gym_pool_click", Vector3(0, 0.6, 0), -10.0)
 			return
-	Captions.say(self, "They are all in the water.")
+	Captions.say(self, "The rack is empty.")

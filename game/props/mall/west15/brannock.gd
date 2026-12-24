@@ -1,17 +1,14 @@
 extends Prop
-## The device that measures feet. The bars stop where the foot is, whether or
-## not there is one.
+## The device that measures feet. The bars stop at the player's foot.
 
 const TOP := 0.47
 const HEEL := 0.14
-## Foot, its length and width, and what to make of it.
+## Foot, its length and width, and what is said about it.
 const FEET: Array[Array] = [
-	["Left", 9.5, 2, "Exactly average. The device sounds disappointed."],
-	["Right", 9.5, 2, "The same as the left. This almost never happens."],
-	["Other", 9.5, 3, "It settled on this one without being asked."],
+	["Left", 9.5, 2, "That is an average size."],
+	["Right", 9.5, 2, "It is the same as the left."],
 ]
 const WIDTHS: Array[String] = ["A", "B", "C", "D", "E", "EE"]
-const FACT := &"mall_w15.other_foot"
 
 ## Which foot is being measured: an index into FEET.
 var foot := 0
@@ -70,7 +67,7 @@ func _process(delta: float) -> void:
 	for i: int in 2:
 		if touches[i] and not _touching[i]:
 			sound("mall_w15_touch", Vector3(0, TOP, 0), -4.0, 1.0 - 0.2 * i)
-			Captions.say(self, "The bar stops against something." if not is_measured() and not _touching[1 - i] else "It fits.")
+			Captions.say(self, "The bar touches your foot." if not is_measured() and not _touching[1 - i] else "Both bars touch your foot.")
 	_touching = touches
 	_slid += before.distance_to(Vector2(length, width))
 	if _slid > 0.55:
@@ -88,8 +85,6 @@ func _pressed(event: InputEvent) -> void:
 		return
 	Captions.say(self, "%s: %s. %s" % [FEET[foot][0], _size(), FEET[foot][3]], 6.0)
 	sound("mall_w15_slide", Vector3(0, TOP, 0), -8.0)
-	if foot == FEET.size() - 1:
-		Facts.put(FACT)
 	foot = (foot + 1) % FEET.size()
 	_reset()
 

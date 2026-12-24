@@ -60,7 +60,7 @@ func _on_used(_player: Player) -> void:
 		sound("hotel_match", HEARTH, -6.0)
 		_set_lit(true)
 	else:
-		Captions.say(self, "It is laid and ready. The matches are on the mantel.")
+		Captions.say(self, "The fire is laid. The matches are on the mantel.")
 
 
 func _set_lit(now: bool) -> void:

@@ -205,7 +205,7 @@ func _put_to_sea() -> void:
 	if rome != null:
 		rome.memory["marched"] = true
 		rome.tell(&"marched")
-	Captions.say(self, "Philippi it is." if aground == 0 else "Philippi it is, a little wet.")
+	Captions.say(self, "The army will march to Philippi." if aground == 0 else "The army will march to Philippi. The ship ran aground on the way.")
 	_station.say_hint("[Esc]  Leave the map")
 
 

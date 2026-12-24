@@ -173,8 +173,6 @@ func test_rome_tiring_book() -> void:
 	equal(book.call("scene_now"), "1.1", "the first act")
 	await press(&"extra")
 	equal(book.get("spread"), marked, "back at the ribbon")
-	await wait_until(func() -> bool: return int(book.get("whispered")) > 0, 20.0, "the prompter")
-	check(Captions.showing(self).contains("whispered"), "said: " + Captions.showing(self))
 	var state: Variant = saved(book)
 	book.call("restore", {})
 	equal(book.get("spread"), 0, "an empty save")

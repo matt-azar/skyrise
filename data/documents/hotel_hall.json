@@ -25,11 +25,11 @@
      "points": 48
     },
     {
-     "hand": "Your room is made up. We put you at the front so you can see the lights.",
+     "hand": "Your room is made up. It is at the front of the building, with a view of the avenue.",
      "points": 44
     },
     {
-     "hand": "Breakfast is whenever you wake. You have never been late for it.",
+     "hand": "Breakfast is served in the dining room from seven until ten.",
      "points": 44
     },
     {
@@ -60,16 +60,16 @@
      "text": "For: Mr. Pell, 2402"
     },
     {
-     "text": "From: Mr. Pell, 2402"
+     "text": "From: The office"
     },
     {
-     "text": "Time: Before breakfast"
+     "text": "Time: 9:15"
     },
     {
      "gap": 8
     },
     {
-     "hand": "Nobody is answering any of the doors. Will try again tomorrow.",
+     "hand": "The managers of two buildings on 40th Street would like to see the doorbells. Please telephone them before noon.",
      "points": 54
     }
    ]
@@ -96,7 +96,7 @@
      "text": "For: Miss Vance, 2403"
     },
     {
-     "text": "From: The lab"
+     "text": "From: Keller Photo Supply"
     },
     {
      "text": "Time: Noon"
@@ -105,7 +105,7 @@
      "gap": 8
     },
     {
-     "hand": "Your last roll came out. All 36 are of the same door, opening.",
+     "hand": "Your photographic paper has come in. The shop is open until six.",
      "points": 54
     }
    ]
@@ -141,14 +141,14 @@
      "gap": 8
     },
     {
-     "hand": "Your bath is running over into ours. We are above you, so we cannot think how.",
+     "hand": "Water is coming through into our bathroom. Please check that your bath is turned off.",
      "points": 54
     }
    ]
   ]
  },
  "mail_2405": {
-  "name": "messages for Ivy",
+  "name": "messages for 2405",
   "style": "letter",
   "size": [
    0.14,
@@ -165,71 +165,45 @@
      "line": true
     },
     {
-     "text": "For: Ivy, 2405"
-    },
-    {
-     "text": "From: A gentleman"
-    },
-    {
-     "text": "Time: Evening"
-    },
-    {
-     "gap": 8
-    },
-    {
-     "hand": "He says you cheated. He would like to play again.",
-     "points": 54
-    }
-   ],
-   [
-    {
-     "title": "While you were out",
-     "points": 52,
-     "center": true
-    },
-    {
-     "line": true
-    },
-    {
-     "text": "For: Ivy, 2405"
-    },
-    {
-     "text": "From: Same gentleman"
-    },
-    {
-     "text": "Time: Later"
-    },
-    {
-     "gap": 8
-    },
-    {
-     "hand": "He says he is sorry he said that. He would still like to play.",
-     "points": 54
-    }
-   ],
-   [
-    {
-     "title": "While you were out",
-     "points": 52,
-     "center": true
-    },
-    {
-     "line": true
-    },
-    {
-     "text": "For: Ivy, 2405"
+     "text": "For: Room 2405"
     },
     {
      "text": "From: Level 12"
     },
     {
-     "text": "Time: Just now"
+     "text": "Time: 5:30"
     },
     {
      "gap": 8
     },
     {
-     "hand": "Somebody new has been at the machines. We thought you would want to know.",
+     "hand": "Your coat was left at the arcade. It is behind the counter.",
+     "points": 54
+    }
+   ],
+   [
+    {
+     "title": "While you were out",
+     "points": 52,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "For: Room 2405"
+    },
+    {
+     "text": "From: Laundry"
+    },
+    {
+     "text": "Time: 6:10"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "The green raincoat is ready.",
      "points": 54
     }
    ]
@@ -259,13 +233,13 @@
      "text": "From: The desk"
     },
     {
-     "text": "Time: Every evening"
+     "text": "Time: 4:00"
     },
     {
      "gap": 8
     },
     {
-     "hand": "2406 is asking for the bed again. Nobody is in 2406.",
+     "hand": "2406 is booked from this evening. The bed still has to be made up.",
      "points": 54
     }
    ]
@@ -299,7 +273,7 @@
      "gap": 10
     },
     {
-     "small": "Both guests have sent word that they are already seated.",
+     "small": "The table will be laid at half past seven.",
      "center": true
     }
    ]
@@ -326,7 +300,7 @@
      "text": "LOMAX  ROOM 2501  EVENHOLM"
     },
     {
-     "text": "RABBIT ARRIVED SAFELY STOP HAT HAS NOT STOP PLEASE LOOK INSIDE THE RABBIT STOP"
+     "text": "RABBIT SHIPPED TUESDAY STOP HAT DELAYED AT STATION STOP WILL FORWARD BY FIRST TRAIN STOP"
     }
    ]
   ]
@@ -357,11 +331,11 @@
      "points": 48
     },
     {
-     "hand": "Thank you for seeing to the clocks behind the desk. Four of them are now perfect.",
+     "hand": "Thank you for setting the clocks behind the desk. All five are now keeping time.",
      "points": 44
     },
     {
-     "hand": "About the fifth: you wrote that it is the only one that is right. Could you explain?",
+     "hand": "The tall clock by the stairs still strikes one too many. Could you look at it when you have time?",
      "points": 44
     },
     {
@@ -397,7 +371,7 @@
      "points": 48
     },
     {
-     "hand": "Please leave the dust sheets on in 2503. If one has moved, put it back and do not look for the draft.",
+     "hand": "Room 2503 is closed until the ceiling has been repaired. Please leave the dust sheets on the furniture and keep the door shut.",
      "points": 44
     },
     {
@@ -408,7 +382,7 @@
   ]
  },
  "mail_2504": {
-  "name": "message for 4052",
+  "name": "message for Mr. and Mrs. Harrow, 2504",
   "style": "letter",
   "size": [
    0.14,
@@ -417,7 +391,7 @@
   "pages": [
    [
     {
-     "title": "tuo erew uoy elihW",
+     "title": "While you were out",
      "points": 52,
      "center": true
     },
@@ -425,19 +399,19 @@
      "line": true
     },
     {
-     "text": "4052 ,worraH .srM dna .rM :roF"
+     "text": "For: Mr. and Mrs. Harrow"
     },
     {
-     "text": "4042 mooR :morF"
+     "text": "From: Room 2404"
     },
     {
-     "text": "04:6 :emiT"
+     "text": "Time: 6:40"
     },
     {
      "gap": 8
     },
     {
-     "hand": ".sruo otni nwod gninnur si htab ruoY",
+     "hand": "Water is coming through into our bathroom. Please check that your bath is turned off.",
      "points": 54
     }
    ]
@@ -464,16 +438,16 @@
      "text": "For: Dr. Quill, 2505"
     },
     {
-     "text": "From: 2403, 2404, 2501, 2506"
+     "text": "From: Sleep study volunteers"
     },
     {
-     "text": "Time: 4 AM"
+     "text": "Time: 4 PM"
     },
     {
      "gap": 8
     },
     {
-     "hand": "They would all like to talk to you about a dream. It is the same dream. You were in it, taking notes.",
+     "hand": "Two more guests have signed the list for tonight. They are in 2403 and 2506.",
      "points": 54
     }
    ]
@@ -514,10 +488,6 @@
       [
        "Telephone",
        "1 call"
-      ],
-      [
-       "Late checkout",
-       "None"
       ]
      ]
     },
@@ -529,10 +499,6 @@
     },
     {
      "gap": 10
-    },
-    {
-     "hand": "No hurry, Mrs. Strand.",
-     "points": 48
     }
    ]
   ]
@@ -547,7 +513,7 @@
   "pages": [
    [
     {
-     "hand": "Key turned up. It is in the Lost and Found drawer, right behind you.",
+     "hand": "The key is in the Lost and Found drawer, under the front desk.",
      "points": 70
     }
    ]
@@ -580,11 +546,11 @@
      "points": 48
     },
     {
-     "hand": "Guests on the floor below hear owls. We told them it was the pipes.",
+     "hand": "Guests on the floor below have complained about owls at night. Please keep your window shut.",
      "points": 46
     },
     {
-     "hand": "Please keep your door shut. There were leaves in the elevator again.",
+     "hand": "The porter found leaves in the elevator again this morning. Please wipe your shoes before you come in.",
      "points": 46
     },
     {
@@ -611,16 +577,16 @@
      "line": true
     },
     {
-     "text": "1. Ring back if the bell upstairs rings. Do not go up."
+     "text": "1. Answer the desk telephone within three rings."
     },
     {
-     "text": "2. The clock marked HERE is not broken."
+     "text": "2. Wind the tall clock on Sundays."
     },
     {
      "text": "3. Leave the front lamps on for late arrivals."
     },
     {
-     "text": "4. If somebody signs in twice, give them both rooms."
+     "text": "4. If two guests are booked into one room, give the second one 2406."
     }
    ],
    [
@@ -632,22 +598,17 @@
      "line": true
     },
     {
-     "text": "5. The luggage goes up by itself if you put it in the right room and stop looking at it."
+     "text": "5. Send heavy luggage up with the porter. Check the room number on the tag."
     },
     {
-     "text": "6. You are doing a fine job."
+     "text": "6. Lock the lost and found drawer at midnight."
     },
     {
      "gap": 16
     },
     {
-     "hand": "Who writes these?",
+     "hand": "Drawer lock is broken. Locksmith called Monday.",
      "points": 54
-    },
-    {
-     "hand": "You do.",
-     "points": 54,
-     "color": "7a2a22"
     }
    ]
   ]
@@ -669,22 +630,22 @@
      "line": true
     },
     {
-     "text": "Gloves, gray, 1 pair. Still warm."
+     "text": "Gloves, gray, 1 pair."
     },
     {
-     "text": "Spectacles. Everything looks closer than it is."
+     "text": "Reading spectacles, gold frame."
     },
     {
-     "text": "Key to 2508. Found on the stairs. Nobody has asked for it yet."
+     "text": "Key to 2508. Found on the stairs."
     },
     {
-     "text": "One hour, Sunday. Not claimed."
+     "text": "Umbrella, black. Left in the bar."
     },
     {
      "gap": 10
     },
     {
-     "small": "Please sign for anything you take. Nobody has."
+     "small": "Please sign the book for anything you collect."
     }
    ]
   ]
@@ -717,7 +678,7 @@
      "gap": 40
     },
     {
-     "small": "Four floors in the sky, and always a room.",
+     "small": "Guest rooms, dining room, library and ballroom",
      "center": true
     }
    ],
@@ -745,7 +706,7 @@
      "gap": 14
     },
     {
-     "small": "There is no 2507. Please do not ask at the desk."
+     "small": "There is no room 2507."
     }
    ],
    [
@@ -757,16 +718,16 @@
      "line": true
     },
     {
-     "text": "Room service answers any telephone."
+     "text": "For room service, pick up any house telephone."
     },
     {
-     "text": "The bar is open. Help yourself."
+     "text": "The bar is open to guests at all hours."
     },
     {
-     "text": "Dancing nightly in the ballroom."
+     "text": "There is dancing in the ballroom every evening."
     },
     {
-     "text": "Checkout is at eleven. No guest has needed it."
+     "text": "Checkout is at eleven."
     }
    ]
   ]
@@ -799,11 +760,11 @@
      "gap": 24
     },
     {
-     "text": "Six white boats. Five for hire.",
+     "text": "Six white boats for hire.",
      "center": true
     },
     {
-     "text": "Please do not wave to the sixth.",
+     "text": "Please stay seated while the boat is moving.",
      "center": true
     },
     {
@@ -844,14 +805,14 @@
      "gap": 24
     },
     {
-     "text": "Leaves Pier 9 at dusk. Returns at dusk.",
+     "text": "Leaves Pier 9 at dusk and returns at ten.",
      "center": true
     },
     {
      "gap": 24
     },
     {
-     "small": "Bring a coat. Bring a second coat.",
+     "small": "Bring a warm coat. Tickets are sold on the pier.",
      "center": true
     }
    ]
@@ -878,7 +839,7 @@
      "line": true
     },
     {
-     "text": "Palms, orchids and one very old fig.",
+     "text": "Palms, orchids and a fig tree planted in 1871.",
      "center": true
     },
     {
@@ -889,14 +850,14 @@
      "center": true
     },
     {
-     "text": "It closes when it likes.",
+     "text": "Last entry is at eleven.",
      "center": true
     },
     {
      "gap": 20
     },
     {
-     "small": "Children half price. Bees free.",
+     "small": "Children half price.",
      "center": true
     }
    ]
@@ -920,21 +881,21 @@
      "line": true
     },
     {
-     "text": "See Saturn through the great telescope.",
+     "text": "See Saturn through the 26-inch telescope.",
      "center": true
     },
     {
      "gap": 20
     },
     {
-     "text": "Tuesdays, Saturn sees you.",
+     "text": "Open to the public on Tuesdays from eight.",
      "center": true
     },
     {
      "gap": 20
     },
     {
-     "small": "Take the Hill trolley to the last stop, then keep going up.",
+     "small": "Take the Hill trolley to the last stop. The gate is a ten-minute walk uphill.",
      "center": true
     }
    ]
@@ -957,7 +918,7 @@
      "line": true
     },
     {
-     "hand": "Weather fine. Food fine. The view is just like the postcard, down to the person at the window.",
+     "hand": "The weather is fine and the food is good. We have a view of the river. We are home on Friday.",
      "points": 56
     },
     {
@@ -983,7 +944,7 @@
      "line": true
     },
     {
-     "hand": "Wish you were here. The desk says you are.",
+     "hand": "We arrived this afternoon. Your key has not turned up yet, but the desk is looking for it.",
      "points": 56
     },
     {
@@ -1009,7 +970,7 @@
      "line": true
     },
     {
-     "hand": "We danced until the music stopped, and then a while longer. Coming home soon, I expect.",
+     "hand": "There was a good band last night. We are staying a few days longer than planned.",
      "points": 56
     },
     {
@@ -1033,7 +994,7 @@
      "center": true
     },
     {
-     "small": "Late City Edition. Three cents. All the news that has happened so far.",
+     "small": "Late City Edition. Three cents.",
      "center": true
     },
     {
@@ -1045,11 +1006,11 @@
      "center": true
     },
     {
-     "text": "Office workers across the avenue report a lit window that moves from floor to floor. \"It goes up, it stops, it goes up again,\" said one. \"Like somebody looking for something. Or enjoying themselves.\"",
+     "text": "Office workers across the avenue have reported lights in the tower late at night. Most of its floors have been unlet since the spring.",
      "points": 36
     },
     {
-     "text": "The owners could not be reached. Their telephone was answered, but only by breathing and then, politely, a dial tone.",
+     "text": "A spokesman for the owners said that cleaners work there after hours and that the elevators are tested once a week.",
      "points": 36
     },
     {
@@ -1060,7 +1021,7 @@
      "points": 36
     },
     {
-     "text": "Dusk, clearing to dusk. Tomorrow, the same.",
+     "text": "Clear this evening, with light winds. Tomorrow mild, with rain by nightfall.",
      "points": 36
     }
    ],
@@ -1073,27 +1034,27 @@
      "line": true
     },
     {
-     "title": "Bridge Traffic Light, Then None",
+     "title": "Bridge Traffic Light on Tuesday",
      "points": 36
     },
     {
-     "text": "Toll collectors counted nine cars on Tuesday and nine cars leaving. The cars were not the same nine.",
+     "text": "Toll collectors counted 9,140 cars on Tuesday, the lowest figure for a weekday this year. The bridge authority put it down to fog.",
      "points": 31
     },
     {
-     "title": "Record Falls at Arcade",
+     "title": "New Record at Arcade",
      "points": 36
     },
     {
-     "text": "A player signing as IVY has again beaten the top score at a game that was switched off at the time.",
+     "text": "The top score on one of the machines at the level 12 arcade was beaten on Saturday for the second time this month.",
      "points": 31
     },
     {
-     "title": "Hotel Keeps Its Record",
+     "title": "Hotel to Repaint Halls",
      "points": 36
     },
     {
-     "text": "The Evenholm has marked another year without a single guest checking out. The management credits the beds.",
+     "text": "The Evenholm will repaint its guest corridors next month. All rooms will stay open during the work, the management said.",
      "points": 31
     }
    ],
@@ -1106,34 +1067,34 @@
      "line": true
     },
     {
-     "text": "FOUND. One hour, on a Sunday. Describe to claim. Evenholm Hotel, front desk.",
+     "text": "FOUND. Man's gray gloves, one pair. Evenholm Hotel, front desk.",
      "points": 31
     },
     {
-     "text": "WANTED. Night clerk. Must be used to quiet. Must already work here.",
+     "text": "WANTED. Night clerk. Experience with a switchboard helpful. Apply to the night manager, Evenholm Hotel.",
      "points": 31
     },
     {
-     "text": "FOR SALE. Grandfather clock, strikes thirteen. Owner has got used to it and no longer hears the others.",
+     "text": "FOR SALE. Grandfather clock, walnut, good order. $40 or best offer.",
      "points": 31
     },
     {
-     "text": "PERSONAL. To the lady on the stairs: after you.",
+     "text": "PERSONAL. Ruth, please write to your sister in Albany.",
      "points": 31
     },
     {
      "line": true
     },
     {
-     "title": "Tomorrow's Crossword",
+     "title": "Today's Crossword",
      "points": 36
     },
     {
-     "text": "1 Across. Where you are (4).",
+     "text": "1 Across. A place to stay (5).",
      "points": 31
     },
     {
-     "text": "1 Down. Who else is (8).",
+     "text": "1 Down. Entrance room (4).",
      "points": 31
     }
    ]
@@ -1154,23 +1115,23 @@
      "center": true
     },
     {
-     "small": "Later City Edition. Three cents. A few things have changed.",
+     "small": "Final City Edition. Three cents.",
      "center": true
     },
     {
      "line": true
     },
     {
-     "title": "Guest Arrives at Evenholm",
+     "title": "Bridge Toll to Rise in March",
      "points": 50,
      "center": true
     },
     {
-     "text": "A guest stepped out of the elevator this evening, crossed the hall, and stopped at the newspaper stand by the dining room. No luggage was seen.",
+     "text": "The bridge authority voted on Monday to raise the toll for passenger cars from 25 to 30 cents, beginning on the first of March.",
      "points": 36
     },
     {
-     "text": "\"We are so pleased,\" said the front desk. The guest turned the stand once and read the front page, and is understood to be reading it still.",
+     "text": "The authority said the money will pay for new lamps and for repairs to the north walkway. Trucks and buses will pay the same as before.",
      "points": 36
     },
     {
@@ -1181,7 +1142,7 @@
      "points": 36
     },
     {
-     "text": "Dusk. A draft on the left side.",
+     "text": "Rain tomorrow evening. Mild.",
      "points": 36
     }
    ],
@@ -1194,11 +1155,11 @@
      "line": true
     },
     {
-     "title": "Moving Light Found",
+     "title": "Elevator Inspections Finished",
      "points": 36
     },
     {
-     "text": "The window seen moving through the tower has come to rest on level 22. Neighbors say it suits it there.",
+     "text": "City inspectors have finished their yearly check of elevators on the avenue. No faults were found in the tower.",
      "points": 31
     },
     {
@@ -1206,7 +1167,7 @@
      "points": 36
     },
     {
-     "text": "Yesterday's paper said the tower was empty. The Lantern regrets the error, and says good evening.",
+     "text": "Yesterday's paper gave the wrong hours for Pell Hill Observatory. It is open to the public on Tuesdays from eight.",
      "points": 31
     },
     {
@@ -1214,7 +1175,7 @@
      "points": 36
     },
     {
-     "text": "No games were played. The pins won.",
+     "text": "The league games planned for Thursday have been moved to the following week.",
      "points": 31
     }
    ]
@@ -1256,9 +1217,8 @@
      "gap": 14
     },
     {
-     "hand": "Must not stay longer!",
-     "points": 54,
-     "color": "a03028"
+     "hand": "Library book, to return Monday",
+     "points": 54
     }
    ]
   ]
@@ -1273,11 +1233,8 @@
   "pages": [
    [
     {
-     "hand": "So kind of you to bring it up. We had started to unpack without it.",
+     "hand": "Thank you for bringing the case up. We found everything in order.",
      "points": 60
-    },
-    {
-     "small": "Something for your trouble. Do spend it downstairs."
     }
    ]
   ]
@@ -1293,7 +1250,7 @@
   "pages": [
    [
     {
-     "hand": "Property of the next person to open this.",
+     "hand": "If found, please return to the Evenholm Hotel.",
      "points": 76
     }
    ]

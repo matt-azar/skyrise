@@ -9,7 +9,7 @@ const NUMBERS: Array[Array] = [
 	["pumps", "Pump room", ["pumps", "pumps_2"]],
 	["tickets", "Tickets", ["tickets", "tickets_2"]],
 	["well", "The Well", ["well", "well_2"]],
-	["ten", "10", ["ten"]],
+	["ten", "Office", ["ten"]],
 ]
 const CRADLE := Vector3(0, 1.605, 0.085)
 
@@ -46,7 +46,7 @@ func _ready() -> void:
 	var card := rounded(Vector3(0.17, 0.115, 0.004), 0.001, Vector3(0.23, 1.42, 0.004), "#ece6d4 r0.7")
 	card.name = "Card"
 	for i: int in NUMBERS.size():
-		var line := words("%d  %s" % [i + 1, NUMBERS[i][1]], 0.017 if i < 4 else 0.026, Vector3(0.155, 1.462 - i * 0.021, 0.0065), Color("2a2622") if i < 4 else Color("8a2f3a"), "typed" if i < 4 else "hand")
+		var line := words("%d  %s" % [i + 1, NUMBERS[i][1]], 0.017, Vector3(0.155, 1.462 - i * 0.021, 0.0065), Color("2a2622"), "typed")
 		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_voice = Voice.add_to(self, CRADLE)
 	_voice.earshot = 3.0
@@ -91,14 +91,13 @@ func dial(which: int) -> void:
 	if number[0] == room:
 		_voice.speak("aquarium_keepers/busy")
 		return
-	if number[0] != "well": # That one is picked up at once.
-		sound("aquarium_ringing", CRADLE, -14.0)
-		for phone: Node in get_tree().get_nodes_in_group(GROUP):
-			if phone != self and phone.get(&"room") == number[0]:
-				(phone as Prop).sound("aquarium_phone_bell", CRADLE)
-		await get_tree().create_timer(3.4, false).timeout
-		if _call != this_call:
-			return
+	sound("aquarium_ringing", CRADLE, -14.0)
+	for phone: Node in get_tree().get_nodes_in_group(GROUP):
+		if phone != self and phone.get(&"room") == number[0]:
+			(phone as Prop).sound("aquarium_phone_bell", CRADLE)
+	await get_tree().create_timer(3.4, false).timeout
+	if _call != this_call:
+		return
 	var lines: Array = number[2]
 	var before := int(calls.get(number[0], 0))
 	calls[number[0]] = before + 1

@@ -1,25 +1,19 @@
 class_name HauntedIvy
 extends Prop
-## Ivy that has grown into a word. It grows into others when nobody looks, and
-## says thank you once a plant has been watered.
+## Ivy on wires, trained into a word as a display for funerals.
 
+const WORD := "REST"
 const HIGH := 0.8
 ## Strokes of each letter on a grid 4 wide and 6 high.
 const LETTERS: Dictionary[String, Array] = {
-	"S": [[4, 5, 3, 6, 1, 6, 0, 5, 0, 4, 4, 2, 4, 1, 3, 0, 1, 0, 0, 1]], "T": [[0, 6, 4, 6], [2, 6, 2, 0]], "A": [[0, 0, 2, 6, 4, 0], [1, 2.4, 3, 2.4]], "Y": [[0, 6, 2, 3, 4, 6], [2, 3, 2, 0]],
-	"E": [[4, 6, 0, 6, 0, 0, 4, 0], [0, 3, 3, 3]], "H": [[0, 0, 0, 6], [4, 0, 4, 6], [0, 3, 4, 3]], "U": [[0, 6, 0, 1, 1, 0, 3, 0, 4, 1, 4, 6]], "N": [[0, 0, 0, 6, 4, 0, 4, 6]],
-	"G": [[4, 5, 3, 6, 1, 6, 0, 5, 0, 1, 1, 0, 3, 0, 4, 1, 4, 2.6, 2.4, 2.6]], "R": [[0, 0, 0, 6, 3, 6, 4, 5, 4, 4, 3, 3, 0, 3], [2, 3, 4, 0]], "I": [[2, 0, 2, 6]], "K": [[0, 0, 0, 6], [4, 6, 0, 2.6], [1.2, 3.4, 4, 0]],
+	"R": [[0, 0, 0, 6, 3, 6, 4, 5, 4, 4, 3, 3, 0, 3], [2, 3, 4, 0]], "E": [[4, 6, 0, 6, 0, 0, 4, 0], [0, 3, 3, 3]], "S": [[4, 5, 3, 6, 1, 6, 0, 5, 0, 4, 4, 2, 4, 1, 3, 0, 1, 0, 0, 1]], "T": [[0, 6, 4, 6], [2, 6, 2, 0]],
 }
-
-var word := 0
 
 var _leaves: MultiMeshInstance3D
 var _stems: MeshInstance3D
-var _handle: Interactable
 
 
 func _ready() -> void:
-	remember()
 	_stems = part(null, Vector3.ZERO)
 	_leaves = MultiMeshInstance3D.new()
 	_leaves.multimesh = MultiMesh.new()
@@ -32,32 +26,18 @@ func _ready() -> void:
 	var outline := PackedVector2Array([Vector2(0, -0.035), Vector2(0.03, -0.022), Vector2(0.042, 0.004), Vector2(0.022, 0.01), Vector2(0.0, 0.05), Vector2(-0.022, 0.01), Vector2(-0.042, 0.004), Vector2(-0.03, -0.022)])
 	_leaves.multimesh.mesh = HauntedShapes.prism(outline, 0.002, green)
 	add_child(_leaves)
-	_handle = handle("Read the ivy", Vector3(2.9, 1.0, 0.12), Vector3(0, 0, 0.05), func(_by: Player) -> void:
+	handle("Read the ivy", Vector3(2.9, 1.0, 0.12), Vector3(0, 0, 0.05), func(_by: Player) -> void:
 		sound("greenhouse_leaves", Vector3.ZERO, -14.0)
-		Captions.say(self, ["It has been trained, or has trained itself.", "The leaves turn over, one by one.", "It is still growing. Slowly, and with a point to make."].pick_random()))
-	HauntedHouse.behind_back(self, 31.0, Vector3(0, 0, 0.1), func() -> void:
-		grow((word + 1) % 4))
-	HauntedSupper.hear(self, func(what: StringName, _about: Dictionary) -> void:
-		if what == &"table_plant_alive":
-			grow(4))
-	grow(0)
+		Captions.say(self, "The ivy is tied to wires that spell REST."))
+	_grow()
 
 
-func capture() -> Variant:
-	return word
-
-
-func restore(state: Variant) -> void:
-	grow(int(state))
-
-
-func grow(to: int) -> void:
-	word = to
-	var text: String = HauntedSupper.data().ivy[to]
-	var unit := HIGH / 6.0 * (1.0 if text.length() < 6 else 0.78)
+func _grow() -> void:
+	var text := WORD
+	var unit := HIGH / 6.0
 	var wide := text.length() * 5.4 * unit - 1.4 * unit
 	var dice := RandomNumberGenerator.new()
-	dice.seed = to + 3
+	dice.seed = 3
 	var spots: Array[Transform3D] = []
 	var tool := SurfaceTool.new()
 	for i: int in text.length():

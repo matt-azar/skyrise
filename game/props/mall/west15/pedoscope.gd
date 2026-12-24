@@ -82,14 +82,14 @@ class Bones extends Control:
 
 	func remark() -> String:
 		match worn:
-			"tap": return "Four steel plates, and a pair of feet that would rather be elsewhere."
-			"rubber": return "Two feet, two boots, one small fish."
-			"clog": return "Feet, wood, and a woodworm on its way out."
-			"pump_red": return "Everything has been moved to the front."
-			"slipper": return "No nails, no seams. There is a sock in there, folded very small."
-			"sneaker_pink": return "Air, mostly."
-			"brogue_tan": return "Your feet. And, pressed into the leather, the shape of someone else's."
-		return "Your own shoes. There is a dime in the left one. You had wondered."
+			"tap": return "There are four steel plates under your feet."
+			"rubber": return "There is a small plastic fish in the left boot."
+			"clog": return "The wood shows a line of nails."
+			"pump_red": return "There is a nail in each heel."
+			"slipper": return "There are no nails in these."
+			"sneaker_pink": return "There are air cushions in the soles."
+			"brogue_tan": return "The soles have been replaced once."
+		return "Your own shoes. There is a dime in the left one."
 
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color("031008"))
@@ -99,10 +99,7 @@ class Bones extends Control:
 		draw_circle(Vector2(200, 205), 215.0, Color(0.1, 0.42, 0.2, 0.35 * flicker))
 		for side: float in [-1.0, 1.0]:
 			_shoe(side, flicker)
-			_foot(side, flicker, 1.0)
-		if worn == "brogue_tan":
-			for side: float in [-1.0, 1.0]:
-				_foot(side, flicker * 0.22, 1.13)
+			_foot(side, flicker)
 		for i: int in 60: # Grain.
 			draw_rect(Rect2(randf() * 400.0, randf() * 400.0, 2, 2), Color(INK, 0.16 * flicker))
 		draw_arc(Vector2(200, 200), 197.0, 0, TAU, 60, Color("031008"), 26.0)
@@ -119,21 +116,21 @@ class Bones extends Control:
 		draw_circle(to, wide * 0.56, tint)
 
 	## Bones lie from the big toe inside to the little toe outside.
-	func _foot(side: float, bright: float, big: float) -> void:
+	func _foot(side: float, bright: float) -> void:
 		var heel := Vector2(-4, 318)
-		_bone(side, heel, heel + Vector2(2, -36), 34.0 * big, bright * 0.8)
-		_bone(side, Vector2(-8, 262), Vector2(12, 258), 25.0 * big, bright * 0.8)
-		_bone(side, Vector2(-16, 236), Vector2(22, 244), 17.0 * big, bright * 0.8)
+		_bone(side, heel, heel + Vector2(2, -36), 34.0, bright * 0.8)
+		_bone(side, Vector2(-8, 262), Vector2(12, 258), 25.0, bright * 0.8)
+		_bone(side, Vector2(-16, 236), Vector2(22, 244), 17.0, bright * 0.8)
 		for i: int in 5:
 			var base := Vector2(-22.0 + i * 12.0, 222.0 + i * 5.0)
 			var knuckle := Vector2(-31.0 + i * 16.5, 150.0 + absf(i - 1.0) * 8.0)
-			_bone(side, base, knuckle, (13.0 if i == 0 else 7.5) * big, bright)
+			_bone(side, base, knuckle, 13.0 if i == 0 else 7.5, bright)
 			var way := Vector2(0, -1).rotated((wiggle * 0.42 + sin(i * 1.4) * 0.04) * (1.0 if i % 2 == 0 else 0.7) * side)
 			var from := knuckle + Vector2(0, -11)
 			var parts := 2 if i == 0 else 3
 			for j: int in parts:
 				var long := (24.0 if i == 0 else 16.0 - i * 1.2) * (1.0 - j * 0.2)
-				_bone(side, from, from + way * long, ((12.0 if i == 0 else 6.5) - j) * big, bright)
+				_bone(side, from, from + way * long, (12.0 if i == 0 else 6.5) - j, bright)
 				from += way * (long + 9.0)
 
 	func _shoe(side: float, bright: float) -> void:

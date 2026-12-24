@@ -8,7 +8,7 @@ const LIMIT := Vector2(0.68, 0.5)
 const SHELF := -0.4
 const SPEED := 0.55
 const HINT := "[1]-[4]  Pick a magnet      [W] [A] [S] [D]  Slide it      [Space]  Take the forecast"
-const PRESSURES: Dictionary[String, float] = {"sun": -0.85, "cloud": 0.1, "fog": 0.8, "question": PI, "none": -0.3}
+const PRESSURES: Dictionary[String, float] = {"sun": -0.85, "cloud": 0.1, "fog": 0.8, "question": 0.3, "none": -0.3}
 
 var picked := 0
 ## The last magnet moved, which leads the forecast.
@@ -142,30 +142,25 @@ func _refresh() -> void:
 	var others := PackedStringArray()
 	for i: int in 4:
 		if i != lead and not zone_of(i).is_empty():
-			others.append("%s, %s" % [["Sun", "Cloud", "Fog", "Unknown"][i], String(zone_of(i)).capitalize().to_lower()])
+			others.append("%s, %s" % [["Sun", "Cloud", "Fog", "Unsettled"][i], String(zone_of(i)).capitalize().to_lower()])
 	_also.text = "" if others.is_empty() else "Also: " + ". ".join(others) + "."
 
 
 func _tap() -> void:
 	sound("radio_tap_glass", _barometer.position, -6.0)
 	var goal := PRESSURES[symbol()]
-	var moved := absf(goal - _pressure) > 0.05
 	_pressure = goal
 	var tween := create_tween()
 	tween.tween_property(_barometer, "rotation:z", goal + 0.12, 0.12).set_delay(0.1)
 	tween.tween_property(_barometer, "rotation:z", goal, 0.5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	Captions.say(self, "It agrees with the map now." if moved else "It has nothing to add.")
 
 
-## A gust every second or two. The dial loses its head over an unknown midtown.
+## A gust every second or two.
 func _gust() -> void:
-	var strange := lead == 3 and zone_of(3) == "midtown"
 	var knots := randf_range(3, 11) if randf() < 0.75 else randf_range(14, 27)
-	if strange:
-		knots = randf_range(40, 60)
 	var tween := create_tween()
 	tween.tween_property(_wind, "rotation:z", lerpf(2.2, -2.2, knots / 60.0), randf_range(0.5, 1.3)).set_trans(Tween.TRANS_SINE)
-	_speed.text = "CALM" if strange else "%d KNOTS" % knots
+	_speed.text = "%d KNOTS" % knots
 
 
 func _typed(at: Vector3, height: float) -> Label3D:
@@ -202,7 +197,6 @@ func _make_instruments() -> void:
 	for mark: Array in [["RAIN", 0.8], ["CHANGE", 0.0], ["FAIR", -0.8]]:
 		var way: float = mark[1]
 		words(mark[0], 0.017, glass + Vector3(sin(-way), cos(way), 0) * 0.095, RadioNews.INK, "sign").rotation.z = way
-	words("NOT SAID", 0.012, glass + Vector3(0, -0.1, 0), RadioNews.RED, "sign")
 	_barometer = pivot(glass + Vector3(0, 0, 0.004))
 	box(Vector3(0.005, 0.12, 0.002), Vector3(0, 0.035, 0), "#2a2018 r0.4", _barometer)
 	_barometer.rotation.z = _pressure

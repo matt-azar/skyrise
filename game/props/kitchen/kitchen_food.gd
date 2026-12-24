@@ -95,7 +95,7 @@ func _use(player: Player) -> void:
 		return
 	if spec.get("frozen", false) and not data.hot:
 		Sounds.play(player.camera, "click", Vector3(0, -0.1, -0.3), -8.0, 0.7)
-		Captions.say(self, "Frozen solid. Your teeth advise against it.")
+		Captions.say(self, "It is frozen solid.")
 		return
 	if not data.get("tasted", false):
 		data.tasted = true

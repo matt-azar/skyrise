@@ -45,7 +45,7 @@ func _mind_the_wings() -> void:
 
 func play() -> void:
 	if is_playing:
-		say("Hush. It has started.", 1.6)
+		say("The play has already started.", 1.6)
 		return
 	is_playing = true
 	set_process(true)
@@ -65,7 +65,6 @@ func play() -> void:
 			return
 	_part_curtains(false)
 	create_tween().tween_property(_light, ^"light_energy", 0.0, 1.6)
-	sound(N + "claps", Vector3(0, 0, 1.6), -10.0) # From behind the audience.
 	if not await pause(2.0):
 		return
 	_light.hide()

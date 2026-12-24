@@ -1,8 +1,8 @@
 extends HauntedFitted
-## The icebox: milk for the cat, and what is left of other dinners.
+## The icebox: milk for the cat, and some leftovers.
 
 const LEFTOVERS: Array[Array] = [
-	["Aspic", "Something is in the aspic. It moves when you do.", "#8a5a28 r0.05 a0.7"], ["Half a pie", "For O., when he gets here. Dated 1884.", "#a87838 r0.8"], ["A covered bowl", "Under the cloth: a smaller covered bowl.", "#b8a888 r0.4"],
+	["Aspic", "An egg and some tongue in aspic.", "#8a5a28 r0.05 a0.7"], ["Half a pie", "Mutton pie. A slip says it is for Obadiah.", "#a87838 r0.8"], ["A covered bowl", "Cold boiled potatoes.", "#b8a888 r0.4"],
 ]
 
 
@@ -24,7 +24,7 @@ func _ready() -> void:
 		bottle.verb = "Drink"
 		bottle.on_use = func(by: Player) -> void:
 			Sounds.play(by.camera, "glug", Vector3.ZERO, -10.0)
-			Captions.say(self, "Cold and sweet. Leave some for the cat.")
+			Captions.say(self, "The milk is cold and fresh.")
 		Hands.of(player).take(bottle))
 	for i: int in 3:
 		var left := i < 1
@@ -33,7 +33,7 @@ func _ready() -> void:
 		handle("Look at the " + String(LEFTOVERS[i][0]).to_lower().trim_prefix("a "), Vector3(0.34, 0.2, 0.32), at + Vector3(0, 0.1, 0), func(_by: Player) -> void: Captions.say(self, LEFTOVERS[i][1]))
 	handle("Touch the ice", Vector3(0.36, 0.34, 0.32), Vector3(-0.24, 1.0, 0), func(_by: Player) -> void:
 		sound("ice", Vector3(-0.2, 1, 0), -12.0)
-		Captions.say(self, "It has not melted since 1911. There is a small fish in it."))
+		Captions.say(self, "The ice is solid. There is a small fish frozen in it."))
 	HotelFood.ball(self, Vector3(0.02, 0.03, 0.09), Vector3(-0.24, 1.0, 0.02), "#7a8a8a r0.3 m0.4", 10)
 
 

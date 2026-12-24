@@ -23,7 +23,7 @@ func _ready() -> void:
 			Hands.of(player).take(make())
 			sound("page", Vector3.ZERO, -14.0)
 		else:
-			Captions.say(self, "Found, and lost again."))
+			Captions.say(self, "It has already been taken."))
 
 
 func make() -> Held:
@@ -61,8 +61,6 @@ func _umbrella() -> Held:
 		held.transform = held.pose
 		Sounds.play(held, "museum_wings", Vector3.ZERO, -8.0, 0.8)
 		Hands.of(player).describe()
-		if open:
-			Captions.say(held, "Indoors. That will be seven years of something.")
 	return held
 
 
@@ -111,7 +109,7 @@ func _globe() -> Held:
 			tween.tween_property(held, "rotation:z", 0.2 if i % 2 == 0 else -0.2, 0.06)
 		tween.tween_property(held, "rotation:z", 0.0, 0.08)
 		if int(held.data.shakes) == 2:
-			Captions.say(held, "A tiny Perpetua Galleria. Whoever made it got the number of floors wrong.")
+			Captions.say(held, "A model of the Perpetua Galleria, with five floors.")
 	return held
 
 
@@ -137,7 +135,7 @@ func _bear() -> Held:
 		var tween := held.create_tween()
 		tween.tween_property(held, "scale", Vector3(0.85, 1.05, 0.85), 0.12)
 		tween.tween_property(held, "scale", Vector3.ONE, 0.25)
-		Captions.say(held, ["The tag says HOLD UNTIL CLAIMED.", "It squeaks. It means it."].pick_random())
+		Captions.say(held, "The tag says HOLD UNTIL CLAIMED.")
 	return held
 
 

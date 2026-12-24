@@ -37,7 +37,7 @@ func _ready() -> void:
 			_show()
 			sound("rome_capitol_dagger", Vector3(0, 0.5, 0), -5.0)
 			Hands.of(player).take(RomeCapitol.held_dagger())
-			Captions.say(self, "Somebody has scratched “seventeen” on the guard, and then tried to scratch it off.", 4.5))
+			Captions.say(self, "The number seventeen is scratched on the guard.", 4.5))
 	elif not text.is_empty():
 		_scroll = Document.new()
 		_scroll.name = "Scroll"

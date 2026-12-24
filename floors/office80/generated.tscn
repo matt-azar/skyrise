@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 413d40c42bfd88a70f12a95821f7559b as 0525e2e8ad299b192296cf3fc4c459c1
+; built from 3b780cd0ec34fefda949970d8d2d9137 as 162fcf65d7d33c1e446b8ebfddd7b06a
 
 [ext_resource type="Material" path="res://art/materials/ceiling.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_2"]
@@ -4447,16 +4447,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.95, 0.74, 1.2)
 [node name="Photo2" parent="Props" unique_id=1152929988 instance=ExtResource("ext_83")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.9, 0.74, 6.6)
 art = "photo_dog"
-written = "Biscuit. Good boy."
+written = "Biscuit, 1983"
 
 [node name="Photo3" parent="Props" unique_id=1152929989 instance=ExtResource("ext_83")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.05, 0.74, -12.82)
-written = "Came with the frame."
 
 [node name="PhotoIvy" parent="Props" unique_id=1410335562 instance=ExtResource("ext_83")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 13.98, 4.74, -1.55)
 art = "photo_party"
-written = "Everyone, 1987"
+written = "Office party, 1985"
 
 [node name="Cube" parent="Props" unique_id=103148071 instance=ExtResource("ext_90")]
 transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -16.9, 0.74, 12.15)
@@ -4534,7 +4533,7 @@ raised = true
 
 [node name="Tagline" parent="Props" unique_id=2126645100 instance=ExtResource("ext_99")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.88, 1.12, 4.2)
-text = "We have it on file."
+text = "Insurance since 1871"
 height = 0.08
 raised = true
 
@@ -4559,7 +4558,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.9
 upper = PackedStringArray("office80_paper/while_out", "office80_paper/elevator")
 lower = PackedStringArray("office80_paper/adjuster")
 upper_label = "TODAY"
-lower_label = "SOME DAY"
+lower_label = "LATER"
 
 [node name="Sofa" parent="Props" unique_id=103716657 instance=ExtResource("ext_103")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, 1.95)
@@ -4608,8 +4607,8 @@ height = 0.05
 
 [node name="SignComputer" parent="Props" unique_id=285310376 instance=ExtResource("ext_99")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.89, 1.7, 8.65)
-text = "COMPUTERS
-Keep cool"
+text = "COMPUTER ROOM
+Keep door shut"
 height = 0.045
 
 [node name="SignConference" parent="Props" unique_id=475807249 instance=ExtResource("ext_99")]
@@ -4903,7 +4902,7 @@ lower = PackedStringArray("office80_paper/dictation")
 
 [node name="SignQuill" parent="Props" unique_id=670024608 instance=ExtResource("ext_99")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.3, 2.3, -4.89)
-text = "ACCURACY IS A KINDNESS"
+text = "CHECK EVERY FIGURE"
 height = 0.1
 raised = true
 
@@ -5091,7 +5090,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.76, -9.6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0.76, -9.6)
 upper = PackedStringArray("office80_paper/complaint")
 lower = PackedStringArray("office80_paper/claim_day")
-lower_label = "STILL IN"
+lower_label = "PENDING"
 
 [node name="Cart" parent="Props" unique_id=103126834 instance=ExtResource("ext_66")]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 4.4, 0, -8.2)
@@ -5910,7 +5909,7 @@ height = 0.06
 
 [node name="SignQuiet" parent="Props" unique_id=670024385 instance=ExtResource("ext_99")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1, 6.4, 8.89)
-text = "THEY ARE RESTING"
+text = "QUIET PLEASE"
 raised = true
 
 [node name="ReadPlant" parent="Props" unique_id=488886947 instance=ExtResource("ext_130")]
@@ -6167,10 +6166,10 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 13.5
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.2, 4.74, -1.1)
 opening = "October 17, 1986
 
-To:   Whoever is present
+To:   Mr. Pruitt
 
-I kept your desk the way you left it.
-The others said you would not be long, so"
+I have finished the cards for aisles 1 to 6.
+The rest are in the tray on my desk, and"
 
 [node name="IvyDeskPh" parent="Props" unique_id=594778719 instance=ExtResource("ext_82")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.2, 4.74, -0.5)
@@ -6264,8 +6263,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 4.76, 12.35)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 4.76, 12.2)
 upper = PackedStringArray("office80_archive/aisles")
 lower = PackedStringArray("office80_paper/adjuster")
-upper_label = "MEND"
-lower_label = "LEAVE"
+upper_label = "TO MEND"
+lower_label = "DONE"
 
 [node name="BenchStapler" parent="Props" unique_id=532512355 instance=ExtResource("ext_106")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 4.76, 12.2)

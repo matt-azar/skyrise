@@ -35,13 +35,13 @@
      "gap": 10
     },
     {
-     "text": "Stop at the station with the green lamp, engine beside it. Set the points before the right-hand curve."
+     "text": "Stop with the engine beside the station that has the green lamp. Set the points before the right-hand curve."
     },
     {
-     "text": "The middle line bends sharply. Notch 3 is brisk. Notch 4 is an incident."
+     "text": "The middle line has a sharp bend. Use notch 3 or lower, or the train will come off."
     },
     {
-     "small": "Six stops earns the whistle."
+     "small": "Make six stops to win the whistle."
     }
    ]
   ]
@@ -68,13 +68,13 @@
      "text": "2. Every extra turn makes it faster."
     },
     {
-     "text": "3. Every extra turn may be the last."
+     "text": "3. If you wind it too far, the spring breaks."
     },
     {
-     "text": "4. Pull the lever. It winds the rest."
+     "text": "4. Pull the lever to start. It winds the other runners."
     },
     {
-     "small": "The snail has never won. The snail has never minded."
+     "small": "Please return the runners to the start."
     }
    ]
   ]
@@ -92,10 +92,10 @@
      "title": "The Long Way Down"
     },
     {
-     "text": "It's a round. Let one marble go. When the lamp turns green, let go another."
+     "text": "This run plays a round. Let one marble go. When the lamp turns green, let go another."
     },
     {
-     "small": "Record: four voices. Nobody singing."
+     "small": "Up to four marbles can play together."
     }
    ]
   ]
@@ -119,7 +119,7 @@
      "text": "Scale 1:32. Please do not tap on the roof."
     },
     {
-     "small": "The figure was not included. We have asked."
+     "small": "Display model. Not for sale."
     }
    ]
   ]
@@ -134,10 +134,10 @@
   "pages": [
    [
     {
-     "hand": "To whoever turns them all to face the door at night: please stop. It takes me an hour."
+     "hand": "Please straighten these before you close, and tuck the price tags in."
     },
     {
-     "hand": "- mornings"
+     "hand": "- morning shift"
     }
    ]
   ]
@@ -161,16 +161,16 @@
      "text": "[x] Sweep under the train"
     },
     {
-     "text": "[x] Unwind the teeth"
+     "text": "[x] Put the balls back in the bin"
     },
     {
-     "text": "[x] Count the answer balls (5?)"
+     "text": "[x] Count the answer balls (4)"
     },
     {
-     "text": "[x] Do not ask the balls about the count"
+     "text": "[x] Switch off the train"
     },
     {
-     "text": "[x] Say good night to the shelf"
+     "text": "[x] Lock the register"
     },
     {
      "text": "[  ] Lights"
@@ -179,7 +179,7 @@
      "gap": 8
     },
     {
-     "hand": "Can't find the switch. They've always been on?"
+     "hand": "I could not find the light switch. Please show me tomorrow."
     }
    ]
   ]
@@ -201,13 +201,13 @@
      "line": true
     },
     {
-     "text": "Guess the gobstoppers. Guess as often as you like. The jar isn't going anywhere."
+     "text": "Guess how many gobstoppers are in the jar. You may guess as often as you like."
     },
     {
-     "text": "Winners get their picture taken, and may add one."
+     "text": "The winner gets a picture and adds one gobstopper."
     },
     {
-     "small": "Hint: they were put in neatly, 14 layers deep, by someone with a great deal of time. Then one more went on top."
+     "small": "Hint: they are packed in 14 even layers, with one more on top."
     }
    ]
   ]
@@ -228,10 +228,10 @@
      "line": true
     },
     {
-     "text": "Fill a bag to 8.0 ounces, on the nose, and win a ribbon."
+     "text": "Fill a bag to exactly 8.0 ounces and win a ribbon."
     },
     {
-     "small": "Eating the difference is allowed. It is most of the sport."
+     "small": "If you go over, you may eat the difference."
     }
    ]
   ]
@@ -253,16 +253,16 @@
      "line": true
     },
     {
-     "text": "Start it. Wait. The needle climbs."
+     "text": "Start the puller and watch the needle."
     },
     {
-     "text": "In the pink band the taffy is satin. Stop, and cut a piece."
+     "text": "When it reaches the pink band, the taffy is ready. Stop the puller and cut a piece."
     },
     {
-     "text": "Past it, the taffy gives up."
+     "text": "Past the pink band, the taffy dries out."
     },
     {
-     "small": "Do not name the taffy."
+     "small": "Keep hands clear of the arms."
     }
    ]
   ]
@@ -277,13 +277,13 @@
   "pages": [
    [
     {
-     "hand": "Jar was 519 when I locked up."
+     "hand": "The jar has 519 in it."
     },
     {
-     "hand": "Jar was 519 when I opened."
+     "hand": "Please don't leave this note on the counter."
     },
     {
-     "hand": "So who is in the pictures?"
+     "hand": "The camera needs film."
     }
    ]
   ]

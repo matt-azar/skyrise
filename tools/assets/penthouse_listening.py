@@ -17,21 +17,21 @@ GREEN, INK, CREAM, RUST, BRASS, NIGHT, PALE = (28, 60, 52), (20, 25, 27), (222, 
 
 ALBUMS = [
     ("The Girl with\nthe Flaxen Hair", "Debussy", "Alfred Cortot, piano", "1919",
-     "A prelude of two pages. Mr. Cortot takes his time over both of them. Listen for the end, which does not so much finish as leave the room."),
+     "The eighth prelude of the first book, published in 1910. Mr. Cortot plays it slowly."),
     ("First\nArabesque", "Debussy", "Ada Sassoli, harp", "1920",
-     "Written for piano, borrowed by the harp, never given back. Best played while something else is getting ready."),
+     "Written for piano and arranged here for the harp."),
     ("Sarabande\nin C", "Bach", "Pablo Casals, cello", "1915",
-     "One player and no company. Put the lamp out first. It is easier to hear where the walls are."),
+     "From the third suite for unaccompanied cello."),
     ("Reverie", "Schumann", "Mischa Elman, violin", "1911",
-     "For the hour after the guests have gone. If the guests have not come, it will do for that too."),
+     "From the Scenes from Childhood, arranged for violin and piano."),
     ("Mazurka in\nC-sharp Minor", "Chopin", "Sergei Rachmaninoff, piano", "1923",
-     "A dance for one person who remembers dancing with two. Under two minutes. Most people play it twice."),
+     "A Polish dance in three time."),
     ("All Alone", "Waltz", "Paul Whiteman and his Orchestra", "1924",
-     "A waltz for a telephone that does not ring. The whole orchestra came to say so."),
+     "A waltz by Irving Berlin, played by the full orchestra."),
     ("Tin Roof\nBlues", "Slow drag", "The Original Memphis Five", "1923",
-     "Five men make the sound of rain on a roof they no longer live under. Do not hurry it."),
+     "A slow blues for dancing."),
     ("Dinner\nfor Two", "Waltz", "A. Voss, piano", "1931",
-     "Private pressing, one copy. First time through: together. Second time: together, softer. Third time I have left room for you."),
+     "Private pressing, one copy. The tune is played three times. The third time is the piano part only."),
     ("", "", "", "", ""),
 ]
 
@@ -91,7 +91,7 @@ def sarabande(draw):
         draw.line((482 + i * 20, 60, 482 + i * 20, 770), fill=CREAM, width=4)
     draw.polygon([(440, 560), (584, 560), (560, 590), (464, 590)], fill=CREAM)
     words(draw, "SARABANDE", (512, 860), "deco", 118, CREAM)
-    words(draw, "for one", (512, 952), "serif", 44, BRASS)
+    words(draw, "for cello", (512, 952), "serif", 44, BRASS)
 
 
 def reverie(draw):
@@ -170,7 +170,7 @@ def dinner(draw):
     draw.rounded_rectangle((116, 280, 140, 400), 10, fill=INK)
     draw.rounded_rectangle((884, 280, 908, 400), 10, fill=INK)
     words(draw, "DINNER FOR TWO", (512, 740), "deco", 92, INK)
-    words(draw, "for I., who knows the other half", (512, 850), "hand", 74, (44, 58, 104))
+    words(draw, "first part, A.V.", (512, 850), "hand", 74, (44, 58, 104))
     frame(draw, BRASS)
 
 
@@ -205,7 +205,7 @@ def back(i, album):
     if i == 8:
         plain(draw)
         draw.rectangle((440, 368, 584, 470), fill=(196, 184, 158))
-        words(draw, "not mine", (512, 860), "hand", 84, (70, 70, 76))
+        words(draw, "no label", (512, 860), "hand", 84, (70, 70, 76))
         return cell
     frame(draw, INK)
     fitted(draw, title.replace("\n", " "), (100, 130), "deco", 76, RUST, 820)

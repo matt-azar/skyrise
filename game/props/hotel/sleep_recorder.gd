@@ -1,7 +1,6 @@
 class_name HotelSleepRecorder
 extends HotelStory
-## Dr. Quill's sessions on a wire recorder. The last one seems to have been
-## made today.
+## Dr. Quill's sessions on a wire recorder.
 
 const SESSIONS: Array[int] = [4, 4, 4, 4, 5]
 const REELS: Array[Vector3] = [Vector3(-0.115, 0.158, -0.02), Vector3(0.115, 0.158, -0.02)]

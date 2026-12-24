@@ -7,9 +7,9 @@ const RATE := 4.2 # Ounces a second.
 const SPOUT := Vector3(0, 0.135, 0.065)
 const TOP := 0.150
 const BEERS: Array[Dictionary] = [
-	{"name": "Third Shift Stout", "tint": "#2a120a", "stops": 2.0, "carve": "lantern", "taste": "Dark, warm at the edges. It has been up all night too."},
-	{"name": "Eleventh Frame Lager", "tint": "#dd9a22", "stops": 0.32, "carve": "pin", "taste": "Bread, brass and lane oil. In a good way."},
-	{"name": "Gutter Red", "tint": "#a2401a", "stops": 0.55, "carve": "boomerang", "taste": "Tastes like it nearly made it."},
+	{"name": "Third Shift Stout", "tint": "#2a120a", "stops": 2.0, "carve": "lantern", "taste": "It is dark and a little sweet."},
+	{"name": "Eleventh Frame Lager", "tint": "#dd9a22", "stops": 0.32, "carve": "pin", "taste": "It is cold and light."},
+	{"name": "Gutter Red", "tint": "#a2401a", "stops": 0.55, "carve": "boomerang", "taste": "It is malty and a bit flat."},
 ]
 
 var station_view: PropStation
@@ -178,7 +178,7 @@ func _process(delta: float) -> void:
 		if not _ruined:
 			_ruined = true
 			sound("splat", _glass.position, -12.0, 1.3)
-			Captions.say(self, "Over the top.")
+			Captions.say(self, "The glass is full.")
 	_overflow.visible = _spilled > 0.0
 	if _overflow.visible:
 		_overflow.transform = _glass.transform
@@ -221,9 +221,9 @@ func _take() -> void:
 	Hands.of(player).take(BarDrinks.held(_glass, title, beer.taste))
 	var filled := _glass.total() / BarGlass.room_in("pint")
 	if _ruined:
-		Captions.say(self, "Wet to the wrist.")
+		Captions.say(self, "You spilled some of it.")
 	elif _glass.foam > 0.045:
-		Captions.say(self, "Mostly foam.")
+		Captions.say(self, "It is mostly foam.")
 	elif filled > 0.72 and _glass.foam > 0.007:
-		Captions.say(self, "A proper pour.")
+		Captions.say(self, "That is a good pour.")
 		fact("proper_pour")

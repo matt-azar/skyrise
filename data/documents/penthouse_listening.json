@@ -3,20 +3,20 @@
     "name": "the sheet music", "style": "letter", "size": [0.25, 0.35],
     "pages": [
       [{ "title": "Dinner for Two", "center": true, "points": 62 }, { "small": "Slow waltz for two players        A. Voss", "center": true }],
-      [{ "title": "Notes for I." }, { "hand": "Any instrument you like. The cello is out, and I had it tuned." }, { "gap": 12 },
-       { "hand": "First five notes are A C F E D. After that I expect you will just know." }, { "gap": 12 },
-       { "hand": "If I am in another room, start without me. I will hear it.   A.V." }]
+      [{ "title": "Notes for the second player" }, { "hand": "Any instrument will do. The cello is out, and it has been tuned." }, { "gap": 12 },
+       { "hand": "The first five notes are A C F E D." }, { "gap": 12 },
+       { "hand": "If I am in another room, start without me.   A.V." }]
     ]
   },
   "log": {
     "name": "listening log", "style": "letter", "size": [0.2, 0.26],
     "pages": [
       [{ "title": "Listening Log" }, { "line": true },
-       { "columns": [["Mon", "Arabesque", "twice"], ["Tue", "Sarabande", "lamp out"], ["Wed", "Reverie", "to the end"], ["Thu", "Dinner for Two", "no I."], ["Thu", "Dinner for Two", "no I."], ["Thu", "All Alone", "left it on"]] },
-       { "gap": 16 }, { "hand": "It has been Thursday for a while now." }],
-      [{ "hand": "The record with no name is not mine. It was in the cabinet, between two I know." }, { "gap": 12 },
-       { "hand": "At 78 it is mice. At 33 it is this room." }, { "gap": 12 },
-       { "hand": "Whoever it is hums my waltz, and stops where the couch is. I have moved the couch twice.   A.V." }]
+       { "columns": [["Mon", "Arabesque", "twice"], ["Tue", "Sarabande", "once"], ["Wed", "Reverie", "twice"], ["Thu", "Dinner for Two", "once"], ["Thu", "Dinner for Two", "once"], ["Thu", "All Alone", "once"]] },
+       { "gap": 16 }, { "hand": "All of these were played at 78." }],
+      [{ "hand": "The record with no label is not mine. It was in the cabinet, between two of my own." }, { "gap": 12 },
+       { "hand": "It has to be played at 33. I think it was recorded in this room." }, { "gap": 12 },
+       { "hand": "Somebody walks about and hums my waltz, and stops near the couch.   A.V." }]
     ]
   },
   "pressing": {
@@ -24,9 +24,9 @@
     "pages": [[
       { "title": "Halcyon Talking Records" }, { "line": true },
       { "text": "Dear A. Voss," },
-      { "text": "Your waltz is pressed: one copy, as ordered. We are sorry the second player did not arrive. We held the room until 9:40." },
+      { "text": "Your waltz has been pressed, one copy, as ordered. We are sorry that the second player did not arrive. We held the room until 9:40." },
       { "text": "You ask about the other disc in the parcel. We sent one disc. We have no machine that cuts at 33." },
-      { "text": "Our engineer did play it. He asks which floor you are on, and whether you live alone." },
+      { "text": "If you send it to us, our engineer will look at it." },
       { "gap": 8 }, { "text": "Yours,\nHalcyon, Studio B" }
     ]]
   },
@@ -34,8 +34,7 @@
     "name": "station card", "style": "deco", "size": [0.12, 0.16],
     "pages": [[
       { "title": "Evening Stations", "center": true, "points": 62 }, { "line": true },
-      { "columns": [["660", "The count"], ["880", "Hotel band"], ["1120", "The weather"], ["1310", "Off the air"], ["1490", "?"]] },
-      { "gap": 20 }, { "hand": "1490 has very good taste in records.", "color": "e9d9a8" }
+      { "columns": [["660", "The count"], ["880", "Hotel band"], ["1120", "The weather"], ["1310", "Off the air"], ["1490", "Gramophone"]] }
     ]]
   }
 }

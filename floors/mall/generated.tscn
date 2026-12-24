@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 3afde5a1d64d71f19aec640622448770 as 96980c8942ab659567511e0571c15490
+; built from f4c4686135e53e5c17e2d2a87fa9307a as 49c67e936c15406386b1f9ec1ce3b5be
 
 [ext_resource type="Material" path="res://art/materials/arcade_carpet.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/carpet.tres" id="ext_2"]
@@ -11656,20 +11656,20 @@ transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.965
 paper = "#d86c9c r0.4"
 ribbon = "#f4f2ec r0.4"
 size = Vector3(0.4, 0.34, 0.4)
-says = "It ticks once."
+says = "Something hard moves inside."
 
 [node name="GiftC" parent="Props" unique_id=1260720053 instance=ExtResource("ext_80")]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -10.35, 0, -10.75)
 paper = "#1f8a86 r0.4"
 size = Vector3(0.26, 0.5, 0.26)
-says = "Empty, and heavier than it looks."
+says = "It is heavy."
 
 [node name="GiftD" parent="Props" unique_id=1260720054 instance=ExtResource("ext_80")]
 transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, -10.28, 0.955, -9.83)
 paper = "#f0b040 r0.4"
 ribbon = "#c83c30 r0.4"
 size = Vector3(0.18, 0.12, 0.14)
-says = "One mitten, by the sound of it. Left."
+says = "Something small slides about."
 
 [node name="PartyCard" parent="Props" unique_id=1206100370 instance=ExtResource("ext_31")]
 transform = Transform3D(0.9781476, 0, -0.2079117, 0, 1, 0, 0.2079117, 0, 0.9781476, -7.75, 0.752, -8.95)
@@ -12623,7 +12623,7 @@ start = 1.9
 
 [node name="MarginaliaWall" parent="Props" unique_id=780303405 instance=ExtResource("ext_95")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.06, 11.26, 4.2)
-text = "somebody has been here before you"
+text = "New and secondhand books"
 font = "script"
 color = "#ffb890"
 glow = 1.6
@@ -12701,7 +12701,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.3
 
 [node name="MarginaliaRegister" parent="Props" unique_id=1905232674 instance=ExtResource("ext_186")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.35, 9.03, 10.4)
-remarks = ["No sale. There is a pressed flower under the twenties.", "It opens anyway. It likes the company.", "The last receipt says THANK YOU FOR READING THIS."]
+remarks = ["No sale.", "The drawer has forty dollars in it.", "The last receipt is for one bookmark."]
 
 [node name="MarginaliaBell" parent="Props" unique_id=779553084 instance=ExtResource("ext_139")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.5, 9.03, 11.35)
@@ -12709,7 +12709,7 @@ prompt = "Ring for service"
 size = Vector3(0.14, 0.14, 0.14)
 spot = Vector3(0, 0.05, 0)
 noise = "order_bell"
-lines = ["Nobody comes. They come very politely.", "Somewhere a page is turned down at the corner.", ""]
+lines = ["", "", ""]
 
 [node name="MarginaliaDesklamp" parent="Props" unique_id=571726062 instance=ExtResource("ext_156")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 9.03, 11.8)
@@ -12725,7 +12725,6 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.6
 
 [node name="MarginaliaCatBed" parent="Props" unique_id=711904416 instance=ExtResource("ext_148")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.66, 8.37, 10.75)
-walks = [[-1.0, 0.3, -4.0], [-5.0, 0.2, -6.0], [-3.0, 2.3, -7.0], [0.0, 0.2, -7.0], [2.0, 0.2, -2.0]]
 
 [node name="MarginaliaCatCard" parent="Props" unique_id=2018041391 instance=ExtResource("ext_31")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.86, 8.375, 10.2)
@@ -13456,7 +13455,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 8, -3.35)
 
 [node name="SecondHandRegister" parent="Props" unique_id=839849796 instance=ExtResource("ext_186")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.5, 9, -3.38)
-remarks = ["No sale. The drawer is full of small springs.", "It gives you the time instead: now.", "The receipt is dated tomorrow."]
+remarks = ["No sale.", "The drawer has eleven dollars and some small springs in it.", "The last receipt is for a watch strap."]
 
 [node name="SecondHandPhone" parent="Props" unique_id=324757945 instance=ExtResource("ext_184")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.75, 9, -3.3)
@@ -13467,7 +13466,7 @@ prompt = "Ring for service"
 size = Vector3(0.14, 0.14, 0.14)
 spot = Vector3(0, 0.05, 0)
 noise = "order_bell"
-lines = ["One of the clocks answers.", "Nobody. But several of them stop to listen.", ""]
+lines = ["", "", ""]
 
 [node name="SecondHandStool" parent="Props" unique_id=328746992 instance=ExtResource("ext_32")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 8, -4.2)
@@ -13594,7 +13593,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.9
 
 [node name="SitStayRegister" parent="Props" unique_id=1192118110 instance=ExtResource("ext_186")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.9, 9.03, -7.9)
-remarks = ["No sale. The drawer has hair in it.", "It rings. Something else rings a moment later.", "Under the twenties: one milk tooth, labeled."]
+remarks = ["No sale.", "The drawer has twenty-six dollars in it.", "The last receipt is for a leash."]
 
 [node name="SitStayJar" parent="Props" unique_id=1461614358 instance=ExtResource("ext_170")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.85, 9.03, -7.35)
@@ -13605,7 +13604,7 @@ prompt = "Ring for service"
 size = Vector3(0.14, 0.14, 0.14)
 spot = Vector3(0, 0.05, 0)
 noise = "order_bell"
-lines = ["", "Several things sit up.", ""]
+lines = ["", "", ""]
 parrot = true
 
 [node name="SitStayComplaint" parent="Props" unique_id=1841784832 instance=ExtResource("ext_31")]
@@ -13657,7 +13656,7 @@ size = Vector3(0.8, 0.3, 0.5)
 spot = Vector3(0, 0.68, 0)
 noise = "splat"
 loud = -14.0
-lines = ["Just right. It has been just right for some time.", "The bubbles close up behind your hand.", "Something else tests it too."]
+lines = ["The water is warm.", "The water is warm.", "The water is warm."]
 
 [node name="SitStayFlap" parent="Props" unique_id=988501340 instance=ExtResource("ext_163")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.9, 8, -14.79)
@@ -13910,7 +13909,7 @@ shown = false
 [node name="MagicDeck" parent="Props" unique_id=7828416 instance=ExtResource("ext_259")]
 transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, 0.72, 8.95, -12.5)
 what = "deck"
-prompt = "Take the obliging deck"
+prompt = "Take the marked deck"
 
 [node name="MagicRings" parent="Props" unique_id=275096332 instance=ExtResource("ext_267")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.7, 8.9, -8.05)
@@ -13920,7 +13919,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.7
 
 [node name="MagicShelfNeon" parent="Props" unique_id=531747051 instance=ExtResource("ext_287")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.86, -14.5)
-text = "NOTHING UP OURS"
+text = "TRICKS AND JOKES"
 height = 0.42
 glow = 1.25
 
@@ -14114,7 +14113,7 @@ list = [[-1.25, 1.55, 0.0, 0.8, 1.2, 2.0], [0.0, 1.55, 0.0, 0.8, 1.2, 1.0], [1.2
 
 [node name="MagicTagEast" parent="Props" unique_id=1192508626 instance=ExtResource("ext_287")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.08, 10.75, -12.4)
-text = "Believe one of your eyes"
+text = "Optical illusions"
 font = "script"
 color = "#f0b040"
 glow = 1.1
@@ -14158,7 +14157,7 @@ glow = 0.8
 
 [node name="MagicFrostSmall" parent="Props" unique_id=1689243312 instance=ExtResource("ext_287")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 13.48, -7.49)
-text = "We are in. Probably."
+text = "Please knock"
 font = "script"
 color = "#4a2246"
 height = 0.17
@@ -14335,7 +14334,7 @@ glow = 0.9
 
 [node name="MagicPaperSmall" parent="Props" unique_id=46017018 instance=ExtResource("ext_287")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.78, 13.28, -7.48)
-text = "(it knows the way)"
+text = "Open until 9 all December"
 font = "hand"
 color = "#3a2410"
 height = 0.17
@@ -14466,7 +14465,7 @@ standing = true
 
 [node name="MagicMailboxWords" parent="Props" unique_id=1802142820 instance=ExtResource("ext_287")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.2, 12.785, -8.168)
-text = "SANTA, ATTIC"
+text = "LETTERS TO SANTA"
 font = "sign"
 color = "#a8282c"
 height = 0.05
@@ -14491,7 +14490,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 14.05, -14.76)
 
 [node name="MagicBannerWords" parent="Props" unique_id=1390254702 instance=ExtResource("ext_287")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 14.36, -14.71)
-text = "Merry Christmas, whoever this reaches"
+text = "Merry Christmas from the Galleria"
 font = "script"
 color = "#fff2d0"
 height = 0.225
@@ -14585,7 +14584,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 12, 5.3)
 [node name="VideoRegister" parent="Props" unique_id=790469732 instance=ExtResource("ext_438")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.1, 13.03, 5.3)
 amounts = ["NO SALE", "2.50", "4.50 LATE", "2955.50"]
-note = "Two pennies, a button and a claim check for a coat."
 
 [node name="VideoCardMaker" parent="Props" unique_id=1323045225 instance=ExtResource("ext_426")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.85, 13.03, 5.32)
@@ -14678,7 +14676,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.9
 star = "goose"
 look = "noon"
 words_on = "HONK"
-under = "Now on a shelf near you. Look out."
+under = "New this week, in Comedy"
 
 [node name="VideoConsole" parent="Props" unique_id=1680802290 instance=ExtResource("ext_428")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.45, 12, 8.2)
@@ -14920,7 +14918,7 @@ glow = 1.7
 
 [node name="TravelSignSmall" parent="Props" unique_id=1090364352 instance=ExtResource("ext_95")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.06, 14.88, 0.6)
-text = "TRAVEL AGENCY  ·  YOU COULD BE THERE BY NOW"
+text = "TRAVEL AGENCY  ·  TICKETS AND TOURS"
 font = "sign"
 color = "#58e0d8"
 height = 0.1
@@ -14987,7 +14985,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 12, -8.35)
 [node name="SalonRegister" parent="Props" unique_id=406354218 instance=ExtResource("ext_438")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.25, 13.03, -8.35)
 amounts = ["NO SALE", "12.00", "45.00", "4.17"]
-note = "Hair pins. Only hair pins."
+note = "The drawer is full of hair pins."
 
 [node name="SalonAppointments" parent="Props" unique_id=2035139559 instance=ExtResource("ext_31")]
 transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.9961947, 12.85, 13.0365, -8.3)
@@ -15282,25 +15280,25 @@ clothes = "round_blouses"
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.45, 4, 1.2)
 height = 1.32
 spins = false
-tags = ["Pleated skirt. $34. Forty pleats. Someone counted.", "Wool skirt. $38. Warm up to the knee.", "Skirt, amber. $30. Do not fold, bend or discuss."]
+tags = ["Pleated skirt. $34. Wool blend.", "Wool skirt. $38. Fully lined.", "Skirt, amber. $30. Dry clean only."]
 
 [node name="MarloweRailJackets" parent="Props" unique_id=1570404844 instance=ExtResource("ext_477")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.3, 4, 8)
 height = 1.5
 spins = false
-tags = ["Jacket, navy. $68. Shoulders by a separate company.", "Jacket, gray. $60. Smells faintly of applause.", "Jacket, black. $72. Final sale, for a final occasion."]
+tags = ["Jacket, navy. $68. Padded shoulders.", "Jacket, gray. $60. Size 40 regular.", "Jacket, black. $72. Final sale."]
 
 [node name="MarloweRailShirts" parent="Props" unique_id=1384460676 instance=ExtResource("ext_478")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.3, 4, 9.6)
 height = 1.45
 spins = false
-tags = ["Shirt, coral. $22. Button-down, in spirit.", "Shirt, teal. $24. Matches the walls. You could disappear.", "Shirt, white. $20. Never been to a meeting."]
+tags = ["Shirt, coral. $22. Button-down collar.", "Shirt, teal. $24. Size medium.", "Shirt, white. $20. No iron."]
 
 [node name="MarloweRailCoats" parent="Props" unique_id=739049409 instance=ExtResource("ext_476")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.3, 4, 11.2)
 height = 1.62
 spins = false
-tags = ["Wool coat. $84. Was $84.", "Overcoat, plum. $96. Sleeves included.", "Black coat. $90. There is a train ticket in the pocket, one way."]
+tags = ["Wool coat. $84. Was $110.", "Overcoat, plum. $96. Satin lining.", "Black coat. $90. There is a train ticket in the pocket."]
 
 [node name="MarloweTableSweaters" parent="Props" unique_id=2049001173 instance=ExtResource("ext_501")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.2, 4, 8.4)
@@ -15727,7 +15725,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12,
 
 [node name="RecordsRegister" parent="Props" unique_id=311438079 instance=ExtResource("ext_508")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.55, 8.95, 13.05)
-totals = PackedStringArray("$0.00", "$33.45", "NO SALE", "$78.00", "OWE YOU")
+totals = PackedStringArray("$0.00", "$33.45", "NO SALE", "$78.00", "5.99")
 
 [node name="RecordsRules" parent="Props" unique_id=1277354853 instance=ExtResource("ext_31")]
 transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -11.55, 8.956, 12.95)
@@ -15839,7 +15837,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.
 
 [node name="PlugRegister" parent="Props" unique_id=1593884581 instance=ExtResource("ext_508")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.9, 8.97, -3.83)
-totals = PackedStringArray("$0.00", "$555.00", "PLUG IN", "$19.95", "ASK DAD")
+totals = PackedStringArray("$0.00", "$555.00", "PLUG IN", "$19.95", "12.50")
 plastic = "#3a3c44 r0.5"
 
 [node name="PlugCalculator" parent="Props" unique_id=1730291402 instance=ExtResource("ext_311")]
@@ -16030,7 +16028,7 @@ glow = 2.0
 
 [node name="PhotoName2" parent="Props" unique_id=409783941 instance=ExtResource("ext_95")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.06, 10.82, -6.2)
-text = "ONE-HOUR PHOTO, USUALLY"
+text = "ONE-HOUR PHOTO"
 font = "sign"
 height = 0.15
 

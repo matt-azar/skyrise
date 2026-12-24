@@ -1,16 +1,15 @@
 extends Prop
-## A wall calendar. The pages turn forward, past where they ought to stop.
+## A wall calendar for 1974. The pages turn forward, and December goes back to January.
 
-const MONTHS: Array[String] = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER", "NOVEMBER, AGAIN"]
-const DAYS: Array[int] = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31, 52]
+const MONTHS: Array[String] = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"]
+const DAYS: Array[int] = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 const NOTES := {
-	0: [[3, "rota!"], [17, "tubes"]], 1: [[14, "love songs"], [28, "29?"]], 2: [[9, "Del late"], [20, "line 4 man"]],
-	3: [[1, "no jokes"], [20, "line 4 man"]], 4: [[12, "mast paint"], [20, "line 4 man"]], 5: [[8, "picnic x5"], [9, "x6"]],
-	6: [[4, "loud"], [16, "tubes"]], 7: [[2, "quiet"], [3, "quiet"], [4, "quiet"]], 8: [[21, "Del off"], [22, "Del on?"]],
-	9: [[31, "doors"], [17, "here"]], 10: [[5, "contest"], [26, "who won"]], 11: [[24, "tape on"], [25, "tape off"], [31, "stay"]],
-	12: [[52, "you"]],
+	0: [[3, "rota"], [17, "tubes"]], 1: [[14, "requests"], [25, "rent"]], 2: [[9, "Del late"], [20, "phone man"]],
+	3: [[1, "rota"], [23, "phone man"]], 4: [[12, "mast paint"], [27, "holiday"]], 5: [[8, "picnic"], [21, "tubes"]],
+	6: [[4, "holiday"], [16, "tubes"]], 7: [[2, "Fenn off"], [19, "piano"]], 8: [[21, "Del off"], [27, "license"]],
+	9: [[17, "Tilley off"], [31, "play"]], 10: [[5, "election"], [28, "holiday"]], 11: [[24, "carols"], [30, "rota"]],
 }
-const SKIES: Array[String] = ["5a7a86", "8a6a7a", "6a8a72", "9ab0a0", "c89a5a", "d8a13a", "c8582c", "b8532a", "a86a3a", "7a3a28", "4a4a52", "1f4a4c", "141416"]
+const SKIES: Array[String] = ["5a7a86", "8a6a7a", "6a8a72", "9ab0a0", "c89a5a", "d8a13a", "c8582c", "b8532a", "a86a3a", "7a3a28", "4a4a52", "1f4a4c"]
 
 var month := 9
 
@@ -33,7 +32,7 @@ func capture() -> Variant:
 
 
 func restore(state: Variant) -> void:
-	month = int(state)
+	month = int(state) % MONTHS.size()
 	_art.repaint()
 
 
@@ -54,7 +53,7 @@ func _paint(canvas: Control) -> void:
 	canvas.draw_rect(Rect2(0, 0, 700, 1000), Color("efe8d4"))
 	_paint_picture(canvas, Color(SKIES[month]))
 	BackRoomArt.write(canvas, MONTHS[month], Vector2(350, 545), 62, Color("b8532a"), "round")
-	BackRoomArt.write(canvas, "1974" if month < 12 else "", Vector2(630, 485), 34, Color("f4ead0"), "round")
+	BackRoomArt.write(canvas, "1974", Vector2(630, 485), 34, Color("f4ead0"), "round")
 	var count: int = DAYS[month]
 	var rows := ceili((count + _first()) / 7.0)
 	var tall := 370.0 / rows
@@ -76,7 +75,7 @@ func _first() -> int:
 	return (month * 3 + 2) % 7
 
 
-## A mast on a hill, twelve times over. The last page has no mast.
+## A mast on a hill, twelve times over.
 func _paint_picture(canvas: Control, sky: Color) -> void:
 	canvas.draw_rect(Rect2(18, 18, 664, 480), sky)
 	canvas.draw_circle(Vector2(120 + month * 40, 240 - sin(month / 12.0 * PI) * 150), 44, sky.lightened(0.5))
@@ -85,9 +84,6 @@ func _paint_picture(canvas: Control, sky: Color) -> void:
 		hill.append(Vector2(18 + 664.0 * i / 29.0, 400 - sin(i / 29.0 * PI) * 90 - 12 * sin(i * 0.9 + month)))
 	hill.append(Vector2(682, 498))
 	canvas.draw_colored_polygon(hill, sky.darkened(0.55))
-	if month == 12:
-		canvas.draw_circle(Vector2(350, 300), 5, Color("ff5030"))
-		return
 	for side: float in [-1.0, 1.0]:
 		canvas.draw_line(Vector2(350 + side * 24, 316), Vector2(350, 90), sky.darkened(0.75), 5)
 	for i: int in 9:

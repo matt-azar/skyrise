@@ -28,7 +28,7 @@ func _on_used(_player: Player) -> void:
 	var next := (_step() + 1) % 3
 	sound("gym_pool_thunk", Vector3(0, 0.3, 0.1), -2.0)
 	GymPool.of(self).put(&"waves", HEIGHTS[next])
-	Captions.say(self, ["Calm again.", "Upstairs, something large begins to breathe.", "Storm. Hold on to your kickboard."][next])
+	Captions.say(self, ["The wave machine is off.", "The wave machine is on low.", "The wave machine is on high."][next])
 
 
 func _show() -> void:

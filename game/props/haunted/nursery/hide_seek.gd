@@ -1,8 +1,8 @@
 class_name HauntedHideSeek
 extends HauntedNursery
 ## The counting post, and hide and seek with Pip. Put your hands over your eyes,
-## count to ten, and look for her. She giggles, whispers warmer and colder, and
-## leaves a ribbon showing if you are slow. Found three times, she is content.
+## count to ten, and look for her. She says now and then whether you are
+## near, and leaves a ribbon showing if you are slow. Found three times, she is content.
 ##
 ## Her hiding places are the HauntedHideaways on this storey.
 
@@ -35,6 +35,7 @@ var _since := 0.0
 var _said_at := 0.0
 var _giggle_at := 0.0
 var _rattle_at := 0.0
+var _rattles := 0
 var _heat := ""
 var _wrong := 0
 var _last := ""
@@ -112,7 +113,7 @@ func _on_left() -> void:
 		set_process(false)
 
 
-## Looking early makes her start again. She minds less than she says.
+## Looking early starts the count again.
 func peek() -> void:
 	if state != State.COUNTING or _count < 1.0:
 		return
@@ -168,8 +169,9 @@ func start_search(where := "") -> void:
 	set_process(true)
 	_since = 0.0
 	_said_at = 0.0
-	_giggle_at = 5.0
+	_giggle_at = 8.0
 	_rattle_at = RATTLE_AFTER
+	_rattles = 0
 	_heat = ""
 	_wrong = 0
 	say("Ready or not, here I come.", 2.4)
@@ -185,15 +187,16 @@ func _tick_search(delta: float) -> void:
 	if player == null or not is_instance_valid(hidden):
 		return
 	if _since > _giggle_at:
-		_giggle_at = _since + randf_range(9.0, 14.0)
-		hidden.sound(N + "giggle_%d" % randi_range(1, 3), hidden.at, -6.0)
+		_giggle_at = _since + randf_range(25.0, 40.0)
+		hidden.sound(N + "giggle_%d" % randi_range(1, 3), hidden.at, -12.0)
 	if _since > RIBBON_AFTER:
 		hidden.show_ribbon()
 	if _since > _rattle_at:
-		_rattle_at = _since + 9.0
+		_rattle_at = _since + 20.0
+		_rattles += 1
 		hidden.rattle()
-		if hidden.room != "nursery" and roundi(_since / 9.0) % 4 == 0:
-			_whisper("far_" + hidden.room)
+		if hidden.room != "nursery" and _rattles % 2 == 1:
+			_speak("far_" + hidden.room)
 	var far := player.global_position.distance_to(hidden.global_position)
 	for step: Array in HEAT:
 		if far < step[0]:
@@ -201,18 +204,18 @@ func _tick_search(delta: float) -> void:
 			break
 
 
-## Whispers when it changes, and only now and then.
+## Says so when it changes, and only now and then.
 func _warmth(now: String) -> void:
-	if now == _heat or _since < _said_at + 3.2 or _voice.is_speaking():
+	if now == _heat or _since < _said_at + 9.0 or _voice.is_speaking():
 		return
 	var was := _heat
 	_heat = now
 	if was.is_empty() and now != "hot":
 		return
-	_whisper(now)
+	_speak(now)
 
 
-func _whisper(id: String) -> void:
+func _speak(id: String) -> void:
 	_said_at = _since
 	_voice.global_position = hidden.to_global(hidden.at)
 	_voice.speak("haunted_nursery/" + id)
@@ -225,7 +228,7 @@ func _on_looked(where: HauntedHideaway) -> void:
 	if where != hidden:
 		_wrong += 1
 		if _since > _said_at + 2.0:
-			_whisper("not_%d" % (1 + _wrong % 3))
+			_speak("not_%d" % (1 + _wrong % 3))
 		return
 	_find()
 
@@ -239,12 +242,11 @@ func _find() -> void:
 	_show()
 	var spot := hidden
 	_place_ghost(spot.to_global(spot.ghost_at), spot.global_rotation.y + spot.ghost_yaw)
-	_ghost.appear(0.35, 0.95)
+	_ghost.appear(1.0, 0.6)
 	var there := house()
 	if there != null:
-		there.gutter(_ghost.global_position, 5.0)
 		there.tell(&"pip_found", {"spot": spot.spot, "times": found})
-	spot.sound(N + "giggle_2", spot.at, 0.0)
+	spot.sound(N + "giggle_2", spot.at, -8.0)
 	_voice.global_position = _ghost.global_position + Vector3.UP * 0.9
 	_voice.speak("haunted_nursery/found_%d" % mini(found, 4))
 	if not await pause(3.2):
@@ -254,29 +256,14 @@ func _find() -> void:
 		_finish()
 
 
-## All she wanted. She stands in the room where you found her, and is glad.
+## She stands where she was found, says goodbye, and is content.
 func _finish() -> void:
 	if not await pause(2.2):
 		return
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	var spot := to_global(Vector3(0.8, 0, 0.5))
-	if player != null and player.global_position.distance_to(global_position) > 7.0:
-		# Wherever they are, in front of them and on the same floor.
-		var ahead := Vector3(-sin(player.yaw), 0, -cos(player.yaw))
-		var query := PhysicsRayQueryParameters3D.create(player.global_position + Vector3.UP, player.global_position + Vector3.UP + ahead * 2.2, 1, [player.get_rid()])
-		var hit := player.get_world_3d().direct_space_state.intersect_ray(query)
-		var reach := 1.7 if hit.is_empty() else maxf((hit.position as Vector3).distance_to(query.from) - 0.4, 0.7)
-		spot = player.global_position + ahead * reach
-	_place_ghost(spot, 0.0)
-	if player != null:
-		var way := player.global_position - spot
-		_ghost.global_rotation.y = atan2(way.x, way.z)
-	_ghost.watches = true
-	_ghost.appear(1.6, 1.0)
-	Sounds.play(_ghost, N + "giggle_3", Vector3(0, 0.9, 0), 0.0)
-	if not await pause(1.8):
+	_ghost.appear(2.0, 0.6)
+	if not await pause(2.2):
 		return
-	_voice.global_position = spot + Vector3.UP
+	_voice.global_position = _ghost.global_position + Vector3.UP
 	_voice.speak("haunted_nursery/goodbye")
 	if not await pause(2.6):
 		return

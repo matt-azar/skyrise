@@ -1,12 +1,13 @@
 extends Prop
-## A wall clock at one minute to six. The second hand climbs to the top and falls
-## back. Setting it by hand does not last.
+## A wall clock at one minute to six. The second hand goes round. Setting it moves
+## the hands on five minutes.
 
 var _minute: Node3D
 var _hour: Node3D
 var _second: Node3D
 var _last := -1
 var _busy := false
+var _minutes := 359.0
 
 
 func _ready() -> void:
@@ -24,7 +25,7 @@ func _ready() -> void:
 	_minute = _hand(0.112, 0.006, 0.032, "#14213d r0.4")
 	_second = _hand(0.118, 0.002, 0.035, "#c9652a r0.4")
 	cylinder(0.008, 0.012, Vector3(0, 0, 0.034), "#b08a45 r0.3 m1").rotation.x = PI / 2.0
-	_show_time(359.0)
+	_show_time(_minutes)
 	handle("Set the clock", Vector3(0.36, 0.36, 0.08), Vector3(0, 0, 0.03), _on_used)
 
 
@@ -46,17 +47,13 @@ func _on_used(_player: Player) -> void:
 	_busy = true
 	sound("tv_makeup_ratchet", Vector3.ZERO, -14.0, 1.5)
 	var tween := create_tween().set_trans(Tween.TRANS_SINE)
-	tween.tween_method(_show_time, 359.0, 360.0, 0.7)
-	tween.tween_interval(2.5)
-	tween.tween_method(_show_time, 360.0, 359.0, 0.12)
-	tween.tween_callback(func() -> void:
-		sound("tv_foley_tick", Vector3.ZERO, -10.0)
-		_busy = false)
+	tween.tween_method(_show_time, _minutes, _minutes + 5.0, 0.7)
+	_minutes = fmod(_minutes + 5.0, 720.0)
+	tween.tween_callback(func() -> void: _busy = false)
 
 
 func _process(_delta: float) -> void:
-	var second := int(Time.get_ticks_msec() / 1000.0) % 15
+	var second := int(Time.get_ticks_msec() / 1000.0) % 60
 	if second != _last:
 		_last = second
-		# It never quite gets past the top.
-		_second.rotation.z = -TAU * (45.0 + second) / 60.0
+		_second.rotation.z = -TAU * second / 60.0

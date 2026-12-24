@@ -1,5 +1,6 @@
 extends Prop
-## Pays for a ticket, facing +Z. What it asks for keeps growing.
+## Pays for a ticket, facing +Z. It counts the hours from the date stamped on the
+## ticket and charges the daily rate.
 
 const TicketMachine := preload("res://game/props/basement/garage/ticket_machine.gd")
 const SINCE := 315532800 # January 1, 1980.
@@ -38,22 +39,20 @@ func _on_used(player: Player) -> void:
 	var held := Hands.carried(self)
 	if held == null or held.id != TicketMachine.TICKET:
 		sound("garage_click", Vector3(0, 1.0, 0.2), -8.0)
-		Captions.say(self, "It wants a ticket. The machine is by the street ramp.")
+		Captions.say(self, "A ticket is needed. The ticket machine is by the street ramp.")
 		return
 	if held.data.get("paid", false):
-		_screen.text = "PAID. GOOD NIGHT"
+		_screen.text = "ALREADY PAID"
 		return
 	_paying = true
 	sound("garage_ticket", Vector3(0, 1.0, 0.2), -4.0)
 	var hours := maxi(int(Time.get_unix_time_from_system() - SINCE) / 3600, 1)
 	_screen.text = "%s HOURS" % _grouped(hours)
 	await get_tree().create_timer(1.6).timeout
-	_screen.text = "$ %s.95" % _grouped(int(hours * 1.4))
+	_screen.text = "ALL DAY  $6.50"
 	await get_tree().create_timer(2.2).timeout
 	sound("garage_coins", Vector3(0.1, 0.6, 0.2), -2.0)
-	_screen.text = "OR ONE QUARTER"
-	await get_tree().create_timer(1.6).timeout
-	_screen.text = "THANK YOU, IVY"
+	_screen.text = "PAID. THANK YOU"
 	held.data["paid"] = true
 	if is_instance_valid(player) and Hands.of(player).item == held:
 		held.title = "Paid parking ticket"

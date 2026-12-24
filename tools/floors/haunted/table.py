@@ -254,10 +254,10 @@ def portrait_frame(w, h):
 
 
 SAYS = [ # Who sits where, and what the chair is like.
-    ("Josiah", "The head of the table. The seat is very straight."), ("Mrs. Merrow", "Somebody has stitched a lily into the cushion."), ("Dr. Ambrose", "It smells of carbolic."),
-    ("Adelaide", "The best view of both doors."), ("Pip", "A book is under the cushion, to make it higher."), ("Mlle. Odile", "Your fingers start to tap on the table."), ("You", "It is exactly your height."),
-    ("Mr. Finch", "From here everybody is in the picture."), ("Uncle Obadiah", "He was always late. The seat is still cold."), ("Aunt Constance", "The soup plate looks at you with disapproval."),
-    ("The Reverend", "He asked for the place nearest the sherry."), ("Ivy, if she comes", "Nobody has sat here. They always lay it anyway."), ("Mrs. Tansy", "Forty years, and the varnish is not worn at all."),
+    ("Josiah", "A straight-backed chair at the head of the table."), ("Mrs. Merrow", "The cushion has a lily stitched on it."), ("Dr. Ambrose", "The seat smells of carbolic soap."),
+    ("Adelaide", "Both doors can be seen from here."), ("Pip", "There is a book under the cushion to raise the seat."), ("Mlle. Odile", "The arms of the chair are worn smooth."), ("Guest", "The place is laid, and the card is for a guest."),
+    ("Mr. Finch", "A camera screw has been left on the seat."), ("Uncle Obadiah", "The leather is hardly worn."), ("Aunt Constance", "The chair has been moved closer to the table than the others."),
+    ("The Reverend", "This place is nearest the sherry."), ("Mr. Hale", "The chair does not match the others."), ("Mrs. Tansy", "The varnish on this chair is like new."),
 ]
 PROPS = {
     "haunted_table_table": prop(table(), script="haunted/table/table", merge=True),
@@ -303,9 +303,9 @@ PLACED = on(1,
     P("table_fireplace", "haunted_table_fireplace", 8, 14.62, 180),
     P("table_mantel_candle_1", "haunted_house_candle", 7.3, 14.52, y=1.18, height=.16), P("table_mantel_candle_2", "haunted_house_candle", 8.7, 14.52, y=1.18, height=.09),
     P("table_over_mantel", "haunted_table_portrait_tall", 8, 14.715, 180, y=2.05, work="lavinia", title="Mrs. Josiah Merrow", wide=.8, high=1.0),
-    P("table_portrait_1", "haunted_table_portrait", 4.09, 10.3, 90, y=1.95, work="obadiah", title="Uncle Obadiah, who was late"),
-    P("table_portrait_2", "haunted_table_portrait", 4.09, 11.5, 90, y=1.95, work="constance", title="Aunt Constance, who was not"),
-    P("table_portrait_3", "haunted_table_portrait", 4.09, 12.7, 90, y=1.95, work="reverend", title="The Reverend Thrupp, a frequent guest"),
+    P("table_portrait_1", "haunted_table_portrait", 4.09, 10.3, 90, y=1.95, work="obadiah", title="Obadiah Merrow"),
+    P("table_portrait_2", "haunted_table_portrait", 4.09, 11.5, 90, y=1.95, work="constance", title="Constance Merrow"),
+    P("table_portrait_3", "haunted_table_portrait", 4.09, 12.7, 90, y=1.95, work="reverend", title="The Reverend A. Thrupp"),
     P("table_gong", "haunted_table_gong", 4.6, 14.0, 135),
     P("table_hatch", "haunted_table_hatch", 11.92, 13.7, -90),
     P("table_slate", "haunted_table_slate", 11.92, 9.75, -90, y=1.55),
@@ -314,7 +314,7 @@ PLACED = on(1,
     P("table_curtains_1", "haunted_table_curtains", 6.4, 7.58), P("table_curtains_2", "haunted_table_curtains", 9.6, 7.58),
     P("table_curtains_3", "haunted_table_curtains", 6, 14.85, 180), P("table_curtains_4", "haunted_table_curtains", 10, 14.85, 180),
     P("table_plant", "haunted_table_plant_stand", 11.5, 8.05),
-    P("table_writing_wall", "haunted_table_writing", 11.5, 14.83, 180, y=1.75, text="She\nnever\nsat\ndown.", height=.17),
+    P("table_writing_wall", "haunted_table_writing", 11.5, 14.83, 180, y=1.75, text="E. Tansy\nset this table\n1871 to 1911", height=.17),
     P("table_web_1", "haunted_table_web", 4.1, 7.62, y=3.3), P("table_web_2", "haunted_table_web", 11.88, 14.8, 180, y=3.3),
 )
 LIGHTS = on(1,

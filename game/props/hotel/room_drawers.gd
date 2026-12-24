@@ -27,7 +27,6 @@ func _depth() -> float:
 
 func _ready() -> void:
 	remember()
-	add_to_group(HotelBed.GROUP)
 	for face: AABB in _layout():
 		_add_drawer(face.size, face.position)
 
@@ -35,10 +34,6 @@ func _ready() -> void:
 ## The bottom of a drawer, to put things in. It moves with the drawer.
 func inside(number: int) -> Node3D:
 	return _drawers[number].get_node(^"Inside") as Node3D
-
-
-func in_the_night() -> void:
-	slide(randi() % open.size(), true, true)
 
 
 func capture() -> Variant:

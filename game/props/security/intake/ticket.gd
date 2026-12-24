@@ -24,7 +24,7 @@ func _pull(player: Player) -> void:
 	paper.rotation.x = -PI / 2.0
 	paper.position.y = 0.002
 	held.add_child(paper)
-	for line: Array in [["%03d" % number, 0.036, 0.004, "sign"], ["BUILDING SECURITY", 0.0055, 0.034, "sign"], ["Please sit. You are in a line.", 0.004, -0.034, "typed"]]:
+	for line: Array in [["%03d" % number, 0.036, 0.004, "sign"], ["BUILDING SECURITY", 0.0055, 0.034, "sign"], ["Please sit until you are called.", 0.004, -0.034, "typed"]]:
 		held.add_child(SecurityThings.written({"text": line[0], "height": line[1], "at": [0, 0.003, -float(line[2])], "turn": [-90, 0, 0], "font": line[3]}))
 	held.pose = Transform3D(Basis(Vector3.RIGHT, 1.15), Vector3(0.12, -0.12, -0.3))
 	held.mass = 0.01
@@ -33,5 +33,5 @@ func _pull(player: Player) -> void:
 	held.on_use = func(reader: Player) -> void:
 		var intake := SecurityIntake.of(reader)
 		var ahead := maxi(number - intake.serving, 0) if intake != null else 0
-		Captions.say(reader, "Number %d. It is your turn." % number if ahead == 0 else "Number %d. There are %d ahead of you. The benches are empty." % [number, ahead] if ahead > 1 else "Number %d. There is one ahead of you. The benches are empty." % number)
+		Captions.say(reader, "Number %d. It is your turn." % number if ahead == 0 else "Number %d. There are %d numbers ahead of you." % [number, ahead] if ahead > 1 else "Number %d. There is one number ahead of you." % number)
 	Hands.of(player).take(held)

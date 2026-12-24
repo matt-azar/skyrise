@@ -158,7 +158,7 @@ func _printed() -> void:
 	_show()
 	sound("page", _hung[0].position, -6.0)
 	fact("playbill")
-	Captions.say(self, "“%s, the %s.” It hangs up wet with the rest." % [String(RomeTiringBill.LINES[0][chosen[0]]).capitalize(), RomeTiringBill.LINES[1][chosen[1]]], 3.5)
+	Captions.say(self, "“%s, the %s.” It hangs up to dry." % [String(RomeTiringBill.LINES[0][chosen[0]]).capitalize(), RomeTiringBill.LINES[1][chosen[1]]], 3.5)
 
 
 func _give(player: Player, which: int) -> void:

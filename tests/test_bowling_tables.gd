@@ -283,7 +283,7 @@ func test_the_unfinished_game() -> void:
 	Engine.time_scale = 6.0
 	await wait_until(func() -> bool: return table.phase == PoolTable.Phase.PAUSE, 15.0, "the second shot to end")
 	equal(table.wins, 1, "wins")
-	check(Captions.showing(table).contains("somebody else"), "said: " + Captions.showing(table))
+	check(Captions.showing(table).contains("You win."), "said: " + Captions.showing(table))
 
 
 func test_shuffleboard() -> void:
@@ -352,8 +352,8 @@ func test_cues_and_beads() -> void:
 	(handles[0] as Interactable).use(game.player)
 	check(Hands.has(rack, "cue"), "no cue in hand")
 	Hands.of(game.player).item.on_use.call(game.player)
-	(handles[PoolCueRack.IVY] as Interactable).use(game.player)
-	check(Hands.has(rack, "cue"), "IVY's place should not keep a cue")
+	(handles[PoolCueRack.EMPTY] as Interactable).use(game.player)
+	check(Hands.has(rack, "cue"), "the empty place should not keep a cue")
 	(handles[0] as Interactable).use(game.player)
 	equal(Hands.of(game.player).item, null, "in hand after putting it back")
 	var chairs := await _put("spectator_chairs", Vector3(3, 0, 5))

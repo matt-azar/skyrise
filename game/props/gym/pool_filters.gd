@@ -24,10 +24,10 @@ func _on_used(_player: Player, i: int) -> void:
 	if _busy:
 		return
 	if _clean[i]:
-		Captions.say(self, "Filter %d is clean. The sand is resting." % (i + 1))
+		Captions.say(self, "Filter %d is clean." % (i + 1))
 		return
 	if not GymPool.of(self).settings.pump:
-		Captions.say(self, "Nothing moves. The pumps are off.")
+		Captions.say(self, "The filters need a pump running.")
 		return
 	_busy = true
 	_wheels[i].turn(1.0)
@@ -44,7 +44,7 @@ func _on_used(_player: Player, i: int) -> void:
 	_gauges[i].value = 0.38
 	_tell()
 	var done := _clean.count(true)
-	Captions.say(self, "The water in the pool is clearer already." if done < 3 else "Three out of three. You could read a newspaper at the far end.")
+	Captions.say(self, "The filter is clean. The pool water is clearer." if done < 3 else "All three filters are clean.")
 
 
 func _tell() -> void:

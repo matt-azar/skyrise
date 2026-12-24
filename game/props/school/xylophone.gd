@@ -1,10 +1,9 @@
 extends Prop
-## A xylophone with eight bars. Play the Goodbye Song on it and wait.
+## A xylophone with eight bars. The song sheet has the Goodbye Song for it.
 
 const NOTES: Array[float] = [1.0, 1.1225, 1.2599, 1.3348, 1.4983, 1.6818, 1.8877, 2.0]
 const COLORS: Array[String] = ["#b8332a r0.35", "#d9762b r0.35", "#e3b02e r0.35", "#4f8f4a r0.35", "#2f8a86 r0.35", "#2f5f9c r0.35", "#6b4a8f r0.35", "#b8332a r0.35"]
 const SONG: Array[int] = [5, 3, 5, 3, 6, 5, 3, 2, 3, 4, 2, 3, 1, 1]
-const ANSWER: Array[int] = [2, 3, 4, 2, 3, 1, 1]
 
 var _bars: Array[Node3D] = []
 var _mallet: Node3D
@@ -40,12 +39,3 @@ func strike(bar: int) -> void:
 	if _played.slice(-SONG.size()) == SONG:
 		_played.clear()
 		fact("school_goodbye_song")
-		_answer()
-
-
-## The end of it again, from somewhere down the hall.
-func _answer() -> void:
-	await get_tree().create_timer(3.6, false).timeout
-	for bar: int in ANSWER:
-		sound("school_xylophone", Vector3(9.0, 0.5, 6.0), -13.0, NOTES[bar - 1] * 0.97)
-		await get_tree().create_timer(0.52, false).timeout

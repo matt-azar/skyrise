@@ -1,7 +1,7 @@
 class_name MobyCabinLamp
 extends Prop
-## “The heavy pewter lamp suspended in chains” over the captain's table. It keeps
-## swinging with a sea that isn't there. The origin is on the ground below it.
+## “The heavy pewter lamp suspended in chains” over the captain's table. It swings
+## a little all the time. The origin is on the ground below it.
 
 const HANGS := 2.5
 const PEWTER := "#85878a r0.42 m0.8"
@@ -27,8 +27,7 @@ func _ready() -> void:
 	_light = lamp(Vector3(0, -0.45, 0), Color("ffb870"), 1.25, 6.5, _arm)
 	handle("Push the lamp", Vector3(0.34, 0.3, 0.34), Vector3(0, -0.6, 0), func(_player: Player) -> void:
 		_pushed = minf(_pushed + 0.09, 0.2)
-		sound("moby_cabin_cot", Vector3(0, HANGS, 0), -12.0, 1.7)
-		Captions.say(self, "It was swinging already."), _arm)
+		sound("moby_cabin_cot", Vector3(0, HANGS, 0), -12.0, 1.7), _arm)
 
 
 static func _build() -> Array:

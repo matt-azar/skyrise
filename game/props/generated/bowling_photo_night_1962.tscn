@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 440989ad4e5f40e1f18d50d98a350e0a as 7d942ef5774268d9a3b172b38f102ae7
+; built from 54ea0fc47976df7e949151ba863e1b6c as 7d942ef5774268d9a3b172b38f102ae7
 
 [ext_resource type="PackedScene" path="res://game/props/bowling/decor_photo_night_1962.tscn" id="ext_1"]
 

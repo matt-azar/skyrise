@@ -37,10 +37,8 @@ func _use(player: Player, i: int) -> void:
 	sound(S + "robe", _robes[i].position, -4.0)
 	if WhiteRoomBathRobe.worn(self) == _id(i):
 		WhiteRoomBathRobe.take_off(player)
-		Captions.say(self, "It hangs exactly as it did.")
 		return
 	WhiteRoomBathRobe.put_on(player, _id(i), PAINT, TRIM)
-	Captions.say(self, ["Thick, and very white. The pockets are sewn on, not in.", "The same robe. It even has the same loose thread."][i])
 
 
 func _exit_tree() -> void:

@@ -8,8 +8,8 @@ const ROWS := 3
 const EACH := 7
 const CARD := Vector2(0.074, 0.104)
 const HINT := "[1] [2] [3]  Say which row your card is in"
-const LINES: Array[String] = ["Think of one of these cards. Tell nobody. Which row is it in?",
-		"Thank you. And now which row?", "Once more. Which row?"]
+const LINES: Array[String] = ["Think of one of these cards. Which row is it in?",
+		"Which row is it in now?", "Which row is it in this time?"]
 
 var order: Array[int] = []
 var turn := -1
@@ -100,7 +100,7 @@ func _reveal() -> void:
 	for i: int in _cards.size():
 		tween.tween_property(_cards[i], "position", _pack.position + Vector3(0, 0.024 + i * 0.0006, 0), 0.4).set_delay(i * 0.02)
 	sound("hotel_cards", Vector3(0, 0.8, 0), -10.0, 0.9)
-	Captions.say(self, "I have it. It is not in the pack.", 3.0)
+	Captions.say(self, "Your card is not in the pack.", 3.0)
 	await tween.finished
 	_cards[_cards.size() / 2].hide()
 	await pause(1.4)
@@ -114,7 +114,7 @@ func _reveal() -> void:
 	_busy = false
 	if _station.in_use():
 		_station.leave()
-	Captions.say(self, "Try the hat.", 4.0)
+	Captions.say(self, "Look in the hat.", 4.0)
 
 
 func _put_away() -> void:

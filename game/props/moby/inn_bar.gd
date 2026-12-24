@@ -11,9 +11,9 @@ const MARKS := 6
 const LIP := 0.262 # How tall the bottles are.
 const SECONDS := 4.2 # To pour a glass full.
 const BOTTLES: Array[Dictionary] = [
-	{"name": "Rum", "color": "#7a3210 r0.1", "model": "rum", "taste": "Rum. It goes down like a lit match."},
-	{"name": "Gin and molasses", "color": "#160c06 r0.1", "model": "molasses", "taste": "Gin and molasses. “A sovereign cure for all colds and catarrhs whatsoever.” It looks like pitch, and it is trying."},
-	{"name": "Peppermint", "color": "#a9c4a0 r0.1", "model": "peppermint", "taste": "Peppermint. Nobody at the bar says a word about it."},
+	{"name": "Rum", "color": "#7a3210 r0.1", "model": "rum", "taste": "Rum. It burns."},
+	{"name": "Gin and molasses", "color": "#160c06 r0.1", "model": "molasses", "taste": "Gin and molasses. “A sovereign cure for all colds and catarrhs whatsoever.”"},
+	{"name": "Peppermint", "color": "#a9c4a0 r0.1", "model": "peppermint", "taste": "Peppermint cordial."},
 ]
 const SPARE: Array[String] = ["gin", "gin", "gin", "porter", "porter", "porter", "brandy", "madeira"]
 
@@ -55,14 +55,14 @@ func _ready() -> void:
 	_station.began.connect(func() -> void:
 		set_process(true)
 		if drunk == 0:
-			Captions.say(self, "“Fill to this mark, and your charge is but a penny; to this a penny more.” The marks are pecked in the glass."))
+			Captions.say(self, "“Fill to this mark, and your charge is but a penny; to this a penny more.”"))
 	_station.finished.connect(_stop)
 	_station.pressed.connect(_on_pressed)
 	# Jonah's note
 	var card := pivot(Vector3(0.62, TOP + 0.10, 0.13))
 	card.rotation = Vector3(-0.2, -0.25, 0.02)
 	box(Vector3(0.27, 0.2, 0.008), Vector3.ZERO, "#cfc4a4 r1", card)
-	words("Jonah is below\nwith the lamp oil.\nPour to a mark\nand it goes on the slate.\nP. C.", 0.026, Vector3(0, 0, 0.0055), Color("2a2018"), "hand", card)
+	words("Please serve yourself.\nPour to a mark.\nEach mark is a penny\non the slate.\nP. Coffin", 0.026, Vector3(0, 0, 0.0055), Color("2a2018"), "hand", card)
 	_choose(0)
 	_fill()
 	set_process(false)
@@ -93,7 +93,7 @@ func _home(i: int) -> Vector3:
 
 func _choose(to: int) -> void:
 	if level > 0.03 and to != bottle: # No mixing.
-		Captions.say(self, "Drink that one first. Even here.")
+		Captions.say(self, "Finish this one first.")
 		return
 	bottle = posmod(to, BOTTLES.size())
 	for i: int in _bottles.size():
@@ -153,7 +153,7 @@ func _stop() -> void:
 
 func _drink() -> void:
 	if level < 0.03:
-		Captions.say(self, "It is empty. It was nearly empty when it was full.")
+		Captions.say(self, "The tumbler is empty.")
 		return
 	_busy = true
 	var cost := price()
@@ -174,9 +174,9 @@ func _drink() -> void:
 		MobyInnParts.tally(self, "pence", cost)
 		var after := String(BOTTLES[bottle].taste)
 		if drunk == 1:
-			after = "Straight outside. Within, it narrows to “a cheating bottom.” That was a thimbleful."
+			after = "The glass is straight outside, but inside it narrows to “a cheating bottom.”"
 		elif cost == 12:
-			after = "A shilling, gone. “Which you may gulp down.” You gulped it."
+			after = "“The Cape Horn measure, which you may gulp down for a shilling.”"
 		Captions.say(self, after))
 
 

@@ -80,7 +80,7 @@ func _carried(id: String, title: String) -> Held:
 			if id == "coat_green":
 				Captions.say(player, "It fits. There are two theater stubs in the pocket: row A, seats 1 and 2.")
 			elif id == "coat_camel":
-				Captions.say(player, "Still warm.")
+				Captions.say(player, "It is a little large.")
 	return item
 
 

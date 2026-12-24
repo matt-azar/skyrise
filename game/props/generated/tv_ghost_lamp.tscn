@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 5bbda2567693603ca8b9bd94c7cee892 as af30dea73346e197313ce8d70c752fe5
+; built from fb42fcec5e1d829ab0c6a1ef422372ef as af30dea73346e197313ce8d70c752fe5
 
 [ext_resource type="Script" path="res://game/props/tv_studio/dressing/ghost_lamp.gd" id="ext_1"]
 

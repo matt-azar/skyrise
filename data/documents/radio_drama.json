@@ -9,33 +9,32 @@
     "pages": [
       [
         {
-          "small": "THE NIGHT ELEVATOR   -   page 7 of 6",
+          "small": "THE NIGHT ELEVATOR   -   page 4",
           "center": true
         },
         {
           "line": true
         },
         {
-          "text": "PELHAM:  Thirteen. There isn't any thirteen."
+          "text": "PELHAM:  You've missed my floor. Take me back up, please."
         },
         {
-          "text": "OPERATOR:  There is at night, sir. Watch your step."
+          "text": "OPERATOR:  This is where you get out, sir. Leave the case."
         },
         {
-          "small": "(GATE. A long hall. One lamp.)"
+          "small": "(GATE.)"
         },
         {
-          "text": "VOICE:  "
+          "text": "NARRATOR:  Mr. Pelham ran down the hall to the night watchman's office."
+        },
+        {
+          "small": "(TELEPHONE rings twice.)"
         },
         {
           "gap": 6
         },
         {
-          "hand": "Who is VOICE? Nobody was cast. It is on the recording.  - D."
-        },
-        {
-          "hand": "It was very good, though.",
-          "color": "7a2a22"
+          "hand": "Open the gate slowly here. It squeaked on Monday.  - D."
         }
       ]
     ]
@@ -57,19 +56,19 @@
           "line": true
         },
         {
-          "text": "TUPPER:  Sir, the butler has confessed."
+          "text": "TUPPER:  Sir, the cook would like a word."
         },
         {
-          "text": "HALLOWAY:  To what?"
+          "text": "HALLOWAY:  What about?"
         },
         {
-          "text": "TUPPER:  He won't say, sir. He'd like us to guess."
+          "text": "TUPPER:  Her silver teaspoons, sir. There are four missing."
         },
         {
-          "small": "(HORSE laughs. If no horse, DOOR creaks.)"
+          "small": "(DOOR creaks.)"
         },
         {
-          "text": "HALLOWAY:  Tell him we're very busy."
+          "text": "HALLOWAY:  Tell her I'll be down directly."
         },
         {
           "gap": 6
@@ -91,58 +90,58 @@
     "pages": [
       [
         {
-          "title": "How to be a storm",
+          "title": "Making the effects",
           "points": 28
         },
         {
           "line": true
         },
         {
-          "text": "Thunder: shake it. Then shake it again while it still minds.",
+          "text": "Thunder: shake the sheet once for a rumble. Shake it again while it is moving for a crack.",
           "points": 28
         },
         {
-          "text": "Wind: keep cranking. Faster is colder.",
+          "text": "Wind: crank faster for a higher wind.",
           "points": 28
         },
         {
-          "text": "Rain: tip the drum fast. For the sea, tip it slow.",
+          "text": "Rain: tip the drum fast. For the sea, tip it slowly.",
           "points": 28
         },
         {
-          "text": "Heart: hold it down. It worries if you stay.",
+          "text": "Heart: hold it down. It beats faster the longer you hold.",
           "points": 28
         },
         {
-          "text": "Gravel: only three of the stones are real. Leave them.",
+          "text": "Gravel: walk in place. Sweep up afterward.",
           "points": 28
         }
       ],
       [
         {
-          "title": "How to be on time",
+          "title": "Timing",
           "points": 28
         },
         {
           "line": true
         },
         {
-          "text": "Red means the line is nearly over. Green means now.",
+          "text": "The bar on the script is red while the line is running. Make the effect when it turns green.",
           "points": 28
         },
         {
-          "text": "Early is a surprise. Late is a joke. Never is somebody else's problem, and they will say so on the air.",
+          "text": "If you miss one, the actor will cover for it with a line.",
           "points": 28
         },
         {
-          "text": "When it is over, hold still. The microphones are slower than you are.",
+          "text": "When the play is over, keep still until the microphones are shut.",
           "points": 28
         },
         {
           "gap": 8
         },
         {
-          "hand": "Seat 6 claps first. Don't look."
+          "hand": "Seat 6 is broken. It stays down."
         }
       ]
     ]
@@ -168,37 +167,37 @@
             [
               "Mic 1",
               "Narrator",
-              "in"
+              "on tape"
             ],
             [
               "Mic 2",
               "Leading man",
-              "in"
+              "on tape"
             ],
             [
               "Mic 3",
               "Second man",
-              "in"
+              "on tape"
             ],
             [
               "Mic 4",
               "Leading lady",
-              "in"
+              "on tape"
             ],
             [
               "Effects",
               "",
-              ""
+              "live"
             ],
             [
               "Organ",
               "Mr. Tell",
-              "out"
+              "on tape"
             ],
             [
               "House",
               "8 seats",
-              "1 taken"
+              "none sold"
             ]
           ],
           "points": 25
@@ -207,11 +206,11 @@
           "gap": 8
         },
         {
-          "text": "If you can hear them, they are in. Do not go looking.",
+          "text": "The actors' lines are played from tape through their microphones.",
           "points": 27
         },
         {
-          "hand": "Effects still open. Whoever is reading this: you'll do.",
+          "hand": "We still need someone for effects. Ask Ostrander.",
           "points": 42
         }
       ]
@@ -235,16 +234,16 @@
           "line": true
         },
         {
-          "text": "To be read warmly, between acts:"
+          "text": "To be read between acts:"
         },
         {
-          "text": "\"Has your voice gone somewhere without you? Whisperwell. It will want to come back.\""
+          "text": "\"Sore throat? Try Whisperwell. Honey, lemon or black currant, ten cents a tin at your druggist.\""
         },
         {
           "gap": 8
         },
         {
-          "small": "Do not say \"cure.\" Do not say \"again.\""
+          "small": "Do not say \"cure.\""
         }
       ]
     ]
@@ -275,12 +274,12 @@
           "gap": 595
         },
         {
-          "text": "He only wanted to go down.",
+          "text": "A new play for radio",
           "center": true,
           "points": 40
         },
         {
-          "small": "Mondays, a little before midnight",
+          "small": "Mondays at 11:30",
           "center": true
         }
       ]
@@ -313,7 +312,7 @@
           "gap": 715
         },
         {
-          "text": "Fridays at eight, or when it rains.",
+          "text": "Fridays at eight",
           "center": true,
           "points": 36
         }
@@ -342,12 +341,12 @@
           "gap": 670
         },
         {
-          "text": "A story of the sea, told indoors.",
+          "text": "A sea story in one act",
           "center": true,
           "points": 40
         },
         {
-          "small": "Listeners on boats, please tune elsewhere.",
+          "small": "Wednesdays at nine",
           "center": true
         }
       ]
@@ -371,19 +370,19 @@
           "line": true
         },
         {
-          "text": "Laugh when you like.",
+          "text": "Please be seated ten minutes before the hour.",
           "center": true
         },
         {
-          "text": "Clap when it is lit.",
+          "text": "Clap when the sign is lit.",
           "center": true
         },
         {
-          "text": "Cough only in the sea stories.",
+          "text": "Do not cough or talk during the play.",
           "center": true
         },
         {
-          "text": "Please leave with the number of people you came with.",
+          "text": "No smoking.",
           "center": true
         }
       ]

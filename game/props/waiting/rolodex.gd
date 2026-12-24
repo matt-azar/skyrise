@@ -1,5 +1,5 @@
 extends Prop
-## Whoever sits here knows everybody by a line or two.
+## The front desk's card file: one card for each window or service.
 
 const CARD := Vector2(0.115, 0.07)
 
@@ -35,7 +35,7 @@ func _ready() -> void:
 	_card.position = Vector3(0, 0.148, 0.012)
 	_card.rotation.x = -0.35
 	add_child(_card)
-	_station = station("Look through the cards", "[A] [D]  Turn      [Esc]  Leave it", Vector3(0.24, 0.24, 0.2), Vector3(0, 0.1, 0), Vector3(0, 0.27, 0.24), Vector3(0, 0.14, 0))
+	_station = station("Look through the cards", "[A] [D]  Turn      [Esc]  Leave", Vector3(0.24, 0.24, 0.2), Vector3(0, 0.1, 0), Vector3(0, 0.27, 0.24), Vector3(0, 0.14, 0))
 	_station.field_of_view = 42.0
 	_station.pressed.connect(func(event: InputEvent) -> void:
 		if event.is_action_pressed(&"right") or event.is_action_pressed(&"interact"):

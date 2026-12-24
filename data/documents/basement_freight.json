@@ -21,7 +21,7 @@
           "line": true
         },
         {
-          "small": "Red was painted in 1938 and ends at aisle 11. If it does not, turn around."
+          "small": "The red line ends at aisle 11."
         }
       ]
     ]
@@ -55,14 +55,14 @@
           "gap": 20
         },
         {
-          "text": "Doors will be closed.\nBring a partner or be issued one.",
+          "text": "Dinner and an orchestra.\nMembers and one guest each.",
           "center": true
         },
         {
           "line": true
         },
         {
-          "small": "Hats must be claimed the same night.",
+          "small": "Coats and hats may be left at the claims window.",
           "center": true
         }
       ]
@@ -78,19 +78,16 @@
     "pages": [
       [
         {
-          "title": "Found"
+          "title": "Wet paint"
         },
         {
           "line": true
         },
         {
-          "text": "In the west corridor, Tuesday:"
+          "text": "The red line in the west corridor was repainted on Tuesday."
         },
         {
-          "text": "One line of red paint, wet, about forty feet long, leading nowhere it did before."
-        },
-        {
-          "text": "Will the owner please collect it."
+          "text": "Keep carts off it until Thursday morning."
         },
         {
           "line": true
@@ -137,10 +134,6 @@
             [
               "Teddy",
               "Hoist"
-            ],
-            [
-              "(blank)",
-              "Aisle 12"
             ]
           ]
         },
@@ -148,8 +141,7 @@
           "line": true
         },
         {
-          "hand": "Who keeps initialing the last one?",
-          "points": 44
+          "small": "Tell Lou by noon if you can't work your shift."
         }
       ]
     ]
@@ -171,7 +163,7 @@
           "text": "Mail 9, Boilers 4\nMail 6, Subway 6\nMail 2, Museum 11"
         },
         {
-          "text": "Museum's shortstop is on loan. Protest filed."
+          "text": "Next game: Friday at 6, against the Hotel."
         }
       ]
     ]
@@ -186,7 +178,7 @@
     "pages": [
       [
         {
-          "text": "Whoever eats my sandwich out of locker 9: it's fine. I found it here too.",
+          "text": "The sandwich in locker 9 is mine. Please leave it.\n- Teddy",
           "points": 60
         }
       ]
@@ -226,8 +218,8 @@
             ],
             [
               "No. 43",
-              "",
-              "Out 9:12"
+              "In 9:12",
+              "Out 9:40"
             ]
           ],
           "points": 28
@@ -236,10 +228,10 @@
           "line": true
         },
         {
-          "text": "No. 42 is in the cage. No. 43 went out before it came in. The count is right. Leave it."
+          "text": "No. 42 is in the cage. The addressee has been telephoned."
         },
         {
-          "small": "Two signatures. The second is always the same."
+          "small": "Two signatures are needed for each item."
         }
       ]
     ]
@@ -260,13 +252,13 @@
           "line": true
         },
         {
-          "text": "1. One letter at a time.\n2. Read the floor, not the name.\n3. The Evenholm has four floors. The guests know which.\n4. No such floor: bottom slot. We do have a drawer for it."
+          "text": "1. Take one letter at a time.\n2. Sort by the floor, not by the name.\n3. The Evenholm has four floors. Look for the room number.\n4. If the building has no such floor, use the bottom slot."
         },
         {
           "line": true
         },
         {
-          "small": "Six correct before coffee."
+          "small": "Mail goes up at 9, 12 and 4."
         }
       ]
     ]
@@ -281,7 +273,7 @@
     "pages": [
       [
         {
-          "text": "The chute dropped a letter at 4:10. The box upstairs was welded shut in '52.\n- Pruitt",
+          "text": "A letter came down the chute at 4:10. I thought the box upstairs was closed in 1952. Can someone check?\n- Pruitt",
           "points": 54
         }
       ]
@@ -333,10 +325,7 @@
           "line": true
         },
         {
-          "text": "Replies received from the 13th floor: 3."
-        },
-        {
-          "text": "All three asked for stamps."
+          "text": "Letters are kept for one year, then destroyed."
         }
       ]
     ]
@@ -354,10 +343,13 @@
           "text": "Dear Mail Room,"
         },
         {
-          "text": "Yours of the 9th arrived on the 7th. Kindly use the lower chute in future, as the upper one comes out in our kitchen."
+          "text": "The package you sent on the 9th arrived, but it was meant for the floor above. I have left it at the front desk."
         },
         {
-          "hand": "The Tenant",
+          "text": "Please correct my address in your list."
+        },
+        {
+          "hand": "H. Lindqvist",
           "points": 60
         }
       ]
@@ -379,7 +371,7 @@
           "line": true
         },
         {
-          "text": "[  ] Moved\n[  ] Refused\n[  ] No such floor\n[X] No such sender"
+          "text": "[  ] Moved\n[  ] Refused\n[X] No such floor\n[  ] No postage"
         },
         {
           "line": true
@@ -400,7 +392,7 @@
     "pages": [
       [
         {
-          "text": "Sorted all the 13s by hand. In order they make one long letter. It is about the weather down here.",
+          "text": "The letters for 13 are sorted by date. Most are in the same handwriting. They fill the top two drawers.",
           "points": 52
         }
       ]
@@ -425,17 +417,16 @@
           "line": true
         },
         {
-          "text": "You asked for more shelving for Lost and Found. We measured. The wall behind aisle 11 is the outside wall. There is a street behind it."
+          "text": "You asked for another aisle of shelving in Lost and Found. We measured on Friday. The wall behind aisle 11 is the outside wall of the building."
         },
         {
-          "text": "You are therefore refused aisle 12."
+          "text": "We cannot approve an aisle 12."
         },
         {
           "line": true
         },
         {
-          "hand": "It was here when I came in Monday. They'd stocked it.",
-          "points": 46
+          "small": "Copy to Mrs. Dunne."
         }
       ]
     ]
@@ -507,22 +498,16 @@
           "line": true
         },
         {
-          "text": "As before."
+          "text": "Revised to include aisle 12."
         },
         {
           "text": "Outside wall 122 m west of the elevator."
         },
         {
-          "gap": 20
-        },
-        {
-          "text": "Aisle 12: length to be confirmed. Surveyor to be found."
-        },
-        {
           "line": true
         },
         {
-          "small": "Drawn from memory."
+          "small": "Replaces the previous plan."
         }
       ]
     ]
@@ -543,13 +528,13 @@
           "line": true
         },
         {
-          "text": "1. Take a ticket.\n2. Lay it on the counter.\n3. Ring once.\n4. Look away.\n\nTo hand something in, lay it on the counter and ring."
+          "text": "1. Lay your ticket on the counter.\n2. Ring the bell once.\n3. Wait for the shutter to open.\n\nTo hand something in, lay it on the counter and ring."
         },
         {
           "line": true
         },
         {
-          "small": "Tickets turn up in odd places. So do the items."
+          "small": "Tickets have been found on other floors. We accept them."
         }
       ]
     ]
@@ -581,7 +566,7 @@
             ],
             [
               "3",
-              "Gloves, glasses, teeth"
+              "Gloves, glasses, dentures"
             ],
             [
               "4",
@@ -622,7 +607,7 @@
           "line": true
         },
         {
-          "small": "Eleven aisles. Please return things to any shelf."
+          "small": "Return items to the shelf shown on the tag."
         }
       ]
     ]
@@ -670,12 +655,6 @@
             ]
           ],
           "points": 30
-        },
-        {
-          "line": true
-        },
-        {
-          "small": "Whoever has the right hand, please stop."
         }
       ],
       [
@@ -689,19 +668,19 @@
           "columns": [
             [
               "Umbrella, black",
-              "Raining"
+              "E. Marsh"
             ],
             [
               "Cello, in case",
-              "By the cellist's brother"
+              "R. Haas, for his brother"
             ],
             [
               "Bear, tan",
-              "By itself"
+              "Mrs. Ortiz"
             ],
             [
               "Ladder",
-              "By going up"
+              "Buildings"
             ]
           ],
           "points": 30
@@ -710,8 +689,7 @@
           "line": true
         },
         {
-          "hand": "Nobody has signed for the voice in box 9.",
-          "points": 46
+          "small": "Owners sign on the opposite page."
         }
       ]
     ]
@@ -747,7 +725,7 @@
             ],
             [
               "Condition",
-              "Warm"
+              "Good"
             ]
           ]
         },
@@ -758,8 +736,7 @@
           "text": "Description of owner:"
         },
         {
-          "hand": "Standing behind me, I thought.",
-          "points": 48
+          "text": "Not known. Nobody on the shift says it is theirs."
         }
       ]
     ]
@@ -774,7 +751,7 @@
     "pages": [
       [
         {
-          "text": "Tie the tag BEFORE you shelve it. Aisle 9 ate two flutes.\n- Mrs. Dunne",
+          "text": "Tie the tag on before you shelve it. Two flutes in aisle 9 have no tags.\n- Mrs. Dunne",
           "points": 54
         }
       ]
@@ -791,7 +768,7 @@
     "pages": [
       [
         {
-          "text": "PIANO. Found in elevator. Door is 1.2 meters. Piano is not.",
+          "text": "PIANO. Found in the elevator, June 2. Nobody saw it delivered.",
           "points": 52
         }
       ]
@@ -807,13 +784,10 @@
     "pages": [
       [
         {
-          "text": "Tonight I counted the aisles going in and coming out."
+          "text": "The map on the wall shows eleven aisles. There are twelve. Please send a corrected map."
         },
         {
-          "text": "Eleven in.\nTwelve out."
-        },
-        {
-          "text": "If the bulbs are far apart, you have gone too far. Turn around. It is never as far back."
+          "text": "The bulbs in aisle 12 are far apart and on timers. Carry a flashlight."
         },
         {
           "line": true
@@ -840,19 +814,16 @@
           "line": true
         },
         {
-          "text": "Everything here was put down by somebody who meant to come back for it."
+          "text": "Overflow from aisles 1 to 11. Items here are not in the claims ledger yet."
         },
         {
-          "text": "We do not go looking. We only keep the place."
+          "text": "The most recent item is on the tray at the end."
         },
         {
           "line": true
         },
         {
-          "text": "Last item in: see tray."
-        },
-        {
-          "small": "Walk out the way you came. It will be shorter."
+          "small": "To leave, turn around and go back the way you came."
         }
       ]
     ]
@@ -873,13 +844,13 @@
           "line": true
         },
         {
-          "text": "GREEN  Start and stop.\n\nLEVERS  One for each branch: Lost and Found, Warehouse, No Such Floor.\n\nA lever sends everything that passes. Set it back."
+          "text": "GREEN  Start and stop.\n\nLEVERS  One for each branch: Lost and Found, Warehouse, No Such Floor.\n\nA lever sends off every parcel that passes. Set it back when you are done."
         },
         {
           "line": true
         },
         {
-          "small": "Do not ride the belt. It knows its weight."
+          "small": "Do not ride the belt."
         }
       ]
     ]
@@ -894,7 +865,7 @@
     "pages": [
       [
         {
-          "text": "Carton. Contents. Paper. Tape. String. Weigh it, frank it, stamp it, and put it on the belt.",
+          "text": "Put the item in a carton. Add paper, tape and string. Weigh it, frank it, stamp it and put it on the belt.",
           "points": 52
         }
       ]
@@ -916,16 +887,16 @@
           "line": true
         },
         {
-          "text": "Forks down before you drive.\nForks tilt nothing. Go in level.\nLift just enough, then back out.\n\nFloor, yellow, red: three heights. The mast stops at each."
+          "text": "Lower the forks before you drive.\nThe forks do not tilt. Go in level.\nLift the pallet clear, then back out.\n\nThe mast stops at three heights: floor, yellow shelf and red shelf."
         },
         {
           "line": true
         },
         {
-          "text": "Sound horn at doors, in case."
+          "text": "Sound the horn at doors."
         },
         {
-          "small": "Park in the painted bay. If it is already parked there, it was Lou."
+          "small": "Park in the painted bay."
         }
       ]
     ]
@@ -946,14 +917,13 @@
           "line": true
         },
         {
-          "text": "Mon.  98 pallets.\nTue.  98 pallets.\nWed.  98 pallets. Took out 12.\nThu.  98 pallets."
+          "text": "Mon.  98 pallets.\nTue.  98 pallets.\nWed.  98 pallets. 12 shipped.\nThu.  98 pallets. Count again."
         },
         {
           "line": true
         },
         {
-          "hand": "Pallet 214 is just cable. Why does the scale say 'and one'?",
-          "points": 46
+          "text": "Pallet 214 is cable. It weighs more than the bill says."
         }
       ]
     ]
@@ -971,7 +941,7 @@
           "title": "Floor scale"
         },
         {
-          "text": "Zero before use. If it will not zero, step off. If nobody is on it, wait.",
+          "text": "Set to zero before use. If it will not zero, report it to Lou.",
           "points": 40
         }
       ]
@@ -993,13 +963,13 @@
           "line": true
         },
         {
-          "text": "S  K  Y  R  I  S  E\nand one E over."
+          "text": "S  K  Y  R  I  S  E\nand one extra E."
         },
         {
-          "text": "The roof says there are seven up there and none are missing. The crate said eight. We signed for eight."
+          "text": "The sign has seven letters. The factory sent eight and will not take one back."
         },
         {
-          "small": "Do not light these."
+          "small": "Do not connect these to the mains."
         }
       ]
     ]
@@ -1014,7 +984,7 @@
     "pages": [
       [
         {
-          "text": "Crowbar's on the wall. Three good pulls each. Museum says the bones are ALL here. They are not.",
+          "text": "The crowbar is on the wall. Each lid takes three pulls. The bones belong to the museum.",
           "points": 52
         }
       ]
@@ -1064,10 +1034,10 @@
           "line": true
         },
         {
-          "text": "Both trucks were backed in March 2, 1959. Neither has been collected. Neither has an engine."
+          "text": "The trucks at docks 2 and 5 have been here since March 2, 1959. Do not move them."
         },
         {
-          "small": "There is no ramp."
+          "small": "Deliveries: use the street entrance."
         }
       ]
     ]
@@ -1091,7 +1061,7 @@
           "columns": [
             [
               "Dock 1",
-              "",
+              "Paper, 12 reams",
               "6:10"
             ],
             [
@@ -1101,12 +1071,12 @@
             ],
             [
               "Dock 3",
-              "Street, one",
+              "Bricks",
               "6:40"
             ],
             [
               "Dock 4",
-              "Visitor",
+              "Empty truck",
               "7:01"
             ],
             [
@@ -1121,10 +1091,7 @@
           "line": true
         },
         {
-          "text": "Household is not to be unloaded. They may want to sit."
-        },
-        {
-          "small": "Signed for in the same hand as aisle 12."
+          "text": "The household goods stay on the truck until somebody sends an address."
         }
       ]
     ]
@@ -1139,7 +1106,7 @@
     "pages": [
       [
         {
-          "title": "Calls"
+          "title": "Telephone"
         },
         {
           "line": true
@@ -1167,7 +1134,7 @@
               "5"
             ],
             [
-              "Do not",
+              "Disconnected",
               "6"
             ]
           ]
@@ -1176,7 +1143,7 @@
           "line": true
         },
         {
-          "small": "Tubes use the same numbers, nearly."
+          "small": "The tubes have their own numbers."
         }
       ]
     ]
@@ -1204,10 +1171,6 @@
         },
         {
           "text": "41 minutes. No stops."
-        },
-        {
-          "hand": "Nobody has ever seen this ferry.",
-          "points": 46
         }
       ]
     ]
@@ -1225,17 +1188,16 @@
           "title": "One front room"
         },
         {
-          "text": "Complete. Sofa, lamp, rug, radio (on)."
+          "text": "Sofa, lamp, rug and radio."
         },
         {
-          "text": "Deliver to the address on the door."
+          "text": "Deliver to: (blank)"
         },
         {
           "line": true
         },
         {
-          "hand": "There was no door.",
-          "points": 54
+          "small": "Driver: do not unload without an address."
         }
       ]
     ]
@@ -1267,7 +1229,7 @@
           "gap": 16
         },
         {
-          "text": "A loose string stops a belt.\nA stopped belt stops a building.",
+          "text": "Loose string can stop the belt.\nTie it, tape it, trim the ends.",
           "center": true,
           "points": 52
         },
@@ -1278,7 +1240,7 @@
           "line": true
         },
         {
-          "small": "Your Mail Room, B3",
+          "small": "Mail Room, B3",
           "center": true,
           "points": 30
         }
@@ -1312,7 +1274,7 @@
           "gap": 16
         },
         {
-          "text": "Where it was.\nWhen it was.\nNever why.",
+          "text": "Write where it was found,\nand the date.",
           "center": true,
           "points": 52
         },
@@ -1346,7 +1308,7 @@
           "gap": 30
         },
         {
-          "title": "FOUR SECONDS",
+          "title": "READ THE FLOOR",
           "center": true,
           "points": 104
         },
@@ -1357,7 +1319,7 @@
           "gap": 16
         },
         {
-          "text": "is all a letter needs from you.",
+          "text": "Sort by the floor number,\nnot by the name.",
           "center": true,
           "points": 52
         },
@@ -1368,7 +1330,7 @@
           "line": true
         },
         {
-          "small": "Read the floor. Let it go.",
+          "small": "Mail Room, B3",
           "center": true,
           "points": 30
         }
@@ -1391,7 +1353,7 @@
           "gap": 30
         },
         {
-          "title": "IT WILL GET THERE",
+          "title": "NEW CHUTE HOURS",
           "center": true,
           "points": 92
         },
@@ -1402,7 +1364,7 @@
           "gap": 16
         },
         {
-          "text": "Some letters take the long way.\nSome are still on it.",
+          "text": "The mail chute is emptied\nat 9, 12 and 4.",
           "center": true,
           "points": 52
         },
@@ -1413,7 +1375,7 @@
           "line": true
         },
         {
-          "small": "Mail Handlers' Social Club",
+          "small": "Mail Room, B3",
           "center": true,
           "points": 30
         }
@@ -1447,7 +1409,7 @@
           "gap": 16
         },
         {
-          "text": "If you can't say,\ndon't open it.",
+          "text": "If you can't read the address,\nuse the dead letter slot.",
           "center": true,
           "points": 52
         },
@@ -1492,7 +1454,7 @@
           "gap": 16
         },
         {
-          "text": "The tubes are listening.",
+          "text": "Telephone operator at work.",
           "center": true,
           "points": 52
         },
@@ -1503,7 +1465,7 @@
           "line": true
         },
         {
-          "small": "They are only pipes. - Mgmt.",
+          "small": "Dispatch",
           "center": true,
           "points": 30
         }
@@ -1537,7 +1499,7 @@
           "gap": 16
         },
         {
-          "text": "at every corner.\nIf one answers, wait.",
+          "text": "at every corner\nand every door.",
           "center": true,
           "points": 52
         },
@@ -1582,7 +1544,7 @@
           "gap": 16
         },
         {
-          "text": "Follow the red line.\nWe have had it for years.",
+          "text": "Follow the red line\nto the claims window.",
           "center": true,
           "points": 52
         },
@@ -1638,7 +1600,7 @@
           "line": true
         },
         {
-          "small": "Shoes must be returned. Both.",
+          "small": "Shoe rental included",
           "center": true,
           "points": 30
         }
@@ -1672,7 +1634,7 @@
           "gap": 16
         },
         {
-          "text": "Not with somebody else's.",
+          "text": "Keep your back straight.\nAsk for help over 50 pounds.",
           "center": true,
           "points": 52
         },
@@ -1683,7 +1645,7 @@
           "line": true
         },
         {
-          "small": "B3 first aid: one box, no key",
+          "small": "Warehouse safety",
           "center": true,
           "points": 30
         }
@@ -1717,7 +1679,7 @@
           "gap": 16
         },
         {
-          "text": "It will be tagged.",
+          "text": "Cups left in the sink\nare thrown out on Friday.",
           "center": true,
           "points": 52
         },
@@ -1762,7 +1724,7 @@
           "gap": 16
         },
         {
-          "text": "Look down. Somebody\ndropped one today.",
+          "text": "Ring the bell once\nand wait for the clerk.",
           "center": true,
           "points": 52
         },
@@ -1796,7 +1758,7 @@
           "gap": 30
         },
         {
-          "title": "ONE GLOVE",
+          "title": "WEAR GLOVES",
           "center": true,
           "points": 122
         },
@@ -1807,7 +1769,7 @@
           "gap": 16
         },
         {
-          "text": "is not lost.\nIt is early.",
+          "text": "when you handle crates,\nstrapping or glass.",
           "center": true,
           "points": 52
         },
@@ -1818,7 +1780,7 @@
           "line": true
         },
         {
-          "small": "Lost and Found",
+          "small": "Freight safety",
           "center": true,
           "points": 30
         }
@@ -1852,7 +1814,7 @@
           "gap": 16
         },
         {
-          "text": "Carts can't see you.",
+          "text": "Carts have the right of way.",
           "center": true,
           "points": 52
         },
@@ -1863,7 +1825,7 @@
           "line": true
         },
         {
-          "small": "Nor can we.",
+          "small": "Freight, B3",
           "center": true,
           "points": 30
         }
@@ -1897,7 +1859,7 @@
           "gap": 16
         },
         {
-          "text": "The floor holds 900 pounds\nto the square foot.\nIt has held more.",
+          "text": "Floor load: 900 pounds\nto the square foot.",
           "center": true,
           "points": 52
         },
@@ -1942,7 +1904,7 @@
           "gap": 16
         },
         {
-          "text": "the belt takes sleeves.",
+          "text": "Loose sleeves can catch\nin the belt.",
           "center": true,
           "points": 52
         },
@@ -1953,7 +1915,7 @@
           "line": true
         },
         {
-          "small": "See: sleeves, aisle 11",
+          "small": "Stop the belt before clearing it",
           "center": true,
           "points": 30
         }
@@ -1987,7 +1949,7 @@
           "gap": 16
         },
         {
-          "text": "before you drive.\nEyes up. Always.",
+          "text": "Lower the forks\nbefore you drive.",
           "center": true,
           "points": 52
         },
@@ -2032,7 +1994,7 @@
           "gap": 16
         },
         {
-          "text": "It is not the cold\nwe are keeping out.",
+          "text": "Keep the heat in.",
           "center": true,
           "points": 52
         },
@@ -2077,7 +2039,7 @@
           "gap": 16
         },
         {
-          "text": "Your truck has been called.\nIf nobody called it,\nsit back down.",
+          "text": "Wait here until\nyour truck is called.",
           "center": true,
           "points": 52
         },

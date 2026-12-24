@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 162f393fc76e217b66067e41f5843372 as e62959b2dc095c241b35782ba2b699f2
+; built from 6761744f461a83ba8dbc621de2f2420e as 3bce157dbcd29f8beae154b7c2da7ac9
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/marble_black.tres" id="ext_2"]
@@ -6098,7 +6098,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.3
 width = 1.46
 height = 2.02
 mirror = false
-first = 2
 
 [node name="BathroomRobes" parent="Props" unique_id=84806879 instance=ExtResource("ext_25")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.7, 4, 6.13)
@@ -6772,7 +6771,7 @@ spots = "-0.08 0 0.06 25"
 [node name="LibraryCaseCorner" parent="Props" unique_id=771158498 instance=ExtResource("ext_104")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.76, 0, 0.27)
 number = 3
-tilts = [["Umbrellas I Have Known", 3.0, -0.2, "#2a3a52"]]
+tilts = [["Umbrellas and Their Makers", 3.0, -0.2, "#2a3a52"]]
 reads = [["penthouse_library/manners", "Elevator Manners", 4.0, 0.22, "#6e2c22"]]
 
 [node name="LibraryCaseNorth1" parent="Props" unique_id=1201654389 instance=ExtResource("ext_104")]
@@ -6795,16 +6794,16 @@ reads = [["penthouse_library/mystery", "The Tenth Guest", 3.0, 0.2, "#6e2c22"]]
 [node name="LibraryCaseNorth4" parent="Props" unique_id=1201654392 instance=ExtResource("ext_104")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.81, 0, 0.27)
 number = 23
-tilts = [["Unlit: A Novel", 3.0, -0.12, "#4a3420"], ["Soup and Its Discontents", 4.0, 0.3, "#2b4a3c"]]
+tilts = [["Unlit: A Novel", 3.0, -0.12, "#4a3420"], ["Soups and Broths", 4.0, 0.3, "#2b4a3c"]]
 
 [node name="LibraryHiddenDoor" parent="Props" unique_id=274576029 instance=ExtResource("ext_111")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 0.27)
-tilts = [["Weights and Measures of Air", 4.0, -0.28, "#2b4a3c"], ["A Guide to the Blind Corners", 2.0, 0.3, "#6e2c22"], ["Walls: A Love Story", 3.0, -0.22, "#2a3a52"], ["Beyond the Skirting Board", 4.0, 0.33, "#4a3420"]]
+tilts = [["Weights and Measures", 4.0, -0.28, "#2b4a3c"], ["A Guide to Midtown", 2.0, 0.3, "#6e2c22"], ["Walls and Partitions", 3.0, -0.22, "#2a3a52"], ["Moldings and Skirtings", 4.0, 0.33, "#4a3420"]]
 
 [node name="LibraryCaseNorth6" parent="Props" unique_id=1201654394 instance=ExtResource("ext_104")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.19, 0, 0.27)
 number = 31
-tilts = [["Letters to a Closed Account", 3.0, 0.05, "#4a3420"], ["Beginner's Fog", 4.0, -0.3, "#a08a5e"]]
+tilts = [["Letters to a Bank", 3.0, 0.05, "#4a3420"], ["Fog at Sea", 4.0, -0.3, "#a08a5e"]]
 
 [node name="LibraryCaseNorth7" parent="Props" unique_id=1201654395 instance=ExtResource("ext_104")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.38, 0, 0.27)
@@ -6820,7 +6819,7 @@ tilts = [["Nine Kinds of Rain", 4.0, 0.1, "#2a3a52"]]
 [node name="LibraryCaseWest2" parent="Props" unique_id=176879246 instance=ExtResource("ext_104")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.27, 0, 5.51)
 number = 41
-tilts = [["The Second Cup", 3.0, -0.25, "#4a3420"], ["Collected Apologies", 4.0, 0.2, "#6e2c22"]]
+tilts = [["The Second Cup", 3.0, -0.25, "#4a3420"], ["Collected Letters", 4.0, 0.2, "#6e2c22"]]
 gaps = [[8.0, 0.1, 0.34]]
 
 [node name="LibraryCaseWest3" parent="Props" unique_id=176879247 instance=ExtResource("ext_104")]
@@ -6831,7 +6830,7 @@ tilts = [["A Short Walk Down", 3.0, 0.3, "#2b4a3c"]]
 [node name="LibraryCaseWest4" parent="Props" unique_id=176879248 instance=ExtResource("ext_104")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.27, 0, 7.89)
 number = 43
-tilts = [["Is That You?", 4.0, -0.1, "#6e2c22"]]
+tilts = [["A Weekend Guest", 4.0, -0.1, "#6e2c22"]]
 reads = [["penthouse_library/supper", "Supper for One", 3.0, 0.1, "#2b4a3c"]]
 
 [node name="LibraryCaseWest5" parent="Props" unique_id=176879249 instance=ExtResource("ext_104")]
@@ -7040,7 +7039,7 @@ date = "August"
 transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 8.102, 1.62, -1)
 lit = 0.0
 caption = "1"
-date = "tonight"
+date = "Dec 1931"
 
 [node name="PassageLabel" parent="Props" unique_id=2094255884 instance=ExtResource("ext_16")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.895, 1.15, -2.5)
@@ -7125,12 +7124,12 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.8,
 [node name="StudyCase1" parent="Props" unique_id=1792385390 instance=ExtResource("ext_104")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.77, 0, -8.35)
 number = 61
-tilts = [["Correspondence, Unposted", 3.0, 0.2, "#6e2c22"]]
+tilts = [["Correspondence, 1929", 3.0, 0.2, "#6e2c22"]]
 
 [node name="StudyCase2" parent="Props" unique_id=1792385391 instance=ExtResource("ext_104")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.77, 0, -7.16)
 number = 62
-tilts = [["The Long Dial Tone", 4.0, -0.1, "#2a3a52"]]
+tilts = [["The Telephone at Work", 4.0, -0.1, "#2a3a52"]]
 
 [node name="StudyCaseLamp" parent="Props" unique_id=1330301959 instance=ExtResource("ext_105")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.77, 0, -7.75)
@@ -7178,7 +7177,7 @@ transform = Transform3D(-1.35, 0, -1.1802075e-07, 0, 1.35, 0, 1.1802075e-07, 0, 
 [node name="StudyCase3" parent="Props" unique_id=1792385392 instance=ExtResource("ext_104")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.1, 0, -5.27)
 number = 63
-tilts = [["Ledgers of the Upper Air", 3.0, 0.12, "#a08a5e"]]
+tilts = [["Ledgers, 1928 to 1930", 3.0, 0.12, "#a08a5e"]]
 gaps = [[3.0, -0.3, 0.3]]
 
 [node name="StudyCase4" parent="Props" unique_id=1792385393 instance=ExtResource("ext_104")]
@@ -7823,7 +7822,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 5.75, 1.4)
 width = 1.5
 height = 1.09
 texture = "res://art/textures/pent_paintings/moon.jpg"
-title = "Moon over the Park, Wrong Way Round"
+title = "Moon over the Park"
 crooked = 5.5
 
 [node name="SalonPictureWindows" parent="Props" unique_id=97255148 instance=ExtResource("ext_271")]

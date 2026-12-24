@@ -154,8 +154,6 @@ func _choose(place: int) -> void:
 		await _lift(ball_place, 0.13, 0.22)
 		if run != _run:
 			return
-		if streak > 2:
-			Captions.say(self, "The gloves look a little sorry.")
 		streak = 0
 	_show_score()
 	await _wait(0.9)
@@ -177,7 +175,7 @@ func _cheat(run: int) -> void:
 		var glove := _gloves[i]
 		create_tween().tween_property(glove, "rotation:x", 1.1, 0.3).set_trans(Tween.TRANS_BACK)
 		create_tween().tween_property(glove, "position:y", 0.12, 0.3)
-	Captions.say(self, "Not there. Not there. Not there either.")
+	Captions.say(self, "All three cups are empty.")
 	await _wait(1.9)
 	if run != _run:
 		return
@@ -195,7 +193,7 @@ func _cheat(run: int) -> void:
 	found.pose.origin = Vector3(0.12, -0.15, -0.38)
 	Hands.of(player).take(found)
 	sound("pop", Vector3.ZERO, -10.0)
-	Captions.say(self, "You had it all along.")
+	Captions.say(self, "The ball was in your pocket.")
 
 
 func _award() -> void:
@@ -215,7 +213,7 @@ func _award() -> void:
 	var player := _station.player
 	_station.leave()
 	Hands.of(player).take(preload("res://game/props/mall/magic/novelty.gd").make("good_wand"))
-	Captions.say(self, "Seven in a row. The gloves would like you to have the good one.", 5.0)
+	Captions.say(self, "Seven in a row. You win the good wand.", 5.0)
 
 
 func _settle() -> void:

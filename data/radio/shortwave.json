@@ -39,7 +39,7 @@
    "band": "49m",
    "at": 5.92,
    "width": 0.016,
-   "log": "Forecast. Not our sea.",
+   "log": "Shipping forecast.",
    "items": [
     {
      "sound": "radio_sea_bell"
@@ -93,7 +93,7 @@
    "band": "49m",
    "at": 5.985,
    "width": 0.014,
-   "log": "Halveth Radio. Cheerful.",
+   "log": "Halveth Radio, Kesmar. News.",
    "known": true,
    "items": [
     {
@@ -130,7 +130,7 @@
    "band": "49m",
    "at": 6.112,
    "width": 0.014,
-   "log": "Numbers. One of them is us.",
+   "log": "Numbers, in groups of four.",
    "known": true,
    "items": [
     {
@@ -179,7 +179,7 @@
    "band": "31m",
    "at": 9.525,
    "width": 0.016,
-   "log": "A piano. Same nine bars.",
+   "log": "Piano. The same nine bars.",
    "items": [
     {
      "sound": "loop_radio_lonely"
@@ -191,7 +191,7 @@
    "band": "31m",
    "at": 9.71,
    "width": 0.016,
-   "log": "The door man.",
+   "log": "Lecture on carpentry.",
    "known": true,
    "items": [
     {
@@ -239,48 +239,11 @@
    ]
   },
   {
-   "id": "breath",
-   "band": "31m",
-   "at": 9.863,
-   "width": 0.005,
-   "log": "Very good reception.",
-   "unlisted": true,
-   "items": [
-    {
-     "sound": "radio_breath"
-    },
-    {
-     "line": "breath_1"
-    },
-    {
-     "sound": "radio_breath"
-    },
-    {
-     "sound": "radio_breath"
-    },
-    {
-     "line": "breath_2"
-    },
-    {
-     "sound": "radio_breath"
-    },
-    {
-     "line": "breath_3"
-    },
-    {
-     "sound": "radio_breath"
-    },
-    {
-     "sound": "radio_breath"
-    }
-   ]
-  },
-  {
    "id": "time",
    "band": "19m",
    "at": 15.0,
    "width": 0.014,
-   "log": "Time signal. Slow by one night.",
+   "log": "Time signal.",
    "known": true,
    "items": [
     {
@@ -317,10 +280,10 @@
    "band": "19m",
    "at": 15.31,
    "width": 0.012,
-   "log": "Code. By hand, by the sound of it.",
+   "log": "Code. One call sign, repeated.",
    "items": [
     {
-     "morse": "LINE 4 OK"
+     "morse": "VVV DE KSM"
     },
     {
      "gap": 4
@@ -332,7 +295,7 @@
    "band": "19m",
    "at": 15.44,
    "width": 0.012,
-   "log": "Us, two seconds behind.",
+   "log": "Halflight, two seconds late. A relay?",
    "unlisted": true,
    "follow": 2.0
   },
@@ -341,7 +304,7 @@
    "band": "vhf",
    "at": 101.4,
    "width": 0.45,
-   "log": "A telephone. Let it ring.",
+   "log": "Telephone ringing.",
    "unlisted": true,
    "items": [
     {
@@ -354,29 +317,9 @@
    "band": "vhf",
    "at": 108.3,
    "width": 0.5,
-   "log": "Us.",
+   "log": "Halflight.",
    "known": true,
-   "follow": 0.0,
-   "items": [
-    {
-     "line": "still_1"
-    },
-    {
-     "music": ""
-    },
-    {
-     "line": "still_2"
-    },
-    {
-     "music": ""
-    },
-    {
-     "line": "still_3"
-    },
-    {
-     "music": ""
-    }
-   ]
+   "follow": 0.0
   }
  ]
 }

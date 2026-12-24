@@ -88,5 +88,5 @@ func _fall() -> void:
 		var line := "%.1f seconds." % _time
 		if _time > best:
 			best = _time
-			line += " Your best." if _time < 60.0 else " You could do this for a living, if anyone did."
+			line += " Your best." if _time < 60.0 else ""
 		Captions.say(self, line)

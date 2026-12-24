@@ -6,7 +6,7 @@ extends MeshInstance3D
 ## `NewsSheet.held(page, title)` makes one to carry. F holds it up to read. The
 ## page itself is in the item's `data["page"]`, for a copier or a board:
 ##   {"lines": [...], "columns": 42, "rows": 24, "size": [w, h], "paper": "#...",
-##    "head": "...", "headline": "...", "style": "" or "copy" or "window"}
+##    "head": "...", "headline": "...", "style": "" or "copy" or "wire"}
 
 const LOW := Transform3D(Basis(Vector3.RIGHT, 0.95), Vector3(0.17, -0.21, -0.42))
 const NEAR := Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0, 0, -0.27))
@@ -126,9 +126,6 @@ class Art extends Control:
 			paper = Color("#d8d8d4")
 			ink = Color("#3a3a42")
 		draw_rect(Rect2(Vector2.ZERO, size), paper)
-		if style == "window": # A copy of an empty glass.
-			_draw_window()
-			return
 		if style == "wire": # Tractor holes and pale bands.
 			for i: int in int(size.y / 40.0) + 1:
 				for x: float in [0.028, 0.972]:
@@ -154,15 +151,3 @@ class Art extends Control:
 			for i: int in 60:
 				var at := Vector2(fmod(i * 137.5, size.x), fmod(i * 211.3, size.y))
 				draw_circle(at, 1.0 + i % 3, Color(ink, 0.25))
-
-	func _draw_window() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Color("#17181c"))
-		for i: int in 900:
-			draw_circle(Vector2(fmod(i * 137.5, size.x), fmod(i * 211.3, size.y)), 1.0, Color(1, 1, 1, 0.09))
-		var pane := Rect2(size.x * 0.56, size.y * 0.3, size.x * 0.13, size.y * 0.14)
-		draw_rect(pane.grow(8), Color("#5c5d60"))
-		draw_rect(pane, Color("#eeeee8"))
-		draw_rect(Rect2(pane.get_center().x - 2, pane.position.y, 4, pane.size.y), Color("#5c5d60"))
-		# Somebody at a desk in it.
-		draw_circle(pane.position + pane.size * Vector2(0.3, 0.5), 9, Color("#33343a"))
-		draw_rect(Rect2(pane.position + pane.size * Vector2(0.14, 0.62), pane.size * Vector2(0.36, 0.38)), Color("#33343a"))

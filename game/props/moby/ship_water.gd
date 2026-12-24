@@ -15,7 +15,7 @@ const PASSAGES: Array[Array] = [
 	[Vector2(17.4, 21.0), Vector2(17.0, -1.0)], [Vector2(-18.6, 0.0), Vector2(-18.9, 20.0)],
 ]
 const LOOK_EVERY := 40.0
-const ODDS := 0.16
+const ODDS := 0.04
 const PASS_SECONDS := 17.0
 
 var passing := false

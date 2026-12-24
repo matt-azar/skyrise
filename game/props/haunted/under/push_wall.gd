@@ -44,6 +44,3 @@ func _sink(now: bool, at_once := false) -> void:
 	var down := create_tween()
 	down.tween_interval(0.25)
 	down.tween_property(_slab, ^"position:y", -DEEP, 2.8).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-	var house := HauntedHouse.of(self)
-	if house != null:
-		house.gutter(global_position, 8.0, 3.0)

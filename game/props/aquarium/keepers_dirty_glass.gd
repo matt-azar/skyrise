@@ -1,12 +1,11 @@
 extends Prop
 ## The glass of Exhibit 9, grown over. A magnet scraper wipes it clear, and
-## between visits a little grows back. The handprint is on the other side.
+## between visits a little grows back.
 ##
 ## The origin is on the ground under the middle of the glass, facing out.
 
 const ALGAE := preload("res://game/props/aquarium/keepers_algae.gdshader")
 const PICTURE := preload("res://art/textures/aq_algae/algae.png")
-const HAND := preload("res://art/textures/aq_algae/hand.png")
 const SIZE := Vector2(6.2, 2.4)
 const SILL := 0.5
 const DOTS := 50.0 # For each meter.
@@ -17,8 +16,6 @@ const BLADE := 4.6 # Half as wide as the scraper, in dots.
 const SMEAR := 34
 const REST := Vector3(2.86, 1.42, 0.07)
 const HOOK := Vector3(2.86, 2.94, 0.19)
-const HAND_AT := Vector2(-0.95, 0.12)
-const HAND_SIZE := 0.24
 const GLASS_Z := 0.02
 const CLEAN := 0.9
 
@@ -36,7 +33,6 @@ var _at := Vector2.ZERO
 var _turned := 0.0
 var _squeak: AudioStreamPlayer3D
 var _changed := false
-var _said_hand := false
 var _was_clean := false
 var _tank: Tank
 
@@ -49,7 +45,7 @@ func _ready() -> void:
 	_picture = ImageTexture.create_from_image(_image())
 	_paint = ShaderMaterial.new()
 	_paint.shader = ALGAE
-	for pair: Array in [[&"algae", PICTURE], [&"mask", _picture], [&"hand", HAND], [&"size", SIZE], [&"hand_at", Vector2(HAND_AT.x, -HAND_AT.y)], [&"hand_size", HAND_SIZE]]:
+	for pair: Array in [[&"algae", PICTURE], [&"mask", _picture], [&"size", SIZE]]:
 		_paint.set_shader_parameter(pair[0], pair[1])
 	var quad := QuadMesh.new()
 	quad.size = SIZE
@@ -187,16 +183,10 @@ func _stamp(middle: Vector2) -> void:
 
 
 func _notice() -> void:
-	if not _said_hand:
-		var middle := _dot(HAND_AT + Vector2(0, SILL + SIZE.y / 2.0))
-		if _at.distance_to(HAND_AT + Vector2(0, SILL + SIZE.y / 2.0)) < 0.14 and _mask[int(middle.y) * WIDE + int(middle.x)] < SMEAR:
-			_said_hand = true
-			Captions.say(self, "That one is on the inside.")
-			fact("aquarium_handprint")
 	if not _was_clean and amount_clean() > CLEAN:
 		_was_clean = true
 		sound("right", _scraper.position, -10.0)
-		Captions.say(self, "Clear. The other side was clean already.")
+		Captions.say(self, "The glass is clear.")
 		fact("aquarium_nine_clean")
 
 
@@ -224,7 +214,7 @@ func _image() -> Image:
 # --- Remembering ---
 
 func capture() -> Variant:
-	return {"mask": Marshalls.raw_to_base64(_mask.compress(FileAccess.COMPRESSION_ZSTD)), "hand": _said_hand}
+	return {"mask": Marshalls.raw_to_base64(_mask.compress(FileAccess.COMPRESSION_ZSTD))}
 
 
 func restore(state: Variant) -> void:
@@ -233,7 +223,6 @@ func restore(state: Variant) -> void:
 	if mask.size() != WIDE * HIGH:
 		return
 	_mask = mask
-	_said_hand = bool(saved.get("hand", false))
 	_grow_back()
 	_was_clean = amount_clean() > CLEAN
 	_picture.update(_image())

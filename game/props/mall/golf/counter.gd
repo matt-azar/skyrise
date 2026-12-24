@@ -127,7 +127,6 @@ func _use_rack(player: Player) -> void:
 		return
 	hands.take(make_putter())
 	sound("mall_golf_putt", Vector3(-1.7, 0.6, 0), -8.0, 1.2)
-	Captions.say(self, "A putter, and a card on a string.")
 
 
 func make_putter() -> Held:
@@ -165,14 +164,14 @@ func _pick_ball(which: int) -> void:
 	sound("mall_golf_cup", Vector3(-0.9 + which * 0.17, 1.0, 0.1), -14.0, 1.3)
 	var course := Course.of(self)
 	course.set_color(which)
-	Captions.say(self, ["Green. It hums if you hold it to your ear.", "Pink. There are fewer of these every week.", "Blue, like the edge of the Earth.", "Orange. Easy to find in the dark.", "White. The serious choice."][which])
+	Captions.say(self, ["Green ball.", "Pink ball.", "Blue ball.", "Orange ball.", "White ball."][which])
 	_refresh()
 
 
 func _new_card(_player: Player) -> void:
 	sound("page", Vector3(0.1, 1.0, 0.1), -6.0)
 	Course.of(self).new_card()
-	Captions.say(self, "A clean card. Nine empty boxes.")
+	Captions.say(self, "You have a new card.")
 
 
 func _ring(_player: Player) -> void:
@@ -180,8 +179,6 @@ func _ring(_player: Player) -> void:
 	sound("mall_golf_register" if _open else "mall_beds_pillow", _drawer.position, -6.0)
 	create_tween().tween_property(_drawer, "position:z", -0.2 if _open else 0.0, 0.16)
 	_till.text = "NO SALE" if _open else "0.00"
-	if _open:
-		Captions.say(self, "Admission is a moon rock. There are eight in the drawer.")
 
 
 static func torch_mesh(parent: Node3D) -> void:
@@ -202,7 +199,6 @@ func _use_torch(player: Player) -> void:
 		_torch_handle.prompt = "Take the black light"
 		return
 	if not _torch.visible:
-		Captions.say(self, "The cradle is empty. You had it last.")
 		_torch.show()
 		_torch_handle.prompt = "Take the black light"
 		return
@@ -231,4 +227,4 @@ func _use_torch(player: Player) -> void:
 		Hands.of(by).describe()
 	hands.take(torch)
 	sound("mall_golf_torch", _torch.position, -8.0)
-	Captions.say(self, "Some of the paint in here only shows up close.")
+	Captions.say(self, "Some of the writing on the walls only shows under this light.")

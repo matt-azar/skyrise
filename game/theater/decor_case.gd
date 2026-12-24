@@ -5,11 +5,11 @@ extends Prop
 
 ## The words on each card.
 const CARDS: Dictionary[String, Array] = {
-	"camera": ["Hand-Cranked Camera", "Two turns a second, and count aloud.\nIt was put away with the crank straight down.\nIt never stays there."],
-	"director": ["Chair and Megaphone", "Left on the stage after a personal\nappearance. He said he would send\nfor them."],
-	"tickets": ["Tickets and Programs", "Opening night sold out at 600 seats.\nThe last ticket torn was No. 611."],
-	"loupe": ["Twelve Frames", "Cut from The Bat Whispers, 1930.\nThe editor asked for an empty window.\nThe first seven are all right."],
-	"model": ["The Halcyon in Miniature", "One inch to eight feet. Finished before\nthe house was. The maker put in one\npatron and would not say who."],
+	"camera": ["Hand-Cranked Camera", "A walnut camera of about 1912.\nThe operator turned the crank twice\na second."],
+	"director": ["Chair and Megaphone", "Used by a director who spoke here\nin March 1929."],
+	"tickets": ["Tickets and Programs", "Tickets and a program from opening\nnight, October 8, 1927."],
+	"loupe": ["Twelve Frames", "Cut from The Bat Whispers, 1930.\nThe Bat reaches the window in frame 47."],
+	"model": ["The Halcyon in Miniature", "One inch to eight feet. Made in 1926\nto show the backers the plans."],
 }
 const PROMPTS: Dictionary[String, String] = {"loupe": "Use the loupe"}
 const INK := Color(0.13, 0.08, 0.05)
@@ -22,7 +22,6 @@ const RED := Color(0.36, 0.05, 0.05)
 var loupe: DecorLoupe
 
 var _station: PropStation
-var _crank: Node3D
 
 
 func _ready() -> void:
@@ -121,27 +120,18 @@ func _camera(inside: Node3D) -> void:
 	cylinder(0.024, 0.01, Vector3(0.08, 0.12, -0.03), "brass", still).rotation.z = PI / 2.0
 	cylinder(0.02, 0.005, Vector3(-0.077, 0.1, -0.05), "#e9dcba r0.5", still).rotation.z = PI / 2.0
 	DecorParts.merge(still)
-	_crank = pivot(Vector3(0.088, 0.12, -0.03), all)
-	var arm := pivot(Vector3.ZERO, _crank)
+	var crank := pivot(Vector3(0.088, 0.12, -0.03), all)
+	var arm := pivot(Vector3.ZERO, crank)
 	cylinder(0.008, 0.02, Vector3(0.004, 0, 0), "brass", arm).rotation.z = PI / 2.0
 	rounded(Vector3(0.007, 0.085, 0.013), 0.003, Vector3(0.012, -0.036, 0), "brass", arm)
 	cylinder(0.009, 0.045, Vector3(0.036, -0.072, 0), "walnut", arm).rotation.z = PI / 2.0
 	DecorParts.merge(arm)
-	# Nobody ever sees it move.
-	var watcher := VisibleOnScreenNotifier3D.new()
-	watcher.aabb = AABB(Vector3(-0.6, 0, -0.3), Vector3(1.2, 1.7, 0.6))
-	watcher.screen_exited.connect(turn_crank)
-	add_child(watcher)
 	for i: int in 3: # Film cans beside it.
 		var can := cylinder(0.075 - i * 0.004, 0.024, Vector3(-0.32 + i * 0.006, 0.012 + i * 0.025, -0.04), "#4c5a50 r0.5 m0.5", inside)
 		can.name = "Can%d" % i
 	var slate := rounded(Vector3(0.17, 0.13, 0.008), 0.003, Vector3(0.33, 0.075, -0.08), "#1b1d1c r0.9", inside)
 	slate.rotation.x = -0.3
 	words("SCENE  6\nTAKE  9", 0.026, Vector3(0.33, 0.077, -0.074), Color(0.82, 0.8, 0.72), "hand", inside).rotation.x = -0.3
-
-
-func turn_crank() -> void:
-	_crank.rotation.x += deg_to_rad(randf_range(50, 130))
 
 
 func _director(inside: Node3D) -> void:

@@ -1,18 +1,16 @@
 class_name RestStopRadio
 extends Node3D
-## A car radio with a dial. Music, a man who takes calls, the road report, an
-## organ, and one station that carries this parking lot a little late.
+## A car radio with a dial. Music, a man who takes calls, the road report and an
+## organ.
 
 const LOW := 54.0
 const HIGH := 160.0
 const REACH := 3.2 # How far along the dial a station can be heard.
-const LATE := 2.4
 const STATIONS: Array[Dictionary] = [
 	{"at": 61.0, "loop": "loop_reststop_steel"},
 	{"at": 79.0, "talk": [["host_1", 6.0], ["host_2", 9.0], ["host_3", 7.5], ["host_4", 11.0], ["host_5", 5.0], ["host_6", 8.0], ["host_7", 12.0], ["host_8", 7.0], ["host_9", 10.0], ["host_10", 14.0]]},
 	{"at": 97.0, "talk": [["road_1", 2.2], ["road_2", 2.2], ["road_3", 2.2], ["road_4", 2.2], ["road_5", 2.2], ["road_6", 2.2], ["road_7", 6.0]]},
 	{"at": 118.0, "loop": "loop_reststop_organ"},
-	{"at": 144.0, "relay": true},
 ]
 
 var on := false
@@ -22,7 +20,7 @@ var _static: AudioStreamPlayer3D
 var _music: Array[AudioStreamPlayer3D] = []
 var _voice: Voice
 var _talking := -1 # Which station the voice belongs to.
-var _step: Array[int] = [0, 0, 0, 0, 0]
+var _step: Array[int] = [0, 0, 0, 0]
 var _wait := 0.0
 
 
@@ -36,11 +34,6 @@ func _ready() -> void:
 		if _talking >= 0:
 			_wait = STATIONS[_talking].talk[_step[_talking]][1]
 			_step[_talking] = (_step[_talking] + 1) % (STATIONS[_talking].talk as Array).size())
-	var stop := RestStop.of(self)
-	stop.heard.connect(_on_heard)
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	if player != null:
-		player.stepped.connect(_on_step) # Not a lambda: the player outlives this floor.
 
 
 func _speaker(id: String) -> AudioStreamPlayer3D:
@@ -110,16 +103,3 @@ func _process(delta: float) -> void:
 				_voice.speak("reststop/" + String(STATIONS[now].talk[_step[now]][0]))
 	elif _talking >= 0:
 		_hush()
-
-
-## The last station hears what the lot does.
-func _on_heard(id: String, volume_db := 0.0) -> void:
-	if not on or not bool(STATIONS[maxi(station(), 0)].get("relay", false)):
-		return
-	await get_tree().create_timer(LATE, false).timeout
-	if on and bool(STATIONS[maxi(station(), 0)].get("relay", false)):
-		Sounds.play(self, id, Vector3.ZERO, volume_db - 13.0, 0.96)
-
-
-func _on_step(_speed: float) -> void:
-	_on_heard("step_hard_%d" % (randi() % 7), -6.0)

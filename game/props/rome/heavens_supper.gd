@@ -22,7 +22,7 @@ func _ready() -> void:
 		bites += 1
 		sound("bite", Vector3(0, 0.8, 0), -6.0)
 		if bites == _loaf.size():
-			Captions.say(self, "That was somebody’s.", 2.5)
+			Captions.say(self, "It is bread and cheese.", 2.5)
 		_show())
 	_cup = handle("", Vector3(0.13, 0.2, 0.13), Vector3(0.33, 0.82, -0.06), func(_player: Player) -> void:
 		drunk += 1
@@ -39,7 +39,7 @@ func _show() -> void:
 	_food.enabled = bites < _loaf.size()
 	_beer.visible = drunk < 3
 	_beer.position.y = 0.84 - 0.03 * drunk
-	_cup.prompt = "Drink the small beer" if drunk < 3 else "Small beer, once"
+	_cup.prompt = "Drink the small beer"
 	_cup.enabled = drunk < 3
 
 

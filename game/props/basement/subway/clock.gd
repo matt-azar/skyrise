@@ -71,7 +71,7 @@ func _on_key(event: InputEvent) -> void:
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_key, ^"rotation:z", -PI * turns, 0.4)
 	if turns == TURNS:
 		wound = true
-		Captions.say(self, "It begins to tick. Down the hall, others do too.")
+		Captions.say(self, "The clock is running.")
 		fact("subway_clock_wound")
 
 

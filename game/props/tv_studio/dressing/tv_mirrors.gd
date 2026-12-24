@@ -6,11 +6,6 @@ extends Node
 ## The camera stands where the player's eyes are on the far side of the glass,
 ## and its picture is cut to fit the glass exactly. It draws every other frame.
 
-## Sent just before each picture. Things that look different in a mirror compare
-## `eye` with the camera that is drawing them.
-signal looked(mirror: TvMirror, eye: Vector3)
-signal chosen_changed(mirror: TvMirror)
-
 const REACH := 3.0
 const WIDTH := 512
 const FADE := 0.25
@@ -107,7 +102,6 @@ func _choose(mirror: TvMirror) -> void:
 				else Vector2i(roundi(WIDTH * 1.25 * mirror.size.x / mirror.size.y), roundi(WIDTH * 1.25))
 		_camera.environment = _plain_environment()
 		mirror.show_view(_view.get_texture())
-	chosen_changed.emit(mirror)
 
 
 func _look_from(eye: Vector3) -> void:
@@ -119,7 +113,6 @@ func _look_from(eye: Vector3) -> void:
 	var near := maxf(at.z, 0.05)
 	var past := (near + 0.012) / near
 	_camera.set_frustum(chosen.size.y * past, Vector2(at.x, -at.y) * past, near * past, 40.0)
-	looked.emit(chosen, _camera.global_position)
 	_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 	_drawn += 1
 

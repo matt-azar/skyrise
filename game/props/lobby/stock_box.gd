@@ -99,7 +99,7 @@ func _look(parent: Node3D) -> Node3D:
 			words("GLEAM", 0.014, Vector3(0, 0.0425, 0), Color("1c160c"), "script", root).rotation.x = -PI / 2.0
 		"letters":
 			box(Vector3(0.03, 0.004, 0.04), Vector3(0, 0.002, 0), "#1a1a1a r0.6", root)
-			words("SKYRSE"[randi() % 6], 0.034, Vector3(0, 0.0045, 0), Color("ece4cf"), "sign", root).rotation.x = -PI / 2.0
+			words("SKYRISE"[randi() % 7], 0.034, Vector3(0, 0.0045, 0), Color("ece4cf"), "sign", root).rotation.x = -PI / 2.0
 		_: # Bellhop's caps.
 			cylinder(0.035, 0.028, Vector3(0, 0.014, 0), "#1d6b4a r0.85", root)
 			cylinder(0.0355, 0.006, Vector3(0, 0.006, 0), Lobby.BRASS, root)

@@ -1,6 +1,6 @@
 extends Prop
 ## The cocktail bar. Guests stand on the +Z side. Whoever mixes stands behind it,
-## facing the room: pour, ice, shake, strain, and it goes on Ivy's tab.
+## facing the room: pour, ice, shake, strain, and it goes on the tab.
 
 const TOP := 1.07 # The height of the counter.
 const SHAKER := Vector3(0, TOP + 0.006, -0.14)
@@ -213,7 +213,7 @@ func _serve() -> void:
 	_station.leave()
 	Hands.of(player).take(drink)
 	_add_to_tab(title)
-	Captions.say(self, "%s. On the tab, under I." % title)
+	Captions.say(self, "%s. It goes on the house tab." % title)
 	fact("penthouse.drink")
 
 
@@ -332,9 +332,9 @@ func _write_tab() -> void:
 			rows.append([str(i + 1) + ".", lines[i], "I."])
 		var page := [{"title": "House Tab", "center": true}, {"line": true}, {"columns": rows}, {"gap": 8}]
 		if start == 0:
-			page.insert(1, {"small": "All drinks to be put under I. until further notice.   A.V.", "center": true})
+			page.insert(1, {"small": "Drinks for guests are free.   A.V.", "center": true})
 		pages.append(page)
-	(pages[-1] as Array).append({"hand": "Nothing owing." if tab.size() < 6 else "Still nothing owing. Somebody is thirsty."})
+	(pages[-1] as Array).append({"hand": "Nothing owing."})
 	PenthousePaper.write(_paper, pages, pages.size() - 1)
 
 

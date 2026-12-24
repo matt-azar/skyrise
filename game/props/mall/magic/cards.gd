@@ -71,7 +71,7 @@ func _begin() -> void:
 func _deal() -> void:
 	var run := _run
 	mode = Mode.BUSY
-	_station.say_hint("Pick a card in your head. Keep it there." if _rounds == 0 else "Find it again")
+	_station.say_hint("Pick a card and remember it" if _rounds == 0 else "Find your card again")
 	for i: int in COUNT:
 		var card := _cards[packet[i]]
 		var spot := Vector3((i % 3 - 1) * 0.115, 0.011 + (i / 3) * 0.0016, -0.115 + (i / 3) * 0.032)
@@ -143,7 +143,7 @@ func _reveal(run: int) -> void:
 	await get_tree().create_timer(0.7, false).timeout
 	if run != _run:
 		return
-	Captions.say(self, ["This one.", "This one. You looked at it twice.", "This one. The gloves are not even trying."].pick_random())
+	Captions.say(self, "This is your card.")
 	fact("card_trick")
 	mode = Mode.IDLE
 	_station.say_hint("[Space]  Again      [Esc]  Step away")

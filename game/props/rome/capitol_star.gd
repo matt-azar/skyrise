@@ -44,7 +44,7 @@ func dare() -> void:
 	var oculus := RomeCapitol.other(self, "CapitolOculus") as RomeCapitolOculus
 	if oculus != null and not oculus.is_open:
 		_wait = 1.0
-		Captions.say(self, "The shutters are closed. Even lightning needs to be let in. There is a chain by the door.", 4.5)
+		Captions.say(self, "The shutters are closed. The chain by the door opens them.", 4.5)
 		return
 	var rome := Rome.of(self)
 	_wait = REST

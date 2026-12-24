@@ -1,14 +1,6 @@
 extends Prop
-## The valet's stand, facing +Z: a bell nobody answers, and a hat that fits.
+## The valet's stand, facing +Z, with a bell and a cap to take.
 
-const SAID: Array[String] = [
-	"Nobody comes.",
-	"Far off, a car door closes.",
-	"The echo is a little late.",
-	"Down on 2, something starts, and stops.",
-]
-
-var _rings := 0
 var _hat: Node3D
 
 
@@ -24,14 +16,7 @@ func _ready() -> void:
 	lathe([Vector2(0.044, 0.012), Vector2(0.042, 0.03), Vector2(0.026, 0.046), Vector2(0.0, 0.05)], Vector3.ZERO, "chrome", bell)
 	cylinder(0.005, 0.014, Vector3(0, 0.056, 0), "chrome", bell)
 	handle("Ring for the valet", Vector3(0.14, 0.12, 0.14), Vector3(0.24, 1.14, 0.08), func(_player: Player) -> void:
-		sound("garage_bell", Vector3(0.24, 1.1, 0.08), -6.0, 1.7)
-		_rings += 1
-		if _rings % 2 == 0:
-			Captions.say(self, SAID[(_rings / 2 - 1) % SAID.size()])
-			if _rings / 2 % SAID.size() == 2:
-				Sounds.play(self, "garage_door", Vector3(-30, 0, 14), 4.0, 0.9)
-			elif _rings / 2 % SAID.size() == 0:
-				Sounds.play(self, "garage_crank_weak", Vector3(18, -4, 16), 4.0))
+		sound("garage_bell", Vector3(0.24, 1.1, 0.08), -6.0, 1.7))
 	_hat = pivot(Vector3(-0.2, 1.09, 0.02))
 	_build_hat(_hat)
 	handle("Take the cap", Vector3(0.26, 0.16, 0.28), Vector3(-0.2, 1.15, 0.02), _on_hat)
@@ -60,7 +45,7 @@ func _on_hat(player: Player) -> void:
 		_build_hat(item)
 		item.verb = "Look inside"
 		item.pose = Transform3D(Basis.from_euler(Vector3(0.5, 0.5, 0)), Vector3(0.2, -0.24, -0.45))
-		item.on_use = func(by: Player) -> void: Captions.say(by, "A name tape: SAL. Under it, an older one: IVY.")
+		item.on_use = func(by: Player) -> void: Captions.say(by, "There is a name tape inside: SAL.")
 		Hands.of(player).take(item)
 		_hat.visible = false
 

@@ -2,14 +2,14 @@ extends Prop
 ## The contest wheel. Every space wins something.
 
 const PRIZES: Array[Dictionary] = [
-	{"name": "A TOASTER", "slip": "One (1) toaster.\nCollect at front desk.\nFront desk is not staffed."},
-	{"name": "LINE 4", "slip": "You have a call\non line 4.", "calls": true},
-	{"name": "TWO TICKETS", "slip": "Admit two.\nThe quartet, live,\nyesterday."},
-	{"name": "THE WEATHER", "slip": "The weather.\nYours to keep.\nNo exchanges."},
+	{"name": "A TOASTER", "slip": "One toaster.\nCollect it at the\nfront desk, 9 to 5."},
+	{"name": "DEDICATION", "slip": "One dedication on the air.\nPlease answer the phone\nat the front desk.", "calls": true},
+	{"name": "TWO TICKETS", "slip": "Admit two.\nThe Quartet, Live.\nThursday, 9 PM."},
+	{"name": "UMBRELLA", "slip": "One umbrella.\nCollect it at the\nfront desk, 9 to 5."},
 	{"name": "A MUG", "slip": "One mug.", "mug": true},
-	{"name": "ONE HOUR", "slip": "One extra hour.\nUse it between\n3:08 and 3:09."},
+	{"name": "A RECORD", "slip": "One long-playing record.\nCollect it at the\nfront desk, 9 to 5."},
 	{"name": "SPIN AGAIN", "slip": "", "again": true},
-	{"name": "ASK IVY", "slip": "Ask Ivy.\n\nShe says yes."},
+	{"name": "A POSTER", "slip": "One station poster.\nCollect it at the\nfront desk, 9 to 5."},
 ]
 const RIM := 0.62
 const MIDDLE := Vector3(0, 1.38, 0.13)
@@ -85,7 +85,7 @@ func _win(prize: Dictionary) -> void:
 		Captions.say(self, "Spin again. You have won another spin.")
 		return
 	sound("right", MIDDLE, -14.0)
-	Captions.say(self, "You win: %s." % String(prize.name).to_lower().replace("ivy", "Ivy"))
+	Captions.say(self, "You win: %s." % String(prize.name).to_lower())
 	if prize.has("calls"):
 		get_tree().call_group(&"lobby_phone", &"ring")
 	if is_instance_valid(_by) and _by.global_position.distance_to(global_position) < 4.0:

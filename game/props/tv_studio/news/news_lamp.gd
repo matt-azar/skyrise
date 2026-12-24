@@ -1,5 +1,5 @@
 extends Prop
-## A desk lamp with an enamel shade. Callers to the station count these.
+## A desk lamp with an enamel shade.
 
 @export var on := true
 @export var shade := "#c9652a r0.35"
@@ -12,7 +12,6 @@ var _handle: Interactable
 
 func _ready() -> void:
 	remember()
-	add_to_group(NewsDesk.LAMPS)
 	lathe([Vector2(0.018, 0.1), Vector2(0.03, 0.095), Vector2(0.095, 0.0), Vector2(0.09, 0.0), Vector2(0.026, 0.088), Vector2(0.0, 0.09)], Vector3(0, 0.33, 0.1), shade)
 	_bulb = ball(0.026, Vector3(0, 0.36, 0.1), "#ffe0ae g4")
 	_light = lamp(Vector3(0, 0.3, 0.1), Color("ffcf92"), energy, 2.1)

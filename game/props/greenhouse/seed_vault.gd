@@ -5,18 +5,18 @@ extends "res://game/props/greenhouse/cabinet.gd"
 const HINGE := 0.121
 ## Name and what is written on the vial. No second word means an empty one.
 const SEEDS: Array[Array] = [
-	["Moonwort", "Sow at dusk."], ["Blue hour bean", "Forty minutes a day."], ["Office fern", "Thrives on neglect."],
-	["Not yet found", ""], ["Bridge lily", "Two halves. Plant both."], ["Subway grass", "Mind the gap."],
-	["Rooftop pear", "One pear. A good one."], ["Doorman's holly", "Lets itself in."], ["Patience", "Slow."],
-	["Second patience", "Slower."], ["Not yet found", ""], ["Steam poppy", "Blooms on grates."],
-	["Penthouse squash", "No reasonable offer refused."], ["Not yet found", ""], ["Sleepwalker vine", "Lock the door."],
-	["Umbrella palm", "Left on a train."], ["Lost glove", "Always the left."], ["Cold bell", "Rings below zero."],
-	["Late tomato", "Sorry."], ["Radiator rose", "Hisses. Harmless."], ["Not yet found", "It was here a moment ago."],
-	["Overnight oak", "Allow one night."], ["Paper lily", "Keep from fountains."], ["Borrowed sage", "Due back in spring."],
-	["Elevator bloom", "Goes up."], ["Hush", "Do not read the name aloud."], ["Third-floor mint", "This is not the third floor."],
-	["Not yet found", ""], ["Window clover", "Leans toward traffic."], ["Verdigris", "For the roof."],
-	["Ivy", "Empty. She checked herself out."], ["Last apple", "Do not sow. Do not eat."], ["First apple", "See last apple."],
-	["Not yet named", "It hums."], ["Yours", "Found in your coat."], ["Not yet found", "Reserved for the next visitor."],
+	["Moonwort", "Sow at dusk."], ["Blue hour bean", "Sow in pairs."], ["Office fern", "Grows in shade."],
+	["Not yet found", ""], ["Bridge lily", "Two halves. Plant both."], ["Subway grass", "Collected on 58th Street."],
+	["Rooftop pear", "One seed."], ["Doorman's holly", "From the front garden."], ["Patience", "Slow to sprout."],
+	["Second patience", "From the same plant."], ["Not yet found", ""], ["Steam poppy", "Needs warm soil."],
+	["Penthouse squash", "Collected on 80."], ["Not yet found", ""], ["Sleepwalker vine", "Needs a trellis."],
+	["Umbrella palm", "Three seeds."], ["Lost glove", "A foxglove. White."], ["Cold bell", "Needs frost before sowing."],
+	["Late tomato", "Fruits in October."], ["Radiator rose", "Keep above 60 degrees."], ["Not yet found", ""],
+	["Overnight oak", "Soak for one night."], ["Paper lily", "Store dry."], ["Borrowed sage", "On loan until spring."],
+	["Elevator bloom", "Climbs to 10 feet."], ["Hush", "A dwarf grass."], ["Third-floor mint", "Keep it in a pot."],
+	["Not yet found", ""], ["Window clover", "Needs full light."], ["Verdigris", "A moss, for roofs."],
+	["English ivy", "The vial is empty."], ["Last apple", "From the old tree, 1931."], ["First apple", "From the new tree, 1933."],
+	["Not yet named", "Sent from Lima, 1926."], ["Sweet pea", "Twelve seeds."], ["Not yet found", ""],
 ]
 
 var _mist: GPUParticles3D
@@ -87,13 +87,13 @@ func _opened(i: int, now_open: bool) -> void:
 	_mist.position = middle_of(i) + Vector3(0, 0, -0.02)
 	_mist.restart()
 	var note: String = SEEDS[i][1]
-	Captions.say(self, "%s. %s" % [SEEDS[i][0], note if not note.is_empty() else "The vial is clean and ready."])
+	Captions.say(self, "%s. %s" % [SEEDS[i][0], note if not note.is_empty() else "The vial is empty."])
 	fact("greenhouse_seed_door:%d" % i)
 
 
 func _fill(i: int, inside: Node3D) -> void:
 	var name_of: String = SEEDS[i][0]
-	var empty := name_of.begins_with("Not yet found") or name_of == "Ivy"
+	var empty := name_of.begins_with("Not yet found") or name_of == "English ivy"
 	var pieces: Array[Array] = [
 		[Ironwork.box(Vector3(0.24, 0.29, 0.004), 0.0, "#dcecee r0.7 g0.35"), Vector3(0, 0, -0.33)],
 		[Ironwork.spun([Vector2(0, 0), Vector2(0.05, 0), Vector2(0.05, 0.012), Vector2(0.036, 0.018), Vector2(0, 0.018)], Ironwork.BRASS), Vector3(0, -0.146, -0.12)],

@@ -1,6 +1,6 @@
 extends Prop
 ## The green corner where the weather is told. On camera 3 the green becomes the
-## map. Camera 3 belongs to somebody else and may turn up late or not at all.
+## map. Camera 3 is another prop, so it may come in later or be missing.
 
 const TALL := 3.2
 const CURVE := 0.55

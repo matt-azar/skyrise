@@ -19,17 +19,16 @@ func _ready() -> void:
 	handle("Dirty dishes", Vector3(0.62, 0.35, 0.45), Vector3(-0.42, 0.17, 0), func(player: Player) -> void:
 		var held := Hands.of(player).item
 		if held is HotelTray or (held != null and (held.id == &"cup" or held.id == &"plate" or held.id == &"bowl")):
-			var thanks := String(held.data.get("thanks", ""))
 			Hands.of(player).discard()
 			waiting = mini(waiting + 1, 6)
 			sound("hotel_china", _pile.position, -4.0, 0.9)
-			Captions.say(self, "Leave them. Somebody always does them." if thanks.is_empty() else "The note goes on the board with the others.")
+			Captions.say(self, "You leave them by the sink.")
 			_show()
 		else:
-			Captions.say(self, "Dirty dishes go here. They never stay long."))
+			Captions.say(self, "Dirty dishes go here."))
 	handle("Clean dishes", Vector3(0.68, 0.3, 0.4), Vector3(0.42, 0.15, 0), func(player: Player) -> void:
 		if clean <= 0:
-			Captions.say(self, "All put away.")
+			Captions.say(self, "The rack is empty.")
 			return
 		clean -= 1
 		Hands.of(player).take(HotelSupply.make("plate"))
@@ -43,7 +42,6 @@ func _ready() -> void:
 		if waiting > 0 and hotel != null and not hotel.is_watched(global_position + Vector3.UP * 0.1):
 			waiting -= 1
 			clean = mini(clean + 2, 12)
-			sound("hotel_china", Vector3.ZERO, -16.0, 1.2)
 			_show())
 	add_child(timer)
 	_show()

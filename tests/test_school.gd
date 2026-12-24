@@ -109,14 +109,9 @@ func test_school_chairs_come_down() -> void:
 	var seat := (desks.find_children("*", "Seat", true, false)[0]) as Seat
 	await _stand_by(desks, Vector3(0.9, 0, 5.75))
 	seat.use(game.player)
-	check(School.of(self).memory.has("sat"), "nobody noticed who sat in the 27th place")
 	desks.put(26, false)
 	check(desks.is_down[26], "a chair went up with somebody in it")
 	game.player.stand()
-	var book := await _enter("RollBook")
-	book.call(&"write")
-	var page: Array = (book.get_node(^"Book") as Document).data.pages[1]
-	check(str(page).contains("nicely"), "the attendance book does not know")
 
 
 func test_school_locker_combination() -> void:
@@ -193,10 +188,8 @@ func test_school_projectors() -> void:
 	equal(film.get("frame"), 1, "the frame")
 	(film.get_node(^"Voice") as Voice).said.emit("school/film_2")
 	check(film.get("is_waiting"), "no beep after the line")
-	game.player.place(film.to_global(Vector3(0, 0, 8)) * Vector3(1, 0, 1) + Vector3.UP * (Building.elevation(43) + 0.02))
-	await look_at_point(film.global_position + film.global_basis.z * 20.0)
-	film.set("_waited", 8.95)
-	await wait_until(func() -> bool: return film.get("frame") == 2, 2.0, "it to turn itself")
+	film.call(&"turn")
+	equal(film.get("frame"), 2, "the next frame")
 	film.call(&"start", false)
 
 
@@ -219,7 +212,9 @@ func test_school_science() -> void:
 	equal(hill.get("times"), 1, "eruptions")
 	hill.set("_busy", false)
 	hill.call(&"use")
-	equal(hill.get("times"), 2, "the second time it should not wait")
+	check(hill.get("soda"), "no soda the second time")
+	hill.call(&"use")
+	equal(hill.get("times"), 2, "eruptions after more soda and vinegar")
 	var scope := await _enter("Microscope")
 	await _stand_by(scope, Vector3(0, 0, 0.75))
 	(scope.get_node(^"Station") as PropStation).use(game.player)
@@ -240,8 +235,7 @@ func test_school_carrying() -> void:
 	await _stand_by(pass_hook, Vector3(0, 0, 0.8))
 	_handle(pass_hook, "Take").used.emit(game.player)
 	check(Hands.has(self, "school_pass"), "no pass in hand")
-	pass_hook.set("_out", 39.99)
-	await wait_until(func() -> bool: return School.of(self).memory.has("pass"), 2.0, "the office to say something")
+	check(Facts.has("device_used:school_pass"), "nobody saw the pass go")
 	var shelf := await _enter("ShelvesWest_1_2")
 	_handle(shelf, "Take").used.emit(game.player)
 	(await _enter("Checkout")).call(&"stamp")
@@ -292,19 +286,6 @@ func test_school_north_hall() -> void:
 	await settle()
 	equal(hall.carried, 0, "times carried while walking backward")
 	check(hall.given_in, "backward did not work")
-
-
-func test_school_class_behind_the_door() -> void:
-	var door := await _enter("Door23") as SchoolDoorway
-	var desks := await _enter("Desks23") as SchoolDesks
-	var down := desks.is_down.count(true)
-	await _stand_by(door, Vector3(0, 0, 1.2))
-	door.set("_quiet_for", 8.0)
-	await wait_until(door.is_murmuring, 2.0, "the class")
-	equal(desks.is_down.count(true), down + 1, "chairs down in Room 23")
-	door.leaves[0].open(game.player.global_position)
-	await physics_frames(5)
-	check(not door.is_murmuring(), "the class went on with the door open")
 
 
 func test_school_polisher() -> void:

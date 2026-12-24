@@ -1,49 +1,48 @@
 {
   "payroll": {
     "name": "payroll tape", "label": "PAYROLL  OCT 86", "color": "b5562a", "files": [
-      { "name": "PAYROLL.OCT", "text": "WEEK ENDING OCT 17 1986\n\n18 EMPLOYEES ............... 18 CHECKS\n 1 TEMP (IVY) .............. 0 CHECKS\n\nTEMP HAS NOT BEEN PAID. TEMP HAS NOT ASKED.\nTOTAL BALANCES ANYWAY." },
-      { "name": "HOURS.OCT", "text": "ALL STAFF     OUT  17:06\nIVY           IN   07:58\nIVY           IN   07:58\nIVY           IN   07:58\nIVY           IN   07:58\n\nWARNING: MORE IN THAN OUT." }
+      { "name": "PAYROLL.OCT", "text": "WEEK ENDING OCT 17 1986\n\n18 EMPLOYEES ............... 18 CHECKS\n 1 TEMP (IVY) .............. HELD\n\nHELD: NO SURNAME ON FILE. SEE PERSONNEL." },
+      { "name": "HOURS.OCT", "text": "FRI OCT 17 1986\n\nALL STAFF     OUT  17:06\nIVY           IN   07:26   NO OUT PUNCH\n\n1 WARNING." }
     ]
   },
   "index": {
     "name": "index tape", "label": "ARCHIVE  INDEX", "color": "2f6a66", "files": [
-      { "name": "INDEX.A-M", "text": "AISLES 1 TO 4. BIRTHS, FIRE, FLOOD, THEFT.\n\n41,206 FILES.\nALL PRESENT." },
-      { "name": "INDEX.N-Z", "text": "AISLES 5 TO 8. ACTS OF GOD, MARRIAGES,\nMISCELLANEOUS, OPEN.\n\n39,870 FILES.\nALL PRESENT." },
-      { "name": "INDEX.AFTER", "text": "AISLE 9.\n\n1 FILE.\n1 PRESENT." }
+      { "name": "INDEX.A-M", "text": "AISLES 1 TO 4. BIRTHS, FIRE, FLOOD, THEFT.\n\n41,206 FILES.\n112 ON LOAN." },
+      { "name": "INDEX.N-Z", "text": "AISLES 5 TO 8. ACTS OF GOD, MARRIAGES,\nMISCELLANEOUS, OPEN.\n\n39,870 FILES.\n96 ON LOAN." }
     ]
   },
   "backup": {
     "name": "backup tape", "label": "FRIDAY  BACKUP", "color": "c79a34", "files": [
-      { "name": "SYSTEM.BAK", "text": "BACKUP OF FRI OCT 17 1986   17:05\nBACKUP OF FRI OCT 17 1986   17:05\nBACKUP OF FRI OCT 17 1986   17:05\n\nBACKUPS MADE SO FAR: {days}" },
-      { "name": "PANEL.TST", "text": "PROCESSOR PANEL TEST\n\nSET SWITCHES 10 TO 6 AND SWITCH 1.  (1986)\nPANEL SHOULD ANSWER.\n\nTRY OTHER NUMBERS. IT KNOWS SOME." },
-      { "name": "EXPED.BAK", "text": "SAVED GAME: THE TWENTY-SEVENTH FLOOR\n\nPLAYER .... TALLEY    SCORE  15   EATEN BY PLANT\nPLAYER .... BRANDT    SCORE   5   ON CHAIR\nPLAYER .... OKAFOR    SCORE 100   PRESENT\nPLAYER .... YOU       SCORE   -   EXPECTED" }
+      { "name": "SYSTEM.BAK", "text": "NIGHTLY BACKUP\n\nWED OCT 15 1986   23:00   COMPLETE\nTHU OCT 16 1986   23:00   COMPLETE\nFRI OCT 17 1986   17:05   COMPLETE" },
+      { "name": "PANEL.TST", "text": "PROCESSOR PANEL TEST\n\nSET SWITCHES 10 TO 6 AND SWITCH 1.  (1986)\nTHE LAMPS SHOULD SPELL AN ANSWER.\n\nTHE NUMBERS 417 AND 1017 ALSO HAVE ANSWERS." },
+      { "name": "EXPED.BAK", "text": "SAVED GAMES: THE TWENTY-SEVENTH FLOOR\n\nPLAYER .... TALLEY    SCORE  15\nPLAYER .... BRANDT    SCORE   5\nPLAYER .... OKAFOR    SCORE 100" }
     ]
   },
   "holdmusic": {
     "name": "hold music tape", "label": "HOLD  MUSIC", "color": "7a4a6a", "plays": "loop_office80_tape_music", "files": [
-      { "name": "HOLD.MUS", "text": "THIS REEL IS SOUND, NOT DATA.\nTHE DRIVE WILL PLAY IT, IF ASKED TO BY NOBODY.\n\nLENGTH: 4 MINUTES.\nLONGEST CALLER ON HOLD: 6 YEARS." }
+      { "name": "HOLD.MUS", "text": "THIS REEL IS SOUND, NOT DATA.\nPLAY IT WITH THE SOUND SWITCH ON THE DRIVE.\n\nLENGTH: 4 MINUTES." }
     ]
   },
   "voices": {
     "name": "dictation tape", "label": "DICTATION  H.B.", "color": "8a2f28", "plays": "loop_office80_tape_voices", "files": [
-      { "name": "LETTER.001", "text": "DEAR SIR COMMA\nTHANK YOU FOR YOUR LETTER OF NEXT TUESDAY PERIOD\nNO DOLORES NOT THE GOLF ONE PERIOD\nNEW PARAGRAPH" },
-      { "name": "LETTER.002", "text": "TO WHOM IT MAY CONCERN COLON\nSOMEBODY WILL BE SITTING AT MY DESK LATER PERIOD\nLET THEM PERIOD" }
+      { "name": "LETTER.001", "text": "DEAR SIR COMMA\nTHANK YOU FOR YOUR LETTER OF OCTOBER 2 PERIOD\nDOLORES PLEASE LOOK UP HIS POLICY NUMBER PERIOD\nNEW PARAGRAPH" },
+      { "name": "LETTER.002", "text": "TO WHOM IT MAY CONCERN COLON\nTHE DIVISION WILL MOVE TO NEW OFFICES IN THE SPRING PERIOD\nNEW PARAGRAPH" }
     ]
   },
   "blank": {
     "name": "blank tape", "label": "BLANK", "color": "cfc4a8", "files": [
-      { "name": "(NO NAME)", "text": "THIS TAPE IS BLANK.\n\nTHIS LINE IS NOT ON IT." }
+      { "name": "(NO NAME)", "text": "NO DATA ON THIS TAPE." }
     ]
   },
   "building": {
     "name": "building tape", "label": "BLDG 1-30", "color": "3a5a8a", "files": [
-      { "name": "FLOORS.LST", "text": " 1  LOBBY            LIT\n 3  FOOD COURT       WARM\n12  ARCADE           LOUD\n26  RECORDS          1 PRESENT\n27  ARCHIVE          0 PRESENT, 1 WALKING\n30  (NOT BUILT YET)  IN USE" },
-      { "name": "ELEVATOR.LOG", "text": "17:05   26 TO LOBBY    18 PERSONS\n17:06   26 TO LOBBY     0 PERSONS\n17:06   LOBBY TO 26     1 PERSON" }
+      { "name": "FLOORS.LST", "text": " 1  LOBBY\n 3  FOOD COURT\n12  ARCADE\n26  RECORDS\n27  ARCHIVE\n30  VACANT" },
+      { "name": "ELEVATOR.LOG", "text": "FRI OCT 17 1986\n\n12:02   26 TO LOBBY    11 PERSONS\n17:05   26 TO LOBBY     9 PERSONS\n17:06   26 TO LOBBY     9 PERSONS" }
     ]
   },
   "weather": {
     "name": "weather tape", "label": "WEATHER  1986", "color": "6f7a66", "files": [
-      { "name": "WEATHER.OCT", "text": "OCT 15   CLOUD\nOCT 16   CLOUD\nOCT 17   RAIN FROM 17:00\nOCT 18   RAIN FROM 17:00\nOCT 19   RAIN FROM 17:00\nOCT 20   RAIN FROM 17:00" }
+      { "name": "WEATHER.OCT", "text": "OCT 13   CLEAR\nOCT 14   CLEAR\nOCT 15   CLOUD\nOCT 16   CLOUD\nOCT 17   RAIN FROM 17:00" }
     ]
   }
 }

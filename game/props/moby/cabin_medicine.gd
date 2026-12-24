@@ -8,14 +8,14 @@ const SHELF := 0.905
 const COLUMNS := 6
 ## What ails the patient, the bottles that cure it, and what happens.
 const CASES: Array[Array] = [
-	["You have cold feet.", [6], "Ginger. Warmth goes as far as the ankles and reports back."],
-	["You sat through a long sermon.", [10], "Smelling salts. You are awake, and sorry for it."],
-	["You have an itch for things remote.", [9], "Sulfur. The itch is still there. Now it smells."],
-	["You have the hypos.", [4, 7], "Four and seven. It comes to the same as eleven. You feel a great deal better about hats."],
-	["You have wind, within.", [4], "Peppermint. All quiet below."],
-	["You answered back.", [12], "Castor oil. You won't again."],
+	["You have cold feet.", [6], "Ginger. Your feet are warmer."],
+	["You feel faint.", [10], "Smelling salts. Your head clears."],
+	["You have an itch.", [9], "Sulfur. The itch stops."],
+	["You have the hypos.", [4, 7], "Peppermint and quinine. Your spirits improve."],
+	["You have wind, within.", [4], "Peppermint. The wind passes."],
+	["You were insolent to the mate.", [12], "Castor oil. You feel ill."],
 ]
-const WRONG: Array[String] = ["That one is for something you don't have. Now you have it.", "It tastes of the number. Look in the book.", "No better. A little taller."]
+const WRONG: Array[String] = ["That did not help.", "That was the wrong bottle. The book lists what each number is for.", "You feel no better."]
 
 var chosen := 1
 var case := 0
@@ -60,7 +60,7 @@ static func _bottle(kind: int) -> Array:
 
 
 func _ask() -> void:
-	Captions.say(self, CASES[case][0] + (" There is a book." if case == 0 else ""), 6.0)
+	Captions.say(self, CASES[case][0] + (" The book on the stand lists the bottles." if case == 0 else ""), 6.0)
 	_station.say_hint("%s      [A] [D] [W] [S]  Choose a bottle      [Space]  Take a dose      [Esc]  Close the chest" % CASES[case][0])
 
 
@@ -84,7 +84,7 @@ func _choose(number: int) -> void:
 func dose() -> void:
 	if chosen == 11:
 		sound("moby_cabin_cork", _spot(10), -8.0)
-		Captions.say(self, "Number eleven is empty. It has been empty since the second day out.")
+		Captions.say(self, "Number eleven is empty.")
 		return
 	sound("moby_cabin_cork", _spot(chosen - 1), -8.0)
 	sound("moby_cabin_drops", _spot(chosen - 1), -12.0)
@@ -92,7 +92,7 @@ func dose() -> void:
 	if chosen in wanted and chosen not in _given:
 		_given.append(chosen)
 		if _given.size() < wanted.size():
-			Captions.say(self, "That is part of it.")
+			Captions.say(self, "That has helped a little. Something else is needed.")
 			return
 		sound("moby_cabin_sip", Vector3(0, SHELF + 0.3, 0.4), -10.0)
 		Captions.say(self, CASES[case][2], 5.0)

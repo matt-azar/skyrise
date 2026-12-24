@@ -29,14 +29,14 @@ func _ready() -> void:
 		_asked = -1
 		if is_inside_tree():
 			Captions.offer(self, [])
-			_type("ELSEWHERE TRAVEL\n\nWHERE TO?\n\nPLEASE BE SEATED"))
+			_type("ELSEWHERE TRAVEL\n\nWHERE TO?\n\nTOUCH A KEY TO START"))
 	_station.pressed.connect(func(event: InputEvent) -> void:
 		var pick := Captions.picked(event)
 		if _asked >= 0 and pick >= 0 and pick < (Places.data().questions[_asked].answers as Array).size():
 			_answers.append(pick)
 			sound("button", Vector3(0, 0.8, 0.2), -8.0)
 			_ask(_asked + 1))
-	_type("ELSEWHERE TRAVEL\n\nWHERE TO?\n\nPLEASE BE SEATED")
+	_type("ELSEWHERE TRAVEL\n\nWHERE TO?\n\nTOUCH A KEY TO START")
 
 
 func _ask(number: int) -> void:
@@ -50,7 +50,7 @@ func _ask(number: int) -> void:
 	_asked = -1
 	Captions.offer(self, [])
 	_place = Places.choose(_answers[0], _answers[1], _answers[2])
-	_type("SEARCHING...\n\n%d PLACES CONSIDERED\n\n1 LEFT" % (Places.all().size() * 100 + 17))
+	_type("SEARCHING...\n\n%d PLACES CHECKED\n\n1 FOUND" % (Places.all().size() * 100 + 17))
 	sound("mall_v_keys", Vector3(0, 0.8, 0.1), -8.0)
 	await wait(1.8)
 	_type("%s\n\n%s\n\nGATE %s   %s\n\nPRINTING" % [_place.name, String(_place.line).to_upper(), _place.gate, _place.hours])

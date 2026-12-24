@@ -1,7 +1,7 @@
 class_name HauntedMarbleRun
 extends HauntedNursery
-## Wooden channels on the wall, and a marble. Every third one thinks better of
-## it and rolls back up. The origin is on the wall, at the middle of the board.
+## Wooden channels on the wall, and a marble. Every ninth one
+## rolls back up. The origin is on the wall, at the middle of the board.
 
 const WIDE := 1.1
 const RUNS := 6
@@ -63,7 +63,7 @@ func go() -> void:
 		return
 	_roll.stop()
 	sound(N + "clink", _marble.position, -4.0)
-	if sent % 3 == 0:
+	if sent % 9 == 0:
 		if not await pause(2.4):
 			return
 		_roll.play()
@@ -73,8 +73,7 @@ func go() -> void:
 		if not is_inside_tree():
 			return
 		_roll.stop()
-		sound(N + "clink", _marble.position, -8.0, 1.3)
-		say("It has gone back to the top. It is waiting its turn.")
+		sound(N + "clink", _marble.position, -12.0, 1.3)
 	_is_busy = false
 
 

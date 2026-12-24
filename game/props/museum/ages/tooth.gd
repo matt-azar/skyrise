@@ -1,10 +1,9 @@
 extends Prop
-## The tooth everybody is allowed to touch, and the counter that knows it.
+## A tooth visitors may touch, and a counter.
 
 const LINES: Array[String] = [
-	"Cold, and heavier than it looks.", "The edge is still serrated. It drew no blood. It could.",
-	"One side is smoother. That is the side people touch.", "It belonged to a shark longer than a city bus.",
-	"The museum has never once had to sharpen it.",
+	"It is cold and heavy.", "The edge is still serrated.",
+	"One side is worn smooth.", "The shark was longer than a city bus.",
 ]
 
 var touches := 412907

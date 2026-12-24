@@ -59,7 +59,7 @@ func _ready() -> void:
 	_hose.custom_aabb = AABB(Vector3(-7, -0.2, -7), Vector3(14, 3, 14))
 	_handle = handle("", Vector3(0.3, 0.75, 0.62), Vector3(0.38, 1.1, 0), _on_handle)
 	handle("Read the pump", Vector3(0.56, 0.5, 0.5), Vector3(-0.02, 1.27, 0), func(_player: Player) -> void:
-		Captions.say(self, "%s for %.3f gallons. Pay inside." % [("$%.2f" % sale), sale / PRICE] if sale > 0.0 else "Regular, 72.9. Leaded or otherwise."))
+		Captions.say(self, "%s for %.3f gallons. Pay inside." % [("$%.2f" % sale), sale / PRICE] if sale > 0.0 else "Regular, 72.9 cents a gallon."))
 	_motor = loop("loop_reststop_pump", Vector3(0, 0.8, 0), -15.0, 12.0)
 	_hang()
 	_show_wheels()
@@ -80,7 +80,7 @@ func make_nozzle() -> Held:
 	held.verb = "Squeeze"
 	held.on_use = func(_player: Player) -> void:
 		sound("reststop_clunk", Vector3(0, 1, 0), -10.0, 1.4)
-		Captions.say(self, "A drip, and a smell of 1974. It wants a tank.")
+		Captions.say(self, "The nozzle has to be in a tank.")
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.15, 0.2, 0)), Vector3(0.2, -0.26, -0.42))
 	Blocks.add_mesh(held, "Grip", Blocks.rounded_mesh(Vector3(0.045, 0.06, 0.17), 0.015, "#1a1c1c r0.6"), Vector3(0, 0.1, 0.04))
 	Blocks.add_mesh(held, "Guard", Shapes.tube(PackedVector3Array([Vector3(0, 0.08, 0.12), Vector3(0, 0.02, 0.09), Vector3(0, 0.02, -0.02), Vector3(0, 0.08, -0.05)]), 0.007, Blocks.material("#c4c8c8 r0.3 m0.9")), Vector3.ZERO)
@@ -123,7 +123,7 @@ func _on_handle(player: Player) -> void:
 		_hang()
 		sound("reststop_nozzle", HOOK, -6.0, 0.9)
 	elif _in != null:
-		Captions.say(self, "It is still in the car.")
+		Captions.say(self, "The nozzle is still in the car.")
 	_describe()
 
 
@@ -178,7 +178,7 @@ func _watch_hose() -> void:
 	var far := to_global(ROOT).distance_to(_nozzle.global_position) > HOSE
 	if holder is Hands and far:
 		(holder as Hands).give()
-		Captions.say(self, "The hose is only so long.")
+		Captions.say(self, "The hose does not reach any further.")
 	elif holder is Hands.Dropped:
 		holder.remove_child(_nozzle)
 		holder.queue_free()

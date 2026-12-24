@@ -38,7 +38,7 @@ static func _card(parent: Node3D, id: String) -> void:
 	var plate := MeshInstance3D.new()
 	plate.mesh = m.mesh()
 	parent.add_child(plate)
-	for line: Array in [["LOST AND FOUND", 0.0075, -0.05, "sign"], [id, 0.03, -0.022, "typed"], ["ONE ITEM", 0.007, 0.008, "sign"], ["Present at window. Ring bell.", 0.0062, 0.03, "sign"], ["Not good after dark.", 0.0055, 0.048, "sign"]]:
+	for line: Array in [["LOST AND FOUND", 0.0075, -0.05, "sign"], [id, 0.03, -0.022, "typed"], ["ONE ITEM", 0.007, 0.008, "sign"], ["Present at window. Ring bell.", 0.0062, 0.03, "sign"], ["Keep this ticket dry.", 0.0055, 0.048, "sign"]]:
 		var label := Label3D.new()
 		label.text = line[0]
 		label.font = Lettering.font(line[3])

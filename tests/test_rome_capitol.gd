@@ -94,7 +94,7 @@ func test_rome_capitol_papers_follow_the_session() -> void:
 	rome().tell(&"ides", {})
 	check(JSON.stringify(record.data.pages).contains("Constant."), "the clerk missed the last answer")
 	var register := await enter("CapitolRegister") as RomeCapitolRegister
-	check(JSON.stringify(register.data.pages[-1]).contains("fell all the same"), "tonight is not in the register")
+	check(JSON.stringify(register.data.pages[-1]).contains("Caesar was constant"), "tonight is not in the register")
 	await _at(3.55, -13.55)
 	await use(register, "the register")
 	register.page = 1
@@ -193,8 +193,9 @@ func test_rome_capitol_stain() -> void:
 		await use(_find(stain, "Scrub"), "the stain")
 	equal(stain.amount, 0.0, "a clean floor")
 	equal(stain.washed, 1, "times washed")
-	await _at(5, 5)
-	await wait_until(func() -> bool: return stain.amount == 1.0, 20.0, "the stain to come back")
+	stain.restore(stain.capture())
+	equal(stain.amount, 1.0, "the stain on the next visit")
+	equal(stain.washed, 1, "times washed, restored")
 	var saved: Variant = basin.capture()
 	basin.restore({})
 	basin.restore(saved)

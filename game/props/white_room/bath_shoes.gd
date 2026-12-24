@@ -1,14 +1,14 @@
 extends WhiteRoomBathFitting
-## Seven pairs of shoes in a row, from the first to the last. The pair for now
-## stands a little forward, and is still warm.
+## Seven pairs of shoes in a row, from the first to the last. The pair for the
+## room's age stands a little forward.
 
 const PAIRS := 7
 const FORWARD: Array[int] = [2, 4, 5, 6] # By age.
 const LINES: Array[String] = [
-	"Polished, and never walked in. The soles are blank.",
-	"The heels have worn down on the outside. Nobody has gone anywhere.",
-	"The laces were cut and replaced by a button.",
-	"These have been slept in.",
+	"The black pair is polished. The soles are clean.",
+	"The heels of the dark brown pair are worn down.",
+	"The brown pair next to the last has no laces.",
+	"The last pair is green felt.",
 ]
 
 var _pairs: Array[Node3D] = []

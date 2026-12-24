@@ -2,7 +2,7 @@ class_name HotelVanishingCabinet
 extends HotelStory
 ## Lomax's cabinet. Put something in, shut the doors, open them. Whatever it
 ## takes comes out of the hat. People may step in too, and come out of the
-## cabinet, which is the disappointing part.
+## cabinet.
 
 const WIDE := 0.92
 const TALL := 1.86
@@ -109,7 +109,7 @@ func _vanish() -> void:
 		Hands.of(player()).take(gone)
 
 
-## Doors shut, a moment in the dark, and a small audience somewhere.
+## The doors shut, and open again a moment later.
 func _step_in(by: Player) -> void:
 	if _busy:
 		return
@@ -120,11 +120,8 @@ func _step_in(by: Player) -> void:
 	await pause(2.0)
 	sound("hotel_flourish", Vector3(0, 1.2, 0), -14.0, 0.6)
 	await pause(1.6)
-	sound("hotel_applause", Vector3(0, 1.0, 3.0), -12.0)
-	await pause(1.8)
 	_swing(true)
 	await pause(0.8)
 	if _station.in_use():
 		_station.leave()
-	Captions.say(self, "You are still here. They liked it anyway." if tally("trips") == 1 else "Still here.")
 	_busy = false

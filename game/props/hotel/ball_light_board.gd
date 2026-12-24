@@ -1,9 +1,9 @@
 class_name HotelBallLightBoard
 extends Prop
 ## The lighting board behind the stage: four levers for the ballroom's lights.
-## The last one is marked COMPANY, and does something else.
+## The last one is a spare and is wired to nothing.
 
-const CHANNELS: Array[String] = ["chandeliers", "footlights", "mirror ball", "company"]
+const CHANNELS: Array[String] = ["chandeliers", "footlights", "mirror ball", "spare"]
 
 var levels: Array[float] = [0.75, 0.6, 0.0, 0.0]
 
@@ -73,14 +73,9 @@ func _apply_all() -> void:
 func _apply(which: int) -> void:
 	if not is_inside_tree():
 		return
-	if which == 3:
-		get_tree().call_group(HotelBallGramophone.GROUP, &"set_company", levels[3])
-		if levels[3] > 0.95 and _station.in_use():
-			Captions.say(self, "Nothing changes that you can see.")
-	else:
-		for light: Node in get_tree().get_nodes_in_group(HotelBallDimmed.GROUP):
-			if light.get(&"channel") == CHANNELS[which]:
-				light.call(&"dim", levels[which])
+	for light: Node in get_tree().get_nodes_in_group(HotelBallDimmed.GROUP):
+		if light.get(&"channel") == CHANNELS[which]:
+			light.call(&"dim", levels[which])
 	_show()
 
 

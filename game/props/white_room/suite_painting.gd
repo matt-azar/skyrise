@@ -2,8 +2,7 @@ extends Prop
 ## A painting in a gilt frame, from data/white_room_paintings.json. The origin is
 ## its middle, on the wall. tools/assets/white_room_paintings.py fetches them.
 ##
-## They were copied from a distance. Where the source was not clear, something
-## has been left out.
+## In some of the copies something has been left out.
 
 const FOLDER := "res://art/pictures/white_room/"
 const LABELS := "res://data/white_room_paintings.json"
@@ -33,8 +32,6 @@ func _ready() -> void:
 	canvas.material = paint
 	part(canvas, Vector3(0, 0, 0.018))
 	var words := "%s. %s %s, %s." % [label.title, "After" if label.altered else "By", label.artist, label.date]
-	if label.altered:
-		words += " Some of it was not clear in the source."
 	# The view is a little lower than the middle, where the people are.
 	var away := maxf(size.y * 0.44, size.x * 0.4) + 0.12
 	var low := -size.y * 0.12 if shape < 1.0 else 0.0

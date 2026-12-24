@@ -63,7 +63,7 @@ static func snap(held: Held, by: Player) -> void:
 		Captions.say(held, "The film has run out. There is more in the attic studio.")
 		return
 	if room.film.size() >= HauntedDarkroom.KEEP_FILM:
-		Captions.say(held, "The roll is full. The darkroom is waiting for it.")
+		Captions.say(held, "The roll is full. Print it in the darkroom.")
 		return
 	held.data["busy"] = true
 	Sounds.play(held, "haunted_attic_box_shutter", Vector3.ZERO, -8.0)
@@ -86,5 +86,5 @@ static func snap(held: Held, by: Player) -> void:
 	room.film.append({"picture": HauntedFilm.pack(shot), "caption": place.capitalize() if not place.is_empty() else "The house", "who": who})
 	if is_instance_valid(held):
 		held.data["busy"] = false
-		Captions.say(held, "Click. %d of %d." % [room.film.size(), HauntedDarkroom.KEEP_FILM])
+		Captions.say(held, "%d of %d." % [room.film.size(), HauntedDarkroom.KEEP_FILM])
 	room.show_film()

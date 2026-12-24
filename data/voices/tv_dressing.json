@@ -1,11 +1,10 @@
 {
   "lines": {
-    "message_1": {"voice": "am_michael", "effect": "phone", "text": "It's the desk. We're ready when you are. Take all the time you want."},
-    "message_2": {"voice": "bf_emma", "effect": "phone", "speed": 0.92, "text": "Hello, it's only me. I watched tonight. You looked well. You always look so well. Call when you can."},
-    "message_3": {"voice": "am_eric", "effect": "phone", "text": "The car's downstairs. No hurry. I've got the heater on."},
-    "message_4": {"voice": "af_sky", "effect": "phone", "text": "Hi, this is Ivy. I had the wrong floor before. I'll try again at six."},
-    "message_5": {"voice": "am_michael", "silent": true, "text": "(A quiet room. Someone in it turns a page.)"},
-    "forecast": {"voice": "am_onyx", "effect": "radio", "speed": 0.95, "text": "Tonight, dusk. Tomorrow, dusk, with a chance of evening. Winds light, and from upstairs."},
+    "message_1": {"voice": "am_michael", "effect": "phone", "text": "It's Paul on the desk. The six o'clock is running two minutes long. Call me before you go in."},
+    "message_2": {"voice": "bf_emma", "effect": "phone", "speed": 0.92, "text": "Hello, it's Mom. I watched tonight. You sounded tired. Call me on Sunday."},
+    "message_3": {"voice": "am_eric", "effect": "phone", "text": "Your car's downstairs, on the Tenth Avenue side. I'll be here till seven."},
+    "message_4": {"voice": "af_sky", "effect": "phone", "text": "Hi, this is Renee at the cleaner's. The green jacket is ready. We close at six."},
+    "forecast": {"voice": "am_onyx", "effect": "radio", "speed": 0.95, "text": "Tonight, clear, low fifty-one. Tomorrow, sunny in the morning, cloudy by three, high sixty-four. Winds from the west at ten."},
     "foley_roll": {"voice": "bm_george", "effect": "speaker", "text": "Quiet, please. Rolling."},
     "foley_back": {"voice": "bm_george", "effect": "speaker", "text": "That's a take. Here it is back."}
   }

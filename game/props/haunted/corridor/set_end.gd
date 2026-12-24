@@ -114,24 +114,23 @@ func _write() -> void:
 	if not is_visible_in_tree():
 		return
 	_signed = false
-	_book.text = "Those who walked to the end\nI. Merrow, 1884 (ran)\nS. Merrow, 1891\nMr. Crouch, 1903\nIvy, 1926, twice"
+	_book.text = "Those who walked to the end\nI. Merrow, 1884\nS. Merrow, 1891\nMr. Crouch, 1903"
 
 
 func _on_signed(_player: Player) -> void:
 	if _signed:
-		Captions.say(self, "You are in the book.")
+		Captions.say(self, "The book is signed.")
 		return
 	_signed = true
 	sound("pen_scratch", Vector3(-1.3, 1.0, -3.2), -6.0)
 	var house := HauntedHouse.of(self)
 	var walks := int(house.memory.get("corridor_walks", 1)) if house != null else 1
-	_book.text += "\nYou, %d meters%s" % [roundi(HauntedLongWalk.LENGTH), "" if walks < 2 else ", walk no. %d" % walks]
-	Captions.say(self, "The ink was already wet.")
+	_book.text += "\nA visitor, %d meters%s" % [roundi(HauntedLongWalk.LENGTH), "" if walks < 2 else ", walk no. %d" % walks]
 
 
 func _on_taken(player: Player) -> void:
 	if _taken:
-		Captions.say(self, "There is a small clean patch where it was.")
+		Captions.say(self, "There is a clean patch where it was.")
 		return
 	_taken = true
 	_number.visible = false
@@ -140,5 +139,5 @@ func _on_taken(player: Player) -> void:
 	held.add_child(brass_five())
 	held.pose = Transform3D(Basis.from_euler(Vector3(-0.2, -0.3, 0)), Vector3(0.18, -0.2, -0.42))
 	held.verb = "Read the back"
-	held.on_use = func(_by: Player) -> void: Captions.say(held, "On the back, in pencil: \"Any door will do.\"")
+	held.on_use = func(_by: Player) -> void: Captions.say(held, "On the back, in pencil: \"Spare.\"")
 	Hands.of(player).take(held)

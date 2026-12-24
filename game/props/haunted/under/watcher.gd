@@ -1,35 +1,25 @@
 class_name HauntedWatcher
 extends Prop
-## A skull in a niche that turns to look after whoever walks by, a little late.
+## A skull in a niche. Now and then it has turned a little while nobody looked.
 
-const NOTICES := 3.6
-const TURN := 1.25 # As far as it can see from its niche.
+const TURN := 0.6 # As far as it turns by itself.
+const SECONDS := 240.0
 
 var _skull: Node3D
-var _late := 0.0
 var _facing := 0.0
 
 
 func _ready() -> void:
 	_skull = pivot(Vector3.ZERO)
 	HauntedUnder.statue(self, "skull", "haunted_bone", Vector3.ZERO, _skull).material_override = HauntedBones.bone()
-	handle("Turn it away", Vector3(0.2, 0.24, 0.22), Vector3(0, 0.1, 0.03), func(_by: Player) -> void:
-		_face(PI if absf(_facing) < 2.0 else 0.0, 0.5)
-		_late = -4.0)
+	handle("Turn the skull", Vector3(0.2, 0.24, 0.22), Vector3(0, 0.1, 0.03), func(_by: Player) -> void:
+		_face(PI if absf(_facing) < 2.0 else 0.0, 0.5))
+	HauntedHouse.behind_back(self, SECONDS, Vector3(0, 0.1, 0), _shift)
 
 
-func _process(delta: float) -> void:
-	var house := HauntedHouse.of(self)
-	if house == null or house.distance(global_position) > NOTICES:
-		return
-	_late += delta
-	if _late < 0.9:
-		return
-	_late = randf_range(-0.5, 0.2)
-	var way := to_local(house.player().global_position)
-	var wanted := clampf(atan2(way.x, way.z), -TURN, TURN)
-	if absf(angle_difference(_facing, wanted)) > 0.22:
-		_face(wanted, 0.35)
+func _shift() -> void:
+	_facing = randf_range(-TURN, TURN)
+	_skull.rotation.y = _facing
 
 
 func _face(to: float, seconds: float) -> void:

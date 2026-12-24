@@ -59,11 +59,6 @@ def loop_yellow_tape():
     return seamless(x, 1.0)
 
 
-def yellow_settle():
-    x = decay(sine(slide(82, 48, 0.5, 0.5), 0.5), 0.3) + decay(band(noise(0.5), 60, 420), 0.16) * 0.8
-    return room(mix(0.9, (0.0, x, 1), (0.21, x, 0.35)), 1.0, 0.4, 900)
-
-
 def yellow_switch():
     return mix(0.12, (0, ring(1450, WOOD, 0.08), 0.7), (0.012, decay(band(noise(0.05), 1200, 7000), 0.02), 1.0), (0.02, ring(420, WOOD, 0.08), 0.6))
 
@@ -83,14 +78,6 @@ def yellow_tick():
 def yellow_relay():
     clunk = decay(sine(slide(190, 90, 0.2), 0.2), 0.1) + ring(610, METAL, 0.2) * 0.3
     return room(mix(0.6, (0, clunk, 1), (0.09, clunk, 0.4)), 0.7, 0.35, 2000)
-
-
-def yellow_ring():
-    t = times(1.9)
-    warble = np.where(np.mod(t * 20, 2) < 1, 1.0, 0.0)
-    warble = band(warble, high=300)
-    x = (np.sin(2 * np.pi * 1330 * t) + 0.4 * np.sin(2 * np.pi * 2660 * t)) * warble + (np.sin(2 * np.pi * 1060 * t) + 0.4 * np.sin(2 * np.pi * 2120 * t)) * (1 - warble)
-    return room(shape(x, 0.01, 0.06), 0.8, 0.3)
 
 
 def yellow_receiver():

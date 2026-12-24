@@ -5,12 +5,11 @@ const GROUP := &"aq_chutes"
 const HINGE := Vector3(0, 0.912, 0.062)
 ## Said after the first bite, where there is something to say.
 const AFTER: Dictionary[String, String] = {
-	"den": "Prospera was already waiting.",
-	"nine": "The hatch clicks once more, from the other side.",
-	"ocean": "The silver turns all at once.",
-	"well": "It sinks out of the light. You don't hear it land.",
-	"vampire_squid": "It falls like snow. That is how they like it.",
-	"harbor": "The bass got there first.",
+	"den": "Prospera takes it at once.",
+	"ocean": "The sardines turn toward the food.",
+	"well": "It sinks out of sight.",
+	"vampire_squid": "The food drifts down slowly.",
+	"harbor": "The bass gets there first.",
 }
 
 @export var tank_id := "reef"
@@ -103,7 +102,7 @@ func _refuse(food: StringName) -> void:
 	_busy = true
 	_swing(1.05)
 	sound("aquarium_hatch", HINGE, -4.0, 0.9)
-	Captions.say(self, "It is pushed back out, politely." if tank_id == "nine" else "They won't take %s. They take %s." % [food, _list()])
+	Captions.say(self, "They won't take %s. They take %s." % [food, _list()])
 	await get_tree().create_timer(0.5, false).timeout
 	_busy = false
 

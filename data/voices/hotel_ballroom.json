@@ -1,7 +1,7 @@
 {
   "lines": {
     "ticket_please": { "voice": "bf_emma", "text": "Your ticket, please." },
-    "pockets": { "voice": "bf_emma", "text": "Do check your pockets. People forget themselves." },
-    "your_coat": { "voice": "bf_emma", "text": "We kept it aside for you. As you asked." }
+    "pockets": { "voice": "bf_emma", "text": "I need your coat ticket. Please check your pockets." },
+    "your_coat": { "voice": "bf_emma", "text": "Number seventeen. Here is your coat." }
   }
 }

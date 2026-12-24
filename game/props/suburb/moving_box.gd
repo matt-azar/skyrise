@@ -65,13 +65,11 @@ func restore(state: Variant) -> void:
 
 func unpack() -> void:
 	if out >= THINGS:
-		Captions.say(self, "Empty. It still weighs the same.")
+		Captions.say(self, "The box is empty.")
 		return
 	out += 1
 	sound("rustle", Vector3(0, 0.4, 0), -6.0, 0.8)
 	_show()
-	if out == THINGS:
-		Captions.say(self, "A smaller box, already labeled.")
 
 
 func _show() -> void:

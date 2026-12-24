@@ -2,12 +2,11 @@ extends Prop
 ## An iron meteorite with one face cut and etched. Please touch.
 
 const WORDS: Array[String] = [
-	"Cold. Colder than the room.",
-	"Smooth, where a hundred years of hands have been.",
-	"It is older than the ground you are standing on.",
-	"Iron and nickel. It rings a little.",
-	"The dents are where the air melted it.",
-	"It fell for longer than there have been oceans.",
+	"It is cold.",
+	"The top is worn smooth by visitors.",
+	"It is about four and a half billion years old.",
+	"It is iron and nickel, and rings a little.",
+	"The dents formed as it melted in the air.",
 ]
 
 var touches := 0

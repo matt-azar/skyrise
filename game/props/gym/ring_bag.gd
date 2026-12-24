@@ -161,7 +161,7 @@ func _pressed(event: InputEvent) -> void:
 func _landed(hand: int, power: float) -> void:
 	if lean.y < -0.13: # Out of reach.
 		if dial:
-			tell("Too far away. Let it come back.", 1.4)
+			tell("The bag is out of reach.", 1.4)
 		return
 	hit(power)
 	_jolt = power
@@ -213,7 +213,7 @@ func _weigh() -> void:
 			sound(S + "bell", Vector3(0.5, 2.3, -0.4), -2.0)
 			tell("%d pounds. That beats the board." % roundi(last_pounds))
 	elif last_pounds > 600.0:
-		tell("%d pounds. The bag felt that." % roundi(last_pounds), 1.8)
+		tell("%d pounds." % roundi(last_pounds), 1.8)
 
 
 func _turn_needle(delta: float) -> void:

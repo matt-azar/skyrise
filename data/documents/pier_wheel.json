@@ -3,10 +3,10 @@
     "name": "wheel rules", "style": "plain", "size": [0.2, 0.26], "paper": "d6cbae",
     "pages": [[
       { "title": "Skyline Wheel", "center": true }, { "line": true },
-      { "text": "Riders sit. Bars stay down." },
-      { "text": "The wheel stops at the top. This is not a fault." },
+      { "text": "Stay seated and keep the bar down." },
+      { "text": "The wheel stops twice at the top." },
       { "text": "Pull the cord to stop or go on." },
-      { "text": "Rocking the car is not allowed, and you will do it anyway." },
+      { "text": "Do not rock the car." },
       { "gap": 8 }, { "small": "O. Marchbanks, Prop.  1924", "center": true }
     ]]
   },
@@ -15,12 +15,12 @@
     "pages": [[
       { "small": "SKYLINE WHEEL. OIL AND GREASE.", "center": true }, { "line": true },
       { "hand": "May 12, 1961   both bearings   W.O.", "points": 40 },
-      { "hand": "May 14, 1962   both bearings. Nobody here.", "points": 40 },
+      { "hand": "May 14, 1962   both bearings", "points": 40 },
       { "hand": "May 9, 1970   bearings, tire, 12 cars", "points": 40 },
-      { "hand": "May 11, 1979   car 4 fell to bits. Made a new one at home.", "points": 40 },
-      { "hand": "May 15, 1987   bearings. Car 9's bar won't stay up. I leave it.", "points": 40 },
+      { "hand": "May 11, 1979   car 4 had rotted. Built a new one.", "points": 40 },
+      { "hand": "May 15, 1987   bearings. Car 9's bar won't stay up.", "points": 40 },
       { "gap": 20 },
-      { "small": "The card is dry. The grease on it is not." }
+      { "small": "Grease both bearings every May." }
     ]]
   }
 }

@@ -6,7 +6,6 @@ const SPOUT := Vector3(0.13, 0.955, 0.2)
 var _stream: MeshInstance3D
 var _hiss: AudioStreamPlayer3D
 var _left := 0.0
-var _drinks := 0
 
 
 func _ready() -> void:
@@ -31,8 +30,7 @@ func _ready() -> void:
 			Captions.say(self, "Filled to the top.")
 			return
 		sound("slurp", SPOUT, -14.0, 1.2)
-		Captions.say(self, ["Cold.", "Very cold. It tastes a little of pennies.", "You were thirstier than you thought."][mini(_drinks, 2)])
-		_drinks += 1)
+		Captions.say(self, "Cold water."))
 
 
 func _process(delta: float) -> void:

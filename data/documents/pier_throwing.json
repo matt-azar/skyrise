@@ -13,7 +13,7 @@
     "pages": [[
       { "text": "No. 1 shoots left." },
       { "text": "No. 2 shoots low." },
-      { "text": "No. 3 shoots straight, but it takes all day to pump." },
+      { "text": "No. 3 shoots straight, but it is slow to pump." },
       { "text": "Do NOT fix.  L.P." }
     ]]
   },
@@ -23,7 +23,7 @@
       { "title": "To Operate", "points": 48 }, { "line": true },
       { "text": "Lift the mallet. The lamps climb and fall." },
       { "text": "Swing when they are at the top." },
-      { "text": "Strength has very little to do with it. Do not tell the customers." },
+      { "text": "It goes by timing, not strength. Do not tell the customers." },
       { "hand": "Oiled the wire. W. Oake, April '74", "points": 44 }
     ]]
   }

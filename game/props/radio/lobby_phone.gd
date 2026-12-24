@@ -76,8 +76,8 @@ func _use(_player: Player) -> void:
 		_rings_left = 0
 		_ring.stop()
 		_light.emission_energy_multiplier = 0.0
-		_voice.speak("radio_lobby/line_four")
-		fact("radio_line_four")
+		_voice.speak("radio_lobby/prize_call")
+		fact("radio_prize_call")
 		return
 	_voice.speak("radio_lobby/" + LINES[mini(_next, LINES.size() - 1)])
 	_next = mini(_next + 1, LINES.size() - 1)

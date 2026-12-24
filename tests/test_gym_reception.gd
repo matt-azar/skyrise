@@ -75,10 +75,7 @@ func test_gym_reception_desk() -> void:
 		await _use(book, "Sign in")
 		await book.sign_in()
 		var last: Array = book.entries.back()
-		var above: Array = book.entries[-2]
 		equal(last[1], "You", "the last name in the book")
-		equal(above[1], "Ivy", "the name above it")
-		equal(above[3], "", "when Ivy left")
 		await _leave()
 	await _use(_thing("bell"), "Ring")
 	await _use(_thing("stamp"), "Stamp")
@@ -172,13 +169,11 @@ func test_gym_reception_board() -> void:
 	await get_tree().process_frame
 	check(board.shown[3].contains("YOU"), "beating the record: " + board.shown[3])
 	await wait_until(func() -> bool: return not board.is_turning(), 6.0, "the flaps to stop again")
-	check(board.take_back(), "Ivy takes nothing back")
-	check(board.shown[3].contains("IVY") and board.shown[3].contains("13"), "Ivy's row: " + board.shown[3])
 	GymClub.post(game.player, "swim_length", 14.0)
 	check(board.shown[0].contains("0:14.0") or board.is_turning(), "a time on the board: " + board.shown[0])
 	await ride_to(12)
 	await ride_to(18)
-	check((_thing("board") as GymRecordBoard).shown[3].contains("IVY"), "the board forgot Ivy")
+	check((_thing("board") as GymRecordBoard).shown[3].contains("YOU"), "the board forgot the record")
 
 
 func test_gym_reception_juice() -> void:

@@ -1,7 +1,7 @@
 extends "res://game/props/mall/video/shop.gd"
 ## Clocks for places around the world. All of them are right.
 
-const ZONES: Array[Array] = [["NEW YORK", -5.0], ["LISBON", 0.0], ["NAIROBI", 3.0], ["OSAKA", 9.0], ["AUCKLAND", 13.0], ["OVER THERE", 5.75]]
+const ZONES: Array[Array] = [["NEW YORK", -5.0], ["LISBON", 0.0], ["NAIROBI", 3.0], ["OSAKA", 9.0], ["AUCKLAND", 13.0], ["KATHMANDU", 5.75]]
 const GAP := 0.44
 
 var _hands: Array[Node3D] = []

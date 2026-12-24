@@ -19,10 +19,10 @@
      "line": true
     },
     {
-     "text": "Polite, 40 seconds. Polite, 3 minutes. Sincere, 4 seconds."
+     "text": "Polite, 40 seconds. Polite, 3 minutes. Standing ovation, 4 minutes."
     },
     {
-     "text": "See also: RAIN."
+     "text": "See also: CROWDS."
     }
    ],
    [
@@ -37,7 +37,7 @@
      "line": true
     },
     {
-     "text": "Not birds."
+     "text": "Imitations, recorded in the studio. For live birds, see SFX 0144."
     }
    ],
    [
@@ -52,7 +52,7 @@
      "line": true
     },
     {
-     "text": "Station copy. Do not refile. It is already playing."
+     "text": "Station copy. Kept on deck A. Do not refile."
     }
    ]
   ]
@@ -77,22 +77,22 @@
      "line": true
     },
     {
-     "text": "Recorded in this building. Floor not noted."
+     "text": "12 seconds. For crowds, see APPLAUSE."
     }
    ],
    [
     {
-     "title": "DEAD AIR",
+     "title": "CROWDS",
      "points": 38
     },
     {
-     "small": "No call number"
+     "small": "SFX 0180 to 0186"
     },
     {
      "line": true
     },
     {
-     "text": "See: SILENCE. See: MARROW, DEL. See: whoever is nearest the microphone."
+     "text": "Theater, ballpark, railroad station, street. See also: APPLAUSE."
     }
    ],
    [
@@ -107,7 +107,7 @@
      "line": true
     },
     {
-     "text": "Closing: 87 discs. Opening: 1 disc, on loan."
+     "text": "Closing: 87 discs. Opening: 1 disc, on loan to Drama."
     }
    ]
   ]
@@ -132,7 +132,7 @@
      "line": true
     },
     {
-     "text": "The elevators here do not have music. If you heard some, please fill out a card."
+     "text": "The station does not supply the elevators in this building. Ask at the lobby desk."
     }
    ],
    [
@@ -147,7 +147,7 @@
      "line": true
     },
     {
-     "text": "We are aware of what is upstairs. It is not in the catalog."
+     "text": "Leather soles on wood, one person. For stairs, see SFX 0312."
     }
    ]
   ]
@@ -162,7 +162,7 @@
   "pages": [
    [
     {
-     "title": "GAP",
+     "title": "SHELF 4, GAP",
      "points": 38
     },
     {
@@ -172,7 +172,7 @@
      "line": true
     },
     {
-     "text": "One record wide. Dusted Fridays. Do not close it up."
+     "text": "Held for a disc sent out for repair in 1971. Do not close it up."
     }
    ],
    [
@@ -187,7 +187,7 @@
      "line": true
     },
     {
-     "text": "Lent to the switchboard. Line 4 says it has not finished listening."
+     "text": "Lent to the switchboard. Disc 4 has not come back."
     }
    ]
   ]
@@ -212,7 +212,7 @@
      "line": true
     },
     {
-     "text": "Cracking. Not cracking (side two)."
+     "text": "Side one: cracking. Side two: skating."
     }
    ],
    [
@@ -221,31 +221,13 @@
      "points": 38
     },
     {
-     "small": "See: DEAD AIR"
+     "small": "SO 0610   1 disc"
     },
     {
      "line": true
     },
     {
-     "text": "Fifteen minutes. Allow fifteen minutes."
-    }
-   ],
-   [
-    {
-     "title": "IVY",
-     "points": 38
-    },
-    {
-     "small": "1 disc, 12 inch   Shelf 4, row 4"
-    },
-    {
-     "line": true
-    },
-    {
-     "text": "Recorded: not yet. Length: until morning. Players: to be announced; one is reading this."
-    },
-    {
-     "text": "Hold for pickup."
+     "text": "Organ and chimes, fifteen minutes. For theater broadcasts."
     }
    ]
   ]
@@ -270,7 +252,7 @@
      "line": true
     },
     {
-     "text": "\"Halflight, Halflight, just past the end.\" 41 versions. The singer on number 41 was not hired."
+     "text": "41 versions, sung and instrumental. The ones in use are on cart."
     }
    ],
    [
@@ -285,7 +267,7 @@
      "line": true
     },
     {
-     "text": "Moth Lagoon. For insects, ask at the desk."
+     "text": "Moth Lagoon. See also: BIRDS."
     }
    ]
   ]
@@ -310,7 +292,7 @@
      "line": true
     },
     {
-     "text": "Audience of 200. Audience of 12. Audience of 1. Audience of 0."
+     "text": "Audience of 200. Audience of 50. Audience of 12. One man."
     }
    ],
    [
@@ -319,13 +301,13 @@
      "points": 38
     },
     {
-     "small": "No call number"
+     "small": "Desk hours"
     },
     {
      "line": true
     },
     {
-     "text": "Out. Back soon. This card is from 1974."
+     "text": "The desk is staffed from noon to 8. At other times, leave a request slip."
     }
    ]
   ]
@@ -350,19 +332,22 @@
      "line": true
     },
     {
-     "text": "Has 6 records out. Says they are \"on the desk.\" We have looked on the desk."
+     "text": "Has 6 records out."
     }
    ],
    [
     {
-     "title": "MISFILED",
+     "title": "MARCHES",
      "points": 38
     },
     {
-     "small": "See: elsewhere"
+     "small": "SO 0820 to 0834"
     },
     {
      "line": true
+    },
+    {
+     "text": "Military, circus, school. Marches for Small Rooms is on the shelves."
     }
    ]
   ]
@@ -387,7 +372,7 @@
      "line": true
     },
     {
-     "text": "It is an A. We asked everybody."
+     "text": "Rain, With One Note. The note is an A."
     }
    ],
    [
@@ -402,7 +387,7 @@
      "line": true
     },
     {
-     "text": "Muffled. Do not play after ten. Do not knock. There is no next door."
+     "text": "Muffled voices and a piano. 20 minutes."
     }
    ]
   ]
@@ -417,17 +402,17 @@
   "pages": [
    [
     {
-     "title": "QUIET",
+     "title": "QUARTETS",
      "points": 38
     },
     {
-     "small": "See: SHELF. See: DESK."
+     "small": "LL 1001 to 1019"
     },
     {
      "line": true
     },
     {
-     "text": "Please."
+     "text": "Jazz only. String quartets are under CHAMBER MUSIC."
     }
    ],
    [
@@ -442,7 +427,7 @@
      "line": true
     },
     {
-     "text": "Roof, street, umbrella, hat. See also: APPLAUSE. It is the same recording."
+     "text": "Roof, street, umbrella, gutter. 42 discs."
     }
    ]
   ]
@@ -467,22 +452,22 @@
      "line": true
     },
     {
-     "text": "Room, 4 A.M. Room, noon. Room, occupied."
+     "text": "Room, 4 A.M. Room, noon. Used for testing microphones."
     }
    ],
    [
     {
-     "title": "SPUN BACKWARD, RECORDS THAT SHOULD NOT BE",
+     "title": "SPEEDS",
      "points": 38
     },
     {
-     "small": "1 disc"
+     "small": "See: SHELLAC"
     },
     {
      "line": true
     },
     {
-     "text": "All records may be spun backward except the one with nobody on it."
+     "text": "Records from before 1950 play at 78. All others in the bins play at 33."
     }
    ],
    [
@@ -497,7 +482,7 @@
      "line": true
     },
     {
-     "text": "Ringing. For answering, see the control room."
+     "text": "Ringing: 9 discs. Dialing: 4 discs."
     }
    ]
   ]
@@ -522,7 +507,7 @@
      "line": true
     },
     {
-     "text": "Moved to the I drawer at her request."
+     "text": "Speakers we have not been able to name. 60 discs, 1948 to 1973."
     }
    ],
    [
@@ -537,7 +522,7 @@
      "line": true
     },
     {
-     "text": "For two. For one: see COAT CHECK."
+     "text": "Strings, piano, organ. The Coat Check Waltz is LL 1003."
     }
    ],
    [
@@ -552,7 +537,7 @@
      "line": true
     },
     {
-     "text": "We are as surprised as you are."
+     "text": "None in stock. On order since March."
     }
    ]
   ]
@@ -587,12 +572,8 @@
        "SFX: DOOR, OPENING"
       ],
       [
-       "Line 4",
+       "Switchboard",
        "Hold Music, disc 4"
-      ],
-      [
-       "Ivy",
-       "-"
       ]
      ]
     },
@@ -600,10 +581,7 @@
      "gap": 12
     },
     {
-     "text": "Fines are five cents a night. Mr. Marrow owes $109.50 and one coffee."
-    },
-    {
-     "hand": "Ivy brings them back before she takes them. How do I file that?"
+     "text": "Fines are five cents a night for each record. Mr. Marrow owes $109.50."
     }
    ]
   ]
@@ -628,16 +606,16 @@
      "text": "Playing copies are in the bins. Take one at a time."
     },
     {
-     "text": "Tall shelves are reference only. You may look."
+     "text": "The tall shelves are for reference only."
     },
     {
-     "text": "Put records back in the slot at the desk. Or don't. They come back."
+     "text": "Put records back in the slot at the desk."
     },
     {
      "text": "Hold discs by the edge."
     },
     {
-     "text": "One person on the ladder. If there are two, get off."
+     "text": "One person on the ladder at a time."
     },
     {
      "gap": 10
@@ -665,31 +643,24 @@
      "line": true
     },
     {
-     "hand": "Mon  Coat Check Waltz. Cried a bit."
+     "hand": "Mon  Coat Check Waltz, both sides."
     },
     {
-     "hand": "Tue  Test record. Band 4 WAS behind me."
+     "hand": "Tue  Test record. Left channel is weak."
     },
     {
-     "hand": "Wed  Coat Check Waltz."
+     "hand": "Wed  Evening Office. Too loud on 4."
     },
     {
-     "hand": "Thu  Room, 4 A.M. Who sat down?"
+     "hand": "Thu  Room, 4 A.M. Side one."
     }
    ],
    [
     {
-     "hand": "Fri  Same record. I turned it back with my finger. Don't."
+     "hand": "Fri  Down Hearted Blues, at 78."
     },
     {
-     "hand": "Sat  Chair on the left was warm."
-    },
-    {
-     "gap": 60
-    },
-    {
-     "hand": "Sun  You don't have to write it down.   - I.",
-     "color": "7a2a22"
+     "hand": "Sat  Blue Hour, Standing. New needle."
     }
    ]
   ]

@@ -1,20 +1,10 @@
 {
   "lines": {
-    "boiler_wake": { "voice": "am_onyx", "effect": "slow", "text": "Ah. There is somebody." },
-    "boiler_ship": { "voice": "am_onyx", "effect": "slow", "text": "I was a ship's furnace once. I have manners. I also have an appetite." },
-    "boiler_winters": { "voice": "am_onyx", "effect": "slow", "text": "Thirty winters on one scuttle a day. She counted the lumps." },
-    "boiler_earth": { "voice": "am_onyx", "effect": "slow", "text": "They lifted the house. They lifted the ground beneath the house. Nobody asked who was lying in it." },
-    "boiler_knock": { "voice": "am_onyx", "effect": "slow", "text": "The knocking in the pipes is not me. I only carry it." },
-    "boiler_ash": { "voice": "am_onyx", "effect": "slow", "text": "I burn what I am given. Some things I give back. Look behind the ash door." },
-    "boiler_shaft": { "voice": "am_onyx", "effect": "slow", "text": "Nobody is buried in the box marked The Offer. Drop something in. Then wait." },
-    "boiler_watchman": { "voice": "am_onyx", "effect": "slow", "text": "The watchman sat with me for eleven years and told me everything. I have never repeated a word of it. He was very dull." },
-    "boiler_full": { "voice": "am_onyx", "effect": "slow", "text": "Enough. I shall be warm until Thursday." },
-    "boiler_peace": { "voice": "am_onyx", "effect": "slow", "text": "It is quiet upstairs. I keep the pipes warm in any case. One never knows who will be home." },
-    "door_one": { "voice": "bf_emma", "effect": "far", "text": "No, thank you. We have one." },
+    "door_one": { "voice": "bf_emma", "effect": "far", "text": "No, thank you. Not today." },
     "door_two": { "voice": "bf_emma", "effect": "far", "text": "Is it still raining on Merrow Lane?" },
-    "door_three": { "voice": "bf_emma", "effect": "far", "text": "Mother says you must use the front door." },
+    "door_three": { "voice": "bf_emma", "effect": "far", "text": "Please go round to the front door." },
     "door_four": { "voice": "bf_emma", "effect": "far", "text": "If it is about the street, we did send a letter." },
     "coal_first": { "voice": "am_puck", "effect": "far", "text": "Merrow! Ton and a half! Mind your heads below!" },
-    "coal_again": { "voice": "am_puck", "effect": "far", "text": "Same as last week, missus. Lovely morning for it." }
+    "coal_again": { "voice": "am_puck", "effect": "far", "text": "Ton and a half, missus. Same as last week." }
   }
 }

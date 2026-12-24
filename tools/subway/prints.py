@@ -253,8 +253,8 @@ def hats():
     d.ellipse([86, 384, 426, 458], fill=INK)
     d.ellipse([130, 392, 382, 432], fill=(66, 54, 50))
     d.rectangle([160, 224, 178, 350], fill=(74, 62, 58))
-    center(d, 500, "It rains", font("script", 66), OX, 256)
-    center(d, 572, "down here too.", font("script", 66), OX, 256)
+    center(d, 500, "Umbrellas", font("script", 66), OX, 256)
+    center(d, 572, "and hats.", font("script", 66), OX, 256)
     center(d, 690, "NORTH PASSAGE, SECOND DOOR", font("serif", 24), INK, 256)
     return aged(im, 0.18, 5)
 
@@ -302,7 +302,7 @@ def gloves():
     for i, text in enumerate(("Owners may apply at the", "Parcel Office, where there", "are five pegs.")):
         center(d, 430 + i * 48, text, font("serif", 36), INK, 256)
     center(d, 610, "THE STATIONMASTER", font("serif_bold", 34), INK, 256)
-    center(d, 672, "Kindly do not send right hands.", font("serif", 28), OX, 256)
+    center(d, 672, "Hours: 8 to 6.", font("serif", 28), OX, 256)
     return aged(im, 0.22, 8)
 
 
@@ -322,7 +322,7 @@ def line_map():
         center(d, y + dy, name, face, INK, x)
         center(d, y + dy + 38, note, font("serif", 26), OX, x)
     d.ellipse([948, 288, 972, 312], outline=(160, 140, 120), width=3) # A stop with no name.
-    center(d, 430, "One track. One car. Please have patience.", font("script", 36), INK, 400)
+    center(d, 430, "Cars run on one track. Allow ten minutes.", font("script", 36), INK, 400)
     return aged(im, 0.12, 9)
 
 
@@ -374,9 +374,9 @@ PICTURES = {
                                                     ("barber", "BARBER", 120), ("lanterns", "LANTERNS", 130), ("bridge", "OVER THE BRIDGE>", 210), ("workshop", "<WORKSHOP", 160), ("tunnel", "ON FOOT TO HARBOR END>", 280), ("street", "<STREET", 130), ("dispatcher", "DISPATCHER", 160), ("map_room", "LINE MAP>", 150), ("signals", "SIGNAL TOWER", 180), ("way_out", "WAY OUT", 120), ("washroom", "WASHROOM", 150))},
     **{k: (f(), 0.86) for k, f in (("biscuits", biscuits), ("tonic", tonic), ("seaside", seaside), ("vaudeville", vaudeville), ("hats", hats), ("wicks", wicks), ("rink", rink), ("gloves", gloves))},
     "line_map": (line_map(), 2.6), "stars": (star_dial(), 7.0),
-    "card_cat": (card((214, 190, 130), INK, "MOUSER'S MILK", "For the cat that rides alone.", art=cat), 0.8), "card_soap": (card((170, 196, 184), (28, 52, 48), "PEARLINE SOAP", "Clean hands leave nothing behind.", art=soap), 0.8),
-    "card_seat": (card((226, 216, 190), OX, "GIVE UP YOUR SEAT", "if asked for it by name."), 0.8), "card_spit": (card((236, 230, 214), INK, "SPITTING IS FORBIDDEN", "So is counting the lamps aloud.", "bold"), 0.8),
-    "card_ink": (card((38, 48, 88), CREAM, "PERMANENT INK", "Ask anyone who has tried."), 0.8), "card_hall": (card((120, 30, 26), (240, 220, 170), "THE COMET TONIGHT", "Last car waits for the last act.", "deco"), 0.8),
+    "card_cat": (card((214, 190, 130), INK, "MOUSER'S MILK", "Good for cats and kittens.", art=cat), 0.8), "card_soap": (card((170, 196, 184), (28, 52, 48), "PEARLINE SOAP", "Five cents a cake.", art=soap), 0.8),
+    "card_seat": (card((226, 216, 190), OX, "GIVE UP YOUR SEAT", "to those who need it."), 0.8), "card_spit": (card((236, 230, 214), INK, "SPITTING IS FORBIDDEN", "Fine: five dollars.", "bold"), 0.8),
+    "card_ink": (card((38, 48, 88), CREAM, "PERMANENT INK", "Black, blue and red."), 0.8), "card_hall": (card((120, 30, 26), (240, 220, 170), "THE COMET TONIGHT", "Curtain at eight. Matinee Saturday.", "deco"), 0.8),
 }
 
 

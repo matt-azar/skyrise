@@ -6,8 +6,8 @@ extends HauntedProp
 const BOX := Vector3(0, 1.15, 0.0)
 const HATCH := 0.72
 const MEALS: Array[Array] = [
-	["A boiled egg, wearing a small hat.", "egg"], ["Toast. One bite is missing, and it is very neat.", "toast"], ["A bowl of soup. It is still going round.", "soup"],
-	["A note: EAT SOMETHING.", "note"], ["An apple, polished.", "apple"], ["Nothing. Then the smell of gingerbread.", "nothing"],
+	["A boiled egg.", "egg"], ["A slice of toast.", "toast"], ["A bowl of soup.", "soup"],
+	["A note from the kitchen.", "note"], ["An apple.", "apple"], ["The tray is empty.", "nothing"],
 ]
 
 var _hatch: Node3D
@@ -51,7 +51,7 @@ func _make_food() -> void:
 	lathe([Vector2(0.03, 0), Vector2(0.07, 0.03), Vector2(0.074, 0.05), Vector2(0.066, 0.048), Vector2(0, 0.036)], Vector3.ZERO, "hotel_china", _things[2])
 	cylinder(0.066, 0.004, Vector3(0, 0.044, 0), "#a85a28 r0.15", _things[2])
 	box(Vector3(0.1, 0.002, 0.07), Vector3(0, 0.004, 0), "#f0e8d0 r0.9", _things[3])
-	words("EAT\nSOMETHING", 0.017, Vector3(0, 0.006, 0), Color("25356b"), "hand", _things[3]).rotation.x = -PI / 2.0
+	words("No bread until\nWednesday", 0.017, Vector3(0, 0.006, 0), Color("25356b"), "hand", _things[3]).rotation.x = -PI / 2.0
 	lathe([Vector2(0, 0.008), Vector2(0.018, 0), Vector2(0.038, 0.022), Vector2(0.04, 0.046), Vector2(0.026, 0.066), Vector2(0, 0.058)], Vector3.ZERO, "#a02420 r0.12", _things[4])
 	tube([Vector3(0, 0.058, 0), Vector3(0.004, 0.08, 0)] as Array[Vector3], 0.002, "#4a3420", _things[4])
 
@@ -65,7 +65,7 @@ func _touch() -> void:
 		_things[_next].visible = false
 		if String(MEALS[_next][1]) in ["egg", "toast", "soup", "apple"]:
 			sound("bite" if MEALS[_next][1] != "soup" else "slurp", BOX, -8.0)
-			Captions.say(self, "Very good. A little salty.")
+			Captions.say(self, "You finish it.")
 		_name()
 		return
 	slide(not _is_open)
@@ -117,5 +117,5 @@ func ring(player: Player) -> void:
 		_things[i].visible = i == _next
 	_took = false
 	slide(true)
-	Captions.say(self, String(MEALS[_next][0]) if title.is_empty() else "%s went up. This came down. %s" % [title, MEALS[_next][0]])
+	Captions.say(self, String(MEALS[_next][0]) if title.is_empty() else "%s went up. %s" % [title, MEALS[_next][0]])
 	fact("haunted_lab_dumbwaiter")

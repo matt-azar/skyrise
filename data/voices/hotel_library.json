@@ -1,9 +1,9 @@
 {
   "lines": {
-    "radio_1": { "voice": "bm_george", "effect": "speaker", "text": "Here is the weather for the upper floors. Twenty-two, warm, with lamps. Twenty-three, quiet, turning to very quiet." },
-    "radio_2": { "voice": "bm_george", "effect": "speaker", "text": "Twenty-four, footsteps, easing toward morning. Twenty-five, fair, with a forest later." },
-    "radio_3": { "voice": "bm_george", "effect": "speaker", "text": "Above twenty-five, conditions are not available. Listeners above twenty-five are asked to write in." },
-    "radio_4": { "voice": "bm_george", "effect": "speaker", "text": "A message for the guest in the barber's chair. There is no hurry. They have gone to fetch a clean towel." },
-    "radio_5": { "voice": "bm_george", "effect": "speaker", "text": "That is the end of the weather. The weather will go on." }
+    "radio_1": { "voice": "bm_george", "effect": "speaker", "text": "Here is the weather for the city. Fair tonight, with a low of thirty-four." },
+    "radio_2": { "voice": "bm_george", "effect": "speaker", "text": "Tomorrow, cloudy in the morning, with rain by the middle of the afternoon." },
+    "radio_3": { "voice": "bm_george", "effect": "speaker", "text": "Winds from the southwest at ten miles an hour, stronger near the river." },
+    "radio_4": { "voice": "bm_george", "effect": "speaker", "text": "For the harbor and the sound, small craft should stay in port after three." },
+    "radio_5": { "voice": "bm_george", "effect": "speaker", "text": "That is the weather. The next report is at the hour." }
   }
 }

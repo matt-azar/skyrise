@@ -4,14 +4,14 @@ extends Prop
 ## Things can be taken out, looked at and put back.
 
 const THINGS: Array[Dictionary] = [
-	{"id": "coin", "title": "Coin", "says": "Rubbed smooth on both sides. It could be worth anything."},
-	{"id": "key", "title": "Key", "says": "It has a tag: SPARE."},
-	{"id": "spectacles", "title": "Spectacles", "says": "Everything looks the same through them, but closer."},
-	{"id": "thimble", "title": "Thimble", "says": "A sailmaker's. There is a dent for every sail."},
-	{"id": "watch", "title": "Watch", "says": "Stopped at twenty past four. It is right twice a day, and it's in no hurry."},
-	{"id": "button", "title": "Button", "says": "Navy blue, four holes. Somebody has been cold ever since."},
-	{"id": "ring", "title": "Ring", "says": "Inside, in small letters: COME HOME."},
-	{"id": "marble", "title": "Marble", "says": "Green glass. It's quite happy here."},
+	{"id": "coin", "title": "Coin", "says": "A silver coin, rubbed smooth on both sides."},
+	{"id": "key", "title": "Key", "says": "An iron key. The tag says SPARE."},
+	{"id": "spectacles", "title": "Spectacles", "says": "A pair of reading spectacles."},
+	{"id": "thimble", "title": "Thimble", "says": "A sailmaker's thimble."},
+	{"id": "watch", "title": "Watch", "says": "A pocket watch, stopped at twenty past four."},
+	{"id": "button", "title": "Button", "says": "A navy blue coat button with four holes."},
+	{"id": "ring", "title": "Ring", "says": "A gold ring. Inside it is engraved: M. to J., 1838."},
+	{"id": "marble", "title": "Marble", "says": "A green glass marble."},
 ]
 
 var is_open := false
@@ -55,7 +55,7 @@ func _take(player: Player) -> void:
 		sound("moby_deep_coins", Vector3(0, 0.4, 0), -4.0)
 		_heap.prompt = "Take something"
 		return
-	if taken.size() >= THINGS.size(): # The sea brings more.
+	if taken.size() >= THINGS.size(): # It fills up again.
 		taken.clear()
 	var left := THINGS.filter(func(one: Dictionary) -> bool: return one.id not in taken)
 	var thing: Dictionary = left.pick_random()

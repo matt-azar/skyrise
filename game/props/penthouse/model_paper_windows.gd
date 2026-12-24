@@ -54,7 +54,7 @@ func restore(state: Variant) -> void:
 func _put_up(_player: Player) -> void:
 	extra += 1
 	sound("page", Vector3(2.0, 1.3, 0.2), -10.0, 1.3)
-	Captions.say(self, "Lit. That makes %d." % (extra + 1) if extra < ADDED else "The wall is full.", 2.5)
+	Captions.say(self, "%d windows are lit." % (extra + 1) if extra < ADDED else "The wall is full.", 2.5)
 	_show()
 
 

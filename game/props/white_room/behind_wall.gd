@@ -48,7 +48,7 @@ func _write() -> void:
 	var asked: Array = WhiteRoomKit.data().questions
 	for i: int in asked.size():
 		var said: String = answers.get(asked[i].id, "")
-		_notes[i].text = "It says " + said + "." if not said.is_empty() else ""
+		_notes[i].text = "Answer: " + said + "." if not said.is_empty() else ""
 
 
 func _on_pressed(event: InputEvent) -> void:

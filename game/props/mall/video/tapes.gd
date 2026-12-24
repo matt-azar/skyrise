@@ -140,7 +140,7 @@ static func _back(on: CanvasItem, about: Dictionary, a: Rect2) -> void:
 	Art.paragraph(on, about.blurb, "serif", 31, Rect2(a.position + Vector2(34, 280), Vector2(446, 250)), Color("f8efdc"), false)
 	Art.write(on, about.tagline, "serif_bold", 26, a.position + Vector2(256, 560), p[4], 450)
 	on.draw_rect(Rect2(a.position + Vector2(24, 590), Vector2(464, 3)), p[4])
-	var facts := "%d  /  %d MIN.  /  COLOR%s" % [int(about.year), int(about.minutes), "" if about.section != "old" else ", BUT NOT MUCH"]
+	var facts := "%d  /  %d MIN.  /  COLOR%s" % [int(about.year), int(about.minutes), "" if about.section != "old" else " TINTED"]
 	Art.write(on, facts, "sign", 24, a.position + Vector2(256, 616), Color("f8efdc"), 450)
 	on.draw_rect(Rect2(a.position + Vector2(30, 645), Vector2(170, 92)), Color.WHITE)
 	var x := 40.0
@@ -152,4 +152,4 @@ static func _back(on: CanvasItem, about: Dictionary, a: Rect2) -> void:
 		bars = absi(bars * 31 + 7) % 1000003
 	Art.write(on, "KINDLY REWIND VIDEO", "sign", 13, a.position + Vector2(115, 727), Color.BLACK, 150)
 	Art.write(on, "PLEASE REWIND.", "bold", 40, a.position + Vector2(350, 672), p[4], 240)
-	Art.write(on, "We can tell.", "hand", 40, a.position + Vector2(350, 715), Color("f8efdc"), 240)
+	Art.write(on, "Thank you!", "hand", 40, a.position + Vector2(350, 715), Color("f8efdc"), 240)

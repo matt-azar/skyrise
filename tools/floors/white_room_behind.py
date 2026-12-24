@@ -1,4 +1,4 @@
-"""The makers' side: the gallery behind the mirror, the stores and the drawing office."""
+"""The staff's side: the gallery behind the mirror, the stores and the drawing office."""
 from floor_kit import *
 
 DARK, MID, PALE, GOLD = "#3a464e r0.55", "#56656e r0.5", "#98a5a8 r0.6", "#b89c62 r0.35 m0.35"
@@ -15,7 +15,7 @@ def leg(x, z, h, mat=MID, w=0.045):
 
 
 def table(w, d, h, mat=TOP, extra=(0.12, 0.0)):
-    """A table with the usual four legs, and the one they were not sure about."""
+    """A table with the usual four legs, and a fifth."""
     legs = [(x * (w / 2 - 0.08), z * (d / 2 - 0.08)) for x in (-1, 1) for z in (-1, 1)] + [extra]
     return [s(w, 0.04, d, 0, h - 0.04, 0, mat, r=0.014), b(w - 0.1, 0.07, d - 0.1, 0, h - 0.11, 0, DARK), *[leg(x, z, h - 0.05) for x, z in legs]]
 

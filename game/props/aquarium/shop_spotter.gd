@@ -59,7 +59,7 @@ func _process(_delta: float) -> void:
 
 func _on_pin(player: Player) -> void:
 	if not SpotterCard.is_full():
-		Captions.say(self, "For a full card. %d still to find." % (24 - SpotterCard.count()))
+		Captions.say(self, "The pin is for a full card. You have %d still to find." % (24 - SpotterCard.count()))
 		return
 	Facts.put(TAKEN)
 	_pin.hide()
@@ -72,7 +72,7 @@ func _on_pin(player: Player) -> void:
 		Sounds.play(by.camera, "click", Vector3(0, -0.2, -0.2), -10.0, 1.4)
 		Hands.of(by).discard()
 		Facts.put("aquarium.pin_worn")
-		Captions.say(self, "It is already engraved with today's date.")
+		Captions.say(self, "The pin is on your collar.")
 	Hands.of(player).take(pin)
 
 

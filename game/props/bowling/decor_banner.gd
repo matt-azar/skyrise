@@ -1,5 +1,5 @@
 extends Prop
-## A champions' banner on a brass rod. The last one has a year and no name.
+## A champions' banner on a brass rod. Without a `team` it shows only the year.
 
 const WIDTH := 1.15
 const HEIGHT := 2.1

@@ -25,15 +25,15 @@ func _on_used(_player: Player) -> void:
 	if train == null:
 		return
 	if not Basement.of(self).power():
-		Captions.say(self, "Nothing. There is no current in the rail.")
+		Captions.say(self, "There is no current in the rail.")
 		return
 	sound("subway_cord", Vector3(0, 0.3, 0), -10.0)
 	if train.call_to(StringName(stop)):
-		Captions.say(self, "The bell rings twice, far down the track. It is coming.")
+		Captions.say(self, "The train is coming.")
 		_lamp.material_override = Blocks.material("#ffd070 r0.2 g4")
 		await train.stopped
 		if is_inside_tree():
 			_lamp.material_override = null
 	else:
-		Captions.say(self, "It is already here.")
+		Captions.say(self, "The train is already here.")
 	fact("subway_call_button")

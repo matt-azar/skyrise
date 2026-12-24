@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from fdf1d426a9220f953fa0a8ad49060a83 as 1dcb6c1375f2a93b8c68c6729abed3d3
+; built from 3394fe0d41e38c622f1312f1e283cb3a as 1dcb6c1375f2a93b8c68c6729abed3d3
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tv_studio/tapes/rack.gd" id="ext_2"]

@@ -2,7 +2,6 @@ extends Prop
 ## A telephone that is always connected to the speaking clock.
 
 const LINES := "mall_east16/"
-const ENDINGS: Array[String] = ["time_late", "time_you", "time_other"]
 
 var lifted := false
 
@@ -45,10 +44,9 @@ func _speak(call_number: int) -> void:
 	var now := Time.get_time_dict_from_system()
 	await get_tree().create_timer(0.6, false).timeout
 	var hour := int(now.hour) % 12
-	var ending := ENDINGS[(call_number / 2) % ENDINGS.size()]
 	if call_number == _calls and lifted:
 		Captions.say(self, "%s %s %s." % [Voice.text_of(LINES + "time_tone"), Voice.text_of(LINES + "time_h%d" % hour), Voice.text_of(LINES + "time_m%d" % int(now.minute))], 5.0)
-	for line: String in ["time_tone", "time_h%d" % hour, "time_m%d" % int(now.minute), "beep", ending]:
+	for line: String in ["time_tone", "time_h%d" % hour, "time_m%d" % int(now.minute), "beep"]:
 		if call_number != _calls or not lifted:
 			return
 		if line == "beep":
@@ -58,11 +56,6 @@ func _speak(call_number: int) -> void:
 			if not ResourceLoader.exists(path):
 				continue
 			_voice.stream = load(path) as AudioStream
-		if line == ending:
-			await get_tree().create_timer(0.7, false).timeout
-			if call_number != _calls or not lifted:
-				return
-			Captions.say(self, Voice.text_of(LINES + line))
 		_voice.play()
 		await _voice.finished
 	if call_number == _calls and lifted:

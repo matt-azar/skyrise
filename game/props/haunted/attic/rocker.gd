@@ -1,6 +1,5 @@
 extends HauntedAtticProp
-## A rocking chair that rocks while nobody looks, and is very nearly still when
-## somebody does.
+## A rocking chair that rocks under whoever sits in it.
 
 var _chair: Node3D
 var _swing := 0.0
@@ -19,7 +18,7 @@ func _process(delta: float) -> void:
 		return
 	var seat := get_node_or_null(^"Seat1") as Seat
 	var sat_in := seat != null and seat.sitter != null
-	var wanted := 0.07 if sat_in else (0.0 if at_home.is_watched(global_position + Vector3.UP * 0.7) or at_home.is_at_peace() else 0.15)
+	var wanted := 0.07 if sat_in else 0.0
 	_swing = lerpf(_swing, wanted, 1.0 - exp(-delta * (1.3 if wanted < _swing else 3.0)))
 	_clock += delta
 	_chair.rotation.x = _swing * sin(_clock * 2.3)

@@ -26,7 +26,7 @@ func _ready() -> void:
 	face.material_override = _dial
 	for i: int in 13:
 		box(Vector3(0.002, 0.03 if i % 3 == 0 else 0.016, 0.002), Vector3(-0.18 + i * 0.03, 0.628, 0.188), "#3a2010 r0.8")
-	words("LISBON   HILVERSUM   ELSEWHERE   HERE", 0.0135, Vector3(0, 0.588, 0.1885), Color("3a2010"), "deco")
+	words("LISBON   HILVERSUM   ATHLONE   OSLO", 0.0135, Vector3(0, 0.588, 0.1885), Color("3a2010"), "deco")
 	_needle = pivot(Vector3(0, 0.6, 0.19))
 	box(Vector3(0.003, 0.115, 0.002), Vector3.ZERO, "#c02018 g0.6", _needle)
 	for frame: Array in [[Vector3(0.45, 0.012, 0.022), Vector3(0, 0.67, 0.182)], [Vector3(0.45, 0.012, 0.022), Vector3(0, 0.53, 0.182)], [Vector3(0.012, 0.15, 0.022), Vector3(-0.219, 0.6, 0.182)], [Vector3(0.012, 0.15, 0.022), Vector3(0.219, 0.6, 0.182)]]:

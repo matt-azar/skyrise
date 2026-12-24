@@ -17,7 +17,7 @@ static func make(reel: String) -> Held:
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.75, 0.25, 0)), Vector3(0.17, -0.2, -0.42))
 	held.add_child(box(reel))
 	held.on_use = func(_player: Player) -> void:
-		Captions.say(held, "The label has been rubbed off, a little at a time, by thumbs." if reel == "worn" else title(reel) + ".")
+		Captions.say(held, "The label is worn off." if reel == "worn" else title(reel) + ".")
 	return held
 
 

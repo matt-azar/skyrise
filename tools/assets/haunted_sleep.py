@@ -81,7 +81,7 @@ def dial() -> Image.Image:
 	return im.resize((512, 512), Image.LANCZOS)
 
 
-SAMPLER = ["HOME IS", "WHERE THEY", "CARRY YOU", "OUT FROM"]
+SAMPLER = ["HOME", "SWEET HOME", "MERROW", "HOUSE"]
 
 
 def sampler() -> Image.Image:
@@ -111,7 +111,7 @@ def sampler() -> Image.Image:
 		for y in (5, 103):
 			order += [(x + a, y + b, 2 if a * b else 1) for a, b in ((3, 0), (2, 1), (4, 1), (1, 2), (3, 2), (5, 2), (3, 3), (0, 3), (6, 3))]
 	red = Image.new("L", (wide, high), 0)
-	ImageDraw.Draw(red).text((48, 17), "NOT YET", font=font("serif_bold", 11), fill=255, anchor="mm")
+	ImageDraw.Draw(red).text((48, 17), "A. M.", font=font("serif_bold", 11), fill=255, anchor="mm")
 	late = np.array(red) > 105
 	order += [(x, y, 3) for x in range(wide) for y in range(11, 24) if late[y, x]]
 	im = Image.new("RGBA", (wide * cell, high * cell), (0, 0, 0, 0))

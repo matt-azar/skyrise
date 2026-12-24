@@ -1,6 +1,6 @@
 extends Prop
 ## The wall map of the middle of Manhattan. Pins mark where people have called
-## about the lit window. The player can push in pins too.
+## about the street lamps. The player can push in pins too.
 
 const LAND := Rect2(-1900, -1800, 5400, 4250) # Metres from the tower.
 const SHEET := Vector2(2.1, 1.653)
@@ -34,7 +34,7 @@ func _ready() -> void:
 	var east := Color("f3ead3")
 	words("MANHATTAN", 0.075, MIDDLE + Vector3(0.84, 0.66, 0.002), east, "round").horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	words("CALLS TONIGHT", 0.045, MIDDLE + Vector3(0.84, 0.58, 0.002), Color("e9b48a"), "round")
-	words("Orange: them\nTeal: us", 0.05, MIDDLE + Vector3(0.84, -0.62, 0.002), east, "hand")
+	words("Orange: calls\nTeal: crews", 0.05, MIDDLE + Vector3(0.84, -0.62, 0.002), east, "hand")
 	_marks = pivot(Vector3.ZERO)
 	_cursor = _make_pin("#b08a45 r0.2 m1", 0.016, Vector3.ZERO, self)
 	_cursor.hide()
@@ -133,8 +133,6 @@ func _draw_marks() -> void:
 		var spot := to_sheet(_land_of(one))
 		var at := MIDDLE + Vector3(spot.x, spot.y, 0)
 		_make_pin("#d06a28 r0.25", 0.012, at, _marks)
-		# Every thread runs to the tower.
-		tube([at + Vector3(0, 0, 0.018), at.lerp(tower, 0.5) + Vector3(0, -0.004, 0.018), tower], 0.0025, "#c9652a r0.9", _marks)
 	for pin: Vector2 in pins:
 		var spot := to_sheet(pin)
 		_make_pin("#2f6f73 r0.25", 0.012, MIDDLE + Vector3(spot.x, spot.y, 0), _marks)

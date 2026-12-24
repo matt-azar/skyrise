@@ -14,8 +14,6 @@ func _init() -> void:
 	on_use = func(player: Player) -> void:
 		data.folds = int(data.folds) + 1
 		Sounds.play(player.camera, "page", Vector3(0, -0.1, -0.3), -10.0, 1.2 + 0.1 * int(data.folds))
-		if data.folds == STEPS.size() - 1:
-			Captions.say(self, "A crane. Your hands knew how. You did not.")
 		_show()
 		Hands.of(player).describe()
 	_show()

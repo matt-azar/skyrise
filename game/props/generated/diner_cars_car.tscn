@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from b66c350c3b5fa14e3a25b698ca3c8961 as fb66285e5ca01af1a6a26fd45af4d40e
+; built from d4a497d0b642212103949ab26d539c38 as fb66285e5ca01af1a6a26fd45af4d40e
 
 [ext_resource type="Script" path="res://game/props/diner/cars_car.gd" id="ext_1"]
 

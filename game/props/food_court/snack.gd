@@ -1,5 +1,5 @@
 extends Prop
-## A plate from the stall's own case, for people who would rather not order.
+## A plate from the stall's own case, to take without ordering.
 
 @export var dish := "croissant"
 

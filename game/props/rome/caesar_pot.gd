@@ -2,10 +2,10 @@ extends Prop
 ## A pot of porridge on the kitchen hearth.
 
 const SAID: Array[String] = [
-	"Porridge. Caesar's own, as eaten by the legions.",
-	"It conquered Gaul. It has not cooled.",
-	"You see how they won. They wanted to be somewhere else.",
-	"The pot is no emptier. It never was.",
+	"It is plain porridge, as eaten by the legions.",
+	"The porridge is hot.",
+	"It needs salt.",
+	"There is plenty left.",
 ]
 
 var tasted := 0

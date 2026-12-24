@@ -94,7 +94,7 @@ func _strike() -> void:
 		await get_tree().create_timer(0.18, false).timeout
 		sound("rome_forum_strike", Vector3(-0.2, 2.35, 0), -3.0)
 		await get_tree().create_timer(1.3, false).timeout
-	Captions.say(self, "“The clock hath stricken three.”" if strikes == 1 else "Three. It is always three.", 3.5)
+	Captions.say(self, "“The clock hath stricken three.”" if strikes == 1 else "It strikes three.", 3.5)
 	var rome := Rome.of(self)
 	if rome != null:
 		rome.tell(&"clock_struck", {"hour": 3})

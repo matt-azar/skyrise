@@ -1,5 +1,5 @@
 extends Node3D
-## A pocket watch. On level 16 it is right. Anywhere else it does its best.
+## A pocket watch. It is right on level 16 and wrong anywhere else.
 
 const HOME := 16
 
@@ -54,7 +54,7 @@ func _process(delta: float) -> void:
 		_lost = lerpf(_lost, 0.0, 1.0 - exp(-2.0 * delta))
 		if absf(_lost) < 1.0:
 			_lost = 0.0
-	else: # It wanders, hurries, thinks better of it.
+	else: # It drifts, fast or slow.
 		_wait -= delta
 		if _wait < 0.0:
 			_wait = randf_range(1.0, 4.0)
@@ -85,4 +85,4 @@ func look(by: Player) -> void:
 	var time := int(shows())
 	var hour := time / 3600
 	Sounds.play(by.camera, "mall_tick", Vector3(0, -0.1, -0.3), -14.0, 1.5)
-	Captions.say(by, "%d:%02d. %s" % [hour if hour > 0 else 12, time / 60 % 60, "Exactly right." if right_here() and absf(_lost) < 30.0 else "It isn't. It wants to go back to 16."])
+	Captions.say(by, "%d:%02d. %s" % [hour if hour > 0 else 12, time / 60 % 60, "Exactly right." if right_here() and absf(_lost) < 30.0 else "It only keeps time on level 16."])

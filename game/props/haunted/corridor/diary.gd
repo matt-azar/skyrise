@@ -1,5 +1,5 @@
 extends Prop
-## Ivy's diary. It locks. The key is where she keeps the light.
+## The lodger's diary. It locks, and the key is under the lamp.
 
 var is_open := false
 
@@ -29,7 +29,7 @@ func restore(state: Variant) -> void:
 func _on_used(player: Player) -> void:
 	if not Hands.has(self, "diary_key"):
 		sound("hotel_locked", Vector3.ZERO, -12.0, 1.4)
-		Captions.say(self, "Locked. Along the strap, in tiny letters: \"The key is where I keep the light.\"")
+		Captions.say(self, "It is locked. On the strap is written: \"Key under the lamp.\"")
 		return
 	Hands.of(player).discard()
 	sound("hotel_unlock", Vector3.ZERO, -8.0, 1.4)

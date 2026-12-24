@@ -1,5 +1,5 @@
 extends RadioFoley
-## A pitcher and a glass. The microphone cannot tell water from tea.
+## A pitcher and a glass of water, used for any drink in a play.
 
 const FULL := 3
 const GLASS := "#dfeeee r0.05 a0.28"
@@ -73,7 +73,6 @@ func _sip(_player: Player) -> void:
 	poured = 0
 	_level(0.0)
 	sound("slurp", Vector3(0.1, 0.1, 0), -10.0, 1.1)
-	Captions.say(self, "Room temperature. The room has been like this for a while.")
 
 
 func _level(full: float) -> void:

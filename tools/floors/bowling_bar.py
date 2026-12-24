@@ -453,7 +453,7 @@ def papers():
         page = [{"title": q["name"], "points": 82}, {"line": True}, {"gap": 6}, {"columns": rows, "points": 56}, {"gap": 10},
                 {"text": f'{HOW[q["method"]]}. {drinks["glasses"][q["glass"]].capitalize()}. {" and ".join(trim).capitalize()}.', "points": 48}, {"gap": 6}, {"hand": q["says"], "points": 64}]
         if "smudged" in q:
-            page.append({"hand": "Somebody's glass took that line. Ask Sal.", "points": 48, "color": "7a2a22"})
+            page.append({"hand": "This line got wet. Ask Sal what it was.", "points": 48, "color": "7a2a22"})
         pages.append(page)
         menu += [{"text": q["name"], "points": 44, "center": True}]
     price = ["85c", "75c", "90c", "85c", "80c", "35c"]
@@ -463,16 +463,16 @@ def papers():
             [{"title": "The Lounge", "points": 92, "center": True}, {"small": "at The Eleventh Frame", "center": True}, {"line": True}, {"gap": 10},
              {"columns": [[q["name"], p] for q, p in zip(drinks["recipes"], price)], "points": 48}, {"gap": 10}, {"line": True},
              {"text": "On draft", "center": True, "points": 48}, {"columns": [["Eleventh Frame Lager", "30c"], ["Third Shift Stout", "35c"], ["Gutter Red", "30c"]], "points": 42}, {"gap": 14},
-             {"small": "The bar stays open until the last ball is down.", "center": True}]]},
+             {"small": "The bar closes when the lanes close.", "center": True}]]},
         "sal": {"name": "note from Sal", "style": "note", "size": [0.13, 0.17], "pages": [[
-            {"title": "New help, read this", "points": 64}, {"text": "Ice first. Rag's under the taps.", "points": 48},
-            {"text": "Ivy's card got wet. Don't bother asking, she just smiles. All I know is it comes out the color of the sky right before the streetlights. Blue won't do it alone. Something red, not much.", "points": 48},
-            {"text": "Last stool is taken. Serve it anyway.", "points": 48}, {"text": "- Sal", "points": 54}]]},
-        "iou": {"name": "slip of paper", "style": "note", "size": [0.09, 0.06], "pages": [[{"title": "IOU one Tuesday.", "points": 84}, {"text": "- W.", "points": 76}]]},
+            {"title": "New help, read this", "points": 64}, {"text": "Put the ice in first. The rag is under the taps.", "points": 48},
+            {"text": "The recipe card for Ivy's got wet and one line is gone. It is half an ounce of something red. The drink should come out purple.", "points": 48},
+            {"text": "The last stool is reserved.", "points": 48}, {"text": "Sal", "points": 54}]]},
+        "iou": {"name": "slip of paper", "style": "note", "size": [0.09, 0.06], "pages": [[{"title": "IOU $2.00", "points": 84}, {"text": "Walt", "points": 76}]]},
         "coat_rules": {"name": "coat check sign", "style": "deco", "paper": "3a1214", "accent": "e0b45a", "size": [0.24, 0.16], "pages": [[
-            {"title": "Coat Check", "center": True, "points": 84}, {"line": True}, {"text": "Take a number. Ring for the attendant. We are not responsible for coats left past the last frame.", "center": True, "points": 44}]]},
+            {"title": "Coat Check", "center": True, "points": 84}, {"line": True}, {"text": "Take a number. Ring for the attendant. We are not responsible for coats left overnight.", "center": True, "points": 44}]]},
         "claim": {"name": "claim ticket", "style": "typed", "paper": "d8a878", "size": [0.09, 0.05], "pages": [[
-            {"title": "No. 11", "points": 150, "center": True}, {"text": "One coat, wool, red. Tuesday.", "points": 46, "center": True}]]},
+            {"title": "No. 11", "points": 150, "center": True}, {"text": "One coat, wool, red.", "points": 46, "center": True}]]},
     }
     lines = ["{"]
     for i, (k, v) in enumerate(docs.items()):

@@ -1,6 +1,5 @@
 extends Prop
-## Five alphabet blocks. Each turns to another letter. Left alone and out of sight,
-## three of them get turned to a name.
+## Five alphabet blocks. Each turns to another letter.
 
 const SIDE := 0.052
 const LETTERS: Array[String] = ["IOTA", "VLSE", "YMCR", "BDUN", "GHPW"]
@@ -10,7 +9,6 @@ const COLORS: Array[String] = ["#a8503f r0.8", "#4b7f79 r0.8", "#2a3752 r0.8", "
 var turns: Array = [1, 2, 3, 0, 1]
 
 var _blocks: Array[Node3D] = []
-var _touched := false
 
 
 func _ready() -> void:
@@ -32,11 +30,6 @@ func _ready() -> void:
 		handle("Turn the block", Vector3.ONE * (SIDE + 0.008), Vector3.ZERO, _turn.bind(i), node)
 		_blocks.append(node)
 	_show()
-	var watch := Timer.new()
-	watch.wait_time = 1.5
-	watch.autostart = true
-	watch.timeout.connect(tidy)
-	add_child(watch)
 	PierStoryModels.fade(self, 13.0)
 
 
@@ -63,7 +56,6 @@ func _show() -> void:
 
 
 func _turn(_player: Player, i: int) -> void:
-	_touched = true
 	turns[i] = (int(turns[i]) + 1) % 4
 	sound("pier_story_block_%d" % (i % 2), _blocks[i].position, -8.0, randf_range(0.95, 1.1))
 	var tween := create_tween().set_trans(Tween.TRANS_SINE)
@@ -71,15 +63,3 @@ func _turn(_player: Player, i: int) -> void:
 	tween.tween_property(_blocks[i], "rotation:y", -PI / 2.0 + _blocks[i].rotation.y, 0.16)
 	tween.tween_property(_blocks[i], "position:y", SIDE / 2.0, 0.08)
 	tween.tween_callback(_show)
-
-
-## Only after somebody played with them, and only behind their back.
-func tidy() -> void:
-	var pier := Pier.of(self)
-	if not _touched or pier == null or PierStoryModels.is_near(self, 3.0) or pier.is_watched(global_position + Vector3.UP * 0.1):
-		return
-	_touched = false
-	turns[0] = 0
-	turns[1] = 0
-	turns[2] = 0
-	_show()

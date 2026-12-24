@@ -1,6 +1,6 @@
 extends Prop
 ## An equipment rack. Its lights run off one small shader, and its labelled
-## switches do what they say, or at least change the lights.
+## switches turn them on and off.
 
 const LIGHTS := "shader_type spatial;
 render_mode unshaded;
@@ -21,7 +21,6 @@ void fragment() {
 }"
 
 @export var switches: Array = ["DELAY", "ECHO", "HOLD"]
-@export var remarks: Array = []
 @export var seed_value := 1.0
 @export var start_on := true
 
@@ -80,8 +79,6 @@ static func _shader() -> Shader:
 func _use(_player: Player, which: int) -> void:
 	on[which] = not on[which]
 	sound("switch", _levers[which].position, -6.0)
-	if which < remarks.size() and not String(remarks[which]).is_empty():
-		Captions.say(self, String(remarks[which]))
 	_show()
 
 

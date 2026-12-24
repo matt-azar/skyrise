@@ -83,7 +83,7 @@ func _begin() -> void:
 	if game != null:
 		game.set_active(true)
 	elif garbled:
-		Captions.say(self, "It sees a cartridge. It does not see a game.")
+		Captions.say(self, "The game does not load. Take the cartridge out and clean it.")
 
 
 func _finish() -> void:

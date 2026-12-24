@@ -7,7 +7,7 @@ extends Prop
 const LAMP := preload("res://game/props/aquarium/keepers_lamp.gdshader")
 const SCREEN := preload("res://game/props/aquarium/keepers_screen.gdshader")
 const ALL := "all"
-## On the drawing, but on no plan of the building.
+## The stair lights, which are always on.
 const TEN := "ten"
 
 ## The sloping panel and the upright one, in meters.
@@ -42,7 +42,7 @@ const SCENE_NAMES: Dictionary[String, String] = {
 const SHORT_NAMES: Dictionary[String, String] = {
 	"harbor": "HARBOR", "ocean": "OCEAN", "reef": "REEF", "kelp": "KELP", "nine": "EXHIBIT 9", "den": "THE DEN", "well": "THE WELL",
 	"anglerfish": "PORTHOLE 1", "gulper_eel": "PORTHOLE 2", "vampire_squid": "PORTHOLE 3", "hatchetfish": "PORTHOLE 4",
-	"jellies": "JELLIES", ALL: "ALL TANKS", TEN: "10",
+	"jellies": "JELLIES", ALL: "ALL TANKS", TEN: "STAIRS",
 }
 
 
@@ -72,7 +72,6 @@ var _knob: Node3D
 var _readout: Label3D
 var _tanks: Dictionary[String, Tank] = {}
 var _dragging := false
-var _ten_out := 0.0
 var _strike := 4.0
 var _look_again := 0.0
 var _screen: ShaderMaterial
@@ -130,10 +129,7 @@ func set_mode(mode: StringName, move_dial := true) -> void:
 		hour = MODE_HOURS[mode]
 	if selected == TEN:
 		if mode == &"off":
-			_ten_out = 1.7
-			sound("breaker", Vector3(0, 0.9, 0.2), -14.0, 0.7)
-			await get_tree().create_timer(1.8, false).timeout
-			Captions.say(self, "It came back on.")
+			Captions.say(self, "The stair lights stay on.")
 		_write()
 		return
 	for id: String in (tank_ids() if selected == ALL else [selected] as Array[String]):
@@ -243,7 +239,6 @@ func _blow(delta: float) -> void:
 
 
 func _show(delta: float) -> void:
-	_ten_out = maxf(_ten_out - delta, 0.0)
 	var time := Time.get_ticks_msec() / 1000.0
 	var ease_in := 1.0 - exp(-12.0 * delta)
 	var current: StringName = light_of(tank_ids()[0]) if selected == ALL else light_of(selected)
@@ -254,7 +249,7 @@ func _show(delta: float) -> void:
 			"tank", "lamp":
 				if control.id == TEN:
 					tint = Color("bfffd8")
-					wanted = 0.0 if _ten_out > 0.6 else (1.1 if fmod(time * 9.0, 1.0) > 0.4 or _ten_out <= 0.0 else 0.1)
+					wanted = 0.75
 				elif control.id != ALL:
 					var mode := light_of(control.id)
 					tint = TINTS[mode]
@@ -364,7 +359,7 @@ func _point(at: Vector2, panel: Transform3D) -> Vector2:
 
 func _write() -> void:
 	if selected == TEN:
-		_readout.text = "10   LEAVE ON"
+		_readout.text = "STAIRS   LEAVE ON"
 	elif storm:
 		_readout.text = "ALL TANKS   STORM"
 	else:
@@ -562,15 +557,11 @@ func _aim_monitor() -> void:
 	if _eye == null:
 		return
 	var id := selected
-	if id == ALL:
+	if id == ALL or id == TEN:
 		id = "ocean" if _tanks.has("ocean") else (String(_tanks.keys()[0]) if not _tanks.is_empty() else "")
-	_screen.set_shader_parameter(&"wet", 1.0 if id == TEN else 0.0)
 	if _tanks.has(id):
 		var place := view_into(_tanks[id].water)
 		_eye.global_transform = Transform3D(Basis.IDENTITY, _tanks[id].global_position) * place
-	elif id == TEN: # Whatever is in there is looking at this desk.
-		_eye.global_position = to_global(Vector3(1.0, 2.35, 2.5))
-		_eye.look_at(to_global(Vector3(-0.1, 1.0, 0.2)))
 
 
 ## From one end of the water toward the other, a little above the middle.
@@ -660,7 +651,8 @@ class DrawingArt extends Control:
 	const SCALE := 0.0133
 	## Where plan [0, 0] falls on the panel for each storey, in meters.
 	const CENTERS: Array[Vector2] = [Vector2(0.295, 0.03), Vector2(-0.295, 0.03)]
-	const TEN_BOX := Rect2(2.0, 17.0, 7.0, 3.4)
+	## The stairs that come up in the shop, on the plan of level 5.
+	const STAIRS := Rect2(18.05, 4.5, 1.8, 6.0)
 	const ROOMS: Array[Array] = [
 		[1, -8.0, 1.3, 8.0, 6.8, "SURFACE"], [1, -20.0, 1.6, -8.0, 15.0, "HARBOR"], [1, -20.0, -5.0, -8.0, 1.6, "REEF"], [1, -20.0, -15.0, -8.0, -5.0, "SHALLOWS"],
 		[1, -8.0, -15.0, 8.0, -5.0, "BONE ROOM"], [1, 8.0, -15.0, 20.0, -5.0, "THE WELL"], [1, 8.0, -5.0, 20.0, 1.6, "KEEPERS"], [1, 8.0, 1.6, 20.0, 15.0, "SHOP"],
@@ -673,8 +665,8 @@ class DrawingArt extends Control:
 	## The lamp's place from the middle of the drawing.
 	static func lamp_place(id: String) -> Vector2:
 		if id == TEN:
-			var middle := TEN_BOX.get_center()
-			return _place(0, middle.x, middle.y)
+			var middle := STAIRS.get_center()
+			return _place(1, middle.x, middle.y)
 		var water := SeaLife.box(SeaLife.tanks()[id])
 		var at := water.get_center()
 		return _place(1 if water.end.y > 4.2 else 0, at.x, at.z)
@@ -725,9 +717,8 @@ class DrawingArt extends Control:
 		var tunnel := _box(0, -8, 10.6, 8, 13.0)
 		draw_rect(tunnel, Color("123430"))
 		draw_rect(tunnel, CREAM, false, 1.5)
-		var ten := _box(0, TEN_BOX.position.x, TEN_BOX.position.y, TEN_BOX.end.x, TEN_BOX.end.y)
-		draw_rect(ten, Color("1f6a72"))
-		draw_rect(ten, CREAM, false, 2.5)
-		draw_line(_at(0, 5.5, 15), _at(0, 5.5, 17), CREAM, 2.5)
-		KeepersKit.ink(self, font, ten.position + Vector2(ten.size.x + 10, 34), "10", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, CREAM)
+		draw_rect(_box(1, STAIRS.position.x, STAIRS.position.y, STAIRS.end.x, STAIRS.end.y), CREAM, false, 1.5)
+		for i: int in 9:
+			var z := STAIRS.position.y + (i + 1) * STAIRS.size.y / 10.0
+			draw_line(_at(1, STAIRS.position.x, z), _at(1, STAIRS.end.x, z), CREAM, 1.5)
 		KeepersKit.dry(self)

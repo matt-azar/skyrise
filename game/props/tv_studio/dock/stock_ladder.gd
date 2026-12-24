@@ -2,8 +2,6 @@ extends AtticRoller
 ## The rolling steps by the tall shelves. The player can climb up for a look at
 ## the top one.
 
-const Understudies := preload("res://game/props/tv_studio/dock/understudies.gd")
-
 
 func _ready() -> void:
 	super()
@@ -11,6 +9,5 @@ func _ready() -> void:
 	climb.field_of_view = 62.0
 	climb.began.connect(func() -> void:
 		_push.enabled = false
-		sound("tv_attic_creak", Vector3.UP, -8.0)
-		get_tree().call_group(Understudies.GROUP, &"looked_at"))
+		sound("tv_attic_creak", Vector3.UP, -8.0))
 	climb.finished.connect(func() -> void: _push.enabled = true)

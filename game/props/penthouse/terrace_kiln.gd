@@ -53,7 +53,7 @@ func is_firing() -> bool:
 func _use(player: Player) -> void:
 	var held := Hands.carried(self)
 	if _left > 0.0:
-		Captions.say(self, "Not yet. It is orange in there.")
+		Captions.say(self, "The kiln is still firing.")
 	elif not _rings.is_empty():
 		_swing(true)
 		Hands.of(player).take(PenthousePot.held(_rings, _glaze))
@@ -73,7 +73,7 @@ func _use(player: Player) -> void:
 		fact("terrace_kiln")
 		sound("penthouse_terrace_kiln", INSIDE, -4.0)
 	else:
-		Captions.say(self, "Cold, and swept clean." if held == null or held.id != &"pot" else "That one has been through already.")
+		Captions.say(self, "The kiln is cold and empty." if held == null or held.id != &"pot" else "That pot has been fired already.")
 	_describe()
 
 

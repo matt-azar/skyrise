@@ -38,7 +38,7 @@ func _ready() -> void:
 	add_child(letter)
 	_handle = handle("Close the lid", Vector3(2.0, 0.08, 0.72), Vector3(0.36, 0, 0), _on_lid, coffin.lid)
 	_handle.rotation.y = PI / 2.0
-	_station = station("", "Hold [Space]. Let go before it falls.", Vector3.ONE * 0.05, Vector3(0, 0.9, 0), Vector3(-0.35, 1.72, 1.25), Vector3(0.05, 0.85, -0.05))
+	_station = station("", "[Space]  Push the lid. Let go to slow it.", Vector3.ONE * 0.05, Vector3(0, 0.9, 0), Vector3(-0.35, 1.72, 1.25), Vector3(0.05, 0.85, -0.05))
 	_station.collision_layer = 0 # Started by the lid.
 	_station.finished.connect(func() -> void: is_closing = false)
 	ghost = HauntedGhost.add_to(self, "josiah", PEW, PI)
@@ -70,19 +70,8 @@ func _on_restored() -> void:
 
 
 func _on_news(what: StringName, about: Dictionary) -> void:
-	if what == &"service" and not is_at_rest():
-		var done: Dictionary = HauntedHouse.of(self).memory.get("service", {})
-		if done.size() == 1:
-			_speak_later("josiah_begin", 1.2)
-		elif about.step == "bell" and not HauntedService.is_ready(self):
-			_speak_later("josiah_bell", 3.0)
-	elif what == &"eulogy" and about.part == 2 and not is_at_rest():
-		sound("haunted_trade_pew_1", PEW + Vector3.UP, -8.0)
-
-
-func _speak_later(line: String, seconds: float) -> void:
-	await get_tree().create_timer(seconds).timeout
-	_voice.speak("haunted_trade/" + line)
+	if what == &"eulogy" and about.part == 2 and not is_at_rest():
+		sound("haunted_trade_pew_1", PEW + Vector3.UP, -16.0)
 
 
 ## Comes when everything but the lid is done and somebody is near to see it.
@@ -96,13 +85,10 @@ func _look_in() -> void:
 
 
 func _arrive() -> void:
-	var house := HauntedHouse.of(self)
-	house.gutter(global_position + Vector3.UP, 9.0, 2.0)
-	_burn_blue(true)
-	sound("haunted_trade_pew_0", PEW + Vector3.UP, -6.0)
+	sound("haunted_trade_pew_0", PEW + Vector3.UP, -14.0)
 	ghost.position = PEW
 	ghost.rotation = Vector3(0, PI, 0)
-	ghost.appear(2.5)
+	ghost.appear(4.0, 0.5)
 	await get_tree().create_timer(2.6).timeout
 	_voice.speak("haunted_trade/josiah_front")
 	await get_tree().create_timer(5.2).timeout
@@ -125,18 +111,12 @@ func _bow() -> void:
 	ghost.watches = not is_at_rest()
 
 
-func _burn_blue(cold: bool) -> void:
-	for flame: Node in get_tree().get_nodes_in_group(HauntedHouse.FLAMES):
-		if (flame as Node3D).global_position.distance_to(global_position) < 4.5:
-			(flame as HauntedFlame).cold = cold
-
-
 func _on_lid(by: Player) -> void:
 	if is_at_rest() or HauntedHouse.of(self) == null:
 		_swing(0.0 if _open > 0.5 else 1.0)
 	elif not HauntedService.is_ready(self):
 		sound("haunted_trade_lid_open", Vector3(0, 0.9, 0), -16.0, 1.3)
-		Captions.say(self, "The lid will not go down yet. The card says it is last.")
+		Captions.say(self, "The lid will not close yet. The card lists it last.")
 	else:
 		is_closing = true
 		_speed = 0.0
@@ -177,8 +157,7 @@ func _close(softly: bool) -> void:
 	await _bow()
 	ghost.fade(4.0)
 	await get_tree().create_timer(3.0).timeout
-	_burn_blue(false)
-	sound("haunted_trade_pew_2", PEW + Vector3.UP, -10.0)
+	sound("haunted_trade_pew_2", PEW + Vector3.UP, -18.0)
 
 
 func _swing(to: float) -> void:

@@ -1,12 +1,10 @@
 class_name HauntedWheelchair
 extends Prop
-## A wheelchair that is somewhere else whenever you look round. Sit in it for a
-## moment and it takes you to the window at the end.
+## A wheelchair. Sit in it for a moment and it rolls to the window at the end of
+## the corridor.
 
 const ENDS := Vector2(-17.6, 17.8) ## How far along the corridor it goes, by x.
 const LANE := -6.62
-const NEAREST := 2.6
-const STEP := 2.4
 const PACE := 0.85
 const WAIT := 2.5
 const BODY_LANE := -5.95 ## Where the sitter's feet are, clear of the furniture.
@@ -26,7 +24,6 @@ func _ready() -> void:
 	_seat.size = Vector3(0.7, 1.1, 0.8)
 	add_child(_seat)
 	_squeak = loop("loop_aquarium_squeak", Vector3(0, 0.3, 0), -16.0, 14.0)
-	HauntedHouse.behind_back(self, 3.0, Vector3(0, 0.6, 0), _creep)
 
 
 func capture() -> Variant:
@@ -44,22 +41,6 @@ func put_away(away: bool) -> void:
 	collision_layer = 0 if away else 1
 	_seat.enabled = not away
 	_seat.collision_layer = 0 if away else Seat.SEAT_LAYER
-
-
-## A little nearer to the player, and facing them.
-func _creep() -> void:
-	var house := HauntedHouse.of(self)
-	if is_away or _seat.sitter != null or house.player_place() != "corridor":
-		return
-	var there := get_parent_node_3d().to_local(house.player().global_position)
-	var gap := there.x - position.x
-	if absf(gap) < NEAREST + 0.4:
-		return
-	position.x = clampf(position.x + signf(gap) * minf(STEP, absf(gap) - NEAREST), ENDS.x, ENDS.y)
-	position.z = LANE
-	rotation.y = PI / 2.0 * signf(gap)
-	if absf(gap) < 9.0:
-		sound("creak", Vector3(0, 0.3, 0), -20.0, 1.4)
 
 
 func _physics_process(delta: float) -> void:

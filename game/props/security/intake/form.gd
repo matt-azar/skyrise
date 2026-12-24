@@ -5,7 +5,7 @@ extends Prop
 const PAPER := Vector2(0.3, 0.4)
 const PIXELS := Vector2i(600, 800)
 const AT := Vector3(-0.35, 1.034, 0.12)
-const STAMPS: Array[Array] = [["NOTED", "24407e"], ["PENDING", "8a5a18"], ["UNDERSTOOD", "1d5a40"], ["AS EXPECTED", "9c2a22"]]
+const STAMPS: Array[Array] = [["NOTED", "24407e"], ["PENDING", "8a5a18"], ["APPROVED", "1d5a40"], ["RECEIVED", "9c2a22"]]
 const RACK := Vector3(0.18, 1.03, 0.05)
 
 ## Which answer each question has, or -1.
@@ -64,10 +64,6 @@ func answer(question: int, step: int) -> void:
 	sound("pen_scratch", AT, -14.0, randf_range(1.0, 1.2))
 	var intake := SecurityIntake.of(self)
 	intake.answers[_questions[question].id] = _questions[question].answers[picked[question]]
-	if _questions[question].has("remarks"):
-		var remark: String = _questions[question].remarks[picked[question]]
-		if not remark.is_empty():
-			Captions.say(self, remark)
 	_check()
 
 
@@ -100,7 +96,7 @@ func _check() -> void:
 		var intake := SecurityIntake.of(self)
 		if &"form" not in intake.done:
 			intake.finish(&"form")
-			Captions.say(self, "The form is satisfied.")
+			Captions.say(self, "The form is complete.")
 
 
 func _tear() -> void:
@@ -112,11 +108,9 @@ func _tear() -> void:
 	var page := Node3D.new()
 	page.rotation.x = -PI / 2.0
 	held.add_child(page)
-	BackRoomArt.add(page, PIXELS, Vector2(0.21, 0.28), Vector3(0, 0, 0.002), func(canvas: Control) -> void: _draw_form(canvas, copy_picked, copy_marks, -1, Color("f0b8b0"), "PINK: YOURS TO KEEP"), 0.12)
+	BackRoomArt.add(page, PIXELS, Vector2(0.21, 0.28), Vector3(0, 0, 0.002), func(canvas: Control) -> void: _draw_form(canvas, copy_picked, copy_marks, -1, Color("f0b8b0"), "PINK: VISITOR'S COPY"), 0.12)
 	held.pose = Transform3D(Basis(Vector3.RIGHT, 1.3), Vector3(0.14, -0.16, -0.36))
 	held.data = {"metal": false}
-	held.verb = "Read"
-	held.on_use = func(reader: Player) -> void: Captions.say(reader, "At the bottom, very small: this copy has been kept.")
 	sound("page", AT, -4.0, 0.8)
 	Hands.of(player).take(held)
 	picked.fill(-1)
@@ -142,7 +136,7 @@ func _on_pressed(event: InputEvent) -> void:
 
 
 func _paint(canvas: Control) -> void:
-	_draw_form(canvas, picked, marks, _line if _station != null and _station.in_use() else -1, Color("efe8d2"), "WHITE: OURS")
+	_draw_form(canvas, picked, marks, _line if _station != null and _station.in_use() else -1, Color("efe8d2"), "WHITE: OFFICE COPY")
 
 
 func _draw_form(canvas: Control, chosen: Array, stamped: Array, line: int, paper: Color, foot: String) -> void:
@@ -160,7 +154,7 @@ func _draw_form(canvas: Control, chosen: Array, stamped: Array, line: int, paper
 		if int(chosen[i]) >= 0:
 			BackRoomArt.write(canvas, _questions[i].answers[chosen[i]], Vector2(70, y + 22), 36, Color("25356b"), "hand", false)
 	canvas.draw_rect(Rect2(36, 548, 528, 200), ink.lerp(paper, 0.6), false, 2.0)
-	BackRoomArt.write(canvas, "OFFICIAL USE. YOU MAY.", Vector2(300, 566), 18, ink.lerp(paper, 0.4), "typed")
+	BackRoomArt.write(canvas, "OFFICIAL USE ONLY", Vector2(300, 566), 18, ink.lerp(paper, 0.4), "typed")
 	BackRoomArt.write(canvas, foot, Vector2(300, 774), 20, ink, "typed")
 	for mark: Array in stamped:
 		var color := Color(String(STAMPS[int(mark[0])][1]), 0.8)

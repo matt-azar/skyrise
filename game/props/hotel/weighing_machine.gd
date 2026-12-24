@@ -1,21 +1,20 @@
 class_name HotelWeighingMachine
 extends Prop
-## Tells the player's weight and prints a fortune. It weighs what they carry
-## too, and now and then somebody else.
+## Tells the player's weight and prints a fortune. It weighs what they carry too.
 
 const FORTUNES: Array[String] = [
-	"A room is being kept for you.",
-	"You will take the stairs and be glad of it.",
-	"Someone admires how quietly you close doors.",
-	"The next bell is not for you. The one after is.",
-	"Good news is on its way up in the elevator.",
-	"You left a light on. It was kind of you.",
-	"Try the soup.",
-	"An old friend has your room number.",
-	"You will find what you were not looking for. Return it.",
-	"Do not lend your key to anyone with your face.",
-	"A long stay is coming to no end.",
-	"Tonight you will sleep like the others.",
+	"You will hear from an old friend this week.",
+	"A short journey will do you good.",
+	"Your work will be noticed. Be patient.",
+	"Take care with money until the end of the month.",
+	"Good news will come by letter.",
+	"You are well liked by your neighbors.",
+	"Do not lend your keys.",
+	"Something you lost will be returned to you.",
+	"Your health is good. Walk more.",
+	"You will be offered a new position.",
+	"This is a good week to begin something new.",
+	"An invitation is coming. You should accept it.",
 ]
 const DOTS := 0.0042 # Radians for each pound, over a face of 0 to 400.
 
@@ -57,9 +56,6 @@ func _weigh(player: Player) -> void:
 	_busy = true
 	var hands := Hands.of(player)
 	var pounds := 154.0 + (roundf(hands.item.mass * 2.2) if hands.item != null else 0.0)
-	var crowd := weighed % 4 == 2
-	if crowd:
-		pounds = 311.0
 	sound("hotel_scale", Vector3(0, 1.2, 0), -5.0)
 	var tween := create_tween()
 	tween.tween_property(_needle, "rotation:z", _angle(pounds + 22.0), 0.45).set_trans(Tween.TRANS_SINE)
@@ -67,7 +63,7 @@ func _weigh(player: Player) -> void:
 	await get_tree().create_timer(1.5, false).timeout
 	var line := FORTUNES[weighed % FORTUNES.size()]
 	weighed += 1
-	hands.take(_card("%d lb" % pounds, "One at a time, please." if crowd else line))
+	hands.take(_card("%d lb" % pounds, line))
 	tween = create_tween()
 	tween.tween_interval(1.5)
 	tween.tween_property(_needle, "rotation:z", _angle(0), 0.7).set_trans(Tween.TRANS_SINE)

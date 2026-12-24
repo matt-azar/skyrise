@@ -69,7 +69,6 @@ func _process(_delta: float) -> void:
 		if carried >= GIVES_IN:
 			given_in = true
 			create_tween().tween_method(_fade, 0.0, 1.0, 3.0)
-			Captions.say(self, "All right, then.")
 		else:
 			carried += 1
 			player.carry(global_basis * Vector3(0, 0, BAY))

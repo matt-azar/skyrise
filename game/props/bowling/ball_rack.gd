@@ -19,7 +19,7 @@ func _ready() -> void:
 		_set_ball(i, _usual(i))
 
 
-## The heavy ones are at the bottom. One place is always empty.
+## The heavy ones are at the bottom.
 static func _usual(i: int) -> int:
 	return [8, 8, 10, 10, 8, 12, 12, 14, 0, 12, 16, 14, 16, 16, 14][i]
 

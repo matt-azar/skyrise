@@ -62,6 +62,6 @@ func _taffy(player: Player) -> void:
 	held.verb = "Eat"
 	held.on_use = func(by: Player) -> void:
 		Sounds.play(by, "pier_story_squeeze", Vector3.ZERO, -16.0, 1.4)
-		Captions.say(by, "Still soft. It tastes of the sea, or what somebody was told about it.")
+		Captions.say(by, "It is still soft and tastes of salt.")
 		Hands.of(by).discard()
 	Hands.of(player).take(held)

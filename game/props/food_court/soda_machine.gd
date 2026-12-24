@@ -108,7 +108,7 @@ func _process(delta: float) -> void:
 	var to := 1.17 + top
 	_stream.position = Vector3(_x(_flavor), (from + to) / 2.0, 0.17)
 	_stream.scale = Vector3(1, from - to, 1)
-	(_stream.mesh as CylinderMesh).material = _liquid(tint, soda.name == "Unlabeled")
+	(_stream.mesh as CylinderMesh).material = _liquid(tint)
 
 
 ## Fits the liquid to its level and returns the height of its surface.
@@ -118,20 +118,20 @@ static func _show_drink(drink: MeshInstance3D, level: float, tint: Color) -> flo
 	mesh.height = 1.0
 	mesh.bottom_radius = 0.027
 	mesh.top_radius = 0.027 + 0.0095 * level
-	mesh.material = _liquid(tint, false)
+	mesh.material = _liquid(tint)
 	drink.scale = Vector3(1, maxf(top - 0.004, 0.001), 1)
 	drink.position.y = (top + 0.004) / 2.0
 	drink.visible = level > 0.01
 	return top
 
 
-static func _liquid(tint: Color, glows: bool) -> StandardMaterial3D:
+static func _liquid(tint: Color) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
 	material.albedo_color = tint
 	material.roughness = 0.08
 	material.emission_enabled = true
 	material.emission = tint
-	material.emission_energy_multiplier = 1.2 if glows else 0.12
+	material.emission_energy_multiplier = 0.12
 	return material
 
 
@@ -172,8 +172,6 @@ func _take() -> void:
 		cup.data.level = maxf(left - 0.17, 0.0)
 		_show_drink(drink, cup.data.level, tint)
 		Sounds.play(player.camera, "slurp", Vector3(0, -0.1, -0.3), -10.0, 0.9 + 0.3 * (1.0 - left))
-		if best == "Unlabeled":
-			Captions.say(cup, "It tastes like the smell of a stairwell. You would drink it again.")
 		if cup.data.level <= 0.0:
 			cup.title = "Empty cup"
 			cup.verb = ""

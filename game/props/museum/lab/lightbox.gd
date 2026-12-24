@@ -5,7 +5,7 @@ const FOLDER := "res://art/textures/museum_films/"
 const FILMS: Array[String] = ["", "jaw", "ammonite", "tooth", "crate"]
 const WORDS: Array[String] = ["", "Allosaurus upper jaw. New teeth were waiting behind the old ones.",
 	"An ammonite. The animal lived only in the last, open chamber.", "A shark tooth and a mastodon molar. One was for slicing, one for grinding.",
-	"Crate 9. Somebody packed a crocodile very carefully."]
+	"Crate 9. It holds a crocodile skull packed in straw."]
 
 var on := true
 var showing: Array[int] = [1, 4]

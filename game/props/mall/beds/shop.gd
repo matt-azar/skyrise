@@ -1,9 +1,8 @@
 extends Prop
-## Perchance: what the beds share. It shuts the eyes of whoever naps, and while
-## they are shut it goes round the shop changing things.
+## Perchance: what the beds share. It shuts the eyes of whoever naps. Meanwhile
+## one other bed is made, or its covers are turned down.
 
 const GROUP := &"mall_beds"
-const SPOKEN: Array[String] = ["Eleven minutes, by the feel of it.", "You dream about a department store.", "You were nearly somewhere.", "Somebody turned a page.", "It could have been a week."]
 
 signal woke
 
@@ -74,7 +73,7 @@ func nap(bed: Node) -> void:
 	naps += 1
 	sound("mall_beds_cloth", Vector3(0, 1, -12), -16.0, 0.8)
 	await get_tree().create_timer(0.8, false).timeout
-	Captions.say(self, SPOKEN[(naps - 1) % SPOKEN.size()], 2.6)
+	Captions.say(self, "You sleep for a few minutes.", 2.6)
 	_change(bed)
 	await get_tree().create_timer(2.8, false).timeout
 	var open := create_tween().set_trans(Tween.TRANS_SINE)
@@ -97,44 +96,13 @@ func _lower(amount: float) -> void:
 ## What is different when they open again.
 func _change(bed: Node) -> void:
 	_paint.set_shader_parameter(&"drift", naps * 1.7)
-	var beds := get_tree().get_nodes_in_group(&"mall_bed")
-	var clocks := get_tree().get_first_node_in_group(&"mall_bed_clocks")
-	var sheep := get_tree().get_first_node_in_group(&"mall_sheep")
-	match (naps - 1) % 5:
-		0: # Every other bed has been slept in.
-			for other: Node in beds:
-				if other != bed:
-					other.call(&"dress", 1)
-		1: # They are made again, the lamps are the other way round and the clocks agree.
-			for other: Node in beds:
-				if other != bed:
-					other.call(&"dress", 0)
-				other.call(&"switch_lamp", not other.get(&"lamp_on"))
-			if clocks != null:
-				clocks.call(&"agree")
-		2: # The sheep have come over.
-			if sheep != null:
-				sheep.call(&"gather", bed)
-		3: # They have gone back, nearly. The next bed is not empty.
-			if sheep != null:
-				sheep.call(&"go_home", true)
-			var next := beds[(beds.find(bed) + 1) % beds.size()]
-			next.call(&"dress", 2)
-		4:
-			for other: Node in beds:
-				if other != bed:
-					other.call(&"dress", 0 if other.get(&"kind") != 5 else 1)
-				other.call(&"switch_lamp", true)
-			if sheep != null:
-				sheep.call(&"go_home", false)
-	if clocks != null:
-		clocks.call(&"wake_someone")
+	var others := get_tree().get_nodes_in_group(&"mall_bed")
+	others.erase(bed)
+	if others.is_empty():
+		return
+	var other := others[(naps - 1) % others.size()]
+	other.call(&"dress", 1 - int(other.get(&"dressed")))
 
 
 func tear(which: int) -> void:
 	torn |= 1 << which
-	if torn == 63:
-		var phone := get_tree().get_first_node_in_group(&"mall_beds_phone")
-		if phone != null:
-			await get_tree().create_timer(3.0, false).timeout
-			phone.call(&"ring", "tags")

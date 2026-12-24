@@ -1,7 +1,6 @@
 class_name YellowChair
 extends YellowProp
-## A steel folding chair. It can be folded, carried and opened anywhere, and it always
-## faces a wall once it has been left alone.
+## A steel folding chair. It can be folded, carried and opened anywhere.
 
 @export var loose := false ## Opened by the player, so it is saved by the rack.
 
@@ -20,7 +19,6 @@ func _ready() -> void:
 	_seat.position = Vector3(0, 0.45, 0)
 	add_child(_seat)
 	handle("Fold the chair", Vector3(0.4, 0.2, 0.08), Vector3(0, 0.76, -0.2), _fold)
-	every(5.0, turn_away)
 
 
 static func open_parts(to: Node3D) -> void:
@@ -102,27 +100,3 @@ func _fold(by: Player) -> void:
 	if loose:
 		queue_free()
 
-
-## Nobody is left to see which way it faces.
-func turn_away() -> bool:
-	if not visible or _seat.sitter != null or player_distance() < 3.5:
-		return false
-	for high: float in [0.05, 0.45, 0.85]:
-		for side: float in [-0.25, 0.25]:
-			if not is_unseen(Vector3(side, high, side)) or not is_unseen(Vector3(side, high, -side)):
-				return false
-	var space := get_world_3d().direct_space_state
-	var from := global_position + Vector3.UP * 1.2
-	var best := INF
-	var turn := rotation.y
-	for i: int in 4:
-		var way := Vector3(sin(i * PI / 2.0), 0, cos(i * PI / 2.0))
-		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + way * 20.0, 1))
-		var far := from.distance_to(hit.position) if not hit.is_empty() else INF
-		if far < best:
-			best = far
-			turn = i * PI / 2.0
-	if absf(angle_difference(rotation.y, turn)) < 0.05:
-		return false
-	rotation.y = turn
-	return true

@@ -39,7 +39,7 @@ func restore(state: Variant) -> void:
 
 func _on_used(player: Player) -> void:
 	if player.camera.global_position.y - global_position.y < -0.75:
-		Captions.say(self, "Too high. The ladder would reach.")
+		Captions.say(self, "It is too high to reach from the floor. There is a ladder.")
 		return
 	if not _is_open:
 		_is_open = true

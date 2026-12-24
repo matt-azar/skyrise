@@ -24,7 +24,6 @@ var _said := -1
 
 func _ready() -> void:
 	remember()
-	add_to_group(HotelBed.GROUP)
 	_dial = part(HotelParts.shared("radio_dial", func() -> Array:
 		return [HotelParts.box(0.16, 0.05, 0.004, 0, 0.16, 0.098, "#ffd9a0 g1.4", 0.0)]), Vector3.ZERO)
 	_needle = pivot(Vector3(0, 0.185, 0.102))
@@ -41,10 +40,6 @@ func _ready() -> void:
 		sound("click", Vector3(0.1, 0.07, 0.1), -10.0, 1.3)
 		_turn_to((_last + 1) % STATIONS.size()))
 	_turn_to(channel)
-
-
-func in_the_night() -> void:
-	_turn_to(3)
 
 
 func capture() -> Variant:

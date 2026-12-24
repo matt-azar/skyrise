@@ -1,5 +1,5 @@
 extends Prop
-## A tennis ball. Throw it with F. Somebody brings it back.
+## A tennis ball. Throw it with F and it rolls back.
 
 const RADIUS := 0.033
 
@@ -34,7 +34,7 @@ func _take(player: Player) -> void:
 			Hands.of(player).discard()
 			put_back()
 		else:
-			Captions.say(self, "The ball is out there somewhere.")
+			Captions.say(self, "The ball is still on the floor somewhere.")
 		return
 	_out = true
 	_shown.visible = false
@@ -49,7 +49,7 @@ func put_back() -> void:
 
 
 func _hold(player: Player) -> void:
-	var held := Held.new(&"ball", "Tennis ball" if fetched < 5 else "Wet tennis ball", Vector3.ONE * RADIUS * 2)
+	var held := Held.new(&"ball", "Tennis ball", Vector3.ONE * RADIUS * 2)
 	_shape(held, Vector3(0, RADIUS, 0))
 	held.pose = Transform3D(Basis.IDENTITY, Vector3(0.17, -0.2, -0.42))
 	held.verb = "Throw"
@@ -72,13 +72,7 @@ func throw(player: Player) -> void:
 		_ball.queue_free()
 		_hold(by))
 	_ball.brought.connect(func() -> void:
-		fetched += 1
-		if fetched == 1:
-			Captions.say(self, "It comes back.")
-		elif fetched == 5:
-			Captions.say(self, "It comes back. It is wet.")
-		elif fetched % 10 == 0:
-			sound("mall_scratch", _ball.position, -12.0))
+		fetched += 1)
 	_ball.lost.connect(func() -> void:
 		_ball.queue_free()
 		put_back()
@@ -94,7 +88,7 @@ func _shape(parent: Node3D, at := Vector3.ZERO) -> void:
 	tube(seam, 0.0014, "#f4f4ea r0.9", parent)
 
 
-## The ball in flight. Once it has stopped, it is brought back to the thrower.
+## The ball in flight. Once it has stopped, it rolls back to the thrower.
 class Thrown extends RigidBody3D:
 	signal bounced(hard: float)
 	signal picked(by: Player)
@@ -149,7 +143,7 @@ class Thrown extends RigidBody3D:
 			linear_velocity *= 0.2
 			_done = true
 			brought.emit()
-		else: # Rolled along, not quite straight, by a nose.
+		else: # Not quite straight.
 			var aside := away.normalized().cross(Vector3.UP) * sin(_out * 5.0) * 0.35
 			var wanted := (away.normalized() + aside) * 1.7
 			linear_velocity = Vector3(lerpf(linear_velocity.x, wanted.x, delta * 5.0), linear_velocity.y, lerpf(linear_velocity.z, wanted.z, delta * 5.0))

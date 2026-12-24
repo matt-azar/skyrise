@@ -57,11 +57,7 @@ func _carve() -> void:
 	var facts := HauntedHouse.spirit(who)
 	var own: Dictionary = written().tombs.get(who, {})
 	_name = _line(own.get("name", facts.get("name", "")), letter, words_at, "serif_bold")
-	var years := _line(own.get("years", facts.get("years", "")), letter * 0.62, words_at - Vector3(0, letter * 1.35, 0), "serif")
-	if who == "visitor":
-		var now := Time.get_date_dict_from_system()
-		var months: Array = written().months
-		years.text = "%s %d" % [months[int(now.month) - 1], now.day]
+	_line(own.get("years", facts.get("years", "")), letter * 0.62, words_at - Vector3(0, letter * 1.35, 0), "serif")
 	_line(own.get("epitaph", ""), letter * 0.55, words_at - Vector3(0, letter * 2.45, 0), "serif")
 	_rest = _line("AT REST", letter * 0.5, words_at - Vector3(0, letter * 4.6, 0), "serif_bold")
 
@@ -100,9 +96,6 @@ func _on_touched(player: Player) -> void:
 		has_lily = true
 		_tend()
 		sound("page", lid, -10.0, 0.7)
-		var house := HauntedHouse.of(self)
-		if house != null:
-			house.gutter(global_position, 5.0, 2.0)
 		Captions.say(self, String(written().thanks))
 		fact("haunted_lily")
 		return
@@ -111,7 +104,6 @@ func _on_touched(player: Player) -> void:
 	if facts.is_empty():
 		Captions.say(self, String(written().tombs[who].touch))
 	elif asleep:
-		Captions.say(self, "Warm. " + String(facts.goodbye))
+		Captions.say(self, "The stone is warm.")
 	else:
-		sound("haunted_under_lid_knock", lid, -12.0, 0.9)
-		Captions.say(self, "Cold, and then a knock from inside. Someone wants something: " + String(facts.wants).trim_suffix(".").to_lower() + ".")
+		Captions.say(self, "The stone is cold. A line is scratched into the lid: " + String(facts.wants))

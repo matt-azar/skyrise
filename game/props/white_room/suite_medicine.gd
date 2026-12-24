@@ -2,7 +2,7 @@ extends WhiteRoomProp
 ## Medicine by the bed: a bottle, a spoon and three small glasses to be taken in
 ## order.
 
-const LINES: Array[String] = ["The first one tastes of mint.", "The second one tastes of the first one.", "The third is water. You feel looked after."]
+const LINES: Array[String] = ["It tastes of mint.", "It tastes of mint.", "It tastes like water."]
 
 var taken := 0
 
@@ -35,7 +35,7 @@ func _glass_at(number: int) -> Vector3:
 
 func _drink(player: Player) -> void:
 	if taken >= 3:
-		Captions.say(self, "All three are empty. Somebody will be pleased.")
+		Captions.say(self, "All three glasses are empty.")
 		return
 	Sounds.play(player.camera, "slurp", Vector3(0, -0.1, -0.3), -18.0, 1.2)
 	Captions.say(self, LINES[taken])

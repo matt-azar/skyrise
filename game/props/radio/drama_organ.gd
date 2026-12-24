@@ -1,15 +1,15 @@
 extends Prop
-## A theater organ for the moments between words. Each stop is a whole mood.
+## A theater organ. Each stop plays a short piece for the plays.
 
 const MOODS: Array[Array] = [
-	["Shock", "radio_sting_shock", "It was you all along."],
-	["Suspense", "radio_sting_suspense", "Something is on the stairs."],
-	["Tender", "radio_sting_tender", "He came home. He brought the dog."],
-	["Comic", "radio_sting_comic", "The duchess sits on the pie."],
-	["Night Elevator", "radio_organ_elevator", ""],
-	["Inspector Halloway", "radio_organ_halloway", ""],
-	["Sallow Point", "radio_organ_sea", ""],
-	["Good night", "radio_organ_end", "And that is where we leave them."],
+	["Shock", "radio_sting_shock"],
+	["Suspense", "radio_sting_suspense"],
+	["Tender", "radio_sting_tender"],
+	["Comic", "radio_sting_comic"],
+	["Night Elevator", "radio_organ_elevator"],
+	["Inspector Halloway", "radio_organ_halloway"],
+	["Sallow Point", "radio_organ_sea"],
+	["Good night", "radio_organ_end"],
 ]
 const WHITE_KEYS := 28
 
@@ -41,7 +41,7 @@ func _ready() -> void:
 		stop.rotation.x = -0.35
 		_stops.append(stop)
 	_pipe = loop("radio_sting_shock", Vector3(0, 1.2, 0), 0.0, 26.0)
-	_station = station("Play the organ", "[1]-[8]  Play a mood", Vector3(1.1, 0.5, 0.5), Vector3(0, 0.98, 0.12), Vector3(0, 1.36, 0.72), Vector3(0, 0.96, 0.08))
+	_station = station("Play the organ", "[1]-[8]  Play a piece", Vector3(1.1, 0.5, 0.5), Vector3(0, 0.98, 0.12), Vector3(0, 1.36, 0.72), Vector3(0, 0.96, 0.08))
 	_station.pressed.connect(func(event: InputEvent) -> void: play(Captions.picked(event)))
 
 
@@ -51,8 +51,6 @@ func play(which: int) -> void:
 	_pipe.stream = Sounds.stream(MOODS[which][1])
 	_pipe.play()
 	Facts.announce(&"device_used", "radio_drama_organ")
-	if not String(MOODS[which][2]).is_empty():
-		Captions.say(self, MOODS[which][2])
 	if _press != null:
 		_press.kill()
 	for i: int in _stops.size():

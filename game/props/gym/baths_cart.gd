@@ -1,5 +1,5 @@
 extends "res://game/props/lobby/mop_bucket.gd"
-## Mr. Abel's bucket and mop. What it wipes, stays wiped until nobody is looking.
+## Mr. Abel's bucket and mop. It wipes up the puddle and the footprints.
 
 
 func _stroke(by: Player, held: Held) -> void:

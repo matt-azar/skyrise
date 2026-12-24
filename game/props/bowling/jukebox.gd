@@ -2,7 +2,7 @@ class_name Jukebox
 extends Prop
 ## The Starliner in the lounge. It fetches a record from its carousel, lays it on
 ## the turntable and plays it. Records can be lined up from here or from the wall
-## boxes in the booths. Left alone with somebody long enough, it chooses.
+## boxes in the booths. After a while with nothing playing, it chooses a record.
 
 signal changed
 
@@ -221,7 +221,7 @@ func _process(delta: float) -> void:
 		_disc.rotation.z = -_turn
 
 
-## Twice a second: sleep when nobody is near, and count the time alone together.
+## Twice a second: sleep when nobody is near, and count how long the player has been near.
 func _look_around(since: float) -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Node3D
 	var near := player != null and player.global_position.distance_to(global_position) < NEAR
@@ -232,7 +232,7 @@ func _look_around(since: float) -> void:
 	_waited += since
 	if _waited > _patience:
 		_patience = randf_range(patience_seconds.x, patience_seconds.y)
-		select(JukeboxCards.records().size() - 1 if randf() < 0.3 else randi() % JukeboxCards.records().size())
+		select(randi() % JukeboxCards.records().size())
 
 
 static func _angle_of(record: int) -> float:

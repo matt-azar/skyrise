@@ -3,9 +3,9 @@ extends "res://game/props/mall/video/shop.gd"
 ## the eyes slides near things past far ones.
 
 const SLIDES: Array[Array] = [
-	["island", "noon", "", "1. The beach, before the towels."], ["canal", "dusk", "", "2. A street. Watch your step."], ["desert", "sand", "cactus", "3. A resident."],
-	["castle", "dusk", "", "4. The hotel. Room with a draft."], ["ice", "ice", "", "5. The lights came out for this."], ["moon", "night", "rocket", "6. Extra leg room."],
-	["corridor", "sepia", "chair", "7. No caption was printed for this one."],
+	["island", "noon", "", "1. Port Sombra. The beach."], ["canal", "dusk", "", "2. Lower Vellichor. Canal Street."], ["desert", "sand", "cactus", "3. The flats of Oden."],
+	["castle", "dusk", "", "4. Castle Draught."], ["ice", "ice", "", "5. New Antarctica at night."], ["moon", "night", "rocket", "6. The Sea of Tranquility."],
+	["corridor", "sepia", "chair", "7. Hotel corridor."],
 ]
 
 var slide := 0
@@ -105,9 +105,8 @@ func _paint(on: Node2D) -> void:
 	var inner := Rect2(130, 90, 540, 400)
 	var last := slide == SLIDES.size() - 1
 	Art.scene(on, one[0], Rect2(inner.position - Vector2(30, 24) - _look * 5.0, inner.size + Vector2(60, 48)), p, 0.6 if last else _time, _look * 1.4)
-	if last: # The chair is a little nearer each time it is looked at.
-		var near := minf(60.0 + _time * 1.2, 120.0)
-		Art.star(on, "chair", inner.get_center() + Vector2(0, 60 + near * 0.3) + _look * 9.0, near, Art.look("sepia"))
+	if last:
+		Art.star(on, "chair", inner.get_center() + Vector2(0, 78) + _look * 9.0, 60.0, Art.look("sepia"))
 	elif not String(one[2]).is_empty():
 		Art.star(on, one[2], inner.get_center() + Vector2(90, 90) + _look * 16.0, 74, p, _time * 0.4)
 	# The card's window stands nearest of all.

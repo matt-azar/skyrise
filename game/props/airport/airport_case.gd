@@ -43,11 +43,9 @@ func which() -> String:
 func tag() -> String:
 	if which() != YOURS:
 		return "The tag says: " + String(about.tag)
-	var from := "the elevator"
-	for stop: Dictionary in Building.stops():
-		if int(stop.level) not in [40, 41] and Facts.has("floor_entered:%d" % int(stop.level)):
-			from = String(stop.name)
-	return "The tag says: You. From %s. To here." % from
+	var airport := Airport.of(self)
+	var flight := String(airport.booking().get("flight", "")) if airport != null else ""
+	return "The tag has no name on it." if flight.is_empty() else "The tag has no name on it, only a flight number, %s." % flight
 
 
 func _enter_tree() -> void:

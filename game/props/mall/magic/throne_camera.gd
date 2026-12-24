@@ -53,7 +53,7 @@ func _shoot() -> void:
 		return
 	_busy = true
 	_start.enabled = false
-	Captions.say(self, "Eight seconds. The throne is free.")
+	Captions.say(self, "Eight seconds. Sit on the throne.")
 	for number: int in range(8, 0, -1):
 		_say_count(str(number))
 		sound("mall_magic_beep", LENS, -10.0, 1.4 if number < 4 else 1.0)
@@ -94,13 +94,8 @@ func _shoot() -> void:
 	_start.enabled = true
 	if player == null or Kit.distance(self) > 9.0:
 		return
-	var said := "A very good picture of a chair."
-	if not props.is_empty():
-		said = "The chair, and floating in front of it: " + Hands.of(player).item.title.to_lower() + "."
-	elif seated:
-		said = "You held still. It didn't help."
 	Hands.of(player).take(_photo())
-	Captions.say(self, said, 5.0)
+	Captions.say(self, "Your photo is ready.")
 	fact("grotto_photo")
 
 

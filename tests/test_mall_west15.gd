@@ -65,11 +65,7 @@ func test_mall_west15_mannequins_move_unseen() -> void:
 	var after := stage.map(func(figure: RefCounted) -> Array: return [figure.get(&"pose"), figure.get(&"spot")])
 	for i: int in stage.size():
 		check(after[i] != before[i], "%s did not move" % stage[i].get(&"id"))
-	# The bell brings one to the till.
-	game.player.place(_at(-15.4, 0.02, 9.6), PI)
-	folk.call(&"call_to_till")
 	var ada: RefCounted = stage.filter(func(figure: RefCounted) -> bool: return figure.get(&"id") == "ada")[0]
-	await wait_until(func() -> bool: return (ada.get(&"spot") as Vector4).x < -18.9 and absf((ada.get(&"spot") as Vector4).z - 4.7) < 0.1, 8.0, "someone at the till")
 	# A hat can be given and taken back.
 	_hands().take(Stock.hat("fedora"))
 	_hands().item.on_use.call(game.player)
@@ -77,6 +73,7 @@ func test_mall_west15_mannequins_move_unseen() -> void:
 	var handle := ada.get(&"handle") as Interactable
 	handle.use(game.player)
 	equal(ada.get(&"hat_id"), "fedora", "the mannequin's hat")
+	check(folk.call(&"wears_hat", "fedora"), "nobody wears the fedora")
 	equal(_hands().item, null, "in hand after giving the hat")
 	handle.use(game.player)
 	_carries(&"hat:fedora")
@@ -86,7 +83,6 @@ func test_mall_west15_mannequins_move_unseen() -> void:
 func test_mall_west15_hats_and_fitting_room() -> void:
 	await _arrive()
 	var hats := _prop("MarloweHats")
-	var folk := _prop("MarloweFolk")
 	var station := await _enter(hats, Vector3(-13.0, 0, -3.6))
 	await press(&"right")
 	await press(&"right")
@@ -97,17 +93,12 @@ func test_mall_west15_hats_and_fitting_room() -> void:
 	_hands().discard()
 	await _enter(hats, Vector3(-13.0, 0, -3.6))
 	station.leave()
-	check(folk.call(&"wants_hat", "boater") or folk.call(&"wants_hat", "top"), "nobody wanted the hat that was left")
+	equal(_hands().item, null, "in hand after leaving the mirror")
 	var rooms := _prop("MarloweFitting")
-	check(rooms.get(&"occupied"), "the third fitting room is free")
 	var curtain := (rooms.get(&"_handles") as Array)[2] as Interactable
+	check(not (rooms.get(&"open") as Array)[2], "the curtain is open")
 	curtain.use(game.player)
-	check(not (rooms.get(&"open") as Array)[2], "the curtain opened without asking")
-	curtain.use(game.player)
-	await wait_until(func() -> bool: return (rooms.get(&"open") as Array)[2], 3.0, "the curtain")
-	await get_tree().create_timer(0.7).timeout
-	check(not (rooms.get(&"_shoes") as Node3D).visible, "the shoes are still there")
-	check(folk.get(&"red_shoes"), "nobody wears the red shoes")
+	check((rooms.get(&"open") as Array)[2], "the curtain stayed shut")
 	var saved: Variant = rooms.call(&"capture")
 	rooms.call(&"restore", JSON.parse_string(JSON.stringify(saved)))
 	check((rooms.get(&"open") as Array)[2], "the curtain was forgotten")
@@ -131,18 +122,18 @@ func test_mall_west15_shoes() -> void:
 	game.player.station.leave()
 	tap.use(game.player)
 	equal(Stock.worn, "", "shoes after changing back")
-	# All three feet.
+	# Both feet.
 	var device := _prop("ShoeBrannock")
 	var station := await _enter(device, Vector3(-17.6, 0, -10.9))
-	for foot: int in 3:
+	for foot: int in 2:
 		Input.action_press(&"back")
 		Input.action_press(&"left")
 		await wait_until(func() -> bool: return device.call(&"is_measured"), 6.0, "the bars to touch")
 		Input.action_release(&"back")
 		Input.action_release(&"left")
 		await _hold(0.1)
-		equal(device.get(&"foot"), (foot + 1) % 3, "the next foot")
-	check(Captions.showing(self).begins_with("Other: 9 1/2 D"), "the odd reading: " + Captions.showing(self))
+		equal(device.get(&"foot"), (foot + 1) % 2, "the next foot")
+	check(Captions.showing(self).begins_with("Right: 9 1/2 C"), "the reading: " + Captions.showing(self))
 	station.leave()
 
 

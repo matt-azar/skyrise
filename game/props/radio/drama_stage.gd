@@ -1,14 +1,14 @@
 class_name DramaStage
 extends Prop
 ## The music stand at the middle of the drama studio. The player performs the
-## sound effects of a play, live, for actors who are only voices.
+## sound effects of a play, live, for actors who are on tape.
 
 enum Mode {MENU, PLAYING, HOLDING, APPLAUSE, REVIEW}
 
 const GROUP := &"radio_drama_stage"
 const EYE := Vector3(0, 1.68, 0.64)
 const FOCUS := Vector3(0, 1.40, -0.2)
-const HOLD_SECONDS := 7.0
+const HOLD_SECONDS := 4.0
 const STAND_BY := 2.6
 const FACTS := "radio_drama."
 
@@ -31,8 +31,6 @@ var _music: AudioStreamPlayer3D
 var _clock := 0.0
 var _view: Transform3D
 var _turn := 0.0
-var _extra_told := false
-var _extra_asked := false
 ## The desk's switches before the play took the air: [before, during] each.
 var _desk: Dictionary = {}
 
@@ -92,14 +90,13 @@ func episode() -> Dictionary:
 
 
 func capture() -> Variant:
-	return {"chosen": chosen, "on_air": on_air, "best": best, "extra": _extra_told, "desk": _desk}
+	return {"chosen": chosen, "on_air": on_air, "best": best, "desk": _desk}
 
 
 func restore(state: Variant) -> void:
 	chosen = clampi(int(state.get("chosen", 0)), 0, (_data.episodes as Array).size() - 1)
 	on_air = bool(state.get("on_air", false))
 	best = state.get("best", {})
-	_extra_told = bool(state.get("extra", false))
 	_desk = state.get("desk", {}) # The game closed in the middle of a play.
 	FloorManager.when_complete(_give_back_desk)
 	FloorManager.when_complete(_choose.bind(chosen))
@@ -119,7 +116,6 @@ func perform() -> void:
 	mode = Mode.PLAYING
 	result = {}
 	_clock = 0.0
-	_extra_asked = false
 	Captions.hush(self)
 	_take_desk()
 	_page.show_script(episode())
@@ -185,7 +181,7 @@ func _on_pressed(event: InputEvent) -> void:
 				set_on_air(not on_air)
 			elif event.is_action_pressed(&"fire") and _station.is_held():
 				perform()
-			elif which >= 0: # Trying them out first is only sensible.
+			elif which >= 0: # The effects can be tried before the play.
 				hit(which)
 		Mode.PLAYING:
 			if which >= 0:
@@ -193,7 +189,7 @@ func _on_pressed(event: InputEvent) -> void:
 		Mode.HOLDING:
 			if which >= 0:
 				hit(which)
-			if (which >= 0 or event.is_action_pressed(&"fire")) and not _extra_asked:
+			if which >= 0 or event.is_action_pressed(&"fire"):
 				_finish_hold()
 		Mode.REVIEW:
 			if event.is_action_pressed(&"fire") and _station.is_held():
@@ -231,7 +227,7 @@ func _process(delta: float) -> void:
 			_run(delta)
 		Mode.HOLDING:
 			if _clock > HOLD_SECONDS:
-				_after_hold()
+				_finish_hold()
 		Mode.APPLAUSE:
 			_turn = move_toward(_turn, 1.0 if _clock < 8.4 else 0.0, delta * pace * 0.55)
 			var eased := smoothstep(0.0, 1.0, _turn)
@@ -302,26 +298,11 @@ func _on_curtain() -> void:
 	mode = Mode.HOLDING
 	_clock = 0.0
 	_page.show_hold()
-	_station.say_hint("[Space]  That's the show")
+	_station.say_hint("[Space]  Finish")
 	result = _judge()
 	Facts.put(FACTS + "played." + String(episode().id), int(Facts.value(FACTS + "played." + String(episode().id), 0)) + 1, ["radio_drama"])
 	if not _desk.is_empty():
 		Facts.put(FACTS + "aired", String(episode().id), ["radio_drama"])
-
-
-## Nobody moved. In one of the plays, somebody else noticed.
-func _after_hold() -> void:
-	if episode().has("extra") and not _extra_told and not _extra_asked:
-		_extra_asked = true
-		_extra_told = true
-		_clock = HOLD_SECONDS - _seconds(episode().extra) - 2.2
-		var mic := DramaMic.at_number(self, 3)
-		_speaking = mic
-		_say_from(mic, episode().extra)
-		Captions.say(self, Voice.text_of(episode().extra), _seconds(episode().extra) + 1.6)
-		Facts.put(FACTS + "third_passenger", true, ["ivy"])
-		return
-	_finish_hold()
 
 
 func _finish_hold() -> void:
@@ -347,7 +328,7 @@ func _show_review() -> void:
 	_station.view.transform = _view
 	sound("page", Vector3(0, 1.2, 0), -6.0)
 	_page.show_review(_data, episode(), result)
-	_station.say_hint("[Space]  Another")
+	_station.say_hint("[Space]  Choose another play")
 	get_tree().call_group(&"radio_drama_notices", &"show_best", best)
 
 

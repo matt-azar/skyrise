@@ -171,15 +171,6 @@ def tv_attic_smash():
     return mix(0.9, (0, decay(band(noise(0.2), 1200, 9000), 0.08), 1), *parts)
 
 
-def tv_attic_phone_ring():
-    seconds = 1.9
-    t = times(seconds)
-    strike = 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 21 * t))
-    tone = sum(sine(f, seconds, i) * a for i, (f, a) in enumerate(((1180, 1), (1492, 0.8), (2430, 0.4), (3560, 0.25), (590, 0.2))))
-    x = tone * np.convolve(strike, np.exp(-np.arange(1800) / 500), "same") / 500 * np.minimum(1, np.exp(-(t - 1.45) * 9))
-    return shape(x, 0.004, 0.1)
-
-
 def tv_attic_phone_up():
     return mix(0.3, (0, ring(420, WOOD, 0.1), 0.8), (0, decay(band(noise(0.08), 500, 3500), 0.03), 0.8), (0.09, ring(1700, METAL, 0.2), 0.12))
 

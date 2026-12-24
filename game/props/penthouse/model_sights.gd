@@ -9,31 +9,31 @@ extends Node3D
 ## `power` is the widest view, in degrees, in which the thing counts as seen.
 const LIST: Array[Dictionary] = [
 	{"id": "table", "at": Vector3(640.75, 66.0, -328.3), "yaw": -90.0, "power": 3.2, "lift": 1.6,
-		"hint": "Far side of the park, a bay window. Laid for two.", "said": "A table for two. One chair is pulled out."},
+		"hint": "Far side of the park, a bay window with a table in it.", "said": "A table for two in a bay window."},
 	{"id": "chess", "at": Vector3(117.2, 134.4, -92.3), "yaw": -38.0, "power": 4.5, "lift": 0.8,
-		"hint": "Close by and far down. A game on a roof.", "said": "Chess on a roof. A piece has moved since last night."},
+		"hint": "A game on a roof, close by and far down.", "said": "Chess on a roof. The game is not finished."},
 	{"id": "morse", "at": Vector3(-377.4, 219.2, -667.9), "yaw": 30.0, "power": 4.0, "lift": 19.0,
-		"hint": "A red light that is not a warning. Read it.", "said": "Two short. Three short, one long. Long, short, two long. It spells IVY."},
+		"hint": "A red light on a roof. It blinks in Morse code.", "said": "The red light spells N Y in Morse code."},
 	{"id": "rowboat", "at": Vector3(60, 0.1, -1240), "yaw": 0.0, "power": 3.0, "lift": 0.8,
-		"hint": "The big lake. Somebody left a lantern on.", "said": "A rowboat adrift. The lantern is lit. The oars are in."},
+		"hint": "A lantern on the big lake.", "said": "A rowboat with a lit lantern in it."},
 	{"id": "laundry", "at": Vector3(-256.3, 50.7, -596.1), "yaw": 23.0, "power": 3.0, "lift": 1.6,
-		"hint": "West side, low roof. Washing that never dries.", "said": "Eight shirts, all the same size. Still wet."},
+		"hint": "West side, a low roof with washing on a line.", "said": "Eight shirts on a line."},
 	{"id": "hotel", "at": Vector3(-400.7, 132.6, -496.0), "yaw": 35.0, "power": 6.0, "lift": 6.0,
-		"hint": "West. A hotel with one letter out.", "said": "Hotel Chere. The C is out. Hotel here."},
+		"hint": "West. A hotel sign with one letter out.", "said": "The Hotel Chere. The C is not lit."},
 	{"id": "telescope", "at": Vector3(-64.8, 290.2, -98.0), "yaw": 38.0, "power": 5.0, "lift": 1.5,
-		"hint": "The next roof over. I did not put it there.", "said": "Another telescope. It is pointed at you."},
+		"hint": "Something brass on the next roof over.", "said": "Another telescope, with a chair beside it."},
 	{"id": "window", "at": Vector3(94.38, 297.0, -46.4), "yaw": -90.0, "power": 6.0, "lift": 0.0,
-		"hint": "Hard right, the neighbor. It knows when you look.", "said": "The light went out."},
+		"hint": "Hard right, a lit window in the next building.", "said": "A chair by a window, and a table lamp."},
 	{"id": "ferry", "at": Vector3(-1500, 0.2, -2100), "yaw": -20.0, "power": 3.2, "lift": 5.0,
-		"hint": "The river, northwest. It never docks.", "said": "The ferry. Every light on, nobody at the rail."},
+		"hint": "A boat on the river, northwest.", "said": "The ferry, with all its lights on."},
 	{"id": "carousel", "at": Vector3(224, 0.0, -462), "yaw": 0.0, "power": 5.0, "lift": 3.0,
-		"hint": "In the park, among the trees. Still turning.", "said": "The carousel is running. All the horses are free."},
+		"hint": "In the park, among the trees. It turns.", "said": "The carousel. It is running."},
 	{"id": "television", "at": Vector3(576.6, 23.5, -511.4), "yaw": -49.0, "power": 2.6, "lift": 0.8,
-		"hint": "East side. A good chair and a bad program.", "said": "An armchair and a television. Nothing is on. It is on."},
+		"hint": "East side, a low window with a blue light.", "said": "An armchair in front of a television."},
 	{"id": "clock", "at": Vector3(648.1, 88.9, -505.7), "yaw": -52.0, "power": 4.0, "lift": 6.4,
-		"hint": "East side, a clock with a lit face. Check yours.", "said": "9:40. That one too."},
+		"hint": "East side, a clock with a lit face.", "said": "A clock tower. It says 9:40."},
 ]
-const MORSE := ".. ...- -.--" # IVY
+const MORSE := "-. -.--" # NY
 const DOT_SECONDS := 0.28
 
 var _time := 0.0
@@ -45,10 +45,6 @@ var _ferry: Node3D
 var _wheel: Node3D
 var _horses: Array[Node3D] = []
 var _static: MeshInstance3D
-var _lit: Node3D
-var _letter: MeshInstance3D
-var _dark_for := 0.0
-var _stare := 0.0
 
 
 static func find(id: String) -> Dictionary:
@@ -93,24 +89,6 @@ func place_of(id: String) -> Vector3:
 	return (_boat if id == "rowboat" else _nodes[id]).global_position + Vector3.UP * float(find(id).lift)
 
 
-## What the telescope looks at: `off` is how far a sight is from the middle, in
-## degrees, and `field` the width of the view. True once the window has gone dark.
-func watch_window(off: float, field: float, delta: float) -> bool:
-	if _dark_for > 0.0:
-		if off > field: # Only once nobody is looking.
-			_dark_for -= delta
-			if _dark_for <= 0.0:
-				_lit.show()
-		return true
-	_stare = _stare + delta if off < field * 0.3 and field <= 6.0 else 0.0
-	if _stare > 1.3:
-		_stare = 0.0
-		_dark_for = 14.0
-		_lit.hide()
-		return true
-	return false
-
-
 func _process(delta: float) -> void:
 	_time += delta
 	var beat := fposmod(_time / DOT_SECONDS, _morse.back())
@@ -127,7 +105,6 @@ func _process(delta: float) -> void:
 		_horses[i].position.y = 1.5 + sin(_time * 1.5 + i * 1.9) * 0.35
 	var snow := 0.55 + 0.3 * sin(_time * 23.0) * sin(_time * 7.7) + 0.15 * sin(_time * 61.0)
 	(_static.mesh.surface_get_material(0) as StandardMaterial3D).emission_energy_multiplier = snow * 2.6
-	_letter.visible = fposmod(_time, 9.0) < 0.05 or absf(fposmod(_time, 9.0) - 0.2) < 0.03
 
 
 func _add(parent: Node3D, mesh: Mesh, at: Vector3, turn := Vector3.ZERO) -> MeshInstance3D:
@@ -345,10 +322,6 @@ func _make_hotel(root: Node3D) -> void:
 			var dead := word == "CHERE" and i == 0
 			letter.material = Blocks.material("#3a2a28 r0.4" if dead else "#ff6a3c g3.2")
 			_add(root, letter, Vector3(x + advance / 2.0, row[1] + 2.2, 0.35))
-			if dead: # Now and then it tries.
-				var again := letter.duplicate() as TextMesh
-				again.material = Blocks.material("#ff6a3c g1.4")
-				_letter = _add(root, again, Vector3(x + advance / 2.0, row[1] + 2.2, 0.37))
 			x += advance
 	var steel := "#2a2826 r0.7"
 	for i: int in 7:
@@ -369,9 +342,8 @@ func _make_telescope(root: Node3D) -> void:
 	var tube := Node3D.new()
 	tube.position = Vector3(0, 1.6, 0)
 	root.add_child(tube)
-	# Its far end points exactly at whoever is looking.
-	var target := Vector3(0, 326.0, -15.6) - (root.position + Vector3.UP * 1.6)
-	tube.global_transform = Transform3D(Basis.looking_at(target), root.position + Vector3.UP * 1.6)
+	# It points north, over the park.
+	tube.global_transform = Transform3D(Basis.looking_at(Vector3(0.3, -0.15, -1.0)), root.position + Vector3.UP * 1.6)
 	for part: Array in [[0.085, 1.3, -0.1], [0.1, 0.12, -0.72], [0.045, 0.4, 0.7], [0.06, 0.05, 0.9], [0.092, 0.05, -0.2], [0.092, 0.05, 0.3]]:
 		_rod(tube, part[0], part[1], Vector3(0, 0, part[2]), brass).rotation.x = PI / 2.0
 	_rod(tube, 0.08, 0.02, Vector3(0, 0, -0.78), "#2a3a48 r0.05").rotation.x = PI / 2.0
@@ -387,17 +359,17 @@ func _make_telescope(root: Node3D) -> void:
 
 func _make_window(root: Node3D) -> void:
 	_box(root, Vector3(2.5, 2.9, 0.06), Vector3(0, 0, 0.0), "#0c1014 r0.1")
-	_lit = Node3D.new()
-	root.add_child(_lit)
-	_box(_lit, Vector3(2.4, 2.8, 0.02), Vector3(0, 0, 0.05), "#f0b468 g1.5")
+	var lit := Node3D.new()
+	root.add_child(lit)
+	_box(lit, Vector3(2.4, 2.8, 0.02), Vector3(0, 0, 0.05), "#f0b468 g1.5")
 	for side: float in [-1.0, 1.0]:
-		_box(_lit, Vector3(0.45, 2.8, 0.03), Vector3(side * 0.98, 0, 0.07), "#c0703a g0.7")
-	# A table lamp, and somebody's chair, turned to the glass.
-	_box(_lit, Vector3(0.36, 0.3, 0.02), Vector3(0.42, -0.3, 0.08), "#fff0c8 g4")
-	_box(_lit, Vector3(0.04, 0.6, 0.02), Vector3(0.42, -0.75, 0.08), "#2a1a10 r0.8")
-	_box(_lit, Vector3(0.9, 0.05, 0.02), Vector3(0.42, -1.05, 0.08), "#2a1a10 r0.8")
-	_add(_lit, Shapes.prism(PackedVector2Array([Vector2(-0.4, -1.4), Vector2(0.35, -1.4), Vector2(0.35, -0.75), Vector2(0.22, -0.72), Vector2(0.2, 0.02), Vector2(0.08, 0.15), Vector2(-0.16, 0.15), Vector2(-0.28, 0.02), Vector2(-0.3, -0.72), Vector2(-0.4, -0.75)]), 0.02, Blocks.material("#1c1210 r0.9")), Vector3(-0.32, 0, 0.09))
-	_glow(_lit, 7.0, Vector3(0, 0, 0.3), Color(1.0, 0.66, 0.34), 0.4)
+		_box(lit, Vector3(0.45, 2.8, 0.03), Vector3(side * 0.98, 0, 0.07), "#c0703a g0.7")
+	# A table lamp and a chair.
+	_box(lit, Vector3(0.36, 0.3, 0.02), Vector3(0.42, -0.3, 0.08), "#fff0c8 g4")
+	_box(lit, Vector3(0.04, 0.6, 0.02), Vector3(0.42, -0.75, 0.08), "#2a1a10 r0.8")
+	_box(lit, Vector3(0.9, 0.05, 0.02), Vector3(0.42, -1.05, 0.08), "#2a1a10 r0.8")
+	_add(lit, Shapes.prism(PackedVector2Array([Vector2(-0.4, -1.4), Vector2(0.35, -1.4), Vector2(0.35, -0.75), Vector2(0.22, -0.72), Vector2(0.2, 0.02), Vector2(0.08, 0.15), Vector2(-0.16, 0.15), Vector2(-0.28, 0.02), Vector2(-0.3, -0.72), Vector2(-0.4, -0.75)]), 0.02, Blocks.material("#1c1210 r0.9")), Vector3(-0.32, 0, 0.09))
+	_glow(lit, 7.0, Vector3(0, 0, 0.3), Color(1.0, 0.66, 0.34), 0.4)
 	for part: Array in [[Vector3(2.7, 0.12, 0.16), Vector3(0, 1.45, 0.08)], [Vector3(2.7, 0.14, 0.24), Vector3(0, -1.47, 0.1)], [Vector3(0.12, 2.9, 0.16), Vector3(-1.29, 0, 0.08)], [Vector3(0.12, 2.9, 0.16), Vector3(1.29, 0, 0.08)], [Vector3(0.06, 2.9, 0.12), Vector3(0, 0, 0.08)]]:
 		_box(root, part[0], part[1], "#8a8478 r0.6")
 

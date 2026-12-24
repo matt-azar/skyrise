@@ -1,5 +1,5 @@
 extends Prop
-## The warden's decanter. It holds cold tea, which is nobody's business.
+## The warden's decanter. It holds cold tea.
 
 const AT := Vector3(0.06, 0.924, 0.0)
 const FULL := 6
@@ -31,7 +31,7 @@ func _use() -> void:
 	if _is_poured:
 		_is_poured = false
 		sound("penthouse_sip", AT, -8.0)
-		Captions.say(self, ["Cold tea. Very good cold tea.", "Tea. The good glass makes it an occasion.", "It tastes of the end of a shift."].pick_random())
+		Captions.say(self, "It is cold tea with lemon.")
 	elif left > 0:
 		left -= 1
 		_is_poured = true
@@ -45,7 +45,7 @@ func _use() -> void:
 	else:
 		left = FULL
 		sound("office80_glug", AT, -10.0)
-		Captions.say(self, "There is a full pot behind it, still warm.")
+		Captions.say(self, "You fill the decanter from the teapot.")
 	_show()
 
 

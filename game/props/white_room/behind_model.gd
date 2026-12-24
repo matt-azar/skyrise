@@ -1,5 +1,5 @@
 extends Prop
-## The makers' model of the suite, their own gallery included. A small figure
+## The staff's model of the suite, their own gallery included. A small figure
 ## stands in it wherever the player does.
 
 const SCALE := 1.0 / 15.0
@@ -53,8 +53,7 @@ func _ready() -> void:
 	var made := station("Look at the model", "[Esc]  Step back", Vector3(1.2, 0.2, 1.32), Vector3(0, GROUND + 0.1, 0),
 			Vector3(-0.72, GROUND + 0.85, 0.62), Vector3(0.05, GROUND + 0.02, -0.02))
 	made.began.connect(func() -> void:
-		fact("white_room_model")
-		Captions.say(self, "There is a small figure in it, looking at a small table.", 5.0))
+		fact("white_room_model"))
 	_room = WhiteRoom.of(self)
 
 
@@ -66,7 +65,7 @@ func _plate(on: Node3D, x0: float, z0: float, x1: float, z1: float, paint: Strin
 	box(Vector3((x1 - x0) * SCALE, 0.01, (z1 - z0) * SCALE), (_spot(x0, z0) + _spot(x1, z1)) / 2.0, paint, on)
 
 
-## The figure is moved a little at a time, as if by somebody careful.
+## The figure is moved a little at a time.
 func _process(delta: float) -> void:
 	_next -= delta
 	if _next > 0.0 or _room == null:
@@ -85,11 +84,9 @@ func _process(delta: float) -> void:
 		var at := (_room.get_parent() as Node3D).to_local(player.global_position)
 		to = _spot(at.x, at.z)
 		facing = player.yaw
-	else: # Taken out, and laid on the edge of the table until it is needed.
+	else: # Taken out, and laid on the edge of the table until the player is back.
 		to = Vector3(0.655, GROUND - 0.003, 0.3)
 	_figure.rotation = Vector3(0, facing, 0) if place in INDOORS else Vector3(PI / 2.0, 0, 0)
 	if to.distance_to(_was) > 0.004:
-		if _was != Vector3.INF and player.global_position.distance_to(global_position) < 2.5:
-			sound("click", to, -34.0, 1.8)
 		_was = to
 		create_tween().tween_property(_figure, "position", to, 0.16)

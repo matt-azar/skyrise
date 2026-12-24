@@ -35,21 +35,6 @@ def haunted_sleep_sigh():
     return room(air + voice, 1.4, 0.4)
 
 
-def loop_haunted_sleep_breath():
-    """Asleep: in, a wait, out."""
-    t = times(5.0)
-    into = np.clip(np.sin(np.pi * np.clip(t / 1.7, 0, 1)), 0, 1) ** 1.4
-    out = np.clip(np.sin(np.pi * np.clip((t - 2.1) / 2.2, 0, 1)), 0, 1) ** 1.2
-    return band(noise(5.0), 500, 2300) * into * 0.5 + band(noise(5.0), 260, 1300) * out
-
-
-def haunted_sleep_knob():
-    """A brass knob, turned slowly by somebody who would rather not be heard."""
-    f = 420 + 160 * np.sin(np.linspace(0, 4, int(1.5 * RATE))) + 40 * band(noise(1.5), high=9) * 6
-    squeak = shape(np.sign(sine(f, 1.5)) * 0.05 + band(noise(1.5), 700, 2600) * 0.12, 0.2, 0.3)
-    return room(mix(2.0, (0, ring(700, METAL, 0.08), 0.3), (0.05, squeak, 1), (1.55, ring(480, METAL, 0.12), 0.6), (1.58, ring(200, WOOD, 0.1), 0.5)), 0.5, 0.2)
-
-
 def haunted_sleep_step():
     """A heel on old boards behind a door, and the board's opinion of it."""
     creak = shape(band(np.sign(sine(slide(150, 105, 0.35), 0.35)) * (0.5 + 0.5 * band(noise(0.35), high=40) * 8), 250, 1300), 0.05, 0.2)

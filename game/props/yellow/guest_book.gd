@@ -1,15 +1,14 @@
 extends YellowProp
-## The guest book from the open house. The player can sign in. Signing out is done for them.
+## The guest book from the open house. The player can sign in.
 
 const PAGE := Vector2(0.42, 0.28)
 const BEFORE: Array[Array] = [
-	["J. Marsh, leasing", "9:00", "5:00"], ["Mr. & Mrs. Oakes", "10:15", "10:20"], ["Telephone man", "11:00", "11:40"],
-	["Dr. Pruitt", "1:10", "1:10"], ["Ivy", "2:05", ""], ["J. Marsh, leasing", "9:00", ""],
+	["J. Marsh, leasing", "9:45", "5:00"], ["Mr. & Mrs. Oakes", "10:15", "10:40"], ["P. Lund, telephone co.", "11:00", "11:40"],
+	["Dr. Pruitt", "1:10", "1:35"], ["Ivy", "2:05", "2:20"], ["K. Adler, survey", "3:00", "4:50"],
 ]
-const MOST := 5
 
-var signed := 0
-var left := 0
+var signed := false
+var time := "" # When the player signed.
 
 var _sheet: SubViewport
 var _ink: ShaderMaterial
@@ -36,33 +35,25 @@ func _ready() -> void:
 		if event.is_action_pressed(&"interact") or event.is_action_pressed(&"fire"):
 			sign_in())
 	_write()
-	every(6.0, _sign_out)
 
 
-## One line for each time inside.
 func sign_in() -> void:
-	if signed > left or signed >= MOST:
+	if signed:
 		return
-	signed += 1
+	signed = true
+	var now := Time.get_time_dict_from_system()
+	time = "%d:%02d" % [posmod(int(now.hour) - 1, 12) + 1, now.minute]
 	sound("yellow_pencil", Vector3(0, 0.05, 0), -7.0)
 	_write()
 
 
-## The other column fills in while the player is somewhere else on the floor.
-func _sign_out() -> void:
-	if signed <= left or player_distance() < 8.0 or not is_unseen(Vector3(0, 0.05, 0)):
-		return
-	left = signed
-	_write()
-
-
 func capture() -> Variant:
-	return [signed, left]
+	return [signed, time]
 
 
 func restore(state: Variant) -> void:
-	signed = int(state[0])
-	left = int(state[1])
+	signed = bool(state[0])
+	time = str(state[1])
 	_write()
 
 
@@ -78,8 +69,8 @@ func _write() -> void:
 	for i: int in 3:
 		_text(page, ["Name", "In", "Out"][i], Vector2(columns[i], 84), "serif", 26, "7a5a3a")
 	var rows: Array[Array] = BEFORE.duplicate()
-	for i: int in signed:
-		rows.append(["You", "now", "now" if i < left else ""])
+	if signed:
+		rows.append(["Visitor", time, ""])
 	for i: int in 11:
 		var rule := ColorRect.new()
 		rule.color = Color(0.45, 0.4, 0.55, 0.35)
@@ -88,8 +79,7 @@ func _write() -> void:
 		page.add_child(rule)
 	for i: int in mini(rows.size(), 11):
 		for j: int in 3:
-			var hand := "24305e" if i < BEFORE.size() or j < 2 else "3a2c1c" # A different pen signed them out.
-			_text(page, rows[i][j], Vector2(columns[j] + (i * 37 % 11), 114 + i * 50), "hand", 46, hand)
+			_text(page, rows[i][j], Vector2(columns[j] + (i * 37 % 11), 114 + i * 50), "hand", 46, "24305e")
 	_sheet.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 

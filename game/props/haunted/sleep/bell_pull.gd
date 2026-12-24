@@ -1,7 +1,7 @@
 extends HauntedSleep
-## A velvet bell pull. Far below, a bell. Then somebody not coming.
+## A velvet bell pull. A bell rings far below.
 
-const LINES: Array[String] = ["A bell, four floors down. Nobody has answered it since 1919.", "Steps on the servants' stair. They stop halfway, and go back to look something up.", "A bell rings below. A smaller one, quite near, rings back."]
+const LINES: Array[String] = ["A bell rings four floors down."]
 
 var _strap: Node3D
 var _pulls := 0
@@ -28,16 +28,8 @@ func _pull(_player: Player) -> void:
 	sound("hotel_bell_far", Vector3(0, 0.2, -1), -8.0, 0.9)
 	if house() != null:
 		house().tell(&"bell", {"room": house().place_of(global_position)})
-	if _pulls == 1:
-		for i: int in 5:
-			if not await pause(0.7 if i > 0 else 2.2):
-				return
-			sound(A + "step", Vector3(-3, -2.0, -2), -14.0 + i)
-	else:
-		if not await pause(2.0):
-			return
-		if _pulls > 1:
-			sound("hotel_bell_1", Vector3(0, 1.5, 0), -20.0, 1.6)
+	if not await pause(2.0):
+		return
 	say_next(LINES, _pulls)
 	_pulls += 1
 	_busy = false

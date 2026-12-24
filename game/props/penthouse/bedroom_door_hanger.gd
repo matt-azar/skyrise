@@ -1,7 +1,7 @@
 extends PenthouseRoom
 ## A card on a hook by the door, with something to ask for on each side.
 
-const SIDES: Array[Array] = [["PLEASE", "wake me", "at 9:40"], ["NOT YET", "just stepped", "out"]]
+const SIDES: Array[Array] = [["PLEASE", "wake me", "at 9:40"], ["PLEASE", "make up", "the room"]]
 
 var _card: Node3D
 var _side := 0

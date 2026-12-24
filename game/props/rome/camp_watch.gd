@@ -81,7 +81,7 @@ func _on_pressed(event: InputEvent) -> void:
 
 func _take_lantern(player: Player) -> void:
 	if word.is_empty():
-		Captions.say(self, "The watch wants a word before it wants a light.")
+		Captions.say(self, "Choose the word at the board first.")
 		return
 	var held := Held.new(LANTERN, "Lantern", Vector3(0.14, 0.27, 0.14))
 	lantern(held)
@@ -111,7 +111,7 @@ func report(number: int) -> int:
 
 func _finish() -> void:
 	await get_tree().create_timer(3.2, false).timeout
-	Captions.say(self, "All four posts have the word. The last one has it as %s." % HEARD.get(word, "something else"), 5.0)
+	Captions.say(self, "All four posts have the word. The last one heard it as %s." % HEARD.get(word, "something else"), 5.0)
 	Rome.play(self, "4.2")
 
 

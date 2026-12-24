@@ -492,7 +492,7 @@ def place():
         P("fun_house_parlor", "pier_fun_house_parlor", *PARLOR),
         P("fun_house_sea_west", "pier_fun_house_picture", -2.12, -8.5, 90, 0.42, picture="sea", width=6.6, height=3.3),
         P("fun_house_sea_east", "pier_fun_house_picture", 1.52, -8.65, -90, 0.42, picture="sea", width=3.7, height=3.3, share=0.56),
-        sign("fun_house_hat_sign", -0.45, -5.1, 180, 1.95, "HOLD ON TO YOUR HAT", 1.7, 0.42, small="THE MANAGEMENT ALWAYS DOES", board="pier_wall_teal"),
+        sign("fun_house_hat_sign", -0.45, -5.1, 180, 1.95, "HOLD ON TO YOUR HAT", 1.7, 0.42, small="AIR JETS IN THE FLOOR", board="pier_wall_teal"),
         P("fun_house_front_west", "pier_fun_house_front", -8.1, -8.4, -90),
         P("fun_house_front_east", "pier_fun_house_front", 8.1, -8.4, 90),
     ]

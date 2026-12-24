@@ -33,7 +33,6 @@ func _swap(player: Player) -> void:
 	take_off(player)
 	if before != sort:
 		put_on(player, sort)
-		Captions.say(self, {"top": "It fits.", "bowler": "A little warm.", "cloche": "It fits. It smells of violets.", "crown": "Your majesty.", "feather": "It takes a certain walk."}[sort])
 	Sounds.play(self, "hotel_coat", Vector3.ZERO, -14.0, 1.4)
 	get_tree().call_group(&"hotel_hats", &"_show")
 

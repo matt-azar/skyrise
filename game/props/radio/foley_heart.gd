@@ -1,5 +1,5 @@
 extends RadioFoley
-## A bass drum with a felt beater. Hold it and the heart gets worried.
+## A bass drum with a felt beater. Held down, it beats faster.
 
 const CALM := 62.0
 const WORRIED := 138.0

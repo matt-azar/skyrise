@@ -1,8 +1,8 @@
 class_name HauntedBathTub
 extends HauntedNursery
-## A claw-foot tub. Run it hot and the room steams up. When it is full, small wet
-## footprints come to it, one after another, and none go away. The taps are at
-## -Z, and the prop's seat is inside.
+## A claw-foot tub. Run it hot and the room steams up. Some time after
+## it is full there are small wet footprints leading to it, when nobody has been
+## watching. The taps are at -Z, and the prop's seat is inside.
 
 const GROUP := &"haunted_steam"
 const FLOOR := 0.2
@@ -63,8 +63,6 @@ func _ready() -> void:
 	var seat := get_node_or_null(^"Seat1") as Seat
 	if seat != null:
 		seat.prompt = "Get in the tub"
-		seat.used.connect(func(_by: Player) -> void:
-			say("Something small moves its feet to make room." if level > 0.4 else "Cold iron, all the way along."))
 	_show()
 
 
@@ -105,7 +103,7 @@ func _process(delta: float) -> void:
 	if running and plugged and level >= 1.0:
 		sound("hotel_tap_squeak", SPOUT, -8.0, 0.8)
 		_run(false)
-		say("The taps turn themselves off.")
+		say("The bath is full.")
 	if level > 0.6 and not running and plugged and not _walked:
 		_walked = true
 		_come()
@@ -129,23 +127,18 @@ func _wake_later() -> void:
 			return
 
 
-## Somebody barefoot comes from the nursery, slowly, and gets in.
+## Footprints from the nursery to the tub, faint, once the room has been empty.
 func _come() -> void:
-	if not await pause(5.0):
+	if not await pause(25.0):
 		return
-	for i: int in _prints.size():
-		if not plugged:
+	while away() < 5.0 or is_watched(Vector3(0, 0.5, 0)):
+		if not await pause(2.0):
 			return
-		_prints[i].show()
-		_prints[i].transparency = 0.25
-		sound(N + "foot", _prints[i].position, -10.0, 1.0 + 0.06 * (i % 2))
-		if not await pause(0.62):
-			return
-	sound("hotel_slosh", Vector3(0, 0.5, 0), -4.0, 1.2)
-	var stirred := _water.material_override as ShaderMaterial
-	stirred.set_shader_parameter(&"stir", 5.0)
-	if await pause(4.0):
-		stirred.set_shader_parameter(&"stir", 1.0)
+	if not plugged:
+		return
+	for foot: MeshInstance3D in _prints:
+		foot.transparency = 0.5
+		foot.show()
 
 
 func _dry() -> void:

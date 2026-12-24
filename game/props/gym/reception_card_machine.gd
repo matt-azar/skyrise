@@ -5,8 +5,8 @@ extends Prop
 
 const WINDOW := Vector3(-0.08, 1.6, 0.088)
 const SLOT := Vector3(0.18, 1.1, 0.13)
-const NUMBER := "0065" # One after hers.
-const POSES: Array[String] = ["Straight ahead", "Profile", "Ready to swim", "Moved"]
+const NUMBER := "0065"
+const POSES: Array[String] = ["Straight ahead", "Profile", "Ready to swim", "Leaning"]
 const SIZE := Vector2(0.092, 0.058)
 
 var pose := 0
@@ -30,7 +30,7 @@ func _ready() -> void:
 	made.cylinder(0.034, 0.03, Vector3(0.18, 1.69, 0.095), GymReception.CHROME, Vector3(90, 0, 0))
 	made.cylinder(0.025, 0.008, Vector3(0.18, 1.69, 0.111), "#0c1018 r0.08", Vector3(90, 0, 0))
 	made.text("LOOK HERE", 0.022, Vector3(0.18, 1.64, 0.0875), GymClub.YELLOW, "bold")
-	made.text("STAND STILL. OR DON'T.", 0.026, Vector3(-0.05, 1.31, 0.0815), GymClub.INK, "bold")
+	made.text("PLEASE STAND STILL", 0.026, Vector3(-0.05, 1.31, 0.0815), GymClub.INK, "bold")
 	made.text("CARD", 0.022, Vector3(0.18, 1.185, 0.0815), GymClub.INK, "bold")
 	made.rounded(Vector3(0.09, 0.04, 0.03), 0.012, Vector3(-0.18, 1.015, 0.2), GymClub.ORANGE)
 	made.text("PUSH", 0.02, Vector3(-0.18, 1.0365, 0.2), GymClub.WHITE, "bold", Vector3(-90, 0, 0))
@@ -102,7 +102,7 @@ func take_picture() -> void:
 	fade.tween_property(_light, "light_energy", 0.0, 0.35)
 	await get_tree().create_timer(0.14, false).timeout
 	_flash.material_override = null
-	_says.text = "Lovely"
+	_says.text = "Thank you"
 	await get_tree().create_timer(0.7, false).timeout
 	_says.text = "Pressing " + NUMBER
 	sound("gym_reception_emboss", SLOT, -3.0)
@@ -132,7 +132,7 @@ func _take(player: Player) -> void:
 	held.pose = Transform3D(Basis(Vector3.RIGHT, 1.2), Vector3(0.06, -0.085, -0.24))
 	part(_card_mesh(), Vector3(0, 0.002, 0), held)
 	held.verb = "Read"
-	held.on_use = func(by: Player) -> void: Captions.say(by, "No. 0065. Good for as long as the club is.")
+	held.on_use = func(by: Player) -> void: Captions.say(by, "Lapwing Athletic Club. Member no. 0065, since 1974.")
 	sound("card", SLOT, -8.0)
 	fact("gym_card")
 	Hands.of(player).take(held)
@@ -151,5 +151,5 @@ func _card_mesh() -> Mesh:
 	made.prism(_outline(0.0265), 0.0002, Vector3(0.0305, 0.001, 0.0055), GymClub.INK, flat)
 	made.text(NUMBER, 0.0135, Vector3(-0.0245, 0.0014, 0.0022), "#d9dde0 r0.25 m0.4", "typed", flat)
 	made.text("MEMBER", 0.0045, Vector3(0.0, 0.0009, 0.0022), GymClub.WHITE, "bold", flat)
-	made.text("SINCE TONIGHT", 0.0045, Vector3(-0.022, 0.0009, 0.0108), GymClub.WHITE, "bold", flat)
+	made.text("SINCE 1974", 0.0045, Vector3(-0.022, 0.0009, 0.0108), GymClub.WHITE, "bold", flat)
 	return made.build()

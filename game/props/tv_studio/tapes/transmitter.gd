@@ -124,20 +124,20 @@ func _first_missing() -> int:
 
 func _set_filaments(now: bool) -> void:
 	if not now and (knives[0] or knives[1]):
-		_balk("The knives come out first.")
+		_balk("Open both knife switches first.")
 		return
 	filaments = now
 	sound("breaker", _filament.position, -6.0)
 	if not now:
 		_closing = false
-		Captions.say(self, "Silence. All over the city, sets go to snow.")
+		Captions.say(self, "The transmitter is off.")
 	else:
-		Captions.say(self, "Warming up.")
+		Captions.say(self, "The filaments are warming up.")
 
 
 func _throw(which: int) -> void:
 	if not knives[which] and _warm < 1.0:
-		_balk("Not until the filaments are warm.")
+		_balk("The filaments are not warm yet.")
 		return
 	knives[which] = not knives[which]
 	sound("tv_knife", _blades[which].position, -2.0)
@@ -147,7 +147,7 @@ func _throw(which: int) -> void:
 func _turn_power() -> void:
 	if not (knives[0] and knives[1]):
 		power = 0
-		_balk("No plate voltage. Both knives, please.")
+		_balk("No plate voltage. Close both knife switches.")
 		return
 	if _closing:
 		power = maxi(power - 1, 0)
@@ -160,7 +160,7 @@ func _turn_key() -> void:
 	if _ceremony:
 		return
 	if not signed_on and _first_missing() >= 0:
-		_balk("Follow the lamp. The carrier comes first.")
+		_balk("The transmitter is not ready. Follow the blinking lamp.")
 		return
 	_ceremony = true
 	_run(not signed_on)
@@ -187,7 +187,7 @@ func _run(turning_on: bool) -> void:
 	else:
 		_picture.start(ContinuityPicture.Mode.DARK)
 		_closing = true
-		Captions.say(self, "Now bring the power down.")
+		Captions.say(self, "Signed off. Turn the power down.")
 	_show()
 
 

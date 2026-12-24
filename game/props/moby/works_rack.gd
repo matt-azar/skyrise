@@ -52,7 +52,7 @@ func _on_used(player: Player, i: int) -> void:
 		hands.discard()
 		sound("moby_works_take", first, -2.0, 0.85)
 	else:
-		Captions.say(self, "An empty peg.")
+		Captions.say(self, "The peg is empty.")
 	_show()
 
 

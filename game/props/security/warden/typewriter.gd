@@ -1,6 +1,6 @@
 extends MuseumTypewriter
-## The warden's typewriter, for the daily report. A finished page is filed, and
-## the next time anyone reads the pile it has been stamped.
+## The warden's typewriter, for the daily report. A finished page is
+## stamped and filed.
 
 var _forms: Document
 
@@ -17,7 +17,7 @@ func take_out() -> void:
 	super()
 	if pages.size() > before or before == 20:
 		sound("office80_stamp", _pile.position, -10.0)
-		Captions.say(self, "Filed.")
+		Captions.say(self, "The report has been filed.")
 
 
 func _read_page(player: Player) -> void:
@@ -26,8 +26,7 @@ func _read_page(player: Player) -> void:
 	for i: int in pages.size():
 		var words_typed: String = pages[i]
 		filed.append([{"title": "Daily report"}, {"small": "Building Security.  Form 9.  No. %d" % (i + 1)}, {"line": true},
-				{"text": words_typed, "points": 25}, {"gap": 6}, {"stamp": "NOTED", "color": "2f5f4a"},
-				{"hand": ["Thank you. That was my evening too.   IVY", "I read this one twice.   IVY", "You left out the chair.   IVY"][i % 3], "color": "1f4a34"}])
+				{"text": words_typed, "points": 25}, {"gap": 6}, {"stamp": "NOTED", "color": "2f5f4a"}])
 	form["pages"] = filed
 	_forms = Document.new()
 	_forms.text = "security_warden/typed_page"

@@ -1,6 +1,6 @@
 class_name HotelUmbrellaStand
 extends Prop
-## Three umbrellas to borrow. One is wet, though it has not rained.
+## Three umbrellas to borrow.
 
 const COLORS: Array[String] = ["#16181c r0.7", "#5a1420 r0.7", "#1f4a34 r0.7"]
 
@@ -76,8 +76,6 @@ func _take(player: Player, i: int) -> void:
 		umbrella.pose = Transform3D(Basis.from_euler(Vector3(-0.12, 0, -0.1)), Vector3(0.2, -0.27, -0.45)) if up else closed_pose
 		umbrella.transform = umbrella.pose
 		Sounds.play(by.camera, "hotel_umbrella", Vector3(0, 0, -0.4), -8.0, 1.0 if up else 1.2)
-		if up:
-			Captions.say(by, ["Bad luck, they say. For whom?", "It is raining a little under this one.", "Somebody else's initials are on the handle. They are yours."][i])
 		Hands.of(by).describe()
 	_taken[i] = true
 	Hands.of(player).take(umbrella)

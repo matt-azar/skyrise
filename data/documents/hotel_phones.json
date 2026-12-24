@@ -5,84 +5,84 @@
       { "title": "House Lines", "center": true, "points": 52 }, { "line": true },
       { "columns": [
         ["1", "Front desk", "15", "2401  Reserved"], ["2", "Manager", "16", "2402  Mr. Pell"], ["3", "Kitchen", "17", "2403  Miss Vance"],
-        ["4", "Bar", "18", "2404  The Harrows"], ["5", "Dining room", "19", "2405  Ivy"], ["6", "This desk", "20", "2406  Housekeeping"],
+        ["4", "Bar", "18", "2404  The Harrows"], ["5", "Dining room", "19", "2405  Occupied"], ["6", "This desk", "20", "2406  Housekeeping"],
         ["7", "Street", "21", "2407  The family"], ["8", "Library", "22", "2501  Mr. Lomax"], ["9", "Card room", "23", "2502  Mr. Oriel"],
-        ["10", "Barber", "24", "2503  Under sheets"], ["11", "Ballroom", "25", "2504  The Harrows"], ["12", "Level 12", "26", "2505  Dr. Quill"],
-        ["13", "2513  Outside", "27", "2506  Mrs. Strand"], ["14", "", "28", "2508  Always morning"]
+        ["10", "Barber", "24", "2503  Closed"], ["11", "Ballroom", "25", "2504  The Harrows"], ["12", "Level 12", "26", "2505  Dr. Quill"],
+        ["13", "2513  Occupied", "27", "2506  Mrs. Strand"], ["14", "", "28", "2508  Occupied"]
       ], "points": 27 },
       { "line": true },
-      { "small": "Line 14 has no name. It pays its bill.", "center": true }
+      { "small": "Line 14 is not assigned.", "center": true }
     ]]
   },
   "rules": {
     "name": "operators' card", "style": "plaque", "size": [0.4, 0.5],
     "pages": [[
       { "title": "Operators", "center": true }, { "line": true },
-      { "text": "1. A lamp is a guest. Answer it with a red cord." },
+      { "text": "1. A lit lamp is a guest calling. Answer it with a red cord." },
       { "text": "2. Plug the green cord into the line they want, and ring." },
       { "text": "3. When both lamps go dark, pull the pair." },
-      { "text": "4. If you misdirect a call, let them talk for a moment first. It has led to marriages." },
+      { "text": "4. If you connect the wrong line, take out the green cord and try again." },
       { "gap": 8 },
-      { "small": "Kindly. Promptly. Unseen.", "center": true }
+      { "small": "Please do not discuss guests' calls with anyone.", "center": true }
     ]]
   },
   "night_log": {
     "name": "night log", "style": "typed", "size": [0.24, 0.32],
     "pages": [[
       { "title": "Night Log" }, { "line": true },
-      { "columns": [["Night", "Calls", "Remarks"], ["17", "24", "Quiet"], ["18", "22", "Quiet"], ["19", "31", "Mrs. Strand twice"], ["20", "29", "Owl on 13"], ["21", "37", "The longest night"], ["22", "26", "Quiet"]], "points": 28 },
+      { "columns": [["Night", "Calls", "Remarks"], ["17", "24", "Quiet"], ["18", "22", "Quiet"], ["19", "31", "Mrs. Strand twice"], ["20", "29", "Noise on line 13"], ["21", "37", "Busiest of the month"], ["22", "26", "Quiet"]], "points": 28 },
       { "gap": 10 },
-      { "hand": "21st: thirty-seven, and every one of them asking the same thing. Has the elevator moved?", "points": 44 }
+      { "hand": "21st: thirty-seven calls. Most were asking why the elevator was slow.", "points": 44 }
     ], [
       { "title": "Tonight" }, { "line": true },
-      { "hand": "7:10  All quiet.", "points": 44 },
-      { "hand": "7:25  2505 says somebody is dreaming about us. Noted.", "points": 44 },
-      { "hand": "7:38  Elevator bell. Told all rooms.", "points": 44 },
-      { "hand": "7:41  Left my chair warm for them. Gone to stand with the others.", "points": 44 }
+      { "hand": "7:10  Came on duty. Board clear.", "points": 44 },
+      { "hand": "7:25  2505 asks for no calls until six.", "points": 44 },
+      { "hand": "7:38  Elevator at 22. No one at the desk.", "points": 44 },
+      { "hand": "7:41  Gone on my break. Back at eight.", "points": 44 }
     ]]
   },
   "wake_list": {
     "name": "wake-up list", "style": "note", "size": [0.16, 0.2],
     "pages": [[
       { "title": "Wake-up calls", "points": 58 },
-      { "text": "2404   six" }, { "text": "2504   xis" }, { "text": "2505   not until I say" }, { "text": "2506   whenever it stops raining" }, { "text": "2508   no need. Has been up since 6:05" }
+      { "text": "2404   six" }, { "text": "2504   six" }, { "text": "2505   do not call" }, { "text": "2506   if it stops raining" }, { "text": "2508   6:05" }
     ]]
   },
   "card_pell": {
     "name": "guest card, 2402", "style": "typed", "size": [0.2, 0.13],
-    "pages": [[ { "text": "PELL, A.   2402", "points": 40 }, { "text": "Doorbells. Do not ring him. Knock. He is so tired of being wrong about it.", "points": 32 } ]]
+    "pages": [[ { "text": "PELL, A.   2402", "points": 40 }, { "text": "Sells doorbells. Please knock. The bells on his door are samples.", "points": 32 } ]]
   },
   "card_strand": {
     "name": "guest card, 2506", "style": "typed", "size": [0.2, 0.13],
-    "pages": [[ { "text": "STRAND, Mrs. E.   2506", "points": 40 }, { "text": "Checked in: one night. Card replaced 1934, 1951, 1969, 1988, 2007.", "points": 32 } ]]
+    "pages": [[ { "text": "STRAND, Mrs. E.   2506", "points": 40 }, { "text": "Checked in June 12, 1931, for two nights. Card replaced 1934, 1951, 1969, 1988, 2007.", "points": 32 } ]]
   },
   "card_new": {
     "name": "guest card, 2401", "style": "typed", "size": [0.2, 0.13],
-    "pages": [[ { "text": "2401", "points": 40 }, { "text": "Name: ask them. Likes: opening drawers.", "points": 32 }, { "hand": "Let them.", "points": 44 } ]]
+    "pages": [[ { "text": "2401", "points": 40 }, { "text": "Name: see register. Table 4 at eight.", "points": 32 } ]]
   },
   "numbers": {
     "name": "note to self", "style": "letter", "size": [0.18, 0.23],
     "pages": [[
-      { "hand": "The safe. I can never remember it, so:", "points": 46 },
-      { "hand": "1. The line with no name, on the chart in the exchange.", "points": 46 },
-      { "hand": "2. Mr. Evenholm's age when he was painted.", "points": 46 },
-      { "hand": "3. Calls on the longest night. It's in the log.", "points": 46 },
+      { "hand": "Numbers for the safe:", "points": 46 },
+      { "hand": "1. The line that is not assigned, on the chart in the exchange.", "points": 46 },
+      { "hand": "2. Mr. Evenholm's age when he was painted. The dates are under the portrait.", "points": 46 },
+      { "hand": "3. The number of calls on the busiest night, in the exchange's log.", "points": 46 },
       { "gap": 8 },
-      { "hand": "Not to be left in the top drawer.", "points": 46 }
+      { "hand": "Do not leave this in the desk.", "points": 46 }
     ]]
   },
   "letter": {
     "name": "letter", "style": "letter", "size": [0.2, 0.27],
     "pages": [[
       { "small": "From the desk of A. Evenholm" }, { "line": true },
-      { "text": "To whoever has the key," },
-      { "text": "You read our notes, counted our calls and looked a painted man in the back of the head. Good. That is all we ask of a guest." },
-      { "text": "The key opens every door in the house. Use it. Nobody will mind. They will only have stepped out for a moment." }
+      { "text": "To the night manager," },
+      { "text": "This is the master key. It opens every guest room in the hotel, and there is only one spare." },
+      { "text": "Use it when a guest is locked out or when housekeeping has to get in. Please knock first and wait for an answer." }
     ], [
-      { "text": "I built this hotel for people who had nowhere to be. I found that they were shy. So we agreed on it: a guest is never to be crowded, and never to be left alone." },
-      { "text": "It is harder than it sounds. You will find we are good at it." },
+      { "text": "Leave a card on the bed whenever you have been in a room, with the time on it. Guests should not have to wonder who moved their things." },
+      { "text": "The number of the safe should be changed once a year. Please do not write it down." },
       { "gap": 10 }, { "hand": "A. Evenholm", "points": 64 },
-      { "small": "P.S. Put the key back when you like. We have others." }
+      { "small": "Please return the key to the safe at the end of your shift." }
     ]]
   },
   "memo_bell": {
@@ -90,8 +90,8 @@
     "pages": [[
       { "title": "Memo" }, { "line": true },
       { "text": "Re: the elevator bell" },
-      { "text": "On hearing it, finish what you are doing and step out of the room. Leave lamps lit and taps as they are." },
-      { "text": "Do not hide. We are a hotel. We are simply elsewhere." },
+      { "text": "The bell in the hall rings when the elevator stops at 22. The clerk should be at the counter before the doors open." },
+      { "text": "Several guests have told me that they found nobody at the desk. Please do not leave it empty." },
       { "gap": 8 }, { "small": "Night Manager" }
     ]]
   },
@@ -100,9 +100,9 @@
     "pages": [[
       { "title": "Halloran Brass" }, { "line": true },
       { "text": "Dear Night Manager," },
-      { "text": "Enclosed please find six more desk plates reading NIGHT MANAGER." },
-      { "text": "We notice that you have never told us your name, and have stopped asking." },
-      { "gap": 8 }, { "small": "Paid, with thanks" }
+      { "text": "Please find enclosed six desk plates engraved NIGHT MANAGER, as ordered." },
+      { "text": "This is your fifth order this year. If you would like names engraved on them, there is no extra charge." },
+      { "gap": 8 }, { "small": "Paid" }
     ]]
   },
   "memo_soup": {
@@ -110,15 +110,15 @@
     "pages": [[
       { "title": "Memo" }, { "line": true },
       { "text": "Re: soup" },
-      { "text": "Guests report that the soup is hot at any hour. This is correct. Please stop apologizing for it." },
-      { "gap": 8 }, { "hand": "and 2404's bath?", "points": 48 }, { "hand": "Leave it running. They like the sound.", "points": 48, "color": "7a2a22" }
+      { "text": "The soup is to be kept hot all night. Please check the burner when you come on duty." },
+      { "gap": 8 }, { "hand": "2404's hot tap will not close. Plumber called.", "points": 48 }
     ]]
   },
   "memo_rota": {
     "name": "staff rota", "style": "plain", "size": [0.26, 0.2],
     "pages": [[
       { "title": "Rota", "points": 44 },
-      { "columns": [["", "Early", "Late", "Night"], ["Desk", "-", "-", "Everyone"], ["Halls", "-", "-", "Everyone"], ["Boiler", "-", "-", "It knows"]], "points": 30 }
+      { "columns": [["", "Early", "Late", "Night"], ["Desk", "Alma", "Alma", "-"], ["Halls", "Dorsey", "Dorsey", "-"], ["Boiler", "Kemp", "Kemp", "-"]], "points": 30 }
     ]]
   }
 }

@@ -6,26 +6,26 @@
       { "small": "Studio A    Rundown    Floor manager's copy", "center": true }, { "line": true },
       { "columns": [["1", "Good evening", "CAM 2", "1:10"], ["2", "The bridge", "CAM 1", "1:20"], ["3", "Lost and found", "CAM 2", "1:05"], ["4", "Washers", "CAM 1", "1:15"], ["", "WEATHER", "CAM 3", "2:00"], ["5", "Scores", "CAM 2", "0:55"], ["6", "And finally", "CAM 1", "0:50"], ["7", "Sign-off", "CAM 2", "0:45"]] },
       { "gap": 6 },
-      { "hand": "Anchor's chair raised two inches. New anchor?" },
-      { "hand": "Don't ask. Just count them in." }
+      { "hand": "Anchor's chair raised two inches." },
+      { "hand": "CAM 3 pedestal sticks. Move it early." }
     ]]
   },
   "drawer": {
     "name": "note", "style": "note", "size": [0.16, 0.16],
     "pages": [[
-      { "hand": "Whoever has the desk tonight:" },
-      { "hand": "The prompter runs a little ahead. Don't try to catch it." },
-      { "hand": "If it asks you something, be polite." },
-      { "hand": "- Ivy" }
+      { "hand": "For the fill-in:" },
+      { "hand": "The prompter runs fast at 3. Leave it at 2 and read at your own pace." },
+      { "hand": "Water is on the left, behind the monitor." },
+      { "hand": "- Dolores" }
     ]]
   },
   "questions": {
     "name": "question cards", "style": "plain", "size": [0.2, 0.14],
     "pages": [
-      [{ "title": "At Dusk, with Guest" }, { "text": "1.  Welcome. Did you find us all right?" }, { "small": "(They always have.)" }],
-      [{ "text": "2.  You arrived by elevator. Tell us about that." }, { "gap": 8 }, { "text": "3.  How long had you been in it?" }],
-      [{ "text": "4.  Our viewers want to know what you had for lunch." }, { "gap": 8 }, { "small": "If guest cannot remember lunch, pour the tea and go to question 5." }],
-      [{ "text": "5.  Welcome. Did you find us all right?" }]
+      [{ "title": "At Dusk, with Guest" }, { "text": "1.  Welcome. Did you find us all right?" }, { "small": "(If they came by cab, skip to 3.)" }],
+      [{ "text": "2.  You started out selling pianos. Tell us about that." }, { "gap": 8 }, { "text": "3.  When did you know it was time to leave?" }],
+      [{ "text": "4.  What is the new book about?" }, { "gap": 8 }, { "small": "Hold the book up for CAM 2." }],
+      [{ "text": "5.  Where can people see you this week?" }]
     ]
   },
   "weather_tips": {
@@ -33,9 +33,9 @@
     "pages": [[
       { "title": "WEATHER" }, { "line": true },
       { "text": "Stand on the orange cross. Watch the monitor, not the wall." },
-      { "text": "The wall is only green. The map is only on television." },
-      { "text": "Do not wear green. Do not carry green, unless you mean it." },
-      { "text": "If they ask when it gets dark: soon." }
+      { "text": "The wall is blank green. The map shows only on the monitor." },
+      { "text": "Do not wear green. It will show the map." },
+      { "text": "Sunset time is on the wire, bottom of the sheet." }
     ]]
   }
 }
