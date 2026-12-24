@@ -310,7 +310,7 @@ def court() -> dict:
         "words": [["“Who cares for you?” said Alice, (she had grown", "to her full size by this time.) “You’re nothing but", "a pack of cards!”"], ["At this the whole pack rose up into the air, and", "came flying down upon her"]],
         "pieces": [dict(id="bench", art=rim(top, 5), kind="v", z=-1.2, lean=-80, size=3.3), dict(id="cards", art=rim(arc, 3), kind="v", z=0.95, lean=83, size=3.6, tab={"move": "rise", "words": ["Lift the pack", "Let it fall"], "sound": "cards"}),
             dict(id="table", art=rim(table, 6), kind="flap", at=[0.95, -0.6], turn=-10, size=1.25, fold=1), dict(id="knave", art=rim(knave, 6), kind="flap", at=[-0.9, -0.55], turn=8, size=0.62, fold=1),
-            dict(id="cat", art=rim(cat, 6), kind="flap", at=[1.25, 0.42], turn=-30, size=1.22, fold=-1), dict(id="roses", art=rim(roses, 6), kind="flap", at=[-1.3, 0.4], turn=30, size=1.0, fold=-1),
+            dict(id="cat", art=rim(cat, 6), kind="flap", at=[1.1, 0.42], turn=-14, size=1.22, fold=-1), dict(id="roses", art=rim(roses, 6), kind="flap", at=[-1.2, 0.4], turn=14, size=1.0, fold=-1),
             dict(id="alice", art=rim(girl, 7), kind="flap", at=[-0.95, 1.3], turn=10, size=0.66, fold=-1), dict(id="rabbit", art=rim(rabbit, 7), kind="flap", at=[1.35, 1.34], turn=-16, size=0.62, fold=-1)]}
 
 

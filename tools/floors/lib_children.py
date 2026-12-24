@@ -153,4 +153,4 @@ def place():
 
 def view(name, x, z, yaw, pitch=-6, y=1.67): return {"name": name, "level": 28, "at": [x, y, z], "yaw": yaw, "pitch": pitch}
 VIEWS = [view("room", 9.6, -6.0, -42), view("back", 18.4, -11.0, 128), view("popup", 11.6, -7.0, -38, -8), view("inside", 13.5, -9.2, -35, 2), view("story", 15.6, -10.6, -48, -4), view("tree", 10.9, -12.2, 47, 2), view("boat", 16.6, -8.4, -122, -10),
-         view("doll", 17.05, -6.55, 180, -22), view("desk", 15.5, -6.6, 180, -16), view("stamps", 12.55, -13.2, 0, -24), view("train", 14.7, -13.2, 0, -24), view("shadows", 18.1, -10.0, -90, -6), view("heights", 10.5, -6.6, 180, 0), view("south", 13.5, -8.0, 180, 4), view("west", 11.4, -10.8, 90, 6)]
+         view("doll", 17.05, -6.4, 180, -18), view("desk", 15.5, -6.6, 180, -16), view("stamps", 12.55, -13.2, 0, -24), view("train", 14.7, -13.2, 0, -24), view("shadows", 18.1, -10.0, -90, -6), view("heights", 10.47, -5.75, 180, -10, 1.45), view("south", 13.5, -8.0, 180, 4), view("west", 11.4, -10.8, 90, 6)]

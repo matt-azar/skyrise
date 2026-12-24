@@ -6,9 +6,9 @@ extends Prop
 const TALL := 3.72
 ## Name, day and meters, in the order they were written.
 const MARKS: Array[Array] = [
-	["Ivy", "1911", 1.17, "3a3430"], ["Nora", "Feb. 1912", 1.02, "3a3430"], ["Walter", "1919", 1.31, "27477f"], ["Edwin, age 6", "1931", 3.55, "a33a2c"], ["Ivy", "1932", 1.17, "3a3430"],
-	["Ruth", "June 1940", 0.94, "27477f"], ["Sal", "1947", 1.43, "3a3430"], ["Ivy", "1958", 1.17, "3a3430"], ["June + Bea", "1963", 1.24, "a33a2c"], ["Mr. Pym (as a joke)", "1974", 1.74, "3a3430"],
-	["Ivy", "1986", 1.17, "3a3430"], ["Priya", "Sept. 1994", 1.09, "3f6b4c"], ["Ned", "8 today!", 1.27, "a33a2c"], ["the cat", "asleep", 0.24, "3a3430"]]
+	["Ivy", "1911", 1.17, "3a3430"], ["Nora", "Feb. 1912", 1.02, "3a3430"], ["Walter", "1919", 1.335, "27477f"], ["Edwin, age 6", "1931", 3.55, "a33a2c"], ["Ivy", "1932", 1.17, "3a3430"],
+	["Ruth", "June 1940", 0.94, "27477f"], ["Sal", "1947", 1.43, "3a3430"], ["Ivy", "1958", 1.17, "3a3430"], ["June + Bea", "1963", 1.38, "a33a2c"], ["Mr. Pym", "1974", 1.74, "3a3430"],
+	["Ivy", "1986", 1.17, "3a3430"], ["Priya", "Sept. 1994", 1.09, "3f6b4c"], ["Ned", "8 today!", 1.29, "a33a2c"], ["the cat", "asleep", 0.24, "3a3430"]]
 const CROWN := 0.11 ## From the eyes to the top of the head.
 
 var own: Array = [] ## The player's marks, in meters.
