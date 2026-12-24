@@ -8,12 +8,43 @@
 [ext_resource type="Material" path="res://art/materials/white_room_floor.tres" id="ext_6"]
 [ext_resource type="Material" path="res://art/materials/window_frame.tres" id="ext_7"]
 [ext_resource type="PackedScene" path="res://game/core/door.tscn" id="ext_8"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_bed.tscn" id="ext_9"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_ceiling.tscn" id="ext_10"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_east.tscn" id="ext_11"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_west.tscn" id="ext_12"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_passage.tscn" id="ext_13"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_slab.tscn" id="ext_14"]
+[ext_resource type="PackedScene" path="res://game/props/document.tscn" id="ext_9"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_bed.tscn" id="ext_10"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_asker.tscn" id="ext_11"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_bench.tscn" id="ext_12"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_books.tscn" id="ext_13"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_boxes.tscn" id="ext_14"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_busts.tscn" id="ext_15"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_cabinet.tscn" id="ext_16"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_calm.tscn" id="ext_17"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_catalog.tscn" id="ext_18"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_chair.tscn" id="ext_19"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_chairs.tscn" id="ext_20"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_console.tscn" id="ext_21"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_copier.tscn" id="ext_22"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_doors.tscn" id="ext_23"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_drafting.tscn" id="ext_24"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_handles.tscn" id="ext_25"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_ladder.tscn" id="ext_26"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_lamps.tscn" id="ext_27"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_locker.tscn" id="ext_28"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_model.tscn" id="ext_29"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_packets.tscn" id="ext_30"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_paper.tscn" id="ext_31"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_pears.tscn" id="ext_32"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_pendant.tscn" id="ext_33"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_plan.tscn" id="ext_34"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_program.tscn" id="ext_35"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_rug.tscn" id="ext_36"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_stand.tscn" id="ext_37"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_viewer.tscn" id="ext_38"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_wall.tscn" id="ext_39"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_behind_window_table.tscn" id="ext_40"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_ceiling.tscn" id="ext_41"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_east.tscn" id="ext_42"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_west.tscn" id="ext_43"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_passage.tscn" id="ext_44"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_slab.tscn" id="ext_45"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(277, 165)
@@ -1549,28 +1580,256 @@ shape = SubResource("box_121")
 
 [node name="Props" type="Node3D" parent="." unique_id=1279332406]
 
-[node name="LightWest" parent="Props" unique_id=1827835651 instance=ExtResource("ext_12")]
+[node name="LightWest" parent="Props" unique_id=1827835651 instance=ExtResource("ext_43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.62, 0, 0)
 
-[node name="LightEast" parent="Props" unique_id=1827184429 instance=ExtResource("ext_11")]
+[node name="LightEast" parent="Props" unique_id=1827184429 instance=ExtResource("ext_42")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.62, 0, 0)
 
-[node name="LightCeiling" parent="Props" unique_id=1775864379 instance=ExtResource("ext_10")]
+[node name="LightCeiling" parent="Props" unique_id=1775864379 instance=ExtResource("ext_41")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 8.2)
 
-[node name="Passage" parent="Props" unique_id=1270214188 instance=ExtResource("ext_13")]
+[node name="Passage" parent="Props" unique_id=1270214188 instance=ExtResource("ext_44")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 14.8)
 
-[node name="Bed" parent="Props" unique_id=2085532467 instance=ExtResource("ext_9")]
+[node name="Bed" parent="Props" unique_id=2085532467 instance=ExtResource("ext_10")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.6, 0, 13.55)
 
-[node name="Slab" parent="Props" unique_id=103713226 instance=ExtResource("ext_14")]
+[node name="Slab" parent="Props" unique_id=103713226 instance=ExtResource("ext_45")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, 9.7)
 first = 3
 
-[node name="DarkSlab" parent="Props" unique_id=745550924 instance=ExtResource("ext_14")]
+[node name="DarkSlab" parent="Props" unique_id=745550924 instance=ExtResource("ext_45")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -14)
 waits = true
+
+[node name="BehindConsole" parent="Props" unique_id=1600955045 instance=ExtResource("ext_21")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.72, 0, 8)
+
+[node name="BehindSeat1" parent="Props" unique_id=1575961648 instance=ExtResource("ext_19")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.62, 0, 7.05)
+
+[node name="BehindSeat2" parent="Props" unique_id=1575961649 instance=ExtResource("ext_19")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.62, 0, 8)
+
+[node name="BehindSeat3" parent="Props" unique_id=1575961650 instance=ExtResource("ext_19")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.62, 0, 8.95)
+
+[node name="BehindLog" parent="Props" unique_id=2113427924 instance=ExtResource("ext_31")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.33, 1.42, 10.35)
+
+[node name="BehindNotice" parent="Props" unique_id=283981652 instance=ExtResource("ext_9")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.32, 1.62, 5.75)
+text = "white_room_behind/notice"
+standing = true
+fixed = true
+
+[node name="BehindSchedule" parent="Props" unique_id=1717649631 instance=ExtResource("ext_9")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.83, 1.6, 8)
+text = "white_room_behind/schedule"
+standing = true
+fixed = true
+
+[node name="BehindModel" parent="Props" unique_id=1569208323 instance=ExtResource("ext_29")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.1, 0, 1)
+
+[node name="BehindLocker1" parent="Props" unique_id=325921507 instance=ExtResource("ext_28")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.6, 0, 11.2)
+
+[node name="BehindLocker2" parent="Props" unique_id=325921508 instance=ExtResource("ext_28")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.6, 0, 11.72)
+
+[node name="BehindLocker3" parent="Props" unique_id=325921509 instance=ExtResource("ext_28")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.6, 0, 12.24)
+
+[node name="BehindLocker4" parent="Props" unique_id=325921510 instance=ExtResource("ext_28")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.6, 0, 12.76)
+
+[node name="BehindLocker5" parent="Props" unique_id=325921511 instance=ExtResource("ext_28")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.6, 0, 13.28)
+
+[node name="BehindLocker6" parent="Props" unique_id=325921512 instance=ExtResource("ext_28")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.6, 0, 13.8)
+
+[node name="BehindBench" parent="Props" unique_id=1555814642 instance=ExtResource("ext_12")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.75, 0, 12.9)
+
+[node name="BehindRug" parent="Props" unique_id=2113434656 instance=ExtResource("ext_36")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9, 0, -6.8)
+
+[node name="BehindTableBed" parent="Props" unique_id=724436613 instance=ExtResource("ext_24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, -11.9)
+
+[node name="BehindTableChair" parent="Props" unique_id=786266785 instance=ExtResource("ext_24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -11.9)
+
+[node name="BehindTableSuite" parent="Props" unique_id=805717764 instance=ExtResource("ext_24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, -9)
+
+[node name="BehindTableSupper" parent="Props" unique_id=819129753 instance=ExtResource("ext_24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -9)
+
+[node name="BehindPlanBed" parent="Props" unique_id=1077117384 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.72, 0.935, -11.9)
+what = "the plan of the bed"
+lying = true
+
+[node name="BehindPlanChair" parent="Props" unique_id=456053412 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.12, 0.935, -11.9)
+picture = "plan_chair"
+what = "the plan of the chair"
+lying = true
+
+[node name="BehindPlanSuite" parent="Props" unique_id=475504391 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.72, 0.935, -9)
+picture = "plan_suite"
+what = "the plan of the room"
+lying = true
+
+[node name="BehindPlanSupper" parent="Props" unique_id=659506684 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.12, 0.935, -9)
+picture = "plan_supper"
+what = "the plan of the supper"
+lying = true
+
+[node name="BehindStoolBed" parent="Props" unique_id=336323662 instance=ExtResource("ext_19")]
+transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -4.15, 0, -10.95)
+
+[node name="BehindStoolChair" parent="Props" unique_id=1185541802 instance=ExtResource("ext_19")]
+transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -1.55, 0, -10.95)
+
+[node name="BehindStoolSuite" parent="Props" unique_id=1204992781 instance=ExtResource("ext_19")]
+transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -4.15, 0, -8.05)
+
+[node name="BehindStoolSupper" parent="Props" unique_id=1110303426 instance=ExtResource("ext_19")]
+transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -1.55, 0, -8.05)
+
+[node name="BehindWall" parent="Props" unique_id=1024025090 instance=ExtResource("ext_39")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.6, 1.75, -5.14)
+
+[node name="BehindCatalog" parent="Props" unique_id=1059525037 instance=ExtResource("ext_18")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.6, 0, -5.35)
+
+[node name="BehindCabinet" parent="Props" unique_id=1038467816 instance=ExtResource("ext_16")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.6, 0, -5.45)
+
+[node name="BehindViewer" parent="Props" unique_id=589425540 instance=ExtResource("ext_38")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -14)
+
+[node name="BehindWindowNote" parent="Props" unique_id=622286368 instance=ExtResource("ext_9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 0.95, -14.6)
+text = "white_room_behind/window"
+
+[node name="BehindSill" parent="Props" unique_id=1023890054 instance=ExtResource("ext_40")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 0, -14.6)
+
+[node name="BehindProgram" parent="Props" unique_id=1328333226 instance=ExtResource("ext_35")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.4, 0, -6.8)
+
+[node name="BehindProgramSeat1" parent="Props" unique_id=1894865864 instance=ExtResource("ext_19")]
+transform = Transform3D(-0.13917308, 0, -0.99026805, 0, 1, 0, 0.99026805, 0, -0.13917308, -5.35, 0, -7.4)
+
+[node name="BehindProgramSeat2" parent="Props" unique_id=1894865865 instance=ExtResource("ext_19")]
+transform = Transform3D(0.1391731, 0, -0.99026805, 0, 1, 0, 0.99026805, 0, 0.1391731, -5.35, 0, -6.3)
+
+[node name="BehindProgramNotes" parent="Props" unique_id=1889315891 instance=ExtResource("ext_9")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.6, 0.665, -8.15)
+text = "white_room_behind/program"
+
+[node name="BehindProgramStand" parent="Props" unique_id=1895404772 instance=ExtResource("ext_37")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 0, -8.15)
+
+[node name="BehindCalm" parent="Props" unique_id=1023306351 instance=ExtResource("ext_17")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.88, 0, -10)
+
+[node name="BehindAsker" parent="Props" unique_id=1555128648 instance=ExtResource("ext_11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, -14.35)
+
+[node name="BehindHandles" parent="Props" unique_id=1067405905 instance=ExtResource("ext_25")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.88, 0, -7.2)
+
+[node name="BehindPackets" parent="Props" unique_id=648930717 instance=ExtResource("ext_30")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0, -14.6)
+
+[node name="BehindBooks" parent="Props" unique_id=1556175376 instance=ExtResource("ext_13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, -14.65)
+
+[node name="BehindLamps" parent="Props" unique_id=1567529455 instance=ExtResource("ext_27")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.85, 0, -14.62)
+
+[node name="BehindBusts" parent="Props" unique_id=1556395651 instance=ExtResource("ext_15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.8, 0, -14.6)
+
+[node name="BehindDoors" parent="Props" unique_id=1558547449 instance=ExtResource("ext_23")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.84, 0, -12.5)
+
+[node name="BehindPears" parent="Props" unique_id=1572403885 instance=ExtResource("ext_32")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, -10.2)
+
+[node name="BehindChairs" parent="Props" unique_id=1991992236 instance=ExtResource("ext_20")]
+transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, 10.7, 0, -7.9)
+
+[node name="BehindCopier" parent="Props" unique_id=2000832308 instance=ExtResource("ext_22")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.4, 0, -5.5)
+
+[node name="BehindInventory" parent="Props" unique_id=48554624 instance=ExtResource("ext_9")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.9, 1.5, -5.12)
+text = "white_room_behind/stores"
+standing = true
+
+[node name="BehindLadder" parent="Props" unique_id=188527614 instance=ExtResource("ext_26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.35, 0, -14.55)
+
+[node name="BehindBoxes1" parent="Props" unique_id=1961980452 instance=ExtResource("ext_14")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.6, 0, -13)
+
+[node name="BehindBoxes2" parent="Props" unique_id=1961980453 instance=ExtResource("ext_14")]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 14.7, 0, -11.6)
+
+[node name="BehindLampGalleryConsole" parent="Props" unique_id=343591295 instance=ExtResource("ext_33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 0, 8)
+
+[node name="BehindLampGalleryModel" parent="Props" unique_id=390783069 instance=ExtResource("ext_33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.1, 0, 1)
+
+[node name="BehindLampGalleryEnd" parent="Props" unique_id=2053178819 instance=ExtResource("ext_33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 0, 13.2)
+
+[node name="BehindLampGalleryDoor" parent="Props" unique_id=1182873568 instance=ExtResource("ext_33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 0, -3.4)
+
+[node name="BehindLampStoresShelves" parent="Props" unique_id=1088987606 instance=ExtResource("ext_33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 0, -13.3)
+
+[node name="BehindLampStoresBusts" parent="Props" unique_id=959422925 instance=ExtResource("ext_33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -13)
+
+[node name="BehindLampStoresMiddle" parent="Props" unique_id=2011887115 instance=ExtResource("ext_33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, -9.9)
+
+[node name="BehindLampStoresCopier" parent="Props" unique_id=1628085182 instance=ExtResource("ext_33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, -6.7)
+
+[node name="BehindLampStoresDoors" parent="Props" unique_id=961574723 instance=ExtResource("ext_33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0, -12)
+
+[node name="BehindLampOfficeWest" parent="Props" unique_id=1795318891 instance=ExtResource("ext_33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 0, -10.4)
+
+[node name="BehindLampOfficeWall" parent="Props" unique_id=1795314296 instance=ExtResource("ext_33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -6.5)
+
+[node name="BehindLampOfficeCatalog" parent="Props" unique_id=1308276323 instance=ExtResource("ext_33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, -6.6)
+
+[node name="BehindLampOfficeAsker" parent="Props" unique_id=1237868670 instance=ExtResource("ext_33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 0, -12.6)
+
+[node name="BehindLampOfficeProgram" parent="Props" unique_id=1577084512 instance=ExtResource("ext_33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, -7.4)
+
+[node name="BehindLampOfficeHandles" parent="Props" unique_id=1316157191 instance=ExtResource("ext_33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, -7.2)
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 
@@ -1711,6 +1970,363 @@ light_energy = 1.04
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
+omni_attenuation = 0.8
+
+[node name="BehindGalleryConsole" type="SpotLight3D" parent="Lights" unique_id=33496844]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 18.2, 2.5, 8)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 3.146
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 5.5
+spot_attenuation = 0.8
+spot_angle = 58.0
+
+[node name="BehindGalleryModel" type="SpotLight3D" parent="Lights" unique_id=213020330]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 19.1, 2.5, 1)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 6.292
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 5.5
+spot_attenuation = 0.8
+spot_angle = 58.0
+
+[node name="BehindGalleryEnd" type="SpotLight3D" parent="Lights" unique_id=1879481552]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 18.6, 2.5, 13.2)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 4.576
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 5.5
+spot_attenuation = 0.8
+spot_angle = 58.0
+
+[node name="BehindGalleryDoor" type="SpotLight3D" parent="Lights" unique_id=1893314701]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 18.5, 2.5, -3.4)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 3.432
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 5.5
+spot_attenuation = 0.8
+spot_angle = 58.0
+
+[node name="BehindStoresShelves" type="SpotLight3D" parent="Lights" unique_id=1665268163]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 11.2, 2.5, -13.3)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 6.864
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 5.5
+spot_attenuation = 0.8
+spot_angle = 58.0
+
+[node name="BehindStoresBusts" type="SpotLight3D" parent="Lights" unique_id=1669864058]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 16, 2.5, -13)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 6.864
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 5.5
+spot_attenuation = 0.8
+spot_angle = 58.0
+
+[node name="BehindStoresMiddle" type="SpotLight3D" parent="Lights" unique_id=1834124376]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 12.4, 2.5, -9.9)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 5.72
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 5.5
+spot_attenuation = 0.8
+spot_angle = 58.0
+
+[node name="BehindStoresCopier" type="SpotLight3D" parent="Lights" unique_id=1450322443]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 13.4, 2.5, -6.7)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 5.72
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 5.5
+spot_attenuation = 0.8
+spot_angle = 58.0
+
+[node name="BehindStoresDoors" type="SpotLight3D" parent="Lights" unique_id=1672015856]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 18.4, 2.5, -12)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 5.148
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 5.5
+spot_attenuation = 0.8
+spot_angle = 58.0
+
+[node name="BehindOfficeWest" type="SpotLight3D" parent="Lights" unique_id=1621621624]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -3.3, 2.5, -10.4)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 7.436
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 5.5
+spot_attenuation = 0.8
+spot_angle = 58.0
+
+[node name="BehindOfficeWall" type="SpotLight3D" parent="Lights" unique_id=1621617029]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -2, 2.5, -6.5)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 7.436
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 5.5
+spot_attenuation = 0.8
+spot_angle = 58.0
+
+[node name="BehindOfficeCatalog" type="SpotLight3D" parent="Lights" unique_id=1884556880]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 2.6, 2.5, -6.6)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 6.292
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 5.5
+spot_attenuation = 0.8
+spot_angle = 58.0
+
+[node name="BehindOfficeAsker" type="SpotLight3D" parent="Lights" unique_id=1948309803]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 5.9, 2.5, -12.6)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 6.292
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 5.5
+spot_attenuation = 0.8
+spot_angle = 58.0
+
+[node name="BehindOfficeProgram" type="SpotLight3D" parent="Lights" unique_id=5881421]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -6.4, 2.5, -7.4)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 4.004
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 5.5
+spot_attenuation = 0.8
+spot_angle = 58.0
+
+[node name="BehindOfficeHandles" type="SpotLight3D" parent="Lights" unique_id=1892437748]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 6.6, 2.5, -7.2)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 5.72
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 5.5
+spot_attenuation = 0.8
+spot_angle = 58.0
+
+[node name="BehindWallQuestions1" type="SpotLight3D" parent="Lights" unique_id=1203278773]
+transform = Transform3D(-1, 6.4967786e-08, -5.8497253e-08, 0, 0.66913056, 0.74314487, 8.742278e-08, 0.74314487, -0.66913056, -2.6, 3.6, -7)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 5.2
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 6.0
+spot_attenuation = 0.8
+spot_angle = 34.0
+
+[node name="BehindWallQuestions2" type="SpotLight3D" parent="Lights" unique_id=1203278774]
+transform = Transform3D(-1, 6.4967786e-08, -5.8497253e-08, 0, 0.66913056, 0.74314487, 8.742278e-08, 0.74314487, -0.66913056, -0.6, 3.6, -7)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 5.2
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 6.0
+spot_attenuation = 0.8
+spot_angle = 34.0
+
+[node name="BehindWallCatalog" type="SpotLight3D" parent="Lights" unique_id=1702273012]
+transform = Transform3D(-1, 6.4967786e-08, -5.8497253e-08, 0, 0.66913056, 0.74314487, 8.742278e-08, 0.74314487, -0.66913056, 2.8, 3.6, -7.2)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 4.68
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 6.0
+spot_attenuation = 0.8
+spot_angle = 34.0
+
+[node name="BehindWallCalm" type="SpotLight3D" parent="Lights" unique_id=1878803990]
+transform = Transform3D(-4.371139e-08, -0.74314487, 0.66913056, 0, 0.66913056, 0.74314487, -1, 3.2483893e-08, -2.9248627e-08, -6, 3.6, -9.9)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 4.68
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 6.0
+spot_attenuation = 0.8
+spot_angle = 32.0
+
+[node name="BehindWallHandles" type="SpotLight3D" parent="Lights" unique_id=1710153880]
+transform = Transform3D(1.1924881e-08, 0.74314487, -0.66913056, 0, 0.66913056, 0.74314487, 1, -8.861914e-09, 7.979302e-09, 6.2, 3.6, -7.2)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 4.68
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 6.0
+spot_attenuation = 0.8
+spot_angle = 32.0
+
+[node name="BehindWallAsker" type="SpotLight3D" parent="Lights" unique_id=1869263311]
+transform = Transform3D(1, 0, 0, 0, 0.66913056, 0.74314487, 0, -0.74314487, 0.66913056, 6.6, 3.6, -12.2)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 3.64
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 6.0
+spot_attenuation = 0.8
+spot_angle = 30.0
+
+[node name="BehindWallShelves" type="SpotLight3D" parent="Lights" unique_id=1147488851]
+transform = Transform3D(1, 0, 0, 0, 0.66913056, 0.74314487, 0, -0.74314487, 0.66913056, 10.6, 3.6, -12.6)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 6.24
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 6.0
+spot_attenuation = 0.8
+spot_angle = 46.0
+
+[node name="BehindWallBusts1" type="SpotLight3D" parent="Lights" unique_id=1597958267]
+transform = Transform3D(1, 0, 0, 0, 0.66913056, 0.74314487, 0, -0.74314487, 0.66913056, 14.8, 3.6, -12.5)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 5.72
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 6.0
+spot_attenuation = 0.8
+spot_angle = 40.0
+
+[node name="BehindWallBusts2" type="SpotLight3D" parent="Lights" unique_id=1597958268]
+transform = Transform3D(1, 0, 0, 0, 0.66913056, 0.74314487, 0, -0.74314487, 0.66913056, 16.8, 3.6, -12.5)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 5.72
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 6.0
+spot_attenuation = 0.8
+spot_angle = 40.0
+
+[node name="BehindWallDoors" type="SpotLight3D" parent="Lights" unique_id=1872682112]
+transform = Transform3D(1.1924881e-08, 0.74314487, -0.66913056, 0, 0.66913056, 0.74314487, 1, -8.861914e-09, 7.979302e-09, 17.8, 3.6, -12.5)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 4.16
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 6.0
+spot_attenuation = 0.8
+spot_angle = 46.0
+
+[node name="BehindWallChairs" type="SpotLight3D" parent="Lights" unique_id=1621017875]
+transform = Transform3D(-0.81915206, -0.4262504, 0.38379753, 0, 0.66913056, 0.74314487, -0.57357645, 0.6087487, -0.54811966, 11.8, 3.6, -9.6)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 5.72
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 6.0
+spot_attenuation = 0.8
+spot_angle = 40.0
+
+[node name="BehindWallCopier" type="SpotLight3D" parent="Lights" unique_id=1629857947]
+transform = Transform3D(-1, 6.4967786e-08, -5.8497253e-08, 0, 0.66913056, 0.74314487, 8.742278e-08, 0.74314487, -0.66913056, 13.4, 3.6, -7.5)
+light_color = Color(1, 0.8627451, 0.68235296, 1)
+light_energy = 4.16
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+spot_range = 6.0
+spot_attenuation = 0.8
+spot_angle = 34.0
+
+[node name="BehindOfficeAir_1_1" type="OmniLight3D" parent="Lights" unique_id=1759679185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.2, -10)
+light_color = Color(0.8117647, 0.8862745, 0.9490196, 1)
+light_energy = 0.78
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 9.0
+omni_attenuation = 0.8
+
+[node name="BehindOfficeAir_2_1" type="OmniLight3D" parent="Lights" unique_id=1759680274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 3.2, -10)
+light_color = Color(0.8117647, 0.8862745, 0.9490196, 1)
+light_energy = 0.78
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 9.0
+omni_attenuation = 0.8
+
+[node name="BehindStoresAir_1_1" type="OmniLight3D" parent="Lights" unique_id=2095174629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.2, -10)
+light_color = Color(0.8117647, 0.8862745, 0.9490196, 1)
+light_energy = 0.78
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 9.0
+omni_attenuation = 0.8
+
+[node name="BehindStoresAir_2_1" type="OmniLight3D" parent="Lights" unique_id=2095175718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.2, -10)
+light_color = Color(0.8117647, 0.8862745, 0.9490196, 1)
+light_energy = 0.78
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 9.0
+omni_attenuation = 0.8
+
+[node name="BehindGalleryAir_1_1" type="OmniLight3D" parent="Lights" unique_id=1514672789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 3.2, -1)
+light_color = Color(0.8117647, 0.8862745, 0.9490196, 1)
+light_energy = 0.416
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.0
+omni_attenuation = 0.8
+
+[node name="BehindGalleryAir_1_2" type="OmniLight3D" parent="Lights" unique_id=1514672790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 3.2, 12)
+light_color = Color(0.8117647, 0.8862745, 0.9490196, 1)
+light_energy = 0.416
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.0
 omni_attenuation = 0.8
 
 [node name="Reflections" type="Node3D" parent="." unique_id=1611438272]

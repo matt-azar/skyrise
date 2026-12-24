@@ -25,6 +25,8 @@ const FLOOR := "res://data/floors/white_room.json"
 const DOOR := "#dfe4dc r0.45"
 const DARK := 0.12 # The exposure under the stars.
 const STAR_SECONDS := 9.0
+const DIMMEST := 0.4 # How far the lit floor can be turned down and up.
+const BRIGHTEST := 1.3
 
 var age := ARRIVED
 ## How many times the room has begun again.
@@ -33,6 +35,8 @@ var lives := 0
 var memory: Dictionary = {}
 var is_restored := false
 var stars := 0.0
+## How bright the lit floor is, set at the makers' console. 1 is as it was made.
+var glow := 1.0
 
 var _rooms: Array = []
 var _panels: ShaderMaterial
@@ -69,6 +73,7 @@ func _start() -> void:
 func _exit_tree() -> void:
 	_show_stars(0.0) # The sky and the panels outlive this floor.
 	_panels.set_shader_parameter(&"warmth", 0.0)
+	set_glow(1.0)
 
 
 func capture() -> Variant:
@@ -104,6 +109,12 @@ func set_age(to: int) -> void:
 	aged.emit(age)
 
 
+## Turns the lit floor up or down, within what the eyes can take.
+func set_glow(to: float) -> void:
+	glow = clampf(to, DIMMEST, BRIGHTEST)
+	_panels.set_shader_parameter(&"glow", glow)
+
+
 ## The floor clears, and then the room is new.
 func begin_again() -> void:
 	if _tween != null and _tween.is_running():
@@ -134,9 +145,21 @@ func is_watched(point: Vector3) -> bool:
 	var camera := get_viewport().get_camera_3d()
 	if camera == null or not camera.is_position_in_frustum(point):
 		return false
-	var query := PhysicsRayQueryParameters3D.create(camera.global_position, point, 1)
-	var hit := camera.get_world_3d().direct_space_state.intersect_ray(query)
-	return hit.is_empty() or (hit.position as Vector3).distance_to(point) < 0.8
+	var from := camera.global_position
+	for pane: int in 3:
+		var hit := camera.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, point, 1))
+		if hit.is_empty() or (hit.position as Vector3).distance_to(point) < 0.8:
+			return true
+		if not _is_glass(hit):
+			return false
+		from = (hit.position as Vector3) + (point - from).normalized() * 0.06 # On through the window.
+	return false
+
+
+func _is_glass(hit: Dictionary) -> bool:
+	var body := hit.collider as CollisionObject3D
+	var shape := body.shape_owner_get_owner(body.shape_find_owner(hit.shape)) as Node if body != null else null
+	return shape != null and String(shape.name).ends_with("GlassShape")
 
 
 ## The id in data/floors/white_room.json of the room the player is in, such as
