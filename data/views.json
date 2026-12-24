@@ -337,6 +337,7 @@
     { "name": "penthouse_studio_nights", "level": 81, "at": [-14.2, 1.67, -9.9], "yaw": -128, "pitch": -4 },
     { "name": "mall_atrium_up", "level": 14, "at": [-3.2, 1.67, 12.6], "yaw": -25, "pitch": 24 },
     { "name": "mall_gallery", "level": 15, "at": [-9.4, 1.67, 14.2], "yaw": -52, "pitch": -6 },
+    { "name": "mall_phone", "level": 15, "at": [3.5, 1.67, 12.95], "yaw": -148, "pitch": -11 },
     { "name": "mall_top", "level": 17, "at": [5.8, 1.67, 3.2], "yaw": 150, "pitch": -32 },
     { "name": "mall_back", "level": 15, "at": [-9, 1.67, -6.2], "yaw": -90, "pitch": -4 },
     { "name": "mall_marlowes_front", "level": 15, "at": [-7.3, 1.67, 8], "yaw": 70, "pitch": 4 },
