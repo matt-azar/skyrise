@@ -551,7 +551,22 @@
     { "name": "white_room_dark", "level": 21, "at": [-12.5, 1.67, -11], "yaw": 60, "pitch": -2 },
     { "name": "white_room_attempt_three", "level": 21, "at": [-18.8, 1.67, -9], "yaw": 215, "pitch": 5 },
     { "name": "white_room_attempt_two", "level": 21, "at": [-12, 1.67, 14], "yaw": 30, "pitch": 0 },
-    { "name": "white_room_attempt_one", "level": 21, "at": [-2.4, 1.67, 14], "yaw": 40, "pitch": -6 }
+    { "name": "white_room_attempt_one", "level": 21, "at": [-2.4, 1.67, 14], "yaw": 40, "pitch": -6 },
+    { "name": "white_room_bath_basins", "level": 21, "at": [12.6, 1.67, -1.9], "yaw": 0, "pitch": -8 },
+    { "name": "white_room_bath_tub", "level": 21, "at": [14.9, 1.67, 1.3], "yaw": 50, "pitch": -20 },
+    { "name": "white_room_bath_south", "level": 21, "at": [12.6, 1.67, -3.6], "yaw": 180, "pitch": -8 },
+    { "name": "white_room_bath_west", "level": 21, "at": [12.0, 1.67, -1.0], "yaw": 90, "pitch": -10 },
+    { "name": "white_room_bath_east", "level": 21, "at": [13.6, 1.67, 0.2], "yaw": 270, "pitch": -10 },
+    { "name": "white_room_bath_mirror", "level": 21, "at": [12.6, 1.67, -3.7], "yaw": 0, "pitch": 0, "station": "Generated/Props/BathMirror/Station", "use": true },
+    { "name": "white_room_bath_counter", "level": 21, "at": [12.6, 1.55, -4.15], "yaw": 0, "pitch": -45 },
+    { "name": "white_room_bath_toilet", "level": 21, "at": [15.6, 1.5, -1.3], "yaw": 285, "pitch": -28 },
+    { "name": "white_room_bath_scale", "level": 21, "at": [14.95, 0.5, -4.1], "yaw": 0, "pitch": -75 },
+    { "name": "white_room_bath_closet", "level": 21, "at": [7.5, 1.67, 2.35], "yaw": 82, "pitch": -10 },
+    { "name": "white_room_bath_closet_east", "level": 21, "at": [2.3, 1.67, 2.3], "yaw": 275, "pitch": -10 },
+    { "name": "white_room_bath_gowns", "level": 21, "at": [3.3, 1.5, 2.75], "yaw": 0, "pitch": -8 },
+    { "name": "white_room_bath_hats", "level": 21, "at": [5.6, 1.5, 2.8], "yaw": 0, "pitch": -8 },
+    { "name": "white_room_bath_chest", "level": 21, "at": [2.9, 1.6, 2.0], "yaw": 180, "pitch": -45 },
+    { "name": "white_room_bath_shelves", "level": 21, "at": [6.15, 1.5, 1.7], "yaw": 180, "pitch": -35 }
   ],
   "routes": [
     {"name": "hotel", "level": 22, "seconds": 16, "path": [[0, 1.67, 2.4, 180], [-5, 1.67, 7, 150], [-12, 1.67, 5.2, 120], [-13, 1.67, 9, 330], [-5, 1.67, 5.2, 270], [12, 1.67, 5.2, 230], [8.5, 1.67, 13, 60], [-8.5, 5.67, 12, 320], [-9, 5.67, -6, 300], [7, 5.67, -8, 80]]},

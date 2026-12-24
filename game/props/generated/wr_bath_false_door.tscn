@@ -1,0 +1,36 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://game/props/white_room/bath_oddity.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_7c803b09ed"]
+resource_name = "#dfe4dc r0.45"
+albedo_color = Color(0.8745098, 0.89411765, 0.8627451, 1)
+roughness = 0.45
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(50, 54)
+_surfaces = [{
+"aabb": AABB(-0.475, 0, 0.02, 0.95, 2.1, 0.012000002),
+"attribute_data": PackedByteArray("w/VoPya0Vz/D9Wg/2kvoPgrXIzwmtFc/CtcjPNpL6D7D9Wg/JrQXPMP1aD8T2ss+CtcjPCa0FzwK1yM8E9rLPgrXIzyrqmo/CtcjPAntZT/D9Wg/q6pqP8P1aD8J7WU/7FF4Pya0Vz+kcH0/JrRXP+xReD8mtBc8pHB9Pya0FzzD9Wg/L6F9P0jh+j4voX0/w/VoP47jeD9I4fo+juN4P/Yo3D4voX0/CtcjPC+hfT/2KNw+juN4PwrXIzyO43g/"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": SubResource("paint_7c803b09ed"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("MzPzvmZmBkBvEgM9MzPzPmZmBkBvEgM9MzPzvgAAAABvEgM9MzPzPgAAAABvEgM9MzPzPmZmBkAK16M8MzPzvmZmBkAK16M8MzPzPgAAAAAK16M8MzPzvgAAAAAK16M8MzPzPmZmBkBvEgM9MzPzPmZmBkAK16M8MzPzPgAAAABvEgM9MzPzPgAAAAAK16M8MzPzvmZmBkAK16M8MzPzvmZmBkBvEgM9MzPzvgAAAAAK16M8MzPzvgAAAABvEgM9MzPzPmZmBkBvEgM9MzPzvmZmBkBvEgM9MzPzPmZmBkAK16M8MzPzvmZmBkAK16M8MzPzvgAAAABvEgM9MzPzPgAAAABvEgM9MzPzvgAAAAAK16M8MzPzPgAAAAAK16M8/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}]
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.95, 2.1, 0.03)
+
+[node name="WrBathFalseDoor" type="StaticBody3D" unique_id=1552392795]
+script = ExtResource("ext_1")
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.015)
+shape = SubResource("box_2")
