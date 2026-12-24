@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/pier/food_taffy.gd" id="ext_1"]
+
+[node name="PierFoodTaffy" type="StaticBody3D" unique_id=1400527814]
+script = ExtResource("ext_1")
