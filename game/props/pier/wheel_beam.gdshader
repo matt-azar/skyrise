@@ -7,7 +7,8 @@ uniform float strength = 0.075;
 void fragment() {
 	// The sheet widens, so UV.x bends inside each triangle. A soft edge hides that.
 	float across = 1.0 - smoothstep(0.0, 0.5, abs(UV.x - 0.5));
-	float face = abs(dot(normalize(cross(dFdx(VERTEX), dFdy(VERTEX))), normalize(VERTEX)));
-	ALBEDO = color * across * across * pow(1.0 - UV.y, 1.6) * strength * smoothstep(0.02, 0.4, face);
+	float face = abs(dot(normalize(NORMAL), VIEW)); // A sheet seen from its edge would show as a line.
+	float fade = clamp(1.0 - UV.y, 0.0, 1.0);
+	ALBEDO = color * across * across * fade * fade * strength * smoothstep(0.02, 0.4, face);
 	ALPHA = 1.0;
 }

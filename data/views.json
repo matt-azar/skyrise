@@ -566,8 +566,8 @@
     { "name": "pier_wheel_slide_mid", "level": 37, "at": [9.0, 1.67, -7.2], "yaw": -40, "pitch": -4 },
     { "name": "pier_wheel_slide_foot", "level": 35, "at": [10.6, 1.67, -5.4], "yaw": -22, "pitch": 4 },
     { "name": "pier_wheel_lantern", "level": 38, "at": [9.0, 1.67, -7.4], "yaw": -45, "pitch": 6 },
-    { "name": "pier_wheel_slide_ride", "level": 38, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/WheelSlide/Seat", "use": true },
     { "name": "pier_wheel_climb", "level": 35, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/WheelSlide/Ladder", "use": true },
+    { "name": "pier_wheel_slide_ride", "level": 38, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/WheelSlide/Seat", "use": true },
     { "name": "pier_wheel_ladder", "level": 35, "at": [12.7, 1.67, -10.4], "yaw": 0, "pitch": 30 }
   ],
   "routes": [

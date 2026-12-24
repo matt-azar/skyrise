@@ -8,7 +8,7 @@ from pier_kit import *
 
 PI = math.pi
 CI, TI, II, KI = RUSTY["cream"], RUSTY["teal"], RUSTY["iron"], RUSTY["coral"]
-BARE = "#8c7b66 r0.92" # Wood with the paint gone.
+BARE = "pier_boards" # Wood with the paint gone.
 OIL = "#15120f r0.25"
 RUBBER = "#1c1b1a r0.85"
 
@@ -361,14 +361,13 @@ def lantern():
 
 
 def chute():
+    """The sides, rail and brackets. The bed is a model: tools/assets/pier_wheel.py shapes it."""
     path = chute_path(12)
     parts = []
     for i in range(len(path) - 1):
         p, q = path[i], path[i + 1]
         flat = i < 4 or i >= len(path) - 11
         long = 1.03 if flat else 1.16 # Long enough to close the outer edge of the bend.
-        parts.append(on_bed(p, q, 2 * CHUTE, 0.03, 0, -0.035, "#7a5f43 r0.6", long))
-        parts.append(on_bed(p, q, 0.44, 0.008, 0.03, -0.007, "#a5865c r0.32", long)) # Polished by coir mats.
         # The bend goes to the left, so the tower is on the +side of the board and the drop on the other.
         parts.append(on_bed(p, q, 0.025, 0.2, CHUTE, -0.03, WALL["teal"], 1.04))
         if i != 47:
@@ -474,6 +473,7 @@ PROPS = {
     "pier_wheel_ride": wheel_still(),
     "pier_wheel_height": height_board(),
     "pier_wheel_slide": prop(shell() + lantern() + chute() + landing_stage() + ladder_room() + slide_fences(), script="pier/wheel_slide", merge=True,
+                             models=[{"scene": "res://art/models/pier_wheel/chute.glb", "at": [0, 0, 0]}],
                              seats=[{"at": [1.0, 0.48, -0.55], "yaw": -61, "size": [0.4, 0.6, 0.4]}]),
     "pier_wheel_slide_gate": slide_gate(),
     "pier_wheel_mat_pile": mat_pile(),
@@ -525,7 +525,7 @@ VIEWS = [
     {"name": "slide_mid", "level": 37, "at": [9.0, 1.67, -7.2], "yaw": -40, "pitch": -4},
     {"name": "slide_foot", "level": 35, "at": [10.6, 1.67, -5.4], "yaw": -22, "pitch": 4},
     {"name": "lantern", "level": 38, "at": [9.0, 1.67, -7.4], "yaw": -45, "pitch": 6},
-    {"name": "slide_ride", "level": 38, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/WheelSlide/Seat", "use": True},
     {"name": "climb", "level": 35, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/WheelSlide/Ladder", "use": True},
+    {"name": "slide_ride", "level": 38, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/WheelSlide/Seat", "use": True},
     {"name": "ladder", "level": 35, "at": [12.7, 1.67, -10.4], "yaw": 0, "pitch": 30},
 ]

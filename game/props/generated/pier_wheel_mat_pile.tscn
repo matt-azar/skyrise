@@ -1,9 +1,6 @@
 [gd_scene format=4]
 
-[sub_resource type="StandardMaterial3D" id="paint_416ad42659"]
-resource_name = "#8c7b66 r0.92"
-albedo_color = Color(0.54901963, 0.48235294, 0.4, 1)
-roughness = 0.92
+[ext_resource type="Material" path="res://art/materials/pier_boards.tres" id="ext_1"]
 
 [sub_resource type="StandardMaterial3D" id="paint_a46b28caa1"]
 resource_name = "#7c5f3d r1"
@@ -35,7 +32,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_416ad42659"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,

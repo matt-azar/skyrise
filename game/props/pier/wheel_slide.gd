@@ -284,6 +284,7 @@ func _beam(side: float) -> void:
 		var corners: Array[Vector3] = [across * -0.16, across * 0.16, across * 1.3 + Vector3(0, 0, FAR), across * -1.3 + Vector3(0, 0, FAR)]
 		var places: Array[Vector2] = [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]
 		for i: int in [0, 1, 2, 0, 2, 3]:
+			tool.set_normal(across.cross(Vector3.BACK))
 			tool.set_uv(places[i])
 			tool.add_vertex(corners[i])
 	var paint := ShaderMaterial.new()
