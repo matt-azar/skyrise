@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/bowling/bar_sputnik.gd" id="ext_1"]
+
+[node name="BowlingSputnikLamp" type="StaticBody3D" unique_id=1062820350]
+script = ExtResource("ext_1")

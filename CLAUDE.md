@@ -128,6 +128,13 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - A new noise for the foley room is a `foley_maker` with a sound from `art/sounds/`. Whatever is recorded there plays with The Haunted House.
 - `tools/theater/sounds.py`, `patterns.py` and `flipbooks.py` make the theater's sounds, wallpaper, carpet and flip books.
 
+## Bowling
+
+- `tools/floors/bowling_floor.py` lays out levels 8 and 9, and `bowling_lanes.py`, `_tables.py`, `_bar.py`, `_music.py` and `_concourse.py` write the props. Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/bowling/`.
+- The lane hall's floor drops 0.16 m past the foul line to make room for the gutters. Lanes stand at the foul line, 1.75 m apart, lane 1 to the west.
+- Lights that follow the shoe counter's switches join `bowling_cosmic`, `bowling_mirror_ball` or `bowling_sign`.
+- Jukebox records are in `data/bowling_records.json`. Both the tune and the recording must be public domain or CC0.
+
 ## Checking
 
 - Run `scripts/test` after every change. It takes about 20 seconds and tests real walking, riding, saving and reachability of every room.

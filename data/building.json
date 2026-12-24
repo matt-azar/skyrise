@@ -11,6 +11,8 @@
     { "level": 5, "label": "5", "name": "Full Fathom Aquarium", "floor": "aquarium", "storey": 1 },
     { "level": 6, "label": "6", "name": "Natural History Museum", "floor": "museum", "storey": 0 },
     { "level": 7, "label": "7", "name": "Natural History Museum", "floor": "museum", "storey": 1 },
+    { "level": 8, "label": "8", "name": "The Eleventh Frame", "floor": "bowling" },
+    { "level": 9, "label": "9", "name": "The Lounge", "floor": "bowling", "storey": 1 },
     { "level": 10, "label": "10", "name": "Movie theater", "floor": "theater" },
     { "level": 12, "label": "12", "name": "Arcade", "floor": "arcade" },
     { "level": 26, "label": "26", "name": "Vesper Mutual, 1986", "floor": "office80", "storey": 0 },
