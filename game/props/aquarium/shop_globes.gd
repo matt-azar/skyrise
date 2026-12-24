@@ -42,11 +42,11 @@ static func make_globe(kind: int) -> Node3D:
 				var way := Vector3(sin(TAU * i / 8.0), 0, cos(TAU * i / 8.0))
 				mesh.limb([way * 0.005 + Vector3(0, 0.054, 0), way * 0.016 + Vector3(0, 0.044, 0), way * 0.026 + Vector3(0, 0.041, 0), way * 0.029 + Vector3(0, 0.047, 0)], [Vector2.ONE * 0.004, Vector2.ONE * 0.003, Vector2.ONE * 0.0018, Vector2.ONE * 0.0008] as Array[Vector2], Color("b9543a"), 5)
 		"tower":
-			for step: Array in [[0.02, 0.03], [0.014, 0.018], [0.008, 0.009]]:
-				mesh.block(Vector3(step[0], step[1], step[0]), Vector3(0, 0.036 + [0.015, 0.039, 0.0525][[0.02, 0.014, 0.008].find(step[0])], 0), Color("5a7a86"))
+			mesh.block(Vector3(0.013, 0.049, 0.013), Vector3(0, 0.0605, 0), Color("5a7a86"))
+			mesh.block(Vector3(0.008, 0.005, 0.008), Vector3(0, 0.0875, 0), Color("5a7a86"))
 			mesh.rod([Vector3(0, 0.09, 0), Vector3(0, 0.103, 0)], 0.0008, Color("d9a45a"), 5)
 			for i: int in 14:
-				mesh.block(Vector3(0.002, 0.0025, 0.0205), Vector3(-0.0065 + (i % 4) * 0.0043, 0.041 + (i / 4) * 0.0065, 0), Color("ffd98a"))
+				mesh.block(Vector3(0.0018, 0.0025, 0.0135), Vector3(-0.0042 + (i % 3) * 0.0042, 0.041 + (i * 5 % 14) * 0.003, 0), Color("ffd98a"))
 		"shop": # A round table, four globes on it, and somebody standing there.
 			mesh.turned([Vector2(0.004, 0.0), Vector2(0.004, 0.016), Vector2(0.015, 0.016), Vector2(0.015, 0.018), Vector2(0, 0.018)], Vector3(0.006, 0.036, 0.0), Color("6a4028"), 14)
 			for i: int in 3:

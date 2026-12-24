@@ -113,30 +113,29 @@ class Drawing extends Control:
 		var unit := (size.y - 330.0) / 3.36
 		var middle := size.x * 0.4
 		draw_line(Vector2(60, foot), Vector2(size.x - 60, foot), LINE, 4.0)
-		var low := 0.0
-		for tier: Array in [[4, 0.57], [10, 0.524], [24, 0.486], [44, 0.452], [66, 0.424], [81, 0.4]]:
-			var high := Building.elevation(int(tier[0]) + 1) * 0.01
-			var wide := float(tier[1]) * unit
-			draw_rect(Rect2(middle - wide / 2.0, foot - high * unit, wide, (high - low) * unit), LINE, false, 3.0)
-			var count := 14
-			for i: int in range(1, count):
-				var x := middle - wide / 2.0 + wide * i / count
-				draw_line(Vector2(x, foot - high * unit), Vector2(x, foot - low * unit), Color(LINE, 0.55 if i % 2 == 0 else 0.25), 1.5)
-			low = high
-		var top := foot - low * unit
+		var shaft := 0.4 * unit
+		var top := foot - Building.elevation(82) * 0.01 * unit
+		draw_rect(Rect2(middle - shaft / 2.0, top, shaft, foot - top), LINE, false, 3.0)
+		for i: int in range(1, 14):
+			var x := middle - shaft / 2.0 + shaft * i / 14.0
+			draw_line(Vector2(x, top), Vector2(x, foot), Color(LINE, 0.55 if i % 2 == 0 else 0.25), 1.5)
 		for step: Array in [[0.3, 0.03], [0.2, 0.05], [0.11, 0.07]]:
 			var wide := float(step[0]) * unit
 			draw_rect(Rect2(middle - wide / 2.0, top - float(step[1]) * unit, wide, float(step[1]) * unit), LINE, false, 2.5)
 		draw_line(Vector2(middle, top - 0.07 * unit), Vector2(middle, top - 0.17 * unit), LINE, 3.0)
-		var last := INF
+		var called: Dictionary = Building.data().get("directory", {})
+		var last := foot + 18.0 # The first label clears the ground line.
 		for stop: Dictionary in Building.stops_above_ground():
-			if String(stop.floor) == "penthouse" and int(stop.get("storey", 0)) > 0:
-				continue
-			var y := foot - Building.elevation(int(stop.level)) * 0.01 * unit - 0.02 * unit
-			y = minf(y, last - 36.0) # Close levels keep their labels apart.
+			if int(stop.get("storey", 0)) > 0:
+				continue # One label for each floor, however many storeys it has.
+			var id := String(stop.floor)
+			var highest := String(Building.storeys(id)[-1].label)
+			var numbers := String(stop.label) if highest == String(stop.label) else "%s–%s" % [stop.label, highest]
+			var at := foot - Building.elevation(int(stop.level)) * 0.01 * unit - 0.02 * unit
+			var y := minf(at, last - 36.0) # Close floors keep their labels apart.
 			last = y
-			draw_line(Vector2(middle + 0.3 * unit, y), Vector2(middle + 0.44 * unit, y), LINE, 2.0)
-			draw_string(serif, Vector2(middle + 0.47 * unit, y + 9), "%s   %s" % [stop.label, Visited.name_of(stop)], HORIZONTAL_ALIGNMENT_LEFT, -1, 30, LINE)
+			draw_line(Vector2(middle + 0.215 * unit, at), Vector2(middle + 0.44 * unit, y), LINE, 2.0, true)
+			draw_string(serif, Vector2(middle + 0.47 * unit, y + 9), "%s   %s" % [numbers, called.get(id, stop.name) if Visited.has_floor(id) else Visited.UNKNOWN], HORIZONTAL_ALIGNMENT_LEFT, -1, 30, LINE)
 		draw_string(hand, Vector2(70, foot - 2.4 * unit), "no stairs drawn", HORIZONTAL_ALIGNMENT_LEFT, -1, 50, PENCIL)
 		draw_string(hand, Vector2(70, foot - 2.4 * unit + 54), "past 80. Built anyway.", HORIZONTAL_ALIGNMENT_LEFT, -1, 50, PENCIL)
 		draw_string(Lettering.font("deco"), Vector2(60, size.y - 62), "THE TOWER, 1 : 100", HORIZONTAL_ALIGNMENT_LEFT, -1, 58, LINE)
