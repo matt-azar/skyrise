@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bxc5ugvwd0lx8"]
+
+[ext_resource type="PackedScene" path="res://floors/greenhouse/floor.tscn" id="1_5wdod"]
+[ext_resource type="LightmapGIData" uid="uid://cpjtsm8yi8vk1" path="res://floors/greenhouse/light.lmbake" id="2_je4s5"]
+
+[node name="Greenhouse" type="Node3D" unique_id=1150762914]
+metadata/bake_key = "23c4b83feea2f4339fb30b48f7e74d14"
+
+[node name="Floor" parent="." unique_id=1704593581 instance=ExtResource("1_5wdod")]
+
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=1696533950]
+quality = 2
+light_data = ExtResource("2_je4s5")
