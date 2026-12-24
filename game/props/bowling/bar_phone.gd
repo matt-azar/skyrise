@@ -14,6 +14,10 @@ const ANSWERS: Array[String] = [
 ]
 
 var station_view: PropStation
+## Another bar's telephone may have its own.
+var own := OWN
+var answers: Array[String] = ANSWERS
+var paint := "#6e1d1e r0.2"
 
 var _receiver: Node3D
 var _rest: Transform3D
@@ -29,7 +33,6 @@ var _call := 0
 
 
 func _ready() -> void:
-	var paint := "#6e1d1e r0.2"
 	for x: float in [-0.06, 0.06]:
 		for z: float in [-0.028, 0.012]:
 			tube([Vector3(x, 0.1, z), Vector3(x, 0.124, z)], 0.007, paint)
@@ -128,7 +131,7 @@ func dial(digit: int) -> void:
 
 
 func _connect_call(mine: int) -> void:
-	if _dialed == OWN:
+	if _dialed == own:
 		_busy_tone.play()
 		Captions.say(self, "Busy. You are calling this phone.")
 		return
@@ -142,9 +145,13 @@ func _connect_call(mine: int) -> void:
 		return
 	sound("bowling_bar_receiver", Vector3(0, 0.2, 0.1), -20.0, 1.3)
 	_line.play()
-	Captions.say(self, ANSWERS[_answer % ANSWERS.size()])
+	_say(answers[_answer % answers.size()])
 	_answer += 1
 	fact("bar_phone")
+
+
+func _say(line: String) -> void:
+	Captions.say(self, line)
 
 
 ## Left alone, the tone gives up, and there is only a room somewhere.
