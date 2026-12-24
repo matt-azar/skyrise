@@ -35,6 +35,8 @@ var _small_done := false
 var _stop := false
 var _packed: Dictionary[String, Dictionary] = {}
 var _full: Dictionary[int, ImageTexture] = {}
+var _unpacked: Dictionary[int, Image] = {} # Ready to become one of `_full`.
+var _jobs: Array[int] = []
 
 
 static func of(node: Node) -> SecurityNet:
@@ -62,6 +64,9 @@ func _exit_tree() -> void:
 	if _task >= 0:
 		WorkerThreadPool.wait_for_task_completion(_task)
 		_task = -1
+	for job: int in _jobs:
+		WorkerThreadPool.wait_for_task_completion(job)
+	_jobs.clear()
 
 
 ## Divides cameras among cells, as the first of each and how many. Each floor has
@@ -192,7 +197,8 @@ func still(index: int) -> ImageTexture:
 	if not _full.has(index):
 		if _full.size() > 12: # Each is about 2 MB.
 			_full.clear()
-		var image := picture_of(index)
+		var image: Image = _unpacked[index] if _unpacked.has(index) else picture_of(index)
+		_unpacked.erase(index)
 		if image == null:
 			return null
 		_full[index] = ImageTexture.create_from_image(image)
@@ -205,6 +211,35 @@ func picture_of(index: int) -> Image:
 	var packed: PackedByteArray = (_packed.get(cameras[index].floor, {}) as Dictionary).get(cameras[index].id, PackedByteArray())
 	_lock.unlock()
 	return Cctv.unpack(packed)
+
+
+## Unpacks stills away from the main thread, then calls `action`, which can have
+## them from `still` without holding up a frame. Each takes about 10 ms.
+func when_unpacked(indexes: Array[int], action: Callable) -> void:
+	in_background(_unpack.bind(indexes), func(images: Dictionary[int, Image]) -> void:
+		_unpacked.merge(images, true)
+		action.call())
+
+
+func _unpack(indexes: Array[int]) -> Dictionary[int, Image]:
+	var images: Dictionary[int, Image] = {}
+	for index: int in indexes:
+		var image := picture_of(index)
+		if image != null:
+			image.convert(Image.FORMAT_RGBA8) # The card has no other, and converting there takes the main thread's time.
+			images[index] = image
+	return images
+
+
+## Runs `work` away from the main thread, then gives what it returns to `action`
+## on it. `work` must belong to this net or be static, as other props may go first.
+func in_background(work: Callable, action: Callable) -> void:
+	_jobs.append(WorkerThreadPool.add_task(func() -> void: _hand_over.call_deferred(work.call(), action)))
+
+
+func _hand_over(result: Variant, action: Callable) -> void:
+	if is_inside_tree() and action.is_valid():
+		action.call(result)
 
 
 ## The next small stills that are ready, at most `most`: pairs of index and Image.
