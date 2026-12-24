@@ -8,6 +8,7 @@ class_name FloorGenerator
 ## Rooms, walls, props and lights can sit on higher storeys of one tall scene,
 ## joined by wells, stairs and landings.
 ## The same data always gives the same bytes, so a rebuild shows only real changes.
+## SceneCache says which scenes can be left alone because nothing they use changed.
 
 const PROPS := "res://data/props.json"
 const MORE_PROPS := "res://data/props/" # One file for each floor that has its own.
@@ -31,21 +32,29 @@ const STAIR_DEPTH := 0.3 # From a step's inner corner down to the underside.
 const STEEPEST := 0.9 # Rise over run. The player slips at 1.
 const RAIL_HEIGHT := 0.95
 const RAIL_GAP := 0.12 # Between balusters.
+const ROUNDING := 0.00001 # Computers differ by this much in lightmap coordinates.
+const COORDINATES := "\"attribute_data\": PackedByteArray(\""
 const HIDING := 0.5 # Walls and slabs smaller than this do not hide what is behind.
 
 var problems := PackedStringArray()
 ## Where floor scenes go. Tests point this at a temporary folder.
 var floors_out := "res://floors/"
+## Build just these floors and the props on them. Empty means everything.
+var only := PackedStringArray()
+var cache := SceneCache.new()
 
 var _meshes: Dictionary[String, Mesh] = {}
 var _shapes: Dictionary[String, BoxShape3D] = {}
+var _scenes: Dictionary[String, PackedScene] = {}
 var _props: Dictionary = {}
+var _floors: Dictionary[String, Dictionary] = {}
 var _floor: Dictionary = {} # The one being built.
 
 
 ## Writes every generated scene that changed. Returns the paths written.
 func write_all() -> PackedStringArray:
 	var written := PackedStringArray()
+	_load()
 	# Props first, because floors instance their scenes.
 	for build: Callable in [build_props, build_floors]:
 		var scenes: Dictionary[String, String] = build.call()
@@ -54,8 +63,10 @@ func write_all() -> PackedStringArray:
 		for path: String in scenes:
 			if _store(path, scenes[path]):
 				written.append(path)
-	_remove_old_props()
-	for id: String in floor_ids():
+		cache.save()
+	if only.is_empty():
+		_remove_old_props()
+	for id: String in _floors:
 		var path := floors_out + id + "/floor.tscn"
 		if not FileAccess.file_exists(path):
 			_store(path, _starter_scene(id))
@@ -75,11 +86,14 @@ func _remove_old_props() -> void:
 ## Returns the scenes whose files do not match the data.
 func stale() -> PackedStringArray:
 	var result := PackedStringArray()
+	_load()
 	for build: Callable in [build_props, build_floors]:
 		var scenes: Dictionary[String, String] = build.call()
 		for path: String in scenes:
 			if FileAccess.get_file_as_string(path) != scenes[path]:
 				result.append(path)
+	if problems.is_empty():
+		cache.save()
 	return result
 
 
@@ -91,29 +105,96 @@ static func floor_ids() -> PackedStringArray:
 	return ids
 
 
+## The text of each prop's scene that is not known to be right already.
 func build_props() -> Dictionary[String, String]:
 	var result: Dictionary[String, String] = {}
-	_load_props()
+	if not problems.is_empty():
+		return result
+	var used := {}
+	for id: String in _floors:
+		for prop: Dictionary in _floors[id].get("props", []):
+			used[prop.kind] = true
 	for kind: String in _props:
 		var prop: Dictionary = _props[kind]
-		if not prop.has("scene"):
-			result[PROP_SCENES + kind + ".tscn"] = _to_text(_build_prop(kind, prop))
+		if not prop.has("scene") and (only.is_empty() or used.has(kind)):
+			_build(result, _scene_of(kind), [kind, prop], _build_prop.bind(kind, prop))
 	return result
 
 
+## The same for floors. Their props must be written first.
 func build_floors() -> Dictionary[String, String]:
 	var result: Dictionary[String, String] = {}
+	if not problems.is_empty():
+		return result
+	for id: String in _floors:
+		var data := _floors[id]
+		var kinds := {}
+		for prop: Dictionary in data.get("props", []):
+			kinds[prop.kind] = _scene_of(prop.kind)
+		var storeys := Building.storeys(id).size()
+		var lifts := range(storeys).map(func(storey: int) -> float: return Building.lift(id, storey))
+		_build(result, floors_out + id + "/generated.tscn", [data, kinds, lifts], _build_floor.bind(data))
+	return result
+
+
+func _build(result: Dictionary[String, String], path: String, inputs: Array, build: Callable) -> void:
+	var key := cache.key(inputs)
+	if not cache.is_current(path, key):
+		result[path] = _to_text(build.call())
+		var old := FileAccess.get_file_as_string(path) if FileAccess.file_exists(path) else ""
+		if _same_but_rounding(old, result[path]):
+			result[path] = old
+		cache.remember(path, key, result[path])
+
+
+## Whether two scenes differ at most by rounding in their meshes' lightmap
+## coordinates. Another computer's scene is then left alone, with its baked light.
+static func _same_but_rounding(old: String, new: String) -> bool:
+	if old.length() != new.length():
+		return false
+	var before := old.split(COORDINATES)
+	var after := new.split(COORDINATES)
+	if before.size() != after.size() or before[0] != after[0]:
+		return false
+	var changed: Array[int] = []
+	for i: int in range(1, after.size()):
+		if before[i] != after[i]:
+			var end := after[i].find("\"")
+			if before[i].substr(end) != after[i].substr(end):
+				return false
+			changed.append(i)
+	for i: int in changed:
+		var was := Marshalls.base64_to_raw(before[i].get_slice("\"", 0)).to_float32_array()
+		var now := Marshalls.base64_to_raw(after[i].get_slice("\"", 0)).to_float32_array()
+		if was.size() != now.size():
+			return false
+		for j: int in now.size():
+			if not absf(was[j] - now[j]) < ROUNDING: # Also when one is not a number.
+				return false
+	return true
+
+
+func _scene_of(kind: String) -> String:
+	return _props[kind].get("scene", PROP_SCENES + kind + ".tscn")
+
+
+## Reads and checks all the data, before anything slow.
+func _load() -> void:
 	_load_props()
+	_floors.clear()
+	for id: String in only:
+		if id not in floor_ids():
+			problems.append("no floor called %s" % id)
 	for id: String in floor_ids():
+		if not only.is_empty() and id not in only:
+			continue
 		var data := _read(FLOORS + id + ".json", "floor")
 		if data.is_empty():
 			continue
 		if data.id != id:
 			problems.append("%s.json: id is '%s'" % [id, data.id])
 		_check_names(id, data)
-		if problems.is_empty():
-			result[floors_out + id + "/generated.tscn"] = _to_text(_build_floor(data))
-	return result
+		_floors[id] = data
 
 
 func _load_props() -> void:
@@ -288,10 +369,8 @@ func _build_floor(data: Dictionary) -> Node3D:
 		_build_wall(walls, wall, data.height, data.get("baseboard", ""))
 	var props := _group(root, "Props")
 	for prop: Dictionary in data.get("props", []):
-		var definition: Dictionary = _props[prop.kind]
-		var path: String = definition.get("scene", PROP_SCENES + prop.kind + ".tscn")
 		for copy: Dictionary in _copies(prop):
-			var node := _instance(path)
+			var node := _instance(_scene_of(prop.kind))
 			node.name = copy.name
 			node.position = Vector3(copy.at.x, _lift(prop) + ground_at(data.rooms, copy.at, prop.get("storey", 0)) + prop.get("y", 0.0), copy.at.y)
 			var turn := float(prop.get("yaw", 0.0))
@@ -924,9 +1003,15 @@ func _solid(parent: Node3D, id: String, size: Vector3, at: Vector3) -> void:
 	parent.add_child(shape)
 
 
+## Reads each scene again only after a prop was written, because it is slow.
 func _instance(path: String) -> Node3D:
-	var scene := ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_REPLACE) as PackedScene
-	return scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE) as Node3D
+	if not _scenes.has(path):
+		_scenes[path] = ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_REPLACE) as PackedScene
+		if _scenes[path] == null:
+			problems.append("cannot load %s" % path)
+	if _scenes[path] == null:
+		return Node3D.new()
+	return _scenes[path].instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE) as Node3D
 
 
 func _group(root: Node3D, id: String) -> Node3D:
@@ -949,9 +1034,12 @@ func _to_text(root: Node3D) -> String:
 	scene.pack(root)
 	root.free()
 	var temporary := "user://generated-%d.tscn" % OS.get_process_id()
-	ResourceSaver.save(scene, temporary)
+	var error := ResourceSaver.save(scene, temporary)
 	var text := FileAccess.get_file_as_string(temporary)
 	DirAccess.remove_absolute(temporary)
+	# A full disk cuts the file short, and Godot doesn't always say so.
+	if error != OK or text.count("\n[node ") != scene.get_state().get_node_count() or not text.ends_with("\n"):
+		problems.append("could not save %s" % temporary)
 	return _settle_ids(text)
 
 
@@ -976,10 +1064,13 @@ func _settle_ids(text: String) -> String:
 			var node := node_pattern.search(lines[i])
 			var unique := (node.get_string(2) + "/" + node.get_string(1)).hash() & 0x7fffffff
 			lines[i] = unique_pattern.sub(lines[i], " unique_id=%d" % unique)
-	var result := "\n".join(lines)
-	for old: String in externals:
-		result = result.replace("ExtResource(\"%s\")" % old, "ExtResource(\"%s\")" % externals[old])
-	return result
+		if "ExtResource(\"" in lines[i]:
+			var parts := lines[i].split("ExtResource(\"")
+			for j: int in range(1, parts.size()):
+				var old := parts[j].get_slice("\"", 0)
+				parts[j] = externals.get(old, old) + parts[j].substr(old.length())
+			lines[i] = "ExtResource(\"".join(parts)
+	return "\n".join(lines)
 
 
 ## Puts external resources in path order. Godot's own order can change.
@@ -1021,9 +1112,19 @@ func _store(path: String, text: String) -> bool:
 	if FileAccess.file_exists(path) and FileAccess.get_file_as_string(path) == text:
 		return false
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
-	var file := FileAccess.open(path, FileAccess.WRITE)
-	file.store_string(text)
-	file.close()
+	# Moved into place when whole, so stopping half way never leaves a cut-short scene.
+	var temporary := "%s.%d.tmp" % [path, OS.get_process_id()]
+	var file := FileAccess.open(temporary, FileAccess.WRITE)
+	if file != null:
+		file.store_string(text)
+		file.close()
+	if FileAccess.get_md5(temporary) != text.md5_text() or DirAccess.rename_absolute(temporary, path) != OK:
+		problems.append("could not write %s" % path)
+		DirAccess.remove_absolute(temporary)
+		return false
+	if path.begins_with(PROP_SCENES): # Floors use it.
+		_scenes.clear()
+		cache.files_changed()
 	return true
 
 

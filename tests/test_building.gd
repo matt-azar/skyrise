@@ -127,6 +127,10 @@ func _flood(height: float) -> Dictionary[Vector3i, Vector3]:
 func _ground(space: PhysicsDirectSpaceState3D, near: Vector3) -> float:
 	var query := PhysicsRayQueryParameters3D.create(near + Vector3.UP * 0.4, near + Vector3.DOWN * 0.4, 1)
 	var hit := space.intersect_ray(query)
+	if hit.is_empty(): # A ray can pass exactly between two pieces of floor.
+		query.from += Vector3(0.01, 0, 0.01)
+		query.to += Vector3(0.01, 0, 0.01)
+		hit = space.intersect_ray(query)
 	return hit.position.y if not hit.is_empty() else NAN
 
 

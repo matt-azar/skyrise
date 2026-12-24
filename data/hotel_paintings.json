@@ -1,0 +1,272 @@
+{
+ "oxbow": {
+  "title": "View from Mount Holyoke, Northampton, Massachusetts, after a Thunderstorm—The Oxbow",
+  "artist": "Thomas Cole",
+  "date": "1836",
+  "shape": 1.4755
+ },
+ "landers_peak": {
+  "title": "The Rocky Mountains, Lander's Peak",
+  "artist": "Albert Bierstadt",
+  "date": "1863",
+  "shape": 1.6842
+ },
+ "aegean": {
+  "title": "The Aegean Sea",
+  "artist": "Frederic Edwin Church",
+  "date": "ca. 1877",
+  "shape": 1.5901
+ },
+ "andes": {
+  "title": "Heart of the Andes",
+  "artist": "Frederic Edwin Church",
+  "date": "1859",
+  "shape": 1.8351
+ },
+ "goblet": {
+  "title": "The Titan's Goblet",
+  "artist": "Thomas Cole",
+  "date": "1833",
+  "shape": 0.8359
+ },
+ "madame_x": {
+  "title": "Madame X",
+  "artist": "John Singer Sargent",
+  "date": "1883–84",
+  "shape": 0.5781
+ },
+ "dance_class": {
+  "title": "The Dance Class",
+  "artist": "Edgar Degas",
+  "date": "1874",
+  "shape": 0.9258
+ },
+ "water_pitcher": {
+  "title": "Young Woman with a Water Pitcher",
+  "artist": "Johannes Vermeer",
+  "date": "ca. 1662",
+  "shape": 0.8867
+ },
+ "wheat_field": {
+  "title": "Wheat Field with Cypresses",
+  "artist": "Vincent van Gogh",
+  "date": "1889",
+  "shape": 1.2626
+ },
+ "card_players": {
+  "title": "The Card Players",
+  "artist": "Paul Cézanne",
+  "date": "1890–92",
+  "shape": 1.2626
+ },
+ "musicians": {
+  "title": "The Musicians",
+  "artist": "Caravaggio",
+  "date": "1597",
+  "shape": 1.2946
+ },
+ "sideshow": {
+  "title": "Circus Sideshow",
+  "artist": "Georges Seurat",
+  "date": "1887–88",
+  "shape": 1.5081
+ },
+ "horse_fair": {
+  "title": "The Horse Fair",
+  "artist": "Rosa Bonheur",
+  "date": "1852–55",
+  "shape": 2.0521
+ },
+ "thunder_storm": {
+  "title": "Approaching Thunder Storm",
+  "artist": "Martin Johnson Heade",
+  "date": "1859",
+  "shape": 1.5876
+ },
+ "fortune_teller": {
+  "title": "The Fortune-Teller",
+  "artist": "Georges de La Tour",
+  "date": "probably 1630s",
+  "shape": 1.2147
+ },
+ "great_wave": {
+  "title": "Under the Wave off Kanagawa",
+  "artist": "Katsushika Hokusai",
+  "date": "ca. 1830–32",
+  "shape": 1.4993
+ },
+ "whalers": {
+  "title": "Whalers",
+  "artist": "Joseph Mallord William Turner",
+  "date": "ca. 1845",
+  "shape": 1.3421
+ },
+ "lion": {
+  "title": "The Repast of the Lion",
+  "artist": "Henri Rousseau",
+  "date": "ca. 1907",
+  "shape": 1.4302
+ },
+ "island": {
+  "title": "Island of the Dead",
+  "artist": "Arnold Böcklin",
+  "date": "1880",
+  "shape": 1.6254
+ },
+ "skull": {
+  "title": "Still Life with a Skull and a Writing Quill",
+  "artist": "Pieter Claesz",
+  "date": "1628",
+  "shape": 1.4949
+ },
+ "flowers": {
+  "title": "A Vase of Flowers",
+  "artist": "Margareta Haverman",
+  "date": "1716",
+  "shape": 0.7627
+ },
+ "moon_gazers": {
+  "title": "Two Men Contemplating the Moon",
+  "artist": "Caspar David Friedrich",
+  "date": "ca. 1825–30",
+  "shape": 1.2412
+ },
+ "moonlight": {
+  "title": "Moonlight, Strandgade 30",
+  "artist": "Vilhelm Hammershøi",
+  "date": "1900–1906",
+  "shape": 1.258
+ },
+ "gulf_stream": {
+  "title": "The Gulf Stream",
+  "artist": "Winslow Homer",
+  "date": "1899; reworked by 1906",
+  "shape": 1.6358
+ },
+ "northeaster": {
+  "title": "Northeaster",
+  "artist": "Winslow Homer",
+  "date": "1895; reworked by 1901",
+  "shape": 1.4692
+ },
+ "berceuse": {
+  "title": "La Berceuse",
+  "artist": "Vincent van Gogh",
+  "date": "1889",
+  "shape": 0.79
+ },
+ "straw_hat": {
+  "title": "Self-Portrait with a Straw Hat",
+  "artist": "Vincent van Gogh",
+  "date": "1887",
+  "shape": 0.7998
+ },
+ "orion": {
+  "title": "Blind Orion Searching for the Rising Sun",
+  "artist": "Nicolas Poussin",
+  "date": "1658",
+  "shape": 1.5445
+ },
+ "saddle_horse": {
+  "title": "Saddle Horse in Farm Yard",
+  "artist": "Winslow Homer",
+  "date": "ca. 1870–75",
+  "shape": 1.2488
+ },
+ "beeches": {
+  "title": "The Beeches",
+  "artist": "Asher Brown Durand",
+  "date": "1845",
+  "shape": 0.7969
+ },
+ "delaware": {
+  "title": "Washington Crossing the Delaware",
+  "artist": "Emanuel Leutze",
+  "date": "1851",
+  "shape": 1.7239
+ },
+ "harvesters": {
+  "title": "The Harvesters",
+  "artist": "Pieter Bruegel the Elder",
+  "date": "1565",
+  "shape": 1.3653
+ },
+ "venice": {
+  "title": "Venice, from the Porch of Madonna della Salute",
+  "artist": "Joseph Mallord William Turner",
+  "date": "ca. 1835",
+  "shape": 1.3491
+ },
+ "boulevard": {
+  "title": "The Boulevard Montmartre on a Winter Morning",
+  "artist": "Camille Pissarro",
+  "date": "1897",
+  "shape": 1.2442
+ },
+ "twilight": {
+  "title": "Twilight in the Wilderness",
+  "artist": "Frederic Edwin Church",
+  "date": "1860",
+  "shape": 1.6168
+ },
+ "race_track": {
+  "title": "The Race Track",
+  "artist": "Albert Pinkham Ryder",
+  "date": "c. 1896–1908",
+  "shape": 1.2727
+ },
+ "tiger": {
+  "title": "Fight Between a Tiger and a Buffalo",
+  "artist": "Henri Rousseau",
+  "date": "1908",
+  "shape": 1.1196
+ },
+ "schroon": {
+  "title": "View of Schroon Mountain, Essex County, New York, After a Storm",
+  "artist": "Thomas Cole",
+  "date": "1838",
+  "shape": 1.6437
+ },
+ "redon_flowers": {
+  "title": "Vase of Flowers",
+  "artist": "Odilon Redon",
+  "date": "c. 1905",
+  "shape": 0.7309
+ },
+ "paris_street": {
+  "title": "Paris Street; Rainy Day",
+  "artist": "Gustave Caillebotte",
+  "date": "1877",
+  "shape": 1.2942
+ },
+ "moulin_rouge": {
+  "title": "At the Moulin Rouge",
+  "artist": "Henri de Toulouse-Lautrec",
+  "date": "1892–95",
+  "shape": 1.149
+ },
+ "bedroom": {
+  "title": "The Bedroom",
+  "artist": "Vincent van Gogh",
+  "date": "1889",
+  "shape": 1.2842
+ },
+ "nocturne": {
+  "title": "Nocturne: Blue and Gold—Southampton Water",
+  "artist": "James McNeill Whistler",
+  "date": "1872",
+  "shape": 1.5267
+ },
+ "herring_net": {
+  "title": "The Herring Net",
+  "artist": "Winslow Homer",
+  "date": "1885",
+  "shape": 1.6423
+ },
+ "two_sisters": {
+  "title": "Two Sisters",
+  "artist": "Pierre-Auguste Renoir",
+  "date": "1881",
+  "shape": 0.8018
+ }
+}

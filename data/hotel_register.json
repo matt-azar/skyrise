@@ -1,0 +1,337 @@
+{
+ "pages": [
+  {
+   "year": "1931",
+   "rows": [
+    {
+     "day": "May 2",
+     "name": "Mr. & Mrs. C. Aldous",
+     "from": "Boston",
+     "room": "2407",
+     "pen": 0
+    },
+    {
+     "day": "May 2",
+     "name": "Lionel Tack",
+     "from": "Chicago",
+     "room": "2402",
+     "pen": 1
+    },
+    {
+     "day": "June 12",
+     "name": "Mrs. E. Strand",
+     "from": "Albany, two nights",
+     "room": "2506",
+     "pen": 2
+    },
+    {
+     "day": "June 30",
+     "name": "Rev. P. Oakes",
+     "from": "Hartford",
+     "room": "2404",
+     "pen": 3
+    },
+    {
+     "day": "Aug 9",
+     "name": "The Marsh Sisters",
+     "from": "On tour",
+     "room": "2501",
+     "pen": 1
+    },
+    {
+     "day": "Oct 31",
+     "name": "Ivy",
+     "from": "Downstairs",
+     "room": "2405",
+     "pen": 4
+    },
+    {
+     "day": "Nov 1",
+     "name": "F. Dunmore",
+     "from": "Philadelphia",
+     "room": "2403",
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "year": "1938",
+   "rows": [
+    {
+     "day": "Jan 4",
+     "name": "Capt. R. Sorrel",
+     "from": "At sea",
+     "room": "2502",
+     "pen": 3
+    },
+    {
+     "day": "Feb 17",
+     "name": "Miss Agnes Whitlow",
+     "from": "Baltimore",
+     "room": "2406",
+     "pen": 2
+    },
+    {
+     "day": "Feb 17",
+     "name": "Miss Agnes Whitlow",
+     "from": "Baltimore",
+     "room": "2406",
+     "pen": 2
+    },
+    {
+     "day": "July 8",
+     "name": "H. Bell & party",
+     "from": "Cleveland",
+     "room": "2407",
+     "pen": 1
+    },
+    {
+     "day": "Sept 21",
+     "name": "Prof. Imre Kasko",
+     "from": "Vienna",
+     "room": "2505",
+     "pen": 0
+    },
+    {
+     "day": "Oct 31",
+     "name": "Ivy",
+     "from": "Downstairs",
+     "room": "2405",
+     "pen": 4
+    }
+   ]
+  },
+  {
+   "year": "1949",
+   "rows": [
+    {
+     "day": "Mar 3",
+     "name": "Dorothy Lane",
+     "from": "St. Louis",
+     "room": "2401",
+     "pen": 2
+    },
+    {
+     "day": "Mar 19",
+     "name": "Mr. Vernon Teague",
+     "from": "Pittsburgh",
+     "room": "2404",
+     "pen": 0
+    },
+    {
+     "day": "June 14",
+     "name": "Mr. Strand",
+     "from": "Albany, looking for his wife",
+     "room": "2505",
+     "pen": 3
+    },
+    {
+     "day": "Aug 2",
+     "name": "The Cutler family",
+     "from": "Detroit",
+     "room": "2407",
+     "pen": 1
+    },
+    {
+     "day": "Oct 31",
+     "name": "Ivy",
+     "from": "Downstairs",
+     "room": "2405",
+     "pen": 4
+    },
+    {
+     "day": "Dec 24",
+     "name": "N. Klaus",
+     "from": "North",
+     "room": "2513",
+     "pen": 3
+    }
+   ]
+  },
+  {
+   "year": "1962",
+   "rows": [
+    {
+     "day": "Apr 6",
+     "name": "J. P. Farrow",
+     "from": "New Haven",
+     "room": "2402",
+     "pen": 1
+    },
+    {
+     "day": "Apr 7",
+     "name": "Mrs. J. P. Farrow",
+     "from": "New Haven",
+     "room": "2502",
+     "pen": 2
+    },
+    {
+     "day": "May 30",
+     "name": "Gloria Venn",
+     "from": "Los Angeles",
+     "room": "2407",
+     "pen": 2
+    },
+    {
+     "day": "Oct 31",
+     "name": "Ivy",
+     "from": "Downstairs",
+     "room": "2405",
+     "pen": 4
+    },
+    {
+     "day": "Nov 11",
+     "name": "Two gentlemen",
+     "from": "Would not say",
+     "room": "2404",
+     "pen": 0
+    },
+    {
+     "day": "Nov 12",
+     "name": "Three gentlemen",
+     "from": "Would not say",
+     "room": "2404",
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "year": "1977",
+   "rows": [
+    {
+     "day": "July 13",
+     "name": "Everybody from the train",
+     "from": "The dark",
+     "room": "2401 to 2407",
+     "pen": 1
+    },
+    {
+     "day": "July 14",
+     "name": "Sam Ortega",
+     "from": "Queens",
+     "room": "2403",
+     "pen": 3
+    },
+    {
+     "day": "Sept 5",
+     "name": "Marguerite Doyle",
+     "from": "Montreal",
+     "room": "2506, with Mrs. Strand",
+     "pen": 2
+    },
+    {
+     "day": "Oct 31",
+     "name": "Ivy",
+     "from": "Downstairs, level 12",
+     "room": "2405",
+     "pen": 4
+    },
+    {
+     "day": "Dec 8",
+     "name": "T. Oriel, clocks",
+     "from": "Providence",
+     "room": "2502",
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "year": "1994",
+   "rows": [
+    {
+     "day": "Feb 11",
+     "name": "The surveyors",
+     "from": "The city",
+     "room": "2503",
+     "pen": 1
+    },
+    {
+     "day": "Feb 12",
+     "name": "The surveyors",
+     "from": "The city",
+     "room": "2503",
+     "pen": 1
+    },
+    {
+     "day": "Feb 13",
+     "name": "The surveyors",
+     "from": "2503",
+     "room": "2503",
+     "pen": 1
+    },
+    {
+     "day": "June 21",
+     "name": "Dr. M. Quill",
+     "from": "Ithaca",
+     "room": "2505",
+     "pen": 3
+    },
+    {
+     "day": "Oct 31",
+     "name": "Ivy",
+     "from": "Level 12",
+     "room": "2405",
+     "pen": 4
+    },
+    {
+     "day": "Nov 2",
+     "name": "Night clerk",
+     "from": "The desk",
+     "room": "House",
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "year": "This year",
+   "rows": [
+    {
+     "day": "Monday",
+     "name": "Mr. A. Pell",
+     "from": "Door to door",
+     "room": "2402",
+     "pen": 1
+    },
+    {
+     "day": "Monday",
+     "name": "Olive Vance",
+     "from": "Here and there",
+     "room": "2403",
+     "pen": 2
+    },
+    {
+     "day": "Tuesday",
+     "name": "Mr. & Mrs. Harrow",
+     "from": "Portland",
+     "room": "2404",
+     "pen": 0
+    },
+    {
+     "day": "Tuesday",
+     "name": "worraH .srM & .rM",
+     "from": "dnaltroP",
+     "room": "4052",
+     "pen": 0
+    },
+    {
+     "day": "Friday",
+     "name": "The Great Lomax",
+     "from": "Thin air",
+     "room": "2501",
+     "pen": 3
+    },
+    {
+     "day": "Saturday",
+     "name": "Ivy",
+     "from": "You know where",
+     "room": "2405",
+     "pen": 4
+    }
+   ]
+  },
+  {
+   "year": "",
+   "rows": []
+  }
+ ]
+}

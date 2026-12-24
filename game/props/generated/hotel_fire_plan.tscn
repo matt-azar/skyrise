@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/hotel_gold.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/hotel/fire_plan.gd" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(11, 24)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.71999997, 0.56, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="paint_4faa96c052"]
+resource_name = "#15110f r0.3"
+albedo_color = Color(0.08235294, 0.06666667, 0.05882353, 1)
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(11, 23)
+material = SubResource("paint_4faa96c052")
+add_uv2 = true
+size = Vector3(0.69, 0.53, 0.024)
+
+[node name="HotelFirePlan" type="StaticBody3D" unique_id=1644061057]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.012)
+mesh = SubResource("box_2")

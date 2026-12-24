@@ -1,0 +1,37 @@
+[gd_scene format=4]
+
+[ext_resource type="Material" path="res://art/materials/hotel_brass.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/hotel_gold.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/hotel/door_sign.gd" id="ext_3"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 7)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.03, 0.049999997, 0.007999999)
+
+[sub_resource type="ArrayMesh" id="box_2"]
+lightmap_size_hint = Vector2i(10, 10)
+_surfaces = [{
+"aabb": AABB(-0.004, 0.054035895, 0.004, 0.008, 0.019356675, 0.033347137),
+"attribute_data": PackedByteArray("Ep9ZP83MDD+amVk/ujAAP2iocT/71QA/MzNzP83MDD+anlk/ZmbmPmitcT/osOc+2roMP3B3Az8GxAw/kiMIP6bj8T6bmgg/4i/0PoJlBD/NzAw/zcwMP52W7z7NzAw/mpkZPpqZGT7NzEw9mpkZPs3MTD3NzEw9mpkZPs3MTD0zM3M/orQDPopDcj+amRk+3cdjPxKduz3Kx2M/8h2MPc3MTD3NzAw/K4OJPSmsAj+amRk+6AkBP6B5GD7NzAw/yiSIPeqq6T5q6hg+ZmbmPqN86z6b7+g+FZLwPmZm5j5mZuY+/nLrPr5PYj/NzEw9pRFbP1iTBz6amVk/IG/pPYCkXD+amRk+0MzMPWZmZj8DAAA+MzNzP5uZmT0zM3M/mpkZPmZmZj8DAAA+mplZP5WZmT2amVk/zcxMPWZmZj8AAAA/0MzMPc3MDD/QzMw9ZmYGP5qZGT4zM/M+mpkZPmZm5j7QzMw9MzPzPs3MTD1mZgY/08xMPQ=="),
+"format": 34359742503,
+"index_count": 108,
+"index_data": PackedByteArray("AAABAAIAAAACAAMAAQAEAAUAAQAFAAIABgAHAAgABgAIAAkABwAKAAsABwALAAgADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAFQAYABkAFQAZABYACQAIABoACQAaABsACAALABwACAAcABoAHQATAB4AHQAeAB8AEwASACAAEwAgAB4AIQAiACMAIQAkACIAIQAlACQAIQAmACUAIQAnACYAIQAjACcAKAApACoAKAAqACsAKAArACwAKAAsAC0AKAAtAC4AKAAuACkA"),
+"material": ExtResource("ext_2"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 47,
+"vertex_data": PackedByteArray("bxKDux6Faz1vEoM7bxIDu361eT1vEoM7bxIDuwM2eD2qEek8bxKDux6Faz2PwvU8bxIDO361eT1vEoM7bxIDOwM2eD2qEek8bxIDO361eT1vEoM7bxKDOx6Faz1vEoM7bxKDOx6Faz2PwvU8bxIDOwM2eD2qEek8bxIDO75UXT1vEoM7bxIDOznUXj26OQE9bxIDO75UXT1vEoM7bxIDu75UXT1vEoM7bxIDuznUXj26OQE9bxIDOznUXj26OQE9bxIDu75UXT1vEoM7bxKDux6Faz1vEoM7bxKDux6Faz2PwvU8bxIDuznUXj26OQE9bxKDux6Faz2PwvU8bxIDuwM2eD2qEek8bxIDu9hOlj24G/s8bxKDu+F6lD2WQws9bxIDOwM2eD2qEek8bxIDO9hOlj24G/s8bxKDO+F6lD2WQws9bxIDO9hOlj24G/s8bxIDO+qmkj1Q+Rg9bxIDOznUXj26OQE9bxIDu+qmkj1Q+Rg9bxIDO+qmkj1Q+Rg9bxKDu+F6lD2WQws9AAAAAB6Faz1vEoM7bxIDu361eT1vEoM7bxKDux6Faz1vEoM7bxIDO361eT1vEoM7bxKDOx6Faz1vEoM7bxIDO75UXT1vEoM7bxIDu75UXT1vEoM7AAAAAOF6lD2WQws9bxKDu+F6lD2WQws9bxIDu9hOlj24G/s8bxIDO9hOlj24G/s8bxKDO+F6lD2WQws9bxIDO+qmkj1Q+Rg9bxIDu+qmkj1Q+Rg9AAAAgP9//78lUSXRAD2orKg7fNnNMcekAAAAgP9//7/ZriTRAT1V01bEfNnJK4Ha2a4k0QE9VdP//wCA/3//v///AID/f/+/VsR82ckrgdrZrtkuAD2orIGmVkTNMcek2a7ZLgA9qKwlUdkuAT1V031ZVkTJK4HagaZWRM0xx6QlUdkuAT1V0wAAAID/f/+/AAAAgP9//799WVZEySuB2gAAAID/f/+/qDt82c0xx6ROEvjWYlNRmQAAAID/f/+/VsR82ckrgdqv7fjWOq4Vm///AID/f/+/r+341jquFZsGqbBtYlNRmYGmVkTNMcek+FawbTquFZsGqbBtYlNRmQAAAID/f/+///////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID/fwzlUCCYvP9/DOVQIJi8/38M5VAgmLz/fwzlUCCYvP9/DOVQIJi8/38M5VAgmLz/fwzlUCCYvA==")
+}]
+
+[node name="HotelDoorSign" type="StaticBody3D" unique_id=1363509781]
+script = ExtResource("ext_3")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0.004)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0725, 0)
+mesh = SubResource("box_2")

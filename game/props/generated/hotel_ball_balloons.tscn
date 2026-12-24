@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/hotel/ball_balloons.gd" id="ext_1"]
+
+[node name="HotelBallBalloons" type="StaticBody3D" unique_id=490921189]
+script = ExtResource("ext_1")

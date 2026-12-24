@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/hotel/ball_confetti.gd" id="ext_1"]
+
+[node name="HotelBallConfetti" type="StaticBody3D" unique_id=1131175111]
+script = ExtResource("ext_1")

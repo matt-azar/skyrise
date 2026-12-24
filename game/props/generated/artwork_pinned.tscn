@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/artwork/pinned.gd" id="ext_1"]
+
+[node name="ArtworkPinned" type="StaticBody3D" unique_id=1438730140]
+script = ExtResource("ext_1")

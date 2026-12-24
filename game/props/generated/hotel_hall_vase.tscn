@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/antique_ceramic_vase_01/antique_ceramic_vase_01.gltf" id="ext_1"]
+
+[node name="HotelHallVase" type="StaticBody3D" unique_id=1160968896]
+
+[node name="AntiqueCeramicVase010" parent="." unique_id=1809896077 instance=ExtResource("ext_1")]

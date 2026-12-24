@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/hotel/ball_look.gd" id="ext_1"]
+
+[node name="HotelBallLook" type="StaticBody3D" unique_id=1000520896]
+script = ExtResource("ext_1")
+lines = PackedStringArray()

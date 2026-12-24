@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/croissant/croissant.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/hotel/kitchen_doors.gd" id="ext_2"]
+
+[node name="HotelKitOvens" type="StaticBody3D" unique_id=41450083]
+script = ExtResource("ext_2")
+
+[node name="Croissant0" parent="." unique_id=643346376 instance=ExtResource("ext_1")]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -1.05, 0.372, 0.3)
+
+[node name="Croissant1" parent="." unique_id=643346377 instance=ExtResource("ext_1")]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, -1.2, 0.372, 0.15)
+
+[node name="Croissant2" parent="." unique_id=643346378 instance=ExtResource("ext_1")]
+transform = Transform3D(0.76604444, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, 0.76604444, -0.9, 0.372, 0.12)

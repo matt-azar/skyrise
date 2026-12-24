@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/hotel/vance_camera.gd" id="ext_1"]
+
+[node name="HotelStoriesCamera" type="StaticBody3D" unique_id=2139466786]
+script = ExtResource("ext_1")
