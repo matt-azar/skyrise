@@ -146,6 +146,13 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Levels 80 and 81. Edit `data/floors/penthouse.json` and `data/props/penthouse_<area>.json`. Scripts are in `game/props/penthouse/`, and the tests start with `enter("Prop")` from `tests/penthouse_suite.gd`.
 - Pictures are `salon_picture` with a `texture`, `title`, `width` and `height`. The museum pictures come from `tools/assets/penthouse_collection.py`, CC0 only.
 
+## TV studio
+
+- Vesper Television is one floor, `tv_studio`, on levels 45 and 46. Its props are in `data/props/tv_*.json`, one file for each group of rooms, and its scripts in `game/props/tv_studio/`.
+- `TvNet.of(self)` is the station's wiring: `add_camera` and `add_picture` make sources, `cut` and `take` choose what is on air, and `TvScreen.make("cam1", size)` shows one. "program" and "preview" are sources too.
+- A camera draws the scene again, so only cameras on a screen in view are drawn, one in each frame. Don't add another 3D `SubViewport`: the makeup mirrors are the one exception.
+- Studio A's show lights are script lamps worked by the lighting desk. Keep the baked ones there low, or the desk can't darken the set.
+
 ## Checking
 
 - Run `scripts/test` after every change. It takes about 20 seconds and tests real walking, riding, saving and reachability of every room.
