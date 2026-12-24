@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/aquarium/print.gd" id="ext_1"]
+
+[node name="AqPrint" type="StaticBody3D" unique_id=1959900211]
+script = ExtResource("ext_1")

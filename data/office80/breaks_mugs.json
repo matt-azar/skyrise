@@ -1,0 +1,194 @@
+{
+ "mugs": [
+  {
+   "title": "Mr. Brandt's mug",
+   "color": "#f0ead8",
+   "ink": "#1f4a34",
+   "font": "serif_bold",
+   "lines": [
+    [
+     "I'D RATHER",
+     84,
+     300
+    ],
+    [
+     "BE GOLFING",
+     84,
+     385
+    ]
+   ],
+   "picture": "golf"
+  },
+  {
+   "title": "Dolores's mug",
+   "color": "#d8707c",
+   "ink": "#fff6e8",
+   "font": "script",
+   "lines": [
+    [
+     "110 words",
+     104,
+     150
+    ],
+    [
+     "a minute",
+     104,
+     265
+    ],
+    [
+     "and I meant every one",
+     56,
+     390
+    ]
+   ]
+  },
+  {
+   "title": "Walt's mug",
+   "color": "#6f7a66",
+   "ink": "#f4ecd4",
+   "font": "typed",
+   "lines": [
+    [
+     "A PLACE FOR",
+     70,
+     140
+    ],
+    [
+     "EVERYTHING.",
+     70,
+     225
+    ],
+    [
+     "AND I KNOW IT.",
+     60,
+     350
+    ]
+   ]
+  },
+  {
+   "title": "Ines's mug",
+   "color": "#1c2440",
+   "ink": "#ffe08a",
+   "font": "round",
+   "lines": [
+    [
+     "NIGHT SHIFT",
+     84,
+     290
+    ],
+    [
+     "It is already tomorrow",
+     44,
+     390
+    ]
+   ],
+   "picture": "moon"
+  },
+  {
+   "title": "Gene's mug",
+   "color": "#e8d8a0",
+   "ink": "#3a2418",
+   "font": "bold",
+   "lines": [
+    [
+     "ACT OF GOD",
+     124,
+     330
+    ],
+    [
+     "(NOT COVERED)",
+     66,
+     430
+    ]
+   ],
+   "picture": "bolt"
+  },
+  {
+   "title": "Marjorie's mug",
+   "color": "#2f8a86",
+   "ink": "#fff6e0",
+   "font": "deco",
+   "lines": [
+    [
+     "PLEASE",
+     124,
+     190
+    ],
+    [
+     "HOLD",
+     124,
+     325
+    ]
+   ]
+  },
+  {
+   "title": "Company mug",
+   "color": "#cfc4a8",
+   "ink": "#3a2c22",
+   "font": "serif_bold",
+   "lines": [
+    [
+     "VESPER MUTUAL",
+     60,
+     345
+    ],
+    [
+     "Someone will be here.",
+     46,
+     420
+    ]
+   ],
+   "picture": "star"
+  },
+  {
+   "title": "Ivy's mug",
+   "color": "#f6f4ee",
+   "ink": "#3a5a8a",
+   "font": "hand",
+   "lines": [
+    [
+     "Ivy",
+     220,
+     240
+    ]
+   ]
+  }
+ ],
+ "sips": {
+  "coffee": [
+   "Strong. Somebody made this for you.",
+   "Two sugars. You did not add any.",
+   "",
+   "It is the best coffee in the building.",
+   ""
+  ],
+  "decaf": [
+   "It tastes like the idea of coffee.",
+   "You see why it is still here.",
+   "",
+   "",
+   ""
+  ],
+  "weak": [
+   "Warm and brown. That is all it is.",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "water": [
+   "Cold. Very clean.",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "hot water": [
+   "Hot water. You could have had tea.",
+   "",
+   "",
+   "",
+   ""
+  ]
+ }
+}

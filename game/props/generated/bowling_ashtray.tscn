@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/bowling/bar_ashtray.gd" id="ext_1"]
+
+[node name="BowlingAshtray" type="StaticBody3D" unique_id=737418722]
+script = ExtResource("ext_1")

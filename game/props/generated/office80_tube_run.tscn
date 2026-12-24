@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/office80/office80_tube_run.gd" id="ext_1"]
+
+[node name="Office80TubeRun" type="StaticBody3D" unique_id=2057440173]
+script = ExtResource("ext_1")

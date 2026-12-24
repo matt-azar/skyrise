@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Makes the rocks, corals and lost things in the aquarium's tanks again, after
+# a change to game/props/aquarium/scenery_sculptor.gd. Commit generated/ with it.
+#   scripts/scenery             Every tank, in about a minute
+#   scripts/scenery reef den    Only these
+set -euo pipefail
+source "$(dirname "$(readlink -f "$0")")/common.sh"
+isolate
+import_project
+timeout 900 "$godot" --headless --path "$root" --script res://tools/aquarium/scenery.gd -- "$@"

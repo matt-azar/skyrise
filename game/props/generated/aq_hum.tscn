@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/aquarium/pool_hum.gd" id="ext_1"]
+
+[node name="AqHum" type="StaticBody3D" unique_id=2052647856]
+script = ExtResource("ext_1")

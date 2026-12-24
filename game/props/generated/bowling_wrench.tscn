@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/bowling/work_wrench.gd" id="ext_1"]
+
+[node name="BowlingWrench" type="StaticBody3D" unique_id=1728002317]
+script = ExtResource("ext_1")

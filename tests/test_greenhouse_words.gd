@@ -119,3 +119,18 @@ func _make_on(kind: String, place: Node3D) -> StaticBody3D:
 
 func _handle(prop: Node) -> Interactable:
 	return prop.find_children("*", "Interactable", true, false)[0] as Interactable
+
+
+func test_greenhouse_words_every_picture_exists() -> void:
+	var about: Dictionary = Building.read_json("res://data/greenhouse_pictures.json")
+	for art: String in about:
+		var entry: Dictionary = about[art]
+		check(not (entry.lines as Array).is_empty(), art + " has nothing to say")
+		for file: String in entry.get("files", [art]):
+			check(ResourceLoader.exists("res://art/pictures/greenhouse/%s.jpg" % file), file + " has no picture")
+	var hung := 0
+	for prop: Dictionary in (Building.read_json("res://data/floors/greenhouse.json") as Dictionary).props:
+		if prop.kind == "greenhouse_picture":
+			hung += 1
+			check(about.has((prop.set as Dictionary).art), "%s shows an unknown picture" % prop.id)
+	check(hung >= about.size() - 1, "most of the pictures hang somewhere")

@@ -1,0 +1,10 @@
+{
+  "bands": { "FM": [88, 108], "AM": [540, 1700] },
+  "stations": [
+    { "band": "FM", "at": 91.7, "sound": "loop_office80_pop" },
+    { "band": "FM", "at": 102.3, "sound": "loop_office80_strings" },
+    { "band": "AM", "at": 860, "lines": ["dot_1", "leonard_1", "dot_2", "leonard_2", "dot_3", "window_1", "dot_4", "window_2", "dot_5", 1.0, "dot_6", 1.5, "dot_7", 1.0, "dot_8", 4.0] },
+    { "band": "AM", "at": 1610, "lines": ["chimes", "chimes", "numbers_0", 0.8, "numbers_1", 0.6, "numbers_2", 0.6, "numbers_3", 0.6, "numbers_4", 0.6, "numbers_5", 1.4, "numbers_6", 1.0, "numbers_7", 3.0] }
+  ],
+  "tape": "loop_office80_tape"
+}
