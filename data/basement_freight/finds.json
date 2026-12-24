@@ -1,0 +1,67 @@
+{
+	"names": {
+		"umbrella": "Umbrella", "cane": "Walking cane", "crutch": "Crutch, one", "fedora": "Man's hat", "bowler": "Bowler hat", "boater": "Straw boater", "cap": "Cap",
+		"hat_box": "Hat box", "glove": "Glove, left", "scarf": "Wool scarf", "shoe": "Pair of shoes", "one_shoe": "Shoe, one", "bowling_shoe": "Bowling shoe, one", "boot": "Boots",
+		"roller_skate": "Roller skate, one", "handbag": "Handbag", "wallet": "Wallet, empty", "spectacles": "Reading glasses", "dentures": "Teeth, in glass", "ear_trumpet": "Ear trumpet",
+		"suitcase": "Suitcase", "briefcase": "Briefcase, locked", "trunk": "Steamer trunk", "violin_case": "Violin case", "cello_case": "Cello case", "carton": "Carton, sealed",
+		"sewing_box": "Sewing box", "books": "Five library books", "book": "Diary", "letters": "Bundle of letters", "ticket": "Ticket stub", "picture": "Framed photograph", "film_can": "Film cans",
+		"alarm_clock": "Alarm clock", "mantel_clock": "Mantel clock", "birdcage": "Birdcage", "lamp": "Table lamp", "kettle": "Kettle", "teapot": "Teapot", "vase": "Vase", "candlestick": "Candlesticks",
+		"thermos": "Thermos, warm", "plant": "Fern, dry", "teacup": "Teacup", "typewriter": "Typewriter", "radio": "Radio", "telephone": "Telephone", "camera": "Camera", "binoculars": "Field glasses",
+		"opera_glasses": "Opera glasses", "spool": "Spool of red thread", "bear": "Bear", "doll": "Doll", "ball": "Rubber ball", "boat": "Toy boat", "top": "Spinning top", "racket": "Tennis racket",
+		"bowling_ball": "Bowling ball", "bowling_pin": "Bowling pin", "trophy": "Cup, second place", "snow_globe": "Snow globe", "music_box": "Music box", "trumpet": "Trumpet", "drum": "Drum",
+		"accordion": "Accordion", "bell": "Hand bell", "bone": "Bone, large", "skull": "Skull, small animal", "shell": "Seashell", "hotel_key": "Hotel key", "keys": "Ring of keys", "brick": "Brick",
+		"nothing": "Nothing"
+	},
+	"themes": {
+		"umbrellas": ["umbrella", "umbrella", "umbrella", "umbrella", "cane", "crutch", "umbrella"],
+		"hats": ["fedora", "fedora", "bowler", "boater", "cap", "hat_box", "fedora"],
+		"small": ["glove", "glove", "glove", "spectacles", "wallet", "scarf", "dentures", "keys", "opera_glasses"],
+		"shoes": ["shoe", "shoe", "one_shoe", "boot", "bowling_shoe", "roller_skate"],
+		"cases": ["suitcase", "suitcase", "briefcase", "handbag", "trunk", "violin_case", "hat_box"],
+		"paper": ["books", "book", "letters", "picture", "typewriter", "telephone", "books", "film_can"],
+		"clocks": ["alarm_clock", "mantel_clock", "radio", "camera", "alarm_clock", "binoculars", "typewriter"],
+		"toys": ["bear", "doll", "ball", "boat", "top", "racket", "drum", "roller_skate", "music_box"],
+		"music": ["violin_case", "trumpet", "drum", "accordion", "cello_case", "bell", "music_box"],
+		"house": ["lamp", "kettle", "teapot", "vase", "candlestick", "birdcage", "teacup", "sewing_box", "plant"],
+		"upstairs": ["bowling_shoe", "bowling_ball", "bowling_pin", "bone", "skull", "shell", "hotel_key", "ticket", "film_can", "trophy", "opera_glasses", "plant", "snow_globe"],
+		"cartons": ["carton", "carton", "carton", "suitcase", "trunk", "carton"],
+		"unsorted": ["umbrella", "fedora", "glove", "one_shoe", "suitcase", "books", "alarm_clock", "bear", "drum", "lamp", "bone", "carton", "birdcage", "doll", "hotel_key", "thermos", "ear_trumpet", "spool", "brick", "telephone", "nothing"],
+		"last": ["glove", "one_shoe", "lamp", "doll", "alarm_clock", "umbrella", "telephone", "brick", "nothing", "spool", "candlestick", "letters", "picture", "bear", "keys", "birdcage"]
+	},
+	"places": {
+		"any": ["Lobby, bench by the clock", "Lobby, revolving door", "Mezzanine, first chair", "Food court, table 57", "Elevator, going up", "Elevator, between 12 and 22", "Elevator, no one in it", "Level 13", "Level 26, typing pool", "Level 30, reception", "Penthouse, behind a bookcase", "Conservatory, under the tree", "Stairs, B3 to B4", "Level 10, Row F, seat 9", "Level 12, on a machine still playing", "The Evenholm, room 2508", "The Evenholm, front desk", "Boiler room", "The roof", "Outside, facing in", "Level 9, coat check", "Level 6, diorama 4, inside the glass", "Mail chute, stuck at 41", "Parking, space 114"],
+		"bowling": ["The Eleventh Frame, lane 4", "The Eleventh Frame, lane 6 return", "The lounge, end booth", "Level 8, shoe counter"],
+		"museum": ["Museum, preparation lab", "Museum, a drawer marked EMPTY", "Museum, dinosaur hall floor", "Museum, second gallery"],
+		"hotel": ["The Evenholm, room 2413", "The Evenholm, ballroom", "The Evenholm, corridor, 25", "The Evenholm, in the soup"],
+		"aquarium": ["Aquarium, touch pool", "Aquarium, Exhibit 9", "Aquarium, ticket booth"],
+		"theater": ["Movie theater, Row F, seat 9", "Movie theater, balcony", "Movie theater, box office"]
+	},
+	"homes": {
+		"bowling_shoe": "bowling", "bowling_ball": "bowling", "bowling_pin": "bowling", "trophy": "bowling", "bone": "museum", "skull": "museum", "shell": "aquarium", "hotel_key": "hotel", "ticket": "aquarium", "film_can": "theater", "opera_glasses": "theater"
+	},
+	"notes": {
+		"any": ["", "", "", "", "", "Not claimed.", "Claimed twice.", "Asked for by phone. No name.", "Keep dry.", "Smells of rain.", "Still warm.", "Do not wind.", "Found again.", "Owner says not hers.", "Third one this week.", "Same as last year's.", "Returned, came back.", "Hold till Friday.", "Initials scratched out.", "He said keep it."],
+		"glove": ["Right hand found 1931.", "Warm inside.", "The other one is on a hand somewhere.", ""],
+		"umbrella": ["Wet. No rain that week.", "", "", "Has a different owner's name in it."],
+		"doll": ["Faces the wall by itself.", "Turned round again.", ""],
+		"nothing": ["Somebody was very upset about it.", "Handle with care.", "Signed for."],
+		"brick": ["From the building before.", "Matches the wall at B8.", "One is missing upstairs."],
+		"telephone": ["Rings Thursdays.", "Not connected. Do not answer."],
+		"alarm_clock": ["Stopped 9:40.", "Runs backward, keeps time.", "Stopped 5:06."],
+		"mantel_clock": ["Stopped 9:40.", "", "Correct."],
+		"hotel_key": ["Fits no door on 25.", "No such room.", "Room 2513. See desk."],
+		"bone": ["Museum says all present.", "Museum says not theirs."],
+		"thermos": ["Warm since 1958.", "Coffee. Fresh."],
+		"book": ["Last entry is tomorrow.", "Blank until March."],
+		"letters": ["All to the same address. No such address.", ""],
+		"picture": ["The man on the left is new.", "Taken in this aisle."],
+		"dentures": ["Smiling.", "Has not asked for them."],
+		"trunk": ["Knocked back.", "Lighter than last week.", ""],
+		"birdcage": ["Door was open.", "Sings at noon. Empty."],
+		"spool": ["Other end not found.", "Leads down."],
+		"ticket": ["Admit one. Never torn.", ""],
+		"bowling_shoe": ["Size 0.", "Signed out Tuesday, by I."],
+		"suitcase": ["Packed for summer.", "Full of the same shirt.", ""],
+		"keys": ["One fits the elevator.", "None fit."]
+	}
+}

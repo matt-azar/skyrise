@@ -1477,3 +1477,78 @@ art/models/garage_cars/pico.glb,Made by tools/garage/cars.py,Made for Skyrise,Sk
 art/models/garage_cars/taxi.glb,Made by tools/garage/cars.py,Made for Skyrise,Skyrise,Own work
 art/models/garage_cars/van.glb,Made by tools/garage/cars.py,Made for Skyrise,Skyrise,Own work
 art/models/garage_cars/wagon.glb,Made by tools/garage/cars.py,Made for Skyrise,Skyrise,Own work
+art/textures/freight_lino/,linoleum_brown,https://polyhaven.com/a/linoleum_brown,Rob Tuytel,CC0
+art/textures/freight_planks/,raw_plank_wall,https://polyhaven.com/a/raw_plank_wall,Dimitrios Savva,CC0
+art/textures/freight_canvas/,hessian_230,https://polyhaven.com/a/hessian_230,colormass and Rico Cilliers,CC0
+art/models/hand_truck/,hand_truck,https://polyhaven.com/a/hand_truck,Mutanzom3D,CC0
+art/models/wheelchair_01/,wheelchair_01,https://polyhaven.com/a/wheelchair_01,Garreth Dean,CC0
+art/models/crowbar_01/,crowbar_01,https://polyhaven.com/a/crowbar_01,Alexander Otterbeck,CC0
+art/models/old_tyre/,old_tyre,https://polyhaven.com/a/old_tyre,MP,CC0
+art/models/industrial_storage_cart/,industrial_storage_cart,https://polyhaven.com/a/industrial_storage_cart,Jule Bielitz,CC0
+art/sounds/freight_accordion.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_alarm.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_arm.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_ball.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_bump.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_buzz.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_carrier.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_carton.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_chute.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_creak.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_dial.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_door_roll.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_door_slam.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_drum.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_flap.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_forklift_start.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_forklift_stop.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_frank.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_gate.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_glass.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_hand_bell.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_hoist_stop.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_hop.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_horn.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_iron.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_key.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_knock_wood.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_letter.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_letter_fall.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_lever.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_music_box.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_pallet_down.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_pallet_up.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_pencil.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_ping.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_pour.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_pry.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_pry_off.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_punch.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_receiver.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_relay.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_rummage.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_scale.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_shelf_put.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_shelf_take.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_shell.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_shutter.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_sip.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_squeak.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_stamp.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_static.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_string.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_tear.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_thud.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_trumpet.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_tube.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_tube_in.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_type.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_wind_under.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_write.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_freight_aisle.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_freight_belt.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_freight_cart.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_freight_forklift.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_freight_hoist.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_freight_pump.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_freight_tape.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work

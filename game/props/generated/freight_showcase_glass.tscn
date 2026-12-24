@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="paint_d46486c186"]
+resource_name = "#b8ccc4 r0.05 a0.12"
+transparency = 1
+albedo_color = Color(0.72156864, 0.8, 0.76862746, 0.12)
+roughness = 0.05
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(22, 42)
+material = SubResource("paint_d46486c186")
+add_uv2 = true
+size = Vector3(1.8399999, 0.88, 0.007999999)
+
+[node name="FreightShowcaseGlass" type="StaticBody3D" unique_id=2140170964]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, 0.235)
+mesh = SubResource("box_1")

@@ -1,0 +1,8 @@
+{
+	"0001": {"kind": "nothing", "tint": "#cfc2a4", "say": "An empty tray, with your ticket number on it.", "tag": {"title": "Held for you", "number": "0001", "place": "Not found yet", "date": "Later", "note": "Come back when you have lost it."}},
+	"0417": {"kind": "music_box", "tint": "#3f6b4a", "say": "Somebody dusted it.", "tag": {"title": "Music box, green", "number": "0417", "place": "Mail room, Ivy's cart", "date": "October 17, 1961", "note": "She said she'd be back for it."}},
+	"0932": {"kind": "umbrella", "tint": "#6b2f2a", "say": "It is wet.", "tag": {"title": "Umbrella, red", "number": "0932", "place": "Loading dock, open, upside down", "date": "June 3, 1964", "note": "Dock 3 was shut all day."}},
+	"1114": {"kind": "bear", "tint": "#8a7a5c", "say": "One bear, tan. It was near the front.", "tag": {"title": "Bear, tan", "number": "1114", "place": "Freight hoist, riding", "date": "March 9, 1958", "note": "Goes up by himself."}},
+	"2266": {"kind": "birdcage", "tint": "#b08a3c", "say": "The little door is open.", "tag": {"title": "Birdcage", "number": "2266", "place": "Boiler room", "date": "August 21, 1949", "note": "Sings at noon. Empty."}},
+	"3090": {"kind": "snow_globe", "tint": "#2f5d7c", "say": "It was still snowing when they set it down.", "tag": {"title": "Snow globe", "number": "3090", "place": "Break room, locker 9", "date": "December 24, 1968", "note": "Our tower. Count the windows."}}
+}
