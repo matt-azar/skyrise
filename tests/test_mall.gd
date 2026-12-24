@@ -58,3 +58,46 @@ func test_old_food_court_saves_move_along() -> void:
 	Save.write()
 	Save.read()
 	check(Save.section("floors").has("3"), "a second move took the new floor's state")
+
+
+func test_sunglasses_come_off_again() -> void:
+	await start_game()
+	await ride_to(LOWEST + 2)
+	var cart := game.floors.floor_root.get_node(^"Generated/Props/SunglassesCart") as Prop
+	var handles := cart.find_children("*", "Interactable", true, false)
+	equal(handles.size(), 7, "handles on the cart")
+	(handles[1] as Interactable).use(game.player)
+	check(game.player.has_node(^"Sunglasses"), "nothing is worn")
+	(handles[3] as Interactable).use(game.player)
+	equal(game.player.find_children("Sunglasses*", "CanvasLayer", false, false).size(), 1, "pairs worn at once")
+	(handles[6] as Interactable).use(game.player)
+	check(not game.player.has_node(^"Sunglasses"), "still wearing them")
+	(handles[1] as Interactable).use(game.player)
+	await ride_to(1)
+	check(not game.player.has_node(^"Sunglasses"), "they left the mall")
+
+
+func test_directories_remember_who_looked() -> void:
+	await start_game()
+	await ride_to(LOWEST + 1)
+	var board := game.floors.floor_root.get_node(^"Generated/Props/S1Directory") as Prop
+	var station := board.get_node(^"Station") as PropStation
+	station.use(game.player)
+	equal(game.player.station, station, "station in use")
+	station.leave()
+	equal(board.call(&"capture"), 1, "looks")
+
+
+## The generator can leave a script out without saying so.
+func test_every_prop_has_its_script() -> void:
+	await start_game()
+	await ride_to(LOWEST)
+	var kinds := {}
+	for file: String in DirAccess.get_files_at("res://data/props"):
+		kinds.merge(Building.read_json("res://data/props/" + file).props)
+	var data := Building.read_json("res://data/floors/mall.json")
+	for prop: Dictionary in data.props:
+		if prop.has("repeat") or not kinds.has(prop.kind) or not kinds[prop.kind].has("script"):
+			continue
+		var node := game.floors.floor_root.get_node_or_null("Generated/Props/" + String(prop.id).to_pascal_case())
+		check(node != null and node.get_script() != null, "%s has no script" % prop.id)
