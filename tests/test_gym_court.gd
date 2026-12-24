@@ -124,7 +124,9 @@ func test_gym_court_playing() -> void:
 	Hands.of(player).put_down()
 	await physics_frames(3)
 	equal(court.balls.size(), before + 2, "balls loose after putting one down")
-	equal(game.floors.floor_root.find_children("Dropped*", "", true, false).size(), 0, "boxes left behind")
+	var left := game.floors.floor_root.find_children("*", "", true, false).filter(func(node: Node) -> bool:
+		return node is Hands.Dropped and (node as Hands.Dropped).item is GymHeldBall)
+	equal(left.size(), 0, "boxes left behind")
 
 
 func test_gym_court_games() -> void:
