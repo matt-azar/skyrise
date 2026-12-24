@@ -1,0 +1,249 @@
+{
+  "coffee": {
+    "name": "memo about coffee", "style": "typed", "size": [0.21, 0.28],
+    "pages": [
+      [
+        {"title": "MEMORANDUM"},
+        {"text": "To: All staff, 26\nFrom: H. Brandt\nDate: October 14, 1986"},
+        {"line": true},
+        {"text": "It has come to my attention that the coffee is always fresh."},
+        {"text": "Nobody has claimed the coffee fund since May. Nobody has bought coffee since June."},
+        {"text": "I do not want an explanation. I want it to continue."},
+        {"gap": 6},
+        {"hand": "H.B.", "points": 60},
+        {"small": "cc: whoever it is"}
+      ]
+    ]
+  },
+  "chain_letter": {
+    "name": "chain letter", "style": "letter", "size": [0.21, 0.28],
+    "pages": [
+      [
+        {"title": "THIS LETTER HAS BEEN AROUND THE WORLD NINE TIMES", "points": 44},
+        {"text": "Do not keep it. Make 26 copies and give them to people who deserve luck. You will hear good news in four days.", "points": 31},
+        {"text": "An actuary in Dayton broke the chain. He was promoted.", "points": 31},
+        {"text": "A woman in Tulsa kept this letter in a drawer. The drawer is still there.", "points": 31},
+        {"text": "Send no money. Do not make 27.", "points": 31},
+        {"line": true},
+        {"hand": "Gene, this is your fourth one. The copier is for business.  - D.Q.", "points": 46}
+      ]
+    ]
+  },
+  "birthday": {
+    "name": "birthday card", "style": "letter", "size": [0.19, 0.26], "paper": "f4e3cf",
+    "pages": [
+      [
+        {"gap": 150},
+        {"title": "Happy Birthday", "points": 96, "center": true},
+        {"text": "from everybody at the office", "center": true},
+        {"gap": 40},
+        {"title": "*  *  *", "center": true}
+      ],
+      [
+        {"hand": "Many happy returns!  Harold B.", "color": "1f3f86"},
+        {"hand": "40 again?? - Gene", "color": "a02a22", "points": 62},
+        {"hand": "With warm wishes, D. Quill", "color": "26241f", "points": 44},
+        {"hand": "Your request form was filled in wrong. Happy birthday. Walt", "color": "2f6a40", "points": 42},
+        {"hand": "save me a corner piece! Marjorie", "color": "8a3a7a", "points": 54},
+        {"hand": "From the night shift. - Ines O.", "color": "1f3f86", "points": 46},
+        {"hand": "It's my birthday too!   Ivy", "color": "25356b", "points": 56},
+        {"gap": 4},
+        {"small": "Whose card is this? It went around twice and came back to the tray."}
+      ]
+    ]
+  },
+  "claim_roof": {
+    "name": "claim form", "style": "plain", "size": [0.21, 0.28],
+    "pages": [
+      [
+        {"title": "Claim for Loss", "center": true},
+        {"small": "Vesper Mutual Assurance Co.   Form 26-C", "center": true},
+        {"line": true},
+        {"columns": [["Policy", "26-1190"], ["Insured", "R. Halloran"], ["Item lost", "Umbrella, black"], ["Value", "$11.00"], ["Last seen", "Leaving"]]},
+        {"gap": 8},
+        {"text": "How did the loss occur?", "points": 30},
+        {"hand": "I held the door for someone and they took it. They said thank you. They were very nice about it."},
+        {"text": "Can you describe them?", "points": 30},
+        {"hand": "Yes but not right now"},
+        {"stamp": "DENIED"}
+      ]
+    ]
+  },
+  "claim_day": {
+    "name": "claim form", "style": "plain", "size": [0.21, 0.28],
+    "pages": [
+      [
+        {"title": "Claim for Loss", "center": true},
+        {"small": "Vesper Mutual Assurance Co.   Form 26-C", "center": true},
+        {"line": true},
+        {"columns": [["Policy", "26-0733"], ["Insured", "E. Marsh"], ["Item lost", "One (1) Tuesday"], ["Value", "See attached"]]},
+        {"gap": 8},
+        {"text": "How did the loss occur?", "points": 30},
+        {"hand": "Came in Monday. Went home Wednesday."},
+        {"text": "Adjuster's notes", "points": 30},
+        {"hand": "Punch clock agrees with her. Paid in full, one Tuesday, to be taken later.  G. Talley", "color": "26241f"},
+        {"stamp": "APPROVED", "color": "2f6a40"}
+      ]
+    ]
+  },
+  "temp": {
+    "name": "memo about the temp", "style": "typed", "size": [0.21, 0.28],
+    "pages": [
+      [
+        {"title": "MEMORANDUM"},
+        {"text": "To: D. Quill, Typing Pool\nFrom: Personnel\nDate: October 9, 1986"},
+        {"line": true},
+        {"text": "Thank you for your kind letter about Ivy. We agree that she should be made permanent."},
+        {"text": "To do so we need a last name, an address, and the agency that sent her. We called all eleven."},
+        {"text": "Please ask her."},
+        {"gap": 4},
+        {"hand": "I did. She said it's all right, she already is.   D.", "points": 52}
+      ]
+    ]
+  },
+  "elevator": {
+    "name": "notice about the elevators", "style": "plain", "size": [0.21, 0.28],
+    "pages": [
+      [
+        {"title": "Elevator Etiquette"},
+        {"line": true},
+        {"text": "1.  Let others off first."},
+        {"text": "2.  Do not hold the doors for people you cannot see."},
+        {"text": "3.  If it stops at a floor you did not press, stay in. It is only being polite."},
+        {"text": "4.  The music is the same for everyone."},
+        {"gap": 8},
+        {"small": "Building Services, extension 160. We are usually in."}
+      ]
+    ]
+  },
+  "potluck": {
+    "name": "potluck sheet", "style": "typed", "size": [0.21, 0.28],
+    "pages": [
+      [
+        {"title": "FRIDAY POTLUCK"},
+        {"text": "October 17, 4:30, by the windows"},
+        {"line": true},
+        {"columns": [["Marjorie", "Seven-layer dip"], ["Gene", "Napkins"], ["Dolores", "Ham"], ["Walt", "Prunes"], ["Mr. Brandt", "Remarks"], ["Ines", "Asleep, save me some"]]},
+        {"gap": 6},
+        {"hand": "Ivy - a cake. It says SEE YOU ALL MONDAY", "points": 54},
+        {"small": "Please label your dish and take it home with you."}
+      ]
+    ]
+  },
+  "overtime": {
+    "name": "overtime slip", "style": "typed", "size": [0.15, 0.2],
+    "pages": [
+      [
+        {"title": "OVERTIME REQUEST", "points": 46},
+        {"line": true},
+        {"text": "Name:   Ivy"},
+        {"text": "Week ending:   Oct. 17, 1986"},
+        {"text": "Hours:   168"},
+        {"text": "Reason:"},
+        {"hand": "Somebody should be here", "points": 66},
+        {"gap": 4},
+        {"stamp": "RETURNED"}
+      ]
+    ]
+  },
+  "adjuster": {
+    "name": "adjuster's report", "style": "typed", "size": [0.21, 0.28],
+    "pages": [
+      [
+        {"title": "ADJUSTER'S REPORT"},
+        {"text": "Policy 26-0417.  G. Talley.  Sept. 30"},
+        {"line": true},
+        {"text": "Went to inspect the insured property. It is this building."},
+        {"text": "Premium was paid by hand at reception, in cash, in an envelope. Marjorie says the envelope was warm."},
+        {"text": "Roof good. Windows good. Counted the floors from the street, then counted them from the stairs. Will count again when it is lighter."},
+        {"text": "Recommend we renew."},
+        {"hand": "Did we ever NOT renew?   G.", "points": 50}
+      ]
+    ]
+  },
+  "dictation": {
+    "name": "typed dictation", "style": "typed", "size": [0.21, 0.28],
+    "pages": [
+      [
+        {"title": "FOR MR. BRANDT'S SIGNATURE", "points": 40},
+        {"text": "Dear Bill comma", "points": 28},
+        {"text": "Enjoyed the round on Sunday. That was a gimme and you know it. Strike that.", "points": 28},
+        {"text": "Regarding the building. Our attorneys find nothing wrong with the policy. It is properly signed. It is older than our company, but it is properly signed.", "points": 28},
+        {"text": "As to who collects, it says whoever is present. I propose we all go home at five. Strike that. Five-oh-six. Let it look natural.", "points": 28},
+        {"text": "Is that girl still typing? Ivy, you can stop.", "points": 28},
+        {"text": "Ivy, you can", "points": 28}
+      ]
+    ]
+  },
+  "supplies": {
+    "name": "supply request", "style": "plain", "size": [0.21, 0.28],
+    "pages": [
+      [
+        {"title": "Supply Request"},
+        {"small": "Typing Pool to Building Services"},
+        {"line": true},
+        {"columns": [["Quantity", "Item"], ["10", "Ribbons, black/red"], ["4", "White-out, large"], ["1", "Chair, 10th desk"], ["2,000", "Letterhead, no date"], ["1", "Clock, any time"]]},
+        {"gap": 8},
+        {"hand": "Clock on back order. The ones we have are fine if nobody looks.   Bldg. Svcs."}
+      ]
+    ]
+  },
+  "complaint": {
+    "name": "letter from a customer", "style": "letter", "size": [0.21, 0.28],
+    "pages": [
+      [
+        {"text": "October 2, 1986"},
+        {"text": "Dear Vesper Mutual,"},
+        {"text": "I wrote in March to report that my husband had passed. In April you wrote back to him. In May he answered."},
+        {"text": "He says the new rate is fair and to thank the young lady on the telephone."},
+        {"text": "Please advise which of us should sign."},
+        {"hand": "Mrs. A. Lindqvist", "points": 60},
+        {"small": "File: 4-C-12.  Reply sent. Both copies."}
+      ]
+    ]
+  },
+  "fire_drill": {
+    "name": "fire drill report", "style": "typed", "size": [0.21, 0.28],
+    "pages": [
+      [
+        {"title": "FIRE DRILL REPORT"},
+        {"text": "Floor 26.  October 10, 1986"},
+        {"line": true},
+        {"columns": [["Staff on the list", "41"], ["Staff on the sidewalk", "42"], ["Time", "4 min 10 sec"]]},
+        {"text": "A good turnout. For the next drill, please stand with your own department so that we can find the right number."},
+        {"text": "Second count: 42."},
+        {"text": "Third count: 42, and somebody laughed."},
+        {"hand": "Marjorie, let it go.  HB", "points": 54}
+      ]
+    ]
+  },
+  "while_out": {
+    "name": "phone message", "style": "note", "size": [0.11, 0.14],
+    "pages": [
+      [
+        {"title": "WHILE YOU WERE OUT"},
+        {"text": "For: Mr. Brandt"},
+        {"text": "From: Mr. Brandt"},
+        {"text": "Will call again at 5:06. Says take the stairs."}
+      ]
+    ]
+  },
+  "strips": {
+    "name": "bundle of strips", "style": "typed", "size": [0.12, 0.17],
+    "pages": [
+      [
+        {"small": "Strips, held together."},
+        {"text": "ICY |26-0|417 | KEEP", "points": 56},
+        {"text": "   OPY |AND D|O NOT", "points": 56},
+        {"text": "NSUR|ED: T|HE BU", "points": 56},
+        {"text": " ILDI|NG, A|ND AL", "points": 56},
+        {"text": "BENE|FICIA|RY  w", "points": 56},
+        {"text": "  hoev|er is |pres", "points": 56},
+        {"text": "TERM|: until", "points": 56},
+        {"text": "   signe|d for ", "points": 56},
+        {"text": "WITN|ESS: |I v", "points": 56},
+        {"text": "DATE|D 18|86", "points": 56}
+      ]
+    ]
+  }
+}

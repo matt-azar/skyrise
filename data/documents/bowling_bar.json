@@ -1,0 +1,136 @@
+{
+  "recipes": {
+    "name": "recipe cards", "style": "letter", "size": [0.15, 0.2],
+    "pages": [
+      [
+        {"title": "The Eleventh Frame", "points": 82},
+        {"line": true},
+        {"gap": 6},
+        {"columns": [["2 oz", "Old Exchange Rye"], ["1 oz", "Vespertine Vermouth"], ["½ oz", "Canto Orange"]], "points": 56},
+        {"gap": 10},
+        {"text": "Stir with ice. Coupe. One cherry.", "points": 48},
+        {"gap": 6},
+        {"hand": "The house drink.", "points": 64}
+      ],
+      [
+        {"title": "Gutter Ball", "points": 82},
+        {"line": true},
+        {"gap": 6},
+        {"columns": [["2 oz", "Lantern Bay Rum"], ["1 oz", "Lemon juice"], ["½ oz", "Rosella Grenadine"]], "points": 56},
+        {"gap": 10},
+        {"text": "Shake with ice. Rocks glass. A slice of lemon.", "points": 48},
+        {"gap": 6},
+        {"hand": "Goes down the side.", "points": 64}
+      ],
+      [
+        {"title": "Turkey", "points": 82},
+        {"line": true},
+        {"gap": 6},
+        {"columns": [["1 oz", "Tollgate Gin"], ["1 oz", "Old Exchange Rye"], ["1 oz", "Lantern Bay Rum"]], "points": 56},
+        {"gap": 10},
+        {"text": "Shake with ice. Rocks glass. Three cherries.", "points": 48},
+        {"gap": 6},
+        {"hand": "Three in a row.", "points": 64}
+      ],
+      [
+        {"title": "Seven-Ten Split", "points": 82},
+        {"line": true},
+        {"gap": 6},
+        {"columns": [["1 oz", "Rosella Grenadine"], ["2 oz", "Tollgate Gin"], ["1 oz", "Night Swim"]], "points": 56},
+        {"gap": 10},
+        {"text": "Build over ice in the glass. Highball glass. One cherry and a slice of lemon.", "points": 48},
+        {"gap": 6},
+        {"hand": "Pour in order. Keep the two sides apart.", "points": 64}
+      ],
+      [
+        {"title": "Late Elevator", "points": 82},
+        {"line": true},
+        {"gap": 6},
+        {"columns": [["2 oz", "Vespertine Vermouth"], ["1 oz", "Tollgate Gin"], ["3 oz", "Seltzer"]], "points": 56},
+        {"gap": 10},
+        {"text": "Stir with ice. Highball glass. A slice of lemon.", "points": 48},
+        {"gap": 6},
+        {"hand": "Long. It gets there.", "points": 64}
+      ],
+      [
+        {"title": "Dot's Usual", "points": 82},
+        {"line": true},
+        {"gap": 6},
+        {"columns": [["4 oz", "Seltzer"], ["1 oz", "Rosella Grenadine"]], "points": 56},
+        {"gap": 10},
+        {"text": "Build over ice in the glass. Highball glass. One cherry.", "points": 48},
+        {"gap": 6},
+        {"hand": "No liquor. Dot drives.", "points": 64}
+      ],
+      [
+        {"title": "Ivy's", "points": 82},
+        {"line": true},
+        {"gap": 6},
+        {"columns": [["2 oz", "Tollgate Gin"], ["½ oz", "Lemon juice"], ["½ oz", "Night Swim"], ["½ oz", "~ ~ ~ ~ ~ ~"]], "points": 56},
+        {"gap": 10},
+        {"text": "Shake with ice. Coupe. A slice of lemon.", "points": 48},
+        {"gap": 6},
+        {"hand": "Tuesdays.", "points": 64},
+        {"hand": "Somebody's glass took that line. Ask Sal.", "points": 48, "color": "7a2a22"}
+      ]
+    ]
+  },
+  "menu": {
+    "name": "drinks menu", "style": "deco", "paper": "3a1214", "accent": "e0b45a", "size": [0.16, 0.26],
+    "pages": [
+      [
+        {"title": "The Lounge", "points": 92, "center": true},
+        {"small": "at The Eleventh Frame", "center": true},
+        {"line": true},
+        {"gap": 10},
+        {"columns": [["The Eleventh Frame", "85c"], ["Gutter Ball", "75c"], ["Turkey", "90c"], ["Seven-Ten Split", "85c"], ["Late Elevator", "80c"], ["Dot's Usual", "35c"]], "points": 48},
+        {"gap": 10},
+        {"line": true},
+        {"text": "On draft", "center": true, "points": 48},
+        {"columns": [["Eleventh Frame Lager", "30c"], ["Third Shift Stout", "35c"], ["Gutter Red", "30c"]], "points": 42},
+        {"gap": 14},
+        {"small": "The bar stays open until the last ball is down.", "center": true}
+      ]
+    ]
+  },
+  "sal": {
+    "name": "note from Sal", "style": "note", "size": [0.13, 0.17],
+    "pages": [
+      [
+        {"title": "New help, read this", "points": 64},
+        {"text": "Ice first. Rag's under the taps.", "points": 48},
+        {"text": "Ivy's card got wet. Don't bother asking, she just smiles. All I know is it comes out the color of the sky right before the streetlights. Blue won't do it alone. Something red, not much.", "points": 48},
+        {"text": "Last stool is taken. Serve it anyway.", "points": 48},
+        {"text": "- Sal", "points": 54}
+      ]
+    ]
+  },
+  "iou": {
+    "name": "slip of paper", "style": "note", "size": [0.09, 0.06],
+    "pages": [
+      [
+        {"title": "IOU one Tuesday.", "points": 84},
+        {"text": "- W.", "points": 76}
+      ]
+    ]
+  },
+  "coat_rules": {
+    "name": "coat check sign", "style": "deco", "paper": "3a1214", "accent": "e0b45a", "size": [0.24, 0.16],
+    "pages": [
+      [
+        {"title": "Coat Check", "center": true, "points": 84},
+        {"line": true},
+        {"text": "Take a number. Ring for the attendant. We are not responsible for coats left past the last frame.", "center": true, "points": 44}
+      ]
+    ]
+  },
+  "claim": {
+    "name": "claim ticket", "style": "typed", "paper": "d8a878", "size": [0.09, 0.05],
+    "pages": [
+      [
+        {"title": "No. 11", "points": 150, "center": true},
+        {"text": "One coat, wool, red. Tuesday.", "points": 46, "center": true}
+      ]
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "extensions": {
+    "0": { "name": "Operator", "calls": [["operator_1a", "operator_1b"], ["operator_2a", "operator_2b", "operator_2c"], ["operator_3a", "operator_3b", "operator_3c"]] },
+    "9": { "name": "The time", "calls": [["time_1", "time_2", "time_3"]] },
+    "100": { "name": "Reception, M. Sloan", "calls": [["marjorie_1a", "marjorie_1b"], ["marjorie_2a", "marjorie_2b"], ["marjorie_3a", "marjorie_3b", "marjorie_3c"]] },
+    "101": { "name": "Mr. Brandt", "calls": [["brandt_1a", "brandt_1b"], ["brandt_2a", "brandt_2b"], ["brandt_3a", "brandt_3b"]] },
+    "107": { "name": "Accounts", "calls": [] },
+    "112": { "name": "Mail room", "calls": [] },
+    "114": { "name": "Records, W. Pruitt", "calls": [["walt_1a", "walt_1b"], ["walt_2a", "walt_2b"], ["walt_3a", "walt_3b", "walt_3c"]] },
+    "118": { "name": "Claims, G. Talley", "calls": [["gene_1a", "gene_1b"], ["gene_2a", "gene_2b"], ["gene_3a", "gene_3b"]] },
+    "126": { "name": "Computer room", "calls": [["ines_1a", "ines_1b"], ["ines_2a", "ines_2b"], ["ines_3a", "ines_3b", "ines_3c"]] },
+    "130": { "name": "Typing pool", "calls": [["dolores_1a", "dolores_1b"], ["dolores_2a", "dolores_2b"], ["dolores_3a", "dolores_3b"]] },
+    "141": { "name": "Medical exams", "calls": [] },
+    "160": { "name": "Building services", "calls": [["services_menu1"], ["services_menu2"], ["ray_a", "ray_b", "ray_c"]] },
+    "226": { "name": "", "calls": [["ivy_hello1", "ivy_bye1"], ["ivy_hello2", "ivy_bye2"], ["ivy_hello3", "ivy_bye3"]] }
+  },
+  "outside": [["outside_1a", "outside_1b"], ["outside_2a"], ["outside_3a", "outside_3b"]],
+  "wrong": "outside_wrong",
+  "rings": [["caller_cancel_a", "caller_cancel_b"], [], ["caller_late_a", "caller_late_b"], ["ivy_ring"], ["caller_gene_a", "caller_gene_b"], []],
+  "menu": { "1": ["services_hot", "services_hot"], "2": ["services_cold", "services_cold"], "3": ["services_door1", "services_door2"], "other": ["services_other", "services_other"] },
+  "deeds": {
+    "board": ["switchboard"], "tapes": ["answering", "dictaphone"], "radio": ["boombox", "radio", "music"],
+    "type": ["typewriter", "typed", "typing"], "copy": ["copier", "copied", "duplex", "photocop"],
+    "coffee": ["coffee"], "tube": ["tube"], "golf": ["putt", "golf", "safe", "brandt"],
+    "computer": ["computer", "terminal", "tessera", "keypunch", "mainframe"],
+    "files": ["archive", "microfi", "lumascan", "file", "drawer", "records", "request"]
+  }
+}
