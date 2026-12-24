@@ -132,13 +132,13 @@ func test_haunted_sleep_everything_can_be_used() -> void:
 			one.use(game.player)
 			used += 1
 			await physics_frames(4)
-			if one is ActivityStation and (one as ActivityStation).in_use():
+			if one is ActivityStation and (one as ActivityStation).player != null:
 				await press(&"leave")
 			if game.player.seat != null:
 				game.player.stand()
-			var page := get_viewport().gui_get_focus_owner()
-			if page != null:
-				await press(&"leave")
+			for page: Node in game.player.get_tree().root.find_children("*", "Document", true, false):
+				if (page as Document).player != null:
+					await press(&"leave")
 			await physics_frames(4)
 	check(used > 80, "only %d things to use" % used)
 	Engine.time_scale = 6.0

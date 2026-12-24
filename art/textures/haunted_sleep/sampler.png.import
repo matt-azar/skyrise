@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dcjm5y7v0bl3d"
-path="res://.godot/imported/sampler.png-ea4204ac160a7ab768a3026bd69d9316.ctex"
+path.s3tc="res://.godot/imported/sampler.png-ea4204ac160a7ab768a3026bd69d9316.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_sleep/sampler.png"
-dest_files=["res://.godot/imported/sampler.png-ea4204ac160a7ab768a3026bd69d9316.ctex"]
+dest_files=["res://.godot/imported/sampler.png-ea4204ac160a7ab768a3026bd69d9316.s3tc.ctex"]
 
 [params]
 

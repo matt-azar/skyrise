@@ -143,18 +143,17 @@ def bonnets():
     for i, x in enumerate((-.56, -.19, .19, .56)):
         p.append(lathe([[0, 0], [.014, 0], [.01, .03], [.016, .08], [0, .09]], x, .06, .025, WOOD, sides=10, turn=[90, 0, 0]))
         if i == 2: continue
-        m = [BLACK, "#2c2732 r1", "", PLUM][i]
-        p += [lathe([[0, .13], [.06, .125], [.1, .09], [.115, .02], [.17, -.0], [.172, -.008], [.11, 0], [0, .02]], x, .0, .055, m, sides=20, turn=[72, 0, 0]), lathe([[.112, 0], [.12, .012], [.112, .024]], x, .002, .075, ["#46304c r0.7", BLACK, "", BLACK][i], sides=20, turn=[72, 0, 0])]
+        m = ["#4a4454 r0.95", "#6d6676 r0.95", "", "#5c3a60 r0.95"][i]
+        p += [lathe([[0, .13], [.06, .125], [.1, .09], [.115, .02], [.17, -.0], [.172, -.008], [.11, 0], [0, .02]], x, .0, .055, m, sides=20, turn=[72, 0, 0]), lathe([[.112, 0], [.12, .012], [.112, .024]], x, .002, .075, "#141217 r0.6", sides=20, turn=[72, 0, 0])]
         for s_, l in ((-1, .34), (1, .29)): p.append(tube([[x + s_ * .05, -.06, .07], [x + s_ * .065, -.2, .06], [x + s_ * .05, -.06 - l, .045]], .008, "#17141a r0.6", sides=5))
     return p
 
 
 def rag_rug():
     p, tone = [], ["#2c2732 r1", "#5a4a5c r1", "#1c2c22 r1", "#7a6e5c r1", "#17141a r1"]
-    for i in range(9):
-        r, k = .95 - i * .105, 0
-        ring = [[r * 1.45 * math.sin(math.radians(a)), .012, r * math.cos(math.radians(a))] for a in range(0, 361, 12)]
-        p += [tube([[x, y, z] for x, y, z in ring], .012, tone[i % 5], y=-.004, sides=5), prism([[x, z] for x, _, z in ring[:-1]], .002, 0, .003 + i * .0007, 0, tone[(i + 1) % 5], turn=[-90, 0, 0])]
+    for i in range(12):
+        r, h = .96 - i * .078, .004 + i * .0011
+        p.append(lathe([[0, 0], [r - .004, 0], [r, h * .5], [r - .006, h], [0, h]], 0, 0, 0, tone[(i * 3 + i // 4) % 5], sides=40))
     return p
 
 
@@ -522,7 +521,7 @@ mistress = [
     candle("vanity_candle", -11.66, 10.08, .77, height=.1),
     S("wardrobe", "wardrobe", -4.12, 12.05, -90), S("papered_door", "papered_door", -4.085, 13.75, -90),
     S("blanket_chest", "blanket_chest", -8, 12.3, 180), S("hatboxes", "hatboxes", -10.65, 14.5, 160),
-    *[S(f"drapes_{i}", "drapes", x, z, yaw, width=1.62, **k) for i, x, z, yaw, k in ((1, -9.6, 7.575, 0, dict(prints=True)), (2, -6.4, 7.575, 0, {}), (3, -10, 14.85, 180, dict(drawn_shut=True, breathes=True)), (4, -6, 14.85, 180, {}))],
+    *[S(f"drapes_{i}", "drapes", x, z, yaw, width=1.62, **k) for i, x, z, yaw, k in ((1, -9.6, 7.645, 0, dict(prints=True)), (2, -6.4, 7.645, 0, {}), (3, -10, 14.78, 180, dict(drawn_shut=True, breathes=True)), (4, -6, 14.78, 180, {}))],
     S("birdcage", "birdcage", -11.45, 8.15), S("bell_pull", "bell_pull", -4.085, 9.75, -90),
     S("desk", "desk", -5.7, 14.8, 180), S("desk_chair", "chair", -5.7, 13.98), S("last_letter", "letter", -5.7, 14.56, 180, y=.842, prompt="Read the letter", size=[.24, .04, .3], hop=0, page="unsent", noise="page"),
     S("night_table_left", "nightstand", -9.24, 14.8, 180, size=[.38, .2, .34], first=[0, .295, .395], step=[0, .23, 0], things=["linen", "spectacles"], lines=["Handkerchiefs with black borders. The borders get narrower toward the bottom.", "Her spectacles. Everything is a little sharper than it should be."]),
@@ -535,7 +534,7 @@ mistress = [
     S("web_1", "cobweb", -11.9, 7.6, 0, y=3.1), S("web_2", "cobweb", -4.1, 14.82, 180, y=3.1),
 ]
 guest = [
-    S("iron_bed", "iron_bed", 8, 13.72, 180, width=1.4, top=.6, cover="haunted_velvet_green"),
+    S("iron_bed", "iron_bed", 8, 13.72, 180, width=1.4, top=.6, cover="#3d4c33 r0.95"),
     S("guest_table", "nightstand", 6.93, 14.8, 180, size=[.38, .2, .34], first=[0, .295, .395], step=[0, .23, 0], things=["candles", "watch"], lines=["Candles. Enough for one night, if it is the usual length.", "Somebody's watch. It stopped at three."]),
     candle("guest_candle", 6.84, 14.66, .71, shines=True, height=.11), S("guest_glass", "tumbler", 7.04, 14.68, 0, y=.71, prompt="Drink the water", size=[.09, .12, .09], hop=.12, noise="slurp", noise_db=-18, lines=["Water. It is very cold, and the glass is still full.", "Still full."]),
     S("guest_bell", "handbell", 7.03, 14.5, 0, y=.71, prompt="Ring the bell", size=[.1, .14, .1], hop=.05, noise="hotel_lib_bell", lines=["You ring. A long way off, somebody rings back, to say they heard.", "They heard."]),
@@ -551,14 +550,14 @@ guest = [
     S("phonograph_stand", "cabinet", 8, 7.6), S("phonograph", "phonograph", 8, 7.82, y=.78),
     S("washstand", "washstand", 11.88, 8.9, -90), S("rocker", "rocking_chair", 9.95, 9.2, 20),
     S("luggage_rack", "luggage_rack", 8, 12.15, 180), S("suitcase", "suitcase", 8, 12.15, 180, y=.452),
-    S("wall_faces", "wall_faces", 4.082, 13.2, 90, y=2.05), S("guest_rug", "rug_green", 8, 10.55),
-    *[S(f"drapes_{i}", "drapes", x, z, yaw, width=1.62, material="#38472f r0.95") for i, x, z, yaw in ((5, 6.4, 7.575, 0), (6, 9.6, 7.575, 0), (7, 6, 14.85, 180), (8, 10, 14.85, 180))],
+    S("wall_faces", "wall_faces", 4.082, 13.2, 90, y=2.0, scale=.9), S("guest_rug", "rug_green", 8, 10.55),
+    *[S(f"drapes_{i}", "drapes", x, z, yaw, width=1.62, material="#38472f r0.95") for i, x, z, yaw in ((5, 6.4, 7.645, 0), (6, 9.6, 7.645, 0), (7, 6, 14.78, 180), (8, 10, 14.78, 180))],
     bracket("bracket_guest_west", 4.075, 10.3, 90, shines=True, energy=.7), bracket("bracket_guest_east", 11.925, 9.6, -90),
     S("portrait_reader", "portrait", 8, 7.58, y=2.15, texture="res://art/pictures/haunted/sleep_guest_reader.jpg", width=.5, height=.625, title="Miss Vane. Still here.", lines=["Arrived in 1893, for one night. There is no line for her leaving.", "She looks well rested. It is the rest that did it."]),
     S("web_6", "cobweb", 4.1, 14.82, 90, y=3.1),
     S("web_3", "cobweb", 11.9, 7.6, -90, y=3.1),
 ]
-THREAD = [3.05, .5, -.02, 2.9, .3, .5, 2.7, .006, .75, 2.2, .003, 1.1, 1.5, .003, 1.05, .7, .003, 1.35, -.3, .003, 1.25, -1.2, .003, 1.6, -2.0, .003, 1.9, -2.7, .006, 2.35, -2.9, .3, 2.45, -3.08, .75, 2.5]
+THREAD = [3.05, .5, -.02, 2.9, .3, .5, 2.7, .006, .75, 2.2, .003, 1.1, 1.5, .003, 1.05, .7, .003, 1.35, -.3, .003, 1.25, -1.2, .018, 1.6, -2.0, .021, 1.9, -2.7, .021, 2.35, -2.9, .3, 2.45, -3.08, .75, 2.5]
 sewing = [
     S("cutting_table", "cutting_table", 16.2, .1), S("order_book", "book", 15.32, .43, 15, y=.902, prompt="Read the order book", size=[.2, .05, .26], hop=0, page="orders", noise="page"),
     S("pendant", "pendant", 16.2, .1, y=3.1), S("scraps", "scraps", 16.3, 1.2),
@@ -570,12 +569,12 @@ sewing = [
     S("gown_rail", "gown_rail", 15.85, -4.55), S("ironing", "ironing", 15.6, 4.9, 180), S("goose_iron", "goose", 15.18, 4.68, 150, y=.88, prompt="Lift the flat iron", size=[.14, .16, .24], hop=.09, noise="thud", noise_db=-16, lines=["Nine pounds, and still hot. The stove went out in 1919.", "Still hot. It presses very sharp creases in very quiet people."]),
     S("patterns", "patterns", 19.84, -1.75, -90, y=1.15, prompt="Look at the patterns", size=[1.2, 1.0, .05], hop=0, noise="rustle", noise_db=-18, lines=["Front, back, sleeve. There is a piece here for a third arm. It has been used.", "All cut to one size, then taken in."]),
     S("red_thread", "red_thread", 16.2, .1, path=THREAD, pull_at=[2.2, 0, 1.1]),
-    *[S(f"drapes_{i}", "drapes", x, z, yaw, width=1.55, material="#4a463c r1") for i, x, z, yaw in ((9, 19.85, 0, -90),)],
-    S("drapes_10", "drapes", 12.075, 3.2, 90, width=1.62, material="#4a463c r1"),
+    *[S(f"drapes_{i}", "drapes", x, z, yaw, width=1.55, material="#4a463c r1") for i, x, z, yaw in ((9, 19.78, 0, -90),)],
+    S("drapes_10", "drapes", 12.145, 3.2, 90, width=1.62, material="#4a463c r1"),
     bracket("bracket_sewing", 17.9, 4.925, 180), bracket("bracket_buttons", 12.075, -.75, 90, shines=True, energy=.7),
     candle("sewing_candle", 19.55, .42, .762, height=.1),
     S("spools", "spools", 19.92, 2.35, -90, y=1.25, prompt="Look over the thread", size=[1.05, .66, .12], hop=0, noise=A_NOISE + "thread", noise_db=-14, lines=["Black, blacker, widow's gray, second-year lilac. And one red.", "The red one is a little emptier than it was."]),
-    S("bonnets", "bonnets", 14.75, -4.925, 0, y=1.75, prompt="Try on a bonnet", size=[1.5, .5, .2], hop=0, noise="rustle", noise_db=-16, lines=["It fits. They were all made to fit whoever was next.", "Three bonnets and four pegs. Somebody is out."]),
+    S("bonnets", "bonnets", 15.75, 4.925, 180, y=1.8, prompt="Try on a bonnet", size=[1.5, .5, .2], hop=0, noise="rustle", noise_db=-16, lines=["It fits. They were all made to fit whoever was next.", "Three bonnets and four pegs. Somebody is out."]),
     S("rag_rug", "rag_rug", 14.1, 2.6, 90),
     S("web_4", "cobweb", 19.8, -4.9, -90, y=2.9),
 ]

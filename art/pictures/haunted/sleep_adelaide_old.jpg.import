@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bobhxguyae8pj"
-path="res://.godot/imported/sleep_adelaide_old.jpg-01d0e5867d46779f4c1493eca172a0f8.ctex"
+path.s3tc="res://.godot/imported/sleep_adelaide_old.jpg-01d0e5867d46779f4c1493eca172a0f8.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/sleep_adelaide_old.jpg"
-dest_files=["res://.godot/imported/sleep_adelaide_old.jpg-01d0e5867d46779f4c1493eca172a0f8.ctex"]
+dest_files=["res://.godot/imported/sleep_adelaide_old.jpg-01d0e5867d46779f4c1493eca172a0f8.s3tc.ctex"]
 
 [params]
 

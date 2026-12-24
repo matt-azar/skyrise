@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cadue38gh4dhs"
-path="res://.godot/imported/sleep_guest_scott.jpg-f92581cb331e45e3e9e1477983bfbb07.ctex"
+path.s3tc="res://.godot/imported/sleep_guest_scott.jpg-f92581cb331e45e3e9e1477983bfbb07.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/sleep_guest_scott.jpg"
-dest_files=["res://.godot/imported/sleep_guest_scott.jpg-f92581cb331e45e3e9e1477983bfbb07.ctex"]
+dest_files=["res://.godot/imported/sleep_guest_scott.jpg-f92581cb331e45e3e9e1477983bfbb07.s3tc.ctex"]
 
 [params]
 
