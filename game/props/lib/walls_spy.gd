@@ -157,20 +157,29 @@ func _set_out() -> Node3D:
 			var fold := part(Shapes.prism(PackedVector2Array([Vector2(-0.06, 0), Vector2(0.06, 0), Vector2(0.0, 0.26)]), 0.002, Blocks.material("#efe6cc r0.9 g0.25")), Vector3.ZERO, thing)
 			fold.rotation.x = -PI / 2.0
 		"light":
-			var glow := lamp(Vector3.ZERO, Color("ffcf94"), 1.1, 3.6, thing)
+			var glow := lamp(Vector3.ZERO, Color("ffb56a"), 2.4, 4.6, thing)
 			glow.name = "Glow"
-			ball(0.035, Vector3.ZERO, "#ffd9a0 g3", thing).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			ball(0.075, Vector3.ZERO, "#ff9e40 g1.6", thing).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	Blocks.light_from_probes(thing)
 	return thing
 
 
+## Open, and left to dry on its side, resting on its rim and its handle.
 func _umbrella(thing: Node3D) -> void:
-	var canopy := pivot(Vector3(0, 0.44, 0), thing)
-	canopy.rotation = Vector3(1.05, 0.5, 0)
-	lathe([Vector2(0.5, 0), Vector2(0.505, 0.006), Vector2(0.42, 0.13), Vector2(0.26, 0.21), Vector2(0.08, 0.25), Vector2(0, 0.25)], Vector3.ZERO, "#15161a r0.5", canopy)
-	lathe([Vector2(0, 0.24), Vector2(0.25, 0.2), Vector2(0.41, 0.12), Vector2(0.5, -0.004)], Vector3.ZERO, "#1c1d22 r0.7", canopy)
-	cylinder(0.008, 0.85, Vector3(0, -0.16, 0), "lib_oak_dark_loose", canopy)
-	cylinder(0.16, 0.002, Vector3(0.25, 0.004, 0.1), "#2a3038 r0.05 a0.5", thing)
+	var canopy := pivot(Vector3(0, 0.385, 0), thing)
+	canopy.rotation = Vector3(0, 0.5, 0.87)
+	var dome: Array[Vector2] = [Vector2(0.5, 0), Vector2(0.505, 0.006), Vector2(0.42, 0.13), Vector2(0.26, 0.21), Vector2(0.08, 0.25), Vector2(0, 0.25)]
+	lathe(dome, Vector3.ZERO, "#2c4270 r0.55", canopy)
+	lathe([Vector2(0, 0.24), Vector2(0.25, 0.2), Vector2(0.41, 0.12), Vector2(0.5, -0.004)], Vector3.ZERO, "#1a2440 r0.8", canopy)
+	var ribs: Array[Array] = []
+	for i: int in 8:
+		var way := Vector3(cos(TAU * i / 8.0), 0, sin(TAU * i / 8.0))
+		for k: int in range(1, dome.size() - 1):
+			ribs.append([Ironwork.rod(way * dome[k].x + Vector3.UP * (dome[k].y + 0.002), way * dome[k + 1].x + Vector3.UP * (dome[k + 1].y + 0.002), 0.005, "#6d86bc r0.6", 5), Vector3.ZERO])
+	ribs.append([Ironwork.rod(Vector3(0, -0.5, 0), Vector3(0, 0.3, 0), 0.008, "#c9b98a r0.5", 8), Vector3.ZERO])
+	ribs.append([Ironwork.rod(Vector3(0, -0.58, 0), Vector3(0, -0.44, 0), 0.014, "#8a4a22 r0.5", 8), Vector3.ZERO])
+	part(Ironwork.join(ribs), Vector3.ZERO, canopy)
+	cylinder(0.3, 0.002, Vector3(0.1, 0.003, 0.1), "#3a4048 r0.05 a0.45", thing) # It has been raining in here, a little.
 
 
 func _move_trick(delta: float) -> void:

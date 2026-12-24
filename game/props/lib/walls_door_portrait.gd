@@ -25,9 +25,9 @@ func _build() -> void:
 	canvas.material = LibWallsKit.picture(PICTURE, 0.08)
 	Blocks.add_mesh(leaf, "Picture", canvas, Vector3(0, 1.195, -0.006))
 	for i: int in CORNERS.size():
-		var rosette := Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.04, 0), Vector2(0.044, 0.008), Vector2(0.026, 0.014), Vector2(0.022, 0.024), Vector2(0, 0.028)]), Blocks.material("#d8b978 r0.3 m0.7" if i == 3 else "#a98744 r0.6 m0.3"), 16)
+		var rosette := Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.04, 0), Vector2(0.044, 0.008), Vector2(0.026, 0.014), Vector2(0.022, 0.024), Vector2(0, 0.028)]), Blocks.material("#ead08e r0.3 m0.25" if i == 3 else "#a07c3c r0.6 m0.2"), 16)
 		Blocks.add_mesh(_hinge, "Rosette%d" % i, rosette, CORNERS[i] - HINGE).rotation.x = PI / 2.0
-	Blocks.add_mesh(self, "Label", Blocks.rounded_mesh(Vector3(0.24, 0.09, 0.008), 0.003, "#b08c46 r0.45 m0.6"), Vector3(0.78, 1.35, 0.104))
+	Blocks.add_mesh(self, "Label", Blocks.rounded_mesh(Vector3(0.24, 0.09, 0.008), 0.003, "#c9a55c r0.45 m0.2"), Vector3(0.78, 1.35, 0.104))
 	var words := Label3D.new()
 	words.text = "THÉODORE DURET\nJ. M. Whistler, 1883\nHe is not expecting anyone."
 	words.font = Lettering.font("serif")

@@ -14,7 +14,7 @@ var _speed := 0.0
 
 
 func _ready() -> void:
-	_weight = pivot(Vector3(0, HIGH, 0.07))
+	_weight = pivot(Vector3(0, HIGH, 0.075))
 	_weight.add_child((load("res://game/props/generated/lib_walls_weight.tscn") as PackedScene).instantiate())
 	_hum = loop("loop_lib_walls_shaft", Vector3(0, 1.5, 0), -7.0, 11.0)
 	_plunger = pivot(Vector3(0.76, 1.255, 0.05))

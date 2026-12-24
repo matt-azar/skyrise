@@ -119,7 +119,7 @@ def shoe():
     rng = np.random.default_rng(5)
     grain = np.asarray(Image.fromarray((rng.random((h // 4, w // 4)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC), np.float32) / 255
     a *= .5 + .7 * grain
-    rgb = np.zeros((h, w, 4), np.uint8); rgb[..., :3] = (30, 24, 20); rgb[..., 3] = np.clip(a * 220, 0, 255)
+    rgb = np.zeros((h, w, 4), np.uint8); rgb[..., :3] = (196, 184, 164); rgb[..., 3] = np.clip(a * 220, 0, 255)
     Image.fromarray(rgb).save(OUT / "print.webp", lossless=True)
 
 

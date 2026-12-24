@@ -24,6 +24,7 @@ var _second: MultiMeshInstance3D
 func _ready() -> void:
 	_tally = pivot(TALLY_AT)
 	_tally.rotation.y = PI / 2.0
+	_tally.scale = Vector3(1.5, 1.5, 1)
 	_first = _prints(-0.13, 0.0, 1)
 	_second = _prints(0.16, 0.31, 2)
 	_second.hide()
