@@ -18,6 +18,7 @@ from jazz_kit import *
 FLOOR, LEVEL = "jazz_club", 44
 HERE = Path(__file__).resolve().parent
 HIGH, LOW = 5.2, 3.6
+HALL = "jazz_hall_wall" # The hall's paper, lighter than WALL. jazz_hall.py hangs it on the north wall, whose back faces other rooms.
 GLASS = (1.7, 0.9, 0.35, 2.9)
 
 # id, rect [west, north, east, south], floor, ceiling, height
@@ -43,11 +44,11 @@ def way(id, at, width=1.8, height=2.5):
 
 
 WALLS = [
-    w("outside_west", [-20, -15], [-20, 5.6], GREEN, windows=GLASS, thickness=0.3), w("outside_bar", [-20, 5.6], [-20, 15], WALL, height=HIGH, thickness=0.3),
+    w("outside_west", [-20, -15], [-20, 5.6], GREEN, windows=GLASS, thickness=0.3), w("outside_bar", [-20, 5.6], [-20, 15], HALL, height=HIGH, thickness=0.3),
     w("outside_north_west", [-20, -15], [-8, -15], CREAM, thickness=0.3), w("outside_cellar", [-8, -15], [8, -15], BRICK, thickness=0.3),
     w("outside_alley", [8, -15], [20, -15], BRICK, height=HIGH, thickness=0.3), w("outside_alley_east", [20, -15], [20, -6], BRICK, height=HIGH, thickness=0.3),
     w("outside_east", [20, -6], [20, 15], GREEN, windows=GLASS, thickness=0.3),
-    w("outside_hall", [-20, 15], [8, 15], WALL, height=HIGH, windows=GLASS, thickness=0.3), w("outside_south_east", [8, 15], [20, 15], GREEN, windows=GLASS, thickness=0.3),
+    w("outside_hall", [-20, 15], [8, 15], HALL, height=HIGH, windows=GLASS, thickness=0.3), w("outside_south_east", [8, 15], [20, 15], GREEN, windows=GLASS, thickness=0.3),
     w("core_south", [-8, 1.3], [8, 1.3], CREAM, [gap("elevator", 8, 1.2, 2.2)]), w("core_west", [-8, -5], [-8, 1.3], WALL), w("core_east", [8, -5], [8, 1.3], GREEN), w("core_north", [-8, -5], [8, -5], BRICK),
     w("shop_west", [-5, 1.3], [-5, 5.6], CREAM, [gap("hidden", 2.3, 1.0, 2.1)]), # The shop's shelves swing here.
     w("shop_east", [5, 1.3], [5, 5.6], CREAM, [door("stock", 2.3)]),

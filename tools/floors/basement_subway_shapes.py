@@ -1,4 +1,5 @@
 """The shell of the abandoned subway: vaults, columns, track, tunnels, trim and lamps."""
+import copy
 from basement_subway_kit import *
 import basement_subway_kit as kit
 
@@ -105,9 +106,35 @@ KINDS = {
 }
 
 
+def ceiling(x, z):
+    """The height of what a lamp at this place hangs from."""
+    for room in ROOMS:
+        a = room["rect"]
+        if a[0] <= x <= a[2] and a[1] <= z <= a[3]:
+            vaulted = room["id"] in ("platform_north", "platform_south", "terminus")
+            return SPRING + 1.55 if vaulted else room["height"]
+    return 0.0
+
+
+def hung(style, x, z, y):
+    """The kind of prop for a hanging lamp, with a longer cord where the usual one stops short of the ceiling."""
+    kind = "subway_" + style
+    if style not in ("chandelier", "shade"):
+        return kind
+    cord = KINDS[kind]["boxes"][0]
+    need = ceiling(x, z) - y - cord["at"][1] + 0.05
+    if need < cord["size"][1] + 0.08:
+        return kind
+    longer = f"{kind}_{round(need * 100)}"
+    if longer not in KINDS:
+        KINDS[longer] = copy.deepcopy(KINDS[kind])
+        KINDS[longer]["boxes"][0]["size"][1] = round(need, 2)
+    return longer
+
+
 def lamp(props, lights, id, style, x, z, y, yaw=0, on=True, e=1.0, r=6.5, c="#ffcf8f", drop=0.12, out=0.0):
     """A lamp and the baked light it gives. `y` is the true height."""
-    props.append(P(id, "subway_" + style, x, z, yaw, y=y - ground(x, z), style=style, **({} if on else {"dead": True})))
+    props.append(P(id, hung(style, x, z, y), x, z, yaw, y=y - ground(x, z), style=style, **({} if on else {"dead": True})))
     if on:
         a = math.radians(yaw)
         lights.append(Lt(id, x + math.sin(a) * out, z + math.cos(a) * out, y - drop, e=e, r=r, c=c, panel=False))
