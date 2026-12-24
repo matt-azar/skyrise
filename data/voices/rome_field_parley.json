@@ -1,0 +1,23 @@
+{
+  "lines": {
+    "words_before": {"voice": "bm_lewis", "text": "Words before blows: is it so, countrymen?"},
+    "love_words": {"voice": "am_michael", "text": "Not that we love words better, as you do."},
+    "good_words": {"voice": "bm_lewis", "text": "Good words are better than bad strokes, Octavius."},
+    "bad_strokes": {"voice": "bm_fable", "text": "In your bad strokes, Brutus, you give good words;"},
+    "posture": {"voice": "bm_daniel", "text": "The posture of your blows are yet unknown;"},
+    "hybla": {"voice": "bm_daniel", "text": "But for your words, they rob the Hybla bees,\nAnd leave them honeyless."},
+    "stingless": {"voice": "bm_fable", "text": "Not stingless too."},
+    "soundless": {"voice": "bm_lewis", "text": "O yes, and soundless too,\nFor you have stol’n their buzzing, Antony,"},
+    "flatterers": {"voice": "bm_fable", "text": "Whilst damned Casca, like a cur, behind\nStruck Caesar on the neck. O you flatterers!"},
+    "thank_yourself": {"voice": "bm_daniel", "text": "Flatterers! Now, Brutus, thank yourself."},
+    "the_cause": {"voice": "am_michael", "text": "Come, come, the cause."},
+    "goes_up": {"voice": "am_michael", "text": "When think you that the sword goes up again?\nNever, till Caesar’s three and thirty wounds\nBe well aveng’d;"},
+    "canst_not_die": {"voice": "bm_lewis", "text": "Caesar, thou canst not die by traitors’ hands,\nUnless thou bring’st them with thee."},
+    "so_i_hope": {"voice": "am_michael", "text": "So I hope.\nI was not born to die on Brutus’ sword."},
+    "noblest_strain": {"voice": "bm_lewis", "text": "O, if thou wert the noblest of thy strain,\nYoung man, thou couldst not die more honourable."},
+    "school_boy": {"voice": "bm_daniel", "text": "A peevish school-boy, worthless of such honour,\nJoin’d with a masker and a reveller."},
+    "old_cassius": {"voice": "bm_fable", "text": "Old Cassius still!"},
+    "stomachs": {"voice": "am_michael", "text": "If you dare fight today, come to the field;\nIf not, when you have stomachs."},
+    "blow_wind": {"voice": "bm_daniel", "text": "Why now, blow wind, swell billow, and swim bark!\nThe storm is up, and all is on the hazard."}
+  }
+}

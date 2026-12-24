@@ -1823,3 +1823,7 @@ art/models/rome_camp/,"Tents, flaps, cloth, a shield and the ghost made by tools
 art/textures/rome_camp/,"Brutus's map, the sea's outline and the painted shield made by tools/rome/camp_art.py",Made for Skyrise,Skyrise,Own work
 art/sounds/*rome_camp_*.ogg,"The lute, the horns, dice, drill and night sounds made by tools/audio/rome_camp.py",Made for Skyrise,Skyrise,Own work
 art/voices/rome_camp*/,"Lines from Julius Caesar and the camp, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_field_*/,"Trees, ravens, camp pieces and the ground of the field, made by tools/rome/field_models.py",Made for Skyrise,Skyrise,Own work
+art/textures/rome_field_ground/,Where the grass is worn away. Made by tools/rome/field_models.py,Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_field_*.ogg,"Wind, horns, drums, hooves and crows made by tools/audio/rome_field.py",Made for Skyrise,Skyrise,Own work
+art/voices/rome_field*/,"Lines of the play, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
