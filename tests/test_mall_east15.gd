@@ -2,7 +2,7 @@ extends TestSuite
 ## Tumblewick's and Gumption, the toy store and the candy shop on level 15.
 
 const LEVEL := 15
-const Piano := preload("res://game/props/mall/east15/floor_piano.gd")
+const FloorPiano := preload("res://game/props/mall/east15/floor_piano.gd")
 const Train := preload("res://game/props/mall/east15/train_table.gd")
 
 
@@ -12,9 +12,9 @@ func test_the_floor_piano_teaches_a_tune() -> void:
 	var train := _prop("ToysTrain")
 	_handle(piano, "Follow a tune").use(game.player)
 	equal(piano.get(&"tune"), 0, "the first tune")
-	var notes: Array = Piano.TUNES[0][1]
+	var notes: Array = FloorPiano.TUNES[0][1]
 	for i: int in notes.size():
-		_stand(piano, Piano.place_of(notes[i]))
+		_stand(piano, FloorPiano.place_of(notes[i]))
 		if not await wait_until(func() -> bool: return int(piano.get(&"step")) > i or int(piano.get(&"tune")) < 0, 3.0, "note %d" % i):
 			return
 	check(Facts.has("mall_toys.tune.twinkle,_twinkle"), "the tune was not finished")
@@ -24,7 +24,7 @@ func test_the_floor_piano_teaches_a_tune() -> void:
 	_handle(piano, "Play back what you walked").use(game.player)
 	check(float(piano.get(&"_replay")) >= 0.0, "it is not playing back")
 	for key: int in 25:
-		equal(Piano.key_at(Piano.place_of(key)), key, "the key under a foot")
+		equal(FloorPiano.key_at(FloorPiano.place_of(key)), key, "the key under a foot")
 
 
 func test_the_railway_keeps_time() -> void:

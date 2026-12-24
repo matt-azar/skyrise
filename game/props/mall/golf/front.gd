@@ -3,14 +3,14 @@ extends Prop
 ## at the middle of the floor, like the course.
 
 const Painter := preload("res://game/props/mall/golf/painter.gd")
-const Scenery := preload("res://game/props/mall/golf/scenery.gd")
+const GolfScenery := preload("res://game/props/mall/golf/scenery.gd")
 
 
 func _ready() -> void:
 	var p := Painter.new()
 	# South windows: a crater, somebody golfing, and most of the solar system.
 	_ground(p, 7.35, 14.6)
-	Scenery.astronaut(p, Vector3(-10.6, 0.16, 12.9), 1.75, 172.0, 0.55)
+	GolfScenery.astronaut(p, Vector3(-10.6, 0.16, 12.9), 1.75, 172.0, 0.55)
 	for planet: Array in [[Vector3(-10.68, 2.05, 8.35), 0.3, ["#5a1a6a", "#ff4fa8", "#ffb0d0", "#ff4fa8", "#a02a80"], true], [Vector3(-10.66, 1.25, 9.6), 0.17, ["#1a5a9a", "#35f0e4", "#e8ffff", "#2a8ac0"], false],
 			[Vector3(-10.7, 2.25, 10.1), 0.12, ["#c8a030", "#ffe45e"], false], [Vector3(-10.68, 2.2, 13.4), 0.2, ["#8a2020", "#ff7a50", "#ffd0a0", "#ff5a4a"], true]]:
 		_planet(p, planet)

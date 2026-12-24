@@ -11,7 +11,7 @@ signal swallowed
 const Lane := preload("res://game/props/mall/golf/lane.gd")
 const Greens := preload("res://game/props/mall/golf/greens.gd")
 const Painter := preload("res://game/props/mall/golf/painter.gd")
-const Scenery := preload("res://game/props/mall/golf/scenery.gd")
+const GolfScenery := preload("res://game/props/mall/golf/scenery.gd")
 const FOLDER := "res://game/props/mall/golf/"
 const GROUP := &"mall_golf"
 const INSIDE := Rect2(-19.55, -14.7, 9.1, 29.3) # Where the camera may go.
@@ -635,7 +635,7 @@ func _paint_course() -> void:
 		greens.add(lane)
 	part(greens.felt.commit(Painter.material("green")), Vector3.ZERO).name = "Greens"
 	part(greens.spill.commit(Painter.material("halo")), Vector3.ZERO).name = "Spill"
-	Scenery.paint(greens.curbs, lanes)
+	GolfScenery.paint(greens.curbs, lanes)
 	part(greens.curbs.commit(Painter.material("paint")), Vector3.ZERO).name = "Scenery"
 
 
@@ -662,7 +662,7 @@ func _hang(corner: Vector3, along: Vector3, up: Vector3, paint: Material, from: 
 
 func _label_sign(number: int) -> void:
 	var lane := lanes[number]
-	var at := Scenery.sign_spot(lane)
+	var at := GolfScenery.sign_spot(lane)
 	var way := Vector2(lane.data.aim[0], lane.data.aim[1])
 	var side := pivot(Vector3(at.x, 1.28, at.y) - Vector3(way.x, 0, way.y) * 0.024)
 	side.rotation.y = atan2(-way.x, -way.y)

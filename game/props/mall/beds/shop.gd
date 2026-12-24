@@ -98,7 +98,7 @@ func _lower(amount: float) -> void:
 func _change(bed: Node) -> void:
 	_paint.set_shader_parameter(&"drift", naps * 1.7)
 	var beds := get_tree().get_nodes_in_group(&"mall_bed")
-	var clocks := get_tree().get_first_node_in_group(&"mall_clocks")
+	var clocks := get_tree().get_first_node_in_group(&"mall_bed_clocks")
 	var sheep := get_tree().get_first_node_in_group(&"mall_sheep")
 	match (naps - 1) % 5:
 		0: # Every other bed has been slept in.

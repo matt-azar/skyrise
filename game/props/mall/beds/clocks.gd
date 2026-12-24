@@ -18,7 +18,7 @@ var _time := 0.0
 
 func _ready() -> void:
 	remember()
-	add_to_group(&"mall_clocks")
+	add_to_group(&"mall_bed_clocks")
 	for i: int in CLOCKS.size():
 		var at := Vector3(-1.05 + (i % 4) * 0.7 + (0.35 if i > 3 else 0.0), 1.36 if i < 4 else 0.94, 0.02)
 		var body := pivot(at)
