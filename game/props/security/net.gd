@@ -63,15 +63,36 @@ func _exit_tree() -> void:
 		_task = -1
 
 
-## Gives each floor its own cells, and spreads the empty ones between them.
-func _deal() -> void:
-	var groups: Array[Vector2i] = [] # First camera and how many.
-	for i: int in cameras.size():
-		if groups.is_empty() or groups[-1].y == SCREENS or cameras[i].floor != cameras[i - 1].floor:
+## Divides cameras among cells, as the first of each and how many. Each floor has
+## its own cells while there are enough. Then the neighbors with the fewest cameras
+## move in together.
+static func share(all: Array[Dictionary], slots: int) -> Array[Vector2i]:
+	var groups: Array[Vector2i] = []
+	for i: int in all.size():
+		if groups.is_empty() or groups[-1].y == SCREENS or all[i].floor != all[i - 1].floor:
 			groups.append(Vector2i(i, 1))
 		else:
 			groups[-1].y += 1
+	while groups.size() > slots:
+		var best := -1
+		for i: int in groups.size() - 1:
+			var both := groups[i].y + groups[i + 1].y
+			if both <= SCREENS and (best < 0 or both < groups[best].y + groups[best + 1].y):
+				best = i
+		if best < 0: # No two fit together any more, so fill every cell in turn.
+			groups.clear()
+			for first: int in range(0, all.size(), SCREENS):
+				groups.append(Vector2i(first, mini(SCREENS, all.size() - first)))
+			break
+		groups[best].y += groups[best + 1].y
+		groups.remove_at(best + 1)
+	return groups
+
+
+## Spreads the empty cells between the others.
+func _deal() -> void:
 	var slots := TIERS * (SIDES - 2)
+	var groups := share(cameras, slots)
 	if groups.size() > slots:
 		push_warning("%d cells are not enough for every camera" % slots)
 	var taken: Dictionary[int, int] = {}
@@ -87,12 +108,22 @@ func _deal() -> void:
 			var cell := {"number": number + 1, "tier": tier, "side": side, "title": "VACANT", "first": 0, "count": 0}
 			if taken.has(number):
 				var group := groups[taken[number]]
-				var camera := cameras[group.x]
-				cell.title = title_of(camera)
+				cell.title = title_for(cameras.slice(group.x, group.x + group.y))
 				cell.first = group.x
 				cell.count = group.y
 			cells.append(cell)
 			number += 1
+
+
+## What a cell's sign says. Floors that share one are on lines of their own.
+static func title_for(shown: Array[Dictionary]) -> String:
+	var floors: Array[String] = []
+	var titles: Array[String] = []
+	for camera: Dictionary in shown:
+		if camera.floor not in floors:
+			floors.append(camera.floor)
+			titles.append(title_of(camera))
+	return " / ".join(titles)
 
 
 ## Such as "22  THE EVENHOLM".

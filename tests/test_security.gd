@@ -61,3 +61,30 @@ func test_security_wall_shows_every_camera() -> void:
 	net.switch_tier(int(cell.tier), true)
 	net.restore(JSON.parse_string(JSON.stringify(state)) as Dictionary)
 	check(not net.tiers_on[int(cell.tier)], "the tier's switch was forgotten")
+
+
+## With more floors than cells, neighbors share, and no camera is left out.
+func test_security_floors_share_cells_when_the_wall_is_full() -> void:
+	for floors: int in [20, 88, 89, 130, 170, 260]:
+		var cameras: Array[Dictionary] = []
+		for i: int in floors:
+			for each: int in 1 + i % (5 if floors < 200 else 3):
+				cameras.append({"floor": "floor_%d" % i})
+		var groups := SecurityNet.share(cameras, 88)
+		check(groups.size() <= 88, "%d floors take %d cells" % [floors, groups.size()])
+		var next := 0
+		for group: Vector2i in groups:
+			equal(group.x, next, "the first camera of a cell with %d floors" % floors)
+			check(group.y >= 1 and group.y <= SecurityNet.SCREENS, "%d cameras in one cell" % group.y)
+			next += group.y
+		equal(next, cameras.size(), "cameras with a screen for %d floors" % floors)
+		if floors <= 88:
+			equal(groups.size(), floors, "cells while there is room")
+	var full: Array[Dictionary] = []
+	for i: int in 792 - 11: # Too many for neighbors to pair up.
+		full.append({"floor": "floor_%d" % (i / 7)})
+	check(SecurityNet.share(full, 88).size() <= 88, "a full wall leaves cameras out")
+	var office := {"floor": "office", "level": 30}
+	var lobby := {"floor": "lobby", "level": 1}
+	var both: Array[Dictionary] = [lobby, lobby, office]
+	equal(SecurityNet.title_for(both), SecurityNet.title_of(lobby) + " / " + SecurityNet.title_of(office), "a shared sign")

@@ -150,12 +150,15 @@ func _paint_signs(page: Control) -> void:
 		page.draw_rect(Rect2(at, SIGN_PIXELS), Color("10191a"))
 		page.draw_rect(Rect2(at + Vector2(5, 5), Vector2(SIGN_PIXELS) - Vector2(10, 10)), brass.darkened(0.45), false, 2.0)
 		page.draw_string(bold, at + Vector2(16, 72), "%02d" % int(cell.number), HORIZONTAL_ALIGNMENT_LEFT, 90, 56, brass)
-		var words: String = cell.title
-		var size := 30
-		while size > 15 and bold.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > SIGN_PIXELS.x - 122:
-			size -= 1
-		page.draw_string(bold, at + Vector2(106, 52 + size * 0.36), words, HORIZONTAL_ALIGNMENT_LEFT, SIGN_PIXELS.x - 116, size,
-				Color("5d6a66") if is_vacant else Color("dfe6dc"))
+		var lines := String(cell.title).split(" / ")
+		var most := mini(30, 66 / lines.size())
+		for line: int in lines.size():
+			var size := most
+			while size > 13 and bold.get_string_size(lines[line], HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > SIGN_PIXELS.x - 122:
+				size -= 1
+			var middle := 52.0 + (line - (lines.size() - 1) / 2.0) * most * 1.15
+			page.draw_string(bold, at + Vector2(106, middle + size * 0.36), lines[line], HORIZONTAL_ALIGNMENT_LEFT, SIGN_PIXELS.x - 116, size,
+					Color("5d6a66") if is_vacant else Color("dfe6dc"))
 
 
 ## Things to press in each cell, sharing the one station that holds the camera.
@@ -215,8 +218,14 @@ func _choose(slot: int) -> void:
 	_large.visible = _is_close
 	if _is_close:
 		_large.show_camera(index)
-	_station.say_hint("%s     %s" % [net.cameras[index].name, "Arrows look around     Space steps back" if _is_close
+	_station.say_hint("%s     %s" % [_name_of(index), "Arrows look around     Space steps back" if _is_close
 			else "Arrows choose a screen     Space looks closer"])
+
+
+## Where floors share the cell, the floor goes with the room.
+func _name_of(index: int) -> String:
+	var camera := net.cameras[index]
+	return "%s, %s" % [camera.name, SecurityNet.title_of(camera)] if " / " in String(_cell.title) else String(camera.name)
 
 
 func _on_key(event: InputEvent) -> void:
