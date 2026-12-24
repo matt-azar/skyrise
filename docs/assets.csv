@@ -1831,3 +1831,60 @@ art/sounds/loop_gym_training_fan.ogg,"The bicycle's wheel is a fan. This is most
 art/sounds/loop_gym_training_radio.ogg,"Lap of Honor: an upbeat tune for flutes that are not there. Original, for Skyrise",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
 art/sounds/loop_gym_training_shaker.ogg,"The belt machine, which has never helped anybody",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
 art/textures/gym_training/track_paint.png,"Stencils for the running track, lettered with Righteous",Made for Skyrise with tools/assets/gym_training.py,Skyrise,Own work
+art/models/horse_statue_01/,horse_statue_01,https://polyhaven.com/a/horse_statue_01,Rico Cilliers,CC0
+art/pictures/white_room/dancers.jpg,"Dancers in a Pavilion, 1720s",https://clevelandart.org/art/1938.392,Jean-Baptiste Pater,CC0
+art/pictures/white_room/declaration.jpg,"Declaration of Love, c. 1720, with two faces left out",https://clevelandart.org/art/1944.86,Nicolas Lancret,CC0
+art/pictures/white_room/music.jpg,"Music and Dance, 1740s",https://clevelandart.org/art/1948.181.1,François Boucher,CC0
+art/pictures/white_room/see_saw.jpg,"The See-Saw, c. 1723–27",https://clevelandart.org/art/1948.176.4,Nicolas Lancret,CC0
+art/pictures/white_room/swing.jpg,"The Swing, c. 1723–27, with the ropes left out",https://clevelandart.org/art/1948.176.5,Nicolas Lancret,CC0
+art/pictures/white_room/vineyard.jpg,"The Vineyard, c. 1723–27",https://clevelandart.org/art/1948.176.3,Nicolas Lancret,CC0
+art/sounds/loop_projector.ogg,Made in code,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_behind_cutlery.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_behind_program.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_behind_waltz.ogg,"The first waltz of The Blue Danube (1866), played by tools/audio/white_room_behind.py",Made for Skyrise,Johann Strauss II; arranged for Skyrise,"Own work (public domain composition, published 1867)"
+art/sounds/loop_white_room_breath.ogg,Somebody asleep,Made by tools/audio/white_room.py,Skyrise,Own work
+art/sounds/loop_white_room_capsule_carrier.ogg,"A carrier wave that breathes, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_capsule_helmet.ogg,"Breathing in a helmet, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_capsule_hum.ogg,"The capsule's fan, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_capsule_static.ogg,"Radio static, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_capsule_table.ogg,"Dinner over a radio, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_floor.ogg,Hum of the lit floor,Made by tools/audio/white_room.py,Skyrise,Own work
+art/sounds/loop_white_room_passage.ogg,The passage of light,Made by tools/audio/white_room.py,Skyrise,Own work
+art/sounds/loop_white_room_slab.ogg,Voices near the black slab,Made by tools/audio/white_room.py,Skyrise,Own work
+art/sounds/loop_white_room_suite_clock.ogg,"A mantel clock, made by tools/audio/white_room_suite.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_suite_supper.ogg,"Somebody eating alone, made by tools/audio/white_room_suite.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_attempts_*.ogg,Sounds made by tools/audio/white_room_attempts.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_cutlery.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_drawer.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_knock.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_lather.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_lid.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_razor.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_robe.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_splash.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_teeth.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_bell.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_copy.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_dial.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_moving.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_paste.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_shutter.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_think.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_air_*.ogg,"Air let in and out, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_boot.ogg,"A boot falling over, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_clap.ogg,"Gloved hands, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_cloth.ogg,"Padded cloth, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_hatch_*.ogg,"The capsule's hatch, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_lock.ogg,"A helmet ring, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_ping.ogg,"A transponder, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_song_*.ogg,"Four parts of ""Daisy Bell"" (Harry Dacre, 1892, public domain), synthesized, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_wind.ogg,"A battery being wound, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_journey.ogg,The way through the slab,Made by tools/audio/white_room.py,Skyrise,Own work
+art/sounds/white_room_sheets.ogg,Bedclothes,Made by tools/audio/white_room.py,Skyrise,Own work
+art/sounds/white_room_stars.ogg,A slow chord as the floor clears,Made by tools/audio/white_room.py,Skyrise,Own work
+art/sounds/white_room_suite_break.ogg,"A wine glass breaking, made by tools/audio/white_room_suite.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_suite_breath.ogg,"One breath, made by tools/audio/white_room_suite.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_suite_cane.ogg,"A cane on the floor, made by tools/audio/white_room_suite.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_suite_tip.ogg,"A wine glass rocking and rolling, made by tools/audio/white_room_suite.py",Made for Skyrise,Skyrise,Own work
+art/textures/white_room_attempts/dust.png,Footprints in dust drawn by tools/white_room/attempts_dust.py,Made for Skyrise,Skyrise,Own work
+art/white_room_behind/*.jpg,"The makers' plans, questions and labels, drawn by tools/assets/white_room_behind.py",Made for Skyrise,Skyrise,Own work

@@ -67,6 +67,11 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `tools/audio/office80_voices.py` records this floor's telephone and tape voices, with real pauses. Don't use `voices.py` for `office80_voice`.
 - `tools/assets/office80_*.py` and `tools/office80/` draw its textures.
 
+## Elevator
+
+- `game/core/elevator.gd` is the ride and the cab. `ElevatorPanel` makes a button for every stop, a keypad and typed floor numbers. `ElevatorDirectory` draws the tower. All follow `data/building.json`, so a new stop needs nothing else. A floor is listed by its first stop's name, or by its entry under `directory`.
+- Number keys choose a floor while standing in the cab, unless `Captions` is offering numbered answers.
+
 ## City
 
 - `tools/city/fetch.py` downloads building outlines and streets from NYC Open Data into `data/city/`. `scripts/city` turns them into `game/city/generated/blocks.scn`. Both are committed, so neither is needed to play.
@@ -195,6 +200,13 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Each area has a stripe color, in `gym_kit.py` and `GymClub`. `GymClub.post(self, "free_throws", value)` hands a result to the record board, whose list is `data/gym/records.json`, and `GymClub.tell` sends news to the group `gym_listeners`.
 - `Water` (`game/core/water.gd`) makes any volume swimmable. The pool's basin hangs into level 18, with windows into it.
 - A static function that returns its own class can leak scripts at exit and fail the tests. See `ring_lights.gd`.
+
+## White room
+
+- Level 21. `python3 tools/floors/white_room.py` writes the floor, its props and its views. Edit it and the `white_room_<area>.py` files beside it, not the JSON, then run `scripts/generate`. Scripts are in `game/props/white_room/` and start with their area: `suite`, `capsule`, `bath`, `behind` (gallery, office, stores) and `attempts`.
+- `WhiteRoom.of(node)` holds the visitor's age (`ARRIVED`, `DINNER`, `ABED`, `SLAB`), `memory`, and `tell` for news others hear through `news`. A prop that belongs to some ages extends `WhiteRoomProp` and sets `first` and `last`.
+- Things change only unwatched: use `when_unseen`. It counts the gallery's window and the capsule's as places to be seen through.
+- The floor is an homage. Use no names, pictures, words or recordings from the film, and don't name it in the game.
 
 ## Checking
 

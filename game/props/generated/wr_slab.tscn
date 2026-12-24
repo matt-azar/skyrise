@@ -1,0 +1,29 @@
+[gd_scene format=3]
+; built from 1299f45163d444c79e3a0d35b0b6afff as 3973caf9788ca15536e1724a4c7c9929
+
+[ext_resource type="Script" path="res://game/props/white_room/slab.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_5e31c6cb4b"]
+resource_name = "#020203 r0.12"
+albedo_color = Color(0.007843138, 0.007843138, 0.011764706, 1)
+roughness = 0.12
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(18, 67)
+material = SubResource("paint_5e31c6cb4b")
+add_uv2 = true
+size = Vector3(1.12, 2.52, 0.28)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.12, 2.52, 0.28)
+
+[node name="WrSlab" type="StaticBody3D" unique_id=2027935935]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.26, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.26, 0)
+shape = SubResource("box_2")

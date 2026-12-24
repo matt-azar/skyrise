@@ -1,0 +1,14 @@
+{
+  "one": {
+    "name": "first notice", "style": "plain", "size": [0.26, 0.34],
+    "pages": [[{ "points": 58, "small": "FIRST TRY" }, { "line": true }, { "points": 58, "text": "Every size is correct. Every place is correct." }, { "gap": 10 }, { "points": 58, "text": "We showed it to a guest." }, { "gap": 10 }, { "points": 58, "text": "The guest asked what it was." }, { "line": true }, { "points": 58, "small": "Labels added. The guest was not reassured." }]]
+  },
+  "two": {
+    "name": "second notice", "style": "plain", "size": [0.26, 0.34],
+    "pages": [[{ "points": 58, "small": "SECOND TRY" }, { "line": true }, { "points": 58, "text": "Everything is now itself." }, { "gap": 10 }, { "points": 58, "text": "Beside the guest, something still looks wrong." }, { "gap": 10 }, { "points": 58, "text": "We suspect the guest." }, { "line": true }, { "points": 58, "small": "The door did not fit. We used the old one." }]]
+  },
+  "three": {
+    "name": "third notice", "style": "plain", "size": [0.26, 0.34],
+    "pages": [[{ "points": 58, "small": "THIRD TRY" }, { "line": true }, { "points": 58, "text": "Size corrected. Everything is as it should be, and where it should be." }, { "gap": 10 }, { "points": 58, "text": "Nobody has used the bed." }, { "line": true }, { "points": 58, "small": "Found since: guests have a down. It is always the same one." }]]
+  }
+}
