@@ -24,12 +24,27 @@ func _use(at: Node3D, prompt: String) -> bool:
 	return false
 
 
+## Puts the player at `from`, looking at `to`, both from the prop's origin.
+func _aim_at(prop: Node3D, from: Vector3, to: Vector3) -> void:
+	var eye := prop.to_global(from)
+	var way := (prop.to_global(to) - eye).normalized()
+	game.player.set_physics_process(false)
+	game.player.place(eye - Vector3.UP * (game.player.camera.global_position.y - game.player.global_position.y),
+			atan2(-way.x, -way.z), asin(way.y))
+
+
 func test_a_film_runs_from_the_rack_to_the_screen() -> void:
 	await _visit()
 	var projector := props.get_node(^"Projector") as Projector
 	_use(props.get_node(^"ReelRack"), "Take " + Theater.reel_title("skyscrapers"))
 	equal(Reels.carried(self), "skyscrapers", "the can in hand")
-	_use(projector, "Hang a reel")
+	await get_tree().process_frame
+	_aim_at(projector, Vector3(0.9, 1.5, 0.1), Vector3(0, 0.65, 0.0)) # Low on the machine, nowhere near the arm.
+	await physics_frames(2)
+	var found := game.player._find_target()
+	equal(found.prompt if found != null else "", "Put on " + Theater.reel_title("skyscrapers"), "what the projector offers")
+	game.player.set_physics_process(true)
+	_use(projector, "Put on " + Theater.reel_title("skyscrapers"))
 	equal(theater.reel, "skyscrapers", "the reel on the projector")
 	equal(Reels.carried(self), "", "hands after hanging the reel")
 	_use(projector, "Start the motor")
@@ -160,3 +175,48 @@ func test_the_trick_film_reaches_the_screen() -> void:
 	theater.stop()
 	theater.film.with_leader = true
 	await get_tree().create_timer(1.0).timeout
+
+
+func test_the_tills_face_whoever_works_behind_the_counter() -> void:
+	await _visit()
+	var space := game.player.get_world_3d().direct_space_state
+	for id: String in ["Counter", "CounterB"]:
+		var counter := props.get_node(NodePath(id)) as ConcessionCounter
+		var drawer := counter._drawer
+		check((counter.global_basis.inverse() * drawer.global_basis.z).z < -0.5, id + "'s drawer opens at the customer")
+		var body := PhysicsShapeQueryParameters3D.new()
+		var room := BoxShape3D.new()
+		room.size = Vector3(2.2, 1.6, 0.9)
+		body.shape = room
+		body.transform = Transform3D(counter.global_basis, counter.to_global(Vector3(0, 1.0, -0.9)))
+		body.collision_mask = 1
+		equal(space.intersect_shape(body).size(), 0, "things in the way behind " + id)
+
+
+## Every picture on both levels, with the doors open either way.
+func test_nothing_stands_between_the_camera_and_a_picture() -> void:
+	await _visit()
+	game.player.place(game.player.global_position + Vector3(0, -30, 0))
+	game.player.set_physics_process(false)
+	var space := game.player.get_world_3d().direct_space_state
+	var doors := game.floors.floor_root.find_children("*", "Door", true, false)
+	var seen := 0
+	for side: float in [0.0, 1.0, -1.0]:
+		for door: Door in doors:
+			door.restore(side)
+		await physics_frames(3)
+		for node: Node in game.floors.floor_root.find_children("*", "DecorWall", true, false):
+			var wall := node as DecorWall
+			for i: int in wall.items.size():
+				wall.look_at_item(i, true)
+				seen += 1
+				var eye := wall._station.view.global_position
+				var lens := PhysicsShapeQueryParameters3D.new()
+				lens.shape = SphereShape3D.new()
+				(lens.shape as SphereShape3D).radius = 0.1
+				lens.transform = Transform3D(Basis.IDENTITY, eye)
+				lens.collision_mask = 1
+				var ray := PhysicsRayQueryParameters3D.create(eye, eye.lerp(wall.to_global(wall.items[i].at), 0.9), 1)
+				check(space.intersect_shape(lens).is_empty() and space.intersect_ray(ray).is_empty(),
+						"%s, picture %d: something is in the way" % [wall.name, i])
+	check(seen > 20, "only %d pictures were looked at" % seen)

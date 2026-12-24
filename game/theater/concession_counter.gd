@@ -18,7 +18,7 @@ var _drawer: Node3D
 var _drawer_shut := 0.0
 var _open := false
 var _sales := 0
-var _flag: Label3D
+var _flags: Array[Label3D] = []
 
 
 func _ready() -> void:
@@ -34,14 +34,18 @@ func _ready() -> void:
 		if node.owner == null: # The candy, too small to make out from the far end.
 			(node as GeometryInstance3D).visibility_range_end = 10.0
 	var till := (load("res://art/models/CashRegister_01/CashRegister_01.gltf") as PackedScene).instantiate() as Node3D
-	till.position = Vector3(-0.98, 1.12, -0.06)
+	till.position = Vector3(-0.86, 1.12, -0.06)
+	till.rotation.y = PI # Keys and drawer toward whoever works here.
 	till.scale = Vector3.ONE * 0.8
 	add_child(till)
 	_drawer = till.get_node(^"CashRegister_011_drawer") as Node3D
 	_drawer_shut = _drawer.position.z
 	handle("Ring up a sale", Vector3(0.46, 0.5, 0.42), Vector3(-0.95, 1.36, -0.04), func(_by: Player) -> void: _ring_up())
 	Blocks.add_shape(self, "TillShape", Vector3(0.44, 0.48, 0.34), Vector3(-0.92, 1.36, -0.06))
-	_flag = words("", 0.05, Vector3(-0.965, 1.587, 0.0), Color(0.1, 0.05, 0.03), "serif_bold")
+	for back: bool in [false, true]: # The price shows in the window on each side.
+		var flag := words("", 0.03, Vector3(-0.875, 1.59, 0.063 if back else -0.049), Color(1.0, 0.93, 0.74), "serif_bold")
+		flag.rotation.y = 0.0 if back else PI
+		_flags.append(flag)
 	lamp(Vector3(0, 0.99, 0.28), Color(1.0, 0.83, 0.56), 0.55, 1.7)
 	Blocks.light_from_probes(self)
 
@@ -49,7 +53,8 @@ func _ready() -> void:
 func _ring_up() -> void:
 	_open = not _open
 	if _open:
-		_flag.text = PRICES[_sales % PRICES.size()]
+		for flag: Label3D in _flags:
+			flag.text = PRICES[_sales % PRICES.size()]
 		_sales += 1
 		sound("foley_ratchet", Vector3(-0.95, 1.3, 0), -16.0, 1.9)
 		sound("foley_bell", Vector3(-0.95, 1.4, 0), -8.0, 1.5)
