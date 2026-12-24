@@ -1,0 +1,10 @@
+{
+  "effects_note": "unlisted is worn further by tools/assets/lib_stairs_voices.py and played by a listening booth",
+  "lines": {
+    "unlisted": {
+      "voice": "bf_isabella",
+      "speed": 0.82,
+      "text": "Is it turning? The man says it is turning. ... This is Augusta Lanthorn. I have nothing to read. I only wished to know whether a room can keep a person. ... If you can hear this, the doors are open, and you are awake. Good. Sit as long as you like. ... How does one stop it?"
+    }
+  }
+}

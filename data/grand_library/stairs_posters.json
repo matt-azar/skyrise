@@ -1,0 +1,16 @@
+{
+  "books_wanted": {"title": "Books Wanted", "artist": "C. B. Falls", "year": "1918", "line": "Give one at the crate. The army still has room."},
+  "camp_library": {"title": "The Camp Library Is Yours", "artist": "C. B. Falls", "year": "1917", "line": "He has been on the same page since 1917."},
+  "lonely_hours": {"title": "Banish Lonely Hours in Camp!", "artist": "Massachusetts Library War Council", "year": "1917", "line": "A dollar, a book, a man. The sums were simpler then."},
+  "war_service": {"title": "Library War Service", "artist": "American Library Association", "year": "1918", "line": "Camp libraries as they stood, tents included."},
+  "january": {"title": "A Year of Good Reading Ahead", "artist": "Hazlett, WPA Illinois", "year": "1941", "line": "The books have the sled. Nobody is steering."},
+  "march": {"title": "In March Read the Books You've Always Meant to Read", "artist": "WPA Illinois", "year": "1941", "line": "Nine authors in a high wind."},
+  "september": {"title": "Back to Books", "artist": "WPA Illinois", "year": "1940", "line": "The books never went away."},
+  "october": {"title": "October's Bright Blue Weather", "artist": "Albert M. Bender, WPA Illinois", "year": "1940", "line": "Even the crow has stopped to listen."},
+  "passports": {"title": "Passports to Adventure", "artist": "WPA Illinois", "year": "1939", "line": "No photograph required."},
+  "curb": {"title": "Curb Service", "artist": "WPA Illinois", "year": "about 1940", "line": "For readers on their way to somewhere else."},
+  "thanksgiving": {"title": "The Chap-Book, Thanksgiving Number", "artist": "Will H. Bradley", "year": "1895", "line": "Drawn twice, for second helpings."},
+  "harper_may98": {"title": "Harper's for May", "artist": "Edward Penfield", "year": "1898", "line": "A new poster every month. This month, chickens."},
+  "harper_may99": {"title": "Harper's for May", "artist": "Edward Penfield", "year": "1899", "line": "Daffodils, and no further information."},
+  "augusta": {"title": "Augusta Lanthorn", "artist": "", "year": "", "card": "AUGUSTA LANTHORN\n1858 – 1931", "line": "Augusta Lanthorn, who paid for all of it.     She sat once, for an hour, and read through most of that."}
+}
