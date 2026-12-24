@@ -26,6 +26,7 @@ static var _unshaded := RegEx.create_from_string("render_mode[^;]*\\bunshaded\\b
 
 var _lightmap: LightmapGI
 var _lamps: Array[Light3D] = []
+var _layers: Dictionary[Light3D, int] = {} # What each lamp was on, with its storey from RoomReflections.
 var _baked: Dictionary[Node, bool] = {}
 var _big: Dictionary[GeometryInstance3D, Vector3] = {} # And where each was.
 var _new: Array[Node] = []
@@ -62,8 +63,8 @@ static func start(root: Node3D, lightmap: LightmapGI, found: Dictionary) -> Lamp
 
 ## Gives the lamps back.
 func stop() -> void:
-	for lamp: Light3D in _lamps:
-		lamp.layers = 1
+	for lamp: Light3D in _layers:
+		lamp.layers = _layers[lamp]
 		lamp.light_cull_mask = 0xFFFFFFFF
 	for thing: Variant in _big:
 		if is_instance_valid(thing):
@@ -116,7 +117,7 @@ func _process(delta: float) -> void:
 
 ## Has something lit by the grid, or by the lamps near it if it is big.
 func take_in(thing: GeometryInstance3D) -> void:
-	if _baked.has(thing) or thing.layers == 2 or thing is Label3D: # Layer 2 is the city.
+	if _baked.has(thing) or thing.layers & City.OUTDOORS or thing is Label3D:
 		return
 	var size := (thing.global_transform * thing.get_aabb()).size
 	var longest := size[size.max_axis_index()]
@@ -133,6 +134,7 @@ func take_in(thing: GeometryInstance3D) -> void:
 ## Call after take_in() has had everything.
 func take_lamps() -> void:
 	for lamp: Light3D in _lamps:
+		_layers[lamp] = lamp.layers
 		lamp.light_cull_mask = LIVE_LAYER
 		lamp.layers = 0 # No camera draws it.
 	for thing: GeometryInstance3D in _big:
@@ -145,7 +147,7 @@ func _add_big(thing: GeometryInstance3D) -> void:
 	for lamp: Light3D in _lamps:
 		var at := lamp.global_position
 		if lamp.layers == 0 and at.distance_to(at.clamp(box.position, box.end)) < lamp.get_param(Light3D.PARAM_RANGE):
-			lamp.layers = 1
+			lamp.layers = _layers[lamp]
 
 
 static func _is_shaded(thing: GeometryInstance3D) -> bool:

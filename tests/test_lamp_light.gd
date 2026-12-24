@@ -51,6 +51,7 @@ func test_lamps_come_and_go_with_the_graphics() -> void:
 	await start_game()
 	await game.floors.load_floor(30)
 	var lamps := LampLight.lamps_of(game.floors.floor_root)
+	var layers := lamps.map(func(lamp: Light3D) -> int: return lamp.layers)
 	var before := Settings.graphics
 	Settings.set_graphics(2)
 	check(lamps.any(func(lamp: Light3D) -> bool: return lamp.layers == 0), "every lamp is still drawn on Low")
@@ -66,7 +67,8 @@ func test_lamps_come_and_go_with_the_graphics() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	check(not game.floors.floor_root.has_node(^"LampLight"), "the grid stays on High")
-	check(lamps.all(func(lamp: Light3D) -> bool: return lamp.layers == 1 and lamp.light_cull_mask & 1), "a lamp is missing on High")
+	equal(lamps.map(func(lamp: Light3D) -> int: return lamp.layers), layers, "the lamps' layers on High again")
+	check(lamps.all(func(lamp: Light3D) -> bool: return lamp.light_cull_mask & 1), "a lamp lights nothing on High")
 	Settings.set_graphics(before)
 
 

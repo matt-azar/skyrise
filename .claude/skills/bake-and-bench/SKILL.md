@@ -50,5 +50,6 @@ If a route is too slow, look at these first:
 | Too much memory | `tools/assets/compress.py` on new pictures, smaller textures |
 | Slow everywhere on a floor of many rooms | `"walls_hide": true` in the floor's data |
 | Slow with nobody using anything | Props working in `_process`, or screens that never stop drawing |
+| One long frame, mostly drawing, on first entering a room | The room's reflection, drawn once. `game/core/room_reflections.gd` decides what is in it |
 
 Measure again after each fix, and report the numbers before and after.
