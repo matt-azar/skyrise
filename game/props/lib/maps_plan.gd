@@ -33,9 +33,9 @@ func _ready() -> void:
 		[Ironwork.box(Vector3(0.27, 0.12, 0.0015), 0.0, "#efe6cc r0.95"), card]]), Vector3.ZERO)
 	_pin(card + Vector3(0, 0.05, 0.001), "#b3261c r0.3")
 	words("Feet, going up. Twice on Monday.\nThere is no stair here.\nBehind MY SOUTH WALL.", 0.0165, card + Vector3(0, -0.008, 0.002), Color("2c3d63"), "hand")
-	handle("Look at the plans", Vector3(WIDTH + 0.3, HIGH * 2.0 + 0.2, 0.05), Vector3(0, 0, 0.02), func(_player: Player) -> void:
-		Captions.say(self, "This floor, both stories, drawn true. There is a blank in the middle of each, 52 feet by 21, and no door goes into it.", 5.0))
-	var stop := station("Read the plans", "[Esc]  Step back", Vector3(0.0, 0.0, 0.0) + Vector3(0.5, 0.5, 0.06), Vector3(0, 0.0, 0.03), Vector3(0, 0, 1.75), Vector3.ZERO)
+	var stop := station("Read the plans", "[Esc]  Step back", Vector3(WIDTH + 0.3, HIGH * 2.0 + 0.2, 0.05), Vector3(0, 0, 0.02), Vector3(0, 0, 1.75), Vector3.ZERO)
+	stop.began.connect(func() -> void:
+		Captions.say(self, "This floor, both stories, drawn true. There is a blank in the middle of each, 52 feet by 21, and no door goes into it.", 6.0))
 	stop.field_of_view = 66.0
 
 

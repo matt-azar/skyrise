@@ -140,7 +140,7 @@ def place():
         P("maps_roll_stand_1", "lib_maps_roll_stand", -7.45, -10.85), P("maps_roll_stand_2", "lib_maps_roll_stand", 7.45, -10.85, 70), P("maps_roll_stand_3", "lib_maps_roll_stand", 7.45, -13.7, 160),
         P("maps_globe", "lib_maps_globe", 4.75, -10.5, which="earth", radius=.55, height=.98), P("maps_star_globe", "lib_maps_star_globe", -5.3, -13.75, which="stars", radius=.36, height=1.0),
         P("maps_sextant", "lib_maps_sextant", 0, -14.35), P("maps_pantograph", "lib_maps_pantograph", -2.6, -14.4), P("maps_stereoscope", "lib_maps_stereoscope", 2.6, -14.42),
-        P("maps_drafting_table", "lib_maps_drafting_table", 5.2, -13.95), P("maps_stool_1", "lib_maps_stool", 5.15, -13.15), P("maps_stool_2", "lib_maps_stool", 2.6, -13.72), P("maps_stool_3", "lib_maps_stool", -2.6, -13.7),
+        P("maps_drafting_table", "lib_maps_drafting_table", 5.2, -13.95), P("maps_stool_1", "lib_maps_stool", 5.15, -13.15, 180), P("maps_stool_2", "lib_maps_stool", 2.6, -13.72, 180), P("maps_stool_3", "lib_maps_stool", -2.6, -13.7, 180),
         P("maps_barometer", "lib_maps_barometer", 1.3, north, y=1.62), P("maps_armchair", "lib_maps_armchair", -5.1, -10.9, 120), P("maps_side_table", "lib_maps_side_table", -5.15, -10.1),
         P("maps_case_1", "lib_maps_case", -4.35, south - .18, 180, bays=4, shelves=9, case_id="maps_case_1", number=71, high_every=3), P("maps_ladder", "lib_core_ladder", -4.35, south - .18, 180, reach=1.9, start=-1.2),
         P("maps_rollers", "lib_maps_rollers", .3, south, 180), P("maps_plan", "lib_maps_plan", 3.9, south, 180, y=1.72), P("maps_own_frame", "lib_maps_own_frame", 6.45, south, 180, y=1.62),

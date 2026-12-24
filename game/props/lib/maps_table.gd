@@ -196,6 +196,8 @@ func turn_on() -> void:
 
 func turn_to(place: float) -> void:
 	_goal = clampf(place, 0, _maps.size() - 1)
+	for i: int in range(mini(int(index), int(_goal)), maxi(ceili(index), ceili(_goal)) + 1):
+		_ask(i)
 	sound("lib_maps_dial", DIAL, -8.0)
 	set_process(true)
 
