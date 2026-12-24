@@ -380,13 +380,13 @@ func _express(run: int) -> void:
 		QuizSet.tell(self, &"quiz_express", statement.q, score)
 		_voice.speak(HOST + "x_" + String(statement.id))
 		_picked = -1
-		right = 0 if statement.get("true", true) else 1
+		right = 0 if statement["true"] else 1
 		while _alive(run) and _clock < until and _picked != 0 and _picked != 1:
 			await _ticked
 			QuizSet.tell(self, &"quiz_time", clampf((until - _clock) / EXPRESS_SECONDS, 0.0, 1.0))
 		if not _alive(run) or _clock >= until:
 			break
-		var good: bool = _picked == right or statement.has("either")
+		var good: bool = _picked == right
 		_podium.sound("tv_quiz_right" if good else "tv_quiz_wrong", Vector3(0, 2, 3), -10.0, 1.2)
 		score += 1 if good else 0
 		_change(YOU, 2 if good else -1)
@@ -402,7 +402,7 @@ func _express(run: int) -> void:
 	_podium.sound("tv_quiz_bell", Vector3(0, 2, 3), -8.0)
 	QuizSet.set_lights(QuizSet.Lights.FLASH)
 	_look(&"quiz_tower", 3.6, 70.0, 0.6)
-	# She got off one floor above you. She always does.
+	# The champion finishes ahead of the player.
 	_change(IVY, maxi(levels[YOU] + 1 - levels[IVY], randi_range(2, 6)))
 	_change(GUS, randi_range(0, 4))
 	await _say(run, "express_end")

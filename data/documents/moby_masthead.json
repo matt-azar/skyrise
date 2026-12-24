@@ -2,14 +2,11 @@
   "tides": {
     "name": "tide table", "style": "letter", "size": [0.3, 0.42],
     "pages": [[
-      { "title": "Tides at the Tower", "center": true },
+      { "title": "Tide Table", "center": true },
       { "small": "December 24. High water, by the ship’s clock.", "center": true }, { "line": true },
-      { "columns": [["Place", "First", "Second"], ["Nantucket Bar", "4:12", "4:38"], ["Sandy Hook", "3:47", "4:10"], ["Hell Gate", "6:31", "6:55"], ["West 57th Street", "5:20", "5:46"], ["Level 55", "8:00", "8:00"], ["Level 53", "always", "always"]] },
+      { "columns": [["Place", "First", "Second"], ["Nantucket Bar", "4:12", "4:38"], ["Sandy Hook", "3:47", "4:10"], ["Hell Gate", "6:31", "6:55"], ["Wall Street", "4:29", "4:52"], ["New Bedford", "3:58", "4:22"]] },
       { "line": true },
-      { "text": "Low water on Level 55 has not been seen. Whoever sees it should ring the bell." },
-      { "gap": 8 },
-      { "hand": "Who measured 57th Street?", "points": 42 },
-      { "hand": "I did. From the masthead. It was wet.", "points": 42, "color": "5a2a22" }
+      { "text": "Low water is about six hours after high water." }
     ]]
   },
   "orders": {
@@ -19,36 +16,34 @@
       { "text": "1. Two hours aloft, then two below." },
       { "text": "2. “Keep your weather eye open, and sing out every time.”" },
       { "text": "3. Know him by his spout:" },
-      { "text": "Sperm: one low bush of mist, thrown forward." },
-      { "text": "Right: two, falling apart like willow boughs." },
-      { "text": "Fin-back: one tall straight spear, and he is always alone." },
-      { "text": "4. No philosophy." },
-      { "gap": 8 },
-      { "hand": "He has crossed out 4 again. Watch him.  S.", "points": 42 }
+      { "text": "Sperm whale: one low, bushy jet, thrown forward." },
+      { "text": "Right whale: two jets that part at the top." },
+      { "text": "Fin-back: one tall, straight jet. He swims alone." },
+      { "text": "4. No reading or sleeping aloft." }
     ]]
   },
   "hat": {
     "name": "card", "style": "letter", "size": [0.16, 0.11],
     "pages": [[
       { "title": "HAT, one, slouched.", "points": 46 },
-      { "text": "Picked up on the Line, a long way from any head. It goes back to the bird now and then.", "points": 36 },
-      { "small": "Do not wear aloft." }
+      { "text": "Captain Ahab’s. Picked up at sea near the Line, after a sea-hawk took it.", "points": 36 },
+      { "small": "Please do not wear it aloft." }
     ]]
   },
   "canvas": {
     "name": "loft book", "style": "letter", "size": [0.24, 0.32],
     "pages": [[
       { "title": "Loft Book", "center": true }, { "line": true },
-      { "text": "Main topsail. Split from head to foot off the Cape. New cloths, five." },
-      { "text": "Fore course. Burned by the try-works. Patched. Smells of supper." },
-      { "text": "Spanker. Taken in one reef. He shook it out again." },
-      { "text": "Hammock for Queequeg. Too short. Returned, with thanks, as a sling for his boat." }
+      { "text": "Main topsail. Split from head to foot off the Cape. Five new cloths." },
+      { "text": "Fore course. Burned by the try-works. Patched." },
+      { "text": "Spanker. New reef points." },
+      { "text": "Hammock for Queequeg. Made too short. Cut down for a boat sling." }
     ], [
-      { "text": "Shirt, white, No. 7. For Pip, who asked for one that could be seen from a long way off." },
-      { "text": "Umbrella cover for the crow’s-nest. Third." },
-      { "text": "One shroud, No. 4. Returned unused. He has asked for a coffin instead." },
+      { "text": "Shirt, white, No. 7. For Pip." },
+      { "text": "Umbrella cover for the crow’s-nest. The third this voyage." },
+      { "text": "One shroud, No. 4. Not used. Put back in the rack." },
       { "gap": 10 },
-      { "hand": "One seabag, small, for the ship’s boy. She did the buttonholes herself. They are better than mine.", "points": 40 }
+      { "hand": "One seabag, small. Eyelets still to do.", "points": 40 }
     ]]
   },
   "nest": {
@@ -57,7 +52,7 @@
       { "title": "Sleet’s Crow’s-Nest", "center": true },
       { "small": "The inventor’s own pattern, on loan from the Greenland trade.", "center": true }, { "line": true },
       { "text": "“In shape, the Sleet’s crow’s-nest is something like a large tierce or pipe.”" },
-      { "text": "Seat, locker, rack, compass and side-screen all as described. The Captain does not describe the case-bottle, and would like it known that he did not forget." },
+      { "text": "Fitted with a seat, a locker, a rack, a compass and a side-screen, all as the Captain describes them." },
       { "gap": 8 },
       { "small": "Mind the hatch." }
     ]]

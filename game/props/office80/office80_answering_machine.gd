@@ -1,13 +1,13 @@
 extends Prop
 ## An answering machine with eight messages, all for the same office. The first
-## is from the evening everybody left. The last one is new.
+## is from the evening everybody left, and the last from years later.
 
 const MESSAGES := 8
 const FACE := Vector3(0, 0.0532, 0.0)
 const TILT := -1.4626 # 83.8 degrees back from upright.
 const KEYS: Array[String] = ["Play", "Skip", "Rewind", "Erase"]
 
-## Erased messages by number. The last one never goes.
+## Erased messages by number. Rewinding brings them back.
 var erased: Array[int] = []
 var heard := 0 # How many have played to the end.
 var at := 0 # The message playing or next.
@@ -21,7 +21,6 @@ var _reels: Array[Node3D] = []
 var _cue: Office80Cue
 var _hiss: AudioStreamPlayer3D
 var _winding: AudioStreamPlayer3D
-var _said_none := false
 
 
 func _ready() -> void:
@@ -82,15 +81,22 @@ func _on_play(_player: Player) -> void:
 	if is_playing:
 		_stop()
 		return
+	if _is_empty():
+		return
 	if at >= MESSAGES:
 		at = 0
 	_run(true)
-	var steps: Array = [0.5]
-	if kept().size() == 1 and not _said_none:
-		_said_none = true
-		steps += ["stamp_none", 0.8]
-	_cue.add(steps)
+	_cue.add([0.5])
 	_queue()
+
+
+## Says so when there is nothing left on the tape.
+func _is_empty() -> bool:
+	if not kept().is_empty():
+		return false
+	_cue.stop()
+	_cue.add([0.5, "stamp_none"])
+	return true
 
 
 ## Lines up everything from the current message to the end.
@@ -134,25 +140,22 @@ func _on_rewind(_player: Player) -> void:
 	set_process(true)
 	_cue.add([1.6, _winding.stop, set_process.bind(false), _tape_stop])
 	if not erased.is_empty():
-		# It keeps everything.
 		erased.clear()
-		_said_none = false
 		_cue.add([0.5, "stamp_back"])
 	_show()
 
 
 func _on_erase(_player: Player) -> void:
-	var now := at if at < MESSAGES else MESSAGES - 1
-	if now in erased:
-		now = kept()[0]
 	_stop()
-	_beep()
-	if now == MESSAGES - 1:
-		at = kept()[0]
-		_cue.add([0.9, "stamp_kept"])
+	if _is_empty():
 		return
+	var now := at
+	if not now in kept():
+		now = kept()[0]
+	_beep()
 	erased.append(now)
-	at = kept().filter(func(i: int) -> bool: return i > now)[0]
+	var later := kept().filter(func(i: int) -> bool: return i > now)
+	at = later[0] if not later.is_empty() else MESSAGES
 	_cue.add([0.9, "stamp_erased"])
 	_show()
 

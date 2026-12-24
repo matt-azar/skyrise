@@ -27,14 +27,14 @@ func _ready() -> void:
 	_flame = HauntedFlame.add_to(self, BOWL + Vector3(0, 0.07, 0), 3.4, 0.7, 3.5)
 	_flame.cold = true
 	_handle = handle("", Vector3(0.42, 0.26, 0.42), BOWL + Vector3(0, 0.1, 0), _on_used)
-	HauntedHouse.behind_back(self, 2.5, BOWL + Vector3(0, 0.1, 0), _trade)
+	HauntedHouse.behind_back(self, 6.0, BOWL + Vector3(0, 0.1, 0), _trade)
 	_hold(holds)
 
 
 func _process(_delta: float) -> void:
 	var carried := Hands.carried(self)
 	if holds == "ours":
-		_handle.prompt = "Look away"
+		_handle.prompt = "Look at the bowl"
 	elif not holds.is_empty():
 		_handle.prompt = "Take " + holds
 	else:
@@ -53,12 +53,12 @@ func restore(state: Variant) -> void:
 func _on_used(player: Player) -> void:
 	var hands := Hands.of(player)
 	if holds == "ours":
-		Captions.say(self, "It will not do anything while you watch.")
+		Captions.say(self, "It is still burning.")
 	elif not holds.is_empty():
 		hands.take(_gift(holds))
 		_hold("")
 	elif hands.item == null:
-		Captions.say(self, "You have nothing in your hands. They can wait. They are good at it.")
+		Captions.say(self, "Your hands are empty.")
 	else:
 		hands.discard()
 		given += 1
@@ -71,7 +71,7 @@ func _trade() -> void:
 	if holds != "ours":
 		return
 	_hold(GIFTS[(given - 1) % GIFTS.size()])
-	sound("haunted_under_rattle", BOWL, -10.0, 1.3)
+	sound("haunted_under_rattle", BOWL, -20.0, 1.3)
 
 
 func _hold(what: String) -> void:

@@ -1,7 +1,7 @@
 extends Prop
-## A cup of coffee somebody left. It is always still warm.
+## A cup of coffee somebody left.
 
-const REMARKS: Array[String] = ["Still warm.", "Two sugars. Not how you take it. Close, though.", "Empty. There is a ring where it stood."]
+const REMARKS: Array[String] = ["The coffee is lukewarm.", "There is sugar at the bottom.", "The cup is empty."]
 
 var _cup: Node3D
 var _handle: Interactable

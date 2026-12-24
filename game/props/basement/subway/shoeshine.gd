@@ -29,7 +29,7 @@ func _ready() -> void:
 func _say() -> void:
 	@warning_ignore("integer_division")
 	var step := _strokes / STROKES
-	_station.say_hint("%s     [Esc]  Leave" % ("[Space]  " + STEPS[step] if step < STEPS.size() else "They shine."))
+	_station.say_hint("%s     [Esc]  Leave" % ("[Space]  " + STEPS[step] if step < STEPS.size() else "Finished"))
 
 
 func _stroke() -> void:
@@ -43,6 +43,6 @@ func _stroke() -> void:
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_brush, ^"position", Vector3(0.05 * _side, 0.56 - 0.01 * absf(_side), 0.62 + 0.08 * _side), 0.16)
 	_shoe.material_override = Blocks.material(["#2a201c r0.7", "#2a201c r0.55", "#241a17 r0.35", "#1e1512 r0.2", "#1a100e r0.07"][clampi(roundi(float(_strokes) / STROKES), 0, 4)])
 	if _strokes == STROKES * STEPS.size():
-		Captions.say(self, "You can see the lamps in them, and the vault, and the bench behind you.")
+		Captions.say(self, "The shoes are polished.")
 		fact("subway_shoeshine")
 	_say()

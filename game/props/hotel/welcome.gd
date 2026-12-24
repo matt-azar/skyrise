@@ -1,7 +1,7 @@
 class_name HotelWelcome
 extends HotelStory
 ## Room 2401, made up for whoever checked in: a card, fruit, and one more small
-## present on every visit, chosen from what they did elsewhere in the building.
+## present on later visits. Some presents need something done elsewhere first.
 
 const SLOTS: Array[Vector3] = [
 	Vector3(-0.5, 0.8, 0.05), Vector3(0.52, 0.8, 0.06), Vector3(-0.33, 0.8, 0.1),
@@ -9,17 +9,17 @@ const SLOTS: Array[Vector3] = [
 ]
 ## Present, the facts that earn it (empty for anybody), and what it says.
 const PRESENTS: Array[Array] = [
-	["tokens", "device_used:12/", "Five arcade tokens. The note says: You were close."],
-	["cookie", "food_court", "A fortune cookie. It says: You will be back."],
-	["roll", "Piano", "A roll for the piano. The label is in pencil: What you played."],
-	["button", "hotel.bells", "A doorbell button from Mr. Pell. It is not connected to anything."],
-	["watch", "hotel.clocks", "A pocket watch from Mr. Oriel. It is set to the time you came in."],
-	["card", "hotel.card_trick", "A playing card from The Great Lomax. It is the one you were thinking of."],
-	["photo", "hotel.developed", "A photograph of this table. It was taken before the photograph was on it."],
-	["globe", "", "A snow globe. The tower is inside, with every light on."],
-	["rose", "", "A rose. It has been cut within the hour."],
-	["slippers", "", "Slippers. They are your size."],
-	["mint", "", "One chocolate mint on a saucer. With the compliments of the house."],
+	["tokens", "device_used:12/", "Five tokens for the arcade on Level 12."],
+	["cookie", "food_court", "A fortune cookie from the food court."],
+	["roll", "Piano", "A roll for the player piano."],
+	["button", "hotel.bells", "A doorbell button, with a card from Mr. Pell in 2402."],
+	["watch", "hotel.clocks", "A pocket watch, on loan from Mr. Oriel in 2502."],
+	["card", "hotel.card_trick", "A playing card signed by The Great Lomax."],
+	["photo", "hotel.developed", "A photograph of a fruit basket, from Miss Vance in 2403."],
+	["globe", "", "A snow globe with a model of this building."],
+	["rose", "", "A red rose in a glass vase."],
+	["slippers", "", "A pair of hotel slippers."],
+	["mint", "", "A chocolate mint."],
 ]
 
 var _card: HotelStoryPaper
@@ -102,17 +102,17 @@ func _words() -> Dictionary:
 	var lines: Array = [{"title": "The Evenholm", "center": true, "points": 62}, {"line": true}]
 	if guest_name().is_empty():
 		lines.append_array([{"text": "This room is ready.", "center": true, "points": 44},
-				{"small": "The guest is expected. Please check in at the front desk, Level 22.", "center": true}])
+				{"small": "Please check in at the front desk, Level 22.", "center": true}])
 	else:
-		lines.append_array([{"hand": "Welcome back, %s." % guest_name(), "center": true, "points": 62, "color": "e9d9a8"},
-				{"small": "Everything is as you left it.", "center": true}])
+		lines.append_array([{"hand": "Welcome, %s." % guest_name(), "center": true, "points": 62, "color": "e9d9a8"},
+				{"small": "The telephone reaches the front desk.", "center": true}])
 	return {"name": "card", "style": "deco", "size": [0.2, 0.13], "pages": [lines]}
 
 
 func _take_fruit(by: Player) -> void:
 	var left := count("eaten")
 	if left >= _fruit.size():
-		Captions.say(self, "All gone. There will be more tomorrow.")
+		Captions.say(self, "The bowl is empty.")
 		return
 	var kind := String(_fruit[left].get_meta(&"kind"))
 	tally("eaten")

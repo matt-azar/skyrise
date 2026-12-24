@@ -8,7 +8,7 @@
     {"id": "bower", "name": "Bower", "look": "wall", "yaw": -90, "at": [7.4, 2.9, -7.6], "aim": [-2, 1, -10]},
     {"id": "whiteness", "name": "White room", "look": "wall", "yaw": 0, "at": [14, 3.9, -14.7], "aim": [14.3, 0.7, -9.5]},
     {"id": "hold", "name": "Hold", "storey": 1, "at": [-5.6, 2.7, 1.8], "aim": [3, 0.8, 8]},
-    {"id": "hold_south", "name": "Coffin", "storey": 1, "at": [11.6, 2.7, 14.6], "aim": [2, 0.8, 6]},
+    {"id": "hold_south", "name": "Hold, south", "storey": 1, "at": [11.6, 2.7, 14.6], "aim": [2, 0.8, 6]},
     {"id": "forecastle", "name": "Forecastle", "storey": 1, "look": "wall", "yaw": 90, "at": [12.25, 2.4, 8.6], "aim": [17, 0.8, 9.2]},
     {"id": "cabin", "name": "Captain's cabin", "storey": 1, "at": [-12.9, 2.7, 5.5], "aim": [-17, 0.8, 11]},
     {"id": "mess", "name": "Mess", "storey": 1, "look": "wall", "yaw": 180, "at": [-9.2, 2.35, 14.7], "aim": [-9.2, 0.6, 9]},

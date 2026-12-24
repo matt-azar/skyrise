@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from b28f3f6834e48d0a868877354b6180a6 as fa3e2aaf60444e29f6aff8e58f6f6846
+; built from 330b1725cf1b21f7f848a67941295cf7 as fa3e2aaf60444e29f6aff8e58f6f6846
 
 [ext_resource type="Material" path="res://art/materials/stone_dark.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/marble_bust_01/marble_bust_01.gltf" id="ext_2"]

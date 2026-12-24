@@ -1,5 +1,5 @@
 extends Prop
-## An ordinary folding chair, at the end of a row. The counter does not think so.
+## An ordinary folding chair, at the end of a row. The Geiger counter reads high near it.
 
 
 func _ready() -> void:

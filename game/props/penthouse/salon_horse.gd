@@ -12,7 +12,7 @@ func _ready() -> void:
 	_rest = pivot(Vector3(0, 1.82, -0.02))
 	_rest.rotation = Vector3(0.25, PI, 0.12)
 	_handle = handle("Pat the horse", Vector3(0.36, 0.7, 0.6), Vector3(0, 1.5, 0.08), _use)
-	words("NOBODY'S MARE", 0.034, Vector3(0, 0.13, 0.273), Color("c8a058"), "deco")
+	words("BRONZE MARE", 0.034, Vector3(0, 0.13, 0.273), Color("c8a058"), "deco")
 
 
 func _use(player: Player) -> void:
@@ -26,10 +26,9 @@ func _use(player: Player) -> void:
 			_hat.on_use.call(player)
 		_rest.add_child(_hat)
 		_hat.transform = Transform3D.IDENTITY
-		Captions.say(self, "It suits the horse better.")
 	else:
 		sound("step_soft_1", Vector3(0, 1.5, 0), -14.0, 1.2)
-		Captions.say(self, "Cold, and very well polished.")
+		Captions.say(self, "The bronze is cold and polished.")
 
 
 func _process(_delta: float) -> void:

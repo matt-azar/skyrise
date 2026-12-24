@@ -95,7 +95,7 @@ func _touch(i: int, _player: Player) -> void:
 		Captions.say(self, said)
 		return
 	if not Hands.has(self, CLOTH):
-		Captions.say(self, "Too dusty to read. There is a handkerchief on the hook.")
+		Captions.say(self, "The lexicon is too dusty to read. There is a handkerchief on the hook.")
 		return
 	dusted.append(i)
 	sound("moby_library_dust", book.position, -6.0, randf_range(0.93, 1.07))

@@ -1,6 +1,6 @@
 extends Prop
-## A chair made to fall apart. It goes to pieces when touched, and it is whole
-## again once nobody is looking.
+## A chair made to fall apart. It goes to pieces when touched, and is put
+## together again out of view.
 
 const PAINT := "#9a5a34 r0.6"
 
@@ -47,7 +47,7 @@ func _break() -> void:
 	broken = true
 	_unseen = 0.0
 	sound("tv_attic_clatter", Vector3.UP * 0.3, -3.0)
-	Captions.say(self, "Balsa wood. Nobody was hurt.", 2.5)
+	Captions.say(self, "Balsa wood.", 2.5)
 	_show(false)
 
 

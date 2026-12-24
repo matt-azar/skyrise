@@ -1,7 +1,7 @@
 extends HauntedProp
 ## Mrs. Tansy's funeral cake under its dome. Take as many slices as you like:
-## it is whole again when nobody has looked for a moment. It has waited a long
-## time for its candle.
+## it is whole again when nobody has looked for a while. A birthday candle can be
+## put in it.
 
 const SLICES := 8
 
@@ -28,7 +28,7 @@ func _ready() -> void:
 	lathe([Vector2(0.14, 0), Vector2(0.14, 0.1), Vector2(0.125, 0.15), Vector2(0.08, 0.185), Vector2(0.0, 0.2)], Vector3.ZERO, "#c8d8d8 r0.04 a0.16", _dome)
 	lathe([Vector2(0, 0.2), Vector2(0.008, 0.2), Vector2(0.018, 0.22), Vector2(0.012, 0.236), Vector2(0, 0.24)], Vector3.ZERO, "#c8d8d8 r0.04 a0.5", _dome)
 	_handle = handle("Lift the dome", Vector3(0.32, 0.34, 0.32), Vector3(0, 0.2, 0), _use)
-	HauntedHouse.behind_back(self, 2.0, Vector3(0, 0.2, 0), _mend)
+	HauntedHouse.behind_back(self, 60.0, Vector3(0, 0.2, 0), _mend)
 
 
 static func _draw_slice(root: Node3D) -> void:
@@ -54,7 +54,7 @@ func _use(player: Player) -> void:
 		if slice.visible:
 			slice.hide()
 			sound("penthouse_kitchen_cut", Vector3(0, 0.15, 0), -14.0)
-			var made := HauntedSupper.morsel("funeral_cake", "Slice of cake", ["Ginger, black treacle, and something like Sunday.", "Very good, for 1911.", "All gone. Look away politely."])
+			var made := HauntedSupper.morsel("funeral_cake", "Slice of cake", ["It tastes of ginger and black treacle.", "The cake is heavy and still moist.", "That was the last bite."])
 			_draw_slice(made)
 			Hands.of(player).take(made)
 			return
@@ -79,24 +79,17 @@ func _mend() -> void:
 		_lift(false)
 
 
-## The candle put away in 1897. It lights itself, and somebody blows it out.
+## The candle put away in 1897. It burns a little while and goes out.
 func _light() -> void:
 	_lift(true)
 	_candle.show()
-	var house := HauntedHouse.of(self)
 	var scene := create_tween()
 	scene.tween_interval(1.2)
 	scene.tween_callback(func() -> void:
 		_flame.lit = true
 		sound("hotel_match", Vector3(0, 0.25, 0), -14.0, 1.3))
-	scene.tween_interval(3.0)
-	scene.tween_callback(func() -> void:
-		if house != null:
-			house.gutter(global_position, 6.0, 1.6)
-		sound("haunted_table_blow", Vector3(0, 0.3, 0.2), -10.0))
-	scene.tween_interval(0.35)
+	scene.tween_interval(6.0)
 	scene.tween_callback(func() -> void:
 		_flame.lit = false
-		Captions.say(self, "Eight breaths, all at once. Then a very quiet giggle.")
-		sound("haunted_table_giggle", Vector3(0, 0.3, 0.8), -14.0)
-		HauntedSupper.tell(self, &"birthday"))
+		sound("haunted_table_blow", Vector3(0, 0.3, 0.2), -20.0)
+		Captions.say(self, "The candle has gone out."))

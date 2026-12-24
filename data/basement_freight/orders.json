@@ -2,7 +2,7 @@
 	"orders": [
 		{
 			"number": "7714",
-			"hint": "Three pallets. The numbers are on their sides, the letters on the racks.",
+			"hint": "Pallet numbers are on their sides. Rack letters are above the racks.",
 			"say": "Order filled. A door is opening on the dock.",
 			"lines": [
 				{
@@ -49,7 +49,7 @@
 		{
 			"number": "7715",
 			"hint": "The third shelf is the red one.",
-			"say": "Order filled. The scale can rest.",
+			"say": "Order filled.",
 			"lines": [
 				{
 					"pallet": 214,
@@ -94,12 +94,12 @@
 		},
 		{
 			"number": "7716",
-			"hint": "One line. It does not give a pallet number.",
-			"say": "Received in good condition.",
+			"hint": "There is no pallet to move. Stand at dock 4 for a moment.",
+			"say": "Order filled.",
 			"lines": [
 				{
 					"pallet": 0,
-					"text": "One visitor: dock 4, stand still",
+					"text": "Inspect dock 4: stand at the door",
 					"at": [
 						39.0,
 						0,

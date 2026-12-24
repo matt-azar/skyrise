@@ -1,14 +1,14 @@
 extends Prop
-## The herbarium's typewriter. Any key types, but the machine picks the letter.
+## The herbarium's typewriter. Any key types the next letter of a sheet from the Society.
 
 const LETTER := 0.0062 # Width of one letter on the paper.
 const LINE := 0.0135
 const SHEETS: Array[String] = [
-	"SPECIMEN 581\nName: Visitor\nHabit: upright, wandering\nFound: at the door, late\nLight: low\nWater: offered\nNotes: Reads everything.\nReturns.",
-	"Dear Sir or Madam,\nThank you for your letter\nabout the tree. It was here\nwhen we built the building.\nWe have checked twice.\nYours, the Society",
-	"TO DO\n1. Water the ferns. Done.\n2. Water the palms. Done.\n3. Find out who is\n   doing the watering.\n4. Water the ferns.",
-	"You type very well.\nMost people only press\nthe keys.\nThe one in the corner\nwould like to be read to.\nAnything will do.",
-	"Ivy,\nYour cutting has taken.\nIt has also taken the\nlamp, the stool and most\nof the east window.\nWe are so proud.",
+	"SPECIMEN 581\nName: Slow bell\nHabit: upright, to 2 feet\nFound: roof garden, May\nLight: low\nWater: twice a week\nNotes: Do not repot\nwhile in flower.",
+	"Dear Sir or Madam,\nThank you for your letter\nabout the tree. Our records\nshow that it was here\nbefore the building.\nYours, the Society",
+	"TO DO\n1. Water the ferns.\n2. Water the palms.\n3. Ask Pell about the key\n   to the heating valve.\n4. Order labels.",
+	"NOTICE\nThe study room is open\nto members in the evening.\nPlease put slides back\nin their tray and turn off\nthe lamp.",
+	"Dear Mr. Oduya,\nThe cutting has taken.\nIt is on the bench by the\neast window. Please pot it\non before it reaches\nthe lamp.",
 ]
 
 var sheet := 0

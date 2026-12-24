@@ -189,11 +189,6 @@ func test_suburb_television_and_telephone() -> void:
 	await wait_until(func() -> bool: return not other.ringing, 2.0, "somebody to pick up")
 	phone._station.leave()
 	await physics_frames(3)
-	other._back_in = 0.05
-	await _stand(15.6, 8.8)
-	await wait_until(func() -> bool: return other.ringing, 3.0, "somebody to call back")
-	await use(_by_prompt(other, "Answer"), "answer")
-	check(not other.ringing, "answered")
 	phone.dial("6")
 	check(phone.line == "6" and not phone.ringing, "own number is busy")
 

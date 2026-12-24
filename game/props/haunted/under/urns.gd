@@ -80,6 +80,3 @@ func _set_open(now: bool, at_once := false) -> void:
 		return
 	sound("haunted_under_sink", DRAWER, -5.0, 1.2)
 	create_tween().tween_property(_stone, ^"position", to, 2.6).set_trans(Tween.TRANS_SINE)
-	var house := HauntedHouse.of(self)
-	if house != null:
-		house.gutter(global_position, 8.0, 3.0)

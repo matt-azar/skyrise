@@ -149,7 +149,7 @@ func test_basement_plant_pipes_and_whistle() -> void:
 	for note: int in PlantOrgan.TUNE:
 		organ.turn(note - 1, true)
 		organ.turn(note - 1, false)
-	check(organ._answering, "nobody knows the tune")
+	check(organ.tuned, "the tune was not noticed")
 	await _leave(organ._station, "the pipes")
 	var whistle := _prop("Whistle") as PlantWhistle
 	var works := PlantWorks.of(whistle)

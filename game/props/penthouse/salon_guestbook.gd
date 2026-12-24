@@ -8,15 +8,15 @@ const VISITORS: Array[Array] = [
 	["Oct 2", "The Harlows", "Such a view!"],
 	["Oct 2", "M. Ferrant", "Marvelous ice"],
 	["Oct 9", "Cora & Teddy", "Danced till dawn"],
-	["Oct 9", "Dr. A. Quill", "The stairs won"],
-	["Oct 16", "The Harlows", "Quieter tonight"],
-	["Oct 16", "Ivy", "Just stepped out"],
-	["Oct 23", "M. Ferrant", "Only the four of us?"],
-	["Oct 30", "Ivy", "Back in a minute"],
-	["Nov 6", "Ivy", "On my way up"],
+	["Oct 9", "Dr. A. Quill", "Walked the last flight"],
+	["Oct 16", "The Harlows", "A lovely dinner"],
+	["Oct 16", "Mrs. Penn", "Thank you for the tea"],
+	["Oct 23", "M. Ferrant", "Thank you, A."],
+	["Oct 30", "Cora & Teddy", "Good music"],
+	["Nov 6", "Edith Harlow", "See you Thursday"],
 ]
 
-## Names signed here, newest last. "Ivy" gets in between visits.
+## Names signed here, newest last.
 var signed: Array[String] = []
 
 var _place: PropStation
@@ -50,8 +50,6 @@ func capture() -> Variant:
 
 func restore(state: Variant) -> void:
 	signed.assign(state)
-	if not signed.is_empty() and signed.back() != "Ivy":
-		signed.append("Ivy") # While nobody was looking.
 	_show()
 
 
@@ -89,8 +87,7 @@ func _show() -> void:
 	for i: int in LINES:
 		var row: Array = ["", "", ""]
 		if i < shown.size():
-			var again: bool = shown[i] == "Ivy" and i > 0
-			row = ["Tonight", shown[i], "You just missed me" if again else ""]
+			row = ["Tonight", shown[i], ""]
 		elif i == shown.size():
 			row = ["Tonight" if not _typing.is_empty() else "", _typing + ("_" if _place != null and _place.in_use() else ""), ""]
 		for j: int in 3:

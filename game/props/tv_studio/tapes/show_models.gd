@@ -1,8 +1,8 @@
 extends Prop
 ## A lit cabinet of small sets from Vesper's shows. Each one does something.
 
-const SHOWS: Array[Array] = [["THE KEEPER", "Eleven seasons. The light was real. So was the sea."], ["NAME THAT ROOM", "The wheel always stopped on yours."], ["THE BUTTON HOUR", "Children adored it. Parents could not find it in the listings."],
-		["ORBIT NINE", "Filmed here. Nobody recalls building the ship."], ["EVENING EDITION", "Still on. Still at six."], ["LAST FLOOR", "Cancelled before it aired. Highest rated show of the year."]]
+const SHOWS: Array[Array] = [["THE KEEPER", "Drama. Eleven seasons, filmed at a real lighthouse."], ["NAME THAT ROOM", "Quiz. On the air now."], ["THE BUTTON HOUR", "Puppets. Thirteen episodes."],
+		["ORBIT NINE", "Science fiction. One season, filmed in Studio B."], ["EVENING EDITION", "News. Every night at six."], ["LAST FLOOR", "Drama. Cancelled before it aired."]]
 
 var lit := true
 

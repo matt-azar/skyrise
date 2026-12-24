@@ -1,36 +1,35 @@
 {
 	"cast": {"name": "the cast list", "style": "letter", "size": [0.3, 0.42], "pages": [[
 		{"title": "The Players", "center": true}, {"small": "in Julius Caesar, as pinned to the door", "center": true}, {"line": 1},
-		{"columns": [["Caesar, and his Ghost", "Tobias Wrenfield"], ["Brutus", "Hugh Ansley"], ["Cassius", "Nathaniel Pike"], ["Casca", "Old Gamaliel Stout"], ["Antony", "Robin Fairlove"], ["Octavius", "Jasper Lyle"], ["Calpurnia", "the boy Perkin"], ["Portia", "the boy Ambrose"], ["Lucius", "the smaller boy"], ["The Soothsayer", "Silvanus Croft"], ["Cinna, conspirator", "Barnaby Tuck"], ["Cinna, poet", "Barnaby Tuck"], ["The rest", "whoever is dressed"], ["The Crowd", "Ivy"]], "points": 27},
-		{"line": 1}, {"hand": "Barnaby asks which Cinna.\nSo does everyone.", "points": 40}]]},
+		{"columns": [["Caesar, and his Ghost", "Tobias Wrenfield"], ["Brutus", "Hugh Ansley"], ["Cassius", "Nathaniel Pike"], ["Casca", "Old Gamaliel Stout"], ["Antony", "Robin Fairlove"], ["Octavius", "Jasper Lyle"], ["Calpurnia", "the boy Perkin"], ["Portia", "the boy Ambrose"], ["Lucius", "the smaller boy"], ["The Soothsayer", "Silvanus Croft"], ["Cinna, conspirator", "Barnaby Tuck"], ["Cinna, poet", "Barnaby Tuck"], ["Citizens and soldiers", "the company"], ["Wardrobe", "Ivy"], ["Machinist", "H. Garrow"]], "points": 27},
+		{"line": 1}]]},
 	"wages": {"name": "the wage book", "style": "letter", "size": [0.22, 0.32], "pages": [
 		[{"title": "Wages", "center": true}, {"small": "For the week of the Ides", "center": true}, {"line": 1},
-		{"columns": [["T. Wrenfield, for dying", "10s"], ["the same, for coming back", "2s"], ["H. Ansley", "10s"], ["N. Pike", "10s"], ["G. Stout", "6s"], ["R. Fairlove", "10s"], ["the same, less a broken pulpit", "-3s"], ["Boys, three", "3s"], ["One lion, stuffed", "4d"], ["Beets", "1s 2d"]], "points": 26}],
+		{"columns": [["T. Wrenfield, for Caesar", "10s"], ["the same, for the Ghost", "2s"], ["H. Ansley", "10s"], ["N. Pike", "10s"], ["G. Stout", "6s"], ["R. Fairlove", "10s"], ["the same, fine for a broken pulpit", "-3s"], ["Boys, three", "3s"], ["Straw for the lion", "4d"], ["Beets", "1s 2d"]], "points": 26}],
 		[{"title": "Crowd", "center": true}, {"line": 1},
-		{"columns": [["First Citizen", "Ivy"], ["Second Citizen", "Ivy"], ["Third Citizen", "Ivy"], ["Fourth Citizen", "Ivy"], ["Other citizens", "Ivy"], ["Soldiers, two armies", "Ivy"], ["Total, persons", "1"], ["Paid", "1d"]], "points": 28}, {"gap": 14},
-		{"text": "She was offered more. She said there was only the one of her."}]]},
+		{"columns": [["First Citizen", "4d"], ["Second Citizen", "4d"], ["Third Citizen", "4d"], ["Fourth Citizen", "4d"], ["Soldiers, first army", "8d"], ["Soldiers, second army", "8d"], ["Total", "2s 8d"]], "points": 28}, {"gap": 14},
+		{"text": "The same men play both armies. They change cloaks between scenes."}]]},
 	"roll_casca": {"name": "Casca's part", "style": "letter", "size": [0.16, 0.42], "pages": [[
-		{"title": "Casca", "center": true}, {"small": "His part and his cues, no more. What the others say is their affair.", "center": true}, {"line": 1},
+		{"title": "Casca", "center": true}, {"small": "His lines and cues only", "center": true}, {"line": 1},
 		{"small": "...... That Caesar looks so sad."}, {"text": "Why, you were with him, were you not?", "points": 30},
-		{"small": "........ what had chanc’d."}, {"text": "Why, there was a crown offer’d him;", "points": 30}, {"hand": "all of it. Sour.", "points": 44}, {"small": ".......... bootless kneel?"}, {"text": "Speak, hands, for me!", "points": 30}, {"hand": "Then be out of the way.", "points": 44}]]},
+		{"small": "........ what had chanc’d."}, {"text": "Why, there was a crown offer’d him;", "points": 30}, {"hand": "Take this slowly.", "points": 44}, {"small": ".......... bootless kneel?"}, {"text": "Speak, hands, for me!", "points": 30}, {"hand": "Then step back to the left.", "points": 44}]]},
 	"roll_crowd": {"name": "the Crowd's part", "style": "letter", "size": [0.16, 0.42], "pages": [[
 		{"title": "All Rome", "center": true}, {"line": 1},
 		{"text": "We will be satisfied; let us be satisfied.", "points": 30}, {"text": "None, Brutus, none.", "points": 30}, {"text": "Live, Brutus! live, live!", "points": 30}, {"text": "The will, the will! We will hear Caesar’s will.", "points": 30}, {"text": "Revenge,—about,—seek,—burn,—fire,—kill,—slay,—let not a traitor live!", "points": 30},
-		{"gap": 10}, {"hand": "Stand in different places.\nBreathe between.\n    I.", "points": 48}]]},
+		{"gap": 10}, {"hand": "Stand well apart.\nTake a breath\nbetween lines.", "points": 48}]]},
 	"rules": {"name": "the rules of the house", "style": "letter", "size": [0.34, 0.46], "pages": [[
 		{"title": "Rules of the Tiring House", "center": true, "points": 46}, {"line": 1},
-		{"text": "1.  Hang up what you wear."}, {"text": "2.  No supper in a toga."}, {"text": "3.  Daggers are to be tried on a table before a person."}, {"text": "4.  Whoever is dead stays dead until the drum."}, {"text": "5.  The book does not leave the desk."}, {"text": "6.  Nobody whistles. The heavens are worked by sailors."}, {"text": "7.  If the house is empty, play to it."},
-		{"line": 1}, {"small": "No one has been fined under rule 7.", "center": true}]]},
+		{"text": "1.  Hang up what you wear."}, {"text": "2.  No eating in costume."}, {"text": "3.  Test every dagger on a table before you use it."}, {"text": "4.  If you are dead, lie still until the drum."}, {"text": "5.  The book does not leave the desk."}, {"text": "6.  No whistling. It is a signal to the rope crew."}, {"text": "7.  Be dressed by two o’clock."},
+		{"line": 1}, {"small": "Fine for each offense: 2d.", "center": true}]]},
 	"wardrobe": {"name": "the wardrobe list", "style": "letter", "size": [0.3, 0.42], "pages": [[
 		{"title": "Who Wears What", "center": true, "points": 48}, {"line": 1},
 		{"text": "CASCA: mustard cloak, hat about his ears, dagger.", "points": 29}, {"text": "PORTIA: green gown, veil, her penknife.", "points": 29}, {"text": "SOOTHSAYER: sacking, hood, staff.", "points": 29}, {"text": "CAESAR: crimson, laurel. Nothing in his hands.", "points": 29}, {"text": "HIS GHOST: as Caesar, but gauze.", "points": 29}, {"text": "BRUTUS: blue cloak, bare head, a book.", "points": 29}, {"text": "CINNA THE POET: citizen’s coat, feather, bad verses.", "points": 29}, {"text": "LUCIUS: citizen’s coat, bare head, lute.", "points": 29},
-		{"line": 1}, {"hand": "The crowd wears what is left.", "points": 46}]]},
+		{"line": 1}, {"hand": "Citizens wear the brown coats.", "points": 46}]]},
 	"errors": {"name": "the inventory of errors", "style": "letter", "size": [0.26, 0.36], "pages": [[
-		{"title": "Not in Rome", "center": true}, {"small": "Things the author has given the Romans. Do not correct him.", "center": true}, {"line": 1},
-		{"text": "Clock, striking, one. Act 2, scene 1. Rome told time by the sun and by guessing."}, {"text": "Hats, various. See the same scene."}, {"text": "Book, with pages, one. Romans had rolls."}, {"text": "Chimney, top of, one. Act 1, scene 1. Romans had smoke."}, {"text": "Nightcap, sweaty, one."}, {"text": "Doublet: on its stand. Too heavy for the chest."},
-		{"line": 1}, {"hand": "He was told. He laughed.", "points": 44}]]},
+		{"title": "Not in Rome", "center": true}, {"small": "Things in the play that the Romans did not have", "center": true}, {"line": 1},
+		{"text": "Clock, striking, one. Act 2, scene 1. Rome told time by sundials and water clocks."}, {"text": "Hats, various. See the same scene."}, {"text": "Book, with pages, one. Romans had rolls."}, {"text": "Chimney, top of, one. Act 1, scene 1. Romans let the smoke out of the roof."}, {"text": "Nightcap, sweaty, one."}, {"text": "Doublet: on its stand. It is too big for the chest."}]]},
 	"toy": {"name": "the card on the toy theater", "style": "letter", "size": [0.2, 0.28], "pages": [[
-		{"title": "All Rome in Little", "center": true, "points": 50}, {"line": 1}, {"text": "Eighteen drawers, eighteen scenes. Pull one and stand back."}, {"text": "The curtain hangs half shut on scenes you have not lived through elsewhere on these four floors. They play all the same."}, {"text": "Puppets may be worked by hand. They have no faces, so be clear with the arms."}]]},
+		{"title": "All Rome in Little", "center": true, "points": 50}, {"line": 1}, {"text": "Eighteen drawers, eighteen scenes. Pull one to play it."}, {"text": "The curtain hangs half shut on scenes you have not yet played on these four floors."}, {"text": "Puppets may be worked by hand. Hold the rods low, below the stage."}]]},
 	"ivy": {"name": "a note in a pocket", "style": "note", "size": [0.12, 0.15], "pages": [[
-		{"hand": "Gone up to see about the thunder.\n\nIf they call for all Rome, tell them it is on the stairs.\n\nI.", "points": 62}]]}
+		{"hand": "I am up in the loft until three, helping with the thunder.\n\nThe brown coats are mended and on the rail.\n\nB.T.", "points": 62}]]}
 }

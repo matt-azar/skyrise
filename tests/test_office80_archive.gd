@@ -127,14 +127,13 @@ func test_catalog_finds_and_follows() -> void:
 	player.free()
 
 
-func test_aisle_lights_follow_and_keep_away() -> void:
+func test_aisle_lights_follow_the_player() -> void:
 	var watch := Office80AisleWatch.new()
 	for row: int in 6:
 		for i: int in 5:
 			var fixture := Office80AisleWatch.Fixture.new()
 			fixture.place = Vector3(i * 3.0, 3.0, row * 2.1)
 			watch.fixtures.append(fixture)
-	watch.quiet = 1e6
 	var here := Vector3(3.0, 0, 0)
 	watch.watch(0.1, here)
 	var lit := watch.fixtures.filter(func(fixture: Office80AisleWatch.Fixture) -> bool: return fixture.on)
@@ -146,19 +145,6 @@ func test_aisle_lights_follow_and_keep_away() -> void:
 	for i: int in 20:
 		watch.watch(1.0, Vector3(500, 0, 0))
 	check(watch.nearest_lit(here).is_empty(), "lights stayed on with nobody there")
-	watch.quiet = 0.0
-	var order: Array[float] = []
-	for i: int in 400:
-		for fixture: Office80AisleWatch.Fixture in watch.watch(0.05, here):
-			if fixture.on and fixture.place.distance_to(here) > 5.0:
-				check(fixture.place.distance_to(here) >= Office80AisleWatch.SHY, "a light came on by itself near the player")
-				order.append(fixture.place.x)
-	check(order.size() >= 3, "nobody walked: %s" % [order])
-	var sorted := order.duplicate()
-	sorted.sort()
-	if order[0] > order[-1]:
-		sorted.reverse()
-	equal(order, sorted, "order of the far lights")
 	watch.free()
 
 

@@ -3,8 +3,8 @@ extends Prop
 
 ## Arrow, then room. The arrows are for someone facing north, reading the sign.
 const ROOMS: Array[Array] = [
-	["<", "Balcony", "Studio B from above"], ["<", "Sound Stage", "Doors, rain, footsteps"], ["v", "Catwalk", "Mind your head"],
-	[">", "Control Room", "Quiet when lit"], [">", "Tape Library", "Rewind, please"], [">", "Master Control", "Through the tapes"],
+	["<", "Balcony", "Studio B from above"], ["<", "Sound Stage", "Doors, rain, footsteps"], ["v", "Catwalk", "Low beams"],
+	[">", "Control Room", "Quiet when lit"], [">", "Tape Library", "Tapes and film"], [">", "Master Control", "Past the tape library"],
 ]
 
 

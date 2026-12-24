@@ -72,7 +72,7 @@ func _refresh() -> void:
 
 func _pour(player: Player) -> void:
 	if left < 0.1:
-		Captions.say(self, "Empty. Leave some for Ivy next time.")
+		Captions.say(self, "The decanter is empty.")
 		return
 	var hands := Hands.of(player)
 	var held := hands.item

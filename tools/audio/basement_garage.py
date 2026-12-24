@@ -105,15 +105,6 @@ def garage_door():
 def garage_glove(): return mix(0.4, (0, decay(band(noise(0.04), 900, 5000), 0.012), 0.8), (0.1, decay(band(noise(0.12), 200, 1500), 0.05), 0.9), (0.1, ring(240, WOOD, 0.15), 0.6))
 
 
-def loop_garage_tick():
-    x = silence(9)
-    at = 0.2
-    while at < 8.7: # Cooling metal, slower and slower, never quite stopping.
-        x += mix(9, (at, ring(dice.uniform(2300, 3300), METAL, 0.09), dice.uniform(0.3, 1.0)))
-        at += dice.uniform(0.35, 1.1)
-    return seamless(x, 0.2)
-
-
 def garage_bell():
     one = ring(1560, BELL, 1.1) + ring(2340, BELL, 1.1) * 0.5
     return room(mix(1.7, (0, one, 1), (0.17, one, 0.9)), 1.6, 0.4)

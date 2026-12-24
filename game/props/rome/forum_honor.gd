@@ -19,7 +19,7 @@ func _ready() -> void:
 	add_child(_bust)
 	Blocks.light_from_probes(_bust)
 	handle("Look at the plinth", Vector3(0.44, 0.5, 0.44), Vector3(0, 1.0, 0), func(_player: Player) -> void:
-		Captions.say(self, "“Give him a statue with his ancestors.”" if is_filled else "Reserved for Brutus. They are waiting to hear him speak."))
+		Captions.say(self, "“Give him a statue with his ancestors.”" if is_filled else "The plinth is reserved for Brutus."))
 	_show()
 	var rome := Rome.of(self)
 	if rome != null:

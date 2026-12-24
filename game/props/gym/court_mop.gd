@@ -114,7 +114,7 @@ func sweep(at: Vector3, across: Vector3) -> void:
 		_texture.update(_image)
 	if swept > 0.94 and not _praised:
 		_praised = true
-		Captions.say(self, "That's the floor done. Mr. Abel would be pleased.")
+		Captions.say(self, "The floor is clean.")
 
 
 func capture() -> Variant:

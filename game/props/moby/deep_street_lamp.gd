@@ -1,6 +1,6 @@
 class_name MobyDeepStreetLamp
 extends Prop
-## A gas lamp from a corner of Manhattan, still lit, still sure where it is.
+## A gas lamp from a corner of Manhattan, lit.
 
 const LIGHT := Vector3(0.36, 0.72, 0.42)
 

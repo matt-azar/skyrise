@@ -1,13 +1,13 @@
 extends Prop
-## The night watch rota. Every week has one empty watch, and somebody always
-## ends up in it.
+## The night watch rota. Every week has one empty watch. If the player
+## doesn't take it, another guard does.
 
 const DAYS: Array[String] = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
 const WATCHES: Array[String] = ["10 - 2", "2 - 6", "THE EYE"]
 const GUARDS: Array[String] = ["Okoro", "Bell", "Finch", "Marsh", "Dunn", "Vance"]
 
 var week := 0
-## Who took the empty watch, by week: 1 for the player, 2 for Ivy.
+## Who took the empty watch, by week: 1 for the player, 2 for another guard.
 var taken: Dictionary = {}
 
 var _art: BackRoomArt
@@ -43,17 +43,17 @@ func gap() -> Vector2i:
 
 func sign_up() -> void:
 	if taken.has(str(week)):
-		Captions.say(self, "Every watch is taken. One of them is yours." if int(taken[str(week)]) == 1 else "Every watch is taken.")
+		Captions.say(self, "You have the %s watch on %s." % [WATCHES[gap().y].to_lower(), DAYS[gap().x].capitalize()] if int(taken[str(week)]) == 1 else "Every watch is taken this week.")
 		return
 	taken[str(week)] = 1
 	sound("pen_scratch", Vector3.ZERO, -8.0)
-	Captions.say(self, "You have the %s watch, %s. Nobody will wake you for it." % [WATCHES[gap().y].to_lower(), DAYS[gap().x].capitalize()])
+	Captions.say(self, "You have signed up for the %s watch on %s." % [WATCHES[gap().y].to_lower(), DAYS[gap().x].capitalize()])
 	_show()
 
 
 func turn() -> void:
 	if not taken.has(str(week)):
-		taken[str(week)] = 2 # Left empty, it fills itself.
+		taken[str(week)] = 2 # Another guard takes it.
 	week = (week + 1) % 52
 	sound("page", Vector3.ZERO, -4.0, 0.8)
 	_show()
@@ -80,7 +80,6 @@ func _paint(canvas: Control) -> void:
 			var open := gap() == Vector2i(day, row)
 			canvas.draw_rect(area, Color("f2ecd8") if not open else Color("f0d090"))
 			var who: String = GUARDS[(week * 5 + day * 2 + row * 3 + day * row) % GUARDS.size()]
-			var pen := Color("25356b")
 			if open:
 				match int(taken.get(str(week), 0)):
 					0:
@@ -88,8 +87,7 @@ func _paint(canvas: Control) -> void:
 					1:
 						who = "You"
 					2:
-						who = "IVY"
-						pen = Color("7a2a22")
-			BackRoomArt.write(canvas, who, area.get_center() + Vector2(0, (day * 7 + row * 5) % 9 - 4), 44, pen, "hand")
-	BackRoomArt.write(canvas, "The Eye is never left empty. If you are the last one here, you are the Eye.", Vector2(500, 512), 25, ink, "typed")
+						who = "Vance"
+			BackRoomArt.write(canvas, who, area.get_center() + Vector2(0, (day * 7 + row * 5) % 9 - 4), 44, Color("25356b"), "hand")
+	BackRoomArt.write(canvas, "Tell the Warden two days ahead if you need to change a watch.", Vector2(500, 512), 25, ink, "typed")
 	BackRoomArt.write(canvas, "Warden E. Pruitt        next week >", Vector2(500, 560), 25, Color("8c2f22"), "typed")

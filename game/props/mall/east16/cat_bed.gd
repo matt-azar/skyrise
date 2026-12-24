@@ -1,19 +1,11 @@
 extends Prop
-## A cat's bed that is always warm. Hang a tag on the collar, and now and then
-## something small jingles about between the shelves.
-
-const Stock := preload("res://game/props/mall/east16/stock.gd")
-const EARSHOT := 12.0
-
-## Where the collar has been heard, from the bed.
-@export var walks: Array = []
+## A cat's bed that is always warm. A name tag can be hung on the collar.
 
 var tag := ""
 
 var _purr: AudioStreamPlayer3D
 var _collar: Interactable
 var _left := 0.0
-var _next := 20.0
 var _shown: Node3D
 
 
@@ -43,7 +35,7 @@ func restore(state: Variant) -> void:
 func _feel(_player: Player) -> void:
 	_left = 7.0
 	_purr.play()
-	Captions.say(self, "Warm." if tag.is_empty() else "Warm. There is a dent the shape of %s." % tag)
+	Captions.say(self, "The cushion is warm.")
 
 
 func _on_collar(player: Player) -> void:
@@ -53,11 +45,10 @@ func _on_collar(player: Player) -> void:
 		Hands.of(player).discard()
 		sound("mall_jingle", _collar.position, -4.0)
 		_show()
-		_next = 6.0
 		Facts.put("mall_east16.tag", tag)
-		Captions.say(self, "It fits. The collar is somehow warm as well.")
+		Captions.say(self, "You hang the tag on the collar.")
 	else:
-		Captions.say(self, "A small red collar, with nothing hanging from it." if tag.is_empty() else "The tag says %s." % tag)
+		Captions.say(self, "A small red collar with no tag." if tag.is_empty() else "The tag says %s." % tag)
 
 
 func _show() -> void:
@@ -75,13 +66,3 @@ func _process(delta: float) -> void:
 		_purr.volume_db = linear_to_db(clampf(minf(_left / 2.0, (7.0 - _left) / 0.8), 0.001, 1.0)) - 6.0
 		if _left <= 0.0:
 			_purr.stop()
-	if tag.is_empty() or walks.is_empty() or not Stock.near(self, EARSHOT):
-		return
-	_next -= delta
-	if _next < 0.0:
-		_next = randf_range(18.0, 40.0)
-		var from: Array = walks.pick_random()
-		var at := Vector3(from[0], from[1], from[2])
-		for i: int in 3:
-			sound("mall_jingle", at + Vector3(randf_range(-0.4, 0.4), 0, 0) * i, -13.0 - i * 3.0, randf_range(0.95, 1.1))
-			await get_tree().create_timer(0.45, false).timeout

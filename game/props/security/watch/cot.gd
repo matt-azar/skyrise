@@ -1,7 +1,5 @@
 extends Prop
-## The watchman's cot. Sit on its edge, or lie down for eleven minutes.
-
-const DREAMS: Array[String] = ["You sleep for eleven minutes. It feels like the right number.", "You dream of a round with seven keys.", "You dream that somebody tucks the blanket in. It is tucked in.", "You dream of this ceiling, from above.", "You don't sleep. Something on the tier below stops walking when you listen."]
+## The watchman's cot. Sit on its edge, or lie down.
 
 var naps := 0
 
@@ -23,7 +21,7 @@ func _lie() -> void:
 	var nap := _asleep
 	await get_tree().create_timer(5.0, false).timeout
 	if nap == _asleep and _station.in_use():
-		Captions.say(self, DREAMS[naps % DREAMS.size()])
+		Captions.say(self, "You sleep for a few minutes.")
 		naps += 1
 
 

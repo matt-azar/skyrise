@@ -1,6 +1,5 @@
 extends Prop
-## A gauge for every floor that takes steam or water from here, and one for a
-## floor that isn't there. It reads the steadiest of all.
+## A gauge for every floor that takes steam or water from here, and one marked B10.
 
 const NAMES: Array[String] = ["LOBBY", "3 KITCHENS", "4 TANKS", "8 LANES", "12 ARCADE", "22 HOTEL", "26 OFFICES", "30 OFFICES", "58 GLASS",
 	"80 PENTHOUSE", "B1 GARAGE", "B3 FREIGHT", "B6 VAULT", "B7 SUBWAY", "B8 WATER", "MAIN", "RETURN", "B10"]
@@ -33,7 +32,7 @@ func _ready() -> void:
 			dial.show_value(dial.value + randf_range(-0.05, 0.05)))
 	handle("Tap the glass", Vector3(0.7, 0.8, 0.14), Vector3(2.6, 0.7, 0.12), func(_player: Player) -> void:
 		sound("plant_gauge_tap", Vector3(2.6, 0.7, 0.1), -4.0, 0.8)
-		Captions.say(self, "Forty-one pounds. The needle doesn't even tremble."))
+		Captions.say(self, "Forty-one pounds."))
 
 
 func _process(delta: float) -> void:

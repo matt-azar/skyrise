@@ -40,7 +40,7 @@ static func stake(from: Node) -> bool:
 	var notes := book(from)
 	notes.stakes = int(notes.stakes) + 1
 	add(from, START - int(notes.chips))
-	Captions.say(from, "A fresh stack slides across the felt. Nobody asks you to sign for it.", 5.0)
+	Captions.say(from, "The house lends you another 100 chips.", 5.0)
 	return true
 
 

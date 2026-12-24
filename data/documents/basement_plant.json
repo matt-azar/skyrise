@@ -78,7 +78,7 @@
      "line": true
     },
     {
-     "small": "KEEP THE WHEELS TURNING",
+     "small": "VISITORS REPORT TO THE CONTROL ROOM",
      "center": true
     }
    ]
@@ -98,7 +98,7 @@
      "points": 40
     },
     {
-     "text": "One to twenty. Built by the shop on night shifts, from scrap. It runs if you turn the hall lights off and wait. We have not found out what on.",
+     "text": "Scale one to twenty. Built by the shop on night shifts, from scrap. It is wired to the emergency supply, so it runs when the main is open.",
      "points": 30
     }
    ]
@@ -117,7 +117,7 @@
      "title": "PIPE GALLERY VALVES"
     },
     {
-     "text": "One to eight, low to high. Open for no more than a breath."
+     "text": "One to eight, low to high. Open each valve for a second at most."
     },
     {
      "line": true
@@ -131,10 +131,6 @@
      "points": 84,
      "center": true,
      "color": "7a2a22"
-    },
-    {
-     "hand": "Do it right and something in the wall joins in.",
-     "points": 42
     }
    ]
   ]
@@ -156,7 +152,7 @@
      "line": true
     },
     {
-     "text": "1. Look at the glass before you open the door."
+     "text": "1. Check the water glass before you open the door."
     },
     {
      "text": "2. Stand to one side."
@@ -165,7 +161,7 @@
      "text": "3. Four shovels, spread thin. Close the door."
     },
     {
-     "text": "4. Watch the pressure, not the clock."
+     "text": "4. Check the pressure before you fire again."
     },
     {
      "line": true
@@ -222,7 +218,7 @@
      "text": "Burned to date: 11 tons."
     },
     {
-     "hand": "The heap is no bigger. Who else is using it?",
+     "hand": "The bunker is no fuller. Please check these weights.",
      "points": 44
     }
    ]
@@ -270,12 +266,8 @@
      "line": true
     },
     {
-     "hand": "Stopped the December test after six days. They were still on. Disconnected them to make sure.",
+     "hand": "I stopped the December test after six days with the lamps still lit. Please check the wiring for a second supply.",
      "points": 42
-    },
-    {
-     "hand": "Still on.",
-     "points": 50
     }
    ]
   ]
@@ -299,25 +291,25 @@
      "line": true
     },
     {
-     "text": "Maker: no plate."
+     "text": "Maker: no plate found."
     },
     {
      "text": "Purpose: not known."
     },
     {
-     "text": "Steam, current, belts: none connected. It runs."
+     "text": "Steam, current, belts: none connected. It is running."
     },
     {
-     "text": "It was here when we broke through the wall. The room was built around it. The dust was not disturbed."
+     "text": "It was here when the contractor broke through the wall. The present room was built around it."
     },
     {
-     "text": "Recommendation: leave it alone. It has not missed a turn since we began to count."
+     "text": "Recommendation: leave it in place. It is too large to take out by the stairs."
     },
     {
      "line": true
     },
     {
-     "hand": "If you hold the brass wheel it will wait for you. Don't make it wait long.",
+     "hand": "Holding the brass wheel stops it. It starts again when you let go.",
      "points": 42
     }
    ]
@@ -346,16 +338,16 @@
      "text": "2. Bring the wheel up to speed. Stop in the green."
     },
     {
-     "text": "3. The needle shows how far the set is from the line. Fast or slow, trim it until it creeps. Close the breaker as it passes the top."
+     "text": "3. The needle shows how far the set is from the line. Trim it until the needle creeps. Close the breaker as it passes the top."
     },
     {
      "line": true
     },
     {
-     "text": "In a hurry, pull AUTOMATIC START beside the board. It is not pretty, but it works."
+     "text": "To have all this done for you, pull AUTOMATIC START beside the board."
     },
     {
-     "small": "The emergency lamps come up by themselves.",
+     "small": "The emergency lamps need no switch.",
      "center": true
     }
    ]
@@ -378,19 +370,19 @@
      "line": true
     },
     {
-     "text": "Line up the ring. Lower to it. Hook on."
+     "text": "Line up the ring, lower to it and hook on."
     },
     {
      "text": "Lift before you travel."
     },
     {
-     "text": "Set nothing down on the walks, the engines or a man."
+     "text": "Set nothing down on the walks or the engines."
     },
     {
      "line": true
     },
     {
-     "small": "The painted square is the place for spares.",
+     "small": "Spares go on the painted square.",
      "center": true
     }
    ]
@@ -412,23 +404,16 @@
      "line": true
     },
     {
-     "text": "Whistle at seven, noon and seven. Nobody else is to blow it."
+     "text": "The whistle is blown at 7 AM, noon and 7 PM."
     },
     {
-     "text": "Oil every squeak you hear. There are five."
+     "text": "Five bearings squeak and are due for oil. Cans are on the walls."
     },
     {
-     "text": "A tag for every coat hook. Stamp your own at the bench."
+     "text": "Every coat hook needs a name tag. Stamp yours at the bench."
     },
     {
-     "text": "Voice pipes carry both ways. Mind what you say near them."
-    },
-    {
-     "line": true
-    },
-    {
-     "hand": "Which seven?",
-     "points": 48
+     "text": "Voice pipes carry both ways. Close the lid after use."
     }
    ]
   ]
@@ -467,6 +452,10 @@
        "Duffy"
       ],
       [
+       "Office",
+       "Ivy (temp.)"
+      ],
+      [
        "Cold side",
        "Elias, Faust"
       ],
@@ -476,11 +465,7 @@
       ],
       [
        "Hoist 6",
-       "no man"
-      ],
-      [
-       "Office",
-       "Ivy (temp.)"
+       "none"
       ]
      ],
      "points": 34
@@ -489,7 +474,7 @@
      "line": true
     },
     {
-     "hand": "Six fires, ten men, eleven cups. Count again.",
+     "hand": "Abel is off on Sunday. Duffy has the fires.",
      "points": 42
     }
    ]
@@ -516,7 +501,7 @@
       ],
       [
        "7:58",
-       "Clerk came down to say good morning."
+       "Clerk collected the time cards."
       ],
       [
        "12:00",
@@ -534,7 +519,7 @@
      "points": 26
     },
     {
-     "hand": "B10 did not dip. It went up.",
+     "hand": "Asked the power company about 3:10.",
      "points": 36
     }
    ],
@@ -547,29 +532,29 @@
      "columns": [
       [
        "6:00",
-       "As yesterday."
+       "Sets 1 and 2 on the board. 117 pounds."
       ],
       [
        "7:58",
-       "Clerk came down to say good morning."
+       "Clerk collected the time cards."
       ],
       [
        "3:10",
-       "Opened the main to see. All dark."
+       "Opened the main to test the lamps."
       ],
       [
        "3:12",
-       "Heard it turning over in 5-E, as always."
+       "No. 6 in 5-E still turning."
       ],
       [
        "3:15",
-       "Started up again."
+       "Closed the main. Both sets on."
       ]
      ],
      "points": 26
     },
     {
-     "hand": "Hoist 6 ran while the main was open.",
+     "hand": "Hoist 6 also ran. Find out how it is fed.",
      "points": 36
     }
    ],
@@ -582,21 +567,21 @@
      "columns": [
       [
        "6:00",
-       "As yesterday."
+       "Sets 1 and 2 on the board. 118 pounds."
       ],
       [
-       "7:58",
-       "As yesterday."
+       "12:00",
+       "Whistle."
       ],
       [
        "3:10",
-       "As yesterday."
+       "All needles dipped together."
       ]
      ],
      "points": 26
     },
     {
-     "hand": "I have been writing today's entry since Tuesday.",
+     "hand": "The power company had no fault at 3:10.",
      "points": 36
     }
    ]
@@ -616,7 +601,7 @@
      "points": 60
     },
     {
-     "hand": "Seventeen floors on the wall, eighteen gauges. The last one is not a joke of ours. The pipe behind it goes down.",
+     "hand": "The wall has eighteen gauges for seventeen floors. The last pipe goes down. Please find out what it feeds.",
      "points": 50
     }
    ]
@@ -665,7 +650,7 @@
      "line": true
     },
     {
-     "text": "Do not oil No. 6. It doesn't need it."
+     "text": "No. 6 is not on our service list."
     }
    ]
   ]
@@ -706,7 +691,7 @@
       [
        "6",
        "-",
-       "continues"
+       "not surveyed"
       ]
      ],
      "points": 34
@@ -715,11 +700,11 @@
      "gap": 6
     },
     {
-     "text": "The north wall of shaft 6 is older than the drawing. The drafting office has traced it from the building before.",
+     "text": "The north wall of shaft 6 was already standing. It is traced from a drawing of the earlier building.",
      "points": 26
     },
     {
-     "small": "Sheet 31 of 30"
+     "small": "Sheet 12 of 30"
     }
    ]
   ]
@@ -738,15 +723,15 @@
      "points": 46
     },
     {
-     "text": "The job is simple. Keep the pressure up and the lamps lit. Oil what complains.",
+     "text": "Keep the pressure above 100 pounds and fill the oil cups every shift.",
      "points": 30
     },
     {
-     "text": "You will be told there are five shafts. Say yes.",
+     "text": "The owners' plans show five shafts and there are six. They return any form that lists No. 6, so leave it off.",
      "points": 30
     },
     {
-     "text": "Cut the power once a year, so you know you can. Listen while it is off. Then put it back, and don't write down what you heard.",
+     "text": "Open the main once a year to test the emergency lamps. Put the date in the log.",
      "points": 30
     },
     {
@@ -773,19 +758,19 @@
      "small": "March 2, 1932"
     },
     {
-     "text": "Mr. Halloran, you ask again who ordered the sixth hoist.",
+     "text": "Mr. Halloran, you have asked again who ordered the sixth hoist.",
      "points": 30
     },
     {
-     "text": "Our records show it was not ordered. It was listed among the things that came with the land.",
+     "text": "We have no order for it. It is on the list of fixtures that came with the land.",
      "points": 30
     },
     {
-     "text": "Kindly keep it turning.",
+     "text": "Please keep it in service.",
      "points": 30
     },
     {
-     "stamp": "NO REPLY NEEDED",
+     "stamp": "COPY",
      "points": 44
     }
    ]
@@ -801,7 +786,7 @@
   "pages": [
    [
     {
-     "title": "THE SAME SHAFT",
+     "title": "SHAFT 6, EARLIER USE",
      "points": 48
     },
     {
@@ -826,8 +811,8 @@
        "Well house"
       ],
       [
-       "Before",
-       "The well"
+       "Earlier",
+       "Open well"
       ]
      ],
      "points": 34
@@ -836,7 +821,7 @@
      "line": true
     },
     {
-     "text": "Every building that stood here kept the same shaft in the same place.",
+     "text": "Each building on this lot kept the shaft of the one before.",
      "points": 30
     }
    ]
@@ -863,7 +848,7 @@
      "center": true
     },
     {
-     "text": "Soup, if Abel remembered",
+     "text": "Pea soup",
      "center": true
     },
     {
@@ -871,14 +856,14 @@
      "center": true
     },
     {
-     "text": "Coffee",
+     "text": "Rice pudding",
      "center": true
     },
     {
      "line": true
     },
     {
-     "small": "One chair stays empty. He knows which one is his.",
+     "small": "Hang your cup back on its hook.",
      "center": true
     }
    ]
@@ -906,16 +891,16 @@
      "text": "Four hours a man."
     },
     {
-     "text": "Don't wake a man who is counting."
+     "text": "Keep your voice down."
     },
     {
-     "text": "If the hum stops, everybody up."
+     "text": "If the bell rings, everybody up."
     },
     {
      "line": true
     },
     {
-     "hand": "It never stops. I'd sleep better if it did.",
+     "hand": "The top bunk by the door has a loose slat.",
      "points": 46
     }
    ]
@@ -931,11 +916,11 @@
   "pages": [
    [
     {
-     "hand": "They let me have the bunk by the wall, for one night only. You can hear the elevator all night. It is a comfort to know somebody is still going up.",
+     "hand": "Thank you for the bunk by the wall on Tuesday, when the trains had stopped. I left the blanket folded on the chair.",
      "points": 44
     },
     {
-     "hand": "Ivy",
+     "hand": "G. Marsh",
      "points": 56
     }
    ]
@@ -982,17 +967,10 @@
        "41"
       ],
       [
-       "Last night",
+       "1994",
        "40"
       ]
      ]
-    },
-    {
-     "line": true
-    },
-    {
-     "hand": "Counted twice.",
-     "points": 50
     }
    ]
   ]

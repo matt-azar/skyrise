@@ -7,21 +7,19 @@ const SIPS := 5
 const RIM := 0.058
 
 const KINDS: Dictionary[String, Dictionary] = {
-	"mint": {"leaves": "Mint leaves", "tea": "mint tea", "color": "#a9a34a r0.05", "leaf": "5f9a55", "smell": "Cold and green. It clears your head.",
-		"lines": ["Hot, and then cold.", "It tastes like opening a window.", "You can feel your own teeth.", "Somewhere below, water runs. Or it did."]},
-	"black": {"leaves": "Black tea leaves", "tea": "black tea", "color": "#6e2c10 r0.05", "leaf": "2f5a34", "smell": "Grass, and a little smoke.",
-		"lines": ["Strong. It tastes like four in the afternoon.", "Good. The kind an office runs on.", "It wants milk. There is no cow.", "Awake. Very awake."]},
-	"chamomile": {"leaves": "Chamomile flowers", "tea": "chamomile tea", "color": "#d6a83a r0.05", "leaf": "f3efe2", "smell": "Apples and hay.",
-		"lines": ["Apples, honey, hay.", "Your shoulders come down an inch.", "You could sleep here. People have.", "The leaves seem to lean in a little."]},
-	"blend": {"leaves": "House blend", "tea": "the house blend", "color": "#4d2a5e r0.05", "leaf": "8f86ab", "smell": "It smells like your grandmother's hallway.",
-		"lines": ["You know this taste. You can't think from where.", "It is a little different with every sip.", "For a moment the building is full of people.", "You set the cup level without looking. Like you always did."]},
+	"mint": {"leaves": "Mint leaves", "tea": "mint tea", "color": "#a9a34a r0.05", "leaf": "5f9a55", "smell": "It smells of mint.",
+		"lines": ["It tastes of fresh mint.", "It is still too hot to drink quickly.", "It would be good with sugar.", "It has cooled a little."]},
+	"black": {"leaves": "Black tea leaves", "tea": "black tea", "color": "#6e2c10 r0.05", "leaf": "2f5a34", "smell": "It smells of grass and a little smoke.",
+		"lines": ["The tea is strong.", "It tastes a little of smoke.", "It would be better with milk.", "It has cooled a little."]},
+	"chamomile": {"leaves": "Chamomile flowers", "tea": "chamomile tea", "color": "#d6a83a r0.05", "leaf": "f3efe2", "smell": "It smells of apples and hay.",
+		"lines": ["It tastes of apples and honey.", "It is mild.", "The flowers have settled at the bottom.", "It has cooled a little."]},
+	"blend": {"leaves": "House blend", "tea": "the house blend", "color": "#4d2a5e r0.05", "leaf": "8f86ab", "smell": "It smells of black tea and dried flowers.",
+		"lines": ["It tastes of black tea and lavender.", "There is something sweet in it.", "It is stronger than it smells.", "It has cooled a little."]},
 }
 const DREGS: Array[String] = [
 	"The leaves at the bottom look like a staircase.",
 	"The leaves at the bottom look like a key.",
-	"The leaves at the bottom look like a tall building.",
-	"The leaves at the bottom look like someone waving.",
-	"The leaves at the bottom look like leaves.",
+	"The leaves at the bottom look like a bird.",
 ]
 
 static var _steam: StandardMaterial3D
@@ -90,7 +88,7 @@ static func sip(player: Player, held: Held) -> void:
 	if left <= 0:
 		Captions.say(player, DREGS[(Garden.of(player).visits + kind.length()) % DREGS.size()])
 	elif bool(held.data.weak) and left == SIPS - 1:
-		Captions.say(player, "Weak. It wanted another minute.")
+		Captions.say(player, "It is weak. It needed another minute in the pot.")
 	else:
 		Captions.say(player, lines[clampi(SIPS - 1 - left, 0, lines.size() - 1)])
 	fill(held, kind if left > 0 else "", left, bool(held.data.weak))

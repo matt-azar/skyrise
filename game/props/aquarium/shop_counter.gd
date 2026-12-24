@@ -1,9 +1,5 @@
 extends Prop
-## The shop's counter: a till that approves of whatever is held up to it, and a
-## bell that something answers.
-
-var _rings := 0
-var _busy := false
+## The shop's counter: a till that rings up whatever is held, and a bell.
 
 
 func _ready() -> void:
@@ -18,18 +14,11 @@ func _ring_up(player: Player) -> void:
 	if held == null:
 		Captions.say(self, "No sale.")
 	elif held.data.has("paid"):
-		Captions.say(self, "Already paid.")
+		Captions.say(self, "This is already paid for.")
 	else:
 		held.data["paid"] = true
-		Captions.say(self, "%s. Paid, by an earlier visitor." % held.title)
+		Captions.say(self, "%s. Paid." % held.title)
 
 
 func _ring(_player: Player) -> void:
 	sound("order_bell", Vector3(0.18, 1.08, 0.1), -4.0)
-	_rings += 1
-	if _busy or _rings % 3 != 0:
-		return
-	_busy = true
-	await get_tree().create_timer(3.4, false).timeout
-	sound("order_bell", Vector3(0, 0, -9.0), -12.0, 0.94) # Somewhere past the wall.
-	_busy = false

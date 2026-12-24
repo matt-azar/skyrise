@@ -32,7 +32,7 @@ func on_rep() -> void:
 	if reps == 1:
 		Captions.say(self, "From up here you can see the pool.")
 	elif reps == 10:
-		Captions.say(self, "Ten. The bar has stopped being cold.")
+		Captions.say(self, "Ten.")
 
 
 func on_end() -> void:

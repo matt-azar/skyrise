@@ -1,15 +1,13 @@
 class_name LiminalBalloon
 extends Prop
-## One red balloon that is on whichever liminal floor the player is on. It moves
-## between resting places only while nobody looks, and can be taken along.
+## A pale balloon left against the ceiling of whichever liminal floor the player is on.
+## It should be easy to miss. It rests at another place each time and can be taken along.
 
 const ID := &"liminal_balloon"
 const TIMES := "liminal_balloon:floors" # A fact: how many floors it has been met on.
 const SKIN := 0.15 # Metres from its middle to the top.
 const TETHER := 1.35 # From its middle to the end of the string.
 const HIGHEST := 3.6 # Never out of reach under a tall ceiling.
-const MOVE_SECONDS := 9.0
-const FAR := 5.0 # It only leaves when the player is not close by.
 const TIRED_AFTER := 24.0 # Floors until it is as small as it gets.
 
 ## Where it can rest, each as [x, z, storey]. It floats up to the ceiling there.
@@ -35,11 +33,6 @@ func _ready() -> void:
 	_grip = handle("Take the balloon", Vector3(0.3, TETHER + SKIN, 0.3), Vector3(0, (SKIN - TETHER) / 2.0, 0), _on_taken, _balloon)
 	if not _move_to(int(Facts.value(TIMES, 1)) % maxi(spots.size(), 1)):
 		drift()
-	var timer := Timer.new()
-	timer.wait_time = MOVE_SECONDS
-	timer.autostart = true
-	timer.timeout.connect(_on_timeout)
-	add_child(timer)
 
 
 func _process(_delta: float) -> void:
@@ -76,32 +69,19 @@ func rest(index: int) -> Vector3:
 	return at if at.y > foot.y + 1.9 and space.intersect_shape(query, 1).is_empty() else Vector3.INF
 
 
-func is_seen(at: Vector3) -> bool:
-	var camera := get_viewport().get_camera_3d()
-	if camera == null:
-		return false
-	for point: Vector3 in [at, at + Vector3.DOWN * TETHER]:
-		if camera.is_position_in_frustum(point):
-			var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(camera.global_position, point, 1))
-			if hit.is_empty():
-				return true
-	return false
-
-
-## Adds the skin, knot, string and tag to a node. `lift` raises its middle.
+## Adds the skin, knot and string to a node. `lift` raises its middle.
 static func draw(parent: Node3D, lift: float) -> void:
 	var tired := clampf(float(Facts.value(TIMES, 0)) / TIRED_AFTER, 0.0, 1.0)
 	var middle := Vector3.UP * lift
 	var outline := PackedVector2Array([Vector2(0, -0.17), Vector2(0.014, -0.165), Vector2(0.007, -0.15), Vector2(0.035, -0.12),
 			Vector2(0.078, -0.06), Vector2(0.108, 0.01), Vector2(0.112, 0.05), Vector2(0.095, 0.1), Vector2(0.06, 0.135), Vector2(0.025, 0.148), Vector2(0, 0.15)])
-	var skin := Blocks.add_mesh(parent, "Skin", Shapes.lathe(outline, Blocks.material("#b3231f r0.18")), middle)
-	skin.scale = Vector3.ONE * lerpf(1.0, 0.74, tired)
+	var skin := Blocks.add_mesh(parent, "Skin", Shapes.lathe(outline, Blocks.material("#b4ae9c r0.45")), middle)
+	skin.scale = Vector3.ONE * lerpf(0.88, 0.68, tired)
 	var path := PackedVector3Array()
 	for i: int in 9:
 		var down := i / 8.0
 		path.append(middle + Vector3(sin(down * 7.0) * 0.018 * down, lerpf(-0.13, -TETHER, down), cos(down * 5.0) * 0.012 * down))
 	Blocks.add_mesh(parent, "String", Shapes.tube(path, 0.0018, Blocks.material("#e8e4dc r0.8")), Vector3.ZERO)
-	Blocks.add_mesh(parent, "Tag", Blocks.box_mesh(Vector3(0.035, 0.055, 0.001), "#e6dcc0 r0.9"), path[8])
 	Blocks.light_from_probes(parent)
 
 
@@ -126,21 +106,10 @@ func _move_to(index: int) -> bool:
 	return true
 
 
-func _on_timeout() -> void:
-	if _balloon == null:
-		return
-	var player := get_tree().get_first_node_in_group(&"player") as Node3D
-	var next := rest((place + 1) % spots.size())
-	if player.global_position.distance_to(_balloon.global_position) > FAR and not is_seen(_balloon.global_position) \
-			and next != Vector3.INF and not is_seen(next) and randf() < 0.4:
-		drift()
-
-
 func _on_taken(player: Player) -> void:
 	_balloon.queue_free()
 	_balloon = null
 	Hands.of(player).take(make())
-	Captions.say(self, "There is a tag on the string: If found, please hold.")
 	fact("liminal_balloon")
 
 

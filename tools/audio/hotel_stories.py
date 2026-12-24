@@ -119,18 +119,6 @@ def hotel_scribble():
     return shape(band(noise(1.1), 1800, 7000) * (0.25 + 0.75 * np.abs(sine(slide(5, 9, 1.1), 1.1))), 0.02, 0.1)
 
 
-def hotel_applause():  # A small house, a long way back
-    x = silence(3.4)
-    for hands in range(16):
-        at, gap, pitch = dice.uniform(0, 0.5), dice.uniform(0.17, 0.27), dice.uniform(700, 1500)
-        while at < dice.uniform(2.0, 3.1):
-            clap = decay(band(noise(0.05), pitch, pitch * 2.4), 0.02) * dice.uniform(0.4, 1)
-            i = int(at * RATE)
-            x[i:i + len(clap)] += clap[:len(x) - i]
-            at += gap * dice.uniform(0.9, 1.1)
-    return room(band(x, 200, 3500), 1.4, 0.6, 2500)
-
-
 # Dr. Quill and Mrs. Strand
 
 def loop_hotel_wire():

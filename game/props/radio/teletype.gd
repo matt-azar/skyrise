@@ -41,7 +41,6 @@ var _slide := 1.0
 
 func _ready() -> void:
 	remember()
-	add_to_group(RadioNews.WATCHED)
 	_sheet = pivot(FEED)
 	_sheet.rotation.x = LEAN
 	_paper = part(RadioNews.ribbon(_path(), WIDTH), Vector3.ZERO, _sheet)
@@ -78,10 +77,6 @@ func _ready() -> void:
 		_rows.append(" ")
 	_refresh()
 	set_process(false)
-
-
-func room_says() -> String:
-	return "wire" if printing > 0 or not waiting.is_empty() else ""
 
 
 ## Prints the next bulletin. Does nothing while one is being printed.

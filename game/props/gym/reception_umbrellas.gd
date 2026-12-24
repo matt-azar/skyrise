@@ -1,5 +1,5 @@
 extends Prop
-## An umbrella stand. Take one, and F opens it. Indoors is at your own risk.
+## An umbrella stand. Take one, and F opens it.
 
 const COLORS: Array[Array] = [[GymClub.COBALT, GymClub.WHITE], [GymClub.ORANGE, GymClub.YELLOW], [GymClub.INK, GymClub.INK]]
 const PANELS := 8

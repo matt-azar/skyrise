@@ -68,7 +68,7 @@ func play(which: int) -> void:
 		2:
 			sound("haunted_attic_horn", Vector3(0, 0.55, 0.3), -2.0)
 			_left = 13.0
-			Captions.say(self, "An elevator. Footsteps, coming up to a table.", 6.0)
+			Captions.say(self, "The sound of an elevator, and then footsteps.", 6.0)
 	fact("haunted_attic_phonograph")
 	set_process(true)
 
@@ -76,8 +76,6 @@ func play(which: int) -> void:
 func stop() -> void:
 	if playing < 0:
 		return
-	if playing == 2 and _left < 3.0:
-		Captions.say(self, "The date scratched on the wax is this evening's.")
 	playing = -1
 	_music.stop()
 	_voice.quiet()

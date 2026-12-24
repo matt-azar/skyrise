@@ -40,7 +40,7 @@
      "gap": 10
     },
     {
-     "hand": "There is water in the tub. It has always done.   P.",
+     "hand": "There is water in the tub. Use that. Perth",
      "color": "25356b",
      "points": 36
     }
@@ -80,7 +80,7 @@
      "points": 27
     },
     {
-     "text": "4. Strike while it glows. A cold blow does nothing but tell the ship you are tired.",
+     "text": "4. Strike while it glows. A cold rod will crack.",
      "points": 27
     },
     {
@@ -91,11 +91,11 @@
      "gap": 6
     },
     {
-     "text": "Strike evenly. The hammer knows the time if you let it.",
+     "text": "Strike evenly, and turn the rod between blows.",
      "points": 27
     },
     {
-     "small": "Seams and dents taken out. All but one kind."
+     "small": "Seams and dents taken out of pikes, lances and spades. See the smith."
     }
    ]
   ],
@@ -125,7 +125,7 @@
      "line": true
     },
     {
-     "text": "Broad at the top, for the socket. Waist it below. A long plain shank. A ring at the ankle. A foot the size of a crown piece, for the holes in the deck."
+     "text": "Broad at the top, for the socket. Narrow it below. A long plain shank, a ring at the ankle, and a foot the size of a crown piece, to fit the holes in the deck."
     },
     {
      "gap": 8
@@ -139,7 +139,7 @@
      "gap": 8
     },
     {
-     "small": "He will say it is a poor one. He says it of the other leg too."
+     "small": "Take the length from the old leg. He will not stand to be measured."
     }
    ]
   ],
@@ -164,17 +164,17 @@
      "line": true
     },
     {
-     "hand": "Belaying pin, too fat. Filed.",
+     "hand": "Belaying pin too thick. Filed down.",
      "color": "2e2419",
      "points": 40
     },
     {
-     "hand": "Ear-rings, shark bone. Ears to be drilled after.",
+     "hand": "Shark-bone ear-rings for the Tahitian sailor. Ears to be drilled.",
      "color": "2e2419",
      "points": 40
     },
     {
-     "hand": "Cage for a bird that is lost. No charge to the bird.",
+     "hand": "Bird cage, whalebone. Paid.",
      "color": "2e2419",
      "points": 40
     },
@@ -184,22 +184,22 @@
      "points": 40
     },
     {
-     "hand": "One tooth, in the vice. Out.",
+     "hand": "One tooth, drawn in the vice.",
      "color": "2e2419",
      "points": 40
     },
     {
-     "hand": "Stars for Mr. Stubb's oars. Vermilion. He wants more of them.",
+     "hand": "Stars painted on Mr. Stubb's oars, vermilion.",
      "color": "2e2419",
      "points": 40
     },
     {
-     "hand": "Leg.",
+     "hand": "Leg for the Captain. Broken at the socket.",
      "color": "2e2419",
      "points": 40
     },
     {
-     "hand": "Leg again.",
+     "hand": "Second leg for the Captain. Begun.",
      "color": "2e2419",
      "points": 40
     }
@@ -245,7 +245,7 @@
      "gap": 6
     },
     {
-     "small": "A sperm candle does not bend in July. It gives the light that other lights are measured by."
+     "small": "Sperm candles stay straight in hot weather. Pack them forty to a box."
     }
    ]
   ],
@@ -275,27 +275,27 @@
      "center": true
     },
     {
-     "text": "Monday to Saturday: see Sunday.",
+     "text": "Monday to Saturday: salt beef, or pork, with biscuit.",
      "center": true
     },
     {
-     "text": "Biscuit, always. Knock first.",
+     "text": "Biscuit at every meal. Knock it on the table first to get the weevils out.",
      "center": true
     },
     {
-     "text": "Coffee, from beans, some of the time.",
+     "text": "Coffee at six bells.",
      "center": true
     },
     {
      "gap": 8
     },
     {
-     "text": "Mr. Stubb's steak: “Hold the steak in one hand, and show a live coal to it with the other.” That is his whole receipt.",
+     "text": "Mr. Stubb's steak: “Hold the steak in one hand, and show a live coal to it with the other.”",
      "center": true,
      "points": 28
     },
     {
-     "small": "Complaints are to be made to the sharks.",
+     "small": "Bring your own cup.",
      "center": true
     },
     {
@@ -327,7 +327,7 @@
      "points": 50
     },
     {
-     "small": "Preached by Fleece, ship's cook, by lantern, at the order of Mr. Stubb, who was eating at the time.",
+     "small": "Preached by Fleece, ship's cook, by lantern, at the order of Mr. Stubb.",
      "center": true
     },
     {
@@ -349,7 +349,7 @@
      "gap": 6
     },
     {
-     "hand": "I set this down because nobody else would. It is the best sermon I heard at sea, and I have heard Mapple.",
+     "hand": "Taken down by Ishmael, from the rail.",
      "color": "25356b",
      "points": 36
     }
@@ -377,7 +377,7 @@
      "line": true
     },
     {
-     "text": "Stand the staves in the hoop. Light the cresset under them. Wet, warm oak will go where it is asked."
+     "text": "Stand the staves in the hoop. Light the cresset under them, and wet the oak. It will bend when it is warm through."
     },
     {
      "text": "Draw the foot in with the rope. Then the hoops, driven down evenly all the way around."
@@ -392,7 +392,7 @@
      "gap": 4
     },
     {
-     "small": "No glue, no nails. It holds because everything in it is trying to leave."
+     "small": "Use no glue and no nails. The hoops hold it."
     }
    ]
   ],

@@ -120,7 +120,7 @@ class Exercise extends Held:
 		set_process(true)
 		Sounds.play(player.camera, "gym_training_breath", Vector3(0, -0.2, -0.2), -16.0, randf_range(0.95, 1.1))
 		if count % 5 == 0:
-			Captions.say(player, "%d." % count if count < 20 else "%d. Tomi would write that down." % count, 1.6)
+			Captions.say(player, "%d." % count, 1.6)
 
 	func _process(delta: float) -> void:
 		_phase += delta / (0.95 + _pounds * 0.012)

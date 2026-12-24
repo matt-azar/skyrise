@@ -39,7 +39,7 @@ def r_kath():
     p.words("Käthedral\nParking", W / 2, 92, 58, "#0a080c", "masthead", stroke=4, ink="#f0c878", space=2, fit=290)
     p.words("ONE NIGHT ONLY", W / 2, 420, 36, "#f0c878", "bold")
     p.words("BASEMENT LEVELS 1 TO 4", W / 2, 451, 21, "#d8c8b0", "sign")
-    p.words("Bring your ticket. It has to be validated.", W / 2, 482, 14, "#d8c8b0", "sign", fit=300)
+    p.words("Doors at eight.", W / 2, 482, 14, "#d8c8b0", "sign", fit=300)
     return p.done(1)
 
 
@@ -60,7 +60,7 @@ def r_toll():
     p.glow(lambda q: (q.box(108, 430, 32, 7, "#ff4060", 3), q.box(200, 430, 32, 7, "#ff4060", 3)), 5, 2)
     p.glow(lambda q: q.words("PACIFIC\nTOLL PLAZA", W / 2, 66, 40, "#ff9ad0", "neon", fit=310), 6, 2)
     p.words("THE LAST EXIT TOUR", W / 2, 128, 26, "#ffe0b0", "sign")
-    p.words("555-0187   ASK FOR THEM BY NAME", W / 2, 494, 17, "#ffe0b0", "sign")
+    p.words("555-0187   REQUEST LINE", W / 2, 494, 17, "#ffe0b0", "sign")
     return p.done(1)
 
 
@@ -77,8 +77,8 @@ def r_aunt():
     p.line([(170, 210), (170, 440)], "#26283a", 6)
     p.arc(152, 440, 18, 0, 180, "#26283a", 6)
     p.words("Thunder\nAunt", W / 2, 84, 66, "#7a1c3c", "script", space=-14)
-    p.words("INDOORS, FOR ONCE", W / 2, 180, 30, "#4a2246", "bold")
-    p.words("Coats may be left with her.", W / 2, 490, 21, "#f4ecf0", "serif_bold")
+    p.words("TWO NIGHTS ONLY", W / 2, 180, 30, "#4a2246", "bold")
+    p.words("Coat check at the door.", W / 2, 490, 21, "#f4ecf0", "serif_bold")
     return p.done(1)
 
 
@@ -107,13 +107,13 @@ def r_alarm():
     p.poly(star(178, 250, 118, 14, 0.8), "#ffd23c")
     p.words("so\nsorry", 178, 244, 62, "#26282e", "round", space=-10)
     p.words("polite alarm", W / 2, 52, 52, "#f0ece0", "round", fit=300)
-    p.words("THE APOLOGY TOUR", W / 2, 100, 26, "#f0ece0", "sign")
+    p.words("WINTER TOUR", W / 2, 100, 26, "#f0ece0", "sign")
     p.box(0, 410, W, 102, "#26282e")
-    p.words("LEVEL 9, THEN LEVEL 9 AGAIN", W / 2, 440, 24, "#ffd23c", "sign", fit=300)
-    p.words("Please do not clap on their account.", W / 2, 474, 18, "#f0ece0", "sign_light")
+    p.words("LEVEL 9, FRIDAY AND SATURDAY", W / 2, 440, 24, "#ffd23c", "sign", fit=300)
+    p.words("Tickets at the box office.", W / 2, 474, 18, "#f0ece0", "sign_light")
     q = Page(W, H, alpha=True)
     q.box(40, 330, 262, 50, "#f0ece0")
-    q.words("ALSO CANCELLED", W / 2, 355, 38, "#d03030", "bold")
+    q.words("CANCELLED", W / 2, 355, 38, "#d03030", "bold")
     layer = q.im.rotate(9, center=(W, 355 * 2), resample=Image.BICUBIC)
     p.im.paste(layer, (0, 0), layer)
     return p.done(1)
@@ -133,7 +133,7 @@ def r_line():
     p.words("SIDE THREE", W / 2, 54, 58, NEON, "round", fit=300)
     p.words("THE REQUEST LINE", W / 2, 382, 38, CREAM, "bold")
     p.words("555-0187", W / 2, 430, 64, AMBER, "bold")
-    p.words("Any phone will do. We can hear you.", W / 2, 480, 19, CREAM, "sign")
+    p.words("Call from any phone.", W / 2, 480, 19, CREAM, "sign")
     return p.done(1)
 
 
@@ -168,8 +168,8 @@ def records_small():
             p.words("SIDE THREE", x + 128, y + 218, 40, NEON, "round")
         else:
             p.words("MY AUNT\nWENT TO SEE\nTHUNDER AUNT", x + 128, y + 128, 44, CREAM, "bold", fit=220)
-    picks = [("Dale's pick", "Loud, but it means well."), ("Ruth's pick", "I play this when nobody is in.\nI play this a lot."), ("Sal's pick", "Good for one side.\nThen there is the other side."),
-             ("Nobody's pick", "It was here when we opened.")]
+    picks = [("Dale's pick", "Loud. Good drums."), ("Ruth's pick", "I play this\nwhen we close."), ("Sal's pick", "Side one is\nthe better side."),
+             ("Dale's pick", "Great cover too.")]
     for i, (a, b) in enumerate(picks): # Cards, 256 by 160.
         x, y = i * 256, 576
         p.box(x, y, 256, 160, "#f8f2dc")
@@ -179,7 +179,7 @@ def records_small():
     for i in range(4): # Price stars and rules.
         x = i * 256
         p.box(x, 736, 256, 144, ["#f0b040", "#d86c9c", "#1f8a86", "#4a2246"][i])
-        p.words(["3 FOR THE\nPRICE OF 4", "SCRATCHED\nMEANS LOVED", "ASK ABOUT\nSILENCE", "NO MUSIC AFTER\nTHE MUSIC"][i], x + 128, 808, 40, ["#26282e", CREAM, CREAM, NEON][i], "bold", fit=230)
+        p.words(["4 FOR THE\nPRICE OF 3", "SCRATCHED\nHALF PRICE", "ASK TO HEAR\nA RECORD", "USED RECORDS\nBOUGHT"][i], x + 128, 808, 40, ["#26282e", CREAM, CREAM, NEON][i], "bold", fit=230)
     for i in range(7): # Spines of cassettes, one strip 1024 by 144.
         pass
     r = random.Random(9)
@@ -198,11 +198,11 @@ def records_small():
 def e_sale():
     p = Page(W, H, "#1f4a7a")
     p.poly(star(W / 2, 220, 168, 20, 0.84), AMBER)
-    p.words("40 to 60\npercent\nsomething", W / 2, 216, 54, "#26282e", "bold", space=0)
+    p.words("40 to 60\npercent\noff", W / 2, 216, 54, "#26282e", "bold", space=0)
     p.words("PLUG & SONS", W / 2, 44, 58, CREAM, "bold", fit=300)
     p.box(0, 410, W, 102, "#d04030")
     p.words("THE BIG OUTLET EVENT", W / 2, 440, 34, CREAM, "bold", fit=310)
-    p.words("Everything must stay.", W / 2, 480, 24, CREAM, "serif_bold")
+    p.words("This week only.", W / 2, 480, 24, CREAM, "serif_bold")
     return p.done(1)
 
 
@@ -220,7 +220,7 @@ def e_time():
         p.box(W / 2 - 27 + i % 3 * 20, 166 + i // 3 * 13, 13, 8, "#f8f4e8", 2)
     p.words("DO YOU HAVE\nTHE TIME?", W / 2, 350, 50, "#26282e", "bold", space=0)
     p.words("555-0116", W / 2, 424, 58, "#d04030", "bold")
-    p.words("Day or night. It has never been wrong.\nIt has never been asked.", W / 2, 478, 17, "#26282e", "sign", fit=310)
+    p.words("The speaking clock.\nCall day or night.", W / 2, 478, 17, "#26282e", "sign", fit=310)
     return p.done(1)
 
 
@@ -233,7 +233,7 @@ def e_tv():
     p.words("NEARLY FLAT", W / 2, 56, 58, AMBER, "bold", fit=300)
     p.words("The Orbex 27 is only two feet deep.", W / 2, 376, 20, CREAM, "sign")
     p.words("ORBEX", W / 2, 432, 66, CREAM, "round")
-    p.words("Look at it. It likes that.", W / 2, 484, 22, CORAL, "serif_bold")
+    p.words("See it on the wall.", W / 2, 484, 22, CORAL, "serif_bold")
     return p.done(1)
 
 
@@ -248,8 +248,8 @@ def e_cam():
     p.dot(96, 200, 6, "#ff4040")
     p.box(110, 214, 88, 30, "#8a8c94", 3)
     p.words("Memoray 8", W / 2, 60, 54, PLUM, "script")
-    p.words("REMEMBER IT\nSLIGHTLY LATER", W / 2, 370, 50, CREAM, "bold", space=0)
-    p.words("The camcorder with a little delay.\nWe are told this is normal.", W / 2, 462, 21, CREAM, "sign", fit=300)
+    p.words("TAPE IT.\nWATCH IT.", W / 2, 370, 50, CREAM, "bold", space=0)
+    p.words("Eight millimeter camcorder\nwith color viewfinder.", W / 2, 462, 21, CREAM, "sign", fit=300)
     return p.done(1)
 
 
@@ -271,8 +271,8 @@ def e_robot():
     for x in (128, 212):
         p.box(x - 24, 338, 48, 34, "#3a3c44", 8)
     p.words("TUMBLER", W / 2, 52, 72, CREAM, "round", stroke=3, ink="#1f4a7a")
-    p.words("HE MEANS WELL", W / 2, 416, 44, "#1f4a7a", "bold")
-    p.words("Walks. Turns. Apologizes.\nBatteries know where to find him.", W / 2, 470, 21, "#1d1f24", "sign", fit=310)
+    p.words("THE TOY ROBOT", W / 2, 416, 44, "#1f4a7a", "bold")
+    p.words("Walks, turns and talks.\nBatteries not included.", W / 2, 470, 21, "#1d1f24", "sign", fit=310)
     return p.done(1)
 
 
@@ -287,7 +287,7 @@ def e_sound():
         p.box(x - 12, 234, 24, 58, "#d86c9c", 10)
     p.words("HEAR\nLESS", W / 2, 84, 74, CREAM, "bold", space=-8)
     p.words("Hush Mk II headphones", W / 2, 404, 30, AMBER, "sign")
-    p.words("For the discerning ear,\nand the other one.", W / 2, 458, 26, CREAM, "serif_bold")
+    p.words("They shut out\nmost of the noise.", W / 2, 458, 26, CREAM, "serif_bold")
     return p.done(1)
 
 
@@ -304,9 +304,9 @@ def f_hour():
     p.dot(172, 196, 38, "#3a5a7a")
     p.dot(158, 180, 11, "#d8f0ff")
     p.box(232, 126, 38, 22, "#f8f4e0", 3)
-    p.words("SAY WHEN", W / 2, 48, 64, "#d04030", "round", fit=300)
+    p.words("PHOTOS", W / 2, 48, 64, "#d04030", "round", fit=300)
     p.words("ONE HOUR", W / 2, 376, 80, CREAM, "bold")
-    p.words("USUALLY", W / 2, 432, 44, AMBER, "bold")
+    p.words("SERVICE", W / 2, 432, 44, AMBER, "bold")
     p.words("Prints  -  Portraits  -  Passports", W / 2, 482, 21, CREAM, "sign")
     return p.done(1)
 
@@ -327,7 +327,7 @@ def f_mountain():
         p.poly([(x - 12, 512), (x, 500 - h), (x + 12, 512)], "#1a2040")
     p.box(12, 12, W - 24, H - 24, None, 0, "#f8f4e8", 10)
     p.words("ENLARGE\nANYTHING", W / 2, 76, 46, "#f8f4e8", "bold", space=0)
-    p.words("Up to 20 x 30. After that, talk to us.", W / 2, 482, 18, "#f8f4e8", "sign", fit=280)
+    p.words("Up to 20 x 30 inches.", W / 2, 482, 18, "#f8f4e8", "sign", fit=280)
     return p.done(1)
 
 
@@ -341,8 +341,8 @@ def f_wave():
     p.box(0, 0, 28, H, "#f2e2cc")
     p.box(W - 28, 0, 28, H, "#f2e2cc")
     p.box(0, 368, W, H - 368, "#f2e2cc")
-    p.words("Where did you go?", W / 2, 410, 40, "#1f6a7a", "script", fit=290)
-    p.words("Your film knows. Bring it in.", W / 2, 460, 23, "#4a2246", "sign")
+    p.words("Back from a trip?", W / 2, 410, 40, "#1f6a7a", "script", fit=290)
+    p.words("Bring in your film.", W / 2, 460, 23, "#4a2246", "sign")
     return p.done(1)
 
 
@@ -358,7 +358,7 @@ def f_pick():
                 q.box(98, 252 + k * 24, 154 - k * 30, 8, "#1f8a86")
         layer = q.im.rotate([14, 5, -6][i], center=(W, 480), resample=Image.BICUBIC)
         p.im.paste(layer, (0, 0), layer)
-    p.words("YOUR PICTURES\nMISS YOU", W / 2, 56, 46, CREAM, "bold", space=0)
+    p.words("PICTURES\nREADY", W / 2, 56, 46, CREAM, "bold", space=0)
     p.words("Not sure if they are ready?", W / 2, 392, 26, CREAM, "sign")
     p.words("555-0133", W / 2, 438, 62, AMBER, "bold")
     p.words("Envelopes are kept until collected.", W / 2, 486, 19, CREAM, "sign")
@@ -377,7 +377,7 @@ def f_portrait():
     p.d.pieslice([(W / 2 - 60) * 2, 118 * 2, (W / 2 + 60) * 2, 240 * 2], 180, 360, fill=rgb("#6a4028"))
     p.arc(W / 2, 206, 24, 20, 160, "#8a3a3a", 5)
     p.words("SIT STILL", W / 2, 424, 58, "#f0d898", "deco")
-    p.words("Portraits while you wait, wait, wait", W / 2, 474, 20, "#f2e2cc", "serif_bold", fit=300)
+    p.words("Portraits while you wait", W / 2, 474, 20, "#f2e2cc", "serif_bold", fit=300)
     return p.done(1)
 
 
@@ -388,7 +388,7 @@ def f_red():
     p.glow(g, 40, 2)
     p.box(W / 2 - 54, 92, 108, 20, "#1a1010", 4)
     p.words("DARK ROOM", W / 2, 266, 74, "#ff6048", "bold", fit=300)
-    p.words("Knock.\nIf someone knocks back,\nwait your turn.", W / 2, 372, 32, "#ff9078", "sign", fit=300)
+    p.words("Knock first.\nDo not open the door\nwhen the lamp is on.", W / 2, 372, 32, "#ff9078", "sign", fit=300)
     p.words("EXPOSE   -   ROCK   -   FIX", W / 2, 478, 23, "#ff6048", "sign")
     return p.done(1)
 
@@ -445,7 +445,7 @@ def snap(i):
             p.box(70 + k * 9, 170 - k * 13, 90 - k * 3, 12, ["#8a8c94", "#6a6c74"][k % 2])
         p.line([(60, 160), (166, 6)], DARK, 8)
         p.line([(166, 178), (216, 10)], DARK, 8)
-    elif i == 7: # Seventeen of the same goose.
+    elif i == 7: # Geese on a lawn.
         p.fade(0, 0, 256, 192, ["#c8d8d8", "#7aa8a8"])
         for k in range(17):
             x, y = 20 + (k * 53) % 220, 40 + (k * 31) % 130

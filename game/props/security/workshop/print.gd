@@ -8,8 +8,6 @@ const GRID := 2 # Pictures across the sheet, and down.
 @export var width := 0.6
 @export var height := 0.45
 @export var framed := true
-## What a closer look says. Empty for a picture that is only looked at.
-@export_multiline var remark := ""
 
 
 func _ready() -> void:
@@ -29,6 +27,3 @@ func _ready() -> void:
 		box(Vector3(width, height, 0.002), Vector3(0, 0, 0.011), "#c9c0a4 r0.8")
 		for side: float in [-1.0, 1.0]:
 			ball(0.007, Vector3(side * (width / 2.0 - 0.02), height / 2.0 - 0.02, 0.016), "#a03a2a r0.4")
-	if not remark.is_empty():
-		handle("Look closer", Vector3(width, height, 0.04), Vector3(0, 0, 0.02), func(_player: Player) -> void:
-			Captions.say(self, remark))

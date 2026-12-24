@@ -1,7 +1,7 @@
 class_name BowlingTools
 extends Prop
-## Walt's tool board. Every tool has its painted outline. One outline is empty,
-## and stays that way for longer than a day only if you stay.
+## Walt's tool board. Every tool has its painted outline. The 7/16 wrench is
+## lying somewhere else until the player brings it back.
 
 const STEEL := "#a4a8ac r0.3 m0.9"
 const GRIP := "#d4622a r0.4"
@@ -118,7 +118,7 @@ func _label(id: String) -> void:
 	for place: Array in PLACES:
 		if place[0] == id:
 			title = String(place[1]).to_lower()
-	_handles[id].prompt = "Take the " + title if _hung[id].visible else "7/16. It should be here" if id == MISSING else "Hang up the " + title
+	_handles[id].prompt = "Take the " + title if _hung[id].visible else "Hang up the " + title
 
 
 func _use(player: Player, id: String, title: String) -> void:
@@ -130,8 +130,6 @@ func _use(player: Player, id: String, title: String) -> void:
 		Hands.of(player).discard()
 		_hung[id].show()
 		sound("bowling_tool", _hung[id].position, -8.0, 0.9)
-		if id == MISSING:
-			Captions.say(self, "It fits its outline. It will be gone again by Tuesday.")
 	elif id == MISSING:
-		Captions.say(self, "Somebody has worn the paint away, checking.")
+		Captions.say(self, "The 7/16 wrench is not here.")
 	_label(id)

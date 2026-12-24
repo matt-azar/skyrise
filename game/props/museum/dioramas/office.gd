@@ -1,12 +1,10 @@
 extends MuseumDiorama
-## Office, Midtown. The museum's newest habitat. The specimen is not in it.
+## Office, Midtown. The museum's newest habitat.
 
-var _chair: Node3D
 var _phone: Node3D
 var _ringing := -1.0
 var _tube: StandardMaterial3D
 var _steam: GPUParticles3D
-var _turned := false
 
 
 func _init() -> void:
@@ -26,7 +24,7 @@ func _scene() -> void:
 		box(Vector3(0.03, 3.1, deep - 0.05), Vector3(side * (wide / 2.0 - 0.02), GROUND + 1.55, -deep / 2.0), "#b9b6aa r0.9")
 	box(Vector3(wide, 0.03, deep - 0.05), Vector3(0, 3.42, -deep / 2.0), "ceiling")
 	box(Vector3(wide, 0.09, 0.05), Vector3(0, GROUND + 0.06, back + 0.02), "#4a4640 r0.6")
-	# A window with nobody's favorite view, and its blinds.
+	# A window with a view of the building across the street, and its blinds.
 	_backdrop = ShaderMaterial.new()
 	_backdrop.shader = load("res://game/props/museum/dioramas/backdrop.gdshader")
 	_backdrop.set_shader_parameter(&"painting", load(FOLDER + "window.jpg"))
@@ -40,14 +38,14 @@ func _scene() -> void:
 		box(Vector3(1.68, 0.003, 0.045), Vector3(-0.95, 2.62 - i * 0.042, back + 0.09), "#e0dccc r0.6").rotation.x = 0.35
 	# The desk, side on, and what is on it.
 	_model("metal_office_desk", Vector3(0.35, GROUND + 0.02, -0.74), 180.0)
-	_chair = pivot(Vector3(0.45, GROUND + 0.02, -1.45))
-	_chair.rotation.y = PI + 0.5
-	_chair.add_child((load("res://game/props/generated/office_chair.tscn") as PackedScene).instantiate())
-	for body: Node in _chair.find_children("*", "CollisionObject3D", true, false):
+	var chair := pivot(Vector3(0.45, GROUND + 0.02, -1.45))
+	chair.rotation.y = PI + 0.5
+	chair.add_child((load("res://game/props/generated/office_chair.tscn") as PackedScene).instantiate())
+	for body: Node in chair.find_children("*", "CollisionObject3D", true, false):
 		(body as CollisionObject3D).collision_layer = 0
-	for seat: Node in _chair.find_children("*", "Seat", true, false):
+	for seat: Node in chair.find_children("*", "Seat", true, false):
 		seat.queue_free()
-	Blocks.light_from_probes(_chair)
+	Blocks.light_from_probes(chair)
 	var desk := GROUND + 0.02 + _desk_height
 	_model("desk_lamp_arm_01", Vector3(1.12, desk + 0.09, -0.92), 200.0)
 	_model("office_notepads", Vector3(-0.02, desk, -0.74), 180.0)
@@ -65,14 +63,14 @@ func _scene() -> void:
 	for i: int in 30:
 		words("x" if i < 29 else "o", 0.045, Vector3(1.86 + (i % 6) * 0.056, 2.1 - (i / 6) * 0.066, back + 0.032), Color("8a2a22") if i < 29 else Color("202020"), "hand")
 	cylinder(0.13, 0.32, Vector3(-0.75, GROUND + 0.18, -1.35), "metal_dark")
-	# A hat and an umbrella on the hooks, for the way home.
+	# A hat and an umbrella on the hooks.
 	box(Vector3(0.44, 0.07, 0.025), Vector3(-2.1, 2.2, back + 0.03), "wood")
 	for side: float in [-0.12, 0.12]:
 		cylinder(0.01, 0.07, Vector3(-2.1 + side, 2.2, back + 0.07), "museum_brass").rotation.x = PI / 2.0
 	lathe([Vector2(0.15, 0), Vector2(0.155, 0.008), Vector2(0.09, 0.014), Vector2(0.088, 0.09), Vector2(0.07, 0.115), Vector2(0, 0.105)], Vector3(-2.22, 2.16, back + 0.06), "#3c362c r1").rotation.x = 1.25
 	tube([Vector3(-1.98, 2.17, back + 0.09), Vector3(-1.98, 2.24, back + 0.09), Vector3(-1.95, 2.26, back + 0.09), Vector3(-1.92, 2.24, back + 0.09), Vector3(-1.92, 1.42, back + 0.09)], 0.01, "wood")
 	lathe([Vector2(0.006, 0), Vector2(0.02, 0.1), Vector2(0.034, 0.5), Vector2(0.012, 0.62)], Vector3(-1.92, 1.42, back + 0.09), "#1c2430 r0.9")
-	# A print of somewhere older.
+	# A print of the Hudson.
 	box(Vector3(0.62, 0.36, 0.02), Vector3(0.3, 2.0, back + 0.025), "museum_walnut")
 	var print_paint := StandardMaterial3D.new()
 	print_paint.albedo_texture = load(FOLDER + "hudson.jpg")
@@ -99,20 +97,11 @@ const _desk_height := 0.79
 
 
 func _live(_delta: float) -> void:
-	var wobble := 1.0
-	var beat := fmod(time, 11.0)
-	if beat < 0.5 and hour == 0:
-		wobble = 0.45 if int(beat * 24.0) % 3 == 0 else 1.0
-	_tube.emission_energy_multiplier = 3.0 * wobble if hour == 0 else 0.0
-	lamps[0].light_energy = _strengths[0] * float(hours[hour][3]) * wobble
+	_tube.emission_energy_multiplier = 3.0 if hour == 0 else 0.0
 	if _ringing < 0.0:
 		return
 	var gone := time - _ringing
 	_phone.position.x = 0.82 + (sin(time * 90.0) * 0.0015 if fmod(gone, 3.0) < 1.6 and gone < 7.6 else 0.0)
-	if gone > 7.6 and not _turned:
-		# Nobody answers, so nobody turned the chair.
-		_turned = true
-		create_tween().set_trans(Tween.TRANS_SINE).tween_property(_chair, "rotation:y", _chair.rotation.y + (1.1 if _chair.rotation.y < 4.0 else -1.1), 2.4)
 	if gone > 11.0:
 		_ringing = -1.0
 
@@ -121,7 +110,6 @@ func _act() -> void:
 	if _ringing >= 0.0:
 		return
 	_ringing = time
-	_turned = false
 	sound("museum_phone", Vector3(0.82, 1.1, -0.6), -2.0)
 
 

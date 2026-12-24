@@ -144,7 +144,7 @@ func take(line: int) -> void:
 	_show()
 
 
-## Puts the caller through. An empty key is the one with the worn label.
+## Puts the caller through.
 func connect_to(key: String) -> void:
 	sound("office80_line_key", FACE, -8.0, 0.95)
 	_typed = ""
@@ -177,7 +177,7 @@ func _heard(id: String) -> void:
 	sound(id, Vector3(-0.2, 0.2, 0.05), -12.0)
 
 
-## Every light comes on, and every telephone is answered at once.
+## The last caller wants everybody, so every light comes on.
 func _finish() -> void:
 	_finishing = true
 	Facts.put("office80.board_done", true, ["office80"])
@@ -186,7 +186,7 @@ func _finish() -> void:
 	var steps: Array = []
 	for i: int in 12:
 		steps += [_light.bind("to:" + String(data().keys[i]), true), _heard.bind("office80_connect"), 0.16]
-	steps += [_heard.bind("office80_phone_ring"), 2.4, _heard.bind("office80_someone"), 6.0]
+	steps += [_heard.bind("office80_phone_ring"), 4.0]
 	for i: int in 12:
 		steps += [_light.bind("to:" + String(data().keys[i]), false), 0.05]
 	_cue.add(steps + [1.0, _start, _show])
@@ -223,8 +223,6 @@ func _on_pressed(event: InputEvent) -> void:
 	if _typed.length() == 3:
 		if _typed in data().keys:
 			connect_to(_typed)
-		elif _typed == "226":
-			connect_to("")
 		else:
 			_typed = ""
 			_heard("office80_reorder")
@@ -248,7 +246,7 @@ func _light(id: String, on: bool) -> void:
 
 func _show() -> void:
 	if _finishing:
-		_screen.text = "ALL PRESENT"
+		_screen.text = "ALL LINES"
 	elif not _station.in_use():
 		_screen.text = "NIGHT SERVICE\nBEST  %02d" % int(Facts.value("office80.board_best", 0))
 	elif not _typed.is_empty():
@@ -263,9 +261,7 @@ func _print() -> void:
 	var keys: Array = []
 	for i: int in 12:
 		var at := _key_at(i)
-		var name_on_key := String(data().keys[i])
-		if not name_on_key.is_empty():
-			keys.append([name_on_key, 0.0125, at.x, at.y - 0.0025])
+		keys.append([String(data().keys[i]), 0.0125, at.x, at.y - 0.0025])
 	for i: int in LINES:
 		keys.append([str(i + 1), 0.0085, _line_at(i).x - 0.0135, _line_at(i).y + 0.0065])
 	Office80Print.add(_buttons, Vector3(0, 0, 0.0104), keys, "#2a2522 r0.8", "bold", 5.0)

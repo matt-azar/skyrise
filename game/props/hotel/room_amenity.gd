@@ -39,7 +39,7 @@ func _on_used(player: Player) -> void:
 		Hands.of(player).discard()
 		sound("click", Vector3.ZERO, -18.0, 0.7)
 	else:
-		Captions.say(self, "You left it somewhere else.")
+		Captions.say(self, "You need to be holding it to put it back.")
 	_show()
 
 
@@ -114,17 +114,16 @@ func _make() -> Held:
 static func _use(held: Held, player: Player) -> void:
 	match String(held.id):
 		"hotel_soap":
-			Captions.say(player, "Violets, and something like rain.")
+			Captions.say(player, "It smells of violets.")
 		"hotel_towel":
-			Captions.say(player, "Thick, dry and still warm.")
+			Sounds.play(player, "hotel_sheets", Vector3(0, 1.2, -0.3), -18.0, 1.4)
 		"hotel_robe":
-			Captions.say(player, "One pocket holds a coat check stub. The number has worn off.")
+			Captions.say(player, "There is a blank coat check stub in one pocket.")
 		"hotel_slippers":
-			Captions.say(player, "Your size. They are always your size.")
+			Captions.say(player, "They are a size ten.")
 		"hotel_glass":
 			if float(held.data.get("water", 0.0)) > 0.0:
 				held.data["water"] = 0.0
 				Sounds.play(player, "slurp", Vector3(0, 1.5, 0), -12.0, 0.9)
-				Captions.say(player, "Cold and clear.")
 			else:
-				Captions.say(player, "It is empty. A tap would fill it.")
+				Captions.say(player, "The glass is empty. Fill it at a tap.")

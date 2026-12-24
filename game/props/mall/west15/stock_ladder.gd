@@ -1,8 +1,8 @@
 extends Prop
 ## The stockroom's rolling ladder, and what is kept on the top shelf.
 ##
-## Now and then one shoe drops on the floor above. Only one. The other is up
-## here in a box, still warm. Once it has been set down, the pair is complete.
+## One box holds a single shoe. Once it has been set down, the other one drops
+## on the floor above, and the second shoe on the shop's sign lights up.
 
 const Stock := preload("res://game/props/mall/west15/stock.gd")
 const HEIGHT := 2.3
@@ -11,7 +11,7 @@ const REACH := 1.95
 const BOX_AT := Vector3(1.35, 2.46, -0.35)
 ## Along the top shelf: where, and what the label says.
 const LABELS: Array[Array] = [
-	[-1.8, "Boots, left. Boots, right. Boots, undecided."], [-1.0, "Size 4 to 4. All of them."], [-0.2, "Samples. Do not walk far."], [0.6, "Returned: too quiet."],
+	[-1.8, "Boots, sizes 8 to 11."], [-1.0, "Pumps, size 4."], [-0.2, "Window samples. Not for sale."], [0.6, "Returns. Check the soles."],
 ]
 
 var place := -1.4
@@ -25,9 +25,7 @@ var _wanted := 0.0
 var _lid: Node3D
 var _box: Node3D
 var _shoe: MeshInstance3D
-var _warmth: OmniLight3D
 var _held: Held
-var _next_drop := 45.0
 var _clunk := 0.0
 
 
@@ -81,9 +79,8 @@ func _make_box() -> void:
 		box(Vector3(0.006, 0.12, 0.208), Vector3(side * 0.167, 0.06, 0), card, _box)
 	_lid = pivot(Vector3(0, 0.12, 0), _box)
 	rounded(Vector3(0.352, 0.032, 0.232), 0.004, Vector3(0, -0.006, 0), "#e2bda4 r0.8", _lid)
-	words("9 1/2 D  ·  OTHER", 0.028, Vector3(0, 0.055, 0.112), Color("f4ead8"), "typed", _box)
+	words("9 1/2 D  ·  LOAFER", 0.028, Vector3(0, 0.055, 0.112), Color("f4ead8"), "typed", _box)
 	_shoe = Stock.model("shoe_loafer_brown", _box, Vector3(0, 0.012, 0), 82.0)
-	_warmth = lamp(BOX_AT + Vector3(0, 0.22, 0.05), Color("ff9a50"), 0.0, 1.1)
 
 
 func _physics_process(delta: float) -> void:
@@ -102,35 +99,26 @@ func _physics_process(delta: float) -> void:
 	_ladder.position.x = place
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player == null:
 		return
-	var here := player.global_position.distance_to(global_position) < 13.0 and absf(player.global_position.y - global_position.y) < 1.5
-	if here and opened and not taken:
-		_warmth.light_energy = 0.28 + 0.1 * sin(Time.get_ticks_msec() * 0.0011)
 	if _held != null and not is_instance_valid(_held):
-		_held = null # Thrown away, which is one way to deal with it.
+		_held = null # Thrown away, so it is back in its box.
 		taken = false
 		_show()
 	if _held != null and _held.get_parent() is Hands.Dropped:
 		_held = null
 		_complete(player)
-	if not here or paired or taken:
-		return
-	_next_drop -= delta
-	if _next_drop <= 0.0:
-		_next_drop = randf_range(100.0, 190.0)
-		Sounds.play(player, "mall_w15_drop", Vector3(1.2, 4.0, -1.0), 1.0, randf_range(0.97, 1.03))
 
 
-## It has been put down. So the other one can be.
+## The shoe has been put down.
 func _complete(player: Player) -> void:
 	paired = true
 	await get_tree().create_timer(2.6, false).timeout
 	if not is_inside_tree():
 		return
-	Sounds.play(player, "mall_w15_drop", Vector3(1.4, 4.0, -1.0), 3.0, 0.94)
+	Sounds.play(player, "mall_w15_drop", Vector3(1.4, 4.0, -1.0), -8.0, 0.94)
 	Facts.put("mall_w15.paired")
 	await get_tree().create_timer(1.2, false).timeout
 	if is_inside_tree():
@@ -153,35 +141,32 @@ func _pressed(event: InputEvent) -> void:
 	elif not opened:
 		opened = true
 		sound("mall_w15_box", BOX_AT, -8.0, 0.85)
-		Captions.say(self, "The box is warm. One shoe." if Facts.has("mall_w15.other_foot") else "The box is warm. Inside is one shoe, just taken off.")
+		Captions.say(self, "There is only one shoe in the box.")
 		_show(false)
 	elif not taken:
 		taken = true
 		var player := _station.player
 		_station.leave()
-		_held = _warm_shoe()
+		_held = _single_shoe()
 		Hands.of(player).take(_held)
 		_show()
 	else:
-		Captions.say(self, "An empty box. It has gone cold.")
+		Captions.say(self, "The box is empty.")
 
 
-func _warm_shoe() -> Held:
-	var held := Held.new(&"mall_warm_shoe", "Warm shoe", Vector3(0.1, 0.09, 0.28))
+func _single_shoe() -> Held:
+	var held := Held.new(&"mall_warm_shoe", "Single shoe", Vector3(0.1, 0.09, 0.28))
 	Stock.model("shoe_loafer_brown", held)
-	held.verb = "Listen"
+	held.verb = "Look at it"
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.35, 2.3, 0)), Vector3(0.18, -0.24, -0.45))
 	held.on_use = func(by: Player) -> void:
-		Captions.say(by, "Footsteps, upstairs. They stop when you do. It seems to be waiting to be set down.")
-		Sounds.play(by, "mall_w15_step_stairs_0", Vector3(0, 1.6, 0), -14.0, 0.8)
+		Captions.say(by, "It is a brown loafer for the left foot. You can set it down.")
 	return held
 
 
 func _show(at_once := true) -> void:
 	_ladder.position.x = place
 	_shoe.visible = not taken
-	if not opened or taken:
-		_warmth.light_energy = 0.0
 	var lid := Transform3D(Basis(Vector3.RIGHT, 1.35), Vector3(0, 0.05, 0.135)) if opened else Transform3D(Basis.IDENTITY, Vector3(0, 0.12, 0))
 	if at_once:
 		_lid.transform = lid

@@ -1,6 +1,5 @@
 extends Prop
-## The splicing bench: two floors' trims go in, one reel comes out. It plays as if
-## one were next door to the other.
+## The splicing bench: two floors' trims go in, one reel comes out.
 
 const BLOCK := Vector3(-0.34, 0.83, 0.08)
 
@@ -57,7 +56,7 @@ func _on_key(event: InputEvent) -> void:
 		_tell()
 	elif event.is_action_pressed(&"fire") and not event.is_echo() and _station.is_held():
 		if left == right:
-			_station.say_hint("Both ends are the same floor. It would only go around.")
+			_station.say_hint("Both ends are the same floor. Choose two different ones.")
 		else:
 			splice(_station.player)
 
@@ -76,7 +75,7 @@ func splice(player: Player) -> void:
 		return
 	_station.leave()
 	Hands.of(player).take(SecurityTapes.held(self, "splice:%s+%s" % [_floors[left].id, _floors[right].id]))
-	Captions.say(self, "You can't see the join. A playback desk will show you what it did.")
+	Captions.say(self, "The two tapes are joined. You can watch them at a playback desk.")
 
 
 func capture() -> Dictionary:

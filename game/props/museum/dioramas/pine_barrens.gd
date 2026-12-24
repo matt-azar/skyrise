@@ -1,5 +1,5 @@
 extends MuseumDiorama
-## The Pine Barrens at night. With the lamp off, something is looking back.
+## The Pine Barrens at night. With the lamp off, animals' eyes shine.
 
 const PAIRS := 7
 
@@ -71,7 +71,7 @@ func _live(_delta: float) -> void:
 
 func _act() -> void:
 	sound("museum_twig", Vector3(0, 0.8, -0.3), -2.0)
-	# Every eye shuts. Then they are nearer.
+	# The animals shut their eyes for a moment.
 	for i: int in PAIRS:
 		_open[i] = false
 		_until[i] = time + 1.6 + i * 0.35

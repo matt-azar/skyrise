@@ -77,7 +77,7 @@ func _cast(player: Player) -> void:
 	if counting:
 		return
 	if ayes >= 0:
-		Captions.say(self, "That one is settled. Turn up the next motion.", 3.0)
+		Captions.say(self, "This motion has been voted on. Turn up the next one.", 3.0)
 		return
 	var hands := Hands.of(player)
 	if hands.item == null or not String(hands.item.id).begins_with("rome_pebble"):

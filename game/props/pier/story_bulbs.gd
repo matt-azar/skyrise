@@ -82,7 +82,7 @@ func _give(player: Player, kind: int) -> void:
 		for i: int in 5:
 			tween.tween_property(held, "rotation:z", 0.3 + 0.25 * (1 - i % 2 * 2) * (1.0 - i / 5.0), 0.06)
 		Sounds.play(held, "pier_story_shake", Vector3.ZERO, -18.0, 1.8 if kind == DEAD else 1.0)
-		Captions.say(by, "It rattles." if kind == DEAD else "Not a sound.")
+		Captions.say(by, "It rattles." if kind == DEAD else "It does not rattle.")
 	Hands.of(player).take(held)
 
 
@@ -96,7 +96,7 @@ func _use(player: Player, i: int) -> void:
 		return
 	var held := Hands.carried(self)
 	if held == null or held.id != &"pier_bulb":
-		Captions.say(self, "An empty socket. There is a crate of bulbs on the bench.")
+		Captions.say(self, "The socket is empty. There is a crate of bulbs on the bench.")
 		return
 	sockets[i] = int(held.data["kind"])
 	Hands.of(player).discard()
@@ -104,4 +104,4 @@ func _use(player: Player, i: int) -> void:
 	_show()
 	if i != TESTER and lit() == TESTER:
 		fact("pier_bulbs")
-		Captions.say(self, "All five. Give it a week.")
+		Captions.say(self, "All five bulbs are lit.")

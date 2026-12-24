@@ -9,6 +9,7 @@ const HIDDEN := 9 # The render layer only the tape's camera sees.
 const EVERY := 0.12
 
 ## Where the picture on the unlabeled tape is taken from, and what it looks at.
+## It shows the store as it is now, with a chair that isn't there.
 @export var lens := Vector3.ZERO
 @export var aim := Vector3.ZERO
 ## Where the chair on it stands.
@@ -17,7 +18,6 @@ const EVERY := 0.12
 var trailer: Trailer
 ## The tape inside: {"tape": id, "at": seconds}, or empty.
 var loaded: Dictionary = {}
-var chair_is_here := false
 
 var _viewport: SubViewport
 var _station: PropStation
@@ -31,8 +31,6 @@ var _light: MeshInstance3D
 var _camera: Camera3D
 var _picture: SubViewport
 var _chair: Node3D
-var _seat: Seat
-var _watched := 0.0
 var _said := false
 var _next := 0.0
 
@@ -75,14 +73,12 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return {"chair": chair_is_here, "tape": loaded.get("tape", ""), "at": trailer.at}
+	return {"tape": loaded.get("tape", ""), "at": trailer.at}
 
 
 func restore(state: Variant) -> void:
 	if not state is Dictionary:
 		return
-	if bool(state.get("chair", false)):
-		_leave_chair()
 	if not String(state.get("tape", "")).is_empty():
 		_load({"tape": String(state.tape), "at": float(state.at)})
 
@@ -100,10 +96,10 @@ func _use_slot(player: Player) -> void:
 		if not loaded.is_empty() and trailer.mode == Trailer.Mode.PAUSED:
 			_set_mode(Trailer.Mode.LIVE if loaded.tape == "tuesday" else Trailer.Mode.PLAYING)
 			if trailer.at >= trailer.length:
-				Captions.say(self, "Whoever had it last did not rewind.")
+				Captions.say(self, "This tape has not been rewound.")
 	else:
 		sound("click", SLOT, -8.0)
-		Captions.say(self, "It wants a tape. There are a few around.")
+		Captions.say(self, "It needs a tape.")
 
 
 func _load(state: Dictionary) -> void:
@@ -111,7 +107,6 @@ func _load(state: Dictionary) -> void:
 	var about := Tapes.tape(state.tape)
 	trailer.load_tape(about, state.at)
 	_said = false
-	_watched = 0.0
 	_tape.show()
 	_light.show()
 	if not String(about.music).is_empty():
@@ -133,9 +128,7 @@ func _eject(player: Player) -> void:
 	_refresh()
 	if id == "tuesday":
 		_picture.render_target_update_mode = SubViewport.UPDATE_DISABLED
-		if _watched > 6.0:
-			_leave_chair()
-		elif _chair != null and not chair_is_here:
+		if _chair != null:
 			_chair.hide()
 	Hands.of(player).take(Tapes.hold(id, stopped))
 
@@ -199,7 +192,6 @@ func _process(delta: float) -> void:
 	_glow.light_energy = 0.42 + 0.1 * sin(trailer.at * 2.1) + (0.1 * randf() if busy else 0.0)
 	if trailer.mode == Trailer.Mode.LIVE:
 		_picture.render_target_update_mode = SubViewport.UPDATE_ONCE
-		_watched += EVERY
 	elif trailer.mode == Trailer.Mode.PLAYING:
 		if not _said and trailer.at > 8.0 and trailer.at < 10.0 and not Tapes.tape(loaded.tape).has("film"):
 			_said = true
@@ -239,22 +231,6 @@ func _make_chair() -> void:
 			[Vector3(0.025, 0.92, 0.025), Vector3(0.22, 0.45, -0.05), "#5a564e r0.4 m0.5", Basis(Vector3.RIGHT, -0.32)],
 			[Vector3(0.025, 0.56, 0.025), Vector3(-0.2, 0.23, 0.0), "#5a564e r0.4 m0.5", Basis(Vector3.RIGHT, 0.5)],
 			[Vector3(0.025, 0.56, 0.025), Vector3(0.2, 0.23, 0.0), "#5a564e r0.4 m0.5", Basis(Vector3.RIGHT, 0.5)]], _chair)
-	if not chair_is_here:
-		for node: Node in _chair.get_children():
-			(node as VisualInstance3D).layers = 1 << (HIDDEN - 1)
-	_chair.hide()
-
-
-## It was only on the tape. Now it is only in the store.
-func _leave_chair() -> void:
-	chair_is_here = true
-	_make_chair()
 	for node: Node in _chair.get_children():
-		if node is VisualInstance3D:
-			(node as VisualInstance3D).layers = 1
-	_chair.show()
-	if _seat == null:
-		_seat = Seat.new()
-		_seat.size = Vector3(0.5, 0.9, 0.5)
-		_seat.position = Vector3(0, 0.47, 0)
-		_chair.add_child(_seat)
+		(node as VisualInstance3D).layers = 1 << (HIDDEN - 1)
+	_chair.hide()

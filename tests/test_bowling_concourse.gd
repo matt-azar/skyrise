@@ -148,7 +148,6 @@ func test_bowling_concourse_switches_reach_their_groups() -> void:
 	lane.queue_free()
 	panel.call(&"_announce", 0)
 	await wait_until(func() -> bool: return Captions.showing(panel) == Voice.text_of("bowling/time_up"), 5.0, "the announcement")
-	await wait_until(func() -> bool: return panel.get(&"_sayings")[0] == "take_time", 8.0, "the kinder announcement")
 
 
 func test_bowling_concourse_scale_and_popcorn() -> void:
@@ -224,7 +223,7 @@ func test_bowling_concourse_clock_and_tools() -> void:
 	equal(clock.get(&"punches")[0], 1, "punches on Walt's card")
 	await press(&"leave")
 	clock.call(&"restore", JSON.parse_string(JSON.stringify(clock.call(&"capture"))))
-	equal(clock.get(&"punches")[3], 1, "punches on the blank card after a while")
+	equal(clock.get(&"punches")[0], 1, "punches on Walt's card after coming back")
 	clock.queue_free()
 	var board := await _place("tool_board", 0.9)
 	board.position.y += 1.0
@@ -234,7 +233,7 @@ func test_bowling_concourse_clock_and_tools() -> void:
 	equal(_held(), null, "in hand after hanging it up")
 	var wrench := await _place("wrench")
 	_find(wrench, "Pick up").use(game.player)
-	_find(board, "7/16").use(game.player)
+	_find(board, "Hang up the 7/16 wrench").use(game.player)
 	check(_held() == null and (board.get(&"_hung")["wrench_7_16"] as Node3D).visible, "the wrench did not go back")
 
 

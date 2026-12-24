@@ -64,8 +64,6 @@ func _take(player: Player) -> void:
 		umbrella.pose = up if open.visible else shut
 		umbrella.transform = umbrella.pose
 		Sounds.play(by.camera, "radio_umbrella", Vector3(0, 0, -0.4), -10.0)
-		if open.visible:
-			Captions.say(self, "It is raining a little, under here.")
 		Hands.of(by).describe()
 	Hands.of(player).take(umbrella)
 

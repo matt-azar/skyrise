@@ -76,13 +76,13 @@ func _on_pumped(_player: Player) -> void:
 	tween.tween_property(_arm, "rotation:x", 0.35, 0.3).set_trans(Tween.TRANS_SINE)
 	tween.tween_property(_arm, "rotation:x", 0.0, 0.5).set_trans(Tween.TRANS_SINE)
 	if heat >= 1.0:
-		Captions.say(self, "White hot.")
+		Captions.say(self, "The bar is white hot.")
 
 
 func _on_bar(_player: Player) -> void:
 	if not _on_anvil:
 		if _bright < 0.3:
-			Captions.say(self, "Not hot enough to work. Pump the bellows.")
+			Captions.say(self, "The bar is not hot enough to work. Pump the bellows.")
 			return
 	_on_anvil = not _on_anvil
 	_blows = 0
@@ -101,7 +101,7 @@ func _on_struck(_player: Player) -> void:
 	if not _on_anvil:
 		return
 	if _bright < 0.15:
-		Captions.say(self, "Gone cold. Put it back in the fire.")
+		Captions.say(self, "The bar is too cold. Put it back in the fire.")
 		return
 	_sparks.restart()
 	_sparks.emitting = true
@@ -109,5 +109,4 @@ func _on_struck(_player: Player) -> void:
 	_blows += 1
 	if _blows == 5:
 		fact("plant_forged")
-		Captions.say(self, "It bends the way you want. The hall rings a sixth time after you stop.", 4.0)
-		get_tree().create_timer(1.4, false).timeout.connect(func() -> void: sound("plant_clang", Vector3(0, 2, -20), -16.0, 0.7))
+		Captions.say(self, "The bar is bent into a hook.")

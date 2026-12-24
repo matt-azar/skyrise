@@ -9,7 +9,7 @@ const PATCH := Vector2(0.27, 0.19)
 const TABLE := 0.6 # The top of the trestle that the sail lies on.
 const LAP := Vector3(-0.3, TABLE + 0.007, 0.5)
 const HINT := "[Space]  Hold to push the needle, let go to draw the thread      [Esc]  Put it down"
-const SAID: Array[String] = ["That will hold in a gale. It will not hold in his.", "Another. The sail is more patch than sail, and better for it.", "Flat, even and tight. Bildad would save the thread ends."]
+const SAID: Array[String] = ["The patch is sewn on.", "Another patch is done.", "The seam is flat and even."]
 
 var stitches := 0
 var patches := 0

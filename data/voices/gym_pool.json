@@ -1,11 +1,11 @@
 {
   "lines": {
     "marks": { "voice": "am_michael", "effect": "speaker", "speed": 0.88, "text": "Swimmers, take your marks." },
-    "megaphone_1": { "voice": "af_bella", "effect": "speaker", "text": "No running, please. Yes, you." },
-    "megaphone_2": { "voice": "af_bella", "effect": "speaker", "text": "Shallow end is shallow. We put up a sign." },
-    "megaphone_3": { "voice": "af_bella", "effect": "speaker", "text": "Whoever owns the duck, it is asking for you." },
-    "megaphone_4": { "voice": "af_bella", "effect": "speaker", "text": "Closing in ten minutes. Everybody out. Take your time." },
-    "megaphone_5": { "voice": "af_bella", "effect": "speaker", "speed": 0.95, "text": "Lane two, that is plenty. You can finish it tomorrow." },
-    "megaphone_6": { "voice": "af_bella", "effect": "speaker", "speed": 0.92, "text": "Lane two? Oh. Good night, then." }
+    "megaphone_1": { "voice": "af_bella", "effect": "speaker", "text": "No running on the deck, please." },
+    "megaphone_2": { "voice": "af_bella", "effect": "speaker", "text": "The shallow end is four feet deep. No diving there, please." },
+    "megaphone_3": { "voice": "af_bella", "effect": "speaker", "text": "Would the owner of the rubber duck please collect it." },
+    "megaphone_4": { "voice": "af_bella", "effect": "speaker", "text": "The pool closes in ten minutes." },
+    "megaphone_5": { "voice": "af_bella", "effect": "speaker", "speed": 0.95, "text": "Please keep to the right of your lane." },
+    "megaphone_6": { "voice": "af_bella", "effect": "speaker", "speed": 0.92, "text": "Lane two is for long distance swimmers." }
   }
 }

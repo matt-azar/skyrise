@@ -28,12 +28,12 @@ const SIGNALS: Array[Dictionary] = [
 	{"id": "rain", "bearing": 262, "hertz": 3300, "rough": 1.0, "is": "Rain on the harbor", "not": ["A faucet", "Applause"]},
 	{"id": "dolphins", "bearing": 104, "hertz": 11000, "rough": 0.7, "is": "Dolphins", "not": ["A squeaky hinge", "Birds"]},
 	{"id": "ice", "bearing": 12, "hertz": 900, "rough": 0.5, "is": "River ice", "not": ["Laser", "Train tracks"]},
-	{"id": "lift", "bearing": 291, "hertz": 170, "rough": 0.4, "is": "Our own elevator", "not": ["A submarine", "The ferry again"]},
+	{"id": "lift", "bearing": 291, "hertz": 170, "rough": 0.4, "is": "Our own elevator", "not": ["A submarine", "The ferry"]},
 	{"id": "piano", "bearing": 327, "hertz": 280, "rough": 0.2, "is": "A piano", "not": ["Church bells", "A music box"]},
-	{"id": "counting", "bearing": 61, "hertz": 620, "rough": 0.6, "is": "Somebody counting", "not": ["Seals", "A radio"]},
-	{"id": "heart", "bearing": -1, "hertz": 36, "rough": 0.1, "is": "Under us", "not": ["Under us", "Under us"]},
+	{"id": "counting", "bearing": 61, "hertz": 620, "rough": 0.6, "is": "A radio", "not": ["Seals", "A pump"]},
+	{"id": "heart", "bearing": -1, "hertz": 36, "rough": 0.1, "is": "The pumps", "not": ["A whale", "The subway"]},
 ]
-const HEART := 9
+const HEART := 9 # The pumps, heard on every bearing.
 
 ## Radians, clockwise from north.
 var bearing := deg_to_rad(235.0)
@@ -42,7 +42,6 @@ var tuned := 0.42
 var volume := 0.7
 var phones_on := false
 var logged: Dictionary = {}
-var beats := 18
 
 var _station: PropStation
 var _book: PropStation
@@ -260,9 +259,6 @@ func _build_book() -> void:
 	_book.add_child(_book.view)
 	_book.view.transform = Transform3D(Basis(Vector3.UP, -0.12) * Basis(Vector3.RIGHT, -PI / 2.0 + 0.12), Vector3(0, 0.27, 0.03))
 	_book.field_of_view = 60.0
-	_book.began.connect(func() -> void:
-		beats += 1 # Whoever keeps count has been back.
-		_write_page())
 	_write_page()
 
 
@@ -286,7 +282,7 @@ func _write_page() -> void:
 	paper.size = _page.size
 	_page.add_child(paper)
 	_ink(paper, "Listening Log", "serif_bold", 44, Color("33424a"), Vector2(60, 26))
-	_ink(paper, "Say what you hear, not what you think it is.", "serif", 25, Color("66706c"), Vector2(400, 42))
+	_ink(paper, "Write down the bearing, the band and the sound.", "serif", 25, Color("66706c"), Vector2(400, 42))
 	for i: int in 4:
 		_ink(paper, ["No.", "Bearing", "Hertz", "What it was"][i], "sign", 24, Color("7a3226"), Vector2([60, 140, 300, 440][i], 100))
 	for i: int in 11:
@@ -299,15 +295,8 @@ func _write_page() -> void:
 	for i: int in SIGNALS.size():
 		var y := 143.0 + i * 53.0
 		_ink(paper, str(i + 1), "typed", 28, Color("4a4a44"), Vector2(66, y + 6))
-		if i == HEART: # Not our writing.
-			var other := Color("5c2a1c")
-			_ink(paper, "below", "script", 34, other, Vector2(140, y + 4))
-			_ink(paper, "36", "script", 34, other, Vector2(306, y + 4))
-			_ink(paper, "It has been %d years. It is slower now." % (beats + 43), "script", 34, other, Vector2(440, y + 4))
-			if logged.has(str(i)):
-				_ink(paper, "I hear it too", "hand", 38, blue, Vector2(820, y - 2))
-		elif logged.has(str(i)):
-			_ink(paper, "%d°" % int(SIGNALS[i].bearing), "hand", 46, blue, Vector2(150, y - 5))
+		if logged.has(str(i)):
+			_ink(paper, "all" if i == HEART else "%d°" % int(SIGNALS[i].bearing), "hand", 46, blue, Vector2(150, y - 5))
 			_ink(paper, str(SIGNALS[i].hertz), "hand", 46, blue, Vector2(306, y - 5))
 			_ink(paper, String(SIGNALS[i]["is"]), "hand", 46, blue, Vector2(446, y - 5))
 			_ink(paper, "ok", "hand", 40, blue, Vector2(915, y - 2))
@@ -326,18 +315,16 @@ func _ink(on: Control, text: String, font: String, points: int, tint: Color, at:
 func _ask() -> void:
 	var id := clearest()
 	if strength(id) < CLEAR:
-		Captions.say(self, "Too faint to say.", 2.5)
+		Captions.say(self, "The sound is too faint.", 2.5)
 		return
 	if logged.has(str(id)):
-		Captions.say(self, "Already in the log.", 2.5)
+		Captions.say(self, "That sound is already in the log.", 2.5)
 		return
 	_asking = id
 	var answers: Array[String] = [SIGNALS[id]["is"]]
 	answers.append_array(SIGNALS[id]["not"])
 	_right_answer = id % 3
 	answers.erase(SIGNALS[id]["is"])
-	if id == HEART:
-		answers = ["A pump", "A whale"]
 	answers.insert(_right_answer, SIGNALS[id]["is"])
 	Captions.offer(self, answers)
 
@@ -351,7 +338,7 @@ func _answer(choice: int) -> void:
 		return
 	logged[str(id)] = true
 	sound("page", Vector3(0.6, 0.85, 0.24), -10.0, 1.3)
-	Captions.say(self, "%s. You write it in the log." % SIGNALS[id]["is"] if id != HEART else "Somebody already wrote it in the log.", 3.5)
+	Captions.say(self, "%s. You write it in the log." % SIGNALS[id]["is"], 3.5)
 	_write_page()
 	fact("listened_" + String(SIGNALS[id].id))
 	if logged.size() == SIGNALS.size():
@@ -516,7 +503,7 @@ func _add_row() -> void:
 
 
 func capture() -> Variant:
-	return {"logged": logged.keys(), "bearing": bearing, "band": tuned, "volume": volume, "beats": beats}
+	return {"logged": logged.keys(), "bearing": bearing, "band": tuned, "volume": volume}
 
 
 func restore(state: Variant) -> void:
@@ -527,6 +514,5 @@ func restore(state: Variant) -> void:
 	bearing = float(saved.get("bearing", bearing))
 	tuned = float(saved.get("band", tuned))
 	volume = float(saved.get("volume", volume))
-	beats = int(saved.get("beats", beats))
 	_show_dials()
 	_write_page()

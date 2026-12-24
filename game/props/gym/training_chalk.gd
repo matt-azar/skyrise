@@ -1,5 +1,5 @@
 extends Prop
-## A bowl of chalk. Dry hands forgive a lot, for about a minute.
+## A bowl of chalk. It makes lifting easier for about a minute.
 
 var _puff: CPUParticles3D
 
@@ -50,4 +50,4 @@ func _ready() -> void:
 		GymLift.chalked_until = Time.get_ticks_msec() + int(GymLift.CHALK_SECONDS * 1000)
 		_puff.restart()
 		sound("gym_training_chalk", Vector3(0, 0.95, 0), -6.0)
-		Captions.say(self, "Dry hands. The bar will forgive you for a minute."))
+		Captions.say(self, "Your grip is better for about a minute."))

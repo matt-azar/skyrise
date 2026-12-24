@@ -1,16 +1,16 @@
 {
   "lines": {
-    "step_up": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Step right up. Or step sort of up. Whatever the knees allow." },
-    "winner": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Every player wins a prize. That is what the sign says, and I painted the sign." },
-    "bottles": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Three balls, six bottles. Your grandmother could do it. Mine did, and we are still short a bear." },
-    "balloons": { "voice": "am_puck", "effect": "speaker", "speed": 0.93, "text": "The balloons are fresh this week. It has been a long week." },
-    "ducks": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Shoot a duck, folks. They get back up. I wish I knew how they do it." },
-    "rings": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "The rings do fit the bottles. I have seen it with this very eye." },
-    "bear": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Win the lady a bear. Win the bear a lady. We are not fussy at this hour." },
-    "straight": { "voice": "am_puck", "effect": "speaker", "speed": 0.93, "text": "All the rifles shoot straight. It is the straight that wanders." },
-    "striker": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "High striker, one deck down. It is all in the timing. So is everything." },
-    "supper": { "voice": "am_puck", "effect": "speaker", "speed": 0.9, "text": "This is a recording. I am at supper. Play fair." },
-    "won_bell": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "We have a winner. Somebody tell the winner." },
-    "won_again": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Look at that. A steady hand. You do not see many of those up here." }
+    "step_up": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Step right up, folks, step right up! Everybody plays and nobody pays!" },
+    "winner": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Every player wins a prize! Yes, sir, every single player!" },
+    "bottles": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Three balls, six bottles. Your grandmother could do it! Knock them all off the table and win!" },
+    "balloons": { "voice": "am_puck", "effect": "speaker", "speed": 0.93, "text": "Bust a balloon, win a prize! Five darts, folks, five darts!" },
+    "ducks": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Shoot a duck, folks! Fourteen shots, and ring the bell for five!" },
+    "rings": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Toss a ring, any ring! The gold bottle counts double!" },
+    "bear": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Win a bear for the lady! Win a bear for the gentleman! Win two and start a zoo!" },
+    "straight": { "voice": "am_puck", "effect": "speaker", "speed": 0.93, "text": "Three fine rifles, and every one of them straight as an arrow!" },
+    "striker": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Try the high striker, one deck down! Ring the bell and hear it all over the pier!" },
+    "supper": { "voice": "am_puck", "effect": "speaker", "speed": 0.9, "text": "This is a recording, folks. Leo Pruitt is at supper. Go right ahead and play." },
+    "won_bell": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "We have a winner! Ladies and gentlemen, we have a winner!" },
+    "won_again": { "voice": "am_puck", "effect": "speaker", "speed": 0.95, "text": "Another winner! Look at that arm, folks! Who is next?" }
   }
 }

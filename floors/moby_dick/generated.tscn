@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from adad2a2de4dac33e066d02683aff748c as 53b5597f93b62e608d8e2b5b98fa254f
+; built from 001d36888b2cd20b0fb3b2d450c03054 as 059def7113f33dee60fe10a7fde9fcc6
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_2"]
@@ -11059,7 +11059,7 @@ material = "moby_white_loose"
 trim = "#a8874a r0.35 m0.9"
 title = "transom locker"
 angle = 100.0
-lines = PackedStringArray("Three more rolls of charts: the other oceans. He has been through all of them.", "“… a large wrinkled roll of yellowish sea charts …” The rest of the locker is candle ends.")
+lines = PackedStringArray("Three more rolls of charts, for the other oceans.", "“… a large wrinkled roll of yellowish sea charts …” The rest of the locker holds candle ends.")
 
 [node name="CabinFloorcloth" parent="Props" unique_id=1068068193 instance=ExtResource("ext_80")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 6, 11)
@@ -11093,7 +11093,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.
 prompt = "Take down an old log-book"
 size = Vector3(1.2, 1.2, 0.3)
 at = Vector3(0, 1.25, 0.2)
-lines = PackedStringArray("Ship Constant. “Saw nothing.” Four hundred and eleven times.", "Bark Obadiah. “Tried out. Stowed down. Rain.” Somebody has pressed a flower from no island in particular.", "Ship Amity. “Spoke the Two Sisters. They had seen him. We were glad for them.”", "Ship Patience. The last forty pages are one long drawing of a whale.", "Ship Rosamund. “All hands well.” The ink changes, and the hand. “All hands well.”")
+lines = PackedStringArray("Ship Constant, 1836. “Saw nothing.”", "Bark Obadiah, 1838. “Tried out and stowed down. Rain.” There is a pressed flower between the leaves.", "Ship Amity, 1838. “Spoke the Two Sisters. They had seen the white whale in January.”", "Ship Patience, 1839. The last pages are drawings of whales.", "Ship Rosamund, 1840. “All hands well.”")
 noise = "page"
 
 [node name="CabinBarometer" parent="Props" unique_id=1158856038 instance=ExtResource("ext_56")]
@@ -11110,7 +11110,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.
 size = Vector3(0.97, 0.035, 0.48)
 at = Vector3(0, 0.45, -0.24)
 title = "captain's sea chest"
-lines = PackedStringArray("A good coat, a child\'s sock, and a lock of hair in a paper. Best shut it.", "Under the coat is a small whale carved from bone. It has been painted white, and then scraped.")
+lines = PackedStringArray("A good coat, a child\'s sock, and a lock of hair in a paper.", "Under the coat is a small whale carved from bone. There is white paint left in the cuts.")
 
 [node name="CabinBucket" parent="Props" unique_id=1263401667 instance=ExtResource("ext_66")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.9, 6, 8.4)
@@ -11135,15 +11135,15 @@ width = 0.95
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.35, 6, 5.52)
 top = 0.92
 swings = true
-settling = "The pillow is hot, as though a baked brick had been on it."
-dreams = PackedStringArray("You dream of a line across the sea. Everyone on it is waiting for you.", "You dream your leg is somewhere else, and doing well.", "“Stern all! Oh Moby Dick, I clutch thy heart at last!” It is your voice, but he is using it.")
+settling = "“… the pillow a sort of frightful hot, as though a baked brick had been on it”"
+dreams = PackedStringArray("You dream of a chart of the Pacific, with a line ruled along the equator.", "You dream that you are walking on a beach at Nantucket.", "“Stern all! Oh Moby Dick, I clutch thy heart at last!”")
 
 [node name="CabinWashstand" parent="Props" unique_id=274898898 instance=ExtResource("ext_121")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.95, 6, 7.96)
 prompt = "Look at the washstand"
 size = Vector3(0.6, 0.9, 0.4)
 at = Vector3(0, 1.15, 0.2)
-lines = PackedStringArray("The razor case is empty. The razors went into a harpoon.", "The looking-glass is turned to the wall. So was he.")
+lines = PackedStringArray("The razor case is empty.", "The looking-glass is turned to the wall.")
 noise = "moby_cabin_plate"
 
 [node name="CabinStateLamp" parent="Props" unique_id=2024145968 instance=ExtResource("ext_120")]
@@ -11168,7 +11168,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.3
 prompt = "Go through the pockets"
 size = Vector3(1.4, 1, 0.3)
 at = Vector3(0, 1.25, 0.12)
-lines = PackedStringArray("A pipe stem, a length of marline, and sand from somewhere warm.", "Half a biscuit. That will be Mr. Flask\'s.", "A note: “Mr. Stubb, your turn to laugh first.”")
+lines = PackedStringArray("A pipe stem, a length of marline, and some sand.", "Half a biscuit.", "A note: “Mr. Stubb, middle watch.”")
 noise = "moby_cabin_cloth"
 
 [node name="CabinPassageLamp" parent="Props" unique_id=757036627 instance=ExtResource("ext_120")]
@@ -11185,15 +11185,15 @@ width = 0.95
 
 [node name="CabinStarbuckBunk" parent="Props" unique_id=737548180 instance=ExtResource("ext_68")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.88, 6, 1.81)
-settling = "The blanket is squared at the corners. It has been squared twice."
-dreams = PackedStringArray("You dream of a hill, and a window, and somebody small being held up to it.", "You dream you put it back in the rack. You dream it again, to be sure.")
+settling = "The blanket is squared at the corners."
+dreams = PackedStringArray("You dream of a hill at Nantucket, and a boy looking for a sail.", "You dream of putting a musket back in its rack.")
 
 [node name="CabinStarbuckDesk" parent="Props" unique_id=737602795 instance=ExtResource("ext_78")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 6, 3.45)
 prompt = "Look along the books"
 size = Vector3(0.5, 0.25, 0.16)
 at = Vector3(-0.2, 1.05, 0.07)
-lines = PackedStringArray("Navigation, sermons, and a book on keeping bees.", "One is about farming. It has been read more than the others.")
+lines = PackedStringArray("Navigation, sermons, and a book on keeping bees.", "A book on farming, with notes in the margins.")
 noise = "page"
 flame = Vector3(-0.36, 0.912, 0.16)
 
@@ -11213,14 +11213,14 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.
 prompt = "Look at the drawing"
 size = Vector3(0.26, 0.22, 0.06)
 at = Vector3(0, 1.45, 0.03)
-lines = PackedStringArray("A hill, a person on it, and a ship, all the same size. On the back: “You.”")
+lines = PackedStringArray("A hill, a person on it, and a ship. On the back: “For Father.”")
 
 [node name="CabinStarbuckChest" parent="Props" unique_id=717479131 instance=ExtResource("ext_72")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -17.5, 6, 2.2)
 size = Vector3(0.97, 0.035, 0.48)
 at = Vector3(0, 0.45, -0.24)
 title = "sea chest"
-lines = PackedStringArray("Flannel, folded. Spare flannel, folded. A carpenter\'s level.", "Everything in it is dry. He has seen to that.")
+lines = PackedStringArray("Folded flannel shirts and a carpenter\'s level.", "Under the shirts there is a spare lamp, wrapped in oilcloth.")
 
 [node name="CabinStarbuckLamp" parent="Props" unique_id=737885742 instance=ExtResource("ext_120")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.2, 6, 4.9)
@@ -11233,7 +11233,7 @@ one_way = true
 
 [node name="CabinStubbBunk" parent="Props" unique_id=1375369173 instance=ExtResource("ext_69")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.87, 6, 1.81)
-settling = "It smells of nine pipes and no worries."
+settling = "The blanket smells of pipe smoke."
 spoken = PackedStringArray("dream_1", "dream_2", "dream_3")
 pyramid = true
 
@@ -11245,7 +11245,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -16.
 prompt = "Look at the nightcap"
 size = Vector3(0.22, 0.36, 0.2)
 at = Vector3(0, 1.56, 0.1)
-lines = PackedStringArray("From his sister-in-law, Aunt Charity. She rowed out after the ship to give it to him.", "The label says: “For Stubb. Not to be smoked in.” It has been smoked in.")
+lines = PackedStringArray("A nightcap from Aunt Charity, his sister-in-law.", "The label says: “For Stubb.” There are small burns in the wool.")
 noise = "moby_cabin_cloth"
 
 [node name="CabinStubbLocker" parent="Props" unique_id=1364773285 instance=ExtResource("ext_83")]
@@ -11259,7 +11259,7 @@ at = Vector3(-0.265, 0.47, 0.4)
 material = "moby_white_loose"
 trim = "#a8874a r0.35 m0.9"
 title = "locker"
-lines = PackedStringArray("Tobacco, a fiddle string, and a bottle marked “Snuff.” It isn\'t snuff.", "More tobacco, behind the tobacco.")
+lines = PackedStringArray("Tobacco, a fiddle string, and a bottle marked “Snuff.”", "There is more tobacco at the back.")
 opening = "cupboard_open"
 closing = "cupboard_close"
 louvers = true
@@ -11273,8 +11273,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.35, 6, 3.85)
 
 [node name="CabinFlaskBunk" parent="Props" unique_id=710403046 instance=ExtResource("ext_67")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.03, 6, 1.78)
-settling = "There are crumbs in it. There are teeth marks in one of the crumbs."
-dreams = PackedStringArray("You dream of dinner. You are called away.", "You dream of butter. It is as far off as the horizon, and the same color.")
+settling = "There are biscuit crumbs in the blanket."
+dreams = PackedStringArray("You dream of dinner, and wake before it is served.", "You dream of bread and butter.")
 
 [node name="CabinFlaskDrawers" parent="Props" unique_id=771830926 instance=ExtResource("ext_79")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.86, 6, 3.2)
@@ -11287,7 +11287,7 @@ at = Vector3(0, 0.66, 0.4)
 material = "moby_white_loose"
 trim = "#a8874a r0.35 m0.9"
 title = "drawer"
-lines = PackedStringArray("A butter dish. It has been licked clean, and then dried, and then licked.", "A shinbone, wrapped in a clean handkerchief, for later.", "Forty-one biscuits, counted and signed for.")
+lines = PackedStringArray("An empty butter dish.", "A shinbone, wrapped in a clean handkerchief.", "Forty-one biscuits.")
 opening = "moby_cabin_latch"
 closing = "moby_cabin_latch"
 
@@ -11315,7 +11315,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.2
 prompt = "Straighten the pewter"
 size = Vector3(1.4, 0.7, 0.2)
 at = Vector3(0, 1.55, 0.1)
-lines = PackedStringArray("It was straight. Now it is a little less so.", "Eleven plates. There were twelve, until the Captain asked for the salt.")
+lines = PackedStringArray("The plates are stamped with the ship\'s name.", "Eleven plates. One hook is empty.")
 noise = "moby_cabin_pewter"
 
 [node name="CabinBeef" parent="Props" unique_id=1937624823 instance=ExtResource("ext_62")]
@@ -11323,7 +11323,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10.
 prompt = "Stir the beef"
 size = Vector3(0.5, 0.3, 0.5)
 at = Vector3(0, 0.75, 0)
-lines = PackedStringArray("Salt beef. It was a horse to somebody.", "Something at the bottom stirs back, and settles.", "It wants another month. It has had eleven.")
+lines = PackedStringArray("Salt beef, in brine.", "The larger joints are at the bottom.", "The mark on the cask says it was packed eleven months ago.")
 noise = "moby_cabin_splash"
 
 [node name="CabinMolasses" parent="Props" unique_id=1140826060 instance=ExtResource("ext_90")]
@@ -11331,7 +11331,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.
 prompt = "Look at the molasses"
 size = Vector3(0.4, 0.5, 0.4)
 at = Vector3(0, 0.28, 0.05)
-lines = PackedStringArray("It is a little leaky, as Captain Bildad thought. It has reached the first plank and is considering the second.")
+lines = PackedStringArray("The cask leaks a little at the tap, as Captain Bildad thought.")
 noise = "moby_cabin_drops"
 
 [node name="CabinPegs" parent="Props" unique_id=1938128020 instance=ExtResource("ext_105")]
@@ -11376,7 +11376,7 @@ at = Vector3(-0.715, 0.5, 0.445)
 material = "moby_white_loose"
 trim = "#a8874a r0.35 m0.9"
 title = "cupboard"
-lines = PackedStringArray("Plates, and the pieces of plates. He means to glue them.", "Three sacks of flour. The son of a baker, and he can\'t look at it.")
+lines = PackedStringArray("Plates, and some broken ones, with a pot of glue.", "Three sacks of flour.")
 opening = "cupboard_open"
 closing = "cupboard_close"
 louvers = true
@@ -11390,7 +11390,7 @@ material = "moby_white_loose"
 trim = "#a8874a r0.35 m0.9"
 title = "cupboard"
 right = true
-lines = PackedStringArray("Tins of coffee, tea and something with no label. Everyone has agreed not to ask.")
+lines = PackedStringArray("Tins of coffee, tea and mustard.")
 opening = "cupboard_open"
 closing = "cupboard_close"
 louvers = true
@@ -11974,7 +11974,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 6, 8.2)
 [node name="HoldRod" parent="Props" unique_id=67443956 instance=ExtResource("ext_250")]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 1.12, 6, 9)
 prompt = "Sound the well"
-lines = ["Dry as a biscuit for eleven inches. Then wet.", "Eleven inches of water. She has always had eleven inches of water.", "Eleven and a half. Tell nobody."]
+lines = ["Eleven inches of water in the well.", "Eleven inches again.", "Eleven and a half inches."]
 noise = "moby_hold_slosh"
 reach = Vector3(0.24, 0.9, 0.3)
 at = Vector3(0, 1.1, 0.05)
@@ -12018,7 +12018,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 6, 4.35)
 long = 2.0
 color = "#8a7f63"
 luck = 0.4
-line = "Queequeg's hammock. It smells of salt, tobacco and tar, and is very comfortable."
+line = "Queequeg's hammock. It smells of salt, tobacco and tar."
 
 [node name="HoldScrimshaw" parent="Props" unique_id=82099424 instance=ExtResource("ext_251")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 11.55, 6, 9.2)
@@ -12254,13 +12254,13 @@ text = "moby_hold/dice_rules"
 [node name="HoldBarge" parent="Props" unique_id=412564944 instance=ExtResource("ext_212")]
 transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 15.15, 6.745, 7.95)
 prompt = "Take a biscuit"
-lines = ["Hard. It has been round the Horn twice.", "You knock it on the table first, to be polite.", "It tastes of flour, salt and the year before last."]
+lines = ["It is too hard to bite.", "You knock it on the table to get the weevils out.", "It tastes of flour and salt."]
 noise = "moby_hold_biscuit"
 
 [node name="HoldPipe" parent="Props" unique_id=78088989 instance=ExtResource("ext_262")]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 14.98, 6.75, 8.4)
 prompt = "Puff the pipe"
-lines = ["A mild Virginia. It calms the weather.", "Smoke goes up to the beams and stays there, thinking.", "The captain threw his away: “this smoking no longer soothes.” It does well enough down here."]
+lines = ["A mild Virginia tobacco.", "The smoke collects under the beams.", "The bowl is nearly empty."]
 noise = "moby_hold_puff"
 shape = "pipe"
 also = "whiff"
@@ -12268,14 +12268,14 @@ also = "whiff"
 [node name="HoldBoots" parent="Props" unique_id=413065238 instance=ExtResource("ext_215")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.12, 6, 1.66)
 prompt = "Count the boots"
-lines = ["Nineteen boots. You count again. Nineteen.", "One of them is still warm.", "Nobody aboard has only one leg to put a boot on, except the captain, and he does not come down here."]
+lines = ["Nineteen boots.", "Nine pairs, and one left boot.", "The odd one has a new sole."]
 reach = Vector3(1.9, 0.34, 0.36)
 at = Vector3(0, 0.16, 0)
 
 [node name="HoldOilskins" parent="Props" unique_id=1629825819 instance=ExtResource("ext_245")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.18, 6, 8.78)
 prompt = "Feel the oilskins"
-lines = ["Stiff with salt.", "Still dripping, though it has not rained.", "In one pocket, half a biscuit. In the other, the other half."]
+lines = ["The canvas is stiff with salt and oil.", "The seams have been painted again this year.", "There is half a biscuit in one pocket."]
 noise = "moby_hold_canvas"
 reach = Vector3(1.9, 0.95, 0.2)
 at = Vector3(0, 1.25, 0.08)
@@ -12283,11 +12283,10 @@ at = Vector3(0, 1.25, 0.08)
 [node name="HoldBowl" parent="Props" unique_id=77592643 instance=ExtResource("ext_216")]
 transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 17.35, 6, 8.85)
 prompt = "Look at the cat's bowl"
-lines = ["Milk. There has not been a cow aboard since Nantucket.", "“MRS. TIBBS,” scratched on the rim. The milk is lower than it was.", "The milk is gone."]
+lines = ["There is a little water in the bowl.", "The name “MRS. TIBBS” is scratched on the rim.", "There are fish scales on the deck beside it."]
 noise = "moby_hold_clink"
 reach = Vector3(0.4, 0.2, 0.4)
 at = Vector3(0, 0.05, 0)
-also = "mew"
 
 [node name="HoldShelf" parent="Props" unique_id=432963169 instance=ExtResource("ext_253")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.24, 7.25, 3.9)
@@ -12295,14 +12294,14 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.2
 [node name="HoldDitty" parent="Props" unique_id=415226909 instance=ExtResource("ext_228")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.25, 7.28, 3.75)
 prompt = "Open a ditty box"
-lines = ["Needles, thread, a thimble cut from a whale's tooth, and a button nobody has claimed.", "A lock of hair in paper. You close it again.", "Wax, a comb, two teeth. His own."]
+lines = ["Needles, thread, a button, and a thimble cut from a whale's tooth.", "A lock of hair in paper.", "Wax, a comb and two teeth."]
 noise = "moby_hold_rustle"
 reach = Vector3(0.64, 0.24, 0.24)
 
 [node name="HoldFiddle" parent="Props" unique_id=895264151 instance=ExtResource("ext_230")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 7.35, 9.86)
 prompt = "Pluck the fiddle"
-lines = ["Nearly in tune. Nearly is as good as it gets at sea.", "Somebody forward hums the next note.", "The E string is new. It came from a parcel for somebody else."]
+lines = ["The strings are nearly in tune.", "The A string is a little flat.", "The E string is new."]
 noise = "moby_hold_strings"
 reach = Vector3(0.4, 0.66, 0.2)
 at = Vector3(0.05, 0.25, 0.03)
@@ -12552,7 +12551,7 @@ things = [{
 stops = [{
 "eye": [-0.9, 1.62, 1.9],
 "focus": [-0.9, 1.7, 0.0],
-"say": "A handle that sweeps round like the cut a mower makes. Nobody here knows what it was for. The landlord says so, which is to his credit."
+"say": "“With a vast handle sweeping round like the segment made in the new-mown grass by a long-armed mower.”"
 }, {
 "eye": [-1.4, 1.35, 0.95],
 "focus": [-1.4, 1.22, 0.0],
@@ -12560,19 +12559,19 @@ stops = [{
 }, {
 "eye": [1.25, 1.7, 0.95],
 "focus": [1.25, 1.66, 0.0],
-"say": "Shark's teeth, each tied by hand. Seventeen to a side. Somebody was very patient, and very good."
+"say": "Shark's teeth, tied on by hand, seventeen to a side."
 }, {
 "eye": [1.45, 1.95, 0.95],
 "focus": [1.45, 1.98, 0.0],
-"say": "This one was carved to be looked at. It is polished where a hand would be, so somebody carried it as well."
+"say": "This one is carved along its length, and polished by use."
 }, {
 "eye": [1.2, 1.35, 1.1],
 "focus": [1.2, 1.25, 0.0],
-"say": "“With this once long lance, now wildly elbowed, fifty years ago did Nathan Swain kill fifteen whales between a sunrise and a sunset.” The sixteenth had it by the elbow."
+"say": "“With this once long lance, now wildly elbowed, fifty years ago did Nathan Swain kill fifteen whales between a sunrise and a sunset.”"
 }, {
 "eye": [0.7, 1.95, 1.2],
 "focus": [0.7, 2.28, 0.0],
-"say": "A spear with a red tuft. A card under it says: BOUGHT, NOT TAKEN. PAID FULL PRICE. HE LAUGHED AT ME. P.C."
+"say": "A spear with a red tuft. A card under it says: BOUGHT IN THE FEEGEES, 1831. P.C."
 }]
 look = "Look at the weapons"
 hit = [[4.3, 1.35, 0.12], [0.0, 1.75, 0.1]]
@@ -12668,11 +12667,11 @@ stops = [{
 }, {
 "eye": [-0.45, 1.28, 0.45],
 "focus": [-0.25, 0.78, 0.05],
-"say": "Four mugs, all empty. The bowls of the pipes are still warm. One of the four has drunk nothing and laid his pipe straight."
+"say": "Four mugs and four pipes. The pipes are still warm."
 }, {
 "eye": [0.4, 1.2, -0.3],
 "focus": [0.25, 0.78, -0.24],
-"say": "“Bulkington! Bulkington! where's Bulkington?” They all went out after him, and one mug went over."
+"say": "“Bulkington! Bulkington! where's Bulkington?” One of the mugs has been knocked over."
 }]
 look = "Look over the table"
 hit = [[0.8, 0.22, 0.8], [0.0, 0.86, 0.0]]
@@ -12740,31 +12739,31 @@ things = [{
 stops = [{
 "eye": [-1.68, 1.22, 0.38],
 "focus": [-1.66, 0.87, -0.04],
-"say": "Skrimshander. The Grampus under all sail, and the same boat about to have a bad afternoon."
+"say": "Skrimshander. The Grampus under all sail, and one of her boats close to a whale."
 }, {
 "eye": [-1.35, 1.22, 0.36],
 "focus": [-1.35, 0.87, -0.04],
-"say": "Sal, as remembered at eleven thousand miles. Beside her, an island. “It is not down in any map; true places never are.”"
+"say": "A portrait of Sal, cut on a tooth. Beside her is an island. “It is not down in any map; true places never are.”"
 }, {
 "eye": [-1.02, 1.22, 0.36],
 "focus": [-0.99, 0.87, -0.04],
-"say": "A house, and what it says under the house. Four voyages, and it was still the smoke he looked for."
+"say": "A house with smoke coming from the chimney."
 }, {
 "eye": [-0.79, 1.2, 0.3],
 "focus": [-0.8, 0.87, -0.04],
-"say": "The sea is cut in, line after line. The whale isn't. He is only where the knife stopped."
+"say": "A whale in outline, with the sea cut around it line by line."
 }, {
 "eye": [0.0, 1.28, 0.42],
 "focus": [0.02, 0.82, 0.0],
-"say": "“Dusty rarities gathered from this wide world's remotest nooks.” The dust is from here."
+"say": "“Dusty rarities gathered from this wide world's remotest nooks.”"
 }, {
 "eye": [1.16, 1.24, 0.42],
 "focus": [1.18, 0.89, 0.0],
-"say": "A ship made of a whale. It evens nothing up."
+"say": "A model ship made of whale ivory and bone."
 }, {
 "eye": [1.6, 1.24, 0.36],
 "focus": [1.7, 0.82, 0.06],
-"say": "A pocket compass. It points at the bar."
+"say": "A pocket compass. The needle is stuck."
 }]
 look = "Look in the cases"
 hit = [[3.9, 0.34, 0.52], [0.0, 0.95, 0.0]]
@@ -12801,7 +12800,7 @@ things = [{
 "tint": "#8a3f33",
 "turn": [0.0, 12.0, 0.0]
 }]
-say = ["Wet, and stiff with salt. There is ice in the wool yet.", "“Enveloped in their shaggy watch coats, and with their heads muffled in woollen comforters, all bedarned and ragged.”"]
+say = ["The coats are wet, and stiff with salt.", "“Enveloped in their shaggy watch coats, and with their heads muffled in woollen comforters, all bedarned and ragged.”"]
 look = "Feel the coats"
 hit = [[1.5, 1.1, 0.25], [0.0, 1.35, 0.15]]
 rail = 1.5
@@ -12843,7 +12842,7 @@ things = [{
 "tint": "#8a8a84",
 "turn": [0.0, 0.0, 0.0]
 }]
-say = ["“One young fellow in a green box coat, addressed himself to these dumplings in a most direful manner.”", "One pocket has a dumpling in it, wrapped in a letter. The letter says to eat properly."]
+say = ["“One young fellow in a green box coat, addressed himself to these dumplings in a most direful manner.”", "There is a dumpling in one of the pockets."]
 look = "Feel the green coat"
 hit = [[0.7, 1.1, 0.25], [0.0, 1.35, 0.15]]
 rail = 0.9
@@ -12933,7 +12932,7 @@ things = [{
 "model": "hammock",
 "turn": [0.0, 0.0, 0.0]
 }]
-say = ["“There was a hammock lashed up, and thrown upon the floor in one corner.” Seven turns, all the same. He doesn't sleep in it here. He says it would be rude to the bed."]
+say = ["“There was a hammock lashed up, and thrown upon the floor in one corner.”"]
 look = "Try the hammock"
 hit = [[1.3, 0.3, 0.35], [0.0, 0.15, 0.0]]
 
@@ -12977,7 +12976,7 @@ things = [{
 "tint": "#b9a98a",
 "turn": [0.0, 40.0, 0.0]
 }]
-say = ["Packed, and the cord drawn tight. He landed this evening, after four years. The ship outside sails tomorrow.", "“The land seemed scorching to his feet.”"]
+say = ["A seaman's bag, packed and tied shut.", "“The land seemed scorching to his feet.”"]
 look = "Look at the bag"
 hit = [[0.5, 0.9, 0.5], [0.0, 0.45, 0.0]]
 
@@ -12999,7 +12998,7 @@ things = [{
 "tint": "#4b4438",
 "turn": [0.0, 0.0, 0.0]
 }]
-say = ["Still wet from the last voyage. It will do for the next."]
+say = ["The coat is still wet."]
 look = "Feel the coat"
 hit = [[0.7, 1.1, 0.25], [0.0, 1.35, 0.15]]
 rail = 0.9
@@ -13047,7 +13046,7 @@ things = [{
 "tint": "#8a8a84",
 "turn": [0.0, -8.0, 0.0]
 }]
-say = ["Three years at sea, and they hung them up before they went out again. In December."]
+say = ["The coats belong to the crew of the Grampus."]
 look = "Feel the coats"
 hit = [[1.4, 1.1, 0.25], [0.0, 1.35, 0.15]]
 rail = 1.5
@@ -13078,7 +13077,7 @@ things = [{
 "model": "boot",
 "turn": [0.0, 188.0, 0.0]
 }]
-say = ["Put out to be cleaned. There is a penny in the left one, and a note: THANK YOU, PIP."]
+say = ["The boots have been put out to be cleaned. There is a penny in the left one."]
 look = "Look at the boots"
 hit = [[0.4, 0.45, 0.35], [0.08, 0.22, 0.0]]
 
@@ -13993,7 +13992,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 10.4, 1.4)
 [node name="TownTroughLook" parent="Props" unique_id=1476955582 instance=ExtResource("ext_469")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.55, 10.86, 1.75)
 prompt = "Knock on the ice"
-text = "Frozen to the bottom. Something has scratched the date in it, but not the year."
+text = "The trough is frozen to the bottom."
 size = Vector3(1.4, 0.14, 0.44)
 noise = "moby_town_ice_knock"
 
@@ -14042,7 +14041,7 @@ fixed = true
 [node name="TownDogLook" parent="Props" unique_id=1365814399 instance=ExtResource("ext_469")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 10.45, 3.2)
 prompt = "Look at the tracks"
-text = "A dog came along the wharf, and stopped here. That is all it did."
+text = "These are the tracks of a dog."
 size = Vector3(0.5, 0.12, 0.6)
 
 [node name="TownShellsLook" parent="Props" unique_id=1681127344 instance=ExtResource("ext_469")]
@@ -14124,7 +14123,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 11.4, -11.35)
 [node name="TownNecklaceLook" parent="Props" unique_id=183400475 instance=ExtResource("ext_469")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 11.54, -11.3)
 prompt = "Try on the necklace"
-text = "Codfish vertebra, polished. It is cold, and then it is not."
+text = "A necklace of polished codfish vertebræ."
 size = Vector3(0.26, 0.3, 0.2)
 noise = "moby_town_beads"
 
@@ -14254,7 +14253,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.1, 12.35, -2.91)
 picture = "chart"
 width = 1.5
 framed = true
-note = "The Line runs through the middle of it. So does a dotted one, in ink."
+note = "A chart of the Pacific. A course has been drawn on it in ink."
 
 [node name="TownModel1" parent="Props" unique_id=523676626 instance=ExtResource("ext_459")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.95, 11.85, -2.92)
@@ -14362,7 +14361,7 @@ transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.939
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.45, 10.4, 5.78)
 prompt = "Sift the sand"
 noise = "moby_works_spit"
-says = PackedStringArray("For the deck, for fires, and for the hens to look at.", "Clean sand, from Nantucket. They brought their own.")
+says = PackedStringArray("The sand is for fires and for scrubbing the deck.", "It is clean, dry sand.")
 size = Vector3(0.96, 0.3, 0.3)
 at = Vector3(0, 0.3, 0.1)
 
@@ -14370,7 +14369,7 @@ at = Vector3(0, 0.3, 0.1)
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.2, 10.4, 12.9)
 prompt = "Try the lock"
 noise = "moby_works_clink"
-says = PackedStringArray("Locked. It smells of tobacco.", "Locked. Something inside rolls over.")
+says = PackedStringArray("The chest is locked. It smells of tobacco.", "The chest is locked. Something rolls about inside.")
 size = Vector3(0.16, 0.16, 0.1)
 at = Vector3(0, 0.31, 0.22)
 
@@ -14378,7 +14377,7 @@ at = Vector3(0, 0.31, 0.22)
 transform = Transform3D(-0.9986295, 0, 0.05233605, 0, 1, 0, -0.05233605, 0, -0.9986295, 3.45, 10.4, 12.92)
 prompt = "Try the lock"
 noise = "moby_works_clink"
-says = PackedStringArray("Locked. It rattles like biscuit.", "Locked. He has counted them.")
+says = PackedStringArray("The chest is locked. It rattles like ship biscuit.", "The chest is locked. The key is not here.")
 size = Vector3(0.16, 0.16, 0.1)
 at = Vector3(0, 0.31, 0.22)
 

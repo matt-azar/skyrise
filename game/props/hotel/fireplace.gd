@@ -1,6 +1,6 @@
 class_name HotelFireplace
 extends Prop
-## A coal fire that somebody keeps in. Stirring it wakes it up for a while.
+## A coal fire. Stirring it makes it burn higher for a while.
 ## The origin is on the floor at the wall, facing the room.
 
 const REACH := 15.0

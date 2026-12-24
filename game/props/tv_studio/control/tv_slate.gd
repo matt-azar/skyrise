@@ -17,7 +17,7 @@ const NAMES: Dictionary[StringName, String] = {
 const WORDS: Dictionary[StringName, Array] = {
 	&"title": ["Evening Edition", "The news at six"],
 	&"clock": ["Evening Edition", "Show 11,602   Take 1"],
-	&"stand_by": ["Please stand by", "The trouble is not in your set"],
+	&"stand_by": ["Please stand by", "We are having technical difficulties"],
 	&"right_back": ["We'll be right back", "Stay with us"],
 	&"tonight": ["Tonight on 45", ""],
 	&"good_night": ["Good night", "Channel 45 will be here in the morning"],

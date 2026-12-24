@@ -91,7 +91,7 @@ func _process(delta: float) -> void:
 	if not seen and sees():
 		seen = true
 		fact("moby_park_whale")
-		Captions.say(self, "That is in the Park.", 4.0)
+		Captions.say(self, "That is the lake in Central Park.", 4.0)
 
 
 ## True while a whale is in the glass.

@@ -98,7 +98,7 @@ func _fill(i: int, tray: Node3D) -> void:
 			Blocks.light_from_probes(watch)
 			_inside[i].append(handle("Wind the watch", Vector3(0.09, 0.05, 0.11), Vector3(0.02, 0.02, 0.06), func(_player: Player) -> void:
 				sound("penthouse_study_tumbler", (FRONTS[2][0] as Vector3) + Vector3(0, 0, 0.3), -8.0, 1.6)
-				Captions.say(self, "Fully wound. It is not that kind of stopped."), tray))
+				Captions.say(self, "The watch is fully wound, but it does not run."), tray))
 		3:
 			for n: int in 9: # Bulbs, all spent.
 				var at := Vector3(-0.16 + (n % 5) * 0.075, 0.034, -0.02 + floori(n / 5.0) * 0.1)
@@ -122,6 +122,6 @@ func _give_mint(player: Player) -> void:
 	mint.verb = "Eat"
 	mint.on_use = func(by: Player) -> void:
 		Sounds.play(by.camera, "bite", Vector3(0, -0.1, -0.2), -12.0, 1.4)
-		Captions.say(by, "Peppermint. It was somebody's favorite.")
+		Captions.say(by, "Peppermint.")
 		Hands.of(by).discard()
 	Hands.of(player).take(mint)

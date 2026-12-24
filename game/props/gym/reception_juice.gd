@@ -183,7 +183,7 @@ func _fill(player: Player, color: Color, title: String, ounces: float) -> bool:
 	var held := Hands.of(player).item
 	var glass := glass_of(held)
 	if glass == null:
-		Captions.say(self, "It needs a glass to go in.")
+		Captions.say(self, "You need a glass.")
 		return false
 	if glass.room_left() < 0.5:
 		Captions.say(self, "Full.")
@@ -205,7 +205,7 @@ func add_fruit(id: String) -> void:
 		Captions.say(self, "There is still juice in the jar.")
 		return
 	if fruit.size() >= MOST:
-		Captions.say(self, "That is all it holds.")
+		Captions.say(self, "The jar is full.")
 		return
 	fruit.append(id)
 	var from: Vector3 = Vector3(-1.0 + FRUIT.keys().find(id) * 0.27, TOP + 0.1, 0.04)
@@ -257,7 +257,7 @@ func blend() -> void:
 	_juice.rotation = Vector3.ZERO
 	if dry:
 		if servings == 0:
-			Captions.say(self, "It works. It would like some fruit.")
+			Captions.say(self, "The jar is empty. Add some fruit first.")
 		return
 	servings = 1 if fruit.size() < 3 else 2
 	Captions.say(self, mix_name + ".")
@@ -348,7 +348,7 @@ func press_orange(player: Player) -> void:
 	if is_instance_valid(player) and glass_of(Hands.of(player).item) != null:
 		_fill(player, FRUIT.orange.tint, "Fresh orange juice", 3.5)
 	else:
-		Captions.say(self, "Straight down the drain. It needs a glass.")
+		Captions.say(self, "The juice runs down the drain. Hold a glass.")
 	await get_tree().create_timer(0.7, false).timeout
 	_stream.hide()
 	_pressing = false

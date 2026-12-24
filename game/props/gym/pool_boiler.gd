@@ -2,7 +2,7 @@ extends Prop
 ## Heats the pool. Above 84 degrees the water steams.
 
 const HEATS: Array[float] = [78.0, 82.0, 90.0, 97.0]
-const SAID: Array[String] = ["78. Brisk.", "82. As the sign says.", "90. Like a bath. It will steam.", "97. That is soup."]
+const SAID: Array[String] = ["The water is set to 78 degrees.", "The water is set to 82 degrees.", "The water is set to 90 degrees.", "The water is set to 97 degrees."]
 
 var _knob: Node3D
 var _gauge: GymPoolGauge

@@ -51,13 +51,13 @@ func _ready() -> void:
 		handle("Send the car", Vector3(0.42, 0.42, 0.12), Vector3(-0.95, 1.8, 1.4), _send)
 	elif number == EXTRA:
 		handle("Read the dial", Vector3(0.42, 0.42, 0.12), Vector3(-0.95, 1.8, 1.4), func(_player: Player) -> void:
-			Captions.say(self, "Six machines. Five shafts. The last mark on this dial is where the others begin."))
+			Captions.say(self, "The only mark on this dial is B9."))
 		PlantSqueak.add(self, Vector3(0.62, 1.55, 0.4), func() -> bool: return absf(_speed) > 0.05, 0.8)
 	else:
 		handle("Try the brake", Vector3(0.42, 0.42, 0.12), Vector3(-0.95, 1.8, 1.4), func(_player: Player) -> void:
 			sound("plant_clang", Vector3(0, 1, 0), -12.0, 1.2)
 			_until = 0.0
-			Captions.say(self, "Car %d is somewhere above. The brake holds." % number))
+			Captions.say(self, "The brake on car %d holds." % number))
 
 
 ## Runs the empty car to the other level of these halls, to watch the wheel turn.

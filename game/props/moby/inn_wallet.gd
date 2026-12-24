@@ -39,7 +39,7 @@ func _on_used(_player: Player) -> void:
 	is_out = not is_out
 	if not is_out:
 		sound("moby_inn_coins", Vector3.ZERO, -8.0, 0.8)
-		Captions.say(self, "You put your half back with his. He would only halve it again.")
+		Captions.say(self, "You put your half back.")
 		_show()
 		return
 	_is_moving = true
@@ -52,7 +52,7 @@ func _on_used(_player: Player) -> void:
 		if i % 2 == 1:
 			await get_tree().create_timer(0.07, false).timeout
 	_is_moving = false
-	Captions.say(self, "“Some thirty dollars in silver.” In “two equal portions”: fifteen for him, and fifteen “towards me.” He met you last night.")
+	Captions.say(self, "“Some thirty dollars in silver.” In “two equal portions”: fifteen for him, and fifteen “towards me.”")
 
 
 func _show() -> void:

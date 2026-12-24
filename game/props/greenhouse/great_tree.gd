@@ -6,13 +6,11 @@ extends Prop
 const STOREYS: Array[float] = [0.0, 4.0, 8.0]
 ## For each floor: how thick the solid trunk is, and how far out it can be used.
 const TRUNK: Array[Vector2] = [Vector2(0.74, 1.02), Vector2(0.6, 0.8), Vector2(0.42, 0.62)]
-const HEARD: Array[String] = ["Something slow, a long way down.", "The same, and a little nearer.", "Leaves. And under them, the same."]
+const HEARD: Array[String] = ["Water moves slowly inside the trunk.", "The trunk creaks.", "The leaves are louder than the trunk up here."]
 ## Closer than this, boughs show their full leaves.
 const NEAR := 4.3
 const TWIGS := 11.0
 const KEEPSAKES := preload("res://game/props/greenhouse/keepsakes.gd")
-## The elevator is heard on one listening in this many.
-const DING_EVERY := 4
 
 static var _flower: ArrayMesh
 static var _fern: ArrayMesh
@@ -60,7 +58,7 @@ func _ready() -> void:
 	var heart := GreatTreeShape.HEART
 	handle("Trace the letters", Vector3(0.36, 0.4, 0.2), GreatTreeShape.skin(heart.x, heart.y + 0.17) + _way(heart.x) * 0.16, func(_player: Player) -> void:
 		sound("greenhouse_tree_bark", GreatTreeShape.skin(heart.x, heart.y), -8.0)
-		Captions.say(self, "I.V.Y. The cut is old. The edges are not."))
+		Captions.say(self, "I.V.Y. The bark has grown over the edges of the cut."))
 	_pulse = loop("loop_greenhouse_tree", Vector3.UP * 1.5, -40.0, 5.0)
 
 
@@ -182,7 +180,7 @@ func _add_listening(storey: int) -> void:
 	_add_round(made, TRUNK[storey].y, 0.75, STOREYS[storey] + 1.5)
 	add_child(made)
 	made.used.connect(func(player: Player) -> void: _lean_in(made, storey, player))
-	made.began.connect(_listen.bind(made, storey))
+	made.began.connect(_listen.bind(storey))
 	made.finished.connect(_stop_listening)
 
 
@@ -200,7 +198,7 @@ func _lean_in(ear: PropStation, storey: int, player: Player) -> void:
 	ear.view.transform = Transform3D(Basis.looking_at(ahead, (Vector3.UP - out * 0.35).normalized()), eye)
 
 
-func _listen(ear: PropStation, storey: int) -> void:
+func _listen(storey: int) -> void:
 	listened += 1
 	_pulse.position = Vector3.UP * (STOREYS[storey] + 1.5)
 	_pulse.pitch_scale = [1.0, 1.06, 1.12][storey]
@@ -209,11 +207,6 @@ func _listen(ear: PropStation, storey: int) -> void:
 	if not _heard.has(storey):
 		_heard.append(storey)
 		Captions.say(self, HEARD[storey])
-	if listened % DING_EVERY == 0:
-		var this_time := listened
-		await get_tree().create_timer(6.0, false).timeout
-		if ear.in_use() and listened == this_time:
-			sound("elevator_ding", Vector3.UP * (STOREYS[storey] + 1.0), -24.0, 0.82)
 
 
 func _stop_listening() -> void:
@@ -232,9 +225,9 @@ func _fade_to(volume_db: float, seconds: float) -> void:
 func _reach_in(player: Player) -> void:
 	sound("greenhouse_tree_bark", _hollow.position, -4.0, 0.8)
 	if taken >= KEEPSAKES.COUNT:
-		Captions.say(self, "Empty. It has been swept.")
+		Captions.say(self, "The hollow is empty.")
 	elif taken_on == _garden.visits:
-		Captions.say(self, "Dry leaves. Nothing else today.")
+		Captions.say(self, "There are only dry leaves in it.")
 	else:
 		Hands.of(player).take(KEEPSAKES.make(self, taken))
 		taken += 1

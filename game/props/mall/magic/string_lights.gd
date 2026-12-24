@@ -69,7 +69,7 @@ func _push_plug() -> void:
 	sound("click", Vector3(-1, 0, 0), -6.0)
 	if plugged and not fixed:
 		sound("mall_magic_fizzle", Vector3(-0.8, 0, 0), -12.0)
-		Captions.say(self, "Nothing. One of the bulbs is loose. One of them is always loose.")
+		Captions.say(self, "The lights are off. One of the bulbs is loose.")
 	_show_lights()
 
 
@@ -84,10 +84,10 @@ func _twist(i: int) -> void:
 		if plugged:
 			_show_lights()
 		else:
-			Captions.say(self, "That one turned. Now try the plug.")
+			Captions.say(self, "That bulb was loose. Now plug in the lights.")
 	elif plugged: # A flicker says how near it is.
 		var away := absi(i - loose)
-		Captions.say(self, "It flickers. Very close." if away == 1 else ("A small flicker." if away < 4 else "Tight already."))
+		Captions.say(self, "This one is tight, but it flickers. The loose one is next to it." if away == 1 else ("This one is tight, but it flickers a little." if away < 4 else "This one is tight."))
 		if away < 4:
 			sound("mall_magic_fizzle", _spot(i), -20.0 + (3 - away) * 3.0, 1.4)
 			_paint(i, 1.6)

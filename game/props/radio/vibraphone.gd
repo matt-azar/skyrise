@@ -11,8 +11,6 @@ const SAMPLES: Array[int] = [53, 59, 65, 71, 77, 83, 89]
 const LETTERS: Array[Key] = [KEY_Q, KEY_W, KEY_E, KEY_R, KEY_T, KEY_Y, KEY_U, KEY_I, KEY_O, KEY_P]
 const NUMBERS: Array[Key] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0]
 const TREMBLE_HERTZ := 5.1
-## The station's tune, from the chart on the music stand.
-const THEME: Array[int] = [64, 67, 69, 72, 71, 69, 67]
 
 var motor := true
 var pedal := true
@@ -33,7 +31,6 @@ var _shafts: Array[Node3D] = []
 var _whirr: AudioStreamPlayer3D
 var _phase := 0.0
 var _dragged := -1
-var _recent: Array[int] = []
 var _jewel: StandardMaterial3D
 
 
@@ -194,12 +191,6 @@ func _played(event: InputEvent) -> void:
 
 func _hit(midi: int, how_loud: float) -> void:
 	perform([midi, snappedf(how_loud, 0.01)])
-	_recent.append(midi)
-	if _recent.size() > THEME.size():
-		_recent.pop_front()
-	if _recent == THEME:
-		_recent.clear()
-		get_tree().call_group(LISTENERS, &"heard_theme")
 
 
 func _let_go(midi: int) -> void:

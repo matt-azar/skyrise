@@ -8,14 +8,14 @@ const WIDE := 4.3
 const PRINTED_TO := 108.0
 const CATCH := 0.32
 const STATIONS: Array[Dictionary] = [
-	{"at": 88.3, "name": "WEATHER FOR ELSEWHERE", "words": "Dry where you are. It is always dry where you are.", "tint": "7fb4c8", "line": "dial_88"},
-	{"at": 91.5, "name": "THE COUNTING HOUR", "words": "Please have a pencil ready. You will not be told why.", "tint": "9fd07a", "line": "dial_91"},
-	{"at": 94.7, "name": "APPLAUSE, LIVE", "words": "Twenty-four hours of it, for nobody in particular.", "tint": "ffd070", "line": "dial_94", "loop": "loop_radio_applause"},
-	{"at": 97.9, "name": "DREAM TRAFFIC", "words": "One car on the bridge. Lanes open in both directions and up.", "tint": "e89a5a", "line": "dial_97"},
-	{"at": 101.1, "name": "ELEVATOR 101", "words": "You know this one. You have been humming it since the lobby.", "tint": "e8a8b8", "loop": "loop_muzak"},
-	{"at": 104.5, "name": "THE OTHER ROOM", "words": "Two people talking. They stop when you turn it up.", "tint": "b49ae0", "line": "dial_104"},
-	{"at": 107.9, "name": "END OF DIAL", "words": "There are no further programs. Please turn back.", "tint": "d8d0c0", "line": "dial_107"},
-	{"at": 108.3, "name": "HALFLIGHT", "words": "Just past the end. You found it.", "tint": "ffa040", "line": "dial_108"},
+	{"at": 88.3, "name": "SHIPPING FORECAST", "words": "Coastal waters, every three hours.", "tint": "7fb4c8", "line": "dial_88"},
+	{"at": 91.5, "name": "CLOSING PRICES", "words": "The day's prices from the exchange.", "tint": "9fd07a", "line": "dial_91"},
+	{"at": 94.7, "name": "THE BALLROOM HOUR", "words": "Dance music, live from the Regent.", "tint": "ffd070", "line": "dial_94", "loop": "loop_radio_applause"},
+	{"at": 97.9, "name": "TRAFFIC 97.9", "words": "Road conditions, every ten minutes.", "tint": "e89a5a", "line": "dial_97"},
+	{"at": 101.1, "name": "EASY 101", "words": "Light music for home and office.", "tint": "e8a8b8", "loop": "loop_muzak"},
+	{"at": 104.5, "name": "THE EVENING SERIAL", "words": "A new chapter every weeknight at 8.", "tint": "b49ae0", "line": "dial_104"},
+	{"at": 107.9, "name": "UNIVERSITY RADIO", "words": "Evening lectures and chamber music.", "tint": "d8d0c0", "line": "dial_107"},
+	{"at": 108.3, "name": "HALFLIGHT", "words": "Music all night, with Del Marrow.", "tint": "ffa040", "line": "dial_108"},
 ]
 
 var tuned := 94.1
@@ -159,7 +159,7 @@ func _show() -> void:
 	var title: String = STATIONS[here].name if here >= 0 else "%.1f" % tuned
 	if _title.text != title:
 		_title.text = title
-		_words.text = STATIONS[here].words if here >= 0 else "Nothing here. Listen for it anyway."
+		_words.text = STATIONS[here].words if here >= 0 else "No station"
 	_glass.emission = tint.darkened(0.35)
 	_lamp.light_color = tint.lerp(Color("ffc890"), 0.25)
 

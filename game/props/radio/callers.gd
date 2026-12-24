@@ -4,24 +4,18 @@ extends RefCounted
 ##
 ## data/radio/callers.json holds the conversations. A call is a set of nodes: the
 ## caller `says` lines, then the player picks one of its `answers`, or it goes
-## on `to` another node, or the caller hangs up. A line may depend on what is
-## going on (`if`), and `after` lists what on the air makes someone call.
+## on `to` another node, or the caller hangs up. A line with `if` "on_air" is said
+## only then, and `after` lists what on the air makes someone call.
 
 const FILE := "callers"
 const LOG_LENGTH := 24
-## Finished calls before line 4 lights by itself.
-const FOUR_WAITS := 5
-const FOUR := 3
 
 var all: Array[Dictionary] = []
 ## Ids of callers heard to the end since everyone last had a turn.
 var heard: Array[String] = []
 ## Newest last: {"line", "name", "place", "note"}.
 var entries: Array[Dictionary] = []
-## Things the player said that someone remembers, as voice line ids.
-var remembered: Array[String] = []
 var finished := 0
-var four_calls := 0
 
 var _last := ""
 
@@ -44,7 +38,7 @@ func next(topic: String, busy: Array[String]) -> Dictionary:
 	var waiting: Array[Dictionary] = []
 	var moved: Array[Dictionary] = []
 	for caller: Dictionary in all:
-		if caller.has("line") or caller.id in heard or caller.id in busy:
+		if caller.id in heard or caller.id in busy:
 			continue
 		waiting.append(caller)
 		if topic in (caller.after as Array):
@@ -57,15 +51,6 @@ func next(topic: String, busy: Array[String]) -> Dictionary:
 	return from.pick_random()
 
 
-## Whoever is on line 4 this time.
-func on_four() -> Dictionary:
-	return find("ivy" if four_calls == 0 else "again")
-
-
-func four_is_due() -> bool:
-	return finished >= FOUR_WAITS * (four_calls + 1)
-
-
 ## Writes a call in the log. `whole` is true if they got to say goodbye.
 func close(caller: Dictionary, line: int, note: String, whole: bool) -> void:
 	_last = caller.id
@@ -73,21 +58,13 @@ func close(caller: Dictionary, line: int, note: String, whole: bool) -> void:
 	entries.append({"line": line + 1, "name": caller.name, "place": caller.place, "note": words})
 	if entries.size() > LOG_LENGTH:
 		entries.pop_front()
-	if line == FOUR:
-		four_calls += 1
-		return
 	if not whole:
 		return
 	finished += 1
 	if caller.id not in heard:
 		heard.append(caller.id)
-	if all.all(func(other: Dictionary) -> bool: return other.has("line") or other.id in heard):
+	if all.all(func(other: Dictionary) -> bool: return other.id in heard):
 		heard.clear()
-
-
-func remember(echo: String) -> void:
-	remembered.erase(echo)
-	remembered.append(echo)
 
 
 ## What the topic of something aired is, for matching with `after`.
@@ -107,7 +84,7 @@ func log_pages() -> Array:
 	for start: int in range(0, maxi(newest.size(), 1), EACH):
 		var page: Array = [{"title": "Call Log", "points": 44}, {"line": true}]
 		for entry: Dictionary in newest.slice(start, start + EACH):
-			page.append({"text": "Line %d.  %s, %s" % [entry.line, entry.name, String(entry.place).to_lower()], "points": 28})
+			page.append({"text": "Line %d.  %s, %s" % [entry.line, entry.name, entry.place], "points": 28})
 			page.append({"hand": entry.note, "points": 38})
 		if newest.is_empty():
 			page.append({"text": "No calls yet tonight.", "points": 28})
@@ -116,14 +93,12 @@ func log_pages() -> Array:
 
 
 func capture() -> Dictionary:
-	return {"heard": heard, "entries": entries, "remembered": remembered, "finished": finished, "four": four_calls}
+	return {"heard": heard, "entries": entries, "finished": finished}
 
 
 func restore(state: Dictionary) -> void:
 	heard.assign(state.get("heard", []))
 	entries.assign(state.get("entries", []))
-	remembered.assign(state.get("remembered", []))
 	finished = int(state.get("finished", 0))
-	four_calls = int(state.get("four", 0))
 	for entry: Dictionary in entries:
 		entry.line = int(entry.line)

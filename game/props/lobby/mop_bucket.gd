@@ -54,7 +54,7 @@ func _use(player: Player) -> void:
 			sound("mop_dip", Vector3(0, 0.3, 0), -12.0, 0.8)
 		return
 	if not _mop.visible: # Left lying somewhere.
-		Captions.say(self, "Only water. It is still warm.")
+		Captions.say(self, "The mop is not in the bucket.")
 		return
 	_mop.hide()
 	sound("mop_dip", Vector3(0, 0.3, 0), -10.0, 1.2)

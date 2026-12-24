@@ -1,6 +1,6 @@
 extends RadioFoley
-## The works of a telephone screwed to a walnut box. It rings for the play and
-## for nobody else.
+## The works of a telephone screwed to a walnut box. It only makes
+## the ring.
 
 const RING_SECONDS := 3.0
 

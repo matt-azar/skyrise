@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Draws art/office80/copy_hand.png and copy_other.png: hands on a copier's glass.
+"""Draws art/office80/copy_hand.png, a hand on a copier's glass.
 Needs numpy, scipy and Pillow."""
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 from scipy.ndimage import gaussian_filter, zoom
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -77,12 +77,3 @@ def printed(light):
 
 
 printed(hand((300, 500), 0.98, 0.06, False)).quantize(24).save(ROOT / "art/office80/copy_hand.png", optimize=True)
-
-two = np.maximum(hand((300, 430), 0.74, np.pi - 0.05, True), 0)
-note = Image.new("L", (W, H), 0)
-draw = ImageDraw.Draw(note)
-pen = ImageFont.truetype(str(ROOT / "art/fonts/hand.ttf"), 33)
-for i, words in enumerate(("are these", "coming out", "all right?")):
-    draw.text((306, 398 + i * 31), words, 255, pen, anchor="mm")
-two *= 1 - np.asarray(note.rotate(4, center=(300, 430))) / 255 * 0.85
-printed(two).quantize(24).save(ROOT / "art/office80/copy_other.png", optimize=True)

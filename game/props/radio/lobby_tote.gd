@@ -1,8 +1,6 @@
 extends Prop
-## The contest board. The number of callers goes up by one now and then,
-## though nothing rings.
+## The contest board. It counts callers, so the number goes up now and then.
 
-const WINNER := 1
 const TALLEST := 99999
 
 var callers := 4107
@@ -11,7 +9,6 @@ var _digits: Array[Label3D] = []
 var _bulbs: Array[StandardMaterial3D] = []
 var _since := 0.0
 var _wait := 25.0
-var _tries := 0
 
 
 func _ready() -> void:
@@ -67,15 +64,10 @@ func count_up() -> void:
 func _enter(_player: Player) -> void:
 	sound("button", Vector3(0.82, 0.42, 0.12), -8.0)
 	count_up()
-	_tries += 1
-	var here := _with_comma(callers)
-	var next := _with_comma(callers + 1)
-	if _tries == 4:
-		Captions.say(self, "You are caller %s. Caller %s was Ivy." % [here, next], 5.0)
-		await get_tree().create_timer(1.2, false).timeout
-		count_up()
+	if callers % 1000 == 0:
+		Captions.say(self, "You are caller %s. You win a radio." % _with_comma(callers), 5.0)
 	else:
-		Captions.say(self, "You are caller %s. We are looking for caller %s." % [here, next], 5.0)
+		Captions.say(self, "You are caller %s. Caller %s wins a radio." % [_with_comma(callers), _with_comma((callers / 1000 + 1) * 1000)], 5.0)
 
 
 static func _with_comma(number: int) -> String:

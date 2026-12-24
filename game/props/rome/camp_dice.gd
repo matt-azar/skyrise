@@ -140,25 +140,25 @@ func _judge() -> void:
 	var line := "%d to Varro's %d." % [us, them]
 	if ours.min() == 6: # The best throw there is.
 		us = 100
-		line = "Three sixes: a Venus. Caesar threw fewer."
+		line = "Three sixes. That is a Venus, the best throw."
 	elif ours.max() == 1:
 		us = 0
-		line = "Three ones: the Dog. It comes to everybody."
+		line = "Three ones. That is the Dog, the worst throw."
 	if us > them:
 		mine += 1
-		line += " A bean to you."
+		line += " You win a bean."
 	elif them > us:
 		his += 1
-		line += " A bean to nobody you can see."
+		line += " Varro wins a bean."
 	else:
-		line += " Nobody's bean."
+		line += " Nobody wins a bean."
 	sound("rome_camp_coin", Vector3(0, TOP, 0), -16.0, 0.7)
 	if mine >= STAKES or his >= STAKES:
 		if mine >= STAKES:
 			wins += 1
-			line = "Five beans. You have cleaned out a sleeping man."
+			line = "That is five beans. You win the game."
 		else:
-			line = "Five beans to Varro. He will be pleased, if he wakes."
+			line = "That is five beans to Varro. He wins the game."
 		mine = 0
 		his = 0
 	Captions.say(self, line)

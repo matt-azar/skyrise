@@ -1,6 +1,6 @@
 extends Prop
-## The ditto machine in the lounge. Each turn of the crank makes a worksheet,
-## warm and purple.
+## The ditto machine in the lounge. Each turn of the crank makes a worksheet
+## in purple ink.
 
 const SHEETS: Array[String] = ["school/ditto_1", "school/ditto_2", "school/ditto_3"]
 const TRAY := Vector3(0.33, 0.045, 0)
@@ -53,9 +53,7 @@ func crank() -> void:
 	turn.chain().tween_callback(func() -> void:
 		_busy = false
 		_slip.visible = false
-		_show()
-		if made % 9 == 0:
-			Captions.say(self, "The counter says 27."))
+		_show())
 
 
 ## The top sheet in the tray.

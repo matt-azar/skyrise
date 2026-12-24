@@ -1,7 +1,6 @@
 class_name PhotoBooth
 extends Prop
-## Four flashes and a strip of pictures. The booth photographs whoever sits
-## down, and by the fourth picture it is not only them.
+## Four flashes and a strip of pictures of whoever sits down.
 ##
 ## Its shell comes from the prop's boxes. The sitter faces +X, toward the glass.
 
@@ -17,7 +16,6 @@ var strip: Image
 
 var _viewport: SubViewport
 var _sitter: PhotoSitter
-var _stranger: PhotoSitter
 var _flash: OmniLight3D
 var _bulb: StandardMaterial3D
 var _count: Label3D
@@ -46,7 +44,6 @@ func _ready() -> void:
 	_slot.hide()
 	Blocks.light_from_probes(self)
 	_sitter.hide()
-	_stranger.hide()
 
 
 func _build_camera() -> void:
@@ -70,14 +67,10 @@ func _build_camera() -> void:
 	lens.environment = air
 	_viewport.add_child(lens)
 	lens.global_transform = global_transform * Transform3D(Basis(Vector3.UP, PI / 2.0), GLASS)
-	_sitter = PhotoSitter.new(false)
+	_sitter = PhotoSitter.new()
 	_sitter.position = STOOL + Vector3.UP * 0.09
 	_sitter.rotation.y = PI / 2.0
 	add_child(_sitter)
-	_stranger = PhotoSitter.new(true)
-	_stranger.position = STOOL + Vector3(-0.2, 0.15, -0.17)
-	_stranger.rotation.y = PI / 2.0
-	add_child(_stranger)
 	_flash = lamp(GLASS + Vector3(-0.03, 0.3, 0.0), Color(1.0, 0.97, 0.92), 0.0, 3.0)
 	_flash.hide()
 
@@ -190,10 +183,9 @@ func _wait(seconds: float) -> void:
 	await clock.finished
 
 
-## Getting up early leaves an empty stool, except in the last picture.
+## Getting up early leaves an empty stool.
 func _expose(frame: int) -> void:
 	sound("flash", GLASS, -4.0)
-	_stranger.visible = frame == FRAMES - 1
 	_flash.show()
 	_flash.light_energy = 1.7
 	_bulb.emission_energy_multiplier = 14.0
@@ -201,7 +193,6 @@ func _expose(frame: int) -> void:
 	await _wait(0.06)
 	if DisplayServer.get_name() != "headless":
 		PhotoStrip.add(strip, frame, _viewport.get_texture().get_image())
-	_stranger.hide()
 	if stool.player == null:
 		_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	var fade := create_tween()

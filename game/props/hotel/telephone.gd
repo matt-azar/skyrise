@@ -16,17 +16,12 @@ const REST := Transform3D(Basis.IDENTITY, Vector3(0, 0.148, -0.03))
 const LIFTED := Transform3D(Basis(Vector3(0.25, 0.9, 0.35), Vector3(-0.92, 0.33, -0.2), Vector3(-0.3, -0.27, 0.9)), Vector3(0.2, 0.3, 0.16))
 const BLACK := "#0d0c0c r0.22"
 const HINT := "[1]-[9]  Speak      [Q]  Hang up"
-## Between calls that the hotel makes to the player by itself.
-const QUIET_SECONDS := 260.0
 
 @export var extension := "2404"
 
 var is_ringing := false
 var is_lifted := false
 var line: HotelLine
-
-static var _next_call := 0.0
-static var _heard: Array[String] = []
 
 var _station: PropStation
 var _handset: Node3D
@@ -49,7 +44,6 @@ func _ready() -> void:
 	add_to_group(GROUP)
 	_build()
 	line = HotelLine.add_to(self, Vector3(0, 0.25, 0.2))
-	line.answered.connect(_remember)
 	_station = station("Pick up the telephone", HINT, Vector3(0.27, 0.22, 0.24), Vector3(0, 0.11, 0),
 			Vector3(0, 0.4, 0.29), Vector3(0, 0.1, 0.01))
 	_station.began.connect(_pick_up)
@@ -59,13 +53,6 @@ func _ready() -> void:
 	var hotel := Hotel.of(self)
 	if hotel != null:
 		hotel.news.connect(_on_news)
-	var watch := Timer.new() # Now and then the hotel calls whoever is near.
-	watch.wait_time = 15.0
-	watch.autostart = true
-	watch.timeout.connect(_maybe_ring)
-	add_child(watch)
-	if _next_call == 0.0:
-		_next_call = _now() + QUIET_SECONDS * 0.35
 
 
 ## Starts ringing. `steps` is what is heard on picking up, if not the caller's
@@ -86,10 +73,6 @@ func hush() -> void:
 	is_ringing = false
 	_station.prompt = "Pick up the telephone"
 	set_process(false)
-
-
-static func _now() -> float:
-	return Time.get_ticks_msec() / 1000.0
 
 
 func _process(delta: float) -> void:
@@ -115,27 +98,6 @@ func _on_news(what: StringName, about: Dictionary) -> void:
 		hush()
 
 
-func _maybe_ring() -> void:
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	if _now() < _next_call or player == null or player.station != null or is_ringing or is_lifted:
-		return
-	var apart := player.global_position - global_position
-	if absf(apart.y) > 2.5 or apart.length() > 9.0:
-		return
-	_next_call = _now() + QUIET_SECONDS * randf_range(0.8, 1.6)
-	var said: Array = _memory().get("phone_said", [])
-	var callers: Array = (HotelLine.data().callers as Array).filter(func(one: String) -> bool:
-		return one != extension and not _heard.has(one))
-	if said.size() >= 3 and not _heard.has("2508") and extension != "2508":
-		callers = ["2508"]
-	if callers.is_empty():
-		_heard.clear()
-		return
-	var from: String = callers.pick_random()
-	_heard.append(from)
-	ring(from)
-
-
 func _memory() -> Dictionary:
 	var hotel := Hotel.of(self)
 	return hotel.memory if hotel != null else {}
@@ -156,7 +118,7 @@ func _pick_up() -> void:
 	sound("hotel_receiver_up", Vector3(0, 0.15, 0), -8.0)
 	_tell(&"picked_up", {"at": extension})
 	if is_ringing:
-		var from := _caller if not _caller.is_empty() else String((HotelLine.data().callers as Array).pick_random())
+		var from := _caller if not _caller.is_empty() else "wake"
 		var steps := _message
 		hush()
 		line.run([0.7])
@@ -214,9 +176,7 @@ func _ask(entries: Array) -> void:
 	var texts: Array[String] = []
 	for entry: Array in entries:
 		texts.append(Voice.text_of("hotel_phones/" + String(entry[0])))
-		_menu.append(func() -> void:
-			_remember(entry[0])
-			(entry[1] as Callable).call())
+		_menu.append(entry[1] as Callable)
 	Captions.offer(self, texts)
 	_station.say_hint(HINT)
 
@@ -250,26 +210,18 @@ func _offer_wake() -> void:
 
 func _set_wake(when: String) -> void:
 	_tell(&"wake_up", {"room": extension, "when": when})
-	# It is never six here, so only the other one comes.
+	# The night never gets as far as six, so only the other one comes.
 	if when == "soon":
 		get_tree().create_timer(100.0, false).timeout.connect(_wake)
 	line.run(["hotel_phones/op_wake_set", _anything_else])
 
 
 func _wake() -> void:
-	ring("wake", ["hotel_phones/op_morning"], 20)
+	ring("wake", ["hotel_phones/op_morning"], 12)
 
 
 func _anything_else() -> void:
 	line.run(["hotel_phones/op_else", _offer_menu])
-
-
-## Keeps what the player said, for room 2508 to say back to them.
-func _remember(id: String) -> void:
-	var said: Array = _memory().get_or_add("phone_said", [])
-	said.append(id)
-	if said.size() > 5:
-		said.pop_front()
 
 
 # --- Dialing and calling
@@ -344,9 +296,6 @@ func _stop_calling() -> void:
 
 ## What a room says, a different thing each time until they run out.
 func _conversation(number: String) -> Array:
-	if number == "2508":
-		var said: Array = (_memory().get("phone_said", []) as Array).map(func(id: String) -> String: return "hotel_phones/" + id)
-		return said + [0.6, "hotel_phones/me_end"] if not said.is_empty() else ["hotel_phones/me_who"]
 	var rooms: Dictionary = HotelLine.data().rooms
 	if number == "wake" or not rooms.has(number):
 		return ["hotel_phones/op_morning"]
@@ -356,7 +305,7 @@ func _conversation(number: String) -> Array:
 	turns[number] = turn + 1
 	var steps: Array = (talks[turn % talks.size()] as Array).duplicate(true)
 	if number == "2513":
-		steps.push_front(func() -> void: sound("hotel_owl", Vector3(0, 0.3, 0.2), -4.0))
+		steps.push_front(func() -> void: sound("hotel_owl", Vector3(0, 0.3, 0.2), -12.0))
 	return steps
 
 

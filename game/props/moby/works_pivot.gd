@@ -31,7 +31,7 @@ func _begin() -> void:
 	turned = 0.0
 	_said = false
 	sound("moby_works_heel")
-	Captions.say(self, "It fits a leg better than a boot. “There was an infinity of firmest fortitude...”")
+	Captions.say(self, "The hole is made for an ivory leg. “There was an infinity of firmest fortitude...”")
 
 
 func _turn(by: float) -> void:
@@ -39,7 +39,7 @@ func _turn(by: float) -> void:
 	turned += absf(by)
 	if turned > TAU and not _said:
 		_said = true
-		Captions.say(self, "All the way round, and nothing spouting but the chimneys.")
+		Captions.say(self, "You have turned all the way round. There is no spout in sight, only the smoke of chimneys.")
 
 
 func _process(delta: float) -> void:

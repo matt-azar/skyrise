@@ -59,7 +59,7 @@ func _drink(player: Player) -> void:
 	elif running < RUNS:
 		running = maxf(running, 3.0)
 		sound("slurp", NOZZLE, -12.0, 1.15)
-		Captions.say(self, ["Very cold. It tastes of pennies.", "Colder.", "You were not this thirsty when you came in."][mini(_drinks, 2)])
+		Captions.say(self, "The water is very cold.")
 		_drinks += 1
 	_use.prompt = "Take a drink"
 

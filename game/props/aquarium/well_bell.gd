@@ -14,7 +14,7 @@ const ROLL_SPEED := 0.65
 const BEAM := 2.93
 const LOOK := Vector2(150.0, 62.0) # How far the rider can turn, in degrees.
 const LEAN := 0.15
-const GREETINGS: Array[String] = ["Topside, this is the bell.", "How deep does it go?", "Is anyone down here?"]
+const GREETINGS: Array[String] = ["Topside, this is the bell.", "How deep does it go?", "Is anyone else diving today?"]
 
 ## How far along it is: first out over the water, then down.
 var way := 0.0
@@ -109,7 +109,7 @@ func eyes() -> Vector3:
 	return model.to_global(WellBellModel.CENTER)
 
 
-## What the dial says, which is not always the same.
+## What the dial says. At the end of the cable it creeps on.
 func reading() -> float:
 	return maxf(depth(), 0.0) + _creep
 
@@ -149,7 +149,7 @@ func _on_boarded() -> void:
 	_lean = Vector3.ZERO
 	_creep = 0.0
 	_stopped = false
-	_until_pass = randf_range(5.0, 11.0)
+	_until_pass = randf_range(20.0, 35.0)
 	sound("click", Vector3(0, 1.2, DOCK + 0.7), -4.0, 0.6)
 	_aim(0.0)
 
@@ -320,7 +320,7 @@ func _move(wanted: float, delta: float) -> void:
 		if not _stopped:
 			_stopped = true
 			_flat("aquarium_well_stop", -5.0)
-		# The cable is all out. The needle has not been told.
+		# The cable is all out. The needle goes on a little.
 		_creep += delta * minf(0.03 + _creep * 0.02, 0.14)
 	else:
 		if _speed < 0.0:
@@ -391,10 +391,9 @@ func _feel(delta: float, player: Player) -> void:
 	if depth() > 39.0 and lamp_on and not _shaft.giant.passing:
 		_until_pass -= delta
 		if _until_pass <= 0.0:
-			_until_pass = randf_range(22.0, 48.0)
+			_until_pass = randf_range(120.0, 240.0)
 			_shaft.giant.pass_by()
 			Facts.announce(&"device_used", "well_passing")
-			_flat("aquarium_well_song", -9.0, randf_range(0.85, 1.1))
 
 
 func _hide_city(hide_it: bool) -> void:
@@ -429,8 +428,6 @@ func hang_up() -> void:
 func say(which: int) -> void:
 	var where := "top" if depth() < 12.0 else ("middle" if depth() < 36.0 else "deep")
 	_voice.speak("aquarium_well/%s_%d" % [where, which + 1])
-	if which == 2:
-		_shaft.answer(4.5)
 
 
 # --- Building and sounds ---

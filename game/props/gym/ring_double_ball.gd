@@ -68,7 +68,7 @@ func _process(delta: float) -> void:
 func _landed(hand: int, power: float) -> void:
 	if absf(away.x) > 0.13 or away.y < -0.18:
 		if streak > 2:
-			tell("%d in a row. Then it moved." % streak, 1.8)
+			tell("%d in a row. Then you missed." % streak, 1.8)
 		streak = 0
 		return
 	streak += 1

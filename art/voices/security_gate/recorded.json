@@ -1,13 +1,13 @@
 {
- "canteen": "1ba9642ee4",
- "complaints": "07489c5e40",
- "ivy": "fc9a9c1ef1",
- "lamp_1": "3c2a2b8b1e",
- "lamp_2": "3a7a2d2d73",
- "lost": "fec9d9aa5a",
- "time": "d537751ed9",
- "warden_1": "41194e29f3",
- "warden_2": "cdc79546ef",
- "watch_1": "bd316be272",
- "watch_2": "fbb68856ad"
+ "canteen": "7bfdb71f2c",
+ "complaints": "c0bcf541bf",
+ "front_desk": "8d69f1a44f",
+ "lamp_1": "365f120694",
+ "lamp_2": "2fecb0f7ad",
+ "lost": "a79274e448",
+ "time": "933a9416d8",
+ "warden_1": "04c8c7e680",
+ "warden_2": "ec62e665a9",
+ "watch_1": "27fa651c00",
+ "watch_2": "cb080a1fe1"
 }

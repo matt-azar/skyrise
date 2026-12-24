@@ -11,7 +11,7 @@ func _ready() -> void:
 	_spot = lamp(Vector3(0, 3.0, 0.5), Color("#fff0d8"), 1.1, 4.5)
 	handle("Drink of water", Vector3(0.1, 0.16, 0.1), Vector3(0.24, 1.2, -0.12), func(_player: Player) -> void:
 		sound("slurp", Vector3(0.24, 1.2, 0), -12.0)
-		Captions.say(self, "Room temperature. The ice in it has not melted."))
+		Captions.say(self, "Ice water."))
 
 
 func quiz_watch(focus: Vector3) -> void:

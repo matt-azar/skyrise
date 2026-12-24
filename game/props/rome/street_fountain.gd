@@ -53,13 +53,13 @@ func _use(player: Player) -> void:
 		held.data["filled"] = true
 		Hands.of(player).describe()
 		sound("rome_street_pour", LANDS, -8.0)
-		Captions.say(self, "Filled to the top.")
+		Captions.say(self, "The cup is full.")
 		return
 	if held != null and held.id == &"rome_cup":
-		RomeStreetVessel.serve(held, "Cup of water", "#5f747c r0.06", [], ["Cold, with a little lead in it, for character.", "Cold. The street goes by, and so does the water."])
+		RomeStreetVessel.serve(held, "Cup of water", "#5f747c r0.06", [], ["The water is cold.", "The water is cold."])
 		Hands.of(player).describe()
 		sound("rome_street_pour", LANDS, -8.0)
 		return
 	sound("slurp", LANDS, -8.0, 0.9)
 	_sips += 1
-	Captions.say(self, ["Cold. It came eleven miles downhill to get here.", "Colder. It tastes of the hills, and slightly of the lion.", "Any more and you’ll be part of the aqueduct."][mini(_sips - 1, 2)])
+	Captions.say(self, ["The water is cold. It comes from the hills by aqueduct.", "The water is cold and tastes a little of bronze.", "You are not thirsty any more."][mini(_sips - 1, 2)])

@@ -112,7 +112,7 @@ func test_things_in_the_other_rooms() -> void:
 	fire.call("_light", true)
 	_prop("Globe").call("push")
 	_prop("CardCatalog").call("pull", 5)
-	check(Captions.showing(self).begins_with("IVY"), "the card was not read out")
+	check(Captions.showing(self).begins_with("INTERIORS"), "the card was not read out")
 	_prop("Bookwall").call("_take", game.player)
 	equal(_held().get("id"), &"library_book", "no book in hand")
 	_hands().call("discard")

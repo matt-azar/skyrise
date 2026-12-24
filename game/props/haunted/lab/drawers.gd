@@ -14,13 +14,13 @@ const OUT := 0.86
 const STUCK := 7 # The eighth.
 const ROUNDS := 3
 
-const LABELS: Array[String] = ["UMBRELLAS", "ICE, HAT", "LOAF", "DRAWERS", "SNOW", "MOTHS", "LEFT SHOES", "", "DO NOT WAKE", "HEAVEN, SHORT 2 CENTS", "ECHO", "NIGHT", "MR. FITCH", "SPARE LIGHT", "RIVER"]
+const LABELS: Array[String] = ["UMBRELLAS", "ICE, HAT", "LOAF", "CHEST", "SNOW", "MOTHS", "LEFT SHOES", "", "COT", "DEAD LETTERS", "", "NIGHT", "GOLDFISH", "LAMP", "VACANT"]
 const REMARKS: Array[String] = [
-	"Umbrellas, eleven. One is still wet.", "A block of ice in a top hat. It lifted the brim.", "A loaf of bread, warm. It has been here since 1902.",
-	"A drawer of drawers. The smallest one is locked.", "It is snowing in there. Only in there.", "They were asleep. They go back when it is dark.",
-	"Six left shoes. Somebody hopped home.", "", "A made bed, very small. A card: Back at eight.", "Letters to Heaven, all short two cents.",
-	"Empty. You say hello. It says hello first.", "The night, about a foot of it, neatly folded.", "A goldfish in a monocle. He was a client.",
-	"A light bulb, on. Nobody has found the wire.", "Damp, and the smell of a river. A card.",
+	"Umbrellas.", "A block of ice in a top hat.", "A loaf of bread. It is warm.",
+	"A small chest of drawers.", "It is snowing in the drawer.", "",
+	"Six left shoes.", "The drawer is empty.", "A small bed, made up.", "Letters tied in bundles.",
+	"The drawer is empty.", "", "A goldfish in a bowl.",
+	"A light bulb. It is lit.", "The bottom of the drawer is wet.",
 ]
 
 var opened: Array[bool] = []
@@ -35,7 +35,6 @@ var _wait := 0.0
 var _next := 12.0
 var _snow: CPUParticles3D
 var _fish: Node3D
-var _voice: Voice
 
 
 func _ready() -> void:
@@ -43,7 +42,6 @@ func _ready() -> void:
 	for i: int in COLUMNS * ROWS:
 		_make(i)
 		opened.append(false)
-	_voice = Voice.add_to(self, _middle(STUCK))
 
 
 static func _middle(i: int) -> Vector3:
@@ -254,8 +252,6 @@ func slide_to(i: int, out: bool, silent := false) -> void:
 		Captions.say(self, REMARKS[i])
 	if out and i == 5:
 		FloorManager.when_complete(_let_out)
-	if out and i == 10:
-		sound("haunted_lab_breath", _slides[i].position, -12.0, 1.2)
 	fact("haunted_lab_drawer")
 
 
@@ -292,7 +288,7 @@ func _process(delta: float) -> void:
 ## Number 8 knocks some times from inside.
 func knock(times: int) -> void:
 	_knocks = times
-	_next = 9.0 + times
+	_next = (9.0 if _round > 0 else 40.0) + times # It asks less often until somebody has answered.
 	for i: int in times:
 		get_tree().create_timer(i * 0.42).timeout.connect(func() -> void:
 			sound("haunted_lab_knock", _middle(STUCK), -6.0, randf_range(0.96, 1.03))
@@ -317,23 +313,19 @@ func _judge() -> void:
 	_yours = 0
 	if _knocks == 0:
 		_next = 0.8
-		Captions.say(self, "A pause. Somebody inside is listening.")
+		Captions.say(self, "Nothing happens.")
 		return
 	if count != _knocks:
-		Captions.say(self, "It waits. It knocked %d times." % _knocks)
+		Captions.say(self, "It stays shut. It knocked %d times." % _knocks)
 		_next = 2.0
 		return
 	_round += 1
 	if _round < ROUNDS:
-		Captions.say(self, "Something inside is pleased.")
+		Captions.say(self, "It opens a little and sticks again.")
 		_next = 1.4
 		return
 	freed = true
 	slide_to(STUCK, true)
-	_voice.speak("haunted_lab/drawer")
-	var house := HauntedHouse.of(self)
-	if house != null:
-		house.gutter(to_global(_middle(STUCK)), 6.0)
 	fact("haunted_lab_drawer_freed")
 
 

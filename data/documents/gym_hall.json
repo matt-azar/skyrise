@@ -3,34 +3,34 @@
     "name": "the class list", "style": "typed", "size": [0.27, 0.36], "accent": "2f6f9f",
     "pages": [[
       { "title": "Tumbling and Trampoline", "points": 38 }, { "small": "Instructor: Nadia Fenn        Saturdays, ten o'clock" }, { "line": true },
-      { "columns": [["Peggy", "Fearless. Watch her."], ["Luis", "Points his toes now."], ["Bea T.", "Can do it. Says she can't."], ["Marcus", "Lands like a piano."], ["Ivy", "Present."]], "points": 27 },
+      { "columns": [["Peggy", "Back handspring"], ["Luis", "Cartwheel"], ["Bea T.", "Cartwheel, with help"], ["Marcus", "Forward roll"]], "points": 27 },
       { "gap": 8 },
-      { "text": "Shoes off. Pockets empty. No gum above the waist." },
-      { "text": "If you are scared, say so. Then we go together." },
+      { "text": "Shoes off. Pockets empty. No gum." },
+      { "text": "If you are nervous about a move, tell me and we will do it together." },
       { "gap": 8 },
-      { "hand": "Five on the list. I count six pairs of socks.  N.F.", "points": 42 }
+      { "hand": "Bea is picked up early, at a quarter to eleven.  N.F.", "points": 42 }
     ]]
   },
   "wall_rules": {
     "name": "the climbing rules", "style": "plain", "size": [0.28, 0.37], "paper": "f1ece0", "accent": "2f7fb8", "ink": "1c2b4a",
     "pages": [[
       { "title": "The Wall", "points": 60 }, { "line": true },
-      { "text": "Look where you are going. Then reach.", "points": 34 },
-      { "text": "Big holds rest your arms. Small ones charge rent.", "points": 34 },
-      { "text": "Chalk helps.", "points": 34 },
-      { "text": "Let go whenever you like. The rope knows what to do.", "points": 34 },
+      { "text": "Look for the next hold before you reach.", "points": 34 },
+      { "text": "Rest on the big holds. Small ones tire your arms.", "points": 34 },
+      { "text": "Chalked hands tire more slowly.", "points": 34 },
+      { "text": "You can let go at any time. The rope will hold you.", "points": 34 },
       { "gap": 6 },
       { "columns": [["Sunday", "5.5"], ["Lapwing", "5.8"], ["Nadia's Answer", "5.10"], ["Quiet, Please", "5.11"]], "points": 32 },
       { "gap": 6 },
-      { "small": "Ring the bell at the top. It is what it is for." }
+      { "small": "Ring the bell at the top." }
     ]]
   },
   "abel_rings": {
     "name": "a note about the rings", "style": "note", "size": [0.17, 0.2],
     "pages": [[
       { "hand": "Miss Fenn,", "points": 58 },
-      { "hand": "The rings were going again when I came in. I held them till they stopped.", "points": 58 },
-      { "hand": "They started from the other side.", "points": 58 },
+      { "hand": "I checked the ring straps and the ceiling bolts on Monday. Both are sound.", "points": 58 },
+      { "hand": "The next check is in June.", "points": 58 },
       { "hand": "Mr. Abel", "points": 58 }
     ]]
   },
@@ -38,16 +38,16 @@
     "name": "the score sheet", "style": "typed", "size": [0.21, 0.27], "accent": "2f6f9f",
     "pages": [[
       { "title": "Club Championship", "points": 40 }, { "small": "Judge: N. Fenn        Marks out of ten" }, { "line": true },
-      { "columns": [["Vault", ""], ["  D. Marrow", "6.2"], ["  T. Okoro", "7.1"], ["  R. Kehoe", "4.0"], ["Beam", ""], ["  T. Okoro", "8.3"], ["  O. Bell", "Withdrew"], ["High bar", ""], ["  D. Marrow", "7.7"], ["  No. 0064", "9.9"]], "points": 28 },
+      { "columns": [["Vault", ""], ["  D. Marrow", "6.2"], ["  T. Okoro", "7.1"], ["  R. Kehoe", "4.0"], ["Beam", ""], ["  T. Okoro", "8.3"], ["  O. Bell", "Withdrew"], ["High bar", ""], ["  D. Marrow", "7.7"], ["  T. Okoro", "8.0"]], "points": 28 },
       { "gap": 10 },
-      { "hand": "One tenth off. She let go of the bar and I did not hear her land.", "points": 42 }
+      { "hand": "Vault marks are the better of two tries.", "points": 42 }
     ]]
   },
   "bounce_rules": {
     "name": "the trampoline rules", "style": "plain", "size": [0.36, 0.22], "paper": "1c2b4a", "accent": "7fb9e0", "ink": "f1ece0",
     "pages": [[
       { "title": "One at a Time", "points": 66, "center": true }, { "line": true },
-      { "text": "Push as you sink. Land in the middle. The foam is there for a reason.", "points": 36, "center": true },
+      { "text": "Push as you sink to go higher. Stay in the middle. Climb off on the foam side.", "points": 36, "center": true },
       { "small": "Club record: 40 in a row, N. Fenn", "center": true }
     ]]
   }

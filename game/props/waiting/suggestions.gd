@@ -36,7 +36,7 @@ class Slip extends Control:
 func _ready() -> void:
 	remember()
 	words("SUGGESTIONS", 0.034, Vector3(0, 0.17, 0.1625), Color("efe7d0"), "sign")
-	words("Answered by your next visit", 0.017, Vector3(0, 0.12, 0.1625), Color("d9b98a"), "sign_light")
+	words("Answers are posted above", 0.017, Vector3(0, 0.12, 0.1625), Color("d9b98a"), "sign_light")
 	_slip_paper = Slip.new()
 	_slip = WaitingPanel.make(_slip_paper, Vector2i(720, 508), Vector2(0.24, 0.169), 0.2)
 	_slip.position = Vector3(0, 0.4, 0.24)
@@ -48,7 +48,7 @@ func _ready() -> void:
 	_card.position = Vector3(0.03, 0.65, 0.018)
 	_card.rotation.z = -0.02
 	add_child(_card)
-	_station = station("Make a suggestion", "Type it      [Enter]  Post it      [Esc]  Keep it to yourself", Vector3(0.4, 0.4, 0.24), Vector3(0, 0.2, 0.1), Vector3(0, 0.56, 0.66), Vector3(0, 0.42, 0.1))
+	_station = station("Make a suggestion", "Type it      [Enter]  Post it      [Esc]  Leave", Vector3(0.4, 0.4, 0.24), Vector3(0, 0.2, 0.1), Vector3(0, 0.56, 0.66), Vector3(0, 0.42, 0.1))
 	_station.field_of_view = 46.0
 	_station.began.connect(func() -> void:
 		_typing = ""
@@ -61,14 +61,14 @@ func _ready() -> void:
 	_station.pressed.connect(_on_pressed)
 	handle("Read the card", Vector3(CARD.x, CARD.y, 0.05), _card.position, func(player: Player) -> void:
 		if _reply.is_empty():
-			Captions.say(self, "(A pinned card, still blank.)")
+			Captions.say(self, "(The card is blank.)")
 			return
 		WaitingReader.open(player, 0, func() -> int: return 1, _page))
 	_show_card()
 
 
 func _page(_number: int) -> Control:
-	return DocumentPage.new({"style": "typed", "size": [0.21, 0.297], "pages": [[{"title": "Your suggestion"}, {"hand": _asked, "points": 56}, {"line": true}, {"title": "Our answer"}, {"text": _reply}, {"gap": 20}, {"small": "Suggestions are read in the order they were thought of."}]]}, 0)
+	return DocumentPage.new({"style": "typed", "size": [0.21, 0.297], "pages": [[{"title": "Your suggestion"}, {"hand": _asked, "points": 56}, {"line": true}, {"title": "Our answer"}, {"text": _reply}, {"gap": 20}, {"small": "Suggestions are read on the first Monday of the month."}]]}, 0)
 
 
 func capture() -> Variant:
@@ -134,5 +134,4 @@ func post(text: String) -> void:
 		_slip.hide()
 		_slip.transform = Transform3D(Basis.from_euler(Vector3(-0.35, 0, 0)), Vector3(0, 0.4, 0.24))
 		sound("waiting_cup", Vector3(0, 0.1, 0.1), -8.0, 0.7)
-		_station.leave()
-		Captions.say(self, "(It goes in. It's a while before it lands.)"))
+		_station.leave())

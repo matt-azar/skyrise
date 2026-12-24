@@ -1,11 +1,11 @@
 class_name HauntedLabUrns
 extends HauntedProp
-## Five urns on a shelf, none of them what you think. Lift a lid.
+## Five urns on a shelf. Lift a lid.
 
 const GAP := 0.34
 const INSIDE: Array[Array] = [
-	["AUNT PRU", "Peppermints. Aunt Pru is well, and lives in Yonkers."], ["ASSORTED", "Buttons."], ["COL. BRAND", "Tea. It says so underneath: brand, Colonel's."],
-	["DO NOT OPEN", "A note: I asked nicely."], ["SMALL CHANGE", "Forty cents. For the ferryman, or the streetcar."],
+	["AUNT PRU", "Peppermints."], ["ASSORTED", "Buttons."], ["COL. BRAND", "Tea."],
+	["DO NOT OPEN", "It is empty."], ["CHANGE", "Forty cents in pennies."],
 ]
 
 var _lids: Array[Node3D] = []

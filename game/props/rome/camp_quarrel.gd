@@ -94,7 +94,7 @@ func _begin() -> void:
 	_dagger.visible = false
 	_station.say_hint(START)
 	set_process(true)
-	Captions.offer(self, ["Brutus. You are in the right, and tired of it.", "Cassius. You are owed an answer, and loved."])
+	Captions.offer(self, ["You speak for Brutus.", "You speak for Cassius."])
 
 
 func _stop() -> void:
@@ -255,7 +255,7 @@ func _drink() -> void:
 		await _speak(TENT + "thirsty", false)
 		if mine != _run:
 			return
-	Captions.say(self, "Over the brim, and onto the case of Lucius Pella.")
+	Captions.say(self, "The wine runs over onto the papers.")
 	_station.say_hint("[Space]  Drink it      [Esc]  Leave it")
 	await went_on
 	if mine != _run:

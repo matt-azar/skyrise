@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from d766f6a7c889d97b4dc11f5286196320 as 97b85c86eb76ac021ea04165de68ff99
+; built from 4c917ea842fafa5dd35b77f658272c79 as 085368c6b47f20858c430e96318ebc78
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hotel_carpet.tres" id="ext_2"]
@@ -10312,7 +10312,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.2
 [node name="BallroomLookCostumes" parent="Props" unique_id=972428584 instance=ExtResource("ext_49")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19, 4, -8.3)
 prompt = "Look through the costumes"
-lines = PackedStringArray("Eight costumes for a play with one part.", "The labels all say YOU, in different sizes.", "One of them has just been worn.")
+lines = PackedStringArray("There are eight costumes. Most are suits and overcoats.", "Each one has a paper label with an actor\'s name and an act number.")
 wide = 2.0
 high = 1.2
 middle = 1.2
@@ -10321,7 +10321,7 @@ sound_id = "hotel_coat"
 [node name="BallroomLookCity" parent="Props" unique_id=301158222 instance=ExtResource("ext_49")]
 transform = Transform3D(0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, 0.9975641, 15.4, 4, -13.8)
 prompt = "Look at the painted city"
-lines = PackedStringArray("Painted canvas. The windows are painted too.", "One of the windows wasn\'t lit before.", "You can find this building in it. You can find this window.")
+lines = PackedStringArray("The city is painted on canvas.", "The painter has included this building.")
 wide = 2.4
 high = 2.0
 deep = 0.12
@@ -10330,7 +10330,7 @@ middle = 1.2
 [node name="BallroomLookGarden" parent="Props" unique_id=1690752166 instance=ExtResource("ext_49")]
 transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, 18.7, 4, -14)
 prompt = "Look at the painted garden"
-lines = PackedStringArray("A painted arch. The dark part is only paint.", "The paint is cold.", "Only paint.")
+lines = PackedStringArray("The garden is painted on canvas.", "It is signed in the corner by R. Coyle.")
 wide = 1.7
 high = 2.0
 deep = 0.12
@@ -11606,8 +11606,7 @@ hanging = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45, 13.7, 1.4)
 text = "< 2501 to 2503
 < Ice
-2504 to 2506 >
-Nothing else >"
+2504 to 2506 >"
 width = 0.72
 
 [node name="Common3Console" parent="Props" unique_id=1072652663 instance=ExtResource("ext_132")]
@@ -12427,12 +12426,12 @@ title = "plate warmer"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.35, 0, -14.48)
 doors = "L -0.99 0.37 0.345 0.38 0.56;R -0.6 0.37 0.345 0.38 0.56;L -0.2 0.37 0.345 0.38 0.56;R 0.2 0.37 0.345 0.38 0.56;L 0.6 0.37 0.345 0.38 0.56;R 0.99 0.37 0.345 0.38 0.56;O -0.79 0.765 0.345 0.76 0.17;O 0 0.765 0.345 0.76 0.17;O 0.79 0.765 0.345 0.76 0.17"
 drawer_depth = 0.5
-inside = "String, corks, and a birthday candle.|Whisks, and one key to nothing here.|Spoons. All facing the same way."
+inside = "String, corks and birthday candles.|Whisks and spatulas.|Wooden spoons."
 
 [node name="KitchenCounter2" parent="Props" unique_id=1433371008 instance=ExtResource("ext_219")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.95, 0, -14.48)
 doors = "L -0.99 0.37 0.345 0.38 0.56;R -0.6 0.37 0.345 0.38 0.56;L -0.2 0.37 0.345 0.38 0.56;R 0.2 0.37 0.345 0.38 0.56;L 0.6 0.37 0.345 0.38 0.56;R 0.99 0.37 0.345 0.38 0.56;O -0.79 0.765 0.345 0.76 0.17;O 0 0.765 0.345 0.76 0.17;O 0.79 0.765 0.345 0.76 0.17"
-inside = "Cookie cutters. One is a small person.|Paper cases, and a list of names.|Icing tips."
+inside = "Cookie cutters.|Paper cake cases.|Icing tips."
 
 [node name="KitchenSink" parent="Props" unique_id=1090308899 instance=ExtResource("ext_257")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.15, 0, -14.48)
@@ -12443,12 +12442,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.15, 0, -14.46)
 [node name="KitchenCounter3" parent="Props" unique_id=1433371009 instance=ExtResource("ext_218")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.35, 0, -14.48)
 doors = "L -0.99 0.37 0.345 0.38 0.56;R -0.6 0.37 0.345 0.38 0.56;L -0.2 0.37 0.345 0.38 0.56;R 0.2 0.37 0.345 0.38 0.56;L 0.6 0.37 0.345 0.38 0.56;R 0.99 0.37 0.345 0.38 0.56;O -0.79 0.765 0.345 0.76 0.17;O 0 0.765 0.345 0.76 0.17;O 0.79 0.765 0.345 0.76 0.17"
-inside = "Tea strainers.|Sugar tongs, eleven pairs.|A menu from tomorrow."
+inside = "Tea strainers.|Sugar tongs, eleven pairs.|Old menus."
 
 [node name="KitchenCounter4" parent="Props" unique_id=1433371010 instance=ExtResource("ext_218")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.95, 0, -14.48)
 doors = "L -0.99 0.37 0.345 0.38 0.56;R -0.6 0.37 0.345 0.38 0.56;L -0.2 0.37 0.345 0.38 0.56;R 0.2 0.37 0.345 0.38 0.56;L 0.6 0.37 0.345 0.38 0.56;R 0.99 0.37 0.345 0.38 0.56;O -0.79 0.765 0.345 0.76 0.17;O 0 0.765 0.345 0.76 0.17;O 0.79 0.765 0.345 0.76 0.17"
-inside = "Matches.|Candle ends.|Somebody's reading glasses, still warm."
+inside = "Matches.|Candle ends.|A pair of reading glasses."
 
 [node name="KitchenToaster" parent="Props" unique_id=955542576 instance=ExtResource("ext_277")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.92, -14.43)
@@ -12602,7 +12601,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.
 [node name="KitchenColdCoat" parent="Props" unique_id=1067542743 instance=ExtResource("ext_244")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.83, 0.95, -14.55)
 title = "Look at the coat"
-lines = "A heavy coat for the cold. The name inside is worn away.|A list in the pocket: butter, eggs, a chair, a blanket.|The coat is warm."
+lines = "A heavy coat for the cold room. The name tape is worn away.|There is a list in the pocket: butter, eggs, cream."
 high = 0.95
 deep = 0.3
 
@@ -13607,7 +13606,7 @@ depth = 0.46
 top = 1.17
 face = 0.24
 holds = ["cards", "keys", "cards", "buttons"]
-titles = ["Found", "Lost", "Neither", "Buttons"]
+titles = ["Found", "Lost", "Returned", "Buttons"]
 
 [node name="PhonesBooks" parent="Props" unique_id=1859417363 instance=ExtResource("ext_104")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 0, -4.7)
@@ -13774,7 +13773,6 @@ what = "soap"
 
 [node name="Rooms2401BathMirror" parent="Props" unique_id=1261770457 instance=ExtResource("ext_95")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.835, 9.55, -8.55)
-writing = "welcome back"
 
 [node name="Rooms2401Toilet" parent="Props" unique_id=449774672 instance=ExtResource("ext_432")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -19.33, 8, -7.65)
@@ -14259,7 +14257,6 @@ what = "soap"
 
 [node name="Rooms2405BathMirror" parent="Props" unique_id=1621617629 instance=ExtResource("ext_95")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.115, 9.55, -8.55)
-writing = "4052"
 
 [node name="Rooms2405Toilet" parent="Props" unique_id=1320679252 instance=ExtResource("ext_432")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.62, 8, -7.65)
@@ -14760,7 +14757,6 @@ lands = [0.0, 0.0, 0.8]
 [node name="Rooms2503SheetNothing" parent="Props" unique_id=1396561106 instance=ExtResource("ext_156")]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -3.65, 12, -12.6)
 size = [0.42, 1.2, 0.42]
-finding = "There is nothing under it."
 lands = [0.0, 0.0, 0.1]
 
 [node name="Rooms2504Bed" parent="Props" unique_id=427715374 instance=ExtResource("ext_99")]
@@ -15132,7 +15128,6 @@ what = "soap"
 
 [node name="Rooms2506BathMirror" parent="Props" unique_id=895724191 instance=ExtResource("ext_95")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.115, 13.55, -8.55)
-writing = "still here"
 
 [node name="Rooms2506Toilet" parent="Props" unique_id=271492374 instance=ExtResource("ext_432")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.62, 12, -7.65)
@@ -15279,7 +15274,6 @@ fall = 0.3
 
 [node name="Rooms2407BathMirror" parent="Props" unique_id=1801541215 instance=ExtResource("ext_95")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.1, 9.55, 11.5)
-writing = "for two"
 
 [node name="Rooms2407Soap" parent="Props" unique_id=2089900728 instance=ExtResource("ext_23")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.2, 8.91, 11.28)

@@ -54,7 +54,7 @@ func _process(delta: float) -> void:
 		_shaking = leaning
 		player.rumble = 0.009 if leaning else 0.0
 		if leaning:
-			Captions.say(self, "It takes you by the waist, like a slow dance with a tractor.")
+			Captions.say(self, "The belt shakes you by the waist.")
 	if not running:
 		set_process(false)
 

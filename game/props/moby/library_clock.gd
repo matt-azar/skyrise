@@ -1,6 +1,6 @@
 extends Prop
 ## A clock that stopped at the minute the eighty-fifth chapter was written. Wound,
-## it goes for a little, and then thinks better of it.
+## it goes for a little and stops again.
 
 const STOPPED := 1.0 + 15.25 / 60.0 ## In hours.
 const SECONDS := 9.0

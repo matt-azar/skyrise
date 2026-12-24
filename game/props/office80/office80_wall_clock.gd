@@ -9,7 +9,6 @@ const NEAR := 4.0
 var _second: Node3D
 var _clock := 0.0
 var _push := 0.0
-var _ticks := 0
 
 
 func _ready() -> void:
@@ -44,15 +43,12 @@ func _hand(angle: float, long: float, wide: float, z: float) -> void:
 func _tap(_player: Player) -> void:
 	sound("office80_glass_tap", Vector3(0, 0, FRONT), -6.0)
 	fact("office80_wall_clock")
-	_ticks += 1
 	var steps := create_tween()
 	for i: int in 3:
 		steps.tween_callback(_step.bind(i + 1.0)).set_delay(0.55 if i == 0 else 1.0)
 	steps.tween_callback(func() -> void:
 		sound("office80_tick", Vector3(0, 0, FRONT), -2.0, 0.7)
-		_push = 0.0
-		if _ticks % 3 == 0:
-			Captions.say(self, "(Six minutes past five. It seems surer each time.)")).set_delay(1.3)
+		_push = 0.0).set_delay(1.3)
 
 
 func _step(to: float) -> void:

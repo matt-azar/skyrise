@@ -14,10 +14,10 @@ const LEVELS := 5
 const LABELS: Array[String] = ["A  Birds' nests", "B  Primates", "C  In spirit", "D  Unsorted, 1931", "E  Hall of the Present"]
 ## What can be looked at in each aisle: title, words.
 const FINDS: Array[Array] = [
-	["the nest", "A weaver's nest, folded flat for the move in 1931. It sprang back on its own."],
-	["the hand-drawn label", "\"Handle as though it might wake.\""],
-	["the tall jar", "Lamprey, Hudson River, 1908. The level of the spirit is marked in pencil every year. It has not dropped."],
-	["the smallest box", "Seven keys, each tagged \"Not this one.\""],
+	["the nest", "A weaverbird's nest from Kenya, made of knotted grass."],
+	["the hand-drawn label", "\"Orangutan, Borneo, 1909.\""],
+	["the tall jar", "Lamprey, Hudson River, 1908."],
+	["the smallest box", "Seven keys from the old building."],
 ]
 
 ## Which gap is open. Gap i is to the right of shelf i.
@@ -96,7 +96,7 @@ func roll_to(gap: int) -> void:
 			return
 		if way > 0.0 and _someone_inside(before, gap):
 			way = -1.0
-			Captions.say(self, "Something is in the way. The shelves roll back.")
+			Captions.say(self, "Someone is in the aisle. The shelves roll back.")
 		part = clampf(part + way * get_physics_process_delta_time() / SECONDS, 0.0, 1.0)
 		var eased := smoothstep(0.0, 1.0, part)
 		for i: int in _movers.size():

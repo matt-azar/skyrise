@@ -24,6 +24,6 @@
     {"id": "glass_room", "name": "Glass room", "at": [20.45, 2.8, 2.55], "aim": [21.02, 1.1, -2.0]},
     {"id": "dig", "name": "The dig", "at": [-26.45, 3.7, -8.55], "aim": [-33.5, 1.1, -1.5]},
     {"id": "piles", "name": "Piles", "at": [-20.45, 2.7, 12.48], "aim": [-27.7, 1.1, 15.5]},
-    {"id": "last_room", "name": "Last room", "at": [12.45, 2.7, 15.45], "aim": [16.0, 1.1, 18.0]}
+    {"id": "last_room", "name": "South-east room", "at": [12.45, 2.7, 15.45], "aim": [16.0, 1.1, 18.0]}
   ]
 }

@@ -13,7 +13,7 @@
     { "small": "Not to scale. The real Moon would be seven feet from this Earth, on a flatter path." } ]] },
   "pendulum": { "name": "pendulum plaque", "style": "plaque", "size": [0.36, 0.24], "pages": [[
     { "title": "Foucault's Pendulum" }, { "line": true },
-    { "text": "The swing keeps its line. The Earth turns under it, 9.8 degrees an hour in New York." },
+    { "text": "The pendulum keeps swinging in one line while the Earth turns under it, 9.8 degrees an hour in New York." },
     { "small": "First shown in Paris in 1851. A pair of pegs falls every 15 minutes." } ]] },
   "barograph": { "name": "barograph plaque", "style": "plaque", "size": [0.3, 0.2], "pages": [[
     { "title": "Barograph" }, { "line": true },
@@ -21,5 +21,5 @@
   "clocks": { "name": "clock plaque", "style": "plaque", "size": [0.3, 0.2], "pages": [[
     { "title": "Six Cities" }, { "line": true },
     { "text": "Set each morning by the night keeper, O. Pell." },
-    { "small": "New York has been reported." } ]] }
+    { "small": "The New York clock is waiting for a part." } ]] }
 }

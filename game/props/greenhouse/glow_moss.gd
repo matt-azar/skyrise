@@ -28,7 +28,7 @@ func _grow() -> void:
 			sound("greenhouse_lantern", Vector3.ZERO, -16.0, randf_range(0.7, 0.8))
 		else:
 			sound("greenhouse_ripple", Vector3.ZERO, -26.0, 0.6)
-			Captions.say(self, "Soft, damp, and warmer than it should be."))
+			Captions.say(self, "It is soft and damp."))
 
 
 static func _make(kind: int) -> void:

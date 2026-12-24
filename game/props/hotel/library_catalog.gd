@@ -5,22 +5,22 @@ const COLUMNS := 4
 const ROWS := 4
 const SIZE := Vector3(0.27, 0.15, 0.3)
 const CARDS: Array[Array] = [
-	["A to AL", "ALONE, On Being. See also: COMPANY."],
-	["AM to BE", "BEDS, Other people's. Two volumes, one missing."],
-	["BI to CA", "BIRDS. One of them returned late."],
-	["CE to CO", "COMPANY, On Having. See also: ALONE."],
-	["CR to DO", "DOORS that were there before. 14 entries. The last is in fresh ink."],
-	["DR to EL", "ELEVATORS, Affection for."],
-	["EM to FO", "EVENHOLM, The. See: AROUND YOU."],
-	["FR to GR", "GUESTS, Former. Card is worn smooth."],
-	["GU to HO", "HOW TO LEAVE A PARTY. On loan since 1931."],
-	["HU to IV", "IVY. No books. Somebody has clipped a string of high scores to the card."],
-	["JA to LA", "LAMPS, Conversations with."],
-	["LE to MA", "LOST PROPERTY, Poems about."],
-	["ME to NO", "NOBODY. By the same author: NOBODY ELSE."],
+	["A to AL", "ALASKA, Travels in. Top shelf."],
+	["AM to BE", "BEES, The Keeping of. Two volumes. Volume two is missing."],
+	["BI to CA", "BIRDS of the Upper Floors. Due back on the 14th."],
+	["CE to CO", "CHESS, Openings and endings."],
+	["CR to DO", "DOORS and locks, Repair of. 14 entries."],
+	["DR to EL", "ELEVATORS, A short history of."],
+	["EM to FO", "EVENHOLM, The. See also: HOTELS."],
+	["FR to GR", "GHOST stories. Ask at the desk."],
+	["GU to HO", "HOTELS, Management of. On loan since 1931."],
+	["HU to IV", "INSECTS of New York State."],
+	["JA to LA", "LAMPS, Oil and gas."],
+	["LE to MA", "MAPS. The atlas is on the large table."],
+	["ME to NO", "NAPOLEON, Life of. Four volumes."],
 	["OB to RA", "The drawer is full of keys. None of them have tags."],
-	["RE to ST", "READER, This. One card, blank, with a clean new edge."],
-	["SU to Z", "YOU. See: the chair by the window."],
+	["RE to ST", "STAIRCASES, Building of."],
+	["SU to Z", "WINDOWS, Washing of. With diagrams."],
 ]
 
 var _drawers: Array[Node3D] = []

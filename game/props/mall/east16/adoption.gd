@@ -1,15 +1,14 @@
 extends Prop
-## The adoption board. Choose a card and somebody goes home with you, in a
-## carrier that is heavier than it looks.
+## The adoption board. Choose a card and take that pet home in a carrier.
 
 const Stock := preload("res://game/props/mall/east16/stock.gd")
 const PETS: Array[Dictionary] = [
-	{"name": "Pip", "looks": ["Two blankets and a small breath.", "Nothing. Then the nothing yawns.", "Pip is asleep. You can tell by how quiet it isn't."]},
-	{"name": "Duchess", "looks": ["She has her back to you. You are certain of it.", "You are being ignored, expertly.", "One of the bars is warm where she leans."]},
-	{"name": "Biscuit", "looks": ["Something wags. The whole carrier wags.", "The latch is wet.", "He would like to be let out, in, and out."]},
-	{"name": "Mr. Hollis", "looks": ["Hair, mostly.", "More hair than there was.", "He sheds on you through the bars."]},
-	{"name": "Echo", "looks": ["You say hello. After a while, something says hello.", "Too dark to see. It smells of rain.", "She is on the other side of whatever you are looking at."]},
-	{"name": "No. 57", "looks": ["It looks out.", "It has been looking out for some time.", "It seems to know the way home."]},
+	{"name": "Pip", "look": "Two blankets, folded over."},
+	{"name": "Duchess", "look": "A cushion with a dent in it."},
+	{"name": "Biscuit", "look": "A towel and a chewed rope."},
+	{"name": "Mr. Hollis", "look": "A blanket covered in gray hair."},
+	{"name": "Echo", "look": "It is too dark to see the back."},
+	{"name": "No. 57", "look": "Straw, and a dish of water."},
 ]
 const COLUMNS := 3
 const CELL := Vector2(0.4, 0.5)
@@ -68,7 +67,7 @@ func adopt() -> void:
 	var pet := PETS[chosen]
 	var id := String(pet.name)
 	if id in gone:
-		Captions.say(self, "%s has a home now. It is wherever you left it." % id)
+		Captions.say(self, "%s has already been adopted." % id)
 		return
 	gone.append(id)
 	_stamps[chosen].visible = true
@@ -78,7 +77,7 @@ func adopt() -> void:
 	var by := _station.player
 	_station.leave()
 	Hands.of(by).take(_carrier(pet))
-	Captions.say(self, "%s is yours. There is no need to thank us. Please don't bring back the carrier." % id, 5.0)
+	Captions.say(self, "You adopted %s. You can keep the carrier." % id, 5.0)
 
 
 func _on_pressed(event: InputEvent) -> void:
@@ -108,29 +107,7 @@ func _carrier(pet: Dictionary) -> Held:
 	words(String(pet.name).to_upper(), 0.026, Vector3(0, 0.052, 0.192), Color("f4ead8"), "round", held)
 	held.pose = Transform3D(Basis(Vector3.UP, 0.5), Vector3(0.24, -0.47, -0.62))
 	held.verb = "Look inside"
-	held.data = {"look": 0}
 	held.on_use = func(player: Player) -> void:
-		var looks: Array = pet.looks
-		Captions.say(player, looks[int(held.data.look) % looks.size()])
-		held.data.look = int(held.data.look) + 1
-		Sounds.play(player.camera, "mall_scratch" if int(held.data.look) % 2 else "mall_rustle_1", Vector3(0.2, -0.3, -0.4), -12.0)
-	var stir := Stir.new()
-	held.add_child(stir)
+		Captions.say(player, String(pet.look))
+		Sounds.play(player.camera, "mall_rustle_1", Vector3(0.2, -0.3, -0.4), -12.0)
 	return held
-
-
-## Now and then whoever is inside turns round.
-class Stir extends Node:
-	var _wait := 8.0
-	var _left := 0.0
-
-	func _process(delta: float) -> void:
-		var held := get_parent() as Held
-		_wait -= delta
-		if _wait < 0.0:
-			_wait = randf_range(14.0, 30.0)
-			_left = 0.8
-			Sounds.play(held, "mall_rustle_%d" % (randi() % 3), Vector3.ZERO, -14.0, 0.8)
-		if _left > 0.0:
-			_left = maxf(_left - delta, 0.0)
-			held.rotation.z = sin(_left * 26.0) * 0.05 * _left

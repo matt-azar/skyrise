@@ -36,7 +36,7 @@ func _take(player: Player) -> void:
 	held.pose = Transform3D(Basis.IDENTITY, Vector3(0.17, -0.24, -0.42))
 	PierFood.edible(held, "Suck on it", 4, "moby_town_sip", func(left: int) -> void:
 		shown.scale = Vector3.ONE * (0.4 + left * 0.15)
-		Captions.say(self, ["", "It is mostly gone. So is the feeling in your fingers.", "It tastes of roof.", "Cold."][left]))
+		Captions.say(self, ["", "Most of the icicle has melted.", "It tastes a little of the roof.", "It is very cold."][left]))
 	Hands.of(player).take(held)
 	get_tree().create_timer(BACK_SECONDS, false).timeout.connect(func() -> void:
 		if is_instance_valid(ice):

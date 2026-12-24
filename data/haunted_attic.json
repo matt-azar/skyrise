@@ -1,41 +1,41 @@
 {
  "hints": {
-  "josiah": "An old man in black is waiting to begin. He has everything but a service.",
-  "adelaide": "She will not ask twice. Sit with her until the clock strikes.",
-  "ambrose": "A man of science wants one spark. Below, where the tiles are.",
-  "tansy": "Thirteen plates. Count them. Count them again.",
-  "pip": "Eight years old, and very good at hiding. She would like you to be better.",
-  "odile": "There is a waltz in this house without an ending. Try the music room.",
-  "finch": "A liar wants to tell the truth once. Empty chair, green lamp, and a clean plate."
+  "josiah": "Josiah Merrow wants a last service in the chapel.",
+  "adelaide": "Adelaide Merrow wants company in her bedroom until the clock strikes.",
+  "ambrose": "Dr. Ambrose Merrow wants one spark in the laboratory, below.",
+  "tansy": "Mrs. Tansy wants thirteen places laid in the kitchen.",
+  "pip": "Pip Merrow is hiding near the nursery. She is eight.",
+  "odile": "Mademoiselle Odile wants the end of her waltz. Try the music room.",
+  "finch": "Mr. Finch wants one honest picture. Empty chair, green lamp, clean plate."
  },
  "fortunes": [
-  "You will take the elevator. It will take you back.",
-  "A tall building will come between you and the weather.",
-  "You have left a light on. It was not on when you left it.",
-  "Someone thinks of you often. They are two floors down.",
-  "Beware of the third step from the top. There are only ever two.",
-  "You will find what you lost. It will be a button.",
-  "Your lucky number is the floor between the others.",
-  "A stranger will do you a kindness and be gone when you look up.",
-  "Do not count the sheets. If you have counted, do not count again.",
-  "You will live a long time in a small room with a good view.",
-  "Tonight you will dream of an attic. You will have been dusting it.",
-  "The cards are blank. That is the best fortune there is."
+  "A letter is on its way to you.",
+  "You will be lucky in business before the spring.",
+  "You will make a journey over water.",
+  "An old friend will write to ask a favor.",
+  "Beware of a dark staircase.",
+  "You will find something that you lost last winter.",
+  "Your lucky number is 14.",
+  "A stranger will do you a kindness.",
+  "You will move to a smaller house and be happy in it.",
+  "You will live to be old.",
+  "You will be asked a question on a Thursday. Say yes.",
+  "Money is coming to you from the west."
  ],
  "pigeon": [
-  "To the lady at number 9: your husband left on Tuesday. He is still leaving. Please advise.",
-  "Twelve pigeons out, thirteen back. Do we feed the extra?",
-  "The house is at floor 40 and rising. The cook sends up for lard.",
-  "Wish you were here. You were, a minute ago."
+  "To Mrs. Pell, 9 Merrow Lane: train delayed at Albany. Home Tuesday. H. Pell.",
+  "Twelve pigeons sent, thirteen came back. Please tell me whose the last one is.",
+  "The house is at floor 40. Mrs. Tansy's kitchen needs lard and two sacks of flour.",
+  "Arrived safely. Rain all week. Love to Mother."
  ],
  "buttons": [
   "Mother-of-pearl, from a christening gown.",
-  "A coachman's. There is a little hearse on it.",
-  "A policeman's. It is a long story, and he never told it.",
-  "Bone. Best not to ask whose.",
-  "Glass, with a violet in it. It was never sewn on.",
-  "It matches one you are missing.",
-  "Black. Black. Black. A house can only use so many.",
-  "This one is warm."
+  "A coachman's button, with a hearse on it.",
+  "A policeman's button. New York, 1870s.",
+  "A bone button, from a shirt.",
+  "A glass button with a violet in it.",
+  "A brass button, from a boy's jacket.",
+  "A black button, from a mourning coat.",
+  "A plain tin button."
  ]
 }

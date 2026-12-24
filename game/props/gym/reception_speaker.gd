@@ -1,7 +1,7 @@
 class_name GymSpeaker
 extends Prop
 ## A loudspeaker in the ceiling. An announcement comes from the one nearest the
-## player, as only the player is there to hear it.
+## player.
 
 const GROUP := &"gym_speakers"
 

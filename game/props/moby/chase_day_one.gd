@@ -61,7 +61,7 @@ func run_row(delta: float) -> void:
 func enter_hush() -> void:
 	h.rowing = false
 	h.say("starbuck_look_out", true)
-	h.hint("Ship oars. Hush.   Space, slowly: paddle.")
+	h.hint("Ship oars and keep quiet.   Space, slowly: paddle.")
 
 
 func run_hush(delta: float) -> void:
@@ -171,7 +171,7 @@ func run_wait(delta: float) -> void:
 
 func enter_rises() -> void:
 	h.sound("clicks_deep")
-	h.hint("Something white. Look down, to starboard.")
+	h.hint("Look down, to starboard.")
 	_whirled = 0.0
 
 

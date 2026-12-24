@@ -260,16 +260,11 @@ def penthouse_cello_a():
     return _cello(57)
 
 
-def penthouse_hum_answer():
-    """The next four bars, hummed from another room."""
-    return band(room(strip(hum, tune(-6, -12, 0.6, 6, 18) + [(12, 65, 3, 0.4)], 16, 66), 1.8, 0.6, 1600), 90, 1500)
-
-
 def penthouse_sip():
     return mix(0.8, (0, band(noise(0.35), 1200, 5000) * np.linspace(0, 1, int(0.35 * RATE)) ** 2, 0.35), (0.62, ring(1900, GLASS, 0.15), 0.4))
 
 
-LOUD = {"loop_penthouse_static": 0.35, "loop_penthouse_crackle": 0.45, "loop_penthouse_carrier": 0.35, "penthouse_hum_answer": 0.45}
+LOUD = {"loop_penthouse_static": 0.35, "loop_penthouse_crackle": 0.45, "loop_penthouse_carrier": 0.35}
 SMALL = {"loop_penthouse_music_box": 0, "loop_penthouse_band": 0}
 
 

@@ -133,12 +133,6 @@ def mall_magic_chime():
     return room(mix(2.6, *[(i * 0.42, vibes(n, 1.0, 0.8), 0.9) for i, n in enumerate((79, 76, 72, 67))]), 1.4, 0.4)
 
 
-def loop_mall_magic_phone():
-    s = 1.2
-    x = sum(np.sin(2 * np.pi * p * times(s)) * v for p, v in ((440, 0.4), (880, 0.3), (1320, 0.5), (2210, 0.4)))
-    return np.concatenate([shape(x * (0.55 + 0.45 * np.sign(sine(22, s))), 0.01, 0.12), silence(1.6)])
-
-
 def mall_magic_keys():
     return mix(0.6, *[(i * 0.05 + 0.03 * dice.random(), ring(dice.uniform(3000, 5600), METAL, 0.18), 0.5 - 0.04 * i) for i in range(8)])
 

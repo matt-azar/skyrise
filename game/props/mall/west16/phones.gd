@@ -1,23 +1,15 @@
 extends Prop
-## Four cordless phones on show. One rings now and then. Any number can be
-## dialed, and the ones on the posters are answered.
+## Four cordless phones on show. Any number can be dialed, and the ones on the
+## posters are answered.
 
 const Squash := preload("res://game/props/mall/west16/squash.gd")
-const RINGS := 4
-const LINES: Array[String] = ["phone_1", "phone_2", "phone_3", "phone_4", "phone_5"]
 const LONG := 7
-
-var ringing := false
 
 var _station: PropStation
 var _screen: Label3D
 var _voice: Voice
-var _light: MeshInstance3D
 var _handset: Node3D
 var _digits := ""
-var _line := 0
-var _until := 9.0 # Seconds beside the phones before the first call.
-var _left := 0
 var _calling := 0 # Counts calls, so that an old one stops.
 
 
@@ -31,8 +23,6 @@ func _ready() -> void:
 		box(Vector3(0.011, 0.009, 0.004), Vector3((i % 3 - 1) * 0.015, 0.135 - i / 3 * 0.0155, 0.018), "#4a2246 r0.5", _handset)
 	Squash.parts(_handset)
 	_screen = words("", 0.011, Vector3(0, 0.172, 0.0195), Color("a0ffb8"), "terminal", _handset)
-	_light = box(Vector3(0.012, 0.008, 0.006), Vector3(0, 0.198, 0.018), "#ff3030 g3", _handset)
-	_light.hide()
 	_voice = Voice.add_to(self, Vector3(0.27, 1.1, 0.1), -4.0)
 	_voice.earshot = 6.0
 	_station = station("Pick up a phone", "[0] to [9]  Dial      [Space]  Hang up      [Esc]  Put it back", Vector3(0.8, 0.36, 0.2), Vector3(0.0, 1.05, 0.06), Vector3(0.27, 1.2, 0.36), Vector3(0.27, 1.06, 0.02))
@@ -94,14 +84,7 @@ func _on_key(event: InputEvent) -> void:
 func _pick_up() -> void:
 	_digits = ""
 	_screen.text = "READY"
-	if ringing:
-		_stop_ringing()
-		_screen.text = "INCOMING"
-		_digits = "-------"
-		_voice.speak("mall_west16/" + LINES[_line])
-		_line = (_line + 1) % LINES.size()
-	else:
-		sound("mall_key", Vector3(0.27, 1.1, 0.1), -12.0)
+	sound("mall_key", Vector3(0.27, 1.1, 0.1), -12.0)
 
 
 func _hang_up() -> void:
@@ -109,30 +92,3 @@ func _hang_up() -> void:
 	_digits = ""
 	_voice.quiet()
 	_screen.text = ""
-
-
-func _stop_ringing() -> void:
-	ringing = false
-	_light.hide()
-	_until = randf_range(70.0, 140.0)
-
-
-func _process(delta: float) -> void:
-	_until -= delta
-	if _until > 0.0 or _station.in_use():
-		return
-	var player := get_tree().get_first_node_in_group(&"player") as Node3D
-	if player == null or player.global_position.distance_to(global_position) > 9.0:
-		_until = 3.0
-		return
-	if not ringing:
-		ringing = true
-		_left = RINGS
-	if _left == 0:
-		_stop_ringing()
-		return
-	_left -= 1
-	_until = 3.0
-	_light.show()
-	sound("mall_phone_ring", Vector3(0.27, 1.1, 0.1), -5.0)
-	get_tree().create_timer(1.6, false).timeout.connect(_light.hide)

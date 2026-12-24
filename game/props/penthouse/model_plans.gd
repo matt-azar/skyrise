@@ -104,7 +104,7 @@ class Drawing extends Control:
 		var deco := Lettering.font("deco")
 		draw_string(deco, Vector2(60, size.y - 62), "PENTHOUSE", HORIZONTAL_ALIGNMENT_LEFT, -1, 58, LINE)
 		draw_string(serif, Vector2(470, size.y - 66), "Lower storey, level 80" if storey == 0 else "Upper storey", HORIZONTAL_ALIGNMENT_LEFT, -1, 32, LINE)
-		draw_string(hand, Vector2(size.x - 420, size.y - 60), "made for two.  A.V.", HORIZONTAL_ALIGNMENT_RIGHT, 370, 50, PENCIL)
+		draw_string(hand, Vector2(size.x - 420, size.y - 60), "checked, A.V.", HORIZONTAL_ALIGNMENT_RIGHT, 370, 50, PENCIL)
 
 	func _draw_tower() -> void:
 		var serif := Lettering.font("serif")
@@ -138,5 +138,5 @@ class Drawing extends Control:
 			draw_line(Vector2(middle + 0.3 * unit, y), Vector2(middle + 0.44 * unit, y), LINE, 2.0)
 			draw_string(serif, Vector2(middle + 0.47 * unit, y + 9), "%s   %s" % [stop.label, Visited.name_of(stop)], HORIZONTAL_ALIGNMENT_LEFT, -1, 30, LINE)
 		draw_string(hand, Vector2(70, foot - 2.4 * unit), "no stairs drawn", HORIZONTAL_ALIGNMENT_LEFT, -1, 50, PENCIL)
-		draw_string(hand, Vector2(70, foot - 2.4 * unit + 54), "past 80. Built anyway.", HORIZONTAL_ALIGNMENT_LEFT, -1, 50, PENCIL)
+		draw_string(hand, Vector2(70, foot - 2.4 * unit + 54), "above 80", HORIZONTAL_ALIGNMENT_LEFT, -1, 50, PENCIL)
 		draw_string(Lettering.font("deco"), Vector2(60, size.y - 62), "THE TOWER, 1 : 100", HORIZONTAL_ALIGNMENT_LEFT, -1, 58, LINE)

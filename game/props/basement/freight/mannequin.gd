@@ -1,13 +1,17 @@
 class_name FreightMannequin
 extends Prop
-## A shop mannequin. It turns toward the player, only ever unseen.
+## A shop mannequin. Left out of sight for a while it turns a few
+## degrees toward the player, and never far from where it began.
 
 const NEAR := 16.0
+const WAIT := 45.0 # Seconds out of sight before each turn.
+const STEP := 0.09
+const FARTHEST := 0.4
 
 @export var hat := "fedora"
 
 var _body: Node3D
-var _seen := true
+var _unseen := 0.0
 
 
 func _ready() -> void:
@@ -21,18 +25,18 @@ func _ready() -> void:
 	Blocks.add_shape(self, "Solid", Vector3(0.36, 1.8, 0.36), Vector3(0, 0.9, 0))
 
 
-func _process(_delta: float) -> void:
-	if Engine.get_process_frames() % 10 != 0:
-		return
+func _process(delta: float) -> void:
 	var eyes := get_viewport().get_camera_3d()
 	if eyes == null or eyes.global_position.distance_squared_to(global_position) > NEAR * NEAR:
 		return
 	var way := global_position + Vector3.UP * 1.3 - eyes.global_position
 	var seen := (-eyes.global_basis.z).dot(way.normalized()) > 0.25
-	if not seen:
+	_unseen = 0.0 if seen else _unseen + delta
+	if _unseen > WAIT:
+		_unseen = 0.0
 		var here := to_local(eyes.global_position)
-		var wanted := atan2(here.x, here.z)
-		_body.rotation.y = lerp_angle(_body.rotation.y, wanted, 0.12)
+		var wanted := clampf(atan2(here.x, here.z), -FARTHEST, FARTHEST)
+		_body.rotation.y = move_toward(_body.rotation.y, wanted, STEP)
 
 
 func faces() -> float:

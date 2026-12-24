@@ -6,10 +6,10 @@ const STEMS := 9
 const FRESH: Array[Color] = [Color("f2dcd8"), Color("f4efe2"), Color("e8bfc0")]
 const DRY := Color("8a6f4c")
 const LINES: Array[String] = [
-	"They smell of nothing at all, but politely.",
-	"The same flowers. They have started to lean.",
-	"A little like paper. A little like tea.",
-	"They lasted very well, for flowers nobody had smelled.",
+	"The flowers are fresh. They have no scent.",
+	"The flowers have started to droop.",
+	"The flowers are dry.",
+	"The flowers are dry and most of the petals have dropped.",
 ]
 
 @export var mouth := 0.3 ## How high the vase is.

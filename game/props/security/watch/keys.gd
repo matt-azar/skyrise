@@ -1,14 +1,9 @@
 extends Prop
-## The key cabinet. Every hook has a tag, one hook has only a tag, and one key
-## fits the desk.
+## The key cabinet. Every hook has a tag, and one key fits the desk.
 
-const TAGS: Array[String] = ["ROOF", "ROOF?", "YARD", "TAPES", "SWITCHES", "LOCKERS", "KITCHEN", "DESK", "CELL 41", "CELL 42", "ELEVATOR", "IVY",
-		"WARDEN", "SPARE", "SPARE'S SPARE", "BASEMENT", "33", "13½", "MAIL", "GATE"]
-const LOOKS := {"ROOF": "The roof key. It is warm.", "ROOF?": "Somebody was not sure either.", "ELEVATOR": "The elevator has no keyhole. The key is worn smooth.",
-		"13½": "Half a key.", "33": "Heavy, and very clean.", "WARDEN": "Copied from a copy. The Warden has the copy.", "BASEMENT": "A tag, and a long, rusty key. It goes back on its hook.",
-		"GATE": "It is stamped DO NOT DUPLICATE. So is the one behind it."}
+const TAGS: Array[String] = ["ROOF", "ROOF DOOR", "YARD", "TAPES", "SWITCHES", "LOCKERS", "KITCHEN", "DESK", "CELL 41", "CELL 42", "ELEVATOR", "MAIL ROOM",
+		"WARDEN", "SPARE 1", "SPARE 2", "BASEMENT", "STAIR A", "STAIR B", "MAILBOX", "GATE"]
 const DESK := 7
-const IVY := 11
 
 var is_open := false
 
@@ -27,15 +22,14 @@ func _ready() -> void:
 		words(TAGS[i], 0.015, at + Vector3(0, 0.032, -0.0045), Color("26241f"), "typed")
 		var key := pivot(at + Vector3(0, 0, 0.008))
 		_keys.append(key)
-		if i != IVY:
-			_draw_key(key, i)
+		_draw_key(key, i)
 		var hook := handle("Look at key: " + TAGS[i].capitalize(), Vector3(0.14, 0.14, 0.05), at + Vector3(0, -0.025, 0.02), _look.bind(i))
 		hook.name = "Hook%d" % i
 		_hooks.append(hook)
 	_door = pivot(Vector3(-0.4, 1.47, 0.112))
 	rounded(Vector3(0.8, 0.7, 0.016), 0.004, Vector3(0.4, 0, 0), "#4a5f57 r0.5", _door)
 	words("KEYS", 0.07, Vector3(0.4, 0.2, 0.01), Color("e0a040"), "sign", _door)
-	words("SIGN FOR IT. BRING IT BACK.", 0.022, Vector3(0.4, 0.12, 0.01), Color("d9d0b6"), "sign", _door)
+	words("SIGN FOR EACH KEY YOU TAKE.", 0.022, Vector3(0.4, 0.12, 0.01), Color("d9d0b6"), "sign", _door)
 	rounded(Vector3(0.02, 0.08, 0.025), 0.006, Vector3(0.74, 0, 0.018), "brass", _door)
 	_handle = handle("", Vector3(0.8, 0.7, 0.05), Vector3(0.4, 0, 0.01), func(_player: Player) -> void: _swing(not is_open), _door)
 	_handle.name = "Door"
@@ -76,12 +70,10 @@ func _look(player: Player, i: int) -> void:
 			key.pose = Transform3D(Basis.from_euler(Vector3(-0.3, 0.4, 0.3)), Vector3(0.14, -0.2, -0.32))
 			Hands.of(player).take(key)
 		else:
-			Captions.say(self, "The desk key is out.")
+			Captions.say(self, "The desk key has been taken out.")
 		_show_desk_key()
-	elif i == IVY:
-		Captions.say(self, "No key. The hook is polished from use.")
 	else:
-		Captions.say(self, String(LOOKS.get(TAGS[i], "It fits something. It goes back on its hook.")))
+		Captions.say(self, "The tag says %s. You put the key back on its hook." % TAGS[i])
 
 
 func _show_desk_key() -> void:

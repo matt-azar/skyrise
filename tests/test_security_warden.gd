@@ -149,7 +149,7 @@ func test_security_warden_rooms() -> void:
 		cabinet.call(&"play", i)
 	await _walk_to(Vector3(-13.75, 0.02, -7.15))
 	var tubes := _prop("WardenTubes")
-	await use(tubes.get_node(^"Tube4") as Interactable, "the tube with no name")
+	await use(tubes.get_node(^"Tube4") as Interactable, "the tube to the kitchen")
 	var voice := tubes.get(&"_voice") as Voice
 	await wait_until(func() -> bool: return voice.line == "security_warden/tube_other_1", 5.0, "an answer")
 	await _walk_to(Vector3(-15.9, 0.02, 13.3))
@@ -165,7 +165,7 @@ func test_security_warden_rooms() -> void:
 	equal(supper.get(&"bites"), 3, "bites after loading")
 	supper.call(&"_lift", false)
 	supper.call(&"_lift", true)
-	equal(supper.get(&"bites"), 0, "a new sandwich")
+	equal(supper.get(&"bites"), 3, "bites after covering the plate")
 	var decanter := _prop("WardenSideboard")
 	for i: int in 13:
 		decanter.call(&"_use")

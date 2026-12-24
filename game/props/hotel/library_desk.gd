@@ -117,4 +117,4 @@ func _pull() -> void:
 	_drawer_handle.prompt = "Close the drawer" if _is_open else "Open the drawer"
 	create_tween().tween_property(_drawer, "position:z", 0.56 if _is_open else 0.33, 0.4).set_trans(Tween.TRANS_SINE)
 	if _is_open:
-		Captions.say(self, "More paper, and a small red box of pen nibs. Every nib is worn on the same side.")
+		Captions.say(self, "There is more paper in here, and a box of pen nibs.")

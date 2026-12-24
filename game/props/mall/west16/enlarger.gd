@@ -104,11 +104,11 @@ func finish() -> void:
 	var player := _station.player
 	sound("mall_slosh", TRAY, -8.0, 1.2)
 	var dark := clampf(strength - 1.0, -0.9, 1.0) # More light, blacker paper.
-	var words_for := "Just right. Hang it somewhere."
+	var words_for := "The print came out well."
 	if dark < -0.35:
-		words_for = "Pale. It wanted more light, or more time."
+		words_for = "The print is too pale. Give it more light or more time in the tray."
 	elif dark > 0.4:
-		words_for = "It went dark. Something is still in there."
+		words_for = "The print is too dark. Give it less light or take it out sooner."
 	if player != null:
 		_station.leave()
 		Hands.of(player).take(Photos.held(Photos.with_look(_source(), {"grey": 1.0, "dark": dark, "warm": 0.0}), "Enlargement"))

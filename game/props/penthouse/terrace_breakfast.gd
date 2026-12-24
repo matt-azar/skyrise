@@ -49,7 +49,7 @@ func _show() -> void:
 
 func _drink(which: int) -> void:
 	if _full[which] < 0.05:
-		Captions.say(self, "Empty, and clean. It was never used." if which == 1 else "Empty. There is more in the pot.")
+		Captions.say(self, "This cup is clean." if which == 1 else "This cup is empty. There is more in the pot.")
 		return
 	_full[which] = maxf(_full[which] - 0.45, 0.0)
 	sound("slurp", CUPS[which], -14.0, 0.9)

@@ -1,6 +1,6 @@
 class_name HauntedAudience
 extends HauntedProp
-## The people in the music room's chairs, seen only by spirit light. The origin
+## A few people in the music room's chairs, seen only by spirit light. The origin
 ## is the first chair, and they face -Z.
 
 @export var across := 4
@@ -8,7 +8,7 @@ extends HauntedProp
 @export var step_x := 0.72
 @export var step_z := 0.95
 
-const PALE := "#c4f2e2 r1 g0.55 a0.3"
+const PALE := "#c4f2e2 r1 g0.55 a0.2"
 
 
 func _ready() -> void:
@@ -16,7 +16,7 @@ func _ready() -> void:
 	dice.seed = 1902
 	for row: int in rows:
 		for column: int in across:
-			if dice.randf() < 0.2: # Somebody couldn't come.
+			if dice.randf() < 0.7: # Most of the chairs are empty.
 				continue
 			var sitter := pivot(Vector3(column * step_x, 0, row * step_z))
 			sitter.rotation.y = PI + dice.randf_range(-0.12, 0.12)
@@ -42,5 +42,5 @@ func _build(at: Node3D, kind: int) -> void:
 			part(HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0.1), Vector2(0.08, 0.09), Vector2(0.1, 0.01), Vector2(0.24, 0.02), Vector2(0.24, 0), Vector2(0, 0)]), Blocks.material(PALE), 20), Vector3(0, 1.32, 0), at)
 		1:
 			part(HauntedShapes.sphere(Vector3(0.11, 0.1, 0.11), Blocks.material(PALE), 12), Vector3(0, 1.38, -0.05), at)
-		2: # A top hat, which nobody behind forgives.
+		2: # A top hat.
 			part(HauntedShapes.lathe(PackedVector2Array([Vector2(0, 0.19), Vector2(0.095, 0.19), Vector2(0.085, 0.01), Vector2(0.14, 0.012), Vector2(0.14, 0), Vector2(0, 0)]), Blocks.material(PALE), 20), Vector3(0, 1.33, 0), at)

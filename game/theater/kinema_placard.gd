@@ -5,21 +5,21 @@ extends Prop
 ## Title, date and words, by exhibit.
 const CARDS: Dictionary[String, Array] = {
 	"cabinet": ["The Cabinet of\nMoving Pictures", "Second floor of the Halcyon",
-			"Everything here pretends to move. Nothing here does. The rest is done by your eye, which would rather be fooled than see a gap.\n\nPlease touch the exhibits. They were made for hands."],
+			"These machines show still pictures one after another, quickly enough that they seem to move. All of them are older than the movie projector.\n\nPlease touch the exhibits."],
 	"zoetrope": ["Zoetrope", "Described 1834. Sold as a toy from 1866.",
-			"William George Horner called his the Daedaleum, and nobody bought one. William Lincoln patented this kind in the United States in 1867, and Milton Bradley sold it.\n\nLook through the slots, not over the rim. The dog's strip has one picture too many, so he wanders."],
+			"William George Horner called his the Daedaleum. William Lincoln patented this kind in the United States in 1867, and Milton Bradley sold it.\n\nLook through the slots, not over the rim. The dog's strip has 13 pictures for 12 slots, so he moves around the drum."],
 	"phenakistoscope": ["Phenakistoscope", "Belgium and Vienna, 1833",
-			"Joseph Plateau and Simon Stampfer each made one within weeks of the other. Neither had heard of the other.\n\nStand behind the disc and watch the mirror through the slots. Only one person can see it at a time. These three discs were printed in Vienna."],
+			"Joseph Plateau and Simon Stampfer each made one within weeks of the other. Each worked without knowing of the other.\n\nStand behind the disc and watch the mirror through the slots. Only one person can see it at a time. These three discs were printed in Vienna."],
 	"horse": ["The Horse in Motion", "Palo Alto, June 19, 1878",
-			"Twelve cameras in a row took one stride of the mare Sallie Gardner, about a twenty-fifth of a second apart. Leland Stanford paid for it. The photographer was Eadweard Muybridge.\n\nIn plates 2 and 3 all four feet are off the ground. In plate 12 she has stopped. Stop cranking and she will too."],
+			"Twelve cameras in a row took one stride of the mare Sallie Gardner, about a twenty-fifth of a second apart. Leland Stanford paid for it. The photographer was Eadweard Muybridge.\n\nIn plates 2 and 3 all four feet are off the ground. In plate 12 she has stopped."],
 	"lantern": ["Magic Lantern", "In use from about 1659",
-			"Christiaan Huygens had one by 1659 and drew Death taking off his own head for it. He was later embarrassed by the whole thing.\n\nThe chromatrope, two painted glasses turned against each other, was on show in London by 1841. One of these slides came without a label."],
+			"Christiaan Huygens had one by 1659 and drew Death taking off his own head for it. In 1662 he asked his brother to disable one that he had promised their father.\n\nThe chromatrope, two painted glasses turned against each other, was on show in London by 1841."],
 	"thaumatrope": ["Thaumatrope", "London, 1825",
-			"A card with half a picture on each side. Doctor John Ayrton Paris is usually given the credit.\n\nWind the strings and let go. The bird is in the cage for as long as you keep it turning."],
+			"A card with half a picture on each side. Doctor John Ayrton Paris is usually given the credit.\n\nWind the strings and let go. While the card spins, the bird appears to be in the cage."],
 	"shadows": ["Shadow Theater", "Paris, 1880s",
-			"The Chat Noir, a cabaret in Montmartre, put on shadow plays by Henri Rivière from the 1880s to 1896. Its figures were cut from cardboard, then from zinc. These are paper.\n\nThere are three figures."],
-	"machine": ["Untitled Machine", "Not yet invented",
-			"It will show every visitor a different picture and remember which one they liked. It will not need an operator, or a dark room, or an audience.\n\nThe plinth was measured in advance and is the correct size. Please do not lean on the machine."],
+			"The Chat Noir, a cabaret in Montmartre, put on shadow plays by Henri Rivière from the 1880s to 1896. Its figures were cut from cardboard, then from zinc. These three are paper."],
+	"machine": ["Kinetoscope", "Orange, New Jersey, 1894",
+			"This plinth is reserved for a kinetoscope, the peephole viewer made by Thomas Edison's company. The first ten opened to the public at 1155 Broadway on April 14, 1894.\n\nThe machine is being repaired."],
 }
 const CARD := Vector2(0.34, 0.27)
 const INK := Color(0.13, 0.08, 0.05)

@@ -98,7 +98,7 @@ func _build_urn() -> void:
 func _build_words() -> void:
 	words("SKYRISE NEWS", 0.17, Vector3(-0.28, 2.2, 0.482), Color("dcb768"), "deco")
 	words("COFFEE", 0.1, Vector3(0.98, 2.195, 0.482), Color("e8dfc8"), "deco")
-	words("HELP YOURSELF. PAY WHAT YOU REMEMBER.", 0.034, Vector3(0, 2.02, BACK - 0.11), Color("dcb768"), "sign")
+	words("PLEASE PAY AT THE REGISTER.", 0.034, Vector3(0, 2.02, BACK - 0.11), Color("dcb768"), "sign")
 
 
 ## Four sides of postcards on a brass spindle.
@@ -208,7 +208,7 @@ func _pour_coffee(player: Player) -> void:
 		Sounds.play(by, "slurp", Vector3(0, 1.5, 0), -12.0, 0.9)
 		cup.create_tween().tween_property(coffee, "position:y", [0.006, 0.03, 0.052][cup.data.sips], 0.3)
 		if int(cup.data.sips) == 2:
-			Captions.say(by, "Fresh. Someone made this a minute ago.")
+			Captions.say(by, "Hot coffee.")
 		elif int(cup.data.sips) == 0:
 			coffee.hide()
 			cup.title = "Paper cup"

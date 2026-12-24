@@ -1,7 +1,7 @@
 extends Prop
 ## The roll of honor. The player's best goes among the others.
 
-const ROLL: Array[Array] = [["IVY", 100, "every year"], ["O. REEVES", 88, "1971"], ["T. ASHDOWN", 79, "1968"], ["E. PRUITT", 71, "1959, twice"], ["M. FENN", 64, "asleep, 1973"], ["THE CAT", 52, "1970"]]
+const ROLL: Array[Array] = [["N. VANCE", 100, "1974"], ["O. REEVES", 88, "1971"], ["T. ASHDOWN", 79, "1968"], ["E. PRUITT", 71, "1959"], ["M. FENN", 64, "1973"], ["D. LUND", 52, "1970"]]
 const PIXELS := Vector2i(900, 760)
 
 var _board: BackRoomArt
@@ -22,7 +22,7 @@ func rows() -> Array[Array]:
 	var made := ROLL.duplicate()
 	var console := get_tree().get_first_node_in_group(SecurityExamConsole.GROUP) as SecurityExamConsole
 	if console != null and console.best >= 0:
-		made.append(["YOU", console.best, "just now"])
+		made.append(["YOU", console.best, "today"])
 	made.sort_custom(func(a: Array, b: Array) -> bool: return int(a[1]) > int(b[1]))
 	return made
 

@@ -1,36 +1,35 @@
 extends Prop
-## Your weight and fortune, one cent. It has not needed the cent for years.
+## A scale that prints your weight and fortune. It works without the cent.
 
 const FORTUNES: Array[String] = [
-	"You will be early for something that has already begun.",
-	"The next pin you miss was going to fall anyway.",
-	"Someone is keeping your place.",
-	"A small debt will be forgiven, but not mentioned.",
-	"You are two pounds lighter than your worries.",
-	"Beware of a man with his own ball.",
-	"An old friend has been standing behind you in line.",
-	"You will find it in the other coat.",
-	"Your best score is known to at least one other person.",
-	"Do not go back for the umbrella.",
-	"You will be asked to make a fourth.",
-	"Good news is on its way by stairs.",
-	"What you are humming has words. Do not look them up.",
-	"The lane is longer on the way back.",
-	"You have been mistaken for someone punctual.",
-	"A stranger remembers you kindly and is wrong about your name.",
-	"You will win an argument by leaving the room.",
-	"Tuesday.",
-	"Save the last one. It keeps.",
-	"There is still time, though less than the clock says.",
-	"You have already met the person who left this card.",
-	"Your lucky number is taken. Try nine.",
-	"The lights were left on for you.",
-	"Step off gently. Somebody else is waiting.",
+	"You will take a short trip with good company.",
+	"A letter you have been expecting is on its way.",
+	"Your patience will be rewarded this month.",
+	"You are a good judge of character.",
+	"Save a little money every week.",
+	"An old friend will call you soon.",
+	"You will do well in any work that uses your hands.",
+	"Your best score is still ahead of you.",
+	"Someone at home would like to hear from you.",
+	"You will be asked for your advice. Give it.",
+	"A new hobby will bring you new friends.",
+	"You will find something you thought was lost.",
+	"Do not put off a visit to the dentist.",
+	"Good news will come by telephone.",
+	"You are more careful than most people.",
+	"You will enjoy a good meal before the week is out.",
+	"Your lucky number is nine.",
+	"A small debt will be repaid.",
+	"Finish what you started before you begin again.",
+	"You have a good ear for music.",
+	"This is a good year to learn a trade.",
+	"You will be introduced to someone tall.",
+	"Your neighbors speak well of you.",
+	"Wear a warm coat this winter.",
 ]
 const DIAL := Vector3(0, 1.436, -0.09)
 const FULL := 300.0
 const OWN_WEIGHT := 151.0
-const HERS := 118.0
 
 var visits := 0
 
@@ -55,7 +54,7 @@ func _ready() -> void:
 		if pounds % 50 == 0:
 			face.text(str(pounds), 0.03, DIAL + Vector3(-sin(turn), cos(turn), 0) * 0.128 + Vector3(0, 0, -0.0085), "#23211f r0.7", "bold")
 	face.text("HONEST WEIGHT", 0.018, DIAL + Vector3(0, -0.05, -0.0085), "#1d6b6e r0.7", "bold")
-	face.text("no springs, no flattery", 0.017, DIAL + Vector3(0, -0.072, -0.0085), "#d4622a r0.7", "script")
+	face.text("tested and sealed 1962", 0.017, DIAL + Vector3(0, -0.072, -0.0085), "#d4622a r0.7", "script")
 	face.text("Weight & Fortune", 0.042, Vector3(0, 1.76, -0.1475), "#d4622a r0.5", "script")
 	face.text("1¢", 0.034, Vector3(-0.07, 1.082, -0.0785), "#efe2c6 r0.6", "bold")
 	face.text("YOUR", 0.042, Vector3(0, 0.93, -0.1215), "#1d6b6e r0.6", "bold")
@@ -117,18 +116,7 @@ func _step_off() -> void:
 		return
 	_load = 0.0
 	sound("bowling_scale_spring", Vector3(0, 0.2, 0), -13.0, 1.15)
-	if visits != 3:
-		return
-	# Once, it weighs whoever was next.
-	await get_tree().create_timer(4.0, false).timeout
-	if not _station.in_use():
-		_load = HERS
-		set_process(true)
-		sound("bowling_scale_spring", Vector3(0, 0.2, 0), -12.0, 0.95)
-		await get_tree().create_timer(5.0, false).timeout
-		if not _station.in_use():
-			_load = 0.0
-			sound("bowling_scale_spring", Vector3(0, 0.2, 0), -16.0, 1.15)
+	set_process(true)
 
 
 func _process(delta: float) -> void:

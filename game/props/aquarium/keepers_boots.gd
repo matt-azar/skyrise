@@ -2,11 +2,11 @@ extends Prop
 ## A bench with the keepers' boots under it. One of the black pair is missing.
 
 const FOUND: Array[String] = [
-	"Water runs out. It's salt.",
-	"Dry. A shell in the toe.",
-	"One boot. Nobody has asked for the other.",
-	"Yours, by the look of it. Exactly your size.",
-	"Sand, and a very small crab, who would like to be put back.",
+	"Water runs out. It is salt water.",
+	"There is a shell in the toe.",
+	"There is only one boot here.",
+	"These are dry.",
+	"There is sand in them, and a small crab.",
 ]
 
 var _crab: Node3D
@@ -41,7 +41,7 @@ func tip(which: int) -> void:
 		_puddle.scale = Vector3(0.1, 1, 0.1)
 		create_tween().tween_property(_puddle, "scale", Vector3.ONE, 1.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	elif which == FOUND.size() - 1 and not _crab.visible:
-		# It walks out sideways, thinks, and goes home.
+		# It walks out sideways, stops, and goes back.
 		_crab.show()
 		_crab.position = Vector3(0.56, 0, 0.2)
 		var walk := create_tween()

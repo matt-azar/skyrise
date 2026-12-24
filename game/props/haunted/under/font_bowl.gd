@@ -1,10 +1,10 @@
 class_name HauntedFont
 extends Prop
 ## A bowl of black water that answers every footstep in the crypt with a ring.
-## Stand still, and somebody else is walking.
+## Stand still for long, and a few faint rings come by themselves.
 
 const TOP := 0.93
-const STILL := 5.0 # Seconds before the other steps begin.
+const STILL := 25.0 # Seconds before the other steps begin.
 
 var steps_heard := 0
 ## The steps of the one nobody sees: 1 is the farthest.
@@ -31,7 +31,7 @@ func _ready() -> void:
 	handle("Touch the water", Vector3(0.6, 0.12, 0.6), Vector3(0, TOP + 0.04, 0), func(_by: Player) -> void:
 		drip(1.4, Vector2(0, 0.06))
 		sound("haunted_under_water", Vector3(0, TOP, 0), -4.0)
-		Captions.say(self, "Cold as a doorknob." if randi() % 2 == 0 else "For a moment there are two faces in it."))
+		Captions.say(self, "The water is very cold."))
 
 
 func _process(delta: float) -> void:
@@ -44,12 +44,10 @@ func _process(delta: float) -> void:
 	_clock += delta
 	_water.set_shader_parameter(&"now", _clock)
 	_quiet += delta
-	if _quiet > STILL + stranger_steps * 0.72 and stranger_steps < 9 and house.distance(global_position) < 5.0 and not house.is_at_peace():
+	if _quiet > STILL + stranger_steps * 0.72 and stranger_steps < 4 and house.distance(global_position) < 5.0 and not house.is_at_peace():
 		stranger_steps += 1
 		drip(0.12 + stranger_steps * 0.13)
 		sound("haunted_under_water", Vector3(0, TOP, 0), -30.0 + stranger_steps * 1.6, 0.7)
-		if stranger_steps == 9: # They have arrived.
-			house.gutter(global_position, 6.0, 2.5)
 
 
 ## Starts a ring in the water.

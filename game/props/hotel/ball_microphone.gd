@@ -1,13 +1,13 @@
 class_name HotelBallMicrophone
 extends Prop
-## A microphone on the stage. The room gives everything back, a little changed.
+## A microphone on the stage. The empty room echoes.
 
 const LINES: Array[Array] = [
 	["Hello?", "Hello?", "...ello?"],
-	["Good evening, everybody.", "Evening, everybody.", "...everybody."],
-	["Is anybody there?", "Anybody there?", "...there."],
-	["One more dance.", "One more.", "...one more. Please."],
-	["Good night.", "Good night.", "...not yet."],
+	["Good evening, everybody.", "Good evening, everybody.", "...everybody."],
+	["Is anybody there?", "Is anybody there?", "...body there?"],
+	["One more dance.", "One more dance.", "...more dance."],
+	["Good night.", "Good night.", "...night."],
 ]
 
 var spoken := 0

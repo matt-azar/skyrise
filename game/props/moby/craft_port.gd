@@ -1,10 +1,10 @@
 class_name MobyCraftPort
 extends Prop
 ## The open port in the galley, where old Fleece was sent to preach to the sharks in
-## chapter 64. The player lowers his lantern and hears the sermon. The sharks do not.
+## chapter 64. The player lowers his lantern and hears the sermon.
 ##
-## Afterwards, once, when nobody is looking, something white lies under the port. It is
-## never mentioned.
+## Afterwards, once, when nobody is looking, something white lies under the port. Nothing
+## points to it.
 
 const HOOK := Vector3(-0.92, 1.72, 0.2)
 const LOWERED := Vector3(-0.35, 0.72, -0.5)
@@ -138,7 +138,7 @@ func _say_next() -> void:
 		return
 	_line += 1
 	_voice.speak("moby_craft/sermon_%d" % _line)
-	_wanted = [1.0, 0.75, 0.35, 0.15, 0.1, 0.55, 1.0][_line - 1] # They nearly listened.
+	_wanted = [1.0, 0.75, 0.35, 0.15, 0.1, 0.55, 1.0][_line - 1] # How many of them are near.
 
 
 func _on_said(line: String) -> void:
@@ -152,7 +152,6 @@ func _on_said(line: String) -> void:
 		_white = 1
 	_wanted = 0.12 # Gone down to sleep on the coral
 	_station.say_hint("[Esc]  Step away")
-	Captions.say(self, "They do not hear one word.", 3.0)
 
 
 func _lift_tongs(_player: Player) -> void:

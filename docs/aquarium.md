@@ -1,6 +1,6 @@
 # Full Fathom, the aquarium on levels 4 and 5
 
-It fills two storeys, levels 5 and 4, and a visit goes down. You step out at the surface on level 5, and each room is deeper than the last. Stairs along the glass of the Ocean tank lead to level 4 and the dark rooms, and the last stairs bring you back up into the shop, daylight and the city. The Well has no bottom anyone wrote down.
+It fills two storeys, levels 5 and 4, and a visit goes down. You step out at the surface on level 5, and each room is deeper than the last. Stairs along the glass of the Ocean tank lead to level 4 and the dark rooms, and the last stairs bring you back up into the shop, daylight and the city. The Well is an open shaft with a diving bell on 43 m of cable.
 
 The name is from *The Tempest*: "Full fathom five thy father lies." The floor is the fifth, and the song runs through the rooms, a line on each wall.
 
@@ -16,7 +16,7 @@ A civic aquarium opened in 1962 and polished every day since. Every room uses th
 - The tanks are the lamps. Rooms are dim and lit by what is in the water.
 - **Framed plates and posters**: `aq_print` shows one picture from `art/textures/aq_prints.webp`. The plates are Haeckel's, from 1904, and `tools/aquarium/prints.py` draws the posters.
 
-Oddities are small and never explained. The keepers write as if everybody will be back in the morning.
+Notes and signs are plain, as `docs/writing.md` says. The few oddities are facts to be found, and nothing points at them: the board that counts 25 animals where 24 are on show, the lights below the Well, and the octopus who gets out of her tank.
 
 ## Rooms
 

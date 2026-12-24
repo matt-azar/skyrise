@@ -1,6 +1,6 @@
 extends Prop
-## The housekeeper's vacuum cleaner. It runs, and creeps along the hall by itself
-## while it does. The cord is wound on its handle the whole time.
+## The housekeeper's vacuum cleaner. It runs, and creeps back and forth while it
+## does. The cord is wound on its handle.
 
 const STROKE := 0.55
 const SPEED := 1.1

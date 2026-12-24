@@ -39,7 +39,7 @@ static func spots(game: String) -> Array[Vector3]:
 	return found
 
 
-## Somebody was one easy shot from winning, and went away.
+## A game with one easy shot left to win.
 static func leave(sim: TableSim) -> void:
 	sim.clear()
 	for id: int in range(1, 16):

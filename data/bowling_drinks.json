@@ -15,50 +15,50 @@
       "id": "eleventh_frame", "name": "The Eleventh Frame", "glass": "coupe", "method": "stir", "ice": true,
       "parts": { "rye": 2, "vermouth": 1, "orange": 0.5 }, "garnish": { "cherry": 1 },
       "tint": "#a83a14", "stops": 0.55, "says": "The house drink.",
-      "taste": "Rye, cherry, and a warm room with the door closed."
+      "taste": "Rye and cherry, with a little orange."
     },
     {
       "id": "gutter_ball", "name": "Gutter Ball", "glass": "rocks", "method": "shake", "ice": true,
       "parts": { "rum": 2, "juice": 1, "grenadine": 0.5 }, "garnish": { "lemon": 1 },
-      "tint": "#e0683c", "stops": 0.55, "says": "Goes down the side.",
-      "taste": "Sweet, then sour, then gone before the pins."
+      "tint": "#e0683c", "stops": 0.55, "says": "Serve with a short straw.",
+      "taste": "Sweet at first, then sour."
     },
     {
       "id": "turkey", "name": "Turkey", "glass": "rocks", "method": "shake", "ice": true,
       "parts": { "gin": 1, "rye": 1, "rum": 1 }, "garnish": { "cherry": 3 },
-      "tint": "#c47a28", "stops": 0.4, "says": "Three in a row.",
-      "taste": "All three of them agree on something. You were not told what."
+      "tint": "#c47a28", "stops": 0.4, "says": "Three spirits, equal parts.",
+      "taste": "Very strong. Mostly rum."
     },
     {
       "id": "split", "name": "Seven-Ten Split", "glass": "highball", "method": "build", "ice": true,
       "parts": { "grenadine": 1, "gin": 2, "blue": 1 }, "garnish": { "cherry": 1, "lemon": 1 },
       "order": ["grenadine", "gin", "blue"], "says": "Pour in order. Keep the two sides apart.",
-      "taste": "One side is sweet. The other side is also sweet, but further away."
+      "taste": "The red end is sweet. The blue end tastes of orange."
     },
     {
       "id": "late_elevator", "name": "Late Elevator", "glass": "highball", "method": "stir", "ice": true,
       "parts": { "vermouth": 2, "gin": 1, "seltzer": 3 }, "garnish": { "lemon": 1 },
-      "tint": "#a8322a", "stops": 0.3, "says": "Long. It gets there.",
-      "taste": "It takes a while to arrive. Then it opens."
+      "tint": "#a8322a", "stops": 0.3, "says": "A long drink. Low in alcohol.",
+      "taste": "Light and a little bitter."
     },
     {
       "id": "dots_usual", "name": "Dot's Usual", "glass": "highball", "method": "build", "ice": true,
       "parts": { "seltzer": 4, "grenadine": 1 }, "garnish": { "cherry": 1 },
-      "tint": "#e2405a", "stops": 0.3, "says": "No liquor. Dot drives.",
-      "taste": "Pink and cold. Somebody is always the one who gets everyone home."
+      "tint": "#e2405a", "stops": 0.3, "says": "No alcohol.",
+      "taste": "Cold, pink and sweet."
     },
     {
       "id": "ivys", "name": "Ivy's", "glass": "coupe", "method": "shake", "ice": true,
       "parts": { "gin": 2, "juice": 0.5, "blue": 0.5, "grenadine": 0.5 }, "smudged": "grenadine", "garnish": { "lemon": 1 },
-      "tint": "#6a4ac0", "stops": 0.5, "says": "Tuesdays.",
-      "taste": "It tastes like the hour before anyone arrives. You know this one."
+      "tint": "#6a4ac0", "stops": 0.5, "says": "Serve very cold.",
+      "taste": "Sharp and cold, with a little sweetness at the end."
     }
   ],
   "glasses": { "coupe": "coupe", "rocks": "rocks glass", "highball": "highball glass" },
   "invented": {
     "first": {
       "gin": ["Polite", "Fogged", "Unsigned"], "rye": ["Straight-Faced", "Second-Shift", "Overdue"],
-      "rum": ["Sunburned", "Borrowed", "Lamplit"], "vermouth": ["Upholstered", "Widowed", "After-Hours"],
+      "rum": ["Sunburned", "Borrowed", "Lamplit"], "vermouth": ["Upholstered", "Old-Fashioned", "After-Hours"],
       "orange": ["Citrus", "Tangerine", "Overdressed"], "blue": ["Aquarium", "Low-Tide", "Swimming Pool"],
       "grenadine": ["Blushing", "Birthday", "Apologetic"], "juice": ["Puckered", "Bitter Little", "Unsweetened"],
       "seltzer": ["Weightless", "Barely There", "Nervous"]
@@ -66,13 +66,13 @@
     "second": {
       "gin": ["Notary", "Understudy", "Side Door"], "rye": ["Handshake", "Alibi", "Uncle"],
       "rum": ["Postcard", "Vacation", "Parrot"], "vermouth": ["Curtain", "Matinee", "Armchair"],
-      "orange": ["Cardigan", "Station Wagon", "Sunset, Roughly"], "blue": ["Mistake", "Lagoon", "Lampshade"],
+      "orange": ["Cardigan", "Station Wagon", "Sunset"], "blue": ["Mistake", "Lagoon", "Lampshade"],
       "grenadine": ["Valentine", "Stain", "Traffic Light"], "juice": ["Opinion", "Audit", "Landlady"],
       "seltzer": ["Rumor", "Elevator Music", "Second Thought"]
     },
-    "single": { "juice": "A Glass of Lemon Juice", "grenadine": "Syrup, Somehow", "seltzer": "Bubbles, Nothing Else" },
-    "neat": "%s, Neat", "rocks": "%s on the Rocks", "everything": "Everything, Briefly", "ice": "Tomorrow's Water",
-    "cherries": "A Cherry, Alone", "extra": ["", "", " No. 11", " (Again)", ", Rented"],
-    "tastes": ["It is wet and it is cold.", "Not on the card, for a reason.", "Bold. Sal would have said nothing and wiped the bar.", "You have had worse on an airplane.", "It improves near the bottom. Most things do."]
+    "single": { "juice": "A Glass of Lemon Juice", "grenadine": "A Glass of Grenadine", "seltzer": "Plain Seltzer" },
+    "neat": "%s, Neat", "rocks": "%s on the Rocks", "everything": "The Works", "ice": "A Glass of Ice",
+    "cherries": "Cherries", "extra": ["", "", " No. 2", " No. 11"],
+    "tastes": ["It is cold.", "It is not on the card.", "It is very strong.", "It is too sweet.", "It needs more ice."]
   }
 }

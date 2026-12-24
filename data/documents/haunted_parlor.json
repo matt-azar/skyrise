@@ -16,21 +16,21 @@
      "points": 38
     },
     {
-     "hand": "The waltz has an ending. I wrote it on Tuesday and tore it up on Wednesday. Now I cannot bear to look for it.",
+     "hand": "I am sorry that I have not finished the waltz for your evening. I wrote a last page and did not like it, and I tore it up.",
      "points": 46
     },
     {
-     "hand": "There are six strips. I gave some to the furniture. The last two I hid where only the dead would look, and they tell me nothing.",
+     "hand": "There are six strips. They are all in this room. Two of them can only be seen by the green lanterns that you keep by the elevator.",
      "points": 46
     }
    ],
    [
     {
-     "hand": "If anyone finds them: each line takes the hand of the one before. It begins on the note where the other stopped, or on the one beside it.",
+     "hand": "To put them in order, look at the notes. Each line begins on the note where the line before it stopped, or on the one beside it.",
      "points": 46
     },
     {
-     "hand": "It ends at home. I remember that much.",
+     "hand": "The last line ends on the home note.",
      "points": 46
     },
     {
@@ -64,7 +64,7 @@
      "center": true
     },
     {
-     "small": "The players wish to be heard and not seen.",
+     "small": "Four players",
      "center": true
     },
     {
@@ -79,14 +79,14 @@
      "line": true
     },
     {
-     "small": "Every chair is taken. Those holding a lantern may see by whom.",
+     "small": "Guests are asked to take their seats by eight.",
      "center": true
     },
     {
      "gap": 10
     },
     {
-     "small": "Hearses at eleven.",
+     "small": "Carriages at eleven.",
      "center": true
     }
    ]
@@ -107,7 +107,7 @@
      "points": 60
     },
     {
-     "small": "Tuesdays and Fridays. Bereaved half price.",
+     "small": "Sittings on Tuesdays and Fridays. Fifty cents.",
      "center": true
     },
     {
@@ -120,16 +120,16 @@
      "text": "2. One question at a time."
     },
     {
-     "text": "3. Knock, and wait. It counts better than you do."
+     "text": "3. Knock on the table and wait for the answer."
     },
     {
-     "text": "4. Do not look at the trumpet."
+     "text": "4. Do not touch the trumpet."
     },
     {
      "text": "5. Do not look into the cabinet."
     },
     {
-     "text": "6. If the fire burns blue, say good evening."
+     "text": "6. No refunds."
     }
    ]
   ]
@@ -149,7 +149,7 @@
      "points": 46
     },
     {
-     "small": "Hair of the family, worked by Adelaide, 1874 to 1897. One loop is left open.",
+     "small": "Hair of the family, worked by Adelaide Merrow, 1874 to 1897.",
      "center": true
     }
    ]
@@ -170,7 +170,7 @@
      "points": 50
     },
     {
-     "small": "Composer, 1791 to 1846. He finished everything.",
+     "small": "Composer, 1791 to 1846",
      "center": true
     }
    ]

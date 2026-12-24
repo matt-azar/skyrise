@@ -113,7 +113,7 @@ func _process(delta: float) -> void:
 	if not has_seen and _zoom == 2 and _aim.distance_to(balloon_way()) < 1.6:
 		has_seen = true
 		fact("pier_balloon")
-		Captions.say(self, "A red balloon. Somebody let go of it.", 5.0)
+		Captions.say(self, "A red balloon.", 5.0)
 
 
 func _float(delta: float) -> void:

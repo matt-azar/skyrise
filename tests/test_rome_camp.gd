@@ -200,7 +200,6 @@ func test_rome_camp_ghost() -> void:
 
 func test_rome_camp_ghost_goes_when_you_stand() -> void:
 	var book := await enter("CampBook", LEVEL) as RomeCampBook
-	var guard := book.get_node(^"../CampGuard1") as RomeCampGuard
 	book.restore({"found": true, "spread": 4})
 	await _at_station(book, Vector3(0, 0, 0.95), "the book")
 	await wait_until(func() -> bool: return book._ghost.visible, 5.0, "the ghost")
@@ -209,8 +208,6 @@ func test_rome_camp_ghost_goes_when_you_stand() -> void:
 	await press(&"leave")
 	check(not book._ghost.visible, "it should be gone")
 	check(rome().has_played("4.3"), "the scene should be played")
-	await wait_until(func() -> bool: return guard.turned, 8.0, "the guard to turn round")
-	_same_after_saving(guard)
 
 
 func test_rome_camp_gown_and_door() -> void:

@@ -3,11 +3,11 @@ extends Prop
 
 const DOOR := Vector2(1.7, 1.2)
 const AWARDS: Array[Array] = [ # Middle of its handle, and what is engraved.
-	[Vector3(-0.6, 1.62, 0.02), "GOLDEN EAR.  Best use of silence, nine years running."],
-	[Vector3(0.0, 1.62, 0.02), "THE TALL MAST.  For reaching a ship that had not been built yet."],
-	[Vector3(0.6, 1.62, 0.02), "SECOND PLACE, WEATHER.  Sunny. (It was predicted.)"],
-	[Vector3(-0.6, 1.04, 0.02), "BOWLING, INTERSTATION LEAGUE.  Halflight 1, Everybody Else 0."],
-	[Vector3(0.6, 1.04, 0.02), "MOST LISTENERS, UNEXPLAINED.  Awarded annually, by nobody we could find."],
+	[Vector3(-0.6, 1.62, 0.02), "GOLDEN EAR, 1969.  Best overnight program."],
+	[Vector3(0.0, 1.62, 0.02), "TALL MAST AWARD, 1971.  Best reception at sea."],
+	[Vector3(0.6, 1.62, 0.02), "REGIONAL WEATHER REPORTING, 1972.  Second place."],
+	[Vector3(-0.6, 1.04, 0.02), "INTERSTATION BOWLING LEAGUE.  Champions, 1970."],
+	[Vector3(0.6, 1.04, 0.02), "LISTENERS' CHOICE, 1973.  Music."],
 ]
 const PLACE := Vector3(0, 0.862, 0.0)
 
@@ -67,7 +67,7 @@ func _take(player: Player) -> void:
 			Hands.of(player).discard()
 			_put_back()
 		else:
-			Captions.say(self, "A clean square in the dust.")
+			Captions.say(self, "The award stood here.")
 		return
 	taken = true
 	_statue.hide()
@@ -79,7 +79,7 @@ func _take(player: Player) -> void:
 	award.mass = 1.0
 	award.verb = "Read"
 	award.on_use = func(_by: Player) -> void:
-		Captions.say(self, "LISTENER OF THE YEAR.  The name has been left blank, and polished.", 5.0)
+		Captions.say(self, "LISTENER OF THE YEAR, 1974.  No name has been engraved.", 5.0)
 	Hands.of(player).take(award)
 
 

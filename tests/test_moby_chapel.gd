@@ -312,7 +312,7 @@ func test_chapel_painting() -> void:
 	var player := game.player
 	await stand_on(2, 2.0, -11.0)
 	look_at_point(painting.global_position)
-	painting._since = 100.0
+	painting._since = MobyChapelPainting.REST + 10.0
 	await get_tree().create_timer(2.5).timeout
 	equal(painting.place, 0, "it moved while it was watched")
 	player.place(player.global_position, -PI / 2.0, 0.0) # East, away from it

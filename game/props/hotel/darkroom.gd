@@ -1,20 +1,15 @@
 class_name HotelDarkroom
 extends HotelStory
 ## Miss Vance's darkroom. Every negative is real: a picture taken through the
-## camera she lends you, or one of a place where you stood a little while ago,
-## taken after you had gone.
+## camera she lends you.
 
 const SHOT := Vector2i(400, 300)
 const TRAYS: Array[Vector3] = [Vector3(-0.12, 0.9, 0.06), Vector3(0.24, 0.9, 0.06), Vector3(0.6, 0.9, 0.06)]
 const KEEP_PRINTS := 6
 const KEEP_FILM := 6
-const KEEP_SPOTS := 16
 const ROCK_SECONDS := 7.0
 const ROCK_HINT := "[Space]  Rock the tray      [D]  Next tray"
 const GROUP := &"hotel_darkroom"
-
-## Where the player has stood: {"at": [x, y, z], "place": "bar"}, in the hotel's own space.
-var spots: Array = []
 
 var _station: PropStation
 var _paper: Node3D
@@ -54,21 +49,10 @@ func _ready() -> void:
 			_expose())
 	set_process(false)
 	begin_story()
-	var walker := Timer.new()
-	walker.wait_time = 3.0
-	walker.autostart = true
-	walker.timeout.connect(_notice_player)
-	add_child(walker)
 
 
 func _show_kept() -> void:
-	spots = kept.get("spots", [])
 	_hang_prints()
-
-
-func capture() -> Variant:
-	kept["spots"] = spots
-	return kept
 
 
 ## How many pictures are waiting on film.
@@ -77,25 +61,6 @@ func film() -> Array:
 
 
 # --- Taking pictures
-
-
-## Remembers where the player stands still in the hotel, for later.
-func _notice_player() -> void:
-	var hotel := Hotel.of(self)
-	var who := player()
-	if hotel == null or who == null or not who.is_on_floor() or who.velocity.length() > 1.0:
-		return
-	var home := hotel.get_parent() as Node3D
-	var at := home.to_local(who.global_position)
-	var place := hotel.player_place()
-	if place.is_empty() or place == "room_" + number:
-		return
-	for spot: Dictionary in spots:
-		if Vector3(spot.at[0], spot.at[1], spot.at[2]).distance_to(at) < 3.5:
-			return
-	spots.append({"at": [at.x, at.y, at.z], "place": place})
-	if spots.size() > KEEP_SPOTS:
-		spots.pop_front()
 
 
 ## A picture of what a lens at `eye` sees now, or null without a screen.
@@ -128,24 +93,6 @@ func add_negative(shot: Image, words_on_it: String) -> void:
 		film().pop_front()
 
 
-## Where somebody with a camera could have stood to look at a spot.
-func _view_of(spot: Dictionary) -> Transform3D:
-	var home := Hotel.of(self).get_parent() as Node3D
-	var feet := home.to_global(Vector3(spot.at[0], spot.at[1], spot.at[2]))
-	var chest := feet + Vector3.UP * 1.25
-	var best := chest + Vector3(0, 0.4, 0.6)
-	var longest := 0.0
-	var space := get_world_3d().direct_space_state
-	for i: int in 12:
-		var way := Vector3(cos(TAU * i / 12.0), 0.17, sin(TAU * i / 12.0)).normalized()
-		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(chest, chest + way * 4.2, 1))
-		var clear := 3.9 if hit.is_empty() else chest.distance_to(hit.position) - 0.35
-		if clear > longest:
-			longest = clear
-			best = chest + way * clear
-	return Transform3D(Basis.IDENTITY, best).looking_at(feet + Vector3.UP * 0.95)
-
-
 func _place_name(place: String) -> String:
 	if place.begins_with("room_"):
 		return "Room " + place.trim_prefix("room_")
@@ -164,12 +111,8 @@ func _expose() -> void:
 		var negative: Dictionary = film().pop_front()
 		_caption = negative.caption
 		_latent = _unpack(negative.picture)
-	elif not spots.is_empty() and Hotel.of(self) != null:
-		var spot: Dictionary = spots.pop_front()
-		_caption = _place_name(spot.place) + ", just after"
-		_latent = await take_picture(_view_of(spot))
-	else: # Nowhere else has been left empty yet, except here.
-		_caption = "Room 2403, now"
+	else: # Nothing on the roll, so the last picture is one of this room.
+		_caption = "Room 2403"
 		var eye := global_transform * Vector3(1.0, 1.95, 1.1)
 		_latent = await take_picture(Transform3D(Basis.IDENTITY, eye).looking_at(to_global(Vector3(-0.1, 1.0, 0.2))))
 	_beam.light_energy = 1.6
@@ -206,9 +149,9 @@ func _process(delta: float) -> void:
 		sound("hotel_slosh", TRAYS[0], -16.0, randf_range(0.9, 1.1))
 	_show_bath()
 	if before < 1.0 and _bath >= 1.0:
-		Captions.say(self, "There it is. Next tray, before it goes too dark.")
+		Captions.say(self, "The picture is ready. Move it to the next tray before it goes dark.")
 	elif before < 1.6 and _bath >= 1.6:
-		Captions.say(self, "Black. She keeps the black ones too.")
+		Captions.say(self, "The print has gone black.")
 
 
 ## The picture comes up out of the white, then darkens if it is left in.
@@ -222,7 +165,7 @@ func _next_tray() -> void:
 	if _busy or _tray < 0:
 		return
 	if _tray == 0 and _bath < 0.35:
-		Captions.say(self, "Nothing has come up yet. Rock the tray.")
+		Captions.say(self, "The paper is still blank. Rock the tray.")
 		return
 	_busy = true
 	_tray += 1
@@ -232,7 +175,7 @@ func _next_tray() -> void:
 		tween.tween_property(_paper, "position", TRAYS[_tray], 0.35)
 		await tween.finished
 		sound("hotel_slosh", TRAYS[_tray], -16.0, 1.2)
-		Captions.say(self, "Stop bath." if _tray == 1 else "Fixer. It will stay this way now.")
+		Captions.say(self, "The print is in the stop bath." if _tray == 1 else "The print is in the fixer.")
 	else:
 		var prints: Array = kept.get_or_add("prints", [])
 		if _latent != null:
@@ -251,7 +194,7 @@ func _next_tray() -> void:
 		Facts.put("hotel.developed")
 		sound("click", Vector3(0, 1.7, 0), -14.0, 1.4)
 		_station.leave()
-		Captions.say(self, "%s. Nobody is in it." % _caption if count("developed") < 3 else _caption + ".", 4.0)
+		Captions.say(self, _caption + ".", 4.0)
 	_busy = false
 
 

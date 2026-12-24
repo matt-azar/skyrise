@@ -57,7 +57,7 @@ func walk() -> void:
 	step.tween_callback(func() -> void:
 		_busy = false
 		if walked == 6:
-			Captions.say(self, "Once round, and nothing made fast to it. Stubb ate his supper off this, the night he had whale."))
+			Captions.say(self, "The capstan turns freely. No rope is made fast to it."))
 
 
 func drink() -> void:
@@ -75,7 +75,7 @@ func drink() -> void:
 	sip.tween_callback(func() -> void:
 		_busy = false
 		sound("moby_works_clink", Vector3(0, 0.95, 0), -8.0, 0.8)
-		Captions.say(self, ["“Short draughts—long swallows, men; ’tis hot as Satan’s hoof.”", "“It spiralizes in ye; forks out at the serpent-snapping eye.”", "“Steward, refill!” Somebody has."][(drunk - 1) % 3]))
+		Captions.say(self, ["“Short draughts—long swallows, men; ’tis hot as Satan’s hoof.”", "“It spiralizes in ye; forks out at the serpent-snapping eye.”", "“Steward, refill!”"][(drunk - 1) % 3]))
 
 
 func capture() -> Dictionary:

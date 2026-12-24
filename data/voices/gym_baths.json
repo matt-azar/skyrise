@@ -1,14 +1,14 @@
 {
   "lines": {
-    "desk_1": {"voice": "bm_george", "effect": "phone", "speed": 0.95, "text": "Front desk, Otis speaking. No, you're not disturbing anyone. That is rather the trouble."},
-    "desk_2": {"voice": "bm_george", "effect": "phone", "speed": 0.95, "text": "Towels are complimentary. So am I. That's a lovely locker room you're standing in."},
-    "desk_3": {"voice": "bm_george", "effect": "phone", "speed": 0.92, "text": "Number sixty-four? She signs in at eleven. I have the signatures. I have never once seen the pen move."},
-    "pool_1": {"voice": "af_nicole", "effect": "phone", "speed": 0.95, "text": "Pool deck, this is Nadia. The water is eighty-one. Shower first, please. I can always tell."},
-    "pool_2": {"voice": "af_nicole", "effect": "phone", "speed": 0.88, "text": "Can you hold on? Someone's in lane two. No. No, never mind. It's only the water settling."},
-    "abel_1": {"voice": "am_michael", "effect": "phone", "speed": 0.85, "text": "Abel. If it's wet, it's supposed to be. If it's dry, give me a minute."},
-    "abel_2": {"voice": "am_michael", "effect": "phone", "speed": 0.85, "text": "The mop's on the cart. You're welcome to try sixty-four. Everybody tries it once."},
-    "abel_3": {"voice": "am_michael", "effect": "phone", "speed": 0.85, "text": "Small feet. Always going out, never coming in. I just dry them. I don't ask."},
-    "time_1": {"voice": "af_heart", "effect": "phone", "speed": 0.9, "text": "At the tone, the time will be exactly now."},
-    "time_2": {"voice": "af_heart", "effect": "phone", "speed": 0.9, "text": "At the tone, it will be a little later than you think. You have time for one more."}
+    "desk_1": {"voice": "bm_george", "effect": "phone", "speed": 0.95, "text": "This is Otis at the front desk. I am away from the telephone. Please try again in a few minutes."},
+    "desk_2": {"voice": "bm_george", "effect": "phone", "speed": 0.95, "text": "Front desk. Clean towels are on the shelf by the showers. Used towels go in the hamper."},
+    "desk_3": {"voice": "bm_george", "effect": "phone", "speed": 0.92, "text": "Front desk. The club closes at ten. Please empty your locker before the end of the month."},
+    "pool_1": {"voice": "af_nicole", "effect": "phone", "speed": 0.95, "text": "Pool deck. This is a recording. The water is eighty-two degrees. Please shower before you swim."},
+    "pool_2": {"voice": "af_nicole", "effect": "phone", "speed": 0.88, "text": "Pool deck. This is a recording. Lane two is for long distance swimmers after eight."},
+    "abel_1": {"voice": "am_michael", "effect": "phone", "speed": 0.85, "text": "This is Abel. If there is a spill or a leak, leave a message and tell me which room."},
+    "abel_2": {"voice": "am_michael", "effect": "phone", "speed": 0.85, "text": "This is Abel. The mop and bucket are on the cart. Please wring out the mop before you put it back."},
+    "abel_3": {"voice": "am_michael", "effect": "phone", "speed": 0.85, "text": "This is Abel. The floor under locker sixty-four was wet again on Monday. I have asked the plumber to look at the drain."},
+    "time_1": {"voice": "af_heart", "effect": "phone", "speed": 0.9, "text": "The time service is out of order. Please use the clock at the front desk."},
+    "time_2": {"voice": "af_heart", "effect": "phone", "speed": 0.9, "text": "The time service is out of order. It will be repaired on Monday."}
   }
 }

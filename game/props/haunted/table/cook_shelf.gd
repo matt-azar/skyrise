@@ -37,7 +37,7 @@ func _ready() -> void:
 		words("SALT", 0.028, at + Vector3(0, 0.08, 0.057), Color("e0d8c0"), "serif_bold")
 	handle("Shake the salt", Vector3(0.46, 0.13, 0.14), Vector3(0.46, 1.0, 0.22), func(_by: Player) -> void:
 		sound("greenhouse_sow", Vector3(0.46, 1.03, 0.2), -12.0)
-		Captions.say(self, "Full, all three. A board behind them is a different color, or was."))
+		Captions.say(self, "All three boxes are full. The back of the shelf is boarded behind them, and one board is loose."))
 	# Crocks and a basket.
 	for i: int in 3:
 		HotelFood.turned(self, [0.0, 0.0, 0.08, 0.0, 0.09, 0.03, 0.09, 0.16, 0.075, 0.19, 0.082, 0.2, 0.0, 0.205], Vector3(-0.85 + 0.26 * i, 0.5, 0.17), ["#a8987a r0.35", "#6a4a34 r0.3", "#a8987a r0.35"][i], 18)
@@ -45,14 +45,14 @@ func _ready() -> void:
 	for i: int in 5:
 		HotelFood.model(self, "food_apple_01", Vector3(0.52 + 0.07 * (i % 3), 0.535 + 0.03 * (i / 3), 0.12 + 0.08 * (i % 2)))
 	handle("Take an apple", Vector3(0.4, 0.2, 0.3), Vector3(0.6, 0.6, 0.17), func(player: Player) -> void:
-		var apple := HauntedSupper.morsel("apple", "Apple", ["Not wax, this time.", "Crisp. It snaps like a branch.", "Even the core. One seed is missing."], Vector3(0.1, 0.1, 0.1))
+		var apple := HauntedSupper.morsel("apple", "Apple", ["The apple is crisp.", "It is a little sour.", "Only the stalk is left."], Vector3(0.1, 0.1, 0.1))
 		HotelFood.model(apple, "food_apple_01")
 		Hands.of(player).take(apple))
 	for i: int in 4: # Tall tins at the top.
 		rounded(Vector3(0.16, 0.2, 0.14), 0.01, Vector3(-0.85 + 0.21 * i, 1.5, 0.17), ["#22362e r0.35", "#5a1f24 r0.35", "#a08038 r0.35", "#28303e r0.35"][i])
 	handle("Rattle a tin", Vector3(0.8, 0.22, 0.2), Vector3(-0.54, 1.5, 0.18), func(_by: Player) -> void:
 		sound("aquarium_token", Vector3(-0.5, 1.5, 0.2), -10.0, 0.8)
-		Captions.say(self, ["Ginger nuts, petrified.", "Buttons.", "Something in there rattles back."].pick_random()))
+		Captions.say(self, ["Ginger nuts, gone hard.", "Buttons.", "Dried peas."].pick_random()))
 	for i: int in 6: # Jugs and jelly molds that nobody can reach.
 		HotelFood.turned(self, [0.0, 0.0, 0.06, 0.0, 0.085, 0.07, 0.07, 0.14, 0.05, 0.17, 0.06, 0.2, 0.0, 0.18], Vector3(-0.95 + 0.38 * i, 1.8, 0.17), ["#8c4a2a r0.35 m0.75", "#a8987a r0.35", "#4a3a34 r0.3"][i % 3], 14)
 	for i: int in 3:
@@ -74,7 +74,7 @@ func _add_board() -> void:
 		HotelFood.turned(candle, [0.0, 0.0, 0.005, 0.0, 0.005, 0.07, 0.0, 0.07], Vector3.ZERO, "#c8a0a8 r0.5", 8)
 		HotelFood.disc(candle, 0.0008, 0.008, Vector3(0, 0.073, 0), "#1c1612 r1")
 		candle.verb = "Look"
-		candle.on_use = func(_by: Player) -> void: Captions.say(self, "Never lit. There is a cake in the dining room.")
+		candle.on_use = func(_by: Player) -> void: Captions.say(self, "The wick has never been lit. There is a cake in the dining room.")
 		Hands.of(player).take(candle), gift)
 	# Both are in front of the shelves' solid back, and the candle in front of the board.
 	_board = pivot(BOARD + Vector3(-0.11, 0.09, 0))

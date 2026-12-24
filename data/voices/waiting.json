@@ -645,433 +645,421 @@
   "back_one": {
    "voice": "af_kore",
    "effect": "speaker",
-   "text": "One moment, please. We're going back one.",
+   "text": "Correction. We are going back one number.",
    "speed": 0.92
   },
   "rest": {
    "voice": "af_kore",
    "effect": "speaker",
-   "text": "That's everyone. Thank you for waiting.",
+   "text": "There are no more numbers to call. Thank you for waiting.",
    "speed": 0.88
   },
   "w3_hello": {
    "voice": "am_michael",
    "speed": 0.92,
    "effect": "speaker",
-   "text": "Good evening. Yes, this is the right window."
+   "text": "Good evening. This is the right window for a new matter."
   },
   "w3_hello2": {
    "voice": "am_michael",
    "speed": 0.92,
    "effect": "speaker",
-   "text": "You have a number. That's most of it."
+   "text": "I can see your number, thank you. I'll open a file for you."
   },
   "w3_folder": {
    "voice": "am_michael",
    "speed": 0.92,
    "effect": "speaker",
-   "text": "This is your folder. Everything goes in the folder. There's one form in it now. There are always more."
+   "text": "This is your folder. Please keep all of your papers in it. Form 1 is inside. Fill it out and bring the folder back to me."
   },
   "w3_lost": {
    "voice": "am_michael",
    "speed": 0.92,
    "effect": "speaker",
-   "text": "You've put it down somewhere. That's all right. We keep a copy."
+   "text": "You need your folder for this. I can give you another one with copies of your papers."
   },
   "w3_blank": {
    "voice": "am_michael",
    "speed": 0.92,
    "effect": "speaker",
-   "text": "There's still some blank here. Take your time. It's the one thing we have."
+   "text": "Form 1 isn't finished. Please answer all four questions. You can use any table in the hall."
   },
   "w3_thanks": {
    "voice": "am_michael",
    "speed": 0.92,
    "effect": "speaker",
-   "text": "Thank you. This is filled out correctly."
+   "text": "Thank you. Form 1 is complete."
   },
   "w3_thanks2": {
    "voice": "am_michael",
    "speed": 0.92,
    "effect": "speaker",
-   "text": "It's been replaced by a newer form."
+   "text": "I've stamped it with today's date."
   },
   "w3_next": {
    "voice": "am_michael",
    "speed": 0.92,
    "effect": "speaker",
-   "text": "You'll need a photograph, so we know who's waiting. That's Room A, past the television. Then window six."
-  },
-  "w3_walked": {
-   "voice": "am_michael",
-   "speed": 0.92,
-   "effect": "speaker",
-   "text": "And I see you walked the whole line. Nobody does. I've made a note of it."
+   "text": "You need a photograph for the file. The camera is in Room A, past the television. Then take the folder to window six."
   },
   "w3_idle_a": {
    "voice": "am_michael",
    "speed": 0.92,
    "effect": "speaker",
-   "text": "Do you have a number? The machine's at the end of the line. You could also just go around. People do."
+   "text": "Do you have a number? The machine is at the end of the line. If nobody is waiting, you can go around the ropes."
   },
   "w3_idle_b": {
    "voice": "am_michael",
    "speed": 0.92,
    "effect": "speaker",
-   "text": "I've done my part. You were very easy to say hello to."
+   "text": "I have nothing more for you at this window. The board says where to go next."
   },
   "w6_photo": {
    "voice": "af_bella",
    "speed": 0.98,
    "effect": "speaker",
-   "text": "Let me see. Yes. That's you exactly."
+   "text": "Thank you. I'll attach the photograph to Form 1."
   },
   "w6_nophoto": {
    "voice": "af_bella",
    "speed": 0.98,
    "effect": "speaker",
-   "text": "You'll need the photograph first. It doesn't hurt. It's only a flash."
+   "text": "You need a photograph first. The camera is in Room A, past the television. It's free."
   },
   "w6_stamps": {
    "voice": "af_bella",
    "speed": 0.98,
    "effect": "speaker",
-   "text": "Now it needs three stamps, because there are three ways it could go. Then a witness."
+   "text": "The form needs three stamps, Approved, Denied and Pending. The reviewer crosses out the two that don't apply. The stamps are on the public table."
   },
   "w6_witness": {
    "voice": "af_bella",
    "speed": 0.98,
    "effect": "speaker",
-   "text": "The witness only has to be alive. It doesn't have to be a person."
+   "text": "It also needs a witness. The rule says any living thing, so most people use the plant by the water cooler. The other plants are plastic."
   },
   "w6_short": {
    "voice": "af_bella",
    "speed": 0.98,
    "effect": "speaker",
-   "text": "That isn't three yet. The stamps are on the public table. Any order. We're not superstitious."
+   "text": "I don't see all three stamps here. It needs Approved, Denied and Pending. They're on the public table, and the order doesn't matter."
   },
   "w6_nowitness": {
    "voice": "af_bella",
    "speed": 0.98,
    "effect": "speaker",
-   "text": "No witness yet. Somebody living, please. Look around. There's one in the hall."
+   "text": "The stamps are fine, but there's no witness yet. The plant by the water cooler will do."
   },
   "w6_sorry": {
    "voice": "af_bella",
    "speed": 0.98,
    "effect": "speaker",
-   "text": "You've stamped it Sorry. Nobody asked you to. I'm keeping that one."
+   "text": "This one is a Received stamp. That's for our use, but it does no harm."
   },
   "w6_bird": {
    "voice": "af_bella",
    "speed": 0.98,
    "effect": "speaker",
-   "text": "There's a bird on this."
-  },
-  "w6_bird2": {
-   "voice": "af_bella",
-   "speed": 0.98,
-   "effect": "speaker",
-   "text": "Good."
+   "text": "The bird stamp is for children's forms. I'll leave it on."
   },
   "w6_done": {
    "voice": "af_bella",
    "speed": 0.98,
    "effect": "speaker",
-   "text": "The witness is known to us. It was here before the floor."
+   "text": "Three stamps and a witness. That's complete."
   },
   "w6_next": {
    "voice": "af_bella",
    "speed": 0.98,
    "effect": "speaker",
-   "text": "That's everything from me. You'll want another number. Don't look at me like that."
+   "text": "You need a new number now, for window two. The machine is by the entrance to the line."
   },
   "w6_idle_a": {
    "voice": "af_bella",
    "speed": 0.98,
    "effect": "speaker",
-   "text": "Photographs and stamps, in that order. I've seen it done the other way around."
+   "text": "This window is for photographs and stamps. Please go to window three first."
   },
   "w6_idle_b": {
    "voice": "af_bella",
    "speed": 0.98,
    "effect": "speaker",
-   "text": "Please don't lean on the counter. It leans back."
+   "text": "Please don't lean on the counter. The hinge is loose, and it's been reported."
   },
   "w2_hello": {
    "voice": "bf_emma",
    "speed": 0.9,
    "effect": "speaker",
-   "text": "Hello. You're not late. You're in the other direction."
+   "text": "Hello. I need some supplementary information for your file."
   },
   "w2_form": {
    "voice": "bf_emma",
    "speed": 0.9,
    "effect": "speaker",
-   "text": "These are the supplementary questions. There's no wrong answer. There's a box for it, but nobody has ever used it."
+   "text": "This is Form 2. There are six questions. Choose one answer for each, and bring it back to me in the folder."
   },
   "w2_blank": {
    "voice": "bf_emma",
    "speed": 0.9,
    "effect": "speaker",
-   "text": "You've left some empty. You can leave them empty on purpose. Just press zero, so I know."
+   "text": "Some of these are still empty. If a question doesn't apply to you, press zero and it will be marked that way."
   },
   "w2_yes": {
    "voice": "bf_emma",
    "speed": 0.9,
    "effect": "speaker",
-   "text": "Somebody's waiting for you. Then we'll be quick."
+   "text": "You've said we may write to you. Please allow ten weeks for a letter."
   },
   "w2_think": {
    "voice": "bf_emma",
    "speed": 0.9,
    "effect": "speaker",
-   "text": "You think so. That's usually a yes."
+   "text": "You've said we may write to you if it's urgent. I'll note that on the file."
   },
   "w2_no": {
    "voice": "bf_emma",
    "speed": 0.9,
    "effect": "speaker",
-   "text": "Not tonight. Well. We noticed when you came in. That's something like it."
+   "text": "You've asked us not to write. You can check on the matter here during office hours."
   },
   "w2_skip": {
    "voice": "bf_emma",
    "speed": 0.9,
    "effect": "speaker",
-   "text": "You'd rather not say. That's an answer. I've written it down as one."
+   "text": "You left the last question blank. I'll put down that we shouldn't write to you."
   },
   "w2_next": {
    "voice": "bf_emma",
    "speed": 0.9,
    "effect": "speaker",
-   "text": "Window five would like a word. By telephone. It's behind the elevator. He's shy."
+   "text": "Window five has to confirm a few details by telephone. Please answer one of the telephones behind the elevator."
   },
   "w2_idle_a": {
    "voice": "bf_emma",
    "speed": 0.9,
    "effect": "speaker",
-   "text": "Not yet. I can hear that you're nearly ready."
+   "text": "I'm not ready for you yet. Please wait until your number is on the board."
   },
   "w2_idle_b": {
    "voice": "bf_emma",
    "speed": 0.9,
    "effect": "speaker",
-   "text": "I'm sharpening something. One moment. One of the long ones."
+   "text": "This window is for Form 2. Please have Form 1 stamped first."
   },
   "w5_idle_a": {
    "voice": "am_puck",
    "speed": 0.92,
    "effect": "speaker",
-   "text": "I'd rather do this by telephone."
+   "text": "This window works by telephone. Please use one of the telephones behind the elevator."
   },
   "w5_idle_b": {
    "voice": "am_puck",
    "speed": 0.92,
    "effect": "speaker",
-   "text": "No, no. Telephone."
+   "text": "I can't take papers here. Please use the telephones, extension five."
   },
   "w5_phone_hello": {
    "voice": "am_puck",
    "speed": 0.92,
    "effect": "phone",
-   "text": "Good evening. This is window five. I can see you from here."
+   "text": "Good evening. This is Dabney at window five. I'm calling about your file."
   },
   "w5_phone_ask": {
    "voice": "am_puck",
    "speed": 0.92,
    "effect": "phone",
-   "text": "Are you the person holding the telephone?"
+   "text": "Are you the person who filed the matter?"
   },
   "w5_phone_yes": {
    "voice": "am_puck",
    "speed": 0.92,
    "effect": "phone",
-   "text": "Good. That's what I have down."
+   "text": "Thank you. I've marked that as confirmed."
   },
   "w5_phone_suppose": {
    "voice": "am_puck",
    "speed": 0.92,
    "effect": "phone",
-   "text": "I'll put yes."
+   "text": "I need a yes or a no. I'll put yes, since you have the folder."
   },
   "w5_phone_who": {
    "voice": "am_puck",
    "speed": 0.92,
    "effect": "phone",
-   "text": "That's the other thing I have down."
+   "text": "You're calling from the public telephone, so I'll use the name on Form 1."
   },
   "w5_phone_ask2": {
    "voice": "am_puck",
    "speed": 0.92,
    "effect": "phone",
-   "text": "One more. Would you say you've been waiting, or just sitting?"
+   "text": "One more. How long have you been in the hall today?"
   },
   "w5_phone_waiting": {
    "voice": "am_puck",
    "speed": 0.92,
    "effect": "phone",
-   "text": "It shows. In a good way."
+   "text": "Thank you. That's under our target of two hours."
   },
   "w5_phone_sitting": {
    "voice": "am_puck",
    "speed": 0.92,
    "effect": "phone",
-   "text": "I wish I could."
+   "text": "I'm sorry about that. Our target is two hours. I'll add it to the report."
   },
   "w5_phone_same": {
    "voice": "am_puck",
    "speed": 0.92,
    "effect": "phone",
-   "text": "About four forms."
+   "text": "I'll put down that it wasn't recorded."
   },
   "w5_phone_bye": {
    "voice": "am_puck",
    "speed": 0.92,
    "effect": "phone",
-   "text": "Thank you. Window one will take your payment. Don't worry about the amount. This was nice. I'm going to hang up now."
+   "text": "That's all I need. Please go to window one about the fee. Goodbye."
   },
   "w1_fee": {
    "voice": "am_onyx",
    "speed": 0.94,
    "effect": "speaker",
-   "text": "That comes to nothing. Exact change, please."
+   "text": "There is no fee for this filing. I still have to enter a payment, so please confirm zero dollars."
   },
   "w1_paid": {
    "voice": "am_onyx",
    "speed": 0.94,
    "effect": "speaker",
-   "text": "Nothing. Thank you. And here's your receipt for it."
+   "text": "Zero dollars received. This is your receipt. Keep it with your papers."
   },
   "w1_next": {
    "voice": "am_onyx",
    "speed": 0.94,
    "effect": "speaker",
-   "text": "Window four now. That's the last one. Nobody tells you that, so I do."
+   "text": "Please take the folder to window four. That is the last window."
   },
   "w1_idle_a": {
    "voice": "am_onyx",
    "speed": 0.94,
    "effect": "speaker",
-   "text": "This window is closed. It's very good of you to ask."
+   "text": "This window is for payments. You have nothing due."
   },
   "w1_idle_b": {
    "voice": "am_onyx",
    "speed": 0.94,
    "effect": "speaker",
-   "text": "Still closed. I'd tell you."
+   "text": "Nothing is due yet. Please watch the board for your number."
   },
   "w4_read": {
    "voice": "af_heart",
    "speed": 0.88,
    "effect": "speaker",
-   "text": "Hello. I've read all of it."
+   "text": "Good evening. I have your file here, and it's complete."
   },
   "w4_cant": {
    "voice": "af_heart",
    "speed": 0.88,
    "effect": "speaker",
-   "text": "I should tell you, we can't settle this. We never could. People think that's what the office is for."
+   "text": "We don't decide matters at this office. That's done by the reviewers, and the current wait is about ten weeks."
   },
   "w4_hold": {
    "voice": "af_heart",
    "speed": 0.88,
    "effect": "speaker",
-   "text": "What we can do is hold it. You go home, and it stays here, and somebody keeps an eye on it."
+   "text": "Until then, we can keep the folder here for you. It goes in a numbered drawer in the file room."
   },
   "w4_ask": {
    "voice": "af_heart",
    "speed": 0.88,
    "effect": "speaker",
-   "text": "You can have it back whenever you like. You only have to ask."
+   "text": "You can have it back at any time. There's no charge for storage."
   },
   "w4_need": {
    "voice": "af_heart",
    "speed": 0.88,
    "effect": "speaker",
-   "text": "Then you'll come and ask, and I'll get it down for you. It's no trouble. It's what the shelves are for."
+   "text": "Come to this window and ask for it. I'll need your name. It takes a few minutes to bring it from the file room."
   },
   "w4_leave": {
    "voice": "af_heart",
    "speed": 0.88,
    "effect": "speaker",
-   "text": "Good. I'll put it somewhere dry."
+   "text": "Thank you. I'll put it in a drawer under your number."
   },
   "w4_keep": {
    "voice": "af_heart",
    "speed": 0.88,
    "effect": "speaker",
-   "text": "That's all right. You've carried it this far. At least now it's properly stamped."
+   "text": "That's fine. Please keep it dry, and bring it with you if you come back."
   },
   "w4_end": {
    "voice": "af_heart",
    "speed": 0.88,
    "effect": "speaker",
-   "text": "You can go now. Or you can sit a while. Some people like to sit a while."
+   "text": "That's all for today. You're welcome to stay in the hall until we close."
   },
   "w4_back": {
    "voice": "af_heart",
    "speed": 0.88,
    "effect": "speaker",
-   "text": "Here it is. It's a little lighter than it was. They get that way."
+   "text": "Here is your folder. I've signed it out to you."
   },
   "w4_again": {
    "voice": "af_heart",
    "speed": 0.88,
    "effect": "speaker",
-   "text": "Of course. Its drawer is still warm."
+   "text": "Certainly. It will go back in the same drawer."
   },
   "w4_idle_a": {
    "voice": "af_heart",
    "speed": 0.88,
    "effect": "speaker",
-   "text": "Not yet. But I'm here."
+   "text": "This window is for storage. Please finish your forms first."
   },
   "w4_idle_b": {
    "voice": "af_heart",
    "speed": 0.88,
    "effect": "speaker",
-   "text": "Not yet. I haven't gone anywhere."
+   "text": "I don't have your file yet. Please watch the board for your number."
   },
   "w4_idle_c": {
    "voice": "af_heart",
    "speed": 0.88,
    "effect": "speaker",
-   "text": "It's fine. I looked in on it this morning."
+   "text": "Your file is in its drawer. There's nothing new on it today."
   },
   "w8_idle_a": {
    "voice": "bm_george",
    "speed": 0.9,
    "effect": "speaker",
-   "text": "Window eight is for returns. Nobody's returned yet."
+   "text": "Window eight is for returns. Do you have something to return?"
   },
   "w8_idle_b": {
    "voice": "bm_george",
    "speed": 0.9,
    "effect": "speaker",
-   "text": "Is it still raining? It was raining when I sat down."
+   "text": "Returns need the original receipt. Window one can print a copy."
   },
   "hold_0": {
    "voice": "af_kore",
    "effect": "phone",
-   "text": "Thank you for holding. You are number one in line. You have always been number one in line.",
+   "text": "Thank you for holding. All of our clerks are busy. You are number one in line.",
    "speed": 0.92
   },
   "hold_1": {
    "voice": "af_kore",
    "effect": "phone",
-   "text": "Your call is important to us. It's the only one.",
+   "text": "Your call is important to us. Calls are answered in the order they are received.",
    "speed": 0.92
   },
   "hold_2": {
    "voice": "af_kore",
    "effect": "phone",
-   "text": "Please stay on the line. We like knowing you're there.",
+   "text": "You can also visit us in person. Our office is open from nine to five, Monday to Friday.",
    "speed": 0.92
   },
   "hold_3": {
    "voice": "af_kore",
    "effect": "phone",
-   "text": "If you know the window you want, press its number. If you don't, that's window four.",
+   "text": "If you know the window you want, press its number now. For stored files, press four.",
    "speed": 0.92
   },
   "film_0": {
@@ -1083,37 +1071,37 @@
   "film_1": {
    "voice": "am_adam",
    "effect": "tape",
-   "text": "Everybody waits. Bread waits. The sea waits, twice a day.",
+   "text": "A loaf of bread needs an hour to rise. The tide needs six hours to turn. A matter at this office needs about ten weeks.",
    "speed": 0.88
   },
   "film_2": {
    "voice": "am_adam",
    "effect": "tape",
-   "text": "This is Dennis. Dennis is waiting correctly. His feet are on the floor. His eyes are on nothing in particular.",
+   "text": "This is Dennis. Dennis has taken a number from the machine and found a seat. He keeps his feet out of the aisle.",
    "speed": 0.88
   },
   "film_3": {
    "voice": "am_adam",
    "effect": "tape",
-   "text": "This is Carol. Carol is looking at the clock. The clock doesn't care for it.",
+   "text": "This is Carol. Carol keeps looking at the clock. Numbers are called in order, so she does not need to.",
    "speed": 0.88
   },
   "film_4": {
    "voice": "am_adam",
    "effect": "tape",
-   "text": "If your number has not been called, do not be alarmed. Numbers are called in the order of a list. The list is very long, and you are on it.",
+   "text": "When you take a number, it is added to a list. When a clerk is free, the next number on the list is called.",
    "speed": 0.88
   },
   "film_5": {
    "voice": "am_adam",
    "effect": "tape",
-   "text": "When you are called, stand up. Bring what you came with. Leave what you can.",
+   "text": "When you hear your number, go to the window shown on the board. Take all of your papers and belongings with you.",
    "speed": 0.88
   },
   "film_6": {
    "voice": "am_adam",
    "effect": "tape",
-   "text": "This film will begin again shortly. You may feel that it has changed. It hasn't.",
+   "text": "Forms are available on the public table. This film repeats throughout the day.",
    "speed": 0.88
   },
   "door_occupied": {
@@ -1131,19 +1119,13 @@
   "door_nextdoor": {
    "voice": "am_michael",
    "effect": "far",
-   "text": "Try next door.",
-   "speed": 0.9
-  },
-  "door_already": {
-   "voice": "bm_george",
-   "effect": "far",
-   "text": "You already knocked. Further back.",
+   "text": "Please try the next room.",
    "speed": 0.9
   },
   "door_yes": {
    "voice": "af_bella",
    "effect": "far",
-   "text": "Yes?",
+   "text": "Yes? I'm with somebody.",
    "speed": 0.9
   },
   "eyes_1": {
@@ -1161,19 +1143,19 @@
   "eyes_same": {
    "voice": "af_bella",
    "effect": "speaker",
-   "text": "Those were the same. Most people are kind about it.",
+   "text": "Those two were the same. We use them as a check.",
    "speed": 0.9
   },
   "eyes_done": {
    "voice": "af_bella",
    "effect": "speaker",
-   "text": "Your eyes are fine. It's the room.",
+   "text": "That's the end of the test. Your eyesight is normal for reading forms.",
    "speed": 0.9
   },
   "room_phone": {
    "voice": "af_heart",
    "effect": "phone",
-   "text": "Oh, good. I was hoping somebody would be walking past. That's all. Goodnight.",
+   "text": "This extension is not in service. Please use the telephones in the hall.",
    "speed": 0.88
   }
  }

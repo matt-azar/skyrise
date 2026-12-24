@@ -73,8 +73,8 @@ def quartet():
     s.text("BLUE HOUR, STANDING", 66, "round", 44, "#f0e2c0")
     s.text("The Ansel Pryor Quartet", 520, "script", 50, "#f0e2c0")
     s.text("LIVE IN THE HALFLIGHT STUDIO", 582, "sign", 30, "#e08a3c")
-    s.text("ONE NIGHT ONLY, NIGHTLY", 622, "sign", 26, "#f0e2c0")
-    s.text("Five players. Four stools.", 668, "serif", 22, "#9fb3bf")
+    s.text("FRIDAY AND SATURDAY", 622, "sign", 26, "#f0e2c0")
+    s.text("Broadcast on Halflight 108.3", 668, "serif", 22, "#9fb3bf")
     return s
 
 
@@ -91,7 +91,7 @@ def islanders():
     s.text("ARTHUR KELP", 60, "neon", 54, "#f3d9a4")
     s.text("AND HIS ISLANDERS", 500, "round", 36, "#f3d9a4")
     s.box(90, 536, 332, 4, "#e4572e")
-    s.text("Moths admitted free", 580, "script", 40, "#e4572e")
+    s.text("Dancing until two", 580, "script", 40, "#e4572e")
     s.text("THE LAGOON ROOM   9 AND 11 PM", 650, "sign", 26, "#f3d9a4")
     return s
 
@@ -108,7 +108,7 @@ def tarrow():
     s.text("THE VIC TARROW", 190, "bold", 80, "#fff0d0")
     s.text("GROUP", 262, "bold", 80, "#fff0d0")
     s.text("BOTH LANES TOUR", 34, "sign", 30, "#f08a24")
-    s.text("Next stop: the next stop", 690, "serif", 24, "#f08a24")
+    s.text("Eleven cities, September and October", 690, "serif", 24, "#f08a24")
     return s
 
 
@@ -122,9 +122,9 @@ def dial():
         s.box(36 + i * 16.5, 440, 3, 34 if i % 4 == 0 else 18, BROWN)
     s.box(480, 426, 6, 70, RUST)
     s.text("KEEP TURNING.", 84, "bold", 92, BROWN)
-    s.text("When the numbers run out, there we are.", 536, "serif", 25, BROWN)
+    s.text("Turn past 107.9 to the end of the dial.", 536, "serif", 25, BROWN)
     s.text("HALFLIGHT 108.3", 606, "round", 50, RUST)
-    s.text("JUST PAST THE END OF THE DIAL", 662, "sign", 26, BROWN)
+    s.text("MUSIC, NEWS AND CALLS", 662, "sign", 26, BROWN)
     return s
 
 
@@ -141,7 +141,7 @@ def overnight():
     s.ring(352, 442, 14, 5, "#efe2c4")
     s.text("DEL MARROW", 540, "round", 62, CREAM)
     s.text("OVERNIGHT", 602, "sign", 46, AMBER)
-    s.text("Back in five.", 662, "script", 40, CREAM)
+    s.text("Midnight to six", 662, "script", 40, CREAM)
     return s
 
 
@@ -153,9 +153,9 @@ def mic():
         s.box(200, 150 + i * 16, 112, 7, ORANGE if i == 4 else "#6a4632")
     s.box(246, 350, 20, 70, BROWN)
     s.box(196, 414, 120, 16, BROWN, 8)
-    s.text("SOMEBODY", 510, "bold", 100, CREAM)
-    s.text("IS LISTENING", 588, "bold", 82, BROWN)
-    s.text("Speak clearly. Leave room for an answer.", 664, "serif", 24, CREAM)
+    s.text("LIVE FROM", 510, "bold", 100, CREAM)
+    s.text("MANHATTAN", 588, "bold", 82, BROWN)
+    s.text("Music, news and calls all night", 664, "serif", 24, CREAM)
     return s
 
 
@@ -172,23 +172,23 @@ def rain():
     s.text("ONE NOTE", 162, "bold", 84, "#f1efe6")
     s.box(0, 580, W, 140, "#23343a")
     s.text("FIELD RECORDINGS, VOLUME SIX", 622, "sign", 30, "#f1efe6")
-    s.text("Listen for the note. It is listening for you.", 672, "serif", 23, "#aebcc0")
+    s.text("Recorded at Point Harrow", 672, "serif", 23, "#aebcc0")
     return s
 
 
 def newsroom():
     s = Sheet("#ddd0b0")
     s.box(0, 0, W, 180, TEAL)
-    s.text("THE NEWS,", 62, "serif_bold", 74, CREAM)
-    s.text("MOSTLY", 134, "serif_bold", 74, AMBER)
+    s.text("THE NEWS", 62, "serif_bold", 74, CREAM)
+    s.text("AT SIX", 134, "serif_bold", 74, AMBER)
     for i in range(7):
         s.box(96 + i * 6, 226 + i * 6, 290, 220, "#cfc19c" if i % 2 else "#efe6cc")
         s.box(96 + i * 6, 226 + i * 6, 290, 2, "#8a7c5c")
     for i in range(8):
         s.box(156, 290 + i * 17, [230, 210, 236, 180, 226, 196, 232, 120][i], 6, BROWN)
-    s.text("WEEKNIGHTS AT SIX", 560, "sign", 44, BROWN)
-    s.text("We read all of it. Some of it", 624, "serif", 25, BROWN)
-    s.text("happens afterward.", 656, "serif", 25, BROWN)
+    s.text("WEEKNIGHTS", 560, "sign", 44, BROWN)
+    s.text("City news, sports and weather", 624, "serif", 25, BROWN)
+    s.text("from the Halflight newsroom", 656, "serif", 25, BROWN)
     return s
 
 
@@ -207,7 +207,7 @@ def tower():
         s.line([(256 - half, y), (256 + half * 1.1, y + 46)], "#d98a3e", 3)
     s.disc(256, 88, 9, "#d8261c")
     s.text("52 FLOORS UP", 640, "bold", 56, "#f4dca0")
-    s.text("and carrying farther than it should", 688, "serif", 25, "#d98a3e")
+    s.text("Heard as far as New Haven", 688, "serif", 25, "#d98a3e")
     return s
 
 
@@ -221,11 +221,11 @@ def telephone():
     for i in range(10):
         a = math.radians(30 + i * 30)
         s.disc(256 + 42 * math.cos(a), 392 + 42 * math.sin(a), 9, ORANGE if i == 3 else CREAM)
-    s.text("WE HAVE FOUR LINES", 84, "bold", 66, CREAM)
-    s.text("Please call three of them.", 146, "script", 36, AMBER)
-    s.text("CALL-INS ALL NIGHT", 556, "sign", 44, CREAM)
+    s.text("WE TAKE CALLS", 84, "bold", 66, CREAM)
+    s.text("Ask for a song.", 146, "script", 36, AMBER)
+    s.text("THREE LINES, ALL NIGHT", 556, "sign", 44, CREAM)
     s.text("HALFLIGHT 108.3", 620, "round", 40, AMBER)
-    s.text("The operator is not required.", 672, "serif", 23, CREAM)
+    s.text("The number is on the card by the telephone.", 672, "serif", 23, CREAM)
     return s
 
 
@@ -237,10 +237,10 @@ def foley():
     s.shape([(290, 110), (170, 330), (244, 330), (206, 500), (354, 262), (272, 262), (340, 110)], RUST)
     s.box(0, 0, W, 92, BROWN)
     s.box(0, 540, W, 180, BROWN)
-    s.text("PLAYS WITHOUT PLAYERS", 47, "bold", 58, CREAM)
+    s.text("THE HALFLIGHT PLAYERS", 47, "bold", 58, CREAM)
     s.text("LIVE RADIO DRAMA", 590, "round", 46, AMBER)
-    s.text("Eight seats. Always full, says Winifred Pell.", 642, "serif", 23, CREAM)
-    s.text("THURSDAYS, AND WHEN ASKED", 682, "sign", 25, AMBER)
+    s.text("Eight seats for the public. Admission is free.", 642, "serif", 23, CREAM)
+    s.text("MONDAY, WEDNESDAY AND FRIDAY", 682, "sign", 25, AMBER)
     return s
 
 
@@ -248,7 +248,7 @@ def eye_chart():
     s = Sheet("#f0ead8")
     s.text("KNOW YOUR", 62, "bold", 66, "#c8391f")
     s.text("EQUIPMENT", 120, "bold", 66, "#c8391f")
-    for i, (words, points) in enumerate((("H", 120), ("A L", 92), ("F L I", 72), ("G H T", 56), ("1 0 8 . 3", 42), ("c a n  y o u", 28), ("s t i l l  h e a r  t h i s", 18))):
+    for i, (words, points) in enumerate((("H", 120), ("A L", 92), ("F L I", 72), ("G H T", 56), ("1 0 8 . 3", 42), ("S T E R E O", 28), ("L E F T  A N D  R I G H T", 18))):
         s.text(words, [220, 318, 404, 474, 530, 574, 608][i], "sign", points, "#1d1d1b")
     s.box(40, 640, 432, 3, "#c8391f")
     s.text("Meridian Stereo Test Record. Side One.", 674, "serif", 22, "#1d1d1b")
@@ -266,9 +266,9 @@ def sticker(paper, ink, big, small, face="round"):
 
 
 POSTERS = [quartet, islanders, tarrow, dial, overnight, mic, rain, newsroom, tower, telephone, foley, eye_chart]
-STICKERS = [(CREAM, RUST, "108.3", "HALFLIGHT"), (ORANGE, CREAM, "STAY UP", "HALFLIGHT 108.3"), (TEAL, AMBER, "LINE 4", "I NEVER CALLED"),
-            (BROWN, AMBER, "DEAD AIR", "0 DAYS WITHOUT"), (AMBER, BROWN, "FAR OUT", "PAST THE END OF THE DIAL"),
-            (NIGHT, CREAM, "IVY WAS", "ALREADY HERE"), (RUST, CREAM, "LOUDER", "NO, QUIETER"), (CREAM, TEAL, "MOTHS", "ADMITTED FREE")]
+STICKERS = [(CREAM, RUST, "108.3", "HALFLIGHT"), (ORANGE, CREAM, "STAY UP", "HALFLIGHT 108.3"), (TEAL, AMBER, "REQUESTS", "CALL ANY NIGHT"),
+            (BROWN, AMBER, "OVERNIGHT", "WITH DEL MARROW"), (AMBER, BROWN, "FAR OUT", "HALFLIGHT 108.3"),
+            (NIGHT, CREAM, "ISLANDERS", "THE LAGOON ROOM"), (RUST, CREAM, "STEREO", "108.3 FM"), (CREAM, TEAL, "NEWS", "EVERY HOUR")]
 
 
 def main():

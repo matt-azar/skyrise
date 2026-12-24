@@ -1,7 +1,7 @@
 extends Prop
 ## The switchman's desk. Its three drawers have one thing each.
 
-const INSIDE: Array[String] = ["A sandwich order for two. The switchman works alone.", "A bag of cord tips, and a cord with no ends.", "A roll of jack labels, all printed SPARE."]
+const INSIDE: Array[String] = ["The drawer has a sandwich menu and two pencils.", "The drawer has a bag of cord tips.", "The drawer has a roll of blank jack labels."]
 
 
 func _ready() -> void:

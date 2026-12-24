@@ -14,7 +14,7 @@
   "elijah_feet": {
    "voice": "bm_fable",
    "speed": 0.88,
-   "text": "Then ye may go home to your supper on both your feet. Look well at 'em."
+   "text": "Then ye may still think about it. There’s time till she sails."
   },
   "elijah_souls": {
    "voice": "bm_fable",
@@ -181,7 +181,7 @@
   "bildad_content": {
    "voice": "bm_george",
    "speed": 0.82,
-   "text": "The seven hundred and seventy-seventh, and content with it. Peleg, I have waited thirty years to hear that said."
+   "text": "The seven hundred and seventy-seventh. I will write it down."
   },
   "peleg_sign": {
    "voice": "am_fenrir",
@@ -196,17 +196,17 @@
   "bildad_tract": {
    "voice": "bm_george",
    "speed": 0.82,
-   "text": "There is a tract by thy hand. It is thine for the voyage. We should want it back."
+   "text": "There is a tract by thy hand. Take it with thee, and return it after the voyage."
   },
   "peleg_again": {
    "voice": "am_fenrir",
    "speed": 1.04,
-   "text": "Thy name is down, and the ink is dry. What more dost thou want of us?"
+   "text": "Thy name is down already. What dost thou want?"
   },
   "peleg_three": {
    "voice": "am_fenrir",
    "speed": 1.04,
-   "text": "She sails for three years. Four, if the fish are shy. Look for her on Christmas."
+   "text": "She sails on Christmas Day, for three years."
   },
   "hussey_1": {
    "voice": "bf_emma",
@@ -235,7 +235,7 @@
   "scold_4": {
    "voice": "bf_emma",
    "speed": 1.12,
-   "text": "There is somebody at the door. There is! Well, ask them, clam or cod?",
+   "text": "Take two bowls through to the front, clam and cod!",
    "effect": "far"
   }
  }

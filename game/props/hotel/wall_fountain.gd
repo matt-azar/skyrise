@@ -1,7 +1,6 @@
 class_name HotelWallFountain
 extends Prop
-## The fountain under the grand stair. Coins thrown in stay there. After the
-## third, one more falls that nobody threw.
+## The fountain under the grand stair. Coins thrown in stay there.
 
 const MOST := 40
 const WATER := 0.4
@@ -9,7 +8,6 @@ const POOL := Vector3(0, WATER, 0.42)
 const REACH := 14.0
 
 var coins := 9
-var thrown := 0
 
 var _bed: Array[MeshInstance3D] = []
 var _rings: Array[MeshInstance3D] = []
@@ -52,12 +50,11 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return {"coins": coins, "thrown": thrown}
+	return {"coins": coins}
 
 
 func restore(state: Variant) -> void:
 	coins = state.coins
-	thrown = state.thrown
 	_show()
 
 
@@ -83,21 +80,17 @@ func _process(delta: float) -> void:
 
 
 func _toss(player: Player) -> void:
-	thrown += 1
 	_drop(player.camera.global_position - player.camera.global_basis.y * 0.25)
-	if thrown == 3:
-		await get_tree().create_timer(7.0, false).timeout
-		_drop(to_global(POOL + Vector3(0.15, 2.2, 0.3)), 0.25)
 
 
-func _drop(from: Vector3, height := 0.45) -> void:
+func _drop(from: Vector3) -> void:
 	var spot := POOL + Vector3(randf_range(-0.4, 0.4), 0, randf_range(0.05, 0.35))
 	var coin := cylinder(0.012, 0.003, to_local(from), "hotel_gold")
 	var start := coin.position
 	sound("hotel_coin", spot, -4.0, randf_range(0.95, 1.08))
 	var tween := create_tween()
 	tween.tween_method(func(way: float) -> void:
-		coin.position = start.lerp(spot, way) + Vector3.UP * sin(way * PI) * height
+		coin.position = start.lerp(spot, way) + Vector3.UP * sin(way * PI) * 0.45
 		coin.rotation.x = way * 21.0, 0.0, 1.0, 0.55)
 	tween.tween_callback(func() -> void:
 		coin.queue_free()

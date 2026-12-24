@@ -115,11 +115,6 @@ func _build_paper() -> void:
 	_cut([[-0.34, 0], [0.34, 0], [0.34, 0.1], [-0.34, 0.1]], "#2c2018 r1", you)
 	_cut([[-0.11, 0.1], [0.11, 0.1], [0.12, 0.26], [0.05, 0.34], [-0.05, 0.34], [-0.12, 0.26]], "#23262e r1", you, 0.004)
 	part(HauntedShapes.prism(_disc(0.062, 20), 0.006, Blocks.material("#2e241c r1")), Vector3(0, 0.4, 0.004), you)
-	var crowd := _piece("crowd", -0.12)
-	for i: int in 7:
-		var x := -1.05 + i * 0.35
-		_cut([[x - 0.12, 0], [x + 0.12, 0], [x + 0.11, 0.16 + 0.05 * (i % 2)], [x + 0.04, 0.24 + 0.05 * (i % 2)], [x - 0.04, 0.24 + 0.05 * (i % 2)], [x - 0.11, 0.16 + 0.05 * (i % 2)]], "#dfe6e6 r1 g0.2", crowd)
-		part(HauntedShapes.prism(_disc(0.055, 18), 0.006, Blocks.material("#dfe6e6 r1 g0.2")), Vector3(x, 0.3 + 0.05 * (i % 2), 0.002), crowd)
 
 
 func _piece(id: String, depth: float) -> Node3D:
@@ -197,7 +192,6 @@ func _plan(which: int, t: float) -> Dictionary[String, Vector3]:
 		5:
 			on["attic"] = Vector3.ZERO
 			on["you"] = Vector3(0, 0.0, 0.0)
-			on["crowd"] = Vector3(0, lerpf(-0.5, 0.02, smoothstep(5.0, 8.0, t)) + sway * 0.008, 0)
 	return on
 
 
@@ -309,7 +303,6 @@ func play() -> void:
 	_organ.play()
 	_begin_scene(0)
 	set_curtain(true)
-	Captions.say(self, "Seats, please.")
 	fact("haunted_attic_show")
 	if house() != null:
 		house().tell(&"show", {"on": true})
@@ -325,7 +318,6 @@ func _end() -> void:
 	_voice.quiet()
 	set_curtain(false)
 	create_tween().tween_property(_organ, ^"pitch_scale", 0.4, 2.5).finished.connect(_organ.stop)
-	sound("haunted_attic_applause", Vector3(0, 1.2, 3.4), -8.0)
 	if house() != null:
 		house().tell(&"show", {"on": false})
 

@@ -1,64 +1,60 @@
 {
   "exam_ivy": {
-    "name": "exam paper, signed Ivy", "style": "typed", "size": [0.21, 0.29],
+    "name": "exam paper, signed Vance", "style": "typed", "size": [0.21, 0.29],
     "pages": [
-      [{"title": "Observation, Paper 1"}, {"small": "Name:  IVY          Date:  {tomorrow}"}, {"line": true},
-       {"text": "1. How many chairs are in this room?"}, {"hand": "All of them. One is new.", "points": 44},
-       {"text": "2. What was on the desk before you?"}, {"hand": "This paper.", "points": 44},
-       {"text": "3. Describe the person reading this."}, {"hand": "Standing. A little to the left.", "points": 44}],
-      [{"text": "4. What is on camera 9?"}, {"hand": "It asked me not to say.", "points": 44},
-       {"text": "5. Any questions for the examiner?"}, {"hand": "Are you comfortable there?", "points": 44},
-       {"gap": 10}, {"stamp": "100 / 100"}, {"hand": "Perfect. Who let her in?  E.P.", "points": 44, "color": "a03028"}]
+      [{"title": "Observation, Paper 1"}, {"small": "Name:  N. VANCE          Date:  March 14"}, {"line": true},
+      {"text": "1. How many chairs are in this room?"}, {"hand": "There are 14.", "points": 44}, {"text": "2. What was on the desk when you sat down?"},
+      {"hand": "A pencil and this paper.", "points": 44}, {"text": "3. Describe the examiner's coat."},
+      {"hand": "It is dark green with four buttons.", "points": 44}],
+      [{"text": "4. Which cameras show a stairway?"}, {"hand": "11, 23 and 40.", "points": 44}, {"text": "5. Which picture changed during the lesson?"},
+      {"hand": "Camera 31. A door was opened.", "points": 44}, {"gap": 10}, {"stamp": "100 / 100"},
+      {"hand": "All correct.  E.P.", "points": 44, "color": "a03028"}]
     ]
   },
   "exam_reeves": {
     "name": "exam paper, signed Reeves", "style": "typed", "size": [0.21, 0.29],
     "pages": [
-      [{"title": "Observation, Paper 1"}, {"small": "Name:  O. REEVES          Date:  yesterday"}, {"line": true},
-       {"text": "1. How many chairs are in this room?"}, {"hand": "12. No, 13. Recounting.", "points": 44},
-       {"text": "2. What was on the desk before you?"}, {"hand": "Tea.", "points": 44},
-       {"text": "3. Describe the person reading this."}, {"hand": "Warm. Fair. Generous with marks.", "points": 44}],
-      [{"text": "4. What is on camera 9?"}, {"hand": "A chair (I looked away in time)", "points": 44},
-       {"text": "5. Any questions for the examiner?"}, {"hand": "Is there more tea?", "points": 44},
-       {"gap": 10}, {"stamp": "88 / 100"}, {"hand": "There is always more tea.  E.P.", "points": 44, "color": "a03028"}]
+      [{"title": "Observation, Paper 1"}, {"small": "Name:  O. REEVES          Date:  March 14"}, {"line": true},
+      {"text": "1. How many chairs are in this room?"}, {"hand": "There are 13.", "points": 44}, {"text": "2. What was on the desk when you sat down?"},
+      {"hand": "A pencil, this paper and a mug.", "points": 44}, {"text": "3. Describe the examiner's coat."}, {"hand": "It is green.", "points": 44}],
+      [{"text": "4. Which cameras show a stairway?"}, {"hand": "11, 23 and 40.", "points": 44}, {"text": "5. Which picture changed during the lesson?"},
+      {"hand": "Camera 31.", "points": 44}, {"gap": 10}, {"stamp": "88 / 100"},
+      {"hand": "Count the examiner's chair too.  E.P.", "points": 44, "color": "a03028"}]
     ]
   },
   "exam_blank": {
     "name": "exam paper, not signed", "style": "typed", "size": [0.21, 0.29],
     "pages": [[
-      {"title": "Observation, Paper 1"}, {"small": "Name:                    Date:"}, {"line": true},
-      {"text": "1. How many chairs are in this room?"}, {"gap": 46}, {"text": "2. What was on the desk before you?"}, {"hand": "nothing. then this", "points": 40},
-      {"text": "3. Describe the person reading this."}, {"gap": 46}, {"text": "4. What is on camera 9?"}, {"gap": 30},
-      {"stamp": "52 / 100"}, {"hand": "Full marks for the paw print.  E.P.", "points": 40, "color": "a03028"}
-    ]]
+    {"title": "Observation, Paper 1"}, {"small": "Name:                           Date:  "}, {"line": true},
+    {"text": "1. How many chairs are in this room?"}, {"gap": 46}, {"text": "2. What was on the desk when you sat down?"},
+    {"hand": "A pencil and this paper.", "points": 44}, {"text": "3. Describe the examiner's coat."}, {"gap": 46},
+    {"text": "4. Which cameras show a stairway?"}, {"gap": 46}, {"text": "5. Which picture changed during the lesson?"},
+    {"hand": "Camera 31.", "points": 44}, {"gap": 10}, {"stamp": "52 / 100"},
+    {"hand": "Please write your name on the paper.  E.P.", "points": 44, "color": "a03028"}]]
   },
   "syllabus": {
     "name": "syllabus", "style": "typed", "size": [0.21, 0.28],
     "pages": [[
-      {"title": "The Course"}, {"line": true},
-      {"text": "Lesson 1. Sitting."}, {"text": "Lesson 2. Looking."}, {"text": "Lesson 3. Sitting and looking."}, {"text": "Lesson 4. Tea."}, {"text": "Lesson 5. Being looked at. (Practical. You have been doing it since Lesson 1.)"},
-      {"gap": 8}, {"small": "Examinations are held whenever somebody presses the button."}
-    ]]
+    {"title": "The Course"}, {"line": true}, {"text": "Lesson 1. Posture."}, {"text": "Lesson 2. The eyes."},
+    {"text": "Lesson 3. Food and drink."}, {"text": "Lesson 4. Your chair."}, {"text": "Lesson 5. Reading a screen."}, {"gap": 8},
+    {"small": "Press the button on the console to start the examination."}]]
   },
   "notice": {
     "name": "classroom notice", "style": "plain", "paper": "24423a", "ink": "e8e0c6", "accent": "e0a040", "size": [0.4, 0.44],
     "pages": [[
-      {"title": "Before You Sit", "points": 58}, {"line": true},
-      {"text": "Every picture in the examination is real, and from this building."},
-      {"text": "If you see yourself, do not wave until the end."},
-      {"text": "Nobody has failed. Some people are still here."},
-      {"line": true}, {"small": "Training Office, Building Security"}
-    ]]
+    {"title": "Before You Sit", "points": 58}, {"line": true}, {"text": "Every picture in the examination was taken in this building."},
+    {"text": "You may take the examination as many times as you like."}, {"text": "Please leave the chairs and pencils where you found them."},
+    {"line": true}, {"small": "Training Office, Building Security"}]]
   },
   "roll_note": {
     "name": "examiner's note", "style": "note", "size": [0.13, 0.13],
-    "pages": [[{"text": "Certificates come out here. Take yours, or it takes a dislike.", "points": 56}]]
+    "pages": [[{"text": "Certificates come out here. Wait until the paper stops moving before you take one.", "points": 56}]]
   },
   "eye_card": {
     "name": "card about the eye", "style": "plain", "paper": "e6dfc8", "accent": "8c3526", "size": [0.3, 0.32],
     "pages": [[
-      {"title": "The Eye", "points": 58}, {"line": true},
-      {"text": "Most guards have two."}, {"text": "It sees upside down. The brain turns it over, out of politeness."}, {"text": "It cannot see the place where it is joined on. Something may be standing there."}
-    ]]
+    {"title": "The Eye", "points": 58}, {"line": true}, {"text": "The lens turns the picture upside down. The brain turns it back."},
+    {"text": "The iris closes in bright light and opens in the dark."},
+    {"text": "Each eye has a blind spot where the nerve leaves it. The other eye covers it."}]]
   }
 }

@@ -1,7 +1,7 @@
 class_name HauntedToilet
 extends HauntedNursery
 ## The Niagara Improved: a high tank, a chain, a mahogany seat with a lid. The
-## pipes go down four floors, and now and then the floors answer.
+## pipes go down four floors, and rattle now and then.
 
 const TANK := 2.02
 
@@ -14,7 +14,6 @@ var _busy := false
 var _seat: Seat
 var _lift: Interactable
 var _up := false
-var _voice: Voice
 
 
 func _ready() -> void:
@@ -50,7 +49,6 @@ func _ready() -> void:
 	_seat.position = Vector3(0, 0.45, 0.02)
 	_seat.size = Vector3(0.44, 0.6, 0.5)
 	add_child(_seat)
-	_voice = Voice.add_to(self, Vector3(0, 0.3, 0.05), -4.0)
 	_open(false, true)
 
 
@@ -90,9 +88,7 @@ func flush() -> void:
 		return
 	_busy = false
 	if flushes % 2 == 1:
-		sound(N + "pipes", Vector3(0, 0.3, 0), -4.0)
-		if await pause(1.8):
-			_voice.speak("haunted_nursery/pipe_%d" % (1 + (flushes / 2) % 3))
+		sound(N + "pipes", Vector3(0, 0.3, 0), -10.0)
 
 
 static func _both_sides(paint: String) -> StandardMaterial3D:

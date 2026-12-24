@@ -20,12 +20,12 @@ func _ready() -> void:
 			item.data["sips"] = int(item.data["sips"]) - 1
 			Sounds.play(by, "subway_sip", Vector3.UP * 1.6, -10.0)
 			if int(item.data["sips"]) <= 0:
-				Captions.say(by, "Gone. You did not hear anyone make it.")
+				Captions.say(by, "The cup is empty.")
 				drink.visible = false
 				item.verb = ""
 				item.on_use = Callable()
 				Hands.of(by).describe()
 			else:
-				Captions.say(by, "Strong, sweet, and made a minute ago.")
+				Captions.say(by, "Strong and sweet.")
 		Hands.of(player).take(item)
 		fact("subway_coffee"))

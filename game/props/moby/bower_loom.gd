@@ -2,7 +2,8 @@ class_name MobyBowerLoom
 extends Prop
 ## A loom for sword-mats. The warp is necessity, the shuttle free will, and the
 ## sword chance: the weaver chooses where the figure begins and ends and in what
-## yarn, and has no say in how it is struck. Left alone, it goes on by itself.
+## yarn, and has no say in how it is struck. Left alone, it is a row or two
+## further on when the player comes back.
 
 const ROWS := 48
 const WIDE := 1.36
@@ -10,7 +11,7 @@ const FOOT := Vector3(0, 0.655, 0.205)
 const HEAD := Vector3(0, 1.785, -0.165)
 const YARNS: Array[Color] = [Color("b7a277"), Color("3f5f2a"), Color("8a3a2a"), Color("e6dcc2"), Color("2f4a5e")]
 const NAMES: Array[String] = ["marline", "green", "red", "white", "blue"]
-const ALONE := 9.0 ## Seconds for each row that it weaves by itself.
+const ALONE := 60.0 ## Seconds for each row that it weaves by itself.
 const SAYINGS: Dictionary[int, String] = {
 	1: "“The straight warp of necessity, not to be swerved from its ultimate course”",
 	3: "“free will still free to ply her shuttle between given threads”",
@@ -59,7 +60,7 @@ func _ready() -> void:
 	_station.began.connect(_begin)
 	_station.finished.connect(_rest)
 	_station.pressed.connect(_on_pressed)
-	for i: int in 14: # It had begun before anyone came.
+	for i: int in 14: # Some of it is woven already.
 		rows.append(_own_row(i))
 	for i: int in ROWS:
 		finished.append(_own_row(i))
@@ -169,7 +170,7 @@ func weave() -> void:
 		Captions.say(self, SAYINGS[_thrown], 5.0)
 	if rows.size() >= ROWS:
 		_cut_off()
-		Captions.say(self, "The mat is done. It hangs beside the loom, and the warp is already strung for the next.", 5.0)
+		Captions.say(self, "The mat is finished and hangs beside the loom.", 5.0)
 		fact("moby_bower_mat")
 	_describe()
 	if not _station.in_use():
@@ -197,9 +198,6 @@ func _alone() -> void:
 	_draw()
 	_side = -_side
 	_rest()
-	if MobyBower.away(self) < 12.0:
-		sound("moby_bower_shuttle", FOOT, -20.0, 0.95)
-		sound("moby_bower_sword", FOOT, -19.0, 0.92)
 
 
 ## Where the shuttle and the sword lie between throws.

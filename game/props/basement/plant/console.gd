@@ -83,7 +83,7 @@ func _turn() -> float:
 	return (2 - order) * 0.72
 
 
-## Sends the next order down, and waits for someone to answer it.
+## Sends the next order down. The red hand repeats it.
 func _ring(_player: Player) -> void:
 	order = (order + 1) % ORDERS.size()
 	sound("plant_detent", Vector3(1.18, 1.4, 0), -2.0)
@@ -95,8 +95,6 @@ func _ring(_player: Player) -> void:
 	if order == asked:
 		create_tween().tween_property(_echo, "rotation:z", _turn(), 0.3)
 		sound("bowling_bell", Vector3(1.18, 1.4, 0), -18.0, 1.1)
-		if randf() < 0.4:
-			Captions.say(self, "The answer comes back from the halls. The red hand moves by itself.")
 
 
 func _flip(i: int) -> void:

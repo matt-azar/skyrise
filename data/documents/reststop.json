@@ -31,11 +31,11 @@
       ],
       [
        "Owner",
-       "see other side"
+       "L. Marsh"
       ],
       [
        "Garaged at",
-       "Exit 72"
+       "Tern City"
       ]
      ],
      "points": 28
@@ -43,7 +43,7 @@
    ],
    [
     {
-     "title": "Certificate of Registration",
+     "title": "Inspections",
      "points": 40
     },
     {
@@ -52,17 +52,19 @@
     {
      "columns": [
       [
-       "Owner",
-       "see other side"
+       "March 1977",
+       "Passed"
+      ],
+      [
+       "March 1978",
+       "Passed"
+      ],
+      [
+       "March 1979",
+       "Left headlight"
       ]
      ],
      "points": 28
-    },
-    {
-     "gap": 20
-    },
-    {
-     "hand": "Back in a minute."
     }
    ]
   ]
@@ -144,7 +146,7 @@
      "gap": 14
     },
     {
-     "small": "Local calls 25¢. All calls are local."
+     "small": "Local calls 25¢."
     }
    ],
    [
@@ -155,13 +157,13 @@
      "line": true
     },
     {
-     "text": "There hasn't been one."
+     "text": "Ask at the motel office. Someone is on duty all night."
     },
     {
      "gap": 20
     },
     {
-     "hand": "for a good time look up",
+     "hand": "Sill Towing, day or night, ask for Ray",
      "points": 46
     }
    ]
@@ -187,44 +189,44 @@
      "line": true
     },
     {
-     "small": "Placed in this room by the Halfway Society for the comfort of whoever this is.",
+     "small": "Placed in this room by the Halfway Society for the use of guests.",
      "center": true
     }
    ],
    [
     {
-     "title": "1. Of Beds"
+     "title": "1. The Room"
     },
     {
-     "text": "The bed is yours tonight. It was somebody's last night and will be somebody's tomorrow, and it has never minded."
+     "text": "Extra blankets are on the closet shelf. The air conditioner has two settings."
     },
     {
-     "title": "2. Of Noises"
+     "title": "2. Ice and Laundry"
     },
     {
-     "text": "The truck is not coming here. The ice machine is only the ice machine."
+     "text": "The ice machine is under the stairs and is free. The laundry is open all night and takes quarters."
     }
    ],
    [
     {
-     "title": "3. Of Roads"
+     "title": "3. The Road"
     },
     {
-     "text": "If you have gone out and come back without turning round, do not be troubled. You were not lost. The road was."
+     "text": "Tern City is 22 miles away. There is no gasoline between here and Pruitt after ten at night."
     },
     {
-     "title": "4. Of Morning"
+     "title": "4. The Viewpoint"
     },
     {
-     "text": "It is on its way. You may look at it through the telescope."
+     "text": "The telescope behind the motel takes a quarter for two minutes."
     }
    ],
    [
     {
-     "title": "5. Of Leaving"
+     "title": "5. Checking Out"
     },
     {
-     "text": "Leave the key on the board. Leave the light on. Somebody else is driving tonight."
+     "text": "Check out is at 11. Please hang the key on the board in the office and turn off the lights."
     },
     {
      "gap": 30
@@ -232,11 +234,6 @@
     {
      "hand": "Slept fine. Thank you.",
      "points": 44
-    },
-    {
-     "hand": "Same.",
-     "points": 44,
-     "color": "7a2a22"
     }
    ]
   ]
@@ -265,8 +262,8 @@
        "$14"
       ],
       [
-       "Next night",
-       "see above"
+       "One week",
+       "$75"
       ],
       [
        "Color TV",
@@ -290,7 +287,7 @@
      "gap": 10
     },
     {
-     "hand": "Desk is just stepped out. Keys on the board, sign the book, sleep well."
+     "hand": "Back soon. Keys are on the board. Please sign the book."
     }
    ]
   ]
@@ -321,10 +318,10 @@
      "text": "No lifeguard on duty."
     },
     {
-     "text": "No lifeguard off duty, either."
+     "text": "Children must be with an adult."
     },
     {
-     "text": "Pool closes at 10. Light stays on for the pool."
+     "text": "The pool closes at 10 PM."
     }
    ]
   ]
@@ -345,11 +342,11 @@
      "points": 90
     },
     {
-     "hand": "One set of headlights, still warm, on the shoulder by mile 72.",
+     "hand": "Small brown dog, no collar, by the picnic table on Sunday.",
      "points": 48
     },
     {
-     "hand": "Ask at counter.",
+     "hand": "Ask at the counter.",
      "points": 48
     }
    ]
@@ -365,11 +362,11 @@
   "pages": [
    [
     {
-     "hand": "Washer 2 is someone's.",
+     "hand": "Washer 2 is slow. Allow an extra half hour.",
      "points": 64
     },
     {
-     "hand": "Dryer 5 is DONE. Has been done. Please.",
+     "hand": "Dryer 5 is finished. Please collect your things.",
      "points": 64
     }
    ]
@@ -393,7 +390,7 @@
      "line": true
     },
     {
-     "text": "The Ordway Range, elev. 9 inches. Painted from memory. Best seen before sunrise.",
+     "text": "The Ordway Range. The highest point is Mount Sill, 6,240 feet.",
      "center": true
     }
    ]
@@ -409,7 +406,7 @@
   "pages": [
    [
     {
-     "hand": "Back in 5 min. If you need gas just pump it. If you need anything just take it. Bell works.",
+     "hand": "Back in 5 minutes. Pump gas first, then pay here. Please ring the bell.",
      "points": 54
     }
    ]

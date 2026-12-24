@@ -1,9 +1,9 @@
 class_name PoolCueRack
 extends Prop
-## Eight places for cues, and seven cues. The one marked IVY is always empty.
+## Eight places for cues, and seven cues.
 
-const NAMES: Array[String] = ["WALT", "DOT", "SAL", "MR. PELL", "IVY", "HOUSE", "HOUSE", "HOUSE"]
-const IVY := 4
+const NAMES: Array[String] = ["WALT", "DOT", "SAL", "MR. PELL", "BEA", "HOUSE", "HOUSE", "HOUSE"]
+const EMPTY := 4
 const APART := 0.135
 const FOOT := Vector3(-0.8, 0.372, 0.085)
 
@@ -16,7 +16,7 @@ func _ready() -> void:
 		var at := _place(i)
 		words(NAMES[i], 0.017, Vector3(at.x, 0.327, 0.146), Color("2a1a08"), "bold")
 		var cue: MeshInstance3D = null
-		if i != IVY:
+		if i != EMPTY:
 			cue = PoolKit.cue()
 			add_child(cue)
 			cue.transform = Transform3D(Basis(Vector3.RIGHT, PI / 2.0 - 0.012), at + Vector3(0, PoolKit.CUE_LENGTH, -0.012))
@@ -39,7 +39,7 @@ func _place(i: int) -> Vector3:
 
 func _describe() -> void:
 	for i: int in NAMES.size():
-		if i == IVY:
+		if i == EMPTY:
 			_handles[i].prompt = "Look at the empty place"
 		elif not _cues[i].visible:
 			_handles[i].prompt = "Put the cue back"
@@ -50,10 +50,9 @@ func _describe() -> void:
 
 
 func _use(player: Player, i: int) -> void:
-	if i == IVY:
+	if i == EMPTY:
 		sound("bowling_cue_wood", _place(i), -14.0, 0.8)
-		Captions.say(self, "It slides out again. It won't stay in this one." if Hands.has(self, "cue") \
-				else "The felt is worn right through. Every Tuesday would do that.", 4.0)
+		Captions.say(self, "This is Bea's place. Put the cue back in its own." if Hands.has(self, "cue") else "Bea's cue is not here.")
 	elif _cues[i].visible:
 		_cues[i].hide()
 		sound("bowling_cue_wood", _place(i), -4.0)
@@ -74,7 +73,7 @@ func _use(player: Player, i: int) -> void:
 		_cues[i].show()
 		sound("bowling_cue_wood", _place(i), -4.0, 0.9)
 	else:
-		Captions.say(self, "It is around here somewhere.")
+		Captions.say(self, "You don't have a cue to put back.")
 	_describe()
 
 
@@ -88,5 +87,5 @@ func _take_chalk(player: Player) -> void:
 	chalk.pose = Transform3D(Basis.from_euler(Vector3(0.3, 0.5, 0)), Vector3(0.12, -0.12, -0.28))
 	chalk.verb = "Blow off the dust"
 	chalk.on_use = func(by: Player) -> void:
-		Captions.say(by, "Blue on your fingers. It was used today.")
+		Captions.say(by, "There is blue chalk on your fingers.")
 	Hands.of(player).take(chalk)

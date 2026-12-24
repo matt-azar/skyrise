@@ -5,16 +5,16 @@ const WIDE := 2.4
 const HIGH := 1.6
 ## Degrees east and north, as in tools/rome/caesar_art.py.
 const PLACES: Array[Array] = [
-	[Vector2(12.5, 41.9), "Rome. Everything is measured from here, including Rome."],
-	[Vector2(12.4, 44.1), "The Rubicon. A small river. It was widened afterward, in the telling."],
-	[Vector2(2.4, 46.2), "Gaul. In three parts. He counted."],
-	[Vector2(6.8, 50.4), "The Rhine. He built a bridge in ten days, crossed, looked around, and took it down again."],
-	[Vector2(-0.6, 51.6), "Britain. Visited twice. It was raining both times."],
-	[Vector2(-4.7, 37.6), "Spain. The last battle. He says it was the only one he fought for his life."],
-	[Vector2(22.3, 39.3), "Pharsalus. Pompey stood here, and then he didn't."],
-	[Vector2(24.3, 41.0), "Philippi. Nobody knows why there is a pin in it."],
-	[Vector2(30.0, 31.2), "Alexandria. A business trip."],
-	[Vector2(36.0, 40.3), "Pontus. “Veni, vidi, vici.” The full report was longer by one word."],
+	[Vector2(12.5, 41.9), "Rome. All the roads are measured from here."],
+	[Vector2(12.4, 44.1), "The Rubicon. He crossed it with one legion, and the civil war began."],
+	[Vector2(2.4, 46.2), "Gaul. He conquered it in eight years."],
+	[Vector2(6.8, 50.4), "The Rhine. He built a bridge in ten days, crossed it, came back and took it down."],
+	[Vector2(-0.6, 51.6), "Britain. He landed twice and did not stay."],
+	[Vector2(-4.7, 37.6), "Spain. He fought his last battle at Munda."],
+	[Vector2(22.3, 39.3), "Pharsalus. He defeated Pompey here."],
+	[Vector2(24.3, 41.0), "Philippi. There is a pin in it, and no note."],
+	[Vector2(30.0, 31.2), "Alexandria. He spent a winter here with Cleopatra."],
+	[Vector2(36.0, 40.3), "Pontus. “Veni, vidi, vici.”"],
 ]
 
 var _at := 0

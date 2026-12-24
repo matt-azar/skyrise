@@ -1,7 +1,7 @@
 extends Prop
 ## A hand-cranked brass orrery. Every planet stands where it really stood on the
-## date on the dial, and goes round at its true rate. The tenth arm isn't on the
-## maker's plate: it has a small tower on it, and it points at whoever is near.
+## date on the dial, and goes round at its true rate. The tenth arm
+## has a small tower on it and does not turn.
 
 ## Name, days in a year, where it was on January 1, 2000 (degrees), arm, size, color.
 const PLANETS: Array[Array] = [
@@ -54,6 +54,7 @@ func _ready() -> void:
 			ball(0.01, Vector3(0.068, 0.013, 0), "#d8d0c0 r0.7", _moon)
 		_arms.append(arm)
 	_tenth = pivot(Vector3(0, HUB + 0.04, 0))
+	_tenth.rotation.y = 0.5 # Clear of the date.
 	tube([Vector3(0, 0, 0.02), Vector3(0, 0, 0.93), Vector3(0, 0.02, 0.96), Vector3(0, 0.26, 0.96)], 0.005, "#4a5a50 m0.7 r0.5", _tenth)
 	for step: int in 3:
 		box(Vector3(0.036 - step * 0.01, 0.034, 0.036 - step * 0.01), Vector3(0, 0.275 + step * 0.032, 0.96), "#4a5a50 m0.7 r0.5", _tenth)
@@ -91,7 +92,6 @@ func restore(state: Variant) -> void:
 func _process(delta: float) -> void:
 	if not _station.in_use() and absf(_speed) < 0.001 and not PenthouseModelKit.near(self, 5.0):
 		return
-	_follow(delta)
 	var push := _station.stick().x
 	_held_for = _held_for + delta if absf(push) > 0.1 else 0.0
 	# The longer it is turned the faster it goes, up to about a year a second.
@@ -109,16 +109,6 @@ func _process(delta: float) -> void:
 	days += _speed * DAYS_PER_TURN * delta
 	_crank.rotation.z = fposmod(_crank.rotation.z - clampf(_speed, -2.2, 2.2) * TAU * delta, TAU)
 	_show()
-
-
-## The tenth arm turns after the player, too slowly to be caught at it.
-func _follow(delta: float) -> void:
-	var player := get_tree().get_first_node_in_group(&"player") as Node3D
-	if player == null:
-		return
-	var to := to_local(player.global_position)
-	# It moves off the date while someone reads it.
-	_tenth.rotation.y = rotate_toward(_tenth.rotation.y, atan2(to.x, to.z) + (0.5 if _station.in_use() else 0.0), (0.6 if _station.in_use() else 0.05) * delta)
 
 
 ## Where a planet is on a day, in turns from the first point of Aries.

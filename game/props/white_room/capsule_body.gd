@@ -104,7 +104,7 @@ func _letters() -> void:
 	stencil("THIMBLE", 0.17, 0.0, 1.06)
 	stencil("14", 0.42, -58.0, 1.62)
 	stencil("ONE PERSON", 0.055, 90.0, 0.53, Color(0.95, 0.93, 0.85), 0.05)
-	stencil("THIS SIDE OUT", 0.045, -70.0, 1.3)
+	stencil("CABIN VENT", 0.045, -70.0, 1.3)
 	stencil("LIFT HERE", 0.05, 180.0, 1.5)
 	stencil("14", 0.3, 180.0, 1.75)
 	stencil("NO STEP", 0.045, 45.0, 0.8)

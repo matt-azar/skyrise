@@ -1,7 +1,7 @@
 class_name HotelService
 extends Prop
 ## The rail where room service tickets wait. It also looks after trays left
-## outside guest rooms: once nobody is looking, somebody eats what is on them.
+## outside guest rooms, which are eaten while nobody is looking.
 
 signal changed
 
@@ -12,10 +12,9 @@ const EATEN_AFTER := 45.0
 const QUIET_AFTER := 200.0
 const KEEP := 8
 const THANKS: Dictionary[String, String] = {
-	"2401": "It was hot.\nSee you soon.", "2402": "Ding dong.\nThank you.", "2403": "Leave the next one\nin the dark, please.",
-	"2404": "Lovely.\nStill in the bath.", "2405": "Perfect.\nIVY", "2406": "Nobody is in this room.\nThank you.",
-	"2407": "Both forks were used.", "2501": "Ta-da.", "2502": "Four minutes.\nThank you.", "2503": "Just right.\nNothing on it.",
-	"2504": ".uoy knahT", "2505": "They woke up\nfor the cake.", "2506": "The same as tomorrow.", "2508": "You were hungry.", "2513": "Something small\nate the crusts.",
+	"2401": "Thank you.\nThe soup was hot.", "2402": "Thank you\nfor ringing.", "2404": "Lovely eggs.\nThank you.",
+	"2405": "Thank you.\nBreakfast at 7, please.", "2407": "Please send\none more fork.", "2501": "Very good cake.", "2502": "The eggs were\ngood. Thank you.",
+	"2503": "Thank you.\nThe plate was warm.", "2504": "Lovely eggs.\nThank you.", "2505": "Thank you.\nIt was very good.", "2506": "The same tomorrow,\nplease.",
 }
 
 var tickets: Array[Dictionary] = []
@@ -227,7 +226,7 @@ func _mind(which: int) -> void:
 	finish(which)
 
 
-## Somebody has eaten it. The tray stays, with a note.
+## The guest has eaten. The tray stays, with a note.
 func finish(which: int) -> void:
 	var record := _trays[which]
 	record.data["thanks"] = _thanks(record.data, record.room)
@@ -258,17 +257,17 @@ static func _thanks(data: Dictionary, room: String) -> String:
 	if ticket.is_empty():
 		return "We did not order this.\nThank you."
 	if HotelFood.DISHES.has(ticket.dish) and dish.get("id", "") != ticket.dish:
-		return "Not what we asked for.\nIt was better."
+		return "This was not\nwhat we ordered."
 	if room == "2405" and dish.id == "toast":
-		return "Just right.\nIVY" if done > 1.3 else "Browner next time.\nIVY"
+		return "Just right.\nThank you." if done > 1.3 else "A little browner\nnext time, please."
 	if done > 1.45:
-		return "Very brown.\nWe like it brown."
+		return "It was a bit burnt."
 	if done < 0.75:
-		return "A little early.\nSo were we."
+		return "It was underdone."
 	if HotelFood.DRINKS.has(ticket.drink) and (data.get("drink", {}) as Dictionary).get("id", "") != ticket.drink:
-		return "The wrong cup.\nThe right idea."
+		return "The drink was\nnot what we ordered."
 	if not data.get("cover", false) and dish.id != "plate":
-		return "It came without\nits hat. Thank you."
+		return "It was a little cold.\nThank you."
 	if not data.get("garnish", false) and dish.id != "plate":
-		return "We missed the parsley.\nThank you."
+		return "Thank you.\nMore parsley, please."
 	return THANKS.get(room, "Thank you.")

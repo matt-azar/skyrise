@@ -1,7 +1,7 @@
 extends Prop
 ## A cabinet of shells under glass, over six drawers.
 
-const LABELS: Array[String] = ["TEETH", "SEA GLASS", "STARS", "BUTTONS", "SAND", "TODAY"]
+const LABELS: Array[String] = ["TEETH", "SEA GLASS", "STARS", "BUTTONS", "SAND", "EMPTY"]
 
 var _drawers: Array[ShopDrawer] = []
 
@@ -62,7 +62,7 @@ func _fill(i: int, tray: Node3D) -> void:
 			for j: int in 34:
 				var at := Vector3(-0.27 + fmod(j * 0.618, 1.0) * 0.54, 0.003 + 0.002 * (j % 3), -0.15 + fmod(j * 0.437, 1.0) * 0.3)
 				mesh.turned([Vector2(0.009, 0), Vector2(0.011, 0.002), Vector2(0.009, 0.004), Vector2(0.005, 0.003), Vector2(0, 0.003)], at, [Color("e9e2ce"), Color("c8924a"), Color("2a2622"), Color("5f8a94")][j % 4], 10)
-		4: # Somebody small has stood in it.
+		4: # Sand with two small footprints.
 			for step: Array in [[Vector3(-0.1, 0.003, 0.05), 0.1], [Vector3(0.09, 0.003, -0.05), -0.05]]:
 				var at: Vector3 = step[0]
 				mesh.ball(Vector3(0.05, 0.004, 0.06), at + Vector3(0, 0, 0.035), Color("9c8862"), Vector3.ZERO, 12)
@@ -91,14 +91,14 @@ func _leave(player: Player) -> void:
 		hands.take(back)
 		return
 	if hands.item == null:
-		Captions.say(self, "There is room for something.")
+		Captions.say(self, "The drawer is empty.")
 		return
 	var held := hands.give()
 	kept = pivot(Vector3(0.0, 0.006, 0.0), tray)
 	kept.name = "Kept"
 	kept.add_child(held)
 	held.transform = Transform3D(Basis(Vector3.UP, 0.4), Vector3.ZERO)
-	Captions.say(self, "It fits exactly.")
+	Captions.say(self, "You put it in the drawer.")
 	sound("page", Vector3(0, 0.3, 0.4), -14.0, 0.7)
 
 

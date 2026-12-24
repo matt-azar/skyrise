@@ -5,7 +5,7 @@ extends Prop
 @export var thing := "mug"
 
 ## What the tapes in the stack are called.
-const TAPES: Array[String] = ["TUES. SHOW", "WED. SHOW", "TOMORROW", "DO NOT AIR", "IVY  2/2"]
+const TAPES: Array[String] = ["TUES. SHOW", "WED. SHOW", "THURS. SHOW", "HARBOR FILM", "PROMOS  2/2"]
 
 var _handle: Interactable
 var _hand: Node3D
@@ -71,7 +71,7 @@ func _take_mug(player: Player) -> void:
 			Captions.say(mug, "Empty.")
 			return
 		Sounds.play(mug, "slurp", Vector3.ZERO, -12.0, 0.8)
-		Captions.say(mug, ["The last of it. Still hot.", "It is exactly how you take it.", "Hot. Poured a minute ago."][mug.data.left])
+		Captions.say(mug, "Black coffee.")
 		(mug.get_node(^"Coffee") as Node3D).position.y -= 0.022
 		(mug.get_node(^"Coffee") as Node3D).visible = mug.data.left > 0
 	Hands.of(player).take(mug)
@@ -123,8 +123,7 @@ func _make_ashtray() -> void:
 		_ember.hide()
 		_smoke.emitting = false
 		_handle.enabled = false
-		sound("tv_hiss", Vector3.ZERO, -20.0)
-		_started = Time.get_ticks_msec() / 1000.0)
+		sound("tv_hiss", Vector3.ZERO, -20.0))
 
 
 func _make_stopwatch() -> void:
@@ -149,11 +148,3 @@ func _process(_delta: float) -> void:
 	if _hand != null:
 		var now := Time.get_ticks_msec() / 1000.0 - _started if _started >= 0.0 else _shown
 		_hand.rotation.y = -floorf(now * 5.0) / 5.0 * TAU / 60.0
-	elif _smoke != null and _started >= 0.0 and Time.get_ticks_msec() / 1000.0 - _started > 50.0:
-		# Lit again, once nobody is near enough to see who did it.
-		var player := get_tree().get_first_node_in_group(&"player") as Node3D
-		if player == null or player.global_position.distance_to(global_position) > 5.0:
-			_started = -1.0
-			_ember.show()
-			_smoke.emitting = true
-			_handle.enabled = true

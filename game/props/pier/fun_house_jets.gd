@@ -1,6 +1,6 @@
 class_name PierFunHouseJets
 extends PierFunHousePart
-## Air jets in the floor, and a hat on a stand that nobody has ever managed to take.
+## Air jets in the floor, and a hat on a stand that is blown up whenever somebody reaches for it.
 
 const JETS: Array[Vector2] = [Vector2(0.95, -1.05), Vector2(1.5, -0.35), Vector2(2.1, -0.9)]
 const NEAR := 0.36
@@ -14,7 +14,6 @@ var _puffs: Array[GPUParticles3D] = []
 var _ready_at: Array[float] = [0.0, 0.0, 0.0]
 var _time := 0.0
 var _jump: Tween
-var _tries := 0
 
 
 func build() -> void:
@@ -27,11 +26,8 @@ func build() -> void:
 	lathe(felt, Vector3.ZERO, "#2c2622 r0.95", hat)
 	lathe([Vector2(0.103, 0.012), Vector2(0.104, 0.036)], Vector3.ZERO, "#a8503f r0.75", hat)
 	handle("Take the hat", Vector3(0.36, 0.26, 0.36), Vector3(0, 0.07, 0), func(_player: Player) -> void:
-		_tries += 1
 		_puff(3)
-		_leap()
-		if _tries % 3 == 0:
-			Captions.say(self, "The hat would rather not."), hat)
+		_leap(), hat)
 
 
 func _process(delta: float) -> void:

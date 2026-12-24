@@ -1,5 +1,5 @@
 extends Prop
-## Mr. Marchbanks's telephone. The house line still answers.
+## Mr. Marchbanks's telephone. Its buttons ring other desks on the pier.
 
 const NUMBERS: Array[Array] = [["tickets", "tickets_2"], ["lost", "lost_2"], ["workshop", "workshop_2"], [], ["office", "office_2"]]
 
@@ -73,7 +73,7 @@ func dial(number: int) -> void:
 		_band.finished.connect(_band.queue_free)
 		add_child(_band)
 		_band.play()
-		Captions.say(self, "Nobody speaks. The organ is playing.", 5.0)
+		Captions.say(self, "The organ is playing at the other end.", 5.0)
 	else:
 		_voice.speak("pier_story/" + String(lines[int(_calls[number]) % lines.size()]))
 	_calls[number] += 1

@@ -16,10 +16,10 @@ func _ready() -> void:
 			Vector3(0, 0, 0.016), _paint_map if is_map else _paint_mast, 0.12)
 	if is_map:
 		handle("Look at the map", Vector3(1.3, 0.86, 0.04), Vector3(0, 0, 0.02), func(_player: Player) -> void:
-			Captions.say(self, "Rings around the building, one for each hundred miles. One pin is stuck in the middle: 9.863."))
+			Captions.say(self, "A map of where Halflight can be heard. The rings are a hundred miles apart."))
 	else:
 		handle("Look at the mast", Vector3(0.56, 0.86, 0.04), Vector3(0, 0, 0.02), func(_player: Player) -> void:
-			Captions.say(self, "The mast on the roof, drawn to scale. The roof in the drawing is floor 51."))
+			Captions.say(self, "A drawing of the mast on the roof."))
 
 
 func _paint_map(canvas: Control) -> void:
@@ -45,14 +45,13 @@ func _paint_map(canvas: Control) -> void:
 		var way := Vector2.RIGHT.rotated(TAU * spoke / 12.0)
 		canvas.draw_line(middle + way * 92.0, middle + way * 720.0, Color(0.72, 0.32, 0.16, 0.3), 2)
 	canvas.draw_circle(middle, 13, Color("c02818"))
-	BackRoomArt.write(canvas, "9.863 ?", middle + Vector2(78, -20), 40, Color("25356b"), "hand")
 	for place: Array in MAP:
 		canvas.draw_circle(place[1], 9, Color("1a3436"))
 		BackRoomArt.write(canvas, place[0], (place[1] as Vector2) + Vector2(0, 28), 24, Color("1a2a2a"), "round")
 		if not String(place[2]).is_empty():
 			BackRoomArt.write(canvas, place[2], (place[1] as Vector2) + Vector2(0, -28), 38, Color("25356b"), "hand")
 	canvas.draw_rect(Rect2(0, 780, 1300, 80), Color("e8dcc0"))
-	BackRoomArt.write(canvas, "WHO CAN HEAR HALFLIGHT", Vector2(650, 820), 42, Color("b8532a"), "round")
+	BackRoomArt.write(canvas, "WHERE HALFLIGHT IS HEARD", Vector2(650, 820), 42, Color("b8532a"), "round")
 	canvas.draw_rect(Rect2(0, 0, 1300, 860), Color("3a2016"), false, 34)
 
 

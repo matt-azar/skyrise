@@ -5,13 +5,13 @@
     "size": [0.34, 0.42],
     "pages": [
       [
-        { "title": "FOR THE COMFORT OF MOON TRAVELERS", "center": true },
+        { "title": "RULES FOR MOON TRAVELERS", "center": true },
         { "line": true },
-        { "text": "Boats leave when you do." },
+        { "text": "The boat leaves when you sit down." },
         { "text": "Keep hands, hats and children inside the boat." },
-        { "text": "The boat will bump. It knows the way." },
-        { "text": "Do not feed the cat." },
-        { "text": "The return trip is included." },
+        { "text": "The boat steers itself. It will bump the sides." },
+        { "text": "Do not touch the scenery." },
+        { "text": "The trip takes about two minutes." },
         { "gap": 8 },
         { "small": "CLOUD PIER, 1924", "center": true }
       ]
@@ -25,16 +25,15 @@
     "pages": [
       [
         { "hand": "April 9, 1972" },
-        { "hand": "Main shaft: two drops each cup. Not three." },
-        { "hand": "Queen's arm sticks at the top. New string." },
-        { "hand": "Repainted the cat. She was fading and it bothered me." },
-        { "hand": "Repainted the crowd at the rail. Left the gap by the green coat. I don't know what goes there." }
+        { "hand": "Main shaft: two drops of oil in each cup." },
+        { "hand": "The Queen's arm was sticking. Put in a new string." },
+        { "hand": "Repainted the cat." },
+        { "hand": "Repainted the crowd at the rail. There is a gap next to the green coat where one has come off." }
       ],
       [
         { "hand": "April 12, 1987" },
-        { "hand": "Everything turns. Boats ran a full trip empty and came home with the cushions warm on No. 3." },
-        { "hand": "The little one in the yellow coat has been moved again. I stopped putting her back." },
-        { "hand": "She does no harm. She is seeing the sights." },
+        { "hand": "All gears turning. Ran the boats round once empty. No. 3 leaks a little." },
+        { "hand": "The girl in the yellow coat had been hung in the wrong scene." },
         { "hand": "W. Oake" }
       ]
     ]

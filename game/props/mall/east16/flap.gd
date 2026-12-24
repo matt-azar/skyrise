@@ -1,6 +1,5 @@
 extends Prop
 ## A pet flap in the outside wall, sixteen floors up. It is as tall as a person.
-## Nobody has written down what it is for.
 
 const Stock := preload("res://game/props/mall/east16/stock.gd")
 const SIZE := Vector3(1.24, 1.62, 0.03)
@@ -8,7 +7,6 @@ const SIZE := Vector3(1.24, 1.62, 0.03)
 var _flap: Node3D
 var _angle := 0.0
 var _speed := 0.0
-var _greeted := false
 
 
 func _ready() -> void:
@@ -26,14 +24,8 @@ func push(how: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if not Stock.near(self, 6.5):
-		if not Stock.near(self, 9.0):
-			_greeted = false
+	if not Stock.near(self, 9.0):
 		return
-	if not _greeted: # As if someone had only just gone through.
-		_greeted = true
-		_speed = 0.8
-		sound("mall_flap", Vector3(0, 0.6, 0.1), -14.0, 0.62)
 	if absf(_speed) < 0.002 and absf(_angle) < 0.002:
 		return
 	_speed -= (_angle * 11.0 + _speed * 0.8) * delta

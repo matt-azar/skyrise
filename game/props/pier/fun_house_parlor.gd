@@ -7,7 +7,6 @@ const TALL := 3.0
 const WEST := -3.12 # The walls, from the middle.
 const NORTH := -2.62
 const TINY := Vector3(2.38, 0.0, -2.98) # The middle of the very small room's floor.
-const CLOSES := 14.0 # Seconds until somebody in there shuts the door.
 
 var chairs: Array[PierFunHouseArmchair] = []
 var playing := false
@@ -39,7 +38,6 @@ var _small_door: Node3D
 var _small_use: Interactable
 var _small_room: Node3D
 var _small_music: AudioStreamPlayer3D
-var _small_left := 0.0
 
 
 func build() -> void:
@@ -111,11 +109,6 @@ func _process(delta: float) -> void:
 	if int(clock.second) != _second:
 		_second = clock.second
 		sound("pier_fun_house_tick", _over.transform * Vector3(2.9, 1.6, 0.3), -16.0)
-	if small_open:
-		_small_left -= delta
-		if _small_left <= 0.0:
-			_open_small(false)
-			Captions.say(self, "Somebody in there has closed it.")
 
 
 func _hang(id: String, at: Vector3, yaw: float) -> void:
@@ -209,7 +202,7 @@ func _make_tea() -> void:
 		tween.tween_property(_pot, "position", home, 0.6)
 		tween.tween_callback(func() -> void:
 			pouring = false
-			Captions.say(self, "It falls up, into the cup.")), _over)
+			Captions.say(self, "The tea pours upward into the cup.")), _over)
 
 
 func _make_clock() -> void:
@@ -302,7 +295,6 @@ func _open_small(now: bool) -> void:
 	if now == small_open:
 		return
 	small_open = now
-	_small_left = CLOSES
 	_small_use.prompt = "Close the very small door" if now else "Open the very small door"
 	sound("pier_creak_2", TINY, -12.0, 1.5)
 	var tween := create_tween().set_trans(Tween.TRANS_SINE)

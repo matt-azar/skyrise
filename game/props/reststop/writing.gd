@@ -17,7 +17,7 @@ var _sheet: SubViewport
 
 
 func _ready() -> void:
-	hint = "Type      [Enter]  Done      [Esc]  Leave it"
+	hint = "Type      [Enter]  Done      [Esc]  Leave"
 	Blocks.add_shape(self, "Shape", Vector3(shape.x, 0.05, shape.y), Vector3.ZERO)
 	view = Marker3D.new()
 	add_child(view)

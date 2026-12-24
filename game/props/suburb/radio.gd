@@ -1,6 +1,6 @@
 class_name SuburbRadio
 extends Prop
-## The radio on the garage bench. It gets one station, about this street.
+## The radio on the garage bench. It gets one local station.
 
 const LINES := 5
 

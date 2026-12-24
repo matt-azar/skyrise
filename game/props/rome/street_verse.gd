@@ -1,16 +1,16 @@
 class_name RomeStreetVerse
 extends Prop
 ## Cinna's desk, and a verse he hasn't finished. The last word of every line is
-## missing. Any word will do, and the mob will hear about it.
+## missing. Any word will do.
 
-const TITLE := "To Caesar, Who Was Kind Enough to Dine"
+const TITLE := "To Caesar, on a Dream of Supper"
 const LINES: Array[Array] = [
-	["I dreamt I supped with Caesar, and the", ["feast", "soup", "fish"], ""],
-	["Was forty dishes long, to say the", ["least", "most", "leeks"], "."],
-	["He bade me sit. He filled my cup with", ["wine", "gravy", "care"], ","],
-	["And called my verses very nearly", ["fine", "finished", "verses"], "."],
-	["The lamps burned low. He drew his mantle", ["red", "damply", "out"], ","],
-	["And not another syllable was", ["said", "sausage", "short"], "."],
+	["I dreamt I supped with Caesar, and the", ["feast", "food", "meal"], ""],
+	["Was forty dishes long, to say the", ["least", "most", "end"], "."],
+	["He bade me sit. He filled my cup with", ["wine", "water", "oil"], ","],
+	["And called my verses very nearly", ["fine", "good", "long"], "."],
+	["The lamps burned low. He drew his mantle", ["red", "blue", "close"], ","],
+	["And not another syllable was", ["said", "heard", "read"], "."],
 ]
 const HINT := "[W] [S]  Line      [A] [D]  Another word      [Space]  Sign it"
 
@@ -85,7 +85,7 @@ func sign_it() -> void:
 	_show()
 	sound("pen_scratch", _page.position, -6.0, 0.8)
 	var rhymes := good()
-	Captions.say(self, "It rhymes. It scans. Somebody is bound to object." if rhymes == 6 else "Bad verses. People have been torn for less. Nobody can think of who." if rhymes < 3 else "Parts of it are nearly verse.", 4.0)
+	Captions.say(self, "All six lines rhyme." if rhymes == 6 else "Few of the lines rhyme." if rhymes < 3 else "Some of the lines rhyme.", 4.0)
 	_station.say_hint("[Esc]  Put down the pen")
 	var rome := Rome.of(self)
 	if rome != null:

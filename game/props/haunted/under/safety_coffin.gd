@@ -24,7 +24,7 @@ func _ready() -> void:
 	lathe([Vector2(0, 0), Vector2(0.016, 0.005), Vector2(0.018, 0.04), Vector2(0.006, 0.06), Vector2(0, 0.06)], Vector3(-0.05, -0.68, 0), "haunted_wood", _cord)
 	handle("Pull the bell cord", Vector3(0.16, 0.8, 0.16), BELL_AT + Vector3(-0.05, -0.32, 0), func(_by: Player) -> void: pull())
 	handle("Listen at the lid", Vector3(1.4, 0.2, 0.5), Vector3(-0.2, 1.0, 0.4), func(_by: Player) -> void:
-		Captions.say(self, "Breathing. It stops when you do." if answers == 0 else "Somebody inside is trying not to laugh."))
+		Captions.say(self, "There is no sound from inside."))
 	set_process(false)
 
 
@@ -49,16 +49,11 @@ func _process(delta: float) -> void:
 func _answer(times: int) -> void:
 	_busy = true
 	rung = 0
-	var house := HauntedHouse.of(self)
 	for i: int in mini(times, 9):
-		_swing("haunted_under_bell_below", -3.0)
+		_swing("haunted_under_bell_below", -12.0)
 		await get_tree().create_timer(0.55).timeout
 	if answers == 0:
 		Captions.say(self, String(HauntedTomb.written().bell))
-	elif answers % 3 == 2:
-		sound("haunted_under_lid_knock", Vector3(-0.3, 0.8, 0.4), -4.0)
-		if house != null:
-			house.gutter(global_position, 5.0)
 	answers += 1
 	_busy = false
 	fact("haunted_safety_coffin")

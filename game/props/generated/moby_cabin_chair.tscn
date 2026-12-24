@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 8fbd4636ba3a4ff15de1e0bcabfd1f5c as e0bcf7b9482eaa8c31011cc33b3fe349
+; built from 1edf2d34222b2730d589dbed8a97e979 as e0bcf7b9482eaa8c31011cc33b3fe349
 
 [ext_resource type="Material" path="res://art/materials/moby_cabin_leather.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

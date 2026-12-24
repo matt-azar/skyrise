@@ -2,19 +2,18 @@ class_name PlantTubes
 extends Prop
 ## Speaking tubes with a whistle in each. Pull one out, blow, and put it to your ear.
 
-## Name, what answers, and a sound.
+## Name, what can be heard, and a sound.
 const TUBES: Array[Array] = [
-	["BOILERS", "Fire, and a shovel set down.", "plant_shovel", 1.0],
-	["GENERATORS", "The wheels, quite close.", "plant_detent", 0.7],
-	["WORKSHOP", "Somebody is filing something, slowly. It stops when you listen.", "plant_vise", 0.8],
-	["HOISTS", "\"Six,\" somebody says. \"There were always six.\"", "plant_murmur", 0.95],
-	["LOBBY", "Footsteps on marble. They stop beside the other end.", "step_hard_2", 0.9],
-	["", "Breathing. It was there before you pulled the stopper.", "", 1.0],
+	["BOILERS", "You can hear a shovel and the fires.", "plant_shovel", 1.0],
+	["GENERATORS", "You can hear the generators.", "plant_detent", 0.7],
+	["WORKSHOP", "You can hear a file on metal.", "plant_vise", 0.8],
+	["HOISTS", "You can hear a hoist brake.", "plant_relay", 0.8],
+	["LOBBY", "You can hear footsteps on marble.", "step_hard_2", 0.9],
+	["", "There is a draft in the tube.", "", 1.0],
 ]
 
 var _stoppers: Array[Node3D] = []
 var _ear: AudioStreamPlayer3D
-var _breath: AudioStreamPlayer3D
 var _open := -1
 
 
@@ -36,7 +35,6 @@ func _ready() -> void:
 		_stoppers.append(stopper)
 	part(made.build(), Vector3.ZERO)
 	_ear = loop("loop_plant_tube", Vector3(0, 1.5, 0.3), -8.0, 6.0)
-	_breath = loop("loop_plant_breath", Vector3(0, 1.5, 0.3), -4.0, 6.0)
 
 
 func listen(i: int) -> void:
@@ -49,15 +47,13 @@ func listen(i: int) -> void:
 	sound("plant_blow", home, -8.0)
 	fact("plant_tube")
 	await get_tree().create_timer(1.1, false).timeout
-	var odd := i == TUBES.size() - 1
-	(_breath if odd else _ear).play()
+	_ear.play()
 	await get_tree().create_timer(1.0, false).timeout
-	if not odd:
+	if not String(TUBES[i][2]).is_empty():
 		Sounds.play(self, TUBES[i][2], home, -14.0, TUBES[i][3])
 	Captions.say(self, TUBES[i][1], 4.0)
 	await get_tree().create_timer(4.2, false).timeout
 	_ear.stop()
-	_breath.stop()
 	create_tween().tween_property(plug, "position", home, 0.3)
 	sound("plant_receiver", home, -12.0, 1.4)
 	_open = -1

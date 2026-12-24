@@ -47,7 +47,7 @@ func _ready() -> void:
 	var cup := handle("Oil the pump", Vector3(0.3, 0.42, 0.34), Vector3(-0.82, 1.0, 0.1), _oil)
 	cup.name = "Oiler"
 	var casing := handle("Feel the pump", Vector3(0.7, 0.9, 0.3), Vector3(-0.3, 0.72, 0.42), func(_player: Player) -> void:
-		Captions.say(self, "Warm. It has not been off since 1962." if running else "Warm, and very patient."))
+		Captions.say(self, "The pump is warm." if running else "The pump is off and still warm."))
 	casing.name = "Casing"
 
 
@@ -59,7 +59,7 @@ func set_running(on: bool, instant := false) -> void:
 
 func _oil(_player: Player) -> void:
 	sound("aquarium_valve", Vector3(-0.82, 1.0, 0), -12.0, 1.4)
-	Captions.say(self, "The cup was already full." if _oiled else "A little quieter. It was running well before you came.")
+	Captions.say(self, "The oil cup is full." if _oiled else "The pump runs a little quieter.")
 	if not _oiled:
 		_oiled = true
 		create_tween().tween_property(_hum, "volume_db", -17.0, 1.5)

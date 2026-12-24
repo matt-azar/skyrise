@@ -1,18 +1,18 @@
 class_name PromenadeVendor
 extends Prop
 ## A brass machine that looks as if it sells cigarettes, and sells candy. Pull a
-## knob and a pack drops. The last column is for regulars.
+## knob and a pack drops. The last column has a plain wrapper.
 
 const PACK := Vector3(0.062, 0.096, 0.024)
 const PITCH := 0.134
 const PIECES := 5
 const SWEETS: Array[Dictionary] = [
-	{"id": "long_goodbyes", "name": "Long Goodbyes", "kind": "CHOCOLATE STICKS", "paint": "#4d1420", "ink": Color(0.95, 0.8, 0.5), "font": "script", "taste": "Dark chocolate. It takes its time."},
-	{"id": "embers", "name": "Embers", "kind": "CINNAMON DROPS", "paint": "#c8451c", "ink": Color(1.0, 0.92, 0.72), "font": "deco", "taste": "Cinnamon. It glows a little in the dark."},
-	{"id": "second_acts", "name": "Second Acts", "kind": "SALT CARAMELS", "paint": "#c9973f", "ink": Color(0.22, 0.07, 0.04), "font": "serif_bold", "taste": "Salt first. Then the caramel comes in."},
-	{"id": "foxfire", "name": "Foxfire", "kind": "LIME PASTILLES", "paint": "#2f5a3c", "ink": Color(0.93, 0.95, 0.72), "font": "round", "taste": "Lime, and a cold wind."},
-	{"id": "curtain_calls", "name": "Curtain Calls", "kind": "VIOLET CREAMS", "paint": "#3b2a55", "ink": Color(0.93, 0.85, 0.96), "font": "deco", "taste": "Violets. Somebody claps, a long way off."},
-	{"id": "usual", "name": "The Usual", "kind": "", "paint": "#e6dcc2", "ink": Color(0.35, 0.3, 0.26), "font": "typed", "taste": "You don't remember having a usual. It is, though."},
+	{"id": "long_goodbyes", "name": "Long Goodbyes", "kind": "CHOCOLATE STICKS", "paint": "#4d1420", "ink": Color(0.95, 0.8, 0.5), "font": "script", "taste": "Dark chocolate with orange."},
+	{"id": "embers", "name": "Embers", "kind": "CINNAMON DROPS", "paint": "#c8451c", "ink": Color(1.0, 0.92, 0.72), "font": "deco", "taste": "Hot cinnamon."},
+	{"id": "second_acts", "name": "Second Acts", "kind": "SALT CARAMELS", "paint": "#c9973f", "ink": Color(0.22, 0.07, 0.04), "font": "serif_bold", "taste": "Salted caramel."},
+	{"id": "foxfire", "name": "Foxfire", "kind": "LIME PASTILLES", "paint": "#2f5a3c", "ink": Color(0.93, 0.95, 0.72), "font": "round", "taste": "Lime and mint."},
+	{"id": "curtain_calls", "name": "Curtain Calls", "kind": "VIOLET CREAMS", "paint": "#3b2a55", "ink": Color(0.93, 0.85, 0.96), "font": "deco", "taste": "Violet cream in dark chocolate."},
+	{"id": "usual", "name": "The Usual", "kind": "", "paint": "#e6dcc2", "ink": Color(0.35, 0.3, 0.26), "font": "typed", "taste": "Plain toffee."},
 ]
 
 var _waiting := -1 # The pack in the tray.

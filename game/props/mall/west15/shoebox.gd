@@ -5,16 +5,16 @@ const Stock := preload("res://game/props/mall/west15/stock.gd")
 const SIZE := Vector3(0.33, 0.115, 0.2)
 ## Model, where it lies, and what to say.
 const INSIDE: Dictionary[String, Array] = {
-	"pumps": ["pair_pump_teal", "Pumps, teal. Never worn, slightly bored."],
-	"loafers": ["pair_loafer_plum", "Loafers, plum. A penny in each, and a nickel in the left."],
-	"brogues": ["pair_brogue_black", "Brogues, black. Laced together by a professional."],
-	"white": ["pair_sneaker_white", "Sneakers, white. For now."],
-	"lefts": ["lefts", "Two left shoes. Somewhere there is a very angry box."],
-	"tissue": ["tissue", "Tissue paper, folded around the shape of a pair of shoes."],
-	"boxes": ["boxes", "A smaller shoebox. It rattles."],
-	"sand": ["sand", "Sand. A shell. A receipt for shoes."],
-	"stairs": ["card", "A card: \"Out of stock. Try the stairs.\""],
-	"yours": ["pair_loafer_brown", "Your shoes. The ones you came in with, it says on the lid."],
+	"pumps": ["pair_pump_teal", "Teal pumps, size 7."],
+	"loafers": ["pair_loafer_plum", "Plum loafers, with a penny in each."],
+	"brogues": ["pair_brogue_black", "Black brogues, laced together."],
+	"white": ["pair_sneaker_white", "White sneakers, size 10."],
+	"lefts": ["lefts", "Two left shoes."],
+	"tissue": ["tissue", "Tissue paper. The shoes are gone."],
+	"boxes": ["boxes", "A child's shoebox. It is empty."],
+	"sand": ["sand", "Some sand and a shell."],
+	"stairs": ["card", "A card: \"Out of stock.\""],
+	"yours": ["pair_loafer_brown", "Brown loafers. The lid says to hold them for a customer."],
 }
 
 @export var inside := "pumps"

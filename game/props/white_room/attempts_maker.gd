@@ -1,6 +1,6 @@
 extends Prop
 ## Parts of a chair on a gray table, and an outline of one to put them in. Any
-## part goes in any place, and stays there. A small light has an opinion.
+## part goes in any place, and stays there. A small lamp shows when it is right.
 
 const GRAY := "#8f9295 r0.95"
 const LINE := "#f2f3f3 r0.9 g0.35"
@@ -190,9 +190,9 @@ func _arrange() -> void:
 		_solid.collision_layer = 0
 	_seat.collision_layer = Seat.SEAT_LAYER if agreed else 0
 	var full := count == SLOTS.size()
-	_label.text = "CHAIR.\nAgreed. A guest\nmay try it." if agreed \
-			else "NOT A CHAIR.\nWe asked\nanother chair." if full \
-			else "CHAIR?\nSix parts,\nin some order." if count == 0 else "CHAIR?\n%d of 6.\nNot yet." % count
+	_label.text = "CHAIR.\nFinished." if agreed \
+			else "NOT A CHAIR.\nParts are in\nthe wrong place." if full \
+			else "CHAIR\n%d of 6\nparts." % count
 	var glow := "#d6ffe4 r0.6 g2.2" if agreed else "#ffb45a r0.6 g1.8" if full else GRAY
 	_bulb.material_override = Blocks.material(glow)
 	_light.visible = full

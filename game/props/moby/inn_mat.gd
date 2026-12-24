@@ -32,7 +32,7 @@ func _on_used(player: Player) -> void:
 	worn.on_use = func(by: Player) -> void: Sounds.play(by.camera, "moby_inn_tags", Vector3(0, -0.4, -0.3), -8.0, randf_range(0.9, 1.1))
 	Hands.of(player).take(worn)
 	worn.tree_exited.connect(_on_gone, CONNECT_ONE_SHOT)
-	Captions.say(self, "“Uncommonly shaggy and thick, and I thought a little damp.” The tags tinkle. You look at the glass, and you take it back off as soon as you decently can.")
+	Captions.say(self, "“Uncommonly shaggy and thick, and I thought a little damp.”")
 
 
 ## Whatever became of it, there is always one on the peg.

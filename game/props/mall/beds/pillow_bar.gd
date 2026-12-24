@@ -4,14 +4,14 @@ extends Prop
 
 const Linen := preload("res://game/props/mall/beds/linen.gd")
 const PILLOWS: Array[Array] = [
-	["Goose", "#f6f0e6", 0.17, 0.08, "Goose. The goose was asked."],
-	["Buckwheat", "#b8a078", 0.11, 0.03, "Buckwheat. Like sleeping on a quiet beach."],
-	["Memory", "#e8e0f0", 0.13, 0.07, "Memory foam. It remembers a face, sideways. It is not yours."],
-	["Low Tide", "#8fc8d8", 0.12, 0.08, "Low Tide. You can hear your ear."],
-	["The Loaf", "#e8b87a", 0.2, 0.05, "The Loaf. Warm in the middle and smells faintly of toast."],
-	["No. 6", "#8a8c94", 0.12, 0.0, "Number six is a rock. A nice one."],
+	["Goose", "#f6f0e6", 0.17, 0.08, "Goose down, very soft."],
+	["Buckwheat", "#b8a078", 0.11, 0.03, "Buckwheat hulls. They rustle when you move."],
+	["Memory", "#e8e0f0", 0.13, 0.07, "Memory foam. It comes back slowly."],
+	["Low Tide", "#8fc8d8", 0.12, 0.08, "Low Tide. It is filled with water."],
+	["The Loaf", "#e8b87a", 0.2, 0.05, "The Loaf, tall and firm."],
+	["No. 6", "#8a8c94", 0.12, 0.0, "Number six is a stone."],
 ]
-const CURES: Array[String] = ["Take one goose nightly. Do not make eye contact.", "Buckwheat, twice daily. Water weekly.", "Memory foam. Tell it nothing.", "Low Tide. Lie facing the sea.", "The Loaf. Discard after four days.", "One rock. You knew that when you came in."]
+const CURES: Array[String] = ["Goose down, for people who sleep on the stomach.", "Buckwheat, for warm sleepers.", "Memory foam, for sore necks.", "Low Tide, for people who sleep on the back.", "The Loaf, for people who sleep on the side.", "Number six, for very firm support."]
 
 var tried: Array[bool] = [false, false, false, false, false, false]
 var on := -1
@@ -73,7 +73,7 @@ func _press(which: int) -> void:
 	if not false in tried and on == which:
 		await get_tree().create_timer(3.4, false).timeout
 		if _station.in_use():
-			Captions.say(self, "Something is printing.")
+			Captions.say(self, "Your prescription is printing.")
 			sound("printer", Vector3(2.0, 1.1, 0), -8.0)
 
 

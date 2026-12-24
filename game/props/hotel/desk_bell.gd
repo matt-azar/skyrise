@@ -1,12 +1,6 @@
 class_name HotelDeskBell
 extends Prop
-## The bell on the front desk. Every third ring is answered by another bell
-## upstairs, one floor nearer each time, until there is no floor left between.
-
-const ANSWERS: Array[float] = [12.0, 8.0, 4.0]
-
-var rings := 0
-var answered := 0
+## The bell on the front desk.
 
 var _dome: Node3D
 
@@ -20,7 +14,6 @@ func _ready() -> void:
 
 
 func _ring(_player: Player) -> void:
-	rings += 1
 	sound("hotel_bell", Vector3(0, 0.05, 0), -4.0, randf_range(0.99, 1.01))
 	var tween := create_tween()
 	tween.tween_property(_dome, "scale:y", 0.88, 0.04)
@@ -28,9 +21,3 @@ func _ring(_player: Player) -> void:
 	var hotel := Hotel.of(self)
 	if hotel != null:
 		hotel.tell(&"bell")
-	if rings % 3 != 0 or answered >= ANSWERS.size():
-		return
-	var above := ANSWERS[answered]
-	answered += 1
-	await get_tree().create_timer(2.6, false).timeout
-	sound("hotel_bell", Vector3(-1, above, -3), 2.0, 0.94)

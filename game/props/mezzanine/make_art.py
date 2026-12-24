@@ -54,7 +54,6 @@ def sounds():
         "gymnopedie": lambda: record("gymnopedie_1", electric_piano, strings, seconds=70, swing=False),
         "fur_elise": lambda: record("fur_elise", electric_piano, vibes, seconds=60),
         "moonlight": lambda: record("moonlight", strings, electric_piano, seconds=60, swing=False),
-        "blank": lambda: record("daisy_bell", strings, vibes, seconds=62, slow=1.9, swing=False)[::-1] * 0.7,
     }
     for name, make in rolls.items():
         save(f"mezzanine/{name}", make(), 0.7, 1)

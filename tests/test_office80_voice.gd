@@ -14,13 +14,11 @@ func test_every_line_exists_and_is_used() -> void:
 	for number: String in book.extensions:
 		_collect(book.extensions[number].calls, used)
 	_collect([book.outside, book.wrong, book.rings, book.menu.values()], used)
-	for kind: String in (book.deeds as Dictionary).keys() + ["read", "calls", "sit", "walk"]:
-		used["ivy_did_" + kind] = true
 	var board := Building.read_json("res://data/office80/switchboard.json")
 	for call: Dictionary in board.calls + [board.last]:
 		used[call.line] = true
 		check(call.to in board.keys, "no key for " + String(call.line))
-	_collect([board.wrong, "board_help", "own_1", "party_1", "holding_1", "stamp_end", "stamp_none", "stamp_erased", "stamp_kept", "stamp_back"], used)
+	_collect([board.wrong, "board_help", "party_1", "holding_1", "stamp_end", "stamp_none", "stamp_erased", "stamp_back"], used)
 	for i: int in 8:
 		_collect(["stamp_%d" % i, "msg_%d" % i], used)
 	for tape: Dictionary in (load(SCRIPTS + "office80_dictaphone.gd") as GDScript).get_script_constant_map().TAPES:
@@ -64,13 +62,6 @@ func test_dialing_finds_people() -> void:
 	equal(Office80Calls.route("0", "118", true), "0", "waiting after 0")
 	equal(Office80Calls.route("9", "118", true), "9", "waiting after 9")
 	equal(Office80Calls.route("22", "118", true), "wrong", "giving up")
-	Office80Calls.forget()
-	equal(Office80Calls.deed(), "walk", "doing nothing")
-	Office80Calls.on_event(&"device_used", {"subject": "26/Props/TypewriterA/Station"})
-	Office80Calls.on_event(&"device_used", {"subject": "26/Props/BrandtPhone/Station"})
-	equal(Office80Calls.deed(), "type", "after typing and lifting a phone")
-	Office80Calls.on_event(&"item_read", {"subject": "26/Props/Memo"})
-	equal(Office80Calls.deed(), "read", "after reading")
 
 
 func test_telephone_calls() -> void:
@@ -96,8 +87,7 @@ func test_telephone_calls() -> void:
 	equal(cue.rush(), PackedStringArray(["services_door1"]), "choice 3")
 	phone.call(&"hang_up")
 	phone.call(&"connect_to", "226")
-	var ivy := cue.rush()
-	equal(ivy.size(), 3, "lines from Ivy")
+	equal(cue.rush(), PackedStringArray(["ivy_hello1", "ivy_bye1"]), "from extension 226")
 	station.leave()
 	await get_tree().process_frame
 	check(not phone.get(&"is_lifted"), "the handset is still up")
@@ -173,14 +163,15 @@ func test_answering_machine() -> void:
 	equal(machine.get(&"heard"), 8, "messages heard")
 	for i: int in 9:
 		machine.call(&"_on_erase", _player)
-	equal((machine.call(&"kept") as Array).size(), 1, "messages that cannot be erased")
+	equal((machine.call(&"kept") as Array).size(), 0, "messages after erasing them all")
 	var saved: Variant = machine.call(&"capture")
 	machine.call(&"_on_rewind", _player)
 	equal((machine.call(&"kept") as Array).size(), 8, "messages after rewinding")
 	machine.call(&"restore", saved)
-	equal((machine.call(&"kept") as Array).size(), 1, "messages after loading")
+	equal((machine.call(&"kept") as Array).size(), 0, "messages after loading")
+	cue.rush()
 	machine.call(&"_on_play", _player)
-	check("msg_7" in cue.rush(), "the last message is gone")
+	equal(cue.rush(), PackedStringArray(["stamp_none"]), "from an empty tape")
 
 
 func test_dictation_tapes() -> void:

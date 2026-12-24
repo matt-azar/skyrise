@@ -1,7 +1,7 @@
 class_name MobyDeepTable
 extends Prop
-## The table, chair and lamp of a cabin that is not here, set out on the bed as
-## if the captain had stepped out. The lamp burns under water.
+## The table, chair and lamp of a cabin, set out on the bed. The lamp burns
+## under water.
 
 const LAMP_AT := Vector3(0.46, 0.75, 0.16)
 const COLOR := Vector3(1.0, 0.52, 0.19)

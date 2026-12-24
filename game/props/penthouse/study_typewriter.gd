@@ -2,23 +2,13 @@ extends Prop
 ## A typewriter that types. Letters strike the page, the bell rings near the
 ## margin and Enter sends the carriage back. Step back and type again to strike
 ## something out. The page can be pulled out, carried and pinned up.
-##
-## End a page with a question and walk away, and it may answer. Once a page.
 
 const Page := preload("res://game/props/penthouse/study_page.gd")
 const BELL := 37
 const LETTER := 0.21 / 800.0 * 15.27
-const FIRST: Array[String] = ["Dear Ivy,", "", "It is 9:40 again. I have put the soup on.", "", "Do come up. I will leave"]
+const FIRST: Array[String] = ["Dear Mrs. Harlow,", "", "Dinner is on Thursday at 9:40.", "", "The elevator comes straight up. There will"]
 ## The rows of keys, from the back.
 const KEYS: Array[String] = ["1234567890-", "QWERTYUIOP", "ASDFGHJKL;", "ZXCVBNM,.?"]
-const ANSWER_SECONDS := 14.0
-## What it says, by a word in the question.
-const ANSWERS: Array[Array] = [
-	["ivy", "on the way up."], ["who", "you are."], ["where", "upstairs. there is always more upstairs."], ["when", "9:40."], ["time", "9:40."],
-	["many", "one. it is ours."], ["count", "one. it is ours."], ["light", "leave it on."], ["window", "leave it on."], ["door", "mind the draft."],
-	["room", "mind the draft."], ["book", "tilt it. do not pull."], ["why", "because the lights were on."], ["safe", "hour. minutes. who is left."],
-	["hello", "hello."], ["voss", "just stepped out."], ["", "ask ivy."],
-]
 
 var _station: PropStation
 var _carriage: Node3D
@@ -28,10 +18,6 @@ var _column := 0
 var _keys: Dictionary[String, MeshInstance3D] = {}
 var _bar: Node3D
 var _pull: Interactable
-var _answered := false
-var _waiting := 0.0
-var _reply := ""
-var _next := 0.0
 
 
 func _ready() -> void:
@@ -56,22 +42,18 @@ func _ready() -> void:
 	_station.field_of_view = 54.0
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(func() -> void:
-		_waiting = 0.0
-		_reply = ""
 		if _page == null:
 			_feed())
-	_station.finished.connect(_on_left, CONNECT_DEFERRED)
 	_pull = handle("", Vector3(0.24, 0.13, 0.05), Vector3(0, 0.245, -0.075), _on_pull)
 	_feed(false)
 	_page.write(FIRST)
 	_row = 4
 	_column = FIRST[4].length()
 	_place()
-	set_process(false)
 
 
 func capture() -> Variant:
-	return {"page": _page.strikes if _page != null else null, "row": _row, "column": _column, "answered": _answered}
+	return {"page": _page.strikes if _page != null else null, "row": _row, "column": _column}
 
 
 func restore(state: Variant) -> void:
@@ -82,7 +64,6 @@ func restore(state: Variant) -> void:
 		_page.redraw()
 	_row = int(state.row)
 	_column = int(state.column)
-	_answered = bool(state.answered)
 	_place()
 
 
@@ -185,7 +166,6 @@ func _feed(aloud := true) -> void:
 	_carriage.add_child(_page)
 	_row = 0
 	_column = 0
-	_answered = false
 	if aloud:
 		sound("penthouse_study_paper", Vector3(0, 0.15, 0), -9.0)
 	_place()
@@ -230,43 +210,3 @@ static func held_page(strikes: Array) -> Held:
 		Sounds.play(held, "page", Vector3.ZERO, -14.0)
 		Hands.of(player).describe()
 	return held
-
-
-func _on_left() -> void:
-	if _page != null and not _answered and _page.last_line().ends_with("?"):
-		_waiting = ANSWER_SECONDS
-		set_process(true)
-
-
-static func answer(question: String) -> String:
-	for pair: Array in ANSWERS:
-		if question.to_lower().contains(pair[0]):
-			return pair[1]
-	return ""
-
-
-## Only runs while there is a question on the page.
-func _process(delta: float) -> void:
-	if _page == null or _station.in_use():
-		_reply = ""
-		set_process(false)
-		return
-	if _reply.is_empty():
-		var player := get_tree().get_first_node_in_group(&"player") as Node3D
-		if player == null or player.global_position.distance_to(global_position) < 3.5:
-			return
-		_waiting -= delta
-		if _waiting > 0.0:
-			return
-		_reply = answer(_page.last_line())
-		_answered = true
-		new_line()
-		_next = 1.2
-		return
-	_next -= delta
-	if _next <= 0.0:
-		type(_reply[0])
-		_reply = _reply.substr(1)
-		_next = randf_range(0.12, 0.3)
-		if _reply.is_empty():
-			set_process(false)

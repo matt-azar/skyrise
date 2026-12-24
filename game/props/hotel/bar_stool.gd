@@ -1,11 +1,9 @@
 extends Prop
-## A bar stool. One of them is always warm.
+## A bar stool. One of them is warm.
 
 @export var warm := false
 
-const REMARKS: PackedStringArray = ["The seat is warm.", "Still warm.", "Warm. You were gone for a while.", "Warm, as if nobody had moved."]
-
-var _times := 0
+var _said := false
 
 
 func _ready() -> void:
@@ -15,5 +13,6 @@ func _ready() -> void:
 	if seat == null:
 		return
 	seat.used.connect(func(_player: Player) -> void:
-		Captions.say(self, REMARKS[mini(_times, REMARKS.size() - 1)])
-		_times += 1)
+		if not _said:
+			_said = true
+			Captions.say(self, "The seat is warm."))

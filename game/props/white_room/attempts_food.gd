@@ -1,14 +1,8 @@
 extends Prop
-## Gray cubes on a gray plate. They are food, as far as anyone can tell.
+## Gray cubes on a gray plate, which can be eaten.
 
 const GRAY := "#8f9295 r0.95"
 const SPOTS: Array[Vector3] = [Vector3(-0.05, 0.045, 0.03), Vector3(0.055, 0.045, 0.045), Vector3(0.01, 0.045, -0.05), Vector3(-0.03, 0.095, 0.01)]
-const TASTES: Array[String] = [
-	"It tastes of gray.",
-	"This one was meant to be bread. You can tell by the size.",
-	"No salt. No pepper. No anything.",
-	"The last one is warm.",
-]
 const MORE_AFTER := 25.0
 
 var eaten := 0
@@ -26,11 +20,12 @@ func _ready() -> void:
 
 func _eat(_player: Player) -> void:
 	if eaten >= SPOTS.size():
-		Captions.say(self, "The plate is empty. Somebody will notice.")
+		Captions.say(self, "The plate is empty.")
 		return
 	_cubes[SPOTS.size() - 1 - eaten].visible = false
 	sound("bite", Vector3(0, 0.1, 0), -4.0, 0.8)
-	Captions.say(self, TASTES[eaten])
+	if eaten == 0:
+		Captions.say(self, "It tastes like plain bread.")
 	eaten += 1
 	fact("white_room_gray_food")
 	if eaten == SPOTS.size():

@@ -32,7 +32,7 @@ func _ready() -> void:
 		running = not running
 		sound("plant_detent", Vector3(-1.1, 1.3, 0.1), -4.0, 0.8)
 		if running and PlantLineShaft.turning(self) < 0.1:
-			Captions.say(self, "In gear, but the shaft is still.")
+			Captions.say(self, "The lathe needs the power on.")
 		_show())
 	_show()
 

@@ -319,7 +319,7 @@ def place():
         *[c(f"stockade_east_{6 + i}", "stockade_tall_short", -8.5, z, -90) for i, z in enumerate((5.3, 7.2, 9.1))], c("stockade_east_9", "stockade_tall_short", -8.5, 13.85, -90),
         *[c(f"stockade_west_{i}", "stockade_5", -19.55, z, 90) for i, z in enumerate((-12.35, -7.35, -1.0, 6.95, 12.2))], c("stockade_west_5", "stockade_2", -19.55, -3.9, 90),
         *[c(f"stockade_north_{i}", "stockade_5", x, -14.6, 0) for i, x in enumerate((-17.3, -12.3))], *[c(f"stockade_south_{i}", "stockade_5", x, 14.65, 180) for i, x in enumerate((-17.1, -12.1))],
-        c("gate", "gate", -19.45, 3.0, 90, prompt="Try the gate", lines="Barred until morning. Theirs will be too.|Out there, a few hundred small fires. Somebody is cooking at every one.|The bar is heavier than it looks. So is the other side.", sound_name="rome_camp_knock_shield"),
+        c("gate", "gate", -19.45, 3.0, 90, prompt="Try the gate", lines="The gate is barred until morning.", sound_name="rome_camp_knock_shield"),
         c("road_1", "road", -11.0, 3.0), c("road_2", "road", -16.4, 3.0, 180), c("path", "path", TX, -0.65, 90),
         c("puddle_1", "puddle_2", -12.6, 0.4, 10), c("puddle_2", "puddle_0", -17.2, 1.1, 80), c("puddle_3", "puddle_0", -14.2, 5.6, 20), c("puddle_4", "puddle_1", -9.9, -5.6, 0), c("puddle_5", "puddle_1", -13.0, 10.6, 50),
         # Before the tent
@@ -339,10 +339,10 @@ def place():
         c("baggage_1", "baggage", -9.4, 13.9, -90), c("baggage_2", "heap_square", -18.8, 13.7, 20), c("baggage_3", "heap_long", -19.0, -5.4, 100), c("baggage_4", "heap_square", -19.1, -10.0, 60),
         paper("camp_kit", -9.35, 13.55, -100, 0.62, "rome_camp/tag"),
         # Pay, the surgeon and the horses
-        c("awning_pay", "awning", -8.62, -1.6, -90), c("pay", "pay", -9.45, -1.6, -90), c("chest", "chest", -9.3, -0.3, -90, prompt="Look in the pay chest", lines="Three coins, and the shape of a great many more.|Lint. Honest lint.|The lock is new. It has been guarding the lid.", sound_name="rome_camp_coin"),
+        c("awning_pay", "awning", -8.62, -1.6, -90), c("pay", "pay", -9.45, -1.6, -90), c("chest", "chest", -9.3, -0.3, -90, prompt="Look in the pay chest", lines="There are only three coins in the chest.|The lock is new.", sound_name="rome_camp_coin"),
         paper("camp_refusal", -9.67, -2.3, -96, 0.815, "rome_camp/refusal"),
         c("awning_surgeon", "awning", -8.62, -6.9, -90), c("surgeon", "surgeon", -9.05, -6.9, -90), paper("camp_surgeon_note", -9.05, -7.47, -84, 0.824, "rome_camp/surgeon"),
-        c("picket", "picket", -9.6, -13.0, 0), c("saddles", "saddles", -8.98, -9.7, -90, prompt="Pat the saddle", lines="Still warm.|Four horns, one rider, no stirrups. Nobody has thought of stirrups.|A girth buckled one hole tighter than yesterday. Oats are short.", sound_name="rome_camp_leather"),
+        c("picket", "picket", -9.6, -13.0, 0), c("saddles", "saddles", -8.98, -9.7, -90, prompt="Pat the saddle", lines="The saddle has four horns and no stirrups.|The girth is worn.", sound_name="rome_camp_leather"),
     ]
     lights = [
         glow("camp_tent_quarrel", TX - 1.9, TZ + 1.4, 1.75, 0.85, 4.2), glow("camp_tent_map", TX + 2.2, TZ + 0.7, 1.9, 0.8, 4.2), glow("camp_tent_book", TX + 0.9, TZ - 2.2, 1.5, 0.6, 3.6), glow("camp_tent_bed", TX - 2.8, TZ - 1.0, 1.7, 0.5, 3.6),

@@ -2,7 +2,7 @@ extends Prop
 ## The card index: six drawers, each with a card standing up to be read. Opening
 ## one closes the one before.
 
-const DRAWERS: Array[Array] = [["CHAIRS", "chairs"], ["DOORS", "doors"], ["LIGHTS", "lights"], ["WEATHER", "weather"], ["IVY", "ivy"], ["OTHER", "other"]]
+const DRAWERS: Array[Array] = [["CHAIRS", "chairs"], ["DOORS", "doors"], ["LIGHTS", "lights"], ["WEATHER", "weather"], ["DELIVERIES", "ivy"], ["OTHER", "other"]]
 const FRONT := Vector3(0.385, 0.156, 0.02)
 const SHUT := 0.232
 

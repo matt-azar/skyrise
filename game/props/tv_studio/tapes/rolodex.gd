@@ -1,9 +1,9 @@
 extends Prop
-## A card file of everyone worth calling. Turn it and read the next card.
+## A card file of telephone numbers. Turn it and read the next card.
 
-const CARDS: Array[Array] = [["ABLE, NORMA", "Makeup, level 45\n\"Works from memory now\""], ["BUTTON HOUR", "Puppets answer after 3\nAsk for the left one"], ["CITY DESK", "Rings through to\nan empty newsroom"],
-		["ELEVATOR", "It will come.\nDo not call twice"], ["IVY", "No number.\nShe calls us"], ["MERIDIAN TV", "Reply to card?\nWhere is Meridian?"], ["PEEL, A.", "Weather. Says dusk.\nWas right again"],
-		["SKYLINE CATERING", "Table for one,\nstanding order"], ["TOWER, 46TH FL.", "Our own number.\nBusy since 5:59"], ["YOU", "Extension 45\nPlease pick up"]]
+const CARDS: Array[Array] = [["ABLE, NORMA", "Makeup, level 45\nExt. 4512"], ["BUTTON HOUR", "Studio C, ext. 4630\nAfter 3 only"], ["CITY DESK", "Newsroom\nExt. 4600"],
+		["ELEVATOR CO.", "Service, day or night\nEN 2-4100"], ["GARAGE", "Level B1\nCar 45"], ["MERIDIAN TV", "Mr. Osei, sales\nGR 7-0450"], ["PEEL, A.", "Weather, home\nRI 9-3316"],
+		["SKYLINE CATERING", "Lunch by noon\nLO 3-7780"], ["TOWER, 46TH FL.", "Front desk\nExt. 4645"], ["TRAVEL", "Mrs. Dunne\nMU 6-2200"]]
 
 var card := 0
 

@@ -1,7 +1,7 @@
 extends Prop
 ## Pull the lever and it prints a bookmark. Each has a line on it.
 
-const LINES: Array[String] = ["You were here.", "Start again from\nthe good part.", "Skip the next page.\nTrust me.", "He did it.", "It gets better\nafter the fire.", "This is not\nyour book.", "Someone else\nis ahead of you.", "Reading alone\nis still reading.", "You have read\nthis line before.", "Half way is\na place too.", "Turn around.\nOnly joking.", "Do not lend."]
+const LINES: Array[String] = ["This book\nbelongs to", "Thank you for\nshopping here.", "Open until nine\nall December.", "New books\nevery Friday.", "Used books\nbought and sold.", "Please return\nto owner.", "Level 16,\neast hall.", "I stopped here.", "On loan from", "Ask about our\nreading group."]
 const COLORS: Array[String] = ["#d86c9c", "#1f8a86", "#f0b040", "#eaa888", "#6a3a62"]
 
 var printed := 0

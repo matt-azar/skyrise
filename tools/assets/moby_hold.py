@@ -336,7 +336,7 @@ def patterns():
         home += [[(x, 0.2), (x, 0.29), (x + 0.014, 0.305), (x + 0.028, 0.29), (x + 0.028, 0.2)]]
     home += [[(0.1, 0.25), (0.42, 0.25)], curve([(0.68, 0.2), (0.62, 0.12), (0.74, 0.06), (0.66, 0.0)]), curve([(0.74, 0.2), (0.74, 0.12), (0.86, 0.06), (0.82, 0.0)])]
 
-    made = [{"name": "The ship", "lines": ship}, {"name": "The whale", "lines": whale}, {"name": "A compass rose", "lines": rose}, {"name": "Home, with a light on", "lines": home}]
+    made = [{"name": "The ship", "lines": ship}, {"name": "The whale", "lines": whale}, {"name": "A compass rose", "lines": rose}, {"name": "A house", "lines": home}]
     text = "[\n" + ",\n".join('  {"name": %s, "lines": [\n%s\n  ]}' % (json.dumps(p["name"]), ",\n".join("    " + json.dumps([[round(x, 3), round(y, 3)] for x, y in line], separators=(",", ":")) for line in p["lines"])) for p in made) + "\n]\n"
     (ROOT / "data/moby_dick/hold_patterns.json").write_text(text)
     return made

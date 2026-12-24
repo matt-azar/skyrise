@@ -36,7 +36,7 @@
      "gap": 10
     },
     {
-     "small": "Under the management of the Fates. No money returned.",
+     "small": "Under the management of the Fates.",
      "center": true
     }
    ]
@@ -67,7 +67,7 @@
      "line": 1
     },
     {
-     "text": "For the Pacific and round the world. Three years, or as it falls out.",
+     "text": "For the Pacific Ocean and round the world. A voyage of three years.",
      "center": true
     },
     {
@@ -76,15 +76,15 @@
      "center": true
     },
     {
-     "text": "Green hands taken. Greener ones spoken to.",
+     "text": "Green hands taken.",
      "center": true
     },
     {
-     "small": "Apply to Captains Peleg and Bildad, in the lane. Mind the harpoons in the fence.",
+     "small": "Apply to Captains Peleg and Bildad, in the lane.",
      "center": true
     },
     {
-     "small": "The Captain is not at home to visitors.",
+     "small": "Sails on Christmas Day.",
      "center": true
     }
    ]
@@ -111,7 +111,7 @@
      "line": 1
     },
     {
-     "text": "Up for a three-years’ voyage. A dry forecastle, a cheerful cook, and no opinions about any whale in particular.",
+     "text": "Up for a three-years’ voyage. A dry forecastle and a good cook.",
      "center": true
     },
     {
@@ -146,7 +146,7 @@
      "line": 1
     },
     {
-     "text": "Up for a three-years’ voyage. Every man of her last crew came home, and most have asked to go again.",
+     "text": "Up for a three-years’ voyage. Most of her last crew have signed again.",
      "center": true
     },
     {
@@ -181,14 +181,14 @@
      "line": 1
     },
     {
-     "text": "Father Mapple will preach. All shipmates may sit where they like, though most like to sit apart.",
+     "text": "Father Mapple will preach. All are welcome, and may sit where they like.",
      "center": true
     },
     {
      "gap": 10
     },
     {
-     "small": "Hats off. Harpoons in the porch.",
+     "small": "Please take off your hats, and leave harpoons in the porch.",
      "center": true
     }
    ]
@@ -222,7 +222,7 @@
      "gap": 12
     },
     {
-     "hand": "Cod: the same, with cod. H.H.",
+     "hand": "For cod chowder, use cod. H.H.",
      "points": 50
     }
    ]
@@ -245,7 +245,7 @@
      "points": 56
     },
     {
-     "small": "Bound in superior old shark-skin. Do not stroke it upward."
+     "small": "December 24"
     },
     {
      "line": 1
@@ -263,18 +263,18 @@
      "points": 42
     },
     {
-     "hand": "Not chowder             0",
+     "hand": "Herring, breakfast     14 plates",
      "points": 42
     },
     {
      "line": 1
     },
     {
-     "hand": "Milk, complaints of       7",
+     "hand": "Milk, bought      3 gallons",
      "points": 42
     },
     {
-     "hand": "The cow says nothing.",
+     "hand": "Clams, bought     2 barrels",
      "points": 42
     }
    ],
@@ -287,27 +287,27 @@
      "line": 1
     },
     {
-     "hand": "Peter Coffin, cousin: 1 bed, 1 favor",
+     "hand": "Peter Coffin, cousin: 1 bed",
      "points": 42
     },
     {
-     "hand": "Mr. Queequeg: paid, clam and cod both. Asked for herring too.",
+     "hand": "Mr. Queequeg: paid for two, clam and cod",
      "points": 42
     },
     {
-     "hand": "His friend: paid with Mr. Queequeg’s money.",
+     "hand": "Capt. Peleg: 3 bowls",
      "points": 42
     },
     {
-     "hand": "Capt. Bildad: 1 bowl, 2 spoons. Says 1 spoon.",
+     "hand": "Capt. Bildad: 1 bowl. Says he has paid.",
      "points": 42
     },
     {
-     "hand": "Ivy: cod. Paid with a shell. It is a good shell.",
+     "hand": "Mrs. Folger: 2 bowls. Will pay on Saturday.",
      "points": 42
     },
     {
-     "hand": "Young Stiggs: first floor back. Not to be asked for it now.",
+     "hand": "Stiggs, first floor back: 4 weeks’ board. Written off.",
      "points": 42
     }
    ]
@@ -361,18 +361,18 @@
      "points": 42
     },
     {
-     "hand": "spare Captain",
+     "hand": "tracts, 1 bundle   X",
      "points": 42
     },
     {
-     "hand": "duplicate ship",
+     "hand": "pickles, 1 jar   X",
      "points": 42
     },
     {
      "line": 1
     },
     {
-     "small": "Bildad. Every item paid for once."
+     "small": "Checked by Capt. Bildad."
     }
    ]
   ]
@@ -406,7 +406,7 @@
      "text": "21  For where your treasure is, there will your heart be also."
     },
     {
-     "hand": "In the margin: 777 x 1 = quite enough",
+     "hand": "In the margin: Read to Capt. Peleg.",
      "points": 40
     }
    ]
@@ -442,14 +442,14 @@
      "line": 1
     },
     {
-     "text": "Friend, thou hast thy sea-boots on. Hast thou looked to the rest?",
+     "text": "To be read by every seaman before his voyage.",
      "center": true
     },
     {
      "gap": 8
     },
     {
-     "small": "Six for a cent. To be handed round and handed back.",
+     "small": "Please return this tract when it has been read.",
      "center": true
     }
    ],
@@ -459,13 +459,13 @@
      "points": 54
     },
     {
-     "text": "There is none to lose. This tract has been made short on that account."
+     "text": "“Redeeming the time, because the days are evil.” Ephesians, v. 16."
     },
     {
      "gap": 20
     },
     {
-     "small": "Capt. Bildad, at his own expense, which was considerable.",
+     "small": "Printed at the expense of Capt. Bildad.",
      "center": true
     }
    ]
@@ -500,13 +500,13 @@
      "center": true
     },
     {
-     "text": "these goods: casks, empty, about two thousand eight hundred; to be delivered at this same wharf, full."
+     "text": "these goods: two thousand eight hundred casks, empty, to be filled on the voyage and delivered at this same wharf."
     },
     {
      "text": "The dangers of the seas only excepted."
     },
     {
-     "hand": "And one other, says Capt. Peleg, but would not have it written.",
+     "hand": "Received on board, December 24. Starbuck, Mate",
      "points": 40
     }
    ]

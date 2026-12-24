@@ -201,7 +201,7 @@ static func serve(made: Node3D, paint: ShaderMaterial, share: float, nuts: bool)
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.1, 0, -0.12)), Vector3(0.17, -0.33, -0.42))
 	var places: Array[Vector4] = []
 	places.resize(10)
-	var last := "Your teeth are stuck together. Worth it." if share > 0.5 else "An apple a day."
+	var last := "The candy sticks to your teeth." if share > 0.5 else "It is a plain apple."
 	PierFood.edible(held, "Bite", BITES, "pier_food_crack" if share > 0.5 else "crunch", func(left: int) -> void:
 		var number := BITES - left
 		var angle := PI + (number - 1) * 2.1 # The first one faces the player.

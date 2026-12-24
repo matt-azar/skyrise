@@ -40,11 +40,11 @@ func _watch() -> RomeCampWatch:
 func _challenge(_player: Player) -> void:
 	var watch := _watch()
 	if lit:
-		Captions.say(self, "The post has the word, and is keeping it warm.")
+		Captions.say(self, "This post already has the word.")
 	elif watch == null or watch.word.is_empty():
-		Captions.say(self, "No word has been given out tonight. The board is by the west gate.")
+		Captions.say(self, "No word has been chosen for tonight. The board is by the west gate.")
 	elif not Hands.has(self, String(RomeCampWatch.LANTERN)):
-		Captions.say(self, "A post won't talk to somebody without a light. The lantern is by the west gate.")
+		Captions.say(self, "The guard asks for a light. The lantern is by the west gate.")
 	else:
 		_voice.speak("rome_camp_guard/word_%d" % (1 if number % 2 == 1 else 2))
 		_answers = [watch.word]
@@ -71,11 +71,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		_show(true)
 		sound("rome_light", Vector3(0, 1.7, 0.3), -4.0)
 		var have := watch.report(number)
-		Captions.say(self, "“%s.” Pass. %s" % [said, "Three posts to go." if have == 1 else "Two to go." if have == 2 else "One to go." if have == 3 else "That is all of them."])
+		Captions.say(self, "“%s.” Pass. %s" % [said, "There are three posts left." if have == 1 else "There are two posts left." if have == 2 else "There is one post left." if have == 3 else "That was the last post."])
 	else:
 		_voice.speak("rome_camp_guard/stand_%d" % (1 + number % 3))
 		await get_tree().create_timer(1.5, false).timeout
-		Captions.say(self, "Not the word. The dark will hear it again when you are ready.")
+		Captions.say(self, "That is not the word. Try again.")
 
 
 func _process(delta: float) -> void:

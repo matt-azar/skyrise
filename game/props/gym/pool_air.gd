@@ -21,7 +21,7 @@ func _on_used(_player: Player) -> void:
 	pool.put(&"air", not pool.settings.air)
 	_wheel.turn(1.0 if pool.settings.air else -1.0)
 	sound("gym_pool_valve", Vector3(0, 1.15, 0.2), -4.0)
-	Captions.say(self, "Air. Go and look through the glass." if pool.settings.air else "The bubbles stop.")
+	Captions.say(self, "The air is on. The bubbles rise across the deep end." if pool.settings.air else "The air is off.")
 	_show()
 
 

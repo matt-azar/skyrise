@@ -279,7 +279,10 @@ func test_basement_deep_cistern_things() -> void:
 	await use(chain, "the chain")
 	equal(bell.rung, 1, "rings")
 	var thing := _prop("Thing") as DeepThing
-	await wait_until(func() -> bool: return thing.passing > 0.0, 6.0, "something to look")
+	await physics_frames(300)
+	check(thing.passing <= 0.0, "the bell calls the fish")
+	thing.pass_by()
+	check(thing.passing > 0.0, "the fish never swims")
 	await _again()
 	equal((_prop("Bell") as DeepBell).rung, 1, "rings afterwards")
 	check((_prop("Pebbles") as DeepPebbles).best > 0, "the best throw is forgotten")
@@ -299,7 +302,7 @@ func test_basement_deep_small_things() -> void:
 	check(Hands.has(chalk, DeepChalk.ID), "no chalk")
 	for i: int in 4:
 		chalk.mark(game.player)
-	equal(chalk.marks.size(), 5, "marks, and one more")
+	equal(chalk.marks.size(), 4, "marks")
 	Hands.of(game.player).discard()
 	var bottle := _prop("Bottle1") as DeepBottle
 	var cork := _handle(bottle, "Fish out")
@@ -319,7 +322,7 @@ func test_basement_deep_small_things() -> void:
 	await _leave()
 	check(waters.seen.size() > 1, "the map stays empty: %s" % [waters.seen])
 	await _again()
-	equal((_prop("Chalk") as DeepChalk).marks.size(), 5, "marks afterwards")
+	equal((_prop("Chalk") as DeepChalk).marks.size(), 4, "marks afterwards")
 	check((_prop("Bottle1") as DeepBottle).taken, "the bottle came back")
 	check(waters.seen.size() > 1, "the map was wiped")
 

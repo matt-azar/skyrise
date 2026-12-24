@@ -63,4 +63,4 @@ func _process(delta: float) -> void:
 		_tune.stop()
 		set_process(false)
 		if near(4.0):
-			Captions.say(self, "It stops one note short. It always does.")
+			Captions.say(self, "It stops before the last note.")

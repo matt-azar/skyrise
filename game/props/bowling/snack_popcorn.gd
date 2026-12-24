@@ -132,7 +132,7 @@ func _process(delta: float) -> void:
 	var through := (_heat - HEATING) / POPPING
 	if through >= 1.0:
 		_run(false)
-		Captions.say(self, "Done. It shuts itself off.")
+		Captions.say(self, "The popcorn is done.")
 		return
 	_hopping.emitting = true
 	_lid.rotation.z = 0.35 + 0.12 * sin(_heat * 23.0)
@@ -148,7 +148,7 @@ func _process(delta: float) -> void:
 
 func _fill_bag(player: Player) -> void:
 	if pile < BAGFUL:
-		Captions.say(self, "Not enough for a bag. The switch is under the glass.")
+		Captions.say(self, "There isn't enough for a bag. You can start the kettle.")
 		return
 	pile -= BAGFUL
 	_show()
@@ -183,7 +183,7 @@ static func _eat(bag: Held, player: Player) -> void:
 	var top := bag.get_node(^"Top") as MultiMeshInstance3D
 	top.position.y = -0.011 * (8 - int(bag.data.handfuls))
 	if int(bag.data.handfuls) == 7:
-		Captions.say(player, "Warm, and a little too salty. Perfect, then.")
+		Captions.say(player, "It is warm and salty.")
 	elif int(bag.data.handfuls) <= 0:
 		Hands.of(player).discard()
-		Captions.say(player, "Nothing left but the ones that never opened.")
+		Captions.say(player, "The bag is empty.")

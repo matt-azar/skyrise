@@ -1,5 +1,5 @@
 extends Prop
-## Where the numbers come from. Anybody at this desk can call one, their own too.
+## The desk that calls the numbers. The player can call any number, their own too.
 
 const FACE := Vector3(0, 0.793, 0.02)
 
@@ -32,7 +32,7 @@ func _ready() -> void:
 	_digits = words("", 0.085, Vector3(-0.12, 0.835, -0.13), Color("ffb23e"), "terminal")
 	_at = words("", 0.085, Vector3(0.16, 0.835, -0.13), Color("ffb23e"), "terminal")
 	_station = station("Run the numbers", "", Vector3(0.7, 0.3, 0.4), Vector3(0, 0.85, 0), Vector3(0, 1.2, 0.42), Vector3(0, 0.81, -0.02))
-	_station.hint = "[W] [S]  Number      [1]-[8]  Window      [Space]  Call it      [9]  Go straight to the last window"
+	_station.hint = "[W] [S]  Number      [1]-[8]  Window      [Space]  Call it      [9]  Skip to window 4"
 	_station.field_of_view = 48.0
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(func() -> void:
@@ -59,7 +59,7 @@ func _on_pressed(event: InputEvent) -> void:
 		if bureau != null and bureau.step() not in ["custody", "held", "kept"]:
 			sound("waiting_button", FACE, -8.0, 0.8)
 			bureau.skip_ahead()
-			Captions.say(self, "(Your folder has gone ahead of you. Window four.)")
+			Captions.say(self, "(Your folder has been sent to window 4.)")
 			_station.leave()
 		return
 	elif event.is_action_pressed(&"forward") or event.is_action_pressed(&"back"):
@@ -78,13 +78,13 @@ func call_it(number: int, window: int) -> void:
 		return
 	sound("waiting_button", FACE, -6.0, 0.9)
 	if bureau.is_quiet:
-		Captions.say(self, "(It lights up. There's nobody left to call.)")
+		Captions.say(self, "(There are no more numbers to call.)")
 		return
 	bureau.call_number(number, window)
 	_number = bureau.serving
 	if number == int(bureau.memory.get("number", -1)):
 		fact("waiting_called_self")
 		if bureau.serving_at != window:
-			Captions.say(self, "(That's your number. The board corrects you: window %d.)" % bureau.serving_at)
+			Captions.say(self, "(That is your number. The board has changed the window to %d.)" % bureau.serving_at)
 	_window = bureau.serving_at
 	_show()

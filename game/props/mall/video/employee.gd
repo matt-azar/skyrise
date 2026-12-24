@@ -13,8 +13,8 @@ func _ready() -> void:
 	_sheet = canvas(Vector2i(450, 590), Vector2(0.45, 0.59), Vector3(0, 0, 0.0215), _paint, 0.2)
 	handle("Look at the frame", Vector3(0.52, 0.66, 0.08), Vector3(0, 0, 0.04), func(_player: Player) -> void:
 		var count := int(Facts.value(COUNT, 0))
-		Captions.say(self, "It is you. It is not a very recent picture." if count >= GOAL
-				else "Nobody yet. Five rewound tapes through the slot would do it. %d so far." % count))
+		Captions.say(self, "You are employee of the month." if count >= GOAL
+				else "Return five rewound tapes to be employee of the month. You have returned %d." % count))
 
 
 func _process(_delta: float) -> void:
@@ -38,7 +38,7 @@ func _paint(on: CanvasItem) -> void:
 	if done:
 		Art.star(on, "badge", Vector2(330, 420), 48, Art.look("candy"))
 		Art.write(on, "YOU", "bold", 74, Vector2(225, 505), Color("c84a78"))
-		Art.write(on, "for kindness to the next person", "hand", 32, Vector2(225, 556), Color("4a2246"), 400)
+		Art.write(on, "5 tapes rewound", "hand", 32, Vector2(225, 556), Color("4a2246"), 400)
 	else:
 		Art.write(on, "VACANT", "bold", 60, Vector2(225, 505), Color("9a9284"))
-		Art.write(on, "it could be anyone", "hand", 32, Vector2(225, 556), Color("9a9284"), 400)
+		Art.write(on, "rewind 5 tapes", "hand", 32, Vector2(225, 556), Color("9a9284"), 400)

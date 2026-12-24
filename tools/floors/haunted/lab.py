@@ -335,9 +335,9 @@ PROPS = {
     "haunted_lab_rug": prop([b(2.0, .012, 1.4, 0, 0, 0, "#3a1820 r1", .005), b(1.8, .013, 1.2, 0, 0, 0, "#6a4a2c r1", .005), b(1.7, .014, 1.1, 0, 0, 0, "#42202a r1", .005), b(.9, .015, .5, 0, 0, 0, "#6a4a2c r1", .005), b(.8, .016, .4, 0, 0, 0, "#2c1820 r1", .005)], merge=True),
 }
 
-CHARTS = (("griffin", "lab_griffin", ["The House Griffin. Guards the good spoons.", "In pencil: ours lives behind the furnace."]),
-          ("bat", "lab_umbrella_bat", ["The Umbrella Bat. Generally left on trains.", "In pencil: bit Finch. Finch apologized."]),
-          ("fish", "lab_candlefish", ["The Candlefish. Reads by its own light.", "In pencil: borrowed my newspaper."]))
+CHARTS = (("griffin", "lab_griffin", ["The House Griffin. Collected at Albany, 1886."]),
+          ("bat", "lab_umbrella_bat", ["The Umbrella Bat. Collected at Newark, 1889."]),
+          ("fish", "lab_candlefish", ["The Candlefish. Collected at Montauk, 1891."]))
 CHART = {k: dict(chart=c, words_said=w) for k, c, w in CHARTS}
 
 PLACED = [
@@ -371,7 +371,7 @@ PLACED = [
     P("lab_bracket_north", "haunted_house_bracket", -14.75, 1.38, 0, y=1.85, shines=True),
     P("lab_bracket_west", "haunted_house_bracket", -19.85, 8.6, 90, y=1.95),
     P("lab_bracket_east", "haunted_house_bracket", -12.08, 12.4, -90, y=1.85),
-    P("lab_hidden_nine", "haunted_lab_words", -18.9, 14.84, 180, y=2.1, text="Nine.|It was always nine.", height=.2, color="8affc8", face="hand", hidden=True),
+    P("lab_hidden_nine", "haunted_lab_words", -18.9, 14.84, 180, y=2.1, text="Hope, nine", height=.2, color="8affc8", face="hand", hidden=True),
     P("lab_hidden_box", "haunted_lab_words", -14.9, 14.84, 180, y=.75, text="Pip stood here|and held the lamp", height=.1, color="8affc8", face="hand", hidden=True),
     P("lab_web_a", "haunted_lab_web", -19.84, 14.6, 90, y=3.18, size=.9, seed_number=2.0),
     P("lab_web_b", "haunted_lab_web", -12.5, 1.4, 180, y=3.18, size=.7, seed_number=5.0),

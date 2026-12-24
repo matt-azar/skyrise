@@ -1,7 +1,7 @@
 class_name PoolTouch
 extends Prop
 ## The touch pool. The player's hand follows the mouse over and into the water,
-## and what lives there makes up its own mind.
+## and what lives there reacts to it.
 ##
 ## Everything under the surface shares pool_ripples.gdshaderinc, so it bends
 ## with the rings the hand makes.
@@ -24,8 +24,6 @@ const AWAKE_WITHIN := 13.0
 const MOUSE := 0.0021
 const SHY_SPEED := 0.85 # A hand moving faster than this scares things.
 const STILL := 1.1 # Seconds of keeping still before a skate is curious.
-const COMPANY_AFTER := 38.0 # Seconds in the water before somebody else joins.
-const COMPANY_SECONDS := 15.0
 const STARS: Array[Array] = [
 	[-0.55, 0.28, "#e0742c", "#f0c898"], [0.7, -0.42, "#7a3f86", "#e0b8c8"], [-0.95, 0.52, "#c8452f", "#f0c090"], [1.12, 0.3, "#d6a23c", "#f4e0b0"],
 ]
@@ -35,11 +33,11 @@ const ANEMONES: Array[Array] = [
 const URCHINS: Array[Vector2] = [Vector2(-1.32, -0.32), Vector2(-1.02, -0.52), Vector2(1.62, 0.32), Vector2(0.02, -0.62), Vector2(1.4, -0.22)]
 ## Said the first time each thing is touched.
 const FEELS: Dictionary[String, String] = {
-	"skate": "Like wet velvet. It leans into your palm.",
-	"star": "Hundreds of small feet take hold.",
-	"urchin": "The spines tip toward you, to see who it is.",
-	"anemone": "Sticky, then gone.",
-	"crab": "Nobody home.",
+	"skate": "The skate feels like wet velvet.",
+	"star": "The star holds on with hundreds of small feet.",
+	"urchin": "The spines turn toward your finger.",
+	"anemone": "The anemone is sticky. It closes up.",
+	"crab": "The crab has gone into its shell.",
 }
 
 var ripples: Array[Vector4] = [] # Local x and z, age, strength.
@@ -53,8 +51,6 @@ var skates: Array[PoolSkate] = []
 var stars: Array[PoolStar] = []
 var crab: PoolCrab
 var in_water := false
-## Where somebody else's hand is, while there is one.
-var company := Vector3.INF
 
 var _station: PropStation
 var _materials: Array[ShaderMaterial] = []
@@ -75,10 +71,6 @@ var _slope := 0.3
 var _curl := 0.0
 var _drip := 0.0
 var _wet := 0.0
-var _soaked := 0.0 # Seconds the hand has been in the water this visit.
-var _company_left := 0.0
-var _company_ring := 0.0
-var _company_from := Vector2.ZERO
 var _on_rim := 0.0
 var _touched: Dictionary = {}
 var _water_sound: AudioStreamPlayer3D
@@ -207,7 +199,6 @@ func _build_hand() -> void:
 # --- The visitor ---
 
 func _begin() -> void:
-	_soaked = 0.0
 	_reach = 0.0
 	_goal = Vector2(0.25, 0.3)
 	hand_at = Vector3(0.35, 1.0, 1.0)
@@ -222,7 +213,7 @@ func _finish() -> void:
 		held_star.put_back()
 		held_star = null
 	if _wet > 0.3 and is_inside_tree():
-		_leave_print(Vector2(clampf(hand_at.x, -1.6, 1.6), 0.0), true)
+		_leave_print(Vector2(clampf(hand_at.x, -1.6, 1.6), 0.0))
 	in_water = false
 	_hand.hide()
 
@@ -320,7 +311,6 @@ func _process(delta: float) -> void:
 		ripple(Vector2(hand_at.x, hand_at.z), 1.1)
 		sound("aquarium_dip" if now_in else "aquarium_pool_drip", hand_at, -12.0, randf_range(0.9, 1.15))
 	_calm_down(delta)
-	_keep_company(delta)
 	_dry(delta)
 	for skate: PoolSkate in skates:
 		skate.swim(delta)
@@ -397,36 +387,6 @@ func _feel_around(delta: float) -> void:
 		felt("crab")
 
 
-# --- The other hand ---
-
-func _keep_company(delta: float) -> void:
-	if in_water:
-		_soaked += delta
-	if _company_left <= 0.0:
-		if _soaked > COMPANY_AFTER and fright < 0.2:
-			_soaked = -45.0
-			_company_left = COMPANY_SECONDS
-			_company_from = Vector2(-1.45 if hand_at.x > 0.0 else 1.45, -0.35)
-			_company_ring = 0.0
-			fact("touch_pool_company")
-		return
-	_company_left -= delta
-	var gone := COMPANY_SECONDS - _company_left
-	var at := _company_from + Vector2(sin(gone * 0.45) * 0.28 - signf(_company_from.x) * gone * 0.035, cos(gone * 0.37) * 0.16)
-	company = Vector3(at.x, WATER, at.y)
-	_company_ring -= delta
-	if _company_ring <= 0.0:
-		_company_ring = randf_range(0.7, 1.1)
-		ripple(at, 1.0 if gone < 1.0 else 0.6)
-		sound("aquarium_dip", company, -20.0 if gone > 1.0 else -10.0, randf_range(0.8, 0.95))
-	# A quick move and there was never anything there.
-	if fright > 0.5:
-		_company_left = 0.0
-	if _company_left <= 0.0:
-		company = Vector3.INF
-		_leave_print(Vector2(_company_from.x, -1.0), false)
-
-
 # --- Wet hands ---
 
 func _dry(delta: float) -> void:
@@ -435,7 +395,7 @@ func _dry(delta: float) -> void:
 	var outside := _station.in_use() and depth_in(Vector2(hand_at.x, hand_at.z)) < 0.0 and hand_speed < 0.12 and held_star == null
 	_on_rim = _on_rim + delta if outside else 0.0
 	if outside and _on_rim > 0.35 and _on_rim - delta <= 0.35 and _wet > 0.3:
-		_leave_print(Vector2(hand_at.x, hand_at.z), true, true)
+		_leave_print(Vector2(hand_at.x, hand_at.z), true)
 	for i: int in PRINTS:
 		if _print_left[i] > 0.0:
 			_print_left[i] -= delta
@@ -449,7 +409,7 @@ func dry_off() -> void:
 
 
 ## A print on the rim nearest a point, or right there.
-func _leave_print(at: Vector2, ours: bool, exact := false) -> void:
+func _leave_print(at: Vector2, exact := false) -> void:
 	if not exact:
 		# Walk out from the middle until the water ends.
 		var way := Vector2(0, 1) if at.y >= 0.0 else Vector2(0, -1)
@@ -460,7 +420,6 @@ func _leave_print(at: Vector2, ours: bool, exact := false) -> void:
 	var made := _prints[_next_print]
 	made.position = Vector3(at.x, RIM + 0.0025, at.y)
 	made.rotation.y = randf_range(-0.2, 0.2) + (0.0 if at.y >= 0.0 else PI)
-	made.scale = Vector3.ONE * (1.0 if ours else 0.8)
 	made.set_instance_shader_parameter(&"wet", 1.0)
 	made.show()
 	_print_left[_next_print] = PRINT_SECONDS
@@ -487,8 +446,6 @@ func _send() -> void:
 	shades.append(Vector4(palm.x + 0.02, palm.z + 0.1, 0.1, 0.25 if in_water else 0.0))
 	var shell := there * crab.position
 	shades.append(Vector4(shell.x, shell.z, 0.05, 0.5))
-	var other := there * company if company != Vector3.INF else Vector3.ZERO
-	shades.append(Vector4(other.x, other.z, 0.13, 0.22 if company != Vector3.INF else 0.0))
 	_sand.set_shader_parameter(&"shades", shades)
 
 

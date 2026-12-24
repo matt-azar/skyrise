@@ -42,7 +42,7 @@ func _read(player: Player, game: String) -> void:
 
 
 func _look_at_gap(_player: Player) -> void:
-	Captions.say(self, "The label is typed. The space has been dusted.")
+	Captions.say(self, "There is no cartridge here.")
 
 
 func _stand(at: Vector3, lean: float) -> Transform3D:

@@ -44,13 +44,13 @@ func _show() -> void:
 
 func _on_used(player: Player) -> void:
 	if not Hands.has(self, ID):
-		Captions.say(self, "One tile is missing, as long as a hand. Someone chalked \"last seen going east\" beside it.")
+		Captions.say(self, "One tile is missing.")
 		return
 	Hands.of(player).discard()
 	mended = true
 	_show()
 	sound("subway_tile_set", _tile.position, -3.0)
-	Captions.say(self, "It fits. The flowers look at you now.")
+	Captions.say(self, "The tile fits.")
 	fact("subway_mosaic")
 
 
