@@ -97,8 +97,8 @@ VIEWS = [
     {"name": "horses", "level": 35, "at": [-1.2, 1.67, 3.55], "yaw": 195, "pitch": -2},
     {"name": "organ", "level": 35, "at": [-3.6, 1.67, 2.2], "yaw": 165, "pitch": 6},
     {"name": "deck", "level": 35, "at": [1.9, 1.97, 6.3], "yaw": 95, "pitch": -4},
-    {"name": "rider", "level": 35, "station": "Generated/Props/CarouselRide/Seat", "use": True},
+    {"name": "rider", "level": 35, "station": "Generated/Props/CarouselRide/Seat", "use": True, "at": [0, 1.67, 3.4], "yaw": 180, "pitch": 0},
     {"name": "above", "level": 36, "at": [0, 1.67, 3.3], "yaw": 180, "pitch": -14},
     {"name": "airships", "level": 37, "at": [1.2, 1.67, 14.6], "yaw": 12, "pitch": 8},
-    {"name": "airship_rider", "level": 37, "station": "Generated/Props/CarouselAirships/Seat", "use": True},
+    {"name": "airship_rider", "level": 37, "station": "Generated/Props/CarouselAirships/Seat", "use": True, "at": [0, 1.67, 14], "yaw": 0, "pitch": 0},
 ]

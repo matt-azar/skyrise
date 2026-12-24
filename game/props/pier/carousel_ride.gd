@@ -16,12 +16,12 @@ const RING_REACH := 0.18 # Radians each way.
 const RING_PLACE := Vector3(3.13, 2.02, -2.63)
 ## Model, section, row (0 is the outer one) and name.
 const ANIMALS: Array[Array] = [
-	["horse_0", 0, 0, "Duchess"], ["horse_1", 1, 0, "Commodore"], ["hippocampus", 3, 0, "Old Nereus"], ["horse_2", 4, 0, "Pewter"],
-	["sea_horse", 5, 0, "Mr. Finlay"], ["horse_3", 6, 0, "Marmalade"], ["fish", 8, 0, "The Alderman"], ["horse_4", 9, 0, "Soot"],
-	["horse_5", 0, 1, "Biscuit"], ["gull", 1, 1, "Kittiwake"], ["horse_6", 3, 1, "Trixie"], ["horse_gray", 4, 1, "Ivy's horse"],
-	["hippocampus_1", 5, 1, "Calliope"], ["horse_7", 6, 1, "Hopscotch"], ["sea_horse_1", 8, 1, "Pickerel"], ["horse_8", 9, 1, "Ruby"],
+	["horse_0", 2, 0, "Duchess"], ["horse_1", 0, 0, "Commodore"], ["hippocampus", 3, 0, "Old Nereus"], ["horse_2", 1, 0, "Pewter"],
+	["sea_horse", 5, 0, "Mr. Finlay"], ["horse_3", 6, 0, "Marmalade"], ["fish", 7, 0, "The Alderman"], ["horse_4", 8, 0, "Soot"],
+	["horse_5", 1, 1, "Biscuit"], ["gull", 2, 1, "Kittiwake"], ["horse_6", 3, 1, "Trixie"], ["horse_gray", 0, 1, "Ivy's horse"],
+	["hippocampus_1", 6, 1, "Calliope"], ["horse_7", 5, 1, "Hopscotch"], ["sea_horse_1", 8, 1, "Pickerel"], ["horse_8", 7, 1, "Ruby"],
 ]
-const CHARIOTS: Array[int] = [2, 7]
+const CHARIOTS: Array[int] = [4, 9]
 const GRAY := 11
 
 ## Which seat the rider has: an animal, or 16 and 17 for the chariots.
@@ -62,7 +62,7 @@ func _ready() -> void:
 	_build()
 	_build_gate()
 	_build_ring()
-	seat = PierSeat.add(self, "Ride the Grand Carousel", "", Vector3(1.2, 1.1, 0.4), Vector3(0, 0.6, -4.5), _mounts[2], Vector3.ZERO, 180)
+	seat = PierSeat.add(self, "Ride the Grand Carousel", "", Vector3(1.2, 1.1, 0.4), Vector3(0, 0.6, -4.5), _mounts[0], Vector3.ZERO, 180)
 	seat.began.connect(_boarded)
 	seat.finished.connect(_got_off)
 	seat.pressed.connect(_pressed)
@@ -488,6 +488,6 @@ func _behind_back() -> void:
 	for up: float in [-0.5, 0.0, 0.6]:
 		if pier.is_watched(place + Vector3.UP * up):
 			return
-	var crank := THROW * cos(angle * 4.0 + 4 * 2.4 + PI)
+	var crank := THROW * cos(angle * 4.0 + int(ANIMALS[GRAY][1]) * 2.4 + PI)
 	_gray_lift = ([-THROW, 0.0, THROW] as Array[float]).pick_random() - crank
 	_pose(0.0)

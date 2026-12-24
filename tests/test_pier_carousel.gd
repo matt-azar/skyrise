@@ -16,6 +16,7 @@ func test_a_ride_from_the_gate() -> void:
 	var ride := await _ride()
 	await stand(ride, Vector3(0, 0, -5.3))
 	await use(ride.seat, "the gate")
+	equal(ride.seat_name(), "Duchess", "nearest animal")
 	check(ride.seat.in_use(), "nobody is on the carousel")
 	check(ride.can_reach_ring(), "the gate gives an outer animal")
 	var was := ride.chosen

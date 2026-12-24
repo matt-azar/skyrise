@@ -111,7 +111,7 @@ class Beast:
         rows = []
         for h in np.linspace(sleeve, top - 0.3, 34):
             rows.append([(math.cos(a) * r, h, math.sin(a) * r) for a in np.arange(9) / 9 * math.tau
-                         for r in [0.0205 + 0.0045 * math.cos(3 * (a - h * 17))]])
+                         for r in [0.0195 + 0.0065 * math.cos(3 * (a - h * 17))]])
         self.mesh.grid(rows, BRASS, GILT, ring=True, rub=0.7, flip=True)
         self.mesh.tube([(0, top - 0.31, 0), (0, top, 0)], 0.018, rgb("55504a"), GILT, 8)
         self.mesh.tube([(0, bottom, 0), (0, sleeve + 0.01, 0)], 0.022, BRASS, GILT, 9)

@@ -31,12 +31,13 @@ void fragment() {
 	color = mix(color, vec3(0.50, 0.44, 0.33), primer * paint);
 	color = mix(color, vec3(0.22, 0.07, 0.035), primer * metal); // Red clay under the gold
 	color = mix(color, vec3(0.16, 0.10, 0.06) * (0.7 + worn.b * 0.6), wood);
+	color *= 1.0 + 0.45 * metal * (1.0 - primer);
 	color *= 1.0 - 0.6 * worn.g * (paint + leather * 0.5);
 	color *= mix(1.0, 0.55, worn.b * worn.b * (1.0 - glass)); // Grime
 	color = mix(color, color * 1.5 + 0.02, leather * UV.y * smoothstep(0.55, 0.8, worn.r));
 	float open = UV.x;
 	ALBEDO = color * mix(0.42, 1.0, open);
-	METALLIC = metal * 0.72 * (1.0 - primer);
+	METALLIC = metal * 0.6 * (1.0 - primer);
 	ROUGHNESS = clamp(paint * (0.46 + 0.35 * worn.b + 0.3 * primer) + leather * (0.72 + 0.15 * worn.b) + metal * (0.36 + 0.4 * worn.b) + glass * 0.12, 0.08, 0.95);
 	SPECULAR = 0.45;
 	AO = mix(0.35, 1.0, open);
