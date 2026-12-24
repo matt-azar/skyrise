@@ -1,11 +1,12 @@
 class_name HauntedSleepWardrobe
 extends HauntedSleep
 ## Adelaide's wardrobe. Mourning clothes, and room for one. Hide in it with the
-## doors nearly shut, and somebody crosses the room outside.
+## doors nearly shut for a while, and somebody faint crosses the room outside.
 
 const LEAF := Vector3(0.68, 1.86, 0.03)
 const FRONT := 0.6
 const CRACK := 0.93 ## How wide the doors look from inside, so light comes between them.
+const CROSSES := 9.0 ## Seconds of hiding before somebody passes.
 const EYE := Vector3(0, 1.52, 0.27)
 
 var _doors: Array[Moving] = []
@@ -29,7 +30,7 @@ func _ready() -> void:
 		lathe([Vector2(0, 0), Vector2(0.018, 0), Vector2(0.007, 0.008), Vector2(0.007, 0.02), Vector2(0.018, 0.03), Vector2(0.014, 0.042), Vector2(0, 0.045)] as Array[Vector2], Vector3(-side * 0.63, 0.0, 0.015), "haunted_brass", leaf).rotation.x = PI / 2.0
 		_hinges.append(leaf)
 		_doors.append(moving[-1])
-	_hide = station("Hide in the wardrobe", "A and D lean     It is best to wait", Vector3(0.9, 1.5, 0.3), Vector3(0, 1.1, 0.3), EYE, EYE + Vector3(0, -0.03, 1))
+	_hide = station("Hide in the wardrobe", "A and D lean", Vector3(0.9, 1.5, 0.3), Vector3(0, 1.1, 0.3), EYE, EYE + Vector3(0, -0.03, 1))
 	_hide.field_of_view = 52.0
 	_hide.began.connect(_on_hidden)
 	_hide.finished.connect(_on_found)
@@ -72,8 +73,6 @@ func _on_found() -> void:
 		_hinges[i].scale.x = 1.0
 		_doors[i].handle.enabled = true
 		move(_doors[i], _was_open[i])
-	if _time > 13.0:
-		Captions.say(self, "The room is empty. The rug is dented, in a line, all the way across.")
 
 
 ## Only while the player hides.
@@ -83,25 +82,14 @@ func _process(delta: float) -> void:
 	_hide.view.position = EYE + Vector3(_slide, breath, 0) - _hide.position
 	var before := _time
 	_time += delta
-	if before < 3.0 and _time >= 3.0:
+	if before < CROSSES and _time >= CROSSES: # Once, from one side to the other.
 		_walker.position = Vector3(-2.7, 0, 1.75)
 		_walker.rotation.y = PI / 2.0
-		_walker.appear(1.5, 0.9)
-		_walker.glide(Vector3(0.05, 0, 1.75), 5.0)
-		if house() != null:
-			house().gutter(to_global(Vector3(0, 1, 2)), 5.0, 6.0)
-	elif is_restless() and before < 8.6 and _time >= 8.6: # It has thought of the wardrobe.
-		create_tween().tween_property(_walker, "rotation:y", PI, 1.6).set_trans(Tween.TRANS_SINE)
-	elif is_restless() and before < 10.4 and _time >= 10.4:
-		_walker.glide(Vector3(0.03, 0, 1.15), 2.2)
-	elif before < 13.4 and _time >= 13.4: # And of something else.
-		create_tween().tween_property(_walker, "rotation:y", PI / 2.0, 0.9)
-		_walker.glide(Vector3(1.75, 0, 1.75), 3.4)
-		_walker.fade(3.6)
-	var walks := (_time > 3.2 and _time < 7.8) or (_time > 13.6 and _time < 16.4)
+		_walker.appear(2.0, 0.4)
+		_walker.glide(Vector3(1.75, 0, 1.75), 8.0)
+	elif before < CROSSES + 6.0 and _time >= CROSSES + 6.0:
+		_walker.fade(2.0)
 	_step -= delta
-	if walks and _step <= 0.0:
-		_step = 0.78
-		sound(A + "step", _walker.position, -8.0, randf_range(0.93, 1.05))
-	if _time > 24.0: # And again, after a while.
-		_time = -8.0
+	if _time > CROSSES and _time < CROSSES + 8.0 and _step <= 0.0:
+		_step = 0.9
+		sound(A + "step", _walker.position, -18.0, randf_range(0.93, 1.05))

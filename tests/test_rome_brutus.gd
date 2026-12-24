@@ -197,8 +197,9 @@ func test_rome_brutus_house_puts_itself_right() -> void:
 	await reach(taper, Vector3(0.0, -0.78, 0.95), find(taper, "Put out"), "the taper")
 	check(not bool(taper.get("lit")), "it is still lit")
 	await look_away(taper)
-	await wait_until(func() -> bool: return bool(taper.get("lit")), 6.0, "the taper to be lit again")
-	equal(int(saved(taper).times), 1, "times lit again")
+	check(not bool(saved(taper).lit), "it should stay out")
+	await reach(taper, Vector3(0.0, -0.78, 0.95), find(taper, "Light"), "the taper again")
+	check(bool(taper.get("lit")), "it should be lit again")
 	var calendar := await enter("BrutusCalendar", 32)
 	await reach(calendar, Vector3(0, -1.55, 0.9), find(calendar, "Move the peg"), "the peg")
 	equal(int(calendar.get("day")), 15, "the day")
@@ -212,11 +213,8 @@ func test_rome_brutus_house_puts_itself_right() -> void:
 	await look_away(loom)
 	await wait_until(func() -> bool: return int(loom.get("added")) == 0, 8.0, "it to be unpicked")
 	var egg := await enter("BrutusEgg", 32)
-	await reach(egg, Vector3(2.15, 0, 7.2), find(egg, "Look at the egg"), "the egg")
-	await stand(egg, Vector3(-1.0, 0, 9.0))
-	game.player.yaw = PI
-	await wait_until(func() -> bool: return int(egg.get("at")) == 1, 8.0, "the egg to be elsewhere")
-	equal(int(saved(egg).at), 1, "the egg's place in a save")
+	await reach(egg, Vector3(0, 0, 1.1), find(egg, "Look at the egg"), "the egg")
+	check(Captions.showing(egg).contains("snake’s egg"), "said: " + Captions.showing(egg))
 
 
 func test_rome_brutus_mends_the_gutter() -> void:

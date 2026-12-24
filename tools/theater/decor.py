@@ -248,11 +248,11 @@ def papers(_folder):
     words(draw, "THE HALCYON", (256, 66), "deco", 46, red, 400)
     words(draw, "Rules for Ushers", (256, 114), "serif_bold", 28, INK, 400)
     draw.line([70, 138, 442, 138], fill=gold, width=2)
-    rules = ["Shoes shined. Gloves white. Flashlight low.", "Walk. An usher who runs starts a crowd.",
-             "Point with the whole hand.", "Learn the exits with your eyes shut.",
-             "Wake sleepers gently, by the sleeve.", "Never sit, even in an empty house.",
-             "Count the house at each reel. Write it down.", "Count it again when they have gone.",
-             "If the counts differ, tell Mr. Vane.", "Row F is not to be shown to latecomers."]
+    rules = ["Shine your shoes. Wear white gloves.", "Walk. Do not run in the aisles.",
+             "Point the flashlight at the floor.", "Know where the exits are.",
+             "Wake sleepers by the sleeve.", "Do not sit down during a show.",
+             "Count the house at each reel.", "Write the count on the card.",
+             "Bring lost coats to the coat check.", "Seat latecomers in rows J to L."]
     y = 172
     for i, rule in enumerate(rules):
         words(draw, str(i + 1), (62, y), "deco", 27, red)

@@ -72,9 +72,9 @@ func _toggle(_player: Player) -> void:
 	sound("click", Vector3(0, LOW + 0.2, 0.2), -6.0)
 	_show()
 	if is_hatched():
-		Captions.say(self, "It has opened its wings. It seems in no hurry.")
+		Captions.say(self, "The moth has opened its wings.")
 	elif lamp_on:
-		Captions.say(self, "The case begins to warm. The sixth one moves.")
+		Captions.say(self, "The case is warming up.")
 
 
 func _show() -> void:
@@ -103,7 +103,7 @@ func _hatch() -> void:
 	Facts.announce(&"device_used", "museum/moth_hatched")
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player != null and player.global_position.distance_to(global_position) < 5.0:
-		Captions.say(self, "Something is climbing out of the sixth cocoon.")
+		Captions.say(self, "A moth is climbing out of the sixth cocoon.")
 
 
 func _flutter() -> void:

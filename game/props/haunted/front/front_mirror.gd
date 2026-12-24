@@ -1,13 +1,12 @@
 class_name HauntedFrontMirror
 extends Prop
 ## A hall mirror hung with black crepe, as is proper after a death. Under the
-## cloth it shows the hall, and somebody in it who isn't there. Each time the
-## cloth is lifted they stand nearer. The origin is the middle of the glass.
+## cloth it shows the hall, and faintly somebody at the back of it. The origin
+## is the middle of the glass.
 
 @export var size := Vector2(0.56, 0.98)
 
 var covered := true
-var lifts := 0
 
 var _cloth: Node3D
 var _use: Interactable
@@ -34,7 +33,7 @@ func _ready() -> void:
 	_use.prompt = "Lift the cloth"
 	_ghost = HauntedGhost.add_to(self, "stranger", Vector3(0, -1.55, 5.0))
 	FloorManager.when_complete(_only_in_mirrors)
-	HauntedHouse.behind_back(self, 30.0, Vector3.ZERO, func() -> void:
+	HauntedHouse.behind_back(self, 300.0, Vector3.ZERO, func() -> void:
 		if not covered and HauntedHouse.of(self).distance(global_position) > 3.0:
 			cover(true, true))
 
@@ -54,18 +53,10 @@ func cover(now: bool, instant := false) -> void:
 	if now:
 		_ghost.fade(0.0)
 		return
-	lifts += 1
 	fact("haunted_front_mirror")
-	var house := HauntedHouse.of(self)
-	if house != null and house.is_at_peace():
-		_ghost.position = Vector3(0.5, -1.55, 5.4)
-		_ghost.appear(1.5, 0.55)
-		Captions.say(self, "Somebody at the back of the hall raises a glass to you.")
-		return
-	var steps := mini(lifts - 1, 3) if house != null and house.is_restless() else 0
-	_ghost.position = Vector3(0.75 - 0.12 * steps, -1.55, 5.2 - 1.15 * steps)
+	_ghost.position = Vector3(0.75, -1.55, 5.2)
 	_ghost.rotation.y = PI
-	_ghost.appear(2.4, 0.85)
+	_ghost.appear(4.0, 0.35)
 
 
 ## The player's own eyes never see the figure, however they turn.

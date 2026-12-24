@@ -238,9 +238,6 @@ func test_moby_cabin_small_things() -> void:
 		await stand(prop, Vector3(0, 0, each[2]))
 		await use(_handle(prop, each[1]), each[0])
 		await physics_frames(2)
-	var chair := await enter("CabinChair") as MobyCabinChair
-	chair.walk()
-	check(chair.walking, "the leg overhead")
 	for id: String in ["CabinStateDoor", "CabinStarbuckDoor", "CabinStubbDoor", "CabinPantryDoor"]:
 		var hung := await enter(id)
 		var door := hung.get_node("Door") as Door

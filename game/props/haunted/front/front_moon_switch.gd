@@ -26,8 +26,6 @@ func _throw() -> void:
 	moon.switch(not moon.lit)
 	sound("breaker", Vector3.ZERO, -8.0)
 	show_lit(moon.lit)
-	if not moon.lit:
-		Captions.say(self, "Upstairs, a window shuts.")
 	fact("haunted_front_moon")
 
 

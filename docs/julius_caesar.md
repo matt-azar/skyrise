@@ -7,8 +7,8 @@ Levels 31 to 34, floor id `julius_caesar`: the Rome of Shakespeare's play, built
 Rome in a stormy dusk. Weathered stone, basalt paving, plaster walls red below and lime or ochre above, terra-cotta, bronze, rough linen. Warm small flames against a cold blue-gray sky. **Crimson cloth is the accent**: Caesar's color, used sparingly, one or two pieces in a room.
 
 - **Every statue is veiled**, its face hidden under marble cloth, because Caesar died "in his mantle muffling up his face". Caesar's bust (`rome_caesar_bust`) is the only face on the floor. Never show another one: no portraits, no masks with features, no reflections of people.
-- **No people and no gore.** The murder is shown by what it left: a mantle with holes, daggers laid in a row, a stain that washes off. Quiet and uneasy, not horror.
-- Shakespeare's Rome, not the real one. The play has a striking clock, hats, chimneys, books with pages and a doublet, and so do we. They are half the fun.
+- **No people and no gore.** The murder is shown by what it left: a mantle with holes, daggers laid in a row, a stain that washes off. Keep it quiet. The play's own omens stay as the play has them, with no extra effects.
+- Shakespeare's Rome, not the real one. The play has a striking clock, hats, chimneys, books with pages and a doublet, and so do we. They are noted in the tiring house’s inventory of errors.
 - Materials, colors and stonework come from `tools/floors/rome_kit.py`. Add wear by hand: a chipped corner, a crooked shutter, ivy.
 - Textures ending the name of a material with nothing are fixed to the world, so moving parts use `rome_marble_carved`, `rome_timber_moving`, `rome_canvas`, `rome_crimson` or flat paint.
 - Fonts: `serif_bold` for carved letters (all capitals, V for U on public buildings), `serif` for books, `hand` for handwriting.
@@ -16,12 +16,12 @@ Rome in a stormy dusk. Weathered stone, basalt paving, plaster walls red below a
 
 ## The conceit (never explained)
 
-The top level is the Heavens: the loft over a playhouse stage, where the thunder is rolled, the lightning is lit and the stars are wound along by hand. The weather of the Rome below is made there. A prompt-book lies open, the company has gone, and the performance has not stopped. The cast list gives every player a name but one: the Crowd, all of it, was played by **Ivy**. Other floors of the building know an Ivy too. Each area may hint once, lightly: a name penciled in a margin, a tally of citizens that comes to one.
+The top level is the Heavens: the loft over a playhouse stage, where the thunder is rolled, the lightning is lit and the stars are wound along by hand. The weather of the Rome below is made there. A prompt-book lies open and the company is away. Other floors of the building know an **Ivy**. Here there is one trace of her: she is named for the wardrobe in the cast list, among the others. Add no more.
 
 ## Words
 
 - The play is in `data/julius_caesar/play.json`, from Project Gutenberg's text, public domain. `Rome.speeches("3.2")` gives a scene. **Quote exactly**, from that file. Never quote from memory, and never use a modern edition's notes, a translation or a film.
-- Our own words (labels, notes, prompts) are short, dry American English. Quotations keep their own spelling. The text spells her Calphurnia. Our own labels say Calpurnia.
+- Our own words (labels, notes, prompts) are short, plain American English, in whole sentences, as `docs/writing.md` says: no jokes, no closing lines, and nobody remarks on anything strange. Quotations keep their own spelling. The text spells her Calphurnia. Our own labels say Calpurnia.
 - Voices, for `data/voices/rome_<area>.json`. `tools/audio/voices.py rome_<area>` records them, and the model is already in `~/.cache/skyrise-tools`. Lines can be shortened to one or two verses but not reworded. Keep a file under 25 lines.
 
 | Who | Voice | Who | Voice |

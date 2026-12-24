@@ -30,7 +30,7 @@ func _on_used(_player: Player) -> void:
 	var any := get_tree().get_nodes_in_group(&"gym_pool_pumps").any(func(pump: Node) -> bool: return pump.get(&"on"))
 	GymPool.of(self).put(&"pump", any)
 	if not any:
-		Captions.say(self, "Quiet. Upstairs, the water starts to cloud.")
+		Captions.say(self, "Both pumps are off. The pool will turn cloudy.")
 
 
 func _show() -> void:

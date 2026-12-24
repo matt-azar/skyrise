@@ -13,7 +13,6 @@ var _lit: MeshInstance3D
 var _dark: MeshInstance3D
 var _switch: Interactable
 var _lamp: OmniLight3D
-var _curtain: Array[Node3D] = []
 
 
 func _ready() -> void:
@@ -26,7 +25,7 @@ func _ready() -> void:
 	_build_attic()
 	var peek := station("Look into the tiny attic", "[Esc]  Step back", Vector3(0.6, 0.34, 0.2), Vector3(0, 2.1, 0.22), Vector3(0.0, 2.115, 0.52), Vector3(0, 2.05, 0))
 	peek.field_of_view = 45.0
-	peek.began.connect(_peek)
+	peek.began.connect(func() -> void: fact("tv_dollhouse"))
 	_show()
 
 
@@ -41,7 +40,7 @@ func restore(state: Variant) -> void:
 
 ## The levels with a light in the window.
 static func visited() -> Array[int]:
-	var found: Array[int] = [45] # This one was lit before the player came.
+	var found: Array[int] = [45] # The one it stands on.
 	for level: int in range(1, ROWS + 1):
 		if level != 45 and Facts.has("floor_entered:%d" % level):
 			found.append(level)
@@ -93,7 +92,6 @@ func _build_attic() -> void:
 		var half := pivot(Vector3(-0.04 + side * 0.054, 0.085, -0.004), room)
 		AtticKit.box(half, Vector3(0.054, 0.054, 0.004), Vector3(-side * 0.027, 0, 0), "#8c3a1c r0.95")
 		half.scale.x = 0.2
-		_curtain.append(half)
 	for row: int in 2:
 		for i: int in 4:
 			AtticKit.rounded(room, Vector3(0.02, 0.006, 0.02), 0.002, Vector3(-0.085 + i * 0.03, 0.004, 0.05 + row * 0.03), [AtticKit.ORANGE, AtticKit.TEAL, AtticKit.MUSTARD][(i + row) % 3])
@@ -105,15 +103,6 @@ func _build_attic() -> void:
 	AtticKit.cut(room, AtticKit.disc(0.03), 0.002, Vector3(0.05, 0.13, -0.097), "#1c2a52 r0.6")
 	AtticKit.cut(room, AtticKit.disc(0.012), 0.002, Vector3(0.055, 0.135, -0.095), "#f4dca0 g0.8")
 	AtticKit.fuse(room)
-
-
-## The tiny curtain closes a moment after somebody looks.
-func _peek() -> void:
-	fact("tv_dollhouse")
-	await get_tree().create_timer(3.5, false).timeout
-	if is_inside_tree():
-		for half: Node3D in _curtain:
-			create_tween().tween_property(half, "scale:x", 1.0 if half.scale.x < 0.5 else 0.2, 1.4)
 
 
 func _show() -> void:

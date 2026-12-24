@@ -8,16 +8,16 @@ const HINT := "[Mouse]  Look around     [Space]  Close your eyes     [Esc]  Get 
 const MOTOR_HINT := "[W] [S]  Head     [A] [D]  Feet     [1]-[4]  Memory     [5]  Massage     [Space]  Close your eyes     [Esc]  Get up"
 
 enum { CLOUD, PLANK, TIDE, COMMODORE, LOOKOUT, WARM }
-enum { MADE, THROWN, LUMP }
+enum { MADE, THROWN }
 
 ## Name, top of the mattress, width, pattern, ground, ink, second color, verdict.
 const KINDS: Array[Array] = [
-	["the Cloud", 0.68, 1.6, "plain", "#f4e6ee", "#d8a8c0", "#d86c9c", "You are still going down. It may not have a bottom."],
-	["the Plank", 0.5, 1.6, "stripes", "#e8dcc0", "#8a5a3a", "#1f8a86", "Your spine reports for duty."],
-	["the Tide", 0.56, 1.6, "waves", "#2a6a9a", "#8fd0e0", "#e2bda4", "High water at a quarter past."],
-	["the Commodore", 0.6, 1.5, "checks", "#6a3a62", "#8a5a86", "#f0b040", "It is waiting for orders."],
-	["the Lookout", 0.5, 1.0, "stars", "#24306e", "#f0d060", "#d86c9c", "Somebody has written on the slats."],
-	["the Regular", 0.6, 1.6, "dots", "#e8b090", "#c05a4a", "#4a2246", "It is exactly right. It is already the shape of you."],
+	["the Cloud", 0.68, 1.6, "plain", "#f4e6ee", "#d8a8c0", "#d86c9c", "It is very soft."],
+	["the Plank", 0.5, 1.6, "stripes", "#e8dcc0", "#8a5a3a", "#1f8a86", "It is very firm."],
+	["the Tide", 0.56, 1.6, "waves", "#2a6a9a", "#8fd0e0", "#e2bda4", "It is a water bed."],
+	["the Commodore", 0.6, 1.5, "checks", "#6a3a62", "#8a5a86", "#f0b040", "It can be raised at the head and the foot."],
+	["the Lookout", 0.5, 1.0, "stars", "#24306e", "#f0d060", "#d86c9c", "There is writing on the slats above."],
+	["the Regular", 0.6, 1.6, "dots", "#e8b090", "#c05a4a", "#4a2246", "It is medium firm."],
 ]
 
 @export var kind := 0
@@ -49,7 +49,7 @@ var _motor: AudioStreamPlayer3D
 var _massage: AudioStreamPlayer3D
 var _shaking := false
 var _clock := 0.0
-var _blankets: Array[Mesh] = [null, null, null]
+var _blankets: Array[Mesh] = [null, null]
 var _heads: Array[Mesh] = [null, null, null]
 
 
@@ -86,7 +86,7 @@ func capture() -> Variant:
 
 
 func restore(state: Variant) -> void:
-	dress(int(state.dressed), false)
+	dress(mini(int(state.dressed), THROWN), false)
 	switch_lamp(bool(state.lamp), false)
 	tag = bool(state.tag)
 	_tag.visible = tag
@@ -98,7 +98,7 @@ func restore(state: Variant) -> void:
 	_bend()
 
 
-## Makes the bed, throws the covers back, or leaves a shape under them.
+## Makes the bed or throws the covers back.
 func dress(how: int, heard := false) -> void:
 	dressed = how
 	var spec: Array = KINDS[kind]
@@ -106,10 +106,10 @@ func dress(how: int, heard := false) -> void:
 		var paint := Linen.cloth(spec[3], spec[4], spec[5])
 		var head := -0.42 if _feet == null else 0.0
 		var top: float = spec[1] - (0.0 if _feet == null else spec[1])
-		_blankets[how] = Linen.blanket(spec[2], head, 1.0, top, 0.26 if kind != LOOKOUT else 0.12, paint, how != THROWN, 3 + kind, 0.27 if how == LUMP else 0.0)
+		_blankets[how] = Linen.blanket(spec[2], head, 1.0, top, 0.26 if kind != LOOKOUT else 0.12, paint, how != THROWN, 3 + kind)
 	_covers.mesh = _blankets[how]
-	_set_pillows(THROWN if how == THROWN else MADE)
-	_cover_handle.prompt = {MADE: "Turn down the covers", THROWN: "Feel the sheets" if kind == WARM else "Make the bed", LUMP: "Lift the blanket"}[how]
+	_set_pillows(how)
+	_cover_handle.prompt = {MADE: "Turn down the covers", THROWN: "Feel the sheets" if kind == WARM else "Make the bed"}[how]
 	if heard:
 		sound("mall_beds_cloth", Vector3(0, 0.7, 0.4), -4.0, randf_range(0.9, 1.1))
 
@@ -134,12 +134,9 @@ func _use_covers(_player: Player) -> void:
 	match dressed:
 		MADE:
 			dress(THROWN, true)
-		LUMP:
-			dress(THROWN, true)
-			Captions.say(self, "Two pillows, end to end. Somebody has done this before.")
 		THROWN when kind == WARM:
 			sound("mall_beds_cloth", Vector3(0, 0.7, 0.4), -14.0, 0.8)
-			Captions.say(self, ["Still warm.", "Warmer than a minute ago.", "Still warm. The dent in the pillow is filling in, slowly."].pick_random())
+			Captions.say(self, "The sheets are warm.")
 		_:
 			dress(MADE, true)
 
@@ -259,13 +256,13 @@ func _remote(which: int) -> void:
 		_shaking = not _shaking
 		if _shaking:
 			_massage.play()
-			Captions.say(self, "Magic Hands. Like being delivered.")
+			Captions.say(self, "The massage is on.")
 		else:
 			_massage_off()
 		return
 	_memory = which
 	_want = [Vector2(0, 0), Vector2(52, 14), Vector2(26, 30), Vector2(66, 62)][which]
-	Captions.say(self, ["Flat.", "Television. There is no television.", "Weightless, says the leaflet.", "Memory four belongs to somebody shorter."][which])
+	Captions.say(self, ["Flat.", "Watching television.", "Zero gravity.", "Sitting up."][which])
 
 
 func _massage_off() -> void:
@@ -352,7 +349,7 @@ func _make_tag(wide: float, top: float) -> void:
 
 ## What there is to read from the lower bunk.
 func _write_on_slats() -> void:
-	for line: Array in [["if you can read this\nyou are still awake", 0.05, Vector3(0.02, 1.415, -0.1)], ["so was I", 0.04, Vector3(-0.2, 1.415, 0.24)], ["night 4,812", 0.035, Vector3(0.22, 1.415, -0.48)]]:
+	for line: Array in [["DANNY AND PETE", 0.05, Vector3(0.02, 1.415, -0.1)], ["top bunk is mine", 0.04, Vector3(-0.2, 1.415, 0.24)], ["July 1989", 0.035, Vector3(0.22, 1.415, -0.48)]]:
 		var label := words(line[0], line[1], line[2], Color("30405a"), "hand")
 		label.rotation = Vector3(PI / 2.0, PI, 0)
 		label.visibility_range_end = 5.0
@@ -384,4 +381,4 @@ func _tear(_player: Player) -> void:
 	var count := 0
 	for i: int in 6:
 		count += (int(shop.torn) >> i) & 1
-	Captions.say(self, ["You feel nothing. Is that how it starts?", "That is two.", "Three. Nobody is stopping you.", "Four. There is no going back.", "Five. You are known to the authorities.", "All of them. Every one."][count - 1])
+	Captions.say(self, "Tags torn off: %d of 6." % count)

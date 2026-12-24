@@ -29,7 +29,7 @@
           "line": true
         },
         {
-          "small": "Found in his closet. Under his seal, which has been broken and pressed shut again with a thumb."
+          "small": "Found in his closet and sealed with his own seal."
         }
       ]
     ]
@@ -55,7 +55,7 @@
           "line": true
         },
         {
-          "hand": "Citizens, by the noise",
+          "hand": "Citizens, first speech",
           "color": "ecd9ac"
         },
         {
@@ -64,22 +64,22 @@
           "points": 64
         },
         {
-          "hand": "Citizens, by the count",
+          "hand": "Citizens, second speech",
           "color": "ecd9ac"
         },
         {
-          "hand": "I",
+          "hand": "MMMM",
           "color": "ecd9ac",
-          "points": 78
+          "points": 64
         },
         {
-          "hand": "Counted again",
+          "hand": "Benches",
           "color": "ecd9ac"
         },
         {
-          "hand": "I",
+          "hand": "CCXL",
           "color": "ecd9ac",
-          "points": 78
+          "points": 64
         }
       ]
     ]
@@ -131,14 +131,14 @@
           "line": true
         },
         {
-          "text": "Two speeches this afternoon, from the rostra. Hear both sides. The second is said to be longer.",
+          "text": "Two speeches this afternoon, from the rostra. Brutus speaks first and Antony second.",
           "center": true
         },
         {
           "gap": 8
         },
         {
-          "small": "Bring no benches. Benches are provided, and are counted.",
+          "small": "Benches are provided.",
           "center": true
         }
       ]
@@ -160,7 +160,7 @@
           "points": 84
         },
         {
-          "text": "In the press of people on the feast of Lupercal, near the third crown:",
+          "text": "In the press of people on the feast of Lupercal, near the rostra:",
           "center": true
         },
         {
@@ -172,7 +172,7 @@
           "line": true
         },
         {
-          "small": "The owner still has the right one, and will show it to anybody who asks. Apply to the cobbler. He mends bad soles.",
+          "small": "Please bring it to the cobbler’s shop, west of the Forum.",
           "center": true
         }
       ]
@@ -194,21 +194,21 @@
           "points": 80
         },
         {
-          "text": "A house with orchard, west of the square. Taper in the study. Quiet boy included.",
+          "text": "A house with an orchard, west of the square. Study, kitchen and four bedrooms.",
           "center": true
         },
         {
           "line": true
         },
         {
-          "text": "The present owner expects to travel.",
+          "text": "Free from the first of April.",
           "center": true
         },
         {
           "gap": 8
         },
         {
-          "small": "Not to be let to Antony.",
+          "small": "Ask at the bakery.",
           "center": true
         }
       ]
@@ -232,7 +232,7 @@
           "line": true
         },
         {
-          "text": "He has it already. This is only polite.",
+          "text": "The vote is on the first of April.",
           "center": true,
           "points": 40
         },
@@ -240,16 +240,8 @@
           "gap": 20
         },
         {
-          "text": "The fruit sellers are for him.\nThe ferrymen are for him.\nThe late sleepers are for him, but not before noon.",
+          "text": "The fruit sellers are for him.\nThe ferrymen are for him.\nThe bakers are for him.",
           "center": true
-        },
-        {
-          "gap": 12
-        },
-        {
-          "hand": "I was not asked",
-          "points": 54,
-          "color": "8a1f1c"
         }
       ]
     ]
@@ -272,7 +264,7 @@
           "line": true
         },
         {
-          "text": "to be offered, refused, or left lying about in this Forum.",
+          "text": "are to be offered in this Forum.",
           "center": true,
           "points": 42
         },
@@ -282,14 +274,6 @@
         {
           "text": "By order of the Tribunes.",
           "center": true
-        },
-        {
-          "gap": 14
-        },
-        {
-          "hand": "What tribunes?",
-          "points": 56,
-          "color": "25356b"
         }
       ]
     ]
@@ -313,7 +297,7 @@
           "line": true
         },
         {
-          "text": "Stand under the gallery. Do not ask it what it means. It will be explained afterward, by several people, differently.",
+          "text": "Stand under the gallery and keep clear of the awnings.",
           "center": true
         }
       ]

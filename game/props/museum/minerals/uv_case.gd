@@ -8,14 +8,14 @@ const STONES: Array[Array] = [
 	["Scheelite", "", "#9ad4ff", "", "Tungsten ore"],
 	["Hyalite opal", "#1c7a20", "#52ff48", "", "Traces of uranium"],
 	["Ruby in rock", "#ff1424", "#5c0810", "", "Traces of chromium"],
-	["Granite", "", "", "", "Does nothing"],
+	["Granite", "", "", "", "Does not glow"],
 	["Sodalite", "#ff7a14", "#5a2408", "", "Glows orange"],
 	["Autunite", "#c8ff2a", "#a8e020", "", "Uranium. Sealed"],
 	["Wernerite", "#ffd21e", "#7a5a10", "", "Quebec"],
 	["Aragonite", "#e8c8ff", "#c8ffd8", "", "Keeps glowing"],
 	["Hardystonite", "#3a1a7a", "#5a3cff", "#ff5a20", "Only from New Jersey"],
 	["Selenite", "#c8e4ff", "#90b4e0", "", "Shows an hourglass"],
-	["Basalt", "", "", "", "Does nothing either"],
+	["Basalt", "", "", "", "Does not glow"],
 ]
 const MODES: Array[String] = ["White light", "Longwave ultraviolet", "Shortwave ultraviolet"]
 

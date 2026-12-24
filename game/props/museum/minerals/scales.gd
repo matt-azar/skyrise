@@ -78,7 +78,7 @@ func choose(new_world: int, quiet := false) -> void:
 		create_tween().tween_property(_wheel, "rotation:z", _wheel.rotation.z - TAU / 8.0, 0.2)
 		if _on:
 			var pounds := WEIGHT * float(WORLDS[world][1])
-			Captions.say(self, "On %s you weigh %d pounds.%s" % [place, roundi(pounds), " The dial does not go that far." if pounds > FULL else ""])
+			Captions.say(self, "On %s you weigh %d pounds.%s" % [place, roundi(pounds), " That is past the end of the dial." if pounds > FULL else ""])
 	set_process(true)
 
 

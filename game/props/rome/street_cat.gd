@@ -46,7 +46,7 @@ func stroke() -> void:
 	_strokes += 1
 	if not _purr.playing:
 		_purr.play()
-	Captions.say(self, ["It purrs without waking up.", "One ear turns to see who it is, and turns back.", "It has decided you may stay."][(_strokes - 1) % 3])
+	Captions.say(self, ["It purrs in its sleep.", "It turns one ear toward you.", "It stretches and goes on sleeping."][(_strokes - 1) % 3])
 	if _strokes % 3 == 0:
 		_wander()
 

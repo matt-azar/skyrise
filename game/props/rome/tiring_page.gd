@@ -15,12 +15,10 @@ const RED := Color("8e2a22")
 const HAND := Color("27406e")
 const ACTS: Array[String] = ["I", "II", "III", "IV", "V"]
 
-static var _pages: Array = [] # Of {scene, lines}. A line is {y, kind, text, note, cut, say}.
+static var _pages: Array = [] # Of {scene, lines}. A line is {y, kind, text, note, cut}.
 static var _starts: Dictionary[String, int] = {}
 
 var number := 0
-## A verse the prompter has just whispered: its line gets a pointing mark.
-var marked := -1
 
 
 static func layout() -> Array:
@@ -47,7 +45,7 @@ static func layout() -> Array:
 			for verse: String in String(speech[1]).split("\n"):
 				var first := true
 				for piece: String in _wrapped(verse, serif, 20 if who.is_empty() else POINTS):
-					var row := {"kind": "stage" if who.is_empty() else "verse", "text": piece, "say": verse if first else "", "more": not first}
+					var row := {"kind": "stage" if who.is_empty() else "verse", "text": piece, "more": not first}
 					if first:
 						for i: int in notes.size():
 							if not used.has(i) and notes[i].scene == id and verse.containsn(String(notes[i].at)):
@@ -109,9 +107,8 @@ func _init(page := 0) -> void:
 	size = SIZE
 
 
-func show_page(page: int, mark := -1) -> void:
+func show_page(page: int) -> void:
 	number = page
-	marked = mark
 	queue_redraw()
 
 
@@ -157,9 +154,6 @@ func _draw() -> void:
 				draw_string(serif, Vector2(x + 40, y), row.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("5a4636"))
 			"verse":
 				draw_string(serif, Vector2(x + (26.0 if row.more else 0.0), y), row.text, HORIZONTAL_ALIGNMENT_LEFT, -1, POINTS, INK)
-		if i == marked: # A little hand would be too much. A tick, freshly made.
-			var at := Vector2(x - 17, y - 8) if left else Vector2(x + BODY + 6, y - 8)
-			draw_polyline(PackedVector2Array([at + Vector2(-5, 0), at, at + Vector2(9, -14)]), RED, 3.0, true)
 		if row.has("note"):
 			var words := String(row.note)
 			var tall := hand.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, 166, 27).y
@@ -183,8 +177,8 @@ func _front(title: bool) -> void:
 	var serif := Lettering.font("serif")
 	var bold := Lettering.font("serif_bold")
 	if not title:
-		draw_string(Lettering.font("hand"), Vector2(160, 420), "Leave it as you found it,", HORIZONTAL_ALIGNMENT_LEFT, -1, 44, HAND)
-		draw_string(Lettering.font("hand"), Vector2(160, 480), "which was open.", HORIZONTAL_ALIGNMENT_LEFT, -1, 44, HAND)
+		draw_string(Lettering.font("hand"), Vector2(160, 420), "Please leave it open", HORIZONTAL_ALIGNMENT_LEFT, -1, 44, HAND)
+		draw_string(Lettering.font("hand"), Vector2(160, 480), "at the ribbon.", HORIZONTAL_ALIGNMENT_LEFT, -1, 44, HAND)
 		return
 	var x := 127.0
 	_centered(serif, "THE TRAGEDY OF", x, 250, 34, INK)
@@ -194,5 +188,5 @@ func _front(title: bool) -> void:
 	_centered(serif, "by William Shakespeare", x, 530, 30, INK)
 	_centered(serif, "THE BOOK", x, 640, 26, INK)
 	_centered(serif, "Not to be taken from the desk.", x, 680, 24, INK)
-	draw_string(Lettering.font("hand"), Vector2(170, 860), "Nor written in.", HORIZONTAL_ALIGNMENT_LEFT, -1, 40, HAND)
-	draw_string(Lettering.font("hand"), Vector2(230, 910), "Too late.", HORIZONTAL_ALIGNMENT_LEFT, -1, 40, HAND)
+	draw_string(Lettering.font("hand"), Vector2(170, 860), "Pencil only.", HORIZONTAL_ALIGNMENT_LEFT, -1, 40, HAND)
+	draw_string(Lettering.font("hand"), Vector2(230, 910), "B.T.", HORIZONTAL_ALIGNMENT_LEFT, -1, 40, HAND)

@@ -68,8 +68,8 @@ func _burn() -> void:
 	_flare = maxf(_flare, 0.4)
 	sound("rome_caesar_hiss", Vector3(0, 1.2, 0), -14.0, 1.3)
 	set_process(true)
-	Captions.say(self, "The smoke goes straight up. The gods are home." if RomeCaesarHouse.has_heart(self) else "The smoke goes up, thinks, and turns toward the Capitol.", 4.0)
-	RomeCaesarHouse.omen(self, "smoke", "The smoke went straight up." if RomeCaesarHouse.has_heart(self) else "The smoke went to the Capitol.")
+	Captions.say(self, "The smoke goes straight up." if RomeCaesarHouse.has_heart(self) else "The smoke goes up and then drifts toward the Capitol.", 4.0)
+	RomeCaesarHouse.omen(self, "smoke", "The smoke went straight up." if RomeCaesarHouse.has_heart(self) else "The smoke drifted west.")
 
 
 func _process(delta: float) -> void:

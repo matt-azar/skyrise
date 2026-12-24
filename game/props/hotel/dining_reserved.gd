@@ -1,7 +1,7 @@
 class_name HotelReservedTable
 extends Prop
-## Table four. When the player sits down, dinner comes, one course at a time,
-## and only while they look somewhere else. Something eats at the other place.
+## Table four, laid for two. When the player sits down, dinner comes, one course
+## at a time, and only while they look somewhere else.
 
 const COURSES: PackedStringArray = ["soup", "main", "dessert"]
 const TITLES: PackedStringArray = ["Clear soup", "Roast beef", "Lemon custard"]
@@ -71,10 +71,6 @@ func look_in(seconds: float) -> void:
 		var piano := Piano.near(self)
 		if piano != null and piano.global_position.distance_to(global_position) < 14.0 and not piano.playing:
 			piano.play_roll("prelude_in_c")
-	if plates[1] != null and plates[1].has_food() and not _is_watched(1):
-		if not plates[1].is_open:
-			plates[1].set_open(true)
-		plates[1].clear()
 	if _waited >= SETTLE and not _is_watched(0) and not _is_watched(1):
 		_serve()
 

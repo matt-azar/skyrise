@@ -45,7 +45,7 @@ func _ring(_player: Player) -> void:
 	else:
 		var price := 0.57 + String(held.title).length() % 9 + (String(held.id).length() % 4) * 0.25
 		_price.text = "%.2f" % price
-		Captions.say(self, "%s, $%.2f. The drawer opens. It seems to trust you." % [held.title, price])
+		Captions.say(self, "%s, $%.2f." % [held.title, price])
 	var tween := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(_drawer, "position:z", 0.22, 0.25)
 	tween.tween_interval(2.0)

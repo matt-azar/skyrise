@@ -22,17 +22,17 @@ func _ready() -> void:
 
 func _bill(item: Held) -> String:
 	if item == null:
-		return "No sale. It seems disappointed."
+		return "No sale."
 	var id := String(item.id)
 	if shop == "candy":
 		if id == "candy_bag":
 			var ounces := float(item.data.get("ounces", 0.0))
-			return "%.1f ounces: $%.2f. Leave it on your conscience." % [ounces, ounces * 0.35] if ounces > 0.0 else "One paper bag: free. They get you on the refill."
-		return "It rings up as 'Misc. Sweet', $0.10. It hasn't changed since 1961."
+			return "%.1f ounces: $%.2f." % [ounces, ounces * 0.35] if ounces > 0.0 else "One paper bag: free."
+		return "Miscellaneous candy: $0.10."
 	if id.begins_with("toy_box:"):
-		return "%s: $%d.99. Batteries: $400." % [item.title, 5 + item.title.length()]
+		return "%s: $%d.99. Batteries: $4.00." % [item.title, 5 + item.title.length()]
 	if id.begins_with("plush:"):
-		return "%s: priceless, says the register. Then: $9.99." % item.title
+		return "%s: $9.99." % item.title
 	if id == "answer_ball":
-		return "The register says yes. The ball says no."
-	return "%s: not one of ours. The register lets it go." % item.title
+		return "Answer ball: $6.99."
+	return "%s: not sold here." % item.title

@@ -138,8 +138,6 @@ func drive(now: bool) -> void:
 	var house := HauntedHouse.of(self)
 	if house != null:
 		house.tell(&"hearse", {"driving": now})
-		if now:
-			house.gutter(to_global(Vector3(0, 1.5, 1.5)), 7.0, 2.0)
 	if now:
 		sound("haunted_trade_bells", Vector3(0, 1.4, 2.6), -12.0)
 		Captions.say(self, "Walk on.", 1.6)

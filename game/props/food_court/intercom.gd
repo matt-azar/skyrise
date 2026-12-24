@@ -6,7 +6,7 @@ const SAYINGS: Array[String] = ["cleanup", "lost_child", "closing", "special"]
 var _station: PropStation
 var _voices: Array[Voice] = []
 var _lamp: MeshInstance3D
-var _said := 0
+var _said := 0 # The speakers take turns.
 var _busy := false
 
 
@@ -33,7 +33,7 @@ func _ready() -> void:
 
 func _offer() -> void:
 	_station.say_hint("[Esc]  Let go of the button")
-	Captions.offer(self, ["Cleanup by the soda machine.", "We have found a child.", "We are closing.", "Today's special."])
+	Captions.offer(self, ["Cleanup by the soda machine.", "A lost child is waiting.", "We are closing.", "Today's special."])
 
 
 func _say(id: String) -> void:
@@ -47,6 +47,3 @@ func _say(id: String) -> void:
 	await _voices[_said % 2].said
 	_lamp.mesh = Shapes.sphere(Vector3.ONE * 0.016, Blocks.material("#401010 r0.3"))
 	_busy = false
-	if _said == 3:
-		await get_tree().create_timer(9.0, false).timeout
-		_voices[0].speak("food_court/answer")

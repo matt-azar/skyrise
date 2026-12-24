@@ -1,12 +1,11 @@
 {
   "lines": {
-    "keep_up": { "voice": "am_michael", "effect": "speaker", "text": "Would the party on hole four please keep up. There is nobody ahead of you, and there is nobody behind you." },
-    "lost_ball": { "voice": "am_michael", "effect": "speaker", "text": "Attention, golfers. If you have lost a ball on nine, it is not lost. We can see it from here." },
-    "countdown": { "voice": "am_michael", "effect": "speaker", "text": "Five. Four. Three. Two. Two. Two." },
-    "closing": { "voice": "am_michael", "effect": "speaker", "text": "Crater Nine closes at moonrise. Please return your putters, and as many balls as you can." },
-    "behind_you": { "voice": "am_michael", "effect": "speaker", "text": "Nice putt." },
-    "tags": { "voice": "bf_emma", "effect": "phone", "text": "Good evening. This is about the tags. We are not angry. All six, though. We will be sending someone." },
-    "hold": { "voice": "af_nicole", "effect": "phone", "text": "Thank you for calling Perchance. All of our associates are lying down. Your call will be answered in the morning." },
-    "hold_two": { "voice": "af_nicole", "effect": "phone", "text": "You are now third in line. The two people ahead of you are asleep." }
+    "keep_up": { "voice": "am_michael", "effect": "speaker", "text": "Would the party on hole four please keep up. Other players are waiting." },
+    "lost_ball": { "voice": "am_michael", "effect": "speaker", "text": "Attention, golfers. Balls are not returned from hole nine. The counter will give you another one." },
+    "countdown": { "voice": "am_michael", "effect": "speaker", "text": "Five. Four. Three. Two. One. Good luck on hole eight." },
+    "closing": { "voice": "am_michael", "effect": "speaker", "text": "Crater Nine closes in fifteen minutes. Please return your putters and balls to the counter." },
+    "behind_you": { "voice": "am_michael", "effect": "speaker", "text": "Please stay off the rockets and the bridge." },
+    "hold": { "voice": "af_nicole", "effect": "phone", "text": "Thank you for calling Perchance. All of our associates are helping other customers. Please hold, or call back in the morning." },
+    "hold_two": { "voice": "af_nicole", "effect": "phone", "text": "You are now second in line. An associate will be with you shortly." }
   }
 }

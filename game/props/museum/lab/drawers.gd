@@ -20,7 +20,7 @@ func _ready() -> void:
 			box(Vector3(0.012, 0.08, 0.55), Vector3(x, -0.02, 0), "museum_walnut", tray)
 		tube([Vector3(-0.05, -0.012, 0.305), Vector3(-0.04, -0.02, 0.325), Vector3(0.04, -0.02, 0.325), Vector3(0.05, -0.012, 0.305)], 0.005, "museum_brass", tray)
 		box(Vector3(0.14, 0.035, 0.002), Vector3(0, 0.035, 0.302), "#efe8d6 r0.8", tray)
-		words(["Shark teeth", "Ammonites", "Chips and crumbs", "Not ours"][i], 0.018, Vector3(0, 0.035, 0.304), Color("2a2622"), "typed", tray)
+		words(["Shark teeth", "Ammonites", "Chips and crumbs", "Lost property"][i], 0.018, Vector3(0, 0.035, 0.304), Color("2a2622"), "typed", tray)
 		_fill(i, tray)
 		_trays.append(tray)
 		_handles.append(handle("Open drawer", Vector3(0.92, 0.15, 0.06), Vector3(0, 0, 0.3), func(_player: Player) -> void: _slide(i, not open[i]), tray))
@@ -45,7 +45,7 @@ func _slide(index: int, now: bool, instant := false) -> void:
 	sound("museum_lab_drawer", _trays[index].position, -12.0, randf_range(0.95, 1.05))
 	create_tween().tween_property(_trays[index], "position:z", to, 0.5).set_trans(Tween.TRANS_SINE)
 	if now and index == 3:
-		Captions.say(self, "One left glove, a door key and a slice of toast, all tagged and dated.")
+		Captions.say(self, "A glove, a door key and a pipe, each with a tag.")
 
 
 func _fill(index: int, tray: Node3D) -> void:

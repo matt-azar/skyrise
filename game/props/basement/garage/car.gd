@@ -33,10 +33,8 @@ const HOOK := "key:"
 @export var tuned := 0
 ## What the glove box holds, as something to read about.
 @export var glove := ""
-## Somebody was just here.
+## The hood is warm to the touch.
 @export var warm := false
-## Its radio comes on when the power goes out.
-@export var restless := false
 @export var only_on_camera := false
 ## Hangs from something, so no shade and no doors.
 @export var lifted := false
@@ -117,12 +115,9 @@ func _ready() -> void:
 	if not lifted:
 		_build_cabin()
 	remember()
-	if restless:
-		Basement.of(self).power_changed.connect(_on_power_changed)
 	if warm:
 		handle("Touch the hood", Vector3(1.3, 0.3, 0.7), Vector3(0, spec.hood - 0.02, spec.engine), func(_player: Player) -> void:
-			Captions.say(self, "Warm. The dust around it is an inch deep."))
-		loop("loop_garage_tick", Vector3(0, 0.7, spec.engine), 4.0, 9.0).play()
+			Captions.say(self, "The hood is warm."))
 	set_process(false)
 	set_physics_process(false)
 
@@ -363,7 +358,7 @@ func _get_in(player: Player, seat: int) -> void:
 	if occupied():
 		return
 	if held_up:
-		Captions.say(self, "It's up in the air.")
+		Captions.say(self, "It is up on the hoist.")
 		return
 	sound("garage_door", Vector3(0, 0.8, 0), -4.0)
 	if seat == 0 and drives and _has_key():
@@ -465,7 +460,7 @@ func toggle_lights(_player: Player = null) -> void:
 	sound("garage_click", _at(spec.light), -10.0)
 	if battery == "dead":
 		if not lights_on:
-			Captions.say(self, "Nothing. The battery is flat.")
+			Captions.say(self, "The battery is flat.")
 		return
 	lights_on = not lights_on
 	_show_lamps()
@@ -474,7 +469,7 @@ func toggle_lights(_player: Player = null) -> void:
 func _with_battery(action: Callable) -> void:
 	sound("garage_click", _at(spec.radio), -12.0, 1.2)
 	if battery == "dead":
-		Captions.say(self, "Nothing. The battery is flat.")
+		Captions.say(self, "The battery is flat.")
 	else:
 		action.call()
 
@@ -493,12 +488,12 @@ func radio_player() -> GarageRadio:
 func _open_glove(player: Player) -> void:
 	sound("garage_glove", _at(spec.glove), -4.0)
 	if key == "visor" and not key_in and not Hands.has(self, HOOK + bay):
-		Captions.say(self, "A key, wrapped in a gas receipt. It fits this one.")
+		Captions.say(self, "The key to this car, wrapped in a gas receipt.")
 		key_in = true
 		_label_ignition()
 		player.hint_changed.emit("Get out and in again on the driver's side to drive")
 		return
-	Captions.say(self, glove if not glove.is_empty() else "Napkins, and a map of a different city.")
+	Captions.say(self, glove if not glove.is_empty() else "Napkins and a road map.")
 
 
 func _turn_key(player: Player) -> void:
@@ -522,23 +517,10 @@ func _turn_key(player: Player) -> void:
 			driver.use(player)
 	elif battery == "dead":
 		sound("garage_click", _at(spec.key), -6.0, 0.7)
-		Captions.say(self, "Click.")
+		Captions.say(self, "The battery is flat.")
 	else:
 		sound("garage_crank_weak", Vector3(0, 0.6, spec.engine), 0.0, 1.0 if battery == "good" else 0.8)
-		Captions.say(self, "It turns over, and thinks better of it.")
-
-
-func _on_power_changed(on: bool) -> void:
-	if on:
-		if _radio != null:
-			_radio.switch(false)
-		return
-	await get_tree().create_timer(4.0).timeout
-	if is_inside_tree() and not Basement.of(self).power():
-		var radio := radio_player()
-		radio.station = tuned
-		radio.switch(true)
-		_show_lamps()
+		Captions.say(self, "The engine turns over but does not start.")
 
 
 func _show_lamps() -> void:
@@ -801,7 +783,7 @@ func _show_ticket() -> void:
 	_ticket.rotation = Vector3(-1.05, 0.0, 0.1)
 	box(Vector3(0.11, 0.19, 0.002), Vector3.ZERO, "#e9e0b4 r0.9", _ticket)
 	words("PARKED IN\nFRONT OF\nTHE DOOR", 0.014, Vector3(0, 0.03, 0.002), Color("a03028"), "sign", _ticket)
-	words("put it back.  Ivy", 0.014, Vector3(0, -0.055, 0.002), Color("25356b"), "hand", _ticket)
+	words("use a marked bay.  Sal", 0.014, Vector3(0, -0.055, 0.002), Color("25356b"), "hand", _ticket)
 
 
 # Memory ----------------------------------------------------------------------------------------

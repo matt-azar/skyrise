@@ -78,8 +78,8 @@ func _show() -> void:
 func _count_up() -> void:
 	var count := PierStoryCardSheet.ridden(self).size()
 	var left := Pier.CARD.size() - count
-	Captions.say(self, "Every box punched. The window wants to see it." if left == 0 and not is_paid else "Every box punched, and paid." if left == 0
-			else "Not one ride yet. Ten to go." if count == 0 else "%d ridden, %d to go." % [count, left])
+	Captions.say(self, "Every box is punched. Show the card at the window." if left == 0 and not is_paid else "Every box is punched, and the prize is paid." if left == 0
+			else "No rides yet. Ten to go." if count == 0 else "%d ridden, %d to go." % [count, left])
 
 
 func _take_card(player: Player) -> void:
@@ -107,6 +107,6 @@ func _at_window(player: Player) -> void:
 	sound("pier_bell", HATCH, -8.0)
 	_show()
 	Pier.pay(self, "rider_card", REWARD)
-	Captions.say(self, "%d tickets come under the glass, and a snow globe with them." % REWARD, 5.0)
+	Captions.say(self, "You are given %d tickets and a snow globe." % REWARD, 5.0)
 	Hands.of(player).take(PierStoryGlobe.new())
 	fact("pier_card_full")

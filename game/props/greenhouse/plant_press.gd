@@ -11,12 +11,12 @@ const TILT := deg_to_rad(24)
 
 ## Pressed long ago, by several hands: kind, form and what is written below.
 const OLD: Array[Dictionary] = [
-	{"kind": "maidenhair", "form": "frond", "name": "Maidenhair fern", "note": "From the crack in the front step.\nIt was there before the step."},
-	{"kind": "foxglove", "form": "spire", "name": "Foxglove", "note": "Mother's garden. She would not\nsay who planted it."},
-	{"kind": "poppy", "form": "cup", "name": "Field poppy", "note": "Picked on the way here.\nI still have not left."},
-	{"kind": "moonflower", "form": "trumpet", "name": "Moonflower", "note": "Opened at 9:40. Everyone came\nup to see. Nobody spoke."},
-	{"kind": "ivy", "form": "vine", "name": "Ivy", "note": "She let go of this one herself."},
-	{"kind": "none", "form": "empty", "name": "", "note": "This was here this morning.\nThe page was blank last night."},
+	{"kind": "maidenhair", "form": "frond", "name": "Maidenhair fern", "note": "From the crack in the front step.\nCut in 1911."},
+	{"kind": "foxglove", "form": "spire", "name": "Foxglove", "note": "From my mother's garden.\nPressed in July."},
+	{"kind": "poppy", "form": "cup", "name": "Field poppy", "note": "Picked by the road\non the way here."},
+	{"kind": "moonflower", "form": "trumpet", "name": "Moonflower", "note": "Opened at 9:40 and closed\nbefore midnight."},
+	{"kind": "ivy", "form": "vine", "name": "English ivy", "note": "Fell from the pot on 58."},
+	{"kind": "none", "form": "empty", "name": "", "note": "The specimen has come loose.\nPlease return it if found."},
 ]
 
 var pages: Array[Dictionary] = []
@@ -100,7 +100,7 @@ func _finish(flower: Held) -> void:
 	add_flower(flower)
 	flower.queue_free()
 	_busy = false
-	Captions.say(self, "Pressed. It is in the album now.")
+	Captions.say(self, "The flower is in the album.")
 
 
 ## Puts a flower on the next empty page.

@@ -1,14 +1,14 @@
 class_name HauntedFrontBook
 extends HauntedProp
-## The visitors' book. Guests can read sixty years of visits, sign, and ask for
-## a quiet night or a restless one, which the whole house goes by.
+## The visitors' book. Guests can read sixty years of visits, sign, and choose
+## whether the house is quiet, which the whole floor goes by.
 
 const PAGE := Vector2(0.24, 0.32)
 const PIXELS := Vector2i(840, 1120)
 const TILT := deg_to_rad(24)
 const LONGEST := 22
-const RESTLESS := "A restless one, please."
-const QUIET := "A quiet one, please."
+const RESTLESS := "As usual"
+const QUIET := "Quiet"
 
 @export var top := 1.08
 
@@ -79,7 +79,7 @@ func sign_in(name_: String) -> void:
 	_draw()
 
 
-## 0 asks for a restless night, 1 for a quiet one.
+## 0 leaves the house as usual, 1 makes it quiet.
 func choose(which: int) -> void:
 	_asking = false
 	Captions.offer(self, [])
@@ -87,7 +87,7 @@ func choose(which: int) -> void:
 	var house := HauntedHouse.of(self)
 	if house != null:
 		house.tell(&"night", {"quiet": which == 1})
-	Captions.say(self, "The house settles. It will not startle you." if which == 1 else "Somewhere upstairs, a door opens to listen.")
+	Captions.say(self, "The house will be quiet." if which == 1 else "The house will be as usual.")
 	_draw()
 	_say_keys()
 
@@ -100,7 +100,7 @@ func _remember(what: String, value: Variant) -> void:
 
 func _ask() -> void:
 	_asking = true
-	Captions.say(self, "What sort of night would you like?", 60.0)
+	Captions.say(self, "How should the house be tonight?", 60.0)
 	Captions.offer(self, [RESTLESS, QUIET])
 	_say_keys()
 
@@ -110,7 +110,6 @@ func _stop_asking() -> void:
 	_asking = false
 	if is_inside_tree():
 		Captions.offer(self, [])
-		Captions.say(self, "As it comes, then.", 2.5)
 
 
 func _on_pressed(event: InputEvent) -> void:
@@ -170,9 +169,9 @@ func _say_keys() -> void:
 	if _typing:
 		_station.say_hint("Type your name      [Enter]  Sign")
 	elif _asking:
-		_station.say_hint("[1]  Restless      [2]  Quiet")
+		_station.say_hint("[1]  As usual      [2]  Quiet")
 	elif spread == spreads() - 1:
-		_station.say_hint(("[E]  Sign the book" if guest.is_empty() else "[E]  Change the kind of night") + "      [A]  Earlier visitors")
+		_station.say_hint(("[E]  Sign the book" if guest.is_empty() else "[E]  Choose how quiet the house is") + "      [A]  Earlier visitors")
 	else:
 		_station.say_hint("[A] [D]  Turn pages")
 
@@ -188,11 +187,11 @@ func _draw() -> void:
 		elif _typing:
 			rows = [["Tonight", _typed + "_", ""]]
 		elif guest.is_empty():
-			rows = [["Tonight", "", "Your name here. We have kept the line."]]
+			rows = [["Tonight", "", "Please sign here."]]
 		else:
 			var house := HauntedHouse.of(self)
 			var quiet: bool = house != null and house.memory.get("quiet", false)
-			rows = [["Tonight", guest, QUIET if quiet else RESTLESS], HauntedFrontKit.data().echo]
+			rows = [["Tonight", guest, "A quiet night, please." if quiet else ""]]
 		HauntedFrontKit.show_on(_sheets[side], _page(title, rows))
 
 

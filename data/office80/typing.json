@@ -1,23 +1,22 @@
 {
-	"ivy": [
+	"note": [
 		"                          October 17, 1986",
 		"",
 		"To:   Mr. H. Brandt",
 		"From: Typing Pool",
-		"Re:   Who stays",
+		"Re:   Friday evening",
 		"",
 		"Dear Mr. Brandt,",
 		"",
-		"You asked who will be in the building tonight",
-		"after everyone has gone. I looked it up in the",
-		"book. There is only one name for tonight, and it",
-		"is"
+		"You asked who has signed the book to stay late",
+		"tonight. There is one name on the page. It is a",
+		"first name only, so I will ask at reception and"
 	],
 	"practice": [
 		"The quick brown fox jumps over the lazy dog.",
 		"The quick brown fox jumps over the lazy dog.",
 		"The quick brown fox jumps over the lazy dog.",
-		"The quick brown fox has asked to be left alone.",
+		"The quick brown fox jumsp over the lazy dog.",
 		"The quick brown fox jumps over the lazy dog.",
 		""
 	],
@@ -28,8 +27,9 @@
 		"Dear Policyholder:",
 		"",
 		"We have reviewed your claim for one (1) roof.",
-		"Our adjuster visited on a clear day and found it",
-		"very pleasant. We are therefore unable to"
+		"Our adjuster visited on September 24 and found",
+		"that the damage is older than the policy. We are",
+		"therefore unable to"
 	],
 	"memo": [
 		"MEMORANDUM",
@@ -37,28 +37,27 @@
 		"To:   All typists",
 		"From: D. Quill",
 		"",
-		"There are nine of you and ten machines. The",
-		"tenth is not to be covered at night. I tried it",
-		"and it was uncovered in the morning, and the",
-		"cover was folded nicely, so"
+		"Please cover your machines at night. There are",
+		"seven typists and eight machines. Whoever leaves",
+		"last should cover the eighth. I have found it",
+		"uncovered every morning this week, and"
 	],
 	"letter": [
 		"Dear Mother,",
 		"",
-		"The city is loud but the 26th floor is not. They",
-		"gave me a desk by the window and a girl called",
-		"Ivy showed me the ropes. When I asked how long",
-		"she had been here she counted on her fingers and",
-		"ran out."
+		"I have started at the office on 57th St. They",
+		"gave me a desk by the window, and one of the",
+		"other girls showed me where everything goes.",
+		"The pay is $212 a week. I will come home for",
+		"Thanksgiving if"
 	],
 	"resign": [
 		"Dear Mr. Brandt,",
 		"",
 		"Please accept my resignation, effective",
-		"Friday at five.",
+		"Friday, October 31.",
 		"",
-		"Please accept my resignation, effective",
-		"Friday at 5:06."
-	],
-	"answer": ["Thank you.  I had lost my place."]
+		"I have taken a position closer to home. Thank",
+		"you for"
+	]
 }

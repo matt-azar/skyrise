@@ -1,7 +1,7 @@
 class_name HauntedDollShelf
 extends HauntedNursery
-## Dolls in rows. When you come in they face the door, waiting. Each time you
-## look away they turn to you, and while Pip hides they all look where she is.
+## Dolls in rows, facing the door. While Pip hides, those out of view turn toward
+## where she is.
 ## The shelves are the prop's boxes.
 
 ## Heights of the boards.
@@ -29,7 +29,6 @@ var _station: PropStation
 var _at := 0
 var _names: Array = []
 var _tick := 0.0
-var _met := false
 var _hidden_at := Vector3.INF
 var _asleep := false
 
@@ -95,7 +94,6 @@ func _process(delta: float) -> void:
 		return
 	var far := away()
 	if far > 14.0:
-		_met = false # They go back to watching the door.
 		for doll: HauntedDoll in dolls:
 			doll.look_toward(_door())
 		_tick = 1.0
@@ -107,18 +105,10 @@ func _process(delta: float) -> void:
 				doll.turn_head(0.0, -0.3)
 				doll.close_eyes(1.0)
 		return
-	var camera := get_viewport().get_camera_3d()
-	if camera == null:
-		return
-	var goal := _hidden_at if _hidden_at != Vector3.INF else camera.global_position
-	var seen := 0
+	var goal := _hidden_at if _hidden_at != Vector3.INF else _door()
 	for doll: HauntedDoll in dolls:
-		if camera.is_position_in_frustum(doll.eyes_at()) and there.is_watched(doll.eyes_at()):
-			seen += 1
-		elif _met or _hidden_at != Vector3.INF:
+		if not there.is_watched(doll.eyes_at()):
 			doll.look_toward(goal)
-	if seen > 2 and there.player_place() == "dolls":
-		_met = true # You have been seen seeing them.
 
 
 func _go() -> void:
@@ -129,14 +119,6 @@ func _go() -> void:
 	if not _names.is_empty():
 		var one: Array = _names[(first + _at) % _names.size()]
 		_station.say_hint("%s. %s" % [one[0], one[1]])
-	if _may_wink():
-		doll.close_eyes(1.0)
-		if await pause(0.5):
-			doll.close_eyes(0.0)
-
-
-func _may_wink() -> bool:
-	return (_at * 5 + family) % 7 == 3
 
 
 func _nearest() -> int:

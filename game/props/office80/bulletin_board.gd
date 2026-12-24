@@ -1,5 +1,5 @@
 extends Prop
-## Cork, pins, and what an office tells itself. Every page can be read.
+## A cork board of notices. Every page can be read.
 
 ## Page, where it is pinned, and how crooked.
 const PAGES: Array[Array] = [

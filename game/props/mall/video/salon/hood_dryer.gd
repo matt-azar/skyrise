@@ -7,7 +7,6 @@ var _light: MeshInstance3D
 var _glow: OmniLight3D
 var _seat: Seat
 var _on := false
-var _minutes := 0.0
 
 
 func _ready() -> void:
@@ -34,7 +33,6 @@ func _process(delta: float) -> void:
 	var wanted := _seat.sitter != null
 	if wanted != _on:
 		_on = wanted
-		_minutes = 0.0
 		sound("mall_v_switch", Vector3(0, 1.6, 0), -8.0)
 		if _on:
 			_hood.rotation.x = 0.0
@@ -47,8 +45,3 @@ func _process(delta: float) -> void:
 	_glow.light_energy = move_toward(_glow.light_energy, 0.6 if _on else 0.0, delta)
 	if not _on and _roar.volume_db <= -39.0:
 		_roar.stop()
-	if _on:
-		var before := _minutes
-		_minutes += delta
-		if before < 9.0 and _minutes >= 9.0:
-			Captions.say(self, "You cannot hear the mall from in here. It cannot hear you either.", 5.0)

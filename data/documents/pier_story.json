@@ -20,7 +20,7 @@
      "line": true
     },
     {
-     "text": "Cloud Pier has enjoyed its thirty-eighth season. We hope that you did too.",
+     "text": "Cloud Pier has closed at the end of its thirty-eighth season. Thank you for your custom.",
      "center": true
     },
     {
@@ -31,7 +31,7 @@
      "gap": 10
     },
     {
-     "text": "Tickets keep. So do prizes.",
+     "text": "Unused tickets will be accepted next season.",
      "center": true
     },
     {
@@ -42,7 +42,7 @@
      "gap": 14
     },
     {
-     "hand": "Rides are oiled. Go on in.  W.",
+     "hand": "Rides are oiled and safe to use.  W.",
      "center": true
     }
    ]
@@ -62,15 +62,15 @@
      "center": true
     },
     {
-     "text": "Ten rides, ten boxes. Take a card and ride. The card finds its own holes.",
+     "text": "There are ten rides and ten boxes. Each ride punches its own box.",
      "center": true
     },
     {
-     "text": "Show a full card at this window for 25 tickets and a keepsake.",
+     "text": "Show a full card at this window for 25 tickets and a snow globe.",
      "center": true
     },
     {
-     "small": "One keepsake to a rider. Riders are counted.",
+     "small": "One snow globe to a rider.",
      "center": true
     }
    ]
@@ -126,38 +126,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Hazel Moss",
+       "William Kemp",
        "3",
-       "There are two",
-       "Mother, cross"
+       "Picnic tables",
+       "Grandmother"
       ],
       [
-       "Clarence Roy",
-       "8",
-       "Crying",
-       "Aunt"
+       "Peggy Moss",
+       "4",
+       "Carousel",
+       "Brother"
       ],
       [
        "Ivy",
-       "about 7",
-       "Not worried",
+       "7",
+       "Carousel",
        "-"
       ],
       [
-       "Dorothy Nolan",
-       "6",
-       "Hiding, not lost",
-       "Father"
+       "Helen Kaplan",
+       "3",
+       "Stairs",
+       "Mother"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "50 children this season."
     },
     {
      "gap": 6
@@ -171,38 +171,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Eugene Beck",
+       "Arthur Bell",
        "8",
-       "Wet",
-       "Mother, cross"
+       "Elevator",
+       "Both parents"
       ],
       [
-       "Judith Moss",
+       "Joan Lind",
        "6",
-       "Wet",
-       "Father"
+       "Elevator",
+       "Mother"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
+       "Robert Ostrow",
+       "9",
+       "Stairs",
+       "Both parents"
       ],
       [
-       "Clarence Lind",
-       "6",
-       "Wet",
+       "Edna Bell",
+       "8",
+       "Slide",
        "Mother"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "45 children this season."
     },
     {
      "gap": 6
@@ -218,38 +218,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Found the toys",
-       "-"
+       "Nancy Pruett",
+       "3",
+       "Stairs",
+       "Sister"
       ],
       [
-       "Gary Moss",
-       "8",
-       "Asleep",
-       "Grandmother"
+       "Mabel Weiss",
+       "5",
+       "Stairs",
+       "Father"
       ],
       [
-       "Harold Adair",
-       "8",
-       "Hiding, not lost",
+       "Gary Weiss",
+       "4",
+       "Fun house",
        "Mother"
       ],
       [
-       "Harold Culver",
+       "William Moss",
        "7",
-       "Wet",
-       "Father, crying"
+       "Wheel gate",
+       "Mother"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+     "small": "54 children this season."
     },
     {
      "gap": 6
@@ -263,38 +263,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Stanley Voigt",
-       "3",
-       "Sticky",
+       "Marie Rizzo",
+       "7",
+       "Stairs",
+       "Both parents"
+      ],
+      [
+       "Alice Haas",
+       "8",
+       "Stairs",
        "Father"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
+       "Peggy Brandt",
+       "4",
+       "Midway",
+       "Mother"
       ],
       [
-       "Donald Culver",
-       "5",
-       "Wet",
-       "Grandmother"
-      ],
-      [
-       "Clarence Beck",
-       "7",
-       "Sticky",
-       "Grandmother"
+       "Gary Bell",
+       "6",
+       "Elevator",
+       "Father"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "44 children this season."
     },
     {
      "gap": 6
@@ -310,38 +310,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Larry Haas",
-       "7",
-       "Asked for a dog",
+       "Gary Voigt",
+       "3",
+       "Midway",
        "Mother"
       ],
       [
-       "Larry Ostrow",
-       "5",
-       "Ate the crayon",
-       "Father, crying"
+       "Pearl Sills",
+       "9",
+       "Carousel",
+       "Father"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
+       "Larry Kaplan",
+       "6",
+       "Midway",
+       "Father"
       ],
       [
-       "Carol Moss",
+       "Peggy Weiss",
        "5",
-       "Would not say",
-       "Father, crying"
+       "Wheel gate",
+       "Mother"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "50 children this season."
     },
     {
      "gap": 6
@@ -355,38 +355,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Roger Culver",
-       "8",
-       "Has the hiccups",
-       "Both parents"
-      ],
-      [
-       "Harold Moss",
+       "Richard Nolan",
        "9",
-       "Is a horse now",
-       "Both parents"
+       "Wheel gate",
+       "Sister"
       ],
       [
-       "Eugene Kemp",
-       "8",
-       "Hiding, not lost",
-       "Mother, cross"
+       "Norman Adair",
+       "7",
+       "Carousel",
+       "Grandfather"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
+       "Linda Culver",
+       "4",
+       "Wheel gate",
+       "Father"
+      ],
+      [
+       "Peggy Adair",
+       "9",
+       "Stairs",
+       "Mother"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+     "small": "52 children this season."
     },
     {
      "gap": 6
@@ -402,38 +402,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Raymond Doyle",
-       "3",
-       "Brought a crab",
-       "Mother, cross"
-      ],
-      [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
-      ],
-      [
-       "Edna Ostrow",
-       "4",
-       "Crying",
-       "Both parents"
-      ],
-      [
-       "Hazel Lind",
-       "6",
-       "Ate the crayon",
+       "Eugene Doyle",
+       "7",
+       "Bandstand",
        "Mother"
+      ],
+      [
+       "Mabel Farrow",
+       "3",
+       "Bandstand",
+       "Mother"
+      ],
+      [
+       "Ruth Voigt",
+       "7",
+       "Coaster steps",
+       "Mother"
+      ],
+      [
+       "Gloria Moss",
+       "3",
+       "Picnic tables",
+       "Father"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "54 children this season."
     },
     {
      "gap": 6
@@ -447,38 +447,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Linda Doyle",
-       "5",
-       "Is a horse now",
-       "Father, crying"
-      ],
-      [
-       "Mabel Farrow",
-       "5",
-       "Is a horse now",
-       "Grandmother"
-      ],
-      [
-       "June Bell",
+       "Dorothy Adair",
        "6",
-       "There are two",
-       "Father"
+       "Elevator",
+       "Both parents"
       ],
       [
        "Ivy",
-       "about 7",
-       "Same dress",
+       "7",
+       "Carousel",
        "-"
+      ],
+      [
+       "Richard Culver",
+       "9",
+       "Wheel gate",
+       "Brother"
+      ],
+      [
+       "Donald Novak",
+       "9",
+       "Coaster steps",
+       "Mother"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "48 children this season."
     },
     {
      "gap": 6
@@ -494,38 +494,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "June Lind",
-       "4",
-       "Sticky",
+       "Shirley Farrow",
+       "5",
+       "Carousel",
        "Mother"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
+       "Nancy Murphy",
+       "3",
+       "Picnic tables",
+       "Father"
       ],
       [
-       "Donald Moss",
-       "4",
-       "Asleep",
-       "Both parents"
-      ],
-      [
-       "Edna Voigt",
+       "Raymond Lind",
        "8",
-       "One shoe",
+       "Slide",
+       "Mother"
+      ],
+      [
+       "Susan Bell",
+       "5",
+       "Midway",
        "Mother"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+     "small": "44 children this season."
     },
     {
      "gap": 6
@@ -539,38 +539,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
+       "Roger Weiss",
+       "6",
+       "Carousel",
+       "Brother"
       ],
       [
-       "Dennis Moss",
-       "9",
-       "Crying",
+       "Norman Brandt",
+       "4",
+       "Midway",
        "Mother"
       ],
       [
-       "Pearl Roy",
-       "8",
-       "Is a horse now",
-       "Aunt"
+       "Rose Pruett",
+       "9",
+       "Wheel gate",
+       "Mother"
       ],
       [
-       "Judith Beck",
+       "Pearl Moss",
        "6",
-       "Hiding, not lost",
-       "A brother"
+       "Wheel gate",
+       "Grandfather"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "51 children this season."
     },
     {
      "gap": 6
@@ -586,38 +586,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Norman Ostrow",
-       "8",
-       "Is a horse now",
+       "Frank Farrow",
+       "7",
+       "Carousel",
+       "Mother"
+      ],
+      [
+       "June Reyes",
+       "4",
+       "Elevator",
        "Father"
       ],
       [
-       "Mabel Lind",
-       "8",
-       "There are two",
-       "Father, crying"
-      ],
-      [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
-      ],
-      [
-       "Donald Farrow",
+       "Barbara Olsen",
        "4",
-       "There are two",
+       "Picnic tables",
        "Mother"
+      ],
+      [
+       "Barbara Roy",
+       "6",
+       "Stairs",
+       "Grandfather"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "58 children this season."
     },
     {
      "gap": 6
@@ -631,38 +631,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Norman Haas",
+       "Frances Sills",
        "3",
-       "There are two",
-       "Grandmother"
-      ],
-      [
-       "Larry Pruett",
-       "3",
-       "Sticky",
-       "Father, crying"
-      ],
-      [
-       "Kenneth Culver",
-       "9",
-       "Brought a crab",
+       "Midway",
        "Both parents"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
+       "Gloria Rizzo",
+       "4",
+       "Midway",
+       "Both parents"
+      ],
+      [
+       "Richard Olsen",
+       "7",
+       "Wheel gate",
+       "Mother"
+      ],
+      [
+       "Arthur Voigt",
+       "6",
+       "Coaster steps",
+       "Mother"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+     "small": "50 children this season."
     },
     {
      "gap": 6
@@ -678,38 +678,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Shirley Nolan",
-       "3",
-       "Sticky",
-       "Aunt"
-      ],
-      [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
-      ],
-      [
-       "Hazel Doyle",
-       "5",
-       "Hiding, not lost",
-       "A brother"
-      ],
-      [
-       "Harold Haas",
+       "Linda Haas",
        "6",
-       "Wet",
+       "Carousel",
+       "Mother"
+      ],
+      [
+       "Edna Roy",
+       "4",
+       "Fun house",
        "Father"
+      ],
+      [
+       "Clarence Nolan",
+       "9",
+       "Carousel",
+       "Father"
+      ],
+      [
+       "Dorothy Kaplan",
+       "5",
+       "Picnic tables",
+       "Mother"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "44 children this season."
     },
     {
      "gap": 6
@@ -723,38 +723,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Won the potato sack race",
-       "-"
-      ],
-      [
-       "Roger Moss",
+       "Thomas Kaplan",
        "9",
-       "Sticky",
-       "Aunt"
+       "Midway",
+       "Sister"
       ],
       [
-       "Judith Beck",
+       "Raymond Reyes",
        "3",
-       "Crying",
-       "Mother, cross"
+       "Carousel",
+       "Mother"
       ],
       [
-       "Betty Culver",
-       "9",
-       "One shoe",
+       "Barbara Culver",
+       "6",
+       "Elevator",
        "Mother"
+      ],
+      [
+       "Marie Bell",
+       "7",
+       "Stairs",
+       "Sister"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "58 children this season."
     },
     {
      "gap": 6
@@ -770,38 +770,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
+      ],
+      [
+       "Mabel Reyes",
+       "8",
+       "Carousel",
+       "Mother"
+      ],
+      [
+       "Shirley Kemp",
+       "3",
+       "Ticket booth",
+       "Father"
       ],
       [
        "Ivy",
-       "about 7",
-       "Liked the camera man",
+       "7",
+       "Carousel",
        "-"
       ],
       [
-       "Shirley Sills",
-       "4",
-       "There are two",
-       "Mother, cross"
-      ],
-      [
-       "Ruth Nolan",
+       "Roger Sills",
        "8",
-       "Wet",
-       "Both parents"
-      ],
-      [
-       "Judith Lind",
-       "4",
-       "Not crying",
-       "Both parents"
+       "Midway",
+       "Mother"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+     "small": "52 children this season."
     },
     {
      "gap": 6
@@ -815,38 +815,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Donald Nolan",
-       "9",
-       "Ate the crayon",
-       "Father, crying"
-      ],
-      [
-       "Ruth Lind",
-       "9",
-       "Wet",
-       "Mother"
-      ],
-      [
-       "Harold Lind",
+       "Arthur Beck",
        "3",
-       "Asked for a dog",
-       "Father, crying"
+       "Slide",
+       "Father"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
+       "William Haas",
+       "3",
+       "Bandstand",
+       "Grandfather"
+      ],
+      [
+       "Marie Ostrow",
+       "4",
+       "Wheel gate",
+       "Grandfather"
+      ],
+      [
+       "Eugene Nolan",
+       "3",
+       "Midway",
+       "Father"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "54 children this season."
     },
     {
      "gap": 6
@@ -862,38 +862,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Linda Pruett",
-       "7",
-       "Hiding, not lost",
-       "Mother"
+       "Gloria Ostrow",
+       "6",
+       "Coaster steps",
+       "Father"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
+       "Hazel Kaplan",
+       "5",
+       "Ticket booth",
+       "Both parents"
       ],
       [
-       "Kenneth Bell",
+       "Stanley Kaplan",
        "4",
-       "Would not say",
-       "Aunt"
+       "Picnic tables",
+       "Both parents"
       ],
       [
-       "Linda Kemp",
-       "9",
-       "Wet",
+       "Peggy Bell",
+       "3",
+       "Stairs",
        "Grandmother"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "52 children this season."
     },
     {
      "gap": 6
@@ -907,38 +907,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
-      ],
-      [
-       "Pearl Lind",
-       "7",
-       "Crying",
+       "Ralph Brandt",
+       "4",
+       "Elevator",
        "Mother"
       ],
       [
-       "Susan Pruett",
-       "6",
-       "Asleep",
-       "Aunt"
+       "Robert Reyes",
+       "8",
+       "Elevator",
+       "Both parents"
       ],
       [
-       "Leonard Haas",
-       "6",
-       "Crying",
-       "Father, crying"
+       "Richard Adair",
+       "7",
+       "Coaster steps",
+       "Father"
+      ],
+      [
+       "Dennis Ostrow",
+       "9",
+       "Midway",
+       "Both parents"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+     "small": "52 children this season."
     },
     {
      "gap": 6
@@ -954,38 +954,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Clarence Moss",
-       "6",
-       "Is a horse now",
+       "Rose Ostrow",
+       "3",
+       "Wheel gate",
        "Both parents"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
+       "Joan Adair",
+       "5",
+       "Picnic tables",
+       "Mother"
       ],
       [
-       "Eugene Moss",
-       "8",
-       "Wet",
-       "Father, crying"
+       "Harold Nolan",
+       "4",
+       "Midway",
+       "Both parents"
       ],
       [
-       "Mabel Ostrow",
-       "7",
-       "One shoe",
-       "Father, crying"
+       "Helen Pruett",
+       "9",
+       "Bandstand",
+       "Both parents"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "42 children this season."
     },
     {
      "gap": 6
@@ -999,38 +999,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
-      ],
-      [
-       "Norman Beck",
-       "9",
-       "Asleep",
-       "Grandmother"
-      ],
-      [
-       "Raymond Ostrow",
+       "Robert Murphy",
        "4",
-       "One shoe",
-       "Father"
+       "Midway",
+       "Both parents"
       ],
       [
-       "Ruth Lind",
-       "5",
-       "One shoe",
-       "A brother"
+       "Joan Moss",
+       "9",
+       "Picnic tables",
+       "Mother"
+      ],
+      [
+       "Alice Ostrow",
+       "9",
+       "Elevator",
+       "Mother"
+      ],
+      [
+       "Frances Nolan",
+       "9",
+       "Elevator",
+       "Mother"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "46 children this season."
     },
     {
      "gap": 6
@@ -1046,38 +1046,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Harold Haas",
-       "5",
-       "Sticky",
-       "Mother"
-      ],
-      [
-       "Roger Weiss",
+       "Howard Moss",
        "9",
-       "There are two",
+       "Midway",
        "Father"
       ],
       [
-       "Ruth Nolan",
-       "7",
-       "Not crying",
-       "Aunt"
+       "Patricia Reyes",
+       "6",
+       "Coaster steps",
+       "Mother"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Asked who was winning",
-       "-"
+       "Howard Bell",
+       "7",
+       "Midway",
+       "Mother"
+      ],
+      [
+       "Harold Voigt",
+       "7",
+       "Wheel gate",
+       "Sister"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+     "small": "44 children this season."
     },
     {
      "gap": 6
@@ -1091,38 +1091,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Larry Kemp",
+       "Nancy Weiss",
        "9",
-       "Not crying",
+       "Elevator",
        "Father"
       ],
       [
-       "Dorothy Doyle",
+       "Roger Bell",
+       "9",
+       "Slide",
+       "Father"
+      ],
+      [
+       "Thomas Adair",
        "6",
-       "Has the hiccups",
-       "Both parents"
+       "Elevator",
+       "Mother"
       ],
       [
-       "Betty Haas",
-       "3",
-       "Crying",
-       "Father, crying"
-      ],
-      [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
+       "Edna Kemp",
+       "8",
+       "Stairs",
+       "Grandfather"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "47 children this season."
     },
     {
      "gap": 6
@@ -1138,38 +1138,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
-      ],
-      [
-       "Kenneth Moss",
-       "6",
-       "Asleep",
-       "Father"
+       "Found at",
+       "Collected by"
       ],
       [
        "Ivy",
-       "about 7",
-       "Not worried",
+       "7",
+       "Carousel",
        "-"
       ],
       [
-       "Linda Pruett",
-       "3",
-       "Would not say",
-       "Grandmother"
+       "Gloria Farrow",
+       "5",
+       "Midway",
+       "Father"
       ],
       [
-       "Stanley Bell",
-       "9",
-       "Is a horse now",
-       "Grandmother"
+       "Ruth Moss",
+       "4",
+       "Fun house",
+       "Father"
+      ],
+      [
+       "June Keller",
+       "8",
+       "Midway",
+       "Aunt"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "56 children this season."
     },
     {
      "gap": 6
@@ -1183,38 +1183,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "June Doyle",
+       "Judith Moss",
+       "5",
+       "Coaster steps",
+       "Both parents"
+      ],
+      [
+       "Joan Kaplan",
+       "6",
+       "Picnic tables",
+       "Mother"
+      ],
+      [
+       "Donald Olsen",
+       "4",
+       "Bandstand",
+       "Aunt"
+      ],
+      [
+       "Susan Weiss",
        "9",
-       "There are two",
+       "Midway",
        "Mother"
-      ],
-      [
-       "Donald Culver",
-       "7",
-       "Not crying",
-       "Father"
-      ],
-      [
-       "Norman Doyle",
-       "8",
-       "Would not say",
-       "Mother"
-      ],
-      [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+     "small": "53 children this season."
     },
     {
      "gap": 6
@@ -1230,38 +1230,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Linda Nolan",
-       "5",
-       "Sticky",
-       "Father, crying"
-      ],
-      [
-       "Donald Roy",
-       "5",
-       "Crying",
+       "Carol Bell",
+       "7",
+       "Picnic tables",
        "Father"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
+       "Ralph Voigt",
+       "6",
+       "Midway",
+       "Father"
       ],
       [
-       "Dorothy Doyle",
-       "7",
-       "One shoe",
+       "Walter Olsen",
+       "4",
+       "Elevator",
        "Both parents"
+      ],
+      [
+       "Gloria Olsen",
+       "8",
+       "Elevator",
+       "Aunt"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "52 children this season."
     },
     {
      "gap": 6
@@ -1275,38 +1275,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
+       "Helen Tran",
+       "5",
+       "Ticket booth",
+       "Father"
       ],
       [
-       "Roger Tran",
-       "6",
-       "Is a horse now",
-       "Grandmother"
+       "Norman Voigt",
+       "9",
+       "Carousel",
+       "Mother"
       ],
       [
-       "Ruth Haas",
-       "8",
-       "Asleep",
-       "A brother"
+       "Frances Novak",
+       "7",
+       "Bandstand",
+       "Father"
       ],
       [
-       "Clarence Ostrow",
-       "8",
-       "Sticky",
-       "A brother"
+       "Edna Moss",
+       "4",
+       "Carousel",
+       "Father"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "49 children this season."
     },
     {
      "gap": 6
@@ -1322,38 +1322,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Susan Adair",
-       "3",
-       "Asleep",
-       "Mother, cross"
+       "Thomas Culver",
+       "9",
+       "Stairs",
+       "Father"
       ],
       [
-       "Donald Ostrow",
+       "Raymond Roy",
        "6",
-       "Has the hiccups",
-       "Both parents"
+       "Carousel",
+       "Sister"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
-      ],
-      [
-       "Carol Roy",
-       "4",
-       "There are two",
+       "Larry Kemp",
+       "6",
+       "Midway",
        "Mother"
+      ],
+      [
+       "Betty Doyle",
+       "9",
+       "Slide",
+       "Sister"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+     "small": "53 children this season."
     },
     {
      "gap": 6
@@ -1367,38 +1367,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
+       "William Voigt",
+       "9",
+       "Slide",
+       "Mother"
       ],
       [
-       "Judith Farrow",
+       "Donald Haas",
        "8",
-       "Sticky",
-       "Both parents"
+       "Bandstand",
+       "Mother"
       ],
       [
-       "Larry Moss",
-       "5",
-       "Ate the crayon",
-       "Aunt"
-      ],
-      [
-       "Pearl Sills",
-       "4",
-       "Brought a crab",
+       "Gary Beck",
+       "8",
+       "Picnic tables",
        "Grandmother"
+      ],
+      [
+       "Harold Murphy",
+       "9",
+       "Slide",
+       "Both parents"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "54 children this season."
     },
     {
      "gap": 6
@@ -1414,38 +1414,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Raymond Culver",
-       "5",
-       "Asleep",
-       "Aunt"
-      ],
-      [
-       "Leonard Sills",
+       "Edna Kaplan",
        "3",
-       "Wet",
-       "Aunt"
+       "Coaster steps",
+       "Both parents"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Corrected my spelling",
-       "-"
-      ],
-      [
-       "Harold Bell",
+       "Norman Tran",
        "4",
-       "Ate the crayon",
-       "Aunt"
+       "Fun house",
+       "Mother"
+      ],
+      [
+       "Larry Culver",
+       "8",
+       "Fun house",
+       "Mother"
+      ],
+      [
+       "Frank Kaplan",
+       "9",
+       "Bandstand",
+       "Father"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "54 children this season."
     },
     {
      "gap": 6
@@ -1459,38 +1459,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Edna Beck",
-       "6",
-       "Asked for a dog",
-       "A brother"
+       "Ralph Sills",
+       "5",
+       "Coaster steps",
+       "Grandmother"
       ],
       [
        "Ivy",
-       "about 7",
-       "Not worried",
+       "7",
+       "Carousel",
        "-"
       ],
       [
-       "Leonard Sills",
-       "9",
-       "Ate the crayon",
+       "Ruth Sills",
+       "5",
+       "Ticket booth",
        "Aunt"
       ],
       [
-       "Eugene Moss",
-       "5",
-       "Is a horse now",
+       "June Brandt",
+       "3",
+       "Midway",
        "Mother"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+     "small": "51 children this season."
     },
     {
      "gap": 6
@@ -1506,38 +1506,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Hazel Voigt",
-       "5",
-       "Ate the crayon",
+       "Patricia Novak",
+       "6",
+       "Carousel",
        "Aunt"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
-      ],
-      [
-       "Norman Sills",
+       "William Weiss",
        "7",
-       "Not crying",
+       "Carousel",
+       "Aunt"
+      ],
+      [
+       "Peggy Pruett",
+       "6",
+       "Midway",
        "Mother"
       ],
       [
-       "Shirley Sills",
+       "Raymond Moss",
        "3",
-       "Asked for a dog",
-       "Mother"
+       "Ticket booth",
+       "Sister"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "47 children this season."
     },
     {
      "gap": 6
@@ -1551,38 +1551,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
-      ],
-      [
-       "Judith Farrow",
-       "6",
-       "Not crying",
-       "Father, crying"
-      ],
-      [
-       "Roger Lind",
-       "8",
-       "One shoe",
-       "Father, crying"
-      ],
-      [
-       "Betty Roy",
+       "Carol Culver",
        "4",
-       "Sticky",
-       "Both parents"
+       "Bandstand",
+       "Father"
+      ],
+      [
+       "Albert Tran",
+       "7",
+       "Ticket booth",
+       "Father"
+      ],
+      [
+       "Rose Doyle",
+       "3",
+       "Picnic tables",
+       "Brother"
+      ],
+      [
+       "Albert Lind",
+       "8",
+       "Coaster steps",
+       "Mother"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "44 children this season."
     },
     {
      "gap": 6
@@ -1598,38 +1598,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Edna Voigt",
-       "8",
-       "Asked for a dog",
-       "Mother, cross"
-      ],
-      [
-       "Clarence Sills",
-       "9",
-       "Wet",
-       "Both parents"
-      ],
-      [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
-      ],
-      [
-       "Roger Doyle",
+       "Walter Nolan",
        "6",
-       "Ate the crayon",
-       "Mother, cross"
+       "Coaster steps",
+       "Father"
+      ],
+      [
+       "Gloria Bell",
+       "6",
+       "Elevator",
+       "Grandfather"
+      ],
+      [
+       "Albert Bell",
+       "3",
+       "Ticket booth",
+       "Father"
+      ],
+      [
+       "William Roy",
+       "4",
+       "Carousel",
+       "Both parents"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+     "small": "30 children this season."
     },
     {
      "gap": 6
@@ -1643,38 +1643,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Dennis Doyle",
-       "9",
-       "Has the hiccups",
+       "Larry Farrow",
+       "8",
+       "Slide",
+       "Both parents"
+      ],
+      [
+       "Carol Keller",
+       "5",
+       "Carousel",
        "Aunt"
       ],
       [
-       "Norman Ostrow",
+       "Patricia Murphy",
+       "5",
+       "Ticket booth",
+       "Mother"
+      ],
+      [
+       "Gloria Culver",
        "6",
-       "Wet",
-       "Father"
-      ],
-      [
-       "Stanley Culver",
-       "7",
-       "Wet",
-       "Father"
-      ],
-      [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
+       "Elevator",
+       "Aunt"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "25 children this season."
     },
     {
      "gap": 6
@@ -1690,38 +1690,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Stanley Kemp",
-       "9",
-       "One shoe",
-       "A brother"
+       "Patricia Roy",
+       "5",
+       "Midway",
+       "Father"
       ],
       [
-       "Dorothy Farrow",
-       "3",
-       "One shoe",
+       "Susan Olsen",
+       "7",
+       "Bandstand",
        "Grandmother"
       ],
       [
-       "Edna Nolan",
-       "9",
-       "Sticky",
-       "Aunt"
+       "Stanley Lind",
+       "5",
+       "Bandstand",
+       "Both parents"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
+       "Stanley Sills",
+       "9",
+       "Midway",
+       "Mother"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "25 children this season."
     },
     {
      "gap": 6
@@ -1735,38 +1735,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Dennis Haas",
-       "4",
-       "Would not say",
-       "Mother"
-      ],
-      [
-       "Pearl Moss",
-       "5",
-       "Would not say",
-       "Father, crying"
-      ],
-      [
-       "Donald Pruett",
-       "5",
-       "Sticky",
+       "Thomas Haas",
+       "3",
+       "Midway",
        "Both parents"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Not worried",
-       "-"
+       "Ralph Bell",
+       "8",
+       "Stairs",
+       "Mother"
+      ],
+      [
+       "William Reyes",
+       "9",
+       "Stairs",
+       "Both parents"
+      ],
+      [
+       "Dorothy Tran",
+       "6",
+       "Wheel gate",
+       "Father"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+     "small": "17 children this season."
     },
     {
      "gap": 6
@@ -1782,38 +1782,38 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Mabel Haas",
-       "9",
-       "Hiding, not lost",
-       "Aunt"
-      ],
-      [
-       "Kenneth Haas",
+       "Carol Olsen",
        "7",
-       "Not crying",
-       "A brother"
+       "Picnic tables",
+       "Father"
       ],
       [
-       "Betty Roy",
-       "7",
-       "One shoe",
+       "Richard Moss",
+       "6",
+       "Bandstand",
        "Mother"
       ],
       [
        "Ivy",
-       "about 7",
-       "Asked if I was tired",
+       "7",
+       "Carousel",
        "-"
+      ],
+      [
+       "June Nolan",
+       "9",
+       "Bandstand",
+       "Mother"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "17 children this season."
     },
     {
      "gap": 6
@@ -1827,45 +1827,41 @@
       [
        "Name",
        "Age",
-       "State",
-       "Came for by"
+       "Found at",
+       "Collected by"
       ],
       [
-       "Edna Beck",
-       "4",
-       "One shoe",
-       "Mother, cross"
+       "Marie Farrow",
+       "5",
+       "Midway",
+       "Mother"
       ],
       [
-       "Dennis Doyle",
-       "7",
-       "Asleep",
-       "Father"
+       "Howard Olsen",
+       "9",
+       "Wheel gate",
+       "Mother"
       ],
       [
-       "Harold Adair",
-       "7",
-       "Crying",
-       "Mother, cross"
+       "Ralph Keller",
+       "8",
+       "Midway",
+       "Mother"
       ],
       [
-       "Ivy",
-       "about 7",
-       "Said goodbye this time",
-       "-"
+       "Richard Rizzo",
+       "6",
+       "Carousel",
+       "Grandfather"
       ]
      ],
      "points": 21
     },
     {
-     "small": "Ivy, 44 inches. Gone by closing."
+     "small": "6 children this season."
     },
     {
      "gap": 6
-    },
-    {
-     "hand": "Thirty-eight summers. I never once saw her arrive.",
-     "points": 44
     }
    ]
   ]
@@ -1880,7 +1876,7 @@
   "pages": [
    [
     {
-     "text": "Spare mittens in the blue box. Cocoa in the tin. Leave the small chair by the window where it is.",
+     "text": "Spare mittens are in the blue box and cocoa is in the tin. Please wash the cups after use.",
      "points": 42
     },
     {
@@ -1906,13 +1902,13 @@
      "line": true
     },
     {
-     "text": "1 bear, one eye\n1 drum, tin\n1 shell, loud\n1 hat, gentleman's\n1 umbrella, dry\n7 mittens, all left"
+     "text": "1 bear, one eye missing\n1 drum, tin\n1 seashell\n1 hat, gentleman's, \"J.P.\"\n1 umbrella, blue\n7 mittens"
     },
     {
      "gap": 10
     },
     {
-     "hand": "Keep till somebody asks."
+     "hand": "Keep until claimed."
     }
    ]
   ]
@@ -1931,7 +1927,7 @@
      "title": "April 1962"
     },
     {
-     "text": "Oiled everything. Greased the wheel bearings twice. Mr. M. says the spring, so it wants to be ready for the spring.",
+     "text": "Oiled all ten rides and greased the wheel bearings. Mr. M. says we open in the spring.",
      "points": 43
     },
     {
@@ -1944,7 +1940,7 @@
      "title": "March 1963"
     },
     {
-     "text": "No letter from Mr. M. this year. Carousel pulls to the left. So did I after two hours of it. Fixed.",
+     "text": "No letter from Mr. M. this year. The carousel was pulling to the left. Leveled the deck and it runs true.",
      "points": 43
     },
     {
@@ -1957,7 +1953,7 @@
      "title": "April 1967"
     },
     {
-     "text": "Nobody has stopped my key working. New belt on the Nor'easter. Rode it. Somebody has to.",
+     "text": "My key still works. Put a new belt on the Nor'easter and rode it twice to test it.",
      "points": 43
     },
     {
@@ -1970,7 +1966,7 @@
      "title": "May 1971"
     },
     {
-     "text": "Changed 212 bulbs. By the time you get to the end the first ones have gone. Leaving them as they are. They look right.",
+     "text": "Changed 212 bulbs. There are about 50 dead ones left and I am out of spares.",
      "points": 43
     },
     {
@@ -1983,7 +1979,7 @@
      "title": "April 1978"
     },
     {
-     "text": "Knees no good on the stairs. Slide still quickest way down.",
+     "text": "My knees are bad on the stairs now. I have been taking the slide down.",
      "points": 43
     },
     {
@@ -1996,7 +1992,7 @@
      "title": "April 1983"
     },
     {
-     "text": "Turnstile had gone up by one since last year. Not me. I come in by the elevator.",
+     "text": "The turnstile reads one more than it did last year. Oiled it and tested the counter. It works.",
      "points": 43
     },
     {
@@ -2009,7 +2005,7 @@
      "title": "April 1987"
     },
     {
-     "text": "All running sweet. Started the spare horse, somebody else can finish it. Paint's on the bench.",
+     "text": "All ten rides running well. I started on the spare horse but did not finish it. The paint is on the bench.",
      "points": 43
     },
     {
@@ -2031,7 +2027,7 @@
   "pages": [
    [
     {
-     "text": "BULBS. Crate is mixed, good and dead. Try before you climb.  W.",
+     "text": "BULBS. Good and dead ones are mixed in this crate. Test each one first.  W.",
      "points": 56
     }
    ]
@@ -2047,7 +2043,7 @@
   "pages": [
    [
     {
-     "text": "Lamp lit: ride has run in the last few minutes.\nSwitch: that ride's string of lights.\nRides start themselves. Don't ask me.",
+     "text": "Lamp: lit if the ride has run in the last few minutes.\nSwitch: turns that ride's string of lights on or off.",
      "points": 38
     },
     {
@@ -2071,7 +2067,7 @@
      "points": 46
     },
     {
-     "text": "Monday, September 4, 1961. Last night."
+     "text": "Monday, September 4, 1961. Last day of season."
     },
     {
      "line": true
@@ -2104,20 +2100,16 @@
      "gap": 10
     },
     {
-     "text": "Rides walked. Benches walked. Moon drained. Nobody."
+     "text": "The rides, stairs and washrooms were checked and nobody was found."
     },
     {
-     "text": "Mr. Marchbanks says to put down an even number. I have put down what it says."
+     "text": "Mr. Marchbanks thinks the counter slipped. Please have Wendell look at it."
     },
     {
      "gap": 8
     },
     {
      "hand": "Dolores Finch"
-    },
-    {
-     "hand": "I left the booth lamp on.",
-     "points": 44
     }
    ]
   ]
@@ -2149,11 +2141,11 @@
        "$9,000"
       ],
       [
-       "Gulls, removal of",
+       "Gull netting",
        "$40"
       ],
       [
-       "Gulls, return of",
+       "Repairs to netting",
        "$40"
       ],
       [
@@ -2166,7 +2158,7 @@
      "gap": 8
     },
     {
-     "hand": "They said nobody would come up. They came up."
+     "hand": "Order bulbs earlier next year."
     }
    ],
    [
@@ -2188,7 +2180,7 @@
        "$308"
       ],
       [
-       "Sea, sound of",
+       "Phonograph records",
        "$55"
       ],
       [
@@ -2201,10 +2193,7 @@
      "gap": 8
     },
     {
-     "hand": "Must it be coral?  D.F."
-    },
-    {
-     "hand": "Yes.  O.M."
+     "hand": "The cream is cheaper by a third.  D.F."
     }
    ],
    [
@@ -2222,11 +2211,11 @@
        "$2,207"
       ],
       [
-       "Roof, buckets for",
+       "Buckets, for roof",
        "$31"
       ],
       [
-       "Mrs. A., cocoa",
+       "Cocoa, lost children",
        "$12"
       ],
       [
@@ -2239,7 +2228,7 @@
      "gap": 8
     },
     {
-     "hand": "One good summer would do it. Sixty floors would do it."
+     "hand": "The bank will wait until May."
     }
    ]
   ]
@@ -2265,22 +2254,22 @@
      "line": true
     },
     {
-     "text": "Roller coaster to leave the building at the north side and come back at the south.",
+     "text": "Roller coaster, with part of the track outside the north wall.",
      "points": 24
     },
     {
-     "text": "Wheel, 200 ft. Remove ceilings as needed. Sea: real, 4 in. deep.",
+     "text": "Wheel, 200 ft, through floors 60 to 75. Salt water pool, 4 in. deep.",
      "points": 24
     },
     {
-     "text": "Gulls to be supplied by the city.",
+     "text": "Opening planned for May 1964.",
      "points": 24
     },
     {
      "gap": 4
     },
     {
-     "stamp": "NO",
+     "stamp": "REFUSED",
      "points": 58
     },
     {
@@ -2303,7 +2292,7 @@
      "points": 54
     },
     {
-     "text": "Safe man came. I told him to set it to the best day of my life. He asked which. I said the day we opened, what else is there.",
+     "text": "The man came about the safe. I had him set the three wheels to the date we opened.",
      "points": 46
     }
    ]
@@ -2352,7 +2341,7 @@
      "points": 52
     },
     {
-     "small": "Never collected",
+     "small": "Children's price 10 cents",
      "center": true,
      "points": 60
     }
@@ -2369,16 +2358,13 @@
   "pages": [
    [
     {
-     "text": "To whoever opens this,"
+     "text": "To whoever opens this safe,"
     },
     {
-     "text": "There is no money. There never was for long."
+     "text": "There is no money in it. What we had left went to the bank in October."
     },
     {
-     "text": "The ticket was on the floor by the turnstile on the last night. Dolores says it is what's left over. I would like it kept, and I would like the pier kept open until it is used."
-    },
-    {
-     "text": "I cannot stand the seaside. All that sand, and nothing to hold on to."
+     "text": "The ticket was on the floor by the turnstile on the last night. Dolores remembers selling it to a girl of about seven. Please keep it, and let her in if she comes back for it."
     },
     {
      "gap": 10
@@ -2402,7 +2388,7 @@
   "pages": [
    [
     {
-     "title": "WHAT CAN BE SEEN",
+     "title": "WHAT YOU CAN SEE",
      "points": 34
     },
     {
@@ -2412,19 +2398,11 @@
      "columns": [
       [
        "NORTH",
-       "The park, the lakes, and past them weather"
+       "The park and its lakes"
       ],
       [
        "EAST",
-       "The river, the bridges, and Queens if you must"
-      ],
-      [
-       "UP",
-       "Moon, most nights"
-      ],
-      [
-       "DOWN",
-       "Everyone who didn't come"
+       "The river, the bridges and Queens"
       ]
      ]
     },
@@ -2432,7 +2410,7 @@
      "gap": 4
     },
     {
-     "small": "The sea is behind you, 9 miles. We have not missed it."
+     "small": "The sea is 9 miles south and cannot be seen from this side."
     }
    ]
   ]
@@ -2453,7 +2431,7 @@
      "center": true
     },
     {
-     "text": "Lasts a season",
+     "text": "One pound",
      "center": true,
      "points": 60
     }

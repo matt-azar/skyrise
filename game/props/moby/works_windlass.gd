@@ -193,7 +193,7 @@ func let_go() -> void:
 	hove = 0
 	sound("moby_works_anchor_down", Vector3(2.4, 0.3, -1.6))
 	create_tween().tween_property(self, "_turned", _turned - TAU * 3.0, 2.8).set_trans(Tween.TRANS_SINE)
-	Captions.say(self, "Down it goes. Christmas can have her one more night.")
+	Captions.say(self, "The anchor is down again.")
 	_show()
 
 

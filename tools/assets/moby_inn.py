@@ -656,9 +656,9 @@ def carving():
     for k in range(3):
         n.line([(420, 356 + k * 18), (500, 346 + k * 18), (590, 358 + k * 18), (690, 346 + k * 18), (790, 358 + k * 18), (870, 350 + k * 18)], 3)
     a_whale(n, 240, 470, 150); a_whale(n, 1070, 130, 110, -1)
-    words = [("E. SWAIN", 190, 90, 46, "serif_bold"), ("1819", 380, 150, 40, "serif_bold"), ("T.H.", 90, 200, 54, "serif_bold"), ("Mary", 330, 260, 56, "script"), ("not coming back", 1010, 520, 34, "serif"), ("NOR I", 1190, 562, 38, "serif_bold"),
+    words = [("E. SWAIN", 190, 90, 46, "serif_bold"), ("1819", 380, 150, 40, "serif_bold"), ("T.H.", 90, 200, 54, "serif_bold"), ("Mary", 330, 260, 56, "script"), ("New London", 1010, 520, 34, "serif"), ("R. F.", 1190, 562, 38, "serif_bold"),
              ("B. 41", 930, 60, 50, "serif_bold"), ("O.K.", 60, 330, 36, "serif_bold"), ("J. TOBY", 1130, 300, 44, "serif_bold"), ("Tranque", 960, 420, 40, "serif"), ("home soon", 480, 590, 40, "script"), ("Cape Horn x3", 760, 580, 36, "serif"),
-             ("P. COFFIN DO NOT CARVE", 640, 32, 28, "serif_bold"), ("W.R. his seat", 110, 600, 30, "serif"), ("1807", 1210, 410, 40, "serif_bold"), ("IVY", 855, 250, 26, "serif_bold")]
+             ("P. COFFIN DO NOT CARVE", 640, 32, 28, "serif_bold"), ("W.R. his seat", 110, 600, 30, "serif"), ("1807", 1210, 410, 40, "serif_bold")]
     for text, x, y, size, name in words:
         n.text(text, x, y, size, name)
     for x, y, s in ((440, 80, 34), (1180, 220, 26), (300, 360, 24)): # Hearts

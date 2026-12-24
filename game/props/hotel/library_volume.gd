@@ -91,7 +91,7 @@ class Picture extends Control:
 				_building()
 			"nothing":
 				draw_rect(Rect2(size.x / 2.0 - 298, 2, 596, 296), Color(INK, 0.5), false, 2.0)
-				_words("here", Vector2(size.x / 2.0 + 96, 214), 16)
+				_words("island", Vector2(size.x / 2.0 + 96, 214), 16)
 				draw_circle(Vector2(size.x / 2.0 + 86, 210), 2.5, INK)
 			"heron":
 				_plate(Color("b9c4c0"))
@@ -148,7 +148,7 @@ class Picture extends Control:
 
 	func _building() -> void:
 		var left := size.x / 2.0 - 60
-		var known := {1: "Lobby", 12: "Arcade", 22: "The Evenholm", 23: "You are reading this", 24: "Rooms", 25: "More rooms", 30: "Offices"}
+		var known := {1: "Lobby", 12: "Arcade", 22: "The Evenholm", 23: "Library", 24: "Rooms", 25: "Rooms", 30: "Offices"}
 		for level: int in range(1, 41):
 			var y := 292.0 - level * 7.1
 			var wide := 120.0 - (30.0 if level > 28 else 0.0) - (30.0 if level > 35 else 0.0)

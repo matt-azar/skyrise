@@ -23,9 +23,9 @@ func _grow() -> void:
 		if openness > 0.5:
 			_pulse(Vector3(0, 0.35 * size, 0), 1.0 * size)
 			sound("greenhouse_lantern", Vector3.ZERO, -22.0, 1.5)
-			Captions.say(self, "Cold cream, cut lemon, and somebody's good coat.")
+			Captions.say(self, "It smells of lemon and cold cream.")
 		else:
-			Captions.say(self, "Nothing yet. The buds are shut tight."))
+			Captions.say(self, "The buds are shut. They have no scent yet."))
 
 
 ## Leaves and flowers come from the same stems, so one plan serves both.

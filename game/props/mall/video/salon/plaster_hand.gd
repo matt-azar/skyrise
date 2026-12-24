@@ -42,14 +42,11 @@ func _show(i: int) -> void:
 func _paint(i: int) -> void:
 	var held := Hands.carried(self)
 	if held == null or not String(held.id).begins_with("polish:"):
-		Captions.say(self, "It is waiting for a color. They are on the wall.")
+		Captions.say(self, "Take a color from the wall first.")
 		return
 	nails[i] = String(held.data.color)
 	_show(i)
 	sound("mall_v_brush", TIPS[i], -12.0, randf_range(0.9, 1.1))
 	var left := nails.filter(func(one: String) -> bool: return one.is_empty()).size()
 	if left == 0:
-		var used := {}
-		for one: String in nails:
-			used[one] = true
-		Captions.say(self, "All five the same. Classic." if used.size() == 1 else ("Five colors. The hand looks ready to go out." if used.size() == 5 else "Done. It is holding still so that it dries."))
+		Captions.say(self, "All five nails are painted.")

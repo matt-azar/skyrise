@@ -1,5 +1,5 @@
 extends Prop
-## One breaker for each stall's sign, and one whose label has worn off.
+## One breaker for each stall's sign, and a spare that springs back.
 
 
 func _ready() -> void:
@@ -9,13 +9,12 @@ func _ready() -> void:
 		var lever := pivot(Vector3(0.07, y, 0.06))
 		rounded(Vector3(0.05, 0.03, 0.05), 0.008, Vector3(0, 0, 0.02), "#1c1c1e r0.4", lever)
 		var last := i == stalls.size()
-		words("" if last else String(stalls[i].name).capitalize(), 0.026, Vector3(-0.07, y, 0.061), Color("222226"), "hand")
-		var use := handle("Breaker, label worn off" if last else String(stalls[i].name).capitalize() + " sign", Vector3(0.3, 0.1, 0.08), Vector3(0, y, 0.08), func(_player: Player) -> void:
+		words("Spare" if last else String(stalls[i].name).capitalize(), 0.026, Vector3(-0.07, y, 0.061), Color("222226"), "hand")
+		var use := handle("Spare breaker" if last else String(stalls[i].name).capitalize() + " sign", Vector3(0.3, 0.1, 0.08), Vector3(0, y, 0.08), func(_player: Player) -> void:
 			sound("breaker", Vector3(0, y, 0.1), -4.0)
 			if last:
 				lever.rotation.x = 0.5
-				Captions.say(self, "Somewhere below, something large stops. A moment later it starts again.")
-				create_tween().tween_property(lever, "rotation:x", -0.5, 0.2).set_delay(3.0)
+				create_tween().tween_property(lever, "rotation:x", -0.5, 0.2).set_delay(0.6)
 				return
 			for sign_prop: Node in get_tree().get_nodes_in_group(&"food_neon"):
 				if sign_prop.get(&"stall") == stalls[i].id:

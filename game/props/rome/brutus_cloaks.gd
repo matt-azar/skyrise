@@ -5,12 +5,12 @@ extends Prop
 
 const NAMES: Array[String] = ["Cassius", "Casca", "Decius", "Cinna", "Metellus", "Trebonius"]
 const FOUND: Array[String] = [
-	"Ink on the right cuff, in four colors. It wants no more proof. Cassius.",
-	"A belt that a sword hangs from, and no sword. He left it on the garden table. Casca.",
-	"A list: trees for unicorns, glasses for bears, holes for elephants, flatterers for men. Decius.",
-	"Candle wax on both gloves. He has been sticking something to a statue. Cinna.",
-	"A petition for a brother, folded small. It has been refused before. Metellus Cimber.",
-	"Two cups in a napkin. His part is to keep somebody talking outside. Trebonius.",
+	"There is ink on the right cuff, in four colors. This is Cassius’s cloak.",
+	"The sword belt is empty. The sword is on the garden table. This is Casca’s cloak.",
+	"There is a list in the pocket: unicorns with trees, bears with glasses, elephants with holes. This is Decius’s cloak.",
+	"There is candle wax on both gloves. This is Cinna’s cloak.",
+	"There is a petition for his brother in the pocket. This is Metellus Cimber’s cloak.",
+	"There are two cups wrapped in a napkin. This is Trebonius’s cloak.",
 ]
 const GAP := 0.5
 const PEG := 1.72

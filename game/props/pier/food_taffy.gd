@@ -175,7 +175,7 @@ func _process(delta: float) -> void:
 			_paint.set_shader_parameter(&"pulled", clampf(pulled / DONE, 0.0, 1.0))
 			if pulled >= DONE:
 				sound("desk_bell", Vector3(0, 1.6, -0.6), -10.0, 0.9)
-				Captions.say(self, "Pale all through. It's ready to cut.", 3.0)
+				Captions.say(self, "The taffy is pale and ready to cut.", 3.0)
 				_show()
 		if _ran > GIVES_UP:
 			run(false)
@@ -234,5 +234,5 @@ static func serve(which: int, ready: bool) -> Held:
 			Captions.carry(held, held.title + "     [F]  Chew     [Q]  Put down")
 		else:
 			candy.scale = Vector3(left / 3.0, 1, 1), func(player: Player) -> void:
-		Captions.say(player, "Salt, sugar, and a little machine oil." if ready else "Like biting a candle.", 3.0))
+		Captions.say(player, "It is salty and very sweet." if ready else "It is still hard and waxy.", 3.0))
 	return held

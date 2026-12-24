@@ -365,48 +365,33 @@
    "text": "fifty-nine",
    "effect": "phone"
   },
-  "time_late": {
-   "voice": "bf_emma",
-   "text": "You are not late. Nobody is expecting you.",
-   "effect": "phone"
-  },
-  "time_you": {
-   "voice": "bf_emma",
-   "text": "Thank you for holding. It was nice to have someone on the line.",
-   "effect": "phone"
-  },
-  "time_other": {
-   "voice": "bf_emma",
-   "text": "At the tone, the time will be the same as last time.",
-   "effect": "phone"
-  },
   "parrot_0": {
    "voice": "am_puck",
-   "text": "Hello. Hello. Hello.",
+   "text": "Hello. Hello.",
    "speed": 1.12,
    "effect": "radio"
   },
   "parrot_1": {
    "voice": "am_puck",
-   "text": "Good boy. Good boy. Who's a good boy?",
+   "text": "Good boy. Good boy.",
    "speed": 1.12,
    "effect": "radio"
   },
   "parrot_2": {
    "voice": "am_puck",
-   "text": "We're closed. We're closed. Come in.",
+   "text": "We're closed. We're closed.",
    "speed": 1.12,
    "effect": "radio"
   },
   "parrot_3": {
    "voice": "am_puck",
-   "text": "Not me. Wasn't me.",
+   "text": "Ten percent off.",
    "speed": 1.12,
    "effect": "radio"
   },
   "parrot_4": {
    "voice": "am_puck",
-   "text": "Pretty. Pretty. Pretty empty.",
+   "text": "Pretty bird. Pretty bird.",
    "speed": 1.12,
    "effect": "radio"
   },
@@ -418,7 +403,7 @@
   },
   "parrot_6": {
    "voice": "am_puck",
-   "text": "Can I help you? Can I help you? Can anybody help you?",
+   "text": "Can I help you? Can I help you?",
    "speed": 1.12,
    "effect": "radio"
   },
@@ -430,7 +415,7 @@
   },
   "parrot_8": {
    "voice": "am_puck",
-   "text": "He's behind the food. He's behind the food.",
+   "text": "Seed. Seed.",
    "speed": 1.12,
    "effect": "radio"
   },
@@ -442,37 +427,37 @@
   },
   "parrot_10": {
    "voice": "am_puck",
-   "text": "Shh. She's reading.",
+   "text": "Next, please.",
    "speed": 1.12,
    "effect": "radio"
   },
   "parrot_11": {
    "voice": "am_puck",
-   "text": "Say it again. Say it again.",
+   "text": "Say hello. Say hello.",
    "speed": 1.12,
    "effect": "radio"
   },
   "parrot_12": {
    "voice": "am_puck",
-   "text": "Where did they go? Where did they go? Seed.",
+   "text": "Paper or plastic?",
    "speed": 1.12,
    "effect": "radio"
   },
   "parrot_13": {
    "voice": "am_puck",
-   "text": "Attention shoppers. Attention shopper.",
+   "text": "Attention, shoppers.",
    "speed": 1.12,
    "effect": "radio"
   },
   "parrot_adopt": {
    "voice": "am_puck",
-   "text": "Bye bye. Bye bye. Write to us.",
+   "text": "Bye bye. Bye bye.",
    "speed": 1.12,
    "effect": "radio"
   },
   "parrot_page": {
    "voice": "am_puck",
-   "text": "It was you. It was you. Page two ninety-nine.",
+   "text": "Two ninety-nine. Two ninety-nine.",
    "speed": 1.12,
    "effect": "radio"
   }

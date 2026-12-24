@@ -3,7 +3,7 @@ extends PenthouseRoom
 
 @export var stems := 7
 @export var neck := 0.4
-@export var smell := "Lilies, cut today. There is no water stain, and no florist."
+@export var smell := "Fresh lilies."
 
 
 func _ready() -> void:

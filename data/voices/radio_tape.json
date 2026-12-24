@@ -1,13 +1,12 @@
 {
   "lines": {
-    "clip_1": {"voice": "am_fenrir", "effect": "tape", "speed": 0.88, "say": "Every night around midnight,", "text": "every night around midnight,"},
-    "clip_2": {"voice": "am_fenrir", "effect": "tape", "speed": 0.88, "say": "I lock all the doors", "text": "I lock all the doors"},
-    "clip_3": {"voice": "am_fenrir", "effect": "tape", "speed": 0.88, "say": "Because somebody asked me to,", "text": "because somebody asked me to,"},
-    "clip_4": {"voice": "am_fenrir", "effect": "tape", "speed": 0.88, "say": "The elevator comes up empty", "text": "the elevator comes up empty"},
-    "clip_5": {"voice": "am_fenrir", "effect": "tape", "speed": 0.88, "say": "My wife says", "text": "my wife says"},
-    "clip_6": {"voice": "am_fenrir", "effect": "tape", "speed": 0.88, "say": "When the music stops,", "text": "when the music stops,"},
-    "clip_7": {"voice": "am_fenrir", "effect": "tape", "speed": 0.88, "say": "There's one more light on", "text": "there's one more light on"},
-    "clip_8": {"voice": "am_fenrir", "effect": "tape", "speed": 0.88, "say": "And I tell it good night.", "text": "and I tell it good night."},
-    "clip_9": {"voice": "af_nicole", "effect": "tape", "speed": 0.85, "text": "Good night, Walter. Leave that one on."}
+    "clip_1": {"voice": "am_fenrir", "effect": "tape", "speed": 0.88, "text": "every night around midnight,", "say": "Every night around midnight,"},
+    "clip_2": {"voice": "am_fenrir", "effect": "tape", "speed": 0.88, "text": "I lock all the doors", "say": "I lock all the doors"},
+    "clip_3": {"voice": "am_fenrir", "effect": "tape", "speed": 0.88, "text": "unless somebody is working late,", "say": "Unless somebody is working late,"},
+    "clip_4": {"voice": "am_fenrir", "effect": "tape", "speed": 0.88, "text": "I check the elevator.", "say": "I check the elevator."},
+    "clip_5": {"voice": "am_fenrir", "effect": "tape", "speed": 0.88, "text": "My wife says I work too much.", "say": "My wife says I work too much."},
+    "clip_6": {"voice": "am_fenrir", "effect": "tape", "speed": 0.88, "text": "I keep the radio on for the music,", "say": "I keep the radio on for the music,"},
+    "clip_7": {"voice": "am_fenrir", "effect": "tape", "speed": 0.88, "text": "and I change any light that's out.", "say": "And I change any light that's out."},
+    "clip_8": {"voice": "am_fenrir", "effect": "tape", "speed": 0.88, "text": "and I say good night.", "say": "And I say good night."}
   }
 }

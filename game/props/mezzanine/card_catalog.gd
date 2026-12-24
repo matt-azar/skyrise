@@ -5,12 +5,12 @@ extends Prop
 const COLUMNS := 4
 const ROWS := 3
 const CARDS: Array[Array] = [
-	["A - Be", "ATRIUM. See HALL. See also ECHO."], ["Bi - Co", "BRIDGE, mezzanine. Added after the plans were approved. By whom: see H."],
-	["Cu - El", "ELEVATORS. Five. (Six: see SHAFT.)"], ["Em - F", "EMPTY, building when. 0 references."],
-	["G - Ha", "HALE, CORWIN, architect. B. 1911. D. 1966. Attended the opening, 1971."], ["He - I", "IVY. No card. The next card has been moved forward to fill the gap."],
-	["J - Le", "LETTERS, returned. Shelf 9. The shelves stop at 8."], ["Li - M", "MEZZANINE. See where you are standing."],
-	["N - O", "OPENING DAY. Photographs, 1. People in photographs, 0."], ["P - Sh", "SHAFT, sixth. Withdrawn."],
-	["Si - T", "TENANTS, list of. Checked out. Due back 3 March 1974."], ["U - Z", "VISITORS. One. Date due: today."],
+	["A - Be", "ATRIUM. See HALL."], ["Bi - Co", "BRIDGE, mezzanine. Plans, 2 sheets. Drawer 14."],
+	["Cu - El", "ELEVATORS. Makers' manuals, 5 volumes. Shelf 3."], ["Em - F", "FIRE SAFETY. City regulations, 1968. Shelf 2."],
+	["G - Ha", "HALE, CORWIN, architect. B. 1911, d. 1966. Letters, 1 volume."], ["He - I", "INTERIORS, lobby. Color samples, 1 box. Shelf 6."],
+	["J - Le", "LEASES. Not held here. Ask at the front desk."], ["Li - M", "MEZZANINE. Opening brochure, 1970."],
+	["N - O", "OPENING DAY. Photographs, 1 folder. Shelf 5."], ["P - Sh", "SHAFTS. Survey of 1969, 1 folder. On loan."],
+	["Si - T", "TENANTS, list of. On loan. Due 3 March 1974."], ["U - Z", "WINDOWS. Glazing contract, 1967. Shelf 4."],
 ]
 
 var _drawers: Array[Node3D] = []

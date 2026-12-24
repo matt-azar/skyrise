@@ -2,8 +2,8 @@ extends Prop
 ## The great searchlight. The desk stands by the railing, and the lamp hangs from
 ## a ring rail over it, so it can shine into any cell on any tier.
 ##
-## Where the beam rests for a while, the cell may answer: with a sound, or by
-## sending back as many flashes as it was sent.
+## Every cell has a small lamp that repeats the signals it is sent. When the beam
+## rests on a cell, that lamp flashes as often as the shutter did.
 
 signal answered(number: int, flashes: int)
 
@@ -15,7 +15,6 @@ const TURN := 0.75 # Radians a second, at most.
 const REST := 2.6 # Seconds of stillness before an answer.
 const CELL_OUT := 13.0
 const FILTERS: Array[Array] = [["Clear", "fff0cc"], ["Amber", "ffa838"], ["Red", "ff3626"], ["Green", "46ff84"], ["Blue", "5a86ff"]]
-const SOUNDS: Array[Array] = [["security_lamp_knock", "Two knocks come back."], ["security_lamp_scrape", "A chair moves."], ["security_lamp_tap", "Somebody taps a pencil, four times."]]
 
 var is_on := true
 var color := 0
@@ -44,7 +43,7 @@ var _hum: AudioStreamPlayer3D
 var _gear: AudioStreamPlayer3D
 var _speed := Vector2.ZERO
 var _still := 0.0
-var _is_done := false # This cell has had its say.
+var _is_done := false # This cell has answered.
 var _cell: Dictionary = {}
 var _busy := false
 
@@ -233,27 +232,15 @@ func _process(delta: float) -> void:
 		_answer(_cell, flashes)
 
 
-## Vacant cells send one flash too many. So does 51, and it does not wait to be
-## sent any.
+## The lamp in 51 has a fault, and flashes once too often.
 func _answer(cell: Dictionary, sent: int) -> void:
+	if sent == 0:
+		return
 	var number := int(cell.number)
-	var is_vacant := int(cell.count) == 0
-	var back := 0
-	if number == 51:
-		back = sent + 1
-	elif sent > 0:
-		back = sent + (1 if is_vacant else 0)
-	elif is_vacant:
-		return # Nobody is there.
+	var back := sent + (1 if number == 51 else 0)
 	if number not in heard:
 		heard.append(number)
 	var spot := transform.affine_inverse() * (_net.place_of(cell) * Vector3(0.5, 1.4, 0.2))
-	if back == 0:
-		var reply: Array = SOUNDS[number % SOUNDS.size()]
-		sound(reply[0], spot, 4.0)
-		Captions.say(self, reply[1])
-		answered.emit(number, 0)
-		return
 	_busy = true
 	_spark.position = _net.place_of(cell) * Vector3(0.95, 2.45, 1.16)
 	for i: int in back:
@@ -265,7 +252,6 @@ func _answer(cell: Dictionary, sent: int) -> void:
 		if not is_inside_tree():
 			return
 	_busy = false
-	Captions.say(self, "Cell %d: %s." % [number, "one flash" if back == 1 else "%d flashes" % back])
 	answered.emit(number, back)
 
 

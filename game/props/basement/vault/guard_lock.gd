@@ -38,10 +38,10 @@ func _on_used(player: Player) -> void:
 		Facts.put(TURNED, true)
 		sound("vault_key")
 		sound("vault_bolts", Vector3.ZERO, -4.0, 1.3)
-		Captions.say(self, "All down the wall, a thousand little clicks.")
+		Captions.say(self, "The guard's locks are open on every box.")
 	else:
 		sound("hotel_locked", Vector3.ZERO, -12.0)
-		Captions.say(self, "It wants the guard's key.")
+		Captions.say(self, "You need the guard's key.")
 	_show()
 
 

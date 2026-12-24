@@ -58,7 +58,7 @@ def stairs():
     p.text("KEHOE", 40, 82, 118, WHITE, widest=520)
     p.text("vs. THE STAIRS", 42, 176, 62, INK, widest=516)
     p.rect(0, 774, W, H, WHITE)
-    p.text("20 FLOORS. 1 KNEE. NO ELEVATOR.", 40, 816, 28, INK, "bold", 520)
+    p.text("CHARITY CLIMB. 20 FLOORS.", 40, 816, 28, INK, "bold", 520)
     p.text("Saturday, March 9, 1974    Lapwing Athletic Club", 40, 858, 22, INK, "sign", 520)
     p.save("fight_stairs")
 
@@ -79,7 +79,7 @@ def gerald():
     p.rect(0, 754, W, H, ORANGE)
     p.text("GERALD", 40, 82, 118, WHITE, widest=520)
     p.text("vs. EVERYBODY", 42, 814, 66, WHITE, widest=516)
-    p.text("Nightly. Never lost. Never left.", 44, 868, 25, INK, "bold", 516)
+    p.text("Three rounds. Sign up with Rooster.", 44, 868, 25, INK, "bold", 516)
     p.save("fight_gerald")
 
 
@@ -88,8 +88,8 @@ def tuesday():
     p.rect(0, 0, W, 250, ORANGE)
     p.text("TUESDAY", 40, 84, 110, WHITE, widest=520)
     p.text("FIGHT CARD", 42, 182, 74, INK, widest=516)
-    rows = [("MARROW", "OKORO", "3 rounds, then dinner"), ("FENN", "KEHOE", "She floats. He does not."),
-            ("BELL", "MR. ABEL", "Arm wrestling. Seated."), ("NO. 0064", "TO BE FOUND", "Bring your own light.")]
+    rows = [("MARROW", "OKORO", "3 rounds"), ("FENN", "KEHOE", "3 rounds"),
+            ("BELL", "MR. ABEL", "Arm wrestling"), ("PARK", "LUND", "3 rounds")]
     for i, (left, right, note) in enumerate(rows):
         y = 316 + i * 128
         p.text(left, 44, y, 44, INK, "bold", 220)
@@ -110,7 +110,7 @@ def breathe():
         p.disc(300, 420, 264 - i * 38, color)
     p.text("in", 300, 420, 40, WHITE, "round", anchor="mm")
     p.text("BREATHE", 300, 770, 100, INK, "round", 500, "mm")
-    p.text("The rest of it can wait.", 300, 838, 27, COBALT, "sign", anchor="mm")
+    p.text("Tuesdays and Fridays at 6.", 300, 838, 27, COBALT, "sign", anchor="mm")
     p.save("studio_breathe")
 
 

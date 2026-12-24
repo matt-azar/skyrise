@@ -17,30 +17,30 @@ const PAPER := "#e9dfc4 r0.9"
 ## One for each drawer, row by row: the label, then a kind of seed or the name
 ## of a thing, then what is said about it.
 const DRAWERS: Array[Array] = [
-	["Twine", "twine", "Green twine. Enough to go around the building once."],
+	["Twine", "twine", "Two balls of twine."],
 	["Nightglass poppy", "nightglass_poppy"],
-	["Labels, blank", "labels", "They are all filled in, in the same neat hand."],
+	["Labels, blank", "labels", "Plant labels. Four of them are filled in."],
 	["Slow bell", "slow_bell"],
-	["Corks", "corks", "Corks. One has been bitten."],
+	["Corks", "corks", "Corks for the seed vials."],
 	["Tin rose", "tin_rose"],
 	["Paper lantern", "paper_lantern"],
-	["Moths", "moth", "One moth, asleep on a square of felt."],
+	["Moths", "moth", "A dead moth on a square of felt."],
 	["Moon bean", "moon_bean"],
 	["Keys, misc.", "key", ""],
-	["Pencils", "pencils", "Five stubs, all sharpened today."],
+	["Pencils", "pencils", "Five pencil stubs."],
 	["Widow's marigold", "widows_marigold"],
-	["Weights", "weights", "Brass weights. The smallest is missing, or very small."],
+	["Weights", "weights", "Brass weights. The smallest is missing."],
 	["Sleeping fern", "sleeping_fern"],
 	["Lunch", "lunch", ""],
 	["", "nameless"],
 	["Sealing wax", "wax", "Green wax and a seal with a tree on it."],
 	["Buttons", "buttons", "Coat buttons. No two match."],
-	["Bulbs, tulip", "bulbs", "Light bulbs, wrapped in tissue. Somebody's joke."],
+	["Bulbs, tulip", "bulbs", "Light bulbs, wrapped in tissue."],
 	["Photographs", "photograph", "A photograph of this cabinet. In it, this drawer is open."],
-	["Drawers, small", "cabinet", "A tiny cabinet with 24 drawers. One of them is open."],
+	["Drawers, small", "cabinet", "A small model of this cabinet. One of its drawers is open."],
 	["Feathers", "feathers", "Gray feathers, tied up by size."],
-	["Marbles", "marbles", "They roll toward the tree."],
-	["Do not open", "nothing", "Empty. It smells of rain."],
+	["Marbles", "marbles", "Six glass marbles."],
+	["Do not open", "nothing", "The drawer is empty."],
 ]
 
 var _fronts: MultiMesh
@@ -184,7 +184,7 @@ func _touch(number: int, player: Player) -> void:
 		key.verb = "Try it"
 		key.on_use = func(by: Player) -> void:
 			Sounds.play(by.camera, "click", Vector3(0, -0.1, -0.3), -10.0, 1.6)
-			Captions.say(by, "It fits nothing here. It turns anyway.")
+			Captions.say(by, "It does not fit any lock here.")
 		hands.take(key)
 	elif what == "lunch":
 		var lunch := Held.new(&"greenhouse_lunch", "Sandwich", Vector3(0.11, 0.05, 0.1))
@@ -193,10 +193,10 @@ func _touch(number: int, player: Player) -> void:
 		lunch.verb = "Eat"
 		lunch.on_use = func(by: Player) -> void:
 			Sounds.play(by.camera, "bite", Vector3(0, -0.1, -0.2), -6.0)
-			Captions.say(by, "Cheese and pickle. Made this morning.")
+			Captions.say(by, "It is cheese and pickle.")
 			Hands.of(by).discard()
 		hands.take(lunch)
-		Captions.say(self, "Someone's lunch, in waxed paper. Still fresh.")
+		Captions.say(self, "A sandwich in waxed paper. The bread is fresh.")
 	else:
 		sound("click", _home(number), -18.0, 0.8)
 		Captions.say(self, DRAWERS[number][2])
@@ -246,7 +246,7 @@ func _put_twine(to: Node3D) -> void:
 
 
 func _put_labels(to: Node3D) -> void:
-	var names: Array[String] = ["Ivy", "Ivy", "Ivy", "Ivy"]
+	var names: Array[String] = ["Mint", "Sage", "Fern", "Taro"]
 	for i: int in names.size():
 		var tag := pivot(Vector3((i - 1.5) * 0.007, 0.004 + i * 0.0025, -0.04 + i * 0.026), to)
 		tag.rotation.y = sin(i * 2.0) * 0.2

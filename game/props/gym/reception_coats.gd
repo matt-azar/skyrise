@@ -1,8 +1,7 @@
 extends Prop
-## Coat hooks. Two things hang there, and either can be worn out to the rain
-## that never comes in. Anything small the player carries can be hung up too.
+## Coat hooks. Two things hang there, and either can be worn. Anything small the player carries can be hung up too.
 
-const COATS: Array[Array] = [[1, "Raincoat", "#e3b53a r0.45", "Two ticket stubs and a rubber duck's receipt."], [4, "Track top", "#1f57b8 r0.8", "LAPWING across the back. The pocket has a whistle's worth of lint."]]
+const COATS: Array[Array] = [[1, "Raincoat", "#e3b53a r0.45", "There are two ticket stubs in the pocket."], [4, "Track top", "#1f57b8 r0.8", "It says LAPWING across the back. The pockets are empty."]]
 
 var gone: Array = []
 

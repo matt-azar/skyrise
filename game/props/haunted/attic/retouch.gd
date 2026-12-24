@@ -30,7 +30,7 @@ func _ready() -> void:
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(func() -> void:
 		set_process(true)
-		Captions.say(self, "Two sitters, on two plates. One of them is about to be a ghost."))
+		Captions.say(self, "There are two plates on the glass, one over the other."))
 	_station.finished.connect(func() -> void: set_process(false))
 	_show()
 	set_process(false)
@@ -59,8 +59,8 @@ func make_print() -> void:
 	if _wanted > 0.5:
 		_made += 1
 		var good := absf(slide.x) > 0.24 and absf(slide.x) < 0.72 and slide.y > -0.3 and slide.y < 0.4
-		Captions.say(self, ("“The late, with you.” Five dollars." if _made < 3 else "That is how it is done. All of them.") if good
-				else "The dead do not usually sit on people's laps. Slide it aside.")
+		Captions.say(self, "A print of “The late, with you,” five dollars." if good
+				else "The spirit covers the sitter. Slide it aside.")
 
 
 func _process(delta: float) -> void:

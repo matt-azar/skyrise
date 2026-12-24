@@ -40,7 +40,7 @@ func pump(player: Player) -> void:
 		held.data["water"] = 1.0
 		held.data["filled"] = true
 		Hands.of(player).describe()
-		Captions.say(self, "Filled. It has been in the cask since Nantucket, and tastes of the journey.")
+		Captions.say(self, "Filled with water.")
 	await get_tree().create_timer(1.1, false).timeout
 	if is_inside_tree():
 		_water.hide()

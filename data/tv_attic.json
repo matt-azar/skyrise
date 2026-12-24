@@ -1,138 +1,136 @@
 {
   "guests": [
     {"name": "A. Pell", "line": "weather, twice"},
-    {"name": "The Marlow Twins", "line": "we only brought one", "ink": "7a2a22"},
-    {"name": "Dr. Oona Fisk", "line": "Say When. I did not say when."},
+    {"name": "The Marlow Twins", "line": "singing, 2 songs", "ink": "7a2a22"},
+    {"name": "Dr. Oona Fisk", "line": "author, \"The Harbor in Winter\""},
     {"name": "Bert", "line": "delivering sandwiches", "ink": "303030"},
     {"name": "Senator (retired)", "line": "lovely lamps"},
-    {"name": "Ivy", "line": "I'll wait here", "font": "script", "ink": "3f6a3a"},
-    {"name": "Captain Lund", "line": "told it all, nobody asked"},
+    {"name": "Captain Lund", "line": "ferry service, retired"},
     {"name": "Theo, age 7", "line": "I MET THE MOON", "ink": "c9652a"},
-    {"name": "Ivy", "line": "still here", "font": "script", "ink": "3f6a3a"},
-    {"name": "R. Osei", "line": "was told five minutes"}
+    {"name": "R. Osei", "line": "with Dr. Fisk"}
   ],
   "hellos": {
-    "owl": ["Whisper, please. Hello.", "Your card has expired. So have you, nearly.", "Welcome back. It was due yesterday."],
-    "moth": ["Oh! Hello. Is that lamp on? I can feel it being on.", "Good evening. It is raining somewhere. I checked."],
-    "pigeon": ["Evening. Which floor?", "Coo. Mind the step. There isn't one."],
-    "moon": ["You came back!", "Is it bedtime there too?", "Shh. I'm pretending to be asleep."]
+    "owl": ["Whisper, please. Hello.", "Your library card has expired.", "Welcome. That book was due yesterday."],
+    "moth": ["Oh! Hello. Is that lamp on?", "Good evening. I brought my raincoat, in case."],
+    "pigeon": ["Evening. Which floor?", "Coo. Mind the step."],
+    "moon": ["Hello!", "Is it bedtime yet?", "Shh. I'm pretending to be asleep."]
   },
   "scenes": [
     { "id": "attic", "title": "The Attic Window", "backdrop": "attic",
       "lines": {
         "owl": [
-          {"say": "Everything up here was put away by somebody.", "by": "moth", "reply": "Who?"},
+          {"say": "Who left this trunk open?", "by": "moth", "reply": "I was looking for my hat."},
           {"say": "I have catalogued the dust. Alphabetically.", "by": "pigeon", "reply": "Under D?"},
           {"say": "Quiet hours begin when the window goes dark."} ],
         "moth": [
           {"say": "I only came in to get out of the light.", "by": "moon", "reply": "Sorry."},
-          {"say": "There is a coat in that trunk that is not mine yet."},
-          {"say": "Is the window looking at us, or are we looking at it?", "by": "owl", "reply": "Shh. Both."} ],
+          {"say": "There is a very nice coat in that trunk. It looks delicious."},
+          {"say": "Could somebody close the curtain?", "by": "owl", "reply": "It is a round window. It has no curtain."} ],
         "pigeon": [
-          {"say": "Nobody gets up here without passing me.", "by": "moth", "reply": "Somebody is up here."},
-          {"say": "I hold the door. The door holds the house. Coo."},
+          {"say": "Nobody gets up here without passing me.", "by": "moth", "reply": "I came in through the window."},
+          {"say": "I hold the door all day. Coo."},
           {"say": "Any luggage for the attic?", "by": "moon", "reply": "Just me!"} ],
         "moon": [
           {"say": "I live in the window. It's round, like me."},
-          {"say": "Say good night to the trunk. It says it back.", "by": "owl", "reply": "It does not."},
-          {"say": "Who has a hand in me?", "by": "moth", "reply": "It's rude to ask."} ]
+          {"say": "I said good night to the trunk.", "by": "owl", "reply": "That was polite of you."},
+          {"say": "I'm not tired at all!", "by": "moth", "reply": "You are yawning."} ]
       },
       "show": [
-        {"who": "owl", "say": "Settle down, everyone. Somebody has come to watch."},
-        {"who": "moon", "say": "Only one?"},
-        {"who": "pigeon", "say": "One is a full house, if it's the right one."},
-        {"who": "moth", "say": "They look nice. They look like the last one."},
+        {"who": "owl", "say": "Settle down, everyone. It is time for the show."},
+        {"who": "moon", "say": "Can we do the one about the pillow?"},
+        {"who": "pigeon", "say": "We did that one yesterday."},
+        {"who": "moth", "say": "I liked it. I ate the pillow."},
         {"who": "owl", "say": "Good night, Attic Window."},
-        {"who": "moon", "say": "Good night, whoever is sitting there."} ] },
+        {"who": "moon", "say": "Good night, everybody!"} ] },
     { "id": "rooftops", "title": "Up on the Roof", "backdrop": "rooftops",
       "lines": {
         "owl": [
           {"say": "The city is a shelf. Please return it as you found it."},
-          {"say": "I count the lit windows. Tonight there is one.", "by": "pigeon", "reply": "Which one?"} ],
+          {"say": "I am counting the lit windows.", "by": "pigeon", "reply": "You will need more wings."} ],
         "moth": [
           {"say": "All those lamps. I feel faint.", "by": "owl", "reply": "Look at the water tower instead."},
-          {"say": "The sun has been setting for quite some time.", "by": "moon", "reply": "It's waiting for me."} ],
+          {"say": "The sun is going down.", "by": "moon", "reply": "Then it's my turn!"} ],
         "pigeon": [
           {"say": "My cousins live here. They don't work.", "by": "moth", "reply": "I envy them."},
           {"say": "Fine view. I hold the door to it."} ],
         "moon": [
           {"say": "When do I get to go up?", "by": "owl", "reply": "At six. It is nearly six."},
-          {"say": "I can see my house from here! It's the same house."} ]
+          {"say": "I can see my house from here!"} ]
       },
       "show": [
         {"who": "pigeon", "say": "Six o'clock soon."},
         {"who": "moon", "say": "Is it six now?"},
         {"who": "pigeon", "say": "No."},
         {"who": "moon", "say": "Is it six now?"},
-        {"who": "owl", "say": "It has been nearly six all day, dear."},
+        {"who": "owl", "say": "Six o'clock comes after five, dear."},
         {"who": "moth", "say": "I don't mind. I like it just before the lamps."} ] },
     { "id": "library", "title": "The Library After Hours", "backdrop": "library",
       "lines": {
         "owl": [
-          {"say": "Somebody has borrowed the last page of every book.", "by": "moon", "reply": "I wanted to know how they end!"},
-          {"say": "This one is about you. It is not finished."},
-          {"say": "Overdue. Overdue. Overdue. Ah: due."} ],
+          {"say": "Somebody has folded down the page corners.", "by": "moon", "reply": "I wanted to find my place!"},
+          {"say": "This one is about owls. I have read it nine times."},
+          {"say": "Overdue. Overdue. Overdue. This one is due today."} ],
         "moth": [
           {"say": "I ate chapter four. I am sorry. It was very dry."},
           {"say": "Do you have anything about lamps? For a friend.", "by": "owl", "reply": "Aisle nine. Bring sunglasses."} ],
         "pigeon": [
-          {"say": "I'd like a book with a door in it.", "by": "owl", "reply": "They all have doors in them."},
+          {"say": "I'd like a book with a door in it.", "by": "owl", "reply": "Try carpentry. Aisle three."},
           {"say": "No running. No smoking. No flying, sir.", "by": "moth", "reply": "I was falling."} ],
         "moon": [
-          {"say": "Read me the one with the attic.", "by": "owl", "reply": "You are in it."},
-          {"say": "I can't read. I just shine on it."} ]
+          {"say": "Read me the one with the boat.", "by": "owl", "reply": "We finished it on Monday."},
+          {"say": "I can't read yet. I like the pictures."} ]
       },
       "show": [
         {"who": "moon", "say": "Tell the one about the building."},
-        {"who": "owl", "say": "Once there was a building with a light on every floor."},
-        {"who": "moth", "say": "And nobody home?"},
-        {"who": "owl", "say": "And somebody just arrived."},
-        {"who": "pigeon", "say": "I'd have remembered letting them in."},
-        {"who": "moon", "say": "What happens next?"},
-        {"who": "owl", "say": "The page is out on loan."} ] },
+        {"who": "owl", "say": "Once there was a tall building with an owl on the roof."},
+        {"who": "moth", "say": "Were there lamps?"},
+        {"who": "owl", "say": "A great many lamps."},
+        {"who": "pigeon", "say": "Who held the door?"},
+        {"who": "moon", "say": "And was there a moon?"},
+        {"who": "owl", "say": "There was. He would not go to bed."} ] },
     { "id": "lobby", "title": "Going Up", "backdrop": "lobby",
       "lines": {
         "owl": [
           {"say": "Forty-five, please. I left a book up there."},
-          {"say": "The stairs are for people in a hurry.", "by": "pigeon", "reply": "Nobody is in a hurry."} ],
+          {"say": "I will take the stairs.", "by": "pigeon", "reply": "There are nine hundred of them, ma'am."} ],
         "moth": [
           {"say": "It is so bright in that little box.", "by": "pigeon", "reply": "It's an elevator, sir."},
           {"say": "Going up. That is the wrong way for a moth."} ],
         "pigeon": [
-          {"say": "Which floor? There are more than there were."},
-          {"say": "I press the button. It does the rest.", "by": "moon", "reply": "Does it like you?"},
-          {"say": "Mind the doors. They mind you."} ],
+          {"say": "Which floor, please?"},
+          {"say": "I press the button. It does the rest.", "by": "moon", "reply": "Can I press it?"},
+          {"say": "Mind the doors, please."} ],
         "moon": [
           {"say": "Up! Up! Up!", "by": "pigeon", "reply": "That's as high as it goes, kid."},
           {"say": "Ding! I love that bit."} ]
       },
       "show": [
         {"who": "pigeon", "say": "Going up."},
-        {"who": "moon", "say": "Is somebody already in there?"},
-        {"who": "pigeon", "say": "They got off just before you looked."},
-        {"who": "moth", "say": "Which floor?"},
-        {"who": "pigeon", "say": "This one."},
-        {"who": "owl", "say": "Shh. Then they can hear us."} ] },
+        {"who": "moon", "say": "Can I press the button?"},
+        {"who": "pigeon", "say": "One button. Which floor?"},
+        {"who": "moon", "say": "All of them!"},
+        {"who": "pigeon", "say": "Every time, kid."},
+        {"who": "owl", "say": "I should have taken the stairs."} ] },
     { "id": "moon", "title": "A Door on the Moon", "backdrop": "moon",
       "lines": {
         "owl": [
-          {"say": "No sound in space. Finally."},
-          {"say": "Who left a door here?", "by": "pigeon", "reply": "I'll hold it."} ],
+          {"say": "There is no sound in space. How pleasant."},
+          {"say": "Who put a door here?", "by": "pigeon", "reply": "I'll hold it."} ],
         "moth": [
           {"say": "So this is the big lamp. It's off. How restful.", "by": "moon", "reply": "It's my mother."},
           {"say": "I brought my raincoat. One never knows."} ],
         "pigeon": [
           {"say": "No bell. No desk. No tips."},
-          {"say": "The door opens both ways. I checked both.", "by": "moth", "reply": "What was there?"} ],
+          {"say": "The door opens both ways.", "by": "moth", "reply": "Is there a draft?"} ],
         "moon": [
           {"say": "It's just like home but quieter."},
           {"say": "I left the light on for you.", "by": "pigeon", "reply": "We know, kid. Everyone can see it."} ]
       },
       "show": [
         {"who": "moth", "say": "It is very quiet here."},
-        {"who": "moon", "say": "It's always quiet. That's how you can hear them clap."},
-        {"who": "pigeon", "say": "Nobody's clapping."},
-        {"who": "moon", "say": "Listen."},
+        {"who": "moon", "say": "There's no air. Miss Overdue told me."},
+        {"who": "pigeon", "say": "Then how are we talking?"},
+        {"who": "moon", "say": "Very loudly!"},
         {"who": "owl", "say": "Good night, Moon. Good night, door."},
         {"who": "pigeon", "say": "Coo. I'll lock up."} ] }
   ]

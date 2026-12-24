@@ -4,7 +4,7 @@
       {"id": "boroughs", "q": "How many boroughs make up New York City?", "a": ["Five", "Four", "Six", "Seven"]},
       {"id": "mainland", "q": "Which borough is mostly on the mainland?", "a": ["The Bronx", "Queens", "Brooklyn", "Manhattan"]},
       {"id": "hudson", "q": "Which river runs down the west side of Manhattan?", "a": ["The Hudson", "The Harlem", "The Delaware", "The East River"]},
-      {"id": "strait", "q": "The East River is not really a river. What is it?", "a": ["A tidal strait", "A canal", "A lake", "A very long puddle"]},
+      {"id": "strait", "q": "The East River is not really a river. What is it?", "a": ["A tidal strait", "A canal", "A lake", "A reservoir"]},
       {"id": "liberty_green", "q": "Why is the Statue of Liberty green?", "a": ["Its copper weathered", "It was painted", "It is covered in moss", "It is made of jade"]},
       {"id": "broadway", "q": "Which of these runs at a slant across the Manhattan grid?", "a": ["Broadway", "Fifth Avenue", "42nd Street", "Lexington Avenue"]},
       {"id": "schist", "q": "What rock lies under the towers of midtown Manhattan?", "a": ["Schist", "Chalk", "Coal", "Pumice"]},
@@ -21,7 +21,7 @@
       {"id": "safety", "q": "Which invention made passenger elevators safe?", "a": ["The safety brake", "The mirror", "The bell", "The folding gate"]},
       {"id": "stories", "q": "How many stories does the Empire State Building have?", "a": ["102", "77", "89", "120"]},
       {"id": "opened", "q": "In which year did the Empire State Building open?", "a": ["1931", "1901", "1951", "1971"]},
-      {"id": "curtain", "q": "What do builders call an outer wall that holds up only itself?", "a": ["A curtain wall", "A shy wall", "A paper wall", "A party wall"]},
+      {"id": "curtain", "q": "What do builders call an outer wall that holds up only itself?", "a": ["A curtain wall", "A garden wall", "A paper wall", "A party wall"]},
       {"id": "chicago", "q": "The Home Insurance Building was an early skyscraper. Which city was it in?", "a": ["Chicago", "New York", "Boston", "Philadelphia"]},
       {"id": "flatiron", "q": "Seen from above, what shape is the Flatiron Building?", "a": ["A triangle", "A circle", "A square", "A cross"]},
       {"id": "damper", "q": "Why do some towers have a huge weight near the top?", "a": ["To calm the swaying", "To hold down the roof", "To ring the hours", "To store water"]},
@@ -58,9 +58,9 @@
       {"id": "bones", "q": "About how many bones does an adult person have?", "a": ["206", "106", "306", "26"]},
       {"id": "sunlight", "q": "How long does sunlight take to reach the Earth?", "a": ["About eight minutes", "About eight seconds", "About eight hours", "No time at all"]},
       {"id": "diamond", "q": "Which mineral scores ten on the scale of hardness?", "a": ["Diamond", "Quartz", "Talc", "Topaz"]},
-      {"id": "dry_ice", "q": "What is dry ice made of?", "a": ["Carbon dioxide", "Salt water", "Nitrogen", "Very old ice"]},
+      {"id": "dry_ice", "q": "What is dry ice made of?", "a": ["Carbon dioxide", "Salt water", "Nitrogen", "Frozen salt"]},
       {"id": "uranus", "q": "Which planet spins almost on its side?", "a": ["Uranus", "Mars", "Jupiter", "Mercury"]},
-      {"id": "barometer", "q": "What does a barometer measure?", "a": ["Air pressure", "Wind speed", "Rainfall", "Boredom"]},
+      {"id": "barometer", "q": "What does a barometer measure?", "a": ["Air pressure", "Wind speed", "Rainfall", "Sunlight"]},
       {"id": "octopus", "q": "How many hearts does an octopus have?", "a": ["Three", "One", "Eight", "Two"]},
       {"id": "boil", "q": "At sea level, water boils at how many degrees Fahrenheit?", "a": ["212", "100", "180", "451"]},
       {"id": "red_cells", "q": "Which cells carry oxygen around your body?", "a": ["Red blood cells", "White blood cells", "Nerve cells", "Skin cells"]},
@@ -87,12 +87,12 @@
     ] }
   ],
   "odd": [
-    {"id": "time", "q": "What time is it?", "a": ["5:59", "5:59", "5:59", "5:59"]},
-    {"id": "people", "q": "How many people are in this studio?", "a": ["One", "One", "One", "Not one"]},
-    {"id": "podium", "q": "Who is standing at podium one?", "a": ["Ivy", "Ivy", "Nobody", "Ivy"]},
-    {"id": "forgot", "q": "What did you forget on the way up?", "a": ["Your coat", "The stove", "The door", "It will come to you"]},
-    {"id": "clapping", "q": "How long has the audience been here?", "a": ["Not long", "Since you came in", "Since before that", "They left"]},
-    {"id": "floor", "q": "Which floor is yours?", "a": ["This one", "This one", "This one", "The next one"]}
+    {"id": "time", "q": "What is the best time of day?", "a": ["Early morning", "Noon", "Late afternoon", "Midnight"]},
+    {"id": "people", "q": "How many people make a good dinner party?", "a": ["Four", "Six", "Eight", "Twelve"]},
+    {"id": "podium", "q": "What makes the best subway seat?", "a": ["By the door", "By the window", "At the end", "Standing"]},
+    {"id": "forgot", "q": "What do people forget most when they pack?", "a": ["A toothbrush", "Socks", "The tickets", "A sweater"]},
+    {"id": "clapping", "q": "How long should a standing ovation last?", "a": ["Ten seconds", "Half a minute", "A minute", "Until the lights come up"]},
+    {"id": "floor", "q": "Which floor of a building is best to live on?", "a": ["The second", "The tenth", "The top", "The first"]}
   ],
   "express": [
     {"id": "hudson", "q": "The Hudson River flows past Manhattan.", "true": true},
@@ -124,9 +124,7 @@
     {"id": "older", "q": "Broadway is older than the numbered streets it crosses.", "true": true},
     {"id": "words", "q": "The word level reads the same backward.", "true": true},
     {"id": "ground", "q": "An elevator car usually weighs less than its cables can hold.", "true": true},
-    {"id": "saturn", "q": "Saturn is the only planet with a moon.", "true": false},
-    {"id": "came", "q": "You came here by elevator.", "either": true},
-    {"id": "before", "q": "You have played this before.", "either": true}
+    {"id": "saturn", "q": "Saturn is the only planet with a moon.", "true": false}
   ],
   "wheel": [
     {"id": "fondue", "name": "FONDUE SET"},
@@ -139,7 +137,7 @@
     {"id": "again", "name": "SPIN AGAIN"},
     {"id": "scarf", "name": "A LONG SCARF"},
     {"id": "melon", "name": "ONE MELON"},
-    {"id": "chair", "name": "A SEAT"},
+    {"id": "chair", "name": "A CHAIR"},
     {"id": "key", "name": "A KEY"},
     {"id": "umbrella", "name": "UMBRELLA"},
     {"id": "photo", "name": "A PHOTO"},
@@ -147,19 +145,19 @@
     {"id": "weekend", "name": "A WEEKEND"}
   ],
   "jokes": [
-    "What did the elevator say to the stairs? Nothing. They do not speak.",
-    "I asked for a room with a view. They gave me a window and a chair, and they turned the chair around.",
-    "My doctor told me to take the stairs. I said, take them where?",
-    "A man walks into a studio. That is all we have on him.",
-    "You have been a wonderful audience. You still are. Please, sit back down."
+    "What did the elevator say to the doctor? I think I am coming down with something.",
+    "I asked for a room with a view. They gave me a room, and a postcard.",
+    "I quit my job at the calendar factory. I took one day off and they were furious.",
+    "My wife says I never listen. At least, I think that is what she said.",
+    "I used to be a tap dancer. I kept falling in the sink."
   ],
   "climbs": [
     ["IVY", 100],
-    ["IVY", 100],
-    ["IVY", 99],
+    ["W. TATE", 91],
+    ["MARGE", 82],
     ["DEL", 74],
     ["ROSE M.", 61],
-    ["IVY", 59],
+    ["SAL", 59],
     ["TED", 45],
     ["GUS", 12]
   ]

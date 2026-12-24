@@ -17,13 +17,13 @@ func _ready() -> void:
 func _search(which: int, by: Player) -> void:
 	sound("hotel_sheet", Vector3(0, 1.1, 0.1), -24.0, 1.8)
 	if which == 0:
-		Captions.say(self, "A key tag for 4042. It is from this hotel." if backward else "A key tag for 2404. The room number has been scratched out and written in again.")
+		Captions.say(self, "A key tag for %s." % number)
 		return
 	if kept.get("given", false) or shared().get("harrow_piece", false) or Hands.has(self, "jigsaw_piece"):
-		Captions.say(self, "Empty now, and a little damp.")
+		Captions.say(self, "The pocket is empty.")
 		return
 	if backward:
-		Captions.say(self, "A note. It says: You were right about the pocket.")
+		Captions.say(self, "The pocket is empty.")
 		return
 	Hands.of(by).take(HotelJigsaw.make_piece())
-	Captions.say(self, "One piece of a jigsaw. It has a red window on it.")
+	Captions.say(self, "There is a jigsaw piece in the pocket. It shows a red window.")

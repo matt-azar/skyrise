@@ -193,7 +193,7 @@ func grab() -> void:
 	if carried < 0:
 		var found := under_hook()
 		if found < 0:
-			_station.say_hint("Nothing under the hook. Line up the ring and come down to it.")
+			_station.say_hint("There is no load under the hook. Line up with the ring and lower to it.")
 			sound("plant_chain", Vector3.UP, -14.0)
 			return
 		carried = found
@@ -203,9 +203,9 @@ func grab() -> void:
 		_station.say_hint("%s, %d tons. [Shift] Up" % [LOADS[found][0], LOADS[found][2]])
 		return
 	if hook.y > _lowest() + 0.12:
-		_station.say_hint("Set it down first. [Ctrl] Down")
+		_station.say_hint("Lower it to the floor first. [Ctrl] Down")
 	elif not is_clear(carried, Vector2(hook.x, hook.z)):
-		_station.say_hint("No room to stand it there. Keep the walks and engines clear.")
+		_station.say_hint("There is no room here. Keep the walks and engines clear.")
 	else:
 		var let_go := carried
 		carried = -1
@@ -214,7 +214,7 @@ func grab() -> void:
 		_set_solid(let_go, true)
 		Sounds.play(_loads[let_go], "plant_land", Vector3.ZERO, 0.0)
 		fact("plant_crane_moved")
-		_station.say_hint("%s down.      [Shift] Up      [Esc]  Step back" % LOADS[let_go][0])
+		_station.say_hint("%s is down.      [Shift] Up      [Esc]  Step back" % LOADS[let_go][0])
 
 
 ## A hanging load blocks nobody. One on the floor does.
@@ -246,7 +246,7 @@ func _process(delta: float) -> void:
 		var stick := _station.stick()
 		wanted = Vector3(-stick.x * SPEED.x, (Input.get_action_strength(&"sprint") - Input.get_action_strength(&"crouch")) * SPEED.y, -stick.y * SPEED.z)
 	elif _station.stick() != Vector2.ZERO:
-		_station.say_hint("Dead. The crane needs the power on.")
+		_station.say_hint("The crane needs the power on.")
 	var before := _velocity
 	_velocity = _velocity.move_toward(wanted, delta * 5.0)
 	_swinging += Vector2(before.x - _velocity.x, before.z - _velocity.z) * 0.12

@@ -24,7 +24,7 @@ const MOST_BOATS := 8
 const AWAKE_WITHIN := 10.0
 const FLOOR_HIGH := 0.0106 # One storey of the model.
 ## What the marks on the glass say, and how high each is above the street.
-const MARKS: Array[Array] = [["1962", -0.013], ["2012", 0.013], ["2055", 0.045], ["2100", 0.095], ["2200", 0.19], ["last night", 0.462]]
+const MARKS: Array[Array] = [["1962", -0.013], ["2012", 0.013], ["2055", 0.045], ["2100", 0.095], ["2200", 0.19]]
 
 var level := START
 var wanted := START
@@ -233,15 +233,9 @@ func _build_water() -> void:
 func _build_marks() -> void:
 	for mark: Array in MARKS:
 		var y := STREET + float(mark[1])
-		var ours: bool = mark[0] != "last night"
 		var z := HALF.y + 0.0135
-		if ours:
-			box(Vector3(0.07, 0.0022, 0.001), Vector3(1.735, y, z), "aq_brass")
-			words(mark[0], 0.027, Vector3(1.655, y, z), Color("e2b56a"), "sign").no_depth_test = false
-		else: # In wax pencil, by someone in a hurry.
-			var line := box(Vector3(0.16, 0.0026, 0.0008), Vector3(1.69, y - 0.004, z), "#e8e6de r0.9")
-			line.rotation.z = 0.03
-			words(mark[0], 0.04, Vector3(1.68, y + 0.02, z), Color("e8e6de"), "hand").rotation.z = 0.05
+		box(Vector3(0.07, 0.0022, 0.001), Vector3(1.735, y, z), "aq_brass")
+		words(mark[0], 0.027, Vector3(1.655, y, z), Color("e2b56a"), "sign").no_depth_test = false
 
 
 func _build_works() -> void:

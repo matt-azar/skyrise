@@ -58,7 +58,7 @@ class Buzzer extends Held:
 					var shelf := shelves.pick_random() as Node
 					var stall := FoodCourt.stall(shelf.get(&"stall"))
 					shelf.call(&"order", stall.dishes[0].id, 57, 0.5)
-					Captions.say(self, "Table 57 is ready at %s. You did not order anything." % String(stall.name).capitalize(), 6.0)
+					Captions.say(self, "The order for table 57 is ready at %s." % String(stall.name).capitalize(), 6.0)
 		if _left < -14.0:
 			_left = INF
 			_light.light_energy = 0.0

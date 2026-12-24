@@ -2,6 +2,7 @@ extends Prop
 ## A gumball machine that needs no coin.
 
 const COLORS: Array[Array] = [["Red", "#d02020"], ["Yellow", "#f0c020"], ["Blue", "#2060d0"], ["Green", "#30a040"], ["White", "#f0f0ea"], ["Orange", "#f08020"], ["Pink", "#f080b0"], ["Gray", "#6c7078"]]
+const FLAVORS: Dictionary[String, String] = {"Red": "cherry", "Yellow": "lemon", "Blue": "blueberry", "Green": "apple", "White": "mint", "Orange": "orange", "Pink": "bubble gum", "Gray": "licorice"}
 
 var _knob: Node3D
 var _busy := false
@@ -46,6 +47,6 @@ func _turn(player: Player) -> void:
 	gum.verb = "Chew"
 	gum.on_use = func(by: Player) -> void:
 		Sounds.play(by.camera, "bite", Vector3(0, -0.1, -0.2), -12.0, 0.8)
-		Captions.say(self, "Tastes like rain on a warm sidewalk." if color[0] == "Gray" else ["Sweet for nine seconds.", "It is older than it looks.", "Fruit, roughly.", "A good one."].pick_random())
+		Captions.say(self, "It tastes of %s." % String(FLAVORS[color[0]]))
 		Hands.of(by).discard()
 	Hands.of(player).take(gum)

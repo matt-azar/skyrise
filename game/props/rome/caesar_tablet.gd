@@ -8,12 +8,12 @@ const TITLES: Array[String] = ["CALPVRNIA TELLS IT", "DECIVS TELLS IT"]
 ## Which piece each hollow wants, from the left, and the words cut under it.
 const WANTS: Array[Array] = [[2, 0, 4, 1, 3], [1, 3, 0, 4, 2]]
 const MEANS: Array[Array] = [
-	["It was his own", "Caesar, cold and standing still", "They were proud of it", "More wounds than one man needs", "I knew every one of them"],
+	["It was his own", "Caesar, cold and standing still", "They were proud of it", "More wounds than one man needs", "I knew all of them"],
 	["He gives, and never runs dry", "Great men, pushing to get near", "Caesar, set up for good", "Everyone will want a souvenir", "What Rome will live on"],
 ]
 const WRONG: Array[Array] = [
-	["She remembers exactly what that was. It was not that.", "She shakes her head. It was worse.", "The house does not answer."],
-	["Even Decius would not try that one.", "Too honest. Try again.", "He would lose the Senate halfway through that sentence."],
+	["That is not what she saw.", "That is not how she told it.", "That does not fit the dream."],
+	["Decius would not say that.", "That would keep Caesar at home.", "That would not persuade Caesar."],
 ]
 const TILT := deg_to_rad(-52.0)
 
@@ -113,7 +113,7 @@ func _start() -> void:
 	_slot = -1
 	_pick_waiting(0)
 	if int(RomeCaesarHouse.memory(self).get("dreams", 0)) == 0:
-		Captions.say(self, "You have not dreamt it yet. That never stopped Decius.", 4.0)
+		Captions.say(self, "You have not had the dream yet. It is easier after sleeping in the bed.", 4.0)
 	_describe()
 	_lay(false)
 

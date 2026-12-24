@@ -86,7 +86,7 @@ func _wear(by: Player) -> void:
 	_eyes.add_child(_brim)
 	_until = randf_range(PATIENCE.x, PATIENCE.y)
 	sound("moby_masthead_cloth", Vector3.ZERO, -10.0, 0.8)
-	Captions.say(self, "It is heavier than a hat should be.", 3.5)
+	Captions.say(self, "The hat is too big for you.", 3.5)
 	fact("moby_hat")
 
 

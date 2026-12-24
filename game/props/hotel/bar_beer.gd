@@ -2,8 +2,8 @@ extends Prop
 ## Two beer taps. Pull one and a glass fills by itself, foam and all.
 
 const BEERS: Array[Dictionary] = [
-	{"name": "Harbor Pale", "color": "#d89a2c", "line": "Cold and plain. It asks nothing of you."},
-	{"name": "Night Watch Stout", "color": "#23120b", "line": "Bread, smoke and somewhere to be in the morning."},
+	{"name": "Harbor Pale", "color": "#d89a2c", "line": "Cold, light and a little bitter."},
+	{"name": "Night Watch Stout", "color": "#23120b", "line": "It tastes of roasted barley and coffee."},
 ]
 const SECONDS := 3.4
 

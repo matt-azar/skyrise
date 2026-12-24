@@ -120,7 +120,7 @@ func test_lemonade() -> void:
 			await wait_until(func() -> bool: return not bool(stand_.get(&"_busy")), 3.0, "a spoon or cube")
 	equal([stand_.sugars, stand_.cup.ice], [2, 2], "sugar and ice")
 	await press(&"leave")
-	equal(stand_.taste(), "Exactly how it should be.", "taste")
+	equal(stand_.taste(), "It is just right.", "taste")
 	await _eat(&"cup")
 	# Leaving with the lever down
 	await _use_station(stand_)
@@ -227,7 +227,7 @@ func test_band() -> void:
 	await get_tree().create_timer(2.6).timeout
 
 
-func test_garden_lights_and_the_fresh_glass() -> void:
+func test_garden_lights_and_the_glass_of_lemonade() -> void:
 	var garden := await enter("FoodGarden")
 	garden.call(&"_light", true)
 	garden.call(&"restore", JSON.parse_string(JSON.stringify(garden.call(&"capture"))))
@@ -240,11 +240,7 @@ func test_garden_lights_and_the_fresh_glass() -> void:
 	await look_at_point(glass.global_position)
 	for i: int in PierFoodFresh.SIPS:
 		(glass.get(&"_use") as Interactable).use(game.player)
-	await get_tree().create_timer(2.0).timeout
-	equal(glass.left, 0, "sips left while watching")
-	game.player.yaw += PI
-	await wait_until(func() -> bool: return glass.left == PierFoodFresh.SIPS, 4.0, "a full glass")
-	equal(glass.times, 1, "times filled")
+	equal(glass.left, 0, "sips left")
 
 
 func test_sit_down_with_food() -> void:

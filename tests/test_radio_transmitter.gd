@@ -73,16 +73,17 @@ func test_radio_transmitter_shortwave_finds_signals() -> void:
 	Input.action_press(&"left")
 	await wait_until(func() -> bool: return radio.clarity < 0.05, 3.0, "tuning away")
 	Input.action_release(&"left")
-	# With the carrier off the station goes, and then it comes back.
+	# The station is there only while the carrier is on.
 	var air := RadioAir.on(radio)
 	for channel: int in RadioAir.Channel.size():
 		air.stop(channel)
 	air.set_carrier(false)
 	radio.tune_to("vhf", 108.3)
 	await get_tree().create_timer(0.6).timeout
-	check(radio.clarity < 0.1, "108.3 should be empty at first")
-	radio._off_since -= ShortwaveRadio.GHOST_SECONDS
-	await wait_until(func() -> bool: return radio.clarity > 0.7, 2.0, "Halflight to come back by itself")
+	check(radio.clarity < 0.1, "108.3 should be empty with the carrier off")
+	air.set_carrier(true)
+	air.play(RadioAir.Channel.DECK_A, Sounds.stream("loop_radio_hold"), &"record", "test", radio.global_position)
+	await wait_until(func() -> bool: return radio.clarity > 0.7, 3.0, "Halflight to come back with the carrier")
 	var saved: Variant = JSON.parse_string(JSON.stringify(radio.capture()))
 	radio.restore(saved)
 	equal(radio.frequency(), 108.3, "the dial after a reload")
@@ -109,16 +110,19 @@ func test_radio_transmitter_log_has_room() -> void:
 func test_radio_transmitter_patch_bay() -> void:
 	var rack := await _find("TransmitterRack")
 	rack.call(&"touch", 7)
-	rack.call(&"touch", 15)
-	equal((rack.get(&"cords") as Array).size(), 1, "cords")
-	equal(rack.get(&"_monitored"), "?", "52 to ? should open the other room")
-	await wait_until(func() -> bool: return (rack.get(&"_speaker") as AudioStreamPlayer3D).playing, 1.0, "the other room")
-	rack.call(&"touch", 0)
 	rack.call(&"touch", 9)
+	equal((rack.get(&"cords") as Array).size(), 1, "cords")
+	equal(rack.get(&"_monitored"), "TONE", "the monitor should have the tone")
+	await wait_until(func() -> bool: return (rack.get(&"_speaker") as AudioStreamPlayer3D).playing, 1.0, "the tone")
+	rack.call(&"touch", 0)
+	rack.call(&"touch", 15)
 	rack.call(&"restore", JSON.parse_string(JSON.stringify(rack.call(&"capture"))))
 	equal((rack.get(&"cords") as Array).size(), 2, "cords after a reload")
-	rack.call(&"touch", 15)
-	equal(rack.get(&"_monitored"), "DECK A", "the monitor should fall back to the deck")
+	rack.call(&"touch", 9)
+	equal(rack.get(&"_monitored"), "", "the monitor should go quiet")
+	rack.call(&"touch", 1)
+	rack.call(&"touch", 9)
+	equal(rack.get(&"_monitored"), "DECK B", "the monitor should have the deck")
 
 
 func test_radio_transmitter_break_room_food() -> void:
@@ -144,13 +148,13 @@ func test_radio_transmitter_break_room_food() -> void:
 	var fridge := _prop("BreakFridge")
 	fridge.call(&"_swing", true)
 	(fridge.get(&"_picks") as Array)[0].use(player)
-	check(hands.item != null and hands.item.data.owner == "IVY", "no lunch in hand")
+	check(hands.item != null and hands.item.data.owner == "TILLEY", "no lunch in hand")
 	for i: int in 3:
 		hands.item.on_use.call(player)
 	equal(hands.item, null, "in hand after lunch")
 	fridge.call(&"_swing", false)
 	fridge.call(&"_swing", true)
-	check(not (fridge.get(&"_eaten") as Array)[0], "Ivy's lunch should be back")
+	check((fridge.get(&"_eaten") as Array)[0], "the lunch was eaten")
 	var machine := _prop("BreakVending")
 	machine.call(&"buy", Vector2i(1, 0))
 	await wait_until(func() -> bool: return not machine.get(&"busy"), 4.0, "the snack to fall")
@@ -168,12 +172,11 @@ func test_radio_transmitter_break_room_things() -> void:
 	(radio.get(&"_handle") as Interactable).use(game.player)
 	equal(radio.get(&"volume"), 1, "radio volume")
 	var calendar := _prop("BreakCalendar")
-	for i: int in 13:
+	for i: int in 12:
 		calendar.call(&"turn")
-	equal(calendar.get(&"month"), 9, "a year has thirteen pages")
-	for i: int in 4:
-		_prop("BreakCards").call(&"cut")
-	check(Captions.showing(lockers).contains("four"), "the fourth cut is a four")
+	equal(calendar.get(&"month"), 9, "a year has twelve pages")
+	_prop("BreakCards").call(&"cut")
+	check(Captions.showing(lockers).contains(" of "), "the card was not named")
 
 
 func _find(id: String) -> Prop:

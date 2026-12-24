@@ -47,8 +47,6 @@ func _ready() -> void:
 
 func swing(open: bool) -> void:
 	sound("cupboard_open" if open else "cupboard_close", Vector3.ZERO, -8.0)
-	if open and not is_open:
-		Captions.say(self, "Somebody has oiled the hinge.")
 	if _swing != null:
 		_swing.kill()
 	_settle(open)
@@ -89,7 +87,7 @@ func _fill() -> void:
 		lathe(glass, Vector3(x, SHELF, 0.058), "#cfdcdc r0.05 a0.35")
 	_inside.append(handle("Look at the bottle", Vector3(0.1, 0.3, 0.1), Vector3(-0.2, SHELF + 0.15, 0.06), func(_player: Player) -> void:
 		sound("clink", Vector3(-0.2, 0, 0), -14.0)
-		Captions.say(self, "Whiskey, never opened. The dust on it has been wiped away.")))
+		Captions.say(self, "A bottle of whiskey, still sealed.")))
 	_inside.append(handle("Tap a glass", Vector3(0.18, 0.1, 0.1), Vector3(-0.025, SHELF + 0.05, 0.06), func(_player: Player) -> void:
 		sound("clink", Vector3(0, SHELF, 0), -8.0, randf_range(1.1, 1.3))))
 	var card := Document.new()

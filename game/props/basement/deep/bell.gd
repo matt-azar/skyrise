@@ -1,7 +1,7 @@
 class_name DeepBell
 extends Prop
 ## A bell hung under the water, for signals to the divers who cleaned the cistern.
-## The chain is on the island. Things below notice it. The origin is on the island.
+## The chain is on the island, and so is the origin.
 
 var rung := 0
 var _chain: Node3D
@@ -49,11 +49,6 @@ func _on_used(_player: Player) -> void:
 			return
 		if i == 0:
 			create_tween().tween_property(_chain, ^"position:y", 2.33, 0.6)
-	var thing := get_parent().get_node_or_null(^"Thing") as DeepThing
-	if thing != null:
-		thing.pass_by()
-	if rung == 1:
-		Captions.say(self, "Ripples come back from the far wall. There are too many of them.")
 	_busy = false
 	_light.visible = _light.light_energy > 0.01
 

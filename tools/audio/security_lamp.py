@@ -51,21 +51,6 @@ def loop_security_lamp_siren():
     return seamless(x, 1.0)
 
 
-def security_lamp_knock():
-    """From the far side of the yard."""
-    hit = mix(0.2, (0, ring(210, WOOD, 0.15), 1), (0, ring(640, METAL, 0.15), 0.25))
-    return room(mix(0.7, (0, hit, 1), (0.28, hit, 0.8)), 1.8, 0.7, 2500)
-
-
-def security_lamp_scrape():
-    t = times(0.7)
-    return room(shape(band(noise(0.7), 500, 1800) * (0.6 + 0.4 * np.sin(2 * np.pi * 31 * t)), 0.1, 0.2), 1.8, 0.7, 2500)
-
-
-def security_lamp_tap():
-    return room(mix(1.0, *[(0.16 * i, ring(1500, WOOD, 0.08), 1) for i in range(4)]), 1.8, 0.7, 3000)
-
-
 def security_lamp_blink():
     return room(mix(0.2, (0, decay(band(noise(0.04), 900, 5000), 0.01), 1), (0, ring(1800, METAL, 0.08), 0.3)), 1.5, 0.5, 3500)
 

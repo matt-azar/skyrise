@@ -4,13 +4,13 @@ extends Prop
 @export_enum("vanity", "ghost") var sort := "vanity"
 
 const FINDS: Array[Array] = [
-	["#c03040 r0.3", "Lipstick, worn down to the metal."],
-	["#e8e0d0 r0.8", "False eyelashes, blinking a little in the draft."],
-	["", "Empty, and very clean."],
-	["#c8a050 r0.3 m0.7", "A stopwatch. It is running."],
-	["#2a3a6a r0.6", "A telegram: BREAK A LEG. It doesn't say whose."],
-	["#f0e8d8 r0.5", "Spare bulbs. One is warm."],
-	["#5a8a6a r0.6", "Someone's lucky charm. They went on without it."],
+	["#c03040 r0.3", "A used lipstick."],
+	["#e8e0d0 r0.8", "A box of false eyelashes."],
+	["", "The drawer is empty."],
+	["#c8a050 r0.3 m0.7", "A stopwatch."],
+	["#2a3a6a r0.6", "A telegram: BREAK A LEG. MOTHER."],
+	["#f0e8d8 r0.5", "Spare bulbs."],
+	["#5a8a6a r0.6", "A rabbit's foot on a chain."],
 ]
 
 var is_on := true

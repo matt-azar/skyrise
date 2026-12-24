@@ -37,7 +37,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if dug < SPADEFULS:
-		_handle.prompt = "Dig" if HauntedShovel.held_by(self) != null else "Soft earth. It wants a shovel"
+		_handle.prompt = "Dig" if HauntedShovel.held_by(self) != null else "Look at the loose earth"
 
 
 func capture() -> Variant:
@@ -60,7 +60,7 @@ func open() -> void:
 func _on_dug(_player: Player) -> void:
 	var spade := HauntedShovel.held_by(self)
 	if spade == null:
-		Captions.say(self, "Somebody has patted this flat with a small hand.")
+		Captions.say(self, "The earth is loose here. It needs a shovel.")
 		return
 	dug += 1
 	spade.fill("earth")

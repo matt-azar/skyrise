@@ -38,7 +38,7 @@ func _show() -> void:
 	if mail == null:
 		return
 	_paper = RestStopPaper.new()
-	_paper.made = preload("res://game/props/reststop/writing_ledge.gd").back(String(mail.words), "RETURN TO SENDER\nADDRESS NOT FAR ENOUGH")
+	_paper.made = preload("res://game/props/reststop/writing_ledge.gd").back(String(mail.words), "RETURN TO SENDER\nINSUFFICIENT ADDRESS")
 	_paper.made["size"] = [0.15, 0.106]
 	_paper.lying = false
 	_paper.position = Vector3(0, 0.07, 0.02)

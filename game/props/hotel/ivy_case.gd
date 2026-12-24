@@ -1,13 +1,12 @@
 class_name HotelIvyCase
 extends HotelStory
-## Ivy's train case. Everything a nine-year-old would keep, packed for a long
-## stay. The origin is under the case, and its front is +Z.
+## Ivy's train case. It holds a child's things. The origin is under the case, and its front is +Z.
 
 const THINGS: Array[Array] = [
-	["Look at the ticket", Vector3(-0.1, 0.1, 0.05), "A train ticket, one way. The place has been punched out."],
-	["Look at the paper crown", Vector3(0.09, 0.11, -0.03), "A paper crown from a burger place. Somebody has worn it once."],
-	["Look at the photo strip", Vector3(-0.1, 0.1, -0.06), "Four pictures of an empty booth. On the back it says: Me."],
-	["Look at the candles", Vector3(0.1, 0.1, 0.07), "Nine birthday candles, never lit."],
+	["Look at the ticket", Vector3(-0.1, 0.1, 0.05), "A one-way train ticket to New York."],
+	["Look at the paper crown", Vector3(0.09, 0.11, -0.03), "A paper crown from a burger restaurant."],
+	["Look at the photo strip", Vector3(-0.1, 0.1, -0.06), "A photo strip. All four pictures show an empty booth."],
+	["Look at the candles", Vector3(0.1, 0.1, 0.07), "Nine birthday candles."],
 ]
 
 var is_open := false

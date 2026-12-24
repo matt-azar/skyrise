@@ -89,7 +89,7 @@ func close(which: int) -> bool:
 		var at := to_local(player.global_position)
 		var sitting := player.seat != null and is_ancestor_of(player.seat)
 		if sitting or (absf(at.x - (which - 1) * BAY) < 1.1 and at.z < FRONT + 0.4 and at.z > -1.0 and absf(at.y) < 2.0):
-			Captions.say(self, "There is somebody in there.")
+			Captions.say(self, "Step out before you close the curtain.")
 			return false
 	_open[which] = false
 	_show(which)
@@ -184,12 +184,12 @@ func _furnish(which: int) -> void:
 			plant.position.y = 0.45
 			stage.add_child(plant)
 			handle("Admire the plant", Vector3(0.6, 0.8, 0.6), Vector3(0, 0.8, 0), func(_player: Player) -> void:
-				Captions.say(self, "The soil is damp. Somebody has been in."), stage)
+				Captions.say(self, "A rubber plant. The soil is damp."), stage)
 		"pedestal":
 			_pedestal(stage, 0.95)
 			cylinder(0.17, 0.02, Vector3(0, 0.955, 0), "#7a2430 r0.95", stage)
 			handle("Look closely", Vector3(0.5, 0.6, 0.5), Vector3(0, 1.0, 0), func(_player: Player) -> void:
-				Captions.say(self, ["There is nothing on it, and it has been dusted around.", "The velvet has a dent in it. It is still warm."].pick_random()), stage)
+				Captions.say(self, "A pedestal with a velvet top. There is nothing on it."), stage)
 		"luggage":
 			_luggage(stage)
 		"telephone":
@@ -221,7 +221,7 @@ func _fondue(at: Node3D) -> void:
 		tube([out * 0.19 + Vector3.UP * 0.322, out * 0.27 + Vector3.UP * 0.393], 0.007, ["#c9652a r0.6", "#2f6f73 r0.6", "#c79a3a r0.6", "#d9cfb8 r0.75"][i], at)
 	handle("Dip a fork", Vector3(0.6, 0.5, 0.6), Vector3(0, 0.25, 0), func(_player: Player) -> void:
 		sound("slurp", Vector3.UP, -14.0, 0.8)
-		Captions.say(self, ["Gruyere, a little wine. Just right.", "Still hot. There is bread on the fork already.", "It goes down no further than this."].pick_random()), at)
+		Captions.say(self, "Gruyere and white wine."), at)
 
 
 func _luggage(at: Node3D) -> void:
@@ -236,7 +236,7 @@ func _luggage(at: Node3D) -> void:
 	box(Vector3(0.09, 0.002, 0.05), Vector3(0.1, y + 0.002, 0.1), "#e2d8c2 r0.3", at)
 	handle("Try a clasp", Vector3(0.8, 0.7, 0.55), Vector3(0, 0.32, 0), func(_player: Player) -> void:
 		sound("click", Vector3.UP * 0.5, -8.0, 0.7)
-		Captions.say(self, ["Locked, and very full. The tag has your floor on it.", "Locked. Something inside slides to the other end."].pick_random()), at)
+		Captions.say(self, "Locked. The keys are taped underneath."), at)
 
 
 func _telephone(at: Node3D) -> void:

@@ -79,13 +79,13 @@ func test_tape_bench() -> void:
 	await _stand(-18.0, -10.0)
 	var bench := _prop("NewsBench")
 	_station("NewsBench").use(game.player)
-	equal(bench.call(&"words_of"), "When the music stops, the elevator comes up empty.", "words on the first tape")
+	equal(bench.call(&"words_of"), "I keep the radio on for the music, I check the elevator.", "words on the first tape")
 	await _key(KEY_6)
 	await _key(KEY_4)
 	await _key(KEY_1)
 	await _key(KEY_4)
 	await _key(KEY_8)
-	equal(bench.call(&"words_of"), "Every night around midnight, the elevator comes up empty and I tell it good night.", "words")
+	equal(bench.call(&"words_of"), "Every night around midnight, I check the elevator. And I say good night.", "words")
 	await _key(KEY_Q)
 	equal(bench.get(&"cuts")[1].clip, 8, "after moving a cut")
 	var plain: Dictionary = bench.call(&"make_tape")
@@ -110,12 +110,10 @@ func test_tape_bench() -> void:
 	await _key(KEY_SPACE)
 	await wait_until(func() -> bool: return not aired.is_empty(), 3.0, "the tape to be aired")
 	equal(aired[0] if not aired.is_empty() else [], [&"tape", "tape:cut_67541238"], "on the air")
-	bench.set(&"_elapsed", 1000.0)
-	await wait_until(func() -> bool: return bench.get(&"found"), 2.0, "the ninth cut")
 	await _key(KEY_ENTER)
 	equal(_held().id, &"tape:cut_67541238", "the tape")
 	check(_held().data.stream is AudioStream, "the tape has no sound")
-	check(String(_held().data.words).ends_with("Leave that one on."), "the ninth cut is not on the tape")
+	check(String(_held().data.words).ends_with("and I say good night."), "the last cut is not on the tape")
 	var saved: Variant = bench.call(&"capture")
 	bench.call(&"restore", JSON.parse_string(JSON.stringify(saved)))
 	check(bench.call(&"is_uncut"), "the tape was forgotten")
@@ -135,13 +133,10 @@ func test_scanner_clocks_and_desks() -> void:
 	scanner.call(&"set_squelch", 0.1)
 	await _key(KEY_LEFT)
 	equal(scanner.get(&"channel"), 5, "channel")
+	for facts: Dictionary in RadioNews.data().channels:
+		for line: String in facts.lines:
+			check(not Voice.text_of(line).is_empty(), "no words for " + line)
 	(_prop("NewsCabinet3").get(&"_handles")[2] as Interactable).use(game.player)
-	var heard: Array[String] = []
-	for i: int in 9:
-		heard.append(scanner.call(&"next_line"))
-	check("radio_news/room_drawer" in heard, "it did not notice the drawer: %s" % ", ".join(heard))
-	for line: String in heard:
-		check(not Voice.text_of(line).is_empty(), "no words for " + line)
 	_station("NewsScanner").leave()
 
 	var london := _prop("NewsClockLondon")
@@ -153,7 +148,7 @@ func test_scanner_clocks_and_desks() -> void:
 	equal(_prop("NewsClockNewYork").call(&"right_time", july - 180 * 86400.0), 7.0 * 3600.0, "noon UTC in New York in January")
 
 	(_prop("NewsCabinet3").get(&"_notes")[2] as Interactable).use(game.player)
-	equal(_held().id, &"bulletin:17", "tomorrow's bulletin")
+	equal(_held().id, &"bulletin:17", "the advance copy")
 	var basket := _prop("NewsBasket")
 	(basket.get(&"_handle") as Interactable).use(game.player)
 	equal(_held(), null, "in hand after the wastebasket")

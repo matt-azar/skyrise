@@ -34,7 +34,7 @@ func _ready() -> void:
 		var t := TAU * i / 24.0
 		heart.append(Vector2(-16.0 * pow(sin(t), 3.0), 13.0 * cos(t) - 5.0 * cos(2.0 * t) - 2.0 * cos(3.0 * t) - cos(4.0 * t)) * 0.0048)
 	art.prism(heart, 0.002, DIAL + Vector3(0, 0.085, 0.0062), "#a8503f r0.6")
-	art.text("HOW WARM ARE YOU?", 0.034, DIAL + Vector3(0, -0.12, 0.006), "#2a1c12 r0.7", "sign")
+	art.text("TEST YOUR GRIP", 0.034, DIAL + Vector3(0, -0.12, 0.006), "#2a1c12 r0.7", "sign")
 	art.box(Vector3(0.49, 0.56, 0.003), Vector3(0, 1.305, -0.0605), "#e2d2aa r0.75")
 	for i: int in 8:
 		var y := 1.075 + i * 0.066
@@ -43,7 +43,7 @@ func _ready() -> void:
 		_lamps.append(lamp_)
 		art.text(String(_ranks[i]), 0.034, Vector3(0.035, y, -0.0585), "#a8503f r0.7" if i > 5 else "#2a3752 r0.7", "sign")
 	art.text("SQUEEZE", 0.075, Vector3(0, 0.72, 0.221), "#e2d2aa r0.7", "deco")
-	art.text("LET GO WHEN YOU MEAN IT", 0.024, Vector3(0, 0.65, 0.221), "#e2d2aa r0.7", "sign")
+	art.text("SQUEEZE HARD, THEN LET GO", 0.024, Vector3(0, 0.65, 0.221), "#e2d2aa r0.7", "sign")
 	art.prism(heart, 0.004, Vector3(0, 0.44, 0.222), "#c9826f r0.7", Vector3(0, 0, 0))
 	part(art.build(), Vector3.ZERO)
 	for side: float in [-1.0, 1.0]:

@@ -60,10 +60,10 @@ func _ready() -> void:
 		var groove := box(Vector3(0.75 - i * 0.12, 0.0015, 0.004), Vector3(-1.0 + i * 0.05, TOP + 0.0008, -0.10 + i * 0.035), "#d1a873 r1")
 		groove.rotation.y = 0.10 + i * 0.05
 	handle("Look at the steaks", Vector3(0.34, 0.1, 0.28), Vector3(-1.52, TOP + 0.05, 0), func(_player: Player) -> void:
-		Captions.say(self, "“He eats nothing but steaks, and he likes ’em rare.” The grooves in the table come this way. Somebody helps himself with a harpoon."))
+		Captions.say(self, "“He eats nothing but steaks, and he likes ’em rare.” There are long grooves in the table beside the dish."))
 	handle("Take a potato", Vector3(0.3, 0.16, 0.3), Vector3(-0.68, TOP + 0.08, 0.02), func(_player: Player) -> void:
 		sound("moby_inn_chew", BOWL, -9.0, 0.9)
-		Captions.say(self, "Hot all the way through. You hold it a while first."))
+		Captions.say(self, "The potato is hot."))
 
 
 func capture() -> Variant:
@@ -92,7 +92,7 @@ func _on_dumpling(_player: Player) -> void:
 	if left <= 0:
 		left = FULL
 		sound("moby_inn_plate", BOWL, -8.0)
-		Captions.say(self, "You turn round, and the bowl is full. Nobody came in.")
+		Captions.say(self, "“Grub, ho!” The bowl has been filled again.")
 		_show()
 		return
 	left -= 1
@@ -103,7 +103,7 @@ func _on_dumpling(_player: Player) -> void:
 	if eaten == 1:
 		Captions.say(self, "“Good heavens! dumplings for supper!”")
 	elif eaten == 4:
-		Captions.say(self, "You are addressing yourself to them “in a most direful manner.”")
+		Captions.say(self, "“In a most direful manner.”")
 	elif eaten == TOO_MANY:
 		Captions.say(self, "“You’ll have the nightmare to a dead sartainty.”")
 
@@ -111,7 +111,7 @@ func _on_dumpling(_player: Player) -> void:
 func _on_tea(_player: Player) -> void:
 	cups += 1
 	sound("slurp", Vector3(0, TOP, 0), -9.0)
-	Captions.say(self, "“Cups of scalding tea with our half frozen fingers.”" if cups % 2 == 1 else "It is more use held than drunk.")
+	Captions.say(self, "“Cups of scalding tea with our half frozen fingers.”" if cups % 2 == 1 else "The tea is very hot.")
 
 
 func _show() -> void:

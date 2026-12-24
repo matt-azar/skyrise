@@ -1,9 +1,9 @@
 class_name HauntedGuestBed
 extends HauntedSleepBed
 ## The guest bed, always freshly turned down. Close your eyes in it and it is
-## three in the morning. Somebody comes along the hall and tries the door.
+## three in the morning. Somebody comes along the hall with a light, stops, and goes away.
 ##
-## Getting up ends it at any time. On a quiet night there is only a knock.
+## Getting up ends it at any time.
 
 signal night_over
 
@@ -24,7 +24,6 @@ var _candy: Node3D
 var _eat: Interactable
 var _glow: Node3D
 var _glow_lamp: OmniLight3D
-var _voice: Voice
 var _put_out: Array[Node] = []
 var _run := 0
 
@@ -42,10 +41,9 @@ func _ready() -> void:
 	_eat = handle("Eat the mint", Vector3(0.12, 0.08, 0.12), _candy.position, func(_player: Player) -> void:
 		_set_mint(false)
 		sound("crunch", _candy.position, -14.0, 1.2)
-		Captions.say(self, "Peppermint, and a little earth."))
+		Captions.say(self, "It is a peppermint."))
 	_set_mint(true)
-	_voice = Voice.add_to(self)
-	HauntedHouse.behind_back(self, 7.0, Vector3(0, top, 0), _make_up)
+	HauntedHouse.behind_back(self, 180.0, Vector3(0, top, 0), _make_up)
 	FloorManager.when_complete(_find_door)
 
 
@@ -58,7 +56,7 @@ func restore(state: Variant) -> void:
 	nights = (state as Dictionary).nights
 
 
-## Turned down again, with a mint, by nobody who was seen.
+## Turned down again, with a mint.
 func _make_up() -> void:
 	if is_lain_in() or asleep:
 		return
@@ -132,45 +130,27 @@ func sleep(player: Player) -> void:
 	_shade.to(0.62, 3.0)
 	player.frozen = false
 	if await _go_on(run, 4.0):
-		await _visit(run, way)
+		await _visit(run)
 	if run == _run and asleep:
 		_wake_up()
 
 
-func _visit(run: int, way: Door) -> void:
+func _visit(run: int) -> void:
 	_glow.show()
 	_glow_lamp.light_energy = 0.0
 	create_tween().tween_property(_glow_lamp, "light_energy", 0.9, STEPS * 0.8)
 	for i: int in STEPS:
 		var at := FROM.lerp(DOOR - Vector3(0.6, 0, 0), float(i) / (STEPS - 1))
-		sound(A + "step", to_local(_world(at)), lerpf(-14.0, -1.0, float(i) / STEPS), randf_range(0.93, 1.03))
+		sound(A + "step", to_local(_world(at)), lerpf(-24.0, -11.0, float(i) / STEPS), randf_range(0.93, 1.03))
 		if not await _go_on(run, 0.82):
 			return
-	if not await _go_on(run, 2.2):
+	if not await _go_on(run, 5.0):
 		return
-	if is_restless():
-		sound(A + "knob", to_local(_world(DOOR + Vector3(0, 0.9, 0))), 0.0)
-		_turn_knob(way)
-		if not await _go_on(run, 5.5):
-			return
-		sound(A + "sigh", to_local(_world(DOOR + Vector3(-0.3, 1.4, 0))), -8.0, 0.8)
-		if not await _go_on(run, 3.0):
-			return
-	else:
-		sound("hotel_knock", to_local(_world(DOOR + Vector3(0, 1.4, 0))), -14.0)
-		if not await _go_on(run, 1.4):
-			return
-		_voice.global_position = _world(DOOR + Vector3(-0.3, 1.5, 0))
-		_voice.speak(VOICES + "checking")
-		if not await _go_on(run, 4.0):
-			return
 	create_tween().tween_property(_glow_lamp, "light_energy", 0.0, 5.0)
 	for i: int in STEPS:
 		if i == 4:
 			_glow.hide()
-			if is_restless(): # The steps are leaving. The chair is not.
-				get_tree().call_group(HauntedRockingChair.GROUP, &"rock", 0.24)
-		sound(A + "step", to_local(_world(DOOR.lerp(FROM, float(i) / STEPS))), lerpf(-2.0, -18.0, float(i) / STEPS), randf_range(0.93, 1.03))
+		sound(A + "step", to_local(_world(DOOR.lerp(FROM, float(i) / STEPS))), lerpf(-11.0, -26.0, float(i) / STEPS), randf_range(0.93, 1.03))
 		if not await _go_on(run, 0.86):
 			return
 	await _go_on(run, 5.0)
@@ -191,7 +171,7 @@ func _wake_up() -> void:
 		if is_instance_valid(one):
 			one.call(&"set_lit", true)
 	_put_out.clear()
-	Captions.say(self, "The gas is lit again. The guest book is open at a new page.")
+	Captions.say(self, "It is morning.")
 	if house() != null:
 		house().memory["sleep_nights"] = nights
 		house().tell(&"slept", {"room": ROOM})
@@ -207,21 +187,6 @@ func _darken() -> void:
 		if (flame as HauntedFlame).lit and holder.has_method(&"set_lit") and home.place_of((flame as Node3D).global_position) == ROOM:
 			holder.call(&"set_lit", false)
 			_put_out.append(holder)
-
-
-## Turns the brass knobs the house gives its doors, a quarter and back.
-func _turn_knob(way: Door) -> void:
-	if way == null:
-		return
-	for knob: Node in way.find_children("Knob*", "MeshInstance3D", true, false):
-		var brass := knob as MeshInstance3D
-		var turn := create_tween().set_trans(Tween.TRANS_SINE)
-		for angle: float in [0.9, 0.9, 0.2, 1.1, 0.0]:
-			turn.tween_property(brass, "rotation:z", angle, 0.55)
-	var leaf := way.get_child(0) as Node3D
-	var shove := create_tween().set_trans(Tween.TRANS_SINE)
-	for angle: float in [0.0, 0.014, 0.0, 0.018, 0.0]:
-		shove.tween_property(leaf, "rotation:y", angle, 0.5)
 
 
 func _exit_tree() -> void:

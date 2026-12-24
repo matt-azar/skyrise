@@ -1,6 +1,6 @@
 extends Prop
 ## The wall of mirror behind the dumbbells. A second camera draws the room from
-## behind the glass, only while the player is near and looking. They are not in it.
+## behind the glass, only while the player is near and looking. The player is not drawn.
 
 @export var size := Vector2(4.4, 1.75)
 @export var middle := Vector3(0, 1.38, 0.03)
@@ -11,7 +11,6 @@ const DOTS := 250.0 # A meter.
 var _view: SubViewport
 var _camera: Camera3D
 var _seen: VisibleOnScreenNotifier3D
-var _said := false
 
 
 func _ready() -> void:
@@ -49,6 +48,3 @@ func _process(_delta: float) -> void:
 	var away := eye.z - middle.z
 	_camera.global_transform = global_transform * Transform3D(Basis(Vector3.UP, PI), Vector3(eye.x, eye.y, middle.z - away))
 	_camera.set_frustum(size.y, Vector2(eye.x - middle.x, middle.y - eye.y), maxf(away, 0.05), away + 16.0)
-	if not _said and away < 1.5 and absf(eye.x) < 1.5:
-		_said = true
-		Captions.say(self, "The mirror has the whole room in it, and nobody.")

@@ -78,7 +78,7 @@ func _process(_delta: float) -> void:
 	if held != null and float(held.data.get("water", 0.0)) > 0.0:
 		_touch.prompt = "Water it"
 	elif held != null and held.id == &"waiting_folder" and bureau != null and bureau.step() == "stamps" and not bureau.memory.get("witness", false):
-		_touch.prompt = "Ask it to witness"
+		_touch.prompt = "Use the plant as a witness"
 	else:
 		_touch.prompt = "Touch the leaves"
 
@@ -97,28 +97,28 @@ func _on_used(player: Player) -> void:
 			held.data["water"] = 0.0
 			sound("glug", BASE, -10.0, 1.1)
 			if not real:
-				Captions.say(self, "(It runs straight through, and out onto the floor. The plant looks better, though.)")
+				Captions.say(self, "(The water runs out of the bottom of the pot. The plant is plastic.)")
 			else:
-				Captions.say(self, "(It drinks. You can hear it, if you stay down here.)")
+				Captions.say(self, "(The soil takes the water.)")
 				if bureau != null and int(bureau.memory.get("watered_on", -1)) != int(bureau.memory.get("visits", 0)):
 					bureau.memory["watered_on"] = int(bureau.memory.get("visits", 0))
 					bureau.memory["leaves_due"] = int(bureau.memory.get("leaves_due", 0)) + 1
-		"Ask it to witness":
+		"Use the plant as a witness":
 			if real:
 				_witness(bureau)
 			else:
 				sound("waiting_leaf", BASE, -10.0, 1.3)
-				Captions.say(self, "(Plastic. It would sign anything.)")
+				Captions.say(self, "(This plant is plastic. The witness must be a living thing.)")
 		_:
 			sound("waiting_leaf", BASE, -10.0, 0.95 if real else 1.3)
 			var lines: Array = WaitingKit.data().plastic
-			Captions.say(self, "(Cool, and a little damp. This one is real.)" if real else lines[seed % lines.size()])
+			Captions.say(self, "(The leaves are real, and the soil is damp.)" if real else lines[seed % lines.size()])
 
 
 func _witness(bureau: WaitingBureau) -> void:
 	_busy = true
 	sound("waiting_leaf", BASE, -8.0, 0.9)
-	Captions.say(self, "(You press a leaf to the page. It takes its time. So do you.)")
+	Captions.say(self, "(You press an inked leaf onto Form 12.)")
 	var bend := create_tween()
 	bend.tween_property(_leaves, "rotation:x", 0.16, 0.7).set_trans(Tween.TRANS_SINE)
 	bend.tween_interval(0.5)

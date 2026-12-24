@@ -9,7 +9,7 @@ const MIDDLE := 1.6
 const LONGEST := 22
 const ALLOWED := "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,!?&'-:$"
 const FIRST: Array[String] = [
-	"MATINEE           2:15", "EARLY SHOW        5:30", "EVENING SHOW      8:10", "LAST SHOW        11:40", "", "TONIGHT", "ALL SEATS TAKEN", "BUT ONE",
+	"MATINEE           2:15", "EARLY SHOW        5:30", "EVENING SHOW      8:10", "LAST SHOW        11:40", "", "TONIGHT", "THE HAUNTED HOUSE", "A TRIP TO THE MOON",
 ]
 
 var lines: Array[String] = []

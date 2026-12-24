@@ -25,7 +25,7 @@ func _ready() -> void:
 					lying.visible = true
 					sound("hotel_clink", at, -12.0)
 				else:
-					Captions.say(self, "The bottle is out. It will be back.")
+					Captions.say(self, "The space is empty.")
 				return
 			lying.visible = false
 			sound("hotel_clink", at, -12.0)
@@ -40,7 +40,7 @@ static func bottle(wine: Dictionary) -> Held:
 	var held := Held.new(StringName("%s:%s" % [BOTTLE, wine.name]), "%s, %d" % [wine.name, int(wine.year)], Vector3(0.08, 0.3, 0.08))
 	held.data = {"wine": wine}
 	held.verb = "Read the label"
-	held.on_use = func(player: Player) -> void: Captions.say(player, "%s, %d. From the cellar of J. Merrow. Not to be opened alone." % [wine.name, int(wine.year)])
+	held.on_use = func(player: Player) -> void: Captions.say(player, "%s, %d. From the cellar of J. Merrow." % [wine.name, int(wine.year)])
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.1, 0, 0.1)), Vector3(0.24, -0.4, -0.55))
 	build(wine, held)
 	return held

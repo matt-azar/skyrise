@@ -86,10 +86,10 @@ func carry(which: int, done: bool, player: Player) -> void:
 func hang(player: Player) -> bool:
 	var item := Hands.of(player).item
 	if item == null or not String(item.id).begins_with("rome_shoes"):
-		Captions.say(self, "Mended shoes hang here until their owners remember them.")
+		Captions.say(self, "Mended shoes hang here until their owners collect them.")
 		return false
 	if not bool(item.data.done):
-		Captions.say(self, "Not until they have soles.")
+		Captions.say(self, "These still need soles.")
 		return false
 	var which := int(item.data.pair)
 	Hands.of(player).discard()

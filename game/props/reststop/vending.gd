@@ -24,7 +24,7 @@ func _ready() -> void:
 		handle(String(about.title), Vector3(0.46, 0.14, 0.08), at, func(_player: Player) -> void: choose(i))
 	_slot = handle("Put in a quarter", Vector3(0.18, 0.3, 0.09), Vector3(0.28, 1.2, 0.4), func(_player: Player) -> void:
 		if credit:
-			Captions.say(self, "It has your quarter. Pick one.")
+			Captions.say(self, "The quarter is in. Choose a drink.")
 		elif RestStop.of(self).pay(self):
 			credit = true
 			_show())
@@ -49,7 +49,7 @@ func choose(which: int) -> void:
 	if _busy or not tray.is_empty():
 		return
 	if not credit:
-		Captions.say(self, "It wants a quarter first.")
+		Captions.say(self, "Put in a quarter first.")
 		return
 	credit = false
 	_busy = true
@@ -64,7 +64,7 @@ func choose(which: int) -> void:
 
 func _take(player: Player) -> void:
 	if tray.is_empty():
-		Captions.say(self, "Nothing yet.")
+		Captions.say(self, "The tray is empty.")
 		return
 	Hands.of(player).take(RestStopThings.make(tray))
 	tray = ""

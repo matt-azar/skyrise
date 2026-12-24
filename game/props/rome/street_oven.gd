@@ -63,14 +63,14 @@ func _label() -> void:
 
 func _take(player: Player) -> void:
 	if inside.is_empty():
-		Captions.say(self, "Hot, and empty. The dough is on the table.")
+		Captions.say(self, "The oven is hot and empty. The dough is on the table.")
 		return
 	var baked := inside[0]
 	inside.remove_at(0)
 	Hands.of(player).take(RomeStreetLoaf.held(baked))
 	sound("rome_street_peel_in", FLOOR, -8.0, 1.2)
 	if word(baked) == "golden":
-		Captions.say(self, "It sings when it cools. All good bread does.")
+		Captions.say(self, "The crust crackles as it cools.")
 	_show()
 
 

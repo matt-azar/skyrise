@@ -41,7 +41,7 @@ func is_unlocked() -> bool:
 func swing(now: bool, heard := true) -> void:
 	if now and not is_unlocked() and heard:
 		sound("haunted_trade_locked", Vector3(0, 1.1, 0.3), -6.0)
-		Captions.say(self, "Locked. The humming stops to listen, and goes on.")
+		Captions.say(self, "The lid is locked. Something hums inside.")
 		_pause(1.5)
 		return
 	super(now, heard)
@@ -61,11 +61,11 @@ func tell_bees() -> void:
 		if id in told:
 			continue
 		told.append(id)
-		Captions.say(self, "You tell the bees that %s is at rest. They are quiet for a moment. Then they go on, a little lower." % HauntedHouse.spirit(id).name, 6.0)
+		Captions.say(self, "You tell the bees that %s is at rest." % HauntedHouse.spirit(id).name, 6.0)
 		_pause(3.5)
 		house.tell(&"bees", {"spirit": id})
 		return
-	Captions.say(self, "You have nothing new to tell them. They are polite about it.")
+	Captions.say(self, "There is nobody new to tell them about.")
 
 
 func _pause(seconds: float) -> void:

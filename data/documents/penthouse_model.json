@@ -4,43 +4,42 @@
     "pages": [[
       { "gap": 150 },
       { "title": "Lights", "points": 120, "center": true }, { "line": true },
-      { "text": "Being a count of the lit windows of the city, made nightly, from the top of it.", "center": true },
+      { "text": "A count of the lit windows of the city, made every night from the roof.", "center": true },
       { "gap": 260 },
       { "hand": "A. Voss", "points": 80, "center": true }
     ], [
       { "title": "The count" }, { "line": true },
-      { "hand": "4,112.   Clear. The whole city is up.", "points": 46 },
-      { "hand": "4,096.   Warm. Music across the park.", "points": 46 },
+      { "hand": "4,112.   Clear.", "points": 46 },
+      { "hand": "4,096.   Warm. A band is playing in the park.", "points": 46 },
       { "hand": "3,871.", "points": 46 },
-      { "hand": "3,240.   They go to bed early now.", "points": 46 },
+      { "hand": "3,240.", "points": 46 },
       { "hand": "2,518.   Counted twice.", "points": 46 },
       { "hand": "1,903.", "points": 46 },
-      { "hand": "1,120.   The bridge is off.", "points": 46 },
+      { "hand": "1,120.   The bridge lights are off.", "points": 46 },
       { "hand": "866.", "points": 46 },
-      { "hand": "409.   Ivy says I miss some. I don't.", "points": 46 },
+      { "hand": "409.   Counted twice.", "points": 46 },
       { "hand": "188.", "points": 46 },
-      { "hand": "97.   I know them all by now.", "points": 46 }
+      { "hand": "97.   Rain.", "points": 46 }
     ], [
       { "title": "The count" }, { "line": true },
       { "hand": "41.", "points": 46 }, { "hand": "12.", "points": 46 }, { "hand": "5.", "points": 46 },
       { "hand": "2.   One of them is across the park.", "points": 46 },
-      { "hand": "1.   It is ours.", "points": 60 }, { "gap": 24 }
+      { "hand": "1.   It is ours.", "points": 46 }, { "gap": 24 }
     ], [
-      { "title": "Worth finding" }, { "small": "For Ivy, Thursday, while dinner warms." }, { "line": true }
+      { "title": "Worth finding" }, { "small": "Things to look for with the telescope." }, { "line": true }
     ], [
       { "title": "Worth finding" }, { "line": true }
     ], [
       { "title": "Notes" }, { "line": true },
-      { "hand": "Turn the power down to find a thing and up to know it. Wait for it to come clear.", "points": 46 },
-      { "hand": "The new lights are not windows. They only show in the glass. I do not count them.", "points": 46 }
+      { "hand": "Turn the power down to find something and up to see it closely. Wait for it to come clear.", "points": 46 },
+      { "hand": "Some lights show only through the telescope. I do not count those.", "points": 46 }
     ]]
   },
   "workshop": {
     "name": "note on the bench", "style": "note", "size": [0.13, 0.15],
     "pages": [[
       { "text": "The brass one is accurate. I check it every night." },
-      { "text": "The green one is very good work." },
-      { "text": "I didn't make the green one." },
+      { "text": "The green one was here when I moved in. It is very good work." },
       { "gap": 8 }, { "text": "A.V." }
     ]]
   },
@@ -49,7 +48,7 @@
     "pages": [[
       { "title": "Nine planets, in true time", "center": true },
       { "text": "One turn of the crank is ten days.", "center": true },
-      { "small": "The tenth arm is not ours. Oil it anyway.", "center": true }
+      { "small": "Oil all ten arms twice a year.", "center": true }
     ]]
   }
 }

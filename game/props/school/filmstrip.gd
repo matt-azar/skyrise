@@ -1,13 +1,12 @@
 extends Prop
 ## A filmstrip projector beside a record player. The record beeps when it is
-## time to turn the knob. Left alone with nobody looking, it is turned anyway.
+## time to turn the knob.
 ##
 ## The origin is on top of the cart. It throws its picture toward -Z.
 
 const FRAMES: Array[String] = ["film_title", "film_tim", "film_leaving", "film_waits", "film_count", "film_bedtime", "film_door", "film_still", "film_coat", "film_later", "film_last", "film_talk", "film_tim_far", "film_end"]
 const PLATTER := Vector3(-0.27, 0.1, 0.02)
 const KNOB := Vector3(0.31, 0.16, 0.06)
-const PATIENCE := 9.0
 
 @export var screen := Vector3(0, 0.9, -3.0)
 @export var screen_height := 1.5
@@ -117,8 +116,5 @@ func _process(delta: float) -> void:
 	if not is_waiting:
 		return
 	_waited += delta
-	if frame == FRAMES.size() - 1:
-		if _waited > 3.0:
-			start(false)
-	elif _waited > PATIENCE and not SchoolKit.is_watched(self, to_global(KNOB)):
-		turn()
+	if frame == FRAMES.size() - 1 and _waited > 3.0:
+		start(false)

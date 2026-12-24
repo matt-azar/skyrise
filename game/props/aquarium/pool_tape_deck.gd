@@ -13,9 +13,9 @@ const TILT := deg_to_rad(-9.0)
 ## data/voices/aquarium_pool.json.
 const TAPES: Dictionary[String, Dictionary] = {
 	"whale": {"title": "Humpback", "date": "June 9, 1962", "cover": "#2f5f66", "loop": "loop_aquarium_whale", "pitch": 0.8, "lines": ["whale_1", "whale_2", "whale_3"]},
-	"tuesday": {"title": "An Ordinary Tuesday", "date": "April 3, 1973", "cover": "#a8823c", "loop": "loop_aquarium_ferry", "pitch": 1.0, "lines": ["tuesday_1", "tuesday_2", "tuesday_3"]},
+	"tuesday": {"title": "Tuesday", "date": "April 3, 1973", "cover": "#a8823c", "loop": "loop_aquarium_ferry", "pitch": 1.0, "lines": ["tuesday_1", "tuesday_2", "tuesday_3"]},
 	"nights": {"title": "The Building, Nights", "date": "Reel 88 of 90", "cover": "#3d4a5c", "loop": "loop_aquarium_lift", "pitch": 0.94, "lines": ["nights_1", "nights_2", "nights_3"]},
-	"counting": {"title": "Counting", "date": "Every year", "cover": "#7a3a30", "loop": "loop_aquarium_counting", "pitch": 0.9, "lines": ["counting_1", "counting_2"]},
+	"counting": {"title": "Numbers", "date": "May 11, 1968", "cover": "#7a3a30", "loop": "loop_aquarium_counting", "pitch": 0.9, "lines": ["counting_1", "counting_2"]},
 	"blank": {"title": "Blank", "date": "", "cover": "#cfc6ad", "loop": "loop_aquarium_piano", "pitch": 0.97, "lines": ["blank_1", "blank_2"]},
 }
 

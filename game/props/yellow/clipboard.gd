@@ -175,8 +175,7 @@ class Drawing extends Control:
 			var at := _spot(cross[0], cross[1])
 			draw_line(at - Vector2(9, 8), at + Vector2(9, 9), Color(0.55, 0.12, 0.08, 0.9), 3.5, true)
 			draw_line(at - Vector2(8, -9), at + Vector2(9, -8), Color(0.55, 0.12, 0.08, 0.9), 3.5, true)
-		draw_string(Lettering.font("hand"), Vector2(24, 36), "Floor 13, as found", HORIZONTAL_ALIGNMENT_LEFT, -1, 38, PENCIL)
-		draw_string(Lettering.font("hand"), Vector2(size.x - 330, size.y - 10), "check again", HORIZONTAL_ALIGNMENT_RIGHT, 300, 34, PENCIL)
+		draw_string(Lettering.font("hand"), Vector2(24, 36), "Floor 13, partitions", HORIZONTAL_ALIGNMENT_LEFT, -1, 38, PENCIL)
 
 	## A line by hand: never quite straight.
 	func _line(line: Array, ink: Color, wide: float) -> void:

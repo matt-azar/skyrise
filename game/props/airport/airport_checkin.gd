@@ -1,7 +1,7 @@
 class_name AirportCheckin
 extends Prop
-## The check-in desk: a printer that sells the only four tickets there are, and a
-## scale in the floor beside it. The scale weighs luggage. It has never weighed a passenger.
+## The check-in desk: a printer with tickets for four flights, and a scale in the floor
+## beside it that weighs luggage.
 
 const SCALE := Vector3(0.95, 0.0, 0.55)
 
@@ -13,7 +13,6 @@ var _paper: Node3D
 var _tray: Interactable
 var _send: Interactable
 var _case: AirportCase
-var _said_nobody := false
 var _shown := 0.0
 var _busy := false
 
@@ -34,7 +33,7 @@ func _ready() -> void:
 	weld.box(Vector3(0.4, 0.09, 0.3), Vector3(-0.5, 1.09, 0.03), "#a9a494 r0.6", Vector3.ZERO, 0.01)
 	weld.box(Vector3(0.26, 0.012, 0.01), Vector3(-0.5, 1.09, 0.181), "#0c0c0c")
 	part(weld.done(), Vector3.ZERO)
-	var screen := words("ORDINARY AIR LINES\n\nWHERE TO?\n", 0.036, Vector3(-0.5, 1.29, 0.136), Color("7fe0a0"), "terminal")
+	var screen := words("ORDINARY AIR LINES\n\nSELECT A FLIGHT\n", 0.036, Vector3(-0.5, 1.29, 0.136), Color("7fe0a0"), "terminal")
 	screen.name = "Screen"
 	_paper = pivot(Vector3(-0.5, 1.093, 0.19))
 	box(Vector3(0.2, 0.001, 0.09), Vector3(0, 0, 0.04), "#efeadb r0.8", _paper)
@@ -78,13 +77,13 @@ func print_pass(which: int) -> void:
 		_busy = false
 		_printed.enabled = true
 		(get_node(^"Screen") as Label3D).text = "ORDINARY AIR LINES\n\nGATE D4\nNOW BOARDING"
-		Captions.say(self, "Gate D4. Boarding now, and for the foreseeable future."))
+		Captions.say(self, "The flight leaves from gate D4."))
 
 
 func _take(player: Player) -> void:
 	_paper.hide()
 	_printed.enabled = false
-	(get_node(^"Screen") as Label3D).text = "ORDINARY AIR LINES\n\nWHERE TO?\n"
+	(get_node(^"Screen") as Label3D).text = "ORDINARY AIR LINES\n\nSELECT A FLIGHT\n"
 	sound("airport_paper", _paper.position, -8.0)
 	Hands.of(player).take(_pass)
 	_pass = null
@@ -110,9 +109,6 @@ func _process(delta: float) -> void:
 	var text := "%.1f" % (_shown if absf(_shown - kilos) > 0.05 else kilos)
 	if _readout.text != text:
 		_readout.text = text
-	if on_it and _case == null and Hands.of(player).item == null and not _said_nobody:
-		_said_nobody = true
-		Captions.say(self, "You are standing on the scale. It reads 0.0.")
 	_send.enabled = _case != null
 	_tray.enabled = not on_it or _case != null or Hands.has(self, "airport_case")
 	_tray.prompt = "Lift it off" if _case != null else "Put it on the scale" if Hands.has(self, "airport_case") else "Read the scale"
@@ -133,7 +129,7 @@ func _weigh(player: Player) -> void:
 		Blocks.light_from_probes(_case)
 		sound("airport_case_down", SCALE, -5.0)
 	else:
-		Captions.say(self, "0.0. Passengers are not itemized.")
+		Captions.say(self, "The scale reads 0.0.")
 
 
 ## The scale's own belt takes it through the wall, and carousel 1 brings it out.
@@ -152,6 +148,6 @@ func _send_down(_player: Player) -> void:
 			var carousel := node as AirportCarousel
 			if carousel.number == 1:
 				carousel.send(case)
-				Captions.say(self, "It goes down. Carousel 1.")
+				Captions.say(self, "The case is on its way to carousel 1.")
 				return
 		case.queue_free())

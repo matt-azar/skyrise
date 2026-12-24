@@ -1,8 +1,6 @@
 class_name HauntedMousetrap
 extends Prop
-## A mousetrap and the rat it is for. The rat wins.
-
-const SAYS: Array[String] = ["The cheese is gone. The trap has been set again, better.", "The cheese is gone. In its place, a button.", "The cheese is gone. There is a very small thank-you note.", "The cheese is gone. The trap has been polished."]
+## A mousetrap and the rat it is for.
 
 var has_cheese := true
 var visits := 0
@@ -14,7 +12,7 @@ var _handle: Interactable
 var _rat: Node3D
 var _tail: Node3D
 var _run: Tween
-var _rest := 12.0
+var _rest := 90.0
 
 
 func _ready() -> void:
@@ -53,7 +51,7 @@ func _bait(cheese: bool) -> void:
 
 func _use(_by: Player) -> void:
 	if not has_cheese:
-		Captions.say(self, SAYS[maxi(visits - 1, 0) % SAYS.size()])
+		Captions.say(self, "The cheese has been taken. You put out another piece.")
 		_bait(true)
 		return
 	sound("haunted_table_snap", Vector3.ZERO, -8.0)
@@ -61,7 +59,7 @@ func _use(_by: Player) -> void:
 	snap.tween_property(_bar, ^"rotation:x", PI, 0.05)
 	snap.tween_interval(1.4)
 	snap.tween_property(_bar, ^"rotation:x", 0.0, 0.9)
-	Captions.say(self, "Snap. It sets itself again, slowly. Somewhere, somebody small laughs.")
+	Captions.say(self, "The trap snaps shut. You set it again.")
 
 
 # --- The rat runs along the wall between the icebox and the potatoes.
@@ -100,7 +98,7 @@ func scurry() -> void:
 		_run.tween_property(_rat, ^"global_rotation:y", atan2(way.x, way.z), 0.08)
 		_run.tween_property(_rat, ^"global_position", path[i], way.length() / 1.8)
 		if i == 1:
-			_run.tween_interval(0.9) # Stops to look at you.
+			_run.tween_interval(0.9)
 	_run.tween_callback(_rat.hide)
 
 
@@ -109,7 +107,7 @@ func _process(delta: float) -> void:
 		_tail.rotation.y = sin(Time.get_ticks_msec() / 60.0) * 0.4
 	_rest -= delta
 	if _rest < 0.0:
-		_rest = randf_range(25.0, 70.0)
+		_rest = randf_range(120.0, 300.0)
 		var house := HauntedHouse.of(self)
 		if house != null and house.player_place() == "kitchen":
 			scurry()

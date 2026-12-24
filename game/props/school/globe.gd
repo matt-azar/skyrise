@@ -4,15 +4,13 @@ extends Prop
 const RADIUS := 0.165
 const MIDDLE := Vector3(0, 0.27, 0)
 const FINGER := 0.45 # Radians up from the equator.
-const OSMERE := -31.0
 ## Longitudes, west to east, and what is under a finger at about 25 degrees north.
-const PLACES: Array[Array] = [[-180, "Nothing but ocean."], [-114, "Mexico. Warm."], [-97, "The Gulf. Your finger is wet."], [-80, "Ocean."], [-40, "Osmere."], [-22, "Ocean, and one ship."], [-16, "The Sahara. Sand gets everywhere."], [34, "A desert, with roads."], [60, "Sea."], [68, "India. It's morning there."], [92, "Mountains."], [98, "Forest, and rain."], [122, "Ocean."], [170, "Nothing but ocean."]]
+const PLACES: Array[Array] = [[-180, "The Pacific Ocean."], [-114, "Mexico."], [-97, "The Gulf of Mexico."], [-80, "The Atlantic Ocean."], [-40, "Osmere."], [-22, "The Atlantic Ocean."], [-16, "The Sahara."], [34, "Arabia."], [60, "The Arabian Sea."], [68, "India."], [92, "Burma."], [98, "China."], [122, "The Pacific Ocean."]]
 
 var speed := 0.0
 var _ball: Node3D
 var _handle: Interactable
 var _whirr: AudioStreamPlayer3D
-var _tries := 0
 
 
 func _ready() -> void:
@@ -44,11 +42,8 @@ func touch() -> void:
 		set_process(true)
 		return
 	speed = 0.0
-	_tries += 1
-	if _tries % 3 == 2: # It has a way of being there.
-		_ball.rotation.y -= deg_to_rad(OSMERE - under_finger())
 	sound("school_hop", MIDDLE, -16.0, 1.5)
-	Captions.say(self, place(under_finger()) + (" Again." if _tries > 4 and absf(under_finger() - OSMERE) < 9.0 else ""))
+	Captions.say(self, place(under_finger()))
 	_rest()
 
 

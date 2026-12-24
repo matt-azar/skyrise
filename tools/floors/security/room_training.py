@@ -60,7 +60,7 @@ def doc(id,text,x,z,y,yaw=0,standing=False,fixed=False):
     return P("training_"+id,"document",x,z,yaw,y,**st)
 N=-14.85; E=19.85; S=-4.7
 DESKS=[(12.3,-10.1,0),(13.7,-10.1,"IVY"),(18.0,-10.1,"p2"),(19.2,-10.1,1),(13.7,-8.4,2),(18.0,-8.4,3),(19.2,-8.4,4),(14.2,-6.7,"p3"),(18.0,-6.7,5),(19.2,-6.7,0)]
-def poster(id,index,x,z,yaw,remark,y=1.75,w=.56): return P("training_"+id,"sec_training_print",x,z,yaw,y,sheet="res://art/textures/security/training_posters.png",index=index,width=w,height=round(w*724/512,3),remark=remark)
+def poster(id,index,x,z,yaw,y=1.75,w=.56): return P("training_"+id,"sec_training_print",x,z,yaw,y,sheet="res://art/textures/security/training_posters.png",index=index,width=w,height=round(w*724/512,3))
 PLACES=on(2,
  P("training_screen","sec_training_screen",15.9,N),P("training_console","sec_training_console",15.9,-12.2),P("training_blackboard","sec_training_blackboard",12.6,N),
  P("training_projector","sec_training_projector",15.9,-8.6),P("training_teacher","sec_training_teacher",12.7,-12.35),P("training_teacher_chair","sec_training_chair",12.6,-13.05),
@@ -69,9 +69,9 @@ PLACES=on(2,
  P("training_paper_ivy","sec_training_paper",13.7,-10.08,0,.766,text="security_training/exam_ivy"),P("training_paper_reeves","sec_training_paper",18.0,-10.06,8,.766,text="security_training/exam_reeves"),P("training_paper_cat","sec_training_paper",14.2,-6.66,-14,.766,text="security_training/exam_blank"),
  P("training_vigilance","sec_training_vigilance",E-.28,-12.6,-90),P("training_eye","sec_training_eye",10.4,-14.4),P("training_cupboard","sec_training_cupboard",9.2,N+.23),P("training_stack","sec_training_stack",8.1,-14.45,20),
  P("training_hooks","sec_training_hooks",18.2,S,180),P("training_radiator","sec_training_radiator",E-.1,-11.35,-90),P("training_bin","waste_bin",17.35,-14.5),P("training_bin_door","waste_bin",16.95,S-.3),
- poster("poster_slogan",0,*[E,-5.9],-90,"SOMEBODY IS LOOKING AFTER YOU. One of the windows is a different color today."),poster("poster_posture",1,E,-7.5,-90,"The chair has a back. So do you."),poster("poster_tea",2,E,-9.1,-90,"Twenty inches. There is a string in one of the desks."),
- poster("poster_blink",3,*out(22,0,.11)[:2],out(22)[2],"Step 2 is the one people forget."),poster("poster_slogan_b",0,*out(21,.0,.11)[:2],out(21)[2],"There is no such thing as too many of these. Office order 12."),
- P("training_name","sec_training_sign",18.2,S,180,2.2,text="SILENCE.  IT IS LISTENING TOO.",width=1.7,height=.17,letters=.085),P("training_course","sec_training_sign",12.6,N,0,2.62,text="TRAINING OFFICE",width=1.5,height=.2,letters=.12),
+ poster("poster_slogan",0,*[E,-5.9],-90),poster("poster_posture",1,E,-7.5,-90),poster("poster_tea",2,E,-9.1,-90),
+ poster("poster_blink",3,*out(22,0,.11)[:2],out(22)[2]),poster("poster_slogan_b",0,*out(21,.0,.11)[:2],out(21)[2]),
+ P("training_name","sec_training_sign",18.2,S,180,2.2,text="QUIET, PLEASE.  LESSON IN PROGRESS.",width=1.7,height=.17,letters=.085),P("training_course","sec_training_sign",12.6,N,0,2.62,text="TRAINING OFFICE",width=1.5,height=.2,letters=.12),
  P("training_vig_name","sec_training_sign",E,-12.6,-90,1.98,text="VIGILANCE TESTER",width=.9,height=.12,letters=.06),
  doc("syllabus","syllabus",12.66,-12.42,.832,8),doc("notice","notice",14.4,S,1.6,180,True,True),doc("roll_note","roll_note",15.42,-12.12,.974,-12),doc("eye_card","eye_card",10.4,N+.01,1.62,0,True,True),
 )

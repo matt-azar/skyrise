@@ -67,7 +67,7 @@ func _marshmallow() -> Held:
 	item.on_use = func(player: Player) -> void:
 		var dips := int(item.data.dips)
 		Sounds.play(player.camera, "bite", Vector3(0, -0.1, -0.3), -12.0, 0.9)
-		Captions.say(player, "Plain marshmallow. Like eating a pillow's opinion." if dips == 0 else "Oh, that's good." if dips == 1 else "Mostly fountain, at this point.")
+		Captions.say(player, "It is a plain marshmallow." if dips == 0 else "It is a marshmallow with milk chocolate.")
 		Hands.of(player).discard()
 	return item
 
@@ -75,9 +75,9 @@ func _marshmallow() -> Held:
 func _dip(player: Player) -> void:
 	var item := Hands.of(player).item
 	if not running:
-		Captions.say(self, "The fountain is off. It is just a very sad statue.")
+		Captions.say(self, "The fountain is off.")
 	elif item == null:
-		Captions.say(self, "Not with your hands. There are marshmallows right there.")
+		Captions.say(self, "Take a marshmallow first.")
 	elif item.id == &"marshmallow":
 		item.data.dips = int(item.data.dips) + 1
 		if item.data.dips <= 3:
@@ -87,4 +87,4 @@ func _dip(player: Player) -> void:
 		Hands.of(player).describe()
 		sound("slurp", Vector3(0.1, 0.3, 0.2), -16.0, 0.7)
 	else:
-		Captions.say(self, "The %s would never forgive you." % item.title.to_lower())
+		Captions.say(self, "Only the marshmallows go in the fountain.")

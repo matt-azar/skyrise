@@ -27,11 +27,11 @@ func stamp() -> void:
 	press.tween_interval(0.12)
 	press.tween_property(_stamp, "position", Vector3(0.12, 0.02, 0), 0.25)
 	if held == null or held.id != &"school_book":
-		Captions.say(self, "June 19. Every line on the card says June 19.")
+		Captions.say(self, "The stamp is set to June 19.")
 		return
 	fact("school_book")
 	held.verb = "Read the card"
 	held.on_use = func(by: Player) -> void:
-		Captions.say(by, "Due June 19. Borrowed by: Wendell. Nell. Ivy. You. You.", 5.0)
+		Captions.say(by, "Due June 19. Borrowed by Wendell, Nell and Ivy.", 5.0)
 	Hands.of(SchoolKit.player(self)).describe()
-	Captions.say(self, "Due June 19. That's today.")
+	Captions.say(self, "Due June 19.")

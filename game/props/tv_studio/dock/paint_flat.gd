@@ -91,7 +91,7 @@ func _half_done() -> void:
 	for y: int in PIXELS.y:
 		for x: int in PIXELS.x:
 			_picture.set_pixel(x, y, Color("d8ccb0").darkened(dice.randf() * 0.05))
-	# Somebody got as far as the top left corner.
+	# The top left corner is started.
 	for i: int in 150:
 		var at := Vector2(dice.randf() * dice.randf_range(0.5, 1.0), dice.randf() * 0.62)
 		var tint := PAINTS[0].lerp(PAINTS[6], clampf(at.y * 2.6, 0, 1)).lerp(PAINTS[5], clampf(at.y * 3.0 - 1.0, 0, 1))

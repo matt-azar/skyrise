@@ -1,6 +1,5 @@
 shader_type spatial;
-// Deep water behind a small round window: drifting specks and, now and then,
-// something large and slow going by.
+// Deep water behind a small round window: drifting specks.
 render_mode unshaded, shadows_disabled, fog_disabled;
 
 varying vec3 view_way;
@@ -30,10 +29,5 @@ void fragment() {
 		float speck = smoothstep(0.045, 0.0, length(fract(p) - spot)) * step(0.55, hash(cell + 3.0));
 		color += vec3(0.1, 0.22, 0.24) * speck / float(i);
 	}
-	float along = fract(TIME / 46.0) * 14.0 - 4.0;
-	vec2 body = at * 0.5 + way * 1.1 - vec2(along, 0.12 * sin(TIME * 0.2));
-	float shade = 1.0 - smoothstep(0.75, 1.25, length(body * vec2(0.42, 1.7)));
-	color *= 1.0 - 0.75 * shade;
-	color += vec3(0.02, 0.12, 0.11) * smoothstep(0.05, 0.0, length(body - vec2(-1.55, 0.05))) * shade * 6.0;
 	ALBEDO = color * (1.0 - 0.5 * pow(length(at), 6.0));
 }

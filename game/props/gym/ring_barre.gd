@@ -59,7 +59,7 @@ func _process(delta: float) -> void:
 		_call()
 		return
 	step = -1
-	tell("%d of 8. %s" % [right, "Nobody saw. It was lovely." if right > 6 else "The barre has seen worse."], 4.0)
+	tell("%d of 8." % right, 4.0)
 
 
 func _call() -> void:

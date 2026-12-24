@@ -58,7 +58,7 @@ func _take(player: Player) -> void:
 		Art.star(on, "face_moon", Vector2(602, 82), 34, Art.look("candy"))
 		for i: int in 3:
 			on.draw_line(Vector2(430, 250 + i * 50), Vector2(640, 250 + i * 50), Color("b8a890"), 2.0)
-		Art.write(on, "whoever is there", "hand", 40, Vector2(530, 230), Color("25356b"), 210)
+		Art.write(on, "The Manager", "hand", 40, Vector2(530, 230), Color("25356b"), 210)
 		Art.write(on, "Skyrise, Level 17", "hand", 36, Vector2(530, 282), Color("25356b"), 210), 0.25, card)
 	(card.get_node(^"Sheet") as Node3D).basis = Basis(Vector3(0, 0, -1), Vector3(1, 0, 0), Vector3(0, -1, 0))
 	card.pose = Transform3D(Basis(Vector3.UP, -0.2) * Basis(Vector3.RIGHT, 1.4), Vector3(0.14, -0.13, -0.36))

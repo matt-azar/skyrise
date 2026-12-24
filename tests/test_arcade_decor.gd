@@ -151,12 +151,11 @@ func test_arcade_decor_records_match_the_machines() -> void:
 	check(rows.size() > 8, "the board is short")
 	var titles := {}
 	for row: Array in rows:
-		equal(row[2], ArcadeGame.STRANGER, "best player of " + String(row[0]))
-		titles[row[0]] = int(String(row[1]).replace(",", ""))
+		titles[row[0]] = [int(String(row[1]).replace(",", "")), row[2]]
 	for id: String in ArcadeMemories.PLAYABLE:
 		var machine := ArcadeMachines.make_game(id)
 		machine._setup()
-		equal(titles.get(machine.title), machine.par, "record of " + machine.title)
+		equal(titles.get(machine.title), [machine.par, machine.table()[0][0]], "record of " + machine.title)
 		machine.free()
 
 

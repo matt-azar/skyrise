@@ -8,14 +8,14 @@ const AJAR := 0.22
 const WIDE := 1.75
 const FALLEN := 7
 const PETITIONS: Array[String] = [
-	"A baker asks that Caesar try the bread. It is dated eleven years ago. The bread is attached.",
-	"Forty citizens ask for a bridge. Forty more ask that it not be built by the first forty.",
-	"A boy of nine asks how one becomes Caesar. Somebody has written in the margin: “Don’t answer this.”",
-	"A widow asks for her husband back from Gaul. It has been stamped “Noted.”",
-	"The geese of the Capitol, by their keeper, ask to be thanked again.",
-	"A citizen asks Caesar to beware. No reason is given. There are thirty of these, all in one hand.",
-	"The owner of a street asks that lions be kept off it.",
-	"A petition asking that petitions be read. The seal has not been broken.",
+	"A baker asks to supply bread to the Senate. It is dated eleven years ago.",
+	"Forty citizens ask for a bridge to the island.",
+	"A boy of nine asks to join the cavalry. It is marked “Too young.”",
+	"A widow asks where her husband is buried in Gaul. It is marked “Noted.”",
+	"The keeper of the Capitol geese asks for more grain.",
+	"A citizen asks Caesar to stay at home on the fifteenth. No reason is given.",
+	"A landlord asks for the lions of the games to be moved by night.",
+	"A citizen asks for an answer to three earlier petitions. The seal has not been broken.",
 ]
 
 var is_open := false
@@ -66,7 +66,7 @@ func _swing(open: bool) -> void:
 
 
 func _spill() -> void:
-	Captions.say(self, "Petitions to Caesar. All of them.", 3.5)
+	Captions.say(self, "The cupboard is full of petitions to Caesar.", 3.5)
 	for i: int in FALLEN:
 		var land := Vector3(-0.75 + i * 0.25 + 0.06 * sin(i * 4.0), 0.026, 0.95 + 0.42 * absf(sin(i * 2.3)))
 		var fall := create_tween()

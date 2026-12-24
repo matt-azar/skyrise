@@ -98,7 +98,7 @@ func move(lever: int) -> bool:
 	changed.emit(lever)
 	fact("subway_lever_%d" % (lever + 1))
 	if lever == 8 and pulled[8]:
-		_nobody_knows()
+		_spring_back()
 	return true
 
 
@@ -171,13 +171,9 @@ func _set_right(_way: float) -> void:
 			return
 
 
-func _nobody_knows() -> void:
-	await get_tree().create_timer(2.6).timeout
-	if not is_inside_tree():
-		return
-	sound("subway_cord", Vector3(1.1, 1.6, 0), -14.0, 0.7)
-	Captions.say(self, "Somewhere down the line, a bell answers.")
-	await get_tree().create_timer(4.0).timeout
+## Lever 9 works nothing, and returns by itself.
+func _spring_back() -> void:
+	await get_tree().create_timer(1.2).timeout
 	if is_inside_tree() and pulled[8]:
 		move(8)
 

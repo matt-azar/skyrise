@@ -58,7 +58,7 @@ func restore(state: Variant) -> void:
 
 func _open(now: bool) -> void:
 	is_open = now
-	_use.prompt = "Call them home" if now else "Take the lid off"
+	_use.prompt = "Close the jar" if now else "Take the lid off"
 	var tween := create_tween()
 	tween.tween_property(_lid, "position", Vector3(0.09, 0.002, 0.05) if now else Vector3(0, 0.14, 0), 0.4).set_delay(0.0 if now else 3.2)
 	create_tween().tween_property(_glow, "light_energy", 0.0 if now else 0.25, 2.5)

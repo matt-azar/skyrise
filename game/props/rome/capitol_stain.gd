@@ -1,10 +1,9 @@
 class_name RomeCapitolStain
 extends Prop
 ## "Even at the base of Pompey's statue / Which all the while ran blood." It washes off
-## with the sponge from the basin, and comes back when nobody is looking.
+## with the sponge from the basin. It is there again on the next visit to the floor.
 
 const SCRUBS := 6
-const RETURNS := 12.0
 
 var amount := 1.0
 var washed := 0
@@ -28,10 +27,10 @@ func _ready() -> void:
 func _scrub(player: Player) -> void:
 	var sponge := Hands.of(player).item
 	if sponge == null or sponge.id != RomeCapitolBasin.SPONGE:
-		Captions.say(self, "It is old and dry, and it shines. There is a sponge in the basin.", 4.0)
+		Captions.say(self, "The stain is old and dry. There is a sponge in the basin.", 4.0)
 		return
 	if int(sponge.data.get("dirt", 0)) >= RomeCapitolBasin.FULL:
-		Captions.say(self, "The sponge only moves it about. Wring it out.", 3.0)
+		Captions.say(self, "The sponge is full. Wring it out in the basin.", 3.0)
 		return
 	RomeCapitolBasin.dirty(sponge, int(sponge.data.get("dirt", 0)) + 1)
 	sound("rome_capitol_scrub", Vector3(0, 0, 0.5), -4.0, randf_range(0.92, 1.08))
@@ -39,17 +38,7 @@ func _scrub(player: Player) -> void:
 	if amount < 0.02:
 		_show(0.0)
 		washed += 1
-		Captions.say(self, "Clean. The marble is quite white." if washed == 1 else "Clean, again.", 3.5)
-		_come_back()
-
-
-func _come_back() -> void:
-	await get_tree().create_timer(RETURNS, false).timeout
-	var rome := Rome.of(self)
-	if rome == null:
-		_show(1.0)
-	else:
-		rome.when_unseen(self, Vector3(0, 0.05, 0.5), _show.bind(1.0))
+		Captions.say(self, "The marble is clean.", 3.5)
 
 
 func _show(now: float) -> void:
@@ -64,4 +53,4 @@ func capture() -> Dictionary:
 
 func restore(state: Dictionary) -> void:
 	washed = int(state.get("washed", 0))
-	_show(1.0) # Of course.
+	_show(1.0)

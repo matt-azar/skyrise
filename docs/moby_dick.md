@@ -14,14 +14,14 @@ New Bedford, December, about 1841. **Salt-bleached and tarred planks, whale ivor
 
 ## Tone and story
 
-- The mood is Skyrise's: quiet, a little uneasy, often funny in the book's own dry way. The crew has just stepped out. Lamps are lit, the soup is hot, a pipe still smokes. No people, no enemies, no way to fail, no gore.
+- Follow `docs/writing.md`. The mood is quiet. The crew is out: lamps are lit, the soup is hot, a pipe is still warm, and no text remarks on it. No people, no enemies, no way to fail, no gore.
 - **The whale always gets away.** Nothing the player does kills or hurts an animal. Blubber, oil and spermaceti are already in the ship's stores.
-- **Something white.** In each area, once, something white passes where it can't be: beyond a stern window, under the ice, in a mirror. It happens rarely, is never announced, and changes only while unwatched (`Pequod.is_watched`). One per area is plenty.
-- **Ivy.** She turns up on other floors and is never explained. Here she signed the ship's articles last, for the 777th lay, and is in the crew list as "Ivy, ship's boy". One or two areas may have a small trace of her.
+- **Something white.** Some areas have one small white thing that is seldom there: outside a bedroom window of the inn, in the painting in the chapel, under the ice by the wharf. It is rare enough that most visits miss it. It makes no sound, no text mentions it, and it changes only while unwatched (`Pequod.is_watched`). An area doesn't need one.
+- **Ivy.** Her one trace on this floor is a line in the crew list of the ship's articles, "Ivy, ship's boy", for the 777th lay, between two others. Add no more.
 - The time is always the evening before Christmas, when the *Pequod* sails in the book.
 - The book is in the public domain, so its names, places and words may be used freely, and quotations must be exact: copy them from the text in `data/moby_dick/book.json` (every chapter of Project Gutenberg's edition), never from memory. Use nothing from any film, comic, abridgement, or illustrated edition later than 1930.
 - Leave out the book's slurs and period insults about people. Queequeg, Tashtego, Daggoo, Pip and Fedallah are written about as the skilled, particular people they are. Queequeg is the best harpooneer afloat and a good friend.
-- New writing is short, plain American English that could stand beside Melville without pretending to be him.
+- New writing is short, plain American English in whole sentences. A quotation stands by itself, without a remark after it.
 
 ## The log
 

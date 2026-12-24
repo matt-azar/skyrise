@@ -63,3 +63,5 @@ func capture() -> Variant:
 
 func restore(state: Variant) -> void:
 	last = String(state)
+	if Voice.text_of(last).is_empty():
+		last = FIRST_LINE

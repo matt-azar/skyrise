@@ -48,7 +48,7 @@ func _slide(_player: Player, i: int) -> void:
 		sound("hotel_silver", _drawers[i].position, -22.0, 1.4)
 	create_tween().tween_property(_drawers[i], "position:z", 0.252 + (0.26 if _open[i] else 0.0), 0.4).set_trans(Tween.TRANS_SINE)
 	if _open[i]:
-		Captions.say(self, ["Forks. An odd number of them.", "Napkins, all still warm from the iron.", "Dinner candles. None has been lit.", "Place cards, written in advance. They are all for table four."][i])
+		Captions.say(self, ["Dinner forks.", "Clean napkins.", "New dinner candles.", "Place cards. Two are written out for table four."][i])
 
 
 func _fill(i: int, inside: Node3D) -> void:

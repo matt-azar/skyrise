@@ -94,9 +94,9 @@ func _serve() -> void:
 		_asked += 1
 		if _asked == 1:
 			_spot.put(FreightClaim.held("0001"))
-			Captions.say(self, "One ticket. You did not lose anything. Not yet.")
+			Captions.say(self, "A ticket, number 0001.")
 		else:
-			Captions.say(self, "Nobody. The bell has been turned to face you.")
+			Captions.say(self, "No one answers.")
 		return
 	if item.id != FreightClaim.ID:
 		var number := str(_next)
@@ -124,7 +124,7 @@ func _serve() -> void:
 		if claim.has("say"):
 			Captions.say(self, claim.say)
 	else:
-		Captions.say(self, "They kept the ticket.")
+		Captions.say(self, "The ticket was already used.")
 
 
 func _exit_tree() -> void:

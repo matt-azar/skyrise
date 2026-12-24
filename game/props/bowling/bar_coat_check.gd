@@ -125,9 +125,9 @@ func _search(player: Player) -> void:
 	match found:
 		0:
 			Hands.of(player).take(BarMatches.book_to_carry())
-			Captions.say(self, "A matchbook. None used.")
+			Captions.say(self, "You found a full matchbook.")
 		1:
-			Captions.say(self, "A claim ticket. You put it on the counter.")
+			Captions.say(self, "You found a claim ticket and put it on the counter.")
 		2:
 			var item := Held.new(&"pencil", "Tiny pencil", Vector3(0.01, 0.01, 0.085))
 			item.pose = Transform3D(Basis.from_euler(Vector3(0.5, 0.5, 0)), Vector3(0.12, -0.13, -0.3))
@@ -136,11 +136,11 @@ func _search(player: Player) -> void:
 				node.mesh = piece[0]
 				item.add_child(node)
 			item.verb = "Look"
-			item.on_use = func(_by: Player) -> void: Captions.say(item, "The kind they give you for keeping score. Bitten at one end.")
+			item.on_use = func(_by: Player) -> void: Captions.say(item, "It is a pencil for keeping score.")
 			Hands.of(player).take(item)
 		_:
-			Captions.say(self, "Nothing else. The lining is still warm." if found == 3 else "Empty.")
-	found = mini(found + 1, 4)
+			Captions.say(self, "The pockets are empty.")
+	found = mini(found + 1, 3)
 	_show()
 
 
@@ -154,10 +154,7 @@ func _make_bell() -> void:
 		sound("order_bell", BELL, -8.0, 1.15)
 		var tween := create_tween()
 		tween.tween_property(knob, "position:y", BELL.y - 0.006, 0.05)
-		tween.tween_property(knob, "position:y", BELL.y, 0.12)
-		await get_tree().create_timer(3.2, false).timeout
-		sound("bowling_bar_hanger", RAIL + Vector3(-0.6, 0, 0), -18.0, 0.9) # Somebody heard.
-		_sway(0.06))
+		tween.tween_property(knob, "position:y", BELL.y, 0.12))
 
 
 func _make_roll() -> void:

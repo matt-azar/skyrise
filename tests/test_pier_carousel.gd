@@ -151,20 +151,6 @@ func test_the_organ() -> void:
 		check(ResourceLoader.exists("res://art/sounds/loop_pier_carousel_%s.ogg" % tune[0]), "no recording of %s" % tune[0])
 
 
-func test_the_gray_horse() -> void:
-	var ride := await _ride()
-	await stand(ride, Vector3(0, 0, -6.6))
-	game.player.yaw = 0.0 # Looking away
-	await physics_frames(5)
-	var places: Dictionary[float, bool] = {}
-	for i: int in 60:
-		ride._behind_back()
-		places[snappedf(ride._mounts[PierCarouselRide.GRAY].position.y, 0.01)] = true
-	check(places.size() >= 3, "it stays where it is")
-	ride._climb(game.player, 8)
-	await press(&"leave")
-
-
 func test_the_airships() -> void:
 	var ships := await enter("CarouselAirships") as PierCarouselAirships
 	await stand(ships, Vector3(0, 0, 5.6))

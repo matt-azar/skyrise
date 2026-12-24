@@ -1,5 +1,5 @@
 extends Prop
-## The till. It opens. There is one thing in it.
+## The till. It opens, and has one card in it.
 
 var _drawer: Node3D
 var _open := false
@@ -39,4 +39,4 @@ func _swing(now: bool, heard: bool) -> void:
 	sound("order_bell" if now else "door_close", Vector3(0, 0.3, 0), -14.0, 1.4)
 	create_tween().tween_property(_drawer, "position:z", to, 0.25).set_trans(Tween.TRANS_BACK if now else Tween.TRANS_SINE)
 	if now:
-		Captions.say(self, "One card, in place of the money: \"He paid for everyone.\"")
+		Captions.say(self, "There is no money in the drawer. A card says: \"Takings are in the office safe.\"")

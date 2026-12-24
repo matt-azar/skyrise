@@ -3,7 +3,7 @@ extends Prop
 ## A real painting in a gilt frame, from data/hotel_paintings.json. The origin is
 ## its middle, on the wall. tools/assets/hotel_paintings.py fetches them.
 ##
-## One hung crooked can be straightened, and is crooked again once nobody looks.
+## One hung crooked can be straightened.
 
 const FOLDER := "res://art/pictures/hotel/"
 const LABELS := "res://data/hotel_paintings.json"
@@ -13,7 +13,6 @@ const GILT: Array[Vector2] = [Vector2(0, 0.016), Vector2(0.006, 0.022), Vector2(
 const WALNUT: Array[Vector2] = [Vector2(0, 0.016), Vector2(0.008, 0.02), Vector2(0.014, 0.034), Vector2(0.042, 0.03), Vector2(0.05, 0)]
 const STRAIGHT_SECONDS := 0.5
 const ACROSS := 0.45
-const AWAY_SECONDS := 50.0
 
 ## A name in data/hotel_paintings.json. Empty is a frame with nothing in it.
 @export var work := "oxbow"
@@ -62,12 +61,11 @@ func _ready() -> void:
 	if tilt != 0.0:
 		straight = false
 		_hung.rotation_degrees.z = tilt
-		HotelBehindBack.whenever(self, AWAY_SECONDS, Vector3.ZERO, _slip)
 
 
 func _label() -> String:
 	if not _labels.has(work):
-		return "An empty frame. The plate says \"The Guest, unfinished.\""
+		return "The frame is empty. A card in the corner says \"Out for cleaning.\""
 	var known: Dictionary = _labels[work]
 	return "%s. %s, %s." % [known.title, known.artist, known.date]
 
@@ -78,11 +76,6 @@ func _straighten(_by: Player) -> void:
 		return
 	straight = true
 	create_tween().tween_property(_hung, ^"rotation:z", 0.0, STRAIGHT_SECONDS).set_trans(Tween.TRANS_SINE)
-
-
-func _slip() -> void:
-	straight = false
-	_hung.rotation_degrees.z = tilt
 
 
 ## Copies of a painting share its paint.

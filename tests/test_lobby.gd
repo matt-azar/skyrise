@@ -90,7 +90,6 @@ func test_front_desk() -> void:
 	await _reload()
 	var lines: Array = _prop("VisitorBook").call(&"lines")
 	equal(lines[-1][1], "Matt", "the last name in the book")
-	equal(lines[-1][2], "Expected", "what somebody wrote beside it")
 	equal(_prop("VisitorBadges").call(&"number"), 42, "the next badge")
 
 
@@ -144,7 +143,7 @@ func test_weight_and_fortune() -> void:
 	equal(game.player.station, null, "still on the scale")
 	Hands.of(game.player).discard()
 	_use(station)
-	equal(machine.call(&"pounds"), 162, "the second weight")
+	equal(machine.call(&"pounds"), 163, "the second weight")
 	station.leave()
 
 

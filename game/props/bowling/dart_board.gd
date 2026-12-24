@@ -12,7 +12,7 @@ const FLIGHT := 0.3
 const STEADIES := 0.55
 const TIRES := 1.6
 const SCATTER := 0.0028
-const IVY_BEST: Dictionary[String, int] = {"301": 6, "301 double": 6, "clock": 21}
+const HOUSE_BEST: Dictionary[String, int] = {"301": 6, "301 double": 6, "clock": 21}
 const NAMES: Dictionary[String, String] = {"301": "301", "301 double": "301 double out", "clock": "Clock", "free": "Practice"}
 const CHALK := Color("e9e5d6")
 const HINT := "[Mouse]  Aim     Hold [Space]  Steady, let go to throw"
@@ -302,8 +302,8 @@ func _write_on(delta: float) -> void:
 
 func _show_records() -> void:
 	var lines := PackedStringArray(["Fewest darts"])
-	for kind: String in IVY_BEST:
-		lines.append("\n%s\nyou %s     IVY %d" % [NAMES[kind], str(best[kind]) if best.has(kind) else "-", IVY_BEST[kind]])
+	for kind: String in HOUSE_BEST:
+		lines.append("\n%s\nyou %s     HOUSE %d" % [NAMES[kind], str(best[kind]) if best.has(kind) else "-", HOUSE_BEST[kind]])
 	_records.text = "\n".join(lines)
 
 
@@ -321,7 +321,7 @@ func _chalk_words(at: Vector3) -> Label3D:
 func _pull_old(_player: Player, old: Node3D) -> void:
 	sound("bowling_dart_pull", MIDDLE, -8.0, 0.7)
 	_quiver(old)
-	Captions.say(self, ["It won't come out.", "Not even a little.", "It has been in the bull a long time."].pick_random())
+	Captions.say(self, "It is stuck fast.")
 
 
 func _quiver(dart: Node3D) -> void:

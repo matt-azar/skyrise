@@ -14,7 +14,7 @@ var veil: HauntedVeil
 var _head: Node3D
 var _tail: Node3D
 var _offer: Interactable
-var _until := 14.0
+var _until := 150.0
 var _clock := 0.0
 var _busy := false
 
@@ -84,8 +84,8 @@ func _process(delta: float) -> void:
 	_tail.rotation.z = sin(_clock * 1.7) * 0.12
 	_until -= delta
 	if _until <= 0.0:
-		_until = randf_range(22.0, 50.0)
-		sound(["haunted_trade_snort", "haunted_trade_hoof", "haunted_trade_whicker"].pick_random(), Vector3(0, 1.2, 0.8), -12.0, randf_range(0.92, 1.05))
+		_until = randf_range(240.0, 480.0)
+		sound(["haunted_trade_snort", "haunted_trade_hoof", "haunted_trade_whicker"].pick_random(), Vector3(0, 1.2, 0.8), -20.0, randf_range(0.92, 1.05))
 
 
 func _on_news(what: StringName, about: Dictionary) -> void:
@@ -93,12 +93,12 @@ func _on_news(what: StringName, about: Dictionary) -> void:
 		veil.forced = about.driving
 	elif what == &"harness_bells":
 		await get_tree().create_timer(1.0).timeout
-		sound("haunted_trade_whicker", MOUTH, -6.0)
+		sound("haunted_trade_whicker", MOUTH, -14.0)
 
 
 func _pat(_by: Player) -> void:
 	sound("haunted_trade_snort", MOUTH, -10.0, 0.9)
-	Captions.say(self, "Cold, and very soft. He leans into it.")
+	Captions.say(self, "His neck is cold and smooth.")
 	create_tween().tween_property(_head, ^"rotation:x", 0.3, 0.6).set_trans(Tween.TRANS_SINE)
 
 
@@ -108,7 +108,7 @@ func _feed(by: Player) -> void:
 	_busy = true
 	Hands.of(by).discard()
 	sound("crunch", MOUTH, -4.0, 0.7)
-	Captions.say(self, "Something takes it, very gently.")
+	Captions.say(self, "The apple is taken from your hand.")
 	await get_tree().create_timer(1.1).timeout
 	sound("crunch", MOUTH, -6.0, 0.62)
 	await get_tree().create_timer(1.4).timeout

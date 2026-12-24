@@ -138,7 +138,7 @@ def poster_league():
     s.star(560, 316, 32, CREAM)
     s.words("LEAGUE BOWLING", 320, 292, 34, "sign", CREAM, spread=7)
     s.box(0, 918, 640, 42, CHARCOAL)
-    s.words("SEVEN O'CLOCK   *   LEVEL 8   *   COME AS YOU ARE", 320, 939, 21, "sign", CREAM, spread=1.5)
+    s.words("SEVEN O'CLOCK   *   LEVEL 8   *   ALL WELCOME", 320, 939, 21, "sign", CREAM, spread=1.5)
     s.finish("poster_league")
 
 
@@ -173,7 +173,7 @@ def poster_cosmic():
     s.words("Cosmic", 320, 122, 118, "neon", "#4fe0d8")
     s.words("BOWLING", 320, 212, 62, "bold", CREAM, spread=22)
     s.box(120, 872, 400, 50, "#14182c", 25)
-    s.words("LIGHTS OUT AT TEN. KEEP LEFT.", 320, 897, 23, "sign", "#4fe0d8", spread=1.5)
+    s.words("FRIDAY AND SATURDAY AT TEN", 320, 897, 23, "sign", "#4fe0d8", spread=1.5)
     s.finish("poster_cosmic")
 
 
@@ -194,8 +194,8 @@ def poster_lounge():
     s.oval(470, 298, 20, 20, TEAL)
     s.words("The Lounge", 320, 118, 116, "script", CREAM)
     s.words("AT THE ELEVENTH FRAME", 320, 196, 26, "sign", MUSTARD, spread=6)
-    s.words("ONE FLIGHT UP", 320, 800, 50, "deco", CREAM, spread=4)
-    s.words("You can see the lanes from here.", 320, 860, 32, "serif", MUSTARD)
+    s.words("LEVEL 9", 320, 800, 50, "deco", CREAM, spread=4)
+    s.words("Drinks and light meals", 320, 860, 32, "serif", MUSTARD)
     for x in (84, 556):
         s.star(x, 730, 30, MUSTARD)
     s.finish("poster_lounge")
@@ -215,7 +215,7 @@ def poster_while():
     s.words("Bowl", 164, 92, 118, "script", TANGERINE)
     s.words("a while.", 446, 122, 104, "script", TEAL)
     s.words("THE ELEVENTH FRAME", 320, 874, 44, "bold", CREAM, spread=6)
-    s.words("SINCE 1962. OPEN.", 320, 922, 22, "sign", MUSTARD, spread=8)
+    s.words("OPEN SINCE 1962", 320, 922, 22, "sign", MUSTARD, spread=8)
     s.finish("poster_while")
 
 
@@ -249,7 +249,7 @@ def _person(s, x, floor, high, dice, shirt, name, woman=False, seated=False, arm
     for side in (-1, 1):
         shoulder = (x + side * wide * 0.88, neck + head * 0.62)
         reach = arm if arm and arm[0] == side else None
-        if reach: # Round the shoulders of whoever is next, or should be.
+        if reach: # Round the shoulders of whoever is next.
             elbow, hand = (x + side * wide * 1.9, neck + head * 0.75), (x + side * wide * 2.9, neck + head * 0.62)
         else:
             elbow, hand = (x + side * wide * 1.22, neck + head * 2.2), (x + side * wide * 0.98, neck + head * 3.5)
@@ -263,7 +263,7 @@ def _person(s, x, floor, high, dice, shirt, name, woman=False, seated=False, arm
 
 
 def _team(name, title, year, people, seed):
-    """`people` are (place, height, name, woman, arm). A None is somebody missing."""
+    """`people` are (place, height, name, woman, arm)."""
     s = Sheet(600, 440, "#9a8260")
     dice = random.Random(seed)
     s.box(0, 0, 600, 90, "#7d6849")
@@ -274,11 +274,9 @@ def _team(name, title, year, people, seed):
     s.shape([(0, 150), (600, 150), (600, 440), (0, 440)], "#c4a878")
     for i in range(24):
         s.line([(300 + (i - 11.5) * 26, 150), (300 + (i - 11.5) * 62, 440)], "#b0946a", 1.4)
-    for person in people:
-        if person:
-            x, high, label, woman, arm = person
-            s.oval(x + 8, 392, high * 0.42, 16, "#9c8058")
-            _person(s, x, 394, high, dice, dice.choice(("#d8c49c", "#cdb78c")), label, woman, arm=arm)
+    for x, high, label, woman, arm in people:
+        s.oval(x + 8, 392, high * 0.42, 16, "#9c8058")
+        _person(s, x, 394, high, dice, dice.choice(("#d8c49c", "#cdb78c")), label, woman, arm=arm)
     s.ball(300, 398, 19, "#33281c", "#9a8260", "#c4a878")
     picture = s.image.resize((600, 440), Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(1.1))
     grey = np.asarray(picture.convert("L")).astype(float) / 255
@@ -299,11 +297,11 @@ def _team(name, title, year, people, seed):
 
 
 def photo_gutter_balls():
-    _team("photo_gutter_balls", "The Gutter Balls. Last again.", "1964", [(112, 270, "Gus", False, None), (240, 246, "Bea", True, None), (366, 282, "Len", False, None), (492, 238, "Fay", True, None)], 3)
+    _team("photo_gutter_balls", "The Gutter Balls", "1964", [(112, 270, "Gus", False, None), (240, 246, "Bea", True, None), (366, 282, "Len", False, None), (492, 238, "Fay", True, None)], 3)
 
 
 def photo_third_shift():
-    _team("photo_third_shift", "Third Shift. We came from work.", "1968", [(108, 280, "Ray", False, None), (236, 262, "Ed", False, None), (366, 288, "Otto", False, None), (494, 266, "Lou", False, None)], 8)
+    _team("photo_third_shift", "Third Shift", "1968", [(108, 280, "Ray", False, None), (236, 262, "Ed", False, None), (366, 288, "Otto", False, None), (494, 266, "Lou", False, None)], 8)
 
 
 def photo_pin_pals():
@@ -311,23 +309,23 @@ def photo_pin_pals():
 
 
 def photo_late_elevator():
-    _team("photo_late_elevator", "Late Elevator. All four of us.", "1974", [(104, 276, "Walt", False, None), (226, 284, "Sal", False, (1, 1)), None, (498, 264, "Lew", False, (-1, 1))], 11)
+    _team("photo_late_elevator", "Late Elevator", "1974", [(104, 276, "Walt", False, None), (236, 284, "Sal", False, None), (368, 246, "Rita", True, None), (498, 264, "Lew", False, None)], 11)
 
 
 def photo_night_1962():
-    _team("photo_night_1962", "Opening night", "1962", [(96, 280, "Pell", False, None), (206, 262, "Walt", False, None), (312, 244, "Dot", True, None), (412, 278, "Sal", False, None), (524, 240, "Ivy", True, None)], 21)
+    _team("photo_night_1962", "Opening night", "1962", [(96, 280, "Pell", False, None), (206, 262, "Walt", False, None), (312, 244, "Dot", True, None), (412, 278, "Sal", False, None), (524, 250, "June", True, None)], 21)
 
 
 def photo_night_1969():
-    _team("photo_night_1969", "Tuesday", "1969", [(112, 270, "Gus", False, None), (240, 262, "Ed", False, None), (368, 246, "June", True, None), (524, 240, "Ivy", True, None)], 22)
+    _team("photo_night_1969", "League night", "1969", [(112, 270, "Gus", False, None), (240, 262, "Ed", False, None), (368, 246, "June", True, None), (496, 238, "Fay", True, None)], 22)
 
 
 def photo_night_1976():
-    _team("photo_night_1976", "Tuesday", "1976", [(118, 276, "Walt", False, None), (262, 244, "Dot", True, None), None, (524, 240, "Ivy", True, None)], 23)
+    _team("photo_night_1976", "League night", "1976", [(112, 276, "Walt", False, None), (240, 244, "Dot", True, None), (368, 268, "Lew", False, None), (496, 252, "Pat", True, None)], 23)
 
 
 def photo_night_1983():
-    _team("photo_night_1983", "Tuesday", "1983", [None, None, None, (524, 240, "Ivy", True, None)], 24)
+    _team("photo_night_1983", "League night", "1983", [(108, 280, "Sal", False, None), (236, 244, "Rita", True, None), (366, 274, "Ray", False, None), (494, 246, "Ruth", True, None)], 24)
 
 
 def poster_pell():
@@ -340,8 +338,8 @@ def poster_pell():
     s.star(178, 372, 66, CREAM)
     s.words("The Pell", 320, 118, 130, "script", OXBLOOD)
     s.words("NUMBER SIX", 320, 218, 48, "bold", CHARCOAL, spread=12)
-    s.words("SIXTEEN POUNDS OF GOOD COMPANY", 320, 846, 28, "sign", CREAM, spread=2)
-    s.words("It comes back.", 320, 902, 42, "serif", CREAM)
+    s.words("HARD RUBBER, 10 TO 16 POUNDS", 320, 846, 28, "sign", CREAM, spread=2)
+    s.words("Ask at the pro shop.", 320, 902, 42, "serif", CREAM)
     s.finish("poster_pell")
 
 
@@ -359,8 +357,8 @@ def poster_highball():
     s.line([(352, 700), (452, 214)], CREAM, 9)
     s.ball(236, 296, 62, OXBLOOD, "#c07070", CREAM)
     s.words("Highball", 320, 120, 128, "script", CREAM)
-    s.words("SAL POURS TILL THE LAST FRAME", 320, 842, 29, "sign", CREAM, spread=2)
-    s.words("There is always one more.", 320, 896, 34, "serif", MUSTARD)
+    s.words("SERVED IN THE LOUNGE", 320, 842, 29, "sign", CREAM, spread=2)
+    s.words("Eighty-five cents", 320, 896, 34, "serif", MUSTARD)
     s.finish("poster_highball")
 
 
@@ -378,8 +376,8 @@ def poster_dance():
     for x, y, r, tint in ((92, 262, 58, MUSTARD), (560, 786, 66, "#4fe0d8"), (548, 246, 34, CREAM), (90, 792, 30, TANGERINE)):
         s.star(x, y, r, tint)
     s.words("Dancing", 320, 132, 132, "script", MUSTARD)
-    s.words("UPSTAIRS. EVERY NIGHT BUT TUESDAY.", 320, 866, 27, "sign", CREAM, spread=1.5)
-    s.words("BRING SOMEONE", 320, 914, 30, "bold", TANGERINE, spread=8)
+    s.words("UPSTAIRS, THURSDAY TO SATURDAY", 320, 866, 27, "sign", CREAM, spread=1.5)
+    s.words("EIGHT TO ONE", 320, 914, 30, "bold", TANGERINE, spread=8)
     s.finish("poster_dance")
 
 
@@ -397,8 +395,8 @@ def poster_eight():
     s.pen.arc([170 * BIG, 350 * BIG, 470 * BIG, 650 * BIG], 195, 250, fill="#6d6a66", width=9 * BIG)
     s.words("BILLIARDS", 320, 148, 104, "deco", CREAM, spread=4)
     s.words("BY THE HOUR", 320, 232, 34, "sign", MUSTARD, spread=9)
-    s.words("Leave the last ball", 320, 768, 50, "script", CREAM)
-    s.words("for whoever is next.", 320, 830, 50, "script", CREAM)
+    s.words("Ask at the counter", 320, 768, 50, "script", CREAM)
+    s.words("for a table.", 320, 830, 50, "script", CREAM)
     s.finish("poster_eight")
 
 
@@ -408,15 +406,14 @@ def poster_perfect():
     s.box(38, 38, 564, 884, CREAM)
     s.words("300", 320, 196, 250, "bold", TANGERINE)
     s.words("THE PERFECT GAME", 320, 336, 42, "sign", CHARCOAL, spread=6)
-    for i in range(12): # Nine are filled in.
+    for i in range(12):
         x, y = 104 + (i % 4) * 110, 392 + (i // 4) * 122
         s.box(x, y, 102, 112, CHARCOAL)
         s.box(x + 4, y + 4, 94, 104, "#f7eed8")
-        if i < 9:
-            s.line([(x + 26, y + 30), (x + 76, y + 84)], TEAL, 9)
-            s.line([(x + 76, y + 30), (x + 26, y + 84)], TEAL, 9)
-    s.words("Twelve in a row.", 320, 806, 54, "serif", CHARCOAL)
-    s.words("Nobody yet.", 320, 868, 48, "script", OXBLOOD)
+        s.line([(x + 26, y + 30), (x + 76, y + 84)], TEAL, 9)
+        s.line([(x + 76, y + 30), (x + 26, y + 84)], TEAL, 9)
+    s.words("Twelve strikes in a row", 320, 806, 54, "serif", CHARCOAL)
+    s.words("The Pell Award", 320, 868, 48, "script", OXBLOOD)
     s.finish("poster_perfect")
 
 

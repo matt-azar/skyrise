@@ -36,6 +36,6 @@ func _take(player: Player, kind: String) -> void:
 	if left > 1:
 		many.visible_instance_count = left - 1
 	else:
-		Captions.say(self, "Still one left.")
+		Captions.say(self, "There is one left.")
 	sound("page", Vector3(0, 1.0, 0.2), -16.0, 0.6)
 	Hands.of(player).take(ShopPlush.new(kind))

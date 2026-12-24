@@ -56,7 +56,6 @@ func wear(by: Player, now: bool) -> void:
 		(mesh as MeshInstance3D).layers = HotelBallMirror.ONLY_MIRRORS
 		(mesh as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	by.camera.cull_mask &= ~HotelBallMirror.ONLY_MIRRORS
-	Captions.say(self, "It suits you. It suits everybody. That is what it is for.")
 
 
 func _exit_tree() -> void:

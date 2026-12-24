@@ -2,7 +2,7 @@ extends Prop
 ## The board beside the escape door that says what is outside. Pull the cord and
 ## the plates turn over.
 
-const PLATES: Array[Array] = [["TIME", ["DAY", "NIGHT", "EVENING", "SUNDAY"]], ["AIR", ["GOOD", "GOOD", "GOOD", "GOOD"]], ["STREET", ["QUIET", "WET", "QUIET", "BUSY"]], ["AT THE DOOR", ["NOBODY", "NOBODY", "NOBODY", "SOMEBODY"]], ["SAFE", ["YES", "YES", "YES", "ASK"]]]
+const PLATES: Array[Array] = [["TIME", ["DAY", "NIGHT", "EVENING", "SUNDAY"]], ["AIR", ["GOOD", "GOOD", "GOOD", "GOOD"]], ["STREET", ["QUIET", "WET", "QUIET", "BUSY"]], ["AT THE DOOR", ["CLEAR", "CLEAR", "CLEAR", "CLEAR"]], ["SAFE", ["YES", "YES", "YES", "YES"]]]
 
 var pulls := 0
 
@@ -48,9 +48,6 @@ func ask() -> void:
 		await get_tree().create_timer(0.07, false).timeout
 	_show()
 	_busy = false
-	if pulls % 4 == 3:
-		await get_tree().create_timer(1.0, false).timeout
-		sound("vault_knock", Vector3(0, 0.2, -0.6), -8.0)
 
 
 func _show() -> void:

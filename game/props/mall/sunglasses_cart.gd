@@ -3,12 +3,12 @@ extends Prop
 
 const LAYER := "Sunglasses"
 const PAIRS: Array[Array] = [
-	["Rose tinted", "ff8fb0", 0.42, "Everything is going to be fine."],
-	["Night drivers", "ffc030", 0.42, "The city looks like four in the afternoon."],
-	["Deep ends", "2090c0", 0.5, "You feel as though you should hold your breath."],
-	["The Executives", "101014", 0.72, "Nobody can tell where you are looking. Nobody is."],
-	["Lime signals", "80e030", 0.36, "The plants look delighted."],
-	["Clear, no lens", "ffffff", 0.0, "It looks exactly the same. You feel better, though."],
+	["Rose tinted", "ff8fb0", 0.42, "Rose tinted lenses, $12."],
+	["Night drivers", "ffc030", 0.42, "Amber lenses for driving, $15."],
+	["Deep ends", "2090c0", 0.5, "Blue lenses, $12."],
+	["The Executives", "101014", 0.72, "Very dark lenses, $18."],
+	["Lime signals", "80e030", 0.36, "Green lenses, $12."],
+	["Clear, no lens", "ffffff", 0.0, "Frames only, $8."],
 ]
 
 var _pairs: Array[Node3D] = []

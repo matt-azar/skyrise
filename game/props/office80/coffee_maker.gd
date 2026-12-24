@@ -1,6 +1,6 @@
 extends Prop
 ## An office brewer: coffee in the basket, water in the top, switch on, wait.
-## The decaf stays where it is, under its orange rim, and nobody drinks it.
+## The decaf has an orange rim and is never brewed fresh.
 
 const HEAD := Vector3(-0.1, 0.262, 0.045) # Middle of the basket.
 const BREW := Vector3(-0.1, 0.066, 0.045)
@@ -147,14 +147,14 @@ func _switch(_player: Player) -> void:
 	if not water:
 		_rocker.rotation.x = 0.25
 		create_tween().tween_property(_rocker, "rotation:x", -0.25, 0.3).set_delay(0.4)
-		Captions.say(self, "It coughs. The tank is empty.")
+		Captions.say(self, "The tank is empty.")
 		return
 	if level > 0.35:
 		_pour_out()
 		return
 	weak = not grounds
 	if weak:
-		Captions.say(self, "Same grounds as last time. Brave.")
+		Captions.say(self, "You are using the old grounds.")
 	brewing = SECONDS
 	_noise.play()
 	fact("office80_coffee")
@@ -163,7 +163,7 @@ func _switch(_player: Player) -> void:
 
 ## Old coffee goes out before new coffee comes in.
 func _pour_out() -> void:
-	Captions.say(self, "There is still a pot. You tip it down the drain tray first.")
+	Captions.say(self, "You pour the old coffee away first.")
 	_busy = true
 	sound("office80_pour", BREW, -8.0)
 	var empty := create_tween()
@@ -179,7 +179,7 @@ func _fill_basket(_player: Player) -> void:
 	if _busy:
 		return
 	if grounds:
-		Captions.say(self, "Ground this morning. Which morning, it does not say.")
+		Captions.say(self, "There is fresh coffee in the basket.")
 		return
 	if brewing > 0.0:
 		return
@@ -206,7 +206,7 @@ func _pour_water(_player: Player) -> void:
 	if _busy or brewing > 0.0:
 		return
 	if water:
-		Captions.say(self, "Full. Switch it on.")
+		Captions.say(self, "The tank is full.")
 		return
 	_busy = true
 	var over := Vector3(0.055, 0.45, -0.04)
@@ -228,12 +228,12 @@ func _pour(player: Player, which: int) -> void:
 	var cup := Hands.of(player).item as Office80Cup
 	if cup == null or cup.level > 0.8:
 		if not touched or cup == null:
-			Captions.say(self, "Still warm." if which == 0 else "Warm. Full. Untouched since they bought it.")
+			Captions.say(self, "The pot is warm.")
 		touched = true
 		return
 	var full := level if which == 0 else decaf
 	if full < 0.1:
-		Captions.say(self, "Empty. Whoever empties the pot makes the next one.")
+		Captions.say(self, "The pot is empty.")
 		return
 	if _busy or brewing > 0.0:
 		return

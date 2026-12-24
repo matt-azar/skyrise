@@ -72,9 +72,9 @@ func _on_pressed(event: InputEvent) -> void:
 			Hands.of(_climb.player).take(_taken)
 			_tape.hide()
 			sound("tv_clunk", _tape.position, -8.0)
-			Captions.say(self, "It was filed under nothing.")
+			Captions.say(self, "An unlabeled tape.")
 		else:
-			Captions.say(self, "Nothing loose here. Every spine is dusted.")
+			Captions.say(self, "There is nothing to take here.")
 
 
 func _process(delta: float) -> void:

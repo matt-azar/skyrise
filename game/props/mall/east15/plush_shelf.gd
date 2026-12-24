@@ -1,6 +1,5 @@
 extends Prop
-## Steps full of plush animals. Whenever nobody is looking at them they all turn
-## to face the player. They have never been seen to do it.
+## Steps full of plush animals. Each can be taken and put back.
 
 const Kit := preload("res://game/props/mall/east15/kit.gd")
 const Plush := preload("res://game/props/mall/east15/plush.gd")
@@ -12,12 +11,9 @@ const LOW := 0.32
 const FRONT := 0.32
 const WIDE := 2.4
 
-var turns := 0 # How often they have moved, for tests.
-
 var _many: Dictionary[String, MultiMesh] = {}
 var _spots: Array[Array] = [] # Kind, number in its MultiMesh, place, yaw.
 var _gone: Dictionary[int, bool] = {}
-var _clock := 0.0
 
 
 func _ready() -> void:
@@ -51,41 +47,6 @@ func _place(i: int) -> void:
 	_many[spot[0]].set_instance_transform(spot[1], Transform3D(Basis(Vector3.UP, spot[3]).scaled(Vector3.ONE * big), spot[2]))
 
 
-func _process(delta: float) -> void:
-	_clock += delta
-	if _clock < 0.2:
-		return
-	_clock = 0.0
-	if Kit.near(self, 16.0) and not is_seen():
-		face_player()
-
-
-func is_seen() -> bool:
-	var camera := get_viewport().get_camera_3d()
-	if camera == null:
-		return true
-	for x: float in [-1.3, -0.45, 0.45, 1.3]:
-		for y: float in [0.3, 1.0, 1.65]:
-			if camera.is_position_in_frustum(to_global(Vector3(x, y, 0.1))):
-				return true
-	return false
-
-
-func face_player() -> void:
-	var player := Kit.player(self)
-	var eye := to_local(player.camera.global_position)
-	var moved := false
-	for i: int in _spots.size():
-		var at: Vector3 = _spots[i][2]
-		var yaw := atan2(eye.x - at.x, eye.z - at.z)
-		if absf(angle_difference(yaw, _spots[i][3])) > 0.03:
-			_spots[i][3] = yaw
-			moved = true
-			_place(i)
-	if moved:
-		turns += 1
-
-
 func _take(player: Player) -> void:
 	var back := Hands.of(player).item
 	if back != null and String(back.id).begins_with("plush:"):
@@ -96,7 +57,6 @@ func _take(player: Player) -> void:
 				_place(i)
 				Hands.of(player).discard()
 				sound("mall_toys_squeak", _spots[i][2], -16.0, 1.3)
-				Captions.say(self, "The others make room.")
 				return
 	var from := to_local(player.camera.global_position)
 	var way := (global_basis.inverse() * -player.camera.global_basis.z).normalized()
@@ -109,7 +69,7 @@ func _take(player: Player) -> void:
 			nearest = away
 			best = i
 	if best < 0:
-		Captions.say(self, "You have all of them.")
+		Captions.say(self, "There are none left.")
 		return
 	_gone[best] = true
 	_place(best)

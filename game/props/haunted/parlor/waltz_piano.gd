@@ -33,7 +33,7 @@ var _down: Array[Vector2] = [] # When each key comes up again, and its number.
 var _stop_at := 0
 var _resume := 0 # The bar she goes on from.
 var _alone := 0.0
-var _rest := 4.0
+var _rest := 25.0
 var _seen := 0.0
 var _look := 0.0
 var _watched := true
@@ -111,7 +111,7 @@ func hush() -> void:
 	_parts.clear()
 	_let_go()
 	mode = Mode.QUIET
-	_rest = 9.0
+	_rest = 40.0
 
 
 func _bar(number: int) -> float:
@@ -163,10 +163,10 @@ func _ended() -> void:
 		Mode.ALONE:
 			mode = Mode.QUIET
 			_resume = 0
-			_rest = 80.0 if is_done else 17.0
+			_rest = 240.0 if is_done else 90.0
 		Mode.STRIPS:
 			mode = Mode.QUIET
-			_rest = 12.0
+			_rest = 40.0
 			if _sour:
 				_refuse()
 		Mode.FINALE:
@@ -212,8 +212,7 @@ func _haunt(house: HauntedHouse) -> void:
 		if _seen > 0.8: # Caught. She will go on from the start of this line.
 			_resume = _bar_now() / 4 * 4
 			hush()
-			_rest = 5.0
-			house.gutter(global_position, 6.0, 1.6)
+			_rest = 60.0
 		return
 	if mode != Mode.QUIET or seat.player != null or _desk.in_use() or _ghost.is_here():
 		return
@@ -264,9 +263,6 @@ func _refuse() -> void:
 		strings.strike(note, 0.3)
 	_voice_of_hers.speak("haunted_parlor/odile_no")
 	Captions.say(self, "“%s” Line %d is wrong." % [Voice.text_of("haunted_parlor/odile_no"), wrong + 1], 5.0)
-	var house := HauntedHouse.of(self)
-	if house != null:
-		house.gutter(global_position, 5.0, 1.2)
 
 
 func finale() -> void:
@@ -278,21 +274,19 @@ func finale() -> void:
 	seat.leave()
 	var house := HauntedHouse.of(self)
 	if house != null:
-		house.gutter(global_position, 9.0, 3.0)
 		house.tell(&"waltz", {"complete": true})
 	_ghost.watches = false
 	_ghost.rotation.y = PI
-	_ghost.appear(5.0)
+	_ghost.appear(6.0, 0.45)
 	await get_tree().create_timer(2.4, false).timeout
 	_perform([Vector2(_bar(_stop_at - 8), float(_score.seconds) + 0.6)])
 
 
 func _farewell() -> void:
 	mode = Mode.QUIET
-	_rest = 60.0
+	_rest = 240.0
 	is_done = true
 	changed.emit()
-	sound("haunted_parlor_applause", Vector3(4.0, 0.8, 0.0), -9.0)
 	_ghost.watches = true
 	await get_tree().create_timer(3.0, false).timeout
 	_voice_of_hers.speak("haunted_parlor/odile_goodbye")

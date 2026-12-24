@@ -174,7 +174,7 @@ func _shut_leaf(y: float) -> Node3D:
 	box(Vector3(0.13, 0.02, 0.03), Vector3(0.369, 1.02, -0.05), "metal", leaf)
 	handle("Open door", Vector3(0.97, 2.085, 0.08), Vector3(0, 1.0425, -0.02), func(_player: Player) -> void:
 		Sounds.play(self, "doors_rattle", Vector3(0, y + 1.0, 0), -16.0)
-		Captions.say(self, "It sticks. Push again."), leaf)
+		Captions.say(self, "The door is stuck. Push again."), leaf)
 	return leaf
 
 

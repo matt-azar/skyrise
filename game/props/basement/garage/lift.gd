@@ -86,7 +86,7 @@ func _physics_process(delta: float) -> void:
 	if going_down and _somebody_under():
 		if _noise.playing:
 			_noise.stop()
-			Captions.say(self, "It won't come down on you.")
+			Captions.say(self, "The hoist stops while someone is under it.")
 		return
 	if height == _wanted:
 		_noise.stop()
@@ -119,7 +119,7 @@ func _somebody_under() -> bool:
 	return absf(at.x) < float(_car.spec.half) + 0.35 and absf(at.z) < float(_car.spec.length) / 2.0 + 0.35 and player.seat == null
 
 
-## The hidden half of a car, worth walking under for.
+## The underside of a car.
 func _build_underneath() -> void:
 	var under := pivot(Vector3.ZERO, _car)
 	tube([Vector3(0.25, 0.3, 1.3), Vector3(0.3, 0.2, 0.7), Vector3(0.3, 0.2, -1.0), Vector3(0.5, 0.24, -1.6), Vector3(0.55, 0.22, -2.7)], 0.03, "#5a3a26 r0.9 m0.3", under)
@@ -130,8 +130,6 @@ func _build_underneath() -> void:
 	ball(0.15, Vector3(0, 0.3, float(_car.spec.wheels[0][1])), "#2a2a2a r0.6 m0.6", under)
 	rounded(Vector3(0.36, 0.14, 0.62), 0.04, Vector3(0, 0.2, 1.45), "#22251f r0.45 m0.3", under)
 	cylinder(0.02, 0.03, Vector3(0, 0.125, 1.3), "brass", under)
-	var scratched := words("IVY  WAS  UNDER  HERE", 0.05, Vector3(-0.45, 0.212, 0.2), Color("b9b2a0"), "hand", under)
-	scratched.rotation = Vector3(PI / 2.0, PI / 2.0, 0)
 	var plug := handle("Drain plug", Vector3(0.12, 0.1, 0.12), Vector3(0, 0.12, 1.3), _on_plug, under)
 	plug.name = "DrainPlug"
 	# Its pan stands below.
@@ -150,14 +148,14 @@ func _on_plug(_player: Player) -> void:
 		_stream.visible = false
 		return
 	if _drained > 0.0:
-		Captions.say(self, "One drop. It thinks about a second.")
+		Captions.say(self, "The oil has already drained.")
 		return
 	_drained = 1.0
 	_stream.visible = true
 	var tall := height + 0.1
 	(_stream.mesh as CylinderMesh).height = tall
 	_stream.position.y = tall / 2.0 + 0.01
-	Captions.say(self, "Black as the day it went in.")
+	Captions.say(self, "The oil drains into the pan.")
 	var run := create_tween()
 	run.tween_interval(5.0)
 	run.tween_property(_stream, "scale", Vector3(0.2, 1, 0.2), 3.0)

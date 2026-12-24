@@ -105,22 +105,6 @@ func test_gym_training_no_short_cuts() -> void:
 	check(is_nan(GymClub.best("track_lap")), "a short cut went on the board")
 
 
-func test_gym_training_someone_follows() -> void:
-	await _go(20, Vector2(5, 14.1), -PI / 2.0)
-	var track := GymTrack.of(game.player)
-	await wait_until(track.is_physics_processing, 2.0, "the track to notice")
-	track.set_physics_process(false)
-	track._run = 94.0
-	game.player.velocity = Vector3(5, 0, 0)
-	for i: int in 40:
-		track._follow(game.player, Vector2(5, 14.1), 0.05)
-	check(track.followed, "nobody followed")
-	game.player.velocity = Vector3.ZERO
-	for i: int in 20:
-		track._follow(game.player, Vector2(5, 14.1), 0.05)
-	check(not track.followed, "they went on after the player stopped")
-
-
 func test_gym_training_bench() -> void:
 	await _go(19, Vector2(-2.0, 6.5))
 	var bench := _prop("S1TrainingBench") as GymBenchPress
@@ -255,11 +239,8 @@ func _action(action: StringName) -> InputEventAction:
 
 func test_gym_training_cardio() -> void:
 	await _go(20, Vector2(-3, 8.9))
-	var warm := _prop("S2TrainingRun1") as GymTreadmill
-	check(warm.speed > 2.0, "the end treadmill was not left running")
-	_find(warm, "Feel the rail").use(game.player)
-	_find(warm, "Stop the belt").use(game.player)
-	await wait_until(func() -> bool: return warm.speed == 0.0 and not warm.is_processing(), 4.0, "the belt to stop")
+	var end := _prop("S2TrainingRun1") as GymTreadmill
+	equal(end.miles, 0.99, "miles left on the end treadmill")
 	var mill := _prop("S2TrainingRun2") as GymTreadmill
 	mill._station.use(game.player)
 	for i: int in 40:

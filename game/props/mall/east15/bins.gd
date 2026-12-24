@@ -110,10 +110,10 @@ func _scoop(player: Player, i: int) -> void:
 	var bag := Hands.of(player).item
 	var at := _place(i)
 	if bag == null or bag.id != &"candy_bag":
-		Captions.say(self, "You need a bag. They hang at the end of the bins.")
+		Captions.say(self, "You need a bag. The bags hang at the end of the bins.")
 		return
 	if (bag.data.pieces as Array).size() >= Candy.FULL:
-		Captions.say(self, "The bag is full. So, soon, are you.")
+		Captions.say(self, "The bag is full.")
 		return
 	var lift := create_tween()
 	lift.tween_method(_tilt.bind(i), 0.0, 1.25, 0.18)

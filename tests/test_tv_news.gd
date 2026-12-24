@@ -37,7 +37,7 @@ func _key(code: Key, letter := "") -> void:
 	game.player.station._station_input(event)
 
 
-func test_typing_reaches_the_wire_and_is_kept() -> void:
+func test_typing_is_kept() -> void:
 	await _open_floor()
 	var machine := _prop("news_typewriter_1")
 	(machine.get_node(^"Station") as PropStation).use(game.player)
@@ -48,7 +48,6 @@ func test_typing_reaches_the_wire_and_is_kept() -> void:
 	_key(KEY_X, "x")
 	_key(KEY_BACKSPACE)
 	equal(machine.get(&"lines"), ["Evening all.", ""], "typed lines")
-	equal(NewsDesk.fill(self, "{typed}"), "EVENING ALL.", "what the wire quotes")
 	# It is still in the machine after going away.
 	game.player.station.leave()
 	await game.floors.load_floor(1)
@@ -93,7 +92,7 @@ func test_wire_moves_the_story_on() -> void:
 	check(board.call(&"move_card", "window", 3), "the card would not move")
 	_handle_of(wire, "Tear off").use(game.player)
 	var held := Hands.of(game.player).item
-	check(held != null and "WINDOW" in String(held.data.page.headline), "the copy is not the story")
+	check(held != null and "LAMPS" in String(held.data.page.headline), "the copy is not the story")
 	held.on_use.call(game.player)
 	equal(held.verb, "Lower it", "reading the copy")
 	await game.floors.load_floor(1)
@@ -131,7 +130,7 @@ func test_phones_scanner_and_small_things() -> void:
 	equal(film.get(&"frame"), 7, "last frame")
 	var cards := _prop("news_rolodex_1")
 	cards.call(&"flip", -1)
-	equal(cards.call(&"showing"), "YOU", "the last card")
+	equal(cards.call(&"showing"), "ZOO, Bronx", "the last card")
 
 
 func test_planes_fly_and_land() -> void:
@@ -168,7 +167,7 @@ func test_reception_desk() -> void:
 	equal(game.player.station, null, "station after signing")
 	await game.floors.load_floor(1)
 	await game.floors.load_floor(LEVEL)
-	equal(_prop("news_book").get(&"names"), ["Matt", "Ivy"], "names in the book")
+	equal(_prop("news_book").get(&"names"), ["Matt"], "names in the book")
 	var trophies := _prop("news_trophies")
 	_handle_of(trophies, "Slide").use(game.player)
 	_handle_of(trophies, "Take the Golden").use(game.player)

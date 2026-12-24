@@ -385,7 +385,7 @@ func _gutter() -> void:
 	_burn = 0.0
 	_read_on = -1000.0
 	place = -1
-	sound("rome_snuff", FLAME, 4.0)
+	sound("rome_snuff", FLAME, -8.0)
 	_station.say_hint("[Esc]  Stand up")
 	_voice.speak("rome_camp/vanished")
 

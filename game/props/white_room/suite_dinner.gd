@@ -27,15 +27,14 @@ const LANDS := Vector3(-0.86, 0.006 - TOP, 0.02)
 
 ## What each dish says, one line for each bite. An empty one says nothing.
 const DISHES: Dictionary[String, Array] = {
-	"roast": ["Eat the roast", "Beef, to look at. It tastes of being warm.", "", "The middle is the same as the outside.", "You finish it. It seems to matter to someone."],
-	"peas": ["Eat the vegetables", "The peas are all one piece.", "The carrots are very good carrots.", "", ""],
-	"loose_peas": ["Eat the vegetables", "The peas come apart now. Somebody has been reading.", "The carrots are very good carrots.", "", ""],
-	"tart": ["Eat the tart", "Pear. Or the word for it.", "", "", "Sweet all the way down."],
-	"broth": ["Eat the soup", "Clear soup. Easy to swallow.", "Still hot. It has always been still hot.", "", ""],
-	"mash": ["Eat the potato", "No lumps. No anything.", "", "", ""],
-	"custard": ["Eat the custard", "It asks nothing of your teeth.", "", "", ""],
+	"roast": ["Eat the roast", "The beef has no salt on it.", "", "", ""],
+	"peas": ["Eat the vegetables", "The peas are stuck together in one piece.", "", "", ""],
+	"loose_peas": ["Eat the vegetables", "", "", "", ""],
+	"tart": ["Eat the tart", "It is a pear tart.", "", "", ""],
+	"broth": ["Eat the soup", "It is a clear soup, still hot.", "", "", ""],
+	"mash": ["Eat the potato", "", "", "", ""],
+	"custard": ["Eat the custard", "", "", "", ""],
 }
-const SIPS: Array[String] = ["Red. It tastes the way the word \"wine\" looks.", "", "That was the last of it."]
 
 var dishes: Array[String] = ["roast", "peas", "tart"]
 var open: Array[bool] = [false, false, false]
@@ -60,9 +59,6 @@ var _drink: Interactable
 var _salt: Node3D
 var _mess: Node3D
 var _shards: Array[Shard] = []
-var _supper: AudioStreamPlayer3D
-var _heard := 0.0
-var _wait := 0.0
 var _kept: Variant = null
 
 
@@ -78,7 +74,6 @@ func _ready() -> void:
 	remember()
 	middle = Vector3(-0.35, -0.3, 0)
 	room_needed = 2.6
-	_supper = loop("loop_white_room_suite_supper", Vector3(0, 0.06, -0.35), -5.0, 16.0)
 	live()
 	if room == null:
 		lay()
@@ -98,10 +93,6 @@ func _grow_old(age: int, _instant: bool) -> void:
 
 
 func _process(delta: float) -> void:
-	_wait -= delta
-	if _wait <= 0.0:
-		_wait = 0.25
-		_listen()
 	if _shards.is_empty():
 		return
 	for i: int in range(_shards.size() - 1, -1, -1):
@@ -117,31 +108,6 @@ func _process(delta: float) -> void:
 			else:
 				one.bounced = true
 				one.speed = Vector3(one.speed.x * 0.55, absf(one.speed.y) * 0.28, one.speed.z * 0.55)
-
-
-# --- Somebody at the table
-
-
-## Knives and forks, for as long as nobody is there to see them.
-func _listen() -> void:
-	if room == null or not laid:
-		_supper.stop()
-		return
-	var near := room.age == WhiteRoom.DINNER and not is_broken and room.player_place() in ["bathroom", "wardrobe", "gallery"]
-	if near and not _supper.playing:
-		_supper.play()
-		_heard = 0.0
-	elif near:
-		_heard += 0.25
-	elif _supper.playing:
-		_supper.stop()
-		if _heard > 5.0 and room.player_place() == "suite":
-			# Whoever it was has had a little of everything they could reach.
-			for i: int in 2:
-				bites[i] = maxi(bites[i], 1)
-			bread = mini(bread, 2)
-			wine = mini(wine, 2)
-			_show()
 
 
 # --- Laying the table
@@ -174,8 +140,7 @@ func lay() -> void:
 	_lay_salt()
 	var napkin := part(WhiteRoomMeshes.gather([[Blocks.rounded_mesh(Vector3(0.09, 0.008, 0.17), 0.003, "#f7f8f4 r0.9"), Vector3(0, 0.004, 0)], [Blocks.rounded_mesh(Vector3(0.088, 0.007, 0.085), 0.003, "#f7f8f4 r0.9"), Vector3(0.001, 0.011, 0.04)]]), Vector3(0.245, 0.004, -0.4), _set)
 	handle("Use the napkin", Vector3(0.09, 0.03, 0.17), Vector3(0, 0.012, 0), func(_player: Player) -> void:
-		sound("museum_cloth", Vector3(0.24, 0, -0.4), -18.0, 1.3)
-		Captions.say(self, "Pressed so flat that it only has one side."), napkin)
+		sound("museum_cloth", Vector3(0.24, 0, -0.4), -18.0, 1.3), napkin)
 	_show()
 
 
@@ -237,8 +202,6 @@ func _lay_bread() -> void:
 	_bread_handle = handle("Eat the bread", Vector3(0.14, 0.07, 0.14), Vector3(0, 0.035, 0), func(player: Player) -> void:
 		bread -= 1
 		Sounds.play(player.camera, "bite", Vector3(0, -0.1, -0.3), -15.0, 0.85)
-		if bread == 2:
-			Captions.say(self, "Bread. It is crust in the picture and crust in the middle.")
 		_show(), plate)
 
 
@@ -344,17 +307,15 @@ func _sip(player: Player) -> void:
 		return
 	wine -= 1
 	Sounds.play(player.camera, "slurp", Vector3(0, -0.1, -0.3), -20.0, 1.1)
-	if not SIPS[2 - wine].is_empty():
-		Captions.say(self, SIPS[2 - wine])
 	_show()
 
 
 func _pour(carafe: Node3D) -> void:
 	if is_broken or is_falling:
-		Captions.say(self, "There is nothing to pour it into.")
+		Captions.say(self, "The glass is broken.")
 		return
 	if wine >= 3:
-		Captions.say(self, "The glass is as full as it was in the picture.")
+		Captions.say(self, "The glass is full.")
 		return
 	var home := Vector3(-0.13, 0.004, 0.27)
 	if not carafe.position.is_equal_approx(home):
@@ -405,7 +366,6 @@ func reach_for_salt(_player: Player) -> void:
 		return
 	if is_broken:
 		sound("hotel_clink", SALT_AT, -22.0, 1.5)
-		Captions.say(self, "You salt the dinner. It was already salted.")
 		return
 	is_falling = true
 	_show()
@@ -438,14 +398,10 @@ func reach_for_salt(_player: Player) -> void:
 	_break(false)
 	broken.emit()
 	fact("white_room_glass")
-	# Nothing, for a moment. Then somebody breathes out, over by the bed.
 	await get_tree().create_timer(2.8, false).timeout
 	if not is_inside_tree():
 		return
 	if room != null:
-		var bed := room.get_parent().find_child("Bed", true, false) as Node3D
-		if bed != null and room.age <= WhiteRoom.DINNER:
-			Sounds.play(bed, "white_room_suite_breath", Vector3(0, 0.8, -0.6), 0.0)
 		room.grow(WhiteRoom.ABED)
 		if mine == _set: # Older rooms don't change, so the table waits by itself.
 			_mend(mine)
@@ -472,7 +428,7 @@ func _break(instant: bool) -> void:
 	else:
 		sound("white_room_suite_break", LANDS, 2.0)
 	handle("Look at the glass", Vector3(0.6, 0.1, 0.6), LANDS + Vector3(0, 0.05, 0), func(_player: Player) -> void:
-		Captions.say(self, "It broke along the lines somebody had drawn for it."), _mess)
+		Captions.say(self, "The wine glass is broken."), _mess)
 	_show()
 
 

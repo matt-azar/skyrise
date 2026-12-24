@@ -14,7 +14,6 @@ var _handles: Array[Interactable] = []
 
 func _ready() -> void:
 	remember()
-	add_to_group(HotelBed.GROUP)
 	part(HotelParts.shared("wardrobe_hangers", _hangers), Vector3.ZERO)
 	for i: int in 2:
 		var side := -1.0 if i == 0 else 1.0
@@ -32,10 +31,6 @@ func _ready() -> void:
 	if with_robe:
 		_add_amenity("robe", Vector3(0.2, 1.68, 0))
 		_add_amenity("slippers", Vector3(0.22, 0.16, 0.06))
-
-
-func in_the_night() -> void:
-	_swing(randi() % 2, true, true)
 
 
 func capture() -> Variant:

@@ -1,7 +1,7 @@
 extends Prop
 ## A cast iron machine that still drops chewing gum or chocolate, one cent.
 
-const GOODS: Array[Array] = [["Spearmint", "#3f7a54 r0.6", "It has kept its flavor. It has kept all of it."], ["Licorice", "#231d1b r0.6", "Black, sweet and a little like tar."], ["Violet", "#6a4a86 r0.6", "It tastes the way a drawer smells."], ["Chocolate", "#5a3420 r0.6", "White at the edges, and perfectly good."]]
+const GOODS: Array[Array] = [["Spearmint", "#3f7a54 r0.6", "Spearmint. A little hard."], ["Licorice", "#231d1b r0.6", "Licorice."], ["Violet", "#6a4a86 r0.6", "Violet, like soap."], ["Chocolate", "#5a3420 r0.6", "Chocolate, white at the edges."]]
 
 
 func _ready() -> void:

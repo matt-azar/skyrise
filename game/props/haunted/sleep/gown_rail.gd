@@ -1,7 +1,7 @@
 extends HauntedSleep
 ## Mourning gowns on a rail, waiting to be collected. They can be pushed along.
 
-const TAGS: Array[String] = ["Mrs. Voss, first year.", "Mrs. Voss, second year.", "Mrs. Voss, red. She was very well by then.", "Miss Lunt. Paid. Never worn.", "This one is a coat. There are arms in it. No: sleeves.", "No name. Your size."]
+const TAGS: Array[String] = ["Mrs. Voss, first year.", "Mrs. Voss, second year.", "Mrs. Voss, red.", "Miss Lunt. Paid. Not collected.", "A man's overcoat.", "There is no name on this tag."]
 
 var _gowns: Array[Node3D] = []
 var _at := 0

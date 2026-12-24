@@ -1,8 +1,8 @@
 extends Prop
 ## The librarian's desk: a stamp, a bell, a slot for returns, and a pad of request
-## slips. A request gets pulled when nobody is looking.
+## slips. A record that was asked for is on the desk a little later.
 
-const STAMPS: Array[String] = ["DUE BACK\nYESTERDAY", "HALFLIGHT 108.3", "RECEIVED\n4:00 A.M.", "OVERDUE", "NO FURTHER\nACTION", "DUE BACK\nWHEN IT RAINS"]
+const STAMPS: Array[String] = ["DUE BACK\nIN 7 DAYS", "HALFLIGHT 108.3", "RECEIVED", "OVERDUE", "REFERENCE\nONLY", "DO NOT\nLEND"]
 const PAD := Vector3(-0.12, 0.768, -0.02)
 const TRAY := Vector3(-0.56, 0.78, 0.08)
 const READY := Vector3(0.36, 0.77, 0.13)
@@ -20,14 +20,10 @@ var _ink: Label3D
 var _note: Label3D
 var _waited := 0.0
 var _delivery: Node3D
-var _voice: Voice
-var _rang := 0
 
 
 func _ready() -> void:
 	remember()
-	_voice = Voice.add_to(self, Vector3(0, 1.4, 6.0))
-	_voice.earshot = 14.0
 	_build()
 	handle("Return a record", Vector3(0.5, 0.2, 0.05), Vector3(0.42, 0.52, 0.41), _on_return).name = "Returns"
 	handle("Stamp something", Vector3(0.12, 0.16, 0.12), STAMP_AT + Vector3(0, 0.06, 0), _on_stamp).name = "Stamp"
@@ -92,11 +88,11 @@ func _flat(text: String, height: float, at: Vector3, font: String, parent: Node3
 func _on_return(player: Player) -> void:
 	var slug := RadioRecord.slug_of(Hands.of(player).item)
 	if slug.is_empty():
-		Captions.say(self, "Returns. Records only." if Hands.of(player).item == null else "It does not fit. Records only.")
+		Captions.say(self, "Put a record in here to return it." if Hands.of(player).item == null else "Only records go in here.")
 		return
 	Hands.of(player).discard()
 	sound("radio_lib_sleeve", Vector3(0.42, 0.5, 0.3), -4.0, 0.9)
-	Captions.say(self, "Something on the other side takes it.")
+	Captions.say(self, "The record goes back to its bin.")
 	await get_tree().create_timer(1.6, false).timeout
 	get_tree().call_group(&"radio_record_bins", &"file", slug)
 	fact("radio.record_returned")
@@ -118,18 +114,13 @@ func _on_stamp(player: Player) -> void:
 	press.tween_property(_stamp, "position", STAMP_AT, 0.2)
 	if held != null and held.data.has("text"):
 		held.data["stamp"] = words_now
-		Captions.say(self, "You stamp the paper too: " + words_now.replace("\n", " ").capitalize() + ".")
+		Captions.say(self, "Stamped: " + words_now.replace("\n", " ").capitalize() + ".")
 	elif not RadioRecord.slug_of(held).is_empty():
-		Captions.say(self, "You stamp the desk. Not the record. The record is fine.")
+		Captions.say(self, "You stamp the blotter, because ink would spoil the record.")
 
 
 func _on_bell(_player: Player) -> void:
 	sound("order_bell", Vector3(-0.12, 0.8, 0.26), -8.0, 1.15)
-	_rang += 1
-	var ring := _rang
-	await get_tree().create_timer(3.5, false).timeout
-	if ring == _rang and not _voice.is_speaking():
-		_voice.speak("radio_library/bell" if _rang < 3 else "radio_library/bell_again")
 
 
 # Requests
@@ -137,7 +128,7 @@ func _on_bell(_player: Player) -> void:
 
 func _write() -> void:
 	if not asked.is_empty():
-		_pad.say_hint("One request at a time. It is being seen to.")
+		_pad.say_hint("One request at a time")
 		_line.text = String(RadioRecord.find(asked).get("title", ""))
 		return
 	_line.text = _title()
@@ -161,14 +152,14 @@ func _on_pressed(event: InputEvent) -> void:
 		_pad.leave()
 
 
-## Puts a slip in the tray. The record turns up once the player looks away.
+## Puts a slip in the tray. The record is laid out once the player looks away.
 func request(slug: String) -> void:
 	asked = slug
 	_waited = 0.0
 	_note.text = ""
 	sound("page", TRAY, -6.0)
 	_show_slip()
-	Captions.say(self, "The slip goes in the tray. Requests are pulled when the library is quiet.")
+	Captions.say(self, "The slip goes in the tray. The record will be left on this desk.")
 	fact("radio.request")
 	set_process(true)
 
@@ -201,13 +192,11 @@ func _deliver() -> void:
 		_slip = null
 	if RadioRecord.is_out(self, slug):
 		var carried := RadioRecord.slug_of(Hands.carried(self)) == slug
-		_note.text = "You\nhave it." if carried else "It's out.\nListen."
-		sound("order_bell", Vector3(0, 0.8, 0.2), -10.0, 1.15)
+		_note.text = "Already\ntaken." if carried else "In use."
 		return
 	_clear_delivery(true)
 	get_tree().call_group(&"radio_record_bins", &"remove", slug)
-	_note.text = "Pulled\nfor you."
-	sound("order_bell", Vector3(0, 0.8, 0.2), -8.0, 1.15)
+	_note.text = "Ready."
 	_delivery = pivot(READY)
 	_delivery.name = "Delivery"
 	var held := RadioRecord.held(slug)

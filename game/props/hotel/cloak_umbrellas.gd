@@ -1,5 +1,5 @@
 extends Prop
-## A stand of umbrellas nobody came back for.
+## A stand of umbrellas left in the cloakroom.
 
 
 func _ready() -> void:
@@ -19,5 +19,5 @@ func _take(player: Player) -> void:
 	Blocks.add_mesh(stick, "Handle", Shapes.tube(PackedVector3Array([Vector3(0, 0.18, 0), Vector3(0, 0.36, 0), Vector3(0.02, 0.4, 0), Vector3(0.06, 0.39, 0)]), 0.01, Blocks.material("hotel_walnut")), Vector3.ZERO)
 	held.verb = "Open"
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.9, 0.3, 0)), Vector3(0.24, -0.3, -0.5))
-	held.on_use = func(by: Player) -> void: Captions.say(by, ["Not indoors.", "It is wet. It hasn't rained.", "Really, not indoors."].pick_random())
+	held.on_use = func(by: Player) -> void: Captions.say(by, "There is no room to open it here.")
 	Hands.of(player).take(held)

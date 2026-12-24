@@ -1,6 +1,6 @@
 extends Prop
-## A vending machine that has given up on coins. Point at something behind the
-## glass and it comes down.
+## A vending machine that takes no coins. Point at something behind the glass and
+## it comes down.
 
 ## Named in "machines" of data/security/break.json.
 @export var machine := "snacks"
@@ -67,11 +67,11 @@ func vend(which: int) -> void:
 	if _busy:
 		return
 	if tray >= 0:
-		Captions.say(self, "There is something in the tray already.")
+		Captions.say(self, "Take what is in the tray first.")
 		return
 	if stock[which] == 0:
 		sound("click", _spots[which], -6.0, 0.6)
-		Captions.say(self, "Sold out. The light says so, sadly.")
+		Captions.say(self, "This one is sold out.")
 		return
 	_busy = true
 	sound("security_break_vend", Vector3(0, 0.9, 0.2), -4.0)

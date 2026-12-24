@@ -47,18 +47,18 @@ func stick(at: Vector2) -> void:
 
 func remark(east: float, north: float) -> String:
 	if _is_sea(east, north):
-		return ["That is water. People do go.", "Nothing there but whales and weather.", "The middle of the sea. Pack light."][pins.size() % 3]
+		return "Open sea."
 	if absf(east + 74.0) < 5.0 and absf(north - 40.7) < 5.0:
 		return "You are here."
 	if north < -62.0:
-		return "Very clean. Very far. Nobody to ask for directions."
+		return "Antarctica. We don't sell tickets there."
 	if north > 72.0:
-		return "North of that is only more of it."
+		return "The Arctic. Ships go in summer only."
 	if east < -30.0:
-		return ["A short trip. You could walk it, given a year.", "A good place for pie."][pins.size() % 2] if north > 12.0 else "They will be a season ahead of you."
+		return "North America. Four to seven hours by air." if north > 12.0 else "South America. Nine to twelve hours by air."
 	if east < 55.0:
-		return ["The chairs outside face the street there.", "Somebody there is just waking up."][pins.size() % 2] if north > 34.0 else "Bigger than it looks on this map. Everything there is."
-	return ["It is already tomorrow over there.", "A long flight. Two dinners."][pins.size() % 2]
+		return "Europe. Seven to nine hours by air." if north > 34.0 else "Africa. Eleven to sixteen hours by air."
+	return "Asia and the Pacific. Thirteen hours or more by air."
 
 
 func _is_sea(east: float, north: float) -> bool:

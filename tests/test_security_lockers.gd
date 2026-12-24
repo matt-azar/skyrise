@@ -49,10 +49,11 @@ func test_security_lockers_open_and_differ() -> void:
 	var ivy := _prop("LockersIvy")
 	var before: int = ivy.get(&"_changing")
 	ivy.call(&"swing", true, true)
-	equal(ivy.get(&"_changing"), before, "changed while loading")
 	ivy.call(&"swing", false)
 	ivy.call(&"swing", true)
-	check(ivy.get(&"_changing") != before, "the same as it was left")
+	equal(ivy.get(&"_changing"), before, "changed during a visit")
+	ivy.call(&"restore", _again(ivy))
+	check(ivy.get(&"_changing") != before, "the same on the next visit")
 
 
 func test_security_lockers_flashlight() -> void:

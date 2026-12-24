@@ -1,6 +1,6 @@
 class_name HauntedSaucer
 extends Prop
-## The cat's saucer. Fill it from the icebox, and look away.
+## The cat's saucer, filled from the icebox. The cat drinks while nobody looks.
 
 var full := false
 var suppers := 0
@@ -40,10 +40,10 @@ func restore(state: Variant) -> void:
 
 func _use(_by: Player) -> void:
 	if full:
-		Captions.say(self, "Milk, untouched. It won't come while you look.")
+		Captions.say(self, "The milk has not been touched.")
 		return
 	if not Hands.has(self, "milk"):
-		Captions.say(self, "Licked clean. There is milk in the icebox." if suppers == 0 else "Licked clean again. Good.")
+		Captions.say(self, "The saucer is empty. There is milk in the icebox.")
 		return
 	full = true
 	sound("hotel_pour", Vector3.ZERO, -14.0, 1.4)

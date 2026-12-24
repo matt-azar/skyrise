@@ -10,14 +10,14 @@ const BOARD := Vector3(0, 0.862, 0.06)
 const TILT := 24.0
 ## Each name, what is said when it is pricked, and when it is let be.
 const NAMES: Array[Array] = [
-	["PVBLIVS", "Antony’s sister’s son. That was the price of the next one.", "Lepidus is told. Lepidus consented upon a condition."],
-	["PAVLVS", "Lepidus’s brother. He did consent.", "Lepidus looks relieved, and then looks round to see who saw."],
-	["CICERO", "He spoke Greek. It was Greek to everybody.", "He will say something about it. At length."],
-	["LIGARIVS", "He got out of bed for this.", "He is sick again. It may pass."],
-	["ARTEMIDORVS", "He wrote a list of names once, too.", "He goes on writing to people. Nobody reads it."],
-	["CINNA", "Which one? It does not say.", "Either one. It has been a hard week for Cinnas."],
-	["TITVS THE BAKER", "Nobody at this table has met him. He has a good corner house.", "He will never know. The bread is very ordinary."],
-	["WHOEVER READS THIS", "There. You held quite still.", "You put the stylus down a moment. Nobody remarks on it."],
+	["PVBLIVS", "He is Antony’s sister’s son.", "Lepidus agreed to his brother’s death on condition that Publius dies too."],
+	["PAVLVS", "He is Lepidus’s brother. Lepidus consented.", "Lepidus’s brother is left off the list."],
+	["CICERO", "He was not in the plot.", "Cicero is left off the list."],
+	["LIGARIVS", "He was sick on the morning of the Ides.", "Ligarius is left off the list."],
+	["ARTEMIDORVS", "He tried to warn Caesar.", "Artemidorus is left off the list."],
+	["CINNA", "The list does not say which Cinna.", "Both of them are left off the list."],
+	["TITVS THE BAKER", "He owns a corner house by the Forum.", "The baker is left off the list."],
+	["GNAEVS THE FERRYMAN", "He took two passengers over the river on the sixteenth.", "The ferryman is left off the list."],
 ]
 
 var post: PropStation
@@ -127,7 +127,7 @@ func _decide(fate: int) -> void:
 		return
 	var pricked := fates.count(1)
 	if pricked == 0:
-		Captions.say(self, "A clean list. Antony takes the stylus and looks for a sharper one.", 5.0)
+		Captions.say(self, "Nobody is pricked. Antony asks for another list.", 5.0)
 	else:
 		_voice.speak("rome_field/pricked")
 	post.say_hint("E: smooth the wax and begin again     Esc: leave")
@@ -170,5 +170,5 @@ func _on_errand(player: Player) -> void:
 				_voice.speak("rome_field/or_here")
 				player.hint_changed.emit("Caesar’s will is in the baggage, by the elevator")
 		2:
-			Captions.say(self, "He is already looking at somebody else.")
+			Captions.say(self, "Antony is reading the will.")
 	_show()

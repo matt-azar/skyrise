@@ -54,12 +54,10 @@ func test_haunted_parlor_table_moves() -> void:
 	table.knock()
 	equal(table.knocks, 2, "knocks counted")
 	await wait_until(func() -> bool: return table.knocks == 0, 3.0, "the table to answer")
-	# Back turned, the trumpet goes up. Looked at, it falls.
-	game.player.place(table.to_global(Vector3(0, 0.02, 2.2)), table.global_rotation.y + PI)
-	table._alone = 4.9
-	await wait_until(table.aloft, 4.0, "the trumpet to rise unseen")
-	game.player.place(table.to_global(Vector3(0, 0.02, 2.2)), table.global_rotation.y)
-	await wait_until(func() -> bool: return not table.aloft(), 6.0, "the trumpet to fall when seen")
+	# The trumpet goes up on its wire and is let down again.
+	table.hoist(0)
+	check(table.aloft(), "the trumpet did not go up")
+	await wait_until(func() -> bool: return not table.aloft(), 12.0, "the trumpet to come down")
 	check(table._floaters[0].node.transform.is_equal_approx(table._floaters[0].rest), "the trumpet missed its place")
 
 
@@ -73,13 +71,11 @@ func test_haunted_parlor_cabinet() -> void:
 	cabinet._panel_handle.use(game.player)
 	check(cabinet.revealed and cabinet._handles[0].enabled, "the levers are still hidden")
 	var table := HauntedSeanceTable.near(cabinet)
-	var news := _listen(cabinet)
 	for lever: Interactable in cabinet._handles:
 		lever.use(game.player)
 	equal(cabinet.pulled.size(), 6, "levers pulled")
 	check(table.aloft() or table._floaters[1].aloft, "the trumpet lever hoisted nothing")
 	check(table._tilting, "the table lever did nothing")
-	await wait_until(func() -> bool: return news.has(&"knock"), 6.0, "something to answer the sixth lever")
 	var saved: Variant = cabinet.capture()
 	cabinet.restore({"open": false, "revealed": false})
 	cabinet.restore(saved)
@@ -120,8 +116,7 @@ func test_haunted_parlor_amusements() -> void:
 	fire._handle.use(game.player)
 	check(not fire.lit, "the fire can't be put out")
 	fire._handle.use(game.player)
-	HauntedParlorFire.turn_blue(fire, 5.0)
-	await wait_until(func() -> bool: return fire._cold > 0.9, 5.0, "the fire to turn blue")
+	check(fire.lit, "the fire can't be lit again")
 	var case := _prop("ParlorJewels")
 	(case.get_node(^"Station") as PropStation).use(game.player)
 	await press(&"right")
@@ -218,9 +213,8 @@ func test_haunted_parlor_music() -> void:
 	var metronome := _prop("ParlorMetronome")
 	metronome.call("set_going", false, true)
 	check(not metronome.get("going"), "the metronome can't be stopped")
-	await wait_until(func() -> bool:
-		game.player.place(metronome.to_global(Vector3(0, -0.7, 1.4)), metronome.global_rotation.y + PI)
-		return metronome.get("going"), 40.0, "the metronome to go on by itself")
+	metronome.call("set_going", true, true)
+	check(metronome.get("going"), "the metronome can't be started")
 	var drum := _prop("ParlorDrum")
 	drum.call("beat")
 	equal(drum.get("beats"), 1, "beats of the drum")

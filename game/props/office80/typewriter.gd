@@ -4,9 +4,9 @@ extends Office80PaperProp
 ##
 ## The origin is where it rests on the desk.
 
-## What is already typed. "@ivy" and the like pick a page from
+## What is already typed. "@letter" and the like pick a page from
 ## data/office80/typing.json. Empty leaves a clean sheet, "none" no paper.
-@export_multiline var opening := "@ivy"
+@export_multiline var opening := "@note"
 
 const PAGES := "res://data/office80/typing.json"
 const HINT := "Type.   [Enter] Return   [Bksp] Back up   [Del] White out   [F2] Ribbon   [F3] Paper   [Arrows] Move"
@@ -17,8 +17,6 @@ const PLATEN_RADIUS := 0.019
 const STRIKE_ANGLE := 0.42 # Where on the platen letters land, up from straight ahead.
 const LEAVE_ANGLE := 0.52
 const REST := Vector3(0, -0.013, 0.007) # Where the ball waits, from where it strikes.
-const LATER := 45.0 # Seconds away before anyone else gets to type.
-const VISITED := "office80.typewriter_answered"
 const UNIT := 0.0186
 const ROWS: Array = [
 	["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", "back:1.7"],
@@ -37,7 +35,6 @@ const SWAPS: Dictionary[String, String] = {"[": "½", "{": "¼", "]": "¢", "}":
 const BALL := "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890-=;,./½!@#$%&*()_+:?\"'°¢"
 
 var typed: Office80TypedSheet
-var _by_player := false
 var _station: PropStation
 var _view: Transform3D
 var _keys: Office80Keys
@@ -56,7 +53,6 @@ var _motor: AudioStreamPlayer3D
 var _shown_line := 0.0
 var _drawn_line := -100.0
 var _hit := 0.0
-var _left_at := -1.0
 var _told_full := false
 
 static var _pages: Dictionary = {}
@@ -97,7 +93,7 @@ static func opening_sheet(from: String) -> Office80TypedSheet:
 
 
 func capture() -> Dictionary:
-	return {"sheet": typed.capture() if typed != null else null, "by_player": _by_player}
+	return {"sheet": typed.capture() if typed != null else null}
 
 
 func restore(state: Dictionary) -> void:
@@ -105,8 +101,6 @@ func restore(state: Dictionary) -> void:
 	if state.get("sheet") != null:
 		typed = Office80TypedSheet.new()
 		typed.restore(state.sheet)
-	_by_player = bool(state.get("by_player", false))
-	_answer()
 	_show_sheet()
 
 
@@ -119,7 +113,6 @@ func type(letter: String) -> void:
 	if not typed.strike(letter):
 		_locked()
 		return
-	_by_player = true
 	_turn_ball(letter)
 	_hit = 1.0
 	sound("office80_strike", PLATEN, -9.0 if letter in ".,'`-" else -6.0, randf_range(0.93, 1.07))
@@ -212,7 +205,6 @@ func _correct() -> void:
 	var covered := typed.white_out()
 	sound("office80_strike" if covered else "office80_space", PLATEN, -11.0, 0.88)
 	if covered:
-		_by_player = true
 		_hit = 1.0
 		_redraw()
 
@@ -257,7 +249,6 @@ func take_out() -> Dictionary:
 
 func feed(new_sheet: Office80TypedSheet) -> void:
 	typed = new_sheet
-	_by_player = not typed.is_blank()
 	sound("office80_ratchet", PLATEN, -6.0, 0.9)
 	sound("page", PLATEN, -14.0)
 	_show_sheet()
@@ -277,42 +268,9 @@ func _swap_paper() -> void:
 		_station.say_hint("The page is in your hand.   [F3]  Feed in a clean sheet")
 
 
-# Someone else
-
-## Once in a whole game, a page the player added to has one more line.
-func _answer() -> void:
-	if typed == null or not _by_player or typed.strikes.size() < 12 or Facts.has(VISITED):
-		return
-	var at := typed.last_line() + 2
-	if at >= Office80TypedSheet.LINES:
-		return
-	if _pages.is_empty():
-		_pages = Building.read_json(PAGES)
-	Facts.put(VISITED, true)
-	typed.line = at
-	typed.column = 0
-	typed.red = false
-	typed.write(String((_pages.answer as Array)[0]))
-	_by_player = false
-
-
-func _wait_for_empty_room() -> void:
-	while is_inside_tree() and _left_at >= 0.0 and not Facts.has(VISITED):
-		await pause(4.0)
-		var player := get_tree().get_first_node_in_group(&"player") as Player
-		if _left_at < 0.0 or player == null:
-			return
-		var away := player.global_position - global_position
-		if away.length() > 9.0 and Time.get_ticks_msec() / 1000.0 - _left_at > LATER:
-			_answer()
-			_show_sheet()
-			return
-
-
 # Looks
 
 func _begin() -> void:
-	_left_at = -1.0
 	_motor.play()
 	_light.mesh = Blocks.box_mesh(Vector3(0.008, 0.003, 0.012), "#d8641c g1")
 	sound("click", Vector3(0.18, 0.08, 0.15), -8.0, 0.8)
@@ -324,9 +282,6 @@ func _stop() -> void:
 	_keys.let_go()
 	_motor.stop()
 	_light.mesh = Blocks.box_mesh(Vector3(0.008, 0.003, 0.012), "#4a1208 r0.3")
-	if is_inside_tree() and _by_player and not Facts.has(VISITED):
-		_left_at = Time.get_ticks_msec() / 1000.0
-		_wait_for_empty_room()
 
 
 func _process(delta: float) -> void:

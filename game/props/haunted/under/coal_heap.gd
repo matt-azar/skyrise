@@ -33,4 +33,4 @@ func _on_used(player: Player) -> void:
 		sound("haunted_under_throw", at, -6.0)
 	else:
 		sound("haunted_under_tumble", at, -14.0, 1.3)
-		Captions.say(self, "A few lumps roll down. Something behind them rolls up.")
+		Captions.say(self, "A few lumps roll down.")

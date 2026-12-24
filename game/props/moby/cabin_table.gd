@@ -137,7 +137,7 @@ func _make_susan() -> void:
 	_butter = handle("Take some butter", Vector3(0.12, 0.08, 0.1), Vector3(0, 0.1, 0.2), func(_player: Player) -> void: reach(), _susan)
 
 
-## Turns the tray. It is not in the nature of things for the butter to stop at Flask.
+## Turns the tray. The butter never stops at Flask, as in chapter 34.
 func spin() -> void:
 	var stops := 2
 	if posmod(_turned + stops, SUSAN_STOPS) == 0 and seated() == FLASK:
@@ -147,7 +147,7 @@ func spin() -> void:
 	var tween := create_tween()
 	tween.tween_property(_susan, "rotation:y", TAU * _turned / SUSAN_STOPS, 1.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	if stops == 3:
-		Captions.say(self, "The butter goes by, slows, thinks better of it, and stops at Mr. Stubb.")
+		Captions.say(self, "The butter stops at Mr. Stubb.")
 
 
 func reach() -> void:
@@ -157,13 +157,13 @@ func reach() -> void:
 			1:
 				Captions.say(self, "“… Flask, alas! was a butterless man!”")
 			2:
-				Captions.say(self, "Nobody is looking. Flask would know.")
+				Captions.say(self, "Mr. Flask does not take butter.")
 			_:
 				sound("moby_cabin_chew", Vector3(0, TOP, 0.9), -10.0)
 				Captions.say(self, "“… nevertheless, strange to say, Ahab never forbade him.”")
 		return
 	sound("moby_cabin_plate", Vector3(0, TOP, 0), -14.0)
-	Captions.say(self, "A little. Twenty cents the pound it was.")
+	Captions.say(self, "Salted butter.")
 
 
 func _eat(_player: Player, place: int) -> void:
@@ -175,17 +175,17 @@ func _eat(_player: Player, place: int) -> void:
 	_show()
 	if left > 0:
 		if place == FLASK:
-			Captions.say(self, ["", "Two.", "One."][eaten[place]] if eaten[place] < 2 else "One more. Quickly.")
+			Captions.say(self, "There are two mouthfuls left." if left == 2 else "There is one mouthful left.")
 		return
 	if place == FLASK:
 		await get_tree().create_timer(0.9, false).timeout
 		if not is_inside_tree():
 			return
 		sound("moby_cabin_chair_above", Vector3(0.5, TOP, -0.6), 0.0)
-		Captions.say(self, "A chair scrapes. Mr. Stubb is done, and it is against holy usage for him to go up before you. That was dinner.", 6.0)
+		Captions.say(self, "Mr. Stubb has finished, so Mr. Flask must leave the table.", 6.0)
 	else:
-		Captions.say(self, ["Salt beef. He carves it, and eats none.", "Salt beef, cut tenderly, chewed noiselessly.", "Salt beef. It wants pepper, and conversation.", "",
-				"Salt beef, with a fork mark in the table beside it.", "Salt beef, and good. There is something to be said for appetite.", "A comparatively small mouthful. It was meant to be."][place])
+		Captions.say(self, ["Salt beef. The Captain carves it.", "Salt beef, cut small.", "Salt beef, with pepper.", "",
+				"Salt beef. There are fork marks in the table beside the plate.", "Salt beef, in a thick slice.", "A small helping of salt beef."][place])
 
 
 func _relay() -> void:

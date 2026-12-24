@@ -47,7 +47,7 @@ static func _strike(player: Player, held: Held) -> void:
 	if held.has_node(^"Match"):
 		return
 	if held.data.left <= 0:
-		Captions.say(player, "Empty.")
+		Captions.say(player, "There are no matches left.")
 		return
 	held.data.left -= 1
 	var stick := Node3D.new()

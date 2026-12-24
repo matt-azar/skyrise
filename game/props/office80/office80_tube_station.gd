@@ -83,8 +83,8 @@ func _ready() -> void:
 		add_child(timer)
 		timer.timeout.connect(func() -> void:
 			send_unasked()
-			timer.start(randf_range(480.0, 1000.0)))
-		timer.start(randf_range(240.0, 540.0))
+			timer.start(randf_range(1800.0, 3600.0)))
+		timer.start(randf_range(900.0, 1800.0))
 
 
 func id() -> String:
@@ -153,7 +153,7 @@ func _do(job: Dictionary) -> void:
 	match String(job.what):
 		"arrive":
 			_land(capsule)
-		"away": # Nobody has built that station, but somebody answers.
+		"away": # A station that isn't in the world still answers.
 			var reply := _answer(capsule, job.where)
 			capsule.free()
 			_land(reply)
@@ -185,8 +185,6 @@ func _answer(capsule: Office80Capsule, who: String) -> Office80Capsule:
 	var held: Held
 	if thing != null and not thing.data.has("request"):
 		held = capsule.take_out()
-		if who == Office80Tubes.WORN:
-			held = Office80Tubes.change(held)
 	else:
 		var request: String = thing.data.request if thing != null else ""
 		var reply := Office80Tubes.answer(request, who, _given)
@@ -197,7 +195,7 @@ func _answer(capsule: Office80Capsule, who: String) -> Office80Capsule:
 	return back
 
 
-## Sends the player, or the station nearest them, something they never asked for.
+## Mail for somebody else, delivered by mistake to the station nearest the player.
 func send_unasked() -> void:
 	var near := self as Office80TubeStation
 	if _player != null:
@@ -378,8 +376,7 @@ func _peek(player: Player, held: Held) -> void:
 	tween.tween_property(_flap, ^"rotation:x", -1.1, 0.15)
 	tween.tween_interval(0.9)
 	tween.tween_property(_flap, ^"rotation:x", 0.0, 0.12)
-	Captions.say(player, "Too big for a capsule." if held != null else
-			["Warm air, going in.", "Far off, something rattles past.", "It is breathing in. That is only the pump."].pick_random())
+	Captions.say(player, "Too big for a capsule." if held != null else "There is no capsule in the tube.")
 
 
 func _mouth_prompt() -> String:
@@ -392,7 +389,7 @@ func _mouth_prompt() -> String:
 
 
 func _from_rack() -> void:
-	rack = maxi(rack - 1, 1) # There is always one left.
+	rack = maxi(rack - 1, 1) # Never empty, so that the tubes can always be used.
 	_show_rack()
 
 
@@ -407,8 +404,6 @@ func _use_rack(player: Player) -> void:
 		back.queue_free()
 		_show_rack()
 	elif hands.item == null or Office80Capsule.fits(hands.item):
-		if rack == 1:
-			Captions.say(player, "There is always one left.")
 		_from_rack()
 		sound("office80_tube_open", Vector3(0, 0.8, 0.1), -8.0)
 		hands.take(Office80Capsule.make(hands.give(), id()))
@@ -553,7 +548,7 @@ func _build_plate() -> void:
 	var worn := letter.is_empty()
 	var weld := Office80Weld.new()
 	weld.cylinder(0.048, 0.004, Vector3(0, 1.4935, 0.1665), "#ddd3b8 r0.25" if not worn else "#b9ab8c r0.7", Vector3(90, 0, 0))
-	if worn: # Someone took a key to it.
+	if worn: # Scratched off.
 		for i: int in 7:
 			weld.box(Vector3(0.05 - absf(i - 3) * 0.006, 0.0012, 0.0008), Vector3((i % 3 - 1) * 0.004, 1.476 + i * 0.006, 0.1688), "#6b5a3c r0.9", Vector3(0, 0, 14 + (i * 37) % 24))
 	# The hammer's bell and the arrival lamp.

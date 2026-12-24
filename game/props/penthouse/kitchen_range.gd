@@ -190,7 +190,7 @@ func _use_pan(player: Player) -> void:
 	var held := Hands.of(player).item
 	if egg >= 0.0:
 		if egg < 0.35:
-			Captions.say(self, "Still clear. Give it a minute." if lit[PAN] else "It would help to light the burner.")
+			Captions.say(self, "The egg needs another minute." if lit[PAN] else "The burner is not lit.")
 			return
 		Hands.of(player).take(PenthouseLarder.fried_egg(egg))
 		egg = -1.0
@@ -203,7 +203,7 @@ func _use_pan(player: Player) -> void:
 		sound("splat", BURNERS[PAN], -14.0, 1.2)
 		_show_egg()
 	else:
-		Captions.say(self, "Clean, and buttered already. The eggs are on the counter.")
+		Captions.say(self, "The pan is buttered. The eggs are on the counter.")
 
 
 func _turn_burner(_player: Player, which: int) -> void:
@@ -346,7 +346,7 @@ func _add_oven() -> void:
 		_buns.append(bun)
 	_tray_handle = handle("Take a bun", Vector3(0.6, 0.09, 0.34), Vector3(0, 0.03, 0), func(player: Player) -> void:
 		if baked < 0.8:
-			Captions.say(self, "Six rounds of dough, set out to rise." if not oven_lit else "Rising. Not long now.")
+			Captions.say(self, "Six rounds of dough, set out to rise." if not oven_lit else "The buns are rising. They need a little longer.")
 			return
 		buns -= 1
 		Hands.of(player).take(PenthouseLarder.bun(baked))

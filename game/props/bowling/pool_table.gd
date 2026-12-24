@@ -21,7 +21,7 @@ const TRIALS := 5
 const HINT_AIM := "[Mouse]  Aim     [W] [S]  View     [Q] + mouse  Spin     Hold [Space]  Shoot"
 const HINT_PLACE := "[Mouse]  Move the cue ball     [Space]  Set it down"
 
-## "racked" for a fresh game, or "left" for one that somebody walked away from.
+## "racked" for a fresh game, or "left" for one that is nearly over.
 @export_enum("racked", "left") var starts := "racked"
 
 var sim := TableSim.pool()
@@ -44,7 +44,7 @@ var _dice := RandomNumberGenerator.new()
 var _tray: Array[int] = []
 var _racked := true
 var _house_breaks := false
-var _found := false # The game on the table was somebody else's.
+var _found := false # The game on the table is the one it started with.
 
 var _clock := 0.0
 var _aim := 0.0 # The angle of the shot about the upright axis; 0 is along +x.
@@ -176,7 +176,7 @@ func _offer() -> void:
 	var answers: Array[String] = []
 	_menu.clear()
 	if playing:
-		answers.append("Finish the game somebody left" if _found else "Go on with this one")
+		answers.append("Finish this game" if _found else "Go on with this game")
 		_menu.append(_next_turn)
 	answers.append_array(["Eight-ball against the house", "Nine-ball against the house", "Practice"])
 	for kind: String in [PoolRules.EIGHT, PoolRules.NINE, PoolRules.PRACTICE]:
@@ -457,11 +457,11 @@ func _judge() -> void:
 
 func _end_game(text: String) -> void:
 	if _found and rules.winner == 1:
-		# It has waited this long. It can wait for another try.
+		# Set up again for another try.
 		_leave_unfinished()
 		sound("bowling_ball_return", Vector3(0, 0.6, 0.4), -8.0)
 		_show_balls()
-		Captions.say(self, text + " But it is back where it was. Lower on the cue ball, maybe.", 5.0)
+		Captions.say(self, text + " You can try the shot again. Aim lower on the cue ball.", 5.0)
 		return
 	playing = false
 	if rules.winner == 0:
@@ -470,10 +470,7 @@ func _end_game(text: String) -> void:
 	else:
 		losses += 1
 	var score := "You %d, the house %d." % [wins, losses]
-	if _found and rules.winner == 0:
-		text = "You finished somebody else's game."
-	else:
-		text = ("%s You win. " if rules.winner == 0 else "%s The house wins. ") % text + score
+	text = ("%s You win. " if rules.winner == 0 else "%s The house wins. ") % text + score
 	_found = false
 	Captions.say(self, text, 5.0)
 	ScoreBeads.count_near(self, rules.winner)

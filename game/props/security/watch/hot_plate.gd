@@ -1,6 +1,6 @@
 extends Prop
 ## A hot plate with a kettle on it. It whistles when it boils, makes tea, and
-## turns itself off, as the rules say it must.
+## turns itself off after a while.
 
 const BOILS := 9.0 # Seconds.
 const TIMER := 75.0
@@ -79,7 +79,7 @@ func _run(speaker: AudioStreamPlayer3D, now: bool) -> void:
 
 func _pour(player: Player) -> void:
 	if heat < 0.9:
-		Captions.say(self, "It isn't hot yet." if on else "Stone cold. The knob is on the front.")
+		Captions.say(self, "The water isn't hot yet." if on else "The water is cold. Turn on the hot plate.")
 		return
 	sound("security_watch_pour", COIL, -8.0)
 	heat = 0.55
@@ -106,7 +106,6 @@ func _pour(player: Player) -> void:
 			mug.title = "Empty mug"
 			mug.verb = ""
 			Hands.of(drinker).describe()
-			Captions.say(drinker, "Strong enough to stand a spoon in. Somebody has: the spoon mark is still there.")
 	Hands.of(player).take(mug)
 
 

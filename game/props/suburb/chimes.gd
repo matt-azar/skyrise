@@ -1,10 +1,9 @@
 class_name SuburbChimes
 extends Prop
-## Doorbell samples for sale. Each button rings the bell of a real house, out
-## there, and one of them is for a house that isn't.
+## Doorbell samples for sale. Each button rings the bell of a house on the street.
 
 const NUMBERS: Array[String] = ["4", "6", "8", "10"]
-const NAMES: Array[String] = ["WELCOME", "GRAND ARRIVAL", "TWO NOTES", "SOMEBODY"]
+const NAMES: Array[String] = ["WELCOME", "GRAND ARRIVAL", "TWO NOTES", "CLASSIC"]
 const PLACES: Array[Vector3] = [Vector3(4, 2, 1), Vector3(-11, 2, 8), Vector3(11, 2, 9), Vector3(1, 2, -11)]
 
 

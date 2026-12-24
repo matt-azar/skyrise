@@ -46,11 +46,11 @@ func _ready() -> void:
 
 func _wind(player: Player) -> void:
 	if is_singing:
-		Captions.say(self, "It hasn't finished.")
+		Captions.say(self, "The bird is still singing.")
 		return
 	if not has_key:
 		if not Hands.has(self, "warden_bird_key"):
-			Captions.say(self, "It needs a small brass key.")
+			Captions.say(self, "The bird needs its brass key.")
 			sound("click", PERCH, -14.0, 1.8)
 			return
 		Hands.of(player).discard()

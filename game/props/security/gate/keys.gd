@@ -1,6 +1,6 @@
 extends Prop
-## A key for each cell, though the cells have no locks. Take one with you for
-## company. The hook for 51 is empty.
+## A numbered key tag for each visitor, one for each cell of the tower. The tag
+## for 51 is missing.
 
 const COLUMNS := 22
 const ROWS := 4
@@ -102,16 +102,16 @@ func _on_pressed(event: InputEvent) -> void:
 
 func take(number: int) -> void:
 	if number == MISSING:
-		Captions.say(self, "The hook is empty, and polished from use.")
+		Captions.say(self, "This tag is missing.")
 		return
 	if number == taken:
-		Captions.say(self, "That one is already out.")
+		Captions.say(self, "You have already taken this one.")
 		return
 	var player := _station.player
 	taken = number
 	sound("security_gate_key", spot(number), -6.0)
 	_show()
-	var held := Held.new(StringName("security_key:%d" % number), "Key to cell %d" % number, Vector3(0.05, 0.01, 0.12))
+	var held := Held.new(StringName("security_key:%d" % number), "Key tag %d" % number, Vector3(0.05, 0.01, 0.12))
 	var key := MeshInstance3D.new()
 	key.mesh = _keys.mesh
 	key.transform = Transform3D(Basis.from_euler(Vector3(-0.5, 0.4, 0.2)), Vector3(0, 0.06, 0))
@@ -119,7 +119,7 @@ func take(number: int) -> void:
 	held.pose = Transform3D(Basis.IDENTITY, Vector3(0.13, -0.17, -0.34))
 	held.verb = "Look at it"
 	var title: String = _net.cells[number - 1].title
-	held.on_use = func(by: Player) -> void: Captions.say(by, "Cell %d. %s. It fits nothing, and it's nice to hold." % [number, title.capitalize()])
+	held.on_use = func(by: Player) -> void: Captions.say(by, "Visitor's key, number %d. The tag says %s." % [number, title.capitalize()])
 	_station.leave()
 	if player != null:
 		Hands.of(player).take(held)

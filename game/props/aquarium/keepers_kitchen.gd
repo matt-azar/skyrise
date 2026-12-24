@@ -8,7 +8,7 @@ const PAN := Vector3(1.12, 1.32, -0.02)
 const DIAL := Vector3(1.12, 1.12, 0.052)
 const CHOPS := 8
 const WHOLE := 5
-## The scale never quite reads nothing.
+## What the scale reads with nothing on it.
 const RESTING := 0.2
 const FULL_SCALE := 5.0
 const DICED: Dictionary[StringName, String] = {
@@ -72,7 +72,7 @@ func _start_chopping() -> void:
 	var held := Hands.carried(self)
 	_food = KeepersKit.carried_food(self)
 	if _food == &"" or held.data.chopped:
-		Captions.say(self, "It's done. Someone would like it." if _food != &"" else "Bring something from the refrigerator.")
+		Captions.say(self, "This is already chopped." if _food != &"" else "Bring something from the refrigerator.")
 		_board.leave.call_deferred()
 		return
 	chops = 0
@@ -106,7 +106,7 @@ func chop() -> void:
 		KeepersKit.refresh(held)
 		Hands.of(_board.player).describe()
 		sound("right", BOARD, -14.0)
-		Captions.say(self, "Ten good portions.")
+		Captions.say(self, "That makes ten portions.")
 		fact("aquarium_food_chopped")
 		await get_tree().create_timer(0.9, false).timeout
 		_board.leave()
@@ -171,7 +171,7 @@ func _use_scale(player: Player) -> void:
 		_point_to(RESTING)
 		return
 	if hands.item == null or not hands.item.data.has("portions"):
-		Captions.say(self, "There is nothing on it. It says 0.2.")
+		Captions.say(self, "It reads 0.2 with nothing on it.")
 		return
 	_weighed = hands.give()
 	_on_pan.add_child(_weighed)
@@ -180,7 +180,7 @@ func _use_scale(player: Player) -> void:
 	var kilos := weigh(_weighed)
 	sound("aquarium_hatch", PAN, -12.0, 1.3)
 	_point_to(kilos)
-	Captions.say(self, "%.1f kilos, bucket and all." % kilos)
+	Captions.say(self, "%.1f kilos with the bucket." % kilos)
 
 
 static func weigh(held: Held) -> float:

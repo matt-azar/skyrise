@@ -1,7 +1,7 @@
 extends Prop
 ## Something that gives one thing at a push: soap over a sink.
 
-@export var says := "Pine soap. Pink."
+@export var says := "It is pink pine soap."
 
 
 func _ready() -> void:

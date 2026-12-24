@@ -81,11 +81,11 @@ func answer(which: int, seconds := 0.0) -> bool:
 
 static func grade(points: int) -> Dictionary:
 	var ladder: Array[Dictionary] = [
-		{"from": 95, "name": "DISTINCTION", "say": "Suitable for nights."},
-		{"from": 80, "name": "MERIT", "say": "Suitable for tea, and trusted near the equipment."},
-		{"from": 60, "name": "PASS", "say": "Sees most things. Is told about the rest."},
-		{"from": 35, "name": "ATTENDED", "say": "Was in the room. The room has confirmed it."},
-		{"from": 0, "name": "RESTED", "say": "Has kept both eyes fresh for the next one."},
+		{"from": 95, "name": "DISTINCTION", "say": "Suitable for the night watch."},
+		{"from": 80, "name": "MERIT", "say": "Suitable for the day watch."},
+		{"from": 60, "name": "PASS", "say": "Suitable for the gate."},
+		{"from": 35, "name": "ATTENDED", "say": "Please repeat lessons 1 to 5."},
+		{"from": 0, "name": "RESTED", "say": "Please repeat the course."},
 	]
 	for step: Dictionary in ladder:
 		if points >= int(step.from):

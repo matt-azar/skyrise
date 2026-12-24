@@ -9,8 +9,6 @@ extends Prop
 ## then from one end of the floor to the other.
 
 signal changed(key: StringName)
-## Something made a noise in the lot. One radio station carries it.
-signal heard(id: String)
 
 const GROUP := &"reststop"
 const HOME := "res://game/props/reststop/"
@@ -107,7 +105,7 @@ func give_quarters(count: int) -> void:
 ## Takes one quarter, or says there is none.
 func pay(at: Node3D) -> bool:
 	if quarters() < 1:
-		Captions.say(at, "It wants a quarter. The dish in the store has some.")
+		Captions.say(at, "This takes a quarter. There is a dish of them in the store.")
 		return false
 	put(&"quarters", quarters() - 1)
 	Sounds.play(at, "reststop_coin", Vector3.ZERO, -8.0, randf_range(0.96, 1.04))
@@ -116,7 +114,7 @@ func pay(at: Node3D) -> bool:
 
 func purse() -> String:
 	var count := quarters()
-	return "No quarters left." if count == 0 else ("One quarter left." if count == 1 else "%d quarters." % count)
+	return "You have no quarters." if count == 0 else ("You have 1 quarter." if count == 1 else "You have %d quarters." % count)
 
 
 # --- Light in the air

@@ -1,11 +1,7 @@
 {
- "echo": "491a7f486a",
- "echo_back": "4bfefa6f55",
  "elevator": "a5776d924c",
  "front_desk": "cfbc87ea04",
  "front_desk_back": "1eb726322b",
  "garage": "87af3c7660",
- "ivy": "0246a2e385",
- "ivy_back": "77d91a9259",
  "weather": "c1554a68ef"
 }

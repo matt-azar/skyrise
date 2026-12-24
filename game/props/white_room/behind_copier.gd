@@ -1,6 +1,6 @@
 class_name WhiteRoomCopier
 extends Prop
-## The makers' copying machine. Something put in its tray is given back as it
+## The staff's copying machine. Something put in its tray is given back as it
 ## was, and out of the other side comes one more that is nearly right.
 
 const COPY := &"nearly"
@@ -9,12 +9,6 @@ const TRAY := Vector3(-0.42, 1.0, 0.06)
 const OUT := Vector3(0.42, 1.0, 0.06)
 const MOST_PAINTS := 80
 const LARGEST := 0.34 # What does not fit is shown smaller in the tray.
-const SAID: Array[String] = [
-	"You look at it from every side. It is nearly that.",
-	"It is right, except for something.",
-	"It would do, in a room seen through a window.",
-	"Somebody worked hard on this.",
-]
 
 ## Paint and how far it was turned, to the paint of the copy.
 static var _paints: Dictionary[Array, Material] = {}
@@ -39,7 +33,7 @@ func _ready() -> void:
 	for i: int in 5:
 		box(Vector3(0.2, 0.008, 0.004), Vector3(0, 0.12 + i * 0.022, 0.452), WhiteRoomKit.DARK, _lid)
 	_lamp = part(_bulb("#2a3b33 r0.4"), Vector3(0, 0.29, 0.45), _lid)
-	words("ONE MORE", 0.032, Vector3(0, 0.085, 0.454), WhiteRoomKit.INK, "sign", _lid).visibility_range_end = 7.0
+	words("COPY", 0.032, Vector3(0, 0.085, 0.454), WhiteRoomKit.INK, "sign", _lid).visibility_range_end = 7.0
 	_put = handle("", Vector3(0.42, 0.42, 0.44), TRAY + Vector3(0, 0.16, 0), _use_tray)
 	_put.name = "Tray"
 	_take = handle("Take the copy", Vector3(0.42, 0.42, 0.44), OUT + Vector3(0, 0.16, 0), func(player: Player) -> void:
@@ -82,7 +76,7 @@ func _use_tray(player: Player) -> void:
 		return
 	var given := Hands.of(player).give()
 	if given == null:
-		Captions.say(self, "An empty tray. Put something in it, and there will be nearly two.", 4.0)
+		Captions.say(self, "The tray is empty.", 4.0)
 		return
 	_tray = given
 	_lay(given, _on_tray)
@@ -145,7 +139,7 @@ static func nearly(item: Held) -> Held:
 	copy.on_use = func(player: Player) -> void:
 		var looked := int(Facts.value("white_room_looked", 0))
 		Facts.put("white_room_looked", looked + 1)
-		Captions.say(player, SAID[looked % SAID.size()], 3.5)
+		Captions.say(player, "The size and the color are different from the original.", 3.5)
 	return copy
 
 
@@ -212,9 +206,9 @@ static func _is_drawn(picture: Texture2D) -> bool:
 
 
 static func _nearly_called(title: String) -> String:
-	if title.begins_with("Nearly "):
-		return "Nearly " + title.left(1).to_lower() + title.substr(1)
-	return "Nearly " + WhiteRoomKit.one(title)
+	if title.begins_with("Copy of "):
+		return "Copy of a " + title.left(1).to_lower() + title.substr(1)
+	return "Copy of " + WhiteRoomKit.one(title)
 
 
 ## Two letters change places.

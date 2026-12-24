@@ -1,7 +1,7 @@
 class_name MobyCabinTrumpet
 extends Prop
-## The captain's speaking trumpet, on its hook. Taken up, it hails. Something
-## answers, a little late. The origin is on the ground, the hook on the wall behind.
+## The captain's speaking trumpet, on its hook. Taken up, it hails.
+## The origin is on the ground, the hook on the wall behind.
 
 const HOOK := Vector3(0, 1.62, 0.1)
 
@@ -60,12 +60,6 @@ func _hail(player: Player) -> void:
 	_voice.global_position = player.camera.global_position
 	_voice.speak("moby_cabin/hail_%d" % (_hails % 3 + 1))
 	_hails += 1
-	if _hails % 3 != 0:
-		return
-	await get_tree().create_timer(6.0, false).timeout
-	if is_inside_tree() and not _voice.is_speaking(): # From the city, or from underneath.
-		_voice.position = Vector3(0, -7.0, 0) if _hails % 2 == 0 else Vector3(-14.0, 6.0, 0)
-		_voice.speak("moby_cabin/answer")
 
 
 func _home() -> void:

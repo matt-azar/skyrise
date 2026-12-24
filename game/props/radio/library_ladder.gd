@@ -14,7 +14,6 @@ var _height := TOP
 var _station: PropStation
 var _wheels: AudioStreamPlayer3D
 var _by_tin := false
-var _tins := 0
 
 
 func _ready() -> void:
@@ -66,8 +65,7 @@ func _on_pressed(event: InputEvent) -> void:
 		return
 	if _by_tin:
 		sound("radio_lib_knock", Vector3(0, 2.4, 0.2), -8.0)
-		Captions.say(self, ["A cracker tin. Inside, a key tag marked IVY. No key.", "One cracker. It is fresh.", "The tag, again. Now there is a key's shape in the dust."][_tins % 3])
-		_tins += 1
+		Captions.say(self, "A tin of crackers.")
 		fact("radio.ladder_tin")
 		return
 	var from := to_global(Vector3(0, 0, 0.18))

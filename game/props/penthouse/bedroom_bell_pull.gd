@@ -1,11 +1,9 @@
 extends PenthouseRoom
-## An embroidered pull beside the bed. It rings, somewhere far below, and now and
-## then the house answers.
+## An embroidered pull beside the bed. It rings in the kitchen and drops the
+## bedroom flag on the bell board there.
 
 var _band: Node3D
-var _times := 0
 var _busy := false
-var _voice: Voice
 
 
 func _ready() -> void:
@@ -18,7 +16,6 @@ func _ready() -> void:
 		mark.rotation.z = PI / 4.0
 	lathe([Vector2(0.004, -1.52), Vector2(0.03, -1.51), Vector2(0.024, -1.42), Vector2(0.03, -1.41), Vector2(0.016, -1.37), Vector2(0.0, -1.36)], Vector3.ZERO, "pent_brass", _band)
 	merge_parts(_band)
-	_voice = Voice.add_to(self, Vector3(0, 0.3, 0), -9.0)
 	handle("Ring the bell", Vector3(0.16, 0.8, 0.1), Vector3(0, 1.4, 0.07), _pull)
 
 
@@ -26,24 +23,15 @@ func _pull(_player: Player) -> void:
 	if _busy:
 		return
 	_busy = true
-	_times += 1
 	sound(S + "bell_near", Vector3(0, 2.6, 0), -8.0)
 	var tug := create_tween()
 	tug.tween_property(_band, "position:y", 2.55, 0.16)
 	tug.tween_property(_band, "position:y", 2.62, 0.5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	# Two storeys down and across the house.
-	if await pause(1.1):
-		sound(S + "bell_far", Vector3(-9, -4, 9), 4.0)
-	if not await pause(3.0):
+	if not await pause(1.1):
 		return
-	match _times:
-		1:
-			Captions.say(self, "Far below, a bell. Then the quiet, listening.")
-		3:
-			_voice.speak("penthouse_bedroom/on_the_way")
-		5:
-			sound(S + "bell_far", Vector3(-9, -4, 9), 0.0, 0.94)
-			Captions.say(self, "It rings again, by itself, politely.")
-		8:
-			_voice.speak("penthouse_bedroom/two_places")
+	sound(S + "bell_far", Vector3(-9, -4, 9), 4.0)
+	get_tree().call_group(&"penthouse_bell_board", &"ring", "bedroom")
+	if not await pause(1.0):
+		return
 	_busy = false

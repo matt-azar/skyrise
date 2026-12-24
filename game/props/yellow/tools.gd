@@ -57,7 +57,7 @@ static func _measure() -> Held:
 	return held
 
 
-## What the laser says a length is. Going one way it tells the truth.
+## What the laser says a length is.
 static func measured(metres: float, way: Vector3) -> float:
 	return metres * (LONGER if way.x + way.z < 0.0 else 1.0)
 

@@ -13,7 +13,7 @@ func _ready() -> void:
 			_part = pivot(Vector3(0, 0.05, 0))
 			ball(0.045, Vector3(0, 0.0, 0), "#e8b7a4 r0.95", _part).scale.y = 0.55
 			part(Shapes.prism(PackedVector2Array([Vector2(-0.018, 0), Vector2(0, -0.012), Vector2(0.018, 0), Vector2(0, 0.012)]), 0.008, Blocks.material("#c9652a r0.6")), Vector3(0, 0.03, 0), _part)
-			handle("Dust with powder", Vector3(0.14, 0.12, 0.14), Vector3(0, 0.05, 0), func(player: Player) -> void: _dust(player))
+			handle("Dust with powder", Vector3(0.14, 0.12, 0.14), Vector3(0, 0.05, 0), func(_player: Player) -> void: _dust())
 		"spray":
 			_can(_part_for(Vector3.ZERO))
 			handle("Take the hairspray", Vector3(0.08, 0.2, 0.08), Vector3(0, 0.1, 0), _take_spray)
@@ -40,7 +40,7 @@ func _part_for(at: Vector3) -> Node3D:
 	return _part
 
 
-func _dust(player: Player) -> void:
+func _dust() -> void:
 	if _busy:
 		return
 	_busy = true
@@ -52,8 +52,6 @@ func _dust(player: Player) -> void:
 		tween.tween_property(_part, "position:y", start.y, 0.06)
 	tween.tween_callback(func() -> void: _busy = false)
 	puff_of(self, start, Color("#f2d9c8"), 26, 0.16)
-	if randi() % 3 == 0:
-		Captions.say(player, "It settles on everything but you.")
 
 
 func _stir() -> void:

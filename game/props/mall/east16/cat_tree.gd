@@ -29,7 +29,7 @@ func _bat() -> void:
 	set_physics_process(true)
 	sound("museum_twig", hang, -14.0, 1.5)
 	await get_tree().create_timer(1.3, false).timeout
-	_speed += Vector2(-5.0, 1.5) # Not you.
+	_speed += Vector2(-5.0, 1.5) # From the other side.
 	returned += 1
 	sound("museum_twig", hang, -10.0, 1.2)
 

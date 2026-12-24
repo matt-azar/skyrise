@@ -1,6 +1,5 @@
 extends Prop
-## The warden's supper, under a cover. Every bite is replaced once nobody has
-## the cover up.
+## The warden's supper, under a cover. Half of the sandwich can be eaten.
 
 var bites := 0
 var is_open := false
@@ -30,26 +29,17 @@ func _ready() -> void:
 
 func _bite() -> void:
 	if bites >= 3:
-		Captions.say(self, "Leave them the pear.")
 		return
-	_halves[2 - bites].hide()
 	bites += 1
 	sound("bite", Vector3(0, 0.78, 0.12), -8.0)
-	Captions.say(self, ["Cheese. Good cheese.", "Somebody buttered it to the edges.", "That was the Warden's half."][bites - 1])
+	_show_food()
 
 
 func _lift(now: bool, instant := false) -> void:
 	is_open = now
 	(_cover.get_node(^"Lift") as Interactable).prompt = "Put the cover back" if now else "Lift the cover"
-	_eat.enabled = now
-	_eat.collision_layer = Interactable.LAYER if now else 0
+	_show_food()
 	var to := Vector3(0.27, 0.735, -0.12) if now else Vector3(0, 0.742, 0.12)
-	if now and bites > 0:
-		bites = 0
-		for one: MeshInstance3D in _halves:
-			one.show()
-		if not instant:
-			Captions.say(self, "It is whole again.")
 	if instant:
 		_cover.position = to
 		return
@@ -59,12 +49,19 @@ func _lift(now: bool, instant := false) -> void:
 	move.tween_property(_cover, "position", to, 0.25)
 
 
+## What is left on the plate, and whether it can be reached.
+func _show_food() -> void:
+	for i: int in 3:
+		_halves[i].visible = i < 3 - bites
+	var can_eat := is_open and bites < 3
+	_eat.enabled = can_eat
+	_eat.collision_layer = Interactable.LAYER if can_eat else 0
+
+
 func capture() -> Dictionary:
 	return {"bites": bites, "open": is_open}
 
 
 func restore(state: Dictionary) -> void:
+	bites = clampi(int(state.get("bites", 0)), 0, 3)
 	_lift(bool(state.get("open", false)), true)
-	bites = int(state.get("bites", 0))
-	for i: int in 3:
-		_halves[i].visible = i < 3 - bites

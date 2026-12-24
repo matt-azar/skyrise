@@ -30,7 +30,7 @@ func _ready() -> void:
 		towel.verb = "Dry off"
 		towel.on_use = func(by: Player) -> void:
 			Sounds.play(by.camera, S + "cloth", Vector3(0, 0, -0.2), -6.0, 0.9)
-			Captions.say(by, ["Warm, as if off somebody's shoulders.", "Dry. Drier than you were.", "It smells of cedar."].pick_random())
+			Captions.say(by, ["The towel is warm.", "It smells of cedar."].pick_random())
 		hands.take(towel))
 
 

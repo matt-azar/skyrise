@@ -1,5 +1,5 @@
 extends "res://game/props/hinged.gd"
-## The break room fridge. Everyone's lunch is still in it, labeled.
+## The break room fridge, with everyone's lunches, labeled.
 
 const SHELVES: Array[float] = [0.33, 0.6, 0.86]
 
@@ -104,7 +104,7 @@ func _stock() -> void:
 		_pie.queue_free()
 		sound("page", _pie.position, -8.0, 0.8)
 		fact("office80_ivy_pie")
-		Captions.say(self, "A slice of pie, and one fork.")
+		Captions.say(self, "There is one slice left.")
 		Hands.of(player).take(Office80Food.pie()), _pie))
 	_label("lunch_ivy", Vector3(0.05, low + 0.031, 0.142), -0.02)
 	for i: int in 4:
@@ -114,7 +114,7 @@ func _stock() -> void:
 
 func _take_can(player: Player) -> void:
 	if _cans.is_empty():
-		Captions.say(self, "That was the last one.")
+		Captions.say(self, "There are no more.")
 		return
 	_cans.pop_back().queue_free()
 	sound("office80_ceramic", Vector3(0.18, 0.4, 0.1), -14.0, 1.4)

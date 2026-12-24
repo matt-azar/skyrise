@@ -44,6 +44,6 @@ func _carton() -> Held:
 				made.title = "Empty carton"
 				fact("school_milk")
 		else:
-			Captions.say(by, "Missing: a hallway. Have you seen it?")
+			Captions.say(by, "The carton is empty.")
 		Hands.of(by).describe()
 	return made

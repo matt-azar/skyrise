@@ -1,7 +1,7 @@
 extends Prop
-## The motel's guest register. Nobody has checked out.
+## The motel's guest register. The player can sign it.
 
-const GUESTS: Array[Array] = [["R. Pruitt", "103", "one night"], ["The Dolans (4)", "203", "one night"], ["L. Marsh", "205", "one night"], ["same", "205", "one night"], ["(smudged)", "204", "until it's light"]]
+const GUESTS: Array[Array] = [["R. Pruitt", "103", "one night"], ["The Dolans (4)", "203", "one night"], ["L. Marsh", "205", "one night"], ["L. Marsh", "205", "one night"], ["T. Sill", "204", "one night"]]
 
 var signed_name := ""
 
@@ -41,4 +41,4 @@ func _page(typed: String) -> Dictionary:
 	rows.append([yours if not yours.is_empty() else "x ____________", "201", "one night" if not yours.is_empty() else ""])
 	return {"style": "plain", "size": [0.34, 0.26], "paper": "e9e4d2", "pages": [[
 		{"title": "HALFWAY MOTEL  -  Guests", "points": 40}, {"line": true}, {"columns": rows, "points": 34}, {"gap": 2},
-		{"small": "Check out is at 11. It has not been 11."}]]}
+		{"small": "Check out is at 11."}]]}

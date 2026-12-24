@@ -1,5 +1,6 @@
 class_name SecurityTrainingSlides
-## The training slides, drawn by code: how to sit, tea, blinking and camera 9.
+## The training slides, drawn by code: how to sit, tea, resting the eyes and
+## reading a screen.
 
 const COUNT := 8
 const PAPER := Color("e6dfc8")
@@ -10,30 +11,29 @@ const SEA := Color("7fa595")
 const AMBER := Color("e0a040")
 
 
-## `seen` is how often the slide has been shown before.
-static func paint(on: Control, slide: int, seen: int) -> void:
+static func paint(on: Control, slide: int) -> void:
 	on.draw_rect(Rect2(0, 0, 1024, 640), PAPER)
 	match slide:
 		0:
 			on.draw_rect(Rect2(0, 0, 1024, 640), GREEN)
 			_eye(on, Vector2(512, 220), 150.0, 1.0)
-			_words(on, "SITTING AND LOOKING", 420, 74, PAPER)
-			_words(on, "A course in one lesson", 494, 40, PAPER, "serif")
+			_words(on, "THE GUARD'S COURSE", 420, 74, PAPER)
+			_words(on, "Five short lessons", 494, 40, PAPER, "serif")
 			_words(on, "Building Security, Training Office", 580, 26, AMBER, "sign_light")
 		1:
 			_title(on, "1.  POSTURE")
 			_sitter(on, Vector2(280, 480), true)
 			_sitter(on, Vector2(720, 480), false)
-			_words(on, "A guard", 556, 38, GREEN, "sign", 300)
-			_words(on, "A coat", 556, 38, RED, "sign", 760)
+			_words(on, "Right", 556, 38, GREEN, "sign", 300)
+			_words(on, "Wrong", 556, 38, RED, "sign", 760)
 		2:
 			_title(on, "2.  THE EYES")
 			for i: int in 3:
 				_eye(on, Vector2(200 + i * 312, 300), 110.0, [1.0, 0.55, 0.05][i])
-				_words(on, ["Watching", "Resting", "Somewhere else"][i], 440, 38, INK, "sign", 200 + i * 312)
-			_words(on, "Use both. Blink one at a time if you are alone.", 548, 36, INK, "serif")
+				_words(on, ["Watching", "Resting", "Closed"][i], 440, 38, INK, "sign", 200 + i * 312)
+			_words(on, "Look away from the screens for a minute in every twenty.", 548, 36, INK, "serif")
 		3:
-			_title(on, "3.  TEA")
+			_title(on, "3.  FOOD AND DRINK")
 			on.draw_rect(Rect2(120, 250, 250, 190), INK)
 			for i: int in 6:
 				on.draw_rect(Rect2(138 + i % 3 * 76, 268 + i / 3 * 82, 62, 58), SEA)
@@ -42,30 +42,27 @@ static func paint(on: Control, slide: int, seen: int) -> void:
 			for x: float in [390.0, 730.0]:
 				on.draw_line(Vector2(x, 450), Vector2(x, 490), RED, 6.0)
 			_words(on, "TWENTY INCHES", 508, 34, RED, "sign", 560)
-			_words(on, "The equipment does not drink. It only looks as if it would like to.", 578, 33, INK, "serif")
+			_words(on, "Keep cups at least this far from the equipment.", 578, 33, INK, "serif")
 		4:
-			_title(on, "4.  THE CHAIRS")
+			_title(on, "4.  YOUR CHAIR")
 			for i: int in 5:
 				_chair(on, Vector2(150 + i * 170, 420), 1.0, INK if i != 3 else RED)
-			_words(on, "Count them when you come on.", 484, 38, INK, "serif")
-			_words(on, "Count them when you go off. Do not write down the difference.", 540, 34, INK, "serif")
+			_words(on, "Set the height so that both feet are flat on the floor.", 484, 38, INK, "serif")
+			_words(on, "Tell the workshop about a broken chair.", 540, 34, INK, "serif")
 		5, 6:
-			_title(on, "5.  CAMERA 9" if slide == 5 else "5.  CAMERA 9, continued")
+			_title(on, "5.  READING A SCREEN" if slide == 5 else "5.  READING A SCREEN, continued")
 			on.draw_rect(Rect2(272, 120, 480, 330), INK)
 			on.draw_rect(Rect2(292, 140, 440, 290), Color("33443e"))
 			on.draw_line(Vector2(292, 330), Vector2(732, 330), Color("20302b"), 4.0)
 			on.draw_rect(Rect2(560, 190, 90, 140), Color("20302b"))
-			# It is a little nearer each time.
-			var near := clampf(float(slide - 5) * 0.35 + seen * 0.18, 0.0, 1.0)
-			_chair(on, Vector2(400 + 100 * near, 344 + 76 * near), 0.6 + 1.1 * near, Color("0c1412"))
-			_words(on, "Look at this picture for no more than four seconds." if slide == 5 else "That was four seconds.", 500, 38, INK, "serif")
-			_words(on, "It is an empty room with a chair." if slide == 5 else "The chair was always there. Next slide, please.", 560, 34, RED, "serif")
+			_chair(on, Vector2(400, 344), 0.6, Color("0c1412"))
+			_words(on, "Learn what each room looks like when nothing is wrong." if slide == 5 else "Look at one screen for about four seconds, then move on.", 500, 38, INK, "serif")
+			_words(on, "Check the doors first, and then the lights." if slide == 5 else "Write down the time and the number of any screen that changes.", 560, 34, RED, "serif")
 		7:
 			on.draw_rect(Rect2(0, 0, 1024, 640), INK)
-			_words(on, "SOMEBODY IS", 200, 92, AMBER)
-			_words(on, "LOOKING AFTER YOU.", 304, 92, AMBER)
-			_words(on, "It is you. Shift starts at ten.", 430, 42, PAPER, "serif")
-			_words(on, "Questions may be thought quietly.", 560, 28, SEA, "sign_light")
+			_words(on, "END OF THE COURSE", 240, 92, AMBER)
+			_words(on, "The examination is on the desk in front of the screen.", 400, 40, PAPER, "serif")
+			_words(on, "Building Security, Training Office", 560, 28, SEA, "sign_light")
 	for i: int in 3: # Dust from a long shelf life.
 		on.draw_circle(Vector2(fposmod(slide * 317.0 + i * 431.0, 1024.0), fposmod(slide * 173.0 + i * 211.0, 640.0)), 2.5, Color(0, 0, 0, 0.35))
 

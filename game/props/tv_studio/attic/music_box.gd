@@ -1,6 +1,6 @@
 extends Prop
 ## A music box. Open it and the moon and star turn while it plays the show's
-## tune. Close it and it stops, most of the time at once.
+## tune. Close it and it stops.
 
 const GROUP := &"attic_music_box"
 
@@ -59,12 +59,8 @@ func _set_open(now: bool, instant := false) -> void:
 	if now:
 		if not _speaker.playing:
 			_speaker.play.call_deferred()
-	elif instant:
+	else:
 		_speaker.stop()
-	else: # One more bar than it should.
-		get_tree().create_timer(1.2, false).timeout.connect(func() -> void:
-			if not is_open:
-				_speaker.stop())
 
 
 func _process(delta: float) -> void:

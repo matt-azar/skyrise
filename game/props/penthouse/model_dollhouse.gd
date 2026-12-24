@@ -2,14 +2,14 @@ class_name PenthouseDollhouse
 extends Prop
 ## The penthouse at 1:16, both storeys side by side, built from the floor's own
 ## data. The brass figure stands where the player stands. The green one is in
-## some other room, and only ever moves when nobody is looking at it.
+## some other room, and only moves now and then, when nobody is looking at it.
 
 const SCALE := 1.0 / 16.0
 const GROUP := &"penthouse_dollhouse"
 const TOP := 0.8 # The table's height.
 const PLACES: Array[Vector3] = [Vector3(-1.31, TOP, 0), Vector3(1.31, TOP, 0)]
 const WATCHED := 9.0 # Farther off than this counts as not looking.
-const NAMES := {"game_room": "The game room", "model_room": "This room", "guest_room": "Ivy's room"}
+const NAMES := {"game_room": "The game room", "model_room": "This room"}
 
 var storeys: Array[PenthouseMini.Storey] = []
 ## Where the green figure is: storey and room.
@@ -106,7 +106,7 @@ func _process(delta: float) -> void:
 	if not is_built() or not PenthouseModelKit.near(self, WATCHED):
 		_unseen += delta
 		_since += delta
-		if _unseen > 4.0 and is_built():
+		if _unseen > 4.0 and _since > 90.0 and is_built():
 			_move_other()
 		return
 	var player := get_tree().get_first_node_in_group(&"player") as Player
@@ -211,10 +211,8 @@ func _watch_other(player: Player, delta: float) -> void:
 	_unseen = 0.0 if watched else _unseen + delta
 	_since += delta
 	var here := PenthouseMini.room_at(storeys[storey_of(player)], Vector2(player.global_position.x, player.global_position.z))
-	if not watched and _unseen > 0.7 and (_since > 7.0 or (here == other_room and storey_of(player) == other_storey)):
+	if not watched and _unseen > 0.7 and (_since > 90.0 or (here == other_room and storey_of(player) == other_storey)):
 		_move_other()
-		if _random.randf() < 0.6:
-			sound("penthouse_mini_tap", _other.position, -14.0, _random.randf_range(0.9, 1.1))
 
 
 ## Puts the green figure in a room the player is not in.
@@ -239,9 +237,7 @@ func _move_other() -> void:
 
 func _place_other() -> void:
 	_other.position = spot(other_storey, PenthouseMini.free_spot(storeys[other_storey], other_room, _random))
-	var to := _figure.position - _other.position # It always faces the brass one.
-	if Vector2(to.x, to.z).length() > 0.01:
-		_other.rotation.y = atan2(-to.x, -to.z)
+	_other.rotation.y = _random.randf() * TAU
 
 
 ## The chair from the workbench, set down in the dining room.
@@ -291,12 +287,7 @@ func _show_room(step: int) -> void:
 	_pan = Vector2.ZERO
 	var stop := stops()[under_glass]
 	var room: String = stop[1]
-	var words_said := name_of(room) + "."
-	if stop[0] == other_storey and room == other_room:
-		words_said += " Somebody is in it."
-	elif room == "model_room":
-		words_said += " You can see the back of your own head."
-	Captions.say(self, words_said, 3.0)
+	Captions.say(self, name_of(room) + ".", 3.0)
 	# The glass itself waits over whatever was looked at last.
 	var at := spot(stop[0], storeys[stop[0]].rooms[room].get_center())
 	_lens.position = Vector3(at.x, TOP, 0.98)

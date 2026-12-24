@@ -67,7 +67,7 @@ func _make_held(kind: int) -> Held:
 	coat.pose = Transform3D(Basis.from_euler(Vector3(0.2, 0.25, 0)), Vector3(0.2, -0.4, -0.55))
 	coat.verb = "Check pockets"
 	coat.on_use = func(by: Player) -> void:
-		Captions.say(by, ["A ticket stub for a film that hasn't opened yet.", "A room key. No number.", "One mitten, right hand."][kind])
+		Captions.say(by, ["A ticket stub from the Halcyon.", "A room key with a brass fob.", "One red mitten."][kind])
 	return coat
 
 

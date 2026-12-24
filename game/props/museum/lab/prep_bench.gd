@@ -12,7 +12,7 @@ const BLOCKS: Array[Dictionary] = [
 	{"id": "bird", "rock": "#a39768", "tag": "PRACTICE CAST\nBavaria", "name": "Archaeopteryx siemensii", "card": "Early bird\n(cast)",
 		"said": "Archaeopteryx, in plaster. It had feathers, and also teeth, claws and a long bony tail."},
 	{"id": "button", "rock": "#6d655b", "tag": "FOUNDATIONS\nThis building", "name": "Not yet identified", "card": "Foundations\n455 ft down",
-		"said": "It is stone all the way through."},
+		"said": "A round shape like an elevator button, made of the same stone as the block."},
 ]
 const SLOT_X := -1.42
 const SLOT_STEP := 0.4
@@ -172,7 +172,7 @@ func _process(delta: float) -> void:
 	if now > _next_word:
 		if result.touched:
 			sound("museum_lab_scrape", WORK, -14.0, randf_range(0.9, 1.1))
-			Captions.say(self, "Easy. That is bare fossil.")
+			Captions.say(self, "That is bare fossil. The pick scratches it.")
 			_next_word = now + 4.0
 		elif _tool == MuseumRelief.Tool.PICK and int(result.chips) > 235:
 			Captions.say(self, "Loose chips are in the way. Try the air.")

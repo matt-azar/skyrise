@@ -1,5 +1,5 @@
 extends Prop
-## An amber glass dish nobody smokes over: olive pits, toothpicks and a matchbook.
+## An amber glass dish: olive pits, toothpicks and a matchbook.
 
 
 func _ready() -> void:
@@ -16,7 +16,7 @@ func _ready() -> void:
 	add_child(book)
 	handle("Take the matchbook", Vector3(0.14, 0.06, 0.14), Vector3(0, 0.03, 0), func(player: Player) -> void:
 		if not book.visible:
-			Captions.say(self, "Olive pits. Four of them.")
+			Captions.say(self, "There are some olive pits in it.")
 			return
 		book.hide()
 		sound("page", Vector3.ZERO, -16.0, 1.5)

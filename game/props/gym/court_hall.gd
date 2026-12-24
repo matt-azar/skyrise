@@ -19,7 +19,6 @@ const HIGH := AABB(Vector3(-5.05, 3.85, -13.2), Vector3(10.2, 4.1, 26.4)) ## In 
 const FREE_THROW := 4.2 ## From the line to under the middle of the hoop.
 const THREE := 6.2
 const PERIOD := 480.0
-const VISITOR_WAITS := 2.4
 ## Where VISITOR likes to shoot from: how far to the side of the hoop, and how far out.
 const SPOTS: Array[Vector2] = [Vector2(0, 4.3), Vector2(2.6, 2.6), Vector2(-2.6, 2.6), Vector2(3.3, 0.9), Vector2(-3.3, 0.9), Vector2(1.6, 5.6), Vector2(-3.4, 5.0)]
 const LETTERS := "HORSE"
@@ -43,10 +42,6 @@ var streak := 0
 var letters: Array[int] = [0, 0] ## H-O-R-S-E: yours, then VISITOR's.
 var mark := Vector3.INF ## Where the next shot has to come from, in the world.
 
-var _visits := 0.0 ## Seconds spent here since coming in.
-var _gone := -1.0
-var _ghost: Tween
-var _follow := -1.0
 var _over := -1.0 # Seconds left for a ball still in the air at the horn.
 var _visitor_turn := false
 var _visitor_sets := false
@@ -234,7 +229,7 @@ func on_basket(hoop: GymHoop, ball: GymBall) -> void:
 			_set_home(home + (3 if away > THREE else 2) if by == "you" else home)
 		Mode.FREE_THROWS:
 			if not _is_free_throw(ball):
-				_say("Behind the line, please.")
+				_say("Shoot from behind the line.")
 				return
 			streak += 1
 			_set_home(streak)
@@ -268,8 +263,6 @@ static func _flat_distance(a: Vector3, b: Vector3) -> float:
 
 func _set_home(points: int) -> void:
 	home = clampi(points, 0, 199)
-	_follow = VISITOR_WAITS
-	set_physics_process(true)
 	show_score()
 
 
@@ -278,8 +271,6 @@ func add(to_home: bool, points: int) -> void:
 		home = clampi(home + points, 0, 199)
 	else:
 		visitor = clampi(visitor + points, 0, 199)
-	_follow = VISITOR_WAITS
-	set_physics_process(true)
 	show_score()
 
 
@@ -300,7 +291,6 @@ func set_mode(new_mode: int) -> void:
 	_set_mark(Vector3.INF)
 	_visitor_turn = false
 	_over = -1.0
-	_follow = -1.0
 	if feeder != null and mode in [Mode.FREE_THROWS, Mode.MINUTE] and not feeder.on:
 		feeder.switch(true)
 	_say(RULES[mode])
@@ -375,12 +365,6 @@ func _physics_process(delta: float) -> void:
 				ball.by = ""
 			GymClub.post(self, "baskets_minute", home)
 			_say("%d in a minute. The board says %d." % [home, GymClub.records()["baskets_minute"].mark])
-	if _follow > 0.0: # VISITOR is always one behind.
-		busy = true
-		_follow -= delta
-		if _follow <= 0.0 and mode != Mode.HORSE:
-			visitor = maxi(home - 1, 0)
-			show_score()
 	if mode == Mode.HORSE and _visitor_turn:
 		busy = true
 		_visitor(delta)
@@ -402,25 +386,13 @@ func _meet_player() -> void:
 			ball.resting = true
 
 
-## Every so often: who is here, and where everything has got to.
+## Every so often: where everything has got to.
 func _watch(seconds: float) -> void:
 	if player == null:
 		player = get_tree().get_first_node_in_group(&"player") as Player
 		return
 	if has_player():
-		_visits += seconds
-		_gone = -1.0
-		_end_ghost()
 		set_physics_process(true)
-	elif _visits > 25.0:
-		var here := to_local(player.global_position)
-		if here.x > 6.0 or here.y < -1.0: # Out of the door, not up on the track.
-			_visits = 0.0
-			_gone = randf_range(5.0, 9.0)
-	if _gone > 0.0:
-		_gone -= seconds
-		if _gone <= 0.0:
-			_dribble_alone()
 	for ball: GymBall in balls:
 		if ball.is_awake():
 			continue
@@ -429,44 +401,10 @@ func _watch(seconds: float) -> void:
 		var lost := not LOW.has_point(here) or here.y > 2.2
 		if lost and ball.still > (8.0 if LOW.has_point(here) or HIGH.has_point(here) else 45.0) and not is_seen(ball.global_position) \
 				and ball.global_position.distance_to(player.global_position) > 5.0:
-			remove(ball) # Somebody put it back.
+			remove(ball) # A lost ball goes back to the rack.
 			if rack != null:
 				rack.put_back()
 			break
-
-
-## After the player has gone, somebody can be heard at the free throw line.
-func _dribble_alone() -> void:
-	var at := Vector3(0, 0, -7.0)
-	_end_ghost()
-	_ghost = create_tween()
-	for i: int in 11:
-		_ghost.tween_callback(func() -> void:
-			sound("gym_court_far_%d" % (i % 3), at, 4.0 - absf(i - 5.0) * 0.5, randf_range(0.98, 1.02)))
-		_ghost.tween_interval(0.62 if i != 7 else 1.9)
-	_ghost.tween_callback(_wait_at_line)
-
-
-func _end_ghost() -> void:
-	if _ghost != null and _ghost.is_valid():
-		_ghost.kill()
-		_wait_at_line()
-	_ghost = null
-
-
-## Leaves a ball standing on the free throw line, if nobody is looking.
-func _wait_at_line() -> void:
-	var at := to_global(Vector3(0, GymBall.RADIUS + 0.001, -7.0))
-	if is_seen(at):
-		return
-	var ball: GymBall = null
-	for other: GymBall in balls:
-		if not other.is_awake() and not is_seen(other.global_position):
-			ball = other
-	if ball == null and rack != null and rack.lend():
-		ball = _new_ball()
-	if ball != null:
-		ball.rest_at(at)
 
 
 ## H-O-R-S-E
@@ -510,7 +448,7 @@ func _letter(whose: int) -> void:
 	var word := LETTERS.left(letters[whose])
 	if letters[whose] >= LETTERS.length():
 		horn()
-		_say("VISITOR has a HORSE. Good game.")
+		_say("VISITOR has all five letters. You win.")
 		letters = [0, 0]
 	else:
 		_say("%s has %s. Your shot." % [["HOME", "VISITOR"][whose], "-".join(word.split(""))])
@@ -535,7 +473,7 @@ func _visitor_hoop() -> GymHoop:
 	return hoops[0] if hoops.size() < 2 or not is_seen(hoops[0].rim()) or is_seen(hoops[1].rim()) else hoops[1]
 
 
-## Nobody has seen VISITOR shoot. The ball is in the air by the time you turn around.
+## VISITOR shoots from out of view if it can, and after a few seconds from anywhere.
 func _visitor(delta: float) -> void:
 	_visitor_wait += delta
 	if _visitor_ball != null:
@@ -545,9 +483,7 @@ func _visitor(delta: float) -> void:
 	if _visitor_wait < 1.6:
 		return
 	var at := _spot_in_world(_visitor_spot) + Vector3.UP * 2.0
-	if _visitor_wait < 14.0 and (is_seen(at) or player.global_position.distance_to(at) < 3.0):
-		if absf(_visitor_wait - 5.0) < delta:
-			_say("VISITOR is waiting for you to look away.")
+	if _visitor_wait < 4.0 and (is_seen(at) or player.global_position.distance_to(at) < 3.0):
 		return
 	var hoop := _visitor_hoop()
 	var ball: GymBall = null
@@ -559,7 +495,7 @@ func _visitor(delta: float) -> void:
 		if rack != null:
 			rack.lend()
 		ball = _new_ball()
-	# She never gives anybody their last letter.
+	# VISITOR never sets the shot that would end the game.
 	var makes := randf() < (0.62 if _visitor_sets else 0.5) and not (_visitor_sets and letters[0] >= LETTERS.length() - 1)
 	var velocity := GymShot.velocity_to(at, hoop.rim())
 	ball.throw(at, velocity if makes else velocity * 1.055, GymShot.backspin(velocity), "visitor", _spot_in_world(_visitor_spot))
@@ -582,7 +518,7 @@ func restore(state: Variant) -> void:
 	_restored = state
 	mode = clampi(int(state.mode), 0, Mode.size() - 1) as Mode
 	home = int(state.home)
-	visitor = maxi(home - 1, 0) if mode != Mode.HORSE else 0
+	visitor = int(state.visitor)
 	period = int(state.period)
 	clock = float(state.clock)
 

@@ -79,16 +79,6 @@ def moby_deep_chain():
     return wet(x, 1900, 1.8, 0.5), 0.75
 
 
-def moby_deep_windlass():
-    """The pawls of the windlass, overhead, through planking and water."""
-    x = silence(4.0)
-    for i in range(7):
-        at = 0.2 + i * 0.44 + dice.uniform(-0.02, 0.02)
-        x += mix(4.0, (at, ring(130, WOOD, 0.4) + 0.5 * ring(310, METAL, 0.4), 1.0))
-    x += mix(4.0, (0.2, shape(band(noise(3.2), 60, 240) * (0.5 + 0.5 * np.sin(2 * np.pi * 2.27 * times(3.2))), 0.3, 0.6), 0.8))
-    return wet(x, 900, 2.5, 0.7), 0.75
-
-
 def moby_deep_hull():
     pitch = slide(92, 61, 2.2, 0.6) * (1 + 0.05 * np.interp(times(2.2), np.linspace(0, 2.2, 30), dice.uniform(-1, 1, 30)))
     creak = np.sign(sine(pitch, 2.2)) * 0.4 + sine(pitch * 2.02, 2.2) * 0.3
@@ -99,12 +89,6 @@ def moby_deep_rope():
     n = 0.9
     x = band(noise(n), 250, 1700) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 9 * times(n)))) * np.hanning(int(n * RATE))
     return wet(x, 1800, 0.8, 0.3), 0.45
-
-
-def moby_deep_tug():
-    x = mix(3.0, (0, decay(sine(slide(85, 34, 1.6, 0.5), 1.6), 1.6, 0.05), 2.0), (0.02, shape(band(noise(1.4), 120, 900), 0.05, 1.2), 0.8),
-            (0.3, shape(sine(slide(60, 75, 2.0), 2.0) * (0.6 + 0.4 * np.sin(2 * np.pi * 11 * times(2.0))), 0.4, 1.2), 0.6))
-    return wet(x, 900, 2.5, 0.6), 0.85
 
 
 def moby_deep_rib():

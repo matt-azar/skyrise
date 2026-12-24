@@ -2,12 +2,12 @@ extends "res://game/props/mall/video/shop.gd"
 ## The candy by the register. Six kinds, none of them quite sure of themselves.
 
 const KINDS: Array[Array] = [
-	["NOUGAT, PERHAPS", "#b8583a", "ffe08a", "Nougat. Almost certainly."],
-	["SOUR OPINIONS", "#5aa838", "f4ff7a", "You did not ask, but here it is: lime."],
-	["GUMMY ATTORNEYS", "#5638a8", "ffd86a", "It objects."],
-	["CORN SURPRISE", "#f0b040", "7a1420", "The surprise is that there is no corn."],
-	["LATE FEES", "#3c1a1c", "ff8fc0", "Dark chocolate. It adds up."],
-	["FIZZ BRICKS", "#1f8a86", "ffffff", "It is still going on in there."],
+	["NOUGAT CHUNKS", "#b8583a", "ffe08a", "Nougat with almonds."],
+	["SOUR LIMES", "#5aa838", "f4ff7a", "Sour lime."],
+	["GUMMY BEARS", "#5638a8", "ffd86a", "Strawberry."],
+	["CARAMEL CORN", "#f0b040", "7a1420", "Sweet and a little salty."],
+	["DARK SQUARES", "#3c1a1c", "ff8fc0", "Dark chocolate."],
+	["FIZZ BRICKS", "#1f8a86", "ffffff", "Sherbet. It fizzes."],
 ]
 
 

@@ -9,7 +9,6 @@ const DOWN := 4
 const CELL := Vector2(0.195, 0.185)
 ## Middle of the front of the first hole, top left.
 const FIRST := Vector3(-0.6825, 0.92 + 0.185 * 3.5, 0.29)
-const TAKES_MAIL := "Ivy"
 
 var letters: Array[Dictionary] = [] # One sheet for each hole, or an empty dictionary.
 
@@ -19,7 +18,6 @@ var _shown: Array[Node3D] = []
 var _front: Interactable
 var _player: Player
 var _pointed := 0
-var _answered := false
 
 
 func _ready() -> void:
@@ -82,28 +80,10 @@ func use_hole(hole: int, player: Player) -> void:
 	elif not sheet.is_empty():
 		hands.discard()
 		letters[hole] = sheet
-		if _names[hole] == TAKES_MAIL and not _answered:
-			_wait_for_ivy(hole)
 	else:
 		return
 	sound("page", _corner(hole), -6.0, 0.9)
 	_show(hole)
-
-
-## Mail left for Ivy is collected, once nobody is looking.
-func _wait_for_ivy(hole: int) -> void:
-	_answered = true
-	var timer := Timer.new()
-	timer.wait_time = 12.0
-	timer.autostart = true
-	add_child(timer)
-	timer.timeout.connect(func() -> void:
-		if _player != null and _player.global_position.distance_to(global_position) < 5.0:
-			return
-		timer.queue_free()
-		if not letters[hole].is_empty():
-			letters[hole] = Document.find("office80_tubes/ivy_reply")
-			_show(hole))
 
 
 ## A letter leaning in its hole, close enough to make out the writing.
@@ -172,8 +152,7 @@ func _label_holes() -> void:
 		label.size = back.size
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		# The one name nobody typed is written by hand.
-		Lettering.apply(label, "hand" if _names[i] == TAKES_MAIL else "typed", 38 if _names[i] == TAKES_MAIL else 25, Color("2a2622"))
+		Lettering.apply(label, "typed", 25, Color("2a2622"))
 		back.add_child(label)
 		var middle := FIRST + Vector3(CELL.x * cell.x, -CELL.y * cell.y - CELL.y / 2.0 + 0.005, 0.0065)
 		for corner: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 0), Vector2(1, 1), Vector2(0, 1)]:
@@ -194,14 +173,11 @@ func _label_holes() -> void:
 
 
 func capture() -> Dictionary:
-	return {"letters": letters.duplicate(true), "answered": _answered}
+	return {"letters": letters.duplicate(true)}
 
 
 func restore(state: Dictionary) -> void:
-	_answered = state.get("answered", false)
 	var saved: Array = state.get("letters", [])
 	for i: int in mini(saved.size(), letters.size()):
 		letters[i] = saved[i]
 		_show(i)
-		if _answered and _names[i] == TAKES_MAIL and not letters[i].is_empty() and letters[i].name != "note from Ivy's box" and letters[i].name != "time card":
-			_wait_for_ivy(i)

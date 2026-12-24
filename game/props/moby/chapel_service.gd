@@ -20,7 +20,6 @@ const CALM := 0.1
 const PATIENCE := 4.0 # Seconds he goes on to an empty chapel.
 const ANSWER_SECONDS := 20.0
 const WINDOWS: Array[float] = [-4.35, -1.45, 1.45, 4.35]
-const GUST_WORDS: Array[String] = ["The windows shake in their frames.", "Sleet, thrown by the handful."]
 
 static var _service: Dictionary = {}
 
@@ -115,7 +114,7 @@ func ask(player: Player) -> void:
 	var titles: Array = parts().map(func(each: Dictionary) -> String:
 		return each.title + ("   (heard)" if heard.has(each.id) else ""))
 	Captions.offer(self, titles)
-	Captions.say(self, "What shall he give?" if not is_on() else "Which part instead?", 4.0)
+	Captions.say(self, "Choose a part of the sermon." if not is_on() else "Choose another part.", 4.0)
 	_asking = ANSWER_SECONDS
 	_asked_at = player.camera.global_position
 

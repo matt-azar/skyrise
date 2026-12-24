@@ -327,12 +327,12 @@ TROPHIES = [
     T_("club_carved", (1.28, 2.0, 0), (0, 0, -1.5)), T_("club_teeth", (1.25, 1.66, 0), (0, 0, 2)), T_("lance", (1.14, 1.20, 0)),
 ]
 TROPHY_STOPS = [
-    stop_((-0.9, 1.62, 1.9), (-0.9, 1.7, 0), "A handle that sweeps round like the cut a mower makes. Nobody here knows what it was for. The landlord says so, which is to his credit."),
+    stop_((-0.9, 1.62, 1.9), (-0.9, 1.7, 0), "“With a vast handle sweeping round like the segment made in the new-mown grass by a long-armed mower.”"),
     stop_((-1.4, 1.35, 0.95), (-1.4, 1.22, 0), "“And that harpoon—so like a corkscrew now—was flung in Javan seas, and run away with by a whale.”"),
-    stop_((1.25, 1.7, 0.95), (1.25, 1.66, 0), "Shark's teeth, each tied by hand. Seventeen to a side. Somebody was very patient, and very good."),
-    stop_((1.45, 1.95, 0.95), (1.45, 1.98, 0), "This one was carved to be looked at. It is polished where a hand would be, so somebody carried it as well."),
-    stop_((1.2, 1.35, 1.1), (1.2, 1.25, 0), "“With this once long lance, now wildly elbowed, fifty years ago did Nathan Swain kill fifteen whales between a sunrise and a sunset.” The sixteenth had it by the elbow."),
-    stop_((0.7, 1.95, 1.2), (0.7, 2.28, 0), "A spear with a red tuft. A card under it says: BOUGHT, NOT TAKEN. PAID FULL PRICE. HE LAUGHED AT ME. P.C."),
+    stop_((1.25, 1.7, 0.95), (1.25, 1.66, 0), "Shark's teeth, tied on by hand, seventeen to a side."),
+    stop_((1.45, 1.95, 0.95), (1.45, 1.98, 0), "This one is carved along its length, and polished by use."),
+    stop_((1.2, 1.35, 1.1), (1.2, 1.25, 0), "“With this once long lance, now wildly elbowed, fifty years ago did Nathan Swain kill fifteen whales between a sunrise and a sunset.”"),
+    stop_((0.7, 1.95, 1.2), (0.7, 2.28, 0), "A spear with a red tuft. A card under it says: BOUGHT IN THE FEEGEES, 1831. P.C."),
 ]
 CASE = 0.803
 RARITIES = [
@@ -340,18 +340,18 @@ RARITIES = [
     T_("bone_ship", (1.18, CASE, 0.0), (0, 20, 0)), T_("tooth", (0.70, CASE + 0.022, -0.14), (0, 40, 90), cell=6), T_("harpoon_iron", (0.92, CASE + 0.012, -0.14), (90, 70, 0)),
 ]
 RARITY_STOPS = [
-    stop_((-1.68, 1.22, 0.38), (-1.66, 0.87, -0.04), "Skrimshander. The Grampus under all sail, and the same boat about to have a bad afternoon."),
-    stop_((-1.35, 1.22, 0.36), (-1.35, 0.87, -0.04), "Sal, as remembered at eleven thousand miles. Beside her, an island. “It is not down in any map; true places never are.”"),
-    stop_((-1.02, 1.22, 0.36), (-0.99, 0.87, -0.04), "A house, and what it says under the house. Four voyages, and it was still the smoke he looked for."),
-    stop_((-0.79, 1.20, 0.30), (-0.80, 0.87, -0.04), "The sea is cut in, line after line. The whale isn't. He is only where the knife stopped."),
-    stop_((0.0, 1.28, 0.42), (0.02, 0.82, 0.0), "“Dusty rarities gathered from this wide world's remotest nooks.” The dust is from here."),
-    stop_((1.16, 1.24, 0.42), (1.18, 0.89, 0.0), "A ship made of a whale. It evens nothing up."),
-    stop_((1.60, 1.24, 0.36), (1.70, 0.82, 0.06), "A pocket compass. It points at the bar."),
+    stop_((-1.68, 1.22, 0.38), (-1.66, 0.87, -0.04), "Skrimshander. The Grampus under all sail, and one of her boats close to a whale."),
+    stop_((-1.35, 1.22, 0.36), (-1.35, 0.87, -0.04), "A portrait of Sal, cut on a tooth. Beside her is an island. “It is not down in any map; true places never are.”"),
+    stop_((-1.02, 1.22, 0.36), (-0.99, 0.87, -0.04), "A house with smoke coming from the chimney."),
+    stop_((-0.79, 1.20, 0.30), (-0.80, 0.87, -0.04), "A whale in outline, with the sea cut around it line by line."),
+    stop_((0.0, 1.28, 0.42), (0.02, 0.82, 0.0), "“Dusty rarities gathered from this wide world's remotest nooks.”"),
+    stop_((1.16, 1.24, 0.42), (1.18, 0.89, 0.0), "A model ship made of whale ivory and bone."),
+    stop_((1.60, 1.24, 0.36), (1.70, 0.82, 0.06), "A pocket compass. The needle is stuck."),
 ]
 CREW_STOPS = [
     stop_((0.30, 1.35, 0.62), (0.15, 0.78, 0.15), "“That's the Grampus's crew. I seed her reported in the offing this morning; a three years' voyage, and a full ship.”"),
-    stop_((-0.45, 1.28, 0.45), (-0.25, 0.78, 0.05), "Four mugs, all empty. The bowls of the pipes are still warm. One of the four has drunk nothing and laid his pipe straight."),
-    stop_((0.40, 1.2, -0.30), (0.25, 0.78, -0.24), "“Bulkington! Bulkington! where's Bulkington?” They all went out after him, and one mug went over."),
+    stop_((-0.45, 1.28, 0.45), (-0.25, 0.78, 0.05), "Four mugs and four pipes. The pipes are still warm."),
+    stop_((0.40, 1.2, -0.30), (0.25, 0.78, -0.24), "“Bulkington! Bulkington! where's Bulkington?” One of the mugs has been knocked over."),
 ]
 
 FIRE = (-13.6, -6.2)
@@ -395,12 +395,12 @@ def place():
         I("rarities", "rarities", -8.41, -9.2, -90, things=RARITIES, stops=RARITY_STOPS, look="Look in the cases", hit=[[3.9, 0.34, 0.52], [0, 0.95, 0]]),
         I("clock", "clock", -15.72, -5.0, 180), I("desk", "desk", -8.75, -6.5, 180), I("skittles", "skittles", -9.75, -12.75),
         I("pegs", "things", -18.95, -4.70, 180, y=0, rail=1.5, things=[T_("coat", (-0.52, 1.82, 0.03), (0, 6, 0), "blue"), T_("scarf", (-0.12, 1.86, 0.04), (0, 0, 0), "gray"), T_("coat", (0.22, 1.80, 0.03), (0, -8, 0), "brown"), T_("scarf", (0.60, 1.85, 0.03), (0, 12, 0), "red")],
-          hit=[[1.5, 1.1, 0.25], [0, 1.35, 0.15]], say=["Wet, and stiff with salt. There is ice in the wool yet.", "“Enveloped in their shaggy watch coats, and with their heads muffled in woollen comforters, all bedarned and ragged.”"], look="Feel the coats"),
+          hit=[[1.5, 1.1, 0.25], [0, 1.35, 0.15]], say=["The coats are wet, and stiff with salt.", "“Enveloped in their shaggy watch coats, and with their heads muffled in woollen comforters, all bedarned and ragged.”"], look="Feel the coats"),
         # Supper
         I("supper", "supper", -16.7, -1.75), I("supper_bench_south", "bench_plain", -17.45, -1.05, 0), I("supper_bench_south_2", "bench_plain", -15.8, -1.05, 0), I("supper_bench_north", "bench_plain", -17.45, -2.45, 180), I("supper_bench_north_2", "bench_plain", -15.8, -2.45, 180),
         I("supper_chair", "chair", -18.95, -1.75, 90), I("supper_dresser", "dresser", -19.68, 0.35, 90), I("supper_lantern", "sconce", -12.80, -0.6, -90, 1.85),
         I("supper_pegs", "things", -12.80, -2.15, -90, rail=0.9, things=[T_("coat", (0.0, 1.82, 0.03), (0, 4, 0), "green"), T_("scarf", (0.32, 1.84, 0.03), (0, 0, 0), "gray")], hit=[[0.7, 1.1, 0.25], [0, 1.35, 0.15]], look="Feel the green coat",
-          say=["“One young fellow in a green box coat, addressed himself to these dumplings in a most direful manner.”", "One pocket has a dumpling in it, wrapped in a letter. The letter says to eat properly."]),
+          say=["“One young fellow in a green box coat, addressed himself to these dumplings in a most direful manner.”", "There is a dumpling in one of the pockets."]),
         {**P("inn_supper_notice", "document", -13.95, -4.50, 0, 1.55, text="moby_inn/fire", standing=True)},
     ]
     X, Z = -19.90, -3.75 # The head of the bed
@@ -413,21 +413,21 @@ def place():
         # Queequeg's room, and half of it yours
         I("bed", "bed", X + 0.06, Z, 90), I("bedroom_fireplace", "fireplace", -15.90, Z, -90), I("bedroom_chest", "sea_chest", -18.1, -0.35, 0, basin=[-0.27, 0.49, -0.04]), I("bedroom_mirror", "mirror", -15.90, -1.45, -90),
         I("bedroom_chair", "grego_chair", -16.45, 0.55, 215), I("bedroom_bag", "bag", -19.55, 0.75, 60), I("bedroom_mat", "mat", -15.90, -5.12, -90), I("bedroom_hat", "hat", -15.90, -5.68, -90),
-        I("bedroom_hammock", "things", -19.55, -0.55, 82, things=[T_("hammock", (0, 0, 0))], hit=[[1.3, 0.3, 0.35], [0, 0.15, 0]], look="Try the hammock", say=["“There was a hammock lashed up, and thrown upon the floor in one corner.” Seven turns, all the same. He doesn't sleep in it here. He says it would be rude to the bed."]),
+        I("bedroom_hammock", "things", -19.55, -0.55, 82, things=[T_("hammock", (0, 0, 0))], hit=[[1.3, 0.3, 0.35], [0, 0.15, 0]], look="Try the hammock", say=["“There was a hammock lashed up, and thrown upon the floor in one corner.”"]),
         I("bedroom_book", "book", -17.88, -0.30, 0, 0.49), I("bedroom_wallet", "wallet", -18.12, -0.22, 0, 0.49), I("bedroom_pipe", "pipe", -18.05, -0.50, 0, 0.49), I("bedroom_rug", "rug", -17.2, Z, 90),
         I("bedroom_white", "white", -20.15, -2.2, 0), I("bedroom_lantern", "sconce", -17.95, -5.85, 0, 1.8),
         P("inn_bedroom_note", "document", -17.48, -5.85, 0, 1.52, text="moby_inn/room", standing=True),
         # Bulkington's, who has gone
-        I("bulkington_cot", "cot", -15.35, -1.9, 0), I("bulkington_stand", "wash_stand", -11.25, -3.2, -90), I("bulkington_chair", "chair", -13.2, 0.75, 200), I("bulkington_bag", "things", -14.5, 0.75, 0, things=[T_("bag", (0, 0, 0), (0, 40, 0), "#b9a98a")], hit=[[0.5, 0.9, 0.5], [0, 0.45, 0]], look="Look at the bag", say=["Packed, and the cord drawn tight. He landed this evening, after four years. The ship outside sails tomorrow.", "“The land seemed scorching to his feet.”"]),
+        I("bulkington_cot", "cot", -15.35, -1.9, 0), I("bulkington_stand", "wash_stand", -11.25, -3.2, -90), I("bulkington_chair", "chair", -13.2, 0.75, 200), I("bulkington_bag", "things", -14.5, 0.75, 0, things=[T_("bag", (0, 0, 0), (0, 40, 0), "#b9a98a")], hit=[[0.5, 0.9, 0.5], [0, 0.45, 0]], look="Look at the bag", say=["A seaman's bag, packed and tied shut.", "“The land seemed scorching to his feet.”"]),
         P("inn_bulkington_note", "document", -15.35, -0.95, 0, 0.505, text="moby_inn/bulkington"), I("bulkington_lantern", "sconce", -13.35, -5.85, 0, 1.8), I("bulkington_flue", "flue", -15.45, Z, 0),
-        I("bulkington_pegs", "things", -11.0, -0.7, -90, rail=0.9, things=[T_("coat", (0.05, 1.82, 0.03), (0, 0, 0), "wet")], hit=[[0.7, 1.1, 0.25], [0, 1.35, 0.15]], look="Feel the coat", say=["Still wet from the last voyage. It will do for the next."]),
+        I("bulkington_pegs", "things", -11.0, -0.7, -90, rail=0.9, things=[T_("coat", (0.05, 1.82, 0.03), (0, 0, 0), "wet")], hit=[[0.7, 1.1, 0.25], [0, 1.35, 0.15]], look="Feel the coat", say=["The coat is still wet."]),
         # The Grampus's crew
         I("bunks_1", "bunks", -18.95, -11.55, 0), I("bunks_2", "bunks", -14.68, -7.78, 180), I("bunks_3", "bunks", -16.85, -7.78, 180), I("bunks_chest", "sea_chest_crew", -16.55, -11.72, 0),
         I("bunks_lantern", "lantern", -16.7, -9.7, 0, 2.86), P("inn_bunks_paper", "document", -14.35, -7.75, 180, 0.52, text="moby_inn/news"), I("bunks_stool", "stool", -17.4, -9.9), I("bunks_barrel", "barrel_table", -16.7, -9.7),
-        I("bunks_pegs", "things", -13.70, -9.6, -90, rail=1.5, things=[T_("coat", (-0.45, 1.82, 0.03), (0, 6, 0), "black"), T_("scarf", (0.0, 1.85, 0.03), (0, 0, 0), "blue"), T_("coat", (0.40, 1.80, 0.03), (0, -8, 0), "gray")], hit=[[1.4, 1.1, 0.25], [0, 1.35, 0.15]], look="Feel the coats", say=["Three years at sea, and they hung them up before they went out again. In December."]),
+        I("bunks_pegs", "things", -13.70, -9.6, -90, rail=1.5, things=[T_("coat", (-0.45, 1.82, 0.03), (0, 6, 0), "black"), T_("scarf", (0.0, 1.85, 0.03), (0, 0, 0), "blue"), T_("coat", (0.40, 1.80, 0.03), (0, -8, 0), "gray")], hit=[[1.4, 1.1, 0.25], [0, 1.35, 0.15]], look="Feel the coats", say=["The coats belong to the crew of the Grampus."]),
         I("bunks_boots", "things", -18.9, -10.75, 0, things=[T_("boot", (0, 0, 0), (0, 170, 0)), T_("boot", (0.16, 0, 0.05), (0, 200, 0))]),
         # The passage
-        I("up_locked", "false_door", -9.80, -10.6, 90), I("up_boots", "things", -9.55, -11.45, 90, things=[T_("boot", (0, 0, 0), (0, 175, 0)), T_("boot", (0.16, 0, 0.02), (0, 188, 0))], hit=[[0.4, 0.45, 0.35], [0.08, 0.22, 0]], look="Look at the boots", say=["Put out to be cleaned. There is a penny in the left one, and a note: THANK YOU, PIP."]),
+        I("up_locked", "false_door", -9.80, -10.6, 90), I("up_boots", "things", -9.55, -11.45, 90, things=[T_("boot", (0, 0, 0), (0, 175, 0)), T_("boot", (0.16, 0, 0.02), (0, 188, 0))], hit=[[0.4, 0.45, 0.35], [0.08, 0.22, 0]], look="Look at the boots", say=["The boots have been put out to be cleaned. There is a penny in the left one."]),
         I("up_press", "press", -8.40, -9.6, -90), I("up_flue", "flue_wide", -8.45, -5.0, 0), I("up_chest", "sea_chest_plain", -19.4, -13.7, 90), P("inn_up_rules", "document", -12.0, -12.20, 180, 1.55, text="moby_inn/rules", standing=True),
         I("up_mat", "rug", -9.65, 0.55), I("up_dresser_lamp", "glims", -8.12, -2.6, -90),
     ]

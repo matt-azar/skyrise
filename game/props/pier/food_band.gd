@@ -111,7 +111,6 @@ func strike(number: int) -> void:
 	if _latest.size() > OPENING.size():
 		_latest.pop_front()
 	if _latest == OPENING:
-		Captions.say(self, "The bulbs know this one.", 3.0)
 		get_tree().call_group(&"pier_food_bulbs", &"dance")
 
 

@@ -69,16 +69,15 @@ func test_paper_moves_through_the_machines() -> void:
 	station.leave()
 	(typewriter as Office80PaperProp).give_to(player, typewriter.call(&"take_out"))
 
-	# Laid on the copier's glass and copied, then the 26th copy.
+	# Laid on the copier's glass and copied.
 	var copier := _make("copier")
 	await copier.call(&"_use_glass", player)
 	check(Hands.of(player).item == null, "still in hand")
 	var original: Dictionary = copier.get(&"original")
 	check(original.has("strikes"), "nothing on the glass")
-	Facts.put("office80.copies", 24)
-	equal(String(copier.call(&"_next_copy").name), "copy of typed page", "25th copy")
-	check(String(copier.call(&"_next_copy").picture).ends_with("copy_other.png"), "the 26th copy is ordinary")
-	check(copier.call(&"_next_copy").has("strikes"), "the 27th copy is not ordinary")
+	var made: Dictionary = copier.call(&"_next_copy")
+	equal(String(made.name), "copy of typed page", "the copy")
+	check(made.has("strikes"), "a copy without its typing")
 
 	# Stamped, stapled and put in a tray.
 	var stamps := _make("stamps")
@@ -102,19 +101,6 @@ func test_paper_moves_through_the_machines() -> void:
 		prop.call(&"restore", JSON.parse_string(JSON.stringify(prop.call(&"capture"))))
 	for node: Node in [typewriter, copier, stamps, tray, player]:
 		node.queue_free()
-	await get_tree().process_frame
-
-
-func test_someone_finishes_the_page_once() -> void:
-	Facts.restore({})
-	var typewriter := _make("typewriter")
-	var typed := Office80TypedSheet.from_text("I was here a moment ago")
-	var state := {"sheet": typed.capture(), "by_player": true}
-	typewriter.call(&"restore", state)
-	equal((typewriter.get(&"typed") as Office80TypedSheet).lines().size(), 3, "lines after coming back")
-	typewriter.call(&"restore", state)
-	equal((typewriter.get(&"typed") as Office80TypedSheet).lines().size(), 1, "lines the second time")
-	typewriter.queue_free()
 	await get_tree().process_frame
 
 

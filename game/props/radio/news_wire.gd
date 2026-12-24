@@ -1,9 +1,6 @@
 class_name RadioNews
 ## Shared pieces of the newsroom: its data, and the pages people carry out of it.
 
-## Newsroom things that the scanner's sixth channel may remark on. Each has
-## room_says(), which gives a key of "room" in the data or "".
-const WATCHED := &"radio_news_watched"
 const PAPER := "#ece2c6 r0.85"
 const INK := Color("2a2420")
 const RED := Color("a03a24")

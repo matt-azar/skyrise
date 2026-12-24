@@ -1,8 +1,8 @@
 class_name FreightTube
 extends Prop
 ## A pneumatic tube station on a wall, facing +Z. Dial another station, put
-## something small in the carrier and pull the lever. There is a sixth number on
-## the dial, which nobody has a name for. It answers.
+## something small in the carrier and pull the lever. The sixth number on
+## the dial has no name. Whatever goes there gets a short note back.
 
 const GROUP := &"freight_tubes"
 const NAMES: Array[String] = ["", "Mail room", "Lost and found", "Warehouse", "Loading dock", "Supervisor", "6"]
@@ -124,7 +124,7 @@ func _fly(item: Held, to: int) -> void:
 		return
 	if to == 2 and item != null and item.id == FreightGoods.FIND:
 		wait.tween_callback(func() -> void:
-			receive(FreightGoods.slip("Received with thanks.\nAlready had one.\n\n- 2", "Receipt"))
+			receive(FreightGoods.slip("Received for shelving.\n\n- 2", "Receipt"))
 			item.queue_free())
 		return
 	for node: Node in get_tree().get_nodes_in_group(GROUP):

@@ -13,7 +13,7 @@ static func cent() -> Held:
 	coin.pose = Transform3D(Basis.from_euler(Vector3(0.9, 0.3, 0)), Vector3(0.1, -0.12, -0.3))
 	coin.verb = "Look"
 	coin.on_use = func(by: Player) -> void:
-		Captions.say(by, "One cent, dated 1931. It looks new.")
+		Captions.say(by, "One cent, dated 1931.")
 	return coin
 
 

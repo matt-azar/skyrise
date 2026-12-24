@@ -1,7 +1,6 @@
 class_name HauntedSoulScale
 extends Prop
-## A platform scale. Step on it. After you step off, it goes on weighing
-## something for a while.
+## A platform scale. After the player steps off, it reads 21 grams for a while.
 
 const DIAL := Vector3(0, 1.36, -0.21)
 const SOUL := "21 g"
@@ -34,7 +33,7 @@ func _ready() -> void:
 		if body is Player:
 			step_off())
 	handle("Read the scale", Vector3(0.42, 0.42, 0.14), DIAL, func(_by: Player) -> void:
-		Captions.say(self, "You, with your coat on. And 21 grams of something else." if _on else "It reads nothing, to the nearest soul."))
+		Captions.say(self, "It reads %s." % (_paper.text if not _paper.text.is_empty() else "nothing")))
 
 
 func step_on() -> void:
@@ -44,10 +43,6 @@ func step_on() -> void:
 	sound("haunted_lab_scale", Vector3.ZERO, -8.0)
 	_swing(120.0 - 158.0 / 40.0 * 30.0, 1.2)
 	_paper.text = "158 lb"
-	get_tree().create_timer(2.6).timeout.connect(func() -> void:
-		if _on:
-			_paper.text = "158 lb + 21 g"
-			sound("haunted_lab_dial", DIAL, -12.0))
 
 
 func step_off() -> void:
@@ -57,16 +52,12 @@ func step_off() -> void:
 	sound("haunted_lab_scale", Vector3.ZERO, -10.0, 1.2)
 	_swing(118.4, 0.9)
 	_paper.text = SOUL
-	Captions.say(self, "You stepped off. It still reads 21 grams.")
 	get_tree().create_timer(5.0).timeout.connect(func() -> void:
 		if _on:
 			return
 		_paper.text = ""
 		_swing(120.0, 0.4)
-		sound("haunted_lab_scale", Vector3.ZERO, -16.0, 1.5)
-		var house := HauntedHouse.of(self)
-		if house != null:
-			house.gutter(global_position, 5.0))
+		sound("haunted_lab_scale", Vector3.ZERO, -16.0, 1.5))
 
 
 func _swing(to: float, seconds: float) -> void:

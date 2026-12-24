@@ -1,14 +1,10 @@
 class_name Office80Calls
-## Who answers which number, how far each of them has got, and what the player
-## was doing before they called. Shared by every phone. See data/office80/phones.json.
+## Who answers which number, and how far each of them has got. Shared by every
+## phone. See data/office80/phones.json.
 
 const DATA := "res://data/office80/phones.json"
-const FORGOTTEN := 900.0
 
 static var _book: Dictionary = {}
-static var _deed := ""
-static var _deed_at := -INF
-static var _calls_since := 0
 
 
 static func book() -> Dictionary:
@@ -53,55 +49,3 @@ static func _count(line: String) -> int:
 	var before := int(Facts.value(fact, 0))
 	Facts.put(fact, before + 1, ["office80"])
 	return before
-
-
-static func ivy(sitting: bool) -> Array:
-	var calls: Array = book().extensions["226"].calls
-	var count := _count("226")
-	var both: Array = calls[count] if count < calls.size() else [calls.pick_random()[0], calls.pick_random()[1]]
-	return [both[0], "ivy_did_" + ("sit" if sitting else deed()), both[1]]
-
-
-## What the player did last, in Ivy's words.
-static func deed() -> String:
-	if _calls_since >= 3:
-		return "calls"
-	return _deed if not _deed.is_empty() and _now() - _deed_at < FORGOTTEN else "walk"
-
-
-static func called() -> void:
-	_calls_since += 1
-
-
-static func forget() -> void:
-	_deed = ""
-	_calls_since = 0
-
-
-## Hears everything announced to Facts.
-static func on_event(event: StringName, data: Dictionary) -> void:
-	var found := ""
-	if event == &"item_read":
-		found = "read"
-	elif event == &"device_used":
-		var subject := String(data.get("subject", "")).to_lower().replace("office80", "")
-		if subject.contains("phone") and not subject.contains("dictaphone"):
-			return
-		var kinds: Dictionary = book().deeds
-		for kind: String in kinds:
-			for word: String in kinds[kind]:
-				if found.is_empty() and subject.contains(word):
-					found = kind
-	if not found.is_empty():
-		_deed = found
-		_deed_at = _now()
-		_calls_since = 0
-
-
-static func listen() -> void:
-	if not Facts.event.is_connected(on_event):
-		Facts.event.connect(on_event)
-
-
-static func _now() -> float:
-	return Time.get_ticks_msec() / 1000.0

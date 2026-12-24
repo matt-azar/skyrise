@@ -1,7 +1,7 @@
 extends Prop
-## The alert board: a lever and four lamps. Every notch but one is a color.
+## The alert board: a lever and four lamps.
 
-const STATES: Array[Array] = [["ALL CLEAR", "#eaf2ea", "All clear. It has been for years."], ["YELLOW", "#ffc83c", "Yellow. Wash your hands and find your aunt."], ["RED", "#ff4a30", "Red. Shut the door."], ["NOBODY", "#5a7cff", "This lamp was not on the drawing."]]
+const STATES: Array[Array] = [["ALL CLEAR", "#eaf2ea", "All clear."], ["YELLOW", "#ffc83c", "Yellow. Be ready to go to the shelter."], ["RED", "#ff4a30", "Red. Go to the shelter and shut the door."], ["TEST", "#5a7cff", "Test. No action is needed."]]
 
 var state := 0
 

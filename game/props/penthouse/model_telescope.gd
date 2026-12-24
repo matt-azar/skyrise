@@ -230,10 +230,7 @@ func _look_for_sights(delta: float) -> void:
 	var best := ""
 	for sight: Dictionary in PenthouseSights.LIST:
 		var off := rad_to_deg(way.angle_to(_sights.place_of(sight.id) - eye()))
-		if sight.id == "window": # It counts once it has gone dark.
-			if _sights.watch_window(off, field, delta) and off < field * 0.5:
-				found("window")
-		elif off < field * 0.28 and field <= float(sight.power) and _soft < 0.2:
+		if off < field * 0.28 and field <= float(sight.power) and _soft < 0.2:
 			best = sight.id
 	_held = _held + delta if best == _holding and not best.is_empty() else 0.0
 	_holding = best

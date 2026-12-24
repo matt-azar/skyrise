@@ -17,7 +17,7 @@ func _ready() -> void:
 		box(Vector3(0.08, 1.35, 0.008), Vector3(0, 0.0, 0.012), sash, _pull)
 		box(Vector3(0.014, 1.35, 0.01), Vector3(0, 0.0, 0.012), "haunted_brass", _pull)
 		lathe([Vector2(0, 0), Vector2(0.02, 0.0), Vector2(0.03, 0.05), Vector2(0.022, 0.1), Vector2(0.012, 0.12), Vector2(0, 0.12)], Vector3(0, -0.79, 0.014), "haunted_brass", _pull)
-		handle("Ring for somebody", Vector3(0.16, 0.7, 0.08), Vector3(0, -0.45, 0.03), _ring)
+		handle("Ring the bell", Vector3(0.16, 0.7, 0.08), Vector3(0, -0.45, 0.03), _ring)
 	else:
 		lathe([Vector2(0, 0.004), Vector2(0.05, 0.006), Vector2(0.065, 0.022), Vector2(0.075, 0.02), Vector2(0.075, 0), Vector2(0, 0)], Vector3.ZERO, "haunted_brass").rotation.x = PI / 2.0
 		lathe([Vector2(0, 0), Vector2(0.009, 0), Vector2(0.009, 0.035), Vector2(0.026, 0.045), Vector2(0.03, 0.06), Vector2(0.02, 0.075), Vector2(0, 0.078)], Vector3.ZERO, "haunted_brass", _pull).rotation.x = PI / 2.0

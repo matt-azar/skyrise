@@ -1,5 +1,5 @@
 extends Prop
-## Lost property. Ring, and the shutter goes up. Nobody is behind it.
+## Lost property. Ring, and the shutter goes up.
 
 const OPEN := 0.1 # How much of the shutter still shows.
 const TOP := 2.18
@@ -9,7 +9,6 @@ var things: SecurityShelf
 
 var _shutter: Node3D
 var _pull: Interactable
-var _rings := 0
 
 
 func _ready() -> void:
@@ -40,12 +39,8 @@ func restore(state: Variant) -> void:
 
 func ring() -> void:
 	sound("desk_bell", Vector3(0.85, 1.06, 0.36), -4.0)
-	_rings += 1
 	await get_tree().create_timer(1.4, false).timeout
-	if is_open:
-		if _rings % 3 == 0:
-			Captions.say(self, "It is self-service. It has always been self-service.")
-	else:
+	if not is_open:
 		move(true)
 
 

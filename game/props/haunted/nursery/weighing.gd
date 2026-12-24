@@ -1,7 +1,6 @@
 class_name HauntedWeighing
 extends HauntedNursery
-## A tall platform scale with a dial. It weighs you, and then whoever got on
-## after you.
+## A tall platform scale with a dial. After a while it reads more than it did.
 
 const YOU := 148.0
 const HER := 47.0
@@ -74,16 +73,12 @@ func _process(delta: float) -> void:
 		say("148 pounds.", 2.0)
 	elif _step == 1 and _on > 4.6 and not alone:
 		_step = 2
-		sound(N + "foot", Vector3(0, 0.12, 0.2), -6.0)
 		_goal = YOU + HER
 		if there != null:
 			there.tell(&"weighed")
 	elif _step == 2 and _on > 7.4:
 		_step = 3
-		say("195. Nobody else is standing here.")
-	elif _step == 1 and _on > 5.0 and alone:
-		_step = 3
-		say("Only you. It feels a little light.")
+		say("195 pounds.")
 
 
 func _turn() -> void:

@@ -19,7 +19,7 @@ func _ready() -> void:
 		_swing(not is_open)
 		sound("moby_inn_creak_1" if is_open else "moby_inn_log", Vector3(0, HIGH, 0), -10.0)
 		if is_open:
-			Captions.say(self, "Two shirts, a book kept dry, a bottle kept hidden, and in the lid the whale he didn't get."))
+			Captions.say(self, "Two shirts, a book and a bottle. There is a whale painted inside the lid."))
 	_swing(false, true)
 
 

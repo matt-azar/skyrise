@@ -1,7 +1,7 @@
 extends HauntedSleep
 ## A jewel box that plays nothing, with a locket in it.
 
-const LOCKET: Array[String] = ["On the left, a young woman in black. On the right, a little oval mirror.", "The young woman looks older than she did a moment ago.", "The mirror side is fogged, from the inside."]
+const LOCKET: Array[String] = ["On the left, a young woman in black. On the right, a small mirror."]
 
 var _lid: Moving
 var _looks := 0

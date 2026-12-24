@@ -26,18 +26,12 @@ func _ready() -> void:
 	cylinder(0.03, 0.2, GAUGE, "#d8e4e8 r0.05 a0.28")
 	var drop := cylinder(0.026, 0.076, GAUGE + Vector3(0, -0.06, 0), "#9cc4d0 r0.05 a0.5")
 	var gauge := handle("Read the rain gauge", Vector3(0.12, 0.26, 0.12), GAUGE, func(_player: Player) -> void:
-		if not _emptied:
-			Captions.say(self, "9.4 mm. The deck is dry.")
-			return
-		Captions.say(self, "9.4 mm. You emptied it." ))
+		Captions.say(self, "The gauge is empty." if _emptied else "9.4 mm."))
 	var tip := handle("Empty the rain gauge", Vector3(0.14, 0.12, 0.14), GAUGE + Vector3(0, -0.2, 0), func(_player: Player) -> void: pass)
 	tip.used.connect(func(_player: Player) -> void:
 		_emptied = true
 		drop.hide()
-		sound("penthouse_terrace_pour", GAUGE, -12.0, 1.4)
-		# It is full again by the time anybody looks away and back.
-		await get_tree().create_timer(9.0, false).timeout
-		drop.show())
+		sound("penthouse_terrace_pour", GAUGE, -12.0, 1.4))
 	gauge.name = "Gauge"
 
 

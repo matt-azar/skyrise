@@ -26,7 +26,7 @@ func _ready() -> void:
 	_locks = pivot(Vector3.ZERO)
 	handle("Try the shears", Vector3(0.3, 0.2, 0.3), Vector3(0.62, 0.97, -0.95), func(_player: Player) -> void:
 		sound("rome_street_shears", Vector3(0.62, 0.95, -0.95), -6.0)
-		Captions.say(self, "Sharp. Warm, too, as if someone had just put them down."))
+		Captions.say(self, "The shears are sharp."))
 	_seat = find_children("*", "Seat", true, false)[0] as Seat
 	_seat.prompt = "Sit for a haircut"
 	_seat.used.connect(func(_player: Player) -> void:
@@ -45,7 +45,7 @@ func _process(delta: float) -> void:
 		if _snips >= SNIPS:
 			cuts += 1
 			_sweep()
-			Captions.say(self, "Shorter. There’s air on your neck where there wasn’t any." if cuts == 1 else "Shorter still.")
+			Captions.say(self, "Your hair is shorter." if cuts == 1 else "Your hair is shorter still.")
 		return
 	var turned := absf(wrapf(player.yaw - _seat.facing(), -PI, PI))
 	if turned > 1.25: # Looking round. Everything is where it was.

@@ -1,7 +1,5 @@
 extends Prop
-## The front desk's bell. Nobody comes.
-
-var _rung := 0
+## The front desk's bell.
 
 
 func _ready() -> void:
@@ -12,7 +10,4 @@ func _ready() -> void:
 
 func _ring(_player: Player) -> void:
 	sound("order_bell", Vector3(0, 0.05, 0), -6.0, 1.25)
-	_rung += 1
-	if _rung == 3:
-		Captions.say(self, "The echo takes a long time to finish.")
 	fact("museum/desk_bell")

@@ -12,7 +12,7 @@
     "pages": [[
       { "title": "Butterflies and Moths" }, { "line": true },
       { "text": "Thirty-two kinds. Small ones are shown enlarged." },
-      { "text": "The color is a dust of scales, laid like shingles. The blues have no blue in them." }
+      { "text": "The color comes from tiny overlapping scales. The blues have no blue pigment." }
     ]]
   },
   "chorus": {
@@ -26,7 +26,7 @@
   "microscope": {
     "name": "microscope plaque", "style": "plaque", "size": [0.36, 0.24],
     "pages": [[
-      { "title": "The Smallest Rooms" }, { "line": true },
+      { "title": "Microscope" }, { "line": true },
       { "text": "Seven slides from the museum's collection. Begin at low power, and focus slowly." },
       { "small": "Slide 7 is swept from this floor and changed every Monday." }
     ]]
@@ -36,14 +36,14 @@
     "pages": [[
       { "title": "A Colony at Work" }, { "line": true },
       { "text": "No ant here is in charge. Each follows the scent of the last." },
-      { "small": "Please do not tap the glass. They remember for about a minute." }
+      { "small": "Please do not tap the glass." }
     ]]
   },
   "jewels": {
     "name": "jewel beetle plaque", "style": "plaque", "size": [0.36, 0.24],
     "pages": [[
       { "title": "Living Jewels" }, { "line": true },
-      { "text": "Not pigment but structure: thin layers in the shell split the light. Walk past and the colors change." },
+      { "text": "The color comes from thin layers in the shell that split the light. It changes as you walk past." },
       { "small": "Slide the glass along its rail to look closer." }
     ]]
   },
@@ -52,14 +52,14 @@
     "pages": [[
       { "title": "Radiolarian" }, { "line": true },
       { "text": "A single drifting cell builds this skeleton out of glass. The model is about two thousand times life size." },
-      { "small": "Whole hills are made of them." }
+      { "small": "The white cliffs of some islands are made of them." }
     ]]
   },
   "incubator": {
     "name": "keeper's card", "style": "note", "size": [0.15, 0.1],
     "pages": [[
-      { "hand": "Number six is late.", "points": 74 },
-      { "hand": "It only wants warmth. Leave the lamp on a while.", "points": 58 },
+      { "hand": "Number six has not hatched yet.", "points": 74 },
+      { "hand": "It needs warmth. Please leave the lamp on.", "points": 58 },
       { "hand": "- O. Pell", "points": 58 }
     ]]
   }

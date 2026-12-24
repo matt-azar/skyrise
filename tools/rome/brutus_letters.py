@@ -241,7 +241,7 @@ def main():
         "Age, thou art sham'd!", "Rome, thou hast lost", "the breed of noble", "bloods! &c."], sheet(5, (222, 206, 172), [("v", 300), ("v", 610)], stain=(180, 520, 48)), top=170, left=130)}
     # The one that is nobody's trick.
     letters["gutter"] = {"gives": "", "marks": write("gutter", Hand(15, x=24, slant=0.12, wide=1.0, nib=35, thin=1.6, thick=4.0, shake=0.02, space=0.08, line=2.95, ink=(36, 32, 30)), [
-        "Sir: thy gutter drips on my stall", "& on my stock. It dripp'd all winter.", "I knock'd & was told thou wert busy", "with Rome. Mend it, I pray thee.", "The stall is in Rome too."], sheet(6, (204, 186, 146), [("h", 300)], torn=14, stain=(640, 470, 84)), top=130, left=80, sign=("A Citizen", 520, 580, 1.05))}
+        "Sir: thy gutter drips on my stall", "& on my stock. It dripp'd all winter.", "I knock'd & was told thou wert busy", "with Rome. Mend it, I pray thee.", "The stall is by thy street door."], sheet(6, (204, 186, 146), [("h", 300)], torn=14, stain=(640, 470, 84)), top=130, left=80, sign=("A Citizen", 520, 580, 1.05))}
     for name, one in letters.items():
         for c in one.get("gives", ""):
             assert any(m[0] == c and m[2] for m in one["marks"]), f"{name} has no {c}"

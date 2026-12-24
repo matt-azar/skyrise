@@ -8,7 +8,6 @@ var _water: MeshInstance3D
 var _button: Node3D
 var _hiss: AudioStreamPlayer3D
 var _left := 0.0
-var _drinks := 0
 
 
 func _ready() -> void:
@@ -33,9 +32,7 @@ func run() -> void:
 		_hiss = loop("loop_school_fountain", spout, -12.0, 10.0)
 	_hiss.play()
 	set_process(true)
-	_drinks += 1
 	fact("school_fountain")
-	Captions.say(self, ["Cold. A little like pennies.", "Still cold.", "It's lower than you remember."][mini(_drinks - 1, 2)])
 
 
 func _process(delta: float) -> void:

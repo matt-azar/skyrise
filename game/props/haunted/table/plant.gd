@@ -1,6 +1,6 @@
 class_name HauntedPlant
 extends Prop
-## A dead plant in a pot. Water it, look away, and it has thought better of it.
+## A dry plant in a pot. Watered, it recovers while nobody looks.
 
 const TOP := 0.3
 const GROWS := 6.0
@@ -35,8 +35,7 @@ func _ready() -> void:
 	HauntedHouse.behind_back(self, GROWS, Vector3(0, 0.6, 0), func() -> void:
 		if state_now == &"watered":
 			_become(&"alive")
-			sound("greenhouse_bloom", Vector3(0, 0.6, 0), -14.0)
-			HauntedSupper.tell(self, &"table_plant_alive", {"looks": looks}))
+			sound("greenhouse_bloom", Vector3(0, 0.6, 0), -20.0))
 	_become(&"dead")
 
 
@@ -61,15 +60,15 @@ func _use(_by: Player) -> void:
 		sound("greenhouse_pour", Vector3(0, 0.6, 0), -8.0)
 		if state_now == &"dead":
 			water()
-			Captions.say(self, "The soil drinks it, and thinks. Don't stare.")
+			Captions.say(self, "The soil takes the water. It will need a while.")
 		else:
-			Captions.say(self, "It has had enough, thank you.")
+			Captions.say(self, "It has had enough water.")
 		return
-	Captions.say(self, "Quite dead. Or very tired. It wants water." if state_now == &"dead" else "Any moment, once you stop looking." if state_now == &"watered" else "Green to the tips. It leans on your hand.")
+	Captions.say(self, "The leaves are brown and the soil is dry. It needs water." if state_now == &"dead" else "The soil is wet." if state_now == &"watered" else "It has new leaves.")
 
 
 func _process(_delta: float) -> void:
-	_handle.prompt = "Water it" if Hands.has(self, "watering_can") else "Dead plant" if state_now != &"alive" else "Living plant"
+	_handle.prompt = "Water it" if Hands.has(self, "watering_can") else "Dry plant" if state_now != &"alive" else "Plant"
 
 
 func _become(to: StringName) -> void:

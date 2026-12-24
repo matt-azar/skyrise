@@ -1,7 +1,7 @@
 class_name HotelKnitting
 extends HotelStory
-## Mrs. Strand's knitting. It is a little longer on every visit, and has set
-## off across the room.
+## Mrs. Strand's knitting. It is a little longer on every visit, and runs
+## across the floor.
 
 const WIDE := 0.16
 const STRIPE := 0.09
@@ -50,8 +50,7 @@ func _show_kept() -> void:
 func _entered(visit: bool) -> void:
 	if not visit:
 		return
-	if tally("visits") == 4:
-		Captions.say(self, "It is longer than it was.", 3.0)
+	tally("visits")
 	_draw_scarf()
 
 
@@ -64,11 +63,6 @@ func _knit() -> void:
 		tween.tween_property(_needles, "rotation:y", 0.0, 0.1)
 		await pause(0.24)
 	_draw_scarf()
-	match count("mine"):
-		1:
-			Captions.say(self, "One row. Yours is a little tighter than hers.")
-		10:
-			Captions.say(self, "You have caught up with 1941.")
 
 
 ## Stripe after stripe along the path, ribbed so it looks knitted.

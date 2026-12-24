@@ -1,10 +1,10 @@
 extends Prop
-## An eye test. One, or two? It is never the letters that are in doubt.
+## An eye test with two lenses to compare for each chart.
 
 const EYE := Vector3(0, 1.21, 0.42)
 ## [what the chart says, how blurred each lens is, are they the same]
 const CHARTS: Array[Array] = [
-	["E\nF P\nT O Z", 6.0, 0.0], ["L\nO O\nK S", 0.0, 5.0], ["O K\nT O\nM E", 2.5, 2.5], ["Y O U\nC A N\nR E S T", 3.5, 0.0], ["Y O U R\nE Y E S\nN O W", 0.0, 0.0],
+	["E\nF P\nT O Z", 6.0, 0.0], ["L\nP E\nD F", 0.0, 5.0], ["E C\nF D\nP O", 2.5, 2.5], ["Z O F\nL T C\nD E P T", 3.5, 0.0], ["F E L O\nP Z D T\nC O E F", 0.0, 0.0],
 ]
 
 var _station: PropStation
@@ -41,7 +41,7 @@ class Chart extends Control:
 
 
 func _ready() -> void:
-	_station = station("Look into the machine", "[1]  Lens one      [2]  Lens two      [Enter]  That one's clearer      [Esc]  Blink", Vector3(0.5, 0.5, 0.45), Vector3(0, 1.15, 0.12), Vector3(0, 1.215, 0.3), Vector3(0, 1.215, 0))
+	_station = station("Look into the machine", "[1]  Lens one      [2]  Lens two      [Enter]  Choose this lens      [Esc]  Look away", Vector3(0.5, 0.5, 0.45), Vector3(0, 1.15, 0.12), Vector3(0, 1.215, 0.3), Vector3(0, 1.215, 0))
 	_station.field_of_view = 60.0
 	_station.began.connect(_start)
 	_station.finished.connect(func() -> void:
@@ -95,7 +95,7 @@ func decide() -> void:
 		_round = CHARTS.size()
 		_chart.text = ""
 		_panel.redraw()
-		_station.say_hint("[Esc]  Look up")
+		_station.say_hint("[Esc]  Look away")
 		return
 	_choose_lens(0)
 	if same:

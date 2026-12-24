@@ -1,7 +1,7 @@
 class_name MobyLibraryWhite
 extends Prop
-## A book with nothing on its back, in one of the spaces on the shelves. It is in
-## another space when nobody has been looking. It is never announced.
+## A book with nothing on its back, in one of the spaces on the shelves. Rarely, while
+## nobody looks, it is moved to another space. Nothing points to it.
 
 const SHELVES := preload("res://game/props/penthouse/library_shelves.gd")
 const SIZE := Vector3(0.05, 0.29, 0.2)
@@ -38,7 +38,7 @@ func _ready() -> void:
 	_opened.hide()
 	_place()
 	_timer = Timer.new()
-	_timer.wait_time = 20.0
+	_timer.wait_time = 180.0
 	_timer.autostart = true
 	_timer.timeout.connect(wander)
 	add_child(_timer)
@@ -77,7 +77,7 @@ func wander() -> bool:
 	return true
 
 
-## It opens in the hands. The pages are blank. Now and then they are not quite.
+## It opens in the hands. The pages are blank.
 func _open(player: Player) -> void:
 	if _opened.visible:
 		return
@@ -96,4 +96,4 @@ func _open(player: Player) -> void:
 	_opened.hide()
 	_book.show()
 	_handle.enabled = true
-	_timer.start(6.0) # Soon after, once nobody looks.
+	_timer.start()

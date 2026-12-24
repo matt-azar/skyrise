@@ -1,7 +1,8 @@
 extends Prop
-## Low library shelves full of books. Take any one, and it is "The Long Hall."
+## Low library shelves full of books. Each case hands out one title.
 
 const COLORS: Array[String] = ["b23a2c", "2f5f86", "3f6555", "c8923a", "6b4a6f", "8a5a3a", "d8cfb4", "39706b", "a86a7a", "4a4f5a"]
+const TITLES: Array[String] = ["The Long Hall", "Birds of the Pond", "How a Bridge Is Built", "Pia and the Goat", "The Snow Day", "Our Friend the Magnet", "Stories from Norway", "A Year on the Farm"]
 
 ## The width of the case, and the heights its books stand at.
 @export var wide := 1.6
@@ -52,8 +53,8 @@ func _ready() -> void:
 			hands.discard()
 			sound("school_fold", Vector3(0, 1, deep), -8.0)
 			return
-		var about: Dictionary = SchoolLockers.data().things.book
-		var made := SchoolThings.held("book", about.title, about.says)
+		var title: String = TITLES[posmod(hash(name), TITLES.size())]
+		var made := SchoolThings.held("book", "Library book", "\"%s.\"" % title)
 		made.pose.basis = Basis.from_euler(Vector3(0.9, -0.2, 0))
 		hands.take(made)
 		sound("page", Vector3(0, 1, deep), -8.0, 0.8))

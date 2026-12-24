@@ -3,7 +3,7 @@ extends Prop
 
 const NAMES: Array[Array] = [
 	["T. Rourke", -1.35, 0.045, 0.06], ["Big Sal", -0.95, -0.06, -0.05], ["LOCAL 40", -0.45, 0.05, 0.02], ["Ferris + Dee", -0.35, -0.075, 0.04],
-	["J. Okafor 11/67", 0.2, 0.04, -0.03], ["Hale", 0.55, -0.07, 0.08], ["84!", 0.8, 0.05, -0.1], ["we were here", 1.25, -0.06, 0.03],
+	["J. Okafor 5/69", 0.2, 0.04, -0.03], ["Hale", 0.55, -0.07, 0.08], ["84!", 0.8, 0.05, -0.1], ["D. Prentiss", 1.25, -0.06, 0.03],
 ]
 
 var signed := 0
@@ -17,7 +17,7 @@ func _ready() -> void:
 	for entry: Array in NAMES:
 		_chalk(entry[0], Vector3(entry[1], 0.825 + entry[2], 0.012), entry[3])
 	for i: int in 3:
-		var mark := _chalk(["me", "me too", "still here"][i], Vector3([1.42, -0.72, 0.02][i], [0.9, 0.9, 0.755][i], 0.012), [0.1, -0.06, 0.05][i])
+		var mark := _chalk("Visitor", Vector3([1.42, -0.72, 0.02][i], [0.9, 0.9, 0.755][i], 0.012), [0.1, -0.06, 0.05][i])
 		mark.hide()
 		_marks.append(mark)
 	for i: int in 3:
@@ -27,9 +27,7 @@ func _ready() -> void:
 			return
 		signed += 1
 		sound("page", Vector3(1.0, 0.9, 0), -8.0, 1.7)
-		_show()
-		if signed == _marks.size():
-			Captions.say(self, "That last one is not your handwriting."))
+		_show())
 	_show()
 
 

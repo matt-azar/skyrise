@@ -1,26 +1,16 @@
 extends TestSuite
-## The globe theater's machines tell the truth, apart from one light and one clock.
+## The globe theater's machines tell the truth, apart from one clock.
 
 const FOLDER := "res://game/props/generated/museum_"
 
 
-func test_globe_goes_dark_but_for_home() -> void:
+func test_globe_remembers_its_world() -> void:
 	var globe := await _add("globe")
 	globe.change(1)
-	globe.face_home()
-	check(globe.home_facing() > 0.96, "New York is not facing the console")
-	globe._process(1.0)
-	equal(globe.out_part, 0.0, "lights out with nobody there")
-	globe.out_part = 0.01
-	for i: int in 25:
-		globe._process(1.0)
-	equal(globe.out_part, 1.0, "lights out after 20 seconds")
-	globe.change(-1)
-	equal(globe.out_part, 0.0, "lights out on another world")
 	var state: Dictionary = globe.capture()
 	globe.change(3)
 	globe.restore(state)
-	equal(globe.world, 0, "remembered world")
+	equal(globe.world, 1, "remembered world")
 	globe.queue_free()
 
 

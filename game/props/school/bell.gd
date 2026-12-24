@@ -22,16 +22,10 @@ func ring() -> void:
 	shake.tween_property(_clapper, "position:x", 0.09, 0.045)
 
 
-func speak(id: String, from_far := false) -> void:
+func speak(id: String) -> void:
 	if _voice == null:
 		_voice = Voice.add_to(self, Vector3(0, -0.12, 0.1))
 		_voice.unit_size = 7.0
 		_voice.max_distance = 70.0
 		_voice.earshot = 70.0
-	_voice.volume_db = -3.0 if from_far else 0.0
 	_voice.speak(id)
-
-
-## Seconds the line being said takes.
-func lasts() -> float:
-	return _voice.stream.get_length() if _voice != null and _voice.stream != null else 3.0

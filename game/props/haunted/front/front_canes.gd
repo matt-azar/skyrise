@@ -1,7 +1,6 @@
 class_name HauntedFrontCanes
 extends HauntedProp
-## A stand of canes to borrow. F taps one on the floor. In a restless house
-## something under the floor taps back.
+## A stand of canes to borrow. F taps one on the floor.
 
 const KINDS: Array[Array] = [["Moth-headed cane", "haunted_brass"], ["Ivory-headed cane", "haunted_bone"], ["Iron cane", "haunted_iron"]]
 
@@ -30,26 +29,19 @@ func _use(by: Player, i: int) -> void:
 	_build(root, i)
 	cane.pose = Transform3D(Basis.from_euler(Vector3(PI / 2.0 - 0.3, 0.2, 0)), Vector3(0.34, -0.55, -0.6))
 	cane.verb = "Tap"
-	cane.on_use = func(player: Player) -> void:
-		tap(player, cane)
+	cane.on_use = func(_player: Player) -> void:
+		tap(cane)
 	_show(i, false)
 	Hands.of(by).take(cane)
 
 
-## Raps the floor in front of the player.
-static func tap(player: Player, cane: Held) -> void:
+## Raps the floor.
+static func tap(cane: Held) -> void:
 	var from := cane.pose.origin
 	var tween := cane.create_tween()
 	tween.tween_property(cane, ^"position:y", from.y - 0.12, 0.09)
 	tween.tween_property(cane, ^"position:y", from.y, 0.16)
 	Sounds.play(cane, "penthouse_cue", Vector3(0, -0.5, 0), -4.0, 0.6)
-	var house := HauntedHouse.of(player)
-	if house == null or not house.is_restless() or randf() > 0.45:
-		return
-	var place := player.global_position
-	await player.get_tree().create_timer(1.8).timeout
-	if is_instance_valid(house) and house.is_inside_tree():
-		Sounds.play(house.get_parent() as Node3D, "haunted_front_answer", (house.get_parent() as Node3D).to_local(place + Vector3.DOWN), -5.0, 1.15)
 
 
 func _show(i: int, here: bool) -> void:

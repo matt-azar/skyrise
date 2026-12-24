@@ -38,7 +38,7 @@ func swing(now: bool, heard := true) -> void:
 	sound("haunted_trade_lid_open" if now else "haunted_trade_lid_close", Vector3(0, 0.3, 0), -12.0, 1.4)
 	create_tween().tween_property(_lid, ^"rotation:x", turn, 0.6).set_trans(Tween.TRANS_SINE)
 	if now:
-		Captions.say(self, "A dozen handles, one party hat. The slip only mentions the handles.")
+		Captions.say(self, "A dozen brass handles and a paper hat, packed in straw.")
 
 
 func capture() -> Variant:

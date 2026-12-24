@@ -2,7 +2,7 @@ class_name HauntedFrontPail
 extends HauntedProp
 ## Joe's lunch pail, packed on a Friday in 1927. The sandwich is still fresh.
 
-const BITES: Array[String] = ["Ham and mustard. The bread is soft.", "You feel you should leave some for Joe.", "Joe's initials are on the crust. You have eaten the J."]
+const BITES: Array[String] = ["It is ham and mustard.", "It is ham and mustard.", "You finish the sandwich."]
 
 var is_open := false
 var bites := 0
@@ -31,7 +31,7 @@ func _ready() -> void:
 	_eat = handle("Have a bite", Vector3(0.14, 0.09, 0.13), Vector3(-0.03, 0.13, 0), _bite)
 	_use = handle("", Vector3(0.3, 0.2, 0.17), Vector3(0, 0.12, 0), func(_by: Player) -> void: set_open(not is_open))
 	set_open(false, true)
-	HauntedHouse.behind_back(self, 20.0, Vector3(0, 0.1, 0), func() -> void:
+	HauntedHouse.behind_back(self, 300.0, Vector3(0, 0.1, 0), func() -> void:
 		if bites >= BITES.size():
 			bites = 0
 			_show_food()

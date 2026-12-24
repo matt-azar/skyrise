@@ -41,4 +41,3 @@ func wear(now: bool) -> void:
 	net.material = material
 	_over.add_child(net)
 	add_child(_over)
-	Captions.say(self, "It suits you. That is what it is for.")

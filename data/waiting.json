@@ -1,72 +1,72 @@
 {
   "forms": {
-    "1": {"title": "Statement of Matter", "foot": "If this form is blank, it is Form 0.", "questions": [
-      {"ask": "State your matter. One line is plenty.", "type": 62},
-      {"ask": "How long has it been pending?", "pick": ["Since this morning", "Since the winter", "Longer than I've admitted", "I stopped counting"]},
-      {"ask": "Is it urgent?", "pick": ["Yes", "It was", "Only at night", "It's urgent to somebody else"]},
-      {"ask": "Your name, or what people call you.", "type": 26, "name": true}
+    "1": {"title": "Statement of Matter", "foot": "Write clearly. Press hard enough to mark all copies.", "questions": [
+      {"ask": "Describe your matter in one line.", "type": 62},
+      {"ask": "How long has it been pending?", "pick": ["Less than a month", "Less than a year", "One to ten years", "More than ten years"]},
+      {"ask": "Is it urgent?", "pick": ["Yes", "No", "It has a deadline", "I am not sure"]},
+      {"ask": "Your name.", "type": 26, "name": true}
     ]},
-    "2": {"title": "Supplementary Questions", "foot": "There is no Question 7. Please don't answer it.", "questions": [
-      {"ask": "What did you leave switched on?", "pick": ["A lamp", "The radio, low", "Nothing I'd go back for", "I'd rather not think about it"]},
-      {"ask": "Who taught you to wait?", "pick": ["My mother", "A bus", "Someone who was always late", "Nobody. I'm still learning"]},
-      {"ask": "What do you still have that belongs to someone else?", "pick": ["A book", "A key", "An apology", "The way they laugh"]},
-      {"ask": "In one word, what does this room sound like?", "type": 20},
-      {"ask": "If this were settled today, what would you do with the evening?", "pick": ["Walk home the long way", "Call somebody", "Miss it a little", "I hadn't thought that far"]},
-      {"ask": "Is anybody waiting for you?", "pick": ["Yes", "I think so", "Not tonight"]}
+    "2": {"title": "Supplementary Questions", "foot": "Question 7 was removed in the March revision.", "questions": [
+      {"ask": "Has this matter been filed with another office?", "pick": ["No", "Yes, the county", "Yes, the city", "I am not sure"]},
+      {"ask": "Who advised you to file?", "pick": ["Nobody", "A friend or relative", "An attorney", "Another office"]},
+      {"ask": "What papers do you have?", "pick": ["None", "Copies", "Originals", "They are lost"]},
+      {"ask": "What town do you live in?", "type": 20},
+      {"ask": "What outcome are you asking for?", "pick": ["A decision", "More time", "A copy for my records", "To withdraw the matter"]},
+      {"ask": "May we write to you about this matter?", "pick": ["Yes", "Only if it is urgent", "No"]}
     ]}
   },
   "clerks": [
     {"window": 1, "name": "PRUITT", "job": "Payments", "idle": ["w1_idle_a", "w1_idle_b"]},
-    {"window": 2, "name": "ALDER", "job": "Questions", "idle": ["w2_idle_a", "w2_idle_b"]},
-    {"window": 3, "name": "HALLORAN", "job": "Hellos", "idle": ["w3_idle_a", "w3_idle_b"]},
+    {"window": 2, "name": "ALDER", "job": "Form 2", "idle": ["w2_idle_a", "w2_idle_b"]},
+    {"window": 3, "name": "HALLORAN", "job": "Reception", "idle": ["w3_idle_a", "w3_idle_b"]},
     {"window": 4, "name": "QUILL", "job": "Custody", "idle": ["w4_idle_a", "w4_idle_b"]},
-    {"window": 5, "name": "DABNEY", "job": "By telephone", "idle": ["w5_idle_a", "w5_idle_b"]},
-    {"window": 6, "name": "TRAN", "job": "Stamps", "idle": ["w6_idle_a", "w6_idle_b"]},
+    {"window": 5, "name": "DABNEY", "job": "Telephone", "idle": ["w5_idle_a", "w5_idle_b"]},
+    {"window": 6, "name": "TRAN", "job": "Photographs", "idle": ["w6_idle_a", "w6_idle_b"]},
     {"window": 7, "name": "", "job": "Typing", "idle": []},
     {"window": 8, "name": "LUND", "job": "Returns", "idle": ["w8_idle_a", "w8_idle_b"]}
   ],
   "rolodex": [
-    ["ALDER", "Window 2. Asks the hard ones kindly."],
-    ["DABNEY", "Window 5. Shy. Telephone only."],
-    ["ELEVATOR", "For repairs. They say it's working."],
-    ["GOOD PEN", "See CUSTODY."],
-    ["HALLORAN", "Window 3. Let him do the hellos."],
-    ["LUND", "Window 8. Ask him about the rain."],
-    ["PLANT, REAL", "Water it on Thursdays. Tell no one which."],
-    ["PRUITT", "Window 1. Has never once been short."],
-    ["QUILL", "Window 4. Keeps them. Knows where each one is."],
-    ["SUPERVISOR", "See SUPERVISOR."],
-    ["TRAN", "Window 6. The bird is hers. Let her have the bird."],
-    ["WINDOW 7", "Typing. We don't interrupt."],
-    ["YOU", "(The card is blank. One corner has been turned down, to find it again.)"]
+    ["ALDER", "Window 2, Form 2. Extension 2. Out on Mondays."],
+    ["DABNEY", "Window 5. Confirms details by telephone. Extension 5."],
+    ["ELEVATOR", "For repairs, call the building superintendent. Give the car number."],
+    ["FORMS, PRINTING", "Order two weeks ahead. Smallest order is 500."],
+    ["HALLORAN", "Window 3, reception. Extension 3. Has the key to the ticket machine."],
+    ["LUND", "Window 8, returns. Extension 8."],
+    ["PLANT, REAL", "By the water cooler. Water on Thursdays. The others are plastic."],
+    ["PRUITT", "Window 1, payments, and office manager. Extension 1."],
+    ["QUILL", "Window 4, custody. Extension 4. Signs drawers in and out."],
+    ["SUPPLIES", "Closet behind window 6. Sign for pens."],
+    ["TRAN", "Window 6, photographs and stamps. Extension 6."],
+    ["WATER COOLER", "Delivery on the 1st and the 15th. Leave the empty bottles by the elevator."],
+    ["WINDOW 7", "Typing. Leave work in the tray by noon."]
   ],
   "matters": [
-    "What I should have said at the station.", "Whether the stove is off.", "The piano. Sell it or learn it.", "My brother's birthday. I know when it is.",
-    "If she knew.", "The second half of a letter.", "Moving to the coast. Since 1978.", "A library book. It's very late now.",
-    "Whether I locked it.", "The name of that song.", "What the doctor meant by \"interesting.\"", "A key. I don't know what it's a matter of.",
-    "Forgiving Paul.", "Being forgiven. See Paul.", "The garden. It was going to be a garden.", "Which of us said it first.",
-    "Learning to swim. I'm sixty-one.", "An apology. It's written. It's in my other coat.", "The dog's ashes. Nowhere seems good enough.", "Whether the dream counts.",
-    "The good plates. Who they're for.", "Nine dollars, owed to a stranger.", "My old name. I'd like it back for a while.", "Asking for the raise.",
-    "The spare room.", "Somebody waved from a train. I didn't wave back.", "Nothing. I only wanted to see the room.", "That I was happy then, and didn't say so.",
-    "The light in the hall. He used to leave it on.", "How to sign the card.", "Deciding. In general.", "Returned to owner. She said it had gotten smaller.",
-    "Returned. He came by the next day to see if we were all right.", "The sweater. It still smells like the house.", "What to do with Sundays.", "The one I didn't send.",
-    "Whether this was the right window.", "Ivy. Held since before the building.", "That I never finished the", "My father's handwriting. I'm starting to have it.",
-    "Quitting.", "Not quitting.", "The boy in the photograph. We think it's me.", "The good pen. Sign it out, please."
+    "Change of name on a parking permit.", "Refund of a dog license fee, $4.00.", "Fence between lots 14 and 15, Garfield Street.", "Request for a copy of a birth certificate, 1931.",
+    "Tax bill sent to the previous owner.", "Appeal of a library fine. Second request.", "Permission to keep a piano on the third floor.", "Street light out at Third and Alder.",
+    "Correction to a marriage record. The date is wrong.", "Claim for one hat, damaged on a city bus.", "Extension of a garden lease to October.", "Overpayment of water charges, 1986 to 1988.",
+    "Replacement of a lost fishing license.", "Name misspelled on a headstone permit.", "Objection to a bakery chimney.", "Return of a deposit on a hall rental.",
+    "Letter from the county, received opened.", "Request to move a bus stop forty feet.", "Partition of a shared garage.", "Transfer of a cemetery plot to a sister.",
+    "Unpaid jury expenses, $11.40.", "Certificate for a homemade boiler.", "Search for a brother's last address.", "Withdrawal of an earlier complaint about noise.",
+    "Tree roots under a sidewalk.", "Two houses with the same number.", "License for a street organ. Renewal.", "Copy of a school record from a closed school.",
+    "Lease in the name of Ivy. No surname given.", "Refund for a swimming course that was not held.", "Proof of residence, 1952 to 1959.", "Permit for a shed already built.",
+    "Dispute over a shared well.", "Pension papers returned unsigned.", "Request to see a file. File not found.", "Complaint about a rooster.",
+    "Duplicate key for a post office box.", "Change of address. New address left blank.", "Damage to a violin in storage.", "Exemption from a parade.",
+    "Release of a car towed on Sunday.", "Request for more time. No matter attached.", "Return of family photographs, 14 items.", "Adoption of a retired police horse."
   ],
-  "other_drawers": ["(Empty, for now.)", "Held. Sealed until asked for.", "Held. Please don't shake it.", "(Empty. There's a ring where something stood.)", "Returned.", "Held for two people. Both have to ask.", "Held. She checks on it in the spring.", "(A slip, folded very small. It would rather not.)", "Returned, with thanks.", "Held. It hums a little. That's normal."],
-  "plastic": ["(Plastic. Dusty.)", "(Plastic. There's a seam up the stem.)", "(Plastic. Somebody has dusted this one, and only this one.)", "(Plastic, but trying.)", "(Plastic. The soil is glued.)", "(Plastic. It says MADE on the bottom, and then nothing.)"],
+  "other_drawers": ["(Empty.)", "Held. Sealed.", "Held. Awaiting a second signature.", "(Empty. The card says it was signed out in April.)", "Returned.", "Held for two applicants. Both must sign.", "Held. Annual review in May.", "Held. Papers sent for copying.", "Returned, with one page missing.", "Held. Fee waived."],
+  "plastic": ["(The plant is plastic, and dusty.)", "(The plant is plastic.)", "(The plant is plastic. The leaves have been dusted.)", "(The plant is plastic. One leaf is taped on.)", "(The plant is plastic. The soil is glued.)", "(The plant is plastic. There is a price tag on the pot.)"],
   "replies": [
-    [["chair", "seat", "sit", "cushion"], "We asked the chairs. They're happy where they are. One of them has been replaced."],
-    [["music", "song", "radio", "quiet", "noise", "loud"], "There is music. It's on the telephones. We were asked to put it somewhere."],
-    [["coffee", "tea", "food", "eat", "snack", "water"], "The coffee is from the same pot as when we opened. It has gotten better. Then it got worse again."],
-    [["light", "dark", "window", "sun", "sky"], "The ceiling is a picture of a skylight. Behind it there's another ceiling. We looked."],
-    [["plant", "tree", "green", "flower"], "You noticed. Please don't say which one."],
-    [["clock", "time", "hour", "late"], "The clock is correct. It just doesn't like to be watched. Who does?"],
-    [["fast", "wait", "slow", "long", "queue", "line", "hurry"], "We tried going faster for a week in 1982. Everyone finished, and then they didn't know where to go."],
-    [["thank", "good", "nice", "love", "like"], "This was read aloud at the end of the day. Nobody said anything. Two people went to stand by the window."],
-    [["who", "why", "what", "where", "how", "?"], "Good question. We've written it on a card and put it with the others."],
-    [["hello", "hi", "hey"], "Hello."]
+    [["chair", "seat", "sit", "cushion"], "Twenty chairs will be replaced this spring. The new ones are the same model."],
+    [["music", "song", "radio", "quiet", "noise", "loud"], "Music is played on the telephones only. The hall is kept quiet so that numbers can be heard."],
+    [["coffee", "tea", "food", "eat", "snack", "water"], "The coffee is made at nine and at one. A snack machine was considered and is not in this year's budget."],
+    [["light", "dark", "window", "sun", "sky"], "The ceiling lights are changed twice a year. Please tell window 3 if one is out."],
+    [["plant", "tree", "green", "flower"], "The plants are plastic because of the light. The one by the water cooler is real."],
+    [["clock", "time", "hour", "late"], "The clock is checked every Monday. We are open until eight on Thursdays."],
+    [["fast", "wait", "slow", "long", "queue", "line", "hurry"], "The average wait last month was one hour and fifty minutes. Our target is two hours."],
+    [["thank", "good", "nice", "love", "like"], "Thank you. This has been passed to the clerks."],
+    [["who", "why", "what", "where", "how", "?"], "Questions are answered at window 3. This box is for suggestions."],
+    [["hello", "hi", "hey"], "Hello. Please write your suggestion on the slip."]
   ],
-  "replies_other": ["Agreed.", "We did this for a while, on a Tuesday. People were very kind about it.", "This has been passed to the person it's about.", "We've put this up where we'll see it."],
-  "levels_empty": "No visits on file. The folder is there, though. It has been there a while."
+  "replies_other": ["Thank you. This will be discussed at the next staff meeting.", "This was tried in 1994 and was not continued.", "This has been passed to the office manager.", "There is no money for this in the current budget."],
+  "levels_empty": "No visits on file."
 }

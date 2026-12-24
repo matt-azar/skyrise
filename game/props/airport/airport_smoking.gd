@@ -1,7 +1,6 @@
 class_name AirportSmoking
 extends Prop
-## The air of the smoking lounge. A cigarette is always burning in the ashtray and
-## never gets shorter. The fan on the wall clears the haze while it runs, and it
+## The air of the smoking lounge. A cigarette is burning in the ashtray. The fan on the wall clears the haze while it runs, and it
 ## comes back when nobody is in the room to see it.
 
 @export var size := Vector3(4.6, 3.2, 3.6)

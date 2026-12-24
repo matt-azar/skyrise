@@ -1,20 +1,19 @@
 extends TvDeskPanel
-## The intercom. Pick a room and listen. Most of them answer somehow. TALK opens
+## The intercom. Pick a room and it answers. TALK opens
 ## the microphone to the studio floor. The origin is on the desk top.
 
-## Name on the key, then what each call gets: a voice line, or words in
-## parentheses for what is only heard.
+## Name on the key, then the voice lines each call gets in turn.
 const ROOMS: Array[Array] = [
-	["STUDIO A", ["ic_studio_a", "(A chair creaks. Nobody sits in it.)"]],
-	["STUDIO B", ["ic_studio_b", "(A wheel, ticking to a stop.)"]],
-	["STUDIO C", ["(A kettle. Then no kettle.)", "ic_studio_c"]],
+	["STUDIO A", ["ic_studio_a"]],
+	["STUDIO B", ["ic_studio_b"]],
+	["STUDIO C", ["ic_studio_c"]],
 	["MASTER", ["ic_master", "ic_master_2"]],
-	["TAPES", ["ic_tapes", "(Reels turning.)"]],
-	["MAKEUP", ["ic_makeup", "(A powder brush, tapped twice.)"]],
-	["NEWSROOM", ["ic_newsroom", "(Typing. It stops when you listen.)"]],
-	["PRODUCER", ["ic_producer", "(It rings and rings.)"]],
+	["TAPES", ["ic_tapes"]],
+	["MAKEUP", ["ic_makeup"]],
+	["NEWSROOM", ["ic_newsroom"]],
+	["PRODUCER", ["ic_producer"]],
 	["RECEPTION", ["ic_reception", "ic_reception_2"]],
-	["", ["(Room tone. It is this room.)", "(Somebody is humming the news theme.)", "ic_blank"]],
+	["", ["ic_blank"]],
 ]
 const TALKS: Array[String] = ["talk_quiet", "talk_places", "talk_thanks"]
 
@@ -39,7 +38,7 @@ func _ready() -> void:
 	engrave("INTERCOM", Vector2(-0.075, 0.143), 0.016)
 	for i: int in ROOMS.size():
 		add_key(StringName("room_%d" % i), Vector2(-0.075 + (i % 2) * 0.1, 0.108 - (i / 2) * 0.044), Vector2(0.092, 0.036), ROOMS[i][0],
-				String(ROOMS[i][0]).capitalize() if i < 9 else "The label has come off", 0.0135)
+				String(ROOMS[i][0]).capitalize() if i < 9 else "No label", 0.0135)
 	add_key(&"talk", Vector2(-0.025, -0.122), Vector2(0.192, 0.042), "TALK TO STUDIO", "Talk to the studio floor", 0.0155)
 	light(&"talk", &"orange")
 	_voice = Voice.add_to(self, Vector3(0, 0.15, 0), -4.0)
@@ -65,9 +64,6 @@ func _key_pressed(id: StringName) -> void:
 		_said += 1
 		_off = 3.0
 		_show()
-		if _said == 3: # Somebody was listening after all.
-			await get_tree().create_timer(6.0, false).timeout
-			_voice.speak("tv_control/ic_floor")
 	else:
 		call_room(int(String(id).get_slice("_", 1)))
 
@@ -98,10 +94,7 @@ func _process(delta: float) -> void:
 			var answers: Array = ROOMS[picked][1]
 			var answer: String = answers[_calls[picked] % answers.size()]
 			_calls[picked] += 1
-			if answer.begins_with("("):
-				Captions.say(self, answer)
-			else:
-				_voice.speak("tv_control/" + answer)
+			_voice.speak("tv_control/" + answer)
 			_off = 5.0
 	elif _off > 0.0 and not _voice.is_speaking():
 		_off -= delta

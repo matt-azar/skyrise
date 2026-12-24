@@ -15,4 +15,4 @@ func _ready() -> void:
 			Hands.of(player).discard()
 			return
 		MobyInnParts.give_shavings(player)
-		Captions.say(self, "“A double handful of shavings out of his grego pocket.” They are for somebody." if _asked == 1 else "There are always more."))
+		Captions.say(self, "“A double handful of shavings out of his grego pocket.”" if _asked == 1 else "There are more shavings in it."))

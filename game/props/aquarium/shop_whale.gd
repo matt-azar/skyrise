@@ -9,7 +9,6 @@ const CEILING := 3.5
 const NOSE := -4.75
 
 var _hung: Node3D
-var _touched := 0
 var _swaying := false
 
 
@@ -40,7 +39,6 @@ static func _spine(x: float) -> Vector3:
 
 
 func _touch(_player: Player) -> void:
-	_touched += 1
 	sound("aquarium_helmet_knock", Vector3(-1.5, 2.6, 0), -14.0, 0.32)
 	if _swaying:
 		return
@@ -49,9 +47,6 @@ func _touch(_player: Player) -> void:
 	for i: int in 5:
 		sway.tween_property(_hung, "rotation:x", (0.012 if i % 2 == 0 else -0.012) * (1.0 - i / 5.0), 1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	sway.tween_property(_hung, "rotation:x", 0.0, 0.9).set_trans(Tween.TRANS_SINE)
-	if _touched % 4 == 3: # A long way off, something hums it back.
-		await get_tree().create_timer(3.0, false).timeout
-		sound("aquarium_helmet_knock", Vector3(6, -9, 0), -8.0, 0.16)
 	await sway.finished
 	_swaying = false
 

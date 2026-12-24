@@ -8,7 +8,7 @@ const REST := Vector3(0, 1.335, 0.55) # On its cushion.
 const HAND := Vector3(0.10, 1.62, 0.52)
 const OFFERED := Vector3(0, 1.72, -0.42)
 const BROW := Vector3(0, 1.66, -0.78)
-const HINT := "[Space]  Offer it      [Esc]  Keep it to yourself"
+const HINT := "[Space]  Offer it      [Esc]  Keep it"
 const CAPS := 16
 
 var offer: PropStation
@@ -159,7 +159,7 @@ func give() -> void:
 		await _wait(1.2)
 	if _still(mine):
 		busy = false
-		offer.say_hint(["", "[Space]  Offer it again      [Esc]  Keep it to yourself", "[Space]  Offer it a third time      [Esc]  Keep it to yourself"][refusals % 3] if refusals % 3 != 0 else "[Space]  Begin again      [Esc]  Set it down")
+		offer.say_hint(["", "[Space]  Offer it again      [Esc]  Keep it", "[Space]  Offer it a third time      [Esc]  Keep it"][refusals % 3] if refusals % 3 != 0 else "[Space]  Begin again      [Esc]  Set it down")
 
 
 ## False once the player has put the crown down, however soon they take it up again.
@@ -246,13 +246,13 @@ func _on_take(player: Player) -> void:
 func _on_sat(player: Player) -> void:
 	var worn := RomeTiberWreath.worn_by(player)
 	if worn == null or not worn.gilt:
-		Captions.say(self, "It is a good chair. It is not worth it.")
+		Captions.say(self, "It is a comfortable chair.")
 		return
 	var rome := Rome.of(self)
 	if rome != null:
 		rome.strike(1.0)
 		rome.memory["sat_crowned"] = true
-	Captions.say(self, "Nobody shouts.")
+	Captions.say(self, "The crowd is quiet.")
 
 
 func _on_news(what: StringName, about: Dictionary) -> void:

@@ -62,7 +62,7 @@
      ]
     },
     {
-     "small": "Ice. Shake. A coupe."
+     "small": "Shake with ice. Serve in a coupe."
     }
    ],
    [
@@ -90,7 +90,7 @@
      ]
     },
     {
-     "small": "Ice. Shake. A coupe. Repeat for each guest."
+     "small": "Shake with ice. Serve in a coupe."
     }
    ],
    [
@@ -122,7 +122,7 @@
      ]
     },
     {
-     "small": "Ice. Shake. A highball."
+     "small": "Shake with ice. Serve in a highball."
     }
    ],
    [
@@ -154,7 +154,7 @@
      ]
     },
     {
-     "small": "Ice. Shake. A coupe. Count them."
+     "small": "Shake with ice. Serve in a coupe."
     }
    ],
    [
@@ -182,7 +182,7 @@
      ]
     },
     {
-     "small": "Ice. Shake. A tumbler, by the window."
+     "small": "Shake with ice. Serve in a tumbler."
     }
    ],
    [
@@ -210,7 +210,7 @@
      ]
     },
     {
-     "small": "Ice. Shake. A highball. This is I.'s."
+     "small": "Shake with ice. Serve in a highball."
     }
    ],
    [
@@ -238,7 +238,7 @@
      ]
     },
     {
-     "small": "Ice. Shake. A tumbler."
+     "small": "Shake with ice. Serve in a tumbler."
     }
    ],
    [
@@ -266,7 +266,7 @@
      ]
     },
     {
-     "small": "Ice. Shake. A tumbler. Make two."
+     "small": "Shake with ice. Serve in a tumbler."
     }
    ]
   ]
@@ -281,7 +281,7 @@
   "pages": [
    [
     {
-     "hand": "Your move, I.\nI have not touched a thing.",
+     "hand": "White to move.\nPlease leave the pieces as they are.",
      "points": 78
     },
     {

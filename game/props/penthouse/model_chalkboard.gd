@@ -1,6 +1,6 @@
 extends Prop
 ## The sum A.V. is stuck on: how many lit windows there will be, and when. The
-## last line can be finished by anyone who walks past.
+## last line can be finished.
 
 const CHALK := Color(0.9, 0.9, 0.86, 0.9)
 const FRONT := 0.034
@@ -18,7 +18,7 @@ func _ready() -> void:
 	_write("4096 - 3871 = 225", 0.075, Vector3(-0.8, 2.15, 0))
 	_write("3871 - 3240 = 631 ?", 0.075, Vector3(-0.8, 2.04, 0))
 	_write("halves every 31 nights", 0.075, Vector3(-0.72, 1.88, 0))
-	_write("but never reaches 0", 0.075, Vector3(-0.72, 1.77, 0))
+	_write("lowest so far, 1", 0.075, Vector3(-0.72, 1.77, 0))
 	_write("Thurs.  9:40", 0.085, Vector3(0.82, 2.42, 0))
 	_line([Vector2(0.62, 2.37), Vector2(0.86, 2.355), Vector2(1.04, 2.37)])
 	# The curve of the count, falling and flattening.
@@ -29,19 +29,19 @@ func _ready() -> void:
 		var x := i / 21.0
 		curve.append(Vector2(0.03 + x * 1.05, 1.645 + 0.62 / (1.0 + pow(x * 2.6, 3.0)) + sin(i * 2.7) * 0.004))
 	_line(curve)
-	_write("us", 0.075, Vector3(1.06, 1.74, 0))
+	_write("Dec.", 0.06, Vector3(1.06, 1.74, 0))
 	var loop_points: Array[Vector2] = []
 	for i: int in 15:
 		loop_points.append(Vector2(1.07 + cos(i * TAU / 13.0) * 0.05, 1.652 + sin(i * TAU / 13.0) * 0.032))
 	_line(loop_points)
-	_write("1  +  Ivy  =", 0.12, Vector3(-0.55, 1.52, 0))
-	_answer = _write("2", 0.14, Vector3(-0.12, 1.52, 0))
+	_write("1120 / 2  =", 0.12, Vector3(-0.55, 1.52, 0))
+	_answer = _write("560", 0.12, Vector3(-0.07, 1.52, 0))
 	_answer.modulate = Color("f0d890")
 	_handle = handle("", Vector3(1.0, 0.24, 0.06), Vector3(-0.45, 1.52, 0.06), func(_player: Player) -> void:
 		_finish(not is_done)
 		sound("penthouse_chalk", Vector3(-0.2, 1.52, 0.1), -8.0, 1.0 if is_done else 0.7)
 		if is_done:
-			Captions.say(self, "2. It looks right.", 2.5))
+			Captions.say(self, "560.", 2.5))
 	_finish(false)
 	Blocks.light_from_probes(self)
 

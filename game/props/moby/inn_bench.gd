@@ -82,7 +82,7 @@ func _process(delta: float) -> void:
 	elif _seat.sitter != null:
 		_lying -= delta
 		if _lying <= 0.0 and _line < 4:
-			Captions.say(self, ["“A foot too short.” Your heels are on a stool that isn't there.", "“A foot too narrow.” The other bench is four inches higher, so there is no yoking them.", "“Such a draught of cold air over me from under the sill of the window.” Here is another, from the door. They have met.", "“All the planing in the world” could not “make eider down of a pine plank.”"][_line] as String, 4.4)
+			Captions.say(self, ["“A foot too short.”", "“A foot too narrow.” The other bench is four inches higher.", "“Such a draught of cold air over me from under the sill of the window.”", "“All the planing in the world” could not “make eider down of a pine plank.”"][_line] as String, 4.4)
 			_line += 1
 			_lying = 5.0
 	else:
@@ -104,7 +104,7 @@ func _push(delta: float) -> void:
 			_pushing = 0.0
 			if strokes >= ENOUGH:
 				if not has_hit_knot:
-					Captions.say(self, "“The plane-iron came bump against an indestructible knot.” The landlord nearly sprained his wrist on it.")
+					Captions.say(self, "“The plane-iron came bump against an indestructible knot.”")
 					fact("moby_inn_bench")
 				has_hit_knot = true
 				sound("moby_inn_knot", Vector3(KNOT, TOP, 0), -4.0)

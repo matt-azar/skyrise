@@ -158,11 +158,11 @@ def notice():
 	p.moth(310, 128, 92, False)
 	p.y = 196
 	p.line("MERROW & DAUGHTER", "serif_bold", 60, 4, fit=0.8).line("UNDERTAKERS", "deco", 60, 10, track=8)
-	p.rule().line("Funerals furnished at all hours", "serif", 34, 4).line("with Punctuality and Tact.", "serif", 34, 12)
-	p.line("Hearse, Six Black Horses", "serif_bold", 36, 2).line("(or Four, with Feeling)", "serif", 28, 14)
-	p.rule(0.3).line("MOURNERS SUPPLIED", "deco", 38, 2).line("by the hour. Weeping extra.", "serif", 30, 16)
+	p.rule().line("Funerals furnished at all hours", "serif", 34, 4).line("in the city and in Brooklyn.", "serif", 34, 12)
+	p.line("Hearse, Six Black Horses", "serif_bold", 36, 2).line("or Four", "serif", 28, 14)
+	p.rule(0.3).line("MOURNERS SUPPLIED", "deco", 38, 2).line("by the hour.", "serif", 30, 16)
 	p.line("ICE  ·  CREPE  ·  GLOVES  ·  PLUMES", "serif_bold", 28, 14, fit=0.74)
-	p.rule(0.6).line("The family lives upstairs.", "script", 46, 2).line("You will not disturb us.", "script", 46, 0)
+	p.rule(0.6).line("The family lives upstairs.", "script", 46, 2).line("Please ring at night.", "script", 46, 0)
 	return p.done()
 
 
@@ -172,9 +172,9 @@ def prices():
 	p.y = 60
 	p.line("THE MERROW", "deco", 44, 2, track=6).line("PRICE LIST", "serif_bold", 50, 8, track=4).rule()
 	face, small = font("serif_bold", 30), font("serif", 23)
-	for name, note, price in (("The Economy", "Pine. Six handles, one of them real.", "$9"), ("The Respectable", "Oak stain, brass plate, level lid.", "$24"),
-			("The Regret", "Walnut. For those who meant to visit.", "$48"), ("The Philanthropist", "Mahogany, with room for the plans.", "$110"),
-			("The Traveler", "Two latches. Both inside.", "$130"), ("The Second Opinion", "Bell, cord and speaking tube.", "$165")):
+	for name, note, price in (("The Plain Pine", "Pine, six iron handles.", "$18"), ("The Safety", "Pine, with bell and air tube.", "$64"),
+			("The Double", "Oak, for two.", "$130"), ("The Metallic", "Cast iron, glass face plate.", "$175"),
+			("The Alderman", "Mahogany, silver handles.", "$210"), ("Made to Order", "Any wood or size.", "Ask")):
 		p.draw.text((62, p.y), name, font=face, fill=INK)
 		p.draw.text((540 - face.getlength(price), p.y), price, font=face, fill=INK)
 		x = 72 + face.getlength(name)
@@ -183,7 +183,7 @@ def prices():
 			x += 9
 		p.draw.text((78, p.y + 36), note, font=small, fill=INK)
 		p.y += 86
-	p.rule(0.5, 20).line("Satisfaction assumed.", "script", 42, 2).line("No returns since 1883.", "serif", 26)
+	p.rule(0.5, 20).line("Terms, thirty days.", "script", 42, 2).line("Hearse and carriages extra.", "serif", 26)
 	return p.done()
 
 
@@ -197,7 +197,7 @@ def card():
 	p.y = 296
 	p.line("In Memory of", "script", 44, 6).line("PHILIPPA MERROW", "serif_bold", 40, 2, fit=0.68).line("called Pip", "script", 36, 12)
 	p.rule(0.3).line("1889 – 1897", "serif", 32, 18)
-	for words in ("She counted to one hundred", "and said that she was ready.", "We are still looking."):
+	for words in ("Aged eight years.", "Service in the chapel,", "Thursday at two o'clock."):
 		p.line(words, "serif", 27, 5)
 	return p.done()
 
@@ -206,8 +206,8 @@ def seance():
 	"""Broadside for a séance, 1893|Unknown printer|1893"""
 	p = Page(600, 772, tone=(224, 192, 140), stain=0.8).border(20, 8, 2)
 	p.y = 56
-	p.line("ONE NIGHT ONLY", "serif_bold", 40, 2, track=4).line("(unless asked to stay)", "serif", 26, 8)
-	p.line("MADAME ORVANE", "deco", 70, 2, RED, fit=0.82).line("OF NO FIXED CENTURY", "serif_bold", 30, 8, fit=0.62).rule()
+	p.line("ONE NIGHT ONLY", "serif_bold", 40, 2, track=4).line("Friday, October 13", "serif", 26, 8)
+	p.line("MADAME ORVANE", "deco", 70, 2, RED, fit=0.82).line("OF BALTIMORE", "serif_bold", 30, 8, fit=0.62).rule()
 	p.line("will converse with", "serif", 32, 2).line("THE DEPARTED", "serif_bold", 70, 4, fit=0.8).line("in the Parlor of the Merrow House", "serif", 30, 12, fit=0.74)
 	d, m, y = p.draw, 300, p.y + 62
 	d.ellipse((m - 150, y - 34, m + 150, y + 50), fill=INK)
@@ -221,10 +221,10 @@ def seance():
 	d.line((m, y - 10, m, y - 46), fill="#d9b880", width=7)
 	d.ellipse((m - 7, y - 72, m + 7, y - 44), fill=RED)
 	p.y = y + 66
-	for text, name, size in (("RAPS!  BELLS!  VOICES!", "serif_bold", 44), ("A Cold Hand, by arrangement", "serif", 30), ("Skeptics are seated near the door.", "serif", 27)):
+	for text, name, size in (("RAPS!  BELLS!  VOICES!", "serif_bold", 44), ("Private sittings by arrangement", "serif", 30), ("Hats to be removed.", "serif", 27)):
 		p.line(text, name, size, 8, fit=0.8 if size == 44 else 0)
-	p.rule(0.5, 20).line("Eight o'clock. The dead are prompt.", "serif_bold", 27, 4, fit=0.76)
-	p.line("Admission 50¢, both ways.", "serif", 26)
+	p.rule(0.5, 20).line("Doors at half past seven.", "serif_bold", 27, 4, fit=0.76)
+	p.line("Admission 50¢", "serif", 26)
 	return p.done()
 
 
@@ -232,7 +232,7 @@ def galvanic():
 	"""Broadside for a scientific demonstration, 1899|Unknown printer|1899"""
 	p = Page(600, 716, tone=(218, 204, 172)).border(22, 4, 2)
 	p.y = 58
-	p.line("SCIENCE!", "serif_bold", 84, 0, track=6).line("Dr. AMBROSE MERROW", "deco", 50, 6, fit=0.76).line("late of three universities", "serif", 28, 8).rule()
+	p.line("SCIENCE!", "serif_bold", 84, 0, track=6).line("Dr. AMBROSE MERROW", "deco", 50, 6, fit=0.76).line("of this city", "serif", 28, 8).rule()
 	d, m, y = p.draw, 300, p.y + 92
 	for side in (-1, 1):
 		x = m + side * 130
@@ -246,8 +246,8 @@ def galvanic():
 	d.polygon(bezier(((m, y + 78), (m - 70, y + 24), (m - 46, y - 24), (m, y + 8))) + bezier(((m, y + 8), (m + 46, y - 24), (m + 70, y + 24), (m, y + 78))), fill=RED)
 	p.y = y + 104
 	p.line("will restore ANIMATION", "serif_bold", 42, 2, fit=0.78).line("to a Heart of Glass & Brass", "serif", 32, 10)
-	p.rule(0.4).line("The family wish it known", "serif", 28, 2).line("that they are not in favor.", "serif", 28, 12)
-	p.line("LADIES MAY FAINT TO THE LEFT", "serif_bold", 28, 10, fit=0.76).line("Postponed.  Postponed.  Postponed.", "typed", 25, color=RED)
+	p.rule(0.4).line("Thursday, April 6,", "serif", 28, 2).line("at eight o'clock.", "serif", 28, 12)
+	p.line("ADMISSION TWENTY-FIVE CENTS", "serif_bold", 28, 10, fit=0.76).line("Postponed to May 4.", "typed", 25, color=RED)
 	return p.done()
 
 
@@ -259,7 +259,7 @@ def finch():
 	d.ellipse((190, 60, 450, 390), fill="#2a221a")
 	haze = Image.new("L", p.ink.size)
 	h = ImageDraw.Draw(haze)
-	h.ellipse((286, 120, 354, 206), fill=210) # Somebody, or a thumb.
+	h.ellipse((286, 120, 354, 206), fill=210)
 	h.polygon([(300, 196), (340, 196), (404, 370), (236, 370)], fill=150)
 	oval = Image.new("L", p.ink.size)
 	ImageDraw.Draw(oval).ellipse((198, 68, 442, 382), fill=255)
@@ -267,8 +267,8 @@ def finch():
 	d.ellipse((182, 52, 458, 398), outline=INK, width=4)
 	p.y = 412
 	p.line("Mr. FINCH", "deco", 66, 0).line("PHOTOGRAPHER OF SPIRITS", "serif_bold", 34, 10, fit=0.8).rule(0.5)
-	p.line("Your Dear Ones, as they are Now.", "serif", 32, 6).line("Sitters need not be present.", "serif", 32, 14)
-	p.line("Skylight studio, top of the house.", "serif", 26, 2).line("No refunds for clear plates.", "serif", 26)
+	p.line("Cabinet cards, $3 the dozen.", "serif", 32, 6).line("Spirit plates, $5.", "serif", 32, 14)
+	p.line("Skylight studio, top of the house.", "serif", 26, 2).line("Ring at the side door.", "serif", 26)
 	return p.done()
 
 
@@ -308,13 +308,13 @@ def block():
 	d.polygon([(x0 + 3, y0 + 52), ((x0 + x1) / 2, y0 + 20), (x1 - 3, y0 + 52)], fill=INK)
 	for i in range(3): # Lit windows.
 		d.rectangle((x0 + 16 + i * 18, y0 + 74, x0 + 25 + i * 18, y0 + 92), fill="#e8c36a")
-	for k in range(4): # Circled, by somebody losing patience.
+	for k in range(4): # Circled in red.
 		c = dice.normal(0, 5, 4)
 		d.ellipse((x0 - 26 + c[0], y0 - 22 + c[1], x1 + 26 + c[2], y1 + 22 + c[3]), outline=RED, width=3)
 	pen = font("hand", 40)
 	d.line(bezier(((x1 + 28, y1 - 10), (x1 + 70, y1 + 60), (640, 630), (612, 640))), fill=RED, width=3)
-	d.text((590, 634), "Miss Merrow. Still no.", font=pen, fill=RED)
-	d.text((590, 678), "Build around her.", font=pen, fill=RED)
+	d.text((590, 634), "Lot 14: Miss Merrow.", font=pen, fill=RED)
+	d.text((590, 678), "Not for sale.", font=pen, fill=RED)
 	face = font("deco", 30)
 	d.text((left + 90, top - 42), "WEST STREET, NORTH SIDE", font=font("serif", 20), fill=INK)
 	d.text((left + 190, low + 16), "THIS STREET TO BE CLOSED", font=font("serif", 20), fill=INK)

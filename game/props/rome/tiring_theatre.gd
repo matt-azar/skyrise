@@ -667,7 +667,7 @@ func _hand_key(code: Key, number: int) -> bool:
 		sound(S + "wood_0", mine.position + _stage.position, -4.0, 0.7)
 	elif what == "stab":
 		sound(S + "stab", mine.position + _stage.position, -8.0)
-		for other: RomeTiringPuppet in puppets.values(): # Whoever is in the way obliges.
+		for other: RomeTiringPuppet in puppets.values(): # Anyone close by falls.
 			if other != mine and not other.is_down and other.position.distance_to(mine.position) < 0.2:
 				other.act("fall")
 				sound(S + "wood_2", other.position + _stage.position, -4.0, 0.7)
@@ -685,7 +685,7 @@ func _speak_by_hand() -> void:
 			lines.append(speech[1])
 	if lines.is_empty():
 		mine_now().act("think")
-		Captions.say(self, "%s has nothing to say here, and stands very well." % title_of(who), 3.0)
+		Captions.say(self, "%s has no lines in this scene." % title_of(who), 3.0)
 		return
 	var next := int(_spoken.get(who, 0)) % lines.size()
 	_spoken[who] = next + 1

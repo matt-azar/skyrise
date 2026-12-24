@@ -1,7 +1,5 @@
 extends Prop
-## A mall fountain. A wish costs a coin, and there is always one more coin.
-
-const ANSWERS: Array[String] = ["Plink.", "The ripples take a moment too long to stop.", "It lands on the others.", "Heads.", "Tails.", "You do not hear it land.", "Something at the bottom moves over to make room."]
+## A mall fountain to toss coins in. They stay at the bottom.
 
 var coins := 0
 
@@ -45,8 +43,7 @@ func _add_coin(i: int) -> Node3D:
 
 func _toss(player: Player) -> void:
 	coins += 1
-	var number := coins
-	var coin := _add_coin(26 + number)
+	var coin := _add_coin(26 + coins)
 	var end := coin.position
 	var from := _coins.to_local(player.camera.global_position + Vector3.DOWN * 0.2)
 	coin.position = from
@@ -59,8 +56,6 @@ func _toss(player: Player) -> void:
 		sound("ice_drop", end, -12.0, 0.6)
 		coin.rotation = Vector3.ZERO)
 	tween.tween_property(coin, "position", end, 0.6)
-	tween.tween_callback(func() -> void:
-		Captions.say(self, "That makes 57." if number == 57 else ANSWERS[number % ANSWERS.size()]))
 
 
 func _process(delta: float) -> void:

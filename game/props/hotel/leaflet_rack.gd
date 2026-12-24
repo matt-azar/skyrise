@@ -1,6 +1,6 @@
 class_name HotelLeafletRack
 extends Prop
-## Leaflets for places nobody has been, and a row of postcards. On a wall, with
+## Leaflets for places to visit, and a row of postcards. On a wall, with
 ## the origin on the floor.
 
 ## Document, front title, paper, ink.
