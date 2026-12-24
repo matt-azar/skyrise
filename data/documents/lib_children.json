@@ -1,6 +1,6 @@
 {
  "overdue_1": {
-  "name": "a notice",
+  "name": "the notice",
   "style": "plain",
   "size": [
    0.19,
@@ -10,32 +10,27 @@
   "pages": [
    [
     {
-     "small": "OVERDUE NOTICE · Return this half with your reason",
+     "small": "OVERDUE NOTICE. Please write your reason below.",
      "points": 26
     },
     {
      "line": true
     },
     {
-     "hand": "The dog ate it.",
-     "color": "25356b",
-     "points": 54
-    },
-    {
-     "hand": "Not the book. The other dog.",
+     "hand": "Our dog ate the book.",
      "color": "25356b",
      "points": 54
     },
     {
      "hand": "Walter",
-     "color": "7a2a22",
+     "color": "25356b",
      "points": 54
     }
    ]
   ]
  },
  "overdue_2": {
-  "name": "a notice",
+  "name": "the notice",
   "style": "plain",
   "size": [
    0.19,
@@ -45,19 +40,19 @@
   "pages": [
    [
     {
-     "small": "OVERDUE NOTICE · Return this half with your reason",
+     "small": "OVERDUE NOTICE. Please write your reason below.",
      "points": 26
     },
     {
      "line": true
     },
     {
-     "hand": "I am not finished. I am a slow reader and it is a fast book.",
+     "hand": "I have not finished it. I read slowly.",
      "color": "3f3a2a",
      "points": 54
     },
     {
-     "hand": "Ruth, 7",
+     "hand": "Ruth, age 7",
      "color": "3f3a2a",
      "points": 54
     }
@@ -65,7 +60,7 @@
   ]
  },
  "overdue_3": {
-  "name": "a notice",
+  "name": "the notice",
   "style": "plain",
   "size": [
    0.19,
@@ -75,14 +70,14 @@
   "pages": [
    [
     {
-     "small": "OVERDUE NOTICE · Return this half with your reason",
+     "small": "OVERDUE NOTICE. Please write your reason below.",
      "points": 26
     },
     {
      "line": true
     },
     {
-     "hand": "I gave it back. You were asleep. I put it under your hat.",
+     "hand": "I put it on your desk on Friday.",
      "color": "a03028",
      "points": 54
     },
@@ -95,7 +90,7 @@
   ]
  },
  "overdue_4": {
-  "name": "a notice",
+  "name": "the notice",
   "style": "plain",
   "size": [
    0.19,
@@ -105,27 +100,27 @@
   "pages": [
    [
     {
-     "small": "OVERDUE NOTICE · Return this half with your reason",
+     "small": "OVERDUE NOTICE. Please write your reason below.",
      "points": 26
     },
     {
      "line": true
     },
     {
-     "hand": "My brother is sitting on it so he can reach the soup. He is nearly tall enough.",
+     "hand": "My brother sits on it to reach the table.",
      "color": "25356b",
-     "points": 48
+     "points": 54
     },
     {
      "hand": "June",
      "color": "25356b",
-     "points": 48
+     "points": 54
     }
    ]
   ]
  },
  "overdue_5": {
-  "name": "a notice",
+  "name": "the notice",
   "style": "plain",
   "size": [
    0.19,
@@ -135,14 +130,14 @@
   "pages": [
    [
     {
-     "small": "OVERDUE NOTICE · Return this half with your reason",
+     "small": "OVERDUE NOTICE. Please write your reason below.",
      "points": 26
     },
     {
      "line": true
     },
     {
-     "hand": "It is about a whale and it will not fit through the door again.",
+     "hand": "I left it in the boat.",
      "color": "2f5a38",
      "points": 54
     },
@@ -155,7 +150,7 @@
   ]
  },
  "overdue_6": {
-  "name": "a notice",
+  "name": "the notice",
   "style": "plain",
   "size": [
    0.19,
@@ -165,14 +160,14 @@
   "pages": [
    [
     {
-     "small": "OVERDUE NOTICE · Return this half with your reason",
+     "small": "OVERDUE NOTICE. Please write your reason below.",
      "points": 26
     },
     {
      "line": true
     },
     {
-     "hand": "How do I know it isn’t you who are early?",
+     "hand": "I had the measles.",
      "color": "5a3a6a",
      "points": 54
     },
@@ -182,14 +177,14 @@
      "points": 54
     },
     {
-     "small": "Fine waived. – Mrs. A.",
+     "small": "No fine. Mrs. Adeyemi",
      "points": 26
     }
    ]
   ]
  },
  "rules": {
-  "name": "the house rules",
+  "name": "the rules",
   "style": "letter",
   "size": [
    0.24,
@@ -198,32 +193,29 @@
   "pages": [
    [
     {
-     "title": "House Rules",
+     "title": "Rules",
      "center": true
     },
     {
      "line": true
     },
     {
-     "text": "1. Read lying down if you like."
+     "text": "1. You may lie down to read."
     },
     {
-     "text": "2. Wet boots stay out of the boat."
+     "text": "2. Take off wet boots before you get in the boat."
     },
     {
-     "text": "3. The small person in the dollhouse is not to be moved. It has its reasons."
+     "text": "3. Bring torn books to the desk."
     },
     {
-     "text": "4. If a page tears, tell me. Paper forgives."
-    },
-    {
-     "text": "5. Grown-ups may stay if they are quiet."
+     "text": "4. Please speak quietly."
     },
     {
      "gap": 6
     },
     {
-     "hand": "Mrs. Adeyemi"
+     "small": "Mrs. Adeyemi, Children's Librarian"
     }
    ]
   ]
@@ -241,11 +233,6 @@
      "title": "Birthdays",
      "center": true,
      "points": 62
-    },
-    {
-     "small": "Cake is in the bindery. Do not tell Mr. Pym.",
-     "center": true,
-     "points": 25
     },
     {
      "line": true
@@ -274,7 +261,7 @@
       ],
       [
        "June",
-       "9 Ruth (the year does not matter)"
+       "9 Ruth"
       ],
       [
        "July",
@@ -290,7 +277,7 @@
       ],
       [
        "October",
-       "22 Edmund Dulac · 31 the cat, probably"
+       "22 Edmund Dulac"
       ],
       [
        "November",
@@ -298,17 +285,10 @@
       ],
       [
        "December",
-       "Edwin says he has none"
+       "5 Christina Rossetti"
       ]
      ],
      "points": 27
-    },
-    {
-     "gap": 4
-    },
-    {
-     "hand": "Mine is a secret, but I like lemon.",
-     "points": 40
     }
    ]
   ]

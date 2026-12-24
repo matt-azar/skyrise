@@ -46,7 +46,7 @@ func _ready() -> void:
 	await FloorManager.breathe(self)
 	_cushions()
 	_make_mast()
-	for spot: Array in [[Vector3(0, 0.42, 0.72), PI, "Climb in and read"], [Vector3(0, 0.4, -0.12), 0.0, "Climb in"]]:
+	for spot: Array in [[Vector3(0, 0.42, 0.72), PI, "Sit in the boat"], [Vector3(0, 0.4, -0.12), 0.0, "Sit in the boat"]]:
 		var seat := Seat.new()
 		seat.size = Vector3(0.95, 0.9, 0.85)
 		seat.position = spot[0]
@@ -55,7 +55,7 @@ func _ready() -> void:
 		seat.prompt = spot[2]
 		seat.used.connect(func(_p: Player) -> void: rock(0.075))
 		_seats.append(seat)
-	handle("Give the boat a push", Vector3(0.5, 0.3, 0.3), Vector3(0, 0.5, -LONG / 2 + 0.02), func(_p: Player) -> void: rock(0.12))
+	handle("Push the boat", Vector3(0.5, 0.3, 0.3), Vector3(0, 0.5, -LONG / 2 + 0.02), func(_p: Player) -> void: rock(0.12))
 	Blocks.add_shape(self, "Hull", Vector3(BEAM * 0.92, 0.42, LONG * 0.8), Vector3(0, 0.21, 0.05))
 
 
@@ -158,14 +158,14 @@ func _make_mast() -> void:
 		tube([Vector3(sin(a) * 0.05, 0, cos(a) * 0.05), Vector3(sin(a) * 0.05, 0.125, cos(a) * 0.05)], 0.003, "lib_brass_loose", lantern)
 	_glass = ball(0.04, Vector3(0, 0.06, 0), "#ffcf86 r0.4 g3", lantern)
 	_lamp = lamp(Vector3(0, 0.02, 0.05), Color("ffc98a"), 0.9, 3.4, lantern)
-	_switch = handle("Turn down the lamp", Vector3(0.3, 0.42, 0.3), Vector3(0, 0.05, 0), func(_p: Player) -> void: light(not is_lit), lantern)
+	_switch = handle("Turn off the lamp", Vector3(0.3, 0.42, 0.3), Vector3(0, 0.05, 0), func(_p: Player) -> void: light(not is_lit), lantern)
 
 
 func light(on: bool, quietly := false) -> void:
 	is_lit = on
 	_lamp.visible = on
 	_glass.mesh.surface_set_material(0, Blocks.material("#ffcf86 r0.4 g3" if on else "#b59a6c r0.4"))
-	_switch.prompt = "Turn down the lamp" if on else "Turn up the lamp"
+	_switch.prompt = "Turn off the lamp" if on else "Turn on the lamp"
 	if not quietly:
 		sound("lib_children_click", Vector3(0, 2.2, 0), -8.0)
 

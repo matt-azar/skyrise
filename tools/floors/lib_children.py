@@ -138,7 +138,7 @@ def place():
         P("children_popup", "lib_children_popup", 13.9, -9.8, -35), P("children_story", "lib_children_story", *story), P("children_rug", "lib_children_rug", *story), *cushions, P("children_basket", "lib_children_basket", 15.85, -13.6, 20),
         P("children_case_west", "lib_children_case", 8.28, -11.0, 90, bays=3, shelves=3, case_id="children_case_1", number=61), P("children_case_south", "lib_children_case", 12.7, -5.28, 180, bays=3, shelves=3, case_id="children_case_2", number=62),
         P("children_toys", "lib_children_toys", 8.27, -9.9, 90, 1.29), P("children_ark", "lib_children_ark", 13.5, -5.26, 180, 1.29),
-        P("children_sign", "lib_children_sign", 8.1, -11.0, 90, 1.58, letter="F", title="Children's Books", line="Short people may borrow tall ones."),
+        P("children_sign", "lib_children_sign", 8.1, -11.0, 90, 1.58, letter="F", title="Children's Books", line="Picture books and tales"),
         P("children_tree", "lib_children_tree", 9.12, -13.88, 45), P("children_boat", "lib_children_boat", 18.72, -7.25), P("children_moons", "lib_children_moons", 14, -10), P("children_frieze", "lib_children_frieze", 14, -10),
         P("children_heights", "lib_children_heights", 10.47, -5.1, 180), P("children_desk", "lib_children_desk", 15.35, -5.4, 180), P("children_globe", "lib_children_globe", 14.98, -5.42, 180, .744), P("children_jar", "lib_children_jar", 15.77, -5.42, 180, .744), P("children_dollhouse", "lib_children_dollhouse", 17.05, -5.36, 180),
         P("children_stamps", "lib_children_stamps", 12.55, -14.24), P("children_train", "lib_children_train", 14.65, -14.3), P("children_flip", "lib_children_flip", 15.2, -14.1, -8, .52), P("children_shadows", "lib_children_shadows", 19.5, -10.0, -90),

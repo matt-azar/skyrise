@@ -35,7 +35,6 @@ def click(): return mix(0.12, (0, decay(band(noise(0.05), 1500, 8000), 0.01), 0.
 def stamp(): return mix(0.4, (0, decay(sine(slide(170, 90, 0.15), 0.15), 0.07), 0.9), (0, decay(band(noise(0.1), 300, 2500), 0.04), 0.6), (0.2, decay(band(noise(0.1), 1500, 6000), 0.03), 0.25))
 def ink(): return mix(0.35, (0, decay(band(noise(0.2), 200, 1600), 0.06), 0.8), (0.12, decay(band(noise(0.2), 800, 3500), 0.05), 0.4))
 def block(): return mix(0.25, (0, ring(720, WOOD, 0.2, 0.02), 0.9), (0.055, ring(860, WOOD, 0.15, 0.02), 0.35))
-def marble(): return mix(0.5, (0, ring(3900, GLASS, 0.3), 0.6), (0.07, ring(4300, GLASS, 0.3), 0.35), (0.15, ring(3700, GLASS, 0.2), 0.2))
 def flip(): return decay(band(noise(0.06), 1400, 8000), 0.02)
 def push(): return room(mix(1.2, (0, decay(sine(slide(80, 55, 0.6), 0.6), 0.5), 0.7), (0.05, creak(), 0.35), (0.6, creak(), 0.2)), 0.4, 0.15)
 def swell(): return mix(1.6, (0, shape(band(noise(1.5), 180, 1400) * np.sin(np.pi * times(1.5) / 1.5) ** 2, 0.2, 0.4), 1.0))
@@ -47,7 +46,7 @@ def owl(): return room(mix(1.6, (0, shape(sine(slide(420, 390, 0.3), 0.3), 0.06,
 
 
 ALL = {"page": (page, .75), "rustle": (rustle, .5), "slide": (slide_, .5), "crank": (crank, .5), "growl": (growl, .6), "cards": (cards, .7), "thorns": (thorns, .6), "whale": (whale, .7), "wheel": (wheel, .5), "bell": (bell, .6),
-       "creak": (creak, .3), "curtain": (curtain, .5), "click": (click, .5), "stamp": (stamp, .7), "ink": (ink, .4), "block": (block, .6), "marble": (marble, .45), "flip": (flip, .4), "push": (push, .6), "swell": (swell, .3), "drawer": (drawer, .5),
+       "creak": (creak, .3), "curtain": (curtain, .5), "click": (click, .5), "stamp": (stamp, .7), "ink": (ink, .4), "block": (block, .6), "flip": (flip, .4), "push": (push, .6), "swell": (swell, .3), "drawer": (drawer, .5),
        "pull": (pull, .5), "pencil": (pencil, .35), "right": (right, .5), "owl": (owl, .5)}
 for name in sys.argv[1:] or ALL:
     make, peak = ALL[name]

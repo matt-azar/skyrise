@@ -165,7 +165,7 @@ func _inside() -> void:
 	seat.position = Vector3(0, 0.47, -0.2)
 	seat.size = Vector3(1.0, 0.8, 0.9)
 	add_child(seat)
-	seat.prompt = "Curl up inside"
+	seat.prompt = "Sit in the tree"
 	seat.used.connect(func(_p: Player) -> void: sound("lib_children_rustle", Vector3(0, 3.4, 0.4), -14.0, 0.7))
 	# A knot in the wood for a shelf, with books somebody left
 	box(Vector3(0.3, 0.025, 0.16), Vector3(-0.66, 1.05, -0.3), "lib_oak_dark_loose").rotation.y = 1.1
@@ -175,7 +175,7 @@ func _inside() -> void:
 	tube([Vector3(0.1, 2.6, -0.1), Vector3(0.1, 1.95, -0.1)], 0.004, "#3a2f28 r0.8")
 	_moon = ball(0.095, Vector3(0.1, 1.86, -0.1), "#ffe6b4 r0.6 g1.9")
 	_lamp = lamp(Vector3(0.1, 1.72, 0.0), Color("ffd6a0"), 0.75, 2.2)
-	_switch = handle("Put out the moon", Vector3(0.26, 0.3, 0.26), Vector3(0.1, 1.86, -0.1), func(_p: Player) -> void: light(not is_lit))
+	_switch = handle("Turn off the lamp", Vector3(0.26, 0.3, 0.26), Vector3(0.1, 1.86, -0.1), func(_p: Player) -> void: light(not is_lit))
 
 
 func _make_curtain() -> void:
@@ -201,14 +201,14 @@ func _make_curtain() -> void:
 				tool.add_index(k)
 	tool.generate_normals()
 	part(tool.commit(), Vector3.ZERO, _curtain)
-	_pull = handle("Draw the curtain", Vector3(0.24, 1.7, 0.2), Vector3(-0.5, 1.0, 1.02), func(_p: Player) -> void: draw_curtain(not is_drawn))
+	_pull = handle("Close the curtain", Vector3(0.24, 1.7, 0.2), Vector3(-0.5, 1.0, 1.02), func(_p: Player) -> void: draw_curtain(not is_drawn))
 	# Inside, for whoever is sitting there
 	_curtain.scale.x = 0.16
 
 
 func draw_curtain(shut: bool, quietly := false) -> void:
 	is_drawn = shut
-	_pull.prompt = "Open the curtain" if shut else "Draw the curtain"
+	_pull.prompt = "Open the curtain" if shut else "Close the curtain"
 	if quietly:
 		_closed = 1.0 if shut else 0.0
 		_curtain.scale.x = lerpf(0.16, 1.0, _closed)
@@ -220,7 +220,7 @@ func light(on: bool, quietly := false) -> void:
 	is_lit = on
 	_lamp.visible = on
 	_moon.mesh.surface_set_material(0, Blocks.material("#ffe6b4 r0.6 g1.9" if on else "#c9bfa6 r0.7"))
-	_switch.prompt = "Put out the moon" if on else "Light the moon"
+	_switch.prompt = "Turn off the lamp" if on else "Turn on the lamp"
 	if not quietly:
 		sound("lib_children_click", Vector3(0, 1.8, 0), -8.0)
 

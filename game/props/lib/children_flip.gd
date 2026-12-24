@@ -35,7 +35,7 @@ func _ready() -> void:
 	box(Vector3(WIDE.x, 0.0006, WIDE.y), Vector3(WIDE.x / 2, 0, 0), "#f1e6c8 r0.95", _leaf)
 	_leaf.visible = false
 	tube([Vector3(-0.09, 0.01, -0.05), Vector3(-0.14, 0.002, -0.08), Vector3(-0.2, 0.002, -0.04), Vector3(-0.24, 0.002, -0.1)], 0.002, "#d9c9a0 r0.9")
-	_station = station("Flip through Ned's book", "[Space]  Hold to let the pages run      [A] [D]  One at a time      [Esc]  Leave", Vector3(0.24, 0.08, 0.18), Vector3(0, 0.03, 0), Vector3(0, 0.3, 0.13), Vector3(0, 0.02, 0.0))
+	_station = station("Read the flip-book", "[Space]  Flip the pages      [A] [D]  Turn one page      [Esc]  Leave", Vector3(0.24, 0.08, 0.18), Vector3(0, 0.03, 0), Vector3(0, 0.3, 0.13), Vector3(0, 0.02, 0.0))
 	_station.field_of_view = 46.0
 	_station.pressed.connect(func(event: InputEvent) -> void:
 		if event.is_action_pressed(&"left"):

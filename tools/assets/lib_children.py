@@ -272,7 +272,7 @@ def wood() -> dict:
                   ["Off he ran, and Red Riding Hood went on her way,", "   But often she lingered and played,", "And made as she went quite a pretty nosegay", "   With the wild flowers that grew in the glade."]],
         "pieces": [dict(id="hill", art=rim(back, 5), kind="v", z=-1.2, lean=-80, size=3.6), dict(id="arch", art=rim(arch, 5), kind="v", z=0.95, lean=82, size=3.6),
             dict(id="fence", art=rim(trim(fence), 5), kind="flap", at=[1.4, -0.35], turn=-24, size=0.75, fold=1),
-            dict(id="wolf", art=rim(wolf, 7), kind="flap", at=[-1.0, -0.05], turn=14, size=0.98, fold=-1, tab={"move": "bow", "words": ["Pull the tab", "Push the tab back"], "sound": "growl"}),
+            dict(id="wolf", art=rim(wolf, 7), kind="flap", at=[-1.0, -0.05], turn=14, size=0.98, fold=-1, tab={"move": "bow", "words": ["Tip the wolf", "Stand the wolf up"], "sound": "growl"}),
             dict(id="girl", art=rim(girl, 7), kind="flap", at=[1.0, 0.2], turn=-14, size=0.72, fold=-1), dict(id="picking", art=rim(pick, 7), kind="flap", at=[1.25, 1.32], turn=-10, size=0.8, fold=-1),
             dict(id="flowers", art=rim(row, 5), kind="flap", fold=-1, at=[-1.15, 1.36], turn=8, size=0.95)]}
 
@@ -308,7 +308,7 @@ def court() -> dict:
             arc.alpha_composite(card, (int(np.clip(x - card.width / 2, 0, 1500 - card.width)), int(np.clip(y - card.height / 2, 0, 1000 - card.height))))
     return {"title": "The Court", "by": "Pictures by John Tenniel, colored for The Nursery “Alice,” 1890.", "ground": ("c9a06a", "9c3a2c"),
         "words": [["“Who cares for you?” said Alice, (she had grown", "to her full size by this time.) “You’re nothing but", "a pack of cards!”"], ["At this the whole pack rose up into the air, and", "came flying down upon her"]],
-        "pieces": [dict(id="bench", art=rim(top, 5), kind="v", z=-1.2, lean=-80, size=3.3), dict(id="cards", art=rim(arc, 3), kind="v", z=0.95, lean=83, size=3.6, tab={"move": "rise", "words": ["Lift the pack", "Let it fall"], "sound": "cards"}),
+        "pieces": [dict(id="bench", art=rim(top, 5), kind="v", z=-1.2, lean=-80, size=3.3), dict(id="cards", art=rim(arc, 3), kind="v", z=0.95, lean=83, size=3.6, tab={"move": "rise", "words": ["Lift the cards", "Lower the cards"], "sound": "cards"}),
             dict(id="table", art=rim(table, 6), kind="flap", at=[0.95, -0.6], turn=-10, size=1.25, fold=1), dict(id="knave", art=rim(knave, 6), kind="flap", at=[-0.9, -0.55], turn=8, size=0.62, fold=1),
             dict(id="cat", art=rim(cat, 6), kind="flap", at=[1.1, 0.42], turn=-14, size=1.22, fold=-1), dict(id="roses", art=rim(roses, 6), kind="flap", at=[-1.2, 0.4], turn=14, size=1.0, fold=-1),
             dict(id="alice", art=rim(girl, 7), kind="flap", at=[-0.95, 1.3], turn=10, size=0.66, fold=-1), dict(id="rabbit", art=rim(rabbit, 7), kind="flap", at=[1.35, 1.34], turn=-16, size=0.62, fold=-1)]}
@@ -335,7 +335,7 @@ def briar() -> dict:
     return {"title": "The Hedge of Thorns", "by": "Pictures by Arthur Rackham, 1920.", "ground": ("cdb98e", "44604a"),
         "words": [["Then round about that place there grew a hedge", "of thorns thicker every year, until at last the", "whole castle was hidden from view, and nothing", "of it could be seen but the vane on the roof."],
                   ["Then said the young man, “Nevertheless, I do", "not fear to try; I shall win through and see", "the lovely Rosamond.”"]],
-        "pieces": [dict(id="castle", art=castle, kind="v", z=-1.2, lean=-80, size=3.6, glow=1), dict(id="briars", art=rim(briars, 3, "c9c9a4"), kind="v", z=0.92, lean=82, size=3.6, tab={"move": "part", "words": ["Part the thorns", "Let them close"], "sound": "thorns"}),
+        "pieces": [dict(id="castle", art=castle, kind="v", z=-1.2, lean=-80, size=3.6, glow=1), dict(id="briars", art=rim(briars, 3, "c9c9a4"), kind="v", z=0.92, lean=82, size=3.6, tab={"move": "part", "words": ["Open the thorns", "Close the thorns"], "sound": "thorns"}),
             dict(id="roses", art=rim(roses, 3, "f0d8d0"), kind="v", z=1.24, lean=84, size=3.6),
             dict(id="guard", art=rim(guard, 7), kind="flap", at=[-1.12, -0.3], turn=16, size=1.15, fold=-1), dict(id="cook", art=rim(cook, 7), kind="flap", at=[1.12, -0.25], turn=-18, size=1.1, fold=-1),
             dict(id="prince", art=rim(prince, 7), kind="flap", at=[0.95, 1.38], turn=-8, size=0.55, fold=-1), dict(id="horn", art=rim(horn, 7), kind="flap", at=[-1.3, 0.35], turn=20, size=0.72, fold=-1), dict(id="cat", art=rim(cat, 6), kind="flap", at=[1.4, 0.5], turn=-12, size=0.55, fold=-1)]}
@@ -369,9 +369,9 @@ def sea() -> dict:
     front = mirrored(front.crop((0, 0, int(front.width * 0.48), front.height)), 1300, 330)
     boat = snip(big, [(406, 772), (470, 756), (500, 742), (440, 676), (452, 668), (506, 720), (560, 690), (606, 668), (616, 640), (640, 644), (646, 690), (628, 700), (612, 760), (590, 818), (480, 822), (452, 830), (440, 806), (468, 792), (408, 782)], s, wide=620)
     diver = snip(big, [(404, 258), (440, 246), (470, 236), (492, 262), (474, 300), (462, 300), (450, 276), (410, 270)], s, wide=300)
-    return {"title": "The Island That Was Not", "by": "Pictures by Edmund Dulac, 1914.", "ground": ("9fb0a4", "22405a"),
+    return {"title": "The Island", "by": "Pictures by Edmund Dulac, 1914.", "ground": ("9fb0a4", "22405a"),
         "words": [["“For this that ye think is an island is not such. It is", "a mighty fish lying entranced in sleep on the", "surface of the sea since times of old, and trees", "have grown upon it;"], ["but your fires and your frolicking have awakened", "it, and lo! it moves;”"]],
-        "pieces": [dict(id="tail", art=rim(flukes, 6), kind="v", z=-1.36, lean=-85, size=1.7, tab={"move": "dive", "words": ["Wake the island", "Let it sleep"], "sound": "whale"}), dict(id="whale", art=rim(whale, 6), kind="v", z=-1.05, lean=-80, size=3.3),
+        "pieces": [dict(id="tail", art=rim(flukes, 6), kind="v", z=-1.36, lean=-85, size=1.7, tab={"move": "dive", "words": ["Raise the tail", "Lower the tail"], "sound": "whale"}), dict(id="whale", art=rim(whale, 6), kind="v", z=-1.05, lean=-80, size=3.3),
             dict(id="wave", art=rim(crest, 5), kind="v", z=0.42, lean=82, size=3.6), dict(id="low", art=rim(low, 5), kind="v", z=1.0, lean=82, size=3.5),
             dict(id="boat", art=rim(boat, 6), kind="flap", at=[1.0, -0.1], turn=-16, size=1.2, fold=-1), dict(id="diver", art=rim(diver, 6), kind="flap", at=[-1.0, -0.2], turn=14, size=0.55, fold=-1), dict(id="front", art=rim(front, 5), kind="v", z=1.42, lean=84, size=2.4)]}
 
@@ -421,10 +421,10 @@ def city() -> dict:
     for x, y in ((180, 190), (330, 90), (520, 230), (690, 80), (860, 210), (1370, 160)):
         d.line((x, y, x, 600), fill=(150, 150, 150, 255), width=4)
         d.polygon([(x + (26 if i % 2 == 0 else 11) * math.sin(math.pi * i / 5), y - (26 if i % 2 == 0 else 11) * math.cos(math.pi * i / 5)) for i in range(10)], fill=(247, 226, 168, 255))
-    return {"title": "The City", "by": "Etchings by Joseph Pennell, 1908. The small tower was cut by Tobias Wren.", "ground": ("6d7a9c", "141f38"),
+    return {"title": "The City", "by": "Etchings by Joseph Pennell, 1908. Tower by Tobias Wren.", "ground": ("6d7a9c", "141f38"),
         "words": [["I am a poor lad, and live in one of the narrowest", "of lanes; but I do not want for light, as my room is", "high up in the house, with an extensive prospect", "over the neighbouring roofs."], None],
         "pieces": [dict(id="sky", art=rim(sky, 4), kind="v", z=-1.36, lean=-82, size=3.6, glow=1), dict(id="towers", art=rim(night, 5), kind="v", z=-0.95, lean=-80, size=3.6, glow=1),
-            dict(id="liberty", art=rim(lady, 6), kind="flap", at=[-1.2, -0.1], turn=18, size=1.0, fold=1), dict(id="tower", art=rim(tower, 6), kind="flap", at=[0.95, 1.18], turn=-8, size=0.66, fold=-1, glow=1, tab={"move": "light", "words": ["Turn the paper wheel", "Turn it back"], "sound": "wheel"}),
+            dict(id="liberty", art=rim(lady, 6), kind="flap", at=[-1.2, -0.1], turn=18, size=1.0, fold=1), dict(id="tower", art=rim(tower, 6), kind="flap", at=[0.95, 1.18], turn=-8, size=0.66, fold=-1, glow=1, tab={"move": "light", "words": ["Light the window", "Darken the window"], "sound": "wheel"}),
             dict(id="rows", art=rim(rows, 5), kind="v", z=0.5, lean=82, size=3.5)]}
 
 

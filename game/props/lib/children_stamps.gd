@@ -14,7 +14,7 @@ const PAPER := Vector2(0.42, 0.3)
 const LINE := Vector3(0, 1.58, -0.6) ## The middle of the string.
 const KEPT := 6
 const MOST := 60 ## Stamps on one sheet.
-const HINT := "[Mouse] or [W A S D]  Move      [Space]  Stamp      [Wheel] or [Z] [X]  Choose      [C]  Ink      [R]  Turn      [Backspace]  Take one back      [H]  Hang it up"
+const HINT := "[Mouse] or [W A S D]  Move      [Space]  Stamp      [Wheel] or [Z] [X]  Choose      [C]  Ink      [R]  Turn      [Backspace]  Undo      [H]  Hang it up"
 
 ## Each is [stamp, ink, x, z, turn, size], with x and z from the paper's middle.
 var marks: Array = []
@@ -132,7 +132,7 @@ func _pick(index: int) -> void:
 ## Presses the stamp to the paper where it is now.
 func press() -> void:
 	if marks.size() >= MOST:
-		Captions.say(self, "There is no paper left. Hang it up.", 2.5)
+		Captions.say(self, "The paper is full.", 2.5)
 		return
 	marks.append([stamp, ink, snappedf(_at.x, 0.001), snappedf(_at.y, 0.001), snappedf(turn_by, 0.001), 0.075])
 	_pressing = 1.0
@@ -142,7 +142,7 @@ func press() -> void:
 
 func hang_up() -> void:
 	if marks.is_empty():
-		Captions.say(self, "It is still a very white picture.", 2.5)
+		Captions.say(self, "The paper is empty.", 2.5)
 		return
 	hung.append(marks)
 	marks = []
@@ -150,7 +150,6 @@ func hang_up() -> void:
 		hung.pop_front()
 	sound("lib_children_pull", LINE, -8.0, 0.8)
 	sound("lib_children_rustle", LINE, -9.0)
-	Captions.say(self, "It hangs on the string with the others.", 2.5)
 	_draw()
 	_hang()
 

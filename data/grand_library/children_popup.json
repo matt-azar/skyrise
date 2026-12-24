@@ -77,8 +77,8 @@
      "tab": {
       "move": "bow",
       "words": [
-       "Pull the tab",
-       "Push the tab back"
+       "Tip the wolf",
+       "Stand the wolf up"
       ],
       "sound": "growl"
      },
@@ -188,8 +188,8 @@
      "tab": {
       "move": "rise",
       "words": [
-       "Lift the pack",
-       "Let it fall"
+       "Lift the cards",
+       "Lower the cards"
       ],
       "sound": "cards"
      },
@@ -360,8 +360,8 @@
      "tab": {
       "move": "part",
       "words": [
-       "Part the thorns",
-       "Let them close"
+       "Open the thorns",
+       "Close the thorns"
       ],
       "sound": "thorns"
      },
@@ -492,7 +492,7 @@
   },
   {
    "id": "sea",
-   "title": "The Island That Was Not",
+   "title": "The Island",
    "by": "Pictures by Edmund Dulac, 1914.",
    "sheet": [
     2048,
@@ -511,8 +511,8 @@
      "tab": {
       "move": "dive",
       "words": [
-       "Wake the island",
-       "Let it sleep"
+       "Raise the tail",
+       "Lower the tail"
       ],
       "sound": "whale"
      },
@@ -632,7 +632,7 @@
   {
    "id": "city",
    "title": "The City",
-   "by": "Etchings by Joseph Pennell, 1908. The small tower was cut by Tobias Wren.",
+   "by": "Etchings by Joseph Pennell, 1908. Tower by Tobias Wren.",
    "sheet": [
     2048,
     2048
@@ -709,8 +709,8 @@
      "tab": {
       "move": "light",
       "words": [
-       "Turn the paper wheel",
-       "Turn it back"
+       "Light the window",
+       "Darken the window"
       ],
       "sound": "wheel"
      },

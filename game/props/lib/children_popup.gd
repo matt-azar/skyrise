@@ -76,7 +76,7 @@ func _ready() -> void:
 		_build(i)
 		await FloorManager.breathe(self)
 	_make_crank()
-	_back = handle("The page before", Vector3(0.24, 0.16, 0.5), Vector3(-WIDE - 0.12, TOP + 0.02, 0.62), func(_p: Player) -> void: turn(-1))
+	_back = handle("Turn back a page", Vector3(0.24, 0.16, 0.5), Vector3(-WIDE - 0.12, TOP + 0.02, 0.62), func(_p: Player) -> void: turn(-1))
 	for part_of: Array in [[Vector3(0.34, 0.004, 0.09), Vector3(-WIDE - 0.1, TOP + 0.012, 0.62), 0.0], [Vector3(0.24, 0.004, 0.09), Vector3(-WIDE - 0.3, TOP - 0.05, 0.62), 0.42]]:
 		box(part_of[0], part_of[1], "#8e2f2a r0.6").rotation.z = part_of[2]
 	_inside = Area3D.new()
@@ -278,7 +278,7 @@ func _settle() -> void:
 	_left.material_override = _page[spread]
 	_right.material_override = _page[spread]
 	_on.enabled = true
-	_on.prompt = "Turn back to the beginning" if spread == _spreads.size() - 1 else "Turn the page"
+	_on.prompt = "Turn back to the first page" if spread == _spreads.size() - 1 else "Turn the page"
 	_back.enabled = spread > 0
 	_back.collision_layer = Interactable.LAYER if spread > 0 else 0
 	for i: int in _tabs.size():

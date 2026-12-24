@@ -31,8 +31,8 @@ func test_the_pop_up_book_stands_up_around_the_player() -> void:
 		check(book.is_turning(), "the crank should turn the page")
 		await seconds(LibChildrenPopup.SECONDS + 0.4)
 		check(book.spread == i + 1, "page %d should lie open, not %d" % [i + 1, book.spread])
-	check(crank.prompt == "Turn back to the beginning", "the last page goes back to the first")
-	prompted(book, "The page before").use(game.player)
+	check(crank.prompt == "Turn back to the first page", "the last page goes back to the first")
+	prompted(book, "Turn back a page").use(game.player)
 	await seconds(LibChildrenPopup.SECONDS + 0.4)
 	check(book.spread == 3, "the ribbon should turn one back")
 	crank.use(game.player)
@@ -83,13 +83,13 @@ func test_story_hour() -> void:
 	var story: LibChildrenStory = await enter("ChildrenStory")
 	story.restore({})
 	await stand(story, Vector3(-0.2, 0, 0.3))
-	prompted(story, "Put The Real Princess").use(game.player)
-	var bell := prompted(story, "Ring for The Real Princess")
+	prompted(story, "Choose The Real Princess").use(game.player)
+	var bell := prompted(story, "Start the story")
 	bell.use(game.player)
 	await seconds(3.0)
 	check(story.is_reading() and story.picture() == 0, "the first slide should show")
 	check(Captions.showing(story).contains("There was once a prince"), "the words should be read: " + Captions.showing(story))
-	check(story._swing > 0.02, "the chair should rock")
+	check(story._swing < 0.001, "an empty chair is still")
 	bell.use(game.player)
 	check(not story.is_reading(), "the bell stops it too")
 	# Skip through, as if every line had been read out.
@@ -140,10 +140,10 @@ func test_every_cushion_and_nook_can_be_sat_in() -> void:
 
 func test_the_boat_rocks_and_its_lamp_is_kept() -> void:
 	var boat: LibChildrenBoat = await enter("ChildrenBoat")
-	prompted(boat, "Give the boat a push").use(game.player)
+	prompted(boat, "Push the boat").use(game.player)
 	await seconds(1.0)
 	check(absf(boat._hull.rotation.z) > 0.005, "it should rock")
-	prompted(boat, "Turn down the lamp").use(game.player)
+	prompted(boat, "Turn off the lamp").use(game.player)
 	var saved: Variant = _json(boat.capture())
 	boat.restore({"lit": true})
 	boat.restore(saved)
@@ -153,7 +153,7 @@ func test_the_boat_rocks_and_its_lamp_is_kept() -> void:
 
 func test_the_tree_the_curtain_and_the_moons() -> void:
 	var tree: LibChildrenTree = await enter("ChildrenTree")
-	prompted(tree, "Draw the curtain").use(game.player)
+	prompted(tree, "Close the curtain").use(game.player)
 	await seconds(1.2)
 	check(tree._curtain.scale.x > 0.95, "the curtain should be drawn")
 	tree.restore(_json(tree.capture()))
@@ -161,7 +161,7 @@ func test_the_tree_the_curtain_and_the_moons() -> void:
 	tree.draw_curtain(false, true)
 	var moons: LibChildrenMoons = await enter("ChildrenMoons")
 	var was := moons.phase
-	prompted(moons, "Pull the star").use(game.player)
+	prompted(moons, "Pull the cord").use(game.player)
 	check(moons.phase == (was + 1) % 8, "the moons should be a little older")
 	moons.restore(_json(moons.capture()))
 	check(moons.phase == (was + 1) % 8, "and remember")
@@ -230,10 +230,8 @@ func test_the_train_spells() -> void:
 	await key(KEY_ENTER)
 	check(train.is_out(), "the train should leave")
 	await seconds(5.2)
-	check(not train.is_out() and train.word == "DOG", "it should come back with DOG, not " + train.word)
+	check(not train.is_out() and train.word == "CAT", "it should come back with CAT, not " + train.word)
 	(train.get_node("Station") as PropStation).leave()
-	for answer: String in LibChildrenTrain.ANSWERS.values():
-		check(answer.length() <= LibChildrenTrain.MOST, answer + " doesn't fit")
 
 
 func test_the_jar_the_flip_book_and_the_shadows() -> void:
@@ -243,10 +241,10 @@ func test_the_jar_the_flip_book_and_the_shadows() -> void:
 	(jar.get_node("Station") as PropStation).use(game.player)
 	for code: Key in [KEY_4, KEY_1, KEY_3, KEY_ENTER]:
 		await key(code)
-	check(jar.count == 414 and jar._marbles.instance_count == 414, "one more drops in after the right answer")
+	check(Captions.showing(jar) == "413 is correct.", "413 is the right answer")
 	(jar.get_node("Station") as PropStation).leave()
 	jar.restore(_json(jar.capture()))
-	check(jar.count == 414, "and it stays")
+	check(jar.guesses == [413], "the guess stays on the card")
 	var flip: LibChildrenFlip = await enter("ChildrenFlip")
 	(flip.get_node("Station") as PropStation).use(game.player)
 	await seconds(0.2)
@@ -259,8 +257,6 @@ func test_the_jar_the_flip_book_and_the_shadows() -> void:
 	(shadows.get_node("Station") as PropStation).use(game.player)
 	await key(KEY_3)
 	check(shadows.shape == 2, "3 is the deer")
-	await seconds(LibChildrenShadows.ALONE + 3.0)
-	check(shadows.is_visited(), "somebody should have come")
 	(shadows.get_node("Station") as PropStation).leave()
 
 
@@ -268,7 +264,7 @@ func test_being_measured_and_the_excuses() -> void:
 	var post: LibChildrenHeights = await enter("ChildrenHeights")
 	post.restore([])
 	var ivy: Array = LibChildrenHeights.MARKS.filter(func(mark: Array) -> bool: return mark[0] == "Ivy")
-	check(ivy.size() == 4 and ivy.all(func(mark: Array) -> bool: return mark[2] == ivy[0][2]), "Ivy never grows")
+	check(ivy.size() == 1, "Ivy is one child among the others")
 	await stand(post, Vector3(0, 0, 0.6))
 	prompted(post, "Be measured").use(game.player)
 	check(post.own.size() == 1 and post.own[0] > 1.6 and post.own[0] < 1.95, "a grown-up's height, not %s" % [post.own])
@@ -278,10 +274,10 @@ func test_being_measured_and_the_excuses() -> void:
 	check(not desk._notes[0].enabled, "nothing to read in a shut drawer")
 	prompted(desk, "Open the drawer").use(game.player)
 	await seconds(0.7)
-	check(desk._notes.all(func(note: Document) -> bool: return note.enabled and note.visible), "six excuses")
+	check(desk._notes.all(func(note: Document) -> bool: return note.enabled and note.visible), "six notices")
 	desk.open(false, true)
 	var globe: LibChildrenGlobe = await enter("ChildrenGlobe")
-	prompted(globe, "Put out the globe").use(game.player)
+	prompted(globe, "Turn off the globe").use(game.player)
 	globe.restore(_json(globe.capture()))
 	check(not globe.is_lit, "it stays out")
 	globe.light(true, true)

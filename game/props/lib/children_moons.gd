@@ -6,7 +6,7 @@ extends Prop
 const PLACES: Array[Vector3] = [Vector3(-3.6, 3.0, 1.9), Vector3(-1.7, 3.35, -2.3), Vector3(0.6, 3.05, 2.6), Vector3(2.4, 3.4, -1.2), Vector3(4.4, 3.1, 1.6)]
 const SIZES: Array[float] = [0.21, 0.17, 0.24, 0.19, 0.2]
 const PHASES := 8
-const NAMES: Array[String] = ["No moon tonight. She is resting.", "A new moon, thin as a page.", "Half a moon.", "Nearly there.", "A full moon. Five of them.", "She is on her way out.", "Half a moon, the other half.", "The last thin one."]
+const NAMES: Array[String] = ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"]
 const CORD := Vector3(-3.6, 0, 1.9)
 
 @export var phase := 3
@@ -43,7 +43,7 @@ func _ready() -> void:
 	for i: int in 10:
 		points.append(Vector2.from_angle(PI / 2 + TAU * i / 10.0) * (0.05 if i % 2 == 0 else 0.022))
 	part(Shapes.prism(points, 0.014, Blocks.material("lib_brass_loose")), Vector3(0, 1.575, 0), _star)
-	handle("Pull the star", Vector3(0.22, 0.3, 0.22), Vector3(0, 1.6, 0), func(_p: Player) -> void: pull(), _star)
+	handle("Pull the cord", Vector3(0.22, 0.3, 0.22), Vector3(0, 1.6, 0), func(_p: Player) -> void: pull(), _star)
 	_now = phase
 	_show()
 

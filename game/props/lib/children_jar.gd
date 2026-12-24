@@ -1,16 +1,14 @@
 class_name LibChildrenJar
 extends Prop
-## How many marbles are in the jar? There really are that many in it. Whoever gets it
-## right finds one more next time, so that nobody can tell. The origin is on the table.
+## How many marbles are in the jar? There really are that many in it. The origin is on the table.
 
-const FIRST := 413
+const COUNT := 413
 const RADIUS := 0.095
 const BALL := 0.0098
-const HINT := "[0]–[9]  Your guess      [Enter]  Write it down      [Backspace]  Rub it out      [Esc]  Leave"
+const HINT := "[0]–[9]  Type a number      [Enter]  Guess      [Backspace]  Erase      [Esc]  Leave"
 const INKS: Array[String] = ["8e3b32", "27477f", "3f7a5a", "c39a4a", "6e4a8a", "e0d6c0", "3a8a96"]
-const BEFORE: Array[String] = ["Ned: a million", "Priya: 412", "T. Wren: enough", "Edwin: 9"]
+const BEFORE: Array[String] = ["Ned: 1000", "Priya: 380", "Sam: 500"]
 
-var count := FIRST
 var guess := ""
 var guesses: Array = [] ## The player's last few.
 
@@ -70,17 +68,17 @@ func _fill() -> void:
 	var places: Array[Vector3] = []
 	var y := BALL + 0.008
 	var layer := 0
-	while places.size() < count:
+	while places.size() < COUNT:
 		var offset := Vector2(BALL if layer % 2 else 0.0, BALL * 1.155 if layer % 2 else 0.0)
 		for i: int in range(-6, 7):
 			for k: int in range(-7, 8):
 				var at := Vector2(k * BALL * 2.04 + (BALL if i % 2 else 0.0), i * BALL * 1.77) + offset
-				if at.length() < RADIUS - BALL * 0.4 and places.size() < count:
+				if at.length() < RADIUS - BALL * 0.4 and places.size() < COUNT:
 					places.append(Vector3(at.x, y, at.y) + Vector3(dice.randf_range(-0.0006, 0.0006), dice.randf_range(-0.0008, 0.0008), dice.randf_range(-0.0006, 0.0006)))
 		y += BALL * 1.68
 		layer += 1
-	_marbles.instance_count = count
-	for i: int in count:
+	_marbles.instance_count = COUNT
+	for i: int in COUNT:
 		_marbles.set_instance_transform(i, Transform3D(Basis.IDENTITY, places[i]))
 		_marbles.set_instance_color(i, Color(INKS[dice.randi() % INKS.size()]).lightened(dice.randf() * 0.2))
 
@@ -112,23 +110,20 @@ func _on_pressed(event: InputEvent) -> void:
 func answer() -> void:
 	var many := int(guess)
 	guess = ""
-	var away := absi(many - count)
+	var away := absi(many - COUNT)
 	guesses.append(many)
 	while guesses.size() > 3:
 		guesses.pop_front()
 	sound("lib_children_pencil", Vector3.ZERO, -8.0)
 	if away == 0:
-		Captions.say(self, "%d. Exactly. Another marble drops in, so that nobody can tell." % many, 5.0)
+		Captions.say(self, "%d is correct." % many, 3.0)
 		sound("lib_children_right", Vector3.ZERO, -6.0)
-		sound("lib_children_marble", Vector3(0, 0.2, 0), -6.0)
-		count += 1
-		_fill()
 	elif away <= 5:
-		Captions.say(self, "So near that it is rude to say which way.", 3.0)
+		Captions.say(self, "That is within five.", 3.0)
 	elif away <= 40:
-		Captions.say(self, "Close. %s." % ("Too many" if many > count else "Too few"), 3.0)
+		Captions.say(self, "That is close, but %s." % ("too many" if many > COUNT else "too few"), 3.0)
 	else:
-		Captions.say(self, "%s." % ("Too many" if many > count else "Too few"), 2.5)
+		Captions.say(self, "That is %s." % ("too many" if many > COUNT else "too few"), 2.5)
 	_show()
 
 
@@ -141,13 +136,11 @@ func _show() -> void:
 
 
 func capture() -> Variant:
-	return {"count": count, "guesses": guesses}
+	return {"guesses": guesses}
 
 
 func restore(state: Variant) -> void:
-	count = clampi(int((state as Dictionary).get("count", FIRST)), FIRST, FIRST + 60)
 	guesses = []
 	for one: Variant in (state as Dictionary).get("guesses", []):
 		guesses.append(int(one))
-	_fill()
 	_show()

@@ -47,7 +47,7 @@ func _ready() -> void:
 	handle("Spin the globe", Vector3(0.34, 0.32, 0.34), AT + Vector3(0, 0.03, 0), func(_p: Player) -> void:
 		_spin = 5.0
 		sound("lib_children_swell", AT, -14.0, 1.6))
-	_switch = handle("Put out the globe", Vector3(0.22, 0.1, 0.22), Vector3(0, 0.05, 0), func(_p: Player) -> void: light(not is_lit))
+	_switch = handle("Turn off the globe", Vector3(0.22, 0.1, 0.22), Vector3(0, 0.05, 0), func(_p: Player) -> void: light(not is_lit))
 	box(Vector3(0.012, 0.016, 0.012), Vector3(0, 0.03, 0.082), "lib_brass_loose")
 
 
@@ -55,7 +55,7 @@ func light(on: bool, quietly := false) -> void:
 	is_lit = on
 	_lamp.visible = on
 	_paint.emission_energy_multiplier = 1.0 if on else 0.0
-	_switch.prompt = "Put out the globe" if on else "Light the globe"
+	_switch.prompt = "Turn off the globe" if on else "Turn on the globe"
 	if not quietly:
 		sound("lib_children_click", Vector3.ZERO, -8.0)
 

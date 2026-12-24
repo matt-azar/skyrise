@@ -1,7 +1,7 @@
 class_name LibChildrenTrain
 extends Prop
 ## A wooden train with a letter block on each wagon. Type a word, and it takes it round
-## by the tunnel. Sometimes, when nobody is looking, it comes back with another.
+## by the tunnel.
 
 const MOST := 8
 const TOP := 0.52
@@ -9,10 +9,8 @@ const GAP := 0.092
 const EDGE := 0.056
 const HOME := -0.39 ## The engine's x at rest.
 const TUNNEL := 0.62
-const HINT := "[A]–[Z]  Load a letter      [Backspace]  Take one off      [Enter]  Send the train      [Esc]  Leave"
+const HINT := "[A]–[Z]  Add a letter      [Backspace]  Remove      [Enter]  Send the train      [Esc]  Leave"
 const INKS: Array[String] = ["8a2620", "27477f", "2f5a38", "a0701c"]
-## What comes back for what went in. Everything else comes back as it was.
-const ANSWERS: Dictionary[String, String] = {"HELLO": "YOU TOO", "CAT": "DOG", "DOG": "CAT", "MOON": "LAMP", "LAMP": "MOON", "BOOK": "ANOTHER", "BOOKS": "MORE", "STORY": "RING", "NIGHT": "MORNING", "WHO": "GUESS", "WHY": "BECAUSE", "WHERE": "HERE", "YES": "NO", "NO": "YES", "LIBRARY": "LANTHORN", "LANTHORN": "KEEP LIT", "WHALE": "DIVE", "MOUSE": "CHEESE", "GOODBYE": "SOON", "BYE": "SOON", "AUGUSTA": "WREN", "HUSH": "SHH", "SHH": "SORRY"}
 
 var word := "READ"
 
@@ -21,7 +19,6 @@ var _engine: Node3D
 var _wagons: Array[Node3D] = []
 var _letters: Array[Label3D] = []
 var _trip := -1.0 # 0 to 2 while the train is out: into the tunnel, and in again at the start.
-var _waiting := ""
 
 
 func _ready() -> void:
@@ -97,7 +94,6 @@ func send() -> void:
 	if _trip >= 0.0 or word.strip_edges().is_empty():
 		return
 	_trip = 0.0
-	_waiting = String(ANSWERS.get(word.strip_edges(), ""))
 	sound("lib_children_owl", Vector3(-0.4, TOP, 0), -9.0, 1.5)
 	sound("lib_children_crank", Vector3(0, TOP, 0), -14.0, 1.2)
 
@@ -117,12 +113,7 @@ func _show() -> void:
 func _process(delta: float) -> void:
 	if _trip < 0.0:
 		return
-	var was := _trip
 	_trip += delta * 0.42
-	if was < 1.0 and _trip >= 1.0 and not _waiting.is_empty(): # All in the dark: the load is changed.
-		word = _waiting.left(MOST)
-		_waiting = ""
-		_show()
 	if _trip >= 2.0:
 		_trip = -1.0
 		_place(0.0)

@@ -6,9 +6,8 @@ extends Prop
 const TALL := 3.72
 ## Name, day and meters, in the order they were written.
 const MARKS: Array[Array] = [
-	["Ivy", "1911", 1.17, "3a3430"], ["Nora", "Feb. 1912", 1.02, "3a3430"], ["Walter", "1919", 1.335, "27477f"], ["Edwin, age 6", "1931", 3.55, "a33a2c"], ["Ivy", "1932", 1.17, "3a3430"],
-	["Ruth", "June 1940", 0.94, "27477f"], ["Sal", "1947", 1.43, "3a3430"], ["Ivy", "1958", 1.17, "3a3430"], ["June + Bea", "1963", 1.38, "a33a2c"], ["Mr. Pym", "1974", 1.74, "3a3430"],
-	["Ivy", "1986", 1.17, "3a3430"], ["Priya", "Sept. 1994", 1.09, "3f6b4c"], ["Ned", "8 today!", 1.29, "a33a2c"], ["the cat", "asleep", 0.24, "3a3430"]]
+	["Nora", "1912", 1.02, "3a3430"], ["Walter", "1919", 1.335, "27477f"], ["Edwin", "1931", 3.55, "3a3430"], ["Ruth", "1940", 0.94, "27477f"], ["Sal", "1947", 1.43, "3a3430"],
+	["Ivy", "1958", 1.17, "3a3430"], ["June", "1963", 1.38, "a33a2c"], ["Bea", "1963", 1.24, "a33a2c"], ["Priya", "1994", 1.09, "3f6b4c"], ["Ned", "1999", 1.29, "a33a2c"]]
 const CROWN := 0.11 ## From the eyes to the top of the head.
 
 var own: Array = [] ## The player's marks, in meters.
@@ -43,22 +42,15 @@ func _write(text: String, high: float, color: Color, parent: Node3D, row := 0) -
 	label.rotation.z = 0.02 * sin(high * 40.0 + row)
 
 
-## Marks the top of the player's head. It is fair: crouching counts as cheating.
+## Marks the top of the player's head.
 func measure(player: Player) -> void:
 	var high := player.camera.global_position.y - global_position.y + CROWN
-	var was: float = own[-1] if not own.is_empty() else 0.0
 	own.append(snappedf(high, 0.001))
 	while own.size() > 3:
 		own.pop_front()
 	sound("lib_children_pencil", Vector3(0, high, 0.05), -7.0)
-	var said := "%d centimeters." % roundi(high * 100.0)
-	if high < 1.5:
-		said += " Stand up straight, please."
-	elif was > 0.0 and absf(was - high) < 0.01:
-		said += " You haven't grown at all."
-	elif was > 0.0 and high > was:
-		said += " You have grown."
-	Captions.say(self, said, 3.5)
+	var inches := roundi(high / 0.0254)
+	Captions.say(self, "You are %d feet %d inches tall." % [inches / 12, inches % 12], 3.0)
 	_show()
 
 
@@ -70,7 +62,7 @@ func _show() -> void:
 		var key := snappedf(high, 0.02)
 		var row := int(last.get(key, 0))
 		last[key] = row + 1
-		_write("You" if row == 0 else "You again", high, Color("3f6b4c"), _own, row)
+		_write("You", high, Color("3f6b4c"), _own, row)
 
 
 func capture() -> Variant:

@@ -20,8 +20,8 @@ const ROOMS: Array[Dictionary] = [
 	{"id": "hall", "name": "the Reading Room", "x": [-0.42, 0.12], "up": 0, "rect": [-20, 1.3, 20, 15]},
 	{"id": "bindery", "name": "the bindery", "x": [0.14, 0.42], "up": 0, "rect": [-8, -15, 8, -5]},
 	{"id": "maps", "name": "the map room", "x": [0.14, 0.42], "up": 1, "rect": [-8, -15, 8, -5]},
-	{"id": "children", "name": "this room", "x": [0.44, 0.72], "up": 0, "rect": [8, -15, 20, -5]},
-	{"id": "rare", "name": "the rare books", "x": [0.44, 0.72], "up": 1, "rect": [8, -15, 20, -5]},
+	{"id": "children", "name": "the children's room", "x": [0.44, 0.72], "up": 0, "rect": [8, -15, 20, -5]},
+	{"id": "rare", "name": "the rare book room", "x": [0.44, 0.72], "up": 1, "rect": [8, -15, 20, -5]},
 ]
 
 var is_open := false
@@ -52,7 +52,7 @@ func _ready() -> void:
 	ball(0.012, Vector3(0, 0.081, 0), "#d9b98c r0.5", _figure)
 	box(Vector3(0.012, 0.009, 0.003), Vector3(0, 0.045, 0.0155), "#e4d9bd r0.9", _figure) # It holds a book.
 	_put()
-	_hold = handle("Open the front", Vector3(1.4, 0.75, 0.05), Vector3(0, BASE + 0.4, FRONT + 0.06), func(_p: Player) -> void: open(not is_open))
+	_hold = handle("Open the dollhouse", Vector3(1.4, 0.75, 0.05), Vector3(0, BASE + 0.4, FRONT + 0.06), func(_p: Player) -> void: open(not is_open))
 	_set_doors()
 
 
@@ -86,7 +86,7 @@ func _make_lamp(one: Dictionary) -> void:
 	light.distance_fade_length = 1.0
 	light.visible = false
 	_lamps[id] = light
-	_switches[id] = handle("Light %s" % one.name, Vector3(float(one.x[1]) - float(one.x[0]) - 0.02, 0.34 if id != "hall" else 0.7, 0.05), Vector3(middle.x, BASE + FLOOR * int(one.up) + (0.18 if id != "hall" else 0.36), FRONT - 0.04), func(_p: Player) -> void: light_up(id, not lit.get(id, false)))
+	_switches[id] = handle("Turn on the light in %s" % one.name, Vector3(float(one.x[1]) - float(one.x[0]) - 0.02, 0.34 if id != "hall" else 0.7, 0.05), Vector3(middle.x, BASE + FLOOR * int(one.up) + (0.18 if id != "hall" else 0.36), FRONT - 0.04), func(_p: Player) -> void: light_up(id, not lit.get(id, false)))
 
 
 func light_up(id: String, on: bool, quietly := false) -> void:
@@ -95,14 +95,14 @@ func light_up(id: String, on: bool, quietly := false) -> void:
 	_bulbs[id].mesh.surface_set_material(0, Blocks.material("#ffd694 r0.4 g3.5" if on else "#8d8676 r0.4"))
 	for one: Dictionary in ROOMS:
 		if one.id == id:
-			_switches[id].prompt = ("Put out the light in %s" if on else "Light %s") % one.name
+			_switches[id].prompt = ("Turn off the light in %s" if on else "Turn on the light in %s") % one.name
 	if not quietly:
 		sound("lib_children_click", _bulbs[id].position, -12.0, 1.7)
 
 
 func open(on: bool, quietly := false) -> void:
 	is_open = on
-	_hold.prompt = "Close the front" if on else "Open the front"
+	_hold.prompt = "Close the dollhouse" if on else "Open the dollhouse"
 	if quietly:
 		_swing = 1.0 if on else 0.0
 	else:

@@ -31,14 +31,14 @@ func _ready() -> void:
 		note.rotation.y = 0.12 * sin(i * 3.7)
 		_drawer.add_child(note)
 		_notes.append(note)
-	_hold = handle("Open the drawer marked “Excuses”", Vector3(0.74, 0.13, 0.07), Vector3(0, 0, 0.02), func(_p: Player) -> void: open(not is_open), _drawer)
-	words("EXCUSES", 0.022, Vector3(0, 0.0, 0.0112), Color("e8d9a8"), "typed", _drawer)
+	_hold = handle("Open the drawer", Vector3(0.74, 0.13, 0.07), Vector3(0, 0, 0.02), func(_p: Player) -> void: open(not is_open), _drawer)
+	words("OVERDUE", 0.022, Vector3(0, 0.0, 0.0112), Color("e8d9a8"), "typed", _drawer)
 	open(false, true)
 
 
 func open(on: bool, quietly := false) -> void:
 	is_open = on
-	_hold.prompt = "Close the drawer" if on else "Open the drawer marked “Excuses”"
+	_hold.prompt = "Close the drawer" if on else "Open the drawer"
 	for note: Document in _notes:
 		note.enabled = on
 		note.collision_layer = Interactable.LAYER if on else 0

@@ -1,7 +1,7 @@
 class_name LibChildrenStory
 extends Prop
-## Story hour. Ring the bell, and somebody in the rocking chair reads the tale that
-## stands in front, with its own pictures on the magic lantern's screen.
+## Story hour. The bell starts a recording of the tale that stands in front. Its pictures
+## show on the magic lantern's screen, and the voice comes from the speaker below it.
 ##
 ## The tales are in data/grand_library/children_tales.json and data/voices/lib_children.json.
 
@@ -67,7 +67,7 @@ func _ready() -> void:
 	_make_lantern()
 	_make_table()
 	_make_books()
-	_voice = Voice.add_to(self, CHAIR + Vector3(0, 1.15, 0), 1.0)
+	_voice = Voice.add_to(self, Vector3(SCREEN.x, 0.6, SCREEN.z), 1.0)
 	_voice.earshot = 7.0
 	_voice.said.connect(func(_id: String) -> void:
 		_speaking = false
@@ -86,6 +86,10 @@ func _make_screen(facing: Basis) -> void:
 	for y: float in [-0.69, 0.7]:
 		tube([Vector3(-0.72, SCREEN.y + y, 0), Vector3(0.72, SCREEN.y + y, 0)], 0.018, "lib_oak_loose", stand)
 	box(Vector3(WIDE + 0.07, WIDE + 0.07, 0.006), middle + Vector3(0, 0, -0.006), "#22355c r0.9", stand)
+	rounded(Vector3(0.44, 0.5, 0.24), 0.02, Vector3(0, 0.25, -0.02), "lib_oak_dark_loose", stand)
+	box(Vector3(0.34, 0.36, 0.004), Vector3(0, 0.27, 0.102), "#a8916a r1", stand)
+	for x: float in [-0.11, 0.0, 0.11]:
+		box(Vector3(0.014, 0.38, 0.012), Vector3(x, 0.27, 0.106), "lib_oak_loose", stand)
 	_screen = ShaderMaterial.new()
 	_screen.shader = load("res://game/props/lib/children_slide.gdshader") as Shader
 	var sheet := QuadMesh.new()
@@ -125,7 +129,7 @@ func _make_table() -> void:
 	_bell = pivot(at + Vector3(-0.1, 0.588, 0.09))
 	lathe([Vector2(0.045, 0), Vector2(0.036, 0.02), Vector2(0.028, 0.05), Vector2(0.012, 0.065), Vector2(0, 0.066)], Vector3.ZERO, "lib_brass_loose", _bell)
 	lathe([Vector2(0.008, 0.06), Vector2(0.014, 0.09), Vector2(0.009, 0.12), Vector2(0.013, 0.14), Vector2(0, 0.148)], Vector3.ZERO, "#4a3220 r0.5", _bell)
-	_ring = handle("Ring for a story", Vector3(0.2, 0.26, 0.2), _bell.position + Vector3(0, 0.1, 0), func(_p: Player) -> void: ring())
+	_ring = handle("Ring the bell", Vector3(0.2, 0.26, 0.2), _bell.position + Vector3(0, 0.1, 0), func(_p: Player) -> void: ring())
 	# Her lamp, her glasses and what is left of her tea.
 	var foot := at + Vector3(0.07, 0.587, -0.07)
 	lathe([Vector2(0.06, 0), Vector2(0.055, 0.012), Vector2(0.014, 0.03), Vector2(0.012, 0.17), Vector2(0, 0.172)], foot, "lib_brass_loose")
@@ -160,7 +164,7 @@ func _make_books() -> void:
 		label.width = 0.21 / label.pixel_size
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.line_spacing = -14
-		handle("Put %s in front" % tale.title, Vector3(0.25, 0.32, 0.1), Vector3(0, 0.15, 0.02), func(_p: Player) -> void: _choose(i, true), book)
+		handle("Choose %s" % tale.title, Vector3(0.25, 0.32, 0.1), Vector3(0, 0.15, 0.02), func(_p: Player) -> void: _choose(i, true), book)
 		_books.append(book)
 
 
@@ -173,8 +177,8 @@ func _choose(index: int, by_hand := false) -> void:
 		if _tale >= 0 and _tale != chosen:
 			stop()
 	if _tale < 0:
-		_ring.prompt = "Ring for %s" % _tales[chosen].title
-		_title.text = "Next: %s" % _tales[chosen].title
+		_ring.prompt = "Start the story"
+		_title.text = _tales[chosen].title
 
 
 ## Begins the tale in front, or ends the one being read.
@@ -190,7 +194,7 @@ func ring() -> void:
 	_speaking = false
 	_stayed = true
 	_picture = -1
-	_ring.prompt = "Ring to stop"
+	_ring.prompt = "Stop the story"
 	_title.text = "%s · %s" % [_tales[_tale].title, _tales[_tale].by]
 	_show(0)
 
@@ -271,9 +275,9 @@ func _read() -> void:
 	_voice.speak("lib_children/" + String(line.line))
 
 
-## The chair rocks while somebody is in it, seen or not.
+## The chair rocks while the player sits in it.
 func _rock(delta: float) -> void:
-	var rest := 0.07 if _tale >= 0 or _seat.sitter != null else 0.0
+	var rest := 0.07 if _seat.sitter != null else 0.0
 	if rest == 0.0 and _swing < 0.002:
 		return
 	var before := sin(_phase)
