@@ -1,0 +1,51 @@
+[gd_scene format=3]
+; built from f6cdc71473bc71abc9e654a89cfb6bf2 as 5da4ad055043867b3bfd1adff2f15e03
+
+[ext_resource type="Material" path="res://art/materials/moby_beam.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/moby_board.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/moby/inn_bench.gd" id="ext_3"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(21, 21)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(1.4499999, 0.06, 0.32)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(1.4499999, 0.06, 0.32)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(7, 16)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.06, 0.35999998, 0.28)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(0.06, 0.35999998, 0.28)
+
+[node name="MobyInnBenchPlane" type="StaticBody3D" unique_id=1205796000]
+script = ExtResource("ext_3")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39000002, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39000002, 0)
+shape = SubResource("box_3")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(0.9961947, 0.08715574, 0, -0.08715574, 0.9961947, 0, 0, 0, 1, -0.58, 0.18, 0)
+mesh = SubResource("box_2")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(0.9961947, 0.08715574, 0, -0.08715574, 0.9961947, 0, 0, 0, 1, -0.58, 0.18, 0)
+shape = SubResource("box_4")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, 0, 0, 0, 1, 0.58, 0.18, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, 0, 0, 0, 1, 0.58, 0.18, 0)
+shape = SubResource("box_4")

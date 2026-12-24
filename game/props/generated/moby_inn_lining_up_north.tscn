@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from 87c1daeba8700b31cd692a419cefda43 as 0be2945ada793577aa29d764f7c98749
+
+[ext_resource type="Material" path="res://art/materials/moby_inn_plaster.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(121, 183)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(11.7, 3, 0.02)
+
+[node name="MobyInnLiningUpNorth" type="StaticBody3D" unique_id=1317242433]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.01)
+mesh = SubResource("box_1")
