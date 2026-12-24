@@ -1411,3 +1411,5 @@ art/sounds/radio_*.ogg,Made by tools/audio/radio.py,Made for Skyrise,Skyrise,Own
 art/sounds/loop_radio_*.ogg,Made by tools/audio/radio.py,Made for Skyrise,Skyrise,Own work
 art/textures/radio_prints.webp,"The radio station's posters and stickers, drawn by tools/floors/radio/prints.py",Made for Skyrise,Skyrise,Own work
 art/models/pier_wheel/,Bed of the Lighthouse Slide made by tools/assets/pier_wheel.py,Made for Skyrise,Skyrise,Own work
+art/models/pier_carousel/,"The carousel, its animals, band organ and airships, carved by tools/pier_carousel",Made for Skyrise,Skyrise,Own work
+art/textures/pier_carousel/,Painted scenes and wear drawn by tools/pier_carousel/art.py,Made for Skyrise,Skyrise,Own work
