@@ -38,7 +38,7 @@ func _ready() -> void:
 	_chain = pivot(Vector3(0.335, 0.62, 0.1))
 	tube([Vector3.ZERO, Vector3(0, -0.12, 0)], 0.0016, "brass", _chain)
 	ball(0.008, Vector3(0, -0.125, 0), "brass", _chain)
-	var spin := handle("Spin the sky", Vector3(0.52, 0.5, 0.52), HUB, func(_player: Player) -> void:
+	var spin := handle("Spin the globe", Vector3(0.52, 0.5, 0.52), HUB, func(_player: Player) -> void:
 		_speed = minf(_speed + 3.2, 8.0)
 		sound("lab_signals_globe", HUB, -8.0)
 		set_process(true))

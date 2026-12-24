@@ -1,32 +1,21 @@
 class_name LabSignalsTeleprinter
 extends Prop
 ## The line to the roof station. It types whatever happens to the signals, and it can be
-## typed on. The roof has answered by itself since everybody went home.
+## typed on. The roof station answers a few words by itself.
 
 const COLUMNS := 44
 const ROWS := 22
 const SPEED := 22.0 # Letters a second
 const ANSWERS: Array[Array] = [
-	[["WHO"], "ROOF STATION. NOBODY IS HERE. THIS ANSWERS BY ITSELF."],
-	[["WHERE"], "81 FLOORS UP, THEN OUT THE LITTLE DOOR."],
-	[["HELP", "HOW", "WHAT DO"], "POINT, TUNE, TAPE, LOOK, ANSWER. IN THAT ORDER."],
-	[["WEATHER", "COLD", "RAIN", "SNOW"], "38 DEGREES. CLEAR. WIND WEST. ONE PIGEON."],
-	[["PIGEON", "BIRD"], "IT SITS IN THE DISH. WE STEER GENTLY."],
-	[["TIME", "CLOCK"], "TEN AT NIGHT. IT HAS BEEN FOR A WHILE."],
-	[["DISH", "ANTENNA"], "60 FEET ACROSS. GREASED TUESDAY."],
-	[["SIGNAL", "MESSAGE", "HEAR"], "A, B, C AND F ARE ON THE CHART. D IS LOW, WEST OF SOUTH. ASK DR. HALASZ ABOUT E."],
-	[["TOWER", "BUILDING", " D"], "D SITS AT 204, HEIGHT 14. SOMETHING THERE CAN SEE US."],
-	[["STEP", "FEET", " E"], "WE DO NOT DISCUSS E ON THIS LINE."],
-	[["HALASZ", "IWO"], "GONE HOME. HE LEFT THE CHAIR OUT."],
-	[["HELLO", "HI ", "GOOD"], "HELLO. WE WERE TOLD TO LEAVE YOU BE."],
-	[["THANK"], "YOU ARE WELCOME HERE. THAT IS THE WHOLE IDEA."],
-	[["SORRY"], "NOTHING IS BROKEN THAT ROURKE CANNOT FIX."],
-	[["YES"], "NOTED."], [["NO"], "ALSO NOTED."],
-	[["HOME"], "WHICH ONE."], [["ALIEN", "SPACE", "SAUCER", "ARTICLE"], "THIS IS THE OFFICE OF WEIGHTS AND MEASURES."],
+	[["HELP"], "WORDS IN USE: ANTENNA, WEATHER, SOURCES, PROCEDURE."],
+	[["WEATHER"], "38 DEGREES F. CLEAR. WIND WEST, 6 KNOTS."],
+	[["ANTENNA"], "60-FOOT ANTENNA. LAST GREASED NOVEMBER 13."],
+	[["SOURCE", "SIGNAL"], "A 128/47. B 173/63. C 236/38. D 204/14. E 180/3. F 259/25. FREQUENCIES ARE ON THE LIST BY THE RECEIVER."],
+	[["PROCEDURE"], "AIM, TUNE, RECORD, LOAD DRIVE 1, FIND THE WIDTH, ANSWER."],
 ]
 
 var _net: LabSignals
-var _lines: Array = ["ROOF STATION. LINE OPEN.", "ANTENNA STOWED. SKY CLEAR.", "NOV 14 1801  LAST OF US GOING DOWN.", "NOV 14 1802  LIGHT LEFT ON.", ""]
+var _lines: Array = ["ROOF STATION. LINE OPEN.", "ANTENNA STOWED. SKY CLEAR.", "NOV 15 1755  LAST SHIFT SIGNED OUT.", "NOV 15 1800  AUTOMATIC REPLY ON. SEND HELP.", ""]
 var _queue := "" # Letters still to come
 var _typing := ""
 var _sheet: NewsSheet
@@ -157,7 +146,7 @@ static func answer_to(said: String) -> String:
 		for word: String in one[0]:
 			if said.contains(word):
 				return one[1]
-	return "RECEIVED. FILED UNDER MISCELLANEOUS."
+	return "WORD NOT IN USE. SEND HELP FOR A LIST."
 
 
 func capture() -> Variant:

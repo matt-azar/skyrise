@@ -171,10 +171,10 @@ func record() -> void:
 		LabSignalsKit.push(_record, 0.004)
 		sound("lab_signals_button", Vector3(0.4, 0.85, 0.05), -4.0)
 		if desk.in_use():
-			desk.say_hint("Taping. Hold it steady.")
+			desk.say_hint("Recording. Do not turn the dials.")
 			await get_tree().create_timer(LabSignals.TAPING + 0.1, false).timeout
 			if desk.in_use():
-				desk.say_hint("Taped. Take the reel from the recorder on your right.")
+				desk.say_hint("Recorded. Take the reel from the recorder on the right.")
 
 
 func wear(now: bool) -> void:
@@ -217,7 +217,7 @@ func _process(delta: float) -> void:
 		return
 	if worn and _net._player.global_position.distance_to(global_position) > CORD:
 		wear(false)
-		Captions.say(self, "The cord runs out. The headphones go back.")
+		Captions.say(self, "The headphone cord does not reach this far.")
 	var stick := desk.stick().x
 	if stick != 0.0:
 		var speed := maxf(LabSignals.BANDS[_net.band] * 1.7, 130.0) / 1000.0 # The narrower, the finer.

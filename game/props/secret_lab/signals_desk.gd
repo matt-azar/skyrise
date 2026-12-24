@@ -60,7 +60,7 @@ func _ready() -> void:
 	_console.name = "Console"
 	_console.field_of_view = 60.0
 	_console.pressed.connect(_on_console)
-	_picture = station("Look at the picture tube", "[A] [D]  Width     [Space]  Print it",
+	_picture = station("Look at the picture tube", "[A] [D]  Width     [Space]  Print",
 			Vector3(0.98, 0.85, 0.1), Vector3(0.55, 1.25, 0.08), Vector3(0.55, 1.6, 0.56), Vector3(0.55, 1.26, -0.14))
 	_picture.name = "Picture"
 	_picture.field_of_view = 66.0
@@ -136,7 +136,7 @@ func print_picture() -> void:
 		return
 	_net.print_picture()
 	if _picture.in_use():
-		_picture.say_hint("It is printing, behind you.")
+		_picture.say_hint("The picture is printing on the line printer.")
 
 
 func _on_picture(event: InputEvent) -> void:
@@ -164,7 +164,7 @@ func _process(delta: float) -> void:
 		if _looked > LOOK_SECONDS:
 			_net.see()
 			sound("lab_signals_bell", Vector3(0.5, 1.4, 0), -12.0, 1.3)
-			_picture.say_hint("The edge stands up. [Space]  Print it")
+			_picture.say_hint("The left edge is straight. [Space]  Print the picture")
 
 
 # --- The switches

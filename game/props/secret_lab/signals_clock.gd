@@ -13,7 +13,7 @@ func _ready() -> void:
 		_hands.append(hand)
 	handle("Read the clock", Vector3(0.36, 0.36, 0.06), Vector3(0, 0, 0.03), func(_player: Player) -> void:
 		var now := star_seconds()
-		Captions.say(self, "%d:%02d, by the stars. They rise four minutes earlier every night." % [int(now / 3600.0), int(now / 60.0) % 60], 3.5))
+		Captions.say(self, "%d:%02d sidereal time." % [int(now / 3600.0), int(now / 60.0) % 60], 3.5))
 
 
 ## Seconds of sidereal time over New York.

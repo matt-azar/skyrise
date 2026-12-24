@@ -1,7 +1,7 @@
 extends Prop
 ## Dr. Halasz's dictation machine. Five belts, played in order.
 
-const LINES := 5
+const LINES := 2
 
 var at := 0
 var _voice: Voice

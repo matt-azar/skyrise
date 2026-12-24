@@ -221,10 +221,10 @@ func _finish_tape() -> void:
 		_taped = hearing
 	if _taped_clear < 0.12 or _taped.is_empty():
 		_keep_tape(NOISE, false, _noise(713), 0.0)
-		typed.emit("TAPED 7 SECONDS OF SKY. NOTHING IN IT BUT SKY.")
+		typed.emit("TAPED 7 SECONDS. NO SIGNAL.")
 	else:
 		_keep_tape(_taped.id, false, _scratch(bits_of(_taped, false), _taped_clear), _taped_clear)
-		typed.emit("TAPED %s. %s." % [_taped.letter, "CLEAN" if _taped_clear > 0.8 else "SOME SNOW" if _taped_clear > 0.45 else "MOSTLY SNOW"])
+		typed.emit("TAPED SIGNAL %s. NOISE %s." % [_taped.letter, "LOW" if _taped_clear > 0.8 else "MODERATE" if _taped_clear > 0.45 else "HIGH"])
 
 
 func _keep_tape(id: String, reply: bool, bits: String, clear: float) -> void:
@@ -269,7 +269,7 @@ func label_of(key: String) -> String:
 	return "%s ANSWER" % letter if tape.get("reply", false) else "SIGNAL %s" % letter
 
 
-## This room from above, with where the player walked. In a reply somebody else walks too.
+## This room from above, with where the player walked. In a reply there is one dot more, in the doorway.
 func _plan(reply: bool) -> String:
 	var dots := PackedByteArray()
 	dots.resize(PLAN.x * PLAN.y)
@@ -281,15 +281,15 @@ func _plan(reply: bool) -> String:
 		var at := _dot(gap)
 		for x: int in [-1, 0, 1]:
 			dots[at.y * PLAN.x + at.x + x] = 0
+	if reply:
+		var door := _dot(Vector2(-14.5, 1.3))
+		dots[door.y * PLAN.x + door.x] = 1
 	var trail := _trail
 	if trail.is_empty():
 		trail = [Vector2(-14.5, 2.6), Vector2(-15.2, 3.4), Vector2(-16.0, 4.1), Vector2(-16.8, 4.7), Vector2(-17.6, 5.0)]
 	for i: int in trail.size():
 		var at := _dot(trail[i])
 		dots[at.y * PLAN.x + at.x] = 1
-		if reply:
-			var behind := _dot(trail[maxi(i - 2, 0)] + Vector2(0.75, 0.75))
-			dots[behind.y * PLAN.x + behind.x] = 1
 	var last := _dot(trail[-1]) # A cross where they stand.
 	for arm: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 		var spot := (last + arm).clamp(Vector2i.ONE, PLAN - Vector2i(2, 2))
@@ -341,7 +341,7 @@ func stands_up() -> bool:
 func see() -> void:
 	if stands_up() and not loaded in seen:
 		seen.append(loaded)
-		typed.emit("PICTURE HOLDS AT WIDTH %d. TAPE %s." % [width, label_of(loaded)])
+		typed.emit("PICTURE FOUND AT WIDTH %d. TAPE %s." % [width, label_of(loaded)])
 		changed.emit(&"seen")
 
 
@@ -359,8 +359,7 @@ func print_picture() -> void:
 		lines.append(line)
 	lines.append("")
 	if stands_up() and float(tape.clear) > 0.3:
-		var about := source(tape.id)
-		lines.append(String(about.replies if tape.reply else about.says))
+		lines.append("PICTURE COMPLETE. %d ROWS." % (bits.length() / width))
 	else:
 		lines.append("NO PICTURE AT THIS WIDTH.")
 	printed.emit(lines, "Picture of %s" % label_of(loaded).to_lower())
@@ -404,7 +403,7 @@ func send() -> bool:
 
 func _tell_nobody(at_the_clock: bool) -> void:
 	await get_tree().create_timer(6.0, false).timeout
-	typed.emit("NO REPLY FROM F. IT TICKS. STARS DO NOT ANSWER." if at_the_clock else "NO REPLY. NOTHING IS KNOWN TO BE THERE. TRY A, B OR C.")
+	typed.emit("NO REPLY FROM F." if at_the_clock else "NO REPLY. NO SOURCE IS LISTED AT THIS BEARING.")
 
 
 ## What comes back: their lamps, each with another beside it, and one more.
@@ -429,12 +428,8 @@ func _reply() -> void:
 	if not id in answered_to:
 		answered_to.append(id)
 	_keep_tape(id, true, bits_of(about, true), 1.0)
-	typed.emit("*** SIGNAL IN ***")
-	typed.emit("FROM %s, 9 SECONDS AFTER YOURS." % about.letter)
-	typed.emit("IT SENT YOURS BACK, WITH ONE MORE.")
-	typed.emit("THEN A PICTURE. THE RECORDER HAS IT.")
-	if id == "steps":
-		typed.emit("IT IS VERY CLOSE.")
+	typed.emit("SIGNAL RECEIVED FROM %s, %d SECONDS AFTER TRANSMISSION." % [about.letter, int(REPLY_AFTER)])
+	typed.emit("TONES SHOWN ON ANSWER PANEL. PICTURE TAPED ON RECORDER.")
 	answered.emit(id, echo_of(last_sent))
 	changed.emit(&"answered")
 	var lab := SecretLab.of(self)
@@ -509,9 +504,9 @@ func _on_step(_speed: float) -> void:
 func _on_news(what: StringName, about: Dictionary) -> void:
 	if what == &"flight" and bool(about.get("away", false)) != _was_away:
 		_was_away = bool(about.get("away", false))
-		typed.emit("ROOF. SOMETHING LEFT THE BUILDING. NOT A PIGEON." if _was_away else "ROOF. IT IS BACK. STILL NOT A PIGEON.")
+		typed.emit("ROOF STATION. ONE OBJECT CLIMBING. NO FLIGHT PLAN ON FILE." if _was_away else "ROOF STATION. ONE OBJECT DESCENDING.")
 	elif what == &"field" and bool(about.get("on", false)):
-		typed.emit("ROOF. HUM ON ALL BANDS. TELL ROURKE.")
+		typed.emit("ROOF STATION. INTERFERENCE ON ALL BANDS.")
 
 
 func capture() -> Variant:

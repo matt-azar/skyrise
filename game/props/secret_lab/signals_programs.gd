@@ -3,7 +3,7 @@ class_name LabSignalsPrograms
 ## numbers after it are its work. Anything it doesn't know, it prints very large.
 
 const WIDE := 60
-const CARDS: Array[Array] = [["FACTORS 437", "Which widths can hold it"], ["PRIMES 300", "Numbers that hold nothing"], ["CALENDAR 11 1962", "This month"], ["GROW 28", "One rule, over and over"], ["VISITOR", "A forecast"], ["MOON", "Tonight's"], ["HELLO", "Manners"]]
+const CARDS: Array[Array] = [["FACTORS 437", "Row widths"], ["PRIMES 300", "Prime numbers"], ["CALENDAR 11 1962", "Calendar"], ["GROW 28", "Cell pattern"], ["MOON", "Phase of the moon"]]
 const FONT := {
 	"A": [".###.", "#...#", "#####", "#...#", "#...#"], "B": ["####.", "#...#", "####.", "#...#", "####."], "C": [".####", "#....", "#....", "#....", ".####"], "D": ["####.", "#...#", "#...#", "#...#", "####."],
 	"E": ["#####", "#....", "####.", "#....", "#####"], "F": ["#####", "#....", "####.", "#....", "#...."], "G": [".####", "#....", "#..##", "#...#", ".####"], "H": ["#...#", "#...#", "#####", "#...#", "#...#"],
@@ -22,7 +22,7 @@ const FONT := {
 static func run(card: String) -> Array:
 	var words := card.strip_edges().to_upper().split(" ", false)
 	if words.is_empty():
-		return ["CARD IS BLANK.", "", "THE MACHINE ENJOYED THE REST."]
+		return ["CARD IS BLANK.", "", "NO PROGRAM WAS RUN."]
 	var numbers: Array[int] = []
 	for word: String in words.slice(1):
 		if word.is_valid_int():
@@ -39,10 +39,6 @@ static func run(card: String) -> Array:
 			lines.append_array(_grow(clampi(numbers[0] if not numbers.is_empty() else 28, 1, 28)))
 		"MOON":
 			lines.append_array(_moon())
-		"VISITOR":
-			lines.append_array(_visitor())
-		"HELLO":
-			lines.append_array(["HELLO.", "", "I AM A HALVERSON 60. I CAN ADD.", "I HAVE BEEN ASKED TO BE POLITE TO YOU.", "", "IF YOU ARE THE ONE THEY ARE WAITING FOR,", "THEY SAY YOU NEED NOT SIGN ANYTHING.", "", "IF YOU ARE NOT, PLEASE TURN OFF THE LIGHTS."])
 		"ADD":
 			var sum := 0
 			for number: int in numbers:
@@ -54,22 +50,22 @@ static func run(card: String) -> Array:
 			for i: int in range(1, 13):
 				lines.append("%3d X %d = %d" % [i, by, i * by])
 		_:
-			lines = ["NOT A PROGRAM. PRINTING IT NICELY INSTEAD.", ""]
+			lines = ["NOT A PROGRAM. PRINTED AS WORDS.", ""]
 			lines.append_array(_banner(card.strip_edges().to_upper()))
 	return lines
 
 
 static func _factors(number: int) -> Array:
 	number = clampi(number, 1, 99999)
-	var lines: Array = ["%d PULSES WILL FILL WHOLE ROWS" % number, "IF A ROW IS THIS LONG:", ""]
+	var lines: Array = ["%d PULSES FILL WHOLE ROWS" % number, "AT THESE WIDTHS:", ""]
 	var found := 0
 	for wide: int in range(8, 41):
 		if number % wide == 0:
 			found += 1
 			lines.append("   WIDTH %2d     %3d ROWS" % [wide, number / wide])
 	if found == 0:
-		lines.append("   NO WIDTH FROM 8 TO 40 DOES IT.")
-	lines.append_array(["", "THE REST IS UP TO YOUR EYES."])
+		lines.append("   NONE FROM 8 TO 40.")
+	lines.append_array(["", "TRY EACH ON THE PICTURE TUBE."])
 	return lines
 
 
@@ -91,7 +87,6 @@ static func _primes(top: int) -> Array:
 				line = ""
 	if not line.is_empty():
 		lines.append(line)
-	lines.append_array(["", "THEY DO NOT STOP. THE MACHINE DID."])
 	return lines
 
 
@@ -104,13 +99,10 @@ static func _calendar(numbers: Array[int]) -> Array:
 	var first := int(Time.get_datetime_dict_from_unix_time(Time.get_unix_time_from_datetime_dict({"year": year, "month": month, "day": 1})).weekday)
 	var line := " ".repeat(first * 5)
 	for day: int in range(1, days[month - 1] + 1):
-		var home := month == 11 and year == 1962 and day == 14
-		line += ("*" + str(day) if home else str(day)).lpad(5)
+		line += str(day).lpad(5)
 		if line.length() >= 35 or day == days[month - 1]:
 			lines.append(line)
 			line = ""
-	if month == 11 and year == 1962:
-		lines.append_array(["", "* EVERYBODY HOME BY SIX."])
 	return lines
 
 
@@ -152,15 +144,7 @@ static func _moon() -> Array:
 				lit = at > edge if part < 0.5 else at < -edge
 			line += "#" if lit else "." if absf(at) <= half else " "
 		lines.append(line)
-	lines.append_array(["", "NOBODY ON IT, AS OF 1962."])
 	return lines
-
-
-## The staff's best guess.
-static func _visitor() -> Array:
-	return ["FORECAST FOR ONE VISITOR", "", "   WILL COME BY ELEVATOR          100 PCT", "   WILL COME ALONE                 97 PCT", "   WILL PRESS EVERY BUTTON         94 PCT", "   WILL SIT IN BOTH CHAIRS         91 PCT",
-			"   WILL FEED A CARD TO THIS        88 PCT", "   WILL READ THIS LINE             88 PCT", "   WILL READ IT AGAIN              61 PCT", "   WILL SAY WHAT IT WANTS           2 PCT", "",
-			"CONFIDENCE IN THIS FORECAST        88 PCT", "", "DO NOT MENTION THE FORECAST TO IT."]
 
 
 static func _banner(text: String) -> Array:

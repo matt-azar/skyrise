@@ -91,7 +91,7 @@ func test_lab_signals_first_message_from_sky_to_stamp() -> void:
 	await wait_until(func() -> bool: return not printer.is_printing(), 8.0, "the printer")
 	await use(printer.get_node(^"Tear") as Interactable, "the page")
 	var page: Array = Hands.of(game.player).item.data["page"].lines
-	equal(page[-1], "ONE, TWO, THREE, FOUR.", "what the page says")
+	equal(page[-1], "PICTURE COMPLETE. 13 ROWS.", "what the page says")
 	equal(String(page[2]).count("*"), 17, "the top row of the picture")
 	Hands.of(game.player).discard()
 
@@ -163,7 +163,7 @@ func test_lab_signals_steps_come_back_late() -> void:
 	check(heard[0] > LabSignals.LATE - 0.1, "they came back too soon: %.1f" % heard[0])
 	var plan := net.bits_of(steps, false)
 	equal(plan.length(), LabSignals.PLAN.x * LabSignals.PLAN.y, "dots in the plan")
-	check(net.bits_of(steps, true).count("1") > plan.count("1"), "nobody else walks in the answer")
+	check(net.bits_of(steps, true).count("1") > plan.count("1"), "the answer's plan is the same")
 
 
 func test_lab_signals_computer_runs_cards() -> void:
@@ -191,7 +191,7 @@ func test_lab_signals_computer_runs_cards() -> void:
 		for line: String in lines:
 			check(line.length() <= LabSignalsPrinter.COLUMNS, "%s prints too wide: %s" % [card[0], line])
 	check("\n".join(LabSignalsPrograms.run("ADD 2 2")).ends_with("4"), "two and two")
-	check("\n".join(LabSignalsPrograms.run("CALENDAR 11 1962")).contains("  *14"), "the 14th is not marked")
+	check("\n".join(LabSignalsPrograms.run("CALENDAR 11 1962")).contains("   30"), "November has no 30th")
 	var tray := await enter("SignalsTray")
 	await stand(tray, Vector3(0, -0.74, 0.8))
 	await use(tray.find_child("Card1", true, false) as Interactable, "a card in the tray")
@@ -216,9 +216,9 @@ func test_lab_signals_switches_and_teleprinter() -> void:
 	var tele := await enter("SignalsTeleprinter") as LabSignalsTeleprinter
 	await stand(tele, Vector3(0.15, 0, 0.9))
 	await use(tele.get_node(^"Station") as Interactable, "the teleprinter")
-	await _type("who is there")
+	await _type("weather")
 	await _key(0, KEY_ENTER)
-	await wait_until(func() -> bool: return "\n".join(tele._lines).contains("NOBODY IS HERE"), 8.0, "the roof to answer")
+	await wait_until(func() -> bool: return "\n".join(tele._lines).contains("38 DEGREES"), 8.0, "the roof to answer")
 	await _leave()
 
 
@@ -268,7 +268,7 @@ func test_lab_signals_things_work() -> void:
 	await stand(plates, Vector3(-0.36, 0, 0.95))
 	await use(plates.get_node(^"Blink") as Interactable, "the plates")
 	await wait_until(func() -> bool: return plates._plates[1].visible, 2.0, "the other plate")
-	await wait_until(func() -> bool: return bool(plates.capture()), 12.0, "the plates to stop")
+	await wait_until(func() -> bool: return plates._left <= 0.0, 12.0, "the plates to stop")
 	var antenna := await enter("SignalsAntenna")
 	await stand(antenna, Vector3(0, 0, 1.0))
 	_net().steer(Vector2(-50, -40))
