@@ -28,7 +28,7 @@ func _ready() -> void:
 			var lever := handle("", Vector3(0.2, 0.4, 0.2), HINGE + Vector3(x, 0.1, 0.05), _throw_all)
 			lever.name = "Master"
 	net.tier_switched.connect(func(_tier: int, _on: bool) -> void: _show())
-	_show.call_deferred(true)
+	FloorManager.when_complete(_show.bind(true))
 
 
 func _throw(_player: Player, tier: int) -> void:

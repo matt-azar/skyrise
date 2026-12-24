@@ -51,10 +51,10 @@ func _ready() -> void:
 	words("CREWS", 0.17, Vector3(-0.72, 2.72, -1.225), Color("ff8fc0"), "round").double_sided = false
 	words("YOUR CARD", 0.17, Vector3(0.74, 2.72, -1.225), Color("58e0d8"), "round").double_sided = false
 	_refresh.call_deferred()
-	(func() -> void:
+	FloorManager.when_complete(func() -> void:
 		var course := Course.of(self)
 		if course != null:
-			course.scored.connect(_refresh)).call_deferred()
+			course.scored.connect(_refresh))
 
 
 func _paint(p: Painter) -> void:

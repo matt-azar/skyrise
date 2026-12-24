@@ -109,9 +109,9 @@ func _ready() -> void:
 		_show_lamps()
 		set_process(false)
 		set_physics_process(false)
-		(func() -> void:
+		FloorManager.when_complete(func() -> void:
 			for player: Node in get_tree().get_nodes_in_group(&"player") if is_inside_tree() else []:
-				(player as Player).camera.set_cull_mask_value(ONLY_ON_CAMERA, false)).call_deferred()
+				(player as Player).camera.set_cull_mask_value(ONLY_ON_CAMERA, false))
 		return
 	_build_solid()
 	if not lifted:
@@ -838,9 +838,9 @@ func restore(state: Variant) -> void:
 		ticketed = state.get("ticket", false)
 		var at := Vector3(state.at[0], state.at[1], state.at[2]) + (get_parent() as Node3D).global_position
 		park(Transform3D(Basis.from_euler(Vector3(state.get("pitch", 0.0), state.yaw, state.get("roll", 0.0))), at))
-		(func() -> void:
+		FloorManager.when_complete(func() -> void:
 			if is_inside_tree() and in_the_way() and not occupied():
-				tow()).call_deferred()
+				tow())
 		if ticketed:
 			_show_ticket()
 	_show_lamps()

@@ -169,7 +169,7 @@ func _build_finder() -> void:
 	for stroke: Rect2 in strokes:
 		var quad := QuadMesh.new()
 		quad.size = stroke.size
-		lines.append_from(quad, 0, Transform3D(Basis.IDENTITY, Vector3(stroke.get_center().x, stroke.get_center().y, 0)))
+		lines.append_from(Shapes.loose(quad), 0, Transform3D(Basis.IDENTITY, Vector3(stroke.get_center().x, stroke.get_center().y, 0)))
 	part(lines.commit(), Vector3.ZERO, _finder)
 	box(Vector3(0.128, 0.0085, 0.0001), Vector3(0, -0.0703, -0.0005), "#121316 a0.7", _finder).sorting_offset = -0.05
 	_bar = pivot(Vector3(0, -0.0703, 0.0004), _finder)

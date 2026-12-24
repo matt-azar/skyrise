@@ -60,7 +60,7 @@ func _ready() -> void:
 	for id: String in HAUNTS:
 		_lights[id] = HauntedFlame.add_to(self, Vector3.ZERO, 0.8)
 		_lights[id].cold = true
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 
 
 func _listen() -> void:

@@ -55,7 +55,7 @@ static func _read(floor_id: String) -> Dictionary:
 
 ## Hangs a floor's cameras. They are not part of the floor's own scene, so its
 ## baked light does not depend on them.
-static func install(floor_root: Node3D, floor_id: String) -> void:
+static func install(floor_root: Node3D, floor_id: String, breathe: Callable) -> void:
 	var cameras := on_floor(floor_id)
 	if cameras.is_empty():
 		return
@@ -73,6 +73,7 @@ static func install(floor_root: Node3D, floor_id: String) -> void:
 		made.aim_at(_point(camera.aim) + up)
 		made.set_meta(&"camera", camera.id)
 		group.add_child(made)
+		await breathe.call()
 
 
 ## The stills of one floor by camera id, still packed as WebP. The player's own

@@ -34,7 +34,7 @@ func _ready() -> void:
 	add_child(book)
 	_build_pen()
 	Facts.event.connect(_on_event)
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 
 
 func _listen() -> void:

@@ -82,7 +82,7 @@ func cross(level: int) -> void:
 	while _coming.get(path) == null and _coming.has(path):
 		await get_tree().process_frame
 	await _game.elevator.record_floor(RECORD_FOR)
-	if await _game.floors.load_floor(level):
+	if await _game.floors.load_floor(level, false, true):
 		_game.elevator.close_doors()
 		_game.elevator.place_at(level)
 		_game.floors.announce()

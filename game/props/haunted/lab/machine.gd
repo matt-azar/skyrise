@@ -575,7 +575,7 @@ func restore(state: Variant) -> void:
 		_sheet.visible = false
 		_heap.visible = true
 		_alive = true
-		_finish_rest.call_deferred()
+		FloorManager.when_complete(_finish_rest)
 
 
 ## Saved between the first beat and the goodbye: he rests all the same.

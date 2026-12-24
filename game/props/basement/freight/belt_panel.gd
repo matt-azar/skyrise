@@ -25,7 +25,7 @@ func _ready() -> void:
 		words(["RUN", "LOST AND\nFOUND", "WARE-\nHOUSE", "NO SUCH\nFLOOR"][i], 0.026, Vector3(x, -0.235, 0.079), Color("25211c"), "sign")
 		_handles.append(handle("", Vector3(0.24, 0.44, 0.24), Vector3(x, -0.02, 0.1), _throw.bind(i)))
 	Basement.of(self).power_changed.connect(func(_on: bool) -> void: _show())
-	_show.call_deferred()
+	FloorManager.when_complete(_show)
 
 
 func _belts() -> FreightBelts:

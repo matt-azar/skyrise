@@ -22,7 +22,7 @@ func live_handle(prompt: Callable, size: Vector3, at: Vector3, action: Callable,
 		_clock.autostart = true
 		_clock.timeout.connect(_look_around)
 		add_child(_clock)
-		refresh.call_deferred()
+		FloorManager.when_complete(refresh)
 	return made
 
 

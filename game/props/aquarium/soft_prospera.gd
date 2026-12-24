@@ -146,10 +146,10 @@ func restore(saved: Variant) -> void:
 		lid_out = true
 	_place_jar(false)
 	if lid_out:
-		_leave_lid.call_deferred()
+		FloorManager.when_complete(_leave_lid)
 	_was_away = int(was.get("away", -1)) >= 0
 	if not _was_away and jar == "shelf" and randf() < OUT_CHANCE:
-		_go_somewhere.call_deferred()
+		FloorManager.when_complete(_go_somewhere)
 	jar_changed.emit()
 
 

@@ -40,7 +40,7 @@ func _ready() -> void:
 	timer.autostart = true
 	timer.timeout.connect(_tick)
 	add_child(timer)
-	_connect.call_deferred()
+	FloorManager.when_complete(_connect)
 	_show()
 
 

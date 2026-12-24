@@ -46,7 +46,7 @@ func _ready() -> void:
 	_set_mint(true)
 	_voice = Voice.add_to(self)
 	HauntedHouse.behind_back(self, 7.0, Vector3(0, top, 0), _make_up)
-	_find_door.call_deferred()
+	FloorManager.when_complete(_find_door)
 
 
 func capture() -> Variant:

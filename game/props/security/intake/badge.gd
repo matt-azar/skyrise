@@ -27,12 +27,9 @@ func _ready() -> void:
 	_take = handle("Take the badge", Vector3(0.24, 0.12, 0.16), TRAY + Vector3(0, 0.03, 0), _on_take)
 	_take.name = "Take"
 	_show()
-	var intake := SecurityIntake.of(self)
-	if intake == null:
-		await get_tree().process_frame
-		intake = SecurityIntake.of(self)
-	intake.changed.connect(_show)
-	_show()
+	FloorManager.when_complete(func() -> void: # The board may come after this machine.
+		SecurityIntake.of(self).changed.connect(_show)
+		_show())
 
 
 func capture() -> Variant:

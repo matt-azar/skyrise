@@ -63,7 +63,7 @@ func _ready() -> void:
 	_station.hint = "[1]-[5]  Take a stamp      [A] [D]  Ink      [Space]  Stamp      [Esc]  Step away"
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(_show)
-	_show.call_deferred()
+	FloorManager.when_complete(_show)
 
 
 func capture() -> Variant:

@@ -21,12 +21,15 @@ var _busy := false
 
 func _ready() -> void:
 	_add_gauge()
+	await FloorManager.breathe(self)
 	_add_register()
+	await FloorManager.breathe(self)
 	var sign := BowlingAssembly.new()
 	sign.text("Shoes", 0.34, Vector3(-0.32, 0.55, 0.3425), "#d4622a r0.4", "script")
 	sign.text("ASK FOR DOT", 0.082, Vector3(0.42, 0.595, 0.3425), "#1d6b6e r0.4", "bold")
 	sign.text("or help yourself", 0.082, Vector3(0.42, 0.495, 0.3425), "#1d6b6e r0.4", "script")
 	part(sign.build(), Vector3.ZERO)
+	await FloorManager.breathe(self)
 	_plunger = pivot(Vector3(-0.78, 1.068, 0.14))
 	lathe([Vector2(0.036, 0), Vector2(0.0355, 0.008), Vector2(0.03, 0.02), Vector2(0.017, 0.03), Vector2(0.0, 0.032)], Vector3(-0.78, 1.068, 0.14), "chrome")
 	cylinder(0.0045, 0.014, Vector3(0, 0.038, 0), "#141416 r0.4", _plunger)
@@ -40,6 +43,7 @@ func _ready() -> void:
 	can.text("FRESH", 0.018, Vector3(0, 0.098, 0.0312), "#1d6b6e r0.5", "bold")
 	can.text("FEET", 0.018, Vector3(0, 0.08, 0.0312), "#d4622a r0.5", "bold")
 	part(can.build(), Vector3.ZERO, _can)
+	await FloorManager.breathe(self)
 	_mist = CPUParticles3D.new()
 	_mist.position = Vector3(0, 0.182, 0.012)
 	_mist.emitting = false

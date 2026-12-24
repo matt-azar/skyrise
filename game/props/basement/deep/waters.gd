@@ -77,7 +77,7 @@ func _ready() -> void:
 	var floors := FloorManager.containing(self)
 	floors.changed.connect(_keep_burning)
 	Basement.of(self).power_changed.connect(func(_on: bool) -> void: _keep_burning())
-	_come_back.call_deferred()
+	FloorManager.when_complete(_come_back)
 
 
 ## Oil lamps don't mind a power cut. Basement puts out all baked light, so this

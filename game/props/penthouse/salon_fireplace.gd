@@ -78,7 +78,7 @@ func _show() -> void:
 	_valve.rotation.z = PI / 2.0 if is_lit else 0.0
 	_burn(1.0 if is_lit else 0.0)
 	if is_lit:
-		_crackle.play.call_deferred()
+		FloorManager.when_complete(_crackle.play)
 	else:
 		_crackle.stop()
 

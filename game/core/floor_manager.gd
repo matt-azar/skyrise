@@ -10,9 +10,29 @@ extends Node3D
 
 signal floor_entered(level: int)
 ## A floor was loaded or unloaded.
+signal coming ## The old floor is gone and none of the new one is in yet. `level` is the new one.
 signal changed
+## A piece of the floor came in, and its longest step took this. For measuring.
+signal added(piece: Node, microseconds: int)
+## Like the tree's process_frame. Waiting for our own signal is safe if the game
+## closes meanwhile.
+signal _frame
 
 const PERSIST := &"persist"
+## Microseconds of work in each frame, while the elevator moves and otherwise.
+const RIDE_BUDGET := 8000
+const BUDGET := 60000
+
+## Added last, in the order they have in the scene.
+const LATE: Array[String] = ["Props", "Lights", "Reflections"]
+
+## What each floor's props load as they come in. Written by scripts/bench --loads.
+const LOADS := "res://data/loads.json"
+## Materials with every mix of features that props ask for in code, and which floors
+## need which, with the shader files they use. Godot compiles a shader for each mix.
+## Also from scripts/bench --loads.
+const LOOKS := "res://data/looks.tres"
+const READERS := 4
 
 const NEAR := 0.4 # Metres from a storey's floor that count as being on it.
 
@@ -21,9 +41,81 @@ var level := 0
 ## The level of the loaded floor's lowest storey. State is saved under it.
 var base := 0
 var floor_root: Node3D
+## False while there is no floor or some of it is still to come.
+var is_complete := false
+
+## The manager that is putting a floor together, if any.
+static var _loading: FloorManager
+static var _when_complete: Array[Callable] = []
+
+## Whether floors are read on other threads. Without a screen, Godot keeps its
+## textures and materials in lists that two threads must not touch at once. That
+## gave the odd "Parameter "t" is null" in tests, so there it all happens in turn.
+static var reads_ahead := DisplayServer.get_name() != "headless"
+
+## Compiled already. Kept, so that none is compiled twice.
+static var _compiled: Dictionary[String, Resource] = {}
 
 ## What is added to the tree: the floor, or the lit scene holding it.
 var _holder: Node3D
+var _reader: Thread
+var _to_come: Array[Piece] = []
+var _lightmap: Node
+var _clearing := false
+var _old: Node3D # Out of the tree, and being freed.
+var _is_reading := false
+var _at_once := false
+var _doing := ""
+var _budget := BUDGET
+var _slice_began := 0
+var _came: Dictionary[Node, bool] = {} # The pieces that are in, some still in their _ready,
+# and how many of those are waiting.
+var _waiting := 0
+var _step_began := 0
+var _longest_step := 0
+
+
+## A part of the floor that waits for its turn to be added.
+class Piece:
+	var node: Node
+	var parent: Node
+	var owner: Node
+
+
+## A floor as the reading thread hands it over.
+class Reading:
+	var holder: Node3D
+	var root: Node3D
+	var lightmap: Node
+	var is_stale := false
+	var pieces: Array[Piece] = []
+	var kept: Array[Resource] = [] # Read ahead for the props to find as they come in.
+
+	## Leaves the bare floor and lists the rest in the order to add it. Props come
+	## after everything they stand on or belong to, such as walls, doors and what
+	## was added by hand in floor.tscn.
+	func take_apart() -> void:
+		var last: Array[Piece] = []
+		for group: Node in FloorManager._groups_of(root):
+			var is_shell := String(group.name) not in LATE
+			for node: Node in group.get_children():
+				var piece := Piece.new()
+				piece.node = node
+				piece.parent = group
+				piece.owner = node.owner
+				node.owner = null
+				group.remove_child(node)
+				(pieces if is_shell else last).append(piece)
+		for node: Node in root.get_children():
+			if node.name != &"Generated":
+				var piece := Piece.new()
+				piece.node = node
+				piece.parent = root
+				piece.owner = node.owner
+				node.owner = null
+				root.remove_child(node)
+				pieces.append(piece)
+		pieces.append_array(last)
 
 
 ## The manager whose floor holds a node, or null.
@@ -34,21 +126,140 @@ static func containing(node: Node) -> FloorManager:
 	return parent as FloorManager
 
 
+func _ready() -> void:
+	get_tree().process_frame.connect(_frame.emit)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE: # Closed in the middle of a ride.
+		if _reader != null and _reader.is_started():
+			while _reader.is_alive(): # It may be waiting for the renderer, which waits for us.
+				RenderingServer.force_sync()
+				OS.delay_msec(1)
+			var found := _reader.wait_to_finish() as Reading
+			if found != null and is_instance_valid(found.holder):
+				found.holder.free()
+				_to_come = found.pieces
+				_lightmap = found.lightmap
+		for piece: Piece in _to_come:
+			if is_instance_valid(piece.node):
+				piece.node.free()
+		if is_instance_valid(_lightmap) and not _lightmap.is_inside_tree():
+			_lightmap.free()
+		if is_instance_valid(_old):
+			_old.free()
+		if _loading == self:
+			_loading = null
+			_when_complete.clear()
+
+
+## Calls something once the floor being loaded is complete and has its saved state
+## back, or at the end of this frame if no floor is loading.
+##
+## Props come in a few at a time while the elevator moves, so a prop's _ready
+## cannot count on the props after it. This is the place to look for them.
+static func when_complete(action: Callable) -> void:
+	if _loading == null:
+		action.call_deferred()
+	else:
+		_when_complete.append(action)
+
+
+## For a prop whose _ready takes long: `await FloorManager.breathe(self)` between
+## its parts lets a frame pass when one is due. Nothing else comes in or is
+## restored before that _ready is done. Outside a ride it does not wait, and
+## neither does it for a prop inside another, which would not wait for it.
+static func breathe(prop: Node) -> void:
+	if _loading == null or not _loading._came.has(prop):
+		return
+	_loading._waiting += 1
+	_loading._longest_step = maxi(_loading._longest_step, Time.get_ticks_usec() - _loading._step_began)
+	await _loading._breathe()
+	_loading._step_began = Time.get_ticks_usec()
+	_loading._waiting -= 1
+
+
+## Waits until the floor is complete, or a frame if none is being loaded.
+static func completed(prop: Node) -> void:
+	await prop.get_tree().process_frame
+	while _loading != null and _loading.is_ancestor_of(prop):
+		await prop.get_tree().process_frame
+
+
+## A node and the others under its parent, with those that have not come in yet.
+static func siblings(node: Node) -> Array[Node]:
+	var result := node.get_parent().get_children()
+	if _loading != null:
+		for piece: Piece in _loading._to_come:
+			if piece.parent == node.get_parent():
+				result.append(piece.node)
+	return result
+
+
 func unload_floor() -> void:
-	if floor_root == null:
+	if floor_root == null or not is_complete:
 		return
 	capture()
-	remove_child(_holder)
-	_holder.queue_free()
+	remove_child(_holder) # First, as leaving props may still ask where they are.
+	_let_go().queue_free()
+
+
+## Unloads the floor over several frames, so the elevator keeps moving.
+func clear_floor() -> void:
+	while _loading != null or _clearing or _is_reading:
+		await _frame
+	if floor_root == null or not is_complete:
+		return
+	_clearing = true
+	_doing = "saving"
+	capture()
+	await _breathe(true)
+	_doing = "taking out the old floor"
+	remove_child(_holder) # First, as leaving props may still ask where they are.
+	_old = _let_go()
+	_begin_slice(RIDE_BUDGET)
+	await _breathe(true)
+	await _free_old()
+
+
+func _free_old() -> void:
+	_clearing = true
+	_doing = "freeing"
+	# Freeing a floor in one go takes about as long as building it.
+	var pieces: Array[Node] = _groups_of(_old)
+	pieces.reverse()
+	for group: Node in pieces:
+		for i: int in range(group.get_child_count() - 1, -1, -1):
+			group.get_child(i).free()
+			await _breathe()
+	_old.free()
+	_old = null
+	_clearing = false
+
+
+func _let_go() -> Node3D:
+	var old := _holder
 	_holder = null
 	floor_root = null
+	is_complete = false
 	level = 0
 	base = 0
-	changed.emit()
+	if not _at_once: # Then the next floor is there before anybody hears of it.
+		changed.emit()
+	return old
 
 
-## Loads a level in the background. Returns false if it cannot be loaded.
-func load_floor(new_level: int) -> bool:
+## Loads a level in the background and adds it a little at a time. Returns false
+## if it cannot be loaded. During a ride, each frame is kept short. Otherwise
+## nobody is moving, and it takes longer steps to be done sooner.
+##
+## With `at_once` the old floor stays until the new one has been read, and then they
+## change places within one frame, for a player who walks from one to the other.
+## That frame is as long as the whole floor takes to add, so keep such floors small.
+## `changed` is emitted once, with the new floor in place.
+func load_floor(new_level: int, riding := false, at_once := false) -> bool:
+	while _loading != null or _clearing or _is_reading: # One at a time.
+		await _frame
 	var stop := Building.stop_at(new_level)
 	if stop.is_empty():
 		push_error("No elevator stop at level %d" % new_level)
@@ -56,49 +267,197 @@ func load_floor(new_level: int) -> bool:
 	if new_level != level and holds(new_level):
 		level = new_level
 		return true
-	var lit := Building.lit_path(stop.floor)
-	var is_lit := ResourceLoader.exists(lit)
-	var path := lit if is_lit else Building.scene_path(stop.floor)
-	if ResourceLoader.load_threaded_request(path) != OK:
+	_is_reading = true # The old floor goes on as usual meanwhile.
+	_doing = "reading"
+	var found: Reading
+	if reads_ahead:
+		_reader = Thread.new()
+		_reader.start(_read.bind(String(stop.floor)))
+		while _reader.is_alive():
+			await _frame
+		found = _reader.wait_to_finish() as Reading
+		_reader = null
+	else:
+		found = _read(stop.floor)
+	_is_reading = false
+	if found.holder == null:
 		return false
-	while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-		await get_tree().process_frame
-	var scene := ResourceLoader.load_threaded_get(path) as PackedScene
-	if scene == null:
-		return false
-	var holder := scene.instantiate() as Node3D
-	if is_lit and not _is_current(holder, stop.floor):
+	if found.is_stale:
 		push_warning("Floor %s changed since it was baked. Run scripts/bake %s." % [stop.floor, stop.floor])
-		holder.free()
-		is_lit = false
-		holder = (load(Building.scene_path(stop.floor)) as PackedScene).instantiate() as Node3D
-	unload_floor()
+	_at_once = at_once # From here to `changed`, _breathe() then never waits.
+	if at_once and is_complete:
+		capture()
+		remove_child(_holder)
+		_old = _let_go()
+	else:
+		unload_floor()
+	_loading = self
+	_doing = "adding"
+	_begin_slice(RIDE_BUDGET if riding else BUDGET)
 	level = new_level
 	base = Building.base_of(new_level)
-	_holder = holder
-	floor_root = _holder.get_node(^"Floor") as Node3D if is_lit else _holder
+	coming.emit()
+	_holder = found.holder
+	floor_root = found.root
 	_holder.position.y = Building.elevation(base)
+	_holder.process_mode = Node.PROCESS_MODE_DISABLED # Nothing runs until all is there.
+	_to_come = found.pieces
+	_lightmap = found.lightmap
 	add_child(_holder)
-	Cctv.install(floor_root, stop.floor)
-	_restore()
+	while not _to_come.is_empty():
+		await _breathe()
+		var piece: Piece = _to_come.pop_front()
+		_came[piece.node] = true
+		_longest_step = 0
+		_step_began = Time.get_ticks_usec()
+		piece.parent.add_child(piece.node)
+		piece.node.owner = piece.owner
+		while _waiting > 0:
+			await _frame
+		added.emit(piece.node, maxi(_longest_step, Time.get_ticks_usec() - _step_began))
+	while _waiting > 0:
+		await _frame
+	_doing = "hanging cameras"
+	await Cctv.install(floor_root, stop.floor, _breathe)
+	_doing = "restoring"
+	var saved: Dictionary = Save.section("floors").get(str(base), {})
+	for node: Node in _persistent():
+		await _breathe()
+		var key := String(floor_root.get_path_to(node))
+		if saved.has(key):
+			node.call(&"restore", saved[key])
+	_doing = "completing"
+	while not _when_complete.is_empty():
+		await _breathe()
+		var action: Callable = _when_complete.pop_front()
+		if action.is_valid():
+			action.call()
+	await _breathe(true)
+	_doing = "lighting"
+	if _lightmap != null: # It looks for its meshes once, as it comes in.
+		_holder.add_child(_lightmap)
+		_lightmap.owner = _holder
+		_lightmap = null
+		await _breathe(true)
+	Shapes.forget()
+	_came.clear()
+	_doing = "waking"
+	_holder.process_mode = Node.PROCESS_MODE_INHERIT
+	is_complete = true
+	_loading = null
 	# Set here, because only tall floors have something to hide behind.
 	get_viewport().use_occlusion_culling = floor_root.find_child("Occluder", true, false) != null
+	_at_once = false
 	changed.emit()
+	if _old != null:
+		_begin_slice(RIDE_BUDGET)
+		_free_old()
 	# Let physics see the new floor before anyone stands on it.
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	return true
 
 
+## Everything that needs no scene tree, on a thread of its own. That includes the
+## `prepare()` of props that have one, for work that would hold up a frame. It runs
+## before _ready and outside the tree.
+static func _read(floor_id: String) -> Reading:
+	var found := Reading.new()
+	if reads_ahead:
+		compile(floor_id)
+		# A floor's many props are read side by side, and the floor then finds them.
+		var paths: Array[String] = []
+		for entry: String in ResourceLoader.get_dependencies("res://floors/%s/generated.tscn" % floor_id):
+			paths.append(entry.get_slice("::", 2) if "::" in entry else entry)
+		for path: String in Building.read_json(LOADS).get(floor_id, []):
+			if path not in paths and ResourceLoader.exists(path):
+				paths.append(path)
+		found.kept = _read_together(paths)
+	var lit := Building.lit_path(floor_id)
+	if ResourceLoader.exists(lit):
+		var scene := load(lit) as PackedScene
+		if scene != null:
+			found.holder = scene.instantiate() as Node3D
+			# Old baked light would sit in the wrong places, so a changed floor does without.
+			if OS.has_feature("editor") and found.holder.get_meta(&"bake_key", "") != Building.bake_key(floor_id):
+				found.is_stale = true
+				found.holder.free()
+				found.holder = null
+	if found.holder != null:
+		found.root = found.holder.get_node(^"Floor") as Node3D
+		found.lightmap = found.holder.get_node_or_null(^"Lightmap")
+		if found.lightmap != null:
+			found.lightmap.owner = null
+			found.holder.remove_child(found.lightmap)
+	else:
+		var scene := load(Building.scene_path(floor_id)) as PackedScene
+		if scene == null:
+			return found
+		found.holder = scene.instantiate() as Node3D
+		found.root = found.holder
+	for node: Node in found.root.find_children("*", "Node3D", true, false):
+		if node.has_method(&"prepare"):
+			node.call(&"prepare")
+	found.take_apart()
+	return found
+
+
+## Compiles the shaders a floor will ask for. Godot does not draw while it compiles
+## one, for up to 0.1 s, so this takes them one by one and lets it draw in between.
+## On several threads they take as long, and nothing is drawn until all are done.
+static func compile(floor_id: String) -> void:
+	var looks := load(LOOKS)
+	for path: String in looks.get_meta(&"shaders").get(floor_id, []):
+		if ResourceLoader.exists(path):
+			_compile(path, load(path))
+	var kinds: Array = looks.get_meta(&"looks")
+	for i: int in looks.get_meta(&"floors").get(floor_id, []):
+		_compile("look %d" % i, kinds[i])
+
+
+static func _compile(id: String, what: Resource) -> void:
+	if not _compiled.has(id):
+		what.get_rid()
+		_compiled[id] = what
+		OS.delay_msec(10)
+
+
+## Reads a few files at a time. Asking for all at once would fill Godot's queue, and
+## whatever the main thread asks of the same threads would wait behind them.
+static func _read_together(paths: Array[String]) -> Array[Resource]:
+	var result: Array[Resource] = []
+	var asked: Array[String] = []
+	for i: int in paths.size() + READERS:
+		if i < paths.size() and ResourceLoader.load_threaded_request(paths[i]) == OK:
+			asked.append(paths[i])
+		if asked.size() >= READERS or (i >= paths.size() and not asked.is_empty()):
+			result.append(ResourceLoader.load_threaded_get(asked.pop_front()))
+	return result
+
+
+## Lets a frame pass if this one has done its share, or in any case with `always`.
+func _breathe(always := false) -> void:
+	if _at_once and not _clearing:
+		return
+	if always or Time.get_ticks_usec() - _slice_began > _budget:
+		await _frame
+		_slice_began = Time.get_ticks_usec()
+
+
+func _begin_slice(budget: int) -> void:
+	_budget = budget
+	_slice_began = Time.get_ticks_usec()
+
+
 ## True if a level is a storey of the loaded floor.
 func holds(other: int) -> bool:
-	return floor_root != null and Building.base_of(other) == base \
+	return is_complete and Building.base_of(other) == base \
 			and Building.stop_at(other).get("floor") == Building.stop_at(level).floor
 
 
 ## Notices when the player has taken the stairs.
 func follow(player: Player) -> void:
-	if floor_root == null or not player.is_on_floor():
+	if not is_complete or not player.is_on_floor():
 		return
 	for stop: Dictionary in Building.storeys(Building.stop_at(level).floor):
 		var there := base + int(stop.get("storey", 0))
@@ -108,20 +467,20 @@ func follow(player: Player) -> void:
 			return
 
 
-## Old baked light would sit in the wrong places, so a changed floor does without.
-func _is_current(holder: Node3D, floor_id: String) -> bool:
-	return not OS.has_feature("editor") or holder.get_meta(&"bake_key", "") == Building.bake_key(floor_id)
-
-
 ## Call when the player can see the floor.
 func announce() -> void:
 	Facts.announce(&"floor_entered", str(level), {"floor": Building.stop_at(level).floor})
 	floor_entered.emit(level)
 
 
+## What the loading is at, for measuring.
+func doing() -> String:
+	return _doing if _loading == self or _clearing or _is_reading else "resting"
+
+
 ## Copies the loaded floor's state into the save.
 func capture() -> void:
-	if floor_root == null:
+	if not is_complete: # A floor half there would forget the other half.
 		return
 	var state := {}
 	for node: Node in _persistent():
@@ -129,14 +488,15 @@ func capture() -> void:
 	Save.section("floors")[str(base)] = state
 
 
-func _restore() -> void:
-	var state: Dictionary = Save.section("floors").get(str(base), {})
-	for node: Node in _persistent():
-		var key := String(floor_root.get_path_to(node))
-		if state.has(key):
-			node.call(&"restore", state[key])
-
-
 func _persistent() -> Array[Node]:
 	return get_tree().get_nodes_in_group(PERSIST).filter(
 			func(node: Node) -> bool: return floor_root.is_ancestor_of(node))
+
+
+## The nodes that hold a floor's walls, props, lights and so on. The holder of a
+## lit floor will do as well.
+static func _groups_of(root: Node) -> Array[Node]:
+	var generated := root.get_node_or_null(^"Generated")
+	if generated == null:
+		generated = root.get_node_or_null(^"Floor/Generated")
+	return generated.get_children() if generated != null else [] as Array[Node]

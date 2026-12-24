@@ -32,7 +32,7 @@ func _ready() -> void:
 	part(quad, Vector3(0, 0, 0.0395))
 	if picture == HOTEL:
 		HotelBehindBack.whenever(self, 3.0, Vector3(0, 0, 0.05), _move_window)
-		_move_window.call_deferred()
+		FloorManager.when_complete(_move_window)
 
 
 func _sheet() -> SubViewport:

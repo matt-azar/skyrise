@@ -23,9 +23,9 @@ func _ready() -> void:
 	cylinder(0.003, 0.5, Vector3(0, -0.25, 0), "brass", _chain)
 	lathe([Vector2(0, 0), Vector2(0.014, 0.012), Vector2(0.02, 0.05), Vector2(0.01, 0.1), Vector2(0, 0.105)], Vector3(0, -0.6, 0), "#5a3a24 r0.6", _chain)
 	handle("Pull the chain", Vector3(0.16, 0.6, 0.14), Vector3(0.07, -0.4, 0.08), func(_player: Player) -> void: call_out(3))
-	(func() -> void:
+	FloorManager.when_complete(func() -> void:
 		for shop: Node in get_tree().get_nodes_in_group(&"mall_clocks"):
-			shop.connect(&"struck", call_out)).call_deferred()
+			shop.connect(&"struck", call_out))
 
 
 func call_out(times: int) -> void:

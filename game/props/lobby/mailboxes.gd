@@ -38,6 +38,7 @@ class Box:
 func _ready() -> void:
 	remember()
 	_doors = _many(_door_mesh(), COLUMNS * ROWS)
+	await FloorManager.breathe(self)
 	for i: int in COLUMNS * ROWS:
 		_doors.multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY, _center(i)))
 	for id: String in Lobby.data().mailboxes:
@@ -51,7 +52,9 @@ func _ready() -> void:
 		box.handle = handle("", Vector3(DOOR.x, DOOR.y, 0.03), Vector3(DOOR.x / 2.0, 0, 0.01), func(_player: Player) -> void:
 			set_open(box.number, not box.is_open), box.hinge)
 		_describe(box)
+		await FloorManager.breathe(self)
 	_keys = _many(_key_mesh(), _keyed.size())
+	await FloorManager.breathe(self)
 	for i: int in _keyed.size():
 		_keys.multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY, _center(_keyed[i] - FIRST)))
 	# One thing to look at, with a shape for each locked door.
@@ -274,7 +277,9 @@ func _draw_numbers() -> void:
 			text.curve_step = 4.0
 			text.material = Blocks.material("#17130b r0.6")
 			var plain := ArrayMesh.new()
-			plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, text.get_mesh_arrays())
+			var arrays := Shapes.arrays_of(text)
+			plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			Shapes.know(plain, arrays)
 			plain.surface_set_material(0, text.material)
 			_digits[number] = plain
 		Lobby.add_to(tools, _digits[number], Transform3D(Basis.IDENTITY, _center(i) + Vector3(0, 0.081, 0.0085)))

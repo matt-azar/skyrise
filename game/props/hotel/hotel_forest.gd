@@ -88,23 +88,38 @@ func _ready() -> void:
 	_bark.set_shader_parameter(&"moss", 0.42)
 	_bark.set_shader_parameter(&"tint", Color(0.66, 0.68, 0.66))
 	_needles = shade("hotel_forest", {"picture": load("res://art/textures/hotel_odd/bough.png"), "cut": 0.45, "sway": 0.05, "leaf": true, "ground": global_position.y, "tint": Color(0.8, 0.85, 0.8)})
-	_grow_ground()
-	_grow_trees()
-	_grow_small_things()
+	await _grow_ground()
+	await FloorManager.breathe(self)
+	await _grow_trees()
+	await FloorManager.breathe(self)
+	await _grow_small_things()
+	await FloorManager.breathe(self)
 	_add_sky()
+	await FloorManager.breathe(self)
 	_add_door_frame()
 	_add_stream_sound()
 	_add_bed()
+	await FloorManager.breathe(self)
 	_add_fire()
+	await FloorManager.breathe(self)
 	_add_tent()
+	await FloorManager.breathe(self)
 	_add_owl()
+	await FloorManager.breathe(self)
 	_add_radio()
+	await FloorManager.breathe(self)
 	_add_mushrooms()
+	await FloorManager.breathe(self)
 	_add_carving()
+	await FloorManager.breathe(self)
 	_add_lantern()
+	await FloorManager.breathe(self)
 	_add_window()
+	await FloorManager.breathe(self)
 	join(scenery)
+	await FloorManager.breathe(self)
 	_add_flies()
+	await FloorManager.breathe(self)
 	var middle := global_position.y
 	shade_all(&"east_gap", Vector4(3.525, 4.475, middle - 0.5, middle + 2.1))
 	shade_all(&"ground", middle)
@@ -245,11 +260,13 @@ func _grow_ground() -> void:
 			var step := 0.12
 			tool.set_normal(Vector3(ground_at(x - step, z) - ground_at(x + step, z), 2.0 * step, ground_at(x, z - step) - ground_at(x, z + step)).normalized())
 			tool.add_vertex(_on_ground(x, z))
+		await FloorManager.breathe(self)
 	for j: int in zs.size() - 1:
 		for i: int in xs.size() - 1:
 			var a := j * xs.size() + i
 			for k: int in [a, a + 1, a + xs.size(), a + 1, a + xs.size() + 1, a + xs.size()]:
 				tool.add_index(k)
+		await FloorManager.breathe(self)
 	stand(tool.commit(), shade("hotel_forest_ground", {"litter": _picture("odd_forest/color"), "litter_bumps": _picture("odd_forest/normal"),
 			"moss": _picture("odd_moss/color"), "carpet": _picture("hotel_carpet/color")}))
 	# The stream.
@@ -294,7 +311,9 @@ func _steps(low: float, high: float) -> PackedFloat32Array:
 
 func _grow_trees() -> void:
 	var trunks: Array[Mesh] = [_trunk(10, 11, 17.0, 5), _trunk(9, 10, 19.0, 7)]
+	await FloorManager.breathe(self)
 	var crowns: Array[Mesh] = [_crown(3.3, 17.0, 40, 2.5), _crown(3.9, 19.0, 44, 2.8)]
+	await FloorManager.breathe(self)
 	var by_kind: Array[Array] = [[] as Array[Transform3D], [] as Array[Transform3D]]
 	var shadow := StandardMaterial3D.new()
 	for i: int in NEAR.size():
@@ -311,15 +330,19 @@ func _grow_trees() -> void:
 		caster.material = shadow
 		var node := part(caster, Vector3(tree.x, 1.8, tree.y), scenery)
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		await FloorManager.breathe(self)
 	for kind: int in 2:
 		crowd(trunks[kind], _bark, by_kind[kind])
 		crowd(crowns[kind], _needles, by_kind[kind])
+		await FloorManager.breathe(self)
 	var far_trunks: Array[Transform3D] = []
 	var saplings: Array[Transform3D] = []
 	var spots: Array[Vector2] = []
 	var tries := 0
 	while spots.size() < 330 and tries < 9000:
 		tries += 1
+		if tries % 50 == 0:
+			await FloorManager.breathe(self)
 		var way := _dice.randf() * TAU
 		var far := sqrt(_dice.randf()) * 44.0
 		var at := Vector2(-15.0, 8.15) + Vector2.from_angle(way) * far
@@ -338,8 +361,10 @@ func _grow_trees() -> void:
 		else:
 			basis = Basis(Vector3(_dice.randf_range(-1, 1), 0, _dice.randf_range(-1, 1)).normalized(), _dice.randf() * 0.035) * basis
 			far_trunks.append(Transform3D(basis.scaled(Vector3(wide, _dice.randf_range(0.75, 1.15), wide)), _on_ground(at.x, at.y, -0.05)))
+	await FloorManager.breathe(self)
 	crowd(_trunk(7, 6, 18.0, 3), _bark, far_trunks)
 	crowd(_crown(4.2, 18.0, 30, 2.7), _needles, far_trunks)
+	await FloorManager.breathe(self)
 	for at: Vector3 in [Vector3(-19.4, 0.8, 3.4), Vector3(-19.3, 1.1, 8.0), Vector3(-10.7, 0.7, 5.6), Vector3(-10.6, 1.0, 8.6), Vector3(-10.6, 0.8, 12.4),
 			Vector3(-16.7, 0.9, 2.0), Vector3(-13.9, 0.6, 1.95), Vector3(-19.3, 0.9, 14.1), Vector3(-17.2, 0.8, 14.4), Vector3(-13.6, 1.1, 14.5), Vector3(-10.7, 1.15, 14.5)]:
 		saplings.append(Transform3D(Basis(Vector3.UP, at.x * 3.0).scaled(Vector3.ONE * at.y), _on_ground(at.x, at.z)))
@@ -441,6 +466,7 @@ func _grow_small_things() -> void:
 		var from := model.mesh.surface_get_material(0) as BaseMaterial3D
 		crowd(model.mesh, shade("hotel_forest", {"picture": from.albedo_texture, "cut": 0.4, "leaf": true, "tint": Color(0.75, 0.85, 0.65)}), places)
 		model.free()
+		await FloorManager.breathe(self)
 	for rock: Array in [["03", Vector3(-14.4, 0, 7.35), 0.34, 1.0], ["03", Vector3(-12.2, 0, 9.25), 0.42, 2.2], ["06", Vector3(-19.1, 0, 6.5), 0.55, 0.6], ["03", Vector3(-16.7, 0, 6.6), 0.5, 4.0],
 			["06", Vector3(-10.9, 0, 9.7), 0.5, 2.0], ["03", Vector3(-19.2, 0, 13.0), 0.6, 3.0]]:
 		var model := _model_mesh("rock_moss_set_01", "rock_moss_set_01_rock" + rock[0])
@@ -451,6 +477,7 @@ func _grow_small_things() -> void:
 		_dress_one(model, {"moss": 0.25})
 		if float(rock[2]) > 0.45:
 			block(Vector3(1.3, 1.0, 1.3) * float(rock[2]), Vector3(at.x, 0.2, at.z), rock[3])
+		await FloorManager.breathe(self)
 
 
 func _dress_one(model: MeshInstance3D, more: Dictionary) -> void:

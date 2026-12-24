@@ -45,7 +45,7 @@ func _ready() -> void:
 	for candidate: Dictionary in _rooms:
 		_grounds.append(Building.lift("hotel", candidate.get("storey", 0)))
 	_add_locks()
-	_start.call_deferred()
+	FloorManager.when_complete(_start)
 
 
 func _start() -> void:

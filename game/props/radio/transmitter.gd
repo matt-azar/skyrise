@@ -67,7 +67,7 @@ func _ready() -> void:
 	_hum = loop("loop_radio_hum", Vector3(0, 1.0, 0.3), -14.0, 13.0)
 	_hum.play()
 	_show(true)
-	_find_air.call_deferred()
+	FloorManager.when_complete(_find_air)
 
 
 func capture() -> Variant:

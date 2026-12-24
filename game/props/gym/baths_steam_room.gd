@@ -62,7 +62,7 @@ func _show(instant: bool) -> void:
 	GymBaths.set_steam(_jet, [0.0, 0.6, 1.0][valve])
 	_hiss.volume_db = -16.0 if valve == 1 else -8.0
 	if valve > 0:
-		_hiss.play.call_deferred()
+		FloorManager.when_complete(_hiss.play)
 	else:
 		_hiss.stop()
 	if instant:

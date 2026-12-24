@@ -40,7 +40,7 @@ func _ready() -> void:
 	_station.began.connect(_sit)
 	_station.finished.connect(func() -> void: Captions.offer(self, []))
 	_station.pressed.connect(_on_pressed)
-	count_again.call_deferred()
+	FloorManager.when_complete(count_again)
 
 
 func count_again() -> void:

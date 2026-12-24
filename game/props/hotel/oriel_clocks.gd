@@ -27,16 +27,21 @@ var _hand_clock := 0.0
 
 func _ready() -> void:
 	_lay_out()
-	_build_faces()
+	await FloorManager.breathe(self)
+	await _build_faces()
+	await FloorManager.breathe(self)
 	_hours = _hands(Vector3(0.09, 0.5, 0.012), 0.42, "#1a1614 r0.5")
+	await FloorManager.breathe(self)
 	_minutes = _hands(Vector3(0.055, 0.78, 0.012), 0.42, "#1a1614 r0.5")
+	await FloorManager.breathe(self)
 	_bobs = _hands(Vector3(0.05, 1.0, 0.02), 0.0, "hotel_gold", _swingers.size())
+	await FloorManager.breathe(self)
 	_ticking = loop("loop_hotel_clocks", Vector3(0, 1.6, 0), -5.0, 13.0)
 	begin_story()
 	_show_time(7.4)
 	_swing_bobs(0.0)
 	set_process(false)
-	_ticking.play.call_deferred()
+	FloorManager.when_complete(_ticking.play)
 
 
 ## Seventeen over the bed and twenty-three along the other wall, all sizes,
@@ -89,6 +94,7 @@ func _build_faces() -> void:
 			var stroke := BoxMesh.new()
 			stroke.size = Vector3(radius * (0.05 if long else 0.025), radius * (0.17 if long else 0.1), 0.002)
 			_add(tools, "marble_black", stroke, _spots[i] * Transform3D(Basis(Vector3.BACK, -TAU * mark / 12.0), Vector3(sin(TAU * mark / 12.0), cos(TAU * mark / 12.0), 0) * radius * 0.74 + Vector3(0, 0, 0.0285)))
+		await FloorManager.breathe(self)
 	var mesh := ArrayMesh.new()
 	for id: String in tools:
 		tools[id].commit(mesh)
@@ -100,11 +106,10 @@ func _add(tools: Dictionary[String, SurfaceTool], id: String, shape: Mesh, at: T
 		tools[id] = SurfaceTool.new()
 		tools[id].begin(Mesh.PRIMITIVE_TRIANGLES)
 		tools[id].set_material(Blocks.material(id))
-	var arrays := shape.surface_get_arrays(0)
+	var arrays := Shapes.arrays_of(shape)
 	for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 		arrays[extra] = null
-	var plain := ArrayMesh.new()
-	plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var plain := LooseMesh.of(arrays)
 	tools[id].append_from(plain, 0, at)
 
 

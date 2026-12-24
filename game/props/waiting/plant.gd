@@ -16,7 +16,7 @@ var _busy := false
 func _ready() -> void:
 	_touch = handle("Touch the leaves", Vector3(0.6, 1.0, 0.6), Vector3(0, 0.85, 0), _on_used)
 	cylinder(0.164, 0.01, Vector3(0, 0.312, 0), "#2c2018 r1" if real else "#5a4a38 r1")
-	_grow.call_deferred()
+	FloorManager.when_complete(_grow)
 
 
 func _grow() -> void:

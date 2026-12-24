@@ -15,7 +15,7 @@ func _ready() -> void:
 	_handle = handle("Take the lantern", Vector3(0.24, 0.46, 0.24), Vector3(0, -0.18, 0.1), _on_used)
 	Blocks.light_from_probes(self)
 	if Hands.has(self, ID):
-		_show.call_deferred(false)
+		FloorManager.when_complete(_show.bind(false))
 
 
 func _on_used(player: Player) -> void:

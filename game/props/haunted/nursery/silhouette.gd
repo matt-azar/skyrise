@@ -28,7 +28,7 @@ func _ready() -> void:
 		if away() < 12.0:
 			_cut.scale.x = -_cut.scale.x)
 	if who == "pip":
-		_listen.call_deferred()
+		FloorManager.when_complete(_listen)
 
 
 func _listen() -> void:

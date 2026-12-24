@@ -108,7 +108,7 @@ func _hang_up() -> void:
 	_receiver.show()
 	_tone.stop()
 	_voice.quiet()
-	_click_down.call_deferred()
+	FloorManager.when_complete(_click_down)
 
 
 func _click_down() -> void:

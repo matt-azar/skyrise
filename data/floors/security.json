@@ -304,6 +304,7 @@
     {"id": "t4_rib_23", "from": [12.4, -1.6325], "to": [14.52, -1.9116], "material": "security_green", "thickness": 0.16, "height": 5.2, "storey": 3}
   ],
   "props": [
+    {"id": "net", "kind": "sec_net", "at": [3.2, -3]},
     {"id": "passage_1_00", "kind": "sec_passage", "at": [12.4, 0], "yaw": -90.0},
     {"id": "cell_1_01", "kind": "sec_cell", "at": [12.9917, 3.4811], "yaw": -105.0},
     {"id": "cell_1_02", "kind": "sec_cell", "at": [11.648, 6.725], "yaw": -120.0},
@@ -400,7 +401,6 @@
     {"id": "cell_4_21", "kind": "sec_cell", "at": [9.5106, -9.5106], "yaw": -45.0, "storey": 3},
     {"id": "cell_4_22", "kind": "sec_cell", "at": [11.648, -6.725], "yaw": -60.0, "storey": 3},
     {"id": "cell_4_23", "kind": "sec_cell", "at": [12.9917, -3.4811], "yaw": -75.0, "storey": 3},
-    {"id": "net", "kind": "sec_net", "at": [3.2, -3]},
     {"id": "wall", "kind": "sec_wall", "at": [0, 0]},
     {"id": "inlay", "kind": "sec_inlay", "at": [0, 0]},
     {"id": "break_sign", "kind": "sec_intake_print", "at": [15.9, 4.49], "y": 2.38, "yaw": 180, "set": {"plate": 10, "measure": 0.95}},

@@ -104,12 +104,12 @@ func _hint() -> void:
 func _key(event: InputEvent) -> bool:
 	var look := inside()[_reader.page]
 	if look[0] != "form":
-		_after_key.call_deferred()
+		FloorManager.when_complete(_after_key)
 		return false
 	var form: String = look[1]
 	var question := _next_question(form, look[2], WaitingSheet.PER_PAGE)
 	if question < 0:
-		_after_key.call_deferred()
+		FloorManager.when_complete(_after_key)
 		return false
 	var facts: Dictionary = _questions(form)[question]
 	if facts.has("type"):
@@ -130,7 +130,7 @@ func _key(event: InputEvent) -> bool:
 	if key != null and key.pressed and not key.echo and key.physical_keycode in [KEY_0, KEY_KP_0]:
 		_write(form, question, "-")
 		return true
-	_after_key.call_deferred()
+	FloorManager.when_complete(_after_key)
 	return false
 
 

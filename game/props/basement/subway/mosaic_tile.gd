@@ -16,7 +16,7 @@ func _ready() -> void:
 		sound("subway_tile_set", Vector3.ZERO, -12.0)
 		Hands.of(player).take(MOSAIC.held()))
 	if Hands.has(self, MOSAIC.ID):
-		show_it.call_deferred(false)
+		FloorManager.when_complete(show_it.bind(false))
 
 
 func show_it(here: bool) -> void:

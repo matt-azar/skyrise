@@ -28,7 +28,7 @@ func _ready() -> void:
 	_second = pivot(Vector3(0.44, -0.19, 0.105))
 	box(Vector3(0.004, 0.03, 0.002), Vector3(0, 0.012, 0), "#c23a2c r0.4", _second)
 	_tick = loop("loop_hotel_tick", Vector3(0, 0, 0.1), -18.0, 6.0)
-	_tick.play.call_deferred()
+	FloorManager.when_complete(_tick.play)
 	handle("Set it back to zero", Vector3(1.0, 0.5, 0.12), Vector3(0, 0, 0.06), func(_player: Player) -> void:
 		for label: Label3D in _digits:
 			label.text = "0"

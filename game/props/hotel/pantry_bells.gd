@@ -33,7 +33,7 @@ func _ready() -> void:
 			else:
 				Captions.say(self, "Room %s wants nothing just now." % number)
 			_show())
-	_connect.call_deferred()
+	FloorManager.when_complete(_connect)
 	_show()
 
 

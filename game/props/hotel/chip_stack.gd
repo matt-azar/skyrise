@@ -93,6 +93,6 @@ static func _build() -> ArrayMesh:
 	for i: int in 6:
 		var block := BoxMesh.new()
 		block.size = Vector3(0.008, HIGH * 0.96, 0.004)
-		tool.append_from(block, 0, Transform3D(Basis(Vector3.UP, TAU * i / 6), Vector3.ZERO) * Transform3D(Basis.IDENTITY, Vector3(0, HIGH * 0.48, RADIUS - 0.0014)))
+		tool.append_from(Shapes.loose(block), 0, Transform3D(Basis(Vector3.UP, TAU * i / 6), Vector3.ZERO) * Transform3D(Basis.IDENTITY, Vector3(0, HIGH * 0.48, RADIUS - 0.0014)))
 	tool.set_material(Blocks.material("#efe6cf r0.4"))
 	return tool.commit(mesh)

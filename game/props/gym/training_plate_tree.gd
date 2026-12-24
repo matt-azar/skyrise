@@ -18,7 +18,7 @@ func _ready() -> void:
 		_hung[pounds] = pivot(Vector3(peg.y * 0.05, peg.x, 0))
 		var radius: float = GymIron.PLATES[pounds][0]
 		GymOffer.add(self, Vector3(0.34, radius * 1.9, radius * 1.9), Vector3(peg.y * 0.21, peg.x, 0), _ask.bind(pounds), _use.bind(pounds))
-	_tidy.call_deferred()
+	FloorManager.when_complete(_tidy)
 
 
 ## Counts what the bars kept from last time.

@@ -49,7 +49,7 @@ func restore(state: Variant) -> void:
 	asked = String(state)
 	if not asked.is_empty():
 		_show_slip()
-		_deliver.call_deferred()
+		FloorManager.when_complete(_deliver)
 
 
 func _build() -> void:

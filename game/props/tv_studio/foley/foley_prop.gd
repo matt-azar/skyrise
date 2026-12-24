@@ -294,7 +294,7 @@ func _build() -> void:
 				link.rings = 10
 				link.ring_segments = 6
 				for i: int in 20 + (strand * 7) % 5:
-					tool.append_from(link, 0, Transform3D(Basis.from_euler(Vector3(PI / 2.0, 0, 0)).rotated(Vector3.UP, i % 2 * PI / 2.0).scaled(Vector3(1, 1.4, 1)), Vector3(0, -0.02 - i * 0.043, 0)))
+					tool.append_from(Shapes.loose(link), 0, Transform3D(Basis.from_euler(Vector3(PI / 2.0, 0, 0)).rotated(Vector3.UP, i % 2 * PI / 2.0).scaled(Vector3(1, 1.4, 1)), Vector3(0, -0.02 - i * 0.043, 0)))
 				part(tool.commit(), Vector3.ZERO, chain)
 			_middle = Vector3(0, 1.05, 0)
 			_block(Vector3(0.78, 1.5, 0.3))

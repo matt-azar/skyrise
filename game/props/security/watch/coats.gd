@@ -23,7 +23,7 @@ func _ready() -> void:
 	add_child(_torch)
 	_hook = handle("", Vector3(0.2, 0.34, 0.18), Vector3(0.5, 1.58, 0.09), _use_hook)
 	_hook.name = "Torch"
-	_show.call_deferred()
+	FloorManager.when_complete(_show)
 
 
 ## The flashlight, hanging by its ring with the lens down.

@@ -37,7 +37,7 @@ func _init(tank: Tank) -> void:
 		var id := mesh.surface_get_name(surface)
 		if id not in HARD:
 			continue
-		var points: PackedVector3Array = mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]
+		var points: PackedVector3Array = Shapes.arrays_of(mesh, surface)[Mesh.ARRAY_VERTEX]
 		for point: Vector3 in points:
 			var cell := clampi(int((point.z - _from.y) / CELL), 0, _deep - 1) * _wide + clampi(int((point.x - _from.x) / CELL), 0, _wide - 1)
 			if point.y > _tops[cell]:

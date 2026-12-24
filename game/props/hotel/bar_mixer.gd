@@ -50,14 +50,18 @@ var _mat: MeshInstance3D
 
 func _ready() -> void:
 	_build_bottles()
+	await FloorManager.breathe(self)
 	_build_tools()
+	await FloorManager.breathe(self)
 	_station = station("Mix a drink", "", Vector3(1.5, 0.95, 0.3), Vector3(0, 1.38, 0.2), Vector3(0, 1.6, 1.02), Vector3(0, 1.3, -0.05))
 	_station.wants_mouse = true
 	_station.field_of_view = 54.0
 	_station.began.connect(_start)
 	_station.finished.connect(_stop)
 	_station.pressed.connect(_on_pressed)
+	await FloorManager.breathe(self)
 	_build_clock()
+	await FloorManager.breathe(self)
 	set_process(false)
 	Blocks.light_from_probes(self)
 

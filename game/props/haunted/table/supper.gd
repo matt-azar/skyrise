@@ -62,7 +62,7 @@ static func when_restored(from: Node, action: Callable) -> void:
 	if house != null and not house.is_restored:
 		house.restored.connect(action)
 	else:
-		action.call_deferred()
+		FloorManager.when_complete(action)
 
 
 static func hear(from: Node, action: Callable) -> void:

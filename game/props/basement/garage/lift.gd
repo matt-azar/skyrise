@@ -47,7 +47,7 @@ func _ready() -> void:
 	Blocks.light_from_probes(self)
 	remember()
 	set_physics_process(false)
-	_settle.call_deferred()
+	FloorManager.when_complete(_settle)
 
 
 func _settle() -> void:

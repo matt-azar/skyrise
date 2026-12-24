@@ -8,21 +8,36 @@ const STEEL := "#565a86"
 const ROCK := "#5a4a86"
 
 
-static func paint(p: Painter, lanes: Array) -> void:
+## In parts, as it takes a third of a second.
+static func paint(p: Painter, lanes: Array, course: Node) -> void:
 	_tees(p, lanes)
+	await FloorManager.breathe(course)
 	_dipper(p, lanes[1].data)
+	await FloorManager.breathe(course)
 	_mill(p)
+	await FloorManager.breathe(course)
 	_lander(p, Vector3(-18.95, 0, 7.45))
+	await FloorManager.breathe(course)
 	_slingshot(p)
+	await FloorManager.breathe(course)
 	_gantry(p)
+	await FloorManager.breathe(course)
 	_splashdown(p)
+	await FloorManager.breathe(course)
 	_pad(p)
+	await FloorManager.breathe(course)
 	_funnel(p)
+	await FloorManager.breathe(course)
 	_rainbow(p)
+	await FloorManager.breathe(course)
 	_rocks(p)
+	await FloorManager.breathe(course)
 	_hanging(p)
+	await FloorManager.breathe(course)
 	astronaut(p, Vector3(-18.75, 0, -13.3), 2.35)
+	await FloorManager.breathe(course)
 	_porthole(p)
+	await FloorManager.breathe(course)
 
 
 static func _tees(p: Painter, lanes: Array) -> void:

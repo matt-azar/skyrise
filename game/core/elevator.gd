@@ -14,6 +14,7 @@ signal arrived(level: int)
 
 const DOOR_SECONDS := 1.3
 const OPEN_SECONDS := 8.0
+const LONGEST_RIDE := 6.0
 const HALF_WIDTH := 1.1
 const CAB_FRONT := 0.95
 const CAB_HEIGHT := 2.6
@@ -35,6 +36,8 @@ var _signs: Array[Label3D] = []
 var _panel: ElevatorPanel
 var _directory: ElevatorDirectory
 var _motor: AudioStreamPlayer3D
+var _is_preparing := false
+var _is_loaded := false
 var _landings: Dictionary[int, Node3D] = {}
 var _recorder := CctvRecorder.new()
 
@@ -158,18 +161,15 @@ func ride_to(new_level: int) -> void:
 		_cancel_ride()
 		return
 	var from := level
-	if not floors.holds(new_level):
-		await record_floor() # Nobody can see the floor any more.
-		floors.unload_floor()
 	player.rumble = 0.0025
 	_run_motor(true)
+	_prepare(new_level)
 	await _travel(from, new_level)
-	var loaded := await floors.load_floor(new_level)
-	if not loaded:
+	if not _is_loaded:
 		# Go back rather than open onto nothing.
 		push_error("Level %d failed to load" % new_level)
 		await _travel(new_level, from)
-		await floors.load_floor(from)
+		await floors.load_floor(from, true)
 	player.rumble = 0.0
 	_run_motor(false)
 	Sounds.play(self, "elevator_ding", Vector3(0, 2.3, 1.0), -8.0)
@@ -180,13 +180,25 @@ func ride_to(new_level: int) -> void:
 	open_doors()
 
 
+## Changes floors while the rig is on its way.
+func _prepare(new_level: int) -> void:
+	_is_preparing = true
+	if not floors.holds(new_level):
+		await record_floor() # Nobody can see the floor any more.
+		await floors.clear_floor()
+	_is_loaded = await floors.load_floor(new_level, true)
+	_is_preparing = false
+
+
 func _travel(from: int, to: int, with_player := true) -> void:
-	var seconds := clampf(3.0 + absi(to - from) * 0.15, 4.0, 14.0)
+	var seconds := clampf(3.0 + absi(to - from) * 0.15, 4.0, LONGEST_RIDE)
 	var elapsed := 0.0
-	while elapsed < seconds:
+	while elapsed < seconds or _is_preparing:
 		await get_tree().process_frame
 		if not get_tree().paused:
-			elapsed += get_process_delta_time()
+			# Slows down near the end for a floor that is not ready, without stopping.
+			var pace := 1.0 if not _is_preparing else clampf((seconds - elapsed) / seconds * 4.0 - 0.4, 0.0, 1.0)
+			elapsed += get_process_delta_time() * pace
 		_update_signs(roundi(lerpf(from, to, smoothstep(0.0, 1.0, elapsed / seconds))))
 	var before := position.y
 	place_at(to)

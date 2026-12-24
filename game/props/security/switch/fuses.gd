@@ -48,7 +48,7 @@ func _ready() -> void:
 	_take.name = "Take"
 	_take.enabled = false
 	_show()
-	_feed.call_deferred()
+	FloorManager.when_complete(_feed)
 
 
 func _place(i: int) -> Vector3:

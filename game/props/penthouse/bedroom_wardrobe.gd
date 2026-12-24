@@ -34,6 +34,7 @@ func _ready() -> void:
 	for side: float in [-1.0, 1.0]:
 		var hinge := door(Vector3(side * (leaf.x + 0.004), 1.17, 0.315), leaf, -side, "the wardrobe", "pent_walnut", 112.0)
 		_decorate(hinge, leaf, side)
+		await FloorManager.breathe(self)
 	for one: Moving in moving: # Both doors go together.
 		one.changed = func(now: bool, instant: bool) -> void:
 			for other: Moving in moving:
@@ -52,6 +53,7 @@ func _ready() -> void:
 		_make(one, row)
 		merge_parts(one)
 		_hung.append(one)
+		await FloorManager.breathe(self)
 	_chosen = 5 if guest else 0
 	_station = station("Look through the clothes", "", Vector3(_wide * 2.0, 1.3, 0.3), Vector3(0, 1.35, 0.14), Vector3(0, 1.5, 1.45), Vector3(0, 1.28, 0))
 	_station.enabled = false

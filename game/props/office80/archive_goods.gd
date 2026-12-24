@@ -306,13 +306,12 @@ static func join(root: Node3D, others: Array[Node] = []) -> MeshInstance3D:
 			tools[paint] = SurfaceTool.new()
 			tools[paint].begin(Mesh.PRIMITIVE_TRIANGLES)
 			tools[paint].set_material(paint)
-		var arrays := part.mesh.surface_get_arrays(0)
+		var arrays := Shapes.arrays_of(part.mesh)
 		for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 			arrays[extra] = null
 		if arrays[Mesh.ARRAY_INDEX] == null: # Else a later part with corners shared would hide it.
 			arrays[Mesh.ARRAY_INDEX] = PackedInt32Array(range((arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()))
-		var plain := ArrayMesh.new()
-		plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		var plain := LooseMesh.of(arrays)
 		tools[paint].append_from(plain, 0, part.transform)
 		root.remove_child(part)
 		part.free()

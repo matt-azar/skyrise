@@ -27,7 +27,7 @@ func _ready() -> void:
 		words("LAST NIGHT", 0.13, Vector3(0, 2.4, 0.037), Color("e0a040"), "sign")
 	for i: int in _entries.size():
 		_make_hole(i)
-	_check.call_deferred()
+	FloorManager.when_complete(_check)
 
 
 func _place(i: int) -> Vector3:
@@ -135,4 +135,4 @@ func restore(state: Dictionary) -> void:
 		if labels.has(id):
 			_remove(id)
 			_put(id)
-	_check.call_deferred()
+	FloorManager.when_complete(_check)

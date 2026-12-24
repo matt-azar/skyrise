@@ -39,7 +39,7 @@ func _ready() -> void:
 	_chair.hide()
 	for node: Node in _chair.find_children("*", "MeshInstance3D", true, false):
 		(node as MeshInstance3D).layers = 1 << (ON_FILM - 1)
-	take.call_deferred("hall")
+	FloorManager.when_complete(take.bind("hall"))
 	every(0.5, _watch)
 
 
@@ -87,4 +87,4 @@ func capture() -> Variant:
 
 func restore(state: Variant) -> void:
 	if Yellow.plan().rooms.has(state):
-		take.call_deferred(String(state))
+		FloorManager.when_complete(take.bind(String(state)))

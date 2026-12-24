@@ -19,11 +19,16 @@ static var _climbers: Dictionary[int, ArrayMesh] = {}
 var _said := 0
 
 
-func _ready() -> void:
+## Grows what all copies share. See FloorManager._read.
+func prepare() -> void:
 	var which := posmod(seed, 3)
 	if not _climbers.has(which):
 		_climbers[which] = _climb(which)
-	part(_climbers[which], Vector3.ZERO)
+
+
+func _ready() -> void:
+	prepare()
+	part(_climbers[posmod(seed, 3)], Vector3.ZERO)
 	_said = seed
 	var touch := GreenhouseThirst.new("jasmine", "Smell the jasmine", func(_player: Player) -> void:
 		Captions.say(self, SMELLS[posmod(_said, SMELLS.size())])

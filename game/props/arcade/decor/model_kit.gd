@@ -31,7 +31,7 @@ func box(size: Vector3, at: Vector3, color: String, round_by := 0.0, turn := Vec
 			var sharp := BoxMesh.new()
 			sharp.size = size
 			mesh = sharp
-		_shapes[key] = mesh.surface_get_arrays(0)
+		_shapes[key] = Shapes.arrays_of(mesh, 0)
 	_add(_shapes[key], at, color, turn, look)
 
 
@@ -48,7 +48,7 @@ func rod(radius: float, height: float, at: Vector3, color: String, turn := Vecto
 		mesh.height = height
 		mesh.radial_segments = sides
 		mesh.rings = 0
-		_shapes[key] = mesh.surface_get_arrays(0)
+		_shapes[key] = Shapes.arrays_of(mesh, 0)
 	_add(_shapes[key], at, color, turn, look)
 
 
@@ -62,7 +62,7 @@ func ball(size: Vector3, at: Vector3, color: String, turn := Vector3.ZERO, look 
 		mesh.height = 1.0
 		mesh.radial_segments = sides
 		mesh.rings = maxi(sides / 2 - 1, 3)
-		_shapes[key] = mesh.surface_get_arrays(0)
+		_shapes[key] = Shapes.arrays_of(mesh, 0)
 	_add(_shapes[key], at, color, turn, look, size)
 
 
@@ -74,13 +74,13 @@ func ring(radius: float, thick: float, at: Vector3, color: String, turn := Vecto
 		mesh.outer_radius = radius + thick
 		mesh.rings = 24 if radius > TINY else 16
 		mesh.ring_segments = 8 if radius > TINY else 5
-		_shapes[key] = mesh.surface_get_arrays(0)
+		_shapes[key] = Shapes.arrays_of(mesh, 0)
 	_add(_shapes[key], at, color, turn, look)
 
 
 func tube(path: Array[Vector3], radius: float, color: String, look := Look.MATTE, sides := 6) -> void:
 	var mesh := Shapes.tube(PackedVector3Array(path), radius, null, sides)
-	_add(mesh.surface_get_arrays(0), Vector3.ZERO, color, Vector3.ZERO, look)
+	_add(Shapes.arrays_of(mesh, 0), Vector3.ZERO, color, Vector3.ZERO, look)
 
 
 ## A smooth cable through some points.
@@ -99,14 +99,14 @@ func cable(points: Array[Vector3], radius: float, color: String, look := Look.MA
 ## A flat outline in x and y with thickness along z.
 func cut(outline: Array[Vector2], depth: float, at: Vector3, color: String, turn := Vector3.ZERO, look := Look.MATTE) -> void:
 	var mesh := Shapes.prism(PackedVector2Array(outline), depth, null)
-	_add(mesh.surface_get_arrays(0), at, color, turn, look)
+	_add(Shapes.arrays_of(mesh, 0), at, color, turn, look)
 
 
 func lathe(outline: Array[Vector2], at: Vector3, color: String, turn := Vector3.ZERO, look := Look.MATTE, sides := 18,
 		stretch := Vector2.ONE) -> void:
 	var key := "lathe %s %d %s" % [outline, sides, stretch]
 	if not _shapes.has(key):
-		_shapes[key] = Shapes.lathe(PackedVector2Array(outline), null, sides, stretch).surface_get_arrays(0)
+		_shapes[key] = Shapes.arrays_of(Shapes.lathe(PackedVector2Array(outline), null, sides, stretch), 0)
 	_add(_shapes[key], at, color, turn, look)
 
 
@@ -118,7 +118,7 @@ func art(id: String, height: float, at: Vector3, turn := Vector3.ZERO, glow := 0
 		box(Vector3(height * shape, height, 0.0004), at, "#" + tint, 0.0, turn, Look.GLOW if glow > 0.0 else Look.MATTE)
 		return
 	var mesh := ArcadeArt.panel(id, height, glow)
-	_tool(mesh.surface_get_material(0)).append_from(mesh, 0, place * Transform3D(_turned(turn), at))
+	_tool(mesh.surface_get_material(0)).append_from(Shapes.loose(mesh), 0, place * Transform3D(_turned(turn), at))
 
 
 static func has_art(id: String) -> bool:
@@ -158,7 +158,7 @@ func _add(shape: Array, at: Vector3, color: String, turn: Vector3, look: Look, s
 	var turned := _turned(turn)
 	if size != Vector3.ONE:
 		turned = turned * Basis.from_scale(size)
-	_tool(_material(look)).append_from(colored, 0, place * Transform3D(turned, at))
+	_tool(_material(look)).append_from(Shapes.loose(colored), 0, place * Transform3D(turned, at))
 
 
 static func _turned(turn: Vector3) -> Basis:

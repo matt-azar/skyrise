@@ -29,7 +29,7 @@ func _ready() -> void:
 	_image = Image.create_empty(roundi(SIZE.x / CELL), roundi(SIZE.y / CELL), false, Image.FORMAT_R8)
 	_image.fill(Color.WHITE)
 	_texture = ImageTexture.create_from_image(_image)
-	_lay_dust.call_deferred()
+	FloorManager.when_complete(_lay_dust)
 
 
 ## Upright, with its head on the floor.

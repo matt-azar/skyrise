@@ -3,7 +3,7 @@ extends Prop
 
 
 func _ready() -> void:
-	_hang.call_deferred()
+	FloorManager.when_complete(_hang)
 
 
 func _hang() -> void:

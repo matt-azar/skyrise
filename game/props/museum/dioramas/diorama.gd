@@ -49,8 +49,11 @@ func _ready() -> void:
 	add_to_group(&"museum_dioramas")
 	if not painting.is_empty():
 		_paint_backdrop()
-	_scene()
+		await FloorManager.breathe(self)
+	await _scene()
+	await FloorManager.breathe(self)
 	_controls()
+	await FloorManager.breathe(self)
 	words(title, 0.15, Vector3(0, 3.33, 0.075), Color("d8b878"), "deco")
 	for node: Node in find_children("*", "GeometryInstance3D", true, false):
 		if not node is Label3D:
@@ -127,7 +130,7 @@ func act(_player: Player = null) -> void:
 
 
 func _scene() -> void:
-	pass
+	await FloorManager.breathe(self)
 
 
 func _live(_delta: float) -> void:

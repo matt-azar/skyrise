@@ -8,8 +8,11 @@ const LARGE := 0.75
 
 
 func _ready() -> void:
-	# Scripts make their parts as they start, so look once they all have.
-	await get_tree().process_frame
+	# Scripts make their parts as they start or soon after, so look once they all have.
+	FloorManager.when_complete(func() -> void: FloorManager.when_complete(_shorten))
+
+
+func _shorten() -> void:
 	if not is_inside_tree():
 		return
 	for node: Node in get_parent().find_children("*", "GeometryInstance3D", true, false):

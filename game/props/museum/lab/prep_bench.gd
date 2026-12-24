@@ -60,11 +60,15 @@ func _ready() -> void:
 		var index := i
 		_handles.append(handle("", Vector3(0.37, 0.34, 0.24), Vector3(slot.position.x, 1.02, -0.06),
 				func(_player: Player) -> void: choose(index)))
+		await FloorManager.breathe(self)
 	_work = pivot(WORK)
 	_work.rotation_degrees.x = TILT
 	_make_station()
+	await FloorManager.breathe(self)
 	_make_tools()
+	await FloorManager.breathe(self)
 	_make_particles()
+	await FloorManager.breathe(self)
 	_meter = words("", 0.022, Vector3(WORK.x, 0.905, 0.333), Color("e6dcc0"), "typed")
 	_meter.rotation_degrees.x = -50.0
 	_place(0, true)

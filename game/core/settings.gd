@@ -2,7 +2,7 @@ extends Node
 ## Player preferences and the input map. Kept apart from the save.
 
 const FILE := "settings.cfg"
-const SKY := "res://art/blue_hour.tres"
+const SKIES: Array[String] = ["res://art/blue_hour.tres", "res://art/underground.tres"]
 ## What each choice of graphics draws. The first is the look the game is made for.
 ## `scale` is how much of the screen's sharpness the 3D view has. Words on the screen
 ## stay sharp. In the lobby at 1080p, Intel UHD 630 draws 17, 34 and 58 frames a second.
@@ -19,7 +19,7 @@ var volume := 0.8
 var fullscreen := false
 var graphics := 0 ## Which of GRAPHICS.
 
-var _sky := load(SKY) as Environment # Held, or the game would read it afresh.
+var _skies := SKIES.map(func(path: String) -> Resource: return load(path)) # Held, or the game would read them afresh.
 
 
 func _ready() -> void:
@@ -65,7 +65,8 @@ func _apply_graphics() -> void:
 	var screen := get_tree().root
 	screen.scaling_3d_scale = chosen.scale
 	screen.msaa_3d = chosen.msaa
-	_sky.ssao_enabled = chosen.corner_shade
+	for sky: Environment in _skies:
+		sky.ssao_enabled = chosen.corner_shade
 
 
 func store() -> void:

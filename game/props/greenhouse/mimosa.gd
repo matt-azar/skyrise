@@ -21,9 +21,14 @@ var _until := 0.0
 var _brushed := -9.0
 
 
-func _ready() -> void:
+## Grows what all copies share. See FloorManager._read.
+func prepare() -> void:
 	if _mesh == null:
 		_mesh = _grow()
+
+
+func _ready() -> void:
+	prepare()
 	_paint = ShaderMaterial.new()
 	_paint.shader = SHADER
 	part(_mesh, Vector3.ZERO).material_override = _paint

@@ -15,10 +15,11 @@ func _ready() -> void:
 		_digits.append(digits)
 	_voice = Voice.add_to(self, Vector3.ZERO, -4.0)
 	_voice.earshot = 12.0
+	FloorManager.when_complete(_join) # The board may come after this sign.
+
+
+func _join() -> void:
 	var intake := SecurityIntake.of(self)
-	if intake == null: # The board may come after this sign.
-		await get_tree().process_frame
-		intake = SecurityIntake.of(self)
 	intake.changed.connect(_show.bind(intake))
 	intake.called.connect(_on_called.bind(intake))
 	_show(intake)

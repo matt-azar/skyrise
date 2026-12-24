@@ -79,5 +79,5 @@ func _shade(inner: float, outer: float) -> ArrayMesh:
 	var mesh := Shapes.prism(_half(inner, outer), 0.23, null)
 	var turned := SurfaceTool.new()
 	turned.begin(Mesh.PRIMITIVE_TRIANGLES)
-	turned.append_from(mesh, 0, Transform3D(Basis(Vector3.UP, PI / 2.0), Vector3.ZERO))
+	turned.append_from(Shapes.loose(mesh), 0, Transform3D(Basis(Vector3.UP, PI / 2.0), Vector3.ZERO))
 	return turned.commit()

@@ -54,7 +54,7 @@ func _ready() -> void:
 		push.tween_property(lever, "position:z", 0.045, 0.2)
 		sound("switch", lever.position, -6.0)
 		test_lamps())
-	_find_seats.call_deferred()
+	FloorManager.when_complete(_find_seats)
 	_light_up()
 	Blocks.light_from_probes(self)
 

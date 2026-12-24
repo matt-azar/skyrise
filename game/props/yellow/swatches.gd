@@ -42,7 +42,7 @@ func _ready() -> void:
 			Vector3(0, 0.42, 0.20), Vector3(0, 0.04, 0.0))
 	here.pressed.connect(_on_pressed)
 	_show()
-	_recall.call_deferred()
+	FloorManager.when_complete(_recall)
 	var whole := yellow()
 	if whole != null:
 		whole.news.connect(func(what: StringName) -> void:

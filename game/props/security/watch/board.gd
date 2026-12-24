@@ -65,7 +65,7 @@ func _ready() -> void:
 			sound("security_watch_paper", _disc_at(_at), -16.0, 1.3)
 			_look())
 	_draw_discs()
-	_show.call_deferred()
+	FloorManager.when_complete(_show)
 
 
 func _disc_at(i: int) -> Vector3:
@@ -263,4 +263,4 @@ func restore(state: Dictionary) -> void:
 			stamps.append(int(key))
 	rounds = int(state.get("rounds", 0))
 	_draw_discs()
-	_show.call_deferred()
+	FloorManager.when_complete(_show)

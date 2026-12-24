@@ -57,7 +57,7 @@ func _ready() -> void:
 	_station.finished.connect(_end)
 	handle("Rack the balls", Vector3(0.36, 0.1, 0.12), Vector3(-0.62, 0.62, 0.8), func(_player: Player) -> void: _rack(true))
 	set_process(false)
-	_tell.call_deferred()
+	FloorManager.when_complete(_tell)
 
 
 func capture() -> Variant:
@@ -78,7 +78,7 @@ func restore(state: Variant) -> void:
 	if best >= ivys:
 		ivys = best + 1
 	_show_balls(0.0)
-	_tell.call_deferred()
+	FloorManager.when_complete(_tell)
 
 
 ## The game somebody walked away from.

@@ -17,6 +17,7 @@ func _ready() -> void:
 		kit.box(Vector3(0.05, 0.026, 0.001), Vector3(x, LOW + 0.014, 0.215), "#ffe08a", 0.0, Vector3(-25, 0, 0))
 		for y: float in [HIGH + 0.012, LOW + 0.014]:
 			kit.box(Vector3(0.028, 0.006, 0.001), Vector3(x, y, 0.2165), "#3a2a50", 0.0, Vector3(-25, 0, 0))
+		await FloorManager.breathe(self)
 	# On top: a roll of tickets and a bell.
 	kit.place = Transform3D(Basis.IDENTITY, Vector3(-1.5, 1.08, 0.05))
 	kit.rod(0.055, 0.05, Vector3(0, 0.055, 0), "#e8893c", Vector3(90, 0, 0), ModelKit.Look.MATTE, -1.0, 28)

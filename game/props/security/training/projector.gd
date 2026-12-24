@@ -34,7 +34,7 @@ func _ready() -> void:
 	_station.field_of_view = 34.0
 	_station.began.connect(func() -> void: switch(true))
 	_station.pressed.connect(_on_pressed)
-	_show.call_deferred()
+	FloorManager.when_complete(_show)
 
 
 func switch(now: bool) -> void:
@@ -103,4 +103,4 @@ func restore(state: Dictionary) -> void:
 	var was: Array = state.get("shown", [])
 	for i: int in mini(was.size(), shown.size()):
 		shown[i] = int(was[i])
-	_show.call_deferred()
+	FloorManager.when_complete(_show)

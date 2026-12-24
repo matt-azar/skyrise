@@ -92,7 +92,7 @@ func _ready() -> void:
 	_clock.start()
 	_ring.start(randf_range(12.0, 22.0))
 	_show_reels()
-	_find_air.call_deferred()
+	FloorManager.when_complete(_find_air)
 
 
 func on_air() -> bool:

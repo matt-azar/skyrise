@@ -42,7 +42,7 @@ func _ready() -> void:
 			if map != null:
 				map.turn(1))
 	if unseen:
-		StudioA.hide_from_news_cameras.call_deferred(self)
+		FloorManager.when_complete(StudioA.hide_from_news_cameras.bind(self))
 
 
 func capture() -> Variant:

@@ -92,7 +92,7 @@ func _switch(on: bool) -> void:
 func _show() -> void:
 	_light.mesh.surface_set_material(0, Blocks.material("#ff4a30 g3" if switched_on else "#3a1410 r0.3"))
 	if switched_on:
-		_hum.play.call_deferred()
+		FloorManager.when_complete(_hum.play)
 	else:
 		_hum.stop()
 

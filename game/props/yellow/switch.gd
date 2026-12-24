@@ -14,7 +14,7 @@ func _ready() -> void:
 	for side: float in [-1.0, 1.0]:
 		cylinder(0.003, 0.002, Vector3(0, 0.043 * side, 0.0075), "#8d8a7c r0.4 m1").rotation.x = PI / 2.0
 	_handle = handle("", Vector3(0.12, 0.17, 0.06), Vector3(0, 0, 0.02), func(_by: Player) -> void: flip())
-	_show.call_deferred()
+	FloorManager.when_complete(_show)
 	var whole := yellow()
 	if whole != null:
 		whole.news.connect(func(_what: StringName) -> void: _show())

@@ -25,7 +25,7 @@ func _ready() -> void:
 	_hat = pivot(Vector3.ZERO)
 	build(sort, _hat)
 	_use = handle("", Vector3(0.3, 0.24, 0.3), Vector3(0, 0.09, 0), _swap)
-	_show.call_deferred()
+	FloorManager.when_complete(_show)
 
 
 func _swap(player: Player) -> void:

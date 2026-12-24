@@ -31,6 +31,7 @@ func _ready() -> void:
 		Cartridges.add_to(self, ArcadeMemories.PLAYABLE[i], Transform3D(Basis(Vector3.RIGHT, deg_to_rad(-10)), at))
 	stack()
 	_model()
+	await FloorManager.breathe(self)
 	_knob = pivot(Vector3(-0.158, 0.905, 0.202))
 	var kit := ModelKit.new()
 	kit.rod(0.021, 0.02, Vector3.ZERO, "#c3c0b4", Vector3(90, 0, 0), ModelKit.Look.METAL, 0.019, 20)

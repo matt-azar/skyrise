@@ -81,7 +81,7 @@ func _swirl_mesh(path: PackedVector3Array) -> ArrayMesh:
 			var flat := Vector3(point.x, 0, point.z).normalized()
 			half.append(point + flat * (0.006 if side == 0 else -0.006))
 		var tube_mesh := Shapes.tube(half, 0.0095, Blocks.material(String(FLAVORS[side][1]) + " r0.45"), 7)
-		both.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, tube_mesh.surface_get_arrays(0))
+		both.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, Shapes.arrays_of(tube_mesh))
 		both.surface_set_material(side, tube_mesh.surface_get_material(0))
 	return both
 

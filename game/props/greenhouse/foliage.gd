@@ -313,7 +313,7 @@ func ribbed(at: Transform3D, outline: Array[Vector2], ribs: int, depth: float, c
 
 ## Adds the triangles of another mesh in one paint, with the pattern set now.
 func take(made: Mesh, at: Transform3D, color: Color) -> void:
-	var arrays := made.surface_get_arrays(0)
+	var arrays := Shapes.arrays_of(made)
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var first := _points.size()
 	_points.append_array(at * points)
@@ -339,7 +339,7 @@ func take(made: Mesh, at: Transform3D, color: Color) -> void:
 
 ## Adds a finished plant, paint, patterns and all, so that many draw as one.
 func graft(plant: ArrayMesh, at: Transform3D) -> void:
-	var arrays := plant.surface_get_arrays(0)
+	var arrays := Shapes.arrays_of(plant)
 	var first := _points.size()
 	_points.append_array(at * (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array))
 	_normals.append_array(Transform3D(at.basis.orthonormalized(), Vector3.ZERO) * (arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array))

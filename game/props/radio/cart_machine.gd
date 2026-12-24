@@ -54,7 +54,7 @@ func _ready() -> void:
 			_show())
 	_show()
 	set_process(false)
-	_connect.call_deferred()
+	FloorManager.when_complete(_connect)
 
 
 func _connect() -> void:

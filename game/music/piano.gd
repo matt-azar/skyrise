@@ -470,13 +470,12 @@ func _merge() -> void:
 			tools[material] = SurfaceTool.new()
 			tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
 			tools[material].set_material(material)
-		var arrays := still.mesh.surface_get_arrays(0)
+		var arrays := Shapes.arrays_of(still.mesh)
 		for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 			arrays[extra] = null
 		if arrays[Mesh.ARRAY_INDEX] == null: # Or it would be dropped beside parts that have them.
 			arrays[Mesh.ARRAY_INDEX] = PackedInt32Array(range((arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()))
-		var plain := ArrayMesh.new()
-		plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		var plain := LooseMesh.of(arrays)
 		tools[material].append_from(plain, 0, still.transform)
 		remove_child(still)
 		still.free()

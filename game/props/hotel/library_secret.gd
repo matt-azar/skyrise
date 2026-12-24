@@ -22,6 +22,7 @@ func _ready() -> void:
 		var copy := part((node as MeshInstance3D).mesh, Vector3(-WIDE / 2.0, 0, -DEEP / 2.0) + (node as MeshInstance3D).position, _hinge)
 		copy.name = "Shelf"
 	shelf.free()
+	await FloorManager.breathe(self)
 	_shape = CollisionShape3D.new()
 	var solid := BoxShape3D.new()
 	solid.size = Vector3(WIDE, 3.1, DEEP)

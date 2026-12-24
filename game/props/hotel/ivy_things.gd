@@ -14,9 +14,11 @@ func _ready() -> void:
 	_book.position = Vector3(-0.08, 0.782, 0.05)
 	_book.rotation.y = -0.1
 	add_child(_book)
+	await FloorManager.breathe(self)
 	for i: int in 12: # Stacks of ten, all but the last.
 		var tall := 10 if i < 11 else 7
 		_stacks.append(cylinder(0.0135, tall * 0.004, Vector3(0.27 + (i % 4) * 0.036, 0.76 + tall * 0.002, -0.14 + (i / 4) * 0.036), "hotel_gold"))
+		await FloorManager.breathe(self)
 	handle("Take a token", Vector3(0.17, 0.07, 0.14), Vector3(0.324, 0.79, -0.1), _take_token)
 	handle("Look at the glove", Vector3(0.14, 0.06, 0.2), Vector3(0.33, 0.785, 0.13), func(_by: Player) -> void:
 		sound("click", Vector3(0.3, 0.8, 0.1), -26.0, 0.6)

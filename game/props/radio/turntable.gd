@@ -79,7 +79,7 @@ func _ready() -> void:
 		_lift = 0.0
 	_show()
 	_offer()
-	_connect.call_deferred()
+	FloorManager.when_complete(_connect)
 
 
 func _connect() -> void:

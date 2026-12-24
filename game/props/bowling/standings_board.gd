@@ -22,8 +22,10 @@ func _ready() -> void:
 		title.text(["TEAM", "WON", "LOST", "PINS"][i], 0.05, Vector3(COLUMNS[i], 0.945, 0.06), "#d9a030 r0.6", "bold")
 	title.text("HIGH GAME", 0.05, Vector3(-0.55, 0.145, 0.06), "#d9a030 r0.6", "bold")
 	part(title.build(), Vector3.ZERO)
+	await FloorManager.breathe(self)
 	_cards = part(ArrayMesh.new(), Vector3.ZERO)
 	_fill()
+	await FloorManager.breathe(self)
 	var look := station("Read the standings", "[Esc]  Step back", Vector3(1.6, 1.2, 0.04), Vector3(0, 0.65, 0.06), Vector3(0, 0.66, 1.25), Vector3(0, 0.65, 0))
 	look.pressed.connect(func(event: InputEvent) -> void:
 		if event.is_action_pressed(&"interact"):

@@ -19,7 +19,7 @@ func _ready() -> void:
 	_station.position = Vector3(0, TOP + 0.43, -0.13)
 	_station.rotation.x = deg_to_rad(-6.0)
 	add_child(_station)
-	_fill_small.call_deferred()
+	FloorManager.when_complete(_fill_small)
 
 
 func _fill_small() -> void:

@@ -108,7 +108,7 @@ func test_haunted_table_kitchen() -> void:
 	await wait_until(func() -> bool: return second.load_held != null, 8.0, "the plate upstairs")
 	second.send()
 	await wait_until(func() -> bool: return first.load_held != null, 8.0, "the plate back")
-	await get_tree().process_frame
+	await wait_until(func() -> bool: return first._handle.prompt.contains("soup plate"), 2.0, "its words")
 	_find(first, "Take the soup plate").use(player)
 	check(Hands.has(first, "soup_plate"), "the plate did not come back")
 	Hands.of(player).discard()

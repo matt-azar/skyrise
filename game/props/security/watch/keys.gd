@@ -40,7 +40,7 @@ func _ready() -> void:
 	_handle = handle("", Vector3(0.8, 0.7, 0.05), Vector3(0.4, 0, 0.01), func(_player: Player) -> void: _swing(not is_open), _door)
 	_handle.name = "Door"
 	_swing(false, true)
-	_show_desk_key.call_deferred()
+	FloorManager.when_complete(_show_desk_key)
 
 
 static func _draw_key(parent: Node3D, i: int) -> void:

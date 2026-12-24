@@ -52,7 +52,7 @@ func _build() -> void:
 	bar.cap_top = false
 	bar.cap_bottom = false
 	var shifted := ArrayMesh.new()
-	var arrays := bar.get_mesh_arrays()
+	var arrays := Shapes.arrays_of(bar)
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	for i: int in points.size():
 		points[i].y += 0.5

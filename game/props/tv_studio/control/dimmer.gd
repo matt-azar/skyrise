@@ -16,7 +16,7 @@ func _ready() -> void:
 		level = (level + 1) % TvControlCeiling.NAMES.size()
 		sound("click", Vector3.ZERO, -8.0)
 		_show())
-	_show.call_deferred()
+	FloorManager.when_complete(_show)
 
 
 func capture() -> Variant:

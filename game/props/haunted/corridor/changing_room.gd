@@ -37,9 +37,9 @@ func _ready() -> void:
 		add_child(made)
 		Blocks.light_from_probes(made)
 		_sets[id] = made
-	_gather()
-	_put()
-	_find_door.call_deferred()
+	FloorManager.when_complete(_gather)
+	FloorManager.when_complete(_put)
+	FloorManager.when_complete(_find_door)
 
 
 func capture() -> Variant:

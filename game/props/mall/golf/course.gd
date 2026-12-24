@@ -75,9 +75,13 @@ func _ready() -> void:
 	remember()
 	for data: Dictionary in Building.read_json("res://data/mall_golf.json").holes:
 		lanes.append(Lane.new(data))
-	_paint_course()
+	set_process(false) # Until everything is here.
+	set_physics_process(false)
+	await _paint_course()
 	_paint_walls()
+	await FloorManager.breathe(self)
 	_make_moving()
+	await FloorManager.breathe(self)
 	_make_ball()
 	playing = station_at(Vector3(lanes[0].tee.x, 0.3, lanes[0].tee.y))
 	for i: int in lanes.size():
@@ -94,6 +98,8 @@ func _ready() -> void:
 		old.ball(Vector3.ONE * 0.068, Vector3(at.x, 3.69, at.y), "#ff8fd0", 1.3, 10)
 	part(old.commit(Painter.material("paint", " always")), Vector3.ZERO)
 	Painter.set_power(1.0)
+	set_process(true)
+	set_physics_process(true)
 
 
 func capture() -> Variant:
@@ -633,9 +639,10 @@ func _paint_course() -> void:
 	var greens := Greens.new()
 	for lane: RefCounted in lanes:
 		greens.add(lane)
+		await FloorManager.breathe(self)
 	part(greens.felt.commit(Painter.material("green")), Vector3.ZERO).name = "Greens"
 	part(greens.spill.commit(Painter.material("halo")), Vector3.ZERO).name = "Spill"
-	GolfScenery.paint(greens.curbs, lanes)
+	await GolfScenery.paint(greens.curbs, lanes, self)
 	part(greens.curbs.commit(Painter.material("paint")), Vector3.ZERO).name = "Scenery"
 
 

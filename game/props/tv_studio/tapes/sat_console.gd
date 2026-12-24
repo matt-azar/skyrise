@@ -54,7 +54,7 @@ func _ready() -> void:
 	_voice = Voice.add_to(self, Vector3(0.36, 1.1, 0.0), -8.0)
 	_voice.earshot = 5.0
 	_look()
-	_place.call_deferred()
+	FloorManager.when_complete(_place)
 
 
 func capture() -> Variant:
@@ -70,7 +70,7 @@ func restore(saved: Variant) -> void:
 		if DishPicture.SIGNALS.has(String(id)):
 			found.append(String(id))
 	_look()
-	_place.call_deferred()
+	FloorManager.when_complete(_place)
 
 
 ## Points the dish, in degrees east of north and above the horizon.

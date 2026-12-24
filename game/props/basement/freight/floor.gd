@@ -18,7 +18,7 @@ static func of(node: Node) -> FreightFloor:
 
 func _ready() -> void:
 	add_to_group(&"freight_floor")
-	_start.call_deferred()
+	FloorManager.when_complete(_start)
 
 
 func _start() -> void:

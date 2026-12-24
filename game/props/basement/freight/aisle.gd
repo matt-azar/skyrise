@@ -72,7 +72,7 @@ func _ready() -> void:
 	_hum = loop("loop_freight_aisle", Vector3(-20, 1.5, 0), -14.0, 60.0)
 	_number()
 	_show_end(false)
-	_find_player.call_deferred()
+	FloorManager.when_complete(_find_player)
 
 
 func _find_player() -> void:
