@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ef67ce1b0c1245e2541f518eaf59c78f as af02cb16536f778006db38585b620139
+
+[ext_resource type="Script" path="res://game/props/pier/throwing_horn.gd" id="ext_1"]
+
+[node name="PierThrowingHorn" type="StaticBody3D" unique_id=1749035533]
+script = ExtResource("ext_1")

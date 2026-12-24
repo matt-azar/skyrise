@@ -1,0 +1,13 @@
+{
+  "lines": {
+    "gull_start": { "voice": "am_puck", "effect": "tape", "speed": 1.08, "text": "Step up and defend your lunch! Every gull you see is a repeat offender." },
+    "gull_good": { "voice": "am_puck", "effect": "tape", "speed": 1.05, "text": "Would you look at that. Safe to eat a sandwich again." },
+    "duck_twelve": { "voice": "am_puck", "effect": "tape", "speed": 1.05, "text": "Number twelve! There is only one of him, folks, and he has been hooked." },
+    "claw_win": { "voice": "am_puck", "effect": "tape", "speed": 1.05, "text": "The Dredger gives one up! It does not do that for everybody." },
+    "alley_hundred": { "voice": "am_puck", "effect": "tape", "speed": 1.08, "text": "One hundred! Right in the top corner!" },
+    "race_start": { "voice": "am_puck", "effect": "tape", "speed": 1.12, "text": "And they are off! Aim for the laugh, folks!" },
+    "race_win": { "voice": "am_puck", "effect": "tape", "speed": 1.08, "text": "Home and dry! Well, home." },
+    "race_lose": { "voice": "am_puck", "effect": "tape", "speed": 1.0, "text": "So close. The other seats have had more practice." },
+    "bear_sold": { "voice": "am_puck", "effect": "tape", "speed": 0.95, "text": "The big bear. Well, I will be. Thirty years I have dusted that bear. You take care of him." }
+  }
+}

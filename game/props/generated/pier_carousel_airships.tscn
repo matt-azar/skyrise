@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8e88d03d71a68dcce72582df26d8bacd as 150df54c1f4b81d874f92fa229420b2b
+
+[ext_resource type="Script" path="res://game/props/pier/carousel_airships.gd" id="ext_1"]
+
+[node name="PierCarouselAirships" type="StaticBody3D" unique_id=1835493829]
+script = ExtResource("ext_1")
