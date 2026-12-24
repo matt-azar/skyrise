@@ -1,0 +1,155 @@
+{
+ "directory": {
+  "name": "the telephone directory",
+  "style": "typed",
+  "size": [
+   0.16,
+   0.23
+  ],
+  "pages": [
+   [
+    {
+     "title": "HOUSE DIRECTORY",
+     "center": true
+    },
+    {
+     "small": "One nickel. Dial four numbers, or the letters.",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The time ........ T-I-M-E"
+    },
+    {
+     "text": "The weather ..... R-A-I-N"
+    },
+    {
+     "text": "Hat check ....... H-A-T-S"
+    },
+    {
+     "text": "Operator ........ 0"
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Kindly keep it short. Others are waiting, or will be."
+    }
+   ],
+   [
+    {
+     "title": "NEIGHBORS",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Adler, piano tuner .... 5561"
+    },
+    {
+     "text": "Bertha's Bakery ....... 2580"
+    },
+    {
+     "text": "Finch, umbrellas ...... 3462"
+    },
+    {
+     "text": "Moon Laundry .......... 6666"
+    },
+    {
+     "text": "Oates & Daughter ...... 6283"
+    },
+    {
+     "gap": 14
+    },
+    {
+     "hand": "horses:  L-U-C-K"
+    },
+    {
+     "hand": "rainy Tuesdays:  T-U-E-S"
+    }
+   ]
+  ]
+ },
+ "plate": {
+  "name": "the plate",
+  "style": "plaque",
+  "size": [
+   0.34,
+   0.24
+  ],
+  "glow": 0.2,
+  "pages": [
+   [
+    {
+     "title": "The Lull Gallery",
+     "center": true
+    },
+    {
+     "text": "Fifty-second Street and thereabouts. Photographs by William P. Gottlieb.",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Straighten what is crooked. Leave a nickel if you like.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "hanging": {
+  "name": "the hanging list",
+  "style": "typed",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "HANGING LIST"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "20 photographs and one frame, hung by B. Kane. Checked nightly."
+    },
+    {
+     "text": "The frame by the ladies' room is spoken for. Hang nothing in it. She sings Tuesdays and will bring a picture when she has one she likes."
+    },
+    {
+     "text": "One of these changes. I have stopped asking which."
+    },
+    {
+     "hand": "A. Lull"
+    }
+   ]
+  ]
+ },
+ "towels": {
+  "name": "the attendant's card",
+  "style": "deco",
+  "size": [
+   0.13,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "title": "With Our Compliments",
+     "center": true,
+     "points": 50
+    },
+    {
+     "text": "Towels, combs and mints. The dish is for luck.",
+     "center": true
+    }
+   ]
+  ]
+ }
+}
