@@ -159,7 +159,7 @@ props += basement_stairs(-7)
 
 wprops("subway", {**shapes.KINDS, **things.KINDS, **{"subway_set_" + a.id: a.prop() for a in Area.all.values()}})
 basement_floor(
-    "basement_subway", TOP, rooms, walls, props, lights,
+    "basement_subway", TOP, rooms, walls, props, lights, light_detail=0.75,
     stairs=[
         stairs("flight_west", -18.8, 15, -90, 2.9, 3.0, 4.8, STONE, y=-3, rail=IRON, rails="none"),
         stairs("flight_east", 18.8, 15, 90, 2.9, 3.0, 4.8, STONE, y=-3, rail=IRON, rails="none"),

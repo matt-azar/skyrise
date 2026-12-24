@@ -70,25 +70,8 @@ func _bake(id: String) -> String:
 	print("%d surfaces in %.1f s" % [data.get_user_count(), (Time.get_ticks_msec() - started) / 1000.0])
 	if EditorInterface.save_scene() != OK:
 		return "could not save lit.tscn"
-	_drop_noise(folder + "light.exr")
+	BakedLight.finish(id)
 	return ""
-
-
-## Rounds away the last bits of the light. They are noise nobody can see, and they
-## make up a third of a file that is kept in the repository for good.
-static func _drop_noise(path: String) -> void:
-	var image := Image.load_from_file(path)
-	if image == null or image.get_format() not in [Image.FORMAT_RGBH, Image.FORMAT_RGBAH]:
-		return
-	var bytes := image.get_data()
-	var size := bytes.size()
-	bytes.resize(ceili(size / 8.0) * 8)
-	var words := bytes.to_int64_array()
-	for i: int in words.size():
-		words[i] &= ~0x0007000700070007
-	bytes = words.to_byte_array()
-	bytes.resize(size)
-	Image.create_from_data(image.get_width(), image.get_height(), false, image.get_format(), bytes).save_exr(path)
 
 
 ## Starts from an empty lightmap that already has a path, or Godot would ask.
