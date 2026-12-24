@@ -1,0 +1,89 @@
+{
+  "directory": {
+    "name": "store directory", "style": "deco", "size": [0.42, 0.56],
+    "pages": [[
+      { "title": "Marlowe's", "center": true, "points": 84 }, { "line": true }, { "gap": 14 },
+      { "columns": [["Hats", "Straight ahead, right"], ["Fitting rooms", "Straight ahead, left"], ["Perfume", "You can tell"], ["Women's", "North carpet"], ["Men's", "South carpet"], ["Lamps", "Follow the light"], ["Gift wrap", "All the way back"], ["Customer care", "Ring the bell"]] },
+      { "gap": 20 }, { "small": "Kindly do not lead the mannequins.", "center": true }
+    ]]
+  },
+  "count": {
+    "name": "mannequin count", "style": "plain", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Display Team: Nightly Count", "points": 48 },
+      { "columns": [["Night", "Mannequins", "Where"], ["Mon", "6", "Where we left them"], ["Tue", "6", "More or less"], ["Wed", "6", "One in the chair"], ["Thu", "7", "Recount"], ["Fri", "6", "One in the chair"]] },
+      { "gap": 10 },
+      { "hand": "Whoever is moving them, very funny. Please stop. - Days" }, { "hand": "We thought it was you. - Nights", "color": "8a3a2a" }
+    ]]
+  },
+  "fitting": {
+    "name": "fitting room rules", "style": "plain", "size": [0.3, 0.4], "paper": "4a2246", "ink": "f4ead8", "accent": "eaa888",
+    "pages": [[
+      { "title": "Fitting Rooms", "center": true }, { "line": true }, { "gap": 10 },
+      { "text": "Six garments at a time." }, { "text": "One customer to a room." }, { "text": "If a curtain is closed, please ask first. If nobody answers, please ask again." }, { "text": "Shoes are to leave with the person who came in them." },
+      { "gap": 12 }, { "small": "The mirrors are adjusted weekly.", "center": true }
+    ]]
+  },
+  "wrapping": {
+    "name": "gift wrap notice", "style": "menu", "size": [0.3, 0.3],
+    "pages": [[
+      { "title": "Gift Wrap", "center": true },
+      { "columns": [["Small", "Free"], ["Large", "Free"], ["Awkward", "Free"], ["Nothing", "Free"], ["Already wrapped", "We respect that"]] },
+      { "gap": 8 }, { "small": "Bring it to the desk in your hands. To unwrap, use your hands again.", "center": true }
+    ]]
+  },
+  "recipe": {
+    "name": "perfumer's card", "style": "letter", "size": [0.2, 0.15],
+    "pages": [[
+      { "title": "To blend", "points": 50 },
+      { "text": "One bottle from each group, left to right. Pour with a light hand, unless you mean it.", "points": 34 },
+      { "hand": "Rain + library + elevator: smells of level 14 and a half. How?", "points": 42 }
+    ]]
+  },
+  "stocklist": {
+    "name": "stock list", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Top Shelf", "points": 46 }, { "line": true },
+      { "columns": [["Bay 1", "Boots"], ["Bay 2", "Size 4"], ["Bay 3", "Samples"], ["Bay 4", "Returns"], ["Bay 5", "9 1/2 D, other"]] },
+      { "gap": 10 },
+      { "text": "Bay 5 is one shoe. Do not pair. Do not discard. Do not store near the cold ones." },
+      { "gap": 8 }, { "hand": "still warm, Tues.", "points": 44 }, { "hand": "still warm, Fri.", "points": 44 }
+    ]]
+  },
+  "noise": {
+    "name": "note to upstairs", "style": "letter", "size": [0.2, 0.2],
+    "pages": [[
+      { "text": "To whoever is above us," },
+      { "text": "We heard you drop one. That was in March. We have all been waiting very patiently." },
+      { "text": "Please drop the other one, or come down and get it." },
+      { "hand": "The Other Shoe, level 15" }
+    ]]
+  },
+  "pedoscope": {
+    "name": "safety notice", "style": "plain", "size": [0.24, 0.18],
+    "pages": [[
+      { "title": "See Your Bones!", "points": 56 },
+      { "text": "Safe for all the family, for up to one family.", "points": 34 },
+      { "small": "Retired 1958. Please do not use. Coin not required." }
+    ]]
+  },
+  "dance": {
+    "name": "dance lesson", "style": "plain", "size": [0.3, 0.4], "paper": "f0dcb0", "ink": "4a2246", "accent": "b02a58",
+    "pages": [[
+      { "title": "The Box Step", "center": true }, { "line": true }, { "gap": 8 },
+      { "text": "New shoes should be danced in before leaving." },
+      { "text": "Step on the pink print. Then the next pink print. Six in all." },
+      { "text": "Do not stop to think." },
+      { "gap": 10 }, { "small": "A partner is recommended but not required, and may arrive late.", "center": true }
+    ]]
+  },
+  "returns": {
+    "name": "returns policy", "style": "plain", "size": [0.21, 0.24],
+    "pages": [[
+      { "title": "Returns", "center": true }, { "line": true },
+      { "text": "Shoes may be returned if they have not been anywhere." },
+      { "text": "Shoes that return by themselves are not eligible for a refund." },
+      { "gap": 8 }, { "stamp": "ALL SALES FOOTWEAR", "points": 46 }
+    ]]
+  }
+}

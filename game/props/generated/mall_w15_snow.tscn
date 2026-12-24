@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/mall/west15/snow_window.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_ee4e4397e2"]
+resource_name = "#4a2246 r0.55"
+albedo_color = Color(0.2901961, 0.13333334, 0.27450982, 1)
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 7)
+material = SubResource("paint_ee4e4397e2")
+add_uv2 = true
+size = Vector3(0.099999994, 0.02, 0.099999994)
+
+[node name="MallW15Snow" type="StaticBody3D" unique_id=1774177278]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0.75)
+mesh = SubResource("box_1")

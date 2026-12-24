@@ -1,0 +1,42 @@
+[gd_scene format=4]
+
+[sub_resource type="StandardMaterial3D" id="paint_813b3958ab"]
+resource_name = "#d86c9c r0.5"
+albedo_color = Color(0.84705883, 0.42352942, 0.6117647, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="paint_69f2e677de"]
+resource_name = "#f0b040 r0.4"
+albedo_color = Color(0.9411765, 0.6901961, 0.2509804, 1)
+roughness = 0.4
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(38, 198)
+_surfaces = [{
+"aabb": AABB(-4.75, 3.3, -0.015, 9.5, 0.099999905, 0.03),
+"attribute_data": PackedByteArray("DeW1Powuej8N5bU+tX4lO3kNZT6MLno/eQ1lPrV+JTvlNRQ+tX4lO+U1FD6MLno/NpRXPLV+JTs2lFc8jC56P8prqD6BWn8/ymuoPoQPfj8byus+gVp/PxvK6z6ED34/AACAPoQPfj8AAIA+gVp/P72G8j2ED34/vYbyPYFafz+voXw/gVp/P6+hfD+MLro8DeV1P4Fafz8N5XU/jC66PCivYT+MLno/KK9hP7V+JTuH8lo/jC56P4fyWj+1fiU7"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": SubResource("paint_813b3958ab"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AACYwJmZWUCPwnU8AACYQJmZWUCPwnU8AACYwDMzU0CPwnU8AACYQDMzU0CPwnU8AACYQJmZWUCPwnW8AACYwJmZWUCPwnW8AACYQDMzU0CPwnW8AACYwDMzU0CPwnW8AACYQJmZWUCPwnU8AACYQJmZWUCPwnW8AACYQDMzU0CPwnU8AACYQDMzU0CPwnW8AACYwJmZWUCPwnW8AACYwJmZWUCPwnU8AACYwDMzU0CPwnW8AACYwDMzU0CPwnU8AACYQJmZWUCPwnU8AACYwJmZWUCPwnU8AACYQJmZWUCPwnW8AACYwJmZWUCPwnW8AACYwDMzU0CPwnU8AACYQDMzU0CPwnU8AACYwDMzU0CPwnW8AACYQDMzU0CPwnW8/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}, {
+"aabb": AABB(-4.75, 3.22, -0.015, 9.5, 0.03000021, 0.03),
+"attribute_data": PackedByteArray("orxGP4Fafz+ivEY/jC66PAAAQD+BWn8/AABAP4wuujwbyus+tX4lOxvK6z6MLno/2FDePrV+JTvYUN4+jC56PyivIT2ED34/NpRXPIQPfj8oryE9gVp/PzaUVzyBWn8/G8orP4QPfj8byis/gVp/P3kNJT+ED34/eQ0lP4Fafz8byis/jC56PxvKKz+1fiU7eQ0lP4wuej95DSU/tX4lO5TXED+MLno/lNcQP7V+JTvzGgo/jC56P/MaCj+1fiU7"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": SubResource("paint_69f2e677de"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AACYwAEAUECPwnU8AACYQAEAUECPwnU8AACYwHsUTkCPwnU8AACYQHsUTkCPwnU8AACYQAEAUECPwnW8AACYwAEAUECPwnW8AACYQHsUTkCPwnW8AACYwHsUTkCPwnW8AACYQAEAUECPwnU8AACYQAEAUECPwnW8AACYQHsUTkCPwnU8AACYQHsUTkCPwnW8AACYwAEAUECPwnW8AACYwAEAUECPwnU8AACYwHsUTkCPwnW8AACYwHsUTkCPwnU8AACYQAEAUECPwnU8AACYwAEAUECPwnU8AACYQAEAUECPwnW8AACYwAEAUECPwnW8AACYwHsUTkCPwnU8AACYQHsUTkCPwnU8AACYwHsUTkCPwnW8AACYQHsUTkCPwnW8/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}]
+
+[node name="MallW15FriezeS" type="StaticBody3D" unique_id=359031407]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")
