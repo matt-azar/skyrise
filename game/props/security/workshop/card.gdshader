@@ -12,6 +12,7 @@ uniform float roll = 0.0;
 uniform float odd = 0.0;
 
 float hash(vec2 p) {
+	p = round(p * 64.0) / 64.0; // Or some cards round one corner two ways, and edges show.
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
 }
 

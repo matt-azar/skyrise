@@ -24,6 +24,7 @@ A floor needs baking again after a change to its data, to `floor.tscn`, or to an
 
 - A new floor's first bake often crashes or makes no lightmap, and leaves `light.lmbake` with under 1 KB. Run it again before looking further.
 - A bake takes 1 to 7 minutes. Set `SKYRISE_TIMEOUT=2400` (seconds) for a floor of several storeys, or the time limit cuts it off.
+- Unbaked floors get a faint light from the sky everywhere, which a bake leaves out. If a dark floor's corners go black, add `"faint_light": {"color": "#a9b0bf", "energy": 0.2}` to its data and bake again.
 - Baked light stays in the public repository for good. If `light.exr` is over about 40 MB, set `"light_detail"` below 1 in the floor's data and bake again. 0.7 took the hotel from 86 MB to 36 MB.
 
 ## Measure
@@ -35,11 +36,14 @@ A floor needs baking again after a change to its data, to `floor.tscn`, or to an
 - The first run after new floors, or after a driver update, compiles shaders and shows single frames of seconds. Run it twice and use the second.
 - Close other heavy programs. Check with `nvidia-smi` that nothing else is using the card.
 
+`scripts/bench --parts=ROUTE` (with `--graphics=low` to try that choice) stands at each point of one route and times the card with lamps, reflections, props and lighting switched off in turn. Use it to find what a slow place spends its time on. A route with a `station`, and a `call` on its prop, measures something seen only from a seat, such as `julius_caesar_swim`.
+
 If a route is too slow, look at these first:
 
 | Sign | Usual fix |
 |---|---|
 | Many draw calls | `"merge": true` on props with many parts, fewer separate pieces |
+| Many triangles | `"lods": true` beside `"merge"`, which adds plainer versions for far away. Thin round rods need only 8 to 12 sides |
 | Slow only near some lamps | Fewer `lamp`s and shadows, shorter reach. Move still light into the floor's data so it is baked |
 | Too much memory | `tools/assets/compress.py` on new pictures, smaller textures |
 | Slow everywhere on a floor of many rooms | `"walls_hide": true` in the floor's data |

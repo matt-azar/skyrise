@@ -46,10 +46,10 @@ func set_graphics(choice: int) -> void:
 
 
 func apply() -> void:
-	AudioServer.set_bus_mute(0, Args.has("shots") or Args.has("bench"))
+	AudioServer.set_bus_mute(0, Args.has("shots") or Args.has("bench") or Args.has("parts"))
 	set_volume(volume)
 	_apply_graphics()
-	if DisplayServer.get_name() == "headless" or Args.has("shots") or Args.has("bench"):
+	if DisplayServer.get_name() == "headless" or Args.has("shots") or Args.has("bench") or Args.has("parts"):
 		return
 	var mode := DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen \
 			else DisplayServer.WINDOW_MODE_WINDOWED

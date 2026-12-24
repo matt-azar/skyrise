@@ -1,11 +1,10 @@
 [gd_scene format=4]
-; built from a702a38f34b8e07f6c6c74a16940dd36 as 95ae506236f028fc3785b0f0387d7b7a
+; built from 4c86f50c9a6ead2c3d648582d08fc7ac as df5cf9712a033fd918fecb49d8b3cfb4
 
 [ext_resource type="Material" path="res://art/materials/rome_marble.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/rome_timber.tres" id="ext_2"]
 
 [sub_resource type="ArrayMesh" id="box_1"]
-lightmap_size_hint = Vector2i(66, 58)
 _surfaces = [{
 "aabb": AABB(-0.12, 0, -0.12, 0.24, 0.12, 0.24),
 "attribute_data": PackedByteArray("q6qqPQnLfT8QPvg7Cct9P6uqqj1huWc/ED74O2G5Zz+ED34/7mlEP4QPfj+We1o/q6pqP+5pRD+rqmo/lntaP0YX3T6We1o/RhfdPu5pRD988AE/lntaP3zwAT/uaUQ/AABAP6gRVj8AAEA/TyNsPyebLD+oEVY/J5ssP08jbD/CB18/TyNsP+miSz9PI2w/wgdfP6gRVj/poks/qBFWPz74ID9PI2w/ZZMNP08jbD8++CA/qBFWP2WTDT+oEVY/"),
@@ -13,6 +12,7 @@ _surfaces = [{
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
 "material": ExtResource("ext_1"),
+"name": "rome_marble",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -23,12 +23,15 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
+"lods": [0.37815347, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA")],
 "material": ExtResource("ext_2"),
+"name": "rome_timber",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 48,
 "vertex_data": PackedByteArray("exSuveF6VEB7FK49exSuPeF6VEB7FK49exSuvaDC9T17FK49exSuPaDC9T17FK49exSuPeF6VEB7FK69exSuveF6VEB7FK69exSuPaDC9T17FK69exSuvaDC9T17FK69exSuPeF6VEB7FK49exSuPeF6VEB7FK69exSuPaDC9T17FK49exSuPaDC9T17FK69exSuveF6VEB7FK69exSuveF6VEB7FK49exSuvaDC9T17FK69exSuvaDC9T17FK49exSuPeF6VEB7FK49exSuveF6VEB7FK49exSuPeF6VEB7FK69exSuveF6VEB7FK69exSuvaDC9T17FK49exSuPaDC9T17FK49exSuvaDC9T17FK69exSuPaDC9T17FK69uB4FvvUoXEAzM7M+uB4FPvUoXEAzM7M+uB4FvuF6VEAzM7M+uB4FPuF6VEAzM7M+uB4FPvUoXEAzM7O+uB4FvvUoXEAzM7O+uB4FPuF6VEAzM7O+uB4FvuF6VEAzM7O+uB4FPvUoXEAzM7M+uB4FPvUoXEAzM7O+uB4FPuF6VEAzM7M+uB4FPuF6VEAzM7O+uB4FvvUoXEAzM7O+uB4FvvUoXEAzM7M+uB4FvuF6VEAzM7O+uB4FvuF6VEAzM7M+uB4FPvUoXEAzM7M+uB4FvvUoXEAzM7M+uB4FPvUoXEAzM7O+uB4FvvUoXEAzM7O+uB4FvuF6VEAzM7M+uB4FPuF6VEAzM7M+uB4FvuF6VEAzM7O+uB4FPuF6VEAzM7O+/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+//3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
 }]
+blend_shape_mode = 0
 
 [sub_resource type="BoxShape3D" id="box_2"]
 size = Vector3(0.24, 0.12, 0.24)

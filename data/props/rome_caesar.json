@@ -5,7 +5,7 @@
     ]},
     "rome_caesar_hanging": {"script": "res://game/props/rome/caesar_hanging.gd", "boxes": [
     ]},
-    "rome_caesar_pool": {"merge": true, "script": "res://game/props/rome/caesar_rain.gd", "seats": [{"at": [0.0, 0.42, 1.46], "size": [0.6, 0.12, 0.4], "yaw": 0}, {"at": [0.0, 0.42, -1.46], "size": [0.6, 0.12, 0.4], "yaw": 180}, {"at": [-1.46, 0.42, 0.0], "size": [0.6, 0.12, 0.4], "yaw": -90}, {"at": [1.46, 0.42, 0.0], "size": [0.6, 0.12, 0.4], "yaw": 90}], "boxes": [
+    "rome_caesar_pool": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_rain.gd", "seats": [{"at": [0.0, 0.42, 1.46], "size": [0.6, 0.12, 0.4], "yaw": 0}, {"at": [0.0, 0.42, -1.46], "size": [0.6, 0.12, 0.4], "yaw": 180}, {"at": [-1.46, 0.42, 0.0], "size": [0.6, 0.12, 0.4], "yaw": -90}, {"at": [1.46, 0.42, 0.0], "size": [0.6, 0.12, 0.4], "yaw": 90}], "boxes": [
       {"size": [2.7, 0.03, 2.7], "at": [0, 0, 0], "material": "#33545a r0.4", "solid": false},
       {"size": [3.12, 0.36, 0.28], "at": [0, 0, -1.42], "material": "rome_marble", "turn": [0, 0, 0]},
       {"size": [3.2, 0.06, 0.36], "at": [0, 0.36, -1.42], "material": "rome_marble", "radius": 0.02, "turn": [0, 0, 0]},
@@ -22,75 +22,75 @@
       {"size": [3.5, 0.26, 0.17], "at": [0, 3.49, -1.62], "material": "rome_timber", "turn": [0, 0, 0], "solid": false},
       {"size": [3.06, 0.1, 0.1], "at": [0, 3.3, -1.44], "material": "rome_timber", "turn": [0, 0, 0], "solid": false},
       {"size": [2.9, 0.07, 0.09], "at": [0, 3.22, -1.35], "material": "#a5613c r0.85", "radius": 0.02, "turn": [0, 0, 0], "solid": false},
-      {"size": [0.13, 0.5, 0.13], "at": [-1.302, 3.2, -1.44], "material": "#a5613c r0.85", "turn": [32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-1.116, 3.2, -1.44], "material": "#b36c46 r0.85", "turn": [32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-0.93, 3.2, -1.44], "material": "#96553a r0.9", "turn": [32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-0.744, 3.2, -1.44], "material": "#a5613c r0.85", "turn": [32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-0.558, 3.2, -1.44], "material": "#b36c46 r0.85", "turn": [32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-0.372, 3.2, -1.44], "material": "#96553a r0.9", "turn": [32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-0.186, 3.2, -1.44], "material": "#a5613c r0.85", "turn": [32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [0, 3.2, -1.44], "material": "#b36c46 r0.85", "turn": [32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [0.186, 3.2, -1.44], "material": "#96553a r0.9", "turn": [32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [0.372, 3.2, -1.44], "material": "#a5613c r0.85", "turn": [32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [0.558, 3.2, -1.44], "material": "#b36c46 r0.85", "turn": [32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [0.744, 3.2, -1.44], "material": "#96553a r0.9", "turn": [32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [0.93, 3.2, -1.44], "material": "#a5613c r0.85", "turn": [32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [1.116, 3.2, -1.44], "material": "#b36c46 r0.85", "turn": [32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [1.302, 3.2, -1.44], "material": "#96553a r0.9", "turn": [32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
+      {"size": [0.13, 0.5, 0.13], "at": [-1.302, 3.2, -1.44], "material": "#a5613c r0.85", "turn": [32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-1.116, 3.2, -1.44], "material": "#b36c46 r0.85", "turn": [32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-0.93, 3.2, -1.44], "material": "#96553a r0.9", "turn": [32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-0.744, 3.2, -1.44], "material": "#a5613c r0.85", "turn": [32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-0.558, 3.2, -1.44], "material": "#b36c46 r0.85", "turn": [32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-0.372, 3.2, -1.44], "material": "#96553a r0.9", "turn": [32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-0.186, 3.2, -1.44], "material": "#a5613c r0.85", "turn": [32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [0, 3.2, -1.44], "material": "#b36c46 r0.85", "turn": [32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [0.186, 3.2, -1.44], "material": "#96553a r0.9", "turn": [32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [0.372, 3.2, -1.44], "material": "#a5613c r0.85", "turn": [32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [0.558, 3.2, -1.44], "material": "#b36c46 r0.85", "turn": [32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [0.744, 3.2, -1.44], "material": "#96553a r0.9", "turn": [32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [0.93, 3.2, -1.44], "material": "#a5613c r0.85", "turn": [32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [1.116, 3.2, -1.44], "material": "#b36c46 r0.85", "turn": [32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [1.302, 3.2, -1.44], "material": "#96553a r0.9", "turn": [32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
       {"size": [3.5, 0.26, 0.17], "at": [1.62, 3.49, 0], "material": "rome_timber", "turn": [0, 90, 0], "solid": false},
       {"size": [3.06, 0.1, 0.1], "at": [1.44, 3.3, 0], "material": "rome_timber", "turn": [0, 90, 0], "solid": false},
       {"size": [2.9, 0.07, 0.09], "at": [1.35, 3.22, 0], "material": "#a5613c r0.85", "radius": 0.02, "turn": [0, 90, 0], "solid": false},
-      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, -1.302], "material": "#a5613c r0.85", "turn": [0, 0, 32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, -1.116], "material": "#b36c46 r0.85", "turn": [0, 0, 32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, -0.93], "material": "#96553a r0.9", "turn": [0, 0, 32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, -0.744], "material": "#a5613c r0.85", "turn": [0, 0, 32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, -0.558], "material": "#b36c46 r0.85", "turn": [0, 0, 32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, -0.372], "material": "#96553a r0.9", "turn": [0, 0, 32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, -0.186], "material": "#a5613c r0.85", "turn": [0, 0, 32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, 0], "material": "#b36c46 r0.85", "turn": [0, 0, 32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, 0.186], "material": "#96553a r0.9", "turn": [0, 0, 32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, 0.372], "material": "#a5613c r0.85", "turn": [0, 0, 32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, 0.558], "material": "#b36c46 r0.85", "turn": [0, 0, 32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, 0.744], "material": "#96553a r0.9", "turn": [0, 0, 32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, 0.93], "material": "#a5613c r0.85", "turn": [0, 0, 32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, 1.116], "material": "#b36c46 r0.85", "turn": [0, 0, 32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, 1.302], "material": "#96553a r0.9", "turn": [0, 0, 32], "solid": false, "shape": "cylinder", "sides": 8},
+      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, -1.302], "material": "#a5613c r0.85", "turn": [0, 0, 32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, -1.116], "material": "#b36c46 r0.85", "turn": [0, 0, 32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, -0.93], "material": "#96553a r0.9", "turn": [0, 0, 32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, -0.744], "material": "#a5613c r0.85", "turn": [0, 0, 32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, -0.558], "material": "#b36c46 r0.85", "turn": [0, 0, 32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, -0.372], "material": "#96553a r0.9", "turn": [0, 0, 32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, -0.186], "material": "#a5613c r0.85", "turn": [0, 0, 32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, 0], "material": "#b36c46 r0.85", "turn": [0, 0, 32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, 0.186], "material": "#96553a r0.9", "turn": [0, 0, 32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, 0.372], "material": "#a5613c r0.85", "turn": [0, 0, 32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, 0.558], "material": "#b36c46 r0.85", "turn": [0, 0, 32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, 0.744], "material": "#96553a r0.9", "turn": [0, 0, 32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, 0.93], "material": "#a5613c r0.85", "turn": [0, 0, 32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, 1.116], "material": "#b36c46 r0.85", "turn": [0, 0, 32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [1.44, 3.2, 1.302], "material": "#96553a r0.9", "turn": [0, 0, 32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
       {"size": [3.5, 0.26, 0.17], "at": [0, 3.49, 1.62], "material": "rome_timber", "turn": [0, 180, 0], "solid": false},
       {"size": [3.06, 0.1, 0.1], "at": [0, 3.3, 1.44], "material": "rome_timber", "turn": [0, 180, 0], "solid": false},
       {"size": [2.9, 0.07, 0.09], "at": [0, 3.22, 1.35], "material": "#a5613c r0.85", "radius": 0.02, "turn": [0, 180, 0], "solid": false},
-      {"size": [0.13, 0.5, 0.13], "at": [-1.302, 3.2, 1.44], "material": "#a5613c r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-1.116, 3.2, 1.44], "material": "#b36c46 r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-0.93, 3.2, 1.44], "material": "#96553a r0.9", "turn": [-32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-0.744, 3.2, 1.44], "material": "#a5613c r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-0.558, 3.2, 1.44], "material": "#b36c46 r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-0.372, 3.2, 1.44], "material": "#96553a r0.9", "turn": [-32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-0.186, 3.2, 1.44], "material": "#a5613c r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [0, 3.2, 1.44], "material": "#b36c46 r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [0.186, 3.2, 1.44], "material": "#96553a r0.9", "turn": [-32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [0.372, 3.2, 1.44], "material": "#a5613c r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [0.558, 3.2, 1.44], "material": "#b36c46 r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [0.744, 3.2, 1.44], "material": "#96553a r0.9", "turn": [-32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [0.93, 3.2, 1.44], "material": "#a5613c r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [1.116, 3.2, 1.44], "material": "#b36c46 r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [1.302, 3.2, 1.44], "material": "#96553a r0.9", "turn": [-32, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
+      {"size": [0.13, 0.5, 0.13], "at": [-1.302, 3.2, 1.44], "material": "#a5613c r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-1.116, 3.2, 1.44], "material": "#b36c46 r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-0.93, 3.2, 1.44], "material": "#96553a r0.9", "turn": [-32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-0.744, 3.2, 1.44], "material": "#a5613c r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-0.558, 3.2, 1.44], "material": "#b36c46 r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-0.372, 3.2, 1.44], "material": "#96553a r0.9", "turn": [-32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-0.186, 3.2, 1.44], "material": "#a5613c r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [0, 3.2, 1.44], "material": "#b36c46 r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [0.186, 3.2, 1.44], "material": "#96553a r0.9", "turn": [-32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [0.372, 3.2, 1.44], "material": "#a5613c r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [0.558, 3.2, 1.44], "material": "#b36c46 r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [0.744, 3.2, 1.44], "material": "#96553a r0.9", "turn": [-32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [0.93, 3.2, 1.44], "material": "#a5613c r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [1.116, 3.2, 1.44], "material": "#b36c46 r0.85", "turn": [-32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [1.302, 3.2, 1.44], "material": "#96553a r0.9", "turn": [-32, 0, 0], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
       {"size": [3.5, 0.26, 0.17], "at": [-1.62, 3.49, 0], "material": "rome_timber", "turn": [0, 270, 0], "solid": false},
       {"size": [3.06, 0.1, 0.1], "at": [-1.44, 3.3, 0], "material": "rome_timber", "turn": [0, 270, 0], "solid": false},
       {"size": [2.9, 0.07, 0.09], "at": [-1.35, 3.22, 0], "material": "#a5613c r0.85", "radius": 0.02, "turn": [0, 270, 0], "solid": false},
-      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, -1.302], "material": "#a5613c r0.85", "turn": [0, 0, -32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, -1.116], "material": "#b36c46 r0.85", "turn": [0, 0, -32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, -0.93], "material": "#96553a r0.9", "turn": [0, 0, -32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, -0.744], "material": "#a5613c r0.85", "turn": [0, 0, -32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, -0.558], "material": "#b36c46 r0.85", "turn": [0, 0, -32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, -0.372], "material": "#96553a r0.9", "turn": [0, 0, -32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, -0.186], "material": "#a5613c r0.85", "turn": [0, 0, -32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, 0], "material": "#b36c46 r0.85", "turn": [0, 0, -32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, 0.186], "material": "#96553a r0.9", "turn": [0, 0, -32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, 0.372], "material": "#a5613c r0.85", "turn": [0, 0, -32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, 0.558], "material": "#b36c46 r0.85", "turn": [0, 0, -32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, 0.744], "material": "#96553a r0.9", "turn": [0, 0, -32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, 0.93], "material": "#a5613c r0.85", "turn": [0, 0, -32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, 1.116], "material": "#b36c46 r0.85", "turn": [0, 0, -32], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, 1.302], "material": "#96553a r0.9", "turn": [0, 0, -32], "solid": false, "shape": "cylinder", "sides": 8},
+      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, -1.302], "material": "#a5613c r0.85", "turn": [0, 0, -32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, -1.116], "material": "#b36c46 r0.85", "turn": [0, 0, -32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, -0.93], "material": "#96553a r0.9", "turn": [0, 0, -32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, -0.744], "material": "#a5613c r0.85", "turn": [0, 0, -32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, -0.558], "material": "#b36c46 r0.85", "turn": [0, 0, -32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, -0.372], "material": "#96553a r0.9", "turn": [0, 0, -32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, -0.186], "material": "#a5613c r0.85", "turn": [0, 0, -32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, 0], "material": "#b36c46 r0.85", "turn": [0, 0, -32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, 0.186], "material": "#96553a r0.9", "turn": [0, 0, -32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, 0.372], "material": "#a5613c r0.85", "turn": [0, 0, -32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, 0.558], "material": "#b36c46 r0.85", "turn": [0, 0, -32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, 0.744], "material": "#96553a r0.9", "turn": [0, 0, -32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, 0.93], "material": "#a5613c r0.85", "turn": [0, 0, -32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, 1.116], "material": "#b36c46 r0.85", "turn": [0, 0, -32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
+      {"size": [0.13, 0.5, 0.13], "at": [-1.44, 3.2, 1.302], "material": "#96553a r0.9", "turn": [0, 0, -32], "solid": false, "shape": "lathe", "sides": 18, "points": [[0, 0], [0.065, 0], [0.065, 0.5], [0, 0.5]]},
       {"size": [0.1, 0.1, 0.3], "at": [-1.24, 3.17, -1.24], "material": "#7a5a30 r0.42 m0.85", "radius": 0.035, "turn": [0, 45, 0], "solid": false},
       {"size": [0.13, 0.13, 0.13], "at": [-1.3, 3.155, -1.3], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "sphere", "sides": 12},
       {"size": [0.1, 0.1, 0.3], "at": [-1.24, 3.17, 1.24], "material": "#7a5a30 r0.42 m0.85", "radius": 0.035, "turn": [0, -45, 0], "solid": false},
@@ -102,7 +102,7 @@
     ]},
     "rome_caesar_door": {"script": "res://game/props/rome/caesar_door.gd", "boxes": [
     ]},
-    "rome_caesar_couch_long": {"merge": true, "seats": [{"at": [0, 0.58, 0.02], "size": [0.7, 0.9, 1.1]}], "boxes": [
+    "rome_caesar_couch_long": {"merge": true, "lods": true, "seats": [{"at": [0, 0.58, 0.02], "size": [0.7, 0.9, 1.1]}], "boxes": [
       {"size": [0.1, 0.33, 0.1], "at": [-1.135, 0, -0.585], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0.03, 0], [0.045, 0.02], [0.028, 0.06], [0.05, 0.13], [0.024, 0.2], [0.042, 0.29], [0.035, 0.33]], "sides": 12},
       {"size": [0.1, 0.33, 0.1], "at": [-1.135, 0, 0.585], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0.03, 0], [0.045, 0.02], [0.028, 0.06], [0.05, 0.13], [0.024, 0.2], [0.042, 0.29], [0.035, 0.33]], "sides": 12},
       {"size": [0.1, 0.33, 0.1], "at": [1.135, 0, -0.585], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0.03, 0], [0.045, 0.02], [0.028, 0.06], [0.05, 0.13], [0.024, 0.2], [0.042, 0.29], [0.035, 0.33]], "sides": 12},
@@ -115,7 +115,7 @@
       {"size": [2.45, 0.05, 0.17], "at": [0, 0.52, 0.585], "material": "#6b4a2f r0.75", "radius": 0.012, "solid": false},
       {"size": [2.45, 0.5, 1.35], "at": [0, 0, 0], "material": "none"}
     ]},
-    "rome_caesar_couch_short": {"merge": true, "seats": [{"at": [0, 0.58, 0.02], "size": [0.7, 0.9, 1.1]}], "boxes": [
+    "rome_caesar_couch_short": {"merge": true, "lods": true, "seats": [{"at": [0, 0.58, 0.02], "size": [0.7, 0.9, 1.1]}], "boxes": [
       {"size": [0.1, 0.33, 0.1], "at": [-1.06, 0, -0.585], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0.03, 0], [0.045, 0.02], [0.028, 0.06], [0.05, 0.13], [0.024, 0.2], [0.042, 0.29], [0.035, 0.33]], "sides": 12},
       {"size": [0.1, 0.33, 0.1], "at": [-1.06, 0, 0.585], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0.03, 0], [0.045, 0.02], [0.028, 0.06], [0.05, 0.13], [0.024, 0.2], [0.042, 0.29], [0.035, 0.33]], "sides": 12},
       {"size": [0.1, 0.33, 0.1], "at": [1.06, 0, -0.585], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0.03, 0], [0.045, 0.02], [0.028, 0.06], [0.05, 0.13], [0.024, 0.2], [0.042, 0.29], [0.035, 0.33]], "sides": 12},
@@ -128,12 +128,12 @@
       {"size": [2.3, 0.05, 0.17], "at": [0, 0.52, 0.585], "material": "#6b4a2f r0.75", "radius": 0.012, "solid": false},
       {"size": [2.3, 0.5, 1.35], "at": [0, 0, 0], "material": "none"}
     ]},
-    "rome_caesar_pillow": {"merge": true, "boxes": [
+    "rome_caesar_pillow": {"merge": true, "lods": true, "boxes": [
       {"size": [0.62, 0.17, 0.3], "at": [0, 0, 0], "material": "#d8c9a6 r0.95", "radius": 0.08, "solid": false},
       {"size": [0.03, 0.17, 0.302], "at": [-0.1984, 0, 0], "material": "#7a1216 r0.95", "radius": 0.012, "solid": false},
       {"size": [0.03, 0.17, 0.302], "at": [0.1984, 0, 0], "material": "#7a1216 r0.95", "radius": 0.012, "solid": false}
     ]},
-    "rome_caesar_rack": {"merge": true, "boxes": [
+    "rome_caesar_rack": {"merge": true, "lods": true, "boxes": [
       {"size": [0.04, 1.95, 0.34], "at": [-0.41, 0, 0], "material": "#6b4a2f r0.75", "solid": false},
       {"size": [0.04, 1.95, 0.34], "at": [0.41, 0, 0], "material": "#6b4a2f r0.75", "solid": false},
       {"size": [0.86, 1.95, 0.02], "at": [0, 0, -0.16], "material": "#3b271a r0.7", "solid": false},
@@ -146,114 +146,114 @@
       {"size": [0.92, 0.2, 0.38], "at": [0, 1.95, 0], "material": "#6b4a2f r0.75", "solid": false, "shape": "prism", "points": [[-0.46, 0], [0.46, 0], [0, 0.2]]},
       {"size": [0.86, 1.95, 0.34], "at": [0, 0, 0], "material": "none"},
       {"size": [0.02, 0.33, 0.3], "at": [0.02, 0.11, 0], "material": "#6b4a2f r0.75", "solid": false},
-      {"size": [0.072, 0.25, 0.072], "at": [-0.344, 0.021, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.072, 0.25, 0.072], "at": [-0.344, 0.021, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.036, 0], [0.036, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.344, 0.135, 0.145], "material": "#7a1216 r0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0804, 0.25, 0.0804], "at": [-0.258, 0.0252, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0804, 0.25, 0.0804], "at": [-0.258, 0.0252, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0402, 0], [0.0402, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.258, 0.1392, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0756, 0.25, 0.0756], "at": [-0.172, 0.0228, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0756, 0.25, 0.0756], "at": [-0.172, 0.0228, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0378, 0], [0.0378, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.172, 0.1368, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0792, 0.25, 0.0792], "at": [-0.304, 0.0906, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0792, 0.25, 0.0792], "at": [-0.304, 0.0906, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0396, 0], [0.0396, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.304, 0.2046, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0744, 0.25, 0.0744], "at": [-0.218, 0.0882, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0744, 0.25, 0.0744], "at": [-0.218, 0.0882, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0372, 0], [0.0372, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.218, 0.2022, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.078, 0.25, 0.078], "at": [0.086, 0.024, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.078, 0.25, 0.078], "at": [0.086, 0.024, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.039, 0], [0.039, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.086, 0.138, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0732, 0.25, 0.0732], "at": [0.172, 0.0216, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0732, 0.25, 0.0732], "at": [0.172, 0.0216, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0366, 0], [0.0366, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.172, 0.1356, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0816, 0.25, 0.0816], "at": [0.258, 0.0258, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0816, 0.25, 0.0816], "at": [0.258, 0.0258, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0408, 0], [0.0408, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.258, 0.1398, 0.145], "material": "#7a1216 r0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0768, 0.25, 0.0768], "at": [0.344, 0.0234, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0768, 0.25, 0.0768], "at": [0.344, 0.0234, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0384, 0], [0.0384, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.344, 0.1374, 0.145], "material": "#7a1216 r0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.072, 0.25, 0.072], "at": [0.126, 0.087, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.072, 0.25, 0.072], "at": [0.126, 0.087, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.036, 0], [0.036, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.126, 0.201, 0.145], "material": "#7a1216 r0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0804, 0.25, 0.0804], "at": [0.212, 0.0912, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0804, 0.25, 0.0804], "at": [0.212, 0.0912, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0402, 0], [0.0402, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.212, 0.2052, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.02, 0.33, 0.3], "at": [0.02, 0.49, 0], "material": "#6b4a2f r0.75", "solid": false},
-      {"size": [0.078, 0.25, 0.078], "at": [-0.344, 0.404, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.078, 0.25, 0.078], "at": [-0.344, 0.404, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.039, 0], [0.039, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.344, 0.518, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0732, 0.25, 0.0732], "at": [-0.258, 0.4016, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0732, 0.25, 0.0732], "at": [-0.258, 0.4016, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0366, 0], [0.0366, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.258, 0.5156, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0816, 0.25, 0.0816], "at": [-0.172, 0.4058, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0816, 0.25, 0.0816], "at": [-0.172, 0.4058, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0408, 0], [0.0408, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.172, 0.5198, 0.145], "material": "#7a1216 r0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0768, 0.25, 0.0768], "at": [-0.086, 0.4034, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0768, 0.25, 0.0768], "at": [-0.086, 0.4034, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0384, 0], [0.0384, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.086, 0.5174, 0.145], "material": "#7a1216 r0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.072, 0.25, 0.072], "at": [-0.304, 0.467, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.072, 0.25, 0.072], "at": [-0.304, 0.467, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.036, 0], [0.036, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.304, 0.581, 0.145], "material": "#7a1216 r0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0804, 0.25, 0.0804], "at": [-0.218, 0.4712, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0804, 0.25, 0.0804], "at": [-0.218, 0.4712, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0402, 0], [0.0402, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.218, 0.5852, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0756, 0.25, 0.0756], "at": [-0.132, 0.4688, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0756, 0.25, 0.0756], "at": [-0.132, 0.4688, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0378, 0], [0.0378, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.132, 0.5828, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0792, 0.25, 0.0792], "at": [0.172, 0.4046, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0792, 0.25, 0.0792], "at": [0.172, 0.4046, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0396, 0], [0.0396, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.172, 0.5186, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0744, 0.25, 0.0744], "at": [0.258, 0.4022, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0744, 0.25, 0.0744], "at": [0.258, 0.4022, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0372, 0], [0.0372, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.258, 0.5162, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.078, 0.25, 0.078], "at": [0.126, 0.47, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.078, 0.25, 0.078], "at": [0.126, 0.47, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.039, 0], [0.039, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.126, 0.584, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0732, 0.25, 0.0732], "at": [0.212, 0.4676, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0732, 0.25, 0.0732], "at": [0.212, 0.4676, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0366, 0], [0.0366, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.212, 0.5816, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.02, 0.33, 0.3], "at": [0.02, 0.87, 0], "material": "#6b4a2f r0.75", "solid": false},
-      {"size": [0.0792, 0.25, 0.0792], "at": [-0.258, 0.7846, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0792, 0.25, 0.0792], "at": [-0.258, 0.7846, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0396, 0], [0.0396, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.258, 0.8986, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0744, 0.25, 0.0744], "at": [-0.172, 0.7822, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0744, 0.25, 0.0744], "at": [-0.172, 0.7822, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0372, 0], [0.0372, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.172, 0.8962, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.078, 0.25, 0.078], "at": [-0.304, 0.85, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.078, 0.25, 0.078], "at": [-0.304, 0.85, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.039, 0], [0.039, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.304, 0.964, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0732, 0.25, 0.0732], "at": [-0.218, 0.8476, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0732, 0.25, 0.0732], "at": [-0.218, 0.8476, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0366, 0], [0.0366, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.218, 0.9616, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0816, 0.25, 0.0816], "at": [-0.132, 0.8518, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0816, 0.25, 0.0816], "at": [-0.132, 0.8518, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0408, 0], [0.0408, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.132, 0.9658, 0.145], "material": "#7a1216 r0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0768, 0.25, 0.0768], "at": [0.086, 0.7834, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0768, 0.25, 0.0768], "at": [0.086, 0.7834, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0384, 0], [0.0384, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.086, 0.8974, 0.145], "material": "#7a1216 r0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.072, 0.25, 0.072], "at": [0.172, 0.781, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.072, 0.25, 0.072], "at": [0.172, 0.781, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.036, 0], [0.036, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.172, 0.895, 0.145], "material": "#7a1216 r0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0804, 0.25, 0.0804], "at": [0.258, 0.7852, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0804, 0.25, 0.0804], "at": [0.258, 0.7852, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0402, 0], [0.0402, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.258, 0.8992, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.02, 0.33, 0.3], "at": [0.02, 1.25, 0], "material": "#6b4a2f r0.75", "solid": false},
-      {"size": [0.0768, 0.25, 0.0768], "at": [-0.344, 1.1634, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0768, 0.25, 0.0768], "at": [-0.344, 1.1634, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0384, 0], [0.0384, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.344, 1.2774, 0.145], "material": "#7a1216 r0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.072, 0.25, 0.072], "at": [-0.258, 1.161, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.072, 0.25, 0.072], "at": [-0.258, 1.161, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.036, 0], [0.036, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.258, 1.275, 0.145], "material": "#7a1216 r0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0804, 0.25, 0.0804], "at": [-0.172, 1.1652, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0804, 0.25, 0.0804], "at": [-0.172, 1.1652, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0402, 0], [0.0402, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.172, 1.2792, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0756, 0.25, 0.0756], "at": [-0.086, 1.1628, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0756, 0.25, 0.0756], "at": [-0.086, 1.1628, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0378, 0], [0.0378, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.086, 1.2768, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0792, 0.25, 0.0792], "at": [-0.218, 1.2306, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0792, 0.25, 0.0792], "at": [-0.218, 1.2306, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0396, 0], [0.0396, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.218, 1.3446, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0744, 0.25, 0.0744], "at": [-0.132, 1.2282, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0744, 0.25, 0.0744], "at": [-0.132, 1.2282, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0372, 0], [0.0372, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.132, 1.3422, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.078, 0.25, 0.078], "at": [0.172, 1.164, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.078, 0.25, 0.078], "at": [0.172, 1.164, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.039, 0], [0.039, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.172, 1.278, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0732, 0.25, 0.0732], "at": [0.258, 1.1616, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0732, 0.25, 0.0732], "at": [0.258, 1.1616, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0366, 0], [0.0366, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.258, 1.2756, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0816, 0.25, 0.0816], "at": [0.344, 1.1658, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0816, 0.25, 0.0816], "at": [0.344, 1.1658, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0408, 0], [0.0408, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.344, 1.2798, 0.145], "material": "#7a1216 r0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0768, 0.25, 0.0768], "at": [0.126, 1.2294, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0768, 0.25, 0.0768], "at": [0.126, 1.2294, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0384, 0], [0.0384, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.126, 1.3434, 0.145], "material": "#7a1216 r0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.072, 0.25, 0.072], "at": [0.212, 1.227, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.072, 0.25, 0.072], "at": [0.212, 1.227, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.036, 0], [0.036, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.212, 1.341, 0.145], "material": "#7a1216 r0.6", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.02, 0.33, 0.3], "at": [0.02, 1.63, 0], "material": "#6b4a2f r0.75", "solid": false},
-      {"size": [0.078, 0.25, 0.078], "at": [-0.258, 1.544, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.078, 0.25, 0.078], "at": [-0.258, 1.544, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.039, 0], [0.039, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.258, 1.658, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0732, 0.25, 0.0732], "at": [-0.172, 1.5416, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0732, 0.25, 0.0732], "at": [-0.172, 1.5416, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0366, 0], [0.0366, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.172, 1.6556, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0816, 0.25, 0.0816], "at": [-0.086, 1.5458, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0816, 0.25, 0.0816], "at": [-0.086, 1.5458, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0408, 0], [0.0408, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.086, 1.6598, 0.145], "material": "#7a1216 r0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0768, 0.25, 0.0768], "at": [-0.304, 1.6094, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0768, 0.25, 0.0768], "at": [-0.304, 1.6094, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0384, 0], [0.0384, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.304, 1.7234, 0.145], "material": "#7a1216 r0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.072, 0.25, 0.072], "at": [-0.218, 1.607, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.072, 0.25, 0.072], "at": [-0.218, 1.607, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.036, 0], [0.036, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.218, 1.721, 0.145], "material": "#7a1216 r0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0804, 0.25, 0.0804], "at": [-0.132, 1.6112, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0804, 0.25, 0.0804], "at": [-0.132, 1.6112, 0.02], "material": "#cdb888 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0402, 0], [0.0402, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [-0.132, 1.7252, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0756, 0.25, 0.0756], "at": [0.086, 1.5428, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0756, 0.25, 0.0756], "at": [0.086, 1.5428, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0378, 0], [0.0378, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.086, 1.6568, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0792, 0.25, 0.0792], "at": [0.258, 1.5446, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0792, 0.25, 0.0792], "at": [0.258, 1.5446, 0.02], "material": "#d9c79c r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0396, 0], [0.0396, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.258, 1.6586, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.0744, 0.25, 0.0744], "at": [0.344, 1.5422, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.0744, 0.25, 0.0744], "at": [0.344, 1.5422, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.0372, 0], [0.0372, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.344, 1.6562, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.078, 0.25, 0.078], "at": [0.212, 1.61, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.078, 0.25, 0.078], "at": [0.212, 1.61, 0.02], "material": "#e4d6b2 r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.039, 0], [0.039, 0.25], [0, 0.25]], "sides": 12},
       {"size": [0.022, 0.022, 0.03], "at": [0.212, 1.724, 0.145], "material": "#6b4a2f r0.75", "solid": false, "shape": "sphere", "sides": 8}
     ]},
-    "rome_caesar_desk": {"merge": true, "script": "res://game/props/rome/caesar_cipher.gd", "boxes": [
+    "rome_caesar_desk": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_cipher.gd", "boxes": [
       {"size": [2.05, 0.06, 0.86], "at": [0, 0.7, 0], "material": "#6b4a2f r0.75", "radius": 0.014},
       {"size": [1.95, 0.09, 0.76], "at": [0, 0.61, 0], "material": "#3b271a r0.7", "solid": false},
       {"size": [0.09, 0.62, 0.12], "at": [-0.865, 0, -0.28], "material": "#6b4a2f r0.75", "radius": 0.03},
@@ -269,12 +269,12 @@
       {"size": [1.65, 0.05, 0.05], "at": [0, 0.22, 0], "material": "#6b4a2f r0.75", "solid": false},
       {"size": [0.072, 0.07, 0.072], "at": [-0.62, 0.76, -0.22], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.03, 0], [0.036, 0.03], [0.02, 0.06], [0.026, 0.07], [0.02, 0.07], [0, 0.04]], "sides": 14},
       {"size": [0.1, 0.19, 0.04], "at": [-0.62, 0.76, -0.22], "material": "#b79a5c r0.95", "radius": 0.004, "solid": false, "shape": "tube", "points": [[0, 0.02, 0], [0.05, 0.19, -0.02]], "sides": 8},
-      {"size": [0.05, 0.3, 0.05], "at": [0.62, 0.635, -0.28], "material": "#d9c79c r0.95", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.3, 0.05], "at": [0.665, 0.678, -0.28], "material": "#d9c79c r0.95", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.3, 0.05], "at": [0.71, 0.635, -0.28], "material": "#d9c79c r0.95", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
+      {"size": [0.05, 0.3, 0.05], "at": [0.62, 0.635, -0.28], "material": "#d9c79c r0.95", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.025, 0], [0.025, 0.3], [0, 0.3]], "sides": 12},
+      {"size": [0.05, 0.3, 0.05], "at": [0.665, 0.678, -0.28], "material": "#d9c79c r0.95", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.025, 0], [0.025, 0.3], [0, 0.3]], "sides": 12},
+      {"size": [0.05, 0.3, 0.05], "at": [0.71, 0.635, -0.28], "material": "#d9c79c r0.95", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.025, 0], [0.025, 0.3], [0, 0.3]], "sides": 12},
       {"size": [0.6, 0.004, 0.42], "at": [0, 0.76, 0.12], "material": "#6e241a r0.8", "solid": false}
     ]},
-    "rome_caesar_chair": {"merge": true, "seats": [{"at": [0, 0.53, 0], "size": [0.6, 0.9, 0.5]}], "boxes": [
+    "rome_caesar_chair": {"merge": true, "lods": true, "seats": [{"at": [0, 0.53, 0], "size": [0.6, 0.9, 0.5]}], "boxes": [
       {"size": [0.54, 0.44, 0.01], "at": [0, 0, -0.21], "material": "#d8cdb2 r0.4", "radius": 0.017, "solid": false, "shape": "tube", "points": [[-0.25, 0, 0], [-0.21, 0.1, 0], [0, 0.23, 0], [0.21, 0.34, 0], [0.27, 0.44, 0]], "sides": 8},
       {"size": [0.54, 0.44, 0.01], "at": [0, 0, -0.17], "material": "#d8cdb2 r0.4", "radius": 0.017, "solid": false, "shape": "tube", "points": [[0.25, 0, 0], [0.21, 0.1, 0], [0, 0.23, 0], [-0.21, 0.34, 0], [-0.27, 0.44, 0]], "sides": 8},
       {"size": [0.64, 0.035, 0.04], "at": [0, 0.44, -0.19], "material": "#d8cdb2 r0.4", "radius": 0.012, "solid": false},
@@ -285,9 +285,9 @@
       {"size": [0.54, 0.07, 0.42], "at": [0, 0.47, 0], "material": "rome_crimson", "radius": 0.032, "solid": false},
       {"size": [0.56, 0.5, 0.42], "at": [0, 0, 0], "material": "none"}
     ]},
-    "rome_caesar_laurel": {"merge": true, "boxes": [
+    "rome_caesar_laurel": {"merge": true, "lods": true, "boxes": [
       {"size": [0.47, 0.4, 0.47], "at": [0, 0, 0], "material": "#a5613c r0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.15, 0], [0.2, 0.3], [0.235, 0.36], [0.235, 0.4], [0.2, 0.4], [0.19, 0.34], [0, 0.34]], "sides": 20},
-      {"size": [0.045, 0.8, 0.045], "at": [0, 0.34, 0], "material": "#5a3d26 r0.9", "solid": false, "shape": "cylinder"},
+      {"size": [0.045, 0.8, 0.045], "at": [0, 0.34, 0], "material": "#5a3d26 r0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0225, 0], [0.0225, 0.8], [0, 0.8]], "sides": 12},
       {"size": [0.055, 0.014, 0.13], "at": [0.039, 1.6085, 0], "material": "#5c7a45 r0.8", "turn": [-27.746771403826653, 114.64373803058564, -15.924740095615533], "solid": false, "shape": "sphere", "sides": 6},
       {"size": [0.055, 0.014, 0.13], "at": [-0.0478, 1.6036, 0.0439], "material": "#3f5c38 r0.8", "turn": [-14.893153942533147, -38.85191788324061, 9.197740335373823], "solid": false, "shape": "sphere", "sides": 6},
       {"size": [0.055, 0.014, 0.13], "at": [0.006, 1.5987, -0.0695], "material": "#3f5c38 r0.8", "turn": [20.876042276404434, -212.52337742495547, 0.3531412296011567], "solid": false, "shape": "sphere", "sides": 6},
@@ -441,9 +441,9 @@
       {"size": [0.5, 0.58, 0.5], "at": [0, 0.96, 0], "material": "#2c4229 r0.9", "solid": false, "shape": "sphere", "sides": 14},
       {"size": [0.42, 0.42, 0.42], "at": [0, 0, 0], "material": "none"}
     ]},
-    "rome_caesar_laurel_tall": {"merge": true, "boxes": [
+    "rome_caesar_laurel_tall": {"merge": true, "lods": true, "boxes": [
       {"size": [0.47, 0.4, 0.47], "at": [0, 0, 0], "material": "#a5613c r0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.15, 0], [0.2, 0.3], [0.235, 0.36], [0.235, 0.4], [0.2, 0.4], [0.19, 0.34], [0, 0.34]], "sides": 20},
-      {"size": [0.045, 1.05, 0.045], "at": [0, 0.34, 0], "material": "#5a3d26 r0.9", "solid": false, "shape": "cylinder"},
+      {"size": [0.045, 1.05, 0.045], "at": [0, 0.34, 0], "material": "#5a3d26 r0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0225, 0], [0.0225, 1.05], [0, 1.05]], "sides": 12},
       {"size": [0.055, 0.014, 0.13], "at": [0.0383, 1.8585, 0], "material": "#5c7a45 r0.8", "turn": [39.5209158949168, 65.02947284427079, -15.691282265067741], "solid": false, "shape": "sphere", "sides": 6},
       {"size": [0.055, 0.014, 0.13], "at": [-0.045, 1.8536, 0.0413], "material": "#3f5c38 r0.8", "turn": [-33.70957715802846, -80.11137801357101, 19.528822477515448], "solid": false, "shape": "sphere", "sides": 6},
       {"size": [0.055, 0.014, 0.13], "at": [0.0065, 1.8487, -0.0756], "material": "#3f5c38 r0.8", "turn": [24.038252906707385, -150.47550585907226, -4.559162296561837], "solid": false, "shape": "sphere", "sides": 6},
@@ -597,7 +597,7 @@
       {"size": [0.5, 0.58, 0.5], "at": [0, 1.21, 0], "material": "#2c4229 r0.9", "solid": false, "shape": "sphere", "sides": 14},
       {"size": [0.42, 0.42, 0.42], "at": [0, 0, 0], "material": "none"}
     ]},
-    "rome_caesar_strongbox": {"merge": true, "script": "res://game/props/rome/caesar_strongbox.gd", "boxes": [
+    "rome_caesar_strongbox": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_strongbox.gd", "boxes": [
       {"size": [1.04, 0.6, 0.62], "at": [0, 0.12, 0], "material": "rome_timber"},
       {"size": [0.98, 0.02, 0.56], "at": [0, 0.7, 0], "material": "#17120e r1", "solid": false},
       {"size": [0.14, 0.12, 0.14], "at": [-0.44, 0, -0.24], "material": "#7a5a30 r0.42 m0.85", "radius": 0.03, "solid": false},
@@ -620,7 +620,7 @@
       {"size": [0.034, 0.034, 0.03], "at": [0.46, 0.54, 0.32], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.034, 0.034, 0.03], "at": [0.46, 0.66, 0.32], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "sphere", "sides": 8}
     ]},
-    "rome_caesar_fountain": {"merge": true, "script": "res://game/props/rome/caesar_fountain.gd", "models": [{"scene": "res://art/models/rome_standing/rome_standing.glb", "at": [0, 0.62, 0]}], "boxes": [
+    "rome_caesar_fountain": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_fountain.gd", "models": [{"scene": "res://art/models/rome_standing/rome_standing.glb", "at": [0, 0.62, 0]}], "boxes": [
       {"size": [2.1, 0.42, 2.1], "at": [0, 0, 0], "material": "rome_marble", "solid": false, "shape": "lathe", "points": [[0, 0], [1.02, 0], [1.04, 0.05], [0.98, 0.09], [0.95, 0.3], [1.02, 0.36], [1.05, 0.4], [1.03, 0.42], [0.95, 0.42], [0.92, 0.38], [0.9, 0.12], [0, 0.1]], "sides": 44},
       {"size": [0.78, 0.62, 0.78], "at": [0, 0, 0], "material": "rome_marble"},
       {"size": [0.9, 0.12, 0.9], "at": [0, 0, 0], "material": "rome_marble", "radius": 0.02, "solid": false},
@@ -656,7 +656,7 @@
       {"size": [2.0308, 0.4732, 0.05], "at": [0, 2.02, -1.3], "material": "#e0d2b0 r0.85", "solid": false, "shape": "prism", "points": [[0, 0], [-0.9373, 0.4732], [-0.9619, 0.4209], [-0.9818, 0.3723], [-0.9991, 0.3228], [-1.0154, 0.2674]]},
       {"size": [2.0997, 0.2351, 0.05], "at": [0, 2.02, -1.3], "material": "#e0d2b0 r0.85", "solid": false, "shape": "prism", "points": [[0, 0], [-1.0233, 0.2351], [-1.0347, 0.1785], [-1.0423, 0.1266], [-1.0474, 0.0743], [-1.0499, 0.0166]]}
     ]},
-    "rome_caesar_bed": {"merge": true, "script": "res://game/props/rome/caesar_bed.gd", "boxes": [
+    "rome_caesar_bed": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_bed.gd", "boxes": [
       {"size": [0.11, 0.32, 0.11], "at": [-0.7, 0, -0.95], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0.04, 0], [0.055, 0.03], [0.03, 0.08], [0.055, 0.17], [0.03, 0.26], [0.05, 0.32]], "sides": 12},
       {"size": [0.11, 0.32, 0.11], "at": [-0.7, 0, 0.95], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0.04, 0], [0.055, 0.03], [0.03, 0.08], [0.055, 0.17], [0.03, 0.26], [0.05, 0.32]], "sides": 12},
       {"size": [0.11, 0.32, 0.11], "at": [0.7, 0, -0.95], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0.04, 0], [0.055, 0.03], [0.03, 0.08], [0.055, 0.17], [0.03, 0.26], [0.05, 0.32]], "sides": 12},
@@ -674,27 +674,27 @@
       {"size": [1.56, 0.16, 0.01], "at": [0, 0.9, -1.03], "material": "#7a5a30 r0.42 m0.85", "radius": 0.035, "solid": false, "shape": "tube", "points": [[-0.78, 0.02, 0], [-0.39, 0.12, 0], [0, 0.16, 0], [0.39, 0.12, 0], [0.78, 0.02, 0]], "sides": 8},
       {"size": [1.56, 0.5, 2.1], "at": [0, 0, 0], "material": "none"}
     ]},
-    "rome_caesar_tablet": {"merge": true, "script": "res://game/props/rome/caesar_tablet.gd", "boxes": [
+    "rome_caesar_tablet": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_tablet.gd", "boxes": [
       {"size": [0.62, 0.1, 0.5], "at": [0, 0, 0], "material": "rome_marble", "radius": 0.02, "solid": false},
       {"size": [0.38, 0.8, 0.38], "at": [0, 0.1, 0], "material": "rome_marble", "solid": false, "shape": "lathe", "points": [[0.17, 0], [0.19, 0.04], [0.13, 0.1], [0.11, 0.6], [0.15, 0.76], [0.19, 0.8], [0, 0.8]], "sides": 20},
       {"size": [0.34, 0.09, 0.2], "at": [0, 0.88, -0.02], "material": "rome_marble", "radius": 0.02, "solid": false},
       {"size": [0.5, 0.95, 0.4], "at": [0, 0, 0], "material": "none"}
     ]},
-    "rome_caesar_robe": {"merge": true, "script": "res://game/props/rome/caesar_robe.gd", "boxes": [
+    "rome_caesar_robe": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_robe.gd", "boxes": [
       {"size": [0.46, 0.04, 0.36], "at": [0, 0, 0], "material": "#6b4a2f r0.75", "radius": 0.014, "solid": false},
-      {"size": [0.035, 1.6, 0.035], "at": [0, 0.03, 0], "material": "#6b4a2f r0.75", "solid": false, "shape": "cylinder"},
+      {"size": [0.035, 1.6, 0.035], "at": [0, 0.03, 0], "material": "#6b4a2f r0.75", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0175, 0], [0.0175, 1.6], [0, 1.6]], "sides": 12},
       {"size": [0.5, 0.05, 0.05], "at": [0, 1.44, 0], "material": "#6b4a2f r0.75", "radius": 0.02, "solid": false},
       {"size": [0.07, 0.08, 0.07], "at": [0, 1.6, 0], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "sphere", "sides": 14},
       {"size": [0.4, 1.5, 0.3], "at": [0, 0, 0], "material": "none"}
     ]},
-    "rome_caesar_altar": {"merge": true, "script": "res://game/props/rome/caesar_altar.gd", "boxes": [
+    "rome_caesar_altar": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_altar.gd", "boxes": [
       {"size": [0.98, 0.1, 0.72], "at": [0, 0, 0], "material": "rome_marble", "radius": 0.02},
       {"size": [0.78, 0.78, 0.54], "at": [0, 0.1, 0], "material": "rome_marble"},
       {"size": [0.88, 0.07, 0.64], "at": [0, 0.1, 0], "material": "rome_marble", "radius": 0.02, "solid": false},
       {"size": [0.88, 0.07, 0.64], "at": [0, 0.85, 0], "material": "rome_marble", "radius": 0.02, "solid": false},
       {"size": [0.96, 0.08, 0.7], "at": [0, 0.92, 0], "material": "rome_marble", "radius": 0.02},
-      {"size": [0.13, 0.7, 0.13], "at": [-0.42, 0.71, 0], "material": "rome_marble", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.13, 0.7, 0.13], "at": [0.42, 0.71, 0], "material": "rome_marble", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.13, 0.7, 0.13], "at": [-0.42, 0.71, 0], "material": "rome_marble", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.065, 0], [0.065, 0.7], [0, 0.7]], "sides": 18},
+      {"size": [0.13, 0.7, 0.13], "at": [0.42, 0.71, 0], "material": "rome_marble", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.065, 0], [0.065, 0.7], [0, 0.7]], "sides": 18},
       {"size": [0.3, 0.08, 0.3], "at": [0, 1, 0], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.09, 0], [0.13, 0.035], [0.15, 0.08], [0.135, 0.08], [0.1, 0.045], [0, 0.03]], "sides": 22},
       {"size": [0.05, 0.035, 0.045], "at": [0, 1.045, 0], "material": "#ff5a1c g1.4", "solid": false, "shape": "sphere", "sides": 7},
       {"size": [0.05, 0.035, 0.045], "at": [-0.0265, 1.051, 0.0243], "material": "#2a2320 r1", "solid": false, "shape": "sphere", "sides": 7},
@@ -721,7 +721,7 @@
       {"size": [0.032, 0.032, 0.032], "at": [0.12, 0.6657, 0.31], "material": "#a83a26 r0.5", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.032, 0.032, 0.032], "at": [0.18, 0.6998, 0.31], "material": "#a83a26 r0.5", "solid": false, "shape": "sphere", "sides": 8}
     ]},
-    "rome_caesar_shrine": {"merge": true, "script": "res://game/props/rome/caesar_shrine.gd", "models": [{"scene": "res://art/models/rome_standing/rome_standing.glb", "at": [-0.2, 1.28, 0.12], "scale": 0.24}, {"scene": "res://art/models/rome_orator/rome_orator.glb", "at": [0.2, 1.28, 0.12], "scale": 0.24}], "boxes": [
+    "rome_caesar_shrine": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_shrine.gd", "models": [{"scene": "res://art/models/rome_standing/rome_standing.glb", "at": [-0.2, 1.28, 0.12], "scale": 0.24}, {"scene": "res://art/models/rome_orator/rome_orator.glb", "at": [0.2, 1.28, 0.12], "scale": 0.24}], "boxes": [
       {"size": [0.96, 0.09, 0.36], "at": [0, 1.14, 0.18], "material": "rome_marble", "radius": 0.015, "solid": false},
       {"size": [0.86, 0.04, 0.3], "at": [0, 1.1, 0.15], "material": "rome_marble", "solid": false},
       {"size": [0.1, 0.16, 0.2], "at": [-0.32, 0.95, 0.1], "material": "rome_marble", "solid": false, "shape": "prism", "points": [[-0.05, 0], [0.05, 0], [0.05, 0.16], [-0.05, 0.16]]},
@@ -734,16 +734,16 @@
       {"size": [0.14, 0.05, 0.14], "at": [-0.2, 1.23, 0.12], "material": "rome_marble", "radius": 0.01, "solid": false},
       {"size": [0.14, 0.05, 0.14], "at": [0.2, 1.23, 0.12], "material": "rome_marble", "radius": 0.01, "solid": false}
     ]},
-    "rome_caesar_hearth": {"merge": true, "script": "res://game/props/rome/caesar_pot.gd", "boxes": [
+    "rome_caesar_hearth": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_pot.gd", "boxes": [
       {"size": [1.36, 0.72, 0.72], "at": [0, 0, 0], "material": "rome_blocks"},
       {"size": [1.41, 0.07, 0.77], "at": [0, 0.71, 0], "material": "#a5613c r0.85", "radius": 0.012, "solid": false},
       {"size": [0.48, 0.5, 0.02], "at": [0, 0.02, 0.362], "material": "#120e0c r1", "solid": false, "shape": "prism", "points": [[-0.24, 0], [0.24, 0], [0.24, 0.3], [0.2283, 0.3618], [0.1942, 0.4176], [0.1411, 0.4618], [0.0742, 0.4902], [0, 0.5], [-0.0742, 0.4902], [-0.1411, 0.4618], [-0.1942, 0.4176], [-0.2283, 0.3618], [-0.24, 0.3]]},
-      {"size": [0.06, 0.42, 0.06], "at": [-0.15, -0.09, 0.2], "material": "#6b4a2f r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.06, 0.42, 0.06], "at": [-0.06, -0.08, 0.2], "material": "#6b4a2f r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.06, 0.42, 0.06], "at": [0.05, -0.09, 0.2], "material": "#6b4a2f r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.06, 0.42, 0.06], "at": [0.14, -0.08, 0.2], "material": "#6b4a2f r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.06, 0.42, 0.06], "at": [-0.1, -0.01, 0.2], "material": "#6b4a2f r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
-      {"size": [0.06, 0.42, 0.06], "at": [0.02, -0.01, 0.2], "material": "#6b4a2f r0.95", "turn": [90, 0, 0], "solid": false, "shape": "cylinder", "sides": 8},
+      {"size": [0.06, 0.42, 0.06], "at": [-0.15, -0.09, 0.2], "material": "#6b4a2f r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "sides": 12, "points": [[0, 0], [0.03, 0], [0.03, 0.42], [0, 0.42]]},
+      {"size": [0.06, 0.42, 0.06], "at": [-0.06, -0.08, 0.2], "material": "#6b4a2f r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "sides": 12, "points": [[0, 0], [0.03, 0], [0.03, 0.42], [0, 0.42]]},
+      {"size": [0.06, 0.42, 0.06], "at": [0.05, -0.09, 0.2], "material": "#6b4a2f r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "sides": 12, "points": [[0, 0], [0.03, 0], [0.03, 0.42], [0, 0.42]]},
+      {"size": [0.06, 0.42, 0.06], "at": [0.14, -0.08, 0.2], "material": "#6b4a2f r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "sides": 12, "points": [[0, 0], [0.03, 0], [0.03, 0.42], [0, 0.42]]},
+      {"size": [0.06, 0.42, 0.06], "at": [-0.1, -0.01, 0.2], "material": "#6b4a2f r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "sides": 12, "points": [[0, 0], [0.03, 0], [0.03, 0.42], [0, 0.42]]},
+      {"size": [0.06, 0.42, 0.06], "at": [0.02, -0.01, 0.2], "material": "#6b4a2f r0.95", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "sides": 12, "points": [[0, 0], [0.03, 0], [0.03, 0.42], [0, 0.42]]},
       {"size": [0.3136, 0.2, 0.2146], "at": [0, 0.78, 0], "material": "#34322f r0.6 m0.6", "radius": 0.009, "solid": false, "shape": "tube", "points": [[0.1321, 0.2, 0.0903], [0.1568, 0, 0.1073]], "sides": 8},
       {"size": [0.3435, 0.2, 0.1624], "at": [0, 0.78, 0], "material": "#34322f r0.6 m0.6", "radius": 0.009, "solid": false, "shape": "tube", "points": [[-0.1447, 0.2, 0.0684], [-0.1718, 0, 0.0812]], "sides": 8},
       {"size": [0.0332, 0.2, 0.3785], "at": [0, 0.78, 0], "material": "#34322f r0.6 m0.6", "radius": 0.009, "solid": false, "shape": "tube", "points": [[0.014, 0.2, -0.1594], [0.0166, 0, -0.1893]], "sides": 8},
@@ -793,7 +793,7 @@
       {"size": [0.045, 0.045, 0.045], "at": [0.518, 1.628, -0.27], "material": "#7a3626 r0.6", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [1.36, 0.78, 0.72], "at": [0, 0, 0], "material": "none"}
     ]},
-    "rome_caesar_chickens": {"merge": true, "script": "res://game/props/rome/caesar_chickens.gd", "boxes": [
+    "rome_caesar_chickens": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_chickens.gd", "boxes": [
       {"size": [0.76, 0.05, 0.64], "at": [0, 0.03, 0], "material": "#6b4a2f r0.75", "solid": false},
       {"size": [0.76, 0.04, 0.04], "at": [0, 0.58, 0.3], "material": "#6b4a2f r0.75", "solid": false},
       {"size": [0.76, 0.04, 0.04], "at": [0, 0.58, -0.3], "material": "#6b4a2f r0.75", "solid": false},
@@ -860,7 +860,7 @@
       {"size": [0.19, 0, 0.19], "at": [0.58, 0.215, 0.1], "material": "#d3b05c r0.8", "solid": false, "shape": "lathe", "points": [[0.095, 0], [0, 0]], "sides": 14},
       {"size": [0.76, 0.6, 0.64], "at": [0, 0, 0], "material": "none"}
     ]},
-    "rome_caesar_ox": {"merge": true, "script": "res://game/props/rome/caesar_beast.gd", "boxes": [
+    "rome_caesar_ox": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_beast.gd", "boxes": [
       {"size": [1, 0.05, 0.62], "at": [0, 0.75, 0], "material": "#6b4a2f r0.75", "radius": 0.012},
       {"size": [0.06, 0.75, 0.06], "at": [-0.43, 0, -0.24], "material": "#6b4a2f r0.75", "solid": false},
       {"size": [0.06, 0.75, 0.06], "at": [-0.43, 0, 0.24], "material": "#6b4a2f r0.75", "solid": false},
@@ -892,13 +892,13 @@
       {"size": [1, 0.8, 0.62], "at": [0, 0, 0], "material": "none"},
       {"size": [0.7, 0.35, 0.24], "at": [0, 0.8, -0.02], "material": "none"}
     ]},
-    "rome_caesar_staff": {"merge": true, "script": "res://game/props/rome/caesar_birds.gd", "boxes": [
+    "rome_caesar_staff": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_birds.gd", "boxes": [
       {"size": [0.36, 0.2, 0.36], "at": [0, 0, 0], "material": "rome_marble", "solid": false, "shape": "lathe", "points": [[0, 0], [0.17, 0], [0.18, 0.05], [0.12, 0.16], [0.05, 0.2], [0, 0.2]], "sides": 18},
       {"size": [0.46, 1.56, 0.01], "at": [0, 0.1, 0], "material": "#6b4a2f r0.75", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 1.2, 0], [0.01, 1.42, 0], [0.09, 1.56, 0], [0.2, 1.54, 0], [0.23, 1.43, 0], [0.16, 1.36, 0], [0.11, 1.41, 0], [0.13, 1.46, 0]], "sides": 8},
       {"size": [0.05, 0.05, 0.05], "at": [0, 1.15, 0], "material": "#7a5a30 r0.42 m0.85", "radius": 0.02, "solid": false},
       {"size": [0.24, 0.9, 0.24], "at": [0, 0, 0], "material": "none"}
     ]},
-    "rome_caesar_omens": {"merge": true, "script": "res://game/props/rome/caesar_omens.gd", "boxes": [
+    "rome_caesar_omens": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_omens.gd", "boxes": [
       {"size": [1, 0.72, 0.03], "at": [0, 1, 0.012], "material": "#e2d3ab r0.9", "solid": false},
       {"size": [1.08, 0.05, 0.05], "at": [0, 0.97, 0.02], "material": "#6b4a2f r0.75", "solid": false},
       {"size": [1.08, 0.05, 0.05], "at": [0, 1.7, 0.02], "material": "#6b4a2f r0.75", "solid": false},
@@ -906,7 +906,7 @@
       {"size": [0.05, 0.78, 0.05], "at": [0.52, 0.97, 0.02], "material": "#6b4a2f r0.75", "solid": false},
       {"size": [0.86, 0.004, 0.006], "at": [0, 1.57, 0.03], "material": "#5b2119 r0.8", "solid": false}
     ]},
-    "rome_caesar_krater": {"merge": true, "script": "res://game/props/rome/caesar_krater.gd", "boxes": [
+    "rome_caesar_krater": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_krater.gd", "boxes": [
       {"size": [1.34, 0.05, 0.62], "at": [0, 0.72, 0], "material": "#6b4a2f r0.75", "radius": 0.012},
       {"size": [0.07, 0.72, 0.5], "at": [-0.54, 0, 0], "material": "#6b4a2f r0.75", "radius": 0.015, "solid": false},
       {"size": [0.07, 0.72, 0.5], "at": [0.54, 0, 0], "material": "#6b4a2f r0.75", "radius": 0.015, "solid": false},
@@ -922,7 +922,7 @@
       {"size": [0.11, 0.002, 0.03], "at": [-0.47, 1, 0.052], "material": "#e6d6b2 r0.9", "turn": [8, 0, 0], "solid": false},
       {"size": [1.34, 0.76, 0.62], "at": [0, 0, 0], "material": "none"}
     ]},
-    "rome_caesar_supper": {"merge": true, "script": "res://game/props/rome/caesar_supper.gd", "boxes": [
+    "rome_caesar_supper": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_supper.gd", "boxes": [
       {"size": [0.96, 0.03, 0.96], "at": [0, 0.69, 0], "material": "rome_marble", "solid": false, "shape": "lathe", "points": [[0, 0], [0.47, 0], [0.48, 0.015], [0.47, 0.03], [0, 0.03]], "sides": 36},
       {"size": [0.44, 0.67, 0.44], "at": [0, 0, 0], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0.2, 0], [0.22, 0.03], [0.07, 0.09], [0.05, 0.35], [0.09, 0.6], [0.2, 0.67], [0, 0.67]], "sides": 20},
       {"size": [0.29, 0.025, 0.29], "at": [-0.21, 0.72, 0.12], "material": "#a5613c r0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.1, 0], [0.145, 0.02], [0.14, 0.025], [0, 0.008]], "sides": 20},
@@ -940,40 +940,40 @@
     ]},
     "rome_caesar_guest": {"script": "res://game/props/rome/caesar_guest.gd", "boxes": [
     ]},
-    "rome_caesar_clock": {"merge": true, "script": "res://game/props/rome/caesar_clock.gd", "boxes": [
+    "rome_caesar_clock": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_clock.gd", "boxes": [
       {"size": [0.52, 0.07, 0.52], "at": [0, 0.215, 0.05], "material": "#6b4a2f r0.75", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
       {"size": [0.44, 0.01, 0.44], "at": [0, 0.245, 0.087], "material": "#e9dfc6 r0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
       {"size": [0.34, 0.3, 0.09], "at": [0, -0.12, 0.045], "material": "#6b4a2f r0.75", "radius": 0.012, "solid": false},
       {"size": [0.4, 0.13, 0.1], "at": [0, 0.5, 0.05], "material": "#6b4a2f r0.75", "solid": false, "shape": "prism", "points": [[-0.2, 0], [0.2, 0], [0, 0.13]]},
       {"size": [0.15, 0.1, 0.15], "at": [0, 0.64, 0.1], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0.075, 0], [0.07, 0.015], [0.052, 0.06], [0.03, 0.09], [0, 0.1]], "sides": 20},
       {"size": [0.01, 0.04, 0.18], "at": [0, 0.735, 0.1], "material": "#34322f r0.6 m0.6", "radius": 0.01, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.04, -0.03], [0, 0, -0.09]], "sides": 8},
-      {"size": [0.03, 0.006, 0.03], "at": [0, 0.247, 0.095], "material": "#7a5a30 r0.42 m0.85", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.03, 0.006, 0.03], "at": [0, 0.247, 0.095], "material": "#7a5a30 r0.42 m0.85", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.015, 0], [0.015, 0.006], [0, 0.006]], "sides": 12},
       {"size": [0.01, 0.42, 0.01], "at": [-0.08, -0.52, 0.06], "material": "#34322f r0.6 m0.6", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.42, 0]], "sides": 8},
       {"size": [0.01, 0.42, 0.01], "at": [0.08, -0.52, 0.06], "material": "#34322f r0.6 m0.6", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.42, 0]], "sides": 8},
-      {"size": [0.055, 0.13, 0.055], "at": [-0.08, -0.6, 0.06], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.055, 0.13, 0.055], "at": [0.08, -0.44, 0.06], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "cylinder"}
+      {"size": [0.055, 0.13, 0.055], "at": [-0.08, -0.6, 0.06], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0275, 0], [0.0275, 0.13], [0, 0.13]], "sides": 12},
+      {"size": [0.055, 0.13, 0.055], "at": [0.08, -0.44, 0.06], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0275, 0], [0.0275, 0.13], [0, 0.13]], "sides": 12}
     ]},
-    "rome_caesar_map": {"merge": true, "script": "res://game/props/rome/caesar_map.gd", "boxes": [
+    "rome_caesar_map": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_map.gd", "boxes": [
       {"size": [2.52, 0.07, 0.05], "at": [0, 0.95, 0.02], "material": "#6b4a2f r0.75", "radius": 0.01, "solid": false},
       {"size": [2.52, 0.07, 0.05], "at": [0, 2.58, 0.02], "material": "#6b4a2f r0.75", "radius": 0.01, "solid": false},
       {"size": [0.07, 1.7, 0.05], "at": [-1.225, 0.95, 0.02], "material": "#6b4a2f r0.75", "radius": 0.01, "solid": false},
       {"size": [0.07, 1.7, 0.05], "at": [1.225, 0.95, 0.02], "material": "#6b4a2f r0.75", "radius": 0.01, "solid": false},
       {"size": [2.4, 1.6, 0.016], "at": [0, 1, 0.008], "material": "#3b271a r0.7", "solid": false}
     ]},
-    "rome_caesar_calendar": {"merge": true, "script": "res://game/props/rome/caesar_calendar.gd", "boxes": [
+    "rome_caesar_calendar": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_calendar.gd", "boxes": [
       {"size": [1.58, 1.08, 0.04], "at": [0, 1.06, 0.022], "material": "#6b4a2f r0.75", "radius": 0.008, "solid": false},
       {"size": [1.5, 0.05, 0.07], "at": [0, 0.99, 0.035], "material": "#6b4a2f r0.75", "radius": 0.01, "solid": false}
     ]},
-    "rome_caesar_seal": {"merge": true, "script": "res://game/props/rome/caesar_seal.gd", "boxes": [
+    "rome_caesar_seal": {"merge": true, "lods": true, "script": "res://game/props/rome/caesar_seal.gd", "boxes": [
       {"size": [0.3, 0.012, 0.2], "at": [0.15, 0, 0], "material": "#5a1d15 r0.8", "radius": 0.004, "solid": false},
       {"size": [0.08, 0.03, 0.08], "at": [-0.13, 0, 0.02], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.035, 0], [0.04, 0.012], [0.012, 0.02], [0.012, 0.03], [0, 0.03]], "sides": 14},
-      {"size": [0.022, 0.09, 0.022], "at": [-0.13, 0.03, 0.02], "material": "#8a1a16 r0.4", "solid": false, "shape": "cylinder"},
+      {"size": [0.022, 0.09, 0.022], "at": [-0.13, 0.03, 0.02], "material": "#8a1a16 r0.4", "solid": false, "shape": "lathe", "points": [[0, 0], [0.011, 0], [0.011, 0.09], [0, 0.09]], "sides": 8},
       {"size": [0.024, 0.09, 0.024], "at": [-0.05, 0, 0.05], "material": "#8a1a16 r0.4", "turn": [0, 0, 84], "solid": false},
       {"size": [0.036, 0.085, 0.036], "at": [-0.05, 0, -0.04], "material": "#b8923f r0.35 m0.9", "solid": false, "shape": "lathe", "points": [[0.014, 0], [0.016, 0.02], [0.01, 0.03], [0.014, 0.07], [0.018, 0.08], [0, 0.085]], "sides": 14}
     ]},
     "rome_caesar_slip": {"script": "res://game/props/rome/caesar_slip.gd", "boxes": [
     ]},
-    "rome_caesar_nightstand": {"merge": true, "boxes": [
+    "rome_caesar_nightstand": {"merge": true, "lods": true, "boxes": [
       {"size": [0.42, 0.04, 0.36], "at": [0, 0.52, 0], "material": "rome_marble", "radius": 0.01},
       {"size": [0.12, 0.52, 0.1], "at": [-0.14, 0, -0.11], "material": "#7a5a30 r0.42 m0.85", "radius": 0.013, "solid": false, "shape": "tube", "points": [[0, 0.52, 0], [-0.03, 0.3, -0.03], [-0.01, 0.12, -0.01], [-0.06, 0, -0.05]], "sides": 8},
       {"size": [0.12, 0.52, 0.1], "at": [-0.14, 0, 0.11], "material": "#7a5a30 r0.42 m0.85", "radius": 0.013, "solid": false, "shape": "tube", "points": [[0, 0.52, 0], [-0.03, 0.3, 0.03], [-0.01, 0.12, 0.01], [-0.06, 0, 0.05]], "sides": 8},
@@ -981,7 +981,7 @@
       {"size": [0.12, 0.52, 0.1], "at": [0.14, 0, 0.11], "material": "#7a5a30 r0.42 m0.85", "radius": 0.013, "solid": false, "shape": "tube", "points": [[0, 0.52, 0], [0.03, 0.3, 0.03], [0.01, 0.12, 0.01], [0.06, 0, 0.05]], "sides": 8},
       {"size": [0.4, 0.55, 0.34], "at": [0, 0, 0], "material": "none"}
     ]},
-    "rome_caesar_chest": {"merge": true, "seats": [{"at": [0, 0.62, 0], "size": [0.8, 0.12, 0.45]}], "boxes": [
+    "rome_caesar_chest": {"merge": true, "lods": true, "seats": [{"at": [0, 0.62, 0], "size": [0.8, 0.12, 0.45]}], "boxes": [
       {"size": [1, 0.42, 0.46], "at": [0, 0.06, 0], "material": "#6b4a2f r0.75"},
       {"size": [1.06, 0.07, 0.52], "at": [0, 0.48, 0], "material": "#6b4a2f r0.75", "radius": 0.02, "solid": false},
       {"size": [1.04, 0.06, 0.5], "at": [0, 0, 0], "material": "#3b271a r0.7", "solid": false},
@@ -990,7 +990,7 @@
       {"size": [0.36, 0.2, 0.012], "at": [0, 0.16, 0.232], "material": "#7e2b20 r0.8", "solid": false},
       {"size": [0.72, 0.08, 0.4], "at": [0, 0.55, 0], "material": "#cbbb95 r0.95", "radius": 0.035, "solid": false}
     ]},
-    "rome_caesar_sideboard": {"merge": true, "boxes": [
+    "rome_caesar_sideboard": {"merge": true, "lods": true, "boxes": [
       {"size": [1.3, 0.05, 0.36], "at": [0, 0.84, 0], "material": "rome_marble", "radius": 0.012},
       {"size": [0.09, 0.84, 0.3], "at": [-0.5, 0, 0], "material": "rome_marble", "radius": 0.02},
       {"size": [0.09, 0.84, 0.3], "at": [0.5, 0, 0], "material": "rome_marble", "radius": 0.02},
@@ -1001,10 +1001,10 @@
       {"size": [0.11, 0.19, 0.11], "at": [0.36, 0.89, 0], "material": "#9a8a6a r0.35 m0.8", "solid": false, "shape": "lathe", "points": [[0, 0], [0.03, 0], [0.055, 0.09], [0.03, 0.17], [0.036, 0.19], [0.026, 0.19], [0, 0.12]], "sides": 16},
       {"size": [0.11, 0.23, 0.11], "at": [0.54, 0.89, 0.02], "material": "#a5613c r0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.03, 0], [0.055, 0.12], [0.03, 0.21], [0.036, 0.23], [0.026, 0.23], [0, 0.12]], "sides": 16}
     ]},
-    "rome_caesar_sacks": {"merge": true, "boxes": [
+    "rome_caesar_sacks": {"merge": true, "lods": true, "boxes": [
       {"size": [0.4, 0.5, 0.34], "at": [0, 0, 0], "material": "#b59f74 r0.95", "radius": 0.14, "turn": [0, 12, 0], "solid": false},
       {"size": [0.36, 0.42, 0.32], "at": [0.36, 0, 0.1], "material": "#a8916a r0.95", "radius": 0.13, "turn": [0, -20, 0], "solid": false},
-      {"size": [0.11, 0.1, 0.11], "at": [0, 0.47, 0], "material": "#b59f74 r0.95", "solid": false, "shape": "cylinder"},
+      {"size": [0.11, 0.1, 0.11], "at": [0, 0.47, 0], "material": "#b59f74 r0.95", "solid": false, "shape": "lathe", "points": [[0, 0], [0.055, 0], [0.055, 0.1], [0, 0.1]], "sides": 18},
       {"size": [0.16, 0.025, 0.16], "at": [0, 0.47, 0], "material": "#b79a5c r0.95", "solid": false, "shape": "cylinder"},
       {"size": [0.8, 0.45, 0.4], "at": [0.15, 0, 0.03], "material": "none"}
     ]},
@@ -1014,7 +1014,7 @@
       {"size": [0.52, 0.07, 0.52], "at": [0, 1.08, 0], "material": "rome_marble", "radius": 0.015, "solid": false},
       {"size": [0.3, 0.55, 0.26], "at": [0, 1.15, 0], "material": "none"}
     ]},
-    "rome_caesar_frame_36_29_2": {"merge": true, "boxes": [
+    "rome_caesar_frame_36_29_2": {"merge": true, "lods": true, "boxes": [
       {"size": [0.13, 2.9, 0.3], "at": [-1.835, 0, 0], "material": "rome_marble", "radius": 0.012, "solid": false},
       {"size": [0.13, 2.9, 0.3], "at": [1.835, 0, 0], "material": "rome_marble", "radius": 0.012, "solid": false},
       {"size": [3.92, 0.17, 0.32], "at": [0, 2.88, 0], "material": "rome_marble", "radius": 0.012, "solid": false},
@@ -1023,7 +1023,7 @@
       {"size": [0.07, 0.12, 0.38], "at": [1.865, 2.93, 0], "material": "rome_marble", "radius": 0.01, "solid": false},
       {"size": [3.6, 0.012, 0.36], "at": [0, 0, 0], "material": "rome_marble", "solid": false}
     ]},
-    "rome_caesar_frame_13_23_2": {"merge": true, "boxes": [
+    "rome_caesar_frame_13_23_2": {"merge": true, "lods": true, "boxes": [
       {"size": [0.13, 2.3, 0.3], "at": [-0.685, 0, 0], "material": "rome_marble", "radius": 0.012, "solid": false},
       {"size": [0.13, 2.3, 0.3], "at": [0.685, 0, 0], "material": "rome_marble", "radius": 0.012, "solid": false},
       {"size": [1.62, 0.17, 0.32], "at": [0, 2.28, 0], "material": "rome_marble", "radius": 0.012, "solid": false},
@@ -1032,7 +1032,7 @@
       {"size": [0.07, 0.12, 0.38], "at": [0.715, 2.33, 0], "material": "rome_marble", "radius": 0.01, "solid": false},
       {"size": [1.3, 0.012, 0.36], "at": [0, 0, 0], "material": "rome_marble", "solid": false}
     ]},
-    "rome_caesar_frame_11_23_2": {"merge": true, "boxes": [
+    "rome_caesar_frame_11_23_2": {"merge": true, "lods": true, "boxes": [
       {"size": [0.13, 2.3, 0.3], "at": [-0.585, 0, 0], "material": "rome_marble", "radius": 0.012, "solid": false},
       {"size": [0.13, 2.3, 0.3], "at": [0.585, 0, 0], "material": "rome_marble", "radius": 0.012, "solid": false},
       {"size": [1.42, 0.17, 0.32], "at": [0, 2.28, 0], "material": "rome_marble", "radius": 0.012, "solid": false},
@@ -1041,7 +1041,7 @@
       {"size": [0.07, 0.12, 0.38], "at": [0.615, 2.33, 0], "material": "rome_marble", "radius": 0.01, "solid": false},
       {"size": [1.1, 0.012, 0.36], "at": [0, 0, 0], "material": "rome_marble", "solid": false}
     ]},
-    "rome_caesar_frame_26_29_2": {"merge": true, "boxes": [
+    "rome_caesar_frame_26_29_2": {"merge": true, "lods": true, "boxes": [
       {"size": [0.13, 2.9, 0.3], "at": [-1.335, 0, 0], "material": "rome_marble", "radius": 0.012, "solid": false},
       {"size": [0.13, 2.9, 0.3], "at": [1.335, 0, 0], "material": "rome_marble", "radius": 0.012, "solid": false},
       {"size": [2.92, 0.17, 0.32], "at": [0, 2.88, 0], "material": "rome_marble", "radius": 0.012, "solid": false},
@@ -1050,7 +1050,7 @@
       {"size": [0.07, 0.12, 0.38], "at": [1.365, 2.93, 0], "material": "rome_marble", "radius": 0.01, "solid": false},
       {"size": [2.6, 0.012, 0.36], "at": [0, 0, 0], "material": "rome_marble", "solid": false}
     ]},
-    "rome_caesar_frame_22_29_2": {"merge": true, "boxes": [
+    "rome_caesar_frame_22_29_2": {"merge": true, "lods": true, "boxes": [
       {"size": [0.13, 2.9, 0.3], "at": [-1.135, 0, 0], "material": "rome_marble", "radius": 0.012, "solid": false},
       {"size": [0.13, 2.9, 0.3], "at": [1.135, 0, 0], "material": "rome_marble", "radius": 0.012, "solid": false},
       {"size": [2.52, 0.17, 0.32], "at": [0, 2.88, 0], "material": "rome_marble", "radius": 0.012, "solid": false},
@@ -1059,7 +1059,7 @@
       {"size": [0.07, 0.12, 0.38], "at": [1.165, 2.93, 0], "material": "rome_marble", "radius": 0.01, "solid": false},
       {"size": [2.2, 0.012, 0.36], "at": [0, 0, 0], "material": "rome_marble", "solid": false}
     ]},
-    "rome_caesar_cornice_445": {"merge": true, "boxes": [
+    "rome_caesar_cornice_445": {"merge": true, "lods": true, "boxes": [
       {"size": [4.45, 0.05, 0.05], "at": [0, 0, 0.025], "material": "#e0d2b0 r0.85", "solid": false},
       {"size": [4.45, 0.045, 0.085], "at": [0, 0.05, 0.042], "material": "#e0d2b0 r0.85", "radius": 0.01, "solid": false},
       {"size": [4.45, 0.05, 0.13], "at": [0, 0.14, 0.065], "material": "#e0d2b0 r0.85", "radius": 0.015, "solid": false},
@@ -1092,7 +1092,7 @@
       {"size": [0.06, 0.045, 0.09], "at": [1.9866, 0.095, 0.045], "material": "#e0d2b0 r0.85", "solid": false},
       {"size": [0.06, 0.045, 0.09], "at": [2.1455, 0.095, 0.045], "material": "#e0d2b0 r0.85", "solid": false}
     ]},
-    "rome_caesar_cornice_470": {"merge": true, "boxes": [
+    "rome_caesar_cornice_470": {"merge": true, "lods": true, "boxes": [
       {"size": [4.7, 0.05, 0.05], "at": [0, 0, 0.025], "material": "#e0d2b0 r0.85", "solid": false},
       {"size": [4.7, 0.045, 0.085], "at": [0, 0.05, 0.042], "material": "#e0d2b0 r0.85", "radius": 0.01, "solid": false},
       {"size": [4.7, 0.05, 0.13], "at": [0, 0.14, 0.065], "material": "#e0d2b0 r0.85", "radius": 0.015, "solid": false},
@@ -1126,7 +1126,7 @@
       {"size": [0.06, 0.045, 0.09], "at": [2.1069, 0.095, 0.045], "material": "#e0d2b0 r0.85", "solid": false},
       {"size": [0.06, 0.045, 0.09], "at": [2.269, 0.095, 0.045], "material": "#e0d2b0 r0.85", "solid": false}
     ]},
-    "rome_caesar_cornice_700": {"merge": true, "boxes": [
+    "rome_caesar_cornice_700": {"merge": true, "lods": true, "boxes": [
       {"size": [7, 0.05, 0.05], "at": [0, 0, 0.025], "material": "#e0d2b0 r0.85", "solid": false},
       {"size": [7, 0.045, 0.085], "at": [0, 0.05, 0.042], "material": "#e0d2b0 r0.85", "radius": 0.01, "solid": false},
       {"size": [7, 0.05, 0.13], "at": [0, 0.14, 0.065], "material": "#e0d2b0 r0.85", "radius": 0.015, "solid": false},
@@ -1175,7 +1175,7 @@
       {"size": [0.06, 0.045, 0.09], "at": [3.2614, 0.095, 0.045], "material": "#e0d2b0 r0.85", "solid": false},
       {"size": [0.06, 0.045, 0.09], "at": [3.4205, 0.095, 0.045], "material": "#e0d2b0 r0.85", "solid": false}
     ]},
-    "rome_caesar_cornice_600": {"merge": true, "boxes": [
+    "rome_caesar_cornice_600": {"merge": true, "lods": true, "boxes": [
       {"size": [6, 0.05, 0.05], "at": [0, 0, 0.025], "material": "#e0d2b0 r0.85", "solid": false},
       {"size": [6, 0.045, 0.085], "at": [0, 0.05, 0.042], "material": "#e0d2b0 r0.85", "radius": 0.01, "solid": false},
       {"size": [6, 0.05, 0.13], "at": [0, 0.14, 0.065], "material": "#e0d2b0 r0.85", "radius": 0.015, "solid": false},
@@ -1218,7 +1218,7 @@
       {"size": [0.06, 0.045, 0.09], "at": [2.7632, 0.095, 0.045], "material": "#e0d2b0 r0.85", "solid": false},
       {"size": [0.06, 0.045, 0.09], "at": [2.9211, 0.095, 0.045], "material": "#e0d2b0 r0.85", "solid": false}
     ]},
-    "rome_caesar_cornice_634": {"merge": true, "boxes": [
+    "rome_caesar_cornice_634": {"merge": true, "lods": true, "boxes": [
       {"size": [6.34, 0.05, 0.05], "at": [0, 0, 0.025], "material": "#e0d2b0 r0.85", "solid": false},
       {"size": [6.34, 0.045, 0.085], "at": [0, 0.05, 0.042], "material": "#e0d2b0 r0.85", "radius": 0.01, "solid": false},
       {"size": [6.34, 0.05, 0.13], "at": [0, 0.14, 0.065], "material": "#e0d2b0 r0.85", "radius": 0.015, "solid": false},
@@ -1263,7 +1263,7 @@
       {"size": [0.06, 0.045, 0.09], "at": [2.9322, 0.095, 0.045], "material": "#e0d2b0 r0.85", "solid": false},
       {"size": [0.06, 0.045, 0.09], "at": [3.0907, 0.095, 0.045], "material": "#e0d2b0 r0.85", "solid": false}
     ]},
-    "rome_caesar_cornice_450": {"merge": true, "boxes": [
+    "rome_caesar_cornice_450": {"merge": true, "lods": true, "boxes": [
       {"size": [4.5, 0.05, 0.05], "at": [0, 0, 0.025], "material": "#e0d2b0 r0.85", "solid": false},
       {"size": [4.5, 0.045, 0.085], "at": [0, 0.05, 0.042], "material": "#e0d2b0 r0.85", "radius": 0.01, "solid": false},
       {"size": [4.5, 0.05, 0.13], "at": [0, 0.14, 0.065], "material": "#e0d2b0 r0.85", "radius": 0.015, "solid": false},

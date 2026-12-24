@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from b90e1863feec83a7524eda4e608da6ce as bf612ea2d67797aae5121573356ec3bf
+; built from 8a46cafa520055279f9ea67403fad837 as e32f61858f0a84a6763b422d6195e289
 
 [ext_resource type="Script" path="res://game/props/rome/caesar_omens.gd" id="ext_1"]
 
@@ -19,7 +19,6 @@ albedo_color = Color(0.35686275, 0.12941177, 0.09803922, 1)
 roughness = 0.8
 
 [sub_resource type="ArrayMesh" id="box_1"]
-lightmap_size_hint = Vector2i(58, 58)
 _surfaces = [{
 "aabb": AABB(-0.5, 1, -0.0029999996, 1, 0.72, 0.029999997),
 "attribute_data": PackedByteArray("aoQlPwnLvT5qhCU/yz0NPCz3tD4Jy70+LPe0Pss9DTyWe5o+yz0NPJZ7mj4Jy70+yz0NPMs9DTzLPQ08Ccu9Pss9DTwJy30/yz0NPBpheT+We5o+Cct9P5Z7mj4aYXk/aoQlPxpheT9qhCU/Cct9Pyz3tD4aYXk/LPe0PgnLfT/d00g/lntaP93TSD8Slvs+7mlEP5Z7Wj/uaUQ/Epb7PgnLvT6We1o/yz0NPJZ7Wj8Jy70+qBFWP8s9DTyoEVY/"),
@@ -27,6 +26,7 @@ _surfaces = [{
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
 "material": SubResource("paint_16875fbc79"),
+"name": "#e2d3ab r0.9",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -37,7 +37,9 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 144,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4A"),
+"lods": [0.39159927, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A")],
 "material": SubResource("paint_a66e77ef92"),
+"name": "#6b4a2f r0.75",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 96,
@@ -49,11 +51,13 @@ _surfaces = [{
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
 "material": SubResource("paint_78dc18dbdd"),
+"name": "#5b2119 r0.8",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
 "vertex_data": PackedByteArray("9SjcvtV4yT8CKwc99SjcPtV4yT8CKwc99SjcvsP1yD8CKwc99SjcPsP1yD8CKwc99SjcPtV4yT8aL9089SjcvtV4yT8aL9089SjcPsP1yD8aL9089SjcvsP1yD8aL9089SjcPtV4yT8CKwc99SjcPtV4yT8aL9089SjcPsP1yD8CKwc99SjcPsP1yD8aL9089SjcvtV4yT8aL9089SjcvtV4yT8CKwc99SjcvsP1yD8aL9089SjcvsP1yD8CKwc99SjcPtV4yT8CKwc99SjcvtV4yT8CKwc99SjcPtV4yT8aL9089SjcvtV4yT8aL9089SjcvsP1yD8CKwc99SjcPsP1yD8CKwc99SjcvsP1yD8aL9089SjcPsP1yD8aL908/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
 }]
+blend_shape_mode = 0
 
 [node name="RomeCaesarOmens" type="StaticBody3D" unique_id=1430408536]
 script = ExtResource("ext_1")

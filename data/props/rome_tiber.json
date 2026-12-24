@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/props.schema.json",
   "props": {
-    "rome_tiber_quay": {"merge": true, "seats": [{"at": [-4.45, 0.475, -0.2], "size": [0.8, 0.5, 0.4], "yaw": 180}, {"at": [1.35, 0.475, -0.2], "size": [0.8, 0.5, 0.4], "yaw": 180}], "boxes": [
+    "rome_tiber_quay": {"merge": true, "lods": true, "seats": [{"at": [-4.45, 0.475, -0.2], "size": [0.8, 0.5, 0.4], "yaw": 180}, {"at": [1.35, 0.475, -0.2], "size": [0.8, 0.5, 0.4], "yaw": 180}], "boxes": [
       {"size": [10.7, 0.75, 0.42], "at": [-2.65, -0.75, -0.19], "material": "rome_blocks"},
       {"size": [0.42, 0.75, 1], "at": [2.49, -0.75, -0.4], "material": "rome_blocks"},
       {"size": [0.831, 0.07, 0.52], "at": [-7.5285, 0.0028, -0.1491], "material": "rome_marble_carved", "radius": 0.018, "solid": false},
@@ -67,7 +67,7 @@
       {"size": [0.72, 0.09, 0.72], "at": [2.45, 0.6, -0.15], "material": "rome_marble_carved", "radius": 0.02, "solid": false},
       {"size": [0.7, 0.1, 0.7], "at": [2.45, 0, -0.15], "material": "rome_marble_carved", "radius": 0.02, "solid": false}
     ]},
-    "rome_tiber_jetty": {"merge": true, "script": "res://game/props/rome/tiber_swim.gd", "boxes": [
+    "rome_tiber_jetty": {"merge": true, "lods": true, "script": "res://game/props/rome/tiber_swim.gd", "boxes": [
       {"size": [1.5, 0.05, 1.75], "at": [0, -0.05, 0.525], "material": "none"},
       {"size": [1.4862, 0.045, 0.165], "at": [0.0029, -0.0448, -0.26], "material": "#5d4430 r0.85", "turn": [0, -0.28943182269013124, 0], "solid": false},
       {"size": [1.4928, 0.045, 0.165], "at": [-0.0001, -0.0425, -0.085], "material": "#4f3a2a r0.85", "turn": [0, -0.6736460815092062, 0], "solid": false},
@@ -103,7 +103,7 @@
     "rome_tiber_boat": {"script": "res://game/props/rome/tiber_boat.gd", "boxes": [
       {"size": [1.1, 0.4, 2.7], "at": [0, -0.1, 0], "material": "none"}
     ]},
-    "rome_tiber_pebbles": {"merge": true, "script": "res://game/props/rome/tiber_pebbles.gd", "boxes": [
+    "rome_tiber_pebbles": {"merge": true, "lods": true, "script": "res://game/props/rome/tiber_pebbles.gd", "boxes": [
       {"size": [0.0998, 0.0357, 0.071], "at": [0.1123, 0.0211, -0.1979], "material": "#565b61 r0.55", "solid": false, "shape": "sphere", "sides": 10},
       {"size": [0.1214, 0.0348, 0.0734], "at": [0.0028, 0.1357, -0.0075], "material": "#565b61 r0.55", "solid": false, "shape": "sphere", "sides": 10},
       {"size": [0.1012, 0.029, 0.0521], "at": [0.0576, 0.1147, 0.0047], "material": "#8b7f70 r0.65", "solid": false, "shape": "sphere", "sides": 10},
@@ -169,13 +169,13 @@
       {"size": [0.0624, 0.0357, 0.0919], "at": [0.1742, 0.0635, 0.0121], "material": "#8b7f70 r0.65", "solid": false, "shape": "sphere", "sides": 10},
       {"size": [0.0916, 0.0372, 0.094], "at": [0.04, 0.0904, 0.0848], "material": "#8b7f70 r0.65", "solid": false, "shape": "sphere", "sides": 10}
     ]},
-    "rome_tiber_fishing": {"merge": true, "script": "res://game/props/rome/tiber_fishing.gd", "models": [{"scene": "res://art/models/wooden_bucket_01/wooden_bucket_01.gltf", "at": [0.42, 0, 0.38], "scale": 0.8}], "boxes": [
-      {"size": [0.035, 0.72, 0.035], "at": [0.02, 0, -0.02], "material": "#3b271a r0.7", "solid": false, "shape": "cylinder"},
+    "rome_tiber_fishing": {"merge": true, "lods": true, "script": "res://game/props/rome/tiber_fishing.gd", "models": [{"scene": "res://art/models/wooden_bucket_01/wooden_bucket_01.gltf", "at": [0.42, 0, 0.38], "scale": 0.8}], "boxes": [
+      {"size": [0.035, 0.72, 0.035], "at": [0.02, 0, -0.02], "material": "#3b271a r0.7", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0175, 0], [0.0175, 0.72], [0, 0.72]], "sides": 12},
       {"size": [0.18, 0.8, 0.04], "at": [0, 0, 0], "material": "#3b271a r0.7", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.05, 0.8, -0.02], [0.02, 0.7, -0.02], [0.09, 0.8, -0.02]], "sides": 8},
-      {"size": [0.035, 0.6, 0.035], "at": [0.02, 0, 0.45], "material": "#3b271a r0.7", "solid": false, "shape": "cylinder"},
+      {"size": [0.035, 0.6, 0.035], "at": [0.02, 0, 0.45], "material": "#3b271a r0.7", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0175, 0], [0.0175, 0.6], [0, 0.6]], "sides": 12},
       {"size": [0.16, 0.63, 0.9], "at": [0, 0, 0], "material": "#3b271a r0.7", "radius": 0.012, "solid": false, "shape": "tube", "points": [[-0.04, 0.63, 0.45], [0.02, 0.55, 0.45], [0.08, 0.63, 0.45]], "sides": 8}
     ]},
-    "rome_tiber_altar": {"merge": true, "models": [{"scene": "res://art/models/rome_seated/rome_seated.glb", "at": [-0.62, 0.44, -0.25]}], "boxes": [
+    "rome_tiber_altar": {"merge": true, "lods": true, "models": [{"scene": "res://art/models/rome_seated/rome_seated.glb", "at": [-0.62, 0.44, -0.25]}], "boxes": [
       {"size": [2.5, 0.62, 1.5], "at": [0, -0.62, 0], "material": "rome_blocks"},
       {"size": [2.62, 0.08, 1.62], "at": [0, -0.07, 0], "material": "rome_marble_carved", "radius": 0.025, "solid": false},
       {"size": [0.95, 0.4, 0.8], "at": [-0.62, 0, -0.25], "material": "rome_marble"},
@@ -202,7 +202,7 @@
     ]},
     "rome_tiber_tears": {"script": "res://game/props/rome/tiber_tears.gd", "boxes": [
     ]},
-    "rome_tiber_stones": {"merge": true, "boxes": [
+    "rome_tiber_stones": {"merge": true, "lods": true, "boxes": [
       {"size": [0.6451, 0.2947, 0.55], "at": [0.05, -0.5424, 0.7674], "material": "rome_blocks", "turn": [90, 0, 0], "solid": false, "shape": "prism", "points": [[0.3225, 0], [0.2637, 0.1808], [0.0585, 0.2947], [-0.1524, 0.2667], [-0.2852, 0.1038], [-0.2872, -0.0966], [-0.1646, -0.2836], [0.0537, -0.2862], [0.2625, -0.2153]]},
       {"size": [0.5999, 0.2741, 0.05], "at": [0.05, -0.2521, 0.7571], "material": "rome_marble_carved", "turn": [90, 0, 0], "solid": false, "shape": "prism", "points": [[0.3, 0], [0.2453, 0.1682], [0.0544, 0.2741], [-0.1418, 0.248], [-0.2652, 0.0965], [-0.2671, -0.0898], [-0.1531, -0.2638], [0.0499, -0.2661], [0.2442, -0.2002]]},
       {"size": [0.6644, 0.2958, 0.55], "at": [0, -0.5429, 0.1479], "material": "rome_blocks", "turn": [90, 0, 0], "solid": false, "shape": "prism", "points": [[0.3251, 0], [0.2438, 0.2116], [0.0548, 0.2958], [-0.189, 0.2581], [-0.3322, 0.1073], [-0.3201, -0.1081], [-0.1614, -0.2919], [0.0548, -0.295], [0.2382, -0.1939]]},
@@ -215,7 +215,7 @@
     ]},
     "rome_tiber_reeds": {"models": [{"scene": "res://art/models/rome_tiber_reeds/rome_tiber_reeds.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/rome_tiber_reeds/rome_tiber_reeds.glb", "at": [0.45, -0.03, 0.12], "turn": [0, 130, 0], "scale": 0.8}], "boxes": [
     ]},
-    "rome_tiber_far_bank": {"merge": true, "boxes": [
+    "rome_tiber_far_bank": {"merge": true, "lods": true, "boxes": [
       {"size": [15.9, 1, 0.5], "at": [0, -0.62, 0], "material": "rome_blocks"},
       {"size": [15.9, 0.06, 0.56], "at": [0, 0.36, 0], "material": "rome_marble_carved", "solid": false},
       {"size": [0.9814, 1.2535, 0.03], "at": [-7.4593, 0.4, -0.14], "material": "#23273a r1", "solid": false, "shape": "prism", "points": [[-0.4407, 0], [0.4407, 0], [0.4407, 1.0302], [0.4907, 1.0596], [0, 1.2535], [-0.4907, 1.0596], [-0.4407, 1.0302]]},
@@ -387,17 +387,17 @@
       {"size": [0.04, 0.9, 0.04], "at": [-3.1, 0.4, -0.22], "material": "#6b4a2f r0.75", "turn": [-12, 0, 0], "solid": false},
       {"size": [0.04, 0.9, 0.04], "at": [1.4, 0.4, -0.22], "material": "#6b4a2f r0.75", "turn": [-12, 0, 0], "solid": false},
       {"size": [0.04, 0.9, 0.04], "at": [5.6, 0.4, -0.22], "material": "#6b4a2f r0.75", "turn": [-12, 0, 0], "solid": false},
-      {"size": [0.02, 0.16, 0.02], "at": [-6.4, 0.4, 0.2], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "cylinder"},
+      {"size": [0.02, 0.16, 0.02], "at": [-6.4, 0.4, 0.2], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.01, 0], [0.01, 0.16], [0, 0.16]], "sides": 8},
       {"size": [0.045, 0.075, 0.045], "at": [-6.4, 0.55, 0.2], "material": "#ffab4a g3", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.02, 0.16, 0.02], "at": [-4.2, 0.4, 0.2], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "cylinder"},
+      {"size": [0.02, 0.16, 0.02], "at": [-4.2, 0.4, 0.2], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.01, 0], [0.01, 0.16], [0, 0.16]], "sides": 8},
       {"size": [0.045, 0.075, 0.045], "at": [-4.2, 0.55, 0.2], "material": "#ffab4a g3", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.02, 0.16, 0.02], "at": [-2, 0.4, 0.2], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "cylinder"},
+      {"size": [0.02, 0.16, 0.02], "at": [-2, 0.4, 0.2], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.01, 0], [0.01, 0.16], [0, 0.16]], "sides": 8},
       {"size": [0.045, 0.075, 0.045], "at": [-2, 0.55, 0.2], "material": "#ffab4a g3", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.02, 0.16, 0.02], "at": [0.3, 0.4, 0.2], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "cylinder"},
+      {"size": [0.02, 0.16, 0.02], "at": [0.3, 0.4, 0.2], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.01, 0], [0.01, 0.16], [0, 0.16]], "sides": 8},
       {"size": [0.045, 0.075, 0.045], "at": [0.3, 0.55, 0.2], "material": "#ffab4a g3", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.02, 0.16, 0.02], "at": [2.4, 0.4, 0.2], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "cylinder"},
+      {"size": [0.02, 0.16, 0.02], "at": [2.4, 0.4, 0.2], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.01, 0], [0.01, 0.16], [0, 0.16]], "sides": 8},
       {"size": [0.045, 0.075, 0.045], "at": [2.4, 0.55, 0.2], "material": "#ffab4a g3", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.02, 0.16, 0.02], "at": [6.6, 0.4, 0.2], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "cylinder"},
+      {"size": [0.02, 0.16, 0.02], "at": [6.6, 0.4, 0.2], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.01, 0], [0.01, 0.16], [0, 0.16]], "sides": 8},
       {"size": [0.045, 0.075, 0.045], "at": [6.6, 0.55, 0.2], "material": "#ffab4a g3", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [1, 0.1, 0.16], "at": [4.2, 0.02, 0.44], "material": "rome_marble_carved", "solid": false},
       {"size": [0.82, 0.1, 0.16], "at": [4.2, 0.12, 0.34], "material": "rome_marble_carved", "solid": false},
@@ -411,7 +411,7 @@
       {"size": [0.16, 0.86, 5], "at": [0, -0.66, 0], "material": "rome_blocks"},
       {"size": [0.2, 0.06, 5], "at": [0, 0.2, 0], "material": "rome_marble_carved", "solid": false}
     ]},
-    "rome_tiber_boathouse": {"merge": true, "models": [{"scene": "res://art/models/wicker_basket_01/wicker_basket_01.gltf", "at": [0.75, 0.48, 0.32], "turn": [0, 15, 0]}], "seats": [{"at": [1.25, 0.48, 0.36], "size": [0.7, 0.6, 0.45]}], "boxes": [
+    "rome_tiber_boathouse": {"merge": true, "lods": true, "models": [{"scene": "res://art/models/wicker_basket_01/wicker_basket_01.gltf", "at": [0.75, 0.48, 0.32], "turn": [0, 15, 0]}], "seats": [{"at": [1.25, 0.48, 0.36], "size": [0.7, 0.6, 0.45]}], "boxes": [
       {"size": [0.15, 2.35, 0.15], "at": [-2.35, 0, 1.62], "material": "#3b271a r0.7"},
       {"size": [0.1, 0.1, 1.9], "at": [-2.35, 2.63, 0.8], "material": "#3b271a r0.7", "turn": [14, 0, 0], "solid": false},
       {"size": [0.07, 0.6, 0.07], "at": [-2.17, 1.95, 1.62], "material": "#3b271a r0.7", "turn": [0, 0, -40], "solid": false},
@@ -485,7 +485,7 @@
       {"size": [0.352, 0.088, 0.3432], "at": [-1.15, 0, 0.42], "material": "#8c7650 r1", "radius": 0.018, "solid": false, "shape": "tube", "points": [[0.176, 0.088, 0], [0.1586, 0.088, 0.0764], [0.1097, 0.088, 0.1376], [0.0392, 0.088, 0.1716], [-0.0392, 0.088, 0.1716], [-0.1097, 0.088, 0.1376], [-0.1586, 0.088, 0.0764], [-0.176, 0.088, 0], [-0.1586, 0.088, -0.0764], [-0.1097, 0.088, -0.1376], [-0.0392, 0.088, -0.1716], [0.0392, 0.088, -0.1716], [0.1097, 0.088, -0.1376], [0.1586, 0.088, -0.0764], [0.176, 0.088, 0]], "sides": 6},
       {"size": [0.5, 0.25, 0.5], "at": [-1.75, 0, 0.55], "material": "none"}
     ]},
-    "rome_tiber_cargo": {"merge": true, "models": [{"scene": "res://art/models/wooden_crate_01/wooden_crate_01.gltf", "at": [1.35, 0, -0.35], "turn": [0, 8, 0]}], "boxes": [
+    "rome_tiber_cargo": {"merge": true, "lods": true, "models": [{"scene": "res://art/models/wooden_crate_01/wooden_crate_01.gltf", "at": [1.35, 0, -0.35], "turn": [0, 8, 0]}], "boxes": [
       {"size": [0.58, 0.62, 0.58], "at": [-0.95, 0, -0.35], "material": "#5f4429 r0.8", "shape": "lathe", "points": [[0, 0], [0.27, 0], [0.29, 0.06], [0.28, 0.5], [0.29, 0.56], [0.27, 0.62], [0, 0.62]], "sides": 16},
       {"size": [0.58, 0.62, 0.58], "at": [-0.35, 0, -0.38], "material": "#5f4429 r0.8", "shape": "lathe", "points": [[0, 0], [0.27, 0], [0.29, 0.06], [0.28, 0.5], [0.29, 0.56], [0.27, 0.62], [0, 0.62]], "sides": 16},
       {"size": [0.58, 0.62, 0.58], "at": [-0.65, 0.62, -0.36], "material": "#5f4429 r0.8", "shape": "lathe", "points": [[0, 0], [0.27, 0], [0.29, 0.06], [0.28, 0.5], [0.29, 0.56], [0.27, 0.62], [0, 0.62]], "sides": 16},
@@ -500,8 +500,8 @@
       {"size": [0.62, 0.24, 0.4], "at": [0.5, 0.45, -0.32], "material": "#a8926a r1", "radius": 0.1, "turn": [0, 9, 0]},
       {"size": [0.62, 0.24, 0.4], "at": [0.75, 0, 0.12], "material": "#95805a r1", "radius": 0.1, "turn": [0, 24, 0]}
     ]},
-    "rome_tiber_lamp_post": {"merge": true, "boxes": [
-      {"size": [0.09, 2.3, 0.09], "at": [0, 0, 0], "material": "#3b271a r0.7", "shape": "cylinder"},
+    "rome_tiber_lamp_post": {"merge": true, "lods": true, "boxes": [
+      {"size": [0.09, 2.3, 0.09], "at": [0, 0, 0], "material": "#3b271a r0.7", "shape": "lathe", "points": [[0, 0], [0.045, 0], [0.045, 2.3], [0, 2.3]], "sides": 12},
       {"size": [0.24, 0.12, 0.24], "at": [0, 0, 0], "material": "rome_marble_carved", "radius": 0.02, "solid": false},
       {"size": [0.01, 2.32, 0.72], "at": [0, 0, 0], "material": "#34322f r0.6 m0.6", "radius": 0.018, "solid": false, "shape": "tube", "points": [[0, 2.12, 0], [0, 2.32, 0.16], [0, 2.3, 0.36]], "sides": 8},
       {"size": [0.01, 2.3, 0.72], "at": [0, 0, 0], "material": "#34322f r0.6 m0.6", "radius": 0.006, "solid": false, "shape": "tube", "points": [[0, 2.3, 0.36], [0, 2.2, 0.36]], "sides": 8},
@@ -513,7 +513,7 @@
       {"size": [0.01, 0.24, 0.01], "at": [0.0496, 1.89, 0.3106], "material": "#7a5a30 r0.42 m0.85", "solid": false},
       {"size": [0.05, 0.1, 0.05], "at": [0, 1.92, 0.36], "material": "#ffb050 g3", "solid": false, "shape": "sphere", "sides": 8}
     ]},
-    "rome_tiber_notice": {"merge": true, "boxes": [
+    "rome_tiber_notice": {"merge": true, "lods": true, "boxes": [
       {"size": [0.1, 1.75, 0.08], "at": [0, 0, 0], "material": "#3b271a r0.7"},
       {"size": [0.62, 0.5, 0.035], "at": [0, 1.12, 0.05], "material": "#6b4a2f r0.75", "radius": 0.01, "solid": false},
       {"size": [0.02, 0.02, 0.02], "at": [-0.27, 1.16, 0.07], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "sphere", "sides": 6},
@@ -521,7 +521,7 @@
       {"size": [0.02, 0.02, 0.02], "at": [0.27, 1.16, 0.07], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "sphere", "sides": 6},
       {"size": [0.02, 0.02, 0.02], "at": [0.27, 1.56, 0.07], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "sphere", "sides": 6}
     ]},
-    "rome_tiber_curb": {"merge": true, "boxes": [
+    "rome_tiber_curb": {"merge": true, "lods": true, "boxes": [
       {"size": [0.2, 0.012, 0.78], "at": [0, 0, -7.6], "material": "rome_marble_carved", "solid": false},
       {"size": [0.2, 0.012, 0.78], "at": [0, 0, -6.8], "material": "rome_marble_carved", "solid": false},
       {"size": [0.2, 0.012, 0.78], "at": [0, 0, -6], "material": "rome_marble_carved", "solid": false},
@@ -543,7 +543,7 @@
       {"size": [0.2, 0.012, 0.78], "at": [0, 0, 6.8], "material": "rome_marble_carved", "solid": false},
       {"size": [0.2, 0.012, 0.78], "at": [0, 0, 7.6], "material": "rome_marble_carved", "solid": false}
     ]},
-    "rome_tiber_arch": {"merge": true, "models": [{"scene": "res://art/models/rome_tiber_relief_elephant/rome_tiber_relief_elephant.glb", "at": [-1.9, 1.23, 0.755], "scale": 0.72}, {"scene": "res://art/models/rome_tiber_relief_trophy/rome_tiber_relief_trophy.glb", "at": [-1.9, 1.23, -0.755], "turn": [0, 180, 0], "scale": 0.72}, {"scene": "res://art/models/rome_tiber_relief_galley/rome_tiber_relief_galley.glb", "at": [1.9, 1.23, 0.755], "scale": 0.72}, {"scene": "res://art/models/rome_tiber_relief_wreath/rome_tiber_relief_wreath.glb", "at": [1.9, 1.23, -0.755], "turn": [0, 180, 0], "scale": 0.72}, {"scene": "res://art/models/rome_tiber_relief_trophy/rome_tiber_relief_trophy.glb", "at": [-1.196, 1, 0], "turn": [0, 90, 0]}, {"scene": "res://art/models/rome_tiber_relief_galley/rome_tiber_relief_galley.glb", "at": [1.196, 1, 0], "turn": [0, -90, 0]}, {"scene": "res://art/models/rome_tiber_garland/rome_tiber_garland.glb", "at": [0, 3.1, 0.87]}, {"scene": "res://art/models/rome_tiber_garland/rome_tiber_garland.glb", "at": [0, 3.1, -0.87]}], "boxes": [
+    "rome_tiber_arch": {"merge": true, "lods": true, "models": [{"scene": "res://art/models/rome_tiber_relief_elephant/rome_tiber_relief_elephant.glb", "at": [-1.9, 1.23, 0.755], "scale": 0.72}, {"scene": "res://art/models/rome_tiber_relief_trophy/rome_tiber_relief_trophy.glb", "at": [-1.9, 1.23, -0.755], "turn": [0, 180, 0], "scale": 0.72}, {"scene": "res://art/models/rome_tiber_relief_galley/rome_tiber_relief_galley.glb", "at": [1.9, 1.23, 0.755], "scale": 0.72}, {"scene": "res://art/models/rome_tiber_relief_wreath/rome_tiber_relief_wreath.glb", "at": [1.9, 1.23, -0.755], "turn": [0, 180, 0], "scale": 0.72}, {"scene": "res://art/models/rome_tiber_relief_trophy/rome_tiber_relief_trophy.glb", "at": [-1.196, 1, 0], "turn": [0, 90, 0]}, {"scene": "res://art/models/rome_tiber_relief_galley/rome_tiber_relief_galley.glb", "at": [1.196, 1, 0], "turn": [0, -90, 0]}, {"scene": "res://art/models/rome_tiber_garland/rome_tiber_garland.glb", "at": [0, 3.1, 0.87]}, {"scene": "res://art/models/rome_tiber_garland/rome_tiber_garland.glb", "at": [0, 3.1, -0.87]}], "boxes": [
       {"size": [1.4, 2.15, 1.5], "at": [-1.9, 0, 0], "material": "rome_marble"},
       {"size": [1.52, 0.42, 1.64], "at": [-1.9, 0, 0], "material": "rome_marble_carved", "radius": 0.02, "solid": false},
       {"size": [1.48, 0.07, 1.6], "at": [-1.9, 0.42, 0], "material": "rome_marble_carved", "radius": 0.02, "solid": false},
@@ -712,32 +712,32 @@
       {"size": [0.09, 0.09, 0.09], "at": [0.8344, 2.6565, 0.45], "material": "#a07a30 r0.4 m0.85", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.09, 0.09, 0.09], "at": [1.0902, 2.4035, 0.45], "material": "#a07a30 r0.4 m0.85", "solid": false, "shape": "sphere", "sides": 8}
     ]},
-    "rome_tiber_image_standing": {"merge": true, "script": "res://game/props/rome/tiber_image.gd", "models": [{"scene": "res://art/models/rome_standing/rome_standing.glb", "at": [0, 0.5, 0]}, {"scene": "res://art/models/rome_tiber_garland/rome_tiber_garland.glb", "at": [0, 0.44, 0.68], "scale": 0.42}], "boxes": [
+    "rome_tiber_image_standing": {"merge": true, "lods": true, "script": "res://game/props/rome/tiber_image.gd", "models": [{"scene": "res://art/models/rome_standing/rome_standing.glb", "at": [0, 0.5, 0]}, {"scene": "res://art/models/rome_tiber_garland/rome_tiber_garland.glb", "at": [0, 0.44, 0.68], "scale": 0.42}], "boxes": [
       {"size": [1.3, 0.5, 1.3], "at": [0, 0, 0], "material": "rome_marble"},
       {"size": [1.42, 0.12, 1.42], "at": [0, 0, 0], "material": "rome_marble", "radius": 0.02, "solid": false},
       {"size": [1.4, 0.07, 1.4], "at": [0, 0.43, 0], "material": "rome_marble", "radius": 0.015, "solid": false},
       {"size": [0.7, 1.8, 0.7], "at": [0, 0.5, 0], "material": "none"}
     ]},
-    "rome_tiber_image_orator": {"merge": true, "script": "res://game/props/rome/tiber_image.gd", "models": [{"scene": "res://art/models/rome_orator/rome_orator.glb", "at": [0, 0.5, 0]}, {"scene": "res://art/models/rome_tiber_garland/rome_tiber_garland.glb", "at": [0, 0.44, 0.68], "scale": 0.42}], "boxes": [
+    "rome_tiber_image_orator": {"merge": true, "lods": true, "script": "res://game/props/rome/tiber_image.gd", "models": [{"scene": "res://art/models/rome_orator/rome_orator.glb", "at": [0, 0.5, 0]}, {"scene": "res://art/models/rome_tiber_garland/rome_tiber_garland.glb", "at": [0, 0.44, 0.68], "scale": 0.42}], "boxes": [
       {"size": [1.3, 0.5, 1.3], "at": [0, 0, 0], "material": "rome_marble"},
       {"size": [1.42, 0.12, 1.42], "at": [0, 0, 0], "material": "rome_marble", "radius": 0.02, "solid": false},
       {"size": [1.4, 0.07, 1.4], "at": [0, 0.43, 0], "material": "rome_marble", "radius": 0.015, "solid": false},
       {"size": [0.7, 1.8, 0.7], "at": [0, 0.5, 0], "material": "none"}
     ]},
-    "rome_tiber_image_seated": {"merge": true, "script": "res://game/props/rome/tiber_image.gd", "models": [{"scene": "res://art/models/rome_seated/rome_seated.glb", "at": [0, 0.5, 0]}, {"scene": "res://art/models/rome_tiber_garland/rome_tiber_garland.glb", "at": [0, 0.44, 0.68], "scale": 0.42}], "boxes": [
+    "rome_tiber_image_seated": {"merge": true, "lods": true, "script": "res://game/props/rome/tiber_image.gd", "models": [{"scene": "res://art/models/rome_seated/rome_seated.glb", "at": [0, 0.5, 0]}, {"scene": "res://art/models/rome_tiber_garland/rome_tiber_garland.glb", "at": [0, 0.44, 0.68], "scale": 0.42}], "boxes": [
       {"size": [1.3, 0.5, 1.3], "at": [0, 0, 0], "material": "rome_marble"},
       {"size": [1.42, 0.12, 1.42], "at": [0, 0, 0], "material": "rome_marble", "radius": 0.02, "solid": false},
       {"size": [1.4, 0.07, 1.4], "at": [0, 0.43, 0], "material": "rome_marble", "radius": 0.015, "solid": false},
       {"size": [0.7, 1.42, 0.7], "at": [0, 0.5, 0], "material": "none"},
       {"size": [0.8, 0.44, 0.62], "at": [0, 0.5, 0], "material": "none"}
     ]},
-    "rome_tiber_image_bust": {"merge": true, "script": "res://game/props/rome/tiber_image.gd", "models": [{"scene": "res://art/models/marble_bust_01/marble_bust_01.gltf", "at": [0, 1.15, 0]}], "boxes": [
+    "rome_tiber_image_bust": {"merge": true, "lods": true, "script": "res://game/props/rome/tiber_image.gd", "models": [{"scene": "res://art/models/marble_bust_01/marble_bust_01.gltf", "at": [0, 1.15, 0]}], "boxes": [
       {"size": [0.42, 1.15, 0.42], "at": [0, 0, 0], "material": "rome_marble"},
       {"size": [0.54, 0.12, 0.54], "at": [0, 0, 0], "material": "rome_marble", "radius": 0.02, "solid": false},
       {"size": [0.52, 0.07, 0.52], "at": [0, 1.08, 0], "material": "rome_marble", "radius": 0.015, "solid": false},
       {"size": [0.34, 0.55, 0.3], "at": [0, 1.15, 0], "material": "none"}
     ]},
-    "rome_tiber_dais": {"merge": true, "script": "res://game/props/rome/tiber_crown.gd", "models": [{"scene": "res://art/models/rome_tiber_garland/rome_tiber_garland.glb", "at": [0, 3.22, -1.44]}], "boxes": [
+    "rome_tiber_dais": {"merge": true, "lods": true, "script": "res://game/props/rome/tiber_crown.gd", "models": [{"scene": "res://art/models/rome_tiber_garland/rome_tiber_garland.glb", "at": [0, 3.22, -1.44]}], "boxes": [
       {"size": [5.5, 0.12, 3.2], "at": [0, 0, 0], "material": "rome_marble"},
       {"size": [5.54, 0.03, 3.23], "at": [0, 0.09, 0], "material": "rome_marble_carved", "radius": 0.012, "solid": false},
       {"size": [5, 0.12, 2.9], "at": [0, 0.12, -0.13], "material": "rome_marble"},
@@ -808,7 +808,7 @@
       {"size": [0.15, 2.8, 0.15], "at": [1.0946, 0.4, -1.52], "material": "rome_crimson", "solid": false, "shape": "lathe", "points": [[0.075, 0], [0.066, 1.4], [0.06, 2.8]], "sides": 8},
       {"size": [0.15, 2.8, 0.15], "at": [1.1989, 0.4, -1.52], "material": "rome_crimson", "solid": false, "shape": "lathe", "points": [[0.075, 0], [0.066, 1.4], [0.06, 2.8]], "sides": 8},
       {"size": [2.5, 0.1, 0.02], "at": [0, 0.42, -1.445], "material": "#b8923f r0.35 m0.9", "solid": false},
-      {"size": [0.045, 2.75, 0.045], "at": [-1.95, 0.36, -1.25], "material": "#3b271a r0.7", "solid": false, "shape": "cylinder"},
+      {"size": [0.045, 2.75, 0.045], "at": [-1.95, 0.36, -1.25], "material": "#3b271a r0.7", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0225, 0], [0.0225, 2.75], [0, 2.75]], "sides": 12},
       {"size": [0.26, 0.1, 0.26], "at": [-1.95, 0.36, -1.25], "material": "#7a5a30 r0.42 m0.85", "radius": 0.02, "solid": false},
       {"size": [0.56, 0.035, 0.035], "at": [-1.95, 2.54, -1.25], "material": "#b8923f r0.35 m0.9", "solid": false},
       {"size": [0.46, 0.52, 0.015], "at": [-1.95, 2.02, -1.24], "material": "#7c1a20 r1", "solid": false},
@@ -820,7 +820,7 @@
       {"size": [0.54, 0.2, 0.03], "at": [-1.95, 3.06, -1.25], "material": "#b8923f r0.35 m0.9", "solid": false, "shape": "prism", "points": [[0, 0.02], [0.1, 0.12], [0.27, 0.2], [0.24, 0.08], [0.15, -0.01], [0, -0.03]]},
       {"size": [0.05, 0.06, 0.08], "at": [-1.95, 3.14, -1.22], "material": "#b8923f r0.35 m0.9", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.2, 2.6, 0.2], "at": [-1.95, 0.36, -1.25], "material": "none"},
-      {"size": [0.045, 2.75, 0.045], "at": [1.95, 0.36, -1.25], "material": "#3b271a r0.7", "solid": false, "shape": "cylinder"},
+      {"size": [0.045, 2.75, 0.045], "at": [1.95, 0.36, -1.25], "material": "#3b271a r0.7", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0225, 0], [0.0225, 2.75], [0, 2.75]], "sides": 12},
       {"size": [0.26, 0.1, 0.26], "at": [1.95, 0.36, -1.25], "material": "#7a5a30 r0.42 m0.85", "radius": 0.02, "solid": false},
       {"size": [0.56, 0.035, 0.035], "at": [1.95, 2.54, -1.25], "material": "#b8923f r0.35 m0.9", "solid": false},
       {"size": [0.46, 0.52, 0.015], "at": [1.95, 2.02, -1.24], "material": "#7c1a20 r1", "solid": false},
@@ -836,10 +836,10 @@
     "rome_tiber_letters_plate": {"boxes": [
       {"size": [1, 0.16, 0.02], "at": [0, 0, 0.01], "material": "rome_marble_carved", "solid": false}
     ]},
-    "rome_tiber_hurdle": {"merge": true, "boxes": [
-      {"size": [0.05, 0.98, 0.05], "at": [-0.68, 0, 0], "material": "#3b271a r0.7", "shape": "cylinder"},
-      {"size": [0.05, 0.98, 0.05], "at": [0, 0, 0], "material": "#3b271a r0.7", "shape": "cylinder"},
-      {"size": [0.05, 0.98, 0.05], "at": [0.68, 0, 0], "material": "#3b271a r0.7", "shape": "cylinder"},
+    "rome_tiber_hurdle": {"merge": true, "lods": true, "boxes": [
+      {"size": [0.05, 0.98, 0.05], "at": [-0.68, 0, 0], "material": "#3b271a r0.7", "shape": "lathe", "points": [[0, 0], [0.025, 0], [0.025, 0.98], [0, 0.98]], "sides": 12},
+      {"size": [0.05, 0.98, 0.05], "at": [0, 0, 0], "material": "#3b271a r0.7", "shape": "lathe", "points": [[0, 0], [0.025, 0], [0.025, 0.98], [0, 0.98]], "sides": 12},
+      {"size": [0.05, 0.98, 0.05], "at": [0.68, 0, 0], "material": "#3b271a r0.7", "shape": "lathe", "points": [[0, 0], [0.025, 0], [0.025, 0.98], [0, 0.98]], "sides": 12},
       {"size": [1.6, 0.12, 0.07], "at": [0, 0, 0], "material": "#7a6240 r1", "radius": 0.017, "solid": false, "shape": "tube", "points": [[-0.8, 0.12, 0.035], [-0.63, 0.12, -0.035], [-0.46, 0.12, 0.035], [-0.29, 0.12, -0.035], [-0.12, 0.12, 0.035], [0.05, 0.12, -0.035], [0.22, 0.12, 0.035], [0.39, 0.12, -0.035], [0.56, 0.12, 0.035], [0.73, 0.12, -0.035]], "sides": 5},
       {"size": [1.6, 0.195, 0.07], "at": [0, 0, 0], "material": "#6b5436 r1", "radius": 0.017, "solid": false, "shape": "tube", "points": [[-0.8, 0.195, -0.035], [-0.63, 0.195, 0.035], [-0.46, 0.195, -0.035], [-0.29, 0.195, 0.035], [-0.12, 0.195, -0.035], [0.05, 0.195, 0.035], [0.22, 0.195, -0.035], [0.39, 0.195, 0.035], [0.56, 0.195, -0.035], [0.73, 0.195, 0.035]], "sides": 5},
       {"size": [1.6, 0.27, 0.07], "at": [0, 0, 0], "material": "#85704c r1", "radius": 0.017, "solid": false, "shape": "tube", "points": [[-0.8, 0.27, 0.035], [-0.63, 0.27, -0.035], [-0.46, 0.27, 0.035], [-0.29, 0.27, -0.035], [-0.12, 0.27, 0.035], [0.05, 0.27, -0.035], [0.22, 0.27, 0.035], [0.39, 0.27, -0.035], [0.56, 0.27, 0.035], [0.73, 0.27, -0.035]], "sides": 5},
@@ -852,7 +852,7 @@
       {"size": [1.6, 0.795, 0.07], "at": [0, 0, 0], "material": "#7a6240 r1", "radius": 0.017, "solid": false, "shape": "tube", "points": [[-0.8, 0.795, -0.035], [-0.63, 0.795, 0.035], [-0.46, 0.795, -0.035], [-0.29, 0.795, 0.035], [-0.12, 0.795, -0.035], [0.05, 0.795, 0.035], [0.22, 0.795, -0.035], [0.39, 0.795, 0.035], [0.56, 0.795, -0.035], [0.73, 0.795, 0.035]], "sides": 5},
       {"size": [1.6, 0.95, 0.09], "at": [0, 0, 0], "material": "none"}
     ]},
-    "rome_tiber_chariot": {"merge": true, "script": "res://game/props/rome/tiber_chariot.gd", "boxes": [
+    "rome_tiber_chariot": {"merge": true, "lods": true, "script": "res://game/props/rome/tiber_chariot.gd", "boxes": [
       {"size": [1.12, 0.06, 0.95], "at": [0, 0.6, 0.05], "material": "#6b4a2f r0.75", "radius": 0.015},
       {"size": [1.75, 0.09, 0.09], "at": [0, 0.575, 0], "material": "#34322f r0.6 m0.6", "solid": false},
       {"size": [0.225, 0.6448, 0.035], "at": [-0.5515, 0.62, -0.0599], "material": "#6b1c1c r0.55", "radius": 0.012, "turn": [0, 80.0, 0]},
@@ -884,8 +884,8 @@
       {"size": [0.3, 0.36, 0.34], "at": [-0.36, 0.22, 0.02], "material": "rome_timber"},
       {"size": [0.3, 0.36, 0.34], "at": [0.36, 0.22, 0.02], "material": "rome_timber"},
       {"size": [0.7, 0.3, 0.3], "at": [0, 0, 0.78], "material": "#6b4a2f r0.75", "radius": 0.012},
-      {"size": [0.11, 1.2, 0.11], "at": [-0.42, 0, -2.25], "material": "#3b271a r0.7", "shape": "cylinder"},
-      {"size": [0.11, 1.2, 0.11], "at": [0.42, 0, -2.25], "material": "#3b271a r0.7", "shape": "cylinder"},
+      {"size": [0.11, 1.2, 0.11], "at": [-0.42, 0, -2.25], "material": "#3b271a r0.7", "shape": "lathe", "points": [[0, 0], [0.055, 0], [0.055, 1.2], [0, 1.2]], "sides": 18},
+      {"size": [0.11, 1.2, 0.11], "at": [0.42, 0, -2.25], "material": "#3b271a r0.7", "shape": "lathe", "points": [[0, 0], [0.055, 0], [0.055, 1.2], [0, 1.2]], "sides": 18},
       {"size": [0.42, 0.07, 0.42], "at": [-0.42, 0, -2.25], "material": "#3b271a r0.7", "solid": false},
       {"size": [0.42, 0.07, 0.42], "at": [0.42, 0, -2.25], "material": "#3b271a r0.7", "solid": false},
       {"size": [0.3, 0.12, 0.3], "at": [-0.42, 1.1, -2.25], "material": "#7c1f1f r0.6", "solid": false, "shape": "lathe", "points": [[0.13, 0], [0.15, 0.03], [0.15, 0.09], [0.12, 0.12]], "sides": 16},
@@ -894,24 +894,24 @@
       {"size": [0.31, 0.02, 0.31], "at": [0.42, 1.15, -2.25], "material": "#b8923f r0.35 m0.9", "solid": false, "shape": "lathe", "points": [[0.155, 0], [0.155, 0.02]], "sides": 16},
       {"size": [0.3, 0.7, 0.4], "at": [-0.42, 1.1, -2.3], "material": "none"},
       {"size": [0.3, 0.7, 0.4], "at": [0.42, 1.1, -2.3], "material": "none"},
-      {"size": [0.09, 2.05, 0.09], "at": [1.28, 0, -3.4], "material": "rome_marble", "shape": "cylinder"},
-      {"size": [0.09, 2.05, 0.09], "at": [2.72, 0, -3.4], "material": "rome_marble", "shape": "cylinder"},
+      {"size": [0.09, 2.05, 0.09], "at": [1.28, 0, -3.4], "material": "rome_marble", "shape": "lathe", "points": [[0, 0], [0.045, 0], [0.045, 2.05], [0, 2.05]], "sides": 12},
+      {"size": [0.09, 2.05, 0.09], "at": [2.72, 0, -3.4], "material": "rome_marble", "shape": "lathe", "points": [[0, 0], [0.045, 0], [0.045, 2.05], [0, 2.05]], "sides": 12},
       {"size": [1.62, 0.07, 0.14], "at": [2, 1, -3.4], "material": "rome_marble_carved", "radius": 0.015, "solid": false},
       {"size": [1.62, 0.07, 0.14], "at": [2, 1.16, -3.4], "material": "rome_marble_carved", "radius": 0.015, "solid": false},
       {"size": [1.62, 0.07, 0.14], "at": [2, 1.98, -3.4], "material": "rome_marble_carved", "radius": 0.015, "solid": false},
       {"size": [0.13, 0.13, 0.13], "at": [1.28, 2.05, -3.4], "material": "#b8923f r0.35 m0.9", "solid": false, "shape": "sphere", "sides": 12},
       {"size": [0.13, 0.13, 0.13], "at": [2.72, 2.05, -3.4], "material": "#b8923f r0.35 m0.9", "solid": false, "shape": "sphere", "sides": 12},
-      {"size": [0.012, 0.76, 0.012], "at": [1.46, 1.23, -3.4], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "cylinder"},
-      {"size": [0.012, 0.76, 0.012], "at": [1.64, 1.23, -3.4], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "cylinder"},
-      {"size": [0.012, 0.76, 0.012], "at": [1.82, 1.23, -3.4], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "cylinder"},
-      {"size": [0.012, 0.76, 0.012], "at": [2, 1.23, -3.4], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "cylinder"},
-      {"size": [0.012, 0.76, 0.012], "at": [2.18, 1.23, -3.4], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "cylinder"},
-      {"size": [0.012, 0.76, 0.012], "at": [2.36, 1.23, -3.4], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "cylinder"},
-      {"size": [0.012, 0.76, 0.012], "at": [2.54, 1.23, -3.4], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "cylinder"},
+      {"size": [0.012, 0.76, 0.012], "at": [1.46, 1.23, -3.4], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.006, 0], [0.006, 0.76], [0, 0.76]], "sides": 8},
+      {"size": [0.012, 0.76, 0.012], "at": [1.64, 1.23, -3.4], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.006, 0], [0.006, 0.76], [0, 0.76]], "sides": 8},
+      {"size": [0.012, 0.76, 0.012], "at": [1.82, 1.23, -3.4], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.006, 0], [0.006, 0.76], [0, 0.76]], "sides": 8},
+      {"size": [0.012, 0.76, 0.012], "at": [2, 1.23, -3.4], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.006, 0], [0.006, 0.76], [0, 0.76]], "sides": 8},
+      {"size": [0.012, 0.76, 0.012], "at": [2.18, 1.23, -3.4], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.006, 0], [0.006, 0.76], [0, 0.76]], "sides": 8},
+      {"size": [0.012, 0.76, 0.012], "at": [2.36, 1.23, -3.4], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.006, 0], [0.006, 0.76], [0, 0.76]], "sides": 8},
+      {"size": [0.012, 0.76, 0.012], "at": [2.54, 1.23, -3.4], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.006, 0], [0.006, 0.76], [0, 0.76]], "sides": 8},
       {"size": [1.62, 0.12, 0.3], "at": [2, 0, -3.4], "material": "rome_marble_carved", "radius": 0.02, "solid": false},
       {"size": [1.5, 1.2, 0.12], "at": [2, 0, -3.4], "material": "none"}
     ]},
-    "rome_tiber_metae": {"merge": true, "boxes": [
+    "rome_tiber_metae": {"merge": true, "lods": true, "boxes": [
       {"size": [1.9, 0.55, 0.62], "at": [0, 0, 0], "material": "rome_marble"},
       {"size": [0.62, 0.55, 0.62], "at": [-0.95, 0, 0], "material": "rome_marble", "solid": false, "shape": "lathe", "points": [[0.31, 0], [0.31, 0.55]], "sides": 20},
       {"size": [0.62, 0.55, 0.62], "at": [0.95, 0, 0], "material": "rome_marble", "solid": false, "shape": "lathe", "points": [[0.31, 0], [0.31, 0.55]], "sides": 20},
@@ -922,18 +922,18 @@
       {"size": [0.42, 1.45, 0.42], "at": [0, 0.58, 0], "material": "#a5812f r0.42 m0.8", "shape": "lathe", "points": [[0.21, 0], [0.2, 0.08], [0.17, 0.12], [0.165, 0.2], [0.14, 0.62], [0.15, 0.64], [0.15, 0.69], [0.13, 0.71], [0.095, 1.18], [0.11, 1.2], [0.11, 1.24], [0.06, 1.27], [0.055, 1.32], [0, 1.45]], "sides": 20},
       {"size": [0.42, 1.45, 0.42], "at": [0.55, 0.58, 0], "material": "#a5812f r0.42 m0.8", "shape": "lathe", "points": [[0.21, 0], [0.2, 0.08], [0.17, 0.12], [0.165, 0.2], [0.14, 0.62], [0.15, 0.64], [0.15, 0.69], [0.13, 0.71], [0.095, 1.18], [0.11, 1.2], [0.11, 1.24], [0.06, 1.27], [0.055, 1.32], [0, 1.45]], "sides": 20}
     ]},
-    "rome_tiber_course": {"merge": true, "script": "res://game/props/rome/tiber_course.gd", "boxes": [
+    "rome_tiber_course": {"merge": true, "lods": true, "script": "res://game/props/rome/tiber_course.gd", "boxes": [
       {"size": [0.98, 0.01, 0.98], "at": [0, 0, 0], "material": "rome_marble_carved", "solid": false, "shape": "cylinder"},
       {"size": [0.86, 0.0115, 0.86], "at": [0, 0, 0], "material": "#6b1f1c r0.7", "solid": false, "shape": "cylinder"},
       {"size": [0.78, 0.013, 0.78], "at": [0, 0, 0], "material": "rome_marble_carved", "solid": false, "shape": "cylinder"},
       {"size": [0.1, 0.004, 0.25], "at": [-0.09, 0.0118, 0.02], "material": "#8f8676 r0.9", "solid": false, "shape": "sphere", "sides": 14},
       {"size": [0.1, 0.004, 0.25], "at": [0.09, 0.0118, 0.02], "material": "#8f8676 r0.9", "solid": false, "shape": "sphere", "sides": 14}
     ]},
-    "rome_tiber_booth": {"merge": true, "script": "res://game/props/rome/tiber_soothsayer.gd", "boxes": [
-      {"size": [0.07, 2.5, 0.07], "at": [-1.45, 0, -1.1], "material": "#3b271a r0.7", "shape": "cylinder"},
-      {"size": [0.07, 2.5, 0.07], "at": [-1.45, 0, 1.1], "material": "#3b271a r0.7", "shape": "cylinder"},
-      {"size": [0.07, 2.5, 0.07], "at": [1.45, 0, -1.1], "material": "#3b271a r0.7", "shape": "cylinder"},
-      {"size": [0.07, 2.5, 0.07], "at": [1.45, 0, 1.1], "material": "#3b271a r0.7", "shape": "cylinder"},
+    "rome_tiber_booth": {"merge": true, "lods": true, "script": "res://game/props/rome/tiber_soothsayer.gd", "boxes": [
+      {"size": [0.07, 2.5, 0.07], "at": [-1.45, 0, -1.1], "material": "#3b271a r0.7", "shape": "lathe", "points": [[0, 0], [0.035, 0], [0.035, 2.5], [0, 2.5]], "sides": 12},
+      {"size": [0.07, 2.5, 0.07], "at": [-1.45, 0, 1.1], "material": "#3b271a r0.7", "shape": "lathe", "points": [[0, 0], [0.035, 0], [0.035, 2.5], [0, 2.5]], "sides": 12},
+      {"size": [0.07, 2.5, 0.07], "at": [1.45, 0, -1.1], "material": "#3b271a r0.7", "shape": "lathe", "points": [[0, 0], [0.035, 0], [0.035, 2.5], [0, 2.5]], "sides": 12},
+      {"size": [0.07, 2.5, 0.07], "at": [1.45, 0, 1.1], "material": "#3b271a r0.7", "shape": "lathe", "points": [[0, 0], [0.035, 0], [0.035, 2.5], [0, 2.5]], "sides": 12},
       {"size": [3.05, 0.07, 0.07], "at": [0, 2.46, 1.1], "material": "#3b271a r0.7", "solid": false},
       {"size": [3.05, 0.07, 0.07], "at": [0, 2.46, -1.1], "material": "#3b271a r0.7", "solid": false},
       {"size": [0.07, 0.07, 2.2], "at": [-1.45, 2.46, 0], "material": "#3b271a r0.7", "solid": false},
@@ -1042,7 +1042,7 @@
     ]},
     "rome_tiber_calendar": {"script": "res://game/props/rome/tiber_calendar.gd", "boxes": [
     ]},
-    "rome_tiber_mirror": {"merge": true, "script": "res://game/props/rome/tiber_mirror.gd", "boxes": [
+    "rome_tiber_mirror": {"merge": true, "lods": true, "script": "res://game/props/rome/tiber_mirror.gd", "boxes": [
       {"size": [0.83, 0.04, 0.83], "at": [0, 1.43, 0], "material": "#7a5a30 r0.42 m0.85", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0.36, 0], [0.41, 0.006], [0.415, 0.03], [0.36, 0.04], [0, 0.04]], "sides": 48},
       {"size": [0.77, 0.385, 0.01], "at": [0, 1.45, 0.045], "material": "#b8923f r0.35 m0.9", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0.385, 0, 0], [0.3803, 0.0602, 0], [0.3662, 0.119, 0], [0.343, 0.1748, 0], [0.3115, 0.2263, 0], [0.2722, 0.2722, 0], [0.2263, 0.3115, 0], [0.1748, 0.343, 0], [0.119, 0.3662, 0], [0.0602, 0.3803, 0], [0, 0.385, 0], [-0.0602, 0.3803, 0], [-0.119, 0.3662, 0], [-0.1748, 0.343, 0], [-0.2263, 0.3115, 0], [-0.2722, 0.2722, 0], [-0.3115, 0.2263, 0], [-0.343, 0.1748, 0], [-0.3662, 0.119, 0], [-0.3803, 0.0602, 0], [-0.385, 0, 0], [-0.3803, -0.0602, 0], [-0.3662, -0.119, 0], [-0.343, -0.1748, 0], [-0.3115, -0.2263, 0], [-0.2722, -0.2722, 0], [-0.2263, -0.3115, 0], [-0.1748, -0.343, 0], [-0.119, -0.3662, 0], [-0.0602, -0.3803, 0], [0, -0.385, 0], [0.0602, -0.3803, 0], [0.119, -0.3662, 0], [0.1748, -0.343, 0], [0.2263, -0.3115, 0], [0.2722, -0.2722, 0], [0.3115, -0.2263, 0], [0.343, -0.1748, 0], [0.3662, -0.119, 0], [0.3803, -0.0602, 0], [0.385, 0, 0]], "sides": 8},
       {"size": [0.08, 0.17, 0.02], "at": [-0.4, 1.365, 0], "material": "#b8923f r0.35 m0.9", "radius": 0.008, "solid": false},
@@ -1054,7 +1054,7 @@
       {"size": [0.54, 1.1, 0.01], "at": [0, 0, 0], "material": "#7a5a30 r0.42 m0.85", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0.03, 0.85, 0], [0.18, 0.9, 0], [0.27, 1, 0], [0.22, 1.1, 0]], "sides": 8},
       {"size": [0.24, 0.13, 0.02], "at": [0, 1.86, 0], "material": "#b8923f r0.35 m0.9", "solid": false, "shape": "prism", "points": [[-0.12, 0], [0.12, 0], [0.07, 0.05], [0, 0.13], [-0.07, 0.05]]}
     ]},
-    "rome_tiber_stall": {"merge": true, "script": "res://game/props/rome/tiber_stall.gd", "boxes": [
+    "rome_tiber_stall": {"merge": true, "lods": true, "script": "res://game/props/rome/tiber_stall.gd", "boxes": [
       {"size": [1.7, 0.05, 0.7], "at": [0, 0.88, 0.05], "material": "#6b4a2f r0.75", "radius": 0.01},
       {"size": [0.07, 0.88, 0.07], "at": [-0.78, 0, -0.24], "material": "#3b271a r0.7"},
       {"size": [0.07, 0.88, 0.07], "at": [-0.78, 0, 0.34], "material": "#3b271a r0.7"},
@@ -1087,7 +1087,7 @@
       {"size": [0.3, 0.2, 0.3], "at": [-0.4, 0.31, 0.05], "material": "#b79a5c r0.95", "radius": 0.03, "solid": false},
       {"size": [0.4, 0.14, 0.3], "at": [0.3, 0.31, 0.05], "material": "#7b5a35 r0.95", "radius": 0.02, "solid": false}
     ]},
-    "rome_tiber_pilaster": {"merge": true, "boxes": [
+    "rome_tiber_pilaster": {"merge": true, "lods": true, "boxes": [
       {"size": [0.34, 3.4, 0.1], "at": [0, 0, 0.05], "material": "rome_marble"},
       {"size": [0.42, 0.32, 0.15], "at": [0, 0, 0.075], "material": "rome_marble_carved", "radius": 0.015, "solid": false},
       {"size": [0.38, 0.05, 0.13], "at": [0, 0.32, 0.065], "material": "rome_marble_carved", "radius": 0.015, "solid": false},
@@ -1098,7 +1098,7 @@
       {"size": [0.03, 2.5, 0.012], "at": [0.03, 0.5, 0.104], "material": "rome_marble_carved", "solid": false},
       {"size": [0.03, 2.5, 0.012], "at": [0.09, 0.5, 0.104], "material": "rome_marble_carved", "solid": false}
     ]},
-    "rome_tiber_cornice": {"merge": true, "boxes": [
+    "rome_tiber_cornice": {"merge": true, "lods": true, "boxes": [
       {"size": [2.6, 0.16, 0.13], "at": [0, 0, 0.065], "material": "rome_marble", "solid": false},
       {"size": [2.6, 0.06, 0.19], "at": [0, 0.16, 0.095], "material": "rome_marble_carved", "solid": false},
       {"size": [2.6, 0.08, 0.3], "at": [0, 0.26, 0.15], "material": "rome_marble_carved", "radius": 0.02, "solid": false},
@@ -1119,7 +1119,7 @@
       {"size": [0.07, 0.05, 0.1], "at": [1.066, 0.215, 0.15], "material": "rome_marble_carved", "solid": false},
       {"size": [0.07, 0.05, 0.1], "at": [1.23, 0.215, 0.15], "material": "rome_marble_carved", "solid": false}
     ]},
-    "rome_tiber_niche": {"merge": true, "boxes": [
+    "rome_tiber_niche": {"merge": true, "lods": true, "boxes": [
       {"size": [1.5, 2.1, 0.04], "at": [0, 0.55, 0.02], "material": "rome_red", "solid": false},
       {"size": [1.5, 0.62, 0.04], "at": [0, 2.65, 0.02], "material": "#7c2f25 r0.8", "solid": false, "shape": "prism", "points": [[-0.75, 0], [0.75, 0], [0.7244, 0.1605], [0.6495, 0.31], [0.5303, 0.4384], [0.375, 0.5369], [0.1941, 0.5989], [0, 0.62], [-0.1941, 0.5989], [-0.375, 0.5369], [-0.5303, 0.4384], [-0.6495, 0.31], [-0.7244, 0.1605]]},
       {"size": [0.22, 2.1, 0.22], "at": [-0.84, 0.55, 0.1], "material": "rome_marble_carved", "solid": false, "shape": "lathe", "points": [[0.1, 0], [0.1, 0.05], [0.075, 0.1], [0.068, 2], [0.09, 2.04], [0.11, 2.1], [0, 2.1]], "sides": 12},
@@ -1142,7 +1142,7 @@
     "rome_tiber_vase": {"models": [{"scene": "res://art/models/rome_tiber_garland/rome_tiber_garland.glb", "at": [0, 0.72, 0], "turn": [0, 40, 0], "scale": 0.24}], "boxes": [
       {"size": [0.4, 0.65, 0.4], "at": [0, 0, 0], "material": "#a5613c r0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.09, 0], [0.1, 0.03], [0.05, 0.08], [0.06, 0.12], [0.18, 0.34], [0.2, 0.48], [0.13, 0.6], [0.15, 0.65], [0.12, 0.65], [0.08, 0.6], [0, 0.55]], "sides": 20}
     ]},
-    "rome_tiber_awning": {"merge": true, "boxes": [
+    "rome_tiber_awning": {"merge": true, "lods": true, "boxes": [
       {"size": [1, 0.012, 1.3], "at": [-3.6, 3.375, 0], "material": "rome_canvas", "turn": [0, 0, -8.3125], "solid": false},
       {"size": [1, 0.012, 1.3], "at": [-2.64, 3.255, 0], "material": "rome_canvas", "turn": [0, 0, -5.9375], "solid": false},
       {"size": [1, 0.012, 1.3], "at": [-1.68, 3.175, 0], "material": "rome_canvas", "turn": [0, 0, -3.5625], "solid": false},
@@ -1158,7 +1158,7 @@
     ]},
     "rome_tiber_swag": {"models": [{"scene": "res://art/models/rome_tiber_garland_long/rome_tiber_garland_long.glb", "at": [0, 0, 0]}], "boxes": [
     ]},
-    "rome_tiber_litter": {"merge": true, "boxes": [
+    "rome_tiber_litter": {"merge": true, "lods": true, "boxes": [
       {"size": [0.036, 0.095, 0.002], "at": [-0.2769, -0.0375, -0.2914], "material": "#a08030 r0.6", "turn": [92.60574575003321, 241.87548249154088, 0], "solid": false, "shape": "prism", "points": [[0, 0], [0.018, 0.035], [0, 0.095], [-0.018, 0.035]]},
       {"size": [0.036, 0.095, 0.002], "at": [-1.0911, -0.0375, 1.1945], "material": "#a08030 r0.6", "turn": [94.88837314669, 297.6767605141245, 0], "solid": false, "shape": "prism", "points": [[0, 0], [0.018, 0.035], [0, 0.095], [-0.018, 0.035]]},
       {"size": [0.036, 0.095, 0.002], "at": [0.9493, -0.0375, -1.046], "material": "#a08030 r0.6", "turn": [93.02290656896879, 251.25743974747843, 0], "solid": false, "shape": "prism", "points": [[0, 0], [0.018, 0.035], [0, 0.095], [-0.018, 0.035]]},
@@ -1220,7 +1220,7 @@
       {"size": [0.036, 0.095, 0.002], "at": [-0.0779, -0.0375, -0.6231], "material": "#455c2f r1", "turn": [89.20959884710533, 84.05106363672137, 0], "solid": false, "shape": "prism", "points": [[0, 0], [0.018, 0.035], [0, 0.095], [-0.018, 0.035]]},
       {"size": [0.036, 0.095, 0.002], "at": [1.2304, -0.0375, 1.2902], "material": "#a08030 r0.6", "turn": [91.30200452728334, 40.303507286287584, 0], "solid": false, "shape": "prism", "points": [[0, 0], [0.018, 0.035], [0, 0.095], [-0.018, 0.035]]}
     ]},
-    "rome_tiber_easel": {"merge": true, "boxes": [
+    "rome_tiber_easel": {"merge": true, "lods": true, "boxes": [
       {"size": [0.035, 1.5, 0.035], "at": [-0.17, 0, 0], "material": "#3b271a r0.7", "turn": [-6, 0, 3], "solid": false},
       {"size": [0.035, 1.5, 0.035], "at": [0.17, 0, 0], "material": "#3b271a r0.7", "turn": [-6, 0, -3], "solid": false},
       {"size": [0.03, 1.4, 0.03], "at": [0, 0, -0.22], "material": "#3b271a r0.7", "turn": [12, 0, 0], "solid": false},

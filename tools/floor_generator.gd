@@ -286,7 +286,7 @@ func _build_prop(kind: String, prop: Dictionary) -> Node3D:
 		number += 1
 		_part(root, "Box%d" % number, box)
 	if prop.get("merge", false):
-		_merge(root, kind)
+		_merge(root, kind, prop.get("lods", false))
 	for model: Dictionary in prop.get("models", []):
 		_add_model(root, model)
 	number = 0
@@ -324,7 +324,7 @@ func _add_model(root: Node3D, model: Dictionary) -> void:
 
 ## Turns all of a prop's meshes into one, with a surface for each material. Props
 ## with many small parts would otherwise be slow to draw.
-func _merge(root: Node3D, kind: String) -> void:
+func _merge(root: Node3D, kind: String, lods := false) -> void:
 	var tools: Dictionary[Material, SurfaceTool] = {}
 	for node: Node in root.get_children():
 		var part := node as MeshInstance3D
@@ -350,6 +350,8 @@ func _merge(root: Node3D, kind: String) -> void:
 	for material: Material in tools:
 		tools[material].commit(merged)
 	merged = _with_light_uvs(merged)
+	if lods:
+		merged = _with_lods(merged)
 	_meshes.clear()
 	_meshes["merged " + kind] = merged
 	var model := Blocks.add_mesh(root, "Model", merged, Vector3.ZERO)
@@ -998,6 +1000,13 @@ func _with_light_uvs(mesh: ArrayMesh) -> ArrayMesh:
 	made = mesh.duplicate() as ArrayMesh
 	made.lightmap_unwrap(Transform3D.IDENTITY.scaled(Vector3.ONE * ENLARGED), MERGED_TEXEL * ENLARGED)
 	return made
+
+
+## Adds plainer versions, which Godot draws where nobody could tell them apart.
+func _with_lods(mesh: ArrayMesh) -> ArrayMesh:
+	var importer := ImporterMesh.from_mesh(mesh)
+	importer.generate_lods(25.0, 60.0, [])
+	return importer.get_mesh()
 
 
 ## True if every surface still has nearly all of its area.

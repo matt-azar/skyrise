@@ -157,7 +157,7 @@ for n in (1, 2, 3):
     text = re.sub(r'("floor": "moby_dick", "storey": %d)(, "lift": [\d.]+)? }' % n, r'\1, "lift": %s }' % LIFT[n], text)
 path.write_text(text)
 wfloor(FLOOR, 5.6, *([{**q, "height": q.get("height", CEILING[q.get("storey", 0)] if key == "rooms" else 3.9 if q.get("storey") == BELOW else CEILING[q.get("storey", 0)])} for q in parts.pop(key)] for key in ("rooms", "walls")),
-       parts.pop("props"), parts.pop("lights"), light_detail=0.6, **parts)
+       parts.pop("props"), parts.pop("lights"), light_detail=0.6, faint_light={"color": "#a9b0bf", "energy": 0.2}, **parts)
 views(shots, "moby_")
 
 path = R / "data/views.json"

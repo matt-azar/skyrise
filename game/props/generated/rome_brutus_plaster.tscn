@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from e23137c57858ec058396b3429a492e89 as 527d87bc5c1165d3c596ea01ef213424
+; built from d500e159f98b4740ef56facd87fff348 as b2397d610b08e41a4decb315b6d3c38c
 
 [ext_resource type="Material" path="res://art/materials/rome_cream.tres" id="ext_1"]
 
@@ -14,7 +14,6 @@ albedo_color = Color(0.7882353, 0.72156864, 0.54901963, 1)
 roughness = 0.85
 
 [sub_resource type="ArrayMesh" id="box_1"]
-lightmap_size_hint = Vector2i(174, 170)
 _surfaces = [{
 "aabb": AABB(-2.7, 0, 0, 5.4, 3.75, 0.03),
 "attribute_data": PackedByteArray("YblnP+XkJD9huWc/wcBAO6Lf7D7l5CQ/ot/sPsHAQDvFC+Q+wcBAO8UL5D7l5CQ/ZFI8O8HAQDtkUjw75eQkP65Dfz/BwEA7Cct9P8HAQDuuQ38/aWnpPgnLfT9paek+Cct9PzMzcz+uQ38/MzNzPwnLfT9+fv4+rkN/P35+/j4aYXk/6+oqPxpheT/Z2Ng8duh3P+vqKj926Hc/2djYPHwaIT8/P38/ZFI8Oz8/fz98GiE/vr19P2RSPDu+vX0/"),
@@ -22,6 +21,7 @@ _surfaces = [{
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
 "material": ExtResource("ext_1"),
+"name": "rome_cream",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -33,6 +33,7 @@ _surfaces = [{
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
 "material": SubResource("paint_32fa5b2c68"),
+"name": "#6b2a20 r0.8",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -44,11 +45,13 @@ _surfaces = [{
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
 "material": SubResource("paint_4295d36f48"),
+"name": "#c9b88c r0.85",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
 "vertex_data": PackedByteArray("zcwswOF6VD8xCCw9zcwsQOF6VD8xCCw9zcwswM3MTD8xCCw9zcwsQM3MTD8xCCw9zcwsQOF6VD9wEgO7zcwswOF6VD9wEgO7zcwsQM3MTD9wEgO7zcwswM3MTD9wEgO7zcwsQOF6VD8xCCw9zcwsQOF6VD9wEgO7zcwsQM3MTD8xCCw9zcwsQM3MTD9wEgO7zcwswOF6VD9wEgO7zcwswOF6VD8xCCw9zcwswM3MTD9wEgO7zcwswM3MTD8xCCw9zcwsQOF6VD8xCCw9zcwswOF6VD8xCCw9zcwsQOF6VD9wEgO7zcwswOF6VD9wEgO7zcwswM3MTD8xCCw9zcwsQM3MTD8xCCw9zcwswM3MTD9wEgO7zcwsQM3MTD9wEgO7/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
 }]
+blend_shape_mode = 0
 
 [node name="RomeBrutusPlaster" type="StaticBody3D" unique_id=1241857319]
 

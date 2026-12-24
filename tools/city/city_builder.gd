@@ -9,6 +9,7 @@ extends RefCounted
 const OUT := "res://game/city/generated/"
 const CHUNK := 650.0
 const NEAR := 900.0
+const DIRECTIONS := 8
 const PARK: Array[Vector2] = [Vector2(-230, -150), Vector2(622, -150), Vector2(622, -4190), Vector2(-230, -4190)]
 const LAMP_STEP := 32.0
 
@@ -231,34 +232,22 @@ func _build_streets(root: Node3D) -> void:
 	asphalt.shader = load("res://game/city/ground.gdshader")
 	# The strips may wind either way.
 	_add(root, "Streets", tool_mesh, asphalt)
-	var bulb := SphereMesh.new()
-	bulb.radius = 0.35
-	bulb.height = 0.7
-	bulb.radial_segments = 6
-	bulb.rings = 3
 	var glow := StandardMaterial3D.new()
 	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	glow.albedo_color = Color(1.0, 0.72, 0.42) * 1.6
-	bulb.material = glow
 	var places: Array[Transform3D] = []
 	for lamp: Vector3 in lamps:
 		places.append(Transform3D(Basis.IDENTITY, lamp))
-	_scatter(root, "StreetLamps", bulb, places)
+	_scatter(root, "StreetLamps", places, glow, 0.35, 0.7, [[150.0, 6, 3], [INF, 4, 1]])
 
 
 func _build_park(root: Node3D) -> void:
 	var random := RandomNumberGenerator.new()
 	random.seed = 59
-	var crown := SphereMesh.new()
-	crown.radius = 1.0
-	crown.height = 1.7
-	crown.radial_segments = 7
-	crown.rings = 4
 	var leaves := StandardMaterial3D.new()
 	leaves.albedo_color = Color(0.045, 0.06, 0.04)
 	leaves.roughness = 1.0
 	leaves.metallic_specular = 0.1
-	crown.material = leaves
 	var places: Array[Transform3D] = []
 	while places.size() < 9000:
 		# Denser near the tower, where single trees can be made out.
@@ -268,7 +257,7 @@ func _build_park(root: Node3D) -> void:
 		var size := random.randf_range(3.5, 7.0) * (1.0 + absf(at.y) / 3000.0)
 		var shape := Basis(Vector3.UP, random.randf() * TAU).scaled(Vector3(size, size * random.randf_range(0.8, 1.15), size))
 		places.append(Transform3D(shape, Vector3(at.x, size * 1.1, at.y)))
-	_scatter(root, "ParkTrees", crown, places)
+	_scatter(root, "ParkTrees", places, leaves, 1.0, 1.7, [[230.0, 7, 4], [1000.0, 6, 2], [INF, 5, 1]])
 
 
 static func in_lake(at: Vector2) -> bool:
@@ -276,20 +265,38 @@ static func in_lake(at: Vector2) -> bool:
 			or ((at - Vector2(500, -330)) / Vector2(60, 90)).length() < 1.0
 
 
-func _scatter(root: Node3D, id: String, mesh: Mesh, places: Array[Transform3D]) -> void:
-	var many := MultiMesh.new()
-	many.transform_format = MultiMesh.TRANSFORM_3D
-	many.mesh = mesh
-	many.instance_count = places.size()
-	var buffer := PackedFloat32Array()
-	for place: Transform3D in places: # Set as one block, which also works headless.
-		for row: int in 3:
-			buffer.append_array([place.basis.x[row], place.basis.y[row], place.basis.z[row], place.origin[row]])
-	many.buffer = buffer
-	var node := MultiMeshInstance3D.new()
-	node.name = id
-	node.multimesh = many
-	root.add_child(node)
+## Round things all over the city. `looks` are how far from the tower each kind reaches,
+## and its sides and rings: few are needed for what covers a few dots of the screen. They
+## are split by direction too, so that those out of sight can be left out.
+func _scatter(root: Node3D, id: String, places: Array[Transform3D], material: Material, radius: float, height: float, looks: Array) -> void:
+	var groups: Dictionary[Vector2i, Array] = {}
+	for place: Transform3D in places:
+		var far := Vector2(place.origin.x, place.origin.z).length()
+		var look := 0
+		while far > float(looks[look][0]):
+			look += 1
+		var way := int(floorf(fposmod(atan2(place.origin.x, -place.origin.z) / TAU, 1.0) * DIRECTIONS))
+		(groups.get_or_add(Vector2i(look, way), []) as Array).append(place)
+	for group: Vector2i in groups:
+		var mesh := SphereMesh.new()
+		mesh.radius = radius
+		mesh.height = height
+		mesh.radial_segments = looks[group.x][1]
+		mesh.rings = looks[group.x][2]
+		mesh.material = material
+		var many := MultiMesh.new()
+		many.transform_format = MultiMesh.TRANSFORM_3D
+		many.mesh = mesh
+		many.instance_count = groups[group].size()
+		var buffer := PackedFloat32Array()
+		for place: Transform3D in groups[group]: # Set as one block, which also works headless.
+			for row: int in 3:
+				buffer.append_array([place.basis.x[row], place.basis.y[row], place.basis.z[row], place.origin[row]])
+		many.buffer = buffer
+		var node := MultiMeshInstance3D.new()
+		node.name = "%s_%d_%d" % [id, group.x, group.y]
+		node.multimesh = many
+		root.add_child(node)
 
 
 func _add(root: Node3D, id: String, tool_mesh: SurfaceTool, material: Material) -> void:

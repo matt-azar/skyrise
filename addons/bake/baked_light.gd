@@ -13,8 +13,12 @@ static func finish(id: String) -> void:
 	var image := Image.load_from_file(path)
 	if image == null or image.get_format() not in [Image.FORMAT_RGBH, Image.FORMAT_RGBAH]:
 		return
-	if Building.read_json("res://data/floors/%s.json" % id).get("underground", false):
-		_lift(image)
+	var data := Building.read_json("res://data/floors/%s.json" % id)
+	if data.get("underground", false):
+		var surroundings := load(UNDERGROUND) as Environment
+		_lift(image, surroundings.ambient_light_color, surroundings.ambient_light_energy)
+	elif data.has("faint_light"):
+		_lift(image, Color(String(data.faint_light.color)), data.faint_light.energy)
 	var bytes := image.get_data()
 	var size := bytes.size()
 	bytes.resize(ceili(size / 8.0) * 8)
@@ -26,11 +30,11 @@ static func finish(id: String) -> void:
 	Image.create_from_data(image.get_width(), image.get_height(), false, image.get_format(), bytes).save_exr(path)
 
 
-## Below the street no sky reaches the rooms, so a bake leaves out the faint light
-## that everything unbaked there gets, and corners go black. This adds it.
-static func _lift(image: Image) -> void:
-	var surroundings := load(UNDERGROUND) as Environment
-	var faint := surroundings.ambient_light_color.srgb_to_linear() * surroundings.ambient_light_energy / SOLID
+## No sky reaches closed rooms, so a bake leaves out the faint light that everything
+## unbaked gets, and corners go black. This adds it below the street, and on a dark
+## floor that asks for it.
+static func _lift(image: Image, color: Color, energy: float) -> void:
+	var faint := color.srgb_to_linear() * energy / SOLID
 	faint.a = SOLID
 	var format := image.get_format()
 	var strip := Image.create_empty(image.get_width(), STRIP, false, Image.FORMAT_RGBAH)

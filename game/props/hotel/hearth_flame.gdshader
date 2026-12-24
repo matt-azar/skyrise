@@ -9,6 +9,7 @@ uniform float strength = 1.0;
 uniform float tongues = 5.0;
 
 float hash(vec2 at) {
+	at = round(at * 64.0) / 64.0; // Or some cards round one corner two ways, and edges show.
 	at = fract(at * vec2(123.34, 456.21));
 	at += dot(at, at + 45.32);
 	return fract(at.x * at.y);
