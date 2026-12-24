@@ -34,7 +34,8 @@ func setup(tune_id: String, takes: Dictionary, old: bool) -> void:
 	clock = 0.0
 
 
-func play() -> void:
+## Starts at `from`, in seconds, such as to join the band partway through.
+func play(from := 0.0) -> void:
 	if _about.is_empty():
 		return
 	stop()
@@ -51,20 +52,32 @@ func play() -> void:
 		var part := StringName(id)
 		if part not in LullBand.PARTS or (_takes[id] as Array).size() < 2:
 			continue
-		_next[part] = 1
+		var notes: Array = _takes[id]
+		var first := 1
+		while first < notes.size() and float(notes[first][0]) < LullTunes.beat_at(_about, from):
+			first += 1
+		_next[part] = first if from > 0.0 else 1
 		if not _live.has(part):
 			_live[part] = LullNotes.make(part)
 			add_child(_live[part])
 		_live[part].volume_db = volume_db + TOGETHER_DB
 		_live[part].warm_up()
-	clock = 0.0
+	clock = from
 	playing = true
-	_mix(0.0)
+	_mix(LullTunes.beat_at(_about, from))
 	_speaker.volume_db = volume_db + TOGETHER_DB
-	_speaker.play()
+	_speaker.play(from)
 	if _old:
 		_crackle.play()
 	set_process(true)
+
+
+func set_volume(db: float) -> void:
+	volume_db = db
+	if _speaker != null:
+		_speaker.volume_db = db + TOGETHER_DB
+	for part: StringName in _live:
+		_live[part].volume_db = db + TOGETHER_DB
 
 
 func stop() -> void:
