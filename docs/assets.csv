@@ -1249,5 +1249,6 @@ art/sounds/pier_*.ogg,Sounds of Cloud Pier made by tools/audio/pier_*.py,Made fo
 art/textures/pier_beadboard/,Peeling painted boards drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
 art/textures/pier_boards/,"weathered_planks, bleached and stained by tools/assets/pier.py",https://polyhaven.com/a/weathered_planks,Dario Barresi and Dimitrios Savva,CC0
 art/textures/pier_canvas_*/,Stained awning canvas drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
+art/textures/pier_coaster_*/,"Peeling timber, laminated track, chain, train front and height chart, drawn by tools/assets/pier_coaster.py",Made for Skyrise,Skyrise,Own work
 art/textures/pier_rust/,Rusting painted iron drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
 art/textures/pier_sky/,Painted night sky drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work

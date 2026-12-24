@@ -12,8 +12,23 @@
 [ext_resource type="Material" path="res://art/materials/sill.tres" id="ext_10"]
 [ext_resource type="Material" path="res://art/materials/window_frame.tres" id="ext_11"]
 [ext_resource type="PackedScene" path="res://game/core/door.tscn" id="ext_12"]
-[ext_resource type="PackedScene" path="res://game/props/generated/pier_lantern.tscn" id="ext_13"]
-[ext_resource type="PackedScene" path="res://game/props/generated/pier_sign.tscn" id="ext_14"]
+[ext_resource type="PackedScene" path="res://game/props/document.tscn" id="ext_13"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_coaster_catwalk.tscn" id="ext_14"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_coaster_chart.tscn" id="ext_15"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_coaster_crate.tscn" id="ext_16"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_coaster_fence_south.tscn" id="ext_17"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_coaster_fence_track.tscn" id="ext_18"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_coaster_levers.tscn" id="ext_19"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_coaster_photo.tscn" id="ext_20"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_coaster_platform.tscn" id="ext_21"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_coaster_ride.tscn" id="ext_22"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_coaster_timber_a.tscn" id="ext_23"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_coaster_timber_b.tscn" id="ext_24"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_coaster_timber_c.tscn" id="ext_25"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_coaster_timber_d.tscn" id="ext_26"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_coaster_timber_e.tscn" id="ext_27"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_lantern.tscn" id="ext_28"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_sign.tscn" id="ext_29"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(424, 310)
@@ -9639,51 +9654,132 @@ shape = SubResource("box_182")
 
 [node name="Props" type="Node3D" parent="." unique_id=1279332406]
 
-[node name="ArrivalSign" parent="Props" unique_id=2089118250 instance=ExtResource("ext_14")]
+[node name="ArrivalSign" parent="Props" unique_id=2089118250 instance=ExtResource("ext_29")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 1.42)
 small = "AMUSEMENTS THIRTY-FIVE FLOORS ABOVE THE SEA"
 width = 3.6
 height = 0.95
 chase = 3.0
 
-[node name="Sconces0_1_1" parent="Props" unique_id=554281190 instance=ExtResource("ext_13")]
+[node name="Sconces0_1_1" parent="Props" unique_id=554281190 instance=ExtResource("ext_28")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.7, 1.42)
 
-[node name="Sconces0_2_1" parent="Props" unique_id=554282279 instance=ExtResource("ext_13")]
+[node name="Sconces0_2_1" parent="Props" unique_id=554282279 instance=ExtResource("ext_28")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 1.7, 1.42)
 
-[node name="DeckSign1" parent="Props" unique_id=1758656545 instance=ExtResource("ext_14")]
+[node name="DeckSign1" parent="Props" unique_id=1758656545 instance=ExtResource("ext_29")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6, 1.42)
 text = "THE MIDWAY"
 width = 2.8
 
-[node name="Sconces1_1_1" parent="Props" unique_id=555467111 instance=ExtResource("ext_13")]
+[node name="Sconces1_1_1" parent="Props" unique_id=555467111 instance=ExtResource("ext_28")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 5.7, 1.42)
 
-[node name="Sconces1_2_1" parent="Props" unique_id=555468200 instance=ExtResource("ext_13")]
+[node name="Sconces1_2_1" parent="Props" unique_id=555468200 instance=ExtResource("ext_28")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 5.7, 1.42)
 
-[node name="DeckSign2" parent="Props" unique_id=1758656546 instance=ExtResource("ext_14")]
+[node name="DeckSign2" parent="Props" unique_id=1758656546 instance=ExtResource("ext_29")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.6, 1.42)
 text = "TOPSY-TURVY DECK"
 width = 2.8
 
-[node name="Sconces2_1_1" parent="Props" unique_id=556653032 instance=ExtResource("ext_13")]
+[node name="Sconces2_1_1" parent="Props" unique_id=556653032 instance=ExtResource("ext_28")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 9.7, 1.42)
 
-[node name="Sconces2_2_1" parent="Props" unique_id=556654121 instance=ExtResource("ext_13")]
+[node name="Sconces2_2_1" parent="Props" unique_id=556654121 instance=ExtResource("ext_28")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 9.7, 1.42)
 
-[node name="DeckSign3" parent="Props" unique_id=1758656547 instance=ExtResource("ext_14")]
+[node name="DeckSign3" parent="Props" unique_id=1758656547 instance=ExtResource("ext_29")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.6, 1.42)
 text = "STARLIGHT DECK"
 width = 2.8
 
-[node name="Sconces3_1_1" parent="Props" unique_id=557838953 instance=ExtResource("ext_13")]
+[node name="Sconces3_1_1" parent="Props" unique_id=557838953 instance=ExtResource("ext_28")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 13.7, 1.42)
 
-[node name="Sconces3_2_1" parent="Props" unique_id=557840042 instance=ExtResource("ext_13")]
+[node name="Sconces3_2_1" parent="Props" unique_id=557840042 instance=ExtResource("ext_28")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 13.7, 1.42)
+
+[node name="CoasterTimberD" parent="Props" unique_id=1128202400 instance=ExtResource("ext_26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.125, 0, 0)
+
+[node name="CoasterTimberE" parent="Props" unique_id=1128202401 instance=ExtResource("ext_27")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.125, 0, 0)
+
+[node name="CoasterTimberC" parent="Props" unique_id=1128202399 instance=ExtResource("ext_25")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.125, 0, 0)
+
+[node name="CoasterTimberB" parent="Props" unique_id=1128202398 instance=ExtResource("ext_24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.125, 0, 0)
+
+[node name="CoasterTimberA" parent="Props" unique_id=1128202397 instance=ExtResource("ext_23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.125, 0, 0)
+
+[node name="CoasterCatwalk" parent="Props" unique_id=344051872 instance=ExtResource("ext_14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.125, 0, 0)
+
+[node name="CoasterFenceTrack" parent="Props" unique_id=468262543 instance=ExtResource("ext_18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.125, 0, 0)
+
+[node name="CoasterFenceSouth" parent="Props" unique_id=466991149 instance=ExtResource("ext_17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.125, 0, 0)
+
+[node name="CoasterPlatform" parent="Props" unique_id=1179569886 instance=ExtResource("ext_21")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.125, 0, 0)
+
+[node name="CoasterRide" parent="Props" unique_id=1765417021 instance=ExtResource("ext_22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.125, 0, 0)
+
+[node name="CoasterLevers" parent="Props" unique_id=302365610 instance=ExtResource("ext_19")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.75, 0.54, 5)
+
+[node name="CoasterPhoto" parent="Props" unique_id=274308003 instance=ExtResource("ext_20")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.2, 0, 9.95)
+
+[node name="CoasterChart" parent="Props" unique_id=258875723 instance=ExtResource("ext_15")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10.72, 0, -3.2)
+
+[node name="CoasterCrate" parent="Props" unique_id=259235144 instance=ExtResource("ext_16")]
+transform = Transform3D(0.9135454, 0, 0.40673664, 0, 1, 0, -0.40673664, 0, 0.9135454, -16.2, 0, -1.2)
+
+[node name="CoasterRules" parent="Props" unique_id=277143268 instance=ExtResource("ext_13")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.02, 1.45, -3.02)
+text = "pier_coaster/rules"
+standing = true
+fixed = true
+
+[node name="CoasterNoteLevers" parent="Props" unique_id=863925696 instance=ExtResource("ext_13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.75, 1.52, 5.62)
+text = "pier_coaster/oil"
+
+[node name="CoasterNoteCrate" parent="Props" unique_id=2098359454 instance=ExtResource("ext_13")]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -16.03, 0.375, -1.27)
+text = "pier_coaster/timber"
+
+[node name="CoasterSign" parent="Props" unique_id=1765453066 instance=ExtResource("ext_29")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.62, 2.85, 4.2)
+text = "THE NOR'EASTER"
+width = 4.6
+height = 0.72
+board = "pier_wall_navy"
+chase = 5.0
+both_sides = true
+
+[node name="CoasterName" parent="Props" unique_id=1765264858 instance=ExtResource("ext_29")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17.19, 10.35, -0.9)
+text = "NOR'EASTER"
+small = "HOLD YOUR HAT"
+width = 6.6
+height = 1.5
+chase = 4.0
+
+[node name="CoasterTicketSign" parent="Props" unique_id=1772012974 instance=ExtResource("ext_29")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.62, 2.2, -1.35)
+text = "UP THE RAMP"
+small = "NO TICKET NEEDED"
+width = 1.3
+height = 0.34
+bulbs = false
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 
@@ -10085,6 +10181,96 @@ light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
 omni_range = 6.0
+omni_attenuation = 0.8
+
+[node name="CoasterStation_1_1" type="OmniLight3D" parent="Lights" unique_id=273925362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 3.1, 2.2)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 3.38
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 6.5
+omni_attenuation = 0.8
+
+[node name="CoasterStation_1_2" type="OmniLight3D" parent="Lights" unique_id=273925363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 3.1, 7.3999996)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 3.38
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 6.5
+omni_attenuation = 0.8
+
+[node name="CoasterUnder" type="OmniLight3D" parent="Lights" unique_id=250503342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 3.2, -9.4)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 1.82
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 6.0
+omni_attenuation = 0.8
+
+[node name="CoasterLane" type="OmniLight3D" parent="Lights" unique_id=1178608464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 3, 1.5)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 1.56
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 6.0
+omni_attenuation = 0.8
+
+[node name="CoasterTurn" type="OmniLight3D" parent="Lights" unique_id=1178917881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 4.6, 12)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 2.08
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.0
+omni_attenuation = 0.8
+
+[node name="CoasterMid" type="OmniLight3D" parent="Lights" unique_id=100792010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8, 6.4, -10.6)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 2.08
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="CoasterHigh" type="OmniLight3D" parent="Lights" unique_id=1178473200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.1, 8.4, 8)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 2.08
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="CoasterBoard" type="OmniLight3D" parent="Lights" unique_id=228003928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.6, 11, -0.9)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 2.86
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.0
+omni_attenuation = 0.8
+
+[node name="CoasterCrest" type="OmniLight3D" parent="Lights" unique_id=229302065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.1, 15.6, -10.6)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 2.6
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 9.0
 omni_attenuation = 0.8
 
 [node name="Reflections" type="Node3D" parent="." unique_id=1611438272]
