@@ -4,7 +4,7 @@ extends CanvasLayer
 ## shakes with their noise and lies flat when they are quiet.
 
 const PALE := Color("e9dfc6")
-const DIM := Color(0.91, 0.87, 0.77, 0.38)
+const DIM := Color(0.91, 0.87, 0.77, 0.55)
 const CRIMSON := Color("ff5a4a")
 const GOLD := Color("f2c46a")
 const SIZE := 40
@@ -60,11 +60,11 @@ func _process(delta: float) -> void:
 func _draw_page() -> void:
 	var area := _page.size
 	var middle := area.x / 2.0
-	_draw_noise(Vector2(middle, area.y * 0.93))
+	_draw_noise(Vector2(middle, area.y * 0.875))
 	var font := Lettering.font("serif_bold")
 	if _note_left > 0.0:
 		var width := font.get_string_size(note, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x
-		_words(font, Vector2(middle - width / 2.0, area.y * 0.895), note, 26, Color(GOLD, minf(_note_left * 2.0, 1.0)))
+		_words(font, Vector2(middle - width / 2.0, area.y * 0.848), note, 26, Color(GOLD, minf(_note_left * 2.0, 1.0)))
 	if words.is_empty():
 		return
 	var lines: Array[PackedInt32Array] = [PackedInt32Array()]
@@ -75,7 +75,7 @@ func _draw_page() -> void:
 		lines[-1].append(index)
 		index += 1
 	var space := font.get_string_size(" ", HORIZONTAL_ALIGNMENT_LEFT, -1, SIZE).x
-	var y := area.y * 0.83 - (lines.size() - 1) * SIZE * 1.25
+	var y := area.y * 0.79 - (lines.size() - 1) * SIZE * 1.25
 	for line: PackedInt32Array in lines:
 		var width := -space
 		for i: int in line:

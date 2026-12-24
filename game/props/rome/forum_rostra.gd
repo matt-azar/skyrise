@@ -211,7 +211,12 @@ func _ask() -> void:
 
 ## The first words of a line, enough to know it by.
 func _opening(id: String) -> String:
-	var words := Voice.text_of("rome_forum/" + id).replace("\n", " ").split(" ")
+	var text := Voice.text_of("rome_forum/" + id)
+	var words := text.get_slice("\n", 0).split(" ")
+	if words.size() < 5 or words.size() > 9:
+		words = text.replace("\n", " ").split(" ")
+	elif text.contains("\n"):
+		return "“" + " ".join(words).rstrip(",;:.") + "…”"
 	return "“" + " ".join(words) + "”" if words.size() <= 9 else "“" + " ".join(words.slice(0, 8)).rstrip(",;:.") + "…”"
 
 

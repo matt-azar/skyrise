@@ -121,7 +121,7 @@ def bier():
 
 def mantle():
     """The pole that Caesar's mantle hangs from. The cloth is made by forum_mantle.gd."""
-    return prop([s(0.62, 0.16, 0.5, 0, 0, 0, BLOCKS), b(0.68, 0.05, 0.56, 0, 0.13, 0, MARBLE, r=0.012), cyl(0.055, 2.15, 0, 0.16, -0.07, DARKWOOD), cyl(0.045, 1.62, 0, 1.26, -0.045, DARKWOOD, turn=[0, 0, 90]),
+    return prop([s(0.62, 0.16, 0.5, 0, 0, 0, BLOCKS), b(0.68, 0.05, 0.56, 0, 0.13, 0, MARBLE, r=0.012), cyl(0.055, 2.15, 0, 0.16, -0.085, DARKWOOD), cyl(0.045, 1.62, 0, 1.26, -0.045, DARKWOOD, turn=[0, 0, 90]),
                  lathe([[0.028, 0], [0.035, 0.03], [0.02, 0.06], [0.05, 0.12], [0.0, 0.34]], 0, 2.29, -0.07, BRONZE, sides=10), *[sph(0.07, 0.07, 0.07, x, 2.035, -0.045, BRONZE, sides=10) for x in (-0.82, 0.82)],
                  tube([[-0.04, 2.03, -0.07], [0.0, 2.07, -0.02], [0.04, 2.1, -0.07]], 0.012, "#a58d5e r1"), hit(1.3, 1.5, 0.12, 0, 0.6, -0.04)], script=S + "mantle", merge=True)
 

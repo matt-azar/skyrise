@@ -36,7 +36,7 @@ func _ready() -> void:
 	_voice = Voice.add_to(self, Vector3(0, 1.6, 0.3))
 	for i: int in 7:
 		var rent := RENTS[i]
-		var at := Vector3(rent.x - SIZE.x / 2.0, TOP - rent.y, 0.07)
+		var at := Vector3(rent.x - SIZE.x / 2.0, TOP - rent.y, 0.1)
 		handle("Look at this rent" if i > 2 else ["Look at the rent on the breast", "Look at the rent by the neck", "Look at the longest rent"][i], Vector3(0.17, 0.2, 0.05), at, func(_player: Player) -> void: look_at_rent(i))
 
 
@@ -98,7 +98,7 @@ func _drape() -> ArrayMesh:
 			var side := (u - 0.5) * SIZE.x * (1.0 - 0.1 * sin(v * PI) * absf(u - 0.5) * 2.0)
 			var droop := absf(u - 0.5) * absf(u - 0.5) * 0.12 + 0.012 * sin(u * 17.0)
 			tool.set_uv(Vector2(u, v))
-			tool.add_vertex(Vector3(side, TOP + 0.02 - v * SIZE.y - droop * (0.3 + v), 0.012 + out + 0.02 * fall))
+			tool.add_vertex(Vector3(side, TOP + 0.02 - v * SIZE.y - droop * (0.3 + v), 0.05 + out + 0.02 * fall))
 	for y: int in down:
 		for x: int in across:
 			var i := y * (across + 1) + x
