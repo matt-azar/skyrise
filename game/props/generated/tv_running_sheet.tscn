@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4f033ca1e25b5f63601bb1b4f30fd0fe as f36717164a3b0e007c6a51d4801f27ba
+
+[ext_resource type="Script" path="res://game/props/tv_studio/control/running_sheet.gd" id="ext_1"]
+
+[node name="TvRunningSheet" type="StaticBody3D" unique_id=1985725912]
+script = ExtResource("ext_1")

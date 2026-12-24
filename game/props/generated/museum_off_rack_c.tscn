@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e31d603c8e1c5236a10d7f4cdfe519a5 as c34a117fd19d5ec4285987ac7a6cbe08
 
 [ext_resource type="Material" path="res://art/materials/museum_walnut.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/lambis_shell/lambis_shell.gltf" id="ext_2"]

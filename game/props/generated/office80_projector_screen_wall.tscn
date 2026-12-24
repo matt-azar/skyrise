@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 22ce0a7aa8d6abf053550e6f5d4aa145 as b06f61317ab6fc05abf5eb3486f1383e
 
 [ext_resource type="Script" path="res://game/props/office80/projector_screen.gd" id="ext_1"]
 

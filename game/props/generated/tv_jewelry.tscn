@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a762509bee82a7611049c05b329eed15 as 7ce034cd4479d9f2afc24b008547532b
+
+[ext_resource type="Script" path="res://game/props/tv_studio/dressing/jewelry_box.gd" id="ext_1"]
+
+[node name="TvJewelry" type="StaticBody3D" unique_id=1197273216]
+script = ExtResource("ext_1")

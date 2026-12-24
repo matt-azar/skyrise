@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from feaf84af09d99751626691266245bbca as fda8ce7001921e64676259ae236a28f7
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tap.gd" id="ext_2"]

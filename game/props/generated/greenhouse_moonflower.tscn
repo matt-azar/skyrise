@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 47a6fbae3a46399d40f5a7fdee134887 as 565d76539b6ca94c8e2e314477eff28d
 
 [ext_resource type="Script" path="res://game/props/greenhouse/moonflower.gd" id="ext_1"]
 

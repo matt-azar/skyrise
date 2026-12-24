@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 47aa35b392408e302c38f1eb89bb70c5 as a6f375b3935be064ba68408adcb77580
 
 [ext_resource type="Script" path="res://game/props/bowling/bar_neon.gd" id="ext_1"]
 

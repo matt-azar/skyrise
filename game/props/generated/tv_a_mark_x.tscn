@@ -1,0 +1,27 @@
+[gd_scene format=4]
+; built from fa6f075006f7cf5caa30a6a2827cb727 as 796c91af90fe940b8b6212e723f5e2bf
+
+[sub_resource type="StandardMaterial3D" id="paint_123cb36544"]
+resource_name = "#c9652a r0.6"
+albedo_color = Color(0.7882353, 0.39607844, 0.16470589, 1)
+roughness = 0.6
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(26, 26)
+_surfaces = [{
+"aabb": AABB(-0.16086678, 0, -0.16086678, 0.32173356, 0.0022, 0.32173356),
+"attribute_data": PackedByteArray("O7FTPzuxUz9iJ/Y+O7FTPzuxUz+e2Ek/Yif2Pp7YST/ZiZ08O7FTP7ETuz47sVM/2YmdPJ7YST+xE7s+nthJPyd2Ij+xE3s/O7FTP7ETez8ndiI/FDtxPzuxUz8UO3E/sRN7P9mJnTyxE3s/ip1YPhQ7cT/ZiZ08FDtxP4qdWD47sVM/xU4sP2In9j7ETiw/O7FTP2Un9j5iJ/Y+Yif2PsROLD+xE7s+xU4sP+CJnTxiJ/Y+sRO7PmUn9j7ZiZ08sRO7PsVOLD/ZiZ08xU4sP7ETuz4ndiI/2YmdPCd2Ij87sVM/2YmdPDuxUz+xE7s+nthJP9mJnTye2Ek/sRO7PoqdWD6xE3s/2YmdPLETez+KnVg+FDtxP9mJnTwUO3E/T+wEP7ETez92Yqc+sRN7P0/sBD8UO3E/dmKnPhQ7cT+xE7s+TuwEP+CJnTxP7AQ/sRO7PnZipz7ZiZ08eWKnPrETuz6KnVg+2YmdPIWdWD6xE7s+AoqdPOCJnTzZiZ08"),
+"format": 34359742503,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
+"material": SubResource("paint_123cb36544"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("gs75vW4SAztDuiQ+Q7okPm4SAzuCzvm9gs75vQAAAC9DuiQ+Q7okPgAAAC+Czvm9gs75PW4SAztDuiS+Q7okvm4SAzuCzvk9gs75PQAAAC9DuiS+Q7okvgAAAC+Czvk9Q7okPm4SAzuCzvm9gs75PW4SAztDuiS+Q7okPgAAAC+Czvm9gs75PQAAAC9DuiS+Q7okvm4SAzuCzvk9gs75vW4SAztDuiQ+Q7okvgAAAC+Czvk9gs75vQAAAC9DuiQ+Q7okPm4SAzuCzvm9gs75vW4SAztDuiQ+gs75PW4SAztDuiS+Q7okvm4SAzuCzvk9gs75vQAAAC9DuiQ+Q7okPgAAAC+Czvm9Q7okvgAAAC+Czvk9gs75PQAAAC9DuiS+Q7okvuAtEDuCzvm9gs75PeAtEDtDuiQ+Q7okvgAAAACCzvm9gs75PQAAAABDuiQ+Q7okPuAtEDuCzvk9gs75veAtEDtDuiS+Q7okPgAAAACCzvk9gs75vQAAAABDuiS+gs75PeAtEDtDuiQ+Q7okPuAtEDuCzvk9gs75PQAAAABDuiQ+Q7okPgAAAACCzvk9gs75veAtEDtDuiS+Q7okvuAtEDuCzvm9gs75vQAAAABDuiS+Q7okvgAAAACCzvm9gs75PeAtEDtDuiQ+Q7okvuAtEDuCzvm9Q7okPuAtEDuCzvk9gs75veAtEDtDuiS+Q7okvgAAAACCzvm9gs75PQAAAABDuiQ+gs75vQAAAABDuiS+Q7okPgAAAACCzvk9/r//fwCAAID+v/9/AIAAgP6//38AgACA/r//fwCAAIAAAP+//38AgAAA/7//fwCAAAD/v/9/AIAAAP+//38AgP///7//v/+/////v/+//7////+//7//v////7//v/+//z//f/6//7//P/9//r//v/8//3/+v/+//z//f/6//7/+f/7//z//v/5//v//P/+//n/+//8//7/+f/7//z//vwGAAAD/P/+/AYAAAP8//78BgAAA/z//vwGAAAD/P/+//z//f/9/AID/P/9//38AgP8//3//fwCA/z//f/9/AID///+//n8AgP///7/+fwCA////v/5/AID///+//n8AgP+//38AQP+//7//fwBA/7//v/9/AED/v/+//38AQP+/AAD/v/8//78AAP+//z//vwAA/7//P/+/AAD/v/8//78AgP7/AAD/3wCA/v8AAP/fAID+/wAA/98AgP7/AAD/3wCAAAAAAP/fAIAAAAAA/98AgAAAAAD/3wCAAAAAAP/f")
+}]
+
+[node name="TvAMarkX" type="StaticBody3D" unique_id=1932458018]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 47c5ffcddb5d3a62fe1d3330faaf6122 as 30bef2569fd3483e54c91ae9c9b268e5
 
 [ext_resource type="Script" path="res://game/props/mezzanine/framed_drawing.gd" id="ext_1"]
 

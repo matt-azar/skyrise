@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 2066b418c881f97e7e0f76a3e7a46e32 as 8d25b3fba6289dbf01e659bcb2f135d5
 
 [ext_resource type="Material" path="res://art/materials/museum_brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

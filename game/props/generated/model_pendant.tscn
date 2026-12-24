@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 976a7f99bd3a5289e436ea7d236f5a8b as 01625e41ee0ad83747bd9b59221c327b
 
 [ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/penthouse/model_pendant.gd" id="ext_2"]

@@ -1,0 +1,22 @@
+{
+  "lines": {
+    "filler_1": {"voice": "am_onyx", "effect": "radio", "text": "That was a little quiet. That's all right. I like to let one go by, now and then. This is Halflight, one oh eight point three. You're not the only one up.", "speed": 0.88},
+    "filler_2": {"voice": "am_onyx", "effect": "radio", "text": "Nobody's talking, so I will. Del Marrow, still here. If you're driving, keep driving. If you're home, check the window. Not for anything. Just check it.", "speed": 0.88},
+    "filler_3": {"voice": "am_onyx", "effect": "radio", "text": "You ever notice how a room sounds different after somebody leaves it? This one's been sounding like that for a good long while. More music, whenever it comes.", "speed": 0.88},
+    "filler_4": {"voice": "am_onyx", "effect": "radio", "text": "I had a thing to say here. I wrote it down. It isn't my handwriting. It says, tell them the elevator is fine. So. The elevator is fine.", "speed": 0.88},
+    "filler_5": {"voice": "am_onyx", "effect": "radio", "text": "I can see somebody at my desk. They've got the lights low, and they're doing a nice job. Take your time, friend. I'm not using it.", "speed": 0.88},
+    "host_1": {"voice": "am_onyx", "effect": "radio", "text": "Halflight, one oh eight point three. Just past the end of the dial, and a little to the left.", "speed": 0.88},
+    "host_2": {"voice": "am_onyx", "effect": "radio", "text": "That one always sounds like it was recorded in the next room. Maybe it was. I never went and looked.", "speed": 0.88},
+    "host_3": {"voice": "am_onyx", "effect": "radio", "text": "It's late. I won't say how late. A man calls if I do.", "speed": 0.88},
+    "host_4": {"voice": "am_onyx", "effect": "radio", "text": "Here's one for everybody who said they were only going to rest their eyes.", "speed": 0.88},
+    "host_5": {"voice": "am_onyx", "effect": "radio", "text": "I've got a stack of records here, and all night to be wrong about them.", "speed": 0.88},
+    "host_6": {"voice": "am_onyx", "effect": "radio", "text": "If you know the words to this next one, keep them to yourself. It's an instrumental.", "speed": 0.88},
+    "host_7": {"voice": "am_onyx", "effect": "radio", "text": "Somebody's asked me to say good night to them, and not say who. So. Good night. You know.", "speed": 0.88},
+    "host_8": {"voice": "am_onyx", "effect": "radio", "text": "The phones are lit up. One of them shouldn't be. Let's have some music.", "speed": 0.88},
+    "host_9": {"voice": "am_onyx", "effect": "radio", "text": "We're coming to you from the fifty-second floor, where the coffee is free, and so is the parking, and so is everything else, now that I think of it.", "speed": 0.88},
+    "host_10": {"voice": "am_onyx", "effect": "radio", "text": "I used to do the morning show. Then one night I just kept going.", "speed": 0.88},
+    "host_11": {"voice": "am_onyx", "effect": "radio", "text": "That was for Marguerite, who is making a duck. This is for the duck.", "speed": 0.88},
+    "host_12": {"voice": "am_onyx", "effect": "radio", "text": "Don't go anywhere. I mean that kindly. There's a lot of night left, and I'd miss you.", "speed": 0.88},
+    "host_13": {"voice": "am_onyx", "effect": "radio", "text": "Turn it down a little. No, lower. There. Now it's just us.", "speed": 0.88}
+  }
+}

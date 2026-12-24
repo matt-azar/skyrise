@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 875ebb7ba3bbe6bc7654538c2759240e as 095f02777a8c1cf0bc5f4a89c967bc4f
 
 [ext_resource type="Material" path="res://art/materials/pent_cream.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/pent_velvet.tres" id="ext_2"]

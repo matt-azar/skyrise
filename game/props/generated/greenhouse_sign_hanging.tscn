@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 70ed5668023c5c4a7aaf9cfb7e4ae18a as b3b4e014176e850b8657889929d71fd9
 
 [ext_resource type="Script" path="res://game/props/greenhouse/sign.gd" id="ext_1"]
 

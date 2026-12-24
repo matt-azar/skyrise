@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 762fffb7bf52f78b70ab3b85b4fb7c28 as 2bcbf6ac6f30c1ec22e2e89eb2594e51
 
 [ext_resource type="Script" path="res://game/props/greenhouse/potted_plant.gd" id="ext_1"]
 

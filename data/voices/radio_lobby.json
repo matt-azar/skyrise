@@ -1,0 +1,102 @@
+{
+ "lines": {
+  "desk_1": {
+   "voice": "bf_emma",
+   "effect": "phone",
+   "text": "Thank you for calling Halflight. Our offices are closed, and have been. Your call is being enjoyed."
+  },
+  "desk_2": {
+   "voice": "bf_emma",
+   "effect": "phone",
+   "text": "For the program schedule, press one. For the weather, look up. To speak to the host, please keep listening."
+  },
+  "desk_3": {
+   "voice": "am_michael",
+   "effect": "phone",
+   "text": "Hi, uh, long-time listener. You were playing something at three this morning, and I just wanted to say I remember it. I don't know from when."
+  },
+  "desk_4": {
+   "voice": "af_sarah",
+   "effect": "phone",
+   "text": "Is this the front desk? I'm outside. I have been ringing the bell. There's a light on up there. Somebody just walked past the window."
+  },
+  "desk_5": {
+   "voice": "af_nicole",
+   "effect": "phone",
+   "text": "Oh good, you found the desk. The pen works if you're patient. I signed in for both of us.",
+   "speed": 0.9
+  },
+  "desk_empty": {
+   "voice": "bf_emma",
+   "effect": "phone",
+   "text": "All of our lines are now free."
+  },
+  "line_four": {
+   "voice": "af_nicole",
+   "effect": "phone",
+   "text": "You won, then. I hoped it would be you. Go and see what's on the tape.",
+   "speed": 0.9
+  },
+  "bell_answer": {
+   "voice": "af_nicole",
+   "effect": "far",
+   "text": "Be right with you.",
+   "speed": 0.9
+  },
+  "phones_1": {
+   "voice": "am_fenrir",
+   "effect": "tape",
+   "text": "Take six. From the bridge. And somebody tell the bass he's early."
+  },
+  "phones_2": {
+   "voice": "am_puck",
+   "effect": "tape",
+   "text": "One. Two. You know what to do."
+  },
+  "phones_3": {
+   "voice": "af_bella",
+   "effect": "tape",
+   "text": "That was lovely. Who was that on the end? No, after us."
+  },
+  "phones_4": {
+   "voice": "am_fenrir",
+   "effect": "tape",
+   "text": "Okay, everybody hold still. We're going to record the room for a minute. Just the room."
+  },
+  "dial_88": {
+   "voice": "bm_george",
+   "effect": "radio",
+   "text": "Dogger, falling slowly. Fisher, losing its identity. Lobby, fair. Good, occasionally nobody."
+  },
+  "dial_91": {
+   "voice": "af_sarah",
+   "effect": "radio",
+   "text": "Five. Two. One, zero, eight, three. Five. Two. One, zero, eight, three."
+  },
+  "dial_94": {
+   "voice": "am_adam",
+   "effect": "radio",
+   "text": "Thank you. Thank you. Please, sit down. Oh, you're too kind. We haven't even started."
+  },
+  "dial_97": {
+   "voice": "am_puck",
+   "effect": "radio",
+   "text": "Traffic's light on the bridge tonight. One car. Been one car since Tuesday. Folks, if that's you, you can go."
+  },
+  "dial_104": {
+   "voice": "af_bella",
+   "effect": "radio",
+   "text": "And then she said. Hang on. I think somebody's listening."
+  },
+  "dial_107": {
+   "voice": "bm_lewis",
+   "effect": "radio",
+   "text": "This is the end of the dial. There is nothing past this point. Please turn back and enjoy the other programs."
+  },
+  "dial_108": {
+   "voice": "am_onyx",
+   "effect": "radio",
+   "text": "Little farther. There you go. This is Halflight, just past the end of the dial. Take your coat off."
+  }
+ }
+}

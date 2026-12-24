@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from a9728830d9fff47f8b5742f2b72a8956 as 2ee1d87f299dfa71050477fb6dddcf1c
 
 [ext_resource type="Script" path="res://game/props/office80/film_cabinet.gd" id="ext_1"]
 

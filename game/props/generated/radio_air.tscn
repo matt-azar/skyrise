@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2ef92004d284e5447642e21f1e17049d as fd0478a646477943eff61c620eb1944a
+
+[ext_resource type="Script" path="res://game/props/radio/air.gd" id="ext_1"]
+
+[node name="RadioAir" type="StaticBody3D" unique_id=499805023]
+script = ExtResource("ext_1")

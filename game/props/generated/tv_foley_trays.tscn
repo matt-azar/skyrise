@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a3767a065ceb5c46e76cf65d02e174a7 as ed74b65bfa6a5ccde500231c8cbfb644
+
+[ext_resource type="Script" path="res://game/props/tv_studio/foley/trays.gd" id="ext_1"]
+
+[node name="TvFoleyTrays" type="StaticBody3D" unique_id=1338845040]
+script = ExtResource("ext_1")

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from ccf6d5a1793a13859d7db45a83d0f9b6 as d23d09fcdb499cd5e980db3e532afc92
 
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/lobby/mailboxes.gd" id="ext_2"]

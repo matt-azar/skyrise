@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4a34feeff4f86615c51670336b6309c7 as 441889da42915cf22d772fb5003b2116
+
+[ext_resource type="Script" path="res://game/props/tv_studio/dressing/poster.gd" id="ext_1"]
+
+[node name="TvPoster" type="StaticBody3D" unique_id=412975451]
+script = ExtResource("ext_1")

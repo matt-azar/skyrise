@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 7b8bdefd4b57549f377911f9ff50988c as 84e55166e2d2830939cbf0a477ff2968
 
 [ext_resource type="Script" path="res://game/props/bowling/decor_pennant.gd" id="ext_1"]
 

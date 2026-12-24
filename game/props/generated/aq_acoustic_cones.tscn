@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from d463d438664c60aa24b8cfad108eae45 as c085919d6d048170748c27e7dbb0cb7b
 
 [ext_resource type="Script" path="res://game/props/aquarium/pool_cones.gd" id="ext_1"]
 

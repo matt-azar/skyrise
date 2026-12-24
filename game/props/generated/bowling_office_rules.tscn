@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 45967d4078b6b4202d8ef5960ad9ad81 as 4de43e61494c2b64b9e1bea71c8daaa5
 
 [ext_resource type="Material" path="res://art/materials/bowling_walnut.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/bowling/office_rules.tscn" id="ext_2"]

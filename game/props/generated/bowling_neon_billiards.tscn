@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 45aa9f1565a99f3b13c98e9c82292430 as 8002f7fb108f08a5046e38e0eb71bb43
 
 [ext_resource type="Script" path="res://game/props/bowling/decor_neon.gd" id="ext_1"]
 

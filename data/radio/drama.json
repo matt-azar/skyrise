@@ -1,0 +1,731 @@
+{
+ "critic": "Winifred Pell",
+ "paper": "The Evening Halyard",
+ "hat": "The hat, I am told, was superb.",
+ "episodes": [
+  {
+   "id": "elevator",
+   "title": "The Night Elevator",
+   "blurb": "A man rides to a floor the building doesn't have.",
+   "music": "radio_organ_elevator",
+   "cast": [
+    {
+     "id": "narrator",
+     "name": "NARRATOR",
+     "mic": 0
+    },
+    {
+     "id": "pelham",
+     "name": "MR. PELHAM",
+     "mic": 1
+    },
+    {
+     "id": "operator",
+     "name": "THE OPERATOR",
+     "mic": 2
+    },
+    {
+     "id": "odell",
+     "name": "MISS ODELL",
+     "mic": 3
+    }
+   ],
+   "keys": [
+    {
+     "effect": "rain:pour",
+     "name": "Rain"
+    },
+    {
+     "effect": "thunder:roll",
+     "name": "Thunder"
+    },
+    {
+     "effect": "shoes:wood",
+     "name": "Footsteps"
+    },
+    {
+     "effect": "lift:gate",
+     "name": "Gate"
+    },
+    {
+     "effect": "lift:motor",
+     "name": "Motor"
+    },
+    {
+     "effect": "heart:beat",
+     "name": "Heartbeat"
+    },
+    {
+     "effect": "phone:ring",
+     "name": "Telephone"
+    },
+    {
+     "effect": "door:slam",
+     "name": "Door slam"
+    }
+   ],
+   "script": [
+    {
+     "who": "narrator",
+     "say": "radio_drama/elevator_01"
+    },
+    {
+     "cue": "rain:pour",
+     "text": "RAIN, steady."
+    },
+    {
+     "who": "narrator",
+     "say": "radio_drama/elevator_02"
+    },
+    {
+     "cue": "shoes:wood",
+     "text": "FOOTSTEPS, unhurried, on wood.",
+     "hold": 2.2
+    },
+    {
+     "who": "pelham",
+     "say": "radio_drama/elevator_03"
+    },
+    {
+     "cue": "thunder:roll",
+     "text": "THUNDER, far off.",
+     "hold": 1.6
+    },
+    {
+     "cue": "lift:gate",
+     "text": "Elevator GATE opens.",
+     "hold": 1.1
+    },
+    {
+     "who": "operator",
+     "say": "radio_drama/elevator_04"
+    },
+    {
+     "who": "pelham",
+     "say": "radio_drama/elevator_05"
+    },
+    {
+     "cue": "lift:motor",
+     "text": "MOTOR starts, and keeps on.",
+     "hold": 1.4
+    },
+    {
+     "who": "operator",
+     "say": "radio_drama/elevator_06"
+    },
+    {
+     "who": "narrator",
+     "say": "radio_drama/elevator_07"
+    },
+    {
+     "cue": "heart:beat",
+     "text": "HEARTBEAT.",
+     "hold": 2.2
+    },
+    {
+     "who": "pelham",
+     "say": "radio_drama/elevator_08"
+    },
+    {
+     "who": "operator",
+     "say": "radio_drama/elevator_09"
+    },
+    {
+     "cue": "lift:gate",
+     "text": "GATE again.",
+     "hold": 1.1
+    },
+    {
+     "who": "narrator",
+     "say": "radio_drama/elevator_10"
+    },
+    {
+     "cue": "phone:ring",
+     "text": "TELEPHONE rings twice.",
+     "hold": 2.4
+    },
+    {
+     "who": "pelham",
+     "say": "radio_drama/elevator_11"
+    },
+    {
+     "who": "odell",
+     "say": "radio_drama/elevator_12"
+    },
+    {
+     "who": "pelham",
+     "say": "radio_drama/elevator_13"
+    },
+    {
+     "who": "odell",
+     "say": "radio_drama/elevator_14"
+    },
+    {
+     "cue": "door:slam",
+     "text": "DOOR SLAMS.",
+     "hold": 1.3
+    },
+    {
+     "who": "narrator",
+     "say": "radio_drama/elevator_15"
+    },
+    {
+     "cue": "thunder:roll",
+     "text": "THUNDER, nearer.",
+     "hold": 1.8
+    },
+    {
+     "who": "operator",
+     "say": "radio_drama/elevator_16"
+    }
+   ],
+   "covers": {
+    "rain:pour": {
+     "who": "narrator",
+     "say": "radio_drama/elevator_cover_rain_pour"
+    },
+    "thunder:roll": {
+     "who": "pelham",
+     "say": "radio_drama/elevator_cover_thunder_roll"
+    },
+    "shoes:wood": {
+     "who": "narrator",
+     "say": "radio_drama/elevator_cover_shoes_wood"
+    },
+    "lift:gate": {
+     "who": "operator",
+     "say": "radio_drama/elevator_cover_lift_gate"
+    },
+    "lift:motor": {
+     "who": "operator",
+     "say": "radio_drama/elevator_cover_lift_motor"
+    },
+    "heart:beat": {
+     "who": "narrator",
+     "say": "radio_drama/elevator_cover_heart_beat"
+    },
+    "phone:ring": {
+     "who": "pelham",
+     "say": "radio_drama/elevator_cover_phone_ring"
+    },
+    "door:slam": {
+     "who": "narrator",
+     "say": "radio_drama/elevator_cover_door_slam"
+    }
+   },
+   "wrong": [
+    {
+     "who": "operator",
+     "say": "radio_drama/elevator_wrong_1"
+    },
+    {
+     "who": "pelham",
+     "say": "radio_drama/elevator_wrong_2"
+    },
+    {
+     "who": "narrator",
+     "say": "radio_drama/elevator_wrong_3"
+    }
+   ],
+   "reviews": {
+    "perfect": [
+     "GOING UP",
+     "Not one sound out of place. I looked behind me twice, and I was at home."
+    ],
+    "good": [
+     "A SMOOTH RIDE, MOSTLY",
+     "I believed in the elevator. I had a small doubt about the weather."
+    ],
+    "fair": [
+     "STUCK BETWEEN FLOORS",
+     "A fine story, now and then interrupted by its own noises."
+    ],
+    "poor": [
+     "PLEASE USE THE STAIRS",
+     "The actors were very brave. The door was very late."
+    ]
+   },
+   "extra": "radio_drama/elevator_extra"
+  },
+  {
+   "id": "halloway",
+   "title": "Inspector Halloway and the Missing Umbrella",
+   "blurb": "A locked room, a dry Tuesday and a horse named Gerald.",
+   "music": "radio_organ_halloway",
+   "cast": [
+    {
+     "id": "narrator",
+     "name": "NARRATOR",
+     "mic": 0
+    },
+    {
+     "id": "halloway",
+     "name": "HALLOWAY",
+     "mic": 1
+    },
+    {
+     "id": "tupper",
+     "name": "SGT. TUPPER",
+     "mic": 2
+    },
+    {
+     "id": "fenwick",
+     "name": "LADY FENWICK",
+     "mic": 3
+    }
+   ],
+   "keys": [
+    {
+     "effect": "coconuts:gallop",
+     "name": "Horse"
+    },
+    {
+     "effect": "shoes:gravel",
+     "name": "Gravel"
+    },
+    {
+     "effect": "door:knock",
+     "name": "Knock"
+    },
+    {
+     "effect": "door:creak",
+     "name": "Creak"
+    },
+    {
+     "effect": "glass:pour",
+     "name": "Pour"
+    },
+    {
+     "effect": "phone:ring",
+     "name": "Telephone"
+    },
+    {
+     "effect": "bells:run",
+     "name": "Bell tree"
+    },
+    {
+     "effect": "crash:drop",
+     "name": "Crash box"
+    }
+   ],
+   "script": [
+    {
+     "who": "narrator",
+     "say": "radio_drama/halloway_01"
+    },
+    {
+     "cue": "coconuts:gallop",
+     "text": "HORSE, at speed.",
+     "hold": 2.4
+    },
+    {
+     "who": "halloway",
+     "say": "radio_drama/halloway_02"
+    },
+    {
+     "who": "tupper",
+     "say": "radio_drama/halloway_03"
+    },
+    {
+     "cue": "shoes:gravel",
+     "text": "FOOTSTEPS on gravel.",
+     "hold": 2.2
+    },
+    {
+     "cue": "door:knock",
+     "text": "KNOCK, with authority.",
+     "hold": 1.1
+    },
+    {
+     "who": "fenwick",
+     "say": "radio_drama/halloway_04"
+    },
+    {
+     "cue": "door:creak",
+     "text": "DOOR creaks, at length.",
+     "hold": 1.8
+    },
+    {
+     "who": "fenwick",
+     "say": "radio_drama/halloway_05"
+    },
+    {
+     "who": "halloway",
+     "say": "radio_drama/halloway_06"
+    },
+    {
+     "who": "fenwick",
+     "say": "radio_drama/halloway_07"
+    },
+    {
+     "cue": "glass:pour",
+     "text": "TEA is poured.",
+     "hold": 2.0
+    },
+    {
+     "who": "halloway",
+     "say": "radio_drama/halloway_08"
+    },
+    {
+     "who": "tupper",
+     "say": "radio_drama/halloway_09"
+    },
+    {
+     "cue": "phone:ring",
+     "text": "TELEPHONE rings.",
+     "hold": 2.4
+    },
+    {
+     "who": "halloway",
+     "say": "radio_drama/halloway_10"
+    },
+    {
+     "cue": "bells:run",
+     "text": "BELL TREE. An idea arrives.",
+     "hold": 1.7
+    },
+    {
+     "who": "halloway",
+     "say": "radio_drama/halloway_11"
+    },
+    {
+     "who": "tupper",
+     "say": "radio_drama/halloway_12"
+    },
+    {
+     "cue": "crash:drop",
+     "text": "EVERYTHING falls out of the raincoat.",
+     "hold": 2.2
+    },
+    {
+     "who": "narrator",
+     "say": "radio_drama/halloway_13"
+    },
+    {
+     "who": "fenwick",
+     "say": "radio_drama/halloway_14"
+    },
+    {
+     "who": "halloway",
+     "say": "radio_drama/halloway_15"
+    },
+    {
+     "cue": "coconuts:gallop",
+     "text": "HORSE, departing.",
+     "hold": 2.4
+    },
+    {
+     "who": "narrator",
+     "say": "radio_drama/halloway_16"
+    }
+   ],
+   "covers": {
+    "coconuts:gallop": {
+     "who": "narrator",
+     "say": "radio_drama/halloway_cover_coconuts_gallop"
+    },
+    "shoes:gravel": {
+     "who": "tupper",
+     "say": "radio_drama/halloway_cover_shoes_gravel"
+    },
+    "door:knock": {
+     "who": "halloway",
+     "say": "radio_drama/halloway_cover_door_knock"
+    },
+    "door:creak": {
+     "who": "fenwick",
+     "say": "radio_drama/halloway_cover_door_creak"
+    },
+    "glass:pour": {
+     "who": "fenwick",
+     "say": "radio_drama/halloway_cover_glass_pour"
+    },
+    "phone:ring": {
+     "who": "tupper",
+     "say": "radio_drama/halloway_cover_phone_ring"
+    },
+    "bells:run": {
+     "who": "halloway",
+     "say": "radio_drama/halloway_cover_bells_run"
+    },
+    "crash:drop": {
+     "who": "tupper",
+     "say": "radio_drama/halloway_cover_crash_drop"
+    }
+   },
+   "wrong": [
+    {
+     "who": "halloway",
+     "say": "radio_drama/halloway_wrong_1"
+    },
+    {
+     "who": "tupper",
+     "say": "radio_drama/halloway_wrong_2"
+    },
+    {
+     "who": "fenwick",
+     "say": "radio_drama/halloway_wrong_3"
+    }
+   ],
+   "reviews": {
+    "perfect": [
+     "CASE CLOSED",
+     "I laughed in an empty room, and it was a pleasure. The horse deserves a raise."
+    ],
+    "good": [
+     "ELEMENTARY",
+     "Great fun. One or two noises were still looking for their scenes."
+    ],
+    "fair": [
+     "THE INSPECTOR IS PUZZLED",
+     "So was I. At one point I believe the horse knocked."
+    ],
+    "poor": [
+     "THE MISSING SOUND EFFECTS",
+     "A mystery in which the clues arrive after the solution."
+    ]
+   }
+  },
+  {
+   "id": "lamp",
+   "title": "The Lamp at Sallow Point",
+   "blurb": "A schooner, a fog, and somebody ringing back.",
+   "music": "radio_organ_sea",
+   "cast": [
+    {
+     "id": "narrator",
+     "name": "NARRATOR",
+     "mic": 0
+    },
+    {
+     "id": "brandt",
+     "name": "CAPT. BRANDT",
+     "mic": 1
+    },
+    {
+     "id": "reeve",
+     "name": "MR. REEVE",
+     "mic": 2
+    },
+    {
+     "id": "ada",
+     "name": "ADA",
+     "mic": 3
+    }
+   ],
+   "keys": [
+    {
+     "effect": "wind:blow",
+     "name": "Wind"
+    },
+    {
+     "effect": "rain:surf",
+     "name": "Sea"
+    },
+    {
+     "effect": "bells:strike",
+     "name": "Ship's bell"
+    },
+    {
+     "effect": "shoes:metal",
+     "name": "Boots"
+    },
+    {
+     "effect": "door:slam",
+     "name": "Hatch"
+    },
+    {
+     "effect": "thunder:roll",
+     "name": "Thunder"
+    },
+    {
+     "effect": "heart:beat",
+     "name": "Heartbeat"
+    },
+    {
+     "effect": "crash:drop",
+     "name": "Crash box"
+    }
+   ],
+   "script": [
+    {
+     "who": "narrator",
+     "say": "radio_drama/lamp_01"
+    },
+    {
+     "cue": "wind:blow",
+     "text": "WIND, low.",
+     "hold": 1.6
+    },
+    {
+     "cue": "rain:surf",
+     "text": "SEA against the hull.",
+     "hold": 1.8
+    },
+    {
+     "who": "brandt",
+     "say": "radio_drama/lamp_02"
+    },
+    {
+     "cue": "bells:strike",
+     "text": "SHIP'S BELL, once.",
+     "hold": 1.8
+    },
+    {
+     "who": "reeve",
+     "say": "radio_drama/lamp_03"
+    },
+    {
+     "who": "narrator",
+     "say": "radio_drama/lamp_04"
+    },
+    {
+     "cue": "bells:strike",
+     "text": "THE SAME BELL.",
+     "hold": 2.0
+    },
+    {
+     "who": "reeve",
+     "say": "radio_drama/lamp_05"
+    },
+    {
+     "who": "brandt",
+     "say": "radio_drama/lamp_06"
+    },
+    {
+     "cue": "shoes:metal",
+     "text": "BOOTS, crossing the deck.",
+     "hold": 2.2
+    },
+    {
+     "who": "brandt",
+     "say": "radio_drama/lamp_07"
+    },
+    {
+     "cue": "door:slam",
+     "text": "HATCH slams.",
+     "hold": 1.3
+    },
+    {
+     "who": "ada",
+     "say": "radio_drama/lamp_08"
+    },
+    {
+     "who": "brandt",
+     "say": "radio_drama/lamp_09"
+    },
+    {
+     "who": "ada",
+     "say": "radio_drama/lamp_10"
+    },
+    {
+     "cue": "thunder:roll",
+     "text": "THUNDER.",
+     "hold": 1.8
+    },
+    {
+     "who": "reeve",
+     "say": "radio_drama/lamp_11"
+    },
+    {
+     "cue": "heart:beat",
+     "text": "HEARTBEAT.",
+     "hold": 2.2
+    },
+    {
+     "who": "brandt",
+     "say": "radio_drama/lamp_12"
+    },
+    {
+     "cue": "crash:drop",
+     "text": "ROCKS. Everything not nailed down.",
+     "hold": 2.2
+    },
+    {
+     "who": "narrator",
+     "say": "radio_drama/lamp_13"
+    },
+    {
+     "cue": "bells:strike",
+     "text": "SHIP'S BELL, once.",
+     "hold": 2.0
+    },
+    {
+     "who": "narrator",
+     "say": "radio_drama/lamp_14"
+    },
+    {
+     "cue": "rain:surf",
+     "text": "SEA, and out.",
+     "hold": 3.0
+    }
+   ],
+   "covers": {
+    "wind:blow": {
+     "who": "narrator",
+     "say": "radio_drama/lamp_cover_wind_blow"
+    },
+    "rain:surf": {
+     "who": "reeve",
+     "say": "radio_drama/lamp_cover_rain_surf"
+    },
+    "bells:strike": {
+     "who": "brandt",
+     "say": "radio_drama/lamp_cover_bells_strike"
+    },
+    "shoes:metal": {
+     "who": "reeve",
+     "say": "radio_drama/lamp_cover_shoes_metal"
+    },
+    "door:slam": {
+     "who": "brandt",
+     "say": "radio_drama/lamp_cover_door_slam"
+    },
+    "thunder:roll": {
+     "who": "reeve",
+     "say": "radio_drama/lamp_cover_thunder_roll"
+    },
+    "heart:beat": {
+     "who": "narrator",
+     "say": "radio_drama/lamp_cover_heart_beat"
+    },
+    "crash:drop": {
+     "who": "narrator",
+     "say": "radio_drama/lamp_cover_crash_drop"
+    }
+   },
+   "wrong": [
+    {
+     "who": "brandt",
+     "say": "radio_drama/lamp_wrong_1"
+    },
+    {
+     "who": "reeve",
+     "say": "radio_drama/lamp_wrong_2"
+    },
+    {
+     "who": "ada",
+     "say": "radio_drama/lamp_wrong_3"
+    }
+   ],
+   "reviews": {
+    "perfect": [
+     "ALL HANDS, TAKE A BOW",
+     "I could smell the salt. I have checked, and my carpet is damp."
+    ],
+    "good": [
+     "STEADY AS SHE GOES",
+     "A handsome fog. The sea came in a little after the tide."
+    ],
+    "fair": [
+     "SOME WATER TAKEN ON",
+     "The bell answered before anyone had rung it. I choose to call that art."
+    ],
+    "poor": [
+     "LOST WITH ALL HANDS",
+     "I have never before heard a ship miss its own wreck."
+    ]
+   }
+  }
+ ]
+}

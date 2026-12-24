@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9d7372e8ac7d0b683655e75643309474 as c9655958844f0d9b5225ff488e767422
+
+[ext_resource type="Script" path="res://game/props/tv_studio/dock/prop_phone.gd" id="ext_1"]
+
+[node name="TvSdPhone" type="StaticBody3D" unique_id=1997791311]
+script = ExtResource("ext_1")

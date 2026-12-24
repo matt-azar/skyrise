@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b899c42623ea8296aea7718fbd783d83 as 7790a81d143a1940f7dfeb82976f747d
+
+[ext_resource type="Script" path="res://game/props/tv_studio/attic/attic_window.gd" id="ext_1"]
+
+[node name="TvAtWindow" type="StaticBody3D" unique_id=486030891]
+script = ExtResource("ext_1")

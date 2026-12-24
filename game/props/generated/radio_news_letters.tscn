@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6b6e088f9d1d228d077b35e292325656 as 9c53ea8423565752c47448106d3e8d56
+
+[ext_resource type="Script" path="res://game/props/radio/news_letters.gd" id="ext_1"]
+
+[node name="RadioNewsLetters" type="StaticBody3D" unique_id=1897309251]
+script = ExtResource("ext_1")

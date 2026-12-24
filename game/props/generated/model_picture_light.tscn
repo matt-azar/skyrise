@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 5983df274f0874c1c90f13f9f26844cd as d902c950637e497c709fc36531c3268f
 
 [ext_resource type="Material" path="res://art/materials/lamp_glow.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_2"]

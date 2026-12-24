@@ -1,0 +1,49 @@
+[gd_scene format=3]
+; built from 4762efb3f572d7b48d93f72d4f6d7065 as 332a870d53d7c0e64d24e2be761061e3
+
+[sub_resource type="StandardMaterial3D" id="paint_c8a8346a99"]
+resource_name = "#2f6f73 r0.6"
+albedo_color = Color(0.18431373, 0.43529412, 0.4509804, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(100, 105)
+material = SubResource("paint_c8a8346a99")
+add_uv2 = true
+size = Vector3(9.599999, 0.16, 0.0139999995)
+
+[sub_resource type="StandardMaterial3D" id="paint_62315352cb"]
+resource_name = "#c79a3a r0.6"
+albedo_color = Color(0.78039217, 0.6039216, 0.22745098, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(100, 105)
+material = SubResource("paint_62315352cb")
+add_uv2 = true
+size = Vector3(9.599999, 0.16, 0.0139999995)
+
+[sub_resource type="StandardMaterial3D" id="paint_123cb36544"]
+resource_name = "#c9652a r0.6"
+albedo_color = Color(0.7882353, 0.39607844, 0.16470589, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(100, 105)
+material = SubResource("paint_123cb36544")
+add_uv2 = true
+size = Vector3(9.599999, 0.16, 0.0139999995)
+
+[node name="TvNewsBandsRoom" type="StaticBody3D" unique_id=1049156544]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.53, 0.008)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.72, 0.008)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9099998, 0.008)
+mesh = SubResource("box_3")

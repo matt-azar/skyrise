@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c5ad4edc5aa14a3f49a5d1283696e0e6 as 600e00e69034cd482a9b2b501275ea5d
 
 [ext_resource type="Material" path="res://art/materials/museum_walnut.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/tea_set_01/tea_set_01.gltf" id="ext_2"]
