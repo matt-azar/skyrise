@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 345117d9cd018756ab3ca25e6fb6bcbf as db8b21c77ba8a5e56a6220fa9daf5bb5
+
+[ext_resource type="Script" path="res://game/props/haunted/under/mark.gd" id="ext_1"]
+
+[node name="HauntedUnderMark" type="StaticBody3D" unique_id=10000902]
+script = ExtResource("ext_1")

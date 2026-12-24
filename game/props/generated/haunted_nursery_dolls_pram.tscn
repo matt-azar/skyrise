@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 30c96a5213c32093312c408bfbaf09ea as 78847b7a5bb41d63c11266f18309dc7d
+
+[ext_resource type="Script" path="res://game/props/haunted/nursery/pram.gd" id="ext_1"]
+
+[node name="HauntedNurseryDollsPram" type="StaticBody3D" unique_id=719890083]
+script = ExtResource("ext_1")

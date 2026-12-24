@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 227bb521c30bbeb417ef1c132a71e854 as 10a3370448372c6f7e4f8c874b03bc2b
+
+[ext_resource type="Script" path="res://game/props/haunted/attic/phonograph.gd" id="ext_1"]
+
+[node name="HauntedAtticPhonograph" type="StaticBody3D" unique_id=1549952616]
+script = ExtResource("ext_1")

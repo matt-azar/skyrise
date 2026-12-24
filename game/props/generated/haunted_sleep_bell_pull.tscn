@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1a94384b16981776800b2b34a16a698c as fccd4fdf6966dcc47e085feb4f9d5255
+
+[ext_resource type="Script" path="res://game/props/haunted/sleep/bell_pull.gd" id="ext_1"]
+
+[node name="HauntedSleepBellPull" type="StaticBody3D" unique_id=181863154]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0221b8844f9112f6da43c91d549636b9 as 9232c8cfb3eecd906381de617f1c7745
+
+[ext_resource type="Script" path="res://game/props/haunted/nursery/blocks.gd" id="ext_1"]
+
+[node name="HauntedNurseryBlocks" type="StaticBody3D" unique_id=561452755]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9b5a554f5cc1e2a8b1f8702a183cc93d as fb4ea2cbac76223643184df125b93e7c
+
+[ext_resource type="Script" path="res://game/props/haunted/picture.gd" id="ext_1"]
+
+[node name="HauntedHousePicture" type="StaticBody3D" unique_id=1405622621]
+script = ExtResource("ext_1")

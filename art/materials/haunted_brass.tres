@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "haunted_brass"
+albedo_color = Color(0.48, 0.36, 0.19, 1)
+roughness = 0.42
+metallic = 0.9

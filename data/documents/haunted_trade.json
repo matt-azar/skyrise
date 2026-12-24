@@ -1,0 +1,56 @@
+{
+  "hymnal": {
+    "name": "the hymnal", "style": "letter", "size": [0.13, 0.19], "accent": "3a2430",
+    "pages": [
+      [{ "title": "Hymns for the Departing", "center": true, "points": 52 }, { "small": "and for those who must wait", "center": true }, { "line": true },
+       { "text": "Numbers 1 to 199. There is no number 200. The committee felt that was enough.", "points": 38 }, { "gap": 20 },
+       { "hand": "Father's three are marked in the margin. In his order, please. A.M.", "points": 48 }],
+      [{ "title": "129", "center": true, "points": 70 }, { "text": "\"I Was Not Consulted\"", "center": true, "points": 40 }, { "small": "For arrivals", "center": true }, { "line": true },
+       { "text": "I was not asked, I was not told,\nThey rang me in, and I was cold.", "points": 38 }, { "gap": 20 }, { "hand": "1st. For 1829, when he came.", "points": 48 }],
+      [{ "title": "171", "center": true, "points": 70 }, { "text": "\"The Door Is on the Latch\"", "center": true, "points": 40 }, { "small": "For openings", "center": true }, { "line": true },
+       { "text": "Come in, come in, and wipe your shoe,\nThere's always room for one or two.", "points": 38 }, { "gap": 20 }, { "hand": "2nd. For 1871, when we opened.", "points": 48 }],
+      [{ "title": "199", "center": true, "points": 70 }, { "text": "\"That Will Be All\"", "center": true, "points": 40 }, { "small": "For the close", "center": true }, { "line": true },
+       { "text": "The lamp is low, the bill is paid,\nThe bed is turned, the fire is laid.", "points": 38 }, { "gap": 20 }, { "hand": "Last. For 1899. I will say no more.", "points": 48 }]
+    ]
+  },
+  "catalog": {
+    "name": "the catalog", "style": "letter", "size": [0.2, 0.27], "accent": "4a2438",
+    "pages": [
+      [{ "title": "Merrow & Daughter", "center": true, "points": 62 }, { "small": "Undertakers. Established 1871", "center": true }, { "line": true }, { "title": "Autumn Catalog", "center": true, "points": 44 }, { "gap": 20 },
+       { "text": "Everything for the last occasion. All prices include the horses." }, { "text": "No deposits. We have found that people come back." }],
+      [{ "title": "Coffins", "points": 46 }, { "columns": [["The Commuter", "$18"], ["The Second Opinion", "$64"], ["The In-Laws, pair", "$130"], ["The Modern", "$175"], ["The Alderman", "$210"], ["The Particular", "Ask"]] }, { "gap": 10 },
+       { "text": "Please do lie down. It is the only honest way to choose. Kindly remove your boots." }, { "small": "The closed one by the west wall is Miss Merrow's and is not for sale. She keeps something in it." }],
+      [{ "title": "Sundries", "points": 46 }, { "columns": [["Bearers, each", "$2"], ["Bearers, matched for height", "$3"], ["Mutes, two, sad", "$4"], ["Mutes, two, very sad", "$6"], ["Plumes, per horse", "$1"], ["Widow's veil, two yards", "$3"], ["Cards, black border, 100", "$2"]] }],
+      [{ "title": "What people say", "points": 46 }, { "text": "\"I came in for a friend and left with one for myself.\"\nN. O., with the spectacles" }, { "text": "\"The bell worked.\"\nMrs. Hale, Bleecker Street" }, { "text": "\"Quiet.\"\nMany others" }, { "line": true }, { "small": "Satisfaction cannot be guaranteed, but nobody has ever complained." }]
+    ]
+  },
+  "ledger": {
+    "name": "the order book", "style": "letter", "size": [0.25, 0.32], "paper": "e6dcc2",
+    "pages": [
+      [{ "title": "Orders", "points": 48 }, { "line": true },
+       { "columns": [["1884", "Mr. Vane", "Commuter", "paid"], ["1888", "Mrs. Hale", "Second Opinion", "returned"], ["1889", "Mrs. Hale", "Second Opinion", "returned"], ["1890", "Mrs. Hale", "Second Opinion", "paid"], ["1899", "Father", "walnut, plain", "n/c"], ["1904", "Ambrose", "his own design", "n/c"], ["1919", "Mr. Finch", "to be propped up", "paid"]], "points": 29 }, { "gap": 10 },
+       { "hand": "Mrs. Hale has asked for the bell to be made louder.", "points": 44 }],
+      [{ "title": "Orders, 1926 to 1931", "points": 48 }, { "line": true },
+       { "columns": [["1927", "The tower men", "one house, removed", "REFUSED"], ["1927", "The tower men", "asked again", "REFUSED"], ["1928", "Nobody", "", ""], ["1929", "Several bankers", "Commuter", "on credit"], ["1931", "A. Merrow", "nothing showy", "n/c"]], "points": 27 }, { "gap": 10 },
+       { "hand": "They have started building. I can see their boots from the parlor.", "points": 44 }, { "hand": "Now I can see the tops of their hats.", "points": 44 }],
+      [{ "title": "Orders, to come", "points": 48 }, { "line": true }, { "hand": "One adult. Took the elevator up. Wipes feet. No date yet.", "points": 46 }, { "hand": "There is no hurry at all.", "points": 46 }]
+    ]
+  },
+  "letter_father": {
+    "name": "a letter in the hat", "style": "letter", "size": [0.15, 0.2],
+    "pages": [[{ "hand": "Father,", "points": 48 }, { "hand": "It snowed, the horses would not stand, and the organist had the grippe. We did it in nine minutes. I have been ashamed of it since.", "points": 46 }, { "hand": "I have written out how it should have gone and left the card by the door. Somebody will come who can read.", "points": 46 }, { "hand": "Adelaide", "points": 52 }]]
+  },
+  "card_1": { "name": "a condolence card", "style": "letter", "size": [0.1, 0.13], "glow": 0.2, "pages": [[{ "text": "With Sympathy", "center": true, "points": 70 }, { "line": true }, { "text": "We heard. We are nearly certain it was not your fault.", "center": true, "points": 54 }]] },
+  "card_2": { "name": "a condolence card", "style": "letter", "size": [0.1, 0.13], "glow": 0.2, "pages": [[{ "text": "Gone Before", "center": true, "points": 70 }, { "line": true }, { "text": "And, if we know Harold, already complaining.", "center": true, "points": 54 }]] },
+  "card_3": { "name": "a condolence card", "style": "letter", "size": [0.1, 0.13], "glow": 0.2, "pages": [[{ "text": "To a Widow", "center": true, "points": 70 }, { "line": true }, { "text": "Black has always been your color.", "center": true, "points": 54 }]] },
+  "card_4": { "name": "a condolence card", "style": "letter", "size": [0.1, 0.13], "glow": 0.2, "pages": [[{ "text": "Get Well Soon", "center": true, "points": 70 }, { "line": true }, { "text": "(Late stock. Half price.)", "center": true, "points": 54 }]] },
+  "card_5": { "name": "a condolence card", "style": "letter", "size": [0.1, 0.13], "glow": 0.2, "pages": [[{ "text": "Thank You", "center": true, "points": 70 }, { "line": true }, { "text": "For coming to mine. You were the only one who stayed for the hymn.", "center": true, "points": 54 }]] },
+  "workshop": {
+    "name": "the shop rules", "style": "plain", "size": [0.3, 0.38], "paper": "d8cfb4", "ink": "2a2018",
+    "pages": [[{ "title": "SHOP RULES", "center": true }, { "line": true }, { "text": "1. Measure twice. They cannot come back." }, { "text": "2. Plane with the grain." }, { "text": "3. Three blows to a nail. More is showing off." }, { "text": "4. No whistling in front of families." }, { "text": "5. If you did not leave a tool there, leave it there." }, { "gap": 14 }, { "small": "J. Merrow, 1871. Still in force." }]]
+  },
+  "crate_note": {
+    "name": "a packing slip", "style": "typed", "size": [0.15, 0.2],
+    "pages": [[{ "title": "RETURNED GOODS" }, { "line": true }, { "text": "One coffin, walnut, size 5 ft 8." }, { "text": "Reason for return:" }, { "hand": "He sat up.", "points": 60 }, { "gap": 10 }, { "text": "Refund: none. He kept the handles." }]]
+  }
+}

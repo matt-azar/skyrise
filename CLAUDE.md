@@ -207,6 +207,14 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Things change only unwatched: use `when_unseen`. It counts the gallery's window and the capsule's as places to be seen through.
 - The floor is an homage. Use no names, pictures, words or recordings from the film, and don't name it in the game.
 
+## Haunted house
+
+- The Merrow House, levels 65 to 68, one floor with four storeys. `tools/floors/haunted_house.py` lays out its rooms, walls and stairs, and `tools/floors/haunted/<area>.py` what stands in them. Edit those, not the JSON, then run `python3 tools/floors/haunted_house.py` and `scripts/generate`. Scripts are in `game/props/haunted/<area>/`.
+- `HauntedHouse.of(node)` joins the areas: `memory`, `tell(&"bell")` and `news`, `player_place()`, and `rest("pip")`, which lays a spirit to rest. The spirits and their hints are in `data/haunted.json`. When all seven rest and the hall's candles are lit, the wake begins.
+- `HauntedGhost.add_to(...)` is a ghost, with a `pose`. Things there move only unwatched.
+- Props extend `HauntedProp`, and use `HauntedShapes` instead of `Shapes`: it builds round shapes faster and shares equal ones. Never change a mesh it returns.
+- Pictures are `haunted_house_picture` with a `work`, hung by the list in `tools/floors/haunted/house.py`. `tools/assets/haunted_papers.py` draws the wallpapers, and sounds are made in `tools/audio/haunted_<area>.py`.
+
 ## Liminal floors
 
 Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not the JSON, run it, then `scripts/generate`. Scripts are in `game/props/<id>/`, sounds in `tools/audio/<id>.py`. Change things only when nobody can see them; each floor has its own check for that.
@@ -222,8 +230,9 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 
 ## Checking
 
-- Run `scripts/test` after every change. It takes about 20 seconds and tests real walking, riding, saving and reachability of every room.
-- A test that visits every floor should return its floors from `parts()`, as `tests/test_building.gd` does, so they run side by side.
+- Run `scripts/test NAME` for what you are working on, and `scripts/test --changed` before landing. That runs what your changes can break, and everything when something shared changed. All of it takes about 10 minutes on 4 cores. The tests do real walking, riding, saving and reachability of every room.
+- Tests run on a fast clock, many in one game. One that depends on real time needs `# At real speed: why.` above its `func`.
+- A test that visits every floor should return its floors from `parts()`, as `tests/test_building.gd` does, so that they run side by side.
 - For anything visible, run `scripts/shots` and look at the pictures.
 - `scripts/test`, `shots`, `bench`, `bake` and `generate` use their own data folder and never touch Matt's save. `./play` uses the real one.
 - dellpc's card is shared with other projects. Run anything that uses it under `flock ~/.cache/dinopark-agents/gpu.lock`. `SKYRISE_GPU=0` uses the built-in Intel graphics instead, which is fine for pictures but not for speed.

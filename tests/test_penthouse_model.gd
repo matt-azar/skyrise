@@ -99,6 +99,7 @@ func test_instruments() -> void:
 	orrery.call(&"restore", state)
 
 
+# At real speed: the dollhouse loads in the background.
 func test_dollhouse_follows_the_player() -> void:
 	var house := await enter("ModelDollhouse") as PenthouseDollhouse
 	await stand(house, Vector3(0.5, 0, 2.2))

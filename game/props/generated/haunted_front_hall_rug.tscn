@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 946d487468178d84cb2b29acb7e13406 as a6e28a3cd80f87b386725e80efbb6508
+
+[ext_resource type="Script" path="res://game/props/haunted/front/front_rug.gd" id="ext_1"]
+
+[node name="HauntedFrontHallRug" type="StaticBody3D" unique_id=21501365]
+script = ExtResource("ext_1")

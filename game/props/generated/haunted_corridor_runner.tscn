@@ -1,0 +1,24 @@
+[gd_scene format=4]
+; built from 50ffad11e92c149d9bcd5830a8eddedf as dda82504ef8889415ed34ceae93567ec
+
+[ext_resource type="Material" path="res://art/materials/haunted_corridor_runner.tres" id="ext_1"]
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(778, 66)
+_surfaces = [{
+"aabb": AABB(-19.3, 4.656613e-10, -0.625, 38.6, 0.007999999, 1.25),
+"attribute_data": PackedByteArray("8IR+P6OLbj8XeSg6o4tuP/CEfj+rqmo/F3koOquqaj86iL07NtnkPuLVfz822eQ+Ooi9O0YX3T7i1X8/RhfdPqWBfz900cU+pYF/PxA++Dvi1X8/dNHFPuLVfz8QPvg7qAAzPIQPfj/EXjA9hA9+P6gAMzyMLno/xF4wPYwuej/i1X8/wgdfPzqIvTvCB18/4tV/Pwgf/D46iL07CB/8PvCEfj900cU+F3koOnTRxT7whH4/ED74Oxd5KDoQPvg7"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": ExtResource("ext_1"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("ZmaawW4SAzwAACA/ZmaaQW4SAzwAACA/ZmaawQAAADAAACA/ZmaaQQAAADAAACA/ZmaaQW4SAzwAACC/ZmaawW4SAzwAACC/ZmaaQQAAADAAACC/ZmaawQAAADAAACC/ZmaaQW4SAzwAACA/ZmaaQW4SAzwAACC/ZmaaQQAAADAAACA/ZmaaQQAAADAAACC/ZmaawW4SAzwAACC/ZmaawW4SAzwAACA/ZmaawQAAADAAACC/ZmaawQAAADAAACA/ZmaaQW4SAzwAACA/ZmaawW4SAzwAACA/ZmaaQW4SAzwAACC/ZmaawW4SAzwAACC/ZmaawQAAADAAACA/ZmaaQQAAADAAACA/ZmaawQAAADAAACC/ZmaaQQAAADAAACC//3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}]
+
+[node name="HauntedCorridorRunner" type="StaticBody3D" unique_id=209860891]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")

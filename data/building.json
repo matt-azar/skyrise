@@ -15,7 +15,8 @@
     "office": "Corporate Office",
     "radio": "Halflight Radio",
     "greenhouse": "Conservatory",
-    "amusement_park": "Amusement Park"
+    "amusement_park": "Amusement Park",
+    "haunted_house": "Haunted House"
   },
   "stops": [
     { "level": 1, "label": "L", "name": "Lobby", "floor": "lobby" },
@@ -56,6 +57,10 @@
     { "level": 58, "label": "58", "name": "Conservatory", "floor": "greenhouse" },
     { "level": 59, "label": "59", "name": "Canopy Walk", "floor": "greenhouse", "storey": 1 },
     { "level": 60, "label": "60", "name": "Moon Garden", "floor": "greenhouse", "storey": 2 },
+    { "level": 65, "label": "65", "name": "The Merrow House, cellar", "floor": "haunted_house" },
+    { "level": 66, "label": "66", "name": "The Merrow House", "floor": "haunted_house", "storey": 1 },
+    { "level": 67, "label": "67", "name": "The Merrow House, upstairs", "floor": "haunted_house", "storey": 2 },
+    { "level": 68, "label": "68", "name": "The Merrow House, attic", "floor": "haunted_house", "storey": 3 },
     { "level": 70, "label": "70", "name": "Evening Acres", "floor": "suburb" },
     { "level": 71, "label": "71", "name": "Evening Acres, upstairs", "floor": "suburb", "storey": 1, "lift": 3.0 },
     { "level": 72, "label": "72", "name": "Exit 72", "floor": "reststop" },

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6446a52c22f85757ed94b83143264828 as 21ad4e4a4bab5aab1ff3f71f6ed54b04
+
+[ext_resource type="Script" path="res://game/props/haunted/front/front_mirror.gd" id="ext_1"]
+
+[node name="HauntedFrontHallMirror" type="StaticBody3D" unique_id=1538539586]
+script = ExtResource("ext_1")

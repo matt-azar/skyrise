@@ -110,6 +110,7 @@ func test_actors_cover_for_missing_effects() -> void:
 	game.player.station.leave()
 
 
+# At real speed: voices keep the time of the sound.
 func test_voices_keep_time_with_the_script() -> void:
 	await start_game()
 	await ride_to(LEVEL)

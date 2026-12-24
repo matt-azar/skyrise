@@ -35,7 +35,7 @@ Merge rather than rebase, since floor branches are long and share files.
 Git joins `docs/assets.csv` by itself. A merge without conflicts can still leave a scene that doesn't match its data. So afterwards, always:
 
 1. Run `scripts/generate` and commit what it writes.
-2. Run the tests, including `scripts/test building`.
+2. Run `scripts/test --changed`.
 3. Check that JSON files both sides changed still have everything, such as both floors' stops and views.
 
 ## Push

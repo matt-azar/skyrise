@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d78e72ae3aeaaf52a659665b6e1ed73f as 93beadcb8fa8e9c4d5b8ee87b96f6819
+
+[ext_resource type="Script" path="res://game/props/haunted/corridor/upside_room.gd" id="ext_1"]
+
+[node name="HauntedCorridorRoomsUpside" type="StaticBody3D" unique_id=1291428763]
+script = ExtResource("ext_1")

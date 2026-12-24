@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a5d056c99d4b55759111958b4fb6c59e as 8217a23a1b9078f64c98f4c69cc8ba81
+
+[ext_resource type="Script" path="res://game/props/haunted/nursery/mobile.gd" id="ext_1"]
+
+[node name="HauntedNurseryMobile" type="StaticBody3D" unique_id=995039213]
+script = ExtResource("ext_1")

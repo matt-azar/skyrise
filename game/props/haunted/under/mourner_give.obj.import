@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://fex8uj4akvkq"
+path="res://.godot/imported/mourner_give.obj-a82c0f019fb6a07bd9c1a0401ef2f37e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/mourner_give.obj-a82c0f019fb6a07bd9c1a0401ef2f37e.mesh"]
+
+source_file="res://game/props/haunted/under/mourner_give.obj"
+dest_files=["res://.godot/imported/mourner_give.obj-a82c0f019fb6a07bd9c1a0401ef2f37e.mesh", "res://.godot/imported/mourner_give.obj-a82c0f019fb6a07bd9c1a0401ef2f37e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

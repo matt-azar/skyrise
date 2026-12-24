@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7369249bd2c97dc3a0dbefbe3d5f1458 as b14429a08d0034b39d9143a895ba8ce0
+
+[ext_resource type="Script" path="res://game/props/haunted/parlor/quartet.gd" id="ext_1"]
+
+[node name="HauntedParlorQuartet" type="StaticBody3D" unique_id=1289537907]
+script = ExtResource("ext_1")

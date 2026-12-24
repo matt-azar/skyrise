@@ -1,0 +1,32 @@
+[gd_scene format=3]
+; built from 0807b3c98c1ab2ebbdad5d1ffec3c954 as 36fef3dd319a75cfaf3ef2b4b5455030
+
+[ext_resource type="PackedScene" path="res://art/models/GreenChair_01/GreenChair_01.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.62, 0.42, 0.6)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.62, 0.6, 0.1)
+
+[node name="HauntedLabArmchair" type="StaticBody3D" unique_id=1290031283]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, -0.28)
+shape = SubResource("box_2")
+
+[node name="GreenChair012" parent="." unique_id=1753954253 instance=ExtResource("ext_1")]
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0.02)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.66, 1, 0.62)
+prompt = "Sit down"

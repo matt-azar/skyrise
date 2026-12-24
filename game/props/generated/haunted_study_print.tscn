@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9bf7667ac08f780e0e247e220eba196a as 8472c31962e5762c31a593edbe3d63d0
+
+[ext_resource type="Script" path="res://game/props/haunted/study/print.gd" id="ext_1"]
+
+[node name="HauntedStudyPrint" type="StaticBody3D" unique_id=981063587]
+script = ExtResource("ext_1")
