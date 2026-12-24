@@ -1,15 +1,17 @@
 extends Node
 ## Player preferences and the input map. Kept apart from the save.
 
+signal graphics_changed
+
 const FILE := "settings.cfg"
 const SKIES: Array[String] = ["res://art/blue_hour.tres", "res://art/underground.tres"]
 ## What each choice of graphics draws. The first is the look the game is made for.
 ## `scale` is how much of the screen's sharpness the 3D view has. Words on the screen
-## stay sharp. In the lobby at 1080p, Intel UHD 630 draws 17, 34 and 58 frames a second.
+## stay sharp. `lamps_from` is for LampLight. In the lobby at 1080p, Intel UHD 630 draws 17, 34 and 58 frames a second.
 const GRAPHICS: Array[Dictionary] = [
-	{"name": "High", "scale": 1.0, "msaa": Viewport.MSAA_2X, "corner_shade": true},
-	{"name": "Medium", "scale": 0.77, "msaa": Viewport.MSAA_2X, "corner_shade": false},
-	{"name": "Low", "scale": 0.5, "msaa": Viewport.MSAA_2X, "corner_shade": false},
+	{"name": "High", "scale": 1.0, "msaa": Viewport.MSAA_2X, "corner_shade": true, "lamps_from": 0.0},
+	{"name": "Medium", "scale": 0.77, "msaa": Viewport.MSAA_2X, "corner_shade": false, "lamps_from": 6.5},
+	{"name": "Low", "scale": 0.5, "msaa": Viewport.MSAA_2X, "corner_shade": false, "lamps_from": 12.0},
 ]
 
 var mouse_sensitivity := 1.0
@@ -43,6 +45,7 @@ func set_volume(new_volume: float) -> void:
 func set_graphics(choice: int) -> void:
 	graphics = choice
 	_apply_graphics()
+	graphics_changed.emit()
 
 
 func apply() -> void:
@@ -57,11 +60,16 @@ func apply() -> void:
 		DisplayServer.window_set_mode(mode)
 
 
-func _apply_graphics() -> void:
-	var chosen := GRAPHICS[graphics]
+## The one of GRAPHICS in use.
+func in_use() -> Dictionary:
 	for option: Dictionary in GRAPHICS: # scripts/bench --graphics=low
 		if String(option.name).to_lower() == Args.value("graphics"):
-			chosen = option
+			return option
+	return GRAPHICS[graphics]
+
+
+func _apply_graphics() -> void:
+	var chosen := in_use()
 	var screen := get_tree().root
 	screen.scaling_3d_scale = chosen.scale
 	screen.msaa_3d = chosen.msaa
@@ -95,6 +103,7 @@ func _bind_actions() -> void:
 	_action("look_right", [_axis(JOY_AXIS_RIGHT_X, 1)])
 	_action("sprint", [_key(KEY_SHIFT), _button(JOY_BUTTON_LEFT_STICK)])
 	_action("crouch", [_key(KEY_CTRL), _key(KEY_C), _button(JOY_BUTTON_RIGHT_STICK)])
+	_action("rise", [_key(KEY_SPACE), _button(JOY_BUTTON_RIGHT_SHOULDER)])
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	_action("hop", [_key(KEY_SPACE), _button(JOY_BUTTON_LEFT_SHOULDER)]) # Only where Player.hop allows it.

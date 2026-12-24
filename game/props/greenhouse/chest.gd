@@ -17,7 +17,7 @@ func _ready() -> void:
 	_handle = handle("", Vector3(0.84, 0.4, 0.5), Vector3(0, 0.2, 0.01), func(_player: Player) -> void:
 		_swing(not is_open)
 		if is_open:
-			Captions.say(self, "Twine, seed packets, and a list of things to do today."))
+			Captions.say(self, "Twine, seed packets and a pair of gloves."))
 	_swing(false, true)
 
 

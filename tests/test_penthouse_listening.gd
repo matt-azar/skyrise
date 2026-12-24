@@ -120,11 +120,11 @@ func test_clockwork_and_cello() -> void:
 	check((box.get("_tune") as AudioStreamPlayer3D).playing, "the music box is silent")
 	box.call("_swing", false)
 	var cello := await enter("ListeningCello")
-	for note: Array in [[1, 2], [1, 5], [2, 3], [2, 2], [2, 0]]:
-		cello.set("_string", note[0])
-		cello.set("_finger", note[1])
-		cello.call("pluck")
-	check(cello.get("_answering"), "nobody answered the first five notes")
+	cello.set("_string", 1)
+	cello.set("_finger", 2)
+	equal(cello.call("note"), 45, "the note under the finger")
+	cello.call("pluck")
+	check((cello.get("_ringing") as Array)[1] > 0.9, "the string does not ring")
 
 
 func test_everything_in_reach() -> void:

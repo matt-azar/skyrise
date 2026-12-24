@@ -1,20 +1,15 @@
 extends Prop
 ## A playback desk. Load a reel, turn the shuttle dial, and a night runs past.
 ##
-## The picture cuts between the reel's cameras. Now and then something is there
-## that wasn't. It never stays, however the dial is held.
+## The picture cuts between the reel's cameras.
 
 const PLAY := 60.0 # Seconds of tape in a second.
 const FASTEST := 1800.0
 const SHOT := 240.0 # Seconds of tape between cuts.
-const ODD_LONG := 150.0 # How much tape an oddity is on.
-const ODD_SEEN := 1.3 # The longest it is really seen.
 const EACH_CUT := 0.2 # Real seconds, so that the fastest shuttle doesn't choke.
 const SHEET := Vector2(960, 600)
 const GLASS := Vector3(0, 1.345, 0.092)
 const DIAL := Vector3(0, 0.79, 0.27)
-const ODDS := "res://art/textures/security/tapes_odds.png"
-const KINDS := 6 # Pictures side by side in ODDS.
 const HINT := "[A] [D]  Turn the dial     [Space]  %s     [W] [S]  %s"
 
 ## A reel that somebody left in the machine.
@@ -24,15 +19,10 @@ const HINT := "[A] [D]  Turn the dial     [Space]  %s     [W] [S]  %s"
 var at := 0.0
 var rate := 0.0
 var tape: Dictionary = {}
-## True while the picture has something in it that shouldn't be there.
-var odd_showing := false
 
 var _station: PropStation
 var _playing := false
 var _cameras: Array[int] = []
-var _odds: Array[Dictionary] = []
-var _spent: Dictionary[int, bool] = {}
-var _seen_for := 0.0
 var _stay := -1
 var _shown := -2
 var _since_cut := 0.0
@@ -40,7 +30,6 @@ var _burst := 0.0
 var _roll := 0.0
 var _view: SecurityView
 var _noise := ShaderMaterial.new()
-var _odd: TextureRect
 var _clock: Label
 var _name: Label
 var _dial: Node3D
@@ -68,9 +57,9 @@ func _ready() -> void:
 	set_process(false)
 	if preloaded.is_empty():
 		_show_reel()
-	else: # They stopped it just before something.
+	else: # Stopped a few hours into the night.
 		load_tape({"tape": preloaded, "erased": false, "label": ""})
-		at = float(_odds[2].start) - 130.0 if not _odds.is_empty() else 0.0
+		at = SecurityTapes.NIGHT * 0.4
 		tape["at"] = at
 		_show_reel()
 
@@ -83,11 +72,6 @@ func _build() -> void:
 	var paper := Control.new()
 	paper.size = SHEET
 	_view.picture.add_child(paper)
-	_odd = TextureRect.new()
-	_odd.texture = AtlasTexture.new()
-	(_odd.texture as AtlasTexture).atlas = load(ODDS) as Texture2D
-	_odd.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_odd.hide()
 	var snow := ColorRect.new()
 	snow.size = SHEET
 	_noise.shader = load("res://game/props/security/tapes/overlay.gdshader") as Shader
@@ -101,7 +85,7 @@ func _build() -> void:
 	for label: Label in [_clock, _name]:
 		label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
 		label.add_theme_constant_override("outline_size", 8)
-	for piece: Control in [snow, _odd, _clock, _name]:
+	for piece: Control in [snow, _clock, _name]:
 		paper.add_child(piece)
 	_dial = pivot(DIAL)
 	lathe([Vector2(0, 0), Vector2(0.12, 0), Vector2(0.125, 0.012), Vector2(0.11, 0.03), Vector2(0.05, 0.034), Vector2(0, 0.034)], Vector3.ZERO, "#8d968f r0.3 m0.8", _dial)
@@ -131,7 +115,7 @@ func _use_door(player: Player) -> void:
 	var held := Hands.of(player).item
 	if tape.is_empty():
 		if SecurityTapes.id_of(held).is_empty():
-			Captions.say(self, "Nothing is loaded. The tapes are on the shelves by the door.")
+			Captions.say(self, "No tape is loaded. The tapes are on the shelves by the door.")
 			return
 		load_tape(SecurityTapes.state_of(held))
 		Hands.of(player).discard()
@@ -155,38 +139,13 @@ func load_tape(state: Dictionary) -> void:
 	_playing = false
 	_stay = -1
 	_shown = -2
-	_spent.clear()
 	_cameras = SecurityTapes.cameras(self, tape_inside())
-	_odds.clear()
-	if not _cameras.is_empty():
-		_odds = _find_odds()
 	_view.hide()
 	_show_reel()
 
 
 func is_snow() -> bool:
 	return _cameras.is_empty() or bool(tape.get("erased", false))
-
-
-## Clocks on the tapes of floors that don't exist run the other way.
-func is_backward() -> bool:
-	return not tape.is_empty() and _cameras.is_empty()
-
-
-## The same reel always has the same things on it, at the same times.
-func _find_odds() -> Array[Dictionary]:
-	var dice := RandomNumberGenerator.new()
-	dice.seed = tape_inside().hash()
-	var made: Array[Dictionary] = []
-	for i: int in 5:
-		var start := (i + 0.15 + dice.randf() * 0.6) * SecurityTapes.NIGHT / 5.0
-		made.append({"start": start, "kind": dice.randi() % KINDS, "camera": dice.randi() % _cameras.size(),
-				"turn": dice.randf_range(-22.0, 22.0), "low": dice.randf_range(0.8, 0.98), "size": dice.randf_range(0.42, 0.62)})
-	return made
-
-
-func odds() -> Array[Dictionary]:
-	return _odds
 
 
 func _show_reel() -> void:
@@ -231,9 +190,6 @@ func _end() -> void:
 	_run.stop()
 	_hiss.stop()
 	_view.rest() # The last picture stays on the glass.
-	if odd_showing:
-		_view.hide()
-		odd_showing = false
 	for bulb: MeshInstance3D in _lamps:
 		bulb.mesh.surface_set_material(0, Blocks.material("#3a2f1c r0.4"))
 	if not tape.is_empty():
@@ -243,7 +199,7 @@ func _end() -> void:
 
 func _tell() -> void:
 	if tape.is_empty():
-		_station.say_hint("Nothing is loaded. The tapes are on the shelves by the door.")
+		_station.say_hint("No tape is loaded. The tapes are on the shelves by the door.")
 		return
 	var which := "One camera at a time"
 	if _cameras.is_empty():
@@ -296,7 +252,6 @@ func advance(delta: float) -> void:
 	_roll = fposmod(_roll + (0.05 + rate / FASTEST * 1.4) * delta, 1.0)
 	_cut()
 	_drift()
-	_watch_oddity(delta)
 	var rough := clampf(absf(rate) / FASTEST * 0.8 + _burst, 0.0, 1.0)
 	_noise.set_shader_parameter(&"rough", rough + 0.03)
 	_noise.set_shader_parameter(&"roll", _roll)
@@ -306,7 +261,7 @@ func advance(delta: float) -> void:
 			_hiss.play()
 		else:
 			_hiss.stop()
-	_clock.text = "%s   %s" % ["2-30-74" if is_backward() else "LAST NIGHT", _time()]
+	_clock.text = "%s   %s" % ["NO DATE" if _cameras.is_empty() else "LAST NIGHT", _time()]
 	_counter.text = _time().left(5)
 
 
@@ -316,9 +271,6 @@ func _camera_now() -> int:
 		return -1
 	if _stay >= 0:
 		return _stay
-	var here := _odd_at()
-	if here >= 0:
-		return int(_odds[here].camera)
 	var shot := int(at / SHOT)
 	return absi(hash([tape_inside(), shot])) % _cameras.size()
 
@@ -355,49 +307,8 @@ func _drift() -> void:
 	_view.look(step * SecurityPicture.WIDEST / _view.picture.zoom)
 
 
-# What shouldn't be there
-
-
-func _odd_at() -> int:
-	for i: int in _odds.size():
-		if at >= float(_odds[i].start) and at < float(_odds[i].start) + ODD_LONG:
-			return i
-	return -1
-
-
-func _watch_oddity(delta: float) -> void:
-	var which := _odd_at()
-	if which < 0: # Out of its stretch of tape, so it may come again.
-		_spent.clear()
-		_seen_for = 0.0
-	var on := which >= 0 and not _spent.has(which) and _shown == int(_odds[which].camera)
-	if on:
-		_seen_for += delta
-		if _seen_for > ODD_SEEN:
-			_spent[which] = true
-			_burst = 0.9
-			on = false
-	if on:
-		_draw_odd(_odds[which])
-	odd_showing = on
-	_odd.visible = on
-
-
-func _draw_odd(odd: Dictionary) -> void:
-	var snap := _view.picture.snapshot()
-	var turned: Array = snap.turn
-	var across := (float(odd.turn) - float(turned[0])) / (float(snap.zoom) * 1.6)
-	var down := -float(turned[1]) / float(snap.zoom)
-	var big := SHEET.y * float(odd.size)
-	(_odd.texture as AtlasTexture).region = Rect2(int(odd.kind) * 256, 0, 256, 256)
-	_odd.size = Vector2(big, big)
-	_odd.position = Vector2(SHEET.x * (0.5 + across) - big / 2.0, SHEET.y * (float(odd.low) + down) - big)
-	_odd.modulate.a = 0.4 if is_snow() else 0.92 # The eraser never quite gets it.
-
-
 func _time() -> String:
-	var night := SecurityTapes.NIGHT - at if is_backward() else at
-	var now := int(night) + 22 * 3600
+	var now := int(at) + 22 * 3600
 	return "%02d:%02d:%02d" % [now / 3600 % 24, now / 60 % 60, now % 60]
 
 

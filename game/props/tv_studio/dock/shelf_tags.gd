@@ -2,8 +2,8 @@ extends Prop
 ## The labels on the edges of the prop store's shelves.
 
 const TAGS: Array[Array] = [
-	[-0.8, 1, "FOOD, FALSE"], [0.1, 1, "CAKE, 11 WEDDINGS"], [0.85, 1, "GLASS, SUGAR"], [-0.8, 0, "BOTTLES: SMASH ONLY"], [0.55, 0, "THUNDER, SPARE"],
-	[-0.75, 2, "CLOCKS (ALL 5:59)"], [0.1, 2, "HATS, LOST"], [0.8, 2, "KEYS, NO DOORS"],
+	[-0.8, 1, "FOOD, FALSE"], [0.1, 1, "CAKE, PLASTER"], [0.85, 1, "GLASS, SUGAR"], [-0.8, 0, "BOTTLES, BREAKAWAY"], [0.55, 0, "THUNDER, SPARE"],
+	[-0.75, 2, "CLOCKS"], [0.1, 2, "HATS"], [0.8, 2, "KEYS"],
 ]
 
 

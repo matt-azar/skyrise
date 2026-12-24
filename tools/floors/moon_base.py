@@ -84,7 +84,7 @@ for path in sorted(HERE.glob("moon_*.py")):
     shots += [{"level": LEVEL, **v, "name": f"moon_{area}_{v['name']}"} for v in getattr(module, "VIEWS", [])]
 for area, kinds in kits.items():
     if kinds:
-        wprops(f"moon_{area}", kinds)
+        wprops(f"moon_{area}", kinds, apart=True)
 wfloor(FLOOR, H, parts.pop("rooms"), parts.pop("walls"), parts.pop("props"), parts.pop("lights"), **parts)
 stop(LEVEL, "Stillwater Station, 1969", FLOOR)
 views(sorted(shots, key=lambda v: "use" in v), "moon_") # Stations left in use would spoil later pictures.

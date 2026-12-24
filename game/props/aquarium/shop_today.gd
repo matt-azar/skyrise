@@ -8,9 +8,9 @@ const COLUMNS := 26
 const LETTERS := " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-"
 ## Each row is what stands on the left and on the right.
 const PAGES: Array[Array] = [
-	[["10:30  REEF", "BREAKFAST"], ["11:30  HARBOR", "SHRIMP"], [" 1:00  OCEAN", "SQUID"], [" 2:30  THE DEN", "BY REQUEST"], [" 3:45  HOLDFAST", "SHRIMP"], [" 4:15  YOU", "SOMETHING"], ["", ""], ["THE WELL", "OPEN"], ["EXHIBIT 9", "RESTING"]],
-	[["SURFACE", "0 M"], ["SHALLOWS", "1 M"], ["HARBOR", "5 M"], ["REEF", "10 M"], ["HOLDFAST", "30 M"], ["TWILIGHT", "200 M"], ["MIDNIGHT", "1000 M"], ["THE WELL", "OPEN"], ["BELOW THE WELL", "OPEN"]],
-	[["WATER", "GOOD"], ["VISIBILITY", "GOOD"], ["TIDE", "RISING"], ["KEEPERS ON DUTY", "0"], ["ANIMALS ON SHOW", "24"], ["ANIMALS COUNTED", "25"], ["", ""], ["THE WELL", "OPEN"], ["LAST WAY UP", "ASK AT DESK"]],
+	[["10:30  REEF", "BREAKFAST"], ["11:30  HARBOR", "SHRIMP"], [" 1:00  OCEAN", "SQUID"], [" 2:30  THE DEN", "SHRIMP"], [" 3:45  HOLDFAST", "SHRIMP"], [" 4:15  PORTHOLES", "SQUID"], ["", ""], ["THE WELL", "OPEN"], ["EXHIBIT 9", "CLOSED"]],
+	[["SURFACE", "0 M"], ["SHALLOWS", "1 M"], ["HARBOR", "5 M"], ["REEF", "10 M"], ["HOLDFAST", "30 M"], ["TWILIGHT", "200 M"], ["MIDNIGHT", "1000 M"], ["THE WELL", "OPEN"], ["EXHIBIT 9", "CLOSED"]],
+	[["WATER", "GOOD"], ["VISIBILITY", "GOOD"], ["TIDE", "RISING"], ["KEEPERS ON DUTY", "3"], ["ANIMALS ON SHOW", "24"], ["ANIMALS COUNTED", "25"], ["", ""], ["THE WELL", "OPEN"], ["LAST ENTRY", "5:30"]],
 ]
 
 var _page := 0

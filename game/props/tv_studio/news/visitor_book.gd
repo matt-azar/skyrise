@@ -1,8 +1,7 @@
 extends Prop
-## The visitors' book. Sign it, and when you next come by somebody has signed
-## under you.
+## The visitors' book. The player can sign it.
 
-const BEFORE: Array[String] = ["R. Okafor, film", "The tuba player", "M. Lindqvist", "Ivy", "Captain's understudy", "Ivy", "A. Bell (repairs)"]
+const BEFORE: Array[String] = ["9:05   R. Okafor, film", "10:40   J. Novak, tuba", "11:15   M. Lindqvist", "1:30   Dr. Fisk", "2:20   Mrs. Tully + 2", "3:45   P. Ames", "4:10   A. Bell (repairs)"]
 const LONGEST := 26
 
 var names: Array = []
@@ -36,11 +35,8 @@ func capture() -> Variant:
 	return names
 
 
-## Whoever signed last time was not the last to sign.
 func restore(state: Variant) -> void:
 	names = (state as Array).duplicate()
-	if not names.is_empty() and names[-1] != "Ivy":
-		names.append("Ivy")
 	_show()
 
 
@@ -63,11 +59,12 @@ func _on_key(event: InputEvent) -> void:
 
 func _show() -> void:
 	var all: Array = BEFORE.duplicate()
-	all.append_array(names.slice(-7))
+	for signed: Variant in names.slice(-7):
+		all.append("5:59   " + String(signed))
 	var first: Array[String] = []
 	var second: Array[String] = []
 	for i: int in all.size():
-		(first if i < 7 else second).append("5:59   " + String(all[i]))
+		(first if i < 7 else second).append(String(all[i]))
 	var next := "5:59   " + _writing + ("_" if _station.in_use() else "")
 	if _station.in_use():
 		second.append(next)

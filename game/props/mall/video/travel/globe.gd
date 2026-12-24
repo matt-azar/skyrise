@@ -1,7 +1,7 @@
 extends "res://game/props/mall/video/shop.gd"
 ## A globe on a floor stand. Spin it and it stops somewhere.
 
-const STOPS: Array[String] = ["Your finger lands in the sea. It usually does.", "Your finger lands on a town with one bakery.", "Your finger lands here. You spin it again.", "Your finger lands on the crease.", "Your finger lands on a mountain. It is bumpy.", "Your finger lands on somebody's house."]
+const STOPS: Array[String] = ["Your finger lands in the sea.", "Your finger lands on Portugal.", "Your finger lands on New York.", "Your finger lands on Brazil.", "Your finger lands on the Alps.", "Your finger lands on Mongolia."]
 
 var _ball: Node3D
 var _speed := 0.0

@@ -1,6 +1,6 @@
 extends Prop
-## A grooming table with something patient standing on it. The brush finds its
-## outline, the hair comes away, and the scale says how heavy it is.
+## A grooming table. The brush follows an animal's outline that nobody can see,
+## the hair comes away, and the scale shows a weight.
 
 const HINT := "Hold [A] and [D]  Brush back and forth     [Esc]  Leave"
 const ENOUGH := 9.0 # Meters of brushing.
@@ -39,7 +39,7 @@ func _ready() -> void:
 	node.multimesh = _tufts
 	node.custom_aabb = AABB(Vector3(-0.8, 0, -0.6), Vector3(1.6, 2, 1.4))
 	add_child(node)
-	_station = station("Brush whoever this is", HINT, Vector3(1.0, 0.6, 0.6), Vector3(0, top + 0.25, 0.05), Vector3(0, top + 0.72, 1.12), Vector3(0, top + 0.2, 0))
+	_station = station("Use the brush", HINT, Vector3(1.0, 0.6, 0.6), Vector3(0, top + 0.25, 0.05), Vector3(0, top + 0.72, 1.12), Vector3(0, top + 0.2, 0))
 	_station.began.connect(_begin)
 	_station.finished.connect(_end)
 	handle("Read the scale", Vector3(0.26, 0.12, 0.08), Vector3(0, top - 0.09, 0.34), _weigh)
@@ -72,7 +72,6 @@ func _begin() -> void:
 	brushed = 0.0
 	_x = -0.25
 	sound("museum_cloth", Vector3(0, top, 0), -10.0)
-	Captions.say(self, "Something shifts its weight and holds still.")
 
 
 func _end() -> void:
@@ -81,7 +80,7 @@ func _end() -> void:
 
 func _weigh(_player: Player) -> void:
 	sound("mall_blip", Vector3(0, top, 0.3), -20.0, 1.4)
-	Captions.say(self, "%.1f pounds. The table is empty." % (11.4 + customers * 7.3))
+	Captions.say(self, "The scale reads %.1f pounds." % (11.4 + customers * 7.3))
 	_weight = 11.4 + customers * 7.3
 
 
@@ -146,7 +145,6 @@ func _finish_off() -> void:
 	customers += 1
 	sound("mall_jingle", Vector3(0, top + 0.3, 0), -8.0)
 	sound("mall_flap", Vector3(0, top + 0.1, 0), -16.0, 1.6)
-	Captions.say(self, "It shakes itself, and gets down. The scale goes back to nothing.")
 	var by := _station.player
 	_station.leave()
 	var bow := Held.new(&"bow", "Bow for best behavior", Vector3(0.1, 0.05, 0.06))
@@ -155,7 +153,7 @@ func _finish_off() -> void:
 		tube([Vector3(0, 0.02, 0), Vector3(side * 0.02, -0.015, 0.004)], 0.005, "#a83c50 r0.6", bow)
 	ball(0.011, Vector3(0, 0.02, 0.006), "#d86c9c r0.5", bow)
 	bow.pose = Transform3D(Basis.IDENTITY, Vector3(0.16, -0.17, -0.38))
-	bow.verb = "Admire"
-	bow.on_use = func(player: Player) -> void: Captions.say(player, "It was left on the table, neatly, as payment.")
+	bow.verb = "Look at it"
+	bow.on_use = func(player: Player) -> void: Captions.say(player, "A red bow. The card says BEST BEHAVIOR.")
 	Hands.of(by).take(bow)
 	brushed = 0.0

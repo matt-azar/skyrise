@@ -20,9 +20,7 @@ func _ready() -> void:
 			box(Vector3(0.012, 1.572, 0.012), Vector3(over + edge * 0.15, 0, 0.016), GOLD, door)
 		ball(0.016, Vector3(-side * 0.4, 0, 0.032), GOLD, door)
 		merge_parts(door)
-		var one := opens(door, ^"rotation:y", side * deg_to_rad(112.0), "the cabinet", Vector3(0.425, 1.72, 0.06), Vector3(over, 0, 0))
-		if side < 0.0:
-			one.line = "Everything a person needs, from a list of what they were seen holding."
+		opens(door, ^"rotation:y", side * deg_to_rad(112.0), "the cabinet", Vector3(0.425, 1.72, 0.06), Vector3(over, 0, 0))
 	_bottles()
 	_make_jar()
 	live()
@@ -49,7 +47,7 @@ func _bottles() -> void:
 	for i: int in 5:
 		nearly(labels[i], 0.017, shelf.position + Vector3((i - 2) * 0.155, 0.07, 0.049), ink)
 	handle("Read the labels", Vector3(0.8, 0.24, 0.12), Vector3(0, 1.43, 0.15), func(_player: Player) -> void:
-		Captions.say(self, "The letters are nearly letters. The bottles do not open."))
+		Captions.say(self, "The bottles do not open."))
 	# A comb, a rolled bandage and a sponge that is a stone.
 	var low := pivot(Vector3(0, 0.75, 0.14))
 	rounded(Vector3(0.17, 0.02, 0.01), 0.004, Vector3(-0.28, 0.045, 0.03), "#3a3f42 r0.3", low)
@@ -60,11 +58,10 @@ func _bottles() -> void:
 	part(Shapes.sphere(Vector3(0.15, 0.09, 0.11), Blocks.material("#c9b98c r0.95"), 14), Vector3(0.28, 0.045, 0), low)
 	merge_parts(low)
 	handle("Comb your hair", Vector3(0.24, 0.12, 0.14), Vector3(-0.28, 0.79, 0.16), func(_player: Player) -> void:
-		sound(S + "lather", Vector3(-0.28, 0.79, 0.2), -16.0, 1.7)
-		Captions.say(self, "It works. Every tooth is a slightly different length."))
+		sound(S + "lather", Vector3(-0.28, 0.79, 0.2), -16.0, 1.7))
 	handle("Squeeze the sponge", Vector3(0.2, 0.14, 0.14), Vector3(0.28, 0.8, 0.16), func(_player: Player) -> void:
 		sound(S + "knock", Vector3(0.28, 0.8, 0.2), -10.0, 1.4)
-		Captions.say(self, "It is a stone, shaped like a sponge."))
+		Captions.say(self, "It is a stone."))
 
 
 func _make_jar() -> void:
@@ -78,9 +75,7 @@ func _make_jar() -> void:
 	ball(0.014, Vector3(0, 0.044, 0), GOLD, _lid)
 	merge_parts(_lid)
 	_jar = handle("Open the jar", Vector3(0.22, 0.22, 0.16), at + Vector3(0, 0.1, 0.01), func(_player: Player) -> void:
-		_open_jar(not jar_open)
-		if jar_open:
-			Captions.say(self, "White crystals. They smell of nothing, very strongly."))
+		_open_jar(not jar_open))
 
 
 func _open_jar(now: bool, instant := false) -> void:

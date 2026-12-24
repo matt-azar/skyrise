@@ -36,6 +36,10 @@ const PUSH_OFF := 0.85 # Sprinting or crouching starts to swim in water this dee
 const TOO_SHALLOW := 0.62 # Nobody can go on swimming in less.
 const STAND_UP_SECONDS := 0.45 # How long a swimmer in reach of the bottom lies still.
 const FLOAT_EYES := 0.14 # Eyes above the water when nothing is pressed.
+const DIVE_SPEED := 1.7 # Walking on the bottom in a weighted diving dress.
+const DIVE_SPRINT := 2.5
+const DIVE_RISE := 1.1
+const DIVE_SINK := 0.9
 const CLIMB_OUT := 0.75 # The highest edge above the water to climb out over.
 
 var yaw := 0.0
@@ -58,6 +62,9 @@ var grip := ACCELERATION
 var air_grip := ACCELERATION
 ## True while swimming rather than walking or wading.
 var swimming := false
+## True under water in a weighted diving dress. The feet go no higher than `dive_top`.
+var diving := false
+var dive_top := INF
 
 var _crouch := 0.0
 var _bob := 0.0
@@ -196,6 +203,10 @@ func _physics_process(delta: float) -> void:
 			stand()
 		input = Vector2.ZERO
 	swimming = seat == null and _is_swimming(delta, input, busy)
+	if diving and seat == null and not swimming:
+		_dive(delta, input, busy)
+		_set_target(null if busy else _find_target())
+		return
 	if swimming:
 		_swim(delta, input)
 		_set_target(null if busy else _find_target())
@@ -221,14 +232,35 @@ func _physics_process(delta: float) -> void:
 		landed.emit(falling)
 	_was = _now
 	_now = global_position
-	if is_on_floor():
-		var walked := get_real_velocity() - get_platform_velocity() # Not while carried.
-		var speed_now := Vector2(walked.x, walked.z).length()
-		var steps := floori(_bob / STEP_LENGTH)
-		_bob += speed_now * delta
-		if floori(_bob / STEP_LENGTH) > steps:
-			stepped.emit(speed_now)
+	_count_steps(delta)
 	_set_target(null if busy else _find_target())
+
+
+func _count_steps(delta: float) -> void:
+	if not is_on_floor():
+		return
+	var walked := get_real_velocity() - get_platform_velocity() # Not while carried.
+	var speed_now := Vector2(walked.x, walked.z).length()
+	var steps := floori(_bob / STEP_LENGTH)
+	_bob += speed_now * delta
+	if floori(_bob / STEP_LENGTH) > steps:
+		stepped.emit(speed_now)
+
+
+## Lead soles, and water that has to be pushed aside: slow to start, slow to stop,
+## and slow to fall. Holding `rise` lets air into the dress and lifts the diver.
+func _dive(delta: float, input: Vector2, busy: bool) -> void:
+	var speed := DIVE_SPRINT if Input.is_action_pressed(&"sprint") else DIVE_SPEED
+	var wanted := Vector3(input.x, 0, input.y).rotated(Vector3.UP, yaw) * speed
+	var flat := Vector3(velocity.x, 0, velocity.z).lerp(wanted, 1.0 - exp(-(3.2 if is_on_floor() else 1.6) * delta))
+	var up := -DIVE_SINK
+	if not busy and Input.is_action_pressed(&"rise"):
+		up = clampf((dive_top - global_position.y) * 2.0, -DIVE_SINK, DIVE_RISE)
+	velocity = Vector3(flat.x, lerpf(velocity.y, up, 1.0 - exp(-2.2 * delta)), flat.z)
+	move_and_slide()
+	_was = _now
+	_now = global_position
+	_count_steps(delta)
 
 
 ## A swimmer lies along the water, so they can go on where they could also stand.

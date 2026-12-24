@@ -1,6 +1,6 @@
 extends Prop
 ## A rack of painted skies. Each one slides out to be looked at. The last has no
-## number, and nobody has asked for it back.
+## number.
 
 const SKIES: Array[Array] = [
 	["sky_dawn", "1  DAWN"], ["sky_noon", "2  NOON, FAIR"], ["sky_storm", "3  STORM"],
@@ -71,7 +71,7 @@ func slide(i: int) -> void:
 
 func _show(instant: bool) -> void:
 	for i: int in out.size():
-		_handles[i].prompt = "Slide it back" if out[i] else ("Pull out the sky" if not String(SKIES[i][1]).is_empty() else "Pull out the last one")
+		_handles[i].prompt = "Slide it back" if out[i] else "Pull out the sky"
 		var goal := OUT if out[i] else 0.0
 		if instant:
 			_flats[i].position.z = goal

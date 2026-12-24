@@ -31,8 +31,7 @@ func _ready() -> void:
 		open.append(false)
 		_handles.append(handle("Open the cage", Vector3(0.14, 0.17, 0.08), at + Vector3(0, -0.05, 0.19), func(_player: Player) -> void: _swing(i, not open[i])))
 		handle("Push the swing", Vector3(0.24, 0.2, 0.24), at + Vector3(0, 0.14, 0.06), func(_player: Player) -> void:
-			_push[i] = 0.7
-			sound("museum_wings", at, -12.0, 1.4))
+			_push[i] = 0.7)
 
 
 func capture() -> Array:
@@ -50,9 +49,6 @@ func _swing(i: int, now: bool) -> void:
 	_handles[i].prompt = "Close the cage" if now else "Open the cage"
 	sound("mall_latch", _doors[i].position, -10.0, 1.4)
 	create_tween().tween_property(_doors[i], "rotation:y", -1.8 if now else 0.0, 0.35)
-	if now:
-		sound("museum_wings", _doors[i].position, -8.0, 1.2)
-		Captions.say(self, "A draft goes past your ear, once around the shop, and back in.")
 
 
 func _process(delta: float) -> void:

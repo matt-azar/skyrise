@@ -58,7 +58,7 @@ func _on_pressed(event: InputEvent) -> void:
 	elif event.is_action_pressed(&"fire") or Jukebox.clicked(event, MOUSE_BUTTON_LEFT):
 		sound(Jukebox.SOUND + "select", Vector3(0, 0.1, 0.04), -12.0, 1.15)
 		if _jukebox == null:
-			_station.say_hint("It isn't connected to anything.")
+			_station.say_hint("The wall box isn't connected.")
 		elif _jukebox.select(chosen):
 			_station.say_hint("%s is lined up.      %s" % [_jukebox.title(chosen), HINT])
 

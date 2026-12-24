@@ -1,4 +1,4 @@
-"""Room 4 on the upstairs corridor: let to Ivy for eleven days in 1926."""
+"""Room 4 on the upstairs corridor: let by the week."""
 from floor_kit import *
 from haunted.corridor import WOOD, BRASS, UP, GAS, leg, legs, book, urn
 from haunted.corridor_rooms import moved, chair

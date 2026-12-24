@@ -1,5 +1,5 @@
 extends YellowProp
-## A lit sign over the way out. It points one way until nobody is looking.
+## A lit sign over the way out. Out of sight, its arrow now and then changes sides.
 
 const RED := Color(1.0, 0.16, 0.08)
 
@@ -20,8 +20,8 @@ func _ready() -> void:
 			arrow.set_meta(&"left", way < 0.0)
 			_arrows.append(arrow)
 	_show()
-	every(11.0, func() -> void:
-		if player_distance() > 3.0 and is_unseen(Vector3(-0.2, 0, 0)) and is_unseen(Vector3(0.2, 0, 0)) and randf() < 0.6:
+	every(60.0, func() -> void:
+		if player_distance() > 3.0 and is_unseen(Vector3(-0.2, 0, 0)) and is_unseen(Vector3(0.2, 0, 0)) and randf() < 0.25:
 			turn())
 
 

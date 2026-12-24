@@ -3,7 +3,7 @@ extends Prop
 ## Every record of the club on split flaps, with the player's own best beside it.
 ##
 ## It changes when the player comes near after a new result. Whoever beats the
-## name on the board takes its place. Once, while nobody looks, Ivy takes a row back.
+## name on the board takes its place.
 
 const LETTERS := " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,:-'/&"
 const PARTS: Array[int] = [22, 9, 7, 7] ## Letters for the title, holder, mark and own best.
@@ -15,28 +15,24 @@ const FIRST_ROW := 1.72
 const STEP := 0.055 # Seconds for one flap to fall.
 const MOST_FLIPS := 16
 const NEAR := 9.0
-const HER_PATIENCE := 40.0 # Seconds the player's name has to have stood there.
 const STRIPES: Dictionary[String, String] = {"swim": GymClub.COBALT, "free": GymClub.ORANGE, "bask": GymClub.ORANGE, "trac": GymClub.YELLOW, "row_": GymClub.YELLOW,
 	"benc": GymClub.YELLOW, "clim": GymClub.SKY, "tram": GymClub.SKY, "spee": GymClub.WHITE, "bag_": GymClub.WHITE, "saun": GymClub.GREEN}
 
 ## What the flaps show, a line for each record.
 var shown: Array = []
-## The marks Ivy has taken back, by record.
-var hers: Dictionary = {}
 
 var _flaps: MultiMesh
 var _now := PackedInt32Array()
 var _turns: Array[PackedInt32Array] = [] # Letters still to fall for each flap.
 var _wait := PackedFloat32Array()
 var _tints := PackedInt32Array()
-var _stood := 0.0
 
 
 func _ready() -> void:
 	remember()
 	var heads := BowlingAssembly.new()
 	heads.text("CLUB RECORDS", 0.17, Vector3(-0.95, 2.215, 0.0815), GymClub.WHITE, "round")
-	heads.text("Beat one and it is yours", 0.085, Vector3(1.2, 2.2, 0.0815), GymClub.YELLOW, "bold")
+	heads.text("Report results to the desk", 0.085, Vector3(1.2, 2.2, 0.0815), GymClub.YELLOW, "bold")
 	var start := 0
 	for i: int in 4:
 		var middle := (_place(0, start).x + _place(0, start + PARTS[i] - 1).x) / 2.0
@@ -62,11 +58,10 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return {"shown": shown, "hers": hers}
+	return {"shown": shown}
 
 
 func restore(state: Variant) -> void:
-	hers = (state.hers as Dictionary).duplicate()
 	var rows: Array = state.shown
 	if rows.size() == shown.size(): # Old saves may have fewer records.
 		shown = rows.duplicate()
@@ -75,13 +70,12 @@ func restore(state: Variant) -> void:
 
 func heard(what: StringName, _details: Dictionary) -> void:
 	if what == &"record":
-		_stood = 0.0
 		_check()
 
 
-## The mark to beat for a record: the one it came with, or the one Ivy set since.
+## The mark to beat for a record.
 func mark(id: String) -> float:
-	return float(hers.get(id, GymClub.records()[id].mark))
+	return float(GymClub.records()[id].mark)
 
 
 func is_yours(id: String) -> bool:
@@ -93,25 +87,13 @@ func line_for(id: String) -> String:
 	var facts: Dictionary = GymClub.records()[id]
 	var yours := is_yours(id)
 	var best := GymClub.best(id)
-	var holder := "YOU" if yours else ("IVY" if hers.has(id) else String(facts.holder))
+	var holder := "YOU" if yours else String(facts.holder)
 	return String(facts.title).to_upper().left(PARTS[0]).rpad(PARTS[0]) + holder.left(PARTS[1]).rpad(PARTS[1]) \
 			+ _short(id, best if yours else mark(id)).lpad(PARTS[2]) + ("" if is_nan(best) else _short(id, best)).lpad(PARTS[3])
 
 
 func is_turning() -> bool:
 	return is_processing()
-
-
-## Ivy beats one of the player's records by the least there is.
-func take_back() -> bool:
-	for row: int in shown.size():
-		var id: String = GymClub.records().keys()[row]
-		if is_yours(id) and id != "swim_lengths": # She always stops one short of the mile.
-			var step := 0.1 if GymClub.records()[id].unit == "time" else 1.0
-			hers[id] = GymClub.best(id) + (-step if GymClub.records()[id].get("least", false) else step)
-			_change(row)
-			return true
-	return false
 
 
 func _short(id: String, value: float) -> String:
@@ -127,10 +109,6 @@ func _check() -> void:
 		for row: int in ids.size():
 			if line_for(ids[row]) != shown[row]:
 				_change(row)
-	if hers.is_empty() and not is_turning():
-		_stood += 0.5
-		if _stood > HER_PATIENCE and not GymReception.is_watched(self, Vector3(0, 1.0, 0.1)):
-			take_back()
 
 
 # --- The flaps

@@ -22,7 +22,7 @@ func _ready() -> void:
 			sound("reststop_toggle", at, -6.0, 1.0 if now else 0.9)
 			RestStop.of(self).put(KEYS[i], now)
 			if i == 2 and now:
-				Captions.say(self, "Outside, the sign says it is full."))
+				Captions.say(self, "The sign outside now says NO VACANCY."))
 		)
 	RestStop.of(self).changed.connect(func(key: StringName) -> void:
 		if key in KEYS:

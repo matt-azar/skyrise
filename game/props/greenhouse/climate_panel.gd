@@ -23,7 +23,7 @@ const LAMPS: Array[Dictionary] = [
 	{"value": "white", "name": "White", "note": "for leaves", "color": Color("fdf6dc")},
 	{"value": "red", "name": "Red", "note": "for flowers", "color": Color("ff5cc0")},
 	{"value": "blue", "name": "Blue", "note": "for seedlings", "color": Color("9fc4ff")},
-	{"value": "off", "name": "Off", "note": "for company", "color": Color("4b4f48")},
+	{"value": "off", "name": "Off", "note": "for the night", "color": Color("4b4f48")},
 ]
 
 var climate: GreenhouseClimate
@@ -146,7 +146,7 @@ func _draw() -> void:
 		_draw_tab(i)
 	match page:
 		0:
-			_draw_options("Grow lamps", "What the seedlings see")
+			_draw_options("Grow lamps", "Color of the lamps over the seedlings")
 			_draw_lamp()
 		1:
 			_draw_options("Mist", "From the pipes under the roof")
@@ -155,7 +155,7 @@ func _draw() -> void:
 			_draw_options("Fountain", "Four jets, in the pond")
 			_draw_fountain()
 		3:
-			_draw_options("Night", "For the flowers that wait for it")
+			_draw_options("Night", "For the flowers that open in the dark")
 			_draw_night()
 		4:
 			_draw_air()

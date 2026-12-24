@@ -1,5 +1,5 @@
 extends Prop
-## A sounding chart of the Well. Whoever drew it ran out of paper, or stopped.
+## A sounding chart of the Well. The paper ends before the soundings do.
 
 const PAPER := Vector2(0.86, 1.5)
 const TOP := 2.28 # The paper's top edge.
@@ -9,7 +9,7 @@ const STEP := 0.031 # Paper for each meter.
 const MARKS: Array[Array] = [
 	[0, "Surface, level 5", 0], [2, "Windows, level 4", 0], [11, "Level 2", 0], [19.6, "Street", 0],
 	[22.6, "Basement 1", 0], [28.6, "Basement 3", 0], [30.4, "Tile ends. Old brick", 0],
-	[33.4, "Door", 1], [34.2, "Rock", 0], [38.6, "Walls end", 1], [43, "End of cable", 0],
+	[34.2, "Rock", 0], [38.6, "Walls end", 1], [43, "End of cable", 0],
 ]
 
 

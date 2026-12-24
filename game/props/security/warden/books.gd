@@ -3,13 +3,13 @@ extends Prop
 
 const SPOTS: Array[Vector3] = [Vector3(-0.7, 1.45, 0.0), Vector3(0.55, 1.45, 0.0), Vector3(-0.3, 1.05, 0.0), Vector3(0.35, 0.66, 0.0), Vector3(-0.75, 0.66, 0.0)]
 const LINES: Array[String] = [
-	"\"Keeping a Building, Volume 4.\" The chapter on stairs has been read the most.",
-	"\"The Watcher's Almanac.\" Every day in it says: much the same.",
-	"\"Chess by Post.\" A bookmark at the chapter called Patience. Nothing after it has been opened.",
-	"\"Birds of the Inside.\" There is one. It is brass.",
-	"\"A History of Looking Away.\" The portraits are on the cover.",
-	"\"How to Be Alone in a Large Room.\" Two readers have written in the margins, and they agree.",
-	"\"Eighty-Eight Chairs.\" It has eighty-nine chapters.",
+	"\"Keeping a Building, Volume 4.\" It is about stairs and elevators.",
+	"\"The Guard's Almanac, 1974.\" It has a page for each week.",
+	"\"Chess by Post.\" The bookmark is in the chapter on the Ruy Lopez.",
+	"\"Mechanical Birds and Their Repair.\" The chapter on springs is marked in pencil.",
+	"\"Portrait Painting in Oils.\" It belonged to C. Temperley.",
+	"\"Night Work and Good Health.\" It is a library book, due back on May 6.",
+	"\"A Catalog of Office Chairs.\" Model 88 is circled.",
 ]
 
 var _next := 0

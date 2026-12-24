@@ -1,10 +1,7 @@
 extends HauntedAtticProp
 ## The sitter's chair, and behind it the iron clamp that kept heads still.
 
-const LINES: Array[String] = ["It closes on nothing, gently.", "It is set for somebody shorter.", "It has been set for you."]
-
 var _arms: Array[Node3D] = []
-var _next := 0
 
 
 func _ready() -> void:
@@ -15,8 +12,7 @@ func _ready() -> void:
 		_arms.append(arm)
 	handle("Close the head clamp", Vector3(0.34, 0.3, 0.3), Vector3(0, 1.24, -0.36), func(_by: Player) -> void:
 		sound("haunted_attic_crank", Vector3(0, 1.2, -0.4), -10.0)
-		Captions.say(self, LINES[mini(_next, 2)])
-		_next += 1
+		Captions.say(self, "The clamp is set for somebody short.")
 		var squeeze := create_tween().set_trans(Tween.TRANS_SINE)
 		for i: int in 2:
 			squeeze.parallel().tween_property(_arms[i], ^"rotation:y", 0.3 * (1.0 - 2.0 * i), 0.7)

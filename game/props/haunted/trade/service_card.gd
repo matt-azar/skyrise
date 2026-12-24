@@ -17,7 +17,7 @@ func _ready() -> void:
 	for edge: Array in [[Vector3(0.5, 0.004, 0.002), Vector3(0, 0.34, 0)], [Vector3(0.5, 0.004, 0.002), Vector3(0, -0.34, 0)], [Vector3(0.004, 0.68, 0.002), Vector3(-0.25, 0, 0)], [Vector3(0.004, 0.68, 0.002), Vector3(0.25, 0, 0)]]:
 		box(edge[0], edge[1], "#1a1216 r0.8", page)
 	words("Order of Service", 0.05, Vector3(0, 0.285, 0.002), INKED, "serif_bold", page)
-	words("for JOSIAH MERROW, 1829 to 1899\ndone again, and properly", 0.026, Vector3(0, 0.215, 0.002), INKED, "serif", page)
+	words("for JOSIAH MERROW, 1829 to 1899", 0.026, Vector3(0, 0.215, 0.002), INKED, "serif", page)
 	var steps: Array = HauntedService.data().steps
 	for i: int in steps.size():
 		var y := TOP - i * LINE
@@ -56,4 +56,4 @@ func _write() -> void:
 		left += 0 if done else 1
 		if steps[i].id == "bell" and not done and house != null and house.memory.get("service_bell", 0) > 0:
 			_lines[i].text = "%d.  %s (%d)" % [i + 1, steps[i].say, house.memory.service_bell]
-	_foot.text = "Done properly.  J. M." if left == 0 else "Only the lid now." if left == 1 and not _marks[-1].visible else "Any order will do. The lid is last.\nHis hymns are marked in the hymnal."
+	_foot.text = "All done" if left == 0 else "Only the lid is left." if left == 1 and not _marks[-1].visible else "Any order will do. The lid is last.\nHis hymns are marked in the hymnal."

@@ -51,9 +51,9 @@ func _use(_player: Player) -> void:
 		crooked = false
 		sound("click", Vector3(0, 0.5, 0), -14.0, 0.7)
 		_show()
-		Captions.say(self, "\"Supper, Level 80.\" Straight again.")
+		Captions.say(self, "The picture is straight.")
 	else:
-		Captions.say(self, "\"Supper, Level 80.\" One window is lit. It is this one.")
+		Captions.say(self, "\"Supper, Level 80.\" One window is lit.")
 
 
 func _left_alone() -> void:

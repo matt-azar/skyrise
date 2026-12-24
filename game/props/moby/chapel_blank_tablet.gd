@@ -53,7 +53,7 @@ func _on_pressed(event: InputEvent) -> void:
 		if drawn.is_empty() and not carved.is_empty():
 			carved = ""
 			sound("moby_chapel_wool", Vector3(0, 0, 0.1), -4.0, 0.7)
-			Captions.say(self, "Filled with plaster, and rubbed smooth. No charge.")
+			Captions.say(self, "The name is filled with plaster and rubbed smooth.")
 		drawn = drawn.left(-1)
 		_write()
 	elif key.unicode >= 32:

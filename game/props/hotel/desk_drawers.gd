@@ -113,8 +113,8 @@ func _fill_lost(root: Node3D) -> void:
 			rounded(Vector3(0.015, 0.011, 0.07), 0.005, Vector3(-0.028 + finger * 0.0185, 0, -0.08), "#6c6c70 r0.9", glove)
 		var thumb := rounded(Vector3(0.017, 0.011, 0.055), 0.005, Vector3(-side * 0.046, 0, -0.02), "#6c6c70 r0.9", glove)
 		thumb.rotation.y = side * 0.6
-	_inside[1].append(handle("Feel the gloves", Vector3(0.17, 0.05, 0.22), Vector3(-0.2, low + 0.02, -0.2), func(_player: Player) -> void:
-		Captions.say(self, "Warm, as if somebody just took them off."), root))
+	_inside[1].append(handle("Look at the gloves", Vector3(0.17, 0.05, 0.22), Vector3(-0.2, low + 0.02, -0.2), func(_player: Player) -> void:
+		Captions.say(self, "A pair of gray wool gloves."), root))
 	for side: float in [-1.0, 1.0]: # Spectacles
 		var rim: Array[Vector3] = []
 		for step: int in 13:
@@ -171,6 +171,6 @@ func _give_mint(player: Player) -> void:
 	mint.verb = "Eat"
 	mint.on_use = func(by: Player) -> void:
 		Sounds.play(by.camera, "bite", Vector3(0, -0.1, -0.2), -14.0, 1.4)
-		Captions.say(by, "Peppermint, and something older.")
+		Captions.say(by, "Peppermint.")
 		Hands.of(by).discard()
 	Hands.of(player).take(mint)

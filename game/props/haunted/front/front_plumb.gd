@@ -19,8 +19,7 @@ func _ready() -> void:
 	lathe([Vector2(0, 0), Vector2(0.004, 0.012), Vector2(0.021, 0.06), Vector2(0.021, 0.085), Vector2(0.008, 0.095), Vector2(0.008, 0.11), Vector2(0, 0.112)], Vector3(0, -hang - 0.1, 0), "brass", _line)
 	handle("Push the plumb bob", Vector3(0.18, 0.4, 0.3), Vector3(0, 0.3, 0.12), func(_by: Player) -> void:
 		speed -= 1.7
-		set_process(true)
-		Captions.say(self, "Down is that way, apparently."))
+		set_process(true))
 	_line.rotation.x = -angle
 
 

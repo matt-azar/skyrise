@@ -78,7 +78,7 @@ func press_clay(at: float, amount: float) -> void:
 
 func _lift_off() -> void:
 	if not _touched:
-		Captions.say(self, "It is still only clay.")
+		Captions.say(self, "The clay needs more shaping first.")
 		return
 	var player := _station.player
 	_station.leave()

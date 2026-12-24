@@ -4,15 +4,13 @@
     "pages": [
       [
         { "title": "Scorebook", "points": 44 }, { "small": "House league, winter 1979        Scorer: O. Bell" }, { "line": true },
-        { "columns": [["Dec 4", "Home 71, Visitor 70"], ["Dec 11", "Home 58, Visitor 57"], ["Dec 18", "Home 80, Visitor 79"], ["Jan 8", "Home 66, Visitor 65"], ["Jan 15", "Home 64, Visitor 63"]], "points": 32 },
-        { "line": true },
-        { "hand": "Nobody signed for the visitors.  O.B.", "points": 44 }
+        { "columns": [["Dec 4", "Home 71, Visitor 70"], ["Dec 11", "Home 58, Visitor 57"], ["Dec 18", "Home 80, Visitor 79"], ["Jan 8", "Home 66, Visitor 65"], ["Jan 15", "Home 64, Visitor 63"]], "points": 32 }
       ],
       [
         { "title": "Notes", "points": 44 }, { "line": true },
-        { "hand": "Jan 8. The board added a point for Visitor while I was at the cooler. Took it off. It put it back.", "points": 42 },
-        { "hand": "Jan 15. Electrician came. Found nothing. Shot around for an hour. Paid him anyway.", "points": 42 },
-        { "hand": "Jan 16. Left the clock running overnight to see. 64 to 63.", "points": 42 }
+        { "hand": "Jan 15. The board added a point for Visitor during a time-out. I took it off at the table.", "points": 42 },
+        { "hand": "Jan 16. An electrician tested the board for an hour and found no fault.", "points": 42 },
+        { "hand": "The board still shows the score from the 15th. Reset it at the scorer's box.", "points": 42 }
       ]
     ]
   },
@@ -21,47 +19,47 @@
     "pages": [
       [
         { "title": "Practice", "points": 44 }, { "small": "Coach D. Marrow" }, { "line": true },
-        { "hand": "Bend your knees. Look at the rim, not the ball. Let go at the top. Same every time.", "points": 42 },
-        { "hand": "From the side, use the glass. Top corner of the square. It is there for a reason.", "points": 42 },
-        { "hand": "Nine in a row is my record. I was not trying for ten. I was trying for lunch.", "points": 42 }
+        { "hand": "Bend your knees. Look at the rim, not the ball. Let go at the top. Shoot the same way every time.", "points": 42 },
+        { "hand": "From the side, use the glass. Aim for the top corner of the square.", "points": 42 },
+        { "hand": "The free throw record is nine in a row.", "points": 42 }
       ],
       [
         { "title": "Retired numbers", "points": 44 }, { "line": true },
-        { "hand": "7. Mine. They insisted. I still wear it.", "points": 42 },
-        { "hand": "64. Was up when I got here. Not in any book. Asked everybody who would know.", "points": 42 },
-        { "hand": "Tried to take it down to wash. It was already clean.", "points": 42 }
+        { "hand": "7. D. Marrow, 1964 to 1975.", "points": 42 },
+        { "hand": "23. P. Bellamy, 1966 to 1976.", "points": 42 },
+        { "hand": "Both banners need washing before spring.", "points": 42 }
       ],
       [
         { "title": "To do", "points": 44 }, { "line": true },
-        { "hand": "Flat ball by the pump. Pump it.\nNorth net, new cord.\nAsk Abel who keeps leaving a ball on the free throw line.\nAsk Abel to stop saying it isn't him.", "points": 42 }
+        { "hand": "Pump up the flat ball.\nNew cord for the north net.\nAsk Abel for another dust mop.\nLeague schedule to Otis by Friday.", "points": 42 }
       ]
     ]
   },
   "tooth": {
     "name": "the envelope", "style": "letter", "paper": "e3cf9f", "size": [0.16, 0.1],
-    "pages": [[{ "hand": "TOOTH.  Found under the south basket, Nov 3.", "points": 58 }, { "hand": "Owner please see Otis. No questions. Some questions.", "points": 48 }]]
+    "pages": [[{ "hand": "Tooth, found under the south basket, Nov 3.", "points": 58 }, { "hand": "Owner please see Otis at the front desk.", "points": 48 }]]
   },
   "ball_boy": {
     "name": "Ball Boy instructions", "style": "plain", "accent": "e4572e", "size": [0.3, 0.4],
     "pages": [[
       { "title": "Ball Boy", "center": true }, { "small": "Model 3.  Halloran Sporting Machines", "center": true }, { "line": true },
-      { "text": "1. Throw the lever." }, { "text": "2. Stand where you like to shoot." }, { "text": "3. Shoot. Make or miss, it comes back." }, { "line": true },
-      { "small": "Draws loose balls to its mouth. Also socks, whistles and, once, a hat. Keep your hands empty and it will throw to you." }
+      { "text": "1. Pull the lever to start." }, { "text": "2. Stand where you want to shoot from." }, { "text": "3. Shoot. The machine collects the ball and throws it back." }, { "line": true },
+      { "small": "It throws to you only when your hands are empty. Keep loose clothing away from the intake." }
     ]]
   },
   "rules": {
     "name": "court rules", "style": "plain", "accent": "e4572e", "size": [0.36, 0.48],
     "pages": [[
       { "title": "The Court", "center": true }, { "line": true },
-      { "text": "Rubber soles only." }, { "text": "Winners stay. Losers sweep." }, { "text": "Lower the baskets if you like. Nobody is counting." }, { "text": "Put the balls back." }, { "text": "Last one out, lamps off." }, { "line": true },
+      { "text": "Rubber soles only." }, { "text": "Winners stay on. Losers sweep the floor." }, { "text": "The baskets can be cranked up and down." }, { "text": "Put the balls back on the rack." }, { "text": "Last one out, please turn off the lamps." }, { "line": true },
       { "small": "Games are picked on the scorer's box: free throws, one minute, or Horse." }
     ]]
   },
   "abel": {
     "name": "a note from Mr. Abel", "style": "note", "size": [0.15, 0.15],
     "pages": [[
-      { "hand": "Swept Tuesday. Went for coffee. Came back to one set of footprints, line to line, size small.", "points": 50 },
-      { "hand": "Good follow through.\nSwept again.   Abel", "points": 50 }
+      { "hand": "Swept Tuesday at six. By seven there were footprints from one foul line to the other.", "points": 50 },
+      { "hand": "Please keep off the floor until it is dry.   Abel", "points": 50 }
     ]]
   }
 }

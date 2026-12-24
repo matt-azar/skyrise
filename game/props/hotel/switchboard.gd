@@ -15,7 +15,7 @@ const PATIENCE := 75.0
 const IDLE_HINT := "Click a lit lamp, or [WASD] and [E], to answer it      [Q]  Leave the board"
 const HELD_HINT := "[E]  Plug into the jack they want      [Q]  Put the cord back"
 const RING_HINT := "[R]  Ring them      [Q]  Take the cord out"
-const OVER_HINT := "[E]  Pull the cords of a pair that has gone dark"
+const OVER_HINT := "[E]  Pull the cords of a finished call"
 const MIDDLE := Vector3(0, 1.28, -0.074)
 const SLEEVES: Array[String] = ["#7a1c1c r0.4", "#1f4a34 r0.4"]
 
@@ -130,7 +130,7 @@ func _sit() -> void:
 	if not on_shift:
 		start_shift()
 	else:
-		Captions.say(self, "Everyone held the line for you.", 2.5)
+		Captions.say(self, "The calls are still waiting.", 2.5)
 	_hint()
 
 
@@ -252,9 +252,9 @@ func _misplace(one: Call) -> void:
 	long_way += 1
 	var id := _id_of(one.to)
 	if id in ["2401", "2503", "street", "blank", "2513", "level12"]:
-		_speak({"2401": "(It rings and rings. Nobody has checked in yet.)", "2503": "(Somebody lifts the receiver, and listens.)",
-			"street": "(Traffic, a long way down. Nobody on it.)", "blank": "(Somebody is there. They do not mind.)",
-			"2513": "(Wind. An owl.)", "level12": "(Machines, playing to themselves.)"}[id], true)
+		_speak({"2401": "(It rings. Nobody answers.)", "2503": "(It rings. Nobody answers.)",
+			"street": "(Street traffic.)", "blank": "(The line is open. Nobody speaks.)",
+			"2513": "(Wind in trees. An owl.)", "level12": "(Arcade machines.)"}[id], true)
 	else:
 		_speak((HotelLine.data().wrong as Array).pick_random(), true)
 	_unplug_partner(one)
@@ -263,12 +263,12 @@ func _misplace(one: Call) -> void:
 func _end_shift() -> void:
 	on_shift = false
 	shifts += 1
-	var remark := "The house never knew you were there. We can think of nothing higher."
+	var remark := "All calls were connected correctly."
 	if long_way > 3:
-		remark = "Several guests have made new friends."
+		remark = "Please check the line number before you ring."
 	elif long_way > 0:
-		remark = "A sure hand. One or two guests were pleased to be introduced."
-	_card_words.text = "THE EVENHOLM\nHouse Exchange\n\nCalls put through   %d\nBy the scenic route   %d\nHappy to call again   %d\nCords left in   0\n\n%s\n\nWith the thanks of the house" % [put_through, long_way, rang_off, remark]
+		remark = "Good work. A few calls went to the wrong line first."
+	_card_words.text = "THE EVENHOLM\nHouse Exchange\n\nCalls put through   %d\nWrong connections   %d\nCalls missed   %d\n\n%s\n\nEnd of shift" % [put_through, long_way, rang_off, remark]
 	_card.visible = true
 	sound("hotel_flag", _card.position, -8.0)
 	_station.say_hint("[E]  Work another shift      [Q]  Leave the board")
@@ -335,7 +335,7 @@ func act(jack: int) -> void:
 		return
 	if here == null:
 		sound("hotel_plug", _place(jack), -16.0, 1.2)
-		Captions.say(self, "(Somebody is there. They do not mind.)" if _id_of(jack) == "blank" else "(A quiet line.)", 1.8)
+		Captions.say(self, "(No call on this line.)", 1.8)
 		return
 	match here.state:
 		WAITING:
@@ -350,7 +350,7 @@ func act(jack: int) -> void:
 				ring_out()
 		TALKING:
 			_ear = here
-			Captions.say(self, "(You listen in.)", 1.0)
+			Captions.say(self, "(Listening.)", 1.0)
 		OVER:
 			sound("hotel_unplug", _place(jack), -6.0)
 			_clear(here)
@@ -454,7 +454,7 @@ func _tell(what: StringName, about: Dictionary) -> void:
 
 static func _name_of(jack: int) -> String:
 	var id := _id_of(jack)
-	return "no name" if id == "blank" else id.replace("_", " ").replace("level12", "level 12")
+	return "line 14" if id == "blank" else id.replace("_", " ").replace("level12", "level 12")
 
 
 # --- Moving parts

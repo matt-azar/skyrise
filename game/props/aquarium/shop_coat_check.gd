@@ -80,7 +80,7 @@ func _on_token(player: Player) -> void:
 			sound("aquarium_token", _hook.position, -10.0)
 			_set_token(false)
 		else:
-			Captions.say(self, "Every token is out.")
+			Captions.say(self, "There are no tokens left.")
 		return
 	_set_token(true)
 	sound("aquarium_token", _hook.position, -10.0)
@@ -103,13 +103,13 @@ func _feel(player: Player) -> void:
 	sway.tween_property(_coat, "rotation:z", 0.05, 0.25).set_trans(Tween.TRANS_SINE)
 	sway.tween_property(_coat, "rotation:z", 0.0, 0.7).set_trans(Tween.TRANS_BOUNCE)
 	if Hands.has(self, "cloakroom_token"):
-		Captions.say(self, "%d. So it is yours." % NUMBER)
+		Captions.say(self, "Token %d. It matches the coat." % NUMBER)
 	elif not _pocket_empty:
 		_pocket_empty = true
-		Captions.say(self, "Soaked through. There is a ticket in the pocket.")
+		Captions.say(self, "The coat is wet. There is a ticket in the pocket.")
 		Hands.of(player).take(ShopTicket.new(4112, true))
 	else:
-		Captions.say(self, ["Still wet. It smells of the sea.", "No rain today. Still wet.", "The pockets have filled again."].pick_random())
+		Captions.say(self, "The coat is wet.")
 
 
 func _process(delta: float) -> void:

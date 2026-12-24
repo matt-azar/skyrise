@@ -74,7 +74,7 @@ func _fresh(player: Player) -> void:
 
 func _toggle_cover(_player: Player) -> void:
 	if tray == null or not tray.data.has("dish"):
-		Captions.say(self, "Nothing to cover yet.")
+		Captions.say(self, "There is no plate to cover yet.")
 		return
 	tray.data["cover"] = not tray.data.get("cover", false)
 	_changed("hotel_cloche")
@@ -82,7 +82,7 @@ func _toggle_cover(_player: Player) -> void:
 
 func _garnish(_player: Player) -> void:
 	if tray == null or not tray.data.has("dish"):
-		Captions.say(self, "Parsley wants something to lie on.")
+		Captions.say(self, "There is no food on the tray yet.")
 	elif tray.data.get("cover", false):
 		Captions.say(self, "The cover is on.")
 	else:
@@ -100,7 +100,7 @@ func _stamp_it(_player: Player) -> void:
 			tray.data.ticket["stamped"] = true
 			tray.load_up()
 		else:
-			Captions.say(self, "Served. It needs a ticket on the tray."))
+			Captions.say(self, "The tray needs a ticket first."))
 	down.tween_interval(0.15)
 	down.tween_property(_stamp, "position", STAMP + Vector3(0, 0.02, 0), 0.25).set_trans(Tween.TRANS_SINE)
 
@@ -141,16 +141,16 @@ func _use_tray(player: Player) -> void:
 	Captions.say(self, _advice())
 
 
-## What the tray still wants, going by its ticket.
+## What the tray still needs, going by its ticket.
 func _advice() -> String:
 	if not tray.data.has("ticket"):
-		return "Now a ticket from the rail."
+		return "Now add a ticket from the rail."
 	var ticket: Dictionary = tray.data.ticket
 	if not tray.data.has("dish"):
 		return "Room %s is waiting for %s." % [ticket.room, HotelFood.title_of({"id": ticket.dish, "count": 2}).to_lower()]
 	if not tray.data.has("drink") and HotelFood.DRINKS.has(ticket.drink):
-		return "And %s to drink." % HotelFood.title_of({"id": ticket.drink}).to_lower()
-	return "That is everything. Send it up." if tray.data.get("cover", false) else "It only wants a cover."
+		return "It still needs %s." % HotelFood.title_of({"id": ticket.drink}).to_lower()
+	return "The tray is ready to go up." if tray.data.get("cover", false) else "It still needs a cover."
 
 
 func _process(_delta: float) -> void:

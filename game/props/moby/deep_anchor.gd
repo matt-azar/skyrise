@@ -1,7 +1,7 @@
 class_name MobyDeepAnchor
 extends Prop
 ## The Pequod's anchor on the bed, and its chain going up to her bow. A haul on
-## it is felt aboard, and sometimes something aboard hauls back.
+## it is felt aboard, and her hull creaks.
 
 const LINK := 0.148
 const TOP := Vector3(-0.75, 5.62, -0.45) # Where the chain comes through, from the anchor's ring
@@ -9,7 +9,6 @@ const TOP := Vector3(-0.75, 5.62, -0.45) # Where the chain comes through, from t
 var hauls := 0
 
 var _chain: ShaderMaterial
-var _links: Node3D
 var _tween: Tween
 
 
@@ -30,7 +29,7 @@ func _ready() -> void:
 		var basis_here := Basis(side, way, side.cross(way)).rotated(way, PI / 2.0 * (i % 2))
 		places.append(Transform3D(basis_here, at))
 		luck.append(Color(9, 0, 0, 0))
-	_links = MobyDeep.many(self, MobyDeep.mesh("link"), _chain, places, luck, AABB(Vector3(-2, -0.2, -1.5), Vector3(3, 6, 3)))
+	MobyDeep.many(self, MobyDeep.mesh("link"), _chain, places, luck, AABB(Vector3(-2, -0.2, -1.5), Vector3(3, 6, 3)))
 	handle("Haul on the anchor chain", Vector3(0.4, 1.0, 0.4), Vector3(-0.98, 1.3, -0.2), func(_player: Player) -> void: haul())
 	remember()
 
@@ -45,12 +44,7 @@ func haul() -> void:
 	await get_tree().create_timer(1.5).timeout
 	if not is_inside_tree():
 		return
-	if hauls % 3 == 0: # Overhead, somebody takes up the slack.
-		sound("moby_deep_windlass", TOP + Vector3(0, 1.5, 0), 3.0)
-		_shake(0.02, 2.4)
-		create_tween().set_trans(Tween.TRANS_SINE).tween_property(_links, ^"position:y", 0.0, 2.2).from(-0.09)
-	else:
-		sound("moby_deep_hull", TOP + Vector3(-4, 0.8, 0), 0.0)
+	sound("moby_deep_hull", TOP + Vector3(-4, 0.8, 0), 0.0)
 
 
 func _shake(amount: float, seconds: float) -> void:

@@ -43,7 +43,7 @@ var post: PropStation
 var players: Array[Dictionary] = []
 var turn := 0
 var best := 0
-## What Ivy's game came to, once somebody has finished it.
+## What Ivy's game came to, once the player has finished it.
 var ivy_total := 0
 var leaf := 0
 var converted: Array[int] = []
@@ -54,7 +54,6 @@ var _bed: BowlingBed
 var _sheet: BowlingTelescore
 var _overlay: BowlingOverlay
 var _up: Array[int] = [] # Pins standing for the next ball.
-var _note := ""
 var _by := By.PLAYER
 var _pounds := 12
 var _ends := 0.0
@@ -151,7 +150,7 @@ func is_free() -> bool:
 
 
 func capture() -> Variant:
-	return {"players": players, "turn": turn, "up": _up, "best": best, "ivy": ivy_total, "note": _note, "leaf": leaf,
+	return {"players": players, "turn": turn, "up": _up, "best": best, "ivy": ivy_total, "leaf": leaf,
 			"converted": converted, "bumpers": bumpers_up, "cosmic": is_cosmic, "pounds": _pounds}
 
 
@@ -166,7 +165,6 @@ func restore(state: Variant) -> void:
 	turn = int(saved.get("turn", 0))
 	best = int(saved.get("best", 0))
 	ivy_total = int(saved.get("ivy", 0))
-	_note = String(saved.get("note", ""))
 	leaf = int(saved.get("leaf", 0))
 	converted = BowlingScore.whole(saved.get("converted", []))
 	_pounds = int(saved.get("pounds", 12))
@@ -259,7 +257,6 @@ func _new_game(names: Array[String]) -> void:
 	for one: String in names:
 		players.append({"name": one, "rolls": BowlingScore.whole([])})
 	turn = 0
-	_note = ""
 	_show_sheet(true)
 	if is_free() and _up.size() < 10:
 		_up = BowlingPins.everyone()
@@ -535,12 +532,8 @@ func _game_over() -> void:
 	var mine := BowlingScore.total(players[0].rolls)
 	if players[0].name == "Ivy":
 		ivy_total = mine
-		_note = eleventh(mine)
-		_glance = 7.0 if _sheet != null else 0.0
-		# Whoever writes it takes a moment first.
-		var pause := create_tween()
-		pause.tween_interval(2.6)
-		pause.tween_callback(_show_sheet.bind(true))
+		_show_sheet(true)
+		_glance = 4.0 if _sheet != null else 0.0
 		fact("bowling_ivy_finished")
 		return
 	best = maxi(best, mine)
@@ -549,17 +542,6 @@ func _game_over() -> void:
 		_cheer("You win!" if mine > theirs else "The house wins" if theirs > mine else "A tie")
 	_show_sheet(true)
 	_glance = 4.0 if _sheet != null else 0.0
-
-
-## What gets written in the box after the tenth.
-static func eleventh(total: int) -> String:
-	if total >= 300:
-		return "perfect.\ngoing up."
-	if total >= 279:
-		return "so close.\nthank you."
-	if total >= 250:
-		return "good game.\nthank you."
-	return "that's ok.\nstay a while."
 
 
 func _after_cycle() -> void:
@@ -612,7 +594,7 @@ func _show_sheet(slowly: bool) -> void:
 		records.append("Ivy  %d" % ivy_total)
 	if best > 0:
 		records.append("best  %d" % best)
-	_sheet.show_state({"mode": "game", "players": players, "eleven": kind == "ivy", "note": _note if ivy_total > 0 and _is_over() else "",
+	_sheet.show_state({"mode": "game", "players": players, "eleven": kind == "ivy",
 			"best": "     ".join(records)}, slowly)
 
 
@@ -623,15 +605,11 @@ func _cheer(text: String) -> void:
 
 # The house
 
-## Somebody walks up and bowls. There is nobody there.
+## The house bowls by itself.
 func _house_turn() -> void:
 	_house_coming = true
 	var walk := create_tween()
-	walk.tween_interval(0.7)
-	for i: int in 9:
-		walk.tween_callback(func() -> void:
-			sound("step_hard_%d" % randi_range(0, 7), Vector3(0.1 * (i % 2), 0, 4.0 - i * 0.42), -5.0 + i * 0.4))
-		walk.tween_interval(0.52 - i * 0.025)
+	walk.tween_interval(2.5)
 	walk.tween_callback(func() -> void:
 		_house_coming = false
 		var throw := house_aim(_up)

@@ -54,4 +54,4 @@ func _on_cap(_player: Player, which: int) -> void:
 		_caps[_worn].show()
 	_worn = which
 	_caps[which].hide()
-	Captions.say(self, "It is wet, and still warm." if NUMBERS[which] == "0064" else "A cap. You are faster already.")
+	Captions.say(self, "You put on cap %s." % NUMBERS[which])

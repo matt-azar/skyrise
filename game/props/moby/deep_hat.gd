@@ -1,10 +1,10 @@
 class_name MobyDeepHat
 extends Prop
 ## Ahab's slouched hat, last seen as "a minute black spot" falling into the sea.
-## It is never quite where it was. There is a reason, and it has claws.
+## A crab lives under it and carries it about, rarely, while nobody looks.
 
 const SPOTS: Array[Vector3] = [Vector3(3.0, 0, 9.1), Vector3(10.4, 0, 7.4), Vector3(-9.6, 0, 7.2), Vector3(15.6, 0, 5.4), Vector3(-1.6, 0, 9.0)]
-const EVERY := 35.0
+const EVERY := 120.0
 
 var spot := 0
 
@@ -32,7 +32,7 @@ func lift() -> void:
 	_busy = true
 	_crab.visible = true
 	var player := MobyDeep.player_near(self)
-	if player != null: # It faces whoever it is.
+	if player != null: # It faces the player.
 		var to := to_local(player.global_position)
 		_crab.rotation.y = atan2(to.x, to.z)
 	sound("moby_deep_crab", Vector3(0, 0.1, 0), -2.0)
@@ -40,7 +40,7 @@ func lift() -> void:
 	tween.tween_property(_hat, ^"position", Vector3(-0.16, 0.42, -0.12), 0.55)
 	tween.parallel().tween_property(_hat, ^"rotation:x", -0.7, 0.55)
 	tween.set_trans(Tween.TRANS_SINE)
-	for i: int in 3: # It does not care for this.
+	for i: int in 3: # It lifts its claws.
 		tween.tween_property(_crab, ^"position:y", 0.105, 0.14)
 		tween.tween_property(_crab, ^"position:y", 0.075, 0.14)
 	tween.tween_interval(0.9)
@@ -49,7 +49,7 @@ func lift() -> void:
 	tween.tween_callback(func() -> void:
 		_busy = false
 		_crab.visible = false
-		_wait = minf(_wait, 8.0))
+		_wait = minf(_wait, 60.0))
 
 
 func _process(delta: float) -> void:

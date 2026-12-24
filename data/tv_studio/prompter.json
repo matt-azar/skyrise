@@ -1,113 +1,101 @@
 {
   "stories": [
     {"id": "top", "slug": "GOOD EVENING", "blocks": [
-      {"say": "Good evening. It is almost six o'clock.", "again": "Good evening, again. It is almost six o'clock."},
+      {"say": "Good evening. It is almost six o'clock."},
       {"say": "This is Evening Edition, on Channel 45."},
-      {"say": "I am sitting in for the regular anchor."},
-      {"say": "The regular anchor is sitting in for someone else."},
+      {"say": "I am sitting in for Walter Kemp, who is on vacation until Monday."},
       {"cue": "page"},
-      {"say": "Tonight: a bridge, a lost umbrella, and the weather."},
-      {"say": "The weather is dusk.", "watching": 2},
-      {"say": "First, a word about the chair."},
-      {"say": "It was adjusted this afternoon. It should fit you now."},
-      {"ask": "Does the chair fit?", "answers": [
-        ["It does.", "Good. We measured the last one twice."],
-        ["Not quite.", "You will grow into it. They all did."]],
-        "silence": "No answer. We will leave it as it is."},
+      {"say": "Tonight: work on the Eastway Bridge, nine thousand lost umbrellas, and the weather."},
+      {"say": "First, the transit strike is over."},
+      {"say": "Union and city negotiators shook hands at four this afternoon."},
+      {"ask": "OPERATOR: Is the type big enough?", "answers": [
+        ["Yes.", "OPERATOR: Good. Going on."],
+        ["It's small.", "OPERATOR: Sorry, this is as big as it goes."]],
+        "silence": "OPERATOR: Going on."},
       {"cue": "page"},
-      {"say": "Our top story is next. Please look up when you are ready."},
-      {"say": "Thank you. That was very natural.", "watching": 3}
+      {"say": "Trains will run a normal schedule tomorrow morning."},
+      {"say": "Fares stay where they are until January."}
     ]},
     {"id": "bridge", "slug": "THE BRIDGE", "blocks": [
-      {"say": "City engineers finished counting the Eastway Bridge today."},
-      {"say": "The bridge has six lanes. This matches last year."},
-      {"say": "Traffic was light in both directions.", "again": "Traffic was light in all three directions."},
+      {"say": "City engineers finished inspecting the Eastway Bridge today."},
+      {"say": "They found rust on two of the main cables."},
+      {"say": "The bridge is safe to use, the city says."},
       {"cue": "page"},
-      {"say": "\"It goes right across,\" said a spokesman. \"We walked it to be sure.\""},
-      {"say": "He was asked what is on the other side."},
-      {"say": "He said it looked like this side, but later.", "watching": 4},
+      {"say": "Two of the six lanes will close at night, starting Sunday."},
+      {"say": "The work will take until October."},
       {"cue": "look"},
-      {"say": "You can see the bridge from the window behind you."},
-      {"say": "You do not need to turn around."},
-      {"ask": "Did you turn around?", "answers": [
-        ["No.", "Viewers appreciate that."],
-        ["Yes.", "Then you saw the lights. They were for you."]],
-        "silence": "That is what the spokesman said, too."},
+      {"ask": "Ad lib. Pick one.", "answers": [
+        ["Leave early.", "Drivers should allow an extra twenty minutes."],
+        ["Take the train.", "The Sixth Avenue line runs all night."]],
+        "silence": "Drivers should allow an extra twenty minutes."},
       {"cue": "page"},
-      {"say": "The bridge will be counted again next year."}
+      {"say": "The bridge was last painted in 1958."}
     ]},
     {"id": "lost", "slug": "LOST AND FOUND", "blocks": [
       {"say": "The city's lost property office moved to a larger building this week."},
       {"say": "It now holds nine thousand umbrellas."},
-      {"say": "One of them is green. It has been described as hard to see."},
+      {"say": "Most of them are black."},
       {"cue": "page"},
-      {"say": "Also handed in: one glove, one trumpet, and a set of keys."},
-      {"say": "The keys are on a brass ring. They are warm."},
-      {"say": "The tag has an address on it. It is this address.", "watching": 5},
-      {"ask": "Are they your keys?", "answers": [
-        ["They might be.", "Come and try them. Every door has been oiled."],
-        ["No, I have mine.", "Check again. We will wait."]],
-        "silence": "We will hold them for thirty days. It has been twenty-nine."},
+      {"say": "Also on the shelves: one trumpet, a wedding dress, and forty-one sets of false teeth."},
+      {"say": "Clerks keep each item for ninety days."},
+      {"say": "After that it is sold."},
+      {"ask": "Ad lib. Pick one.", "answers": [
+        ["I lost one last week.", "I lost one last week, so I will be in line on Saturday."],
+        ["Label yours.", "The clerks suggest a name and a phone number on the handle."]],
+        "silence": "The clerks suggest a name and a phone number on the handle."},
       {"cue": "page"},
-      {"say": "The office closes at six. There is still time.", "again": "The office closes at six. There is always time."}
+      {"say": "The office is on West 34th Street. It is open until six on weekdays and noon on Saturday."}
     ]},
     {"id": "windows", "slug": "THE WINDOW WASHERS", "blocks": [
-      {"say": "Now, a story from close to home."},
-      {"say": "Window washers reached the top of this building on Tuesday."},
+      {"say": "Now, a story from our own building."},
+      {"say": "Window washers reached the top on Tuesday."},
       {"say": "They started in the spring."},
       {"cue": "page"},
-      {"say": "They cleaned both sides of the glass on forty-four floors."},
-      {"say": "On the forty-fifth, they only did the outside.", "watching": 6},
-      {"say": "\"There was somebody at the desk,\" said one. \"We did not want to interrupt.\"",
-        "again": "\"There was somebody at the desk,\" said one. \"Same person as last time.\""},
+      {"say": "Four people clean both sides of the glass, floor by floor."},
+      {"say": "They use dish soap and about two hundred gallons of water a day."},
+      {"say": "\"The west side is the worst,\" said Al Romero, who has done it for eleven years. \"That's the river.\""},
       {"cue": "look"},
-      {"say": "They waved. They would like to know if you saw them."},
-      {"ask": "Did you see them?", "answers": [
-        ["I waved back.", "They said you did. They were very pleased."],
-        ["I didn't see anyone.", "They said that, too."]],
-        "silence": "They said you were concentrating."},
+      {"ask": "Ad lib. Pick one.", "answers": [
+        ["I couldn't do it.", "I could not do that job. I get dizzy on a stepladder."],
+        ["They did ours Monday.", "They did our windows on Monday, and we can see New Jersey again."]],
+        "silence": "We thank them."},
       {"cue": "page"},
-      {"say": "The washers start down again on Monday."}
+      {"say": "The washers start again from the bottom on Monday."}
     ]},
     {"id": "sports", "slug": "SCORES", "blocks": [
-      {"say": "In sports, the home team played at home."},
-      {"say": "The visitors did not visit."},
-      {"say": "The score was four to nothing. The crowd stayed for the nothing."},
+      {"say": "In sports, the home team won, four to nothing."},
+      {"say": "All four runs came in the third inning."},
+      {"say": "It was their sixth win in a row."},
       {"cue": "page"},
-      {"say": "In arcade news, the high score stands for another night."},
-      {"say": "It belongs to Ivy. All of them belong to Ivy.", "watching": 7},
-      {"say": "She was not available for comment. She had the headphones on."},
+      {"say": "In bowling, Marge Tully of Astoria rolled a 279 at the city finals."},
+      {"say": "She takes home a trophy and a set of luggage."},
       {"cue": "page"},
-      {"say": "In swimming, everybody got out safely.", "again": "In swimming, almost everybody got out."},
-      {"say": "Now you say something about the ball game."},
-      {"ask": "", "answers": [
-        ["What a finish.", "What a finish. Couldn't have said it better."],
-        ["I missed it.", "It is on tape. Everything is on tape."]],
-        "silence": "Strong words. Thank you."}
+      {"say": "In swimming, the Harbor Mile was called off because of fog."},
+      {"say": "It will be held next Saturday instead."},
+      {"ask": "Ad lib. Pick one.", "answers": [
+        ["What a game.", "I was there for the third inning. It was loud."],
+        ["I missed it.", "I missed it. We will show the tape at eleven."]],
+        "silence": "We will show the tape at eleven."}
     ]},
     {"id": "kicker", "slug": "AND FINALLY", "blocks": [
       {"say": "And finally tonight, a dog in Queens has learned to work an elevator."},
-      {"say": "Biscuit, who is four, only presses one button."},
-      {"say": "His owner says he will not get out at any other floor."},
+      {"say": "Biscuit, who is four, lives on the sixth floor."},
+      {"say": "He presses the button for the lobby with his nose."},
       {"cue": "smile"},
-      {"say": "Asked which floor, his owner went quiet."},
-      {"say": "Biscuit is in our lobby now. He is a very good dog.", "watching": 9,
-        "again": "Biscuit is in our stairwell now. He is a very good dog."},
+      {"say": "His owner, Ruth Alvarez, says he will not press any other button."},
+      {"say": "She found him in the lobby twice last week, waiting for the mail carrier."},
       {"cue": "page"},
-      {"say": "You may have heard him earlier."},
-      {"say": "He sat down when he got to you. He does not do that for everyone."}
+      {"say": "The building has asked her to keep the apartment door shut."},
+      {"say": "Biscuit gets a biscuit for each ride down."}
     ]},
     {"id": "signoff", "slug": "SIGN-OFF", "blocks": [
       {"say": "That is Evening Edition for tonight."},
-      {"say": "The time is almost six o'clock."},
+      {"say": "The weather is next, and after that Two on the Aisle."},
       {"cue": "page"},
-      {"say": "On behalf of everyone here at Channel 45, thank you for watching.", "watching": 2},
-      {"say": "On behalf of everyone watching, thank you for being here.", "watching": 1},
+      {"say": "Walter Kemp will be back on Monday."},
       {"cue": "look"},
-      {"say": "You read that very well. You did not skip anything."},
-      {"say": "Most people skip this part."},
-      {"say": "Put your pages down when you are ready. Leave the lamp on."},
-      {"say": "Good night, and stay with us.", "again": "Good night. Stay with us.", "watching": 1}
+      {"say": "For everyone here at Channel 45, thank you for watching."},
+      {"say": "Good night."}
     ]}
   ]
 }

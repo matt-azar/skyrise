@@ -3,13 +3,10 @@ extends Prop
 ## leaves. Its origin is on the ground under the whale's breast, and it hums.
 
 const HUM := "loop_moby_bower_hum"
-const LONG_ENOUGH := 20.0 # Seconds before the ear is full of it.
 const WEST := -7.9
 const EAST := 7.9
 const NORTH := -3.6
 const SOUTH := 6.4
-
-var inside := 0.0 ## Seconds the visitor has been in here.
 
 var _hum: AudioStreamPlayer3D
 
@@ -55,19 +52,14 @@ func holds(at: Vector3) -> bool:
 	return at.x > WEST and at.x < EAST and at.z > NORTH and at.z < SOUTH and at.y > -1.0 and at.y < 5.0
 
 
-## "By that humming, we, too, who look on the loom are deafened; and only when we
-## escape it shall we hear the thousand voices that speak through it."
+## It hums only while the visitor is inside.
 func _listen() -> void:
 	var player := MobyBower.player_of(self)
 	if player == null:
 		return
 	var at := to_local(player.global_position)
 	if holds(at):
-		inside += 0.25
 		if not _hum.playing:
 			_hum.play(randf() * 3.0)
-	elif inside > 0.0:
+	elif _hum.playing:
 		_hum.stop()
-		if inside > LONG_ENOUGH:
-			sound("moby_bower_voices", Vector3(clampf(at.x, WEST, EAST), 1.6, 2.9), -9.0)
-		inside = 0.0

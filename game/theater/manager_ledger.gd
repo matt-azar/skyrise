@@ -10,8 +10,8 @@ const PIXELS := Vector2(760, 1013)
 const DAYS: Array[String] = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
 const MONTHS: Array[String] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 const PRICES: Array[Array] = [[1927, "$0.35"], [1942, "$0.50"], [1955, "$0.90"], [1968, "$1.75"], [1979, "$3.50"], [1990, "$6.50"], [2003, "$9.00"], [2014, "$12.00"], [2023, "$15.00"]]
-const REMARKS: Array[String] = ["Rain.", "Snow to the knees. Sold.", "House dark. Sold anyway.", "Exact change.", "Nobody at the window. Sold.",
-	"Power out. Sold.", "Sold before we opened.", "Coat checked.", "No change given.", "Stayed for the last reel.", "Elevator was not called.", "Fog."]
+const REMARKS: Array[String] = ["Rain.", "Snow, eight inches.", "Fog.", "Exact change.", "Paid in nickels.", "Power out until 9:00.",
+	"Elevator out of order.", "Coat checked.", "New belt on projector.", "Heat wave.", "Ticket roll changed.", "Carpet cleaned."]
 
 ## The pair of pages that is open, from 0.
 var spread := 0
@@ -121,11 +121,11 @@ static func entry(night: int) -> Array[String]:
 	var remark := ""
 	var chance := hash(night * 7919)
 	if night == nights() - 1:
-		remark = "Not torn yet."
+		remark = "Tonight."
 	elif night == 0:
-		remark = "Opening night!"
+		remark = "Opening night."
 	elif when[1] == 12 and when[2] == 31:
-		remark = "Sold at midnight."
+		remark = "New Year's Eve."
 	elif chance % 11 == 0:
 		remark = REMARKS[(chance / 11) % REMARKS.size()]
 	return ["%s %s %d" % [DAYS[posmod(number + 4, 7)], MONTHS[when[1] - 1], when[2]], "1", "F 9", price, remark]
@@ -160,7 +160,7 @@ func _paint(on: Control) -> void:
 		var shown := mini(ROWS, nights() - first)
 		for i: int in shown:
 			var words := entry(first + i)
-			# The same hand, all these years. Only the ink changes.
+			# The same hand, in slightly different ink.
 			var ink := Color.from_hsv(0.61 + 0.03 * sin((first + i) / 90.0), 0.6, 0.3 + 0.06 * sin((first + i) * 1.7))
 			for j: int in 5:
 				ManagerSheet.text(on, words[j], Vector2(x + COLUMNS[j] + sin((first + i) * 3.1 + j) * 2.0, TOP + i * LINE + 23), "hand", 31, ink)

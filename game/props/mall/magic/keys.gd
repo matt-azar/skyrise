@@ -2,7 +2,7 @@ extends Prop
 ## The key cabinet. Take a key from its hook, or hang the one you are carrying.
 
 const Kit := preload("res://game/props/mall/magic/kit.gd")
-const HOOKS: Array[String] = ["FOUNTAIN", "MUZAK", "LOCKER 6", "SANTA'S BOX", "ROOF", "LEVEL 15", "LEVEL 16", "LEVEL 17", "LEVEL 18", "SPARE", "SPARE'S SPARE", "NO IDEA"]
+const HOOKS: Array[String] = ["FOUNTAIN", "MUZAK", "LOCKER 6", "SANTA'S BOX", "ROOF", "LEVEL 15", "LEVEL 16", "LEVEL 17", "LEVEL 18", "SPARE", "BASEMENT", "UNKNOWN"]
 const EMPTY := 8 # Level 18's key is out. Its hook is still swinging.
 
 var taken: Array[int] = [EMPTY]
@@ -61,10 +61,10 @@ func _touch(number: int, player: Player) -> void:
 		taken.erase(number)
 		sound("mall_magic_keys", Vector3.ZERO, -12.0, 1.2)
 	elif number == EMPTY and taken.has(number):
-		Captions.say(self, "Somebody has it out. The hook is still swinging.")
+		Captions.say(self, "This key is signed out.")
 	elif not taken.has(number):
 		taken.append(number)
-		var held := Held.new(StringName("mall_key:%d" % number), "Key: " + HOOKS[number].capitalize().replace("S B", "s B").replace("S S", "s S"), Vector3(0.05, 0.015, 0.08))
+		var held := Held.new(StringName("mall_key:%d" % number), "Key: " + HOOKS[number].capitalize().replace("S B", "s B"), Vector3(0.05, 0.015, 0.08))
 		var shape := part(key_mesh(number), Vector3(0, 0.008, 0), held)
 		shape.rotation.x = -PI / 2.0
 		shape.scale = Vector3.ONE * 1.5
@@ -74,7 +74,7 @@ func _touch(number: int, player: Player) -> void:
 		hands.take(held)
 		sound("mall_magic_keys", Vector3.ZERO, -10.0)
 	else:
-		Captions.say(self, "You have it somewhere.")
+		Captions.say(self, "This hook is empty.")
 	_show_keys()
 
 

@@ -65,7 +65,7 @@ func _ready() -> void:
 	handle("Take a log", Vector3(0.5, 0.45, 0.5), Vector3(1.42, 0.24, 0.30), _on_basket)
 	handle("Warm your hands", Vector3(1.7, 0.25, 0.3), Vector3(0, 1.28, 0.22), func(_player: Player) -> void:
 		_warmed += 1
-		Captions.say(self, ["Your fingers come back one at a time.", "“To enjoy bodily warmth, some small part of you must be cold.” The window has your back.", "It smokes. Everything in this house has been a little smoked, the painting most."][_warmed % 3] as String))
+		Captions.say(self, ["The fire is hot.", "“To enjoy bodily warmth, some small part of you must be cold.”", "The chimney smokes a little."][_warmed % 3] as String))
 
 
 func capture() -> Variant:
@@ -93,12 +93,12 @@ func _on_fire(player: Player) -> void:
 		Hands.of(player).discard()
 		fuel = 1.0
 		sound("moby_inn_log", FIRE, -4.0)
-		Captions.say(self, "It takes it.")
+		Captions.say(self, "The log catches.")
 	elif Hands.has(self, "shavings"):
 		Hands.of(player).discard()
 		fuel = minf(fuel + 0.35, 1.25)
 		sound("moby_inn_blaze", FIRE, -4.0)
-		Captions.say(self, "All that planing, up the chimney in a breath.")
+		Captions.say(self, "The shavings burn up at once.")
 	else:
 		Captions.say(self, "There are logs in the basket.")
 

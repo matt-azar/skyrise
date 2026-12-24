@@ -141,14 +141,14 @@ func use(player: Player) -> void:
 	var facts: Dictionary = SeaLife.species()[species]
 	match seen.problem:
 		"far":
-			Captions.say(self, "Too far off to be sure.")
+			Captions.say(self, "It is too far away.")
 		"dark":
-			Captions.say(self, "Too dark to be sure.")
+			Captions.say(self, "It is too dark.")
 		"hidden":
 			Captions.say(self, "Something is in the way.")
 		_:
 			if found(species):
-				Captions.say(self, "Already marked." if species == NAMELESS else "%s. Already marked." % facts.name)
+				Captions.say(self, "This one is already marked." if species == NAMELESS else "%s. Already marked." % facts.name)
 			else:
 				mark(player, species)
 
@@ -159,9 +159,9 @@ func mark(player: Player, species: String) -> void:
 	_print()
 	Sounds.play(player.camera, "aquarium_stamp", Vector3(0, -0.2, -0.3), -6.0)
 	if species == NAMELESS:
-		Captions.say(self, "25.")
+		Captions.say(self, "25. It has no name on the card.")
 	elif is_full():
-		Captions.say(self, "%s. That is all twenty-four. Show the desk." % SeaLife.species()[species].name, 6.0)
+		Captions.say(self, "%s. Your card is full. Show it at the desk." % SeaLife.species()[species].name, 6.0)
 	else:
 		Captions.say(self, "%d. %s" % [int(SeaLife.species()[species].number), SeaLife.species()[species].name])
 	_raise(player)

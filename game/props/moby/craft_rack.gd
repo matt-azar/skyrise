@@ -16,7 +16,7 @@ func _ready() -> void:
 	for i: int in 2:
 		handle("Read the marks", Vector3(1.0, 1.6, 0.2), Vector3(-0.85 + 1.7 * i, 1.3, 0.12), func(_player: Player) -> void:
 			sound("moby_craft_tongs", Vector3(0, 1.4, 0.1), -12.0, 0.8)
-			Captions.say(self, "Queequeg's, Tashtego's and Daggoo's. Each knows his own by the wear of his hands." if i == 0 else "Spares, and a lance. All sharp, all oiled, all waiting."))
+			Captions.say(self, "These are Queequeg's, Tashtego's and Daggoo's harpoons." if i == 0 else "Three spare harpoons and a lance."))
 	var ship := Pequod.of(self)
 	if ship != null:
 		ship.restored.connect(func() -> void:
@@ -39,9 +39,9 @@ func _use(player: Player) -> void:
 		Hands.of(player).discard()
 		hung = true
 		sound("moby_craft_rack", Vector3(0, 1.2, 0.1), -4.0)
-		Captions.say(self, "It hangs with the others, and looks no different. That is a compliment.", 4.0)
+		Captions.say(self, "Your harpoon hangs with the others.", 4.0)
 	else:
-		Captions.say(self, "Room for one more. The forge is lit.")
+		Captions.say(self, "There is room for one more harpoon here. The forge is lit.")
 	_show()
 
 

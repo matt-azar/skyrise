@@ -23,7 +23,7 @@
     {"id": "intake", "name": "Intake", "at": [8.45, 2.7, 7.55], "aim": [14.0, 1.1, 3.5]},
     {"id": "sickbay", "name": "Sickbay", "at": [32.55, 2.7, -1.65], "aim": [27.8, 1.1, -6.3]},
     {"id": "classroom", "name": "Classroom", "at": [33.45, 2.7, -10.95], "aim": [39.5, 1.1, -6.3]},
-    {"id": "a_street", "name": "A street", "at": [23.05, 2.5, 0.75], "aim": [34.3, 1.1, 0.0]},
+    {"id": "a_street", "name": "Street set", "at": [23.05, 2.5, 0.75], "aim": [34.3, 1.1, 0.0]},
     {"id": "dorm_south", "name": "Dorm south", "at": [45.55, 2.7, 1.65], "aim": [34.3, 1.1, 7.6]},
     {"id": "rec_room", "name": "Rec room", "at": [19.55, 2.7, 20.55], "aim": [14.0, 1.1, 17.5]},
     {"id": "chapel", "name": "Chapel", "at": [14.55, 2.7, 21.45], "aim": [11.5, 1.1, 23.5]},

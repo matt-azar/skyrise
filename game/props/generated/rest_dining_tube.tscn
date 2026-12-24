@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1528e7002957e173abce343113fc72a5 as 3cd7c8c1e93251016132842e31cfc961
+
+[ext_resource type="Script" path="res://game/props/restaurant/dining/tube.gd" id="ext_1"]
+
+[node name="RestDiningTube" type="StaticBody3D" unique_id=1115507707]
+script = ExtResource("ext_1")

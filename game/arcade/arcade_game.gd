@@ -14,8 +14,8 @@ enum State {TITLE, PLAYING, OVER}
 const TICK := 1.0 / 60.0
 const KEPT := 5
 const OVER_SECONDS := 1.5
-## Scores already on every machine. Somebody was good at all of them.
-const STRANGER := "IVY"
+## The players whose scores are already on the machines.
+const HOUSE: Array[String] = ["DEB", "RAY", "MJT", "ANN", "KAZ", "LOU", "SAL"]
 
 var size := Vector2i(320, 240)
 var detail := 1
@@ -130,7 +130,7 @@ func bank_score() -> void:
 func table() -> Array:
 	var result := []
 	for i: int in 3:
-		result.append([STRANGER, par * (3 - i) / 3 / 10 * 10])
+		result.append([HOUSE[(title.length() + i) % HOUSE.size()], par * (3 - i) / 3 / 10 * 10])
 	for mine: int in scores:
 		result.append(["YOU", mine])
 	result.sort_custom(func(a: Array, b: Array) -> bool: return a[1] > b[1])

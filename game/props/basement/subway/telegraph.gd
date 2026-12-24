@@ -1,13 +1,13 @@
 extends Prop
-## A Morse key, a sounder and a paper tape. Someone at the other end reads it.
+## A Morse key, a sounder and a paper tape. Each word gets a short answer.
 
 const CODE: Dictionary[String, String] = {".-": "A", "-...": "B", "-.-.": "C", "-..": "D", ".": "E", "..-.": "F", "--.": "G", "....": "H", "..": "I", ".---": "J",
 	"-.-": "K", ".-..": "L", "--": "M", "-.": "N", "---": "O", ".--.": "P", "--.-": "Q", ".-.": "R", "...": "S", "-": "T", "..-": "U", "...-": "V", ".--": "W",
 	"-..-": "X", "-.--": "Y", "--..": "Z", ".----": "1", "..---": "2", "...--": "3", "....-": "4", ".....": "5", "-....": "6", "--...": "7", "---..": "8", "----.": "9", "-----": "0"}
 const DOT := 0.09
 const LONG := 0.22 ## A press at least this long is a dash.
-const ANSWERS: Dictionary[String, String] = {"SOS": "ALL WELL HERE", "HI": "HELLO AGAIN", "HELLO": "HELLO AGAIN", "TRAIN": "ON TIME", "WHO": "SAME AS YOU", "WHERE": "BELOW", "E": "PRACTISE", "T": "PRACTISE"}
-const OTHERS: Array[String] = ["RECEIVED", "SAY AGAIN", "ONE MORE STOP", "KEEP THE LAMPS LIT", "NOT YET"]
+const ANSWERS: Dictionary[String, String] = {"SOS": "ALL WELL HERE", "HI": "HELLO", "HELLO": "HELLO", "TRAIN": "ON TIME", "WHO": "HARBOR END", "WHERE": "HARBOR END", "E": "SAY AGAIN", "T": "SAY AGAIN"}
+const OTHERS: Array[String] = ["RECEIVED", "SAY AGAIN", "LINE CLEAR", "STAND BY"]
 
 var tape := ""
 

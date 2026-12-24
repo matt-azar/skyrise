@@ -6,7 +6,7 @@ extends Control
 const SIZE := Vector2(900, 1273)
 const EDGE := 78.0
 const STAMPS: Array[Dictionary] = [
-	{"text": "APPROVED"}, {"text": "DENIED"}, {"text": "PENDING"}, {"text": "SORRY"}, {"text": ""},
+	{"text": "APPROVED"}, {"text": "DENIED"}, {"text": "PENDING"}, {"text": "RECEIVED"}, {"text": ""},
 ]
 const INKS: Array[Color] = [Color("a8362b"), Color("2b4a86"), Color("3c6b3c")]
 const PER_PAGE := 4
@@ -68,7 +68,7 @@ func _draw_form() -> void:
 			var text := typing + "_" if i == current else answer
 			if answer == "-" and i != current:
 				text = ""
-				_words("left blank, on purpose", "hand", 34, Vector2(EDGE + 44, y - 2), 700, Color(WaitingKit.PEN, 0.6))
+				_words("Left blank", "hand", 34, Vector2(EDGE + 44, y - 2), 700, Color(WaitingKit.PEN, 0.6))
 			var points := 46
 			while points > 24 and Lettering.font("hand").get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x > SIZE.x - EDGE * 2 - 50:
 				points -= 2
@@ -87,14 +87,14 @@ func _draw_form() -> void:
 					draw_polyline(PackedVector2Array([box.position + Vector2(-2, 12), box.position + Vector2(10, 27), box.position + Vector2(36, -12)]), WaitingKit.PEN, 5.0, true)
 				y += 41
 			if answer == "-":
-				_words("left blank, on purpose", "hand", 34, Vector2(EDGE + 480, y - 60), 340, Color(WaitingKit.PEN, 0.6))
+				_words("Left blank", "hand", 34, Vector2(EDGE + 480, y - 60), 340, Color(WaitingKit.PEN, 0.6))
 			y += 22
 	if form == "2" and first > 0 or form == "1":
 		_words(facts.foot, "serif", 22, Vector2(EDGE, 1196), SIZE.x - EDGE * 2, Color(WaitingKit.INK, 0.7), HORIZONTAL_ALIGNMENT_CENTER)
 
 
 func _draw_card() -> void:
-	_head("Likeness", "Form 6")
+	_head("Photograph", "Form 6")
 	var frame := Rect2(EDGE + 92, 250, 560, 560)
 	draw_rect(frame.grow(12), Color("d5cbb2"))
 	if picture != null:
@@ -102,24 +102,24 @@ func _draw_card() -> void:
 	else:
 		draw_rect(frame, Color("93aeb0"))
 	var y := 860.0
-	for line: Array in [["Name", String(memory.get("name", "The applicant"))], ["Height", String(memory.get("height", "As shown"))], ["Number", "%d" % int(memory.get("number", 0))], ["Features", "Waiting"]]:
+	for line: Array in [["Name", String(memory.get("name", "The applicant"))], ["Height", String(memory.get("height", "Not measured"))], ["Number", "%d" % int(memory.get("number", 0))], ["Taken", "Room A"]]:
 		_words(line[0], "serif", 30, Vector2(EDGE + 92, y), 200, Color(WaitingKit.INK, 0.75))
 		_words(line[1], "hand", 46, Vector2(EDGE + 270, y - 12), 480, WaitingKit.PEN)
 		y += 62
-	_words("Do not smile. Do not not smile.", "serif", 22, Vector2(EDGE, 1196), SIZE.x - EDGE * 2, Color(WaitingKit.INK, 0.7), HORIZONTAL_ALIGNMENT_CENTER)
+	_words("Attach to Form 1. Do not bend.", "serif", 22, Vector2(EDGE, 1196), SIZE.x - EDGE * 2, Color(WaitingKit.INK, 0.7), HORIZONTAL_ALIGNMENT_CENTER)
 
 
 func _draw_stamps() -> void:
-	_head("Outcomes and Witness", "Form 12")
-	_words("Stamps. All three.", "serif_bold", 31, Vector2(EDGE, 210), 700, WaitingKit.INK)
+	_head("Stamps and Witness", "Form 12")
+	_words("Stamp once with each: Approved, Denied, Pending.", "serif_bold", 31, Vector2(EDGE, 210), 700, WaitingKit.INK)
 	draw_rect(Rect2(EDGE, 262, SIZE.x - EDGE * 2, 540), Color(WaitingKit.INK, 0.6), false, 2.0)
 	for mark: Array in memory.get("stamps", []):
 		print_mark(self, int(mark[0]), INKS[int(mark[1])], Vector2(float(mark[2]) * SIZE.x, 262 + float(mark[3]) * 540), float(mark[4]))
-	_words("Witness. Living.", "serif_bold", 31, Vector2(EDGE, 834), 700, WaitingKit.INK)
+	_words("Witness (any living thing)", "serif_bold", 31, Vector2(EDGE, 834), 700, WaitingKit.INK)
 	draw_rect(Rect2(EDGE, 886, SIZE.x - EDGE * 2, 270), Color(WaitingKit.INK, 0.6), false, 2.0)
 	if memory.get("witness", false):
 		leaf(self, Vector2(SIZE.x * 0.56, 1024), 0.32, Color("3c5a3c"))
-	_words("The witness need not sign. The witness need not know.", "serif", 22, Vector2(EDGE, 1196), SIZE.x - EDGE * 2, Color(WaitingKit.INK, 0.7), HORIZONTAL_ALIGNMENT_CENTER)
+	_words("The reviewer will cross out the two stamps that do not apply.", "serif", 22, Vector2(EDGE, 1196), SIZE.x - EDGE * 2, Color(WaitingKit.INK, 0.7), HORIZONTAL_ALIGNMENT_CENTER)
 
 
 func _draw_receipt() -> void:
@@ -127,16 +127,16 @@ func _draw_receipt() -> void:
 	_head("Receipt", "Form 0")
 	var matter := String(memory.get("matter", ""))
 	if matter in ["", "-"]:
-		matter = "(Not stated. We didn't ask twice.)"
+		matter = "Not stated"
 	var y := 250.0
-	y += _words("HELD" if held else "RETURNED TO OWNER, STAMPED", "bold", 58, Vector2(EDGE, y), SIZE.x - EDGE * 2, Color("a8481f")) + 30
+	y += _words("HELD" if held else "RETURNED TO APPLICANT", "bold", 58, Vector2(EDGE, y), SIZE.x - EDGE * 2, Color("a8481f")) + 30
 	y += _words(matter, "hand", 62, Vector2(EDGE + 20, y), SIZE.x - EDGE * 2 - 40, WaitingKit.PEN) + 40
-	for line: Array in [["For", String(memory.get("name", "The applicant"))], ["Drawer", "%d" % int(memory.get("number", 0)) if held else "None"], ["Until", "Asked for" if held else "You like"], ["Fee", "Nothing. Paid."]]:
+	for line: Array in [["For", String(memory.get("name", "The applicant"))], ["Drawer", "%d" % int(memory.get("number", 0)) if held else "None"], ["Until", "Collected" if held else "Returned"], ["Fee", "$0.00, paid"]]:
 		_words(line[0], "serif", 34, Vector2(EDGE, y), 200, Color(WaitingKit.INK, 0.75))
 		_words(line[1], "typed", 36, Vector2(EDGE + 190, y), 560, WaitingKit.INK)
 		y += 62
 	y += 34
-	_words("You don't need to keep this. We keep the other half." if held else "You did all the right things in the right order. Nobody can take that off you.", "serif", 34, Vector2(EDGE, y), SIZE.x - EDGE * 2, WaitingKit.INK)
+	_words("Show this receipt at window 4 to collect the folder. We keep a copy." if held else "All forms in this folder are complete. Bring it with you if you file again.", "serif", 34, Vector2(EDGE, y), SIZE.x - EDGE * 2, WaitingKit.INK)
 	print_mark(self, 2 if held else 0, INKS[1 if held else 2], Vector2(620, 1090), -0.16)
 
 
@@ -160,7 +160,7 @@ static func print_mark(on: CanvasItem, which: int, ink: Color, at: Vector2, turn
 	on.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
-## A leaf pressed to the page: half of it took, and half of it didn't.
+## The print of a leaf.
 static func leaf(on: CanvasItem, at: Vector2, turn: float, ink: Color) -> void:
 	on.draw_set_transform(at, turn, Vector2.ONE)
 	var outline := PackedVector2Array()

@@ -234,12 +234,6 @@ def radio_phone_tone():
     return mix(1.5, (0, decay(band(noise(0.05), 800, 3000), 0.02), 0.9), (0.3, shape(sine(350, 1.1) + sine(440, 1.1), 0.01, 0.3), 0.22))
 
 
-def radio_phone_four():
-    """A line with nothing on the other end. Near the close, someone sets something down."""
-    air = band(noise(5.0), 300, 1400) * 0.12 + sine(60, 5.0) * 0.05
-    return shape(mix(5.0, (0, air, 1), (3.4, ring(1350, GLASS, 0.4), 0.18), (3.44, ring(300, WOOD, 0.1), 0.25)), 0.4, 0.8)
-
-
 def loop_radio_hold():
     """Hold music: a small waltz for electric piano and vibes, heard down a wire."""
     chords = [(48, 64, 67), (45, 60, 64), (50, 65, 69), (43, 62, 65), (52, 67, 71), (45, 61, 67), (50, 65, 69), (43, 59, 65)]
@@ -506,15 +500,6 @@ def loop_radio_lonely():
     return band(echo_loop(play(piano, notes, 72, 27), 2.0, 0.5, 2500), 180, 3000)
 
 
-def radio_breath():
-    n = int(2.0 * RATE)
-    t = np.linspace(0, 1, n)
-    x = dice.uniform(-1, 1, n)
-    into = band(x, 700, 2600) * np.sin(np.pi * t) ** 2
-    out = band(dice.uniform(-1, 1, n), 350, 1500) * np.sin(np.pi * t) ** 1.5 * (1 - 0.4 * t)
-    return mix(5.2, (0.1, into, 0.7), (2.3, out, 1))
-
-
 def radio_far_phone():
     t = times(2.0)
     bell = sum(np.sin(2 * np.pi * f * t) * w for f, w in ((1180, 1), (1420, 0.8), (2960, 0.3))) * (0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 20 * t)))
@@ -527,17 +512,6 @@ def radio_patch_in():
 
 def radio_patch_out():
     return mix(0.25, (0, decay(band(noise(0.2), 600, 4000), 0.04), 0.8), (0.03, ring(520, METAL, 0.15, 0.03), 0.3))
-
-
-def radio_other_room():
-    """Heard down a wire: a door, steps that cross a room and stop, a chair, then a cord being plugged in."""
-    def step(loud):
-        return decay(band(noise(0.25), 90, 900), 0.09) * loud + mix(0.25, (0.07, decay(band(noise(0.1), 400, 2500), 0.03), 0.3 * loud))
-    door = mix(1.6, *[(0.05 * i, decay(sine(330 + 14 * i, 0.09), 0.08), 0.1) for i in range(12)], (0.75, decay(band(noise(0.5), 60, 700), 0.16), 1.4))
-    chair = decay(band(noise(0.5), 200, 1500), 0.3) * 0.5 + mix(0.5, (0.1, decay(sine(slide(420, 300, 0.3), 0.3), 0.2), 0.15))
-    steps = [(2.4 + 0.72 * i + dice.uniform(-0.03, 0.03), step(1), 0.35 + 0.08 * i) for i in range(9)]
-    x = mix(15.0, (0.4, door, 0.8), *steps, (9.8, chair, 0.9), (12.6, radio_patch_in(), 0.8))
-    return room(x, 1.3, 0.5, 2500, tail=False) + band(noise(15.0), 100, 900) * 0.02
 
 
 def loop_radio_drip():
@@ -571,16 +545,6 @@ def radio_vend():
 
 def radio_keypad():
     return shape(sine(1850, 0.07), 0.002, 0.02)
-
-
-def loop_radio_locker():
-    t = times(8)
-    return (sine(98, 8) + 0.5 * sine(98.5, 8) + 0.3 * sine(147, 8)) * (0.75 + 0.25 * np.sin(2 * np.pi * t / 4)) + 0.2 * sine(294, 8) * (0.5 + 0.5 * np.sin(2 * np.pi * t / 8)) ** 2
-
-
-def radio_locker_knock():
-    k = ring(150, METAL, 0.4, 0.04) + 1.2 * decay(band(noise(0.4), 80, 900), 0.06)
-    return mix(1.4, (0, k, 1), (0.28, k, 0.8), (0.56, k, 0.9))
 
 
 def radio_card():
@@ -808,11 +772,6 @@ def radio_applause():
 
 def radio_applause_polite():
     return room(_drama_claps(3.2, 7, 0.2, 1.5), 0.8, 0.35, 5000)
-
-
-def radio_applause_one():
-    claps = [(at, decay(band(noise(0.08), 700, 2600), 0.035, 0.001), loud) for at, loud in ((0.1, 1), (0.62, 0.9), (1.15, 0.7), (1.75, 0.35))]
-    return room(mix(2.3, *claps), 1.0, 0.45, 4000)
 
 
 def radio_seat():

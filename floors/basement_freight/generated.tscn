@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 6164ccd8535eddfbd963d6dcaef7e09b as 9009b5f2e791ad13626a57e5f6e64655
+; built from 53e434c3775bfe0209273798a3837bfe as b6c40587326c1283ecdf8ff3d16d827e
 
 [ext_resource type="Material" path="res://art/materials/basement_concrete.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/basement_floor.tres" id="ext_2"]
@@ -3488,7 +3488,7 @@ height = 0.4
 [node name="SignLost" parent="Props" unique_id=1386698395 instance=ExtResource("ext_118")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.86, 2, 9.6)
 text = "LOST AND FOUND"
-small = "RED LINE.  DO NOT FOLLOW IT PAST AISLE 11"
+small = "RED LINE"
 width = 2.0
 height = 0.46
 board = "#9c3527"
@@ -3828,7 +3828,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.
 [node name="SignTower" parent="Props" unique_id=673381770 instance=ExtResource("ext_118")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 3, 1.42)
 text = "TOWER MAIL"
-small = "SORT BY FLOOR.  WHEN IN DOUBT, NO SUCH FLOOR"
+small = "SORT BY FLOOR"
 width = 2.6
 height = 0.46
 
@@ -4012,7 +4012,7 @@ goods = "voss"
 [node name="SignCage" parent="Props" unique_id=1386359305 instance=ExtResource("ext_118")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.8, 2.7, 16.14)
 text = "REGISTERED"
-small = "SIGN IN.  SIGN OUT.  COUNT YOUR FINGERS"
+small = "SIGN IN.  SIGN OUT"
 width = 2.0
 height = 0.4
 
@@ -4149,7 +4149,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.1, 0, 7)
 [node name="SignDead" parent="Props" unique_id=1386399399 instance=ExtResource("ext_118")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.2, 2.2, 1.44)
 text = "NO SUCH FLOOR"
-small = "THIRTEEN THROUGH TWENTY-ONE  ·  HALVES  ·  BELOW"
+small = "UNDELIVERABLE MAIL"
 width = 3.2
 height = 0.6
 
@@ -4723,7 +4723,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.4
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.14, 0.7, -8)
 
 [node name="EastCrates" parent="Props" unique_id=159474455 instance=ExtResource("ext_55")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9, 0, -28.6)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.3, 0, -28.5)
 
 [node name="EastDrums_1_1" parent="Props" unique_id=1155493824 instance=ExtResource("ext_59")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -21.2)
@@ -4847,7 +4847,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, -29.5)
 [node name="SignNowhere" parent="Props" unique_id=1862047857 instance=ExtResource("ext_118")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2.1, -5.62)
 text = "NO SUCH FLOOR"
-small = "NOTHING COMES BACK FROM HERE.  DO NOT ASK"
+small = "UNDELIVERABLE PARCELS"
 width = 1.9
 height = 0.42
 board = "#9c3527"
@@ -4866,7 +4866,7 @@ width = 1.7
 height = 0.3
 
 [node name="NoteBelt" parent="Props" unique_id=551954213 instance=ExtResource("ext_14")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.05, 1.45, -10.66)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -10.515)
 text = "basement_freight/belt_rules"
 standing = true
 
@@ -4914,7 +4914,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.5, 0, -8.5)
 
 [node name="ClaimsBenchC" parent="Props" unique_id=1154550820 instance=ExtResource("ext_33")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -16.6, 0, 0.85)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -17.95, 0, 0.85)
 
 [node name="ClaimsColumn" parent="Props" unique_id=1205493359 instance=ExtResource("ext_50")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.4, 0, -9.6)
@@ -4937,7 +4937,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0, -8.2)
 [node name="SignWindow" parent="Props" unique_id=856728081 instance=ExtResource("ext_118")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.8, 2.78, -6)
 text = "LOST AND FOUND"
-small = "RING ONCE.  HAVE YOUR TICKET READY"
+small = "RING ONCE FOR SERVICE"
 width = 2.6
 height = 0.5
 
@@ -5001,7 +5001,7 @@ transform = Transform3D(0.34202015, 0, -0.9396926, 0, 1, 0, 0.9396926, 0, 0.3420
 transform = Transform3D(-0.34202012, 0, -0.9396926, 0, 1, 0, 0.9396926, 0, -0.34202012, -21.05, 0.76, -4.3)
 
 [node name="IntakeCartons" parent="Props" unique_id=1376082782 instance=ExtResource("ext_40")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.6, 0, -11.9)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -23.35, 0, -11.2)
 
 [node name="IntakeCoats" parent="Props" unique_id=1441291902 instance=ExtResource("ext_92")]
 transform = Transform3D(-0.76604444, 0, -0.64278764, 0, 1, 0, 0.64278764, 0, -0.76604444, -20.6, 0, 0.6)
@@ -5088,13 +5088,13 @@ transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.939
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -23.3, 0, -22.2)
 
 [node name="TicketCoat" parent="Props" unique_id=1081935987 instance=ExtResource("ext_48")]
-transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -21.6, 0.76, -26.3)
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -20.92, 0.74, -26.6)
 number = "2266"
 
 [node name="SignOversize" parent="Props" unique_id=745064592 instance=ExtResource("ext_118")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18, 3.1, -13.14)
 text = "OVERSIZE"
-small = "IF IT DID NOT FIT, IT IS HERE"
+small = "LARGE ITEMS"
 width = 2.4
 height = 0.5
 
@@ -6449,7 +6449,7 @@ painted = true
 
 [node name="SignBehind" parent="Props" unique_id=29930915 instance=ExtResource("ext_118")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.5, 1.6, -29.86)
-text = "NOT ON THE PLAN"
+text = "AISLE 12"
 height = 0.34
 ink = "d8d2c0"
 font = "hand"
@@ -7661,7 +7661,7 @@ goods = "theater"
 [node name="SignWare" parent="Props" unique_id=1387078408 instance=ExtResource("ext_118")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.14, 3.4, 6.9)
 text = "WAREHOUSE"
-small = "LOOK UP.  LOOK BOTH WAYS.  SOUND HORN"
+small = "FORKLIFTS.  SOUND HORN AT DOORS"
 width = 3.4
 height = 0.7
 
@@ -7877,7 +7877,7 @@ text = "basement_freight/letters"
 [node name="SignLetters" parent="Props" unique_id=1032115132 instance=ExtResource("ext_118")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 51, 6.15, 8.72)
 text = "SPARE LETTERS"
-small = "FOR THE ROOF.  DO NOT SPELL ANYTHING ELSE"
+small = "FOR THE ROOF SIGN"
 width = 3.0
 height = 0.5
 
@@ -7903,7 +7903,7 @@ mark = "MUSEUM"
 [node name="CrateB" parent="Props" unique_id=655525657 instance=ExtResource("ext_54")]
 transform = Transform3D(-0.9945219, 0, -0.104528435, 0, 1, 0, 0.104528435, 0, -0.9945219, 50.4, 0, 7.8)
 inside = "brick"
-mark = "THIS SIDE DOWN"
+mark = "THIS SIDE UP"
 
 [node name="CrateC" parent="Props" unique_id=655525658 instance=ExtResource("ext_54")]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 55.6, 0, 7.6)
@@ -7918,7 +7918,7 @@ mark = "EMPTY"
 [node name="CrateE" parent="Props" unique_id=655525660 instance=ExtResource("ext_54")]
 transform = Transform3D(0.10452842, 0, -0.9945219, 0, 1, 0, 0.9945219, 0, 0.10452842, 56.7, 0, -1.2)
 inside = "bones"
-mark = "9 OF 8"
+mark = "9 OF 9"
 
 [node name="UnderCrates" parent="Props" unique_id=1314162216 instance=ExtResource("ext_55")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 56.4, 0, 5)
@@ -7944,7 +7944,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.4, 0, 7)
 [node name="SignCrates" parent="Props" unique_id=84243419 instance=ExtResource("ext_118")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 52.9, 2.35, 8.86)
 text = "UNOPENED"
-small = "ASK FIRST.  OR USE THE CROWBAR"
+small = "CROWBAR ON THE WALL"
 width = 1.8
 height = 0.4
 
@@ -7991,7 +7991,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 32, 
 
 [node name="DockBrickWords" parent="Props" unique_id=222187459 instance=ExtResource("ext_118")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 32, 1.55, 21.85)
-text = "THERE WAS A STREET HERE"
+text = "CLOSED 1938"
 width = 2.2
 ink = "ddd6c4"
 font = "hand"
@@ -8217,7 +8217,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 57.6
 transform = Transform3D(-0.34202012, 0, -0.9396926, 0, 1, 0, 0.9396926, 0, -0.34202012, 54.75, 0.76, 12.2)
 
 [node name="DockoffPlant" parent="Props" unique_id=959690051 instance=ExtResource("ext_141")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.9, 0, 14.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.8, 0, 14.75)
 
 [node name="DockoffCoats" parent="Props" unique_id=944381086 instance=ExtResource("ext_92")]
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 57.3, 0, 9.8)

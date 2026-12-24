@@ -132,7 +132,7 @@ func _finish() -> void:
 	for pots: Node in get_parent().get_children():
 		if pots is MobyTownPots:
 			(pots as Prop).sound("moby_town_hiss", MobyTownPots.POTS.clam, -4.0)
-	Captions.say(self, "Into the pot with it. The chowder is surpassingly excellent." if made_times == 1 else "Into the pot. There is always room for more.")
+	Captions.say(self, "Into the pot with it. The chowder is surpassingly excellent." if made_times == 1 else "Into the pot with it.")
 	added.clear()
 	_blows = 0
 	_busy = false

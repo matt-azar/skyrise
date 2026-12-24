@@ -1,20 +1,19 @@
 extends Prop
-## Six staff lockers. Five open. Number four is locked, and not from out here.
+## Six staff lockers. Five open, and number four is locked.
 
 const WIDE := 0.34
 const TALL := 1.66
 const FRONT := 0.225
 const LOCKED := 3
-const KNOCKS := 3
 
-const NAMES: Array[String] = ["MARROW", "FENN", "OSTRANDER", "", "TILLEY", "IVY"]
+const NAMES: Array[String] = ["MARROW", "FENN", "OSTRANDER", "", "TILLEY", "REYES"]
 const SEEN: Array[String] = [
-	"Del's coat. A tram ticket in the pocket, one way.",
-	"An umbrella, dry. A hard hat, scuffed on the inside.",
-	"Four identical brown ties. The fifth hook is bare.",
+	"A coat, with a tram ticket in the pocket.",
+	"An umbrella and a hard hat.",
+	"Four brown ties on hooks.",
 	"",
-	"Empty, except for a smell of oranges.",
-	"Very clean. A name tag with your handwriting on it.",
+	"The locker is empty.",
+	"A pair of galoshes and a thermos.",
 ]
 
 var open_ones: Array = []
@@ -22,8 +21,6 @@ var open_ones: Array = []
 var _hinges: Array[Node3D] = []
 var _handles: Array[Interactable] = []
 var _looks: Array[Interactable] = []
-var _tries := 0
-var _busy := false
 
 
 func _ready() -> void:
@@ -47,7 +44,6 @@ func _ready() -> void:
 		else:
 			_looks.append(null)
 	_make_photo()
-	loop("loop_radio_locker", Vector3((LOCKED - 2.5) * WIDE, 1.1, 0), -21.0, 3.2).play()
 	_show(true)
 
 
@@ -70,23 +66,12 @@ func _on_door(_player: Player, which: int) -> void:
 
 
 func _try_lock() -> void:
-	if _busy:
-		return
-	_tries += 1
 	var hinge := _hinges[LOCKED]
 	sound("radio_big_switch", hinge.position, -16.0, 1.9)
 	var shake := create_tween()
 	for way: float in [0.012, -0.006, 0.008, 0.0]:
 		shake.tween_property(hinge, "rotation:y", -way, 0.05)
-	if _tries == 1:
-		Captions.say(self, "Locked. The latch is on the inside.")
-	elif _tries == KNOCKS:
-		_busy = true
-		await get_tree().create_timer(2.2, false).timeout
-		sound("radio_locker_knock", hinge.position + Vector3(0.17, 0.1, -0.1), 0.0)
-		Captions.say(self, "Three knocks, from inside.")
-		_tries = 1
-		_busy = false
+	Captions.say(self, "It's locked.")
 
 
 func _show(instant := false) -> void:
@@ -111,15 +96,13 @@ func _make_photo() -> void:
 		canvas.draw_rect(Rect2(20, 190, 440, 130), Color("8a5a34"))
 		canvas.draw_circle(Vector2(390, 80), 34, Color("f0d090"))
 		canvas.draw_rect(Rect2(70, 60, 8, 180), Color("5a3a26")) # The mast.
-		for i: int in 6: # Five people. Six shadows.
-			var x := 130.0 + i * 52.0
+		for i: int in 5:
+			var x := 140.0 + i * 58.0
 			canvas.draw_line(Vector2(x, 262), Vector2(x - 46, 306), Color("4a2e1c"), 13)
-			if i == 4:
-				continue
-			var tall: float = 74.0 + [0, 14, 6, 18, 0, 9][i]
-			canvas.draw_rect(Rect2(x - 13, 262 - tall, 26, tall), Color(["3a4a4c", "a04a28", "5a4030", "d8c090", "", "35302c"][i]))
+			var tall: float = 74.0 + [0, 14, 6, 18, 9][i]
+			canvas.draw_rect(Rect2(x - 13, 262 - tall, 26, tall), Color(["3a4a4c", "a04a28", "5a4030", "d8c090", "35302c"][i]))
 			canvas.draw_circle(Vector2(x, 262 - tall - 14), 13, Color("d8a878"))
-		BackRoomArt.write(canvas, "All six of us!  June 74", Vector2(240, 348), 34, Color("25356b"), "hand"), 0.12)
+		BackRoomArt.write(canvas, "The staff, June 74", Vector2(240, 348), 34, Color("25356b"), "hand"), 0.12)
 	var look := handle("Look at the photo", Vector3(0.18, 0.15, 0.03), Vector3(0, 0, 0.02), func(_player: Player) -> void:
-		Captions.say(self, "Five people under a radio mast. On the back: all six of us."), holder)
+		Captions.say(self, "The five people who worked here in June 1974, under the mast."), holder)
 	look.name = "Photo"

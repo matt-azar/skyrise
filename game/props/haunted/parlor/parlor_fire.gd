@@ -1,9 +1,7 @@
 class_name HauntedParlorFire
 extends Prop
-## The parlor's fireplace, to light and to put out. It burns blue while a spirit
-## is in the room: during a séance, or for a moment by itself.
+## The parlor's fireplace, to light and to put out.
 
-const GROUP := &"haunted_parlor_fire"
 const HEARTH := Vector3(0, 0.16, 0.2)
 const REACH := 16.0
 
@@ -16,20 +14,10 @@ var _crackle: AudioStreamPlayer3D
 var _handle: Interactable
 var _embers: StandardMaterial3D
 var _heat := 0.0
-var _cold := 0.0
-var _blue_for := 0.0
 var _clock := 0.0
 
 
-## Turns the parlor's fire blue for some seconds.
-static func turn_blue(from: Node, seconds: float) -> void:
-	var fire := from.get_tree().get_first_node_in_group(GROUP) as HauntedParlorFire
-	if fire != null and fire.lit:
-		fire._blue_for = maxf(fire._blue_for, seconds)
-
-
 func _ready() -> void:
-	add_to_group(GROUP)
 	remember()
 	_embers = StandardMaterial3D.new()
 	_embers.albedo_color = Color("241812")
@@ -50,7 +38,6 @@ func _ready() -> void:
 	_glow = lamp(Vector3(0, 0.6, 0.8), HauntedFlame.WARM, 0.0, 4.6)
 	_crackle = loop("loop_hotel_fire", HEARTH, -9.0, 11.0)
 	_handle = handle("", Vector3(0.8, 0.66, 0.1), Vector3(0, 0.42, 0.42), func(_by: Player) -> void: set_lit(not lit, true))
-	HauntedHouse.behind_back(self, 47.0, Vector3(0, 0.5, 0.4), func() -> void: turn_blue(self, 14.0))
 	set_lit(lit)
 	_heat = 1.0 if lit else 0.0
 
@@ -74,9 +61,7 @@ func restore(state: Variant) -> void:
 
 func _process(delta: float) -> void:
 	_clock += delta
-	_blue_for = maxf(_blue_for - delta, 0.0)
 	_heat = move_toward(_heat, 1.0 if lit else 0.0, delta * 0.5)
-	_cold = move_toward(_cold, 1.0 if _blue_for > 0.0 else 0.0, delta * 0.6)
 	var house := HauntedHouse.of(self)
 	var near := _heat > 0.01 and (house == null or house.distance(global_position) < REACH)
 	if near != _crackle.playing:
@@ -87,8 +72,6 @@ func _process(delta: float) -> void:
 		return
 	var flicker := 0.85 + 0.09 * sin(_clock * 11.0) + 0.06 * sin(_clock * 17.3 + 1.0) + 0.06 * sin(_clock * 4.1)
 	_flames.scale = Vector3(lerpf(0.7, 1.0, _heat), maxf(_heat, 0.02), 1.0)
-	_paint.set_shader_parameter(&"cold", _cold)
 	_glow.light_energy = 1.2 * _heat * flicker
-	_glow.light_color = HauntedFlame.WARM.lerp(HauntedFlame.COLD, _cold)
-	_embers.emission = Color(1.0, 0.3, 0.06).lerp(Color(0.1, 0.3, 1.0), _cold)
+	_embers.emission = Color(1.0, 0.3, 0.06)
 	_embers.emission_energy_multiplier = _heat * 0.45 * flicker

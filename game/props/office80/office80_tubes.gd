@@ -118,46 +118,6 @@ static func contents(reply: Dictionary) -> Held:
 	return Office80TubeThings.make(reply.thing, reply.sheet) if not String(reply.thing).is_empty() else Office80Sheets.hold(reply.sheet)
 
 
-## What the worn label does to things sent there.
-static func change(thing: Held) -> Held:
-	var was := OfficePaper.sheet_of(thing)
-	var changed: Dictionary = data().changed
-	if was.is_empty():
-		for child: Node in thing.get_children(): # Now left-handed.
-			if child is Node3D and not child is CollisionObject3D:
-				(child as Node3D).transform = Transform3D(Basis.from_scale(Vector3(-1, 1, 1))) * (child as Node3D).transform
-		thing.data["changed"] = not bool(thing.data.get("changed", false))
-		var on_use := thing.on_use
-		if thing.verb.is_empty() and not on_use.is_valid():
-			thing.verb = "Look closer"
-			var line: String = (changed.captions as Array).pick_random()
-			thing.on_use = func(player: Player) -> void: Captions.say(player, line)
-		return thing
-	var now := was.duplicate(true)
-	now.pages = _swap(now.pages, changed.swaps)
-	(now.pages as Array).append([{"gap": 40}, {"hand": (changed.notes as Array).pick_random(), "color": "3a3f3a"}])
-	var paper := Office80Sheets.hold(now)
-	paper.data["changed"] = true
-	thing.free()
-	return paper
-
-
-static func _swap(value: Variant, swaps: Array) -> Variant:
-	if value is String:
-		var text: String = value
-		for pair: Array in swaps:
-			text = text.replace(pair[0], pair[1])
-		return text
-	if value is Array:
-		return (value as Array).map(func(item: Variant) -> Variant: return _swap(item, swaps))
-	if value is Dictionary:
-		var swapped := {}
-		for key: String in value:
-			swapped[key] = value[key] if key in ["color", "paper", "ink"] else _swap(value[key], swaps)
-		return swapped
-	return value
-
-
 ## For saves: a capsule as plain data. Paper and the network's own small things
 ## survive. Anything else becomes a receipt for it.
 static func pack(capsule: Office80Capsule) -> Dictionary:
@@ -175,7 +135,7 @@ static func pack(capsule: Office80Capsule) -> Dictionary:
 	else:
 		packed["sheet"] = {"name": "receipt", "style": "typed", "size": [0.15, 0.11], "pages": [[
 				{"title": "AEROTUBE RECEIPT", "points": 44}, {"line": 1}, {"text": "1 " + thing.title.to_lower()},
-				{"text": "Collected while you were away."}, {"hand": "you signed for it"}]]}
+				{"text": "Removed from the basket after hours. Ask at the mail room."}]]}
 	return packed
 
 

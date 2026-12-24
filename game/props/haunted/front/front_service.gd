@@ -64,7 +64,7 @@ func _draw() -> void:
 func _list() -> Control:
 	var sheet := _paper("The Order of Service")
 	var house := HauntedHouse.of(self)
-	HauntedFrontKit.write(sheet, "Seven of the family have not left. Each wants one small thing.", "serif", 32, INK, Rect2(60, 132, 990, 50), HORIZONTAL_ALIGNMENT_CENTER)
+	HauntedFrontKit.write(sheet, "Seven of the household are still here. What each one wants is written below.", "serif", 32, INK, Rect2(60, 132, 990, 50), HORIZONTAL_ALIGNMENT_CENTER)
 	var y := 204.0
 	for id: String in HauntedHouse.data().spirits:
 		var spirit := HauntedHouse.spirit(id)
@@ -82,9 +82,9 @@ func _list() -> Control:
 		y += 152.0
 	var foot := "When a spirit is at rest, its candle lights. When all seven are lit, hold the wake."
 	if house != null and house.is_at_peace():
-		foot = "The wake was held. Everyone came. Thank you."
+		foot = "The wake has been held."
 	HauntedFrontKit.write(sheet, foot, "serif", 34, INK, Rect2(80, y + 14, 950, 100), HORIZONTAL_ALIGNMENT_CENTER)
-	HauntedFrontKit.write(sheet, "They are shy. Every elevator door has a spirit lantern beside it. Turn its shutter.", "serif", 28, INK.lightened(0.2), Rect2(80, y + 112, 950, 74), HORIZONTAL_ALIGNMENT_CENTER)
+	HauntedFrontKit.write(sheet, "Some things here show only by green light. Take a spirit lantern from beside the elevator and turn its shutter.", "serif", 28, INK.lightened(0.2), Rect2(80, y + 112, 950, 74), HORIZONTAL_ALIGNMENT_CENTER)
 	return sheet
 
 

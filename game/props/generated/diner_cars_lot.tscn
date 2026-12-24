@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from fabad1b53c5aa5012163cc9a9e913735 as 997e8da993a87db61a4788d61717df59
+
+[ext_resource type="Script" path="res://game/props/diner/cars_lot.gd" id="ext_1"]
+
+[node name="DinerCarsLot" type="StaticBody3D" unique_id=706645406]
+script = ExtResource("ext_1")

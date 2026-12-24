@@ -1,5 +1,5 @@
 extends RadioFoley
-## A small door in a frame, going nowhere. It creaks, knocks, slams and locks.
+## A small door in a frame. It creaks, knocks, slams and locks.
 
 const LEAF := Vector3(0.7, 1.52, 0.04)
 const SILL := 0.24
@@ -81,7 +81,7 @@ func perform(effect: String) -> void:
 func _use_leaf() -> void:
 	if is_locked:
 		sound("radio_rattle", Vector3(0, 1.0, 0), -2.0)
-		Captions.say(self, "Locked. You can see round it on both sides.")
+		Captions.say(self, "The door is bolted.")
 		var tween := create_tween()
 		for i: int in 5:
 			tween.tween_property(_hinge, "rotation:y", -0.012 * (i % 2), 0.045)

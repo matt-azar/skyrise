@@ -3,8 +3,8 @@ extends GymRingProp
 ## Something to take from a hook, a shelf or a stack: gloves, hand wraps, a
 ## blanket or ballet shoes. Put away by using the same place again.
 
-const WRAPPING: Array[String] = ["Loop over the thumb. Three times round the wrist.", "Three times round the knuckles. Spread your fingers.", "Between the fingers, one, two, three. Back to the wrist.",
-		"Your hands feel like somebody else's. Somebody better."]
+const WRAPPING: Array[String] = ["Loop it over the thumb, then three times round the wrist.", "Go three times round the knuckles.", "Go between the fingers and back to the wrist.",
+		"Your hands are wrapped."]
 
 @export_enum("gloves", "wraps", "blanket", "shoes") var what := "gloves"
 @export var color := "#e4572e r0.34"
@@ -76,7 +76,7 @@ func _item() -> Held:
 			_blanket(item)
 			item.verb = "Hold it closer"
 			item.pose = Transform3D(Basis.from_euler(Vector3(0.35, 0.2, 0)), Vector3(0.12, -0.36, -0.5))
-			item.on_use = func(by: Player) -> void: Captions.say(by, "It smells of lavender and lost property.", 3.0)
+			item.on_use = func(by: Player) -> void: Captions.say(by, "It smells of lavender.", 3.0)
 		"shoes":
 			var pair := Node3D.new()
 			pair.position.y = 0.05
@@ -85,7 +85,7 @@ func _item() -> Held:
 			_shoes(pair)
 			item.verb = "Read inside"
 			item.pose = Transform3D(Basis.from_euler(Vector3(0.4, 0.3, 0)), Vector3(0.14, -0.26, -0.45))
-			item.on_use = func(by: Player) -> void: Captions.say(by, "\"N. Fenn, size 7. Not for the trampoline.\"", 3.5)
+			item.on_use = func(by: Player) -> void: Captions.say(by, "\"N. Fenn, size 7.\"", 3.5)
 	return item
 
 

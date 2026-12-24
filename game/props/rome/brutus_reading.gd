@@ -6,7 +6,7 @@ extends Prop
 const LINES: Array[String] = ["“Brutus, thou sleep’st: awake and see thyself.”", "“Shall Rome, &c.”", "“Speak, strike, redress!”"]
 const ROWS: Array[float] = [0.29, 0.47, 0.64]
 const ENDS: Array[String] = ["stand under one man’s awe?", "mend her gutters?", "have her supper?", "sleep soundly?"]
-const REPLIES: Array[String] = ["", "It fits. The next paper on the desk would agree.", "It fits. Portia would like to know too.", "It fits, for everyone but one."]
+const REPLIES: Array[String] = ["", "It fits.", "It fits.", "It fits."]
 const LOW := Transform3D(Basis.IDENTITY, Vector3(0.05, 0.012, 0.05))
 
 var seat: PropStation

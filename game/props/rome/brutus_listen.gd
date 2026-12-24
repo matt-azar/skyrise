@@ -8,8 +8,8 @@ const TURN := 42.0
 const NARROW := 17.0 # How far from a sound it fades away.
 const RUMOUR := 0
 const SOUNDS: Array[String] = ["loop_rome_brutus_rumour", "loop_rome_brutus_cart", "loop_rome_brutus_doves", "loop_rome_brutus_smith", "loop_rome_brutus_broom"]
-const NAMES: Array[String] = ["(Something. The wind, or a great many people.)", "(A cart, going down the hill.)", "(Doves, under the roof.)", "(A smith, early at work.)", "(Somebody sweeping a step.)"]
-const WRONG: Array[String] = ["", "A cart. Lucius hears that one too.", "Doves. There is no news in doves.", "A smith. He is making something with a point.", "Somebody sweeping, for the procession."]
+const NAMES: Array[String] = ["(The wind, or a crowd a long way off.)", "(A cart, going down the hill.)", "(Doves, under the roof.)", "(A smith, early at work.)", "(Somebody sweeping a step.)"]
+const WRONG: Array[String] = ["", "That was a cart.", "That was doves.", "That was a smith.", "That was somebody sweeping."]
 ## Where each sound comes from in the three hearings, in degrees to the right.
 const PLACES: Array[Array] = [[22, -48, -14, 54, -31], [-40, 47, 8, -12, 29], [36, -52, -26, 12, -4]]
 const LOUD: Array[float] = [-3.0, -8.0, -13.0] # The rumour, fainter each time.
@@ -98,7 +98,7 @@ func _pressed(event: InputEvent) -> void:
 ## Says that the sound faced now is the one.
 func choose() -> void:
 	if _named < 0:
-		Captions.say(self, "Nothing there but the door.", 2.0)
+		Captions.say(self, "There is no sound from that side.", 2.0)
 	elif _named != RUMOUR:
 		Captions.say(self, WRONG[_named], 3.0)
 	else:
@@ -123,7 +123,7 @@ func choose() -> void:
 func _finished() -> void:
 	times += 1
 	if station_.in_use():
-		Captions.say(self, "And now there is nothing. It is too early for a fray. She heard it all the same.", 5.0)
+		Captions.say(self, "The noise has stopped.", 5.0)
 	await get_tree().create_timer(4.5, false).timeout
 	Rome.play(self, "2.4")
 	station_.leave()

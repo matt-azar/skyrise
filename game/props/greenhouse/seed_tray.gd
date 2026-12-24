@@ -25,4 +25,4 @@ func _ready() -> void:
 				sprouts.leaf(Flora.aim(top.lerp(at, pair * 0.28), heading + side + pair * 90.0, 28.0), size, size * 0.62, 35.0, green, Color(0, 0, 0, 0), [0.2, 0.9, 1.0, 0.7, 0.1], 10.0, 0.4)
 	part(sprouts.mesh(), Vector3.ZERO)
 	handle("Look closer", Vector3(0.24, 0.1, 0.24), Vector3(0, 0.06, 0), func(_player: Player) -> void:
-		Captions.say(self, "Nine cells, eight seedlings. The ninth is thinking about it."))
+		Captions.say(self, "Nine cells and eight seedlings."))

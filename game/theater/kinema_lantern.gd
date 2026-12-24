@@ -23,7 +23,7 @@ const SLIDES: Array[Array] = [
 	["comet", 0, Color(0.6, 0.68, 0.75), "The Great Comet of 1881"],
 	["skeleton", 1, Color(1.0, 0.86, 0.6), "Death Takes Off His Head, 1659. Turn the handle."],
 	["eclipse", 0, Color(0.68, 0.75, 0.7), "The Total Eclipse of 1878"],
-	["room", 0, Color(0.5, 0.5, 0.6), "A room. The slide has no label."],
+	["room", 0, Color(0.5, 0.5, 0.6), "A room with chairs"],
 	["", 2, Color(1.0, 0.6, 0.4), "A chromatrope. Turn the handle."],
 ]
 

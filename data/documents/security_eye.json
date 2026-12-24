@@ -18,22 +18,16 @@
      "text": "1. Look at every floor once an hour."
     },
     {
-     "text": "2. If a chair has moved, write it down. If it moves back, write that down too."
+     "text": "2. Write down any picture that has changed since the last hour."
     },
     {
      "text": "3. Pictures show each floor as it was last left."
     },
     {
-     "text": "4. Print anything you can't explain. Pin it up downstairs."
+     "text": "4. Print anything that needs a guard to go and look. Pin it up downstairs."
     },
     {
-     "text": "5. Somebody has to watch the watcher. See camera \"The Eye\"."
-    },
-    {
-     "gap": 10
-    },
-    {
-     "hand": "6. Wave back.   Ivy"
+     "text": "5. Do not leave the desk until the next watch has arrived."
     }
    ]
   ]
@@ -64,7 +58,7 @@
   ]
  },
  "unexplained": {
-  "name": "list of the unexplained",
+  "name": "list for the next round",
   "style": "typed",
   "size": [
    0.2,
@@ -73,31 +67,25 @@
   "pages": [
    [
     {
-     "title": "Not yet explained"
+     "title": "Check on the next round"
     },
     {
      "line": true
     },
     {
-     "text": "Office, front desk. Lamp on. Lamp off. Nobody."
+     "text": "Office, front desk. The lamp was left on overnight."
     },
     {
-     "text": "Hotel, second gallery. One more door than on the plan."
+     "text": "Hotel, second gallery. The plan is missing a door."
     },
     {
-     "text": "Pool. Wet footprints, going in."
+     "text": "Pool. The floor by the steps is wet."
     },
     {
-     "text": "Yellow rooms. Counted them. Counted them again."
+     "text": "Yellow rooms. The picture is too dark to see the far wall."
     },
     {
-     "text": "Aquarium. The octopus looks at the camera."
-    },
-    {
-     "gap": 10
-    },
-    {
-     "hand": "That one is just an octopus.   Oda"
+     "text": "Aquarium. The camera over the octopus tank needs its lens cleaned."
     }
    ]
   ]

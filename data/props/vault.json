@@ -40,7 +40,7 @@
     "vault_teller": {"merge": true, "script": "res://game/props/basement/vault/teller.gd", "boxes": [
       {"size": [2, 2.5, 0.6], "at": [0, 0, -0.05], "material": "none"},
       {"size": [2, 1.04, 0.5], "at": [0, 0, -0.08], "material": "hotel_marble_cream", "solid": false},
-      {"size": [2, 0.18, 0.54], "at": [0, 0, -0.08], "material": "marble_black", "solid": false},
+      {"size": [2, 0.18, 0.54], "at": [0.0015, 0, -0.08], "material": "marble_black", "solid": false},
       {"size": [1.5, 0.6, 0.03], "at": [0, 0.28, 0.18], "material": "marble_green", "solid": false},
       {"size": [2, 0.05, 0.66], "at": [0, 1.04, -0.04], "material": "marble_black", "solid": false},
       {"size": [0.44, 0.02, 0.16], "at": [0, 1.09, 0.16], "material": "vault_bronze", "solid": false},
@@ -126,25 +126,25 @@
       {"size": [22, 0.5, 0.34], "at": [0, 6.1, 3.3], "material": "hotel_plaster", "solid": false},
       {"size": [22, 0.5, 0.34], "at": [0, 6.1, 5.5], "material": "hotel_plaster", "solid": false},
       {"size": [22, 0.5, 0.34], "at": [0, 6.1, 7.7], "material": "hotel_plaster", "solid": false},
-      {"size": [0.12, 0.05, 15.4], "at": [-11, 6.02, 0], "material": "vault_bronze", "solid": false},
-      {"size": [0.12, 0.05, 15.4], "at": [-8.8, 6.02, 0], "material": "vault_bronze", "solid": false},
-      {"size": [0.12, 0.05, 15.4], "at": [-6.6, 6.02, 0], "material": "vault_bronze", "solid": false},
-      {"size": [0.12, 0.05, 15.4], "at": [-4.4, 6.02, 0], "material": "vault_bronze", "solid": false},
-      {"size": [0.12, 0.05, 15.4], "at": [-2.2, 6.02, 0], "material": "vault_bronze", "solid": false},
-      {"size": [0.12, 0.05, 15.4], "at": [0, 6.02, 0], "material": "vault_bronze", "solid": false},
-      {"size": [0.12, 0.05, 15.4], "at": [2.2, 6.02, 0], "material": "vault_bronze", "solid": false},
-      {"size": [0.12, 0.05, 15.4], "at": [4.4, 6.02, 0], "material": "vault_bronze", "solid": false},
-      {"size": [0.12, 0.05, 15.4], "at": [6.6, 6.02, 0], "material": "vault_bronze", "solid": false},
-      {"size": [0.12, 0.05, 15.4], "at": [8.8, 6.02, 0], "material": "vault_bronze", "solid": false},
-      {"size": [0.12, 0.05, 15.4], "at": [11, 6.02, 0], "material": "vault_bronze", "solid": false},
-      {"size": [22, 0.05, 0.12], "at": [0, 6.07, -7.7], "material": "vault_bronze", "solid": false},
+      {"size": [0.12, 0.05, 15.4], "at": [-11, 6.02, 0.0015], "material": "vault_bronze", "solid": false},
+      {"size": [0.12, 0.05, 15.4], "at": [-8.8, 6.02, 0.0015], "material": "vault_bronze", "solid": false},
+      {"size": [0.12, 0.05, 15.4], "at": [-6.6, 6.02, 0.0015], "material": "vault_bronze", "solid": false},
+      {"size": [0.12, 0.05, 15.4], "at": [-4.4, 6.02, 0.0015], "material": "vault_bronze", "solid": false},
+      {"size": [0.12, 0.05, 15.4], "at": [-2.2, 6.02, 0.0015], "material": "vault_bronze", "solid": false},
+      {"size": [0.12, 0.05, 15.4], "at": [0, 6.02, 0.0015], "material": "vault_bronze", "solid": false},
+      {"size": [0.12, 0.05, 15.4], "at": [2.2, 6.02, 0.0015], "material": "vault_bronze", "solid": false},
+      {"size": [0.12, 0.05, 15.4], "at": [4.4, 6.02, 0.0015], "material": "vault_bronze", "solid": false},
+      {"size": [0.12, 0.05, 15.4], "at": [6.6, 6.02, 0.0015], "material": "vault_bronze", "solid": false},
+      {"size": [0.12, 0.05, 15.4], "at": [8.8, 6.02, 0.0015], "material": "vault_bronze", "solid": false},
+      {"size": [0.12, 0.05, 15.4], "at": [11, 6.02, 0.0015], "material": "vault_bronze", "solid": false},
+      {"size": [22, 0.05, 0.12], "at": [0.0015, 6.07, -7.7], "material": "vault_bronze", "solid": false},
       {"size": [22, 0.05, 0.12], "at": [0, 6.07, -5.5], "material": "vault_bronze", "solid": false},
       {"size": [22, 0.05, 0.12], "at": [0, 6.07, -3.3], "material": "vault_bronze", "solid": false},
       {"size": [22, 0.05, 0.12], "at": [0, 6.07, -1.1], "material": "vault_bronze", "solid": false},
       {"size": [22, 0.05, 0.12], "at": [0, 6.07, 1.1], "material": "vault_bronze", "solid": false},
       {"size": [22, 0.05, 0.12], "at": [0, 6.07, 3.3], "material": "vault_bronze", "solid": false},
       {"size": [22, 0.05, 0.12], "at": [0, 6.07, 5.5], "material": "vault_bronze", "solid": false},
-      {"size": [22, 0.05, 0.12], "at": [0, 6.07, 7.7], "material": "vault_bronze", "solid": false},
+      {"size": [22, 0.05, 0.12], "at": [0.0015, 6.07, 7.7], "material": "vault_bronze", "solid": false},
       {"size": [0.6, 0.16, 0.6], "at": [-9.9, 6.42, -6.6], "material": "vault_bronze", "solid": false, "shape": "lathe", "points": [[0, 0], [0.1, 0.02], [0.24, 0.1], [0.3, 0.16]], "sides": 12},
       {"size": [0.6, 0.16, 0.6], "at": [-9.9, 6.42, -4.4], "material": "vault_bronze", "solid": false, "shape": "lathe", "points": [[0, 0], [0.1, 0.02], [0.24, 0.1], [0.3, 0.16]], "sides": 12},
       {"size": [0.6, 0.16, 0.6], "at": [-9.9, 6.42, -2.2], "material": "vault_bronze", "solid": false, "shape": "lathe", "points": [[0, 0], [0.1, 0.02], [0.24, 0.1], [0.3, 0.16]], "sides": 12},
@@ -607,7 +607,7 @@
       {"size": [0.06, 1, 0.06], "at": [-0.72, 0, 0.28], "material": "vault_walnut"},
       {"size": [0.06, 1, 0.06], "at": [0.72, 0, -0.28], "material": "vault_walnut"},
       {"size": [0.06, 1, 0.06], "at": [0.72, 0, 0.28], "material": "vault_walnut"},
-      {"size": [1.5, 0.04, 0.04], "at": [0, 0.25, 0.28], "material": "hotel_brass", "solid": false},
+      {"size": [1.5, 0.04, 0.04], "at": [0.0015, 0.25, 0.28], "material": "hotel_brass", "solid": false},
       {"size": [1.6, 0.04, 0.16], "at": [0, 1.17, -0.36], "material": "vault_walnut", "solid": false},
       {"size": [0.7, 0.03, 0.42], "at": [0, 1.09, 0.02], "material": "#e9dfc4 r0.9", "turn": [14, 0, 0], "solid": false},
       {"size": [0.72, 0.015, 0.44], "at": [0, 1.075, 0.02], "material": "#6a2a22 r0.7", "turn": [14, 0, 0], "solid": false}
@@ -696,7 +696,7 @@
       {"size": [0.038, 0.003, 0.038], "at": [0.03, 0.021, 0], "material": "#d8dad6 r0.25 m1", "solid": false, "shape": "cylinder"}
     ]},
     "vault_key_board": {"merge": true, "boxes": [
-      {"size": [1.3, 0.62, 0.03], "at": [0, 0, 0.015], "material": "vault_walnut", "solid": false},
+      {"size": [1.3, 0.62, 0.03], "at": [0, 0, 0.0135], "material": "vault_walnut", "solid": false},
       {"size": [1.36, 0.04, 0.05], "at": [0, 0.6, 0.025], "material": "hotel_brass", "solid": false},
       {"size": [1.36, 0.04, 0.05], "at": [0, -0.02, 0.025], "material": "hotel_brass", "solid": false},
       {"size": [0.05, 0.02, 0.004], "at": [-0.5, 0.14, 0.032], "material": "#e8dfc4 r0.6", "solid": false},
@@ -835,7 +835,7 @@
     ]},
     "vault_shower_stall": {"merge": true, "boxes": [
       {"size": [0.06, 2, 1.1], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.05, 1.75, 1.1], "at": [0, 0.2, 0], "material": "#b9c2b4 r0.35 m0.2", "solid": false},
+      {"size": [0.05, 1.75, 1.1], "at": [0, 0.2, 0.0015], "material": "#b9c2b4 r0.35 m0.2", "solid": false},
       {"size": [0.06, 2.05, 0.06], "at": [0, 0, -0.52], "material": "chrome", "solid": false},
       {"size": [0.06, 2.05, 0.06], "at": [0, 0, 0.52], "material": "chrome", "solid": false}
     ]},
@@ -879,7 +879,7 @@
       {"size": [0.8, 0.02, 0.03], "at": [-0.43, 2.37, 0.21], "material": "#3a423a r0.5 m0.3", "solid": false},
       {"size": [0.8, 0.02, 0.03], "at": [-0.43, 2.42, 0.21], "material": "#3a423a r0.5 m0.3", "solid": false},
       {"size": [0.8, 0.02, 0.03], "at": [-0.43, 2.47, 0.21], "material": "#3a423a r0.5 m0.3", "solid": false},
-      {"size": [1.6, 0.06, 0.9], "at": [0, 0, 0.1], "material": "basement_plate", "solid": false}
+      {"size": [1.6, 0.06, 0.9], "at": [0, 0, 0.0985], "material": "basement_plate", "solid": false}
     ]},
     "vault_generator": {"merge": true, "script": "res://game/props/basement/vault/generator.gd", "boxes": [
       {"size": [2.4, 1.3, 0.9], "at": [-0.05, 0, 0], "material": "none"},
@@ -1412,8 +1412,8 @@
       {"size": [0.16, 0.012, 0.02], "at": [-0.17, 0, 0.18], "material": "wood", "turn": [0, 35, 0], "solid": false}
     ]},
     "vault_clock_row": {"merge": true, "boxes": [
-      {"size": [2.6, 0.5, 0.04], "at": [0, 0, 0.02], "material": "#6d7a6c r0.5 m0.2", "radius": 0.01, "solid": false},
-      {"size": [2.6, 0.08, 0.05], "at": [0, 0.42, 0.025], "material": "#e2b834 r0.5", "solid": false}
+      {"size": [2.6, 0.5, 0.04], "at": [0.0015, 0, 0.02], "material": "#6d7a6c r0.5 m0.2", "radius": 0.01, "solid": false},
+      {"size": [2.6, 0.08, 0.05], "at": [0, 0.4245, 0.0235], "material": "#e2b834 r0.5", "solid": false}
     ]},
     "vault_filter": {"merge": true, "boxes": [
       {"size": [0.7, 1.5, 0.7], "at": [0, 0.2, 0], "material": "#6d7a6c r0.5 m0.2", "shape": "cylinder"},

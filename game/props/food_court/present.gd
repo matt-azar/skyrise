@@ -1,10 +1,10 @@
 extends Prop
-## A wrapped present. It is polite to shake it and rude to open it.
+## A wrapped present to shake.
 
 @export var paper := "#58b8d8 r0.4"
 @export var ribbon := "#f0b040 r0.4"
 @export var size := Vector3(0.3, 0.2, 0.24)
-@export var says := "Something soft."
+@export var says := "It is soft."
 @export var opens := false
 
 var _parcel: Node3D

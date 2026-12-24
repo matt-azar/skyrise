@@ -27,7 +27,7 @@ const ROUNDS: Array[Array] = [
 		["school_boy", "old_cassius", "stingless", "the_cause"],
 	],
 ]
-const WRY: Array[String] = ["A cough, somewhere among the horses.", "Your own side looks at its sandals.", "It would have been a fine answer to something else.", "The bees could have done better."]
+const WRY: Array[String] = ["That does not answer him.", "That does not answer him. Your men step back.", "That answers something else.", "That does not answer him."]
 
 var post: PropStation
 var side := -1 # Whose words the player speaks. Asked first.
@@ -181,5 +181,5 @@ func _end() -> void:
 	var theirs := "stomachs" if side == 0 else "blow_wind"
 	_voice.speak(SAYS + (ours if good else theirs))
 	sound("rome_field_horn" if good else "rome_field_horn_low", Vector3.UP, -6.0)
-	post.say_hint(("They give ground. " if good else "Your standard has backed into your own drums. ") + "E: again     Esc: leave")
+	post.say_hint(("The other side gives ground. " if good else "Your side has given all its ground. ") + "E: again     Esc: leave")
 	Rome.play(self, "5.1")

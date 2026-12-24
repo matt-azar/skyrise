@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 28ef6f4c5b59714f60c146d2215219e3 as 5e758c274b052a874cd541aa5333f304
+
+[ext_resource type="Script" path="res://game/props/restaurant/kitchen/clock.gd" id="ext_1"]
+
+[node name="RestKitchenClock" type="StaticBody3D" unique_id=547363076]
+script = ExtResource("ext_1")

@@ -9,7 +9,6 @@ var lit := 0 # One bit for each lamp.
 
 var _shades: Array[MeshInstance3D] = []
 var _glow: OmniLight3D
-var _helped := false
 
 
 func _ready() -> void:
@@ -40,13 +39,7 @@ func pull(i: int) -> void:
 	lit ^= (1 << COUNT) - 1 - (1 << i)
 	sound("click", _place(i), -8.0, 1.1)
 	_show()
-	if not _helped:
-		_helped = true
-		Captions.say(self, "Every lamp but this one. They were wired by someone generous.", 4.5)
-	elif lit == 0:
-		Captions.say(self, "All dark. It took some thought.", 3.0)
-	elif lit == (1 << COUNT) - 1:
-		Captions.say(self, "All lit. Nobody has managed this before.", 3.5)
+	if lit == (1 << COUNT) - 1:
 		fact("white_room_all_lamps")
 
 

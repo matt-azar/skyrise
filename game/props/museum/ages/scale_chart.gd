@@ -37,5 +37,4 @@ func _measure(player: Player) -> void:
 	create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(_marker, "position:y", tall, 0.5)
 	sound("museum_ages_lever", Vector3(0, tall, 0), -10.0, 1.3)
 	var over := roundi((3.44 - tall) * 100.0)
-	Captions.say(self, "You are %d cm tall. The mammoth behind you has %d cm on you%s." % [
-			roundi(tall * 100.0), over, ", and it is standing up straight" if tall < 1.7 else ""])
+	Captions.say(self, "You are %d cm tall. The mammoth behind you is %d cm taller." % [roundi(tall * 100.0), over])

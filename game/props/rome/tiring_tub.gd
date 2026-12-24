@@ -17,7 +17,7 @@ func _ready() -> void:
 	_take = handle("Take the odd leg", Vector3(0.18, 0.34, 0.2), Vector3(0.17, 0.72, 0.12), func(player: Player) -> void:
 		sound("rome_tiring_tick", Vector3(0, 1, 0), -8.0, 0.5)
 		Hands.of(player).take(RomeTiringGoods.held("leg"))
-		Captions.say(self, "One turned leg. Something nearby must be standing badly."))
+		Captions.say(self, "It is one turned leg. It belongs to the bier."))
 
 
 func show_leg(there: bool) -> void:

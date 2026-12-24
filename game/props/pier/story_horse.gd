@@ -81,4 +81,4 @@ func _use(player: Player, id: String) -> void:
 		fact("pier_horse_painted")
 		sound("pier_story_far_0", Vector3(0, HEIGHT, 0), -14.0)
 		if is_instance_valid(player):
-			Captions.say(self, "It looks ready to go round.")
+			Captions.say(self, "The horse is painted.")

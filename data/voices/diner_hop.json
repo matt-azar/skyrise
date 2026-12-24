@@ -1,0 +1,143 @@
+{
+  "lines": {
+    "space_1_1": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Hello. One hamburger, French fries and a root beer float, please."
+    },
+    "space_1_2": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Hi. A hot dog with mustard, fries and a Comet Cola, please."
+    },
+    "space_1_3": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "One grilled cheese and a chocolate shake, please. Could you cut the sandwich corner to corner?"
+    },
+    "space_1_4": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "A short stack and one coffee, please."
+    },
+    "space_4_1": {
+      "voice": "am_adam",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Evening. One Comet Burger and a coffee, please. No hurry."
+    },
+    "space_4_2": {
+      "voice": "am_adam",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Cheeseburger, onion rings and a Comet Cola, please."
+    },
+    "space_4_3": {
+      "voice": "am_adam",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Two eggs on toast and a coffee, please. I've been up since four."
+    },
+    "space_4_4": {
+      "voice": "am_adam",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "One cheeseburger, a chocolate shake and apple pie. I got a raise today."
+    },
+    "space_6_1": {
+      "voice": "am_onyx",
+      "effect": "speaker",
+      "speed": 0.94,
+      "text": "Good evening, June. A burger with the works and a coffee, please. We'll split it."
+    },
+    "space_6_2": {
+      "voice": "am_onyx",
+      "effect": "speaker",
+      "speed": 0.94,
+      "text": "A grilled cheese, a coffee and the lemon pie, please."
+    },
+    "space_6_3": {
+      "voice": "am_onyx",
+      "effect": "speaker",
+      "speed": 0.94,
+      "text": "Two eggs on toast and a doughnut, please."
+    },
+    "space_6_4": {
+      "voice": "am_onyx",
+      "effect": "speaker",
+      "speed": 0.94,
+      "text": "Just a hot fudge sundae tonight, with two spoons. It's our anniversary."
+    },
+    "space_9_1": {
+      "voice": "af_sky",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Hi! A strawberry shake and fries, please. There are four of us."
+    },
+    "space_9_2": {
+      "voice": "af_sky",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "A Cherry Comet and onion rings, please. Could somebody play something fast?"
+    },
+    "space_9_3": {
+      "voice": "af_sky",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "One banana split, please. Carol passed her driving test."
+    },
+    "space_9_4": {
+      "voice": "af_sky",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "A hamburger and a vanilla shake, please. Do you ever fall down on those skates?"
+    },
+    "space_10_1": {
+      "voice": "af_nicole",
+      "effect": "speaker",
+      "speed": 0.94,
+      "text": "Good evening. A Cherry Comet and a slice of cherry pie, please. Two forks."
+    },
+    "space_10_2": {
+      "voice": "af_nicole",
+      "effect": "speaker",
+      "speed": 0.94,
+      "text": "A Cherry Comet and the cherry pie, please. Two forks."
+    },
+    "space_10_3": {
+      "voice": "af_nicole",
+      "effect": "speaker",
+      "speed": 0.94,
+      "text": "A Cherry Comet and cherry pie, please. And two forks."
+    },
+    "idle_1": {
+      "voice": "af_sarah",
+      "effect": "speaker",
+      "text": "Comet Diner. When a horn sounds, press the button and I'll put them through."
+    },
+    "idle_2": {
+      "voice": "af_sarah",
+      "effect": "speaker",
+      "text": "Nobody's calling just now."
+    },
+    "idle_3": {
+      "voice": "af_sarah",
+      "effect": "speaker",
+      "text": "No new orders, hon."
+    },
+    "idle_4": {
+      "voice": "af_sarah",
+      "effect": "speaker",
+      "text": "All quiet. Have something to eat if you're hungry."
+    },
+    "full": {
+      "voice": "af_sarah",
+      "effect": "speaker",
+      "text": "The wheel's full, hon. Serve one of those first."
+    }
+  }
+}

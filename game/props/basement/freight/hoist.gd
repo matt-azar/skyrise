@@ -87,7 +87,7 @@ func go(up: bool) -> void:
 	if moving:
 		return
 	if not _basement.power():
-		Captions.say(self, "Nothing. The power is off.")
+		Captions.say(self, "The power is off.")
 		return
 	sound("freight_relay", _deck.position + Vector3(0, 1.2, 0), -8.0)
 	if up == is_up:

@@ -57,11 +57,6 @@ var _flies: MultiMesh
 var _fly_at: Array[Vector3] = []
 var _fly_seed: Array[float] = []
 var _last_eyes := Vector3.ZERO
-var _far_light: MeshInstance3D
-var _far_glow: ShaderMaterial
-var _far_way := Vector3(-0.8, 0, -0.6)
-var _far_wait := 4.0
-var _far_power := 1.0
 var _meteor := -1.0
 var _meteor_wait := 9.0
 var _beds: Array[HotelOddLying] = []
@@ -506,12 +501,14 @@ func _add_sky() -> void:
 	dome.radial_segments = 24
 	dome.rings = 12
 	stand(dome, _sky, Vector3(-15, 0, 8))
-	_far_glow = shade("hotel_forest_glow", {"color": Color(1.0, 0.72, 0.36), "power": 1.6, "core": 60.0})
+	# A lamp a long way off among the trees.
 	var quad := QuadMesh.new()
 	quad.size = Vector2.ONE
-	_far_light = stand(quad, _far_glow)
-	_far_light.scale = Vector3.ONE * 3.2
-	_far_light.extra_cull_margin = 4.0
+	var lamp_at := Vector3(-40, 0, -10)
+	lamp_at.y = ground_at(lamp_at.x, lamp_at.z) + 1.25
+	var far_lamp := stand(quad, shade("hotel_forest_glow", {"color": Color(1.0, 0.72, 0.36), "power": 1.6, "core": 60.0}), lamp_at)
+	far_lamp.scale = Vector3.ONE * 3.2
+	far_lamp.extra_cull_margin = 4.0
 
 
 ## A door that stands in a wood still needs something to hang from.
@@ -601,7 +598,6 @@ func _add_chocolate(bed: Node3D) -> void:
 	stand(Blocks.rounded_mesh(Vector3(0.05, 0.012, 0.035), 0.004, "hotel_gold"), night("hotel_gold", 0.15), Vector3.ZERO, sweet)
 	handle("Eat the chocolate", Vector3(0.12, 0.08, 0.1), Vector3.ZERO, func(_by: Player) -> void:
 		Sounds.play(self, "bite", bed.transform * sweet.position, -14.0)
-		Captions.say(self, "Dark chocolate. It tastes a little of smoke.")
 		sweet.hide()
 		(sweet.get_child(1) as Interactable).enabled = false, sweet)
 
@@ -712,7 +708,6 @@ func _marshmallow() -> Held:
 	made.verb = "Eat"
 	made.on_use = func(by: Player) -> void:
 		Sounds.play(by, "bite", Vector3.UP, -14.0)
-		Captions.say(by, ["Soft and plain.", "Crisp, then soft. Perfect.", "Mostly charcoal."][int(made.data.get("toasted", 0))])
 		Hands.of(by).discard()
 	return made
 
@@ -910,7 +905,7 @@ func _touch(which: int, at: Vector3) -> void:
 			tween.tween_property(_caps[i], "shader_parameter/glow_power", 0.55 if all else 0.12, 2.5)
 
 
-## Initials cut in the first tree. The newest cut is the oldest one.
+## Initials cut in the first tree.
 func _add_carving() -> void:
 	var tree := Vector3(NEAR[0].x, 0, NEAR[0].y)
 	var face := pivot(tree + Vector3(0.12, 1.42, 0.29), scenery)
@@ -918,23 +913,6 @@ func _add_carving() -> void:
 	var pale := Color(0.46, 0.4, 0.3)
 	stand(Shapes.sphere(Vector3(0.36, 0.42, 0.05), null, 14), night("#5a4632 r0.95"), Vector3(0, 0, -0.035), face)
 	words("M + L", 0.09, Vector3(-0.03, 0.09, 0.0), pale, "hand", face).rotation.z = 0.06
-	words("IVY", 0.075, Vector3(0.05, -0.01, 0.0), pale * 0.85, "hand", face).rotation.z = -0.05
-	var yours := words("YOU", 0.08, Vector3(-0.02, -0.11, 0.0), pale * 0.5, "hand", face)
-	handle("Look at the carving", Vector3(0.45, 0.6, 0.25), Vector3.ZERO, func(_by: Player) -> void:
-		yours.text = _initials()
-		Captions.say(self, "Three sets of letters. The lowest is yours. The bark has grown over its edges."), face)
-	var hotel := Hotel.of(self)
-	if hotel != null:
-		hotel.restored.connect(func() -> void: yours.text = _initials())
-
-
-func _initials() -> String:
-	var hotel := Hotel.of(self)
-	var full := String(hotel.memory.get("name", "")) if hotel != null else ""
-	var result := ""
-	for word: String in full.split(" ", false):
-		result += word.left(1).to_upper()
-	return result if not result.is_empty() else "YOU"
 
 
 func _add_lantern() -> void:
@@ -962,7 +940,7 @@ func _add_lantern() -> void:
 		Hands.of(by).take(_lantern()), scenery).set_meta(&"lantern", shown)
 
 
-## A lantern to carry. The light far off among the trees does what it does.
+## A lantern to carry.
 func _lantern() -> Held:
 	var made := Held.new(&"lantern", "Lantern", Vector3(0.17, 0.33, 0.17))
 	var model := (load("res://art/models/wooden_lantern_01/wooden_lantern_01.gltf") as PackedScene).instantiate() as Node3D
@@ -1048,7 +1026,6 @@ func _process(delta: float) -> void:
 	still_for += delta
 	_move_flies(delta, eye)
 	_move_owl(delta)
-	_move_far_light(delta, eye)
 	_move_meteor(delta)
 	_flicker()
 	_listen(delta, eye)
@@ -1072,26 +1049,6 @@ func _move_flies(delta: float, eye: Vector3) -> void:
 			shine = maxf(shine, 0.35)
 		_flies.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * 0.13), _fly_at[i]))
 		_flies.set_instance_color(i, Color(1, 1, 1, shine))
-
-
-## Keeps its distance, and is somewhere else after a while of not being watched.
-func _move_far_light(delta: float, eye: Vector3) -> void:
-	var at := eye + _far_way * 27.0
-	at.y = ground_at(clampf(at.x, -60, 30), clampf(at.z, -45, 60)) + 1.25 + 0.05 * sin(_time * 1.7)
-	at += Vector3(-_far_way.z, 0, _far_way.x) * 0.5 * sin(_time * 0.35)
-	_far_light.position = at
-	if not _is_watched(at, 0.72):
-		_far_wait -= delta
-		if _far_wait < 0.0:
-			_far_wait = _dice.randf_range(3.0, 9.0)
-			var turn := _dice.randf_range(0.5, 1.3) * (1.0 if _dice.randf() < 0.5 else -1.0)
-			_far_way = _far_way.rotated(Vector3.UP, turn)
-	var held := Hands.carried(self)
-	var wanted := 1.0
-	if held != null and held.id == &"lantern" and not held.data.get("lit", true):
-		wanted = 0.0
-	_far_power = move_toward(_far_power, wanted, delta * 0.8)
-	_far_glow.set_shader_parameter(&"power", 1.6 * _far_power * (1.0 + 0.12 * sin(_time * 9.0) * sin(_time * 4.3)))
 
 
 ## True if a point is in front of the eyes, `wide` being the least cosine.

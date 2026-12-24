@@ -1,6 +1,6 @@
 extends GreenhouseLiving
 ## A tray of Venus flytraps. The small ones snap at fingers and eat flies. The
-## large one has never been seen open, and is not always in the same place.
+## large one stays shut.
 
 const TOP := 0.86
 ## Seconds a trap stays shut after a finger, and how much growing after a fly.
@@ -8,13 +8,10 @@ const SULK := 14.0
 const MEAL := 1.5
 const OPEN := 0.62 # How far each lobe leans back, in radians.
 const FLIES := &"greenhouse_fly"
-## The knock after which it rings, once.
-const CALL := 3
 
 static var _small: ArrayMesh
 static var _large: ArrayMesh
 
-var knocks := 0
 var _traps: Array[Trap] = []
 var _lobes: MultiMeshInstance3D
 var _giant: Node3D
@@ -58,11 +55,10 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return {"knocks": knocks, "full": _full}
+	return {"full": _full}
 
 
 func restore(state: Variant) -> void:
-	knocks = int((state as Dictionary).get("knocks", 0))
 	_full = {}
 	for key: String in (state as Dictionary).get("full", {}):
 		_full[key] = float(state.full[key])
@@ -140,12 +136,7 @@ func _use(number: int, player: Player) -> void:
 
 
 func _tap(_player: Player) -> void:
-	knocks += 1
 	sound("greenhouse_hollow", _giant.position + Vector3(0, 0.4, 0), 2.0, randf_range(0.96, 1.02))
-	if knocks == CALL:
-		after(2.2, func() -> void:
-			sound("greenhouse_phone", _giant.position + Vector3(0, 0.4, 0), -9.0)
-			Captions.say(self, "[A phone rings, muffled]", 3.5))
 
 
 func _place(number: int) -> void:
@@ -248,9 +239,9 @@ func _dish() -> void:
 		var far := 0.034 * sqrt(i / 22.0)
 		kit.blob(Vector3(sin(turn) * far, 0.02 + kit.vary(0.0, 0.003), cos(turn) * far), Vector3(0.0035, 0.003, 0.006), Color("1c1a20"), 3, 5)
 	part(kit.mesh(), Vector3(0.37, TOP + 0.03, 0.12))
-	sign_words(Vector3(0.37, TOP + 0.0672, 0.1819), 17.0, [["DRIED FLIES", 0.013, 0.009], ["For staff use", 0.0165, -0.01]], Color("1f3d30"), "serif_bold", "hand")
+	sign_words(Vector3(0.37, TOP + 0.0672, 0.1819), 17.0, [["DRIED FLIES", 0.013, 0.009], ["Take one", 0.0165, -0.01]], Color("1f3d30"), "serif_bold", "hand")
 	sign_words(Vector3(-0.2, TOP - 0.05, 0.283), 0.0, [["Venus flytraps", 0.027, 0.0]])
-	sign_words(Vector3(0.21, TOP - 0.05, 0.283), 0.0, [["Kindly do not tease the large one.", 0.0165, 0.0]], CREAM, "serif")
+	sign_words(Vector3(0.21, TOP - 0.05, 0.283), 0.0, [["Please do not touch the large one.", 0.0165, 0.0]], CREAM, "serif")
 	handle("Take a dried fly", Vector3(0.13, 0.09, 0.15), Vector3(0.37, TOP + 0.05, 0.14), func(player: Player) -> void:
 		if Hands.has(self, FLIES):
 			return

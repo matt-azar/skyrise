@@ -20,7 +20,7 @@ const PARTS: Array[Array] = [
 	["", "blue", "book", "BRUTUS", "rome_tiring/leaf"],
 	["", "citizen", "lute", "LUCIUS", "rome_tiring/strings"],
 ]
-const WRONG: Array[String] = ["Nobody in the play. Possibly Lepidus.", "It waits to be told what it wants, and so does the front row.", "The crowd, perhaps. The crowd is anybody.", "One thing is right, and it is not enough to go on with.", "It has the look of somebody who was cut."]
+const WRONG: Array[String] = ["This is nobody in the play. Try other parts.", "This is nobody in the play. Try other parts.", "This is nobody in the play. Try other parts.", "One of the three is right.", "This is nobody in the play. Try other parts."]
 
 var chosen: Array[int] = [0, 0, 0]
 var slot := 0
@@ -156,4 +156,4 @@ func send_on() -> void:
 	known[role[3]] = true
 	_voice.speak(role[4])
 	if known.size() == PARTS.size():
-		get_tree().create_timer(4.5, false).timeout.connect(func() -> void: Captions.say(self, "That is the whole company, and it has only the one actor."))
+		get_tree().create_timer(4.5, false).timeout.connect(func() -> void: Captions.say(self, "You have dressed every character in the box."))

@@ -33,11 +33,11 @@ func _show() -> void:
 	var best: float = Facts.value(GarageLap.BEST, 0.0)
 	if best <= 0.0:
 		_yours.text = "You     - : - -"
-		_laps.text = "take the red one"
+		_laps.text = "no time yet"
 		return
 	_yours.text = "You     %s" % GarageLap.clock(best)
 	var beaten := 0
 	for who: String in TIMES:
 		if best < float(TIMES[who]):
 			beaten += 1
-	_laps.text = ["Dennis was carrying soup", "not last", "Moe wants a rematch", "Sal wants a rematch", "she says well done"][beaten]
+	_laps.text = ["5th place", "4th place", "3rd place", "2nd place", "1st place"][beaten]

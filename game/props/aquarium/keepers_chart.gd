@@ -1,13 +1,13 @@
 extends Prop
 ## The feeding chart: who eats what, and which tanks have been fed today.
-## It fills itself in, and somebody wipes it for the next day.
+## It is wiped for the next day.
 
 const SIZE := Vector2(1.56, 1.2)
 const PIXELS := Vector2i(1430, 1100)
 ## Counted from opening day, June 2, 1962.
 const FIRST_DAY := 23581
 ## Tanks that need nobody, with what the board says.
-const BY_THEMSELVES := {"jellies": "brine, by itself"}
+const BY_THEMSELVES := {"jellies": "automatic feeder"}
 
 var day := FIRST_DAY
 ## Tank id to the food it had.
@@ -55,7 +55,7 @@ func _on_event(event: StringName, data: Dictionary) -> void:
 	redraw()
 	if is_done():
 		sound("aquarium_chord", Vector3(0, 1.6, 0.1), -10.0)
-		Captions.say(self, "Everybody has been fed. The chart is full.")
+		Captions.say(self, "All the tanks have been fed.")
 		fact("aquarium_everybody_fed")
 
 
@@ -92,7 +92,7 @@ func capture() -> Variant:
 func restore(state: Variant) -> void:
 	day = int((state as Dictionary).get("day", FIRST_DAY))
 	fed = ((state as Dictionary).get("fed", {}) as Dictionary).duplicate()
-	if is_done(): # Wiped overnight, whoever does that.
+	if is_done(): # Wiped overnight.
 		day += 1
 		fed.clear()
 	redraw()
@@ -119,7 +119,7 @@ class Board extends Control:
 		KeepersKit.ink(self, print_font, Vector2(LEFT, 66), "FEEDING CHART", HORIZONTAL_ALIGNMENT_LEFT, -1, 50, Color("f2efe2"))
 		KeepersKit.ink(self, hand, Vector2(size.x - 420, 68), "Day %s" % _thousands(int(chart.get(&"day"))), HORIZONTAL_ALIGNMENT_RIGHT, 360, 56, Color("f2efe2"))
 		var tanks: Array[String] = chart.call(&"rows")
-		var step := minf(66.0, 800.0 / (tanks.size() + 2))
+		var step := minf(66.0, 800.0 / (tanks.size() + 1))
 		var y := 168.0
 		for id: String in tanks:
 			_row(y, step, KeepersKit.tank_name(id), INK, hand)
@@ -136,11 +136,7 @@ class Board extends Control:
 				KeepersKit.ink(self, hand, Vector2(COLUMNS[1], y), String(chart.get(&"BY_THEMSELVES")[id]), HORIZONTAL_ALIGNMENT_LEFT, -1, 42, INK.lightened(0.3))
 				_box(y, true, Color("1f7a3c"))
 				y += step
-		# In another hand, and always done.
-		var other := Color("8a2f3a")
-		_row(y, step, "10", other, hand)
-		_box(y, true, other)
-		var foot: String = "All fed. Thank you. Same again tomorrow." if chart.call(&"is_done") else "Buckets are in the refrigerator. Match the color on the hatch."
+		var foot: String = "All tanks have been fed." if chart.call(&"is_done") else "Buckets are in the refrigerator. Match the color on the hatch."
 		KeepersKit.ink(self, hand, Vector2(LEFT, size.y - 40), foot, HORIZONTAL_ALIGNMENT_LEFT, -1, 46, Color("a03028"))
 		KeepersKit.dry(self)
 

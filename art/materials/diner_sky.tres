@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/diner/sky.gdshader" id="1"]
+
+[resource]
+resource_name = "diner_sky"
+shader = ExtResource("1")

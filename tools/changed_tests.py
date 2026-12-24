@@ -26,6 +26,7 @@ OTHER_NAMES = {
     "mall": ["food_court", "food"],
     "moby_dick": ["moby"],
     "moon_base": ["moon"],
+    "restaurant": ["rest"],
     "theater": ["kinema", "trick", "feature"],
     "tv_studio": ["tv"],
     "julius_caesar": ["rome"],

@@ -35,7 +35,7 @@ func _ready() -> void:
 	heap.ball(Vector3(2.1, 0.12, 1.0), Vector3(0, 0.0, 0), "#4b4742 r1")
 	part(heap.build(), Vector3.ZERO, _ash)
 	_look = handle("Look at the bier", Vector3(2.3, 0.4, 1.3), Vector3(0, 0.95, 0), func(_player: Player) -> void:
-		Captions.say(self, "Ashes. They took the benches from the next street, too." if is_gone else "“But yesterday the word of Caesar might\nHave stood against the world; now lies he there,\nAnd none so poor to do him reverence.”"))
+		Captions.say(self, "There are only ashes. The benches were burned with him." if is_gone else "“But yesterday the word of Caesar might\nHave stood against the world; now lies he there,\nAnd none so poor to do him reverence.”"))
 	_show()
 
 

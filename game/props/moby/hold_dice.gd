@@ -54,7 +54,7 @@ func _ready() -> void:
 	_station.pressed.connect(_press)
 	_station.began.connect(func() -> void:
 		if throws == 0:
-			Captions.say(self, "Ship, captain and crew. A six, then a five, then a four. The other two are your cargo.", 5.0))
+			Captions.say(self, "Throw a six, then a five, then a four. The other two dice are your cargo.", 5.0))
 	var clock := Timer.new()
 	clock.wait_time = 2.0
 	clock.autostart = true
@@ -171,7 +171,7 @@ func _keep_crew() -> void:
 			slide.tween_property(_dice[i], "position", goal, 0.25)
 	if not held[0]:
 		slide.tween_interval(0.01)
-	Captions.say(self, ["No ship yet.", "A ship, and no captain.", "A ship and a captain. No crew.", "Ship, captain and crew, and a cargo of %d." % cargo()][held.count(true)], 2.5)
+	Captions.say(self, ["No ship yet.", "A ship, and no captain.", "A ship and a captain, and no crew.", "Ship, captain and crew, and a cargo of %d." % cargo()][held.count(true)], 2.5)
 
 
 func cargo() -> int:

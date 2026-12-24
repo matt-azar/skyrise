@@ -9,12 +9,12 @@ const PLATE := 0.014
 const ASIDE := Vector3(-0.27, 0.0, -0.09)
 const BITES := 4
 const LINES: Dictionary[String, Array] = {
-	"empty": ["Nothing. The plate is warm."],
-	"soup": ["Clear soup. It is still hot.", "", "", "You don't remember asking for it. It is what you would have asked for."],
-	"main": ["Roast beef, cut the way you like it.", "Still hot.", "", "Every plate should end like that."],
-	"dessert": ["Lemon custard under burnt sugar.", "", "", "You could sit here for some time."],
-	"doll": ["One bite. It was very good.", ],
-	"card": ["A card, in a neat hand: \"Not yet.\""],
+	"empty": ["The plate is empty."],
+	"soup": ["Clear soup with vegetables. It is hot.", "", "", ""],
+	"main": ["Roast beef with potatoes and green beans.", "", "", ""],
+	"dessert": ["Lemon custard with a burnt sugar crust.", "", "", ""],
+	"doll": ["Roast beef, peas and potatoes."],
+	"card": ["A card: \"Reserved.\""],
 	"bell": ["A small silver bell."],
 }
 
@@ -63,12 +63,6 @@ func has_food() -> bool:
 	return bites < _bites() and contents in ["soup", "main", "dessert", "doll"]
 
 
-## Clears the plate, as if somebody had eaten while nobody was looking.
-func clear() -> void:
-	bites = _bites()
-	_show_food()
-
-
 func _bites() -> int:
 	return 1 if contents == "doll" else BITES
 
@@ -86,7 +80,7 @@ func _show_food() -> void:
 	var usable := is_open and (has_food() or contents == "bell")
 	_eat.enabled = usable
 	_eat.collision_layer = Interactable.LAYER if usable else 0
-	_eat.prompt = "Ring the bell" if contents == "bell" else ("Have the small dinner" if contents == "doll" else "Eat")
+	_eat.prompt = "Ring the bell" if contents == "bell" else ("Eat the small dinner" if contents == "doll" else "Eat")
 
 
 func _on_eat(player: Player) -> void:
@@ -168,7 +162,7 @@ func _make_doll() -> void:
 func _make_card() -> void:
 	var card := box(Vector3(0.085, 0.0012, 0.05), Vector3(0, 0.004, 0), "#f2ead6 r0.9", _food)
 	card.rotation.y = 0.15
-	words("Not yet.", 0.02, Vector3(0, 0.0012, 0), Color("25304a"), "script", card).rotation.x = -PI / 2.0
+	words("Reserved", 0.018, Vector3(0, 0.0012, 0), Color("25304a"), "script", card).rotation.x = -PI / 2.0
 
 
 func _make_bell() -> void:

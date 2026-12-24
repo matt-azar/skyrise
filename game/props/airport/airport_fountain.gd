@@ -1,7 +1,6 @@
 class_name AirportFountain
 extends Prop
-## A pair of steel drinking fountains, one lower than the other. The low one runs a
-## moment longer than it should.
+## A pair of steel drinking fountains, one lower than the other.
 
 var _arcs: Array[ShaderMaterial] = []
 var _flow: Array[float] = [0.0, 0.0]
@@ -38,7 +37,6 @@ func _drink(_player: Player, which: int) -> void:
 	if not _run[which].playing:
 		_run[which].play(randf())
 	set_process(true)
-	Captions.say(self, "Cold, with a taste of pennies." if which == 0 else "This one is colder. It is the colder of the two.")
 
 
 func _process(delta: float) -> void:

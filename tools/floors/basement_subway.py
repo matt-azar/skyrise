@@ -89,6 +89,7 @@ walls = [
     up("parcels_north", [-14, -5.5], [-8, -5.5], CREAM, 3.2),
     up("waiting_west", [-34, -6], [-34, 13], CREAM, 4.8),
     up("waiting_south", [-34, 13], [-14, 13], CREAM, 4.8, [door("porters_door", 4)], -3),
+    up("porters_north", [-42, 13], [-34, 13], CREAM, TOP, None, -3),
     up("office_north", [8, -5.5], [14, -5.5], CREAM, 3.8, [door("dispatch_door", 1.0)]),
     up("dispatch_corner", [-10, -5.5], [-8, -5.5], CREAM, 3.8),
     up("dispatch_west", [-10, -16.5], [-10, -5.5], CREAM, 3.8),
@@ -157,7 +158,7 @@ for area in Area.all.values():
     props.append(area.place())
 props += basement_stairs(-7)
 
-wprops("subway", {**shapes.KINDS, **things.KINDS, **{"subway_set_" + a.id: a.prop() for a in Area.all.values()}})
+wprops("subway", {**shapes.KINDS, **things.KINDS, **{"subway_set_" + a.id: a.prop() for a in Area.all.values()}}, apart=True)
 basement_floor(
     "basement_subway", TOP, rooms, walls, props, lights, light_detail=0.75,
     stairs=[

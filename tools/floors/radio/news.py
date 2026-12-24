@@ -234,7 +234,7 @@ PLACES = [
     P("news_trim_ne", "radio_news_trim_ne", EAST, -11.4, -90), P("news_trim_e", "radio_news_trim_e", EAST, -6.0, -90),
     *[P(f"news_blinds_{i+1}", "radio_news_blinds", x, NORTH + .1, 0, start=st) for i, (x, st) in enumerate(((-18, 0), (-15, 0), (-12, 2), (-9, 0), (-6, 1)))],
     # South wall, east of the door: the wire and the clocks
-    P("news_teletype_city", "radio_news_teletype", -10.55, -5.52, 180, by_itself=True), P("news_teletype_far", "radio_news_teletype", -9.55, -5.52, 180, first=9, plate="ALL OTHER PLACES"),
+    P("news_teletype_city", "radio_news_teletype", -10.55, -5.52, 180, by_itself=True), P("news_teletype_far", "radio_news_teletype", -9.55, -5.52, 180, first=9, plate="OUT OF TOWN"),
     P("news_paper_shelf", "radio_news_paper_shelf", -7.7, -5.33, 180), P("news_basket_wire", "radio_news_wastebasket", -8.93, -5.36, 180),
     *[P(f"news_clock_{n}", "radio_news_world_clock", -5.82 - i * .88, SOUTH - .04, 180, 2.2, place=v) for i, (n, v) in enumerate(clocks)],
     doc("clocks_memo", "clocks_memo", -7.05, -5.38, 180, .815),
@@ -262,7 +262,7 @@ PLACES = [
     P("news_ashtray", "radio_news_ashtray", -11.3, -9.95, 0, D), P("news_basket", "radio_news_wastebasket", -14.15, -9.75, 0),
     # The editor
     P("news_desk_editor", "radio_news_desk_editor", -7.6, -11.4, 90), P("news_chair_editor", "radio_news_chair", -6.85, -11.35, -96),
-    P("news_typewriter_editor", "radio_news_typewriter", -7.5, -11.4, 90, D, haunted=True), P("news_lamp", "radio_news_mushroom_lamp", -7.75, -10.95, 90, D), P("news_phone_editor", "radio_news_desk_phone", -7.4, -11.82, 80, D, first=4),
+    P("news_typewriter_editor", "radio_news_typewriter", -7.5, -11.4, 90, D), P("news_lamp", "radio_news_mushroom_lamp", -7.75, -10.95, 90, D), P("news_phone_editor", "radio_news_desk_phone", -7.4, -11.82, 80, D, first=4),
     P("news_sheet", "radio_news_sheet", -13.6, -9.95, 6, D + .003, number=4), P("news_sheet_editor", "radio_news_sheet", -7.35, -11.05, 95, D + .017, number=11),
     P("news_post", "radio_news_post", -8, SOUTH, 180),
     # Weather

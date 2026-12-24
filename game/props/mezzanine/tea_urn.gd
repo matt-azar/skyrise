@@ -109,7 +109,6 @@ func _sip(player: Player) -> void:
 		tea.hide()
 		cup.title = "Empty cup"
 		cup.verb = ""
-		Captions.say(self, "Somebody knew how you take it.")
 	Hands.of(player).describe()
 
 
@@ -119,7 +118,6 @@ func _bite(player: Player) -> void:
 	Sounds.play(player.camera, "bite", Vector3(0, -0.1, -0.2), -10.0)
 	if int(food.data.bites) <= 0:
 		Hands.of(player).discard()
-		Captions.say(self, "Still warm.")
 		return
 	(food.get_child(0) as Node3D).scale *= Vector3(0.72, 1, 1)
 

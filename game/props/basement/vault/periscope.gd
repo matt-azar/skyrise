@@ -1,6 +1,6 @@
 extends Prop
-## The shelter's periscope. It shows the avenue in a blue hour that does not pass.
-## Every time you look, one more window is lit.
+## The shelter's periscope. It shows the avenue at dusk. One more window
+## is lit each time.
 
 const SPREAD := 0.24 # How much of the way round is in view.
 
@@ -54,7 +54,6 @@ func _ready() -> void:
 		looks += 1
 		_view.show()
 		sound("greenhouse_creak", Vector3(0, 1.6, 0), -12.0)
-		Captions.say(self, "The avenue. The lamps are on. Nobody." if looks == 1 else "One more window is lit than last time.")
 		_show())
 	_station.finished.connect(_view.hide)
 	Blocks.light_from_probes(_head)

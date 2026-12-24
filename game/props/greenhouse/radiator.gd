@@ -3,10 +3,8 @@ extends Prop
 ## changes the air the climate desk measures.
 
 const WARM: Array[String] = [
-	"Warm all the way up to the elbows.",
-	"It ticks twice, as if it had noticed.",
-	"The iron is worn smooth where hands go.",
-	"Somebody keeps this at just the right heat.",
+	"The radiator is warm.",
+	"The iron is worn smooth on top.",
 ]
 const VALVE := Vector3(0.558, 0.13, 0.155)
 

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 57060308394c9611131b768cfb91aa41 as 5f1ef4fcd8920b776d1c075fc78b68dc
+; built from 42ff4c5c5891eddba2e04cab07d5400c as 71a5e0a5bf3457bf0cd0e81e92546b79
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/greenhouse_brick.tres" id="ext_2"]
@@ -7494,7 +7494,7 @@ chain = 0.5
 [node name="SignWest" parent="Props" unique_id=1387082812 instance=ExtResource("ext_97")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.75, 2)
 text = "Propagation"
-small = "Planting, watering, waiting"
+small = "Planting and watering"
 arrow = "right"
 
 [node name="SignEast" parent="Props" unique_id=1386431590 instance=ExtResource("ext_97")]
@@ -8328,14 +8328,14 @@ tall = 0.91
 [node name="PalmBedLabel0" parent="Props" unique_id=418758541 instance=ExtResource("ext_96")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.54, 0.38, 9.2)
 text = "Bird of Paradise"
-small = "cannot fly"
+small = "Strelitzia"
 length = 0.46
 letters = 0.036
 
 [node name="PalmBedLabel1" parent="Props" unique_id=418758542 instance=ExtResource("ext_96")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.54, 0.38, 11.4)
 text = "Banana"
-small = "not yet"
+small = "Musa"
 length = 0.46
 letters = 0.036
 
@@ -8349,84 +8349,84 @@ letters = 0.036
 [node name="PropBedLabel1" parent="Props" unique_id=1968490021 instance=ExtResource("ext_96")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.85, 0.38, 9.36)
 text = "Taro"
-small = "planted itself"
+small = "Colocasia"
 length = 0.46
 letters = 0.036
 
 [node name="FernEastLabel0" parent="Props" unique_id=936065648 instance=ExtResource("ext_96")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 17.84, 0.38, 3.47)
 text = "Lady Fern"
-small = "older than the building"
+small = "Athyrium"
 length = 0.46
 letters = 0.036
 
 [node name="FernEastLabel1" parent="Props" unique_id=936065649 instance=ExtResource("ext_96")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 17.84, 0.38, 6)
 text = "Maidenhair"
-small = "do not braid"
+small = "Adiantum"
 length = 0.46
 letters = 0.036
 
 [node name="FernEastLabel2" parent="Props" unique_id=936065650 instance=ExtResource("ext_96")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 17.84, 0.38, 8.53)
 text = "Ostrich Fern"
-small = "head in soil"
+small = "Matteuccia"
 length = 0.46
 letters = 0.036
 
 [node name="FernNorthLabel0" parent="Props" unique_id=1608180462 instance=ExtResource("ext_96")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.75, 0.38, -3.04)
 text = "Royal Fern"
-small = "this way up"
+small = "Osmunda"
 length = 0.46
 letters = 0.036
 
 [node name="FernNorthLabel1" parent="Props" unique_id=1608180463 instance=ExtResource("ext_96")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.05, 0.38, -3.04)
 text = "Sword Fern"
-small = "blunt"
+small = "Nephrolepis"
 length = 0.46
 letters = 0.036
 
 [node name="FernMiddleLabel0" parent="Props" unique_id=237223314 instance=ExtResource("ext_96")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0.38, 8.06)
 text = "Fern"
-small = "unnamed. It knows why."
+small = "not yet identified"
 length = 0.46
 letters = 0.036
 
 [node name="DesertNorthLabel0" parent="Props" unique_id=1370470954 instance=ExtResource("ext_96")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.27, 0.2, -12.44)
 text = "Barrel Cactus"
-small = "last watered 1974"
+small = "water monthly"
 length = 0.46
 letters = 0.036
 
 [node name="DesertNorthLabel1" parent="Props" unique_id=1370470955 instance=ExtResource("ext_96")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.2, -12.44)
 text = "Old Man Cactus"
-small = "let him talk"
+small = "Cephalocereus"
 length = 0.46
 letters = 0.036
 
 [node name="DesertNorthLabel2" parent="Props" unique_id=1370470956 instance=ExtResource("ext_96")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.73, 0.2, -12.44)
 text = "Prickly Pear"
-small = "as described"
+small = "Opuntia"
 length = 0.46
 letters = 0.036
 
 [node name="DesertSouthLabel0" parent="Props" unique_id=1240766322 instance=ExtResource("ext_96")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.05, 0.2, -6.46)
 text = "Agave"
-small = "flowers once, then sulks"
+small = "flowers once"
 length = 0.46
 letters = 0.036
 
 [node name="DesertSouthLabel1" parent="Props" unique_id=1240766323 instance=ExtResource("ext_96")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.95, 0.2, -6.46)
 text = "Aloe"
-small = "return leaves here"
+small = "Aloe arborescens"
 length = 0.46
 letters = 0.036
 
@@ -8957,21 +8957,21 @@ tall = 1.1
 [node name="TeaBedLabel0" parent="Props" unique_id=1388873213 instance=ExtResource("ext_96")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.4, 4.38, 8.76)
 text = "Calathea"
-small = "closes at nine"
+small = "Goeppertia"
 length = 0.46
 letters = 0.036
 
 [node name="AlpineBedLabel0" parent="Props" unique_id=1523305500 instance=ExtResource("ext_96")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.35, 4.28, -3.74)
 text = "Edelweiss"
-small = "59 floors is enough"
+small = "Leontopodium"
 length = 0.46
 letters = 0.036
 
 [node name="AlpineBedLabel1" parent="Props" unique_id=1523305501 instance=ExtResource("ext_96")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.45, 4.28, -3.74)
 text = "Gentian"
-small = "bluer on Sundays"
+small = "Gentiana verna"
 length = 0.46
 letters = 0.036
 
@@ -9044,7 +9044,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8, 8
 [node name="CrownSignWest" parent="Props" unique_id=860972837 instance=ExtResource("ext_97")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 9.9, 2.75)
 text = "Moon Garden"
-small = "Night at the switch"
+small = "Night switch inside"
 arrow = "right"
 
 [node name="CrownSignEast" parent="Props" unique_id=860321615 instance=ExtResource("ext_97")]
@@ -9549,14 +9549,14 @@ tall = 1.23
 [node name="MoonWestLabel0" parent="Props" unique_id=2014907668 instance=ExtResource("ext_96")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.24, 8.38, 8.2)
 text = "Moonflower"
-small = "opens for no one"
+small = "opens in the dark"
 length = 0.46
 letters = 0.036
 
 [node name="MoonWestLabel1" parent="Props" unique_id=2014907669 instance=ExtResource("ext_96")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.24, 8.38, 4.6)
 text = "Night Phlox"
-small = "smells of elsewhere"
+small = "Zaluzianskya"
 length = 0.46
 letters = 0.036
 

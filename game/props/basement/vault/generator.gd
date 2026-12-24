@@ -53,7 +53,7 @@ func _ready() -> void:
 		tween.tween_property(_bulb, "scale", Vector3.ONE, 0.2)
 		if fuel:
 			primed = mini(primed + 1, PRIMES)
-		Captions.say(self, "Dry. Open the fuel first." if not fuel else "It pushes back." if primed >= PRIMES else "Once more.", 1.8))
+		Captions.say(self, "It is dry. Open the fuel first." if not fuel else "It is primed. Pull the cord." if primed >= PRIMES else "Prime it again.", 1.8))
 	_cord_handle = handle("", Vector3(0.24, 0.2, 0.16), Vector3(0.06, 0.86, 0.38), func(_player: Player) -> void: pull())
 	_engine = loop("loop_vault_generator", Vector3(0, 0.8, 0), -2.0, 30.0)
 	set_process(false)
@@ -88,7 +88,7 @@ func pull() -> void:
 	if fuel and primed >= PRIMES:
 		tween.tween_callback(_run)
 	else:
-		tween.tween_callback(func() -> void: Captions.say(self, "It coughs, and thinks better of it."))
+		tween.tween_callback(func() -> void: Captions.say(self, "It coughs and stops."))
 
 
 func _run() -> void:
@@ -97,7 +97,7 @@ func _run() -> void:
 	set_process(true)
 	_show()
 	VaultDynamo.tell(self)
-	Captions.say(self, "The building sighs. Every lamp down here comes up.")
+	Captions.say(self, "The generator is running. The shelter's lamps come on.")
 
 
 func _stop() -> void:

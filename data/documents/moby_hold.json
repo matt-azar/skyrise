@@ -13,15 +13,15 @@
      "points": 46
     },
     {
-     "hand": "The cranberries were good this fall and the whole town turned out for them. Mother has put clay from the cliffs in the jar, so you will not forget what color home is.",
+     "hand": "The cranberries were good this fall and the whole town turned out to pick them. Mother has filled a jar with clay from the cliffs for you. Keep the lid on or it will dry.",
      "points": 46
     },
     {
-     "hand": "The boys ask if you truly see whales before anyone. I said you once saw the last piece of pie from the road.",
+     "hand": "The boys ask how many whales you have sighted. Send the number when you can.",
      "points": 46
     },
     {
-     "hand": "Come back.",
+     "hand": "We expect you in three years.",
      "points": 46
     },
     {
@@ -57,22 +57,22 @@
      "points": 36
     },
     {
-     "text": "Chest: ran out of tape.",
+     "text": "Chest, 58 inches.",
      "points": 36
     },
     {
-     "text": "Arm: see chest.",
+     "text": "Arm, 40 inches.",
      "points": 36
     },
     {
-     "text": "Height: I stood on a stool. Mr. Daggoo held the stool.",
+     "text": "Height, 6 feet 5 inches in his stockings.",
      "points": 36
     },
     {
      "line": true
     },
     {
-     "text": "Paid in full. He also carried my stove upstairs, and would take nothing for it but a cup of coffee. He had to come in sideways.",
+     "text": "Paid in full. The cloth was a yard and a half over the usual, and is charged at cost.",
      "points": 36
     }
    ]
@@ -88,15 +88,15 @@
   "pages": [
    [
     {
-     "hand": "Things my friend keeps in his coffin, now that he is not using it:",
+     "hand": "Things my friend keeps in his coffin, which he uses as his chest:",
      "points": 46
     },
     {
-     "hand": "1 pair of boots, put on under the bed. 1 beaver hat. 2 shirts. 1 small god. Biscuit.",
+     "hand": "1 pair of boots, 1 beaver hat, 2 shirts, 1 small god, biscuit.",
      "points": 46
     },
     {
-     "hand": "He says it is a good box. It wants only a hinge that does not squeak, and a long time before it is needed.",
+     "hand": "The hinge squeaks and wants oil. I have asked the carpenter.",
      "points": 46
     },
     {
@@ -124,19 +124,19 @@
      "points": 46
     },
     {
-     "hand": "2. If Jonah had a lamp.",
+     "hand": "2. Who first drew a whale from life.",
      "points": 46
     },
     {
-     "hand": "3. Why it is always November.",
+     "hand": "3. How many ships sailed from New Bedford last year.",
      "points": 46
     },
     {
-     "hand": "4. What my friend's tattoos say. He does not know either. We looked together, with a glass, for an hour.",
+     "hand": "4. The meaning of my friend's tattoos. He does not know it himself.",
      "points": 46
     },
     {
-     "hand": "5. How to end a book.",
+     "hand": "5. The price of a passage to Rockaway.",
      "points": 46
     }
    ]
@@ -156,15 +156,15 @@
      "points": 46
     },
     {
-     "hand": "Mr. Ishmael writes this for me and I have checked it.",
+     "hand": "Mr. Ishmael is writing this down for me.",
      "points": 46
     },
     {
-     "hand": "I am ship-keeper, which is to stay with the ship. I am the only one who does as he is told. I have seen a whale. It was closer than I like.",
+     "hand": "I am ship-keeper, which means I stay aboard when the boats go out. I have seen eleven whales. The food is worse than at home.",
      "points": 46
     },
     {
-     "hand": "Keep my place at the fiddlers' frolic on the green. I can still do it.",
+     "hand": "Please keep my place at the fiddlers' frolic on the green. I still practice on the tambourine.",
      "points": 46
     },
     {
@@ -184,15 +184,15 @@
   "pages": [
    [
     {
-     "hand": "I said I would be the last to sign, and I was.",
+     "hand": "I signed the articles on December 24, after the others.",
      "points": 46
     },
     {
-     "hand": "The 777th lay is one part in seven hundred and seventy-seven. I have worked it out. It comes to one lamp, for one evening.",
+     "hand": "The 777th lay is one part in seven hundred and seventy-seven. Mr. Ishmael helped me with the division. If we fill the ship it comes to about four barrels of oil.",
      "points": 46
     },
     {
-     "hand": "I would like the one by the ladder, please.",
+     "hand": "Mr. Starbuck says I may have the bunk by the ladder.",
      "points": 46
     },
     {
@@ -220,30 +220,30 @@
      "line": true
     },
     {
-     "text": "Red sky at night: weather.",
+     "text": "Red sky at night: fair weather.",
      "points": 36
     },
     {
-     "text": "Red sky at morning: weather, sooner.",
+     "text": "Red sky at morning: rain by noon.",
      "points": 36
     },
     {
-     "text": "Three pines that shake: no good.",
+     "text": "Ring around the moon: wind the next day.",
      "points": 36
     },
     {
-     "text": "An old man with a mark on him: no good.",
+     "text": "Swallows far from land: a gale to the north.",
      "points": 36
     },
     {
-     "text": "Young men dancing: let them.",
+     "text": "Porpoises going to windward: the wind will shift.",
      "points": 36
     },
     {
      "line": true
     },
     {
-     "small": "Kept by me these fifty years, and never wrong, except about my wife, who was lucky."
+     "small": "Copied from my father's book, Castletown, 1789."
     }
    ]
   ]
@@ -262,15 +262,15 @@
      "points": 46
     },
     {
-     "hand": "You have been home eleven weeks in nine years, and I have enjoyed them all.",
+     "hand": "The roof is mended and cost nine dollars. The Coffins paid what they owed you.",
      "points": 46
     },
     {
-     "hand": "The baby you have not met is four. He asked what you do. I showed him the lamp.",
+     "hand": "The baby is four now. He asks what you do, so I took him to the wharf and showed him the try-works on the Lydia.",
      "points": 46
     },
     {
-     "hand": "Mind your digestion.",
+     "hand": "Take the tonic for your digestion.",
      "points": 46
     },
     {
@@ -295,30 +295,30 @@
      "center": true
     },
     {
-     "small": "By one who can",
+     "small": "For the green hands",
      "center": true
     },
     {
      "line": true
     },
     {
-     "text": "Go down. Lie down.",
+     "text": "Take off your boots and wet stockings first.",
      "points": 36
     },
     {
-     "text": "Do not think about the water. It is not thinking about you.",
+     "text": "Sleep with your head toward the bow.",
      "points": 36
     },
     {
-     "text": "If they call the watch, it is the other watch.",
+     "text": "Put a rolled jacket on the outboard side, so you do not roll out.",
      "points": 36
     },
     {
-     "text": "If the lamp swings, it is the ship that swings.",
+     "text": "Hang nothing over the bunk that can fall.",
      "points": 36
     },
     {
-     "text": "If somebody hails you through the copper pump, die for a minute. They go away.",
+     "text": "The mate calls the watch through the copper pump. Answer him.",
      "points": 36
     }
    ]
@@ -346,26 +346,26 @@
      "line": true
     },
     {
-     "text": "One. Stand up.",
+     "text": "One. Heel and toe with the right foot, then the left.",
      "points": 36
     },
     {
-     "text": "Two. Legs.",
+     "text": "Two. Shuffle twice with the right foot.",
      "points": 36
     },
     {
-     "text": "Three. More legs.",
+     "text": "Three. Shuffle twice with the left foot.",
      "points": 36
     },
     {
-     "text": "Four. Turn your partner.",
+     "text": "Four. Turn your partner and begin again.",
      "points": 36
     },
     {
      "line": true
     },
     {
-     "text": "The partner is whoever has the cleanest collar. This has not yet been settled, and is the reason for the bruises.",
+     "text": "With nine there is always one over. He keeps time.",
      "points": 36
     }
    ]
@@ -385,15 +385,15 @@
      "points": 46
     },
     {
-     "hand": "The sun came back over the ridge on Tuesday. We all went out and stood in it. It lasted as long as the coffee did.",
+     "hand": "The sun came back over the ridge on Tuesday. We all went out to see it.",
      "points": 46
     },
     {
-     "hand": "Your uncle says a ship is only a farm that goes somewhere. I have told him to come in out of the wind.",
+     "hand": "Your uncle has bought two ewes from the farm at Hof. The hay should last until April.",
      "points": 46
     },
     {
-     "hand": "The floor here does not move at all. We think of you on it.",
+     "hand": "Wear the mittens in turn, and dry them each night.",
      "points": 46
     },
     {
@@ -413,19 +413,19 @@
   "pages": [
    [
     {
-     "hand": "To the lady at the window with the green shutters:",
+     "hand": "To Carmela, at the house with the green shutters:",
      "points": 46
     },
     {
-     "hand": "I have passed under it twice. Both times you were watering the flowers, and the second time, me.",
+     "hand": "I passed your window twice in October and you were watering the flowers. I am the sailor who carried your mother's basket up from the harbor.",
      "points": 46
     },
     {
-     "hand": "I did not mind. I am a sailor. I looked up to say so, and forgot the words, and was hit by a mule.",
+     "hand": "I have signed for three years on a ship from Nantucket.",
      "points": 46
     },
     {
-     "hand": "I will be back in three years and will use the other side of the street.",
+     "hand": "I would like to call on your family when I am home.",
      "points": 46
     },
     {
@@ -457,22 +457,22 @@
      "line": true
     },
     {
-     "text": "For the sickness of the sea: one lemon.",
+     "text": "For seasickness: suck half a lemon before eating.",
      "points": 36
     },
     {
-     "text": "For the sickness of home: two lemons.",
+     "text": "For sore gums: one lemon each week.",
      "points": 36
     },
     {
-     "text": "For love: lemons will not help. Eat them anyway.",
+     "text": "For a cough: lemon and hot water, with honey if there is any.",
      "points": 36
     },
     {
      "line": true
     },
     {
-     "small": "There were forty lemons when I left. There are two. Draw your own conclusions about the forecastle."
+     "small": "Forty lemons put in the chest at Nantucket. Two left. Buy more at the Azores."
     }
    ]
   ]
@@ -491,15 +491,15 @@
      "points": 46
     },
     {
-     "hand": "The corn is in. Thy hoe is where thee left it, and there it will stay until thee moves it. We plow around it.",
+     "hand": "The corn is in. Thy hoe was not in the barn, and Mother says thee took it to sea by mistake.",
      "points": 46
     },
     {
-     "hand": "Mother has begun to hang washing on it.",
+     "hand": "The price is up two cents. We sold sixty bushels at Sag Harbor.",
      "points": 46
     },
     {
-     "hand": "The far field is thine whenever thee is done with the sea. It is flat and does not go anywhere. I think thee would find it restful.",
+     "hand": "The far field is thine to plant whenever thee comes home.",
      "points": 46
     },
     {
@@ -523,15 +523,15 @@
      "points": 46
     },
     {
-     "hand": "When a whale goes by, the lookout on the hill sends up smoke, and all the men run down to the boats.",
+     "hand": "There were three whales in the channel this month. The men went out from Lajes and took one.",
      "points": 46
     },
     {
-     "hand": "When a ship goes by, I light a lamp, and nobody runs anywhere. But I like to have done it.",
+     "hand": "Your brother has painted the boat. The vines are pruned.",
      "points": 46
     },
     {
-     "hand": "The vines are pruned. The wine is what it always is. Come and complain of it.",
+     "hand": "The wine is ready to sell in March. I will keep one cask for you.",
      "points": 46
     },
     {
@@ -559,26 +559,26 @@
      "line": true
     },
     {
-     "text": "Men in this forecastle who do not drink tea: nine.",
+     "text": "Men in this forecastle who drink tea: ten.",
      "points": 36
     },
     {
-     "text": "Cups drunk this week by the nine: thirty-one.",
+     "text": "Men who drink it and do not pay: nine.",
      "points": 36
     },
     {
-     "text": "The tea is kept behind the sea boots, where nobody would look.",
+     "text": "Cups owed this week: thirty-one.",
      "points": 36
     },
     {
-     "text": "They have all looked.",
+     "text": "Tea left in the tin: two pounds.",
      "points": 36
     },
     {
      "line": true
     },
     {
-     "text": "I now make it stronger, and earlier, and leave out ten cups. We do not speak of it.",
+     "text": "From Sunday it is one cent a cup. The tin is behind the sea boots.",
      "points": 36
     }
    ]
@@ -601,18 +601,18 @@
      "line": true
     },
     {
-     "text": "Your mother says you are thin. I have told her she cannot know this. She says, put down what I say. You are thin. Eat.",
+     "text": "Your mother asks if you are eating enough. She has put a packet of cardamom in with this letter.",
      "points": 34
     },
     {
-     "text": "Your niece can write her name, and has written it on the wall, the goat and this letter.",
+     "text": "Your niece can write her name now, and has written it at the bottom.",
      "points": 34
     },
     {
      "line": true
     },
     {
-     "small": "At my own expense I add that she is well, and laughed twice while telling me this. R. D."
+     "small": "Two annas received for the writing. R. D."
     }
    ]
   ]
@@ -627,15 +627,15 @@
   "pages": [
    [
     {
-     "hand": "My friend from Tahiti is teaching me his words for rain. There is one for when it is coming, and one for when it is here, and one for when you are glad.",
+     "hand": "My friend from Tahiti is teaching me his words for the weather.",
      "points": 46
     },
     {
-     "hand": "I had written down the first when the hatch blew open.",
+     "hand": "“Ua” is rain. “Mata'i” is wind. “Ra” is the sun.",
      "points": 46
     },
     {
-     "hand": "He laughed until he had to sit down. I believe that is the fourth word.",
+     "hand": "I am teaching him to read English, a page each night.",
      "points": 46
     },
     {
@@ -659,15 +659,15 @@
      "points": 46
     },
     {
-     "hand": "If the winds want to cross swords, let them. You come inside.",
+     "hand": "We had a gale in November and lost the small boat. Nobody was in it.",
      "points": 46
     },
     {
-     "hand": "The square over the stove looks at me every morning. I have told people it is for the draft.",
+     "hand": "The tile you took has left a gap over the stove, and I have filled it with plaster for now.",
      "points": 46
     },
     {
-     "hand": "We have put your chair by the window so the cat has the use of it.",
+     "hand": "Your chair is by the window where you left it.",
      "points": 46
     },
     {
@@ -687,7 +687,7 @@
   "pages": [
    [
     {
-     "title": "Noises This Ship Makes",
+     "title": "Repairs, Forecastle",
      "points": 38,
      "center": true
     },
@@ -695,34 +695,34 @@
      "line": true
     },
     {
-     "text": "Crack. Good.",
+     "text": "Ladder, third step cracked. Told the carpenter.",
      "points": 36
     },
     {
-     "text": "Crack, crack. Very good.",
+     "text": "Lamp hook, loose. Fixed.",
      "points": 36
     },
     {
-     "text": "Long groan. She is turning over in bed.",
+     "text": "Bunk 6, leaks at the head in a sea.",
      "points": 36
     },
     {
-     "text": "Knock, below. Cargo.",
+     "text": "Pump, handle pin worn.",
      "points": 36
     },
     {
-     "text": "Knock, outside. I have not decided.",
+     "text": "Scuttle, new rope wanted.",
      "points": 36
     },
     {
-     "text": "A step, then a tock. The captain.",
+     "text": "Heel of the bowsprit, creaks. It is sound.",
      "points": 36
     },
     {
      "line": true
     },
     {
-     "text": "Nothing. Get up.",
+     "text": "Bunk 14, blanket wet.",
      "points": 36
     }
    ]
@@ -746,19 +746,19 @@
      "line": true
     },
     {
-     "text": "1s., with Belfast, that he cannot be quiet from noon to one bell. Won it in twelve seconds.",
+     "text": "1s., with Belfast, that we raise the Azores before Sunday. Won.",
      "points": 36
     },
     {
-     "text": "2s., with the Dane, that the mast will hold. We both hope he wins.",
+     "text": "2s., with the Dane, that we take ten whales before the Cape.",
      "points": 36
     },
     {
-     "text": "6d., with the cook, that sharks do not listen. Lost. They do.",
+     "text": "6d., with the cook, that it will rain on Friday. Lost.",
      "points": 36
     },
     {
-     "text": "A guinea, with nobody, on how it ends. Can't find a man to take it.",
+     "text": "One guinea, with the Maltese, that we are home inside three years.",
      "points": 36
     }
    ]
@@ -778,18 +778,18 @@
      "points": 46
     },
     {
-     "hand": "Sir, I was not drunk. It was the wind.",
+     "hand": "Sir, I had been drinking, and I am sorry for it.",
      "points": 46
     },
     {
-     "hand": "Sir, it was not the wind. My grandfather had an old quarrel, and I had been carrying it for him.",
+     "hand": "Sir, I beg your pardon for what I said in the first watch.",
      "points": 46
     },
     {
      "line": true
     },
     {
-     "hand": "Mr. Daggoo. What I said on deck was false and small, and you are neither. I have put it down. I should like to stand my watch with you, if you can bear it.",
+     "hand": "Mr. Daggoo. What I said to you on deck was false, and I am ashamed of it. I ask your pardon, and will say so in front of the watch if you wish.",
      "points": 46
     }
    ]
@@ -805,7 +805,7 @@
   "pages": [
    [
     {
-     "title": "Seen, and Not Mentioned",
+     "title": "Money Owed Me",
      "points": 38,
      "center": true
     },
@@ -813,30 +813,30 @@
      "line": true
     },
     {
-     "text": "The cook talks to the sharks.",
+     "text": "The cook: 2s., for salt.",
      "points": 36
     },
     {
-     "text": "The captain does not sleep. He only stops.",
+     "text": "Belfast: 1s.",
      "points": 36
     },
     {
-     "text": "The carpenter argues with his thumb.",
+     "text": "The Maltese: 6d., and a shirt.",
      "points": 36
     },
     {
-     "text": "Mr. Stubb's pipe was lit before he was.",
+     "text": "English: 3s., at cards.",
      "points": 36
     },
     {
-     "text": "The ship's boy, Ivy, knows the songs before we sing them.",
+     "text": "The Dane: nothing now. Paid on Tuesday.",
      "points": 36
     },
     {
      "line": true
     },
     {
-     "small": "Nobody asked, so nobody has been told."
+     "small": "To be settled at the first port."
     }
    ]
   ]
@@ -851,7 +851,7 @@
   "pages": [
    [
     {
-     "title": "Rules for a Row",
+     "title": "Rules for a Fight",
      "points": 42,
      "center": true
     },
@@ -859,30 +859,30 @@
      "line": true
     },
     {
-     "text": "1. Nobody is to be hit who is eating.",
+     "text": "1. No knives and no belaying pins.",
      "points": 36
     },
     {
-     "text": "2. Or asleep, or on a ladder.",
+     "text": "2. Nobody is to be hit when he is down.",
      "points": 36
     },
     {
-     "text": "3. Anyone may join. No one need wait to be asked.",
+     "text": "3. Two men at a time, and the rest stand back.",
      "points": 36
     },
     {
-     "text": "4. It is over when somebody laughs.",
+     "text": "4. It is over when either man says so.",
      "points": 36
     },
     {
-     "text": "5. Whoever broke it, mends it.",
+     "text": "5. Whoever breaks anything pays for it.",
      "points": 36
     },
     {
      "line": true
     },
     {
-     "small": "Adopted by the watch. Two in favor, and the rest too busy to vote."
+     "small": "Agreed by the starboard watch."
     }
    ]
   ]
@@ -925,22 +925,22 @@
   "pages": [
    [
     {
-     "text": "This came across in the last gam. He is not aboard. He never was.",
+     "text": "This chest came across from the Town-Ho by mistake at the last gam.",
      "points": 36
     },
     {
-     "text": "He is a Lakeman, late of the Town-Ho, with a gold beard and a quiet way of speaking.",
+     "text": "The owner is Steelkilt, a Lakeman, who left that ship at the islands.",
      "points": 36
     },
     {
-     "text": "Two captains have been asked about him. One changed the subject. The other changed course.",
+     "text": "Captain Ahab has asked two ships about him since. Neither had seen him.",
      "points": 36
     },
     {
      "line": true
     },
     {
-     "text": "If he calls for it, be polite, and give it to him. Do not ask how he got here.",
+     "text": "If he calls for it, check his name against the tag and give it to him.",
      "points": 36
     }
    ]
@@ -961,7 +961,7 @@
      "center": true
     },
     {
-     "small": "Copied fair, and sung otherwise",
+     "small": "Property of the forecastle",
      "center": true
     },
     {
@@ -992,7 +992,7 @@
      "line": true
     },
     {
-     "small": "Third verse is missing. It was on the back of a bill of lading, and we needed to know what was in the barrels."
+     "small": "The third verse is missing."
     }
    ]
   ]
@@ -1007,7 +1007,7 @@
   "pages": [
    [
     {
-     "title": "Songs Lost or Lent",
+     "title": "Song Sheets Lent",
      "points": 40,
      "center": true
     },
@@ -1015,26 +1015,26 @@
      "line": true
     },
     {
-     "text": "Spanish Ladies: lent to the other watch, who sing it worse.",
+     "text": "Spanish Ladies: larboard watch.",
      "points": 36
     },
     {
-     "text": "The Jolly Whaler: used to light a pipe.",
+     "text": "The Jolly Whaler: lost.",
      "points": 36
     },
     {
-     "text": "A Hymn for Those in Peril: wanted by the mate, returned damp.",
+     "text": "A Hymn for Those in Peril: Mr. Starbuck, returned.",
      "points": 36
     },
     {
-     "text": "The One About the Bishop: never written down. Ask Stubb. Do not ask Stubb.",
+     "text": "The Bishop's Daughter: Mr. Stubb.",
      "points": 36
     },
     {
      "line": true
     },
     {
-     "small": "All sheets to be put back before the ship goes down for the night."
+     "small": "Please put all sheets back in the box."
     }
    ]
   ]
@@ -1061,11 +1061,11 @@
      "points": 36
     },
     {
-     "text": "First a six: that is your ship.",
+     "text": "First throw a six, which is the ship.",
      "points": 36
     },
     {
-     "text": "Then a five for a captain, and a four for a crew. You may not have a captain without a ship, though it has been tried.",
+     "text": "Then a five, the captain, and then a four, the crew. They must be thrown in that order, or on the same throw.",
      "points": 36
     },
     {
@@ -1076,7 +1076,7 @@
      "line": true
     },
     {
-     "small": "No cargo counts without a crew. Owners take note."
+     "small": "Without a ship, captain and crew, the cargo does not count."
     }
    ]
   ]
@@ -1122,7 +1122,7 @@
      "line": true
     },
     {
-     "hand": "Not a word to me about it, please, until it is done. Then not a word.",
+     "hand": "Please tell me when it is ready to hang.",
      "points": 46
     },
     {
@@ -1153,27 +1153,27 @@
      "columns": [
       [
        "Sperm oil",
-       "1,300 bbls, room for more"
+       "1,300 bbls"
       ],
       [
        "Water",
-       "enough"
+       "210 bbls"
       ],
       [
        "Beef",
-       "old"
+       "64 bbls"
       ],
       [
        "Bread",
-       "older"
+       "90 casks"
       ],
       [
        "Staves, hoops",
-       "many"
+       "for 1,500 bbls"
       ],
       [
        "Coffins",
-       "1, spoken for"
+       "1"
       ]
      ]
     },
@@ -1181,7 +1181,7 @@
      "line": true
     },
     {
-     "text": "Casks are stowed bung up and bilge free. If you smell oil, somebody has not listened to me.",
+     "text": "Casks are stowed bung up and bilge free. Sound them every week, and report any that smell of oil.",
      "points": 34
     }
    ]

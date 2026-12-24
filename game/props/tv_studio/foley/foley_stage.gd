@@ -1,7 +1,7 @@
 extends Prop
 ## The sound effects table. A silent reel runs on the screen, the player makes
 ## its sounds with the six things on the table, and then it runs again with the
-## sounds they made. Every take is a good take.
+## sounds they made.
 
 enum State { READY, TAKE, PLAYBACK }
 
@@ -113,17 +113,17 @@ func stop() -> void:
 	_stop()
 
 
-## Kind words for a share of the marks met.
+## What to say about a take, from the share of marks met.
 static func note(share: float, sounds: int) -> String:
 	if sounds == 0:
-		return "A silent picture. Some of the best ones are."
+		return "No sounds on the tape."
 	if share >= 0.9:
-		return "Every sound landed. You could walk around in it."
+		return "All of it was in sync."
 	if share >= 0.6:
-		return "Lovely. He sounds as if he is really there."
+		return "Most of it was in sync."
 	if share >= 0.3:
-		return "Nice touch. He waited for you once or twice."
-	return "Very modern. Nobody has ever heard it done like that."
+		return "Some of it was in sync."
+	return "Most of it was out of sync."
 
 
 func _run(now: State) -> void:

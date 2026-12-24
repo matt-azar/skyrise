@@ -1,12 +1,12 @@
 extends Prop
 ## A credenza with a lid that lifts on a mirrored bar: three decanters, glasses,
-## a bucket of ice that has not melted, and a siphon.
+## a bucket of ice, and a siphon.
 
 const WELL := 0.56
 const DRINKS: Array[Dictionary] = [
-	{"name": "scotch", "tag": "SCOTCH", "color": "#8f4208", "taste": ["Smoke and good carpet.", "It goes down like an old agreement."]},
-	{"name": "brandy", "tag": "BRANDY", "color": "#5c1606", "taste": ["Warm all the way to the parking garage.", "Plums, oak, a handshake."]},
-	{"name": "Gene's", "tag": "GENE'S", "color": "#a08c34", "taste": ["Gene should see someone.", "Furniture polish, with notes of furniture."]}]
+	{"name": "scotch", "tag": "SCOTCH", "color": "#8f4208", "taste": ["It tastes of smoke.", "It is good scotch."]},
+	{"name": "brandy", "tag": "BRANDY", "color": "#5c1606", "taste": ["It tastes of plums and oak.", "It is sweet and very strong."]},
+	{"name": "Gene's", "tag": "GENE'S", "color": "#a08c34", "taste": ["It is rough. Homemade, by the taste.", "It tastes of pears and paint thinner."]}]
 
 var is_open := false
 
@@ -166,7 +166,7 @@ func _siphon() -> void:
 			drink["soda"] = true
 			_fill(glass, float(drink.get("level", 0.0)) + 0.3)
 		else:
-			Captions.say(self, "It fizzes at nobody.", 1.5), root)
+			Captions.say(self, "You need a glass.", 1.5), root)
 
 
 func _is_glass(held: Held) -> bool:
@@ -190,10 +190,10 @@ func _pour(player: Player, which: int) -> void:
 		return
 	var glass := Hands.of(player).item
 	if not _is_glass(glass):
-		Captions.say(self, "It wants a glass.", 1.5)
+		Captions.say(self, "You need a glass.", 1.5)
 		return
 	if float(glass.data.get("level", 0.0)) > 0.95:
-		Captions.say(self, "Full. He would have kept going.", 1.6)
+		Captions.say(self, "The glass is full.", 1.6)
 		return
 	_busy = true
 	var bottle := _decanters[which]
@@ -244,7 +244,7 @@ func _fill(glass: Held, level: float, seconds := 0.5) -> void:
 func _add_ice(player: Player) -> void:
 	var glass := Hands.of(player).item
 	if not _is_glass(glass):
-		Captions.say(self, "Thirty-odd years, and it hasn't melted.", 2.0)
+		Captions.say(self, "You need a glass.", 2.0)
 		return
 	var count := int(glass.data.get("ice", 0))
 	if count >= 3 or _busy:
@@ -275,11 +275,9 @@ func _drink(by: Player, glass: Held) -> void:
 		Sounds.play(by.camera, "office80_glass", Vector3(0, -0.1, -0.2), -20.0, 1.5)
 	var sips := int(Facts.value("office80.sips", 0)) + 1
 	Facts.put("office80.sips", sips)
-	var taste := "Bubbles. Responsible bubbles."
+	var taste := "Soda water."
 	if glass.data.has("drink"):
 		taste = (DRINKS[int(glass.data.drink)].taste as Array)[sips % 2]
-	if sips == 9:
-		taste = "Someone will want you at your best tomorrow."
 	Captions.say(by, taste)
 	var tip := glass.create_tween().set_trans(Tween.TRANS_SINE)
 	var shape := glass.get_child(0) as Node3D

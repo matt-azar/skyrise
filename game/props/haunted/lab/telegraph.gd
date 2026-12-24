@@ -7,10 +7,10 @@ const CODE: Dictionary[String, String] = {
 	"N": "-.", "O": "---", "P": ".--.", "Q": "--.-", "R": ".-.", "S": "...", "T": "-", "U": "..-", "V": "...-", "W": ".--", "X": "-..-", "Y": "-.--", "Z": "--..",
 }
 const REPLIES: Dictionary[String, String] = {
-	"HELLO": "HELLO UP THERE", "HI": "HI", "WHO": "NOBODY NOW", "SOS": "TOO LATE FOR US", "YES": "GOOD", "NO": "PITY", "PIP": "STILL HIDING",
-	"BYE": "WE STAY", "HELP": "HELP HOW", "AMBROSE": "BUSY", "WHERE": "UNDER", "WHY": "ASK THE DOCTOR", "BOO": "RUDE", "LOVE": "ALWAYS",
+	"HELLO": "HELLO", "HI": "HI", "WHO": "MERROW CELLAR", "SOS": "SAY WHERE", "YES": "GOOD", "NO": "VERY WELL", "PIP": "NOT SEEN TODAY",
+	"BYE": "GOOD NIGHT", "HELP": "SAY WHERE", "AMBROSE": "IN THE LABORATORY", "WHERE": "WALL STREET", "WHY": "NO REASON GIVEN", "LOVE": "SENT ON",
 }
-const OTHERS: Array[String] = ["SAY AGAIN", "COLD HERE", "WHO IS THIS", "IS IT RAINING", "TELL PIP SUPPER", "WE HEAR YOU", "WHAT YEAR"]
+const OTHERS: Array[String] = ["SAY AGAIN", "LINE IS POOR", "PLEASE REPEAT"]
 const DOT := 0.085
 const LONG := 0.2 # A longer press is a dash.
 const LETTER := 0.65 # Silence that ends a letter.

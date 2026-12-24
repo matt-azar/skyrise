@@ -49,11 +49,11 @@ static func judge(mix: Dictionary) -> Dictionary:
 			continue
 		var missing := ""
 		if bool(entry.ice) and not bool(mix.ice):
-			missing = "It wants ice."
+			missing = "The card says to use ice."
 		elif String(entry.method) != String(mix.method):
 			missing = {"stir": "The card says to stir it.", "shake": "The card says to shake it.", "build": "The card says to build it in the glass."}[entry.method]
 		elif entry.has("order") and entry.order != mix.get("order", entry.order):
-			missing = "The card has them in another order."
+			missing = "The card gives a different order."
 		elif String(entry.glass) != String(mix.glass):
 			missing = "The card says a " + String(data().glasses[entry.glass]) + "."
 		for what: String in ["cherry", "lemon"]:
@@ -64,7 +64,7 @@ static func judge(mix: Dictionary) -> Dictionary:
 				missing = ("It needs a " + one if there == 0 else "It needs another " + one) + "." if wanted > there else "One %s too many." % one
 		if missing.is_empty():
 			return {"id": entry.id, "name": entry.name, "taste": entry.taste, "note": ""}
-		return {"id": "", "name": "Almost " + _with_article(entry.name), "taste": "Close.", "note": "Almost. " + missing}
+		return {"id": "", "name": "Almost " + _with_article(entry.name), "taste": "It is not quite right.", "note": missing}
 	return {"id": "", "name": _invent(mix), "taste": _pick(data().invented.tastes, _seed(parts)), "note": ""}
 
 

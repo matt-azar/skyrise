@@ -7,7 +7,6 @@ extends RefCounted
 const DATA := "res://data/office80/tessera.json"
 const REELS := "res://data/office80/tapes.json"
 const WIDTH := 56
-const LAST_DAY := "1986-10-17T00:00:00"
 
 static var _words: Dictionary = {}
 static var _reels: Dictionary = {}
@@ -28,8 +27,6 @@ var printer := Callable()
 
 var _memo := 0
 var _tape := ""
-var _asked: Dictionary = {} # Names looked up that were not on file.
-var _ivy := 0
 var _played := false
 var _read: Array = []
 
@@ -68,7 +65,7 @@ func screen() -> String:
 			page = "memos"
 			return _memo_list()
 		"people":
-			return _heading("PERSONNEL") + "\nTYPE A NAME, OR PART OF ONE. STAFF HAVE ALL GONE HOME."
+			return _heading("PERSONNEL") + "\nTYPE A NAME, OR PART OF ONE."
 		"policies":
 			return _heading("POLICIES") + "\nNUMBERS LOOK LIKE 12-3456."
 		"tapes", "tape":
@@ -104,7 +101,7 @@ func enter(line: String) -> String:
 
 
 func capture() -> Dictionary:
-	return {"page": page, "user": user, "asked": _asked.duplicate(), "ivy": _ivy, "read": _read.duplicate(),
+	return {"page": page, "user": user, "read": _read.duplicate(),
 			"story": story.capture() if _played else {}}
 
 
@@ -112,8 +109,6 @@ func restore(state: Dictionary) -> void:
 	var pages := ["login", "password", "menu", "memos", "memo", "people", "policies", "tapes", "tape", "story"]
 	page = state.get("page", page) if state.get("page", page) in pages else "login"
 	user = String(state.get("user", user))
-	_asked = state.get("asked", {}) as Dictionary
-	_ivy = int(state.get("ivy", 0))
 	_read = (state.get("read", []) as Array).map(func(number: Variant) -> int: return int(number))
 	var saved: Dictionary = state.get("story", {})
 	_played = not saved.is_empty()
@@ -139,18 +134,18 @@ func _back() -> String:
 
 func _log_in(text: String) -> String:
 	if text.is_empty():
-		return "A NAME IS REQUIRED. ANY NAME."
+		return "A NAME IS REQUIRED."
 	user = text.to_upper().left(20)
 	page = "password"
 	hides = true
-	return "LAST LOGON: FRI OCT 17 1986 17:06. NO LOGOFF RECORDED."
+	return "ANY PASSWORD IS ACCEPTED DURING TESTING."
 
 
 func _greeting() -> String:
 	for word: String in user.split(" ", false):
 		if words().greetings.has(word):
 			return words().greetings[word]
-	return "GOOD EVENING %s. YOU ARE EXPECTED." % user
+	return "GOOD EVENING %s." % user
 
 
 func _menu(greeting := "") -> String:
@@ -161,7 +156,7 @@ func _menu(greeting := "") -> String:
 		"  1  MEMOS             %d UNREAD" % (words().memos.size() - _read.size()),
 		"  2  PERSONNEL         LOOK UP STAFF BY NAME",
 		"  3  POLICIES          LOOK UP BY NUMBER",
-		"  4  TAPE LIBRARY      WHAT IS ON THE DRIVES",
+		"  4  TAPE LIBRARY      READ THE MOUNTED TAPES",
 		"  5  WHO               WHO ELSE IS LOGGED ON",
 		"  6  EXPEDITION        (REMOVE BEFORE AUDIT  - H.B.)",
 		"",
@@ -186,16 +181,12 @@ func _choose(text: String) -> String:
 			return _who()
 		"9", "LOG OFF", "LOGOFF", "OFF", "BYE", "EXIT", "QUIT":
 			page = "login"
-			return "GOODBYE %s.\nLOGOFF NOT RECORDED.\n\n%s" % [user, screen()]
+			return "GOODBYE %s.\n\n%s" % [user, screen()]
 		"":
 			wipes = true
 			return _menu()
 		"HELP", "?":
 			return "TYPE THE NUMBER BESIDE WHAT YOU WANT. THEN PRESS ENTER."
-		"7", "8":
-			return "THERE IS NO %s. THERE WAS." % text
-	if text.contains("IVY"):
-		return "SHE IS NOT ON THE MENU."
 	return "'%s' IS NOT ON THE MENU." % text.left(24)
 
 
@@ -203,18 +194,11 @@ func _who() -> String:
 	return "\n".join(PackedStringArray([
 		_heading("WHO IS LOGGED ON"),
 		"PORT    OPERATOR              SINCE    IDLE", "",
-		"TTY01   IVY                   07:58    0 MIN",
-		"TTY04   OKAFOR                17:06    14,000 DAYS".replace("14,000", _days()),
-		"TTY09   PRUITT                17:06    WALKING",
-		"TTY26   %s NOW      TYPING" % user.rpad(21), "",
-		"4 PRESENT.", "",
+		"TTY01   IVY                   07:30    6 MIN",
+		"TTY04   OKAFOR                16:59    7 MIN",
+		"TTY26   %s 17:06    0 MIN" % user.rpad(21), "",
+		"3 OPERATORS LOGGED ON.", "",
 	]))
-
-
-static func _days() -> String:
-	var past := Time.get_unix_time_from_system() - Time.get_unix_time_from_datetime_string(LAST_DAY)
-	var days := str(int(past / 86400.0))
-	return days.left(-3) + "," + days.right(3)
 
 
 # Memos
@@ -270,16 +254,13 @@ func _print_memo() -> String:
 
 func _person(text: String) -> String:
 	if text.contains("IVY"):
-		return _ivy_record()
-	for word: String in user.split(" ", false):
-		if text == user or (text == word and _find_staff(text).is_empty()):
-			return "YOU ARE ALREADY HERE."
+		return "\nNAME:     IVY\nPOST:     TEMP\nAGENCY:   NOT ON FILE\nPHONE:    NOT ON FILE\nHIRED:    NOT ON FILE\nREMARKS:  SURNAME WANTED. SEE M. SLOAN, EXT 100."
 	var found := _find_staff(text)
 	if text in ["ALL", "*", "LIST", "EVERYONE", "STAFF"]:
 		var names := PackedStringArray()
 		for one: Dictionary in words().staff:
 			names.append(String(one.name).rpad(26) + ("\n" if names.size() % 2 == 1 else ""))
-		return "".join(names).strip_edges() + "\n18 STAFF. 19 COUNTED."
+		return "".join(names).strip_edges() + "\n18 STAFF."
 	if found.size() > 1:
 		var names := PackedStringArray()
 		for one: Dictionary in found:
@@ -289,11 +270,8 @@ func _person(text: String) -> String:
 		var one: Dictionary = found[0]
 		return "\nNAME:     %s\nPOST:     %s\nPHONE:    EXT %s\nHIRED:    %s\nSTATUS:   OUT 10/17/86 17:06\nREMARKS:  %s" % [one.name, one.job, one.ext, one.hired, one.note]
 	if text.length() < 2 or not text.replace(" ", "").replace(".", "").replace("-", "").replace("'", "").is_valid_identifier():
-		return "THAT IS NOT A NAME WE COULD PRINT ON A CHECK."
-	if _asked.has(text):
-		return "\nNAME:     %s\nPOST:     TO BE DECIDED\nPHONE:    BEING CONNECTED\nHIRED:    10/20/86\nSTATUS:   EXPECTED\nREMARKS:  ADDED TODAY BY %s. DESK %d IS READY." % [text, user, int(_asked[text])]
-	_asked[text] = 14 + absi(text.hash()) % 12
-	return "NO RECORD OF %s.\nRECORD CREATED. START DATE MONDAY OCT 20 1986.\nTHANK YOU FOR THE REFERRAL." % text
+		return "THAT IS NOT A NAME."
+	return "NO RECORD OF %s." % text
 
 
 func _find_staff(text: String) -> Array[Dictionary]:
@@ -302,15 +280,6 @@ func _find_staff(text: String) -> Array[Dictionary]:
 		if String(one.name).contains(text) or one.ext == text:
 			found.append(one)
 	return found
-
-
-## Each time somebody asks, she is a little nearer.
-func _ivy_record() -> String:
-	var places: Array = words().ivy_places
-	var place: String = places[mini(_ivy, places.size() - 1)]
-	_ivy += 1
-	Facts.put("office80.asked_for_ivy", _ivy)
-	return "\nNAME:     IVY\nPOST:     TEMP\nAGENCY:   (NONE)\nPHONE:    EXT (NONE)\nHIRED:    (BLANK) (BLANK) (BLANK)\nSTATUS:   IN 07:58. OUT (NONE).\nLOCATION: %s\nREMARKS:  EVERYONE LIKES HER.\n          THIS RECORD HAS BEEN READ %d TIME%s." % [place, _ivy, "" if _ivy == 1 else "S"]
 
 
 # Policies
@@ -338,12 +307,10 @@ func _made_up(number: String) -> Dictionary:
 	dice.seed = number.hash()
 	var pick := func(from: Array) -> String: return from[dice.randi() % from.size()]
 	var last := "%02d/%02d/%d" % [dice.randi_range(1, 12), dice.randi_range(1, 28), dice.randi_range(70, 85)]
-	if dice.randi() % 4 == 0: # Later than it should be.
-		last = "%02d/%02d/%d" % [dice.randi_range(1, 12), dice.randi_range(1, 28), dice.randi_range(87, 99)]
 	return {
 		"holder": "%s, %s." % [pick.call(words().surnames), "ABCDEFGHJKLMNPRSTW"[dice.randi() % 18]],
 		"kind": pick.call(words().kinds), "since": str(dice.randi_range(1921, 1985)),
-		"premium": pick.call(["CURRENT", "CURRENT", "CURRENT", "PAID UP", "OVERDUE", "PAID TWICE"]),
+		"premium": pick.call(["CURRENT", "CURRENT", "CURRENT", "PAID UP", "OVERDUE", "PAID YEARLY"]),
 		"last": last, "note": pick.call(words().notes),
 	}
 
@@ -386,13 +353,13 @@ func _on_tapes(text: String) -> String:
 		return _file_list()
 	if not _mounted().any(func(drive: Array) -> bool: return drive[1] == _tape):
 		page = "tapes"
-		return "THE TAPE IS GONE. SOMEBODY UNLOADED IT."
+		return "THE TAPE HAS BEEN UNLOADED."
 	var files: Array = reels()[_tape].files
 	if int(text) < 1 or int(text) > files.size():
 		return "THERE ARE %d FILES ON THIS TAPE." % files.size()
 	var file: Dictionary = files[int(text) - 1]
 	wipes = true
-	return _heading(file.name) + "\n" + String(file.text).replace("{days}", _days()) + "\n"
+	return _heading(file.name) + "\n" + String(file.text) + "\n"
 
 
 func _file_list() -> String:

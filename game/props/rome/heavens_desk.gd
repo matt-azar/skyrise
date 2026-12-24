@@ -213,8 +213,8 @@ func _put_back() -> void:
 func _write_notes() -> void:
 	_roll.notes.clear()
 	if played == 0 or marks.is_empty():
-		_roll.notes.append("Two gentlemen, no umbrella. Give it")
-		_roll.notes.append("them on the word, not after. H.G.")
+		_roll.notes.append("Two men talk under the storm. Pull")
+		_roll.notes.append("on the word, not after it. H.G.")
 	else:
 		var exact := 0
 		var near := 0
@@ -222,7 +222,7 @@ func _write_notes() -> void:
 			exact += 1 if mark == 2 else 0
 			near += 1 if mark == 1 else 0
 		_roll.notes.append("%d on the word, %d near it," % [exact, near])
-		_roll.notes.append("%d left to the imagination." % (marks.size() - exact - near))
+		_roll.notes.append("%d missed." % (marks.size() - exact - near))
 	if best >= 0:
 		_roll.notes.append("Best so far: %d of %d." % [best, (_program.cues as Array).size() * 2])
 	_paint()

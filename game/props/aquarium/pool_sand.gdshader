@@ -7,7 +7,7 @@ render_mode unshaded, shadows_disabled, fog_disabled;
 #include "pool_ripples.gdshaderinc"
 
 uniform vec3 color : source_color = vec3(0.9, 0.7, 0.46);
-uniform vec4 shades[7]; // x and z in the world, size, darkness.
+uniform vec4 shades[6]; // x and z in the world, size, darkness.
 
 varying vec3 world;
 
@@ -38,7 +38,7 @@ void fragment() {
 	base = mix(base, vec3(0.13, 0.1, 0.08), step(0.985, grain(at.xz * 330.0)) * fine * 0.7);
 	base *= COLOR.rgb * COLOR.rgb * 2.0;
 	float light = 1.0;
-	for (int i = 0; i < 7; i++) {
+	for (int i = 0; i < 6; i++) {
 		if (shades[i].w > 0.0) {
 			light *= 1.0 - shades[i].w * (1.0 - smoothstep(shades[i].z * 0.35, shades[i].z, distance(at.xz, shades[i].xy)));
 		}

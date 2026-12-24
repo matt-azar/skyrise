@@ -1,6 +1,5 @@
 extends Prop
-## It stopped at 5:06 with the others. Wind it and it runs for a little while,
-## then thinks better of it.
+## It has run down and stopped at 5:06. Wind it and it runs for a little while.
 
 const DIAL := Vector3(0, 1.74, 0.171)
 const STOPPED := 5.0 + 6.0 / 60.0
@@ -70,13 +69,9 @@ func _process(delta: float) -> void:
 		if running and floori(_phase + 0.5) > floori(before + 0.5): # At each end of the swing.
 			sound("office80_clock_tick", DIAL, -7.0, 1.0 if floori(_phase + 0.5) % 2 else 0.92)
 	if running:
-		_ahead = minf(_ahead + delta / 22.0, 1.0)
-	elif _left <= 0.0 and _ahead > 0.0:
-		if _ahead >= 0.99:
-			sound("office80_clock_stop", DIAL, -6.0)
-		_ahead = maxf(_ahead - delta / 1.6, 0.0)
+		_ahead += delta / 60.0
 	_set_hands()
-	if _left <= 0.0 and _swing <= 0.0 and _ahead <= 0.0:
+	if _left <= 0.0 and _swing <= 0.0:
 		_pendulum.rotation.z = 0.0
-		Captions.say(self, "5:06.", 2.0)
+		sound("office80_clock_stop", DIAL, -12.0)
 		set_process(false)

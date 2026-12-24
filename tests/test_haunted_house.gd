@@ -15,7 +15,7 @@ func test_haunted_house_spirits_rest() -> void:
 	equal(heard, ["rested pip"] as Array[String], "news of a rest")
 	equal([house.rested_count(), house.is_rested("pip"), house.is_rested("finch")], [1, true, false], "who rests")
 	check(house.is_restless(), "the house went quiet too soon")
-	await wait_until(func() -> bool: return Captions.showing(house).contains("ages"), 4.0, "Pip's goodbye")
+	await wait_until(func() -> bool: return Captions.showing(house).contains("looking for me"), 4.0, "Pip's goodbye")
 	var saved: Variant = house.capture()
 	house.memory = {}
 	house.restore(JSON.parse_string(JSON.stringify(saved)))
@@ -91,7 +91,7 @@ func test_haunted_house_hauntings() -> void:
 				if director.play(id):
 					ran += 1
 			await get_tree().create_timer(0.4).timeout
-	check(ran > 60, "only %d hauntings found a place" % ran)
+	check(ran > 44, "only %d hauntings found a place" % ran)
 	game.player.place(_floor().to_global(Vector3(14, 8.03, -6.2)), PI / 2.0, 0.0) # Every door is in a side wall.
 	await physics_frames(3)
 	check(director.play("figure"), "no figure in the upstairs corridor")

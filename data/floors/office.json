@@ -261,16 +261,16 @@
     {"id": "projector", "kind": "slide_projector", "at": [-1.7, 11], "y": 0.74, "yaw": -90},
     {"id": "meeting_bin", "kind": "waste_bin", "at": [-6.9, 14.3]},
     {"id": "office_print_d_second", "kind": "artwork", "at": [15.1, 7.562], "y": 1.55, "set": {"picture": "town_square", "width": 0.62, "mat": 0.08}},
-    {"id": "art_corridor_gap", "kind": "artwork", "at": [10.398, 8.7], "y": 1.55, "yaw": -90, "set": {"missing": true, "width": 0.9, "mat": 0.08, "title": "The Whole Day", "artist": "Ilse Marquand", "year": "1974, on loan", "remark": "The paint is a shade cleaner here."}},
+    {"id": "art_corridor_gap", "kind": "artwork", "at": [10.398, 8.7], "y": 1.55, "yaw": -90, "set": {"missing": true, "width": 0.9, "mat": 0.08, "title": "The Whole Day", "artist": "Ilse Marquand", "year": "1974, on loan", "remark": "An empty hook."}},
     {"id": "art_meeting_improvisation", "kind": "artwork", "at": [-6.0, 7.102], "y": 1.6, "set": {"picture": "improvisation_30", "frame": "black"}},
     {"id": "art_meeting_green_center", "kind": "artwork", "at": [-3.6, 7.102], "y": 1.6, "set": {"picture": "green_center", "frame": "black"}},
-    {"id": "art_staff_board", "kind": "artwork", "at": [-8.102, -1.8], "y": 1.6, "yaw": -90, "set": {"picture": "staff_board", "frame": "walnut", "label": false, "remark": "The last three are the same person. All twelve are the same chair."}},
+    {"id": "art_staff_board", "kind": "artwork", "at": [-8.102, -1.8], "y": 1.6, "yaw": -90, "set": {"picture": "staff_board", "frame": "walnut", "label": false, "remark": "Employee of the Month, January to December."}},
     {"id": "cubicle_pins", "kind": "artwork_pinned", "at": [-17.4, -12.2], "repeat": {"count": [3, 8], "step": [3.4, 3.3]}},
-    {"id": "desk_trophy_softball", "kind": "artwork_desk_thing", "at": [-13.38, -9.1], "y": 0.74, "yaw": -14, "set": {"thing": "trophy", "engraving": "3RD PLACE", "remark": "Office softball. Third place, out of three."}},
-    {"id": "desk_trophy_quiet", "kind": "artwork_desk_thing", "at": [-9.98, 0.8], "y": 0.74, "yaw": -14, "set": {"thing": "trophy", "engraving": "QUIETEST DESK", "remark": "Quietest Desk. It was awarded after everyone had left."}},
-    {"id": "desk_photo_beach", "kind": "artwork_desk_thing", "at": [-13.38, 4.1], "y": 0.74, "yaw": -14, "set": {"thing": "photograph", "pin": "beach", "remark": "Two deck chairs, and a good day for it."}},
-    {"id": "desk_photo_team", "kind": "artwork_desk_thing", "at": [-16.78, -5.8], "y": 0.74, "yaw": -14, "set": {"thing": "photograph", "pin": "team", "remark": "All of us, Accounts. Nobody is in the picture."}},
-    {"id": "corner_photo", "kind": "artwork_desk_thing", "at": [14.62, -11.72], "y": 0.79, "yaw": 18, "set": {"thing": "photograph", "pin": "beach", "remark": "Two deck chairs on a beach. On the back: \"Soon. R.\""}}
+    {"id": "desk_trophy_softball", "kind": "artwork_desk_thing", "at": [-13.38, -9.1], "y": 0.74, "yaw": -14, "set": {"thing": "trophy", "engraving": "3RD PLACE", "remark": "Office softball, third place."}},
+    {"id": "desk_trophy_quiet", "kind": "artwork_desk_thing", "at": [-9.98, 0.8], "y": 0.74, "yaw": -14, "set": {"thing": "trophy", "engraving": "TYPING 1ST", "remark": "First place in the typing contest."}},
+    {"id": "desk_photo_beach", "kind": "artwork_desk_thing", "at": [-13.38, 4.1], "y": 0.74, "yaw": -14, "set": {"thing": "photograph", "pin": "beach", "remark": "Two deck chairs on a beach."}},
+    {"id": "desk_photo_team", "kind": "artwork_desk_thing", "at": [-16.78, -5.8], "y": 0.74, "yaw": -14, "set": {"thing": "photograph", "pin": "team", "remark": "The meeting room, with new chairs."}},
+    {"id": "corner_photo", "kind": "artwork_desk_thing", "at": [14.62, -11.72], "y": 0.79, "yaw": 18, "set": {"thing": "photograph", "pin": "beach", "remark": "Two deck chairs on a beach. On the back: \"Cape May, 1986.\""}}
   ],
   "lights": [
     {"id": "reception_lights", "at": [-4.5, 4.2], "y": 2.96, "size": [1.2, 0.6], "repeat": {"count": [3, 1], "step": [4.5, 0]}, "color": "#ffdfb5"},

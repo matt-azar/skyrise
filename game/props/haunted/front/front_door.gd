@@ -4,7 +4,7 @@ extends HauntedProp
 ## a letter slot to look through. It finds the door in the wall and moves with it.
 ##
 ## It stands in front of the door and faces the yard. Knocking tells the house
-## "knock", and now and then something inside knocks back.
+## "knock".
 
 const LOOK_SECONDS := 4.5
 
@@ -58,11 +58,6 @@ func _answer() -> void:
 	if house.is_at_peace():
 		_door.open(global_position)
 		_voice.speak("haunted_front/welcome")
-	elif knocks % 3 == 0:
-		_voice.speak("haunted_front/closed")
-	elif house.is_restless() and (knocks == 1 or randf() < 0.55):
-		sound("haunted_front_answer", Vector3(0, 1.3, -0.4), 0.0)
-		house.gutter(global_position, 9.0, 2.5)
 
 
 func _dress() -> void:
@@ -160,7 +155,7 @@ func _shut_slot() -> void:
 
 func _look(by: Player) -> void:
 	if _door != null and _door.is_open:
-		Captions.say(self, "The door is open. It seems rude.")
+		Captions.say(self, "The door is open.")
 		return
 	_looks += 1
 	sound("haunted_front_flap", Vector3(0, 1.0, 0), -8.0)
@@ -168,13 +163,11 @@ func _look(by: Player) -> void:
 	_peep.use(by)
 	_mask.show()
 	var house := HauntedHouse.of(self)
-	if house == null or house.is_at_peace():
-		Captions.say(self, "The hall is warm, and looks pleased with itself.")
-	elif house.is_restless() and _looks % 2 == 1: # Somebody on the landing, until they see you.
-		_ghost.position = Vector3(1.3, 2.0, -6.3)
-		_ghost.appear(1.0, 0.75)
-		_ghost.glide(Vector3(-1.2, 2.0, -6.3), LOOK_SECONDS)
-		await get_tree().create_timer(LOOK_SECONDS - 0.8).timeout
-		_ghost.fade(0.8)
-	else:
-		_voice.speak("haunted_front/deliveries")
+	if house == null or not house.is_restless() or _looks > 1:
+		return
+	# The first time, somebody is on the landing.
+	_ghost.position = Vector3(1.3, 2.0, -6.3)
+	_ghost.appear(1.6, 0.35)
+	_ghost.glide(Vector3(-1.2, 2.0, -6.3), LOOK_SECONDS)
+	await get_tree().create_timer(LOOK_SECONDS - 0.8).timeout
+	_ghost.fade(0.8)

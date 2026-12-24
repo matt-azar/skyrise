@@ -129,7 +129,7 @@ func _end() -> void:
 	_word.modulate.a = 0.0
 	sound("moby_craft_drip", Vector3(0, TOP, 0.3), -8.0)
 	if melted > 5:
-		Captions.say(self, "Your hands feel better than they have in years.", 3.5)
+		Captions.say(self, "Your hands are soft.", 3.5)
 
 
 func _process(delta: float) -> void:

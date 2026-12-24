@@ -1,10 +1,10 @@
 {
   "about": "Words of the club's lobby. A sign's lines are [text, letter height, x, y, color, font, align]; x and y are from the sign's own origin, and align is -1 left, 0 middle, 1 right.",
   "signs": {
-    "desk": {"front": 0.008, "lines": [["PLEASE SIGN IN", 0.044, 0, 0.1, "#f1ece0", "round", 0], ["Everyone does.", 0.03, 0, 0.052, "#f2b632", "hand", 0]]},
+    "desk": {"front": 0.008, "lines": [["PLEASE SIGN IN", 0.044, 0, 0.1, "#f1ece0", "round", 0], ["Members and guests", 0.03, 0, 0.052, "#f2b632", "hand", 0]]},
     "machine": {"front": 0.008, "lines": [["NEW HERE?", 0.058, 0, 0.098, "#f2b632", "round", 0], ["Your card in one minute", 0.024, 0, 0.05, "#f1ece0", "bold", 0]]},
     "directory": {"front": 0.054, "lines": [
-      ["LAPWING", 0.15, 0, 1.92, "#f1ece0", "round", 0], ["ATHLETIC CLUB", 0.068, 0, 1.79, "#f2b632", "round", 0], ["Members and nearly members", 0.034, 0, 1.71, "#7fb9e0", "bold", 0],
+      ["LAPWING", 0.15, 0, 1.92, "#f1ece0", "round", 0], ["ATHLETIC CLUB", 0.068, 0, 1.79, "#f2b632", "round", 0], ["Members and guests welcome", 0.034, 0, 1.71, "#7fb9e0", "bold", 0],
       ["Locker room", 0.066, -0.4, 1.515, "#1c2b4a", "bold", -1], ["18   right", 0.052, 0.4, 1.515, "#1c2b4a", "bold", 1],
       ["Juice bar", 0.066, -0.4, 1.385, "#f1ece0", "bold", -1], ["18   ahead", 0.052, 0.4, 1.385, "#f1ece0", "bold", 1],
       ["Baths and steam", 0.066, -0.4, 1.255, "#f1ece0", "bold", -1], ["18   past the lockers", 0.052, 0.4, 1.255, "#f1ece0", "bold", 1],
@@ -21,33 +21,32 @@
       ["The Mile", 0.07, -0.68, 0.49, "#f1ece0", "bold", -1], ["strawberry, blueberry", 0.058, 0.16, 0.49, "#7fb9e0", "bold", 0], ["60¢", 0.07, 0.68, 0.49, "#f1ece0", "bold", 1],
       ["The Cool-Down", 0.07, -0.68, 0.37, "#f1ece0", "bold", -1], ["lime, orange", 0.058, 0.16, 0.37, "#7fb9e0", "bold", 0], ["50¢", 0.07, 0.68, 0.37, "#f1ece0", "bold", 1],
       ["Everything", 0.07, -0.68, 0.25, "#f1ece0", "bold", -1], ["one of each", 0.058, 0.16, 0.25, "#7fb9e0", "bold", 0], ["75¢", 0.07, 0.68, 0.25, "#f1ece0", "bold", 1],
-      ["Ice is free. Straws are extra. Tabs are for members.", 0.038, 0, 0.1, "#f1ece0", "bold", 0]]}
+      ["Ice is free. Members may run a tab.", 0.038, 0, 0.1, "#f1ece0", "bold", 0]]}
   },
   "mixes": {
     "banana orange": "The Warm-Up", "blueberry strawberry": "The Mile", "lime orange": "The Cool-Down",
     "banana blueberry lime orange strawberry": "Everything"
   },
   "cards": [
-    {"name": "O. BELL", "number": "0001", "since": 1961, "sport": "Desk", "note": "Has never once been upstairs."},
-    {"name": "D. MARROW", "number": "0007", "since": 1964, "sport": "Court", "note": "Owes the club one ball."},
-    {"name": "N. FENN", "number": "0012", "since": 1966, "sport": "Pool", "note": "Lifeguard. Has saved four. One twice."},
-    {"name": "R. KEHOE", "number": "0019", "since": 1967, "sport": "Boxing", "note": "Do not call him Reginald."},
-    {"name": "T. OKORO", "number": "0031", "since": 1970, "sport": "Weights", "note": "Puts everything back. Everything."},
-    {"name": "IVY", "number": "0064", "since": 1974, "sport": "All of them", "note": "No address given. Dues paid, always, a year ahead."},
-    {"name": "MRS. L. ADAIR", "number": "0118", "since": 1969, "sport": "Baths", "note": "Sings. The tiles like it."},
-    {"name": "H. CASTELLANO", "number": "0231", "since": 1971, "sport": "Track", "note": "Runs clockwise. We have spoken to him."},
-    {"name": "P. WEXLER", "number": "0304", "since": 1973, "sport": "Lounge", "note": "Has not used the club. Likes the chairs."},
-    {"name": "THE TWINS", "number": "0350", "since": 1974, "sport": "Studio", "note": "One card. It seemed fair."}
+    {"name": "O. BELL", "number": "0001", "since": 1961, "sport": "Desk", "note": "Front desk manager."},
+    {"name": "D. MARROW", "number": "0007", "since": 1964, "sport": "Court", "note": "Court manager. Locker 49."},
+    {"name": "N. FENN", "number": "0012", "since": 1966, "sport": "Pool", "note": "Lifeguard. Also teaches tumbling."},
+    {"name": "R. KEHOE", "number": "0019", "since": 1967, "sport": "Boxing", "note": "Boxing coach. Goes by Rooster."},
+    {"name": "T. OKORO", "number": "0031", "since": 1970, "sport": "Weights", "note": "Weights coach. Evenings."},
+    {"name": "MRS. L. ADAIR", "number": "0118", "since": 1969, "sport": "Baths", "note": "Baths only. Dues paid to June."},
+    {"name": "H. CASTELLANO", "number": "0231", "since": 1971, "sport": "Track", "note": "Reminded to run counterclockwise."},
+    {"name": "P. WEXLER", "number": "0304", "since": 1973, "sport": "Lounge", "note": "Social membership. Lounge only."},
+    {"name": "THE TWINS", "number": "0350", "since": 1974, "sport": "Studio", "note": "Joint membership, two people."}
   ],
   "keys": [
-    ["PUMP ROOM", "Nadia has the good one."], ["LOST PROPERTY", "For the last cupboard behind the desk."], ["TROPHY CASE", "It has not been locked since 1971."],
-    ["BALL CAGE", "Ask Coach. He will say no."], ["STEAM VALVE", "Righty tighty."], ["ROOF", "Not that anyone needs to."],
-    ["OTIS'S BICYCLE", "It is in the basement. It is fine."], ["SPARE", "Fits nothing. Everyone has tried."]
+    ["PUMP ROOM", "Nadia has the other copy."], ["LOST PROPERTY", "For the last cupboard behind the desk."], ["TROPHY CASE", "For the case in the lobby."],
+    ["BALL CAGE", "Ask Coach Marrow first."], ["STEAM VALVE", "For the box by the steam room."], ["ROOF", "Staff only."],
+    ["OTIS'S BICYCLE", "The bicycle is in the basement garage."], ["SPARE", "No label. It may be for the old locker room."]
   ],
   "trophies": [
-    ["Mixed Relay, 1968. Second place.", "The other team was late."], ["Club Sportsman, 1970. Otis Bell.", "For holding the door."],
-    ["The Lapwing Cup, 1974.", "Swum every winter. Bring your own cap."], ["Free throws, 1972. Coach Marrow. 61 straight.", "Witnesses: none."],
-    ["Most improved, 1973. Rooster Kehoe, ballet.", ""], ["Towel folding, 1969. Mr. Abel.", "Uncontested, and deserved."],
-    ["Long Distance, 1974. Engraving to follow.", "It has not followed."], ["Participation, 1971. Everybody.", ""]
+    ["Mixed Relay, 1968. Second place.", "Four runners, 800 meters."], ["Club Sportsman, 1970. Otis Bell.", "Chosen by the members."],
+    ["The Lapwing Cup, 1974.", "Swum every winter."], ["Free throws, 1972. Coach Marrow.", "Nine in a row."],
+    ["Most improved, 1973. Rooster Kehoe, ballet.", ""], ["Towel folding, 1969. Mr. Abel.", "Forty towels in five minutes."],
+    ["Long Distance, 1974. Engraving to follow.", "The winner's name has not been added."], ["Participation, 1971. Everybody.", ""]
   ]
 }

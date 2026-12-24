@@ -46,7 +46,7 @@ static func tape(tracks: Array, title: String) -> Held:
 		var names := PackedStringArray()
 		for id: String in tracks:
 			names.append(String(Records.STOCK[Records.index_of(id)].by))
-		Captions.say(by, "'%s'. %s. It needs something to play it on." % [title, ", ".join(names)], 6.0)
+		Captions.say(by, "'%s'. %s. Play it in a tape deck." % [title, ", ".join(names)], 6.0)
 	return item
 
 
@@ -56,7 +56,7 @@ class MixScreen extends ScreenStation:
 	const CREAM := Color("f2e2cc")
 	const TEAL := Color("1f8a86")
 	const MOST := 5
-	const TITLES: Array[String] = ["For the drive home", "Songs for nobody", "Play this one loud", "Sorry about Tuesday", "Do not tape over", "Side A is me", "In case of rain", "Second floor, going up"]
+	const TITLES: Array[String] = ["For the drive home", "Summer 1999", "Party tape", "For Dad", "Do not tape over", "Slow songs", "Road trip", "Mix no. 4"]
 
 	var chosen: Array = []
 	var reels: Array[Node3D] = []
@@ -135,7 +135,7 @@ class MixScreen extends ScreenStation:
 		show_title()
 
 	func show_title() -> void:
-		_clear("WHAT IS IT CALLED?", "Nobody has to know.")
+		_clear("WHAT IS IT CALLED?", "Choose a title for the card.")
 		_text("“%s”" % TITLES[title], "hand", 92, CREAM)
 		var space := Control.new()
 		space.size_flags_vertical = Control.SIZE_EXPAND_FILL

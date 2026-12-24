@@ -3,7 +3,7 @@ extends Prop
 ## A board of siding samples. Choose one and No. 8 has been painted it by the
 ## next time anyone looks.
 
-const COLORS: Array[Array] = [["Mint Julep", Color(0.639, 0.804, 0.706)], ["Peach Fuzz", Color(0.93, 0.74, 0.62)], ["Lilac Hour", Color(0.74, 0.69, 0.83)], ["Weekday", Color(0.72, 0.73, 0.72)]]
+const COLORS: Array[Array] = [["Mint Julep", Color(0.639, 0.804, 0.706)], ["Peach Fuzz", Color(0.93, 0.74, 0.62)], ["Lilac", Color(0.74, 0.69, 0.83)], ["Dove Gray", Color(0.72, 0.73, 0.72)]]
 const HOUSE := Vector3(11, 2.5, 8.5) # From the floor's middle.
 
 var chosen := 0
@@ -15,7 +15,7 @@ var _wet := -1
 func _ready() -> void:
 	remember()
 	rounded(Vector3(1.2, 0.72, 0.03), 0.008, Vector3(0, 1.45, 0.015), "#f3f0e7 r0.6")
-	words("NO. 8 WILL BE", 0.05, Vector3(0, 1.735, 0.032), Color("#2b2d33"), "sign")
+	words("SIDING FOR NO. 8", 0.05, Vector3(0, 1.735, 0.032), Color("#2b2d33"), "sign")
 	for i: int in COLORS.size():
 		var x := (i - 1.5) * 0.28
 		var paint := "#" + (COLORS[i][1] as Color).to_html(false) + " r0.6"

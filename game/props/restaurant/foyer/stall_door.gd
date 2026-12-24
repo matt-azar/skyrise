@@ -1,0 +1,65 @@
+class_name RestFoyerStallDoor
+extends Door
+## The door of a closet: wood below, opal glass above, and a small sign.
+
+const RAISED := 0.13
+
+var _sign: Label3D
+
+
+func _ready() -> void:
+	_hinge = AnimatableBody3D.new()
+	_hinge.sync_to_physics = false
+	_hinge.position.x = -width / 2.0
+	add_child(_hinge)
+	var size := Vector3(width - 0.01, height - RAISED - 0.01, 0.03)
+	var middle := Vector3(width / 2.0, RAISED + size.y / 2.0, 0)
+	Blocks.add_shape(_hinge, "LeafShape", size, middle)
+	var leaf := Node3D.new()
+	_hinge.add_child(leaf)
+	Blocks.add_mesh(leaf, "Low", Blocks.box_mesh(Vector3(size.x, 1.02, 0.028), "rest_wood_loose"), Vector3(middle.x, RAISED + 0.51, 0))
+	Blocks.add_mesh(leaf, "High", Blocks.box_mesh(Vector3(size.x, 0.13, 0.028), "rest_wood_loose"), Vector3(middle.x, height - 0.075, 0))
+	for side: float in [-1.0, 1.0]:
+		Blocks.add_mesh(leaf, "Edge", Blocks.box_mesh(Vector3(0.07, size.y - 1.0, 0.028), "rest_wood_loose"), Vector3(middle.x + side * (size.x / 2.0 - 0.035), RAISED + 0.5 + size.y / 2.0, 0))
+	Blocks.add_mesh(leaf, "Glass", Blocks.box_mesh(Vector3(size.x - 0.12, size.y - 1.1, 0.008), "#f4e2b8 r0.5 g0.25"), Vector3(middle.x, RAISED + 1.02 + (size.y - 1.15) / 2.0, 0))
+	for face: float in [-1.0, 1.0]:
+		for side: float in [-1.0, 1.0]: # Stems, which part round the glass.
+			var path := PackedVector3Array()
+			for i: int in 13:
+				var t := i / 12.0
+				path.append(Vector3(middle.x + side * (0.03 + 0.2 * sin(t * PI) * (1.0 - 0.25 * t)), RAISED + 0.12 + t * (size.y - 0.3), face * 0.016))
+			Blocks.add_mesh(leaf, "Stem", Shapes.tube(path, 0.008, Blocks.material("#b08a45 r0.34 m0.85"), 6), Vector3.ZERO)
+		Blocks.add_mesh(leaf, "Knob", Shapes.sphere(Vector3.ONE * 0.042, Blocks.material("#b99a55 r0.28 m0.9"), 10), Vector3(width - 0.06, 1.0, face * 0.042))
+		Blocks.add_mesh(leaf, "Plate", Blocks.box_mesh(Vector3(0.17, 0.045, 0.004), "#efe6cc r0.6"), Vector3(middle.x, 1.09, face * 0.018))
+	HotelPaper.merge(leaf)
+	_sign = Label3D.new()
+	_sign.font = Lettering.font("script")
+	_sign.font_size = 64
+	_sign.pixel_size = 0.032 / 64.0
+	_sign.outline_size = 0
+	_sign.position = Vector3(middle.x, 1.091, 0.021)
+	_hinge.add_child(_sign)
+	Blocks.light_from_probes(self)
+	add_to_group(FloorManager.PERSIST)
+	_handle = Interactable.new()
+	_handle.position = middle
+	_hinge.add_child(_handle)
+	Blocks.add_shape(_handle, "Shape", size + Vector3(0, 0, 0.04), Vector3.ZERO)
+	_handle.used.connect(_on_used)
+	_show()
+
+
+func capture() -> Variant:
+	return {"turn": _hinge.rotation.y if is_open else 0.0}
+
+
+func restore(state: Variant) -> void:
+	if state is Dictionary:
+		super((state as Dictionary).get("turn", 0.0))
+
+
+func _show() -> void:
+	super()
+	if _sign != null:
+		_sign.text = "Vacant"
+		_sign.modulate = Color("14565c")

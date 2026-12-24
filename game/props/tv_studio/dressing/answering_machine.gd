@@ -1,7 +1,7 @@
 extends Prop
 ## A telephone answering machine. The light blinks once for each message.
 
-const MESSAGES: Array[String] = ["message_1", "message_2", "message_3", "message_4", "message_5"]
+const MESSAGES: Array[String] = ["message_1", "message_2", "message_3", "message_4"]
 
 var heard := 0
 var playing := false
@@ -37,7 +37,7 @@ func _ready() -> void:
 	_lamp.emission_energy_multiplier = 3.0
 	part(Shapes.sphere(Vector3.ONE * 0.012, _lamp, 10), Vector3(0.1, 0.068, 0.02))
 	rounded(Vector3(0.036, 0.004, 0.026), 0.001, Vector3(0.095, 0.067, 0.06), "#1a0808 r0.2")
-	_count = words("5", 0.02, Vector3(0.095, 0.0695, 0.06), Color("#ff5a3a"), "terminal")
+	_count = words(str(MESSAGES.size()), 0.02, Vector3(0.095, 0.0695, 0.06), Color("#ff5a3a"), "terminal")
 	_count.rotation.x = -PI / 2.0
 	TvWeld.all(self)
 	_voice = Voice.add_to(self, Vector3(0, 0.1, 0), -2.0)
@@ -68,8 +68,6 @@ func _run() -> void:
 			return
 		_count.text = str(i + 1)
 		_voice.speak("tv_dressing/" + MESSAGES[i])
-		if i == MESSAGES.size() - 1:
-			sound("page", Vector3(0, 0.06, 0), -12.0, 0.85)
 		await _voice.said
 		if mine != _turn or not is_inside_tree():
 			return
@@ -93,6 +91,6 @@ func _process(delta: float) -> void:
 	if playing:
 		for reel: Node3D in _reels:
 			reel.rotation.y -= delta * 2.4
-	# Five blinks, then a rest.
+	# One blink for each, then a rest.
 	var beat := fmod(Time.get_ticks_msec() / 1000.0, 4.2) / 0.42
 	_lamp.emission_enabled = playing or (beat < MESSAGES.size() and fmod(beat, 1.0) < 0.5)

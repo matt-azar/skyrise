@@ -78,12 +78,12 @@ func _person(at: Vector2, shirt: Color, look := 0.0, hair := DARK) -> void:
 func _everybody() -> void:
 	_paper(TEAL)
 	draw_circle(Vector2(480, 110), 46, GOLD, true, -1.0, true)
-	for i: int in 5: # The sea, twice a day.
+	for i: int in 5: # The sea.
 		var line := PackedVector2Array()
 		for x: int in range(-10, 660, 14):
 			line.append(Vector2(x, 330 + i * 32 + 12.0 * sin(x * 0.03 + time * 1.1 + i) - 26.0 * sin(time * 0.35)))
 		draw_polyline(line, CREAM.darkened(i * 0.09), 9.0, true)
-	var rise := clampf(time / 6.0, 0.0, 1.0) # And bread.
+	var rise := clampf(time / 6.0, 0.0, 1.0) # The bread.
 	draw_colored_polygon(PackedVector2Array([Vector2(110, 268), Vector2(100, 225 - 24 * rise), Vector2(130, 190 - 42 * rise), Vector2(200, 180 - 52 * rise), Vector2(270, 190 - 42 * rise), Vector2(300, 225 - 24 * rise), Vector2(290, 268)]), GOLD)
 	draw_rect(Rect2(96, 262, 208, 14), RUST)
 
@@ -96,9 +96,6 @@ func _dennis() -> void:
 	_text("DENNIS", 60, 46, TEAL)
 	draw_line(Vector2(430, 300), Vector2(348, 385), RUST, 4.0, true)
 	_text("            feet", 292, 28, RUST)
-	for i: int in 8: # His eyes are on nothing in particular.
-		if i < int(time * 2.0) % 12:
-			draw_circle(Vector2(320 + i * 24, 214), 3.5, TEAL)
 
 
 func _carol() -> void:
@@ -107,8 +104,7 @@ func _carol() -> void:
 	_chair(Vector2(150, 392), TEAL)
 	_person(Vector2(150, 392), RUST, 0.6, Color("6a3a1c"))
 	_text("CAROL", 60, 46, DARK)
-	var lean := 0.0 if time < 3.5 else minf((time - 3.5) * 26.0, 70.0) # The clock doesn't care for it.
-	var middle := Vector2(470 + lean, 150 + 3.0 * sin(time * 30.0) * float(time > 3.5))
+	var middle := Vector2(470, 150)
 	draw_circle(middle, 62, DARK, true, -1.0, true)
 	draw_circle(middle, 53, CREAM, true, -1.0, true)
 	draw_line(middle, middle + Vector2.from_angle(-PI / 2 + time * 0.1) * 42, DARK, 5.0, true)
@@ -124,9 +120,9 @@ func _list() -> void:
 		if y < -20 or y > 520:
 			continue
 		draw_string(Lettering.font("typed"), Vector2(196, y), "%02d" % (12 + i), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, DARK)
-		if i == 19: # And you are on it.
-			draw_rect(Rect2(236, y - 22, 180, 28), GOLD)
-			draw_string(Lettering.font("typed"), Vector2(244, y), "YOU", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, DARK)
+		if i == 19: # The viewer's own line.
+			draw_rect(Rect2(236, y - 22, 200, 28), GOLD)
+			draw_string(Lettering.font("typed"), Vector2(244, y), "YOUR NUMBER", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, DARK)
 		else:
 			draw_rect(Rect2(244, y - 13, 90 + 70 * absf(sin(i * 2.7)), 9), Color(DARK, 0.55))
 
@@ -142,7 +138,6 @@ func _stand() -> void:
 	draw_line(at + Vector2(0, -100), at + Vector2(-stride, -4), CREAM.darkened(0.12), 17.0, true)
 	draw_line(at + Vector2(0, -104), at + Vector2(3, -180), RUST, 40.0, true)
 	draw_circle(at + Vector2(5, -226), 25, Color("d9a57c"), true, -1.0, true)
-	draw_circle(Vector2(206, 334), 9.0, RUST) # What was left: something small, on the seat.
 
 
 func _again() -> void:
@@ -150,4 +145,3 @@ func _again() -> void:
 	for i: int in 6:
 		_chair(Vector2(60 + i * 92, 330), [RUST, TEAL, GOLD][i % 3])
 	_text("THE END", 120, 60, DARK)
-	_text("(for now)", 166, 32, RUST)

@@ -13,7 +13,7 @@ const WIDE := 7.2
 const TALL := 5.4
 const MIDDLE := 4.1 # Height of the screen's centre.
 const BURN_AFTER := 3.5 # Seconds a still frame lasts in front of the lamp.
-const ONLY_ON_FILM := 6 # Render layer for what the camera saw and you do not.
+const ONLY_ON_FILM := 6 # Render layer that only cameras see, such as the photo booth's.
 const HOUSE_CUT := "house_cut"
 const UNLABELED := "unlabeled"
 const TRICK := "trick_film"
@@ -51,7 +51,6 @@ var _house_level := 1.0
 var _light := 0.0
 var _still := 0.0
 var _camera: SubViewport
-var _audience: Node3D
 var _tail: AudioStreamPlayer3D
 var _take: Array = []
 var _take_next := 0
@@ -315,8 +314,6 @@ func _update_print() -> void:
 	if _camera != null:
 		_camera.queue_free()
 		_camera = null
-		_audience.queue_free()
-		_audience = null
 	match reel:
 		"":
 			film.load_clips([])
@@ -344,8 +341,7 @@ func _update_print() -> void:
 				_take_scene = FilmPrint.LEADER + FoleyStage.FROM
 
 
-## A lens where the screen is, looking back at the seats. It is not only the
-## seats that it sees.
+## A lens where the screen is, looking back at the seats.
 func _build_camera() -> void:
 	_camera = SubViewport.new()
 	_camera.size = Vector2i(400, 300)
@@ -355,7 +351,7 @@ func _build_camera() -> void:
 	lens.fov = 52.0
 	lens.near = 0.1
 	lens.far = 40.0
-	lens.cull_mask = 1 | (1 << (ONLY_ON_FILM - 1))
+	lens.cull_mask = 1
 	var gray := Environment.new()
 	gray.background_mode = Environment.BG_COLOR
 	gray.background_color = Color.BLACK
@@ -368,10 +364,6 @@ func _build_camera() -> void:
 	lens.environment = gray
 	_camera.add_child(lens)
 	lens.global_transform = global_transform * Transform3D(Basis.from_euler(Vector3(deg_to_rad(-9), PI, 0)), Vector3(0, 4.6, 0.7))
-	# Every seat is taken. Nobody is in them, but every cushion is down.
-	_audience = Node3D.new()
-	add_child(_audience)
-	SeatRow.add_lowered(get_tree().get_nodes_in_group(SeatRow.GROUP), _audience, 1 << (ONLY_ON_FILM - 1))
 
 
 func _process(delta: float) -> void:
@@ -382,7 +374,7 @@ func _process(delta: float) -> void:
 	if _still > BURN_AFTER:
 		if burn == 0.0:
 			sound("fizz", Vector3(0, 3, 23), -4.0, 0.6)
-			Captions.say(self, "The film is burning. It needs to keep moving, or the lamp off.")
+			Captions.say(self, "The film is burning. Start the motor or put out the lamp.")
 		burn = minf(burn + delta * 0.45, 1.0)
 		if burn >= 1.0:
 			threaded = false
@@ -392,7 +384,6 @@ func _process(delta: float) -> void:
 	_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS if drawing else SubViewport.UPDATE_DISABLED
 	if _camera != null:
 		_camera.render_target_update_mode = SubViewport.UPDATE_ALWAYS if film.running and shown else SubViewport.UPDATE_DISABLED
-		_hide_audience()
 	_apply_curtains(delta)
 	_light = lerpf(_light, (film.light() if threaded and not finished else 1.0) if lamp_on else 0.0, 1.0 - exp(-9.0 * delta))
 	_picture.visible = _light > 0.004
@@ -433,12 +424,6 @@ func _apply_curtains(delta := 100.0) -> void:
 	var eased := smoothstep(0.0, 1.0, _drawn)
 	for half: Node3D in _curtains:
 		half.scale.x = lerpf(1.0, 0.13, eased)
-
-
-func _hide_audience() -> void:
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	if player != null:
-		player.camera.set_cull_mask_value(ONLY_ON_FILM, false)
 
 
 ## The sounds the player made in the foley room, in time with the film.

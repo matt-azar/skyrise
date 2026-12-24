@@ -5,7 +5,7 @@ extends Prop
 const HIGH := 0.83
 const RADIUS := 0.25
 ## Longitudes with nothing but water in front of a finger near the Line.
-const SEAS: Array[Array] = [[-150.0, "The middle of the Pacific. He will be on the Line."], [-25.0, "The Atlantic. Two years out and home."], [75.0, "The Indian Ocean. Round by the Cape and keep going."], [-115.0, "The Off Shore Ground. Nothing there, and plenty of it."]]
+const SEAS: Array[Array] = [[-150.0, "The middle of the Pacific Ocean."], [-25.0, "The Atlantic Ocean."], [75.0, "The Indian Ocean."], [-115.0, "The Off-shore Ground, in the Pacific, where whalers cruise."]]
 
 var speed := 0.0
 

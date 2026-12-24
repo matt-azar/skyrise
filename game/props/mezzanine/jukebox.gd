@@ -1,6 +1,6 @@
 extends Prop
 ## A jukebox with real records in it. The arm lays one on the turntable, and it
-## plays to the end or until stopped. Nobody remembers what the last card was.
+## plays to the end or until stopped.
 
 const RECORDS: Array[Array] = [
 	["entertainer", "The Entertainer", "S. Joplin"],
@@ -8,7 +8,6 @@ const RECORDS: Array[Array] = [
 	["gymnopedie", "Gymnopédie No. 1", "E. Satie"],
 	["fur_elise", "Für Elise", "L. van Beethoven"],
 	["moonlight", "Moonlight", "L. van Beethoven"],
-	["blank", "", ""],
 ]
 const DISC := Vector3(0, 1.17, 0.03)
 const RACK := Vector3(0, 1.1, -0.16)
@@ -47,9 +46,9 @@ func _ready() -> void:
 		var singer := words(RECORDS[i][2], 0.011, Vector3(0, -0.013, 0.0022), Color("33302a"), "sign_light", card)
 		singer.visibility_range_end = 7.0
 		var key := pivot(at + Vector3(0.162 * (-1 if i % 2 == 0 else 1), 0, 0.008))
-		rounded(Vector3(0.03, 0.034, 0.024), 0.004, Vector3.ZERO, "#b8302a r0.3" if i < 5 else "#d8d2c0 r0.3", key)
+		rounded(Vector3(0.03, 0.034, 0.024), 0.004, Vector3.ZERO, "#b8302a r0.3", key)
 		_keys.append(key)
-		var play := handle("Play " + (RECORDS[i][1] if i < 5 else "the blank card"), Vector3(0.34, 0.062, 0.05), at + Vector3(0, 0, 0.01), func(_player: Player) -> void: choose(i))
+		var play := handle("Play " + String(RECORDS[i][1]), Vector3(0.34, 0.062, 0.05), at + Vector3(0, 0, 0.01), func(_player: Player) -> void: choose(i))
 		play.name = "Key%d" % (i + 1)
 	_stop = handle("Stop the music", Vector3(0.7, 0.36, 0.2), Vector3(0, 1.22, 0.2), func(_player: Player) -> void:
 		sound("click", Vector3(0, 1.0, 0.3), -8.0)
@@ -80,9 +79,7 @@ func choose(number: int) -> void:
 	_changing.tween_callback(func() -> void:
 		_speaker.stream = Sounds.stream("mezzanine/" + String(RECORDS[number][0]))
 		_speaker.play()
-		fact("jukebox:" + String(RECORDS[number][0]))
-		if number == 5:
-			Captions.say(self, "It takes a moment to notice that it is running backward.", 6.0))
+		fact("jukebox:" + String(RECORDS[number][0])))
 
 
 func stop() -> void:

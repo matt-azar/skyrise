@@ -94,15 +94,10 @@ func _last_audience() -> void:
 		for i: int in count:
 			var x := i * wide - shift
 			var head := wide * 0.27
-			var facing := row == 3 and i == 5
 			var up := sin(i * 5.3 + row * 2.1) * wide * 0.06
-			_oval(Vector2(x, y + up), Vector2(head * 0.84, head), CREAM if facing else tint)
+			_oval(Vector2(x, y + up), Vector2(head * 0.84, head), tint)
 			_oval(Vector2(x, y + up + head * 2.05), Vector2(wide * 0.46, head * 1.15), tint)
-			if facing: # One of them has turned round.
-				_oval(Vector2(x, y + up - head * 0.72), Vector2(head * 0.92, head * 0.36), tint)
-				for side: float in [-1.0, 1.0]:
-					_oval(Vector2(x + side * head * 0.34, y + up + head * 0.12), Vector2(head * 0.15, head * 0.15), INK)
-			elif row < 4: # A rim of screen light on their hair.
+			if row < 4: # A rim of screen light on their hair.
 				draw_arc(Vector2(x, y + up), head * 0.93, PI * 1.15, PI * 1.85, 16, Color(1.0, 0.8, 0.5, 0.5 - near * 0.32), 2.0, true)
 		draw_rect(Rect2(0, y + wide * 0.62, 600, 200), Color(tint, 0.86))
 	_centered("THE LAST", 300, 104, "deco", 76, CREAM)

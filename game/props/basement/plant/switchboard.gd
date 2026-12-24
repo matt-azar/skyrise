@@ -113,7 +113,7 @@ func try_breaker() -> bool:
 	_sparks()
 	_works.drive = clampf(_works.speed + (0.05 if randf() < 0.5 else -0.05), 0.93, 1.07)
 	phase = wrapf(phase + PI * 0.7, -PI, PI)
-	_station.say_hint("It threw itself out. Wait for the needle to come slowly to the top.")
+	_station.say_hint("The breaker opened again. Close it when the needle comes slowly to the top.")
 	return false
 
 
@@ -230,14 +230,10 @@ func _switch_feeder(i: int, quietly: bool) -> void:
 		return
 	sound("plant_relay", _feeders[i].position, -4.0)
 	if i < FEEDERS.size():
-		Captions.say(self, "%s: %s." % [String(FEEDERS[i][0]).capitalize(), "on" if _shut[i] else "off. A lamp here goes out. Theirs do not"])
+		Captions.say(self, "%s: %s." % [String(FEEDERS[i][0]).capitalize(), "on" if _shut[i] else "off"])
 		return
 	_works.below = _shut[i]
-	if _shut[i]:
-		sound("plant_knock", Vector3(0, -8, 4), 0.0, 0.7)
-		Captions.say(self, "The lamp lights. There is no level B10.")
-	else:
-		Captions.say(self, "The lamp takes a while to go out.")
+	Captions.say(self, "B10: %s." % ("on" if _shut[i] else "off"))
 
 
 func _show_feeder(i: int, quietly: bool) -> void:
@@ -326,7 +322,7 @@ func _describe() -> void:
 		Step.PRIME:
 			_station.say_hint("1 of 3     Hold [Space]  Open the steam valve")
 		Step.SPIN:
-			_station.say_hint("2 of 3     Hold [Space]  Give her steam. Ease off in the green")
+			_station.say_hint("2 of 3     Hold [Space]  Speed up. Let go in the green")
 		Step.MATCH:
 			_station.say_hint("3 of 3     [A] [D]  Slower, faster      [Space]  Close the breaker when the needle is slow and at the top")
 

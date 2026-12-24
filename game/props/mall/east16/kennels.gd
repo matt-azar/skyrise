@@ -1,9 +1,7 @@
 extends Prop
-## Five kennels with doors that open. One of them prefers to be shut.
+## Five kennels with doors that open.
 
-const Stock := preload("res://game/props/mall/east16/stock.gd")
-const SHY := 3
-const INSIDE: Array[String] = ["A blanket, turned around three times.", "A chewed slipper. Only the left.", "Straw. It is still settling.", "Somebody would like some privacy.", "A bowl, and a photograph of a different dog."]
+const INSIDE: Array[String] = ["A folded blanket.", "A chewed slipper.", "Clean straw.", "A cushion and a ball.", "An empty bowl."]
 
 ## Each door's middle, width and height.
 @export var doors: Array = []
@@ -12,7 +10,6 @@ var open: Array = []
 
 var _hinges: Array[Node3D] = []
 var _handles: Array[Interactable] = []
-var _patience := 2.5
 
 
 func _ready() -> void:
@@ -47,24 +44,13 @@ func restore(state: Variant) -> void:
 		_handles[i].prompt = "Close the kennel" if open[i] else "Open the kennel"
 
 
-func _swing(i: int, now: bool, softly := false) -> void:
+func _swing(i: int, now: bool) -> void:
 	open[i] = now
 	_handles[i].prompt = "Close the kennel" if now else "Open the kennel"
-	sound("mall_latch", _hinges[i].position, -16.0 if softly else -7.0)
-	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_hinges[i], "rotation:y", -1.9 if now else 0.0, 1.4 if softly else 0.45)
+	sound("mall_latch", _hinges[i].position, -7.0)
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_hinges[i], "rotation:y", -1.9 if now else 0.0, 0.45)
 	if now:
 		Captions.say(self, INSIDE[i % INSIDE.size()])
-
-
-func _process(delta: float) -> void:
-	if open.size() <= SHY or not open[SHY]:
-		return
-	if Stock.watched(self, _hinges[SHY].global_position, 40.0, 10.0):
-		_patience = 2.0
-	else:
-		_patience -= delta
-		if _patience < 0.0:
-			_swing(SHY, false, true)
 
 
 func _bar(tool: SurfaceTool, at: Vector3, size: Vector3) -> void:

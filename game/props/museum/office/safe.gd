@@ -149,4 +149,4 @@ func _put_things() -> void:
 	cylinder(0.047, 0.002, Vector3(0, 0.075, 0.011), "#e8eeee r0.02 m1", mirror).rotation.x = PI / 2.0
 	rounded(Vector3(0.016, 0.07, 0.01), 0.004, Vector3(0, -0.0, 0.004), "museum_brass", mirror)
 	handle("Look at the specimen", Vector3(0.13, 0.17, 0.06), Vector3(0, 0.06, 0), func(_player: Player) -> void:
-		Captions.say(self, "A hand mirror. The tag reads: \"Hall of the Present, No. 1. Changes with the visitor.\""), mirror)
+		Captions.say(self, "A hand mirror. The tag reads: \"Hall of the Present, No. 1.\""), mirror)

@@ -110,14 +110,14 @@ func test_security_intake_bags_and_arch() -> void:
 	Input.action_press(&"forward")
 	await wait_until(func() -> bool: return arch.get(&"passes") == 1, 4.0, "walking through the arch")
 	Input.action_release(&"forward")
-	equal((arch.get(&"_reading") as Label3D).text, "POCKET WATCH", "what the arch minds")
+	equal((arch.get(&"_reading") as Label3D).text, "POCKET WATCH", "what the arch found")
 	check(&"arch" in intake.done, "the arch did not report")
 	await _stand(-16.1, -3.0)
 	await settle()
 	await use(_prop("IntakeDish").get_node(^"Dish") as Interactable, "the dish")
 	equal(_held(), null, "the watch in the dish")
 	arch.call(&"walked")
-	equal((arch.get(&"_reading") as Label3D).text, "NOTHING ON YOU", "with empty hands")
+	equal((arch.get(&"_reading") as Label3D).text, "CLEAR", "with empty hands")
 	equal(int(_again(arch).passes), 2, "passes kept")
 
 

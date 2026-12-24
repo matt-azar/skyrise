@@ -162,7 +162,7 @@ add(P("line_red", "freight_line_red", 0, 0), P("line_green", "freight_line_green
 sign("sign_main", 0, 6.4, 0, 2.72, "FREIGHT · MAIL · LOST AND FOUND", small="LEVEL B3      FOLLOW THE LINES", width=3.6, height=0.62, hangs=0.4)
 sign("sign_mail", -7.86, 6.6, 90, 2.86, "MAIL ROOM", small="GREEN LINE", width=1.7, height=0.4)
 sign("sign_freight", 7.86, 6.6, -90, 2.86, "FREIGHT", small="YELLOW LINE", width=1.7, height=0.4)
-sign("sign_lost", -7.86, 9.6, 90, 2.0, "LOST AND FOUND", small="RED LINE.  DO NOT FOLLOW IT PAST AISLE 11", width=2.0, height=0.46, board="#9c3527", ink="e8dcc0")
+sign("sign_lost", -7.86, 9.6, 90, 2.0, "LOST AND FOUND", small="RED LINE", width=2.0, height=0.46, board="#9c3527", ink="e8dcc0")
 add(P("clock_in", "freight_time_clock", 3.0, 11.84, 180, y=1.25), P("dispatch_bench", "freight_bench", -4.6, 11.45, 180), P("dispatch_bench_b", "freight_bench", 6.0, 11.45, 180),
     P("dispatch_board", "freight_noticeboard", -2.2, 11.88, 180, y=1.15), P("dispatch_fire", "freight_fire_point", 7.86, 10.2, -90, y=0.7), P("dispatch_columns", "freight_column", -5.2, 4.3 + 0.0, rep=(2, 1, 10.4, 0)),
     P("dispatch_cartons", "freight_cartons_a", 6.9, 3.4, -80), P("dispatch_clock", "wall_clock", 0, 11.9, 180, y=2.75), P("dispatch_phone", "freight_telephone", -6.9, 10.4, 100, y=0.93), P("dispatch_phone_stand", "freight_sort_stand", -6.95, 10.4, 90),
@@ -190,7 +190,7 @@ emergency("break", 7.88, 15.4, -90)
 add(P("mail_columns", "freight_column", -30, 8, rep=(3, 2, 7.6, 7.6)))
 add(P("sorting", "freight_sorting", -24, 1.62), P("mail_chute", "freight_mail_chute", -8.12, 11.4, -90), P("mail_chute_glass", "freight_chute_glass", -8.12, 11.4, -90),
     P("mail_tube", "freight_tube_mid", -11.8, 21.86, 180, number=1, ceiling=4.4), P("mail_tube_glass", "freight_tube_glass", -11.8, 21.86, 180))
-sign("sign_tower", -24, 1.42, 0, 3.0, "TOWER MAIL", small="SORT BY FLOOR.  WHEN IN DOUBT, NO SUCH FLOOR", width=2.6, height=0.46)
+sign("sign_tower", -24, 1.42, 0, 3.0, "TOWER MAIL", small="SORT BY FLOOR", width=2.6, height=0.46)
 # Three bays of cases, back to back, with tables between them.
 for i, x in enumerate((-33.8, -26.2, -18.6)):
     add(P(f"cases_{i}_north", "freight_case_a", x, 10.35, 180, rep=(2, 1, 1.75, 0)), P(f"cases_{i}_south", "freight_case_b", x, 10.85, 0, rep=(2, 1, 1.75, 0)),
@@ -204,7 +204,7 @@ add(P("sort_table_front", "freight_sort_table", -30.2, 5.2, 90), P("sort_table_f
 # Registered mail, in its cage
 add(*[P(f"cage_north_{i}", "freight_fence", -18.8 + i * 2.4, 16.2) for i in range(1)], P("cage_north_b", "freight_fence", -14.8, 16.2), P("cage_west", "freight_fence", -20.0, 17.4, 90, rep=(1, 2, 0, 2.4)), P("cage_east", "freight_fence", -13.6, 17.4, 90, rep=(1, 2, 0, 2.4)),
     P("cage_cases", "freight_case_small", -17.8, 21.7, 180), P("cage_cases_b", "freight_case_small", -16.4, 21.7, 180), P("cage_table", "freight_sort_table", -18.9, 19.4, 90), P("cage_stool", "freight_stool", -17.9, 19.2), P("cage_parcel", "freight_loose", -18.95, 18.8, 80, y=0.915, goods="voss"))
-sign("sign_cage", -14.8, 16.14, 180, 2.7, "REGISTERED", small="SIGN IN.  SIGN OUT.  COUNT YOUR FINGERS", width=2.0, height=0.4)
+sign("sign_cage", -14.8, 16.14, 180, 2.7, "REGISTERED", small="SIGN IN.  SIGN OUT", width=2.0, height=0.4)
 note("note_registered", "registered", -18.8, 20.0, 80, 0.917); note("note_mail_rules", "mail_rules", -26.0, 1.42, 0, 1.75, True); note("note_pruitt", "pruitt", -17.9, 4.8, 12, 0.917)
 bell("mail_lamp", -34, 4.8, 4.4, 1.9, 9.5, short=True, c=GREENISH, rep=(4, 3, 7.6, 6.2))
 emergency("mail", -9.0, 1.42, 0); emergency("mail_west", -37.88, 9.4, 90); emergency("mail_south", -24.8, 21.88, 180)
@@ -216,7 +216,7 @@ sign("sign_to_claims", -16, 1.44, 0, 2.75, "LOST AND FOUND", width=1.7, height=0
 add(P("dead_cases_w", "freight_case_b", -55.6, 5.0, 90, rep=(1, 3, 0, 1.75)), P("dead_cases_s", "freight_case_a", -53.6, 10.6, 180, rep=(3, 1, 1.75, 0)), P("basket", "freight_basket", -40.0, 9.6, 180),
     P("dead_desk", "freight_desk", -47.2, 4.9, 180), P("dead_chair", "freight_chair", -47.2, 4.2, 0), P("dead_sacks", "freight_sacks", -42.6, 2.4, 10), P("dead_sacks_b", "freight_sacks", -51.0, 2.2, 160), P("dead_sacks_c", "freight_sacks", -39.2, 2.4, 60),
     P("dead_table", "freight_sort_table", -43.0, 7.2, 90), P("dead_lamp", "desk_lamp", -47.75, 4.95, 30, y=0.76), P("dead_stool", "freight_stool", -42.1, 7.0))
-sign("sign_dead", -47.2, 1.44, 0, 2.2, "NO SUCH FLOOR", small="THIRTEEN THROUGH TWENTY-ONE  ·  HALVES  ·  BELOW", width=3.2, height=0.6)
+sign("sign_dead", -47.2, 1.44, 0, 2.2, "NO SUCH FLOOR", small="UNDELIVERABLE MAIL", width=3.2, height=0.6)
 sign("sign_basket", -40.0, 10.88, 180, 1.95, "FROM THE BELT", width=1.0, height=0.2)
 note("note_dead_a", "dead_a", -46.9, 4.95, 10, 0.765); note("note_dead_b", "dead_b", -47.35, 4.78, -14, 0.765); note("note_dead_c", "dead_c", -43.0, 6.5, 74, 0.917); note("note_dead_d", "dead_d", -43.1, 7.8, 100, 0.917)
 bulb("bulb_dead", -47.2, 5.2, 3.0, 0.9, 7, long=True); bulb("bulb_dead_b", -41.4, 7.0, 3.0, 0.8, 6.5, long=True); bulb("bulb_dead_c", -53.4, 6.4, 3.0, 0.5, 6)
@@ -254,7 +254,7 @@ add(P("dockoff_cabinets", "freight_cabinet", 57.55, 10.6 + 1.6, -90, papers=5), 
 
 # ---- Corridors ----
 bulb("bulb_west", -10, -27, 2.8, 0.55, 5.5, rep=(1, 5, 0, 6.4)); bulb("bulb_east", 10, -27, 2.8, 0.55, 5.5, rep=(1, 8, 0, 6.6))
-add(P("east_pipes", "freight_pipes", 11.45, -24, 90, y=2.35, rep=(1, 8, 0, 6)), P("west_fire", "freight_fire_point", -8.14, -8, -90, y=0.7), P("east_crates", "freight_crate_pile", 9.0, -28.6, 90), P("east_drums", "freight_drum_blue", 8.5, -21.2, rep=(1, 2, 0, 0.62)), P("east_drum_red", "freight_drum_red", 8.52, -19.9),
+add(P("east_pipes", "freight_pipes", 11.45, -24, 90, y=2.35, rep=(1, 8, 0, 6)), P("west_fire", "freight_fire_point", -8.14, -8, -90, y=0.7), P("east_crates", "freight_crate_pile", 11.3, -28.5, 90), P("east_drums", "freight_drum_blue", 8.5, -21.2, rep=(1, 2, 0, 0.62)), P("east_drum_red", "freight_drum_red", 8.52, -19.9),
     P("hand_truck_corridor", "freight_hand_truck", 9.0, 12.6, 0, size=[0.6, 1.1, 0.7], carries=False), P("west_cartons", "freight_cartons_b", -11.2, -14.2, 90), P("west_sacks", "freight_sacks", -8.8, -20.6, 100), P("east_bench", "freight_bench", 11.6, -4.0, -90))
 sign("sign_w1", -10, -1.2, 0, 2.38, "LOST AND FOUND  ←", width=1.8, height=0.26, hangs=0.26); sign("sign_w2", -10, -14.8, 0, 2.38, "PARCELS  →", width=1.4, height=0.26, hangs=0.26)
 sign("sign_e1", 10, 1.4, 0, 2.38, "WAREHOUSE  →", width=1.5, height=0.26, hangs=0.26); sign("sign_e2", 10, 12.2, 0, 2.38, "DOCK", width=1.0, height=0.26, hangs=0.26)
@@ -265,23 +265,23 @@ add(P("belt_panel", "freight_belt_panel", 0, -10.6, 180, y=1.35), P("packing", "
     P("stamps_table", "freight_sort_table", 2.0, -18.4, 180), P("stamps", "freight_stamps", 2.3, -18.45, 0, y=0.915), P("parcel_c", "freight_loose", 1.35, -18.4, 15, y=0.915, goods="museum"), P("parcel_d", "freight_loose", 2.95, -18.5, -20, y=0.915, goods="pell"),
     P("packing_stool", "freight_stool", -2.6, -16.7), P("packing_cartons", "freight_cartons_b", -2.2, -19.4, 30), P("parcel_crates", "freight_crate_pile", -6.9, -7.0, 0), P("parcel_shelf", "freight_cartons_a", 6.8, -7.0, 170),
     P("parcel_cart", "freight_mail_cart", 6.7, -17.6, 170), P("torch_parcels", "basement_torch", 3.4, -5.62, 180, y=1.4), P("parcel_fire", "freight_fire_point", -5.6, -29.88, 0, y=0.7), P("parcel_bench", "freight_bench", 2.4, -29.5, 0))
-sign("sign_nowhere", 0, -5.62, 180, 2.1, "NO SUCH FLOOR", small="NOTHING COMES BACK FROM HERE.  DO NOT ASK", width=1.9, height=0.42, board="#9c3527", ink="e8dcc0")
+sign("sign_nowhere", 0, -5.62, 180, 2.1, "NO SUCH FLOOR", small="UNDELIVERABLE PARCELS", width=1.9, height=0.42, board="#9c3527", ink="e8dcc0")
 sign("sign_branch_lost", -7.86, CROSS, 90, 3.35, "TO LOST AND FOUND", width=1.7, height=0.3); sign("sign_branch_ware", 7.86, CROSS, -90, 3.35, "TO WAREHOUSE", width=1.7, height=0.3)
-note("note_belt", "belt_rules", -1.05, -10.66, 180, 1.45, True); note("note_packing", "packing", -2.2, -15.05, 170, 0.925)
+note("note_belt", "belt_rules", 0, -10.515, 0, 1.45, True); note("note_packing", "packing", -2.2, -15.05, 170, 0.925)
 bell("parcel_lamp", -4.2, -8.6, 4.4, 1.7, 9, short=True, rep=(3, 1, 4.2, 0)); bell("parcel_lamp_b", -1.4, -15.6, 4.4, 1.9, 9, short=True, rep=(2, 1, 3.4, 0)); bell("parcel_lamp_c", -6.4, -19.6, 4.4, 1.2, 8, short=True, rep=(2, 1, 12.8, 0)); bell("parcel_lamp_d", 0, -24.4, 4.4, 1.4, 9, short=True)
 emergency("parcels", -7.88, -14.6, 90); emergency("parcels_east", 7.88, -24.9, -90)
 
 # ---- Claims, and the staff side of the window ----
-add(P("counter", "freight_counter", -19.92, -6, 90), P("claims_benches", "freight_bench", -12.5, -10.6, -90, rep=(1, 2, 0, 2.1)), P("claims_bench_c", "freight_bench", -16.6, 0.85, 180), P("claims_column", "freight_column", -15.4, -9.6),
+add(P("counter", "freight_counter", -19.92, -6, 90), P("claims_benches", "freight_bench", -12.5, -10.6, -90, rep=(1, 2, 0, 2.1)), P("claims_bench_c", "freight_bench", -17.95, 0.85, 180), P("claims_column", "freight_column", -15.4, -9.6),
     P("claims_board", "freight_noticeboard", -17.6, -12.88, 0, y=1.15), P("claims_clock", "wall_clock", -19.86, -9.6, 90, y=2.3), P("claims_horse", "freight_rocking_horse", -13.4, 0.1, 150), P("torch_claims", "basement_torch", -12.12, -1.6, -90, y=1.4),
     P("claims_umbrellas", "freight_umbrella_stand", -19.5, -8.2))
-sign("sign_window", -19.8, -6, 90, 2.78, "LOST AND FOUND", small="RING ONCE.  HAVE YOUR TICKET READY", width=2.6, height=0.5)
+sign("sign_window", -19.8, -6, 90, 2.78, "LOST AND FOUND", small="RING ONCE FOR SERVICE", width=2.6, height=0.5)
 sign("sign_stacks", -15, -12.86, 0, 2.78, "TO THE STACKS", small="PUBLIC ADMITTED TO AISLES 1 TO 11", width=2.2, height=0.42)
 note("note_claims_rules", "claims_rules", -18.05, -12.84, 0, 1.68, True); note("note_claims_map", "stacks_map", -17.2, -12.84, 0, 1.66, True); note("note_ledger", "ledger", -19.62, -5.05, 98, 1.085)
 bulb("bulb_claims", -16, -10, 3.2, 0.9, 7, rep=(1, 3, 0, 4.4)); lights.append(Lt("window_light", -19.2, -6, 2.6, e=0.8, r=4, c=WARM, panel=False))
 emergency("claims", -12.12, -7, -90)
 add(P("intake_tube", "freight_tube_low", -20.14, -9.6, -90, number=2, ceiling=3.0), P("intake_tube_glass", "freight_tube_glass", -20.14, -9.6, -90), P("intake_desk", "freight_desk", -21.2, -4.8, -90), P("intake_chair", "freight_chair", -22.1, -4.9, 95), P("intake_table", "freight_sort_table", -23.3, -9.2, 90),
-    P("intake_cases", "freight_case_small", -23.6, 0.2, 90), P("intake_phone", "freight_telephone", -21.2, -5.3, -70, y=0.76), P("intake_lamp", "desk_lamp", -21.05, -4.3, -110, y=0.76), P("intake_cartons", "freight_cartons_a", -22.6, -11.9, 0), P("intake_coats", "freight_mannequin", -20.6, 0.6, -140, hat="bowler"))
+    P("intake_cases", "freight_case_small", -23.6, 0.2, 90), P("intake_phone", "freight_telephone", -21.2, -5.3, -70, y=0.76), P("intake_lamp", "desk_lamp", -21.05, -4.3, -110, y=0.76), P("intake_cartons", "freight_cartons_a", -23.35, -11.2, 90), P("intake_coats", "freight_mannequin", -20.6, 0.6, -140, hat="bowler"))
 note("note_intake", "intake", -21.2, -4.75, -84, 0.765); note("note_intake_b", "intake_b", -23.2, -9.6, 80, 0.917)
 bulb("bulb_intake", -22, -10, 3.2, 0.7, 6, rep=(1, 2, 0, 7))
 
@@ -289,8 +289,8 @@ bulb("bulb_intake", -22, -10, 3.2, 0.7, 6, rep=(1, 2, 0, 7))
 add(P("arrivals_table", "freight_sort_table", -19.0, -21.6, 0), P("old_clock", "freight_old_clock", -23.5, -20.4, 90), P("piano", "freight_piano", -13.0, -15.0 + 0.2, -90), P("barber", "freight_barber_chair", -21.8, -17.6, 60), P("rocking_chair", "freight_rocking_chair", -20.0, -16.0, 20),
     P("wheelchair", "freight_wheelchair", -22.2, -14.6, 130), P("gramophone_table", "freight_drum_blue", -18.6, -17.8), P("gramophone", "freight_gramophone", -18.6, -17.8, 40, y=0.89), P("oversize_coats", "freight_coats", -17.0, -29.4, 0), P("oversize_coats_b", "freight_coats", -14.6, -28.6, 8), P("canoe", "freight_canoe", -20.6, -28.9, 90), P("bicycle", "freight_bicycle", -12.8, -24.6, 5), P("bicycle_b", "freight_bicycle", -12.75, -26.6, -4),
     P("horse", "freight_rocking_horse", -17.4, -19.9, 200), P("mannequin_a", "freight_mannequin", -22.9, -23.8, 40, hat="fedora"), P("mannequin_b", "freight_mannequin", -13.3, -21.0, -60, hat="boater"), P("mannequin_c", "freight_mannequin", -22.7, -25.0, 60, hat="bowler"), P("oversize_mirror", "freight_oversize_mirror", -23.84, -18.8, 90),
-    P("oversize_bust", "freight_oversize_bust", -13.0, -22.5, -90), P("oversize_suitcases", "freight_suitcases", -20.9, -26.6, 20), P("cellos", "freight_cellos", -23.3, -22.2, 90), P("ticket_coat", "freight_claim", -21.6, -26.3, 30, y=0.76, number="2266"))
-sign("sign_oversize", -18, -13.14, 180, 3.1, "OVERSIZE", small="IF IT DID NOT FIT, IT IS HERE", width=2.4, height=0.5); sign("sign_to_stacks", -23.86, -26.6, 90, 2.76, "STACKS", small="AISLES 1 TO 11", width=1.7, height=0.4)
+    P("oversize_bust", "freight_oversize_bust", -13.0, -22.5, -90), P("oversize_suitcases", "freight_suitcases", -20.9, -26.6, 20), P("cellos", "freight_cellos", -23.3, -22.2, 90), P("ticket_coat", "freight_claim", -20.92, -26.6, 30, y=0.74, number="2266"))
+sign("sign_oversize", -18, -13.14, 180, 3.1, "OVERSIZE", small="LARGE ITEMS", width=2.4, height=0.5); sign("sign_to_stacks", -23.86, -26.6, 90, 2.76, "STACKS", small="AISLES 1 TO 11", width=1.7, height=0.4)
 note("note_piano", "piano_tag", -18.4, -21.5, 10, 0.917)
 bulb("bulb_over", -18, -27, 3.75, 0.9, 8, long=True, rep=(1, 2, 0, 10)); bulb("bulb_over_b", -21.6, -21.4, 3.75, 0.7, 7, long=True); bulb("bulb_over_c", -13.8, -21.6, 3.75, 0.6, 7, long=True)
 emergency("oversize", -12.12, -15.6, -90)
@@ -336,7 +336,7 @@ note("note_stacks", "stacks_note", -55.88, -12.0, 90, 1.5, True)
 # Behind the west wall, and aisle 12
 add(P("behind_cartons", "freight_cartons_b", -58.4, -21.0, 90), P("behind_chair", "freight_chair", -56.7, -17.4, -100), P("behind_sacks", "freight_sacks", -58.3, -27.2, 80), P("torch_behind", "basement_torch", -56.12, -24.0, -90, y=1.4))
 sign("sign_twelve", -58.86, -17.6, 90, 1.72, "12", font="hand", painted=True, width=0.9, height=0.9, ink="d8d2c0")
-sign("sign_behind", -57.5, -29.86, 0, 1.6, "NOT ON THE PLAN", font="hand", painted=True, width=1.6, height=0.34, ink="d8d2c0")
+sign("sign_behind", -57.5, -29.86, 0, 1.6, "AISLE 12", font="hand", painted=True, width=1.6, height=0.34, ink="d8d2c0")
 bulb("behind_bulb", -57.5, -26.0, 2.5, 0.4, 5); bulb("behind_bulb_b", -57.5, -17.0, 2.5, 0.35, 5)
 emergency("behind", -56.12, -20, -90)
 add(P("aisle", "freight_aisle", -59, -15.55))
@@ -381,7 +381,7 @@ add(P("forklift", "freight_forklift", 30.6, -3.6, 90), P("fork_bay", "freight_ba
     P("ware_columns", "freight_column_tall", 18.2, -10.6, rep=(2, 1, 19.8, 0)), P("ware_columns_south", "freight_column_tall", 18.2, 1.4, rep=(2, 1, 17.6, 0)), P("ware_columns_east", "freight_column_tall", 41.0, -27.4), P("ware_columns_west", "freight_column_tall", 18.2, -27.4),
     P("ware_drums", "freight_drum_blue", 13.0, 7.6, rep=(3, 1, 0.62, 0)), P("ware_drums_b", "freight_drum_red", 13.3, 7.05, rep=(2, 1, 0.62, 0)), P("ware_tyres", "freight_tyres", 33.6, 8.3), P("ware_parts", "freight_parts_cart", 26.0, 8.3), P("ware_crates", "freight_crate_pile", 13.4, -28.8, 20),
     P("hand_truck_ware", "freight_hand_truck", 16.4, -13.2, 110, size=[0.6, 1.1, 0.7], carries=False), P("keep_clear_stair", "freight_keep_clear", 38, -27.95), P("ware_bench", "freight_bench", 44.4, -29.5), P("ware_parcel", "freight_loose", 28.9, 7.75, 170, y=0.765, goods="theater"))
-sign("sign_ware", 12.14, 6.9, 90, 3.4, "WAREHOUSE", small="LOOK UP.  LOOK BOTH WAYS.  SOUND HORN", width=3.4, height=0.7); sign("sign_racks", 38.2, -13.0, 0, 5.2, "RACKS A TO D", small="YELLOW SHELF: SECOND.  RED SHELF: THIRD", width=3.0, height=0.6, hangs=1.9); sign("sign_belt_end", 12.14, -16.0, 90, 2.1, "FROM PARCELS", width=1.4, height=0.28); sign("sign_ware_stairs", 38, -29.86, 0, 2.7, "STAIRS UP TO PARKING", width=2.2, height=0.36)
+sign("sign_ware", 12.14, 6.9, 90, 3.4, "WAREHOUSE", small="FORKLIFTS.  SOUND HORN AT DOORS", width=3.4, height=0.7); sign("sign_racks", 38.2, -13.0, 0, 5.2, "RACKS A TO D", small="YELLOW SHELF: SECOND.  RED SHELF: THIRD", width=3.0, height=0.6, hangs=1.9); sign("sign_belt_end", 12.14, -16.0, 90, 2.1, "FROM PARCELS", width=1.4, height=0.28); sign("sign_ware_stairs", 38, -29.86, 0, 2.7, "STAIRS UP TO PARKING", width=2.2, height=0.36)
 sign("sign_dock_west", 20, 8.86, 180, 4.75, "LOADING DOCK", width=3.0, height=0.5); sign("sign_dock_east", 36, 8.86, 180, 4.75, "LOADING DOCK", width=3.0, height=0.5)
 note("note_forklift", "forklift", 28.9, 8.86, 180, 1.7, True); note("note_foreman", "foreman", 28.4, 7.7, 175, 0.765); note("note_scale", "scale", 24.0, -0.47, 0, 1.12, True)
 bell("ware_lamp", 21.5, -26.8, 7.6, 3.0, 15, rep=(3, 1, 15, 0)); bell("ware_lamp_b", 21.5, -19.8, 7.6, 3.2, 15, rep=(3, 1, 15, 0)); bell("ware_lamp_c", 21.5, -11.0, 7.6, 3.4, 16, rep=(3, 1, 15, 0)); bell("ware_lamp_d", 19.5, 1.0, 7.6, 3.0, 15, rep=(2, 1, 13, 0))
@@ -399,12 +399,12 @@ for i, (letter, x, z, yaw) in enumerate([("s", 46.0, 8.4, 176), ("k", 47.3, 8.3,
 add(P("mezz_desk", "freight_desk", 46.2, -4.6, 180, y=UP), P("mezz_chair", "freight_chair", 46.2, -3.9, 180, y=UP), P("mezz_phone", "freight_telephone", 46.7, -4.6, 170, y=UP + 0.76), P("mezz_crates", "freight_crate_pile", 56.6, -4.6, 0, y=UP), P("mezz_cartons", "freight_cartons_a", 53.4, -4.9, 0, y=UP), P("mezz_cartons_b", "freight_cartons_b", 56.9, 0.6, -90, y=UP), P("mezz_canoe", "freight_canoe", 52.6, 4.6, 86, y=UP), P("mezz_horse", "freight_rocking_horse", 49.6, 2.2, 215, y=UP), P("mezz_sofa", "freight_sofa", 47.0, 0.4, 90, y=UP),
     P("mezz_mannequin", "freight_mannequin", 55.6, 5.4, -120, y=UP, hat="fedora"), P("mezz_mannequin_b", "freight_mannequin", 56.4, 6.0, -100, y=UP, hat="cap"), P("mezz_crate_a", "freight_crate", 50.6, -1.4, 15, y=UP, inside="trumpet", mark="BALLROOM"), P("ticket_mezz", "freight_claim", 46.0, -4.65, 160, y=UP + 0.765, number="1114"), P("mezz_coats", "freight_coats", 53.6, 1.8, 0, y=UP), P("mezz_tree", "freight_holiday_tree", 48.4, 5.6, y=UP))
 note("note_letters", "letters", 45.8, -4.4, 190, UP + 0.765)
-sign("sign_letters", 51.0, 8.72, 180, UP + 2.35, "SPARE LETTERS", small="FOR THE ROOF.  DO NOT SPELL ANYTHING ELSE", width=3.0, height=0.5)
+sign("sign_letters", 51.0, 8.72, 180, UP + 2.35, "SPARE LETTERS", small="FOR THE ROOF SIGN", width=3.0, height=0.5)
 bulb("mezz_bulb", 47, -3.4, 7.6, 1.4, 9, long=True, rep=(2, 2, 7.0, 7.6))
 # Under it: the crate cage
-add(P("crowbar", "freight_crowbar", 53.0, 8.86, 180, y=1.35), P("crate_a", "freight_crate", 48.2, 7.6, 172, inside="hand", mark="MUSEUM"), P("crate_b", "freight_crate", 50.4, 7.8, 186, inside="brick", mark="THIS SIDE DOWN"), P("crate_c", "freight_crate", 55.6, 7.6, 200, inside="clock", mark="A. VOSS"), P("crate_d", "freight_crate", 56.6, 2.6, -90, inside="slip", mark="EMPTY"), P("crate_e", "freight_crate", 56.7, -1.2, -84, inside="bones", mark="9 OF 8"),
+add(P("crowbar", "freight_crowbar", 53.0, 8.86, 180, y=1.35), P("crate_a", "freight_crate", 48.2, 7.6, 172, inside="hand", mark="MUSEUM"), P("crate_b", "freight_crate", 50.4, 7.8, 186, inside="brick", mark="THIS SIDE UP"), P("crate_c", "freight_crate", 55.6, 7.6, 200, inside="clock", mark="A. VOSS"), P("crate_d", "freight_crate", 56.6, 2.6, -90, inside="slip", mark="EMPTY"), P("crate_e", "freight_crate", 56.7, -1.2, -84, inside="bones", mark="9 OF 9"),
     P("under_crates", "freight_crate_pile", 56.4, 5.0, 90), P("under_drums", "freight_drum_red", 46.0, 8.3, rep=(2, 1, 0.62, 0)), P("under_workbench", "freight_sort_table", 51.2, 1.8, 90), P("under_stool", "freight_stool", 50.2, 1.8), P("under_cartons", "freight_cartons_b", 56.8, -4.4, -90), P("under_tyres", "freight_tyres", 45.4, 7.0))
-sign("sign_crates", 52.9, 8.86, 180, 2.35, "UNOPENED", small="ASK FIRST.  OR USE THE CROWBAR", width=1.8, height=0.4)
+sign("sign_crates", 52.9, 8.86, 180, 2.35, "UNOPENED", small="CROWBAR ON THE WALL", width=1.8, height=0.4)
 note("note_crates", "crates", 51.2, 1.4, 75, 0.917)
 bulb("under_bulb", 48, -2.6, 3.55, 0.9, 7, rep=(2, 2, 6.4, 7.6)); emergency("mezz", 57.86, 3.8, -90)
 
@@ -412,7 +412,7 @@ bulb("under_bulb", 48, -2.6, 3.55, 0.9, 7, rep=(2, 2, 6.4, 7.6)); emergency("mez
 DOORS = [(18, "jam"), (25, "truck"), (32, "brick"), (39, "jam"), (45, "truck")]
 for i, (x, kind) in enumerate(DOORS):
     add({**P(f"dock_door_{i + 1}", "freight_dock_door", x, 21.72, 180), "set": {"kind": kind, "number": i + 1}})
-    if kind == "brick": add(P("dock_brick", "freight_behind_brick", x, 21.89, 180)); sign("dock_brick_words", x, 21.85, 180, 1.55, "THERE WAS A STREET HERE", font="hand", painted=True, width=2.2, height=0.36, ink="ddd6c4")
+    if kind == "brick": add(P("dock_brick", "freight_behind_brick", x, 21.89, 180)); sign("dock_brick_words", x, 21.85, 180, 1.55, "CLOSED 1938", font="hand", painted=True, width=2.2, height=0.36, ink="ddd6c4")
     if kind == "jam": add(P(f"dock_dark_{i + 1}", "freight_behind_dark", x, 21.89, 180))
     if i in (0, 2, 3): add(P(f"dock_spot_{i + 1}", "freight_spot", x, 19.0))
 add(P("dock_columns", "freight_column_dock", 15.5, 11.6, rep=(4, 1, 10.4, 0)), P("dock_cart", "freight_mail_cart", 15.0, 18.4, 200), P("hand_truck_dock", "freight_hand_truck", 28.6, 20.6, 160, size=[0.6, 1.1, 0.7], carries=False), P("dock_crates", "freight_crate_pile", 48.6, 10.2, 90), P("dock_cartons", "freight_cartons_a", 28.6, 9.8), P("dock_blankets", "freight_moving_blankets", 41.9, 20.8, 10), P("dock_drums", "freight_drum_blue", 13.0, 20.8, rep=(2, 1, 0.62, 0)),
@@ -426,7 +426,7 @@ add(P("truck_five_rug", "freight_rug", 45.0, 27.9), P("truck_five_sofa", "freigh
 note("note_truck", "truck", 45.0, 28.0, 10, 0.02)
 bulb("truck_two_bulb", 25, 26.4, 2.6, 0.55, 5.5); lights.append(Lt("truck_five_light", 44.05, 30.3, 1.6, e=0.9, r=6, c="#ffcf8a", panel=False)); bulb("truck_five_bulb", 45, 23.8, 2.6, 0.3, 4)
 # Dock office and the drivers' waiting room
-add(P("dockoff_desk", "freight_desk", 54.6, 11.6, -90), P("dockoff_chair", "freight_chair", 55.5, 11.6, -90), P("dockoff_visitor", "freight_chair", 53.4, 12.2, 80), P("dockoff_phone", "freight_telephone", 54.6, 11.1, -70, y=0.76), P("dockoff_board", "freight_noticeboard", 54.4, 9.14, 0, y=1.1), P("dockoff_case", "freight_case_small", 57.6, 13.4, -90), P("dockoff_lamp", "desk_lamp", 54.75, 12.2, -110, y=0.76), P("dockoff_plant", "tall_plant", 50.9, 14.4), P("dockoff_coats", "freight_mannequin", 57.3, 9.8, -45, hat="cap"))
+add(P("dockoff_desk", "freight_desk", 54.6, 11.6, -90), P("dockoff_chair", "freight_chair", 55.5, 11.6, -90), P("dockoff_visitor", "freight_chair", 53.4, 12.2, 80), P("dockoff_phone", "freight_telephone", 54.6, 11.1, -70, y=0.76), P("dockoff_board", "freight_noticeboard", 54.4, 9.14, 0, y=1.1), P("dockoff_case", "freight_case_small", 57.6, 13.4, -90), P("dockoff_lamp", "desk_lamp", 54.75, 12.2, -110, y=0.76), P("dockoff_plant", "tall_plant", 50.8, 14.75), P("dockoff_coats", "freight_mannequin", 57.3, 9.8, -45, hat="cap"))
 note("note_ledger_dock", "dock_ledger", 54.6, 11.6, -84, 0.765); note("note_calls", "calls", 54.0, 9.18, 0, 1.62, True); note("note_route", "route", 54.9, 9.18, 0, 1.64, True)
 bulb("dockoff_bulb", 54.4, 11.8, 3.0, 0.9, 7, long=True); emergency("dockoff", 57.86, 11.2, -90)
 add(P("wait_benches", "freight_bench", 52.0, 21.4, 180, rep=(3, 1, 2.0, 0)), P("wait_bench_b", "freight_bench", 57.4, 18.4, -90), P("wait_urn_table", "freight_urn_table", 54.0, 15.42, 0), P("wait_urn", "freight_urn", 54.1, 15.42, 0, y=0.9), P("wait_clock", "wall_clock", 57.86, 20.6, -90, y=2.2), P("wait_magazine", "magazine_vantage", 53.4, 15.4, 20, y=0.905), P("wait_mannequin", "freight_mannequin", 57.2, 21.3, -150, hat="fedora"), P("wait_plant", "tall_plant", 51.0, 15.8), P("wait_ball", "freight_loose", 52.05, 21.3, 180, y=0.48, goods="garden"))
@@ -440,11 +440,11 @@ for w_ in walls: # Openings have to come in order.
 at = lambda x, y, z, nx, nz: dict(at=[x, y, z], near=[nx, nz])
 rack_at = lambda r_, b_, l_: at(BAYS[b_ - 1], LEVEL[l_], dict((a, c) for a, c, _ in RACKS)[r_], 1.35, 0.55)
 orders = [
-    dict(number="7714", hint="Three pallets. The numbers are on their sides, the letters on the racks.", say="Order filled. A door is opening on the dock.", lines=[
+    dict(number="7714", hint="Pallet numbers are on their sides. Rack letters are above the racks.", say="Order filled. A door is opening on the dock.", lines=[
         dict(pallet=214, text="Pallet 214: floor scale", **at(SCALE[0], 0.03, SCALE[1], 0.7, 0.7)), dict(pallet=308, text="Pallet 308: rack C2, yellow", **rack_at("c", 2, 1)), dict(pallet=117, text="Pallet 117: dock 3", **at(DOCK3[0], 0, DOCK3[1], 0.75, 0.75))]),
-    dict(number="7715", hint="The third shelf is the red one.", say="Order filled. The scale can rest.", lines=[
+    dict(number="7715", hint="The third shelf is the red one.", say="Order filled.", lines=[
         dict(pallet=214, text="Pallet 214: rack B4, red", **rack_at("b", 4, 2)), dict(pallet=309, text="Pallet 309: floor scale", **at(SCALE[0], 0.03, SCALE[1], 0.7, 0.7)), dict(pallet=117, text="Pallet 117: dock 1", **at(18.0, 0, 19.0, 0.75, 0.75))]),
-    dict(number="7716", hint="One line. It does not give a pallet number.", say="Received in good condition.", lines=[dict(pallet=0, text="One visitor: dock 4, stand still", **at(DOCK4[0], 0, DOCK4[1], 0.75, 0.75))]),
+    dict(number="7716", hint="There is no pallet to move. Stand at dock 4 for a moment.", say="Order filled.", lines=[dict(pallet=0, text="Inspect dock 4: stand at the door", **at(DOCK4[0], 0, DOCK4[1], 0.75, 0.75))]),
 ]
 (R / "data/basement_freight/orders.json").write_text(json.dumps(dict(orders=orders), indent="\t") + "\n")
 
@@ -464,7 +464,7 @@ text["props"].update({
     "freight_drum_side": prop([cyl(.5, .6, 0, 0, 0, kit.OAK, solid=True)]),
     "freight_holiday_tree": prop([cyl(.4, .3, 0, 0, 0, "#7a2a22 r0.7"), *[lathe([[.72 - .13 * i, 0], [.3 - .05 * i, .5], [0, .62]], 0, .3 + i * .36, 0, "#2c4a34 r0.95", sides=14) for i in range(5)], *[sph(.07, .07, .07, (.66 - .13 * (i // 4)) * math.cos(i * 1.7), .33 + .36 * (i // 4), (.66 - .13 * (i // 4)) * math.sin(i * 1.7), ["#b0402e r0.2 m0.3", "#c2a040 r0.2 m0.5", "#8aa4b0 r0.2 m0.4"][i % 3], sides=8) for i in range(20)], hit(1.0, 2.0, 1.0, 0, 0, 0)], merge=True),
 })
-wprops("freight", text["props"])
+wprops("freight", text["props"], apart=True)
 props = [p for p in props if p]
 basement_floor(ID, 3.2, rooms, walls, props, lights, **extra)
 

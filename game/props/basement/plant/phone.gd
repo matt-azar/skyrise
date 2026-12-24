@@ -1,13 +1,12 @@
 class_name PlantPhone
 extends Prop
-## A wall telephone with a crank. It reaches the house exchange, which still
-## answers, after a fashion.
+## A wall telephone with a crank. It reaches the house exchange and three offices.
 
 const CALLS: Array[Array] = [
-	["Boiler room", ["\"Boilers.\" A long wait. \"You're standing where I'm standing.\"", "It rings below you, through the floor. Nobody picks up. It stops ringing before you hang up."]],
-	["Chief engineer", ["\"The Chief went down to look at Six. He said not to hold supper.\"", "\"He is still down there. We send the car every night.\""]],
-	["House exchange", ["\"What level, please?\" You haven't spoken. \"Thank you. Connecting B10.\"", "\"All our lines are engaged. All of them, sir. All at once.\""]],
-	["Ivy, temporary", ["\"Oh, good, somebody's there. Can you tell them the lights are fine now?\"", "The line is open. A pencil, writing. Then a page turned."]],
+	["Boiler room", ["\"Boiler room. Pressure is steady at 118.\"", "It rings, and nobody picks up."]],
+	["Chief engineer", ["\"The chief is out on his rounds. Please try later.\"", "\"He is still out. I will leave him a note.\""]],
+	["House exchange", ["\"House exchange. What level, please?\"", "\"All our lines are engaged. Please call again.\""]],
+	["Time office", ["\"Time office. We collect the cards at eight.\"", "\"Please hand in your card at the end of the shift.\""]],
 ]
 
 var _station: PropStation
@@ -71,9 +70,11 @@ func _on_pressed(event: InputEvent) -> void:
 	create_tween().tween_property(_crank, "rotation:x", _crank.rotation.x + TAU * 4.0, 1.0)
 	await get_tree().create_timer(1.8, false).timeout
 	if _station.in_use():
-		sound("plant_murmur", Vector3.ZERO, -8.0, randf_range(0.9, 1.15))
 		var lines: Array = CALLS[picked][1]
-		Captions.say(self, lines[mini(_times[picked], lines.size() - 1)], 5.0)
+		var line: String = lines[mini(_times[picked], lines.size() - 1)]
+		if line.begins_with("\""):
+			sound("plant_murmur", Vector3.ZERO, -8.0, randf_range(0.9, 1.15))
+		Captions.say(self, line, 5.0)
 		_times[picked] += 1
 		fact("plant_phone")
 	await get_tree().create_timer(3.4, false).timeout

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 982d1665b6ff574f821a73ed8f69b02a as 3ec03db2c9124d3a3db10fcb138d4f9d
+
+[ext_resource type="Script" path="res://game/props/restaurant/larder/pile.gd" id="ext_1"]
+
+[node name="RestLarderBenchPile" type="StaticBody3D" unique_id=1139063158]
+script = ExtResource("ext_1")

@@ -61,12 +61,12 @@ func _draw_elevation() -> void:
 		var text_y := minf(y, last - 17.0)
 		last = text_y
 		draw_line(Vector2(left + wide, y), Vector2(left + wide + 26, text_y), FAINT, 1)
-		_words("%s  %s" % [stop.label, stop.name], Vector2(left + wide + 32, text_y + 5), 15)
+		_words("%s  %s" % [stop.label, Visited.name_of(stop)], Vector2(left + wide + 32, text_y + 5), 15)
 	for i: int in range(10, COUNT, 10):
 		_words(str(i), Vector2(left - 26, ground - i * high + 5), 13)
 	_words("88 storeys", Vector2(34, 56), 22, _bold)
 	_words("Service floors not shown.", Vector2(34, 80), 14)
-	_title("A-3", "South Elevation", "Rev. 6   Approved 9 Feb 1969")
+	_title("A-3", "South Elevation", "Rev. 6   Approved 9 Feb 1966")
 
 
 ## The floor you stand on, from the same data it is built from.
@@ -100,7 +100,7 @@ func _draw_plan() -> void:
 			var z: float = flight.at[1] - flight.run * i / 19.0
 			draw_line(spot.call([flight.at[0] - flight.width / 2.0, z]), spot.call([flight.at[0] + flight.width / 2.0, z]), FAINT, 1.5)
 		_words("DN", spot.call([flight.at[0] - 0.4, 4.9]), 14)
-	for i: int in 6: # Six shafts. There are five pairs of doors.
+	for i: int in 6: # The plan has six shafts. Five were fitted with elevators.
 		var x := -7.0 + i * 2.8
 		draw_rect(Rect2(spot.call([x - 1.1, -1.1]), Vector2(2.2, 2.2) * scale_by), INK, false, 1.5)
 		draw_line(spot.call([x - 1.1, -1.1]), spot.call([x + 1.1, 1.1]), FAINT, 1)
@@ -108,10 +108,10 @@ func _draw_plan() -> void:
 	_words("OPEN TO HALL", spot.call([-2.4, 9.5]), 16)
 	_words("N", Vector2(size.x - 60, 60), 24, _bold)
 	draw_line(Vector2(size.x - 52, 100), Vector2(size.x - 52, 68), INK, 2)
-	_title("A-7", "Mezzanine Plan", "Rev. 2   Approved 30 June 1970")
+	_title("A-7", "Mezzanine Plan", "Rev. 2   Approved 30 June 1966")
 
 
-## A cut from north to south through the hall. The shaft does not stop.
+## A cut from north to south through the hall. The shaft goes on down to the basement.
 func _draw_section() -> void:
 	var by := minf((size.x - 120.0) / 32.0, 46.0)
 	var ground := size.y * 0.56
@@ -140,6 +140,5 @@ func _draw_section() -> void:
 	_words("+3.6", spot.call(-14.6, 3.85), 14)
 	for i: int in 3:
 		_words(["B1", "B2", "B3"][i], spot.call(1.5, -1.6 - i * 1.5), 14)
-	_words("Shaft continues. See sheet A-0.", Vector2(34, size.y - 60), 15)
-	_words("Sheet A-0 was never issued.   - C.H.", Vector2(34, size.y - 38), 24, Lettering.font("hand"))
-	_title("A-9", "Section Through Hall", "Rev. 2   Approved 30 June 1970")
+	_words("For the basement, see sheet B-1.", Vector2(34, size.y - 38), 15)
+	_title("A-9", "Section Through Hall", "Rev. 2   Approved 30 June 1966")

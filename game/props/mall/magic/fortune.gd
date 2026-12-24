@@ -4,11 +4,11 @@ extends Prop
 
 const Kit := preload("res://game/props/mall/magic/kit.gd")
 const FORTUNES: Array[String] = [
-	"You will ride an elevator.", "Someone is thinking of you. They have the wrong number.", "A door you opened is still open.",
-	"You will find what you lost, and then lose it properly.", "Avoid soup on level fourteen. Or don't.", "You are about to finish reading this card.",
-	"A tall dark stranger is a coat rack.", "Your lucky number is 57. It has been called.", "The next hat will be smaller.",
-	"Great wealth awaits. It is good at waiting.", "You will be asked to pick a card. It will be that one.", "Count the floors again.",
-	"Ask the rabbit.", "Nothing is behind you. It has been there for a while."]
+	"You will take a long journey.", "A letter is on its way to you.", "Someone is thinking of you.",
+	"You will find something you had lost.", "Good news will come from a friend.", "A change of work will suit you.",
+	"You will meet a tall stranger.", "Your lucky number is 57.", "Money will come to you by the end of the year.",
+	"Be patient, and you will get your wish.", "An old friend will call you.", "A gift is waiting for you.",
+	"You will live by the sea.", "Trust your first answer."]
 
 var told := 0
 
@@ -88,19 +88,6 @@ func restore(state: Variant) -> void:
 
 ## What the card says. Some days are easier than others.
 func fortune() -> String:
-	var now := Time.get_datetime_dict_from_system()
-	if told % 4 == 1:
-		if int(now.month) == 12 and int(now.day) in [24, 25]:
-			return "Tonight someone comes in by the roof. Leave the hatch."
-		if int(now.month) == 1 and int(now.day) == 1:
-			return "This year will be much like a year."
-		if int(now.month) == 10 and int(now.day) == 31:
-			return "Somebody in this building is wearing a costume."
-		if int(now.hour) < 5:
-			return "It is %d:%02d in the morning. You will not go to bed." % [12 if int(now.hour) == 0 else int(now.hour), int(now.minute)]
-		return "It is %s. It will be %s again." % [["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][int(now.weekday)], ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][int(now.weekday)]]
-	if told % 4 == 3 and Facts.has("device_used:vanishing_cabinet"):
-		return "You went into a box and came out of another. Some of you is still deciding."
 	return FORTUNES[(told * 5) % FORTUNES.size()]
 
 

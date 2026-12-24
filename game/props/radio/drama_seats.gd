@@ -1,16 +1,15 @@
 extends Prop
 ## A row of folding theater seats. They fold themselves up when nobody sits in
-## them, all but one.
+## them, all but one with a broken spring.
 
 const COUNT := 8
 const PITCH := 0.56
-const KEPT := 5 # This one stays down.
+const KEPT := 5 # The broken one, which stays down.
 const UP := -1.25
 
 var _cushions: Array[Node3D] = []
 var _seats: Array[Seat] = []
 var _down: Array[bool] = []
-var _clapping := false
 
 
 func _enter_tree() -> void:
@@ -38,27 +37,13 @@ func is_down(which: int) -> bool:
 	return _down[which]
 
 
-## A perfect show brings the house down, and then the house goes home.
+## The tape of applause for a perfect show.
 func applaud() -> void:
 	sound("radio_applause", Vector3(0, 1.0, 0), 3.0)
-	_clapping = true
-	create_tween().tween_callback(func() -> void: _clapping = false).set_delay(8.5)
-	for i: int in COUNT:
-		create_tween().tween_callback(_fold.bind(i, true, false)).set_delay(0.1 + 0.07 * absi(i - 3))
-		if i != KEPT:
-			create_tween().tween_callback(_leave_seat.bind(i)).set_delay(6.4 + 0.23 * ((i * 5) % COUNT))
-
-
-func _leave_seat(which: int) -> void:
-	if _seats[which].sitter == null:
-		_fold(which, false)
 
 
 func _on_sat(_player: Player, which: int) -> void:
 	_fold(which, true)
-	if which == KEPT and not Facts.has("radio_drama.still_warm"):
-		Facts.put("radio_drama.still_warm")
-		Captions.say(self, "It was already down. It is still warm.")
 	set_process(true)
 
 
@@ -68,16 +53,16 @@ func _process(_delta: float) -> void:
 	for i: int in COUNT:
 		if _seats[i].sitter != null:
 			taken = true
-		elif _down[i] and i != KEPT and not _clapping:
+		elif _down[i] and i != KEPT:
 			_fold(i, false)
 	set_process(taken)
 
 
-func _fold(which: int, down: bool, heard := true) -> void:
+func _fold(which: int, down: bool) -> void:
 	if _down[which] == down:
 		return
 	_down[which] = down
 	var tween := create_tween().set_trans(Tween.TRANS_QUAD)
 	tween.tween_property(_cushions[which], "rotation:x", 0.0 if down else UP, 0.22 if down else 0.45)
-	if heard and not down:
+	if not down:
 		tween.tween_callback(sound.bind("radio_seat", _cushions[which].position, -6.0, randf_range(0.92, 1.1)))

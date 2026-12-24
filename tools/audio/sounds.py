@@ -557,18 +557,6 @@ def greenhouse_hollow():
     return room(x, 0.7, 0.3, 700)
 
 
-def greenhouse_phone():
-    """An old desk phone, ringing twice, a long way inside something."""
-    strike = 0
-    t = times(1.7)
-    hammer = np.abs(np.sin(2 * np.pi * 10 * t)) ** 3
-    for f in (1180, 1490):
-        strike = strike + np.sin(2 * np.pi * f * t) + 0.4 * np.sin(2 * np.pi * f * 2.41 * t)
-    one = shape(strike * (0.25 + hammer), 0.01, 0.25)
-    x = mix(5.2, (0, one, 1), (3.1, one, 0.8))
-    return band(room(band(x, 180, 1300), 0.5, 0.5, 900, tail=False), 180, 900, 3)
-
-
 def greenhouse_queen_bloom():
     """A flower deciding to open: soft breath with a chord inside it."""
     t = times(7)
@@ -705,15 +693,6 @@ def aquarium_well_creak():
     return under(shape(x, 0.5, 1.2), 700)
 
 
-def aquarium_well_knock():
-    one = mix(1.2, (0, decay(sine(slide(95, 58, 0.5, 0.4), 0.5), 0.35), 1), (0, decay(band(noise(0.08), 100, 700), 0.05), 0.5), (0.01, ring(148, METAL, 0.8), 0.18))
-    return under(mix(4.6, (0, one, 0.9), (1.25, one, 1), (2.6, one, 0.8)), 800)
-
-
-def aquarium_well_tap():
-    return under(mix(0.7, (0, ring(410, GLASS, 0.3), 0.6), (0, decay(band(noise(0.05), 300, 1200), 0.03), 0.6)), 1500, 1.0, 0.5)
-
-
 def aquarium_well_splash():
     x = decay(band(noise(1.6), 250, 2600), 0.9, 0.03) * (0.6 + 6 * np.abs(band(noise(1.6), high=18)))
     drops = [(0.3 + 1.1 * dice.random(), decay(sine(slide(500 + 500 * dice.random(), 1100, 0.06), 0.06), 0.04), 0.25) for _ in range(12)]
@@ -723,16 +702,6 @@ def aquarium_well_splash():
 def aquarium_well_drip():
     drop = lambda f: decay(sine(slide(f, f * 1.9, 0.09), 0.09), 0.06)
     return room(mix(1.6, (0, drop(520), 0.8), (0.42, drop(640), 0.6), (0.7, drop(480), 0.7), (1.2, drop(560), 0.4)), 1.4, 0.5)
-
-
-def aquarium_well_song():
-    """Something long, going by. It bends down, and then almost answers itself."""
-    n = 8.0
-    t = times(n)
-    pitch = 58 + 22 * np.exp(-((t - 1.6) / 1.1) ** 2) - 9 * np.clip((t - 4.2) / 3, 0, 1) + 0.8 * np.sin(2 * np.pi * 3.1 * t)
-    x = sum(sine(pitch * k, n) * a for k, a in ((1, 1), (2, 0.5), (3, 0.28), (4.01, 0.12), (6.02, 0.05)))
-    swell = np.exp(-((t - 2.0) / 1.3) ** 2) + 0.75 * np.exp(-((t - 5.4) / 1.2) ** 2)
-    return under(x * swell, 600, 3.0, 1.2)
 
 
 def aquarium_well_stop():
@@ -1472,14 +1441,6 @@ def office80_beep():
     return shape(sine(1000, 0.7), 0.005, 0.02)
 
 
-def office80_someone():
-    """The room, and somebody in it: cloth, a step, a breath let go."""
-    breath = shape(band(noise(1.6), 400, 2200), 0.7, 0.8)
-    step = mix(0.3, (0, decay(band(noise(0.2), 60, 400), 0.09), 1), (0.03, decay(band(noise(0.1), 800, 3000), 0.03), 0.15))
-    cloth = shape(band(noise(0.7), 1200, 5000), 0.3, 0.35)
-    return mix(6.5, (0, band(noise(6.5), 90, 700), 0.10), (0.9, cloth, 0.05), (1.7, step, 0.7), (2.5, step, 0.9), (3.7, breath, 0.12)) * np.minimum(np.minimum(times(6.5), 6.5 - times(6.5)) * 4, 1)
-
-
 def loop_office80_static():
     crackle = band((dice.random(int(5 * RATE)) > 0.9996) * 1.0, 800, 7000) * 14
     whine = sine(2300, 5) * 0.03 * (1 + sine(0.4, 5))
@@ -1569,8 +1530,6 @@ def office80_room_archive():
     return over_wire(room(mix(9, (0.2, drawer, 0.35), (1.2, ring(170, METAL, 0.5), 0.6), *walk, (8.0, shape(band(noise(0.9), 500, 2400), 0.4, 0.45), 0.25)), 1.4, 0.45))
 
 
-def office80_room_here():
-    return over_wire(room(mix(7, (0.3, office80_buzzer(), 0.35), (2.6, mix(0.3, (0, decay(band(noise(0.2), 70, 700), 0.08), 1)), 0.6), (3.5, shape(band(noise(1.3), 500, 2200), 0.6, 0.6), 0.10)), 0.6, 0.3))
 # Office 1986: breaks
 
 def office80_coin():
@@ -2054,7 +2013,7 @@ def aquarium_shutter():
 SHORT = 0.7
 QUIET = {"loop_muzak": 0.5, "loop_freezer": 0.4, "aquarium_suckers": 0.35, "aquarium_jar_twist": 0.35,
          "loop_aquarium_jelly": 0.5, "loop_aquarium_hum": 0.4, "loop_aquarium_squeak": 0.4,
-         "loop_greenhouse_rake": 0.45, "loop_greenhouse_tiny_rain": 0.3, "loop_greenhouse_whistle": 0.35, "greenhouse_phone": 0.5,
+         "loop_greenhouse_rake": 0.45, "loop_greenhouse_tiny_rain": 0.3, "loop_greenhouse_whistle": 0.35,
          "loop_office80_mainframe": 0.45, "loop_office80_tape_voices": 0.5, "loop_office80_tape_music": 0.5, "loop_office80_disk": 0.5}
 
 

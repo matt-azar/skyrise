@@ -54,7 +54,7 @@ func _ready() -> void:
 	_art = BackRoomArt.add(tilt, Vector2i(640, 400), Vector2(0.56, 0.35), Vector3.ZERO, _paint, 1.0)
 	((_art.picture().mesh as QuadMesh).material as StandardMaterial3D).albedo_color = Color("404040")
 	_lamp = cylinder(0.03, 0.05, Vector3(0.42, 1.36, 0.2), "#5a2010 r0.3")
-	_station = station("Run the X-ray", "[A] [D]  Bag     [Space]  Send it     [F]  Mark it as odd", Vector3(0.7, 0.62, 0.1), GLASS + Vector3(0, -0.02, 0.07), GLASS + Vector3(0, 0.03, 0.5), GLASS + Vector3(0, -0.06, 0))
+	_station = station("Run the X-ray", "[A] [D]  Bag     [Space]  Send it     [F]  Mark it for a search", Vector3(0.7, 0.62, 0.1), GLASS + Vector3(0, -0.02, 0.07), GLASS + Vector3(0, 0.03, 0.5), GLASS + Vector3(0, -0.06, 0))
 	_station.field_of_view = 56.0
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(_art.repaint)
@@ -109,7 +109,7 @@ func send(which: int) -> void:
 	_refresh()
 
 
-## Marks the bag on the screen, or takes the mark off.
+## Marks the bag on the screen for a search, or takes the mark off.
 func flag() -> void:
 	if shown < 0 or running and _along < 1.0:
 		return
@@ -120,10 +120,10 @@ func flag() -> void:
 		return
 	for i: int in _bags.size():
 		if bool(flagged[i]) != bool(_bags[i].get("odd", false)):
-			Captions.say(self, "Marked as odd." if _bags[shown].get("odd", false) else "Marked as odd. It seems hurt.")
+			Captions.say(self, "This bag is marked for a search.")
 			return
 	fact("security_odd_bags")
-	Captions.say(self, "Those are the two. Nobody has ever come back for them.")
+	Captions.say(self, "Both bags that need a search are marked.")
 
 
 func _run(thing: Node3D) -> void:
@@ -167,7 +167,7 @@ func _use_tray(player: Player) -> void:
 	await _run(_held)
 	running = false
 	SecurityIntake.of(self).finish(&"bag")
-	Captions.say(self, "%s. It has an inside, and that is all anyone can say." % _held.title)
+	Captions.say(self, "The %s can go through." % _held.title.to_lower())
 	_refresh()
 
 
@@ -216,7 +216,7 @@ func _paint(canvas: Control) -> void:
 			_paint_ghost(canvas, area, wide)
 	if shown >= 0 and flagged[shown] and _along >= 1.0:
 		canvas.draw_rect(Rect2(area.position + Vector2(8, 8), area.size - Vector2(16, 16)), Color("d04020"), false, 6.0)
-		BackRoomArt.write(canvas, "ODD", Vector2(560, 52), 44, Color("d04020"), "bold")
+		BackRoomArt.write(canvas, "SEARCH", Vector2(530, 52), 44, Color("d04020"), "bold")
 	var title := "SEND A BAG"
 	if _station != null and _station.in_use() and not running:
 		title = ("%s" if _pick == shown else "NEXT: %s") % String(_bags[_pick].name).to_upper()

@@ -11,16 +11,12 @@ const EYE := Vector3(-3.95, 3.72, 0.0)
 
 var swinging := 0.0
 
-var _voice: Voice
-var _next := 0
 var _jaw: Node3D
 var _view: PropStation
 var _look := Vector2.ZERO
 
 
 func _ready() -> void:
-	_voice = Voice.add_to(self, HEAD, -6.0)
-	_voice.earshot = 16.0
 	handle("Whisper into the spine", Vector3(0.3, 0.45, 0.62), TAIL, _whisper)
 	handle("Knock on the back of the skull", Vector3(0.35, 0.6, 0.7), HEAD + Vector3(-0.1, -0.45, 0), _knock)
 	# A ladder against the skull, and the view from the top of it
@@ -66,7 +62,7 @@ func _process(delta: float) -> void:
 		set_process(false)
 
 
-## It runs up the bones, and something at the other end has heard.
+## It runs up the bones to the skull, fainter each time.
 func _whisper(_player: Player) -> void:
 	sound("moby_bower_whisper", TAIL, -8.0)
 	for i: int in 4:
@@ -74,15 +70,11 @@ func _whisper(_player: Player) -> void:
 		if not is_inside_tree():
 			return
 		sound("moby_bower_whisper", TAIL.lerp(Vector3(0, 2.75, 0), (i + 1) / 4.0) if i < 3 else HEAD, -16.0 - 2.0 * i, 0.9 - 0.06 * i)
-	await get_tree().create_timer(1.1).timeout
-	if is_inside_tree():
-		_voice.speak("moby_bower/spine_%d" % (_next % 4 + 1))
-		_next += 1
 
 
 func _knock(_player: Player) -> void:
 	sound("moby_bower_knock", HEAD, -4.0)
-	Captions.say(self, "Threepence. The echo goes round the hollow of his cerebellum and comes back older.", 5.0)
+	Captions.say(self, "“threepence to hear the echo in the hollow of his cerebellum”", 5.0)
 
 
 func _on_pressed(event: InputEvent) -> void:

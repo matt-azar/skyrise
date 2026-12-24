@@ -1,6 +1,6 @@
 class_name SuburbSwings
 extends Prop
-## A frame with two swings. Sit on one, and after a while the other keeps time.
+## A frame with two swings, to sit on or push.
 
 const HOOK := 2.02
 const SEAT := 0.44
@@ -9,7 +9,6 @@ var _hung: Array[Node3D] = []
 var _seats: Array[Seat] = []
 var _angles: Array[float] = [0.0, 0.0]
 var _speeds: Array[float] = [0.0, 0.0]
-var _sat := 0.0
 
 
 func _ready() -> void:
@@ -55,13 +54,8 @@ func _process(delta: float) -> void:
 	for i: int in 2:
 		if _seats[i].sitter != null:
 			sitter = i
-	_sat = _sat + delta if sitter >= 0 else 0.0
-	if _sat > 9.0 and absf(_speeds[1 - sitter]) < 0.05 and absf(_angles[1 - sitter]) < 0.03:
-		if not SuburbTown.of(self).is_watched(to_global(Vector3(-0.62 + 1.24 * (1 - sitter), SEAT, 0))):
-			_angles[1 - sitter] = -_angles[sitter] # Out of step, exactly.
-			_speeds[1 - sitter] = -_speeds[sitter]
 	for i: int in 2:
-		var driven := i == sitter or (sitter >= 0 and _sat > 9.0 and absf(_angles[i]) + absf(_speeds[i]) > 0.02)
+		var driven := i == sitter
 		var before := _speeds[i]
 		_speeds[i] -= pace * pace * sin(_angles[i]) * delta
 		var reach := Vector2(_angles[i], _speeds[i] / pace).length()

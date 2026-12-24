@@ -49,14 +49,14 @@ func _listen() -> void:
 			_hidden = {})
 
 
-## If you are slow, she calls to help.
+## If you are slow, it rings, and she gives a hint.
 func _ring_later() -> void:
 	if not await pause(35.0):
 		return
-	_rings = 3
+	_rings = 2
 	while _rings > 0 and not _hidden.is_empty() and not _busy:
 		_rings -= 1
-		sound(N + "ting", Vector3(0, 0.16, 0), -4.0)
+		sound(N + "ting", Vector3(0, 0.16, 0), -14.0)
 		if not await pause(2.6):
 			return
 

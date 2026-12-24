@@ -10,7 +10,7 @@ extends Prop
 @export var color := ""
 @export var reach := Vector3(0.24, 0.2, 0.24)
 @export var at := Vector3(0, 0.08, 0)
-## What else happens: "whiff" (a breath of smoke) or "mew" (a cat, somewhere above).
+## What else happens: "whiff" (a breath of smoke).
 @export var also := ""
 
 var _next := 0
@@ -30,9 +30,7 @@ func _use(_player: Player) -> void:
 	if not lines.is_empty():
 		Captions.say(self, String(lines[_next % lines.size()]))
 		_next += 1
-	if also == "mew" and _next % 3 == 2:
-		get_tree().create_timer(1.6).timeout.connect(func() -> void: sound("moby_hold_mew", Vector3(2.0, 2.6, -2.0), -6.0))
-	elif also == "whiff":
+	if also == "whiff":
 		_puff()
 
 

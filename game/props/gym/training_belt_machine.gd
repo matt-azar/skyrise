@@ -1,7 +1,7 @@
 extends Prop
-## A belt that shakes whoever leans back in it. In 1974 this counted.
+## A belt that shakes whoever leans back in it.
 
-const LEVELS: Array[String] = ["Off", "Gentle", "Brisk", "Unwise"]
+const LEVELS: Array[String] = ["Off", "Gentle", "Brisk", "High"]
 
 var level := 0
 
@@ -48,7 +48,7 @@ func _set_level(now: int) -> void:
 			_noise.play()
 		if level == 3 and not _said:
 			_said = true
-			Captions.say(self, "Everything you own is now slightly to the left.")
+			Captions.say(self, "The belt shakes you.")
 	else:
 		_noise.stop()
 		_belt.position = Vector3(0, 0.98, 0)

@@ -1,13 +1,13 @@
 {
   "lines": {
-    "front_desk": {"voice": "am_michael", "effect": "radio", "text": "Front desk to watch. All quiet. A man left an umbrella. Then he left another umbrella."},
-    "front_desk_back": {"voice": "am_michael", "effect": "radio", "text": "Copy that, watch. I didn't get a word of it."},
-    "garage": {"voice": "am_adam", "effect": "radio", "text": "Garage. Still no garage.", "speed": 0.95},
-    "weather": {"voice": "bf_emma", "effect": "radio", "text": "Weather inside the building: seventy degrees, still, and fluorescent. No change until morning."},
-    "ivy": {"voice": "af_nicole", "effect": "radio", "text": "You're up late. Good. So am I.", "speed": 0.9},
-    "ivy_back": {"voice": "af_nicole", "effect": "radio", "text": "That's all right. I'll do your round.", "speed": 0.9},
-    "echo": {"voice": "am_adam", "effect": "radio", "text": "Is anybody on this channel? Over."},
-    "echo_back": {"voice": "am_adam", "effect": "radio", "text": "I just asked that. Over."},
-    "elevator": {"voice": "af_sarah", "effect": "radio", "text": "Elevator car, going up. Elevator car, going up. Elevator car, thinking about it."}
+    "front_desk": {"voice": "am_michael", "effect": "radio", "text": "Front desk to watch. The last delivery has gone. I'm locking the side door now."},
+    "front_desk_back": {"voice": "am_michael", "effect": "radio", "text": "Copy that, watch. I'll call again at eleven."},
+    "garage": {"voice": "am_adam", "effect": "radio", "text": "Garage to watch. The barrier is down for the night. Four cars are still in the bays.", "speed": 0.95},
+    "weather": {"voice": "bf_emma", "effect": "radio", "text": "Weather for the roof. Fifty degrees, with light wind from the west. No rain is expected before morning."},
+    "workshop": {"voice": "af_nicole", "effect": "radio", "text": "Workshop to watch. I'm testing this channel. Please answer if you can hear me.", "speed": 0.9},
+    "workshop_back": {"voice": "af_nicole", "effect": "radio", "text": "Thank you, watch. That was clear.", "speed": 0.9},
+    "pool": {"voice": "am_adam", "effect": "radio", "text": "Pool to watch. The filters are running and the lights are out."},
+    "pool_back": {"voice": "am_adam", "effect": "radio", "text": "Copy that, watch. I'm going home."},
+    "elevator": {"voice": "af_sarah", "effect": "radio", "text": "Elevator car two is out of service for an inspection. Please use car one until six."}
   }
 }

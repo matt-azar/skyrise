@@ -2,7 +2,7 @@ class_name GymRingGerald
 extends GymRingProp
 ## Gerald, the sparring dummy. He stands on a spring in the ring, takes punches
 ## and sends some back. He leans away before he swings, so he can be dodged.
-## When somebody comes back to the room, he faces the door they left by.
+## When somebody comes back to the floor, he faces the door they left by.
 ##
 ## The origin is on the canvas under him. The boxer stands at +Z.
 
@@ -13,12 +13,11 @@ const BODY := Vector3(0, 1.12, 0.0)
 const WINDUP := 0.62
 const SWING := 0.17
 const RECOVER := 0.5
-const AWAY_SECONDS := 12.0
 const HINT := "[Space] or the mouse  Punch, hold for more      [A] [D]  Lean      [S]  Duck      [Esc]  Step away"
 
 enum { WAITING, WINDING, SWINGING, RECOVERING }
 
-## Where the boxing room's doors are, on the plan. He watches one of them.
+## Where the boxing room's doors are, on the plan.
 @export var doors: Array[Vector3] = [Vector3(-7.9, 0, -7.4), Vector3(0.4, 0, -7.4)]
 
 var given := 0
@@ -43,11 +42,9 @@ var _until := 2.5
 var _dodge := 0.0
 var _duck := 0.0
 var _jolt := Vector3.ZERO
-var _gone := 0.0
 var _last_door := 1
 var _station: PropStation
 var _fists: GymRingFists
-var _eyes: VisibleOnScreenNotifier3D
 
 
 func _ready() -> void:
@@ -57,10 +54,7 @@ func _ready() -> void:
 	_station.began.connect(_begin)
 	_station.finished.connect(_finish)
 	_station.pressed.connect(_pressed)
-	_eyes = VisibleOnScreenNotifier3D.new()
-	_eyes.aabb = AABB(Vector3(-0.5, 0, -0.5), Vector3(1, 1.9, 1))
-	add_child(_eyes)
-	var timer := Timer.new() # Only to know when the room is empty.
+	var timer := Timer.new()
 	timer.wait_time = 1.0
 	timer.autostart = true
 	timer.timeout.connect(_mind_the_door)
@@ -73,13 +67,13 @@ func capture() -> Variant:
 	return {"door": _last_door}
 
 
-## Someone who comes back to the floor finds him looking at the door.
+## He is turned only here, before anyone comes back to the room.
 func restore(state: Variant) -> void:
 	_last_door = clampi(int(state.get("door", 1)), 0, doors.size() - 1)
 	_turn.rotation.y = facing(_last_door)
 
 
-## The yaw at which he looks at a door.
+## The yaw at which he faces a door.
 func facing(door: int) -> float:
 	var way := doors[door] - global_position
 	return wrapf(atan2(way.x, way.z) - global_rotation.y, -PI, PI)
@@ -222,9 +216,9 @@ func _tally() -> void:
 	GymClub.tell(self, &"sparred", {"given": given, "taken": taken})
 	var words_now := "You %d. Gerald %d." % [given, taken]
 	if taken == 0 and given > 20:
-		words_now += " He will want a rematch."
+		words_now += " He did not land a punch."
 	elif taken > given:
-		words_now += " He is not even breathing hard."
+		words_now += " Gerald wins the round."
 	tell(words_now, 4.0)
 
 
@@ -240,21 +234,17 @@ func _finish_round_and_begin() -> void:
 	_begin()
 
 
-## He turns only when nobody is in the room, and nobody can see him.
+## Keeps the door nearest to whoever is in the room.
 func _mind_the_door() -> void:
 	var who := player()
 	if who == null or _station.in_use():
 		return
 	var inside := how_far() < 7.0 and who.global_position.x < 0.5 and who.global_position.z < -5.0
-	if inside:
-		_gone = 0.0
-		for i: int in doors.size():
-			if who.global_position.distance_to(doors[i]) < who.global_position.distance_to(doors[_last_door]):
-				_last_door = i
+	if not inside:
 		return
-	_gone += 1.0
-	if _gone > AWAY_SECONDS and not _eyes.is_on_screen():
-		_turn.rotation.y = facing(_last_door)
+	for i: int in doors.size():
+		if who.global_position.distance_to(doors[i]) < who.global_position.distance_to(doors[_last_door]):
+			_last_door = i
 
 
 func _pose() -> void:

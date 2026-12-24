@@ -5,7 +5,7 @@
       { "title": "Pump Room Rota" },
       { "columns": [["", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], ["Early", "Walt", "Walt", "June", "June", "Walt", "June", "-"], ["Late", "June", "Osei", "Osei", "Walt", "Osei", "Osei", "-"], ["Night", "-", "-", "-", "-", "-", "-", "-"]] },
       { "gap": 6 },
-      { "hand": "Night looks after itself. Leave it a cup of tea.  W." }
+      { "hand": "Swap shifts with each other, then tell me.  W." }
     ]]
   },
   "pump_log": {
@@ -14,24 +14,24 @@
       { "title": "Pump Log" }, { "line": true },
       { "columns": [["Hour", "Sea", "Fresh", "Return"], ["6 AM", "58", "58", "58"], ["Noon", "58", "57", "58"], ["6 PM", "58", "58", "58"], ["Mid", "58", "58", "58"]] },
       { "gap": 10 },
-      { "hand": "All three in the green, you can hear it before you see it. June" }
+      { "hand": "All three should read 58.  June" }
     ], [
       { "title": "Pump Log" }, { "line": true },
       { "columns": [["Hour", "Sea", "Fresh", "Return"], ["6 AM", "58", "58", "58"], ["Noon", "58", "58", "58"], ["6 PM", "58", "58", "58"], ["Mid", "58", "58", "58"]] },
       { "gap": 10 },
-      { "hand": "Who is filling in midnight? It's neat work. Thank you.  W." }
+      { "hand": "Filter changed at noon.  W." }
     ], [
       { "title": "Pump Log" }, { "line": true },
-      { "columns": [["Hour", "Sea", "Fresh", "Return"], ["6 AM", "12", "77", "31"], ["Noon", "12", "77", "31"], ["6 PM", "12", "77", "31"], ["Mid", "58", "58", "58"]] },
+      { "columns": [["Hour", "Sea", "Fresh", "Return"], ["6 AM", "12", "77", "31"], ["Noon", "12", "77", "31"], ["6 PM", "12", "77", "31"], ["Mid", "12", "77", "31"]] },
       { "gap": 10 },
-      { "hand": "Bumped the wheels moving the ladder. Will set them right in the morning. June" }
+      { "hand": "I bumped the wheels with the ladder. They need setting back to 58.  June" }
     ]]
   },
   "handover": {
     "name": "handover note", "style": "note", "size": [0.15, 0.17],
     "pages": [[
       { "title": "For the morning" },
-      { "text": "Chart's wiped, buckets full. Lights as you like them. Don't bother with the switch for 10.", "points": 46 },
+      { "text": "The chart is wiped and the buckets are full. Leave the stair lights on.", "points": 46 },
       { "text": "Back at eight. June", "points": 46 }
     ]]
   },
@@ -39,18 +39,18 @@
     "name": "keepers' log", "style": "letter", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Keepers' Log" }, { "line": true },
-      { "text": "Tuesday. Prospera out of the Den again, and back before I'd fetched the net. She shut the lid herself." },
+      { "text": "Tuesday. Prospera got out of the Den at 7:40. Found her in the kitchen sink and put her back." },
       { "gap": 8 },
-      { "text": "Wednesday. Counted the sardines. Counted them again. Wrote down the first number." },
+      { "text": "Wednesday. Cleaned the reef filters and counted the chromis." },
       { "gap": 8 },
-      { "text": "Thursday. Greens for 9. Bowl came back washed." }
+      { "text": "Thursday. Exhibit 9 had greens at noon. Bowl washed." }
     ], [
       { "title": "Keepers' Log" }, { "line": true },
-      { "text": "Friday. A visitor asked which floor the Well goes down to. Told them we'd ask it." },
+      { "text": "Friday. A visitor asked how deep the Well is. Told them the cable is 43 m." },
       { "gap": 8 },
-      { "text": "Saturday. Quiet. Glass polished on both sides." },
+      { "text": "Saturday. Quiet. Polished the glass on both floors." },
       { "gap": 8 },
-      { "text": "Sunday. Closed. Somebody moved my checker. It was a better move." }
+      { "text": "Sunday. Closed. Two buckets of squid came in." }
     ]]
   },
   "nine_care": {
@@ -59,10 +59,10 @@
       { "title": "Exhibit 9" }, { "line": true },
       { "columns": [["Food", "Greens"], ["Lights", "Low"], ["Glass", "Leave it be"], ["Animal", "See chart"]] },
       { "gap": 10 },
-      { "text": "Resting. It has been a good sleeper since 1962." },
+      { "text": "Closed to visitors until the new filter is in." },
       { "gap": 6 },
-      { "hand": "It's not on the chart, Walt." },
-      { "hand": "It was on Tuesday.", "color": "7a2a22" }
+      { "hand": "Greens at noon.  W." },
+      { "hand": "Done.  J.", "color": "7a2a22" }
     ]]
   },
   "lamp_card": {
@@ -72,23 +72,23 @@
       { "text": "Opening: day, all tanks." },
       { "text": "Closing: dusk, slowly." },
       { "text": "Night walk: moon. The deep ones off." },
-      { "text": "10: leave on." },
+      { "text": "Stairs: leave on." },
       { "gap": 8 },
-      { "small": "The dial does what the sun does. Be kind and go the right way round." }
+      { "small": "The dial follows the time of day. Turn it slowly." }
     ]]
   },
   "slides": {
     "name": "slide list", "style": "note", "size": [0.13, 0.15],
     "pages": [[
       { "title": "Slides", "points": 70 },
-      { "text": "1 Harbor\n2 Reef\n3 Tap, level 30\n4 The Well (flashes, let your eyes settle)\n5 Not mine. Whose is this?", "points": 44 }
+      { "text": "1 Harbor\n2 Reef\n3 Tap, level 30\n4 The Well (let your eyes settle)\n5 Street map, microfilm", "points": 44 }
     ]]
   },
   "photo": {
     "name": "staff photo", "style": "letter", "size": [0.15, 0.11],
     "pages": [[
       { "gap": 70 },
-      { "hand": "Opening day, 1962. All of us, and one more in the reflection.", "points": 58 }
+      { "hand": "Opening day, 1962.", "points": 58 }
     ]]
   }
 }

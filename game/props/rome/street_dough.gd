@@ -87,13 +87,13 @@ func cut() -> void:
 
 
 func _finish() -> void:
-	Captions.say(self, "Eight pieces, near enough equal to start no wars." if crooked < 0.45 else "Eight pieces. Some of them are senators.")
+	Captions.say(self, "The eight pieces are nearly equal." if crooked < 0.45 else "Some of the eight pieces are much bigger than others.")
 	await get_tree().create_timer(0.8, false).timeout
 	var oven := get_tree().get_first_node_in_group(RomeStreetOven.GROUP) as RomeStreetOven
 	if oven == null or not oven.put_in():
-		Captions.say(self, "There’s no room in the oven. It waits under a cloth.")
+		Captions.say(self, "There is no room in the oven. Take out a loaf first.")
 	else:
-		Captions.say(self, "Into the oven. Take it out when it’s the color of a good shoe.", 4.0)
+		Captions.say(self, "The loaf is in the oven. Take it out when it is golden brown.", 4.0)
 	_station.leave()
 	step = Step.KNEAD
 	pushes = 0

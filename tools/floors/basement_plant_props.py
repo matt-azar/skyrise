@@ -294,4 +294,4 @@ P1["plant_old_chair"] = P1["plant_chair"] | {"boxes": [{**q, "material": "#2d211
 
 
 def write():
-    wprops("plant", P1)
+    wprops("plant", P1, apart=True)

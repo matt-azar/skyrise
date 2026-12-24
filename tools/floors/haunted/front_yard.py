@@ -297,14 +297,14 @@ PLACED = on(1,
     P("front_yard_scaffold", "haunted_front_yard_scaffold", 0, 4.35),
     P("front_yard_bench", "haunted_front_yard_bench", 8.0, 6.75, 180),
     P("front_yard_plot", "haunted_front_yard_plot", 9.0, 4.9), P("front_yard_spade", "haunted_front_yard_spade", 9.5, 5.15, 200), P("front_yard_plot_sign", "document", 7.75, 4.02, 180, y=0.3, text="haunted_front/plot", standing=True),
-    P("front_yard_angel", "haunted_front_yard_angel", 11.0, 6.35, 215, rooms=["yard"], face=[0, 2.0, 0], every=2.0, remark="You both look away. It is better at it."),
+    P("front_yard_angel", "haunted_front_yard_angel", 11.0, 6.35, 215, rooms=["yard"], face=[0, 2.0, 0], every=170, remark="A marble angel, put up in 1880."),
     P("front_yard_clutter", "haunted_front_yard_clutter", 8.6, 1.6),
     P("front_yard_rocker", "haunted_front_yard_rocker", 3.0, 6.75, 205), P("front_yard_milk", "haunted_front_yard_milk", -0.95, 7.1), P("front_yard_milk_note", "document", -1.0, 6.9, 172, y=0.02, text="haunted_front/milk"),
     *(P("front_yard_grave_" + who, "haunted_front_yard_stone_" + kind, x, z, 180, vary=5, who=who) for who, kind, x, z in GRAVES),
     # What the dead have written on the builders' wall, by spirit light.
-    P("front_yard_veil_wall", "haunted_front_words", -3.9, 1.385, y=2.05, lines=["THEY SAID", "THE HOUSE WOULD GO", "the house went up"], heights=[0.2, 0.2, 0.26], font="hand", veiled=True),
-    P("front_yard_veil_east", "haunted_front_words", 8.4, 1.385, y=1.75, lines=["mind the angel", "she minds you"], heights=[0.17], font="hand", veiled=True),
-    P("front_yard_stencil", "haunted_front_words", -7.8, 1.385, y=2.75, lines=["LEVEL 66", "LOT 14: NOT SOLD"], heights=[0.34, 0.2], color="b8b0a0", font="sign"),
+    P("front_yard_veil_wall", "haunted_front_words", -3.9, 1.385, y=2.05, lines=["LOT 14", "MERROW", "do not remove"], heights=[0.2, 0.2, 0.26], font="hand", veiled=True),
+    P("front_yard_veil_east", "haunted_front_words", 8.4, 1.385, y=1.75, lines=["family plot", "do not dig"], heights=[0.17], font="hand", veiled=True),
+    P("front_yard_stencil", "haunted_front_words", -7.8, 1.385, y=2.75, lines=["LEVEL 66", "LOT 14"], heights=[0.34, 0.2], color="b8b0a0", font="sign"),
 )
 VIEWS = [
     {"name": "haunted_front_graves", "level": 66, "at": [-9.6, 1.67, 3.7], "yaw": 195, "pitch": -18, "fov": 80},

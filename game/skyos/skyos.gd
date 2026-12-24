@@ -275,7 +275,7 @@ func start_up(seconds: float) -> void:
 	var logo := make_logo(72)
 	logo.position = size / 2.0 - Vector2(112, 84)
 	_splash.add_child(logo)
-	var words := SkyLook.label("Good to see you, %s." % String(profile.get("name", "Guest")).get_slice(" ", 0), 28,
+	var words := SkyLook.label("Welcome, %s." % String(profile.get("name", "Guest")).get_slice(" ", 0), 28,
 			SkyLook.DIM, SkyLook.PLAIN)
 	words.position = Vector2(0, size.y / 2.0 + 62)
 	words.size.x = size.x

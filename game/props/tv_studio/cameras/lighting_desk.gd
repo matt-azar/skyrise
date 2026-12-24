@@ -111,10 +111,7 @@ func _fader_x(i: int) -> float:
 func _use_preset(which: int) -> void:
 	_rig.use_preset(which)
 	fact("lighting:" + String(LightRig.PRESETS[which].title).to_snake_case())
-	if which == LightRig.SIX:
-		_say("5:59")
-	else:
-		_say(LightRig.PRESETS[which].title)
+	_say(LightRig.PRESETS[which].title)
 
 
 func _use_tint(which: int) -> void:

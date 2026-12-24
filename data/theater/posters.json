@@ -7,19 +7,17 @@
       "tagline": "They stayed for the second feature.",
       "credits": "ODILE MARR   VICTOR LASKO",
       "lines": [
-        "The Last Audience. They stayed for the second feature.",
-        "Nobody in the picture is looking at the screen now."
+        "The Last Audience. They stayed for the second feature."
       ]
     },
     "row_f": {
       "title": "ROW F",
       "studio": "Halcyon Features",
       "year": "MCMXXVIII",
-      "tagline": "Your seat is being kept.",
+      "tagline": "A detective picture in five reels.",
       "credits": "INES TALBOT   HUGO FENWICK-ROWE",
       "lines": [
-        "Row F. Your seat is being kept.",
-        "The seat under the light is the ninth one along."
+        "Row F. A detective picture in five reels."
       ]
     },
     "metropolis": {
@@ -27,8 +25,7 @@
       "year": "1927",
       "picture": "metropolis",
       "lines": [
-        "Metropolis. Fritz Lang's film of 1927, on a poster by Boris Bilinsky.",
-        "Everybody in that city lives upstairs, or a long way down."
+        "Metropolis. Fritz Lang's film of 1927, on a poster by Boris Bilinsky."
       ]
     },
     "phantom": {
@@ -72,7 +69,7 @@
       "picture": "wings",
       "lines": [
         "Wings, 1927. It won the first Academy Award for best picture.",
-        "The actors really are up there in those airplanes."
+        "The actors flew in the airplanes during filming."
       ]
     },
     "ben_hur": {
@@ -80,8 +77,7 @@
       "year": "1926",
       "picture": "ben_hur",
       "lines": [
-        "Ben-Hur, on a Hungarian poster of 1926 by György Nemes.",
-        "The horses are winning."
+        "Ben-Hur, on a Hungarian poster of 1926 by György Nemes."
       ]
     },
     "greene": {
@@ -97,7 +93,7 @@
       "year": "1929",
       "picture": "zeppelin",
       "lines": [
-        "The Lost Zeppelin, 1929. They were looking for the South Pole."
+        "The Lost Zeppelin, 1929. The airship is lost near the South Pole."
       ]
     },
     "inhumaine": {
@@ -113,8 +109,7 @@
       "year": "1926",
       "picture": "night_club",
       "lines": [
-        "The Night Club, on a Swedish poster of 1926 by Eric Rohman.",
-        "Nattklubben. The hat is having a better evening than he is."
+        "The Night Club, on a Swedish poster of 1926 by Eric Rohman."
       ]
     },
     "nibelungen": {

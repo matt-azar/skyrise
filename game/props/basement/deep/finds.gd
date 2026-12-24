@@ -2,12 +2,12 @@ class_name DeepFinds
 ## The six things in the dig: their names, their labels and what they look like.
 
 const ALL: Dictionary[String, Dictionary] = {
-	"pipe": {"name": "clay pipe", "label": "CLAY PIPE\nabout 1790\nTooth marks.", "soil": "Under the cobbles of Dock Street."},
-	"shell": {"name": "oyster shell", "label": "OYSTER SHELL\nabout 1680\nOne of thousands.", "soil": "A whole floor of these."},
-	"shoe": {"name": "child's shoe", "label": "CHILD'S SHOE\nabout 1720\nWalled up on purpose.", "soil": "Somebody hid this in a wall, for luck."},
-	"comb": {"name": "bone comb", "label": "BONE COMB\nabout 1650\nTwo hairs, dark.", "soil": "Two hairs are still in it."},
-	"bottle": {"name": "medicine bottle", "label": "HALE'S CORDIAL\n1846\nEmpty.", "soil": "Hale's Cordial. For nerves and depths."},
-	"button": {"name": "steel button", "label": "ELEVATOR BUTTON\nunder all the rest\nPlease re-check. - R.", "soil": "Steel, with a number: 1. It lies below everything else."},
+	"pipe": {"name": "clay pipe", "label": "CLAY PIPE\nabout 1790\nBitten stem.", "soil": "It was under the cobbles of Dock Street."},
+	"shell": {"name": "oyster shell", "label": "OYSTER SHELL\nabout 1680\nFrom a thick bed.", "soil": "There is a thick bed of them here."},
+	"shoe": {"name": "child's shoe", "label": "CHILD'S SHOE\nabout 1720\nFound in a wall.", "soil": "It was hidden in a wall, a custom for good luck."},
+	"comb": {"name": "bone comb", "label": "BONE COMB\nabout 1650\nTwo dark hairs.", "soil": "Two hairs are still in it."},
+	"bottle": {"name": "medicine bottle", "label": "HALE'S CORDIAL\n1846\nEmpty.", "soil": "The glass is marked HALE'S CORDIAL, FOR THE NERVES."},
+	"button": {"name": "steel button", "label": "ELEVATOR BUTTON\nlowest layer\nPlease re-check. - R.", "soil": "It is steel, with the number 1. It was in the lowest layer."},
 }
 
 

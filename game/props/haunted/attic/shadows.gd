@@ -1,19 +1,15 @@
 class_name HauntedShadows
 extends HauntedAtticProp
-## A sheet with a lamp behind it, for making animals with your hands. After a
-## while somebody else joins in from the other side.
+## A sheet with a lamp behind it, for making animals with your hands.
 
 const SHEET := Vector3(0, 1.5, 0.02)
 const HINT := "[1]-[6]  Animals      [WASD]  Move      [Space]  Wiggle      [Esc]  Leave"
-
-var company := 0.0 ## How long they have been there, or below 0 until they come.
 
 var _station: PropStation
 var _view: SubViewport
 var _art: HauntedShadowSheet
 var _face: StandardMaterial3D
 var _clock := 0.0
-var _met := false
 
 
 func _ready() -> void:
@@ -44,17 +40,13 @@ func _ready() -> void:
 			show_animal(picked))
 	_station.began.connect(func() -> void:
 		_art.at = Vector2(330, 520)
-		company = -11.0
 		_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		set_process(true)
 		show_animal(_art.kind)
 		fact("haunted_attic_shadows"))
 	_station.finished.connect(func() -> void:
 		_art.at = Vector2(320, 900)
-		if company < 1.0:
-			_art.other_kind = -1
 		_art.queue_redraw()
-		# Theirs is still there when you have taken your hands away.
 		_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 		set_process(false))
 	set_process(false)
@@ -72,20 +64,4 @@ func _process(delta: float) -> void:
 	var goal := (_art.at + stick * delta * 300.0).clamp(Vector2(120, 150), Vector2(520, 330)) if _art.at.y <= 331.0 else _art.at.lerp(Vector2(330, 260), 1.0 - exp(-delta * 4.0))
 	_art.at = goal
 	_art.move = 0.5 + 0.5 * sin(_clock * 11.0) if _station.is_held() else 0.12 + 0.1 * sin(_clock * 1.7)
-	var at_home := house()
-	company += delta
-	if company > 0.0 and (at_home == null or not at_home.is_at_peace()):
-		if _art.other_kind < 0:
-			_art.other_kind = (_art.kind + 2) % 6
-			_art.other_at = Vector2(860, 230)
-			if not _met:
-				_met = true
-				Captions.say(self, "Those are not your hands.")
-			if at_home != null:
-				at_home.gutter(global_position, 4.0)
-		# It comes close, does as you do a moment later, and is gentle about it.
-		_art.other_at = _art.other_at.lerp(_art.at + Vector2(170 if _art.at.x < 330 else -170, -20), 1.0 - exp(-delta * 0.9))
-		_art.other_move = 0.5 + 0.5 * sin(_clock * 6.0 - 1.2) if fmod(_clock, 5.0) > 2.6 else 0.1
-		if fmod(company, 7.0) < delta and company > 6.0:
-			_art.other_kind = _art.kind
 	_art.queue_redraw()

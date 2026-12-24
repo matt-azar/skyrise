@@ -2,7 +2,7 @@ extends Prop
 ## A push-button desk phone. Some of them ring now and then, and there is
 ## somebody on the line. Otherwise it is only a dial tone.
 
-const REST := Vector2(50.0, 130.0)
+const REST := Vector2(240.0, 480.0)
 const RINGS := 5
 const NEAR := 12.0
 
@@ -10,8 +10,6 @@ static var _someone_rings := false
 
 ## Voice lines that callers say, one for each call. Without any it never rings.
 @export var calls: Array = []
-## A line heard on picking it up when it is not ringing.
-@export var waiting := ""
 @export var shell := "#d9cfb8 r0.35"
 
 var ringing := false
@@ -71,8 +69,6 @@ func _use(_player: Player) -> void:
 		_voice.speak("tv_news/" + String(calls[_next % calls.size()]))
 		_next += 1
 		fact("tv_phone")
-	elif not waiting.is_empty():
-		_voice.speak("tv_news/" + waiting)
 	else:
 		_tone.play()
 

@@ -60,5 +60,5 @@ func _plant(who: String, at: Vector3, i: int) -> void:
 	_open(who, 0.0)
 	handle("Look at the lily", Vector3(0.2, tall + 0.1, 0.2), Vector3(0, tall / 2.0, 0), func(_by: Player) -> void:
 		var house := HauntedHouse.of(self)
-		var name_ := String(HauntedHouse.spirit(who).name)
-		Captions.say(self, name_ + ". In bloom." if house != null and house.is_rested(who) else name_ + ". Not yet."), root)
+		var name_ := String(HauntedHouse.spirit(who).name).get_slice(",", 0)
+		Captions.say(self, name_ + ". The lily is open." if house != null and house.is_rested(who) else name_ + ". The lily is shut."), root)

@@ -35,4 +35,4 @@ func ride() -> void:
 	if not is_inside_tree():
 		return
 	sound("elevator_ding", Vector3(0, 1.4, 0.3), -10.0, 1.4)
-	Captions.say(self, "Ding. Level %d." % LEVELS[_ride % LEVELS.size()] + (" You're already here." if LEVELS[_ride % LEVELS.size()] == 45 else ""), 2.5)
+	Captions.say(self, "Ding. Level %d." % LEVELS[_ride % LEVELS.size()], 2.5)

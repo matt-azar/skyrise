@@ -2,9 +2,9 @@ extends Prop
 ## The notice board. The notices can be read, and their slips torn off.
 
 const NOTICES: Array[Dictionary] = [
-	{"text": "gym_reception/partner", "at": Vector2(0.05, 0.74), "slips": 6, "paper": "#f4ecc8 r0.9", "title": "Slip: running partner", "words": "TRACK, 12:00", "says": "Level 20, the track, midnight. Bring nothing.", "gone": [0, 1, 2, 3, 4]},
-	{"text": "gym_reception/lost_watch", "at": Vector2(0.4, 0.74), "slips": 6, "paper": "#cfe3f0 r0.9", "title": "Slip: lost watch", "words": "P. WEXLER", "says": "P. Wexler, in the lounge. Most days. All day.", "gone": [2]},
-	{"text": "gym_reception/lessons", "at": Vector2(0.22, 0.27), "slips": 6, "paper": "#f3c9b4 r0.9", "title": "Slip: tuba lessons", "words": "TUBA: NADIA", "says": "Tuba lessons. You are the first.", "gone": []},
+	{"text": "gym_reception/partner", "at": Vector2(0.05, 0.74), "slips": 6, "paper": "#f4ecc8 r0.9", "title": "Slip: running partner", "words": "TRACK, 7:00", "says": "Level 20, the track, 7:00.", "gone": [0, 1, 2, 3, 4]},
+	{"text": "gym_reception/lost_watch", "at": Vector2(0.4, 0.74), "slips": 6, "paper": "#cfe3f0 r0.9", "title": "Slip: lost watch", "words": "P. WEXLER", "says": "P. Wexler. Ask at the lounge.", "gone": [2]},
+	{"text": "gym_reception/lessons", "at": Vector2(0.22, 0.27), "slips": 6, "paper": "#f3c9b4 r0.9", "title": "Slip: tuba lessons", "words": "TUBA: NADIA", "says": "Tuba lessons. Ask Nadia at the pool.", "gone": []},
 ]
 const PIN := ["#e4572e r0.3", "#1f57b8 r0.3", "#3f8f5f r0.3"]
 
@@ -20,7 +20,7 @@ func _ready() -> void:
 	_add_document("gym_reception/classes", Vector2(-0.38, 0.55))
 	pins.ball(Vector3.ONE * 0.018, Vector3(-0.38, 0.745, 0.04), PIN[0])
 	pins.text("NOTICES", 0.062, Vector3(-0.38, 0.9, 0.031), GymClub.INK, "round")
-	words("Anything goes. Within reason. O.B.", 0.036, Vector3(-0.35, 0.17, 0.0315), Color("1c2b4a"), "hand")
+	words("Ask at the desk to post a notice. O.B.", 0.036, Vector3(-0.35, 0.17, 0.0315), Color("1c2b4a"), "hand")
 	for i: int in NOTICES.size():
 		var facts := NOTICES[i]
 		var at: Vector2 = facts.at

@@ -14,8 +14,6 @@ extends StaticBody3D
 @export var field := 56.0
 ## How far it can be turned from there, each way.
 @export var reach := 38.0
-## Where a chair may be seen, in metres ahead. 0 for never.
-@export var stray := 0.0
 
 const DOME_LENS := Vector3(0, -0.055, 0)
 const SEEN_WITHIN := 16.0 # Metres. The domes are too small to see from farther.

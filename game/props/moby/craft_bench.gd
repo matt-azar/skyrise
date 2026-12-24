@@ -47,10 +47,10 @@ func _ready() -> void:
 	part(small.build(), Vector3.ZERO)
 	handle("Look at the ear-rings", Vector3(0.16, 0.12, 0.16), Vector3(-0.42, 1.7, -0.32), func(_player: Player) -> void:
 		sound("click", Vector3(-0.42, 1.67, -0.32), -14.0, 1.7)
-		Captions.say(self, "Shark-bone ear-rings, a pair. The ears are to be drilled when the sailor stops walking up and down."))
+		Captions.say(self, "A pair of shark-bone ear-rings."))
 	handle("Smell the lotion", Vector3(0.1, 0.18, 0.12), Vector3(0.6, 1.73, -0.3), func(_player: Player) -> void:
 		sound("moby_craft_cork", Vector3(0.6, 1.8, -0.3), -8.0)
-		Captions.say(self, "For a sprained wrist. Sperm oil, rum and good intentions."))
+		Captions.say(self, "Lotion for a sprained wrist. It smells of sperm oil and rum."))
 	_plane = pivot(Vector3(-0.45, 0.862, 0.05))
 	var plane := (load("res://art/models/hand_plane_no4/hand_plane_no4.gltf") as PackedScene).instantiate() as Node3D
 	plane.rotation.y = PI
@@ -169,7 +169,7 @@ func _paint_star(_player: Player) -> void:
 	if _tween != null and _tween.is_running():
 		return
 	if stars >= STARS:
-		Captions.say(self, "The constellation is complete. Mr. Stubb will ask for another.", 3.0)
+		Captions.say(self, "The oar has all its stars.", 3.0)
 		return
 	var star := _stars[stars]
 	stars += 1
@@ -181,18 +181,18 @@ func _paint_star(_player: Player) -> void:
 	_tween.tween_property(star, "scale", Vector3.ONE, 0.45)
 	_tween.tween_property(_brush, "position", Vector3(0.46, 0.9, 0.2), 0.3)
 	if stars == STARS:
-		Captions.say(self, "Seven stars, vermilion. She will row the better for it.", 3.5)
+		Captions.say(self, "Seven vermilion stars are painted on the blade.", 3.5)
 
 
 func _draw_tooth(_player: Player) -> void:
 	sound("moby_craft_screw", TOOTH, -6.0, 1.4)
 	create_tween().tween_property(_iron_bar, "rotation:z", _iron_bar.rotation.z + TAU, 0.6)
 	if tooth_out:
-		Captions.say(self, "A good iron vice. It has stopped being particular about what it holds.")
+		Captions.say(self, "An iron vice, screwed to the bench.")
 		return
 	tooth_out = true
 	sound("moby_craft_tooth", TOOTH, -4.0)
-	Captions.say(self, "A sailor's tooth, still in the vice. The sailor got away.", 3.5)
+	Captions.say(self, "A sailor's tooth.", 3.5)
 	var tween := create_tween().set_trans(Tween.TRANS_SINE)
 	tween.tween_property(_tooth, "position", TOOTH + Vector3(0.06, 0.1, 0.05), 0.15)
 	tween.tween_property(_tooth, "position", Vector3(-0.94, 0.878, 0.2), 0.2).set_ease(Tween.EASE_IN)
@@ -209,7 +209,7 @@ func _use_cage(_player: Player) -> void:
 		tween.tween_property(_swing, "rotation:x", 0.35 * pow(-0.7, i), 0.4)
 	tween.tween_property(_swing, "rotation:x", 0.0, 0.4)
 	if cage_open:
-		Captions.say(self, "A cage for a lost land bird. It is empty, but for one green feather.", 3.5)
+		Captions.say(self, "A whalebone bird cage. There is a green feather in it.", 3.5)
 		get_tree().create_timer(4.0, false).timeout.connect(func() -> void: sound("moby_craft_bird", CAGE + Vector3(0, 1.8, 0), -14.0)) # Somewhere in the beams
 	_name_cage()
 

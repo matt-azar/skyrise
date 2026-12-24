@@ -1,7 +1,7 @@
 class_name HauntedBells
 extends HauntedAtticProp
 ## Six bells and their ropes. Ring a pattern from the board, stand clear, and
-## the ringers nobody sees go on with it.
+## the bells go on with it by themselves.
 ##
 ## The origin is on the ground in the middle of the ring of ropes. It tells the
 ## house "toll" {"bell", "at"} for each stroke.
@@ -90,9 +90,7 @@ func strike(which: int, loud := 0.0) -> void:
 ## They take it up from the last row the player rang, hunt, and come home.
 func _answer(pattern: String) -> void:
 	_heard[pattern] = true
-	Captions.say(self, {"123456": "Rounds. Stand clear.", "135246": "Queens. Somebody claps, once, in gloves.", "142536": "Tittums. They are enjoying this.", "654321": "Backward. That is for the family."}[pattern])
-	if house() != null and house().is_at_peace() == false:
-		house().gutter(global_position, 60.0 if pattern == "654321" else 8.0, 2.5)
+	Captions.say(self, {"123456": "Rounds.", "135246": "Queens.", "142536": "Tittums.", "654321": "Backward rounds."}[pattern])
 	var row: Array[int] = []
 	for letter: String in pattern:
 		row.append(int(letter) - 1)

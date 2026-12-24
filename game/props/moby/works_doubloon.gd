@@ -68,7 +68,7 @@ func _ready() -> void:
 	_voice.said.connect(func(_id: String) -> void: _wait = SKIPS)
 	handle("Touch the horse-shoe", Vector3(0.12, 0.26, 0.24), Vector3(0.27, 1.62, 0), func(_player: Player) -> void:
 		sound("moby_works_clink", Vector3(0.27, 1.62, 0), -6.0)
-		Captions.say(self, "Nailed right opposite the gold. The old Manxman does not like it."))
+		Captions.say(self, "A horse-shoe, nailed to the mast opposite the coin."))
 
 
 func _disc() -> ArrayMesh:
@@ -181,7 +181,6 @@ func _process(delta: float) -> void:
 		_you = move_toward(_you, 1.0, delta * 0.4)
 		if _you >= 1.0 and not _told:
 			_told = true
-			Captions.say(self, "You look. The tower has more floors than it did. A light is on in one of them.", 6.0)
 			Pequod.enter(self, "doubloon")
 	else:
 		_you = move_toward(_you, 0.0, delta)

@@ -395,10 +395,10 @@ func use_thing(id: StringName) -> void:
 			_compass = 1.0
 		&"water":
 			sound("drink", Vector3.INF, -2.0)
-			_caption("Nantucket water. It tastes of the cask, and of home." if first else "Cool, and a little like oak.")
+			_caption("The water is fresh and cool." if first else "The water tastes a little of the cask.")
 		&"keg":
 			sound("biscuit", Vector3.INF, -2.0)
-			_caption("Biscuit, matches, candles and a lantern, all dry. Someone wanted you to come back." if first else "The biscuit wins.")
+			_caption("Biscuit, matches, candles and a lantern, all dry." if first else "You take a biscuit.")
 			rig.light(true)
 		&"waif":
 			_waif_wanted = 1.0 - _waif_wanted

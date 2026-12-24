@@ -1,5 +1,5 @@
 extends Prop
-## The time clock. It prints a card, and it keeps its own idea of the hours.
+## The time clock. It prints the hours on a card.
 
 const KEPT := 7
 
@@ -24,7 +24,7 @@ func _ready() -> void:
 	_lever = handle("", Vector3(0.36, 0.44, 0.1), Vector3(0, 0.2, 0.12), func(_player: Player) -> void: punch())
 	_lever.name = "Lever"
 	handle("Read your card", Vector3(0.15, 0.3, 0.05), Vector3(0.42, 0.13, 0.04), func(_player: Player) -> void:
-		Captions.say(self, "Your card. There are hours on it from before you came." if punches.size() < 4 else "Your card. It adds up to more than a day.")).name = "Card"
+		Captions.say(self, "This is your time card.")).name = "Card"
 	_show()
 
 
@@ -45,7 +45,7 @@ func punch() -> void:
 	var now := Time.get_time_dict_from_system()
 	punches.append(["IN" if punches.size() % 2 == 0 else "OUT", now.hour, now.minute])
 	sound("security_lockers_punch", Vector3(0, 0.15, 0.1), -2.0)
-	Captions.say(self, "You are on duty. You may have been already." if is_in() else "You are off duty. The cameras aren't.")
+	Captions.say(self, "You have punched in." if is_in() else "You have punched out.")
 	_show()
 
 
@@ -69,7 +69,7 @@ func _paint(canvas: Control) -> void:
 	canvas.draw_rect(Rect2(0, 0, 300, 90), Color("a8482a"))
 	BackRoomArt.write(canvas, "GUARD", Vector2(150, 32), 44, Color("e8dcc0"), "sign")
 	BackRoomArt.write(canvas, "no. 0", Vector2(150, 70), 24, Color("e8dcc0"), "typed")
-	var rows: Array = [["IN", 22, 0], ["OUT", 3, 52]]
+	var rows: Array = [["IN", 22, 0], ["OUT", 6, 0]]
 	rows.append_array(punches.slice(-KEPT))
 	for i: int in 9:
 		var y := 122.0 + i * 56.0

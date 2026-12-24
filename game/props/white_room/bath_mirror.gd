@@ -9,31 +9,12 @@ extends WhiteRoomBathGlass
 const GROUP := &"white_room_bath_mirror"
 const S := "white_room_bath_"
 const UP := 1.8 # The middle of the glass, above the floor.
-const LAY_AFTER := 5.0 # Seconds of looking before the table is laid.
+const LAY_AFTER := 6.4 # Seconds of looking before the table is laid.
 const NEW := 4 # Not an age: the glass is ahead of SLAB, and new again.
 const STROKES := 6
 const EYE := Vector3(0, -0.16, 1.12)
 const LOOK_HINT := "[Esc]  Look away"
 const SHAVE_HINT := "[Space]  Shave      [Esc]  Leave it"
-## By the age in the glass.
-const SEEN: Dictionary[int, String] = {
-	WhiteRoom.DINNER: "It shows the room, and only the room.",
-	WhiteRoom.ABED: "In there, a cane leans on the bath.",
-	WhiteRoom.SLAB: "In there, something tall and black stands past the bath. There is nothing past the bath.",
-	NEW: "In there, everything is new again.",
-}
-const SEEN_NEXT: Dictionary[int, String] = {
-	WhiteRoom.DINNER: "In there, somebody has already run the bath.",
-	WhiteRoom.ABED: "The chair has been pulled up to sit with someone.",
-	WhiteRoom.SLAB: "It does not seem to mind being looked at.",
-	NEW: "Nobody has used any of it.",
-}
-const SHAVED: Array[String] = [
-	"Done. The razor is as clean as it was.",
-	"Done. It took a little longer than last time.",
-	"Done. The lather was the heavier part.",
-	"Done. It will not need doing again.",
-]
 
 ## Something that is in the room from one age to another.
 class Thing extends RefCounted:
@@ -144,34 +125,15 @@ func _show_things() -> void:
 # Looking and shaving
 
 
+## Someone who looks for a while in the new room finds the table laid afterwards.
 func _look() -> void:
 	_visit += 1
 	var visit := _visit
-	if shaving:
+	if shaving or room == null or room.age != WhiteRoom.ARRIVED:
 		return
-	await _wait(1.0)
-	if _gone(visit):
-		return
-	Captions.say(self, SEEN[ahead], 3.0)
-	await _wait(3.4)
-	if _gone(visit):
-		return
-	Captions.say(self, SEEN_NEXT[ahead], 3.4)
-	if room == null or room.age != WhiteRoom.ARRIVED:
-		return
-	await _wait(LAY_AFTER - 3.0)
-	if _gone(visit):
-		return
-	# From the suite, behind whoever is looking.
-	sound(S + "cutlery", Vector3(-3.0, -0.8, 10.5), 6.0)
-	room.grow(WhiteRoom.DINNER)
-	await _wait(1.6)
+	await get_tree().create_timer(LAY_AFTER, false).timeout
 	if not _gone(visit):
-		Captions.say(self, "In the next room, somebody is laying a table.", 4.0)
-
-
-func _wait(seconds: float) -> void:
-	await get_tree().create_timer(seconds, false).timeout
+		room.grow(WhiteRoom.DINNER)
 
 
 func _gone(visit: int) -> bool:
@@ -196,7 +158,6 @@ func shave(player: Player) -> void:
 	_station.use(player)
 	sound(S + "lather", EYE, -8.0)
 	_show_lather()
-	Captions.say(self, "The lather is in the glass. That is the only way to tell where it goes.")
 
 
 func _stroke() -> void:
@@ -214,7 +175,6 @@ func _stroke() -> void:
 		_station.say_hint(LOOK_HINT)
 		tween.tween_callback(func() -> void:
 			_razor.hide()
-			Captions.say(self, SHAVED[room.age if room != null else 0])
 			if room != null:
 				room.tell(&"shaved"))
 
@@ -245,8 +205,7 @@ func _make_robe() -> void:
 	WhiteRoomBathRobe.build(thing.node, 1.3, 1.0, "#7d8f98 r0.95", "#4f6069 r0.9")
 	WhiteRoomBathFitting.merge_parts(thing.node)
 	thing.places.append(handle("Feel the robe", Vector3(0.44, 1.2, 0.24), Vector3(0, -0.6, 0), func(_player: Player) -> void:
-		sound(S + "robe", Vector3(0, 0, 7.8), -6.0)
-		Captions.say(self, "It hung in the glass before it hung here."), thing.node))
+		sound(S + "robe", Vector3(0, 0, 7.8), -6.0), thing.node))
 
 
 func _make_bowl() -> void:
@@ -258,11 +217,10 @@ func _make_bowl() -> void:
 	tube([Vector3(0, 0.055, 0), Vector3(0.07, 0.1, 0.02)], 0.012, "#ece4d2 r0.6", thing.node)
 	WhiteRoomBathFitting.merge_parts(thing.node)
 	thing.places.append(handle("Stir the lather", Vector3(0.19, 0.14, 0.17), Vector3(0, 0.06, 0), func(_player: Player) -> void:
-		sound(S + "lather", thing.node.position, -12.0)
-		Captions.say(self, "Still warm. It was mixed for someone, a minute ago."), thing.node))
+		sound(S + "lather", thing.node.position, -12.0), thing.node))
 
 
-## A bath somebody else has run, over the real one.
+## A full bath, over the real one.
 func _make_bath() -> void:
 	var thing := _thing(Vector3(0, 0.5, 4.3), WhiteRoom.DINNER, WhiteRoom.DINNER)
 	thing.ghost = true
@@ -291,7 +249,6 @@ func _make_chair() -> void:
 	seat.position = Vector3(0, 0.5, 0)
 	seat.size = Vector3(0.52, 1.05, 0.54)
 	thing.node.add_child(seat)
-	seat.used.connect(func(_player: Player) -> void: Captions.say(self, "It was put here to keep someone company."))
 	thing.places.append(seat)
 	thing.solid = StaticBody3D.new()
 	thing.node.add_child(thing.solid)
@@ -308,8 +265,7 @@ func _make_cane() -> void:
 	cylinder(0.0135, 0.02, Vector3(0, 0.76, 0), "#c2b48e r0.3 m0.6", cane)
 	WhiteRoomBathFitting.merge_parts(cane)
 	thing.places.append(handle("Try the cane", Vector3(0.18, 0.95, 0.14), Vector3(0.03, 0.42, 0), func(_player: Player) -> void:
-		sound(S + "knock", thing.node.position, -10.0, 1.5)
-		Captions.say(self, "It is the right height, or it will be."), cane))
+		sound(S + "knock", thing.node.position, -10.0, 1.5), cane))
 
 
 func _make_slab() -> void:

@@ -657,7 +657,7 @@ func _stir(delta: float, held: bool) -> void:
 func _chill(what: HotelDrink) -> void:
 	what.chilled = what.ice > 0
 	if what.ice == 0:
-		Captions.say(self, "It would have liked some ice.")
+		Captions.say(self, "It needs ice.")
 
 
 func _refresh() -> void:
@@ -690,4 +690,4 @@ func _write() -> void:
 			lines.append("  ice")
 		for id: String in what.garnish:
 			lines.append("  " + String(HotelDrink.data().garnishes[id]).to_lower())
-	_slate.text = "\n".join(lines) if not lines.is_empty() else "Tonight:\nwhatever you like"
+	_slate.text = "\n".join(lines) if not lines.is_empty() else "The glass\nis empty"

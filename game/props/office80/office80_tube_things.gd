@@ -32,10 +32,10 @@ static func make(id: String, note: Dictionary) -> Held:
 				weld.lathe([Vector2(0.002, 0), Vector2(0.011, 0.016), Vector2(0.0, 0.013)] as Array[Vector2], Vector3(side * 0.013, 0.009, 0), wrap, Vector3(0, 0, -90 * side), 8)
 			_show(held, weld)
 		_:
-			held = Held.new(&"office80_ivy_badge", "Name badge", Vector3(0.09, 0.012, 0.06))
+			held = Held.new(&"office80_badge", "Name badge", Vector3(0.09, 0.012, 0.06))
 			_show(held, Office80Weld.new().box(Vector3(0.085, 0.004, 0.054), Vector3(0, 0.004, 0), CREAM, Vector3.ZERO, 0.0018)
 					.box(Vector3(0.085, 0.0006, 0.012), Vector3(0, 0.0062, -0.02), "#2f6a66 r0.6").box(Vector3(0.03, 0.004, 0.006), Vector3(0, 0.0065, -0.027), "chrome"))
-			for line: Array in [["IVY", 0.024, 0.0, "serif_bold"], ["TEMPORARY", 0.008, 0.019, "typed"]]:
+			for line: Array in [["VISITOR", 0.015, 0.0, "serif_bold"], ["TEMPORARY", 0.008, 0.019, "typed"]]:
 				var label := Label3D.new()
 				label.text = line[0]
 				label.font = Lettering.font(line[3])
@@ -71,11 +71,11 @@ static func _ready_to_use(held: Held, id: String) -> void:
 			"butterscotch", "sugar":
 				Hands.of(player).discard()
 				Sounds.play(player, "bite", Vector3.ZERO, -8.0)
-				Captions.say(player, "Butterscotch. From before." if id == "butterscotch" else "Just sugar. Slightly warm.")
+				Captions.say(player, "A butterscotch candy." if id == "butterscotch" else "A sugar cube.")
 			"golf_ball":
-				Captions.say(player, "Printed on it: PLAY THROUGH.")
+				Captions.say(player, "Printed on it: FERNLOW COUNTRY CLUB.")
 			_:
-				Captions.say(player, "On the back: IF FOUND, WAIT.")
+				Captions.say(player, "On the back: PLEASE RETURN TO RECEPTION.")
 
 
 ## Shows the note's words without a second pair of hands.

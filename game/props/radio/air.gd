@@ -190,7 +190,7 @@ func _process(delta: float) -> void:
 		_fill()
 
 
-## Nobody is there to fill the silence, and somebody does.
+## A long silence starts one of the host's tapes.
 func _fill() -> void:
 	dead_air = 0.0
 	if is_busy(Channel.MIC):

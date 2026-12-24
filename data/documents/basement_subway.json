@@ -17,7 +17,7 @@
      "center": true
     },
     {
-     "small": "IN EFFECT UNTIL FURTHER NOTICE",
+     "small": "IN EFFECT FROM MAY 2, 1914",
      "center": true
     },
     {
@@ -40,10 +40,6 @@
       [
        "Harbor End",
        "3"
-      ],
-      [
-       "Ivy Lane",
-       "-"
       ]
      ],
      "points": 40
@@ -52,10 +48,7 @@
      "line": true
     },
     {
-     "text": "Cars leave when a passenger is aboard. Tallow Street is passed without stopping."
-    },
-    {
-     "text": "Passengers for the last station will know it."
+     "text": "Cars leave when a passenger rings the bell. Cars do not stop at Tallow Street."
     },
     {
      "gap": 14
@@ -84,25 +77,22 @@
      "line": true
     },
     {
-     "text": "1. Have your ticket ready. The chopper eats it whole."
+     "text": "1. Have your ticket ready for the chopper box."
     },
     {
      "text": "2. Let others leave before you board."
     },
     {
-     "text": "3. Hold a strap. The bend at the river is sharper than it looks."
+     "text": "3. Hold a strap. There is a sharp bend at the river."
     },
     {
-     "text": "4. No spitting, whistling at the motorman, or livestock larger than a goose."
+     "text": "4. No spitting. No livestock except poultry in baskets."
     },
     {
-     "text": "5. Lost gloves go to Parcels."
+     "text": "5. Lost gloves and hats are kept at Parcels."
     },
     {
-     "text": "6. If your train does not come, telephone for it."
-    },
-    {
-     "text": "7. If it comes and you did not telephone, let it pass."
+     "text": "6. To call a car, press the button on the platform or telephone the dispatcher."
     }
    ]
   ],
@@ -136,24 +126,24 @@
      "points": 50
     },
     {
-     "text": "The little railway under the tower will run its last car tonight. The company gives no reason. Asked if the line had lost money, Mr. Fenwick, the dispatcher, said it had not lost anything yet."
+     "text": "The railway under the tower will run its last car tonight. The company says the line carries too few passengers to pay for repairs at the river crossing."
     },
     {
-     "text": "Passengers are asked to be home by twelve. Those who are not will be brought."
+     "text": "The last car leaves Larkspur Place at half past eleven. Tickets for later dates will be refunded at the window."
     },
     {
      "title": "GOOSE RIDES FREE, JUDGE RULES",
      "points": 38
     },
     {
-     "text": "A goose carried on the lap is a parcel. A goose with its own seat is a passenger. The court rose at four."
+     "text": "A goose carried on the lap is a parcel, the court found on Friday. A man had been charged a second fare on the Larkspur line."
     },
     {
      "title": "RIVER HIGHER THAN USUAL",
      "points": 38
     },
     {
-     "text": "Engineers call the leak at the crossing \"steady, and rather polite.\""
+     "text": "Engineers have added a second pump at the crossing."
     }
    ],
    [
@@ -165,38 +155,38 @@
      "line": true
     },
     {
-     "title": "CLOCKS TO BE LEFT AS THEY ARE",
+     "title": "STATION CLOCKS",
      "points": 36
     },
     {
-     "text": "The station clocks will not be wound after tonight. \"Someone will see to it,\" the company says."
+     "text": "The clocks at Larkspur Place will not be wound after tonight. The company has offered them for sale."
     },
     {
-     "title": "LOST: FIVE GLOVES",
+     "title": "LOST GLOVES",
      "points": 36
     },
     {
-     "text": "All left hands. Five owners, one evening, one car. The Parcels window has put up five pegs."
+     "text": "Five left gloves are at the Parcels window. Owners may call until noon on Monday."
     },
     {
      "title": "TOWER TO GO HIGHER",
      "points": 36
     },
     {
-     "text": "The owners will add floors until they reach the one on the plans that nobody recalls drawing."
+     "text": "The owners have asked the city for leave to add ten floors. A hearing is set for December."
     },
     {
      "title": "WEATHER",
      "points": 36
     },
     {
-     "text": "Fog below ground. Clear above, not that it matters."
+     "text": "Fog tonight. Clear on Sunday."
     },
     {
      "line": true
     },
     {
-     "small": "Wanted: lamplighter, nights. One platform. Apply in person at Tallow Street, any year."
+     "small": "Wanted: lamplighter, nights. Apply at Tallow Street."
     }
    ]
   ]
@@ -227,21 +217,21 @@
      "points": 48
     },
     {
-     "text": "The Larkspur Place farewell ball ended at three when the band missed its train and the train waited for the band."
+     "text": "The farewell ball at Larkspur Place ended at three this morning. The company held a car for the band."
     },
     {
      "title": "MOSAIC STILL WANTS ONE TILE",
      "points": 38
     },
     {
-     "text": "The artist says it was there on Thursday. A porter saw it leave, \"going east, and in no hurry.\""
+     "text": "A tile has fallen from the larkspur mosaic. A porter thinks it was swept up and sent east with the ballast."
     },
     {
      "title": "AT THE COMET THEATER",
      "points": 38
     },
     {
-     "text": "Professor Alma and her Disappearing Usher, held over a third week. The usher is also held over, wherever he is."
+     "text": "Professor Alma, conjurer, is held over a third week. Matinees Wednesday and Saturday."
     }
    ],
    [
@@ -253,19 +243,19 @@
      "line": true
     },
     {
-     "text": "SIR: The timetable at Larkspur Place shows four stations. I have ridden the line for eleven years and counted three. My daughter has ridden it twice and counted four."
+     "text": "SIR: The timetable shows cars passing Tallow Street without a stop. The station is finished and its lamps are lit. Why is it not open?"
     },
     {
-     "text": "- Puzzled, West Side"
+     "text": "- A Resident, Tallow Street"
     },
     {
      "gap": 10
     },
     {
-     "text": "SIR: Would the gentleman who keeps getting off before the end please stop telling people that is the end?"
+     "text": "SIR: I found a brown umbrella on the 6:10 car on Tuesday. The owner may have it by describing the handle."
     },
     {
-     "text": "- A Conductor"
+     "text": "- R. Haas, West Side"
     },
     {
      "line": true
@@ -286,7 +276,7 @@
       ],
       [
        "Barge No. 9",
-       "seen again"
+       "in port"
       ]
      ],
      "points": 26
@@ -309,35 +299,35 @@
      "points": 68
     },
     {
-     "small": "TOMORROW     FIRST EDITION     ONE CENT",
+     "small": "MONDAY, NOVEMBER 1, 1915     FIRST EDITION     ONE CENT",
      "center": true
     },
     {
      "line": true
     },
     {
-     "title": "SUBWAY OPENS AGAIN",
+     "title": "SUBWAY CLOSED",
      "points": 56
     },
     {
-     "text": "After some delay, the railway under the tower carried a passenger yesterday. The car was on time. The coffee at Harbor End was hot, as it has been each evening."
+     "text": "The last car on the Larkspur line reached Harbor End on Saturday at 11:36 with every seat taken. It returned empty shortly after midnight."
     },
     {
-     "text": "The passenger stood for much of the way, then sat, then stood. No name was taken. A glove may have been moved."
+     "text": "Passengers went home by the ferry, which ran an extra boat."
     },
     {
-     "title": "LAMPS FILLED AT TALLOW STREET",
+     "title": "LAMPS TO STAY AT TALLOW STREET",
      "points": 38
     },
     {
-     "text": "As usual."
+     "text": "The lamps will be kept until the pumps are moved."
     },
     {
-     "title": "FENWICK \"PLEASED\"",
+     "title": "FENWICK TO RETIRE",
      "points": 38
     },
     {
-     "text": "Reached by telephone, the dispatcher said there was one more stop, and that there was no hurry about it."
+     "text": "Mr. E. Fenwick, general dispatcher, will stay until the accounts are settled."
     }
    ]
   ]
@@ -358,13 +348,13 @@
      "text": "Dear Ma,"
     },
     {
-     "text": "I am in the waiting room with my trunk and a good stove. The last car has gone, or it hasn't come. The man at the window says those are the same thing here."
+     "text": "I am in the waiting room at Larkspur Place with my trunk. There is a good stove. I missed the last car east, and the man at the window says there may be one more."
     },
     {
-     "text": "There were nine of us at eleven. We took turns at the paper. One by one the others said they heard it, and went down."
+     "text": "If there is not, I will take the ferry in the morning and be home by noon."
     },
     {
-     "text": "I don't hear it yet. When I do I will mail this."
+     "text": "Please ask Joe to meet me at the landing. The trunk is heavy."
     },
     {
      "hand": "Your Walter",
@@ -393,15 +383,15 @@
      "columns": [
       [
        "Oct 29",
-       "hat box, empty, heavy"
+       "hat box"
       ],
       [
        "Oct 29",
-       "skates, one pair, wet"
+       "skates, one pair"
       ],
       [
        "Oct 30",
-       "goose (see Rules)"
+       "goose, in basket"
       ],
       [
        "Oct 30",
@@ -417,7 +407,7 @@
       ],
       [
        "Oct 31",
-       "nothing. Closed."
+       "closed"
       ],
       [
        "Nov 1",
@@ -430,8 +420,7 @@
      "gap": 12
     },
     {
-     "hand": "All five came off the same car. It had four people in it.",
-     "points": 46
+     "text": "The left gloves all came from the last car."
     }
    ],
    [
@@ -442,26 +431,25 @@
      "line": true
     },
     {
-     "text": "Brown leather. Waiting room, it never went far."
+     "text": "Brown leather: left in the waiting room."
     },
     {
-     "text": "Gray wool. A porter's. Try where he sleeps."
+     "text": "Black wool: the night porter's. See his room."
     },
     {
-     "text": "Driver's gauntlet. The workshop."
+     "text": "Driver's gauntlet: in the workshop."
     },
     {
-     "text": "Red, a child's. On the bench in the long passage, looking for the street."
+     "text": "Green, a child's: on the bench in the long passage to the street."
     },
     {
-     "text": "White cotton. Went east with a hat."
+     "text": "White cotton: a motorman's. He left it at Tallow Street with his hat."
     },
     {
      "gap": 16
     },
     {
-     "hand": "If all five come home, open the drawer.",
-     "points": 46
+     "text": "When all five are on the pegs, the drawer below will open."
     }
    ]
   ]
@@ -520,12 +508,7 @@
      "gap": 14
     },
     {
-     "hand": "Seventy-one short. Mr. F. says they had tickets for farther.",
-     "points": 46
-    },
-    {
-     "hand": "We don't sell farther.",
-     "points": 46
+     "text": "Check Saturday's return tickets against the chopper box."
     }
    ]
   ]
@@ -546,52 +529,49 @@
      "line": true
     },
     {
-     "text": "10:15  Car east. Full. Singing."
+     "text": "10:15  Car east. Full."
     },
     {
-     "text": "11:02  Car back. Half full. Quiet."
+     "text": "11:02  Car back. Half full."
     },
     {
      "text": "11:30  Last car east."
     },
     {
-     "text": "11:33  Passed Tallow Street. Motorman reports lamps lit. No one is paid to light them."
+     "text": "11:33  Passed Tallow Street. Lamps lit."
     },
     {
      "text": "11:36  Arrived Harbor End."
     },
     {
-     "text": "11:39  Left Harbor End. Eastbound."
+     "text": "11:39  Left Harbor End."
     },
     {
-     "text": "There is no track east of Harbor End."
-    },
-    {
-     "hand": "Told them all to go home. I'll wait up for it. E.F.",
+     "hand": "E.F.",
      "points": 46
     }
    ],
    [
     {
-     "title": "Later"
+     "title": "October 31"
     },
     {
      "line": true
     },
     {
-     "text": "12:07  Stopped the clock. It doesn't seem fair to count."
+     "text": "12:07  Car back at Larkspur Place, empty. Swept and locked."
     },
     {
-     "text": "12:07  Car back at Larkspur Place. Clean. Warm. Nobody aboard. Destination sign says somewhere I can't find on the frame."
+     "text": "12:07  Station clocks stopped. Line closed."
     },
     {
-     "text": "12:07  Telephone rang, from the end of the line. A girl's voice, very polite, asked when the next one was."
+     "text": "12:20  Harbor End telephoned. Told them the line is closed."
     },
     {
-     "text": "12:07  Told her: whenever somebody asks for it."
+     "text": "12:40  Harbor End telephoned again. No one spoke."
     },
     {
-     "hand": "So somebody has to be here to answer.",
+     "hand": "E.F.",
      "points": 46
     }
    ]
@@ -670,8 +650,7 @@
      "text": "Short press: dot. Long press: dash. Wait a moment after a word."
     },
     {
-     "hand": "Try HELLO, TRAIN, WHO or SOS",
-     "points": 46
+     "text": "Practice words: HELLO, TRAIN, WHO, SOS"
     }
    ]
   ],
@@ -698,13 +677,10 @@
      "text": "Gentlemen,"
     },
     {
-     "text": "You asked for a private entrance, so that your guests need not see the public, and a parlor, so that they need not see the train."
+     "text": "The private entrance and the parlor you asked for are finished. Your guests may go from their carriages to the platform without passing through the public hall."
     },
     {
-     "text": "Both are ready. I should mention that the parlor's guest book was signed before we had bought one."
-    },
-    {
-     "text": "The signature is neat, and I have let it stand."
+     "text": "The bell in the parlor rings in the kitchen. The guest book is on the table."
     },
     {
      "hand": "E. Fenwick",
@@ -733,7 +709,7 @@
      "text": "Please ring for tea."
     },
     {
-     "text": "Please do not ring for the train. It is not that sort of train."
+     "text": "Cars are called at the platform."
     },
     {
      "gap": 16
@@ -765,13 +741,13 @@
      "text": "Walk your horses."
     },
     {
-     "text": "Do not water them after ten."
+     "text": "Water them before ten."
     },
     {
-     "text": "If a horse will not pass the arch, do not ask it to. The arch was open then."
+     "text": "The arch to the street is closed. Turn at the platform end."
     },
     {
-     "text": "The brougham is waiting for a passenger. Leave it."
+     "text": "The brougham belongs to the owners. Do not move it."
     }
    ]
   ],
@@ -789,13 +765,10 @@
   "pages": [
    [
     {
-     "text": "Cells topped up. All 48 holding."
+     "text": "Cells topped up. All 48 are holding."
     },
     {
-     "text": "Relay 9 has no wire to it. I took it out Tuesday."
-    },
-    {
-     "text": "It's back, and it's working."
+     "text": "Relay 9 has no wire on the drawing. It still clicks. I have asked for a new drawing."
     },
     {
      "text": "- Osgood"
@@ -816,13 +789,10 @@
      "text": "Lever 8 is the lamps at Tallow St."
     },
     {
-     "text": "I leave it off."
+     "text": "Lever 9 is not connected. The spring returns it."
     },
     {
-     "text": "They're on anyway."
-    },
-    {
-     "text": "Lever 9 has never moved for me. Try it from time to time, to be polite."
+     "text": "- Osgood"
     }
    ]
   ]
@@ -879,7 +849,7 @@
       ],
       [
        "9",
-       ""
+       "Spare"
       ]
      ],
      "points": 38
@@ -894,7 +864,7 @@
      "text": "To throw the crossover: 4 and 7 back, then 3 back, then pull 2."
     },
     {
-     "text": "Train waiting at red? It will be patient, then help itself."
+     "text": "A train held at red for some time resets the levers."
     }
    ]
   ]
@@ -912,13 +882,10 @@
      "text": "Night porter:"
     },
     {
-     "text": "Sweep the platforms. Fill the stove. Count the lamps."
+     "text": "Sweep the platforms. Fill the stove. Check the lamps."
     },
     {
-     "text": "There are 14 on this side of the river."
-    },
-    {
-     "text": "Do not count the other side. You'll be there all night, and it will be right."
+     "text": "There are 14 on this side of the river. Harbor End looks after its own."
     }
    ]
   ]
@@ -962,12 +929,8 @@
        "5c"
       ],
       [
-       "Conversation",
-       "free"
-      ],
-      [
-       "Silence",
-       "10c"
+       "Mustache trim",
+       "5c"
       ]
      ],
      "points": 44
@@ -1020,16 +983,6 @@
        "No. 11",
        "Tallow St.",
        "out"
-      ],
-      [
-       "No. 11",
-       "Tallow St.",
-       "out"
-      ],
-      [
-       "No. 11",
-       "Tallow St.",
-       "out"
       ]
      ],
      "points": 34
@@ -1038,8 +991,7 @@
      "gap": 14
     },
     {
-     "hand": "Oil goes down a pint a night. Nobody signs for it. Handwriting's lovely, though.",
-     "points": 46
+     "text": "Oil: about a pint a night. Sign for what you take."
     }
    ]
   ]
@@ -1067,7 +1019,7 @@
      "columns": [
       [
        "Wheels",
-       "ring true but one"
+       "one cracked"
       ],
       [
        "Brakes",
@@ -1086,8 +1038,8 @@
        "Oct 30, 1915"
       ],
       [
-       "Miles since",
-       "4,016"
+       "Miles",
+       "41,016"
       ]
      ],
      "points": 34
@@ -1096,11 +1048,10 @@
      "gap": 12
     },
     {
-     "text": "Tap each wheel with the hammer. A sound wheel sings. A cracked one says so."
+     "text": "Tap each wheel with the hammer. A sound wheel rings. A cracked one gives a dull note."
     },
     {
-     "hand": "She hasn't left the pit. I check the meter every week. It goes up.",
-     "points": 46
+     "text": "Do not run until the cracked wheel is replaced."
     }
    ]
   ]
@@ -1115,27 +1066,17 @@
   "pages": [
    [
     {
-     "text": "Dear whoever fills the lamps,"
+     "text": "To the lamplighter, Tallow Street"
     },
     {
-     "text": "I pass at 11:33 and you are never here, but the wicks are always trimmed. I have asked them to let me stop, only to say thank you."
+     "text": "Car 7 passes your platform at 11:33 each night. The lamps make the bend much easier to see. Thank you for keeping them lit."
     },
     {
-     "text": "They say nobody gets off at Tallow Street."
-    },
-    {
-     "text": "I left my hat, so that somebody has."
+     "text": "I put my hat down on the bench when we stopped for the signal, and left it there. Please send it to Larkspur Place."
     },
     {
      "hand": "Motorman, Car 7",
      "points": 46
-    },
-    {
-     "gap": 18
-    },
-    {
-     "hand": "It was no trouble.",
-     "points": 56
     }
    ]
   ],
@@ -1167,16 +1108,12 @@
        "A school, 31 children"
       ],
       [
-       "Aug 9, 1908",
-       "One child, later"
-      ],
-      [
        "Jun 1, 1911",
-       "Prof. Alma, vanished here"
+       "Prof. Alma, conjurer"
       ],
       [
        "Oct 30, 1915",
-       "E. Fenwick, on foot"
+       "E. Fenwick"
       ]
      ],
      "points": 30
@@ -1190,23 +1127,19 @@
      "columns": [
       [
        "1932",
-       "The flowers are changed"
+       "Flowers changed"
       ],
       [
        "1951",
-       "The flowers are changed"
+       "Flowers changed"
       ],
       [
        "1977",
-       "The flowers are changed"
+       "Flowers changed"
       ],
       [
        "1998",
-       "The flowers are changed"
-      ],
-      [
-       "Today",
-       "You"
+       "Flowers changed"
       ]
      ],
      "points": 34
@@ -1215,8 +1148,7 @@
      "gap": 18
     },
     {
-     "hand": "Coffee's hot. The last stop is one more. Ask me sometime.",
-     "points": 46
+     "text": "Coffee is in the urn. Please rinse your cup."
     }
    ]
   ]

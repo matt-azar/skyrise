@@ -4,7 +4,6 @@ extends Prop
 
 const FACE := Vector3(0, 0.235, 0.062)
 const FAST := 30.0 # Minutes on the dial for each real one.
-const LINES: Array[String] = ["Stopped. It was going until you looked.", "It is waiting for you to finish.", "The hands are not where you left them."]
 
 var minutes := 610.0
 var is_going := false
@@ -13,7 +12,6 @@ var _hour: Node3D
 var _minute: Node3D
 var _tick: AudioStreamPlayer3D
 var _wait := 0.0
-var _looks := 0
 
 
 func _ready() -> void:
@@ -27,8 +25,7 @@ func _ready() -> void:
 		mark.rotation.z = -TAU * i / 12.0
 	_tick = loop("loop_white_room_suite_clock", FACE, -14.0, 7.0)
 	handle("Look at the clock", Vector3(0.24, 0.42, 0.18), Vector3(0, 0.21, 0), func(_player: Player) -> void:
-		Captions.say(self, "%s %s" % [_told(), LINES[_looks % LINES.size()]])
-		_looks += 1)
+		Captions.say(self, _told()))
 	_show()
 
 
@@ -55,7 +52,7 @@ func _go(now: bool) -> void:
 
 func _told() -> String:
 	var hour := int(minutes / 60.0)
-	return "%d:%02d." % [12 if hour == 0 else hour, int(minutes) % 60]
+	return "The clock says %d:%02d." % [12 if hour == 0 else hour, int(minutes) % 60]
 
 
 func _show() -> void:

@@ -55,14 +55,6 @@ func test_hotel_library_letters() -> void:
 		machine.type(letter)
 	equal(machine.lines, PackedStringArray(["Dear Ivy,", "hello"]), "words on the paper")
 	await press(&"leave")
-	machine._alone = 100.0
-	machine.set_process(true)
-	game.player.place(machine.to_global(Vector3(0, -0.7, 1.2)), machine.global_rotation.y + PI) # Back turned.
-	for i: int in 3:
-		machine._alone = 100.0
-		await get_tree().process_frame
-	var saved := machine.capture() as Dictionary
-	check((saved.lines as Array).size() > 2, "nobody answered")
 	machine.take_sheet(game.player)
 	check(Hands.has(game.player, "letter"), "the letter is not in hand")
 	check(not machine.has_paper, "the paper is still in the machine")

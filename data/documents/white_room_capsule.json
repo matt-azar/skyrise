@@ -5,27 +5,27 @@
       { "title": "THIMBLE" }, { "small": "Inspection capsule, one seat. Meridian Buoy Service." }, { "line": true },
       { "small": "Vessel: tender Patience Orr" }, { "small": "Errand: clean the lamp on Buoy 14" }, { "small": "Aboard: L. Adeyo, lamps" },
       { "gap": 10 },
-      { "hand": "Out for six hours. Took lunch.", "points": 42 }
+      { "hand": "Planned time out: six hours. Lunch is packed.", "points": 42 }
     ], [
-      { "small": "Hour 1" }, { "hand": "Left the tender. Voice reads me the checklist. All of it.", "points": 40 },
-      { "small": "Hour 3" }, { "hand": "Buoy 14 is not where it was left. Lamp visible. Steering for it.", "points": 40 },
-      { "small": "Hour 4" }, { "hand": "Lamp no nearer. Ate half the lunch.", "points": 40 }
+      { "small": "Hour 1" }, { "hand": "Left the tender. Went through the checklist.", "points": 40 },
+      { "small": "Hour 3" }, { "hand": "Buoy 14 is not at its charted position. I can see a lamp and am steering for it.", "points": 40 },
+      { "small": "Hour 4" }, { "hand": "The lamp is no nearer. Ate half the lunch.", "points": 40 }
     ], [
-      { "small": "Hour 5" }, { "hand": "It is not our lamp. Ours blinks.", "points": 40 },
-      { "small": "Hour 5, later" }, { "hand": "No stars to one side. A very straight edge.", "points": 40 },
-      { "small": "Hour 6" }, { "hand": "Clock says hour 6. Clock says hour 6. Clock says", "points": 40 }
+      { "small": "Hour 5" }, { "hand": "It is not our lamp. Ours blinks every four seconds.", "points": 40 },
+      { "small": "Hour 5, later" }, { "hand": "There are no stars on one side. The edge is straight.", "points": 40 },
+      { "small": "Hour 6" }, { "hand": "The clock reads wrong. Wound the battery and checked the air.", "points": 40 }
     ], [
-      { "small": "Hour" }, { "hand": "There is a floor.", "points": 40 },
-      { "hand": "There is wallpaper, or somebody has heard of it.", "points": 40 },
-      { "hand": "Going to see about dinner.", "points": 40 }
+      { "small": "Hour 6, later" }, { "hand": "The capsule is standing on a floor. The air outside is good.", "points": 40 },
+      { "hand": "There is a room with furniture. I called out and nobody answered.", "points": 40 },
+      { "hand": "Leaving the capsule to look around.", "points": 40 }
     ]]
   },
   "tag": {
     "name": "paper tag", "style": "typed", "size": [0.16, 0.1], "points": 40,
     "pages": [[
-      { "text": "ITEM 1, COPY", "points": 58 },
-      { "text": "The guest came in the other one. Kept in case the guest leaves.", "points": 46 },
-      { "small": "The guest has not asked." }
+      { "text": "ITEM 1", "points": 58 },
+      { "text": "The capsule that the guest arrived in. Moved here from the suite.", "points": 46 },
+      { "small": "Wind the battery once a month." }
     ]]
   }
 }

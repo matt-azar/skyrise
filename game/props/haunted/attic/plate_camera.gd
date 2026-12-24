@@ -73,7 +73,7 @@ func _on_load(by: Player) -> void:
 		sound("haunted_attic_plate", LENS, -8.0)
 		_show()
 	else:
-		Captions.say(self, "It wants a glass plate. They are in the box on the shelf.")
+		Captions.say(self, "It needs a glass plate. They are in the box on the shelf.")
 
 
 func _show() -> void:
@@ -135,15 +135,13 @@ func _process(delta: float) -> void:
 			spirit = HauntedGhost.add_to(self, "finch")
 		HauntedFilm.only_on_film(spirit)
 		spirit.position = Vector3(chair[0] - 0.05, -0.4, float(chair[1]) + 0.12) # Seated, as nearly as he can manage.
-		spirit.appear(3.5, 0.85)
-		house().gutter(chair_point() + Vector3.UP, 5.0)
-		Captions.say(self, "Somebody slips into the glass, upside down, and sits.")
+		spirit.appear(3.5, 0.6)
+		Captions.say(self, "There is a man in the chair.")
 	elif not inviting and _coming and not is_exposing:
 		_coming = false
 		spirit.fade(1.0)
 	elif not inviting and not _coming and _patience > 6.0 and _patience - delta <= 6.0:
-		Captions.say(self, "An empty chair, upside down. It looks like somebody waiting for better light."
-				if house() != null and not house().is_rested("finch") else "An empty chair. He has what he wanted.")
+		Captions.say(self, "The chair is empty.")
 
 
 func expose() -> void:
@@ -173,7 +171,7 @@ func expose() -> void:
 	if by == null:
 		by = get_tree().get_first_node_in_group(&"player") as Player
 	Hands.of(by).take(exposed_plate(HauntedFilm.pack(shot), real))
-	Captions.say(self, "Now the darkroom, before it changes its mind." if real else "One exposed plate. The darkroom is behind the partition.")
+	Captions.say(self, "The plate is exposed. The darkroom is behind the partition.")
 
 
 static func plate(id: StringName, title: String) -> Held:
@@ -187,7 +185,7 @@ static func plate(id: StringName, title: String) -> Held:
 
 static func exposed_plate(picture: String, real: bool) -> Held:
 	var held := plate(EXPOSED, "Exposed plate")
-	held.data = {"picture": picture, "finch": real, "caption": "Mr. Finch, by himself" if real else "A chair, waiting"}
+	held.data = {"picture": picture, "finch": real, "caption": "Mr. Finch, by himself" if real else "An empty chair"}
 	return held
 
 

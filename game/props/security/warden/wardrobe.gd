@@ -1,6 +1,6 @@
 extends Prop
-## The warden's wardrobe: seven gray coats, all alike. Six were sent out to be
-## cleaned.
+## The warden's wardrobe: seven gray coats, all alike. The laundry ticket says that
+## six were sent out to be cleaned.
 
 const COATS := 7
 
@@ -24,7 +24,7 @@ func _ready() -> void:
 		rounded(Vector3(0.09, 0.62, 0.1), 0.04, Vector3(0, -0.4, 0.22), "#565b54 r0.95", coat)
 		for k: int in 3:
 			ball(0.011, Vector3(0.05, -0.3 - k * 0.16, 0.06), "hotel_brass", coat)
-		var touch := handle("Straighten the coat" if i < COATS - 1 else "Touch the last coat", Vector3(0.15, 1.1, 0.46), Vector3(0, -0.55, 0.02), func(_player: Player) -> void: _straighten(i), coat)
+		var touch := handle("Straighten the coat", Vector3(0.15, 1.1, 0.46), Vector3(0, -0.55, 0.02), func(_player: Player) -> void: _straighten(i), coat)
 		_touch.append(touch)
 	_ticket = Document.new()
 	_ticket.name = "Ticket"
@@ -45,7 +45,6 @@ func _ready() -> void:
 
 func _straighten(i: int) -> void:
 	sound("hotel_coat", Vector3(0, 1.4, 0), -12.0)
-	Captions.say(self, "Gray wool. All seven are the same size." if i < COATS - 1 else "This one is warm.")
 	var sway := create_tween().set_trans(Tween.TRANS_SINE)
 	sway.tween_property(_coats[i], "rotation:x", 0.12, 0.2)
 	sway.tween_property(_coats[i], "rotation:x", -0.07, 0.35)

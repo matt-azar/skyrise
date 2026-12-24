@@ -47,17 +47,17 @@ func restore(state: Variant) -> void:
 
 func _cut(player: Player) -> void:
 	if left <= 0:
-		Captions.say(self, "Crumbs. Look away and see.")
+		Captions.say(self, "There are only crumbs left.")
 		return
 	_lift()
 	if not Hands.has(self, "plate"):
-		Captions.say(self, "Chocolate. Bring a plate for it.")
+		Captions.say(self, "Chocolate cake. You need a plate.")
 		return
 	restore(left - 1)
 	HotelFood.swap(player, HotelFood.held_dish({"id": "cake", "done": 1.0}))
 	sound("splat", Vector3.UP * 0.15, -20.0, 1.4)
 	if left == 0:
-		Captions.say(self, "That was the last of it.")
+		Captions.say(self, "That was the last slice.")
 
 
 func _lift() -> void:

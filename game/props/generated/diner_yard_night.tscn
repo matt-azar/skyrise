@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6fec8e740ffaa0cd283e534fe21aa0ed as a75198a68de43fb1b21e65f382b74a1a
+
+[ext_resource type="Script" path="res://game/props/diner/yard_night.gd" id="ext_1"]
+
+[node name="DinerYardNight" type="StaticBody3D" unique_id=198016784]
+script = ExtResource("ext_1")

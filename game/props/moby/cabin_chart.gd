@@ -255,11 +255,11 @@ func _prick() -> void:
 func _of_prick(count: int) -> String:
 	match count:
 		1:
-			return "One. It could be anything."
+			return "One of nine."
 		4:
-			return "Four pricks, in three oceans. He gets about."
+			return "Four of nine."
 		9:
-			return "Nine. There were already holes under some of them."
+			return "All nine are marked."
 	return ""
 
 
@@ -278,8 +278,8 @@ func _keep_month() -> void:
 		var some := 0
 		for i: int in sheet.sightings.size():
 			some += int(sheet.in_season(i))
-		Captions.say(self, "%s: %s. Turn on until they gather." % [_data.months[sheet.month - 1],
-				["he was seen nowhere", "one prick, by itself", "two, a long way apart", "three, all on their way somewhere"][mini(some, 3)]])
+		Captions.say(self, "%s: %s. Keep turning the months." % [_data.months[sheet.month - 1],
+				["no sightings", "one sighting", "two sightings, far apart", "three sightings, far apart"][mini(some, 3)]])
 		sound("moby_cabin_dividers", Vector3(0, TOP, 0), -18.0)
 		return
 	stage = RULE
@@ -322,13 +322,13 @@ func _rule() -> void:
 	sound("moby_cabin_pencil" if not kind.is_empty() else "moby_cabin_ruler", _on_table(_at), -5.0)
 	if kind.is_empty():
 		var count: int = near.season + near.road + near.aside
-		Captions.say(self, ["That line goes nowhere he has been.", "One prick on that line. Any line can manage one.",
-				"Two pricks on it. Two is only a coincidence with a ruler."][mini(count, 2)])
+		Captions.say(self, ["There are no pricks on that line.", "There is one prick on that line. More are needed.",
+				"There are two pricks on that line. More are needed."][mini(count, 2)])
 	elif kind in _ruled:
-		Captions.say(self, "That one is ruled already. Now the other.")
+		Captions.say(self, "That line is ruled already. Rule the other one.")
 	else:
 		_add_line(kind)
-		Captions.say(self, "Winter after winter, along the Line." if kind == "season" else "September, October, November: a road, and he keeps to it.", 4.5)
+		Captions.say(self, "In winter he keeps to the equator." if kind == "season" else "In autumn he goes southeast from Japan to the equator.", 4.5)
 		if _ruled.size() == 2:
 			stage = CROSS
 			_at = MobyCabinChartSheet.PIXELS * Vector2(0.62, 0.42)
@@ -338,13 +338,13 @@ func _rule() -> void:
 func _set_dividers() -> void:
 	if _at.distance_to(crossing()) > NEAR * 1.3:
 		sound("moby_cabin_dividers", _on_table(_at), -14.0)
-		Captions.say(self, "Where the two lines cross. The dividers know the place. Look how the paper is worn there.")
+		Captions.say(self, "Set the dividers where the two lines cross. The paper is worn there.")
 		return
 	stage = WALK
 	sheet.crossing = crossing()
 	sheet.walked = 0.001
 	sound("moby_cabin_prick", _on_table(crossing()), -2.0, 0.85)
-	Captions.say(self, "The point goes into a hole that was here already.", 4.0)
+	Captions.say(self, "There is already a hole in the paper here.", 4.0)
 	_walk = create_tween()
 	_walk.tween_interval(1.6)
 	for i: int in 24:
@@ -362,7 +362,7 @@ func _arrive() -> void:
 	stage = DONE
 	sheet.walked = 1.0
 	sheet.crossing = crossing()
-	Captions.say(self, "Around the Horn and up to the Line. She sails tonight, a year too late for this season and a year early for the next.", 7.0)
+	Captions.say(self, "The route goes around the Horn and up to the equator. The ship would arrive too late for this winter and in time for the next.", 7.0)
 	Pequod.enter(self, "chart")
 	fact("moby_chart")
 	_show()
@@ -377,7 +377,7 @@ func _rub_out() -> void:
 	sheet.lines.clear()
 	_ruled.clear()
 	sound("moby_cabin_cloth", Vector3(0, TOP, 0), -6.0)
-	Captions.say(self, "Rubbed out. The holes stay.")
+	Captions.say(self, "The pencil marks are rubbed out.")
 	_show()
 
 
@@ -389,20 +389,20 @@ func _show() -> void:
 			sheet.note = "%s, %s. Lat. %s.\n%s" % [next.ship, next.date, MobyCabinChartSheet.in_words(_where(sheet.pricked)).replace(", ", ". Long. "), next.words]
 			_station.say_hint(WHERE + "Prick the place the log gives      [Esc]  Leave")
 		MONTHS:
-			sheet.note = "Which season? Turn the months until the pricks gather."
+			sheet.note = "Turn the months until the pricks are close together."
 			_station.say_hint("[A] [D]  Turn the months      [Space]  Keep this one      [Esc]  Leave")
 		RULE:
-			sheet.note = "Rule the line he keeps in winter, and the road he takes to it in autumn." if _ruled.is_empty() \
-					else "Now the road: September, October, November." if "season" in _ruled else "Now the winter line, December to February."
+			sheet.note = "Rule one line through the winter pricks and one through the autumn pricks." if _ruled.is_empty() \
+					else "Now rule the autumn line, September to November." if "season" in _ruled else "Now rule the winter line, December to February."
 			_station.say_hint("[Mouse] or [W] [S]  Walk the rulers      [A] [D] or [Wheel]  Turn them      [Space]  Rule a line      [Esc]  Leave")
 		CROSS:
-			sheet.note = "He goes down one line and along the other. Set the dividers where they cross."
+			sheet.note = "Set the dividers where the two lines cross."
 			_station.say_hint(WHERE + "Set the dividers      [Esc]  Leave")
 		WALK:
-			sheet.note = "From Nantucket: so many leagues, so many days."
+			sheet.note = "Walking the dividers from Nantucket."
 			_station.say_hint("")
 		DONE:
-			sheet.note = "The Season-on-the-Line. Lat. 0°. Long. 172° W. Be there first."
+			sheet.note = "The Season-on-the-Line. Lat. 0°. Long. 172° W."
 			_station.say_hint("[Space]  Rub it out and begin again      [Esc]  Leave")
 	sheet.cursor = _at if using and stage in [PRICK, CROSS] else Vector2(-1, -1)
 	if using:

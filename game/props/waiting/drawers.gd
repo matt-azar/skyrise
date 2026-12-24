@@ -88,9 +88,9 @@ func slip_in(cell: int) -> String:
 		var bureau := WaitingBureau.of(self)
 		if bureau != null and bureau.step() == "held":
 			var matter := String(bureau.memory.get("matter", ""))
-			return "\u201c%s\u201d  It's dry in here, and it's in good company." % matter if matter not in ["", "-"] else "(Yours. There's nothing written on it. Somebody has put a clean cloth under it anyway.)"
+			return "\u201c%s\u201d" % matter if matter not in ["", "-"] else "(Your folder. The matter was not stated.)"
 		if bureau != null and bureau.step() == "kept":
-			return "(Empty. They're keeping the place.)"
+			return "(Empty. The card says it was signed out at window 4.)"
 	if _where.is_empty():
 		_scatter()
 	var slot := bank * COLUMNS * ROWS + cell

@@ -1,12 +1,10 @@
 extends Prop
-## A shelf of alarm clocks. None of them agrees with the others until somebody
-## has had a nap.
+## A shelf of alarm clocks. Each is set to its own time and can be set off.
 
-## Name, sound, time shown, and what is odd about it.
+## Name, sound and the time shown.
 const CLOCKS: Array[Array] = [["Twin Bell", "loop_mall_beds_alarm_bell", 10.13], ["Dawn Patrol", "loop_mall_beds_alarm_rooster", 5.02], ["Model 9", "loop_mall_beds_alarm_beep", 0.0], ["Foghorn", "loop_mall_beds_alarm_buzz", 23.41], ["Minuet", "loop_mall_beds_alarm_chime", 7.55], ["Gentle Suggestion", "loop_mall_beds_alarm_soft", 8.3], ["Silent Partner", "", 3.07]]
 
 var ringing := -1
-var same := false
 
 var _speakers: Array[AudioStreamPlayer3D] = []
 var _bodies: Array[Node3D] = []
@@ -17,8 +15,6 @@ var _time := 0.0
 
 
 func _ready() -> void:
-	remember()
-	add_to_group(&"mall_bed_clocks")
 	for i: int in CLOCKS.size():
 		var at := Vector3(-1.05 + (i % 4) * 0.7 + (0.35 if i > 3 else 0.0), 1.36 if i < 4 else 0.94, 0.02)
 		var body := pivot(at)
@@ -34,19 +30,10 @@ func _ready() -> void:
 	_show()
 
 
-func capture() -> Variant:
-	return same
-
-
-func restore(state: Variant) -> void:
-	same = bool(state)
-	_show()
-
-
 func press(which: int) -> void:
 	sound("mall_beds_counter", _bodies[which].position, -8.0, 0.8)
 	if which == 6:
-		Captions.say(self, "It makes no sound. It just knows.")
+		Captions.say(self, "This one shakes the pillow. It makes no sound.")
 		return
 	var was := ringing
 	stop()
@@ -69,17 +56,6 @@ func stop() -> void:
 	_name()
 
 
-## After a nap, one of them is going.
-func wake_someone() -> void:
-	set_off(randi() % 6)
-
-
-## They all come round to the same time.
-func agree() -> void:
-	same = true
-	_show()
-
-
 func _name() -> void:
 	for i: int in _handles.size():
 		_handles[i].prompt = "Stop it" if i == ringing else "Set off the %s" % CLOCKS[i][0]
@@ -88,7 +64,7 @@ func _name() -> void:
 func _show() -> void:
 	_name()
 	for i: int in CLOCKS.size():
-		var time: float = 3.07 if same else CLOCKS[i][2]
+		var time: float = CLOCKS[i][2]
 		var hour := int(time)
 		var minute := roundi((time - hour) * 100.0)
 		if _digits[i] != null:

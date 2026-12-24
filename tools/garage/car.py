@@ -135,9 +135,17 @@ class Car:
         # Underneath.
         under = np.stack([[[-(p[0, 0] - 0.12), max(0.22, float(self.low(p[0, 2]))), p[0, 2]], [p[0, 0] - 0.12, max(0.22, float(self.low(p[0, 2]))), p[0, 2]]] for p in sides])
         self.body.grid(under, dark)
-        lip = [i for i, z in enumerate(zs)]
-        for f in (np.ones(3), flip):
-            self.body.grid(np.stack([sides[lip, 0] * f, np.stack([sides[lip, 0, 0] - 0.12, np.maximum(self.low(sides[lip, 0, 2]), 0.22), sides[lip, 0, 2]], 1) * f], 1), dark)
+        runs = [[i for i, z in enumerate(zs)]]
+        if self.k.get("open_arches"): # Nothing hangs in front of the wheels.
+            runs, was = [], None
+            for i, z in enumerate(zs):
+                clear = all(abs(z - w) >= self.arch - 0.001 for w in self.wheels)
+                if clear: runs = runs[:-1] + [runs[-1] + [i]] if was else runs + [[i]]
+                was = clear
+        for lip in runs:
+            if len(lip) < 2: continue
+            for f in (np.ones(3), flip):
+                self.body.grid(np.stack([sides[lip, 0] * f, np.stack([sides[lip, 0, 0] - 0.12, np.maximum(self.low(sides[lip, 0, 2]), 0.22), sides[lip, 0, 2]], 1) * f], 1), dark)
         # Hood and trunk.
         us = np.array([1, 0.97, 0.9, 0.8, 0.7, 0.6, 0.55, 0.5, 0.35, 0.18, 0])
         def deck(select, m):

@@ -28,8 +28,6 @@ var _ripples := PackedVector4Array()
 var _next := 0
 var _clock := 0.0
 var _last_step := Vector2.ZERO
-var _pass := -60.0
-var _since := 0.0
 
 
 func _ready() -> void:
@@ -154,7 +152,7 @@ func _on_push(_player: Player) -> void:
 		_open()
 	else:
 		sound("deep_tap", Vector3(0, 1.2, 1.3), -8.0, 0.6)
-		Captions.say(self, "Six years are cut in it. %s sharp. The rest are too faint to read." % ["None is", "One is", "Two are", "Three are", "Four are", "Five are"][read])
+		Captions.say(self, "Six years are cut in it. %s clear enough to read." % ["None is", "One is", "Two are", "Three are", "Four are", "Five are"][read])
 
 
 func _open() -> void:
@@ -175,7 +173,7 @@ func _on_button(player: Player) -> void:
 		return
 	var at := to_local(player.global_position)
 	if absf(at.x) > 1.1 or at.z > 0.72:
-		Captions.say(self, "It would close without you.")
+		Captions.say(self, "Stand inside the cab first.")
 		return
 	riding = true
 	rides += 1
@@ -197,7 +195,6 @@ func _on_button(player: Player) -> void:
 	rumble.queue_free()
 	wanted = 0.0 if wanted > 0.5 else 1.0
 	dawn = wanted * 0.7
-	_since = 0.0
 	sound("elevator_ding", Vector3(0, 2.2, 0.6), -8.0, 0.72)
 	await _wait(0.9)
 	if not is_inside_tree():
@@ -234,13 +231,7 @@ func _process(delta: float) -> void:
 	if not here:
 		return
 	_clock += delta
-	_since += delta
 	dawn = move_toward(dawn, wanted, delta * 0.05)
-	if wanted > 0.5 and _since > 9.0:
-		_pass += delta * 3.2
-		if _pass > 60.0:
-			_pass = -60.0
-			_since = -50.0
 	var stepped := Vector2(player.global_position.x, player.global_position.z)
 	if stepped.distance_to(_last_step) > 0.8 and to_local(player.global_position).y < 0.3:
 		_last_step = stepped
@@ -256,7 +247,6 @@ func _process(delta: float) -> void:
 func _light() -> void:
 	var color := Color(0.010, 0.016, 0.016).lerp(Color(0.42, 0.42, 0.42), dawn * dawn)
 	_panes.set_shader_parameter(&"dawn", dawn)
-	_panes.set_shader_parameter(&"passing", _pass)
 	_film.set_shader_parameter(&"window_glow", Vector3(color.r, color.g, color.b))
 	_air.set_shader_parameter(&"shown", dawn)
 	for light: OmniLight3D in _lights:

@@ -1,7 +1,7 @@
 class_name MobyCabinLegs
 extends Prop
 ## “He has a quiver of 'em.” Spare ivory legs, made of sperm whale jaw, in a rack
-## on the wall. One comes out, and can be walked with, after a fashion.
+## on the wall. One comes out.
 
 const SPOTS: Array[Vector2] = [Vector2(-0.21, 0.02), Vector2(-0.07, -0.015), Vector2(0.07, 0.01), Vector2(0.21, -0.01)]
 
@@ -9,7 +9,6 @@ var _legs: Array[Node3D] = []
 var _take: Interactable
 var _back: Interactable
 var _out := false
-var _knocks := 0
 
 
 func _ready() -> void:
@@ -47,18 +46,13 @@ func _pull(player: Player) -> void:
 	held.verb = "Knock on the deck"
 	held.on_use = func(by: Player) -> void:
 		Sounds.play(by, "moby_cabin_leg", Vector3.ZERO, 2.0, 1.25)
-		_knocks += 1
-		if _knocks % 4 == 0: # Somebody overhead takes it for conversation.
-			await get_tree().create_timer(1.3, false).timeout
-			if is_inside_tree() and is_instance_valid(by):
-				Sounds.play(by, "moby_cabin_leg", Vector3(0, 3.0, 0), 0.0, 0.98)
 	Hands.of(player).take(held)
 	_out = true
 	_legs[1].hide()
 	MobyCabinKit.enable(_take, false)
 	MobyCabinKit.enable(_back, true)
 	sound("moby_cabin_pewter", Vector3(0, 0.9, 0.1), -12.0, 0.7)
-	Captions.say(self, "Whale's jaw. On the slate below the knee: 40° 45′, and a thumbprint.")
+	Captions.say(self, "A leg made from a sperm whale's jaw. The slate below the knee says 40° 45′.")
 
 
 func _home() -> void:

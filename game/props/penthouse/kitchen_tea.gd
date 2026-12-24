@@ -103,11 +103,11 @@ func _use(player: Player) -> void:
 		sound("penthouse_kitchen_china", SPOT, -14.0)
 		_show()
 	elif held == null or held.id != &"kettle":
-		Captions.say(self, "%s, waiting for hot water." % NAMES[chosen])
+		Captions.say(self, "%s. It needs hot water." % NAMES[chosen])
 	elif float(held.data.water) <= 0.05:
 		Captions.say(self, "The kettle is empty.")
 	elif float(held.data.heat) < 0.9:
-		Captions.say(self, "Not hot enough yet. It should whistle.")
+		Captions.say(self, "The water is not hot enough. The kettle whistles when it is.")
 	else:
 		held.data["water"] = float(held.data.water) - 0.2
 		_brew()

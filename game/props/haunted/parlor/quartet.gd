@@ -1,8 +1,8 @@
 class_name HauntedQuartet
 extends HauntedProp
-## Two violins, a viola and a cello, left on four chairs. They play Quill's
-## quartet for whoever turns their back, and stop when looked at. Once Odile is
-## at rest they no longer mind being watched. The players face +Z.
+## Two violins, a viola and a cello, left on four chairs. Once in a long while
+## they play a little of Quill's quartet, quietly, while nobody looks. Once Odile
+## is at rest they no longer mind being watched. The players face +Z.
 
 const GROUP := &"haunted_quartet"
 ## Where each player sits, and which way they turn.
@@ -25,7 +25,7 @@ var _bow_rest: Array[Transform3D] = []
 var _held := 0.0 # How far they have risen into playing position.
 var _alone := 0.0
 var _seen := 0.0
-var _pause := 6.0
+var _pause := 120.0
 var _played := 0.0
 var _look := 0.0
 var _note := 0
@@ -115,9 +115,8 @@ func _decide() -> void:
 		_seen = _seen + STEP if watched and not _is_brave() else 0.0
 		if _seen > 0.35:
 			_stop()
-			sound("haunted_parlor_scrape", Vector3(0, 1, 0.2), -8.0)
 			_let_swing()
-		elif _played > 92.0 or house.distance(global_position) > 24.0:
+		elif _played > 46.0 or house.distance(global_position) > 24.0:
 			_stop()
 		return
 	_pause -= STEP
@@ -125,8 +124,7 @@ func _decide() -> void:
 	var quiet := piano == null or (piano.mode == HauntedWaltzPiano.Mode.QUIET and piano.seat.player == null)
 	var here := house.player_place() == "music"
 	_alone = _alone + STEP if quiet and here and not _busy and (not watched or _is_brave()) else 0.0
-	# With the piano in sight it is their turn. Otherwise she goes first.
-	if _alone > (6.0 if piano != null and piano._watched else 9.0) and _pause <= 0.0:
+	if _alone > 9.0 and _pause <= 0.0:
 		play()
 
 
@@ -134,16 +132,16 @@ func play() -> void:
 	playing = true
 	_seen = 0.0
 	_played = 0.0
-	_music.volume_db = -3.0
+	_music.volume_db = -11.0
 	_music.play()
 
 
 func _stop() -> void:
 	playing = false
 	_alone = 0.0
-	_pause = 7.0
+	_pause = 300.0
 	var tween := create_tween()
-	tween.tween_property(_music, ^"volume_db", -50.0, 0.25)
+	tween.tween_property(_music, ^"volume_db", -50.0, 0.8)
 	tween.tween_callback(func() -> void:
 		if not playing:
 			_music.stop())

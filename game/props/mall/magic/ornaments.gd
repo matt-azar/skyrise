@@ -16,7 +16,7 @@ func _ready() -> void:
 		var tree := _tree()
 		if tree != null and (tree.get(&"hung") as Array).size() >= SLOTS:
 			if bool(tree.get(&"starred")):
-				Captions.say(self, "Tissue paper, and one hook.")
+				Captions.say(self, "The box is empty.")
 			else:
 				Hands.of(player).take(_star())
 			return
@@ -42,7 +42,7 @@ func _ornament(number: int) -> Held:
 	part(join.done(), Vector3.ZERO, held)
 	held.pose.origin = Vector3(0.17, -0.23, -0.45)
 	held.verb = "Look closely"
-	held.on_use = func(_player: Player) -> void: Captions.say(held, ["The room, bent round. You are not in it.", "Somebody's thumbprint, in glitter.", "MADE IN MAY, it says."].pick_random())
+	held.on_use = func(_player: Player) -> void: Captions.say(held, "Glass, with a wire hook.")
 	return held
 
 

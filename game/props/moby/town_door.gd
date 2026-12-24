@@ -57,7 +57,7 @@ func _use(_player: Player) -> void:
 	sound("moby_town_knock", Vector3(0, 1.2, 0.15), -6.0)
 	if _noise.playing:
 		return
-	Captions.say(self, ["Too expensive and jolly, again thought I.", "They have stopped to listen. Now they have started again."][mini(heard - 1, 1)])
+	Captions.say(self, "Too expensive and jolly, again thought I.")
 	_noise.play()
 	create_tween().tween_interval(JOLLY_SECONDS).finished.connect(_noise.stop)
 

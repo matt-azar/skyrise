@@ -11,7 +11,7 @@
     "#e08a3c"
    ],
    "art": "shelf_0",
-   "remark": "Checked out once. By Ivy."
+   "remark": "Dance arrangements for a ballroom orchestra."
   },
   {
    "title": "Polka Until Morning",
@@ -24,7 +24,7 @@
     "#f4c430"
    ],
    "art": "shelf_1",
-   "remark": "It has not been morning yet."
+   "remark": "Twelve polkas."
   },
   {
    "title": "Songs My Dentist Sang",
@@ -37,7 +37,7 @@
     "#c8391f"
    ],
    "art": "shelf_2",
-   "remark": "Nobody has heard side two and said so."
+   "remark": "Light opera, sung by a dentist from Ohio."
   },
   {
    "title": "Organ for Elevators",
@@ -63,7 +63,7 @@
     "#b8532a"
    ],
    "art": "shelf_0",
-   "remark": "The sleeve says: very quiet."
+   "remark": "Drum solos, played with brushes."
   },
   {
    "title": "Hits of the Coming Year",
@@ -76,7 +76,7 @@
     "#1f4a4c"
    ],
    "art": "shelf_1",
-   "remark": "The year is not given."
+   "remark": "Songs submitted to a contest."
   },
   {
    "title": "Whale, With Strings",
@@ -89,7 +89,7 @@
     "#e08a3c"
    ],
    "art": "shelf_2",
-   "remark": "The whale is credited first."
+   "remark": "A whale recording with a string orchestra."
   },
   {
    "title": "Accordion Weather",
@@ -102,7 +102,7 @@
     "#d9a441"
    ],
    "art": "shelf_3",
-   "remark": "Cloudy, later clearing."
+   "remark": "One piece for each month."
   },
   {
    "title": "Do Not Dance",
@@ -115,7 +115,7 @@
     "#e8dcc0"
    ],
    "art": "shelf_0",
-   "remark": "The feet on the cover are sitting down."
+   "remark": "Slow numbers for listening."
   },
   {
    "title": "A Child's First Foghorn",
@@ -128,7 +128,7 @@
     "#ef5b3c"
    ],
    "art": "shelf_1",
-   "remark": "Loud. Someone has written LOUD on it."
+   "remark": "Twelve harbor sounds, with a story."
   },
   {
    "title": "Hold Music, Complete",
@@ -154,7 +154,7 @@
     "#e4572e"
    ],
    "art": "shelf_3",
-   "remark": "The back lists stations that closed."
+   "remark": "Ballads about railroad stations."
   },
   {
    "title": "Bongos at the Bank",
@@ -167,7 +167,7 @@
     "#fff1cf"
    ],
    "art": "shelf_0",
-   "remark": "Recorded during business hours."
+   "remark": "Recorded in a bank lobby."
   },
   {
    "title": "Two Pianos, One Player",
@@ -180,7 +180,7 @@
     "#c8963e"
    ],
    "art": "shelf_1",
-   "remark": "There are two people in the photograph. It is the same person."
+   "remark": "She recorded the second part over the first."
   },
   {
    "title": "The Night Clerk Sings",
@@ -193,7 +193,7 @@
     "#d6336c"
    ],
    "art": "shelf_2",
-   "remark": "The clerk is thanked. The clerk is not named."
+   "remark": "Recorded at a hotel desk."
   },
   {
    "title": "Marches for Small Rooms",
@@ -206,7 +206,7 @@
     "#16324a"
    ],
    "art": "shelf_3",
-   "remark": "Turn left at the end of side one."
+   "remark": "Brass band music for five players."
   },
   {
    "title": "Relax, Mr. Dunn",
@@ -219,7 +219,7 @@
     "#40304e"
    ],
    "art": "shelf_0",
-   "remark": "Mr. Dunn asked for his copy back twice."
+   "remark": "Spoken exercises for falling asleep."
   },
   {
    "title": "Typing in Stereo",
@@ -232,7 +232,7 @@
     "#f4c430"
    ],
    "art": "shelf_1",
-   "remark": "Eighty words a minute, left channel."
+   "remark": "Typing practice, at 40 to 80 words a minute."
   },
   {
    "title": "The Weather, Vol. 9",
@@ -245,7 +245,7 @@
     "#d9502e"
    ],
    "art": "shelf_2",
-   "remark": "Vol. 10 was never needed."
+   "remark": "Forecasts from 1977."
   },
   {
    "title": "Mandolins in Space",
@@ -258,7 +258,7 @@
     "#e4572e"
    ],
    "art": "shelf_3",
-   "remark": "It sounds like a kitchen."
+   "remark": "Mandolin and electric organ."
   },
   {
    "title": "Goodbye, Songs",
@@ -271,7 +271,7 @@
     "#1f4a4c"
    ],
    "art": "shelf_0",
-   "remark": "The comma is on every copy."
+   "remark": "His last album."
   },
   {
    "title": "Dance Steps Explained",
@@ -284,7 +284,7 @@
     "#1f4a4c"
    ],
    "art": "shelf_1",
-   "remark": "Step six is missing from the chart."
+   "remark": "With a chart for the floor."
   },
   {
    "title": "Harp Emergency",
@@ -297,7 +297,7 @@
     "#c8391f"
    ],
    "art": "shelf_2",
-   "remark": "Break glass, it says, and there is glass."
+   "remark": "Fast pieces for solo harp."
   },
   {
    "title": "Requests",
@@ -310,7 +310,7 @@
     "#1f4a4c"
    ],
    "art": "shelf_3",
-   "remark": "All the requests on it are from the same person."
+   "remark": "The ten records people asked for most."
   }
  ]
 }

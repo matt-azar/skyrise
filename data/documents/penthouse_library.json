@@ -33,7 +33,7 @@
      "gap": 330
     },
     {
-     "small": "Fourteenth edition. The thirteenth is not discussed.",
+     "small": "Fourteenth edition",
      "center": true
     }
    ],
@@ -42,13 +42,13 @@
      "title": "Standing"
     },
     {
-     "text": "Face the doors. A passenger who faces the other passengers is either selling something or has noticed something. Both are rude."
+     "text": "Face the doors. Stand at the back if you are going above the tenth floor, and near the front if you are not."
     },
     {
      "gap": 8
     },
     {
-     "text": "When alone, stand in the center. When joined, move to a corner. When joined by nobody, move to a corner anyway."
+     "text": "Hats may be kept on, except when the car is crowded."
     }
    ],
    [
@@ -56,13 +56,13 @@
      "title": "Conversation"
     },
     {
-     "text": "The weather is acceptable up to the tenth floor. From the tenth to the fortieth, one may mention the speed of the car."
+     "text": "Speak quietly, and finish private conversations before the car arrives."
     },
     {
      "gap": 8
     },
     {
-     "text": "Above the fortieth, say nothing. It is listening to the cables."
+     "text": "Do not talk to the operator while the car is being brought level with the floor."
     }
    ],
    [
@@ -70,19 +70,19 @@
      "title": "Buttons"
     },
     {
-     "text": "Press once. The elevator heard you. It hears you pressing it again."
+     "text": "In a car without an operator, press the button once. Pressing it again does not bring the car sooner."
     },
     {
      "gap": 8
     },
     {
-     "text": "Never press a button for a passenger who has not told you their floor. If it is already lit, let it be."
+     "text": "If you are standing beside the panel, ask the other passengers for their floors."
     },
     {
      "gap": 8
     },
     {
-     "text": "If a button is lit that nobody pressed, it is polite to hold the door."
+     "text": "Hold the door for anyone who is walking toward the car."
     }
    ],
    [
@@ -90,13 +90,13 @@
      "title": "Arriving"
     },
     {
-     "text": "Let others leave first. Count them. It should be the number who got in."
+     "text": "Let passengers leave before you enter."
     },
     {
      "gap": 8
     },
     {
-     "text": "If it is one more, thank them for the company. If it is one fewer, do not go back and look. They have simply arrived."
+     "text": "If you are at the front and it is not your floor, step out, let the others pass and step back in."
     }
    ],
    [
@@ -104,19 +104,13 @@
      "title": "The Last Stop"
     },
     {
-     "text": "At the top, the doors stay open a little longer than they need to. This is not a fault."
-    },
-    {
-     "gap": 8
-    },
-    {
-     "text": "It is waiting to see if you meant it."
+     "text": "Wait until the car is level and the doors are fully open. Look down as you step out."
     },
     {
      "gap": 60
     },
     {
-     "small": "Next in this series: Revolving Door Manners, volumes 1, 1 and 1."
+     "small": "Also in this series: Restaurant Manners, Theater Manners."
     }
    ]
   ]
@@ -155,7 +149,7 @@
      "gap": 330
     },
     {
-     "small": "With plates. Bring a warm coat and a pencil.",
+     "small": "With five plates",
      "center": true
     }
    ],
@@ -168,7 +162,7 @@
      "points": 50
     },
     {
-     "text": "One lamp, low, to the left. Common between nine and midnight. The lamp goes off in the middle of a chapter. Do not take it personally."
+     "text": "One lamp, low and beside a chair. Common between nine and midnight. Look for a book or a newspaper under the light."
     }
    ],
    [
@@ -180,7 +174,7 @@
      "points": 50
     },
     {
-     "text": "Two chairs, one table. Watch for the second person. If nobody has come by ten, look at another window. It is the kind thing."
+     "text": "Two chairs at one table, usually with a lamp hanging above it. Best seen between seven and nine."
     }
    ],
    [
@@ -192,7 +186,7 @@
      "points": 50
     },
     {
-     "text": "Unmistakable. Grows louder without becoming any nearer. The last great flock was seen in 1931. Most were gone by morning."
+     "text": "Every lamp in the room is on and people are standing. Most common on Saturdays and in the last week of December."
     }
    ],
    [
@@ -204,7 +198,7 @@
      "points": 50
     },
     {
-     "text": "Nobody home. Often mistaken for company. Burns all night. The observer should count it, but only once."
+     "text": "A lamp in an empty room. Watch for ten minutes before you decide that nobody is home. Include it in the count."
     }
    ],
    [
@@ -216,13 +210,13 @@
      "points": 50
     },
     {
-     "text": "Very rare. A dark window with a long thin shape in it, aimed at you."
+     "text": "Very rare. A dark window with a telescope in it."
     },
     {
      "gap": 6
     },
     {
-     "hand": "Seen from here, 14 March. Then I found I was looking in a mirror.   A.V.",
+     "hand": "Seen to the north, 14 March.   A.V.",
      "points": 44
     }
    ]
@@ -255,14 +249,14 @@
      "gap": 10
     },
     {
-     "text": "poems by I.",
+     "text": "poems by R. Ingram",
      "center": true
     },
     {
      "gap": 330
     },
     {
-     "small": "Privately printed. One copy. This is it.",
+     "small": "Privately printed",
      "center": true
     }
    ],
@@ -271,14 +265,14 @@
      "title": "Up"
     },
     {
-     "text": "I meant to come at eight.\nI meant to bring the wine.\nThe elevator meant well too\nand stopped at every sign.",
+     "text": "The stairs go up from 58th\npast offices and flats.\nOn nine there is a dentist's door,\non ten a shop for hats.",
      "points": 37
     },
     {
      "gap": 20
     },
     {
-     "text": "There is a floor for umbrellas.\nThere is a floor for snow.\nThere is a floor that looks like yours.\nI said hello, hello.",
+     "text": "A neighbor waters window plants\non every second floor.\nI carry up my groceries\nand set them by the door.",
      "points": 37
     }
    ],
@@ -287,14 +281,14 @@
      "title": "The Hostess"
     },
     {
-     "text": "You set a place, you light the wick,\nyou turn the plate to face the door.\nA table laid for two, my dear,\nis company. It's more:",
+     "text": "She sets six places by the glass\nand trims the candle wicks.\nThe roast comes out at half past eight.\nThe train got in at six.",
      "points": 37
     },
     {
      "gap": 20
     },
     {
-     "text": "it is a kind of telephone\nthat rings on both ends.\nI hear it. I am almost there.\nStart with the soup. Tell our friends.",
+     "text": "She writes the cards in violet ink\nand stands them on the plates,\nthen turns the lamp toward the hall\nand takes a chair and waits.",
      "points": 37
     }
    ],
@@ -303,14 +297,14 @@
      "title": "Four Thousand"
     },
     {
-     "text": "Four thousand lamps and one, and then\nfour thousand lamps again.\nSomebody, somewhere, counts us, love.\nBe lit. Be lit till ten.",
+     "text": "Four thousand windows in the rain.\nI counted them at ten.\nAt midnight there were ninety left.\nAt six they lit again.",
      "points": 37
     },
     {
      "gap": 26
     },
     {
-     "text": "Be lit till ten, or if you tire,\nbe lit till nine and forty.",
+     "text": "The baker's and the printer's shop\nwere first along the street.",
      "points": 37
     }
    ],
@@ -319,14 +313,7 @@
      "title": "Draft"
     },
     {
-     "text": "A cold thing comes from north of here\nand turns the page I'm on.\nThe books all lean a little toward\nthe place where it has gone.",
-     "points": 37
-    },
-    {
-     "gap": 20
-    },
-    {
-     "text": "You never ask who wrote these down.\nYou never shut the case.\nYou say: it's only air, my dear.\nIt has my hand, my face.",
+     "text": "The window by the reading chair\nhas never fitted right.\nI fold a page and wedge it in\nthe last thing every night.",
      "points": 37
     }
    ],
@@ -335,23 +322,8 @@
      "title": "Thursday"
     },
     {
-     "text": "Thursday.",
+     "text": "The market comes on Thursday now.\nI bought a pound of pears,\ntwo candles and a box of tea\nand took them up the stairs.",
      "points": 37
-    },
-    {
-     "gap": 420
-    },
-    {
-     "hand": "I. - I had the table by the window for you. A.",
-     "points": 48
-    },
-    {
-     "gap": 20
-    },
-    {
-     "hand": "I know. I could see it from the street.",
-     "points": 48,
-     "color": "7a2a22"
     }
    ]
   ]
@@ -390,7 +362,7 @@
      "gap": 330
     },
     {
-     "small": "Volume 1. There was to be another.",
+     "small": "Volume 1",
      "center": true
     }
    ],
@@ -399,13 +371,13 @@
      "title": "Groundbreaking"
     },
     {
-     "text": "The tower was begun in 1929, a poor year for beginnings. The money ran out at the thirtieth floor. The building did not notice and went on."
+     "text": "Work on the tower began in the spring of 1929. The money ran out at the thirtieth floor, and the site stood idle for five months."
     },
     {
      "gap": 8
     },
     {
-     "text": "The masons were asked how high it was meant to go. They said they had been told to stop when somebody asked them to."
+     "text": "A second loan was signed in 1930, and the steel was finished the following year."
     }
    ],
    [
@@ -413,13 +385,13 @@
      "title": "Opening Night"
     },
     {
-     "text": "On the last night of 1931 the penthouse gave the party that people still describe to you, though they were not there."
+     "text": "On the last night of 1931 the owner of the penthouse gave a party for two hundred guests."
     },
     {
      "gap": 8
     },
     {
-     "text": "Four thousand guests were invited. The orchestra played until the elevator stopped bringing people up. It had not started taking them down."
+     "text": "The orchestra played until four. The elevators ran all night, with two operators in each car."
     }
    ],
    [
@@ -433,13 +405,13 @@
      "gap": 8
     },
     {
-     "text": "Asked about the tenth, the architect said that a house should have one room it does not mention, and that the way in was as plain as"
+     "text": "The tenth is a small private room. When he was asked about its door, the architect said that it was as plain as"
     },
     {
      "gap": 20
     },
     {
-     "small": "(The next page has been cut out, very neatly.)",
+     "small": "(The next page has been cut out.)",
      "center": true
     }
    ],
@@ -452,7 +424,7 @@
      "gap": 20
     },
     {
-     "text": "which everybody agreed was a funny place to put a door."
+     "text": "and has not been started since."
     },
     {
      "gap": 24
@@ -462,7 +434,7 @@
      "points": 50
     },
     {
-     "text": "All the clocks in the tower are run from one master clock, whose location is on page 42."
+     "text": "All the clocks in the penthouse are run from the master clock described on page 42."
     }
    ],
    [
@@ -470,19 +442,13 @@
      "title": "Residents"
     },
     {
-     "text": "At its height the tower held nine thousand people. The latest survey, taken this evening, found one."
+     "text": "The first survey, in 1932, counted nine thousand people who lived or worked in the tower."
     },
     {
      "gap": 8
     },
     {
-     "text": "The historian wishes to thank the resident of the penthouse for the use of the library, and for never once asking how he got in."
-    },
-    {
-     "gap": 20
-    },
-    {
-     "hand": "How DID you get in?   A.V."
+     "text": "The author wishes to thank A. Voss for the use of the library."
     }
    ]
   ]
@@ -514,14 +480,14 @@
      "gap": 10
     },
     {
-     "text": "Forty plain dishes, by someone who knows",
+     "text": "Forty plain dishes",
      "center": true
     },
     {
      "gap": 330
     },
     {
-     "small": "All quantities may be doubled. Hope is free.",
+     "small": "All quantities may be doubled.",
      "center": true
     }
    ],
@@ -530,13 +496,13 @@
      "title": "An Egg"
     },
     {
-     "text": "Take one egg. Ask it nothing."
+     "text": "Put one egg into boiling water for six minutes. Rinse it under the cold tap before you peel it."
     },
     {
      "gap": 6
     },
     {
-     "text": "Boil it for the length of the slow side of a record. Eat it standing at the window. If a light across the way goes on, you may count that as company and add salt."
+     "text": "Serve it with toast and salt."
     }
    ],
    [
@@ -544,13 +510,13 @@
      "title": "Soup"
     },
     {
-     "text": "Soup cannot be made for one. This is known. Make soup for six and be six people about it for a week."
+     "text": "It is easier to make soup for six than for one. Keep the rest cold for up to four days."
     },
     {
      "gap": 6
     },
     {
-     "text": "By Wednesday you will be good at the carrots."
+     "text": "Add fresh carrots when you heat it again."
     }
    ],
    [
@@ -558,19 +524,19 @@
      "title": "Fish, Thursday"
     },
     {
-     "text": "Buy two. There is no reason to buy two."
+     "text": "Most markets have fresh fish on Thursdays. Buy one small sole."
     },
     {
      "gap": 6
     },
     {
-     "text": "Lay them side by side with lemon. Bake until twenty to ten. Knock on the oven before you open it."
+     "text": "Lay it in a buttered dish with lemon and bake it for twenty minutes."
     },
     {
      "gap": 10
     },
     {
-     "hand": "Doubled. As usual.   A.V."
+     "hand": "Double this.   A.V."
     }
    ],
    [
@@ -578,13 +544,13 @@
      "title": "Toast"
     },
     {
-     "text": "There is a school that says toast is not a dish. That school is closed now and its windows are dark."
+     "text": "Toast the bread under the grill, and watch it, because it burns quickly."
     },
     {
      "gap": 6
     },
     {
-     "text": "Butter to the edges. Somebody should have the edges."
+     "text": "Butter it to the edges while it is hot."
     }
    ],
    [
@@ -592,13 +558,13 @@
      "title": "Cake"
     },
     {
-     "text": "A cake is a public statement. Bake it small. Put in one candle, for light."
+     "text": "This mixture fills a six-inch tin. Bake it in a moderate oven for thirty-five minutes."
     },
     {
      "gap": 6
     },
     {
-     "text": "Cut two slices. In the morning, eat the one that is left. There is always only one left. The author has written to the publisher about this."
+     "text": "It keeps for three days in a closed tin."
     }
    ]
   ]
@@ -630,14 +596,14 @@
      "gap": 10
     },
     {
-     "text": "What it means, from A to Z",
+     "text": "What dreams mean, from A to Z",
      "center": true
     },
     {
      "gap": 330
     },
     {
-     "small": "As told at the desk between two and five in the morning.",
+     "small": "Collected from the porters of forty buildings",
      "center": true
     }
    ],
@@ -646,16 +612,16 @@
      "title": "A to D"
     },
     {
-     "text": "ANCHOVIES. You will be asked to move apartments."
+     "text": "ANCHOVIES. A small gift."
     },
     {
-     "text": "BASEMENT. You have one."
+     "text": "BASEMENT. A family matter."
     },
     {
-     "text": "CAKE, with a name on it. Somebody else's birthday is going very well."
+     "text": "CAKE. An invitation."
     },
     {
-     "text": "DOOR, where there was none. Tidy your shelves."
+     "text": "DOOR. A change of address."
     }
    ],
    [
@@ -663,13 +629,13 @@
      "title": "E to K"
     },
     {
-     "text": "ELEVATOR, going up. Good news. ELEVATOR, going sideways. Better news, but further off."
+     "text": "ELEVATOR, going up. A promotion. ELEVATOR, going down. A journey."
     },
     {
-     "text": "FALLING. You slept near the top."
+     "text": "FALLING. A worry about money."
     },
     {
-     "text": "KEYS. You have lost your keys. This is not a dream. Look under the lamp."
+     "text": "KEYS. A new acquaintance. If the keys are lost, a delay."
     }
    ],
    [
@@ -677,13 +643,13 @@
      "title": "L to P"
     },
     {
-     "text": "LIGHTS, going out one by one. Do not count them. It only encourages them."
+     "text": "LIGHTS. Good news. If they go out, news by post."
     },
     {
-     "text": "NOBODY. They were pleased to see you."
+     "text": "NEIGHBORS. A quarrel that is soon mended."
     },
     {
-     "text": "PARTY. If you hear it but cannot find it, it is a party. If you find it, it is a dream."
+     "text": "PARTY. A letter from an old friend."
     }
    ],
    [
@@ -691,16 +657,16 @@
      "title": "S to T"
     },
     {
-     "text": "STAIRS. As elevator, but your own fault."
+     "text": "STAIRS. Hard work."
     },
     {
-     "text": "SOUP. Wealth."
+     "text": "SOUP. Good health."
     },
     {
-     "text": "TELEPHONE, ringing. Answer it."
+     "text": "TELEPHONE. A visitor."
     },
     {
-     "text": "TELEPHONE, ringing, in a house with none. Answer it politely."
+     "text": "TRAIN. A decision."
     }
    ],
    [
@@ -708,16 +674,16 @@
      "title": "W to Z"
     },
     {
-     "text": "WAITING. See WAITING."
+     "text": "WAITING. A change of plan."
     },
     {
-     "text": "WINDOW, lit. You are thought of."
+     "text": "WATER. Rest, if the water is clear."
     },
     {
-     "text": "WINDOW, lit, your own, seen from the street. Go in. Somebody has gone to a lot of trouble."
+     "text": "WINDOW. A new neighbor."
     },
     {
-     "text": "ZEBRA. Nobody has ever told me a zebra."
+     "text": "ZEBRA. A trip abroad."
     }
    ]
   ]
@@ -749,109 +715,95 @@
      "gap": 10
     },
     {
-     "text": "compiled over many evenings",
-     "center": true
-    },
-    {
-     "gap": 330
-    },
-    {
-     "small": "Please do not read aloud.",
+     "text": "from music, radio and the stage",
      "center": true
     }
    ],
    [
     {
-     "title": "after-party",
+     "title": "beat",
      "points": 50
     },
     {
-     "text": "n. The sound of one glass deciding whether to roll."
+     "text": "n. In a script, a short pause before the next line."
     },
     {
-     "title": "carpet",
+     "title": "dead air",
      "points": 50
     },
     {
-     "text": "n. A silence that has been paid for."
+     "text": "n. In radio, a silence in a broadcast that was not planned."
     },
     {
      "title": "dial tone",
      "points": 50
     },
     {
-     "text": "n. The silence other silences ring up."
+     "text": "n. The hum that shows a telephone line is free."
     }
    ],
    [
     {
-     "title": "elevator",
+     "title": "fermata",
      "points": 50
     },
     {
-     "text": "n. A silence shared by people going the same way. Ends with a bell."
+     "text": "n. In music, a mark over a note or a rest that is to be held longer."
     },
     {
-     "title": "snow",
+     "title": "general pause",
      "points": 50
     },
     {
-     "text": "n. The city holding its breath to see if you noticed."
+     "text": "n. In an orchestral score, a rest for every player."
     },
     {
-     "title": "telephone",
+     "title": "moment of silence",
      "points": 50
     },
     {
-     "text": "n. The part just before they say who it is."
+     "text": "n. A pause kept in memory of someone."
     }
    ],
    [
     {
-     "title": "library",
+     "title": "rest",
      "points": 50
     },
     {
-     "text": "n. A thousand people not talking at once. If it has a draft in it, it is not a silence. It is a room."
+     "text": "n. In music, a sign for a silence of a stated length."
     },
     {
-     "title": "held door",
+     "title": "room tone",
      "points": 50
     },
     {
-     "text": "n. The pause of a person who heard footsteps."
+     "text": "n. In film, a recording of an empty room, used to fill the gaps between lines of speech."
     }
    ],
    [
     {
-     "title": "ninth",
+     "title": "sound lock",
      "points": 50
     },
     {
-     "text": "adj. (of hours) Quiet with company expected."
+     "text": "n. A small lobby with two doors that keeps noise out of a studio."
     },
     {
-     "title": "fortieth",
+     "title": "standby",
      "points": 50
     },
     {
-     "text": "adj. (of minutes) The same, but louder."
+     "text": "n. In radio, the warning given before a microphone is switched on."
     }
    ],
    [
     {
-     "title": "yours",
+     "title": "tacet",
      "points": 50
     },
     {
-     "text": "n. The one you can hear now. The compiler thanks you for it. It has been added."
-    },
-    {
-     "gap": 340
-    },
-    {
-     "small": "This page was blank until recently.",
-     "center": true
+     "text": "v. In music, an instruction that a player is silent for a whole movement."
     }
    ]
   ]
@@ -883,14 +835,14 @@
      "gap": 10
     },
     {
-     "text": "for clever children",
+     "text": "for children",
      "center": true
     },
     {
      "gap": 330
     },
     {
-     "small": "Property of A., aged 9. If found, you win.",
+     "small": "This book belongs to A., aged 9.",
      "center": true
     }
    ],
@@ -899,13 +851,13 @@
      "title": "Hiding"
     },
     {
-     "text": "The best place is one the seeker has already looked in. The second best is up high. The third best is behind something everybody is always looking at."
+     "text": "Choose a place that the seeker has already searched. High places are good, because people seldom look up."
     },
     {
      "gap": 10
     },
     {
-     "text": "Coats are for beginners."
+     "text": "Coat closets are always searched first."
     }
    ],
    [
@@ -913,13 +865,13 @@
      "title": "Seeking"
     },
     {
-     "text": "Count slowly. Count out loud. It lets them know you are still playing."
+     "text": "Close your eyes and count to fifty out loud."
     },
     {
      "gap": 10
     },
     {
-     "text": "Do not look in the same places twice. They like that. Do look in the same places three times."
+     "text": "Search one room completely before you go on to the next."
     }
    ],
    [
@@ -928,14 +880,6 @@
     },
     {
      "text": "1. No going outside.\n2. No giggling.\n3. No stopping without telling the others."
-    },
-    {
-     "gap": 16
-    },
-    {
-     "hand": "Rule 3!! I.",
-     "points": 62,
-     "color": "7a2a22"
     }
    ],
    [
@@ -943,13 +887,7 @@
      "title": "If Nobody Comes"
     },
     {
-     "text": "This means you are very good at it."
-    },
-    {
-     "gap": 10
-    },
-    {
-     "text": "You may come out when you hear your name. If you have been hiding so long that you are not sure of your name, come out for supper."
+     "text": "The seeker calls out when the game is over. Come out when you hear your name."
     }
    ],
    [
@@ -957,19 +895,7 @@
      "title": "Winning"
     },
     {
-     "text": "The winner is the last one found."
-    },
-    {
-     "gap": 300
-    },
-    {
-     "hand": "Not found yet:",
-     "points": 54
-    },
-    {
-     "hand": "Ivy",
-     "points": 80,
-     "color": "7a2a22"
+     "text": "The last player found is the winner, and counts in the next game."
     }
    ]
   ]
@@ -1008,7 +934,7 @@
      "gap": 330
     },
     {
-     "small": "\"Nobody does it like Lull.\"  A newspaper",
+     "small": "Fourth printing",
      "center": true
     }
    ],
@@ -1029,7 +955,7 @@
      "text": "\"We ought to wait,\" said the Colonel."
     },
     {
-     "text": "In the end they did both, for years."
+     "text": "They waited another quarter of an hour."
     }
    ],
    [
@@ -1046,7 +972,7 @@
      "text": "\"Then nobody came in!\" cried the Colonel."
     },
     {
-     "text": "\"Precisely,\" said Lull. \"And nobody has been here ever since.\""
+     "text": "\"Somebody came by the kitchen stairs,\" said Lull."
     }
    ],
    [
@@ -1054,25 +980,24 @@
      "title": "Chapter Ten"
     },
     {
-     "text": "He asked them all to sit where they had been sitting. They sat. He counted them. He counted them again and wrote the number down."
+     "text": "He asked them all to sit where they had been sitting at nine o'clock. He counted them and wrote the number down."
     },
     {
      "gap": 8
     },
     {
-     "text": "\"I see,\" said Lull, and quietly pulled out the tenth chair."
+     "text": "\"Ten,\" said Lull. \"The maid told me nine.\""
     }
    ],
    [
     {
-     "text": "\"The tenth guest,\" said the Inspector, \"was never late at all. The tenth guest has sat with us through every single chapter, and has said nothing, and is"
+     "text": "\"The tenth guest came at eight with the caterer's men,\" said the Inspector. \"He changed his coat in the pantry, and sat down when the lamps were lowered for the toast.\""
     },
     {
-     "gap": 560
+     "gap": 8
     },
     {
-     "small": "reading this now.\"",
-     "center": true
+     "text": "Mr. Fenn put down his glass."
     }
    ],
    [
@@ -1082,17 +1007,6 @@
     {
      "title": "THE END",
      "center": true
-    },
-    {
-     "gap": 40
-    },
-    {
-     "hand": "I guessed it by chapter two.   I.",
-     "points": 48
-    },
-    {
-     "hand": "You always sit in the good chair.   A.",
-     "points": 48
     }
    ]
   ]
@@ -1110,7 +1024,7 @@
      "gap": 150
     },
     {
-     "title": "An Atlas of Here",
+     "title": "An Atlas of the Penthouse",
      "points": 72,
      "center": true
     },
@@ -1128,7 +1042,7 @@
      "gap": 260
     },
     {
-     "small": "Scale: one step to one step",
+     "small": "Not to scale",
      "center": true
     }
    ],
@@ -1141,7 +1055,7 @@
      "plate": "plan"
     },
     {
-     "small": "Nine rooms, and a blank. I paced the blank. It is five steps by eight, and you cannot get into it by walking."
+     "small": "Nine rooms, and a space behind the library that I could not get into. It measures five steps by eight."
     }
    ],
    [
@@ -1153,7 +1067,7 @@
      "plate": "city_full"
     },
     {
-     "small": "The first winter. 4,112. I ran out of ink and had to go out for more. I could, then."
+     "small": "The first winter. I counted 4,112 lit windows."
     }
    ],
    [
@@ -1165,7 +1079,7 @@
      "plate": "city_one"
     },
     {
-     "small": "This winter. I have marked them all."
+     "small": "This winter. The lit windows are marked in the same way."
     }
    ],
    [
@@ -1177,7 +1091,7 @@
      "plate": "route"
     },
     {
-     "small": "Curb to table, 9:40. I have allowed for the wind, the desk, the elevator and one wrong floor."
+     "small": "From the curb to the table, for dinner at 9:40."
     }
    ],
    [
@@ -1189,7 +1103,7 @@
      "plate": "drafts"
     },
     {
-     "small": "They all begin at the north wall of the library, about two-thirds of the way along. It is not the window. I looked."
+     "small": "They all begin at the north wall of the library, about two-thirds of the way along. The windows are not the cause."
     }
    ]
   ]
@@ -1211,25 +1125,25 @@
      "gap": 10
     },
     {
-     "text": "the nose on your face, provided your nose was always in a book."
+     "text": "any other book on the shelf."
     },
     {
      "gap": 8
     },
     {
-     "text": "The tenth room is behind the library. Its door is shelved with the rest on the north wall and answers to the name of a Mr. Jamb, on the subject of Drafts. It should be tilted and not pulled."
+     "text": "The tenth room is behind the library. Its door is one of the bookcases in the north wall. To open it, find On Drafts by D. Jamb and tilt the book. It should not be pulled out."
     },
     {
      "gap": 8
     },
     {
-     "text": "The master clock was stopped by the resident on a Thursday, at the resident's own request,"
+     "text": "The master clock was stopped on a Thursday, at the resident's own request,"
     },
     {
      "gap": 30
     },
     {
-     "hand": "Ivy - so you can find me if I hide too well.   A.",
+     "hand": "I cut this out so that guests can look for the door themselves.   A.V.",
      "points": 46
     }
    ]
@@ -1256,38 +1170,31 @@
      "gap": 8
     },
     {
-     "text": "Silence is requested. It is usually granted."
+     "text": "Please speak quietly."
     },
     {
      "gap": 4
     },
     {
-     "text": "Books may be borrowed for as long as you like, by anyone who likes."
+     "text": "Books may be borrowed for two weeks."
     },
     {
      "gap": 4
     },
     {
-     "text": "Please return the ladder to where you found it. It will not be there."
+     "text": "Please return the ladder to the end of its rail."
     },
     {
      "gap": 4
     },
     {
-     "text": "Kindly do not lean on the shelves."
+     "text": "Do not lean on the shelves."
     },
     {
      "gap": 4
     },
     {
-     "text": "Guests are always welcome after 9:40."
-    },
-    {
-     "gap": 10
-    },
-    {
-     "small": "The Librarian is out.",
-     "center": true
+     "text": "Guests are welcome on any evening."
     }
    ]
   ]
@@ -1303,14 +1210,14 @@
   "pages": [
    [
     {
-     "title": "APPLAUSE",
+     "title": "ATLASES",
      "points": 46
     },
     {
      "line": true
     },
     {
-     "text": "See CURTAINS.",
+     "text": "An Atlas of the Penthouse. It lies open on its stand.",
      "points": 34
     }
    ],
@@ -1323,7 +1230,7 @@
      "line": true
     },
     {
-     "text": "Tap gently. They exaggerate.",
+     "text": "There is one in the study. Tap the glass before you read it.",
      "points": 34
     }
    ],
@@ -1336,12 +1243,8 @@
      "line": true
     },
     {
-     "text": "One. Lent to Ivy, 1931. Lost Time and How to Get It Back.",
+     "text": "One. Birds of the River Towns. Lent in 1931.",
      "points": 34
-    },
-    {
-     "hand": "No hurry.   A.",
-     "points": 48
     }
    ]
   ]
@@ -1377,30 +1280,26 @@
      "line": true
     },
     {
-     "text": "See under T, for two.",
+     "text": "See GUESTS.",
      "points": 34
     }
    ],
    [
     {
-     "title": "DOORS, ordinary",
+     "title": "DOORS, locks for",
      "points": 46
     },
     {
      "line": true
     },
     {
-     "text": "See the wall.",
+     "text": "See SAFES.",
      "points": 34
-    },
-    {
-     "hand": " ",
-     "points": 48
     }
    ],
    [
     {
-     "title": "DOORS, not ordinary",
+     "title": "DOORS, concealed",
      "points": 46
     },
     {
@@ -1444,7 +1343,7 @@
      "line": true
     },
     {
-     "text": "None. This is odd. See WHO DUSTS?",
+     "text": "The shelves are dusted on Mondays.",
      "points": 34
     }
    ]
@@ -1468,20 +1367,20 @@
      "line": true
     },
     {
-     "text": "Elevator Manners. On the shelf nearest the elevator, as is only polite.",
+     "text": "Elevator Manners. In the case nearest the elevator.",
      "points": 34
     }
    ],
    [
     {
-     "title": "ENDINGS",
+     "title": "ENCYCLOPEDIAS",
      "points": 46
     },
     {
      "line": true
     },
     {
-     "text": "Removed for repair.",
+     "text": "Not kept. The public library has a full set.",
      "points": 34
     }
    ]
@@ -1505,25 +1404,21 @@
      "line": true
     },
     {
-     "text": "One.",
+     "text": "See THURSDAY.",
      "points": 34
     }
    ],
    [
     {
-     "title": "GUESTS, arrived",
+     "title": "GUESTS, past",
      "points": 46
     },
     {
      "line": true
     },
     {
-     "text": "This card has been left blank for some time.",
+     "text": "Their names are in the book in the salon.",
      "points": 34
-    },
-    {
-     "hand": "Hello!",
-     "points": 48
     }
    ],
    [
@@ -1535,7 +1430,7 @@
      "line": true
     },
     {
-     "text": "See HIDE. No: you'll have to look.",
+     "text": "How to Win at Hide and Seek. North wall.",
      "points": 34
     }
    ]
@@ -1552,20 +1447,20 @@
   "pages": [
    [
     {
-     "title": "I.",
+     "title": "INGRAM, R.",
      "points": 46
     },
     {
      "line": true
     },
     {
-     "text": "Stairs I Have Not Taken. Poems. One copy. Shelved wherever A. was last sitting.",
+     "text": "Stairs I Have Not Taken. Poems. One copy, by the reading chair.",
      "points": 34
     }
    ],
    [
     {
-     "title": "IVY",
+     "title": "INVITATIONS",
      "points": 46
     },
     {
@@ -1587,10 +1482,6 @@
     {
      "text": "On Drafts. North wall, fifth case from the door, at the height of the hand. Not to be taken out. Tilt.",
      "points": 34
-    },
-    {
-     "hand": "It swings!",
-     "points": 48
     }
    ]
   ]
@@ -1613,7 +1504,7 @@
      "line": true
     },
     {
-     "text": "Leave them on.",
+     "text": "Please leave them on.",
      "points": 34
     }
    ],
@@ -1626,7 +1517,7 @@
      "line": true
     },
     {
-     "text": "4,112 cards. Removed one at a time.",
+     "text": "The nightly count. 4,112 on the first night.",
      "points": 34
     }
    ],
@@ -1639,12 +1530,8 @@
      "line": true
     },
     {
-     "text": "1 card.",
+     "text": "Latest count: 1.",
      "points": 34
-    },
-    {
-     "hand": "Ours.",
-     "points": 48
     }
    ]
   ]
@@ -1667,20 +1554,20 @@
      "line": true
     },
     {
-     "text": "See CLOCKS.",
+     "text": "The hour at which dinner is served. See THURSDAY.",
      "points": 34
     }
    ],
    [
     {
-     "title": "NOBODY",
+     "title": "NEWSPAPERS",
      "points": 46
     },
     {
      "line": true
     },
     {
-     "text": "The library is much used by Nobody, who is very careful with the bindings.",
+     "text": "Kept for one week.",
      "points": 34
     }
    ]
@@ -1704,20 +1591,20 @@
      "line": true
     },
     {
-     "text": "Not here. Try higher.",
+     "text": "Cut out of The Tower: A History. Kept on a top shelf.",
      "points": 34
     }
    ],
    [
     {
-     "title": "QUIET",
+     "title": "QUARTERLIES",
      "points": 46
     },
     {
      "line": true
     },
     {
-     "text": "Shh.",
+     "text": "Only the current year is kept.",
      "points": 34
     }
    ],
@@ -1730,7 +1617,7 @@
      "line": true
     },
     {
-     "text": "No such room. See JAMB.",
+     "text": "See JAMB.",
      "points": 34
     }
    ]
@@ -1754,7 +1641,7 @@
      "line": true
     },
     {
-     "text": "The painting is not for sale. See CLOCKS for the first part. See LIGHTS, city, for the last.",
+     "text": "Behind the painting in the study. For the first part of the number see CLOCKS. For the last see LIGHTS, city.",
      "points": 34
     }
    ],
@@ -1767,7 +1654,7 @@
      "line": true
     },
     {
-     "text": "A Small Dictionary of Silences. On the window seat, where it can hear.",
+     "text": "A Small Dictionary of Silences. On the window seat.",
      "points": 34
     }
    ],
@@ -1780,7 +1667,7 @@
      "line": true
     },
     {
-     "text": "Going up: 22. Going down: 22. I check.",
+     "text": "The stairs to the upper storey have 22 steps.",
      "points": 34
     }
    ]
@@ -1806,10 +1693,6 @@
     {
      "text": "Dial TIM. That is 846.",
      "points": 34
-    },
-    {
-     "hand": "She is always right.",
-     "points": 48
     }
    ],
    [
@@ -1834,20 +1717,20 @@
      "line": true
     },
     {
-     "text": "See DINNER.",
+     "text": "Dinner at 9:40.",
      "points": 34
     }
    ],
    [
     {
-     "title": "TWO, table for",
+     "title": "TOWER, the",
      "points": 46
     },
     {
      "line": true
     },
     {
-     "text": "See THURSDAY.",
+     "text": "The Tower: A History. One volume.",
      "points": 34
     }
    ]
@@ -1871,20 +1754,20 @@
      "line": true
     },
     {
-     "text": "See VOSS, A.",
+     "text": "The owner of this library.",
      "points": 34
     }
    ],
    [
     {
-     "title": "WHO DUSTS?",
+     "title": "WEATHER",
      "points": 46
     },
     {
      "line": true
     },
     {
-     "text": "This card is very clean.",
+     "text": "See TELEPHONE.",
      "points": 34
     }
    ],
@@ -1897,25 +1780,21 @@
      "line": true
     },
     {
-     "text": "A Field Guide to Lit Windows. On the big table. Take the magnifier.",
+     "text": "A Field Guide to Lit Windows. On the big table, with the magnifier.",
      "points": 34
     }
    ],
    [
     {
-     "title": "YOU",
+     "title": "YEARBOOKS",
      "points": 46
     },
     {
      "line": true
     },
     {
-     "text": "New card. Typed this evening.",
+     "text": "Not kept.",
      "points": 34
-    },
-    {
-     "hand": "Welcome.",
-     "points": 48
     }
    ]
   ]
@@ -1972,12 +1851,8 @@
      "gap": 8
     },
     {
-     "hand": "Ivy: just dial her name.  4-8-9",
+     "hand": "Mrs. Harlow   489",
      "points": 50
-    },
-    {
-     "hand": "(leave it ringing)",
-     "points": 44
     }
    ]
   ]
@@ -2001,7 +1876,7 @@
      "center": true
     },
     {
-     "text": "\"We remember so you may forget.\"",
+     "text": "Safes opened, serviced and moved",
      "center": true
     },
     {
@@ -2032,7 +1907,7 @@
      "line": true
     },
     {
-     "text": "Hear tonight's BEDTIME STORY by telephone. A new one every night, and the same one if you ask.",
+     "text": "Hear tonight's BEDTIME STORY by telephone. There is a new one every night.",
      "points": 44
     },
     {
@@ -2061,10 +1936,7 @@
   "pages": [
    [
     {
-     "text": "Arcade high score line: 278. Ask who is first."
-    },
-    {
-     "text": "(I know who is first.)"
+     "text": "The arcade reads out its high scores by telephone. Dial 278."
     }
    ]
   ]
@@ -2105,9 +1977,8 @@
      "gap": 8
     },
     {
-     "hand": "One left. That is the last number I need.",
-     "points": 56,
-     "color": "7a2a22"
+     "hand": "Windows left at midnight",
+     "points": 56
     }
    ]
   ]
@@ -2134,10 +2005,10 @@
      "center": true
     },
     {
-     "hand": "Ivy",
-     "points": 96,
-     "color": "f0e2b0",
-     "center": true
+     "gap": 60
+    },
+    {
+     "line": true
     },
     {
      "text": "at dinner",
@@ -2156,7 +2027,7 @@
      "center": true
     },
     {
-     "small": "Black tie, or whatever you were wearing.",
+     "small": "Black tie",
      "center": true
     }
    ]
@@ -2192,7 +2063,7 @@
       ],
       [
        "Delivery",
-       "none"
+       "April 3"
       ],
       [
        "Fitted by",
@@ -2204,14 +2075,7 @@
      "gap": 6
     },
     {
-     "text": "Dear customer, we regret that we cannot install these \"in other people's windows\" without other people."
-    },
-    {
-     "gap": 6
-    },
-    {
-     "hand": "Then I will do ours.",
-     "points": 54
+     "text": "Dear customer, we cannot fit bulbs in buildings that you do not own. We have returned your deposit."
     }
    ]
   ]
@@ -2235,7 +2099,7 @@
      "points": 64
     },
     {
-     "small": "Two out on 58th Street. Vacation?"
+     "small": "Two out on 58th Street."
     }
    ],
    [
@@ -2248,7 +2112,7 @@
      "points": 64
     },
     {
-     "small": "The whole west side at once. I telephoned. It rang."
+     "small": "The west side went out between two counts. I telephoned three numbers there. None of them answered."
     }
    ],
    [
@@ -2261,7 +2125,7 @@
      "points": 64
     },
     {
-     "small": "I keep the clocks at 9:40 so nobody will be late."
+     "small": "All the clocks are kept at 9:40."
     }
    ]
   ]
@@ -2281,16 +2145,12 @@
      "center": true
     },
     {
-     "hand": "Window end:  Ivy",
+     "hand": "Window end:  guest",
      "points": 62
     },
     {
      "hand": "Door end:  me",
      "points": 62
-    },
-    {
-     "hand": "(so I can see the elevator)",
-     "points": 48
     }
    ]
   ]
@@ -2313,14 +2173,14 @@
      "line": true
     },
     {
-     "text": "The utility reports no fault. \"The power is all there,\" said a spokesman. \"It is the people who have gone off.\"",
+     "text": "The power company found no fault in the lines on Tuesday. \"Current is reaching every building,\" said a spokesman.",
      "points": 42
     },
     {
      "gap": 6
     },
     {
-     "text": "Residents are asked to leave one lamp burning, so that we can see who we are talking to.",
+     "text": "Residents who have lost their lights are asked to telephone the company.",
      "points": 42
     }
    ]
@@ -2336,13 +2196,12 @@
   "pages": [
    [
     {
-     "hand": "Darling A., of course I'll come. Leave a light on and I'll know which window.",
+     "hand": "I will come on Thursday. Please leave a light on so that I know which window is yours.",
      "points": 62
     },
     {
-     "hand": "Ivy",
-     "points": 80,
-     "color": "7a2a22"
+     "hand": "Edith",
+     "points": 80
     }
    ]
   ]
@@ -2357,37 +2216,37 @@
   "pages": [
    [
     {
-     "text": "Dear Ivy,"
+     "text": "Dear Edith,"
     },
     {
      "gap": 16
     },
     {
-     "text": "It is Thursday again."
+     "text": "I am glad that you can come."
     },
     {
      "gap": 16
     },
     {
-     "text": "Dear Ivy,"
+     "text": "Dear Edith,"
     },
     {
      "gap": 16
     },
     {
-     "text": "I have moved the clocks back so that you"
+     "text": "Thank you for your card. Please come at 9:40, or"
     },
     {
      "gap": 16
     },
     {
-     "text": "Dear Ivy,"
+     "text": "Dear Edith,"
     },
     {
      "gap": 16
     },
     {
-     "text": "Do you remember the draft in the library? I fixed it. I put a room there."
+     "text": "Do you remember the draft in the library? I have had it fixed. There is a room behind that wall."
     }
    ]
   ]
@@ -2413,7 +2272,7 @@
      "center": true
     },
     {
-     "small": "The camera was not moved.",
+     "small": "All taken with the same camera and lens.",
      "center": true
     }
    ]

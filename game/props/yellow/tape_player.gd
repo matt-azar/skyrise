@@ -1,6 +1,6 @@
 extends YellowProp
 ## A cassette player with a recorded tour of the suite for prospective tenants. It can be
-## carried along, and it is sure of itself.
+## carried along.
 
 const LINES := 9
 const GAP := 3.2
@@ -21,7 +21,7 @@ func _ready() -> void:
 	remember()
 	_model = pivot(Vector3.ZERO)
 	_build(_model)
-	_handle = handle("Take the tour", Vector3(0.24, 0.1, 0.16), Vector3(0, 0.04, 0), _take)
+	_handle = handle("Take the tape player", Vector3(0.24, 0.1, 0.16), Vector3(0, 0.04, 0), _take)
 	every(3.0, _tidy)
 
 
@@ -70,7 +70,7 @@ func toggle() -> void:
 
 
 func _describe() -> void:
-	_item.verb = "Stop" if playing else ("Play" if line > 0 else "Play")
+	_item.verb = "Stop" if playing else "Play"
 	var hands := _item.get_parent() as Hands
 	if hands != null:
 		hands.describe()

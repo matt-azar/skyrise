@@ -41,6 +41,8 @@ A floor needs baking again after a change to its data, to `floor.tscn`, or to an
 
 `scripts/bench --parts=ROUTE` (with `--graphics=low` to try that choice) stands at each point of one route and times the card with lamps, reflections, props and lighting switched off in turn. Use it to find what a slow place spends its time on. A route with a `station`, and a `call` on its prop, measures something seen only from a seat, such as `julius_caesar_swim`.
 
+Add `--lamps` after `--graphics=low` or `medium` to draw the baked lamps anyway, as High does. That shows what `LampLight` saves, and `scripts/shots` takes it too, to compare the look.
+
 If a route is too slow, look at these first:
 
 | Sign | Usual fix |

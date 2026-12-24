@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a9d75bce9b53ece6519a7f8edbc27d2a as 0563385d5738b10442b3182267a41f87
+
+[ext_resource type="Script" path="res://game/props/restaurant/cellar/chalk.gd" id="ext_1"]
+
+[node name="RestCellarChalk" type="StaticBody3D" unique_id=136663784]
+script = ExtResource("ext_1")

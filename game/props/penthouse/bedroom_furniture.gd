@@ -7,46 +7,46 @@ extends PenthouseRoom
 ## Each drawer: middle of its front, size, line on opening, what is inside.
 const LAYOUTS: Dictionary[String, Array] = {
 	"nightstand": [
-		[Vector3(0, 0.44, 0.2), Vector3(0.44, 0.13, 0.3), "Matches, a pencil, and a list of numbers, each a little smaller than the last.", "matches"],
-		[Vector3(0, 0.28, 0.2), Vector3(0.44, 0.15, 0.3), "Candles, for when the power goes. It never has.", "candles"],
+		[Vector3(0, 0.44, 0.2), Vector3(0.44, 0.13, 0.3), "Matches, a pencil and a list of numbers.", "matches"],
+		[Vector3(0, 0.28, 0.2), Vector3(0.44, 0.15, 0.3), "Candles.", "candles"],
 	],
 	"nightstand_far": [
-		[Vector3(0, 0.44, 0.2), Vector3(0.44, 0.13, 0.3), "Empty, and lined with fresh paper.", "paper"],
-		[Vector3(0, 0.28, 0.2), Vector3(0.44, 0.15, 0.3), "Empty too. This side is being kept.", "paper"],
+		[Vector3(0, 0.44, 0.2), Vector3(0.44, 0.13, 0.3), "The drawer is empty. It is lined with fresh paper.", "paper"],
+		[Vector3(0, 0.28, 0.2), Vector3(0.44, 0.15, 0.3), "This drawer is empty too.", "paper"],
 	],
 	"nightstand_guest": [
 		[Vector3(0, 0.44, 0.2), Vector3(0.44, 0.13, 0.3), "Lavender, writing paper and a new pencil.", "stationery"],
 		[Vector3(0, 0.28, 0.2), Vector3(0.44, 0.15, 0.3), "A pair of slippers, still in tissue.", "tissue"],
 	],
 	"dresser": [
-		[Vector3(-0.38, 0.8, 0.25), Vector3(0.72, 0.19, 0.36), "Gloves. Nine left hands.", "gloves"],
-		[Vector3(0.38, 0.8, 0.25), Vector3(0.72, 0.19, 0.36), "Handkerchiefs, ironed into quarters. A.V., A.V., A.V.", "squares"],
-		[Vector3(-0.38, 0.575, 0.25), Vector3(0.72, 0.22, 0.36), "Sweaters, and a cake of cedar.", "sweaters"],
-		[Vector3(0.38, 0.575, 0.25), Vector3(0.72, 0.22, 0.36), "Shirts, folded by somebody with time.", "shirts"],
+		[Vector3(-0.38, 0.8, 0.25), Vector3(0.72, 0.19, 0.36), "Nine gloves, all for the left hand.", "gloves"],
+		[Vector3(0.38, 0.8, 0.25), Vector3(0.72, 0.19, 0.36), "Ironed handkerchiefs, embroidered A.V.", "squares"],
+		[Vector3(-0.38, 0.575, 0.25), Vector3(0.72, 0.22, 0.36), "Sweaters and a block of cedar.", "sweaters"],
+		[Vector3(0.38, 0.575, 0.25), Vector3(0.72, 0.22, 0.36), "Folded shirts.", "shirts"],
 		[Vector3(-0.38, 0.32, 0.25), Vector3(0.72, 0.25, 0.36), "Spare blankets.", "blankets"],
-		[Vector3(0.38, 0.32, 0.25), Vector3(0.72, 0.25, 0.36), "Light bulbs. Dozens. One has been used.", "bulbs"],
+		[Vector3(0.38, 0.32, 0.25), Vector3(0.72, 0.25, 0.36), "Boxes of light bulbs.", "bulbs"],
 	],
 	"dresser_guest": [
-		[Vector3(-0.38, 0.8, 0.25), Vector3(0.72, 0.19, 0.36), "Empty, for Ivy.", "paper"],
-		[Vector3(0.38, 0.8, 0.25), Vector3(0.72, 0.19, 0.36), "One glove, right hand.", "glove"],
-		[Vector3(-0.38, 0.575, 0.25), Vector3(0.72, 0.22, 0.36), "Empty, for Ivy.", "paper"],
+		[Vector3(-0.38, 0.8, 0.25), Vector3(0.72, 0.19, 0.36), "The drawer is empty.", "paper"],
+		[Vector3(0.38, 0.8, 0.25), Vector3(0.72, 0.19, 0.36), "One glove, for the right hand.", "glove"],
+		[Vector3(-0.38, 0.575, 0.25), Vector3(0.72, 0.22, 0.36), "The drawer is empty.", "paper"],
 		[Vector3(0.38, 0.575, 0.25), Vector3(0.72, 0.22, 0.36), "Towels, tied with ribbon.", "squares"],
-		[Vector3(-0.38, 0.32, 0.25), Vector3(0.72, 0.25, 0.36), "Blankets, in case it is cold up here.", "blankets"],
-		[Vector3(0.38, 0.32, 0.25), Vector3(0.72, 0.25, 0.36), "Empty. Something has been lifted out lately. The paper is creased.", "paper"],
+		[Vector3(-0.38, 0.32, 0.25), Vector3(0.72, 0.25, 0.36), "Blankets.", "blankets"],
+		[Vector3(0.38, 0.32, 0.25), Vector3(0.72, 0.25, 0.36), "The drawer is empty. The lining paper is creased.", "paper"],
 	],
 	"vanity": [
-		[Vector3(-0.47, 0.63, 0.2), Vector3(0.32, 0.13, 0.3), "Powder, combs, and a ticket stub for two.", "powder"],
-		[Vector3(0.47, 0.63, 0.2), Vector3(0.32, 0.13, 0.3), "Collar pins and cuff links. All of them are pairs.", "links"],
+		[Vector3(-0.47, 0.63, 0.2), Vector3(0.32, 0.13, 0.3), "Powder, combs and two ticket stubs.", "powder"],
+		[Vector3(0.47, 0.63, 0.2), Vector3(0.32, 0.13, 0.3), "Collar pins and cuff links.", "links"],
 		[Vector3(-0.47, 0.47, 0.2), Vector3(0.32, 0.17, 0.3), "Silk scarves, rolled.", "scarves"],
 		[Vector3(0.47, 0.47, 0.2), Vector3(0.32, 0.17, 0.3), "An empty box that held a necklace.", "case"],
 	],
 	"writing": [
-		[Vector3(0, 0.67, 0.24), Vector3(0.6, 0.09, 0.34), "Drafts.", "drafts"],
+		[Vector3(0, 0.67, 0.24), Vector3(0.6, 0.09, 0.34), "Unfinished letters.", "drafts"],
 	],
 	"washstand": [
 		[Vector3(-0.55, 0.62, 0.27), Vector3(0.5, 0.14, 0.36), "Soap, eleven cakes.", "soap"],
-		[Vector3(0, 0.62, 0.27), Vector3(0.5, 0.14, 0.36), "Combs, cotton and a spare toothbrush, labeled Ivy.", "powder"],
-		[Vector3(0.55, 0.62, 0.27), Vector3(0.5, 0.14, 0.36), "Face towels, warm from the pipes.", "squares"],
+		[Vector3(0, 0.62, 0.27), Vector3(0.5, 0.14, 0.36), "Combs, cotton and a spare toothbrush, still in its box.", "powder"],
+		[Vector3(0.55, 0.62, 0.27), Vector3(0.5, 0.14, 0.36), "Face towels. The hot pipe runs behind the drawer.", "squares"],
 	],
 }
 

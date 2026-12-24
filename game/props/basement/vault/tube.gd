@@ -5,11 +5,11 @@ extends Prop
 
 const REPLIES: Array[String] = [
 	"The slip reads: Received. Please sit down.",
-	"The slip reads: We have no window 7.",
-	"The slip reads: Funds are sufficient. Which funds?",
-	"The slip reads: Who is this? Where is Dora?",
-	"The slip reads: Stop sending empties. They are not empty.",
-	"The slip reads: Closed. Same as every day.",
+	"The slip reads: Window 7 is closed today.",
+	"The slip reads: Funds are sufficient.",
+	"The slip reads: Please sign the form and send it again.",
+	"The slip reads: Please do not send empty carriers.",
+	"The slip reads: Closed at three o'clock.",
 ]
 const TRAVEL := 2.6
 const THINKS := 7.0
@@ -75,7 +75,7 @@ func _send() -> void:
 		there._leave()
 	await get_tree().create_timer(TRAVEL, false).timeout
 	_arrive("back")
-	Captions.say(self, "Something drops into the tube.", 2.0)
+	Captions.say(self, "The carrier has come back.", 2.0)
 
 
 func _arrive(as_state: String) -> void:

@@ -59,4 +59,4 @@ func _tap(_player: Player) -> void:
 	_shaking = create_tween()
 	for swing: float in [0.05, -0.035, 0.02, -0.01, 0.0]:
 		_shaking.tween_property(_arm, "rotation:z", swing, 0.09)
-	Captions.say(self, "29.92 inches, and steady.")
+	Captions.say(self, "29.92 inches. The needle is steady.")

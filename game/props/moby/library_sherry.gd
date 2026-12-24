@@ -25,11 +25,11 @@ func restore(state: Variant) -> void:
 
 func _take(player: Player) -> void:
 	if player.camera.global_position.y - global_position.y < -0.85:
-		Captions.say(self, "Too high. The ladder would reach.")
+		Captions.say(self, "The bottle is too high to reach. There is a ladder.")
 		return
 	var held := Held.new(&"pale_sherry", "Pale sherry", Vector3(0.09, 0.27, 0.09))
 	held.verb = "Read the label"
-	held.on_use = func(_by: Player) -> void: Captions.say(held, "PALE. For the Sub-Sub. Shelved under Sundries.")
+	held.on_use = func(_by: Player) -> void: Captions.say(held, "Pale sherry, for the Sub-Sub-Librarian.")
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.05, 0.2, -0.1)), Vector3(0.22, -0.36, -0.5))
 	var mesh := MeshInstance3D.new()
 	mesh.mesh = preload("res://game/props/moby/library_glasses.gd").bottle()

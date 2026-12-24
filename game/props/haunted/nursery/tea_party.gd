@@ -1,8 +1,7 @@
 class_name HauntedTeaParty
 extends HauntedNursery
-## Five at tea, and a chair with your name on the card. One of the dolls has
-## your place, and gives it up if asked. The cups empty while nobody looks.
-## Your chair is at +Z, facing the table.
+## Five at tea, and a chair for a guest. One of the dolls has the
+## place, and gives it up if asked. The cups are empty after a while. Your chair is at +Z, facing the table.
 
 const HIGH := 0.6
 const WIDE := 0.58
@@ -27,7 +26,6 @@ var _ask: Interactable
 var _drink: Interactable
 var _pot: Node3D
 var _pouring := false
-var _cups := 0
 var _talk := 0
 
 
@@ -51,27 +49,11 @@ func _ready() -> void:
 	_seat.size = Vector3(0.5, 1.0, 0.5)
 	add_child(_seat)
 	_ask = handle("Ask her to move", Vector3(0.36, 0.62, 0.3), Vector3(0, 0.78, 0.96), func(_by: Player) -> void:
-		sound(N + "mama", Vector3(0, 0.8, 0.9), -12.0)
-		say("She looks at you, then at the card. She goes.")
 		_seat_her(true))
 	_drink = handle("Drink your tea", Vector3(0.12, 0.1, 0.12), _cup_at(4) + Vector3(0, 0.05, 0), _sip)
 	handle("Pour the tea", Vector3(0.26, 0.2, 0.18), Vector3(0, HIGH + 0.1, 0), func(_by: Player) -> void: pour())
 	_seat_her(false)
-	HauntedHouse.behind_back(self, 3.5, Vector3(0, HIGH + 0.1, 0), _unwatched)
-	set_process(true)
-
-
-func _process(_delta: float) -> void:
-	if away() > 9.0:
-		return
-	var camera := get_viewport().get_camera_3d()
-	if camera == null or is_watched(Vector3(0, HIGH + 0.25, 0)):
-		return
-	var there := house()
-	if there != null and there.is_at_peace():
-		return
-	for doll: HauntedDoll in _guests + ([_usurper] as Array[HauntedDoll]):
-		doll.look_toward(camera.global_position)
+	HauntedHouse.behind_back(self, 60.0, Vector3(0, HIGH + 0.1, 0), _unwatched)
 
 
 func pour() -> void:
@@ -99,34 +81,27 @@ func pour() -> void:
 	var home := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
 	home.tween_property(_pot, ^"position", Vector3(0, HIGH + 0.005, 0), 0.6)
 	home.tween_property(_pot, ^"rotation", Vector3(0, 0.6, 0), 0.6)
-	_cups += 1
 	_pouring = false
-	if _cups == 1:
-		say("Hot. You did not see anybody boil a kettle.")
 
 
 func _sip(_by: Player) -> void:
 	if not _full[4]:
-		say("Empty. There is a lip print, very small.")
+		say("The cup is empty.")
 		return
 	sound("slurp", _cup_at(4), -14.0, 1.2)
 	_fill(4, false)
-	say(["Peppermint, and dust.", "Sweet. Somebody remembered how you take it.", "Lavender. The dolls wait for you to finish."][_talk % 3])
+	say(["Peppermint tea.", "It has sugar in it.", "Lavender tea."][_talk % 3])
 	_talk += 1
 
 
 func _unwatched() -> void:
 	if away() > 12.0 or _pouring:
 		return
-	var drunk := false
 	for i: int in SEATS.size():
 		if _full[i]:
-			drunk = true
 			_fill(i, false)
-	if drunk:
-		sound("hotel_china", Vector3(0, HIGH, 0), -18.0, 1.3)
-	if is_moved and _seat.sitter == null and away() > 2.4:
-		_seat_her(false) # And she is back.
+	if is_moved and _seat.sitter == null and away() > 4.0:
+		_seat_her(false)
 
 
 func _seat_her(moved: bool) -> void:
@@ -178,7 +153,7 @@ func _lay(root: Node3D) -> void:
 	var card := pivot(Vector3(0.14, HIGH + 0.02, 0.46), root)
 	card.rotation = Vector3(-0.3, 0.12, 0)
 	box(Vector3(0.09, 0.04, 0.002), Vector3.ZERO, "#efe6d0 r0.8", card)
-	var name_card := words("You", 0.026, Vector3(0.1405, HIGH + 0.0205, 0.4615), Color("2a2230"), "script")
+	var name_card := words("Guest", 0.026, Vector3(0.1405, HIGH + 0.0205, 0.4615), Color("2a2230"), "script")
 	name_card.rotation = Vector3(-0.3, 0.12, 0)
 	_pot = pivot(Vector3(0, HIGH + 0.005, 0))
 	_pot.rotation.y = 0.6

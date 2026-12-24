@@ -10,7 +10,7 @@ func _ready() -> void:
 		var hands := Hands.of(player)
 		if hands.item != null and String(hands.item.id).begins_with("gym_"):
 			sound("carton_open", Vector3(0, 0.8, 0), -10.0, 1.2)
-			Captions.say(self, "The %s goes in the box. Somebody will come." % hands.item.title.to_lower())
+			Captions.say(self, "The %s goes in the box." % hands.item.title.to_lower())
 			hands.discard()
 			return
 		var things: Array = GymBaths.data().lost

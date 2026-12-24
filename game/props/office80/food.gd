@@ -4,15 +4,14 @@ extends Held
 ## Gene's sandwich, Ivy's pie, a can of soda.
 
 const SHADES: Array[String] = ["#ecd9b0", "#e4c48c", "#cc9448", "#9c5f26", "#5a3214", "#1a120e"]
-const TOASTED: Array[String] = ["Bread. Soft, white, faintly square.", "Warm bread, technically.", "Golden. This is why toasters exist.",
-	"Dark and loud.", "Mostly crust now.", "Burnt. Exactly as the dial promised."]
+const TOASTED: Array[String] = ["Plain white bread.", "It is warm and still soft.", "Good toast.",
+	"It is dark and very crisp.", "It tastes burnt at the edges.", "It is burnt."]
 const SODA := "#b02820 r0.25 m0.3"
 
 var _bits: Array[MeshInstance3D] = []
 var _eaten := 0
 var _line := ""
 var _sound := "office80_chew"
-var _rest := ""
 ## Sips, for a can, which shows no change.
 var _sips := 0
 
@@ -49,7 +48,7 @@ static func slice_mesh(shade: int, quarter := 4) -> ArrayMesh:
 
 static func sandwich() -> Office80Food:
 	var food := Office80Food.new(&"office80_sandwich", "Gene's sandwich", Vector3(0.11, 0.04, 0.11))
-	food._line = "Ham, cheese, and no regrets. Thank you, Gene."
+	food._line = "Ham, cheese and mustard."
 	for i: int in 4:
 		var bit := MeshInstance3D.new()
 		var way := Vector2(-0.027 if i % 2 == 0 else 0.027, -0.027 if i < 2 else 0.027)
@@ -67,8 +66,7 @@ static func sandwich() -> Office80Food:
 
 static func pie() -> Office80Food:
 	var food := Office80Food.new(&"office80_pie", "Slice of pie", Vector3(0.11, 0.05, 0.13))
-	food._line = "Apple. Still warm, in a cold box."
-	food._rest = "It was the last slice. It was the only slice."
+	food._line = "Apple pie, with cinnamon."
 	for i: int in 4: # From the point back to the crust.
 		var near := 0.13 * i / 4.0
 		var far := 0.13 * (i + 1) / 4.0
@@ -112,7 +110,7 @@ static func soda() -> Office80Food:
 	food.add_child(label)
 	food._sips = 5
 	food._sound = "slurp"
-	food._line = "Ice cold. The bubbles are in no hurry."
+	food._line = "It is cold and very sweet."
 	food._finish_food(Transform3D(Basis.from_euler(Vector3(0.15, -0.15, 0)), Vector3(0.16, -0.25, -0.4)))
 	food.verb = "Open"
 	return food
@@ -146,7 +144,5 @@ func _bite(player: Player) -> void:
 	data["bitten"] = true
 	_bits[_eaten - 1].hide()
 	if _eaten >= _bits.size():
-		if not _rest.is_empty():
-			Captions.say(player, _rest)
 		Facts.put("office80.snacks_eaten", int(Facts.value("office80.snacks_eaten", 0)) + 1)
 		Hands.of(player).discard()

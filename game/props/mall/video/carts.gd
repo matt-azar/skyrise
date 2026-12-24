@@ -56,7 +56,7 @@ static func hold(id: String) -> Held:
 	held.on_use = func(player: Player) -> void:
 		Sounds.play(player.camera, "mall_v_blow", Vector3(0, -0.05, -0.3), -6.0, randf_range(0.95, 1.1))
 		held.data["clean"] = true
-		Captions.say(player, ["Dust. Some of it is glitter.", "The oldest repair there is.", "It never says to do this on the label."].pick_random())
+		Captions.say(player, "The contacts are clean.")
 		var tween := held.create_tween()
 		tween.tween_property(held, "rotation:x", 0.5, 0.15)
 		tween.tween_property(held, "rotation:x", 0.0, 0.3)

@@ -1,6 +1,6 @@
 extends Prop
-## Checkers against nobody. The player has the orange pieces. The blue ones only
-## move while nobody is looking at the board.
+## Checkers. The player has the orange pieces. The blue ones move while the player
+## looks away.
 
 const SIDE := 0.055
 const TOP := 0.045
@@ -143,7 +143,7 @@ static func _worth(on: Array, side: int, depth: int) -> float:
 	return best
 
 
-## Nobody makes a move.
+## The blue side makes a move.
 func their_move() -> void:
 	var best: Array = []
 	var most := -INF
@@ -153,14 +153,14 @@ func their_move() -> void:
 			most = worth
 			best = path
 	if best.is_empty():
-		_end("You win. Nobody minds.")
+		_end("You win.")
 		return
 	board = after(board, best)
 	my_turn = true
 	sound("tv_attic_piece", Vector3(0, TOP, 0), -4.0, randf_range(0.9, 1.05))
 	_lay_out()
 	if moves(board, 1).is_empty():
-		_end("Nobody wins.")
+		_end("You lose.")
 
 
 func _end(words_said: String) -> void:
@@ -215,14 +215,14 @@ func _choose() -> void:
 		set_up()
 		return
 	if not my_turn:
-		Captions.say(self, "It won't move while you watch.", 2.5)
+		Captions.say(self, "It's the other side's turn. Press [Q] to look away.", 2.5)
 		return
 	if board[square] > 0 and not _must_go_on:
 		_picked = square if _picked != square else -1
 		if _picked >= 0 and not moves(board, 1).any(func(path: Array) -> bool: return path[0] == _picked):
 			_picked = -1
 			var jumping := moves(board, 1).any(func(path: Array) -> bool: return absi(path[1] - path[0]) > 9)
-			Captions.say(self, "You have to take that jump." if jumping else "That one is stuck.", 2.0)
+			Captions.say(self, "You have to take that jump." if jumping else "That piece can't move.", 2.0)
 	elif _picked >= 0:
 		move_to(square)
 	_show()
@@ -246,7 +246,7 @@ func _process(delta: float) -> void:
 			their_move()
 
 
-## Looks out of the window for a moment, to be polite.
+## Looks out of the window for a moment.
 func _glance(delta: float) -> void:
 	var was := _away
 	_away = maxf(_away - delta, 0.0)
@@ -315,5 +315,5 @@ func _show() -> void:
 		if i < targets.size():
 			_marks[i].position = _place(targets[i]) + Vector3.UP * 0.003
 	if using:
-		var turn := "[Space]  Play again" if over else ("[Space]  Pick and place" if my_turn else "[Q]  Look away, so it can move")
+		var turn := "[Space]  Play again" if over else ("[Space]  Pick and place" if my_turn else "[Q]  Look away")
 		_station.say_hint(turn + "     [Esc]  Get up")

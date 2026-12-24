@@ -46,7 +46,6 @@ def moby_town_snap(): return mix(0.5, (0, decay(band(noise(0.05), 1500, 9000), 0
 def moby_town_knock(): return room(mix(0.75, *[(t, thud(135, 0.16, 0.7) + ring(290, HOLLOW, 0.16), 1) for t in (0, 0.19, 0.4)]), 0.4, 0.15)
 def moby_town_nib(): return shape(band(noise(0.07), 2500, 7500) * slide(1, 0.3, 0.07), 0.004, 0.03)
 def moby_town_flourish(): return mix(1.3, *[(t, shape(band(noise(s), 2200, 7000) * (0.6 + 0.4 * np.sin(2 * np.pi * 24 * times(s))), 0.02, 0.05), l) for t, s, l in ((0, 0.22, 0.7), (0.26, 0.16, 0.8), (0.45, 0.3, 0.9), (0.82, 0.38, 1))])
-def moby_town_chalk(): return mix(1.1, *[(i * 0.17 + dice.uniform(0, 0.03), shape(band(noise(0.11), 1700, 5200) * (0.5 + 0.5 * np.sin(2 * np.pi * 210 * times(0.11))), 0.004, 0.04), dice.uniform(0.6, 1)) for i in range(6)])
 def moby_town_letter(): return mix(0.6, (0, shape(band(noise(0.28), 1200, 6500) * slide(0.3, 1, 0.28), 0.05, 0.05), 0.5), (0.4, thud(170, 0.12, 0.9), 0.4))
 def moby_town_heave(): return mix(1.1, (0, squeak(150, 210, 0.5, 15), 0.5), (0.45, thud(95, 0.3, 0.9), 0.9), (0.6, ring(420, HOLLOW, 0.2), 0.3))
 def moby_town_thump(): return room(mix(0.5, (0, thud(72, 0.36, 0.7), 1), (0.03, ring(180, HOLLOW, 0.3), 0.5)), 0.4, 0.15)

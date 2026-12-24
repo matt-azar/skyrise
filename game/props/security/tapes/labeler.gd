@@ -4,7 +4,7 @@ extends Prop
 
 const LONGEST := 14
 const MOUTH := Vector3(-0.3, 0.872, 0.0)
-const HINT := "Type.     [Enter]  %s     [Backspace]  Spoil one letter"
+const HINT := "Type.     [Enter]  %s     [Backspace]  Delete a letter"
 
 var strip := ""
 var stuck: Array[String] = []
@@ -74,7 +74,7 @@ func stick(player: Player) -> void:
 	if not SecurityTapes.id_of(tape).is_empty():
 		SecurityTapes.relabel(self, tape, strip)
 		_station.leave()
-		Captions.say(self, "It says so now.")
+		Captions.say(self, "The label is on the tape.")
 	else:
 		stuck.append(strip)
 		if stuck.size() > 4:

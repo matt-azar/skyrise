@@ -1,5 +1,5 @@
 class_name GymReception
-## What the parts of the lobby share: its words, who is looking, and paper things to carry.
+## What the parts of the lobby share: its words, and paper things to carry.
 
 ## Bright even where there is little to mirror.
 const CHROME := "#d3d7db r0.2 m0.55"
@@ -18,17 +18,6 @@ static func data() -> Dictionary:
 static func distance(from: Node3D) -> float:
 	var player := from.get_tree().get_first_node_in_group(&"player") as Node3D
 	return player.global_position.distance_to(from.global_position) if player != null else INF
-
-
-## True if the player could see a change at a point, given from the prop's origin.
-static func is_watched(from: Node3D, at: Vector3) -> bool:
-	var point := from.to_global(at)
-	var camera := from.get_viewport().get_camera_3d()
-	if camera == null or not camera.is_position_in_frustum(point):
-		return false
-	var query := PhysicsRayQueryParameters3D.create(camera.global_position, point, 1)
-	var hit := camera.get_world_3d().direct_space_state.intersect_ray(query)
-	return hit.is_empty() or (hit.position as Vector3).distance_to(point) < 0.8
 
 
 ## The clock on the wall, some minutes from now: "9:58".
@@ -80,7 +69,7 @@ static func bust(pose: int) -> PackedVector2Array:
 		2: # In a swimming cap, with goggles pushed up
 			points.append_array([Vector2(-0.12, 0.4), Vector2(-0.2, 0.52), Vector2(-0.22, 0.68), Vector2(-0.27, 0.72), Vector2(-0.27, 0.81), Vector2(-0.2, 0.83), Vector2(-0.12, 0.93), Vector2(0, 0.96),
 					Vector2(0.12, 0.93), Vector2(0.2, 0.83), Vector2(0.27, 0.81), Vector2(0.27, 0.72), Vector2(0.22, 0.68), Vector2(0.2, 0.52), Vector2(0.12, 0.4)])
-		3: # Moved
+		3: # Leaning
 			points.append_array([Vector2(-0.02, 0.4), Vector2(-0.08, 0.5), Vector2(-0.06, 0.68), Vector2(0.03, 0.85), Vector2(0.15, 0.93), Vector2(0.27, 0.92),
 					Vector2(0.36, 0.82), Vector2(0.38, 0.66), Vector2(0.33, 0.5), Vector2(0.22, 0.41), Vector2(0.2, 0.36)])
 	points.append_array([Vector2(0.16, 0.31), Vector2(0.34, 0.24), Vector2(0.44, 0.14), Vector2(0.46, 0)])

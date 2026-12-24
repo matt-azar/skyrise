@@ -5,7 +5,6 @@ render_mode unshaded;
 
 uniform float deep = 5.0;
 uniform float half_wide = 0.48;
-uniform float opened = 0.0; // The eyes at the bottom.
 varying vec3 place;
 varying vec3 eye;
 
@@ -29,14 +28,7 @@ void fragment() {
 	float dark = exp(at.y * 1.1);
 	vec3 color;
 	if (reach == far.y) {
-		vec2 spot = at.xz * 3.0;
-		float look = 0.0;
-		for (int i = -1; i <= 1; i += 2) {
-			vec2 off = spot - vec2(float(i) * 0.32, 0.2);
-			float blink = step(0.06, fract(TIME * 0.21));
-			look += smoothstep(0.17, 0.12, length(off * vec2(1.0, 1.7 / max(blink, 0.05)))) * smoothstep(0.02, 0.05, abs(off.x));
-		}
-		color = vec3(0.004) + vec3(0.75, 0.62, 0.2) * look * opened;
+		color = vec3(0.004);
 	} else {
 		bool side = reach == far.x;
 		vec2 wall = vec2(side ? at.z : at.x, at.y) * vec2(4.5, 13.0);

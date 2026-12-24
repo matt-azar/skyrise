@@ -1,6 +1,6 @@
 class_name BarNeon
 extends BarLight
-## "The Eleventh Frame" in bent glass, with a pin and a starburst. One letter has never been quite right.
+## "The Eleventh Frame" in bent glass, with a pin and a starburst. One letter flickers.
 ##
 ## The origin is at the bottom middle of the panel, against the wall.
 

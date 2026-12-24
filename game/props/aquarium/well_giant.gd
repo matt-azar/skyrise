@@ -1,7 +1,7 @@
 class_name WellGiant
 extends MeshInstance3D
 ## What lives under the Well. Only ever seen in parts, because the lamp reaches
-## a few meters and it is thirty-four long. It passes. It never comes closer.
+## a few meters and it is thirty-four long. It passes and never comes closer.
 
 signal gone
 
@@ -15,19 +15,17 @@ var passing := false
 ## The middle of its path, the way it goes there, and how the path bends. From
 ## the Well's axis at level 4.
 const PASSES: Array[Dictionary] = [
-	{"at": Vector3(0, -39.6, -5.3), "yaw": -90.0, "turn": -0.02, "eye": true}, # Left to right, ahead.
-	{"at": Vector3(0, -38.9, -5.0), "yaw": 90.0, "turn": 0.03, "eye": true}, # Right to left.
-	{"at": Vector3(-5.0, -39.8, -1.5), "yaw": -20.0, "turn": 0.07, "eye": false}, # Out of the dark and round.
-	{"at": Vector3(0.6, -46.4, -1.5), "yaw": 12.0, "turn": 0.0, "eye": false}, # Underneath, going away.
-	{"at": Vector3(5.6, -41.0, -3.0), "yaw": 35.0, "turn": -0.05, "eye": true}, # Low, past the right-hand glass.
+	{"at": Vector3(0, -39.6, -5.3), "yaw": -90.0, "turn": -0.02}, # Left to right, ahead.
+	{"at": Vector3(0, -38.9, -5.0), "yaw": 90.0, "turn": 0.03}, # Right to left.
+	{"at": Vector3(-5.0, -39.8, -1.5), "yaw": -20.0, "turn": 0.07}, # Out of the dark and round.
+	{"at": Vector3(0.6, -46.4, -1.5), "yaw": 12.0, "turn": 0.0}, # Underneath, going away.
+	{"at": Vector3(5.6, -41.0, -3.0), "yaw": 35.0, "turn": -0.05}, # Low, past the right-hand glass.
 ]
 
 var _look: ShaderMaterial
 var _head := 0.0
 var _beat := 0.0
-var _shows_eye := false
 var _last := -1
-var _tween: Tween
 
 
 func _init(material: ShaderMaterial) -> void:
@@ -56,36 +54,10 @@ func pass_by(which := -1) -> void:
 	scale = Vector3.ONE
 	_look.set_shader_parameter(&"turn", way.turn)
 	_look.set_shader_parameter(&"fullness", 1.0)
-	_shows_eye = way.eye and randf() < 0.8
 	_head = -FAR
 	passing = true
 	show()
 	set_process(true)
-
-
-## It comes up the shaft, fills it, waits, and sinks again.
-func fill_shaft() -> void:
-	if passing:
-		return
-	passing = true
-	position = Vector3.ZERO
-	rotation = Vector3(PI / 2.0, randf_range(-0.6, 0.6), 0)
-	scale = Vector3.ONE * 0.86
-	_look.set_shader_parameter(&"turn", 0.0)
-	_look.set_shader_parameter(&"fullness", 0.4)
-	_look.set_shader_parameter(&"catch_light", 0.0)
-	_place(-14.0)
-	show()
-	_tween = create_tween()
-	_tween.tween_method(_place, -14.0, 3.0, 24.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	_tween.tween_method(_place, 3.0, 2.8, 9.0)
-	_tween.tween_method(_place, 2.8, -16.0, 24.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	_tween.tween_callback(_end)
-
-
-## 0 to 1: how much of the shaft it fills, for the light in the windows.
-func shade() -> float:
-	return smoothstep(-3.0, 2.5, _head) if passing and rotation.x > 1.0 else 0.0
 
 
 ## 0 to 1: how near its middle is to the bell, for the push of water.
@@ -94,8 +66,6 @@ func wake() -> float:
 
 
 func stop() -> void:
-	if _tween != null:
-		_tween.kill()
 	_end()
 
 
@@ -103,7 +73,6 @@ func stop() -> void:
 func pose(which: int, head: float) -> void:
 	pass_by(which)
 	_head = head
-	_shows_eye = true
 	_process(0.0)
 	set_process(false)
 
@@ -119,16 +88,12 @@ func _place(head: float) -> void:
 	_head = head
 	_look.set_shader_parameter(&"head", _head)
 	_look.set_shader_parameter(&"beat", _beat)
-	if _shows_eye:
-		var near := (_head - EYE_BACK + 0.2) / 1.1
-		_look.set_shader_parameter(&"catch_light", exp(-near * near))
 
 
 func _end() -> void:
 	if not passing:
 		return
 	passing = false
-	_shows_eye = false
 	hide()
 	set_process(false)
 	gone.emit()

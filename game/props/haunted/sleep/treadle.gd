@@ -1,13 +1,13 @@
 class_name HauntedTreadle
 extends HauntedSleep
-## A treadle sewing machine. Hold Space to work it. When nobody is near it
-## works itself, and stops the moment it has company. The table is data.
+## A treadle sewing machine. Hold Space to work it. Once in a long while it
+## works itself for a few seconds with nobody near. The table is data.
 ##
 ## The origin is on the floor at the wall, and the sewer sits at +Z.
 
 const HEAD := Vector3(0, 0.76, 0.24)
 const SEAM := 14.0
-const LINES: Array[String] = ["A straight seam. It would not let you sew a crooked one.", "A hem, seven feet long. Nobody has said what it is for.", "It has started on a second sleeve. There is no first."]
+const LINES: Array[String] = ["A straight seam.", "A hem, seven feet long.", "The start of a sleeve."]
 
 var speed := 0.0
 
@@ -21,7 +21,7 @@ var _noise: AudioStreamPlayer3D
 var _turn := 0.0
 var _sewn := 0.0
 var _seams := 0
-var _alone := 8.0
+var _alone := 120.0
 var _by_itself := 0.0
 var _sewer: HauntedGhost
 
@@ -34,8 +34,8 @@ func _ready() -> void:
 	# Whose work it was. Only spirit light shows her.
 	var held := pivot(Vector3(0, -0.36, 0.82))
 	_sewer = HauntedGhost.add_to(held, "stranger", Vector3.ZERO, PI)
-	_sewer.appear(0.0, 0.7)
-	HauntedVeil.over(held).seen.connect(func() -> void: Captions.say(self, "She doesn't look up. She has a great deal to do."))
+	_sewer.appear(0.0, 0.45)
+	HauntedVeil.over(held)
 	tend(11.0)
 
 
@@ -48,8 +48,8 @@ func _process(delta: float) -> void:
 		var is_far := not is_close(2.6)
 		_alone -= delta
 		if _alone <= 0.0 and is_far:
-			_alone = randf_range(18.0, 36.0)
-			_by_itself = randf_range(4.0, 8.0)
+			_alone = randf_range(240.0, 480.0)
+			_by_itself = randf_range(2.0, 4.0)
 		_by_itself = _by_itself - delta if is_far else 0.0
 		goal = 0.8 if _by_itself > 0.0 else 0.0
 	speed = move_toward(speed, goal, delta * (1.4 if goal > speed else 3.2))

@@ -27,7 +27,7 @@ func _ready() -> void:
 	part(bottle(), Vector3.ZERO, _bottle)
 	_handle = handle("Pour", Vector3(0.36, 0.2, 0.2), Vector3(0, 0.08, 0.01), _use)
 	_timer = Timer.new()
-	_timer.wait_time = 15.0
+	_timer.wait_time = 90.0
 	_timer.autostart = true
 	_timer.timeout.connect(_look_away)
 	add_child(_timer)
@@ -55,7 +55,7 @@ func _show() -> void:
 func _use(player: Player) -> void:
 	if not has_bottle:
 		if not Hands.has(self, "pale_sherry"):
-			Captions.say(self, "Two glasses, both clean. Something pale would suit them.")
+			Captions.say(self, "Two clean sherry glasses.")
 			return
 		Hands.of(player).discard()
 		has_bottle = true
@@ -73,7 +73,7 @@ func _use(player: Player) -> void:
 	Captions.say(self, "“… %s.”" % String(MobyLibraryShapes.words().sherry[0]), 6.0)
 
 
-## The other glass gets emptied too, by and by.
+## The other glass is emptied later, while nobody looks.
 func _look_away() -> void:
 	var ship := Pequod.of(self)
 	if ship != null and is_theirs_full and not is_yours_full and not ship.is_watched(to_global(THEIRS)):

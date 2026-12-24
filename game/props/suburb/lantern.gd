@@ -1,7 +1,7 @@
 class_name SuburbLantern
 extends Prop
 ## A street lamp, or with `porch` the lantern beside a door. The town lights it.
-## The street lamp can be thumped, which does what it always does.
+## A thump on a street lamp turns it on or off.
 
 @export var lamp_id := ""
 @export var porch := false
@@ -46,7 +46,7 @@ func _ready() -> void:
 	_show()
 
 
-## It goes dark, thinks about it and lights again, or the other way around.
+## It flickers, then goes out if it was lit or lights if it was not.
 func thump() -> void:
 	sound("suburb_thump", Vector3(0, 1.0, 0), -8.0)
 	if _flicker != null and _flicker.is_running():

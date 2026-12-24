@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 0e9be73dee0b9878b2ea8a96c3fef22c as 3c18737d529945e21450e11c8da9bd3d
+; built from 91dc15e03e62867f9e0c319104bfe0fe as f3ec2b7a6e84c55e807adb4c8d8a9c67
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/light_panel.tres" id="ext_2"]
@@ -9052,7 +9052,7 @@ front = 0.27
 bottom = 0.01
 gap = 0.008
 labels = "|||"
-lines = "Forks. No knives. There is a form for knives.|Spoons, minus seven.|String, a candle end, and the manual for a machine they don't have.|Takeout menus. All of them are for this building."
+lines = "The drawer has knives and forks in it.|The drawer has spoons in it.|The drawer has string, matches and a candle in it.|The drawer has takeout menus in it."
 
 [node name="BreakHigh1" parent="Props" unique_id=1909688830 instance=ExtResource("ext_30")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.685, 1.5, 7.45)
@@ -9298,7 +9298,7 @@ letters = 0.085
 
 [node name="GateSloganNorth" parent="Props" unique_id=1633365304 instance=ExtResource("ext_235")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.93, -4.868)
-text = "SOMEBODY IS LOOKING AFTER YOU."
+text = "PLEASE SHOW YOUR PASS."
 width = 1.5
 height = 0.4
 letters = 0.085
@@ -9510,13 +9510,13 @@ measure = 1.0
 
 [node name="IntakeFiles1" parent="Props" unique_id=428662184 instance=ExtResource("ext_79")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -14.54)
-labels = "A - H|I|J - S|T - Z"
-lines = "Everyone from A to H. They came in and they left.|One folder. It says Ivy, and it is the thickest.|J to S. Somebody has drawn a small eye on each one.|T to Z. Yours is here. It is open."
+labels = "A - F|G - L|M - S|T - Z"
+lines = "The drawer has visitor cards from A to F.|The drawer has visitor cards from G to L.|The drawer has visitor cards from M to S.|The drawer has visitor cards from T to Z."
 
 [node name="IntakeFiles2" parent="Props" unique_id=428662185 instance=ExtResource("ext_79")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, -14.54)
-labels = "LEFT|LEFT, 2|STILL HERE|OTHER"
-lines = "Visitors who left.|More visitors who left.|Two cards. One is yours. The other has no name.|Rubber bands."
+labels = "1972|1973|1974|OTHER"
+lines = "The drawer has the forms from 1972.|The drawer has the forms from 1973.|The drawer has the forms from this year.|The drawer has rubber bands and paper clips in it."
 
 [node name="IntakePlant" parent="Props" unique_id=1456600867 instance=ExtResource("ext_239")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.1, 0, -14.4)
@@ -9566,7 +9566,7 @@ measure = 0.9
 [node name="IntakeSuggestions" parent="Props" unique_id=1912527167 instance=ExtResource("ext_88")]
 transform = Transform3D(0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.25881907, -14.1639, 1.3, 3.5882)
 prompt = "Read a suggestion"
-lines = "\"More benches.\" Stamped NOTED.|\"Fewer cameras.\" Stamped SEEN.|\"Who turns the lights off?\" Stamped NOBODY.|Yours is in here already."
+lines = "\"Please put more benches by the form desk.\"|\"The pens on the counter are dry.\"|\"Could the clock be moved where we can see it?\""
 reach = Vector3(0.34, 0.4, 0.2)
 spot = Vector3(0, 0, 0.1)
 noise = "page"
@@ -9746,7 +9746,7 @@ measure = 1.0
 [node name="LockersMirror" parent="Props" unique_id=1113911254 instance=ExtResource("ext_107")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0.25, -14.83)
 prompt = "Look in the mirror"
-lines = "It is mostly dark in there.|You look well. It is hard to be sure who said so.|Behind you, the lockers. All of them are shut."
+lines = "The glass is old and a little dark."
 reach = Vector3(0.96, 1.8, 0.06)
 spot = Vector3(0, 0.95, 0.05)
 
@@ -9834,7 +9834,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 19, 
 [node name="LockersHamper" parent="Props" unique_id=908564728 instance=ExtResource("ext_103")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.4, 0, -10.55)
 prompt = "Look in the hamper"
-lines = "Caps, a shirt, one glove.|The other glove is downstairs. It is always the other one."
+lines = "The hamper has caps, a shirt and a glove in it."
 reach = Vector3(0.5, 0.2, 0.5)
 spot = Vector3(0, 0.62, 0)
 noise = "rustle"
@@ -10044,7 +10044,7 @@ sign_text = "UNSORTED"
 
 [node name="TapesSouth2" parent="Props" unique_id=2087007050 instance=ExtResource("ext_147")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -16.8, 4, 14.67)
-sign_text = "UNSORTABLE"
+sign_text = "DUPLICATES"
 
 [node name="TapesSouth3" parent="Props" unique_id=2087007051 instance=ExtResource("ext_146")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.8, 4, 14.67)
@@ -10056,7 +10056,7 @@ sign_text = "FIRE DAMAGE"
 
 [node name="TapesSouth5" parent="Props" unique_id=2087007053 instance=ExtResource("ext_146")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10.8, 4, 14.67)
-sign_text = "NO DAMAGE YET"
+sign_text = "SENT FOR REPAIR"
 
 [node name="TapesNorth1" parent="Props" unique_id=1891222273 instance=ExtResource("ext_147")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.8, 4, -14.67)
@@ -10212,7 +10212,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.8
 sheet = "res://art/textures/security/training_posters.png"
 width = 0.56
 height = 0.792
-remark = "SOMEBODY IS LOOKING AFTER YOU. One of the windows is a different color today."
 
 [node name="TrainingPosterPosture" parent="Props" unique_id=1573049363 instance=ExtResource("ext_158")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.85, 9.75, -7.5)
@@ -10220,7 +10219,6 @@ sheet = "res://art/textures/security/training_posters.png"
 index = 1
 width = 0.56
 height = 0.792
-remark = "The chair has a back. So do you."
 
 [node name="TrainingPosterTea" parent="Props" unique_id=1507628411 instance=ExtResource("ext_158")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.85, 9.75, -9.1)
@@ -10228,7 +10226,6 @@ sheet = "res://art/textures/security/training_posters.png"
 index = 2
 width = 0.56
 height = 0.792
-remark = "Twenty inches. There is a string in one of the desks."
 
 [node name="TrainingPosterBlink" parent="Props" unique_id=1108749937 instance=ExtResource("ext_158")]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 12.6526, 9.75, -7.305)
@@ -10236,18 +10233,16 @@ sheet = "res://art/textures/security/training_posters.png"
 index = 3
 width = 0.56
 height = 0.792
-remark = "Step 2 is the one people forget."
 
 [node name="TrainingPosterSloganB" parent="Props" unique_id=1029846983 instance=ExtResource("ext_158")]
 transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 10.3308, 9.75, -10.3308)
 sheet = "res://art/textures/security/training_posters.png"
 width = 0.56
 height = 0.792
-remark = "There is no such thing as too many of these. Office order 12."
 
 [node name="TrainingName" parent="Props" unique_id=1985449285 instance=ExtResource("ext_162")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.2, 10.2, -4.7)
-text = "SILENCE.  IT IS LISTENING TOO."
+text = "QUIET, PLEASE.  LESSON IN PROGRESS."
 width = 1.7
 height = 0.17
 letters = 0.085
@@ -10770,7 +10765,7 @@ letters = 0.14
 
 [node name="WorkshopModelsName" parent="Props" unique_id=554719146 instance=ExtResource("ext_235")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.84, 10.82, -6.7)
-text = "EYES OF THE DEPARTMENT, 1931 - 1979"
+text = "DEPARTMENT CAMERAS, 1931 - 1979"
 width = 3.4
 height = 0.24
 letters = 0.12
@@ -10811,28 +10806,24 @@ letters = 0.11
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -19, 9.75, 14.84)
 width = 0.96
 height = 0.72
-remark = "Card 1, the Star. It turns if you look too long. Stop looking."
 
 [node name="WorkshopCard1" parent="Props" unique_id=992442416 instance=ExtResource("ext_231")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -17.85, 9.75, 14.84)
 index = 1
 width = 0.96
 height = 0.72
-remark = "Card 2, an empty room. The chair is on the right today."
 
 [node name="WorkshopCard2" parent="Props" unique_id=992442417 instance=ExtResource("ext_231")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -16.7, 9.75, 14.84)
 index = 2
 width = 0.96
 height = 0.72
-remark = "Card 3, color. The department has one color camera. It is kept in a drawer."
 
 [node name="WorkshopCard3" parent="Props" unique_id=992442418 instance=ExtResource("ext_231")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15.55, 9.75, 14.84)
 index = 3
 width = 0.96
 height = 0.72
-remark = "Card 5. SOME BODY IS LOOKING AFTER YOU. The last line is very small."
 
 [node name="WorkshopPrint0" parent="Props" unique_id=1066955490 instance=ExtResource("ext_231")]
 transform = Transform3D(0.258819, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.258819, -14.1122, 9.75, 3.7813)

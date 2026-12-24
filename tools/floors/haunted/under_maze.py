@@ -290,7 +290,7 @@ DOOR = left(4) - T / 2
 PLACED = [P("under_" + k.name, "haunted_under_" + k.name, k.x, k.z, chunk=k.name) for k in CHUNKS]
 for i, (x, y, z, yaw) in enumerate(WATCHERS):
     PLACED.append(P(f"under_maze_watcher_{i}", "haunted_under_maze_watcher", x, z, yaw, y=y))
-NAMES = ["GONE AHEAD", "KNEW A SHORTCUT", "1701", "SEE OVER", "THE SURVEYOR", "BOTH OF THEM", "1688, OR SO", "LEFT, THEN LEFT", "NO ONE YOU KNOW", "ASKED THE WAY", "1790", "STILL LOOKING"]
+NAMES = ["ANN PELL", "JOHN PELL", "1701", "E. HOLT", "W. HOLT", "THE MISSES DAW", "1688", "S. COBB", "NAME UNKNOWN", "T. RUDGE", "1790", "M. RUDGE"]
 for i, (x, z, yaw, y) in enumerate(TEXTS):
     for j, up in enumerate((0, 0.35)):
         PLACED.append(P(f"under_maze_name_{i}_{j}", "haunted_under_mark", x, z, yaw, y=y + up - 0.02, text=NAMES[(i * 2 + j) % len(NAMES)], letter=0.09, font="serif", color="3a342c"))
@@ -316,9 +316,9 @@ PLACED += [
     P("under_maze_moth_5", "haunted_under_mark", left(9) + CW, mid(1, 9)[1], -90, y=1.5, picture="moth", tilt=-90, color="8affc0", veiled=True),
     P("under_maze_moth_6", "haunted_under_mark", mid(0, 9)[0], NORTH, 0, y=1.5, picture="moth", tilt=90, color="8affc0", veiled=True),
     P("under_maze_moth_word", "haunted_under_mark", mid(3, 4)[0], top(3), 0, y=1.18, text="follow the moths out", letter=0.1, color="8affc0", veiled=True),
-    P("under_maze_word_west", "haunted_under_mark", WEST, mid(3, 0)[1], 90, y=1.5, text="north, to the chapel.\nbring them something", letter=0.12, color="8affc0", veiled=True),
-    P("under_maze_word_push", "haunted_under_mark", mid(3, 5)[0], SOUTH, 180, y=1.5, text="this wall is tired.\nlean on it", letter=0.12, color="8affc0", veiled=True),
-    P("under_maze_word_alcove", "haunted_under_mark", left(2), mid(1, 2)[1], 90, y=1.45, text="we moved the wall\nwhile you sat", letter=0.12, color="8affc0", veiled=True),
+    P("under_maze_word_west", "haunted_under_mark", WEST, mid(3, 0)[1], 90, y=1.5, text="north, to the chapel.\nleave something\nin the bowl", letter=0.12, color="8affc0", veiled=True),
+    P("under_maze_word_push", "haunted_under_mark", mid(3, 5)[0], SOUTH, 180, y=1.5, text="lean on this wall", letter=0.12, color="8affc0", veiled=True),
+    P("under_maze_word_alcove", "haunted_under_mark", left(2), mid(1, 2)[1], 90, y=1.45, text="the wall moves here", letter=0.12, color="8affc0", veiled=True),
 ]
 for i, (dx, dz) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))):
     if (dx, dz) != (1, -1) and (dx, dz) != (-1, 1): # Clear of both ways in.

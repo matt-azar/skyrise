@@ -1,0 +1,22 @@
+[gd_scene format=3]
+; built from 8badb950c8b1efc05f54221b1cb6c523 as 151fb30dae766c3c82f48aa1e6ad240c
+
+[ext_resource type="Script" path="res://game/props/diner/yard_crossword.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_b8cec0bc8b"]
+resource_name = "#cfc7b0 r0.95"
+albedo_color = Color(0.8117647, 0.78039217, 0.6901961, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(9, 9)
+material = SubResource("paint_b8cec0bc8b")
+add_uv2 = true
+size = Vector3(0.26999998, 0.0039999997, 0.32999998)
+
+[node name="DinerYardCrossword" type="StaticBody3D" unique_id=1949949116]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 0, 0.002, 0)
+mesh = SubResource("box_1")

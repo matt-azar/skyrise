@@ -58,9 +58,9 @@ func test_the_plain_record_heard_the_shop() -> void:
 		_prop("RecordsBin1").call(&"flip", 1)
 	var deck := _prop("RecordsDeck")
 	deck.call(&"put_on", Records.WHITE)
-	# Steps, three flips, the music on and off, and nearer steps.
-	equal((deck.get(&"_then") as Array).size(), 7 + 3 + 2 + 4, "things on the record")
-	await wait_until(func() -> bool: return (deck.get(&"_then") as Array).size() < 14, 8.0, "the first steps")
+	# Steps, three flips, and the music on and off.
+	equal((deck.get(&"_then") as Array).size(), 7 + 3 + 2, "things on the record")
+	await wait_until(func() -> bool: return (deck.get(&"_then") as Array).size() < 10, 8.0, "the first steps")
 
 
 func test_a_mixtape_plays_in_the_boombox() -> void:
@@ -148,15 +148,11 @@ func test_plug_and_sons_works() -> void:
 	await wait_until(func() -> bool: return not scale.get(&"stood"), 2.0, "the scale to notice nobody")
 
 
-func test_the_phones_ring_and_reach_the_request_line() -> void:
+func test_the_phones_reach_the_request_line() -> void:
 	await _arrive()
 	var phones := _prop("PlugPhones")
 	game.player.place(phones.global_position + Vector3(0, 0.05, -1.2), PI, 0.0)
-	phones.set(&"_until", 0.2)
-	await wait_until(func() -> bool: return phones.get(&"ringing"), 3.0, "a call")
 	var station := await _enter("PlugPhones")
-	check(not phones.get(&"ringing"), "still ringing with somebody on it")
-	check((phones.get(&"_voice") as Voice).is_speaking(), "nobody on the line")
 	await press(&"fire")
 	var deck := _prop("RecordsDeck")
 	check(not deck.get(&"playing"), "the deck was already playing")
@@ -178,12 +174,10 @@ func test_the_late_set_is_late() -> void:
 	var figure := late.get(&"_figure") as Node3D
 	check(figure != null and figure.visible, "nobody in the picture")
 	check(not game.player.camera.get_cull_mask_value(6), "the player can see the figure")
-	# Every third time somebody leaves the picture, it does not.
-	late.set(&"_leavings", 1)
 	game.player.place(lens.origin + lens.basis.z * 1.6 - Vector3(0, lens.origin.y - spot.y, 0), 0.0, 0.0)
 	var taken: int = late.get(&"_taken")
 	await wait_until(func() -> bool: return int(late.get(&"_taken")) >= taken + 2, 5.0, "more pictures")
-	check(figure.visible, "it left too")
+	check(not figure.visible, "it stayed in the picture")
 	await _enter("PlugCamcorder")
 	Input.action_press(&"left")
 	await get_tree().create_timer(0.4).timeout

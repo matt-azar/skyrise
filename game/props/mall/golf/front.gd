@@ -35,21 +35,21 @@ func _ready() -> void:
 	part(p.commit(Painter.material("paint", " always")), Vector3.ZERO)
 	for word: Array in [["CRATER", 0.5, 6.42, "ff8fc0"], ["NINE", 0.5, 3.72, "58e0d8"]]:
 		_word(word[0], word[1], Vector3(-10.07, 3.3, word[2]), Color(String(word[3])) * 1.5, "round")
-	_word("MINIATURE GOLF  *  IN THE DARK  *  ON THE MOON", 0.105, Vector3(-10.07, 2.93, 4.8), Color("ffd890"), "bold")
+	_word("MINIATURE GOLF  *  GLOW IN THE DARK  *  9 HOLES", 0.105, Vector3(-10.07, 2.93, 4.8), Color("ffd890"), "bold")
 	_word("9", 0.4, Vector3(-10.5, 1.17, -2.56) + Vector3(0.0, 0, 0), Color("1a1436"), "round")
 	_word("CRATER NINE", 0.24, Vector3(-10.07, 3.0, -6.2), Color("ff8fc0") * 1.5, "round")
 	_word("BACK WAY IN", 0.09, Vector3(-10.07, 2.77, -6.2), Color("58e0d8"), "bold")
-	for note: Array in [["THE ONLY COURSE IN THE CITY\nWITH ONE-SIXTH THE CROWDS", 0.085, Vector3(-10.35, 0.62, 13.35), "ffd890"], ["9 HOLES.  1 IS SERIOUS.", 0.1, Vector3(-10.35, 0.55, 8.6), "9ff8f0"], ["WE HAVE LAUNCH", 0.11, Vector3(-10.35, 0.52, -2.6), "9ff8f0"]]:
+	for note: Array in [["ADULTS $5   CHILDREN $3\nPUTTER INCLUDED", 0.085, Vector3(-10.35, 0.62, 13.35), "ffd890"], ["9 HOLES.  PAR ON CARD.", 0.1, Vector3(-10.35, 0.55, 8.6), "9ff8f0"], ["OPEN 10 TO 10", 0.11, Vector3(-10.35, 0.52, -2.6), "9ff8f0"]]:
 		_word(note[0], note[1], note[2], Color(String(note[3])), "round")
 
 
 ## Travel posters on the inside of the front wall.
 func _posters(p: Painter) -> void:
 	var made: Array[Array] = [
-		[-9.35, "THE MOON", "BRING A SWEATER", "#ff4fa8", ["#fff0c0", "#d8c080", "#fff0c0"], "#a06bff"],
-		[-10.6, "MARS", "MOSTLY PARKING", "#ffb52e", ["#8a2020", "#ff5a4a", "#ff9a6a", "#c03a30"], "#ff5a4a"],
-		[-11.85, "SATURN", "RING FIRST", "#35f0e4", ["#c08a30", "#ffd890", "#ffb52e", "#ffe8b0", "#c08a30"], "#1c8a86"],
-		[-13.1, "NOWHERE", "NONSTOP, DAILY", "#a06bff", ["#000000", "#000000"], "#ff7a50"],
+		[-9.35, "THE MOON", "NOW BOARDING", "#ff4fa8", ["#fff0c0", "#d8c080", "#fff0c0"], "#a06bff"],
+		[-10.6, "MARS", "THE RED PLANET", "#ffb52e", ["#8a2020", "#ff5a4a", "#ff9a6a", "#c03a30"], "#ff5a4a"],
+		[-11.85, "SATURN", "SEE THE RINGS", "#35f0e4", ["#c08a30", "#ffd890", "#ffb52e", "#ffe8b0", "#c08a30"], "#1c8a86"],
+		[-13.1, "DEEP SPACE", "NONSTOP, DAILY", "#a06bff", ["#000000", "#000000"], "#ff7a50"],
 	]
 	for poster: Array in made:
 		var at := Vector3(-10.33, 1.75, poster[0])

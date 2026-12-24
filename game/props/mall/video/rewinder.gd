@@ -66,10 +66,10 @@ func _use(player: Player) -> void:
 	var held := Hands.carried(self)
 	if held == null or not String(held.id).begins_with("tape:"):
 		sound("mall_v_horn", BAY, -8.0)
-		Captions.say(self, "It wants a tape. That was the horn.")
+		Captions.say(self, "It needs a tape.")
 		return
 	if held.data.tape == "tuesday":
-		Captions.say(self, "The tape does not turn. It is already where it starts.")
+		Captions.say(self, "This tape is already rewound.")
 		return
 	_inside = held.data.duplicate()
 	Hands.of(player).discard()

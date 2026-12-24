@@ -3,11 +3,8 @@ extends Prop
 ## of the books are worth opening.
 
 const SHELLS: Array[Array] = [["Whelk", "e8c8a0"], ["Moon snail", "cfc4b8"], ["Scallop", "e09a80"], ["Cowrie", "b98a5a"]]
-const HEARD: Array[String] = ["The sea.", "The sea, and somebody walking.", "The sea. Then a door.", "This room, from outside."]
 
 static var _shapes: Dictionary[int, ArrayMesh] = {}
-
-var _listened := 0
 
 
 func _ready() -> void:
@@ -129,8 +126,7 @@ func _take(player: Player, kind: int) -> void:
 		Sounds.play(by.camera, "aquarium_shell", Vector3(0.15, 0, 0), -6.0)
 		lift.tween_interval(3.6)
 		lift.tween_callback(func() -> void:
-			Captions.say(held, HEARD[_listened % HEARD.size()])
-			_listened += 1)
+			Captions.say(held, "It sounds like the sea."))
 		lift.tween_interval(1.0)
 		lift.tween_property(held, "pose:origin", rest.origin, 0.5)
 		lift.tween_callback(func() -> void: held.remove_meta(&"listening"))

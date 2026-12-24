@@ -55,12 +55,12 @@ func _on_used(player: Player) -> void:
 	item.data = {"sips": 4, "hot": _basement.power()}
 	item.on_use = func(by: Player) -> void:
 		if int(item.data.sips) <= 0:
-			Captions.say(by, "Empty.")
+			Captions.say(by, "The mug is empty.")
 			return
 		item.data.sips -= 1
 		Sounds.play(by, "bowling_bar_sip", Vector3.UP * 1.5, -12.0)
 		if int(item.data.sips) == 3:
-			Captions.say(by, "Strong enough to hold a wrench." if item.data.hot else "Cold, and still strong.")
+			Captions.say(by, "The coffee is strong." if item.data.hot else "The coffee is cold.")
 		elif int(item.data.sips) == 0:
 			item.title = "Empty mug"
 			Hands.of(by).describe()

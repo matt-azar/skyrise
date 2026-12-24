@@ -1,7 +1,7 @@
 class_name HauntedRockingHorse
 extends HauntedNursery
 ## A dapple rocking horse, big enough to ride. Riding it gets it going. Left
-## alone, it rocks by itself, and stops when you look.
+## alone, it may be found rocking a little.
 
 const TILT := 0.15 # Radians, going well.
 
@@ -24,10 +24,10 @@ func _ready() -> void:
 	_body.add_child(_seat)
 	handle("Pat the horse", Vector3(0.2, 0.36, 0.34), Vector3(0, 1.18, 0.42), func(_by: Player) -> void:
 		swing = maxf(swing, 0.35)
-		say(["Painted eyes. They follow the hay.", "His name is Captain. It is carved under the saddle.", "Worn smooth here, by small hands."].pick_random()), _body)
-	HauntedHouse.behind_back(self, 11.0, Vector3(0, 0.8, 0), func() -> void:
+		say(["His name, Captain, is carved under the saddle.", "The paint is worn away at the neck."].pick_random()), _body)
+	HauntedHouse.behind_back(self, 120.0, Vector3(0, 0.8, 0), func() -> void:
 		if away() < 9.0 and swing < 0.2:
-			swing = 0.8)
+			swing = 0.3)
 
 
 func _process(delta: float) -> void:
@@ -35,7 +35,7 @@ func _process(delta: float) -> void:
 	if player != null:
 		swing = move_toward(swing, 1.0, delta * 0.3)
 	else:
-		swing = move_toward(swing, 0.0, delta * (0.22 if is_watched(Vector3(0, 0.8, 0)) else 0.03))
+		swing = move_toward(swing, 0.0, delta * (0.22 if is_watched(Vector3(0, 0.8, 0)) else 0.06))
 	if swing <= 0.0 and is_zero_approx(_body.rotation.x):
 		return
 	var before := sin(_time)

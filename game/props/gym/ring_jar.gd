@@ -1,7 +1,6 @@
 extends GymRingProp
 ## The swear jar. A quarter each, and Rooster Kehoe has paid for most of it.
 
-const SAID: Array[String] = ["You say it quietly. The jar hears you.", "That was a fifty-cent word.", "You pay in advance.", "The jar is nearly a new speed bag."]
 const START := 46
 
 var coins := START
@@ -43,7 +42,7 @@ func restore(state: Variant) -> void:
 func pay() -> void:
 	coins = mini(coins + 1, 9999)
 	sound(S + "coin", Vector3(0, 0.1, 0), -4.0, randf_range(0.95, 1.06))
-	tell(SAID[(coins - START - 1) % SAID.size()] + "  $%.2f." % (coins * 0.25), 2.6)
+	tell("There is $%.2f in the jar." % (coins * 0.25), 2.6)
 	_show()
 
 

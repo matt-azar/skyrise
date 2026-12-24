@@ -1,0 +1,14 @@
+{
+  "lines": {
+    "hello": {"voice": "bm_fable", "effect": "speaker", "text": "This is Lucien, in the cellar. There are five wines to taste on the table by the map."},
+    "sabre": {"voice": "bm_fable", "effect": "speaker", "text": "That was a clean cut. Hang the collar on the board, please."},
+    "tasting_five": {"voice": "bm_fable", "effect": "speaker", "text": "All five are right. I will write you a certificate."},
+    "tasting_some": {"voice": "bm_fable", "effect": "speaker", "text": "Some of those are right. The correct regions are on the bottles now."},
+    "tasting_none": {"voice": "bm_fable", "effect": "speaker", "text": "None of those are right. The correct regions are on the bottles now."},
+    "decant_clear": {"voice": "bm_fable", "effect": "speaker", "text": "The wine is clear. Let it stand a little before you serve it."},
+    "decant_cloudy": {"voice": "bm_fable", "effect": "speaker", "text": "Some of the sediment came through. Tilt more slowly next time."},
+    "grille": {"voice": "bm_fable", "effect": "speaker", "text": "That bottle is reserved for M. Personne. Please leave it where it is."},
+    "odile_phone": {"voice": "bf_isabella", "effect": "phone", "text": "Kitchen, this is Odile. I have pans on the stove, so please be quick."},
+    "odile_star": {"voice": "bf_isabella", "effect": "phone", "text": "I have read the letter from the Guide. Please thank everyone for me."}
+  }
+}

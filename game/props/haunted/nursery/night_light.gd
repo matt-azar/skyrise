@@ -77,18 +77,16 @@ func _process(delta: float) -> void:
 	var from := (get_parent() as Node3D).global_transform.affine_inverse() * global_position
 	var ground := from.y - position.y
 	for i: int in SHAPES:
-		# The seventh goes the other way, and is taller.
-		var angle := (_turn + TAU * i / 6.0) if i < 6 else (-_turn * 0.7 + 1.0)
+		var angle := _turn + TAU * i / SHAPES
 		var way := Vector3(sin(angle), 0, cos(angle))
 		var x := ((box_to.x if way.x > 0.0 else box_from.x) - from.x) / (way.x if absf(way.x) > 0.001 else 0.001)
 		var z := ((box_to.z if way.z > 0.0 else box_from.z) - from.z) / (way.z if absf(way.z) > 0.001 else 0.001)
 		var far := minf(x, z)
 		var hit := from + way * far
 		var normal := Vector3(-signf(way.x), 0, 0) if x < z else Vector3(0, 0, -signf(way.z))
-		var large := clampf(0.55 + far * 0.13, 0.6, 1.5) * (1.45 if i == 6 else 1.0)
-		var high := HIGH if i < 6 else large / 2.0 + 0.1
+		var large := clampf(0.55 + far * 0.13, 0.6, 1.5)
 		var turned := Basis(Vector3.UP, atan2(normal.x, normal.z)).scaled_local(Vector3(large, large, 1.0))
-		_shadows[i].global_transform = (get_parent() as Node3D).global_transform * Transform3D(turned, Vector3(hit.x, ground + high, hit.z) + normal * 0.012)
+		_shadows[i].global_transform = (get_parent() as Node3D).global_transform * Transform3D(turned, Vector3(hit.x, ground + HIGH, hit.z) + normal * 0.012)
 
 
 func _hole(i: int) -> StandardMaterial3D:

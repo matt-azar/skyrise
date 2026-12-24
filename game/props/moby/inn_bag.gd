@@ -1,6 +1,6 @@
 extends Prop
-## Queequeg's seaman's bag. The last of the heads he bought is in it, and it is going
-## home: nobody here will buy it, and nobody ought to have.
+## Queequeg's seaman's bag. The last of the heads he bought is in it, and it is
+## to go back to New Zealand.
 
 
 func _ready() -> void:

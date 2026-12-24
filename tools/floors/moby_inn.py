@@ -123,42 +123,19 @@ add("bar", [ # Faces +Z. Jonah's side is behind, and the gap at the right end is
     *[b(0.10, 0.9, 0.03, -0.42 - COUNTER / 2 + 0.05 + i * (COUNTER - 0.1) / 5, 0.12, 0.165, BEAM) for i in range(6)], b(COUNTER, 0.08, 0.03, -0.42, 0.9, 0.165, BEAM),
     tube([[-1.9, 0.2, 0.30], [1.05, 0.2, 0.30]], 0.022, BRASS), *[b(0.03, 0.03, 0.16, x, 0.185, 0.23, BRASS) for x in (-1.8, -0.4, 0.95)],
     b(COUNTER - 0.1, 0.03, 0.30, -0.42, 0.55, -0.40, BOARD), # Jonah's shelf, and what is on it
-    *[lathe([[0, 0], [0.05, 0], [0.052, 0.12], [0.02, 0.17], [0.018, 0.21], [0, 0.21]], -1.7 + i * 0.16, 0.58, -0.42, ["#2c3a2a r0.2", "#3d2514 r0.3", "#54585a r0.3"][i % 3], 10) for i in range(6)],
     cyl(0.30, 0.26, 0.55, 0, -0.62, BEAM), lathe([[0, 0], [0.13, 0], [0.16, 0.24], [0.14, 0.24], [0.11, 0.02], [0, 0.02]], 0.55, 0.26, -0.62, OAK, 14),
     hit(0.36, 2.2, 0.36, -2.24, 0, 0), hit(0.36, 2.2, 0.36, 2.24, 0, 0),
 ], script="moby/inn_bar")
 
 
-def bottles(wide, seed, high):
-    import random
-    r, out, x = random.Random(seed), [], -wide / 2 + 0.07
-    tones = ["#1f2f22 r0.15", "#3a2413 r0.2", "#5d6664 r0.18", "#2b2118 r0.3", "#54422a r0.35"]
-    while x < wide / 2 - 0.05:
-        k, m = r.randrange(5), r.choice(tones)
-        w = r.uniform(0.034, 0.05)
-        shape = {0: [[0, 0], [w, 0], [w, 0.15], [0.014, 0.20], [0.013, 0.26], [0.017, 0.262], [0.017, 0.275], [0, 0.275]],
-                 1: [[0, 0], [w * 1.3, 0], [w * 1.45, 0.03], [w * 1.2, 0.10], [0.018, 0.14], [0.017, 0.20], [0.026, 0.21], [0, 0.215]],
-                 2: [[0, 0], [w, 0], [w * 1.1, 0.17], [w * 0.5, 0.21], [w * 0.5, 0.225], [0.02, 0.25], [0, 0.26]],
-                 3: [[0, 0], [w * 1.2, 0], [w * 1.3, 0.09], [w * 1.0, 0.15], [0.02, 0.17], [0.02, 0.19], [0, 0.19]],
-                 4: [[0, 0], [w * 0.95, 0], [w, 0.20], [w * 0.98, 0.21], [0, 0.215]]}[k]
-        if k != 4 or r.random() < 0.6:
-            out.append(lathe(shape, x, high, r.uniform(-0.03, 0.03), m, 10))
-            if r.random() < 0.3:
-                out.append(b(w * 1.2, 0.05, 0.004, x, high + 0.05, w * (1.4 if k == 1 else 1.08) + 0.01, PAPER))
-        x += w * 2 + r.uniform(0.035, 0.09)
-    return out
-
-
-def shelf(wide, seed):
+def shelf(wide, seed): # The bottles are the script's. It knows how the boards lean
     out = [b(wide, 2.1, 0.03, 0, 0.6, 0.015, BOARD), hit(wide, 2.7, 0.24, 0, 0, 0.12), s(wide, 0.85, 0.24, 0, 0, 0.12, BOARD)]
     for i, y in enumerate((0.85, 1.25, 1.63, 1.99, 2.33)):
         out += [b(wide, 0.03, 0.23, 0, y, 0.13, BEAM, turn=[0, 0, 0.5 * math.sin(i * 3 + seed)])]
-        if i < 4:
-            out += [{**q, "at": [q["at"][0], q["at"][1], rn(q["at"][2] + 0.13)]} for q in bottles(wide - 0.1, seed * 10 + i, y + 0.032)]
     return out + [b(0.05, 2.0, 0.24, e * wide / 2, 0.75, 0.12, BEAM) for e in (-1, 1)]
 
 
-add("bar_shelf", shelf(2.9, 1)); add("bar_shelf_short", shelf(2.1, 2))
+add("bar_shelf", shelf(2.9, 1), script="moby/inn_shelf"); add("bar_shelf_short", shelf(2.1, 2), script="moby/inn_shelf")
 add("keg", [lathe([[0, 0], [0.17, 0.0], [0.205, 0.14], [0.215, 0.26], [0.205, 0.38], [0.17, 0.52], [0, 0.52]], 0, 0.14, 0, WORN, 18, turn=[90, 0, 0]), *[lathe([[0.19 + e, 0], [0.197 + e, 0.02], [0.19 + e, 0.04]], 0, 0.39, -0.24 + z, IRON, 18, turn=[90, 0, 0]) for z, e in ((0.06, 0), (0.42, 0.0), (0.17, 0.018), (0.31, 0.018))],
              s(0.5, 0.2, 0.5, 0, 0, 0, OAK), cyl(0.03, 0.09, 0, 0.27, 0.28, BRASS, turn=[90, 0, 0]), b(0.05, 0.05, 0.012, 0, 0.31, 0.33, BRASS)])
 
@@ -241,9 +218,8 @@ L = 3.5
 add("supper", [
     s(L, 0.055, 0.84, 0, 0.72, 0, WORN, r=0.012), b(L - 0.3, 0.10, 0.05, 0, 0.62, 0.32, BEAM), b(L - 0.3, 0.10, 0.05, 0, 0.62, -0.32, BEAM), *[s(0.10, 0.72, 0.10, x, 0, z, BEAM) for x in (-1.55, 1.55) for z in (-0.30, 0.30)], b(L - 0.5, 0.06, 0.06, 0, 0.12, 0, BEAM),
     *[q for x, z in ((-1.05, 0.26), (-0.25, 0.27), (0.60, 0.26), (-1.05, -0.27), (-0.30, -0.27), (0.62, -0.26)) for q in plate(x, 0.777, z)],
-    *[q for x, z in ((-1.05, 0.26), (-0.25, 0.27), (0.60, 0.26), (-1.05, -0.27), (-0.30, -0.27), (0.62, -0.26)) for e in ((1 if z > 0 else -1),) for q in (b(0.012, 0.003, 0.17, x - 0.15 * e, 0.777, z, PEWTER, turn=[0, 4, 0]), b(0.017, 0.003, 0.19, x + 0.15 * e, 0.777, z, "#8c8a84 r0.4 m0.7", turn=[0, -3, 0]))],
     b(0.40, 0.022, 0.25, 0.98, 0.777, 0, OAK, r=0.008), b(0.15, 0.10, 0.11, 0.95, 0.799, 0.02, "#6b4526 r0.9", r=0.03), b(0.07, 0.085, 0.10, 1.09, 0.799, -0.02, "#8a6238 r0.9", r=0.02, turn=[0, 20, 0]), # Bread
-    lathe([[0, 0], [0.10, 0], [0.155, 0.06], [0.165, 0.075], [0.15, 0.072], [0.09, 0.012], [0, 0.012]], -0.68, 0.777, 0.02, "#7d6a4a r0.7", 20), *[sph(0.07, 0.055, 0.06, -0.68 + 0.07 * math.cos(i * 2.1) * (i > 0), 0.80 + (0.04 if i > 4 else 0), 0.02 + 0.07 * math.sin(i * 2.1) * (i > 0), "#9b7f52 r0.9", 10) for i in range(7)], # Potatoes
+    lathe([[0, 0], [0.10, 0], [0.155, 0.06], [0.165, 0.075], [0.15, 0.072], [0.09, 0.012], [0, 0.012]], -0.68, 0.777, 0.02, "#7d6a4a r0.7", 20), # The potatoes in it are the script's, and so is the cutlery
     *[q for x, z in ((0.35, 0.33), (-0.75, -0.36)) for q in clay_pipe(x, 0.777, z, 1.0)],
 ], script="moby/inn_supper")
 add("chair", [ # Queequeg's, "at the head of the table, too, it so chanced"
@@ -327,12 +303,12 @@ TROPHIES = [
     T_("club_carved", (1.28, 2.0, 0), (0, 0, -1.5)), T_("club_teeth", (1.25, 1.66, 0), (0, 0, 2)), T_("lance", (1.14, 1.20, 0)),
 ]
 TROPHY_STOPS = [
-    stop_((-0.9, 1.62, 1.9), (-0.9, 1.7, 0), "A handle that sweeps round like the cut a mower makes. Nobody here knows what it was for. The landlord says so, which is to his credit."),
+    stop_((-0.9, 1.62, 1.9), (-0.9, 1.7, 0), "“With a vast handle sweeping round like the segment made in the new-mown grass by a long-armed mower.”"),
     stop_((-1.4, 1.35, 0.95), (-1.4, 1.22, 0), "“And that harpoon—so like a corkscrew now—was flung in Javan seas, and run away with by a whale.”"),
-    stop_((1.25, 1.7, 0.95), (1.25, 1.66, 0), "Shark's teeth, each tied by hand. Seventeen to a side. Somebody was very patient, and very good."),
-    stop_((1.45, 1.95, 0.95), (1.45, 1.98, 0), "This one was carved to be looked at. It is polished where a hand would be, so somebody carried it as well."),
-    stop_((1.2, 1.35, 1.1), (1.2, 1.25, 0), "“With this once long lance, now wildly elbowed, fifty years ago did Nathan Swain kill fifteen whales between a sunrise and a sunset.” The sixteenth had it by the elbow."),
-    stop_((0.7, 1.95, 1.2), (0.7, 2.28, 0), "A spear with a red tuft. A card under it says: BOUGHT, NOT TAKEN. PAID FULL PRICE. HE LAUGHED AT ME. P.C."),
+    stop_((1.25, 1.7, 0.95), (1.25, 1.66, 0), "Shark's teeth, tied on by hand, seventeen to a side."),
+    stop_((1.45, 1.95, 0.95), (1.45, 1.98, 0), "This one is carved along its length, and polished by use."),
+    stop_((1.2, 1.35, 1.1), (1.2, 1.25, 0), "“With this once long lance, now wildly elbowed, fifty years ago did Nathan Swain kill fifteen whales between a sunrise and a sunset.”"),
+    stop_((0.7, 1.95, 1.2), (0.7, 2.28, 0), "A spear with a red tuft. A card under it says: BOUGHT IN THE FEEGEES, 1831. P.C."),
 ]
 CASE = 0.803
 RARITIES = [
@@ -340,18 +316,18 @@ RARITIES = [
     T_("bone_ship", (1.18, CASE, 0.0), (0, 20, 0)), T_("tooth", (0.70, CASE + 0.022, -0.14), (0, 40, 90), cell=6), T_("harpoon_iron", (0.92, CASE + 0.012, -0.14), (90, 70, 0)),
 ]
 RARITY_STOPS = [
-    stop_((-1.68, 1.22, 0.38), (-1.66, 0.87, -0.04), "Skrimshander. The Grampus under all sail, and the same boat about to have a bad afternoon."),
-    stop_((-1.35, 1.22, 0.36), (-1.35, 0.87, -0.04), "Sal, as remembered at eleven thousand miles. Beside her, an island. “It is not down in any map; true places never are.”"),
-    stop_((-1.02, 1.22, 0.36), (-0.99, 0.87, -0.04), "A house, and what it says under the house. Four voyages, and it was still the smoke he looked for."),
-    stop_((-0.79, 1.20, 0.30), (-0.80, 0.87, -0.04), "The sea is cut in, line after line. The whale isn't. He is only where the knife stopped."),
-    stop_((0.0, 1.28, 0.42), (0.02, 0.82, 0.0), "“Dusty rarities gathered from this wide world's remotest nooks.” The dust is from here."),
-    stop_((1.16, 1.24, 0.42), (1.18, 0.89, 0.0), "A ship made of a whale. It evens nothing up."),
-    stop_((1.60, 1.24, 0.36), (1.70, 0.82, 0.06), "A pocket compass. It points at the bar."),
+    stop_((-1.68, 1.22, 0.38), (-1.66, 0.87, -0.04), "Skrimshander. The Grampus under all sail, and one of her boats close to a whale."),
+    stop_((-1.35, 1.22, 0.36), (-1.35, 0.87, -0.04), "A portrait of Sal, cut on a tooth. Beside her is an island. “It is not down in any map; true places never are.”"),
+    stop_((-1.02, 1.22, 0.36), (-0.99, 0.87, -0.04), "A house with smoke coming from the chimney."),
+    stop_((-0.79, 1.20, 0.30), (-0.80, 0.87, -0.04), "A whale in outline, with the sea cut around it line by line."),
+    stop_((0.0, 1.28, 0.42), (0.02, 0.82, 0.0), "“Dusty rarities gathered from this wide world's remotest nooks.”"),
+    stop_((1.16, 1.24, 0.42), (1.18, 0.89, 0.0), "A model ship made of whale ivory and bone."),
+    stop_((1.60, 1.24, 0.36), (1.70, 0.82, 0.06), "A pocket compass. The needle is stuck."),
 ]
 CREW_STOPS = [
     stop_((0.30, 1.35, 0.62), (0.15, 0.78, 0.15), "“That's the Grampus's crew. I seed her reported in the offing this morning; a three years' voyage, and a full ship.”"),
-    stop_((-0.45, 1.28, 0.45), (-0.25, 0.78, 0.05), "Four mugs, all empty. The bowls of the pipes are still warm. One of the four has drunk nothing and laid his pipe straight."),
-    stop_((0.40, 1.2, -0.30), (0.25, 0.78, -0.24), "“Bulkington! Bulkington! where's Bulkington?” They all went out after him, and one mug went over."),
+    stop_((-0.45, 1.28, 0.45), (-0.25, 0.78, 0.05), "Four mugs and four pipes. The pipes are still warm."),
+    stop_((0.40, 1.2, -0.30), (0.25, 0.78, -0.24), "“Bulkington! Bulkington! where's Bulkington?” One of the mugs has been knocked over."),
 ]
 
 FIRE = (-13.6, -6.2)
@@ -386,7 +362,7 @@ def place():
         I("entry_boots", "things", -8.45, 0.75, -70, things=[T_("boot", (-0.1, 0, 0), (0, 10, 0)), T_("boot", (0.09, 0, 0.03), (0, -14, 0)), T_("boot", (0.33, 0, -0.03), (0, 5, 0)), T_("boot", (0.52, 0.09, 0.02), (0, 30, 84))]),
         I("sign", "sign", -11.75, 1.36, 0, 3.0),
         # The public room
-        I("bar", "bar", -17.65, -12.75, 45), I("bar_shelf_north", "bar_shelf", -18.4, -14.85, 0), I("bar_shelf_west", "bar_shelf_short", -19.85, -13.35, 90), I("bar_keg", "keg", -16.45, -14.72, 0), I("bar_keg_2", "keg", -15.88, -14.74, 0),
+        I("bar", "bar", -17.65, -12.75, 45), I("bar_shelf_north", "bar_shelf", -18.4, -14.85, 0, wide=2.8, arrangement=1), I("bar_shelf_west", "bar_shelf_short", -19.85, -13.35, 90, wide=2.0, arrangement=2), I("bar_keg", "keg", -16.45, -14.72, 0), I("bar_keg_2", "keg", -15.88, -14.74, 0),
         I("bar_lantern", "lantern", -18.0, -13.3, 0, 3.2), I("public_lantern", "lantern", CREW[0], CREW[1], 0, 2.44), I("skittles_lantern", "lantern", -11.6, -12.3, 0, 2.46), I("rarities_lantern", "lantern", -8.75, -9.0, 0, 2.46), I("alley_lantern", "lantern", -14.6, -12.1, 0, 2.46),
         I("hearth", "hearth", FIRE[0], FIRE[1], 180), I("settle", "settle", -11.98, -7.85, -90), I("bootjack", "bootjack", -12.35, -6.65, 160),
         I("bench", "bench_plane", -19.62, -8.75, 90), I("bench_high", "bench_plain", -16.7, -7.55, 180),
@@ -395,12 +371,12 @@ def place():
         I("rarities", "rarities", -8.41, -9.2, -90, things=RARITIES, stops=RARITY_STOPS, look="Look in the cases", hit=[[3.9, 0.34, 0.52], [0, 0.95, 0]]),
         I("clock", "clock", -15.72, -5.0, 180), I("desk", "desk", -8.75, -6.5, 180), I("skittles", "skittles", -9.75, -12.75),
         I("pegs", "things", -18.95, -4.70, 180, y=0, rail=1.5, things=[T_("coat", (-0.52, 1.82, 0.03), (0, 6, 0), "blue"), T_("scarf", (-0.12, 1.86, 0.04), (0, 0, 0), "gray"), T_("coat", (0.22, 1.80, 0.03), (0, -8, 0), "brown"), T_("scarf", (0.60, 1.85, 0.03), (0, 12, 0), "red")],
-          hit=[[1.5, 1.1, 0.25], [0, 1.35, 0.15]], say=["Wet, and stiff with salt. There is ice in the wool yet.", "“Enveloped in their shaggy watch coats, and with their heads muffled in woollen comforters, all bedarned and ragged.”"], look="Feel the coats"),
+          hit=[[1.5, 1.1, 0.25], [0, 1.35, 0.15]], say=["The coats are wet, and stiff with salt.", "“Enveloped in their shaggy watch coats, and with their heads muffled in woollen comforters, all bedarned and ragged.”"], look="Feel the coats"),
         # Supper
         I("supper", "supper", -16.7, -1.75), I("supper_bench_south", "bench_plain", -17.45, -1.05, 0), I("supper_bench_south_2", "bench_plain", -15.8, -1.05, 0), I("supper_bench_north", "bench_plain", -17.45, -2.45, 180), I("supper_bench_north_2", "bench_plain", -15.8, -2.45, 180),
         I("supper_chair", "chair", -18.95, -1.75, 90), I("supper_dresser", "dresser", -19.68, 0.35, 90), I("supper_lantern", "sconce", -12.80, -0.6, -90, 1.85),
         I("supper_pegs", "things", -12.80, -2.15, -90, rail=0.9, things=[T_("coat", (0.0, 1.82, 0.03), (0, 4, 0), "green"), T_("scarf", (0.32, 1.84, 0.03), (0, 0, 0), "gray")], hit=[[0.7, 1.1, 0.25], [0, 1.35, 0.15]], look="Feel the green coat",
-          say=["“One young fellow in a green box coat, addressed himself to these dumplings in a most direful manner.”", "One pocket has a dumpling in it, wrapped in a letter. The letter says to eat properly."]),
+          say=["“One young fellow in a green box coat, addressed himself to these dumplings in a most direful manner.”", "There is a dumpling in one of the pockets."]),
         {**P("inn_supper_notice", "document", -13.95, -4.50, 0, 1.55, text="moby_inn/fire", standing=True)},
     ]
     X, Z = -19.90, -3.75 # The head of the bed
@@ -413,22 +389,22 @@ def place():
         # Queequeg's room, and half of it yours
         I("bed", "bed", X + 0.06, Z, 90), I("bedroom_fireplace", "fireplace", -15.90, Z, -90), I("bedroom_chest", "sea_chest", -18.1, -0.35, 0, basin=[-0.27, 0.49, -0.04]), I("bedroom_mirror", "mirror", -15.90, -1.45, -90),
         I("bedroom_chair", "grego_chair", -16.45, 0.55, 215), I("bedroom_bag", "bag", -19.55, 0.75, 60), I("bedroom_mat", "mat", -15.90, -5.12, -90), I("bedroom_hat", "hat", -15.90, -5.68, -90),
-        I("bedroom_hammock", "things", -19.55, -0.55, 82, things=[T_("hammock", (0, 0, 0))], hit=[[1.3, 0.3, 0.35], [0, 0.15, 0]], look="Try the hammock", say=["“There was a hammock lashed up, and thrown upon the floor in one corner.” Seven turns, all the same. He doesn't sleep in it here. He says it would be rude to the bed."]),
+        I("bedroom_hammock", "things", -19.55, -0.55, 82, things=[T_("hammock", (0, 0, 0))], hit=[[1.3, 0.3, 0.35], [0, 0.15, 0]], look="Try the hammock", say=["“There was a hammock lashed up, and thrown upon the floor in one corner.”"]),
         I("bedroom_book", "book", -17.88, -0.30, 0, 0.49), I("bedroom_wallet", "wallet", -18.12, -0.22, 0, 0.49), I("bedroom_pipe", "pipe", -18.05, -0.50, 0, 0.49), I("bedroom_rug", "rug", -17.2, Z, 90),
         I("bedroom_white", "white", -20.15, -2.2, 0), I("bedroom_lantern", "sconce", -17.95, -5.85, 0, 1.8),
         P("inn_bedroom_note", "document", -17.48, -5.85, 0, 1.52, text="moby_inn/room", standing=True),
         # Bulkington's, who has gone
-        I("bulkington_cot", "cot", -15.35, -1.9, 0), I("bulkington_stand", "wash_stand", -11.25, -3.2, -90), I("bulkington_chair", "chair", -13.2, 0.75, 200), I("bulkington_bag", "things", -14.5, 0.75, 0, things=[T_("bag", (0, 0, 0), (0, 40, 0), "#b9a98a")], hit=[[0.5, 0.9, 0.5], [0, 0.45, 0]], look="Look at the bag", say=["Packed, and the cord drawn tight. He landed this evening, after four years. The ship outside sails tomorrow.", "“The land seemed scorching to his feet.”"]),
+        I("bulkington_cot", "cot", -15.35, -1.9, 0), I("bulkington_stand", "wash_stand", -11.25, -3.2, -90), I("bulkington_chair", "chair", -13.2, 0.75, 200), I("bulkington_bag", "things", -14.5, 0.75, 0, things=[T_("bag", (0, 0, 0), (0, 40, 0), "#b9a98a")], hit=[[0.5, 0.9, 0.5], [0, 0.45, 0]], look="Look at the bag", say=["A seaman's bag, packed and tied shut.", "“The land seemed scorching to his feet.”"]),
         P("inn_bulkington_note", "document", -15.35, -0.95, 0, 0.505, text="moby_inn/bulkington"), I("bulkington_lantern", "sconce", -13.35, -5.85, 0, 1.8), I("bulkington_flue", "flue", -15.45, Z, 0),
-        I("bulkington_pegs", "things", -11.0, -0.7, -90, rail=0.9, things=[T_("coat", (0.05, 1.82, 0.03), (0, 0, 0), "wet")], hit=[[0.7, 1.1, 0.25], [0, 1.35, 0.15]], look="Feel the coat", say=["Still wet from the last voyage. It will do for the next."]),
+        I("bulkington_pegs", "things", -11.0, -0.7, -90, rail=0.9, things=[T_("coat", (0.05, 1.82, 0.03), (0, 0, 0), "wet")], hit=[[0.7, 1.1, 0.25], [0, 1.35, 0.15]], look="Feel the coat", say=["The coat is still wet."]),
         # The Grampus's crew
         I("bunks_1", "bunks", -18.95, -11.55, 0), I("bunks_2", "bunks", -14.68, -7.78, 180), I("bunks_3", "bunks", -16.85, -7.78, 180), I("bunks_chest", "sea_chest_crew", -16.55, -11.72, 0),
         I("bunks_lantern", "lantern", -16.7, -9.7, 0, 2.86), P("inn_bunks_paper", "document", -14.35, -7.75, 180, 0.52, text="moby_inn/news"), I("bunks_stool", "stool", -17.4, -9.9), I("bunks_barrel", "barrel_table", -16.7, -9.7),
-        I("bunks_pegs", "things", -13.70, -9.6, -90, rail=1.5, things=[T_("coat", (-0.45, 1.82, 0.03), (0, 6, 0), "black"), T_("scarf", (0.0, 1.85, 0.03), (0, 0, 0), "blue"), T_("coat", (0.40, 1.80, 0.03), (0, -8, 0), "gray")], hit=[[1.4, 1.1, 0.25], [0, 1.35, 0.15]], look="Feel the coats", say=["Three years at sea, and they hung them up before they went out again. In December."]),
+        I("bunks_pegs", "things", -13.70, -9.6, -90, rail=1.5, things=[T_("coat", (-0.45, 1.82, 0.03), (0, 6, 0), "black"), T_("scarf", (0.0, 1.85, 0.03), (0, 0, 0), "blue"), T_("coat", (0.40, 1.80, 0.03), (0, -8, 0), "gray")], hit=[[1.4, 1.1, 0.25], [0, 1.35, 0.15]], look="Feel the coats", say=["The coats belong to the crew of the Grampus."]),
         I("bunks_boots", "things", -18.9, -10.75, 0, things=[T_("boot", (0, 0, 0), (0, 170, 0)), T_("boot", (0.16, 0, 0.05), (0, 200, 0))]),
         # The passage
-        I("up_locked", "false_door", -9.80, -10.6, 90), I("up_boots", "things", -9.55, -11.45, 90, things=[T_("boot", (0, 0, 0), (0, 175, 0)), T_("boot", (0.16, 0, 0.02), (0, 188, 0))], hit=[[0.4, 0.45, 0.35], [0.08, 0.22, 0]], look="Look at the boots", say=["Put out to be cleaned. There is a penny in the left one, and a note: THANK YOU, PIP."]),
-        I("up_press", "press", -8.40, -9.6, -90), I("up_flue", "flue_wide", -8.45, -5.0, 0), I("up_chest", "sea_chest_plain", -19.4, -13.7, 90), P("inn_up_rules", "document", -12.0, -12.20, 180, 1.55, text="moby_inn/rules", standing=True),
+        I("up_locked", "false_door", -9.80, -10.6, 90), I("up_boots", "things", -9.55, -11.45, 90, things=[T_("boot", (0, 0, 0), (0, 175, 0)), T_("boot", (0.16, 0, 0.02), (0, 188, 0))], hit=[[0.4, 0.45, 0.35], [0.08, 0.22, 0]], look="Look at the boots", say=["The boots have been put out to be cleaned. There is a penny in the left one."]),
+        I("up_press", "press", -8.40, -9.6, -90), I("up_flue", "flue_wide", -8.45, -5.0, 0), I("up_chest", "sea_chest_linen", -19.4, -13.7, 90, line="Blankets and sheets for the rooms."), P("inn_up_rules", "document", -12.0, -12.20, 180, 1.55, text="moby_inn/rules", standing=True),
         I("up_mat", "rug", -9.65, 0.55), I("up_dresser_lamp", "glims", -8.12, -2.6, -90),
     ]
     lights = [Lt("inn_entry", -10.3, -2.6, 1.9, e=0.8, r=5, c=OIL, panel=False), Lt("inn_entry_front", -9.0, 0.2, 1.9, e=0.7, r=4.5, c=OIL, panel=False), Lt("inn_bar", -18.0, -13.3, 2.55, e=1.0, r=5.5, c=OIL, panel=False), Lt("inn_bar_front", -16.6, -11.4, 2.6, e=0.45, r=5, c=OIL, panel=False),
@@ -442,8 +418,10 @@ def place():
 add("flue", [s(0.7, 3.0, 1.5, 0, 0, 0, BRICK), b(0.74, 0.1, 1.54, 0, 0, 0, OAK)])
 add("flue_wide", [s(0.9, 3.0, 1.4, 0, 0, 0, BRICK), b(0.94, 0.1, 1.44, 0, 0, 0, OAK)])
 add("barrel_table", [hit(0.5, 0.78, 0.5, 0, 0, 0), lathe([[0, 0], [0.22, 0], [0.275, 0.22], [0.29, 0.39], [0.275, 0.56], [0.22, 0.785], [0.205, 0.785], [0.205, 0.77], [0, 0.77]], 0, 0, 0, WORN, 20), *[lathe([[a - 0.002, 0], [a + 0.006, 0.002], [c + 0.006, 0.045], [c - 0.002, 0.045]], 0, y, 0, IRON, 20) for y, a, c in ((0.04, 0.231, 0.242), (0.20, 0.270, 0.279), (0.55, 0.276, 0.268), (0.70, 0.243, 0.231))], cyl(0.41, 0.008, 0, 0.775, 0, WORN), *mug(0.12, 0.79, 0.05, turn=2), *clay_pipe(-0.12, 0.79, 0.02, 1.2), b(0.06, 0.002, 0.09, -0.02, 0.79, 0.14, PAPER, turn=[0, 20, 0]), b(0.06, 0.002, 0.09, 0.03, 0.792, -0.10, PAPER, turn=[0, -35, 0])], models=[])
-CHEST = [q for q in PROPS["moby_inn_sea_chest"]["boxes"][:9]]
-add("sea_chest_plain", CHEST + [b(0.4, 0.03, 0.3, -0.1, 0.49, 0, "#59606a r1", r=0.012), b(0.38, 0.03, 0.28, -0.1, 0.52, 0, "#8a7a5a r1", r=0.012)], seats=[{"at": [0.1, 0.5, 0], "size": [0.9, 0.8, 0.5]}])
+OPEN = PROPS["moby_inn_chest_lid"]["boxes"]
+add("sea_chest_linen", [*OPEN[:6], # Spare bedding for the rooms up here
+    *[b(0.42, 0.055, 0.36, -0.21 + (i % 2) * 0.01, 0.07 + i * 0.058, 0, tone, r=0.024) for i, tone in enumerate(("#59606a r1", "#8a7a5a r1", "#6d2f28 r1"))],
+    *[b(0.40, 0.03, 0.36, 0.22, 0.07 + i * 0.032, 0.004 * (i % 2), ["#b9ae94 r1", "#c9c0a8 r1"][i % 2], r=0.014) for i in range(5)]], script="moby/inn_chest")
 add("sea_chest_crew", PROPS["moby_inn_chest_lid"]["boxes"], script="moby/inn_chest")
 del PROPS["moby_inn_chest_lid"]
 
@@ -453,7 +431,7 @@ def V(name, level, x, z, yaw, pitch=-2, y=1.62, **k): return {"name": name, "lev
 
 VIEWS = [
     V("entry", 55, -9.6, 0.4, 22, 0), V("entry_back", 55, -10.6, -4.3, 180, 0), V("painting", 55, -9.4, -1.5, 90, 0, use=True, station="Generated/Props/InnPainting/Station"), V("trophies", 55, -11.6, -1.0, 270, 4),
-    V("public", 55, -9.2, -7.6, 62, -2), V("bar", 55, -15.95, -11.05, 45, 6), V("bar_inside", 55, -18.2, -13.9, 215, -6), V("hearth", 55, -14.6, -10.0, 205, -4), V("settle", 55, -13.8, -8.6, 285, -14),
+    V("public", 55, -9.2, -7.6, 62, -2), V("bar", 55, -15.95, -11.05, 45, 6), V("bar_inside", 55, -18.2, -13.9, 215, -6), V("bar_shelf", 55, -18.0, -13.5, 0, 0), V("up_chest", 56, -18.1, -13.3, 100, -32), V("hearth", 55, -14.6, -10.0, 205, -4), V("settle", 55, -13.8, -8.6, 285, -14),
     V("bench", 55, -17.7, -7.5, 60, -16), V("rarities", 55, -10.0, -8.0, 300, -14), V("skittles", 55, -9.4, -12.2, 88, -8), V("nook", 55, -13.6, -9.6, 145, 0), V("supper", 55, -13.4, -3.7, 125, -10), V("supper_back", 55, -19.2, 0.9, 300, -8),
     V("stairs", 55, -9.0, -10.6, 15, 2), V("landing", 56, -18.6, -12.8, 275, -4), V("passage", 56, -9.0, -12.4, 180, -2), V("middle", 56, -10.2, -6.6, 90, -2), V("front", 56, -9.7, 0.9, 5, 0),
     V("bedroom", 56, -16.4, -5.3, 128, -10), V("bed", 56, -16.4, -1.0, 62, -16), V("bedroom_hearth", 56, -17.6, -2.4, 312, -14), V("bulkington", 56, -12.0, -5.2, 145, -10), V("bunks", 56, -14.6, -11.4, 118, -10),

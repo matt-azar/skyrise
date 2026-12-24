@@ -7,8 +7,6 @@ extends Node3D
 ## in seconds, something to call, or {"answers": [{"you": id, "then": [...]}]}.
 
 signal ran_out
-## The player chose something to say, by the id of its voice line.
-signal answered(id: String)
 
 const WORDS := "res://data/hotel_phones.json"
 
@@ -72,7 +70,6 @@ func answer(which: int) -> void:
 	var chosen: Dictionary = _answers[which]
 	_answers = []
 	Captions.offer(self, [])
-	answered.emit(String(chosen.you))
 	_steps = (chosen.then as Array) + _steps
 	_wait = 0.4
 

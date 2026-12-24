@@ -223,7 +223,7 @@ PLACED = [
     P("lab_cellar_sign", "haunted_lab_cellar_sign", 1.35, 1.38, 0, y=1.45),
     P("lab_cellar_sign_west", "haunted_lab_words", 1.42, 1.412, 0, y=2.015, text="LABORATORY|COLD ROOM", height=.07, **SIGN),
     P("lab_cellar_sign_east", "haunted_lab_words", 1.28, 1.412, 0, y=1.795, text="WINE   FURNACE", height=.07, **SIGN),
-    P("lab_cellar_sign_crypt", "haunted_lab_words", 1.35, 1.412, 0, y=1.6, text="CRYPT: BEHIND YOU", height=.07, **SIGN),
+    P("lab_cellar_sign_crypt", "haunted_lab_words", 1.35, 1.412, 0, y=1.6, text="CRYPT", height=.07, **SIGN),
     # North wall, west of the elevator.
     P("lab_cellar_coffins", "haunted_lab_cellar_coffins", -3.65, 1.79),
     P("lab_cellar_settle", "haunted_lab_cellar_settle", -6.45, 1.64),
@@ -237,7 +237,7 @@ PLACED = [
     P("lab_cellar_shovels", "haunted_lab_cellar_shovels", 5.9, 1.38),
     # South wall.
     P("lab_cellar_niche", "haunted_lab_cellar_niche", -6.45, 7.42, 180),
-    P("lab_cellar_hidden_niche", "haunted_lab_words", -8.6, 7.41, 180, y=1.55, text="he left the trowel|so I could be finished", height=.12, color="8affc8", face="hand", hidden=True),
+    P("lab_cellar_hidden_niche", "haunted_lab_words", -8.6, 7.41, 180, y=1.55, text="left unfinished|Oct. 1886", height=.12, color="8affc8", face="hand", hidden=True),
     P("lab_cellar_rat", "haunted_lab_cellar_rat", -9.7, 7.42, 180),
     P("lab_cellar_barrel_1", "haunted_lab_cellar_barrel", -11.45, 6.85, 20),
     P("lab_cellar_barrel_2", "haunted_lab_cellar_barrel", -4.55, 6.95, 0),
@@ -253,11 +253,11 @@ PLACED = [
     P("lab_cellar_blank", "haunted_lab_cellar_blank", -11.6, -1.9, 90),
     P("lab_cellar_stones_note", "document", -11.915, -1.15, 90, y=1.45, text="haunted_lab/stones", standing=True),
     P("lab_cellar_stone_1", "haunted_lab_cellar_stone_1", -11.72, -.3, 90),
-    P("lab_cellar_stone_1_words", "haunted_lab_words", -11.655, -.3, 90, y=.55, text="REST|IN|PEAS", height=.12, **CARVED),
+    P("lab_cellar_stone_1_words", "haunted_lab_words", -11.655, -.3, 90, y=.55, text="REST|IN|PAECE", height=.12, **CARVED),
     P("lab_cellar_stone_2", "haunted_lab_cellar_stone_2", -11.72, -3.35, 90),
-    P("lab_cellar_stone_2_words", "haunted_lab_words", -11.655, -3.35, 90, y=.45, text="BELOVED|HUBAND|MOSTLY", height=.082, **CARVED),
+    P("lab_cellar_stone_2_words", "haunted_lab_words", -11.655, -3.35, 90, y=.45, text="BELOVED|HUBAND", height=.082, **CARVED),
     P("lab_cellar_stone_3", "haunted_lab_cellar_stone_3", -8.28, -2.6, -90),
-    P("lab_cellar_stone_3_words", "haunted_lab_words", -8.345, -2.6, -90, y=.5, text="NOT DEAD|ONLY SLEPING", height=.075, **CARVED),
+    P("lab_cellar_stone_3_words", "haunted_lab_words", -8.345, -2.6, -90, y=.5, text="AT REST|JUNE 31", height=.075, **CARVED),
     P("lab_cellar_bracket_west", "haunted_house_bracket", -8.08, -.9, -90, y=1.75, shines=True, energy=.7),
     # The east passage: the way to the kitchen, for dinners.
     P("lab_cellar_dumbwaiter", "haunted_lab_cellar_dumbwaiter", 8.08, -1.9, 90),
