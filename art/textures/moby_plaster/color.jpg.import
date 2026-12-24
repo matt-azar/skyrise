@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ttvuvwnwdmd6"
-path="res://.godot/imported/color.jpg-dc37602120cbeabda49e3533157a51da.ctex"
+path.s3tc="res://.godot/imported/color.jpg-dc37602120cbeabda49e3533157a51da.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/moby_plaster/color.jpg"
-dest_files=["res://.godot/imported/color.jpg-dc37602120cbeabda49e3533157a51da.ctex"]
+dest_files=["res://.godot/imported/color.jpg-dc37602120cbeabda49e3533157a51da.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b4p3bhteybxpe"
-path="res://.godot/imported/arm.jpg-b0eb5e6ee4b94d55a687724c2ced2896.ctex"
+path.s3tc="res://.godot/imported/arm.jpg-b0eb5e6ee4b94d55a687724c2ced2896.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/moby_snow/arm.jpg"
-dest_files=["res://.godot/imported/arm.jpg-b0eb5e6ee4b94d55a687724c2ced2896.ctex"]
+dest_files=["res://.godot/imported/arm.jpg-b0eb5e6ee4b94d55a687724c2ced2896.s3tc.ctex"]
 
 [params]
 

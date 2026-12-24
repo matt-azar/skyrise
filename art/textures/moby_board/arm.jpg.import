@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dxja1r3rmnuky"
-path="res://.godot/imported/arm.jpg-2d330dccde5db7d145ffb1e631ac3f8d.ctex"
+path.s3tc="res://.godot/imported/arm.jpg-2d330dccde5db7d145ffb1e631ac3f8d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/moby_board/arm.jpg"
-dest_files=["res://.godot/imported/arm.jpg-2d330dccde5db7d145ffb1e631ac3f8d.ctex"]
+dest_files=["res://.godot/imported/arm.jpg-2d330dccde5db7d145ffb1e631ac3f8d.s3tc.ctex"]
 
 [params]
 

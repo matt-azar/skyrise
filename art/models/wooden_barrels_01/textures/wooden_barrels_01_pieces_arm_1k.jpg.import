@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://djng60pix5yeh"
-path="res://.godot/imported/wooden_barrels_01_pieces_arm_1k.jpg-55225747fc3164e839f1ea4c3acca0ec.ctex"
+path.s3tc="res://.godot/imported/wooden_barrels_01_pieces_arm_1k.jpg-55225747fc3164e839f1ea4c3acca0ec.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/wooden_barrels_01/textures/wooden_barrels_01_pieces_arm_1k.jpg"
-dest_files=["res://.godot/imported/wooden_barrels_01_pieces_arm_1k.jpg-55225747fc3164e839f1ea4c3acca0ec.ctex"]
+dest_files=["res://.godot/imported/wooden_barrels_01_pieces_arm_1k.jpg-55225747fc3164e839f1ea4c3acca0ec.s3tc.ctex"]
 
 [params]
 

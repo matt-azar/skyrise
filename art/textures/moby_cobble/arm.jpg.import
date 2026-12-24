@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://845k0hp1m0cx"
-path="res://.godot/imported/arm.jpg-2c2db1b10fde21206086f253035c9eaa.ctex"
+path.s3tc="res://.godot/imported/arm.jpg-2c2db1b10fde21206086f253035c9eaa.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/moby_cobble/arm.jpg"
-dest_files=["res://.godot/imported/arm.jpg-2c2db1b10fde21206086f253035c9eaa.ctex"]
+dest_files=["res://.godot/imported/arm.jpg-2c2db1b10fde21206086f253035c9eaa.s3tc.ctex"]
 
 [params]
 

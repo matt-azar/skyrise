@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vjb831oheibj"
-path="res://.godot/imported/normal.jpg-8a0168dbb16952b77ebff192c5857d7d.ctex"
+path.s3tc="res://.godot/imported/normal.jpg-8a0168dbb16952b77ebff192c5857d7d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/moby_plaster/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-8a0168dbb16952b77ebff192c5857d7d.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-8a0168dbb16952b77ebff192c5857d7d.s3tc.ctex"]
 
 [params]
 

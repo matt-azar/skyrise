@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqc2js3t88s0u"
-path="res://.godot/imported/barrel_03_diff_1k.jpg-bfed3fabec4e67c378663fb38a99b542.ctex"
+path.s3tc="res://.godot/imported/barrel_03_diff_1k.jpg-bfed3fabec4e67c378663fb38a99b542.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/barrel_03/textures/barrel_03_diff_1k.jpg"
-dest_files=["res://.godot/imported/barrel_03_diff_1k.jpg-bfed3fabec4e67c378663fb38a99b542.ctex"]
+dest_files=["res://.godot/imported/barrel_03_diff_1k.jpg-bfed3fabec4e67c378663fb38a99b542.s3tc.ctex"]
 
 [params]
 

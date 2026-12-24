@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2gelthsfdlgw"
-path="res://.godot/imported/arm.jpg-bbe28388723bd47b99174a0cf5990305.ctex"
+path.s3tc="res://.godot/imported/arm.jpg-bbe28388723bd47b99174a0cf5990305.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/moby_plaster/arm.jpg"
-dest_files=["res://.godot/imported/arm.jpg-bbe28388723bd47b99174a0cf5990305.ctex"]
+dest_files=["res://.godot/imported/arm.jpg-bbe28388723bd47b99174a0cf5990305.s3tc.ctex"]
 
 [params]
 

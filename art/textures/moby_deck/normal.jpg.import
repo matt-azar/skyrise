@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1vmnaskl8rgv"
-path="res://.godot/imported/normal.jpg-f48e1d46efb3e5be0463aaad380d6b47.ctex"
+path.s3tc="res://.godot/imported/normal.jpg-f48e1d46efb3e5be0463aaad380d6b47.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/moby_deck/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-f48e1d46efb3e5be0463aaad380d6b47.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-f48e1d46efb3e5be0463aaad380d6b47.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://k4ahxgh6tdo0"
-path="res://.godot/imported/jug_01_nor_gl_1k.jpg-4c7d89b7d98947a06629cafccb73eba7.ctex"
+path.s3tc="res://.godot/imported/jug_01_nor_gl_1k.jpg-4c7d89b7d98947a06629cafccb73eba7.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/jug_01/textures/jug_01_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/jug_01_nor_gl_1k.jpg-4c7d89b7d98947a06629cafccb73eba7.ctex"]
+dest_files=["res://.godot/imported/jug_01_nor_gl_1k.jpg-4c7d89b7d98947a06629cafccb73eba7.s3tc.ctex"]
 
 [params]
 
