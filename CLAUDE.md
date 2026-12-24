@@ -282,7 +282,7 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 
 - Levels 47 to 50, floor `security`. `python3 tools/floors/security/build.py` writes the floor, its props and its views and runs `scripts/generate`. `base.py` is the shell and the cells, and each `room_<name>.py` one place. Edit those, not the JSON. Scripts are in `game/props/security/<name>/`.
 - `sec_net` must stay the first prop, because others ask for it in their `_ready`.
-- `SecurityNet.of(node)` deals every camera in the building into cells, nine to a cell and each floor in its own, and loads the stills in the background. It has 88 cells, and when they run out, neighboring floors with few cameras share one. The screens are one mesh drawn many times (`screen_wall.gd`), and `add_screens` puts more of them anywhere.
+- `SecurityNet.of(node)` deals every camera in the building into cells, nine to a cell or up to twelve when cells run short, each floor in its own, and loads the stills in the background. It has 88 cells of twelve screens, and when they run out, neighboring floors with few cameras share one. The screens are one mesh drawn many times (`screen_wall.gd`), and `add_screens` puts more of them anywhere.
 - `SecurityPicture` (interfaces) and `SecurityView` (in the world) show one camera large, with turning and zoom inside its wide still. Only this floor's and the elevator's cameras are live, and only while somebody looks.
 - Shared parts from `game/props/security/intake/`: `SecurityThings` (small things to carry), `SecurityShelf`, `SecurityCabinet` and `SecurityPrint`.
 

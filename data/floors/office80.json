@@ -2,6 +2,7 @@
   "$schema": "../schema/floor.schema.json",
   "id": "office80",
   "height": 3.0,
+  "faint_light": {"color": "#b8ad9c", "energy": 0.15},
   "baseboard": "plastic_black",
   "rooms": [
     {"id": "reception", "rect": [-8, 1.3, 8, 9], "floor": "office80_carpet", "ceiling": "ceiling"},
