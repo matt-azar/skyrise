@@ -47,7 +47,7 @@ func _ready() -> void:
 	paper.roughness = 0.9
 	paper.emission_enabled = true # The lamp over it.
 	paper.emission_texture = viewport.get_texture()
-	paper.emission_energy_multiplier = 0.25
+	paper.emission_energy_multiplier = 0.1
 	paper.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	(glass.mesh as QuadMesh).material = paper
 	glass.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC

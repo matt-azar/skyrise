@@ -9,7 +9,7 @@ signal rubbed
 
 const PIXELS := Vector2(1480, 868)
 const INK := Color("3a3a46")
-const LINES := Color("8d7f6c")
+const LINES := Color("7a6b58")
 const RED := Color("a8321f")
 const TOP := 206.0
 const GAP := 26.0
@@ -196,7 +196,7 @@ func _draw() -> void:
 		LullDeskMusic.draw_note(self, FIRST + (_hover.x + 0.5) * step_wide(), _hover.y, length, TOP, GAP, Color(0.75, 0.35, 0.25, 0.45))
 		_write(LullDeskMusic.NAMES[LullDeskMusic.note_at(_hover.y, key) % 12], "typed", 24, Vector2(LEFT - 52.0, LullDeskMusic.height_of(_hover.y, TOP, GAP) + 8.0), RED)
 	if notes.is_empty() and _hover.x < 0:
-		_write("Four bars. Put notes in them.", "hand", 54, Vector2(560, TOP + 2.6 * GAP), Color(INK, 0.35))
+		_write("Four bars. Put notes in them.", "hand", 54, Vector2(560, TOP + 2.6 * GAP), Color(INK, 0.5))
 	_draw_horns()
 	for button: Array in BUTTONS:
 		_draw_button(button)
@@ -208,7 +208,7 @@ func _draw_title() -> void:
 	var ink := INK
 	if text.is_empty():
 		text = "Write its name here"
-		ink = Color(INK, 0.35)
+		ink = Color(INK, 0.5)
 	var face := Lettering.font("hand")
 	var points := 76
 	while points > 30 and face.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x > TITLE.size.x:

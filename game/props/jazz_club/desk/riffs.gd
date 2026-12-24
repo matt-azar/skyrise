@@ -11,7 +11,8 @@ const KEY := 5 # F.
 const MOST := 6
 const BARS: Array[int] = [5, 10, 5, 5, 10, 11, 5, 2, 7, 0, 5, 0] # The root of each bar.
 const DIM := 11 # The bar on B is a diminished chord.
-const AHEAD := 0.12 # Beats a note may be late before it is left out.
+const BEHIND: Array[StringName] = [&"trumpet", &"tenor", &"guitar"] # Solos with nothing written behind them.
+const HORNS: Array[StringName] = [&"trumpet", &"tenor", &"clarinet", &"trombone"]
 
 ## The riff being heard, from 0 to 32 eighths, or -1.
 var at := -1.0
@@ -97,7 +98,7 @@ func _process(_delta: float) -> void:
 	var beat := band.beat_now()
 	for i: int in range(_held.size() - 1, -1, -1):
 		if beat >= float(_held[i][0]) or beat < _last:
-			_stop(band, _held[i][1], _held[i][2])
+			band.let_go(_held[i][1], _held[i][2])
 			_held.remove_at(i)
 	var chorus := _chorus(band, beat)
 	at = -1.0
@@ -116,35 +117,45 @@ func _process(_delta: float) -> void:
 func _play(band: LullBand, riff: Dictionary, note: Array, bar: int, beat: float, chorus: Dictionary) -> void:
 	var sounds := voices(riff, note, bar)
 	for part: StringName in sounds:
-		if part == chorus.solo or not _is_free(band, part):
+		if part == chorus.solo or not band.is_free(part):
 			continue
-		_start(band, part, sounds[part], 0.5 if chorus.solo != &"" else 0.8)
+		band.sound_note(part, sounds[part], 0.5 if chorus.solo != &"" else 0.8)
 		_held.append([beat + float(note[2]) * 0.5 * 0.86, part, sounds[part]])
 
 
 func _hush(band: LullBand) -> void:
 	for held: Array in _held:
 		if band != null:
-			_stop(band, held[1], held[2])
+			band.let_go(held[1], held[2])
 	_held.clear()
 
 
-# --- What depends on how the band is made
-
-## The chorus being played if the riff belongs in it: when it began, how long it lasts, and
-## who plays a solo over it, if anyone.
-func _chorus(_band: LullBand, _beat: float) -> Dictionary:
-	return {}
-
-
-## False for a part the player has taken over.
-func _is_free(_band: LullBand, _part: StringName) -> bool:
-	return true
-
-
-func _start(band: LullBand, part: StringName, note: int, force: float) -> void:
-	band.sound_note(part, note, force)
+## The chorus going on if the riff belongs in it: when it began, how long it lasts, and who
+## has the solo. The riff has a chorus of its own, and answers three of the solos.
+func _chorus(band: LullBand, beat: float) -> Dictionary:
+	var own := band.riff_now()
+	if not own.is_empty():
+		return own
+	var section := band.section_now()
+	if section.is_empty() or StringName(section.id) not in BEHIND or beat < int(section.bar) * 4.0:
+		return {}
+	return {"from": int(section.bar) * 4.0, "beats": int(section.bars) * 4.0, "solo": StringName(section.id)}
 
 
-func _stop(band: LullBand, part: StringName, note: int) -> void:
-	band.let_go(part, note)
+## Adds the riff on the stand to a record's takes, for the horns that the player didn't play.
+func write_into(takes: Dictionary, band: LullBand) -> void:
+	var riff := current()
+	if riff.is_empty() or band == null:
+		return
+	for section: Dictionary in band.about(TUNE).sections:
+		if String(section.id) != "riff":
+			continue
+		var from := int(section.bar) * 4.0
+		for part: StringName in HORNS:
+			if takes.has(String(part)):
+				continue
+			var made: Array = [[from, from + int(section.bars) * 4.0]]
+			for turn: int in int(section.bars) / 4:
+				for note: Array in riff.notes:
+					made.append([from + turn * 16.0 + LullDeskMusic.beat_of(float(note[0])), voices(riff, note, turn * 4 + int(note[0]) / 8)[part], 0.8, float(note[2]) * 0.43])
+			takes[String(part)] = made

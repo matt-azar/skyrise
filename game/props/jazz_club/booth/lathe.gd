@@ -141,9 +141,7 @@ func cue() -> void:
 	_go(Step.ROLLING)
 	_motor.play()
 	if _band != null:
-		if _band.playing:
-			_band.stop()
-		_band.play(tune())
+		_band.count_in(tune())
 	if step != Step.ROLLING: # Stopping the last tune took us back a step.
 		_go(Step.ROLLING)
 
@@ -152,9 +150,9 @@ func cue() -> void:
 func drop() -> void:
 	if step != Step.ROLLING and step != Step.READY:
 		return
-	if _band != null and not _band.playing:
+	if _band != null and not _band.playing and not _band.counting:
 		return
-	var name_ := _band.tune if _band != null else tune()
+	var name_ := _band.tune if _band != null and _band.playing else tune()
 	chosen = maxi(_tunes().find(name_), 0)
 	_length = _seconds_of(name_)
 	_clock = 0.0
@@ -178,7 +176,7 @@ func drop() -> void:
 func lift() -> void:
 	if step != Step.CUTTING:
 		return
-	disc.to = _second() if _band != null and _band.playing else _length
+	disc.to = _second() if _band != null and (_band.playing or _band.counting) else _length
 	_lower(false)
 	_hiss.stop()
 	_motor.stop()
@@ -189,11 +187,17 @@ func lift() -> void:
 		Captions.say(self, "Too short for a record. It goes in the barrel, and a new blank goes on.")
 		_mount({})
 		_go(Step.READY)
+		if _band != null and _band.counting:
+			_band.stop()
 		return
-	disc.takes = _band.takes(String(disc.tune)).duplicate(true) if _band != null else {}
 	_go(Step.DONE)
-	if _band != null and _band.playing:
+	if _band != null and _band.playing: # This also ends the player's own take.
 		_band.stop()
+	disc.takes = _band.takes(String(disc.tune)).duplicate(true) if _band != null else {}
+	disc.mine = LullBooth.played(disc).map(func(part_: StringName) -> String: return String(part_))
+	var riffs := LullDeskRiffs.of(self)
+	if riffs != null and String(disc.tune) == LullDeskRiffs.TUNE:
+		riffs.write_into(disc.takes, _band)
 	if not _station.in_use():
 		Captions.say(self, "The cutter lifts itself. There is a new record in the booth.")
 	finished.emit(disc)
@@ -365,7 +369,9 @@ func _show() -> void:
 
 ## Seconds into the tune.
 func _second() -> float:
-	return _band.clock if _band != null else _clock
+	if _band == null:
+		return _clock
+	return _band.clock if _band.playing else 0.0
 
 
 func _seconds_of(name_: String) -> float:

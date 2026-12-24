@@ -31,6 +31,10 @@ func _ready() -> void:
 	riffs.name = "Riffs"
 	riffs.set_meta(&"alone", {})
 	add_child(riffs)
+	var copies := LullDeskCopies.new()
+	copies.name = "Copies"
+	copies.riffs = riffs
+	add_child(copies)
 	sheet = LullDeskSheet.new()
 	sheet.name = "Sheet"
 	var tilt := Basis(Vector3.RIGHT, deg_to_rad(SLOPE - 90.0))

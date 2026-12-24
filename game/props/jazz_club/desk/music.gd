@@ -76,7 +76,7 @@ static func _tone(from: int, way: int, tones: Array[int]) -> int:
 ## The beat an eighth falls on, with the swing in.
 static func beat_of(eighth: float) -> float:
 	var whole := floorf(eighth / 2.0)
-	return whole + (0.0 if fposmod(eighth, 2.0) < 1.0 else 0.64)
+	return whole + (0.0 if fposmod(eighth, 2.0) < 1.0 else 0.585)
 
 
 # --- Drawing. `top` is the staff's highest line and `gap` the space between two.

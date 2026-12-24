@@ -25,7 +25,7 @@ func _make_page(at: Vector3, eye: Vector3, width: float) -> void:
 	face.roughness = 0.9
 	face.emission_enabled = true # Held to the lamp.
 	face.emission_texture = _sheet.get_texture()
-	face.emission_energy_multiplier = 0.3
+	face.emission_energy_multiplier = 0.12
 	var quad := QuadMesh.new()
 	quad.size = Vector2(width, width * LullDeskLeaf.PIXELS.y / LullDeskLeaf.PIXELS.x)
 	quad.material = face

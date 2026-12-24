@@ -14,7 +14,7 @@ func test_jazz_booth_cuts_a_record() -> void:
 	check(lathe.tune() != first, "the card did not turn")
 	await press(&"fire")
 	equal(lathe.step, LullBoothLathe.Step.ROLLING, "after the cue")
-	await wait_until(func() -> bool: return band().playing, 3.0, "the band to play")
+	await wait_until(func() -> bool: return band().playing, 6.0, "the band to play")
 	equal(band().tune, lathe.tune(), "what the band plays")
 	await press(&"fire")
 	equal(lathe.step, LullBoothLathe.Step.CUTTING, "after dropping the cutter")
@@ -75,7 +75,7 @@ func test_jazz_booth_disc_with_no_label() -> void:
 	await stand(turntable, Vector3(0, 0, 0.8))
 	turntable._offer()
 	await use(handle_of(turntable, "Play the disc"), "the turntable")
-	check(turntable._player._ninth != null and turntable._player._ninth.playing, "only eight on it")
+	check(turntable._player._record._next.has(LullBoothRecord.VOICE), "only eight on it")
 	turntable.stop()
 	turntable._mount({})
 
@@ -86,7 +86,7 @@ func test_jazz_booth_every_chair() -> void:
 	rack.framed = -1
 	var takes := {}
 	for part: StringName in LullBand.PARTS:
-		takes[String(part)] = [[0.0, 60, 0.5, 1.0]]
+		takes[String(part)] = [[0.0, 188.0], [4.0, 60, 0.5, 1.0]]
 	var disc := {"id": 0, "title": "All Me", "tune": "saints", "takes": takes, "mix": [], "from": 0.0, "to": 20.0}
 	LullBooth.keep(rack, disc)
 	await stand(rack, Vector3(0.4, 0, 0.9))

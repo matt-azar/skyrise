@@ -296,7 +296,7 @@ func _say(which: int) -> void:
 		0:
 			if _band != null:
 				var lathe_ := LullBoothLathe.near(self)
-				_band.play(_band.tune if not _band.tune.is_empty() else (lathe_.tune() if lathe_ != null else _band.tunes()[0]))
+				_band.count_in(_band.tune if not _band.tune.is_empty() else (lathe_.tune() if lathe_ != null else _band.tunes()[0]))
 				Captions.say(self, "(A stick clicks. They were waiting to be asked.)")
 		1:
 			if busy:

@@ -1,19 +1,15 @@
 class_name LullBoothPlayback
 extends Node3D
-## Plays one of the booth's discs: the band's record of a tune, with the desk's knobs
-## moving as they did while it was cut, from where the cutter went in to where it came out.
+## Plays one of the booth's discs on any machine: the band's record of a tune, with the
+## desk's knobs moving as they did while it was cut, from where the cutter went in to where
+## it came out. A gramophone elsewhere may add one: `setup(held.data)` and `play()`.
 
 signal ended
-
-const EXTRA := "jazz_booth_ninth" # The voice on the disc with no label.
 
 var disc: Dictionary = {}
 var playing := false
 
-var _record: LullRecord
-var _ninth: AudioStreamPlayer3D
-var _next := 0
-var _mix: Array = []
+var _record: LullBoothRecord
 
 
 func setup(new_disc: Dictionary, old := true) -> void:
@@ -21,56 +17,33 @@ func setup(new_disc: Dictionary, old := true) -> void:
 	disc = new_disc
 	if _record != null:
 		_record.queue_free()
-	_record = LullRecord.new()
+	_record = LullBoothRecord.new()
 	add_child(_record)
-	_record.setup(String(disc.tune), disc.get("takes", {}), old)
-	_record.ended.connect(_finish)
-	_mix = disc.get("mix", [])
+	_record.setup_disc(disc, old)
 
 
 func play() -> void:
 	if _record == null:
 		return
-	playing = true
-	_next = 0
 	_record.play()
-	_ride()
-	if bool(disc.get("extra", false)):
-		if _ninth == null:
-			Sounds.set_up()
-			_ninth = AudioStreamPlayer3D.new()
-			_ninth.bus = Sounds.ROOM_BUS
-			_ninth.unit_size = 3.0
-			_ninth.max_distance = 18.0
-			add_child(_ninth)
-		_ninth.stream = Sounds.stream(EXTRA)
-		_ninth.play()
+	playing = _record.playing
 
 
 func stop() -> void:
 	playing = false
 	if _record != null:
 		_record.stop()
-	if _ninth != null:
-		_ninth.stop()
 
 
-## How much of the disc has played, from 0 to 1.
+## How far across the disc the needle is, from 0 to 1.
 func share() -> float:
-	return clampf(_record.clock / 150.0, 0.0, 1.0) if _record != null and playing else 0.0
-
-
-func _finish() -> void:
-	if playing:
-		stop()
-		ended.emit()
+	if not playing:
+		return 0.0
+	var from := float(disc.get("from", 0.0))
+	return clampf((_record.clock - from) / maxf(_record.whole() - from, 1.0), 0.0, 1.0)
 
 
 func _process(_delta: float) -> void:
-	if playing:
-		_ride()
-
-
-func _ride() -> void:
-	while _next < _mix.size() and float(_mix[_next][0]) <= _record.clock + float(disc.get("from", 0.0)):
-		_next += 1
+	if playing and (not _record.playing or _record.clock >= _record.end()):
+		stop()
+		ended.emit()

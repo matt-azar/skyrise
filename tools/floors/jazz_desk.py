@@ -27,7 +27,7 @@ def staves(w, n, x, y, z, mat="#5b5148 r0.9"):
 
 
 def desk():
-    parts = [hit(1.8, 0.78, 0.62, 0, 0, 0.0), hit(1.3, 0.2, 0.34, -0.2, 0.78, -0.14)]
+    parts = [hit(1.8, 0.78, 0.62, 0, 0, 0.0), hit(1.3, 0.09, 0.34, -0.2, 0.78, -0.14)]
     parts += [sloped(1.34, 0.03, 0.8, 0, -0.03, 0, WOOD, r=0.008), sloped(1.3, 0.035, 0.022, 0, 0, 0.375, WOOD_LOOSE), sloped(1.3, 0.004, 0.004, 0, 0.033, 0.36, COPPER_PAINT)]
     parts += [sloped(1.22, 0.004, 0.72, 0, 0, -0.01, FELT)]
     for x in (-0.82, 0.42): # Two iron-braced ends hold the board.
@@ -182,14 +182,14 @@ def place():
     props = [
         P("desk_table", "jazz_desk_table", 13.35, -5.46), P("desk_chair", "jazz_desk_chair", 14.42, -4.62, 215),
         P("desk_piano", "jazz_desk_piano", 11.02, -5.58, 0, rolls=["entertainer", "gymnopedie_1"], maker="Vesper & Sons", player_piano=True),
-        P("desk_metronome", "jazz_desk_metronome", 11.52, -5.66, -8, 1.36), P("desk_wheel", "jazz_desk_wheel", 12.12, -5.94, 0, 1.75), P("desk_bin", "jazz_desk_bin", 12.13, -4.85),
-        P("desk_scores", "jazz_desk_scores", 10.24, -2.55, 90), P("desk_tuesdays", "jazz_desk_file", 14.62, -3.35, -90), P("desk_coffee", "jazz_desk_tray", 14.64, -3.06, -90, 0.92),
-        P("desk_blackboard", "jazz_desk_blackboard", 14.945, -1.5, -90, 1.0), P("desk_cork", "jazz_desk_cork", 14.1, 1.24, 180, 1.05), P("desk_cot", "jazz_desk_cot", 10.46, 0.22, 90), P("desk_coat", "jazz_desk_coat", 14.66, 0.2),
-        P("desk_lamp", "jazz_desk_lamp", 10.3, -1.12), P("desk_hanging", "jazz_booth_hanging", 12.6, -2.6, 0, 3.6), P("desk_rug", "jazz_desk_rug", 12.5, -2.6, 90), P("desk_clock", "jazz_booth_clock", 13.35, -5.94, 0, 2.3),
-        P("desk_photo_manuscript", "jazz_desk_picture", 14.93, -4.62, -90, 1.7, picture="manuscript", folder="jazz_desk", width=0.44), P("desk_photo_pencil", "jazz_desk_picture", 14.93, -5.3, -90, 1.7, picture="pencil", folder="jazz_desk", width=0.44), P("desk_photo_minton", "jazz_desk_picture", 10.07, 0.22, 90, 1.7, picture="minton", folder="jazz_desk", width=0.62),
+        P("desk_metronome", "jazz_desk_metronome", 11.52, -5.66, -8, 1.36), P("desk_wheel", "jazz_desk_wheel", 12.12, -5.9, 0, 1.75), P("desk_bin", "jazz_desk_bin", 12.13, -4.85),
+        P("desk_scores", "jazz_desk_scores", 10.29, -2.55, 90), P("desk_tuesdays", "jazz_desk_file", 14.58, -3.35, -90), P("desk_coffee", "jazz_desk_tray", 14.6, -3.06, -90, 0.92),
+        P("desk_blackboard", "jazz_desk_blackboard", 14.9, -1.5, -90, 1.0), P("desk_cork", "jazz_desk_cork", 14.1, 1.2, 180, 1.05), P("desk_cot", "jazz_desk_cot", 10.48, 0.22, 90), P("desk_coat", "jazz_desk_coat", 14.66, 0.2),
+        P("desk_lamp", "jazz_desk_lamp", 10.3, -1.12), P("desk_hanging", "jazz_booth_hanging", 12.6, -2.6, 0, 3.6), P("desk_rug", "jazz_desk_rug", 12.5, -2.6, 90), P("desk_clock", "jazz_booth_clock", 13.35, -5.9, 0, 2.3),
+        P("desk_photo_manuscript", "jazz_desk_picture", 14.9, -4.62, -90, 1.7, picture="manuscript", folder="jazz_desk", width=0.44), P("desk_photo_pencil", "jazz_desk_picture", 14.9, -5.3, -90, 1.7, picture="pencil", folder="jazz_desk", width=0.44), P("desk_photo_minton", "jazz_desk_picture", 10.1, 0.22, 90, 1.7, picture="minton", folder="jazz_desk", width=0.62),
         paper("desk_letter_1", 14.55, -3.78, -96, 0.923, "jazz_desk/letter_whitlock"), paper("desk_letter_2", 14.72, -3.62, -74, 0.923, "jazz_desk/letter_delacourt"), paper("desk_letter_3", 14.46, -3.52, -110, 0.923, "jazz_desk/letter_pruitt"),
-        paper("desk_pin_rules", 14.56, 1.205, 180, 1.72, "jazz_desk/rules", standing=True, fixed=True), paper("desk_pin_teddy", 14.18, 1.205, 180, 1.76, "jazz_desk/teddy", standing=True, fixed=True),
-        paper("desk_pin_a", 13.78, 1.205, 180, 1.7, "jazz_desk/key_of_a", standing=True, fixed=True), paper("desk_pin_riff", 14.0, 1.205, 180, 1.35, "jazz_desk/riff_wanted", standing=True, fixed=True), paper("desk_pin_gus", 14.44, 1.205, 180, 1.33, "jazz_desk/gus", standing=True, fixed=True),
+        paper("desk_pin_rules", 14.56, 1.165, 180, 1.72, "jazz_desk/rules", standing=True, fixed=True), paper("desk_pin_teddy", 14.18, 1.165, 180, 1.76, "jazz_desk/teddy", standing=True, fixed=True),
+        paper("desk_pin_a", 13.78, 1.165, 180, 1.7, "jazz_desk/key_of_a", standing=True, fixed=True), paper("desk_pin_riff", 14.0, 1.165, 180, 1.35, "jazz_desk/riff_wanted", standing=True, fixed=True), paper("desk_pin_gus", 14.44, 1.165, 180, 1.33, "jazz_desk/gus", standing=True, fixed=True),
         paper("desk_cot_note", 10.42, 0.62, 100, 0.482, "jazz_desk/cot"),
     ]
     lights = [glow("desk_glow_hanging", 12.6, -2.6, 2.3, 1.3, 7, LAMP), glow("desk_glow_desk", 13.1, -5.2, 1.6, 0.6, 3.5, BULB), glow("desk_glow_lamp", 10.6, -1.1, 1.5, 0.7, 4.0, LAMP), glow("desk_glow_piano", 11.0, -5.1, 1.5, 0.4, 3.0, LAMP), glow("desk_glow_door", 13.4, 0.5, 2.4, 0.4, 4.0, LAMP)]

@@ -6,7 +6,8 @@ class_name LullBooth
 ##   id     0 for the one that was here already
 ##   title  what the player wrote on it
 ##   tune   the band's tune
-##   takes  what the player played on it, by part
+##   takes  what the player played on it, by part, and the horns if they had a riff to play
+##   mine   the parts the player had
 ##   mix    [[second, part, volume in decibels], ...] as the desk was ridden
 ##   from, to  the seconds of the tune that were cut
 
@@ -90,6 +91,10 @@ static func tune_title(node: Node, tune: String) -> String:
 ## The parts the player played on a disc, in the band's order.
 static func played(disc: Dictionary) -> Array[StringName]:
 	var made: Array[StringName] = []
+	if disc.has("mine"): # The horns may also play the player's riff, which isn't sitting in.
+		for part: String in disc.mine:
+			made.append(StringName(part))
+		return made
 	var takes: Dictionary = disc.get("takes", {})
 	for part: StringName in LullBand.PARTS:
 		if not (takes.get(String(part), takes.get(part, [])) as Array).is_empty():
@@ -177,8 +182,8 @@ static func credit(disc: Dictionary) -> String:
 	return "With you on " + ", ".join(mine.map(func(part: StringName) -> String: return String(part)))
 
 
-## A disc to carry. Gramophones know it by its id, "lull_disc:" and a number, and find in
-## `data` what LullRecord needs.
+## A disc to carry. Gramophones know it by its id, "lull_disc:" and a number. `data` has the
+## tune and takes that LullRecord needs, and LullBoothPlayback plays it with its levels too.
 static func held(node: Node, disc: Dictionary) -> Held:
 	var title := String(disc.title)
 	var made := Held.new(StringName(HELD + str(int(disc.id))), title if not title.is_empty() else "Disc with no label", Vector3(RADIUS * 2, 0.006, RADIUS * 2))
