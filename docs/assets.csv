@@ -3648,3 +3648,19 @@ art/sounds/loop_jazz_gallery_fan.ogg,Made by tools/audio/jazz_gallery.py,Made fo
 art/sounds/loop_jazz_gallery_tone.ogg,Made by tools/audio/jazz_gallery.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_jazz_gallery_vent.ogg,Made by tools/audio/jazz_gallery.py,Made for Skyrise,Skyrise,Own work
 art/voices/jazz_gallery/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/textures/jazz_hall/,"The hall's wallpaper, small prints and the shadows of nobody, drawn by tools/jazz_club/hall.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*jazz_hall_*.ogg,"Sounds of the jazz club's hall, and the dancing lesson's rhythm section, made by tools/audio/jazz_hall.py",Made for Skyrise,Skyrise,Own work
+art/voices/jazz_hall/,"The jazz club's table telephones, our own lines, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_band/,"The band's tunes in parts, and single notes, played by tools/audio/jazz_club_band.py from recorded notes: double bass, guitar, trumpet, alto saxophone, clarinet and trombone from the University of Iowa Musical Instrument Samples (theremin.music.uiowa.edu), piano from art/sounds/piano","https://theremin.music.uiowa.edu/MIS.html; https://freesound.org/people/Srirachasocks/sounds/843460/; https://freesound.org/people/jannevse/sounds/614402/; https://freesound.org/people/johnnydekk/sounds/581468/; https://freesound.org/people/KEVOY/sounds/82280/; https://freesound.org/people/KEVOY/sounds/82281/; https://freesound.org/people/bigjoedrummer/sounds/77303/","Lawrence Fritts, University of Iowa; drums by Srirachasocks, jannevse, johnnydekk, KEVOY and bigjoedrummer; arranged for Skyrise","Iowa samples: may be used for any projects, without restrictions; drums CC0; arrangements our own"
+art/sounds/loop_jazz_band_crackle.ogg,Made by tools/audio/jazz_club_band.py,Made for Skyrise,Skyrise,Own work
+art/models/jazz_band_trumpet/,"The band's trumpet, made by tools/jazz_club/band_models.py",Made for Skyrise,Skyrise,Own work
+art/models/jazz_band_trombone/,"The band's trombone, made by tools/jazz_club/band_models.py",Made for Skyrise,Skyrise,Own work
+art/models/jazz_band_tenor/,"The band's tenor saxophone, made by tools/jazz_club/band_models.py",Made for Skyrise,Skyrise,Own work
+art/models/jazz_band_clarinet/,"The band's clarinet, made by tools/jazz_club/band_models.py",Made for Skyrise,Skyrise,Own work
+art/models/jazz_band_bass/,"The band's double bass, made by tools/jazz_club/band_models.py",Made for Skyrise,Skyrise,Own work
+art/models/jazz_band_guitar/,"The band's archtop guitar, made by tools/jazz_club/band_models.py",Made for Skyrise,Skyrise,Own work
+art/models/jazz_band_drums/,"The band's drum kit, made by tools/jazz_club/band_models.py",Made for Skyrise,Skyrise,Own work
+art/models/jazz_band_stands/,"The band's instrument stands, made by tools/jazz_club/band_models.py",Made for Skyrise,Skyrise,Own work
+art/models/jazz_band_microphone/,"The band's ribbon microphone, made by tools/jazz_club/band_models.py",Made for Skyrise,Skyrise,Own work
+art/models/jazz_band_cover/,"The band's dust sheet for the drums, made by tools/jazz_club/band_models.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_band/,"The band's crest, drum head, reading circle sign and instrument woods, drawn by tools/jazz_club/band_art.py",Made for Skyrise,Skyrise,Own work
