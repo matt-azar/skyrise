@@ -16,20 +16,21 @@ func _ready() -> void:
 	_handle = handle("Take the spirit lantern", Vector3(0.24, 0.46, 0.26), Vector3(0, 0, 0.12), _on_used)
 
 
+## The words depend on what is in hand.
+func _process(_delta: float) -> void:
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player != null and player.target == _handle:
+		_handle.prompt = "Hang up the lantern" if Hands.has(self, HauntedLantern.ID) else "Take the spirit lantern"
+
+
 func _on_used(player: Player) -> void:
 	var hands := Hands.of(player)
 	if Hands.has(self, HauntedLantern.ID):
 		hands.discard()
-		_show(true)
+		sound("haunted_shutter", Vector3.ZERO, -14.0, 0.7)
+		_shown.visible = true
 		return
-	if not _shown.visible: # The player left the first one somewhere.
-		_show(true)
-	_show(false)
+	_shown.visible = false # If it was already gone, there is still one here.
 	hands.take(HauntedLantern.new())
 	Captions.say(self, "F turns the shutter. The green light shows what the dead left behind.")
 	fact("haunted_lantern")
-
-
-func _show(there: bool) -> void:
-	_shown.visible = there
-	_handle.prompt = "Take the spirit lantern" if there else "Hang up the lantern"

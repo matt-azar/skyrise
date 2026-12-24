@@ -1,0 +1,10 @@
+{
+  "adelaide": {"standing": {"neck": 1.49, "waist": 1.06, "eyes": 1.61}, "sitting": {"neck": 1.07, "waist": 0.64, "eyes": 1.19}, "reaching": {"neck": 1.49, "waist": 1.06, "eyes": 1.61}, "dancing": {"neck": 1.49, "waist": 1.06, "eyes": 1.61}},
+  "josiah": {"standing": {"neck": 1.49, "waist": 1.06, "eyes": 1.61}, "sitting": {"neck": 1.07, "waist": 0.64, "eyes": 1.19}, "reaching": {"neck": 1.49, "waist": 1.06, "eyes": 1.61}, "dancing": {"neck": 1.49, "waist": 1.06, "eyes": 1.61}},
+  "ambrose": {"standing": {"neck": 1.49, "waist": 1.06, "eyes": 1.61}, "sitting": {"neck": 1.07, "waist": 0.64, "eyes": 1.19}, "reaching": {"neck": 1.49, "waist": 1.06, "eyes": 1.61}, "dancing": {"neck": 1.49, "waist": 1.06, "eyes": 1.61}},
+  "tansy": {"standing": {"neck": 1.46, "waist": 0.97, "eyes": 1.57}, "sitting": {"neck": 1.07, "waist": 0.58, "eyes": 1.18}, "reaching": {"neck": 1.46, "waist": 0.97, "eyes": 1.57}, "dancing": {"neck": 1.46, "waist": 0.97, "eyes": 1.57}},
+  "pip": {"standing": {"neck": 1.02, "waist": 0.72, "eyes": 1.12}, "sitting": {"neck": 0.75, "waist": 0.45, "eyes": 0.85}, "reaching": {"neck": 1.02, "waist": 0.72, "eyes": 1.12}, "dancing": {"neck": 1.02, "waist": 0.72, "eyes": 1.12}},
+  "odile": {"standing": {"neck": 1.49, "waist": 1.06, "eyes": 1.61}, "sitting": {"neck": 1.07, "waist": 0.64, "eyes": 1.19}, "reaching": {"neck": 1.49, "waist": 1.06, "eyes": 1.61}, "dancing": {"neck": 1.49, "waist": 1.06, "eyes": 1.61}},
+  "finch": {"standing": {"neck": 1.49, "waist": 1.06, "eyes": 1.61}, "sitting": {"neck": 1.07, "waist": 0.64, "eyes": 1.19}, "reaching": {"neck": 1.49, "waist": 1.06, "eyes": 1.61}, "dancing": {"neck": 1.49, "waist": 1.06, "eyes": 1.61}},
+  "stranger": {"standing": {"neck": 1.8, "waist": 1.1, "eyes": 1.94}, "sitting": {"neck": 1.3, "waist": 0.6, "eyes": 1.44}, "reaching": {"neck": 1.8, "waist": 1.1, "eyes": 1.94}}
+}
