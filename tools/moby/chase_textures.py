@@ -63,10 +63,11 @@ def spray(n=256):
         else:  # Drops thrown out from the middle
             a = np.clip(0.75 - d, 0, 1) ** 2 * 0.8
             for _ in range(150):  # Streaks, thinning out, so that no puff has an edge
-                r, t = min(abs(dice.normal(0, 0.36)), 0.93), dice.uniform(0, 2 * np.pi)
-                s = dice.uniform(0.007, 0.022) * (1.25 - r)
-                along = (yy * np.sin(t) + xx * np.cos(t) - r) / 3.0
-                across = -yy * np.cos(t) + xx * np.sin(t)
+                y0, x0, t = dice.normal(0, 0.36), dice.normal(0, 0.26), dice.normal(0, 0.35)
+                r = min(np.hypot(y0, x0), 0.93)
+                s = dice.uniform(0.007, 0.024) * (1.25 - r)
+                along = ((yy - y0) * np.cos(t) + (xx - x0) * np.sin(t)) / dice.uniform(1.5, 4)
+                across = -(yy - y0) * np.sin(t) + (xx - x0) * np.cos(t)
                 a = np.maximum(a, dice.uniform(0.3, 1) * (1 - 0.6 * r) * np.clip(1.6 - np.hypot(along, across) / s, 0, 1))
         a *= np.clip((1 - np.maximum(np.abs(yy), np.abs(xx))) * 8, 0, 1)
         sheet[(k // 2) * n:(k // 2 + 1) * n, (k % 2) * n:(k % 2 + 1) * n] = a

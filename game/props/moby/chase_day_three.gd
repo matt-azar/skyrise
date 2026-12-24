@@ -45,10 +45,6 @@ func begin() -> void:
 	_bailed = 0
 	_struck = false
 	_thrown = false
-	for node: Node3D in [_coffin, _rainbow, _bubble] + _lights:
-		if is_instance_valid(node):
-			node.queue_free()
-	_lights.clear()
 	h.world.set_weather(&"mist")
 	h.world.set_weather(&"third", 5.0)
 	h.world.birds.visible = false
@@ -58,6 +54,18 @@ func begin() -> void:
 	h.hawk.visible = true
 	_hawk_way = 0.0
 	h.go(&"row")
+
+
+func clean_up() -> void:
+	for node: Variant in [_coffin, _rainbow, _bubble]:
+		if is_instance_valid(node):
+			(node as Node).queue_free()
+	_coffin = null
+	_rainbow = null
+	_bubble = null
+	for lamp: MeshInstance3D in _lights:
+		lamp.queue_free()
+	_lights.clear()
 
 
 func enter_row() -> void:
@@ -104,7 +112,7 @@ func _sharks(delta: float, near: float) -> void:
 	for i: int in h.sharks.size():
 		var shark := h.sharks[i]
 		shark.visible = near > 0.02
-		var side := 1.0 if i % 2 else -1.0
+		var side := -1.0 if i % 2 else 1.0 # As the oars
 		var along := -2.6 + i * 0.95 + 0.7 * sin(h.world.clock * 0.6 + i * 2.0)
 		var out := 3.6 + 0.7 * sin(h.world.clock * 0.47 + i * 1.3) + (1.0 - near) * 14.0
 		var p := h.at + h.right() * side * out - h.ahead() * along
@@ -116,7 +124,7 @@ func _sharks(delta: float, near: float) -> void:
 			if bite > 0.9 and fmod(h.t, 0.2) < delta:
 				h.sound("bite", blade, -2.0)
 				h.world.spray.throw(6, blade, Vector3.ONE * 0.2, Vector3.UP * 1.8, 0.8, 0.5, 0.7, 0.8, 2)
-		var up := h.world.height(p.x, p.z) - 0.42 + bite * 0.42
+		var up := h.world.height(p.x, p.z) - 0.36 + bite * 0.36
 		shark.transform = Transform3D(Basis.from_euler(Vector3(0.45 * bite, h.yaw + side * 0.12 + 0.12 * sin(h.world.clock + i), side * -0.3 * bite)), Vector3(p.x, up, p.z))
 		(shark.material_override as ShaderMaterial).set_shader_parameter(&"swim", h.world.clock * (5.0 + i * 0.3) + 0.01)
 
@@ -180,6 +188,7 @@ func run_rises(delta: float) -> void:
 func enter_near() -> void:
 	if is_instance_valid(_rainbow):
 		_rainbow.queue_free()
+		_rainbow = null
 	h.him_breathes = true
 	h.him_roll = 0.0
 	h.him_pitch = 0.0
@@ -277,7 +286,7 @@ func run_turns(delta: float) -> void:
 		# "The whale wheeled round to present his blank forehead at bay"
 		if s < 13.0:
 			var to := h.at - h.him
-			h.swim(delta, 2.2, atan2(-to.x, -to.z), 0.75)
+			h.swim(delta, 2.2 * smoothstep(17.0, 20.0, to.length()), atan2(-to.x, -to.z), 0.75)
 			h.level_him(delta, -0.55)
 			h.him_pitch = lerpf(h.him_pitch, 0.10, delta)
 		else:
@@ -363,10 +372,10 @@ func run_vortex(delta: float) -> void:
 	var radius := lerpf(away, 10.5, smoothstep(0.0, 21.0, s))
 	_round += delta * lerpf(0.05, 0.85, grows) * (1.0 - 0.8 * closes)
 	var place := _middle + Vector3(cos(_round) * radius, 0, sin(_round) * radius)
-	h.keep_by(place, -_round + PI, 2.0, delta)
+	h.keep_by(place, -_round + PI - 0.85 * grows, 2.0, delta) # Her head toward the middle
 	h.heel = lerpf(h.heel, -0.26 * grows * (1.0 - closes), delta)
 	h.world.hull_speed = 4.0 * grows
-	h.rig.water = 0.75 - 0.3 * grows
+	h.rig.water = 0.75 - 0.3 * grows if not _strewn else 0.0
 	if fmod(s, 0.16) < delta:
 		var a := h.world.clock * 7.0
 		h.world.spray.throw(2, _middle + Vector3(cos(a), 0, sin(a)) * 7.0 + Vector3.DOWN * 3.0, Vector3(3, 0.5, 3), Vector3(-sin(a), 0.7, cos(a)) * 3.0, 0.8, 1.6, 1.8, 0.4 * grows * (1.0 - closes), 0)
@@ -432,7 +441,8 @@ func run_silence(delta: float) -> void:
 	var radius := lerpf(8.5, 4.6, smoothstep(0.0, 12.0, s))
 	h.adrift = _middle + Vector3(cos(_round) * radius, 0.42, sin(_round) * radius)
 	h.adrift_yaw = PI / 2.0 - _round
-	var big := smoothstep(4.0, 12.5, s)
+	_clear_way()
+	var big := smoothstep(2.0, 11.0, s)
 	_bubble.position = _middle + Vector3.UP * (h.world.height(_middle.x, _middle.z) - 0.62 + 0.42 * big)
 	_bubble.scale = Vector3(0.9, 0.62, 0.9) * lerpf(0.55, 1.15, big) * (1.0 + 0.02 * sin(s * 5.0))
 	if s > 13.0:
@@ -441,20 +451,32 @@ func run_silence(delta: float) -> void:
 
 func enter_coffin() -> void:
 	_bubble.queue_free()
+	_bubble = null
 	h.sound("bubble", _middle, 6.0)
 	h.burst(_middle, 0.75)
-	_coffin = MobyChaseWorld.piece("Coffin", h, MobyChaseWorld.wood(0.8))
+	var look := MobyChaseWorld.wood(0.8)
+	look.set_shader_parameter(&"tint", Color(3.0, 2.6, 2.3)) # The sun is behind it.
+	_coffin = MobyChaseWorld.piece("Coffin", h, look)
 	_from = _middle
 
 
+## Keeps the wreckage out of the player's face.
+func _clear_way() -> void:
+	for piece: Node3D in h.drift:
+		var off := Vector3(piece.position.x - h.adrift.x, 0, piece.position.z - h.adrift.z)
+		if off.length() < 3.6:
+			piece.position += off.normalized() * (3.6 - off.length())
+
+
 func run_coffin(delta: float) -> void:
+	_clear_way()
 	# "The coffin life-buoy shot lengthwise from the sea, fell over, and floated by my side"
 	var s := h.t
 	var place := _middle.lerp(Vector3(h.adrift.x, 0, h.adrift.z), smoothstep(3.0, 9.0, s) * 0.62)
 	var up := h.world.height(place.x, place.z)
 	if s < 2.3:
 		var k := s / 2.3
-		var y := -1.0 + 4.0 * k * (1.0 - k) * 4.2
+		var y := -1.0 + 4.0 * k * (1.0 - k) * 3.1
 		_coffin.transform = Transform3D(Basis.from_euler(Vector3(lerpf(1.5, 0.05, smoothstep(0.35, 1.0, k)), h.adrift_yaw + 0.9, 0.2 * sin(k * 3.0))), Vector3(place.x, up + y, place.z))
 		if fmod(s, 0.1) < delta:
 			h.world.spray.throw(3, _coffin.position, Vector3.ONE * 0.5, Vector3.DOWN * 0.5, 0.6, 0.4, 0.8, 0.8, 2)
@@ -518,18 +540,45 @@ func enter_rachel() -> void:
 	for at_: Vector3 in [Vector3(-3.2, 6.4, -13.5), Vector3(3.2, 6.4, -13.5), Vector3(0, 6.8, 16.0), Vector3(0.6, 14.5, 0.8), Vector3(0, 7.9, -23.0)]:
 		var lamp := MeshInstance3D.new()
 		var ball := SphereMesh.new()
-		ball.radius = 0.17
-		ball.height = 0.34
+		ball.radius = 0.24
+		ball.height = 0.48
 		lamp.mesh = ball
 		var glow := StandardMaterial3D.new()
 		glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		glow.albedo_color = Color(3.2, 2.0, 0.95)
+		glow.albedo_color = Color(2.4, 1.25, 0.42)
 		glow.disable_fog = true
 		lamp.material_override = glow
 		lamp.position = at_
 		h.ship.add_child(lamp)
 		_lights.append(lamp)
+		lamp.add_child(_halo())
 	h._ship_look.set_shader_parameter(&"glow", 0.03)
+
+
+## The glow around a lantern in the damp air.
+static func _halo() -> MeshInstance3D:
+	var quad := QuadMesh.new()
+	quad.size = Vector2.ONE * 5.5
+	var fade := Gradient.new()
+	fade.colors = PackedColorArray([Color(1.0, 0.55, 0.2, 0.75), Color(0.9, 0.42, 0.14, 0.16), Color(0, 0, 0, 0)])
+	fade.offsets = PackedFloat32Array([0.0, 0.3, 1.0])
+	var round_ := GradientTexture2D.new()
+	round_.gradient = fade
+	round_.fill = GradientTexture2D.FILL_RADIAL
+	round_.fill_from = Vector2(0.5, 0.5)
+	round_.fill_to = Vector2(1.0, 0.5)
+	var glow := StandardMaterial3D.new()
+	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	glow.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glow.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	glow.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	glow.disable_fog = true
+	glow.albedo_texture = round_
+	quad.material = glow
+	var halo := MeshInstance3D.new()
+	halo.mesh = quad
+	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return halo
 
 
 func run_rachel(delta: float) -> void:

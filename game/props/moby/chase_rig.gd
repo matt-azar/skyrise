@@ -206,6 +206,7 @@ func run_line(delta: float, speed: float, tight: float) -> void:
 ## Breaks her in two.
 func break_up() -> void:
 	hull.visible = false
+	water = 0.0
 	broken.visible = true
 	for i: int in 3:
 		oars[i].visible = false

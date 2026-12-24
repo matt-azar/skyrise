@@ -14,6 +14,11 @@ func begin() -> void:
 	pass
 
 
+## Takes away whatever the day made.
+func clean_up() -> void:
+	pass
+
+
 ## The beats in the order they come.
 func beats() -> Array[StringName]:
 	return []

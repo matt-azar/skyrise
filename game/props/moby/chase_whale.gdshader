@@ -82,6 +82,7 @@ void fragment() {
 		vec3 near = texture(skin, UV).xyz;
 		vec3 fine = texture(skin, UV * vec2(7.0, 9.0) + 0.37).xyz;
 		vec2 slope = (near.xy - 0.5) * 2.0 + (fine.xy - 0.5) * 0.5;
+		slope *= mix(0.22, 1.0, smoothstep(-9.95, -8.8, along)); // "The dead, blind wall" of his forehead
 		// Across him the texture is laid by angle, so its slope is given in metres already.
 		NORMAL = normalize(NORMAL + TANGENT * slope.x * 0.85 + cross(NORMAL, TANGENT) * slope.y * -0.85);
 		float s = clamp(near.z * (0.82 + 0.22 * fine.z), 0.0, 1.0) * fold;

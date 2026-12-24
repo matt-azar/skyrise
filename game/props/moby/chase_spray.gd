@@ -62,7 +62,7 @@ func throw(count: int, at: Vector3, spread: Vector3, way: Vector3, wild: float, 
 		_grow[k] = grow
 		_solid[k] = solid * _dice.randf_range(0.7, 1.0)
 		_kind[k] = kind + _dice.randi_range(0, 1)
-		_turn[k] = _dice.randf() * TAU
+		_turn[k] = _dice.randf() * TAU if kind < 2 else _dice.randf_range(-0.5, 0.5) # Drops fall downward.
 		_fall[k] = fall
 	_alive = MOST
 

@@ -118,7 +118,7 @@ func _init(sea: MobyChaseWorld) -> void:
 	ship = MobyChaseWorld.piece("Pequod", self, _ship_look)
 	ship.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	flag_look = MobyChaseWorld.wood(0.0, 0.0)
-	flag_look.set_shader_parameter(&"tint", Color(1.7, 1.2, 1.1))
+	flag_look.set_shader_parameter(&"tint", Color(0.95, 0.72, 0.70))
 	flag = MobyChaseWorld.piece("Flag", ship, flag_look, Vector3(0, 30.6, 1.5))
 	flag.scale = Vector3(5, 2.6, 5)
 	hawk = MultiMeshInstance3D.new()
@@ -482,6 +482,9 @@ func _move_iron(delta: float) -> void:
 # How it all moves
 
 func _reset() -> void:
+	for each: MobyChaseDay in days:
+		if each != null:
+			each.clean_up()
 	world.clear()
 	for piece: Node3D in drift:
 		piece.queue_free()
