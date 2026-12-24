@@ -32,8 +32,21 @@ func start_game(fresh := true) -> void:
 			if FileAccess.file_exists(Save.directory.path_join(file)):
 				DirAccess.remove_absolute(Save.directory.path_join(file))
 	game = (load("res://game/main.tscn") as PackedScene).instantiate() as Game
+	game.get_node(^"Floors").connect(&"changed", _keep_floor)
 	add_child(game)
 	await game.ready_to_play
+
+
+## Lets the next test have this floor without loading it from disk again.
+func _keep_floor() -> void:
+	if game.floors.level != 0:
+		_keep(game.floors.level)
+
+
+func _keep(level: int) -> void:
+	var id: String = Building.stop_at(level).floor
+	var lit := Building.lit_path(id)
+	runner.call(&"keep", lit if ResourceLoader.exists(lit) else Building.scene_path(id))
 
 
 func clean_up() -> void:
@@ -57,11 +70,12 @@ func settle() -> void:
 	await get_tree().process_frame
 
 
-## Waits for something to become true. Fails the test after `seconds`.
+## Waits for something to become true. Fails the test after `seconds` on the
+## game's own clock, so neither a slow computer nor a fast run changes the result.
 func wait_until(condition: Callable, seconds: float, what: String) -> bool:
-	var deadline := Time.get_ticks_msec() + int(seconds * 1000)
+	var deadline := Engine.get_physics_frames() + ceili(seconds * Engine.physics_ticks_per_second)
 	while not condition.call():
-		if Time.get_ticks_msec() > deadline:
+		if Engine.get_physics_frames() > deadline:
 			check(false, "timed out waiting for " + what)
 			return false
 		await get_tree().physics_frame
@@ -98,6 +112,7 @@ func use(thing: Interactable, what: String) -> void:
 func ride_to(level: int) -> void:
 	game.player.place(game.elevator.global_position + Vector3.UP * 0.02, PI, 0.0)
 	await physics_frames(2)
+	_keep(level) # Reading it from disk takes as long as it takes, and is not timed.
 	game.elevator.ride_to(level)
 	await wait_until(func() -> bool: return game.elevator.destination == 0 and game.elevator.is_open(),
 			30.0, "the ride to level %d" % level)
