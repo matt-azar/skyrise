@@ -1,0 +1,320 @@
+{
+	"works": {
+		"blue_morning": {
+			"title": "Blue Morning",
+			"artist": "George Bellows",
+			"year": "1909",
+			"width": 1.117,
+			"shape": 1.2826
+		},
+		"lone_tenement": {
+			"title": "The Lone Tenement",
+			"artist": "George Bellows",
+			"year": "1909",
+			"width": 1.223,
+			"shape": 1.3361
+		},
+		"rio_de_luz": {
+			"title": "El Rio de Luz (The River of Light)",
+			"artist": "Frederic Edwin Church",
+			"year": "1877",
+			"width": 2.137,
+			"shape": 1.5468
+		},
+		"sunset_woods": {
+			"title": "Sunset in the Woods",
+			"artist": "George Inness",
+			"year": "1891",
+			"width": 1.832,
+			"shape": 1.4988
+		},
+		"snow_new_york": {
+			"title": "Snow in New York",
+			"artist": "Robert Henri",
+			"year": "1902",
+			"width": 0.655,
+			"shape": 0.8018
+		},
+		"in_an_elevator": {
+			"title": "In an Elevator",
+			"artist": "George Bellows",
+			"year": "1916",
+			"width": 0.24,
+			"shape": 0.7875
+		},
+		"flat_iron": {
+			"title": "The Flat Iron New York",
+			"artist": "Joseph Pennell",
+			"year": "1908",
+			"width": 0.254,
+			"shape": 0.7547
+		},
+		"statue": {
+			"title": "The Statue, New York Bay",
+			"artist": "Joseph Pennell",
+			"year": "1910",
+			"width": 0.254,
+			"shape": 0.8
+		},
+		"from_brooklyn": {
+			"title": "New York from Brooklyn",
+			"artist": "Joseph Pennell",
+			"year": "1910",
+			"width": 0.254,
+			"shape": 0.8078
+		},
+		"concourse": {
+			"title": "Concourse, Grand Central, New York",
+			"artist": "Joseph Pennell",
+			"year": "1919",
+			"width": 0.3,
+			"shape": 0.8328
+		},
+		"marble_hall": {
+			"title": "The Marble Hall, Pennsylvania Station",
+			"artist": "Joseph Pennell",
+			"year": "1919",
+			"width": 0.3,
+			"shape": 0.8234
+		},
+		"sky_north": {
+			"title": "The Northern Celestial Hemisphere",
+			"artist": "Albrecht Dürer",
+			"year": "1515",
+			"width": 0.429,
+			"shape": 0.9395
+		},
+		"sky_south": {
+			"title": "The Southern Celestial Hemisphere",
+			"artist": "Albrecht Dürer",
+			"year": "1515",
+			"width": 0.433,
+			"shape": 0.9531
+		},
+		"gladiolus": {
+			"title": "Gladiolus ringens",
+			"artist": "Pierre Joseph Redouté",
+			"year": "1802/1816",
+			"width": 0.33,
+			"shape": 0.7109
+		},
+		"iris_swertii": {
+			"title": "Iris Swertii",
+			"artist": "Pierre Joseph Redouté",
+			"year": "1802/1816",
+			"width": 0.33,
+			"shape": 0.7203
+		},
+		"tradescantia": {
+			"title": "Tradescantia virginica",
+			"artist": "Pierre Joseph Redouté",
+			"year": "1802/1816",
+			"width": 0.33,
+			"shape": 0.7094
+		},
+		"iris_ochroleuca": {
+			"title": "Iris ochroleuca",
+			"artist": "Pierre Joseph Redouté",
+			"year": "1802/1816",
+			"width": 0.33,
+			"shape": 0.7094
+		},
+		"breezing_up": {
+			"title": "Breezing Up (A Fair Wind)",
+			"artist": "Winslow Homer",
+			"year": "1873-1876",
+			"width": 0.97,
+			"shape": 1.5881
+		},
+		"tightrope": {
+			"title": "The Tight Rope Walker",
+			"artist": "Paul Klee",
+			"year": "1923",
+			"width": 0.268,
+			"shape": 0.6198
+		},
+		"take_your_choice": {
+			"title": "Take Your Choice",
+			"artist": "John Frederick Peto",
+			"year": "1885",
+			"width": 0.768,
+			"shape": 1.5238
+		},
+		"street": {
+			"title": "Perspective View of a Street",
+			"artist": "Lucas and Johannes van Doetechum",
+			"year": "1560",
+			"width": 0.26,
+			"shape": 1.2152
+		},
+		"town_square": {
+			"title": "Town Square with a Colonnade at Left",
+			"artist": "Lucas and Johannes van Doetechum",
+			"year": "1560",
+			"width": 0.26,
+			"shape": 1.2
+		},
+		"improvisation_30": {
+			"title": "Improvisation No. 30 (Cannons)",
+			"artist": "Vasily Kandinsky",
+			"year": "1913",
+			"width": 1.113,
+			"shape": 0.9961
+		},
+		"green_center": {
+			"title": "Painting with Green Center",
+			"artist": "Vasily Kandinsky",
+			"year": "1913",
+			"width": 1.184,
+			"shape": 1.0738
+		},
+		"hour_06": {
+			"title": "Six in the Morning",
+			"artist": "Ilse Marquand",
+			"year": "1974",
+			"width": 1.0,
+			"shape": 1.4222
+		},
+		"hour_09": {
+			"title": "Nine",
+			"artist": "Ilse Marquand",
+			"year": "1974",
+			"width": 1.0,
+			"shape": 1.4222
+		},
+		"hour_12": {
+			"title": "Noon",
+			"artist": "Ilse Marquand",
+			"year": "1974",
+			"width": 1.0,
+			"shape": 1.4222
+		},
+		"hour_15": {
+			"title": "Three",
+			"artist": "Ilse Marquand",
+			"year": "1974",
+			"width": 1.0,
+			"shape": 1.4222
+		},
+		"hour_18": {
+			"title": "Six in the Evening",
+			"artist": "Ilse Marquand",
+			"year": "1974",
+			"width": 1.0,
+			"shape": 1.4222
+		},
+		"hour_24": {
+			"title": "Midnight",
+			"artist": "Ilse Marquand",
+			"year": "1974",
+			"width": 1.0,
+			"shape": 1.4222
+		},
+		"thirtieth_floor": {
+			"title": "Thirtieth Floor",
+			"artist": "Ilse Marquand",
+			"year": "1974",
+			"width": 1.55,
+			"shape": 1.4884
+		},
+		"staff_board": {
+			"title": "Employee of the Month",
+			"artist": "",
+			"year": "",
+			"width": 1.3,
+			"shape": 1.3474
+		}
+	},
+	"pins": {
+		"card_arch": [
+			3,
+			3,
+			190,
+			300
+		],
+		"card_hudson": [
+			199,
+			3,
+			190,
+			300
+		],
+		"card_elevated": [
+			395,
+			3,
+			190,
+			300
+		],
+		"card_library": [
+			591,
+			3,
+			190,
+			300
+		],
+		"card_liberty": [
+			787,
+			3,
+			190,
+			300
+		],
+		"calendar": [
+			3,
+			309,
+			264,
+			300
+		],
+		"tower": [
+			273,
+			309,
+			336,
+			256
+		],
+		"cat": [
+			615,
+			309,
+			336,
+			256
+		],
+		"card_bridge": [
+			3,
+			615,
+			300,
+			190
+		],
+		"team": [
+			309,
+			615,
+			340,
+			250
+		],
+		"beach": [
+			655,
+			615,
+			240,
+			190
+		],
+		"chair": [
+			901,
+			615,
+			120,
+			150
+		],
+		"note_plant": [
+			3,
+			871,
+			150,
+			150
+		],
+		"note_ext": [
+			159,
+			871,
+			150,
+			150
+		],
+		"note_ivy": [
+			315,
+			871,
+			150,
+			150
+		]
+	}
+}
