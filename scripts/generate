@@ -1,16 +1,23 @@
 #!/usr/bin/env bash
 # Rebuilds floor and prop scenes from data/. Hand edits in floors/*/floor.tscn
-# are never touched. --check only reports scenes that are out of date.
+# are never touched. Scenes whose data, scripts and models are the same are skipped.
+#   scripts/generate                 Everything that changed
+#   scripts/generate --floor=lobby   Just that floor and the props on it
+#   scripts/generate --check         Only report scenes that are out of date
+#   scripts/generate --fresh         Build everything again, without the cache
 set -euo pipefail
 source "$(dirname "$(readlink -f "$0")")/common.sh"
 isolate
 # Old scenes can name a prop that is gone, and generating is what fixes that.
 import_project 2>/dev/null || true
-# Unwrapping meshes sometimes freezes for good inside Godot, so a stuck run starts again.
-for attempt in 1 2 3; do
+generate() { # SECONDS ARGS...
+	on_one_core timeout "$1" "$godot" --headless --path "$root" res://tools/generate.tscn -- "${@:2}"
+}
+status=0
+generate 300 "$@" || status=$?
+if [[ $status -eq 124 ]]; then
+	echo "Godot froze or is very slow. Trying once more." >&2
 	status=0
-	timeout 300 "$godot" --headless --path "$root" res://tools/generate.tscn -- "$@" || status=$?
-	[[ $status -eq 124 ]] || exit "$status"
-	echo "generate: stuck, trying again" >&2
-done
-exit 124
+	generate 900 "$@" || status=$?
+fi
+exit "$status"

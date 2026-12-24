@@ -9,6 +9,7 @@
   ],
   "stops": [
     { "level": 1, "label": "L", "name": "Lobby", "floor": "lobby" },
+    { "level": 2, "label": "2", "name": "Mezzanine", "floor": "lobby", "storey": 1, "lift": 3.6 },
     { "level": 4, "label": "4", "name": "Full Fathom Aquarium", "floor": "aquarium" },
     { "level": 5, "label": "5", "name": "Full Fathom Aquarium", "floor": "aquarium", "storey": 1 },
     { "level": 6, "label": "6", "name": "Natural History Museum", "floor": "museum", "storey": 0 },
@@ -16,6 +17,7 @@
     { "level": 8, "label": "8", "name": "The Eleventh Frame", "floor": "bowling" },
     { "level": 9, "label": "9", "name": "The Lounge", "floor": "bowling", "storey": 1 },
     { "level": 10, "label": "10", "name": "Movie theater", "floor": "theater" },
+    { "level": 11, "label": "11", "name": "Movie theater balcony", "floor": "theater", "storey": 1 },
     { "level": 12, "label": "12", "name": "Arcade", "floor": "arcade" },
     { "level": 14, "label": "14", "name": "Perpetua Food Court", "floor": "mall" },
     { "level": 15, "label": "15", "name": "Perpetua Galleria", "floor": "mall", "storey": 1 },

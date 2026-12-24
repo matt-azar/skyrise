@@ -52,6 +52,9 @@ func _ready() -> void:
 						Time.get_ticks_msec() - started])
 		asked.free()
 	# Sounds cut off by the end of a test are only let go after the next mix.
+	# Freeing a big floor makes one long frame, which must not count toward the wait.
+	for i: int in 2:
+		await get_tree().process_frame
 	await get_tree().create_timer(0.4).timeout
 	get_tree().quit(1 if failures > 0 or (ran == 0 and not listing) else 0)
 
