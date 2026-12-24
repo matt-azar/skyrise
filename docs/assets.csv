@@ -1816,3 +1816,6 @@ art/models/rome_capitol_*/,"Empty cloaks and Caesar's mantle made by tools/rome/
 art/textures/rome_capitol/,"Floor medallion, lantern figures and drawings of portents made by tools/rome/capitol_pictures.py",Made for Skyrise,Skyrise,Own work
 art/sounds/*rome_capitol_*.ogg,"Sounds of the Capitol made by tools/audio/rome_capitol.py",Made for Skyrise,Skyrise,Own work
 art/voices/rome_capitol*/,Made by tools/audio/voices.py,Made for Skyrise,Skyrise,Own work
+art/textures/rome_caesar/,"Frescoes, mosaics, a map and a calendar for Caesar's house, painted by tools/rome/caesar_art.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_caesar_cloak/,"An empty cloak lying on a couch, made by tools/rome/caesar_cloak.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_caesar_*.ogg,"The sounds of Caesar's house, made by tools/audio/rome_caesar.py",Made for Skyrise,Skyrise,Own work
