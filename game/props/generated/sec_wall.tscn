@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3577ebf4e4b7d4d2b59277fba51edb8b as fa8c59dfd1047e323f240f953b1b3a5d
+
+[ext_resource type="Script" path="res://game/props/security/screen_wall.gd" id="ext_1"]
+
+[node name="SecWall" type="StaticBody3D" unique_id=1135932223]
+script = ExtResource("ext_1")

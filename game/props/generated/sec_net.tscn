@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 730f3b81bc198c4ad3f2c8ce4679ba34 as 41ab7ed926c282317bdfa931ed707148
+
+[ext_resource type="Script" path="res://game/props/security/net.gd" id="ext_1"]
+
+[node name="SecNet" type="StaticBody3D" unique_id=1856519862]
+script = ExtResource("ext_1")

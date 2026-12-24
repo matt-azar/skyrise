@@ -1776,6 +1776,59 @@ art/music/radio/play_me_slow_1925.ogg,"Play Me Slow, a real record: Fletcher Hen
 art/sounds/radio_*.ogg,Made by tools/audio/radio.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_radio_*.ogg,Made by tools/audio/radio.py,Made for Skyrise,Skyrise,Own work
 art/textures/radio_prints.webp,"The radio station's posters and stickers, drawn by tools/floors/radio/prints.py",Made for Skyrise,Skyrise,Own work
+art/sounds/security_intake_*.ogg,Made by tools/audio/security_intake.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_security_intake_belt.ogg,Made by tools/audio/security_intake.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_break_*.ogg,Made by tools/audio/security_break.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_security_break_boil.ogg,Made by tools/audio/security_break.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_lockers_*.ogg,Made by tools/audio/security_lockers.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_security_lockers_brush.ogg,Made by tools/audio/security_lockers.py,Made for Skyrise,Skyrise,Own work
+art/voices/security_intake/,Made by tools/audio/voices.py,Made for Skyrise,Skyrise,Own work
+art/textures/security/intake_xray.webp,"Eight bags as an X-ray machine sees them, drawn by tools/security/intake_art.py",Made for Skyrise,Skyrise,Own work
+art/textures/security/intake_prints.webp,"Building Security's posters and enamel signs, drawn by tools/security/intake_art.py",Made for Skyrise,Skyrise,Own work
+art/sounds/security_tapes_*.ogg,Made by tools/audio/security_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_security_tapes_*.ogg,Made by tools/audio/security_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_switch_*.ogg,Made by tools/audio/security_switch.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_security_switch_*.ogg,Made by tools/audio/security_switch.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_watch_*.ogg,Made by tools/audio/security_watch.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_security_watch_*.ogg,Made by tools/audio/security_watch.py,Made for Skyrise,Skyrise,Own work
+art/voices/security_switch/,Made by tools/audio/voices.py,Made for Skyrise,Skyrise,Own work
+art/voices/security_watch/,Made by tools/audio/voices.py,Made for Skyrise,Skyrise,Own work
+art/textures/security/tapes_*.png,"The tape archive's posters and the odd things on its tapes, drawn by tools/security/tapes_art.py",Made for Skyrise,Skyrise,Own work
+art/textures/security/switch_*.png,"The switch room's chart and warning, drawn by tools/security/switch_art.py",Made for Skyrise,Skyrise,Own work
+art/textures/security/watch_*.png,"The watch room's calendar and poster, drawn by tools/security/watch_art.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_security_workshop_scope.ogg,Made by tools/audio/security_workshop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_workshop_click.ogg,Made by tools/audio/security_workshop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_workshop_drawer.ogg,Made by tools/audio/security_workshop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_workshop_drill.ogg,Made by tools/audio/security_workshop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_workshop_latch.ogg,Made by tools/audio/security_workshop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_workshop_motor.ogg,Made by tools/audio/security_workshop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_workshop_solder.ogg,Made by tools/audio/security_workshop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_workshop_stamp.ogg,Made by tools/audio/security_workshop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_workshop_tube.ogg,Made by tools/audio/security_workshop.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_workshop_wipe.ogg,Made by tools/audio/security_workshop.py,Made for Skyrise,Skyrise,Own work
+art/textures/security/workshop_card.png,Drawn by tools/security/workshop_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/security/workshop_cards.png,Drawn by tools/security/workshop_art.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_security_training_fan.ogg,Made by tools/audio/security_training.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_training_bell.ogg,Made by tools/audio/security_training.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_training_button.ogg,Made by tools/audio/security_training.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_training_chalk.ogg,Made by tools/audio/security_training.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_training_lid.ogg,Made by tools/audio/security_training.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_training_pen.ogg,Made by tools/audio/security_training.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_training_print.ogg,Made by tools/audio/security_training.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_training_right.ogg,Made by tools/audio/security_training.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_training_slide.ogg,Made by tools/audio/security_training.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_training_wipe.ogg,Made by tools/audio/security_training.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_training_wrong.ogg,Made by tools/audio/security_training.py,Made for Skyrise,Skyrise,Own work
+art/textures/security/training_posters.png,Drawn by tools/security/training_art.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_warden_*.ogg,Made by tools/audio/security_warden.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_security_warden_*.ogg,Made by tools/audio/security_warden.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_lamp_*.ogg,Made by tools/audio/security_lamp.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_security_lamp_*.ogg,Made by tools/audio/security_lamp.py,Made for Skyrise,Skyrise,Own work
+art/sounds/security_gate_*.ogg,Made by tools/audio/security_gate.py,Made for Skyrise,Skyrise,Own work
+art/voices/security_warden/,Made by tools/audio/voices.py,Made for Skyrise,Skyrise,Own work
+art/voices/security_gate/,Made by tools/audio/voices.py,Made for Skyrise,Skyrise,Own work
+art/textures/security/warden_*.webp,Drawn by tools/security/warden_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/security/gate_*.webp,Drawn by tools/security/gate_art.py,Made for Skyrise,Skyrise,Own work
 art/models/covered_car/,covered_car,https://polyhaven.com/a/covered_car,MP,CC0
 art/models/old_tyre/,old_tyre,https://polyhaven.com/a/old_tyre,MP,CC0
 art/models/metal_tool_chest/,metal_tool_chest,https://polyhaven.com/a/metal_tool_chest,Yann Kervran and John Hutcheson,CC0

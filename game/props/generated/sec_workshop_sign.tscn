@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 833ff877f5bc2db1df5b950fe05b5532 as 507388858af5a0f644ddf6890ff12ace
+
+[ext_resource type="Script" path="res://game/props/security/workshop/sign.gd" id="ext_1"]
+
+[node name="SecWorkshopSign" type="StaticBody3D" unique_id=1655609117]
+script = ExtResource("ext_1")

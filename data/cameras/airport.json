@@ -1,0 +1,15 @@
+{
+  "$schema": "../schema/cameras.schema.json",
+  "finish": "#d9d6cc r0.5",
+  "cameras": [
+    {"id": "claim", "name": "Baggage claim", "at": [-19.55, 3.0, 13.15], "aim": [0.0, 1.1, 7.45]},
+    {"id": "claim_stairs", "name": "Claim stairs", "at": [-19.55, 3.0, -14.55], "aim": [-14.0, 1.1, -6.85]},
+    {"id": "concourse", "name": "Concourse", "storey": 1, "at": [19.55, 3.5, 7.85], "aim": [0.0, 1.1, 4.8]},
+    {"id": "gates", "name": "Gates", "storey": 1, "at": [19.55, 3.5, 8.75], "aim": [0.0, 1.1, 11.65]},
+    {"id": "checkin", "name": "Check-in", "storey": 1, "at": [-19.55, 3.5, -14.55], "aim": [-14.0, 1.1, -6.85]},
+    {"id": "quiet", "name": "Quiet room", "storey": 1, "at": [5.95, 2.9, 0.85], "aim": [4.9, 1.1, -1.0]},
+    {"id": "smoking", "name": "Smoking room", "storey": 1, "at": [11.75, 3.0, -2.65], "aim": [9.5, 1.1, -0.9]},
+    {"id": "crew", "name": "Crew room", "storey": 1, "at": [16.65, 2.9, -4.75], "aim": [14.85, 1.1, -1.95]},
+    {"id": "bridge", "name": "Bridge", "storey": 1, "at": [17.95, 2.45, -14.05], "aim": [18.75, 1.1, -6.6]}
+  ]
+}

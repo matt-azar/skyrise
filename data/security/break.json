@@ -1,0 +1,1754 @@
+{
+ "things": {
+  "crackers": {
+   "title": "Captain's Crackers",
+   "size": [
+    0.11,
+    0.15,
+    0.035
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.11,
+      0.13,
+      0.03
+     ],
+     "at": [
+      0,
+      0.01,
+      0
+     ],
+     "material": "#c8702c r0.5",
+     "radius": 0.012,
+     "solid": false
+    },
+    {
+     "size": [
+      0.11,
+      0.012,
+      0.006
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#c8702c r0.5",
+     "solid": false
+    },
+    {
+     "size": [
+      0.11,
+      0.012,
+      0.006
+     ],
+     "at": [
+      0,
+      0.138,
+      0
+     ],
+     "material": "#c8702c r0.5",
+     "solid": false
+    },
+    {
+     "size": [
+      0.088,
+      0.045,
+      0.001
+     ],
+     "at": [
+      0,
+      0.054,
+      0.0155
+     ],
+     "material": "#f2e6c8 r0.6",
+     "solid": false
+    }
+   ],
+   "words": [
+    {
+     "text": "CAPTAIN'S",
+     "height": 0.0165,
+     "at": [
+      0,
+      0.0765,
+      0.0175
+     ],
+     "color": "c8702c",
+     "font": "sign"
+    }
+   ],
+   "verb": "Eat",
+   "gone": true,
+   "lines": [
+    "Salt.",
+    "More salt.",
+    "The captain on the packet has turned around."
+   ],
+   "sound": "crunch",
+   "metal": false,
+   "put": "security_break_flick"
+  },
+  "nuts": {
+   "title": "Patrol Nuts",
+   "size": [
+    0.11,
+    0.15,
+    0.035
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.11,
+      0.13,
+      0.03
+     ],
+     "at": [
+      0,
+      0.01,
+      0
+     ],
+     "material": "#2a4a40 r0.5",
+     "radius": 0.012,
+     "solid": false
+    },
+    {
+     "size": [
+      0.11,
+      0.012,
+      0.006
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#2a4a40 r0.5",
+     "solid": false
+    },
+    {
+     "size": [
+      0.11,
+      0.012,
+      0.006
+     ],
+     "at": [
+      0,
+      0.138,
+      0
+     ],
+     "material": "#2a4a40 r0.5",
+     "solid": false
+    },
+    {
+     "size": [
+      0.088,
+      0.045,
+      0.001
+     ],
+     "at": [
+      0,
+      0.054,
+      0.0155
+     ],
+     "material": "#e0a040 r0.6",
+     "solid": false
+    }
+   ],
+   "words": [
+    {
+     "text": "PATROL",
+     "height": 0.024,
+     "at": [
+      0,
+      0.0765,
+      0.0175
+     ],
+     "color": "2a4a40",
+     "font": "sign"
+    }
+   ],
+   "verb": "Eat",
+   "gone": true,
+   "lines": [
+    "Peanuts, mostly.",
+    "One of these is a pebble. It has been painted.",
+    "Gone. You feel watched over."
+   ],
+   "sound": "crunch",
+   "metal": false,
+   "put": "security_break_flick"
+  },
+  "chocolate": {
+   "title": "Halfmoon bar",
+   "size": [
+    0.07,
+    0.17,
+    0.035
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.07,
+      0.15,
+      0.03
+     ],
+     "at": [
+      0,
+      0.01,
+      0
+     ],
+     "material": "#2a2140 r0.4",
+     "radius": 0.012,
+     "solid": false
+    },
+    {
+     "size": [
+      0.07,
+      0.012,
+      0.006
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#2a2140 r0.4",
+     "solid": false
+    },
+    {
+     "size": [
+      0.07,
+      0.012,
+      0.006
+     ],
+     "at": [
+      0,
+      0.158,
+      0
+     ],
+     "material": "#2a2140 r0.4",
+     "solid": false
+    },
+    {
+     "size": [
+      0.056,
+      0.051,
+      0.001
+     ],
+     "at": [
+      0,
+      0.0612,
+      0.0155
+     ],
+     "material": "#e8d8a8 r0.6",
+     "solid": false
+    }
+   ],
+   "words": [
+    {
+     "text": "HALFMOON",
+     "height": 0.011812500000000002,
+     "at": [
+      0,
+      0.08670000000000001,
+      0.0175
+     ],
+     "color": "2a2140",
+     "font": "sign"
+    }
+   ],
+   "verb": "Eat",
+   "gone": true,
+   "lines": [
+    "Dark on one side.",
+    "Dark on both sides now."
+   ],
+   "sound": "crunch",
+   "metal": false,
+   "put": "security_break_flick"
+  },
+  "gum": {
+   "title": "Long Watch gum",
+   "size": [
+    0.06,
+    0.12,
+    0.035
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.06,
+      0.1,
+      0.03
+     ],
+     "at": [
+      0,
+      0.01,
+      0
+     ],
+     "material": "#e6dfc8 r0.5",
+     "radius": 0.012,
+     "solid": false
+    },
+    {
+     "size": [
+      0.06,
+      0.012,
+      0.006
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#e6dfc8 r0.5",
+     "solid": false
+    },
+    {
+     "size": [
+      0.06,
+      0.012,
+      0.006
+     ],
+     "at": [
+      0,
+      0.108,
+      0
+     ],
+     "material": "#e6dfc8 r0.5",
+     "solid": false
+    },
+    {
+     "size": [
+      0.048,
+      0.036,
+      0.001
+     ],
+     "at": [
+      0,
+      0.0432,
+      0.0155
+     ],
+     "material": "#a8482a r0.6",
+     "solid": false
+    }
+   ],
+   "words": [
+    {
+     "text": "LONG",
+     "height": 0.02025,
+     "at": [
+      0,
+      0.0612,
+      0.0175
+     ],
+     "color": "e6dfc8",
+     "font": "sign"
+    }
+   ],
+   "verb": "Eat",
+   "gone": true,
+   "lines": [
+    "Mint. It is meant to last four hours.",
+    "Three hours and fifty-two minutes, to be exact."
+   ],
+   "sound": "crunch",
+   "metal": false,
+   "put": "security_break_flick"
+  },
+  "pretzels": {
+   "title": "Knots",
+   "size": [
+    0.11,
+    0.15,
+    0.035
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.11,
+      0.13,
+      0.03
+     ],
+     "at": [
+      0,
+      0.01,
+      0
+     ],
+     "material": "#a8482a r0.5",
+     "radius": 0.012,
+     "solid": false
+    },
+    {
+     "size": [
+      0.11,
+      0.012,
+      0.006
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#a8482a r0.5",
+     "solid": false
+    },
+    {
+     "size": [
+      0.11,
+      0.012,
+      0.006
+     ],
+     "at": [
+      0,
+      0.138,
+      0
+     ],
+     "material": "#a8482a r0.5",
+     "solid": false
+    },
+    {
+     "size": [
+      0.088,
+      0.045,
+      0.001
+     ],
+     "at": [
+      0,
+      0.054,
+      0.0155
+     ],
+     "material": "#f2e6c8 r0.6",
+     "solid": false
+    }
+   ],
+   "words": [
+    {
+     "text": "KNOTS",
+     "height": 0.024,
+     "at": [
+      0,
+      0.0765,
+      0.0175
+     ],
+     "color": "a8482a",
+     "font": "sign"
+    }
+   ],
+   "verb": "Eat",
+   "gone": true,
+   "lines": [
+    "A knot.",
+    "Another knot.",
+    "That last one was tied by hand."
+   ],
+   "sound": "crunch",
+   "metal": false,
+   "put": "security_break_flick"
+  },
+  "sandwich": {
+   "title": "Egg sandwich",
+   "size": [
+    0.14,
+    0.07,
+    0.11
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.13,
+      0.06,
+      0.1
+     ],
+     "at": [
+      0,
+      0.002,
+      0
+     ],
+     "material": "#e8d8b0 r0.9",
+     "solid": false,
+     "shape": "prism",
+     "points": [
+      [
+       -0.065,
+       0
+      ],
+      [
+       0.065,
+       0
+      ],
+      [
+       0.065,
+       0.06
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.132,
+      0.03,
+      0.102
+     ],
+     "at": [
+      0,
+      0.012,
+      0
+     ],
+     "material": "#e8c040 r0.7",
+     "solid": false,
+     "shape": "prism",
+     "points": [
+      [
+       -0.05,
+       0.004
+      ],
+      [
+       0.066,
+       0.004
+      ],
+      [
+       0.066,
+       0.03
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.09,
+      0.025,
+      0.001
+     ],
+     "at": [
+      0.02,
+      0.012,
+      0.0525
+     ],
+     "material": "#e6dfc8 r0.85",
+     "solid": false
+    }
+   ],
+   "words": [
+    {
+     "text": "TUESDAY",
+     "height": 0.012,
+     "at": [
+      0.022,
+      0.025,
+      0.054
+     ],
+     "color": "a8482a",
+     "font": "typed"
+    }
+   ],
+   "verb": "Eat",
+   "gone": true,
+   "lines": [
+    "Egg. It says Tuesday, but not which.",
+    "It gets better toward the middle.",
+    "It was the right Tuesday."
+   ],
+   "sound": "bite",
+   "metal": false
+  },
+  "cola": {
+   "title": "Nightjar Cola",
+   "size": [
+    0.066,
+    0.12,
+    0.066
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.064,
+      0.112,
+      0.064
+     ],
+     "at": [
+      0,
+      0.004,
+      0
+     ],
+     "material": "#7a2418 r0.3",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.056,
+      0.12,
+      0.056
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b8c0c2 r0.3 m0.8",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.0645,
+      0.02,
+      0.0645
+     ],
+     "at": [
+      0,
+      0.05,
+      0
+     ],
+     "material": "#e8d8a8 r0.4",
+     "solid": false,
+     "shape": "cylinder"
+    }
+   ],
+   "words": [
+    {
+     "text": "NIGHTJAR",
+     "height": 0.013,
+     "at": [
+      0,
+      0.06,
+      0.034
+     ],
+     "color": "7a2418",
+     "font": "sign"
+    }
+   ],
+   "verb": "Drink",
+   "gone": true,
+   "lines": [
+    "Cold, sweet, and slightly late.",
+    "It hums a little.",
+    "Empty. It still hums."
+   ],
+   "sound": "slurp",
+   "metal": true,
+   "put": "security_break_flick"
+  },
+  "orange": {
+   "title": "Orange, Mostly",
+   "size": [
+    0.066,
+    0.12,
+    0.066
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.064,
+      0.112,
+      0.064
+     ],
+     "at": [
+      0,
+      0.004,
+      0
+     ],
+     "material": "#d87828 r0.3",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.056,
+      0.12,
+      0.056
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b8c0c2 r0.3 m0.8",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.0645,
+      0.02,
+      0.0645
+     ],
+     "at": [
+      0,
+      0.05,
+      0
+     ],
+     "material": "#f2e6c8 r0.4",
+     "solid": false,
+     "shape": "cylinder"
+    }
+   ],
+   "words": [
+    {
+     "text": "ORANGE",
+     "height": 0.013,
+     "at": [
+      0,
+      0.06,
+      0.034
+     ],
+     "color": "d87828",
+     "font": "sign"
+    }
+   ],
+   "verb": "Drink",
+   "gone": true,
+   "lines": [
+    "Mostly.",
+    "This is the rest of it."
+   ],
+   "sound": "slurp",
+   "metal": true,
+   "put": "security_break_flick"
+  },
+  "tonic": {
+   "title": "Clear",
+   "size": [
+    0.066,
+    0.12,
+    0.066
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.064,
+      0.112,
+      0.064
+     ],
+     "at": [
+      0,
+      0.004,
+      0
+     ],
+     "material": "#9ab8b0 r0.3",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.056,
+      0.12,
+      0.056
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b8c0c2 r0.3 m0.8",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.0645,
+      0.02,
+      0.0645
+     ],
+     "at": [
+      0,
+      0.05,
+      0
+     ],
+     "material": "#f2f2e8 r0.4",
+     "solid": false,
+     "shape": "cylinder"
+    }
+   ],
+   "words": [
+    {
+     "text": "CLEAR",
+     "height": 0.013,
+     "at": [
+      0,
+      0.06,
+      0.034
+     ],
+     "color": "9ab8b0",
+     "font": "sign"
+    }
+   ],
+   "verb": "Drink",
+   "gone": true,
+   "lines": [
+    "Water, with an opinion.",
+    "It has changed its mind."
+   ],
+   "sound": "slurp",
+   "metal": true,
+   "put": "security_break_flick"
+  },
+  "coffee_can": {
+   "title": "Cold Coffee",
+   "size": [
+    0.066,
+    0.12,
+    0.066
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.064,
+      0.112,
+      0.064
+     ],
+     "at": [
+      0,
+      0.004,
+      0
+     ],
+     "material": "#3a2418 r0.3",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.056,
+      0.12,
+      0.056
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b8c0c2 r0.3 m0.8",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.0645,
+      0.02,
+      0.0645
+     ],
+     "at": [
+      0,
+      0.05,
+      0
+     ],
+     "material": "#d8b878 r0.4",
+     "solid": false,
+     "shape": "cylinder"
+    }
+   ],
+   "words": [
+    {
+     "text": "COLD COFFEE",
+     "height": 0.013,
+     "at": [
+      0,
+      0.06,
+      0.034
+     ],
+     "color": "3a2418",
+     "font": "sign"
+    }
+   ],
+   "verb": "Drink",
+   "gone": true,
+   "lines": [
+    "You will be awake for this.",
+    "And for some time after."
+   ],
+   "sound": "slurp",
+   "metal": true,
+   "put": "security_break_flick"
+  },
+  "tepid": {
+   "title": "Tepid",
+   "size": [
+    0.066,
+    0.12,
+    0.066
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.064,
+      0.112,
+      0.064
+     ],
+     "at": [
+      0,
+      0.004,
+      0
+     ],
+     "material": "#8a8a78 r0.3",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.056,
+      0.12,
+      0.056
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b8c0c2 r0.3 m0.8",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.0645,
+      0.02,
+      0.0645
+     ],
+     "at": [
+      0,
+      0.05,
+      0
+     ],
+     "material": "#e0dcc8 r0.4",
+     "solid": false,
+     "shape": "cylinder"
+    }
+   ],
+   "words": [
+    {
+     "text": "TEPID",
+     "height": 0.013,
+     "at": [
+      0,
+      0.06,
+      0.034
+     ],
+     "color": "8a8a78",
+     "font": "sign"
+    }
+   ],
+   "verb": "Drink",
+   "gone": true,
+   "lines": [
+    "Exactly as sold.",
+    "Still exactly."
+   ],
+   "sound": "slurp",
+   "metal": true,
+   "put": "security_break_flick"
+  },
+  "plain": {
+   "title": "Can with no label",
+   "size": [
+    0.066,
+    0.12,
+    0.066
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.064,
+      0.112,
+      0.064
+     ],
+     "at": [
+      0,
+      0.004,
+      0
+     ],
+     "material": "#b8c0c2 r0.3 m0.8",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.056,
+      0.12,
+      0.056
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b8c0c2 r0.3 m0.8",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.0645,
+      0.02,
+      0.0645
+     ],
+     "at": [
+      0,
+      0.05,
+      0
+     ],
+     "material": "#b8c0c2 r0.3 m0.8",
+     "solid": false,
+     "shape": "cylinder"
+    }
+   ],
+   "words": [
+    {
+     "text": "",
+     "height": 0.013,
+     "at": [
+      0,
+      0.06,
+      0.034
+     ],
+     "color": "b8c0c2",
+     "font": "sign"
+    }
+   ],
+   "verb": "Drink",
+   "gone": true,
+   "lines": [
+    "Soup.",
+    "Somebody's soup."
+   ],
+   "sound": "slurp",
+   "metal": true,
+   "put": "security_break_flick"
+  },
+  "mug_pruitt": {
+   "title": "Mug marked WARDEN",
+   "size": [
+    0.1,
+    0.1,
+    0.09
+   ],
+   "boxes": [],
+   "kind": "mug",
+   "mark": "WARDEN",
+   "color": "#1f3a34",
+   "put": "clink"
+  },
+  "mug_okoro": {
+   "title": "Mug marked OKORO",
+   "size": [
+    0.1,
+    0.1,
+    0.09
+   ],
+   "boxes": [],
+   "kind": "mug",
+   "mark": "OKORO",
+   "color": "#c8702c",
+   "put": "clink"
+  },
+  "mug_ivy": {
+   "title": "Mug marked IVY",
+   "size": [
+    0.1,
+    0.1,
+    0.09
+   ],
+   "boxes": [],
+   "kind": "mug",
+   "mark": "IVY",
+   "color": "#f2efe4",
+   "put": "clink"
+  },
+  "mug_bell": {
+   "title": "Mug marked BELL",
+   "size": [
+    0.1,
+    0.1,
+    0.09
+   ],
+   "boxes": [],
+   "kind": "mug",
+   "mark": "BELL",
+   "color": "#7a2418",
+   "put": "clink"
+  },
+  "mug_nights": {
+   "title": "Mug marked NIGHTS",
+   "size": [
+    0.1,
+    0.1,
+    0.09
+   ],
+   "boxes": [],
+   "kind": "mug",
+   "mark": "NIGHTS",
+   "color": "#26304a",
+   "put": "clink"
+  },
+  "stew": {
+   "title": "Tub marked OKORO",
+   "size": [
+    0.17,
+    0.09,
+    0.13
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.17,
+      0.075,
+      0.13
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#c8702c r0.35",
+     "radius": 0.015,
+     "solid": false
+    },
+    {
+     "size": [
+      0.175,
+      0.015,
+      0.135
+     ],
+     "at": [
+      0,
+      0.075,
+      0
+     ],
+     "material": "#e6e2d2 r0.25",
+     "radius": 0.006,
+     "solid": false
+    },
+    {
+     "size": [
+      0.11,
+      0.032,
+      0.001
+     ],
+     "at": [
+      0,
+      0.022,
+      0.0655
+     ],
+     "material": "#e6dfc8 r0.85",
+     "solid": false
+    }
+   ],
+   "words": [
+    {
+     "text": "OKORO",
+     "height": 0.02,
+     "at": [
+      0,
+      0.038,
+      0.067
+     ],
+     "color": "25356b",
+     "font": "hand"
+    }
+   ],
+   "verb": "Eat",
+   "gone": true,
+   "lines": [
+    "Pepper stew. Okoro will know.",
+    "Okoro knows.",
+    "There is a camera in this refrigerator. It looked up."
+   ],
+   "sound": "bite",
+   "metal": false
+  },
+  "cake": {
+   "title": "Slice of cake",
+   "size": [
+    0.12,
+    0.09,
+    0.09
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.13,
+      0.006,
+      0.13
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#e6e2d2 r0.25",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.1,
+      0.06,
+      0.06
+     ],
+     "at": [
+      0,
+      0.006,
+      0
+     ],
+     "material": "#5a3018 r0.8",
+     "solid": false,
+     "shape": "prism",
+     "points": [
+      [
+       -0.05,
+       0
+      ],
+      [
+       0.05,
+       0
+      ],
+      [
+       0.05,
+       0.06
+      ],
+      [
+       -0.05,
+       0.06
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.102,
+      0.012,
+      0.062
+     ],
+     "at": [
+      0,
+      0.064,
+      0
+     ],
+     "material": "#f2e6d8 r0.6",
+     "radius": 0.004,
+     "solid": false
+    },
+    {
+     "size": [
+      0.018,
+      0.018,
+      0.018
+     ],
+     "at": [
+      0.02,
+      0.076,
+      0
+     ],
+     "material": "#a8202a r0.3",
+     "solid": false,
+     "shape": "sphere"
+    }
+   ],
+   "verb": "Eat",
+   "gone": true,
+   "lines": [
+    "Somebody left. This was for them.",
+    "The frosting says GOOD and then stops.",
+    "Whoever it was, they are still on the rota."
+   ],
+   "sound": "bite",
+   "metal": false
+  },
+  "milk": {
+   "title": "Bottle of milk",
+   "size": [
+    0.08,
+    0.22,
+    0.08
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.072,
+      0.2,
+      0.072
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#f2f0e8 r0.15",
+     "solid": false,
+     "shape": "lathe",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0.036,
+       0
+      ],
+      [
+       0.036,
+       0.12
+      ],
+      [
+       0.018,
+       0.17
+      ],
+      [
+       0.018,
+       0.2
+      ],
+      [
+       0,
+       0.2
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.042,
+      0.012,
+      0.042
+     ],
+     "at": [
+      0,
+      0.198,
+      0
+     ],
+     "material": "#7a98b8 r0.3 m0.6",
+     "solid": false,
+     "shape": "cylinder"
+    }
+   ],
+   "verb": "Sniff",
+   "lines": [
+    "Fine.",
+    "Still fine. The date on it is next year."
+   ],
+   "sound": "glug",
+   "metal": false
+  },
+  "lunch_ivy": {
+   "title": "Bag marked IVY",
+   "size": [
+    0.15,
+    0.2,
+    0.09
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.14,
+      0.17,
+      0.08
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a58 r0.95",
+     "radius": 0.008,
+     "solid": false
+    },
+    {
+     "size": [
+      0.145,
+      0.03,
+      0.045
+     ],
+     "at": [
+      0,
+      0.165,
+      0
+     ],
+     "material": "#a07a48 r0.95",
+     "radius": 0.008,
+     "solid": false
+    }
+   ],
+   "words": [
+    {
+     "text": "IVY",
+     "height": 0.04,
+     "at": [
+      0,
+      0.1,
+      0.042
+     ],
+     "color": "7a2a22",
+     "font": "hand"
+    }
+   ],
+   "verb": "Look inside",
+   "lines": [
+    "An orange, still warm from somewhere sunny.",
+    "Two oranges."
+   ],
+   "sound": "paper_crumple",
+   "metal": false
+  },
+  "sugar": {
+   "title": "Box of sugar",
+   "size": [
+    0.1,
+    0.15,
+    0.06
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.09,
+      0.14,
+      0.055
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#7a98b8 r0.8",
+     "solid": false
+    },
+    {
+     "size": [
+      0.092,
+      0.05,
+      0.057
+     ],
+     "at": [
+      0,
+      0.05,
+      0
+     ],
+     "material": "#e6dfc8 r0.85",
+     "solid": false
+    }
+   ],
+   "words": [
+    {
+     "text": "SUGAR",
+     "height": 0.022,
+     "at": [
+      0,
+      0.075,
+      0.03
+     ],
+     "color": "20262a",
+     "font": "sign"
+    }
+   ],
+   "verb": "Take a cube",
+   "lines": [
+    "One.",
+    "Two.",
+    "The Warden takes four. It is in the minutes."
+   ],
+   "sound": "crunch",
+   "metal": false
+  },
+  "biscuits": {
+   "title": "Biscuit tin",
+   "size": [
+    0.2,
+    0.09,
+    0.2
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.19,
+      0.075,
+      0.19
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#2a4a40 r0.4",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.196,
+      0.02,
+      0.196
+     ],
+     "at": [
+      0,
+      0.068,
+      0
+     ],
+     "material": "#e0a040 r0.4",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.1,
+      0.001,
+      0.1
+     ],
+     "at": [
+      0,
+      0.088,
+      0
+     ],
+     "material": "#e6e2d2 r0.25",
+     "solid": false,
+     "shape": "cylinder"
+    }
+   ],
+   "verb": "Open",
+   "lines": [
+    "Buttons and thread. It is always buttons and thread.",
+    "One biscuit, under the thread."
+   ],
+   "sound": "lid"
+  },
+  "aid": {
+   "title": "First aid tin",
+   "size": [
+    0.2,
+    0.07,
+    0.14
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.19,
+      0.065,
+      0.13
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#e6e2d2 r0.25",
+     "radius": 0.01,
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      0.001,
+      0.016
+     ],
+     "at": [
+      0,
+      0.0655,
+      0
+     ],
+     "material": "#a8482a r0.35",
+     "solid": false
+    },
+    {
+     "size": [
+      0.016,
+      0.0012,
+      0.05
+     ],
+     "at": [
+      0,
+      0.0655,
+      0
+     ],
+     "material": "#a8482a r0.35",
+     "solid": false
+    }
+   ],
+   "verb": "Open",
+   "lines": [
+    "One bandage and a list of who had the others.",
+    "Your name is on the list, lower down, in pencil."
+   ],
+   "sound": "lid"
+  }
+ },
+ "shelves": {
+  "mugs": {
+   "things": [
+    [
+     "break/mug_pruitt",
+     [
+      -0.32,
+      0.02,
+      0.01
+     ],
+     0
+    ],
+    [
+     "break/mug_okoro",
+     [
+      -0.16,
+      0.02,
+      0.01
+     ],
+     0
+    ],
+    [
+     "break/mug_bell",
+     [
+      0.0,
+      0.02,
+      0.01
+     ],
+     0
+    ],
+    [
+     "break/mug_nights",
+     [
+      0.16,
+      0.02,
+      0.01
+     ],
+     0
+    ],
+    [
+     "break/mug_ivy",
+     [
+      0.32,
+      0.02,
+      0.01
+     ],
+     0
+    ]
+   ]
+  },
+  "fridge": {
+   "things": [
+    [
+     "break/milk",
+     [
+      -0.2,
+      1.24,
+      0.02
+     ],
+     0
+    ],
+    [
+     "break/stew",
+     [
+      0.1,
+      1.24,
+      0.02
+     ],
+     0
+    ],
+    [
+     "break/cake",
+     [
+      -0.12,
+      0.88,
+      0.02
+     ],
+     0
+    ],
+    [
+     "break/lunch_ivy",
+     [
+      0.16,
+      0.88,
+      0
+     ],
+     0
+    ],
+    [
+     "break/plain",
+     [
+      -0.2,
+      0.5,
+      0
+     ],
+     0
+    ]
+   ],
+   "note": "A shelf for each watch. The third is colder than the others."
+  },
+  "cupboard_a": {
+   "things": [
+    [
+     "break/sugar",
+     [
+      -0.22,
+      0.04,
+      0.02
+     ],
+     0
+    ],
+    [
+     "break/biscuits",
+     [
+      0.12,
+      0.04,
+      0
+     ],
+     0
+    ]
+   ],
+   "note": "Tea, more tea, and a jar of string."
+  },
+  "cupboard_b": {
+   "things": [
+    [
+     "break/aid",
+     [
+      -0.12,
+      0.04,
+      0.0
+     ],
+     0
+    ]
+   ],
+   "note": "Forty paper filters, counted. There is a tally."
+  },
+  "low": {
+   "things": [],
+   "note": "Bleach, a sponge, and a bucket with the building's name on it."
+  },
+  "low_b": {
+   "things": [],
+   "note": "A spare kettle, in pieces. Each piece has an evidence tag."
+  }
+ },
+ "machines": {
+  "snacks": {
+   "name": "NIGHT BITES",
+   "ink": "f2e6c8",
+   "font": "round",
+   "across": 3,
+   "goods": [
+    "break/crackers",
+    "break/nuts",
+    "break/pretzels",
+    "break/chocolate",
+    "break/sandwich",
+    "break/gum",
+    "break/crackers",
+    "break/pretzels",
+    "break/nuts"
+   ]
+  },
+  "drinks": {
+   "name": "COLDER",
+   "ink": "f2f2e8",
+   "font": "round",
+   "across": 4,
+   "goods": [
+    "break/cola",
+    "break/orange",
+    "break/tonic",
+    "break/tepid",
+    "break/cola",
+    "break/coffee_can",
+    "break/tonic",
+    "break/orange",
+    "break/coffee_can",
+    "break/cola",
+    "break/plain",
+    "break/tepid"
+   ]
+  }
+ }
+}

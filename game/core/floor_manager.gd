@@ -342,6 +342,8 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 		await _add(_to_come.pop_front())
 	while _waiting > 0:
 		await _frame
+	_doing = "hanging cameras"
+	await Cctv.install(floor_root, stop.floor, _breathe)
 	_doing = "restoring"
 	var saved: Dictionary = Save.section("floors").get(str(base), {})
 	for node: Node in _persistent():

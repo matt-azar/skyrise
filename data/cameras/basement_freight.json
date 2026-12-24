@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/cameras.schema.json",
+  "finish": "#d9d6cc r0.5",
+  "cameras": [
+    {"id": "dispatch", "name": "Dispatch", "at": [7.55, 3.4, 11.55], "aim": [0.0, 1.1, 6.65]},
+    {"id": "break_room", "name": "Break room", "at": [-7.55, 3.1, 12.45], "aim": [0.0, 1.1, 17.0]},
+    {"id": "mail_room", "name": "Mail room", "at": [-8.45, 4.4, 1.75], "aim": [-23.0, 1.1, 11.65]},
+    {"id": "dead_letters", "name": "Dead letters", "at": [-55.55, 3.0, 1.75], "aim": [-47.0, 1.1, 6.15]},
+    {"id": "office", "name": "Office", "at": [-38.45, 3.0, 21.55], "aim": [-43.0, 1.1, 16.5]},
+    {"id": "claims", "name": "Claims", "at": [-19.55, 3.2, 0.85], "aim": [-16.0, 1.1, -5.85]},
+    {"id": "intake", "name": "Intake", "at": [-20.45, 3.2, -12.55], "aim": [-22.0, 1.1, -5.85]},
+    {"id": "oversize", "name": "Oversize", "at": [-23.55, 3.75, -29.55], "aim": [-18.0, 1.1, -21.5]},
+    {"id": "stacks", "name": "Stacks", "at": [-24.45, 3.3, -29.55], "aim": [-40.0, 1.1, -14.35]},
+    {"id": "aisle_twelve", "name": "Aisle twelve", "at": [-121.55, 2.5, -16.05], "aim": [-90.5, 1.1, -15.55]},
+    {"id": "parcel_hall", "name": "Parcel hall", "at": [7.55, 4.4, -5.95], "aim": [0.0, 1.1, -17.75]},
+    {"id": "east_corridor", "name": "East corridor", "at": [8.45, 2.8, 21.55], "aim": [10.0, 1.1, -4.0]},
+    {"id": "warehouse", "name": "Warehouse", "look": "wall", "yaw": 90.0, "at": [12.1, 3.1, 8.55], "aim": [35.0, 1.1, -10.5]},
+    {"id": "dock", "name": "Dock", "look": "wall", "yaw": 90.0, "at": [12.1, 3.1, 21.55], "aim": [31.0, 1.1, 15.5]},
+    {"id": "dock_office", "name": "Dock office", "at": [50.45, 3.0, 14.55], "aim": [54.0, 1.1, 12.0]},
+    {"id": "waiting_room", "name": "Waiting room", "at": [50.45, 3.0, 21.55], "aim": [54.0, 1.1, 18.5]},
+    {"id": "truck_two", "name": "Truck two", "at": [24.15, 2.6, 29.55], "aim": [25.0, 1.1, 26.0]},
+    {"id": "truck_five", "name": "Truck five", "at": [44.15, 2.6, 30.55], "aim": [45.0, 1.1, 26.5]}
+  ]
+}

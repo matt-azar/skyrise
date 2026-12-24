@@ -1,0 +1,29 @@
+{
+ "lines": {
+  "notice_1": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Good evening. This is the Eye. All tiers are correct. Thank you for looking after each other."
+  },
+  "notice_2": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Would whoever is standing in the tower please wave. Thank you. We have it on tape."
+  },
+  "notice_3": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Tier three. Your kettle has boiled. Tier three, your kettle."
+  },
+  "notice_4": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "The building is closed. The building has always been closed. Please enjoy your visit."
+  },
+  "notice_5": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Cell fifty-one, please return the good scissors. No questions will be asked."
+  }
+ }
+}

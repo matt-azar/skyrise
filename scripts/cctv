@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Security cameras: finds places for them and records what they see.
+#   scripts/cctv suggest FLOOR...   Adds a camera to data/cameras/ for each room without one
+#   scripts/cctv record FLOOR...    Records every camera's still into art/cctv/FLOOR.zip
+# Recording works without a graphics card too, only slowly.
+set -euo pipefail
+source "$(dirname "$(readlink -f "$0")")/common.sh"
+[[ $# -ge 2 && "$1" =~ ^(suggest|record)$ ]] || { echo "Usage: scripts/cctv suggest|record FLOOR..." >&2; exit 2; }
+isolate
+import_project
+job="$1"
+floors="$(IFS=,; echo "${*:2}")"
+# Starting on the first floor asked for saves loading the lobby.
+level="$(python3 -c 'import json, sys
+print(next((stop["level"] for stop in json.load(open(sys.argv[1]))["stops"] if stop["floor"] == sys.argv[2]), 1))' "$root/data/building.json" "$2")"
+mkdir -p "$root/data/cameras" "$root/art/cctv"
+if [[ "$job" == suggest ]]; then
+	"$godot" --headless --path "$root" -- --new --level="$level" --cctv=suggest --floors="$floors" 2>&1 | grep -E '^cctv|ERROR' -A2
+elif command -v sway >/dev/null; then
+	"$root/scripts/offscreen" "$godot" --path "$root" ${SKYRISE_GPU:+--gpu-index "$SKYRISE_GPU"} -- --new --level="$level" --cctv=record --floors="$floors"
+else
+	xvfb-run -a -s "-screen 0 320x200x24" "$godot" --path "$root" --audio-driver Dummy --resolution 320x200 \
+		-- --new --level="$level" --cctv=record --quick --floors="$floors" 2>&1 | grep -E '^cctv|ERROR|WARNING' -A2
+fi
