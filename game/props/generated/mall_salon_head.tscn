@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/mall/video/salon/practice_head.gd" id="ext_1"]
+
+[node name="MallSalonHead" type="StaticBody3D" unique_id=507954761]
+script = ExtResource("ext_1")
