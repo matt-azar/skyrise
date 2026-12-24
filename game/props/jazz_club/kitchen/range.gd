@@ -184,13 +184,17 @@ func _add_oven() -> void:
 	words("COLD   SLOW   QUICK", 0.0075, Vector3(0, 0.234, 0.0532), Color("2a2622"), "deco", _door)
 	_door_handle = handle("", Vector3(0.86, 0.56, 0.1), Vector3(0, 0.28, 0.05), func(_player: Player) -> void:
 		oven_open = not oven_open
+		if oven_open:
+			_tray.show()
 		sound("door_open" if oven_open else "door_close", Vector3(-0.42, 0.4, 0.3), -12.0, 0.75)
 		var move := create_tween().set_trans(Tween.TRANS_SINE)
 		move.tween_property(_door, "rotation:x", 1.45 if oven_open else 0.0, 0.5)
 		move.parallel().tween_property(_tray, "position:z", TRAY_OUT if oven_open else TRAY_IN, 0.5)
+		move.tween_callback(func() -> void: _tray.visible = oven_open)
 		_refresh(), _door)
 	_oven_fire = tube([Vector3(-0.78, 0.235, 0.1), Vector3(-0.06, 0.235, 0.1), Vector3(-0.06, 0.235, -0.1), Vector3(-0.78, 0.235, -0.1)], 0.008, "#5a7cff r1 g1.8")
 	_tray = pivot(Vector3(-0.42, 0.42, TRAY_IN))
+	_tray.hide()
 	part(PenthouseLarder.cached("lull_oven_tray", func() -> Mesh: return PenthouseLarder.gather([
 		[PenthouseLarder.slab(Vector3(0.6, 0.006, 0.36), 0.002, "#3c3a3a r0.5 m0.6"), Vector3.ZERO], [PenthouseLarder.slab(Vector3(0.6, 0.022, 0.008), 0.003, "#3c3a3a r0.5 m0.6"), Vector3(0, 0.008, 0.18)]])), Vector3.ZERO, _tray)
 	_tray_handle = handle("", Vector3(0.58, 0.1, 0.34), Vector3(0, 0.04, 0), func(player: Player) -> void:
@@ -236,4 +240,5 @@ func restore(state: Variant) -> void:
 	biscuits = int(was.biscuits)
 	_door.rotation.x = 1.45 if oven_open else 0.0
 	_tray.position.z = TRAY_OUT if oven_open else TRAY_IN
+	_tray.visible = oven_open
 	_show()

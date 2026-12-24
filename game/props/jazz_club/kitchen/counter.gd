@@ -16,8 +16,8 @@ func _ready() -> void:
 	part(PenthouseLarder.cached("lull_warm_plates", func() -> Mesh:
 		var parts: Array = []
 		for i: int in 14:
-			parts.append([PenthouseLarder.turned([Vector2(0, 0), Vector2(0.075, 0), Vector2(0.132, 0.018), Vector2(0.134, 0.021), Vector2(0.08, 0.008), Vector2(0, 0.008)], LullKitchenFood.CHINA, 24), Vector3(0.0015 * sin(i * 2.0), i * 0.0115, 0.0015 * cos(i * 2.0))])
-			parts.append([PenthouseLarder.turned([Vector2(0.1305, 0.0174), Vector2(0.1348, 0.0193), Vector2(0.1305, 0.0214)], "#1c2a5a r0.2", 24), Vector3(0.0015 * sin(i * 2.0), i * 0.0115, 0.0015 * cos(i * 2.0))])
+			parts.append([PenthouseLarder.turned([Vector2(0, 0), Vector2(0.075, 0), Vector2(0.132, 0.018), Vector2(0.134, 0.021), Vector2(0.08, 0.008), Vector2(0, 0.008)], LullKitchenFood.CHINA, 18), Vector3(0.0015 * sin(i * 2.0), i * 0.0115, 0.0015 * cos(i * 2.0))])
+			parts.append([PenthouseLarder.turned([Vector2(0.1305, 0.0174), Vector2(0.1348, 0.0193), Vector2(0.1305, 0.0214)], "#1c2a5a r0.2", 18), Vector3(0.0015 * sin(i * 2.0), i * 0.0115, 0.0015 * cos(i * 2.0))])
 		return PenthouseLarder.gather(parts)), STACK)
 	LullKitchenFood.crest(self, 0.07, STACK + Vector3(0, 0.1585, 0))
 	handle("Take a warm plate", Vector3(0.28, 0.2, 0.28), STACK + Vector3.UP * 0.1, func(player: Player) -> void:

@@ -38,10 +38,10 @@ func _ready() -> void:
 	part(PenthouseLarder.cached("lull_suds_water", func() -> Mesh: return Blocks.box_mesh(Vector3(0.52, 0.004, 0.4), "#c8dcd8 r0.05 a0.7")), SUDS)
 	_foam = part(PenthouseLarder.cached("lull_foam", func() -> Mesh:
 		var parts: Array = []
-		for i: int in 60:
+		for i: int in 34:
 			var at := Vector3((fmod(i * 0.618, 1.0) - 0.5) * 0.47, 0.004 + 0.006 * absf(sin(i * 2.7)), (fmod(i * 0.414, 1.0) - 0.5) * 0.36)
 			if at.length() > 0.09:
-				parts.append([PenthouseLarder.orb(Vector3.ONE * (0.022 + 0.022 * absf(sin(i * 4.1))), "#fbfdfa r0.2", 7), at])
+				parts.append([PenthouseLarder.orb(Vector3.ONE * (0.026 + 0.026 * absf(sin(i * 4.1))), "#fbfdfa r0.2", 6), at])
 		return PenthouseLarder.gather(parts)), SUDS)
 	_washing = pivot(SUDS + Vector3(0, 0.02, 0.02))
 	_washing.rotation = Vector3(0.35, 0, 0)

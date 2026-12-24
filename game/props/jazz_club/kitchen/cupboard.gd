@@ -87,9 +87,9 @@ func _door_mesh(size: Vector2, side: float, drops: bool) -> Mesh:
 			parts.append([Blocks.box_mesh(Vector3(w - 0.08, h - 0.08, 0.004), "#a9a79c r0.45 m0.7"), Vector3.ZERO])
 			for star: int in 3:
 				var middle := (star - 1) * (h - 0.11) / 3.0
-				for i: int in 40:
-					var way := Vector2.from_angle(TAU * i / 40.0 + PI / 2.0) * w * (0.3 if i % 8 == 0 else 0.12 + 0.17 * absf(((i % 8) - 4.0) / 4.0))
-					var ring := Vector2.from_angle(TAU * i / 40.0) * w * 0.36
+				for i: int in 20:
+					var way := Vector2.from_angle(TAU * i / 20.0 + PI / 2.0) * w * (0.3 if i % 4 == 0 else 0.12 + 0.17 * absf(((i % 4) - 2.0) / 2.0))
+					var ring := Vector2.from_angle(TAU * i / 20.0) * w * 0.36
 					parts.append([Blocks.box_mesh(Vector3(0.006, 0.006, 0.0055), "#2a2824 r0.9"), Vector3(way.x, middle + way.y, 0)])
 					parts.append([Blocks.box_mesh(Vector3(0.005, 0.005, 0.0055), "#2a2824 r0.9"), Vector3(ring.x, middle + ring.y, 0)])
 			parts.append([PenthouseLarder.orb(Vector3.ONE * 0.026, "#b8924e r0.32 m0.9", 10), Vector3(-side * (w / 2.0 - 0.028), 0, 0.022)])
@@ -309,8 +309,8 @@ func _stock_china() -> void:
 		_shown("plate_stack", func() -> Mesh:
 			var parts: Array = []
 			for k: int in 7:
-				parts.append([PenthouseLarder.turned([Vector2(0, 0), Vector2(0.075, 0), Vector2(0.132, 0.018), Vector2(0.134, 0.021), Vector2(0.08, 0.008), Vector2(0, 0.008)], LullKitchenFood.CHINA, 22), Vector3(0, k * 0.0115, 0)])
-				parts.append([PenthouseLarder.turned([Vector2(0.131, 0.0177), Vector2(0.1345, 0.0195), Vector2(0.131, 0.0213)], "#1c2a5a r0.2", 22), Vector3(0, k * 0.0115, 0)])
+				parts.append([PenthouseLarder.turned([Vector2(0, 0), Vector2(0.075, 0), Vector2(0.132, 0.018), Vector2(0.134, 0.021), Vector2(0.08, 0.008), Vector2(0, 0.008)], LullKitchenFood.CHINA, 16), Vector3(0, k * 0.0115, 0)])
+				parts.append([PenthouseLarder.turned([Vector2(0.131, 0.0177), Vector2(0.1345, 0.0195), Vector2(0.131, 0.0213)], "#1c2a5a r0.2", 16), Vector3(0, k * 0.0115, 0)])
 			return PenthouseLarder.gather(parts), Vector3(-0.2 + 0.4 * (i % 2), [0.98, 1.3][i / 2], 0.0))
 	_take("Take a plate", Vector3(0.7, 0.2, 0.28), Vector3(0, 1.07, 0), func() -> Held: return LullKitchenPlate.new())
 	_take("Take a plate", Vector3(0.7, 0.2, 0.28), Vector3(0, 1.4, 0), func() -> Held: return LullKitchenPlate.new())

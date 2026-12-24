@@ -384,14 +384,14 @@ static func _vegetables() -> Mesh:
 	var parts: Array = [[PenthouseLarder.slab(Vector3(0.64, 0.05, 0.2), 0.008, "#8a6a42 r0.85"), Vector3(0, 0.025, 0)]]
 	for x: float in [-0.1, 0.1]:
 		parts.append([PenthouseLarder.slab(Vector3(0.012, 0.07, 0.2), 0.003, "#6e5030 r0.85"), Vector3(x, 0.035, 0)])
-	var onion := PenthouseLarder.turned([Vector2(0, 0), Vector2(0.02, 0.003), Vector2(0.036, 0.02), Vector2(0.038, 0.034), Vector2(0.028, 0.054), Vector2(0.009, 0.066), Vector2(0.004, 0.08), Vector2(0, 0.082)], "#c98a3c r0.4", 16)
+	var onion := PenthouseLarder.turned([Vector2(0, 0), Vector2(0.02, 0.003), Vector2(0.036, 0.02), Vector2(0.038, 0.034), Vector2(0.028, 0.054), Vector2(0.009, 0.066), Vector2(0.004, 0.08), Vector2(0, 0.082)], "#c98a3c r0.4", 11)
 	for i: int in 5:
 		parts.append([onion, PenthouseLarder.tilted(Vector3(0.5 * sin(i * 2.0), i, 0.5 * cos(i * 3.1)), Vector3(-0.27 + (i % 3) * 0.07, 0.04 + 0.04 * (i / 3), -0.05 + 0.08 * (i % 2)))])
 	for i: int in 6:
-		parts.append([PenthouseLarder.orb(Vector3(0.095, 0.062, 0.066), "#a8834e r0.85" if i % 2 else "#98733f r0.85", 14), PenthouseLarder.tilted(Vector3(0, i * 1.3, 0.2), Vector3(-0.045 + (i % 3) * 0.045, 0.062 + 0.036 * (i / 3), -0.05 + 0.09 * (i % 2)))])
+		parts.append([PenthouseLarder.orb(Vector3(0.095, 0.062, 0.066), "#a8834e r0.85" if i % 2 else "#98733f r0.85", 10), PenthouseLarder.tilted(Vector3(0, i * 1.3, 0.2), Vector3(-0.045 + (i % 3) * 0.045, 0.062 + 0.036 * (i / 3), -0.05 + 0.09 * (i % 2)))])
 	for i: int in 5:
 		var at := Vector3(0.15 + (i % 3) * 0.062, 0.076 + 0.045 * (i / 3), -0.045 + 0.085 * (i % 2))
-		parts.append([PenthouseLarder.orb(Vector3(0.066, 0.056, 0.066), "#c8301c r0.2", 16), at])
+		parts.append([PenthouseLarder.orb(Vector3(0.066, 0.056, 0.066), "#c8301c r0.2", 11), at])
 		parts.append([PenthouseLarder.orb(Vector3(0.024, 0.006, 0.02), "#4e7a30 r0.6", 6), at + Vector3.UP * 0.027])
 	return PenthouseLarder.gather(parts)
 

@@ -44,7 +44,7 @@ func _ready() -> void:
 	part(PenthouseLarder.cached("lull_shutter", func() -> Mesh:
 		var parts: Array = []
 		for i: int in 13:
-			parts.append([PenthouseLarder.slab(Vector3(1.32, 0.042, 0.016), 0.006, "#cfd6b8 r0.5"), Vector3(0, 0.021 + i * 0.0425, 0)])
+			parts.append([Blocks.box_mesh(Vector3(1.32, 0.039, 0.016), "#cfd6b8 r0.5"), Vector3(0, 0.021 + i * 0.0425, 0)])
 		parts.append([PenthouseLarder.slab(Vector3(0.24, 0.02, 0.025), 0.007, LullKitchenFood.NICKEL), Vector3(0, 0.04, 0.02)])
 		return PenthouseLarder.gather(parts)), Vector3.ZERO, _shutter)
 	handle("Knock on the shutter", Vector3(1.3, 0.42, 0.04), Vector3(0, TOP + 0.33, -0.15), func(_player: Player) -> void:
