@@ -640,6 +640,9 @@ func _build_occluder(root: Node3D) -> void:
 
 
 static func _is_clear(material: Material) -> bool:
+	var painted := material as ShaderMaterial
+	if painted != null and painted.shader != null: # Clear only if it sets how clear it is.
+		return RegEx.create_from_string("\\b(ALPHA\\s*[-+*]?=|discard\\b)").search(painted.shader.code) != null
 	var standard := material as BaseMaterial3D
 	return standard == null or standard.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED
 

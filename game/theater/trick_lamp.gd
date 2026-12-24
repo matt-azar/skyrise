@@ -43,7 +43,7 @@ func _ready() -> void:
 		iron.box(Vector3(0.006, 0.28, 0.2), Vector3(side * 0.215, 0, 0.235), PAINT, Vector3(0, side * 0.5, 0), TrickModel.METAL)
 		iron.box(Vector3(0.28, 0.006, 0.16), Vector3(0, side * 0.205, 0.215), PAINT, Vector3(-side * 0.55, 0, 0), TrickModel.METAL)
 		iron.rod(0.05, 0.03, Vector3(side * 0.175, 0, -0.02), "#b78a48", Vector3(0, 0, PI / 2.0), TrickModel.METAL)
-	iron.lathe([Vector2(0.145, 0.118), Vector2(0.158, 0.156), Vector2(0.168, 0.156), Vector2(0.172, 0.118)], Vector3.ZERO, "#b78a48", Vector3(PI / 2.0, 0, 0), TrickModel.METAL, 28)
+	iron.lathe([Vector2(0.172, 0.118), Vector2(0.168, 0.156), Vector2(0.158, 0.156), Vector2(0.145, 0.118)], Vector3.ZERO, "#b78a48", Vector3(PI / 2.0, 0, 0), TrickModel.METAL, 28)
 	iron.bar(Vector3(0, -0.1, -0.2), Vector3(0, -0.17, -0.34), 0.022, "#5a3a24") # Its handle.
 	iron.put(drum)
 	var fork := TrickModel.new()

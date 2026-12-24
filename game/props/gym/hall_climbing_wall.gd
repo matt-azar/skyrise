@@ -536,7 +536,7 @@ func _make_tops() -> void:
 		_bell_spots.append(Vector3(x, y, out + 0.12))
 		tube([Vector3(x, y + 0.13, out - 0.02), Vector3(x, y + 0.13, out + 0.12)], 0.009, "chrome")
 		var bell := pivot(Vector3(x, y + 0.13, out + 0.12))
-		lathe([Vector2(0.0, 0.0), Vector2(0.018, -0.004), Vector2(0.036, -0.03), Vector2(0.042, -0.075), Vector2(0.06, -0.105), Vector2(0.052, -0.105), Vector2(0.0, -0.09)],
+		lathe([Vector2(0.0, -0.09), Vector2(0.052, -0.105), Vector2(0.06, -0.105), Vector2(0.042, -0.075), Vector2(0.036, -0.03), Vector2(0.018, -0.004), Vector2(0.0, 0.0)],
 				Vector3.ZERO, "chrome", bell)
 		ball(0.013, Vector3(0, -0.108, 0), "#1d1f24 r0.5", bell)
 		_bells.append(bell)

@@ -27,7 +27,7 @@ func _ready() -> void:
 	_chain = pivot(Vector3(0.17, 1.78, -0.2))
 	part(HotelParts.shared("toilet_chain", func() -> Array:
 		return [HotelParts.cylinder(0.006, 0.72, 0, -0.72, 0, "hotel_brass"),
-				HotelParts.lathe([Vector2(0.004, 0.1), Vector2(0.016, 0.08), Vector2(0.011, 0.04), Vector2(0.017, 0), Vector2(0, 0)], 0, -0.82, 0, "hotel_china")]), Vector3.ZERO, _chain)
+				HotelParts.lathe([Vector2(0, 0), Vector2(0.017, 0), Vector2(0.011, 0.04), Vector2(0.016, 0.08), Vector2(0.004, 0.1)], 0, -0.82, 0, "hotel_china")]), Vector3.ZERO, _chain)
 	handle("Pull the chain", Vector3(0.14, 0.4, 0.14), Vector3(0.17, 1.12, -0.18), _on_flush)
 	_lift = handle("", Vector3(0.36, 0.05, 0.16), Vector3(0, 0.43, 0.23), func(_player: Player) -> void:
 		_raise(not lid_up)

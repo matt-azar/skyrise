@@ -264,8 +264,8 @@ func _build_swag() -> void:
 		chain.append(Vector3(0.62 * (1.0 - t), -0.03 - 0.26 * 4.0 * t * (1.0 - t), 0))
 	tube(chain, 0.006, "hotel_brass")
 	tube([Vector3(0, -0.02, 0), Vector3(0, -0.62, 0)] as Array[Vector3], 0.006, "hotel_brass")
-	_parts.append(lathe([Vector2(0.03, 0.34), Vector2(0.11, 0.3), Vector2(0.17, 0.19), Vector2(0.16, 0.1), Vector2(0.1, 0.02), Vector2(0.03, 0.0)], Vector3(0, -0.96, 0), "#e08a2c"))
-	lathe([Vector2(0.05, 0.05), Vector2(0.045, 0.0), Vector2(0.0, 0.0)], Vector3(0, -0.64, 0), "hotel_brass")
+	_parts.append(lathe([Vector2(0.03, 0.0), Vector2(0.1, 0.02), Vector2(0.16, 0.1), Vector2(0.17, 0.19), Vector2(0.11, 0.3), Vector2(0.03, 0.34)], Vector3(0, -0.96, 0), "#e08a2c"))
+	lathe([Vector2(0.0, 0.0), Vector2(0.045, 0.0), Vector2(0.05, 0.05)], Vector3(0, -0.64, 0), "hotel_brass")
 	lathe([Vector2(0.0, -0.06), Vector2(0.012, -0.03), Vector2(0.035, 0.0), Vector2(0.03, 0.015)], Vector3(0, -0.965, 0), "hotel_brass")
 	for i: int in 8:
 		var way := Vector3(cos(TAU * i / 8.0), 0, sin(TAU * i / 8.0))

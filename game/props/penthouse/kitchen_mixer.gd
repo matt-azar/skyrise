@@ -22,7 +22,7 @@ func _ready() -> void:
 	_spin = pivot(Vector3(0.02, 0.2, 0), _whisk)
 	show_mesh(PenthouseLarder.cached("whisk", _whisk_mesh), Vector3.ZERO, _spin)
 	_cream = show_mesh(PenthouseLarder.cached("cream", func() -> Mesh:
-		return PenthouseLarder.turned([Vector2(0, 0.02), Vector2(0.03, 0.012), Vector2(0.05, 0.016), Vector2(0.07, 0.004), Vector2(0.082, 0.0)], "#ffffff", 28)), Vector3(0, 0.1, 0.1))
+		return PenthouseLarder.turned([Vector2(0.082, 0.0), Vector2(0.07, 0.004), Vector2(0.05, 0.016), Vector2(0.03, 0.012), Vector2(0, 0.02)], "#ffffff", 28)), Vector3(0, 0.1, 0.1))
 	_paint = StandardMaterial3D.new()
 	_paint.roughness = 0.35
 	_cream.material_override = _paint

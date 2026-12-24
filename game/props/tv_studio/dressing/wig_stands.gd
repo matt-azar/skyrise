@@ -192,12 +192,12 @@ func build(id: String, on: Node3D) -> void:
 		"sun":
 			var brim := pivot(Vector3(0, 0.07, -0.012), on)
 			brim.rotation.x = 0.08
-			lathe([Vector2(0.0, 0.1), Vector2(0.06, 0.096), Vector2(0.09, 0.07), Vector2(0.1, 0.014), Vector2(0.21, -0.012), Vector2(0.212, -0.016), Vector2(0.1, 0.006)], Vector3.ZERO, "#d8bd84 r0.95", brim)
+			lathe([Vector2(0.1, 0.006), Vector2(0.212, -0.016), Vector2(0.21, -0.012), Vector2(0.1, 0.014), Vector2(0.09, 0.07), Vector2(0.06, 0.096), Vector2(0.0, 0.1)], Vector3.ZERO, "#d8bd84 r0.95", brim)
 			lathe([Vector2(0.1022, 0.012), Vector2(0.0965, 0.04)], Vector3.ZERO, "#2f6f73 r0.6", brim)
 		"felt":
 			var crown := pivot(Vector3(0, 0.075, -0.012), on)
 			crown.rotation = Vector3(-0.06, 0, -0.06)
-			lathe([Vector2(0.0, 0.092), Vector2(0.04, 0.094), Vector2(0.074, 0.108), Vector2(0.088, 0.09), Vector2(0.1, 0.01), Vector2(0.15, 0.0), Vector2(0.163, 0.01), Vector2(0.164, 0.005), Vector2(0.15, -0.005), Vector2(0.09, 0)], Vector3.ZERO, "#14213d r0.9", crown)
+			lathe([Vector2(0.09, 0), Vector2(0.15, -0.005), Vector2(0.164, 0.005), Vector2(0.163, 0.01), Vector2(0.15, 0.0), Vector2(0.1, 0.01), Vector2(0.088, 0.09), Vector2(0.074, 0.108), Vector2(0.04, 0.094), Vector2(0.0, 0.092)], Vector3.ZERO, "#14213d r0.9", crown)
 			lathe([Vector2(0.1015, 0.01), Vector2(0.0975, 0.034)], Vector3.ZERO, "#c79a3a r0.6", crown)
 		"round":
 			var pair := (load("res://art/models/round_spectacles/round_spectacles.gltf") as PackedScene).instantiate() as Node3D

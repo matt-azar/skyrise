@@ -43,7 +43,7 @@ func _ready() -> void:
 		cylinder(0.016, 0.1, Vector3(sin(edge), cos(edge), 0) * (RADIUS - 0.035) + Vector3(0, 0, 0.06), "#b08a45 r0.3 m1", _disc).rotation.x = PI / 2.0
 	var rim: Array[Vector2] = [Vector2(RADIUS - 0.01, -0.035), Vector2(RADIUS + 0.03, -0.035), Vector2(RADIUS + 0.03, 0.035), Vector2(RADIUS - 0.01, 0.035), Vector2(RADIUS - 0.01, -0.035)]
 	part(Shapes.lathe(PackedVector2Array(rim), Blocks.material("#b08a45 r0.3 m1"), 64), Vector3.ZERO, _disc).rotation.x = PI / 2.0
-	lathe([Vector2(0.001, 0.07), Vector2(0.1, 0.06), Vector2(0.16, 0.03), Vector2(0.17, 0.0)] as Array[Vector2], Vector3(0, 0, 0.022), "#e2d8c2 r0.3", _disc).rotation.x = PI / 2.0
+	lathe([Vector2(0.17, 0.0), Vector2(0.16, 0.03), Vector2(0.1, 0.06), Vector2(0.001, 0.07)] as Array[Vector2], Vector3(0, 0, 0.022), "#e2d8c2 r0.3", _disc).rotation.x = PI / 2.0
 	ball(0.055, Vector3(0, 0, 0.075), "#d06a28 r0.25", _disc)
 	_flapper = pivot(MIDDLE + Vector3(0, RADIUS + 0.17, 0.075))
 	part(Shapes.prism(PackedVector2Array([Vector2(-0.04, 0.03), Vector2(0.04, 0.03), Vector2(0.03, -0.12), Vector2(0, -0.225), Vector2(-0.03, -0.12)]), 0.022, Blocks.material("#c03020 r0.4")), Vector3.ZERO, _flapper)
