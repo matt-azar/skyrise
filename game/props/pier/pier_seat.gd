@@ -39,6 +39,9 @@ func leave() -> void:
 	if player == null:
 		return
 	var rider := player
+	if not rider.is_inside_tree(): # The game is closing.
+		super()
+		return
 	var far := rider.camera.global_position.distance_to(rider.global_position) > BLINK_FROM
 	super()
 	if way_out != null and is_instance_valid(way_out) and way_out.is_inside_tree():
