@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://e4uaw5nhwuqw"
-path="res://.godot/imported/chemistry_set_nor_gl_1k.jpg-37d83e59b3ef2e130f58a6a0ab0b6a05.ctex"
+path.s3tc="res://.godot/imported/chemistry_set_nor_gl_1k.jpg-37d83e59b3ef2e130f58a6a0ab0b6a05.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/chemistry_set/textures/chemistry_set_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/chemistry_set_nor_gl_1k.jpg-37d83e59b3ef2e130f58a6a0ab0b6a05.ctex"]
+dest_files=["res://.godot/imported/chemistry_set_nor_gl_1k.jpg-37d83e59b3ef2e130f58a6a0ab0b6a05.s3tc.ctex"]
 
 [params]
 

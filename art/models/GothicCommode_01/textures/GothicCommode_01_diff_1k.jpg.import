@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dh3rwwv2m6qdh"
-path="res://.godot/imported/GothicCommode_01_diff_1k.jpg-c331c110d853aecfc3162e991c32f95a.ctex"
+path.s3tc="res://.godot/imported/GothicCommode_01_diff_1k.jpg-c331c110d853aecfc3162e991c32f95a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/GothicCommode_01/textures/GothicCommode_01_diff_1k.jpg"
-dest_files=["res://.godot/imported/GothicCommode_01_diff_1k.jpg-c331c110d853aecfc3162e991c32f95a.ctex"]
+dest_files=["res://.godot/imported/GothicCommode_01_diff_1k.jpg-c331c110d853aecfc3162e991c32f95a.s3tc.ctex"]
 
 [params]
 

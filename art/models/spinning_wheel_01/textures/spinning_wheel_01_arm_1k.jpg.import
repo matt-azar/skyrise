@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://sux3fghv6al7"
-path="res://.godot/imported/spinning_wheel_01_arm_1k.jpg-dddec7506d77cdb5ec2b289cc4106cfe.ctex"
+path.s3tc="res://.godot/imported/spinning_wheel_01_arm_1k.jpg-dddec7506d77cdb5ec2b289cc4106cfe.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/spinning_wheel_01/textures/spinning_wheel_01_arm_1k.jpg"
-dest_files=["res://.godot/imported/spinning_wheel_01_arm_1k.jpg-dddec7506d77cdb5ec2b289cc4106cfe.ctex"]
+dest_files=["res://.godot/imported/spinning_wheel_01_arm_1k.jpg-dddec7506d77cdb5ec2b289cc4106cfe.s3tc.ctex"]
 
 [params]
 

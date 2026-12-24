@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ttakxte6y0a8"
-path="res://.godot/imported/arm.jpg-de33781cafcb79266e24dd02ec7fbd8b.ctex"
+path.s3tc="res://.godot/imported/arm.jpg-de33781cafcb79266e24dd02ec7fbd8b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_concrete/arm.jpg"
-dest_files=["res://.godot/imported/arm.jpg-de33781cafcb79266e24dd02ec7fbd8b.ctex"]
+dest_files=["res://.godot/imported/arm.jpg-de33781cafcb79266e24dd02ec7fbd8b.s3tc.ctex"]
 
 [params]
 
