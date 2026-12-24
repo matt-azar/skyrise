@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/gym/ring_mirror.gd" id="ext_1"]
+
+[node name="GymRingMirror" type="StaticBody3D" unique_id=649788716]
+script = ExtResource("ext_1")
