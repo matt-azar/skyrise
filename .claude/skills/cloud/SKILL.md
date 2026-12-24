@@ -24,6 +24,8 @@ Run this once, in the background, while you read the code. The first import take
 
 Run one Godot job at a time when a floor is large. A picture of the hotel can need 10 GB of memory. The Pequod with baked light needs over 13 GB: ask for about 8 views at a time, or the job is killed partway.
 
+`picture.sh` ends a game that is still open 90 seconds after its last picture, or after an hour (`SKYRISE_PICTURE_LIMIT`, in seconds), and closes its Xvfb. "Aborted" after the pictures are saved comes from the software driver. The pictures are fine.
+
 Shaders that read the depth picture (`hint_depth_texture`) get a blank one here, so thin water looks deep and solid black. Judge such water on dellpc, or hide it to see what is under it.
 
 ## Tests that fail only here
