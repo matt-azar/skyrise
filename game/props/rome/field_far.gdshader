@@ -65,8 +65,8 @@ void fragment() {
 	}
 	float edge = smoothstep(0.0, 0.12, UV.x) * smoothstep(1.0, 0.88, UV.x);
 	vec3 color = mix(vec3(0.004, 0.005, 0.008), vec3(0.3, 0.42, 0.13), green);
-	float dust = smoothstep(0.5, 0.0, abs(p.x - riders[0].x)) * smoothstep(0.24, 0.02, p.y) * 0.4;
-	color = mix(color, vec3(0.16, 0.13, 0.11), dust * (1.0 - dark));
+	float dust = smoothstep(0.5, 0.0, abs(p.x - riders[0].x) - 0.25) * smoothstep(0.3, 0.04, p.y) * smoothstep(0.0, 0.12, p.y) * 0.8;
+	color = mix(color, vec3(0.2, 0.15, 0.12), dust * (1.0 - dark));
 	color += light * vec3(1.6, 0.75, 0.25);
 	ALBEDO = color;
 	ALPHA = clamp(max(max(dark * mix(1.0, 0.6, blur), green), dust) + light, 0.0, 1.0) * edge;

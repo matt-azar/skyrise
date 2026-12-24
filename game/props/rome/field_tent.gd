@@ -6,7 +6,7 @@ extends Prop
 ## The table is made in the data, with the wax tablet's board at BOARD. The will lies
 ## in a box across the field, and `RomeFieldBox` hands it out.
 
-const BOARD := Vector3(0, 0.79, 0.06)
+const BOARD := Vector3(0, 0.862, 0.06)
 const TILT := 24.0
 ## Each name, what is said when it is pricked, and when it is let be.
 const NAMES: Array[Array] = [
@@ -37,7 +37,7 @@ var _spoken := false
 func _ready() -> void:
 	fates.resize(NAMES.size())
 	fates.fill(0)
-	post = station("Look over the list", "W S: a name     E: prick it     Q: let it be     Esc: leave", Vector3(0.5, 0.2, 0.4), BOARD + Vector3(0, 0.08, 0.02), Vector3(0, 1.35, 0.52), BOARD + Vector3(0, 0.03, -0.01))
+	post = station("Look over the list", "W S: a name     E: prick it     Q: let it be     Esc: leave", Vector3(0.5, 0.2, 0.4), BOARD + Vector3(0, 0.08, 0.02), Vector3(0, 1.45, 0.4), BOARD + Vector3(0, 0.03, -0.01))
 	post.field_of_view = 48.0
 	post.pressed.connect(_on_pressed)
 	post.began.connect(func() -> void: _show())
@@ -46,6 +46,7 @@ func _ready() -> void:
 	board.rotation.x = deg_to_rad(TILT)
 	box(Vector3(0.4, 0.018, 0.46), Vector3(0, 0.009, 0), "#4a2f1c r0.7", board)
 	box(Vector3(0.35, 0.004, 0.41), Vector3(0, 0.0185, 0), "#38140f r0.35", board)
+	box(Vector3(0.3, 0.17, 0.02), BOARD + Vector3(0, -0.02, -0.17), "#4a2f1c r0.7") # What it leans on.
 	var head := words("THESE MANY", 0.021, Vector3(0, 0.0215, -0.178), Color("c99f86"), "serif_bold", board)
 	head.rotation.x = -PI / 2
 	for i: int in NAMES.size():

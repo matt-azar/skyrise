@@ -7,7 +7,7 @@ extends Prop
 enum { TAKEN = 1, FRIENDS = 2 }
 
 const FAR := preload("res://game/props/rome/field_far.gdshader")
-const WALL := 3.02 # To the painted hills.
+const WALL := 2.85 # Just short of the painted hills.
 const EYE := Vector3(0.3, 1.3, 0)
 const LOW := -0.56 # Where the riders are, from the hilltop.
 const RIDE := 6.5

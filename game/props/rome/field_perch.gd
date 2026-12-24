@@ -27,6 +27,8 @@ func _ready() -> void:
 		bird.position = Vector3(-0.3 + i * 0.62, BAR + 0.018, 0)
 		bird.rotation.y = 0.5 - i * 1.3
 		add_child(bird)
+		for node: Node in bird.find_children("*", "MeshInstance3D", true, false):
+			(node as MeshInstance3D).material_override = Blocks.material("#101016 r0.4")
 		Blocks.light_from_probes(bird)
 		_ravens.append(bird)
 	_handle = handle("Put out meat for the eagles", Vector3(0.5, 0.35, 0.4), Vector3(0, 1.05, 0.2), _on_used)

@@ -46,6 +46,13 @@ func _key(number: int) -> void:
 		await get_tree().process_frame
 
 
+## Leaves a station and waits for the camera to come back to the player.
+func _step_away() -> void:
+	await press(&"leave")
+	check(game.player.station == null, "still at the station")
+	await wait_until(func() -> bool: return game.player._station_blend <= 0.0, 5.0, "the camera to come back")
+
+
 ## JSON turns whole numbers into fractions, and the save goes through it.
 func _saved(prop: Prop) -> Dictionary:
 	return JSON.parse_string(JSON.stringify(prop.call(&"capture"))) as Dictionary
@@ -114,15 +121,14 @@ func test_rome_field_battle_is_fought() -> void:
 	check(_rome().has_played("5.2"), "the scene was not marked")
 	check(_rome().memory.has("philippi"), "nobody remembers who won")
 	await wait_until(func() -> bool: return not table.is_busy(), 5.0, "the last line")
-	await press(&"leave")
-	check(game.player.station == null, "still at the table")
+	await _step_away()
 	await _stand(table, Vector3(0, 0, -1.35))
 	await use(table.posts[1], "the north side of the table")
 	equal(table.side, 1, "the side")
 	equal(table.battle.over, RomeFieldBattle.End.NONE as int, "a new battle")
 	await wait_until(func() -> bool: return not table.is_busy(), 60.0, "Brutus to go first")
 	equal(table.battle.turn, 1, "whose hour it is")
-	await press(&"leave")
+	await _step_away()
 
 
 func test_rome_field_parley() -> void:
@@ -140,7 +146,7 @@ func test_rome_field_parley() -> void:
 	parley.ahead = 0
 	parley.restore(state)
 	equal(parley.ahead, 3, "paces after loading")
-	await press(&"leave")
+	await _step_away()
 
 
 func test_rome_field_list_and_errand() -> void:
@@ -154,7 +160,7 @@ func test_rome_field_list_and_errand() -> void:
 	equal(tent.fates.count(1), 1, "names pricked")
 	equal(tent.fates.count(0), 0, "names left")
 	check(_rome().has_played("4.1"), "the scene was not marked")
-	await press(&"leave")
+	await _step_away()
 	await _stand(tent, Vector3(0.5, 0, 0.8))
 	await use(_handle(tent, "Ask what Lepidus is for"), "the errand")
 	equal(tent.errand, 1, "the errand")
@@ -195,7 +201,7 @@ func test_rome_field_hill() -> void:
 	await _key(2)
 	equal(lookout.told, RomeFieldLookout.FRIENDS as int, "the report")
 	check(_rome().has_played("5.3"), "the scene was not marked")
-	await press(&"leave")
+	await _step_away()
 	var stone := _prop("FieldCassius") as RomeFieldCassius
 	check(stone.came, "no wreath came")
 	await _stand(stone, Vector3(0.35, 0, 0.95))
@@ -234,7 +240,7 @@ func test_rome_field_torches() -> void:
 	night.best = 0
 	night.restore(state)
 	equal(night.best, best, "torches after loading")
-	await press(&"leave")
+	await _step_away()
 
 
 func test_rome_field_rock() -> void:

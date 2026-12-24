@@ -15,6 +15,7 @@ const SLAB_SIZE := Vector3(1.95, 0.5, 0.72)
 const EARTH := Vector3(-1.42, 0, -2.75)
 const FIRE := Vector3(0, 0.05, 1.25)
 const SWORD := Vector3(0.05, 0.5, -0.5)
+const PALE := "#d6cab0 r0.95"
 const CLOTHS := Vector3(1.75, 0.44, -1.5)
 ## Who, where to ask them, and what is said there without the sword.
 const FRIENDS: Array[Array] = [
@@ -54,7 +55,7 @@ func _ready() -> void:
 		var at := CLOTHS + Vector3(-0.16 + 0.34 * i, 0, 0)
 		var fold := pivot(at)
 		for k: int in 3:
-			rounded(Vector3(0.28 - k * 0.012, 0.028, 0.3 - k * 0.01), 0.012, Vector3(0, 0.014 + k * 0.027, 0), "rome_canvas" if i == 0 else "rome_crimson", fold)
+			rounded(Vector3(0.28 - k * 0.012, 0.028, 0.3 - k * 0.01), 0.012, Vector3(0, 0.014 + k * 0.027, 0), PALE if i == 0 else "rome_crimson", fold)
 		_folds.append(fold)
 		_fold_handles.append(handle("Take the %s cloth" % ["pale", "crimson"][i], Vector3(0.3, 0.18, 0.34), at + Vector3(0, 0.06, 0), _on_cloth.bind(i)))
 		var drape := part(_drape_mesh(i), SLAB)
@@ -115,7 +116,7 @@ func _drape_mesh(which: int) -> Mesh:
 	const DEEP := 26
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var half := Vector2(SLAB_SIZE.x / 2.0 + 0.012, SLAB_SIZE.z / 2.0 + 0.012)
+	var half := Vector2(SLAB_SIZE.x / 2.0 + 0.035, SLAB_SIZE.z / 2.0 + 0.035)
 	for j: int in DEEP + 1:
 		for i: int in ACROSS + 1:
 			var x := (float(i) / ACROSS - 0.5) * 2.0 * (half.x + 0.26)
@@ -124,7 +125,7 @@ func _drape_mesh(which: int) -> Mesh:
 			var drop := maxf(over.x, over.y) + minf(over.x, over.y) * 0.35
 			var fold := sin(x * 17.0 + z * 3.0) * 0.5 + sin(z * 21.0 - x * 4.0) * 0.5
 			var out := minf(drop, 0.12) * 0.22 * (1.0 + fold)
-			var at := Vector3(clampf(x, -half.x, half.x), SLAB_SIZE.y + 0.008 - drop + 0.004 * sin(x * 9.0 + z * 5.0), clampf(z, -half.y, half.y))
+			var at := Vector3(clampf(x, -half.x, half.x), SLAB_SIZE.y + 0.014 - drop + 0.004 * sin(x * 9.0 + z * 5.0), clampf(z, -half.y, half.y))
 			at.x += signf(x) * out * float(over.x > 0.0)
 			at.z += signf(z) * out * float(over.y > 0.0)
 			tool.set_uv(Vector2(float(i) / ACROSS, float(j) / DEEP))
@@ -136,7 +137,7 @@ func _drape_mesh(which: int) -> Mesh:
 				tool.add_index(corner)
 	tool.generate_normals()
 	var mesh := tool.commit()
-	mesh.surface_set_material(0, Blocks.material("rome_canvas" if which == 0 else "rome_crimson"))
+	mesh.surface_set_material(0, Blocks.material(PALE if which == 0 else "rome_crimson"))
 	return mesh
 
 
@@ -254,7 +255,7 @@ func _on_cloth(player: Player, which: int) -> void:
 	var id := ["pale", "crimson"][which] as String
 	var held := Held.new(StringName(id + "_cloth"), id.capitalize() + " cloth", Vector3(0.28, 0.09, 0.3))
 	for k: int in 3:
-		rounded(Vector3(0.28, 0.028, 0.3), 0.012, Vector3(0, 0.014 + k * 0.027, 0), "rome_canvas" if which == 0 else "rome_crimson", held)
+		rounded(Vector3(0.28, 0.028, 0.3), 0.012, Vector3(0, 0.014 + k * 0.027, 0), PALE if which == 0 else "rome_crimson", held)
 	held.pose = Transform3D(Basis.IDENTITY, Vector3(0.05, -0.36, -0.55))
 	Hands.of(player).take(held)
 	sound("rome_field_cloth", CLOTHS, -8.0)

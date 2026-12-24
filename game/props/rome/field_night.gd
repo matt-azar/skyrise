@@ -150,7 +150,7 @@ func _walk(torch: Torch, i: int, delta: float) -> void:
 	var far := Vector3(torch.x, 0.98 + 0.12 * sin(torch.x * 2.3 + i), WALL + 0.1)
 	var here := Vector3(home, 1.22 + 0.06 * (i % 2), -2.1 - 0.25 * (i % 3))
 	torch.node.position = far.lerp(here, torch.near) + Vector3(0, 0.012 * absf(sin(_clock * 5.0 + i)), 0)
-	torch.node.scale = Vector3.ONE * lerpf(0.75, 2.0, torch.near)
+	torch.node.scale = Vector3.ONE * lerpf(1.35, 2.0, torch.near)
 	torch.node.visible = torch.x > WEST or _over
 
 

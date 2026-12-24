@@ -55,14 +55,14 @@ func _ready() -> void:
 	_make_marks()
 	for i: int in 2:
 		var far := 1.0 if i == 0 else -1.0
-		var post := station("Fight for " + NAMES[i], HINT, Vector3(1.5, 0.35, 0.28), Vector3(0, 0.9, 0.62 * far), Vector3(0, 1.86, 1.02 * far), Vector3(0, 0.72, 0.03 * far))
+		var post := station("Fight for " + NAMES[i], HINT, Vector3(1.5, 0.35, 0.28), Vector3(0, 0.9, 0.62 * far), Vector3(0, 1.86, 1.02 * far), Vector3(0, 0.72, 0.235 * far))
 		post.name = "South" if i == 0 else "North"
 		if i == 1: # Turned to face whoever stands there.
 			var view := post.view.global_transform
 			post.rotation.y = PI
 			post.view.global_transform = view
 		post.wants_mouse = true
-		post.field_of_view = 52.0
+		post.field_of_view = 54.0
 		post.began.connect(_begin.bind(i))
 		post.finished.connect(_leave)
 		post.pressed.connect(_on_pressed)
@@ -119,14 +119,14 @@ func _shape_land() -> void:
 			var z := (float(j) / FINE - RomeFieldBattle.DEEP / 2.0) * CELL
 			var color := Color("6d6a3c").lerp(Color("85784a"), 0.5 + 0.5 * sin(x * 31.0 + sin(z * 23.0) * 2.0) * cos(z * 27.0))
 			var up := land(x, z)
-			color = color.lerp(Color("a08a58"), smoothstep(0.012, 0.045, up))
+			color = color.lerp(Color("8d7a4a"), smoothstep(0.014, 0.05, up))
 			for wet: Vector2i in RomeFieldBattle.MARSH:
 				var away := Vector2(x - (wet.x - 4) * CELL, z - (3 - wet.y) * CELL).length() / CELL
 				color = color.lerp(Color("2f4a4c"), 0.85 * smoothstep(0.72, 0.5, away + 0.06 * sin(x * 90.0) * sin(z * 80.0)))
 			for column: int in [2, 6]: # The roads between the camps.
 				color = color.lerp(Color("a3885f"), 0.6 * smoothstep(0.022, 0.01, absf(x - (column - 4) * CELL - sin(z * 6.0) * 0.012)))
 			if i % FINE == 0 or j % FINE == 0:
-				color = color.darkened(0.32)
+				color = color.darkened(0.2)
 			tool.set_color(color)
 			tool.set_normal(Vector3(land(x - 0.01, z) - land(x + 0.01, z), 0.02, land(x, z - 0.01) - land(x, z + 0.01)).normalized())
 			tool.add_vertex(Vector3(x, TOP + up, z))

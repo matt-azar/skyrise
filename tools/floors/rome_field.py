@@ -362,5 +362,5 @@ def used(name, node, **k):
 VIEWS = [
     view("arrival", 0, 2.3, 180, -8), view("east", 7.4, 10.5, 290, -4), view("back", 6.5, 11.5, 40, -4), view("tent", -3.6, 10.4, 172, -6), view("parley", 14, 14.3, 0, -3), view("rock", 14.4, 4.0, 318, -14), view("hill", 12.2, -4.4, 325, 2),
     view("top", 15.2, -8.8, 325, -18), view("under", 11.6, -5.6, 25, -4), view("perch", -3.2, 9.2, 48, -6), view("cart", 4.6, 5.0, 340, -14), view("stones", 17.2, 6.6, 2, -22), view("sword", 16.2, 1.6, 340, -38), view("wax", -4.1, 12.6, 180, -35), view("summit", 15.9, -10.4, 130, -30), view("table", 2.7, 10.3, 35, -26), view("slab", 14.7, -3.6, 215, -20),
-    used("use_south", "FieldTable/South"), used("use_north", "FieldTable/North"), used("use_parley", "FieldParley/Station"), used("use_tent", "FieldTent/Station"), used("use_lookout", "FieldLookout/Station"), used("use_night", "FieldNight/Station"),
+    used("use_south", "FieldTable/South", fov=54), used("use_north", "FieldTable/North", fov=54), used("use_parley", "FieldParley/Station", fov=55), used("use_tent", "FieldTent/Station", fov=48), used("use_lookout", "FieldLookout/Station", fov=21), used("use_night", "FieldNight/Station", fov=58),
 ]

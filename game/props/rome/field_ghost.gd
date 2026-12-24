@@ -21,8 +21,16 @@ func _ready() -> void:
 	_mantle.position = HANGS
 	_mantle.visible = false
 	add_child(_mantle)
+	# The bough it hangs from, back to the trunk.
+	tube([Vector3(-0.42, 2.0, 0.0), Vector3(0.05, 1.985, 0.0), Vector3(0.34, 1.96, -0.03), Vector3(0.42, 1.8, -0.2), to_local(trunk())], 0.02, "#2c2119 r1")
 	_voice = Voice.add_to(self, Vector3(0, 1.6, 0))
 	remember()
+
+
+## Where the bough leaves the dead tree standing beside it.
+func trunk() -> Vector3:
+	var tree := get_parent().get_node_or_null(^"FieldRockTree") as Node3D
+	return to_global(Vector3(0.3, 1.6, -0.35)) if tree == null else tree.global_position + Vector3.UP * 1.55
 
 
 func capture() -> Dictionary:
