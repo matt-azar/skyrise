@@ -4,6 +4,7 @@
   "height": 3.4,
   "underground": true,
   "walls_hide": true,
+  "light_detail": 0.75,
   "rooms": [
     {"id": "ticket_hall", "rect": [-14, 1.3, 14, 13], "floor": "subway_hex", "ceiling": "#b9ab8d r0.9", "height": 5.2},
     {"id": "gallery", "rect": [-14, 13, 14, 17], "floor": "subway_hex", "ceiling": "#b9ab8d r0.9", "height": 3.4},
