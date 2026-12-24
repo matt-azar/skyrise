@@ -317,14 +317,25 @@ def ghost():
     quads = quads[(quads >= 0).all(1)]
     mesh = trimesh.Trimesh(p, np.concatenate([quads[:, [0, 2, 1]], quads[:, [0, 3, 2]]]), process=False)
     trimesh.smoothing.filter_taubin(mesh, iterations=6)
+    # Drawn in to a person's height and shoulders, or the cloth stands off like a bell.
+    high, wide = mesh.vertices[:, 1], np.hypot(mesh.vertices[:, 0], mesh.vertices[:, 2])
+    bands = np.linspace(high.min(), high.max(), 40)
+    mean = np.array([np.average(wide, weights=np.exp(-((high - at) / 0.05) ** 2) + 1e-9) for at in bands])
+    figure = np.interp(bands, [0, 0.5, 0.95, 1.2, 1.4, 1.5, 1.57, 1.68, 1.8], [0.33, 0.27, 0.225, 0.215, 0.21, 0.155, 0.095, 0.1, 0.05])
+    draw = 1 + 0.88 * (np.minimum(figure / np.maximum(mean, 1e-3), 1) - 1)
+    pull = np.interp(high, bands, draw)[:, None]
+    mesh.vertices[:, [0, 2]] = mesh.vertices[:, [0, 2]] * pull * np.stack([1 + 0.16 * np.exp(-((high - 1.36) / 0.16) ** 2), 0 * high + 0.92], 1)
+    print("height", high.min(), high.max(), "radii", mean[::6].round(2))
     smooth = mesh.copy()
     trimesh.smoothing.filter_laplacian(smooth, iterations=14)
     depth = ((smooth.vertices - mesh.vertices) * mesh.vertex_normals).sum(1)
     shade = np.clip(1 - depth * 55, 0.4, 1.1)
     reach = np.hypot(flat[:, 0], flat[:, 1] * 0.92) + 0.03 * np.sin(np.arctan2(flat[:, 1], flat[:, 0]) * 5)
-    mantle = np.clip((1.02 - reach) / 0.02, 0, 1)
+    around = np.abs(np.arctan2(mesh.vertices[:, 0], mesh.vertices[:, 2])) + 0.05 * np.sin(high * 9) # 0 in front, where it falls open.
+    open_ = 0.16 + 0.75 * np.clip((1.3 - high) / 1.3, 0, 1)
+    mantle = np.clip((1.42 - reach) / 0.02, 0, 1) * np.where(high < 1.3, np.clip((around - open_) / 0.05, 0, 1), 1)
     v = mesh.vertices + mesh.vertex_normals * (mantle * 0.012)[:, None]
-    color = np.array(statues.MARBLE) * (1 - mantle)[:, None] + np.array((0.21, 0.012, 0.016)) * mantle[:, None]
+    color = np.array(statues.MARBLE) * (1 - mantle)[:, None] + np.array((0.085, 0.005, 0.008)) * mantle[:, None]
     for x, z in ((0.3, 0.42), (-0.22, 0.52), (0.46, 0.2), (0.05, 0.66), (-0.42, 0.33), (0.2, 0.75), (-0.1, 0.36)): # "See what a rent the envious Casca made."
         gap = np.hypot((flat[:, 0] - x) * 1.0, (flat[:, 1] - z) * 0.36)
         color *= np.clip((gap - 0.007) / 0.012, 0.05, 1)[:, None]
@@ -346,7 +357,7 @@ MADE = {
     "heap_long": lambda: write("heap_long", heap([(-0.6, 0, 0.7, 0.5, 0.85), (0.15, -0.05, 0.6, 0.55, 1.15), (0.8, 0.05, 0.5, 0.45, 0.6)], 2.7, 1.25, OLD, 1)),
     "heap_square": lambda: write("heap_square", heap([(-0.15, -0.1, 0.6, 0.55, 0.95), (0.25, 0.15, 0.5, 0.4, 0.55)], 1.6, 1.35, LINEN, 4)),
     "vexillum": lambda: write("vexillum", vexillum(), light=3), "gown": lambda: write("gown", gown(), light=3),
-    "tunic": lambda: write("tunic", garment(0.0, -0.78, 0.2, 0.3, 9, (0.22, 0.09, 0.06), (0.07, 0.045, 0.03), 0.7), light=3),
+    "tunic": lambda: write("tunic", garment(0.0, -0.78, 0.2, 0.3, 9, (0.15, 0.028, 0.024), (0.05, 0.03, 0.02), 0.7), light=3),
     "scutum": lambda: write("scutum", scutum(), "shield", light=3),
     "ghost": lambda: write("ghost", ghost(), "ghost", light=3),
 }

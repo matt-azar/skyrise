@@ -10,7 +10,7 @@ const TUNE: Array[int] = [0, 8, 6, 1, 10, 8, 2, 9, 7, 3, 8, 5, 0, 6, 8, 2, 11, 9
 const HINT := "[A]–[K] and [Z]–[V]  Pluck the strings. Gold is the next.      [Esc]  Put it down"
 const FALSE_HINT := "Red strings are false. Pluck one, then turn its peg with [↑] [↓]      [Esc]  Put it down"
 const LONG := 0.7
-const BRIDGE := 0.16
+const BRIDGE := 0.12
 const TRUE_ENOUGH := 0.07 # Semitones.
 
 var asleep := false
@@ -64,23 +64,31 @@ func _ready() -> void:
 ## The soundboard faces +Z, the neck points to -X and the bass strings lie lowest.
 func _build() -> void:
 	_lute = pivot(Vector3.ZERO)
-	var spruce := "#b58a52 r0.45"
+	var spruce := "#a58a62 r0.45"
 	var walnut := "#4a2a18 r0.35"
 	var pear := PackedVector2Array()
 	for i: int in 36:
 		var a := TAU * i / 36.0
-		pear.append(Vector2(cos(a) * 0.225 - 0.01, sin(a) * 0.165 * (1.0 if cos(a) > 0.0 else 1.0 - 0.42 * cos(a) * cos(a))))
+		pear.append(Vector2(cos(a) * 0.225 - 0.01, sin(a) * 0.185 * (1.0 if cos(a) > 0.0 else 1.0 - 0.42 * cos(a) * cos(a))))
 	var bowl := PackedVector2Array()
 	for i: int in 9:
 		var a := PI / 2.0 * i / 8.0
 		bowl.append(Vector2(sin(a), -cos(a) * 0.145))
 	var parts: Array = [
 		[Shapes.prism(pear, 0.008, Blocks.material(spruce)), RomeCampKit.put(Vector3(0, 0, -0.004))],
-		[Shapes.lathe(bowl, Blocks.material(walnut), 22, Vector2(0.22, 0.15)), RomeCampKit.put(Vector3(-0.01, 0, -0.004), Vector3(90, 0, 0))],
+		[Shapes.lathe(bowl, Blocks.material(walnut), 22, Vector2(0.22, 0.17)), RomeCampKit.put(Vector3(-0.01, 0, -0.004), Vector3(90, 0, 0))],
 		[Blocks.box_mesh(Vector3(0.36, 0.1, 0.022), walnut), RomeCampKit.put(Vector3(-0.375, 0, -0.008))],
 		[Blocks.box_mesh(Vector3(0.012, 0.104, 0.01), "#cfc2a0 r0.5"), RomeCampKit.put(Vector3(-0.545, 0, 0.006))],
 		[Blocks.box_mesh(Vector3(0.17, 0.075, 0.02), walnut), RomeCampKit.put(Vector3(-0.58, 0, -0.085), Vector3(0, -68, 0))],
-		[Blocks.box_mesh(Vector3(0.016, 0.158, 0.012), walnut), RomeCampKit.put(Vector3(BRIDGE + 0.01, 0, 0.004))]]
+		[Blocks.box_mesh(Vector3(0.016, 0.222, 0.012), walnut), RomeCampKit.put(Vector3(BRIDGE + 0.01, 0, 0.004))]]
+	var edge := PackedVector3Array()
+	for i: int in 37:
+		edge.append(Vector3(pear[i % 36].x, pear[i % 36].y, 0.001))
+	parts.append([Shapes.tube(edge, 0.004, Blocks.material(walnut), 5), RomeCampKit.put(Vector3.ZERO)])
+	for i: int in 9: # The grain
+		var y := (i - 4) * 0.036
+		var half := 0.215 * sqrt(1.0 - pow(y / 0.185, 2.0)) - 0.012
+		parts.append([Blocks.box_mesh(Vector3(half * 1.4, 0.0012, 0.001), "#8a7048 r0.5"), RomeCampKit.put(Vector3(half * 0.22, y, 0.0002))])
 	for i: int in 6: # A rose cut in the wood: rings and spokes over the dark.
 		var a := TAU * i / 6.0
 		parts.append([Blocks.box_mesh(Vector3(0.05, 0.0035, 0.002), spruce), RomeCampKit.put(Vector3(-0.045, 0, 0.0022), Vector3(0, 0, rad_to_deg(a) / 2.0))])
@@ -98,8 +106,8 @@ func _build() -> void:
 	hole.rotation.x = PI / 2.0
 	part(RomeCampKit.merge(parts), Vector3.ZERO, _lute)
 	for i: int in 12:
-		var low := (i - 5.5) * 0.0125
-		var high := (i - 5.5) * 0.0075
+		var low := (i - 5.5) * 0.0185
+		var high := (i - 5.5) * 0.0082
 		var from := Vector3(BRIDGE, low, 0.013)
 		var to := Vector3(-0.545, high, 0.0125)
 		var thick := 0.0021 if i < 4 else 0.0015
@@ -107,7 +115,7 @@ func _build() -> void:
 		string.rotation.z = atan2(from.y - to.y, from.x - to.x)
 		string.visibility_range_end = SMALL_REACH
 		_strings.append(string)
-		var label := words(NAMES[i], 0.0125, Vector3(BRIDGE + 0.032 + 0.014 * (i % 2), low, 0.006), Color("2a170c"), "bold", _lute)
+		var label := words(NAMES[i], 0.02, Vector3(BRIDGE + 0.03 + 0.021 * (i % 2), low, 0.006), Color("2a170c"), "bold", _lute)
 		label.visible = false
 		_labels.append(label)
 	_lute.transform = _lying
@@ -130,7 +138,7 @@ func _begin() -> void:
 
 
 func _held() -> Transform3D:
-	return global_transform.affine_inverse() * _station.view.global_transform * Transform3D(Basis.IDENTITY, Vector3(0.13, -0.03, -0.5))
+	return global_transform.affine_inverse() * _station.view.global_transform * Transform3D(Basis.IDENTITY, Vector3(0.12, -0.02, -0.43))
 
 
 func _move(to: Transform3D, seconds: float) -> void:
@@ -226,7 +234,7 @@ func _paint(playing := true) -> void:
 		var next := playing and _labels[i].visible and step < TUNE.size() and TUNE[step] == i
 		_strings[i].material_override = _gold if next else _red if detuned[i] != 0.0 and _labels[i].visible else _plain
 		_labels[i].modulate = Color("8a1a08") if next else Color("2a170c")
-		_labels[i].pixel_size = (0.017 if next else 0.0125) / 64.0
+		_labels[i].pixel_size = (0.028 if next else 0.02) / 64.0
 
 
 func _process(delta: float) -> void:

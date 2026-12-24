@@ -11,8 +11,9 @@ const PAGE := Vector2(0.17, 0.235)
 const LEAF := 3 # The spread with its corner turned down, counted from 0.
 const READING := "[A] [D]  Turn the leaves      [W]  Look up      [Esc]  Stand up"
 const LOOKING := "[S]  Look down at the page      [Esc]  Stand up"
-const BED := Transform3D(Basis(Vector3.RIGHT, 0.36), Vector3(0, 0.795, 0.02)) # Where the book lies.
+const BED := Transform3D(Basis(Vector3.RIGHT, -0.36), Vector3(0, 0.8, 0.0)) # Where the book lies.
 const EYE := Vector3(0, 1.24, -0.6)
+const CLOSE := Vector3(0, 1.1, -0.115) # Bent over the page.
 const FLAME := Vector3(-0.29, 0.945, 0.08)
 ## Where it stands, each time nearer. From here, toward the door of the tent.
 const PLACES: Array[Vector3] = [Vector3(-0.62, 0, 5.15), Vector3(-0.35, 0, 3.3), Vector3(-0.12, 0, 1.75)]
@@ -85,7 +86,7 @@ func _ready() -> void:
 	_its.earshot = 20.0
 	_boy = Voice.add_to(self, Vector3(1.9, 0.7, 0.4))
 	_make_ghost()
-	_station = station("Sit and read", READING, Vector3(0.62, 0.34, 0.42), Vector3(0.02, 0.86, 0.04), EYE, Vector3(0, 0.79, -0.02))
+	_station = station("Sit and read", READING, Vector3(0.62, 0.34, 0.42), Vector3(0.02, 0.86, 0.04), CLOSE, BED.origin)
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(_begin)
 	_station.finished.connect(_stand_up)
@@ -243,7 +244,7 @@ func is_near() -> bool:
 func _process(delta: float) -> void:
 	_gaze = move_toward(_gaze, 1.0 if is_up else 0.0, delta / 0.9)
 	var way := smoothstep(0.0, 1.0, _gaze)
-	var down := Transform3D(Basis.looking_at(Vector3(0, 0.79, -0.02) - EYE), EYE)
+	var down := Transform3D(Basis.looking_at(BED.origin - CLOSE), CLOSE)
 	var ahead := Transform3D(Basis.looking_at(Vector3(-0.35, 1.18, 4.0) - EYE), EYE + Vector3(0, 0.05, 0.02))
 	_station.aim(global_transform * down.interpolate_with(ahead, way))
 	if not is_up and spread > LEAF:

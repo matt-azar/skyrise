@@ -9,7 +9,7 @@ from rome_kit import *
 ON = 2 # The storey.
 TX, TZ = -14.8, -9.2 # The middle of Brutus's tent. Its door faces south.
 HIDE, LEATHER, ROPE, BARK = "#5a4030 r0.9", "#4a2f1e r0.7", "#8a7550 r1", "#43331f r1"
-MUD, WATER, HAY = "#2a2019 r1", "#12151b r0.04 m0.2", "#a08548 r1"
+MUD, WATER, HAY = "#5e4330 r0.55", "#22262e r0.05 m0.1", "#6e5d38 r1"
 WOOL, UNDYED = "#77705f r1", "#8f836b r1"
 PARCHMENT, LINEN = "#c9b68c r0.95", "#a89672 r1"
 
@@ -51,6 +51,7 @@ def great_tent():
     for i in range(17):
         x = -3.68 + i * 0.46
         parts += [b(0.44, 0.02, 3.86, x, 0, z, ("#4b3524 r0.85", "#54402c r0.85", "#433021 r0.9")[dice.randrange(3)]) for z in (-1.96, 1.96)]
+    parts.append(b(half * 2 - 0.06, 0.012, deep * 2 - 0.06, 0, 0, 0, "#17100b r1")) # Dark between the boards
     parts += [hit(0.1, 2.1, deep * 2, i * half, 0, 0) for i in (-1, 1)] + [hit(half * 2, 2.6, 0.1, 0, 0, -deep)] + [hit(half - door, 2.6, 0.12, i * (half + door) / 2, 0, deep) for i in (-1, 1)]
     parts += [hit(0.14, 2.5, 0.14, 0, 0, 0)] + [hit(0.1, 2.4, 0.1, x, 0, deep + 1.5) for x in (-1.55, 1.55)]
     return prop(parts, models=[cloth("great_tent")])
@@ -305,7 +306,7 @@ def place():
     props = [
         tent("great_tent", "rome_camp_great_tent", 0, 0), tent("flap", "rome_camp_flap", 0, 4.0), tent("rug", "rome_camp_rug", 0.2, 1.5),
         tent("quarrel", "rome_camp_quarrel", -2.05, 1.5), tent("stool_cassius", "rome_camp_stool", -2.05, 0.72), tent("stool_brutus", "rome_camp_stool", -2.05, 2.3, 180),
-        tent("map", "rome_camp_map", 2.35, 1.5, -90), tent("book", "rome_camp_book", 1.0, -2.3), tent("gown", "rome_camp_gown", 0, 0, 180), tent("lute", "rome_camp_lute", 3.0, -1.6, -90),
+        tent("map", "rome_camp_map", 2.35, 1.5, -90), tent("book", "rome_camp_book", 1.0, -2.3), tent("gown", "rome_camp_gown", 0, -3.88), tent("lute", "rome_camp_lute", 3.0, -1.6, -90),
         tent("bed", "rome_camp_bed", -3.05, -2.45), tent("trunk", "rome_camp_trunk", -3.05, -0.75, 90), tent("cushions_1", "rome_camp_cushions", -0.95, -3.05, 90), tent("cushions_2", "rome_camp_cushions", 2.75, -3.35, -90),
         tent("armor", "rome_camp_armor", 3.3, 3.3, -120), tent("lamp_1", "rome_lamp_stand", -3.3, 0.35), tent("lamp_2", "rome_lamp_stand", 3.35, 0.25), tent("brazier", "rome_brazier", -3.05, 3.15),
         tent("wine", "rome_amphora", -3.35, 2.3, 0), tent("lamp_door", "rome_oil_lamp", 0.62, -2.42, 30, 0.72),
@@ -329,26 +330,26 @@ def place():
         c("drill", "drill", -18.1, 8.5, 90),
         c("watch", "watch", -18.95, 0.1, 90), c("cornu", "cornu", -18.55, -2.7, 90),
         c("post_1", "post", -18.55, 1.25, 90, number=1), c("post_2", "post", -14.3, 12.0, 180, number=2), c("post_3", "post", -8.95, 9.75, -90, number=3), c("post_4", "post", -10.2, -11.7, 90, number=4),
-        paper("camp_orders", -18.82, 0.34, 90, 1.6, "rome_camp/orders", standing=True),
+        paper("camp_orders", -18.82, -0.22, 90, 1.36, "rome_camp/orders", standing=True),
         # The fire
         c("pot", "pot", -11.2, 7.1, 20), c("larder", "larder", -9.35, 7.35, -90), c("log_1", "log", -12.75, 6.7, 84), c("log_2", "log", -11.6, 8.75, 172), c("log_3", "log", -10.9, 5.5, -6), c("wood", "wood", -8.95, 5.95, 90),
         c("dice", "dice", -10.15, 9.35, 0), c("dice_stool", "stool", -10.2, 10.05, 180), c("whetstone", "whetstone", -12.95, 5.1, -90),
         # The soldiers' tents
-        c("tent_open", "tent_open", -12.3, 13.2, 180), c("tent_shut", "tent_shut", -16.4, 13.2, 180), c("cot", "cot", -11.25, 13.5, 180), c("wax", "wax", -13.35, 14.05, 90), c("wax_lamp", "rome_oil_lamp", -13.45, 14.35, 90, 0.48),
+        c("tent_open", "tent_open", -12.3, 12.8, 180), c("tent_shut", "tent_shut", -16.4, 12.8, 180), c("cot", "cot", -11.25, 13.1, 180), c("wax", "wax", -13.35, 13.65, 90), c("wax_lamp", "rome_oil_lamp", -13.45, 13.95, 90, 0.48),
         c("baggage_1", "baggage", -9.4, 13.9, -90), c("baggage_2", "heap_square", -18.8, 13.7, 20), c("baggage_3", "heap_long", -19.0, -5.4, 100), c("baggage_4", "heap_square", -19.1, -10.0, 60),
         paper("camp_kit", -9.35, 13.55, -100, 0.62, "rome_camp/tag"),
         # Pay, the surgeon and the horses
         c("awning_pay", "awning", -8.62, -1.6, -90), c("pay", "pay", -9.45, -1.6, -90), c("chest", "chest", -9.3, -0.3, -90, prompt="Look in the pay chest", lines="Three coins, and the shape of a great many more.|Lint. Honest lint.|The lock is new. It has been guarding the lid.", sound_name="rome_camp_coin"),
-        paper("camp_refusal", -9.55, -2.2, -96, 0.815, "rome_camp/refusal"),
+        paper("camp_refusal", -9.67, -2.3, -96, 0.815, "rome_camp/refusal"),
         c("awning_surgeon", "awning", -8.62, -6.9, -90), c("surgeon", "surgeon", -9.05, -6.9, -90), paper("camp_surgeon_note", -9.05, -7.47, -84, 0.824, "rome_camp/surgeon"),
         c("picket", "picket", -9.6, -13.0, 0), c("saddles", "saddles", -8.98, -9.7, -90, prompt="Pat the saddle", lines="Still warm.|Four horns, one rider, no stirrups. Nobody has thought of stirrups.|A girth buckled one hole tighter than yesterday. Oats are short.", sound_name="rome_camp_leather"),
     ]
     lights = [
         glow("camp_tent_quarrel", TX - 1.9, TZ + 1.4, 1.75, 0.85, 4.2), glow("camp_tent_map", TX + 2.2, TZ + 0.7, 1.9, 0.8, 4.2), glow("camp_tent_book", TX + 0.9, TZ - 2.2, 1.5, 0.6, 3.6), glow("camp_tent_bed", TX - 2.8, TZ - 1.0, 1.7, 0.5, 3.6),
-        glow("camp_porch", TX, -4.0, 2.0, 0.8, 5), glow("camp_gate", -17.7, -0.4, 1.7, 1.0, 5.5), glow("camp_road", -12.6, 2.6, 2.6, 0.55, 6), glow("camp_road_in", -9.0, 3.0, 2.6, 0.8, 5),
-        glow("camp_drill_1", -15.6, 7.0, 2.7, 0.9, 6), glow("camp_drill_2", -15.6, 10.4, 2.7, 0.7, 5), glow("camp_fire", -11.2, 7.1, 1.35, 1.5, 6.5, "#ff8f42"), glow("camp_lane", -9.0, 11.5, 2.6, 0.7, 5),
-        glow("camp_soldiers", -12.6, 13.6, 1.5, 0.6, 3.2), glow("camp_pay", -9.7, -1.6, 2.0, 0.85, 4.5), glow("camp_surgeon", -9.4, -6.9, 1.9, 0.85, 4.5), glow("camp_picket", -9.7, -11.2, 2.0, 0.7, 4.5),
-        Lt("camp_moon", -14, -0.6, 3.6, (0.2, 0.2), 0.5, 9, MOON, panel=False), Lt("camp_moon_south", -16, 9, 3.6, (0.2, 0.2), 0.5, 8, MOON, panel=False),
+        glow("camp_porch", TX, -4.0, 2.0, 0.5, 5), glow("camp_gate", -17.7, -0.4, 1.7, 0.65, 5.5), glow("camp_road", -12.6, 2.6, 2.6, 0.25, 6), glow("camp_road_in", -9.0, 3.0, 2.6, 0.55, 5),
+        glow("camp_drill_1", -15.6, 7.0, 2.7, 0.45, 6), glow("camp_drill_2", -15.6, 10.4, 2.7, 0.35, 5), glow("camp_fire", -11.2, 7.1, 1.35, 1.2, 6.5, "#ff8f42"), glow("camp_lane", -9.0, 11.5, 2.6, 0.5, 5),
+        glow("camp_soldiers", -12.6, 13.2, 1.5, 0.6, 3.2), glow("camp_pay", -9.7, -1.6, 2.0, 0.85, 4.5), glow("camp_surgeon", -9.4, -6.9, 1.9, 0.85, 4.5), glow("camp_picket", -9.7, -11.2, 2.0, 0.7, 4.5),
+        Lt("camp_moon", -14, -0.6, 3.6, (0.2, 0.2), 0.7, 10, MOON, panel=False), Lt("camp_moon_south", -16, 9, 3.6, (0.2, 0.2), 0.7, 10, MOON, panel=False),
     ]
     props += [torch(f"camp_torch_{i}", x, z, yaw, 2.0) for i, (x, z, yaw) in enumerate(((-8.36, 1.55, -90), (-8.36, 4.45, -90), (-8.36, 10.05, -90), (-8.36, 12.95, -90)))]
     for q in props:
@@ -367,8 +368,8 @@ def using(name, prop_, path="Station"):
 
 VIEWS = [
     view("road", -8.6, 3.0, 90), view("yard", -9.4, 4.6, 40, 0), view("tent_front", TX + 0.4, 0.4, 0, 3), view("tent_door", TX + 0.3, TZ + 3.2, 20, -4), view("tent_back", TX + 0.9, TZ - 3.0, 195, -6), view("tent_east", TX - 1.4, TZ + 0.2, -75, -8), view("tent_bed", TX + 1.3, TZ + 0.4, 55, -12),
-    view("fire", -13.9, 9.9, -40, -12), view("lane", -9.0, 11.4, 100, 0), view("drill", -13.2, 8.4, 90, -4), view("gate", -15.4, 1.4, 78, -2), view("soldier", -12.4, 11.6, 190, -12), view("soldier_in", -12.3, 12.6, 200, -22), view("pay", -11.6, -1.4, -90, -12), view("surgeon", -10.2, -5.0, -25, -10),
+    view("fire", -13.9, 9.9, -40, -12), view("lane", -9.0, 11.4, 100, 0), view("drill", -13.2, 8.4, 90, -4), view("gate", -15.4, 1.4, 78, -2), view("soldier", -12.4, 11.2, 190, -12), view("soldier_in", -12.3, 12.2, 200, -22), view("pay", -11.6, -1.4, -90, -12), view("surgeon", -10.2, -5.0, -25, -10),
     view("horses", -9.7, -9.9, 2, -6), view("larder", -10.5, 6.6, -120, -25),
     using("quarrel", "CampQuarrel"), using("map", "CampMap"), using("book", "CampBook"), using("lute", "CampLute"), using("drill_use", "CampDrill"), using("cornu", "CampCornu"), using("dice", "CampDice"), using("whetstone", "CampWhetstone"), using("wax", "CampWax"), using("pay_use", "CampPay"), using("watch", "CampWatch"),
-    view("surgeon_close", -9.75, -6.9, -90, -45), view("gown", TX - 0.5, TZ - 1.4, 200, -10),
+    view("surgeon_close", -9.75, -6.9, -90, -45), view("gown", TX + 0.5, TZ - 2.2, 15, -10),
 ]

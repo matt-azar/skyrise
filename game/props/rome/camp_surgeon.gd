@@ -39,7 +39,7 @@ func _ready() -> void:
 
 
 func _shape(at: Node3D, tool: Array) -> void:
-	var steel := "#a3a8aa r0.25 m0.9"
+	var steel := "#b4b8b8 r0.35 m0.45"
 	var line: Array = tool[2]
 	var from: float = line[0][0]
 	var to: float = line[1][0]
