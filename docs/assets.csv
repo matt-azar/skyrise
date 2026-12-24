@@ -1635,3 +1635,32 @@ art/sounds/haunted_trade_reed_96.ogg,Made by tools/audio/haunted_trade.py,Made f
 art/sounds/haunted_trade_flute_96.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
 art/sounds/haunted_trade_reed_100.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
 art/sounds/haunted_trade_flute_100.ogg,Made by tools/audio/haunted_trade.py,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_sleep/,"Clock dial, cross-stitch sampler, faces, veil and handprints",tools/assets/haunted_sleep.py,This project,Own work
+art/pictures/haunted/sleep_adelaide_old.jpg,"Portrait of a Lady, 1870–79",https://www.artic.edu/artworks/59779,Adolphe Joseph Thomas Monticelli,CC0
+art/pictures/haunted/sleep_adelaide_young.jpg,"Young Woman in Black, 1902",https://www.artic.edu/artworks/64489,Robert Henri,CC0
+art/pictures/haunted/sleep_guest_dog.jpg,"Portrait of a Lady with a Dog, 1885",https://www.artic.edu/artworks/20697,Eugène Carrière,CC0
+art/pictures/haunted/sleep_guest_captain.jpg,"Portrait of an ""Old Sea Captain"", early 1900s",https://clevelandart.org/art/1915.87,Samuel Isham,CC0
+art/pictures/haunted/sleep_guest_scott.jpg,"Portrait of Genio C. Scott, 1859",https://clevelandart.org/art/1965.475,Eastman Johnson,CC0
+art/pictures/haunted/sleep_guest_reader.jpg,"The Young Eastern Woman, 1838",https://clevelandart.org/art/1991.163,Friedrich Amerling,CC0
+art/sounds/haunted_sleep_buttons.ogg,Buttons in a drawer (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_sleep_chirp.ogg,Bird that is not there (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_sleep_crackle.ogg,Small fire crackling (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_sleep_creak.ogg,Bed frame creaking (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_sleep_dip.ogg,Mattress sinking (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_sleep_hands.ogg,Clock hands turned (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_sleep_knob.ogg,Door knob tried (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_sleep_moths.ogg,Moths leaving (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_sleep_needle.ogg,Needle through linen (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_sleep_prick.ogg,Finger pricked (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_sleep_shears.ogg,Shears (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_sleep_sigh.ogg,Old lady's sigh (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_sleep_step.ogg,Slow step in a hall (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_sleep_strike.ogg,Mantel clock striking (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_sleep_tape.ogg,Tape measure pulled (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_sleep_thread.ogg,Thread pulled tight (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_sleep_wind.ogg,Clock wound (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_sleep_breath.ogg,Linen breathing (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_sleep_cylinder.ogg,Phonograph cylinder hiss (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_sleep_tick.ogg,Mantel clock ticking (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_sleep_treadle.ogg,Treadle sewing machine (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_sleep_wheel.ogg,Spinning wheel (made by tools/audio/haunted_sleep.py),Made for Skyrise,Skyrise,Own work
