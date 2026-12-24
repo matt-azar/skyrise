@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c2730c2db542a8f234a3c6c98588bdb4 as 6bfdfc23be1011c9da00b29632abc46d
+
+[ext_resource type="Script" path="res://game/props/haunted/sleep/hairbrush.gd" id="ext_1"]
+
+[node name="HauntedSleepHairbrush" type="StaticBody3D" unique_id=401550526]
+script = ExtResource("ext_1")

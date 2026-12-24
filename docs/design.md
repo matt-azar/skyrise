@@ -25,7 +25,8 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 13 | TV studio, two storeys | Read the news, work cameras, switch the show, light the set, win a quiz, puppets, sound effects, tapes, a satellite dish |
 | 14 | Amusement park, Cloud Pier (four stories) | Drive the bumper cars, ride a wooden coaster, a wheel, a carousel, airships, teacups, a slide and a boat to the moon, eleven games for prize tickets, a fun house, snacks to make |
 | 15 | Suite for One | A dinner, a bed and a bath that each belong to a later age, a stranded capsule, and the gallery, office, stores and failed attempts of whoever built it |
-| 16 | The basement (nine levels, B1 to B9) | Drive the parked cars, sort parcels and lost things with a forklift, start the building's generator, open a bank vault, live in a fallout shelter, run a subway train, and row through flooded tunnels to the oldest part |
+| 16 | Haunted house, The Merrow House (four stories) | Seven spirits to lay to rest, a seance, a corridor that doesn't end, a bedroom that changes, a crypt and catacombs, a mad laboratory, hide and seek, bell ringing, a toy theater show, and a wake at the end |
+| 17 | The basement (nine levels, B1 to B9) | Drive the parked cars, sort parcels and lost things with a forklift, start the building's generator, open a bank vault, live in a fallout shelter, run a subway train, and row through flooded tunnels to the oldest part |
 | Later | Auditorium | Lighting desk, microphone, slides |
 
 ## Look
@@ -47,6 +48,7 @@ Each floor has one look, and new things on it keep to that.
 | Lobby | A grand 1970s corporate lobby: grey stone, travertine, walnut, brass and cognac leather, with deep green as the accent |
 | Corporate office | Halvorsen Tate, a comfortable firm in decline: navy carpet, warm white walls, walnut slats, black leather, with amber as the accent |
 | Suite for One | An eighteenth-century bedroom from memory: a floor of light, pale green walls, white and gilt, one black slab. Behind the walls, charcoal, raw plaster and work lamps |
+| Haunted house | An undertaker's home of the 1880s that the tower was built around: moth wallpaper in jewel colors, dark wood, gaslight and clapboard under a painted moon. When its spirits rest, the house turns kind |
 
 ## How it fits together
 
@@ -79,6 +81,8 @@ Each floor has one look, and new things on it keep to that.
 **The penthouse.** Levels 80 and 81 are the home of A. Voss, left as it was on the last good night of 1931: walnut, brass, green velvet and warm lamps, around a two-story salon with a stair. Voss counted the city's lit windows every night, from 4,112 down to "1. It is ours." Ivy was expected on Thursday, and every clock stopped at 9:40. The model room is behind a bookcase in the library.
 
 **The radio station.** Halflight 108.3 (level 52) sits just past the end of the dial: walnut, burnt orange, cream and teal, about 1975. `RadioAir` is the station's one signal, with five channels, a desk, a carrier and a monitor in every room, so a record, a caller, a radio play or a theremin all go out the same way. The host, Del Marrow, is only ever a recorded voice, and fills any silence longer than 50 seconds. IVY turns up in the logs and requests, and line 4 was never connected.
+
+**The Lapwing Athletic Club.** Levels 18 to 20 are a private club fitted out in 1974: white walls, with broad stripes that lead from the elevator to each part in its own color. A 25 meter pool and a basketball court stand two storeys high on either side, with a running track round the top of both. The ball, the swimming, the climbing wall and the trampoline are worked by hand. The lobby's board keeps the records. IVY holds most of them. She swims lane two at night and stops at 63 lengths, one short of a mile, and she signs in just above whoever comes next. Otis at the desk, Coach Marrow, Nadia Fenn, Rooster Kehoe, Tomi Okoro and Mr. Abel left the notes.
 
 **The Suite for One.** Level 21 is a room that something built to keep one person comfortable, from things it had seen through windows. `WhiteRoom` holds the visitor's age, which moves on through four ages when the player sleeps, and only while nobody is looking at what changes. At the last one a slab stands at the foot of the bed, and touching it begins the visit again. The mirrors run one age ahead. The gallery behind the largest one has a dial for the age, and past the stores are the makers' three earlier attempts. It is an homage in our own words, props and sounds, and nothing in it comes from a film.
 

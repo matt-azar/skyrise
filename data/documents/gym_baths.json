@@ -1,0 +1,45 @@
+{
+  "rules": {"name": "house rules", "style": "plain", "size": [0.46, 0.6], "accent": "3f8f5f", "pages": [[
+    {"title": "The Baths", "points": 84}, {"line": true},
+    {"text": "1.  Shower first.\n2.  Hot, then cold, then sit down.\n3.  Ten minutes is plenty.\n4.  Towels go in the hamper. From any distance.\n5.  Voices low. The tile repeats everything.\n6.  Leave the water the way you found it, which is wet.", "points": 40},
+    {"gap": 10}, {"small": "Lapwing Athletic Club, since 1974"}]]},
+  "abel": {"name": "Mr. Abel's list", "style": "note", "size": [0.15, 0.2], "pages": [[
+    {"text": "Tonight", "points": 60},
+    {"text": "1. Showers. All off? Listen.\n2. Hair out of drains. Not mine.\n3. Towels, 9.\n4. Puddle at 64. I mop it, I turn round, I mop it. I have stopped minding.\n5. Clocks.", "points": 40}],
+    [{"text": "No. 40 forgets his numbers, so he told me, so now I have to remember them.", "points": 42},
+    {"text": "15 like the high side of the street. 33 like the record. 8 like the ducks were supposed to be.", "points": 42},
+    {"text": "Do not write this down.", "points": 42}]]},
+  "improved": {"name": "card", "style": "note", "size": [0.13, 0.09], "pages": [[
+    {"text": "They gave me this for improving. I had only stopped counting out loud.", "points": 46}]]},
+  "plant": {"name": "note", "style": "note", "size": [0.12, 0.12], "paper": "cfe6c8", "pages": [[
+    {"text": "Gerald.\nWater Tuesdays.\nTalk about sports.", "points": 58}]]},
+  "crossword": {"name": "crossword", "style": "newspaper", "size": [0.18, 0.24], "pages": [[
+    {"title": "Locker Room Crossword No. 88", "points": 42}, {"line": true},
+    {"columns": [["ACROSS", ""], ["1. Months in a year", "TWELVE"], ["4. Bones in the hand", "TWENTY-SEVEN"], ["6. Minutes in a round", "THREE"]]},
+    {"gap": 8}, {"columns": [["DOWN", ""], ["2. Opposite of dry", "WET"], ["3. She is never on time, she is early", "IVY"], ["5. Do this, then cold", "HOT"]]},
+    {"gap": 12}, {"hand": "Finished! All numbers across. That cannot be an accident.", "points": 40, "color": "1f57b8"}]]},
+  "puzzle_prize": {"name": "card", "style": "plain", "size": [0.12, 0.08], "accent": "e4572e", "pages": [[
+    {"title": "Well done.", "points": 80}, {"text": "You read the across clues. Most people try the birthday.", "points": 38}]]},
+  "ducks": {"name": "minutes of the meeting", "style": "typed", "size": [0.15, 0.2], "pages": [[
+    {"title": "Minutes", "points": 50}, {"line": true},
+    {"text": "Present: four.\nOld business: the hot plunge. Agreed, it is hot.\nNew business: one vacancy.\nMotion to float. Carried.", "points": 36}]]},
+  "fish": {"name": "note", "style": "note", "size": [0.13, 0.13], "pages": [[
+    {"text": "He is plastic. You may still say good night.\n  T. Okoro", "points": 54}]]},
+  "letter": {"name": "letter", "style": "letter", "size": [0.16, 0.21], "pages": [[
+    {"text": "Dear Membership,", "points": 40},
+    {"text": "I bought the shoes in January. Every morning I tell myself I will start tomorrow, and every evening I believe it.", "points": 34},
+    {"text": "I would like to keep the locker. It is nice to have somewhere I am about to go.", "points": 34},
+    {"hand": "R. Pell, No. 76", "points": 50}, {"gap": 6},
+    {"small": "Approved. See you tomorrow.  O. Bell"}]]},
+  "ivy": {"name": "card", "style": "plain", "size": [0.13, 0.085], "accent": "3f8f5f", "pages": [[
+    {"small": "LAPWING ATHLETIC CLUB"}, {"title": "Member No. 0064", "points": 58}, {"line": true},
+    {"columns": [["Name", "IVY"], ["Hours", "Nights"], ["Lengths", "63"], ["Expires", ""]]}]]},
+  "hot": {"name": "plunge sign", "style": "plain", "size": [0.3, 0.2], "paper": "3f8f5f", "ink": "f1ece0", "accent": "f1ece0", "pages": [[
+    {"title": "Hot Plunge", "points": 92, "center": true}, {"text": "104 degrees. 3 feet deep.\nJets: green button. They stop by themselves.", "points": 38, "center": true}]]},
+  "cold": {"name": "plunge sign", "style": "plain", "size": [0.3, 0.2], "paper": "1f57b8", "ink": "f1ece0", "accent": "f1ece0", "pages": [[
+    {"title": "Cold Plunge", "points": 92, "center": true}, {"text": "50 degrees. 3 feet deep.\nIt is supposed to feel like that.", "points": 38, "center": true}]]},
+  "sauna": {"name": "sauna sign", "style": "plain", "size": [0.26, 0.2], "paper": "f1ece0", "accent": "e4572e", "pages": [[
+    {"title": "Sauna", "points": 92, "center": true}, {"text": "One ladle at a time.\nThe clock starts when you walk in and stops when you walk out.", "points": 38, "center": true}]]},
+  "lost": {"name": "lost-and-found card", "style": "plain", "size": [0.22, 0.15], "accent": "f2b632", "ink": "1c2b4a", "pages": [[
+    {"title": "Lost and Found", "points": 76, "center": true}, {"text": "Take what is yours. Leave what is not. If you are not sure, take a day.", "points": 40, "center": true}]]}
+}

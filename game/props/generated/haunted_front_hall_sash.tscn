@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0c813a7aeb2bfdbcb1ae1a02ef973e89 as 2c85a85683f27bbe2159a3694cc7e22b
+
+[ext_resource type="Script" path="res://game/props/haunted/front/front_bell_pull.gd" id="ext_1"]
+
+[node name="HauntedFrontHallSash" type="StaticBody3D" unique_id=709559702]
+script = ExtResource("ext_1")

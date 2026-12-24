@@ -1,0 +1,23 @@
+[gd_scene format=3]
+; built from 145e4718a8baef571f6491580b3f5a2f as f00677287f8f3b4485eada91c19e6ab3
+
+[ext_resource type="Script" path="res://game/props/gym/court_bleachers.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_eceb81d5e6"]
+resource_name = "#8d9296 r0.4 m0.8"
+albedo_color = Color(0.5529412, 0.57254905, 0.5882353, 1)
+metallic = 0.8
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(74, 106)
+material = SubResource("paint_eceb81d5e6")
+add_uv2 = true
+size = Vector3(7.04, 1.5, 0.03)
+
+[node name="GymCourtBleachers" type="StaticBody3D" unique_id=420597975]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.02)
+mesh = SubResource("box_1")

@@ -1,0 +1,22 @@
+[gd_scene format=3]
+; built from 4d9529a2811cf5e674d50a083c2c892b as 84c1ea1f38265bdde168e9fa4cd0a9ce
+
+[ext_resource type="Material" path="res://art/materials/haunted_iron.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/haunted/under/gate.gd" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 50)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.089999996, 2.2, 0.089999996)
+
+[node name="HauntedUnderGate" type="StaticBody3D" unique_id=9785340]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.89, 1.1, 0.04)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.89, 1.1, 0.04)
+mesh = SubResource("box_1")

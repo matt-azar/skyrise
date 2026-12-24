@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2fe30f8dba898785787078e60c7b4c10 as 90afd757799fd337fb13503d37ddf35f
+
+[ext_resource type="Script" path="res://game/props/haunted/under/floor_words.gd" id="ext_1"]
+
+[node name="HauntedUnderWords" type="StaticBody3D" unique_id=342391978]
+script = ExtResource("ext_1")

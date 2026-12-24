@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 22f0ae6f8721c5d607ab730c4f89986e as 5b6ad71d0cd1ea37fd21ae553a8d72ea
+
+[ext_resource type="Script" path="res://game/props/haunted/lab/breath.gd" id="ext_1"]
+
+[node name="HauntedLabColdAir" type="StaticBody3D" unique_id=1852676810]
+script = ExtResource("ext_1")

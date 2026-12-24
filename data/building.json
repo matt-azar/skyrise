@@ -18,7 +18,8 @@
     "office": "Corporate Office",
     "radio": "Halflight Radio",
     "greenhouse": "Conservatory",
-    "amusement_park": "Amusement Park"
+    "amusement_park": "Amusement Park",
+    "haunted_house": "Haunted House"
   },
   "stops": [
     { "level": -9, "label": "B9", "name": "The footings", "floor": "basement_deep" },
@@ -45,6 +46,9 @@
     { "level": 15, "label": "15", "name": "Perpetua Galleria", "floor": "mall", "storey": 1 },
     { "level": 16, "label": "16", "name": "Perpetua Galleria", "floor": "mall", "storey": 2 },
     { "level": 17, "label": "17", "name": "Perpetua Galleria", "floor": "mall", "storey": 3 },
+    { "level": 18, "label": "18", "name": "Lapwing Athletic Club", "floor": "gym" },
+    { "level": 19, "label": "19", "name": "Court and Pool", "floor": "gym", "storey": 1 },
+    { "level": 20, "label": "20", "name": "Running Track", "floor": "gym", "storey": 2 },
     { "level": 21, "label": "21", "name": "Suite for One", "floor": "white_room" },
     { "level": 22, "label": "22", "name": "The Evenholm", "floor": "hotel" },
     { "level": 23, "label": "23", "name": "The Evenholm, mezzanine", "floor": "hotel", "storey": 1 },
@@ -63,6 +67,10 @@
     { "level": 58, "label": "58", "name": "Conservatory", "floor": "greenhouse" },
     { "level": 59, "label": "59", "name": "Canopy Walk", "floor": "greenhouse", "storey": 1 },
     { "level": 60, "label": "60", "name": "Moon Garden", "floor": "greenhouse", "storey": 2 },
+    { "level": 65, "label": "65", "name": "The Merrow House, cellar", "floor": "haunted_house" },
+    { "level": 66, "label": "66", "name": "The Merrow House", "floor": "haunted_house", "storey": 1 },
+    { "level": 67, "label": "67", "name": "The Merrow House, upstairs", "floor": "haunted_house", "storey": 2 },
+    { "level": 68, "label": "68", "name": "The Merrow House, attic", "floor": "haunted_house", "storey": 3 },
     { "level": 80, "label": "80", "name": "Penthouse", "floor": "penthouse" },
     { "level": 81, "label": "81", "name": "Penthouse, upstairs", "floor": "penthouse", "storey": 1 }
   ]

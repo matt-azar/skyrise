@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from c2528e36d639f3e621b5323737ba2bb2 as e0080fb5e3e3ffb684c6fe1df77de766
+
+[ext_resource type="Script" path="res://game/props/haunted/sleep/red_thread.gd" id="ext_1"]
+
+[node name="HauntedSleepRedThread" type="StaticBody3D" unique_id=258032713]
+script = ExtResource("ext_1")
+path = PackedFloat32Array()

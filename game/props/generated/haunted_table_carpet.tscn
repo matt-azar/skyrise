@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b175367e716b3e7c55cf4bc813bbd467 as 95ff18fb8dc5727d7d74bb2e8327348f
+
+[ext_resource type="Script" path="res://game/props/haunted/table/carpet.gd" id="ext_1"]
+
+[node name="HauntedTableCarpet" type="StaticBody3D" unique_id=1544324708]
+script = ExtResource("ext_1")

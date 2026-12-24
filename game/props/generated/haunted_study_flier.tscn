@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1aa1fdbbefee0e0401af2a9e17b495cd as 085ab2e2ad2536b82800549bdebd68e8
+
+[ext_resource type="Script" path="res://game/props/haunted/study/flier.gd" id="ext_1"]
+
+[node name="HauntedStudyFlier" type="StaticBody3D" unique_id=968988456]
+script = ExtResource("ext_1")

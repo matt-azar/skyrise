@@ -1,0 +1,24 @@
+[gd_scene format=3]
+; built from 0b10448330bdfda33093494a1936cc40 as ca1925b8ae5acbafed0f198d1f8b6ed5
+
+[ext_resource type="PackedScene" path="res://art/models/haunted_under_heap/haunted_under_heap.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/haunted/under/coal_heap.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(2.3, 0.55, 1.2)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.2, 1.1, 0.7)
+
+[node name="HauntedUnderCoalHeap" type="StaticBody3D" unique_id=1131596408]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0.6)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.35)
+shape = SubResource("box_2")
+
+[node name="HauntedUnderHeap2" parent="." unique_id=796668569 instance=ExtResource("ext_1")]

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from cf978334482ad91348f87e4da0f0ea66 as 65c24899e81b6a92b24f3fe5156963f4
+
+[ext_resource type="Script" path="res://game/props/haunted/front/front_weeds.gd" id="ext_1"]
+
+[node name="HauntedFrontHallWeeds" type="StaticBody3D" unique_id=1945505855]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from bce84970ea13ffcac9f77f541d3ea1fc as 69f5c2e504b623f18597b97c690fcada
+
+[ext_resource type="Script" path="res://game/props/haunted/attic/rope.gd" id="ext_1"]
+
+[node name="HauntedAtticRope" type="StaticBody3D" unique_id=1213643624]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 38400dee506d309b5101e9ec60d5faa4 as 8fdae3d07cc400949832e03ec500026f
+
+[ext_resource type="Script" path="res://game/props/haunted/sleep/papered_door.gd" id="ext_1"]
+
+[node name="HauntedSleepPaperedDoor" type="StaticBody3D" unique_id=1533396971]
+script = ExtResource("ext_1")

@@ -1,0 +1,21 @@
+{
+  "lines": {
+    "note_1": { "voice": "bm_fable", "effect": "tape", "speed": 0.95, "text": "Notebook, Dr. Ambrose Merrow. My father buries people. I mean to give him nothing to do." },
+    "note_2": { "voice": "bm_fable", "effect": "tape", "speed": 0.95, "text": "The electrolyte must be the color of a gas flame. Blue vitriol, moon salt, and quicklight. Anything else is merely soup." },
+    "note_3": { "voice": "bm_fable", "effect": "tape", "speed": 0.95, "text": "The heart is finished. It is quite small. I have measured twice. She used to stand on that box and hold the lamp for me." },
+    "note_4": { "voice": "bm_fable", "effect": "tape", "speed": 0.95, "text": "Spark, four. Patience, seven. Hope, nine. I ran it at eight, and lost my nerve. Tomorrow, nine." },
+    "note_5": { "voice": "bm_fable", "effect": "tape", "speed": 0.95, "text": "This cylinder is blank. If you can hear it, please tell someone." },
+    "mixed": { "voice": "bm_fable", "effect": "far", "speed": 0.95, "text": "Yes. That is the color." },
+    "poured": { "voice": "bm_fable", "effect": "far", "speed": 0.95, "text": "Now the crank. My arm gave out before the jars did." },
+    "charged": { "voice": "bm_fable", "effect": "far", "speed": 0.95, "text": "All eight. I never had all eight." },
+    "set": { "voice": "bm_fable", "effect": "far", "speed": 0.95, "text": "Wait for the thunder. We make our own." },
+    "early": { "voice": "bm_fable", "effect": "far", "speed": 0.95, "text": "Not yet. Hold it there. Listen for it." },
+    "beats": { "voice": "bm_fable", "effect": "far", "speed": 0.88, "text": "It beats. Write that down." },
+    "after": { "voice": "bm_fable", "effect": "far", "speed": 0.88, "text": "Tell Father I was right. No. Tell him he may keep the business." },
+    "wall": { "voice": "bm_daniel", "effect": "far", "speed": 0.92, "text": "Thank you. There was a terrible draft." },
+    "wall_1": { "voice": "bm_daniel", "effect": "far", "speed": 0.92, "text": "A little to the left." },
+    "wall_2": { "voice": "bm_daniel", "effect": "far", "speed": 0.92, "text": "You have done this before." },
+    "wall_3": { "voice": "bm_daniel", "effect": "far", "speed": 0.92, "text": "Nearly there. Good night." },
+    "drawer": { "voice": "af_nicole", "effect": "far", "speed": 0.9, "text": "Oh, it only sticks. Thank you. I was late for something." }
+  }
+}

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 779c1a129decf22d2e2160b59146e830 as 5daa51c3c3194e84af99c2d552edd431
+
+[ext_resource type="PackedScene" path="res://art/models/wooden_table_02/wooden_table_02.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.1, 0.78, 0.66)
+
+[node name="HauntedUnderFireTable" type="StaticBody3D" unique_id=316101705]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 0)
+shape = SubResource("box_1")
+
+[node name="WoodenTable021" parent="." unique_id=180173705 instance=ExtResource("ext_1")]

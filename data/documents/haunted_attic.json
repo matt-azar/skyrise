@@ -1,0 +1,562 @@
+{
+ "prices": {
+  "name": "Mr. Finch's price list",
+  "style": "letter",
+  "paper": "e6d8b4",
+  "size": [
+   0.32,
+   0.44
+  ],
+  "pages": [
+   [
+    {
+     "title": "A. Finch",
+     "center": true
+    },
+    {
+     "small": "Likenesses & Visitations. Third floor, and one more.",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Yourself, seated",
+       "50¢"
+      ],
+      [
+       "Yourself, with a pet",
+       "75¢"
+      ],
+      [
+       "The late",
+       "$2"
+      ],
+      [
+       "The late, smiling",
+       "$2.50"
+      ],
+      [
+       "The late, with you",
+       "$5"
+      ],
+      [
+       "A stranger, by mistake",
+       "No charge"
+      ]
+     ]
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Sitters will please hold still. The departed are very good at it.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "method": {
+  "name": "the inside of the cupboard door",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "title": "An honest one"
+    },
+    {
+     "small": "A. F., to himself"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. A fresh plate from the box."
+    },
+    {
+     "text": "2. Chair by the canvas, empty. Do not dress it."
+    },
+    {
+     "text": "3. Merrow's green lamp. Not flash and not gas. They dislike to be startled."
+    },
+    {
+     "text": "4. Look in the glass and wait. It will be upside down. So will I."
+    },
+    {
+     "text": "5. Expose. Then develop, stop, fix, and hang it to dry."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Forty years. Four thousand visitations. Not one of them came."
+    }
+   ]
+  ]
+ },
+ "confession": {
+  "name": "a letter, not posted",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "small": "March 9, 1919"
+    },
+    {
+     "text": "Dear Mrs. Oduya,"
+    },
+    {
+     "text": "The gentleman behind you in your picture is not your husband. He is two yards of cheesecloth and my cousin Walter."
+    },
+    {
+     "text": "I put him there because you had walked from Harlem, and because you had brought your husband's hat in case he was cold."
+    }
+   ],
+   [
+    {
+     "text": "I have been told I have not long. I should like to take one picture before then that is exactly what it says it is."
+    },
+    {
+     "text": "I would sit for it myself, but there is nobody to work the shutter."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "A. Finch"
+    },
+    {
+     "gap": 10
+    },
+    {
+     "small": "On the back, in another hand: He died on the Thursday. The plate was in the camera. It was blank. A. M."
+    }
+   ]
+  ]
+ },
+ "darkroom": {
+  "name": "the darkroom card",
+  "style": "letter",
+  "paper": "e8dcc0",
+  "size": [
+   0.24,
+   0.3
+  ],
+  "pages": [
+   [
+    {
+     "title": "In the dark",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Red lamp only."
+    },
+    {
+     "columns": [
+      [
+       "First",
+       "Developer. Rock it till a face comes."
+      ],
+      [
+       "Second",
+       "Stop. It means stop."
+      ],
+      [
+       "Third",
+       "Fixer. Now it can bear a long look."
+      ]
+     ]
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "If somebody comes up in the tray whom you did not photograph, be civil and finish the print."
+    }
+   ]
+  ]
+ },
+ "rope": {
+  "name": "the label on the rope",
+  "style": "letter",
+  "paper": "d9c7a0",
+  "size": [
+   0.13,
+   0.08
+  ],
+  "pages": [
+   [
+    {
+     "text": "Mr. Crewe's ankle. Do not untie before six.",
+     "points": 62,
+     "center": true
+    }
+   ]
+  ]
+ },
+ "rope_book": {
+  "name": "the watchers' book",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.23
+  ],
+  "pages": [
+   [
+    {
+     "title": "Mr. Crewe, nights"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "June 2",
+       "As far as the stairs."
+      ],
+      [
+       "June 3",
+       "As far as the stairs."
+      ],
+      [
+       "June 9",
+       "The roof. Coaxed in with toast."
+      ],
+      [
+       "June 14",
+       "Rope bought, 40 ft."
+      ],
+      [
+       "June 15",
+       "Slept well."
+      ],
+      [
+       "June 16",
+       "Slept well. Rope is 38 ft."
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "columns": [
+      [
+       "June 20",
+       "31 ft."
+      ],
+      [
+       "June 24",
+       "22 ft. He sleeps like the dead."
+      ],
+      [
+       "June 29",
+       "9 ft."
+      ],
+      [
+       "July 1",
+       "He went home. The rope did not."
+      ]
+     ]
+    },
+    {
+     "gap": 12
+    },
+    {
+     "hand": "It is still going out a little every night."
+    }
+   ]
+  ]
+ },
+ "rules": {
+  "name": "the ringers' rules",
+  "style": "plaque",
+  "size": [
+   0.5,
+   0.62
+  ],
+  "pages": [
+   [
+    {
+     "title": "Ringers",
+     "center": true
+    },
+    {
+     "small": "Six bells. The Merrow House, 1874.",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Rounds",
+       "1 2 3 4 5 6"
+      ],
+      [
+       "Queens",
+       "1 3 5 2 4 6"
+      ],
+      [
+       "Tittums",
+       "1 4 2 5 3 6"
+      ],
+      [
+       "Backward",
+       "6 5 4 3 2 1"
+      ]
+     ]
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Rounds to begin. Backward only for fire, or for the family.",
+     "center": true
+    },
+    {
+     "text": "When you have rung it once, stand clear. They like to finish.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "bottle": {
+  "name": "a page of Josiah's",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.22
+  ],
+  "pages": [
+   [
+    {
+     "title": "Hearses in bottles"
+    },
+    {
+     "small": "J. M., winter evenings"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The horses go in lying down. So does everything."
+    },
+    {
+     "text": "Glue. Wait. Draw the thread and the plumes stand up, and the lamps, and the coachman takes off his hat."
+    },
+    {
+     "text": "Adelaide asks why not ships. Nobody I know has ever left on a ship."
+    }
+   ]
+  ]
+ },
+ "letter_1": {
+  "name": "the first letter",
+  "style": "letter",
+  "size": [
+   0.18,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "small": "The Merrow House, 1883"
+    },
+    {
+     "text": "My dear Adelaide,"
+    },
+    {
+     "text": "You ask if the attic is dry. It is, but do not keep your winter things under the east slope. I put four trunks there in May and there are six."
+    },
+    {
+     "text": "None of us has opened the new ones. It seemed forward."
+    },
+    {
+     "hand": "Father"
+    }
+   ]
+  ]
+ },
+ "letter_2": {
+  "name": "the second letter",
+  "style": "letter",
+  "size": [
+   0.18,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "small": "Office of the Architects, 1927"
+    },
+    {
+     "text": "Miss Merrow,"
+    },
+    {
+     "text": "We confirm that the house will be raised with the works, one floor at a time, at our expense, and that no crockery will be broken."
+    },
+    {
+     "text": "We must ask again who was at the attic window on the 14th. The whole gang waved. The attic had been empty since Easter."
+    }
+   ]
+  ]
+ },
+ "letter_3": {
+  "name": "the third letter",
+  "style": "letter",
+  "size": [
+   0.18,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "small": "No date"
+    },
+    {
+     "text": "To whoever has the trunk open."
+    },
+    {
+     "text": "There is nothing in the bottom but buttons. Please close the lid when you go. The light gets in, and she is trying to sleep."
+    },
+    {
+     "gap": 20
+    },
+    {
+     "hand": "Thank you. The other one, too."
+    }
+   ]
+  ]
+ },
+ "playbill": {
+  "name": "the playbill",
+  "style": "letter",
+  "paper": "dcc79a",
+  "size": [
+   0.36,
+   0.52
+  ],
+  "pages": [
+   [
+    {
+     "small": "Tonight, and it is always tonight",
+     "center": true
+    },
+    {
+     "title": "THE HOUSE THAT WENT UP",
+     "center": true,
+     "points": 74
+    },
+    {
+     "small": "in six scenes, by clockwork",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "With paper scenery. With moon. With three gentlemen, soon regretted.",
+     "center": true
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "The company does not speak after the curtain. If one of them speaks to you after the curtain, applaud and leave by the front.",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Seats free. Some are taken.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "maker": {
+  "name": "the puppet maker's list",
+  "style": "note",
+  "paper": "e4d8b8",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "text": "Undertaker: new strings"
+    },
+    {
+     "text": "Bride: left eye"
+    },
+    {
+     "text": "Skeleton: nothing wrong, he only looks it"
+    },
+    {
+     "text": "The visitor: leave the face blank. It fills in by itself."
+    }
+   ]
+  ]
+ },
+ "moths": {
+  "name": "the moth collector's note",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "Lepidoptera"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Forty pins, forty moths. I count them each night."
+    },
+    {
+     "text": "They come off the pins for a light. They are quite dead, and it makes no difference to them."
+    },
+    {
+     "text": "Under Merrow's green lamp they go back by themselves."
+    }
+   ]
+  ]
+ },
+ "gown": {
+  "name": "the card on the dress",
+  "style": "letter",
+  "size": [
+   0.12,
+   0.09
+  ],
+  "pages": [
+   [
+    {
+     "text": "Ordered for the 8th. Collected by the groom, for the 9th.",
+     "points": 54,
+     "center": true
+    }
+   ]
+  ]
+ }
+}

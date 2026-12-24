@@ -1,0 +1,24 @@
+[gd_scene format=3]
+; built from 3fbb6532a47c2b6504b993b89eb22de5 as 42fb3a1c7b2319729cdf89c1f18186bb
+
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/haunted/attic/rocker.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.6, 0.45, 0.7)
+
+[node name="HauntedAtticRocker" type="StaticBody3D" unique_id=955005816]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0.05)
+shape = SubResource("box_1")
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0.05)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_1")
+size = Vector3(0.62, 1.05, 0.8)
+prompt = "Sit down"

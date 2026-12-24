@@ -20,6 +20,7 @@ OTHER_NAMES = {
     "basement_plant": ["plant"],
     "basement_subway": ["subway"],
     "basement_vault": ["vault"],
+    "haunted_house": ["haunted"],
     "lobby": ["mezzanine"],
     "office": ["kitchen", "computers", "office_machines"],
     "mall": ["food_court", "food"],

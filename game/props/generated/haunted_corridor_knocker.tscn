@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3a1426125582c10a275825359e338f61 as 4051d1abc5fe43d6135948c764c7313f
+
+[ext_resource type="Script" path="res://game/props/haunted/corridor/knocker.gd" id="ext_1"]
+
+[node name="HauntedCorridorKnocker" type="StaticBody3D" unique_id=1906949998]
+script = ExtResource("ext_1")

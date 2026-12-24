@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0d7483a488f107a525cd9dcc00d6ed77 as 958485f35a4b9cbd53b03d3753e9e6d7
+
+[ext_resource type="Script" path="res://game/props/haunted/lab/picture.gd" id="ext_1"]
+
+[node name="HauntedLabChart" type="StaticBody3D" unique_id=1756498334]
+script = ExtResource("ext_1")
