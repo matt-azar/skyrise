@@ -313,12 +313,10 @@ PLACED = [
     P3("attic_rope_candle", "haunted_house_candle", 11.65, 7.12, y=0.7, height=0.08),
     P3("attic_rope_label", "document", 9.5, 7.86, 180, y=0.62, text="haunted_attic/rope", standing=True),
     # The passage behind the stairs.
-    P3("attic_rocker", "haunted_attic_rocker", 11.1, -4.1, -20),
-    P3("attic_trunk_letters", "haunted_attic_trunk", 11.5, -2.35, -90, holds="letters", hide="#3a3a2c r0.7"),
-    P3("attic_trunk_nest", "haunted_attic_trunk", 11.5, -0.6, -90, holds="nest", hide="#5a3a22 r0.7"),
-    P3("attic_boxes_a", "haunted_attic_box", 11.55, 0.65, -84),
-    P3("attic_boxes_b", "haunted_attic_box_small", 11.6, 0.62, -100, y=0.36),
-    P3("attic_boxes_c", "haunted_attic_box_small", 11.55, 1.2, -70),
+    P3("attic_rocker", "haunted_attic_rocker", 11.35, -4.25, -25),
+    P3("attic_trunk_letters", "haunted_attic_trunk", 11.6, -2.1, -90, holds="letters", hide="#3a3a2c r0.7"),
+    P3("attic_trunk_nest", "haunted_attic_trunk", -10.6, 14.45, 180, holds="nest", hide="#5a3a22 r0.7"),
+    P3("attic_boxes_c", "haunted_attic_box_small", 11.7, 1.0, -84),
     P3("attic_trunk_keepsakes", "haunted_attic_trunk", 7.55, 8.5, 180, holds="keepsakes", hide="#2c2a34 r0.7"),
     # The maze, with a den in it.
     P3("attic_stack_front", "haunted_attic_stack_front", -7.0, 6.75),
