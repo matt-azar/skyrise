@@ -34,7 +34,7 @@ BOOKS = ROOT / "data/grand_library/books"
 PLATES = ROOT / "art/grand_library/plates"
 LONGEST_SIDE = 1000
 QUALITY = 80
-SKIP = r"(table of )?contents\b.*|(list of )?(the )?(\w+ )?(illustrations|plates|engravings)\b.*|(general )?index(es)?\b.*|footnotes?|transcriber.*|the project gutenberg.*|the end|finis|errata|advertisements?"
+SKIP = r"(table of )?contents\b.*|list of chapters|(list of )?(the )?(\w+ )?(illustrations|plates|engravings)\b.*|(general )?index(es)?\b.*|footnotes?|transcriber.*|the project gutenberg.*|the end|finis|errata|advertisements?"
 DIVISION = r"(chapter|book|part|letter|canto|act|scene|stave|volume|section|adventure|lecture|no)"
 ORDINAL = r"([ivxlc]+|\d+|the [a-z-]+|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)"
 NUMBER = re.compile(rf"^({DIVISION}\.?\s+{ORDINAL}|{ORDINAL}\s+{DIVISION}|[ivxlc]+|\d+)[.:—]*$", re.I)
@@ -104,9 +104,11 @@ class Book:
         volumes = self.rule("volumes") or [(self.number, "")]
         self.sources = [n for n, _ in volumes]
         for number, prefix in volumes:
-            blocks = gutenberg.plain_blocks(number) if self.rule("plain") else gutenberg.Reader(number, self.rule("gone"), self.rule("keep"), self.rule("lines"), self.rule("italic")).blocks
+            blocks = gutenberg.plain_blocks(number) if self.rule("plain") else gutenberg.Reader(number, self.rule("gone"), self.rule("keep"), self.rule("lines"), self.rule("italic"), self.rule("notes", True), self.rule("layout")).blocks
             if self.rule("before"):
                 blocks = self.rule("before")(blocks)
+            if self.rule("lead"):
+                blocks = lead(blocks, self.rule("at", "h2"))
             found = self.split(blocks, number)
             for chapter in found:
                 if prefix:
@@ -114,6 +116,10 @@ class Book:
             chapters += found
         if self.rule("after"):
             chapters = self.rule("after")(chapters) or chapters
+        for before, chapter in zip(chapters, chapters[1:]):
+            if chapter["title"].split(".")[0] == before["title"] and all(p.startswith("![") for p in before["paragraphs"]): # The same heading twice.
+                chapter["paragraphs"] = before["paragraphs"] + chapter["paragraphs"]
+                before["paragraphs"] = []
         for chapter in chapters:
             chapter["paragraphs"] = self.tidy(chapter["paragraphs"])
         self.trim_start(chapters)
@@ -141,6 +147,7 @@ class Book:
         only = re.compile(self.rule("only", r".*"), re.I | re.S)
         skip = re.compile(rf"^\s*({self.rule('skip', '(?!)')}|{SKIP if self.rule('default_skip', True) else '(?!)'})\s*$", re.I | re.S)
         part_of = re.compile(self.rule("part", r"(?!)"), re.I | re.S)
+        whole = re.compile(self.rule("whole", r"(?!)"), re.I | re.S)
         begin, stop = self.rule("begin"), self.rule("stop")
         drop = re.compile(self.rule("drop", r"(?!)") + r"|cover art included with this eBook|cover (image )?(was )?(created|prepared) by the transcriber|^Produced by |^E-text prepared by", re.S)
         names = self.rule("names", {})
@@ -151,7 +158,7 @@ class Book:
             here = {"title": open_title, "paragraphs": [], "named": True}
             chapters.append(here)
         started = begin is None
-        last_image = None
+        last_image, last_alt = None, ""
         for block in blocks:
             kind, text = block[0], block[-1]
             if kind == "h":
@@ -163,9 +170,6 @@ class Book:
                     if re.search(pattern, text, re.S):
                         kind, block = "h", ("h", level, text)
                         break
-            if kind != "img" and re.match(r"\W*Transcriber[’']?s?[’']? (Note|Comment)", text, re.I):
-                here, skipping = None, True
-                continue
             if not started:
                 if kind != "img" and re.search(begin, text, re.S):
                     started = True
@@ -173,6 +177,9 @@ class Book:
                         continue
                 else:
                     continue
+            if kind != "img" and re.match(r"\W*Transcriber[’']?s?[’']? (Note|Comment)", text, re.I):
+                here, skipping = None, True
+                continue
             if stop and kind != "img" and any(c["paragraphs"] for c in chapters) and re.search(stop, text, re.S):
                 break
             if kind == "h":
@@ -188,7 +195,9 @@ class Book:
                         here = {"title": part, "paragraphs": [], "named": True}
                         chapters.append(here)
                     continue
-                bare = here is not None and not any(not p.startswith("![") for p in here["paragraphs"]) and not here.get("named") and NUMBER.match(here["raw"])
+                if whole.search(flat):
+                    part = ""
+                bare = self.rule("join", True) and here is not None and not any(not p.startswith("![") for p in here["paragraphs"]) and not here.get("named") and NUMBER.match(here["raw"])
                 if bare and not (block[1] in levels and NUMBER.match(nice(text))):
                     here["title"] = here["title"][:len(here["title"]) - len(here["raw"])] + names.get(nice(text), join_titles(here["raw"], nice(text)))
                     here["raw"] = here["title"]
@@ -223,14 +232,16 @@ class Book:
                 here["title"] = here["title"][:len(here["title"]) - len(here["raw"])] + names.get(nice(text), join_titles(here["raw"], nice(text)))
                 here["named"] = True
                 continue
+            if kind == "p" and last_image is not None and last_image == len(out) - 1 and len(text) > 3 and words(text) == words(last_alt): # Words under a picture, not marked as such.
+                kind = "cap"
             if kind == "img":
-                last_image = None
+                last_image, last_alt = None, block[3]
                 if with_pictures:
                     name = self.picture(number, block)
                     if name:
                         last_image = len(out)
                         alt = re.sub(r"\s+", " ", re.sub(r"^\[?(Illustration|Image|Ill\w*|Picture)\b[:.]?\s*|\]$", "", block[3], flags=re.I)).strip(" .:")
-                        if not self.rule("alts", False) or re.search(r"\.(jpg|png|gif)", alt) or re.fullmatch(r"(fig(ure)?|plate|i|p)?[ ._-]*\d*\w?", alt, re.I):
+                        if not self.rule("alts", False) or re.search(r"\.(jpg|png|gif)", alt) or re.fullmatch(r"nonsense pictures|illustration|(fig(ure)?|plate|i|p)?[ ._-]*\d*\w?", alt, re.I):
                             alt = ""
                         out.append(f"![{name}]({alt})")
             elif kind == "cap":
@@ -277,6 +288,9 @@ class Book:
             if out and re.fullmatch(r"[“‘]?[A-Z]", out[-1]) and all(p.startswith("![") for p in out[:-1]) and re.match(r"[a-z’' ]|[A-Z]([A-Z ’'.,]|$)", text) and not self.rule("letters"): # A tall capital, parted from its word.
                 out[-1] += text
                 continue
+            if out and re.fullmatch(r"[A-Z]{2,5}", out[-1]) and all(p.startswith("![") for p in out[:-1]) and re.match(r" ?[a-z]", text):
+                out[-1] += " " + text.strip()
+                continue
             if self.rule("play"):
                 text = re.sub(r"^([A-Z][A-Z .,’&]+)\.\n(?=[^\n]{%d,}$)" % self.rule("play"), r"\1. ", text)
             if text == "* * *" and (not out or out[-1] == "* * *"):
@@ -285,6 +299,20 @@ class Book:
         while out and out[-1] == "* * *":
             out.pop()
         return out
+
+
+def lead(blocks, at):
+    """A picture straight before a chapter's heading goes into that chapter."""
+    out = []
+    for block in blocks:
+        if block[0] == "h" and f"h{block[1]}" in at:
+            held = []
+            while out and out[-1][0] in ("img", "cap"):
+                held.insert(0, out.pop())
+            out += [block, *held]
+        else:
+            out.append(block)
+    return out
 
 
 def words(text):
@@ -395,8 +423,13 @@ def main():
             save_pictures(book)
         write(book)
         entry["words"] = count(book.made)
-        print(entry["id"], len(book.made["chapters"]), entry["words"])
+        print(entry["id"], len(book.made["chapters"]), entry["words"], flush=True)
     if not options.show:
+        written = {e["id"]: e["words"] for e in catalog["books"] if "words" in e}
+        catalog = json.loads(CATALOG.read_text()) # Somebody may have worked on it meanwhile.
+        for entry in catalog["books"]:
+            if entry["id"] in written:
+                entry["words"] = written[entry["id"]]
         CATALOG.write_text('{\n  "books": [\n' + ",\n".join("    " + json.dumps(e, ensure_ascii=False) for e in catalog["books"]) + "\n  ]\n}\n")
 
 
