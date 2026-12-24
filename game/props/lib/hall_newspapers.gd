@@ -71,7 +71,7 @@ func _ready() -> void:
 	set_process(false)
 
 
-func read(i: int, player: Player) -> void:
+func read(i: int, player: Player = null) -> void:
 	if _station.in_use():
 		return
 	showing = i
@@ -92,7 +92,8 @@ func read(i: int, player: Player) -> void:
 	_look()
 	sound("page", DESK, -7.0, 0.8)
 	Captions.say(self, "%s. %s" % [paper.date, paper.about], 5.0)
-	_station.use(player)
+	if player != null: # Pictures of it need nobody.
+		_station.use(player)
 	set_process(true)
 
 

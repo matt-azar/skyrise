@@ -212,7 +212,7 @@ def rug(w, d): return prop([b(w, 0.01, d, 0, 0.002, 0, CARPET), b(w - 0.2, 0.003
 BAG["lib_hall_rug_hearth"] = rug(3.3, 2.3)
 BAG["lib_hall_rug_tables"] = rug(9.7, 7.4)
 BAG["lib_hall_runner_long"] = rug(33.0, 1.3)
-BAG["lib_hall_runner_side"] = rug(9.4, 1.3)
+BAG["lib_hall_runner_side"] = rug(7.6, 1.3)
 
 # Chandeliers: two rings of opal globes on chains.
 def chandelier():
@@ -336,7 +336,7 @@ def place():
     on_table("spectacles", "spectacles", 11, 0.05, 0.1, 20); on_table("glove", "glove", 39, 0.02, -0.3, 30)
     def paper(id, x, z, yaw=0, y=0.0, **k): p.append(P("hall_" + id, "document", x, z, yaw, y=y, **k))
     paper("note_seat", TABLES[1] - 0.42, TABLE_Z + SEATS[3], -78, 0.767, text="lib_hall/seat_12")
-    paper("note_word", 0.62, 14.35, 172, 1.0, text="lib_hall/serendipity")
+    paper("note_word", 0.4, 14.4, 172, 1.0, text="lib_hall/serendipity")
     paper("note_found", TABLES[5] + 0.38, TABLE_Z + SEATS[1] - 0.05, 84, 0.767, text="lib_hall/left_note")
     # Fires
     for side, x, work, long in (("west", -10.5, "reader", 0.92), ("east", 10.4, "librarian", 0.92)):
@@ -356,9 +356,9 @@ def place():
     low("newspapers", "newspapers", -3.9, 13.95, 180); low("dictionary", "dictionary", 0, 13.2, 180)
     low("bench_1", "bench", 3.9, 13.2); low("bust_1", "bust", 6.05, 14.1, 180, says="A Reader", remark="A reader, unnamed. Her nose is worn smooth from being patted for luck."); low("bust_2", "bust_veiled", -6.05, 14.1, 180, says="A Listener", remark="A veil, cut from the same stone as the face behind it.")
     low("bust_3", "bust_veiled", 18.0, 14.2, 180, says="A Listener", remark="A veil, cut from the same stone as the face behind it."); low("bust_4", "bust", -18.0, 14.2, 180, says="A Reader", remark="A reader, unnamed. Her nose is worn smooth from being patted for luck.")
-    high("runner_north", "runner_long", 0, 2.75); high("runner_west", "runner_side", -18.25, 8.9, 90); high("runner_east", "runner_side", 18.25, 8.9, 90)
+    high("runner_north", "runner_long", 0, 2.75); high("runner_west", "runner_side", -18.25, 8.0, 90); high("runner_east", "runner_side", 18.25, 8.0, 90)
     high("bench_west", "bench", -18.4, 14.3, 180); high("bench_east", "bench", 18.4, 14.3, 180)
-    high("echo", "echo", -18.3, 12.9)
+    high("echo", "echo", -18.25, 12.9)
     up.append(P("hall_note_echo", "document", -17.35, 14.83, 180, y=1.45, text="lib_hall/echo", standing=True, fixed=True))
     p.append(P("hall_note_rules", "document", -2.9, 1.42, 0, y=1.55, text="lib_hall/rules", standing=True, fixed=True))
     # Light that washes the ceiling and the painting
@@ -377,5 +377,8 @@ VIEWS = [
     {"name": "clock_back", "level": 29, "at": [0, 1.67, 2.4], "yaw": 180, "pitch": -30}, {"name": "south", "level": 28, "at": [0, 1.67, 10.6], "yaw": 180, "pitch": -4},
     {"name": "papers", "level": 28, "at": [-3.9, 1.67, 11.9], "yaw": 180, "pitch": -12}, {"name": "dictionary", "level": 28, "at": [0, 1.67, 12.3], "yaw": 180, "pitch": -35},
     {"name": "case_west", "level": 28, "at": [-16.4, 1.67, 9.2], "yaw": 90, "pitch": 4}, {"name": "frieze", "level": 29, "at": [0, 1.67, 3.4], "yaw": 180, "pitch": 18},
+    {"name": "papers_near", "level": 28, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/HallNewspapers/Station", "use": False, "call": ["read", 6]},
+    {"name": "dictionary_near", "level": 28, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/HallDictionary/Station", "use": True},
+    {"name": "note_word", "level": 28, "at": [0.62, 1.6, 13.9], "yaw": 180, "pitch": -50}, {"name": "slip", "level": 28, "at": [9.75, 1.3, 7.15], "yaw": 100, "pitch": -50},
     {"name": "echo", "level": 29, "at": [-18.3, 1.67, 11.0], "yaw": 180, "pitch": -20}, {"name": "gallery_case", "level": 29, "at": [-17.3, 1.67, 8.6], "yaw": 90, "pitch": 8},
 ]

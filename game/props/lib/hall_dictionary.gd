@@ -33,7 +33,7 @@ func _ready() -> void:
 			pieces.append([Ironwork.box(Vector3(SIZE.x / 2.0 - i * 0.004, 0.011, SIZE.y - i * 0.002), 0.0, "#d9ccaa r0.95" if i != 1 else "#cdbf9b r0.95"), Vector3(side * SIZE.x / 4.0, -0.019 + i * 0.0085, 0)])
 		for i: int in 9: # The thumb notches
 			pieces.append([Ironwork.box(Vector3(0.012, 0.012, 0.014), 0.0, "#1b1a19 r0.6"), Vector3(side * SIZE.x / 2.0, -0.012, (i - 4) * 0.052)])
-	pieces.append([Ironwork.box(Vector3(0.012, 0.0015, SIZE.y + 0.12), 0.0, "#22355c r0.5"), Vector3(0.03, 0.0045, 0.05)])
+	pieces.append([Ironwork.box(Vector3(0.012, 0.0015, SIZE.y + 0.12), 0.0, "#22355c r0.5"), Vector3(0, 0.0045, 0.05)])
 	part(Ironwork.join(pieces), Vector3.ZERO, tilt)
 	_paper = SubViewport.new()
 	_paper.size = PAGES
