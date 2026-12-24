@@ -1,0 +1,31 @@
+{
+  "special": {
+    "114": { "code": [12, 26, 3], "things": ["lunchbox", "note:school/note_shelf"] },
+    "215": { "code": [4, 8, 27], "things": ["mirror", "note:school/note_last"] },
+    "132": { "code": [36, 5, 10], "things": ["nest"] },
+    "101": { "things": ["sneakers"] },
+    "108": { "things": ["picture:draw_house", "apple"] },
+    "121": { "things": ["mitten"] },
+    "139": { "things": ["umbrella", "book"] },
+    "206": { "things": ["picture:draw_me"] },
+    "222": { "things": ["jar"] },
+    "240": { "things": ["sneakers", "ruler"] }
+  },
+  "leftovers": ["", "", "", "", "hanger", "", "pencil", "", "", "book", "", "paper", "", "ruler", "", "sock", "", "", "hanger", ""],
+  "things": {
+    "lunchbox": { "title": "Lunch box", "says": "It has your name on it, in somebody else's writing. Half a sandwich." },
+    "mirror": { "title": "Locker mirror", "says": "A stick-on mirror. Under it: \"Looking good, Marisol.\"" },
+    "nest": { "title": "Shredded spelling list", "says": "A nest of shredded spelling lists. It's warm." },
+    "sneakers": { "title": "Sneakers", "says": "Two left shoes. Different sizes." },
+    "apple": { "title": "Apple", "says": "One bite out of it. Still crisp." },
+    "mitten": { "title": "Mitten", "says": "A right mitten. The other one must be somewhere." },
+    "umbrella": { "title": "Umbrella", "says": "A child's umbrella. It's wet." },
+    "book": { "title": "Library book", "says": "\"The Long Hall.\" Due June 19." },
+    "jar": { "title": "Jar", "says": "Air holes in the lid. A twig. Nothing else, or it's hiding." },
+    "ruler": { "title": "Ruler", "says": "Twelve inches. Somebody added a thirteenth." },
+    "hanger": { "title": "Wire hanger", "says": "A wire hanger." },
+    "pencil": { "title": "Pencil", "says": "A pencil with teeth marks. Small ones." },
+    "paper": { "title": "Crumpled paper", "says": "\"I will not run in the hall.\" Twenty-seven times." },
+    "sock": { "title": "Sock", "says": "One sock. Clean." }
+  }
+}

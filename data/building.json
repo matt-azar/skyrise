@@ -27,6 +27,8 @@
     { "level": 30, "label": "30", "name": "Corporate office", "floor": "office" },
     { "level": 40, "label": "40", "name": "Baggage Claim", "floor": "airport" },
     { "level": 41, "label": "41", "name": "Concourse D", "floor": "airport", "storey": 1 },
+    { "level": 42, "label": "42", "name": "Harrow Pond Elementary", "floor": "school" },
+    { "level": 43, "label": "43", "name": "Harrow Pond, Upstairs", "floor": "school", "storey": 1 },
     { "level": 45, "label": "45", "name": "Vesper Television", "floor": "tv_studio" },
     { "level": 46, "label": "46", "name": "Vesper Television, upper", "floor": "tv_studio", "storey": 1 },
     { "level": 52, "label": "52", "name": "Radio station", "floor": "radio" },

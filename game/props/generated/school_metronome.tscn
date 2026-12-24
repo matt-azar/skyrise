@@ -1,0 +1,30 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://game/props/school/metronome.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_de2e918894"]
+resource_name = "#5b3420 r0.35"
+albedo_color = Color(0.35686275, 0.20392157, 0.1254902, 1)
+roughness = 0.35
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(22, 14)
+_surfaces = [{
+"aabb": AABB(-0.06, -0.115, -0.045, 0.12, 0.23, 0.09),
+"attribute_data": PackedByteArray("4YNPP27bdj8AAEA/t20bP4wuej+3bRs/rKpqP27bdj9lkw0/btt2P3TRxT63bRs/RhcdP7dtGz832eQ+btt2PwAAQD8lSRI9jC56P5IkyT4AAEA/kiTJPowuej8lSRI9RhcdP5IkyT500cU+JUkSPUYXHT8lSRI9dNHFPpIkyT6MLro8kiTJPgAAgD4lSRI9AACAPpIkyT6MLro8JUkSPQAAgD5u23Y/jC66PLdtGz8AAIA+t20bP4wuujxu23Y/"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABQAEAAcACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("paint_de2e918894"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("QmDlvB+F6z3sUTi9j8J1vR+F673sUTi9j8J1PR+F673sUTi9QmDlPB+F6z3sUTi9QmDlvB+F6z3sUTg9j8J1PR+F673sUTg9j8J1vR+F673sUTg9QmDlPB+F6z3sUTg9j8J1vR+F673sUTi9j8J1PR+F673sUTg9j8J1PR+F673sUTi9j8J1vR+F673sUTg9j8J1PR+F673sUTi9QmDlPB+F6z3sUTg9QmDlPB+F6z3sUTi9j8J1PR+F673sUTg9QmDlPB+F6z3sUTi9QmDlvB+F6z3sUTg9QmDlvB+F6z3sUTi9QmDlPB+F6z3sUTg9QmDlvB+F6z3sUTi9j8J1vR+F673sUTg9j8J1vR+F673sUTi9QmDlvB+F6z3sUTg9//////9/AID//////38AgP//////fwCA//////9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgACAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/XPChj9t9rsdc8KGP232ux1zwoY/bfa7HXPChj9t9rscAgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/v6EPoY/bfU+4oQ+hj9t9T7ihD6GP231PuKEPoY/bfU+4")
+}]
+
+[node name="SchoolMetronome" type="StaticBody3D" unique_id=136506930]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, 0)
+mesh = SubResource("box_1")
