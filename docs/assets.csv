@@ -3513,3 +3513,8 @@ art/textures/lib_floor/,Cream and slate marble floor (tools/assets/grand_library
 art/textures/lib_stone/,Limestone courses (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
 art/textures/lib_carpet/,Lapis carpet with gold stars (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
 art/textures/lib_glass/,Glass lenses in an iron floor (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/jeanne.zip,"The Hours of Jeanne d'Evreux, about 1324-28: 14 openings (tools/assets/lib_rare.py)",https://www.metmuseum.org/art/collection/search/470309,Jean Pucelle,CC0
+art/grand_library/rare/belles.zip,"The Belles Heures of Jean de France, duc de Berry, 1405-1409: 40 pages (tools/assets/lib_rare.py)",https://www.metmuseum.org/art/collection/search/470306,The Limbourg Brothers,CC0
+art/grand_library/rare/shahnama.zip,"Leaves from the Shahnama of Shah Tahmasp, about 1525: 32 pages (tools/assets/lib_rare.py)",https://www.metmuseum.org/art/collection/search/452111,Workshop of Shah Tahmasp,CC0
+art/grand_library/rare/apocalypse.zip,"The Cloisters Apocalypse, about 1330: 48 pages (tools/assets/lib_rare.py)",https://www.metmuseum.org/art/collection/search/471869,"Unknown, French",CC0
+art/grand_library/rare/voynich.zip,"The Voynich manuscript, Beinecke MS 408, early 15th century: 78 pages and 8 foldouts (tools/assets/lib_rare.py)",https://collections.library.yale.edu/catalog/2002046,Unknown,Public domain

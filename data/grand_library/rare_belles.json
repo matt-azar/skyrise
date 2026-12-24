@@ -1,0 +1,112 @@
+{
+ "title": "The Belles Heures of the Duke of Berry",
+ "line": "Paris, about 1405 to 1409. Painted by three brothers named Limbourg.",
+ "page": [
+  0.17,
+  0.243
+ ],
+ "cloth": "#5a2a2a",
+ "thick": 0.05,
+ "openings": [
+  {
+   "say": "January, and December. Saints in gold had the day off. In the margin, two kinds of weather.",
+   "left": "00_left",
+   "right": "00_right"
+  },
+  {
+   "say": "Catherine in her study, with a desk that turns. Then she tells an emperor he is wrong.",
+   "left": "01_left",
+   "right": "01_right"
+  },
+  {
+   "say": "He has her beaten. He has a wheel built. The wheel breaks.",
+   "left": "02_left",
+   "right": "02_right"
+  },
+  {
+   "say": "Angels bury Catherine on Mount Sinai. Across from her, the Annunciation, the finest page in the book. Go closer.",
+   "left": "03_left",
+   "right": "03_right"
+  },
+  {
+   "say": "Two cousins meet on a hill. A child is born in a shed with a view of a city.",
+   "left": "04_left",
+   "right": "04_right"
+  },
+  {
+   "say": "Shepherds look up. Kings look down.",
+   "left": "05_left",
+   "right": "05_right"
+  },
+  {
+   "say": "The child at the altar, and Herod giving an order.",
+   "left": "06_left",
+   "right": "06_right"
+  },
+  {
+   "say": "The road to Egypt. Then, thirty years later, his mother with him again.",
+   "left": "07_left",
+   "right": "07_right"
+  },
+  {
+   "say": "Bruno and his friends ask a bishop for somewhere quiet. Then why: a dead professor sat up at his own funeral and spoke.",
+   "left": "08_left",
+   "right": "08_right"
+  },
+  {
+   "say": "An open grave, painted from life. The road to Calvary, with a tower that will not stay inside the picture.",
+   "left": "09_left",
+   "right": "09_right"
+  },
+  {
+   "say": "The kiss, and the whips. The painters were brothers, and none of them was much over twenty.",
+   "left": "10_left",
+   "right": "10_right"
+  },
+  {
+   "say": "They take him down. The ladder is very good.",
+   "left": "11_left",
+   "right": "11_right"
+  },
+  {
+   "say": "They bury him. The guards were told to stay awake.",
+   "left": "12_left",
+   "right": "12_right"
+  },
+  {
+   "say": "Stephen among the stones. George, his dragon, and somebody waiting on a hill.",
+   "left": "13_left",
+   "right": "13_right"
+  },
+  {
+   "say": "Martin gives away half his cloak. Nicholas looks after a ship. See the water.",
+   "left": "14_left",
+   "right": "14_right"
+  },
+  {
+   "say": "Somebody swapped Jerome's robe for a woman's dress in the dark. He wore it to church. Later his lion brings home some camels.",
+   "left": "15_left",
+   "right": "15_right"
+  },
+  {
+   "say": "Jerome at work on the Bible, with two lions of furniture. Jerome at the end of it.",
+   "left": "16_left",
+   "right": "16_right"
+  },
+  {
+   "say": "Paul runs from the city to the desert. A hundred years on, two lions dig his grave.",
+   "left": "17_left",
+   "right": "17_right"
+  },
+  {
+   "say": "John in the wood, with bears. A church, with the door left open for you.",
+   "left": "18_left",
+   "right": "18_right"
+  },
+  {
+   "say": "The duke who paid for all this rides home. Then the last lines, and a page nobody filled.",
+   "left": "19_left",
+   "right": "19_right"
+  }
+ ]
+}

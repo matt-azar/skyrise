@@ -1,0 +1,282 @@
+{
+ "title": "The Cipher Manuscript",
+ "line": "Nobody knows where, 1404 to 1438 by the skin. Nobody has read a word.",
+ "page": [
+  0.16,
+  0.2177
+ ],
+ "cloth": "#b9a780",
+ "thick": 0.045,
+ "openings": [
+  {
+   "say": "The first page. Somebody's name was here once, and was washed off.",
+   "left": "",
+   "right": "p1r"
+  },
+  {
+   "say": "Leaf 1 and 2. Plants. Nobody has ever met one of them.",
+   "left": "p1v",
+   "right": "p2r",
+   "leaf": "1"
+  },
+  {
+   "say": "",
+   "left": "p2v",
+   "right": "p3r",
+   "leaf": "2"
+  },
+  {
+   "say": "The letters are quick and sure. Whoever wrote this was not making it up as they went. Or was very good at that.",
+   "left": "p3v",
+   "right": "p4r",
+   "leaf": "3"
+  },
+  {
+   "say": "",
+   "left": "p4v",
+   "right": "p5r",
+   "leaf": "4"
+  },
+  {
+   "say": "",
+   "left": "p5v",
+   "right": "p6r",
+   "leaf": "5"
+  },
+  {
+   "say": "",
+   "left": "p6v",
+   "right": "p7r",
+   "leaf": "6"
+  },
+  {
+   "say": "",
+   "left": "p7v",
+   "right": "p8r",
+   "leaf": "7"
+  },
+  {
+   "say": "",
+   "left": "p8v",
+   "right": "p9r",
+   "leaf": "8"
+  },
+  {
+   "say": "A violet, says everybody, with relief. Then they read the next page.",
+   "left": "p9v",
+   "right": "p10r",
+   "leaf": "9"
+  },
+  {
+   "say": "",
+   "left": "p10v",
+   "right": "p11r",
+   "leaf": "10"
+  },
+  {
+   "say": "",
+   "left": "p13v",
+   "right": "p14r",
+   "leaf": "13"
+  },
+  {
+   "say": "",
+   "left": "p14v",
+   "right": "p15r",
+   "leaf": "14"
+  },
+  {
+   "say": "",
+   "left": "p15v",
+   "right": "p16r",
+   "leaf": "15"
+  },
+  {
+   "say": "Look at the roots.",
+   "left": "p33v",
+   "right": "p34r",
+   "leaf": "33"
+  },
+  {
+   "say": "",
+   "left": "p34v",
+   "right": "p35r",
+   "leaf": "34"
+  },
+  {
+   "say": "",
+   "left": "p35v",
+   "right": "p36r",
+   "leaf": "35"
+  },
+  {
+   "say": "Botany, of a sort.",
+   "left": "p39v",
+   "right": "p40r",
+   "leaf": "39"
+  },
+  {
+   "say": "",
+   "left": "p40v",
+   "right": "p41r",
+   "leaf": "40"
+  },
+  {
+   "say": "",
+   "left": "p55v",
+   "right": "p56r",
+   "leaf": "55"
+  },
+  {
+   "say": "A circle. Four people in it, with things to say.",
+   "left": "p56v",
+   "right": "p57r",
+   "leaf": "56"
+  },
+  {
+   "say": "A tall plant with a flower like a broom. Beside its root, one short word. It would do.",
+   "left": "p65v",
+   "right": "p66r",
+   "leaf": "65"
+  },
+  {
+   "say": "Two moons, or one, twice. This leaf folds out.",
+   "wide": "w67r"
+  },
+  {
+   "say": "Stars, each with a name you can't read.",
+   "wide": "w68r"
+  },
+  {
+   "say": "More sky. Something spirals.",
+   "wide": "w68v"
+  },
+  {
+   "say": "The Fish, in the middle of thirty women with stars on strings. Somebody later has written a month there, in words we do know: Mars.",
+   "wide": "w70vpart"
+  },
+  {
+   "say": "Bathers in green water. The pipes seem to matter more than the bathers.",
+   "left": "p75v",
+   "right": "p76r",
+   "leaf": "75"
+  },
+  {
+   "say": "",
+   "left": "p76v",
+   "right": "p77r",
+   "leaf": "76"
+  },
+  {
+   "say": "They wave.",
+   "left": "p77v",
+   "right": "p78r",
+   "leaf": "77"
+  },
+  {
+   "say": "",
+   "left": "p78v",
+   "right": "p79r",
+   "leaf": "78"
+  },
+  {
+   "say": "The plumbing goes on for ten leaves.",
+   "left": "p79v",
+   "right": "p80r",
+   "leaf": "79"
+  },
+  {
+   "say": "",
+   "left": "p80v",
+   "right": "p81r",
+   "leaf": "80"
+  },
+  {
+   "say": "They look quite well.",
+   "left": "p81v",
+   "right": "p82r",
+   "leaf": "81"
+  },
+  {
+   "say": "",
+   "left": "p82v",
+   "right": "p83r",
+   "leaf": "82"
+  },
+  {
+   "say": "",
+   "left": "p83v",
+   "right": "p84r",
+   "leaf": "83"
+  },
+  {
+   "say": "The largest leaf: nine islands, joined by roads. There is a castle on the top right one. It is the only building in the book.",
+   "wide": "w85vand86rfol"
+  },
+  {
+   "say": "The druggist's shelf.",
+   "wide": "w88vand89r"
+  },
+  {
+   "say": "The plants again, as if nothing had happened.",
+   "wide": "w94vand95r"
+  },
+  {
+   "say": "Jars, and roots to go in them. Recipes, says Mr. Pym. For what, says Miss Sorrel.",
+   "left": "p99v",
+   "right": "p100r",
+   "leaf": "99"
+  },
+  {
+   "say": "Jars, roots, leaves. No measures.",
+   "wide": "w100vand101r"
+  },
+  {
+   "say": "From here on, stars in the margin, one to a paragraph. A list, then. Of what?",
+   "left": "p103v",
+   "right": "p104r",
+   "leaf": "103"
+  },
+  {
+   "say": "",
+   "left": "p104v",
+   "right": "p105r",
+   "leaf": "104"
+  },
+  {
+   "say": "Page after page, and hardly a correction.",
+   "left": "p107v",
+   "right": "p108r",
+   "leaf": "107"
+  },
+  {
+   "say": "",
+   "left": "p111v",
+   "right": "p112r",
+   "leaf": "111"
+  },
+  {
+   "say": "It is nearly the end, and it does not feel like it.",
+   "left": "p113v",
+   "right": "p114r",
+   "leaf": "113"
+  },
+  {
+   "say": "",
+   "left": "p114v",
+   "right": "p115r",
+   "leaf": "114"
+  },
+  {
+   "say": "",
+   "left": "p115v",
+   "right": "p116r",
+   "leaf": "115"
+  },
+  {
+   "say": "The last page. Three lines that are almost German, almost Latin, and a goat.",
+   "left": "p116v",
+   "right": ""
+  }
+ ]
+}

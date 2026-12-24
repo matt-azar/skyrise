@@ -1,0 +1,132 @@
+{
+ "title": "An Apocalypse",
+ "line": "Normandy, about 1330. The end of the world in pictures. A few leaves are missing, from the worst part.",
+ "page": [
+  0.22,
+  0.3
+ ],
+ "cloth": "#4a2e1c",
+ "thick": 0.05,
+ "openings": [
+  {
+   "say": "It begins like the other books: a stable, some shepherds, three kings.",
+   "left": "00_left",
+   "right": "00_right"
+  },
+  {
+   "say": "A king's order. A family on a donkey. Then John asleep on his island, and a trumpet in his ear.",
+   "left": "01_left",
+   "right": "01_right"
+  },
+  {
+   "say": "Seven candlesticks. Seven churches, one letter for each.",
+   "left": "02_left",
+   "right": "02_right"
+  },
+  {
+   "say": "Four and twenty elders. A book with seven seals. John watches through a hole in the frame, here and all through.",
+   "left": "03_left",
+   "right": "03_right"
+  },
+  {
+   "say": "The first seal, and a white horse. The second, and a red one.",
+   "left": "04_left",
+   "right": "04_right"
+  },
+  {
+   "say": "The third is black, and carries scales. The fourth is pale. You know the rider.",
+   "left": "05_left",
+   "right": "05_right"
+  },
+  {
+   "say": "The fifth: voices under an altar. The sixth: the stars come down like figs.",
+   "left": "06_left",
+   "right": "06_right"
+  },
+  {
+   "say": "Angels hold back the winds. People in white, too many to count, though the painter tried.",
+   "left": "07_left",
+   "right": "07_right"
+  },
+  {
+   "say": "Seven trumpets are handed out. A censer is emptied on the ground.",
+   "left": "08_left",
+   "right": "08_right"
+  },
+  {
+   "say": "A star falls in the rivers. The sun, the moon and the stars lose a third each. An eagle says there is worse.",
+   "left": "09_left",
+   "right": "09_right"
+  },
+  {
+   "say": "Locusts with crowns. Four more angels, who had been waiting for the hour.",
+   "left": "10_left",
+   "right": "10_right"
+  },
+  {
+   "say": "Horses with the heads of lions. An angel with a rainbow for a hat, and one foot in the sea.",
+   "left": "11_left",
+   "right": "11_right"
+  },
+  {
+   "say": "“Take the book and eat it.” It is sweet, and then it is not. He is told to measure the temple.",
+   "left": "12_left",
+   "right": "12_right"
+  },
+  {
+   "say": "Two witnesses get up again and go home. The city falls a little.",
+   "left": "13_left",
+   "right": "13_right"
+  },
+  {
+   "say": "The last trumpet. A woman dressed in the sun, and a dragon with opinions about her.",
+   "left": "14_left",
+   "right": "14_right"
+  },
+  {
+   "say": "The dragon tries a river. The earth drinks it.",
+   "left": "15_left",
+   "right": "15_right"
+  },
+  {
+   "say": "Look under the text: somebody with a hawk's patience has drawn on the bottom of the page.",
+   "left": "16_left",
+   "right": "16_right"
+  },
+  {
+   "say": "Everybody is asked to wear a mark. The clerk who drew the margins was not paid for these.",
+   "left": "17_left",
+   "right": "17_right"
+  },
+  {
+   "say": "New songs. An angel with a long message.",
+   "left": "18_left",
+   "right": "18_right"
+  },
+  {
+   "say": "The harvest, and the vintage. A bear is helping.",
+   "left": "19_left",
+   "right": "19_right"
+  },
+  {
+   "say": "Those who won stand on the sea. Seven more angels, with bowls this time.",
+   "left": "20_left",
+   "right": "20_right"
+  },
+  {
+   "say": "The first bowl, and the third. All at sea is red.",
+   "left": "21_left",
+   "right": "21_right"
+  },
+  {
+   "say": "The siege of the beloved city. A mouth that has been waiting for it.",
+   "left": "22_left",
+   "right": "22_right"
+  },
+  {
+   "say": "The city that comes down out of the sky, with twelve doors that are never shut. Then “I come quickly.” Then nothing.",
+   "left": "23_left",
+   "right": "23_right"
+  }
+ ]
+}

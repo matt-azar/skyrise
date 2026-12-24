@@ -1,0 +1,157 @@
+{
+ "title": "The Book of Kings",
+ "line": "Tabriz, about 1525. Made for Shah Tahmasp, who grew tired of pictures. It opens from the other side.",
+ "page": [
+  0.25,
+  0.357
+ ],
+ "cloth": "#3a2230",
+ "thick": 0.055,
+ "backward": true,
+ "openings": [
+  {
+   "say": "The ship of faith, on a sea of seventy ships. Then the first feast, for the first fire.",
+   "titles": [
+    "Firdausi's Parable of the Ship of Shi'ism",
+    "The Feast of Sada"
+   ],
+   "left": "00_left",
+   "right": "00_right"
+  },
+  {
+   "say": "A king tames demons, who teach him to write in exchange for their lives. Another king hears how he will end.",
+   "titles": [
+    "Tahmuras Defeats the Divs",
+    "Zahhak is Told His Fate"
+   ],
+   "left": "01_left",
+   "right": "01_right"
+  },
+  {
+   "say": "Rudaba lets down her hair for a ladder. Zal thanks her and uses a rope. Then he asks the wise men what they think.",
+   "titles": [
+    "Rudaba Makes a Ladder of Her Tresses",
+    "Zal Consults the Magi"
+   ],
+   "left": "02_left",
+   "right": "02_right"
+  },
+  {
+   "say": "They ask him riddles: twelve trees, two horses, a scythe. He has a good night, and a violent morning.",
+   "titles": [
+    "Zal Expounds the Mysteries of the Magi",
+    "Zal Slays Khazarvan"
+   ],
+   "left": "03_left",
+   "right": "03_right"
+  },
+  {
+   "say": "Rustam and a witch, who had seemed so nice. Rustam and a white demon's king.",
+   "titles": [
+    "Rustam's Fourth Course, He Cleaves a Witch",
+    "Rustam Brings the Div King to Kai Kavus for Execution"
+   ],
+   "left": "04_left",
+   "right": "04_right"
+  },
+  {
+   "say": "A king ties four eagles to a chair. This works, up to a point.",
+   "titles": [
+    "Kai Kavus Ascends to the Sky",
+    "Rustam Pained Before Kai Kavus"
+   ],
+   "left": "05_left",
+   "right": "05_right"
+  },
+  {
+   "say": "Siyavush is accused, and plays polo.",
+   "titles": [
+    "Sudaba's Second Accusation Against Siyavush is Judged",
+    "Siyavush Plays Polo before Afrasiyab"
+   ],
+   "left": "06_left",
+   "right": "06_right"
+  },
+  {
+   "say": "He tells his wife a dream. It was that kind of dream.",
+   "titles": [
+    "Siyavush Recounts His Nightmare to Farangis",
+    "Rustam Blames Kai Kavus for the Death of Siyavush"
+   ],
+   "left": "07_left",
+   "right": "07_right"
+  },
+  {
+   "say": "Seven years it takes to find the lost heir. His father's horse knows him at once.",
+   "titles": [
+    "Kai Khusrau is Discovered by Giv",
+    "Kai Khusrau Rides Bihzad for the First Time"
+   ],
+   "left": "08_left",
+   "right": "08_right"
+  },
+  {
+   "say": "Mourning, and a camp that went to bed too cheerful.",
+   "titles": [
+    "The Iranians Mourn Farud and Jarira",
+    "The Besotted Iranian Camp Attacked by Night"
+   ],
+   "left": "09_left",
+   "right": "09_right"
+  },
+  {
+   "say": "Two battles. Every face is a different face.",
+   "titles": [
+    "The Battle of Pashan Begins",
+    "Bahram Recovers the Crown of Rivniz"
+   ],
+   "left": "10_left",
+   "right": "10_right"
+  },
+  {
+   "say": "Rustam, on foot, against a man on a horse. Then an invitation, which should not have been accepted.",
+   "titles": [
+    "The Combat of Rustam and Ashkabus",
+    "Bizhan Receives an Invitation through Manizha's Nurse"
+   ],
+   "left": "11_left",
+   "right": "11_right"
+  },
+  {
+   "say": "A prince in disguise shows Caesar how to shoot. His son meets a dragon in a carriage with blades on it.",
+   "titles": [
+    "Gushtasp Proves His Archery before Caesar",
+    "Isfandiyar's Third Course: He Slays a Dragon"
+   ],
+   "left": "12_left",
+   "right": "12_right"
+  },
+  {
+   "say": "Rustam's hardest fight. Then his last: from the pit where he is dying, he shoots his murderer through a tree.",
+   "titles": [
+    "Rustam and Isfandiyar Begin Their Combat",
+    "Rustam Avenges His Own Impending Death"
+   ],
+   "left": "13_left",
+   "right": "13_right"
+  },
+  {
+   "say": "A king crowned in his cradle. Another king puts one arrow through two wild asses, and hopes it was noticed.",
+   "titles": [
+    "The Coronation of the Infant Shapur II",
+    "Bahram Gur Pins the Coupling Onagers"
+   ],
+   "left": "14_left",
+   "right": "14_right"
+  },
+  {
+   "say": "Bahram and a wolf with a horn. Then a good king, reading out better laws.",
+   "titles": [
+    "Bahram Gur Slays the Rhino-Wolf",
+    "Nushirvan Promulgates His Reforms"
+   ],
+   "left": "15_left",
+   "right": "15_right"
+  }
+ ]
+}
