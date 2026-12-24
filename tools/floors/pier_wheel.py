@@ -342,7 +342,7 @@ def lantern():
     parts = [lathe([[1.0, 0], [1.02, 0.02], [1.3, 0.16], [1.32, 0.16], [1.32, 0.22], [0.78, 0.22]], 0, y - 0.02, 0, KI, sides=24)]
     parts += [lathe([[0.78, 0], [0.84, 0], [0.84, 0.36], [0.88, 0.36], [0.88, 0.4], [0.76, 0.4]], 0, y + 0.2, 0, WALL["cream"], sides=16)]
     top = y + 1.75
-    for x, z in ring(0.8, 8):
+    for x, z in ring(0.8, 8, 0.5): # Turned so that none stands before the ladder.
         parts.append(b(0.045, 1.2, 0.045, x, y + 0.58, z, KI, turn=[0, round(math.degrees(math.atan2(x, z)), 2), 0]))
     for h in (1.0, 1.4):
         pts = ring(0.8, 24)
