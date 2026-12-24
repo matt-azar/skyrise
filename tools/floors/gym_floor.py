@@ -60,7 +60,7 @@ walls = [
     wall("facade_south_east", [8, 15], [20, 15], PLAIN, thickness=0.3),
     wall("facade_east", [20, -15], [20, 15], PLAIN, thickness=0.3),
     *low,
-    wall("locker_front", [-8, 1.3], [-8, 15], PLAIN, [gap("way", 2.2, 1.6, 2.4)]),
+    wall("locker_front", [-8, 1.3], [-8, 15], PLAIN, [gap("way", 2.6, 1.4, 2.4)]),
     wall("locker_back", [-20, 3], [-8, 3], TILE, [gap("way", 9.6, 1.8, 2.4)]),
     wall("baths_east", [-8, -15], [-8, -5], TILE, [door("way", 7.6)]),
     wall("studio_wall", [0.5, -15], [0.5, -5], PLAIN, [gap("way", 7.6, 1.8, 2.4)]),
