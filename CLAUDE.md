@@ -67,6 +67,11 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `tools/audio/office80_voices.py` records this floor's telephone and tape voices, with real pauses. Don't use `voices.py` for `office80_voice`.
 - `tools/assets/office80_*.py` and `tools/office80/` draw its textures.
 
+## Elevator
+
+- `game/core/elevator.gd` is the ride and the cab. `ElevatorPanel` makes a button for every stop, a keypad and typed floor numbers. `ElevatorDirectory` draws the tower. All follow `data/building.json`, so a new stop needs nothing else. A floor is listed by its first stop's name, or by its entry under `directory`.
+- Number keys choose a floor while standing in the cab, unless `Captions` is offering numbered answers.
+
 ## City
 
 - `tools/city/fetch.py` downloads building outlines and streets from NYC Open Data into `data/city/`. `scripts/city` turns them into `game/city/generated/blocks.scn`. Both are committed, so neither is needed to play.
