@@ -1,0 +1,28 @@
+[gd_scene format=3]
+; built from ea635056eec295d259c88b917a01ae86 as fefdbe2b85ca485b5f0897e2a6eaa515
+
+[ext_resource type="Script" path="res://game/props/moby/ship_helm.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.4, 1, 0.72)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.5, 0.75, 0.34)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.9, 0.7, 0.2)
+
+[node name="MobyShipHelm" type="StaticBody3D" unique_id=45287013]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0.5, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.375, 0)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0.75, 0)
+shape = SubResource("box_3")

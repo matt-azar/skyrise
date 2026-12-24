@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://db5eltabg1cjp"
-path="res://.godot/imported/grain_normal.jpg-16ce2b4a9759867a747c5143afb75228.ctex"
+path.s3tc="res://.godot/imported/grain_normal.jpg-16ce2b4a9759867a747c5143afb75228.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/moby_ship/grain_normal.jpg"
-dest_files=["res://.godot/imported/grain_normal.jpg-16ce2b4a9759867a747c5143afb75228.ctex"]
+dest_files=["res://.godot/imported/grain_normal.jpg-16ce2b4a9759867a747c5143afb75228.s3tc.ctex"]
 
 [params]
 

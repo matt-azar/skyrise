@@ -6,6 +6,7 @@
 Writes art/textures/moby_ship/. Needs numpy, scipy and Pillow. All of them tile, but for the sky,
 which covers the whole ceiling (40 by 13.7 m) once. Afterwards: tools/assets/compress.py art/textures/moby_ship
 """
+import math
 import sys
 from pathlib import Path
 
@@ -13,6 +14,7 @@ import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter, gaussian_filter1d, map_coordinates
 
+FONT = Path(__file__).resolve().parents[2] / "art/fonts/serif_bold.ttf"
 OUT = Path(__file__).resolve().parents[2] / "art/textures/moby_ship"
 
 
@@ -212,6 +214,68 @@ def sky():
     save("sky", picture, 90)
 
 
+def ripples():
+    """Small waves for the basin, 4 m square, as a normal map."""
+    size = 512
+    h = sum(noise((size, size), s, 70 + s, 3) * w for s, w in ((26, 1.0), (11, 0.35)))
+    save_normal("ripples", h, 9.0)
+
+
+def card():
+    """The compass card: thirty-two points, a fleur-de-lis at north, inked by hand on old paper."""
+    from PIL import ImageDraw, ImageFont
+    size = 1536
+    im = Image.new("RGB", (size, size), "#d9cba6")
+    d = ImageDraw.Draw(im)
+    c = size / 2
+    ink, red = "#241d17", "#6e2a22"
+
+    def at(a, r):
+        return c + math.sin(math.radians(a)) * r, c - math.cos(math.radians(a)) * r
+
+    for r, w in ((750, 10), (700, 4), (560, 4), (190, 4)):
+        d.ellipse([c - r, c - r, c + r, c + r], outline=ink, width=w)
+    for i in range(128):
+        a = i * 360 / 128
+        d.line([at(a, 700), at(a, 750 if i % 4 else 736)], fill=ink, width=9 if i % 4 == 0 else 4)
+    # Rhumbs from the smallest to the greatest
+    for count, off, r, w in ((16, 0.5, 430, 4.4), (8, 0.5, 540, 6), (4, 0.5, 600, 9), (4, 0, 690, 12)):
+        for i in range(count):
+            a = (i + off) * 360 / count
+            for s, fill in ((-1, ink), (1, "#cdbd94")):
+                d.polygon([(c, c), at(a + s * w, r * 0.34), at(a, r)], fill=fill, outline=ink)
+    serif = lambda s: ImageFont.truetype(str(FONT), s)
+    names = ["N", "N b E", "NNE", "NE b N", "NE", "NE b E", "ENE", "E b N", "E", "E b S", "ESE", "SE b E", "SE", "SE b S", "SSE", "S b E",
+             "S", "S b W", "SSW", "SW b S", "SW", "SW b W", "WSW", "W b S", "W", "W b N", "WNW", "NW b W", "NW", "NW b N", "NNW", "N b W"]
+    for i, name in enumerate(names):
+        if i == 0:
+            continue
+        f = serif(112 if i % 8 == 0 else 74 if i % 4 == 0 else 46 if i % 2 == 0 else 30)
+        box = d.textbbox((0, 0), name, font=f)
+        w, h = box[2] - box[0] + 12, box[3] - box[1] + 12
+        t = Image.new("L", (w, h))
+        ImageDraw.Draw(t).text((6 - box[0], 6 - box[1]), name, font=f, fill=255)
+        t = t.rotate(-i * 11.25, expand=True, resample=Image.BICUBIC)
+        x, y = at(i * 11.25, 628)
+        if i % 8 == 0:
+            d.ellipse([x - 58, y - 58, x + 58, y + 58], fill="#d9cba6")
+        im.paste(ink, (int(x - t.width / 2), int(y - t.height / 2)), t)
+    # North's lily
+    x, y = c, c - 628
+    d.ellipse([x - 62, y - 66, x + 62, y + 66], fill="#d9cba6")
+    d.polygon([(x, y - 74), (x + 20, y - 30), (x + 12, y + 22), (x - 12, y + 22), (x - 20, y - 30)], fill=red)
+    for s in (-1, 1):
+        d.chord([x + s * 34 - 28, y - 44, x + s * 34 + 28, y + 22], 0, 360, fill=red)
+        d.ellipse([x + s * 44 - 22, y - 26, x + s * 44 + 22, y + 26], fill="#d9cba6")
+    d.rectangle([x - 40, y + 18, x + 40, y + 30], fill=red)
+    d.polygon([(x - 12, y + 30), (x + 12, y + 30), (x, y + 62)], fill=red)
+    a = np.asarray(im.resize((768, 768), Image.LANCZOS)) / 255
+    age = noise((768, 768), 70, 81)
+    a = a * (0.86 + 0.22 * age)[..., None]
+    fox = np.clip((noise((768, 768), 9, 82) - 0.78) * 5, 0, 1)
+    save("card", mix(a, rgb("8a6a3e"), fox * 0.5), 90)
+
+
 if __name__ == "__main__":
-    for name in sys.argv[1:] or ["grain", "planks", "rope", "sail", "sky"]:
+    for name in sys.argv[1:] or ["grain", "planks", "rope", "sail", "sky", "ripples", "card"]:
         globals()[name]()
