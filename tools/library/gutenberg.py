@@ -43,6 +43,8 @@ def plain(number):
 
 
 def picture(number, src):
+    if src.startswith("https://"):
+        return fetch(src, f"pictures/{number}/{Path(src).name}")
     return fetch(f"{SITE}{number}/{src}", f"pictures/{number}/{src.replace('/', '_')}")
 
 

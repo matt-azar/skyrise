@@ -350,3 +350,92 @@ RECIPES.update({
     "culpeper": {"before": herbs, "drop": r"PAUL STREET", "heads": [(r"^DIRECTIONS FOR MAKING.*", "DIRECTIONS FOR MAKING SYRUPS AND CONSERVES"), (r"\n_The way of making", "\nThe Way of Making")]},
     "dance_of_death": {"before": dance_words, "pictures": True, "drop": r"^\[\d+\w?\]$|^Of this edition"},
 })
+
+# Tenniel's pictures for Alice stand in a book of their own, and go where he and Carroll put them.
+TENNIEL = [
+    (2, "a White Rabbit with pink eyes"),
+    (3, "a little door about fifteen inches high"),
+    (4, "DRINK ME"),
+    (5, "Curiouser and curiouser"),
+    (6, "The Rabbit started violently"),
+    (7, "up to her chin in salt water"),
+    (8, "Not like cats"),
+    (9, "solemnly presented the thimble"),
+    (10, "in a large ring"),
+    (11, "one foot up the chimney"),
+    (12, "made a snatch in the air"),
+    (13, "There goes Bill"),
+    (14, "An enormous puppy"),
+    (15, "looked at each other for some time in silence"),
+    (16, "You are old, Father William"),
+    (17, "back-somersault"),
+    (18, "with the bones and the beak"),
+    (19, "balanced an eel"),
+    (20, "For the Duchess"),
+    (21, "The door led right into a large kitchen"),
+    (22, "neither more nor less than a pig"),
+    (23, "which way I ought to go"),
+    (24, "vanished quite slowly"),
+    (25, "having tea at it"),
+    (26, "a raven like a writing-desk"),
+    (27, "to put the Dormouse into the teapot"),
+    (28, "busily painting them red"),
+    (29, "Off with her head!"),
+    (30, "managing her flamingo"),
+    (31, "cut off a head unless"),
+    (32, "her arm affectionately"),
+    (33, "fast asleep in the sun"),
+    (34, "sitting sad and lonely"),
+    (35, "dancing round and round Alice"),
+    (36, "voice of the Lobster"),
+    (37, "blew three blasts on the trumpet"),
+    (38, "with a teacup in one hand"),
+    (39, "hurriedly left the court"),
+    (40, "upsetting all the jurymen"),
+    (41, "Consider your verdict"),
+    (42, "nothing but a pack of cards"),
+]
+
+
+
+def poems(chapters):
+    """Langston Hughes called several poems only "Poem"."""
+    for chapter in chapters:
+        for start, name in (("For the portrait", "Poem, for the Portrait of an African Boy"), ("We have tomorrow", "Poem (We Have Tomorrow)")):
+            if chapter["title"].endswith("Poem") and chapter["paragraphs"][0].startswith(start):
+                chapter["title"] = chapter["title"][:-4] + name
+
+
+def dance_titles(chapters):
+    chapters[0]["title"], chapters[1]["title"] = "The Book, by Austin Dobson", "The Dance of Death: Chant Royal"
+
+
+MORE = {
+    "just_so": {"drop": r"^\d+$"},
+    "loss_of_the_titanic": {"drop": r"^\[Illustration"},
+    "alice": {"inserts": [((114, f"https://www.gutenberg.org/files/114/114-h/images/alice{number:02}a.gif"), words) for number, words in TENNIEL], "front": ["With forty-two illustrations by John Tenniel"]},
+    "benjamin_franklin": {"cards": True},
+    "elements_of_style": {"cards": True},
+    "etiquette": {"cards": True},
+    "nonsense": {"drop": r"^a b c d e|^A B C D E", "names": {"THE CUMMERBUND. An Indian Poem": "The Cummerbund: An Indian Poem"}},
+    "devils_dictionary": {"drop": r"^(AFRICAN|PICKANINNY|MINSTREL)\b"},
+    "four_million": {"skip": r"TOBIN’S PALM"}, # Its joke rests on a slur, said seven times.
+    "weary_blues": {"after": poems},
+    "south": {"fix": [(r"^ *1\. WHALEBONE WHALES.*", "WHALEBONE WHALES (_Mystacoceti_)\n  Right whales (_Balænidæ_): southern right whale (_Balæna glacialis_)\n  Rorquals (_Balænopteridæ_)\n    Finner whales (_Balænoptera_): blue, fin, sei, piked and Bryde’s\n    Humpback (_Megaptera nodosa_)"), (r"^ *2\. TOOTHED WHALES.*", "TOOTHED WHALES (_Odontoceti_)\n  Sperm whale (_Physeter catodon_)\n  Beaked whales, including bottlenose whales (_Hyperoodon rostratus_)\n  Dolphins: killer (_Orcinus orca_), black fish (_Globicephalus melas_), porpoises (_Lagenorhynchus_ sp.)")]},
+    "babys_own_aesop": {"drop": r"Transcriber|hover"},
+    "helen_keller": {"fix": [(r" \[omitted from etext\]", "")], "titles": {r"Supplementary Account of Helen Keller's Life and Education. Chapter I\.": "Supplementary Account. Chapter I."}},
+    "candle": {"titles": {r"^Lecture II\. .*": "Lecture II. A Candle: Brightness of the Flame", r"^Lecture V\. .*": "Lecture V. Oxygen Present in the Air", r"^Lecture VI\. .*": "Lecture VI. Carbon or Charcoal"}, "fix": [(r"\[greek: ([^\]]*)\]", r"_\1_")]},
+    "flatland": {"titles": {r"Section 16\. .*": "Section 16. How the Stranger vainly endeavoured to reveal the mysteries", r"Section 19\. .*": "Section 19. How I still desired more", r"Section 21\. .*": "Section 21. How I tried to teach my Grandson", r"Section 22\. .*": "Section 22. How I then tried other means"}},
+    "pierre_curie": {"titles": {r"^Chapter III\. .*": "Chapter III. Life as the Director of Laboratory Work", r"^Chapter VI\. .*": "Chapter VI. The Struggle for Means to Work"}},
+    "room_with_a_view": {"titles": {r"Chapter VI\. The Reverend.*": "Chapter VI. Drive Out in Carriages to See a View"}},
+    "houdini": {"fix": [(r"^\[\d\] ", "*"), (r" ?\[\d\]", "*")]},
+    "popular_delusions": {"fix": [(r"\[\d+\]\*", "*")]},
+    "plague_year": {"fix": [(r" \[Footnotes? in the original\.?\]", "")]},
+    "dance_of_death": {"fix": [(r"  +", " ")], "after": dance_titles},
+}
+for book, rules in MORE.items():
+    kept = RECIPES.setdefault(book, {})
+    for rule, value in rules.items():
+        old = kept.get(rule)
+        kept[rule] = f"{old}|{value}" if rule == "drop" and old else {**old, **value} if isinstance(old, dict) else old + value if isinstance(old, list) else value
+
