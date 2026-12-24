@@ -52,7 +52,9 @@ class Mesh:
             normals /= np.linalg.norm(normals, axis=1, keepdims=True) + 1e-12
         if isinstance(color, str):
             color = np.tile(tint_of(color), (len(points), 1))
-        self.parts[material].append((points, np.asarray(normals, float), np.asarray(uv, float).reshape(-1, 2), np.asarray(color, float).reshape(-1, 3), triangles))
+        uv = np.asarray(uv, float).reshape(-1, 2)
+        assert len(uv) == len(points), "Each point needs its place in the picture, or Godot can't read the model"
+        self.parts[material].append((points, np.asarray(normals, float), uv, np.asarray(color, float).reshape(-1, 3), triangles))
         return self
 
     def triangles(self):
@@ -78,6 +80,8 @@ class Mesh:
             along = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=2).mean(1))]) * scale[0]
             around = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(p, axis=1), axis=2).mean(0))]) * scale[1]
             uv = np.dstack(np.meshgrid(along, around, indexing="ij"))
+        elif closed and np.shape(uv)[1] == m - 1:
+            uv = np.concatenate([uv, uv[:, :1]], 1)
         i, j = np.meshgrid(np.arange(n - 1), np.arange(m - 1), indexing="ij")
         a = (i * m + j).ravel()
         b, c, d = a + m, a + m + 1, a + 1
