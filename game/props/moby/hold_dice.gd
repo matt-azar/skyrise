@@ -19,7 +19,8 @@ var rolling := false
 
 var _dice: Array[MeshInstance3D] = []
 var _cup: Node3D
-var _slate: Label3D
+var _slate: Label3D ## Yours.
+var _other: Label3D ## Theirs.
 var _station: PropStation
 var _owed := false ## The other hand has a turn to take.
 
@@ -31,7 +32,7 @@ func _ready() -> void:
 	still.box(Vector3(0.176, 0.004, 0.236), Vector3(0.27, 0.0125, -0.02), "#1d2022")
 	still.box(Vector3(0.05, 0.008, 0.008), Vector3(0.24, 0.019, 0.085), "wax")
 	# A round of canvas to throw on, hemmed with rope.
-	still.turned([Vector2(0, 0.002), Vector2(0.15, 0.002)], TRAY, "canvas", Vector3.UP, 24)
+	still.turned([Vector2(0.15, 0.002), Vector2(0, 0.002)], TRAY, "canvas", Vector3.UP, 24)
 	var hem: Array[Vector3] = []
 	for i: int in 25:
 		hem.append(TRAY + Vector3(cos(TAU * i / 24.0) * 0.15, 0.005, sin(TAU * i / 24.0) * 0.15))
@@ -46,10 +47,8 @@ func _ready() -> void:
 	cup.turned([Vector2(0.033, 0), Vector2(0.036, 0.09), Vector2(0.032, 0.09), Vector2(0.029, 0.01), Vector2(0, 0.01)], Vector3.ZERO, "leather", Vector3.UP, 16)
 	cup.turned([Vector2(0.0365, 0.074), Vector2(0.038, 0.078), Vector2(0.0365, 0.082)], Vector3.ZERO, "brass", Vector3.UP, 16)
 	_cup.add_child(cup.node(9.0))
-	_slate = words("", 0.017, Vector3(0.27, 0.0155, -0.02), Color("c9c7bb"), "")
-	_slate.rotation.x = -PI / 2.0
-	_slate.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_slate.visibility_range_end = 5.0
+	_slate = _column(0.23)
+	_other = _column(0.31)
 	_station = station("Throw dice", "[Space]  Throw    [Q]  Keep the cargo", Vector3(0.62, 0.16, 0.36), Vector3(0.02, 0.08, 0), Vector3(0.04, 0.42, 0.33), Vector3(0.05, 0, -0.02))
 	_station.field_of_view = 48.0
 	_station.pressed.connect(_press)
@@ -220,10 +219,19 @@ func answer() -> void:
 
 
 func _write() -> void:
-	var text := "YOU      ·      —\n"
+	_slate.text = "YOU"
+	_other.text = "—" # Nobody signs the other column.
 	for i: int in ROWS:
-		text += "%s            %s\n" % [str(int(mine[i])) if i < mine.size() else " ", str(int(theirs[i])) if i < theirs.size() else " "]
-	_slate.text = text
+		_slate.text += "\n" + (str(int(mine[i])) if i < mine.size() else " ")
+		_other.text += "\n" + (str(int(theirs[i])) if i < theirs.size() else " ")
+
+
+func _column(x: float) -> Label3D:
+	var made := words("", 0.018, Vector3(x, 0.0155, -0.03), Color("c9c7bb"))
+	made.rotation.x = -PI / 2.0
+	made.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	made.visibility_range_end = 5.0
+	return made
 
 
 func capture() -> Dictionary:

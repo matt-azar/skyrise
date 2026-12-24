@@ -167,7 +167,7 @@ static func _tool_mesh(id: String) -> ArrayMesh:
 
 static func _mallet(kit: MobyHoldKit) -> void:
 	kit.turned([Vector2(0.05, 0), Vector2(0.058, 0.02), Vector2(0.06, 0.09), Vector2(0.058, 0.16), Vector2(0.05, 0.18), Vector2(0, 0.18)], Vector3(-0.09, 0.1, 0), "oak", Vector3.RIGHT, 14)
-	kit.turned([Vector2(0, 0), Vector2(0.05, 0)], Vector3(-0.09, 0.1, 0), "oak", Vector3.LEFT, 14)
+	kit.turned([Vector2(0.05, 0), Vector2(0, 0)], Vector3(-0.09, 0.1, 0), "oak", Vector3.LEFT, 14)
 	for x: float in [-0.06, 0.06]:
 		kit.turned([Vector2(0.0605, 0), Vector2(0.0605, 0.014)], Vector3(x - 0.007, 0.1, 0), "iron", Vector3.RIGHT, 14)
 	kit.turned([Vector2(0.014, -0.22), Vector2(0.016, -0.1), Vector2(0.013, 0.1)], Vector3.ZERO, "pine", Vector3.UP, 8)

@@ -31,6 +31,7 @@ var _strip: Interactable
 var _hang: Interactable
 var _trip: Interactable
 var _slings: Node3D
+var _lamp: OmniLight3D ## Only while working, which is done on the dark side.
 var _iron: Node3D
 var _mallet: Node3D
 var _ladle: Node3D
@@ -70,6 +71,8 @@ func _ready() -> void:
 	_hang = handle("Hang it by the snap-spring", Vector3(1.5, 0.45, 0.66), Vector3(0.25, REST + 0.25, 0.06), func(_player: Player) -> void: _hoist())
 	_trip = handle("Trip the snap-spring", Vector3(0.22, 0.6, 0.22), Vector3(1.18, 1.35, 0.3), func(_player: Player) -> void: _drop())
 	_make_tools()
+	_lamp = lamp(Vector3(0.5, 1.45, 1.1), Color("ffb870"), 0.7, 2.6)
+	_lamp.visible = false
 	_pour = loop("loop_moby_hold_pitch", Vector3(0, REST, 0.3), -6.0, 6.0)
 	_inside = loop("loop_moby_hold_inside", Vector3(-0.7, REST + 0.3, 0), 0.0, 4.0)
 	set_process(false)
@@ -115,7 +118,7 @@ func _make_tools() -> void:
 	_ladle = pivot(Vector3.ZERO)
 	var ladle := MobyHoldKit.new()
 	ladle.turned([Vector2(0, -0.03), Vector2(0.03, -0.024), Vector2(0.045, 0), Vector2(0.041, 0), Vector2(0, -0.01)], Vector3(0, 0.05, 0.05), "iron", Vector3(0, 1, -0.7), 14)
-	ladle.turned([Vector2(0, 0), Vector2(0.038, 0.001)], Vector3(0, 0.046, 0.05), "pitch", Vector3(0, 1, -0.7), 12)
+	ladle.turned([Vector2(0.038, 0), Vector2(0, 0.001)], Vector3(0, 0.046, 0.05), "pitch", Vector3(0, 1, -0.7), 12)
 	ladle.rod([Vector3(0.02, 0.06, 0.08), Vector3(0.16, 0.16, 0.24), Vector3(0.3, 0.2, 0.42)], 0.008, "iron", 6)
 	ladle.rod([Vector3(0, 0.03, 0.02), Vector3(0, 0.005, 0.004)], 0.006, "pitch", 6)
 	_ladle.add_child(ladle.node())
@@ -276,10 +279,12 @@ func _strip_down() -> void:
 func _begin() -> void:
 	_wait = 0.25
 	_place_tools(0.0)
+	_lamp.visible = true
 	set_process(true)
 
 
 func _finish() -> void:
+	_lamp.visible = false
 	_pour.stop()
 	for one: Node3D in [_iron, _mallet, _ladle]:
 		one.visible = false

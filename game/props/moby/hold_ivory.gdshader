@@ -2,10 +2,10 @@ shader_type spatial;
 // A sperm whale's tooth. `cut` is what the needle scratched, `ink` the cuts that took
 // lampblack, `soft` the black still smeared on it (red) and how polished it is (green),
 // `pricks` the pattern pricked through a paper.
-uniform sampler2D cut_map : repeat_enable, filter_linear;
-uniform sampler2D ink_map : repeat_enable, filter_linear;
-uniform sampler2D soft_map : repeat_enable, filter_linear;
-uniform sampler2D pricks_map : repeat_enable, filter_linear;
+uniform sampler2D cut_map : repeat_enable, filter_linear_mipmap;
+uniform sampler2D ink_map : repeat_enable, filter_linear_mipmap;
+uniform sampler2D soft_map : repeat_enable, filter_linear_mipmap;
+uniform sampler2D pricks_map : repeat_enable, filter_linear_mipmap;
 uniform float texel = 0.0009765;
 
 float hash(vec2 p) {

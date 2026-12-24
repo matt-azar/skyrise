@@ -40,12 +40,12 @@ void fragment() {
 		color = vec3(0.006, 0.013, 0.010);
 		// Something pale and very large, only a little of which fits.
 		vec2 p = q.xz + swell * 0.05 + ray.xz / max(-ray.y, 0.1) * 0.12 - where;
-		float body = 1.0 - smoothstep(0.17, 0.34, abs(p.y + 0.05 * sin(p.x * 3.0)));
+		float body = 1.0 - smoothstep(0.13, 0.27, abs(p.y + 0.05 * sin(p.x * 3.0)));
 		float wrinkle = 0.82 + 0.18 * noise(vec2(p.x * 5.0, p.y * 34.0));
 		float lid = length((p - vec2(0.12, 0.05)) * vec2(1.0, 1.9));
-		vec3 hide = vec3(0.30, 0.33, 0.31) * wrinkle * body;
-		hide *= mix(1.0, 0.35, (1.0 - smoothstep(0.05, 0.075, lid)));
-		hide = mix(hide, vec3(0.004), 1.0 - smoothstep(0.026, 0.034, lid));
+		vec3 hide = vec3(0.105, 0.12, 0.112) * wrinkle * body;
+		hide *= mix(1.0, 0.35, (1.0 - smoothstep(0.075, 0.105, lid)));
+		hide = mix(hide, vec3(0.004), 1.0 - smoothstep(0.042, 0.05, lid));
 		hide += vec3(0.25) * (1.0 - smoothstep(0.004, 0.008, length(p - vec2(0.125, 0.042))));
 		color = mix(color, hide, white * step(0.001, body));
 		// The lamps, broken up on top, and a skin of oil.

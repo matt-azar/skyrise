@@ -19,8 +19,9 @@ void fragment() {
 	edge *= smoothstep(0.0, 0.05, UV.y) * smoothstep(1.0, 0.86, UV.y + 0.08 * noise(p));
 	float film = noise(p * 0.8 + 3.0) * 1.6 + edge * 2.0 + dot(NORMAL, VIEW) * 1.5;
 	vec3 colors = 0.5 + 0.5 * cos(6.283 * (film + vec3(0.0, 0.33, 0.67)));
-	ALBEDO = mix(vec3(0.05, 0.035, 0.018), colors * 0.3, 0.25 + 0.5 * glint);
-	EMISSION = colors * vec3(1.0, 0.85, 0.6) * glint * 0.10;
+	ALBEDO = mix(vec3(0.05, 0.035, 0.018), (0.4 + 0.3 * colors) * vec3(0.34, 0.27, 0.17), 0.2 + 0.4 * glint);
+	colors = mix(vec3(dot(colors, vec3(0.33))), colors, 0.5) * smoothstep(0.1, 0.7, edge);
+	EMISSION = colors * vec3(1.0, 0.82, 0.55) * glint * 0.035;
 	ROUGHNESS = 0.06;
 	SPECULAR = 0.8;
 	ALPHA = smoothstep(0.0, 0.3, edge) * amount * (0.5 + 0.35 * glint);
