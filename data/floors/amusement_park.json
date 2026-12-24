@@ -92,7 +92,24 @@
     {"id": "deck_sign_2", "kind": "pier_sign", "at": [0, 1.42], "y": 2.6, "set": {"text": "TOPSY-TURVY DECK", "width": 2.8, "height": 0.6}, "storey": 2},
     {"id": "sconces_2", "kind": "pier_lantern", "at": [-2.6, 1.42], "y": 1.7, "repeat": {"count": [2, 1], "step": [5.2, 0]}, "storey": 2},
     {"id": "deck_sign_3", "kind": "pier_sign", "at": [0, 1.42], "y": 2.6, "set": {"text": "STARLIGHT DECK", "width": 2.8, "height": 0.6}, "storey": 3},
-    {"id": "sconces_3", "kind": "pier_lantern", "at": [-2.6, 1.42], "y": 1.7, "repeat": {"count": [2, 1], "step": [5.2, 0]}, "storey": 3}
+    {"id": "sconces_3", "kind": "pier_lantern", "at": [-2.6, 1.42], "y": 1.7, "repeat": {"count": [2, 1], "step": [5.2, 0]}, "storey": 3},
+    {"id": "food_stands", "kind": "pier_food_stands", "at": [10, 8]},
+    {"id": "food_cotton_candy", "kind": "pier_food_cotton_candy", "at": [12.4, 3.15]},
+    {"id": "food_popcorn", "kind": "pier_food_popcorn", "at": [7.75, 10], "yaw": -90},
+    {"id": "food_hot_dogs", "kind": "pier_food_hot_dogs", "at": [13, 9.7], "yaw": -90},
+    {"id": "food_lemonade", "kind": "pier_food_lemonade", "at": [10.85, 13.15], "yaw": 180},
+    {"id": "food_soda", "kind": "pier_food_soda", "at": [9.25, 13.15], "yaw": 180},
+    {"id": "food_barrel", "kind": "pier_food_barrel", "at": [11.35, 11.75], "yaw": 150},
+    {"id": "food_garden", "kind": "pier_food_garden", "at": [10, 9], "set": {"strings": [[-4.0, 4.6, -4.6, 4.699999999999999, 4.5, -2.0999999999999996], [-4.0, 4.5, -1.5999999999999996, 1.0, 4.4, -4.85], [-4.0, 4.5, -1.5999999999999996, 4.699999999999999, 4.6, 3.0], [-4.0, 4.6, 1.5999999999999996, 4.699999999999999, 4.5, -2.0999999999999996], [-4.0, 4.6, 1.5999999999999996, 0.5999999999999996, 4.5, 5.75], [4.699999999999999, 4.6, 3.0, -4.0, 4.5, 5.75]]}, "storey": 3},
+    {"id": "food_apples", "kind": "pier_food_apples", "at": [12.05, 5.75], "storey": 3},
+    {"id": "food_taffy", "kind": "pier_food_taffy", "at": [13.75, 5.75], "storey": 3},
+    {"id": "food_band", "kind": "pier_food_band", "at": [13.15, 9.75], "y": 0.12, "storey": 3},
+    {"id": "food_fireflies", "kind": "pier_food_fireflies", "at": [7.9, 9.9], "y": 0.74, "storey": 3},
+    {"id": "food_fresh", "kind": "pier_food_fresh", "at": [7.6, 12.9], "y": 0.74, "storey": 3},
+    {"id": "food_barrel_38", "kind": "pier_food_barrel", "at": [10.75, 5.1], "yaw": 20, "storey": 3},
+    {"id": "food_saved_card", "kind": "document", "at": [7.84, 12.8], "y": 0.742, "yaw": 100, "set": {"text": "pier_food/saved"}, "storey": 3},
+    {"id": "food_puller_note", "kind": "document", "at": [14.47, 5.675], "y": 1.62, "set": {"text": "pier_food/puller", "standing": true, "fixed": true}, "storey": 3},
+    {"id": "food_daisy", "kind": "document", "at": [12.93, 10.69], "y": 1.27, "yaw": -160, "set": {"text": "pier_food/daisy", "standing": true}, "storey": 3}
   ],
   "lights": [
     {"id": "l35_arrival", "at": [-3.2, 2.7], "y": 3.4, "size": [0.2, 0.2], "energy": 1.1, "range": 6, "color": "#ffc58a", "panel": false, "repeat": {"count": [2, 1], "step": [6.4, 0]}},
@@ -118,7 +135,15 @@
     {"id": "l38_walk_east", "at": [11.8, 3.6], "y": 4.85, "size": [0.2, 0.2], "energy": 1.0, "range": 6.5, "color": "#ffc58a", "panel": false, "repeat": {"count": [1, 2], "step": [0, 6.2]}, "storey": 3},
     {"id": "l38_walk_north", "at": [12.4, -6.4], "y": 4.85, "size": [0.2, 0.2], "energy": 0.9, "range": 6, "color": "#ffc58a", "panel": false, "storey": 3},
     {"id": "l38_walk_south", "at": [0, 14], "y": 4.85, "size": [0.2, 0.2], "energy": 0.8, "range": 5.5, "color": "#ffc58a", "panel": false, "storey": 3},
-    {"id": "l38_back", "at": [18.1, -10], "y": 4.85, "size": [0.2, 0.2], "energy": 0.8, "range": 6, "color": "#ffc58a", "panel": false, "storey": 3}
+    {"id": "l38_back", "at": [18.1, -10], "y": 4.85, "size": [0.2, 0.2], "energy": 0.8, "range": 6, "color": "#ffc58a", "panel": false, "storey": 3},
+    {"id": "food_candy_light", "at": [12.4, 2.6], "y": 2.4, "size": [0.15, 0.15], "energy": 0.9, "range": 3.2, "color": "#ffc58a", "panel": false},
+    {"id": "food_dogs_light", "at": [13.7, 9.7], "y": 2.4, "size": [0.15, 0.15], "energy": 0.9, "range": 3.2, "color": "#ffc58a", "panel": false},
+    {"id": "food_lemon_light", "at": [10.1, 13.8], "y": 2.4, "size": [0.15, 0.15], "energy": 0.9, "range": 3.2, "color": "#ffc58a", "panel": false},
+    {"id": "food_wagon_light", "at": [7.6, 10], "y": 2.6, "size": [0.15, 0.15], "energy": 0.7, "range": 3.0, "color": "#ffc58a", "panel": false},
+    {"id": "food_sweets_light", "at": [12.9, 5.2], "y": 2.4, "size": [0.15, 0.15], "energy": 0.9, "range": 3.2, "color": "#ffc58a", "panel": false, "storey": 3},
+    {"id": "food_garden_north", "at": [8.8, 7], "y": 3.9, "size": [0.15, 0.15], "energy": 0.8, "range": 5.0, "color": "#ffc58a", "panel": false, "storey": 3},
+    {"id": "food_garden_south", "at": [9.2, 12.4], "y": 3.9, "size": [0.15, 0.15], "energy": 0.8, "range": 5.0, "color": "#ffc58a", "panel": false, "storey": 3},
+    {"id": "food_band_light", "at": [13.15, 9.75], "y": 2.7, "size": [0.15, 0.15], "energy": 0.8, "range": 3.4, "color": "#ffc58a", "panel": false, "storey": 3}
   ],
   "wells": [
     {"id": "coaster_well", "rect": [-19.85, -14.85, -10.4, 14.85], "from": 0, "to": 3, "material": "pier_iron_cream"},
