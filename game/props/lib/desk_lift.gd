@@ -34,7 +34,7 @@ func _ready() -> void:
 	const GOLD := "#b8924a r0.35 m0.55"
 	const DARK := "#7a5c28 r0.45 m0.5"
 	for side: float in [-1.0, 1.0]:
-		var hinge := pivot(Vector3(side * 0.305, 0.075, 0.285))
+		var hinge := pivot(Vector3(side * 0.3005, 0.075, 0.285))
 		var middle := -side * HALF / 2.0
 		var pieces: Array[Array] = [[Ironwork.box(Vector3(HALF - 0.002, 0.655, 0.012), 0.003, GOLD), Vector3(middle, 0.33, 0)], [Ironwork.box(Vector3(HALF - 0.06, 0.59, 0.006), 0.002, DARK), Vector3(middle, 0.33, 0.006)],
 				[Ironwork.box(Vector3(HALF - 0.085, 0.565, 0.008), 0.003, GOLD), Vector3(middle, 0.33, 0.007)], [Shapes.sphere(Vector3.ONE * 0.028, Blocks.material(GOLD), 12), Vector3(-side * (HALF - 0.03), 0.33, 0.024)]]
