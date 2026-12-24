@@ -21,7 +21,7 @@ func _ready() -> void:
 	else:
 		lathe([Vector2(0, 0), Vector2(0.16, 0), Vector2(0.15, 0.03), Vector2(0.03, 0.08), Vector2(0.022, 1.2), Vector2(0.09, 1.24), Vector2(0.09, 1.26), Vector2(0, 1.26)] as Array[Vector2], Vector3.ZERO, iron)
 		Blocks.add_shape(self, "Post", Vector3(0.2, 1.5, 0.2), Vector3(0, 0.75, 0))
-	lathe([Vector2(0, -0.06), Vector2(0.075, -0.06), Vector2(0.09, -0.02), Vector2(0.07, 0.03), Vector2(0.03, 0.04)] as Array[Vector2], _at, "brass")
+	lathe([Vector2(0, -0.06), Vector2(0.075, -0.06), Vector2(0.09, -0.02), Vector2(0.07, 0.03), Vector2(0.03, 0.04)] as Array[Vector2], _at, "#8a7547 r0.36 m0.75")
 	lathe([Vector2(0.035, 0.04), Vector2(0.06, 0.1), Vector2(0.05, 0.18), Vector2(0.032, 0.25)] as Array[Vector2], _at, "#fff0d0 r0.1 a0.2")
 	lathe([Vector2(0.0, 0.36), Vector2(0.05, 0.33), Vector2(0.12, 0.28), Vector2(0.125, 0.272)] as Array[Vector2], _at, iron)
 	_flame = part(Shapes.lathe(PackedVector2Array([Vector2(0, 0.05), Vector2(0.02, 0.08), Vector2(0.013, 0.12), Vector2(0, 0.18)]), Blocks.material("#ffb75c r1 g5"), 10), _at)

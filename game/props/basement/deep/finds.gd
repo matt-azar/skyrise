@@ -23,7 +23,7 @@ static func build(prop: Prop, id: String, parent: Node3D) -> void:
 		"shoe":
 			prop.rounded(Vector3(0.05, 0.035, 0.13), 0.016, Vector3(0, 0.02, 0), "#2a1c14 r0.7", parent)
 			prop.rounded(Vector3(0.046, 0.05, 0.05), 0.015, Vector3(0, 0.045, -0.035), "#2a1c14 r0.7", parent)
-			prop.box(Vector3(0.02, 0.012, 0.004), Vector3(0, 0.042, 0.012), "brass", parent)
+			prop.box(Vector3(0.02, 0.012, 0.004), Vector3(0, 0.042, 0.012), "#8a7547 r0.36 m0.75", parent)
 		"comb":
 			prop.box(Vector3(0.09, 0.006, 0.016), Vector3(0, 0.005, 0), "#d9cba4 r0.5", parent)
 			for i: int in 17:

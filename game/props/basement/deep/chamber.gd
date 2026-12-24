@@ -79,7 +79,7 @@ func _build_film() -> void:
 	_film.set_shader_parameter(&"box_min", global_position + Vector3(-20, 0, -15))
 	_film.set_shader_parameter(&"box_max", global_position + Vector3(20, 4.6, 15))
 	_film.set_shader_parameter(&"chamber", true)
-	_film.set_shader_parameter(&"calm", 0.16)
+	_film.set_shader_parameter(&"calm", 0.3)
 	_film.set_shader_parameter(&"murk", 0.6)
 	var lamps := PackedVector4Array()
 	for x: float in [-1.5, 1.5]:
@@ -254,7 +254,7 @@ func _process(delta: float) -> void:
 
 
 func _light() -> void:
-	var color := Color(0.010, 0.016, 0.016).lerp(Color(0.62, 0.62, 0.5), dawn * dawn)
+	var color := Color(0.010, 0.016, 0.016).lerp(Color(0.42, 0.42, 0.42), dawn * dawn)
 	_panes.set_shader_parameter(&"dawn", dawn)
 	_panes.set_shader_parameter(&"passing", _pass)
 	_film.set_shader_parameter(&"window_glow", Vector3(color.r, color.g, color.b))

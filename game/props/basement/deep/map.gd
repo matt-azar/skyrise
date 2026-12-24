@@ -37,7 +37,7 @@ func _ready() -> void:
 	part(quad, Vector3(0, 0, 0.032))
 	for x: float in [-0.76, 0.76]:
 		for y: float in [-0.49, 0.49]:
-			ball(0.012, Vector3(x, y, 0.036), "brass")
+			ball(0.012, Vector3(x, y, 0.036), "#8a7547 r0.36 m0.75")
 	station_here = station("Read the keeper's map", "[A] [D]  Turn it over      [Esc]  Step away", Vector3(SHEET.x, SHEET.y, 0.1), Vector3(0, 0, 0.05), Vector3(0, 0, 1.02), Vector3.ZERO)
 	station_here.pressed.connect(func(event: InputEvent) -> void:
 		if event.is_action_pressed(&"left") or event.is_action_pressed(&"right"):

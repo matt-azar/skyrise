@@ -38,7 +38,7 @@ func _ready() -> void:
 	_rod = pivot(Vector3(0.35, 0.62, 0.1))
 	tube([Vector3(0, 0, 0.55), Vector3(0, 0.02, -0.2)] as Array[Vector3], 0.017, "#6b5130 r0.8", _rod)
 	tube([Vector3(0, 0.02, -0.2), Vector3(0, 0.08, -1.0), Vector3(0, 0.1, -1.9)] as Array[Vector3], 0.008, "#a5854e r0.6", _rod)
-	cylinder(0.045, 0.04, Vector3(0.03, -0.03, 0.2), "brass", _rod).rotation.z = PI / 2.0
+	cylinder(0.045, 0.04, Vector3(0.03, -0.03, 0.2), "#8a7547 r0.36 m0.75", _rod).rotation.z = PI / 2.0
 	tube([Vector3(0.35, 0, 0.0), Vector3(0.35, 0.56, 0.0)] as Array[Vector3], 0.018, "deep_wood_own")
 	tube([Vector3(0.29, 0.66, 0), Vector3(0.35, 0.56, 0), Vector3(0.41, 0.66, 0)] as Array[Vector3], 0.012, "deep_wood_own")
 	_float = pivot(Vector3.ZERO)
@@ -151,15 +151,15 @@ func _dress(kind: String) -> void:
 			rounded(Vector3(0.08, 0.26, 0.1), 0.02, Vector3(0, -0.15, 0), "#1e1714 r0.4", _prize)
 			rounded(Vector3(0.075, 0.07, 0.22), 0.03, Vector3(0, -0.29, 0.06), "#1e1714 r0.4", _prize)
 		"key":
-			cylinder(0.03, 0.008, Vector3(0, -0.04, 0), "brass", _prize).rotation.x = PI / 2.0
-			box(Vector3(0.01, 0.1, 0.006), Vector3(0, -0.11, 0), "brass", _prize)
+			cylinder(0.03, 0.008, Vector3(0, -0.04, 0), "#8a7547 r0.36 m0.75", _prize).rotation.x = PI / 2.0
+			box(Vector3(0.01, 0.1, 0.006), Vector3(0, -0.11, 0), "#8a7547 r0.36 m0.75", _prize)
 			box(Vector3(0.06, 0.09, 0.003), Vector3(0.05, -0.1, 0), "#d8cda8 r0.8", _prize)
 		"bottle":
 			lathe([Vector2(0, -0.3), Vector2(0.04, -0.3), Vector2(0.042, -0.14), Vector2(0.015, -0.06), Vector2(0.015, 0)] as Array[Vector2], Vector3.ZERO, "#2f5a3a r0.1 a0.75", _prize)
 		"cup":
 			lathe([Vector2(0, -0.12), Vector2(0.03, -0.12), Vector2(0.05, -0.03), Vector2(0.046, -0.03), Vector2(0.026, -0.11)] as Array[Vector2], Vector3.ZERO, "#e8e4d8 r0.2", _prize)
 		_:
-			cylinder(0.035, 0.012, Vector3(0, -0.05, 0), "brass", _prize).rotation.x = PI / 2.0
+			cylinder(0.035, 0.012, Vector3(0, -0.05, 0), "#8a7547 r0.36 m0.75", _prize).rotation.x = PI / 2.0
 	Blocks.light_from_probes(_prize)
 
 

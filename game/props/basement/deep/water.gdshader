@@ -126,7 +126,7 @@ void fragment() {
 		} else if (facing.z < 0.0 && at.z > 14.0) {
 			along = abs(abs(at.x) - 7.65 - 4.1 * clamp(round((abs(at.x) - 7.65) / 4.1), 0.0, 2.0));
 		}
-		glow = window_glow * smoothstep(1.85, 1.75, along) * smoothstep(0.15, 0.25, high) * smoothstep(3.75, 3.65, high);
+		glow = window_glow * mix(vec3(1.0, 0.9, 0.68), vec3(0.66, 0.84, 0.86), high / 3.7) * (1.0 - smoothstep(1.75, 1.85, along)) * smoothstep(0.03, 0.08, along) * smoothstep(0.15, 0.25, high) * (1.0 - smoothstep(3.65, 3.75, high));
 	}
 	vec2 on = abs(facing.y) > 0.5 ? at.xz : (abs(facing.x) > abs(facing.z) ? at.zy : at.xy);
 	vec3 seen = textureLod(stones, on * stone_scale, 1.5 + far * 0.06).rgb * tint * lit(at, facing) + glow;

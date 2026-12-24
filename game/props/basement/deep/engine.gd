@@ -57,7 +57,7 @@ func _build_house() -> void:
 	# The steam cylinder, and the pump over its well.
 	lathe([Vector2(0.62, 0), Vector2(0.62, 0.1), Vector2(0.5, 0.12), Vector2(0.5, 1.7), Vector2(0.62, 1.72), Vector2(0.62, 1.84), Vector2(0.12, 1.9), Vector2(0.12, 2.02), Vector2(0, 2.02)] as Array[Vector2], Vector3(0, 0.4, -ARM), IRON)
 	for y: float in [0.7, 1.2, 1.75]:
-		lathe([Vector2(0.505, 0), Vector2(0.52, 0.02), Vector2(0.505, 0.04)] as Array[Vector2], Vector3(0, y, -ARM), "brass")
+		lathe([Vector2(0.505, 0), Vector2(0.52, 0.02), Vector2(0.505, 0.04)] as Array[Vector2], Vector3(0, y, -ARM), "#8a7547 r0.36 m0.75")
 	lathe([Vector2(0.4, 0), Vector2(0.4, 0.9), Vector2(0.46, 0.92), Vector2(0.46, 1.0), Vector2(0.3, 1.0), Vector2(0.3, 0.8), Vector2(0, 0.8)] as Array[Vector2], Vector3(0, 0.4, 1.35), IRON)
 	Blocks.add_shape(self, "Cylinder", Vector3(1.2, 2.0, 1.2), Vector3(0, 1.4, -ARM))
 	# Crank bearings.
@@ -66,9 +66,9 @@ func _build_house() -> void:
 	Blocks.add_shape(self, "Crank", Vector3(1.6, 3.4, 3.4), Vector3(1.0, 1.7, WHEEL.z))
 	# A rail to keep sleeves out of the wheel.
 	for z: float in [-3.6, 0.0, 4.6]:
-		cylinder(0.025, 0.9, Vector3(2.05, 0.45, z), "brass")
+		cylinder(0.025, 0.9, Vector3(2.05, 0.45, z), "#8a7547 r0.36 m0.75")
 	for y: float in [0.5, 0.9]:
-		tube([Vector3(2.05, y, -3.6), Vector3(2.05, y, 4.6)] as Array[Vector3], 0.018, "brass")
+		tube([Vector3(2.05, y, -3.6), Vector3(2.05, y, 4.6)] as Array[Vector3], 0.018, "#8a7547 r0.36 m0.75")
 	Blocks.add_shape(self, "Rail", Vector3(0.06, 1.0, 8.2), Vector3(2.05, 0.5, 0.5))
 	words("HALE & DAUGHTER  1843", 0.13, Vector3(0.94, 4.3, 0), Color("c9b27a"), "serif_bold").rotation.y = PI / 2.0
 
@@ -83,7 +83,7 @@ func _build_moving() -> void:
 	var axle := cylinder(0.09, 1.3, Vector3.ZERO, STEEL, _beam)
 	axle.rotation.z = PI / 2.0
 	for z: float in [-ARM, 1.35, ARM]:
-		cylinder(0.05, 0.4, Vector3(0, 0, z), "brass", _beam).rotation.z = PI / 2.0
+		cylinder(0.05, 0.4, Vector3(0, 0, z), "#8a7547 r0.36 m0.75", _beam).rotation.z = PI / 2.0
 	for i: int in 3: # Piston, pump and connecting rods.
 		_rods.append(pivot(Vector3.ZERO))
 	cylinder(0.045, 2.6, Vector3(0, -1.3, 0), STEEL, _rods[0])
@@ -100,7 +100,7 @@ func _build_moving() -> void:
 		spoke.rotation.x = i * PI / 3.0
 	cylinder(0.09, 1.3, Vector3(-0.35, 0, 0), STEEL, _wheel).rotation.z = PI / 2.0
 	box(Vector3(0.14, CRANK + 0.3, 0.26), Vector3(-0.95, CRANK / 2.0, 0), STEEL, _wheel)
-	cylinder(0.07, 0.4, Vector3(-1.1, CRANK, 0), "brass", _wheel).rotation.z = PI / 2.0
+	cylinder(0.07, 0.4, Vector3(-1.1, CRANK, 0), "#8a7547 r0.36 m0.75", _wheel).rotation.z = PI / 2.0
 
 
 func _build_boiler() -> void:
@@ -140,8 +140,8 @@ func _build_boiler() -> void:
 	# Gauge, and the valve on the pipe down to the cylinder.
 	var gauge := pivot(Vector3(1.0, 1.62, -ARM + 0.15))
 	gauge.rotation.y = PI / 2.0
-	tube([Vector3(0, -0.5, -0.05), Vector3(0, -0.16, -0.05), Vector3(0, -0.12, -0.02)] as Array[Vector3], 0.02, "brass", gauge)
-	var dial := cylinder(0.17, 0.05, Vector3.ZERO, "brass", gauge)
+	tube([Vector3(0, -0.5, -0.05), Vector3(0, -0.16, -0.05), Vector3(0, -0.12, -0.02)] as Array[Vector3], 0.02, "#8a7547 r0.36 m0.75", gauge)
+	var dial := cylinder(0.17, 0.05, Vector3.ZERO, "#8a7547 r0.36 m0.75", gauge)
 	dial.rotation.x = PI / 2.0
 	var face := cylinder(0.15, 0.052, Vector3(0, 0, 0.002), "#e9e2cc r0.5", gauge)
 	face.rotation.x = PI / 2.0

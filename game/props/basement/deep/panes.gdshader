@@ -38,7 +38,7 @@ void fragment() {
 	float s = (passing - along) / 9.0; // 0 at its head, 1 at its tail.
 	float middle = 1.9 + sin(TIME * 0.7 - s * 4.0) * 0.35 * s + sin(passing * 0.1) * 0.3;
 	float thick = 0.95 * pow(max(sin(3.14159 * pow(clamp(s, 0.0, 1.0), 0.55)), 0.0), 0.8) * (1.0 - 0.4 * s);
-	float body = smoothstep(thick, thick * 0.55, abs(high - middle)) * step(0.0, s) * step(s, 1.0);
+	float body = (1.0 - smoothstep(thick * 0.55, thick + 0.0001, abs(high - middle))) * step(0.0, s) * step(s, 1.0);
 	color = mix(color, mix(vec3(0.05, 0.07, 0.065), vec3(0.80, 0.79, 0.70), dawn) * (0.85 + 0.15 * cloud), body * 0.75);
 	ALBEDO = color;
 }

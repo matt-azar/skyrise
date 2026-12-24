@@ -4,7 +4,7 @@ shader_type spatial;
 render_mode unshaded, blend_mix, depth_draw_always, shadows_disabled;
 
 uniform float shown = 1.0;
-uniform vec3 skin = vec3(0.30, 0.36, 0.33);
+uniform vec3 skin = vec3(0.034, 0.046, 0.041);
 varying float along;
 
 void vertex() {
@@ -17,5 +17,5 @@ void fragment() {
 	float edge = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
 	float bands = 0.9 + 0.1 * sin(along * 60.0);
 	ALBEDO = skin * (0.25 + 0.75 * edge) * bands;
-	ALPHA = shown * smoothstep(0.0, 0.5, edge) * smoothstep(1.0, 0.75, along);
+	ALPHA = shown * smoothstep(0.0, 0.5, edge) * (1.0 - smoothstep(0.75, 1.0, along));
 }

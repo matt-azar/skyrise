@@ -18,5 +18,5 @@ void vertex() {
 
 void fragment() {
 	float d = length(UV - 0.5) * 2.0;
-	ALBEDO = vec3(1.0, 0.9, 0.66) * smoothstep(1.0, 0.0, d) * max(glow, 0.0) * shown;
+	ALBEDO = vec3(1.0, 0.9, 0.66) * (1.0 - smoothstep(0.0, 1.0, d)) * max(glow, 0.0) * shown;
 }

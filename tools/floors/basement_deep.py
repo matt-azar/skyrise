@@ -110,8 +110,8 @@ for n, r in {"long_n1": [-43.4, 8.4, -20, 10], "long_n2": [-16.4, 8.4, 40, 10], 
              "mid_path": [-16.4, -18.8, -14.8, 8.4], "east_path": [38.4, 4.4, 40, 8.4]}.items(): hall(n, r)
 water("long_1", [-47, 10, -29, 14], "w", box=boxed(LONG)); water("long_2", [-29, 10, 9, 14], "s", box=boxed(LONG))
 water("long_3", [9, 10, 38, 14], "n", box=boxed(LONG)); water("long_4", [38, 10, 50, 14], "s", box=boxed(LONG))
-water("west_cut", [-47, -20.4, -43.4, 10], "w", box=boxed(WEST)); water("north_1", [-47, -24, -20, -20.4], "n", box=boxed(NORTHC)); water("north_2", [-20, -24, 22.5, -20.4], "n", box=boxed(NORTHC))
-water("mid_cut", [-20, -20.4, -16.4, 10], "w", box=boxed(MID)); water("east_cut", [40, 2.4, 43.6, 10], "e", box=boxed(EAST))
+water("west_cut", [-47, -20.4, -43.4, 10], "w", box=boxed(WEST)); water("north_1", [-47, -24, -20, -20.4], "n", box=boxed(NORTHC)); water("north_2", [-20, -24, 20.5, -20.4], "n", box=boxed(NORTHC)); water("north_mouth", [20.5, -24, 22.5, -20.4], "n", h=5.1, box=[*CISTERN, 5.0])
+water("mid_cut", [-20, -20.4, -16.4, 10], "w", box=boxed(MID)); water("east_cut", [40, 4.4, 43.6, 10], "e", box=boxed(EAST)); water("east_mouth", [40, 2.4, 43.6, 4.4], "e", h=5.1, box=[*CISTERN, 5.0])
 barrel("v_long", "x", LONG, 2.4, 1.95); barrel("v_west", "z", WEST, 2.4, 1.8); barrel("v_north", "x", NORTHC, 2.4, 1.8); barrel("v_mid", "z", MID, 2.4, 1.8); barrel("v_east", "z", EAST, 2.4, 1.8)
 
 run("long_n", [-47, 8.4], [51.6, 8.4], [(-47, -41.8), (-33, -29.5), (-20, -14.8), (-7.4, -3.2), (-2.1, 2.1), (3.2, 7.4), (38.4, 43.6)], bottom=-1)
@@ -245,7 +245,7 @@ for i, (c, r) in enumerate([(1, 4), (4, 1), (2, 2), (5, 4)]): lamp(f"col{i}", co
 lamp("far_a", 36.4, -27.9, None, 2.4, .6); lamp("far_b", 43, -27.9, None, 2.4, .6)
 lamp("porch", -9.4, 18.24, 180, 1.95, .55, 7); lamp("lodge_a", -9.2, 22.6, None, 2.05, .6, 8); lamp("lodge_b", -2.6, 23, None, 2.05, .6, 8)
 lamp("boat_a", 5.6, 21.5, None, 2.5, .7); lamp("boat_b", 16, 21.5, None, 2.5, .7)
-lamp("lock_a", 28.84, 19.6, -90, 1.95, .7); lamp("incline", 47.84, 19.5, -90, .9, .5, 7)
+lamp("patching", 17.4, 27.84, 180, 1.95, .7, 7); lamp("lock_a", 28.84, 19.6, -90, 1.95, .7); lamp("incline", 47.84, 19.5, -90, .9, .5, 7)
 lamp("sump_a", 30, 33.84, 180, -.1, .7, 11); lamp("sump_b", 47.84, 28, -90, -.1, .7, 10); lamp("cove", 34.16, 20.5, 90, .2, .9, 8); lamp("sump_c", 27, 23.76, 0, .1, .8, 9); lamp("sump_d", 22.16, 28, 90, -.2, .7, 9)
 lamp("lost_a", -38.2, 32.8, 180, 1.8, .55, 9, c="#ffb877"); lamp("lost_c", -24.16, 23, -90, 1.6, .6, 9); lamp("lost_b", -26, 32.8, 180, 1.8, .7, 9, c="#ffb877")
 
@@ -312,7 +312,7 @@ for i, (x, z, yaw) in enumerate([(-10, 5.8, 0), (8, 8.5, 180), (-14.5, -1, 90), 
 for i, (x, z, yaw) in enumerate([(-14, 9.5, 0), (2, 9.5, 0), (14, 9.5, 0), (-19.4, 2, 90), (19.4, 3, -90), (-10, -14.4, 0), (10, -14.4, 0)]): lamp(f"third{i}", x, z, yaw, 1.7, .5, 7, 0)
 lamp("foot", 2.84, -16.2, -90, 1.7, .5, 7, 0); lamp("dig_a", -33.5, -1.5, None, 2.3, .8, 9, 0); lamp("dig_b", -28.5, 3.4, None, 2.3, .5, 7, 0); lamp("dig_c", -39, -6, None, 2.3, .5, 7, 0)
 for i, z in enumerate([10, 23.5]): lamp(f"low{i}", -37.84, z, 90, 1.6, .4, 6, 0)
-lamp("piles_a", -27.6, 15.4, None, 1.9, .7, 9, 0); lamp("piles_b", -21.5, 11, None, 1.9, .4, 6, 0); lamp("foot2", -33, 27.2, 0, 1.6, .45, 7, 0)
+lamp("piles_a", -27.6, 15.4, None, 1.9, .7, 9, 0); lamp("piles_b", -21.5, 11, None, 1.9, .4, 6, 0); lamp("piles_c", -22.9, 21.72, 180, 1.6, .5, 6, 0); lamp("foot2", -33, 27.2, 0, 1.6, .45, 7, 0)
 lamp("last", 19.8, 18.6, -90, 1.6, .55, 7, 0); lamp("glass", 21, 2.8, 180, 1.6, .25, 5, 0)
 lamp("last_down", -2.2, 17.2, 90, DEEP + 1.9, .6, 8, 0)
 for i, x in enumerate((-1.5, 1.5)): lamp(f"chamber{i}", x, 1.56, 0, DEEP + 1.8, .75, 13, 0)

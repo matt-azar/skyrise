@@ -71,13 +71,17 @@ func _ready() -> void:
 
 func _build_gear() -> void:
 	# A lantern on a crook over the bow.
-	tube([Vector3(0, 0.5, -1.62), Vector3(0, 1.0, -1.66), Vector3(0, 1.22, -1.74), Vector3(0, 1.26, -1.86), Vector3(0, 1.2, -1.95)] as Array[Vector3], 0.014, "#1c1f20 r0.55 m0.6", _body)
+	tube([Vector3(0, 0.5, -1.62), Vector3(0.03, 1.0, -1.6), Vector3(0.1, 1.22, -1.56), Vector3(0.2, 1.26, -1.51), Vector3(0.28, 1.2, -1.48)] as Array[Vector3], 0.014, "#1c1f20 r0.55 m0.6", _body)
 	var lantern := (load("res://art/models/wooden_lantern_01/wooden_lantern_01.gltf") as PackedScene).instantiate() as Node3D
-	lantern.position = Vector3(0, 0.79, -1.95)
+	lantern.position = Vector3(0.28, 0.79, -1.48)
 	lantern.scale = Vector3.ONE * 0.95
 	_body.add_child(lantern)
-	ball(0.022, Vector3(0, 0.86, -1.95), "#ffc070 r1 g7", _body)
-	_light = lamp(Vector3(0, 0.98, -1.95), DeepWaters.FLAME, 2.1, 12.0, _body)
+	for piece: Node in lantern.find_children("*", "GeometryInstance3D", true, false):
+		(piece as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for facing: Array in [[Vector3(0.012, 0.2, 0.13), Vector3(0.082, 0, 0)], [Vector3(0.012, 0.2, 0.13), Vector3(-0.082, 0, 0)], [Vector3(0.13, 0.2, 0.012), Vector3(0, 0, 0.082)], [Vector3(0.13, 0.2, 0.012), Vector3(0, 0, -0.082)]]:
+		box(facing[0], lantern.position + Vector3(0, 0.17, 0) + facing[1], "#e0a868 r0.4 g0.9", _body).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ball(0.022, Vector3(0.28, 0.86, -1.48), "#ffc070 r1 g7", _body)
+	_light = lamp(Vector3(0.28, 0.98, -1.48), DeepWaters.FLAME, 3.0, 13.0, _body)
 	_light.shadow_enabled = true
 	_light.shadow_bias = 0.06
 	_light.omni_attenuation = 0.9
@@ -419,7 +423,7 @@ func _process(delta: float) -> void:
 		var feather := (1.0 - clampf(sin(phase) * 3.0, 0.0, 1.0)) * PI / 2.0
 		_oars[i].rotation = Vector3(0, side * sweep, side * lift)
 		_oars[i].get_child(2).set(&"rotation", Vector3(PI / 2.0 - feather, 0, 0))
-	_light.light_energy = 2.1 + sin(_clock * 11.0) * 0.05 + sin(_clock * 17.3) * 0.05
+	_light.light_energy = 3.0 + sin(_clock * 11.0) * 0.05 + sin(_clock * 17.3) * 0.05
 	_waters.show_lamp("boat", _light.global_position, 0.75)
 	if not in_use():
 		return

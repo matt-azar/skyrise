@@ -19,7 +19,7 @@ func _ready() -> void:
 			stone.rotation.y = -(turn + row * 0.22) + PI / 2.0
 	cylinder(0.66, 0.02, Vector3(0, 0.34, 0), "#030404 r0.3")
 	Blocks.add_shape(self, "Ring", Vector3(1.7, 0.75, 1.7), Vector3(0, 0.375, 0))
-	lathe([Vector2(0, 0), Vector2(0.08, 0), Vector2(0.11, 0.03), Vector2(0.1, 0.03), Vector2(0.07, 0.012), Vector2(0, 0.012)] as Array[Vector2], Vector3(0.1, 0.73, 0.78), "brass")
+	lathe([Vector2(0, 0), Vector2(0.08, 0), Vector2(0.11, 0.03), Vector2(0.1, 0.03), Vector2(0.07, 0.012), Vector2(0, 0.012)] as Array[Vector2], Vector3(0.1, 0.73, 0.78), "#8a7547 r0.36 m0.75")
 	for i: int in 9:
 		cylinder(0.014, 0.004, Vector3(0.1 + cos(i * 2.4) * 0.018 * sqrt(i), 0.75 + i * 0.002, 0.78 + sin(i * 2.4) * 0.018 * sqrt(i)), "#6a3f22 r0.35 m0.8")
 	_coin = cylinder(0.014, 0.004, Vector3(-0.2, 0.745, 0.72), "#a8683a r0.25 m0.9")
