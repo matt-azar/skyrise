@@ -56,6 +56,7 @@ func _ready() -> void:
 			peek())
 	_voice = Voice.add_to(self, HOME, 2.0)
 	_voice.earshot = 40.0
+	_voice.pitch_scale = 1.18
 	_ghost = HauntedGhost.add_to(self, "pip", Vector3(0.8, 0, 0.5))
 	_make_ball()
 	_make_dark()
@@ -249,7 +250,7 @@ func _find() -> void:
 	if not await pause(3.2):
 		return
 	_ghost.fade(1.0)
-	if found == GOES:
+	if found >= GOES and (there == null or not there.is_rested("pip")):
 		_finish()
 
 

@@ -210,7 +210,7 @@ static func _hair_mesh(style: String) -> ArrayMesh:
 	var short := style == "short"
 	# A cap that ends at a hairline: high over the brow, low at the nape.
 	var cap := _wrapped(40, 16, func(u: float, v: float) -> Vector3:
-			var front := pow(maxf(cos(u * PI * 0.62), 0.0), 0.8)
+			var front := pow(maxf(cos(u * PI * 0.66), 0.0), 1.5)
 			var low := lerpf(-0.42 if not short else -0.25, 0.47 if style != "fringe" else 0.3, front)
 			var line := lerpf(low, 1.0, (v + 1.0) / 2.0)
 			var at := skin_at(u, line)
@@ -223,7 +223,7 @@ static func _hair_mesh(style: String) -> ArrayMesh:
 	match style:
 		"ringlets", "fringe":
 			for i: int in 13:
-				var u := lerpf(0.36, 1.64, i / 12.0)
+				var u := lerpf(0.47, 1.53, i / 12.0)
 				u = u if u <= 1.0 else u - 2.0
 				var at := skin_at(u, -0.05) * 1.1
 				var drop := 0.62 if i % 2 == 0 else 0.54
@@ -234,7 +234,7 @@ static func _hair_mesh(style: String) -> ArrayMesh:
 					whole.append_from(HauntedNursery.indexed(Shapes.sphere(Vector3(0.1, 0.13, 0.07), null, 10), true), 0, Transform3D(Basis(Vector3.UP, atan2(at.x, at.z)), at + Vector3(0, -0.02, 0)))
 		"braids":
 			for side: float in [-1.0, 1.0]:
-				var at := skin_at(side * 0.62, -0.18) * 1.1
+				var at := skin_at(side * 0.72, -0.3) * 1.1
 				for i: int in 9:
 					var fat := 0.115 - i * 0.006
 					var spot := at + Vector3(side * (0.02 + i * 0.004) + 0.014 * (1.0 if i % 2 == 0 else -1.0), -0.04 - i * 0.075, 0.03 + i * 0.012)
@@ -244,7 +244,7 @@ static func _hair_mesh(style: String) -> ArrayMesh:
 				whole.append_from(HauntedNursery.indexed(Shapes.sphere(Vector3(0.36 - i * 0.09, 0.13, 0.36 - i * 0.09), null, 14), true), 0, Transform3D(Basis.IDENTITY, Vector3(0, 0.5 + i * 0.06, -0.16)))
 		"bob":
 			for i: int in 15:
-				var u := lerpf(0.34, 1.66, i / 14.0)
+				var u := lerpf(0.47, 1.53, i / 14.0)
 				u = u if u <= 1.0 else u - 2.0
 				var at := skin_at(u, -0.2) * 1.07
 				whole.append_from(HauntedNursery.indexed(Shapes.sphere(Vector3(0.15, 0.4, 0.12), null, 9), true), 0, Transform3D(Basis(Vector3.UP, atan2(at.x, at.z)), at + Vector3(0, -0.02, 0)))

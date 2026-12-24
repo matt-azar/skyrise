@@ -129,13 +129,13 @@ func _go() -> void:
 	if not _names.is_empty():
 		var one: Array = _names[(first + _at) % _names.size()]
 		_station.say_hint("%s. %s" % [one[0], one[1]])
-	if there_is_a_wink():
+	if _may_wink():
 		doll.close_eyes(1.0)
 		if await pause(0.5):
 			doll.close_eyes(0.0)
 
 
-func there_is_a_wink() -> bool:
+func _may_wink() -> bool:
 	return (_at * 5 + family) % 7 == 3
 
 
