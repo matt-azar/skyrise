@@ -23,8 +23,16 @@ def shade(color, by):
     return "".join("%02x" % max(0, min(255, round(int(color[i:i + 2], 16) * by))) for i in (0, 2, 4))
 
 
-path, marks, along, last = [], [], 0.0, 0
-line = chute_path(4)
+path, marks, along = [], [], 0.0
+line = []
+for p in chute_path(4): # A thin strip of its own at every joint between boards.
+    if line:
+        far = math.dist(line[-1], p)
+        if int((along + far) / BOARD) != int(along / BOARD):
+            line.append([line[-1][j] + (p[j] - line[-1][j]) * (1 - 0.012 / far) for j in range(3)])
+        along += far
+    line.append(p)
+along = 0.0
 for i, p in enumerate(line):
     a, b = line[max(i - 1, 0)], line[min(i + 1, len(line) - 1)]
     way = [b[j] - a[j] for j in range(3)]
