@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 500b4606fb6b98492b1d7dbddd0897be as 912674b863f0e653d72b34e5e68df10d
+
+[ext_resource type="Script" path="res://game/props/pier/food_cotton_candy.gd" id="ext_1"]
+
+[node name="PierFoodCottonCandy" type="StaticBody3D" unique_id=800449170]
+script = ExtResource("ext_1")

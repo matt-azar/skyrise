@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d6aa6606615e77adc52d10d7208df2e3 as e48c450bf212e0b86dc1f184608ff1e6
+
+[ext_resource type="Script" path="res://game/props/hotel/room_dust_sheet.gd" id="ext_1"]
+
+[node name="PierStoryTarp" type="StaticBody3D" unique_id=2119421948]
+script = ExtResource("ext_1")

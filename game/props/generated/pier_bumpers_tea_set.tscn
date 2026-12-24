@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from bb1e1b154add77ed1620c4bfbafc5725 as 41fd72a22d2a10afa2bc640c6c57bca3
+
+[ext_resource type="Script" path="res://game/props/pier/bumpers_tea_set.gd" id="ext_1"]
+
+[node name="PierBumpersTeaSet" type="StaticBody3D" unique_id=894685128]
+script = ExtResource("ext_1")

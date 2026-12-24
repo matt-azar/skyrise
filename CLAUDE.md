@@ -201,6 +201,12 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `Water` (`game/core/water.gd`) makes any volume swimmable. The pool's basin hangs into level 18, with windows into it.
 - A static function that returns its own class can leak scripts at exit and fail the tests. See `ring_lights.gd`.
 
+## Amusement park
+
+- Levels 35 to 38, floor `amusement_park`, "Cloud Pier". Read `docs/amusement_park.md` before changing it: it is run down, but every ride works.
+- `python3 tools/floors/amusement_park.py` puts the floor together from `tools/floors/pier_<area>.py`, one file for each area. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views.
+- Scripts are in `game/props/pier/`. Rides and games go through `Pier`: `Pier.punch(self, "wheel")` marks the ride card and `Pier.pay(self, "water_race", 4)` gives prize tickets. A ride's seat is a `PierSeat`, which can be left at any moment.
+
 ## White room
 
 - Level 21. `python3 tools/floors/white_room.py` writes the floor, its props and its views. Edit it and the `white_room_<area>.py` files beside it, not the JSON, then run `scripts/generate`. Scripts are in `game/props/white_room/` and start with their area: `suite`, `capsule`, `bath`, `behind` (gallery, office, stores) and `attempts`.

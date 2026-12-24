@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from beadd16693a97dc1bc92d7907cec95e6 as 06712255e882d93c5c55eea59415c35d
+
+[ext_resource type="Script" path="res://game/props/pier/story_puddle.gd" id="ext_1"]
+
+[node name="PierStoryPuddle" type="StaticBody3D" unique_id=1519727747]
+script = ExtResource("ext_1")

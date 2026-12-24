@@ -1,0 +1,11 @@
+[gd_scene format=3]
+; built from 61440ec73b5e3f407cba0825f986e7f3 as 0cb47e5bc3c4f2e49deb6ea7edb392d2
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(11.3, 2.7, 1.5)
+
+[node name="PierMoonShut" type="StaticBody3D" unique_id=1900478529]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 1.35, -8.96)
+shape = SubResource("box_1")
