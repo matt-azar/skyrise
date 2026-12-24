@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9fb745ab1ed8f90a7c441ccdba801c4c as 042c4df6fbc5142144966fc9dde9076e
+
+[ext_resource type="Script" path="res://game/props/moby/library_ladder.gd" id="ext_1"]
+
+[node name="MobyLibraryLadder" type="StaticBody3D" unique_id=2136186124]
+script = ExtResource("ext_1")

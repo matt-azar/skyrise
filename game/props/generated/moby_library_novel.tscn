@@ -1,0 +1,22 @@
+[gd_scene format=3]
+; built from 5e41876dd8949b91ddf66f6b86b0c3ed as 3bbecf9423ac51b70769934738f388e3
+
+[ext_resource type="Script" path="res://game/props/moby/library_book.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_d73d280eca"]
+resource_name = "#3a281b r0.6"
+albedo_color = Color(0.22745098, 0.15686275, 0.105882354, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 7)
+material = SubResource("paint_d73d280eca")
+add_uv2 = true
+size = Vector3(0.02, 0.0019999999, 0.02)
+
+[node name="MobyLibraryNovel" type="StaticBody3D" unique_id=718380132]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
+mesh = SubResource("box_1")
