@@ -92,7 +92,20 @@
     {"id": "deck_sign_2", "kind": "pier_sign", "at": [0, 1.42], "y": 2.6, "set": {"text": "TOPSY-TURVY DECK", "width": 2.8, "height": 0.6}, "storey": 2},
     {"id": "sconces_2", "kind": "pier_lantern", "at": [-2.6, 1.42], "y": 1.7, "repeat": {"count": [2, 1], "step": [5.2, 0]}, "storey": 2},
     {"id": "deck_sign_3", "kind": "pier_sign", "at": [0, 1.42], "y": 2.6, "set": {"text": "STARLIGHT DECK", "width": 2.8, "height": 0.6}, "storey": 3},
-    {"id": "sconces_3", "kind": "pier_lantern", "at": [-2.6, 1.42], "y": 1.7, "repeat": {"count": [2, 1], "step": [5.2, 0]}, "storey": 3}
+    {"id": "sconces_3", "kind": "pier_lantern", "at": [-2.6, 1.42], "y": 1.7, "repeat": {"count": [2, 1], "step": [5.2, 0]}, "storey": 3},
+    {"id": "wheel_ride", "kind": "pier_wheel_ride", "at": [17.4, 6]},
+    {"id": "wheel_sign", "kind": "pier_sign", "at": [14.94, 6], "y": 2.74, "yaw": -90, "set": {"text": "SKYLINE WHEEL", "width": 2.6, "height": 0.48, "chase": 3.0, "board": "pier_wall_navy"}},
+    {"id": "wheel_height", "kind": "pier_wheel_height", "at": [14.72, 4.86], "yaw": -90},
+    {"id": "wheel_rules", "kind": "document", "at": [14.925, 4.56], "y": 1.66, "yaw": -90, "set": {"text": "pier_wheel/rules", "standing": true, "fixed": true}},
+    {"id": "wheel_oil_log", "kind": "document", "at": [14.618, 7.12], "y": 0.64, "yaw": -90, "set": {"text": "pier_wheel/oil_log", "standing": true}},
+    {"id": "wheel_slide", "kind": "pier_wheel_slide", "at": [12.7, -11.2]},
+    {"id": "wheel_slide_landing", "kind": "pier_wheel_landing", "at": [10.4896, -8.12]},
+    {"id": "wheel_slide_rack", "kind": "pier_wheel_mat_rack", "at": [11.38, -7.72]},
+    {"id": "wheel_slide_foot_sign", "kind": "pier_sign", "at": [14.85, -7.99], "y": 1.45, "set": {"text": "LIGHTHOUSE\nSLIDE", "width": 1.7, "height": 0.75, "small": "STARTS UP ON THE STARLIGHT DECK", "board": "pier_wall_navy"}},
+    {"id": "wheel_slide_gate", "kind": "pier_wheel_slide_gate", "at": [12.7, -7.78], "storey": 3},
+    {"id": "wheel_slide_mats", "kind": "pier_wheel_mat_pile", "at": [14.45, -7.5], "storey": 3},
+    {"id": "wheel_slide_height", "kind": "pier_wheel_height", "at": [11.2, -7.72], "storey": 3},
+    {"id": "wheel_slide_sign", "kind": "pier_sign", "at": [12.7, -7.72], "y": 2.3, "set": {"text": "LIGHTHOUSE SLIDE", "width": 2.15, "height": 0.54, "small": "DOWN TO LEVEL 35. ELBOWS IN.", "chase": 3.0}, "storey": 3}
   ],
   "lights": [
     {"id": "l35_arrival", "at": [-3.2, 2.7], "y": 3.4, "size": [0.2, 0.2], "energy": 1.1, "range": 6, "color": "#ffc58a", "panel": false, "repeat": {"count": [2, 1], "step": [6.4, 0]}},
@@ -118,7 +131,17 @@
     {"id": "l38_walk_east", "at": [11.8, 3.6], "y": 4.85, "size": [0.2, 0.2], "energy": 1.0, "range": 6.5, "color": "#ffc58a", "panel": false, "repeat": {"count": [1, 2], "step": [0, 6.2]}, "storey": 3},
     {"id": "l38_walk_north", "at": [12.4, -6.4], "y": 4.85, "size": [0.2, 0.2], "energy": 0.9, "range": 6, "color": "#ffc58a", "panel": false, "storey": 3},
     {"id": "l38_walk_south", "at": [0, 14], "y": 4.85, "size": [0.2, 0.2], "energy": 0.8, "range": 5.5, "color": "#ffc58a", "panel": false, "storey": 3},
-    {"id": "l38_back", "at": [18.1, -10], "y": 4.85, "size": [0.2, 0.2], "energy": 0.8, "range": 6, "color": "#ffc58a", "panel": false, "storey": 3}
+    {"id": "l38_back", "at": [18.1, -10], "y": 4.85, "size": [0.2, 0.2], "energy": 0.8, "range": 6, "color": "#ffc58a", "panel": false, "storey": 3},
+    {"id": "wheel_gate_light", "at": [15.6, 6], "y": 3, "size": [0.3, 0.3], "energy": 1.3, "range": 6, "color": "#ffc58a", "panel": false},
+    {"id": "wheel_low_light", "at": [17.4, 2], "y": 1.2, "size": [0.3, 0.3], "energy": 0.6, "range": 5, "color": "#ff9a7c", "panel": false},
+    {"id": "wheel_mid_light", "at": [15.6, 6], "y": 3.4, "size": [0.3, 0.3], "energy": 1.0, "range": 7, "color": "#ffc58a", "panel": false, "storey": 1},
+    {"id": "wheel_top_light", "at": [16.4, 6], "y": 4.6, "size": [0.3, 0.3], "energy": 0.9, "range": 7, "color": "#ffc58a", "panel": false, "storey": 3},
+    {"id": "wheel_slide_top_light", "at": [12.7, -8.6], "y": 3.4, "size": [0.3, 0.3], "energy": 0.8, "range": 5, "color": "#ffc58a", "panel": false, "storey": 3},
+    {"id": "wheel_ladder_light", "at": [12.7, -11.2], "y": 2.35, "size": [0.1, 0.1], "energy": 0.7, "range": 3, "color": "#ffc58a", "panel": false},
+    {"id": "wheel_shaft_light", "at": [12.7, -11.2], "y": 1.5, "size": [0.1, 0.1], "energy": 0.6, "range": 3.2, "color": "#ffc58a", "panel": false, "storey": 1},
+    {"id": "wheel_shaft_light_2", "at": [12.7, -11.2], "y": 1.5, "size": [0.1, 0.1], "energy": 0.6, "range": 3.2, "color": "#ffc58a", "panel": false, "storey": 2},
+    {"id": "wheel_slide_foot_light", "at": [11.2, -7.4], "y": 3.2, "size": [0.2, 0.2], "energy": 1.0, "range": 5.5, "color": "#ffc58a", "panel": false},
+    {"id": "wheel_slide_side_light", "at": [10.2, -8.6], "y": 3.3, "size": [0.2, 0.2], "energy": 0.8, "range": 5, "color": "#9fd8d2", "panel": false, "storey": 1}
   ],
   "wells": [
     {"id": "coaster_well", "rect": [-19.85, -14.85, -10.4, 14.85], "from": 0, "to": 3, "material": "pier_iron_cream"},

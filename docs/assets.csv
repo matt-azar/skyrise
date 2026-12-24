@@ -1409,3 +1409,4 @@ art/music/radio/play_me_slow_1925.ogg,"Play Me Slow, a real record: Fletcher Hen
 art/sounds/radio_*.ogg,Made by tools/audio/radio.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_radio_*.ogg,Made by tools/audio/radio.py,Made for Skyrise,Skyrise,Own work
 art/textures/radio_prints.webp,"The radio station's posters and stickers, drawn by tools/floors/radio/prints.py",Made for Skyrise,Skyrise,Own work
+art/models/pier_wheel/,Bed of the Lighthouse Slide made by tools/assets/pier_wheel.py,Made for Skyrise,Skyrise,Own work
