@@ -114,6 +114,11 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `museum_plaque_wall` and `museum_plaque_stand` show a document and a button for the audio guide. A voice line with a two-digit `"stop"` can be dialed anywhere while wearing the guide (`MuseumGuide`).
 - `tools/assets/scan.py` fetches Smithsonian scans, CC0 only. Sounds are made in `tools/audio/museum/`, and painted pictures in `tools/museum/`.
 
+## Aquarium
+
+- Levels 4 and 5. Read `docs/aquarium.md` before changing it. A prop with `game/props/aquarium/tank.gd` becomes the tank in `data/aquarium/tanks.json` that its `tank_id` names, and everything in the water uses a material from `tank.wet()`.
+- Framed pictures and posters are `aq_print`. `tools/aquarium/prints.py` makes the sheet they come from.
+
 ## Arcade
 
 - To add a machine, add it to `data/arcade.json`, copy a scene in `game/props/arcade/`, and give it an entry in `data/props.json`.
@@ -139,6 +144,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 ## Checking
 
 - Run `scripts/test` after every change. It takes about 20 seconds and tests real walking, riding, saving and reachability of every room.
+- A test that visits every floor should return its floors from `parts()`, as `tests/test_building.gd` does, so they run side by side.
 - For anything visible, run `scripts/shots` and look at the pictures.
 - `scripts/test`, `shots`, `bench`, `bake` and `generate` use their own data folder and never touch Matt's save. `./play` uses the real one.
 - dellpc's card is shared with other projects. Run anything that uses it under `flock ~/.cache/dinopark-agents/gpu.lock`. `SKYRISE_GPU=0` uses the built-in Intel graphics instead, which is fine for pictures but not for speed.

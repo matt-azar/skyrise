@@ -240,6 +240,7 @@ art/sounds/office80_toaster_down.ogg,Made by tools/audio/sounds.py,Made for Skyr
 art/sounds/office80_toaster_pop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/office80_wrapper.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/voices/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/textures/aq_glaze/,"Glazed tile for the aquarium, drawn by a script",Made for Skyrise,Skyrise,Own work
 data/music/*.json,"Piano rolls of public domain works, typed in by tools/music/rolls.py",Made for Skyrise,Skyrise,Own work
 art/textures/greenhouse_bark/,tree_bark_03,https://polyhaven.com/a/tree_bark_03,Rob Tuytel,CC0
 art/textures/greenhouse_palm_bark/,palm_tree_bark,https://polyhaven.com/a/palm_tree_bark,Dimitrios Savva and Rico Cilliers,CC0
@@ -351,6 +352,74 @@ art/sounds/loop_greenhouse_hose.ogg,Made by tools/audio/sounds.py,Made for Skyri
 art/sounds/flush.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_dryer.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/pop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/textures/aq_sea/,"Rock, coral and sand height maps for the aquarium, drawn by tools/aquarium/detail.py",Made for Skyrise,Skyrise,Own work
+game/props/aquarium/generated/,"Rocks, corals, kelp and lost things, sculpted by scripts/scenery",Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_jar_pop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_jar_twist.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_jelly_touch.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_suckers.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_jelly.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+game/props/aquarium/soft_*.obj,"Octopus, anglerfish and vampire squid bodies made by tools/aquarium/soft_shapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_creak.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_drip.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_knock.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_song.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_splash.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_stop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_tap.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_well_deep.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_well_winch.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_chop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_chord.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_dial.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_hatch.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_knock.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_phone_bell.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_plop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_ringing.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_shutter.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_thunder.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_valve.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_hum.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_pump.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_squeak.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/textures/aq_algae/,"Algae and a handprint for Exhibit 9, drawn by a script",Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_stamp.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_token.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_till.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_ratchet.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_tear.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_squeak.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_ship_bell.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_shell.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_drip.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_flap.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_crank.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_wind.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_drawer.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_chime.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_helmet_knock.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_dip.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_tape.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_bubbles.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_counting.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_deep.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_dolphins.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_drips.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_ferry.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_filter.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_heart.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_ice.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_lap.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_lift.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_piano.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_rain.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_sea.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_shrimp.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_whale.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+game/props/aquarium/pool_models.glb,"Touch pool, sea life, hand and model of midtown, made by tools/assets/aquarium_pool.py. Midtown is cut from data/city (NYC Open Data)",Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_pool_drip.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_pool_ratchet.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/office80_term_key.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/office80_term_return.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/office80_term_beep.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
@@ -618,6 +687,32 @@ art/sounds/cupboard_close.ogg,Made by game/props/kitchen/sounds.py,Made for Skyr
 art/sounds/fridge_open.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/fridge_close.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
 art/textures/kitchen_chair/color.jpg,SchoolChair_01 color texture repainted amber,https://polyhaven.com/a/SchoolChair_01,Ethan Place; repainted for Skyrise,CC0
+art/pictures/greenhouse/anona.jpg,Plantae Selectae: Anona,https://www.clevelandart.org/art/1957.191,Georg Dionysius Ehret,CC0
+art/pictures/greenhouse/auriculas.jpg,A Group of Auriculas from The Temple of Flora,https://www.clevelandart.org/art/1949.415,Robert John Thornton,CC0
+art/pictures/greenhouse/cabbage_rose.jpg,Cabbage Rose,https://www.clevelandart.org/art/1959.14,Pierre-Joseph Redoute,CC0
+art/pictures/greenhouse/cactus.jpg,Giant Cactus - Arizona Desert,https://www.artic.edu/artworks/93611,Wallace L. DeWolf,CC0
+art/pictures/greenhouse/dragon_arum.jpg,The Dragon Arum from The Temple of Flora,https://www.clevelandart.org/art/1939.291,Robert John Thornton,CC0
+art/pictures/greenhouse/ficus.jpg,Plantae Selectae: Ficus,https://www.clevelandart.org/art/1957.197,Georg Dionysius Ehret,CC0
+art/pictures/greenhouse/fritillary.jpg,Crown Imperial Fritillary,https://www.clevelandart.org/art/1939.287,Henri Joseph Redoute,CC0
+art/pictures/greenhouse/guaiaba.jpg,Plantae Selectae: Guaiaba,https://www.clevelandart.org/art/1957.195,Georg Dionysius Ehret,CC0
+art/pictures/greenhouse/lily.jpg,Plantae Selectae: Lily,https://www.clevelandart.org/art/1955.332,Georg Dionysius Ehret,CC0
+art/pictures/greenhouse/martynia.jpg,Plantae et Papiliones rariores: Martynia,https://www.clevelandart.org/art/1949.414,Georg Dionysius Ehret,CC0
+art/pictures/greenhouse/moonwort.jpg,Nature Print of Moonwort and Adder's Tongue Ferns,https://www.artic.edu/artworks/13634,Henry Bradbury,CC0
+art/pictures/greenhouse/morning_glory.jpg,Star-glory Morning-glory,https://www.clevelandart.org/art/1939.292,Henri Joseph Redoute,CC0
+art/pictures/greenhouse/mushrooms.jpg,Mushrooms,https://www.clevelandart.org/art/1975.257,Georg Wilhelm Baurenfeind,CC0
+art/pictures/greenhouse/palm_house.jpg,View of the Palm House on the Peacock-Island,https://www.artic.edu/artworks/207316,Friedrich Julius Tempeltei,CC0
+art/pictures/greenhouse/passion.jpg,The Blue Passion Flower from The Temple of Flora,https://www.clevelandart.org/art/1952.442,Robert John Thornton,CC0
+art/pictures/greenhouse/polypodium.jpg,Ferns of Great Britain and Ireland: Polypodium Phegopteris,https://www.clevelandart.org/art/1993.45,Henry Bradbury,CC0
+art/pictures/greenhouse/rhododendron.jpg,Plantae Selectae: Rhododendron,https://www.clevelandart.org/art/1955.336,Georg Dionysius Ehret,CC0
+art/pictures/greenhouse/scolopendrium.jpg,Scolopendrium Vulgare,https://www.clevelandart.org/art/1995.26,Anna Atkins,CC0
+art/pictures/greenhouse/superb_lily.jpg,The Superb Lily from The Temple of Flora,https://www.artic.edu/artworks/22459,Richard Earlom,CC0
+art/pictures/greenhouse/tradescantia.jpg,Les Liliacees: Tradescantia discolor,https://www.clevelandart.org/art/1955.329,Henri Joseph Redoute,CC0
+art/pictures/greenhouse/tulip_a.jpg,Study of a Tulip ('t roosje),https://www.clevelandart.org/art/2020.132,Pieter Holsteyn II,CC0
+art/pictures/greenhouse/tulip_b.jpg,Study of a Tulip (Wit en root boode),https://www.clevelandart.org/art/2020.130,Pieter Holsteyn II,CC0
+art/pictures/greenhouse/turban.jpg,Lilium Pomponium from Les Liliacees,https://www.clevelandart.org/art/2020.164,De Gouy after Redoute,CC0
+art/pictures/greenhouse/yucca.jpg,Plantae Selectae: Yucca,https://www.clevelandart.org/art/1957.192,Georg Dionysius Ehret,CC0
+art/pictures/greenhouse/poster_*.jpg,Seed posters drawn by tools/greenhouse/pictures.py around the plates above,Made for Skyrise,Skyrise,Own work
+art/textures/aq_prints.webp,"Sixteen plates from Kunstformen der Natur (1904) and eight posters, by tools/aquarium/prints.py",https://www.loc.gov/photos/?q=kunstformen+der+natur+haeckel,Ernst Haeckel and Adolf Giltsch (plates); Skyrise (posters),"Public domain (published 1904, scans by the Library of Congress); posters are own work"
 art/textures/maple/,WoodFloor051,https://ambientcg.com/view?id=WoodFloor051,Lennart Demes,CC0
 art/sounds/bowling_ball_down.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
 art/sounds/bowling_bar.ogg,"Le Colisée - Bowling machine room, cut",https://archive.org/details/aporee_52897_60444,Piotrek Zyla,Public Domain Mark 1.0
