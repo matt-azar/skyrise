@@ -144,10 +144,21 @@ func test_diner_show_speakers() -> void:
 	check(speaker.knob > 0, "the speaker is silent on the window")
 	await wait_until(func() -> bool: return show.heard() > before * 1.5, 4.0, "the speaker to be louder than the lot")
 	var saved := JSON.parse_string(JSON.stringify(post.capture())) as Dictionary
-	_stand(Vector3(-13.4, 0, -2.6))
+	var seat := (car.get(&"_seats") as Array)[0] as Seat # The dial faces the seats.
+	seat.use(game.player)
+	await physics_frames(90)
+	var knob := speaker.get_node(^"Knob") as Interactable
+	var way := (knob.global_position - game.player.camera.global_position).normalized()
+	game.player.yaw = atan2(-way.x, -way.z)
+	game.player.pitch = asin(way.y)
 	await settle()
-	await use(speaker.get_node(^"Knob") as Interactable, "the knob")
+	equal(game.player.target, knob, "looking at the knob from the seat")
+	await press(&"interact")
 	equal(speaker.knob, 3, "the knob's step")
+	game.player.stand()
+	await settle()
+	_stand(Vector3(-12.75, 0, -2.6))
+	await physics_frames(90)
 	await use(speaker.get_node(^"Take") as Interactable, "the speaker")
 	check(not post.is_hung(1), "the speaker is still on the window")
 	post.restore(saved)
