@@ -50,6 +50,19 @@ func test_thin_parts_are_kept() -> void:
 	merged.free()
 
 
+func test_plainer_versions_leave_the_near_one_alone() -> void:
+	var generator := FloorGenerator.new()
+	var boxes: Array = [_shape("sphere", 0.0), _shape("cylinder", 1.0)]
+	var plain := generator._build_prop("plain", {"boxes": boxes, "merge": true})
+	var made := generator._build_prop("made", {"boxes": boxes, "merge": true, "lods": true})
+	equal(_triangles(made), _triangles(plain), "triangles up close")
+	var mesh := (made.get_node("Model") as MeshInstance3D).mesh as ArrayMesh
+	var surface: Dictionary = RenderingServer.mesh_get_surface(mesh.get_rid(), 0)
+	check(not (surface.get("lods", []) as Array).is_empty(), "no plainer versions were made")
+	plain.free()
+	made.free()
+
+
 func _shape(id: String, x: float) -> Dictionary:
 	var made := {"size": [0.2, 0.2, 0.2], "at": [x, 0, 0], "material": "#808080"}
 	made.merge(SHAPES[id])

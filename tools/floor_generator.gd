@@ -324,7 +324,7 @@ func _add_model(root: Node3D, model: Dictionary) -> void:
 
 ## Turns all of a prop's meshes into one, with a surface for each material. Props
 ## with many small parts would otherwise be slow to draw.
-func _merge(root: Node3D, kind: String, lods: bool) -> void:
+func _merge(root: Node3D, kind: String, lods := false) -> void:
 	var tools: Dictionary[Material, SurfaceTool] = {}
 	for node: Node in root.get_children():
 		var part := node as MeshInstance3D
