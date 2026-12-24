@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/props.schema.json",
   "props": {
-    "moby_ship_hull": {"models": [{"scene": "res://art/models/moby_ship/hull.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/moby_ship/deck.glb", "at": [0, 0, 0]}], "boxes": [
+    "moby_ship_hull": {"models": [{"scene": "res://art/models/moby_ship/hull.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/moby_ship/deck.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/moby_ship/beard.glb", "at": [0, 0, 0]}], "boxes": [
       {"size": [1.1423, 1.45, 0.24], "at": [-16.7326, -0.2, -3.282], "material": "none", "turn": [0, 24.294818178564153, 0]},
       {"size": [1.1588, 1.45, 0.24], "at": [-15.746, -0.2, -3.675], "material": "none", "turn": [0, 19.17902555666884, 0]},
       {"size": [1.3111, 1.45, 0.24], "at": [-14.6189, -0.2, -3.9371], "material": "none", "turn": [0, 7.751065053884624, 0]},
@@ -79,6 +79,42 @@
       {"size": [0.8, 0.08, 5.03], "at": [0.6, 4.335, -3.4], "material": "none", "turn": [-4.573921259900861, 0, 0]},
       {"size": [0.06, 1.1, 4.53], "at": [0.16, 4.4, -3.6], "material": "none", "turn": [-4.573921259900861, 0, 0]},
       {"size": [0.06, 1.1, 4.53], "at": [1.04, 4.4, -3.6], "material": "none", "turn": [-4.573921259900861, 0, 0]}
+    ]},
+    "moby_ship_quay": {"models": [{"scene": "res://art/models/moby_ship/quay.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [40, 0.05, 10.8], "at": [0, -1.47, 0.3], "material": "#050a09 r0.95", "solid": false}
+    ]},
+    "moby_ship_davits": {"script": "res://game/props/moby/ship_boats.gd", "models": [{"scene": "res://art/models/moby_ship/davits.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "moby_ship_sails": {"script": "res://game/props/moby/ship_sails.gd", "boxes": [
+    ]},
+    "moby_ship_water": {"script": "res://game/props/moby/ship_water.gd", "boxes": [
+    ]},
+    "moby_ship_name": {"script": "res://game/props/moby/ship_name.gd", "boxes": [
+    ]},
+    "moby_ship_air": {"script": "res://game/props/moby/ship_air.gd", "boxes": [
+    ]},
+    "moby_ship_wigwam": {"models": [{"scene": "res://art/models/moby_ship/wigwam.glb", "at": [0, 0, 0]}], "seats": [{"at": [-0.27, 0.46, 0], "yaw": 90, "size": [0.6, 0.9, 0.6]}], "boxes": [
+      {"size": [0.62, 2, 0.1], "at": [0.3804, 0, 0.8157], "material": "none", "turn": [0, 25, 0]},
+      {"size": [0.62, 2, 0.1], "at": [-0.1717, 0, 0.8835], "material": "none", "turn": [0, -11, 0]},
+      {"size": [0.62, 2, 0.1], "at": [-0.6582, 0, 0.6138], "material": "none", "turn": [0, -47, 0]},
+      {"size": [0.62, 2, 0.1], "at": [-0.8933, 0, 0.1097], "material": "none", "turn": [0, -83, 0]},
+      {"size": [0.62, 2, 0.1], "at": [-0.7872, 0, -0.4363], "material": "none", "turn": [0, -119, 0]},
+      {"size": [0.62, 2, 0.1], "at": [-0.3804, 0, -0.8157], "material": "none", "turn": [0, -155, 0]},
+      {"size": [0.62, 2, 0.1], "at": [0.1717, 0, -0.8835], "material": "none", "turn": [0, -191, 0]},
+      {"size": [0.54, 0.44, 0.52], "at": [-0.3, 0, 0], "material": "none"}
+    ]},
+    "moby_ship_helm": {"script": "res://game/props/moby/ship_helm.gd", "boxes": [
+      {"size": [0.4, 1, 0.72], "at": [2.9, 0, 0], "material": "none"},
+      {"size": [1.5, 0.75, 0.34], "at": [0.6, 0, 0], "material": "none"},
+      {"size": [0.9, 0.7, 0.2], "at": [1.7, 0.4, 0], "material": "none"}
+    ]},
+    "moby_ship_bell": {"script": "res://game/props/moby/ship_bell.gd", "boxes": [
+    ]},
+    "moby_ship_log": {"script": "res://game/props/moby/ship_log.gd", "boxes": [
+    ]},
+    "moby_ship_lamp": {"script": "res://game/props/moby/ship_lamp.gd", "boxes": [
+    ]},
+    "moby_ship_pins": {"script": "res://game/props/moby/ship_pins.gd", "boxes": [
     ]}
   }
 }

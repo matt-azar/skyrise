@@ -1,8 +1,9 @@
 [gd_scene format=3]
-; built from 36a66f56659de6b78e619e7b2fd0c477 as d9fda12e7848a2a3236221e8f061988f
+; built from 5a9cfe4c4a8d85076a04a688179c1cfb as d608d16a88e7bbdbd739794cccbcd702
 
-[ext_resource type="PackedScene" path="res://art/models/moby_ship/deck.glb" id="ext_1"]
-[ext_resource type="PackedScene" path="res://art/models/moby_ship/hull.glb" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/moby_ship/beard.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/moby_ship/deck.glb" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/moby_ship/hull.glb" id="ext_3"]
 
 [sub_resource type="BoxShape3D" id="box_1"]
 size = Vector3(1.1423, 1.45, 0.24)
@@ -301,6 +302,8 @@ shape = SubResource("box_32")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.1, -0.1, 0)
 shape = SubResource("box_33")
 
-[node name="Hull49" parent="." unique_id=1106140516 instance=ExtResource("ext_2")]
+[node name="Hull49" parent="." unique_id=1106140516 instance=ExtResource("ext_3")]
 
-[node name="Deck50" parent="." unique_id=930299710 instance=ExtResource("ext_1")]
+[node name="Deck50" parent="." unique_id=930299710 instance=ExtResource("ext_2")]
+
+[node name="Beard51" parent="." unique_id=197598182 instance=ExtResource("ext_1")]

@@ -58,30 +58,67 @@ def spars():
     return out
 
 
+S = "moby/ship_"
+SEA_FLOOR = -1.47
 PROPS = {
-    "moby_ship_hull": prop(sides(), models=[glb("hull"), glb("deck")], merge=False),
+    "moby_ship_hull": prop(sides(), models=[glb("hull"), glb("deck"), glb("beard")], merge=False),
     "moby_ship_spars": prop(spars(), models=[glb("plank"), *[glb(f"{kind}_{m}") for m in AT for kind in ("mast", "rig")]], merge=False),
+    "moby_ship_quay": prop([b(40, 0.05, 10.8, 0, SEA_FLOOR, 0.3, "#050a09 r0.95")], models=[glb("quay")], merge=False),
+    "moby_ship_davits": prop([], models=[glb("davits")], script=S + "boats"),
+    "moby_ship_sails": prop([], script=S + "sails"),
+    "moby_ship_water": prop([], script=S + "water"),
+    "moby_ship_name": prop([], script=S + "name"),
+    "moby_ship_air": prop([], script=S + "air"),
+    "moby_ship_wigwam": prop([
+        *[b(0.62, 2.0, 0.1, 0.9 * math.cos(math.radians(a)), 0, 0.9 * math.sin(math.radians(a)), "none", solid=True, turn=[0, 90 - a, 0]) for a in range(65, 300, 36)],
+        hit(0.54, 0.44, 0.52, -0.30, 0, 0)], models=[glb("wigwam")], merge=False,
+        seats=[{"at": [-0.27, 0.46, 0], "yaw": 90, "size": [0.6, 0.9, 0.6]}]),
+    "moby_ship_helm": prop([hit(0.4, 1.0, 0.72, 2.9, 0, 0), hit(1.5, 0.75, 0.34, 0.6, 0, 0), hit(0.9, 0.7, 0.2, 1.7, 0.4, 0)], script=S + "helm"),
+    "moby_ship_bell": prop([], script=S + "bell"),
+    "moby_ship_log": prop([], script=S + "log"),
+    "moby_ship_lamp": prop([], script=S + "lamp"),
+    "moby_ship_pins": prop([], script=S + "pins"),
 }
 
 
+def on_rail(x, s, out=0.07, up=0.07):
+    p = ship.side(ship.np.array([x]), s, out, 0.0)[0]
+    return float(p[0]), float(p[2]), ship.RAIL + float(ship.sheer(x)) + up
+
+
 def place():
-    here = lambda id, kind, x=0, z=0, yaw=0, y=None, **k: P(id, kind, x, MID + z, yaw, y, **k)
-    return {"props": on(WHARF, here("ship_hull", "moby_ship_hull"), here("ship_spars", "moby_ship_spars")),
-            "lights": lights()}
+    here = lambda id, kind, x=0, z=0, yaw=0, y=None, **k: P(id, "moby_ship_" + kind, x, MID + z, yaw, y, **k)
+    items = [here("ship_" + k, k) for k in ("hull", "spars", "quay", "davits", "sails", "water", "name", "air")]
+    items += [here("ship_wigwam", "wigwam", -8.0, 1.55), here("ship_helm", "helm", -16.45), here("ship_bell", "bell", AT["mizzen"] + 0.2),
+              here("ship_log", "log", -16.72, 1.75, -90)]
+    for i, (x, s, first) in enumerate(((7.0, -1, 0), (-0.35, 1, 2), (-12.0, -1, 4), (6.4, 1, 6))):
+        px, pz, y = on_rail(x, s)
+        items.append(here(f"ship_pins_{i + 1}", "pins", px, pz, 0 if s < 0 else 180, y, first=first))
+    for i, (x, s, shines) in enumerate(((-6.95, -1, True), (-13.4, 1, False), (2.4, 1, False), (9.3, -1, False))):
+        px, pz, y = on_rail(x, s)
+        items.append(here(f"ship_lamp_rail_{i + 1}", "lamp", px, pz, -90 if s < 0 else 90, y - 0.01, shines=shines))
+    items += [here("ship_lamp_companion", "lamp", -5.3, 0, 0, 3.72, hung="line", line=1.15), here("ship_lamp_bow", "lamp", 11.6, 0, 0, 3.72, hung="line", line=1.1, shines=True),
+              here("ship_lamp_stern", "lamp", -17.58, 0.55, 0, 1.63, hung="crook")]
+    return {"props": on(WHARF, *items), "lights": lights()}
 
 
 def lights():
     dusk = [Lt(f"ship_dusk_{i}", x, z, y, (0.2, 0.2), e, r, DUSK, panel=False) for i, (x, z, y, e, r) in enumerate((
-        (-14, 13.0, 7.6, 0.9, 11), (-4, 13.0, 7.8, 0.9, 11), (5, 13.0, 7.8, 0.9, 11), (14.5, 12.0, 7.6, 0.9, 11), (-9, 5.2, 7.4, 0.7, 10), (3, 5.2, 7.4, 0.7, 10), (15, 5.4, 7.2, 0.7, 10)))]
+        (-14, 13.4, 7.0, 2.2, 12), (-4, 13.4, 7.2, 2.2, 12), (5, 13.4, 7.2, 2.2, 12), (14.5, 12.6, 7.0, 2.2, 12), (-9, 5.0, 7.2, 1.6, 11), (3, 5.0, 7.2, 1.6, 11), (15, 5.4, 7.0, 1.6, 11)))]
     return on(WHARF, *dusk)
 
 
 def V(name, level, x, y, z, yaw, pitch=0): return {"name": name, "level": level, "at": [x, y, z], "yaw": yaw, "pitch": pitch}
 
 
+def use(name, prop, station): return {**V(name, 55, 0, 1.67, 2.0, 180), "station": f"Generated/Props/{prop}/{station}", "use": True}
+
+
 VIEWS = [
     V("first", 55, 0, 1.67, 2.0, 180, 3), V("first_up", 56, 0, 1.67, 2.2, 180, -8),
     V("quarter", 55, -18.6, 1.67, 3.0, 235, 0), V("bow", 55, 18.8, 1.67, 3.0, 128, 4),
-    V("deck_aft", 55, 11.5, 1.67, 9.0, 90, 4), V("deck_fore", 55, -16.4, 1.67, 9.9, 275, 6),
-    V("side", 55, -9.8, 1.67, 3.6, 215, -12), V("top", 56, 0.6, 2.05, 8.9, 220, -20), V("gallery_west", 56, -17, 1.67, 2.6, 240, -14),
+    V("deck_aft", 55, 11.5, 1.67, 9.0, 90, 4), V("deck_fore", 55, -13.0, 1.67, 11.0, 290, 6),
+    V("side", 55, -9.8, 1.67, 3.6, 215, -12), V("boats", 55, 0.5, 1.67, 11.2, 200, -14), V("gallery_west", 56, -17, 1.67, 2.6, 240, -14),
+    V("stern", 55, -19.0, 1.67, 3.4, 205, -14), V("wigwam", 55, -4.0, 1.67, 12.3, 70, 0), V("helm_place", 55, -13.0, 1.67, 10.6, 60, -12),
+    use("steer", "ShipHelm", "Station"), use("compass", "ShipHelm", "Binnacle"), use("log", "ShipLog", "Station"),
 ]

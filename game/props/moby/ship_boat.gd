@@ -8,7 +8,7 @@ class_name MobyShipBoat
 ## tools/assets/moby_ship_boats.py builds both.
 
 const LONG := 7.2
-const WIDE := 1.56
+const WIDE := 1.36
 const MODEL := "res://art/models/moby_ship/boat.glb"
 const STILL := "res://art/models/moby_ship/boat_still.glb"
 ## The top of each thwart from the bow aft: harpooneer, bow, midship, tub, after. Oarsmen face aft.

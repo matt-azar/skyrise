@@ -1849,3 +1849,5 @@ art/sounds/moby_chase_touch.ogg,"Touch, for the chase",Made by tools/audio/moby_
 art/sounds/moby_chase_wood_break.ogg,"Wood break, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
 art/sounds/moby_chase_wood_creak.ogg,"Wood creak, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
 art/voices/moby_chase/,"Lines from Moby-Dick, whispered in part by tools/audio/moby_chase_whisper.py",Recorded by tools/audio/voices.py with Kokoro (Apache 2.0),Skyrise,Own work
+art/sounds/moby_ship_*.ogg,"The Pequod at her wharf, by tools/audio/moby_ship.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_ship_*.ogg,"Her timber, water, wind and wake, by tools/audio/moby_ship.py",Made for Skyrise,Skyrise,Own work
