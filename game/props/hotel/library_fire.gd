@@ -16,17 +16,8 @@ var _far := false
 
 
 func _ready() -> void:
-	for i: int in 3:
-		var sheet := QuadMesh.new()
-		sheet.size = Vector2(0.62 - i * 0.1, 0.55)
-		var look := ShaderMaterial.new()
-		look.shader = load("res://game/props/hotel/library_flame.gdshader") as Shader
-		look.set_shader_parameter(&"seed", i * 7.3)
-		sheet.material = look
-		var flame := part(sheet, Vector3((i - 1) * 0.09, 0.375, -0.02 + i * 0.045))
-		flame.rotation.y = (i - 1) * 0.35
-		flame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		_flames.append(look)
+	HotelFlames.kindle(self)
+	_flames = HotelFlames.lay(self, Vector3(0, 0.14, 0.03), Vector2(0.78, 0.72))
 	_light = lamp(Vector3(0, 0.55, 0.65), Color("ff9a48"), 1.0, 4.0)
 	_crackle = loop("loop_hotel_lib_fire", Vector3(0, 0.4, 0.1), -10.0, 12.0)
 	_crackle.play()
