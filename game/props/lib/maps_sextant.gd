@@ -47,7 +47,7 @@ func _ready() -> void:
 	_layer.add_child(glass)
 	_card = LibMapsCard.new(400.0)
 	add_child(_card)
-	_station = station("Look through the sextant", HINT % "The tower uptown", Vector3(0.34, 0.4, 0.4), Vector3(0, 1.45, 0), EYES, EYES + Vector3.FORWARD)
+	_station = station("Use the sextant", HINT % "The tower uptown", Vector3(0.34, 0.4, 0.4), Vector3(0, 1.45, 0), EYES, EYES + Vector3.FORWARD)
 	_station.field_of_view = FIELD
 	_station.began.connect(_begin)
 	_station.finished.connect(_finish)
@@ -128,13 +128,13 @@ func read() -> void:
 	var off := arc - true_height()
 	sound("lib_maps_tool", EYES, -14.0)
 	if absf(off) > CLOSE:
-		reading = "Not yet. The light is %s the line." % ("above" if off < 0.0 else "below")
+		reading = "The light is %s the line." % ("above" if off < 0.0 else "below")
 	elif target == 0:
-		reading = "The North Star is %s high. That is our latitude, so the island is where it was yesterday." % degrees(arc)
+		reading = "The North Star is %s above the horizon. That is also the latitude of the city." % degrees(arc)
 	else:
 		var flat := Vector2(ROOF.x - _eye().x, ROOF.z - _eye().z).length()
 		var high := _eye().y + tan(deg_to_rad(arc)) * flat
-		reading = "%s. It is %s feet off by the city table, so that roof is %d feet above the street." % [degrees(arc), _comma(int(flat * 3.28084)), roundi(high * 3.28084)]
+		reading = "The roof is %s above the level. It is %s feet away, so it stands %d feet above the street." % [degrees(arc), _comma(int(flat * 3.28084)), roundi(high * 3.28084)]
 	_show()
 
 
@@ -152,4 +152,4 @@ func _show() -> void:
 	_look.set_shader_parameter(&"down", (arc - true_height()) / FIELD)
 	_look.set_shader_parameter(&"is_star", 1.0 if target == 0 else 0.0)
 	_look.set_shader_parameter(&"color", Color("dfe8ff") if target == 0 else Color("ff5a3c"))
-	_card.write("The arc reads " + degrees(arc), "The North Star" if target == 0 else "A red light on a tower uptown", "Bring the light down to the line, then read it." if reading.is_empty() else reading)
+	_card.write("The arc reads " + degrees(arc), "The North Star" if target == 0 else "A tower uptown", "Bring the light down to the line." if reading.is_empty() else reading)

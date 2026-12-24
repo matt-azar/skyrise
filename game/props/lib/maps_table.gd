@@ -4,7 +4,7 @@ extends Prop
 ## tools/assets/lib_maps.py until they lie over each other street for street. The
 ## brass dial turns the years. A lens moves over them for the small print, a map
 ## wheel measures, and a little tower marks where this building stands. The last
-## place on the dial is a map nobody has drawn yet.
+## place on the dial is a map with no date, whose streets go on into the rivers.
 
 const TOP := 0.86
 const SIZE := Vector2(4.0, 2.25)
@@ -16,8 +16,7 @@ const STRENGTH := 2.1
 const EYE := Vector3(0, 1.02, 0.42) ## From the lens.
 const DIAL := Vector3(0, TOP + 0.02, 1.27)
 const SWEEP := 0.42 ## Radians of the dial between two maps.
-const NIGHT := 1.03 ## What a street measures after ten at night, to what it does by day.
-const HINT := "[Mouse] or [W A S D]  Move the glass      [Q] [E] or [Wheel]  Turn the years      [Space]  Map wheel      [Esc]  Step back"
+const HINT := "[Mouse] or [W A S D]  Move the glass      [Q] [E] or [Wheel]  Turn the dial      [Space]  Map wheel      [Esc]  Step back"
 const HINT_WHEEL := "[Mouse] or [W A S D]  Roll the wheel along a street      [Space]  Read it      [Esc]  Step back"
 
 var index := 5.0 ## Where the dial points, counting maps from 0.
@@ -57,12 +56,12 @@ func _ready() -> void:
 	_light = lamp(Vector3(0, 2.02, 0), Color("ffcf94"), 0.9, 3.4)
 	_card = LibMapsCard.new()
 	add_child(_card)
-	_station = station("Look over the city", HINT, Vector3(SIZE.x, 0.12, SIZE.y - 0.1), Vector3(0, TOP + 0.05, -0.05), Vector3(0, TOP, 0) + EYE, Vector3(0, TOP, 0))
+	_station = station("Study the maps", HINT, Vector3(SIZE.x, 0.12, SIZE.y - 0.1), Vector3(0, TOP + 0.05, -0.05), Vector3(0, TOP, 0) + EYE, Vector3(0, TOP, 0))
 	_station.field_of_view = 52.0
 	_station.began.connect(_begin)
 	_station.finished.connect(_finish)
 	_station.pressed.connect(_press)
-	handle("Turn the years on", Vector3(0.42, 0.16, 0.3), DIAL, func(_player: Player) -> void: turn_on())
+	handle("Turn the dial", Vector3(0.42, 0.16, 0.3), DIAL, func(_player: Player) -> void: turn_on())
 	set_process(false)
 	_show_years()
 	_move(Vector2.ZERO)
@@ -95,7 +94,7 @@ func _make_dial() -> void:
 	part(Ironwork.join(pieces), Vector3.ZERO, plate)
 	for i: int in _maps.size():
 		var way := _way(i)
-		var word := words(str(int(_maps[i].year)) if i < _maps.size() - 1 else "?", 0.019, way * 0.119 + Vector3(0, 0.0045, 0), Color("2a221a"), "serif_bold", plate)
+		var word := words(str(int(_maps[i].year)) if i < _maps.size() - 1 else "\u2014", 0.019, way * 0.119 + Vector3(0, 0.0045, 0), Color("2a221a"), "serif_bold", plate)
 		word.basis = Basis(Vector3.UP, atan2(-way.x, -way.z)) * Basis(Vector3.RIGHT, -PI / 2.0)
 	_hand = pivot(Vector3(0, 0.006, 0), plate)
 	part(Ironwork.join([
@@ -243,7 +242,7 @@ func _process(delta: float) -> void:
 		_let_go()
 		set_process(false)
 		var map: Dictionary = _maps[int(_goal)]
-		Captions.say(self, "%s. %s" % [_year(int(_goal)), map.title], 3.0)
+		Captions.say(self, map.title if int(_goal) == _maps.size() - 1 else "%s, %s" % [map.title, _year(int(_goal))], 3.0)
 
 
 func _press(event: InputEvent) -> void:
@@ -272,7 +271,7 @@ func _move(by: Vector2) -> void:
 		_wheel.position = Vector3(at.x, TOP + 0.004, at.y)
 		var step := (_at - from) * SIZE
 		if step.length() > 0.0:
-			measured += step.length() / SIZE.x * METRES * (NIGHT if is_night() else 1.0)
+			measured += step.length() / SIZE.x * METRES
 			_tread.rotate_object_local(Vector3.RIGHT, -step.length() / 0.012)
 			_wheel.rotation.y = lerp_angle(_wheel.rotation.y, atan2(-step.x, -step.y), 0.25)
 			if _path.is_empty() or (_path[-1] - at).length() > 0.004:
@@ -302,11 +301,6 @@ func _put_down_wheel() -> void:
 	_station.say_hint(HINT)
 	sound("lib_maps_tool", _wheel.position, -14.0, 0.9)
 	_write()
-
-
-func is_night() -> bool:
-	var hour: int = Time.get_datetime_dict_from_system().hour
-	return hour >= 22 or hour < 5
 
 
 func distance() -> String:
@@ -395,7 +389,7 @@ func _write() -> void:
 		return
 	var i := clampi(roundi(index), 0, _maps.size() - 1)
 	var map: Dictionary = _maps[i]
-	var more: String = "This building:  " + map.here
+	var more: String = map.here
 	if _measuring or _path.size() > 1:
-		more = distance() + ("" if _measuring or not is_night() else ".  It was less by day.")
-	_card.write("%s.  %s" % [_year(i), map.title], map.maker, map.note, more)
+		more = distance()
+	_card.write("%s, %s" % [map.title, _year(i)] if i < _maps.size() - 1 else String(map.title), map.maker, map.note, more)

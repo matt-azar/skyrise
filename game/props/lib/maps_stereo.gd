@@ -11,7 +11,7 @@ const EYES := Vector3(0, 1.2, 0.2)
 const HOLDER := Vector3(0, 1.16, -0.31)
 const ENOUGH := 5 ## Cards seen in the round before the ticket is stamped.
 const HINT := "[A] [D]  Another card      [Mouse]  Lean      [Space]  %s      [Esc]  Look up"
-const NEXT: Array[String] = ["Both pictures", "Swap them, to cross your eyes", "In the round"]
+const NEXT: Array[String] = ["Both pictures", "Swap them", "One picture"]
 
 var card := 0
 var way := ROUND
@@ -59,7 +59,7 @@ func _ready() -> void:
 	_station.began.connect(_begin)
 	_station.finished.connect(_finish)
 	_station.pressed.connect(_press)
-	handle("Take the next card", Vector3(0.26, 0.18, 0.2), Vector3(0.4, 0.86, 0.02), func(_player: Player) -> void: turn_card(1))
+	handle("Change the card", Vector3(0.26, 0.18, 0.2), Vector3(0.4, 0.86, 0.02), func(_player: Player) -> void: turn_card(1))
 	set_process(false)
 	_show_card()
 

@@ -33,7 +33,7 @@ func _ready() -> void:
 	_ribbon(small, PackedVector2Array(ISLAND), 0.0008)
 	part(small, _place(Vector2.ZERO, 0.0026)).material_override = Blocks.material("#22355c r0.8")
 	part(_ink, _place(Vector2.ZERO, 0.0027)).material_override = Blocks.material("#7a2a1c r0.8")
-	words("Trace me", 0.013, _place(Vector2(0.165, -0.045), 0.0028), Color("22355c"), "hand").rotation.x = -PI / 2.0
+	words("Manhattan", 0.013, _place(Vector2(0.165, -0.045), 0.0028), Color("22355c"), "hand").rotation.x = -PI / 2.0
 	part(Ironwork.spun([Vector2(0, 0), Vector2(0.03, 0), Vector2(0.032, 0.008), Vector2(0.012, 0.014), Vector2(0.008, 0.035), Vector2(0, 0.036)], Ironwork.BRASS), _place(Vector2.ZERO, 0.002))
 	for long: float in [ARM, ARM, ARM / 2.0, ARM / 2.0]:
 		var bar := pivot(Vector3.ZERO)

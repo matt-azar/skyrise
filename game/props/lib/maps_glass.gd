@@ -73,7 +73,7 @@ func _mark_tides() -> void:
 		words(label, 0.017 if i % 6 == 0 else 0.015, middle + Vector3(sin(angle), cos(angle), 0) * 0.108, LibMaps.INK, "serif_bold" if i % 6 == 0 else "serif")
 	words("FALLING", 0.0105, middle + Vector3(0.05, 0, 0), LibMaps.FADED, "serif")
 	words("RISING", 0.0105, middle + Vector3(-0.05, 0, 0), LibMaps.FADED, "serif")
-	words("Hours to the next.  The Harbor", 0.0095, middle + Vector3(0, -0.055, 0), LibMaps.FADED, "serif_italic")
+	words("Hours to the next tide", 0.0095, middle + Vector3(0, -0.055, 0), LibMaps.FADED, "serif_italic")
 	_tide = _hand(middle + Vector3(0, 0, 0.005), 0.115, "#20304f r0.35 m0.5")
 
 
@@ -116,8 +116,8 @@ func tap() -> void:
 	shake.tween_property(_needle, "rotation:z", angle - signf(change) * 0.16, 0.05)
 	shake.tween_property(_needle, "rotation:z", angle + 0.04, 0.12)
 	shake.tween_property(_needle, "rotation:z", angle, 0.25)
-	var means := "Falling. Take a coat." if change < -0.05 else "Rising. Leave the coat." if change > 0.05 else "Steady, for whatever that is worth up here."
-	Captions.say(self, "%.2f inches. %s" % [now, means], 3.5)
+	var means := "It is falling." if change < -0.05 else "It is rising." if change > 0.05 else "It is steady."
+	Captions.say(self, "The pressure is %.2f inches. %s" % [now, means], 3.5)
 
 
 ## Hours since 1970.
@@ -137,7 +137,7 @@ static func tide_words(hours: float) -> String:
 	var at := tide(hours)
 	var is_falling := at < 0.5
 	var left := (0.5 - at if is_falling else 1.0 - at) * TIDE
-	return "The tide is %s. %s water at Governors Island in about %d hours %02d minutes, by the moon." % ["going out" if is_falling else "coming in", "Low" if is_falling else "High", int(left), int(fmod(left, 1.0) * 60.0)]
+	return "The tide is %s. %s water at Governors Island is in about %d hours %02d minutes." % ["going out" if is_falling else "coming in", "Low" if is_falling else "High", int(left), int(fmod(left, 1.0) * 60.0)]
 
 
 func _show_hands() -> void:

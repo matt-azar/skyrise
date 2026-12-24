@@ -19,7 +19,7 @@ func _ready() -> void:
 	var sheet_words := LibMaps.sheet(sheet)
 	var plate := size.y / 2.0 + 0.026
 	words(sheet_words.title, 0.015, Vector3(0, -plate, 0.0395), LibMaps.INK, "serif_bold").visibility_range_end = 5.0
-	var stop := station("Look at " + sheet_words.title, "", Vector3(size.x, size.y, 0.04), Vector3(0, 0, 0.02), Vector3(0, 0, size.x * 0.9), Vector3.ZERO)
+	var stop := station("Look at the map", "", Vector3(size.x, size.y, 0.04), Vector3(0, 0, 0.02), Vector3(0, 0, size.x * 0.9), Vector3.ZERO)
 	var viewer := LibMapsViewer.new()
 	viewer.sheet = sheet
 	add_child(viewer)

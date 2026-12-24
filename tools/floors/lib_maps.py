@@ -144,9 +144,9 @@ def place():
         P("maps_barometer", "lib_maps_barometer", 1.3, north, y=1.62), P("maps_armchair", "lib_maps_armchair", -5.1, -10.9, 120), P("maps_side_table", "lib_maps_side_table", -5.15, -10.1),
         P("maps_case_1", "lib_maps_case", -4.35, south - .18, 180, bays=4, shelves=9, case_id="maps_case_1", number=71, high_every=3), P("maps_ladder", "lib_core_ladder", -4.35, south - .18, 180, reach=1.9, start=-1.2),
         P("maps_rollers", "lib_maps_rollers", .3, south, 180), P("maps_plan", "lib_maps_plan", 3.9, south, 180, y=1.72), P("maps_own_frame", "lib_maps_own_frame", 6.45, south, 180, y=1.62),
-        P("maps_frame_gores", "lib_maps_frame", -7.84, -12.2, 90, y=2.1, sheet="gores", width=1.8), P("maps_frame_cook", "lib_maps_frame", 7.84, -12.2, 270, y=2.2, sheet="cook", width=1.5), P("maps_frame_castello", "lib_maps_frame", 7.84, -6.15, 270, y=1.66, sheet="castello", width=.9),
+        P("maps_frame_gores", "lib_maps_frame", -7.84, -12.2, 90, y=2.1, sheet="gores", width=1.8), P("maps_frame_cook", "lib_maps_frame", 7.84, -12.2, 270, y=2.2, sheet="viele", width=1.7), P("maps_frame_castello", "lib_maps_frame", 7.84, -6.15, 270, y=1.66, sheet="castello", width=.9),
         P("maps_sign", "document", -7.84, -9.15, 90, y=1.55, text="lib_maps/room", standing=True, fixed=True),
-        P("maps_note_streets", "document", 7.15, -11.6, 262, y=.888, text="lib_maps/streets"), P("maps_note_edge", "document", -7.0, -12.75, 100, y=.888, text="lib_maps/edge"), P("maps_note_pym", "document", -7.05, -11.75, 84, y=.888, text="lib_maps/pym"),
+        P("maps_note_streets", "document", 7.15, -11.6, 262, y=.888, text="lib_maps/streets"), P("maps_note_pym", "document", -7.05, -11.75, 84, y=.888, text="lib_maps/pym"),
         P("maps_note_globe", "document", 5.0, -9.86, 12, y=1.002, text="lib_maps/globe"), P("maps_note_stereo", "document", 2.42, -14.2, 6, y=.783, text="lib_maps/stereo"),
     )
     lights = on(HIGH,

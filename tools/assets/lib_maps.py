@@ -4,7 +4,7 @@
 table    Eight real maps of Manhattan, bent into one frame so that they lie over each other.
 undrawn  The sheet past the end of the dial, drawn here from the streets of today.
 drawers  Old maps for the plan chests.
-frames   Two for the walls, and one drawn here.
+frames   Two more sheets, for a wall and a drawer.
 globe    Rand McNally's globe of 1887 and Croswell's stars of 1810, unwrapped for a sphere.
 stereo   Stereographs of New York, with how far each part stands from the eye.
 
@@ -264,15 +264,8 @@ def undrawn() -> None:
 		d.line(line, fill=150, width=2 * s, joint="curve")
 	for ring in (1900, 2150, 2400):
 		d.line([px(*hand(-5600 + math.cos(t) * ring * 1.02, 320 + math.sin(t) * ring * .95, 20)) for t in np.radians(np.arange(150, 212, 2))], fill=135, width=2 * s, joint="curve")
-	# One street more than there is, from the tower, in red.
-	at, line = np.array(TOWER, float), []
-	for i in range(150):
-		line.append(px(*at))
-		at += np.array([math.cos(i / 17) * 6 + 2.5, 11 + math.sin(i / 9) * 7])
-	r.line(line, fill=230, width=3 * s, joint="curve")
 	x, y = px(*TOWER)
 	r.rectangle((x - 9 * s, y - 9 * s, x + 9 * s, y + 9 * s), outline=230, width=2 * s)
-	hand_font = lambda size: ImageFont.truetype(str(FONTS / "script.ttf"), size * s)
 	serif = lambda size: ImageFont.truetype(str(FONTS / "serif_italic.ttf"), size * s)
 	def write(u, v, words, font, on=d, shade=215, turn=0.0):
 		box = font.getbbox(words)
@@ -282,15 +275,8 @@ def undrawn() -> None:
 		x, y = px(u, v)
 		target = red if on is r else ink
 		target.paste(shade, (int(x), int(y)), tile)
-	write(-7450, -1450, "Manhattan, as it will have been", serif(76))
-	write(-7440, -1175, "drawn before the fact by E. Halloran.  Not for sale, not for navigation.", hand_font(34))
-	write(-5700, -760, "here the piers were a mistake", hand_font(30), turn=9)
-	write(-2850, 2500, "nobody has walked this yet", hand_font(34), turn=-3)
-	write(-600, 2240, "river? ask it", hand_font(32), turn=2)
-	write(-7300, 2050, "it was still going when I ran out of paper", hand_font(34), turn=-4)
-	write(140, 1440, "it was not here on Tuesday", hand_font(27), on=r, shade=230, turn=-2)
-	write(-4350, 2900, "?", serif(190), shade=120)
-	write(860, 2800, "?", serif(130), shade=120)
+	write(-7450, -1450, "Manhattan", serif(76))
+	write(-7440, -1175, "E. Halloran", serif(40))
 	paper = np.ones((h, w, 3)) * np.array([236, 224, 196])
 	mottle = gaussian_filter(rng.normal(size=(h // 8, w // 8)), 14)
 	mottle = np.asarray(Image.fromarray((mottle / mottle.std()).astype(np.float32)).resize((w, h), Image.BICUBIC))
@@ -347,32 +333,11 @@ def frames() -> None:
 	for name, (url, longest) in FRAMES.items():
 		sheet = Image.open(fetch(name + ".jpg", url)).convert("RGB")
 		sheet.thumbnail((longest, longest), Image.LANCZOS)
-		keep(sheet.crop((0, 0, sheet.width // 4 * 4, sheet.height // 4 * 4)), f"frames/{name}.webp", 72)
-	# The last drawer holds a map of itself.
-	rng = np.random.default_rng(12)
-	w, h = 2048, 1408
-	mottle = gaussian_filter(rng.normal(size=(h, w)), 60)
-	paper = np.ones((h, w, 3)) * np.array([232, 222, 198]) * (1 + mottle / mottle.std() * .02 + gaussian_filter(rng.normal(size=(h, w)), 1) * .05)[..., None]
-	sheet = Image.fromarray(paper.clip(0, 255).astype(np.uint8))
-	d = ImageDraw.Draw(sheet)
-	font = lambda name, size: ImageFont.truetype(str(FONTS / (name + ".ttf")), size)
-	x0, y0, x1, y1 = 40, 40, w - 40, h - 40
-	while x1 - x0 > 60:
-		d.rectangle((x0, y0, x1, y1), outline=(60, 48, 42), width=max(1, round((x1 - x0) / 400)))
-		k = (x1 - x0) / 1968
-		if k > .06:
-			words = "A drawer, actual size, with its contents"
-			f = font("serif_italic", max(6, round(62 * k)))
-			d.text((x0 + 60 * k, y0 + 44 * k), words, font=f, fill=(60, 48, 42))
-			f = font("script", max(5, round(34 * k)))
-			d.text((x0 + 60 * k, y1 - 100 * k), "surveyed by E. Halloran, lying down", font=f, fill=(60, 48, 42))
-			for at in (.3, .7):
-				cx = x0 + (x1 - x0) * at
-				d.arc((cx - 60 * k, y1 - 40 * k, cx + 60 * k, y1 + 30 * k), 0, 180, fill=(60, 48, 42), width=max(1, round(5 * k)))
-		x0, x1, y0, y1 = x0 + (x1 - x0) * .16, x1 - (x1 - x0) * .10, y0 + (y1 - y0) * .16, y1 - (y1 - y0) * .10
-	keep(sheet, "drawers/itself.webp", 78)
-	sheet.thumbnail((512, 512), Image.LANCZOS)
-	keep(sheet, "drawers/itself_small.webp", 74)
+		sheet = sheet.crop((0, 0, sheet.width // 4 * 4, sheet.height // 4 * 4))
+		keep(sheet, f"frames/{name}.webp", 72)
+		if name == "cook":
+			sheet.thumbnail((512, 512), Image.LANCZOS)
+			keep(sheet.crop((0, 0, sheet.width // 4 * 4, sheet.height // 4 * 4)), "drawers/cook_small.webp", 74)
 
 
 # The globes

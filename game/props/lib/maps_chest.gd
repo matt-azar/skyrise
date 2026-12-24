@@ -113,7 +113,7 @@ func slide(which: int) -> void:
 
 func _show_open() -> void:
 	for i: int in SHEETS:
-		_handles[i].prompt = ("Shut" if i == open else "Open") + " drawer %d, %s" % [number + i, LibMaps.sheet(_sheets[i]).tab]
+		_handles[i].prompt = "%s drawer %d" % ["Close" if i == open else "Open", number + i]
 	_station.enabled = open >= 0
 	_station.collision_layer = _handles[0].collision_layer if open >= 0 else 0 # Or it would hide the drawers.
 	_lying.visible = open >= 0
@@ -121,7 +121,7 @@ func _show_open() -> void:
 		return
 	var id: String = _sheets[open]
 	var sheet := LibMaps.sheet(id)
-	_station.prompt = "Look at " + sheet.title
+	_station.prompt = "Look at the sheet"
 	_station.position = Vector3(0, _height(open) + 0.075, FRONT + OUT / 2.0 - 0.02)
 	_viewer.sheet = id
 	var picture: Texture2D = load(LibMaps.FOLDER + "drawers/%s_small.webp" % id)

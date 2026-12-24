@@ -8,7 +8,7 @@ extends Prop
 const LEAN := 23.5
 const FRICTION := 0.34
 const FASTEST := 5.0
-const HINT := "[Mouse] or [A D]  Turn it      [W S]  Move the needle      [Space]  Give it a push      [Esc]  Step back"
+const HINT := "[Mouse] or [A D]  Turn it      [W S]  Move the needle      [Space]  Push      [Esc]  Step back"
 
 @export var which := "earth"
 @export var radius := 0.55
@@ -48,7 +48,7 @@ func _ready() -> void:
 	part(sphere, Vector3.ZERO, _ball)
 	_make_meridian()
 	_rumble = loop("loop_lib_maps_globe", Vector3(0, height, 0), -60.0, 7.0)
-	_station = station("Turn the globe" if which == "earth" else "Turn the heavens", HINT, Vector3.ONE * radius * 1.7, Vector3(0, height, 0), Vector3(0, height + 0.24, radius + 0.82), Vector3(0, height + 0.02, 0))
+	_station = station("Turn the globe", HINT, Vector3.ONE * radius * 1.7, Vector3(0, height, 0), Vector3(0, height + 0.24, radius + 0.82), Vector3(0, height + 0.02, 0))
 	_station.field_of_view = 50.0
 	_station.began.connect(func() -> void:
 		_card.visible = true
@@ -59,7 +59,7 @@ func _ready() -> void:
 	_card = LibMapsCard.new(380.0)
 	add_child(_card)
 	var rim := radius + 0.13
-	handle("Give it a push", Vector3(rim * 2.0, 0.1, rim * 2.0), Vector3(0, height - 0.08, 0), func(_player: Player) -> void: push(2.4))
+	handle("Push the globe", Vector3(rim * 2.0, 0.1, rim * 2.0), Vector3(0, height - 0.08, 0), func(_player: Player) -> void: push(2.4))
 	set_process(false)
 	_show_turn()
 
@@ -133,7 +133,7 @@ func _process(delta: float) -> void:
 		_rumble.stop()
 		if not _spoken:
 			_spoken = true
-			Captions.say(self, "It stops at %s." % place(), 3.0)
+			Captions.say(self, "The needle is over %s." % place(), 3.0)
 		set_process(false)
 
 

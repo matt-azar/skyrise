@@ -1,7 +1,7 @@
 class_name LibMapsCard
 extends CanvasLayer
-## A card of Halloran's in the corner of the screen: what is being looked at, who
-## made it, and what he thinks of it.
+## A catalog card in the corner of the screen: what is being looked at, who
+## made it, and a line about it.
 
 var title: Label
 var about: Label

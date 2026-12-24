@@ -25,11 +25,11 @@ func _ready() -> void:
 	quad.size = SIZE
 	quad.material = LibMaps.paint(_view.get_texture())
 	_sheet = part(quad, Vector3(0, 0, 0.02))
-	_note = words("Kept for you.\nE. H.", 0.05, Vector3(0, 0, 0.022), Color("a58e66"), "hand")
-	_station = station("Look at your map", "", Vector3(SIZE.x, SIZE.y, 0.04), Vector3(0, 0, 0.02), Vector3(0, 0, 0.95), Vector3.ZERO)
+	_note = words("Reserved", 0.05, Vector3(0, 0, 0.022), Color("a58e66"), "serif_italic")
+	_station = station("Look at the map", "", Vector3(SIZE.x, SIZE.y, 0.04), Vector3(0, 0, 0.02), Vector3(0, 0, 0.95), Vector3.ZERO)
 	var viewer := LibMapsViewer.new()
 	viewer.picture = _view.get_texture()
-	viewer.words = {"title": "Your own map", "about": "The only copy", "note": "Hung where the damp will not get it. I have checked it against the island, and prefer yours."}
+	viewer.words = {"title": "Your map", "about": "Drawn in this room"}
 	add_child(viewer)
 	viewer.serve(_station)
 	var library := Lanthorn.of(self)

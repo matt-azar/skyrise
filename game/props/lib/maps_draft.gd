@@ -41,7 +41,7 @@ func _ready() -> void:
 	var paper := part(plane, Vector3(0, 0.965, -0.02))
 	paper.rotation.x = LEAN
 	_make_screen()
-	_station = station("Draw a map of your own", HINT, Vector3(1.15, 0.12, 0.8), Vector3(0, 0.99, -0.02), Vector3(0, 1.62, 0.32), Vector3(0, 0.96, -0.02))
+	_station = station("Draw a map", HINT, Vector3(1.15, 0.12, 0.8), Vector3(0, 0.99, -0.02), Vector3(0, 1.62, 0.32), Vector3(0, 0.96, -0.02))
 	_station.wants_mouse = true
 	_station.began.connect(_begin)
 	_station.finished.connect(_finish)
@@ -74,7 +74,7 @@ func _make_screen() -> void:
 		picture.size = Vector2(1000, 700)
 		button.add_child(picture)
 		picture.show_only({"coast": ["coast", [30, 48, 44, 34, 58, 44, 74, 28, 92, 40, 110, 30, 132, 46]], "river": ["river", [40, 24, 58, 34, 66, 48, 88, 46, 100, 58, 124, 56]],
-			"name": ["name", 82, 38, "Avalon"], "town": ["town", 82, 62], "rose": ["rose", 40, 48], "ship": ["ship", 82, 50], "monster": ["monster", 80, 52]}.get(TOOLS[i], [TOOLS[i], 82, 48]))
+			"name": ["name", 82, 38, "Cape"], "town": ["town", 82, 62], "rose": ["rose", 40, 48], "ship": ["ship", 82, 50], "monster": ["monster", 80, 52]}.get(TOOLS[i], [TOOLS[i], 82, 48]))
 		if TOOLS[i] == "rose":
 			picture.scale = Vector2.ONE * 0.75
 			picture.position = Vector2(50, 16)
@@ -175,7 +175,7 @@ func next_sheet() -> void:
 func hang() -> void:
 	var book := _book()
 	if marks().is_empty():
-		_label.text = "There is nothing on it yet. Halloran would hang it anyway."
+		_label.text = "The sheet is empty."
 		return
 	book.hung = -1 if int(book.hung) == int(book.on) else int(book.on)
 	sound("lib_maps_card", Vector3(0, 1, 0), -8.0)

@@ -30,7 +30,7 @@ func mouse(at: Vector2, is_down: bool) -> void:
 func test_lib_maps_the_table_goes_through_the_years() -> void:
 	var table := await enter("MapsCityTable", 1) as LibMapsTable
 	await stand(table, Vector3(0, 0, 1.9))
-	var dial := prompted(table, "Turn the years on")
+	var dial := prompted(table, "Turn the dial")
 	for i: int in 9:
 		dial.use(game.player)
 		await wait_until(func() -> bool: return not table.is_processing(), 8.0, "a map to come up")
@@ -48,7 +48,7 @@ func test_lib_maps_the_table_goes_through_the_years() -> void:
 
 func test_lib_maps_the_wheel_measures() -> void:
 	var table := await enter("MapsCityTable", 1) as LibMapsTable
-	var look := await use_station(table, "Look over the city", Vector3(0, 0, 1.9))
+	var look := await use_station(table, "Study the maps", Vector3(0, 0, 1.9))
 	await wait_until(func() -> bool: return not Input.is_action_pressed(&"fire"), 1.0, "hands off")
 	await physics_frames(3)
 	await press(&"fire")
@@ -75,10 +75,10 @@ func test_lib_maps_every_drawer_opens() -> void:
 		var chest := await enter(name, 1) as LibMapsChest
 		await stand(chest, Vector3(0, 0, 1.6))
 		for i: int in LibMapsChest.SHEETS:
-			prompted(chest, "Open drawer %d," % (chest.number + i)).use(game.player)
+			prompted(chest, "Open drawer %d" % (chest.number + i)).use(game.player)
 			await seconds(0.8)
 			equal(chest.open, i, "the drawer that is open")
-			var sheet := prompted(chest, "Look at") as PropStation
+			var sheet := prompted(chest, "Look at the sheet") as PropStation
 			sheet.use(game.player)
 			await wait_until(func() -> bool: return not (chest._viewer as LibMapsViewer).is_processing() or chest._viewer._loading.is_empty(), 10.0, "the sheet")
 			chest._viewer.magnify(3.0, Vector2(100, 50))
@@ -99,11 +99,11 @@ func test_lib_maps_the_globe_turns_and_names_places() -> void:
 	equal(globe.place(), "New York", "where it stands at first")
 	await stand(globe, Vector3(0, 0, 1.5))
 	var before := globe.turned
-	prompted(globe, "Give it a push").use(game.player)
+	prompted(globe, "Push the globe").use(game.player)
 	await seconds(0.5)
 	check(absf(globe.turned - before) > 0.3, "it did not turn")
 	await wait_until(func() -> bool: return not globe.is_processing(), 40.0, "it to stop")
-	check(Captions.showing(globe).begins_with("It stops at"), "nothing said where it stopped")
+	check(Captions.showing(globe).begins_with("The needle is over"), "nothing said where it stopped")
 	for place: Array in [["Cairo", 31.2, 30.0], ["Sydney", 151.2, -33.9], ["Easter Island", -109.0, -27.0]]:
 		globe.restore([-deg_to_rad(place[1]), place[2]])
 		equal(globe.place(), place[0], "under the needle")
@@ -136,7 +136,7 @@ func test_lib_maps_the_stereoscope() -> void:
 func test_lib_maps_a_map_of_your_own() -> void:
 	var desk := await enter("MapsDraftingTable", 1) as LibMapsDraft
 	var frame := await enter("MapsOwnFrame", 1) as LibMapsOwnFrame
-	var draw := await use_station(desk, "Draw a map of your own", Vector3(0, 0, 0.95))
+	var draw := await use_station(desk, "Draw a map", Vector3(0, 0, 0.95))
 	var sheet := desk._sheet
 	var at := func(x: float, y: float) -> Vector2: return sheet.position + Vector2(x, y) / LibMapsDrawing.SHEET * sheet.size
 	mouse(at.call(200, 200), true)
@@ -180,9 +180,9 @@ func test_lib_maps_a_map_of_your_own() -> void:
 
 func test_lib_maps_the_sextant_finds_the_latitude() -> void:
 	var sextant := await enter("MapsSextant", 1) as LibMapsSextant
-	await use_station(sextant, "Look through the sextant", Vector3(0, 0, 0.8))
+	await use_station(sextant, "Use the sextant", Vector3(0, 0, 0.8))
 	sextant.read()
-	check(sextant.reading.begins_with("Not yet"), "it read a star that is not on the line")
+	check(sextant.reading.begins_with("The light is"), "it read a star that is not on the line")
 	Input.action_press(&"back")
 	await wait_until(func() -> bool: return sextant.arc >= LibMapsSextant.LATITUDE - 0.05, 12.0, "the star to come down")
 	Input.action_release(&"back")
@@ -228,12 +228,12 @@ func test_lib_maps_the_tides_keep_the_moon() -> void:
 func test_lib_maps_the_rollers_snap() -> void:
 	var wall := await enter("MapsRollers", 1) as LibMapsRollers
 	await stand(wall, Vector3(0, 0, 1.5))
-	prompted(wall, "Let go of").use(game.player)
+	prompted(wall, "Roll the map up").use(game.player)
 	await seconds(1.0)
 	check(not wall.down[0], "the first map is still down")
-	prompted(wall, "Pull down The City").use(game.player)
+	wall._pulls[1].use(game.player)
 	await seconds(1.4)
-	check(wall.down[1] and prompted(wall, "Look at The City") != null, "the second map did not come down")
+	check(wall.down[1] and wall._stations[1].enabled, "the second map did not come down")
 	var state: Variant = saved(wall)
 	wall.restore([false, false, false])
 	wall.restore(state)

@@ -25,6 +25,8 @@ static func sheet(id: String) -> Dictionary:
 static func path_of(id: String) -> String:
 	if id == "castello":
 		return FOLDER + "table/1660.webp"
+	if id == "viele":
+		return FOLDER + "table/1865.webp"
 	return FOLDER + ("frames/" if id in ["gores", "cook"] else "drawers/") + id + ".webp"
 
 
