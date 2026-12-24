@@ -12,7 +12,7 @@ var _next: Dictionary[String, int] = {} # Where to go on, for each floor.
 ## Takes stills of the loaded floor into FOLDER/<floor>.zip. The files are packed
 ## in the background. Returns how many there are.
 func record(floors: FloorManager, folder := Cctv.our_folder(), patience := PATIENCE) -> int:
-	if floors.floor_root == null or not floors.floor_root.has_node(^"Cameras") or DisplayServer.get_name() == "headless":
+	if not floors.is_complete or not floors.floor_root.has_node(^"Cameras") or DisplayServer.get_name() == "headless":
 		return 0
 	var main := get_viewport()
 	var eye := SubViewport.new()
