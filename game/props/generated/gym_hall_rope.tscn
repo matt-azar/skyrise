@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/gym/hall_climbing_rope.gd" id="ext_1"]
+
+[node name="GymHallRope" type="StaticBody3D" unique_id=1964319032]
+script = ExtResource("ext_1")
