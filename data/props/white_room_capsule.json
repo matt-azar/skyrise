@@ -1,0 +1,21 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "wr_capsule": {"script": "res://game/props/white_room/capsule.gd", "boxes": [
+      {"size": [0.14, 2.3, 0.74], "at": [0.74, 0.1, 0], "material": "none", "turn": [0, 0, 0]},
+      {"size": [0.14, 2.3, 0.74], "at": [0.37, 0.1, -0.6409], "material": "none", "turn": [0, 60, 0]},
+      {"size": [0.14, 2.3, 0.74], "at": [-0.37, 0.1, -0.6409], "material": "none", "turn": [0, 120, 0]},
+      {"size": [0.14, 2.3, 0.74], "at": [-0.74, 0.1, 0], "material": "none", "turn": [0, 180, 0]},
+      {"size": [0.14, 2.3, 0.74], "at": [-0.37, 0.1, 0.6409], "material": "none", "turn": [0, 240, 0]},
+      {"size": [0.14, 2.3, 0.74], "at": [0.37, 0.1, 0.6409], "material": "none", "turn": [0, 300, 0]},
+      {"size": [1.2, 0.1, 1.2], "at": [0, 2.3, 0], "material": "none"},
+      {"size": [2.02, 0.1, 0.2], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "wr_capsule_suit": {"script": "res://game/props/white_room/capsule_suit.gd", "boxes": [
+      {"size": [0.5, 1.7, 0.36], "at": [0, 0, -0.02], "material": "none"}
+    ]},
+    "wr_capsule_suit_hung": {"script": "res://game/props/white_room/capsule_suit.gd", "boxes": [
+      {"size": [0.5, 1.4, 0.3], "at": [0, 0.6, -0.02], "material": "none"}
+    ]}
+  }
+}

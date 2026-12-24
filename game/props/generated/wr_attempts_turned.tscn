@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a2abd9524d491f3992bb81e37bb067f7 as 27d2c72032173364d70ed0adff204c67
+
+[ext_resource type="Script" path="res://game/props/white_room/attempts_turned.gd" id="ext_1"]
+
+[node name="WrAttemptsTurned" type="StaticBody3D" unique_id=888752289]
+script = ExtResource("ext_1")

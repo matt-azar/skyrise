@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "pier_sign": {"script": "res://game/props/pier/pier_sign.gd", "boxes": [
+    ]},
+    "pier_string": {"script": "res://game/props/pier/pier_string.gd", "boxes": [
+    ]},
+    "pier_lantern": {"merge": true, "boxes": [
+      {"size": [0.12, 0.3, 0.02], "at": [0, 0, 0.01], "material": "#a8874a r0.6 m0.55", "radius": 0.008, "solid": false},
+      {"size": [0.01, 0.32, 0.32], "at": [0, 0, 0], "material": "#a8874a r0.6 m0.55", "radius": 0.01, "solid": false, "shape": "tube", "points": [[0, 0.25, 0.02], [0, 0.32, 0.1], [0, 0.28, 0.16]], "sides": 8},
+      {"size": [0.13, 0.02, 0.13], "at": [0, 0.06, 0.16], "material": "#a8874a r0.6 m0.55", "solid": false, "shape": "cylinder"},
+      {"size": [0.1, 0.15, 0.1], "at": [0, 0.08, 0.16], "material": "#ffcf8e g1.8", "solid": false, "shape": "cylinder"},
+      {"size": [0.15, 0.06, 0.15], "at": [0, 0.23, 0.16], "material": "#a8874a r0.6 m0.55", "solid": false, "shape": "lathe", "points": [[0.075, 0], [0.05, 0.04], [0.012, 0.06]], "sides": 12}
+    ]}
+  }
+}

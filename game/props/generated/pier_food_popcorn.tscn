@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7949f3ef2e27513110724dd7c58dc415 as c924cc4a7d152415dfee07537dc4e1d5
+
+[ext_resource type="Script" path="res://game/props/pier/food_popcorn.gd" id="ext_1"]
+
+[node name="PierFoodPopcorn" type="StaticBody3D" unique_id=150134669]
+script = ExtResource("ext_1")

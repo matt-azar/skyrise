@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 98197408534b216a04206936fa287d49 as 039316ad86f1183f9b1bad0b867c759b
+
+[ext_resource type="Script" path="res://game/props/pier/moon_front.gd" id="ext_1"]
+
+[node name="PierMoonFront" type="StaticBody3D" unique_id=423701446]
+script = ExtResource("ext_1")

@@ -1,0 +1,2463 @@
+{
+ "notice": {
+  "name": "notice",
+  "style": "plain",
+  "paper": "e6d8b4",
+  "ink": "3a2f28",
+  "accent": "8d3b2a",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "CLOSED FOR THE WINTER",
+     "center": true,
+     "points": 62
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Cloud Pier has enjoyed its thirty-eighth season. We hope that you did too.",
+     "center": true
+    },
+    {
+     "text": "WE OPEN AGAIN IN THE SPRING.",
+     "center": true
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "Tickets keep. So do prizes.",
+     "center": true
+    },
+    {
+     "small": "O. Marchbanks, Proprietor. September 5, 1961",
+     "center": true
+    },
+    {
+     "gap": 14
+    },
+    {
+     "hand": "Rides are oiled. Go on in.  W.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "rider_rules": {
+  "name": "rider's card rules",
+  "style": "deco",
+  "size": [
+   0.42,
+   0.4
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE RIDER'S CARD",
+     "center": true
+    },
+    {
+     "text": "Ten rides, ten boxes. Take a card and ride. The card finds its own holes.",
+     "center": true
+    },
+    {
+     "text": "Show a full card at this window for 25 tickets and a keepsake.",
+     "center": true
+    },
+    {
+     "small": "One keepsake to a rider. Riders are counted.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "lost_book": {
+  "name": "book of lost children",
+  "style": "typed",
+  "paper": "e6dabb",
+  "size": [
+   0.27,
+   0.33
+  ],
+  "pages": [
+   [
+    {
+     "gap": 180
+    },
+    {
+     "title": "LOST CHILDREN",
+     "center": true,
+     "points": 76
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Found, minded and returned",
+     "center": true
+    },
+    {
+     "gap": 40
+    },
+    {
+     "text": "Season of 1924 to",
+     "center": true
+    },
+    {
+     "gap": 120
+    },
+    {
+     "hand": "Mrs. L. Abernathy",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "Summer 1924",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Hazel Moss",
+       "3",
+       "There are two",
+       "Mother, cross"
+      ],
+      [
+       "Clarence Roy",
+       "8",
+       "Crying",
+       "Aunt"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Dorothy Nolan",
+       "6",
+       "Hiding, not lost",
+       "Father"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "title": "Summer 1925",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Eugene Beck",
+       "8",
+       "Wet",
+       "Mother, cross"
+      ],
+      [
+       "Judith Moss",
+       "6",
+       "Wet",
+       "Father"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Clarence Lind",
+       "6",
+       "Wet",
+       "Mother"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    }
+   ],
+   [
+    {
+     "title": "Summer 1926",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Found the toys",
+       "-"
+      ],
+      [
+       "Gary Moss",
+       "8",
+       "Asleep",
+       "Grandmother"
+      ],
+      [
+       "Harold Adair",
+       "8",
+       "Hiding, not lost",
+       "Mother"
+      ],
+      [
+       "Harold Culver",
+       "7",
+       "Wet",
+       "Father, crying"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "title": "Summer 1927",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Stanley Voigt",
+       "3",
+       "Sticky",
+       "Father"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Donald Culver",
+       "5",
+       "Wet",
+       "Grandmother"
+      ],
+      [
+       "Clarence Beck",
+       "7",
+       "Sticky",
+       "Grandmother"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    }
+   ],
+   [
+    {
+     "title": "Summer 1928",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Larry Haas",
+       "7",
+       "Asked for a dog",
+       "Mother"
+      ],
+      [
+       "Larry Ostrow",
+       "5",
+       "Ate the crayon",
+       "Father, crying"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Carol Moss",
+       "5",
+       "Would not say",
+       "Father, crying"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "title": "Summer 1929",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Roger Culver",
+       "8",
+       "Has the hiccups",
+       "Both parents"
+      ],
+      [
+       "Harold Moss",
+       "9",
+       "Is a horse now",
+       "Both parents"
+      ],
+      [
+       "Eugene Kemp",
+       "8",
+       "Hiding, not lost",
+       "Mother, cross"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+    },
+    {
+     "gap": 6
+    }
+   ],
+   [
+    {
+     "title": "Summer 1930",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Raymond Doyle",
+       "3",
+       "Brought a crab",
+       "Mother, cross"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Edna Ostrow",
+       "4",
+       "Crying",
+       "Both parents"
+      ],
+      [
+       "Hazel Lind",
+       "6",
+       "Ate the crayon",
+       "Mother"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "title": "Summer 1931",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Linda Doyle",
+       "5",
+       "Is a horse now",
+       "Father, crying"
+      ],
+      [
+       "Mabel Farrow",
+       "5",
+       "Is a horse now",
+       "Grandmother"
+      ],
+      [
+       "June Bell",
+       "6",
+       "There are two",
+       "Father"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Same dress",
+       "-"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    }
+   ],
+   [
+    {
+     "title": "Summer 1932",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "June Lind",
+       "4",
+       "Sticky",
+       "Mother"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Donald Moss",
+       "4",
+       "Asleep",
+       "Both parents"
+      ],
+      [
+       "Edna Voigt",
+       "8",
+       "One shoe",
+       "Mother"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "title": "Summer 1933",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Dennis Moss",
+       "9",
+       "Crying",
+       "Mother"
+      ],
+      [
+       "Pearl Roy",
+       "8",
+       "Is a horse now",
+       "Aunt"
+      ],
+      [
+       "Judith Beck",
+       "6",
+       "Hiding, not lost",
+       "A brother"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    }
+   ],
+   [
+    {
+     "title": "Summer 1934",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Norman Ostrow",
+       "8",
+       "Is a horse now",
+       "Father"
+      ],
+      [
+       "Mabel Lind",
+       "8",
+       "There are two",
+       "Father, crying"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Donald Farrow",
+       "4",
+       "There are two",
+       "Mother"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "title": "Summer 1935",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Norman Haas",
+       "3",
+       "There are two",
+       "Grandmother"
+      ],
+      [
+       "Larry Pruett",
+       "3",
+       "Sticky",
+       "Father, crying"
+      ],
+      [
+       "Kenneth Culver",
+       "9",
+       "Brought a crab",
+       "Both parents"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+    },
+    {
+     "gap": 6
+    }
+   ],
+   [
+    {
+     "title": "Summer 1936",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Shirley Nolan",
+       "3",
+       "Sticky",
+       "Aunt"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Hazel Doyle",
+       "5",
+       "Hiding, not lost",
+       "A brother"
+      ],
+      [
+       "Harold Haas",
+       "6",
+       "Wet",
+       "Father"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "title": "Summer 1937",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Won the potato sack race",
+       "-"
+      ],
+      [
+       "Roger Moss",
+       "9",
+       "Sticky",
+       "Aunt"
+      ],
+      [
+       "Judith Beck",
+       "3",
+       "Crying",
+       "Mother, cross"
+      ],
+      [
+       "Betty Culver",
+       "9",
+       "One shoe",
+       "Mother"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    }
+   ],
+   [
+    {
+     "title": "Summer 1938",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Liked the camera man",
+       "-"
+      ],
+      [
+       "Shirley Sills",
+       "4",
+       "There are two",
+       "Mother, cross"
+      ],
+      [
+       "Ruth Nolan",
+       "8",
+       "Wet",
+       "Both parents"
+      ],
+      [
+       "Judith Lind",
+       "4",
+       "Not crying",
+       "Both parents"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "title": "Summer 1939",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Donald Nolan",
+       "9",
+       "Ate the crayon",
+       "Father, crying"
+      ],
+      [
+       "Ruth Lind",
+       "9",
+       "Wet",
+       "Mother"
+      ],
+      [
+       "Harold Lind",
+       "3",
+       "Asked for a dog",
+       "Father, crying"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    }
+   ],
+   [
+    {
+     "title": "Summer 1940",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Linda Pruett",
+       "7",
+       "Hiding, not lost",
+       "Mother"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Kenneth Bell",
+       "4",
+       "Would not say",
+       "Aunt"
+      ],
+      [
+       "Linda Kemp",
+       "9",
+       "Wet",
+       "Grandmother"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "title": "Summer 1941",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Pearl Lind",
+       "7",
+       "Crying",
+       "Mother"
+      ],
+      [
+       "Susan Pruett",
+       "6",
+       "Asleep",
+       "Aunt"
+      ],
+      [
+       "Leonard Haas",
+       "6",
+       "Crying",
+       "Father, crying"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+    },
+    {
+     "gap": 6
+    }
+   ],
+   [
+    {
+     "title": "Summer 1942",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Clarence Moss",
+       "6",
+       "Is a horse now",
+       "Both parents"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Eugene Moss",
+       "8",
+       "Wet",
+       "Father, crying"
+      ],
+      [
+       "Mabel Ostrow",
+       "7",
+       "One shoe",
+       "Father, crying"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "title": "Summer 1943",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Norman Beck",
+       "9",
+       "Asleep",
+       "Grandmother"
+      ],
+      [
+       "Raymond Ostrow",
+       "4",
+       "One shoe",
+       "Father"
+      ],
+      [
+       "Ruth Lind",
+       "5",
+       "One shoe",
+       "A brother"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    }
+   ],
+   [
+    {
+     "title": "Summer 1944",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Harold Haas",
+       "5",
+       "Sticky",
+       "Mother"
+      ],
+      [
+       "Roger Weiss",
+       "9",
+       "There are two",
+       "Father"
+      ],
+      [
+       "Ruth Nolan",
+       "7",
+       "Not crying",
+       "Aunt"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Asked who was winning",
+       "-"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "title": "Summer 1945",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Larry Kemp",
+       "9",
+       "Not crying",
+       "Father"
+      ],
+      [
+       "Dorothy Doyle",
+       "6",
+       "Has the hiccups",
+       "Both parents"
+      ],
+      [
+       "Betty Haas",
+       "3",
+       "Crying",
+       "Father, crying"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    }
+   ],
+   [
+    {
+     "title": "Summer 1946",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Kenneth Moss",
+       "6",
+       "Asleep",
+       "Father"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Linda Pruett",
+       "3",
+       "Would not say",
+       "Grandmother"
+      ],
+      [
+       "Stanley Bell",
+       "9",
+       "Is a horse now",
+       "Grandmother"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "title": "Summer 1947",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "June Doyle",
+       "9",
+       "There are two",
+       "Mother"
+      ],
+      [
+       "Donald Culver",
+       "7",
+       "Not crying",
+       "Father"
+      ],
+      [
+       "Norman Doyle",
+       "8",
+       "Would not say",
+       "Mother"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+    },
+    {
+     "gap": 6
+    }
+   ],
+   [
+    {
+     "title": "Summer 1948",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Linda Nolan",
+       "5",
+       "Sticky",
+       "Father, crying"
+      ],
+      [
+       "Donald Roy",
+       "5",
+       "Crying",
+       "Father"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Dorothy Doyle",
+       "7",
+       "One shoe",
+       "Both parents"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "title": "Summer 1949",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Roger Tran",
+       "6",
+       "Is a horse now",
+       "Grandmother"
+      ],
+      [
+       "Ruth Haas",
+       "8",
+       "Asleep",
+       "A brother"
+      ],
+      [
+       "Clarence Ostrow",
+       "8",
+       "Sticky",
+       "A brother"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    }
+   ],
+   [
+    {
+     "title": "Summer 1950",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Susan Adair",
+       "3",
+       "Asleep",
+       "Mother, cross"
+      ],
+      [
+       "Donald Ostrow",
+       "6",
+       "Has the hiccups",
+       "Both parents"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Carol Roy",
+       "4",
+       "There are two",
+       "Mother"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "title": "Summer 1951",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Judith Farrow",
+       "8",
+       "Sticky",
+       "Both parents"
+      ],
+      [
+       "Larry Moss",
+       "5",
+       "Ate the crayon",
+       "Aunt"
+      ],
+      [
+       "Pearl Sills",
+       "4",
+       "Brought a crab",
+       "Grandmother"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    }
+   ],
+   [
+    {
+     "title": "Summer 1952",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Raymond Culver",
+       "5",
+       "Asleep",
+       "Aunt"
+      ],
+      [
+       "Leonard Sills",
+       "3",
+       "Wet",
+       "Aunt"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Corrected my spelling",
+       "-"
+      ],
+      [
+       "Harold Bell",
+       "4",
+       "Ate the crayon",
+       "Aunt"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "title": "Summer 1953",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Edna Beck",
+       "6",
+       "Asked for a dog",
+       "A brother"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Leonard Sills",
+       "9",
+       "Ate the crayon",
+       "Aunt"
+      ],
+      [
+       "Eugene Moss",
+       "5",
+       "Is a horse now",
+       "Mother"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+    },
+    {
+     "gap": 6
+    }
+   ],
+   [
+    {
+     "title": "Summer 1954",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Hazel Voigt",
+       "5",
+       "Ate the crayon",
+       "Aunt"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Norman Sills",
+       "7",
+       "Not crying",
+       "Mother"
+      ],
+      [
+       "Shirley Sills",
+       "3",
+       "Asked for a dog",
+       "Mother"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "title": "Summer 1955",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Judith Farrow",
+       "6",
+       "Not crying",
+       "Father, crying"
+      ],
+      [
+       "Roger Lind",
+       "8",
+       "One shoe",
+       "Father, crying"
+      ],
+      [
+       "Betty Roy",
+       "4",
+       "Sticky",
+       "Both parents"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    }
+   ],
+   [
+    {
+     "title": "Summer 1956",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Edna Voigt",
+       "8",
+       "Asked for a dog",
+       "Mother, cross"
+      ],
+      [
+       "Clarence Sills",
+       "9",
+       "Wet",
+       "Both parents"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ],
+      [
+       "Roger Doyle",
+       "6",
+       "Ate the crayon",
+       "Mother, cross"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "title": "Summer 1957",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Dennis Doyle",
+       "9",
+       "Has the hiccups",
+       "Aunt"
+      ],
+      [
+       "Norman Ostrow",
+       "6",
+       "Wet",
+       "Father"
+      ],
+      [
+       "Stanley Culver",
+       "7",
+       "Wet",
+       "Father"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    }
+   ],
+   [
+    {
+     "title": "Summer 1958",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Stanley Kemp",
+       "9",
+       "One shoe",
+       "A brother"
+      ],
+      [
+       "Dorothy Farrow",
+       "3",
+       "One shoe",
+       "Grandmother"
+      ],
+      [
+       "Edna Nolan",
+       "9",
+       "Sticky",
+       "Aunt"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "title": "Summer 1959",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Dennis Haas",
+       "4",
+       "Would not say",
+       "Mother"
+      ],
+      [
+       "Pearl Moss",
+       "5",
+       "Would not say",
+       "Father, crying"
+      ],
+      [
+       "Donald Pruett",
+       "5",
+       "Sticky",
+       "Both parents"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Not worried",
+       "-"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing. Cocoa drunk."
+    },
+    {
+     "gap": 6
+    }
+   ],
+   [
+    {
+     "title": "Summer 1960",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Mabel Haas",
+       "9",
+       "Hiding, not lost",
+       "Aunt"
+      ],
+      [
+       "Kenneth Haas",
+       "7",
+       "Not crying",
+       "A brother"
+      ],
+      [
+       "Betty Roy",
+       "7",
+       "One shoe",
+       "Mother"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Asked if I was tired",
+       "-"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "title": "Summer 1961",
+     "points": 40
+    },
+    {
+     "columns": [
+      [
+       "Name",
+       "Age",
+       "State",
+       "Came for by"
+      ],
+      [
+       "Edna Beck",
+       "4",
+       "One shoe",
+       "Mother, cross"
+      ],
+      [
+       "Dennis Doyle",
+       "7",
+       "Asleep",
+       "Father"
+      ],
+      [
+       "Harold Adair",
+       "7",
+       "Crying",
+       "Mother, cross"
+      ],
+      [
+       "Ivy",
+       "about 7",
+       "Said goodbye this time",
+       "-"
+      ]
+     ],
+     "points": 21
+    },
+    {
+     "small": "Ivy, 44 inches. Gone by closing."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "hand": "Thirty-eight summers. I never once saw her arrive.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "abernathy": {
+  "name": "note",
+  "style": "note",
+  "size": [
+   0.15,
+   0.15
+  ],
+  "pages": [
+   [
+    {
+     "text": "Spare mittens in the blue box. Cocoa in the tin. Leave the small chair by the window where it is.",
+     "points": 42
+    },
+    {
+     "text": "L. A.",
+     "points": 42
+    }
+   ]
+  ]
+ },
+ "unclaimed": {
+  "name": "list",
+  "style": "typed",
+  "size": [
+   0.18,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "Unclaimed"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1 bear, one eye\n1 drum, tin\n1 shell, loud\n1 hat, gentleman's\n1 umbrella, dry\n7 mittens, all left"
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "Keep till somebody asks."
+    }
+   ]
+  ]
+ },
+ "wendell": {
+  "name": "Wendell's notes",
+  "style": "note",
+  "paper": "e2d199",
+  "size": [
+   0.17,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "April 1962"
+    },
+    {
+     "text": "Oiled everything. Greased the wheel bearings twice. Mr. M. says the spring, so it wants to be ready for the spring.",
+     "points": 43
+    },
+    {
+     "text": "W. Oake",
+     "points": 43
+    }
+   ],
+   [
+    {
+     "title": "March 1963"
+    },
+    {
+     "text": "No letter from Mr. M. this year. Carousel pulls to the left. So did I after two hours of it. Fixed.",
+     "points": 43
+    },
+    {
+     "text": "W. Oake",
+     "points": 43
+    }
+   ],
+   [
+    {
+     "title": "April 1967"
+    },
+    {
+     "text": "Nobody has stopped my key working. New belt on the Nor'easter. Rode it. Somebody has to.",
+     "points": 43
+    },
+    {
+     "text": "W. Oake",
+     "points": 43
+    }
+   ],
+   [
+    {
+     "title": "May 1971"
+    },
+    {
+     "text": "Changed 212 bulbs. By the time you get to the end the first ones have gone. Leaving them as they are. They look right.",
+     "points": 43
+    },
+    {
+     "text": "W. Oake",
+     "points": 43
+    }
+   ],
+   [
+    {
+     "title": "April 1978"
+    },
+    {
+     "text": "Knees no good on the stairs. Slide still quickest way down.",
+     "points": 43
+    },
+    {
+     "text": "W. Oake",
+     "points": 43
+    }
+   ],
+   [
+    {
+     "title": "April 1983"
+    },
+    {
+     "text": "Turnstile had gone up by one since last year. Not me. I come in by the elevator.",
+     "points": 43
+    },
+    {
+     "text": "W. Oake",
+     "points": 43
+    }
+   ],
+   [
+    {
+     "title": "April 1987"
+    },
+    {
+     "text": "All running sweet. Started the spare horse, somebody else can finish it. Paint's on the bench.",
+     "points": 43
+    },
+    {
+     "text": "W. Oake",
+     "points": 43
+    }
+   ]
+  ]
+ },
+ "bulbs": {
+  "name": "note",
+  "style": "note",
+  "paper": "d9cda8",
+  "ink": "3a2a20",
+  "size": [
+   0.13,
+   0.11
+  ],
+  "pages": [
+   [
+    {
+     "text": "BULBS. Crate is mixed, good and dead. Try before you climb.  W.",
+     "points": 56
+    }
+   ]
+  ]
+ },
+ "switches": {
+  "name": "card",
+  "style": "typed",
+  "size": [
+   0.18,
+   0.13
+  ],
+  "pages": [
+   [
+    {
+     "text": "Lamp lit: ride has run in the last few minutes.\nSwitch: that ride's string of lights.\nRides start themselves. Don't ask me.",
+     "points": 38
+    },
+    {
+     "hand": "W.O.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "turnstile": {
+  "name": "turnstile report",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "Turnstile Report",
+     "points": 46
+    },
+    {
+     "text": "Monday, September 4, 1961. Last night."
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "",
+       "In",
+       "Out"
+      ],
+      [
+       "First count",
+       "2,214",
+       "2,213"
+      ],
+      [
+       "Second count",
+       "2,214",
+       "2,213"
+      ],
+      [
+       "Third count",
+       "2,214",
+       "2,213"
+      ]
+     ]
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "Rides walked. Benches walked. Moon drained. Nobody."
+    },
+    {
+     "text": "Mr. Marchbanks says to put down an even number. I have put down what it says."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Dolores Finch"
+    },
+    {
+     "hand": "I left the booth lamp on.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "ledger": {
+  "name": "ledger",
+  "style": "letter",
+  "size": [
+   0.24,
+   0.32
+  ],
+  "pages": [
+   [
+    {
+     "title": "Season of 1924"
+    },
+    {
+     "columns": [
+      [
+       "Tickets sold",
+       "$18,204"
+      ],
+      [
+       "Bulbs",
+       "$611"
+      ],
+      [
+       "Horses, 30",
+       "$9,000"
+      ],
+      [
+       "Gulls, removal of",
+       "$40"
+      ],
+      [
+       "Gulls, return of",
+       "$40"
+      ],
+      [
+       "Profit",
+       "$212"
+      ]
+     ]
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "They said nobody would come up. They came up."
+    }
+   ],
+   [
+    {
+     "title": "Season of 1941"
+    },
+    {
+     "columns": [
+      [
+       "Tickets sold",
+       "$31,870"
+      ],
+      [
+       "Bulbs",
+       "$1,430"
+      ],
+      [
+       "Paint, coral",
+       "$308"
+      ],
+      [
+       "Sea, sound of",
+       "$55"
+      ],
+      [
+       "Profit",
+       "$1,006"
+      ]
+     ]
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Must it be coral?  D.F."
+    },
+    {
+     "hand": "Yes.  O.M."
+    }
+   ],
+   [
+    {
+     "title": "Season of 1961"
+    },
+    {
+     "columns": [
+      [
+       "Tickets sold",
+       "$6,118"
+      ],
+      [
+       "Bulbs",
+       "$2,207"
+      ],
+      [
+       "Roof, buckets for",
+       "$31"
+      ],
+      [
+       "Mrs. A., cocoa",
+       "$12"
+      ],
+      [
+       "Loss",
+       "$8,440"
+      ]
+     ]
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "One good summer would do it. Sixty floors would do it."
+    }
+   ]
+  ]
+ },
+ "plan60": {
+  "name": "plan",
+  "style": "blueprint",
+  "size": [
+   0.72,
+   0.5
+  ],
+  "pages": [
+   [
+    {
+     "title": "CLOUD PIER NO. 2",
+     "points": 50
+    },
+    {
+     "text": "Proposed for the 60th floor. O. Marchbanks, 1959.",
+     "points": 24
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Roller coaster to leave the building at the north side and come back at the south.",
+     "points": 24
+    },
+    {
+     "text": "Wheel, 200 ft. Remove ceilings as needed. Sea: real, 4 in. deep.",
+     "points": 24
+    },
+    {
+     "text": "Gulls to be supplied by the city.",
+     "points": 24
+    },
+    {
+     "gap": 4
+    },
+    {
+     "stamp": "NO",
+     "points": 58
+    },
+    {
+     "small": "Building Management"
+    }
+   ]
+  ]
+ },
+ "diary": {
+  "name": "pocket diary",
+  "style": "letter",
+  "size": [
+   0.11,
+   0.15
+  ],
+  "pages": [
+   [
+    {
+     "title": "Diary, 1961",
+     "points": 54
+    },
+    {
+     "text": "Safe man came. I told him to set it to the best day of my life. He asked which. I said the day we opened, what else is there.",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "phones": {
+  "name": "telephone list",
+  "style": "typed",
+  "size": [
+   0.12,
+   0.13
+  ],
+  "pages": [
+   [
+    {
+     "title": "House Phones",
+     "points": 56
+    },
+    {
+     "text": "1  Tickets\n2  Lost children\n3  Workshop\n4  Bandstand\n5  My office",
+     "points": 50
+    }
+   ]
+  ]
+ },
+ "last_ticket": {
+  "name": "ticket",
+  "style": "menu",
+  "paper": "b2563f",
+  "ink": "f1e4c4",
+  "accent": "f1e4c4",
+  "size": [
+   0.12,
+   0.07
+  ],
+  "pages": [
+   [
+    {
+     "title": "CLOUD PIER",
+     "center": true,
+     "points": 92
+    },
+    {
+     "text": "ADMIT ONE CHILD    No. 2214",
+     "center": true,
+     "points": 52
+    },
+    {
+     "small": "Never collected",
+     "center": true,
+     "points": 60
+    }
+   ]
+  ]
+ },
+ "safe_letter": {
+  "name": "letter",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "text": "To whoever opens this,"
+    },
+    {
+     "text": "There is no money. There never was for long."
+    },
+    {
+     "text": "The ticket was on the floor by the turnstile on the last night. Dolores says it is what's left over. I would like it kept, and I would like the pier kept open until it is used."
+    },
+    {
+     "text": "I cannot stand the seaside. All that sand, and nothing to hold on to."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "Odell Marchbanks"
+    }
+   ]
+  ]
+ },
+ "view": {
+  "name": "view map",
+  "style": "plain",
+  "paper": "26505a",
+  "ink": "efe3c2",
+  "accent": "e0ad52",
+  "size": [
+   0.7,
+   0.42
+  ],
+  "pages": [
+   [
+    {
+     "title": "WHAT CAN BE SEEN",
+     "points": 34
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "NORTH",
+       "The park, the lakes, and past them weather"
+      ],
+      [
+       "EAST",
+       "The river, the bridges, and Queens if you must"
+      ],
+      [
+       "UP",
+       "Moon, most nights"
+      ],
+      [
+       "DOWN",
+       "Everyone who didn't come"
+      ]
+     ]
+    },
+    {
+     "gap": 4
+    },
+    {
+     "small": "The sea is behind you, 9 miles. We have not missed it."
+    }
+   ]
+  ]
+ },
+ "taffy": {
+  "name": "tin",
+  "style": "menu",
+  "paper": "2f6a66",
+  "size": [
+   0.12,
+   0.08
+  ],
+  "pages": [
+   [
+    {
+     "title": "SALT TAFFY",
+     "points": 92,
+     "center": true
+    },
+    {
+     "text": "Lasts a season",
+     "center": true,
+     "points": 60
+    }
+   ]
+  ]
+ }
+}

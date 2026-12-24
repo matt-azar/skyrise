@@ -1,0 +1,12 @@
+{
+  "lines": {
+    "pier": { "voice": "am_onyx", "effect": "speaker", "speed": 0.95, "text": "All aboard for the moon! Wave to the good people on the pier. They will wait up for you." },
+    "roofs": { "voice": "am_onyx", "effect": "speaker", "speed": 0.95, "text": "Over the rooftops we go. Mind the chimneys. That cat has never been to bed in her life." },
+    "clouds": { "voice": "am_onyx", "effect": "speaker", "speed": 0.95, "text": "Up through the clouds, and hold on to your hats. The North Wind collects them." },
+    "stars": { "voice": "am_onyx", "effect": "speaker", "speed": 0.88, "text": "Hush now. These are the stars. Somebody has to mind every one of them." },
+    "ground": { "voice": "am_onyx", "effect": "speaker", "speed": 0.95, "text": "The moon, ladies and gentlemen! Solid ground, and mushrooms the size of your aunt." },
+    "queen": { "voice": "am_onyx", "effect": "speaker", "speed": 0.92, "text": "The Moon Queen is at tea. It is always her birthday. She keeps a chair for whoever comes late." },
+    "earth": { "voice": "am_onyx", "effect": "speaker", "speed": 0.88, "text": "Look there. That is home, coming up blue. Everyone you know is asleep on it." },
+    "dawn": { "voice": "am_onyx", "effect": "speaker", "speed": 0.92, "text": "And home by dawn, the same as you left. Count your party, please. Good night, and good morning." }
+  }
+}

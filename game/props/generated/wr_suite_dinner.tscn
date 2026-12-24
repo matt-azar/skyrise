@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ccad9ebdd2813cc35e214b2ad25bd794 as fd511bbf0052a341bd1152a81adc0bf6
+
+[ext_resource type="Script" path="res://game/props/white_room/suite_dinner.gd" id="ext_1"]
+
+[node name="WrSuiteDinner" type="StaticBody3D" unique_id=580995271]
+script = ExtResource("ext_1")

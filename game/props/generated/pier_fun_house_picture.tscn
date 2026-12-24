@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 140411f4926c22842f19a8504e62d4d6 as 4c487e449c85d834a20a73ce3b845efa
+
+[ext_resource type="Script" path="res://game/props/pier/fun_house_picture.gd" id="ext_1"]
+
+[node name="PierFunHousePicture" type="StaticBody3D" unique_id=1164383309]
+script = ExtResource("ext_1")

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+; built from 53e74e48e91abb18fff365aadef98aa2 as b69bbc0168edca9b3475412d1dd88617
+
+[ext_resource type="Script" path="res://game/props/white_room/passage.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_f6b7cebbcb"]
+resource_name = "#ffffff r0.9 g1"
+roughness = 0.9
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(37, 114)
+material = SubResource("paint_f6b7cebbcb")
+add_uv2 = true
+size = Vector3(3.3, 3.75, 0.03)
+
+[node name="WrPassage" type="StaticBody3D" unique_id=940758273]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.875, 0)
+mesh = SubResource("box_1")

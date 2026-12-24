@@ -27,6 +27,8 @@ static func fuse(node: Node3D) -> void:
 		var part := child as MeshInstance3D
 		if part == null or part.get_child_count() > 0 or part.mesh.get_surface_count() != 1:
 			continue
+		if part.owner != null: # From the prop's scene, so its baked light goes by its name.
+			continue
 		var material := part.mesh.surface_get_material(0)
 		if not tools.has(material):
 			tools[material] = SurfaceTool.new()

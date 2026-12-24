@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from bf6d131423845eb793d7f367ff8ea401 as 8aaf6a818aadc417d547f66d4350cff0
+
+[ext_resource type="Script" path="res://game/props/pier/story_string.gd" id="ext_1"]
+
+[node name="PierStoryString" type="StaticBody3D" unique_id=1636456636]
+script = ExtResource("ext_1")
