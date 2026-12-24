@@ -133,9 +133,8 @@ func restore(state: Dictionary) -> void:
 	sheet.month = 6 if stage == MONTHS else 0
 	for kind: String in state.get("ruled", []):
 		_add_line(kind)
-	if stage == DONE:
-		sheet.crossing = crossing()
-		sheet.walked = 1.0
+	sheet.crossing = crossing() if stage == DONE else Vector2(-1, -1)
+	sheet.walked = 1.0 if stage == DONE else 0.0
 	_show()
 
 
