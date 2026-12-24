@@ -1478,3 +1478,48 @@ art/sounds/haunted_front_thirteen.ogg,Made by tools/audio/haunted_front.py,Made 
 art/sounds/haunted_front_windlass.ogg,Made by tools/audio/haunted_front.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_haunted_front_moon.ogg,Made by tools/audio/haunted_front.py,Made for Skyrise,Skyrise,Own work
 art/textures/haunted_front/,Drawn by tools/assets/haunted_front_rug.py,Made for Skyrise,Skyrise,Own work
+art/pictures/haunted/parlor_ghost_story.jpg,"The Ghost Story, 1887",https://clevelandart.org/art/1923.416,Walter MacEwen,CC0
+art/pictures/haunted/parlor_hawk_moth.jpg,"Convolvulus and Metamorphosis of the Convolvulus Hawk Moth, c. 1670–90",https://clevelandart.org/art/2019.9,Maria Sibylla Merian,CC0
+art/pictures/haunted/parlor_violinist.jpg,"The Violin Player, c. 1890–94",https://clevelandart.org/art/1942.1133,James McNeill Whistler,CC0
+art/pictures/haunted/parlor_company.jpg,"A Musical Company, c. 1668",https://clevelandart.org/art/1991.23,Jacob Ochtervelt,CC0
+art/pictures/haunted/parlor_spinet.jpg,"Woman at the Spinet, 1860",https://clevelandart.org/art/2010.166,François Bonvin,CC0
+art/pictures/haunted/parlor_ruins.jpg,"Ruins by Moonlight, 1840",https://clevelandart.org/art/1934.123,Mary Altha Nims,CC0
+art/pictures/haunted/parlor_sorrow.jpg,"Mater Dolorosa (The Virgin Mary Mourning), 1897",https://clevelandart.org/art/2002.54,Georges-Daniel de Monfreid,CC0
+art/pictures/haunted/parlor_hamlet.jpg,"Hamlet: Hamlet Rushes to Follow the Ghost of His Father, 1835",https://clevelandart.org/art/1941.215.2,Eugène Delacroix,CC0
+art/sounds/haunted_parlor_applause.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_bell.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_bellows.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_cello.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_clatter.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_drum.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_glide.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_groan.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_harp_48.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_harp_60.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_harp_72.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_harp_84.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_jingle.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_jingle_drop.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_lever.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_practice.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_rap.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_scrape.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_slide.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_thump.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_tick.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_viola.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_parlor_violin.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_parlor_ball.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_parlor_box.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_parlor_crackle.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_parlor_glass.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_parlor_lantern.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_parlor_quartet.ogg,Made by tools/audio/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_parlor/board.jpg,Drawn by tools/assets/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_parlor/cards.jpg,Drawn by tools/assets/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_parlor/rug_music.jpg,Drawn by tools/assets/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_parlor/rug_players.jpg,Drawn by tools/assets/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_parlor/rug_seance.jpg,Drawn by tools/assets/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_parlor/slides.jpg,Drawn by tools/assets/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_parlor/strips.webp,Drawn by tools/assets/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_parlor/waltz.jpg,Drawn by tools/assets/haunted_parlor.py,Made for Skyrise,Skyrise,Own work
