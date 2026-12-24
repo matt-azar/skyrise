@@ -51,6 +51,7 @@ func _ready() -> void:
 	_station.began.connect(_begin)
 	_station.finished.connect(_dismiss)
 	set_process(false)
+	loop("loop_rome_camp_night", Vector3(0, 2.0, 3.0), -15.0, 20.0)
 	remember()
 
 

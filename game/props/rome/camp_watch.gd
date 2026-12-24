@@ -29,7 +29,7 @@ func _ready() -> void:
 	tube([Vector3(0.5, 1.95, 0.02), Vector3(0.5, 1.99, 0.12), Vector3(0.5, 1.94, 0.18)], 0.008, RomeCampKit.IRON)
 	_lantern = lantern(self)
 	_lantern.position = HOOK - Vector3(0, 0.1, 0)
-	_station = station("Choose the word for tonight", HINT, Vector3(0.66, 0.44, 0.08), Vector3(-0.17, 1.5, 0.05), Vector3(-0.05, 1.6, 0.95), Vector3(-0.05, 1.5, 0))
+	_station = station("Choose the word for tonight", HINT, Vector3(0.62, 0.44, 0.14), Vector3(-0.17, 1.5, 0.07), Vector3(-0.05, 1.6, 0.95), Vector3(-0.05, 1.5, 0))
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(func() -> void: Captions.offer(self, WORDS))
 	_station.finished.connect(func() -> void: Captions.offer(self, []))

@@ -49,6 +49,7 @@ var _looked := 0.0
 var _read_on := 0.0
 var _turning := false
 var _busy := false
+var _eager := false # Space came while Brutus was still finding his words.
 var _hush := 0.0
 var _hushed := false
 var _loud := 0.0
@@ -195,6 +196,7 @@ func _begin() -> void:
 	_read_on = 0.0
 	_looked = 0.0
 	_busy = false
+	_eager = false
 	_cover.visible = true
 	set_process(true)
 	var rome := Rome.of(self)
@@ -331,7 +333,11 @@ func _meet() -> void:
 		await _say(_voice, "who" if place == 0 else "comes")
 	if mine == _run and is_up and place == 0:
 		await _say(_voice, "eyes")
+	if mine != _run:
+		return
 	_busy = false
+	if _eager and is_up:
+		_speak_to_it()
 
 
 func _ask() -> String:
@@ -341,7 +347,9 @@ func _ask() -> String:
 
 func _speak_to_it() -> void:
 	if _busy or not _ghost.visible or said < 0:
+		_eager = _busy and said == 0
 		return
+	_eager = false
 	var mine := _run
 	_busy = true
 	var lines: Array = [["speak", "spirit"], ["why", "tell"], ["again", "at_philippi"], ["then"]][said]

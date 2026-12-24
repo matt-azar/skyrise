@@ -69,14 +69,14 @@ func _build() -> void:
 	var pear := PackedVector2Array()
 	for i: int in 36:
 		var a := TAU * i / 36.0
-		pear.append(Vector2(cos(a) * 0.225 - 0.01, sin(a) * 0.185 * (1.0 if cos(a) > 0.0 else 1.0 - 0.42 * cos(a) * cos(a))))
+		pear.append(Vector2(cos(a) * 0.24 - 0.005, sin(a) * 0.2 * (1.0 if cos(a) > 0.0 else 1.0 - 0.42 * cos(a) * cos(a))))
 	var bowl := PackedVector2Array()
 	for i: int in 9:
 		var a := PI / 2.0 * i / 8.0
 		bowl.append(Vector2(sin(a), -cos(a) * 0.145))
 	var parts: Array = [
 		[Shapes.prism(pear, 0.008, Blocks.material(spruce)), RomeCampKit.put(Vector3(0, 0, -0.004))],
-		[Shapes.lathe(bowl, Blocks.material(walnut), 22, Vector2(0.22, 0.17)), RomeCampKit.put(Vector3(-0.01, 0, -0.004), Vector3(90, 0, 0))],
+		[Shapes.lathe(bowl, Blocks.material(walnut), 22, Vector2(0.23, 0.185)), RomeCampKit.put(Vector3(-0.01, 0, -0.004), Vector3(90, 0, 0))],
 		[Blocks.box_mesh(Vector3(0.36, 0.1, 0.022), walnut), RomeCampKit.put(Vector3(-0.375, 0, -0.008))],
 		[Blocks.box_mesh(Vector3(0.012, 0.104, 0.01), "#cfc2a0 r0.5"), RomeCampKit.put(Vector3(-0.545, 0, 0.006))],
 		[Blocks.box_mesh(Vector3(0.17, 0.075, 0.02), walnut), RomeCampKit.put(Vector3(-0.58, 0, -0.085), Vector3(0, -68, 0))],
