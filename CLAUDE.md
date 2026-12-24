@@ -194,6 +194,13 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `tools/audio/radio.py` makes the sounds and `radio_music.py` the albums. Real records must be out of copyright, with a line in `docs/assets.csv`.
 - Posters and stickers are `radio_print`, drawn by `tools/floors/radio/prints.py`.
 
+## Athletic club
+
+- Levels 18 to 20, floor `gym`. `python3 tools/floors/gym_floor.py` lays it out from the `gym_<area>.py` files beside it: `reception`, `graphics` (paint, signs and prints), `pool`, `court`, `baths`, `training` (weights, cardio and the track), `hall` (climbing and gymnastics) and `ring` (boxing and the studio). Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/gym/`.
+- Each area has a stripe color, in `gym_kit.py` and `GymClub`. `GymClub.post(self, "free_throws", value)` hands a result to the record board, whose list is `data/gym/records.json`, and `GymClub.tell` sends news to the group `gym_listeners`.
+- `Water` (`game/core/water.gd`) makes any volume swimmable. The pool's basin hangs into level 18, with windows into it.
+- A static function that returns its own class can leak scripts at exit and fail the tests. See `ring_lights.gd`.
+
 ## Amusement park
 
 - Levels 35 to 38, floor `amusement_park`, "Cloud Pier". Read `docs/amusement_park.md` before changing it: it is run down, but every ride works.

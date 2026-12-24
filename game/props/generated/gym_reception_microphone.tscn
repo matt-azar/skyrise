@@ -1,0 +1,46 @@
+[gd_scene format=4]
+; built from 1f8b80db3b6617105606744702283eed as c3d8deb2a20e350e620586e3fc925d86
+
+[ext_resource type="Script" path="res://game/props/gym/reception_microphone.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_2445896d3e"]
+resource_name = "#1c2b4a r0.6"
+albedo_color = Color(0.10980392, 0.16862746, 0.2901961, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(9, 9)
+material = SubResource("paint_2445896d3e")
+add_uv2 = true
+size = Vector3(0.37, 0.012, 0.19)
+
+[sub_resource type="StandardMaterial3D" id="paint_ad2ba381d2"]
+resource_name = "#f5f2ea r0.25"
+albedo_color = Color(0.9607843, 0.9490196, 0.91764706, 1)
+roughness = 0.25
+
+[sub_resource type="ArrayMesh" id="box_2"]
+lightmap_size_hint = Vector2i(26, 18)
+_surfaces = [{
+"aabb": AABB(-0.09, -0.045, -0.18, 0.18, 0.09, 0.36),
+"attribute_data": PackedByteArray("sRN7P8dxnD6e2Ek/x3GcPp7YST85juM8+7lfPzmO4zyxE3s/ob2EPsVOLD+O43g/Yif2PhzHMT/FTiw/HMcxP0EaJD+O43g/Yif2PvlhUT/ZiZ08HMfxPrETuz4AAEA/2YmdPAAAQD+xE7s+HMfxPrETuz6O43g/2YmdPKuqaj+xE7s+q6pqP9mJnTyO43g/m5udPDmO4zxfEbs+fJaGPtmJnTx8loY+ehK7PjmO4zzZiZ08fJaGPrETuz7HcZw++66dPMdxnD5fEbs+fJaGPmIn9j45juM8xU4sP3IcBz/FTiw/OY7jPGIn9j5yHAc/"),
+"format": 34359742503,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAgADAAQABAAAAAIABQAGAAcABgAIAAkACAAGAAUACgALAAwACgANAAsADgAPABAADgARAA8AEgATABQAEgAVABMAFgAXABgAFgAZABcAGgAbABwAGgAdABsA"),
+"material": SubResource("paint_ad2ba381d2"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 30,
+"vertex_data": PackedByteArray("7FG4vexROD3sUTi+7FG4vexROL3sUTi+7FG4PexROL3sUTi+7FG4PRDXo7vsUTi+j8J1vexROD3sUTi+7FG4vexROD3sUTg+7FG4PexROL3sUTg+7FG4vexROL3sUTg+j8J1vexROD3sUTg+7FG4PRDXo7vsUTg+7FG4vexROL3sUTi+7FG4PexROL3sUTg+7FG4PexROL3sUTi+7FG4vexROL3sUTg+7FG4PexROL3sUTi+7FG4PRDXo7vsUTg+7FG4PRDXo7vsUTi+7FG4PexROL3sUTg+7FG4PRDXo7vsUTi+j8J1vexROD3sUTg+j8J1vexROD3sUTi+7FG4PRDXo7vsUTg+j8J1vexROD3sUTi+7FG4vexROD3sUTg+7FG4vexROD3sUTi+j8J1vexROD3sUTg+7FG4vexROD3sUTi+7FG4vexROL3sUTg+7FG4vexROL3sUTi+7FG4vexROD3sUTg+//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AIAAgAAAAAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/v///AID/f/+///8AgP9//7///wCA/3//v///AID/f/+//5//32EnxM7/n//fYSfEzv+f/99hJ8TO/5//32EnxM4AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwAAAID/f/+/AAAAgP9//78AAACA/3//vwAAAID/f/+/")
+}]
+
+[node name="GymReceptionMicrophone" type="StaticBody3D" unique_id=948658622]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.045, 0)
+mesh = SubResource("box_2")

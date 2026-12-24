@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c2405839d049932a8bb8395d65b3002e as 4aac0f430f54660400b55217d29d1af0
+
+[ext_resource type="Script" path="res://game/props/gym/baths_puddle.gd" id="ext_1"]
+
+[node name="GymBathsPuddle" type="StaticBody3D" unique_id=1646901873]
+script = ExtResource("ext_1")

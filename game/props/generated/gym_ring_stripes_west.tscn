@@ -1,0 +1,38 @@
+[gd_scene format=3]
+; built from bdde3d1277790df7c7a24a51aea6f9b7 as 304559290b422d36551c763b5a3b1c33
+
+[sub_resource type="StandardMaterial3D" id="paint_b46228b8f6"]
+resource_name = "#e4572e r0.5"
+albedo_color = Color(0.89411765, 0.34117648, 0.18039216, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(101, 104)
+material = SubResource("paint_b46228b8f6")
+add_uv2 = true
+size = Vector3(9.7, 0.07, 0.007999999)
+
+[sub_resource type="StandardMaterial3D" id="paint_2445896d3e"]
+resource_name = "#1c2b4a r0.6"
+albedo_color = Color(0.10980392, 0.16862746, 0.2901961, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(101, 113)
+material = SubResource("paint_2445896d3e")
+add_uv2 = true
+size = Vector3(9.7, 0.5, 0.007999999)
+
+[node name="GymRingStripesWest" type="StaticBody3D" unique_id=806205726]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.535, 0.004)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.86, 0.004)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1850002, 0.004)
+mesh = SubResource("box_1")

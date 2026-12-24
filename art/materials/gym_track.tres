@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/gym_rubber/normal.jpg" id="1"]
+
+[resource]
+resource_name = "gym_track"
+albedo_color = Color(0.784, 0.282, 0.173, 1)
+normal_enabled = true
+normal_scale = 1.0
+normal_texture = ExtResource("1")
+uv1_scale = Vector3(1.2, 1.2, 1.2)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 8.0
+uv1_world_triplanar = true
+roughness = 0.9

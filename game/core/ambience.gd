@@ -14,6 +14,7 @@ const SOFT_FLOORS: Array[String] = [
 	"yellow_carpet",
 	"airport_carpet",
 	"suburb_carpet", "suburb_carpet_up",
+	"gym_rubber", "gym_track",
 ]
 const VENTILATION_DB := -10.0
 const CITY_DB := -2.0
