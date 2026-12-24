@@ -94,7 +94,7 @@ func _drape() -> ArrayMesh:
 			var u := float(x) / across
 			var v := float(y) / down
 			var fall := smoothstep(0.0, 0.5, v)
-			var out := sin(u * 23.0 + sin(u * 7.0) * 1.4) * 0.034 * (0.25 + fall) + sin(u * 9.0 + 0.8) * 0.03 * fall
+			var out := sin(u * 23.0 + sin(u * 7.0) * 1.4) * 0.05 * (0.25 + fall) + sin(u * 9.0 + 0.8) * 0.035 * fall
 			var side := (u - 0.5) * SIZE.x * (1.0 - 0.1 * sin(v * PI) * absf(u - 0.5) * 2.0)
 			var droop := absf(u - 0.5) * absf(u - 0.5) * 0.12 + 0.012 * sin(u * 17.0)
 			tool.set_uv(Vector2(u, v))

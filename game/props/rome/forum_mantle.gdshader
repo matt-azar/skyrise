@@ -41,9 +41,9 @@ void fragment() {
 	if (edge < 0.0 + 0.0025 * sin(at.y * 900.0 + at.x * 400.0)) {
 		discard;
 	}
-	vec3 cloth = vec3(0.36, 0.022, 0.032) * (0.72 + 0.5 * texture(weave, at * 1.6).r);
+	vec3 cloth = vec3(0.2, 0.011, 0.017) * (0.72 + 0.5 * texture(weave, at * 1.6).r);
 	float border = smoothstep(0.004, 0.0, abs(at.y - size.y + 0.09) - 0.022) + smoothstep(0.004, 0.0, abs(at.y - size.y + 0.04) - 0.004);
-	cloth = mix(cloth, vec3(0.42, 0.27, 0.08), clamp(border, 0.0, 1.0) * 0.8);
+	cloth = mix(cloth, vec3(0.3, 0.19, 0.06), clamp(border, 0.0, 1.0) * 0.8);
 	// Dark about the rents, and running down from them.
 	float dark = smoothstep(0.055, 0.0, edge) * 0.75;
 	cloth *= 1.0 - dark;

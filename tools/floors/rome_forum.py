@@ -15,6 +15,7 @@ IVY = ("#2f4a27 r0.9", "#3d5c2e r0.9", "#263d24 r0.9")
 LAUREL = "#3f5233 r0.85"
 BLACK = "#1d1a19 r0.8"
 BAND = "#e0d2b0 r0.85"
+BRIGHT = "#a37c46 r0.38 m0.45" # Bronze that is handled, or meant to be seen from afar.
 PANEL_RED, PANEL_OCHRE = "#6e2419 r0.85", "#a9782f r0.85"
 
 
@@ -24,13 +25,13 @@ def along(parts, dx=0, dy=0, dz=0):
 
 
 def ram(z=0.0, size=1.0):
-    """The bronze beak of a galley, sticking out of a wall toward +Z."""
+    """The bronze beak of a galley, sticking out of a wall toward +Z: three blades on a tapering sheath."""
     k = size
-    blade = [[-0.19 * k, 0], [0.19 * k, 0], [0.23 * k, 0.24 * k], [0.24 * k, 0.4 * k], [0.12 * k, 0.45 * k], [-0.12 * k, 0.45 * k], [-0.24 * k, 0.4 * k], [-0.23 * k, 0.24 * k]]
-    parts = [b(0.2 * k, 0.42 * k, 0.5 * k, 0, 0, z + 0.25 * k, BRONZE, r=0.05 * k), b(0.3 * k, 0.5 * k, 0.12 * k, 0, -0.04 * k, z + 0.05, BRONZE, r=0.03 * k), b(0.09 * k, 0.4 * k, 0.34 * k, 0, 0.01, z + 0.6 * k, BRONZE, r=0.02 * k)]
-    for y in (0.06, 0.2, 0.34): # Three fins, one above the other. A prism lying down points its top toward -Z, so turn it the other way.
-        parts.append(prism(blade, 0.045 * k, 0, y * k + 0.0225 * k - 0.225 * k, z + 0.55 * k, BRONZE, turn=[90, 0, 0]))
-    parts += [b(0.1 * k, 0.12 * k, 0.4 * k, 0, 0.46 * k, z + 0.2 * k, DARKWOOD), tube([[0, 0.5 * k, z + 0.1], [0, 0.62 * k, z + 0.3 * k], [0, 0.8 * k, z + 0.36 * k], [0, 0.88 * k, z + 0.24 * k]], 0.03 * k, BRONZE, sides=8)]
+    blade = lambda out: [[-0.2 * k, 0], [0.2 * k, 0], [0.15 * k, 0.2 * k], [0.05 * k, 0.3 * k], [0.0, out * k], [-0.05 * k, 0.3 * k], [-0.15 * k, 0.2 * k]]
+    parts = [b(0.34 * k, 0.5 * k, 0.1 * k, 0, -0.04 * k, z + 0.05, BRIGHT, r=0.03 * k), b(0.26 * k, 0.42 * k, 0.22 * k, 0, 0, z + 0.2 * k, BRIGHT, r=0.05 * k), b(0.13 * k, 0.32 * k, 0.24 * k, 0, 0.05 * k, z + 0.4 * k, BRIGHT, r=0.04 * k)]
+    for y, out in ((0.06, 0.5), (0.2, 0.62), (0.34, 0.5)): # A prism lying down points its top toward -Z, or toward +Z with 90.
+        parts.append(prism(blade(out), 0.035 * k, 0, y * k + 0.0175 * k - out * k / 2, z + (0.24 + out / 2) * k, BRIGHT, turn=[90, 0, 0]))
+    parts += [b(0.1 * k, 0.1 * k, 0.36 * k, 0, 0.46 * k, z + 0.18 * k, DARKWOOD), tube([[0, 0.5 * k, z + 0.1], [0, 0.6 * k, z + 0.26 * k], [0, 0.74 * k, z + 0.28 * k], [0, 0.8 * k, z + 0.18 * k], [0, 0.74 * k, z + 0.12 * k]], 0.026 * k, BRIGHT, sides=8)]
     return parts
 
 
@@ -128,7 +129,7 @@ def mantle():
 def bequest():
     """A camp table by the bier: the will, the money and the count."""
     return prop([s(1.5, 0.05, 0.62, 0, 0.77, 0, WOOD, r=0.01), *[b(0.05, 0.98, 0.05, x, -0.1, z, DARKWOOD, turn=[t, 0, 0]) for x in (-0.62, 0.62) for z, t in ((0, 32), (0, -32))], b(1.24, 0.04, 0.04, 0, 0.36, 0, DARKWOOD), hit(1.4, 0.77, 0.4, 0, 0, 0),
-                 b(0.6, 0.006, 0.66, -0.42, 0.821, 0.01, CRIMSON), b(0.6, 0.16, 0.006, -0.42, 0.665, 0.338, CRIMSON),
+                 b(0.6, 0.006, 0.66, -0.42, 0.821, 0.01, CANVAS), b(0.6, 0.16, 0.006, -0.42, 0.665, 0.338, CANVAS),
                  # The money: a bronze cup and a counting board
                  b(0.44, 0.018, 0.3, 0.38, 0.82, 0.06, DARKWOOD, r=0.006), *[b(0.42, 0.004, 0.004, 0.38, 0.838, 0.06 + z, "#c9b27c r0.8") for z in (-0.1, 0, 0.1)],
                  b(0.09, 0.012, 0.09, 0.05, 0.82, -0.2, "#cfc4a4 r0.8")], script=S + "bequest", merge=True)
@@ -142,7 +143,7 @@ def stall():
              *[cyl(0.05, 2.45, x, 0, z, WOOD, solid=True) for x in (-0.98, 0.98) for z in (0.42, -0.5)]]
     for i in range(8): # A striped awning, sagging, with a corner loose
         x = -0.875 + i * 0.25
-        mat = ("#8e2f22 r1", "#c9b68c r1")[i % 2]
+        mat = ("#8a6a34 r1", "#c9b68c r1")[i % 2]
         parts += [b(0.252, 0.012, 0.62, x, 2.4, -0.18, mat, turn=[10, 0, 0]), b(0.252, 0.012, 0.66, x, 2.27, 0.42, mat, turn=[16, 0, 0]), prism([[-0.125, 0.18], [0.125, 0.18], *arc(0, 0.09, 0.125, 0, -180, 6)], 0.01, x, 2.02 - (0.12 if i == 7 else 0), 0.745, mat, turn=[0, 0, 14 if i == 7 else 0])]
     # Cabbages, onions and a scale
     parts += [sph(0.17, 0.15, 0.17, x, 0.87, z, m, sides=12) for x, z, m in ((-0.72, 0.1, "#6d8c4c r0.8"), (-0.55, 0.16, "#7b9a56 r0.8"), (-0.62, -0.06, "#5f7d43 r0.8"))]
@@ -151,7 +152,7 @@ def stall():
     parts += [cyl(0.02, 0.5, 0.72, 0.87, -0.16, BRONZE), b(0.42, 0.012, 0.014, 0.72, 1.35, -0.16, BRONZE, turn=[0, 0, 9])]
     for side, drop in ((-1, 0.36), (1, 0.3)):
         parts += [tube([[0.72 + side * 0.2, 1.355 + side * 0.03, -0.16], [0.72 + side * 0.2, 1.355 - drop, -0.16]], 0.003, BRONZE, sides=4), lathe([[0, 0], [0.05, 0.004], [0.085, 0.022], [0.08, 0.022], [0, 0.008]], 0.72 + side * 0.2, 1.33 - drop, -0.16, BRONZE, sides=16)]
-    return prop(parts, models=[model("wicker_basket_01", -0.55, 0.27, 0.02, 20), model("wooden_crate_01", 1.55, 0, -0.05, 14, scale=0.8), model("wicker_basket_02", 0.35, 0.87, 0.05, -20, scale=0.7)], merge=True)
+    return prop(parts, models=[model("wicker_basket_01", -0.55, 0.27, 0.02, 20), model("wooden_crate_01", 1.55, 0, -0.05, 14, scale=0.8)], merge=True)
 
 
 def notice_wall(long, seed):
@@ -212,31 +213,31 @@ def temple_front():
 def fountain():
     """A lion's spout over a trough. The wall is z = 0."""
     return prop([s(1.0, 0.1, 0.5, 0, 0, 0.26, BLOCKS), s(0.96, 0.4, 0.05, 0, 0.1, 0.46, CARVED), b(1.0, 0.06, 0.09, 0, 0.5, 0.46, CARVED, r=0.02), *[s(0.05, 0.4, 0.44, x, 0.1, 0.25, CARVED) for x in (-0.455, 0.455)], *[b(0.09, 0.06, 0.5, x, 0.5, 0.25, CARVED, r=0.02) for x in (-0.455, 0.455)],
-                 b(0.9, 0.05, 0.42, 0, 0.1, 0.25, BLOCKS), b(0.86, 1.3, 0.06, 0, 0.5, 0.03, CARVED), b(0.98, 0.09, 0.12, 0, 1.8, 0.06, CARVED, r=0.02), prism([[-0.46, 0], [0.46, 0], [0, 0.24]], 0.08, 0, 1.89, 0.04, CARVED), cyl(0.36, 0.05, 0, 1.13, 0.085, CARVED, turn=[90, 0, 0]),
+                 b(0.9, 0.05, 0.42, 0, 0.1, 0.25, BLOCKS), b(0.86, 1.8, 0.06, 0, 0, 0.03, CARVED), b(0.98, 0.09, 0.12, 0, 1.8, 0.06, CARVED, r=0.02), prism([[-0.46, 0], [0.46, 0], [0, 0.24]], 0.08, 0, 1.89, 0.04, CARVED), cyl(0.36, 0.05, 0, 1.13, 0.085, CARVED, turn=[90, 0, 0]),
                  tube([[0, 1.2, 0.2], [0, 1.2, 0.3], [0, 1.185, 0.315]], 0.018, BRONZE), hit(1.0, 0.56, 0.5, 0, 0, 0.25)], models=[model("lion_head", 0, 1.06, 0.12, scale=0.75)], script=S + "fountain", merge=True)
 
 
 def waiting_stone():
     """Where Artemidorus stood: a mounting block, worn hollow by him."""
-    return prop([s(1.0, 0.09, 0.9, 0, 0, 0, BLOCKS), b(0.36, 0.008, 0.3, -0.14, 0.086, 0.05, "#5c5a52 r0.5", turn=[0, 8, 0]), s(0.3, 1.16, 0.26, 0.62, 0, 0.18, CARVED, r=0.02), b(0.38, 0.1, 0.34, 0.62, 0, 0.18, CARVED, r=0.02), b(0.38, 0.06, 0.34, 0.62, 1.13, 0.18, CARVED, r=0.02)], script=S + "artemidorus", merge=True)
+    return prop([s(1.0, 0.09, 0.9, 0, 0, 0, BLOCKS), *[sph(0.115, 0.008, 0.29, x, 0.087, 0.06, "#6f6a5e r0.5", sides=16) for x in (-0.23, -0.05)], s(0.3, 1.16, 0.26, 0.62, 0, 0.18, CARVED, r=0.02), b(0.38, 0.1, 0.34, 0.62, 0, 0.18, CARVED, r=0.02), b(0.38, 0.06, 0.34, 0.62, 1.13, 0.18, CARVED, r=0.02)], script=S + "artemidorus", merge=True)
 
 
 def water_clock():
     """A tall bronze water clock. A float in the glass carries the pointer up the hours. The wall is behind it."""
     parts = [s(0.96, 0.5, 0.52, 0, 0, 0, MARBLE), b(1.04, 0.08, 0.6, 0, 0, 0, MARBLE, r=0.02), b(1.04, 0.07, 0.6, 0, 0.45, 0, MARBLE, r=0.02), hit(0.9, 2.3, 0.4, 0, 0, -0.03),
              # The cistern on two posts, and the pipe down from it
-             *[lathe([[0.04, 0], [0.028, 0.04], [0.022, 1.3], [0.04, 1.36]], x, 0.52, -0.16, BRONZE, sides=12) for x in (-0.38, 0.38)], b(0.92, 0.05, 0.32, 0, 1.88, -0.1, DARKWOOD, r=0.01),
-             lathe([[0, 0], [0.13, 0], [0.17, 0.05], [0.18, 0.28], [0.2, 0.3], [0.17, 0.31], [0.15, 0.28], [0.15, 0.06], [0, 0.05]], 0.0, 1.93, -0.1, BRONZE, sides=22), tube([[0, 1.93, 0], [0, 1.8, 0.02], [0, 1.72, 0.06]], 0.014, BRONZE, z=-0.1),
+             *[lathe([[0.04, 0], [0.028, 0.04], [0.022, 1.3], [0.04, 1.36]], x, 0.52, -0.16, BRIGHT, sides=12) for x in (-0.38, 0.38)], b(0.92, 0.05, 0.32, 0, 1.88, -0.1, DARKWOOD, r=0.01),
+             lathe([[0, 0], [0.13, 0], [0.17, 0.05], [0.18, 0.28], [0.2, 0.3], [0.17, 0.31], [0.15, 0.28], [0.15, 0.06], [0, 0.05]], 0.0, 1.93, -0.1, BRIGHT, sides=22), tube([[0, 1.93, 0], [0, 1.8, 0.02], [0, 1.72, 0.06]], 0.014, BRIGHT, z=-0.1),
              # The hours, painted on a board beside the jar
-             b(0.2, 1.16, 0.02, 0.24, 0.56, -0.08, LIME, r=0.004), b(0.22, 1.18, 0.012, 0.24, 0.55, -0.09, DARKWOOD), lathe([[0.15, 0], [0.155, 0.02], [0.13, 0.05], [0.13, 0.03], [0, 0.03]], -0.12, 0.52, 0, BRONZE, sides=22), lathe([[0.132, 0], [0.138, 0.012], [0.132, 0.024]], -0.12, 1.66, 0, BRONZE, sides=22),
+             b(0.2, 1.16, 0.02, 0.24, 0.56, -0.08, LIME, r=0.004), b(0.22, 1.18, 0.012, 0.24, 0.55, -0.09, DARKWOOD), lathe([[0.15, 0], [0.155, 0.02], [0.13, 0.05], [0.13, 0.03], [0, 0.03]], -0.12, 0.52, 0, BRIGHT, sides=22), lathe([[0.132, 0], [0.138, 0.012], [0.132, 0.024]], -0.12, 1.66, 0, BRIGHT, sides=22),
              # The bell
-             tube([[-0.38, 1.88, -0.16], [-0.38, 2.4, -0.16], [-0.3, 2.5, -0.1], [-0.2, 2.5, -0.06]], 0.012, BRONZE), tube([[-0.2, 2.5, -0.06], [-0.2, 2.42, -0.06]], 0.004, BRONZE), lathe([[0.0, 0.12], [0.05, 0.11], [0.085, 0.06], [0.1, 0], [0.094, 0], [0.078, 0.055], [0.0, 0.1]], -0.2, 2.31, -0.06, BRONZE, sides=20)]
+             tube([[-0.38, 1.88, -0.16], [-0.38, 2.4, -0.16], [-0.3, 2.5, -0.1], [-0.2, 2.5, -0.06]], 0.012, BRIGHT), tube([[-0.2, 2.5, -0.06], [-0.2, 2.42, -0.06]], 0.004, BRIGHT), lathe([[0.0, 0.12], [0.05, 0.11], [0.085, 0.06], [0.1, 0], [0.094, 0], [0.078, 0.055], [0.0, 0.1]], -0.2, 2.31, -0.06, BRIGHT, sides=20)]
     return prop(parts, script=S + "clock", merge=True)
 
 
 def sundial():
-    return prop([lathe([[0.2, 0], [0.2, 0.06], [0.1, 0.12], [0.09, 0.7], [0.13, 0.78], [0.13, 0.82]], 0, 0, 0, CARVED, sides=20, solid=True), s(0.42, 0.06, 0.42, 0, 0.82, 0, CARVED, r=0.01), cyl(0.36, 0.008, 0, 0.88, 0, BRONZE),
-                 prism([[-0.12, 0], [0.1, 0], [-0.12, 0.13]], 0.008, 0, 0.888, 0, BRONZE, turn=[0, 90, 0])], script=S + "sundial", merge=True)
+    return prop([lathe([[0.2, 0], [0.2, 0.06], [0.1, 0.12], [0.09, 0.7], [0.13, 0.78], [0.13, 0.82]], 0, 0, 0, CARVED, sides=20, solid=True), s(0.42, 0.06, 0.42, 0, 0.82, 0, CARVED, r=0.01), cyl(0.36, 0.008, 0, 0.88, 0, BRIGHT),
+                 prism([[-0.12, 0], [0.1, 0], [-0.12, 0.13]], 0.008, 0, 0.888, 0, BRIGHT, turn=[0, 90, 0])], script=S + "sundial", merge=True)
 
 
 def cap_basket():
@@ -264,7 +265,7 @@ PROPS = {
     "rome_forum_beams_side": beams(10.4, 1.76, 8), "rome_forum_beams_north": beams(15.7, 3.05, 11), "rome_forum_course_north": beam_course(13.4), "rome_forum_course_side": beam_course(10.6),
     "rome_forum_door_frame": door_frame(), "rome_forum_pilaster_tall": pilaster(7.7), "rome_forum_pilaster": pilaster(2.75), "rome_forum_cornice_low": cornice(12.4, 0.28), "rome_forum_temple_front": temple_front(),
     "rome_forum_fountain": fountain(), "rome_forum_waiting_stone": waiting_stone(), "rome_forum_clock": water_clock(), "rome_forum_sundial": sundial(), "rome_forum_caps": cap_basket(),
-    "rome_forum_honor": prop([*plinth(0.42, 1.05, 0.42), b(0.34, 0.12, 0.01, 0, 0.62, 0.212, BRONZE), hit(0.4, 0.5, 0.34, 0, 1.05, 0)], script=S + "honor"),
+    "rome_forum_honor": prop([*plinth(0.42, 1.05, 0.42), b(0.36, 0.12, 0.01, 0, 0.62, 0.212, "#b8945c r0.4 m0.3"), hit(0.4, 0.5, 0.34, 0, 1.05, 0)], script=S + "honor"),
     "rome_forum_form": prop([s(1.7, 0.05, 0.32, 0, 0.4, 0, PLANK, r=0.01), *[b(0.05, 0.42, 0.28, x, 0, 0, WOOD, turn=[0, 0, t]) for x, t in ((-0.68, 6), (0.68, -6))], b(1.36, 0.06, 0.03, 0, 0.2, 0, WOOD), hit(1.6, 0.4, 0.26, 0, 0, 0)], merge=True, seats=[{"at": [x, 0.45, 0], "size": [0.55, 0.1, 0.36]} for x in (-0.55, 0, 0.55)]),
     "rome_forum_rubble": rubble(5), "rome_forum_petals": litter(8, 4.6, 2.2, 150), "rome_forum_leavings": litter(9, 2.2, 2.6, 80),
     "rome_forum_ivy_tall": ivy([[[0, 7.4], [0.08, 6.3], [-0.06, 5.2], [0.05, 4.0], [-0.04, 3.1]], [[-0.1, 7.4], [-0.24, 6.6], [-0.16, 5.7]], [[0.12, 7.4], [0.3, 6.8], [0.24, 6.0], [0.33, 5.3]]], 260, 20),
@@ -277,6 +278,8 @@ def place():
     put = lambda id, kind, x, z, yaw=0, y=None, storey=0, **k: props.append({**P(f"forum_{id}", kind, x, z, yaw, y, **k), **({"storey": storey} if storey else {})})
     mine = lambda id: f"rome_forum_{id}"
 
+    up = lambda id, kind, x, z, yaw=0, y=None, **k: put("gallery_" + id, kind, x, z, yaw, y, 1, **k)
+
     # --- The square
     put("rostra", mine("rostra"), *ROSTRA, 180)
     flights.append(stairs("forum_steps", -5.1, 13.7, -90, 1.8, HIGH, 1.9, BLOCKS, rail=BRONZE))
@@ -288,7 +291,7 @@ def place():
     props += [paper("forum_will", -2.43, 8.6, 180, 0.829, "rome_forum/will"), paper("forum_tally", -3.42, 8.42, 172, 0.832, "rome_forum/tally")]
     put("naval_column", mine("naval_column"), 4.9, 13.5)
     put("stall", mine("stall"), 5.15, 6.6, -90)
-    props += [paper("forum_handbill", 4.98, 6.05, -100, 0.872, "rome_forum/plebeians"), paper("forum_handbill_lost", 5.05, 6.4, -75, 0.873, "rome_forum/slippers"), paper("forum_handbill_house", 5.2, 7.85, -80, 0.622, "rome_forum/to_let")]
+    props += [paper("forum_handbill", 4.98, 6.78, -100, 0.872, "rome_forum/plebeians"), paper("forum_handbill_lost", 5.12, 7.02, -75, 0.873, "rome_forum/slippers"), paper("forum_handbill_house", 5.2, 7.85, -80, 0.622, "rome_forum/to_let")]
     put("amphora_0", "rome_amphora", 5.75, 8.35); put("amphora_1", "rome_amphora", 5.45, 8.75, 40)
     put("leavings", mine("leavings"), 4.3, 6.8)
     put("petals", mine("petals"), 0, 10.0)
@@ -299,8 +302,8 @@ def place():
         put(f"stand_{i}", "rome_lamp_stand", x, z)
     for i, x in enumerate((-3.75, 3.75)):
         put(f"brazier_{i}", "rome_brazier", x, 11.0)
-        lights.append(glow(f"forum_brazier_fire_{i}", x, 11.0, 1.5, 1.5, 7.5))
-    lights += [glow("forum_bier_fire", 0, 8.4, 2.6, 0.9, 6.0), glow("forum_stall_fire", 4.6, 6.4, 2.2, 0.7, 4.5)]
+        lights.append(glow(f"forum_brazier_fire_{i}", x, 11.0, 1.5, 0.95, 6.5))
+    lights += [glow("forum_bier_fire", 0, 8.4, 2.6, 0.5, 5.0), glow("forum_stall_fire", 4.6, 6.4, 2.2, 0.45, 4.0)]
     put("rubble", mine("rubble"), 6.9, 14.2, 200)
     put("waiting_stone", mine("waiting_stone"), -4.35, 5.55, 180)
     props.append(paper("forum_schedule", -4.97, 5.37, 180, 1.192, "rome_forum/schedule"))
@@ -315,20 +318,20 @@ def place():
         put(f"beams_{side}", mine("beams_side"), x * 7.1 / 6.5, 9.6, 90, 3.45)
         put(f"course_{side}", mine("course_side"), x, 9.7, 90, 3.45)
         yaw = 90 if x < 0 else -90
-        put(f"wall_{side}", mine("wall_long"), x * 7.92 / 6.5, 7.25, yaw)
+        put(f"wall_{side}", mine("wall_long"), x * 7.89 / 6.5, 7.25, yaw); up(f"wall_{side}", mine("wall_long"), x * 7.89 / 6.5, 7.25, yaw)
         for i, z in enumerate((3.0, 11.5)):
             put(f"frame_{side}_{i}", mine("door_frame"), x * 7.93 / 6.5, z, yaw)
     put("beams_north", mine("beams_north"), 0, 2.85, 0, 3.45)
     put("course_north", mine("course_north"), 0, 4.15, 0, 3.45)
-    put("wall_core_west", mine("wall_core"), -4.85, 1.38); put("wall_core_east", mine("wall_core"), 4.85, 1.38)
+    put("wall_core_west", mine("wall_core"), -4.85, 1.405); put("wall_core_east", mine("wall_core"), 4.85, 1.405)
     for i, x in enumerate((-6.5, -2.4, 2.4, 6.5)):
         props.append(torch(f"forum_column_torch_{i}", x, 4.34, 0, 1.9))
     for i, x in enumerate((-4.45, 4.45)):
-        lights.append(glow(f"forum_colonnade_fire_{i}", x, 4.7, 2.3, 1.0, 6.0))
+        lights.append(glow(f"forum_colonnade_fire_{i}", x, 4.7, 2.3, 0.6, 5.5))
     props += [torch("forum_west_torch", -7.9, 9.2, 90), torch("forum_east_torch", 7.9, 9.2, -90)]
-    lights += [glow("forum_west_fire", -7.4, 8.6, 2.2, 0.8, 5.0), glow("forum_east_fire", 7.4, 8.6, 2.2, 0.8, 5.0)]
+    lights += [glow("forum_west_fire", -7.4, 8.6, 2.2, 0.55, 4.5), glow("forum_east_fire", 7.4, 8.6, 2.2, 0.55, 4.5)]
     put("fountain", mine("fountain"), -7.92, 7.2, 90)
-    props += [paper("forum_notice_vote", 7.86, 6.3, -90, 1.95, "rome_forum/vote", lying=False, fixed=True), paper("forum_notice_senate", 7.86, 7.4, -90, 1.9, "rome_forum/senate", lying=False, fixed=True), paper("forum_notice_rain", -5.4, 1.45, 0, 1.85, "rome_forum/sky", lying=False, fixed=True)]
+    props += [paper("forum_notice_vote", 7.86, 6.3, -90, 1.95, "rome_forum/vote", standing=True, fixed=True), paper("forum_notice_senate", 7.86, 7.4, -90, 1.9, "rome_forum/senate", standing=True, fixed=True), paper("forum_notice_rain", -5.4, 1.45, 0, 1.85, "rome_forum/sky", standing=True, fixed=True)]
 
     # --- The south wall, two storeys of it
     for i, x in enumerate((-6.5, -3.9, -1.3, 1.3, 3.9, 6.5)):
@@ -337,30 +340,29 @@ def place():
     put("ivy_0", mine("ivy_tall"), -3.95, 14.72, 180); put("ivy_1", mine("ivy_tall"), 6.4, 14.72, 180)
 
     # --- The gallery on level 32
-    up = lambda id, kind, x, z, yaw=0, y=None, **k: put("gallery_" + id, kind, x, z, yaw, y, 1, **k)
     up("front", mine("temple_front"), 0, 1.38, 0, 2.92)
-    for i, x in enumerate((-3.4, -1.15, 1.15, 4.35)):
+    for i, x in enumerate((-4.75, -2.2, 2.2, 4.4)):
         up(f"pilaster_{i}", mine("pilaster"), x, 1.38)
-    up("clock", mine("clock"), -5.35, 1.78)
-    for i, x in enumerate((-2.75, -1.85)):
+    up("clock", mine("clock"), -5.7, 1.78)
+    for i, x in enumerate((-3.05, -3.9)):
         up(f"bust_{i}", "rome_bust", x, 1.75, (6, -4)[i])
     up("honor", mine("honor"), 5.15, 1.75)
     up("bust_2", "rome_bust", 6.05, 1.75, -8)
     up("caps", mine("caps"), 1.7, 4.0)
     up("bench_0", "rome_bench", -2.4, 3.95, 0); up("bench_1", "rome_bench", 4.1, 3.95, 0)
-    up("bench_2", "rome_bench", -7.68, 7.0, 90); up("bench_3", "rome_bench", 7.68, 8.6, -90)
+    up("bench_2", "rome_bench", -7.6, 7.0, 90); up("bench_3", "rome_bench", 7.6, 8.6, -90)
     up("sundial", mine("sundial"), -7.55, 9.4, 90)
     up("stand_0", "rome_lamp_stand", -7.65, 5.4); up("stand_1", "rome_lamp_stand", 7.65, 5.4); up("stand_2", "rome_lamp_stand", 7.65, 13.5); up("stand_3", "rome_lamp_stand", -7.65, 13.5)
     for i, (x, z, yaw) in enumerate(((-4.0, 4.36, 0), (3.2, 4.36, 0), (-6.24, 8.6, 90), (6.24, 7.6, -90), (6.24, 11.9, -90))):
         up(f"ivy_{i}", mine("ivy_hanging"), x, z, yaw, -1.62)
     for i, (x, z, yaw) in enumerate(((-7.93, 3.0, 90), (-7.93, 11.5, 90), (7.93, 3.0, -90), (7.93, 11.5, -90))):
         up(f"frame_{i}", mine("door_frame"), x, z, yaw)
-    props += [torch("forum_gallery_torch_0", -4.2, 1.39, 0, 1.95, 1), torch("forum_gallery_torch_1", 5.6, 1.39, 0, 1.95, 1), torch("forum_gallery_torch_2", -7.9, 8.2, 90, 1.95, 1), torch("forum_gallery_torch_3", 7.9, 7.2, -90, 1.95, 1)]
-    lights += [glow("forum_gallery_fire_0", -4.4, 2.3, 2.3, 0.9, 5.5, storey=1), glow("forum_gallery_fire_1", 5.2, 2.3, 2.3, 0.9, 5.5, storey=1), glow("forum_gallery_fire_2", -7.2, 8.0, 2.2, 0.8, 5.5, storey=1), glow("forum_gallery_fire_3", 7.2, 7.4, 2.2, 0.8, 5.5, storey=1), glow("forum_gallery_fire_4", 0, 13.6, 2.0, 0.5, 8.0, c=DUSK, storey=1)]
+    props += [torch("forum_gallery_torch_0", -3.48, 1.39, 0, 1.95, 1), torch("forum_gallery_torch_1", 5.6, 1.39, 0, 1.95, 1), torch("forum_gallery_torch_2", -7.9, 8.2, 90, 1.95, 1), torch("forum_gallery_torch_3", 7.9, 7.2, -90, 1.95, 1)]
+    lights += [glow("forum_gallery_fire_0", -4.4, 2.3, 2.3, 0.55, 5.0, storey=1), glow("forum_gallery_fire_1", 5.2, 2.3, 2.3, 0.55, 5.0, storey=1), glow("forum_gallery_fire_2", -7.2, 8.0, 2.2, 0.55, 5.0, storey=1), glow("forum_gallery_fire_3", 7.2, 7.4, 2.2, 0.55, 5.0, storey=1), glow("forum_gallery_fire_4", 0, 13.6, 2.0, 0.5, 8.0, c=DUSK, storey=1)]
 
     # --- The playbill, by the elevator on every level
     for n in range(4):
-        put(f"playbill_{31 + n}", mine("playbill"), 3.25, (1.42, 1.38, 1.38, 1.38)[n], 0, 1.12, n, which="playbill")
+        put(f"playbill_{31 + n}", mine("playbill"), 3.25, (1.425, 1.39, 1.39, 1.39)[n], 0, 1.12, n, which="playbill")
 
     rooms = [room("forum_square", [-6.2, 4.4, 6.2, 15], PAVING, SKY, 3.75), room("forum_north_walk", [-8, 1.3, 8, 4.4], PAVING, LIME, 3.75), room("forum_west_walk", [-8, 4.4, -6.2, 15], PAVING, LIME, 3.75), room("forum_east_walk", [6.2, 4.4, 8, 15], PAVING, LIME, 3.75),
              {**room("forum_gallery", [-8, 1.3, 8, 15], SLABS, SKY, 3.75), "storey": 1}]
@@ -374,6 +376,6 @@ VIEWS = [
     at31("arrival", 0, 2.0, 180, 2), at31("square", -5.6, 4.9, 215, 0), at31("from_rostra", 0, 12.6, 0, -8, 2.87), at31("bier", 0, 6.2, 180, -18), at31("mantle", 2.75, 6.9, 180, -4), at31("bequest", -2.85, 7.7, 180, -48),
     at31("stall", 3.2, 6.4, 265, -8), at31("walk_west", -7.3, 4.4, 165, 0), at31("fountain", -6.6, 7.2, 90, -14), at31("artemidorus", -4.3, 7.0, 0, -10), at31("rostra_front", 1.6, 9.9, 200, -8), at31("playbill", 3.25, 2.35, 0, 0),
     at31("east", 5.6, 11.6, 60, 0), at31("steps", -5.9, 11.3, 215, -6), at31("notices", 6.9, 6.8, 270, 4),
-    at31("gallery", 0, 2.4, 180, -14, level=32), at31("gallery_wall", -1.6, 4.0, 30, 2, level=32), at31("gallery_east", 2.2, 3.8, 310, 0, level=32), at31("gallery_corner", 7.1, 13.6, 45, -14, level=32), at31("clock", -5.35, 3.3, 0, -4, level=32), at31("sundial", -6.9, 9.4, 90, -40, level=32),
+    at31("gallery", 0, 2.4, 180, -14, level=32), at31("gallery_wall", -1.6, 4.0, 30, 2, level=32), at31("gallery_east", 2.2, 3.8, 310, 0, level=32), at31("gallery_corner", 7.1, 13.6, 45, -14, level=32), at31("clock", -5.7, 3.3, 0, -4, level=32), at31("sundial", -6.9, 9.4, 90, -40, level=32),
     {"name": "speaking", "level": 31, "at": [0, 2.87, 13.5], "yaw": 0, "pitch": 0, "station": "Generated/Props/ForumRostra/Station", "use": True}, {"name": "reading_bill", "level": 31, "at": [3.25, 1.67, 2.6], "yaw": 0, "pitch": 0, "station": "Generated/Props/ForumPlaybill31/Station", "use": True},
 ]

@@ -12,6 +12,7 @@ enum Doing { NOTHING, SIDE, ASK, SAY, HOLD, REACT, END }
 
 const WORDS := "res://data/julius_caesar/forum_words.json"
 const HUSHED := 0.24
+const WORTH := 0.75 # Lines alone are not quite enough. The rest is in how they are said.
 const EYE := Vector3(0, 2.92, 0.82)
 const FOCUS := Vector3(0, 1.55, 6.6)
 const ENDINGS: Dictionary[String, Array] = {
@@ -156,6 +157,8 @@ func noise_now() -> float:
 	match doing:
 		Doing.SAY:
 			return 0.06
+		Doing.REACT:
+			return _loud
 		Doing.HOLD: # Quieter and quieter, until somebody has to cough.
 			return maxf(0.5 * exp(-_clock / 1.1), 0.0) + smoothstep(7.0, 10.0, _clock) * 0.5
 		Doing.END:
@@ -183,7 +186,7 @@ func _on_pressed(event: InputEvent) -> void:
 
 func _choose_side(who: String) -> void:
 	side = who
-	heart = 20.0 if side == "antony" else 46.0
+	heart = 14.0 if side == "antony" else 46.0
 	turn = 0
 	ending = ""
 	said.clear()
@@ -302,7 +305,7 @@ func _land() -> void:
 		_react(String(cold[turn % cold.size()]), false, 0.8)
 		_verse.tell("Too soon for that.")
 		return
-	_move(float(_line.gain))
+	_move(float(_line.gain) * WORTH)
 	var answers: Array = _line.heard
 	if answers.is_empty():
 		_loud = 0.6
@@ -338,8 +341,8 @@ func _after() -> void:
 		return
 	if not line.get("stay", false) and not _fell_flat: # What fell flat is spent, and the others are still to say.
 		turn += 1
+	_answer(maxf(_loud, 0.55)) # They go on talking among themselves for a moment.
 	_ask()
-	_clock = maxf(_clock, 0.8)
 
 
 func _move(by: float) -> void:
@@ -351,9 +354,9 @@ func _end(how: String) -> void:
 	ending = how
 	if how.is_empty():
 		if side == "antony":
-			ending = "mutiny" if heart >= 76.0 else "tears" if heart >= 46.0 else "cold"
+			ending = "mutiny" if heart >= 84.0 else "tears" if heart >= 46.0 else "cold"
 		else:
-			ending = "crowned" if heart >= 76.0 else "content" if heart >= 50.0 else "deserted"
+			ending = "crowned" if heart >= 82.0 else "content" if heart >= 50.0 else "deserted"
 	doing = Doing.END
 	_clock = 0.0
 	_wait = 7.0

@@ -23,6 +23,8 @@ func _ready() -> void:
 	_body.position.y = 0.7
 	_body.rotation.y = PI / 2.0
 	add_child(_body)
+	for node: Node in _body.find_children("*", "MeshInstance3D", true, false):
+		(node as MeshInstance3D).material_override = Blocks.material("rome_crimson")
 	Blocks.light_from_probes(_body)
 	_ash = pivot(Vector3(0, 0.706, 0))
 	var heap := BowlingAssembly.new()
