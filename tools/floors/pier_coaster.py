@@ -139,7 +139,7 @@ def timber():
             if reach > 1: # A header under the cap, and a strut back to it
                 level = np.array([cap[0], top[1], cap[2]])
                 way = (top - level) / np.linalg.norm(top - level)
-                parts.append(member(level - way * 0.75, top + way * 0.1, 0.12, 0.26, FLAT, np.cross(way, [0, 1, 0])))
+                parts.append(member(level - way * 0.35, top + way * 0.1, 0.12, 0.26, FLAT, np.cross(way, [0, 1, 0])))
                 if reach > 1.5:
                     knee = foot + (top - foot) * max(0, 1 - 0.8 / top[1])
                     parts.append(member(knee, top - way * 0.8, 0.09, 0.12, PAINT, np.cross(way, [0, 1, 0])))
@@ -239,7 +239,7 @@ def fences():
     west = [beside(i, 1.32) for i in ends] + [[HOME - 1.3, 0, z] for z in (-0.6, 1.3, 3.2, 5.0)]
     return {
         "track": [*pickets(east), *pickets(west), *pickets([east[0], west[0]])],
-        "south": [*pickets([[-19.8, 0, 5.0], [-18.3, 0, 5.0], [-16.8, 0, 5.0], west[-1]]), *pickets([[PLATFORM[0] + 0.08, 0, z] for z in (PLATFORM[3], 10.6, 12.7, 14.8)])],
+        "south": [*pickets([[-19.8, 0, 5.0], [-18.3, 0, 5.0], [-16.8, 0, 5.0], west[-1]]), *pickets([[PLATFORM[0] + 0.08, 0, z] for z in (PLATFORM[3] + 0.16, 10.6, 12.7, 14.8)])],
         "deck": pickets([[PLATFORM[2] + 0.05, 0, z] for z in (0.8, 2.75, 4.7, 6.65, 8.6)], DECK) +
                 pickets([[-11.5, 0, z] for z in (1.5, 3.0, 4.5)], DECK, RUSTY["coral"]) +
                 [q for a, c in ((0.85, GATES[1] - 0.5), (GATES[1] + 0.5, GATES[0] - 0.5), (GATES[0] + 0.5, 8.6)) for q in pickets([[PLATFORM[0] + 0.08, 0, a], [PLATFORM[0] + 0.08, 0, c]], DECK)],
@@ -251,7 +251,7 @@ def platform():
     x, z, width, long = (w + e) / 2 - MID[0], (n + s_) / 2, e - w, s_ - n
     out = [s(width, 0.05, long, x, DECK - 0.05, z, "pier_boards"), s(width - 0.08, DECK - 0.05, long - 0.08, x, 0, z, WALL["teal"]),
            b(width + 0.04, 0.07, 0.04, x, DECK - 0.09, n, CREAM), b(0.04, 0.07, long, w - MID[0], DECK - 0.09, z, "#c9a05a r0.8")]
-    out += [b(0.07, 1.8, 0.07, -12.02 - MID[0], 0, -2.96, CREAM), b(0.56, 0.66, 0.03, -12.02 - MID[0], 1.12, -3.0, WALL["coral"])]
+    out += [b(0.03, 0.66, 0.56, -10.33 - MID[0], 1.12, 2.6, WALL["coral"]), *[b(0.05, 1.7, 0.05, -10.36 - MID[0], 0, 2.6 + side, CREAM) for side in (-0.2, 0.2)]]
     # A ramp up from the north and steps down to the south
     rx, rw, run = -11.52 - MID[0], 1.7, 3.3
     tilt = math.degrees(math.atan2(DECK, run))
@@ -329,7 +329,7 @@ def car(first, last):
         out += [prism(nose, 1.14, 0, 0, 0, CAR["teal"], turn=[0, 90, 0]), tube([[-0.57, 0.02, 0], [0.57, 0.02, 0]], 0.025, GOLD, 0, 0.76, -0.98),
                 b(1.16, 0.06, 0.1, 0, 0.17, -1.06, IRON, r=0.02)]
         for x in (-0.45, 0.45):
-            out += [cyl(0.15, 0.1, x, 0.8, -0.92, GOLD, turn=[90, 0, 0]), sph(0.12, 0.12, 0.07, x, 0.79, -0.98, "#ffe2a8 g1.6", sides=10)]
+            out += [cyl(0.1, 0.07, x, 0.77, -0.97, GOLD, turn=[90, 0, 0]), sph(0.08, 0.08, 0.05, x, 0.765, -1.01, "#ffe2a8 g1.6", sides=10)]
     if last:
         for x in (-0.4, 0.4):
             out.append(sph(0.09, 0.09, 0.06, x, 0.5, 0.96, "#c43a24 g1.2", sides=8))
@@ -347,7 +347,7 @@ def car(first, last):
 def lever_box():
     """The operator's post. Two iron levers stand in it, made by the script. Faces +Z."""
     return prop([s(0.62, 0.86, 0.4, 0, 0, 0, WALL["coral"]), b(0.68, 0.05, 0.46, 0, 0.86, 0, WOOD, r=0.015), b(0.54, 0.28, 0.02, 0, 0.5, 0.205, CREAM),
-                 b(0.05, 0.02, 0.3, -0.17, 0.905, 0, DARK), b(0.05, 0.02, 0.3, 0.17, 0.905, 0, DARK), b(0.66, 0.08, 0.02, 0, 0.02, 0.205, CREAM)], script="pier/coaster_levers", merge=True)
+                 b(0.05, 0.02, 0.3, -0.17, 0.905, 0, DARK), b(0.05, 0.02, 0.3, 0.17, 0.905, 0, DARK), b(0.66, 0.08, 0.02, 0, 0.02, 0.205, CREAM), b(0.2, 0.025, 0.26, 0.43, 0.84, 0, WOOD), b(0.025, 0.2, 0.2, 0.34, 0.65, 0, IRON)], script="pier/coaster_levers", merge=True)
 
 
 def photo_booth():
@@ -401,8 +401,8 @@ def place():
         P("coaster_photo", "pier_coaster_photo", -12.2, 9.95, 90),
         P("coaster_chart", "pier_coaster_chart", -10.72, -3.2, 180),
         P("coaster_crate", "pier_coaster_crate", -16.2, -1.2, 24),
-P("coaster_rules", "document", -12.02, -3.02, 180, 1.45, text="pier_coaster/rules", standing=True, fixed=True),
-        P("coaster_note_levers", "document", -10.75, 5.62, 0, DECK + 0.98, text="pier_coaster/oil"),
+P("coaster_rules", "document", -10.3, 2.6, 90, 1.45, text="pier_coaster/rules", standing=True, fixed=True),
+        P("coaster_note_levers", "document", -10.75, 5.435, -90, DECK + 0.867, text="pier_coaster/oil"),
         P("coaster_note_crate", "document", -16.03, -1.27, 40, 0.375, text="pier_coaster/timber"),
         sign("coaster_sign", -10.62, 4.2, 90, 2.85, "THE NOR'EASTER", 4.6, 0.72, board="pier_wall_navy", chase=5.0, both_sides=True),
         sign("coaster_name", WEST + 1.36, -0.9, 90, 10.35, "NOR'EASTER", 6.6, 1.5, small="HOLD YOUR HAT", chase=4.0),
@@ -410,7 +410,7 @@ P("coaster_rules", "document", -12.02, -3.02, 180, 1.45, text="pier_coaster/rule
     ]
     lights = [Lt("coaster_station", -11.6, 2.2, 3.1, (0.2, 0.2), 1.3, 6.5, WARM, panel=False, rep=(1, 2, 0, 5.2)),
               Lt("coaster_under", -15.9, -9.4, 3.2, (0.2, 0.2), 0.7, 6, WARM, panel=False), Lt("coaster_lane", -17.0, 1.5, 3.0, (0.2, 0.2), 0.6, 6, WARM, panel=False),
-              Lt("coaster_turn", -16.0, 12.0, 4.6, (0.2, 0.2), 0.8, 7, WARM, panel=False)]
+              Lt("coaster_ramp", -11.2, -5.2, 3.2, (0.2, 0.2), 0.9, 5, WARM, panel=False), Lt("coaster_turn", -16.0, 12.0, 4.6, (0.2, 0.2), 0.8, 7, WARM, panel=False)]
     lights += on(1, Lt("coaster_mid", -14.8, -10.6, 2.4, (0.2, 0.2), 0.8, 8, WARM, panel=False))
     lights += on(2, Lt("coaster_high", -15.1, 8.0, 0.4, (0.2, 0.2), 0.8, 8, WARM, panel=False), Lt("coaster_board", -15.6, -0.9, 3.0, (0.2, 0.2), 1.1, 7, WARM, panel=False))
     lights += on(3, Lt("coaster_crest", -15.1, -10.6, 3.6, (0.2, 0.2), 1.0, 9, WARM, panel=False))

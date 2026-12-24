@@ -165,7 +165,7 @@ def chart():
     d = ImageDraw.Draw(p)
     font = lambda name, size: ImageFont.truetype(str(ART / f"fonts/{name}.ttf"), size)
     d.rectangle([0, 0, w, 330], fill="#8f4336")
-    for y, text, size in ((30, "YOU MUST BE", 72), (118, "THIS TALL", 100), (246, "TO RIDE THE NOR'EASTER", 42)):
+    for y, text, size in ((30, "YOU MUST BE", 72), (118, "THIS TALL", 100)):
         d.text((w / 2, y), text, font=font("sign", size), fill="#ead9b0", anchor="ma")
     for i in range(1, 58): # A ruler up the left side
         y = h - i * inch
@@ -194,6 +194,7 @@ def chart():
     d.text((250, line + 20), "42 INCHES", font=font("sign", 44), fill="#8f4336")
     p = worn(p, 0.35)
     d = ImageDraw.Draw(p)
+    d.text((w / 2, 246), "TO RIDE THE NOR'EASTER", font=font("sign", 42), fill="#e2cfa4", anchor="ma")
     ivy = h - 44 * inch
     pencil = Image.new("RGBA", p.size, (0, 0, 0, 0))
     q = ImageDraw.Draw(pencil)

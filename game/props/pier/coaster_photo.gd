@@ -72,7 +72,7 @@ func _set_up() -> void:
 	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(_view)
 	_camera = Camera3D.new()
-	_camera.fov = 44.0
+	_camera.fov = 31.0
 	_view.add_child(_camera)
 	_camera.global_transform = post.global_transform
 

@@ -341,7 +341,7 @@ func _add_gate(at: Vector3) -> void:
 
 
 func _add_seat(id: String, words_: String, hint: String, gate: Vector3, car: Node3D, row: float) -> PierSeat:
-	var seat := PierSeat.add(self, words_, hint, Vector3(0.95, 1.2, 0.4), gate + Vector3(0, DECK + 0.75, 0), car, Vector3(-0.25, 1.24, row - 0.02), 90.0)
+	var seat := PierSeat.add(self, words_, hint, Vector3(0.95, 1.2, 0.4), gate + Vector3(0, DECK + 0.75, 0), car, Vector3(-0.25, 1.28, row - 0.02), 90.0)
 	seat.name = id
 	seat.began.connect(_board.bind(seat))
 	return seat
