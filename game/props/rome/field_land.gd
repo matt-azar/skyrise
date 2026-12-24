@@ -3,6 +3,7 @@ extends Prop
 ## and smoke over it. "Ravens, crows, and kites fly o'er our heads."
 
 const TUFTS := 3400
+const PATCH := 4.0
 const GRASS := preload("res://game/props/rome/field_grass.gdshader")
 const BIRDS := preload("res://game/props/rome/field_birds.gdshader")
 const SMOKE := preload("res://game/props/rome/field_smoke.gdshader")
@@ -51,10 +52,6 @@ func _grow(land: Mesh) -> void:
 	var paint := ShaderMaterial.new()
 	paint.shader = GRASS
 	blade.surface_set_material(0, paint)
-	var many := MultiMesh.new()
-	many.transform_format = MultiMesh.TRANSFORM_3D
-	many.use_custom_data = true
-	many.mesh = blade
 	var places: Array[Transform3D] = []
 	for tries: int in TUFTS * 4:
 		if places.size() == TUFTS:
@@ -67,11 +64,21 @@ func _grow(land: Mesh) -> void:
 			continue
 		var turn := Basis(Vector3.UP, dice.randf() * TAU).scaled(Vector3.ONE * dice.randf_range(0.6, 1.5))
 		places.append(Transform3D(turn, at))
-	many.instance_count = places.size()
-	for i: int in places.size():
-		many.set_instance_transform(i, places[i])
-		many.set_instance_custom_data(i, Color(dice.randf(), dice.randf(), 0, 0))
-	_show(many, "Grass")
+	# In patches, so that those out of sight aren't drawn and each is lit for where it is.
+	var patches: Dictionary[Vector2i, Array] = {}
+	for at: Transform3D in places:
+		var tuft := [at, Color(dice.randf(), dice.randf(), 0, 0)]
+		(patches.get_or_add(Vector2i((Vector2(at.origin.x, at.origin.z) / PATCH).floor()), []) as Array).append(tuft)
+	for patch: Vector2i in patches:
+		var many := MultiMesh.new()
+		many.transform_format = MultiMesh.TRANSFORM_3D
+		many.use_custom_data = true
+		many.mesh = blade
+		many.instance_count = patches[patch].size()
+		for i: int in many.instance_count:
+			many.set_instance_transform(i, patches[patch][i][0])
+			many.set_instance_custom_data(i, patches[patch][i][1])
+		_show(many, "Grass%d" % patches.keys().find(patch))
 
 
 func _fly() -> void:

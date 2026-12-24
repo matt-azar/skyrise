@@ -51,7 +51,7 @@ func _on_used(_player: Player) -> void:
 	# It never comes while it, or this place, is being looked at.
 	var place := _waters.landing(landing)
 	var spot := Vector3(place.at[0], global_position.y, place.at[1])
-	Captions.say(self, "The note goes away down the tunnels. Look away for a moment.", 4.0)
+	Captions.say(self, "The boat is on its way.", 4.0)
 	var waited := 0.0
 	while is_inside_tree() and waited < 30.0:
 		var eye := get_viewport().get_camera_3d()

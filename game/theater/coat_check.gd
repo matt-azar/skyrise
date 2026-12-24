@@ -1,24 +1,24 @@
 class_name CoatCheck
 extends Prop
 ## Coats nobody came back for, each with a brass tag naming its owner's seat.
-## They slide along the rail. The bell on the counter is answered by the rail.
+## They slide along the rail.
 
 const TAKEN := "F 9"
 const RAIL := Vector3(0, 1.66, -0.3)
 const COATS: Array[Dictionary] = [
-	{"tag": "B 3", "paint": "#241a17", "long": 1.0, "find": "A pair of gloves, folded into each other."},
-	{"tag": "A 11", "paint": "#5b4128", "long": 0.98, "find": "A matchbook from the Halcyon. One match is left."},
+	{"tag": "B 3", "paint": "#241a17", "long": 1.0, "find": "A pair of gray gloves."},
+	{"tag": "A 11", "paint": "#5b4128", "long": 0.98, "find": "A matchbook from the Halcyon."},
 	{"tag": "K 2", "paint": "#1b2a24", "long": 1.05, "find": "Two peppermints and a train timetable."},
-	{"tag": "D 7", "paint": "#3f0d12", "long": 0.94, "fur": true, "find": "A single earring. The other is in the other pocket."},
-	{"tag": "H 5", "paint": "#2b2c33", "long": 1.02, "find": "Nothing. The lining has been sewn shut from inside."},
-	{"tag": "C 4", "paint": "#6b5636", "long": 0.96, "find": "A grocery list. Bread, milk, bread, bread."},
-	{"tag": "F 9", "paint": "#57141a", "long": 1.06, "find": "The pocket is still warm."},
-	{"tag": "J 12", "paint": "#1d2233", "long": 1.0, "find": "A dance card, filled in with the same name."},
+	{"tag": "D 7", "paint": "#3f0d12", "long": 0.94, "fur": true, "find": "A pair of pearl earrings."},
+	{"tag": "H 5", "paint": "#2b2c33", "long": 1.02, "find": "The pocket is empty."},
+	{"tag": "C 4", "paint": "#6b5636", "long": 0.96, "find": "A grocery list: bread, milk, soap."},
+	{"tag": "F 9", "paint": "#57141a", "long": 1.06, "find": "The pocket is empty."},
+	{"tag": "J 12", "paint": "#1d2233", "long": 1.0, "find": "A dance card from the Hotel Marlow."},
 	{"tag": "E 1", "paint": "#3a2a1f", "long": 0.95, "fur": true, "find": "A child's mitten, left."},
-	{"tag": "L 8", "paint": "#2a3a30", "long": 1.03, "find": "House keys. The tag says: spare."},
-	{"tag": "G 6", "paint": "#4a3a2c", "long": 0.99, "find": "A program with every title crossed out but the last."},
-	{"tag": "B 10", "paint": "#19171a", "long": 1.07, "find": "A theater ticket for tomorrow night. It is very old."},
-	{"tag": "AA 5", "paint": "#5c2a1e", "long": 0.97, "find": "Opera glasses, one lens painted black."},
+	{"tag": "L 8", "paint": "#2a3a30", "long": 1.03, "find": "A house key and a trolley token."},
+	{"tag": "G 6", "paint": "#4a3a2c", "long": 0.99, "find": "A theater program from October 1927."},
+	{"tag": "B 10", "paint": "#19171a", "long": 1.07, "find": "A shopping receipt for two collars."},
+	{"tag": "AA 5", "paint": "#5c2a1e", "long": 0.97, "find": "A pair of opera glasses."},
 ]
 const SPARE := 0.085 # Between coats pushed together.
 const GAP := 0.42 # On either side of the one being looked at.
@@ -170,25 +170,14 @@ func search(player: Player) -> void:
 		fact("coat_f9")
 		_station.leave()
 		Hands.of(player).take(TicketBooth.ticket(true))
-		Captions.say(self, "A ticket stub. Row F, seat 9. The pocket is still warm.")
+		Captions.say(self, "A ticket stub for row F, seat 9.")
 
 
-## After a moment, the rail brings out one coat by itself.
 func ring() -> void:
 	sound("order_bell", _bell.position, -5.0, 1.05)
 	var tap := create_tween()
 	tap.tween_property(_bell, "scale:y", 0.93, 0.04)
 	tap.tween_property(_bell, "scale:y", 1.0, 0.15)
-	if _station.in_use():
-		return
-	var goal := COATS.find_custom(func(coat: Dictionary) -> bool: return coat.tag == TAKEN)
-	var fetch := create_tween()
-	fetch.tween_interval(1.1)
-	for i: int in absi(goal - at):
-		fetch.tween_callback(func() -> void:
-			if not _station.in_use():
-				slide(signi(goal - at)))
-		fetch.tween_interval(0.3)
 
 
 ## A coat on its hanger, hung from the origin and facing +z. Coats of the same

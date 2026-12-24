@@ -30,7 +30,7 @@ func _ready() -> void:
 	HotelFood.ball(drawers[1], Vector3.ONE * 0.09, Vector3(-0.15, 0.045, 0.05), "#a08c60 r1")
 	handle("Pull the string", Vector3(0.12, 0.12, 0.12), Vector3(-0.15, 0.05, 0.05), func(_by: Player) -> void:
 		sound("rustle", Vector3(0, 0.7, 0.4), -14.0)
-		Captions.say(self, ["It pulls back.", "It goes on for as long as you do.", "Too short to use, says the label. She kept it."].pick_random()), drawers[1])
+		Captions.say(self, "A label on the ball says the pieces are too short to use."), drawers[1])
 	for i: int in 6:
 		HotelFood.bar(drawers[1], [Vector3(0.02 + 0.035 * i, 0.008, -0.08), Vector3(0.05 + 0.035 * i, 0.012, 0.08)], 0.006, ["#7a5430 r0.8", "haunted_iron", "haunted_brass"][i % 3])
 	for i: int in 3:
@@ -45,7 +45,7 @@ func _ready() -> void:
 	add_supply("wine_glass", Vector3(0.75, 1.642, -0.12), self, Vector3(0.12, 0.22, 0.14))
 	handle("Grind some coffee", Vector3(0.2, 0.28, 0.2), Vector3(-0.76, 1.04, 0), func(_by: Player) -> void:
 		sound("foley_ratchet", Vector3(-0.8, 1, 0), -12.0, 0.8)
-		Captions.say(self, "A smell of coffee, strong enough to wake anybody. Nearly anybody."))
+		Captions.say(self, "The coffee smells fresh."))
 	handle("Open the caddy", Vector3(0.17, 0.2, 0.14), Vector3(0.8, 0.99, -0.03), func(_by: Player) -> void:
 		sound("hotel_cloche", Vector3(0.8, 1, 0), -18.0, 1.6)
-		Captions.say(self, "Tea, and a key that fits nothing in this house."))
+		Captions.say(self, "There is tea in it, and a small key."))

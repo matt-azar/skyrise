@@ -1,10 +1,10 @@
 {
   "lines": {
-    "tube_1": { "voice": "bm_george", "effect": "radio", "speed": 0.95, "text": "Kitchen, twenty-three. Yes, the dinner is ready. It has been ready." },
-    "tube_2": { "voice": "bm_george", "effect": "radio", "speed": 0.95, "text": "Two for supper, Thursday, nine forty. We have it written down." },
-    "tube_3": { "voice": "bm_george", "effect": "radio", "speed": 0.95, "text": "Your guest came through a moment ago. On the way up, I should think." },
-    "tube_4": { "voice": "bm_george", "effect": "radio", "speed": 0.95, "text": "I couldn't tell you who is on tonight. I only answer the tube." },
-    "tube_5": { "voice": "bm_george", "effect": "radio", "speed": 0.95, "text": "What time is it up there? Still? Then there's no hurry." },
-    "tube_6": { "voice": "bm_george", "effect": "radio", "speed": 0.95, "text": "Send the plates down when you've finished. Both of them, this time." }
+    "tube_1": { "voice": "bm_george", "effect": "radio", "speed": 0.95, "text": "Kitchen, twenty-three. The dinner is ready. Press the button when you want it sent up." },
+    "tube_2": { "voice": "bm_george", "effect": "radio", "speed": 0.95, "text": "Two for supper on Thursday, at nine forty. We have it written down." },
+    "tube_3": { "voice": "bm_george", "effect": "radio", "speed": 0.95, "text": "The soup will stay hot for another half hour." },
+    "tube_4": { "voice": "bm_george", "effect": "radio", "speed": 0.95, "text": "I don't have the staff list here. I only answer the tube." },
+    "tube_5": { "voice": "bm_george", "effect": "radio", "speed": 0.95, "text": "What time would you like the coffee?" },
+    "tube_6": { "voice": "bm_george", "effect": "radio", "speed": 0.95, "text": "Please send the plates down when you have finished." }
   }
 }

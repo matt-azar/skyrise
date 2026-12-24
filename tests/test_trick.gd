@@ -85,7 +85,7 @@ func test_a_trick_film_stops_at_the_end_of_the_magazine() -> void:
 	check(not stage.film.has_film(), "the film was not thrown away")
 
 
-func test_the_trick_set_remembers_and_gains_one_frame() -> void:
+func test_the_trick_set_remembers_its_film() -> void:
 	await _set_up()
 	stage.fit_head(1)
 	for i: int in 5:
@@ -93,14 +93,10 @@ func test_the_trick_set_remembers_and_gains_one_frame() -> void:
 		stage.film.add(stage.now)
 	# As a save on disk would give it back.
 	stage.restore(JSON.parse_string(JSON.stringify(stage.capture())))
-	equal(stage.film.frames.size(), 6, "frames after coming back")
-	var last := stage.film.frames[-1]
-	var eye := stage.lens_place().origin
-	var way := Vector2(eye.x - last[TrickPuppet.X], eye.z - last[TrickPuppet.Z])
-	check(absf(angle_difference(last[TrickPuppet.TURN], atan2(way.x, way.y))) < 0.01, "the monster is not looking at the lens")
+	equal(stage.film.frames.size(), 5, "frames after coming back")
 	equal(int(stage.now[TrickPuppet.HEAD]), 1, "its head")
 	stage.restore(JSON.parse_string(JSON.stringify(stage.capture())))
-	equal(stage.film.frames.size(), 6, "frames after coming back again")
+	equal(stage.film.frames.size(), 5, "frames after coming back again")
 
 
 func test_the_trick_room_can_be_used() -> void:

@@ -1,6 +1,5 @@
 extends Prop
-## The heated shelf where a stall's orders appear. Nobody is ever seen putting
-## them there.
+## The heated shelf where a stall's orders are set down while nobody is looking.
 
 const ROOM_FOR := 3
 

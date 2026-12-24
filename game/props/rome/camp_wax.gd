@@ -6,9 +6,9 @@ const TOP := 0.482
 const LEAF := Vector2(0.21, 0.28)
 const BEGUN := "To my mother.\nWe are at a place called\nSardis. It is mostly mud.\nMy feet are well. You said\nto write if anything\nhappened, and"
 const CHOICES: Array[Array] = [
-	["nothing has.", "I would rather tell you\nafter.", "everybody is very quiet\nabout it."],
-	["The general is kind, and\nreads all night.", "The general talks to people\nwho are not there.", "The two generals shouted,\nand then they drank."],
-	["Home by the grapes.", "Keep my place at the table.", "Do not sell the dog."],
+	["nothing has.", "I would rather tell you\nafter.", "we march in the morning."],
+	["The general is kind, and\nreads all night.", "The general is not sleeping\nwell.", "The two generals shouted,\nand then they drank."],
+	["I will be home by autumn.", "Keep my place at the table.", "Give my love to my sister."],
 ]
 const HINT := "[1] [2] [3]  Choose what to write      [Esc]  Put the stylus down"
 const DONE := "[Space]  Smooth the wax and write it again      [Esc]  Leave it for the post"
@@ -105,7 +105,7 @@ func _write(picked: int) -> void:
 	_writing = false
 	_show()
 	if written.size() == CHOICES.size():
-		Captions.say(self, "It will go with the next rider. He has a bagful.")
+		Captions.say(self, "It will go with the next rider.")
 	_offer()
 
 

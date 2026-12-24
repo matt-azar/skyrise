@@ -1,7 +1,6 @@
 class_name HauntedMarionettes
 extends HauntedAtticProp
-## Marionettes on their hooks. Take one by the strings and it dances. Look away
-## and they turn their heads to see who is there.
+## Marionettes on their hooks. Take one by the strings and it dances.
 
 const KINDS: Array[String] = ["undertaker", "bride", "skeleton", "constable", "visitor"]
 const STEP := 0.62
@@ -15,7 +14,6 @@ func _ready() -> void:
 	for i: int in KINDS.size():
 		_dolls.append(_doll(KINDS[i], Vector3((i - 2) * STEP, HOOK, 0.18)))
 		handle("Make the %s dance" % KINDS[i], Vector3(0.42, 1.1, 0.3), Vector3((i - 2) * STEP, 1.62, 0.18), func(_by: Player) -> void: dance(i))
-	HauntedHouse.behind_back(self, 3.0, Vector3(0, 1.8, 0.2), _turn)
 	set_process(false)
 
 
@@ -86,20 +84,7 @@ func dance(which: int) -> void:
 	set_process(true)
 	fact("haunted_attic_marionette")
 	if KINDS[which] == "visitor":
-		Captions.say(self, "It has no face. It walks rather like you.")
-
-
-## Unseen, they look to where the player stands.
-func _turn() -> void:
-	if house() == null or not is_near(9.0) or house().is_at_peace():
-		return
-	for doll: Dictionary in _dolls:
-		var head := doll.head as Node3D
-		var way := (doll.body as Node3D).to_local(house().player().camera.global_position) - head.position
-		var angle := clampf(atan2(way.x, way.z), -1.45, 1.45)
-		if absf(angle_difference(head.rotation.y, angle)) > 0.25:
-			head.rotation.y = angle
-			head.rotation.x = clampf(-way.y * 0.12, -0.3, 0.3)
+		Captions.say(self, "This one has no face yet.")
 
 
 func _process(delta: float) -> void:

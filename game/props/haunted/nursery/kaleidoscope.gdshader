@@ -1,9 +1,7 @@
 shader_type canvas_item;
 // Colored glass between three mirrors, seen down a dark tube.
 uniform float turn = 0.0;
-uniform float open = 0.0; // How wide the eye in the middle is.
 uniform float shape = 1.78;
-uniform sampler2D eye : source_color;
 
 vec2 hash(vec2 p) {
 	return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453);
@@ -39,12 +37,6 @@ void fragment() {
 	glass = mix(glass, vec3(0.4, 0.14, 0.4), step(0.9, h.x));
 	float lead = smoothstep(0.02, 0.09, second - best);
 	vec3 color = glass * (0.5 + 1.1 * (1.0 - best)) * lead;
-	// The eye.
-	float lid = abs(p.y) - open * 0.3 * (1.0 - pow(abs(p.x) / 0.62, 2.0));
-	if (open > 0.01 && abs(p.x) < 0.62) {
-		vec3 iris = texture(eye, vec2(0.5 + p.x * 0.27, 0.5 + p.y * 0.52)).rgb;
-		color = mix(color, iris * (1.0 - 0.6 * smoothstep(-0.12, 0.0, lid)), 1.0 - smoothstep(-0.015, 0.0, lid));
-	}
 	color *= smoothstep(1.05, 0.98, r);
 	COLOR = vec4(color, 1.0);
 }

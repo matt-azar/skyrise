@@ -1,0 +1,143 @@
+{
+ "front_page": {
+  "name": "the front page",
+  "style": "newspaper",
+  "size": [
+   0.3,
+   0.4
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Evening Comet",
+     "center": true,
+     "points": 70
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Friday, October 4, 1957    LATE EXTRA    Five cents",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "title": "NEW MOON OVER TOWN",
+     "center": true,
+     "points": 66
+    },
+    {
+     "text": "MOSCOW. The Soviet Union announced tonight that it has launched the first artificial satellite. It is a polished ball less than two feet across and weighs 184 pounds. It circles the Earth every 96 minutes.",
+     "points": 31
+    },
+    {
+     "text": "Radio operators picked up its signal within the hour. Anyone with a short-wave set can hear it near 20 megacycles.",
+     "points": 31
+    },
+    {
+     "text": "Mr. W. Fenn, projectionist at the Comet Drive-In, said he would look for it from the lot.",
+     "points": 31
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Weather: clear and cool. The pie social has moved to Sunday."
+    }
+   ]
+  ]
+ },
+ "june": {
+  "name": "June's note",
+  "style": "note",
+  "size": [
+   0.12,
+   0.15
+  ],
+  "pages": [
+   [
+    {
+     "title": "New on skates?",
+     "points": 76
+    },
+    {
+     "text": "1. Answer the post.",
+     "points": 56
+    },
+    {
+     "text": "2. Load your tray at the stand.",
+     "points": 56
+    },
+    {
+     "text": "3. Take wide turns.",
+     "points": 56
+    },
+    {
+     "text": "4. Hang it on the window.",
+     "points": 56
+    },
+    {
+     "hand": "Good luck.  June",
+     "points": 60
+    }
+   ]
+  ]
+ },
+ "snacks": {
+  "name": "the snack bar's sign",
+  "style": "plain",
+  "paper": "f1e7d0",
+  "ink": "1d2a2c",
+  "accent": "c4202b",
+  "size": [
+   0.34,
+   0.44
+  ],
+  "pages": [
+   [
+    {
+     "title": "SNACK BAR",
+     "center": true,
+     "points": 96
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Popcorn  15¢",
+     "center": true,
+     "points": 54
+    },
+    {
+     "text": "Hot dog  25¢",
+     "center": true,
+     "points": 54
+    },
+    {
+     "text": "Candy  10¢",
+     "center": true,
+     "points": 54
+    },
+    {
+     "text": "Ice cold bottles  10¢",
+     "center": true,
+     "points": 54
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Leave orders on the counter by the window.",
+     "center": true,
+     "points": 40
+    },
+    {
+     "small": "M. Tarrant, Prop.",
+     "center": true
+    }
+   ]
+  ]
+ }
+}

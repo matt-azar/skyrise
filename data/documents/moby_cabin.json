@@ -5,16 +5,16 @@
       [
         { "hand": "Ship Pequod, December 24", "points": 34, "color": "2b2a38" },
         { "hand": "My dear Mary,", "points": 40, "color": "2b2a38" },
-        { "hand": "We sail tonight, so this comes back to you with the pilot. I stacked the wood with the dry in front. Don't let the boy tell you otherwise.", "points": 36, "color": "2b2a38" },
-        { "hand": "I have a good bunk, a good lamp and a good crew. I have not seen the Captain. We are thirty men, with three spare boats and one idea, and the idea is not mine.", "points": 36, "color": "2b2a38" },
-        { "hand": "I am still afraid of whales, which is the right way to be. I like to have it in the boat with me.", "points": 36, "color": "2b2a38" }
+        { "hand": "We sail tonight, so this comes back to you with the pilot. I stacked the dry wood at the front of the shed. Use that first.", "points": 36, "color": "2b2a38" },
+        { "hand": "My cabin is dry and the lamp draws well. The Captain is aboard, but he keeps to his cabin and I have not seen him yet. Mr. Stubb is second mate and Mr. Flask is third.", "points": 36, "color": "2b2a38" },
+        { "hand": "I will have no man in my boat who is not afraid of a whale, so you need not worry on that account.", "points": 36, "color": "2b2a38" }
       ],
       [
-        { "hand": "Take him up the hill on soft mornings. He need not look for the sail the first year. But it will get him in the way of looking.", "points": 36, "color": "2b2a38" },
-        { "hand": "If I am late, I am only late.", "points": 36, "color": "2b2a38" },
+        { "hand": "Take the boy up the hill when the mornings are mild. We cannot be back in less than three years, but he will like to look at the ships.", "points": 36, "color": "2b2a38" },
+        { "hand": "Mr. Coffin at the counting-house will pay you on the first of each month.", "points": 36, "color": "2b2a38" },
         { "hand": "Your husband,\nStarbuck", "points": 40, "color": "2b2a38" },
         { "gap": 40 },
-        { "hand": "I have written this out fair three times. The pilot has gone. I will give it to the first ship we meet that is going home.", "points": 32, "color": "4a3f3a" }
+        { "hand": "The pilot left before I had this ready. I will give it to the first ship we meet that is going home.", "points": 32, "color": "4a3f3a" }
       ]
     ]
   },
@@ -23,16 +23,15 @@
     "pages": [
       [
         { "gap": 110 },
-        { "hand": "Mary, to her husband.", "center": true, "points": 54, "color": "2b2a38" },
-        { "hand": "To be read when it blows, and also when it doesn't.", "center": true, "points": 42, "color": "2b2a38" }
+        { "hand": "Mary Starbuck, to her husband.", "center": true, "points": 54, "color": "2b2a38" },
+        { "hand": "Nantucket, 1838", "center": true, "points": 42, "color": "2b2a38" }
       ],
       [
         { "title": "JONAH", "center": true, "points": 48 },
         { "small": "CHAPTER 2", "center": true },
         { "line": 1 },
         { "text": "5 The waters compassed me about, even to the soul: the depth closed me round about, the weeds were wrapped about my head.", "points": 34 },
-        { "text": "6 I went down to the bottoms of the mountains; the earth with her bars was about me for ever: yet hast thou brought up my life from corruption, O LORD my God.", "points": 34 },
-        { "hand": "Yet. S.", "points": 44, "color": "2b2a38" }
+        { "text": "6 I went down to the bottoms of the mountains; the earth with her bars was about me for ever: yet hast thou brought up my life from corruption, O LORD my God.", "points": 34 }
       ]
     ]
   },
@@ -43,15 +42,14 @@
         { "title": "THE MARINER'S PHYSICIAN", "center": true, "points": 40 },
         { "small": "For Ships that carry no other", "center": true },
         { "line": 1 },
-        { "columns": [["No. 1", "Slow mornings"], ["No. 2", "Having eaten it"], ["No. 3", "A cough"], ["No. 4", "Wind, within"], ["No. 5", "Wind, without"], ["No. 6", "Cold feet"], ["No. 7", "Fever, and low spirits after"], ["No. 8", "Cuts, gaffs and razors"], ["No. 9", "The itch"], ["No. 10", "Fainting, and sermons"], ["No. 11", "The hypos"], ["No. 12", "Insolence"]], "points": 30 }
+        { "columns": [["No. 1", "Costive bowels"], ["No. 2", "Bad food, eaten"], ["No. 3", "A cough"], ["No. 4", "Wind, within"], ["No. 5", "Chapped skin"], ["No. 6", "Cold feet"], ["No. 7", "Fever, and low spirits"], ["No. 8", "Cuts"], ["No. 9", "The itch"], ["No. 10", "Fainting"], ["No. 11", "The hypos"], ["No. 12", "Insolence"]], "points": 30 }
       ],
       [
         { "title": "To the Captain", "points": 40 },
-        { "text": "Find the ailment. Give the number. Do not describe the taste beforehand.", "points": 32 },
-        { "text": "A broken leg is to be set. A lost one is to be replaced.", "points": 32 },
+        { "text": "Find the ailment in the list and give one spoonful of the bottle with that number.", "points": 32 },
+        { "text": "Keep the chest locked, and write down each dose in the log.", "points": 32 },
         { "line": 1 },
-        { "hand": "We are out of No. 11. Give No. 4 and No. 7. It comes to the same.", "points": 46, "color": "2b2a38" },
-        { "hand": "It has never been tried on the Captain.", "points": 40, "color": "6a3028" }
+        { "hand": "We are out of No. 11. Give No. 4 and No. 7 together instead.", "points": 46, "color": "2b2a38" }
       ]
     ]
   },
@@ -61,12 +59,12 @@
       [
         { "title": "To Captain Ahab, Ship Pequod", "points": 38 },
         { "line": 1 },
-        { "text": "Thee will proceed around the Horn to the Pacific Ocean, and there fill the ship with sperm oil. Thee need not mind the color of the whale.", "points": 32 },
-        { "text": "Thee will not carry a private boat's crew. We mention it only because it has never come up.", "points": 32 },
-        { "text": "Butter is twenty cents the pound.", "points": 32 },
-        { "text": "Return in three years with three thousand barrels, and with the ship.", "points": 32 },
+        { "text": "Thee will proceed around the Horn to the Pacific Ocean, and there fill the ship with sperm oil.", "points": 32 },
+        { "text": "Thee will ship no hands beyond those on the articles.", "points": 32 },
+        { "text": "Butter is twenty cents the pound, and is to be kept for the cabin table.", "points": 32 },
+        { "text": "Return within three years with three thousand barrels.", "points": 32 },
         { "hand": "Bildad", "points": 48, "color": "2b2a38" },
-        { "hand": "Mind the last part, old man. Peleg", "points": 44, "color": "4a2f22" }
+        { "hand": "Send word by any ship that is homeward bound. Peleg", "points": 44, "color": "4a2f22" }
       ]
     ]
   },
@@ -77,16 +75,15 @@
         { "title": "Ship Pequod, last voyage", "points": 36 },
         { "line": 1 },
         { "hand": "Jan. 7. Light airs. On the Line. Painted the boats.", "points": 38, "color": "2b2a38" },
-        { "hand": "Jan. 8. Light airs. Captain at the masthead all day. Says he smells land. There is none.", "points": 38, "color": "2b2a38" },
-        { "hand": "Jan. 9. Clear. At noon raised a whale, very large, white. Lowered four boats.", "points": 38, "color": "2b2a38" },
+        { "hand": "Jan. 8. Light airs. The Captain was at the masthead all day. No whales seen.", "points": 38, "color": "2b2a38" },
+        { "hand": "Jan. 9. Clear. At noon raised a very large white whale. Lowered four boats.", "points": 38, "color": "2b2a38" },
         { "gap": 50 },
-        { "small": "The rest of the leaf has been cut out with a razor.", "center": true }
+        { "small": "The lower part of the leaf has been cut out.", "center": true }
       ],
       [
-        { "hand": "Jan. 30. Fresh breeze. The Captain spoke today. He asked what the date was.", "points": 38, "color": "2b2a38" },
-        { "hand": "He asked where the whale was. I said we did not know, sir.", "points": 38, "color": "2b2a38" },
-        { "hand": "He said, Write that down.", "points": 38, "color": "2b2a38" },
-        { "hand": "Feb. 2. The carpenter is making something out of the jaw.", "points": 38, "color": "2b2a38" }
+        { "hand": "Jan. 30. Fresh breeze. The Captain's fever is lower. He asked what the date was.", "points": 38, "color": "2b2a38" },
+        { "hand": "He asked where the whale was last seen. I showed him on the chart.", "points": 38, "color": "2b2a38" },
+        { "hand": "Feb. 2. The carpenter began a leg for the Captain, from the jaw of a sperm whale.", "points": 38, "color": "2b2a38" }
       ]
     ]
   },
@@ -95,10 +92,10 @@
     "pages": [
       [
         { "hand": "DINNERS, last voyage", "points": 52, "color": "2b2a38" },
-        { "columns": [["Called to", "1,096"], ["Sat down at", "1,096"], ["Begun", "1,041"], ["Finished", "2"]], "points": 40 },
+        { "columns": [["Called to", "1,096"], ["Sat down at", "1,096"], ["Begun", "1,041"], ["Finished", "12"]], "points": 40 },
         { "line": 1 },
-        { "hand": "One was when Stubb had the toothache.", "points": 42, "color": "2b2a38" },
-        { "hand": "The other I think I dreamed. There was butter.", "points": 42, "color": "2b2a38" }
+        { "hand": "I am called last and must leave the table first, before Mr. Stubb.", "points": 42, "color": "2b2a38" },
+        { "hand": "I ask that my dinner be kept for me in the pantry.", "points": 42, "color": "2b2a38" }
       ]
     ]
   },
@@ -107,9 +104,9 @@
     "pages": [
       [
         { "title": "BROKEN", "points": 44 },
-        { "columns": [["Cups", "14", "fright"], ["Plates", "9", "fright"], ["Jug, blue", "1", "Mr. Tashtego sang"], ["Tumblers", "6", "a rat"], ["Tumblers", "2", "no rat"], ["Tureen", "1", "the Captain said my name"]], "points": 30 },
+        { "columns": [["Cups", "14", "heavy sea"], ["Plates", "9", "dropped"], ["Jug, blue", "1", "Mr. Tashtego"], ["Tumblers", "6", "heavy sea"], ["Tumblers", "2", "dropped"], ["Tureen", "1", "dropped"]], "points": 30 },
         { "line": 1 },
-        { "hand": "He was only asking for the salt.", "points": 42, "color": "2b2a38" }
+        { "hand": "Two dozen cups and a tureen are wanted at the next port. Dough-Boy", "points": 42, "color": "2b2a38" }
       ]
     ]
   }

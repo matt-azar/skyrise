@@ -153,7 +153,7 @@ func _count() -> void:
 	var record := best <= 0.0 or _clock < best
 	if record:
 		best = _clock
-	Captions.say(self, "Seven laps in %d seconds%s. You are exactly where you were." % [roundi(_clock), ", your best" if record else ""], 5.0)
+	Captions.say(self, "You finished seven laps in %d seconds%s." % [roundi(_clock), ", your best" if record else ""], 5.0)
 	stand.say_hint("[Esc]  Step down")
 	var rome := Rome.of(self)
 	if rome != null:

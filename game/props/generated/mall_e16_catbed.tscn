@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from bbadcc749350f1d3d60f17b091188321 as c8f0aa96a3f4213cea4a2ba66dbc5eaf
+; built from 9dd310407b9b25c06e3d89f0fb596e31 as c8f0aa96a3f4213cea4a2ba66dbc5eaf
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/east16/cat_bed.gd" id="ext_2"]

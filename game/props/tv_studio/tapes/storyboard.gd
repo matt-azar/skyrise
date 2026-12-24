@@ -8,14 +8,14 @@ const STEP := Vector2(0.63, 0.5)
 const MIDDLE := Vector3(0, 1.52, 0.04)
 ## What each card says, and what the show is about if it comes last.
 const LINES: Array[Array] = [
-	["She takes the elevator up.", "It ends as it began. The network will want a second season."],
-	["A party. Everyone stops.", "It ends with everybody looking at you."],
-	["Same party, one floor down.", "It ends one floor too low."],
-	["A television, already on.", "It ends with a television in an empty room. Hm."],
-	["On it: a tower, one light.", "It ends outside, looking up."],
-	["She waves. It waves back.", "It ends with somebody being polite. Test audiences wept."],
-	["The star goes down.", "It ends at dusk. They all do."],
-	["Nobody is in the elevator.", "It ends without her. This was the version that aired."]]
+	["Anna takes the elevator up.", "Last scene: Anna goes back up."],
+	["A party on 40.", "Last scene: the party on 40."],
+	["The party moves to 39.", "Last scene: the party on 39."],
+	["The news is on TV.", "Last scene: the news report."],
+	["Outside. One light is on.", "Last scene: the building from the street."],
+	["Anna waves from her office.", "Last scene: Anna at her window."],
+	["Sunset over the river.", "Last scene: sunset."],
+	["The elevator comes down empty.", "Last scene: the empty elevator."]]
 
 var order: Array[int] = [0, 1, 2, 3, 4, 5, 6, 7]
 var spot := 0
@@ -58,7 +58,7 @@ func _ready() -> void:
 		box(Vector3(CARD.x + 0.03, 0.012, 0.004), Vector3(0, side * (CARD.y / 2.0 + 0.008), 0), "#ffae3c g2.5", _ring)
 		box(Vector3(0.012, CARD.y + 0.03, 0.004), Vector3(side * (CARD.x / 2.0 + 0.008), 0, 0), "#ffae3c g2.5", _ring)
 	_ring.hide()
-	_station = station("Rearrange the story", "[W] [A] [S] [D]  Choose a card      [E]  Lift it, then trade      [Esc]  Leave it so",
+	_station = station("Rearrange the story", "[W] [A] [S] [D]  Choose a card      [E]  Lift it, then trade      [Esc]  Step away",
 			Vector3(2.5, 1.0, 0.08), MIDDLE, Vector3(0, 1.52, 1.4), MIDDLE)
 	_station.began.connect(func() -> void: _ring.show())
 	_station.finished.connect(_stop)

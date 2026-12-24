@@ -4,11 +4,11 @@ extends RomeCapitolBook
 ## his words and a hint, and is drawn in once the player has met the thing itself.
 
 const PAGES: Array[Array] = [
-	["thunder", "A Tempest", "But never till tonight, never till now,\nDid I go through a tempest dropping fire.", "Not yet seen. Let the sky in, and stand under it."],
-	["lion", "A Lion", "Against the Capitol I met a lion,\nWho glared upon me, and went surly by,\nWithout annoying me.", "Not yet seen. It keeps to the ends of the benches, and does not keep still."],
-	["hand", "A Hand", "Which did flame and burn\nLike twenty torches join’d, and yet his hand,\nNot sensible of fire remain’d unscorch’d.", "Not yet seen. It is by Pompey, and wants lighting."],
-	["men", "Men in Fire", "Men, all in fire, walk up and down the streets.", "Not yet seen. Light the lantern, and wait."],
-	["owl", "The Bird of Night", "And yesterday the bird of night did sit,\nEven at noonday upon the marketplace,\nHooting and shrieking.", "Not yet seen. It has to be noon. The clock can be spoken to."],
+	["thunder", "A Tempest", "But never till tonight, never till now,\nDid I go through a tempest dropping fire.", "Not yet seen. Open the shutters in the ceiling and stand under them."],
+	["lion", "A Lion", "Against the Capitol I met a lion,\nWho glared upon me, and went surly by,\nWithout annoying me.", "Not yet seen. Look on the shields at the ends of the benches."],
+	["hand", "A Hand", "Which did flame and burn\nLike twenty torches join’d, and yet his hand,\nNot sensible of fire remain’d unscorch’d.", "Not yet seen. It is by Pompey’s statue, and has to be lit."],
+	["men", "Men in Fire", "Men, all in fire, walk up and down the streets.", "Not yet seen. Light the lantern and wait."],
+	["owl", "The Bird of Night", "And yesterday the bird of night did sit,\nEven at noonday upon the marketplace,\nHooting and shrieking.", "Not yet seen. It comes at noon. Turn the clock on to twelve."],
 ]
 
 
@@ -33,9 +33,9 @@ func _write() -> void:
 	var count := PAGES.filter(func(entry: Array) -> bool: return seen.has(entry[0])).size()
 	var last: Array = [{"gap": 90}, {"title": "%d of %d" % [count, PAGES.size()], "center": true, "points": 58}, {"line": true}, {"gap": 20}]
 	if count == PAGES.size():
-		last.append_array([{"text": "Indeed, it is a strange-disposed time.\nBut men may construe things after their fashion,\nClean from the purpose of the things themselves.", "center": true, "points": 36}, {"gap": 40}, {"hand": "All seen by one person. It proves nothing. Best not to go out.", "center": true, "points": 52, "color": "5b2119"}])
+		last.append_array([{"text": "Indeed, it is a strange-disposed time.\nBut men may construe things after their fashion,\nClean from the purpose of the things themselves.", "center": true, "points": 36}, {"gap": 40}, {"hand": "All five have been seen.", "center": true, "points": 52, "color": "5b2119"}])
 	else:
-		last.append({"hand": "When these prodigies do so conjointly meet, write them down.", "center": true, "points": 52, "color": "5b2119"})
+		last.append({"hand": "Portents reported to the Senate.", "center": true, "points": 52, "color": "5b2119"})
 	made.append(last)
 	data.pages = made
 	page = clampi(page, 0, made.size() - 1)

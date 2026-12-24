@@ -343,29 +343,31 @@ def beach() -> Image.Image:
     a += np.random.default_rng(5).normal(0, 6, (300, 420, 1))
     picture = Image.fromarray(np.clip(a, 0, 255).astype("uint8")).filter(ImageFilter.GaussianBlur(0.8))
     draw = ImageDraw.Draw(picture)
-    for x, color in ((140, (178, 60, 46)), (236, (60, 90, 140))):  # Two deck chairs with no one in them.
+    for x, color in ((140, (178, 60, 46)), (236, (60, 90, 140))):  # Two deck chairs.
         draw.polygon([(x, 170), (x + 16, 170), (x + 54, 238), (x + 38, 240)], fill=color)
         draw.line([(x + 50, 176), (x + 4, 246)], fill=(120, 84, 50), width=5)
         draw.line([(x, 170), (x + 48, 246)], fill=(120, 84, 50), width=4)
     return picture
 
 
-def staff(folder: Path) -> None:
-    """Employee of the Month: a year of brass plates, and the same empty chair."""
+def staff() -> None:
+    """Employee of the Month: a year of brass plates."""
     board = Image.new("RGB", (1024, 760), (92, 58, 36))
     grain = np.asarray(Image.fromarray((np.random.default_rng(8).random((760, 1024)) * 255).astype("uint8")).resize((1024, 6)).resize((1024, 760)).filter(ImageFilter.GaussianBlur(1)), float)
     board = Image.fromarray(np.clip(np.asarray(board, float) + (grain[..., None] - 128) * 0.12, 0, 255).astype("uint8"))
     draw = ImageDraw.Draw(board)
-    draw.text((512, 52), "EMPLOYEE OF THE MONTH", font=font("sign", 50), fill=(224, 163, 58), anchor="mm")
-    chair = Image.open(folder / "room_chair.png").convert("RGB")
-    names = ["R. Carmody", "T. Marsh", "P. Raman", "G. Pell", "F. Doyle", "S. Voss", "W. Cho", "N. Abara", "B. Lindqvist", "Ivy", "Ivy", "Ivy"]
+    draw.text((512, 72), "EMPLOYEE OF THE MONTH", font=font("sign", 58), fill=(224, 163, 58), anchor="mm")
+    names = ["R. Carmody", "T. Marsh", "P. Raman", "G. Pell", "F. Doyle", "S. Voss", "W. Cho", "N. Abara", "B. Lindqvist", "C. Jessup", "R. Delgado", "M. Ellery"]
     for i, (month, name) in enumerate(zip("JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(), names)):
-        x, y = 32 + i % 6 * 162, 100 + i // 6 * 324
-        board.paste(snapshot(chair, (150, 200)), (x, y))
-        draw.rectangle((x, y + 212, x + 150, y + 280), fill=(196, 156, 84))
-        draw.text((x + 75, y + 230), month, font=font("bold", 20), fill=(48, 34, 18), anchor="mm")
-        draw.text((x + 75, y + 258), name, font=font("serif_bold", 23), fill=(48, 34, 18), anchor="mm")
-    save(board, "staff_board", 82)
+        x, y = 44 + i % 3 * 320, 146 + i // 3 * 146
+        draw.rectangle((x + 3, y + 4, x + 299, y + 120), fill=(58, 36, 22))
+        draw.rectangle((x, y, x + 296, y + 116), fill=(196, 156, 84))
+        draw.rectangle((x + 6, y + 6, x + 290, y + 110), outline=(150, 114, 56), width=2)
+        for side in (18, 278):
+            draw.ellipse((x + side - 4, y + 54, x + side + 4, y + 62), fill=(120, 88, 42))
+        draw.text((x + 148, y + 34), month, font=font("bold", 26), fill=(48, 34, 18), anchor="mm")
+        draw.text((x + 148, y + 76), name, font=font("serif_bold", 36), fill=(48, 34, 18), anchor="mm")
+    save(board, "staff_board", 86)
 
 
 def pins(folder: Path) -> dict:
@@ -399,12 +401,12 @@ def pins(folder: Path) -> dict:
     add("tower", crayon((336, 256), 1, tower_drawing))
     add("cat", crayon((336, 256), 2, cat_drawing))
     card("bridge")
-    add("team", snapshot(rooms.get("room_team", blank), (340, 250), "All of us, Accounts"))
+    add("team", snapshot(rooms.get("room_team", blank), (340, 250), "New meeting room"))
     add("beach", snapshot(beach(), (240, 190)))
     add("chair", snapshot(rooms.get("room_chair", blank), (120, 150)))
-    add("note_plant", written((150, 150), (240, 214, 110), ["Water the", "fern.", "It knows."], points=32))
-    add("note_ext", written((150, 150), (240, 180, 130), ["Ivy", "ext. 489"], points=36))
-    add("note_ivy", written((150, 150), (180, 210, 220), ["Back in 5", "minutes", "- me"], points=34))
+    add("note_plant", written((150, 150), (240, 214, 110), ["Water the", "fern on", "Mondays."], points=32))
+    add("note_ext", written((150, 150), (240, 180, 130), ["Records", "ext. 200"], points=36))
+    add("note_ivy", written((150, 150), (180, 210, 220), ["Back in 5", "minutes", "- Theo"], points=34))
     save(sheet, "pins", 84)
     return places
 
@@ -422,7 +424,7 @@ def build(folder: Path) -> None:
     for hour, title in (("06", "Six in the Morning"), ("09", "Nine"), ("12", "Noon"), ("15", "Three"), ("18", "Six in the Evening"), ("24", "Midnight")):
         works["hour_" + hour] = {"title": title, "artist": "Ilse Marquand", "year": "1974", "width": 1.0, "shape": round(1024 / 720, 4)}
     works["thirtieth_floor"] = {"title": "Thirtieth Floor", "artist": "Ilse Marquand", "year": "1974", "width": 1.55, "shape": round(1280 / 860, 4)}
-    staff(folder)
+    staff()
     works["staff_board"] = {"title": "Employee of the Month", "artist": "", "year": "", "width": 1.3, "shape": round(1024 / 760, 4)}
     city()
     data = {"works": works, "pins": pins(folder)}
@@ -450,7 +452,7 @@ def record() -> None:
     add("art/artwork/pins.jpg", "The rest of that sheet, drawn by game/props/artwork/make_art.py", "Made for Skyrise", "Skyrise", "Own work")
     add("art/artwork/hour_*.jpg", "Screenprints drawn by game/props/artwork/make_art.py", "Made for Skyrise", "Skyrise", "Own work")
     add("art/artwork/thirtieth_floor.jpg", "Screenprint drawn by game/props/artwork/make_art.py", "Made for Skyrise", "Skyrise", "Own work")
-    add("art/artwork/staff_board.jpg", "Made from a view of the game by game/props/artwork/make_art.py", "Made for Skyrise", "Skyrise", "Own work")
+    add("art/artwork/staff_board.jpg", "Drawn by game/props/artwork/make_art.py", "Made for Skyrise", "Skyrise", "Own work")
     add("art/artwork/city_*.jpg", "Relief map drawn from data/city by game/props/artwork/make_art.py", "https://data.cityofnewyork.us/d/5zhs-2jue", "City of New York; drawn for Skyrise", "Public domain")
     with table.open("a", newline="") as file:
         csv.writer(file, lineterminator="\n").writerows(lines)

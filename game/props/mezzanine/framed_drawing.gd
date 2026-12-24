@@ -1,6 +1,6 @@
 extends Prop
-## A blueprint in a brass frame. The picture is drawn once, from the building's
-## own data, so it always shows the building as it is. Or nearly.
+## A blueprint in a brass frame. The picture is drawn from the building's own
+## data, so it always shows the building as it is.
 
 const DOTS := 620.0 # Pixels for each metre of paper.
 
@@ -21,9 +21,12 @@ func _ready() -> void:
 	var sheet := SubViewport.new()
 	sheet.size = Vector2i(size * DOTS)
 	sheet.disable_3d = true
-	sheet.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(sheet)
-	sheet.add_child(BlueprintSheet.new(drawing, Vector2(sheet.size)))
+	var lines := BlueprintSheet.new(drawing, Vector2(sheet.size))
+	sheet.add_child(lines)
+	Visited.whenever(self, func() -> void:
+		lines.queue_redraw()
+		sheet.render_target_update_mode = SubViewport.UPDATE_ONCE)
 	var paper := StandardMaterial3D.new()
 	paper.albedo_texture = sheet.get_texture()
 	paper.roughness = 0.5

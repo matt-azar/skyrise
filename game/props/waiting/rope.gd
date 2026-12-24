@@ -17,7 +17,6 @@ var _tween: Tween
 
 
 func _ready() -> void:
-	add_to_group(&"waiting_rope")
 	if reach <= 0.0:
 		return
 	remember()

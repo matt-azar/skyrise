@@ -79,7 +79,7 @@ func finish_line() -> void:
 		hung = hung.slice(-5)
 		lines = [""]
 		sound("rustle", _label.position, -10.0)
-		Captions.say(self, "Tied on. It is only a formality.")
+		Captions.say(self, "You tie the tag to a hook.")
 		fact("haunted_lab_tag")
 	elif lines.size() < LINES:
 		lines.append("")

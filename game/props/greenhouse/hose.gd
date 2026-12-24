@@ -108,7 +108,7 @@ func _process(delta: float) -> void:
 		return
 	var from := _taker.global_position
 	if from.distance_to(global_position) > REACH:
-		Captions.say(_taker, "The hose goes no farther. It goes home.")
+		Captions.say(_taker, "The hose does not reach any farther.")
 		_hang_up()
 		return
 	if from.distance_to(_drawn_to) > 0.12:

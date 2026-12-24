@@ -1,6 +1,6 @@
 class_name HotelCardCut
 extends Prop
-## A deck to cut for high card. The other half turns itself over.
+## A deck to cut for high card. The house turns up the other card.
 
 const TOP := 0.765
 
@@ -51,13 +51,13 @@ func cut() -> void:
 	await get_tree().create_timer(0.9, false).timeout
 	var mine := (codes[0] % 13 + 12) % 13 # Aces are high.
 	var other := (codes[1] % 13 + 12) % 13
-	var line := "A tie. "
+	var line := "It is a tie. "
 	if mine > other:
 		you += 1
 		line = "You win. "
 	elif mine < other:
 		them += 1
-		line = "Nobody wins. "
+		line = "You lose. "
 	Captions.say(self, line + "%s to %s." % [_name(codes[0]), _name(codes[1]).to_lower()])
 	_show()
 	_busy = false
@@ -76,7 +76,7 @@ func _turn_up(code: int, at: Vector3) -> void:
 
 
 func _show() -> void:
-	_score.text = "NOBODY %d     YOU %d" % [them, you]
+	_score.text = "HOUSE %d     YOU %d" % [them, you]
 
 
 func _block(at: Vector3, high: float, parent: Node3D) -> Node3D:

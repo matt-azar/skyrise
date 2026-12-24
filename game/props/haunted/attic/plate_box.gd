@@ -14,4 +14,4 @@ func _ready() -> void:
 		Hands.of(by).take(HauntedPlateCamera.plate(HauntedPlateCamera.PLATE, "Glass plate"))
 		sound("haunted_attic_plate", Vector3(0, 0.2, 0), -12.0, 1.1)
 		if house() != null and not house().is_rested("finch"):
-			Captions.say(self, "Clean. It has never told a lie."))
+			Captions.say(self, "A clean glass plate."))

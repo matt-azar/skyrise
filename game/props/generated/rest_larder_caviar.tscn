@@ -1,0 +1,61 @@
+[gd_scene format=3]
+; built from 77afcb83cf7f73a515a6c2b786c77ef6 as d1c074de1e21bacaa31f3b362b60234e
+
+[ext_resource type="Script" path="res://game/props/restaurant/larder/caviar.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_df3e519cfe"]
+resource_name = "#1b4f8a r0.25 m0.3"
+albedo_color = Color(0.105882354, 0.30980393, 0.5411765, 1)
+metallic = 0.3
+roughness = 0.25
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(6, 6)
+material = SubResource("paint_df3e519cfe")
+add_uv2 = true
+top_radius = 0.065
+bottom_radius = 0.065
+height = 0.078
+radial_segments = 32
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="paint_c37fea4606"]
+resource_name = "#d9b45c r0.3 m0.8"
+albedo_color = Color(0.8509804, 0.7058824, 0.36078432, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="box_2"]
+lightmap_size_hint = Vector2i(6, 5)
+material = SubResource("paint_c37fea4606")
+add_uv2 = true
+top_radius = 0.0665
+bottom_radius = 0.0665
+height = 0.01
+radial_segments = 32
+rings = 0
+
+[sub_resource type="CylinderMesh" id="box_3"]
+lightmap_size_hint = Vector2i(6, 5)
+material = SubResource("paint_c37fea4606")
+add_uv2 = true
+top_radius = 0.066
+bottom_radius = 0.066
+height = 0.008
+radial_segments = 32
+rings = 0
+
+[node name="RestLarderCaviar" type="StaticBody3D" unique_id=1423646818]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.039, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.080000006, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.024, 0)
+mesh = SubResource("box_3")

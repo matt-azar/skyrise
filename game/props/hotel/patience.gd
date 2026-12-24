@@ -158,9 +158,9 @@ func _win() -> void:
 	_busy = true
 	finished_games += 1
 	fact("hotel_patience")
-	Captions.say(self, "It comes out." if finished_games == 1 else "It comes out again.")
+	Captions.say(self, "The game is finished.")
 	await get_tree().create_timer(5.0, false).timeout
-	# Whoever it belongs to deals again once nobody is looking.
+	# It is dealt again once nobody is looking.
 	var hotel := Hotel.of(self)
 	while hotel != null and hotel.is_watched(global_transform * Vector3(0, TOP, 0)):
 		await get_tree().create_timer(1.0, false).timeout

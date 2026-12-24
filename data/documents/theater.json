@@ -9,7 +9,7 @@
       {"text": "The safe is behind the picture. Its dial has sixty marks, like a clock."},
       {"text": "LEFT to the row. Row A is 1.\nRIGHT to the seat.\nLEFT to the minute the last show begins."},
       {"text": "Rest on each one until it clunks."},
-      {"hand": "You will know which seat. It is the only one we sell.", "points": 40},
+      {"text": "The row and seat are the ones in the ledger."},
       {"small": "O. Vane, Manager"}
     ]]
   },
@@ -28,8 +28,7 @@
       {"columns": [["Matinee", "2:15"], ["Early show", "5:30"], ["Evening show", "8:10"], ["Last show", "11:40"]], "points": 50},
       {"gap": 24},
       {"line": true},
-      {"text": "The last show has never been canceled.", "center": true},
-      {"small": "Doors close when everyone is seated.", "center": true}
+      {"text": "Doors open at 2:00.", "center": true}
     ]]
   },
   "safe_letter": {
@@ -38,15 +37,15 @@
     "size": [0.17, 0.22],
     "pages": [
       [
-        {"small": "October 9, 1927"},
-        {"text": "To whoever has the office after me,"},
-        {"text": "We built the Halcyon for a full house. On opening night we sold one ticket. I walked down with my flashlight to say we would refund it."},
-        {"text": "The seat was down. Nobody was in it. I waited until the picture ended, and it went up by itself."}
+        {"small": "March 2, 1931"},
+        {"text": "To the next manager:"},
+        {"text": "Row F, seat 9 is paid for every night. The money came by mail before we opened, with no name on the envelope. The account is at the bank on Fulton Street."},
+        {"text": "Print the ticket at the box office each evening and enter it in the ledger, even if nobody comes to collect it."}
       ],
       [
-        {"text": "Every night since has been the same. I tried once not to open. The phone from the balcony rang until I did."},
-        {"text": "So sell the ticket. Run the last show. Leave the cushion alone."},
-        {"text": "It is a good job. You are never the only one here."},
+        {"text": "The contract says we have to run the last show at 11:40, whatever the weather."},
+        {"text": "The cushion on that seat stays down. I have replaced the spring twice."},
+        {"text": "The master key is in this safe."},
         {"hand": "Oswin Vane"}
       ]
     ]
@@ -64,9 +63,9 @@
         {"text": "Opening Night", "center": true, "points": 52},
         {"text": "Saturday, October 8, 1927", "center": true},
         {"gap": 40},
-        {"text": "One hundred forty-four seats on the main floor. One hundred forty-four good ones.", "center": true},
+        {"text": "144 seats on the main floor\n48 seats in the balcony", "center": true},
         {"gap": 80},
-        {"small": "This program was printed for Row F, Seat 9.", "center": true}
+        {"small": "Oswin Vane, Manager", "center": true}
       ],
       [
         {"title": "Tonight", "center": true},
@@ -75,9 +74,7 @@
         {"text": "2.  Interior New York Subway"},
         {"text": "3.  The Haunted House"},
         {"text": "INTERMISSION", "center": true},
-        {"text": "4.  A picture of the audience, taken this evening"},
-        {"gap": 24},
-        {"small": "The last reel carries no label. Please do not look for yourself in it."}
+        {"text": "4.  A picture of the auditorium"}
       ]
     ]
   },
@@ -89,10 +86,10 @@
       {"title": "Rules for ushers"},
       {"line": true},
       {"text": "1.  Point the light at the floor, never at faces."},
-      {"text": "2.  Walk ahead of the guest. Do not turn around."},
-      {"text": "3.  Row F is shown to its seat last."},
-      {"text": "4.  Count the house. If you count more than you seated, count again."},
-      {"hand": "Put the flashlight back!", "points": 46}
+      {"text": "2.  Walk two steps ahead of the guest."},
+      {"text": "3.  Keep row F, seat 9 free. It is paid for."},
+      {"text": "4.  Count the house at each reel and write it down."},
+      {"hand": "Put the flashlight back when you finish.", "points": 46}
     ]]
   }
 }

@@ -36,8 +36,8 @@ func _ready() -> void:
 	part(shell.build(), Vector3(-0.12, 0.906, 0.17))
 	handle("Listen to the shell", Vector3(0.18, 0.13, 0.16), Vector3(-0.08, 0.96, 0.17), func(player: Player) -> void:
 		sound("museum_off_shell", Vector3(-0.08, 1.0, 0.2), -4.0)
-		Captions.say(player, "A pier. Quite a busy one."))
-	handle("Try the hat", Vector3(0.3, 0.16, 0.26), Vector3(0.32, 0.97, 0.17), func(player: Player) -> void: Captions.say(player, "J.P. is inked in the band. It fits nobody."))
+		Captions.say(player, "It sounds like the crowd on a pier."))
+	handle("Try the hat", Vector3(0.3, 0.16, 0.26), Vector3(0.32, 0.97, 0.17), func(player: Player) -> void: Captions.say(player, "It is too small. J.P. is inked in the band."))
 	PierStoryModels.fade(self, 13.0)
 
 

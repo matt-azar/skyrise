@@ -1,7 +1,7 @@
 class_name HauntedChalk
 extends Prop
-## A stub of chalk to number the walls with. After a few numbers, somebody else
-## joins in, and is ahead of you.
+## A stub of chalk to number the walls with. After a few numbers, the next one is
+## already on a wall, once.
 
 const ID := &"chalk"
 const MOST := 40
@@ -69,8 +69,8 @@ func _join_in() -> void:
 	var house := HauntedHouse.of(self)
 	if house == null or house.player_place() != "catacombs":
 		return
-	var theirs := marks.filter(func(mark: Dictionary) -> bool: return mark.theirs).size()
-	if (marks.size() - theirs) < 3 * (theirs + 1) or house.is_at_peace():
+	var is_done := marks.any(func(mark: Dictionary) -> bool: return mark.theirs)
+	if is_done or marks.size() < 3 or house.is_at_peace():
 		return
 	# Onto a wall behind the player, at arm's length from where they are.
 	var eye := house.player().camera.global_position
@@ -80,11 +80,8 @@ func _join_in() -> void:
 		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(eye, eye + way * 3.0, 1, [house.player().get_rid()]))
 		if hit.is_empty() or house.is_watched((hit.position as Vector3) + (hit.normal as Vector3) * 0.05) or eye.distance_to(hit.position) < 0.7:
 			continue
-		var said: Array = HauntedTomb.written().chalk
-		_put(hit.position, hit.normal, str(count + 1) if theirs % 2 == 0 else String(said[(theirs / 2) % said.size()]), true)
-		if theirs % 2 == 0:
-			count += 1
-		sound("haunted_under_chalk", to_local(hit.position), -13.0, 0.75)
+		_put(hit.position, hit.normal, str(count + 1), true)
+		count += 1
 		return
 
 

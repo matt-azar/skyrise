@@ -70,7 +70,7 @@ func _ready() -> void:
 	seat.used.connect(func(_player: Player) -> void:
 		if level > 0.3:
 			sound("hotel_splash", Vector3(middle, 0.4, 0), -8.0)
-			Captions.say(self, "Exactly warm enough."))
+			Captions.say(self, "The water is warm."))
 	_show()
 
 

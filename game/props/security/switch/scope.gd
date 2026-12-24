@@ -1,7 +1,7 @@
 extends Prop
 ## An oscilloscope on a trolley. Its knob goes through the lines it can see.
 
-const LOOKS: Array[String] = ["Line voltage. Even as a floor.", "A camera line. Every tooth is a row of picture.", "Relay noise. It almost repeats.", "Unlabeled. Slow, like something asleep."]
+const LOOKS: Array[String] = ["Line 1 is the line voltage.", "Line 2 is a camera line.", "Line 3 is the relays.", "Line 4 has no label."]
 
 var line := 0
 var has_power := true
@@ -27,7 +27,7 @@ func _ready() -> void:
 	handle("Turn the knob", Vector3(0.46, 0.34, 0.1), Vector3(0, 0.95, 0.23), func(_player: Player) -> void:
 		sound("click", _knob.position, -8.0)
 		_choose((line + 1) % LOOKS.size())
-		Captions.say(self, LOOKS[line] if has_power else "Dark. Its fuse is out.")).name = "Knob"
+		Captions.say(self, LOOKS[line] if has_power else "The oscilloscope has no power. Its fuse is out.")).name = "Knob"
 	_choose(0)
 
 

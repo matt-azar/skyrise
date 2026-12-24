@@ -1,5 +1,5 @@
 extends Prop
-## A dish for whatever the metal detector minds.
+## A dish for metal things, beside the metal detector.
 
 const SPOT := Vector3(0, 0.93, 0)
 

@@ -1,5 +1,6 @@
 extends Prop
-## Marlowe's mannequins. They never move while anybody can see them.
+## Marlowe's mannequins. Now and then one has another pose, or stands somewhere
+## else, when nobody has looked for a few minutes.
 
 const Stock := preload("res://game/props/mall/west15/stock.gd")
 const TICK := 0.2
@@ -15,11 +16,9 @@ const CAST: Array[Array] = [
 	["ada", "the sweater", [Vector4(-14.25, 0.42, -0.3, 80), Vector4(-16.7, 0, 5.3, -95), Vector4(-13.0, 0, -2.3, 178),
 		Vector4(-19.2, 0, 8.2, -90), Vector4(-13.2, 0, 7.2, -60), Vector4(-18.0, 0, 11.7, 10), Vector4(-15.9, 0, -2.5, 185)]],
 ]
-const BEHIND_THE_TILL := Vector4(-19.0, 0, 4.7, 90)
 const HUSBAND_CHAIR := Vector4(-19.32, 0, -1.9, 90)
 const REMARKS: Array[String] = [
-	"Better.", "It was straight already.", "Good cloth. Cold hands.", "A pin comes loose. You put it back.",
-	"The label says one size.", "There is a movie ticket in the pocket. Tonight's.",
+	"The collar is straight now.", "The label says size 10.", "A pin was loose. You put it back.", "The price tag is tucked in.",
 ]
 
 
@@ -37,18 +36,15 @@ class Figure:
 	var handle: Interactable
 	var was_seen := false
 	var unseen := 0.0
-	var patience := 4.0
+	var patience := 240.0
 
 
 var figures: Array[Figure] = []
 ## How often one of them has changed while nobody looked.
 var changes := 0
-var red_shoes := false
 
 var _heads: Dictionary = {}
 var _clock := 0.0
-var _hats: Array[String] = []
-var _called := false
 var _said := 0
 
 
@@ -90,30 +86,8 @@ func restore(state: Variant) -> void:
 			_place(figure, int(kept[0]), Vector4(kept[1], kept[2], kept[3], kept[4]))
 
 
-## A hat somebody tried and did not take. One of them has wanted it all along.
-func offer_hat(id: String) -> void:
-	_hats.append(id)
-
-
-func wants_hat(id: String) -> bool:
-	return id in _hats or figures.any(func(figure: Figure) -> bool: return figure.hat_id == id)
-
-
-## The bell on the counter. Somebody will be with you shortly.
-func call_to_till() -> void:
-	_called = true
-
-
-func wear_red(now: bool) -> void:
-	red_shoes = now
-
-
-## Perfume in the air near one of them.
-func sprayed(at: Vector3) -> void:
-	for figure: Figure in figures:
-		if figure.body.global_position.distance_to(at - Vector3.UP * 1.5) < 1.7:
-			Captions.say(self, "The mannequin holds very still.")
-			return
+func wears_hat(id: String) -> bool:
+	return figures.any(func(figure: Figure) -> bool: return figure.hat_id == id)
 
 
 func _process(delta: float) -> void:
@@ -137,12 +111,7 @@ func _process(delta: float) -> void:
 			figure.unseen = 0.0
 			continue
 		figure.unseen += passed
-		var due := figure.was_seen and figure.unseen > figure.patience
-		if figure.id == "ada" and figure.unseen > 0.5 and (_called or red_shoes != bool(figure.skin.get_meta(&"red", false))):
-			due = true
-		if not _hats.is_empty() and figure.hat_id.is_empty() and figure.unseen > 1.0:
-			due = true
-		if due and _is_clear(figure.spot, camera):
+		if figure.was_seen and figure.unseen > figure.patience and _is_clear(figure.spot, camera):
 			_change(figure, eyes, camera)
 
 
@@ -151,25 +120,15 @@ func _change(figure: Figure, eyes: Array[Camera3D], camera: Camera3D) -> void:
 	if figure.spots.size() > 1:
 		var choices := figure.spots.duplicate()
 		choices.append(HUSBAND_CHAIR)
-		if _called:
-			choices = [BEHIND_THE_TILL]
 		choices.shuffle()
 		for choice: Vector4 in choices:
 			if choice != figure.spot and _is_clear(choice, camera) and not _is_seen(choice, eyes):
 				spot = choice
 				break
-		if _called and spot == BEHIND_THE_TILL:
-			_called = false
-	elif figure.id in ["vera", "hugh"]: # On the platform they turn a little toward the last customer.
-		var home: Vector4 = figure.spots[0]
-		var way := camera.global_position - (global_position + Vector3(home.x, home.y, home.z))
-		spot.w = home.w + clampf(rad_to_deg(angle_difference(deg_to_rad(home.w), atan2(way.x, way.z))), -40.0, 40.0)
-	if figure.hat_id.is_empty() and not _hats.is_empty():
-		figure.hat_id = _hats.pop_front()
 	_place(figure, (figure.pose + 1 + randi() % maxi(figure.poses - 1, 1)) % figure.poses, spot)
 	figure.was_seen = false
 	figure.unseen = 0.0
-	figure.patience = randf_range(2.5, 9.0)
+	figure.patience = randf_range(180.0, 420.0)
 	changes += 1
 
 
@@ -182,12 +141,6 @@ func _place(figure: Figure, pose: int, spot: Vector4) -> void:
 	figure.body.position = Vector3(spot.x, spot.y, spot.z)
 	figure.body.rotation.y = deg_to_rad(spot.w)
 	figure.skin.mesh = Stock.mesh(key)
-	if figure.id == "ada":
-		figure.skin.set_meta(&"red", red_shoes)
-		for i: int in figure.skin.mesh.get_surface_count():
-			var paint := figure.skin.mesh.surface_get_material(i) as BaseMaterial3D
-			var soles := absf(paint.roughness - 0.24) < 0.005
-			figure.skin.set_surface_override_material(i, Blocks.material("#c01c34 r0.15" if red_shoes else "#1d1f24 r0.24") if soles else null)
 	var head: Array = _heads[key]
 	figure.hat.mesh = null if figure.hat_id.is_empty() else Stock.mesh("hat_" + figure.hat_id)
 	figure.hat.position = Vector3(head[0], head[1], head[2])
@@ -203,7 +156,6 @@ func _touched(player: Player, figure: Figure) -> void:
 			Hands.of(player).take(Stock.hat(old))
 		_place(figure, figure.pose, figure.spot)
 		sound("museum_cloth", figure.body.position + Vector3.UP * 1.6, -10.0, 1.1)
-		Captions.say(self, "It suits the mannequin more than it suited you.")
 	elif not figure.hat_id.is_empty():
 		Hands.of(player).take(Stock.hat(figure.hat_id))
 		figure.hat_id = ""

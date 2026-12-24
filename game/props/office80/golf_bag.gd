@@ -1,11 +1,11 @@
 extends Prop
-## Brandt's clubs. Take one and swing it. The office has a high enough ceiling.
+## Brandt's clubs. Take one and swing it.
 
 const CLUBS: Array[Dictionary] = [
-	{"name": "Driver", "kind": "wood", "color": "#5a1c10 r0.15", "remark": "Straight down the hall. In spirit."},
-	{"name": "Seven iron", "kind": "iron", "loft": 0.55, "remark": "The one from the seventh hole."},
-	{"name": "Sand wedge", "kind": "iron", "loft": 0.95, "remark": "There is still sand on it."},
-	{"name": "Umbrella", "kind": "umbrella", "remark": "Bad luck, apparently. You feel fine."}]
+	{"name": "Driver", "kind": "wood", "color": "#5a1c10 r0.15", "remark": "The head is loose."},
+	{"name": "Seven iron", "kind": "iron", "loft": 0.55, "remark": "A tag on it says 7th hole, June 1985."},
+	{"name": "Sand wedge", "kind": "iron", "loft": 0.95, "remark": "There is sand in the grooves."},
+	{"name": "Umbrella", "kind": "umbrella", "remark": "One of the ribs is bent."}]
 
 var _next := 0
 var _shown: Array[Node3D] = []
@@ -79,7 +79,7 @@ func _take(player: Player) -> void:
 		var tween := held.create_tween().set_trans(Tween.TRANS_SINE)
 		if club.kind == "umbrella":
 			tween.tween_property(swing, "rotation:x", -0.4, 0.3)
-			Captions.say(by, "It opens halfway and thinks better of it." if randf() < 0.5 else String(club.remark))
+			Captions.say(by, "It opens halfway and sticks." if randf() < 0.5 else String(club.remark))
 		else:
 			tween.tween_property(swing, "rotation", Vector3(0.7, 0.9, 0), 0.55)
 			tween.tween_interval(0.12)

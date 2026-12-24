@@ -1,8 +1,8 @@
 class_name HauntedBathMirror
 extends HauntedNursery
 ## The mirror over the basin. A second camera draws the room from behind the
-## glass, a little late, and you are not in it. Somebody else may be. Steam fogs
-## it, and a finger writes. The origin is on the wall, at the glass's middle.
+## glass, a little late. Steam fogs it, and it can be wiped. The origin is on the
+## wall, at the glass's middle.
 
 const SIZE := Vector2(0.72, 0.94)
 const DOTS := Vector2i(432, 564)
@@ -11,7 +11,8 @@ const LATE := 3.4 # Lower is later.
 const FADE_SECONDS := 110.0
 
 var fog := 0.0
-var word := ""
+
+var _is_wiped := false
 
 var _view: SubViewport
 var _camera: Camera3D
@@ -21,10 +22,6 @@ var _texture: ImageTexture
 var _handle: Interactable
 var _near: VisibleOnScreenNotifier3D
 var _eye := Vector3(0, 0, 1)
-var _guest: HauntedGhost
-var _stared := 0.0
-var _written := 0.0
-var _playing := false
 
 
 func _ready() -> void:
@@ -56,25 +53,6 @@ func _ready() -> void:
 	add_child(_near)
 	_near.screen_entered.connect(set_process.bind(true))
 	_handle = handle("Look closer", Vector3(SIZE.x, SIZE.y, 0.04), Vector3(0, 0, 0.02), _touch)
-	_guest = HauntedGhost.add_to(self, "pip", Vector3(-0.55, 0, 3.2), PI)
-	FloorManager.when_complete(_listen)
-
-
-func _listen() -> void:
-	# On the floor behind you, and only in glass.
-	_guest.position.y = -position.y
-	for node: Node in _guest.find_children("*", "VisualInstance3D", true, false):
-		(node as VisualInstance3D).layers = HotelBallMirror.ONLY_MIRRORS
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	if player != null:
-		player.camera.cull_mask &= ~HotelBallMirror.ONLY_MIRRORS
-	var there := house()
-	if there != null:
-		there.news.connect(func(what: StringName, _about: Dictionary) -> void:
-			if what == &"pip_hides":
-				_playing = true
-			elif what == &"pip_found":
-				_playing = false)
 
 
 func _process(delta: float) -> void:
@@ -89,50 +67,21 @@ func _process(delta: float) -> void:
 		_eye.z = maxf(_eye.z, 0.12)
 		_camera.global_transform = global_transform * Transform3D(Basis(Vector3.UP, PI), Vector3(_eye.x, _eye.y, 0.02 - (_eye.z - 0.02)))
 		_camera.set_frustum(SIZE.y, Vector2(_eye.x, -_eye.y), maxf(_eye.z - 0.02, 0.05), _eye.z + 14.0)
-	_haunt(delta, is_seen and eye.length() < 2.2)
 	var is_steaming := not get_tree().get_nodes_in_group(HauntedBathTub.GROUP).is_empty()
 	fog = clampf(fog + (delta * 0.07 if is_steaming else -delta / FADE_SECONDS), 0.0, 1.0)
 	_look.set_shader_parameter(&"fog", fog)
 	_handle.prompt = "Wipe the mirror" if fog > 0.2 else "Look closer"
-	if fog > 0.7 and word.is_empty() and away() > 1.5:
-		var there := house()
-		var rested := there != null and there.is_rested("pip")
-		write("warm" if _playing else ("again" if rested else "find"))
-	if not word.is_empty():
-		_written = move_toward(_written, 1.0, delta / 5.0) # At the speed of a finger.
-		_look.set_shader_parameter(&"written", _written)
-	if fog <= 0.0 and not word.is_empty():
-		word = ""
+	if fog <= 0.0 and _is_wiped:
+		_is_wiped = false
 		_wiped.fill(Color.BLACK)
 		_texture.update(_wiped)
-		_look.set_shader_parameter(&"written", 0.0)
 	if not is_seen and fog <= 0.0 and not is_steaming and away() > 8.0:
 		set_process(false)
 
 
-func write(id: String) -> void:
-	word = id
-	_written = 0.0
-	_look.set_shader_parameter(&"word", load(PICTURES + "steam_%s.png" % id))
-	sound("hotel_lib_squeak", Vector3.ZERO, -12.0, 1.5)
-
-
-## Stand here a while, and there is a girl behind you. Turn, and there is not.
-func _haunt(delta: float, close: bool) -> void:
-	var there := house()
-	if not close or there == null or not there.is_restless():
-		_stared = maxf(_stared - delta * 3.0, 0.0)
-		if _guest.is_here() and _stared <= 0.0:
-			_guest.fade(0.0)
-		return
-	_stared += delta
-	if _stared > 7.0 and _guest.presence <= 0.0:
-		_guest.appear(3.0, 0.9)
-
-
 func _touch(player: Player) -> void:
 	if fog < 0.2:
-		say(["The basin, the lamp, the tub. Not you.", "It is a moment behind.", "You raise a hand. The room does not."].pick_random())
+		say("The silvering has gone at the edges.")
 		return
 	var from := to_local(player.camera.global_position)
 	var way := global_basis.inverse() * -player.camera.global_basis.z
@@ -141,6 +90,7 @@ func _touch(player: Player) -> void:
 
 
 func wipe(at: Vector2) -> void:
+	_is_wiped = true
 	for step: int in 22:
 		var angle := PI * (1.12 + 0.76 * step / 21.0)
 		_dab(at + Vector2(cos(angle) * 0.24, (sin(angle) + 0.7) * 0.18), 15.0)

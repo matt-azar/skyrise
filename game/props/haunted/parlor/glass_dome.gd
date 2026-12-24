@@ -22,6 +22,6 @@ func lift() -> void:
 	tween.tween_property(_dome, ^"position:y", 0.4, 0.5)
 	if lifted:
 		tween.tween_property(_dome, ^"position", Vector3(-0.24, 0.012, 0.0), 0.6)
-		Captions.say(self, "Wax lilies. They smell of real ones.")
+		Captions.say(self, "Wax lilies, made in 1883.")
 	else:
 		tween.tween_property(_dome, ^"position", Vector3(0, 0.035, 0), 0.6)

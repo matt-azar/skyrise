@@ -1,7 +1,7 @@
 extends Prop
 ## The drinks cart: take a tumbler, add ice, pour, and drink it.
 
-const BOTTLES: Array[Array] = [["ginger ale", "#d8b45a", "Flat, sweet, and cold."], ["rye", "#a85a1c", "It burns politely."], ["the good stuff", "#5a2410", "Older than the building. Smoother, too."], ["something teal", "#2f8f8a", "You remember a tune you never learned."]]
+const BOTTLES: Array[Array] = [["ginger ale", "#d8b45a", "Ginger ale, a little flat."], ["rye", "#a85a1c", "Rye."], ["the good stuff", "#5a2410", "Good whiskey."], ["something teal", "#2f8f8a", "Mint."]]
 const ID := &"tv_tumbler"
 
 var _tumblers: Array[Node3D] = []
@@ -44,7 +44,7 @@ func _take(player: Player) -> void:
 func _ice(player: Player) -> void:
 	var held := Hands.of(player).item
 	if held == null or held.id != ID:
-		Captions.say(self, "Ice, still square. Take a glass first.")
+		Captions.say(self, "Take a glass first.")
 		return
 	if held.data.ice >= 3:
 		return
@@ -57,7 +57,7 @@ func _ice(player: Player) -> void:
 func _pour(player: Player, which: int) -> void:
 	var held := Hands.of(player).item
 	if held == null or held.id != ID:
-		Captions.say(self, "It wants a glass.")
+		Captions.say(self, "Take a glass first.")
 		return
 	held.data.level = 1.0
 	held.data.color = BOTTLES[which][1]
@@ -86,7 +86,7 @@ static func _drink(held: Held, by: Player) -> void:
 	held.data.level = snappedf(held.data.level - 0.34, 0.01)
 	Sounds.play(by.camera, "slurp", Vector3(0, -0.1, -0.3), -16.0, 0.8)
 	if held.data.level > 0.7 or held.data.level <= 0.0:
-		Captions.say(by, String(held.data.taste) if held.data.level > 0.0 else "Gone.")
+		Captions.say(by, String(held.data.taste) if held.data.level > 0.0 else "The glass is empty.")
 	_fill(held)
 	if held.data.level <= 0.0:
 		held.title = "Tumbler"

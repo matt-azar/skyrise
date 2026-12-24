@@ -51,7 +51,6 @@ var _air: RadioAir
 var _music: AudioStream
 var _long := 0.0
 var _native := 33.333
-var _backward := ""
 var _playing := false
 var _seeking := false
 var _look := 0.0
@@ -62,8 +61,6 @@ var _grain: AudioStreamGeneratorPlayback
 var _window := PackedVector2Array()
 var _window_from := 0.0
 var _last_ratio := 0.0
-var _went_back := 0.0
-var _told := false
 
 
 func _ready() -> void:
@@ -129,7 +126,6 @@ func _build() -> void:
 	_station.field_of_view = 42.0
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(_describe)
-	_station.finished.connect(func() -> void: _told = false)
 	_put = handle("", Vector3(0.36, 0.12, 0.36), PLATTER + Vector3(0, 0.06, 0), _put_on)
 	_put.name = "PutOn"
 	_take = handle("", Vector3(0.1, 0.05, 0.1), PLATTER + Vector3(0, 0.055, 0), func(player: Player) -> void: take_off(player))
@@ -201,7 +197,6 @@ func _mount(id: String) -> void:
 	slug = id
 	_window = PackedVector2Array()
 	_music = null
-	_backward = ""
 	if _record != null:
 		_record.queue_free()
 		_record = null
@@ -209,7 +204,6 @@ func _mount(id: String) -> void:
 		return
 	for record: Dictionary in RadioAir.data("records").get("records", []):
 		if record.slug == id:
-			_backward = String(record.get("backward", ""))
 			_native = RPM[maxi(NAMES.find(str(int(record.get("speed", 33)))), 0)]
 	var path := MUSIC % id
 	_music = (load(path) if ResourceLoader.exists(path) else load(Sounds.FOLDER + "loop_muzak.ogg")).duplicate() as AudioStream
@@ -351,7 +345,6 @@ func _turn_music(delta: float) -> void:
 		_start_grain()
 	if _grain != null:
 		_push_grain(ratio)
-		_listen_backward(delta)
 		if not _hand and absf(rate - (RPM[speed] if running else 0.0)) < 0.5:
 			_hush()
 		return
@@ -414,17 +407,6 @@ func _read_window() -> void:
 	reader.stop()
 	if _window.is_empty():
 		_window = PackedVector2Array([Vector2.ZERO])
-
-
-## Some records say something when they are turned the wrong way.
-func _listen_backward(delta: float) -> void:
-	_went_back = _went_back + delta if rate < -10.0 else 0.0
-	if _went_back < 1.6 or _told:
-		return
-	_told = true
-	fact("radio_backward_" + slug)
-	if not _backward.is_empty():
-		_air.say(channel(), _backward, &"voice", to_global(PLATTER))
 
 
 func capture() -> Variant:

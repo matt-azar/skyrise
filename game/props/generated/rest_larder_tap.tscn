@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 147a23d887a7354940ccbabff073f67e as 37424bec0467f9f462ba619182ea787d
+
+[ext_resource type="Script" path="res://game/props/tap.gd" id="ext_1"]
+
+[node name="RestLarderTap" type="StaticBody3D" unique_id=957244113]
+script = ExtResource("ext_1")

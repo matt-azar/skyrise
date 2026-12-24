@@ -80,6 +80,8 @@ def bench_body():
     q += [b(.5, .03, .4, .6, .43, 0, PINE), *[b(.5, .05, .015, .6, .45, z, OAK) for z in (-.2, .2)], b(.015, .05, .4, .355, .45, 0, OAK), b(.015, .05, .4, .845, .45, 0, OAK)]
     q += [lathe([[0, 0], [.02, 0], [.014, .16], [.002, .24], [0, .24]], x, .46, -.13, m, 10) for x, m in ((.45, BONE), (.55, "#3b2a1c r0.6"), (.64, OAK))]
     q += [lathe([[0, 0], [.03, .004], [.045, .035], [.03, .066], [0, .07]], .76, .46, -.08, "#c9bd9c r0.95", 14), b(.07, .03, .05, .5, .46, .06, "#b98e3e r0.5", r=.01, turn=[0, 20, 0]), b(.12, .018, .024, .68, .46, .1, "#3b2a1c r0.6", r=.006, turn=[0, -25, 0])]
+    # The trestle that the sail lies on. The top is TABLE in the script.
+    q += [s(.92, .028, .47, -.3, .572, .505, PINE), *[b(.045, .6, .045, x, 0, z, OAK, turn=[t, 0, 0]) for x in (-.66, .06) for z, t in ((.4, 7), (.61, -7))], *[b(.05, .06, .42, x, .512, .505, OAK) for x in (-.66, .06)], b(.72, .05, .025, -.3, .2, .505, OAK)]
     # Sit here.
     q += [b(.5, .035, .36, -.3, .43, 0, "#6e2a22 r0.97", r=.015)]
     return prop(q, script="moby/masthead_bench", merge=True)
@@ -210,7 +212,7 @@ def use(name, node, path="Station", **k): return {"name": name, "level": 56, "at
 VIEWS = [
     V("gallery", -9.5, 2.6, 262, -4), V("gallery_east", 8.5, 2.7, 270, -4), V("wall_west", -4.2, 3.2, 0), V("wall_east", 4.4, 3.2, 0), V("wall_far", 15.8, 3.3, 0), V("wall_inn", -14, 3.3, 0),
     V("loft", 11.2, .6, 330, -4), V("loft_north", 19.2, -1.2, 40, -4), V("loft_south", 12.6, -13.6, 205, -6), V("loft_east", 11.0, -8.0, 272, -8), V("nest", 15.8, -11.4, 318, 0), V("bolts", 10.9, -9.4, 60, -6),
-    V("rods", 10.6, -12.2, 36, -12), V("nest_near", 16.7, -11.7, 315, 8), V("bench_near", 13.6, -2.9, 322, -22), V("stove", 17.5, -4.2, 306, -14), V("hats", 2.9, 2.6, 10, 0), V("hammock", 16.6, -2.0, 205, -8), V("board", 13.35, -.7, 180, -2),
+    V("rods", 10.6, -12.2, 36, -12), V("nest_near", 16.7, -11.7, 315, 8), V("bench_near", 13.6, -2.9, 322, -22), V("bench_side", 17.2, -4.2, 62, -20), V("stove", 17.5, -4.2, 306, -14), V("hats", 2.9, 2.6, 10, 0), V("hammock", 16.6, -2.0, 205, -8), V("board", 13.35, -.7, 180, -2),
     V("deck", -1.0, 11.6, 25, 22, 1.67, 55), V("plank", .6, 3.0, 180, -2), V("top", .6, 8.7, 200, 10, 2.05), V("sails", -14, 3.0, 230, 12),
     use("bench", "Bench"), use("knots", "Knots"), use("flags", "Flags"), use("halyards", "Halyards"), use("links", "Corpusants"), use("nest_in", "Nest", "Perch"), use("hammock_in", "Hammock", "Sling/Berth"), use("lean", "Lean1", "Perch"),
     use("glass", "Telescope"), # Last, because its eyepiece stays on the screen.

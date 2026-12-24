@@ -33,7 +33,7 @@ func _ready() -> void:
 		part(grower.mesh(MuseumCrystals.material("crystal", {"deep": jar[2], "pale": jar[3], "glow": 0.25, "cloudy": 0.0, "grain": 40.0})), Vector3.ZERO, home)
 		var card := box(Vector3(0.23, 0.06, 0.004), Vector3(at.x, 0.84, 0.176), "#efe6cf r0.8")
 		words(jar[0], 0.0235 if i < 4 else 0.017, Vector3(0, 0.008, 0.003), Color("2a2620"), "typed", card)
-		words(["Day 40", "Day 40", "Day 40", "Day 40", "Yours, if you like"][i], 0.015, Vector3(0, -0.018, 0.003), Color("6a6052"), "hand", card)
+		words(["Day 40", "Day 40", "Day 40", "Day 40", "Yours"][i], 0.015, Vector3(0, -0.018, 0.003), Color("6a6052"), "hand", card)
 		if i == 4:
 			_mine = home
 	_seed = handle("Drop in a seed crystal", Vector3(0.22, 0.32, 0.24), Vector3(0.54, 1.03, 0), _use_seed)
@@ -54,10 +54,10 @@ func _use_seed(_player: Player) -> void:
 	if seeded_at <= 0.0:
 		seeded_at = Time.get_unix_time_from_system()
 		sound("museum_plop", Vector3(0.54, 1.05, 0), -8.0)
-		Captions.say(self, "It sinks to the end of the thread. Now it needs time.")
+		Captions.say(self, "The seed hangs on its thread. The crystal will take some time to grow.")
 	else:
 		var size := grown()
-		Captions.say(self, "Barely a grain. Come back later." if size < 0.2 else "It is growing. The faces are perfectly flat." if size < 0.95 else "Finished. Nobody cut it.")
+		Captions.say(self, "It is the size of a grain of sand." if size < 0.2 else "It is growing, and its faces are flat." if size < 0.95 else "It has finished growing.")
 	_grow()
 
 

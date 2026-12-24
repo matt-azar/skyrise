@@ -1,7 +1,7 @@
 extends Prop
-## A machine that makes the sound of somewhere else.
+## A machine that plays sounds to sleep by.
 
-const SOUNDS: Array[Array] = [["OFF", ""], ["RAIN", "loop_mall_beds_rain"], ["SURF", "loop_mall_beds_surf"], ["FAN", "loop_mall_beds_fan"], ["NIGHT TRAIN", "loop_mall_beds_train"], ["FIRESIDE", "loop_mall_beds_fire"], ["NEXT DOOR", "loop_mall_beds_next_door"]]
+const SOUNDS: Array[Array] = [["OFF", ""], ["RAIN", "loop_mall_beds_rain"], ["SURF", "loop_mall_beds_surf"], ["FAN", "loop_mall_beds_fan"], ["NIGHT TRAIN", "loop_mall_beds_train"], ["FIRESIDE", "loop_mall_beds_fire"], ["VOICES", "loop_mall_beds_next_door"]]
 const LOUD: Array[float] = [-18.0, -10.0, -3.0]
 
 var which := 0
@@ -11,7 +11,6 @@ var _speaker: AudioStreamPlayer3D
 var _dial: Node3D
 var _screen: Label3D
 var _level: Node3D
-var _warned := false
 
 
 func _ready() -> void:
@@ -54,9 +53,6 @@ func tune(to: int, heard := true) -> void:
 		_speaker = loop(SOUNDS[which][1], Vector3(0, 1.3, 0.1), LOUD[volume], 24.0)
 		_speaker.unit_size = 6.0
 		_speaker.play()
-	if which == 6 and not _warned and heard:
-		_warned = true
-		Captions.say(self, "People, through a wall. They stop when you listen for the words.")
 	_apply()
 
 

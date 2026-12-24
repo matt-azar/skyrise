@@ -5,7 +5,7 @@ extends Prop
 
 const PLACES := 6
 const FREE := 4
-const TAGS: Dictionary[int, String] = {0: "Mr. Queequeg", 1: "Mr. Daggoo", 2: "Tashtego. Sharp.", 5: "Stiggs. Not to be given out."}
+const TAGS: Dictionary[int, String] = {0: "Mr. Queequeg", 1: "Mr. Daggoo", 2: "Tashtego", 5: "Stiggs. Not to be given out."}
 
 var _kept: Held
 var _handle: Interactable

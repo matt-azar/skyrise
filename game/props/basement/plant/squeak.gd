@@ -43,16 +43,16 @@ func _set_oiled(now: bool) -> void:
 
 func _on_used(_player: Player) -> void:
 	if oiled:
-		Captions.say(self, "Full. It hums to itself.")
+		Captions.say(self, "The oil cup is full.")
 		return
 	if not Hands.has(self, CAN):
-		Captions.say(self, "Dry. There are oil cans on the walls.")
+		Captions.say(self, "The oil cup is dry. There are oil cans on the walls.")
 		return
 	Sounds.play(self, "plant_oil", Vector3.ZERO, -4.0)
 	_set_oiled(true)
 	Facts.announce(&"device_used", "plant_oiled")
 	var left := get_tree().get_nodes_in_group(FloorManager.PERSIST).filter(func(node: Node) -> bool: return node is PlantSqueak and not (node as PlantSqueak).oiled).size()
-	Captions.say(self, "The squeaking stops." if left > 0 else "Every bearing is quiet. Now you can hear the other thing.")
+	Captions.say(self, "The squeaking stops." if left > 0 else "All the bearings are oiled.")
 
 
 func _process(_delta: float) -> void:

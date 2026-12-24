@@ -1,6 +1,6 @@
 extends Prop
 ## A tray of sand with three stones, two rakes and a stick. What is drawn in the
-## sand stays, and now and then there is something in it the player did not draw.
+## sand stays, and on some visits there is a line or a trail the player did not draw.
 
 ## Meters of sand, and dots of its height picture.
 const SAND := Vector2(2.04, 1.12)
@@ -296,7 +296,7 @@ func _cut(half_wide: float, teeth: int) -> void:
 	_weights.append(weight)
 
 
-## On some visits the sand has a line or a trail nobody owns up to.
+## On some visits the sand has another line or a trail of bird prints.
 func _while_away() -> void:
 	if not is_inside_tree():
 		return
@@ -329,7 +329,7 @@ func _walk_across(chance: RandomNumberGenerator) -> void:
 			draw_path([foot, foot + Vector2.from_angle(heading + toe) * long], TOE)
 
 
-## One slow curve past a stone, by a steady hand.
+## One slow curve past a stone.
 func _one_more_line(chance: RandomNumberGenerator) -> void:
 	var stone: Array = STONES[chance.randi_range(0, 2)]
 	var start := chance.randf() * TAU

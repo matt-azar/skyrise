@@ -86,6 +86,101 @@ func test_moby_deep_stairs_come_out_of_the_water() -> void:
 		last = now
 
 
+func _lock(prop: String) -> MobyDeepLock:
+	return await enter(prop) as MobyDeepLock
+
+
+func test_moby_deep_lock_lets_the_sea_in_and_out() -> void:
+	var lock := await _lock("DeepLock")
+	var sea := MobyDeepSea.of(lock)
+	var player := game.player
+	await stand(lock, Vector3(0, 0.1, -0.9))
+	await physics_frames(18)
+	check(not player.diving and not sea.dress.on, "the elevator's room is wet")
+	check((lock.get_node(^"DryDoor") as Door).is_open == false, "the lock stood open")
+	lock.ask(MobyDeepLock.DRY)
+	await wait_until(func() -> bool: return (lock.get_node(^"DryDoor") as Door).is_open, 4.0, "the first door")
+	await stand(lock, Vector3(0, 0.1, 1.3))
+	await wait_until(func() -> bool: return lock.level > 0.6, 5.0, "the water to rise")
+	check(not (lock.get_node(^"DryDoor") as Door).is_open, "the sea can get into the elevator")
+	await wait_until(func() -> bool: return player.diving and sea.dress.on, 2.0, "the dress")
+	await wait_until(func() -> bool: return (lock.get_node(^"SeaDoor") as Door).is_open, 4.0, "the second door")
+	await stand(lock, Vector3(0, 0.1, 5.0))
+	await wait_until(func() -> bool: return not (lock.get_node(^"SeaDoor") as Door).is_open, 3.0, "the hatch to shut behind")
+	check(player.diving, "it is dry outside")
+	# And back
+	lock.ask(MobyDeepLock.SEA)
+	await wait_until(func() -> bool: return (lock.get_node(^"SeaDoor") as Door).is_open, 5.0, "the hatch from outside")
+	await stand(lock, Vector3(0, 0.1, 0.5))
+	await wait_until(func() -> bool: return lock.level <= 0.0 and (lock.get_node(^"DryDoor") as Door).is_open, 7.0, "the pumps")
+	check(not player.diving, "still swimming in an empty lock")
+	await stand(lock, Vector3(0, 0.1, -0.9))
+	await wait_until(func() -> bool: return not sea.dress.on, 3.0, "the dress to come off")
+
+
+func test_moby_deep_other_locks_stand_in_their_doorways() -> void:
+	for prop: String in ["DeepLockNursery", "DeepLockWhite"]:
+		var lock := await _lock(prop)
+		var sea := MobyDeepSea.of(lock)
+		equal(sea.depth_at(lock.to_global(Vector3(0, 1, 0.9))), 0.0, prop + " starts dry")
+		equal(sea.depth_at(lock.to_global(Vector3(0, 1, 2.6))), 1.0, "the sea outside " + prop)
+		equal(sea.depth_at(lock.to_global(Vector3(0, 1, -1.0))), 0.0, "the room behind " + prop)
+
+
+func test_moby_deep_diver_sinks_and_rises() -> void:
+	await _sea()
+	var player := game.player
+	await stand_on(0, 4.5, 7.5)
+	await wait_until(func() -> bool: return player.diving, 2.0, "the water")
+	await physics_frames(36)
+	var bed := player.global_position.y
+	Input.action_press(&"rise")
+	await physics_frames(120)
+	check(player.global_position.y > bed + 0.9, "the air doesn't lift the diver")
+	await physics_frames(240)
+	Input.action_release(&"rise")
+	check(player.global_position.y < bed + MobyDeepSea.DIVE_TOP + 0.3, "the diver went up into the keel")
+	var top := player.global_position.y
+	await physics_frames(48)
+	check(player.global_position.y > top - 1.2, "the diver fell as in air")
+	await wait_until(func() -> bool: return player.is_on_floor(), 7.0, "the bed")
+	Input.action_press(&"forward")
+	await physics_frames(12)
+	var slow := Vector2(player.velocity.x, player.velocity.z).length()
+	await physics_frames(96)
+	var fast := Vector2(player.velocity.x, player.velocity.z).length()
+	Input.action_release(&"forward")
+	check(slow < 1.2 and fast < Player.DIVE_SPEED + 0.1, "walking %.2f, then %.2f" % [slow, fast])
+
+
+## On foot: over the step from the elevator, through the lock and out.
+func test_moby_deep_walk_from_the_elevator() -> void:
+	var lock := await _lock("DeepLock")
+	await stand_on(0, 0, 0.3)
+	game.elevator.open_doors()
+	await wait_until(func() -> bool: return game.elevator.is_open(), 5.0, "the elevator")
+	game.player.yaw = PI
+	Input.action_press(&"forward")
+	await wait_until(func() -> bool: return lock.to_local(game.player.global_position).z > -0.7, 5.0, "the walk to the lock")
+	lock.ask(MobyDeepLock.DRY)
+	await wait_until(func() -> bool: return lock.to_local(game.player.global_position).z > 1.1, 6.0, "the walk into the lock")
+	await wait_until(func() -> bool: return lock.to_local(game.player.global_position).z > 3.0, 9.0, "the walk out")
+	Input.action_release(&"forward")
+	check(game.player.diving, "it is dry out there")
+
+
+func test_moby_deep_dress_comes_off_the_rack() -> void:
+	var rack := await enter("DeepRackUpper", 1) as MobyDeepRack
+	var sea := MobyDeepSea.of(rack)
+	await stand(rack, Vector3(0, 0, 1.3))
+	await use(_handle(rack, "Put on"), "the rack")
+	check(sea.dress.on, "the dress stayed on the rack")
+	await physics_frames(96)
+	check(sea.dress.on, "the dress came off by itself in a dry room")
+	await use(_handle(rack, "Take off"), "the rack again")
+	check(not sea.dress.on, "the dress won't come off")
+
+
 func test_moby_deep_keel_is_logged() -> void:
 	await _sea()
 	await stand_on(0, -8.5, 9.4)
@@ -198,7 +293,6 @@ func test_moby_deep_chain_is_heard_above() -> void:
 	for i: int in 3:
 		await use(_handle(anchor, "Haul"), "the chain")
 	equal(heard, [1, 2, 3], "hauls heard aboard")
-	await wait_until(func() -> bool: return anchor._links.position.y < -0.001, 3.0, "an answer from above")
 
 
 func test_moby_deep_chest_gives_and_takes() -> void:
@@ -238,9 +332,8 @@ func test_moby_deep_orb_is_woven() -> void:
 	await use(_handle(orb, "Set"), "the treadle")
 	equal(orb.rows, 1, "rows laid")
 	check(orb._row >= 0.0, "no row is being laid")
-	orb._row = -1.0
-	_run(orb, MobyDeepCastaway.BY_ITSELF + 1.0)
-	check(orb._row >= 0.0, "it never goes by itself")
+	_run(orb, MobyDeepCastaway.ROW_SECONDS + 1.0)
+	check(orb._row < 0.0, "the row was never finished")
 	equal(orb.rows, 1, "rows laid by the player")
 
 
@@ -302,7 +395,6 @@ func test_moby_deep_small_things() -> void:
 	var shell := await enter("DeepShell")
 	await stand(shell, Vector3(0, 0, 1.1))
 	await use(_handle(shell, "Listen"), "the shell")
-	equal(Captions.showing(shell), "You can hear the street.", "what the shell says")
 	for id: String in ["DeepBottleNursery", "DeepBottleStairs", "DeepBottleSand"]:
 		var bottle := await enter(id)
 		await stand(bottle, Vector3(0, 0, 0.9))

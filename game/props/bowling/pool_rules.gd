@@ -58,7 +58,7 @@ func judge(before: Array[int], first: int, potted: Array[int], scratched: bool) 
 		if scratched:
 			result.text = "Scratch. Ball in hand."
 		elif potted.size() == before.size():
-			result.text = "Clean table."
+			result.text = "The table is clear."
 		return result
 	result.foul = scratched or not first in allowed
 	if game == NINE:
@@ -93,7 +93,7 @@ func _judge_nine(result: Outcome, potted: Array[int], broke: bool) -> void:
 			result.respot = 9
 		else:
 			winner = turn
-			result.text = "The nine, on the break." if broke else "The nine. That is the game."
+			result.text = "The nine went in on the break." if broke else "The nine is down."
 			return
 	result.again = not result.foul and not potted.is_empty()
 
@@ -105,8 +105,8 @@ func _judge_eight(result: Outcome, before: Array[int], first: int, potted: Array
 		else:
 			var earned := not result.foul and first == 8
 			winner = turn if earned else 1 - turn
-			result.text = "The eight. That is the game." if earned \
-					else "The eight went down with the cue ball." if first == 8 else "The eight, too early."
+			result.text = "The eight is down." if earned \
+					else "The eight went down with the cue ball." if first == 8 else "The eight went down too early."
 			return
 	var good := potted.filter(func(id: int) -> bool: return id != 8)
 	if result.foul or good.is_empty():

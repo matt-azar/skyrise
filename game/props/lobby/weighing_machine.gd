@@ -1,12 +1,9 @@
 extends Prop
-## A penny scale. Stand on it for a weight, and a printed fortune. Everyone who
-## steps on is a pound lighter than last time.
+## A penny scale. Stand on it for a weight, and a printed fortune.
 
 const FULL := 300.0 # Pounds, once round the dial.
 const FACE := Vector3(0, 1.5, 0.02)
-const LEAST := 104
 
-var weighed := 0
 var fortunes := 0
 
 var _station: PropStation
@@ -32,22 +29,20 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return [weighed, fortunes]
+	return fortunes
 
 
 func restore(state: Variant) -> void:
-	weighed = int(state[0])
-	fortunes = int(state[1])
+	fortunes = int(state[1] if state is Array else state) # Older saves keep a list.
 
 
 ## What the scale says now, with whatever the player carries.
 func pounds() -> int:
 	var held := Hands.carried(self)
-	return maxi(int(Lobby.data().first_weight) - maxi(weighed - 1, 0), LEAST) + (roundi(held.mass * 2.2046) if held != null else 0)
+	return int(Lobby.data().weight) + (roundi(held.mass * 2.2046) if held != null else 0)
 
 
 func _step_on() -> void:
-	weighed += 1
 	sound("scale_drop", Vector3(0, 0.1, 0.2), -4.0, 0.8)
 	create_tween().tween_property(_tread, "position:y", -0.008, 0.1)
 	_swing(float(pounds()))

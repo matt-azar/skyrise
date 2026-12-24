@@ -7,7 +7,6 @@ var _brushes: Array[Node3D] = []
 var _hum: AudioStreamPlayer3D
 var _left := 0.0
 var _speed := 0.0
-var _shines := 0
 
 
 func _ready() -> void:
@@ -25,8 +24,7 @@ func _ready() -> void:
 		if _left <= 0.0:
 			sound("button", Vector3(0, 1.0, 0.1), -8.0, 0.8)
 			_hum.play()
-			Captions.say(self, ["Brown on the left, black on the right. You are now the cleanest thing on this level.", "They were clean. Now they are smug.", "There is not much shoe left."][mini(_shines, 2)])
-			_shines += 1
+			Captions.say(self, "Your shoes are clean.")
 		_left = SECONDS
 		set_process(true))
 	set_process(false)

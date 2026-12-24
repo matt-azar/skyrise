@@ -37,8 +37,7 @@ func _make_spider() -> void:
 		for i: int in 4:
 			var y := 0.008 - i * 0.008
 			tube([Vector3(side * 0.006, y, 0), Vector3(side * 0.024, y + (1.5 - i) * 0.009 + 0.008, 0.012), Vector3(side * 0.036, y + (1.5 - i) * 0.018, 0)] as Array[Vector3], 0.0012, "#1a1410 r0.5", _spider)
-	handle("Greet the spider", Vector3.ONE * 0.16, _spider.position, func(_by: Player) -> void:
+	handle("Touch the web", Vector3.ONE * 0.16, _spider.position, func(_by: Player) -> void:
 		sound("haunted_lab_scurry", _spider.position, -22.0, 1.6)
 		var there := Vector3(size * randf_range(0.12, 0.45), -size * randf_range(0.12, 0.45), 0.03)
-		create_tween().tween_property(_spider, ^"position", there, 0.4)
-		Captions.say(self, ["She waves four of them.", "She was here before the wine.", "She is weaving an M."][randi() % 3]))
+		create_tween().tween_property(_spider, ^"position", there, 0.4))

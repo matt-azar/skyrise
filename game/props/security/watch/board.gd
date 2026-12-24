@@ -12,7 +12,7 @@ const KEYS := 6
 const CLOCK := &"watch_clock"
 const HOOK := Vector3(-0.7, 1.3, 0.07)
 const SHEET := Vector2i(1024, 512)
-const NIGHTS: Array[Array] = [["Monday", "R. Oakes"], ["Tuesday", "R. Oakes"], ["Wednesday", "D. Lund"], ["Thursday", "M. Abara"], ["Friday", "IVY"], ["Saturday", "D. Lund"], ["Sunday", "M. Abara"]]
+const NIGHTS: Array[Array] = [["Monday", "R. Oakes"], ["Tuesday", "R. Oakes"], ["Wednesday", "D. Lund"], ["Thursday", "M. Abara"], ["Friday", "N. Vance"], ["Saturday", "D. Lund"], ["Sunday", "M. Abara"]]
 const HINT := "[A] [D]  Look along the discs     %s"
 
 ## The keys turned since the last disc was hung, in order.
@@ -76,7 +76,7 @@ func _look() -> void:
 	var focus := _disc_at(_at)
 	var eye := focus + Vector3(0, 0.02, 0.42)
 	_station.aim(global_transform * Transform3D(Basis.looking_at(focus - eye), eye))
-	var said := "%s. Signed %s." % NIGHTS[_at] if _at < 7 else "Last night. Yours. Eight rounds on it. You walked one."
+	var said := "%s, %s" % NIGHTS[_at] if _at < 7 else "Your disc"
 	_station.say_hint(HINT % said)
 
 
@@ -94,9 +94,9 @@ func _use_hook(player: Player) -> void:
 		sound("security_watch_hook", HOOK, -6.0, 1.1)
 		_show()
 		if stamps.is_empty():
-			Captions.say(self, "Six keys, chained to the walls. One in every quarter of the round.")
+			Captions.say(self, "The clock is stamped by six watch keys. The list is in the watch room.")
 	else:
-		Captions.say(self, "The clock is out on its round.")
+		Captions.say(self, "The clock has been taken out.")
 
 
 func _held() -> Held:
@@ -118,7 +118,7 @@ static func sound_at(player: Player, id: String) -> void:
 ## Which keys are left, in words.
 func told() -> String:
 	if stamps.size() >= KEYS:
-		return "Six stamps. Hang the disc on the board in the watch room."
+		return "All six keys are on the disc. Hang it on the board in the watch room."
 	var left := PackedStringArray()
 	for key: int in range(1, KEYS + 1):
 		if key not in stamps:
@@ -165,7 +165,7 @@ func stamp(key: int, player: Player) -> bool:
 	if held == null or held.id != CLOCK:
 		return false
 	if key in stamps:
-		Captions.say(player, "Key %d is on the disc already. It prints again, in the same place." % key)
+		Captions.say(player, "Key %d is already on the disc." % key)
 		return true
 	stamps.append(key)
 	stamped.emit(key)
@@ -175,7 +175,7 @@ func stamp(key: int, player: Player) -> bool:
 
 func _hang(player: Player) -> void:
 	if not Hands.has(self, CLOCK):
-		Captions.say(self, "A nail for the next disc. The clock makes them." if rounds == 0 else "Your disc. The clock has a new one in it.")
+		Captions.say(self, "This nail is for your disc. Take the clock around the six keys first." if rounds == 0 else "This is your disc. The clock has a new one in it.")
 		return
 	if stamps.size() < KEYS:
 		Captions.say(self, told())
@@ -185,7 +185,7 @@ func _hang(player: Player) -> void:
 	sound("security_watch_paper", _disc_at(7), -4.0)
 	_draw_discs()
 	Hands.of(player).describe()
-	Captions.say(self, "It goes up beside the others. It looks just like them.")
+	Captions.say(self, "Your disc is on the board, and the clock has a new one in it.")
 	fact("security.round_done")
 	_show()
 
@@ -226,7 +226,7 @@ func _draw_disc(page: Control, middle: Vector2, night: int) -> void:
 	dice.seed = 311 + night
 	var ink := Color("26304a")
 	var typed := Lettering.font("typed")
-	page.draw_circle(middle, 122.0, Color("ece4cc") if night != 4 else Color("e4e6d2"))
+	page.draw_circle(middle, 122.0, Color("ece4cc"))
 	for ring: float in [118.0, 94.0, 34.0]:
 		page.draw_arc(middle, ring, 0, TAU, 72, Color("8a7a6a"), 1.2, true)
 	for i: int in 48:
@@ -243,7 +243,7 @@ func _draw_disc(page: Control, middle: Vector2, night: int) -> void:
 			var at := middle + Vector2.UP.rotated(TAU * minutes / 720.0) * (44.0 + key * 8.6)
 			page.draw_string(typed, at + Vector2(-4, 4), str(key + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, ink)
 	var who: String = NIGHTS[night][1] if night < 7 else "you"
-	page.draw_string(Lettering.font("hand"), middle + Vector2(-32, 6), who, HORIZONTAL_ALIGNMENT_CENTER, 64, 19, Color("7a2a22") if who == "IVY" else ink)
+	page.draw_string(Lettering.font("hand"), middle + Vector2(-32, 6), who, HORIZONTAL_ALIGNMENT_CENTER, 64, 19, ink)
 
 
 ## Minutes past noon or midnight that no disc has a stamp for.

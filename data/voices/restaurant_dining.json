@@ -1,0 +1,15 @@
+{
+  "lines": {
+    "bell_1": { "voice": "bm_george", "effect": "speaker", "text": "Good evening. Someone will be with you shortly." },
+    "bell_2": { "voice": "bm_george", "effect": "speaker", "text": "You can order from the menu on the stand by the door." },
+    "bell_3": { "voice": "bm_george", "effect": "speaker", "text": "Table seven is reserved. Please take any other table." },
+    "tube_1": { "voice": "bm_george", "effect": "speaker", "text": "This is Anselme. There is still one table to lay, so please use the ruler." },
+    "order": { "voice": "bm_george", "effect": "speaker", "text": "Thank you. I will pass the order on." },
+    "laid_best": { "voice": "bm_george", "effect": "speaker", "text": "That is exactly right. Thank you." },
+    "laid_good": { "voice": "bm_george", "effect": "speaker", "text": "That is good. One or two pieces are a little off." },
+    "laid_poor": { "voice": "bm_george", "effect": "speaker", "text": "Some pieces are in the wrong place. Please measure them again." },
+    "napkin_good": { "voice": "bm_george", "effect": "speaker", "text": "That is well folded. Please put it on a table." },
+    "napkin_swan": { "voice": "bm_george", "effect": "speaker", "text": "That is a good swan. We use them for birthdays." },
+    "star": { "voice": "bm_george", "effect": "speaker", "text": "The Guide has given us a third star. Thank you." }
+  }
+}

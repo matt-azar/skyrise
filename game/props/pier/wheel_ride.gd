@@ -3,8 +3,8 @@ extends Prop
 ## The Skyline Wheel. The towers and machinery are its boxes, and everything that moves
 ## is made here. Its cars hang freely, so they swing whenever the wheel changes speed.
 ##
-## With the lever at stop it still goes round by itself now and then, and always rests
-## with car 9 at the gate. That car's bar is down before anybody sits in it.
+## With the lever at stop it makes a slow turn every five to twelve minutes, and rests
+## with car 9 at the gate. That car's bar is down while it is empty.
 
 enum Stage { FREE, COMING, SITTING, RIDING, HOLDING }
 
@@ -238,7 +238,7 @@ func _process(delta: float) -> void:
 	if stage == Stage.FREE and speed == 0.0 and is_nan(_stop_at) and _is_calm():
 		set_process(false)
 		if lever == 0 and _rest.is_stopped():
-			_rest.start(randf_range(30.0, 70.0))
+			_rest.start(randf_range(300.0, 700.0))
 
 
 func _step(delta: float) -> void:
@@ -315,7 +315,7 @@ func _run_ride(delta: float) -> void:
 			if car_at_gate() == riding:
 				stage = Stage.SITTING
 				_clock = 3.1
-				_voice.speak("pier_wheel/warm" if riding == ODD else "pier_wheel/board")
+				_voice.speak("pier_wheel/board")
 		Stage.SITTING:
 			_clock -= delta
 			_aboard = clampf((3.1 - _clock - 0.5) / 1.4, 0.0, 1.0)

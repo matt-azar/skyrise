@@ -90,7 +90,7 @@ func punch() -> void:
 	tween.tween_property(_arm, "rotation:x", 0.0, 0.35)
 	tween.tween_callback(func() -> void:
 		_busy = false
-		Captions.say(self, "Exactly %s dollars. Good at any bank that is still a bank." % spelled(sum()).to_lower()))
+		Captions.say(self, "Exactly %s dollars." % spelled(sum()).to_lower()))
 
 
 func _on_pressed(event: InputEvent) -> void:

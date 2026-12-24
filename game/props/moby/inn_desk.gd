@@ -20,7 +20,7 @@ func _ready() -> void:
 			for i: int in 9:
 				parts.append(HotelParts.box(0.21, 0.0006, 0.0012, side * 0.124, 0.0283, -0.12 + i * 0.03, "#8a7d66 r1"))
 		return parts), Vector3.ZERO, book)
-	var column := words("J. Bulkington, Va.\nCrew of the Grampus (7)\nMr. Coffin's cousin, again\nA harpooneer. His mark ∞\nIvy L., one night. Paid in\n   buttons. Took no room.", 0.0135, Vector3(-0.225, 0.0292, -0.128), Color("35291d"), "hand", book)
+	var column := words("J. Bulkington, Va.\nCrew of the Grampus (7)\nMr. Coffin's cousin\nA harpooneer. His mark ∞\nA schoolmaster, one night", 0.0135, Vector3(-0.225, 0.0292, -0.128), Color("35291d"), "hand", book)
 	column.rotation.x = -PI / 2.0
 	column.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	column.vertical_alignment = VERTICAL_ALIGNMENT_TOP
@@ -36,7 +36,7 @@ func _ready() -> void:
 	_slate = words("", 0.040, Vector3(0, 1.71, -0.249), Color("d8dad2"), "hand")
 	handle("Read the slate", Vector3(0.7, 0.6, 0.06), Vector3(0, 1.71, -0.24), func(_player: Player) -> void:
 		var owed := MobyInnParts.tally(self, "pence")
-		Captions.say(self, "Nothing against you yet." if owed == 0 else "You owe %s. He'll take it out of your three hundredth lay." % money(owed)))
+		Captions.say(self, "You owe nothing." if owed == 0 else "You owe %s." % money(owed)))
 	var ship := Pequod.of(self)
 	if ship != null:
 		ship.restored.connect(refresh)
@@ -65,12 +65,12 @@ func refresh() -> void:
 
 func _on_sign(_player: Player) -> void:
 	if is_signed:
-		Captions.say(self, "Your name, and the ink not dry. It dries slowly here.")
+		Captions.say(self, "Your name is in the register.")
 		return
 	is_signed = true
 	refresh()
 	sound("moby_inn_scrape", Vector3(0, 1.1, 0), -16.0, 2.0)
-	Captions.say(self, "“I s’pose you are goin’ a-whalin’, so you’d better get used to that sort of thing.” Up the stairs, along to the front, last door.")
+	Captions.say(self, "“I s’pose you are goin’ a-whalin’, so you’d better get used to that sort of thing.” Your room is up the stairs at the front, the last door.")
 
 
 static func money(pence: int) -> String:

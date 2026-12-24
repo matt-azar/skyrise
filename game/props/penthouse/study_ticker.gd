@@ -1,9 +1,9 @@
 extends Prop
-## A stock ticker under glass. It prints a line of its own now and then while
+## A stock ticker under glass. It prints a price now and then while
 ## someone is about, and its tape can be read.
 
 const LINES: Array[String] = [
-	"VOSS 80  UNCH", "LAMPS 1  -4111", "IVY  + 1/4", "SOUP  HOT", "COMPANY  EXPECTED", "UP  UP  UP  79 1/2", "THURS  9:40  9:40  9:40", "NOBODY  SOLD  ALL", "ELEVATOR  HOLDING", "LOOK  BEHIND  THE  BOOKS",
+	"ALDINE  80  UNCH", "HALLAM  12 1/4  - 1/8", "BOREAL  41 1/2  + 1/4", "COPPER  9 1/8", "HALCYON  17  - 3/4", "WHEAT  DEC  58 1/4", "TOWER REALTY  79 1/2", "VOLUME  1,120,000", "COTTON  JAN  6.21", "HALLAM  12 3/8  + 1/8",
 ]
 const SHOWN := 13
 

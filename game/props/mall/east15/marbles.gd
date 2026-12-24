@@ -100,7 +100,7 @@ static func path(seconds: float) -> Vector3:
 
 func _release() -> void:
 	if _marbles.size() >= 6:
-		Captions.say(self, "All the marbles are out. Give them a moment.")
+		Captions.say(self, "All the marbles are on the track.")
 		return
 	var since := _clock - _last
 	var beats := since / (2.0 * BAR)
@@ -108,7 +108,7 @@ func _release() -> void:
 		voices = 1
 	elif absf(beats - 1.0) * 2.0 * BAR < SLACK:
 		voices += 1
-		Captions.say(self, ["", "", "Two voices.", "Three voices. Hold your nerve.", "Four voices. A perfect round, and nobody singing."][clampi(voices, 0, 4)])
+		Captions.say(self, ["", "", "Two voices.", "Three voices.", "Four voices. The round is complete."][clampi(voices, 0, 4)])
 		if voices == 4:
 			sound("mall_toys_prize", Vector3(0, 2.2, 0.1), -10.0)
 			Facts.put("mall_toys.round")

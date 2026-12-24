@@ -44,7 +44,7 @@ func _ready() -> void:
 	_station = station("Ride the horse", "[W] [S]  Rock", Vector3(0.4, 1.2, 1.1), Vector3(0, 0.7, 0), Vector3(0, 1.62, 0.2), Vector3(0, 1.25, -1.0))
 	_station.finished.connect(func() -> void:
 		if is_inside_tree() and _miles > 6.0:
-			Captions.say(self, "You have ridden %d rocks and gone nowhere. Good horse." % roundi(_miles))
+			Captions.say(self, "You rocked %d times." % roundi(_miles))
 		_miles = 0.0)
 
 

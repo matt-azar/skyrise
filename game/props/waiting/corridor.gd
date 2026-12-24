@@ -1,9 +1,9 @@
 class_name WaitingCorridor
 extends Prop
-## Numbered doors, for as long as anybody cares to walk. The corridor has seven
-## bays of 3.6 m. Whoever walks on past the third is carried back one bay while
-## every number moves up by one, so nothing they can see changes. The way out is
-## therefore never more than three doors behind.
+## An endless corridor of numbered doors. It has seven bays of 3.6 m. Whoever
+## walks on past the third is carried back one bay while every number moves up by
+## one, so nothing they can see changes. The way out is therefore never more than
+## three doors behind.
 ##
 ## A door is told by the number of its bay, counted from the way out: `n`. Four of
 ## them open. Their rooms are made here and stand behind whichever of bays 1 to 3
@@ -17,8 +17,8 @@ const SOUTH := -5.3
 const HIGH := 2.6
 const LINE := X0 + BAY * 3.0
 const ROOMS: Dictionary[int, String] = {3: "chair", 6: "model", 9: "telephone", 13: "stars"}
-const REPLIES: Array[String] = ["", "door_occupied", "back", "door_moment", "", "dark", "door_nextdoor", "", "back", "door_yes", "", "door_already"]
-const NOISES: Array[String] = ["", "loop_waiting_typing", "", "loop_waiting_murmur", "", "", "loop_waiting_hold", ""]
+const REPLIES: Array[String] = ["", "door_occupied", "", "door_moment", "", "", "door_nextdoor", "", "", "door_yes", "", ""]
+const NOISES: Array[String] = ["", "loop_waiting_typing", "", "", "", "", "loop_waiting_hold", ""]
 
 ## How many bays the numbers have moved up.
 var shift := 0
@@ -343,7 +343,7 @@ func _on_door(player: Player, bay: int, north: int) -> void:
 	var spot := _door_place(bay, north) * Vector3(0, 1.4, 0.05)
 	if times % 2 == 1:
 		sound("waiting_rattle", spot, -8.0)
-		Captions.say(self, "(Locked.)")
+		Captions.say(self, "(The door is locked.)")
 		return
 	sound("waiting_knock", spot, -5.0, randf_range(0.95, 1.05))
 	var reply := reply_of(door)
@@ -354,16 +354,9 @@ func _on_door(player: Player, bay: int, north: int) -> void:
 		return
 	var there := (n - shift) # The numbers may have moved on.
 	spot = _door_place(there, north) * Vector3(0, 1.4, -0.4)
-	if reply == "back":
-		sound("waiting_knock", spot, -13.0, 0.82)
-	elif reply == "dark":
-		sound("switch", spot, -14.0)
-		for look: ShaderMaterial in _looks:
-			look.set_shader_parameter(&"dark_door", door)
-	else:
-		var voice := Voice.add_to(self, spot, -8.0)
-		voice.said.connect(func(_id: String) -> void: voice.queue_free())
-		voice.speak("waiting/" + reply)
+	var voice := Voice.add_to(self, spot, -8.0)
+	voice.said.connect(func(_id: String) -> void: voice.queue_free())
+	voice.speak("waiting/" + reply)
 
 
 static func reply_of(door: int) -> String:
@@ -399,7 +392,7 @@ func room_of(n: int) -> WaitingRoom:
 	return _rooms[n]
 
 
-## Something is going on behind a few of the doors. It stays with its door.
+## Office sounds behind a few of the doors. Each stays with its door.
 func _update_noises() -> void:
 	var wanted: Dictionary[int, String] = {}
 	for bay: int in BAYS - 1:

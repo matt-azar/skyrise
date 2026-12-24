@@ -5,7 +5,7 @@ const FILM := "midnight"
 const WIRE := Vector3(0, 2.142, 0.2)
 const SHEET := Vector2(0.56, 0.84)
 const INKS: Array[Color] = [Color(0.95, 0.82, 0.42), Color(0.9, 0.42, 0.33), Color(0.95, 0.92, 0.86)]
-const SAID: Array[String] = ["First pull. Yellow only.", "Second pull. The red came out darker than the ink in the can.", "The final proof. Somebody has penciled on it: lights on the wrong floor. Do not fix."]
+const SAID: Array[String] = ["The first proof, in yellow only.", "The second proof, with red added.", "The final proof, in all colors."]
 
 var _sheets: Array[Node3D] = []
 var _papers: Array[StandardMaterial3D] = []

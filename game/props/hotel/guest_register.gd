@@ -1,7 +1,7 @@
 class_name HotelGuestRegister
 extends Prop
 ## The guest register on the front desk. Every arrival since 1931 and no
-## departures. The player can sign for room 2401. Later there is another line.
+## departures. The player can sign for room 2401. Later another guest has signed.
 
 const PATH := "res://data/hotel_register.json"
 const PAGE := Vector2(0.25, 0.33)
@@ -161,7 +161,7 @@ func _lay_out_key() -> void:
 		_key.queue_free(), _key)
 
 
-## Once the player has gone, somebody else signs in under their name.
+## Once the player has gone, the next guest signs in below.
 func _maybe_echo() -> void:
 	if signed_name.is_empty() or echoed or _station.in_use() or HotelPaper.is_near(self, 7.0):
 		return
@@ -210,11 +210,11 @@ func _draw() -> void:
 			year = _pages[number].year
 		if number == _pages.size() - 1:
 			if not signed_name.is_empty() or _typing:
-				rows.append({"day": "Today", "name": signed_name if not _typing else _typed + "_", "from": "Upstairs", "room": ROOM if not _typing else "", "pen": 0})
+				rows.append({"day": "Today", "name": signed_name if not _typing else _typed + "_", "from": "", "room": ROOM if not _typing else "", "pen": 0})
 			else:
 				rows.append({"day": "Today", "name": "x", "from": "", "room": "", "pen": 0})
 			if echoed:
-				rows.append({"day": "Today", "name": signed_name, "from": "The same", "room": "2508", "pen": 0})
+				rows.append({"day": "Today", "name": "Mrs. J. Carver", "from": "Trenton", "room": "2406", "pen": 1})
 		for old: Node in _sheets[side].get_children():
 			old.queue_free()
 		_sheets[side].add_child(_make_page(year, rows))
@@ -225,8 +225,8 @@ func _draw() -> void:
 const COLUMNS := {"day": [44, 120, "Day"], "name": [168, 322, "Name"], "from": [494, 174, "From"], "room": [672, 96, "Room"], "out": [772, 112, "Left"]}
 const TOP := 190
 const LINE := 108
-## Font, size and ink of each guest's hand. Ivy's is the last.
-const PENS: Array[Array] = [["hand", 54, "25356b"], ["script", 38, "2a2622"], ["script", 42, "4a2030"], ["hand", 52, "1f3a30"], ["hand", 58, "1f6a3a"]]
+## Font, size and ink of each guest's hand.
+const PENS: Array[Array] = [["hand", 54, "25356b"], ["script", 38, "2a2622"], ["script", 42, "4a2030"], ["hand", 52, "1f3a30"]]
 
 
 func _make_page(year: String, rows: Array) -> Control:

@@ -44,14 +44,14 @@ const BRUTUS: Array[Array] = [
 ]
 const FELL_FLAT: Dictionary[String, Array] = {"antony": ["tyrant", "blest"], "brutus": ["compare", "compare"]}
 const LAST_WORDS: Dictionary[String, String] = {
-	"mutiny": "Rome has gone to look for a torch.",
-	"tears": "They wept, and went home, and Brutus kept his house.",
-	"cold": "They had made up their minds before you came up the steps.",
-	"kept": "Nobody will go home until they have heard it.",
-	"sold": "They have gone to ask where one collects seventy-five drachmas.",
-	"crowned": "He killed a king, and they have offered him the job.",
-	"content": "They were satisfied. They would have been satisfied with less.",
-	"deserted": "Cassius had the better corner.",
+	"mutiny": "The crowd has gone to burn the conspirators’ houses.",
+	"tears": "They wept and went home. Nothing was burned.",
+	"cold": "They did not change their minds.",
+	"kept": "They will not go home until they have heard the will.",
+	"sold": "They have gone to collect their seventy-five drachmas.",
+	"crowned": "They want to crown Brutus.",
+	"content": "They were satisfied.",
+	"deserted": "They left to hear Cassius instead.",
 }
 
 var doing := Doing.NOTHING
@@ -229,10 +229,10 @@ func _say(option: Dictionary) -> void:
 	var noise := noise_now()
 	if noise < HUSHED:
 		_move(3.5)
-		_verse.tell("Into the hush.")
+		_verse.tell("That was well timed.")
 	elif noise > 0.5:
 		_move(-4.0)
-		_verse.tell("Half of them missed it.")
+		_verse.tell("Half of them did not hear it.")
 	if _crowd != null:
 		_crowd.hush()
 	_line = option
@@ -265,7 +265,7 @@ func _stress() -> void:
 	_leaned = true
 	if absf(off) < 0.24:
 		_move(5.0)
-		_verse.tell("They felt that.")
+		_verse.tell("That moved them.")
 		_loud = maxf(_loud, 0.5)
 	elif absf(off) < 0.5:
 		_move(2.0)
@@ -290,13 +290,13 @@ func _go_on() -> void:
 		return
 	if _clock < 3.5:
 		_move(1.0)
-		_verse.tell("A short grief.")
+		_verse.tell("That was too short.")
 	elif _clock < 8.0:
 		_move(9.0)
-		_verse.tell("You could hear a sandal drop.")
+		_verse.tell("They are listening.")
 	else:
 		_move(3.0)
-		_verse.tell("Somebody coughed.")
+		_verse.tell("That was too long.")
 	_station.say_hint("[1] [2] [3]  Speak when the line lies flat      [Space]  Lean on the red word")
 	_land()
 

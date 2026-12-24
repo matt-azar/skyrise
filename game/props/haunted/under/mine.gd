@@ -67,10 +67,10 @@ func push() -> void:
 		_cart.visible = false
 		is_gone = true
 		_busy = false
-		for i: int in 4: # Going away, down a hill that is not there.
+		for i: int in 4:
 			sound("haunted_under_gate", Vector3(0, 0.4, -1.0 - i * 3.0), -14.0 - i * 5.0, 0.6 + 0.05 * i)
 			await get_tree().create_timer(1.1).timeout
-		Captions.say(self, "It goes a long way.")
+		Captions.say(self, "The cart has rolled away down the tunnel.")
 		fact("haunted_mine")
 		return
 	roll.tween_property(_cart, ^"position:z", WALL, 1.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -78,7 +78,7 @@ func push() -> void:
 	sound("haunted_under_lid_knock", Vector3(0, 0.4, 0.1), -2.0, 1.2)
 	var back := create_tween()
 	back.tween_property(_cart, ^"position:z", START, 1.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	Captions.say(self, "A wall. Naturally.")
+	Captions.say(self, "The tunnel is painted on the wall.")
 	await back.finished
 	_busy = false
 
@@ -86,11 +86,11 @@ func push() -> void:
 func _on_touched(_player: Player) -> void:
 	if is_deep:
 		sound("haunted_under_water", Vector3(0, 1.0, -3.0), -16.0, 0.6)
-		Captions.say(self, "Your hand goes in to the wrist. It is raining in there.")
+		Captions.say(self, "The air in the tunnel is cold and wet.")
 	else:
 		knocks += 1
 		sound("haunted_under_lid_knock", Vector3(0, 1.2, 0.1), -14.0, 1.5)
-		Captions.say(self, "Paint, and still tacky. The shadows are very well done.")
+		Captions.say(self, "It is paint on a flat wall.")
 
 
 ## Only while nobody looks.
@@ -134,5 +134,5 @@ func _build_cart() -> void:
 		var lump := ball(0.08, Vector3(sin(i * 2.4) * 0.17, 0.03 * sin(i * 5.0), cos(i * 1.7) * 0.27), "haunted_under_coal", _load)
 		lump.scale = Vector3(1, 0.7, 1.2)
 	box(Vector3(0.19, 0.002, 0.13), Vector3(0, 0.09, 0.05), "#e2d6b8 r0.9", _load).rotation = Vector3(0.1, 0.3, 0)
-	var note := words("Much obliged.\nSend the other cart.", 0.022, Vector3(0, 0.093, 0.05), Color("2a2430"), "hand", _load)
+	var note := words("Received, 1 cart.\nSend the other.", 0.022, Vector3(0, 0.093, 0.05), Color("2a2430"), "hand", _load)
 	note.rotation = Vector3(-PI / 2.0 + 0.1, 0.3, 0)

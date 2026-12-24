@@ -1,7 +1,7 @@
 class_name FreightMailChute
 extends Prop
-## The glass mail chute from every floor above. Now and then a letter falls down
-## it, though nobody is up there, and lands in the box.
+## The glass mail chute from every floor above. Every few minutes a letter falls
+## down it and lands in the box.
 
 const NEAR := 15.0
 const TOP := 4.35
@@ -9,7 +9,7 @@ const BOX := 0.95
 
 var fallen := 0 # So far.
 var waiting := 0 # In the box.
-var _next := 7.0
+var _next := 60.0
 var _letter: Node3D
 var _count: Node3D
 
@@ -25,7 +25,7 @@ func _ready() -> void:
 		return "Take a letter" if waiting > 0 else "Look in the mail box", func(player: Player) -> void:
 		if waiting <= 0:
 			sound("freight_flap", Vector3(0, BOX, 0.1), -10.0)
-			Captions.say(self, "Empty. The glass is humming a little.")
+			Captions.say(self, "The box is empty.")
 			return
 		var letters: Array = Building.read_json("res://data/basement_freight/mail.json").chute
 		Hands.of(player).take(FreightGoods.slip(letters[(fallen - waiting) % letters.size()], "Letter"))
@@ -48,7 +48,7 @@ func _process(delta: float) -> void:
 		return
 	_next -= delta
 	if _next < 0.0:
-		_next = randf_range(40.0, 90.0)
+		_next = randf_range(150.0, 400.0)
 		drop()
 
 

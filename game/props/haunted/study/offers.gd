@@ -1,7 +1,7 @@
 class_name HauntedStudyOffers
 extends HauntedProp
-## The company's later offers, and the stamp she kept for them. Each press
-## stamps the one on top. The last one is different.
+## The company's offers of 1928, and the stamp she kept for them. Each press
+## stamps the one on top, until there are none left.
 
 const PAPER := Vector3(0.19, 0.0016, 0.25)
 
@@ -26,7 +26,7 @@ func _ready() -> void:
 	for i: int in 4:
 		box(PAPER, Vector3(0, 0.001 + i * 0.0018, 0), "#e8e0ca r0.95", _top)
 	words("MERIDIAN & LEXINGTON", 0.011, Vector3(0, 0.0082, -0.095), Color("2a2622"), "typed", _top).rotation.x = -PI / 2.0
-	words("recd. 1932, from nobody", 0.0095, Vector3(0, 0.0082, -0.078), Color("2a2622"), "typed", _top).rotation.x = -PI / 2.0
+	words("recd. 1928", 0.0095, Vector3(0, 0.0082, -0.078), Color("2a2622"), "typed", _top).rotation.x = -PI / 2.0
 	_words = words("", 0.0135, Vector3(0, 0.0082, -0.03), Color("2a2622"), "typed", _top)
 	_words.rotation.x = -PI / 2.0
 	_words.width = 0.16 / _words.pixel_size
@@ -53,7 +53,8 @@ func restore(state: Variant) -> void:
 func _show() -> void:
 	var offers := HauntedStudy.words("offers") as Array
 	var over := answered >= offers.size()
-	_words.text = "No. 42. May I sit with you?" if over else String(offers[answered][0])
+	_words.text = "" if over else String(offers[answered][0])
+	_top.visible = not over
 	_mark.modulate.a = 0.0
 	_pile.scale.y = 1.0 + answered * 0.12
 
@@ -61,20 +62,13 @@ func _show() -> void:
 func answer() -> void:
 	if _busy:
 		return
+	if answered >= (HauntedStudy.words("offers") as Array).size():
+		Captions.say(self, String(HauntedStudy.words("offers_end")), 3.0)
+		return
 	_busy = true
-	var over := answered >= (HauntedStudy.words("offers") as Array).size()
 	var home := Vector3(-0.17, 0.0, 0.03)
 	var down := create_tween().set_trans(Tween.TRANS_SINE)
 	down.tween_property(_stamp, ^"position", Vector3(0.02, 0.13, 0.06), 0.3)
-	if over:
-		down.tween_property(_stamp, ^"position", Vector3(0.02, 0.06, 0.06), 0.5)
-		down.tween_property(_stamp, ^"position", Vector3(0.022, 0.065, 0.06), 0.12)
-		down.tween_property(_stamp, ^"position", Vector3(0.018, 0.06, 0.06), 0.12)
-		down.tween_property(_stamp, ^"position", home, 0.8)
-		Captions.say(self, String(HauntedStudy.words("offers_end")), 5.0)
-		await down.finished
-		_busy = false
-		return
 	down.tween_property(_stamp, ^"position", Vector3(0.02, 0.008, 0.06), 0.09)
 	await down.finished
 	if not is_inside_tree():

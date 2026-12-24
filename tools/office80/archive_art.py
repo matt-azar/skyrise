@@ -74,13 +74,13 @@ put(box_front("#7c8272", "#2f3a30", True), 1536, 0)
 
 SUBJECTS = [
     ("CLOSED CLAIMS", "A - F", "1958-61"), ("CLOSED CLAIMS", "G - M", "1961-63"), ("GLASS, BROKEN", "", "1966"),
-    ("GLASS, NOT BROKEN", "", "1966"), ("WATER", "", "1971"), ("WATER, OTHER", "", "1971-72"), ("DOGS", "", "1949-80"),
-    ("HATS", "", "1938-44"), ("LIFE, LAPSED", "N - R", "1970"), ("LIFE, RESUMED", "", "1970"), ("FIRE", "SMALL", "1964"),
+    ("GLASS, PLATE", "", "1966"), ("WATER", "", "1971"), ("WATER, PIPES", "", "1971-72"), ("DOGS", "", "1949-80"),
+    ("HATS", "", "1938-44"), ("LIFE, LAPSED", "N - R", "1970"), ("LIFE, PAID UP", "", "1970"), ("FIRE", "SMALL", "1964"),
     ("FIRE", "MEDIUM", "1964"), ("PIANOS", "", "1952-77"), ("SURVEYS", "LEVELS 1-26", "1931"), ("STAIRS", "", "1959"),
-    ("ACTS OF GOD", "MISC.", "1955"), ("ACTS, OTHER", "", "1955"), ("PREMIUMS", "S - Z", "1983"), ("CORRESPONDENCE", "UNANSWERED", "1967"),
-    ("CORRESPONDENCE", "ANSWERED TWICE", "1968"), ("MARINE", "", "1946-50"), ("LIVESTOCK", "", "1951"), ("KEYS", "", "UNDATED"),
-    ("DUPLICATES", "", "1974"), ("DUPLICATES", "", "1974"), ("EVIDENCE", "SOFT", "1969"), ("WEDDINGS", "", "1957-60"),
-    ("AWNINGS", "", "1948"), ("BOATS", "INLAND", "1962"), ("REINSURANCE", "", "1975-79"), ("WITNESSES", "E - K", "1973"), ("LOST, FOUND", "", "1976"),
+    ("ACTS OF GOD", "MISC.", "1955"), ("WIND AND HAIL", "", "1955"), ("PREMIUMS", "S - Z", "1983"), ("CORRESPONDENCE", "UNANSWERED", "1967"),
+    ("CORRESPONDENCE", "ANSWERED", "1968"), ("MARINE", "", "1946-50"), ("LIVESTOCK", "", "1951"), ("KEYS", "", "UNDATED"),
+    ("DUPLICATES", "", "1974"), ("DUPLICATES", "", "1974"), ("EVIDENCE", "PHOTOS", "1969"), ("WEDDINGS", "", "1957-60"),
+    ("AWNINGS", "", "1948"), ("BOATS", "INLAND", "1962"), ("REINSURANCE", "", "1975-79"), ("WITNESSES", "E - K", "1973"), ("LOST PROPERTY", "", "1976"),
 ]
 for i, (what, more, year) in enumerate(SUBJECTS):
     im = grain(256, 128, random.choice(["#e8dfc6", "#ddd2b4", "#ece6d4", "#d8cba8"]), 5, 2, 9)
@@ -118,7 +118,7 @@ for i, color in enumerate(SPINES):
     else: # Lever arch files with a finger hole.
         d.rectangle((16, 60, 112, 300), fill="#e4dcc4", outline="#5a5348", width=2)
         d.text((64, 120), str(random.randrange(100, 999)), font=font("typed", 38), fill="#2a2622", anchor="mm")
-        d.text((64, 190), random.choice(["Misc.", "Paid", "Pending", "see Ivy"]), font=font("hand", 40), fill="#26304a", anchor="mm")
+        d.text((64, 190), random.choice(["Misc.", "Paid", "Pending", "Closed"]), font=font("hand", 40), fill="#26304a", anchor="mm")
         d.ellipse((40, 390, 88, 438), fill="#0f0e0d", outline="#a8a8a4", width=6)
     # Round the back.
     across = 1 - 0.55 * np.abs(np.linspace(-1, 1, 128)) ** 3
@@ -142,7 +142,7 @@ def folders(tied):
         if deep > 9 and random.random() < 0.6:
             x = random.randrange(20, 380)
             d.rounded_rectangle((x, y - deep - 5, x + 96, y - 1), 4, fill=color, outline="#6d5636")
-            d.text((x + 48, y - deep / 2 - 3), random.choice(["ABEL", "26-41", "PAID", "VOSS", "17-B", "OPEN", "IVY", "PELL"]), font=font("typed", 11), fill="#2a2622", anchor="mm")
+            d.text((x + 48, y - deep / 2 - 3), random.choice(["ABEL", "26-41", "PAID", "VOSS", "17-B", "OPEN", "ROSS", "PELL"]), font=font("typed", 11), fill="#2a2622", anchor="mm")
         y -= deep
     if tied:
         for x in (150, 162):

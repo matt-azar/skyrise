@@ -1,6 +1,6 @@
 extends Prop
-## Four lockers. Each keeper left something. The last one goes back farther
-## than the wall allows.
+## Four lockers. Each keeper left something. The last one has a
+## porthole in its back.
 
 const DOOR := preload("res://game/props/aquarium/keepers_door.gd")
 const NAMES: Array[String] = ["JUNE", "WALT", "OSEI", ""]
@@ -58,11 +58,11 @@ func _fill_walt() -> void:
 	]), Vector3.ZERO, _inside[1])
 	var flask := handle("Shake the flask", Vector3(0.12, 0.26, 0.12), Vector3(x - 0.1, 1.75, 0), func(_player: Player) -> void:
 		sound("aquarium_plop", Vector3(x, 1.7, 0), -16.0, 1.4)
-		Captions.say(self, "Full. The cup has been rinsed for the next person."))
+		Captions.say(self, "The flask is full."))
 	flask.name = "Flask"
 
 
-## Sand to the third shelf hole, and something that slept in it.
+## Sand, and a shell in it.
 func _fill_osei() -> void:
 	var x := 0.223
 	var slope := Shapes.prism(PackedVector2Array([Vector2(-0.2, 0), Vector2(0.2, 0), Vector2(0.2, 0.3), Vector2(0.12, 0.34), Vector2(0.02, 0.32), Vector2(-0.08, 0.25), Vector2(-0.2, 0.22)]), 0.42, Blocks.material("#c9b48a r0.95"))
@@ -73,7 +73,7 @@ func _fill_osei() -> void:
 	]), Vector3.ZERO, _inside[2])
 	var sand := handle("Feel the sand", Vector3(0.4, 0.4, 0.4), Vector3(x, 0.3, 0), func(_player: Player) -> void:
 		sound("step_soft_2", Vector3(x, 0.4, 0), -8.0, 0.8)
-		Captions.say(self, "Warm, as if the sun had only just left it."))
+		Captions.say(self, "It is dry beach sand."))
 	sand.name = "Sand"
 
 
@@ -88,5 +88,5 @@ func _fill_last() -> void:
 	part(water, at + Vector3(0, 0, 0.004), _inside[3])
 	var tap := handle("Look out", Vector3(0.36, 0.36, 0.06), at + Vector3(0, 0, 0.03), func(_player: Player) -> void:
 		sound("aquarium_knock", at, -20.0, 0.7)
-		Captions.say(self, "Water, and a long way of it. This wall is an inside wall."))
+		Captions.say(self, "There is dark water behind the glass."))
 	tap.name = "Porthole"

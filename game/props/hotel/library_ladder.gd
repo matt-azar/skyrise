@@ -15,9 +15,9 @@ const PACE := 1.1
 
 ## What there is to find on top of the shelves, by place along the rail.
 const FINDS: Dictionary[float, String] = {
-	-1.9: "A cup of tea, up here on top of the shelves. It is still warm.",
-	0.1: "A very small chair, facing the room. It has been dusted.",
-	2.0: "Somebody has written in the dust: YOU CAN SEE EVERYTHING FROM HERE.",
+	-1.9: "There is an empty teacup on top of the shelves.",
+	0.1: "There is a very small wooden chair up here, about a foot high.",
+	2.0: "There is a box of spare light bulbs up here.",
 }
 
 var along := 0.0

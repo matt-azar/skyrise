@@ -57,13 +57,10 @@ class Leaf extends Door:
 @export var label := ""
 ## Two leaves instead of one.
 @export var double := false
-## A class is in there, until the door opens.
+## Not used any more. Still in the floor's data, so that its baked light stays good.
 @export var class_inside := false
 
 var leaves: Array[Leaf] = []
-
-var _murmur: AudioStreamPlayer3D
-var _quiet_for := 0.0
 
 
 func _ready() -> void:
@@ -88,35 +85,7 @@ func _ready() -> void:
 			plate.rotation.y = 0.0 if side > 0.0 else PI
 			rounded(Vector3(0.34 if label.is_empty() else 0.72, 0.17, 0.016), 0.005, Vector3.ZERO, SchoolKit.TEAL, plate)
 			words(number if label.is_empty() else number + "   " + label, 0.12 if label.is_empty() else 0.075, Vector3(0, 0, 0.01), Color("f0e6c8"), "bold", plate)
-	set_process(class_inside)
-	if class_inside:
-		_murmur = loop("loop_school_class", Vector3(0, 1.4, -1.5), -4.0, 11.0)
-		_murmur.unit_size = 3.0
 
 
 func is_open() -> bool:
 	return leaves.any(func(leaf: Leaf) -> bool: return leaf.is_open)
-
-
-## The class goes on only while the door is shut and nobody has come in.
-func _process(delta: float) -> void:
-	var player := SchoolKit.player(self)
-	if player == null:
-		return
-	var at := to_local(player.global_position)
-	var alone := not is_open() and at.z > 0.0 and absf(at.y) < 1.5
-	if not alone:
-		if _murmur.playing:
-			_murmur.stop()
-			_quiet_for = 0.0
-			if is_open():
-				fact("school_class")
-		return
-	_quiet_for += delta
-	if not _murmur.playing and _quiet_for > 7.0 and Vector2(at.x, at.z).length() < 12.0:
-		_murmur.play(randf() * 20.0)
-		get_tree().call_group(&"school_class_desks", &"take_one_down")
-
-
-func is_murmuring() -> bool:
-	return _murmur != null and _murmur.playing

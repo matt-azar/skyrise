@@ -25,7 +25,7 @@ static func glass() -> Node3D:
 
 func _init() -> void:
 	super(&"spare_minute", "Spare minute", Vector3(0.09, 0.15, 0.09))
-	verb = "Spend it"
+	verb = "Turn it over"
 	pose = Transform3D(Basis.from_euler(Vector3(0.1, 0.4, 0)), Vector3(0.2, -0.26, -0.46))
 	var made := glass()
 	add_child(made)
@@ -37,12 +37,12 @@ func _init() -> void:
 
 func _spend(_player: Player) -> void:
 	if _left > 0.0:
-		Captions.say(self, "%d seconds. No need to do anything with them." % ceili(_left))
+		Captions.say(self, "%d seconds are left." % ceili(_left))
 		return
 	_left = SECONDS
 	set_process(true)
 	Sounds.play(self, "clock_tick", Vector3.ZERO, -6.0, 0.6)
-	Captions.say(self, "This one does not count toward anything.")
+	Captions.say(self, "The sand is running upward.")
 
 
 ## The sand runs up.
@@ -55,4 +55,4 @@ func _process(delta: float) -> void:
 		set_process(false)
 		_low.scale.y = 1.0
 		_high.scale.y = -0.01
-		Captions.say(self, "That was lovely. It seems to be still there.")
+		Captions.say(self, "The minute is over.")

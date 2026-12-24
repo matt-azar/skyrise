@@ -56,7 +56,7 @@ func _print(_player: Player) -> void:
 	printed += 1
 	_show()
 	if _spot.item == null:
-		Captions.say(self, "It prints on nothing. The count goes up.")
+		Captions.say(self, "There is no parcel on the bed.")
 		return
 	var now := Time.get_datetime_dict_from_system()
 	_spot.item.data["postage"] = "U.S. POSTAGE $%d.%02d\nLEVEL B3  %s %d %d" % [cents / 100, cents % 100, FreightFinds.MONTHS[int(now.month) - 1].left(3).to_upper(), now.day, now.year]

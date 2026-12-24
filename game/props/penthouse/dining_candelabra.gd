@@ -63,7 +63,7 @@ func _refresh() -> void:
 
 func _use(player: Player) -> void:
 	if left <= 0.05:
-		Captions.say(self, "Burned right down.")
+		Captions.say(self, "The candles have burned down.")
 		return
 	_busy = true
 	if lit:

@@ -1,24 +1,16 @@
 {
   "lines": {
-    "vigil_1": { "voice": "bf_isabella", "effect": "slow", "speed": 1.12, "text": "You came. Sit up, please. That chair has held three mayors, and all of them were quieter." },
-    "vigil_2": { "voice": "bf_isabella", "effect": "slow", "speed": 1.12, "text": "The builders offered me forty thousand dollars for this house. I offered them tea. They left without either." },
-    "vigil_3": { "voice": "bf_isabella", "effect": "slow", "speed": 1.12, "text": "So they put their tower around us. The foreman said, Madam, it goes up with you or without you. I said, with." },
-    "vigil_4": { "voice": "bf_isabella", "effect": "slow", "speed": 1.12, "text": "One hears the other floors through the walls. There is a floor where they bowl. There is a floor of trees. There is a hotel, and its guests will not leave. I call that poor management." },
-    "vigil_5": { "voice": "bf_isabella", "effect": "slow", "speed": 1.12, "text": "My father buried half of this city. My brother spent his life trying to give them back." },
-    "vigil_6": { "voice": "bf_isabella", "effect": "slow", "speed": 1.12, "text": "I died in that bed in 1931. It was a Tuesday. I found it made very little difference to my routine." },
-    "vigil_7": { "voice": "bf_isabella", "effect": "slow", "speed": 1.12, "text": "I sat up with other people's dead for fifty years. One does begin to wonder who will do it for oneself." },
-    "vigil_8": { "voice": "bf_isabella", "effect": "slow", "speed": 1.0, "text": "Hush, now. Listen." },
-    "goodbye": { "voice": "bf_isabella", "effect": "slow", "speed": 1.0, "text": "You may stay. I have decided." },
-    "again": { "voice": "bf_isabella", "effect": "slow", "speed": 1.1, "text": "Ah. You came back. Where was I? The beginning. I was at the beginning." },
-    "my_chair": { "voice": "bf_isabella", "effect": "slow", "speed": 1.1, "text": "That one is mine. Yours is the other." },
-    "window": { "voice": "bf_isabella", "effect": "slow", "speed": 1.1, "text": "Leave them off. I always slept cold." },
-    "checking": { "voice": "bf_emma", "effect": "far", "speed": 0.9, "text": "Only checking, dear. Go back to sleep." },
-    "still_you": { "voice": "bf_lily", "effect": "far", "speed": 0.75, "text": "Is it still you in there?" },
-    "sheet_1": { "voice": "bm_george", "effect": "", "speed": 0.95, "text": "Boo." },
-    "sheet_2": { "voice": "bm_george", "effect": "", "speed": 0.95, "text": "I beg your pardon. It's traditional." },
-    "sheet_3": { "voice": "bm_george", "effect": "", "speed": 0.95, "text": "I had a better one with lace. It went with a customer." },
-    "sheet_4": { "voice": "bm_george", "effect": "", "speed": 0.95, "text": "Do shut the door when you go. The draft goes straight through me." },
-    "sheet_again": { "voice": "bm_george", "effect": "", "speed": 0.95, "text": "Boo. No? No. Quite right." },
-    "chute": { "voice": "bm_lewis", "effect": "far", "speed": 0.8, "text": "Is that you, or the washing?" }
+    "vigil_1": { "voice": "bf_isabella", "effect": "slow", "speed": 1.12, "text": "You came. Thank you. Please sit up." },
+    "vigil_2": { "voice": "bf_isabella", "effect": "slow", "speed": 1.12, "text": "The builders offered me forty thousand dollars for this house. I gave them tea, and I said no." },
+    "vigil_3": { "voice": "bf_isabella", "effect": "slow", "speed": 1.12, "text": "So they put their tower up around us. The foreman told me the house would go up with it." },
+    "vigil_4": { "voice": "bf_isabella", "effect": "slow", "speed": 1.12, "text": "I hear the other floors through the walls at night. There is a bowling alley a long way below." },
+    "vigil_5": { "voice": "bf_isabella", "effect": "slow", "speed": 1.12, "text": "My father buried half of this city. My brother Ambrose wanted to cure it. I kept the books for both of them." },
+    "vigil_6": { "voice": "bf_isabella", "effect": "slow", "speed": 1.12, "text": "I died in that bed in 1931. It was a Tuesday." },
+    "vigil_7": { "voice": "bf_isabella", "effect": "slow", "speed": 1.12, "text": "I sat up with other people's dead for fifty years. There was nobody left to sit up with me." },
+    "vigil_8": { "voice": "bf_isabella", "effect": "slow", "speed": 1.0, "text": "It is nearly the hour." },
+    "goodbye": { "voice": "bf_isabella", "effect": "slow", "speed": 1.0, "text": "Thank you. Good night." },
+    "again": { "voice": "bf_isabella", "effect": "slow", "speed": 1.1, "text": "You came back. I will start from the beginning." },
+    "my_chair": { "voice": "bf_isabella", "effect": "slow", "speed": 1.1, "text": "That one is mine. Please take the other." },
+    "sheet_2": { "voice": "bm_george", "effect": "", "speed": 0.95, "text": "I beg your pardon." }
   }
 }

@@ -44,4 +44,4 @@ func strike(quietly := false) -> void:
 	is_striking = false
 	if not quietly:
 		heard += 1
-		Captions.say(self, ["Three. Rome had no clocks that struck, but nobody has told this one.", "Three again.", "It is always three."][mini(heard, 3) - 1])
+		Captions.say(self, ["It strikes three.", "It strikes three again.", "It strikes three."][mini(heard, 3) - 1])

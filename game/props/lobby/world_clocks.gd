@@ -1,5 +1,5 @@
 extends Prop
-## Four clocks over the front desk. The fourth has lost its name, and runs back.
+## Four clocks over the front desk, showing the real time in four cities.
 
 const SEEN := 30.0
 const HEARD := 5.0
@@ -11,15 +11,13 @@ const PLACES: Array[Dictionary] = [
 	{"name": "NEW YORK", "hours": -5, "summer": "america"},
 	{"name": "LONDON", "hours": 0, "summer": "europe"},
 	{"name": "TOKYO", "hours": 9, "summer": ""},
-	{"name": "", "hours": 0, "summer": ""},
+	{"name": "HONOLULU", "hours": -10, "summer": ""},
 ]
 
 var _hands: Array[Array] = []
-var _began := 0.0
 
 
 func _ready() -> void:
-	_began = Time.get_unix_time_from_system()
 	rounded(Vector3(3.44, 0.92, 0.05), 0.012, Vector3(0, 0, 0.025), "wood")
 	for i: int in PLACES.size():
 		var at := Vector3((i - 1.5) * SPACE, 0.07, 0.05)
@@ -32,11 +30,7 @@ func _ready() -> void:
 			var tick := box(Vector3(0.012 if mark % 3 == 0 else 0.006, long, 0.004), Vector3.ZERO, Lobby.BRASS)
 			tick.transform = Transform3D(Basis(Vector3.BACK, -TAU * mark / 12.0), at + Vector3(0, 0, 0.014)) \
 					* Transform3D(Basis.IDENTITY, Vector3(0, FACE - 0.018 - long / 2.0, 0))
-		if not PLACES[i].name.is_empty():
-			box(Vector3(0.42, 0.075, 0.006), Vector3(at.x, -0.36, 0.053), Lobby.BRASS)
-		else: # Two empty screw holes.
-			for side: float in [-1.0, 1.0]:
-				cylinder(0.004, 0.003, Vector3(at.x + side * 0.19, -0.36, 0.0505), Lobby.BLACK).rotation.x = PI / 2.0
+		box(Vector3(0.42, 0.075, 0.006), Vector3(at.x, -0.36, 0.053), Lobby.BRASS)
 	Lobby.merge(self)
 	for i: int in PLACES.size():
 		var at := Vector3((i - 1.5) * SPACE, 0.07, 0.066)
@@ -90,8 +84,6 @@ func _show() -> void:
 	var now := Time.get_unix_time_from_system()
 	for i: int in PLACES.size():
 		var time := seconds_at(PLACES[i], now)
-		if PLACES[i].name.is_empty():
-			time = fposmod(seconds_at(PLACES[0], 2.0 * _began - now), 86400.0)
 		_hands[i][0].rotation.z = -TAU * fmod(time / 43200.0, 1.0)
 		_hands[i][1].rotation.z = -TAU * fmod(time / 3600.0, 1.0)
 		_hands[i][2].rotation.z = -TAU * floorf(fmod(time, 60.0)) / 60.0

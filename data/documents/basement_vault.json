@@ -24,7 +24,7 @@
      "line": true
     },
     {
-     "text": "On the footings of the house that stood here before",
+     "text": "On the footings of an earlier house",
      "center": true
     }
    ]
@@ -61,7 +61,7 @@
      "gap": 8
     },
     {
-     "hand": "They were, too. Every one. All the letters said the same thing: Come and look.",
+     "hand": "Box holders, apply at the side door, 10 to 3, with your key.",
      "points": 46
     }
    ]
@@ -83,16 +83,16 @@
      "line": true
     },
     {
-     "text": "For nobody but myself, as I cannot keep figures in my head. They are three things I walk past every morning, in this order."
+     "text": "For my own use, as I do not remember figures. Each is on something I pass every morning, in this order."
     },
     {
-     "text": "First, the year on the cornerstone. The last two figures will do."
+     "text": "First, the year on the cornerstone. Use the last two figures."
     },
     {
-     "text": "Second, the peg where Ames hangs his hat."
+     "text": "Second, the number of the peg where Ames hangs his hat."
     },
     {
-     "text": "Third, my own box."
+     "text": "Third, the number of my own box."
     },
     {
      "gap": 6
@@ -101,7 +101,7 @@
      "text": "Turn to the first, back to the second, and back again to the third. Then let go and listen."
     },
     {
-     "hand": "Burn this.   H.V.",
+     "hand": "H.V.",
      "points": 54
     }
    ]
@@ -162,7 +162,7 @@
      "gap": 8
     },
     {
-     "small": "Both keys, always. The guard's first."
+     "small": "Two keys are needed. Use the guard's first."
     }
    ],
    [
@@ -224,13 +224,13 @@
      "line": true
     },
     {
-     "text": "Box 148 was let in 1888 and is paid by postal order each January. The orders are good."
+     "text": "Box 148 was let in 1888. The rent comes by postal order each January."
     },
     {
-     "text": "January 1930. The bank has failed. The order for 148 came as usual."
+     "text": "January 1930. The bank has closed. The order for 148 came as usual."
     },
     {
-     "hand": "There is no bank to pay. I put it in the box for him.   E.A.",
+     "hand": "Not cashed. Placed in the box.   E.A.",
      "points": 48
     }
    ]
@@ -269,7 +269,7 @@
      "gap": 10
     },
     {
-     "text": "A long line, to the stair. Everyone polite."
+     "text": "The line reached the stair by ten o'clock."
     }
    ],
    [
@@ -301,7 +301,7 @@
      "gap": 10
     },
     {
-     "text": "The $2.00 is Miss Tolliver's. She said somebody ought to put something in."
+     "text": "The $2.00 is Miss Tolliver's, paid into savings at noon."
     }
    ],
    [
@@ -333,10 +333,10 @@
      "gap": 10
     },
     {
-     "text": "The door is shut and the time lock wound for ninety hours. Mr. Vandermeer has gone to see about a boat."
+     "text": "The door is shut and the time lock wound for ninety hours. Mr. Vandermeer is away."
     },
     {
-     "hand": "Counted the vault through the door. You can hear it, if you know how two dollars sounds.   E.A.",
+     "hand": "Guard's key returned to Mr. Pike.   E.A.",
      "points": 46
     }
    ]
@@ -355,19 +355,19 @@
      "line": true
     },
     {
-     "text": "Nov 2, 1929. All quiet. Nobody has said I can stop."
+     "text": "Nov 2, 1929. All doors locked. I have had no notice, so I will keep on."
     },
     {
-     "text": "Nov 9. All quiet. Hat still on the peg. Mr. Ames has not been back for it."
+     "text": "Nov 9. All doors locked. Mr. Ames has not been back for his hat."
     },
     {
-     "text": "Dec 24. All quiet. Somebody left a pie on the night deposit."
+     "text": "Dec 24. All doors locked. A pie was left at the night deposit."
     },
     {
-     "text": "Mar 1, 1931. They are building over us. The new people kept the shaft. I asked why. It was cheaper, they said, and it was already the right size."
+     "text": "Mar 1, 1931. Building has started over us. The new owners are keeping the old shaft, because it is the right size for their elevator."
     },
     {
-     "text": "Mar 2. All quiet. Hung my key on the hook."
+     "text": "Mar 2. My last shift. I hung my key on the hook."
     }
    ]
   ]
@@ -400,12 +400,12 @@
        "4 %"
       ],
       [
-       "Corn",
-       "seasonal"
+       "School",
+       "3 %"
       ],
       [
-       "Harbor",
-       "as the tide"
+       "Six months",
+       "4 1/2 %"
       ]
      ],
      "points": 44
@@ -427,7 +427,7 @@
      "center": true
     },
     {
-     "text": "One to a room. Fifteen minutes. Scissors are counted.",
+     "text": "One person to a room, for fifteen minutes. Return the scissors.",
      "center": true
     }
    ]
@@ -443,7 +443,7 @@
   "pages": [
    [
     {
-     "hand": "Whoever is in number 7, that is a very long time to look at a box.",
+     "hand": "Number 7 has been taken since two o'clock. Please ask them to finish.",
      "points": 56
     }
    ]
@@ -465,10 +465,10 @@
      "text": "Edwin,"
     },
     {
-     "text": "The ticket is yours. The boat is the Margaret Dune, and she goes on Sunday."
+     "text": "The ticket is for you. The boat is the Margaret Dune, sailing on Sunday."
     },
     {
-     "text": "I took nothing that was not mine, and I am leaving the bank what it began with: one ear of corn, 1887. It has never dried out. Do not ask me how. My father told me not to ask his."
+     "text": "I took nothing that was not mine. The ear of corn was my father's, from the first harvest he sold in 1887. Please see that it stays with the bank."
     },
     {
      "hand": "Horace",
@@ -494,13 +494,6 @@
     },
     {
      "text": "Two dollars, deposited October 29. Interest at three and a half percent."
-    },
-    {
-     "gap": 6
-    },
-    {
-     "hand": "It comes to a good deal by now. Whoever is counting, take it upstairs and buy everybody lunch.",
-     "points": 52
     }
    ]
   ]
@@ -518,14 +511,10 @@
      "line": true
     },
     {
-     "text": "One postal order each January, from 1888. None is missing. The latest is from this year."
+     "text": "One postal order for each January from 1888. The latest is dated this year."
     },
     {
-     "text": "The sender's address is this building. The floor is given as one below the lowest."
-    },
-    {
-     "hand": "They are all in the same hand.",
-     "points": 52
+     "text": "The sender's address is this building, basement."
     }
    ]
   ]
@@ -560,8 +549,8 @@
        "3"
       ],
       [
-       "Opens for",
-       "anyone patient"
+       "Delivery",
+       "included"
       ]
      ]
     },
@@ -569,7 +558,7 @@
      "gap": 8
     },
     {
-     "text": "We were asked to leave no other way in. We were not asked about the wall."
+     "text": "The wall behind the boxes is ordinary brick. We advise steel plate."
     }
    ]
   ]
@@ -587,13 +576,13 @@
      "line": true
     },
     {
-     "text": "Consider the man who digs a cellar and finds a cellar."
+     "text": "When our church dug its cellar, the workmen found an older one under it."
     },
     {
-     "text": "Is he angry? He is not. He sweeps it."
+     "text": "Nobody in the parish knew whose it had been. We swept it and built on it."
     },
     {
-     "text": "Consider then that somebody swept it before him, and somebody will sweep it after, and that the broom is the same broom."
+     "text": "I ask you today to give thanks for the people who laid those stones, whose names we do not have."
     },
     {
      "hand": "Too short? Ask Mrs. L.",
@@ -617,15 +606,15 @@
      "points": 80
     },
     {
-     "hand": "It goes down more than up.",
+     "hand": "It has six floors and two cellars.",
      "points": 62
     },
     {
-     "hand": "This is me. This is Aunt. This is the one who lives at the bottom.",
+     "hand": "This is me. This is Aunt. This is the man downstairs.",
      "points": 56
     },
     {
-     "hand": "He is nice.",
+     "hand": "He does the furnace.",
      "points": 66
     }
    ]
@@ -647,10 +636,10 @@
      "line": true
     },
     {
-     "text": "One tuning fork. It is not A. It is the note the building makes when nobody is in it."
+     "text": "One tuning fork, A 435, the old pitch."
     },
     {
-     "text": "Hold it near the big door and they will both stop."
+     "text": "Use it for pianos too old to be tuned to 440."
     }
    ]
   ]
@@ -668,14 +657,10 @@
      "line": true
     },
     {
-     "text": "Received of the renter, one hundred seventy-one years' rent in advance, in coins not yet issued."
+     "text": "Received of the renter, one hundred seventy-one years' rent in advance, in cash."
     },
     {
-     "text": "Contents: one flashlight battery, one sandwich, wrapped, and a note reading: You will be hungry by now."
-    },
-    {
-     "hand": "The sandwich is fresh.   E.A.",
-     "points": 54
+     "text": "Contents: one flashlight battery and one sandwich, wrapped."
     }
    ]
   ]
@@ -756,7 +741,7 @@
    ],
    [
     {
-     "title": "The last page",
+     "title": "Names 138 to 147",
      "points": 48
     },
     {
@@ -883,12 +868,8 @@
      "line": true
     },
     {
-     "hand": "Counted 147 at supper. 148 at lights out. Counted again. Same.   W.P.",
+     "hand": "I counted 147 at supper and 148 at lights out. I will count again in the morning.   W.P.",
      "points": 50
-    },
-    {
-     "hand": "We made room.",
-     "points": 56
     }
    ]
   ]
@@ -904,7 +885,7 @@
   "pages": [
    [
     {
-     "title": "WE ARE ALL HERE",
+     "title": "SHELTER ROLL",
      "center": true,
      "points": 76
     },
@@ -932,27 +913,27 @@
      "line": true
     },
     {
-     "hand": "Oct 27. 9:40 PM. Door shut. Air good.",
+     "hand": "Oct 27. Door shut 9:40 PM. Air good.",
      "points": 44
     },
     {
-     "hand": "Oct 28. Crank 6 hrs. Air good.",
+     "hand": "Oct 28. Cranked 6 hrs. Air good.",
      "points": 44
     },
     {
-     "hand": "Oct 29. Crank 6 hrs. Radio says it is over. Mr. Pruitt says wait.",
+     "hand": "Oct 29. Cranked 6 hrs. The radio says it is over. Mr. Pruitt says to wait.",
      "points": 44
     },
     {
-     "hand": "Nov 1. Air good.",
+     "hand": "Nov 1. Cranked 6 hrs. Air good.",
      "points": 44
     },
     {
-     "hand": "Nov 2. Two knocks. Mr. Pruitt opened up. Everybody went to see.",
+     "hand": "Nov 2. Two knocks at noon. Mr. Pruitt opened up and everybody went out.",
      "points": 44
     },
     {
-     "hand": "Nov 3. Quiet. Crank 1 hr. Air good.",
+     "hand": "Nov 3. Cranked 1 hr. Air good.",
      "points": 44
     }
    ],
@@ -965,23 +946,23 @@
      "line": true
     },
     {
-     "hand": "Jan 1, 1963. Air good.",
+     "hand": "Jan 1, 1963. Cranked 1 hr. Air good.",
      "points": 44
     },
     {
-     "hand": "Jan 1, 1964. Air good. Oiled the bearing.",
+     "hand": "Jan 1, 1964. Oiled the bearing. Air good.",
      "points": 44
     },
     {
-     "hand": "Nov 9, 1965. Lights out all over. Not here.",
+     "hand": "Nov 9, 1965. City power failed. Cranked 4 hrs.",
      "points": 44
     },
     {
-     "hand": "Jul 20, 1969. Somebody is walking on the moon. Air good.",
+     "hand": "Jul 20, 1969. Cleaned the filter. Air good.",
      "points": 44
     },
     {
-     "hand": "Jan 1, 1974. Air good. New lamp by the door.",
+     "hand": "Jan 1, 1974. New lamp by the door. Air good.",
      "points": 44
     }
    ],
@@ -994,19 +975,19 @@
      "line": true
     },
     {
-     "hand": "Jul 13, 1977. Lights out again. Cranked 2 hrs for company.",
+     "hand": "Jul 13, 1977. City power failed. Cranked 2 hrs.",
      "points": 44
     },
     {
-     "hand": "Jan 1, 1984. Air good.",
+     "hand": "Jan 1, 1984. Cranked 1 hr. Air good.",
      "points": 44
     },
     {
-     "hand": "May 6, 1987. Men came with a ladder. They wrote down that nobody was here. I held the door for them.",
+     "hand": "May 6, 1987. Three inspectors came in by the hatch. Air good.",
      "points": 44
     },
     {
-     "hand": "Dec 31, 1999. Everyone is worried. I have seen worried. Air good.",
+     "hand": "Dec 31, 1999. Checked every lamp. Air good.",
      "points": 44
     }
    ],
@@ -1019,23 +1000,23 @@
      "line": true
     },
     {
-     "hand": "Air good.",
+     "hand": "Jan 1. Cranked 1 hr. Air good.",
      "points": 44
     },
     {
-     "hand": "Air good.",
+     "hand": "Apr 1. Cranked 1 hr. Air good.",
      "points": 44
     },
     {
-     "hand": "Air good. New ribbon on the vent.",
+     "hand": "Jul 1. New ribbon on the vent. Air good.",
      "points": 44
     },
     {
-     "hand": "Heard the elevator. Swept.",
+     "hand": "Oct 1. Oiled the bearing. Air good.",
      "points": 44
     },
     {
-     "hand": "Somebody is reading this. Air good.",
+     "hand": "Dec 31. Swept both streets. Air good.",
      "points": 44
     }
    ]
@@ -1060,10 +1041,10 @@
      "text": "Reached by ladder through the escape hatch, after cutting the outer cover."
     },
     {
-     "text": "The main door was dogged shut from the inside. So was the escape door. Both had been painted over, also from the inside, not recently."
+     "text": "The main door and the escape door were both dogged shut from the inside. The paint over the dogs is old and unbroken."
     },
     {
-     "text": "Beds made. Kettle on the range, warm. We put this down to the pipes."
+     "text": "Beds made. Kettle on the range warm, probably from the pipes beside it."
     },
     {
      "text": "Persons found: none."
@@ -1081,21 +1062,10 @@
      "text": "1. Remove from the list of public shelters."
     },
     {
-     "text": "2. Return the library books."
+     "text": "2. Return the library books to the branch on the avenue."
     },
     {
-     "text": "3. The day counter in the entry is correct. Find out who winds it."
-    },
-    {
-     "gap": 8
-    },
-    {
-     "hand": "It has no key.   D.R.",
-     "points": 54
-    },
-    {
-     "hand": "Four of us went down the ladder. Three came up. We were only ever three. Not putting that in.",
-     "points": 46
+     "text": "3. The day counter in the entry is correct. Find out who maintains it."
     }
    ]
   ]
@@ -1121,7 +1091,7 @@
      "line": true
     },
     {
-     "text": "1. Shoes in the bin.\n2. One minute each side.\n3. Hair twice.\n4. Do not hurry the person ahead.\n5. There is nobody behind you.",
+     "text": "1. Put your shoes in the bin.\n2. Wash one minute each side.\n3. Wash your hair twice.\n4. Take a clean towel.",
      "points": 44
     }
    ]
@@ -1158,12 +1128,12 @@
      "points": 72
     },
     {
-     "title": "W  E  A  R  E",
+     "title": "P  E  C  F  D",
      "center": true,
      "points": 50
     },
     {
-     "title": "S  T  I  L  L  H  E  R  E",
+     "title": "E  D  F  C  Z  P",
      "center": true,
      "points": 30
     }
@@ -1214,13 +1184,13 @@
      "gap": 8
     },
     {
-     "text": "Mrs. Tully says the bunk above hers is empty and turns over in the night."
+     "text": "Mrs. Tully says the empty bunk above hers creaks at night."
     },
     {
-     "text": "Listened to it. Heart sound, lungs clear."
+     "text": "Mr. Tully has tightened the bolts."
     },
     {
-     "hand": "The Yee boys want my stethoscope. They have found a door.",
+     "hand": "The Yee boys have asked to borrow my stethoscope.",
      "points": 48
     }
    ]
@@ -1236,7 +1206,7 @@
   "pages": [
    [
     {
-     "hand": "To the Yee boys: 1. You do not dig without asking. 2. That is a BANK. 3. Put the wall back. 4. Is there anything in it?   W. Pruitt",
+     "hand": "To the Yee boys: The room behind this wall belongs to the old bank. Stop digging and put the bricks back today.   W. Pruitt",
      "points": 56
     }
    ]
@@ -1254,7 +1224,7 @@
   "pages": [
    [
     {
-     "hand": "Numbers do not matter if you can hear. Take Doc's stethoscope. Go slow. It scrapes to fool you and drops once. Turn back at the drop.   A. Yee",
+     "hand": "You can open it without the numbers. Use the doctor's stethoscope and turn slowly. False stops scrape. The real one drops. Turn back at the drop.   A. Yee",
      "points": 52
     }
    ]
@@ -1276,17 +1246,17 @@
      "color": "e6ebe0"
     },
     {
-     "hand": "1. How many are we?",
+     "hand": "1. How many of us are here?",
      "points": 34,
      "color": "d8d27a"
     },
     {
-     "hand": "2. If one more comes, how many crackers each?",
+     "hand": "2. Share 882 crackers equally. How many each?",
      "points": 34,
      "color": "d8d27a"
     },
     {
-     "hand": "3. Draw the outside from memory.",
+     "hand": "3. Draw your street from memory.",
      "points": 34,
      "color": "d8d27a"
     }
@@ -1312,10 +1282,10 @@
      "text": "I will see if my bike is still there. I will have a peach."
     },
     {
-     "text": "The man who cranks at night is not coming. He said somebody has to stay. He said he has done it before, for the other people."
+     "text": "The man who cranks at night is not coming with us. He said he will stay and look after the air."
     },
     {
-     "hand": "Good. Which other people?   Mrs. O.",
+     "hand": "Good work. Do you mean Mr. Yee?   Mrs. O.",
      "points": 52,
      "color": "a03028"
     }
@@ -1355,8 +1325,8 @@
        "2"
       ],
       [
-       "Complaints",
-       "1"
+       "Coffee",
+       "1 cup"
       ]
      ],
      "points": 46
@@ -1385,15 +1355,15 @@
      "columns": [
       [
        "Crackers",
-       "plain"
+       "with jelly"
       ],
       [
-       "Crackers",
-       "warm"
+       "Beans",
+       "hot"
       ],
       [
-       "Crackers Pruitt",
-       "broken"
+       "Peaches",
+       "canned"
       ],
       [
        "Soup",
@@ -1406,7 +1376,7 @@
      "gap": 10
     },
     {
-     "hand": "Set one extra.",
+     "hand": "Second sitting 6:30",
      "points": 60,
      "color": "e0b050"
     }
@@ -1423,7 +1393,7 @@
   "pages": [
    [
     {
-     "hand": "Fill the kettle at the tap. Turn the knob. It will tell you when.   Mrs. P.",
+     "hand": "Fill the kettle at the tap and turn the knob. It whistles when it boils.   Mrs. P.",
      "points": 52
     }
    ]
@@ -1448,7 +1418,7 @@
      "columns": [
       [
        "550",
-       "Dance band. From where?"
+       "Dance band"
       ],
       [
        "640",
@@ -1456,7 +1426,7 @@
       ],
       [
        "890",
-       "The numbers"
+       "Numbers"
       ],
       [
        "1240",
@@ -1464,7 +1434,7 @@
       ],
       [
        "1480",
-       "Nobody. Press and talk."
+       "No station. Press and talk."
       ]
      ],
      "points": 34
@@ -1473,7 +1443,7 @@
      "line": true
     },
     {
-     "hand": "Tried 1480 again. It knew the bunk count.",
+     "hand": "Somebody answers on 1480. Find out where they are.",
      "points": 50
     }
    ]
@@ -1489,14 +1459,14 @@
   "pages": [
    [
     {
-     "title": "Starting her",
+     "title": "To start",
      "points": 46
     },
     {
      "line": true
     },
     {
-     "text": "1. Open the fuel.\n2. Prime until it pushes back. Three will do.\n3. Pull.\n4. If the building sighs, that is normal.",
+     "text": "1. Open the fuel.\n2. Prime it three times.\n3. Pull the cord.",
      "points": 36
     },
     {
@@ -1526,7 +1496,7 @@
      "line": true
     },
     {
-     "text": "Turn steadily. When the lamps are yellow, somebody can read. When they are white, somebody can sleep.",
+     "text": "Turn steadily until the lamps are white. Change over every twenty minutes.",
      "points": 40
     }
    ]
@@ -1553,7 +1523,7 @@
      "line": true
     },
     {
-     "text": "Door is dogged from inside. Paint over when dry.",
+     "text": "Door is dogged from inside. Look up the scope before opening.",
      "center": true
     }
    ]
@@ -1565,7 +1535,7 @@
   "pages": [
    [
     {
-     "title": "For Below",
+     "title": "O God, Our Help",
      "points": 54,
      "center": true
     },
@@ -1573,7 +1543,7 @@
      "line": true
     },
     {
-     "text": "How deep the house, how small the stair,\nHow many lamps are lit;\nAnd one we never counted there\nIs keeping all of it.",
+     "text": "O God, our help in ages past,\nOur hope for years to come,\nOur shelter from the stormy blast,\nAnd our eternal home.",
      "center": true,
      "points": 38
     },
@@ -1581,7 +1551,7 @@
      "gap": 10
     },
     {
-     "text": "The floor above is someone's sky,\nThe floor beneath, a door;\nAnd when we leave it, by and by,\nThere will be one floor more.",
+     "text": "Under the shadow of Thy throne\nThy saints have dwelt secure;\nSufficient is Thine arm alone,\nAnd our defense is sure.",
      "center": true,
      "points": 38
     }
@@ -1601,13 +1571,13 @@
      "line": true
     },
     {
-     "text": "We are upstairs now. It was all right up here the whole time. There was even mail."
+     "text": "We are upstairs now and everybody is well."
     },
     {
-     "text": "We left the crank as we found it: warm."
+     "text": "Please thank the man on the night crank. He is not on the roll, and we did not get his name."
     },
     {
-     "text": "Please tell the night man thank you. We never got his name. He was in the count, but not on the roll."
+     "text": "The gray blankets belong to Mrs. Zabel, 11-C. She would like them back."
     },
     {
      "hand": "H. Pruitt",

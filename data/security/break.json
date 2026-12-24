@@ -82,9 +82,7 @@
    "verb": "Eat",
    "gone": true,
    "lines": [
-    "Salt.",
-    "More salt.",
-    "The captain on the packet has turned around."
+    "The crackers are salty."
    ],
    "sound": "crunch",
    "metal": false,
@@ -172,9 +170,7 @@
    "verb": "Eat",
    "gone": true,
    "lines": [
-    "Peanuts, mostly.",
-    "One of these is a pebble. It has been painted.",
-    "Gone. You feel watched over."
+    "The nuts are roasted and salted."
    ],
    "sound": "crunch",
    "metal": false,
@@ -262,8 +258,7 @@
    "verb": "Eat",
    "gone": true,
    "lines": [
-    "Dark on one side.",
-    "Dark on both sides now."
+    "The bar is dark chocolate."
    ],
    "sound": "crunch",
    "metal": false,
@@ -351,8 +346,7 @@
    "verb": "Eat",
    "gone": true,
    "lines": [
-    "Mint. It is meant to last four hours.",
-    "Three hours and fifty-two minutes, to be exact."
+    "The gum tastes of mint."
    ],
    "sound": "crunch",
    "metal": false,
@@ -440,9 +434,7 @@
    "verb": "Eat",
    "gone": true,
    "lines": [
-    "A knot.",
-    "Another knot.",
-    "That last one was tied by hand."
+    "The pretzels are a little stale."
    ],
    "sound": "crunch",
    "metal": false,
@@ -545,9 +537,7 @@
    "verb": "Eat",
    "gone": true,
    "lines": [
-    "Egg. It says Tuesday, but not which.",
-    "It gets better toward the middle.",
-    "It was the right Tuesday."
+    "The sandwich has egg and mustard in it."
    ],
    "sound": "bite",
    "metal": false
@@ -622,16 +612,14 @@
    "verb": "Drink",
    "gone": true,
    "lines": [
-    "Cold, sweet, and slightly late.",
-    "It hums a little.",
-    "Empty. It still hums."
+    "The cola is cold."
    ],
    "sound": "slurp",
    "metal": true,
    "put": "security_break_flick"
   },
   "orange": {
-   "title": "Orange, Mostly",
+   "title": "Orange",
    "size": [
     0.066,
     0.12,
@@ -700,15 +688,14 @@
    "verb": "Drink",
    "gone": true,
    "lines": [
-    "Mostly.",
-    "This is the rest of it."
+    "The drink tastes of orange."
    ],
    "sound": "slurp",
    "metal": true,
    "put": "security_break_flick"
   },
   "tonic": {
-   "title": "Clear",
+   "title": "Tonic",
    "size": [
     0.066,
     0.12,
@@ -763,7 +750,7 @@
    ],
    "words": [
     {
-     "text": "CLEAR",
+     "text": "TONIC",
      "height": 0.013,
      "at": [
       0,
@@ -777,8 +764,7 @@
    "verb": "Drink",
    "gone": true,
    "lines": [
-    "Water, with an opinion.",
-    "It has changed its mind."
+    "The drink is tonic water."
    ],
    "sound": "slurp",
    "metal": true,
@@ -854,15 +840,14 @@
    "verb": "Drink",
    "gone": true,
    "lines": [
-    "You will be awake for this.",
-    "And for some time after."
+    "The coffee is strong and sweet."
    ],
    "sound": "slurp",
    "metal": true,
    "put": "security_break_flick"
   },
   "tepid": {
-   "title": "Tepid",
+   "title": "Lemon",
    "size": [
     0.066,
     0.12,
@@ -917,7 +902,7 @@
    ],
    "words": [
     {
-     "text": "TEPID",
+     "text": "LEMON",
      "height": 0.013,
      "at": [
       0,
@@ -931,8 +916,7 @@
    "verb": "Drink",
    "gone": true,
    "lines": [
-    "Exactly as sold.",
-    "Still exactly."
+    "The drink tastes of lemon."
    ],
    "sound": "slurp",
    "metal": true,
@@ -1008,8 +992,7 @@
    "verb": "Drink",
    "gone": true,
    "lines": [
-    "Soup.",
-    "Somebody's soup."
+    "The can has soup in it."
    ],
    "sound": "slurp",
    "metal": true,
@@ -1042,7 +1025,7 @@
    "put": "clink"
   },
   "mug_ivy": {
-   "title": "Mug marked IVY",
+   "title": "Mug marked VANCE",
    "size": [
     0.1,
     0.1,
@@ -1050,7 +1033,7 @@
    ],
    "boxes": [],
    "kind": "mug",
-   "mark": "IVY",
+   "mark": "VANCE",
    "color": "#f2efe4",
    "put": "clink"
   },
@@ -1149,9 +1132,7 @@
    "verb": "Eat",
    "gone": true,
    "lines": [
-    "Pepper stew. Okoro will know.",
-    "Okoro knows.",
-    "There is a camera in this refrigerator. It looked up."
+    "The tub has pepper stew in it."
    ],
    "sound": "bite",
    "metal": false
@@ -1246,9 +1227,7 @@
    "verb": "Eat",
    "gone": true,
    "lines": [
-    "Somebody left. This was for them.",
-    "The frosting says GOOD and then stops.",
-    "Whoever it was, they are still on the rota."
+    "The cake is chocolate with white frosting."
    ],
    "sound": "bite",
    "metal": false
@@ -1320,14 +1299,13 @@
    ],
    "verb": "Sniff",
    "lines": [
-    "Fine.",
-    "Still fine. The date on it is next year."
+    "The milk is fresh."
    ],
    "sound": "glug",
    "metal": false
   },
   "lunch_ivy": {
-   "title": "Bag marked IVY",
+   "title": "Bag marked VANCE",
    "size": [
     0.15,
     0.2,
@@ -1367,21 +1345,20 @@
    ],
    "words": [
     {
-     "text": "IVY",
-     "height": 0.04,
+     "text": "VANCE",
+     "height": 0.032,
      "at": [
       0,
       0.1,
       0.042
      ],
-     "color": "7a2a22",
+     "color": "25356b",
      "font": "hand"
     }
    ],
    "verb": "Look inside",
    "lines": [
-    "An orange, still warm from somewhere sunny.",
-    "Two oranges."
+    "There are two oranges in the bag."
    ],
    "sound": "paper_crumple",
    "metal": false
@@ -1438,9 +1415,7 @@
    ],
    "verb": "Take a cube",
    "lines": [
-    "One.",
-    "Two.",
-    "The Warden takes four. It is in the minutes."
+    "You eat a sugar cube."
    ],
    "sound": "crunch",
    "metal": false
@@ -1501,8 +1476,7 @@
    ],
    "verb": "Open",
    "lines": [
-    "Buttons and thread. It is always buttons and thread.",
-    "One biscuit, under the thread."
+    "The tin has buttons and thread in it."
    ],
    "sound": "lid"
   },
@@ -1560,8 +1534,7 @@
    ],
    "verb": "Open",
    "lines": [
-    "One bandage and a list of who had the others.",
-    "Your name is on the list, lower down, in pencil."
+    "The tin has bandages, tape and scissors in it."
    ],
    "sound": "lid"
   }
@@ -1664,7 +1637,7 @@
      0
     ]
    ],
-   "note": "A shelf for each watch. The third is colder than the others."
+   "note": "There is a shelf for each watch."
   },
   "cupboard_a": {
    "things": [
@@ -1687,7 +1660,7 @@
      0
     ]
    ],
-   "note": "Tea, more tea, and a jar of string."
+   "note": "The cupboard has boxes of tea and a jar of string."
   },
   "cupboard_b": {
    "things": [
@@ -1701,15 +1674,15 @@
      0
     ]
    ],
-   "note": "Forty paper filters, counted. There is a tally."
+   "note": "The cupboard has paper coffee filters in it."
   },
   "low": {
    "things": [],
-   "note": "Bleach, a sponge, and a bucket with the building's name on it."
+   "note": "The cupboard has bleach, a sponge and a bucket in it."
   },
   "low_b": {
    "things": [],
-   "note": "A spare kettle, in pieces. Each piece has an evidence tag."
+   "note": "The cupboard has a broken kettle in it."
   }
  },
  "machines": {

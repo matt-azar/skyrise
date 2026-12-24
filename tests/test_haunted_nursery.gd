@@ -145,8 +145,8 @@ func test_haunted_nursery_bathroom() -> void:
 	await wait_until(func() -> bool: return tub.level < 0.01, 20.0, "the tub to empty")
 	var mirror := _prop("NurseryBathMirror") as HauntedBathMirror
 	mirror.fog = 1.0
-	mirror.write("find")
 	mirror.wipe(Vector2(0.5, 0.5))
+	check(mirror._is_wiped, "the mirror is still fogged")
 	(_prop("NurseryBathToilet") as HauntedToilet).flush()
 	equal((_prop("NurseryBathToilet") as HauntedToilet).flushes, 1, "flushes")
 	var scale := _prop("NurseryBathScale")

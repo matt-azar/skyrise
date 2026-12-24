@@ -43,14 +43,6 @@ def white_room_attempts_think():
     return room(mix(0.9, (0.0, shape(hum, 0.25, 0.1), 1.0), (0.62, ring(660, [(1, 1, 0.3), (2, 0.3, 0.2)], 0.17), 0.7)), 0.7, 0.3)
 
 
-def white_room_attempts_ring():
-    """One ring, as described by somebody who had only read about it."""
-    t = times(1.5)
-    beat = 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 19 * t))
-    bell = sum(np.sin(2 * np.pi * f * t) * w for f, w in ((612, 1), (771, 0.8), (1224, 0.3)))
-    return room(np.concatenate([band(bell * beat, 300, 2600) * np.minimum(1, (1.5 - t) * 30), silence(0.4)]), 0.9, 0.3, 2600)
-
-
 def white_room_attempts_agreed():
     return room(mix(2.4, *[(i * 0.13, ring(hertz(n), GLASS, 1.8), 0.6) for i, n in enumerate((67, 74, 79, 83))]), 1.8, 0.4, 5000)
 

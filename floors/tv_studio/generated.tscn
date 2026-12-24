@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 204fef3c91be8fb3e4680ff5124d66e4 as d131c63ba7010f087f0c906255271be5
+; built from 2bce4f2c3e1d140df454f3c9138fe59f as 1f5f4a4ff3f28157ce6f6c7d0f311b61
 
 [ext_resource type="Material" path="res://art/materials/carpet.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/ceiling.tres" id="ext_2"]
@@ -6785,17 +6785,17 @@ transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.3420
 [node name="SignLamps" parent="Props" unique_id=663380758 instance=ExtResource("ext_96")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 6.05, 5.07)
 text = "LAMPS ARE HOT"
-line = "So is the railing under them"
+line = "Wear gloves"
 
 [node name="SignQuiet" parent="Props" unique_id=670024385 instance=ExtResource("ext_96")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.6, 5.95, 14.84)
 text = "WALK SOFTLY"
-line = "They can hear you on the air"
+line = "Microphones below"
 
 [node name="SignTools" parent="Props" unique_id=673373290 instance=ExtResource("ext_96")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4, 5.95, 14.84)
 text = "TETHER YOUR TOOLS"
-line = "Someone is always underneath"
+line = "People work below"
 
 [node name="WorkLamp1" parent="Props" unique_id=1254639238 instance=ExtResource("ext_429")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 6.25, 5.08)
@@ -7225,7 +7225,7 @@ right = true
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.42, 0, -12.9)
 length = 1.88
 high = 1.84
-card = "Back at six."
+card = "Return to wardrobe by 7."
 
 [node name="Console" parent="Props" unique_id=55497435 instance=ExtResource("ext_98")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.33, 0, -10.5)
@@ -7293,7 +7293,7 @@ transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9
 [node name="VanityFlowers" parent="Props" unique_id=1804379109 instance=ExtResource("ext_135")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 17.78, 0.76, -5.17)
 style = "lilies"
-card = "The card says: Good night, and thank you."
+card = "The card says: Congratulations on ten years. From all of us in Sales."
 
 [node name="Telegram" parent="Props" unique_id=370540473 instance=ExtResource("ext_13")]
 transform = Transform3D(-0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, -0.9975641, 17.05, 0.765, -5.3)
@@ -7354,7 +7354,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.4, 0, -10.2)
 
 [node name="WindowFlowers" parent="Props" unique_id=257942530 instance=ExtResource("ext_135")]
 transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 19.4, 0.525, -10.2)
-card = "Cut this morning. The water is still cold."
+card = "The card says: Get well soon. The camera crew."
 
 [node name="DressingScreen" parent="Props" unique_id=1339981735 instance=ExtResource("ext_113")]
 transform = Transform3D(0.7880108, 0, -0.6156615, 0, 1, 0, 0.6156615, 0, 0.7880108, 18.85, 0, -6.35)
@@ -7594,8 +7594,7 @@ text = "tv_news/guest_rules"
 
 [node name="NewsFrontPhone" parent="Props" unique_id=1055188136 instance=ExtResource("ext_273")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.35, 0.755, 4.05)
-calls = ["hold", "ivy"]
-waiting = "hold"
+calls = ["bakery"]
 shell = "#c9652a r0.35"
 
 [node name="NewsFrontLamp" parent="Props" unique_id=31823960 instance=ExtResource("ext_265")]
@@ -7689,12 +7688,12 @@ fixed = true
 
 [node name="NewsPoster1" parent="Props" unique_id=1120251379 instance=ExtResource("ext_276")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 1.5, 1.4)
-line = "At six. It has always been at six."
+line = "News, sports, weather. At six."
 
 [node name="NewsPoster2" parent="Props" unique_id=1120251380 instance=ExtResource("ext_276")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.28, 1.5, 1.4)
 title = "Soup With Marian"
-line = "Allow the onions longer."
+line = "Weekdays at noon."
 motif = "soup"
 ground = "#c79a3a"
 ink = "#14213d"
@@ -7702,26 +7701,26 @@ ink = "#14213d"
 [node name="NewsPoster3" parent="Props" unique_id=1120251381 instance=ExtResource("ext_276")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.36, 1.5, 1.4)
 title = "Captain Tugboat"
-line = "The boat is on its way."
+line = "Weekdays at four."
 motif = "boat"
 
 [node name="NewsPoster4" parent="Props" unique_id=1120251382 instance=ExtResource("ext_276")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.44, 1.5, 1.4)
 title = "Lamplighter"
-line = "She keeps the lights on."
+line = "A new drama. Tuesdays at nine."
 motif = "lamp"
 ground = "#2f6f73"
 
 [node name="NewsPoster5" parent="Props" unique_id=1120251383 instance=ExtResource("ext_276")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.52, 1.5, 1.4)
 title = "Quiz Tower"
-line = "Answer up."
+line = "Weekdays at five."
 motif = "tower"
 
 [node name="NewsPoster6" parent="Props" unique_id=1120251384 instance=ExtResource("ext_276")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.5, 1.4)
 title = "Good Night, City"
-line = "Stay with us."
+line = "Every night at eleven."
 motif = "city"
 ground = "#c9652a"
 
@@ -7754,38 +7753,38 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.9
 
 [node name="NewsStairPoster1" parent="Props" unique_id=1272963094 instance=ExtResource("ext_276")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.9, 1.45, -4.1)
-line = "At six. It has always been at six."
+line = "News, sports, weather. At six."
 
 [node name="NewsStairPoster2" parent="Props" unique_id=1272963095 instance=ExtResource("ext_276")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.9, 1.45, -3.1)
 title = "Doorman and Son"
-line = "They have never seen it."
+line = "Mondays at eight thirty."
 motif = "door"
 
 [node name="NewsStairPoster3" parent="Props" unique_id=1272963096 instance=ExtResource("ext_276")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.9, 1.45, -2.1)
 title = "Two on the Aisle"
-line = "They agree about the popcorn."
+line = "Film reviews at seven."
 motif = "seats"
 
 [node name="NewsStairPoster4" parent="Props" unique_id=1272963097 instance=ExtResource("ext_276")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.9, 1.45, -1.1)
-title = "Please Stand By"
-line = "Weekdays, 5:59."
+title = "First Cup"
+line = "Weekdays at six in the morning."
 motif = "clock"
 ground = "#2f6f73"
 
 [node name="NewsStairPoster5" parent="Props" unique_id=1272963098 instance=ExtResource("ext_276")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.9, 1.45, -0.1)
 title = "Lamplighter"
-line = "She keeps the lights on."
+line = "A new drama. Tuesdays at nine."
 motif = "lamp"
 ground = "#2f6f73"
 
 [node name="NewsStairPoster6" parent="Props" unique_id=1272963099 instance=ExtResource("ext_276")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.9, 1.45, 0.9)
 title = "Captain Tugboat"
-line = "The boat is on its way."
+line = "Weekdays at four."
 motif = "boat"
 
 [node name="NewsStairSign" parent="Props" unique_id=54634585 instance=ExtResource("ext_278")]
@@ -7811,7 +7810,6 @@ depth = 0.015
 
 [node name="NewsStairClock" parent="Props" unique_id=1784082836 instance=ExtResource("ext_255")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.9, 2, 4.35)
-city = "STAY WITH US"
 ink = "#14213d"
 
 [node name="NewsStairGlobe1" parent="Props" unique_id=1049215426 instance=ExtResource("ext_264")]
@@ -7850,7 +7848,7 @@ ink = "#14213d"
 [node name="NewsDesk1" parent="Props" unique_id=181663709 instance=ExtResource("ext_260")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -13.6)
 layout = "desk"
-files = ["tv_news/ivy_note", ""]
+files = ["tv_news/copy_note", ""]
 front = "wood"
 
 [node name="NewsChair1" parent="Props" unique_id=1663710621 instance=ExtResource("ext_253")]
@@ -7922,7 +7920,7 @@ transform = Transform3D(-0.9063078, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, -0.9
 [node name="NewsDesk9" parent="Props" unique_id=181663717 instance=ExtResource("ext_260")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, -9.5)
 layout = "desk"
-files = ["tv_news/ivy_note", ""]
+files = ["tv_news/copy_note", ""]
 front = "wood"
 
 [node name="NewsChair9" parent="Props" unique_id=1663710629 instance=ExtResource("ext_254")]
@@ -7936,7 +7934,7 @@ transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.939
 
 [node name="NewsPhone1" parent="Props" unique_id=25495216 instance=ExtResource("ext_272")]
 transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.99026805, -2.1, 0.742, -13.62)
-calls = ["window", "bakery", "dusk"]
+calls = ["window", "bakery"]
 
 [node name="NewsStack1" parent="Props" unique_id=156617548 instance=ExtResource("ext_287")]
 transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9945219, -1.78, 0.742, -13.55)
@@ -7968,7 +7966,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.18, 0.742, -13.52)
 
 [node name="NewsPhone2" parent="Props" unique_id=25495217 instance=ExtResource("ext_274")]
 transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.99026805, 4.72, 0.742, -13.6)
-calls = ["times", "field"]
+calls = ["field"]
 shell = "#2f6f73 r0.35"
 
 [node name="NewsLamp3" parent="Props" unique_id=191000962 instance=ExtResource("ext_265")]
@@ -8006,7 +8004,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.742, -11.6)
 
 [node name="NewsPhone3" parent="Props" unique_id=25495218 instance=ExtResource("ext_273")]
 transform = Transform3D(0.9945219, 0, -0.104528464, 0, 1, 0, 0.104528464, 0, 0.9945219, 1.18, 0.742, -11.55)
-calls = ["typewriter", "window", "ivy"]
+calls = ["typewriter", "window"]
 shell = "#c9652a r0.35"
 
 [node name="NewsTray3" parent="Props" unique_id=201086488 instance=ExtResource("ext_289")]
@@ -8044,7 +8042,7 @@ transform = Transform3D(0.90630776, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, 0.90
 
 [node name="NewsPhone4" parent="Props" unique_id=25495219 instance=ExtResource("ext_272")]
 transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.99026805, -2.1, 0.742, -9.48)
-calls = ["dusk", "field"]
+calls = ["field"]
 
 [node name="NewsStack4" parent="Props" unique_id=156617551 instance=ExtResource("ext_287")]
 transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, -3.04, 0.742, -9.52)
@@ -8153,18 +8151,18 @@ tags = ["A-F", "G-L", "LAMPS", "MISC"]
 [node name="NewsCabinet2" parent="Props" unique_id=1040861965 instance=ExtResource("ext_251")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.1, 0, -5.42)
 files = ["", "", "tv_news/file_1961", ""]
-tags = ["M-R", "S-V", "WINDOWS", "W-Z"]
+tags = ["M-R", "S-V", "BUILDING", "W-Z"]
 front = "#5b7b7c r0.45"
 
 [node name="NewsCabinet3" parent="Props" unique_id=1040861966 instance=ExtResource("ext_251")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.58, 0, -5.42)
 files = ["", "tv_news/file_plans", "", ""]
-tags = ["PLANS", "FLOORS", "1934-61", "NEXT YEAR"]
+tags = ["PLANS", "FLOORS", "1934-61", "1962-"]
 
 [node name="NewsCabinet4" parent="Props" unique_id=1040861967 instance=ExtResource("ext_251")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.06, 0, -5.42)
 files = ["tv_news/file_staff", "", "", ""]
-tags = ["NIGHT", "NIGHT", "NIGHT", "DAY"]
+tags = ["STAFF", "DAY", "NIGHT", "SPARE"]
 front = "#c9652a r0.45"
 
 [node name="NewsCopier" parent="Props" unique_id=1672550759 instance=ExtResource("ext_258")]
@@ -8245,7 +8243,7 @@ transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49
 
 [node name="NewsEditorPhone" parent="Props" unique_id=2028422278 instance=ExtResource("ext_272")]
 transform = Transform3D(-0.13917308, 0, -0.99026805, 0, 1, 0, 0.99026805, 0, -0.13917308, -6.6, 0.742, -12.75)
-calls = ["field", "hold"]
+calls = ["field"]
 
 [node name="NewsEditorRundown" parent="Props" unique_id=133868985 instance=ExtResource("ext_13")]
 transform = Transform3D(0.06975651, 0, -0.9975641, 0, 1, 0, 0.9975641, 0, 0.06975651, -6.75, 0.743, -13.25)
@@ -8259,7 +8257,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.35, 0.742, -13.05)
 
 [node name="NewsEditorNote" parent="Props" unique_id=386779554 instance=ExtResource("ext_13")]
 transform = Transform3D(-0.1736482, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, -0.1736482, -6.42, 0.743, -13.3)
-text = "tv_news/ivy_note"
+text = "tv_news/copy_note"
 
 [node name="NewsEditorVisitor" parent="Props" unique_id=541263324 instance=ExtResource("ext_253")]
 transform = Transform3D(0.20791166, 0, -0.9781476, 0, 1, 0, 0.9781476, 0, 0.20791166, -5.4, 0, -13.4)
@@ -8403,8 +8401,8 @@ back = "2"
 
 [node name="QuizPaddle4" parent="Props" unique_id=147009935 instance=ExtResource("ext_334")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.05, 4.475, 7.5)
-front = "5:59"
-back = "5:59"
+front = "A"
+back = "B"
 
 [node name="QuizPaddle5" parent="Props" unique_id=147009936 instance=ExtResource("ext_334")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.71, 4.475, 7.5)
@@ -8445,7 +8443,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.25, 4, 5.1)
 
 [node name="QuizPoster0" parent="Props" unique_id=713262046 instance=ExtResource("ext_339")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2, 1.35, 5.1)
-line = "WEEKNIGHTS, 5:59"
+line = "WEEKNIGHTS, 7:30"
 
 [node name="QuizPosterUp0" parent="Props" unique_id=1500815203 instance=ExtResource("ext_340")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.4, 5.35, 5.1)
@@ -8459,17 +8457,17 @@ line = "CONTESTANTS WANTED"
 
 [node name="QuizPosterUp1" parent="Props" unique_id=1500815204 instance=ExtResource("ext_338")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.2, 5.35, 5.1)
-title = "IVY"
-line = "CHAMPION, AGAIN"
+title = "PLAY ALONG"
+line = "FREE TICKETS AT THE DESK"
 
 [node name="QuizPoster2" parent="Props" unique_id=713262048 instance=ExtResource("ext_338")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 1.35, 5.1)
-title = "IVY"
-line = "CHAMPION, AGAIN"
+title = "PLAY ALONG"
+line = "FREE TICKETS AT THE DESK"
 
 [node name="QuizPosterUp2" parent="Props" unique_id=1500815205 instance=ExtResource("ext_339")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 5.35, 5.1)
-line = "WEEKNIGHTS, 5:59"
+line = "WEEKNIGHTS, 7:30"
 
 [node name="QuizEmblem" parent="Props" unique_id=1800692099 instance=ExtResource("ext_325")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.09, 4.5, 9.4)
@@ -8810,24 +8808,20 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.4
 [node name="Rack1" parent="Props" unique_id=1273474106 instance=ExtResource("ext_225")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.9, 4, -5.42)
 switches = ["AUDIO", "DELAY", "ECHO"]
-remarks = ["", "Seven seconds. Long enough to change your mind.", "echo"]
 
 [node name="Rack2" parent="Props" unique_id=1273474107 instance=ExtResource("ext_225")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.3, 4, -5.42)
-switches = ["SUNRISE", "SUNSET"]
-remarks = ["Nothing. It has been disconnected for years.", "It was already on."]
+switches = ["TOWER", "ROOF"]
 seed_value = 2.0
 
 [node name="Rack3" parent="Props" unique_id=1273474108 instance=ExtResource("ext_225")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.14, 4, -5.42)
 switches = ["LINE A", "LINE B", "LINE C"]
-remarks = ["", "", "Somebody is on this one, breathing out."]
 seed_value = 3.0
 
 [node name="Rack4" parent="Props" unique_id=1273474109 instance=ExtResource("ext_225")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.54, 4, -5.42)
-switches = ["STAND BY", "DO NOT"]
-remarks = ["", "You did, though."]
+switches = ["STAND BY", "SPARE"]
 seed_value = 4.0
 
 [node name="Scopes" parent="Props" unique_id=1264401941 instance=ExtResource("ext_226")]
@@ -8842,13 +8836,11 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.6,
 [node name="Rack5" parent="Props" unique_id=1273474110 instance=ExtResource("ext_225")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.5, 4, -5.42)
 switches = ["HOLD", "TINT"]
-remarks = ["The horizon stops rolling.", "The whole city goes a shade warmer."]
 seed_value = 5.0
 
 [node name="Rack6" parent="Props" unique_id=1273474111 instance=ExtResource("ext_225")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.1, 4, -5.42)
-switches = ["45", "46", "47"]
-remarks = ["", "", "There is no 47 on this board."]
+switches = ["45", "46", "SPARE"]
 seed_value = 6.0
 
 [node name="ControlDesk" parent="Props" unique_id=1018724240 instance=ExtResource("ext_221")]

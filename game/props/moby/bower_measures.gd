@@ -26,7 +26,6 @@ const PLACES: Dictionary[String, Array] = {
 var found: Array[String] = []
 
 var _rod: MeshInstance3D
-var _priests: Voice
 
 
 static func of(node: Node) -> MobyBowerMeasures:
@@ -46,14 +45,12 @@ func _ready() -> void:
 		handle("Measure " + String(PLACES[id][1]), size, PLACES[id][0], _measure.bind(id)).name = id.to_pascal_case()
 	_rod = MobyBower.add(self, "green/rod", MobyBower.sunny("leaf", self, {"glow": 1.6}))
 	_rod.hide()
-	_priests = Voice.add_to(self, Vector3(-4.0, 2.2, 0.0), -2.0)
-	_priests.earshot = 14.0
 
 
 func _measure(player: Player, id: String) -> void:
 	if not Hands.has(self, ROD):
 		sound("click", PLACES[id][0], -22.0, 0.7)
-		Captions.say(self, "You will want something to measure with. There are green rods growing by the west door.", 4.0)
+		Captions.say(self, "You need a green rod to measure with. They grow by the west door.", 4.0)
 		return
 	var at: Vector3 = PLACES[id][0]
 	_lay(at, to_local(player.global_position))
@@ -64,9 +61,7 @@ func _measure(player: Player, id: String) -> void:
 	found.append(id)
 	taken.emit(id)
 	fact("moby_bower_" + id)
-	if found.size() == 1:
-		get_tree().create_timer(6.5).timeout.connect(_object)
-	elif found.size() == ENOUGH:
+	if found.size() == ENOUGH:
 		get_tree().create_timer(6.5).timeout.connect(func() -> void: Pequod.enter(self, "bower"))
 
 
@@ -82,19 +77,6 @@ func _lay(at: Vector3, from: Vector3) -> void:
 	slide.tween_property(_rod, "position", _rod.position + (Vector3(0, 0.35, 0) if upright else Vector3(-0.35, 0, 0)), 0.9).set_trans(Tween.TRANS_SINE)
 	slide.tween_interval(3.5)
 	slide.tween_callback(_rod.hide)
-
-
-## The priests, whom nobody sees, object from their arrow-slit in the skull.
-func _object() -> void:
-	if not is_inside_tree() or MobyBower.away(self) > 14.0:
-		return
-	for id: String in ["priests", "quarrel_1", "quarrel_2", "quarrel_3"]:
-		if id != "priests":
-			sound("moby_bower_yardsticks", Vector3(-4.0, 1.9, 0), -7.0, randf_range(0.9, 1.1))
-		_priests.speak("moby_bower/" + id)
-		await get_tree().create_timer(_priests._left + 0.5).timeout
-		if not is_inside_tree():
-			return
 
 
 func capture() -> Dictionary:

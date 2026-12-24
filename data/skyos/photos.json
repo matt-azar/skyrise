@@ -1,59 +1,59 @@
 {
   "office": [
-    {"file": "party", "caption": "Holiday party on 12. What a turnout!", "date": "Dec 18"},
-    {"file": "meeting", "caption": "All of Halvorsen Tate in one picture, at last.", "date": "Sep 30"},
-    {"file": "open_plan", "caption": "Monday morning, everybody hard at work.", "date": "Oct 5"}
+    {"file": "party", "caption": "Tables set for the holiday party on 12.", "date": "Dec 18"},
+    {"file": "meeting", "caption": "The meeting room with the new table.", "date": "Sep 30"},
+    {"file": "open_plan", "caption": "The open plan after the new partitions went in.", "date": "Oct 5"}
   ],
   "everyone": [
     {"file": "sunset", "caption": "Sunset from level 30.", "date": "Oct 14, 6:20 PM"},
-    {"file": "sunset", "caption": "Sunrise from level 30, same window.", "date": "Oct 15, 6:20 AM"},
-    {"file": "street", "caption": "Rush hour.", "date": "Oct 16"}
+    {"file": "sunset", "caption": "The same view the next morning.", "date": "Oct 15, 6:20 AM"},
+    {"file": "street", "caption": "Park side, looking south.", "date": "Oct 16"}
   ],
   "accounts": [
-    {"file": "kitchen", "caption": "Lunch with the whole team.", "date": "Oct 7"}
+    {"file": "kitchen", "caption": "The new kitchen tables.", "date": "Oct 7"}
   ],
   "records": [
-    {"file": "kitchen", "caption": "Stanley's retirement lunch. He's the one on the left.", "date": "Oct 5"}
+    {"file": "kitchen", "caption": "The kitchen before Stanley's lunch.", "date": "Oct 5"}
   ],
   "planning": [
-    {"file": "airplane_view", "caption": "Looking down. Hector dared me.", "date": "Sep 22"},
-    {"file": "corner_door", "caption": "The new office. Can you spot what's different?", "date": "Oct 5"}
+    {"file": "airplane_view", "caption": "Window survey, east side.", "date": "Sep 22"},
+    {"file": "corner_door", "caption": "Vivian's new office, before the furniture.", "date": "Oct 5"}
   ],
   "building": [
-    {"file": "lobby", "caption": "The lobby on a good day.", "date": "Oct 2"},
-    {"file": "magazines", "caption": "The magazines, straightened.", "date": "Oct 9"}
+    {"file": "lobby", "caption": "The lobby after the floor was polished.", "date": "Oct 2"},
+    {"file": "magazines", "caption": "New magazines in the west wing.", "date": "Oct 9"}
   ],
   "security_desk": [
-    {"file": "elevator", "caption": "3:25. It opened as I walked past.", "date": "Oct 11"},
-    {"file": "cab", "caption": "Same night. The button was already lit.", "date": "Oct 11"}
+    {"file": "elevator", "caption": "Elevator 2 at 3:25. For the service company.", "date": "Oct 11"},
+    {"file": "cab", "caption": "Elevator 2, the button panel.", "date": "Oct 11"}
   ],
   "concierge": [
-    {"file": "elevator", "caption": "New lamps in the elevators. Very smart.", "date": "Aug 30"}
+    {"file": "elevator", "caption": "New lamps in the elevators.", "date": "Aug 30"}
   ],
   "reception": [
-    {"file": "corner", "caption": "Ms. Tate's office. She left the lamp on again.", "date": "Oct 13"}
+    {"file": "corner", "caption": "Ms. Halvorsen's office, for the insurance.", "date": "Oct 13"}
   ],
   "partners": [
-    {"file": "corner", "caption": "My office. Edmund took this one.", "date": "1996"},
+    {"file": "corner", "caption": "My office. Roland took this one.", "date": "1996"},
     {"file": "park", "caption": "The park, from upstairs.", "date": "Oct 5"}
   ],
   "carmody": [
-    {"file": "arcade", "caption": "Team night on 12. IVY won, whoever that is.", "date": "Sep 11"}
+    {"file": "arcade", "caption": "The arcade on 12. Team night, 7 PM.", "date": "Sep 11"}
   ],
   "marsh": [
-    {"file": "arcade", "caption": "Ask me about my high score.", "date": "Sep 11"}
+    {"file": "arcade", "caption": "The machines on 12.", "date": "Sep 11"}
   ],
   "moreau": [
-    {"file": "arcade", "caption": "Records beat Accounts. Somebody called IVY beat Records.", "date": "Sep 11"}
+    {"file": "arcade", "caption": "Team night. Records beat Accounts.", "date": "Sep 11"}
   ],
   "ferrante": [
-    {"file": "drawing", "caption": "From my niece. She says it's my window.", "date": "Oct 1"}
+    {"file": "drawing", "caption": "From my niece. The yellow window is mine.", "date": "Oct 1"}
   ],
   "desk_24": [
     {"file": "drawing", "caption": "", "date": ""}
   ],
   "ellery": [
-    {"file": "park", "caption": "I only took one picture of the park. There are eleven.", "date": "Oct 15"}
+    {"file": "park", "caption": "The park from the north corner.", "date": "Oct 15"}
   ],
   "guest": [
     {"file": "park", "caption": "", "date": ""}

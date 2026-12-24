@@ -92,7 +92,7 @@ func _use_door(player: Player) -> void:
 		return
 	var at := to_local(player.global_position)
 	if is_open and absf(at.x) < 0.85 and at.z >= 0.42 and at.z < 0.9:
-		Captions.say(self, "All the way in, or all the way out.")
+		Captions.say(self, "Step all the way in to use the cabinet.")
 		return
 	_turn(not is_open)
 	if not is_open: # Whatever was left inside goes on its own.

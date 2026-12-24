@@ -40,7 +40,6 @@ func _ready() -> void:
 			lines = PackedStringArray(["YOUR NAME", "HERE"])
 			_is_new = true
 		_show())
-	HauntedHouse.behind_back(self, 9.0, Vector3(0, 0.7, 0), _answer)
 	_show()
 
 
@@ -81,18 +80,11 @@ func _show() -> void:
 	_edge.text = said
 
 
-## Somebody else has a chisel.
-func _answer() -> void:
-	if not _is_new and not _station.in_use() and _under.text.is_empty():
-		_under.text = "Not yet"
-
-
 func capture() -> Variant:
-	return {"lines": lines.duplicate(), "is_new": _is_new, "under": _under.text}
+	return {"lines": lines.duplicate(), "is_new": _is_new}
 
 
 func restore(state: Variant) -> void:
 	lines = PackedStringArray(state.lines)
 	_is_new = state.is_new
-	_under.text = state.under
 	_show()

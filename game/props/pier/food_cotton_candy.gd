@@ -195,7 +195,7 @@ func _spin_sugar(delta: float) -> void:
 	if sugar <= 0.0:
 		sound("pier_food_switch", BOWL, -8.0, 0.65)
 		if _station.in_use():
-			Captions.say(self, "That's all the sugar. Get the last of it.", 3.0)
+			Captions.say(self, "The sugar has run out.", 3.0)
 
 
 func _wind_up(delta: float) -> void:
@@ -250,11 +250,11 @@ func _stop() -> void:
 	fact("pier_cotton_candy")
 	Hands.of(get_tree().get_first_node_in_group(&"player") as Player).take(serve(made))
 	var wide := made.across() * INCHES
-	var words_for := "It leans, but it's yours." if made.roundness() < 0.5 else "A nice round one."
+	var words_for := "It leans to one side." if made.roundness() < 0.5 else "It is nice and round."
 	if wide > best + 0.4:
 		best = wide
 		_write_board()
-		words_for += " %.0f inches, the biggest yet." % wide
+		words_for += " It is %.0f inches across, the biggest yet." % wide
 	Captions.say(self, words_for, 3.0)
 
 
@@ -269,5 +269,5 @@ static func serve(made: PierFoodFloss) -> Held:
 	PierFood.edible(held, "Eat", PierFoodFloss.BITES, "pier_food_floss", made.bite, func(player: Player) -> void:
 		made.finish()
 		held.title = "Paper cone"
-		Captions.say(player, "Nothing left but sticky fingers.", 2.5))
+		Captions.say(player, "Your fingers are sticky.", 2.5))
 	return held

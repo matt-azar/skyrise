@@ -1,7 +1,7 @@
 class_name HauntedLaneDoor
 extends HauntedProp
 ## The last front door on Merrow Lane, sixty-five floors up and underground. It
-## has a knocker, and somebody is in.
+## has a knocker, and a woman answers through the door.
 
 const LINES: Array[String] = ["one", "two", "three", "four"]
 
@@ -21,7 +21,7 @@ func _ready() -> void:
 	handle("Knock", Vector3(0.4, 0.5, 0.14), Vector3(0.2, 1.55, 0.16), func(_by: Player) -> void: knock())
 	handle("Try the door", Vector3(0.2, 0.3, 0.14), Vector3(0.6, 1.18, 0.16), func(_by: Player) -> void:
 		sound("bowling_locked", Vector3(0.6, 1.18, 0.1), -8.0)
-		Captions.say(self, "Locked, from the inside. There is no inside."))
+		Captions.say(self, "It is locked from the inside."))
 
 
 func knock() -> void:

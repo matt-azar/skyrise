@@ -1,6 +1,6 @@
 extends Prop
 ## The night deposit. As a chute in the wall it takes an envelope and lets it fall.
-## As the box below (`is_box`) it holds what fell, and one more.
+## As the box below (`is_box`) it holds what fell, and an older one.
 
 const DROPPED := "vault:night_deposits"
 
@@ -21,7 +21,7 @@ func _ready() -> void:
 	rounded(Vector3(0.62, 0.72, 0.05), 0.01, Vector3(0, 0, 0.025), "vault_bronze")
 	box(Vector3(0.44, 0.2, 0.012), Vector3(0, -0.06, 0.05), "#0b0a09 r0.9")
 	words("NIGHT DEPOSIT", 0.062, Vector3(0, 0.22, 0.053), Color("f0dcae"), "serif_bold")
-	words("Drop, and trust.", 0.034, Vector3(0, 0.14, 0.053), Color("f0dcae"), "serif")
+	words("Envelopes only", 0.034, Vector3(0, 0.14, 0.053), Color("f0dcae"), "serif")
 	_flap = pivot(Vector3(0, -0.17, 0.06))
 	rounded(Vector3(0.44, 0.2, 0.016), 0.005, Vector3(0, 0.1, 0), "hotel_brass", _flap)
 	tube([Vector3(-0.08, 0.15, 0.01), Vector3(-0.08, 0.15, 0.045), Vector3(0.08, 0.15, 0.045), Vector3(0.08, 0.15, 0.01)], 0.007, "hotel_brass", _flap)
@@ -32,7 +32,7 @@ func _drop(_player: Player) -> void:
 	var count := int(Facts.value(DROPPED, 0)) + 1
 	Facts.put(DROPPED, count)
 	sound("vault_chute", Vector3.ZERO, -2.0)
-	Captions.say(self, "It falls for a good deal longer than one floor." if count == 1 else "Down it goes. That makes %d." % count)
+	Captions.say(self, "You have dropped %d." % count)
 	var tween := create_tween()
 	tween.tween_property(_flap, "rotation:x", 1.0, 0.2)
 	tween.tween_interval(0.25)
@@ -54,7 +54,7 @@ func _build_box() -> void:
 	handle("Count the envelopes", Vector3(0.72, 0.5, 0.52), Vector3(0, 0.45, 0), func(_player: Player) -> void:
 		var count := int(Facts.value(DROPPED, 0))
 		sound("rustle", Vector3(0, 0.4, 0), -8.0)
-		Captions.say(self, "One envelope. It is addressed to the next person to look." if count == 0 else "You dropped %d. There are %d." % [count, count + 1]))
+		Captions.say(self, "There is one envelope." if count == 0 else "There are %d envelopes." % (count + 1)))
 
 
 func _show() -> void:

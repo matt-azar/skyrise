@@ -22,7 +22,7 @@ func _use(player: Player) -> void:
 	if hands.item != null and hands.item.id == StringName(item):
 		hands.discard()
 		sound(_noise(), Vector3.UP * high, -14.0, 0.95)
-		Captions.say(self, "Back where it was.")
+		Captions.say(self, "You put it back.")
 		return
 	hands.take(make(item))
 	sound(_noise(), Vector3.UP * high, -12.0, randf_range(0.95, 1.1))
@@ -52,7 +52,7 @@ static func make(id: String) -> Held:
 			bread.on_use = func(player: Player) -> void:
 				Sounds.play(player.camera, "bite", Vector3(0, -0.1, -0.3), -10.0)
 				Hands.of(player).discard()
-				Captions.say(player, "Good bread. Baked today.")
+				Captions.say(player, "Fresh white bread.")
 			return bread
 		"sheet":
 			var sheet := HotelFood.held("sheet", "Bed sheet", Vector3(0.36, 0.2, 0.3), Vector3(0.0, -0.34, -0.5))

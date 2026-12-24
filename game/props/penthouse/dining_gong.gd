@@ -1,5 +1,5 @@
 extends PenthouseKitchenProp
-## The dinner gong. When it has been struck, somebody pulls out Ivy's chair.
+## The dinner gong. When it has been struck, one chair is left a little way out.
 
 const CHAIRS := &"penthouse_ivys_chair"
 

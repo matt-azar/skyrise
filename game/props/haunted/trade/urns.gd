@@ -73,7 +73,7 @@ func _biscuit() -> Held:
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.9, 0, 0)), Vector3(0.18, -0.24, -0.45))
 	held.on_use = func(player: Player) -> void:
 		Sounds.play(player, "crunch", Vector3(0, 1.5, 0), -10.0)
-		Captions.say(player, "Ginger. About 1911.")
+		Captions.say(player, "A ginger biscuit, very stale.")
 		Hands.of(player).discard()
 	return held
 

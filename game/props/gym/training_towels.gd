@@ -96,7 +96,7 @@ static func _wipe(player: Player) -> void:
 			mark.queue_free()
 			gone += 1
 	if gone > 0:
-		Captions.say(player, "Cleaner than you found it.", 2.0)
+		Captions.say(player, "It is clean.", 2.0)
 
 
 static func _drops_look() -> StandardMaterial3D:

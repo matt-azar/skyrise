@@ -2,8 +2,8 @@ class_name HauntedVigil
 extends HauntedSleep
 ## The visitor's chair. Sit in it with the clock going and nearly at the hour,
 ## and Adelaide Merrow comes to sit in the other one. She talks, the light goes
-## down, the clock strikes, and she is at rest. Getting up early only makes her
-## sigh. It can always be started again.
+## down, the clock strikes, and she is at rest. Getting up early ends it, and
+## it can always be started again.
 
 const NEAR := 15.0 ## Minutes before the hour that are near enough.
 const GAP := 1.7
@@ -46,11 +46,11 @@ func _on_sat(_player: Player) -> void:
 	if home == null or time == null or stage != EMPTY:
 		return
 	if home.is_rested("adelaide"):
-		Captions.say(self, "The other chair is empty. It is a comfortable sort of empty.")
+		Captions.say(self, "The other chair is empty.")
 	elif not time.going:
-		Captions.say(self, "A chair drawn up to face another chair. Nothing ticks. The clock on the mantel has stopped.")
+		Captions.say(self, "The clock on the mantel has stopped.")
 	elif time.minutes_left() > NEAR:
-		Captions.say(self, "The other chair creaks, and thinks better of it. The hour is a long way off.")
+		Captions.say(self, "The clock is a long way from the hour.")
 	else:
 		_begin(time)
 
@@ -68,7 +68,6 @@ func _begin(time: HauntedSleepClock) -> void:
 	for line: String in LINES:
 		_whole += GAP + _length(line)
 	house().tell(&"vigil")
-	house().gutter(global_position, 7.0, 3.0)
 	_shade.to(0.46, 16.0)
 	get_tree().call_group(HauntedSleepFire.GROUP, &"burn_low", true)
 	her_chair().come(_whole * 0.6)
@@ -122,11 +121,11 @@ func _break_off(time: HauntedSleepClock) -> void:
 	_broken_off += 1
 	_voice.quiet()
 	her_chair().go(1.6)
-	Sounds.play(her_chair(), A + "sigh", Vector3(0, 1.1, 0), -4.0)
+	Sounds.play(her_chair(), A + "sigh", Vector3(0, 1.1, 0), -16.0)
 	_shade.to(0.0, 2.5)
 	get_tree().call_group(HauntedSleepFire.GROUP, &"burn_low", false)
 	time.held = false
-	time.set_hour(_from) # She can wait. She has had practice.
+	time.set_hour(_from)
 
 
 func _length(line: String) -> float:

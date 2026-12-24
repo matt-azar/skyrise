@@ -96,9 +96,9 @@ func _on_lay(player: Player) -> void:
 	elif laid:
 		laid = false
 		came = true
-		Captions.say(self, "You hang it up again. It weighs nothing.")
+		Captions.say(self, "You hang the wreath up again.")
 	else:
-		Captions.say(self, "A cloak folded by somebody who did not expect to need it. It is his birthday.")
+		Captions.say(self, "This is Cassius’s cloak, folded. “This is my birth-day; as this very day Was Cassius born.”")
 	_show()
 
 

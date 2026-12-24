@@ -7,27 +7,13 @@ signal woke
 
 enum { STRIPPED, MADE, DOWN }
 
-const GROUP := &"hotel_night" # Things with in_the_night() may stir meanwhile.
+const GROUP := &"hotel_beds"
 const TOP := 0.56 # Of the mattress.
-const DREAMS: Array[String] = [
-	"You dreamed of a corridor with one more door.",
-	"You dreamed that someone turned your pillow over.",
-	"You dreamed you were the one making the bed.",
-	"You dreamed the elevator came, and it was full of coats.",
-	"You dreamed of the lobby, and it was raining there.",
-	"You dreamed of a table laid for you. You were late.",
-	"You dreamed the telephone rang and it was you.",
-	"You dreamed of a floor between two floors.",
-	"You dreamed all the clocks agreed.",
-	"You dreamed this room, with the furniture the other way around.",
-]
 
 @export var room := ""
 @export var width := 1.5
 @export var state := MADE
 @export var cover := "hotel_velvet_green"
-## Chance of a dream line.
-@export var dreams := 0.6
 
 var asleep := false
 
@@ -43,6 +29,7 @@ var _sleeper: Player
 
 func _ready() -> void:
 	remember()
+	add_to_group(GROUP)
 	_cover = pivot(Vector3(0, TOP, 1.0))
 	# One meter long, from the foot toward the pillows. Scaling it draws it up.
 	_spread = part(HotelParts.shared("bed_cover %s %s" % [width, cover], func() -> Array:
@@ -145,10 +132,6 @@ func _on_sleep(player: Player) -> void:
 	closing.tween_property(dark, "color:a", 1.0, 1.6)
 	await closing.finished
 	await get_tree().create_timer(0.8, false).timeout
-	if randf() < dreams:
-		var dream := DREAMS[randi() % DREAMS.size()]
-		Captions.say(self, dream, 3.4)
-		await get_tree().create_timer(3.8, false).timeout
 	_pass_the_night()
 	await get_tree().create_timer(0.7, false).timeout
 	if _was_called():
@@ -162,16 +145,12 @@ func _on_sleep(player: Player) -> void:
 	woke.emit()
 
 
-## Time goes by unseen: one thing in the room may not be as it was.
 func _pass_the_night() -> void:
 	fact("hotel_slept")
 	var hotel := Hotel.of(self)
 	if hotel != null:
 		hotel.memory["nights"] = int(hotel.memory.get("nights", 0)) + 1
 		hotel.tell(&"slept", {"room": room})
-	var others := HotelParts.neighbors(self, GROUP)
-	if not others.is_empty() and randf() < 0.6:
-		others[randi() % others.size()].call(&"in_the_night")
 
 
 func _was_called() -> bool:
@@ -182,7 +161,7 @@ func _was_called() -> bool:
 	if not calls.has(room):
 		return false
 	calls.erase(room)
-	Captions.say(self, "The telephone is ringing. You asked for this.", 4.0)
+	Captions.say(self, "The telephone is ringing. It is your wake-up call.", 4.0)
 	hotel.tell(&"ring", {"to": room})
 	return true
 

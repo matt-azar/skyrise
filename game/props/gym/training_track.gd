@@ -13,7 +13,6 @@ const LENS_STEP := 0.55
 const SHOW_LAP := 3.5
 ## Seconds a lap the pace light can run, slowest first. 0 is off.
 const PACES: Array[float] = [0.0, 50.0, 40.0, 32.0, 27.5, 25.0]
-const LEG := 0.31 # Between two footfalls at a run.
 
 ## Seconds into the lap, or -1 while nobody runs.
 var clock := -1.0
@@ -25,8 +24,6 @@ var passed := 0
 var is_cut := false
 ## How far round the pace light is, or -1.
 var rabbit := -1.0
-## True while somebody runs half a lap behind.
-var followed := false
 
 var _boards: Array[GymBulbs] = []
 var _splits: Array[GymBulbs] = []
@@ -37,12 +34,6 @@ var _lenses: ShaderMaterial
 var _glow: OmniLight3D
 var _shown_for := 0.0
 var _idle := 0.0
-var _run := 0.0 # Meters since the last time somebody followed.
-var _next_follow := 95.0
-var _step_in := 0.0
-var _steps := 0
-var _stopping := false
-var _dice := RandomNumberGenerator.new()
 
 
 static func of(from: Node) -> GymTrack:
@@ -52,7 +43,6 @@ static func of(from: Node) -> GymTrack:
 func _ready() -> void:
 	add_to_group(GROUP)
 	remember()
-	_dice.seed = 64
 	var rubber := GymTrackPaint.banking()
 	part(rubber, Vector3.ZERO)
 	var ground := CollisionShape3D.new()
@@ -147,7 +137,6 @@ func _physics_process(delta: float) -> void:
 	if player == null:
 		if clock >= 0.0:
 			_stop()
-		followed = false
 		_was = Vector2.INF
 		set_physics_process(false)
 		return
@@ -157,7 +146,6 @@ func _physics_process(delta: float) -> void:
 		_move(_was, now, delta)
 	_was = now
 	_run_rabbit(delta)
-	_follow(player, now, delta)
 
 
 ## One step of the player, on the plan.
@@ -209,7 +197,7 @@ func _cross() -> void:
 		fact("gym_track_lap")
 	elif clock >= 0.0 and passed > 0:
 		_shown_for = SHOW_LAP
-		Captions.say(self, "No lap. It counts all four corners, and only the track.")
+		Captions.say(self, "No lap. Pass all four corners and stay on the track.")
 		last_lap = NAN
 	else:
 		_shown_for = 0.0
@@ -263,32 +251,3 @@ func _show_rabbit() -> void:
 	_glow.visible = rabbit >= 0.0
 	if rabbit >= 0.0:
 		_glow.position = GymTrackPath.at(rabbit, 0.3) + Vector3.UP * 0.22
-
-
-## Once in a while there is a second runner, always half a lap behind. They stop
-## when the player stops, one step late.
-func _follow(player: Player, now: Vector2, delta: float) -> void:
-	var pace_now := Vector2(player.velocity.x, player.velocity.z).length()
-	var is_running := pace_now > 2.0 and GymTrackPath.holds(now, 0.3) and player.station == null
-	if is_running:
-		_run += pace_now * delta
-		_stopping = false
-		if not followed and _run > _next_follow:
-			followed = true
-			_steps = 0
-	if not followed:
-		return
-	if not is_running and not _stopping:
-		_stopping = true
-		_step_in = LEG * 1.15
-	_step_in -= delta
-	if _step_in > 0.0:
-		return
-	_step_in = LEG * _dice.randf_range(0.96, 1.05) * clampf(Player.SPRINT_SPEED / maxf(pace_now, 2.0), 1.0, 1.7)
-	_steps += 1
-	var there := GymTrackPath.at(GymTrackPath.along_of(now) + GymTrackPath.LAP / 2.0, 0.4)
-	sound("step_hard_%d" % _dice.randi_range(0, 7), there, 7.0, 0.9)
-	if _stopping or _steps > 90:
-		followed = false
-		_run = 0.0
-		_next_follow = _dice.randf_range(190.0, 420.0)

@@ -9,13 +9,13 @@ var _clock := 0.0
 
 
 func _ready() -> void:
-	_offer("strawberry cake", Vector3(0.28, 0.13, 0.28), Vector3(-0.28, 0.935, 0), _cake.bind("#7a4a2c r0.9", "#c02838 r0.4"), "Chocolate and strawberries. Someone has been generous.")
-	_offer("carrot cake", Vector3(0.26, 0.14, 0.26), Vector3(-0.25, 0.35, 0), _cake.bind("#a86a34 r0.9", "#f2ead8 r0.7"), "Carrot cake. Sensible, by comparison.")
+	_offer("strawberry cake", Vector3(0.28, 0.13, 0.28), Vector3(-0.28, 0.935, 0), _cake.bind("#7a4a2c r0.9", "#c02838 r0.4"), "Chocolate cake with strawberries.")
+	_offer("carrot cake", Vector3(0.26, 0.14, 0.26), Vector3(-0.25, 0.35, 0), _cake.bind("#a86a34 r0.9", "#f2ead8 r0.7"), "Carrot cake with cream cheese icing.")
 	# Eclairs on a long dish.
 	rounded(Vector3(0.24, 0.012, 0.12), 0.005, Vector3(0.28, TOP + 0.006, 0.13), "hotel_china")
 	for i: int in 5:
 		_eclair(self, Vector3(0.2 + i * 0.04, TOP + 0.026, 0.13))
-	_offer("eclair", Vector3(0.26, 0.08, 0.13), Vector3(0.28, TOP + 0.04, 0.13), func(to: Node3D) -> void: _eclair(to, Vector3(0, 0.02, 0)), "Cold cream, and a shell that gives way politely.")
+	_offer("eclair", Vector3(0.26, 0.08, 0.13), Vector3(0.28, TOP + 0.04, 0.13), func(to: Node3D) -> void: _eclair(to, Vector3(0, 0.02, 0)), "Choux pastry with cold cream.")
 	# Macarons, piled up.
 	lathe([Vector2(0, 0), Vector2(0.05, 0), Vector2(0.075, 0.012), Vector2(0.075, 0.015), Vector2(0, 0.008)], Vector3(0.32, TOP, -0.12), "hotel_china")
 	var count := 0
@@ -24,7 +24,7 @@ func _ready() -> void:
 			var turn := TAU * i / float(ring[0]) + float(ring[2]) * 20.0
 			_macaron(self, Vector3(0.32 + cos(turn) * float(ring[1]), TOP + 0.02 + float(ring[2]), -0.12 + sin(turn) * float(ring[1])), count)
 			count += 1
-	_offer("macaron", Vector3(0.16, 0.12, 0.16), Vector3(0.32, TOP + 0.06, -0.12), func(to: Node3D) -> void: _macaron(to, Vector3(0, 0.02, 0), randi() % 4), "Gone in two bites. You take the crumbs too.")
+	_offer("macaron", Vector3(0.16, 0.12, 0.16), Vector3(0.32, TOP + 0.06, -0.12), func(to: Node3D) -> void: _macaron(to, Vector3(0, 0.02, 0), randi() % 4), "Almond, with a soft filling.")
 	# A jelly that wobbles.
 	lathe([Vector2(0, 0), Vector2(0.05, 0), Vector2(0.085, 0.01), Vector2(0.085, 0.013), Vector2(0, 0.008)], Vector3(0.03, TOP, 0), "hotel_china")
 	_jelly = pivot(Vector3(0.03, TOP + 0.01, 0))

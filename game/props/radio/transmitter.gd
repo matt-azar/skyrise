@@ -147,7 +147,7 @@ func throw_plate() -> void:
 
 func throw_breaker() -> void:
 	if not tripped:
-		Captions.say(self, "It is holding. Best to let it.")
+		Captions.say(self, "The breaker is already on.")
 		return
 	tripped = false
 	sound("radio_big_switch", BREAKER, -4.0, 1.25)
@@ -165,7 +165,7 @@ func trip() -> void:
 	if was_warm:
 		sound("radio_spin_down", Vector3(0, 1, 0.3), -10.0)
 	_set_air(false)
-	Captions.say(self, "The breaker lets go.")
+	Captions.say(self, "The breaker has tripped.")
 	_show()
 
 
@@ -393,7 +393,7 @@ func _make_panels() -> void:
 		BackRoomArt.write(canvas, "POWER", Vector2(180, 240), 28, ink)
 		BackRoomArt.write(canvas, "FAULT", Vector2(620, 240), 28, ink)
 		BackRoomArt.write(canvas, "MAIN BREAKER", Vector2(400, 610), 34, ink)
-		BackRoomArt.write(canvas, "HOLDS UNTIL IT DOESN'T", Vector2(400, 660), 22, ink, "sign_light"), 0.12)
+		BackRoomArt.write(canvas, "RESET BEFORE FILAMENTS", Vector2(400, 660), 22, ink, "sign_light"), 0.12)
 	BackRoomArt.add(self, Vector2i(1500, 32), Vector2(5.6, 0.12), Vector3(0, 2.14, FRONT + 0.003), func(canvas: Control) -> void:
 		canvas.draw_rect(Rect2(0, 0, 1500, 32), Color("1b3f41"))
 		for i: int in 5:

@@ -1,0 +1,34 @@
+{
+  "duck": {
+    "name": "card on the duck press", "style": "deco", "size": [0.16, 0.2],
+    "pages": [[
+      { "title": "Pressed duck", "center": true, "points": 56 }, { "line": true },
+      { "text": "1. Lift off the breasts. Put the carcass in the press and turn the wheel until it stops." }, { "text": "2. Pour the juice into the pan and light the lamp." },
+      { "text": "3. Add one or two measures of cognac. Stir until the sauce is dark and coats the spoon." }, { "text": "4. Spoon the sauce over the breasts and serve." }
+    ]]
+  },
+  "suzette": {
+    "name": "card on the crêpe trolley", "style": "deco", "size": [0.16, 0.2],
+    "pages": [[
+      { "title": "Crêpes Suzette", "center": true, "points": 56 }, { "line": true },
+      { "text": "1. Melt the sugar until it is amber, then add the butter." }, { "text": "2. Rub a lump of sugar on an orange and add it." }, { "text": "3. Lay in four crêpes." },
+      { "text": "4. Warm the liqueur in the small pan and pour it over. Tilt the large pan to the flame." }, { "text": "Keep the trolley away from the curtains." }
+    ]]
+  },
+  "cheese": {
+    "name": "card on the cheese trolley", "style": "deco", "size": [0.16, 0.2],
+    "pages": [[
+      { "title": "Cheese", "center": true, "points": 56 }, { "line": true },
+      { "text": "Cut three to five different cheeses. Start with the mildest and finish with the strongest." },
+      { "text": "Brillat-Savarin and goat cheese are the mildest. Roquefort, Livarot and Époisses are the strongest." }, { "text": "Use the right knife for each cheese." }
+    ]]
+  },
+  "sweets": {
+    "name": "card on the dessert trolley", "style": "letter", "size": [0.16, 0.2],
+    "pages": [[
+      { "title": "Desserts", "points": 48 },
+      { "text": "Chocolate cake, nine slices. The kitchen keeps one to taste." }, { "text": "Coffee éclairs, six." }, { "text": "Berry tart." }, { "text": "Floating island." },
+      { "text": "Please keep the glass covers closed." }, { "hand": "Bettine" }
+    ]]
+  }
+}

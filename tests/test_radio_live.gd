@@ -50,7 +50,7 @@ func test_theremin_follows_the_hands() -> void:
 	await wait_until(func() -> bool: return not tone.playing or tone.volume_db < -25.0, 2.0, "the theremin to fade")
 
 
-func test_tape_loop_layers_and_the_extra_note() -> void:
+func test_tape_loop_layers() -> void:
 	await _arrive()
 	var deck := _prop("LiveLoopDeck") as LiveLoopDeck
 	var vibes := _prop("LiveVibraphone") as LiveInstrument
@@ -72,11 +72,9 @@ func test_tape_loop_layers_and_the_extra_note() -> void:
 	deck.tap()
 	deck.tap()
 	equal(deck.layers.size(), 2, "layers after an empty one")
-	await wait_until(func() -> bool: return not deck.extra.is_empty(), 9.0, "a note nobody played")
-	equal(deck.extra[1], "vibes", "who played it")
 	var saved: Variant = JSON.parse_string(JSON.stringify(deck.capture()))
 	deck.erase()
-	check(deck.layers.is_empty() and deck.extra.is_empty() and not deck.is_processing(), "the tape was not erased")
+	check(deck.layers.is_empty() and not deck.is_processing(), "the tape was not erased")
 	deck.restore(saved)
 	equal(deck.state, LiveLoopDeck.State.STOPPED, "after loading")
 	deck.run()
@@ -97,9 +95,6 @@ func test_tape_loop_layers_and_the_extra_note() -> void:
 
 func test_live_room_things() -> void:
 	await _arrive()
-	var stool := _prop("LiveStoolFourth")
-	stool.call(&"spin", 2.0)
-	check(stool.call(&"is_turning"), "the stool is still")
 	var screen := _prop("LiveScreenA") as Node3D
 	var stood := screen.global_position
 	game.player.place(screen.to_global(Vector3(0, 0.02, -1.2)))
@@ -134,7 +129,7 @@ func test_lobby_book_phone_and_wheel() -> void:
 	equal(book.get(&"signed")[0][0], "Matt E", "the signature")
 	await _leave()
 	station.use(game.player)
-	equal(book.get(&"signed")[1][0], "Ivy", "who signed next")
+	equal((book.get(&"signed") as Array).size(), 1, "signatures after opening the book again")
 	await _leave()
 	var phone := _prop("LobbyPhone")
 	phone.call(&"ring")
@@ -158,7 +153,7 @@ func test_lobby_dial_awards_and_umbrella() -> void:
 	var station := _station(dial)
 	station.use(game.player)
 	dial.call(&"turn_by", 101.0 - float(dial.get(&"tuned")))
-	await wait_until(func() -> bool: return int(dial.get(&"playing")) == 4, 3.0, "Elevator 101")
+	await wait_until(func() -> bool: return int(dial.get(&"playing")) == 4, 3.0, "Easy 101")
 	check(absf(float(dial.get(&"tuned")) - 101.1) < 0.1, "the dial did not settle on the station")
 	await _leave()
 	equal(dial.get(&"playing"), -1, "playing after leaving")

@@ -47,7 +47,7 @@
       ],
       [
        "4",
-       "leave it",
+       "rest",
        "-"
       ]
      ]
@@ -56,13 +56,13 @@
      "gap": 16
     },
     {
-     "hand": "Let the last one ring. Somebody else has bar 4."
+     "hand": "Let the last chord ring through bar 4."
     },
     {
      "gap": 6
     },
     {
-     "small": "Then again, up an octave if you feel like it."
+     "small": "Second time, play it an octave up."
     }
    ]
   ]
@@ -124,11 +124,7 @@
      "gap": 16
     },
     {
-     "hand": "If you get lost, play A and look calm."
-    },
-    {
-     "hand": "That is what I do.  - bass",
-     "points": 42
+     "hand": "If you get lost, play A until bar 1 comes round."
     }
    ]
   ]
@@ -158,23 +154,23 @@
      "gap": 10
     },
     {
-     "text": "Come in on the second time around, from nowhere."
+     "text": "Come in on the second time around."
     },
     {
-     "text": "Hold E. Lean up to A. Fall off it slowly, the way you would leave a party."
+     "text": "Hold E. Slide up to A, then come down slowly."
     },
     {
      "gap": 14
     },
     {
-     "hand": "Too much hand. Think of your hand and then don't move it.",
+     "hand": "Move your hand less.",
      "points": 46
     },
     {
      "gap": 8
     },
     {
-     "small": "It hears people walking by. This is normal. It has also done it with the room empty."
+     "small": "It also picks up people walking past. Keep the space around it clear."
     }
    ]
   ]
@@ -207,22 +203,17 @@
      "text": "Bars 1 to 4: time."
     },
     {
-     "text": "Bars 5 to 8: time."
+     "text": "Bars 5 to 8: time, with cymbal."
     },
     {
-     "text": "Bars 9 to 200: time."
+     "text": "Repeat to the end."
     },
     {
      "gap": 14
     },
     {
-     "hand": "Who wrote this part?",
+     "hand": "Softer behind the theremin.",
      "points": 48
-    },
-    {
-     "hand": "Time.",
-     "points": 48,
-     "color": "a03028"
     }
    ]
   ]
@@ -247,13 +238,13 @@
      "text": "2. Small Hours, Big Coat"
     },
     {
-     "text": "3. (the slow one)"
+     "text": "3. The Coat Check Waltz"
     },
     {
-     "text": "4. Request from line 4"
+     "text": "4. Request"
     },
     {
-     "text": "5. Past the End, again, but as if we had never played it"
+     "text": "5. Past the End of the Dial"
     }
    ]
   ]
@@ -284,8 +275,8 @@
        "4"
       ],
       [
-       "Stools",
-       "4"
+       "Microphones",
+       "6"
       ],
       [
        "Start",
@@ -293,7 +284,7 @@
       ],
       [
        "End",
-       ""
+       "11:00 PM"
       ]
      ]
     },
@@ -301,22 +292,22 @@
      "gap": 8
     },
     {
-     "text": "Take 1. Good. Bass early."
+     "text": "Take 1. Bass early."
     },
     {
-     "text": "Take 2. Good. Phone rang."
+     "text": "Take 2. Good, but a phone rang."
     },
     {
-     "text": "Take 3. Very good. Four players on stage, five on the tape."
+     "text": "Take 3. Use this one. There are five players on the tape, so check for sound coming in from the library."
     },
     {
-     "text": "Take 4. Asked everyone to stay exactly where they are."
+     "text": "Take 4. Room tone, two minutes."
     },
     {
      "gap": 6
     },
     {
-     "hand": "Coffee, back in 5",
+     "hand": "Tapes to Tilley",
      "points": 46
     }
    ]
@@ -363,14 +354,14 @@
      "gap": 30
     },
     {
-     "text": "If you can hear us, you have gone a little too far. Stay there.",
+     "text": "108.3 is above the last number on most receivers. Turn the dial as far as it goes.",
      "center": true
     },
     {
      "gap": 40
     },
     {
-     "small": "Free. Take one. Someone has been refilling them.",
+     "small": "Free. Please take one.",
      "center": true
     }
    ],
@@ -385,7 +376,7 @@
      "columns": [
       [
        "6 PM",
-       "The News, Mostly"
+       "The News"
       ],
       [
        "7 PM",
@@ -393,7 +384,7 @@
       ],
       [
        "8 PM",
-       "Dream Traffic"
+       "Evening Traffic"
       ],
       [
        "9 PM",
@@ -405,23 +396,15 @@
       ],
       [
        "11 PM",
-       "Slow Weather"
+       "The Late Weather"
       ],
       [
        "Midnight",
        "Overnight with Del Marrow"
       ],
       [
-       "3:08",
-       "(hold for Ivy)"
-      ],
-      [
-       "3:09",
-       "Overnight, continued"
-      ],
-      [
-       "5 AM",
-       "The Late Late Breakfast"
+       "6 AM",
+       "Early Breakfast"
       ]
      ]
     },
@@ -429,7 +412,7 @@
      "gap": 8
     },
     {
-     "small": "Times are approximate. So are weeknights."
+     "small": "Times may change for live events."
     }
    ],
    [
@@ -443,25 +426,25 @@
      "text": "Saturday, 8 PM. The Hollow Hour."
     },
     {
-     "small": "Radio drama with doors, gravel and one coconut."
+     "small": "Radio drama from our own studio."
     },
     {
      "text": "Saturday, 10 PM. Hold the Dial."
     },
     {
-     "small": "The contest. We are looking for the next caller."
+     "small": "The listener contest."
     },
     {
      "text": "Sunday, 7 AM. Birds, Identified."
     },
     {
-     "small": "They are all the same bird."
+     "small": "Recordings of local birds, with notes."
     },
     {
-     "text": "Sunday, 9 PM. Nothing."
+     "text": "Sunday, 9 PM. Evening Office."
     },
     {
-     "small": "One hour of it, carefully recorded. Our most requested program."
+     "small": "Organ music from Saint Orrin's."
     }
    ],
    [
@@ -472,29 +455,22 @@
      "line": true
     },
     {
-     "text": "Letters to the Building"
+     "text": "Listeners' Letters"
     },
     {
-     "small": "You write to a floor. Sometimes it writes back."
+     "small": "Del reads your mail on the air. Write to Halflight, Floor 52."
     },
     {
-     "text": "The Other Weather"
+     "text": "In the Garden"
     },
     {
-     "small": "Conditions indoors, by room."
+     "small": "What to plant this month."
     },
     {
-     "text": "Ask Ivy"
+     "text": "Know Your Equipment"
     },
     {
-     "small": "Schedule to be announced. Host to be announced. Has been running for years."
-    },
-    {
-     "gap": 10
-    },
-    {
-     "hand": "Del says the 3:08 thing is not a typo. Leave it.",
-     "points": 44
+     "small": "How to set up a hi-fi at home."
     }
    ]
   ]
@@ -518,26 +494,16 @@
      "text": "1. Press the button to become a caller."
     },
     {
-     "text": "2. The winner is the caller after you."
+     "text": "2. Every thousandth caller wins a radio."
     },
     {
-     "text": "3. Employees may not enter. There are no employees, so everybody may."
+     "text": "3. Employees and their families may not enter."
     },
     {
-     "text": "4. The wheel is fair. We have asked it."
+     "text": "4. Any visitor may spin the wheel."
     },
     {
-     "text": "5. Prizes must be collected in person, by the person, as a person."
-    },
-    {
-     "text": "6. Ivy may not win again."
-    },
-    {
-     "gap": 6
-    },
-    {
-     "hand": "7. Ivy may win again.",
-     "points": 46
+     "text": "5. Prizes must be collected in person at the front desk."
     }
    ]
   ]
@@ -555,16 +521,16 @@
      "text": "Dear Halflight,"
     },
     {
-     "text": "I drive nights. Last winter your signal faded on the bridge and Del said, \"Hang on, we'll wait for you,\" and played nothing at all until I came out the other side."
+     "text": "I drive nights. Last winter your signal faded on the long bridge, and I lost the end of a record. It was a slow trumpet tune, at about 2:40 on the morning of January 9."
     },
     {
-     "text": "I have told people this and they say it was a coincidence. I have told them the exact length of the bridge."
+     "text": "Could you tell me the title? I have asked in two shops, and nobody knew it."
     },
     {
      "gap": 8
     },
     {
-     "text": "Thank you for waiting."
+     "text": "Thank you for the company."
     },
     {
      "hand": "Ruth",
@@ -619,19 +585,19 @@
      "text": "To whom it may concern:"
     },
     {
-     "text": "I wish to complain about the gap at 3:08 each morning. For one minute your station plays the sound of my own kitchen."
+     "text": "I wish to complain about the gap at 3:08 each morning. Your station goes silent for one minute, and I have to get up and see whether my set has failed."
     },
     {
-     "text": "I have checked. The clock in it is my clock. It is four minutes fast."
+     "text": "This has happened eleven times since August."
     },
     {
-     "text": "Please either stop, or tell me who is washing the cup."
+     "text": "Please repair the fault, or announce it."
     },
     {
      "gap": 6
     },
     {
-     "text": "Yours, H. Pell"
+     "text": "Yours, H. Dunmore"
     }
    ]
   ]
@@ -649,13 +615,13 @@
      "text": "Dear Miss Crane,"
     },
     {
-     "text": "My wife liked your weather. She said nobody else gave the rain credit for trying."
+     "text": "My wife liked your weather. She used to write the forecast on the kitchen calendar every night."
     },
     {
-     "text": "She passed in March. I leave you on in the kitchen while I do the dishes. Last Tuesday you said, \"Clearing by evening, Walter,\" and it did."
+     "text": "She died in March. I still write it down. Last Tuesday you said clear by evening, and it was."
     },
     {
-     "text": "I expect there are a lot of Walters."
+     "text": "If you send out signed pictures, I would like one."
     },
     {
      "gap": 8
@@ -680,10 +646,10 @@
      "text": "Sirs,"
     },
     {
-     "text": "Enclosed find plans for a radio that receives only programs you have not thought of yet."
+     "text": "Enclosed are plans for a pocket radio that runs on the heat of the hand."
     },
     {
-     "text": "It is an ordinary radio. I have simply glued the knob."
+     "text": "It works for about a minute at a time. A larger one should do better."
     },
     {
      "text": "I ask ten percent."
@@ -692,10 +658,10 @@
      "gap": 6
     },
     {
-     "text": "Dr. L. Amberley (self-awarded)"
+     "text": "Dr. L. Amberley"
     },
     {
-     "small": "Enclosure missing. So is the envelope's stamp. It was never mailed."
+     "small": "Enclosure missing."
     }
    ]
   ]
@@ -716,13 +682,13 @@
      "text": "Please play the one that goes up at the end."
     },
     {
-     "text": "You played it the night we met and the night we moved and I never caught the name."
+     "text": "You played it the night we met and the night we moved, and I never caught the name."
     },
     {
-     "text": "If you say the name please say it slowly. I have a pen this time."
+     "text": "Please say the title slowly. I will have a pen."
     },
     {
-     "text": "- J., 4th floor, across the street, lamp in window"
+     "text": "J., 4th floor, across the street"
     }
    ]
   ]
@@ -740,13 +706,13 @@
      "text": "Halflight,"
     },
     {
-     "text": "Keeper, North Sill Light. You are the only station out here after midnight. I flash the lamp on the beat. It is against regulations."
+     "text": "I am the keeper at North Sill Light. You are the only station I can get out here after midnight, and the signal is good except in fog."
     },
     {
-     "text": "Two ships have asked what I am signaling. I said jazz."
+     "text": "Could you give the time more often? The clock here runs slow in the cold."
     },
     {
-     "text": "Neither has left."
+     "text": "Two ships have asked what I listen to, and I gave them your frequency."
     },
     {
      "gap": 8
@@ -759,7 +725,7 @@
   ]
  },
  "mail_8": {
-  "name": "unopened letter",
+  "name": "letter from Edith",
   "style": "letter",
   "size": [
    0.19,
@@ -769,22 +735,22 @@
   "pages": [
    [
     {
-     "text": "You,"
+     "text": "Dear Halflight,"
     },
     {
-     "text": "Yes. Reading the mail at the front desk with your coat still on."
+     "text": "I enclose two dollars for a copy of The Coat Check Waltz. My local shop says it is out of print."
     },
     {
-     "text": "The others write to Del. I thought somebody should write to you. You have been walking around up there a long time, and you always put things back."
+     "text": "If you don't sell records, please give the money to the Christmas drive."
     },
     {
-     "text": "Stay for a song. The orange sofa is the good one."
+     "text": "Yours truly,"
     },
     {
      "gap": 8
     },
     {
-     "hand": "Ivy",
+     "hand": "Edith",
      "points": 60
     }
    ]

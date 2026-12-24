@@ -1,7 +1,7 @@
 class_name HauntedCorridorWatcher
 extends HauntedProp
-## Somebody at the window at the far end of the corridor, looking out. There is
-## nobody there by the time you arrive, except on the glass.
+## Somebody at the window at the far end of the corridor, looking out. It is
+## faint and rare, and gone before anybody arrives.
 
 const SEEN_FROM := 13.0
 const GONE_AT := 8.5
@@ -13,7 +13,7 @@ var is_away := false:
 			_ghost.fade(0.2)
 
 var _ghost: HauntedGhost
-var _rest := 0.0
+var _rest := 120.0
 
 
 func _ready() -> void:
@@ -26,7 +26,6 @@ func _ready() -> void:
 		var spot := rounded(Vector3(0.015, long, 0.002), 0.001, Vector3(sin(spread) * 0.07, cos(spread) * 0.07 + 0.01, 0), "#b8ffd8 r1 g0.8 a0.6", print_)
 		spot.rotation.z = -spread
 	rounded(Vector3(0.07, 0.065, 0.002), 0.001, Vector3(0, 0.005, 0), "#b8ffd8 r1 g0.8 a0.6", print_)
-	words("it is a nice view. i keep it for you.", 0.03, Vector3(0, -0.12, 0), Color("#b8ffd8"), "hand", print_)
 	HauntedVeil.over(print_)
 
 
@@ -39,7 +38,7 @@ func _process(delta: float) -> void:
 	if _ghost.presence > 0.0:
 		if away < GONE_AT:
 			_ghost.fade(1.2)
-			_rest = 40.0
+			_rest = 600.0
 	elif _rest <= 0.0 and away > SEEN_FROM and away < 42.0 and house.player_place() == "corridor":
 		_rest = 5.0
-		_ghost.appear(2.5, 0.75)
+		_ghost.appear(4.0, 0.3)

@@ -137,7 +137,9 @@ func test_phone_and_checkers() -> void:
 	_handle(table, "Checkers").use(game.player)
 	equal(int(table.get(&"played")), 1, "moves made")
 	table.call(&"restore", 27.0)
-	equal(int(table.get(&"played")), 28, "moves after the other one's turn")
+	equal(int(table.get(&"played")), 27, "moves remembered")
+	_handle(table, "Checkers").use(game.player)
+	equal(int(table.get(&"played")), 28, "moves at the end of the game")
 
 
 func test_every_keepers_prop_stands() -> void:

@@ -224,9 +224,6 @@ def haunted_parlor_bell(): return ring(2100, BELL, 1.4)
 def haunted_parlor_lever(): return mix(0.5, (0, shape(band(noise(0.2), 300, 1800), 0.04, 0.04), 0.35), (0.19, ring(520, METAL, 0.2), 0.6), (0.19, ring(180, WOOD, 0.15), 0.8))
 def haunted_parlor_slide(): return mix(0.6, (0, shape(band(noise(0.26), 900, 4500), 0.03, 0.04), 0.4), (0.26, ring(1250, METAL, 0.15), 0.5), (0.27, ring(600, WOOD, 0.1), 0.8))
 def haunted_parlor_tick(): return mix(0.12, (0, ring(1750, WOOD, 0.09), 1), (0, decay(band(noise(0.03), 1200, 6000), 0.008), 0.6))
-def haunted_parlor_scrape(): return shape(bowed(62, 0.16, 1.0)[: int(0.3 * RATE)] + band(noise(0.32), 1800, 7000)[: int(0.3 * RATE)] * 0.7, 0.01, 0.16)
-
-
 def haunted_parlor_bellows():
     n = 2.4
     return shape(band(noise(n), 180, 900) * np.sin(np.linspace(0, np.pi, int(n * RATE))) + band(noise(n), 900, 2600) * 0.08, 0.3, 0.8)
@@ -248,19 +245,6 @@ def loop_haunted_parlor_crackle():
     pops = [(dice.uniform(0, n - 0.1), decay(band(noise(0.03), 900, 6000), dice.uniform(0.002, 0.008)), dice.uniform(0.15, 1) ** 2) for _ in range(150)]
     turn = sum(np.where(np.abs(times(n) % 0.375 - 0.1) < 0.012, 1, 0) * band(noise(n), 300, 1800) for _ in range(1))
     return seamless(mix(n, *pops) + band(noise(n), 600, 4500) * 0.14 + turn * 0.25, 0.75)
-
-
-def haunted_parlor_applause():
-    """A small audience in gloves."""
-    n, claps = 5.5, []
-    for hand in range(11):
-        at, pace = dice.uniform(0.0, 0.7), dice.uniform(0.21, 0.29)
-        last = dice.uniform(3.2, 4.9)
-        while at < last:
-            claps.append((at, decay(band(noise(0.09), 180, dice.uniform(700, 1300)), 0.04), dice.uniform(0.4, 0.9)))
-            at += pace * dice.uniform(0.92, 1.08)
-    x = mix(n, *claps)
-    return room(x * np.interp(times(n)[: len(x)], [0, 0.8, 3.0, n], [0.5, 1, 0.9, 0.2]), 0.7, 0.35, 2000)
 
 
 def main():

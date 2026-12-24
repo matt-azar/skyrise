@@ -1,22 +1,22 @@
 extends Prop
-## Confiscated things, each with a tag. All of them still work.
+## Confiscated things, each with a tag and all in working order.
 
 const LOW := 0.65
 const MIDDLE := 1.08
 const HIGH := 1.52
-## Name, what its tag says, where it stands, sound, loudness and pitch.
+## Name, what the tag says, where it stands, sound, loudness and pitch.
 const THINGS: Array[Array] = [
-	["yo-yo", "1. Yo-yo. It has kept its string.", Vector3(-0.7, HIGH, 0.05), "whoosh", 0.0, 1.0],
-	["kazoo", "2. Kazoo. Confiscated in the middle of a phrase.", Vector3(-0.22, HIGH, 0.05), "security_warden_kazoo", -10.0, 1.0],
-	["clockwork teeth", "3. Teeth. They stopped when they were asked to.", Vector3(0.24, HIGH, 0.05), "security_warden_teeth", -10.0, 1.0],
+	["yo-yo", "1. Yo-yo. Taken on level 30.", Vector3(-0.7, HIGH, 0.05), "whoosh", 0.0, 1.0],
+	["kazoo", "2. Kazoo. Taken on level 52.", Vector3(-0.22, HIGH, 0.05), "security_warden_kazoo", -10.0, 1.0],
+	["clockwork teeth", "3. Clockwork teeth. Taken on level 16.", Vector3(0.24, HIGH, 0.05), "security_warden_teeth", -10.0, 1.0],
 	["pocket oracle", "", Vector3(0.7, HIGH, 0.05), "click", -10.0, 0.7],
-	["laughing bag", "5. Laughing bag. The battery is older than the joke.", Vector3(-0.7, MIDDLE, 0.05), "security_warden_laugh", -10.0, 1.0],
-	["mustache", "6. Mustache. Taken from a portrait. The portrait has not asked for it back.", Vector3(-0.22, MIDDLE, 0.05), "", -10.0, 1.0],
-	["snow globe", "7. Snow globe. It is this building. It snows on level 50 only.", Vector3(0.24, MIDDLE, 0.05), "security_warden_wind", -26.0, 1.8],
-	["rubber duck", "8. Duck. It was facing the camera. It still is.", Vector3(0.7, MIDDLE, 0.05), "mall_squeak_1", -8.0, 1.2],
+	["laughing bag", "5. Laughing bag. Taken on level 1.", Vector3(-0.7, MIDDLE, 0.05), "security_warden_laugh", -10.0, 1.0],
+	["mustache", "6. Mustache. Taken off a portrait on level 6.", Vector3(-0.22, MIDDLE, 0.05), "", -10.0, 1.0],
+	["snow globe", "7. Snow globe. No owner found.", Vector3(0.24, MIDDLE, 0.05), "security_warden_wind", -26.0, 1.8],
+	["rubber duck", "8. Rubber duck. Taken on level 19.", Vector3(0.7, MIDDLE, 0.05), "mall_squeak_1", -8.0, 1.2],
 ]
-const ANSWERS: Array[String] = ["The oracle says: YES, BUT QUIETLY.", "The oracle says: ASK THE CHAIR.", "The oracle says: SOMEBODY KNOWS.",
-	"The oracle says: NOT FROM THIS ANGLE.", "The oracle says: LOOK UP.", "The oracle says: IT IS YOUR MOVE."]
+const ANSWERS: Array[String] = ["The oracle says: YES.", "The oracle says: NO.", "The oracle says: PROBABLY.",
+	"The oracle says: PROBABLY NOT.", "The oracle says: NOT THIS YEAR.", "The oracle says: ASK AGAIN LATER."]
 
 var asked := 0
 
@@ -34,7 +34,7 @@ func _ready() -> void:
 	card.rotation.x = -0.35
 	box(Vector3(0.3, 0.13, 0.002), Vector3(0, 0.066, 0), "#e8d9b0 r0.9", card)
 	words("RESERVED", 0.05, Vector3(0, 0.085, 0.002), Color("a5402c"), "typed", card)
-	words("for the next visitor", 0.024, Vector3(0, 0.04, 0.002), Color("3a2c20"), "typed", card)
+	words("for an exhibit", 0.024, Vector3(0, 0.04, 0.002), Color("3a2c20"), "typed", card)
 	for i: int in THINGS.size():
 		var at: Vector3 = THINGS[i][2]
 		var thing := pivot(at)

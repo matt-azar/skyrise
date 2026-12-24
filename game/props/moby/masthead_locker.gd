@@ -3,7 +3,7 @@ extends Prop
 ## "Oh! the sail-needles are in the green locker!" says Captain Bildad on the way out. They are.
 
 const DRAWERS := 3
-const SAID: Array[String] = ["Fids, prickers and beeswax.", "Twine, by the pound. Every end saved.", "The sail-needles. He was right."]
+const SAID: Array[String] = ["Fids, prickers and beeswax.", "Twine, by the pound.", "The sail-needles."]
 
 var open: Array[bool] = [false, false, false]
 

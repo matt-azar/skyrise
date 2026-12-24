@@ -74,16 +74,19 @@ func test_table_57_eats() -> void:
 	Hands.of(game.player).take(FoodCourt.tray("soup", 60))
 	table.call(&"_pressed", game.player)
 	equal(Hands.of(game.player).item, null, "in hand")
+	table.set(&"_wait", 1.0)
 	game.player.yaw = 0.0
 	await wait_until(func() -> bool: return table.get(&"_item") == null, 9.0, "the tray to go")
 	(_prop("CakeBox").find_children("*", "Interactable", true, false)[0] as Interactable).use(game.player)
 	_carries(&"birthday_cake")
 	var party := _prop("PartyTable")
 	party.call(&"_pressed", game.player)
+	check(not party.get(&"_lit"), "the candles lit themselves")
+	party.call(&"_pressed", game.player)
 	check(party.get(&"_lit"), "the candles are not lit")
 	party.call(&"_pressed", game.player)
 	check(not party.get(&"_lit"), "the candles are still lit")
-	await wait_until(func() -> bool: return Facts.has("food_court.birthday"), 5.0, "the thanks")
+	check(Facts.has("food_court.birthday"), "the birthday was not noted")
 
 
 func _arrive() -> void:

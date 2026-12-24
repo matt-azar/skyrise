@@ -2,32 +2,32 @@
   "recipes": {
     "name": "recipe cards", "style": "note", "size": [0.18, 0.13], "paper": "e4d8b4", "ink": "3a2a22",
     "pages": [
-      [{ "title": "Thirteen Soup", "points": 58 }, { "hand": "Light the range first. I have watched people forget.", "points": 40 }, { "hand": "Onions, barley, a bone. Never mind whose.", "points": 40 }, { "hand": "Season to taste. Whose taste, they will let you know.", "points": 40 }],
-      [{ "title": "Funeral Cake", "points": 58 }, { "hand": "Bake one. It will do for every year after.", "points": 40 }, { "hand": "When a slice is cut, look away politely.", "points": 40 }],
-      [{ "title": "Mourning Tea", "points": 58 }, { "hand": "Black. Kettle on, wait for the scream, pour.", "points": 40 }, { "hand": "Read the bottom of the cup before you wash it.", "points": 40 }],
-      [{ "title": "Birthday Candle", "points": 58 }, { "hand": "For P., eight years old, 1897. Not used.", "points": 40 }, { "hand": "I put it away behind the salt boxes. The green light knows which board.", "points": 40 }]
+      [{ "title": "Thirteen Soup", "points": 58 }, { "hand": "Light the range first.", "points": 40 }, { "hand": "Six onions, two pounds of barley, a beef bone, a gallon and a half of water.", "points": 40 }, { "hand": "Simmer three hours. Season to taste and send up in the tureen.", "points": 40 }],
+      [{ "title": "Funeral Cake", "points": 58 }, { "hand": "Two pounds of currants, one of raisins, ginger, black treacle, ten eggs.", "points": 40 }, { "hand": "Slow oven, five hours. Ice with black sugar. Cuts into eight.", "points": 40 }],
+      [{ "title": "Mourning Tea", "points": 58 }, { "hand": "One spoon for each person and one for the pot. No milk in the first week.", "points": 40 }, { "hand": "Stand it four minutes from the boil.", "points": 40 }],
+      [{ "title": "Birthday Candle", "points": 58 }, { "hand": "For P., eight years old, 1897. Not used.", "points": 40 }, { "hand": "I put it behind the loose board, at the back of the salt boxes. The board only shows by the green lantern.", "points": 40 }]
     ]
   },
   "rules": {
     "name": "kitchen rules", "style": "plaque", "size": [0.26, 0.34],
     "pages": [[
       { "title": "In This Kitchen", "center": true, "points": 50 }, { "line": true },
-      { "text": "1. Wash your hands, if you have hands." }, { "text": "2. Nobody goes up hungry. Nobody goes down hungry." }, { "text": "3. If a bell rings, someone wants something. If the room is empty, they want it more." },
-      { "text": "4. The table is laid for thirteen. I do not care what the Reverend says." }, { "small": "E. Tansy, Cook" }
+      { "text": "1. Wash your hands." }, { "text": "2. Staff eat at six, before the family." }, { "text": "3. Answer the bells in the order they ring." },
+      { "text": "4. The table is laid for thirteen." }, { "small": "E. Tansy, Cook" }
     ]]
   },
   "cat": {
     "name": "note about the cat", "style": "note", "size": [0.15, 0.13],
-    "pages": [[{ "hand": "The cat has milk from the icebox, in the saucer.", "points": 46 }, { "hand": "Don't wait to see it. It won't come while you look.", "points": 46 }]]
+    "pages": [[{ "hand": "The cat has milk from the icebox, in the saucer.", "points": 46 }, { "hand": "It is shy and will not come while you watch.", "points": 46 }]]
   },
   "garden": {
     "name": "note on the potting bench", "style": "letter", "size": [0.18, 0.24],
     "pages": [[
       { "title": "To whoever waters", "points": 46 },
-      { "text": "The brown ones are not dead. They are waiting to be asked. Give them a drink and come back." },
-      { "text": "The roses open for green light and shut for company." },
-      { "text": "Horace, in the corner, eats anything. Please do not let him eat the silver." },
-      { "text": "The statues are only shy." }, { "hand": "Mrs. T." }
+      { "text": "The brown plants are only dry. Water them from the rain barrel and leave them for an hour." },
+      { "text": "The black roses open under the green lantern." },
+      { "text": "The flytrap in the corner is called Horace. He can have scraps of meat or bread. Please keep the silver away from him." },
+      { "text": "The fountain valve is stiff and there has been no water since the main was shut." }, { "hand": "Mrs. T." }
     ]]
   }
 }

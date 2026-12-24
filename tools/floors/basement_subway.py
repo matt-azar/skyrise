@@ -158,7 +158,7 @@ for area in Area.all.values():
     props.append(area.place())
 props += basement_stairs(-7)
 
-wprops("subway", {**shapes.KINDS, **things.KINDS, **{"subway_set_" + a.id: a.prop() for a in Area.all.values()}})
+wprops("subway", {**shapes.KINDS, **things.KINDS, **{"subway_set_" + a.id: a.prop() for a in Area.all.values()}}, apart=True)
 basement_floor(
     "basement_subway", TOP, rooms, walls, props, lights, light_detail=0.75,
     stairs=[

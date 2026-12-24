@@ -5,10 +5,10 @@ extends Prop
 
 const PARTS: Array[String] = ["The liver", "The lungs", "The stomach", "The gut"]
 const SAID: Array[String] = [
-	"The liver. Smooth on the friendly side.",
-	"The lungs. Clear. It had nothing to say.",
-	"The stomach. Hay.",
-	"The gut. As long as a speech.",
+	"The liver is smooth, which is a good sign.",
+	"The lungs are clear, which is a good sign.",
+	"The stomach is full of hay.",
+	"The gut has no knots in it.",
 ]
 const PLACES: Array[Vector3] = [Vector3(-0.045, 0.94, 0.174), Vector3(-0.145, 0.99, 0.174), Vector3(0.075, 0.96, 0.174), Vector3(0.02, 0.885, 0.174)]
 const HOLLOW := Vector3(-0.055, 1.015, 0.172)
@@ -129,11 +129,10 @@ func _press(event: InputEvent) -> void:
 
 func _look() -> void:
 	if whole:
-		Captions.say(self, "The heart. It is warm, for clay.", 3.4)
-		sound("rome_caesar_heartbeat", Vector3(0, 0.95, 0.1), -6.0)
+		Captions.say(self, "The heart is in its place.", 3.4)
 	elif not _looked:
 		_looked = true
-		Captions.say(self, "A hollow the shape of a heart, and no heart.", 3.0)
+		Captions.say(self, "There is a hollow for the heart, but the heart is missing.", 3.0)
 		RomeCaesarHouse.omen(self, "heart", "No heart in it.")
 		await get_tree().create_timer(3.2, false).timeout
 		if is_inside_tree() and not _voice.is_speaking() and _station.in_use():
@@ -145,9 +144,9 @@ func _return_heart() -> void:
 	Hands.of(_station.player).discard()
 	whole = true
 	RomeCaesarHouse.memory(self)["heart"] = true
-	RomeCaesarHouse.omen(self, "heart", "One heart. Late.")
-	sound("rome_caesar_heartbeat", Vector3(0, 0.95, 0.1), -4.0)
-	Captions.say(self, "It fits. The chickens have started to eat.", 4.0)
+	RomeCaesarHouse.omen(self, "heart", "The heart is found.")
+	sound("rome_caesar_clay", Vector3(0, 0.95, 0.1), -10.0, 1.3)
+	Captions.say(self, "The heart fits. The chickens have started to eat.", 4.0)
 	fact("rome_heart_returned")
 	_choice = maxi(taken.find(false), 0)
 	_describe()

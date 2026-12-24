@@ -4,7 +4,7 @@ extends "res://game/props/mall/video/shop.gd"
 @export var star := "snail"
 @export var look := "acid"
 @export var words_on := "NIGHT OF THE\nPATIENT SNAIL"
-@export var under := "Coming to this shelf. Give it time."
+@export var under := "Coming to this shelf in March"
 
 var _board: Node3D
 var _tween: Tween

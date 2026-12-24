@@ -77,7 +77,7 @@ func _set_kettle(held: Held) -> void:
 func switch_to(now: bool) -> void:
 	if now and (_kettle == null or float(_kettle.data.water) < 0.1):
 		sound("security_break_pop", BASE, -6.0)
-		Captions.say(self, "There is no kettle on it." if _kettle == null else "The kettle is empty. It knows, and switches itself off.")
+		Captions.say(self, "There is no kettle on the base." if _kettle == null else "The kettle is empty. Fill it at the tap.")
 		return
 	on = now
 	sound("security_break_pop", BASE, -10.0, 1.1)
@@ -94,20 +94,18 @@ func _use_kettle(player: Player) -> void:
 			_set_kettle(hands.give())
 			_kettle.data["heat"] = 0.0
 		elif held == null:
-			_set_kettle(_make()) # It was left somewhere. Here it is.
-			Captions.say(self, "It is back on its base. You didn't see it move.")
+			_set_kettle(_make()) # The first one was left somewhere.
 	elif held is SecurityMug:
 		var mug := held as SecurityMug
 		if float(_kettle.data.heat) < 1.0:
-			Captions.say(self, "Not hot yet." if on else "The water is cold. Switch it on.")
+			Captions.say(self, "The water isn't hot yet." if on else "The water is cold. Switch the kettle on.")
 		elif float(_kettle.data.water) < 0.1:
-			Captions.say(self, "Empty.")
+			Captions.say(self, "The kettle is empty. Fill it at the tap.")
 		else:
 			_kettle.data["water"] = float(_kettle.data.water) - 0.2
 			sound("radio_pour", BASE, -6.0)
 			mug.pour_tea()
 			hands.describe()
-			Captions.say(self, "Tea. The bag is on a string, and the string is very long.")
 	else:
 		if on:
 			switch_to(false)
@@ -136,7 +134,7 @@ func _refresh() -> void:
 	var held := Hands.carried(self) if is_inside_tree() else null
 	_switch.prompt = "Switch the kettle off" if on else "Switch the kettle on"
 	if _kettle == null:
-		_body.prompt = "Put the kettle back" if held != null and held.id == &"kettle" else "Look for the kettle"
+		_body.prompt = "Put the kettle back" if held != null and held.id == &"kettle" else "Put the spare kettle on the base"
 	elif held is SecurityMug:
 		_body.prompt = "Make tea"
 	else:

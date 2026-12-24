@@ -51,7 +51,7 @@ func _wear(player: Player, which: int) -> void:
 	else:
 		wearing = which
 		sound("gym_hall_clip", _hung[which].position, -4.0)
-		player.hint_changed.emit("It has already been let out to your size")
+		player.hint_changed.emit("You put on a harness")
 		fact("gym_harness")
 	for i: int in 4:
 		_hung[i].visible = i != wearing

@@ -1,15 +1,15 @@
 extends Prop
 ## Sixteen jacks and five cords. Pick one jack, then another. Most routes do
-## little things to the station. One was penciled in by hand.
+## little things to the station.
 
 const FRONT := 0.26
 const PANEL := Vector3(0, 1.36, FRONT)
 const GAP := 0.118
 const ROW := 0.13
-const SOURCES: Array[String] = ["DECK A", "DECK B", "CART", "MIC", "PHONES", "NEWS", "LIBRARY", "52"]
-const PLACES: Array[String] = ["ON AIR", "MONITOR", "LOBBY", "DRAMA", "LINE 4", "SPARE", "GROUND", "?"]
+const SOURCES: Array[String] = ["DECK A", "DECK B", "CART", "MIC", "PHONES", "NEWS", "LIBRARY", "TONE"]
+const PLACES: Array[String] = ["ON AIR", "MONITOR", "LOBBY", "DRAMA", "LINE 4", "SPARE", "GROUND", "NEWSROOM"]
 const COLORS: Array[String] = ["#c8582c r0.5", "#1f6a6c r0.5", "#e0b050 r0.5", "#e8dcc0 r0.5", "#7a2a22 r0.5"]
-const FAR := {"LOBBY": Vector3(-7.5, 2.4, 6.6), "DRAMA": Vector3(4, 2.4, -5.4)}
+const FAR := {"LOBBY": Vector3(-7.5, 2.4, 6.6), "DRAMA": Vector3(4, 2.4, -5.4), "NEWSROOM": Vector3(-12, 2.4, -8)}
 const HOLDING := "[A] [D] [W] [S]  Choose a jack     [Space]  Plug in     [Q]  Let go"
 const IDLE := "[A] [D] [W] [S]  Choose a jack     [Space]  Take a cord     [Q]  Pull them all"
 
@@ -24,11 +24,9 @@ var _ring: MeshInstance3D
 var _strung: Node3D
 var _loose: Node3D
 var _speaker: RadioCopy
-var _voice: Voice
 var _lamp: StandardMaterial3D
 var _monitored := ""
 var _next := 0.0
-var _visits := 0
 
 
 func _ready() -> void:
@@ -48,7 +46,6 @@ func _ready() -> void:
 	_speaker.volume_db = -4.0
 	_speaker.position = Vector3(-0.32, 1.72, FRONT)
 	add_child(_speaker)
-	_voice = Voice.add_to(self, _speaker.position, -4.0)
 	_lamp = Blocks.paint("#4a2010 r0.3").duplicate() as StandardMaterial3D
 	_lamp.emission_enabled = true
 	_lamp.emission = Color("ffb04a")
@@ -99,7 +96,7 @@ func touch(jack: int) -> void:
 		_listen_in()
 	elif held < 0:
 		if cords.size() >= COLORS.size():
-			Captions.say(self, "Out of cords.")
+			Captions.say(self, "All five cords are in use.")
 			return
 		held = jack
 		sound("radio_patch_in", _at(jack), -6.0, 1.2)
@@ -154,15 +151,15 @@ func _connect(from: int, to: int) -> void:
 	fact("patch:%s-%s" % [label(from), label(to)])
 	if to < 8 or from >= 8: # Two sources, or two places.
 		sound("radio_patch_in", _at(to), -8.0, 0.55)
-		Captions.say(self, "They have nothing to say to each other.")
+		Captions.say(self, "Join a source in the top row to a place in the bottom row.")
 		return
 	match label(to):
 		"ON AIR":
 			_drop_out()
-		"LOBBY", "DRAMA":
+		"LOBBY", "DRAMA", "NEWSROOM":
 			_pop_far(FAR[label(to)])
 		"LINE 4":
-			_call_line_4()
+			Captions.say(self, "There is no signal on line 4.")
 		"GROUND":
 			sound("radio_plate_on", _at(to), -16.0, 1.6)
 		"SPARE":
@@ -194,13 +191,6 @@ func _pop_far(at: Vector3) -> void:
 		Sounds.play(floors.floor_root, "radio_patch_in", at, 6.0, 0.7)
 
 
-func _call_line_4() -> void:
-	sound("radio_far_phone", _speaker.position, -10.0)
-	await get_tree().create_timer(5.0, false).timeout
-	if _joined("LINE 4") != "":
-		_voice.speak("radio_waves/line_4")
-
-
 ## What is patched to a place in the bottom row, or "".
 func _joined(place: String) -> String:
 	var there := cord_in(8 + PLACES.find(place))
@@ -210,8 +200,6 @@ func _joined(place: String) -> String:
 ## Works out what the rack's own speaker should be playing.
 func _listen_in() -> void:
 	var wanted := _joined("MONITOR")
-	if _joined("?") == "52":
-		wanted = "?"
 	if wanted == _monitored:
 		return
 	_monitored = wanted
@@ -219,7 +207,6 @@ func _listen_in() -> void:
 	_speaker.stream = null
 	_speaker.pitch_scale = 1.0
 	_next = 0.0
-	_visits = 0
 	_lamp.emission_energy_multiplier = 0.0 if wanted.is_empty() else 2.5
 
 
@@ -241,20 +228,10 @@ func _process(delta: float) -> void:
 		"LIBRARY":
 			sound("page", _speaker.position, -10.0, randf_range(0.8, 1.0))
 			_next = randf_range(3.0, 8.0)
-		"52":
-			sound("step_hard_%d" % randi_range(0, 7), _speaker.position, -12.0, 0.8)
-			_next = randf_range(0.6, 0.8)
-		"?":
-			_visits += 1
-			if _visits % 3 == 0:
-				_voice.speak("radio_waves/room_52")
-				_next = 14.0
-				return
-			_speaker.stream = Sounds.stream("radio_other_room")
+		"TONE":
+			_speaker.stream = Sounds.stream("radio_tone")
 			_speaker.play()
-			if _station.in_use() or _visits == 1:
-				Captions.say(self, "A door. Someone crosses a hard floor and sits down.", 7.0)
-			_next = _speaker.stream.get_length() + 5.0
+			_next = _speaker.stream.get_length() + 1.0
 
 
 func _string_cords() -> void:
@@ -292,8 +269,7 @@ func _paint_panel(canvas: Control) -> void:
 		canvas.draw_circle(at, 14, Color("5e5a52"))
 		canvas.draw_circle(at, 8, Color("080706"))
 		var tag := at + Vector2(0, -56 if jack < 8 else 56)
-		var penciled := label(jack) in ["52", "?"]
-		canvas.draw_rect(Rect2(tag - Vector2(62, 19), Vector2(124, 38)), Color("efe6cc") if penciled else Color("d9cba6"))
-		BackRoomArt.write(canvas, label(jack), tag, 44 if penciled else 23, Color("55524c") if penciled else Color("2a201a"), "hand" if penciled else "sign")
+		canvas.draw_rect(Rect2(tag - Vector2(62, 19), Vector2(124, 38)), Color("d9cba6"))
+		BackRoomArt.write(canvas, label(jack), tag, 23, Color("2a201a"), "sign")
 	BackRoomArt.write(canvas, "SOURCES", Vector2(600, 30), 22, Color("d08a4a"), "round")
 	BackRoomArt.write(canvas, "PLACES", Vector2(600, 392), 22, Color("d08a4a"), "round")

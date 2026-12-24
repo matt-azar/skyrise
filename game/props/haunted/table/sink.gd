@@ -20,7 +20,7 @@ func _ready() -> void:
 	_handle = handle("Turn on the tap", Vector3(0.3, 0.34, 0.34), Vector3(0, 0.98, 0.2), _use)
 	handle("Wash your hands", Vector3(0.14, 0.1, 0.12), Vector3(0.46, 0.92, 0.3), func(_by: Player) -> void:
 		sound("hotel_splash" if running else "hotel_wipe", Vector3(0.4, 0.9, 0.3), -14.0)
-		Captions.say(self, "Clean. The soap is shaped like a lily." if running else "Turn on the tap first."))
+		Captions.say(self, "Your hands are clean." if running else "Turn on the tap first."))
 	set_process(false)
 
 
@@ -32,7 +32,7 @@ func _use(player: Player) -> void:
 		Hands.of(player).describe()
 		_run(true)
 		create_tween().tween_callback(_run.bind(false)).set_delay(1.6)
-		Captions.say(self, "Filled to the top.")
+		Captions.say(self, "It is full.")
 		return
 	_run(not running)
 

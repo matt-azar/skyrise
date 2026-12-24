@@ -353,7 +353,7 @@
     {"id": "s1_court_champions", "kind": "gym_court_banner_orange", "at": [-8.17, -12.1], "y": 4.75, "yaw": -90, "set": {"top": "CLUB CHAMPIONS", "big": "1975", "below": "BY ONE POINT"}, "storey": 1},
     {"id": "s1_court_runners_up", "kind": "gym_court_banner_orange", "at": [-8.17, -10.3], "y": 4.75, "yaw": -90, "set": {"top": "RUNNERS-UP", "big": "76 77", "below": "78 AND 79"}, "storey": 1},
     {"id": "s1_court_number_seven", "kind": "gym_court_banner_ink", "at": [-8.17, -8.5], "y": 4.75, "yaw": -90, "set": {"top": "RETIRED", "big": "7", "below": "D. MARROW"}, "storey": 1},
-    {"id": "s1_court_number", "kind": "gym_court_banner_ink", "at": [-8.17, -6.7], "y": 4.75, "yaw": -90, "set": {"top": "RETIRED", "big": "64", "below": ""}, "storey": 1},
+    {"id": "s1_court_number", "kind": "gym_court_banner_ink", "at": [-8.17, -6.7], "y": 4.75, "yaw": -90, "set": {"top": "RETIRED", "big": "23", "below": "P. BELLAMY"}, "storey": 1},
     {"id": "s1_court_scorebook", "kind": "document", "at": [-18.53, -0.72], "y": 0.744, "yaw": -90, "set": {"text": "gym_court/scorebook"}, "storey": 1},
     {"id": "s1_court_clipboard", "kind": "document", "at": [-18.55, 0.74], "y": 0.744, "yaw": -83, "set": {"text": "gym_court/clipboard"}, "storey": 1},
     {"id": "s1_court_tooth", "kind": "gym_court_tooth", "at": [-18.39, 0.44], "y": 0.74, "yaw": -100, "storey": 1},

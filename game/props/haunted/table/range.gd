@@ -1,7 +1,7 @@
 class_name HauntedRange
 extends HauntedFitted
 ## The kitchen range: a fire to light, a pot of soup that is never empty, a
-## kettle, and ten jars on the shelf beside it that all want to go in.
+## kettle, and ten jars of seasoning on the shelf beside it.
 
 const POT := Vector3(-0.62, 0.888, 0.5)
 const KETTLE := Vector3(0.0, 0.888, 0.5)
@@ -28,11 +28,8 @@ var _tureen: Node3D
 var _tureen_handle: Interactable
 var _kettle: Node3D
 var _heat := 0.0
-var _blue_for := 0.0
 var _jars: Array[Node3D] = []
 var _busy := false
-var _voice: Voice
-var _asked := false
 
 
 func _ready() -> void:
@@ -58,7 +55,6 @@ func _ready() -> void:
 	HauntedSupper.tureen(_tureen)
 	_tureen_handle = handle("", Vector3(0.36, 0.3, 0.32), TUREEN + Vector3(0, 0.15, 0), _use_tureen)
 	_add_jars()
-	_voice = Voice.add_to(self, Vector3(0.6, 1.5, 1.6))
 	set_lit(false)
 	HauntedSupper.when_restored(self, _refresh)
 	HauntedSupper.hear(self, func(_what: StringName, _about: Dictionary) -> void: _refresh())
@@ -108,10 +104,6 @@ func _process(delta: float) -> void:
 		_bubbles[i].scale = Vector3.ONE * maxf(swell if swell < 0.9 else 0.01, 0.01)
 	if lit:
 		_glow.light_energy = 0.9 + 0.08 * sin(beat * 8.3) + 0.06 * sin(beat * 3.1)
-	if _blue_for > 0.0:
-		_blue_for -= delta
-		if _blue_for <= 0.0:
-			_set_blue(false)
 
 
 # --- Ovens
@@ -126,7 +118,7 @@ func _add_ovens() -> void:
 		for side: float in [-1.0, 1.0]:
 			HotelFood.box(tray, Vector3(0.006, 0.004, 0.09), bun + Vector3(0, 0.036, 0), "#e8dcc0 r0.8").rotation.y = side * 0.78
 	handle("Take a bun", Vector3(0.44, 0.12, 0.34), Vector3(0, 0.05, 0), func(player: Player) -> void:
-		var bun := HauntedSupper.morsel("bun", "Hot cross bun", ["Warm. The oven was cold.", "Currants. Mostly currants.", "Gone. There are still six on the tray."])
+		var bun := HauntedSupper.morsel("bun", "Hot cross bun", ["The bun is warm.", "It has currants in it.", "That was the last bite."])
 		HotelFood.ball(bun, Vector3(0.11, 0.075, 0.1), Vector3(0, 0.035, 0), "#8a5a28 r0.7")
 		for side: float in [-1.0, 1.0]:
 			HotelFood.box(bun, Vector3(0.007, 0.004, 0.09), Vector3(0, 0.072, 0), "#e8dcc0 r0.8").rotation.y = side * 0.78
@@ -137,7 +129,7 @@ func _add_ovens() -> void:
 		rounded(Vector3(0.055, 0.05, 0.13), 0.022, Vector3(side * 0.045, 0.03, 0), "#14100e r0.25", shoes)
 		rounded(Vector3(0.05, 0.075, 0.055), 0.02, Vector3(side * 0.045, 0.055, -0.035), "#14100e r0.25", shoes)
 	handle("Look at the shoes", Vector3(0.3, 0.16, 0.26), Vector3(0, 0.06, 0), func(_by: Player) -> void:
-		Captions.say(self, "A small pair of shoes, put in to dry in 1897. Nearly done."), shoes)
+		Captions.say(self, "A child's pair of shoes, put in the oven to dry."), shoes)
 
 
 # --- Soup
@@ -169,7 +161,7 @@ func taste() -> void:
 	stir.tween_property(_soup, ^"rotation:y", _soup.rotation.y + 5.0, 2.2).set_trans(Tween.TRANS_SINE)
 	stir.parallel().tween_property(_ladle, ^"rotation:y", _ladle.rotation.y + TAU, 2.0).set_trans(Tween.TRANS_SINE)
 	sound("slurp", POT + Vector3.UP * 0.3, -10.0)
-	Captions.say(self, HauntedSupper.taste(self) if lit else "Cold. It needs a fire under it.")
+	Captions.say(self, HauntedSupper.taste(self) if lit else "The soup is cold. Light the range first.")
 
 
 func _use_tureen(player: Player) -> void:
@@ -186,7 +178,7 @@ func _use_tureen(player: Player) -> void:
 	sound("hotel_pour", POT + Vector3.UP * 0.2, -8.0, 0.8)
 	Hands.of(player).take(HauntedSupper.held(HauntedSupper.TUREEN))
 	_tureen.hide()
-	Captions.say(self, "Soup for thirteen, and the pot is no emptier. Take it through to the table.")
+	Captions.say(self, "Take the tureen through to the dining table.")
 
 
 func _refresh() -> void:
@@ -210,15 +202,12 @@ func _add_kettle() -> void:
 	_whistle = loop("loop_hotel_kettle", KETTLE + Vector3.UP * 0.2, -20.0, 12.0)
 	handle("Make a cup of tea", Vector3(0.3, 0.28, 0.28), KETTLE + Vector3.UP * 0.14, func(player: Player) -> void:
 		if _heat < 1.0:
-			Captions.say(self, "Not yet. It screams when it is ready." if lit else "Cold. Light the range first.")
+			Captions.say(self, "The water is not boiling yet. The kettle whistles when it is ready." if lit else "The kettle is cold. Light the range first.")
 			return
 		_heat = 0.2
 		sound("hotel_pour", KETTLE + Vector3.UP * 0.2, -10.0, 1.2)
-		var fortune: String = (HauntedSupper.data().tea as Array).pick_random()
-		Hands.of(player).take(HauntedSupper.drink("tea", "Cup of tea", "#3a1a0c r0.1", ["Black, and strong enough to stand up.", "It tastes of condolences.", fortune], fortune))
-		if not _asked and not HauntedSupper.is_served(self):
-			_asked = true
-			create_tween().tween_callback(_voice.speak.bind("haunted_table/tansy_kettle")).set_delay(2.0))
+		var end: Array = HauntedSupper.data().tea
+		Hands.of(player).take(HauntedSupper.drink("tea", "Cup of tea", "#3a1a0c r0.1", ["The tea is black and strong.", "It is still very hot.", end[0]], end[1])))
 
 
 # --- Seasonings
@@ -249,7 +238,7 @@ func season(i: int) -> void:
 	var home := jar.position
 	sound("aquarium_jar_twist", home, -14.0)
 	var over := POT + Vector3(0.14, 0.5, 0.05)
-	var trip := create_tween() # Nobody carries it.
+	var trip := create_tween()
 	trip.tween_property(jar, ^"position", home + Vector3(0, 0.12, 0.35), 0.4).set_trans(Tween.TRANS_SINE)
 	trip.tween_property(jar, ^"position", over, 0.9).set_trans(Tween.TRANS_SINE)
 	trip.tween_property(jar, ^"rotation:z", 2.3, 0.3)
@@ -261,54 +250,8 @@ func season(i: int) -> void:
 		var added := HauntedSupper.seasoned(self)
 		added[seasoning.id] = int(added.get(seasoning.id, 0)) + 1
 		_refresh()
-		Captions.say(self, seasoning.says)
-		_effect(String(seasoning.get("effect", ""))))
+		Captions.say(self, seasoning.says))
 	trip.tween_property(jar, ^"rotation:z", 0.0, 0.3)
 	trip.tween_property(jar, ^"position", home + Vector3(0, 0.12, 0.35), 0.8).set_trans(Tween.TRANS_SINE)
 	trip.tween_property(jar, ^"position", home, 0.4).set_trans(Tween.TRANS_SINE)
 	trip.tween_callback(func() -> void: _busy = false)
-
-
-func _effect(what: String) -> void:
-	var house := HauntedHouse.of(self)
-	match what:
-		"blue":
-			_set_blue(true)
-			_blue_for = 20.0
-		"thunder":
-			sound("foley_thunder", POT + Vector3.UP, -10.0)
-			if house != null:
-				house.gutter(global_position, 9.0, 1.6)
-			var rattle := create_tween()
-			for k: int in 8:
-				rattle.tween_property(_pot, ^"rotation:z", 0.03 * (1 if k % 2 else -1), 0.05)
-			rattle.tween_property(_pot, ^"rotation:z", 0.0, 0.05)
-		"laugh":
-			sound("haunted_table_giggle", Vector3(0, 3.6, 1.0), -14.0)
-		"bells":
-			HauntedSupper.tell(self, &"table_all_bells")
-		"moth":
-			_fly_moth()
-
-
-func _set_blue(now: bool) -> void:
-	for flame: HauntedFlame in _flames:
-		flame.cold = now
-	_glow.light_color = HauntedFlame.COLD if now else Color(1.0, 0.5, 0.2)
-
-
-func _fly_moth() -> void:
-	var moth := pivot(POT + Vector3.UP * 0.3)
-	var wings: Array[Node3D] = []
-	for side: float in [-1.0, 1.0]:
-		var wing := pivot(Vector3.ZERO, moth)
-		HotelFood.ball(wing, Vector3(0.05, 0.002, 0.036), Vector3(side * 0.027, 0, 0), "#a08c64 r1", 8)
-		wings.append(wing)
-	HotelFood.ball(moth, Vector3(0.01, 0.01, 0.03), Vector3.ZERO, "#5a4a30 r1", 8)
-	var trip := create_tween()
-	trip.tween_method(func(t: float) -> void:
-		moth.position = POT + Vector3(sin(t * 5.0) * 0.5 * t, 0.3 + t * 0.55 + 0.1 * sin(t * 17.0), 0.2 + 0.5 * t + 0.35 * sin(t * 7.0))
-		moth.rotation.y = t * 6.0
-		for i: int in 2:
-			wings[i].rotation.z = (1.0 if i == 0 else -1.0) * sin(t * 90.0), 0.0, 4.0, 8.0)
-	trip.tween_callback(moth.queue_free)

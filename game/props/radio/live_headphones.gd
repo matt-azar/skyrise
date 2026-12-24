@@ -1,5 +1,5 @@
 extends Prop
-## Headphones on their hooks. Hold one to an ear and the talkback is still on.
+## Headphones on their hooks. Each one plays a bit of talkback from the session.
 
 const LINES := 4
 

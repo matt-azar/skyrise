@@ -39,7 +39,7 @@ func _run(now: bool) -> void:
 	_time = 0.0
 	if now:
 		_hiss.play()
-		Captions.say(self, "Warm, straight away, after all this time.")
+		Captions.say(self, "The water is warm.")
 	else:
 		_hiss.stop()
 
@@ -48,7 +48,7 @@ func _process(delta: float) -> void:
 	_time += delta
 	if _time > 60.0:
 		_run(false)
-		Captions.say(self, "One minute. Other side.")
+		Captions.say(self, "One minute is up. Turn around for the other side.")
 		return
 	for i: int in 90:
 		var angle := i * 2.399

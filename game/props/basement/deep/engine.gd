@@ -164,24 +164,24 @@ func _build_boiler() -> void:
 
 func _on_coal(_player: Player) -> void:
 	if coal >= 3:
-		Captions.say(self, "That is plenty.")
+		Captions.say(self, "The firebox is full.")
 		return
 	coal += 1
 	sound("deep_coal", Vector3(-2.2, 0.8, 0), -4.0, randf_range(0.9, 1.1))
 	if coal == 3 and not burning:
-		Captions.say(self, "Full. Now it needs a match.")
+		Captions.say(self, "The firebox is full. Light it with a match.")
 	_show()
 
 
 func _on_fire(_player: Player) -> void:
 	if burning:
-		Captions.say(self, "It draws well." if steam > 0.7 else "The needle is moving.")
+		Captions.say(self, "The fire is burning well." if steam > 0.7 else "The needle is moving.")
 	elif coal < 3:
-		Captions.say(self, "The grate wants three shovels of coal.")
+		Captions.say(self, "The grate needs three shovels of coal.")
 	elif DeepMatches.ready(self):
 		burning = true
 		fact("beam_engine_fire")
-		Captions.say(self, "It catches. Give it time to raise steam.")
+		Captions.say(self, "The fire is lit. It needs time to raise steam.")
 		_show()
 
 
@@ -189,7 +189,7 @@ func _on_valve(_player: Player) -> void:
 	create_tween().tween_property(_valve, ^"rotation:x", _valve.rotation.x + (TAU if not open else -TAU), 1.0)
 	sound("deep_squeak", _valve.position, -10.0)
 	if not open and steam < 0.6:
-		Captions.say(self, "Nothing happens. There is no steam yet.")
+		Captions.say(self, "There is no steam yet.")
 		return
 	open = not open
 	if open:

@@ -9,9 +9,9 @@ const CYLINDERS: Array[Array] = [
 	["museum_off_rec_crowd", "Opening night", "This museum, 1931"],
 ]
 const AFTER: Array[String] = [
-	"Surf at night. Montauk, 1909.", "Wind on lake ice. The singing is the ice.",
+	"Surf at night. Montauk, 1909.", "Wind on lake ice. The high notes are the ice cracking.",
 	"A lyrebird. It copies what it hears: an axe, a shutter, an elevator bell.",
-	"Opening night, 1931. They all stop talking at the same moment.",
+	"Opening night, June 19, 1931. The guests before the speeches.",
 ]
 
 var playing := -1

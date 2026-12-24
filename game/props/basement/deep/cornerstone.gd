@@ -40,14 +40,14 @@ func _on_used(_player: Player) -> void:
 		fact("deep_stone_" + year)
 		_show()
 	var read := waters.count("stone:")
-	Captions.say(self, "%s. %s" % [year, text.replace("\n", " ").capitalize() if not text.is_empty() else "Nothing else."], 3.5)
+	Captions.say(self, "%s. %s." % [year, text.replace("\n", " ").capitalize()], 3.5)
 	if read == ALL:
 		var tween := create_tween()
 		tween.tween_interval(3.0)
 		await tween.finished
 		if is_inside_tree():
 			sound("deep_slab", Vector3(0, -3, 0), -6.0, 0.7)
-			Captions.say(self, "Far below, stone moves on stone.", 4.0)
+			Captions.say(self, "A stone slab moves on the level below.", 4.0)
 
 
 func _show() -> void:

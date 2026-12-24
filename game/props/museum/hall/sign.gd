@@ -2,7 +2,7 @@ extends Prop
 ## Bronze letters over the hall's south windows.
 
 @export var title := "THE WEXCOMBE MUSEUM OF NATURAL HISTORY"
-@export var line := "Everything  That  Was  Here"
+@export var line := "Founded  1911"
 @export var height := 0.4
 
 

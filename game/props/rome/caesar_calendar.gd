@@ -8,22 +8,21 @@ const HIGH := 1.0
 const DAYS: Array[int] = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 const NAMES: Array[String] = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 const NOTES: Dictionary[String, String] = {
-	"0:1": "The year starts here. It used to start whenever the priests were ready.",
-	"1:15": "The Lupercal. A crown was offered him three times. Everyone counted.",
-	"1:24": "Every fourth year, this day happens twice. The priests heard “every third.”",
-	"1:28": "February was short before he touched it. He would like that known.",
-	"2:1": "Until lately, this was New Year's Day. Some people still send cards.",
-	"2:14": "Dinner out. The talk was about the best way to die. He said “sudden.”",
-	"2:15": "The Ides of March. Senate at eight. Nothing else is written on this day.",
-	"2:16": "Nothing is written after the Ides, in this handwriting.",
-	"3:1": "Bills are due. No joke has been thought of yet for this day.",
-	"3:21": "Rome's birthday. She doesn't say which.",
-	"6:1": "This month was called Quintilis until it met Caesar.",
-	"6:12": "His birthday. The month is a present, from himself.",
-	"7:1": "Somebody has already painted over this month's old name. The paint is wet.",
-	"9:23": "Philippi. There is a small thumbprint here and no note.",
-	"11:17": "Saturnalia. Masters wait on slaves, for one day, and talk about it for a year.",
-	"11:31": "The year he fixed it had 445 days. Landlords called it the best year of their lives.",
+	"0:1": "The new year begins. The consuls take office.",
+	"1:15": "The Lupercal. Antony offered him a crown three times.",
+	"1:24": "Every fourth year, this day is counted twice.",
+	"1:28": "The last day of the month.",
+	"2:1": "This used to be the first day of the year.",
+	"2:14": "Dinner with Lepidus.",
+	"2:15": "The Ides of March. Senate at eight.",
+	"2:18": "Leave for the war in Parthia.",
+	"3:1": "The Kalends. Bills are due.",
+	"3:21": "Rome's birthday.",
+	"6:1": "This month was called Quintilis. It is now named after Caesar.",
+	"6:12": "Caesar's birthday.",
+	"7:1": "This month is called Sextilis on other calendars. The name here has been painted over.",
+	"11:17": "Saturnalia. Masters wait on their slaves for the day.",
+	"11:31": "The last day of the year. The year he corrected the calendar had 445 days.",
 }
 
 var month := 2

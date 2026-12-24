@@ -2,39 +2,39 @@
   "diary": {
     "name": "diary", "style": "letter", "size": [0.14, 0.19],
     "pages": [
-      [{ "small": "Monday" }, { "hand": "2,206 tonight. Rain, so I counted twice. The second time there were fewer.", "points": 56 }, { "gap": 8 }, { "hand": "Bought lilies.", "points": 56 }],
-      [{ "small": "Wednesday" }, { "hand": "918. The bridges go dark from the middle. I had always supposed the ends.", "points": 56 }, { "gap": 8 }, { "hand": "Ivy wrote! Thursday, 9:40.", "points": 60 }],
-      [{ "small": "Thursday" }, { "hand": "Table laid. Bed made. Ivy is on the way up. The clocks have all agreed to wait.", "points": 56 }],
-      [{ "small": "Thursday" }, { "hand": "Ivy was here and has just stepped out. The chair was still warm. 61.", "points": 56 }],
-      [{ "small": "Thursday" }, { "hand": "9. They look very fond of each other from up here.", "points": 58 }, { "gap": 8 }, { "hand": "Slept well.", "points": 58 }],
-      [{ "small": "Thursday" }, { "hand": "1.", "points": 90 }, { "hand": "I looked for it with the telescope, and could not think why it kept moving when I did.", "points": 54 }]
+      [{ "small": "Monday" }, { "hand": "2,206 tonight. It was raining, so I counted twice.", "points": 56 }, { "gap": 8 }, { "hand": "Bought lilies.", "points": 56 }],
+      [{ "small": "Wednesday" }, { "hand": "918. The bridge lights went off at eleven.", "points": 56 }, { "gap": 8 }, { "hand": "Edith wrote. She is coming on Thursday at 9:40.", "points": 60 }],
+      [{ "small": "Thursday" }, { "hand": "I have laid the table and made up the guest room. Dinner is ordered for 9:40.", "points": 56 }],
+      [{ "small": "Thursday" }, { "hand": "61. Edith did not come. The kitchen sent up two dinners again.", "points": 56 }],
+      [{ "small": "Thursday" }, { "hand": "9. I changed the lilies.", "points": 58 }, { "gap": 8 }, { "hand": "Slept well.", "points": 58 }],
+      [{ "small": "Thursday" }, { "hand": "1.", "points": 58 }, { "hand": "I looked for it with the telescope and could not find it.", "points": 54 }]
     ]
   },
   "letter": {
     "name": "unfinished letter", "style": "letter", "size": [0.2, 0.26],
     "pages": [[
       { "small": "The Penthouse. Thursday." }, { "gap": 10 },
-      { "hand": "Dear Ivy,", "points": 58 },
-      { "hand": "You will laugh, but I have kept your room exactly as you like it, and you have never seen it.", "points": 52 },
-      { "hand": "The city is very quiet now. I don't mind. It leaves more room for company. When you come up, don't be alarmed by the lamps. I like it to look as if", "points": 52 }
+      { "hand": "Dear Edith,", "points": 58 },
+      { "hand": "The guest room is ready for you. There are clean towels, and the bath has hot water.", "points": 52 },
+      { "hand": "Take the elevator to 80 and ring the bell. I leave all the lamps on in the evening, so if nobody answers, please", "points": 52 }
     ]]
   },
   "drafts": {
     "name": "nine drafts", "style": "letter", "size": [0.18, 0.23],
     "pages": [
-      [{ "hand": "Dear Ivy, Do come.", "points": 56 }, { "line": true }, { "hand": "Dear Ivy, Do come up.", "points": 56 }, { "line": true }, { "hand": "Dear Ivy, There is a view.", "points": 56 }, { "line": true }, { "hand": "Dear Ivy, Are you the light on the left?", "points": 56 }],
-      [{ "hand": "Dear Ivy, Was that you?", "points": 56 }, { "line": true }, { "hand": "Dear Ivy, It was no trouble.", "points": 56 }, { "line": true }, { "hand": "Dear Ivy, You left your glove.", "points": 56 }, { "line": true }, { "hand": "Dear Ivy,", "points": 56 }, { "line": true }, { "hand": "Dear A.,", "points": 56 }]
+      [{ "hand": "Dear Edith, Do come.", "points": 56 }, { "line": true }, { "hand": "Dear Edith, Please come to dinner on Thursday.", "points": 56 }, { "line": true }, { "hand": "Dear Edith, There is a good view from here.", "points": 56 }, { "line": true }, { "hand": "Dear Edith, Which building do you live in?", "points": 56 }],
+      [{ "hand": "Dear Edith, I am sorry I missed you.", "points": 56 }, { "line": true }, { "hand": "Dear Edith, It was no trouble.", "points": 56 }, { "line": true }, { "hand": "Dear Edith, You left a glove here.", "points": 56 }, { "line": true }, { "hand": "Dear Edith,", "points": 56 }, { "line": true }, { "hand": "Dear Mrs. Harlow,", "points": 56 }]
     ]
   },
   "numbers": {
     "name": "list of numbers", "style": "note", "size": [0.09, 0.14],
-    "pages": [[{ "hand": "4,112", "points": 64 }, { "hand": "4,090", "points": 64 }, { "hand": "3,755", "points": 64 }, { "hand": "2,206", "points": 64 }, { "hand": "918", "points": 64 }, { "hand": "61", "points": 64 }, { "hand": "9", "points": 64 }, { "small": "Leave room." }]]
+    "pages": [[{ "hand": "4,112", "points": 64 }, { "hand": "4,090", "points": 64 }, { "hand": "3,755", "points": 64 }, { "hand": "2,206", "points": 64 }, { "hand": "918", "points": 64 }, { "hand": "61", "points": 64 }, { "hand": "9", "points": 64 }]]
   },
   "guest_card": {
     "name": "folded card", "style": "letter", "size": [0.15, 0.11],
     "pages": [[
-      { "hand": "Ivy,", "points": 70 },
-      { "hand": "Dinner at 9:40. There is hot water, and the puzzle is for both of us. Sleep on either side.", "points": 58 },
+      { "hand": "Edith,", "points": 70 },
+      { "hand": "Dinner is at 9:40. There is hot water for a bath. Please help me with the puzzle.", "points": 58 },
       { "hand": "A.V.", "points": 66 }
     ]]
   },
@@ -43,7 +43,7 @@
     "pages": [[
       { "title": "HALCYON & CITY LINE", "points": 44, "center": true }, { "line": true },
       { "columns": [["To", "THE CITY"], ["Day", "THURSDAY"], ["Arrives", "9:40"]] },
-      { "small": "One way. Not punched.", "center": true }
+      { "small": "One way", "center": true }
     ]]
   }
 }

@@ -94,13 +94,13 @@ func _show() -> void:
 
 func _use(player: Player) -> void:
 	if running:
-		Captions.say(self, ["Round and round.", "One sheet, and what looks like a sleeve.", "The sleeve is waving."].pick_random())
+		Captions.say(self, "The washer is running.")
 		return
 	var hands := Hands.of(player)
 	if inside.is_empty() and Hands.has(self, "sheet"):
 		hands.discard()
 		inside = "sheet"
-		Captions.say(self, "In it goes. Turn the dial.")
+		Captions.say(self, "The sheet is in. Turn the dial.")
 	elif not inside.is_empty() and hands.item == null:
 		var clean := inside == "washed"
 		var sheet := HotelSupply.make("sheet")
@@ -110,9 +110,9 @@ func _use(player: Player) -> void:
 		hands.take(sheet)
 		inside = ""
 		if clean:
-			Captions.say(self, "Clean and damp. The mangle will see to it.")
+			Captions.say(self, "The sheet is clean and damp. The mangle is next.")
 	elif inside.is_empty():
-		Captions.say(self, "Empty. There are sheets in the hamper.")
+		Captions.say(self, "The washer is empty. There are sheets in the hamper.")
 	_swing()
 	_show()
 

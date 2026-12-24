@@ -31,7 +31,6 @@ func _draw() -> void:
 			if hall != null:
 				draw_texture_rect(hall, Rect2(Vector2.ZERO, size), false)
 			_say("HALL", Vector2(14, 26), 18, Color.WHITE)
-			_say("LIVE", Vector2(206, 26), 18, Color(1, 1, 1, 0.4 + 0.6 * float(fmod(time, 1.6) < 1.1)))
 
 
 func _say(text: String, at: Vector2, tall: int, color: Color, font := "sign") -> void:
@@ -75,14 +74,14 @@ func _draw_weather() -> void:
 			var way := Vector2.from_angle(TAU * i / 8.0 + time * 0.4)
 			draw_line(at + way * 11, at + way * 15, Color(1.0, 0.75, 0.2), 2.0)
 		_say("68", at + Vector2(14, 7), 15, Color.WHITE)
-	# The city, where it is something else.
+	# The city, under cloud.
 	draw_circle(Vector2(202, 72), 22, Color(0.16, 0.18, 0.32))
 	draw_rect(Rect2(190, 70, 7, 16), Color(0.05, 0.06, 0.12))
 	draw_rect(Rect2(199, 62, 6, 24), Color(0.05, 0.06, 0.12))
 	draw_rect(Rect2(207, 74, 8, 12), Color(0.05, 0.06, 0.12))
-	_say("DUSK", Vector2(186, 106), 14, Color(0.85, 0.88, 1.0))
+	_say("CITY", Vector2(186, 106), 14, Color(0.85, 0.88, 1.0))
 	draw_rect(Rect2(0, 160, 256, 32), Color(0.75, 0.28, 0.1))
-	_say("6:10 AM    TODAY: THE SAME", Vector2(16, 181), 15, Color.WHITE)
+	_say("6:10 AM    HIGH TODAY: 81", Vector2(16, 181), 15, Color.WHITE)
 
 
 ## A road at first light that never gets anywhere.

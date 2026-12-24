@@ -40,9 +40,9 @@ func _tap(_player: Player, wheel: int) -> void:
 		tapped.append(wheel)
 		_show()
 		if wheel == CRACKED:
-			Captions.say(self, "That one is cracked. You chalk a cross on it.")
+			Captions.say(self, "This wheel is cracked.")
 		elif tapped.size() == 8:
-			Captions.say(self, "Seven good, one cracked. That is why it never left.")
+			Captions.say(self, "Seven wheels are good. One is cracked.")
 	fact("subway_wheel_%d" % wheel)
 
 

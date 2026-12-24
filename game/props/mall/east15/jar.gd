@@ -149,11 +149,11 @@ func _guess(number: int) -> void:
 		return
 	sound("wrong", Vector3(0, 0.5, 0.4), -14.0)
 	_say(str(number), "TOO MANY" if number > count else "TOO FEW")
-	Captions.say(self, "Off by one. The jar goes very still." if off == 1
-			else "So close that it is embarrassing for everyone." if off < 10
-			else "Warm. They lie in layers, if that helps." if off < 60
-			else "A guess, certainly." if off < 400
-			else "That would need a bigger jar.")
+	Captions.say(self, "You are off by one." if off == 1
+			else "That is very close." if off < 10
+			else "That is close. They lie in even layers." if off < 60
+			else "That is not close." if off < 400
+			else "That many would not fit in the jar.")
 
 
 func _win() -> void:
@@ -173,7 +173,7 @@ func _win() -> void:
 	_station.leave()
 	sound("printer", Vector3(0, 0.4, 0.45), -10.0)
 	Hands.of(player).take(_photo(photo))
-	Captions.say(self, "Your prize: a picture of the winner, taken from behind. And one more gobstopper, for the jar.", 6.0)
+	Captions.say(self, "You win a photo. One gobstopper was added to the jar.", 6.0)
 
 
 func _say(big: String, small: String) -> void:
@@ -218,11 +218,9 @@ func _photo(image: Image) -> Held:
 	quad.material = paper
 	part(quad, Vector3(0, 0.0015, -0.012), item).rotation.x = -PI / 2.0
 	item.verb = "Look closer"
-	item.on_use = func(player: Player) -> void:
+	item.on_use = func(_player: Player) -> void:
 		var near := Transform3D(Basis(Vector3.RIGHT, 1.45), Vector3(0, -0.01, -0.15))
 		var far := Transform3D(Basis(Vector3.RIGHT, 1.2), Vector3(0.08, -0.07, -0.27))
 		item.pose = far if item.pose.is_equal_approx(near) else near
 		item.transform.basis = item.pose.basis
-		if item.pose.is_equal_approx(near):
-			Captions.say(player, "The jar, the keypad, the floor. You remember standing right there.")
 	return item

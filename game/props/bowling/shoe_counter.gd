@@ -13,7 +13,6 @@ var _drawer: Node3D
 var _drawer_out := false
 var _drawer_shut_at: Vector3
 var _plunger: Node3D
-var _rings := 0
 var _can: Node3D
 var _mist: CPUParticles3D
 var _busy := false
@@ -145,18 +144,14 @@ func _add_register() -> void:
 			_busy = false
 			ring.prompt = "Shut the drawer" if _drawer_out else "Ring up no sale")
 		if _drawer_out:
-			Captions.say(self, "A quarter and a dime."))
+			Captions.say(self, "There is 35 cents in the drawer."))
 
 
 func _ring() -> void:
-	_rings += 1
 	sound("bowling_bell", _plunger.position, -4.0)
 	var tween := create_tween()
 	tween.tween_property(_plunger, "position:y", 1.062, 0.05)
 	tween.tween_property(_plunger, "position:y", 1.068, 0.12)
-	if _rings == 3: # Somebody heard.
-		await get_tree().create_timer(2.6, false).timeout
-		sound("bowling_chair", Vector3(1.5, 0.4, -7.0), -6.0)
 
 
 func _spray() -> void:

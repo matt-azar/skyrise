@@ -1,7 +1,7 @@
 extends GymRingProp
 ## The spit bucket and a corner man's bottle.
 
-const SAID: Array[String] = ["Dead center.", "Rim. It counts.", "Rooster says you spit like a dentist."]
+const SAID: Array[String] = ["It goes in.", "It hits the rim.", "It misses the bucket."]
 
 var _times := 0
 var _bottle: Node3D

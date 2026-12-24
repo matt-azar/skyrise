@@ -1,5 +1,5 @@
 extends Prop
-## The lamp watch's flask and its two cups. The second cup is always full.
+## The lamp watch's flask and its two cups. The second cup is full.
 
 var is_poured := false
 
@@ -34,7 +34,7 @@ func _use() -> void:
 		tip.tween_property(_flask, "rotation:x", 0.0, 0.3)
 	else:
 		sound("penthouse_sip", _flask.position, -10.0)
-		Captions.say(self, "Cold. The other cup is still steaming.")
+		Captions.say(self, "The tea is cold.")
 	_show()
 
 

@@ -24,11 +24,6 @@ def haunted_study_slide():
     return shape(band(noise(0.5), 500, 3200), 0.16, 0.2) * 0.6
 
 
-def haunted_study_flap():
-    """Covers and pages beating once, like a large slow moth."""
-    return mix(0.5, (0, shape(band(noise(0.3), 200, 1800), 0.09, 0.18), 0.9), (0.05, shape(band(noise(0.22), 2500, 8000), 0.04, 0.16), 0.25))
-
-
 def haunted_study_burn():
     """Heavy paper catching all at once."""
     rush = shape(band(noise(2.2), 150, 2400), 0.25, 1.6)

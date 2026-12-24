@@ -25,7 +25,7 @@ func _ready() -> void:
 	rounded(Vector3(0.075, 0.05, 0.08), 0.02, Vector3(0, 0.02, 0.03), "#e2d8bc r0.7", skull)
 	for x: float in [-0.027, 0.027]:
 		ball(0.018, Vector3(x, 0.075, 0.062), "#1a1614 r0.9", skull)
-	_inside.append(handle("Ask the skull", Vector3(0.17, 0.18, 0.17), Vector3(0, 0.07, 0), func(_player: Player) -> void: _ask(skull), skull))
+	_inside.append(handle("Pick up the skull", Vector3(0.17, 0.18, 0.17), Vector3(0, 0.07, 0), func(_player: Player) -> void: _nod(skull), skull))
 	_swing(false, true)
 
 
@@ -50,12 +50,12 @@ func _swing(now: bool, instant := false) -> void:
 	create_tween().tween_property(_lid, "rotation:x", turn, 0.7).set_trans(Tween.TRANS_SINE)
 
 
-func _ask(skull: Node3D) -> void:
+func _nod(skull: Node3D) -> void:
 	sound("click", skull.position, -8.0, 0.7)
 	var nod := create_tween()
 	nod.tween_property(skull, "rotation:x", 0.25, 0.12)
 	nod.tween_property(skull, "rotation:x", 0.0, 0.3)
-	Captions.say(self, ["Plaster. The teeth are real.", "It has the first line of every play written inside.", "It looks the other way.", "On the bottom: PROPERTY OF THE LAST ACT."].pick_random())
+	Captions.say(self, "It is plaster. A label on the bottom says HAMLET.")
 
 
 func _wand(parent: Node3D) -> void:
@@ -72,15 +72,5 @@ func _take_wand(player: Player) -> void:
 	wand.verb = "Wave"
 	wand.pose = Transform3D(Basis.from_euler(Vector3(0.3, 1.9, 0.5)), Vector3(0.2, -0.18, -0.4))
 	wand.on_use = func(by: Player) -> void:
-		var waves := int(wand.data.get("waves", 0)) + 1
-		wand.data["waves"] = waves
 		Sounds.play(by, "right", Vector3(0, 1.4, 0), -14.0, 1.2)
-		var hats := by.get_tree().get_nodes_in_group(&"hotel_ball_restless")
-		if waves % 3 == 0 and not hats.is_empty():
-			for thing: Node in hats:
-				if Hotel.of(by) != null and not Hotel.of(by).is_watched((thing as Node3D).global_position + Vector3.UP * 0.5):
-					thing.call(&"shift")
-			Captions.say(by, "Something scrapes across a floor, somewhere behind you.")
-		else:
-			Captions.say(by, "Nothing happens here." if waves % 3 == 1 else "Nothing happens here either.")
 	Hands.of(player).take(wand)

@@ -1,6 +1,6 @@
 class_name DeepPorthole
 extends Prop
-## A round window at the foot of the great cistern. Knock, and something may look in.
+## A round window at the foot of the great cistern.
 
 var knocks := 0
 
@@ -16,18 +16,3 @@ func _on_used(_player: Player) -> void:
 	knocks += 1
 	sound("deep_knock", Vector3(0, 1.75, 0), -4.0)
 	fact("deep_porthole")
-	var thing := get_parent().get_node_or_null(^"Thing") as DeepThing
-	if knocks == 2 and thing != null:
-		thing.pass_by()
-		thing.passing = DeepThing.LAPS * 0.72 # Not far from here.
-	if knocks == 3:
-		var tween := create_tween()
-		tween.tween_interval(3.0)
-		await tween.finished
-		if is_inside_tree():
-			for i: int in 3:
-				sound("deep_knock", Vector3(0, 1.4, -1.0), -12.0, 0.6)
-				var gap := create_tween()
-				gap.tween_interval(0.5)
-				await gap.finished
-			Captions.say(self, "Three knocks, from the other side.")

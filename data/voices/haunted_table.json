@@ -1,16 +1,14 @@
 {
   "lines": {
-    "tansy_come": { "voice": "bf_isabella", "effect": "far", "speed": 0.9, "text": "Is that thirteen? Let me look at you all." },
-    "tansy_sit": { "voice": "bf_isabella", "effect": "far", "speed": 0.9, "text": "Forty years I laid this table. I never once sat down at it." },
-    "tansy_eat": { "voice": "bf_isabella", "effect": "far", "speed": 0.9, "text": "Well, go on. It's getting cold, and so are you." },
-    "tansy_bye": { "voice": "bf_isabella", "effect": "far", "speed": 0.88, "text": "Not a crumb left. Bless you." },
-    "tansy_left": { "voice": "bf_isabella", "effect": "far", "speed": 0.9, "text": "Nearly, dear. There's still something wanting." },
-    "tansy_kettle": { "voice": "bf_isabella", "effect": "far", "speed": 0.9, "text": "I'll have mine black." },
-    "talk_1": { "voice": "bm_george", "effect": "far", "text": "Who has the salt? Ambrose has the salt." },
-    "talk_2": { "voice": "bf_emma", "effect": "far", "text": "Elbows, Obadiah." },
-    "talk_3": { "voice": "bm_lewis", "effect": "far", "text": "I must say, I have not been this hungry since I died." },
-    "talk_4": { "voice": "ff_siwis", "effect": "far", "text": "In Paris we would call this a broth." },
-    "talk_5": { "voice": "bm_fable", "effect": "far", "text": "Nobody move. Oh, never mind. I left the camera upstairs." },
-    "talk_6": { "voice": "bf_lily", "effect": "far", "speed": 1.08, "text": "Is there cake? Is there cake after?" }
+    "tansy_come": { "voice": "bf_isabella", "effect": "far", "speed": 0.9, "text": "That is all thirteen." },
+    "tansy_sit": { "voice": "bf_isabella", "effect": "far", "speed": 0.9, "text": "I have laid this table for forty years. I should like to sit down." },
+    "tansy_eat": { "voice": "bf_isabella", "effect": "far", "speed": 0.9, "text": "Please begin. It will get cold." },
+    "tansy_bye": { "voice": "bf_isabella", "effect": "far", "speed": 0.88, "text": "Thank you. I am going to bed." },
+    "talk_1": { "voice": "bm_george", "effect": "far", "text": "Would you pass the salt, please." },
+    "talk_2": { "voice": "bf_emma", "effect": "far", "text": "Obadiah, your elbows." },
+    "talk_3": { "voice": "bm_lewis", "effect": "far", "text": "I will take a little more bread." },
+    "talk_4": { "voice": "ff_siwis", "effect": "far", "text": "The barley is very good." },
+    "talk_5": { "voice": "bm_fable", "effect": "far", "text": "I had to leave the camera upstairs." },
+    "talk_6": { "voice": "bf_lily", "effect": "far", "speed": 1.08, "text": "Is there cake after this?" }
   }
 }

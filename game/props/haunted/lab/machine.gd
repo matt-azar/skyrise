@@ -243,24 +243,24 @@ func _pour(player: Player) -> void:
 	var held := Hands.carried(self)
 	if held == null or held.id != HauntedLab.FLASK:
 		if poured:
-			Captions.say(self, "The jars are full. It hums back.")
+			Captions.say(self, "The jars are full.")
 		else:
-			Captions.say(self, "A copper funnel, bone dry. A label: ELECTROLYTE ONLY. NOT SOUP.")
+			Captions.say(self, "A copper funnel. The label says ELECTROLYTE ONLY.")
 		return
 	if poured:
-		Captions.say(self, "The jars are full already.")
+		Captions.say(self, "The jars are full.")
 		return
 	sound("haunted_lab_glug", FUNNEL, -8.0)
 	var right: bool = held.data.get("right", false)
 	Hands.of(player).discard()
 	if not right:
 		HauntedLab.puff(self, FUNNEL + Vector3(0, 0.2, 0), Color(held.data.get("color", Color.GRAY), 0.5), 16, 0.12, 0.5, 0.0, 1.8)
-		Captions.say(self, "The jars taste it, and politely give it back. The recipe is in the notebook.")
+		Captions.say(self, "That is not the electrolyte. The recipe is in the notebook.")
 		return
 	poured = true
 	_refresh()
 	_say("poured", 1.6)
-	ghost.appear(3.0)
+	ghost.appear(5.0, 0.5)
 	fact("haunted_lab_poured")
 
 
@@ -306,8 +306,7 @@ func wind(seconds: float) -> void:
 		sound("haunted_lab_spark", _jar_at(now - 1) + Vector3.UP * 0.6, -12.0)
 		_refresh()
 		if now == JARS:
-			_say("charged", 0.8)
-			ghost.appear(1.5, 0.9)
+			ghost.appear(4.0, 0.5)
 
 
 ## True once everything but the switch is as the notebook says.
@@ -326,7 +325,7 @@ func throw() -> void:
 			get_tree().create_timer(4.0).timeout.connect(func() -> void: _set_knife(false))
 		return
 	if thrown:
-		Captions.say(self, "It is down. Now, the thunder.")
+		Captions.say(self, "The switch is down. The machine needs the thunder.")
 		return
 	_set_knife(true)
 	if not is_ready_to_run():
@@ -342,13 +341,13 @@ func throw() -> void:
 
 func _what_is_missing() -> String:
 	if not poured:
-		return "One tired spark. The jars are dry. The funnel wants electrolyte."
+		return "One spark. The jars are dry. The electrolyte goes in the funnel."
 	if charge < 1.0:
-		return "A small spark. %s of eight jars lit. It wants cranking." % ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"][_lit]
+		return "A small spark. %s of the eight jars lit. The crank charges them." % ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"][_lit]
 	var wanted: Array = HauntedLab.data().dials
 	for i: int in 3:
 		if dials[i] != int(wanted[i]):
-			return "It coughs. %s is set too %s, according to the notebook." % [DIAL_NAMES[i], "low" if dials[i] < int(wanted[i]) else "high"]
+			return "%s is set too %s, according to the notebook." % [DIAL_NAMES[i], "low" if dials[i] < int(wanted[i]) else "high"]
 	return ""
 
 
@@ -370,14 +369,14 @@ func _thunder() -> void:
 		_work()
 
 
-## All of it at once: arcs, the cellar's flames going low, and the sheet sliding off.
+## The arcs run, the flames nearby go low, and the sheet slides off.
 func _work() -> void:
 	done = true
 	_show = 11.0
 	var house := HauntedHouse.of(self)
 	if house != null:
-		house.gutter(global_position, 34.0, 9.0)
-		house.tell(&"lights_dip", {"at": global_position, "seconds": 9.0})
+		house.gutter(global_position, 9.0, 5.0)
+		house.tell(&"lights_dip", {"at": global_position, "seconds": 5.0})
 	sound("haunted_lab_thunder", HEART, 0.0)
 	_dark.visible = true
 	_dark.light_energy = 0.0
@@ -386,7 +385,7 @@ func _work() -> void:
 	dim.tween_interval(8.0)
 	dim.tween_property(_dark, ^"light_energy", 0.0, 3.0)
 	dim.tween_callback(func() -> void: _dark.visible = false)
-	ghost.appear(0.8, 1.0)
+	ghost.appear(3.0, 0.6)
 	ghost.glide(Vector3(-0.75, 0, 0.95), 5.0)
 	var slip := create_tween()
 	slip.tween_interval(2.0)
@@ -416,14 +415,14 @@ func _first_beat() -> void:
 
 func _look(_by: Player) -> void:
 	if done:
-		Captions.say(self, "A brass heart, the size of a child's fist. It keeps good time.")
+		Captions.say(self, "A small brass heart in a glass jar. It is beating.")
 		return
 	sound("haunted_lab_sheet", HEART, -16.0, 1.3)
 	var lift := create_tween()
 	lift.tween_property(_sheet, ^"rotation:x", -0.09, 0.4)
 	lift.tween_interval(1.2)
 	lift.tween_property(_sheet, ^"rotation:x", 0.0, 0.5)
-	Captions.say(self, "Not a person. A glass jar, and something small and brass, not moving. A plate says FOR P.")
+	Captions.say(self, "A glass jar with a small brass heart in it. The plate says FOR P.")
 
 
 func _touch(player: Player, which: int, at: Vector3) -> void:
@@ -506,7 +505,7 @@ func _turn_wheels(delta: float) -> void:
 	if turning:
 		wind(delta * _spin)
 		if not poured:
-			_crank.say_hint("Sparks, and nothing to keep them. The jars are dry.")
+			_crank.say_hint("The jars are dry.")
 			if randf() < delta * 3.0:
 				sound("haunted_lab_spark", CRANK, -14.0, randf_range(0.9, 1.3))
 		else:

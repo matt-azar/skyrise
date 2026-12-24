@@ -15,7 +15,7 @@ const INK := Color("221d2b")
 const FINISHED := 1.6
 ## Who is on the ship's papers, and the part of the profit each will have.
 const CREW: Array[Array] = [["Ahab, Master", 14], ["Starbuck, Mate", 25], ["Stubb, 2d Mate", 37], ["Flask, 3d Mate", 50], ["Tashtego", 88], ["Daggoo", 88], ["Quohog, his mark", 90], ["Perth, blacksmith", 100],
-	["The carpenter", 110], ["The cooper", 110], ["Bulkington", 140], ["The old Manxman", 150], ["Fleece, cook", 160], ["Dough-Boy, steward", 180], ["Archy", 200], ["Cabaco", 200], ["Ishmael", 300], ["Pip", 500], ["Ivy, ship’s boy", 777]]
+	["The carpenter", 110], ["The cooper", 110], ["Bulkington", 140], ["The old Manxman", 150], ["Fleece, cook", 160], ["Dough-Boy, steward", 180], ["Archy", 200], ["Cabaco", 200], ["Ishmael", 300], ["Ivy, ship’s boy", 777], ["Pip", 500]]
 const MARKS: Array[String] = ["A queer round figure", "A whale, from the side", "A harpoon"]
 
 var station_here: PropStation

@@ -1,5 +1,5 @@
 {
-	"holes": ["Abbott", "Brandt", "Claims", "Costa", "Healy", "Legal", "Lund", "Marsh", "Okafor", "Dunne", "Payroll", "Talley", "Personnel", "Occupant", "Pike", "Machines", "Archive", "Reyes", "Quill", "Building", "Policies", "Typing", "Ivy", "Sloan", "Hold", "Pruitt", "Lost", "Outgoing", "Return", "Overnight", "Level 27", "Level 28"],
+	"holes": ["Abbott", "Brandt", "Claims", "Costa", "Healy", "Legal", "Lund", "Marsh", "Okafor", "Dunne", "Payroll", "Talley", "Personnel", "Occupant", "Pike", "Machines", "Archive", "Reyes", "Quill", "Building", "Policies", "Typing", "Temps", "Sloan", "Hold", "Pruitt", "Lost", "Outgoing", "Return", "Overnight", "Level 27", "Level 28"],
 	"letters": {
 		"Sloan": "sloan",
 		"Brandt": "brandt",
@@ -7,18 +7,18 @@
 		"Talley": "talley",
 		"Okafor": "okafor",
 		"Pruitt": "pruitt",
-		"Ivy": "ivy",
+		"Temps": "time_card",
 		"Occupant": "occupant"
 	},
 	"bundles": {
-		"Claims": "Forty claims. All settled. All reopened.",
-		"Legal": "Bound with tape. Best left bound.",
+		"Claims": "Claim forms, 26-C, waiting for an adjuster.",
+		"Legal": "Contracts to be signed, tied with red tape.",
 		"Machines": "Service bills for the Corvanes.",
-		"Archive": "Request slips. Same handwriting on every one.",
+		"Archive": "Request slips for the archive.",
 		"Typing": "Ribbon catalogs.",
-		"Lost": "One glove, in an envelope addressed to the other.",
-		"Return": "Returned mail. They all moved on the same day.",
-		"Level 28": "Sealed. There is no Level 28 on the route sheet.",
-		"Payroll": "Friday's checks. Nobody came for them."
+		"Lost": "A glove, two umbrella tags and a set of keys.",
+		"Return": "Returned mail, marked MOVED, NO ADDRESS.",
+		"Level 28": "Mail for the floor above, delivered here by mistake.",
+		"Payroll": "Paychecks dated Friday, October 17."
 	}
 }

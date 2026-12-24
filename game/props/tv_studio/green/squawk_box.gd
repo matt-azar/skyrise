@@ -1,14 +1,14 @@
 extends Prop
-## The speaker and call light by the green room door. It says five minutes. It
-## has been saying five minutes for some time.
+## The speaker and call light by the green room door. It gives the
+## five-minute call now and then, and the talk button gets an answer.
 
-const CALLS: Array[String] = ["five_minutes", "five_minutes_b", "guests", "five_minutes", "still_five"]
-const ANSWERS: Array[String] = ["go_ahead", "thank_you", "after_ivy", "stay_seated"]
+const CALLS: Array[String] = ["five_minutes", "five_minutes_b", "guests"]
+const ANSWERS: Array[String] = ["go_ahead", "thank_you", "stay_seated"]
 
 var _voice: Voice
 var _light: OmniLight3D
 var _bulb: MeshInstance3D
-var _wait := 14.0
+var _wait := 60.0
 var _call := 0
 var _answer := 0
 var _left := 0.0
@@ -24,7 +24,7 @@ func _ready() -> void:
 	handle("Press to talk", Vector3(0.26, 0.36, 0.12), Vector3(0, -0.02, 0.05), func(_by: Player) -> void:
 		create_tween().tween_property(bar, "position:z", 0.062, 0.25).from(0.052)
 		sound("tv_attic_squawk", Vector3(0, 0, 0.08), -8.0)
-		_wait = 70.0
+		_wait = 300.0
 		_say(ANSWERS[_answer % ANSWERS.size()])
 		_answer += 1)
 
@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 		return
 	_wait -= delta
 	if _wait <= 0.0:
-		_wait = randf_range(75.0, 130.0)
+		_wait = randf_range(300.0, 600.0)
 		sound("tv_attic_squawk", Vector3(0, 0, 0.08), -8.0)
 		_say(CALLS[_call % CALLS.size()])
 		_call += 1

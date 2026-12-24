@@ -1,55 +1,50 @@
 {
  "lines": {
-  "elevator_extra": {
-   "voice": "af_nicole",
-   "text": "Count again. There were three of us in that elevator.",
-   "speed": 0.86
-  },
   "elevator_01": {
    "voice": "bm_george",
-   "text": "The Night Elevator. Ten minutes to midnight, in a building of twelve floors. It had been raining since noon.",
+   "text": "The Night Elevator. It is ten minutes to midnight in an office building downtown, and it has been raining since noon.",
    "speed": 0.95
   },
   "elevator_02": {
    "voice": "bm_george",
-   "text": "Mr. Pelham had worked late. He was the last man out, and he knew it.",
+   "text": "Mr. Pelham, the bookkeeper, has stayed late to count the payroll. He walks to the elevator with the money in his briefcase.",
    "speed": 0.95
   },
   "elevator_03": {
    "voice": "am_michael",
-   "text": "Twelve floors down, and I'll never get a cab in this."
+   "text": "Twelve floors down, and I'll never get a cab in this rain."
   },
   "elevator_04": {
    "voice": "bm_lewis",
-   "text": "Evening, sir. Going up?",
+   "text": "Evening, sir. Which floor?",
    "speed": 0.92
   },
   "elevator_05": {
    "voice": "am_michael",
-   "text": "Up? This is the top floor. Down, please."
+   "text": "The lobby, please. Where's Frank tonight?"
   },
   "elevator_06": {
    "voice": "bm_lewis",
-   "text": "That's what the last gentleman said.",
+   "text": "Frank's at home with a cold, sir. I'm filling in.",
    "speed": 0.92
   },
   "elevator_07": {
    "voice": "bm_george",
-   "text": "The needle touched twelve. It went on.",
+   "text": "But Mr. Pelham had eaten supper with Frank, and Frank was well. The car passed the lobby and went on down to the basement.",
    "speed": 0.95
   },
   "elevator_08": {
    "voice": "am_michael",
-   "text": "Thirteen. There isn't any thirteen."
+   "text": "You've missed my floor. Take me back up, please."
   },
   "elevator_09": {
    "voice": "bm_lewis",
-   "text": "There is at night, sir. Watch your step.",
+   "text": "This is where you get out, sir. Leave the case.",
    "speed": 0.92
   },
   "elevator_10": {
    "voice": "bm_george",
-   "text": "A long hall. One lamp. And at the far end of it, a telephone.",
+   "text": "Mr. Pelham ran down the hall to the night watchman's office. The telephone was ringing.",
    "speed": 0.95
   },
   "elevator_11": {
@@ -58,258 +53,259 @@
   },
   "elevator_12": {
    "voice": "af_bella",
-   "text": "Mr. Pelham? You're expected. We've kept your coat for you.",
+   "text": "Mr. Pelham? It's Miss Odell, upstairs. Frank just called. He says nobody is filling in for him.",
    "speed": 0.95,
    "effect": "phone"
   },
   "elevator_13": {
    "voice": "am_michael",
-   "text": "I'm wearing my coat."
+   "text": "I know. The man's right behind me. Call the police."
   },
   "elevator_14": {
    "voice": "af_bella",
-   "text": "Not that one.",
-   "speed": 0.95
+   "text": "I'm calling them now. Lock the door and stay there.",
+   "speed": 0.95,
+   "effect": "phone"
   },
   "elevator_15": {
    "voice": "bm_george",
-   "text": "In the morning the porter counted the floors, and there were twelve. Then he counted the coats.",
+   "text": "Mr. Pelham held the door until two policemen came down the stairs. The man was wanted for three other robberies.",
    "speed": 0.95
   },
   "elevator_16": {
    "voice": "bm_lewis",
-   "text": "Going down?",
+   "text": "I'd have had it, too, if that telephone hadn't rung.",
    "speed": 0.92
   },
   "elevator_cover_rain_pour": {
    "voice": "bm_george",
-   "text": "It was raining. You will have to take my word for it.",
+   "text": "It was raining hard against the windows.",
    "speed": 0.95
   },
   "elevator_cover_thunder_roll": {
    "voice": "am_michael",
-   "text": "Was that thunder? I could have sworn. No."
+   "text": "That was thunder. The storm's getting closer."
   },
   "elevator_cover_shoes_wood": {
    "voice": "bm_george",
-   "text": "He walked very, very quietly.",
+   "text": "He walked down the hall to the elevator.",
    "speed": 0.95
   },
   "elevator_cover_lift_gate": {
    "voice": "bm_lewis",
-   "text": "I've oiled the gate, sir. You'd hardly know.",
+   "text": "I'll get the gate, sir.",
    "speed": 0.92
   },
   "elevator_cover_lift_motor": {
    "voice": "bm_lewis",
-   "text": "Smooth, isn't she? Not a sound.",
+   "text": "Here we go, sir.",
    "speed": 0.92
   },
   "elevator_cover_heart_beat": {
    "voice": "bm_george",
-   "text": "His heart, I am told, was pounding.",
+   "text": "His heart was pounding.",
    "speed": 0.95
   },
   "elevator_cover_phone_ring": {
    "voice": "am_michael",
-   "text": "That telephone looks as if it's ringing."
+   "text": "The telephone's ringing."
   },
   "elevator_cover_door_slam": {
    "voice": "bm_george",
-   "text": "The door closed. Softly, as it turned out.",
+   "text": "He slammed the door and locked it.",
    "speed": 0.95
   },
   "elevator_wrong_1": {
    "voice": "bm_lewis",
-   "text": "Don't mind that, sir. That's only the building.",
+   "text": "Never mind that noise, sir.",
    "speed": 0.92
   },
   "elevator_wrong_2": {
    "voice": "am_michael",
-   "text": "What in heaven's name was that?"
+   "text": "What was that?"
   },
   "elevator_wrong_3": {
    "voice": "bm_george",
-   "text": "That was a different story.",
+   "text": "There was a noise from the floor above.",
    "speed": 0.95
   },
   "halloway_01": {
    "voice": "bf_isabella",
-   "text": "Inspector Halloway and the Missing Umbrella. Our detective arrived at Fenwick Hall as he always did: by horse."
+   "text": "Inspector Halloway and the Missing Umbrella. The inspector rides out to Fenwick Hall on a wet Tuesday morning."
   },
   "halloway_02": {
    "voice": "bm_fable",
-   "text": "Whoa, Gerald! Whoa! Tupper, you may get down.",
+   "text": "Whoa, Gerald! Tupper, you may get down.",
    "speed": 1.05
   },
   "halloway_03": {
    "voice": "am_puck",
-   "text": "I've been down for some time, sir."
+   "text": "Yes, sir. I'll bring the bags."
   },
   "halloway_04": {
    "voice": "bf_emma",
-   "text": "It's open! It is always open!",
+   "text": "Come in! It's open!",
    "speed": 1.08
   },
   "halloway_05": {
    "voice": "bf_emma",
-   "text": "Inspector! My umbrella has been stolen from a locked room.",
+   "text": "Inspector, my umbrella is gone. I left it here in the hall last night, and the front door was locked.",
    "speed": 1.08
   },
   "halloway_06": {
    "voice": "bm_fable",
-   "text": "Locked by whom?",
+   "text": "Who else was in the house?",
    "speed": 1.05
   },
   "halloway_07": {
    "voice": "bf_emma",
-   "text": "By me. I had to. It keeps being stolen.",
+   "text": "Only the cook. My brother George left at ten for the late train. Will you have some tea?",
    "speed": 1.08
   },
   "halloway_08": {
    "voice": "bm_fable",
-   "text": "Tea. How kind. Tupper, write down the tea.",
+   "text": "Thank you. Tupper, did you speak to the cook?",
    "speed": 1.05
   },
   "halloway_09": {
    "voice": "am_puck",
-   "text": "Tea, sir. Got it."
+   "text": "Yes, sir. She heard a door close at eleven, and nothing after that."
   },
   "halloway_10": {
    "voice": "bm_fable",
-   "text": "Halloway. Yes. I see. Wrong number, Tupper, but a very good tip.",
+   "text": "Halloway speaking. Yes. Thank you. That was the railway station, Tupper. Nobody took the late train.",
    "speed": 1.05
   },
   "halloway_11": {
    "voice": "bm_fable",
-   "text": "Of course! Tupper, what is that on your arm?",
+   "text": "Then George never left the house. Tupper, open that closet.",
    "speed": 1.05
   },
   "halloway_12": {
    "voice": "am_puck",
-   "text": "Your raincoat, sir. You said to hold it till it rained."
+   "text": "It's stuck, sir. I'll give it a pull."
   },
   "halloway_13": {
    "voice": "bf_isabella",
-   "text": "Out fell one umbrella, four teaspoons, a croquet ball and a clock."
+   "text": "Out fell Lady Fenwick's brother, one umbrella, four silver teaspoons and a clock."
   },
   "halloway_14": {
    "voice": "bf_emma",
-   "text": "That's my clock!",
+   "text": "George! That's my clock!",
    "speed": 1.08
   },
   "halloway_15": {
    "voice": "bm_fable",
-   "text": "Then I have solved two cases. Gerald! Home!",
+   "text": "Bring him along, Tupper, and the spoons as well. Gerald! Home!",
    "speed": 1.05
   },
   "halloway_16": {
    "voice": "bf_isabella",
-   "text": "Next week: Inspector Halloway and the Missing Horse."
+   "text": "Next week, Inspector Halloway and the Stolen Painting."
   },
   "halloway_cover_coconuts_gallop": {
    "voice": "bf_isabella",
-   "text": "The horse, it should be said, was wearing slippers."
+   "text": "The inspector's horse was at a gallop."
   },
   "halloway_cover_shoes_gravel": {
    "voice": "am_puck",
-   "text": "Lovely gravel, this. You'd never know you were on it."
+   "text": "Mind the gravel, sir. It's loose."
   },
   "halloway_cover_door_knock": {
    "voice": "bm_fable",
-   "text": "Knock, knock. I say. Knock, knock.",
+   "text": "Knock on the door, Tupper.",
    "speed": 1.05
   },
   "halloway_cover_door_creak": {
    "voice": "bf_emma",
-   "text": "I've had the hinges seen to. Can you tell?",
+   "text": "Mind the door. It creaks.",
    "speed": 1.08
   },
   "halloway_cover_glass_pour": {
    "voice": "bf_emma",
-   "text": "I am pouring the tea. There. That's it poured.",
+   "text": "There's your tea, Inspector.",
    "speed": 1.08
   },
   "halloway_cover_phone_ring": {
    "voice": "am_puck",
-   "text": "Sir, the telephone looks like it's about to say something."
+   "text": "The telephone's ringing, sir."
   },
   "halloway_cover_bells_run": {
    "voice": "bm_fable",
-   "text": "I am having an idea, Tupper. Quietly.",
+   "text": "I have an idea, Tupper.",
    "speed": 1.05
   },
   "halloway_cover_crash_drop": {
    "voice": "am_puck",
-   "text": "And down it all goes. Onto a cushion, luckily."
+   "text": "It's all come down, sir."
   },
   "halloway_wrong_1": {
    "voice": "bm_fable",
-   "text": "Make a note of that noise, Tupper.",
+   "text": "What was that noise, Tupper?",
    "speed": 1.05
   },
   "halloway_wrong_2": {
    "voice": "am_puck",
-   "text": "Was that one of ours, sir?"
+   "text": "I don't know, sir."
   },
   "halloway_wrong_3": {
    "voice": "bf_emma",
-   "text": "Pay no attention. That will be the neighbors.",
+   "text": "That must be the cook.",
    "speed": 1.08
   },
   "lamp_01": {
    "voice": "am_fenrir",
-   "text": "The Lamp at Sallow Point. The schooner Constance, four days out, in a fog you could lean on.",
+   "text": "The Lamp at Sallow Point. The schooner Constance is four days out of Halifax, in thick fog.",
    "speed": 0.92
   },
   "lamp_02": {
    "voice": "am_adam",
-   "text": "Mister Reeve. Ring the bell. Let them know we're here.",
+   "text": "Mister Reeve, ring the bell. There may be other ships about.",
    "speed": 0.95
   },
   "lamp_03": {
    "voice": "bm_lewis",
-   "text": "Let who know, Captain?",
+   "text": "No answer, Captain.",
    "speed": 1.05
   },
   "lamp_04": {
    "voice": "am_fenrir",
-   "text": "And out in the fog, something answered.",
+   "text": "Then, off to the left, they heard a second bell.",
    "speed": 0.92
   },
   "lamp_05": {
    "voice": "bm_lewis",
-   "text": "That's our bell, sir.",
+   "text": "That's close, sir. What ship is it?",
    "speed": 1.05
   },
   "lamp_06": {
    "voice": "am_adam",
-   "text": "That is an echo.",
+   "text": "It isn't a ship. There's a bell buoy at Sallow Point. We're too near the rocks.",
    "speed": 0.95
   },
   "lamp_07": {
    "voice": "am_adam",
-   "text": "Who's that on deck? All hands are below!",
+   "text": "Who's that coming aboard?",
    "speed": 0.95
   },
   "lamp_08": {
    "voice": "af_heart",
-   "text": "Evening, Captain. I keep the lamp at Sallow Point. You're very late.",
+   "text": "Ada Marsh, Captain. My father keeps the light at Sallow Point. The lamp's gone out, so I rowed out to warn you.",
    "speed": 0.88
   },
   "lamp_09": {
    "voice": "am_adam",
-   "text": "Madam, Sallow Point went into the sea thirty years ago.",
+   "text": "You rowed out in this? How far off are the rocks?",
    "speed": 0.95
   },
   "lamp_10": {
    "voice": "af_heart",
-   "text": "Yes. I've kept it lit.",
+   "text": "A hundred yards. Turn now, and follow my lantern.",
    "speed": 0.88
   },
   "lamp_11": {
    "voice": "bm_lewis",
-   "text": "Captain! A light, dead ahead! It's under the water!",
+   "text": "Captain! Rocks, dead ahead!",
    "speed": 1.05
   },
   "lamp_12": {
@@ -319,67 +315,67 @@
   },
   "lamp_13": {
    "voice": "am_fenrir",
-   "text": "They came through with a yard to spare on either side. Of the woman there was only a lantern, and it was warm.",
+   "text": "The Constance scraped past the rocks, and Ada showed them the way into the harbor.",
    "speed": 0.92
   },
   "lamp_14": {
    "voice": "am_fenrir",
-   "text": "The harbor log shows two ships in that night. The Constance. And the Constance.",
+   "text": "By morning her father had the lamp lit again. The Constance stayed two days for repairs and sailed for Boston.",
    "speed": 0.92
   },
   "lamp_cover_wind_blow": {
    "voice": "am_fenrir",
-   "text": "There was no wind at all. That was the worst of it.",
+   "text": "A light wind was blowing from the east.",
    "speed": 0.92
   },
   "lamp_cover_rain_surf": {
    "voice": "bm_lewis",
-   "text": "Sea's gone quiet, sir. I don't care for it.",
+   "text": "The sea's getting up, sir.",
    "speed": 1.05
   },
   "lamp_cover_bells_strike": {
    "voice": "am_adam",
-   "text": "The bell, Mister Reeve. Any time you like.",
+   "text": "Ring the bell again, Mister Reeve.",
    "speed": 0.95
   },
   "lamp_cover_shoes_metal": {
    "voice": "bm_lewis",
-   "text": "Someone's walking up there, sir. In stockings.",
+   "text": "There's someone on deck, sir.",
    "speed": 1.05
   },
   "lamp_cover_door_slam": {
    "voice": "am_adam",
-   "text": "And will somebody see to that hatch!",
+   "text": "Shut that hatch!",
    "speed": 0.95
   },
   "lamp_cover_thunder_roll": {
    "voice": "bm_lewis",
-   "text": "Was that thunder, sir? It ought to have been.",
+   "text": "Thunder, sir, to the west.",
    "speed": 1.05
   },
   "lamp_cover_heart_beat": {
    "voice": "am_fenrir",
-   "text": "Every heart aboard had, for the moment, stopped.",
+   "text": "No one on deck said a word.",
    "speed": 0.92
   },
   "lamp_cover_crash_drop": {
    "voice": "am_fenrir",
-   "text": "The rocks, out of courtesy, made no sound.",
+   "text": "The hull struck the rocks and scraped along them.",
    "speed": 0.92
   },
   "lamp_wrong_1": {
    "voice": "am_adam",
-   "text": "Belay that racket!",
+   "text": "What was that noise?",
    "speed": 0.95
   },
   "lamp_wrong_2": {
    "voice": "bm_lewis",
-   "text": "That's not a sound I know, sir.",
+   "text": "I don't know, sir.",
    "speed": 1.05
   },
   "lamp_wrong_3": {
    "voice": "af_heart",
-   "text": "You get used to that one.",
+   "text": "That came from below.",
    "speed": 0.88
   }
  }

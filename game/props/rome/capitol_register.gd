@@ -61,7 +61,7 @@ func _on_news(what: StringName, _about: Dictionary) -> void:
 
 func _write() -> void:
 	var made: Array = [[{"gap": 60}, {"title": _book.title, "center": true, "points": 76}, {"line": true}, {"gap": 30}, {"text": _book.quote, "center": true, "points": 42}, {"gap": 40},
-			{"small": "A register of performances. Please enter the state, the accent, and whether he got up afterward.", "center": true, "points": 32}]]
+			{"small": "A register of performances. Please enter the place and one remark.", "center": true, "points": 32}]]
 	for leaf: Dictionary in _book.pages:
 		var blocks: Array = [{"small": "Acted over", "points": 28}, {"line": true}, {"gap": 10}]
 		for row: Array in leaf.rows:
@@ -71,11 +71,11 @@ func _write() -> void:
 	var nights: Array = rome.memory.get(RomeCapitol.NIGHTS, []) if rome != null else []
 	var last: Array = [{"small": "Acted over", "points": 28}, {"line": true}, {"gap": 10}]
 	if nights.is_empty():
-		last.append_array([{"text": "Tonight. A tower, the thirty-second floor", "points": 40}, {"hand": "Accent: yours. The rest of the line is ruled, and waiting.", "points": 48, "color": "3a2a22"}])
+		last.append_array([{"text": "A tower, the thirty-second floor", "points": 40}, {"hand": "Not yet performed here.", "points": 48, "color": "3a2a22"}])
 	for i: int in range(maxi(0, nights.size() - NIGHTS_SHOWN), nights.size()):
 		var answers: Array = nights[i].answers
 		var ending: String = "constant" if not answers.is_empty() and answers[-1] == "refuse" else "moved"
-		last.append_array([{"text": "A tower, the thirty-second floor" + ("" if i == 0 else ", again"), "points": 38}, {"hand": "Accent: yours. Caesar was %s, granted %d, and fell all the same." % [ending, answers.count("grant") - (1 if ending == "moved" else 0)], "points": 42, "color": "3a2a22"}, {"gap": 4}])
+		last.append_array([{"text": "A tower, the thirty-second floor" + ("" if i == 0 else ", again"), "points": 38}, {"hand": "Caesar was %s at the last petition. He granted %d." % [ending, answers.count("grant") - (1 if ending == "moved" else 0)], "points": 42, "color": "3a2a22"}, {"gap": 4}])
 	made.append(last)
 	data.pages = made
 	page = clampi(page, 0, made.size() - 1)

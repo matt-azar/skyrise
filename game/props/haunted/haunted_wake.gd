@@ -73,7 +73,8 @@ func begin() -> void:
 	_music.volume_db = -3.0
 	_music.attenuation_filter_cutoff_hz = 3500.0
 	add_child(_music)
-	Captions.say(self, "Somewhere in the hall, a small band begins to tune." if not _house.player_place() in ["hall", "gallery"] else "They have all come down.", 4.0)
+	if not _house.player_place() in ["hall", "gallery"]:
+		Captions.say(self, "The wake is beginning in the hall.", 4.0)
 	set_process(true)
 
 
@@ -169,7 +170,6 @@ func _say_farewell() -> void:
 		leave.tween_callback(ghost.bow.bind(BOW_SECONDS))
 		leave.tween_interval(BOW_SECONDS * 0.8 + randf() * 0.5)
 		leave.tween_callback(ghost.fade.bind(2.2))
-	Captions.say(self, "Thank you for having us.", 4.0)
 
 
 func _light_up() -> void:

@@ -412,7 +412,7 @@ def stereo():
         p.words(w, x, 312, 40, "#1d1f24", "bold")
     p.words("STEREO", 256, 392, 92, "#1d1f24", "bold")
     p.words("TEST RECORD No. 5", 256, 446, 40, "#d04030", "sign")
-    p.words("If you can hear this, it is working.", 256, 484, 22, "#1d1f24", "serif_bold")
+    p.words("Tones and channel checks, both sides.", 256, 484, 22, "#1d1f24", "serif_bold")
     p.words("HI-FI LABORATORY SERIES", 256, 40, 26, "#1d1f24", "sign")
     return p.done(1.5)
 
@@ -435,7 +435,7 @@ def office():
     p.words("CLICK", 92, 150, 52, "#1f5a7a", "bold", turn=14)
     p.words("SIGH", 446, 224, 34, "#4a2246", "bold", turn=8)
     p.words("40 SOUNDS OF THE OFFICE", 256, 52, 60, "#26282e", "bold", fit=476)
-    p.words("For film, radio and the unemployed", 256, 94, 25, "#8a3020", "serif_bold")
+    p.words("For film, radio and the stage", 256, 94, 25, "#8a3020", "serif_bold")
     p.words("ALL NEW HUMS", 256, 430, 46, "#f0e8c8", "round")
     return p.done(1.5)
 

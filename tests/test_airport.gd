@@ -362,7 +362,7 @@ func test_rooms_keep_their_state() -> void:
 	await game.floors.load_floor(1)
 	await game.floors.load_floor(41)
 	equal(_airport().times_flown(), 1, "flights after coming back")
-	equal(String(_airport().booking().to), "SOMEWHERE WARM", "the booking")
+	equal(String(_airport().booking().to), "LISBON", "the booking")
 	equal((_find("QuietRoom") as AirportQuiet).sky, 0, "the window")
 	check(not (_find("WalkwayEastOn") as AirportWalkway).running, "the walkway started again")
 	await clean_up()
@@ -377,32 +377,6 @@ func test_crew_room() -> void:
 	await wait_until(func() -> bool: return _airport().is_announcing(), 5.0, "the tape")
 	check(AirportClocks.time_on(4, 60) < AirportClocks.time_on(4, 0), "the last clock runs like the others")
 	check(AirportClocks.time_on(0, 60) > AirportClocks.time_on(0, 0), "New York has stopped")
-	await clean_up()
-
-
-## A cup appears beside where the player sat, but only once they have looked away.
-func test_company() -> void:
-	var company := await _enter("Company") as AirportCompany
-	var seats := _find("SeatsA_1_1")
-	var seat := seats.find_children("*", "Seat", true, false)[0] as Seat
-	game.player.sit(seat)
-	await settle()
-	check(company._last == seat, "nobody noticed them sit")
-	game.player.stand()
-	await _stand(company, Vector3(0, 0, -5.0), Vector3(10, 1.5, -5))
-	company._wait = 0.1
-	await wait_until(func() -> bool: return company._cup.enabled, 4.0, "the cup")
-	company._cup.use(game.player)
-	check(_hand() != null, "no coffee")
-	await clean_up()
-
-
-func test_somebody_meets_you() -> void:
-	var circle := await _enter("ClaimMeeting", 0) as AirportMeeting
-	await _stand(circle, Vector3.ZERO)
-	circle._waited = AirportMeeting.PATIENCE - 0.1
-	await wait_until(func() -> bool: return circle.met, 3.0, "company")
-	await get_tree().create_timer(2.0).timeout
 	await clean_up()
 
 

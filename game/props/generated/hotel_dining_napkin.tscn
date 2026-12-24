@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 5235f12660fb8c055b60998b4732e33b as ebffea4545dd5f21416ec55e72f921ed
+; built from a2dce1322a0e78fa4e1895da233a2a01 as ebffea4545dd5f21416ec55e72f921ed
 
 [ext_resource type="Script" path="res://game/props/hotel/dining_napkin.gd" id="ext_1"]
 

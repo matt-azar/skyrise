@@ -1,10 +1,11 @@
 extends Prop
-## Tuesday Night Mixed, on slotted cards. A season is thirty weeks. Another week
-## has been played every time you come back.
+## Tuesday Night Mixed, on slotted cards. A season is thirty weeks, and
+## another is played between visits.
 
 const TEAMS: Array[String] = ["Pin Pals", "Third Shift", "Late Elevator", "The Gutter Balls"]
 const STRENGTH: Array[float] = [1.25, 1.1, 1.0, 0.45]
-const FIRST_WEEK := 31
+const FIRST_WEEK := 12
+const LAST_WEEK := 30
 const PAPER := "#efe8d6 r0.85"
 const INK := "#23211f r0.7"
 const COLUMNS: Array[float] = [-0.4, 0.2, 0.4, 0.62]
@@ -44,7 +45,7 @@ func capture() -> Variant:
 
 
 func restore(state: Variant) -> void:
-	week = int(state) + 1
+	week = mini(int(state) + 1, LAST_WEEK)
 	_fill()
 
 
@@ -83,8 +84,8 @@ func _fill() -> void:
 			if column == 3:
 				pins = pins.insert(pins.length() - 3, ",")
 			_card(cards, pins, Vector3(COLUMNS[column], y, 0.066), 0.24 if column == 3 else 0.15, "bold")
-	_card(cards, "Ivy    210    nine frames", Vector3(-0.09, 0.145, 0.066), 0.62, "sign", 0.075)
-	_card(cards, "Week %d of 30" % week, Vector3(0.55, 0.145, 0.066), 0.36, "sign", 0.075)
+	_card(cards, "Otto    279", Vector3(-0.09, 0.145, 0.066), 0.62, "sign", 0.075)
+	_card(cards, "Week %d of %d" % [week, LAST_WEEK], Vector3(0.55, 0.145, 0.066), 0.36, "sign", 0.075)
 	_cards.mesh = cards.build()
 
 

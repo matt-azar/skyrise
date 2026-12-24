@@ -3,42 +3,42 @@
     "tickets": {
       "voice": "af_nicole",
       "effect": "phone",
-      "text": "Cloud Pier, tickets. We're closed for the winter. We open again in the spring. If you're already inside, please stay where you are, and I'll count again."
+      "text": "Cloud Pier ticket office. This is a recording. The pier is closed for the winter and will open again in the spring."
     },
     "tickets_2": {
       "voice": "af_nicole",
       "effect": "phone",
-      "text": "Two thousand, two hundred and twelve. Two thousand, two hundred and thirteen. Would you hold? I've lost my place."
+      "text": "Cloud Pier ticket office. This is a recording. Tickets are ten cents for children and a quarter for adults."
     },
     "lost": {
       "voice": "bf_emma",
       "effect": "phone",
-      "text": "Lost children. No, dear, nobody's reported you missing. Would you like me to write you down anyway?"
+      "text": "Lost children's room. This is a recording. If you have lost a child, come to level thirty-five and look for the blue lamp."
     },
     "lost_2": {
       "voice": "bf_emma",
       "effect": "phone",
-      "text": "Lost children. She's just stepped out. She always just stepped out. Try her again at closing."
+      "text": "Lost children's room. This is a recording. The room closes at ten. Any child still here will be taken to the ticket booth."
     },
     "workshop": {
       "voice": "am_michael",
       "effect": "phone",
-      "text": "Workshop. If it's squealing, it wants oil. If it's humming, leave it be. If it's laughing, that's not one of mine."
+      "text": "Workshop. This is a recording. If a ride has stopped, turn off its lever and tell me which one it is."
     },
     "workshop_2": {
       "voice": "am_michael",
       "effect": "phone",
-      "text": "Workshop. I'm up a ladder. Put it down gently, will you? The bell sets the bulbs off."
+      "text": "Workshop. This is a recording. I'm out on the rides until four. Leave a note on the bench."
     },
     "office": {
       "voice": "bm_george",
       "effect": "phone",
-      "text": "Marchbanks. Sixty floors, I tell you. Sixty! Who is this? This is my telephone."
+      "text": "Odell Marchbanks's office. This is a recording. For parties and school groups, please write to us at level thirty-seven."
     },
     "office_2": {
       "voice": "bm_george",
       "effect": "phone",
-      "text": "Marchbanks. Has it stopped raining in there?"
+      "text": "Odell Marchbanks's office. This is a recording. Mr. Marchbanks is away until the spring."
     }
   }
 }

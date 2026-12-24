@@ -1,6 +1,6 @@
 extends Prop
 ## The tall clock among the oversize goods, stopped at 9:40. Winding it makes it
-## strike, once for every hour, and it stops again.
+## strike three times.
 
 
 func _ready() -> void:
@@ -10,5 +10,4 @@ func _ready() -> void:
 		strikes.tween_interval(1.6)
 		for i: int in 3:
 			strikes.tween_callback(func() -> void: sound("hotel_strike", Vector3(0, 1.4, 0), -6.0, 0.8))
-			strikes.tween_interval(1.9)
-		strikes.tween_callback(func() -> void: Captions.say(self, "It strikes three, and the hands stay at 9:40.")))
+			strikes.tween_interval(1.9))

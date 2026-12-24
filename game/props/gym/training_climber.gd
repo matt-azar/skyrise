@@ -1,13 +1,11 @@
 class_name GymClimber
 extends Prop
 ## A stair climber that counts the floors of this building, from the one it stands
-## on. It knows their names. It does not stop at the top.
+## on. It names each one, and says ROOF above the last.
 
 const STEPS_A_FLOOR := 11
 const EYE := Vector3(0, 1.92, 0.02)
 const FROM := 20
-## What it says above the last floor there is.
-const BEYOND: Array[String] = ["ROOF", "MORE STAIRS", "STILL STAIRS", "A LIGHT ON", "WET COAT ON A HOOK", "SHE IS ONE AHEAD", "MIND THE STEP", "KEEP LEFT", "ALMOST"]
 
 ## Steps climbed since it was last cleared.
 var steps := 0
@@ -69,12 +67,14 @@ func level() -> int:
 	return FROM + steps / STEPS_A_FLOOR
 
 
-## What the building calls a level, or what the machine thinks is up there.
+## What the building calls a level.
 func name_of(which: int) -> String:
 	if which > _top:
-		return BEYOND[mini(which - _top - 1, BEYOND.size() - 1)]
+		return "ROOF"
 	var stop := Building.stop_at(which)
-	return String(stop.name).to_upper() if not stop.is_empty() else "NO STOP HERE"
+	if stop.is_empty():
+		return "NO STOP"
+	return String(stop.name).to_upper() if Visited.has(which) else "NOT VISITED"
 
 
 func _process(delta: float) -> void:
@@ -89,8 +89,6 @@ func _process(delta: float) -> void:
 			_shown_level = level()
 			_roll = 0.0
 			sound("gym_training_split", _board.position, -18.0, 0.9 if level() <= _top else 0.7)
-			if level() == _top + 1:
-				Captions.say(self, "That is the roof. The stairs go on.")
 	_place()
 	if _station.in_use():
 		var bob := sin(_phase * PI) if Settings.head_bob else 0.0

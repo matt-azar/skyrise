@@ -83,7 +83,7 @@ func _on_used(_player: Player) -> void:
 		_groan.stop()
 		_busy = false
 		if not is_open:
-			Captions.say(self, "Shut. It is quieter than quiet.", 2.5)
+			Captions.say(self, "The door is shut and sealed.", 2.5)
 		_place(false))
 
 

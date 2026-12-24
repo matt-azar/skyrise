@@ -6,22 +6,22 @@ const Stock := preload("res://game/props/mall/west15/stock.gd")
 const TOP := 1.0
 ## Name, color, and what it does to the description.
 const NOTES: Array[Array] = [
-	["Cut grass", "#7aa03a", "Opens with a lawn nobody asked you to keep off."],
-	["Cold rain", "#7ab0c8", "Opens like a coat somebody just brought in."],
-	["Orange peel", "#e8913a", "Opens bright, then checks the time."],
-	["Old roses", "#c04a6a", "The roses arrive late and a little tired."],
-	["Library", "#8a6a48", "Underneath, paper, and a person being shushed."],
-	["Warm vinyl", "#5a3a5a", "Then a car that has been sitting in the sun."],
-	["Cedar", "#a05a34", "Dries down to a pencil."],
-	["Vanilla", "#ead9a0", "Dries down to a cake in another apartment."],
-	["Elevator", "#b89a50", "Dries down to brass, carpet and a soft bell."],
+	["Cut grass", "#7aa03a", "Opens with fresh cut grass."],
+	["Cold rain", "#7ab0c8", "Opens with cold rain."],
+	["Orange peel", "#e8913a", "Opens with orange peel."],
+	["Old roses", "#c04a6a", "Dried roses follow."],
+	["Library", "#8a6a48", "Old paper follows."],
+	["Warm vinyl", "#5a3a5a", "Warm vinyl follows."],
+	["Cedar", "#a05a34", "Dries down to cedar."],
+	["Vanilla", "#ead9a0", "Dries down to vanilla."],
+	["Elevator", "#b89a50", "Dries down to brass and carpet."],
 ]
 const NAMES: Array[String] = [
-	"Croquet", "Picnic, Interrupted", "Roof Garden", "Summer Reading", "Treehouse", "Atrium", "Convertible", "Driving Lesson", "Parking Level Green",
-	"The Long Hedge", "Forgiven", "Umbrella Stand", "Overdue", "Lamp in the Window", "Fourteen and a Half", "Taxi, Midnight", "Back Seat Nap", "Nobody's Floor",
-	"Cruise Ship, Winter", "Aunt's Handbag", "Matinee", "Marmalade Thief", "Good Report Card", "Waiting Room", "First Stereo", "Roller Rink", "Going Up",
+	"Croquet", "Picnic", "Roof Garden", "Summer Reading", "Treehouse", "Atrium", "Convertible", "Driving Lesson", "Parking Level Green",
+	"The Long Hedge", "Rose Cedar", "Umbrella Stand", "Reading Room", "Lamplight", "Fourteen and a Half", "Taxi", "Back Seat Nap", "Ground Floor",
+	"Cruise Ship", "Aunt's Handbag", "Matinee", "Marmalade", "Report Card", "Waiting Room", "First Stereo", "Roller Rink", "Going Up",
 ]
-const TESTERS: Array[Array] = [["Lobby", "Marble, floor wax and a door that keeps turning."], ["Mezzanine", "Neither here nor there. A little pepper."], ["Overcoat No. 4", "Somebody else's. They were just here."]]
+const TESTERS: Array[Array] = [["Lobby", "Cedar and floor wax."], ["Mezzanine", "Pepper and amber."], ["Overcoat No. 4", "Wool and tobacco."]]
 const MOST := 0.46
 const POUR := 0.24 # A second.
 
@@ -86,9 +86,9 @@ func description() -> String:
 	for i: int in 3:
 		var share := amounts[i] / total
 		if share > 0.52:
-			return text + " Mostly %s, if anyone asks." % String(NOTES[picks[i]][0]).to_lower()
+			return text + " Mostly %s." % String(NOTES[picks[i]][0]).to_lower()
 		if share < 0.12:
-			return text + " The %s is only a rumor." % String(NOTES[picks[i]][0]).to_lower()
+			return text + " The %s is faint." % String(NOTES[picks[i]][0]).to_lower()
 	return text
 
 
@@ -195,7 +195,7 @@ func _atomizer(called: String, text: String, tint: Color) -> Held:
 	held.on_use = func(by: Player) -> void:
 		if int(held.data.left) <= 0:
 			Sounds.play(by, "click", Vector3(0, 1.5, 0), -14.0, 1.4)
-			Captions.say(by, "Empty. It lingers, though.")
+			Captions.say(by, "The bottle is empty.")
 			return
 		held.data.left = int(held.data.left) - 1
 		_mist(by, tint)
@@ -239,7 +239,6 @@ static func _mist(by: Player, tint: Color) -> void:
 	cloud.global_transform = by.camera.global_transform.translated_local(Vector3(0.12, -0.1, -0.4))
 	cloud.finished.connect(cloud.queue_free)
 	cloud.emitting = true
-	by.get_tree().call_group(Stock.FOLK, &"sprayed", by.camera.global_position - by.camera.global_basis.z)
 
 
 func _test(player: Player, i: int) -> void:

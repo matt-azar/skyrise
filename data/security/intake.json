@@ -2,20 +2,13 @@
  "questions": [
   {
    "id": "name",
-   "ask": "1. Name, if any",
+   "ask": "1. Name",
    "answers": [
     "You",
-    "The Undersigned",
     "Withheld",
-    "Ivy",
-    "Same as last time"
-   ],
-   "remarks": [
-    "",
-    "",
-    "",
-    "There is an Ivy already. There is room.",
-    ""
+    "On the list",
+    "See badge",
+    "See attached card"
    ]
   },
   {
@@ -23,9 +16,9 @@
    "ask": "2. Purpose of visit",
    "answers": [
     "Looking around",
-    "Being looked at",
-    "Lost",
-    "Returning"
+    "Delivery",
+    "Meeting",
+    "Repairs"
    ]
   },
   {
@@ -34,18 +27,18 @@
    "answers": [
     "Yes",
     "No",
-    "By whom?",
-    "Not this early"
+    "By the Warden",
+    "By the workshop"
    ]
   },
   {
    "id": "before",
    "ask": "4. Have you been here before?",
    "answers": [
-    "Not yet",
+    "No",
     "Once",
-    "It feels that way",
-    "Ask the cameras"
+    "Several times",
+    "I work here"
    ]
   },
   {
@@ -53,23 +46,18 @@
    "ask": "5. Is anyone with you?",
    "answers": [
     "No",
-    "Not that I can see",
-    "Please check"
-   ],
-   "remarks": [
-    "",
-    "",
-    "Checking."
+    "One person",
+    "A group"
    ]
   },
   {
    "id": "leaving",
-   "ask": "6. Will you be leaving?",
+   "ask": "6. When will you leave?",
    "answers": [
-    "Yes",
-    "In time",
-    "Is that usual?",
-    "By the stairs"
+    "Within the hour",
+    "This afternoon",
+    "By six",
+    "This evening"
    ]
   }
  ],
@@ -207,7 +195,7 @@
      "solid": false
     }
    ],
-   "line": "Shirts, one shoe, and an alarm clock. The clock is running."
+   "line": "Shirts, a shoe, a toothbrush and an alarm clock."
   },
   {
    "name": "doctor's bag",
@@ -312,7 +300,7 @@
      "sides": 8
     }
    ],
-   "line": "A stethoscope, an apple, and seven spoons."
+   "line": "A stethoscope, an apple and seven spoons."
   },
   {
    "name": "long black case",
@@ -419,7 +407,7 @@
      "solid": false
     }
    ],
-   "line": "A trumpet. The mouthpiece is still warm."
+   "line": "A trumpet and an orange."
   },
   {
    "name": "shopping bag",
@@ -555,7 +543,7 @@
      "solid": false
     }
    ],
-   "line": "Dinner for one. The fish is looking at the lens."
+   "line": "A pineapple, a bottle, a fish and six eggs."
   },
   {
    "name": "briefcase",
@@ -662,7 +650,7 @@
      "solid": false
     }
    ],
-   "line": "A sandwich and a briefcase. In that briefcase, a briefcase."
+   "line": "A sandwich and a set of smaller briefcases."
   },
   {
    "name": "hat box",
@@ -717,7 +705,7 @@
      "solid": false
     }
    ],
-   "line": "A hat, brim down, with nobody under it."
+   "line": "A hat with a feather in it."
   },
   {
    "name": "gray suitcase",
@@ -852,7 +840,7 @@
      "solid": false
     }
    ],
-   "line": "The building. One floor is lit, and there is something in the elevator.",
+   "line": "A crowbar, bolt cutters and a flashlight.",
    "odd": true
   },
   {
@@ -1000,7 +988,7 @@
      "solid": false
     }
    ],
-   "line": "Stairs, going down. The bag weighs nothing.",
+   "line": "Four kitchen knives and a sharpening steel.",
    "odd": true
   }
  ],
@@ -1095,9 +1083,8 @@
    ],
    "verb": "Shake",
    "lines": [
-    "Rain comes off it. It has been here since spring.",
-    "More rain.",
-    "Dry. It seems disappointed."
+    "Some dust falls out of it.",
+    "The umbrella is clean now."
    ],
    "sound": "rustle",
    "pose": [
@@ -1230,8 +1217,7 @@
    ],
    "verb": "Try it on",
    "lines": [
-    "It fits. That is the trouble.",
-    "Still the left one."
+    "The glove is a little too big."
    ],
    "sound": "rustle",
    "metal": false
@@ -1372,8 +1358,7 @@
    ],
    "verb": "Spin a wheel",
    "lines": [
-    "It spins for a very long time.",
-    "It was already spinning."
+    "The wheel spins well."
    ],
    "sound": "office80_ratchet_tick"
   },
@@ -1928,8 +1913,7 @@
    ],
    "verb": "Shake",
    "lines": [
-    "Every one from a different coat.",
-    "One of them is yours. Look at your sleeve."
+    "The jar is about half full of buttons."
    ],
    "sound": "clink",
    "metal": false
@@ -2018,8 +2002,7 @@
    ],
    "verb": "Listen",
    "lines": [
-    "Ticking. It says 3:52.",
-    "Still 3:52. Still ticking."
+    "The watch is ticking, but it is slow."
    ],
    "sound": "clock_tick",
    "metal": true,
@@ -2101,8 +2084,7 @@
    ],
    "verb": "Shake",
    "lines": [
-    "Snow falls on a small tall building. One floor is lit.",
-    "The light moved down a floor."
+    "The snow falls on a small model of a tall building."
    ],
    "sound": "ice",
    "metal": false,
@@ -2204,8 +2186,7 @@
    ],
    "verb": "Hold it up",
    "lines": [
-    "No wind. There has never been any wind on this floor.",
-    "It pulls, once."
+    "The kite has a small tear in one corner."
    ],
    "sound": "paper_crumple",
    "metal": false
@@ -2446,8 +2427,7 @@
    ],
    "verb": "Look through",
    "lines": [
-    "Everything is the same, only closer.",
-    "Over there. No, it's gone."
+    "The lenses are for reading. Things far away look blurred."
    ],
    "sound": "clink",
    "metal": true,
@@ -2499,10 +2479,9 @@
      "shape": "cylinder"
     }
    ],
-   "verb": "Make a wish",
+   "verb": "Smell",
    "lines": [
-    "Noted.",
-    "One each."
+    "The candle smells of vanilla."
    ],
    "metal": false,
    "pose": [
@@ -2515,7 +2494,7 @@
    ]
   },
   "lunch": {
-   "title": "Somebody's lunch",
+   "title": "Lunch bag",
    "size": [
     0.17,
     0.2,
@@ -2555,7 +2534,7 @@
    ],
    "words": [
     {
-     "text": "PLEASE",
+     "text": "LUNCH",
      "height": 0.022,
      "at": [
       0,
@@ -2568,8 +2547,7 @@
    ],
    "verb": "Look inside",
    "lines": [
-    "A boiled egg, and a card that says: enjoy it, you've earned it.",
-    "The egg has a face drawn on it. It looks asleep."
+    "There is a boiled egg and a roll in the bag."
    ],
    "sound": "paper_crumple",
    "metal": false

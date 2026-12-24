@@ -55,9 +55,9 @@ func _use(_player: Player) -> void:
 		_left = RUNS
 		_tick.play()
 		set_process(true)
-		Captions.say(self, "It ticks. The hands seem willing.")
+		Captions.say(self, "The clock is ticking.")
 	elif _winds > 4:
-		Captions.say(self, "Tight as it goes.")
+		Captions.say(self, "It is fully wound.")
 
 
 func _process(delta: float) -> void:
@@ -75,7 +75,7 @@ func _process(delta: float) -> void:
 		return
 	_hammer.rotation.z = sin(_left * 95.0) * 0.45
 	if _left <= 0.0:
-		_stop("It rings until it is sure, then stops at 9:40.")
+		_stop("The alarm has run down. The clock says 9:40.")
 
 
 func _stop(words: String) -> void:
@@ -89,5 +89,5 @@ func _stop(words: String) -> void:
 	_handle.prompt = "Wind the clock"
 	set_process(false)
 	sound("click", Vector3(0, 0.1, 0), -14.0)
-	Captions.say(self, "9:40. That was a minute, and now it isn't." if words.is_empty() else words)
+	Captions.say(self, "The clock says 9:40." if words.is_empty() else words)
 	fact("bedroom_clock")

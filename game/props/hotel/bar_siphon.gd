@@ -1,5 +1,5 @@
 extends Prop
-## A soda siphon with a mind to spray.
+## A soda siphon that sprays.
 
 var _spray: Node3D
 var _hiss: AudioStreamPlayer3D
@@ -19,14 +19,12 @@ func _ready() -> void:
 	handle("Squirt the siphon", Vector3(0.14, 0.32, 0.18), Vector3(0, 0.16, 0.02), _on_used)
 
 
-func _on_used(player: Player) -> void:
+func _on_used(_player: Player) -> void:
 	if _busy:
 		return
 	_busy = true
 	_spray.show()
 	_hiss.play()
-	if Hands.has(self, "drink"):
-		Captions.say(player, "It was fine as it was. Now it is fizzy.")
 	await get_tree().create_timer(0.7, false).timeout
 	_spray.hide()
 	_hiss.stop()

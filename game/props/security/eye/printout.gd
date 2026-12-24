@@ -17,7 +17,7 @@ static func of_camera(net: SecurityNet, index: int) -> Dictionary:
 static func data_of(image: Image, camera: Dictionary) -> Dictionary:
 	image.convert(Image.FORMAT_RGB8)
 	image.resize(KEPT.x, KEPT.y, Image.INTERPOLATE_BILINEAR)
-	var place: String = "Elevator" if camera.floor == "elevator" else Building.stop_at(int(camera.level)).name
+	var place: String = "Elevator" if camera.floor == "elevator" else Visited.title_of(Building.stop_at(int(camera.level)))
 	return {"jpg": Marshalls.raw_to_base64(image.save_jpg_to_buffer(0.75)), "caption": "%s\n%s" % [camera.name, place]}
 
 

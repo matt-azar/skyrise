@@ -1,6 +1,6 @@
 extends Prop
-## A wall clock for one city. The second hand climbs to twelve and thinks better
-## of it.
+## A wall clock for one city. The second hand goes round and the minute does not
+## change.
 
 @export var city := "NEW YORK"
 @export var ink := "#f3ead3"
@@ -18,8 +18,4 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
-	# One minute, except that the last second never comes.
-	var second := floorf(fmod(_time, 61.0))
-	if second >= 59.0:
-		second = 59.0 - absf(sin(_time * 5.0)) * 0.35
-	_hand.rotation.z = -second / 60.0 * TAU
+	_hand.rotation.z = -floorf(fmod(_time, 60.0)) / 60.0 * TAU

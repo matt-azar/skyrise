@@ -36,7 +36,7 @@ func _ready() -> void:
 		_slide(not is_open)
 		sound("door_open" if is_open else "door_close", _drawer.position, -16.0, 1.6)
 		if is_open:
-			Captions.say(self, "Four figures. Room for five.", 2.5), _drawer)
+			Captions.say(self, "Four small figures.", 2.5), _drawer)
 	_work = pivot(Vector3(0.06, 0.872, 0.14))
 	_next = handle("", Vector3(0.26, 0.2, 0.24), Vector3(0.06, 0.95, 0.14), _work_on)
 	_slide(false, true)
@@ -75,7 +75,7 @@ func _work_on(_player: Player) -> void:
 	sound(SOUNDS[step], _work.position, -8.0, 1.2)
 	if step == 3:
 		get_tree().call_group(PenthouseDollhouse.GROUP, &"add_chair")
-		Captions.say(self, "One more chair in the dining room. That makes three.", 3.5)
+		Captions.say(self, "The chair is in the dollhouse, in the dining room.", 3.5)
 	_show()
 
 

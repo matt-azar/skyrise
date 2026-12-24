@@ -1,7 +1,7 @@
 class_name HauntedMutoscopeCard
 extends Node2D
 ## One card of the peep show, drawn in shades of brown. The reel shows someone
-## who comes up to an attic and looks into a machine.
+## who comes up to an attic, looks into a machine and goes away.
 
 const SIZE := Vector2(320, 240)
 const COUNT := 72
@@ -18,7 +18,7 @@ var number := 0:
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, SIZE), PALE)
 	if number >= COUNT:
-		_line("The End. Please don't turn round.", 118)
+		_line("The End", 118)
 		return
 	var part := number / 18
 	var t := (number % 18) / 17.0
@@ -69,19 +69,16 @@ func _stairs(t: float) -> void:
 	draw_circle(Vector2(290, 30), 12, PALE)
 
 
-## An attic with a machine in it. Later, somebody behind.
+## An attic with a machine in it. They look into it, and go away again.
 func _attic(t: float, second: bool) -> void:
 	draw_rect(Rect2(0, 0, 320, 240), MID)
 	draw_colored_polygon(PackedVector2Array([Vector2(0, 0), Vector2(320, 0), Vector2(320, 90), Vector2(230, 20), Vector2(90, 20), Vector2(0, 90)]), MID.darkened(0.45))
 	draw_rect(Rect2(0, 185, 320, 55), MID.darkened(0.3))
 	draw_rect(Rect2(216, 120, 34, 76), DARK)
 	draw_circle(Vector2(228, 112), 20, DARK)
-	var x := lerpf(40.0, 186.0, t) if not second else 186.0
-	_person(Vector2(x, 198), 1.0, sin(t * 26.0) * 8.0 if not second else 0.0, 0.0 if not second and t < 0.95 else 0.32)
-	if second:
-		var pale := Color(PALE, clampf(t * 1.6, 0.0, 0.9))
-		var near := lerpf(30.0, 138.0, floorf(t * 6.0) / 6.0)
-		_figure(Vector2(near, 198), 1.12, pale, 0.0, 0.12 * t)
+	var gone := clampf((t - 0.5) * 2.0, 0.0, 1.0) if second else 1.0 - t
+	var is_bent := gone < 0.05
+	_person(Vector2(lerpf(186.0, 40.0, gone), 198), 1.0, 0.0 if is_bent else sin(gone * 26.0) * 8.0, 0.32 if is_bent else 0.0)
 
 
 func _person(feet: Vector2, tall: float, stride: float, bend := 0.0) -> void:

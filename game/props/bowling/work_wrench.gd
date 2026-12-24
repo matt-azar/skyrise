@@ -1,5 +1,5 @@
 extends Prop
-## The 7/16 wrench that never stays on the tool board. Leave it near lane six.
+## The 7/16 wrench that belongs on the tool board. Leave it near lane six.
 
 var _node: MeshInstance3D
 var _handle: Interactable

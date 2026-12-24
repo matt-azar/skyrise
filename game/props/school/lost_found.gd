@@ -1,12 +1,12 @@
 extends Prop
-## The lost and found. There is always one more thing in it.
+## The lost and found: a box of coats with a few things under them.
 
 const THINGS: Array[Array] = [
-	["mitten_left", "Left mitten", "A left mitten. It's warm."],
-	["whistle", "Whistle", "A whistle. You decide not to."],
-	["glasses", "Small glasses", "Your prescription, as it happens."],
-	["tooth", "Tooth in an envelope", "\"Rudy, second grade.\" It has been through the mail."],
-	["sock", "Sock", "The other sock. It's damp."],
+	["mitten_left", "Left mitten", "A left mitten."],
+	["whistle", "Whistle", "A gym whistle."],
+	["glasses", "Small glasses", "A child's glasses."],
+	["tooth", "Tooth in an envelope", "The envelope says \"Rudy, second grade.\""],
+	["sock", "Sock", "One white sock."],
 ]
 
 var taken := 0
@@ -25,7 +25,7 @@ func _ready() -> void:
 		taken += 1
 		if right and pick[0] == "mitten_left":
 			Hands.of(player).discard()
-			Captions.say(self, "The left one was on top. You leave the pair together.")
+			Captions.say(self, "The left mitten is in the box. You leave the right one with it.")
 			fact("school_mittens")
 			return
 		Hands.of(player).take(SchoolThings.held(pick[0], pick[1], pick[2])))

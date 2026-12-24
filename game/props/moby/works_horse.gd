@@ -66,7 +66,7 @@ func mince() -> void:
 	if left <= 0:
 		left = ROW
 		sound("moby_works_slice", Vector3(0, TOP, 0), 0.0, 0.7)
-		Captions.say(self, "Another horse-piece, up from the blubber-room.")
+		Captions.say(self, "You haul up another horse-piece from the blubber-room.")
 		_show()
 		return
 	_busy = true
@@ -92,7 +92,7 @@ func mince() -> void:
 		if tub == FULL:
 			Captions.say(self, "The tub is full of it, “fast as the sheets from a rapt orator’s desk.”")
 		elif left == ROW - 1:
-			Captions.say(self, "“Bible leaves! Bible leaves!” Thin as you can, or the mates will have a word."))
+			Captions.say(self, "“Bible leaves! Bible leaves!” The thinner they are cut, the sooner the oil comes out."))
 
 
 func _on_take(player: Player) -> void:
@@ -104,7 +104,7 @@ func _on_take(player: Player) -> void:
 		tub -= 4
 		hands.take(MobyWorksThings.make("bible_leaves"))
 	else:
-		Captions.say(self, "Scraps. Mince a few more pages first.")
+		Captions.say(self, "There are only scraps left. Mince a few more pages first.")
 	sound("moby_works_slice", Vector3(0, 0.3, 0), -8.0, 0.8)
 	_show()
 

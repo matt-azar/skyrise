@@ -2,7 +2,7 @@ class_name HotelWireRecorder
 extends Prop
 ## The night manager dictates to this. Pick a spool and listen, or speak.
 
-const TITLES: Array[String] = ["To all staff", "If you are seen", "Coffee", "For the morning man", "Speak into it"]
+const TITLES: Array[String] = ["Elevator inspection", "Breakages", "Coffee", "For the day manager", "Record"]
 const HINT := "[1]-[5]  Choose a spool      [Q]  Switch off"
 
 var _station: PropStation
@@ -70,8 +70,8 @@ func _on_pressed(event: InputEvent) -> void:
 		_line.run([0.8, recordings[which], 0.6])
 		return
 	_lamp.visible = true
-	_line.run([0.5, "(The red lamp is lit. The wire turns. You say nothing much.)", func() -> void: _lamp.visible = false, 0.8,
-			"(It plays back. A quiet room. Somebody comes in, and tries not to disturb you.)", 0.6])
+	_line.run([0.5, "(Recording.)", func() -> void: _lamp.visible = false, 0.8,
+			"(It plays back the sound of the room.)", 0.6])
 
 
 func _process(delta: float) -> void:

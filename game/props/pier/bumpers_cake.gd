@@ -47,5 +47,5 @@ func _toggle(_player: Player) -> void:
 
 func _taste(_player: Player) -> void:
 	sound("crunch", Vector3(0, 1.1, 0), -14.0, 1.2)
-	Captions.say(self, ["Sugar. Then dust.", "Mostly plaster now.", "It has outlasted the bakery."][_tastes % 3])
+	Captions.say(self, ["The icing is hard and sweet.", "It is mostly plaster.", "There is no cake in it."][_tastes % 3])
 	_tastes += 1

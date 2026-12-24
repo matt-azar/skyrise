@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 665017de8859221623b2b96fc66c4ba5 as ed346c84fa8c4704bcae328a902db6d3
+; built from cdf782bfb7b63380ef187d8a64bafe6c as ee201c9032c89abaaba999103d7678fa
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/light_panel.tres" id="ext_2"]
@@ -2410,7 +2410,7 @@ points = 0.1
 
 [node name="SignRooms" parent="Props" unique_id=671001481 instance=ExtResource("ext_61")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 2.24, -5.08)
-text = "ROOMS 1 –"
+text = "ROOMS"
 
 [node name="SignA" parent="Props" unique_id=1274951994 instance=ExtResource("ext_61")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.24, -5.08)
@@ -2418,7 +2418,7 @@ text = "A   IDENTIFICATION"
 
 [node name="SignStaff" parent="Props" unique_id=672351597 instance=ExtResource("ext_61")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.2, 2.2, 10.48)
-text = "STAFF, MOSTLY"
+text = "STAFF ONLY"
 points = 0.075
 
 [node name="SignLine" parent="Props" unique_id=1386691681 instance=ExtResource("ext_61")]

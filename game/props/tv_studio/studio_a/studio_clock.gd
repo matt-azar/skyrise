@@ -1,5 +1,5 @@
 extends Prop
-## Clocks that all agree. The second hand goes round and the minute never comes.
+## A row of clocks. The second hand goes round and the minute does not change.
 
 ## One name for each clock, set side by side. An empty name shows no plate.
 @export var places: Array = ["NEW YORK"]

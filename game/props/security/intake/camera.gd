@@ -1,11 +1,10 @@
 class_name SecurityIntakeCamera
 extends Prop
 ## The camera that faces the height chart. It works by a timer, so the visitor
-## can take their place. Nobody is ever in the picture.
+## can take their place.
 
 const SLOT := Vector3(0, 1.17, 0.16)
 const SIDES: Array[String] = ["FRONT", "LEFT", "RIGHT"]
-const REMARKS: Array[String] = ["The height chart, very sharp. Nobody in front of it.", "Left profile. It looks a lot like the front.", "Right profile. They are getting your good side."]
 
 var facing := 0
 var waiting := -1 # The side on the print in the slot.
@@ -85,12 +84,9 @@ func _on_take(player: Player) -> void:
 	var number := intake.number
 	BackRoomArt.add(page, Vector2i(390, 510), Vector2(0.13, 0.17), Vector3(0, 0, 0.002), func(canvas: Control) -> void: picture(canvas, Rect2(0, 0, 390, 510), number, SIDES[side]), 0.15)
 	held.pose = Transform3D(Basis(Vector3.RIGHT, 1.3), Vector3(0.12, -0.1, -0.3))
-	held.verb = "Look"
 	held.data = {"metal": false}
-	held.on_use = func(looker: Player) -> void: Captions.say(looker, REMARKS[side])
 	sound("page", SLOT, -10.0)
 	Hands.of(player).take(held)
-	Captions.say(self, REMARKS[side])
 
 
 ## Also printed on badges.
@@ -100,7 +96,7 @@ static func picture(canvas: Control, area: Rect2, number: int, side: String) -> 
 	var inner := Rect2(area.position + Vector2(18, 18) * grow, Vector2(354, 410) * grow)
 	SecurityIntakeChart.paint(canvas, inner)
 	canvas.draw_rect(inner, Color(0.16, 0.14, 0.1, 0.22))
-	# The number that ought to be held in front of somebody, in the air.
+	# The visitor's number.
 	var board := Rect2(inner.get_center() + Vector2(-82, 40) * grow, Vector2(164, 74) * grow)
 	canvas.draw_rect(Rect2(board.position + Vector2(6, 8) * grow, board.size), Color(0, 0, 0, 0.25))
 	canvas.draw_rect(board, Color("171b1a"))

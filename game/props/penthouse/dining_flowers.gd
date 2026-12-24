@@ -19,7 +19,7 @@ func _ready() -> void:
 		stems.append([Shapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(0.012, 0.12), Vector2(0.026, 0.22), Vector2(0.02, 0.3), Vector2(0, 0.37), Vector2(-0.02, 0.3), Vector2(-0.026, 0.22), Vector2(-0.012, 0.12)]), 0.0015, Blocks.material("#2c5a34 r0.5")), Transform3D(turn, Vector3(0, 0.04, 0))])
 	show_mesh(PenthouseLarder.gather(stems))
 	handle("Smell the lilies", Vector3(0.34, 0.5, 0.34), Vector3(0, 0.3, 0), func(_player: Player) -> void:
-		Captions.say(self, ["Cut this morning.", "Cool, green, and a little like rain.", "Seven stems. One for each night."].pick_random()))
+		Captions.say(self, "Seven fresh lilies."))
 
 
 ## One calla lily on a stem of this length, its stem starting at the origin.

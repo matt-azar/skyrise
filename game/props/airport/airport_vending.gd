@@ -1,9 +1,9 @@
 class_name AirportVending
 extends Prop
-## Travel Necessities: six things nobody packs. A lit button turns the coil, and the
-## thing lands in the tray. It has never asked for money.
+## Six things for travelers. A lit button turns the coil, and the thing lands in the
+## tray. It takes no money.
 
-const GOODS: Array = [["pillow", "NECK PILLOW"], ["plugs", "EAR PLUGS"], ["map", "MAP"], ["sock", "SOCK (1)"], ["air", "DUTY-FREE AIR"], ["warm", "COFFEE, HOT"]]
+const GOODS: Array = [["pillow", "NECK PILLOW"], ["plugs", "EAR PLUGS"], ["map", "MAP"], ["sock", "SOCKS"], ["air", "AIR FRESHENER"], ["warm", "COFFEE, HOT"]]
 const SHELF := Vector3(-0.30, 1.42, 0.12)
 
 var _coils: Array[Node3D] = []
@@ -43,7 +43,7 @@ func _ready() -> void:
 		handle("%d  %s" % [i + 1, String(GOODS[i][1]).capitalize()], Vector3(0.08, 0.07, 0.06), key, func(_player: Player) -> void: vend(i))
 	part(weld.done(), Vector3.ZERO)
 	words("TRAVEL NECESSITIES", 0.088, Vector3(0, 1.82, 0.323), Color("f4b80c"), "sign")
-	words("Things nobody packs", 0.044, Vector3(0, 1.74, 0.323), Color("e9e4d4"), "sign_light")
+	words("Press a number", 0.044, Vector3(0, 1.74, 0.323), Color("e9e4d4"), "sign_light")
 	lamp(Vector3(-0.08, 1.55, 0.26), Color("eef4e6"), 0.35, 1.6)
 	_flap = handle("Push the flap", Vector3(0.56, 0.24, 0.12), Vector3(-0.1, 0.52, 0.34), _reach_in)
 

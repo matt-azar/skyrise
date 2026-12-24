@@ -8,7 +8,6 @@ extends Prop
 
 const BAND := &"live_band"
 const DECK := &"live_loop_deck"
-const LISTENERS := &"live_listener"
 
 var part_name := ""
 var played: PropStation

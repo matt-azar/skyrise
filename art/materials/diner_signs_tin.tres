@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/diner_signs/tin_normal.png" id="1"]
+
+[resource]
+resource_name = "diner_signs_tin"
+albedo_color = Color(0.9, 0.86, 0.76, 1)
+metallic = 0.25
+roughness = 0.42
+normal_enabled = true
+normal_scale = 1.4
+normal_texture = ExtResource("1")
+uv1_scale = Vector3(1.6667, 1.6667, 1.6667)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 8.0
+uv1_world_triplanar = true

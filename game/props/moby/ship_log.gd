@@ -94,11 +94,11 @@ func nip() -> void:
 	var late := sand - GLASS
 	var count := _spoken(knots)
 	if late < -1.2:
-		Captions.say(self, "%s knots, but the sand was still running. She may be doing better than that." % count, 5.0)
+		Captions.say(self, "%s knots, but the sand was still running. The true speed is higher." % count, 5.0)
 	elif late > 1.2:
-		Captions.say(self, "%s knots, with the sand long out. No ship ever went so well." % count, 5.0)
+		Captions.say(self, "%s knots, but the sand had run out. The true speed is lower." % count, 5.0)
 	else:
-		Captions.say(self, "%s knots, and she is tied to a wharf at both ends." % count, 5.0)
+		Captions.say(self, "%s knots by the log." % count, 5.0)
 		fact("moby_ship_log")
 	_tell_how()
 

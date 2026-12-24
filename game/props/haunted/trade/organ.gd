@@ -81,7 +81,7 @@ func _lay_out_music() -> void:
 				var at := Vector3(way * 0.104 - 0.07 + note * 0.0175, y - 0.003 * ((note * 5 + stave * 3) % 8), 0.0147)
 				box(Vector3(0.0065, 0.005, 0.0006), at, "#2a2024 r0.9", book)
 				box(Vector3(0.001, 0.017, 0.0006), at + Vector3(0.0028, 0.008, 0), "#2a2024 r0.9", book)
-	words("171.  The Door Is on the Latch", 0.012, Vector3(-0.104, 0.108, 0.0148), Color("2a1c20"), "serif_bold", book)
+	words("171.  The Open Door", 0.012, Vector3(-0.104, 0.108, 0.0148), Color("2a1c20"), "serif_bold", book)
 	HauntedJoin.merge(book, 12.0)
 
 
@@ -167,7 +167,6 @@ func _process(delta: float) -> void:
 		_breathless += delta
 		if _breathless > HELP_AFTER:
 			_helper = true
-			Captions.say(self, "Somebody has started to work the pedals.")
 	else:
 		_breathless = 0.0
 	if _helper and voice.wind < 0.75:

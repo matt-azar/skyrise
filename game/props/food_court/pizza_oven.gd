@@ -65,7 +65,7 @@ func _stop() -> void:
 		var pizza := _pizza
 		_pizza = null
 		Hands.of(get_tree().get_first_node_in_group(&"player") as Player).take(pizza)
-		Captions.say(self, "It wants the oven.")
+		Captions.say(self, "Put it in the oven next.")
 
 
 func _use_oven(player: Player) -> void:
@@ -81,7 +81,7 @@ func _use_oven(player: Player) -> void:
 		pizza.verb = "Eat a slice"
 		pizza.on_use = func(by: Player) -> void: _eat(pizza, by)
 		hands.take(pizza)
-		Captions.say(self, {"Pizza": "Perfect. The whole floor smells of it.", "Burnt pizza": "Black at the edges. Black in the middle.", "Doughy pizza": "It could have used longer."}[pizza.title])
+		Captions.say(self, {"Pizza": "The pizza is cooked through.", "Burnt pizza": "The pizza is burnt.", "Doughy pizza": "The dough is still raw. It needed longer."}[pizza.title])
 	elif hands.item != null and hands.item.id == &"pizza":
 		_swing_door()
 		_inside = hands.give()
@@ -90,7 +90,7 @@ func _use_oven(player: Player) -> void:
 		_inside.transform = Transform3D(Basis.IDENTITY, Vector3(0.6, 1.02, 0.05))
 	else:
 		_swing_door()
-		Captions.say(self, "Hot, and waiting for a pizza.")
+		Captions.say(self, "The oven is hot and empty.")
 
 
 func _swing_door() -> void:
@@ -115,7 +115,7 @@ func _process(delta: float) -> void:
 		_oven.prompt = "Slide the pizza in" if Hands.has(self, "pizza") else "Open the oven"
 		return
 	_cooked += delta
-	_oven.prompt = "Take the pizza out" if _cooked < BURNT else "Rescue the pizza"
+	_oven.prompt = "Take the pizza out" if _cooked < BURNT else "Take the burnt pizza out"
 	var dough := _inside.get_node(^"Dough") as MeshInstance3D
 	var brown := Color("f0e0b8").lerp(Color("c88038"), clampf(_cooked / READY, 0, 1)).lerp(Color("181210"), clampf((_cooked - READY) / (BURNT - READY), 0, 1))
 	var crust := StandardMaterial3D.new()

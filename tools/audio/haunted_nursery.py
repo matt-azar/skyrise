@@ -101,18 +101,6 @@ def haunted_nursery_blocks():
     return mix(0.95, *[(0.6 * dice.random() ** 1.4, mix(0.2, (0, ring(dice.uniform(620, 1150), WOOD, 0.14), 0.9), (0, tap(900, 5000, 0.008), 0.5)), dice.uniform(0.3, 1)) for _ in range(19)])
 
 
-def haunted_nursery_claps():
-    """A small audience, some of it in gloves."""
-    claps = []
-    for _ in range(9):
-        at, every = dice.uniform(0, 0.5), dice.uniform(0.21, 0.3)
-        glove = dice.random() < 0.5
-        while at < 2.6:
-            claps.append((at, tap(180, 900, 0.02) if glove else tap(700, 3200, 0.014), dice.uniform(0.25, 0.7) * min(1, (2.9 - at) / 1.2)))
-            at += every * dice.uniform(0.92, 1.08)
-    return room(mix(3.0, *claps), 0.9, 0.4, 3500)
-
-
 def haunted_nursery_whistle():
     """A tin engine's whistle: two reeds and a good deal of air."""
     def toot(seconds):
@@ -141,22 +129,11 @@ def haunted_nursery_mama():
     return shape(hum * 0.5 * (1 - 0.5 * mouth) + loud * mouth, 0.05, 0.12) + shape(band(noise(n), 800, 3000), 0.1, 0.3) * 0.02
 
 
-def haunted_nursery_foot():
-    """A small wet foot on tile."""
-    return mix(0.3, (0, tap(250, 1800, 0.03), 1), (0.05, tap(1200, 6500, 0.03), 0.35), (0.09, tap(1800, 7000, 0.015), 0.2))
-
-
 def haunted_nursery_pipes():
     """Old plumbing, clearing its throat."""
     knocks = [(at, ring(pitch, [(1, 1, 0.3), (2.4, 0.6, 0.2), (4.1, 0.4, 0.1), (6.3, 0.2, 0.06)], 0.5), loud) for at, pitch, loud in ((0, 190, 1), (0.21, 190, 0.8), (0.4, 184, 0.9), (0.98, 196, 0.5), (1.12, 190, 0.7))]
     groan = voiced(slide(62, 48, 1.8), 1.8, [(240, 0.4, 1), (560, 0.2, 0.5)], 0.0)
     return room(mix(2.4, *knocks, (0.45, shape(groan, 0.5, 0.7), 0.5)), 1.0, 0.35, 1800)
-
-
-def haunted_nursery_heart():
-    """Somebody's heart, in a jar or not."""
-    beat = mix(0.6, (0, decay(sine(slide(68, 44, 0.25), 0.25), 0.14, 0.012), 1), (0.24, decay(sine(slide(80, 50, 0.2), 0.2), 0.1, 0.01), 0.7))
-    return mix(3.8, *[(i * 0.92, beat, 1) for i in range(4)])
 
 
 def loop_haunted_nursery_train():

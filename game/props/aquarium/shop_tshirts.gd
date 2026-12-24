@@ -1,7 +1,7 @@
 extends Prop
 ## A rail of shirts to flick through. The front one shows its picture.
 
-const SHIRTS: Array[Array] = [["octopus", "PROSPERA KNOWS", "1c5a54"], ["sunfish", "LOOKS UNFINISHED. IS NOT.", "17324a"], ["anglerfish", "DO NOT FOLLOW THE LIGHT", "26222c"], ["", "I WENT TO THE BOTTOM", "7a3424"]]
+const SHIRTS: Array[Array] = [["octopus", "PROSPERA", "1c5a54"], ["sunfish", "OCEAN SUNFISH", "17324a"], ["anglerfish", "ANGLERFISH", "26222c"], ["", "I WENT DOWN THE WELL", "7a3424"]]
 const BEHIND := 9
 
 var _front := 0

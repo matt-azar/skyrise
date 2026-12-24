@@ -1,6 +1,6 @@
 extends Prop
 ## Somewhere to fill things out standing up. The pen is on a chain, and there is
-## a pad to see if it works. Everybody draws the same thing.
+## a pad to see if it works. It gets loops, and sometimes a house.
 
 const PAD := Vector2(0.15, 0.2)
 const MOST := 14
@@ -84,8 +84,4 @@ func _on_used(_player: Player) -> void:
 		_panel.redraw(), 0.0, 1.0, 0.8)
 	move.tween_property(_pen, "transform", home, 0.25)
 	move.tween_callback(func() -> void:
-		_busy = false
-		if tries == 1:
-			Captions.say(self, "(It works.)")
-		elif tries == 7:
-			Captions.say(self, "(You drew a house. You weren't thinking of one.)"))
+		_busy = false)

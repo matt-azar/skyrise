@@ -1,6 +1,6 @@
 class_name WaitingCamera
 extends Prop
-## Takes the likeness for the folder. The picture is really taken, from the lens,
+## Takes the photograph for the folder. The picture is really taken, from the lens,
 ## of whoever is standing on the marks.
 
 const LENS := Vector3(0, 1.42, 0.24)
@@ -26,7 +26,7 @@ func _ready() -> void:
 	_flash = lamp(LENS + Vector3(0, 0.2, 0.1), Color("fff6e4"), 0.0, 9.0)
 	_light = ball(0.012, Vector3(0.09, 1.49, 0.152), "#5a1d10 r0.4")
 	handle("Take a photograph", Vector3(0.4, 0.5, 0.4), Vector3(0, 1.46, 0), _on_used)
-	words("Stand on the feet.\nLook at the lens.\nThink of nothing you mind.", 0.017, Vector3(0, 1.62, 0.107), WaitingKit.INK, "sign")
+	words("Stand on the marks.\nLook at the lens.\nRemove your hat.", 0.017, Vector3(0, 1.62, 0.107), WaitingKit.INK, "sign")
 	add_to_group(&"waiting_camera")
 	FloorManager.when_complete(_join)
 
@@ -37,7 +37,7 @@ func _join() -> void:
 		_expose()
 
 
-## The likeness in the folder, or null before it is taken.
+## The photograph in the folder, or null before it is taken.
 static func picture(near: Node) -> Texture2D:
 	var found := near.get_tree().get_first_node_in_group(&"waiting_camera") as WaitingCamera
 	return found._shot.get_texture() if found != null else null
@@ -47,7 +47,7 @@ func _on_used(player: Player) -> void:
 	if _busy:
 		return
 	_busy = true
-	Captions.say(self, "(It counts down from four. There are two feet painted on the floor.)", 3.5)
+	Captions.say(self, "(The picture is taken in 4 seconds. Stand on the marks on the floor.)", 3.5)
 	var count := create_tween()
 	for i: int in SECONDS:
 		count.tween_callback(func() -> void:
@@ -83,9 +83,9 @@ func _finish(player: Player, on_mark: bool) -> void:
 	var eyes := player.camera.global_position.y - global_position.y
 	var inches := roundi((eyes + Player.EYE_BELOW_TOP) / 0.0254)
 	if on_mark:
-		bureau.memory["height"] = "%d ft %d in%s" % [inches / 12, inches % 12, "" if inches > 62 else ", at the time"]
+		bureau.memory["height"] = "%d ft %d in" % [inches / 12, inches % 12]
 	else:
-		bureau.memory["height"] = "Was elsewhere"
+		bureau.memory["height"] = "Not measured"
 	bureau.put("photo", true)
 	sound("waiting_ticket", LENS, -8.0, 0.8)
-	Captions.say(self, "(The picture goes in your folder. It came out well.)" if on_mark else "(The picture goes in your folder. You weren't on the feet. It hardly shows.)")
+	Captions.say(self, "(The photograph is in your folder.)" if on_mark else "(The photograph is in your folder. You were not standing on the marks, so your height was not measured.)")

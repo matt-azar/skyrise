@@ -176,31 +176,17 @@ func test_things_float_and_sink() -> void:
 	check(Hands.has(game, "dive_rings"), "all five in hand again")
 
 
-func test_somebody_in_lane_two() -> void:
+func test_the_count_in_lane_two() -> void:
 	var pool: GymPool = await _enter()
-	var ivy := pool.ivy
 	var board := _prop("S1PoolBoard")
-	ivy.count = 61
-	ivy._wait = 0.0
-	ivy._along = 0.9
-	await wait_until(func() -> bool: return ivy.count == 62, 5.0, "the counter to go up by itself")
-	equal((board.call(&"row", 1) as Array)[0], 62, "the board")
-	# She keeps away while somebody else is in the lane.
-	_put(14.35, 2.6, 0.0, PI)
-	await physics_frames(30)
-	check(not ivy.is_swimming(), "she should make room")
-	ivy.count = 63
-	_put(14.35, 2.9, -12.1, PI)
-	await physics_frames(30)
-	Input.action_press(&"forward")
-	Input.action_press(&"sprint")
-	await wait_until(func() -> bool: return ivy.count == 64, 20.0, "the mile")
-	Input.action_release(&"forward")
-	Input.action_release(&"sprint")
+	equal((board.call(&"row", 1) as Array)[0], 63, "the board")
+	pool.laps.length_swum.emit(1, 40.0, false)
+	equal(pool.ivy.count, 64, "the count after one more length")
 	check(Facts.has(GymPoolIvy.FACT), "remembered")
-	await wait_until(func() -> bool: return _prop("S1PoolGift").get_node_or_null(^"Card") != null, 9.0, "the towel on the block")
+	await ride_to(12)
+	await ride_to(19)
 	var pages := _prop("S1PoolLog").get_children().filter(func(node: Node) -> bool: return node is Document)
-	equal((pages[-1] as Document).text, "gym_pool/log_64", "the log")
+	equal((pages[-1] as Document).text, "gym_pool/log_64", "the log on the next visit")
 
 
 func test_pump_room_changes_the_pool() -> void:

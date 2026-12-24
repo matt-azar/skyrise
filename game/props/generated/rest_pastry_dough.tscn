@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0b604746cb02fc49ef150788bf7b20d6 as 1e0139e70f87990fd7ad7dcc7d44b67d
+
+[ext_resource type="Script" path="res://game/props/restaurant/pastry/dough.gd" id="ext_1"]
+
+[node name="RestPastryDough" type="StaticBody3D" unique_id=2083416460]
+script = ExtResource("ext_1")

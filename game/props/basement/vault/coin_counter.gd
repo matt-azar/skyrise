@@ -1,6 +1,6 @@
 extends Prop
-## A coin sorter: tip in a bag, turn the crank, read the count. It never agrees
-## with the bag.
+## A coin sorter: tip in a bag, turn the crank, read the count. The bags are marked
+## one hundred, and it counts one more.
 
 const BAG := 100
 
@@ -53,7 +53,7 @@ func _on_used(_player: Player) -> void:
 		_fill(0.0)
 		_label.text = "000"
 		sound("vault_coins", Vector3(0, 0.3, 0), -4.0)
-		Captions.say(self, "One hundred coins. It says so on the bag.")
+		Captions.say(self, "The bag is marked 100.")
 		_handle.prompt = "Turn the crank"
 		return
 	_running = true
@@ -72,7 +72,7 @@ func _on_used(_player: Player) -> void:
 		_handle.enabled = true
 		_handle.prompt = "Tip in a bag of coins"
 		sound("hotel_coin", Vector3(0, 0.1, 0.1), -8.0)
-		Captions.say(self, ["One hundred and one.", "One hundred and one again.", "One hundred and one. The extra one is always warm."][mini(bags - 1, 2)]))
+		Captions.say(self, "The counter shows %d." % (BAG + 1)))
 
 
 func _fill(part: float) -> void:

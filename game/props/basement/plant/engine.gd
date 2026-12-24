@@ -52,8 +52,8 @@ func _ready() -> void:
 	_hum = loop("loop_plant_generator", Vector3(0, 2.7, -1.5), -12.0, 26.0)
 	if number == 2:
 		PlantSqueak.add(self, Vector3(4.4, 1.3, 1.5), func() -> bool: return _works.speed > 0.08)
-	handle("Put a hand on it", Vector3(1.2, 1.0, 0.4), Vector3(5.75, 1.6, 1.45), func(_player: Player) -> void:
-		Captions.say(self, "Warm, and steady as a pulse." if _works.speed > 0.5 else "Warm. It was running a moment ago." if _works.speed > 0.02 else "Still. The iron ticks as it cools."))
+	handle("Feel the engine", Vector3(1.2, 1.0, 0.4), Vector3(5.75, 1.6, 1.45), func(_player: Player) -> void:
+		Captions.say(self, "It is warm and running evenly." if _works.speed > 0.5 else "It is warm and slowing down." if _works.speed > 0.02 else "It is stopped and still warm."))
 	_pose()
 
 

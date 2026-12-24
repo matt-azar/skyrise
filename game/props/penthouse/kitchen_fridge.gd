@@ -78,11 +78,11 @@ func _stock() -> void:
 	show_mesh(PenthouseLarder.gather([
 		[PenthouseLarder.slab(Vector3(0.26, 0.1, 0.2), 0.012, PenthouseLarder.CHINA), Vector3(0, 0.05, 0)], [PenthouseLarder.slab(Vector3(0.27, 0.02, 0.21), 0.008, PenthouseLarder.CHINA), Vector3(0, 0.11, 0)],
 		[PenthouseLarder.orb(Vector3(0.03, 0.026, 0.03), "pent_brass", 12), Vector3(0, 0.13, 0)], [Blocks.box_mesh(Vector3(0.1, 0.04, 0.001), "#efe6cc r0.9"), Vector3(0, 0.055, 0.101)]]), Vector3(0.04, low, 0.02), _shelves)
-	var tag := words("Thursday. Leave it.", 0.02, Vector3(0.04, low + 0.055, 0.123), Color("25356b"), "hand", _shelves)
+	var tag := words("For Thursday", 0.02, Vector3(0.04, low + 0.055, 0.123), Color("25356b"), "hand", _shelves)
 	tag.pixel_size = 0.00022
 	handle("Lift the lid", Vector3(0.26, 0.15, 0.2), Vector3(0.04, low + 0.075, 0.03), func(_player: Player) -> void:
 		sound("penthouse_kitchen_china", Vector3(0, 0.3, 0), -12.0, 0.7)
-		Captions.say(self, "Two of something, under a wet cloth. You put the lid back."), _shelves)
+		Captions.say(self, "Two trout under a wet cloth."), _shelves)
 
 
 ## Restocked, once it has been shut and left.

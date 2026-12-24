@@ -3,7 +3,7 @@ extends HauntedProp
 
 const STEEL := "haunted_silver"
 const GRIP := "#5b3a22 r0.6"
-const SAYS: Array[String] = ["The teeth are sharp. Somebody has been at them this week.", "The grip is warm.", "It lands exactly on seventy-two inches.", "It fits your hand better than it should.", "Its hook is empty. The outline has your initials."]
+const SAYS: Array[String] = ["The saw has been sharpened.", "The brace turns easily.", "A folding rule, seventy-two inches long.", "A beech mallet.", "The hook for the drawknife is empty."]
 
 
 func _ready() -> void:

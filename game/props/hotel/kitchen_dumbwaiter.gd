@@ -2,7 +2,7 @@ class_name HotelDumbwaiter
 extends Prop
 ## One hatch of the dumbwaiter between the kitchen and the two pantries. All
 ## three share one car, which the kitchen's hatch keeps track of. Now and then
-## the car comes with something nobody sent.
+## it comes back with something left in it.
 
 const GROUP := &"hotel_dumbwaiter"
 const STOREYS: Array[int] = [0, 2, 3]
@@ -11,12 +11,12 @@ const SECONDS_PER_STOREY := 3.5
 const FLOOR := 0.87
 const OPENING := Vector2(0.7, 0.75)
 const ODD: Array[Array] = [
-	["glove", "One glove", "Left hand. Somebody waved with it, by the feel."],
-	["cake_candle", "Slice of cake with a candle", "The candle is lit. It has not burned down at all."],
-	["umbrella", "Wet umbrella", "Still dripping. It has not rained."],
-	["cup_warm", "Half a cup of tea", "Half drunk, and still hot."],
-	["bell_push", "Doorbell", "Not wired to anything. Please do not answer it."],
-	["note", "Folded note", "It says: Please stop sending these up."],
+	["glove", "White glove", "A waiter's glove, for the left hand."],
+	["cake_candle", "Slice of cake", "Chocolate cake with a birthday candle."],
+	["umbrella", "Wet umbrella", "A green umbrella, still wet."],
+	["cup_warm", "Half a cup of tea", "The tea is still hot."],
+	["bell_push", "Doorbell", "A brass doorbell. It is not wired to anything."],
+	["note", "Folded note", "It says: Please send up two more towels. 2506."],
 ]
 
 @export var storey := 0
@@ -27,9 +27,8 @@ var is_open := false
 var car := 0.0
 var bound_for := 0
 var load_item: Held
-var odd_chance := 0.3
+var odd_chance := 0.15
 var _odd_next := 0
-var _since_odd := 60.0
 var _rumble: AudioStreamPlayer3D
 
 var _door: Node3D
@@ -70,11 +69,6 @@ func _ready() -> void:
 	if storey == 0:
 		remember()
 		_rumble = loop("loop_hotel_dumbwaiter", Vector3(0, 1.4, 0), -8.0, 22.0)
-		var timer := Timer.new()
-		timer.wait_time = 5.0
-		timer.autostart = true
-		timer.timeout.connect(_maybe_send_something)
-		add_child(timer)
 	Blocks.light_from_probes(self)
 	set_process(false)
 	FloorManager.when_complete(_show)
@@ -158,7 +152,7 @@ func _use_shelf(player: Player) -> void:
 	var hands := Hands.of(player)
 	if master.load_item == null:
 		if hands.item == null:
-			Captions.say(self, "Empty. It smells of toast and old rope.")
+			Captions.say(self, "The dumbwaiter is empty.")
 			return
 		if hands.item.size.x > OPENING.x:
 			Captions.say(self, "It won't fit.")
@@ -229,7 +223,7 @@ func _process(delta: float) -> void:
 		set_process(false)
 		_rumble.stop()
 		var hatch := _hatch(bound_for)
-		if load_item == null and _since_odd > 90.0 and randf() < odd_chance:
+		if load_item == null and randf() < odd_chance:
 			_send_odd()
 		_arrive_load()
 		hatch.sound("elevator_ding", Vector3(0, 2.4, 0.3), -10.0, 1.5)
@@ -248,22 +242,10 @@ func _arrive_load() -> void:
 	Blocks.light_from_probes(load_item)
 
 
-# --- Things nobody sent
-
-
-func _maybe_send_something() -> void:
-	_since_odd += 5.0
-	if load_item != null or is_moving() or _since_odd < 240.0 or bound_for != 0 or is_open or not HotelFood.is_near(self, 12.0):
-		return
-	if randf() < 0.1:
-		_send_odd()
-		_arrive_load()
-		sound("elevator_ding", Vector3(0, 2.4, 0.3), -10.0, 1.5)
-		_show_all()
+# --- Things left in the car
 
 
 func _send_odd() -> void:
-	_since_odd = 0.0
 	load_item = _make_odd(_odd_next % ODD.size())
 	_odd_next += 1
 
@@ -283,7 +265,6 @@ static func _make_odd(which: int) -> Held:
 		"cake_candle":
 			HotelFood.draw(held, {"id": "cake"})
 			HotelFood.disc(held, 0.003, 0.05, Vector3(0.0, 0.103, 0), "#f0c0c8 r0.5")
-			HotelFood.ball(held, Vector3(0.009, 0.02, 0.009), Vector3(0, 0.14, 0), "#ffc860 g4", 10)
 			held.size.y = 0.15
 		"umbrella":
 			HotelFood.turned(held, [0.0, 0.0, 0.006, 0.02, 0.026, 0.2, 0.034, 0.42, 0.01, 0.44, 0.0, 0.44], Vector3(-0.22, 0.035, 0), "#1c3a2c r0.25", 10).rotation.z = -PI / 2.0
@@ -297,8 +278,8 @@ static func _make_odd(which: int) -> Held:
 			HotelFood.turned(held, [0.0, 0.0, 0.05, 0.0, 0.048, 0.014, 0.02, 0.02, 0.0, 0.02], Vector3.ZERO, "hotel_brass")
 			HotelFood.ball(held, Vector3(0.026, 0.02, 0.026), Vector3(0, 0.021, 0), "hotel_china")
 			held.on_use = func(player: Player) -> void:
-				Sounds.play(player.camera, "order_bell", Vector3(0, 0, -3.0), -14.0, 0.7)
-				Captions.say(player, "It rang somewhere else.")
+				Sounds.play(player.camera, "click", Vector3(0, 0, -0.4), -14.0)
+				Captions.say(player, String(ODD[which][2]))
 			held.verb = "Press it"
 		"note":
 			HotelFood.box(held, Vector3(0.11, 0.0015, 0.15), Vector3(0, 0.002, 0), "#f3ead2 r0.95")

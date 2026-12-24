@@ -3,11 +3,11 @@
     "name": "sheet music", "style": "letter", "size": [0.2, 0.26],
     "pages": [
       [
-        { "title": "Leave the Lamp On", "center": true, "points": 62 }, { "small": "Slow foxtrot for one piano and nobody", "center": true }, { "line": true }, { "gap": 14 },
-        { "text": "Leave the lamp on, leave the door,", "center": true }, { "text": "I've only gone to the seventh floor.", "center": true },
-        { "text": "Keep my chair and keep my cup,", "center": true }, { "text": "I'm on my way, I'm on my way up.", "center": true }, { "gap": 16 },
-        { "text": "Count the windows one by one,", "center": true }, { "text": "Count until the count is done.", "center": true }, { "gap": 20 },
-        { "hand": "Too fast. Ivy takes it slower.", "center": true }
+        { "title": "Leave the Lamp On", "center": true, "points": 62 }, { "small": "Slow foxtrot for piano", "center": true }, { "line": true }, { "gap": 14 },
+        { "text": "Leave the lamp on by the door,", "center": true }, { "text": "I'm coming home at half past four.", "center": true },
+        { "text": "Keep my chair and keep my cup,", "center": true }, { "text": "I'll climb the stairs and wake you up.", "center": true }, { "gap": 16 },
+        { "text": "The streetlights go out one by one,", "center": true }, { "text": "I'll be back before the sun.", "center": true }, { "gap": 20 },
+        { "hand": "Play it slower than marked.", "center": true }
       ]
     ]
   },
@@ -17,18 +17,18 @@
       [
         { "small": "THE EVENING LANTERN", "center": true }, { "line": true },
         { "title": "Season's Last Party Is Its Best", "points": 54 },
-        { "text": "Two hundred guests rode to the 80th floor on Thursday for what the host, A. Voss, called \"only a small supper.\" The orchestra played until four." },
-        { "text": "Several who attended told this paper they do not recall leaving. The night elevator man recalls taking up two hundred. He recalls taking down one hundred ninety-nine." },
-        { "small": "Weather: clear. Lights out by midnight." }
+        { "text": "Two hundred guests rode to the 80th floor on Thursday for a supper given by A. Voss. The orchestra played until four." },
+        { "text": "The night elevator man counted two hundred guests going up and one hundred ninety-nine coming down. The building searched the upper floors on Friday and found nobody." },
+        { "small": "Weather: clear." }
       ]
     ]
   },
   "card_ivy": {
     "name": "calling card", "style": "letter", "size": [0.09, 0.052],
-    "pages": [[ { "gap": 40 }, { "title": "Ivy", "center": true, "points": 110 }, { "hand": "Thursday, 9:40. Don't wait up.", "center": true } ]]
+    "pages": [[ { "gap": 40 }, { "title": "Dr. Ellis Marsh", "center": true, "points": 72 }, { "hand": "I will telephone on Monday.", "center": true } ]]
   },
   "card_harlow": {
     "name": "calling card", "style": "letter", "size": [0.09, 0.052],
-    "pages": [[ { "gap": 20 }, { "title": "Mr. & Mrs. Harlow", "center": true, "points": 72 }, { "hand": "We came by. Everyone had gone. Was it the wrong night?", "center": true, "points": 46 } ]]
+    "pages": [[ { "gap": 20 }, { "title": "Mr. & Mrs. Harlow", "center": true, "points": 72 }, { "hand": "We came at 9:40 on Thursday. Nobody answered the bell.", "center": true, "points": 46 } ]]
   }
 }

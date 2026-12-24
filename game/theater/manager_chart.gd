@@ -1,7 +1,7 @@
 class_name ManagerChart
 extends Prop
 ## The house, one brass lamp to a seat: twelve rows downstairs and four in the
-## balcony. It knows where the player last sat. Row F, seat 9 is always lit.
+## balcony. It shows where the player last sat. Row F, seat 9 is always lit.
 
 const DOWN: Array[String] = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"]
 const UP: Array[String] = ["AA", "BB", "CC", "DD"]
@@ -18,9 +18,7 @@ var last := ""
 
 var _places: Dictionary[String, Vector3] = {}
 var _lit: MultiMesh
-var _theater: Theater
 var _sweep: Tween
-var _full := false
 
 
 func _ready() -> void:
@@ -81,10 +79,6 @@ func _find_seats() -> void:
 		return
 	for node: Node in get_tree().get_nodes_in_group(SeatRow.GROUP):
 		watch(node as SeatRow)
-	_theater = Theater.of(self)
-	if _theater != null:
-		_theater.changed.connect(_check_film)
-		_check_film()
 
 
 ## Listens for somebody sitting down in a row of seats.
@@ -100,17 +94,7 @@ func sat_in(id: String) -> void:
 	_light_up()
 
 
-## With the unlabeled film on the screen, the house is full.
-func _check_film() -> void:
-	var full := _theater.reel == Theater.UNLABELED and _theater.is_showing()
-	if full != _full:
-		_full = full
-		_light_up()
-
-
 func lit() -> Array[String]:
-	if _full:
-		return _all()
 	var seats: Array[String] = [TAKEN]
 	if not last.is_empty() and last != TAKEN:
 		seats.append(last)
@@ -149,14 +133,10 @@ func test_lamps() -> void:
 
 
 func _say() -> void:
-	if _full:
-		Captions.say(self, "Every seat in the house.")
-	elif last == TAKEN:
-		Captions.say(self, "Row F, seat 9. That was you. It was lit before you sat down.")
-	elif last.is_empty():
-		Captions.say(self, "One lamp is lit. Row F, seat 9.")
+	if last.is_empty() or last == TAKEN:
+		Captions.say(self, "Seats taken: row F, seat 9.")
 	else:
-		Captions.say(self, "Row F, seat 9. And yours: row %s, seat %s." % [last.get_slice(" ", 0), last.get_slice(" ", 1)])
+		Captions.say(self, "Seats taken: row F, seat 9, and row %s, seat %s." % [last.get_slice(" ", 0), last.get_slice(" ", 1)])
 
 
 func _paint(on: Control) -> void:

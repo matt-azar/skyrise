@@ -67,16 +67,6 @@ def blueprint(size, seed):
 	return aged(size, (36, 74, 118), seed, 14)
 
 
-def hand(im, at, text, size, turn, color=(255, 176, 120)):
-	"""Adelaide's orange pencil, on a slant."""
-	f = font("hand", size)
-	box = f.getbbox(text)
-	sheet = Image.new("RGBA", (box[2] + 40, box[3] + 40), (0, 0, 0, 0))
-	ImageDraw.Draw(sheet).text((20, 10), text, font=f, fill=color + (235,))
-	sheet = sheet.rotate(turn, expand=True, resample=Image.BICUBIC)
-	im.paste(sheet, at, sheet)
-
-
 def section():
 	"""The tower cut through, with the house where the 65th floor should be."""
 	w, h = 900, 1300
@@ -101,9 +91,7 @@ def section():
 	d.line([60, 1130, w - 60, 1130], fill=PALE, width=4)
 	d.text((60, 1160), "SECTION A-A", font=font("sign", 40), fill=PALE)
 	d.text((60, 1210), "Meridian & Lexington Building Company, 1929", font=font("sign_light", 22), fill=PALE)
-	d.text((60, 1240), "NOTE. Existing dwelling, not ours. Structure to pass around it.", font=font("sign_light", 22), fill=PALE)
-	hand(im, (90, 300), "They can see", 52, 8)
-	hand(im, (78, 352), "my washing.", 52, 8)
+	d.text((60, 1240), "NOTE. Existing dwelling to remain. Structure to pass around it.", font=font("sign_light", 22), fill=PALE)
 	return im
 
 
@@ -128,19 +116,17 @@ def plan():
 			d.line([a, blank[1] + a - x, b, blank[1] + b - x], fill=(58, 96, 140), width=2)
 	d.rectangle([505, 330, 695, 480], fill=(36, 74, 118), outline=PALE, width=4)
 	centered(d, (600, 390), "ELEVATORS", font("sign", 24), PALE)
-	centered(d, (600, 420), "to stop here if asked", font("sign_light", 18), PALE)
-	centered(d, (600, 560), "OBSTRUCTION", font("sign", 62), (255, 255, 255))
+	centered(d, (600, 420), "stop retained", font("sign_light", 18), PALE)
+	centered(d, (600, 560), "EXISTING DWELLING", font("sign", 48), (255, 255, 255))
 	centered(d, (600, 612), "(occupied)", font("sign_light", 30), (255, 255, 255))
 	d.text((60, 780), "PLAN, LEVEL 65", font=font("sign", 40), fill=PALE)
-	d.text((60, 830), "Owner of obstruction declines to give dimensions.", font=font("sign_light", 24), fill=PALE)
-	hand(im, (760, 200), "Occupied!", 74, -7)
-	hand(im, (770, 285), "By seven of us.", 58, -7)
+	d.text((60, 830), "Dimensions of existing dwelling not supplied.", font=font("sign_light", 24), fill=PALE)
 	return im
 
 
 FINDS = [ # Where the glass finds small print, from 0 to 1. The script has the same places.
-	((0.5, 0.505), "MERROW", "her lot"), ((0.155, 0.185), "Mr. Oberholt, hatter", "sold first"),
-	((0.79, 0.64), "Company office", "17 of 18"), ((0.345, 0.79), "Elm, 1802", "she waters it"),
+	((0.5, 0.505), "MERROW", ""), ((0.155, 0.185), "Mr. Oberholt, hatter", "sold March 1927"),
+	((0.79, 0.64), "Company office", "1927"), ((0.345, 0.79), "Elm, 1802", "to come down"),
 ]
 
 
@@ -156,7 +142,7 @@ def block_map():
 	names = ["Oberholt", "Pell", "Quinn & Son", "Mrs. Ives", "Lutz", "St. Barnaby's Hall", "Teague", "Marchetti", "Dowd", "Blum",
 		"Lamb", "Ferris Livery", "Van Loon", "Kemble", "Ostrow", "Haas", "The Company"]
 	trades = ["hatter", "oysters", "trusses", "rooms", "sheet music", "closed", "coal", "barber", "umbrellas", "corsets",
-		"clocks", "14 horses", "teeth", "locks", "herring", "maps", "17 of 18"]
+		"clocks", "14 horses", "teeth", "locks", "herring", "maps", "office"]
 	cells = [(i, j) for j in range(3) for i in range(6)]
 	cw, ch = (right - left) / 6, (low - top) / 3
 	mine = (left + 2.62 * cw, top + 1.06 * ch, left + 3.38 * cw, top + 1.94 * ch)
@@ -188,7 +174,7 @@ def block_map():
 	d.rectangle(mine, fill=(238, 226, 192), outline=INK, width=7)
 	house(d, (mine[0] + mine[2]) / 2, mine[3] - 60, 170, INK, (250, 240, 214), 5)
 	centered(d, ((mine[0] + mine[2]) / 2, mine[1] + 40), "MERROW", font("serif_bold", 38), INK)
-	centered(d, ((mine[0] + mine[2]) / 2, mine[3] - 34), "Est. 1871. No.", tiny, RED)
+	centered(d, ((mine[0] + mine[2]) / 2, mine[3] - 34), "Est. 1871", tiny, RED)
 	# Small print for the glass.
 	for (fx, fy), one, two in FINDS[1:]:
 		x, y = fx * w, fy * h
@@ -198,7 +184,7 @@ def block_map():
 	for x, text in ((w / 2, "LEXINGTON AVENUE"),):
 		centered(d, (x, low + 110), text, font("serif_bold", 46), INK)
 	centered(d, (w / 2, 130), "PLAN OF THE BLOCK, 1927", font("serif_bold", 64), INK)
-	centered(d, (w / 2, 190), "corrected in red by the Owner of what remains of it", font("serif", 34), INK)
+	centered(d, (w / 2, 190), "lots sold to the Company are marked in red", font("serif", 34), INK)
 	for radius in (46, 40):
 		d.ellipse([2230 - radius, 1500 - radius, 2230 + radius, 1500 + radius], outline=INK, width=3)
 	d.polygon([(2230, 1430), (2218, 1500), (2242, 1500)], fill=INK)
@@ -227,8 +213,7 @@ def globe():
 		pts.append((cx + math.cos(a) * 62 * r, cy + math.sin(a) * 40 * r))
 	d.polygon(pts, fill=(150, 62, 48), outline=INK)
 	d.line(pts + [pts[0]], fill=INK, width=3)
-	centered(d, (cx, cy - 6), "MERROW", font("serif_bold", 26), (244, 226, 180))
-	centered(d, (cx, cy + 14), "pop. 7", font("serif", 15), (244, 226, 180))
+	centered(d, (cx, cy), "MERROW", font("serif_bold", 26), (244, 226, 180))
 	return im
 
 
@@ -256,8 +241,7 @@ def plate(kind):
 			x, y = dice.randint(60, w - 80), 78 + dice.randint(0, 5) * 64
 			d.rectangle([x, y + 10, x + dice.randint(12, 34), y + 10 + dice.randint(14, 40)], outline=INK, width=2)
 		d.ellipse([230, 150, 460, 400], fill=(214, 206, 176), outline=INK, width=3)
-		centered(d, (345, 262), "now a lake", font("serif", 24), INK)
-		centered(d, (345, 296), "with swans", font("serif", 18), INK)
+		centered(d, (345, 275), "now a lake", font("serif", 24), INK)
 	else: # A tower with a house in it.
 		for i in range(18):
 			y = 480 - i * 24
@@ -269,7 +253,7 @@ def plate(kind):
 		house(d, 336, 282, 120, INK, None, 3)
 		d.line([60, 480, w - 60, 480], fill=INK, width=3)
 		d.line([486, 228, 430, 228], fill=RED, width=3)
-		d.text((492, 214), "not gone", font=font("hand", 32), fill=RED)
+		d.text((492, 214), "still standing", font=font("hand", 32), fill=RED)
 	return im
 
 

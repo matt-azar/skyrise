@@ -102,7 +102,7 @@ static func taste(from: Node) -> String:
 	if total > 14:
 		return data().too_much
 	if not "salt" in added:
-		says.append("It wants salt.")
+		says.append("It needs salt.")
 	if says.size() < 2 or randf() < 0.25:
 		says.append_array(data().tastes)
 	return says.pick_random()

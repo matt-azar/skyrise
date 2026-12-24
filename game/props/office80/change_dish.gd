@@ -1,5 +1,5 @@
 extends Prop
-## The coffee fund: a glass dish of quarters nobody counts.
+## The coffee fund: a glass dish of quarters.
 
 const MOST := 4
 
@@ -19,7 +19,7 @@ func _ready() -> void:
 func _take(_player: Player) -> void:
 	var wanted := mini(MOST - Office80Breaks.quarters(), _left)
 	if wanted <= 0:
-		Captions.say(self, "Leave some for the others. " + Office80Breaks.purse() if _left > 0 else "Empty, apart from a button.")
+		Captions.say(self, Office80Breaks.purse() if _left > 0 else "The dish is empty.")
 		return
 	_left -= wanted
 	for i: int in _coins.size():

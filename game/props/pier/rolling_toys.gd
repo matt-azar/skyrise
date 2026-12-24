@@ -201,7 +201,7 @@ static func _gull(mold: PierRollingMold) -> void:
 		mold.ball(Vector3(0.05, 0.014, 0.056), Vector3(0.032 * side, 0.007, 0.052), "#c98a35 r1", Vector3(0, 14 * side, 0), 10)
 
 
-## The big one. He sits 0.72 m tall, and his head turns by itself.
+## The big one. He sits 0.72 m tall. His head is a part of its own.
 const BEAR := "#7a5c42 r1"
 const PALE_BEAR := "#a98d6c r1"
 

@@ -88,20 +88,11 @@ func test_the_claw_gives_prizes() -> void:
 	claw.call(&"restore", claw.call(&"capture"))
 
 
-func test_the_plush_turn_when_nobody_looks() -> void:
+func test_plush_can_be_taken_and_put_back() -> void:
 	await _arrive()
 	var shelf := _prop("ToysPlush")
 	_stand(shelf, Vector3(0.6, 0, 3.0))
 	await look_at_point(shelf.global_position + Vector3.UP)
-	await get_tree().create_timer(0.5).timeout
-	check(shelf.call(&"is_seen"), "the shelf is not in view")
-	var turns := int(shelf.get(&"turns"))
-	await get_tree().create_timer(0.7).timeout
-	equal(shelf.get(&"turns"), turns, "turns while watched")
-	game.player.yaw += PI
-	await wait_until(func() -> bool: return int(shelf.get(&"turns")) > turns, 2.0, "them to turn")
-	game.player.yaw -= PI
-	await settle()
 	_handle(shelf, "Take one").use(game.player)
 	_carries_kind("plush:")
 	equal((shelf.get(&"_gone") as Dictionary).size(), 1, "gaps on the shelf")
@@ -119,8 +110,7 @@ func test_the_model_knows_where_you_are() -> void:
 		var base := game.floors.floor_root.to_local(game.player.global_position)
 		check(figure.position.distance_to(base / 32.0 + Vector3.UP * 0.66) < 0.01, "the figure is at %s" % figure.position)
 	_handle(model, "Tap on the roof").use(game.player)
-	await wait_until(func() -> bool: return game.player.rumble > 0.004, 3.0, "the answer")
-	await wait_until(func() -> bool: return game.player.rumble == 0.0, 3.0, "the quiet")
+	equal(game.player.rumble, 0.0, "the shaking after a tap on the roof")
 
 
 func test_small_toys() -> void:

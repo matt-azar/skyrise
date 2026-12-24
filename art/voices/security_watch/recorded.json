@@ -1,11 +1,11 @@
 {
- "echo": "491a7f486a",
- "echo_back": "4bfefa6f55",
- "elevator": "a5776d924c",
- "front_desk": "cfbc87ea04",
- "front_desk_back": "1eb726322b",
- "garage": "87af3c7660",
- "ivy": "0246a2e385",
- "ivy_back": "77d91a9259",
- "weather": "c1554a68ef"
+ "elevator": "73a4344d69",
+ "front_desk": "2a86410d8f",
+ "front_desk_back": "c3f009d44c",
+ "garage": "fb754165bf",
+ "pool": "2160bc44a9",
+ "pool_back": "b6876075ed",
+ "weather": "d3d809ab65",
+ "workshop": "e3f88f7672",
+ "workshop_back": "fb1985e7f2"
 }

@@ -1,5 +1,5 @@
 extends Prop
-## A table radio with two stations: slow music, and a forecast that never changes.
+## A table radio with two stations: slow music and the forecast.
 
 var station_on := 0 # 0 is off.
 

@@ -1,0 +1,14 @@
+{
+  "lines": {
+    "call_colonel": { "voice": "bm_lewis", "effect": "phone", "text": "This is Colonel Poole. A table for one, please, with a wall behind me." },
+    "call_blanc": { "voice": "bf_alice", "effect": "phone", "text": "This is Madame Blanc. A table for one, please, and leave one of the tables beside mine empty." },
+    "call_finch": { "voice": "af_nicole", "effect": "phone", "text": "This is Miss Finch. A table for one, please, with neighbors, but not Colonel Poole." },
+    "anselme_plan": { "voice": "bm_george", "effect": "phone", "text": "Anselme here. Thank you for finishing the seating plan. I have sent the orders to the kitchen." },
+    "anselme_star": { "voice": "bm_george", "effect": "phone", "text": "Anselme here. The Guide has given us a third star. It is on the plaque in the foyer." },
+    "odile_1": { "voice": "bf_isabella", "effect": "speaker", "text": "This is the kitchen. We are ready for the first orders." },
+    "rose_ring": { "voice": "bf_lily", "text": "Good evening. I can keep whatever you are carrying." },
+    "rose_check": { "voice": "bf_lily", "text": "Thank you. Here is your ticket." },
+    "rose_seven": { "voice": "bf_lily", "text": "Hook seven is for Monsieur Personne. He dines here every night." },
+    "rose_done": { "voice": "bf_lily", "text": "That is all eight coats. Thank you. There is a carnation for you on the counter." }
+  }
+}

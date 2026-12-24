@@ -327,7 +327,7 @@ def bill(c):
         c.line([(x, y), (x - 9, y + 26)], 0.5); c.line([(x, y), (x + 9, y + 26)], 0.5); c.poly(curve((x - 11, y + 26), (x - 6, y + 33), (x + 6, y + 33), (x + 11, y + 26)) + [(x - 11, y + 26)], GOLD)
     c.poly(curve((20, 87), (28, 78), (26, 74), (20, 77), (14, 74), (12, 78), (20, 87)), BLOOD)
     c.box(73, 58, 87, 76, PALE); [c.line([(75, 61 + 3 * i), (85 - (i % 3) * 2, 61 + 3 * i)], 0.4) for i in range(5)]
-    c.poly([(32, 100), (68, 97), (69, 126), (33, 129)], PALE); c.text("TO ONE LIFE,", 50.5, 107, 4.4); c.text("USED", 50.5, 113, 4.4); c.text("PAID", 53, 121, 7, "bold", BLOOD)
+    c.poly([(32, 100), (68, 97), (69, 126), (33, 129)], PALE); c.text("FUNERAL,", 50.5, 107, 4.4); c.text("$62", 50.5, 113, 4.4); c.text("PAID", 53, 121, 7, "bold", BLOOD)
 
 
 def hanged_coat(c):
@@ -353,7 +353,7 @@ def tonic(c):
         c.poly([rot(a * 1.15, b * 1.15, turn, x, y) for a, b in ((-6, -5), (6, -5), (6, -19), (-6, -19))], PALE, INK, 0.5); tx, ty = rot(0, -13.8, turn, x, y)
         if not turn: c.text(word, tx, ty, 3.3)
     c.line(curve((67, 60), (71, 68), (70.5, 78), (70, 90)), 2.2, "#d9b25a"); rays(c, 70, 84, 5, 9, 10, PALE, 0.4)
-    c.text("SHAKE WELL.", 50, 38, 6.4, "deco"); c.text("DO NOT WONDER.", 50, 46, 6.4, "deco"); person(c, 30, 140, 40, "coat", INK, hat="bowler")
+    c.text("SHAKE WELL.", 50, 38, 6.4, "deco"); c.text("ONE SPOONFUL.", 50, 46, 6.4, "deco"); person(c, 30, 140, 40, "coat", INK, hat="bowler")
 
 
 def developer(c):
@@ -637,11 +637,11 @@ def sheets():
     for n, rows in enumerate((lines[:3], lines[3:7], lines[7:])):
         c = Page(640, 832, 100, "#e9dfc4")
         y = 32 if n == 0 else 14
-        if n == 0: c.text("Waltz for an Empty House", 50, 11, 7, "script", "#2a1c3c"); c.text("O. Garance", 90, 20, 3, "serif", "#2a1c3c", "rm"); c.text("Not too slowly, and not alone", 10, 24, 2.8, "serif", "#2a1c3c", "lm")
+        if n == 0: c.text("Waltz for an Empty House", 50, 11, 7, "script", "#2a1c3c"); c.text("O. Garance", 90, 20, 3, "serif", "#2a1c3c", "rm"); c.text("Allegretto", 10, 24, 2.8, "serif", "#2a1c3c", "lm")
         for row in rows:
             engrave(c, row, 9, 94, y, 1.12, first=row[0] == 0, color="#22182c", number=row[0] + 1)
             y += 30 if n else 31
-        if n == 2: c.line(curve((10, 104), (30, 107), (48, 103), (70, 108), (92, 104)), 0.35, "#8a7a5a"); c.text("the last page is somewhere here. I know it is.", 50, 115, 5.4, "hand", "#3c3470")
+        if n == 2: c.line(curve((10, 104), (30, 107), (48, 103), (70, 108), (92, 104)), 0.35, "#8a7a5a"); c.text("The last page is missing.", 50, 115, 5.4, "hand", "#3c3470")
         c.text(str(n + 1), 50, 126, 3, "serif")
         sheet.paste(c.done(), (n * 640, 0))
     aged(sheet, 8).save(OUT / "waltz.jpg", quality=88)

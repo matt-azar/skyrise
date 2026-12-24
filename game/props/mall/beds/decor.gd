@@ -16,8 +16,8 @@ func _ready() -> void:
 	paint.roughness = 0.85
 	part(p.commit(paint), Vector3.ZERO)
 	words("PERCHANCE", 0.52, Vector3(0, 3.28, -7.27), Color("ffd9a0") * 1.5, "script").double_sided = false
-	words("BEDS   *   BEDDING   *   LYING DOWN", 0.1, Vector3(0, 2.9, -7.27), Color("58e0d8"), "sign").double_sided = false
-	for word: Array in [["can you feel it?", 0.15, Vector3(-4.95, 0.7, -7.6)], ["THE PEA", 0.07, Vector3(-6.15, 0.24, -7.585)]]:
+	words("BEDS   *   BEDDING   *   PILLOWS", 0.1, Vector3(0, 2.9, -7.27), Color("58e0d8"), "sign").double_sided = false
+	for word: Array in [["nine mattresses", 0.15, Vector3(-4.95, 0.7, -7.6)], ["THE PEA", 0.07, Vector3(-6.15, 0.24, -7.585)]]:
 		var label := words(word[0], word[1], word[2], Color("ffd890"), "script" if word[1] > 0.1 else "sign")
 		label.double_sided = false
 
@@ -60,9 +60,9 @@ func _cloud(p: Painter, at: Vector3) -> void:
 ## Place, which way it faces, and the picture.
 func _posters(p: Painter) -> void:
 	for poster: Array in [
-			[Vector3(-10.035, 1.75, -13.4), 90.0, "HORIZONTAL", "IS A LIFESTYLE", "#1f8a86", 0], [Vector3(10.035, 1.75, -13.3), -90.0, "8 HOURS", "WHERE DO THEY GO?", "#4a2246", 1],
-			[Vector3(-9.0, 1.7, -7.31), 180.0, "BEFORE BED", "THERE WAS NO BED", "#d86c9c", 2], [Vector3(9.0, 1.7, -7.31), 180.0, "ASK US", "ABOUT OUR CEILING", "#f0b040", 3],
-			[Vector3(-2.7, 1.7, -7.31), 180.0, "TRY ONE", "OR ALL SIX", "#eaa888", 1], [Vector3(2.7, 1.7, -7.31), 180.0, "SPRING", "SALE", "#58b8c0", 4]]:
+			[Vector3(-10.035, 1.75, -13.4), 90.0, "MATTRESSES", "SIX KINDS TO TRY", "#1f8a86", 0], [Vector3(10.035, 1.75, -13.3), -90.0, "8 HOURS", "THE SLEEP YOU NEED", "#4a2246", 1],
+			[Vector3(-9.0, 1.7, -7.31), 180.0, "BED FRAMES", "WOOD AND STEEL", "#d86c9c", 2], [Vector3(9.0, 1.7, -7.31), 180.0, "DELIVERY", "FREE IN THE CITY", "#f0b040", 3],
+			[Vector3(-2.7, 1.7, -7.31), 180.0, "TRY ONE", "BEFORE YOU BUY", "#eaa888", 1], [Vector3(2.7, 1.7, -7.31), 180.0, "SPRING", "SALE", "#58b8c0", 4]]:
 		var turn := Basis(Vector3.UP, deg_to_rad(poster[1]))
 		var piece := Painter.new()
 		piece.box(Vector3(0.98, 1.36, 0.02), Vector3(0, 0, 0.012), "#3a2030")

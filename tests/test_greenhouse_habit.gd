@@ -73,9 +73,7 @@ func test_greenhouse_habit_plants() -> void:
 	var saved: Variant = JSON.parse_string(JSON.stringify(tray.call(&"capture")))
 	tray.call(&"restore", saved)
 	check(tray.call(&"is_shut", 1), "it forgot the fly")
-	for i: int in 3:
-		_handle(tray, "Tap").use(game.player)
-	equal(tray.get(&"knocks"), 3, "knocks")
+	_handle(tray, "Tap").use(game.player)
 	tray.queue_free()
 
 	var chime := _bring("wind_chime", here + Vector3(0, 1.3, -1.0))
@@ -99,15 +97,12 @@ func test_greenhouse_habit_watchers() -> void:
 	game.player.yaw += PI
 	await get_tree().create_timer(1.6).timeout
 	var way := plant.to_local(game.player.camera.global_position)
-	check(absf(angle_difference(deg_to_rad(plant.heading()), atan2(way.x, way.z))) < 0.05, "it did not turn to the player")
-	_handle(plant, "Say something").use(game.player)
-	var key := InputEventKey.new()
-	key.physical_keycode = KEY_1
-	key.pressed = true
-	Input.parse_input_event(key)
-	await get_tree().process_frame
-	await get_tree().process_frame
-	check(not plant.is_processing_unhandled_input(), "it still waits for words")
+	var goal := atan2(way.x, way.z)
+	var left := absf(angle_difference(deg_to_rad(plant.heading()), goal))
+	var turned := absf(angle_difference(deg_to_rad(before), goal)) - left
+	check(turned > 0.0 or left < 0.05, "it did not turn toward the player")
+	check(turned < deg_to_rad(40.0), "it turned %d degrees at once" % rad_to_deg(turned))
+	_handle(plant, "Smell the flower").use(game.player)
 	check(Captions.showing(plant).length() > 3, "nothing was said")
 	plant.queue_free()
 
@@ -144,13 +139,11 @@ func test_greenhouse_habit_bells() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	equal(bells.get(&"_played"), [4] as Array[int], "played")
-	for note: int in GreenhouseBells.notes_of(GreenhouseBells.TUNES[3].notes):
+	for note: int in GreenhouseBells.notes_of(GreenhouseBells.TUNES[bells.page].notes):
 		bells.ring(note)
-	var waiting := bells.get(&"_waiting") as Timer
-	check(not waiting.is_stopped(), "nobody will finish the tune")
-	waiting.stop()
-	waiting.timeout.emit()
-	equal(bells.ended, Garden.of(bells).visits, "the visit it ended in")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	equal(bells.get(&"_played"), [] as Array[int], "played after a whole tune")
 	bells.restore(JSON.parse_string(JSON.stringify(bells.capture())))
 	await press(&"leave")
 	equal(game.player.station, null, "station after leaving")

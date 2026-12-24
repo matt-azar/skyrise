@@ -98,7 +98,7 @@ func restore(_state: Variant) -> void:
 func refresh() -> void:
 	var ship := Pequod.of(self)
 	var best := int(ship.memory.get("inn_skittles", 0)) if ship != null else 0
-	_slate.text = "SKITTLES, OF 27\nBulkington  22, and left early\nJonah  19\nQueequeg  27, with the harpoon.\nDisallowed.\nYou  %s" % (str(best) if best > 0 else "–")
+	_slate.text = "SKITTLES, OF 27\nBulkington  22\nJonah  19\nQueequeg  27\nYou  %s" % (str(best) if best > 0 else "–")
 
 
 func standing() -> int:
@@ -201,10 +201,10 @@ func _roll(delta: float) -> void:
 		_end()
 	else:
 		if standing() == 0:
-			Captions.say(self, "All nine! Up they go again.")
+			Captions.say(self, "All nine down. The pins are set up again.")
 			_set_up()
 		else:
-			Captions.say(self, "%s. %d so far." % [["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][fallen], score])
+			Captions.say(self, "%s down. %d so far." % [["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][fallen], score])
 	_reset_ball()
 	_arrow.visible = _station.in_use()
 
@@ -214,11 +214,11 @@ func _end() -> void:
 	var best := int(ship.memory.get("inn_skittles", 0)) if ship != null else 0
 	var verdict := "%d." % score
 	if score > best:
-		verdict += " That goes on the slate."
+		verdict += " It is your best score, and it goes on the slate."
 		if ship != null:
 			ship.memory["inn_skittles"] = score
 	elif score == 0:
-		verdict = "Nothing. The pins have been here longer than you."
+		verdict = "You knocked down none."
 	Captions.say(self, verdict)
 	fact("moby_inn_skittles")
 	throws = 0

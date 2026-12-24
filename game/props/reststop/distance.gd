@@ -1,7 +1,7 @@
 extends Prop
-## What the night has further off: crickets that stop when somebody comes near,
-## tires on a wet road, a truck that idles always on the other side of the
-## building, and headlights that never get here.
+## Sounds and lights further off: crickets that stop when somebody comes near,
+## tires on a wet road, a truck that idles on the other side of the
+## building, and headlights on the road.
 
 const CRICKETS: Array[Vector3] = [Vector3(-18.5, 0.2, 9.0), Vector3(-13.0, 0.2, -13.0), Vector3(-19.0, 0.2, -8.0), Vector3(17.5, 0.2, 8.8), Vector3(6.0, 0.2, 14.4), Vector3(-7.0, 0.2, 14.4)]
 const SHY := 4.2 # They hear steps from here.

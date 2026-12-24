@@ -103,7 +103,7 @@ func _try() -> void:
 		_show()
 	else:
 		sound("click", Vector3(0, 0, 0.12), -4.0, 0.5)
-		Captions.say(self, "It does not move.")
+		Captions.say(self, "The safe is locked.")
 
 
 func _lock() -> void:
@@ -129,7 +129,7 @@ func _on_shelf(player: Player) -> void:
 	elif _kept != null:
 		Captions.say(self, "There is only room for one thing.")
 	else:
-		Captions.say(self, "Empty. It is warm inside.")
+		Captions.say(self, "The safe is empty.")
 
 
 func _show(instant := false) -> void:

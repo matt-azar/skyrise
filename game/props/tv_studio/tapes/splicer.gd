@@ -78,7 +78,7 @@ func _on_pressed(event: InputEvent) -> void:
 func _splice() -> void:
 	_busy = true
 	sound("tv_thread", Vector3(0, 0.95, 0.1), -6.0)
-	Captions.say(self, "Cut, tape, press. Cut, tape, press.")
+	Captions.say(self, "Splicing the three parts.")
 	for holder: Node3D in _holders:
 		var tween := create_tween()
 		tween.tween_property(holder, "position:y", 0.9, 0.15)
@@ -91,7 +91,7 @@ func _splice() -> void:
 		var by := _station.player
 		_station.leave()
 		_take_reel(by)
-		Captions.say(self, "One reel, three parts. The machine is waiting.")
+		Captions.say(self, "The reel is ready to play on the tape machine.")
 	_show()
 
 

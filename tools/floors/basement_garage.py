@@ -198,12 +198,12 @@ row(0, 52.5, 13.4, 6, 90, along="z")                             # 108-113
 PAINTS = ["6b7a4a", "a8763a", "7d3b22", "c9b98c", "35506b", "5a7a78", "8f8a7c", "3a2a22", "b0562a", "d2c8b0", "27435a", "86311f", "4a5a3a", "9aa7a8", "c08a2e", "1f2426", "6e2230", "d9d4c4", "4f3a2a", "78909a"]
 SECONDS = ["e8e2d0", "2a2320", "d9c9a0", "7a4a26"]
 GLOVES = [
-    "A map of Manhattan. This block is blank.", "Eleven parking tickets, all from this garage.", "Half a roll of mints and a photograph of this car, parked here.",
-    "Sunglasses. One lens is newer.", "A birthday card that was never sent.", "The owner's manual. Somebody has corrected it.", "Fuses, a comb, a dime from 1981. It is not 1981 yet in here.",
-    "A list: milk, bread, move the car.", "A cassette labeled ENGINE, 1 HOUR.", "Two ticket stubs for a double feature upstairs.", "A flashlight without batteries, and batteries that don't fit.",
-    "Napkins from the food court, neatly numbered.", "A pair of driving gloves, still curled around a wheel.", "The registration. The address is this parking bay.", "A tape measure, pulled out to 2 feet 8 inches.",
-    "A library book, due in 1974.", "Directions home, in handwriting that gets smaller.", "A postcard of the lobby. The elevator doors are open in it.", "Car wax, unopened, and a receipt for eight more.",
-    "A ring of keys. None of them say what for.", "A note: 'Back in five minutes. Leave it running.'", "Three left gloves.", "A tide table for the North River.", "A bus schedule, much used."]
+    "A folded map of Manhattan.", "Eleven parking tickets, all from this garage.", "Half a roll of mints and a photograph of this car.",
+    "Sunglasses.", "A birthday card in a stamped envelope.", "The owner's manual.", "Fuses, a comb and a dime from 1981.",
+    "A list: milk, bread, move the car.", "A cassette without a label.", "Two ticket stubs from The Halcyon.", "A flashlight without batteries.",
+    "Napkins from the food court.", "A pair of driving gloves.", "The registration, expired in 1978.", "A tape measure.",
+    "A library book, due in 1974.", "Handwritten directions to a house in Yonkers.", "A postcard of the lobby.", "An unopened tin of car wax.",
+    "A ring of keys.", "A note: 'Back in five minutes.'", "A pair of wool gloves.", "A tide table for the North River.", "A bus schedule."]
 taken = {}
 def car(id, model, no=None, at=None, storey=None, back=False, y=None, off=(0, 0), **k):
     """A car in a bay, or `at` a place: x, z, yaw."""
@@ -221,14 +221,14 @@ PLATE = "ABCDEFGHJKLMNPRSTUVWXYZ"
 def plate(r): return f"{r.randrange(2, 9)}{r.choice(PLATE)}{r.choice(PLATE)}-{r.randrange(100, 999)}"
 
 # The ones that go.
-car("prize_coupe", "coupe", at=(0, 21.5, 150), storey=1, y=.055, paint="b3230f", second="f2efe6", dust=.12, rust=0, plate="WIN-ME", key="in", drives=True, tuned=0, glove="The raffle rules. Rule 9: the winner may not leave the building with it.")
-car("old_taxi", "taxi", at=(59.6, 9.95, -90), storey=1, paint="d99a1a", second="1b1b1b", dust=.4, rust=.3, plate="5T-41", key="visor", drives=True, tuned=3, glove="A trip sheet. Last fare: Ivy, 11:40 p.m., 'just around the block.'")
+car("prize_coupe", "coupe", at=(0, 21.5, 150), storey=1, y=.055, paint="b3230f", second="f2efe6", dust=.12, rust=0, plate="WIN-ME", key="in", drives=True, tuned=0, glove="The raffle rules. The winner must collect the car within thirty days.")
+car("old_taxi", "taxi", at=(59.6, 9.95, -90), storey=1, paint="d99a1a", second="1b1b1b", dust=.4, rust=.3, plate="5T-41", key="visor", drives=True, tuned=3, glove="A trip sheet. The last fare is at 11:40 p.m., around the block.")
 car("rose_pickup", "pickup", 23, back=True, paint="8a4a5a", second="e8e2d0", dust=.5, rust=.5, plate="CL-2308", bay="23", key="board", drives=True, tuned=1, glove="A torch song, copied out by hand, with chords.")
-car("pico", "pico", 12, back=True, paint="d8b23a", second="e8e2d0", dust=.45, rust=.1, plate="PIC-012", bay="12", key="board", drives=True, tuned=0, glove="The manual, in four languages. The fourth is not identified.")
+car("pico", "pico", 12, back=True, paint="d8b23a", second="e8e2d0", dust=.45, rust=.1, plate="PIC-012", bay="12", key="board", drives=True, tuned=0, glove="The manual, in four languages.")
 # The ones with something to say.
-car("warm_one", "fins", 41, paint="2c5a58", second="e8e2d0", dust=.95, rust=.15, plate="6E-7710", battery="weak", tuned=4, warm=True, glove="A glove. It is warm too.")
-car("restless_wagon", "wagon", 264, paint="6b7a4a", second="7a4a26", dust=.6, rust=.25, plate="4K-5591", battery="dead", tuned=1, restless=True, glove="No fuses. Someone took out every one.")
-car("sleeper_van", "van", 34, back=True, paint="b0562a", second="d9c9a0", dust=.6, rust=.35, plate="VAN-1969", battery="good", tuned=0, glove="Incense, and a list of cities. This one is crossed out.")
+car("warm_one", "fins", 41, paint="2c5a58", second="e8e2d0", dust=.95, rust=.15, plate="6E-7710", battery="weak", tuned=4, warm=True, glove="A book of matches and a pencil.")
+car("restless_wagon", "wagon", 264, paint="6b7a4a", second="7a4a26", dust=.6, rust=.25, plate="4K-5591", battery="dead", tuned=1, glove="A spare fan belt.")
+car("sleeper_van", "van", 34, back=True, paint="b0562a", second="d9c9a0", dust=.6, rust=.35, plate="VAN-1969", battery="good", tuned=0, glove="Incense, and a list of cities. Some are crossed out.")
 car("booth_car", "boxy", 26, paint="4f3a2a", second="2a2320", dust=.55, plate="8R-404", bay="28", battery="weak", glove=GLOVES[1])
 rng = random.Random(7)
 wanted = {
@@ -251,7 +251,7 @@ car("hoist_car", "boxy", at=(-22, 45, 0), storey=0, paint="35506b", second="d9c9
 car("nobodys_car", "boxy", at=(48.2, 35.0, 180), storey=0, paint="060606", second="060606", dust=0, plate="", only_on_camera=True)
 for i, (no, says) in enumerate([(218, None), (287, None), (322, None), (20, None), (60, None), (95, None)]):
     if no in taken: continue
-    q = bays[no]; put(q.st, P(f"sheet_{no}", "garage_covered_car", q.x, q.z, q.yaw), P(f"peek_{no}", "garage_cover", q.x, q.z, q.yaw, says=[["A two-door, under a coat of dust that is under the cloth.", "The mirror has been folded in, politely."], ["Just a car.", "Just a car, still."]][i % 2])); taken[no] = "sheet"
+    q = bays[no]; put(q.st, P(f"sheet_{no}", "garage_covered_car", q.x, q.z, q.yaw), P(f"peek_{no}", "garage_cover", q.x, q.z, q.yaw, says=[["A two-door. It is dusty."], ["A sedan. The tires are flat."]][i % 2])); taken[no] = "sheet"
 
 # Around the elevator --------------------------------------------------------------------------
 for st in (1, 0):
@@ -279,7 +279,7 @@ put(0, *[P(f"far_bollard_{i}", "garage_bollard", 35.6 + 1.6 * i, -26.9) for i in
 B2.hatch(35.7, -29.9, 40.3, -27.3)
 for i, (a, c) in enumerate(RAMPS):
     x = (a + c) / 2; down = i == 0; n = "we"[i]
-    put(1, P(f"ramp_sign{n}1", "garage_sign", x, 8.6, y=2.75, text="DOWN" if down else "DO NOT ENTER", small="Lights on. Horn on." if down else "Cars coming up", wide=2.6, tall=.42, hangs=.55, back="d8782a" if down else "8f1c12"),
+    put(1, P(f"ramp_sign{n}1", "garage_sign", x, 8.6, y=2.75, text="DOWN" if down else "DO NOT ENTER", small="Headlights on. Sound horn." if down else "Cars coming up", wide=2.6, tall=.42, hangs=.55, back="d8782a" if down else "8f1c12"),
         P(f"mirror{n}1", "garage_mirror", a - .3 if i else c + .3, 8.3 + .3, y=2.9))
     put(0, P(f"ramp_sign{n}0", "garage_sign", x, -18.4, 180, y=2.72, text="DO NOT ENTER" if down else "UP", small="Cars coming down" if down else "Street and B1", wide=2.6, tall=.42, hangs=.55, back="8f1c12" if down else "2f6f70"),
         P(f"mirror{n}0", "garage_mirror", x, NZ + .1, y=2.9) if down else P("mirrore0", "garage_mirror", 41.9, -17.7, 180, y=2.9))
@@ -295,7 +295,7 @@ put(1, P("island", "garage_curb", 49.7, 12.25), P("booth", "garage_booth", 48.8,
     P("ticket_machine", "garage_ticket_machine", 52.2, 11.7, 180, y=.13, lane="in"), P("exit_machine", "garage_ticket_machine", 46.3, 12.75, 0, y=.13, lane="out"),
     P("barrier_in", "garage_barrier", 53.2, 11.75, 90, y=.13, reach=3.0, lane="in"), P("barrier_out", "garage_barrier", 53.2, 12.8, -90, y=.13, reach=3.0, lane="out"),
     P("gate_sign", "garage_sign", 54.2, 12.25, 90, y=2.9, text="EXIT", small="Pay before you leave", wide=2.0, tall=.42, hangs=.4), P("street_ramp", "garage_street_ramp", 68.5, 12.25), P("shutter", "garage_shutter", 74.2, 12.25, -90, y=1.65),
-    P("shutter_box", "garage_street_cable", 74.9, 8.75, -90, y=2.6), P("street_bollard1", "garage_bollard", 56.0, 15.6), P("street_bollard2", "garage_bollard", 56.0, 8.9), P("lamp_street", "basement_emergency", 62, 15.9, 180, y=2.6), P("street_drain", "garage_drain", 62.2, 12.25, says="Traffic, far off. All of it going the same way."),
+    P("shutter_box", "garage_street_cable", 74.9, 8.75, -90, y=2.6), P("street_bollard1", "garage_bollard", 56.0, 15.6), P("street_bollard2", "garage_bollard", 56.0, 8.9), P("lamp_street", "basement_emergency", 62, 15.9, 180, y=2.6), P("street_drain", "garage_drain", 62.2, 12.25, says="Traffic in the street."),
     P("street_utility", "garage_utility", 57.6, 15.7, 180), P("street_barrel", "garage_barrel", 59, 15.5), P("street_barrel2", "garage_barrel", 59.7, 15.6))
 B1.word("STOP", 44, 14.6, 1.1, -90, "white"); B1.line(45, 13.3, 45, 16, .35, "white"); B1.flat(AHEAD, 62, 14.5, 1.4, 3, -90, "yellow")
 # The attendants' lounge.
@@ -313,18 +313,18 @@ for n, x, t, sm in (("lounge", -6.2, "ATTENDANTS", ""), ("watch", 2.6, "WATCHMAN
     put(1, P(f"door_sign_{n}", "garage_sign", x, 31.36, 180, y=2.45, text=t, small=sm, wide=1.5, tall=.3, hangs=0, back="7d3b1c"))
 
 # Lower deck: the cage, the wash, the course, the shop and what was here before ----------------------
-for i, (x, z, yaw, says) in enumerate([(-31.6, 20.9, 0, ["A sedan. On the seat, a hat with your size in it."]), (-28.4, 20.9, 0, ["No car. Chairs, stacked in the shape of one."]), (-25.2, 20.9, 0, ["A coupe with 4 miles on it.", "5 miles."]), (-22, 20.9, 0, ["The windows are fogged. From inside."])]):
+for i, (x, z, yaw, says) in enumerate([(-31.6, 20.9, 0, ["A sedan. There is a hat on the seat."]), (-28.4, 20.9, 0, ["Stacked chairs."]), (-25.2, 20.9, 0, ["A coupe with 4 miles on it."]), (-22, 20.9, 0, ["A coupe. The windows are fogged."])]):
     put(0, P(f"cage_sheet{i}", "garage_covered_car", x, z, yaw + [2, -1, 1, -2][i]), P(f"cage_peek{i}", "garage_cover", x, z, yaw, says=says))
-put(0, P("cage_ledger", "document", -17.6, 24.6, -60, y=.77, text="basement_garage/ledger"), P("cage_table", "garage_table", -17.8, 24.6), P("cage_sign", "garage_sign", -16.7, 21, 90, y=2.5, text="STORED CARS", small="By the year", wide=2.0, tall=.34, hangs=0, back="2f4a44"), P("cage_drain", "garage_drain", -19.4, 20.4, says="Someone is winding a watch."))
-put(0, P("wash", "garage_wash", 21, 21), P("wash_sign", "garage_sign", 8.2, 21, -90, y=3.3 - .02, text="CAR WASH", small="Drive in. Windows up.", wide=3.0, tall=.34, hangs=0, back="2a6f86"), P("wash_drain1", "garage_drain", 19.5, 21, says="It drains. Then it goes on draining."), P("wash_drain2", "garage_drain", 27, 21, says="Gurgling. It almost has a tune."))
+put(0, P("cage_ledger", "document", -17.6, 24.6, -60, y=.77, text="basement_garage/ledger"), P("cage_table", "garage_table", -17.8, 24.6), P("cage_sign", "garage_sign", -16.7, 21, 90, y=2.5, text="STORED CARS", small="By the year", wide=2.0, tall=.34, hangs=0, back="2f4a44"), P("cage_drain", "garage_drain", -19.4, 20.4, says="Dripping water."))
+put(0, P("wash", "garage_wash", 21, 21), P("wash_sign", "garage_sign", 8.2, 21, -90, y=3.3 - .02, text="CAR WASH", small="Drive in. Windows up.", wide=3.0, tall=.34, hangs=0, back="2a6f86"), P("wash_drain1", "garage_drain", 19.5, 21, says="Water draining."), P("wash_drain2", "garage_drain", 27, 21, says="Water draining."))
 cones = [[-9 + 3.0 * i, (1.1 if i % 2 else -1.1)] for i in range(7)] + [[-9.2, z] for z in (-2.4, 2.4)] + [[10.6, z] for z in (-2.4, 2.4)]
 put(0, P("cones", "garage_cones", 19, 29.6, places=cones), P("cone_sign", "garage_cone_sign", 8.9, 32.6, 90, course="Cones"))
-put(0, P("hoist", "garage_lift", -22, 45, starts_up=True), P("creeper", "garage_creeper", -12.55, 48.8, 0, far=1.7, says="Chalked on the oil pan: HELLO AGAIN."), P("shop_air", "garage_air", -28.9, 40.2, 90), P("shop_chest", "garage_chest", -26.6, 51.5, 180), P("shop_cart", "garage_tool_cart", -18.4, 47.6, 25), P("shop_welder", "garage_welder", -29.3, 47.6, 90), P("shop_bench", "garage_workbench", -23, 51.45, 180),
+put(0, P("hoist", "garage_lift", -22, 45, starts_up=True), P("creeper", "garage_creeper", -12.55, 48.8, 0, far=1.7, says="The oil pan has a new gasket."), P("shop_air", "garage_air", -28.9, 40.2, 90), P("shop_chest", "garage_chest", -26.6, 51.5, 180), P("shop_cart", "garage_tool_cart", -18.4, 47.6, 25), P("shop_welder", "garage_welder", -29.3, 47.6, 90), P("shop_bench", "garage_workbench", -23, 51.45, 180),
     P("shop_tool_chest", "garage_tool_chest", -29.4, 45, 90), P("shop_charger", "garage_battery_charger", -10.0, 46.2, -90), P("shop_tires1", "garage_tire_stack", -29.4, 43.4), P("shop_tires2", "garage_tire_stack", -29.4, 42.6), P("shop_tires3", "garage_tire_stack", -28.7, 43.0), P("shop_barrel1", "garage_barrel", -18.8, 51.4), P("shop_barrel2", "garage_barrel", -18.1, 51.5), P("shop_barrel3", "garage_barrel", -17.4, 51.3),
     P("shop_can", "garage_jerrycan", -16.6, 51.6), P("shop_ext", "garage_extinguisher", -9.1, 44.5, -90, y=1.1), P("shop_torch", "basement_torch", -9.1, 43.6, -90, y=1.4), P("shop_lamp", "basement_emergency", -9.1, 46.8, -90, y=2.8), P("shop_poster", "garage_poster_tires", -29.9, 50, 90, y=1.4), P("shop_poster2", "garage_calendar", -20.6, 51.9, 180, y=1.4),
-    P("shop_order", "document", -22.4, 51.3, 170, y=.91, text="basement_garage/order"), P("shop_sign", "garage_sign", -21, 37.86, 180, y=3.5, text="REPAIRS", small="While you wait", wide=3.0, tall=.42, hangs=0, back="2f6f70"), P("shop_drain", "garage_drain", -15.2, 41.6, says="Your own breathing, a moment late."), P("shop_stool", "garage_stool", -24.6, 50.5),
+    P("shop_order", "document", -22.4, 51.3, 170, y=.91, text="basement_garage/order"), P("shop_sign", "garage_sign", -21, 37.86, 180, y=3.5, text="REPAIRS", small="While you wait", wide=3.0, tall=.42, hangs=0, back="2f6f70"), P("shop_drain", "garage_drain", -15.2, 41.6, says="A pump running."), P("shop_stool", "garage_stool", -24.6, 50.5),
     *[P(f"stand{i}", "garage_stand", x, z) for i, (x, z) in enumerate([(-14.4, 40.2), (-14.1, 40.5), (-17.1, 50.3)])], P("shop_compressor", "garage_utility", -11, 51.6, 180))
-car("jacked_car", "fins", at=(-14.2, 48.8, 0), storey=0, paint="d2c8b0", second="86311f", dust=.4, rust=.2, plate="9G-3020", battery="dead", glove="A repair estimate. The total is the word 'yes.'", y=.24)
+car("jacked_car", "fins", at=(-14.2, 48.8, 0), storey=0, paint="d2c8b0", second="86311f", dust=.4, rust=.2, plate="9G-3020", battery="dead", glove="A repair estimate for a new clutch.", y=.24)
 put(0, *[P(f"jack{i}", "garage_stand", -14.2 + sx * .62, 48.8 + sz * 1.9, y=-.2) for i, (sx, sz) in enumerate([(-1, -1), (1, -1), (-1, 1), (1, 1)])])
 put(0, *[P(f"parts_shelf{i}", "garage_tire_stack", -.5 - .72 * (i % 6), 45.5 - .7 * (i // 6)) for i in range(9)], P("parts_boxes", "garage_boxes", -.4, 40.5, -90), P("parts_boxes2", "garage_boxes", -.4, 42.6, -90), P("parts_table", "garage_table", -6.8, 45.3), P("parts_list", "document", -6.7, 45.2, y=.765, text="basement_garage/parts"), P("parts_crate", "garage_crate", -4.4, 38.6), P("parts_crate2", "garage_crate", -4.3, 38.6, 8, y=.41), P("parts_can", "garage_jerrycan", -3.4, 38.5), P("parts_shelving", "shelf", -1.9, 38.45), P("parts_caps", "garage_hubcaps", -.1, 41.4, -90, y=1.3), P("parts_caps2", "garage_hubcaps", -6.8, 45.9, 180, y=1.35), P("shop_caps", "garage_hubcaps", -12.6, 51.9, 180, y=1.7), P("parts_wheel", "garage_old_tire", -5.0, 43.0), P("parts_lamp", "basement_emergency", -4.5, 45.9, 180, y=2.4))
 # The nooks under the ramps.
@@ -333,10 +333,10 @@ put(0, P("nook_chair", "armchair", -39.6, 1.4), P("nook_crate", "garage_crate", 
 # The stable.
 for i in range(4): put(0, P(f"stall{i}", "garage_stall", -53.0 + 2.6 * i, 48.7, 180), P(f"ring{i}", "garage_ring", -54.2 + 2.6 * i + .6, 49.9, 180, y=1.5))
 put(0, P("carriage", "garage_carriage", -42.0, 42.6, -140), P("old_arch", "garage_arch", -54.9, 43, 90), P("trough", "garage_trough", -39, 47.6, 90), *[P(f"straw{i}", "garage_straw", x, z, yaw, y=y) for i, (x, z, yaw, y) in enumerate([(-52.2, 49.2, 4, None), (-51.2, 49.1, -6, None), (-51.7, 49.15, 0, .46), (-46.8, 49.2, 90, None)])],
-    P("arch_listen", "garage_cover", -54.85, 43, 90, prompt="Knock on the bricks", size=[2.6, 2.3, .3], hears="garage_thud", says=["Two knocks come back. You gave one.", "Nothing, this time.", "Hooves. No: your heart."]), P("stable_ledger", "document", -44.7, 37.9 + .2, 0, y=1.5, text="basement_garage/stable", standing=True), P("stable_drain", "garage_drain", -46.4, 45.6, says="The elevator, though it isn't moving."),
+    P("arch_listen", "garage_cover", -54.85, 43, 90, prompt="Knock on the bricks", size=[2.6, 2.3, .3], hears="garage_thud", says=["It sounds hollow."]), P("stable_ledger", "document", -44.7, 37.9 + .2, 0, y=1.5, text="basement_garage/stable", standing=True), P("stable_drain", "garage_drain", -46.4, 45.6, says="Running water."),
     P("stable_lamp", "basement_emergency", -48.6, 38.1, y=2.5))
 # The fan, and the bay that is spoken for.
-put(0, P("fan", "garage_fan", 44, 48.9, 180), P("fan_utility", "garage_utility", 38.4, 42, 90), P("fan_bench", "garage_bench", 49.6, 43, -90), P("fan_note", "document", 38.1, 44, 90, y=1.5, text="basement_garage/fan", standing=True), P("fan_drain", "garage_drain", 44, 42.4, says="Wind, going down."), P("fan_lamp", "basement_emergency", 49.9, 40, -90, y=2.5))
+put(0, P("fan", "garage_fan", 44, 48.9, 180), P("fan_utility", "garage_utility", 38.4, 42, 90), P("fan_bench", "garage_bench", 49.6, 43, -90), P("fan_note", "document", 38.1, 44, 90, y=1.5, text="basement_garage/fan", standing=True), P("fan_drain", "garage_drain", 44, 42.4, says="Air moving in the pipe."), P("fan_lamp", "basement_emergency", 49.9, 40, -90, y=2.5))
 B2.line(46.4, 33.4, 46.4, 37.8, .12, "fresh"); B2.line(50.0, 33.4, 50.0, 37.8, .12, "fresh"); B2.line(46.4, 33.4, 50.0, 33.4, .12, "fresh")
 put(0, P("reserved_sign", "garage_reserved", 48.2, 37.9, 180, y=1.35), P("reserved_stop", "garage_stop", 48.2, 37.5))
 
@@ -349,7 +349,7 @@ for st, spots in ((1, [(-30, -4), (-12, -21), (27, 12), (-46, 13), (47, -20), (3
     for i, (x, z) in enumerate(spots):
         put(st, P(f"puddle{st}_{i}", "garage_puddle", x, z, rng.randrange(0, 180), scale=round(rng.uniform(.8, 1.5), 2)))
         m.flat(DAMP, x, z, 5, 4.6, rng.randrange(360), "damp", .0035)
-for st, i, x, z, t in [(1, 0, -29.4, 12.6, "Water, a long way down."), (1, 1, 29.4, -21, "A coin, still falling."), (0, 0, 29.4, -21.2, "Machinery, below. Freight."), (0, 1, -29.4, 12.6, "Nobody says your name."), (0, 2, 4, 28.6, "Applause? No. Water."), (0, 3, 46, 11, "Drip. Drip. A pause, exactly as long as you wait.")]:
+for st, i, x, z, t in [(1, 0, -29.4, 12.6, "Running water."), (1, 1, 29.4, -21, "Dripping water."), (0, 0, 29.4, -21.2, "Machinery on the floor below."), (0, 1, -29.4, 12.6, "Dripping water."), (0, 2, 4, 28.6, "Running water."), (0, 3, 46, 11, "Dripping water.")]:
     put(st, P(f"drain{st}_{i}", "garage_drain", x, z, says=t))
 for st in (1, 0):
     m = B1 if st else B2
@@ -380,7 +380,7 @@ for st in (1, 0):
 # Mustard stripes to follow from the elevator to the ways down and out.
 B1.line(9.4, 8.9, 45, 8.9, .14, "orange"); B2.line(-9, 9.0, -33, 9.0, .14, "teal"); B2.line(-46.5, 31, -46.5, 38, .14, "brown")
 B2.wall_word("LIVERY", -46.5, 3.1, SZ - .1, .55, 180, "brown", .7)
-B1.wall_word("PARK AT YOUR OWN PACE", 34, 2.4, SZ - .1, .6, 180, "rust", .66); B2.wall_word("YOU PARKED HERE", 14, 2.4, SZ - .1, .75, 180, "teal", .66)
+B1.wall_word("DRIVE SLOWLY", 34, 2.4, SZ - .1, .6, 180, "rust", .66); B2.wall_word("HEADLIGHTS ON", 14, 2.4, SZ - .1, .75, 180, "teal", .66)
 put(1, P("marks_upper", "garage_marks", 0, 0, deck="b1")); put(0, P("marks_lower", "garage_marks", 0, 0, deck="b2"))
 CAMERAS = [["GATE", 44, 7.3, 9.3, -112, -20], ["B1 PRIZE", -7.6, 7.4, 16.6, -128, -24], ["RAMP WEST", -43.6, 7.2, 11.5, -50, -24], ["B2 ELEVATOR", -7.4, 3.3, 9.6, -40, -22], ["CAR WASH", 9.2, 3.4, 17.2, -118, -20], ["BAY 107", 42.8, 3.3, 31.6, -132, -22], ["LIVERY", -38.6, 3.1, 38.7, 125, -16]]
 for q in props:
@@ -388,7 +388,7 @@ for q in props:
 
 words.write()
 write(R / "data/garage/marks.json", {"b1": B1, "b2": B2})
-wprops("garage", build((-3.8, 3.8, TOP, FOOT)))
+wprops("garage", build((-3.8, 3.8, TOP, FOOT)), apart=True)
 basement_floor("basement_garage", H, rooms, walls, props, lights, wells=wells, stairs=flights, landings=[], rails=rails)
 
 # Pictures ---------------------------------------------------------------------------------------------

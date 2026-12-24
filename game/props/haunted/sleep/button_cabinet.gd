@@ -10,10 +10,10 @@ const LOW := Vector3(-0.46, 0.82, 0.36)
 const DEEP := 0.24
 ## Each drawer's label, contents and line.
 const DRAWERS: Array[Array] = [
-	["Black", "#121014 r0.2", "Black buttons."], ["Blacker", "#050506 r0.1", "Blacker buttons. You can tell only when you put one beside the other."], ["Jet", "#0e0d12 r0.05", "Jet, for widows."], ["Bone", "haunted_bone", "Bone buttons. It doesn't say whose."], ["Shell", "#d8d2ce r0.15", "Mother-of-pearl. Someone else's mother."],
-	["Brass", "haunted_brass", "Brass, off a uniform. One has a dent the size of a bullet."], ["Teeth", "teeth", "Teeth. They are filed under buttons because they have been used as buttons."], ["Eyes", "eyes", "Glass eyes, from the toy hospital. All of them were facing the wall."], ["Pins", "pins", "Pins, for shrouds. Twenty-seven to a customer."], ["Thimbles", "thimbles", "Thimbles. Very small ones at the back."],
-	["Odd", "#8a3a30 r0.4", "Odd buttons. Your coat is missing one just like the red one."], ["Even", "#3a5a6a r0.4", "Even buttons. There are thirteen."], ["Lost", "none", "Empty. That is what lost means."], ["Found", "coin", "A coin, a key, a baby's ring, and a button off your sleeve."], ["Spares", "#6a5a40 r0.6", "Spare buttons for clothes that were buried."],
-	["Hooks", "hooks", "Hooks. The eyes are in another drawer."], ["Moths", "moths", "It says moths. It is accurate."], ["String", "string", "String too short to save. Saved."], ["Hair", "hair", "Hair, braided, with a name on each. For brooches."], ["Drawers", "drawer", "A drawer with a smaller set of drawers in it. They open too, but not for fingers your size."],
+	["Black", "#121014 r0.2", "Black buttons."], ["Large", "#050506 r0.1", "Large black buttons, for coats."], ["Jet", "#0e0d12 r0.05", "Jet buttons."], ["Bone", "haunted_bone", "Bone buttons."], ["Shell", "#d8d2ce r0.15", "Mother-of-pearl buttons."],
+	["Brass", "haunted_brass", "Brass buttons, off a uniform."], ["Teeth", "teeth", "Children's teeth. Each has a date on it."], ["Eyes", "eyes", "Glass eyes for the dolls."], ["Pins", "pins", "Shroud pins."], ["Thimbles", "thimbles", "Thimbles. Some are child's sizes."],
+	["Odd", "#8a3a30 r0.4", "Odd buttons."], ["Sets", "#3a5a6a r0.4", "Buttons in sets of six."], ["Elastic", "none", "The drawer is empty."], ["Found", "coin", "A coin, a key and a baby's ring."], ["Spares", "#6a5a40 r0.6", "Spare buttons, sorted by customer."],
+	["Hooks", "hooks", "Hooks and eyes."], ["Wool", "moths", "Moths have been at the wool."], ["String", "string", "Short lengths of string."], ["Hair", "hair", "Braided hair, for brooches. Each braid has a name on it."], ["Small", "drawer", "A chest of drawers from a dolls' house."],
 ]
 
 var _flock: CPUParticles3D

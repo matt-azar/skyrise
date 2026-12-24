@@ -1,7 +1,7 @@
 class_name DramaMic
 extends Prop
 ## A ribbon microphone with somebody's name on it. Its pilot lamp lights when
-## the part is spoken. Nobody stands there.
+## the part is played from tape.
 
 const GROUP := &"radio_drama_mics"
 

@@ -23,7 +23,7 @@ func _ready() -> void:
 func _feel(_player: Player) -> void:
 	sound("rome_camp_leather", Vector3(0, 1, 0.3), -8.0, 1.2)
 	if emptied:
-		Captions.say(self, "The other pocket has a letter in it, in a woman's hand. It has been folded and unfolded a great deal.")
+		Captions.say(self, "The other pocket has a letter from Portia in it. It is dated in March.")
 		return
 	emptied = true
 	_voice.speak("rome_camp/gown")

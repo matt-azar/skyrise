@@ -16,7 +16,7 @@ func _ready() -> void:
 
 func _sip(_player: Player) -> void:
 	if left == 3:
-		Captions.say(self, "Still warm.")
+		Captions.say(self, "The coffee is still warm.")
 	left -= 1
 	sound("slurp", Vector3.ZERO, -16.0)
 	_coffee.position.y = 0.021 + 0.007 * left

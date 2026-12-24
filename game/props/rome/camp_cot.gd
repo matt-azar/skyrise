@@ -58,10 +58,6 @@ func _sleep() -> void:
 	await get_tree().create_timer(1.2, false).timeout
 	if run != _run:
 		return
-	sound("rome_camp_step", Vector3(0, 0, 2.4), -4.0)
-	await get_tree().create_timer(1.6, false).timeout
-	if run != _run:
-		return
 	slept += 1
 	_voice.speak("rome_camp_guard/" + ("awake" if slept % 2 == 1 else "rise"))
 	var open := create_tween().set_trans(Tween.TRANS_SINE)
@@ -73,7 +69,7 @@ func _sleep() -> void:
 	if run != _run:
 		return
 	_sleeping = false
-	Captions.say(self, "You slept. Nobody is at the door. The fires across the plain have not moved.")
+	Captions.say(self, "You slept for an hour. It is still dark.")
 
 
 func _wake() -> void:

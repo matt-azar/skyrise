@@ -1,18 +1,18 @@
 {
   "brochure": {"name": "brochure", "style": "plain", "paper": "f1e6bf", "accent": "8a5a1c", "ink": "3a2f1e", "size": [0.2, 0.28], "pages": [
-    [{"title": "THIRTEEN", "points": 100, "center": true}, {"text": "A whole floor. All of it available.", "center": true}, {"gap": 40}, {"line": true}, {"gap": 10}, {"text": "11,900 square feet, or 12,600, depending."}, {"text": "Generous ceilings. Neutral walls. Carpet throughout."}, {"text": "Walls can be moved to suit the tenant."}, {"gap": 20}, {"small": "Shown by appointment. If nobody comes, please begin without us."}],
-    [{"title": "YOUR SUITE", "points": 60}, {"line": true}, {"columns": [["Offices", "as needed"], ["Windows", "none to clean"], ["Parking", "elsewhere"], ["Previous tenants", "none"], ["Other tenants", "none"], ["Quiet hours", "all"]]}, {"gap": 20}, {"text": "Questions we are often asked"}, {"small": "Is there a thirteenth floor? You are on it."}, {"small": "Was that door there before? Yes."}, {"small": "Is someone else here? The guest book is by the entrance."}]
+    [{"title": "THIRTEEN", "points": 100, "center": true}, {"text": "A full floor for lease", "center": true}, {"gap": 40}, {"line": true}, {"gap": 10}, {"text": "11,900 square feet."}, {"text": "The ceilings are 8 feet 10 inches high. The whole floor is carpeted and lit."}, {"text": "The lease includes heat, air conditioning and cleaning."}, {"gap": 20}, {"small": "To see the suite with an agent, dial 1 on the telephone by the east wall."}],
+    [{"title": "YOUR SUITE", "points": 60}, {"line": true}, {"columns": [["Carpet", "new"], ["Windows", "none"], ["Parking", "garage, levels B1 and B2"], ["Lease", "5 or 10 years"], ["Telephone", "installed"], ["Building hours", "7:00 to 7:00"]]}, {"gap": 20}, {"text": "Questions we are often asked"}, {"small": "Can we choose the wallpaper? Yes. There are samples on the table."}, {"small": "Who maintains the lights? The building does."}, {"small": "Does the furniture stay? It can be removed before you move in."}]
   ]},
   "memo": {"name": "memo", "style": "typed", "size": [0.21, 0.28], "pages": [
-    [{"small": "TO: Maintenance     FROM: Leasing"}, {"title": "13", "points": 60}, {"line": true}, {"text": "The partitions on this floor are to stay where they are on the plan until a tenant asks."}, {"text": "We have checked with the crew. The crew says it has not been up."}, {"text": "Please find out who has been up."}, {"gap": 12}, {"hand": "Not us. We don't have a 13 on our panel."}]
+    [{"small": "TO: Maintenance     FROM: Leasing"}, {"title": "13", "points": 60}, {"line": true}, {"text": "The open house is on Friday at 10:00."}, {"text": "Before then, please vacuum the carpet, replace the tube that flickers and empty the bucket under the leak."}, {"text": "The survey crew is leaving its case on the table by the entrance. Please don't move it."}]
   ]},
   "notice": {"name": "notice", "style": "plain", "paper": "efe4c0", "ink": "3a2f1e", "accent": "8a5a1c", "size": [0.28, 0.2], "pages": [
-    [{"title": "THIS SPACE AVAILABLE", "center": true, "points": 56}, {"text": "Also the next one.", "center": true, "points": 40}]
+    [{"title": "THIS SPACE AVAILABLE", "center": true, "points": 56}, {"text": "Leasing office: extension 1", "center": true, "points": 40}]
   ]},
   "lights": {"name": "note by the switch", "style": "note", "size": [0.12, 0.12], "pages": [
-    [{"hand": "Last one out, please get the lights.", "points": 72}, {"gap": 10}, {"hand": "Which ones?", "points": 72, "color": "a03028"}]
+    [{"hand": "Last one out, please turn off the lights.", "points": 72}]
   ]},
   "journal": {"name": "open notebook", "style": "letter", "size": [0.21, 0.27], "pages": [
-    [{"title": "The good room", "points": 50}, {"line": true}, {"text": "Found it by going on after it was sensible to turn back."}, {"text": "Lamp was on. Chair was warm. Stayed until I noticed I wasn't listening for anything."}, {"text": "Shut the door behind me so it would keep."}, {"gap": 14}, {"small": "The rest of the pages are blank, and have been read."}]
+    [{"title": "Northeast room", "points": 50}, {"line": true}, {"text": "16 ft 9 in by 18 ft 8 in. There is no ceiling light. The armchair, rug and lamp are not on the furniture list."}, {"text": "The door has a knob on the inside only."}, {"text": "The noise from the lights can't be heard in here. I have been using it to write up the measurements."}]
   ]}
 }

@@ -1,5 +1,5 @@
 extends Prop
-## A keeper's oilskin on its hook. It has not rained, and it is still dripping.
+## A keeper's oilskin on its hook. It is wet and drips on the floor.
 
 const DRIP_SECONDS := 3.4
 
@@ -40,13 +40,13 @@ func _ready() -> void:
 	feel.name = "Coat"
 	var pocket := handle("Try on the cap", Vector3(0.3, 0.3, 0.2), Vector3(0.36, 1.68, 0.14), func(_player: Player) -> void:
 		sound("click", Vector3(0.32, 1.66, 0.1), -16.0, 0.5)
-		Captions.say(self, "It fits. The band inside is damp."))
+		Captions.say(self, "The cap fits."))
 	pocket.name = "Cap"
 
 
 func _feel(_player: Player) -> void:
 	sound("aquarium_plop", Vector3(0, 0.1, 0.2), -20.0, 1.6)
-	Captions.say(self, "Still damp. It smells of open sea. In the pocket, one ticket for tomorrow.")
+	Captions.say(self, "The coat is wet and smells of salt.")
 	var sway := create_tween().set_trans(Tween.TRANS_SINE)
 	for angle: float in [0.05, -0.035, 0.02, 0.0]:
 		sway.tween_property(_coat, "rotation:z", angle, 0.45)

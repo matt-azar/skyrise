@@ -1,7 +1,7 @@
 extends Prop
-## Coffee somebody left. It is still warm, whenever that was.
+## A mug of coffee on the desk.
 
-const SIPS: Array[String] = ["Still warm.", "Black, two sugars. You didn't expect to know that.", "Empty. The ring underneath is older than the mug."]
+const SIPS: Array[String] = ["Black coffee, lukewarm.", "There is one sip left.", "The mug is empty."]
 
 var sips := 0
 

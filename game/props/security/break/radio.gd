@@ -2,8 +2,8 @@ extends Prop
 ## The break room radio. Four stations and the space between them.
 
 const STATIONS: Array[Array] = [
-	["", "Off"], ["loop_hotel_radio_music", "A dance band, a long way off."], ["loop_hotel_radio_weather", "The weather, for somewhere else."],
-	["loop_hotel_radio_numbers", "Numbers. One of them is 47."], ["loop_radio_static", "Nothing. The guards say this one is the best."],
+	["", "The radio is off."], ["loop_hotel_radio_music", "A dance band is playing."], ["loop_hotel_radio_weather", "This is the weather forecast."],
+	["loop_hotel_radio_numbers", "Somebody is reading out numbers."], ["loop_radio_static", "There is no station here."],
 ]
 
 var tuned := 0

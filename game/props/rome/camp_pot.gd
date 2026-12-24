@@ -54,7 +54,7 @@ func total() -> int:
 
 func add(what: String) -> void:
 	if total() >= FULL:
-		Captions.say(self, "It is as full as a pot can be. Ladle some out.")
+		Captions.say(self, "The pot is full. Ladle some out.")
 		return
 	inside[what] = inside.get(what, 0) + 1
 	stirred = false
@@ -66,7 +66,7 @@ func add(what: String) -> void:
 func _use(player: Player) -> void:
 	if inside.is_empty():
 		sound("rome_camp_stir", Vector3(0, 0.8, 0), -6.0)
-		Captions.say(self, "Hot water. The makings are on the plank.")
+		Captions.say(self, "There is only hot water in the pot. The food is on the plank.")
 	elif not stirred:
 		stirred = true
 		sound("rome_camp_stir", Vector3(0, 0.8, 0), -2.0)
@@ -100,7 +100,7 @@ func _ladle_out(player: Player) -> void:
 			Captions.say(eater, held.data.taste)
 		elif left <= 0:
 			Hands.of(eater).discard()
-			Captions.say(eater, "Gone. You feel like marching, or lying down.")
+			Captions.say(eater, "The bowl is empty.")
 	Hands.of(player).take(held)
 	sound("rome_camp_stir", Vector3(0, 0.8, 0), -6.0, 1.2)
 	for what: String in inside.keys(): # One bowl less.
@@ -114,22 +114,22 @@ func _ladle_out(player: Player) -> void:
 func verdict() -> String:
 	var has := func(what: String) -> int: return inside.get(what, 0)
 	if has.call("salt") >= 3:
-		return "Salt, with something in it. They used to pay men in this."
+		return "It is much too salty."
 	if has.call("vinegar") >= 3:
-		return "It takes the bronze off the spoon."
+		return "It is much too sour."
 	if has.call("fish sauce") >= 2:
-		return "Fish sauce. You will be known by it until Philippi."
+		return "It tastes only of fish sauce."
 	if has.call("lentils") and has.call("onion") and has.call("bacon"):
 		if has.call("salt") and (has.call("vinegar") or has.call("fish sauce")):
-			return "That is good. That is really good. Men would march for that."
-		return "Honest food. It wants salt, and a little of something sharp."
+			return "That is really good. Nothing is missing."
+		return "It is good, but it wants salt and something sharp."
 	if has.call("lentils"):
-		return "Lentils. An army marches on them, and regrets it by evening."
+		return "It is mostly lentils."
 	if has.call("bacon"):
-		return "Mostly bacon. Nobody at this fire will complain."
+		return "It is mostly bacon."
 	if has.call("onion"):
-		return "Onion, in hot water. It is not even crying weather."
-	return "Seasoning, in search of a supper."
+		return "It is mostly onion."
+	return "It is all seasoning and no food."
 
 
 func _show() -> void:

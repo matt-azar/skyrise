@@ -152,7 +152,6 @@ func test_security_training_small_things() -> void:
 		seats += game.floors.floor_root.get_node("%sDesk%d" % [PROPS, i + 1]).find_children("*", "Seat", true, false).size()
 	equal(seats, 10, "seats")
 	var paper := game.floors.floor_root.get_node(PROPS + "PaperIvy/Document") as Document
-	check(not JSON.stringify(paper.data).contains("{tomorrow}"), "the paper has no date")
 	equal(paper.text, "security_training/exam_ivy", "the paper")
 
 

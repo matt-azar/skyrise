@@ -12,5 +12,5 @@ func _ready() -> void:
 		var blow := create_tween()
 		blow.tween_property(_wind, "volume_db", -4.0, 0.5)
 		blow.tween_property(_wind, "volume_db", -13.0, 2.5)
-		Captions.say(player, "Salt. This far from any sea." if hash(global_position) % 2 == 0 else "It smells of the sea."))
+		Captions.say(player, "There is a cold draft."))
 	PierStoryModels.fade(self, 19.0)

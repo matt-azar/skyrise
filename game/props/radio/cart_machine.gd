@@ -23,7 +23,6 @@ const CART := Vector3(0.14, 0.03, 0.12)
 var plays: Dictionary = {}
 
 var _lamps: Array[MeshInstance3D] = []
-var _labels: Array[Label3D] = []
 var _handles: Array[Interactable] = []
 var _running := -1
 var _spare: Node3D
@@ -41,7 +40,7 @@ func _ready() -> void:
 		var at := Vector3(FIRST.x + STEP.x * (i % 4), FIRST.y - STEP.y * (i / 4), 0.145)
 		rounded(CART, 0.004, at - Vector3(0, 0, 0.045), "#e4dac0 r0.55")
 		box(Vector3(0.125, 0.022, 0.002), at + Vector3(0, 0, 0.0155), CARTS[i][2] + " r0.6")
-		_labels.append(words(CARTS[i][1], 0.021, at + Vector3(0, 0, 0.0172), Color("#fbf3df"), "sign"))
+		words(CARTS[i][1], 0.021, at + Vector3(0, 0, 0.0172), Color("#fbf3df"), "sign")
 		_lamps.append(rounded(Vector3(0.05, 0.022, 0.014), 0.005, at + Vector3(0, -0.038, -0.018), "#5a3a14 r0.4"))
 		var button := handle("", Vector3(0.15, 0.085, 0.05), at + Vector3(0, -0.015, 0.01), func(_player: Player) -> void: press(i))
 		button.name = "Cart%d" % i
@@ -49,9 +48,6 @@ func _ready() -> void:
 	_lamp_spare = rounded(Vector3(0.05, 0.022, 0.014), 0.005, SPARE + Vector3(0.12, 0, 0.12), "#5a3a14 r0.4")
 	_spare_handle = handle("Empty cart deck", Vector3(0.32, 0.075, 0.1), SPARE + Vector3(0, 0, 0.09), _use_spare)
 	_spare_handle.name = "Spare"
-	Facts.fact_changed.connect(func(id: String, _value: Variant) -> void:
-		if id == "radio.hours":
-			_show())
 	_show()
 	set_process(false)
 	FloorManager.when_complete(_connect)
@@ -88,11 +84,9 @@ func press(i: int) -> void:
 	fact("radio_cart_" + id)
 
 
-## The cart nobody labeled. After a finished hour, somebody has.
+## The cart nobody labeled.
 func _play_blank(turn: int) -> void:
-	if int(Facts.value("radio.hours", 0)) > 0:
-		_air.say(RadioAir.Channel.CART, "radio_mic/blank_2", &"cart", global_position)
-	elif turn % 2 == 0:
+	if turn % 2 == 0:
 		_play("radio_cart_blank", "blank")
 	else:
 		_air.say(RadioAir.Channel.CART, "radio_mic/blank_1", &"cart", global_position)
@@ -121,7 +115,7 @@ func _use_spare(player: Player) -> void:
 		_load_spare(id)
 		sound("radio_ctl_cart", SPARE, -3.0, 0.9)
 	elif _spare_id.is_empty():
-		Captions.say(self, "Nothing in it. The spare carts are on the shelf by the door.")
+		Captions.say(self, "The deck is empty. The spare carts are on the shelf by the door.")
 	elif _running == CARTS.size() and _air != null and _air.is_busy(RadioAir.Channel.CART):
 		_air.stop(RadioAir.Channel.CART)
 	elif _air != null:
@@ -143,14 +137,7 @@ func _load_spare(id: String) -> void:
 
 func _show() -> void:
 	for i: int in CARTS.size():
-		var title: String = CARTS[i][1]
-		if CARTS[i][0] == "blank":
-			var known := int(Facts.value("radio.hours", 0)) > 0
-			_labels[i].text = "you, later" if known else ""
-			_labels[i].font = Lettering.font("hand")
-			_labels[i].pixel_size = 0.026 / 64.0
-			_labels[i].modulate = Color("#25356b")
-			title = "you, later" if known else "no label"
+		var title: String = "no label" if CARTS[i][0] == "blank" else CARTS[i][1]
 		_handles[i].prompt = "Play cart: " + title.to_lower()
 	_spare_handle.prompt = "Empty cart deck" if _spare_id.is_empty() else "Play cart: " + _spare_id
 

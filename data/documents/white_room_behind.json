@@ -2,64 +2,64 @@
   "log": {
     "name": "log", "style": "plain", "size": [0.21, 0.28],
     "pages": [[
-      { "title": "The Guest" }, { "small": "A log. Please write only what you see." }, { "line": true },
-      { "small": "HOUR 1" }, { "hand": "There is only one of it. We had set out chairs for the rest.", "points": 44 },
-      { "small": "HOUR 2" }, { "hand": "It walked once around the walls with one hand on them. It is counting the corners. We should have told it.", "points": 44 },
-      { "small": "HOUR 4" }, { "hand": "It said a word to the lamp. The lamp was not made for that.", "points": 44 }
+      { "title": "The Guest" }, { "small": "Please write down only what you see." }, { "line": true },
+      { "small": "HOUR 1" }, { "hand": "One guest arrived. We had set out chairs for four.", "points": 44 },
+      { "small": "HOUR 2" }, { "hand": "The guest walked around the room with one hand on the wall.", "points": 44 },
+      { "small": "HOUR 4" }, { "hand": "The guest asked if anyone was there. We did not answer.", "points": 44 }
     ], [
-      { "small": "HOUR 9" }, { "hand": "It has folded itself in the middle and stayed so.", "points": 44 },
-      { "small": "HOUR 11" }, { "hand": "It has wrapped itself in the bed and gone out. The bed is still on.", "points": 44 },
-      { "small": "HOUR 14" }, { "hand": "It cut the supper into small pieces and then ate none of them. We believe the pieces were a message.", "points": 44 },
-      { "small": "HOUR 19" }, { "hand": "It leaked slightly, at the eyes. We found no fault in the pipes.", "points": 44 }
+      { "small": "HOUR 9" }, { "hand": "The guest has been in the armchair for three hours.", "points": 44 },
+      { "small": "HOUR 11" }, { "hand": "The guest went to bed and left the lamp on.", "points": 44 },
+      { "small": "HOUR 14" }, { "hand": "Supper was served. The guest cut it up and did not eat it.", "points": 44 },
+      { "small": "HOUR 19" }, { "hand": "The guest cried for a few minutes. We checked the room and found nothing broken.", "points": 44 }
     ], [
-      { "small": "HOUR 212" }, { "hand": "It moved one chair to where it could see the door. We have put the chair back twice. We will stop.", "points": 44 },
-      { "small": "HOUR 6,480" }, { "hand": "It has more lines than before. We have not drawn any.", "points": 44 },
-      { "small": "HOUR 9,000 OR SO" }, { "hand": "It does not get up. We made the light kinder. We rang the bell, quietly, and then we stopped.", "points": 44 },
-      { "small": "LATER" }, { "hand": "The room is clean. Everything is where it goes. We will watch the door.", "points": 44 }
+      { "small": "HOUR 212" }, { "hand": "The guest moved a chair to face the door. We put it back twice, and the guest moved it again. We have left it there.", "points": 44 },
+      { "small": "HOUR 6,480" }, { "hand": "The guest's hair is gray.", "points": 44 },
+      { "small": "HOUR 9,020" }, { "hand": "The guest does not get up now. We have turned the floor light down.", "points": 44 },
+      { "small": "HOUR 9,112" }, { "hand": "The room has been cleaned and the bed is made.", "points": 44 }
     ]]
   },
   "schedule": {
     "name": "schedule", "style": "plain", "size": [0.3, 0.38], "paper": "d9dfde",
     "pages": [[
-      { "title": "Its Day" }, { "small": "As far as we understand it." }, { "line": true },
-      { "columns": [["7", "It is put down by the bed."], ["8", "Water, all over. Then no water."], ["9", "It stands and looks at nothing (1 hour)."], ["12", "Supper."], ["1", "The chair."], ["3", "The other chair."], ["5", "It asks if anyone is there."], ["6", "Supper."], ["9", "It turns off the lamp and is not frightened."]] },
-      { "gap": 10 }, { "hand": "At 5, please do not answer.", "points": 54 }
+      { "title": "Daily Schedule" }, { "small": "What the guest does on most days." }, { "line": true },
+      { "columns": [["7", "Gets up."], ["8", "Bath."], ["9", "Stands at the mirror."], ["12", "Lunch."], ["1", "Armchair."], ["3", "Writes in the notebook."], ["5", "Asks if anyone is there."], ["6", "Supper."], ["9", "Lamp off."]] },
+      { "gap": 10 }, { "hand": "Please do not answer at 5.", "points": 54 }
     ]]
   },
   "program": {
     "name": "notes on the program", "style": "typed", "size": [0.21, 0.28],
     "pages": [[
-      { "title": "What the Program Teaches" }, { "line": true },
-      { "text": "1. A room has three walls. The fourth is where everyone is looking." },
-      { "text": "2. Nobody locks the door. Anybody may come in and say something." },
-      { "text": "3. The lamp is on, even when it is day." },
-      { "text": "4. After every sentence, wait for the others to laugh." },
-      { "text": "5. Food is carried in and then talked over until it is gone." },
-      { "gap": 12 }, { "hand": "We gave our room four walls. It seemed more private.", "points": 48 }
+      { "title": "Notes on the Program" }, { "line": true },
+      { "text": "1. The living room has three walls. We never see the fourth side." },
+      { "text": "2. The front door is not locked. Visitors come in without knocking." },
+      { "text": "3. The lamps are on during the day." },
+      { "text": "4. People laugh after most sentences. We have not seen who is laughing." },
+      { "text": "5. Dinner is served in most episodes. Very little of it is eaten." },
+      { "gap": 12 }, { "hand": "The bathroom is never shown. We built ours from a catalog.", "points": 48 }
     ]]
   },
   "stores": {
     "name": "inventory", "style": "typed", "size": [0.21, 0.28],
     "pages": [[
-      { "title": "Stores" }, { "small": "One of each is in use. These are in case." }, { "line": true },
-      { "columns": [["Heads, white", "40"], ["Pears", "900"], ["Breakfast", "all"], ["Lamps, for beside beds", "8"], ["Chairs", "8, resting"], ["Books, outside of", "48"], ["Doors", "4"], ["Guests", "1"]] },
-      { "gap": 12 }, { "text": "Everything here is new. Nothing here has been wanted yet." },
-      { "gap": 8 }, { "hand": "The capsule is not ours. It came with the guest. Keep it dusted.", "points": 48 }
+      { "title": "Stores" }, { "small": "Spares for the suite." }, { "line": true },
+      { "columns": [["Busts, marble", "40"], ["Pears", "900"], ["Packaged food", "6 kinds"], ["Bedside lamps", "8"], ["Chairs", "8"], ["Books, blank", "48"], ["Doors", "4"], ["Copying machine", "1"]] },
+      { "gap": 12 }, { "text": "Write down anything you take to the suite." },
+      { "gap": 8 }, { "hand": "The capsule belongs to the guest. Dust it on Mondays.", "points": 48 }
     ]]
   },
   "notice": {
     "name": "notice", "style": "plain", "size": [0.34, 0.22], "paper": "2f3c44", "ink": "dfe6e6", "accent": "ffc983",
     "pages": [[
       { "title": "Please", "center": true },
-      { "text": "Do not tap on the glass. Do not wave. Do not help it with the buttons.", "center": true },
-      { "gap": 6 }, { "small": "If it looks at you, it is looking at itself.", "center": true }
+      { "text": "Do not tap on the glass or talk loudly in this room.", "center": true },
+      { "gap": 6 }, { "small": "The guest sees a mirror on the other side.", "center": true }
     ]]
   },
   "window": {
     "name": "notes by the telescope", "style": "note", "size": [0.16, 0.2], "paper": "e6e3d6",
     "pages": [[
       { "title": "Lit rooms", "points": 62 },
-      { "hand": "1. Soup.\n2. The one asleep.\n3. The one who turns.\n4. Nobody. (Best room.)\n5. DO NOT look at 5 for long. It has started looking back.", "points": 46 }
+      { "hand": "1. Eating soup.\n2. Asleep in a chair.\n3. Dancing.\n4. Nobody home.\n5. Washing a window.", "points": 46 }
     ]]
   }
 }

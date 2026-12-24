@@ -1,6 +1,6 @@
 class_name HauntedFrontPortrait
 extends Prop
-## One of the family, in a heavy frame. The eyes follow the player. Who they
+## One of the family, in a heavy frame. Adelaide's eyes follow the player. Who they
 ## are and where their eyes are is in data/haunted_front.json. The origin is
 ## the middle of the picture, on the wall.
 
@@ -43,9 +43,7 @@ func _ready() -> void:
 	if tilt != 0.0:
 		_straight = false
 		_hung.rotation_degrees.z = tilt
-		HauntedHouse.behind_back(self, 70.0, Vector3.ZERO, func() -> void:
-			_straight = false
-			_hung.rotation_degrees.z = tilt)
+	set_process(not (facts.eyes as Array).is_empty())
 
 
 func _process(delta: float) -> void:
@@ -58,7 +56,7 @@ func _process(delta: float) -> void:
 		wanted = Vector2(clampf(eye.x / eye.z * 0.85, -1.0, 1.0), clampf(-eye.y / eye.z * 0.6, -1.0, 1.0))
 	if wanted.distance_to(gaze) < 0.004:
 		return
-	gaze = gaze.lerp(wanted, 1.0 - exp(-5.0 * delta))
+	gaze = gaze.lerp(wanted, 1.0 - exp(-1.5 * delta))
 	_canvas.set_instance_shader_parameter(&"gaze", gaze)
 
 

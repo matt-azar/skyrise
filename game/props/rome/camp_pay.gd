@@ -83,12 +83,12 @@ func _on_pressed(event: InputEvent) -> void:
 
 func _pay(by: int) -> void:
 	if by > 0 and left() <= 0:
-		Captions.say(self, "There are no more. There were never more.")
+		Captions.say(self, "That was the last coin.")
 		return
 	if by < 0 and paid[chosen] <= 0:
 		return
 	if by > 0 and paid[chosen] >= OWED:
-		Captions.say(self, "They have what they were promised. Somebody else hasn't.")
+		Captions.say(self, "This cohort is paid in full.")
 		return
 	paid[chosen] += by
 	_since = 0.0
@@ -113,12 +113,12 @@ func verdict() -> String:
 	var full := paid.filter(func(many: int) -> bool: return many == OWED).size()
 	var none := paid.filter(func(many: int) -> bool: return many == 0).size()
 	if paid.min() == paid.max():
-		return "Five each. Perfectly fair. They were promised ten."
+		return "The shares are fair. Every cohort gets five. They were promised ten."
 	if full == 3 and none == 3:
-		return "Half the army is paid. The other half is watching."
+		return "Half the army is paid in full. The other half gets nothing."
 	if none > 0:
-		return "%d cohort%s will fight for nothing. That is called patriotism." % [none, "" if none == 1 else "s"]
-	return "Everybody gets something, and everybody can count."
+		return "%d cohort%s will get nothing." % [none, "" if none == 1 else "s"]
+	return "Every cohort gets something, but not the same."
 
 
 func _show() -> void:

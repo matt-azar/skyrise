@@ -7,118 +7,111 @@
       { "text": "Roulette. One zero. A number pays 35 to 1, a dozen pays 2 to 1, the rest pay evens." },
       { "text": "Cut the deck. Aces are high." },
       { "gap": 10 },
-      { "text": "Guests who run short are given another stack. This is a courtesy and will not be mentioned." },
-      { "small": "Chips have no value outside this room. Neither do debts." }
+      { "text": "Guests who run short may borrow another 100 chips." },
+      { "small": "Chips cannot be exchanged for money." }
     ], [
       { "title": "Standing" }, { "line": true },
-      { "columns": [["Guest", "Best", "Now"], ["Ivy, 2405", "-", "-"], ["You", "-", "-"], ["Mrs. Strand", "95", "95"], ["Mr. Pell", "20", "0"]] },
+      { "columns": [["Guest", "Best", "Now"], ["You", "-", "-"], ["Mrs. Strand", "145", "95"], ["Mr. Pell", "120", "0"], ["Mr. Harrow", "100", "60"]] },
       { "gap": 14 },
       { "text": "Nothing played yet." },
       { "gap": 10 },
-      { "hand": "Table left open. Somebody is still in.", "points": 46 }
+      { "hand": "Order two new decks for the blackjack table.", "points": 46 }
     ]]
   },
   "guest_book": {
     "name": "guest book", "style": "letter", "size": [0.26, 0.34],
     "pages": [[
-      { "title": "The Last Ball", "center": true },
+      { "title": "Midwinter Ball", "center": true },
       { "small": "Please sign on your way in.", "center": true }, { "line": true },
-      { "hand": "Mr. and Mrs. Harrow. Room 2404. Such a floor!", "points": 44 },
-      { "hand": "O. Vance. Took forty pictures. Will see who is in them.", "points": 44 },
-      { "hand": "A. Pell. If the bell rings, that is one of mine.", "points": 44 },
-      { "hand": "The Great Lomax. Arrived twice.", "points": 44 },
-      { "hand": "E. Strand. I have been to all of them.", "points": 44 }
+      { "hand": "Mr. and Mrs. Harrow, 2404", "points": 44 },
+      { "hand": "O. Vance, 2403. Prints will be ready Tuesday.", "points": 44 },
+      { "hand": "A. Pell, 2402", "points": 44 },
+      { "hand": "The Great Lomax, 2501", "points": 44 },
+      { "hand": "E. Strand, 2506. My 31st ball here.", "points": 44 }
     ], [
-      { "hand": "T. Oriel. Left at midnight. Then left at midnight again.", "points": 44 },
-      { "hand": "Dr. M. Quill. Everyone here is awake. I checked.", "points": 44 },
-      { "hand": "IVY.", "points": 60 },
+      { "hand": "T. Oriel, 2502", "points": 44 },
+      { "hand": "Dr. M. Quill, 2505", "points": 44 },
+      { "hand": "R. and D. Coyle, not staying", "points": 44 },
       { "line": true },
-      { "small": "Please sign on your way out." },
-      { "gap": 10 },
-      { "hand": "Ivy.", "points": 44 },
-      { "gap": 120 },
-      { "small": "A pen has been left in the fold. The ink is wet." }
+      { "small": "Lost property is kept in the cloakroom until the end of the month." }
     ]]
   },
   "band_part": {
     "name": "band part", "style": "letter", "size": [0.23, 0.3],
     "pages": [[
       { "title": "The Long Way Down", "center": true }, { "small": "Slow waltz. First clarinet.", "center": true }, { "line": true },
-      { "text": "Play to letter C. Repeat until they sit down." },
-      { "hand": "They won't sit down.", "points": 48 },
-      { "text": "At letter D, look at the floor." },
-      { "hand": "LAST TIME: stop anywhere. They will finish it.", "points": 48 }
+      { "text": "Play to letter C and repeat." },
+      { "hand": "Four times through at the ball.", "points": 48 },
+      { "text": "Letter D is the last chorus." },
+      { "hand": "Slow down at the end. Watch Harold.", "points": 48 }
     ]]
   },
   "script": {
     "name": "script", "style": "typed", "size": [0.21, 0.28],
     "pages": [[
       { "title": "THE GUEST" }, { "small": "A play in one act. Prompt copy." }, { "line": true },
-      { "text": "A hotel. Evening. Everything is ready." },
-      { "text": "The GUEST enters by the elevator." },
-      { "text": "GUEST: (looks around)" },
-      { "text": "Nobody answers." },
-      { "text": "GUEST: (sits in one of the chairs)" },
-      { "hand": "Which chair? They never pick the same one.", "points": 44 }
+      { "text": "The lounge of a small hotel. Evening. MRS. BELL is at the desk." },
+      { "text": "The GUEST enters with two suitcases." },
+      { "text": "MRS. BELL: We had you down for Thursday." },
+      { "text": "GUEST: It is Thursday." },
+      { "text": "MRS. BELL: (looks at the calendar) So it is. Room six." },
+      { "hand": "Real suitcases, or he swings them about.", "points": 44 }
     ], [
-      { "text": "The GUEST goes backstage and picks up a script." },
-      { "text": "GUEST: (reads)" },
-      { "text": "Behind the GUEST, a chair moves." },
+      { "text": "The GUEST puts the suitcases down and signs the book." },
+      { "text": "GUEST: Is there any supper?" },
+      { "text": "MRS. BELL: There is soup." },
       { "gap": 20 },
-      { "text": "The GUEST turns around." },
+      { "text": "The telephone rings. She does not answer it." },
       { "gap": 20 },
-      { "hand": "Hold here. As long as it takes.", "points": 46 }
+      { "hand": "Ring it by hand from stage left.", "points": 46 }
     ]]
   },
   "cues": {
     "name": "lighting cues", "style": "typed", "size": [0.18, 0.24],
     "pages": [[
       { "title": "Cues" }, { "line": true },
-      { "columns": [["1", "Doors", "Chandeliers full"], ["2", "Band on", "Footlights up"], ["3", "Last waltz", "Ball on, rest down"], ["4", "After", "COMPANY up"]] },
+      { "columns": [["1", "Doors", "Chandeliers full"], ["2", "Band on", "Footlights up"], ["3", "Last waltz", "Ball on, rest down"], ["4", "End", "All out"]] },
       { "gap": 12 },
-      { "text": "Leave the ghost light on when you go. Everyone does." },
-      { "hand": "4 isn't wired to anything. I looked.", "points": 46 }
+      { "text": "Leave the ghost light on when you go." },
+      { "hand": "The spare lever is not wired.", "points": 46 }
     ]]
   },
   "vanity_note": {
     "name": "note", "style": "note", "size": [0.12, 0.12],
     "pages": [[
-      { "text": "You're on after the magician. If he's on twice, go anyway." }, { "gap": 6 }, { "text": "Don't wave at the mirror." }
+      { "text": "You're on after the magician, about 9:40." }, { "gap": 6 }, { "text": "I borrowed your comb. It is in the trunk." }
     ]]
   },
   "dance_card": {
     "name": "dance card", "style": "deco", "size": [0.11, 0.17],
     "pages": [[
       { "title": "Dances", "center": true, "points": 70 }, { "line": true },
-      { "text": "1. Waltz: Mr. Oriel", "points": 46 }, { "text": "2. Foxtrot: Mr. Oriel", "points": 46 }, { "text": "3. Tango: nobody", "points": 46 }, { "text": "4. Tango: nobody, again", "points": 46 }, { "text": "5. Foxtrot: sat out", "points": 46 },
+      { "text": "1. Waltz: Mr. Oriel", "points": 46 }, { "text": "2. Foxtrot: Mr. Oriel", "points": 46 }, { "text": "3. Tango: Mr. Pell", "points": 46 }, { "text": "4. Tango: sat out", "points": 46 }, { "text": "5. Foxtrot: Mr. Oriel", "points": 46 },
       { "line": true },
-      { "text": "Last waltz: whoever finds this", "points": 50 }
+      { "text": "Last waltz: Mr. Oriel", "points": 50 }
     ]]
   },
   "own_coat": {
     "name": "note from the pocket", "style": "letter", "size": [0.15, 0.2],
     "pages": [[
       { "small": "The Evenholm. Cloakroom.", "center": true }, { "line": true },
-      { "text": "Left by: you" }, { "text": "Date: smudged" }, { "text": "To be called for: yes" },
+      { "text": "Number: 17" }, { "text": "Room: 2508" }, { "text": "To be called for" },
       { "gap": 10 },
-      { "hand": "Room key is in the other pocket. It's always morning in there, so knock first.", "points": 54 },
-      { "small": "The writing is a lot like yours." }
+      { "hand": "The key to 2508 is in the inside pocket.", "points": 54 }
     ]]
   },
-  "ivy_note": {
+  "bus_note": {
     "name": "folded note", "style": "note", "size": [0.13, 0.13],
     "pages": [[
-      { "text": "Level 12, then the Evenholm, then home." }, { "gap": 8 },
-      { "text": "If you can read this, I'm still ahead." }, { "gap": 8 }, { "title": "I." }
+      { "text": "The arcade is on level 12. He may stay until six." }, { "gap": 8 },
+      { "text": "His mittens are in his pocket." }, { "gap": 8 }, { "text": "Mother" }
     ]]
   },
   "program": {
     "name": "program", "style": "deco", "size": [0.14, 0.2],
     "pages": [[
       { "title": "The Midwinter Ball", "center": true, "points": 62 }, { "line": true },
-      { "text": "Dancing from nine", "center": true }, { "text": "Champagne at every table", "center": true }, { "text": "Balloons at midnight", "center": true }, { "text": "Carriages at", "center": true },
-      { "gap": 30 },
-      { "small": "The last line was never printed.", "center": true }
+      { "text": "Dancing from nine", "center": true }, { "text": "Champagne at every table", "center": true }, { "text": "Balloons at midnight", "center": true }, { "text": "Carriages at one", "center": true }
     ]]
   }
 }

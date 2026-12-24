@@ -3,16 +3,11 @@
 spirit coming to rest, what the house does by itself, and the waltz at the wake.
 
   tools/audio/haunted_house.py                 Make whatever is missing
-  tools/audio/haunted_house.py haunted_breath  Make this again
+  tools/audio/haunted_house.py haunted_waltz   Make this again
 
-The waltz was written for Skyrise. Whispers are the synthetic voice from voices.py with
-its tone taken out, and need its two files in $KOKORO.
+The waltz was written for Skyrise.
 """
-import os
 import sys
-from pathlib import Path
-
-from scipy.signal import istft, stft
 
 from synth import *
 
@@ -58,14 +53,6 @@ def _groan(low, high, seconds, slow):
     return room(shape(x * (0.3 + 0.7 * np.sin(np.pi * t)), 0.06, 0.3), 0.7, 0.35, 2200)
 
 
-def haunted_breath():
-    """Close, cold, and just behind the ear."""
-    inward = shape(band(noise(1.1), 900, 3800), 0.7, 0.3) * 0.35
-    out = shape(band(noise(2.2), 260, 1700), 0.35, 1.6)
-    out *= 1 + 0.25 * np.sin(2 * np.pi * 5.5 * times(2.2)) * np.linspace(0, 1, len(out))
-    return room(mix(3.8, (0, inward, 1), (1.25, out, 1)), 0.4, 0.15)
-
-
 def _knocks(count, gap, deep):
     hits = [(i * gap + dice.uniform(0, 0.02), ring(deep * dice.uniform(0.97, 1.03), WOOD, 0.4) + decay(band(noise(0.4), 80, 700), 0.05), 0.9 - 0.12 * i) for i in range(count)]
     return room(mix(count * gap + 0.4, *hits), 0.6, 0.3, 1800)
@@ -81,15 +68,6 @@ def haunted_bounce():
     """A rubber ball on a wooden stair."""
     x = decay(sine(slide(250, 150, 0.2, 0.5), 0.2), 0.08) + decay(band(noise(0.2), 200, 1300), 0.03) * 0.7 + ring(420, WOOD, 0.2) * 0.3
     return room(x, 0.6, 0.25, 2600)
-
-
-def haunted_laugh():
-    """A child, two rooms off. Mostly breath."""
-    x = silence(2.2)
-    for i, (at, f) in enumerate(((0, 620), (0.17, 690), (0.33, 640), (0.5, 560), (0.92, 700), (1.07, 610))):
-        note = sine(slide(f * 1.12, f * 0.9, 0.12), 0.12) * 0.5 + sine(slide(f * 2.24, f * 1.8, 0.12), 0.12) * 0.25 + band(noise(0.12), 1200, 4200)[: int(0.12 * RATE)] * 0.5
-        x = mix(2.2, (0, x, 1), (at, shape(note, 0.02, 0.07), 1 - i * 0.1))
-    return band(room(x, 1.6, 1.1, 2200), 250, 2600)
 
 
 def _far_piano(notes, tempo=60):
@@ -226,33 +204,10 @@ def haunted_waltz():
     return band(room(out, 2.2, 0.55, 3600), 45, 7500)
 
 
-# --- Whispers
-
-WHISPERS = {"chapel": "The chapel.", "bedroom": "Her bedroom.", "laboratory": "The laboratory.", "kitchen": "The kitchen.",
-    "nursery": "The nursery.", "music": "The music room.", "studio": "The attic.", "stay": "Stay.", "goodnight": "Good night."}
-
-
-def whisper(words):
-    """Speech with its tone swapped for breath. What the mouth does is kept."""
-    from kokoro_onnx import Kokoro
-    folder = Path(os.environ.get("KOKORO", Path.home() / ".cache/skyrise-tools"))
-    voice, rate = Kokoro(str(folder / "kokoro-v1.0.onnx"), str(folder / "voices-v1.0.bin")).create(words, voice="bf_emma", speed=0.72, lang="en-gb")
-    voice = np.interp(np.arange(int(len(voice) * RATE / rate)) * rate / RATE, np.arange(len(voice)), voice)
-    voice = np.concatenate([silence(0.1), voice, silence(0.3)])
-    _, _, spoken = stft(voice, RATE, nperseg=1024)
-    _, _, air = stft(noise(len(voice) / RATE + 0.1)[: len(voice)], RATE, nperseg=1024)
-    loud = np.abs(spoken)
-    smooth = np.stack([np.convolve(column, np.hanning(17) / 8, "same") for column in loud.T], 1) # Loses the pitch, keeps the vowels.
-    tilt = np.clip(np.arange(loud.shape[0]) / 40, 0.12, 1)[:, None]
-    _, made = istft(air / (np.abs(air) + 1e-9) * smooth * tilt, RATE, nperseg=1024)
-    return room(band(made, 300, 9000), 0.9, 0.35, 5000)
-
-
 def main():
     makers = {name: made for name, made in globals().items() if name.startswith(("haunted_", "loop_haunted_")) and callable(made)}
     makers |= {f"haunted_step_{i}": lambda i=i: _step(i) for i in range(4)}
     makers |= {f"haunted_groan_{i}": lambda a=a: _groan(*a) for i, a in enumerate(((16, 80, 1.7, 2), (24, 120, 1.1, 3), (11, 52, 2.6, 2)))}
-    makers |= {f"haunted_whisper_{name}": lambda words=words: whisper(words) for name, words in WHISPERS.items()}
     wanted = sys.argv[1:] or [name for name in makers if not (OUT / f"{name}.ogg").exists()]
     for name in wanted:
         save(name, makers[name](), 0.7 if name != "haunted_waltz" else 0.85, 4 if name == "haunted_waltz" else 2)

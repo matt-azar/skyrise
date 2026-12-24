@@ -122,7 +122,7 @@ func _on_remote(player: Player) -> void:
 	elif _lying.visible:
 		_lying.hide()
 		Hands.of(player).take(_held())
-	else: # It was left somewhere. There is always another.
+	else: # It was left somewhere, so there is another.
 		Hands.of(player).take(_held())
 
 
@@ -135,11 +135,11 @@ func _held() -> Held:
 		Sounds.play(by, "mall_key", Vector3(0, 1.4, 0), -16.0)
 		var wall := by.get_tree().get_first_node_in_group(GROUP) as Node3D
 		if wall == null:
-			Captions.say(by, "Somewhere, nine televisions do not change channel.")
+			Captions.say(by, "It only works on the TV wall at Plug & Sons.")
 			return
 		wall.call(&"turn", 1)
 		if wall.global_position.distance_to(by.global_position) > 14.0:
-			Captions.say(by, "Somewhere, nine televisions change channel.")
+			Captions.say(by, "It is too far from the TV wall to see the channel.")
 		else:
 			Captions.say(by, Channels.NAMES[int(wall.get(&"channel"))], 2.0)
 	return item

@@ -1,16 +1,16 @@
 extends Prop
-## Walt's shelves: every part for six machines, and one or two for a seventh.
+## Walt's shelves of spare parts for the pinsetters.
 
 const FINDS: Array[String] = [
-	"Washers, by size.",
-	"Springs, sorted by how tired they are.",
-	"Fuses. One of them says GOOD in pencil.",
-	"A drawer of sixes. Just the numeral.",
-	"Cotter pins, and a movie ticket. Admit one.",
-	"Bulbs for the foul light. Never needed on four.",
-	"Lane screws. A note says: do not use on lane six.",
-	"Birthday candles. Nine.",
-	"Empty. The label says EXTRA.",
+	"Washers, sorted by size.",
+	"Springs, new and used.",
+	"Fuses for the pinsetters.",
+	"Spare numbers for the scoring desks.",
+	"Cotter pins and a movie ticket.",
+	"Bulbs for the foul lights.",
+	"Lane screws.",
+	"A box of birthday candles.",
+	"This drawer is empty.",
 ]
 
 var _next := 0
@@ -22,4 +22,4 @@ func _ready() -> void:
 		Captions.say(self, FINDS[_next % FINDS.size()])
 		_next += 1)
 	handle("Look at the green ball", Vector3(0.24, 0.24, 0.24), Vector3(0.12, 0.28, 0.06), func(_player: Player) -> void:
-		Captions.say(self, "Twelve pounds, dark green, on a clean towel. It is warm."))
+		Captions.say(self, "It is a green 12 lb ball, drilled for a small hand."))

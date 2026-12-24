@@ -1,6 +1,6 @@
 extends Prop
-## The clerk's monitor. The cameras are all in order. One of them has a
-## different opinion about the car.
+## The clerk's monitor, with four cameras. The car is not on any of them. Nothing
+## in the game says so.
 
 const CAMERAS: Array[Array] = [
 	["1  PUMPS", Vector3(9.4, 3.2, 9.4), Vector3(1.0, 0.8, 6.6)], ["2  ROAD", Vector3(-6.0, 3.0, 9.2), Vector3(10.0, 0.6, 12.4)],

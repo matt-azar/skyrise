@@ -5,20 +5,20 @@ const LOW := 0.511
 const MID := 1.041
 const TOP := 1.531
 const PHOTOS: Array[Array] = [
-	["photo_gutter_balls", "Fourth place, four years running. Out of four."],
-	["photo_third_shift", "Straight from the plant, and straight back after."],
-	["photo_late_elevator", "They left room."],
-	["photo_pin_pals", "Second from the right is Dot."],
+	["photo_gutter_balls", "The Gutter Balls, 1964. Fourth place."],
+	["photo_third_shift", "Third Shift, 1968. All four work at the bottling plant."],
+	["photo_late_elevator", "Late Elevator, 1974."],
+	["photo_pin_pals", "Pin Pals, 1971. Dot is second from the right."],
 ]
 ## Place, size of the space round it, plate, what is engraved, and where the plate goes.
 const PRIZES: Array[Array] = [
-	[Vector3(-0.86, LOW, -0.03), Vector3(0.17, 0.44, 0.16), "Otto", "High average, 1968. Otto, Third Shift. 201.", Vector3(0, 0.043, 0.055)],
-	[Vector3(-0.52, LOW, -0.05), Vector3(0.15, 0.34, 0.14), "1963", "Most improved, 1963. Ivy. She asked us to check the arithmetic.", Vector3(0, 0.043, 0.046)],
+	[Vector3(-0.86, LOW, -0.03), Vector3(0.17, 0.44, 0.16), "Otto", "High average, 1968. Otto, Third Shift, 201.", Vector3(0, 0.043, 0.055)],
+	[Vector3(-0.52, LOW, -0.05), Vector3(0.15, 0.34, 0.14), "1963", "Most improved, 1963. Len.", Vector3(0, 0.043, 0.046)],
 	[Vector3(0.0, LOW, -0.05), Vector3(0.22, 0.5, 0.18), "Pin Pals", "League champions, 1971. Pin Pals.", Vector3(0, 0.043, 0.064)],
-	[Vector3(0.42, LOW, -0.04), Vector3(0.24, 0.3, 0.18), "1974", "Handicap Cup, 1974. Late Elevator, bowling three.", Vector3(0, 0.036, 0.082)],
-	[Vector3(0.82, LOW, -0.03), Vector3(0.17, 0.42, 0.16), "Gus", "Last place, undisputed. The Gutter Balls. 1964, 1965, 1966, 1967.", Vector3(0, 0.043, 0.0505)],
-	[Vector3(-0.98, MID, -0.05), Vector3(0.13, 0.3, 0.13), "Perfect", "Perfect attendance. Ivy. 1962 to date.", Vector3(0, 0.043, 0.0415)],
-	[Vector3(0.93, MID, -0.05), Vector3(0.2, 0.24, 0.16), "Sal", "Best sport, 1966. Sal, who has never once bowled.", Vector3(0, 0.026, 0.061)],
+	[Vector3(0.42, LOW, -0.04), Vector3(0.24, 0.3, 0.18), "1974", "Handicap Cup, 1974. Late Elevator.", Vector3(0, 0.036, 0.082)],
+	[Vector3(0.82, LOW, -0.03), Vector3(0.17, 0.42, 0.16), "Gus", "Last place, 1964 to 1967. Gus, for the Gutter Balls.", Vector3(0, 0.043, 0.0505)],
+	[Vector3(-0.98, MID, -0.05), Vector3(0.13, 0.3, 0.13), "Perfect", "Perfect attendance, 1965. Ruth.", Vector3(0, 0.043, 0.0415)],
+	[Vector3(0.93, MID, -0.05), Vector3(0.2, 0.24, 0.16), "Sal", "Best sport, 1966. Sal.", Vector3(0, 0.026, 0.061)],
 ]
 const LIFTED := Vector3(0.88, TOP, -0.03)
 
@@ -75,10 +75,10 @@ func _ready() -> void:
 	_cup = pivot(LIFTED)
 	part(_prize_mesh(), Vector3.ZERO, _cup)
 	_cup_handle = handle("Lift out the trophy", Vector3(0.14, 0.26, 0.14), LIFTED + Vector3(0, 0.12, 0), _lift)
-	handle("Read the plaque", Vector3(0.2, 0.26, 0.08), Vector3(-0.62, TOP + 0.13, -0.12), func(_player: Player) -> void: Captions.say(self, "Opened October 9, 1962. A Tuesday."))
-	handle("Read the plaque", Vector3(0.2, 0.26, 0.08), Vector3(-0.25, TOP + 0.13, -0.12), func(_player: Player) -> void: Captions.say(self, "To Walt. For keeping six running. 1973."))
-	handle("Read the plaque", Vector3(0.2, 0.26, 0.08), Vector3(0.12, TOP + 0.13, -0.12), func(_player: Player) -> void: Captions.say(self, "The Pell Award. Not yet given."))
-	handle("Look at the ball", Vector3(0.17, 0.18, 0.17), Vector3(0.52, TOP + 0.09, -0.02), func(_player: Player) -> void: Captions.say(self, "The first ball ever rolled here. One pin."))
+	handle("Read the plaque", Vector3(0.2, 0.26, 0.08), Vector3(-0.62, TOP + 0.13, -0.12), func(_player: Player) -> void: Captions.say(self, "The Eleventh Frame opened on October 9, 1962."))
+	handle("Read the plaque", Vector3(0.2, 0.26, 0.08), Vector3(-0.25, TOP + 0.13, -0.12), func(_player: Player) -> void: Captions.say(self, "To Walt, for fifteen years of good service. 1977."))
+	handle("Read the plaque", Vector3(0.2, 0.26, 0.08), Vector3(0.12, TOP + 0.13, -0.12), func(_player: Player) -> void: Captions.say(self, "The Pell Award, for a perfect game. No name is engraved on it."))
+	handle("Look at the ball", Vector3(0.17, 0.18, 0.17), Vector3(0.52, TOP + 0.09, -0.02), func(_player: Player) -> void: Captions.say(self, "This was the first ball rolled here, on October 9, 1962."))
 	lamp(Vector3(0, 1.93, 0.12), Color("ffcf90"), 0.7, 1.9)
 
 
@@ -112,7 +112,7 @@ func _prize_mesh() -> Mesh:
 	made.rounded(Vector3(0.11, 0.018, 0.09), 0.003, Vector3(0, 0.009, 0), "marble_black")
 	made.rounded(Vector3(0.09, 0.05, 0.074), 0.004, Vector3(0, 0.043, 0), "bowling_walnut")
 	made.box(Vector3(0.07, 0.026, 0.002), Vector3(0, 0.043, 0.0378), "#c9a24a r0.25 m0.9")
-	made.text("IVY  210", 0.017, Vector3(0, 0.043, 0.0394), "#23211f r0.6", "bold")
+	made.text("JUNE  231", 0.017, Vector3(0, 0.043, 0.0394), "#23211f r0.6", "bold")
 	made.lathe([Vector2(0.026, 0), Vector2(0.02, 0.008), Vector2(0.016, 0.03), Vector2(0.02, 0.05), Vector2(0.028, 0.055), Vector2(0, 0.055)], Vector3(0, 0.068, 0), "#1d6b6e r0.3")
 	made.whole(BowlingAssembly.model("figures", "woman"), Transform3D(Basis(Vector3.UP, 0.4), Vector3(0, 0.123, 0)))
 	return made.build()
@@ -131,8 +131,7 @@ func _lift(player: Player) -> void:
 	var trophy := Held.new(&"bowling_trophy", "Trophy", Vector3(0.11, 0.25, 0.09))
 	trophy.pose = Transform3D(Basis(Vector3.UP, -0.25), Vector3(0.17, -0.3, -0.46))
 	trophy.verb = "Read the plate"
-	trophy.on_use = func(by: Player) -> void: Captions.say(by, "High game, 210. Nine frames. Ivy.")
+	trophy.on_use = func(by: Player) -> void: Captions.say(by, "Women's high game, 1970. June, 231.")
 	part(_prize_mesh(), Vector3.ZERO, trophy)
 	sound("bowling_wood", LIFTED, -10.0, 1.2)
 	Hands.of(player).take(trophy)
-	Captions.say(self, "There is a clean ring where it stood. No dust anywhere else, either.")

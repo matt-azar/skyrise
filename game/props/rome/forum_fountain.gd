@@ -28,7 +28,7 @@ func _ready() -> void:
 			sound("hotel_splash", Vector3(0, 0.5, 0.3), -12.0, 1.3)
 			return
 		sound("hotel_splash", Vector3(0, 0.5, 0.3), -14.0, 1.4)
-		Captions.say(self, "Cold, and a little like coins."))
+		Captions.say(self, "The water is cold and tastes of bronze."))
 	_run(true)
 
 

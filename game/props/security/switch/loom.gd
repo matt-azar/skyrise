@@ -1,7 +1,5 @@
 extends Prop
-## The table where cords are combed into a loom and tied. It is never finished.
-
-const SAYS: Array[String] = ["You comb the cords straight and tie them. Forty-one cords.", "You tie another knot. Forty-two cords.", "Every one of them is labeled at one end.", "One is warm. You tie it in with the rest."]
+## The table where cords are combed into a loom and tied.
 
 var knots := 0
 
@@ -13,10 +11,9 @@ func _ready() -> void:
 	for i: int in 8:
 		var tie := rounded(Vector3(0.014, 0.028, 0.25), 0.005, Vector3(-0.42 + i * 0.1, 0.865, 0.045), "#e8dfc0 r0.8")
 		_ties.append(tie)
-	handle("Comb the cords", Vector3(1.7, 0.24, 0.7), Vector3(0, 0.95, 0.02), func(_player: Player) -> void:
+	handle("Tie the cords", Vector3(1.7, 0.24, 0.7), Vector3(0, 0.95, 0.02), func(_player: Player) -> void:
 		knots += 1
 		sound("security_tapes_slide", Vector3(0, 0.9, 0), -10.0, 1.4)
-		Captions.say(self, SAYS[(knots - 1) % SAYS.size()])
 		_show()).name = "Loom"
 	_show()
 

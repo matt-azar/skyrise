@@ -51,7 +51,7 @@ func _drop(player: Player) -> void:
 		return
 	if not String(held.id).contains("towel"):
 		sound("click", SLOT, -8.0, 0.6)
-		Captions.say(self, "Only towels. You know who you are.")
+		Captions.say(self, "The chute is for towels only.")
 		return
 	Hands.of(player).discard()
 	sound("gym_reception_chute", SLOT, -4.0)

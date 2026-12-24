@@ -33,7 +33,7 @@ func _ready() -> void:
 	part(kit.mesh(0.3, 0.4), Vector3.ZERO, _crank)
 	_card = pivot(Vector3(0, 0.06, 0))
 	box(Vector3(0.13, 0.085, 0.002), Vector3.ZERO, "#fbf0dc r0.8", _card)
-	words("BACK IN\n5 MINUTES", 0.022, Vector3(0, 0, 0.002), Color("4a2246"), "hand", _card)
+	words("OUT FOR\nREPAIR", 0.022, Vector3(0, 0, 0.002), Color("4a2246"), "hand", _card)
 	_card.visible = false
 	_grip = handle("Turn the crank", Vector3(0.36, 0.3, 0.28), Vector3(0.03, 0.14, 0), _used)
 
@@ -69,5 +69,5 @@ func _process(delta: float) -> void:
 		_card.visible = true
 		create_tween().tween_property(_lid, "rotation:x", -1.9, 0.7).set_trans(Tween.TRANS_SINE)
 		create_tween().tween_property(_card, "position:y", 0.29, 0.9).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-		Captions.say(self, "A spring, and a card where Jack should be.")
+		Captions.say(self, "The doll is missing. There is a card on the spring.")
 	_at += 1

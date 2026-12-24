@@ -1,13 +1,13 @@
 {
   "lines": {
-    "top_1": { "voice": "bm_george", "effect": "far", "text": "Topside. We have you. Take your time." },
-    "top_2": { "voice": "bm_george", "effect": "far", "text": "The cable is forty-three meters. The Well is a separate matter." },
-    "top_3": { "voice": "bm_george", "effect": "far", "text": "Only you, on our list." },
-    "middle_1": { "voice": "bm_george", "effect": "far", "text": "Topside. You are under the street now. You may hear a train. It is not a train." },
-    "middle_2": { "voice": "bm_george", "effect": "far", "text": "The plans say you have already stopped." },
-    "middle_3": { "voice": "bm_george", "effect": "far", "text": "Listen a moment. We always do." },
-    "deep_1": { "voice": "bm_george", "effect": "far", "text": "Topside went home at six. Please stay on the line." },
-    "deep_2": { "voice": "bm_george", "effect": "far", "text": "From up here, or from down there?" },
-    "deep_3": { "voice": "bm_george", "effect": "far", "text": "Put the lamp out if you want to see the neighbors." }
+    "top_1": { "voice": "bm_george", "effect": "far", "text": "Topside. We hear you clearly." },
+    "top_2": { "voice": "bm_george", "effect": "far", "text": "The cable is forty-three meters." },
+    "top_3": { "voice": "bm_george", "effect": "far", "text": "You are the only one on the list today." },
+    "middle_1": { "voice": "bm_george", "effect": "far", "text": "Topside. You are below the street now." },
+    "middle_2": { "voice": "bm_george", "effect": "far", "text": "The drawings end at Basement 3. The cable goes on to forty-three meters." },
+    "middle_3": { "voice": "bm_george", "effect": "far", "text": "Nobody else today." },
+    "deep_1": { "voice": "bm_george", "effect": "far", "text": "Topside. You are near the end of the cable." },
+    "deep_2": { "voice": "bm_george", "effect": "far", "text": "We have never measured it. The cable is forty-three meters." },
+    "deep_3": { "voice": "bm_george", "effect": "far", "text": "Nobody else today. Turn the lamp off and let your eyes adjust." }
   }
 }

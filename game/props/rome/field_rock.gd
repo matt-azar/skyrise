@@ -19,10 +19,10 @@ const PALE := "#d6cab0 r0.95"
 const CLOTHS := Vector3(1.75, 0.44, -1.5)
 ## Who, where to ask them, and what is said there without the sword.
 const FRIENDS: Array[Array] = [
-	["Clitus", Vector3(-1.62, 0.35, 0.75), "Clitus’s torch. It went out some time ago, and he still holds it up to see."],
-	["Dardanius", Vector3(-1.05, 0.35, 2.35), "Dardanius’s shield. The dents are all in the front."],
-	["Volumnius", Vector3(1.05, 0.35, 2.35), "Volumnius’s school tablets. Two boys have been drawing on them."],
-	["Strato", Vector3(1.62, 0.35, 0.75), "Strato’s cloak. Strato has been all this while asleep."],
+	["Clitus", Vector3(-1.62, 0.35, 0.75), "This is Clitus’s torch. It has gone out."],
+	["Dardanius", Vector3(-1.05, 0.35, 2.35), "This is Dardanius’s shield. It is dented."],
+	["Volumnius", Vector3(1.05, 0.35, 2.35), "These are Volumnius’s school tablets. He and Brutus went to school together."],
+	["Strato", Vector3(1.62, 0.35, 0.75), "This is Strato’s cloak. Strato is asleep."],
 ]
 
 var stage := ASKING
@@ -213,7 +213,7 @@ func _on_ask(_player: Player, who: int) -> void:
 				_voice.position = Vector3(0, 1.3, -0.6)
 				_speak("true_to_me"))
 	elif asked.has(false):
-		Captions.say(self, "Strato is asleep. Somebody ought to be. Ask the others first.")
+		Captions.say(self, "Strato is asleep. Ask the others first.")
 	else:
 		stage = ASKED
 		_steps.clear()
@@ -224,7 +224,7 @@ func _on_ask(_player: Player, who: int) -> void:
 
 func _on_set(player: Player) -> void:
 	if not Hands.has(self, "brutus_sword"):
-		Captions.say(self, "The sword is wanted here.")
+		Captions.say(self, "The sword goes here.")
 		return
 	Hands.of(player).discard()
 	stage = SET
@@ -250,7 +250,7 @@ func _dim() -> void:
 
 func _on_cloth(player: Player, which: int) -> void:
 	if stage < SET:
-		Captions.say(self, "Two cloths, folded: one of theirs, one of his. Neither is wanted yet.")
+		Captions.say(self, "There are two folded cloths, one from each army.")
 		return
 	var id := ["pale", "crimson"][which] as String
 	var held := Held.new(StringName(id + "_cloth"), id.capitalize() + " cloth", Vector3(0.28, 0.09, 0.3))
@@ -268,11 +268,11 @@ func _on_lay(player: Player) -> void:
 		cloth = ""
 		asked.fill(false)
 		sound("rome_field_cloth", SLAB)
-		Captions.say(self, "You fold the cloth. The sword goes back on the rock, and the fire is built up.")
+		Captions.say(self, "You fold the cloth and put the sword back on the rock.")
 		_show()
 		return
 	if stage < SET:
-		Captions.say(self, "A bare stone, swept.")
+		Captions.say(self, "The stone is bare and has been swept.")
 		return
 	for id: String in ["pale", "crimson"]:
 		if Hands.has(self, id + "_cloth"):
@@ -289,7 +289,7 @@ func _on_lay(player: Player) -> void:
 			Rome.play(self, "5.5")
 			_show()
 			return
-	Captions.say(self, "It wants a cloth. There are two, folded, on the small stone.")
+	Captions.say(self, "The stone needs a cloth. There are two on the small stone.")
 
 
 func _show() -> void:

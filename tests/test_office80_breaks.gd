@@ -100,7 +100,7 @@ func test_coffee_goes_into_a_mug() -> void:
 	_clear(stage)
 
 
-func test_punches_are_kept_and_ivy_is_always_in() -> void:
+func test_punches_are_kept() -> void:
 	var stage := await _stage("time_clock")
 	var clock: Prop = stage[0]
 	clock.call(&"_stamp_yours")
@@ -110,10 +110,8 @@ func test_punches_are_kept_and_ivy_is_always_in() -> void:
 	equal(punches.size(), 2, "lines on your card")
 	check(punches[0][2] != "" and punches[1][2] == "", "in and out do not take turns")
 	var ivy: int = clock.call(&"_index", "ivy")
-	var before: int = (clock.call(&"rows_of", ivy) as Array).size()
 	var saved: Variant = JSON.parse_string(JSON.stringify(clock.call(&"capture")))
 	clock.call(&"restore", saved)
-	equal((clock.call(&"rows_of", ivy) as Array).size(), before + 1, "lines on Ivy's card")
 	equal((clock.get(&"punches") as Array).size(), 2, "lines on your card after a save")
 	for row: Array in clock.call(&"rows_of", ivy):
 		equal(row[2], "", "Ivy's time out")
@@ -127,11 +125,11 @@ func test_cards_and_fortunes_fit() -> void:
 	var scale_script := load("res://game/props/office80/candy_scale.gd") as GDScript
 	check((scale_script.fortunes() as Array).size() >= 30, "too few fortunes")
 	for i: int in scale_script.fortunes().size():
-		sheets.append(scale_script.card(163, i, true))
+		sheets.append(scale_script.card(163, i))
 	sheets.append((load("res://game/props/office80/vending_machine.gd") as GDScript).badge_sheet())
 	var stage := await _stage("time_clock")
 	for i: int in 20:
-		stage[0].get(&"ivy").append(["DEC 23", "10:49 PM", ""])
+		stage[0].get(&"punches").append(["DEC 23", "10:49 PM", "11:15 PM"])
 	for i: int in 8:
 		sheets.append(stage[0].call(&"card", i))
 	for sheet: Dictionary in sheets:

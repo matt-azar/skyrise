@@ -12,11 +12,10 @@ import sys
 from synth import *
 
 DRY = "https://archive.org/download/aporee_55183_63073/STE006amidonierbasketwav.mp3"
-HALL = "https://archive.org/download/aporee_16824_19571/ustieditaporee.mp3"
 # Our name: recording, start and length in seconds, fade at the end, and filters.
 CUTS = {
     "bounce_a": (DRY, 172.625, 0.42, 0.3), "bounce_b": (DRY, 166.915, 0.42, 0.3), "bounce_c": (DRY, 45.795, 0.42, 0.3),
-    "bounce_d": (DRY, 27.395, 0.4, 0.3), "far_a": (HALL, 25.425, 1.1, 0.7), "far_b": (HALL, 137.935, 1.1, 0.7), "far_c": (HALL, 112.975, 1.1, 0.7),
+    "bounce_d": (DRY, 27.395, 0.4, 0.3),
 }
 ROOM = dict(seconds=0.7, wet=0.16, bright=3200)
 
@@ -54,18 +53,6 @@ def gym_court_bounce_2():
 
 def gym_court_bounce_3():
     return on_wood("bounce_d", 94)
-
-
-def gym_court_far_0():
-    return band(cut("far_a"), high=1500)
-
-
-def gym_court_far_1():
-    return band(cut("far_b"), high=1500)
-
-
-def gym_court_far_2():
-    return band(cut("far_c"), high=1500)
 
 
 def iron(pitch, long):

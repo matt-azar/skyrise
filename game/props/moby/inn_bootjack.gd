@@ -20,7 +20,7 @@ func _ready() -> void:
 	_handle = handle("", Vector3(0.75, 0.4, 0.5), Vector3(0, 0.2, 0), func(_player: Player) -> void:
 		_change(not is_in_slippers)
 		sound("moby_inn_scrape", Vector3.ZERO, -10.0, 1.3)
-		Captions.say(self, "The landlord's slippers. They were somebody else's, and somebody else's before that." if is_in_slippers else "Boots on. They have dried stiff by the fire."))
+		Captions.say(self, "You put on the landlord's slippers." if is_in_slippers else "You put your boots back on. They are dry."))
 	_change(false)
 
 

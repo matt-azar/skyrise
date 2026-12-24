@@ -24,7 +24,7 @@ var _turning := false
 var _first := 0
 var _all: Array = []
 var _rattle: AudioStreamPlayer3D
-## Set by a ticket to this very building.
+## Set by a ticket to this very building, which then shows in the third row.
 var _here := false
 
 
@@ -52,7 +52,7 @@ func is_turning() -> bool:
 	return _turning
 
 
-## Turns every row to the same place, which is this one.
+## Adds this building to the board.
 func arrive_here() -> void:
 	_here = true
 	_start()
@@ -78,7 +78,7 @@ func _fill() -> void:
 	var minutes := int(clock.hour) * 60 + int(clock.minute)
 	for row: int in ROWS:
 		var text := ""
-		if _here:
+		if _here and row == 2:
 			text = "NOW   " + "SKYRISE".rpad(PLACE) + "17 " + "ARRIVED"
 		else:
 			var parts := String(_all[(_first + row) % _all.size()]).split("|")

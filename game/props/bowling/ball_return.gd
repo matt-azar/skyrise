@@ -7,9 +7,6 @@ const GROUP := &"bowling_ball_returns"
 const HOUSE_BALLS: Array[int] = [8, 10, 12, 14, 16]
 const MOUTH := Vector3(0, 0.62, -0.3)
 
-## Once in a long while, a ball nobody threw comes up while nobody looks.
-@export var haunted := false
-
 var balls: Array[int] = [] # In each place on the rack, or 0.
 
 var _shown: Array[Node3D] = []
@@ -20,7 +17,6 @@ var _blower: AudioStreamPlayer3D
 var _rumble: AudioStreamPlayer3D
 var _blowing := 0.0
 var _clock := 0.0
-var _haunt_in := 0.0
 
 
 func _ready() -> void:
@@ -38,8 +34,7 @@ func _ready() -> void:
 	_build_dryer()
 	_rumble = loop("loop_bowling_return", Vector3(0, 0.3, -0.5), -10.0, 18.0)
 	_blower = loop("loop_bowling_dryer", Vector3(0, 0.95, -0.4), -10.0, 14.0)
-	_haunt_in = randf_range(200.0, 500.0)
-	set_process(haunted)
+	set_process(false)
 
 
 func capture() -> Variant:
@@ -146,11 +141,7 @@ func _process(delta: float) -> void:
 		_ribbons[i].rotation.z = lift * 0.25 * sin(_clock * 23.0 + i * 4.0)
 	for one: Dictionary in _coming.duplicate():
 		_bring(one, delta)
-	if haunted:
-		_haunt_in -= delta
-		if _haunt_in <= 0.0:
-			_haunt()
-	if _blowing <= 0.0 and _coming.is_empty() and not haunted:
+	if _blowing <= 0.0 and _coming.is_empty():
 		set_process(false)
 
 
@@ -187,18 +178,3 @@ func _bring(one: Dictionary, delta: float) -> void:
 		sound("bowling_clack", to, -6.0, randf_range(0.9, 1.05))
 		if _coming.is_empty():
 			_rumble.stop()
-
-
-## Only when the player is near enough to hear it and is looking elsewhere.
-func _haunt() -> void:
-	var camera := get_viewport().get_camera_3d()
-	if camera == null:
-		return
-	var way := global_position - camera.global_position
-	if way.length() < 3.0 or way.length() > 22.0 or (-camera.global_basis.z).dot(way.normalized()) > 0.2 or not _coming.is_empty():
-		_haunt_in = 2.0
-		return
-	_haunt_in = randf_range(900.0, 1800.0)
-	if balls.find(0) < 0:
-		_set_ball(7, 0)
-	deliver(11, 1.6)

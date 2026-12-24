@@ -1,39 +1,39 @@
 {
   "jobs": [
-    {"fault": "Sees everything a little to the left.", "remark": "It sees straight now. It seems disappointed."},
-    {"fault": "Picture went soft after the holidays.", "remark": "Sharp enough to count the spoons."},
-    {"fault": "Will not look at the door.", "remark": "It looks at the door. It would rather not."},
-    {"fault": "Returned by IVY. Nothing wrong with it.", "remark": "There was nothing wrong with it. Now there is even less."},
-    {"fault": "Hums. The other cameras have started.", "remark": "Quiet. The others will take the hint."},
-    {"fault": "Shows yesterday.", "remark": "Showing today again. You missed nothing."},
-    {"fault": "Dropped. Says it was pushed.", "remark": "No witnesses, for once."},
-    {"fault": "Keeps finding the same chair.", "remark": "The chair has been spoken to."},
-    {"fault": "Somebody painted over it. Twice.", "remark": "Under the paint, it had been watching all along."},
-    {"fault": "Lens fogs when people leave.", "remark": "Clear. We do not ask."},
-    {"fault": "Dark since the lamp was changed.", "remark": "It opens its eye now."},
-    {"fault": "Works. Please check anyway.  Pruitt", "remark": "Checked anyway, for the Warden."}
+    {"fault": "The picture is off center.", "remark": "The lens mount was straightened."},
+    {"fault": "The picture went soft over the holidays.", "remark": "The focus ring was tightened."},
+    {"fault": "It stops before it reaches the door.", "remark": "The motor was cleaned and oiled."},
+    {"fault": "Sent back by Vance. No fault found.", "remark": "It was tested for an hour. No fault was found."},
+    {"fault": "It hums.", "remark": "A loose screw was tightened."},
+    {"fault": "The picture freezes.", "remark": "A cable was replaced."},
+    {"fault": "It was dropped from a ladder.", "remark": "The case was straightened."},
+    {"fault": "It is stuck pointing at one chair.", "remark": "The bracket was replaced."},
+    {"fault": "There is wall paint on the lens.", "remark": "The paint was cleaned off."},
+    {"fault": "The lens fogs in the evening.", "remark": "A new seal was fitted."},
+    {"fault": "Dark since the lamp was changed.", "remark": "The iris was adjusted."},
+    {"fault": "Yearly check.  Pruitt", "remark": "It passed its yearly check."}
   ],
   "models": [
-    {"year": 1931, "name": "Argent Observer No. 1", "say": "1931. The Argent Observer. It took two people to carry and a third to apologize for it."},
-    {"year": 1936, "name": "Tallis Periscope", "say": "1936. The Tallis. Sees around one corner. Which corner was a matter of luck."},
-    {"year": 1941, "name": "Porthole", "say": "1941. The Porthole. Made by a firm that made portholes. The brass was the best part."},
-    {"year": 1948, "name": "Merrow Twin", "say": "1948. The Merrow Twin has two eyes. They did not always agree, and it wrote down both."},
-    {"year": 1954, "name": "Ostler Turret", "say": "1954. Three lenses: Near, Far, and one marked Later."},
-    {"year": 1959, "name": "Star Watch 9", "say": "1959. The fins do nothing. They were the first thing anyone asked for."},
-    {"year": 1963, "name": "Clerkwell B", "say": "1963. The Clerkwell. Eleven are still working somewhere in the building. We have found nine."},
-    {"year": 1968, "name": "Orbit", "say": "1968. The Orbit. It turns to face whoever is most interesting. It was withdrawn for hurting feelings."},
-    {"year": 1974, "name": "Department Standard", "say": "1974. The Department Standard. Plain, honest and slightly too warm to touch."},
-    {"year": 1979, "name": "The Teacup", "say": "1979. The Teacup. So small that nobody has seen it arrive. One is on the ceiling."}
+    {"year": 1931, "name": "Argent Observer No. 1", "say": "1931. The Argent Observer. It took two people to carry."},
+    {"year": 1936, "name": "Tallis Periscope", "say": "1936. The Tallis Periscope. It could see around one corner."},
+    {"year": 1941, "name": "Porthole", "say": "1941. The Porthole. The maker also built fittings for ships."},
+    {"year": 1948, "name": "Merrow Twin", "say": "1948. The Merrow Twin. It had two lenses and took two pictures at once."},
+    {"year": 1954, "name": "Ostler Turret", "say": "1954. The Ostler Turret. It had three lenses for near, middle and far."},
+    {"year": 1959, "name": "Star Watch 9", "say": "1959. The Star Watch 9. The fins are only for decoration."},
+    {"year": 1963, "name": "Clerkwell B", "say": "1963. The Clerkwell B. Several are still in use in the building."},
+    {"year": 1968, "name": "Orbit", "say": "1968. The Orbit. It turned toward anything that moved."},
+    {"year": 1974, "name": "Department Standard", "say": "1974. The Department Standard. It was used on every floor for five years."},
+    {"year": 1979, "name": "The Teacup", "say": "1979. The Teacup. It is the smallest camera the department has bought."}
   ],
   "drawers": [
-    ["SCREWS, SMALL", "Small screws."], ["SCREWS, SMALLER", "You will drop one. It has already happened."], ["SCREWS, LEFT OVER", "One for every camera ever put back together."], ["WASHERS", "Washers, sorted by a person with a lot of night left."], ["FUSES", "Good fuses."], ["FUSES, DEAD", "Kept out of respect."],
-    ["IRIS BLADES", "Thin black petals. They close if you breathe on them."], ["LENS CAPS", "Forty caps, no cameras. Somewhere forty cameras can see everything."], ["GLASS, CLEAR", "Four small lenses in tissue."], ["GLASS, CLOUDY", "For rooms that prefer it."], ["SPRINGS", "Do not open quickly. Somebody has written NOW YOU KNOW."], ["GREASE", "The good grease."],
-    ["KNOBS", "Knobs from machines nobody can name."], ["PILOT LAMPS, RED", "Red lamps. A camera without one is only a box, says the handbook."], ["PILOT LAMPS, GREEN", "Nobody has ever asked for a green one."], ["KEYS", "Nineteen keys. The tag says: ALL THE OTHER DOORS."], ["STRING", "Pieces of string too short to use."], ["TEA", "Of course it is tea."],
-    ["CABLE CLIPS", "Clips."], ["TUBE SOCKETS", "Sockets, eight pins. One has nine."], ["LABELS", "Printed labels. They all say THIS ONE."], ["CHALK", "Borrowed from Training. So is the drawer."], ["LOST PROPERTY", "One glove, warm."], ["IVY", "Empty, and very clean."]
+    ["SCREWS, SMALL", "Small screws."], ["SCREWS, TINY", "Very small screws."], ["SCREWS, MIXED", "Screws of several sizes."], ["WASHERS", "Washers, sorted by size."], ["FUSES", "Good fuses."], ["FUSES, DEAD", "Used fuses, kept for their caps."],
+    ["IRIS BLADES", "Thin black blades for lens irises."], ["LENS CAPS", "About forty lens caps."], ["GLASS, CLEAR", "Four small lenses in tissue."], ["GLASS, FROSTED", "Four pieces of frosted glass."], ["SPRINGS", "Springs of several lengths."], ["GREASE", "A tin of grease."],
+    ["KNOBS", "Knobs from old machines."], ["PILOT LAMPS, RED", "Red pilot lamps."], ["PILOT LAMPS, GREEN", "Green pilot lamps."], ["KEYS", "Nineteen keys on a ring."], ["STRING", "A ball of string."], ["TEA", "A box of tea bags."],
+    ["CABLE CLIPS", "Cable clips."], ["TUBE SOCKETS", "Sockets for tubes, with eight pins."], ["LABELS", "Blank labels."], ["CHALK", "White chalk."], ["GLOVES", "A pair of cotton gloves."], ["SPARE", "The drawer is empty."]
   ],
   "ceilings": [
     {"name": "Lobby", "color": "#ddd2b8"}, {"name": "The Evenholm", "color": "#e6d6b0"}, {"name": "Arcade", "color": "#2c2440"},
     {"name": "Aquarium", "color": "#28525c"}, {"name": "Radio", "color": "#c8a878"}, {"name": "Office, 1984", "color": "#c4c0a8"},
-    {"name": "Bowling", "color": "#7a4838"}, {"name": "Greenhouse", "color": "#a4c4b4"}, {"name": "Theater", "color": "#602c30"}, {"name": "This Room", "color": "#b0b4a4"}
+    {"name": "Bowling", "color": "#7a4838"}, {"name": "Greenhouse", "color": "#a4c4b4"}, {"name": "Theater", "color": "#602c30"}, {"name": "Workshop", "color": "#b0b4a4"}
   ]
 }

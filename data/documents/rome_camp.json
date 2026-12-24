@@ -19,16 +19,16 @@
 					"text": "Young Octavius and Mark Antony come down upon you with a mighty power. They are for Philippi."
 				},
 				{
-					"text": "There are lists on the doors here, and a price beside each name. Seventy Senators are dead of it."
+					"text": "Seventy Senators have been put to death by their lists."
 				},
 				{
-					"text": "Cicero was one."
+					"text": "Cicero is one of them."
 				},
 				{
 					"gap": 10
 				},
 				{
-					"small": "I would not write back."
+					"small": "Your letters should come by sea. The roads are watched."
 				}
 			]
 		]
@@ -50,16 +50,16 @@
 					"gap": 8
 				},
 				{
-					"text": "The same news you will have from others, but count again. It is a hundred Senators, not seventy."
+					"text": "You will have this news from others, but my count is a hundred Senators, not seventy."
 				},
 				{
-					"text": "There is something else, about the lady Portia. I do not know who ought to say it, so I have said it to you."
+					"text": "There is also sad news of the lady Portia. Has Brutus had any letters about her?"
 				},
 				{
 					"gap": 10
 				},
 				{
-					"hand": "Has he had any letters from her? Do not ask him in company.",
+					"hand": "Please ask him in private.",
 					"points": 42
 				}
 			]
@@ -82,13 +82,13 @@
 					"line": true
 				},
 				{
-					"text": "For taking bribes here of the Sardians."
+					"text": "Charged with taking bribes here of the Sardians."
 				},
 				{
 					"gap": 6
 				},
 				{
-					"text": "Proved. Noted. Dismissed."
+					"text": "The charge was proved, and he is dismissed."
 				},
 				{
 					"text": "Cassius has written on his behalf, twice."
@@ -101,7 +101,7 @@
 					"points": 46
 				},
 				{
-					"hand": "So do the Sardians. B.",
+					"hand": "The sentence stands. B.",
 					"points": 46,
 					"color": "6a1f1a"
 				}
@@ -129,11 +129,11 @@
 					"line": true
 				},
 				{
-					"text": "1. One word a night. Choose it at the board.",
+					"text": "1. Choose one word each night at the board.",
 					"points": 31
 				},
 				{
-					"text": "2. Carry it round by lantern. There are four posts.",
+					"text": "2. Carry it to the four posts by lantern.",
 					"points": 31
 				},
 				{
@@ -141,7 +141,7 @@
 					"points": 31
 				},
 				{
-					"text": "4. Nobody is to be let in to see the generals, least of all poets.",
+					"text": "4. Nobody is to be let in to see the generals.",
 					"points": 31
 				}
 			]
@@ -173,10 +173,10 @@
 					"text": "Stakes, 16. Spades, 8."
 				},
 				{
-					"text": "Patience, none left."
+					"text": "Cloaks, 8. Lantern, 1."
 				},
 				{
-					"hand": "Who has my other sandal?",
+					"hand": "One spade is broken.",
 					"points": 46
 				}
 			]
@@ -199,10 +199,10 @@
 					"gap": 8
 				},
 				{
-					"text": "I regret that the sum you ask for cannot be sent. My own legions are waiting on theirs."
+					"text": "I cannot send the sum you ask for. My own legions are waiting for their pay."
 				},
 				{
-					"text": "I do not deny you. I only do not send it."
+					"text": "I will send what I can at the end of the month."
 				},
 				{
 					"gap": 8
@@ -217,7 +217,7 @@
 					"gap": 10
 				},
 				{
-					"hand": "He was but a fool that brought this. Or he was not.",
+					"hand": "Ask him again when he comes to Sardis.",
 					"points": 42,
 					"color": "6a1f1a"
 				}
@@ -244,15 +244,15 @@
 					"line": true
 				},
 				{
-					"text": "Seven tools. Seven loops.",
+					"text": "There are seven tools, one to each loop.",
 					"points": 33
 				},
 				{
-					"text": "Boil them, whatever the priest says.",
+					"text": "Boil them after use.",
 					"points": 33
 				},
 				{
-					"text": "Roll up fifty more bandages. Then, if it's quiet, roll up fifty more.",
+					"text": "Please roll up fifty more bandages by tonight.",
 					"points": 33
 				}
 			]
@@ -280,21 +280,21 @@
 					"line": true
 				},
 				{
-					"text": "A book for the evening",
+					"text": "The first book",
 					"center": true,
 					"points": 42
 				}
 			],
 			[
 				{
-					"title": "I. Of doors"
+					"title": "I. Of study"
 				},
 				{
-					"text": "Shut the door before you read. A man who reads with the door open is not reading. He is waiting.",
+					"text": "Read in the evening, when the day’s business is finished. Read one book through before you begin another.",
 					"points": 42
 				},
 				{
-					"text": "If there is no door, sit with your back to something.",
+					"text": "Mark your place, so that you can find it the next night.",
 					"points": 42
 				}
 			],
@@ -303,13 +303,13 @@
 					"title": "II. Of quarrels"
 				},
 				{
-					"text": "Have them before supper. An angry man eats fast and sleeps badly, and a forgiven one does neither.",
+					"text": "Settle a quarrel on the day it begins. Speak to your friend alone, and let him answer before you go on.",
 					"points": 42
 				}
 			],
 			[
 				{
-					"text": "It does not matter who began. It matters who pours.",
+					"text": "When it is settled, take a cup of wine together and do not speak of it again.",
 					"points": 42
 				},
 				{
@@ -319,66 +319,58 @@
 					"title": "III. Of money"
 				},
 				{
-					"text": "There is not enough. Go on to the next chapter.",
+					"text": "Write down what you owe and what is owed to you. Pay your soldiers and servants first.",
 					"points": 42
 				}
 			],
 			[
 				{
-					"title": "IV. Of noises"
+					"title": "IV. Of sleep"
 				},
 				{
-					"text": "A tent makes eleven noises. Learn them, and you will not get up for any of them.",
+					"text": "Go to bed at the same hour each night. Eat lightly, and drink no wine after supper.",
 					"points": 42
 				},
 				{
-					"text": "Rope. Canvas. The pole. The lamp. The boy asleep.",
-					"points": 42
-				}
-			],
-			[
-				{
-					"text": "The horses. The guard. The other guard. Rain, or its absence. The fire.",
-					"points": 42
-				},
-				{
-					"text": "And your own chair.",
-					"points": 42
-				},
-				{
-					"text": "If there is a twelfth, count again.",
+					"text": "If you cannot sleep, get up and read for an hour.",
 					"points": 42
 				}
 			],
 			[
 				{
-					"title": "V. Of the dead"
-				},
-				{
-					"text": "They are owed nothing further. Every school agrees on this.",
+					"text": "Music is a help to some. Ask for a slow tune, played softly.",
 					"points": 42
 				},
 				{
-					"text": "It is a great comfort to the schools.",
+					"text": "Do not wake your servants without need.",
+					"points": 42
+				},
+				{
+					"text": "They have worked as long as you have.",
 					"points": 42
 				}
 			],
 			[
 				{
-					"text": "Nor do they come back. What would they come back for? They have heard the speeches.",
+					"title": "V. Of grief"
+				},
+				{
+					"text": "Grief is no fault. The schools agree that it should not keep us from our work.",
 					"points": 42
 				},
 				{
-					"text": "Keep your eyes on the page.",
+					"text": "Tell your friends of it, and let them help.",
+					"points": 42
+				}
+			],
+			[
+				{
+					"text": "Do not hide bad news from a man who asks for it. Tell him plainly, and stay with him afterward.",
 					"points": 42
 				},
 				{
-					"gap": 60
-				},
-				{
-					"hand": "wait for the page, dear. he does. Ivy",
-					"points": 44,
-					"color": "6d675c"
+					"text": "Keep the letters of the dead.",
+					"points": 42
 				}
 			],
 			[
@@ -386,37 +378,37 @@
 					"title": "VI. Of lamps"
 				},
 				{
-					"text": "If the light fails, it is the wick. If the wick is good, it is the oil.",
+					"text": "If the light is poor, trim the wick. If that does not help, change the oil.",
 					"points": 42
 				},
 				{
-					"text": "If the oil is good, go on reading.",
+					"text": "Olive oil burns with the least smoke.",
 					"points": 42
 				}
 			],
 			[
 				{
-					"text": "Do not look to see what else it might be.",
+					"text": "Set the lamp at your left hand, a little above the page.",
 					"points": 42
 				},
 				{
 					"gap": 40
 				},
 				{
-					"text": "A man sits in a tent, reading. It is late. The boy is asleep. He has come to this line.",
+					"text": "VII. Of speaking. Say first what you want, and then give your reasons.",
 					"points": 42
 				}
 			],
 			[
 				{
-					"text": "He knows the noises. He has counted them.",
+					"text": "Stand still when you speak, and look at the men at the back.",
 					"points": 42
 				},
 				{
 					"gap": 30
 				},
 				{
-					"text": "There are twelve.",
+					"text": "Leave out whatever they know already.",
 					"points": 42
 				}
 			],
@@ -425,7 +417,7 @@
 					"gap": 330
 				},
 				{
-					"text": "He does not look up.",
+					"text": "Here the first book ends. The second treats of friendship.",
 					"points": 42,
 					"center": true
 				}

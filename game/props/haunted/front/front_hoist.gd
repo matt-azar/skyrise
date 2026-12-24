@@ -1,7 +1,7 @@
 class_name HauntedFrontHoist
 extends HauntedProp
 ## The builders' hoist on the scaffold. The bucket goes down to the yard and
-## never comes up the way it went. The origin is the planks beside the rail.
+## comes up again. The origin is the planks beside the rail.
 
 @export var out := Vector3(-0.62, 0, 0)
 
@@ -45,8 +45,7 @@ func send(_by: Player = null) -> void:
 		if goal == LOW:
 			tween.tween_interval(1.6)
 	tween.tween_callback(func() -> void:
-		var notes: Array = HauntedFrontKit.data().hoist
-		Captions.say(self, notes[trips % notes.size()])
+		Captions.say(self, "The bucket comes up empty.")
 		trips += 1
 		_busy = false)
 

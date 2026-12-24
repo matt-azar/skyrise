@@ -44,12 +44,6 @@ def bowling_sole():
     return mix(0.14, (0, _tick(500, 2600, 0.02), 1), (0.035, shape(band(noise(0.09), 1800, 6000), 0.02, 0.06), 0.35))
 
 
-def bowling_chair():
-    """One chair, moved a little, in another room."""
-    x = band(noise(0.9), 120, 900) * (0.4 + 0.6 * np.abs(sine(slide(46, 61, 0.9), 0.9)))
-    return band(room(mix(1.5, (0, shape(x, 0.1, 0.12), 1), (1.05, _thud(75, 0.12, 500), 0.8)), 1.4, 0.6, 900), high=1100)
-
-
 def bowling_switch():
     return mix(0.25, (0, _tick(500, 3800, 0.02), 1), (0.03, ring(260, WOOD, 0.2), 0.7), (0.035, _tick(1500, 7000, 0.008), 0.5))
 

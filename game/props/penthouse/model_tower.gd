@@ -188,11 +188,11 @@ func _show(at_level: int, all: bool) -> void:
 	var stop := Building.stop_at(at_level)
 	_number.text = String(stop.get("label", str(at_level)))
 	if not stop.is_empty():
-		_title.text = stop.name
+		_title.text = Visited.name_of(stop)
 	elif at_level == _top:
 		_title.text = "Upstairs"
 	else:
-		_title.text = ["Not on the panel", "Dark", "Rented, never moved in", "Dark", "No stairs reach it", "Dark", "Somebody left a radio on"][at_level * 5 % 7]
+		_title.text = ["Not on the panel", "Offices", "To let", "Offices", "Storage", "To let", "Offices"][at_level * 5 % 7]
 
 
 func _process(delta: float) -> void:

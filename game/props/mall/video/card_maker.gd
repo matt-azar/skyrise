@@ -5,9 +5,9 @@ const Tapes := preload("res://game/props/mall/video/tapes.gd")
 const QUESTIONS: Array[Array] = [
 	["What kind of viewer are you?", ["Casual", "Serious", "Just looking"]],
 	["Where do you sit?", ["The front", "The back", "On the floor"]],
-	["Do you promise to rewind?", ["Yes", "Mostly", "Rewind what?"]],
+	["Do you promise to rewind?", ["Yes", "Usually", "No"]],
 ]
-const RANKS: Array[Array] = [["CASUAL VIEWER", "SERIOUS VIEWER", "BROWSER"], ["FRONT ROW", "BACK ROW", "CARPET"], ["TRUSTED", "WATCHED", "REPORTED"]]
+const RANKS: Array[Array] = [["CASUAL VIEWER", "SERIOUS VIEWER", "BROWSER"], ["FRONT ROW", "BACK ROW", "FLOOR"], ["REWINDS", "USUALLY REWINDS", "DOES NOT REWIND"]]
 
 var _station: PropStation
 var _screen: SubViewport
@@ -53,7 +53,7 @@ func _ask(number: int) -> void:
 		_station.leave()
 	Hands.of(player).take(card)
 	Facts.put("mall.video.member", true)
-	Captions.say(self, "Still warm. The picture on it is of the chair behind you." if _answers[2] == 2 else "Still warm. Good at one store, for life.", 4.5)
+	Captions.say(self, "Your member card is ready. It has no expiry date.", 4.5)
 
 
 func _paint(on: CanvasItem) -> void:
@@ -64,8 +64,8 @@ func _paint(on: CanvasItem) -> void:
 		Art.paragraph(on, QUESTIONS[_asked][0], "terminal", 32, Rect2(16, 66, 288, 120), Color("b8ffca"))
 	else:
 		Art.write(on, "KINDLY REWIND", "terminal", 44, Vector2(160, 66), ink)
-		Art.write(on, "MEMBERS: 1", "terminal", 30, Vector2(160, 116), ink)
-		Art.write(on, "YOU MAKE 2", "terminal", 30, Vector2(160, 150), Color("2f8a50"))
+		Art.write(on, "JOIN TODAY", "terminal", 30, Vector2(160, 116), ink)
+		Art.write(on, "IT IS FREE", "terminal", 30, Vector2(160, 150), Color("2f8a50"))
 
 
 func _card() -> Held:
@@ -83,6 +83,6 @@ func _card() -> Held:
 		for i: int in 3:
 			Art.paragraph(on, RANKS[i][answers[i]], "bold", 44, Rect2(205, 98 + i * 52, 320, 50), Color("2a2030"), false)
 		Art.write(on, "MEMBER  000%03d" % number, "terminal", 40, Vector2(350, 280), Color("c84a78"), 300)
-		Art.write(on, "Valid until closing.", "serif", 26, Vector2(270, 324), Color("6a6068")), 0.3, card)
+		Art.write(on, "Valid at this store only.", "serif", 26, Vector2(270, 324), Color("6a6068")), 0.3, card)
 	(card.get_node(^"Sheet") as Node3D).rotation.x = -PI / 2.0
 	return card

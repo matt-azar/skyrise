@@ -18,7 +18,7 @@ func _ready() -> void:
 	_handle = handle("Open the suitcase", Vector3(0.7, 0.32, 0.46), Vector3(0, 0.15, 0), func(_player: Player) -> void:
 		_swing(not is_open)
 		if is_open:
-			Captions.say(self, "Six left shoes, a map of a hallway, and sunscreen."))
+			Captions.say(self, "Two shirts, a street map and sunscreen."))
 
 
 func capture() -> Variant:

@@ -47,13 +47,13 @@ func _take(player: Player) -> void:
 			Hands.of(player).discard()
 			_put_back()
 			return
-		Captions.say(self, "Room for one tooth.")
+		Captions.say(self, "There is already a tooth in the case.")
 		return
 	var held := Held.new(&"whale_tooth", "Whale's tooth", Vector3(0.09, 0.2, 0.09))
 	held.verb = "Weigh it"
 	held.mass = 1.2
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.2, 0.4, -0.25)), Vector3(0.2, -0.32, -0.5))
-	held.on_use = func(_by: Player) -> void: Captions.say(held, "About as heavy as a full teapot. A sperm whale had some forty-two.")
+	held.on_use = func(_by: Player) -> void: Captions.say(held, "It weighs about two pounds. A sperm whale has some forty-two of them.")
 	var mesh := MeshInstance3D.new()
 	mesh.mesh = _tooth_mesh()
 	held.add_child(mesh)

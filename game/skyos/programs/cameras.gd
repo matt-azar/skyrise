@@ -8,22 +8,16 @@ const LARGE := Vector2i(1024, 640)
 const GRID_RATE := 4.0 # Pictures a second from each camera in the grid.
 const LARGE_RATE := 15.0
 const PAN_SPEED := 32.0 # Degrees a second.
-const ODD_AFTER := 24.0 # Seconds of looking at the grid.
-const ODD_FOR := 2.2
-const ODD_FACT := "skyos.stray_chair"
 
 const TREATMENT := "
 shader_type canvas_item;
-uniform float trouble = 0.0;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 void fragment() {
 	float frame = floor(TIME * 12.0);
-	vec2 at = UV;
-	at.x += (hash(vec2(floor(at.y * 60.0), frame)) - 0.5) * 0.12 * trouble;
-	vec3 seen = texture(TEXTURE, at).rgb;
+	vec3 seen = texture(TEXTURE, UV).rgb;
 	float grey = pow(dot(seen, vec3(0.3, 0.59, 0.11)), 0.95) * 1.1;
 	vec3 tint = grey * vec3(0.86, 1.0, 0.94);
-	tint += (hash(floor(UV * vec2(420.0, 262.0)) + frame) - 0.5) * (0.05 + trouble * 0.6);
+	tint += (hash(floor(UV * vec2(420.0, 262.0)) + frame) - 0.5) * 0.05;
 	tint *= 0.93 + 0.07 * sin(UV.y * 262.0 * 3.14159);
 	vec2 edge = UV - 0.5;
 	tint *= 1.0 - dot(edge, edge) * 0.75;
@@ -44,11 +38,9 @@ var _clock: Label
 var _light: Environment
 var _turn := 0 # Whose picture is next.
 var _wait := 0.0
-var _watched := 0.0
 var _second := -1
 var _dragging := false
 var _last_drag := Vector2.ZERO
-var _odd: Node3D
 
 
 func _build() -> void:
@@ -132,7 +124,6 @@ func _wake() -> void:
 
 
 func _rest() -> void:
-	_remove_odd()
 	for tile: TextureRect in _tiles:
 		tile.texture = null
 	for eye: SubViewport in _eyes:
@@ -179,9 +170,6 @@ func _process(delta: float) -> void:
 		_clock.text = "%s  %s" % [SkyOS.day_text(), Time.get_time_string_from_system()]
 	if chosen >= 0:
 		_steer(delta)
-	else:
-		_watched += delta
-		_mind_odd()
 	_wait -= delta
 	if _wait > 0.0:
 		return
@@ -255,61 +243,3 @@ func _find_cameras() -> void:
 		if not (node as SecurityCamera).feed.is_empty():
 			cameras.append(node as SecurityCamera)
 	cameras.sort_custom(func(a: SecurityCamera, b: SecurityCamera) -> bool: return a.order < b.order)
-
-
-## Once, on one camera, for a moment, there is a chair.
-func _mind_odd() -> void:
-	if _odd != null:
-		if _watched > ODD_AFTER + ODD_FOR:
-			_remove_odd()
-		return
-	if _watched < ODD_AFTER or Facts.has(ODD_FACT):
-		return
-	for i: int in cameras.size():
-		if cameras[i].stray > 0.0:
-			Facts.put(ODD_FACT, cameras[i].feed)
-			_odd = _make_chair()
-			os.host.add_child(_odd)
-			var lens := cameras[i].lens()
-			var ahead := -lens.basis.z
-			ahead.y = 0.0
-			var at := lens.origin + ahead.normalized() * cameras[i].stray
-			at.y = FloorManager.containing(os.host).floor_root.global_position.y
-			_odd.look_at_from_position(at, at + ahead) # Its front to the camera.
-			_flicker(i)
-			return
-
-
-## Only the look of a chair, with nothing to bump into or sit on.
-func _make_chair() -> Node3D:
-	var real := (load("res://game/props/generated/office_chair.tscn") as PackedScene).instantiate()
-	var made := Node3D.new()
-	made.name = "Stray"
-	for mesh: Node in real.find_children("*", "MeshInstance3D", true, false):
-		var place := (mesh as Node3D).transform
-		var above := mesh.get_parent()
-		while above != real:
-			if above is Node3D:
-				place = (above as Node3D).transform * place
-			above = above.get_parent()
-		var copy := MeshInstance3D.new()
-		copy.mesh = (mesh as MeshInstance3D).mesh
-		copy.transform = place
-		copy.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
-		made.add_child(copy)
-	real.free()
-	return made
-
-
-func _remove_odd() -> void:
-	if _odd != null:
-		_odd.queue_free()
-		_odd = null
-
-
-## A moment of bad signal.
-func _flicker(index: int) -> void:
-	var glass := _tiles[index].material as ShaderMaterial
-	glass.set_shader_parameter(&"trouble", 1.0)
-	await get_tree().create_timer(0.3, false).timeout
-	glass.set_shader_parameter(&"trouble", 0.0)
