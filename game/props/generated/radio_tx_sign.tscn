@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/radio/break_sign.gd" id="ext_1"]
+
+[node name="RadioTxSign" type="StaticBody3D" unique_id=700244768]
+script = ExtResource("ext_1")

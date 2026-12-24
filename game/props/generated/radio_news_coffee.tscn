@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/radio/news_cup.gd" id="ext_1"]
+
+[node name="RadioNewsCoffee" type="StaticBody3D" unique_id=1603799112]
+script = ExtResource("ext_1")

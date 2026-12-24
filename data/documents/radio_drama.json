@@ -1,0 +1,392 @@
+{
+  "script_elevator": {
+    "name": "script page",
+    "style": "typed",
+    "size": [
+      0.21,
+      0.28
+    ],
+    "pages": [
+      [
+        {
+          "small": "THE NIGHT ELEVATOR   -   page 7 of 6",
+          "center": true
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "PELHAM:  Thirteen. There isn't any thirteen."
+        },
+        {
+          "text": "OPERATOR:  There is at night, sir. Watch your step."
+        },
+        {
+          "small": "(GATE. A long hall. One lamp.)"
+        },
+        {
+          "text": "VOICE:  "
+        },
+        {
+          "gap": 6
+        },
+        {
+          "hand": "Who is VOICE? Nobody was cast. It is on the recording.  - D."
+        },
+        {
+          "hand": "It was very good, though.",
+          "color": "7a2a22"
+        }
+      ]
+    ]
+  },
+  "script_halloway": {
+    "name": "cut page",
+    "style": "typed",
+    "size": [
+      0.21,
+      0.28
+    ],
+    "pages": [
+      [
+        {
+          "small": "INSPECTOR HALLOWAY   -   CUT FOR TIME",
+          "center": true
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "TUPPER:  Sir, the butler has confessed."
+        },
+        {
+          "text": "HALLOWAY:  To what?"
+        },
+        {
+          "text": "TUPPER:  He won't say, sir. He'd like us to guess."
+        },
+        {
+          "small": "(HORSE laughs. If no horse, DOOR creaks.)"
+        },
+        {
+          "text": "HALLOWAY:  Tell him we're very busy."
+        },
+        {
+          "gap": 6
+        },
+        {
+          "stamp": "CUT",
+          "points": 60
+        }
+      ]
+    ]
+  },
+  "effects_sheet": {
+    "name": "effects sheet",
+    "style": "plain",
+    "size": [
+      0.21,
+      0.28
+    ],
+    "pages": [
+      [
+        {
+          "title": "How to be a storm",
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Thunder: shake it. Then shake it again while it still minds.",
+          "points": 28
+        },
+        {
+          "text": "Wind: keep cranking. Faster is colder.",
+          "points": 28
+        },
+        {
+          "text": "Rain: tip the drum fast. For the sea, tip it slow.",
+          "points": 28
+        },
+        {
+          "text": "Heart: hold it down. It worries if you stay.",
+          "points": 28
+        },
+        {
+          "text": "Gravel: only three of the stones are real. Leave them.",
+          "points": 28
+        }
+      ],
+      [
+        {
+          "title": "How to be on time",
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Red means the line is nearly over. Green means now.",
+          "points": 28
+        },
+        {
+          "text": "Early is a surprise. Late is a joke. Never is somebody else's problem, and they will say so on the air.",
+          "points": 28
+        },
+        {
+          "text": "When it is over, hold still. The microphones are slower than you are.",
+          "points": 28
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "Seat 6 claps first. Don't look."
+        }
+      ]
+    ]
+  },
+  "call_sheet": {
+    "name": "call sheet",
+    "style": "typed",
+    "size": [
+      0.21,
+      0.28
+    ],
+    "pages": [
+      [
+        {
+          "title": "The Halflight Players",
+          "points": 25
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Mic 1",
+              "Narrator",
+              "in"
+            ],
+            [
+              "Mic 2",
+              "Leading man",
+              "in"
+            ],
+            [
+              "Mic 3",
+              "Second man",
+              "in"
+            ],
+            [
+              "Mic 4",
+              "Leading lady",
+              "in"
+            ],
+            [
+              "Effects",
+              "",
+              ""
+            ],
+            [
+              "Organ",
+              "Mr. Tell",
+              "out"
+            ],
+            [
+              "House",
+              "8 seats",
+              "1 taken"
+            ]
+          ],
+          "points": 25
+        },
+        {
+          "gap": 8
+        },
+        {
+          "text": "If you can hear them, they are in. Do not go looking.",
+          "points": 27
+        },
+        {
+          "hand": "Effects still open. Whoever is reading this: you'll do.",
+          "points": 42
+        }
+      ]
+    ]
+  },
+  "lozenges": {
+    "name": "sponsor's message",
+    "style": "letter",
+    "size": [
+      0.18,
+      0.24
+    ],
+    "pages": [
+      [
+        {
+          "title": "Whisperwell Throat Pastilles",
+          "center": true,
+          "points": 30
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "To be read warmly, between acts:"
+        },
+        {
+          "text": "\"Has your voice gone somewhere without you? Whisperwell. It will want to come back.\""
+        },
+        {
+          "gap": 8
+        },
+        {
+          "small": "Do not say \"cure.\" Do not say \"again.\""
+        }
+      ]
+    ]
+  },
+  "poster_elevator": {
+    "name": "poster",
+    "style": "deco",
+    "size": [
+      0.6,
+      0.86
+    ],
+    "paper": "17282b",
+    "ink": "f0dfb4",
+    "accent": "e8843c",
+    "glow": 0.2,
+    "pages": [
+      [
+        {
+          "small": "THE HALFLIGHT PLAYERS PRESENT",
+          "center": true
+        },
+        {
+          "title": "THE NIGHT ELEVATOR",
+          "center": true,
+          "points": 100
+        },
+        {
+          "gap": 595
+        },
+        {
+          "text": "He only wanted to go down.",
+          "center": true,
+          "points": 40
+        },
+        {
+          "small": "Mondays, a little before midnight",
+          "center": true
+        }
+      ]
+    ]
+  },
+  "poster_halloway": {
+    "name": "poster",
+    "style": "menu",
+    "size": [
+      0.6,
+      0.86
+    ],
+    "paper": "c9622f",
+    "ink": "fff2d8",
+    "accent": "1c3d40",
+    "glow": 0.2,
+    "pages": [
+      [
+        {
+          "title": "INSPECTOR HALLOWAY",
+          "center": true,
+          "points": 76
+        },
+        {
+          "small": "and the MISSING UMBRELLA",
+          "center": true,
+          "points": 46
+        },
+        {
+          "gap": 715
+        },
+        {
+          "text": "Fridays at eight, or when it rains.",
+          "center": true,
+          "points": 36
+        }
+      ]
+    ]
+  },
+  "poster_lamp": {
+    "name": "poster",
+    "style": "deco",
+    "size": [
+      0.6,
+      0.86
+    ],
+    "paper": "e2d6b8",
+    "ink": "1f4a4c",
+    "accent": "1f4a4c",
+    "glow": 0.2,
+    "pages": [
+      [
+        {
+          "title": "THE LAMP AT SALLOW POINT",
+          "center": true,
+          "points": 84
+        },
+        {
+          "gap": 670
+        },
+        {
+          "text": "A story of the sea, told indoors.",
+          "center": true,
+          "points": 40
+        },
+        {
+          "small": "Listeners on boats, please tune elsewhere.",
+          "center": true
+        }
+      ]
+    ]
+  },
+  "house_rules": {
+    "name": "house rules",
+    "style": "plaque",
+    "size": [
+      0.42,
+      0.42
+    ],
+    "pages": [
+      [
+        {
+          "title": "To our audience",
+          "center": true,
+          "points": 50
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Laugh when you like.",
+          "center": true
+        },
+        {
+          "text": "Clap when it is lit.",
+          "center": true
+        },
+        {
+          "text": "Cough only in the sea stories.",
+          "center": true
+        },
+        {
+          "text": "Please leave with the number of people you came with.",
+          "center": true
+        }
+      ]
+    ]
+  }
+}
