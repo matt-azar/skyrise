@@ -114,11 +114,14 @@ func _words(chapter: int, grow: float) -> void:
 		if picture == null:
 			draw_rect(area, Color(book.ink, 0.25), false, 3.0)
 		else:
-			draw_texture_rect(picture, area, false)
+			# White paper in a drawing takes the color of the page around it.
+			draw_texture_rect(picture, area, false, Color.WHITE if book.is_plates else Color("e8ddbf") * book.paper)
 	if book.is_plates:
 		middle(str(book.number(page)), 1918.0, "serif", 28, book.ink)
 	elif page > book.start(chapter):
 		var head := (book.book_title() if page % 2 == 0 else book.title(chapter)).to_upper()
+		if head.length() > 43:
+			head = head.get_slice(":", 0).get_slice(";", 0)
 		middle(head if head.length() < 44 else head.left(42).strip_edges() + "…", 150.0, book.face, 28, book.ink, 3.0)
 		_beside(str(book.number(page)), 150.0, 34)
 	else:
