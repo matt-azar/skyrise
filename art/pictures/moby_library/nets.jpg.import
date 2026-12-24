@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c78m74kw1vxrt"
-path="res://.godot/imported/nets.jpg-2be512260927f1f28812b1ea96724315.ctex"
+path.s3tc="res://.godot/imported/nets.jpg-2be512260927f1f28812b1ea96724315.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/moby_library/nets.jpg"
-dest_files=["res://.godot/imported/nets.jpg-2be512260927f1f28812b1ea96724315.ctex"]
+dest_files=["res://.godot/imported/nets.jpg-2be512260927f1f28812b1ea96724315.s3tc.ctex"]
 
 [params]
 

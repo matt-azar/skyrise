@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dda445ryk13g5"
-path="res://.godot/imported/berkhey.jpg-ea4ba9e7b8d33db186021ab1ac94bcce.ctex"
+path.s3tc="res://.godot/imported/berkhey.jpg-ea4ba9e7b8d33db186021ab1ac94bcce.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/moby_library/berkhey.jpg"
-dest_files=["res://.godot/imported/berkhey.jpg-ea4ba9e7b8d33db186021ab1ac94bcce.ctex"]
+dest_files=["res://.godot/imported/berkhey.jpg-ea4ba9e7b8d33db186021ab1ac94bcce.s3tc.ctex"]
 
 [params]
 

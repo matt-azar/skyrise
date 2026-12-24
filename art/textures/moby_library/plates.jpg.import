@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://kyosvuy6mwqj"
-path="res://.godot/imported/plates.jpg-c431df03410f0954f14a2d60bec6e8fa.ctex"
+path.s3tc="res://.godot/imported/plates.jpg-c431df03410f0954f14a2d60bec6e8fa.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/moby_library/plates.jpg"
-dest_files=["res://.godot/imported/plates.jpg-c431df03410f0954f14a2d60bec6e8fa.ctex"]
+dest_files=["res://.godot/imported/plates.jpg-c431df03410f0954f14a2d60bec6e8fa.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dialg6dgpjg14"
-path="res://.godot/imported/flags.jpg-0a50f3568612be8f37f4b89979e2b11f.ctex"
+path.s3tc="res://.godot/imported/flags.jpg-0a50f3568612be8f37f4b89979e2b11f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/moby_library/flags.jpg"
-dest_files=["res://.godot/imported/flags.jpg-0a50f3568612be8f37f4b89979e2b11f.ctex"]
+dest_files=["res://.godot/imported/flags.jpg-0a50f3568612be8f37f4b89979e2b11f.s3tc.ctex"]
 
 [params]
 

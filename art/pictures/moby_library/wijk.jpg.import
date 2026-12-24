@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://chgpw8c60k1to"
-path="res://.godot/imported/wijk.jpg-80ec50e6a42aadf151a0186324a90ac1.ctex"
+path.s3tc="res://.godot/imported/wijk.jpg-80ec50e6a42aadf151a0186324a90ac1.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/moby_library/wijk.jpg"
-dest_files=["res://.godot/imported/wijk.jpg-80ec50e6a42aadf151a0186324a90ac1.ctex"]
+dest_files=["res://.godot/imported/wijk.jpg-80ec50e6a42aadf151a0186324a90ac1.s3tc.ctex"]
 
 [params]
 

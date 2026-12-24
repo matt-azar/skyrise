@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2m8isnkvg6id"
-path="res://.godot/imported/zandvoort.jpg-6349298cd5a78a5d428334396d2b815e.ctex"
+path.s3tc="res://.godot/imported/zandvoort.jpg-6349298cd5a78a5d428334396d2b815e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/moby_library/zandvoort.jpg"
-dest_files=["res://.godot/imported/zandvoort.jpg-6349298cd5a78a5d428334396d2b815e.ctex"]
+dest_files=["res://.godot/imported/zandvoort.jpg-6349298cd5a78a5d428334396d2b815e.s3tc.ctex"]
 
 [params]
 

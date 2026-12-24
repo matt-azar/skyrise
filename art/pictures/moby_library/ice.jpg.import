@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7u7nycw0hxyl"
-path="res://.godot/imported/ice.jpg-4bd2f0d6bc22d3dc001c1dd638297c23.ctex"
+path.s3tc="res://.godot/imported/ice.jpg-4bd2f0d6bc22d3dc001c1dd638297c23.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/moby_library/ice.jpg"
-dest_files=["res://.godot/imported/ice.jpg-4bd2f0d6bc22d3dc001c1dd638297c23.ctex"]
+dest_files=["res://.godot/imported/ice.jpg-4bd2f0d6bc22d3dc001c1dd638297c23.s3tc.ctex"]
 
 [params]
 

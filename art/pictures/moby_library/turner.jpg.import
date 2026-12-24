@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwkdwa1pni6un"
-path="res://.godot/imported/turner.jpg-e0296c1cbdec39be8c57c3d881e8d309.ctex"
+path.s3tc="res://.godot/imported/turner.jpg-e0296c1cbdec39be8c57c3d881e8d309.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/moby_library/turner.jpg"
-dest_files=["res://.godot/imported/turner.jpg-e0296c1cbdec39be8c57c3d881e8d309.ctex"]
+dest_files=["res://.godot/imported/turner.jpg-e0296c1cbdec39be8c57c3d881e8d309.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://8ybmgwxqt3h8"
-path="res://.godot/imported/greenlanders.jpg-7e785f01b3f9be640c5deeb2c586f566.ctex"
+path.s3tc="res://.godot/imported/greenlanders.jpg-7e785f01b3f9be640c5deeb2c586f566.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/moby_library/greenlanders.jpg"
-dest_files=["res://.godot/imported/greenlanders.jpg-7e785f01b3f9be640c5deeb2c586f566.ctex"]
+dest_files=["res://.godot/imported/greenlanders.jpg-7e785f01b3f9be640c5deeb2c586f566.s3tc.ctex"]
 
 [params]
 

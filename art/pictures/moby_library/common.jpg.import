@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dja6axjpxd157"
-path="res://.godot/imported/common.jpg-597363240dbdb8141bee1d90abfcc8a1.ctex"
+path.s3tc="res://.godot/imported/common.jpg-597363240dbdb8141bee1d90abfcc8a1.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/moby_library/common.jpg"
-dest_files=["res://.godot/imported/common.jpg-597363240dbdb8141bee1d90abfcc8a1.ctex"]
+dest_files=["res://.godot/imported/common.jpg-597363240dbdb8141bee1d90abfcc8a1.s3tc.ctex"]
 
 [params]
 

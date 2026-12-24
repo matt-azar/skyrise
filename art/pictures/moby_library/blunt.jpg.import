@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bhsa0k6la5w0s"
-path="res://.godot/imported/blunt.jpg-b18c7d56e60b9478c166cf94a9d41387.ctex"
+path.s3tc="res://.godot/imported/blunt.jpg-b18c7d56e60b9478c166cf94a9d41387.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/moby_library/blunt.jpg"
-dest_files=["res://.godot/imported/blunt.jpg-b18c7d56e60b9478c166cf94a9d41387.ctex"]
+dest_files=["res://.godot/imported/blunt.jpg-b18c7d56e60b9478c166cf94a9d41387.s3tc.ctex"]
 
 [params]
 

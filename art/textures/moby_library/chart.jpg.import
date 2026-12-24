@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cf4e1jqh552bg"
-path="res://.godot/imported/chart.jpg-75c9d77723872a6f3af7aa7bd9118e27.ctex"
+path.s3tc="res://.godot/imported/chart.jpg-75c9d77723872a6f3af7aa7bd9118e27.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/moby_library/chart.jpg"
-dest_files=["res://.godot/imported/chart.jpg-75c9d77723872a6f3af7aa7bd9118e27.ctex"]
+dest_files=["res://.godot/imported/chart.jpg-75c9d77723872a6f3af7aa7bd9118e27.s3tc.ctex"]
 
 [params]
 

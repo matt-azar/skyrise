@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b31s2ylmxoh3r"
-path="res://.godot/imported/angel.jpg-fa3f4d7686421beab76cf907190140b5.ctex"
+path.s3tc="res://.godot/imported/angel.jpg-fa3f4d7686421beab76cf907190140b5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/moby_library/angel.jpg"
-dest_files=["res://.godot/imported/angel.jpg-fa3f4d7686421beab76cf907190140b5.ctex"]
+dest_files=["res://.godot/imported/angel.jpg-fa3f4d7686421beab76cf907190140b5.s3tc.ctex"]
 
 [params]
 

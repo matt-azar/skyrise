@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b36iu0pkmjnrh"
-path="res://.godot/imported/globe.jpg-40268382234798079fdc03563444ec16.ctex"
+path.s3tc="res://.godot/imported/globe.jpg-40268382234798079fdc03563444ec16.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/moby_library/globe.jpg"
-dest_files=["res://.godot/imported/globe.jpg-40268382234798079fdc03563444ec16.ctex"]
+dest_files=["res://.godot/imported/globe.jpg-40268382234798079fdc03563444ec16.s3tc.ctex"]
 
 [params]
 
