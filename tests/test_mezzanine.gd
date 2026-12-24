@@ -84,6 +84,19 @@ func test_things_in_the_cafe() -> void:
 	await use(station, "the telescope")
 	check(float(viewer.get("left")) > 80.0, "the token bought nothing")
 	equal(_hands().get("item"), null, "the token should be gone")
+	# The card tells the truth, and the Watcher waits for the others.
+	var card: Array = Building.read_json("res://data/documents/mezzanine.json").sights.pages[0][2].columns
+	viewer.set("_zoom", 1)
+	for i: int in 4:
+		var plate: String = ["reader", "supper", "party", "left_on"][i]
+		var way := viewer.call("bearing", plate) as Vector2
+		equal(card[i][1], "%d %s, %d up" % [absi(roundi(way.x)), "left" if way.x > 0.0 else "right", roundi(way.y)], "the card on " + plate)
+		check(not viewer.call("others_seen"), "the Watcher came early")
+		viewer.call("_turn", way - (viewer.get("_aim") as Vector2))
+		await get_tree().process_frame
+		await get_tree().process_frame
+		check(viewer.call("has_seen", plate), "did not notice " + plate)
+	check((viewer.get_node(^"Watcher") as Node3D).visible, "the Watcher should have come")
 	station.leave()
 	# The jukebox.
 	var jukebox := _prop("Jukebox")

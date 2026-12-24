@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0ce8db7abf98fc72c7584d0264e90e76 as a71df5ec34e21bd5b8a7fa766bf3fc54
+
+[ext_resource type="Script" path="res://game/props/mall/video/travel/pin_map.gd" id="ext_1"]
+
+[node name="MallTravelMap" type="StaticBody3D" unique_id=69621094]
+script = ExtResource("ext_1")

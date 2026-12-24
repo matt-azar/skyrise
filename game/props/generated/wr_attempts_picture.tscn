@@ -1,0 +1,29 @@
+[gd_scene format=3]
+; built from e161865d9a7d192dd4b54f17bae88e6f as cc7ccd51597c4724e11a6d4498e004e5
+
+[ext_resource type="Script" path="res://game/props/white_room/attempts_block.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_a432d9ad56"]
+resource_name = "#8f9295 r0.95"
+albedo_color = Color(0.56078434, 0.57254905, 0.58431375, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(15, 32)
+material = SubResource("paint_a432d9ad56")
+add_uv2 = true
+size = Vector3(1.1, 0.79999995, 0.06)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.1, 0.79999995, 0.06)
+
+[node name="WrAttemptsPicture" type="StaticBody3D" unique_id=53453611]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.03)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.03)
+shape = SubResource("box_2")

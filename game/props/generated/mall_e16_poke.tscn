@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6d7e060fff56dd7a9e8a4841c182de01 as b0c2c5e110f5d206e90eaf15020bea99
+
+[ext_resource type="Script" path="res://game/props/mall/east16/poke.gd" id="ext_1"]
+
+[node name="MallE16Poke" type="StaticBody3D" unique_id=3669365]
+script = ExtResource("ext_1")

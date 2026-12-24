@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3583139de26cdbb334b6cadf8a16f7bd as 21d041cfb0d06c9cc3a77d7b7ba48175
+
+[ext_resource type="Script" path="res://game/props/mall/video/travel/plane.gd" id="ext_1"]
+
+[node name="MallTravelPlane" type="StaticBody3D" unique_id=659384152]
+script = ExtResource("ext_1")

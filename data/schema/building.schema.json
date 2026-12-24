@@ -29,6 +29,26 @@
         "wall_z": { "type": "number" }
       }
     },
+    "directory": {
+      "type": "object",
+      "description": "What the elevator's floor diagram calls a floor, by its id. Otherwise the name of its first stop.",
+      "additionalProperties": { "type": "string" }
+    },
+    "moved": {
+      "type": "array",
+      "description": "Floors that changed place. Older saves and dev notes follow them.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["floor", "from", "to", "now"],
+        "properties": {
+          "floor": { "type": "string", "description": "What the floor was called." },
+          "from": { "type": "integer", "minimum": 1 },
+          "to": { "type": "integer", "minimum": 1 },
+          "now": { "type": "string", "description": "What it is called now." }
+        }
+      }
+    },
     "stops": {
       "type": "array",
       "minItems": 1,

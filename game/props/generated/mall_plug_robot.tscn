@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 77c9b91324647f859a69f8cfec406a63 as 8e2435547909c375c87624eaa05c26b5
+
+[ext_resource type="Script" path="res://game/props/mall/west16/robot.gd" id="ext_1"]
+
+[node name="MallPlugRobot" type="StaticBody3D" unique_id=132325496]
+script = ExtResource("ext_1")

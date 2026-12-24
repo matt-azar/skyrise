@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 317feb97fec75ccfa966dd8aa722cfb6 as 508ff69834a28f77de1147e781615be5
+
+[ext_resource type="Script" path="res://game/props/mall/west15/till.gd" id="ext_1"]
+
+[node name="MallW15Till" type="StaticBody3D" unique_id=1774207660]
+script = ExtResource("ext_1")

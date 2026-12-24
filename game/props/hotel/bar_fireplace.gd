@@ -28,14 +28,7 @@ func _ready() -> void:
 		piece.rotation = log_at[1]
 		piece.material_override = _embers
 	_fire = pivot(HEARTH + Vector3(0, 0.03, 0))
-	var paint := ShaderMaterial.new()
-	paint.shader = load("res://game/props/hotel/bar_fire.gdshader")
-	for i: int in 3:
-		var sheet := QuadMesh.new()
-		sheet.size = Vector2(0.68 - i * 0.08, 0.56 - i * 0.05)
-		sheet.material = paint
-		var flame := part(sheet, Vector3((i - 1) * 0.05, 0.25, -0.07 + i * 0.075), _fire)
-		flame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	HotelFlames.lay(_fire, Vector3.ZERO, Vector2(0.7, 0.62))
 	_glow = lamp(Vector3(0, 0.55, 0.75), Color(1.0, 0.55, 0.24), 0.0, 3.9)
 	_crackle = loop("loop_hotel_fire", HEARTH, -8.0, 12.0)
 	_handle = handle("", Vector3(0.96, 0.74, 0.1), Vector3(0, 0.42, 0.36), _on_used)

@@ -1,0 +1,44 @@
+{
+ "vineyard": {
+  "title": "The Vineyard",
+  "artist": "Nicolas Lancret",
+  "date": "c. 1723–27",
+  "shape": 0.5321,
+  "altered": false
+ },
+ "see_saw": {
+  "title": "The See-Saw",
+  "artist": "Nicolas Lancret",
+  "date": "c. 1723–27",
+  "shape": 0.576,
+  "altered": false
+ },
+ "swing": {
+  "title": "The Swing",
+  "artist": "Nicolas Lancret",
+  "date": "c. 1723–27",
+  "shape": 0.5811,
+  "altered": true
+ },
+ "dancers": {
+  "title": "Dancers in a Pavilion",
+  "artist": "Jean-Baptiste Pater",
+  "date": "1720s",
+  "shape": 0.8291,
+  "altered": false
+ },
+ "declaration": {
+  "title": "Declaration of Love",
+  "artist": "Nicolas Lancret",
+  "date": "c. 1720",
+  "shape": 0.792,
+  "altered": true
+ },
+ "music": {
+  "title": "Music and Dance",
+  "artist": "François Boucher",
+  "date": "1740s",
+  "shape": 1.8132,
+  "altered": false
+ }
+}

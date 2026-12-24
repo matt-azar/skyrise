@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 9a1ae24b5263ce27fb6cf79d704ffb85 as de3aa3bafa9ab95b883d86fe9772f85e
+; built from e0af5e8ce71e6ccdbcc7fc790c9ed795 as de3aa3bafa9ab95b883d86fe9772f85e
 
 [ext_resource type="Material" path="res://art/materials/haunted_brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/haunted_ceiling.tres" id="ext_2"]

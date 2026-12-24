@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6b49b3ead338e8bae35aa07732aed839 as 7ff1b68cde64636df0402784abf4d389
+
+[ext_resource type="Script" path="res://game/props/mall/beds/shop.gd" id="ext_1"]
+
+[node name="MallBedsShop" type="StaticBody3D" unique_id=1392362898]
+script = ExtResource("ext_1")

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 6c97c637426432a0cde9a32251013127 as 3077f16539dd1187ee63a9afa8fa359d
+; built from 1d2cf365e4d2dd30964c8b9084340bcd as 3077f16539dd1187ee63a9afa8fa359d
 
 [ext_resource type="Material" path="res://art/materials/haunted_brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/haunted/corridor/walk_phone.gd" id="ext_2"]

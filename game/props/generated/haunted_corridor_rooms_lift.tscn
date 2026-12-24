@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from f38735dc52d1e13dfbb53799bad1103b as 08d18cd693e170fa3f32a7f29cc408e6
+; built from 5ce8bd9695f13e5bf6f888493041ee5b as 08d18cd693e170fa3f32a7f29cc408e6
 
 [ext_resource type="Material" path="res://art/materials/light_panel.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_2"]

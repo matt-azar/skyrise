@@ -247,7 +247,11 @@ func _find_cameras() -> void:
 	var floors := FloorManager.containing(os.host)
 	if floors == null:
 		return
-	for node: Node in floors.floor_root.find_children("*", "SecurityCamera", true, false):
+	var found := floors.floor_root.find_children("*", "SecurityCamera", true, false)
+	var car := floors.get_parent().get_node_or_null(^"Elevator/Camera")
+	if car != null:
+		found.append(car)
+	for node: Node in found:
 		if not (node as SecurityCamera).feed.is_empty():
 			cameras.append(node as SecurityCamera)
 	cameras.sort_custom(func(a: SecurityCamera, b: SecurityCamera) -> bool: return a.order < b.order)

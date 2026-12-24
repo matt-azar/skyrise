@@ -34,6 +34,7 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - Ids become node names. Hand edits and saves refer to them, so renaming one breaks both.
 - To replace a grey-box prop with a finished model, give its entry in `data/props.json` a `scene`.
 - After changing a floor or `data/props.json`, run `scripts/bake FLOOR` for each floor affected and commit `lit.tscn`, `light.lmbake`, `light.exr` and `light.exr.import`. Until then the game warns and shows that floor without baked light. Changing only a material's color doesn't trigger the warning, but the bounced light will be out of date.
+- Baked light stays in the public repository for good, so bake a floor once its data is finished. A floor whose `light.exr` is over about 40 MB should set `"light_detail"` below 1.
 - Prop shapes in `data/props.json` can be boxes, cylinders or rounded boxes. Give a prop with many small parts `"merge": true` so it draws as one mesh. Props made from downloaded models are small scenes in `game/props/`.
 - A floor with many props of its own keeps them in `data/props/<floor>.json`, in the same format as `data/props.json`.
 - Other shapes are `lathe` (spun outline), `sphere`, `tube` (bar along a path) and `prism` (cut-out outline). A material can also be plain paint written in place, such as `"#a03020 r0.3 m1 g2"`: roughness, metal and glow.
@@ -65,6 +66,11 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Aisles 1 to 8 each need shelves with bays A and G, because cards name them. A tube run `serves` the letters of the stations beyond its last point.
 - `tools/audio/office80_voices.py` records this floor's telephone and tape voices, with real pauses. Don't use `voices.py` for `office80_voice`.
 - `tools/assets/office80_*.py` and `tools/office80/` draw its textures.
+
+## Elevator
+
+- `game/core/elevator.gd` is the ride and the cab. `ElevatorPanel` makes a button for every stop, a keypad and typed floor numbers. `ElevatorDirectory` draws the tower. All follow `data/building.json`, so a new stop needs nothing else. A floor is listed by its first stop's name, or by its entry under `directory`.
+- Number keys choose a floor while standing in the cab, unless `Captions` is offering numbered answers.
 
 ## City
 
@@ -172,12 +178,28 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - A camera draws the scene again, so only cameras on a screen in view are drawn, one in each frame. Don't add another 3D `SubViewport`: the makeup mirrors are the one exception.
 - Studio A's show lights are script lamps worked by the lighting desk. Keep the baked ones there low, or the desk can't darken the set.
 
+## Mall
+
+- Levels 14 to 17, one floor with four storeys. The food court is the bottom one. Scripts are in `game/props/mall/<area>/`, with `mall_<area>.json` in `data/props`, `data/documents` and `data/voices`. The food court keeps its own names (`food_*`, `game/props/food_court/`).
+- The areas are `west15`, `east15` and `beds` on 15, `west16`, `east16` and `magic` on 16 and `golf` and `video` on 17.
+- An `escalator` carries whoever stands on it. Footsteps leave out the speed of whatever the player stands on.
+- The food court was on level 3. `"moved"` in `data/building.json` sends old saves and dev notes to its new place. Add a line there whenever a floor changes level or name.
+- The time is about 2000: silver, aqua and orange plastic, chrome letters and new pop in the halls (`tools/audio/mall/halls.py`), over older plum and teal stores.
+- `tools/mall/` draws the posters and pictures, and `tools/audio/mall/` makes the sounds.
+
 ## Radio station
 
 - Level 52. `python3 tools/floors/radio/build.py` writes the floor, its props and its views, then runs `scripts/generate`. Edit the parts beside it, one file for each room, not the JSON. Scripts are in `game/props/radio/`.
 - Everything heard on the station goes through `RadioAir.on(node)`: `play` or `say` on a channel, which the desk's faders and switches carry to the monitor nearest the player. It emits `aired`, `carrier_changed` and `desk_changed`.
 - `tools/audio/radio.py` makes the sounds and `radio_music.py` the albums. Real records must be out of copyright, with a line in `docs/assets.csv`.
 - Posters and stickers are `radio_print`, drawn by `tools/floors/radio/prints.py`.
+
+## White room
+
+- Level 21. `python3 tools/floors/white_room.py` writes the floor, its props and its views. Edit it and the `white_room_<area>.py` files beside it, not the JSON, then run `scripts/generate`. Scripts are in `game/props/white_room/` and start with their area: `suite`, `capsule`, `bath`, `behind` (gallery, office, stores) and `attempts`.
+- `WhiteRoom.of(node)` holds the visitor's age (`ARRIVED`, `DINNER`, `ABED`, `SLAB`), `memory`, and `tell` for news others hear through `news`. A prop that belongs to some ages extends `WhiteRoomProp` and sets `first` and `last`.
+- Things change only unwatched: use `when_unseen`. It counts the gallery's window and the capsule's as places to be seen through.
+- The floor is an homage. Use no names, pictures, words or recordings from the film, and don't name it in the game.
 
 ## Checking
 

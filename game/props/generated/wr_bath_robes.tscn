@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e14001f1034830219eeb0a2bf71624b6 as 018524123fa615e0250c03c713a32274
+
+[ext_resource type="Script" path="res://game/props/white_room/bath_robes.gd" id="ext_1"]
+
+[node name="WrBathRobes" type="StaticBody3D" unique_id=1536449847]
+script = ExtResource("ext_1")
