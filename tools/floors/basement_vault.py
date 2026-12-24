@@ -10,8 +10,9 @@ import basement_vault_props
 L=-6
 BANK,STONE,STEEL="vault_bank_wall","vault_bank_floor","vault_steel"
 SHELTER,CLEAN,PLANT,FLOOR="vault_shelter_wall","vault_shelter_wall_clean","vault_shelter_wall_plant","vault_shelter_floor"
-PLASTER,GREY="hotel_plaster","basement_concrete"
-WARM,COOL,GOLD="#ffdcae","#dfe8d4","#ffc98a"
+PLASTER,GREY="hotel_plaster","#a3a596 r0.9"
+WOOD="vault_walnut"
+WARM,COOL,GOLD="#ffe6c6","#e6ecda","#ffdaac"
 S,N,E,W=180,0,270,90 # A prop on the south wall faces north, and so on.
 
 def W_(id,a,c,mat,*openings,height=2.7,t=None):
@@ -78,8 +79,8 @@ walls=[
     W_("booths_west",[-30,17.3],[-30,23.5],BANK,height=3.2),
     W_("booths_south",[-30,23.5],[-8,23.5],BANK,height=3.2),
     W_("booths_east",[-8,17.3],[-8,23.5],BANK,("door","guard_side_door",18.7),height=3.2),
-    W_("booths_front",[-30,20],[-8,20],"hotel_walnut",*[("gap",f"booth_{i+1}",-28.9+i*2.2,.94,2.12) for i in range(10)],height=3.2,t=.12),
-    *[W_(f"booth_wall_{i+1}",[rn(-27.8+i*2.2),20],[rn(-27.8+i*2.2),23.5],"hotel_walnut",height=3.2,t=.1) for i in range(9)],
+    W_("booths_front",[-30,20],[-8,20],WOOD,*[("gap",f"booth_{i+1}",-28.9+i*2.2,.94,2.12) for i in range(10)],height=3.2,t=.12),
+    *[W_(f"booth_wall_{i+1}",[rn(-27.8+i*2.2),20],[rn(-27.8+i*2.2),23.5],WOOD,height=3.2,t=.1) for i in range(9)],
     W_("guard_west",[-8,14],[-8,17.3],BANK,height=6.6),
     W_("guard_south",[-8,22],[0,22],BANK,height=3.2),
     W_("guard_east",[-.07,14],[-.07,22],BANK,height=3.2,t=.14),
@@ -207,7 +208,7 @@ manager=[
 booths=[
     *[P(f"booths_desk_{i+1}","vault_booth_desk",rn(-28.9+i*2.2),23.13,180) for i in range(10) if i!=6],
     *[P(f"booths_chair_{i+1}","hotel_desk_chair",rn(-28.9+i*2.2+(.15 if i%2 else -.1)),22.35,[0,12,-10][i%3]) for i in range(10) if i!=6],
-    *[P(f"booths_lamp_{i+1}","vault_booth_lamp",rn(-29.45+i*2.2),23.2,180,.79,title="reading lamp",glow_size=[.22,.012,.09],glow_at=[0,.328,.1],light_at=[0,.27,.14],reach=2.6,energy=1.1,is_on=i in (0,3,4,8)) for i in range(10) if i!=6],
+    *[P(f"booths_lamp_{i+1}","vault_booth_lamp",rn(-29.45+i*2.2),23.2,180,.79,title="reading lamp",glow_size=[.22,.012,.09],glow_at=[0,.328,.1],light_at=[0,.27,.14],reach=2.6,energy=1.1,is_on=i in (0,2,4,8)) for i in range(10) if i!=6],
     *[sign(f"booths_number_{i+1}",str(i+1),rn(-28.9+i*2.2),19.92,180,2.32,.13,bank=True) for i in range(10)],
     P("booths_seven","vault_booth_seven",-15.7,20,180),
     P("booths_coupons","vault_coupons",-24.4,23.08,180,.795),
@@ -275,7 +276,7 @@ gallery=[
     P("gallery_cot","vault_cot",44.9,-12.9,180,says="The far end. You can hear the whole corridor breathe."),
 ]
 stores=[
-    P("water_drums","vault_drums",-44.3,-28.6,rep=(5,4,2.42,3.3)),
+    P("water_drums","vault_drums",-44.3,-28.6,rep=(6,4,2.42,3.3)),
     P("water_low","vault_drums_low",-27.2,-21.5,90,rep=(1,2,0,2.6)),
     P("water_tap","vault_drum_tap",-33.2,-14.75,180),P("water_cups","vault_cups",-34.15,-14.4,180,1.2,what="cup",size=[.24,.3,.2],at=[.04,.12,0]),
     P("water_shelf","vault_plank_shelf",-34.15,-14.1,180,1.17),
@@ -331,7 +332,7 @@ dorms=[
     poster("south_poster",1,45.88,6.2,270,1.5),
 ]
 command=[
-    P("command_plot","vault_plot",14,-6.2),P("command_map","vault_plot_map",14,-6.2,0,.905,file="plot.jpg",across=1,down=1,width=2.95,height=1.97,framed=.004),
+    P("command_plot","vault_plot",14,-6.2),P("command_map","vault_plot_map",14,-6.2,0,.905,file="plot.jpg",across=1,down=1,width=2.95,height=1.97,flat=True),
     P("command_pieces","vault_plot_pieces",14.2,-6.1,0,.915,prompt="Move a marker",noise="penthouse_chess",size=[1.8,.12,1.3],at=[0,.06,.1],says=["It was exactly there already.","The red one is this building. It always is.","You put it back. It looked wrong."]),
     P("command_radio_desk","vault_steel_desk",8.72,-7.5,90),P("command_radio","vault_radio",8.6,-7.5,90,.76),P("command_radio_chair","vault_folding_chair",9.65,-7.5,270),
     doc("command_card","radio_card",8.85,-6.92,90,.765),
@@ -349,7 +350,7 @@ command=[
 ]
 entry=[
     P("entry_shoes","vault_shoe_bin",12.9,13.2,270,prompt="Look for your size",noise="rustle",size=[1.1,.6,.7],at=[0,.3,0],says=["Forty pairs. They went on without them.","One pair is wet.","These would fit you. Better not."]),
-    doc("entry_sign","shower_sign",11.6,13.88,180,1.5,True),P("entry_lockers","vault_locker_row",10.6,8.4,0),
+    doc("entry_sign","shower_sign",11.6,13.88,180,1.5,True),
     poster("entry_poster",3,8.25,9.2,90,1.5),P("entry_bench","vault_long_bench",9.5,13.6,180),P("entry_emergency","basement_emergency",12.6,8.1,0,2.3),
     P("showers_a","vault_shower",14.5,13.88,180),P("showers_b","vault_shower",15.8,13.88,180),P("showers_c","vault_shower",17.1,13.88,180),
     P("showers_stalls","vault_shower_stall",15.15,13.35,rep=(3,1,1.3,0)),
@@ -424,10 +425,42 @@ surface=[
     P("surface_scope","vault_periscope",4,18.4),P("surface_door","vault_escape_door",2.4,14.24,0),P("surface_ladder","vault_shaft",6.5,14.2,0,prompt="Try the ladder",noise="hotel_knock",size=[.6,2.0,.3],at=[0,1.1,.15],says=["Seventeen rungs. The last one is worn, and the hatch above it is not.","Cold air, and a smell of rain that has not fallen."]),
     P("surface_board","vault_outside",4,23.88,180,1.65),P("surface_phone","vault_phone",.16,17.2,90,1.5,extension=8),
     doc("surface_sign","hatch_sign",4.1,14.16,0,1.7,True),doc("surface_letter","letter_up",1.05,23.2,200,.765),P("surface_desk","vault_steel_desk",1.2,23.4,180),P("surface_chair","vault_folding_chair",1.2,22.5,0),
-    P("surface_bench","vault_long_bench",7.6,21.5,270),poster("surface_poster",4,7.88,19.6,270,1.6),P("surface_emergency","basement_emergency",.15,20.5,90,2.5),P("surface_dynamo","vault_dynamo_lamp",7.88,15.4,270,2.7),
+    P("surface_bench","vault_long_bench",7.6,21.5,270),poster("surface_poster",4,7.88,19.6,270,1.6),P("surface_emergency","basement_emergency",.15,21.2,90,2.5),P("surface_dynamo","vault_dynamo_lamp",7.88,15.4,270,2.7),
     P("surface_lamp","vault_cage_lamp",4,20,y=5.5),P("surface_torch","basement_torch",7.88,18.6,270,1.4),
 ]
-props=[*basement_stairs(L),*vestibule,*hall,*books,*manager,*booths,*guard,*vault,*breach,*gallery,*stores,*plant,*dorms,*command,*entry,*streets,*sick,*school,*common,*canteen,*surface]
+more=[
+    # Bookkeeping, the president and the guard
+    P("books_desk_4","vault_high_desk",-24.5,-3.0,180),P("books_desk_5","vault_high_desk",-21.4,-3.0,180),P("books_stool_4","vault_stool",-24.5,-3.75),P("books_stool_5","vault_stool",-21.4,-3.75),
+    P("books_counter","vault_teller_desk",-27.2,.8,180,rep=(2,1,1.95,0)),*[P(f"books_paper_{i}","vault_paper_stack",x,z,yaw,y) for i,(x,z,yaw,y) in enumerate([(-27.7,.8,10,.97),(-26.8,.75,80,.97),(-25.3,.85,170,.97),(-24.8,.8,95,.97),(-20.9,.85,5,.97),(-27.6,-1.9,30,0),(-29.4,-2.4,0,0),(-29.35,-2.75,70,0)])],
+    P("books_rack","hotel_coat_stand",-19.6,-.4,120),P("books_clock","wall_clock",-24.5,-8.45,0,3.05,scale=.9),
+    P("manager_table","vault_checkers_table",-10,-2.6,15),P("manager_chair_c","hotel_armchair",-10.9,-2.1,120),P("manager_chair_d","hotel_armchair",-9.1,-3.2,300),P("manager_table_lamp","hotel_bankers_lamp",-10,-2.6,40,.74),
+    P("manager_stove","vault_stove",-18.4,-7.9,60,prompt="Open the stove",noise="greenhouse_creak",size=[.7,.9,.7],at=[0,.45,0],says=["One drawer's worth of ash, and a corner that says ...DO NOT WORRY."]),
+    P("manager_palm","tall_plant",-8.6,-8.4),P("manager_palm_b","tall_plant",-18.5,-2.6),P("manager_files","hotel_file_cabinet",-8.4,-5.6,270,**FILES,holds=["cards","gloves","cards","plates"],titles=["Friends","Loans","Friends' loans","1929"]),
+    P("manager_picture_b","hotel_painting",-18.9,-6,90,1.9,work="venice",long=1.1),P("manager_cabinet","vault_teller_desk",-16.4,.85,180),P("manager_paper","vault_paper_stack",-16.8,.8,12,.97),
+    P("guard_table","vault_checkers_table",-4,18.2,8),P("guard_chair_a","hotel_desk_chair",-4.75,18.3,80),P("guard_chair_b","hotel_desk_chair",-3.2,18.0,270),P("guard_ledgers","vault_paper_stack",-4.1,18.1,40,.74),
+    P("guard_rug","hotel_rug",-4,18.2,0),P("guard_cupboard","hotel_bookcase",-7.7,20.6,90),
+    # The cage and the box rooms
+    P("cage_shelf_w","vault_strong_shelf",-45.6,21.6,90),P("cage_shelf_e","vault_strong_shelf",-37.5,22.4,270),P("cage_bags_c","vault_money_bags",-43.4,17.0),P("cage_crates","vault_crates",-45.2,16.8,80),P("cage_stool","vault_stool",-41.3,20.7,180),
+    P("boxes_stool_a","vault_stool",-42.3,10.4,90),P("boxes_stool_b","vault_stool",-40.7,11.7,270),P("boxes_stool_c","vault_stool",-41.0,3.1,180),P("foyer_bench","vault_bench",-33.6,7.6),
+    # Stores and plant
+    P("ration_front","vault_crates",-14.8,-16.4,170,rep=(1,2,0,2.2)),P("ration_wall","vault_ration_rack",-10.45,-20.4,270,rep=(1,3,0,3.1)),P("water_crates","vault_crates",-26.8,-28.2,90),
+    P("air_pipes","vault_pipes",-9.9,-26,90,prompt="Turn the valve",noise="aquarium_valve",size=[1.4,.6,.4],at=[-.2,1.25,.2],says=["Something moves off along the pipe, and does not arrive.","The needle goes to 40, thinks, and comes back."]),P("air_pipes_b","vault_pipes",5.9,-27,270,prompt="Turn the valve",noise="aquarium_valve",size=[1.4,.6,.4],at=[-.2,1.25,.2],says=["It was already open. It was already open the last time, too."]),
+    P("air_tank","vault_tank",-1.8,-29.2),P("air_tools","vault_tools",3.2,-14.1,180,1.1),P("air_bench","workbench",3.2,-14.7,180),P("air_drums","vault_drums_low",4.9,-23.0,90),P("air_seat","vault_folding_chair",.6,-21.4,200),P("air_filters_c","vault_filter",1.6,-28.6),
+    P("power_tank","vault_tank",14.0,-29.1),P("power_pipes","vault_pipes",15.9,-18.5,270,prompt="Turn the valve",noise="aquarium_valve",size=[1.4,.6,.4],at=[-.2,1.25,.2],says=["Fuel, or water, or something in between.","Quarter turn. The big tank gives one knock."]),P("power_pipes_b","vault_pipes",6.1,-27,90,prompt="Turn the valve",noise="aquarium_valve",size=[1.4,.6,.4],at=[-.2,1.25,.2],says=["Stiff. Then not."]),
+    P("power_tools","vault_tools",15.9,-22.5,270,1.35),P("power_rack","vault_ration_rack",8.2,-14.45,180),P("power_crates","vault_crates",7.0,-22.6,90),P("power_drums_b","vault_drums",11.2,-29.2),P("power_seat","vault_folding_chair",9.2,-20.6,140),
+    # The rooms people lived in
+    P("airlock_suits","vault_suits",11.6,8.1,0,prompt="Feel a sleeve",noise="rustle",size=[3.0,1.4,.4],at=[0,1.1,.15],says=["Stiff, and cold.","This one is damp to the elbow.","Five suits. Six hooks."]),
+    P("intake_desk_b","vault_steel_desk",16.4,1.6,180),P("intake_chair_b","vault_folding_chair",16.4,.7,0),P("intake_paper","vault_paper_stack",16.8,1.55,20,.76),P("intake_lockers","vault_locker_row",16.95,-.65,0,scale=.95),P("intake_crates","vault_crates",9.1,7.2,185),P("intake_bench_c","vault_long_bench",17.0,5.2,0,rep=(1,2,0,1.5)),
+    P("command_desk_c","vault_steel_desk",11.4,-2.0,180),P("command_paper","vault_paper_stack",8.7,-3.9,100,.76),P("command_chairs_b","vault_folding_chair",12.6,-4.3,180,rep=(2,1,2.8,0)),P("command_lamp","vault_booth_lamp",8.55,-8.25,90,.76,title="desk lamp",is_on=True,glow_size=[.22,.012,.09],glow_at=[0,.328,.1],light_at=[0,.27,.14],reach=3.5,energy=1.2),P("command_rack","vault_book_rack",16.4,-11.1,0,prompt="Look along the shelf",noise="rustle",size=[1.2,1.3,.36],at=[0,.65,0],says=["Civil defense manuals, one to ten. Number seven is missing.","A telephone book for a city with this one's name."]),
+    P("sick_screen","vault_screen",29.0,-8.6,90),P("sick_trolley","vault_trolley",29.3,-10.6,0),P("sick_trolley_b","vault_trolley",25.4,-6.9,90),P("sick_stool","vault_stool",30.6,-8.2,180),P("sick_cots","vault_cot",27.6,-10.2,0,says="Made up for somebody who is expected."),P("sick_crib","vault_crib",23.3,-4.3,90),P("sick_benches","vault_long_bench",28.9,-4.6,90),P("sick_mirror","vault_mirror_shelf",25.4,-1.3,180,1.35),
+    P("class_benches","vault_long_bench",44.9,-9.6,270),P("class_lockers","vault_locker_row",43.6,-1.55,180),
+    P("rec_table_b","vault_mess_table",16.2,19.6),P("rec_bench_c","vault_mess_bench",16.2,18.95),P("rec_bench_d","vault_mess_bench",16.2,20.2,180),P("rec_rug","hotel_rug",12.2,17.6),P("rec_chairs","hotel_armchair",9.0,18.7,70),P("rec_chairs_b","hotel_armchair",9.2,16.3,110),
+    P("wash_mirror","vault_mirror_shelf",19.88,22.8,270,1.35),P("wash_mirror_b","vault_mirror_shelf",19.88,23.8,270,1.35),
+    P("canteen_rack","vault_ration_rack",21.7,25.55,180,rep=(2,1,3.1,0)),P("canteen_trolley","vault_trolley",34.8,21.9,90),P("canteen_toys","vault_toys",33.6,25.2,200,prompt="Wind the truck",noise="penthouse_clock_wind",size=[1.0,.3,.4],at=[0,.1,.05],says=["It goes under the table and is quiet about it."]),
+    P("kitchen_table","vault_mess_table",41.2,22.3),P("kitchen_benches","vault_mess_bench",41.2,21.6),P("kitchen_benches_b","vault_mess_bench",41.2,23.0,180),P("kitchen_trolley","vault_trolley",38.0,20.6,0),P("kitchen_paper","vault_paper_stack",42.9,14.55,8,.94),
+    P("surface_crates","vault_crates",7.4,23.2,200),P("surface_suits","vault_suits",.16,19.0,90,prompt="Feel a sleeve",noise="rustle",size=[3.0,1.4,.4],at=[0,1.1,.15],says=["Rain in the creases. Fresh."]),P("surface_locker","vault_locker_row",5.6,23.7,180),
+]
+props=[*more,*basement_stairs(L),*vestibule,*hall,*books,*manager,*booths,*guard,*vault,*breach,*gallery,*stores,*plant,*dorms,*command,*entry,*streets,*sick,*school,*common,*canteen,*surface]
 
 def cage(id,x,z,y,e,r,c=COOL,rep=None,turn=False): return Lt(id,x,z,y-.07,(.12,1.2) if not turn else (1.2,.12),e,r,c,rep=rep)
 lights=[
@@ -440,31 +473,31 @@ lights=[
     Lt("books_glow",-24.5,-4,3.1,e=1.2,r=7,c=WARM,panel=False),Lt("manager_glow",-13.5,-4.4,3.1,e=1.2,r=7,c=GOLD,panel=False),
     Lt("booths_glow",-26,18.65,2.95,e=.65,r=4.6,c=WARM,panel=False,rep=(4,1,5,0)),
     Lt("guard_glow",-4,18,2.95,e=1.1,r=6.5,c=GOLD,panel=False),
-    Lt("foyer_glow",-34,11,2.95,e=.9,r=5.5,c=WARM,panel=False),
+    Lt("foyer_glow",-34,11,2.95,e=1.1,r=6.5,c=WARM,panel=False),
     Lt("boxes_glow",-41.5,8.6,2.95,e=1.0,r=6,c=WARM,panel=False,rep=(1,2,0,4.6)),Lt("boxes_old_glow",-41.5,-1.6,2.95,e=.75,r=5.5,c=GOLD,panel=False,rep=(1,2,0,4.8)),
-    Lt("cage_glow",-41.5,20,2.95,e=.8,r=5.5,c=WARM,panel=False),
+    Lt("cage_glow",-41.5,20,2.95,e=1.1,r=7,c=WARM,panel=False),
     *[Lt(f"gallery_{i}",x,-12.7,2.44,(1.2,.12),.75,5.2,COOL) for i,x in enumerate((-40,-28,-16,-4,8,20,26,38))],
-    cage("water",-40.5,-27,3.4,.6,5.5,rep=(2,2,8.5,6.6)),cage("ration",-21,-24.5,3.0,.6,5.5,rep=(2,2,6.2,5.6)),
-    cage("air",-6,-18,4.6,.95,8,rep=(2,2,8,7)),Lt("power",11,-25.5,4.53,(1.2,.12),1.0,8,COOL,rep=(1,2,0,7)),
-    cage("north",22.6,-26.6,2.7,.55,5,rep=(3,2,8.2,7.8)),Lt("south",30.5,4.3,2.63,(1.2,.12),.6,5,COOL,rep=(2,3,6.7,3.6)),
-    Lt("command_l",14,-8.2,3.13,(1.2,.12),.85,6,COOL,rep=(1,2,0,4)),cage("intake_l",11.5,2.6,2.7,.75,6,rep=(2,1,5,0)),
+    cage("water",-40.5,-27,3.4,.9,6.5,rep=(2,2,8.5,6.6)),cage("ration",-21,-24.5,3.0,.95,6.5,rep=(2,2,6.2,5.6)),
+    cage("air",-6,-18,4.6,1.5,9.5,rep=(2,2,8,7)),Lt("power",11,-25.5,4.53,(1.2,.12),1.5,9.5,COOL,rep=(1,2,0,7)),
+    cage("north",22.6,-26.6,2.7,.8,6,rep=(3,2,8.2,7.8)),Lt("south",30.5,4.3,2.63,(1.2,.12),.8,5.5,COOL,rep=(2,3,6.7,3.6)),
+    Lt("command_l",14,-8.2,3.13,(1.2,.12),1.15,7.5,COOL,rep=(1,2,0,4)),cage("intake_l",11.5,2.6,2.7,.95,7,rep=(2,1,5,0)),
     Lt("b_street_l",21.3,-5,2.44,(.12,1.2),.65,5,COOL,rep=(1,3,0,7)),Lt("a_street_l",26.5,0,2.44,(1.2,.12),.65,5,COOL,rep=(3,1,7.8,0)),
-    Lt("sick_l",26,-6.4,2.63,(1.2,.12),.9,5.5,"#e6f0ea",rep=(2,1,4.4,0)),cage("class_l",37.7,-8.6,2.7,.6,5,rep=(2,2,5,4.6)),
+    Lt("sick_l",26,-6.4,2.63,(1.2,.12),1.15,7,"#e6f0ea",rep=(2,1,4.4,0)),cage("class_l",37.7,-8.6,2.7,.6,5,rep=(2,2,5,4.6)),
     Lt("airlock_l",10.8,11,2.63,(1.2,.12),.75,5,"#ffd87a"),Lt("showers_l",16.7,11,2.63,(1.2,.12),.9,5,"#e6f0ea"),
     cage("rec_l",12.2,17.6,2.7,.7,5.5,WARM,rep=(2,1,4.6,0)),Lt("chapel_l",11.5,23,2.63,(.5,.12),.4,4.5,GOLD),Lt("wash_l",17.5,23.4,2.63,(1.2,.12),.75,4.5,COOL),
-    Lt("canteen_l",24.6,18.4,2.93,(1.2,.12),.6,5.5,COOL,rep=(3,2,3.6,4.6)),Lt("kitchen_l",41,17,2.93,(1.2,.12),.85,6,"#e6f0ea",rep=(1,2,0,4.6)),
+    Lt("canteen_l",24.6,18.4,2.93,(1.2,.12),.75,6,COOL,rep=(3,2,3.6,4.6)),Lt("kitchen_l",41,17,2.93,(1.2,.12),1.1,7,"#e6f0ea",rep=(1,2,0,4.6)),
     cage("surface_l",4,20,5.5,1.1,8.5),
 ]
 if __name__=="__main__":
     basement_vault_props.write()
     basement_floor("basement_vault",2.7,rooms,walls,props,lights)
-    v=lambda name,x,y,z,yaw,pitch=0: {"name":name,"level":L,"at":[x,y,z],"yaw":yaw,**({"pitch":pitch} if pitch else {})}
+    v=lambda name,x,y,z,yaw,pitch=0: {"name":"basement_vault_"+name,"level":L,"at":[x,y,z],"yaw":yaw,"pitch":pitch}
     H=1.67
     views([v("a_vestibule",3.6,H,12.6,25),v("a_shelter_door",-3,H,8,-70),v("b_hall",-9,H,11,90,4),v("b_door",-23.5,H,11.6,95),v("b_tellers",-14,H,9.5,35),v("b_hall_back",-28.8,2.2,15.6,-60,4),v("b_dial",-28.6,1.7,10.6,95),
-        v("b_behind",-10,H,3.2,85,-8),v("c_books",-20,H,.4,35),v("c_manager",-17.6,H,.4,-30),v("c_booths",-9,H,18.4,95),v("c_booth",-24.4,H,21,180,-15),v("c_guard",-1,H,14.8,150),
+        v("b_behind",-10,H,3.2,85,-8),v("c_books",-20,H,.4,35),v("c_manager",-17.6,H,.4,-30),v("c_booths",-9,H,18.4,95),v("c_booth",-24.6,H,21.2,180,-20),v("c_guard",-1,H,14.8,150),
         v("d_foyer",-32,H,9.2,115),v("d_boxes",-38,H,14.8,60),v("d_boxes_old",-38.4,H,5,45),v("d_cage",-38,H,16.8,140),v("d_breach",-41.5,H,1,0),v("d_breach_back",-41.8,H,-12.4,180),
         v("e_gallery",-44.6,H,-12.4,-90),v("e_gallery_b",9,H,-12.6,-90),v("f_water",-28,H,-15.5,55),v("f_ration",-11.4,H,-15.4,60),v("f_air",4.6,H,-15,40,4),v("f_air_desk",-6,H,-19.6,55),v("f_power",7.2,H,-15.6,-30),
-        v("g_dorm",17.4,H,-16.6,-60),v("g_dorm_south",24,H,2.4,-140),v("g_dorm_aisle",30.5,H,2.6,180),v("h_command",19,H,-2,55),v("h_radio",11.4,H,-6,110),v("h_intake",19.4,H,7,50),v("h_airlock",13,H,8.8,130),v("h_showers",19,H,9,130),
+        v("g_dorm",17.4,H,-16.6,-60),v("g_dorm_south",24,H,2.4,-140),v("g_dorm_aisle",30.5,H,2.6,180),v("h_command",19,H,-2,55),v("h_radio",10.6,H,-6.2,60,-8),v("h_intake",19.4,H,7,50),v("h_airlock",13,H,8.8,130),v("h_showers",19,H,9,130),
         v("i_b_street",21.3,H,13,0),v("i_a_street",23.2,H,0,-90),v("i_sick",32,H,-2,50),v("i_class",44.6,H,-2.2,65),v("i_class_board",41.8,H,-6.6,90),
         v("j_rec",19.2,H,20.2,45),v("j_chapel",11,H,21.6,180),v("j_wash",19,H,21.6,150),v("j_canteen",21,H,25,-50),v("j_kitchen",37.2,H,24.4,-45),v("j_surface",7,H,22.6,35,6)],"basement_vault_")
     p=R/"data/views.json"; t=p.read_text()

@@ -11,9 +11,13 @@ extends Prop
 @export var frame := ""
 @export var glow := 0.0
 @export var framed := 0.03
+## Lies face up instead of hanging.
+@export var flat := false
 
 
 func _ready() -> void:
+	if flat:
+		rotate_object_local(Vector3.RIGHT, -PI / 2.0)
 	@warning_ignore("integer_division")
 	var part_at := Vector2(index % across, index / across) / Vector2(across, down)
 	VaultKit.picture(self, file, Rect2(part_at, Vector2.ONE / Vector2(across, down)), Vector2(width, height), Vector3(0, 0, 0.012), glow)

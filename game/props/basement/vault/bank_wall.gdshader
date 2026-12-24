@@ -32,7 +32,7 @@ void fragment() {
 	float low = 1.0 - step(dado - 0.035, up);
 	float skirt = 1.0 - step(0.16, up);
 	ALBEDO = mix(mix(mix(stone, vec3(0.42, 0.27, 0.13), line), green, low), black, skirt);
-	METALLIC = line * 0.85;
+	METALLIC = line * 0.4;
 	ROUGHNESS = mix(0.34, 0.2, low) + joint * 0.3;
 	SPECULAR = 0.5;
 }

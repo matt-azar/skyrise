@@ -1,7 +1,7 @@
 [gd_scene format=4]
 
 [ext_resource type="Material" path="res://art/materials/hotel_velvet_green.tres" id="ext_1"]
-[ext_resource type="Material" path="res://art/materials/hotel_walnut.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/vault_walnut.tres" id="ext_2"]
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(78, 70)

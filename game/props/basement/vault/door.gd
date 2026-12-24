@@ -76,7 +76,7 @@ func _ready() -> void:
 	_build_front(leaf)
 	_build_back(leaf)
 	_bolts = _many(leaf, Blocks.cylinder_mesh(Vector3(0.105, 0.34, 0.105), STEEL), BOLTS)
-	_rods = _many(leaf, Blocks.cylinder_mesh(Vector3(0.05, 0.62, 0.05), "#b9bcc0 r0.22 m1"), RODS)
+	_rods = _many(leaf, Blocks.cylinder_mesh(Vector3(0.05, 0.62, 0.05), "#b9bcc0 r0.24 m0.45"), RODS)
 	_build_bridge()
 	_groan = loop("loop_vault_hinge", Vector3(-1.2, 1.2, 0.6), 0.0, 45.0)
 	_groan.unit_size = 9.0
@@ -371,7 +371,7 @@ func _build_front(leaf: Node3D) -> void:
 	_turned([Vector2(0.11, -0.2), Vector2(0.11, -0.05), Vector2(0.07, -0.03), Vector2(0.05, -0.03)], WHEEL, BRONZE, still, 32)
 	box(Vector3(0.006, 0.026, 0.004), DIAL + Vector3(0, 0.163, 0.004), "#f0ead8 r0.4", still)
 	# A bar to pull it by.
-	tube([Vector3(1.2, 0.36, 0.14), Vector3(1.2, 0.36, 0.3), Vector3(1.2, -0.36, 0.3), Vector3(1.2, -0.36, 0.14)], 0.025, "#b9bcc0 r0.22 m1", still)
+	tube([Vector3(1.2, 0.36, 0.14), Vector3(1.2, 0.36, 0.3), Vector3(1.2, -0.36, 0.3), Vector3(1.2, -0.36, 0.14)], 0.025, "#b9bcc0 r0.24 m0.45", still)
 	BarMesh.merge(still)
 	var name_plate := words("CORN & HARBOR TRUST", 0.062, Vector3(0, 0.82, 0.206), Color("4a321c"), "serif_bold", leaf)
 	name_plate.pixel_size = 0.0011
@@ -394,10 +394,10 @@ func _build_front(leaf: Node3D) -> void:
 	var ring_points: Array[Vector3] = []
 	for i: int in 41:
 		ring_points.append(Vector3(sin(TAU * i / 40.0), cos(TAU * i / 40.0), 0) * 0.3)
-	tube(ring_points, 0.02, "#b9bcc0 r0.22 m1", _wheel)
+	tube(ring_points, 0.02, "#b9bcc0 r0.24 m0.45", _wheel)
 	for i: int in 6:
 		var way := Vector3(sin(TAU * i / 6.0), cos(TAU * i / 6.0), 0)
-		tube([way * 0.04, way * 0.4], 0.013, "#b9bcc0 r0.22 m1", _wheel)
+		tube([way * 0.04, way * 0.4], 0.013, "#b9bcc0 r0.24 m0.45", _wheel)
 		ball(0.028, way * 0.41, BRONZE, _wheel)
 	_turned([Vector2(0.07, -0.03), Vector2(0.075, 0.02), Vector2(0.05, 0.05), Vector2(0, 0.055)], Vector3.ZERO, BRONZE, _wheel, 32)
 	BarMesh.merge(_wheel)
@@ -428,10 +428,10 @@ func _build_back(leaf: Node3D) -> void:
 		var stud := cylinder(0.028, 0.03, Vector3(sin(angle) * 1.17, cos(angle) * 1.17, -0.77), BRONZE, still)
 		stud.rotation.x = PI / 2.0
 	for i: int in 8: # Bars from the bolt ring to the case.
-		var bar := box(Vector3(0.07, 0.3, 0.03), Vector3.ZERO, "#b9bcc0 r0.22 m1", still)
+		var bar := box(Vector3(0.07, 0.3, 0.03), Vector3.ZERO, "#b9bcc0 r0.24 m0.45", still)
 		bar.transform = _spoke(TAU * (i + 0.5) / 8.0, 1.0, -0.775)
 	# The fence that falls into the gates, over the three wheels.
-	box(Vector3(0.68, 0.03, 0.02), Vector3(-0.3, 0.27, -0.79), "#b9bcc0 r0.22 m1", still)
+	box(Vector3(0.68, 0.03, 0.02), Vector3(-0.3, 0.27, -0.79), "#b9bcc0 r0.24 m0.45", still)
 	for i: int in 3:
 		cylinder(0.022, 0.05, Vector3(-0.56 + i * 0.27, 0.08, -0.79), STEEL, still).rotation.x = PI / 2.0
 	BarMesh.merge(still)

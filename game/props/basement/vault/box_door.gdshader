@@ -23,7 +23,7 @@ float ring(vec2 p, vec2 c, float r, float soft) {
 
 void fragment() {
 	ALBEDO = metal;
-	METALLIC = 0.82;
+	METALLIC = 0.35;
 	ROUGHNESS = polish;
 	if (facing.z > 0.5) {
 		vec2 p = at.xy;
