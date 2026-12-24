@@ -48,11 +48,12 @@ func _ready() -> void:
 	art.tube([Vector3(0, 1.67, 0), Vector3(0.0, 3.2, 0.25), Vector3(0.6, 4.75, 1.6)], 0.006, iron, 5)
 	part(art.build(), Vector3.ZERO, _chain)
 	_station = station("Take hold of the lightning rod's links", "[Space]  Hold on      [Esc]  Let go", Vector3(0.24, 1.0, 0.24), Vector3(0, 1.2, 0), Vector3(-0.35, 1.6, -0.75), Vector3(1.6, 2.6, 5.0))
+	MobyMastheadKit.turn_front(_station)
 	_station.pressed.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseMotion:
 			var by := (event as InputEventMouseMotion).screen_relative * -0.0016 * Settings.mouse_sensitivity
-			_station.view.rotation = Vector3(clampf(_station.view.rotation.x + by.y, -0.7, 0.9), clampf(_station.view.rotation.y + by.x, PI - 1.4, PI + 1.4), 0))
-	_station.began.connect(func() -> void: _station.view.rotation = Vector3(0.2, PI + 0.25, 0))
+			_station.view.rotation = Vector3(clampf(_station.view.rotation.x + by.y, -0.7, 0.9), clampf(_station.view.rotation.y + by.x, -1.4, 1.4), 0))
+	_station.began.connect(func() -> void: _station.view.rotation = Vector3(0.2, 0.25, 0))
 	_station.finished.connect(func() -> void: held = 0.0)
 	_hum = loop("loop_moby_masthead_corpusants", Vector3(2, 2.5, 3), -60.0, 34.0)
 	_voice = Voice.add_to(self, Vector3(3, -2, 5), 0.0)

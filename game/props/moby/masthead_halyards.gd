@@ -69,6 +69,7 @@ func _ready() -> void:
 	MobyMastheadKit.coil(heap, Vector3.ZERO, 0.17, 5, "#a08a62 r0.95")
 	_tail = part(heap.build(), Vector3(0.34, 0.01, -0.12))
 	_station = station("Haul on the halyard", HINT, Vector3(0.4, 0.9, 0.3), Vector3(0, 1.15, 0.0), Vector3(0.0, 1.62, -0.72), Vector3(-1.6, 1.75, 5.0))
+	MobyMastheadKit.turn_front(_station)
 	_station.began.connect(_begin)
 	_station.finished.connect(_finish)
 	_station.pressed.connect(_pressed)

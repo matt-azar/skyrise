@@ -93,3 +93,11 @@ static func coil(art: BowlingAssembly, at: Vector3, radius: float, turns: int, m
 		var layer := float(i) / steps
 		path.append(at + turn * Vector3(cos(a) * radius * (1.0 - 0.12 * sin(a * 0.37)), layer * 0.028 * turns * 0.6, sin(a) * radius * (1.0 - 0.1 * layer)))
 	art.tube(path, 0.011, material, 6)
+
+
+## Turns a station's front to -Z, for things used from the gallery's side of the rail. Its
+## camera stays where it was.
+static func turn_front(station: PropStation) -> void:
+	var half := Basis(Vector3.UP, PI)
+	station.basis = half
+	station.view.transform = Transform3D(half.inverse()) * station.view.transform

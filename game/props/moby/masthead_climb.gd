@@ -76,6 +76,8 @@ func _add(id: StringName, prompt: String, hint: String, space: Vector3, at: Vect
 	var made := MobyMastheadPerch.make(self, prompt, hint, space, at, _eyes)
 	made.name = String(id).to_pascal_case()
 	made.turn_limit = Vector2(172, 80)
+	if String(id).begins_with("south"): # Its front is where people stand.
+		made.rotation.y = PI
 	made.began.connect(_begin.bind(id))
 	made.finished.connect(_finish)
 	made.pressed.connect(_pressed)

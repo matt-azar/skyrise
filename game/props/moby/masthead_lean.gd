@@ -12,6 +12,7 @@ var _time := 0.0
 func _ready() -> void:
 	_mount = pivot(Vector3(0, 1.42, 0.12))
 	perch = MobyMastheadPerch.make(self, "Lean on the rail", "[Mouse]  Look about      [Esc]  Straighten up", Vector3(0.9, 0.22, 0.2), Vector3(0, 1.02, 0), _mount)
+	perch.rotation.y = PI
 	perch.turn_limit = Vector2(80, 62)
 	perch.began.connect(func() -> void:
 		_time = 0.0
