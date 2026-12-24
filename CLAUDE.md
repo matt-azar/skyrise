@@ -201,6 +201,14 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Things change only unwatched: use `when_unseen`. It counts the gallery's window and the capsule's as places to be seen through.
 - The floor is an homage. Use no names, pictures, words or recordings from the film, and don't name it in the game.
 
+## Haunted house
+
+- The Merrow House, levels 65 to 68, one floor with four storeys. `tools/floors/haunted_house.py` lays out its rooms, walls and stairs, and `tools/floors/haunted/<area>.py` what stands in them. Edit those, not the JSON, then run `python3 tools/floors/haunted_house.py` and `scripts/generate`. Scripts are in `game/props/haunted/<area>/`.
+- `HauntedHouse.of(node)` joins the areas: `memory`, `tell(&"bell")` and `news`, `player_place()`, and `rest("pip")`, which lays a spirit to rest. The spirits and their hints are in `data/haunted.json`. When all seven rest and the hall's candles are lit, the wake begins.
+- `HauntedGhost.add_to(...)` is a ghost, with a `pose`. Things there move only unwatched.
+- Props extend `HauntedProp`, and use `HauntedShapes` instead of `Shapes`: it builds round shapes faster and shares equal ones. Never change a mesh it returns.
+- Pictures are `haunted_house_picture` with a `work`, hung by the list in `tools/floors/haunted/house.py`. `tools/assets/haunted_papers.py` draws the wallpapers, and sounds are made in `tools/audio/haunted_<area>.py`.
+
 ## Checking
 
 - Run `scripts/test` after every change. It takes about 20 seconds and tests real walking, riding, saving and reachability of every room.

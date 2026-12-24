@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from b027944b9f2dcea375eb16a047c176ba as 31e9bb3d0896a7175473d26a98b1664f
+; built from 3f2ee00d83e73981012fb989c5586912 as 7a59b169267efb321dc25e611f5a4074
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/haunted_boards.tres" id="ext_2"]
@@ -14063,7 +14063,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 8, -11.25)
 
 [node name="CorridorRoomsChanging" parent="Props" unique_id=1251765563 instance=ExtResource("ext_134")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 8, -7.5)
-script = null
 
 [node name="CorridorRoomsRedRug" parent="Props" unique_id=693159141 instance=ExtResource("ext_138")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 8, -11.3)
@@ -14751,61 +14750,35 @@ work = "print_fire_mark"
 long = 0.42
 
 [node name="HousePictureNotice" parent="Props" unique_id=1354498186 instance=ExtResource("ext_236")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 5.75, 7.577)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 5.75, 7.577)
 long = 0.56
 
-[node name="HousePictureBlock" parent="Props" unique_id=547302995 instance=ExtResource("ext_236")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 5.7, 7.577)
-work = "print_block"
-long = 0.6
-frame = "walnut"
-
-[node name="HousePicturePutnam" parent="Props" unique_id=1439889885 instance=ExtResource("ext_236")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.923, 6.4, 10.75)
-work = "putnam"
-long = 0.72
-frame = "gilt"
-follows = true
-
-[node name="HousePictureJohnston" parent="Props" unique_id=589078299 instance=ExtResource("ext_236")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.923, 7.05, 12.1)
-work = "johnston"
-frame = "gilt"
-
 [node name="HousePictureLady1861" parent="Props" unique_id=1027484034 instance=ExtResource("ext_236")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.923, 5.75, 9.3)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.923, 5.75, 14.2)
 work = "lady_1861"
 long = 0.85
 frame = "gilt"
 follows = true
 
 [node name="HousePictureMemorialWalter" parent="Props" unique_id=1803280077 instance=ExtResource("ext_236")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.923, 5.75, 13.4)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.923, 6.5, 13.4)
 work = "memorial_walter"
 long = 0.42
 frame = "oval"
 
-[node name="HousePictureBreyer" parent="Props" unique_id=887909681 instance=ExtResource("ext_236")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.077, 5.75, 12.4)
-work = "breyer"
-long = 0.95
-frame = "gilt"
-tilt = 2.5
-follows = true
-
 [node name="HousePictureSeance" parent="Props" unique_id=1537638583 instance=ExtResource("ext_236")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 5.75, 7.577)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.9, 5.75, 7.577)
 work = "print_seance"
 long = 0.62
 
 [node name="HousePictureViolin" parent="Props" unique_id=1660289593 instance=ExtResource("ext_236")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.6, 5.75, 5.077)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.1, 5.75, 5.077)
 work = "violin"
 long = 0.95
 frame = "walnut"
 
 [node name="HousePictureCameronJulia" parent="Props" unique_id=2022997058 instance=ExtResource("ext_236")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.077, 5.75, 8.8)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.077, 6.25, 9)
 work = "cameron_julia"
 long = 0.55
 follows = true
@@ -14818,18 +14791,18 @@ frame = "oval"
 follows = true
 
 [node name="HousePictureVanitas" parent="Props" unique_id=788100158 instance=ExtResource("ext_236")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6, 5.75, -4.923)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.4, 5.75, -4.923)
 work = "vanitas"
 long = 0.85
 
 [node name="HousePictureWritingMaster" parent="Props" unique_id=201703672 instance=ExtResource("ext_236")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -16.6, 5.75, 4.923)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -16.9, 5.75, 4.923)
 work = "writing_master"
 long = 0.95
 frame = "gilt"
 
 [node name="HousePicturePrices" parent="Props" unique_id=1435924974 instance=ExtResource("ext_236")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15.4, 5.75, -5.077)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.2, 5.75, -5.077)
 work = "print_prices"
 long = 0.75
 
@@ -14862,18 +14835,18 @@ work = "strangler"
 long = 0.65
 
 [node name="HousePictureHaunting" parent="Props" unique_id=859639910 instance=ExtResource("ext_236")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.077, 5.75, -3.4)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.077, 5.75, -4.2)
 work = "haunting"
 long = 0.6
 
 [node name="HousePictureHeron" parent="Props" unique_id=554170628 instance=ExtResource("ext_236")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 5.75, 7.577)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 5.75, 7.577)
 work = "heron"
 long = 0.95
 frame = "gilt"
 
 [node name="HousePictureAmazone" parent="Props" unique_id=2039373875 instance=ExtResource("ext_236")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.077, 5.75, 11.6)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.077, 5.75, 14.1)
 work = "amazone"
 long = 0.95
 frame = "gilt"
@@ -14886,13 +14859,13 @@ long = 0.95
 frame = "walnut"
 
 [node name="HousePictureNorthCape" parent="Props" unique_id=1736798924 instance=ExtResource("ext_236")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17, 5.75, -5.077)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.5, 5.75, -5.077)
 work = "north_cape"
 long = 0.75
 frame = "walnut"
 
 [node name="HousePictureCurfew" parent="Props" unique_id=931049332 instance=ExtResource("ext_236")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.2, 5.75, 4.923)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.2, 6.5, 4.923)
 work = "curfew"
 long = 0.5
 frame = "walnut"
@@ -14903,61 +14876,56 @@ work = "moths"
 long = 0.6
 
 [node name="HousePictureOvalGentleman" parent="Props" unique_id=962155797 instance=ExtResource("ext_236")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 9.75, 7.577)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 10.5, 7.577)
 work = "oval_gentleman"
 long = 0.42
 frame = "oval"
 follows = true
 
 [node name="HousePictureSibylle" parent="Props" unique_id=1508082268 instance=ExtResource("ext_236")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 9.75, 7.577)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 9.75, 7.577)
 work = "sibylle"
 long = 0.55
 frame = "gilt"
 
 [node name="HousePictureMilkel" parent="Props" unique_id=1307962022 instance=ExtResource("ext_236")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 9.75, 7.577)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.9, 9.75, 7.577)
 work = "milkel"
 frame = "gilt"
 
 [node name="HousePicturePronoia" parent="Props" unique_id=148405376 instance=ExtResource("ext_236")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.077, 9.75, 11.9)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.077, 9.75, 13.5)
 work = "pronoia"
 long = 0.95
 frame = "gilt"
 
 [node name="HousePictureGirlGrapes" parent="Props" unique_id=1334152120 instance=ExtResource("ext_236")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.4, 9.75, 5.077)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.7, 9.75, 5.077)
 work = "girl_grapes"
 long = 0.85
 frame = "walnut"
 
 [node name="HousePictureCard" parent="Props" unique_id=16608994 instance=ExtResource("ext_236")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.077, 9.75, 9.9)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.077, 9.75, 9.5)
 work = "print_card"
 long = 0.42
 
-[node name="HousePictureShip" parent="Props" unique_id=17191324 instance=ExtResource("ext_236")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.077, 9.75, -2)
-work = "ship"
-long = 0.7
-
 [node name="HousePictureOldLady" parent="Props" unique_id=755326321 instance=ExtResource("ext_236")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 9.7, -7.423)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.7, 9.7, -7.423)
 work = "old_lady"
 long = 0.9
 frame = "gilt"
 follows = true
 
 [node name="HousePicturePhoenix" parent="Props" unique_id=1904210595 instance=ExtResource("ext_236")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.7, -7.423)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 9.7, -7.423)
 work = "phoenix"
 frame = "gilt"
 tilt = 2.0
 follows = true
 
 [node name="HousePictureSignora" parent="Props" unique_id=1513620027 instance=ExtResource("ext_236")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 9.7, -7.423)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 9.7, -7.423)
 work = "signora"
 long = 0.85
 frame = "gilt"
@@ -14969,7 +14937,7 @@ work = "owls"
 long = 0.6
 
 [node name="HousePictureGargoyle" parent="Props" unique_id=1064999938 instance=ExtResource("ext_236")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.6, 9.7, -5.077)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.5, 9.7, -5.077)
 work = "gargoyle"
 long = 0.6
 tilt = -2.5
@@ -14978,12 +14946,6 @@ tilt = -2.5
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.6, 9.7, -5.077)
 work = "raven"
 long = 0.65
-
-[node name="HousePictureMoonlightTryon" parent="Props" unique_id=1641849685 instance=ExtResource("ext_236")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.077, 9.75, -11.6)
-work = "moonlight_tryon"
-long = 0.85
-frame = "walnut"
 
 [node name="HousePictureSleepOfReason" parent="Props" unique_id=689992478 instance=ExtResource("ext_236")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2, 9.75, -7.577)
@@ -15007,7 +14969,7 @@ long = 0.7
 frame = "gilt"
 
 [node name="HousePictureCameronElaine" parent="Props" unique_id=2127648443 instance=ExtResource("ext_236")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.777, 9.75, -11)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.777, 9.75, -10.6)
 work = "cameron_elaine"
 long = 0.6
 frame = "walnut"
@@ -15019,20 +14981,20 @@ long = 0.85
 frame = "walnut"
 
 [node name="HousePictureOvalGirl" parent="Props" unique_id=1252840520 instance=ExtResource("ext_236")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 9.75, 5.077)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2, 10.5, 5.077)
 work = "oval_girl"
 long = 0.42
 frame = "oval"
 follows = true
 
 [node name="HousePictureThinker" parent="Props" unique_id=620836029 instance=ExtResource("ext_236")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 9.75, 7.577)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 9.75, 7.577)
 work = "thinker"
 long = 0.95
 frame = "walnut"
 
 [node name="HousePictureGalvanic" parent="Props" unique_id=847461197 instance=ExtResource("ext_236")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.077, 1.75, 8.8)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.077, 2.25, 8.8)
 work = "print_galvanic"
 long = 0.72
 
@@ -18451,10 +18413,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 9.3938)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 13.0312)
 
 [node name="UnderRespondN0" parent="Props" unique_id=474944159 instance=ExtResource("ext_732")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 7.575)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 7.675)
 
 [node name="UnderRespondS0" parent="Props" unique_id=474944324 instance=ExtResource("ext_732")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 14.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 14.75)
 
 [node name="UnderColumn1" parent="Props" unique_id=313363653 instance=ExtResource("ext_691")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 11.2125)
@@ -18466,10 +18428,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 9.3938)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 13.0312)
 
 [node name="UnderRespondN1" parent="Props" unique_id=474944160 instance=ExtResource("ext_732")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 7.575)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 7.675)
 
 [node name="UnderRespondS1" parent="Props" unique_id=474944325 instance=ExtResource("ext_732")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 14.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 14.75)
 
 [node name="UnderColumn2" parent="Props" unique_id=313363654 instance=ExtResource("ext_691")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 11.2125)
@@ -18481,10 +18443,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 9.3938)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 13.0312)
 
 [node name="UnderRespondN2" parent="Props" unique_id=474944161 instance=ExtResource("ext_732")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 7.575)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 7.675)
 
 [node name="UnderRespondS2" parent="Props" unique_id=474944326 instance=ExtResource("ext_732")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 14.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 14.75)
 
 [node name="UnderColumn3" parent="Props" unique_id=313363655 instance=ExtResource("ext_691")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 11.2125)
@@ -18496,16 +18458,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 9.3938)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 13.0312)
 
 [node name="UnderRespondN3" parent="Props" unique_id=474944162 instance=ExtResource("ext_732")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 7.575)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 7.675)
 
 [node name="UnderRespondS3" parent="Props" unique_id=474944327 instance=ExtResource("ext_732")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 14.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 14.75)
 
 [node name="UnderRespondW" parent="Props" unique_id=1315897496 instance=ExtResource("ext_732")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.925, 0, 11.2125)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.825, 0, 11.2125)
 
 [node name="UnderRespondE" parent="Props" unique_id=1315897478 instance=ExtResource("ext_732")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.925, 0, 11.2125)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.825, 0, 11.2125)
 
 [node name="UnderTombAmbrose" parent="Props" unique_id=564237921 instance=ExtResource("ext_738")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10.25, 0, 14.85)

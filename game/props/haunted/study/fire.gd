@@ -18,8 +18,9 @@ func _ready() -> void:
 		var sheet := QuadMesh.new()
 		sheet.size = Vector2(0.6 - i * 0.1, 0.5)
 		var look := ShaderMaterial.new()
-		look.shader = load("res://game/props/hotel/library_flame.gdshader") as Shader
+		look.shader = load("res://game/props/hotel/hearth_flame.gdshader") as Shader
 		look.set_shader_parameter(&"seed", i * 5.7 + 2.0)
+		look.set_shader_parameter(&"tongues", 6.0 - i)
 		sheet.material = look
 		var flame := part(sheet, Vector3((i - 1) * 0.09, 0.52, -0.02 + i * 0.045))
 		flame.rotation.y = (i - 1) * 0.35

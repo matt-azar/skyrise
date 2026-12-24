@@ -134,7 +134,7 @@ func test_haunted_house_pictures() -> void:
 	for picture: HauntedPicture in hung:
 		check(labels.has(picture.work), picture.work + " has no label")
 		check(not picture.follows or picture._watching != null, picture.work + " has no eyes to follow with")
-	var crooked := _prop("HousePictureBreyer") as HauntedPicture
+	var crooked := _prop("HousePictureAmazone") as HauntedPicture
 	(crooked.get_node(^"Station") as PropStation).use(game.player)
 	check(crooked.straight, "it still hangs crooked")
 	await press(&"leave")

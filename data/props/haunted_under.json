@@ -25,7 +25,7 @@
       {"size": [0.05, 0.02, 0.05], "at": [-0.3118, 1.5, 0.18], "material": "haunted_iron", "solid": false, "shape": "cylinder"}
     ]},
     "haunted_under_respond": {"merge": true, "boxes": [
-      {"size": [0.46, 1.96, 0.46], "at": [0, 0, 0], "material": "haunted_under_carved", "solid": false, "shape": "lathe", "points": [[0, 0], [0.21, 0], [0.21, 0.12], [0.17, 0.2], [0.13, 0.26], [0.125, 1.62], [0.15, 1.65], [0.14, 1.7], [0.22, 1.84], [0.23, 1.96], [0, 1.96]], "sides": 16},
+      {"size": [0.34, 1.96, 0.34], "at": [0, 0, 0], "material": "haunted_under_carved", "solid": false, "shape": "lathe", "points": [[0, 0], [0.16, 0], [0.16, 0.12], [0.135, 0.2], [0.105, 0.26], [0.1, 1.62], [0.12, 1.65], [0.115, 1.7], [0.165, 1.84], [0.17, 1.96], [0, 1.96]], "sides": 16},
       {"size": [0.3, 1.9, 0.3], "at": [0, 0, 0], "material": "none"}
     ]},
     "haunted_under_arch_z": {"merge": true, "boxes": [

@@ -49,7 +49,7 @@ def column():
 
 def respond():
     """Half a column against a wall."""
-    turn = [[0, 0], [0.21, 0], [0.21, 0.12], [0.17, 0.2], [0.13, 0.26], [0.125, 1.62], [0.15, 1.65], [0.14, 1.7], [0.22, 1.84], [0.23, 1.96], [0, 1.96]]
+    turn = [[0, 0], [0.16, 0], [0.16, 0.12], [0.135, 0.2], [0.105, 0.26], [0.1, 1.62], [0.12, 1.65], [0.115, 1.7], [0.165, 1.84], [0.17, 1.96], [0, 1.96]]
     return prop([lathe(turn, 0, 0, 0, CARVED, sides=16), hit(0.3, 1.9, 0.3, 0, 0, 0)], merge=True)
 
 
@@ -220,8 +220,8 @@ for i, x in enumerate(BAYS):
 for i, x in enumerate(LINES):
     PLACED += [P(f"under_column_{i}", "haunted_under_column", x, MIDDLE),
                P(f"under_arch_n{i}", "haunted_under_arch_z", x, NORTH + DEEP / 2), P(f"under_arch_s{i}", "haunted_under_arch_z", x, MIDDLE + DEEP / 2),
-               P(f"under_respond_n{i}", "haunted_under_respond", x, NORTH), P(f"under_respond_s{i}", "haunted_under_respond", x, SOUTH)]
-PLACED += [P("under_respond_w", "haunted_under_respond", -11.925, MIDDLE), P("under_respond_e", "haunted_under_respond", 11.925, MIDDLE)]
+               P(f"under_respond_n{i}", "haunted_under_respond", x, NORTH + 0.1), P(f"under_respond_s{i}", "haunted_under_respond", x, SOUTH - 0.1)]
+PLACED += [P("under_respond_w", "haunted_under_respond", -11.825, MIDDLE), P("under_respond_e", "haunted_under_respond", 11.825, MIDDLE)]
 for who, x in (("ambrose", -10.25), ("odile", -8.3), ("finch", -5.8), ("tansy", -3.85), ("pip", 3.85), ("visitor", 8.3)):
     PLACED.append(P(f"under_tomb_{who}", "haunted_under_tomb", x, SOUTH, 180, who=who))
 TOP = dict(words_at=[0, 0.545, 0.401], letter=0.085, wide=1.16, lid=[0.35, 0.98, 0.32])
