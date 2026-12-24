@@ -68,20 +68,20 @@ def house(who, siding, flip):
         outer(k + "front", (F, N), (F, S), hall, (1, 0), front(s), s, ends=(0.08, 0))
         side = [window("side", 2.2)] + ([door("back_door", 6.3)] if not s else [])
         outer(k + "side", (F, N), (B, N), cream if s else cream, (0, -1), side if not s else [window("side", 6.3, sill=0.7, h=1.3)], s, ends=(0, 0.08))
-        made_walls.extend(on(s, wall(n(k + "far"), spot(F, S - 0.05), spot(B, S - 0.05), hall, [door("unmarked", 7.85, 0.85, 2.05)] if s and not flip else None, thickness=0.1, height=UP if s else 2.6)))
+        made_walls.extend(on(s, wall(n(k + "far"), spot(F, S - 0.05), spot(B, S - 0.05), hall, [door("unmarked", 7.75, 1.0, 2.05)] if s and not flip else None, thickness=0.1, height=UP if s else 2.6)))
     outer("back", (B, S), (B, N), cream, (-1, 0))
     outer("up_back", (B, S), (B, N), blue, (-1, 0), [window("view", 7.9, 1.4, 0.8, 1.25)], 1)
     # Downstairs.
     inner("hall_north", (F, 7.35), (B, 7.35), hall, [gap("to_living", 1.5, 1.3, 2.15), gap("to_kitchen", 6.9, 1.0, 2.15)])
-    inner("hall_south", (F, 9.65), (B, 9.65), hall, [gap("to_dining", 0.72, 0.95, 2.15), door("bath_door", 7.3, 0.8, 2.05)])
+    inner("hall_south", (F, 9.65), (B, 9.65), hall, [gap("to_dining", 0.75, 0.95, 2.15), door("bath_door", 7.25, 0.95, 2.05)])
     inner("kitchen_wall", (-15.3, N), (-15.3, 7.35), cream, [gap("to_living", 2.1, 1.5, 2.15)])
     inner("bath_wall", (-15.3, 9.65), (-15.3, S), cream)
     # Upstairs.
-    inner("up_hall_north", (F, 7.35), (B, 7.35), hall, [door("bed_front_door", 1.75, 0.85, 2.05), door("bed_back_door", 7.2, 0.85, 2.05)], 1)
-    inner("up_hall_south", (F, 9.65), (B, 9.65), hall, [door("bed_side_door", 0.68, 0.8, 2.05), gap("passage", 7.85, 0.95, 2.15)], 1)
+    inner("up_hall_north", (F, 7.35), (B, 7.35), hall, [door("bed_front_door", 1.75, 0.95, 2.05), door("bed_back_door", 7.25, 0.95, 2.05)], 1)
+    inner("up_hall_south", (F, 9.65), (B, 9.65), hall, [door("bed_side_door", 0.75, 0.95, 2.05), gap("passage", 7.75, 0.95, 2.15)], 1)
     inner("up_bed_wall", (-15.3, N), (-15.3, 7.35), "suburb_wall_star", None, 1)
     inner("up_bath_wall", (-15.3, 9.65), (-15.3, S), sprig, None, 1)
-    inner("up_passage_wall", (-18.2, 9.65), (-18.2, S), hall, [door("up_bath_door", 1.9, 0.8, 2.05)], 1)
+    inner("up_passage_wall", (-18.03, S), (-18.03, 9.65), hall, [door("up_bath_door", 1.9, 0.95, 2.05)], 1)
 
     c = "suburb_ceiling"
     made_rooms += [
@@ -90,7 +90,7 @@ def house(who, siding, flip):
         room(n("bath"), rect(B, 9.65, -15.3, S), "suburb_tile_floor", c)]
     made_rooms += on(1, room(n("bed_front"), rect(-15.3, N, F, 7.35), "suburb_carpet_up", c, UP), room(n("bed_back"), rect(B, N, -15.3, 7.35), "suburb_carpet_up", c, UP),
         room(n("up_hall"), rect(B, 7.35, F, 9.65), "suburb_carpet_up", c, UP), room(n("bed_side"), rect(-15.3, 9.65, F, S), "suburb_carpet_up", c, UP),
-        room(n("up_bath"), rect(-18.2, 9.65, -15.3, S), "suburb_tile_floor", c, UP), room(n("passage"), rect(B, 9.65, -18.2, S), "suburb_carpet_up", c, UP))
+        room(n("up_bath"), rect(-18.03, 9.65, -15.3, S), "suburb_tile_floor", c, UP), room(n("passage"), rect(B, 9.65, -18.03, S), "suburb_carpet_up", c, UP))
     rooms.extend(made_rooms)
     walls.extend(made_walls)
     wells.append(well(n("well"), rect(-16.85, 8.68, -12.2, 9.6), 0, 1, TRIM))
@@ -111,20 +111,20 @@ hall, cream = "suburb_wall_hall", "suburb_wall"
 walls += [
     wall("shaft_west", [-1.95, -2.2], [-1.95, 1.3], "suburb_wall", thickness=0.1, height=2.6), wall("shaft_east", [1.95, -2.2], [1.95, 1.3], "suburb_wall", thickness=0.1, height=2.6),
     wall("shaft_north", [-2, -2.2], [2, -2.2], "suburb_wall", thickness=0.1, height=2.6),
-    wall("four_front", [-2.04, 1.3], [7.24, 1.3], BLUE, [gap("elevator", 2.04, 1.2, 2.2), window("sales_window", 4.24, 0.9, 0.8, 1.3), gap("sales_door", 6.04, 0.95, 2.1)], thickness=0.2, height=2.9),
-    wall("four_front_in", [2, 1.17], [7.2, 1.17], cream, [hole("sales_window", 2.2, 0.9, 1.3, 0.8), door("sales_door", 4.0, 0.95, 2.1)], thickness=0.06, height=2.6),
+    wall("four_front", [-2.04, 1.3], [7.24, 1.3], BLUE, [gap("elevator", 2.04, 1.2, 2.2), window("sales_window", 4.79, 0.9, 0.8, 1.3), gap("sales_door", 6.04, 0.95, 2.1)], thickness=0.2, height=2.9),
+    wall("four_front_in", [2, 1.17], [7.2, 1.17], cream, [hole("sales_window", 0.75, 0.9, 1.3, 0.8), door("sales_door", 2.0, 0.95, 2.1)], thickness=0.06, height=2.6),
     *ext("four_east", [7.2, 1.3], [7.2, -4.6], BLUE, cream, (1, 0), ends=(0.1, 0.08)),
     *ext("four_back", [7.2, -4.6], [-2, -4.6], BLUE, cream, (0, -1), [window("sales_back", 2.6, 1.6, 0.9, 1.2)]),
     # The garage.
     *ext("garage_front", [-7.2, 1.3], [-2.05, 1.3], BLUE, PLY, (0, 1), [gap("garage_door", 2.6, 2.7, 2.2)], (2.9, 2.7), ends=(0.08, 0)),
     *ext("garage_west", [-7.2, -4.6], [-7.2, 1.3], BLUE, PLY, (-1, 0), [window("garage_window", 3.0, 0.9, 1.1, 0.8)], (2.9, 2.7)),
     *ext("garage_back", [-2.05, -4.6], [-7.2, -4.6], BLUE, PLY, (0, -1), [door("garage_back_door", 3.9)], (2.9, 2.7)),
-    wall("garage_inner", [-2.05, -4.6], [-2.05, 1.2], cream, [door("garage_way", 1.2, 0.9, 2.05)], thickness=0.1, height=2.7),
+    wall("garage_inner", [-2.05, -4.6], [-2.05, 1.2], cream, [door("garage_way", 1.1, 0.95, 2.05)], thickness=0.1, height=2.7),
     # Upstairs.
     *on(1, wall("up_shaft_west", [-1.95, -2.2], [-1.95, 1.3], cream, thickness=0.1, height=UP), wall("up_shaft_east", [1.95, -2.2], [1.95, 1.3], cream, thickness=0.1, height=UP),
         wall("up_shaft_north", [-2, -2.2], [2, -2.2], cream, thickness=0.1, height=UP),
         wall("up_four_front", [-1.98, 1.3], [7.1, 1.3], hall, [gap("elevator", 1.98, 1.2, 2.2), gap("design_way", 5.5, 1.1, 2.1), gap("stair_way", 8.58, 0.9, 2.1)], thickness=0.2, height=UP),
-        wall("up_stair_wall", [6.05, -3.7], [6.05, 1.2], cream, thickness=0.1, height=UP)),
+        wall("up_stair_wall", [6.05, -3.4], [6.05, 1.2], cream, thickness=0.1, height=UP)),
     *ext("up_four_east", [7.2, 2.9], [7.2, -4.6], BLUE, cream, (1, 0), [window("porch_side", 0.8, 0.9, 0.7, 1.3)], (2.55, UP), 1, ends=(0.08, 0.08)),
     *ext("up_four_back", [7.2, -4.6], [-2, -4.6], BLUE, cream, (0, -1), [window("design_back", 2.6, 1.6, 0.7, 1.3)], (2.55, UP), 1),
     *ext("up_four_west", [-2, -4.6], [-2, 2.9], BLUE, cream, (-1, 0), [window("porch_side", 6.7, 0.9, 0.7, 1.3)], (2.55, UP), 1, ends=(0.08, 0.08)),
@@ -142,11 +142,11 @@ rooms += [
     room("east_yard", [7.2, -15, 20, -4.6], "suburb_ground", "none", 7.7), room("east_side", [11, -4.6, 20, 3.6], "suburb_ground", "none", 7.7),
     *on(1, room("sunporch", [-2, 1.3, 7.2, 2.9], "suburb_carpet_up", "suburb_beadboard", UP), room("design", [2, -4.6, 7.2, 1.3], "suburb_carpet_up", "suburb_ceiling", UP),
         room("samples", [-2, -4.6, 2, -2.2], "suburb_carpet_up", "suburb_ceiling", UP),
-        room("behind_the_sky", [-20, 13.6, 20, 15], "suburb_deck", "#1b1b1d r0.9", 4.6)),
+        room("in_the_wall", [-19.3, 13.4, -18.2, 13.6], "suburb_deck", PLY, 2.4), room("behind_the_sky", [-20, 13.6, 20, 15], "suburb_deck", "#1b1b1d r0.9", 4.6)),
 ]
-wells.append(well("four_well", [6.15, -3.65, 7.1, 1.15], 0, 1, TRIM))
-flights.append(stairs("four_stairs", 6.63, -3.6, 180, 0.9, LIFT, 4.7, "suburb_oak", runner="suburb_carpet_up", rail=TRIM, rails="right"))
-guard += on(1, rail("four_rail", [6.1, -3.7], [7.1, -3.7], TRIM))
+wells.append(well("four_well", [6.15, -3.35, 7.1, 1.15], 0, 1, TRIM))
+flights.append(stairs("four_stairs", 6.63, -3.3, 180, 0.9, LIFT, 4.4, "suburb_oak", runner="suburb_carpet_up", rail=TRIM, rails="right"))
+guard += on(1, rail("four_rail", [6.1, -3.4], [7.1, -3.4], TRIM))
 
 # The outside of the building. Only one window in it is ever seen through.
 walls += [
@@ -155,7 +155,7 @@ walls += [
     wall("facade_east", [20, -15], [20, 15], "metal_dark", thickness=0.3, height=7.7),
     # The boards the sky is painted on. The paint itself is a prop, seen only from the street.
     wall("sky_boards", [-19.9, 13.62], [19.9, 13.62], PLY, thickness=0.08, height=2.9),
-    {**wall("sky_boards_up", [-19.9, 13.62], [19.9, 13.62], PLY, [gap("unmarked", 1.05, 0.85, 2.05), hole("knothole_west", 13.4, 0.24, 0.2, 1.52), hole("knothole", 19.55, 0.26, 0.2, 1.5), hole("knothole_east", 27.0, 0.24, 0.2, 1.52)], thickness=0.08, height=4.7), "storey": 1},
+    {**wall("sky_boards_up", [-19.9, 13.62], [19.9, 13.62], PLY, [gap("unmarked", 1.15, 1.0, 2.05), hole("knothole_west", 13.4, 0.24, 0.2, 1.52), hole("knothole", 19.55, 0.26, 0.2, 1.5), hole("knothole_east", 27.0, 0.24, 0.2, 1.52)], thickness=0.08, height=4.7), "storey": 1},
 ]
 
 house("w", "suburb_siding_butter", False)
@@ -175,6 +175,6 @@ def view(name, level, x, z, yaw, pitch=-4, y=1.67, **more):
 
 
 views([
-    view("arrival", 70, 0, 1.6, 180, 3), view("street", 70, 6.4, 12.4, 38, 4), view("phase_two", 70, -18.6, -8.1, -88, 2),
-    view("living", 70, -11.6, 6.9, 62, -8), view("kitchen", 70, -15.6, 4.2, 128, -14), view("behind_the_sky", 71, 14, 14.3, 88, 0),
+    view("arrival", 70, 0, 1.6, 180, 3), view("street", 70, 3.4, 12.2, 22, 4), view("phase_two", 70, -18.6, -8.1, -88, 2),
+    view("living", 70, -11.6, 6.9, 62, -8), view("kitchen", 70, -15.6, 7.0, 55, -12), view("behind_the_sky", 71, 14, 14.3, 88, 0),
 ], "suburb_")

@@ -13,9 +13,6 @@
     "suburb_tree": {"script": "res://game/props/suburb/tree.gd", "boxes": [
       {"size": [0.24, 2, 0.24], "at": [0, 0, 0], "material": "none"}
     ]},
-    "suburb_hedge": {"script": "res://game/props/suburb/tree.gd", "boxes": [
-      {"size": [2.4, 0.8, 0.6], "at": [0, 0, 0], "material": "none"}
-    ]},
     "suburb_shrub": {"script": "res://game/props/suburb/tree.gd", "boxes": [
     ]},
     "suburb_house_butter": {"merge": true, "boxes": [
@@ -483,12 +480,12 @@
       {"size": [0.2, 0.09, 0.2], "at": [7.12, 2.51, 2.82], "material": "#f3f0e7 r0.5", "solid": false},
       {"size": [0.6, 0.3, 0.04], "at": [7.06, 2.3, 2.82], "material": "#f3f0e7 r0.5", "solid": false, "shape": "prism", "points": [[-0.3, 0.3], [0, 0], [0, 0.3]]},
       {"size": [0.6, 0.3, 0.04], "at": [7.18, 2.3, 2.82], "material": "#f3f0e7 r0.5", "solid": false, "shape": "prism", "points": [[0, 0], [0.3, 0.3], [0, 0.3]]},
-      {"size": [0.09, 1.48, 0.04], "at": [1.705, 0.71, 1.42], "material": "#f3f0e7 r0.5", "solid": false},
-      {"size": [0.09, 1.48, 0.04], "at": [2.695, 0.71, 1.42], "material": "#f3f0e7 r0.5", "solid": false},
-      {"size": [1.14, 0.11, 0.06], "at": [2.2, 2.1, 1.43], "material": "#f3f0e7 r0.5", "solid": false},
-      {"size": [1.16, 0.05, 0.1], "at": [2.2, 0.74, 1.45], "material": "#f3f0e7 r0.5", "solid": false},
-      {"size": [0.022, 1.3, 0.03], "at": [2.2, 0.8, 1.4], "material": "#f3f0e7 r0.5", "solid": false},
-      {"size": [0.9, 0.045, 0.03], "at": [2.2, 1.44, 1.4], "material": "#f3f0e7 r0.5", "solid": false},
+      {"size": [0.09, 1.48, 0.04], "at": [2.255, 0.71, 1.42], "material": "#f3f0e7 r0.5", "solid": false},
+      {"size": [0.09, 1.48, 0.04], "at": [3.245, 0.71, 1.42], "material": "#f3f0e7 r0.5", "solid": false},
+      {"size": [1.14, 0.11, 0.06], "at": [2.75, 2.1, 1.43], "material": "#f3f0e7 r0.5", "solid": false},
+      {"size": [1.16, 0.05, 0.1], "at": [2.75, 0.74, 1.45], "material": "#f3f0e7 r0.5", "solid": false},
+      {"size": [0.022, 1.3, 0.03], "at": [2.75, 0.8, 1.4], "material": "#f3f0e7 r0.5", "solid": false},
+      {"size": [0.9, 0.045, 0.03], "at": [2.75, 1.44, 1.4], "material": "#f3f0e7 r0.5", "solid": false},
       {"size": [0.09, 2.2, 0.03], "at": [3.47, 0, 1.41], "material": "#f3f0e7 r0.5", "solid": false},
       {"size": [0.09, 2.2, 0.03], "at": [4.53, 0, 1.41], "material": "#f3f0e7 r0.5", "solid": false},
       {"size": [1.15, 0.1, 0.04], "at": [4, 2.1, 1.415], "material": "#f3f0e7 r0.5", "solid": false},

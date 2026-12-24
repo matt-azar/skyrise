@@ -43,6 +43,7 @@ var _world: WorldEnvironment
 var _before: Environment
 var _hum: AudioStreamPlayer3D
 var _crickets: AudioStreamPlayer3D
+var _city: Node3D
 
 
 func _ready() -> void:
@@ -60,6 +61,13 @@ func _ready() -> void:
 		_before = _world.environment
 		_world.environment = _before.duplicate() as Environment
 		_world.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	_city = get_tree().root.find_child("City", true, false) as Node3D
+	var look := Timer.new()
+	look.name = "Look"
+	look.wait_time = 0.2
+	look.autostart = true
+	look.timeout.connect(_show_city)
+	add_child(look)
 	_hum = loop("loop_suburb_evening", Vector3(0, 5, 5), -14.0, 60.0)
 	_hum.unit_size = 30.0
 	_hum.play()
@@ -72,7 +80,17 @@ func _ready() -> void:
 	hear_crickets()
 
 
+## The city can only be seen from upstairs at the back of No. 6, and is a lot to draw for nobody.
+func _show_city() -> void:
+	var camera := get_viewport().get_camera_3d()
+	if is_instance_valid(_city) and camera != null:
+		var at := to_local(camera.global_position)
+		_city.visible = at.y > 2.4 and at.x < -14.5 and at.z > 3.0 and at.z < 13.6
+
+
 func _exit_tree() -> void:
+	if is_instance_valid(_city):
+		_city.visible = true
 	if _before != null and is_instance_valid(_world):
 		_world.environment = _before
 

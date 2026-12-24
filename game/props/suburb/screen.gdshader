@@ -21,7 +21,7 @@ void fragment() {
 	color *= 0.86 + 0.14 * sin(at.y * 240.0 * PI);
 	color += (hash(floor(at * vec2(320.0, 240.0)) + floor(TIME * 24.0)) - 0.5) * 0.1;
 	color *= 1.0 - 0.09 * smoothstep(0.0, 0.12, fract(at.y * 0.7 - TIME * 0.11)) * 1.0;
-	color *= smoothstep(0.75, 0.35, length(p));
+	color *= 1.0 - smoothstep(0.35, 0.75, length(p));
 	color *= step(abs(p.x), 0.5) * step(abs(p.y), 0.5);
 	ALBEDO = mix(vec3(0.018, 0.022, 0.022), color + 0.02, power);
 }

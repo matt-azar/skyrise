@@ -46,6 +46,6 @@ func _show() -> void:
 func _mark(text: String, high: float, color: Color, side := -1.0) -> Node3D:
 	var mark := pivot(Vector3(0, high, 0.0125))
 	box(Vector3(0.05, 0.0025, 0.001), Vector3(side * 0.018, 0, 0), color.to_html(false).insert(0, "#") + " r0.9", mark)
-	var said := words(text, 0.026, Vector3(side * 0.058, 0.002, -0.006), color, "hand", mark)
+	var said := words(text, 0.036, Vector3(side * 0.064, 0.002, -0.006), color, "hand", mark)
 	said.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if side < 0.0 else HORIZONTAL_ALIGNMENT_LEFT
 	return mark

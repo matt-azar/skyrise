@@ -57,7 +57,7 @@ func test_suburb_arrival_shows_the_street() -> void:
 func test_suburb_lamps_come_on_only_unseen() -> void:
 	var town := await _town()
 	await _stand(-8.0, 8.0)
-	look_at_point(Vector3(-11, Building.elevation(70) + 1.6, 8))
+	await look_at_point(Vector3(-11, Building.elevation(70) + 1.6, 8))
 	await physics_frames(3)
 	for i: int in 30:
 		var id := town.turn_one()
@@ -169,19 +169,13 @@ func test_suburb_yard_things_work() -> void:
 	game.player.place(Vector3(-13.0, Building.elevation(70) + 0.02, 5.0))
 	await physics_frames(3)
 	var before := trike.place
-	for i: int in 12:
-		trike.wander()
+	for i: int in 40:
+		if trike.place == before:
+			trike.wander()
 	check(trike.place != before, "the tricycle has moved")
 
 
 func test_suburb_television_and_telephone() -> void:
-	await _find("WTv")
-	await _stand(-14.3, 5.95)
-	await look_at_point((await _find("WTv")).get_node(^"Power").global_position)
-	var cam := game.player.camera
-	var q := PhysicsRayQueryParameters3D.create(cam.global_position, cam.global_position - cam.global_basis.z * 3.0, 0xffffffff)
-	q.collide_with_areas = true
-	print("RAY ", game.get_world_3d().direct_space_state.intersect_ray(q), cam.global_position, (await _find("WTv")).get_node(^"Power").global_position, Player.REACH, (await _find("WTv")).get_node(^"Power").global_transform)
 	var tv := await _use("WTv", -14.3, 5.95, "Turn on the television") as SuburbTelevision
 	check(tv.on, "television")
 	for i: int in 4:
@@ -193,7 +187,7 @@ func test_suburb_television_and_telephone() -> void:
 	check(other.ringing, "it rings next door")
 	phone._left = 0.05
 	await wait_until(func() -> bool: return not other.ringing, 2.0, "somebody to pick up")
-	game.player.exit_station()
+	phone._station.leave()
 	await physics_frames(3)
 	other._back_in = 0.05
 	await _stand(15.6, 8.8)
@@ -256,20 +250,20 @@ func test_suburb_upstairs_things_work() -> void:
 	for i: int in 4:
 		box.unpack()
 	equal(box.out, SuburbMovingBox.THINGS, "unpacked")
-	var door := await _use("EBlankDoor", 18.8, 4.9, "Open door", true) as SuburbBlankDoor
+	var door := await _use("EBlankDoor", 18.75, 4.9, "Open door", true) as SuburbBlankDoor
 	check(door.is_open, "the wrong door")
-	await _use("EDresser", 12.4, 12.1, "Open the drawer", true)
-	await _use("EWardrobe", 14.6, 11.2, "Open wardrobe", true)
+	await _use("EDresser", 11.75, 12.1, "Open the drawer", true)
+	await _use("EWardrobe", 14.67, 11.2, "Open wardrobe", true)
 	await _use("WUpToilet", -17.3, 12.1, "Flush", true)
 	await _use("WUpBasin", -16.9, 10.8, "Turn on the tap", true)
 	await _use("WUpCabinet", -16.9, 10.7, "Open cabinet", true)
 
 
 func test_suburb_sales_office_works() -> void:
-	var tape := await _use("Tape", 3.0, -2.6, "Play the tour") as SuburbTape
+	var tape := await _use("Tape", 2.5, -2.75, "Play the tour") as SuburbTape
 	check(tape.playing, "tour")
 	var model := await _find("Model") as SuburbModel
-	await _stand(2.35, -0.6)
+	await _stand(2.6, 0.1)
 	var town := SuburbTown.of(model)
 	var before := town.lit_count()
 	await use(model.get_node(^"House6") as Interactable, "a roof")

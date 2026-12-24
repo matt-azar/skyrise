@@ -10,18 +10,28 @@ static var _coats: Dictionary[String, StandardMaterial3D] = {}
 
 
 static func settle(props: Node) -> void:
+	for wall: Node in props.get_node(^"../Walls").get_children():
+		join(wall as Node3D)
 	for node: Node in props.get_children():
 		var prop := node as Node3D
 		if prop == null or prop is SuburbTown or prop is SuburbSky or prop is SuburbTree:
 			continue
-		if prop is Prop and (prop.get_script() as Script).resource_path.contains("/suburb/"):
+		if prop is Prop and (prop.get_script() as Script).resource_path.contains("/suburb/") or prop is SuburbFrontDoor:
 			join(prop)
+			_steady(prop)
 		if prop.position.y > 1.0 or HOUSES.any(func(house: Rect2) -> bool: return house.has_point(Vector2(prop.position.x, prop.position.z))):
 			_keep_in(prop)
 		for label: Node in prop.find_children("*", "Label3D", true, false):
 			var words := label as Label3D
 			if words.visibility_range_end <= 0.0:
 				words.visibility_range_end = clampf(words.pixel_size * words.font_size * 130.0, 3.5, 24.0)
+
+
+## Parts that can move cast no shadow, or every one of the big lamps would draw all its shadows again.
+static func _steady(prop: Node3D) -> void:
+	for node: Node in prop.find_children("*", "GeometryInstance3D", true, false):
+		if node.get_parent() != prop:
+			(node as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## Things in a room cast no shadow from the lights outdoors, and aren't drawn from across the street.

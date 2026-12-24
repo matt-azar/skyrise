@@ -37,12 +37,12 @@ func _ready() -> void:
 		else:
 			words(NAMES[i], 0.036, Vector3(x, 1.09, 0.126), Color("#2b2d33"), "sign")
 		var prompt := "Turn the sky to %s" % NAMES[i].to_lower() if not NAMES[i].is_empty() else "Throw the switch with no label"
-		handle(prompt, Vector3(0.2, 0.44, 0.2), Vector3(x, 1.27, 0.16), func(_player: Player) -> void: throw(i)).name = "Hour%d" % i
+		handle(prompt, Vector3(0.2, 0.4, 0.16), Vector3(x, 1.28, 0.16), func(_player: Player) -> void: throw(i)).name = "Hour%d" % i
 	box(Vector3(0.06, 0.09, 0.01), Vector3(0.68, 0.95, 0.124), "#22242a r0.5")
 	_cricket = pivot(Vector3(0.68, 0.95, 0.13))
 	box(Vector3(0.014, 0.035, 0.02), Vector3(0, 0, 0.008), "#e8e2cc r0.4", _cricket)
 	words("CRICKETS", 0.024, Vector3(0.5, 0.95, 0.123), Color("#e8e2cc"), "sign")
-	_cricket_handle = handle("", Vector3(0.24, 0.14, 0.12), Vector3(0.6, 0.95, 0.15), func(_player: Player) -> void:
+	_cricket_handle = handle("", Vector3(0.26, 0.15, 0.14), Vector3(0.6, 0.94, 0.19), func(_player: Player) -> void:
 		var town := SuburbTown.of(self)
 		town.memory["no_crickets"] = not town.memory.get("no_crickets", false)
 		sound("switch", Vector3(0.68, 0.95, 0.1), -10.0)

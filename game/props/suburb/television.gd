@@ -15,6 +15,7 @@ var on := false
 var channel := Channel.STREET
 
 var _screen: ShaderMaterial
+var _face: MeshInstance3D
 var _view: SubViewport
 var _camera: Camera3D
 var _card: ImageTexture
@@ -39,7 +40,7 @@ func _ready() -> void:
 	_screen = ShaderMaterial.new()
 	_screen.shader = load("res://game/props/suburb/screen.gdshader") as Shader
 	tube_face.material = _screen
-	part(tube_face, Vector3(-0.085, 0.7, 0.2255))
+	_face = part(tube_face, Vector3(-0.085, 0.7, 0.2255))
 	_knob = pivot(Vector3(0.27, 0.83, 0.225))
 	cylinder(0.034, 0.02, Vector3(0, 0, 0.008), "#c8b68c r0.4 m0.4", _knob).rotation.x = PI / 2.0
 	box(Vector3(0.008, 0.05, 0.012), Vector3(0, 0, 0.022), "#2a2622 r0.4", _knob)
@@ -47,8 +48,8 @@ func _ready() -> void:
 	for i: int in 6:
 		box(Vector3(0.09, 0.006, 0.004), Vector3(0.27, 0.5 + 0.022 * i, 0.224), "#4a4038 r0.6")
 	words("EVENTIDE", 0.016, Vector3(0.27, 0.655, 0.2245), Color("#c8b68c"), "script")
-	handle("Turn the dial", Vector3(0.12, 0.12, 0.1), Vector3(0.27, 0.83, 0.25), func(_player: Player) -> void: turn()).name = "Dial"
-	handle("Television", Vector3(0.12, 0.1, 0.1), Vector3(0.27, 0.72, 0.25), func(_player: Player) -> void: switch(not on)).name = "Power"
+	handle("Turn the dial", Vector3(0.12, 0.1, 0.1), Vector3(0.27, 0.83, 0.25), func(_player: Player) -> void: turn()).name = "Dial"
+	handle("Television", Vector3(0.12, 0.08, 0.1), Vector3(0.27, 0.72, 0.25), func(_player: Player) -> void: switch(not on)).name = "Power"
 	_glow = lamp(Vector3(-0.08, 0.75, 0.7), Color("#a9c4e6"), 0.55, 3.4)
 	_hum = loop("loop_suburb_tv", Vector3(0, 0.6, 0.2), -22.0, 6.0)
 	_tone = loop("loop_suburb_tone", Vector3(0, 0.6, 0.2), -26.0, 7.0)

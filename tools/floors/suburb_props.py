@@ -96,7 +96,7 @@ def four_shell():
     for x in (-1.92, 1.92, 4.55, 7.12): # The porch posts.
         parts += [s(0.13, 2.6, 0.13, x, 0, 2.82, TRIM), b(0.2, 0.14, 0.2, x, 0, 2.82, TRIM), b(0.2, 0.09, 0.2, x, 2.51, 2.82, TRIM)]
         for side in (-1, 1): parts.append(prism([[0, 0], [side * 0.3, 0.3], [0, 0.3]] if side > 0 else [[-0.3, 0.3], [0, 0], [0, 0.3]], 0.04, x + side * 0.06, 2.3, 2.82, TRIM))
-    parts += frame(2.2, 0.8, 0.9, 1.3, 1.4)
+    parts += frame(2.75, 0.8, 0.9, 1.3, 1.4)
     parts += [b(0.09, 2.2, 0.03, 4.0 + side * 0.53, 0, 1.41, TRIM) for side in (-1, 1)] + [b(1.15, 0.1, 0.04, 4.0, 2.1, 1.415, TRIM)]
     # Around the elevator, the house pretends to have a front door.
     parts += [b(0.14, 2.42, 0.05, side * 0.8, 0, 1.42, TRIM) for side in (-1, 1)] + [b(1.94, 0.13, 0.07, 0, 2.42, 1.43, TRIM), prism([[-0.97, 0], [0.97, 0], [0, 0]], 0.02, 0, 2.5, 1.43, TRIM)]
@@ -299,7 +299,7 @@ def workbench():
 SEAT_RED = "#a8503c r0.95"
 wprops("suburb", {
     "suburb_town": script("town"), "suburb_sky": script("sky"), "suburb_light": script("light"), "suburb_curtain": script("curtain"),
-    "suburb_tree": script("tree", [hit(0.24, 2.0, 0.24, 0, 0, 0)]), "suburb_hedge": script("tree", [hit(2.4, 0.8, 0.6, 0, 0, 0)]),
+    "suburb_tree": script("tree", [hit(0.24, 2.0, 0.24, 0, 0, 0)]),
     "suburb_shrub": script("tree"),
     "suburb_house_butter": prop(house_shell("butter")), "suburb_house_mint": prop(house_shell("mint")),
     "suburb_house_four": prop(four_shell()), "suburb_garage_shell": prop(garage_shell()),
@@ -349,9 +349,9 @@ def windows(put, who):
     turned = -1 if who == "e" else 1
     for id, x, z, s, (sx, sy, sz), yaw in (
             ("living", -13.2, 5.5, 0, (-0.15, 1.2, 1.79), 180), ("kitchen", -17.3, 5.5, 0, (0.1, 1.2, 1.79), 180), ("dining", -13.2, 11.5, 0, (0.75, 1.2, -1.79), 0),
-            ("bath", -17.3, 11.5, 0, (-0.45, 1.2, -1.79), 0), ("hall", -11.9, 8.1, 0, (0.4, 1.2, -0.69), 0),
-            ("bed_front", -13.2, 5.5, 1, (-0.2, 1.2, 1.79), 180), ("bed_back", -17.3, 5.5, 1, (-0.2, 1.2, 1.79), 180), ("bed_side", -13.2, 11.5, 1, (0.9, 1.2, -1.79), 0),
-            ("up_bath", -16.8, 11.5, 1, (-1.34, 1.2, 0.7), 90), ("up_hall", -18.1, 8.5, 1, (0.3, 1.2, -1.09), 0)):
+            ("bath", -17.3, 11.5, 0, (-0.35, 1.2, -1.79), 0), ("hall", -11.9, 8.1, 0, (0.4, 1.2, -0.69), 0),
+            ("bed_front", -13.2, 5.5, 1, (-0.2, 1.2, 1.79), 180), ("bed_back", -17.3, 5.5, 1, (-0.2, 1.2, 1.79), 180), ("bed_side", -13.2, 11.5, 1, (0.8, 1.2, -1.79), 0),
+            ("up_bath", -16.8, 11.5, 1, (-1.14, 1.2, 0.95), 90), ("up_hall", -18.1, 8.5, 1, (0.45, 1.2, -1.09), 0)):
         put(id + "_light", "suburb_light", x, z, 0, storey=s, lamp_id=f"{who}_{id}", height=UP if s else 2.6, switch_at=[sx, sy, sz], switch_yaw=yaw)
 
 
@@ -402,11 +402,11 @@ def furnish(put, who):
     put("linen", "suburb_linen", -15.57, 11.6, 270, **shut(0.68, 1.88, 0.42, "cupboard"))
     # Upstairs.
     def up(id, kind, x, z, yaw=0, y=None, **more): put(id, kind, x, z, yaw, y, 1, **more)
-    up("bed_double", "suburb_bed", -14.2, 5.4, 90, wide=1.4, cover="#6f93b5" if west else "#b58a9c")
-    for i, z in enumerate((4.4, 6.4)): up(f"nightstand_{i + 1}", "suburb_nightstand", -15.02, z, 90, **CHESTS["nightstand"][1])
-    up("dresser", "suburb_dresser", -12.4, 3.9, 0, **CHESTS["dresser"][1])
-    up("wardrobe", "suburb_wardrobe", -14.35, 7.02, 180, **{**shut(0.48, 1.88, 0.55, "wardrobe"), "at": [-0.25, 0.975, 0.285]})
-    up("wardrobe_right", "suburb_door_only", -14.35, 7.02, 180, **{**shut(0.48, 1.88, 0.55, "wardrobe", right=True), "at": [0.25, 0.975, 0.285]})
+    up("bed_double", "suburb_bed", -14.2, 5.4, 90, wide=1.3, cover="#6f93b5" if west else "#b58a9c")
+    for i, z in enumerate((4.4,)): up(f"nightstand_{i + 1}", "suburb_nightstand", -15.02, z, 90, **CHESTS["nightstand"][1])
+    up("dresser", "suburb_dresser", -11.72, 3.93, 0, **CHESTS["dresser"][1])
+    up("wardrobe", "suburb_wardrobe", -14.67, 7.02, 180, **{**shut(0.48, 1.88, 0.55, "wardrobe"), "at": [-0.25, 0.975, 0.285]})
+    up("wardrobe_right", "suburb_door_only", -14.67, 7.02, 180, **{**shut(0.48, 1.88, 0.55, "wardrobe", right=True), "at": [0.25, 0.975, 0.285]})
     up("picture_bed", "suburb_picture", -15.25, 5.4, 90, 1.5)
     up("blind", "suburb_blind", -19.3, 5.5, 90)
     up("back_side_curtain", "suburb_curtain", -17.3, 3.7, 0, lamp_id=who + "_bed_back", bottom=0.58, top=2.12, cloth="#cfe0d4")
@@ -420,8 +420,8 @@ def furnish(put, who):
     else:
         up("moving_box", "suburb_moving_box", -17.0, 5.6, 40)
         up("cartons", "suburb_cartons", -16.2, 4.1, 0)
-        up("cartons_two", "suburb_cartons", -18.7, 6.9, 180)
-        up("blank_door", "suburb_blank_door", -18.8, 13.34, 180)
+        up("cartons_two", "suburb_cartons", -15.75, 6.95, 180)
+        up("blank_door", "suburb_blank_door", -18.75, 13.34, 180)
     up("bed_guest", "suburb_bed", -14.2, 11.9, 90, wide=0.95, cover="#c98a7d")
     up("nightstand_guest", "suburb_nightstand", -15.02, 11.1, 90, **CHESTS["nightstand"][1])
     up("reading_chair", "suburb_armchair", -11.75, 12.75, 225)
@@ -449,8 +449,8 @@ def street(props, on):
     put("porch_lantern", "suburb_lantern", 1.12, 1.41, 0, 1.75, lamp_id="porch_4", porch=True, energy=0.9, reach=4.0)
     put("for_sale", "suburb_for_sale", -6.6, 6.5, 100, lines=[["FOR SALE", 0.13, 0.06, 1.33, 0.014, RED_INK, "serif_bold"], ["THE HOLLIS", 0.07, 0.06, 1.18, 0.014, "#2b2d33", "serif_bold"], ["one like this", 0.07, 0.06, 1.07, 0.014, "#2b2d33", "script"]])
     put("sale_brochure", "document", -6.37, 6.86, 100, 1.09, text="suburb/brochure")
-    put("lemonade", "suburb_lemonade", 5.6, 5.4, 235)
-    put("lemonade_words", "suburb_label", 5.6, 5.4, 235, lines=[["LEMONADE  5¢", 0.15, 0, 1.47, 0.312, RED_INK, "hand"]])
+    put("lemonade", "suburb_lemonade", 5.6, 5.4, 293)
+    put("lemonade_words", "suburb_label", 5.6, 5.4, 293, lines=[["LEMONADE  5¢", 0.15, 0, 1.47, 0.312, RED_INK, "hand"]])
     put("sales_sign", "suburb_board_sign", 4.3, 3.07, 0, 2.5, lines=[["EVENING ACRES", 0.2, 0, 0.32, 0.022, RED_INK, "serif_bold"], ["SALES OFFICE  ·  A DUNMORE COMMUNITY", 0.075, 0, 0.11, 0.022, "#2b2d33", "sign"]])
     put("easel", "suburb_easel", 5.6, 3.35, 350, lines=[["MODEL", 0.13, 0, 0.83, 0.075, RED_INK, "serif_bold"], ["HOMES", 0.13, 0, 0.69, 0.1, RED_INK, "serif_bold"], ["walk right in", 0.08, 0, 0.52, 0.13, "#2b2d33", "script"]])
     put("tricycle", "suburb_tricycle", 2.5, 5.3)
@@ -463,23 +463,21 @@ def street(props, on):
     put("mower_note", "document", -6.8, -2.0, 95, 0.892, text="suburb/mower")
     put("garage_light", "suburb_light", -4.6, -1.6, 0, lamp_id="four_garage", height=2.7, bare=True, kept=True, switch_at=[2.48, 1.2, -0.6], switch_yaw=270)
     # The sales office.
-    put("model", "suburb_model", 3.55, -0.75, 0)
-    put("sales_desk", "suburb_table", 3.4, -3.3, 0)
-    put("sales_chair", "suburb_chair", 3.4, -4.0, 0)
-    put("sales_chair_a", "suburb_chair", 2.95, -2.6, 170)
-    put("sales_chair_b", "suburb_chair", 3.85, -2.6, 190)
-    put("tape", "suburb_tape", 3.0, -3.3, 10, 0.755)
-    put("ledger", "document", 3.45, -3.25, 4, 0.756, text="suburb/sold")
-    put("desk_brochure", "document", 3.8, -3.2, -12, 0.756, text="suburb/brochure")
+    put("model", "suburb_model", 3.55, -1.1, 0)
+    put("sales_desk", "suburb_table", 3.4, -3.5, 0)
+    put("sales_chair", "suburb_chair", 3.4, -4.2, 0)
+    put("sales_chair_a", "suburb_chair", 2.95, -2.85, 170)
+    put("sales_chair_b", "suburb_chair", 3.85, -2.85, 190)
+    put("tape", "suburb_tape", 3.0, -3.5, 10, 0.755)
+    put("ledger", "document", 3.45, -3.45, 4, 0.756, text="suburb/sold")
+    put("desk_brochure", "document", 3.8, -3.4, -12, 0.756, text="suburb/brochure")
     put("office_phone", "suburb_phone", 4.7, -4.5, 0, 1.35, number="4")
-    put("office_files", "suburb_files", 5.5, -4.25, 0, **CHESTS["files"][1])
+    put("office_files", "suburb_files", -1.0, -4.27, 0, **CHESTS["files"][1])
     put("office_bin", "waste_bin", 2.4, -4.2)
     put("office_picture", "suburb_picture", 2.0, -1.0, 90, 1.4)
     put("sales_light", "suburb_light", 3.9, -1.6, 0, lamp_id="four_sales", kept=True, energy=1.4, reach=6.0, switch_at=[0.85, 1.2, 2.73], switch_yaw=180)
-    put("sales_curtain", "suburb_curtain", 4.2 - 2.0, 1.13, 180, lamp_id="four_sales", width=0.95, bottom=0.72, top=2.2, drawn=False)
+    put("sales_curtain", "suburb_curtain", 2.75, 1.13, 180, lamp_id="four_sales", width=0.95, bottom=0.72, top=2.2, drawn=False)
     put("back_sofa", "suburb_sofa", 0.4, -4.1, 0)
-    put("back_table", "suburb_coffee_table", 0.4, -3.0, 0)
-    put("back_brochure", "document", 0.5, -3.0, 8, 0.4, text="suburb/brochure")
     put("back_picture", "suburb_picture", 0.4, -4.5, 0, 1.4)
     put("back_light", "suburb_light", 0.2, -3.4, 0, lamp_id="four_back", kept=True, switch_at=[-2.18, 1.2, 0.9], switch_yaw=90)
     # The yards.
@@ -503,16 +501,16 @@ def street(props, on):
     for i, z in enumerate((-3.4, -1.0)): put(f"side_fence_{i + 1}", "suburb_fence", -11.0, z, 90)
     # Upstairs at number four.
     props.extend(on(1,
-        P("sun_chair_a", "suburb_armchair", 3.0, 1.85, 0), P("sun_chair_b", "suburb_armchair", 4.4, 1.85, 0),
+        P("sun_chair_a", "suburb_armchair", -1.35, 1.95, 65), P("sun_chair_b", "suburb_chair", 4.75, 1.65, 0), P("sun_chair_c", "suburb_chair", 5.4, 1.65, 0),
         P("sun_light", "suburb_light", 2.6, 2.1, 0, lamp_id="four_porch", kept=True, height=UP, energy=0.5, reach=4.0, switch_at=[-1.45, 1.2, -0.68], switch_yaw=0),
         P("closing_table", "suburb_table", 3.9, -2.3, 0), P("closing_chair", "suburb_chair", 3.9, -3.0, 0), P("closing_chair_b", "suburb_chair", 3.9, -1.6, 180),
         P("contract", "document", 3.85, -2.3, 3, 0.756, text="suburb/contract"), P("chimes", "suburb_chimes", 5.99, -1.6, 270), P("paint", "suburb_paint", 2.01, -1.2, 90),
         P("design_light", "suburb_light", 3.9, -1.8, 0, lamp_id="four_design", kept=True, height=UP, switch_at=[0.8, 1.2, 2.98], switch_yaw=180),
-        P("sample_bed", "suburb_bed", -0.9, -3.4, 90, wide=1.4, cover="#c9b27a"), P("sample_light", "suburb_light", 0.4, -3.4, 0, lamp_id="four_samples", kept=True, height=UP, energy=0.7, switch_at=[1.5, 1.2, 1.08], switch_yaw=180),
+        P("sample_bed", "suburb_bed", -0.95, -3.75, 90, wide=0.95, cover="#c9b27a"), P("sample_light", "suburb_light", 0.4, -3.4, 0, lamp_id="four_samples", kept=True, height=UP, energy=0.7, switch_at=[1.5, 1.2, 1.08], switch_yaw=180),
         P("sample_curtain", "suburb_curtain", 4.6, -4.5, 0, lamp_id="four_design", width=1.7, bottom=0.58, top=2.12, drawn=False),
         # Behind the sky.
-        P("sky_desk", "suburb_sky_desk", 0.9, 14.85, 180), P("sky_notes", "document", -0.35, 14.83, 180, 1.55, text="suburb/schedule", standing=True), P("sky_chair", "chair", -0.7, 14.4, 160),
+        P("sky_desk", "suburb_sky_desk", 0.9, 14.85, 180), P("sky_notes", "document", -0.35, 14.83, 180, 1.55, text="suburb/schedule", standing=True), P("sky_chair", "suburb_chair", 19.3, 14.25, 270),
         P("trolley", "suburb_trolley", 0, 14.85, 180),
-        *[P(f"back_light_{i + 1}", "suburb_light", x, 14.3, 0, lamp_id=f"gallery_{i + 1}", bare=True, kept=True, height=3.1, energy=0.8, reach=5.0, switch_at=[0.5, 1.2, 0.54], switch_yaw=180) for i, x in enumerate((-17.2, -9.0, 0.5, 9.0, 17.2))],
+        *[P(f"back_light_{i + 1}", "suburb_light", x, 14.3, 0, lamp_id=f"gallery_{i + 1}", bare=True, kept=True, height=3.1, energy=1.3, reach=6.0, switch_at=[0.5, 1.2, 0.54], switch_yaw=180) for i, x in enumerate((-17.2, -9.0, 0.5, 9.0, 17.2))],
         P("back_words", "suburb_label", 0, 13.67, 0, lines=[[w, h, x, y, 0.004, "#1d1d1f"] for w, h, x, y in (("SKY 1 OF 9", 0.22, -15.5, 1.7), ("SKY 5 OF 9", 0.22, 2.2, 1.7), ("SKY 9 OF 9", 0.22, 15.6, 1.7), ("EVENING SIDE", 0.14, -10.5, 1.8), ("THIS WAY UP", 0.14, 10.6, 1.8), ("DO NOT KNOCK", 0.09, 4.4, 1.35))]),
     ))
