@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 50b9747363525d68cc903386bc9076ac as d73dfaf410d09716733ce5ba5e7578bc
+
+[ext_resource type="Script" path="res://game/props/moby/craft_squeeze.gd" id="ext_1"]
+
+[node name="MobyCraftSqueeze" type="StaticBody3D" unique_id=1330511005]
+script = ExtResource("ext_1")
