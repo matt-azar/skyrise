@@ -3,7 +3,7 @@ extends Prop
 ## something hot.
 
 const LINES := ["restaurant_foyer/odile_1", "restaurant_foyer/odile_2"]
-const AFTER: Array[String] = ["Only the kitchen, breathing.", "Something is being chopped, very fast.", "\"No,\" says the tube, before you ask."]
+const AFTER: Array[String] = ["Only the kitchen, very busy.", "Something is being chopped, very fast.", "\"No,\" says the tube, before you ask."]
 const MOUTH := Vector3(0, 1.5, 0.1)
 
 var blown := 0

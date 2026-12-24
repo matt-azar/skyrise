@@ -8,8 +8,8 @@ const CALLERS: Array[String] = ["colonel", "blanc", "finch"]
 const HEARD := 7.5 # Meters. It waits until there is somebody to hear it.
 const RINGS := 4
 const IDLE: Array[String] = [
-	"Nobody is on the line. He would like his usual table.",
-	"The operator asks whom you are calling. You say nobody. She puts you through.",
+	"The line hums. It is a good line.",
+	"The operator asks whom you are calling. You haven't decided. She waits, politely.",
 	"A hum, and a long way off a dining room full of people. Then only the hum.",
 ]
 

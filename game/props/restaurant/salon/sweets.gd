@@ -64,7 +64,7 @@ static func draw(root: Node3D, kind: int) -> void:
 
 func _on_take(player: Player) -> void:
 	if left <= 0:
-		Captions.say(self, "All gone. Look at something else for a while.")
+		Captions.say(self, "All gone.")
 		return
 	left -= 1
 	_show()

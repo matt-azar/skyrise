@@ -5,9 +5,9 @@ extends Prop
 const FACE := Vector3(0, 1.335, -0.028)
 const STEP := 0.0118 # Radians for each pound.
 const FORTUNES: Array[String] = [
-	"You will be shown to a good table by somebody you cannot see.",
+	"You will be shown to a good table by the window.",
 	"Order the sole. Do not ask why.",
-	"A stranger has already paid for you. He always does.",
+	"A stranger will send you a dessert. Accept it.",
 	"You will be remembered for how you folded your napkin.",
 	"Somebody downstairs is cooking as if you mattered.",
 	"The third star is only a matter of screws.",
@@ -57,15 +57,12 @@ func _weigh(player: Player) -> void:
 	var hat := RestFoyerHat.worn(player)
 	if hat == "diver": # Copper is heavy.
 		pounds += 38.0
-	var nobody := weighed % 4 == 2
-	if nobody:
-		pounds = 0.0
 	sound("hotel_scale", Vector3(0, 1.2, 0), -6.0)
 	var tween := create_tween()
 	tween.tween_property(_needle, "rotation:z", _angle(pounds + 24.0), 0.45).set_trans(Tween.TRANS_SINE)
 	tween.tween_property(_needle, "rotation:z", _angle(pounds), 0.8).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	await get_tree().create_timer(1.5, false).timeout
-	var line := "You weigh nothing at all. Good evening, Monsieur Personne." if nobody else FORTUNES[(weighed - weighed / 4) % FORTUNES.size()]
+	var line := FORTUNES[weighed % FORTUNES.size()]
 	weighed += 1
 	sound("hotel_card", Vector3(0, 1.0, 0.03), -8.0)
 	Hands.of(player).take(_card("%d lb" % int(pounds), line))

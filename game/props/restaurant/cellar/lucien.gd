@@ -33,7 +33,7 @@ func _ready() -> void:
 		get_tree().create_timer(4.0, false).timeout.connect(func() -> void: stopper.position.y = 1.42)
 		if _greeted:
 			sound("deep_puff", Vector3(0, 1.4, 0.1), -14.0)
-			Captions.say(self, "Breathing. Then somebody pours something.")
+			Captions.say(self, "Only the draft. He must be busy.")
 		else:
 			_greeted = true
 			_voice.speak("restaurant_cellar/hello"))

@@ -7,7 +7,7 @@
       { "line": true }, { "small": "Carried over from the last book, and from the book before that.", "center": true }
     ], [
       { "title": "M. Personne", "center": true, "points": 62 }, { "small": "Notes for whoever serves", "center": true }, { "line": true },
-      { "hand": "Last stool. He likes to see the machine.", "points": 42 }, { "hand": "Do not talk to him. Do not stare. Best not to look at all.", "points": 42 }, { "hand": "The coin is always warm.", "points": 42 }, { "line": true },
+      { "hand": "Last stool. He likes to see the machine.", "points": 42 }, { "hand": "Do not talk to him. Do not stare.", "points": 42 }, { "hand": "He leaves the coin by the saucer.", "points": 42 }, { "line": true },
       { "hand": "Tonight, not yet.", "points": 42 }
     ]]
   },
@@ -15,8 +15,8 @@
     "name": "folded letter", "style": "letter", "size": [0.12, 0.17],
     "pages": [[
       { "text": "To the house,", "points": 40 }, { "gap": 8 },
-      { "hand": "I am giving up the bar. The guests are no trouble. That is what troubles me.", "points": 50 },
-      { "hand": "The glasses come back clean. I have stopped washing them, and they still do.", "points": 50 },
+      { "hand": "I am giving up the bar. The guests are no trouble. My knees are.", "points": 50 },
+      { "hand": "The glasses are washed, and the lemons are cut.", "points": 50 },
       { "hand": "The fountain is easy. A guest can work it. Let them.", "points": 50 }, { "gap": 8 },
       { "hand": "The barman", "points": 50 }
     ]]
@@ -39,7 +39,7 @@
       { "title": "The Moving Sidewalk", "center": true, "points": 64 }, { "small": "The Exposition's own paper. Paris, 1900. Edition for visitors.", "center": true }, { "line": true },
       { "title": "Gentleman rides all day, arrives nowhere", "points": 38 }, { "text": "A visitor stepped on the moving sidewalk on Tuesday morning and was still on it at dusk. He told our reporter that he had seen everything twice and would now begin to look at it." }, { "line": true },
       { "title": "Palace of Electricity too bright to find", "points": 38 }, { "text": "Several parties were unable to enter the Palace after dark, having shut their eyes. The management will dim it on Thursdays." }, { "line": true },
-      { "title": "Restaurants", "points": 38 }, { "text": "We dined at Personne. The soup was so clear that we returned it, believing the plate empty. It was the best soup in Paris. Every table was taken, though we saw no one." }, { "line": true },
+      { "title": "Restaurants", "points": 38 }, { "text": "We dined at Personne. The soup was so clear that we returned it, believing the plate empty. It was the best soup in Paris." }, { "line": true },
       { "small": "Lost: one evening, between the Champ de Mars and the river. The finder may keep it." }
     ]]
   },
@@ -48,8 +48,8 @@
     "pages": [[
       { "title": "The Little Nothing", "center": true, "points": 68 }, { "small": "Evening. What did not happen, reported in full.", "center": true }, { "line": true },
       { "title": "Third star not awarded", "points": 38 }, { "text": "The Guide declines to say whether its inspector has visited. It also declines to say whether it has an inspector. The chef has asked for more butter." }, { "line": true },
-      { "title": "Society", "points": 38 }, { "text": "M. Personne dined out. He was seen by nobody, which is to say that he was seen. He wore a bowler hat." }, { "line": true },
-      { "title": "Science", "points": 38 }, { "text": "A machine now plays three violins at once without a violinist. The violinists have answered with a machine that listens." }, { "line": true },
+      { "title": "Society", "points": 38 }, { "text": "M. Personne dined out. He wore a bowler hat." }, { "line": true },
+      { "title": "Science", "points": 38 }, { "text": "A machine now plays three violins at once without a violinist. The violinists are taking it well." }, { "line": true },
       { "title": "For sale", "points": 38 }, { "text": "Fourteen chairs, hardly sat in. A mirror, some use left. Apply at any hour and wait." }
     ]]
   },
@@ -58,8 +58,8 @@
     "pages": [[
       { "title": "The Evening Barometer", "center": true, "points": 58 }, { "small": "Weather, tides and opinions", "center": true }, { "line": true },
       { "title": "Tomorrow", "points": 38 }, { "text": "Change. The same is expected of the day after. Readers who planted umbrellas in April may lift them now." }, { "line": true },
-      { "title": "Cats", "points": 38 }, { "text": "A white cat is reported in the bars of the quarter. It is known by its saucers. Nobody has seen it, and he says that it is a good cat." }, { "line": true },
-      { "title": "Dominoes", "points": 38 }, { "text": "The café tournament ended in a draw between the last two players, one of whom had gone home. The empty chair was awarded the cup." }, { "line": true },
+      { "title": "Cats", "points": 38 }, { "text": "A white cat is reported in the bars of the quarter. It is known by its saucers." }, { "line": true },
+      { "title": "Dominoes", "points": 38 }, { "text": "The café tournament ended in a draw between the last two players. The cup will be cut in half." }, { "line": true },
       { "title": "Letters", "points": 38 }, { "text": "Sir, the blue hour lasts longer than it used to. I have timed it from my window. Yours, a tenant of the third floor." }
     ]]
   }

@@ -1,7 +1,7 @@
 extends Prop
 ## The blackboard with the evening's work. A course is struck out once it has been served.
 
-const NAMES: Array[Array] = [["oysters", "Oysters. Gaspard"], ["consomme", "Consommé. Clear, or not at all"], ["sole", "Sole. Turn it ONCE"], ["sorbet", "Sorbet. Gaspard has the ice"], ["duck", "Duck. Mind the press"], ["cheese", "Cheese. Do not wake the blue one"], ["souffle", "Soufflé. Nobody opens the oven"]]
+const NAMES: Array[Array] = [["oysters", "Oysters. Gaspard"], ["consomme", "Consommé. Clear, or not at all"], ["sole", "Sole. Turn it ONCE"], ["sorbet", "Sorbet. Gaspard has the ice"], ["duck", "Duck. Mind the press"], ["cheese", "Cheese. Do not wake the blue one"], ["souffle", "Soufflé. Do not open the oven"]]
 
 var _lines: Dictionary[String, Label3D] = {}
 var _strokes: Dictionary[String, MeshInstance3D] = {}
@@ -23,7 +23,7 @@ func _ready() -> void:
 	handle("The evening's work", Vector3(1.6, 1.0, 0.08), Vector3(0, 0, 0.03), func(_player: Player) -> void:
 		var restaurant := Personne.of(self)
 		var done := restaurant.count_served() if restaurant != null else 0
-		Captions.say(self, "Seven courses, one cover." if done == 0 else "Everything has gone out. Nothing has come back." if done == 7 else "%d gone out, %d to go. One cover." % [done, 7 - done]))
+		Captions.say(self, "Seven courses, one cover." if done == 0 else "Seven out. Seven crossed off." if done == 7 else "%d gone out, %d to go. One cover." % [done, 7 - done]))
 	FloorManager.when_complete(_listen)
 	Blocks.light_from_probes(self)
 	_show()

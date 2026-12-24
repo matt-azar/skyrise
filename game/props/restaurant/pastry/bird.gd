@@ -72,7 +72,7 @@ func _process(delta: float) -> void:
 		for wing: Node3D in _wings:
 			wing.rotation.z = 0.0
 		if _songs == 3:
-			Captions.say(self, "It bows. That was never in the works.")
+			Captions.say(self, "It bows.")
 		return
 	var clock := SONG - _left
 	_beak.rotation.x = 0.35 * maxf(sin(clock * 21.0), 0.0)

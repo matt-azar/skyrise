@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/cameras.schema.json",
+  "finish": "#8f7443 r0.4 m1",
+  "cameras": [
+    {"id": "foyer", "name": "Foyer", "at": [-5.55, 3.6, 1.75], "aim": [1.0, 1.1, 4.2]},
+    {"id": "cloakroom", "name": "Cloakroom", "at": [-6.45, 3.6, 1.75], "aim": [-9.0, 1.1, 3.4]},
+    {"id": "bar", "name": "Bar", "at": [-19.55, 3.6, 14.55], "aim": [-16.0, 1.1, 10.25]},
+    {"id": "dining", "name": "Dining room", "at": [-11.55, 3.6, 5.95], "aim": [-2.5, 1.1, 11.5]},
+    {"id": "salon", "name": "Private salon", "at": [19.55, 3.6, 6.55], "aim": [16.0, 1.1, 4.15]},
+    {"id": "garden", "name": "Winter garden", "at": [19.5, 3.5, 7.45], "aim": [15.5, 1.1, 11.2]},
+    {"id": "passage", "name": "Service passage", "at": [11.55, 3.2, 5.05], "aim": [9.8, 1.1, 0.25]},
+    {"id": "kitchen", "name": "Kitchen", "at": [-7.55, 3.2, -14.55], "aim": [-0.5, 1.1, -9.0]},
+    {"id": "pastry", "name": "Pastry kitchen", "at": [19.55, 3.2, -5.45], "aim": [16.0, 1.1, -10.0]},
+    {"id": "larder", "name": "Cold larder", "at": [19.55, 3.2, 0.85], "aim": [16.0, 1.1, -1.85]},
+    {"id": "cellar", "name": "Wine cellar", "at": [-8.5, 2.9, -5.5], "aim": [-14.0, 1.1, -10.0]},
+    {"id": "office", "name": "Office", "at": [-19.55, 3.2, 0.85], "aim": [-14.0, 1.1, -2.4]}
+  ]
+}

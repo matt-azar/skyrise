@@ -105,7 +105,7 @@ func ring() -> void:
 	if _spoken == 1:
 		_voice.speak("restaurant_foyer/rose_ring")
 	else:
-		Captions.say(self, ["A hanger clicks somewhere in the furs.", "\"One moment, dear.\" It is always the same moment.", "The rail turns a little, by itself, and thinks better of it."][_spoken % 3])
+		Captions.say(self, ["A hanger clicks somewhere in the furs.", "\"One moment, dear.\"", "A brush, somewhere behind the furs."][_spoken % 3])
 
 
 func _name_it() -> void:
@@ -197,7 +197,7 @@ static func carnation() -> Held:
 	draw_flower(made)
 	made.verb = "Smell it"
 	made.pose = Transform3D(Basis.from_euler(Vector3(1.0, 0.3, 0)), Vector3(0.16, -0.2, -0.4))
-	made.on_use = func(player: Player) -> void: Captions.say(player, "Cloves, and a coat you never owned.")
+	made.on_use = func(player: Player) -> void: Captions.say(player, "Cloves, and a good wool coat.")
 	return made
 
 

@@ -317,7 +317,7 @@ func press(id: String) -> void:
 
 func _use_table(number: int) -> void:
 	if number == RestFoyerSeating.NOBODY:
-		Captions.say(self, "M. Personne sits here. He has never once asked to move.")
+		Captions.say(self, "M. Personne sits here. He has a standing reservation.")
 		sound("hotel_card", PLAN, -14.0, 0.8)
 		return
 	var sitting := RestFoyerSeating.who(seating, number)

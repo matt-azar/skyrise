@@ -3,7 +3,6 @@ extends Prop
 ## A machine that plays the violin. Three of them stand inside a round bow of horsehair
 ## that turns, little levers press their strings, and a piano below keeps them company.
 ## Choose a paper roll and throw the lever. It stops where it is and goes on from there.
-## Now and then it starts by itself, when nobody is looking.
 ##
 ## tools/audio/restaurant_bar.py plays the music and writes down what every lever does.
 
@@ -40,7 +39,6 @@ var _doors: Array[Node3D] = []
 var _door_handle: Interactable
 var _boxes: Dictionary[String, Interactable] = {}
 var _card: Label3D
-var _timer: Timer
 
 
 func _ready() -> void:
@@ -52,11 +50,6 @@ func _ready() -> void:
 	await FloorManager.breathe(self)
 	_speaker = loop("restaurant_bar_" + roll, Vector3(0, 1.6, 0.2), 0.0, 26.0)
 	_speaker.finished.connect(_finish)
-	_timer = Timer.new()
-	_timer.one_shot = true
-	_timer.timeout.connect(_by_itself)
-	add_child(_timer)
-	_wait_a_while()
 	set_process(false)
 	_load()
 	_show()
@@ -181,7 +174,6 @@ func set_playing(now: bool) -> void:
 	else:
 		_speaker.stop()
 		_let_go()
-		_wait_a_while()
 	_show()
 
 
@@ -194,33 +186,11 @@ func _finish() -> void:
 	_speaker.stop()
 	_let_go()
 	sound("restaurant_bar_rewind", Vector3(0, 1.0, 0.1), -12.0)
-	_wait_a_while()
 	_show()
 
 
 func seconds() -> float:
 	return float(_rolls[roll].seconds)
-
-
-func _wait_a_while() -> void:
-	_timer.start(randf_range(260.0, 480.0))
-
-
-func _by_itself() -> void:
-	var restaurant := Personne.of(self)
-	if restaurant == null or playing:
-		return
-	restaurant.when_unseen(self, Vector3(0, 1.5, 0.2), start_alone)
-
-
-## Puts on another roll and begins, with nobody near.
-func start_alone() -> void:
-	if playing:
-		return
-	if at <= 0.0:
-		roll = ORDER[(ORDER.find(roll) + 1) % ORDER.size()]
-		_load()
-	set_playing(true)
 
 
 func _load() -> void:

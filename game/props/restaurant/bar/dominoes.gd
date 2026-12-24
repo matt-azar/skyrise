@@ -207,7 +207,7 @@ func act() -> void:
 		game.deal()
 		_chosen = 0
 		if game.turn == RestBarDominoGame.NOBODY:
-			Captions.say(self, "Nobody has the highest double. Look away.")
+			Captions.say(self, "The other side has the highest double, and begins.")
 		_refresh()
 	elif game.turn == RestBarDominoGame.NOBODY:
 		_look_away()
@@ -234,7 +234,7 @@ func _after(who: int) -> void:
 		else:
 			Captions.say(self, "Nobody wins.")
 	elif who == RestBarDominoGame.NOBODY and _station.in_use():
-		Captions.say(self, ["Your turn.", "It has been played, very straight.", "A tile lies there now.", "Somebody plays well for nobody."].pick_random())
+		Captions.say(self, ["Your turn.", "Your turn again.", "A tile, very straight."].pick_random())
 	if _station.in_use():
 		_refresh()
 	else:

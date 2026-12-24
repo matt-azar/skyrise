@@ -8,9 +8,9 @@ const INSIDE: Array[Dictionary] = [
 	{"label": "Gloves", "line": "Forty left gloves. The right ones got home."},
 	{"label": "Teeth", "line": "One set, smiling. They have heard the joke before."},
 	{"label": "Keys", "line": "Eleven keys. None of them has ever missed a door."},
-	{"label": "Letters", "line": "A bundle in ribbon. Each one begins: Dear nobody."},
+	{"label": "Letters", "line": "A bundle in ribbon. The knot has never been undone."},
 	{"label": "Eyes", "line": "Two glass eyes, one brown, one blue. They are not a pair. They look well together."},
-	{"label": "Empty", "line": "Somebody lost nothing, and Madame Rose has kept it for them."},
+	{"label": "Empty", "line": "An empty drawer, neatly labeled."},
 ]
 
 var open: Array[bool] = [false, false, false, false, false, false]

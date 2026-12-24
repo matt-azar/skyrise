@@ -191,4 +191,4 @@ func test_restaurant_dining_small_things() -> void:
 	equal((set_.get(&"loose") as Array).size(), 1, "napkins shaken out")
 	var violin := await enter("DiningViolin") as Prop
 	await reach(violin, Vector3(0.72, 0, 0.9), find(violin, "Pluck"), "the violin")
-	equal((violin.get(&"played") as Array).size(), 1, "notes played")
+	equal(int(violin.get(&"played")), 1, "notes played")

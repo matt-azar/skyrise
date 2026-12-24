@@ -87,4 +87,4 @@ func _show() -> void:
 
 func _look() -> void:
 	sound("hotel_wipe", STAR_AT, -14.0)
-	Captions.say(self, "Three stars. The third is still a little warm." if has_third else "Two stars, and two small holes where a third would go. Somebody polishes those as well.", 5.0)
+	Captions.say(self, "Three stars. The third is very new." if has_third else "Two stars, and two small holes where a third would go.", 5.0)

@@ -25,7 +25,5 @@ func _ring(i: int, hung: Node3D) -> void:
 		swing.tween_property(hung, "rotation:z", turn, 0.22).set_trans(Tween.TRANS_SINE)
 	_played.append(i)
 	if _played.size() >= 6 and _played.slice(-6) == PackedInt32Array([0, 1, 2, 3, 4, 5]):
-		Captions.say(self, "Somewhere in the kitchen, a pan answers.")
+		Captions.say(self, "A whole scale, in copper.")
 		_played.clear()
-		await get_tree().create_timer(1.6, false).timeout
-		sound("hotel_pan", Vector3(0, 1.5, -2.5), -16.0, 1.5)

@@ -2,7 +2,7 @@
  "lines": {
   "bell_1": {
    "voice": "bm_george",
-   "text": "The private salon has rung. I confess that I stood up.",
+   "text": "The private salon has rung. Somebody will be with you presently.",
    "effect": "phone",
    "speed": 0.92
   },
@@ -14,25 +14,25 @@
   },
   "bell_3": {
    "voice": "bm_george",
-   "text": "The fourteenth guest is in his corner. He is very little trouble. Kindly don't discuss the sole in front of him.",
+   "text": "The fourteenth guest is in his corner. He is made of wood, and very good company.",
    "effect": "phone",
    "speed": 0.92
   },
   "bell_4": {
    "voice": "bm_george",
-   "text": "If it concerns the mirror, the house has never noticed the mirror.",
+   "text": "If it concerns the mirror, everybody has scratched it. You may, too.",
    "effect": "phone",
    "speed": 0.92
   },
   "bell_5": {
    "voice": "bm_george",
-   "text": "I am sending nobody up at once. He knows the way.",
+   "text": "I am sending somebody up. It is a long way round.",
    "effect": "phone",
    "speed": 0.92
   },
   "seated": {
    "voice": "bm_george",
-   "text": "Fourteen at table. Thank you. I felt it from here.",
+   "text": "Fourteen at table. Thank you. That is much better.",
    "effect": "phone",
    "speed": 0.92
   },

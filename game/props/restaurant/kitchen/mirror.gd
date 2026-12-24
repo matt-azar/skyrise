@@ -22,4 +22,4 @@ func _line() -> String:
 		return "The apron is right. The hands are bare. He would notice."
 	if gloves:
 		return "White gloves and no apron. A burglar, or a conjuror."
-	return ["The tie is straight. You are not wearing a tie.", "The glass shows the passage, and both its doors. It is taking its time over you.", "Straight. Whoever looked before you was taller."][_looks % 3]
+	return ["The tie is straight. You are not wearing a tie.", "The glass shows the passage, and both its doors.", "Straight. Somebody hung this for a taller waiter."][_looks % 3]

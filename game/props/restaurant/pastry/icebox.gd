@@ -23,7 +23,7 @@ func _ready() -> void:
 			_show(), hinge))
 	_inside.append(handle("Touch the ice", Vector3(0.6, 0.32, 0.4), Vector3(0, 1.16, -0.02), func(_player: Player) -> void:
 		sound("ice_drop", Vector3(0, 1.1, 0.1), -10.0)
-		Captions.say(self, ["Cold enough to be interesting.", "It has not melted since the spring.", "There is a thumbprint in it already."].pick_random())))
+		Captions.say(self, ["Cold enough to be interesting.", "It has not melted since the spring.", "Somebody has tried it with a thumb."].pick_random())))
 	_inside.append(handle("Taste the cream", Vector3(0.4, 0.28, 0.3), Vector3(0.18, 0.66, -0.03), func(_player: Player) -> void:
 		sound("penthouse_sip", Vector3(0.18, 0.7, 0.1), -10.0)
 		Captions.say(self, ["Cream. A whole field of it.", "Bettine counts the spoons, not the cream."].pick_random())))

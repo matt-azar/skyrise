@@ -3,8 +3,8 @@ extends Prop
 
 const HEADINGS: Array[float] = [0.0, 0.5, 2.7, 3.4, -0.6]
 const SAYS: Array[String] = [
-	"A three-master in a bottle, bound for the cork.", "She has changed course a little.", "She has turned round. She is sailing for the bottom of the bottle.",
-	"There is a light in the stern cabin.", "Her sails are full. You can feel nothing."]
+	"A three-master in a bottle, bound for the cork.", "Every sail has a stitched hem.", "A tiny flag, and a tinier anchor.",
+	"There is a light in the stern cabin.", "Her sails are full."]
 
 var looks := 0
 

@@ -1,6 +1,5 @@
 extends Prop
-## An ashtray with one cigarette in it. Stub it out, and by the time anybody looks again
-## somebody has lit another.
+## An ashtray with one cigarette in it, still burning. It can be stubbed out.
 
 var is_lit := true
 
@@ -48,13 +47,11 @@ func _ready() -> void:
 	add_child(_smoke)
 	_handle = handle("", Vector3(0.15, 0.08, 0.15), Vector3(0, 0.04, 0), func(_player: Player) -> void:
 		if not is_lit:
-			Captions.say(self, "Out. Somebody will see to that.")
+			Captions.say(self, "Out.")
 			return
 		is_lit = false
 		sound("hotel_snuff", Vector3.ZERO, -16.0)
-		Captions.say(self, "Nobody's. Nobody is a light smoker.")
-		_show()
-		_light_again())
+		_show())
 	_show()
 
 
@@ -70,17 +67,6 @@ func _puff() -> GradientTexture2D:
 	return soft
 
 
-func _light_again() -> void:
-	await get_tree().create_timer(12.0, false).timeout
-	var restaurant := Personne.of(self)
-	if restaurant != null:
-		restaurant.when_unseen(self, Vector3.UP * 0.05, func() -> void:
-			if not is_lit:
-				is_lit = true
-				sound("hotel_match", Vector3.ZERO, -24.0)
-				_show())
-
-
 func _show() -> void:
 	_ember.visible = is_lit
 	_smoke.emitting = is_lit
@@ -94,5 +80,3 @@ func capture() -> Variant:
 func restore(state: Variant) -> void:
 	is_lit = bool(state)
 	_show()
-	if not is_lit:
-		_light_again()

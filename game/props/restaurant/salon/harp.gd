@@ -44,7 +44,6 @@ var _last: Array[int] = []
 var _at := 0 # The glass in question for those without a mouse.
 var _pour := 0.0 # 1 pours, -1 takes out.
 var _pouring: AudioStreamPlayer3D
-var _answer: AudioStreamPlayer3D
 var _jug: Node3D
 var _tag: Label3D
 var _was_true: Array[bool] = []
@@ -71,7 +70,6 @@ func _ready() -> void:
 	_tag.outline_modulate = Color(0.05, 0.03, 0.02, 0.85)
 	_tag.hide()
 	_pouring = loop("loop_penthouse_pour", Vector3(0, TOP + 0.2, 0), -16.0, 8.0)
-	_answer = loop("loop_restaurant_salon_glass", Vector3(1.4, 1.0, 3.1), -60.0, 16.0)
 	_station = station("Play the glasses", "Circle a rim, or hold [1] to [8].  Hold the right button to pour, [E] to sip some off.   [Q]  Leave",
 			Vector3(1.0, 0.24, 0.4), Vector3(0, TOP + 0.12, 0.0), Vector3(0, TOP + 0.52, 0.52), Vector3(0, TOP + 0.09, -0.03))
 	_station.wants_mouse = true
@@ -207,23 +205,11 @@ func _heard(i: int) -> void:
 			return
 
 
-## From the empty table, somebody plays the end of it again.
 func _finish(tune: String) -> void:
 	if not tunes.has(tune):
 		tunes.append(tune)
 	played.emit(tune)
-	var notes: Array = TUNES[tune]
-	await get_tree().create_timer(2.2, false).timeout
-	Captions.say(self, "Somewhere along the empty table, a glass answers.", 4.0)
-	for note: int in notes.slice(-4):
-		_answer.pitch_scale = pow(2.0, (NOTES[note - 1] - 69) / 12.0)
-		_answer.volume_db = -34.0
-		_answer.play()
-		var swell := create_tween()
-		swell.tween_property(_answer, ^"volume_db", -13.0, 0.3)
-		swell.tween_property(_answer, ^"volume_db", -32.0, 0.42)
-		await swell.finished
-	_answer.stop()
+	Captions.say(self, "The whole tune, and in tune.")
 
 
 func _on_pressed(event: InputEvent) -> void:

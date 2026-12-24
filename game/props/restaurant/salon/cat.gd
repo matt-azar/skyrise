@@ -6,7 +6,6 @@ extends Prop
 
 const TICK := 5.0
 const NEAR := 16.0
-const LEAVE := 3 # Ticks between one spot and the next.
 const WOOD := "#17120f r0.22"
 const NAPKIN := "#efe9da r0.8"
 ## Where it is found when nobody has seated it, from the corner it belongs in, and the
@@ -26,7 +25,6 @@ var _bib: Node3D
 var _shape: CollisionShape3D
 var _touch: Interactable
 var _held: Held
-var _ticks := 0
 var _seat: RestSalonFourteenth
 
 
@@ -124,7 +122,6 @@ func seat(player: Player) -> void:
 	Hands.of(player).discard()
 	_held = null
 	place = "table"
-	_ticks = 0
 	_put()
 
 
@@ -158,17 +155,9 @@ func _tick() -> void:
 	if player.global_position.distance_to(from) > NEAR or restaurant.is_watched(from):
 		return
 	_look_at_player(player)
-	_ticks += 1
 	if place == "table":
 		if _seat != null and _seat.bite():
 			_bib.rotation.z = randf_range(-0.4, 0.4)
-	elif _ticks % LEAVE == 0:
-		var next := (spot + 1 + randi() % (SPOTS.size() - 1)) % SPOTS.size()
-		var there := to_global(SPOTS[next][0])
-		if not restaurant.is_watched(there + Vector3.UP * 0.5) and player.global_position.distance_to(there) > 1.6:
-			spot = next
-			_put()
-			_look_at_player(player)
 
 
 ## Its head follows whoever is in the room, never quite far enough to be sure.

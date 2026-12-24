@@ -40,14 +40,12 @@ func test_restaurant_salon_mirror_keeps_what_is_cut() -> void:
 	check(absf(mirror.lines[0][-1].x - 0.24) < 0.03, "the line ends elsewhere")
 	station.leave()
 	await go(18.0, 11.0)
-	await wait_until(func() -> bool: return mirror.answered == 1, 30.0, "an answer")
 	var kept := saved(mirror)
 	mirror.restore({})
 	equal(mirror.lines.size(), 0, "lines after forgetting")
 	mirror.restore(kept)
 	equal(mirror.lines.size(), 1, "lines after restoring")
 	check(absf(mirror.lines[0][-1].x - 0.24) < 0.03, "the line moved")
-	equal(mirror.answered, 1, "answers after restoring")
 
 
 func test_restaurant_salon_glasses_are_tuned_and_play() -> void:

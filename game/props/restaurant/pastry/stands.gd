@@ -44,7 +44,7 @@ func restore(state: Variant) -> void:
 
 func _use(player: Player, i: int) -> void:
 	if left[i] <= 0:
-		Captions.say(self, "Crumbs. Look away, and see.")
+		Captions.say(self, "Crumbs.")
 		return
 	left[i] -= 1
 	sound("hotel_china", AT[i], -16.0)

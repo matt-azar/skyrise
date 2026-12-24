@@ -12,11 +12,11 @@
     ], [
       { "title": "Old bottles", "center": true }, { "line": true },
       { "hand": "Light the candle behind the neck." }, { "hand": "Tilt slowly. Never go back and forth: it wakes the sediment." },
-      { "hand": "When the dark comes up to the neck, stop. That part is his memories. Leave them to him." }
+      { "hand": "When the dark comes up to the neck, stop. That part stays in the bottle." }
     ], [
       { "title": "Behind the grille", "center": true }, { "line": true },
       { "hand": "One bottle, for M. Personne, when he comes." }, { "hand": "The key went up to the office for safekeeping." },
-      { "hand": "The level goes down a little each year. The wax is whole. I have stopped measuring." }
+      { "hand": "The level goes down a little each year. That is only the cork." }
     ]]
   },
   "bottle_tag": {
@@ -38,11 +38,11 @@
   "letters": {
     "name": "letters from guests", "style": "letter", "size": [0.18, 0.24],
     "pages": [[
-      { "small": "1909" }, { "hand": "Dear Madame, the gentleman at table one sent us a bottle. Please thank him. We turned to raise a glass, and he had gone. His napkin was still folding itself up, or so my wife says." }, { "hand": "Dr. A. Lemoine" }
+      { "small": "1909" }, { "hand": "Dear Madame, the gentleman at table one sent us a bottle. Please thank him. We turned to raise a glass, and he had gone. He had folded his napkin beautifully." }, { "hand": "Dr. A. Lemoine" }
     ], [
-      { "small": "1934" }, { "hand": "To the chef: I am seven. I left the carrots. Somebody ate them. Thank you to him." }, { "hand": "Colette" }
+      { "small": "1934" }, { "hand": "To the chef: I am seven. I left the carrots. Please tell nobody." }, { "hand": "Colette" }
     ], [
-      { "small": "1962" }, { "hand": "We asked for the table by the window and were told that nobody was sitting there. We said good. They said yes, he likes it." }, { "hand": "The Marchetti party, four" }
+      { "small": "1962" }, { "hand": "We asked for the table by the window and were told that it is always taken. Quite right. We would keep it, too." }, { "hand": "The Marchetti party, four" }
     ], [
       { "small": "No date" }, { "gap": 20 }, { "hand": "The sole was perfect." }, { "gap": 20 }, { "small": "Unsigned. The envelope was inside the locked desk. O.M." }
     ]]
@@ -51,7 +51,7 @@
     "name": "letter from the Guide", "style": "typed", "size": [0.18, 0.24],
     "pages": [[
       { "title": "The Guide", "center": true }, { "line": true },
-      { "text": "Madame," }, { "text": "It is our pleasure to send the third star. It is enclosed. It was already hung when our messenger arrived." },
+      { "text": "Madame," }, { "text": "It is our pleasure to send the third star. It is enclosed." },
       { "text": "The inspector sends his regards, and asks if he might have the same table tomorrow." }, { "gap": 10 }, { "hand": "He says you needn't get up." }
     ]]
   },
@@ -82,12 +82,12 @@
     "name": "card by the press", "style": "letter", "size": [0.15, 0.17],
     "pages": [[
       { "title": "The press", "center": true, "points": 58 }, { "line": true }, { "hand": "Set it. Ink it. Pull.", "points": 60 },
-      { "hand": "Every menu in the house is changed by supper. Don't ask by whom.", "points": 50 }
+      { "hand": "Every menu in the house is changed by supper.", "points": 50 }
     ]]
   },
   "key_note": {
     "name": "note in the key cabinet", "style": "letter", "size": [0.12, 0.09],
-    "pages": [[{ "hand": "Cellar grille: not here. The clock has it. That is why it is always five to eight.", "points": 64 }]]
+    "pages": [[{ "hand": "Cellar grille: not here. The clock has it.", "points": 64 }]]
   },
   "butter": {
     "name": "framed certificate", "style": "letter", "size": [0.3, 0.38], "accent": "14565c",
@@ -99,7 +99,7 @@
   "clean": {
     "name": "framed certificate", "style": "letter", "size": [0.42, 0.3], "accent": "4b2440",
     "pages": [[
-      { "title": "Certificate of Cleanliness", "center": true, "points": 54 }, { "line": true }, { "text": "The plates were found clean before they were washed.", "center": true }, { "gap": 10 }, { "text": "We have no form for this.", "center": true }, { "gap": 10 }, { "small": "Health Inspector, 1923. Renewed every year since, unasked.", "center": true }
+      { "title": "Certificate of Cleanliness", "center": true, "points": 54 }, { "line": true }, { "text": "The plates were found exceptionally clean.", "center": true }, { "gap": 10 }, { "text": "We have no form for this.", "center": true }, { "gap": 10 }, { "small": "Health Inspector, 1923. Renewed every year since, unasked.", "center": true }
     ]]
   },
   "brigade": {
@@ -112,18 +112,18 @@
   "guide": {
     "name": "the Guide", "style": "letter", "size": [0.2, 0.28], "accent": "14565c",
     "pages": [
-      [{ "title": "The Guide, 1900", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Not yet starred", "center": true }, { "text": "A new house. The room is handsome. The inspector was shown to a table already taken by a single guest, and dined standing." }],
-      [{ "title": "The Guide, 1901", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "One star", "center": true }, { "text": "Recommended. The sole is worth a detour. One other table was occupied. We did not see by whom." }],
-      [{ "title": "The Guide, 1904", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "One star", "center": true }, { "text": "As before. Our inspector reports that he was expected. He had told nobody. The house said: “Yes, he told us.”" }],
-      [{ "title": "The Guide, 1908", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "The duck is worth the journey. The clock in the office has stopped at five to eight. The kitchen has not." }],
+      [{ "title": "The Guide, 1900", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Not yet starred", "center": true }, { "text": "A new house. The room is handsome. The inspector was seated at once, beside a gentleman dining alone." }],
+      [{ "title": "The Guide, 1901", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "One star", "center": true }, { "text": "Recommended. The sole is worth a detour. One other table was occupied." }],
+      [{ "title": "The Guide, 1904", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "One star", "center": true }, { "text": "As before. Our inspector was recognized, he thinks by his shoes." }],
+      [{ "title": "The Guide, 1908", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "The duck is worth the journey." }],
       [{ "title": "The Guide, 1914", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "Open." }],
-      [{ "title": "The Guide, 1919", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "Still open. The same reservation. The plates are the same. The guest, one supposes, is the same." }],
-      [{ "title": "The Guide, 1927", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "Our inspector asked to see the other guest. The house was delighted, and asked him the same." }],
-      [{ "title": "The Guide, 1936", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "We have now sent nine inspectors. Each writes that somebody had just left. The chair was warm." }],
+      [{ "title": "The Guide, 1919", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "Still open. The same plates, and the same good temper." }],
+      [{ "title": "The Guide, 1927", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "The soufflé rose for our inspector. He rose, too." }],
+      [{ "title": "The Guide, 1936", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "We have now sent nine inspectors. Each asks to be sent again." }],
       [{ "title": "The Guide, 1951", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "The address has changed. The restaurant has not. It is now some way above the street." }],
-      [{ "title": "The Guide, 1968", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "We can find no inspector who admits to visiting since 1951. The reports arrive every spring, in good handwriting." }],
-      [{ "title": "The Guide, 1983", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "Two stars. A third was typed here and rubbed out. We do not own an eraser." }],
-      [{ "title": "The Guide, 2004", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "Perfect, says the report. It is signed “Nobody.” We have checked. Nobody works here." }]
+      [{ "title": "The Guide, 1968", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "The report arrives every spring, in good handwriting." }],
+      [{ "title": "The Guide, 1983", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "Two stars. A third was typed here and rubbed out." }],
+      [{ "title": "The Guide, 2004", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "Perfect, says the report. It is not signed." }]
     ]
   },
   "guide_star": {

@@ -96,9 +96,6 @@ func test_restaurant_bar_violins_play_stop_and_go_on() -> void:
 	machine.restore(state)
 	equal(machine.roll, "je_te_veux", "the roll after a visit")
 	check(absf(machine.at - stopped) < 0.1 and not machine.playing, "where it had stopped was forgotten")
-	machine.start_alone()
-	check(machine.playing, "it never starts by itself")
-	machine.set_playing(false)
 	await wait_until(func() -> bool: return not machine.is_processing(), 4.0, "the machine to rest")
 
 

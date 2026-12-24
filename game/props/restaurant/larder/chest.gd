@@ -34,7 +34,7 @@ func _ready() -> void:
 	_supper = pivot(Vector3(0.4, 0.27, 0.08))
 	handle("Look at the plate", Vector3(0.3, 0.14, 0.24), Vector3(0, 0.05, 0), func(_player: Player) -> void:
 		seen_plate = true
-		Captions.say(self, "A clean plate. It was a sandwich." if eaten else "A ham sandwich. The label says: M. Personne. Please do not touch."), _supper)
+		Captions.say(self, "A clean plate." if eaten else "A ham sandwich. The label says: M. Personne. Please do not touch."), _supper)
 	_show(true)
 	Blocks.light_from_probes(self)
 

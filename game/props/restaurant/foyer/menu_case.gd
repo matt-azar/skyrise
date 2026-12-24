@@ -59,7 +59,7 @@ func _show() -> void:
 	var printed: Dictionary = restaurant.memory.get("menu", {}) if restaurant != null else {}
 	_title.text = String(printed.get("title", "Personne"))
 	_title.pixel_size = 0.062 / 64.0 * minf(1.0, 14.0 / maxf(_title.text.length(), 1.0))
-	_motto.text = String(printed.get("motto", "Served to everybody. Eaten by nobody."))
+	_motto.text = String(printed.get("motto", "Seven courses, at eight o'clock."))
 	for bulb: MeshInstance3D in _bulbs:
 		bulb.set_surface_override_material(0, null if lit else Blocks.material("#8a8472 r0.3"))
 	_switch.prompt = "Switch the light off" if lit else "Switch the light on"

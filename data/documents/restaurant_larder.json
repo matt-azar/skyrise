@@ -28,7 +28,7 @@
     "pages": [[
       { "title": "Tides", "center": true }, { "small": "For the harbor below, kept by G., from this room", "center": true }, { "line": true },
       { "columns": [["", "High", "Low", "Feet"], ["Mon", "7:10", "1:22", "4.6"], ["Tue", "7:58", "2:11", "4.8"], ["Wed", "8:00", "2:15", "5.1"], ["Thu", "8:00", "2:15", "5.1"], ["Fri", "8:00", "2:15", "5.1"], ["Sat", "8:00", "2:15", "5.1"]] },
-      { "line": true }, { "text": "Since Wednesday it has been high at eight. I have asked the harbor. The harbor says no." },
+      { "line": true }, { "text": "Since Wednesday it has been high at eight." },
       { "hand": "The lobsters agree with me.   G." }
     ]]
   },
@@ -44,13 +44,13 @@
     "pages": [
       [
         { "title": "Larder log", "points": 50 }, { "line": true },
-        { "hand": "Mon. Forty dozen oysters in. Six went up." }, { "hand": "Tue. Cut a swan. It looked at me until four, then it could not." },
-        { "hand": "Wed. Cold draft under the ice door. There is nothing behind the ice door but ice." }
+        { "hand": "Mon. Forty dozen oysters in. Six went up." }, { "hand": "Tue. Cut a swan. It lasted until four." },
+        { "hand": "Wed. Cold draft under the ice door. New felt needed." }
       ],
       [
-        { "hand": "Thu. Left the swan in the tray, facing the wall. It was facing the room when I came in." },
-        { "hand": "Fri. Made a sandwich for M. Personne and put his name on it, so that nobody would eat it." },
-        { "hand": "Sat. Nobody ate it." }
+        { "hand": "Thu. New felt on the ice door. Better." },
+        { "hand": "Fri. Made a sandwich for M. Personne and put his name on it, so that it would be left alone." },
+        { "hand": "Sat. It was not left alone. Lucien?" }
       ]
     ]
   }

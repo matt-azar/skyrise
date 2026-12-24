@@ -148,7 +148,7 @@ func _add_bread() -> void:
 		made.add_child(mesh)
 		made.on_use = func(who: Player) -> void:
 			sound("bite", Vector3.ZERO, -8.0)
-			Captions.say(self, "Crisp. Baked twice a day, for nobody.")
+			Captions.say(self, "Crisp. Baked twice a day.")
 			Hands.of(who).discard()
 		Hands.of(player).take(made))
 	var fruit := pivot(Vector3(-0.56, TOP, 0.255))
@@ -163,7 +163,7 @@ func _add_bread() -> void:
 	part(RestCartsKit.gather(parts), Vector3.ZERO, fruit)
 	handle("Eat a grape", Vector3(0.22, 0.13, 0.19), Vector3(-0.6, TOP + 0.07, 0.3), func(_player: Player) -> void:
 		sound("bite", Vector3(-0.56, TOP, 0.255), -14.0, 1.4)
-		Captions.say(self, ["Cold and sweet.", "No seeds. Somebody took them out.", "You count them. One fewer, then not."].pick_random()))
+		Captions.say(self, ["Cold and sweet.", "No seeds. Somebody took them out.", "Black ones. The good kind."].pick_random()))
 
 
 static func _slice_of_bread() -> Mesh:

@@ -9,7 +9,7 @@ const ENOUGH := 0.06 ## How much tarnish may be left, on average.
 
 const PIECES: Array[Dictionary] = [
 	{"name": "The oval tray", "reach": Vector2(0.3, 0.2), "lump": 0.012, "done": "The ceiling is in it, and a lamp. You are not where you expected."},
-	{"name": "The big cloche", "reach": Vector2(0.175, 0.175), "lump": 0.12, "done": "The whole passage, bent round like a smile. Nobody in it."},
+	{"name": "The big cloche", "reach": Vector2(0.175, 0.175), "lump": 0.12, "done": "The whole passage, bent round like a smile."},
 	{"name": "The card tray", "reach": Vector2(0.16, 0.12), "lump": 0.01, "done": "Engraved on the back: M. P. It was always his."},
 ]
 

@@ -1,8 +1,8 @@
 {
   "lines": {
-    "bell_1": { "voice": "bm_george", "effect": "speaker", "text": "Good evening. Somebody will be with you presently. Nobody is with you already." },
+    "bell_1": { "voice": "bm_george", "effect": "speaker", "text": "Good evening. Somebody will be with you presently." },
     "bell_2": { "voice": "bm_george", "effect": "speaker", "text": "You rang. How very nice to hear it." },
-    "bell_3": { "voice": "bm_george", "effect": "speaker", "text": "Table seven is taken, as always. Please, sit. He never minds." },
+    "bell_3": { "voice": "bm_george", "effect": "speaker", "text": "Table seven is taken, as always. Any other is yours." },
     "tube_1": { "voice": "bm_george", "effect": "speaker", "text": "Anselme. I am not in the room, so everything must be perfect." },
     "order": { "voice": "bm_george", "effect": "speaker", "text": "I shall tell them. They were hoping that somebody would ask." },
     "laid_best": { "voice": "bm_george", "effect": "speaker", "text": "Not a millimeter. I should like to sit down for a moment." },
@@ -10,6 +10,6 @@
     "laid_poor": { "voice": "bm_george", "effect": "speaker", "text": "The soup will find its spoon. It has had to before." },
     "napkin_good": { "voice": "bm_george", "effect": "speaker", "text": "Good. A napkin should look as if it had been about to say something." },
     "napkin_swan": { "voice": "bm_george", "effect": "speaker", "text": "A swan. We do not put the swan on the bill." },
-    "star": { "voice": "bm_george", "effect": "speaker", "text": "Three stars. Do sit down, all of you. Nobody is watching." }
+    "star": { "voice": "bm_george", "effect": "speaker", "text": "Three stars. Do sit down, all of you." }
   }
 }

@@ -7,7 +7,7 @@ const SLATS := 17
 const STEP := 0.0395
 const WRITE := 0.76 ## The height of the writing surface.
 const DRAWERS: Array[String] = [
-	"Ribbon, sealing wax, and a fork somebody dropped to see who would come.",
+	"Ribbon, sealing wax, and one fork.",
 	"Bills, all paid. By whom isn't written down.",
 	"Forty-one thermometers, and a note: “All of them lie.”",
 	"Recipe cards. The one for the soufflé only says “Quietly.”",

@@ -81,7 +81,7 @@ func write() -> void:
 		_show()
 		_rest()
 		if word == "Nobody":
-			Captions.say(self, "It wrote itself, more or less."))
+			Captions.say(self, "Neatly done."))
 
 
 func _rest() -> void:

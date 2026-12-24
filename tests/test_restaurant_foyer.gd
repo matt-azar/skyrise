@@ -253,17 +253,8 @@ func test_restaurant_foyer_washroom() -> void:
 	check(find(toilet, "Pull the chain") != null, "no chain")
 
 
-func test_restaurant_foyer_engaged_closet() -> void:
+func test_restaurant_foyer_closet_opens() -> void:
 	var stalls := await enter("FoyerStalls")
-	var door := stalls.get_node(^"Closet3") as RestFoyerStallDoor
-	await stand(stalls, Vector3(0.98, 0, 1.5))
-	for i: int in 3:
-		await use(door._handle, "the engaged door")
-	check(not door.is_open, "it opened to a knock")
-	game.player.yaw += PI
-	await wait_until(func() -> bool: return door.is_open and not door.engaged, 6.0, "nobody to come out")
-	door.restore(saved(door))
-	check(door.is_open and not door.engaged, "the closet was not restored")
 	var free := stalls.get_node(^"Closet1") as RestFoyerStallDoor
 	await stand(stalls, Vector3(-0.98, 0, 1.5))
 	await use(free._handle, "a free closet")

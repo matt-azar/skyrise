@@ -1,13 +1,9 @@
 class_name RestFoyerStallDoor
 extends Door
-## The door of a closet: wood below, opal glass above, and a sign that says whether
-## somebody is in. One of them is engaged when the player comes. Nobody is in it.
+## The door of a closet: wood below, opal glass above, and a small sign.
 
 const RAISED := 0.13
 
-@export var engaged := false
-
-var _knocks := 0
 var _sign: Label3D
 
 
@@ -54,36 +50,16 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return {"turn": _hinge.rotation.y if is_open else 0.0, "engaged": engaged}
+	return {"turn": _hinge.rotation.y if is_open else 0.0}
 
 
 func restore(state: Variant) -> void:
 	if state is Dictionary:
-		engaged = bool((state as Dictionary).get("engaged", engaged))
 		super((state as Dictionary).get("turn", 0.0))
-
-
-func _on_used(player: Player) -> void:
-	if not engaged:
-		super(player)
-		return
-	_knocks += 1
-	Sounds.play(self, "hotel_knock", Vector3(0, 1.1, 0), -6.0)
-	Captions.say(self, ["Nobody answers.", "\"One moment,\" says nobody.", "Something turns the paper over, and reads on."][(_knocks - 1) % 3])
-	if _knocks == 3: # He leaves as soon as nobody can see him do it.
-		var restaurant := Personne.of(self)
-		if restaurant != null:
-			await get_tree().create_timer(3.0, false).timeout
-			restaurant.when_unseen(self, Vector3(0, 1.1, 0.02), func() -> void:
-				Sounds.play(self, "hotel_flush", Vector3(0, 0.8, -0.8), -10.0)
-				engaged = false
-				open(null, true))
 
 
 func _show() -> void:
 	super()
 	if _sign != null:
-		_sign.text = "Engaged" if engaged else "Vacant"
-		_sign.modulate = Color("7a2a22") if engaged else Color("14565c")
-		if engaged:
-			_handle.prompt = "Knock"
+		_sign.text = "Vacant"
+		_sign.modulate = Color("14565c")

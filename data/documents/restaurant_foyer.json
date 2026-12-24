@@ -6,8 +6,8 @@
       { "text": "To: Nobody" },
       { "text": "Dear Sir," },
       { "text": "It gives us great pleasure to award the house its third star. Our inspector has dined with you every evening since you opened, and has never found a fault he could name." },
-      { "text": "He writes that the plates came back clean. We believe this is a joke." },
-      { "text": "We would thank him in person, but we have never met him either." },
+      { "text": "He writes that the plates came back clean." },
+      { "text": "He asks us to keep his name to ourselves." },
       { "gap": 10 },
       { "hand": "With congratulations to whom it may concern,", "points": 40 },
       { "small": "Two screws enclosed." }
@@ -23,13 +23,13 @@
       { "hand": "Thursday. A party of nine. Table 10. M. Personne, 1. Table 7", "points": 42 },
       { "hand": "Friday. M. Personne, 1. Table 7", "points": 42 },
       { "gap": 10 },
-      { "small": "He does not telephone. The line is simply filled in when I open the book. A."  }
+      { "small": "He does not telephone. He writes himself in the evening before. A."  }
     ], [
       { "title": "Notes on guests", "points": 54 }, { "line": true },
       { "hand": "Never ask the Colonel about Tuesday.", "points": 42 },
       { "hand": "The parrot tips better than the Contessa.", "points": 42 },
       { "hand": "The Lenz brothers wish each other a happy birthday through the waiter.", "points": 42 },
-      { "hand": "M. Personne: no allergies, no complaints, no coat.", "points": 42 },
+      { "hand": "M. Personne: no allergies, no complaints.", "points": 42 },
       { "gap": 10 },
       { "small": "If he is the inspector, he is the most thorough they have ever sent." }
     ]]
@@ -38,12 +38,12 @@
     "name": "Madame Rose's notes", "style": "note", "paper": "e9dcbd", "ink": "3a2440", "size": [0.16, 0.22],
     "pages": [[
       { "title": "Eight without tickets", "points": 56 }, { "line": true },
-      { "text": "Somebody has shuffled my numbers again.", "points": 46 },
+      { "text": "My numbers are all in a muddle again.", "points": 46 },
       { "text": "Turn the rail. Match each coat to its claim. Brush it, or it goes out looking like the weather.", "points": 46 },
       { "text": "Furs shed. Capes sulk. The diver drips.", "points": 46 }
     ], [
       { "text": "Hook 7 is taken.", "points": 52 },
-      { "text": "I know it looks free. Ask it if you like.", "points": 46 },
+      { "text": "Number seven is kept for M. Personne.", "points": 46 },
       { "gap": 20 },
       { "text": "Whatever you carry, I can keep it. I have kept a cello and a husband.", "points": 46 },
       { "text": "Rose", "points": 56 }
@@ -52,7 +52,7 @@
   "rose_ivy": {
     "name": "slip of paper", "style": "note", "paper": "f3ecd8", "ink": "2a4a3a", "size": [0.1, 0.12],
     "pages": [[
-      { "text": "Rose, may I leave my apron on 8? It is next to his, and dry.", "points": 62 },
+      { "text": "Rose, may I leave my apron on 8? It is only damp.", "points": 62 },
       { "text": "Ivy", "points": 70 }
     ]]
   }

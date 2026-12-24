@@ -99,7 +99,7 @@ func _give(player: Player) -> void:
 	var held := RestCellarThings.family_bottle(which)
 	sound("hotel_clink", Vector3(0, 1.1, 0.2), -10.0, 0.75)
 	Hands.of(player).take(held)
-	Captions.say(self, "Dust, and a label. Somebody has written a name on it.")
+	Captions.say(self, "Dust, and a label.")
 
 
 ## Counts them. There is one more than there was.
@@ -111,13 +111,13 @@ func add_up() -> void:
 	if count == FIRST + 1:
 		line = "%d. The slate said %d." % [count, count - 1]
 	elif count == FIRST + 2:
-		line = "%d. You were careful." % count
+		line = "%d." % count
 	elif count == FIRST + 5:
-		line = "%d. The newest one is warm." % count
+		line = "%d." % count
 	elif count == _capacity:
 		line = "%d. The bin is full. It holds %d." % [count, count - 1]
 	elif count > _capacity:
-		line = "%d. There is no room for the last one. It is there." % count
+		line = "%d." % count
 	Captions.say(self, line)
 	_show()
 

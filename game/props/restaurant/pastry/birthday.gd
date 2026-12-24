@@ -1,18 +1,15 @@
 class_name RestPastryBirthday
 extends Prop
-## A birthday cake for table 7. There is room for a name, and no name. Its candles go out
-## by themselves once nobody is looking, all at one breath.
+## A birthday cake for table 7. There is room for a name, and no name. Its candles
+## can be lit and blown out.
 
 const CANDLES := 7
 const TOP := 0.21
-const WAIT := 6.0
 
 var lit := false
-var wishes := 0
 
 var _flames: Array[MeshInstance3D] = []
 var _handle: Interactable
-var _turn := 0
 
 
 func _ready() -> void:
@@ -45,49 +42,31 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return {"lit": lit, "wishes": wishes}
+	return {"lit": lit}
 
 
 func restore(state: Variant) -> void:
 	var was := state as Dictionary
 	lit = bool(was.get("lit", false))
-	wishes = int(was.get("wishes", 0))
 	_show()
-	if lit:
-		_wait_for_a_wish()
 
 
 func _use(_player: Player) -> void:
 	if lit:
 		blow()
-		Captions.say(self, "You make a wish. It is somebody's birthday.")
+		Captions.say(self, "You make a wish.")
 	elif Hands.has(self, "matches"):
 		lit = true
 		sound("penthouse_kitchen_match", Vector3(0, TOP, 0), -8.0)
 		_show()
-		_wait_for_a_wish()
 	else:
-		Captions.say(self, "The candles are warm." if wishes > 0 else "Seven candles, and no name. There are matches in the big table's drawer.")
+		Captions.say(self, "Seven candles, and no name. There are matches in the big table's drawer.")
 
 
 func blow() -> void:
 	lit = false
-	_turn += 1
 	sound("penthouse_kitchen_blow", Vector3(0, TOP, 0), -8.0)
 	_show()
-
-
-func _wait_for_a_wish() -> void:
-	var restaurant := Personne.of(self)
-	if restaurant == null:
-		return
-	_turn += 1
-	var turn := _turn
-	await get_tree().create_timer(WAIT, false).timeout
-	restaurant.when_unseen(self, Vector3(0, TOP, 0), func() -> void:
-		if turn == _turn and lit:
-			wishes += 1
-			blow())
 
 
 func _show() -> void:

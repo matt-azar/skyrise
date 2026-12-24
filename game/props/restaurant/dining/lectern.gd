@@ -56,7 +56,7 @@ func _ready() -> void:
 func order(id: String) -> void:
 	var restaurant := Personne.of(self)
 	if restaurant != null and restaurant.has_served(id):
-		Captions.say(self, "Served tonight. The plate came back clean.")
+		Captions.say(self, "Served tonight.")
 		return
 	if id in ordered:
 		Captions.say(self, "Already asked for. Somebody has to make it.")

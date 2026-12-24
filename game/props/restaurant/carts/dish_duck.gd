@@ -121,5 +121,5 @@ static func taste(data: Dictionary) -> String:
 	if spirit > 2:
 		return "There is some duck in this cognac."
 	if float(data.get("quality", 1.0)) > 0.85:
-		return "Iron, pepper, smoke and butter. Nobody has had better."
+		return "Iron, pepper, smoke and butter. You have not had better."
 	return "Rich and dark. A little sooner, or a little later."

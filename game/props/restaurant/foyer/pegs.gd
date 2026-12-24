@@ -1,20 +1,19 @@
 class_name RestFoyerPegs
 extends Prop
-## Nine numbered hooks for guests who come every night. M. Personne has No. 7. A hanger
-## swings on it, with nothing on the hanger. Whatever the player leaves with Madame Rose
+## Nine numbered hooks for guests who come every night. M. Personne has No. 7. It
+## holds an empty hanger. Whatever the player leaves with Madame Rose
 ## hangs on No. 9.
 
 const GROUP := &"rest_foyer_pegs"
 const ON := {
 	2: "A scarf, knitted by somebody who could not stop.",
 	4: "A cane with a silver duck. The duck has been polished down to an idea.",
-	5: "A bowler. It is hung here by a different man each night.",
+	5: "A bowler, brushed.",
 	8: "An apron, still damp. IVY is stitched inside the band.",
 }
 const SEVEN: Array[String] = [
-	"Nothing on the hanger. It was swinging before you came in.",
-	"You hold it still. You let go. It goes on where it left off.",
-	"There is a warm place just under it, about the size of a coat.",
+	"No. 7. A good hanger, and nothing on it.",
+	"Cedar, and freshly dusted."
 ]
 
 var _swing: Node3D
@@ -74,22 +73,13 @@ func _dress() -> void:
 	tube([Vector3(_x(8) - 0.075, 1.72, 0.085), Vector3(_x(8), 1.735, 0.09), Vector3(_x(8) + 0.075, 1.72, 0.085)], 0.006, "#e9e4d6 r0.95", things)
 
 
-func _rock() -> void:
-	if _tween != null:
-		_tween.kill()
-	_tween = create_tween().set_loops().set_trans(Tween.TRANS_SINE)
-	_tween.tween_property(_swing, "rotation:z", 0.13, 0.95)
-	_tween.tween_property(_swing, "rotation:z", -0.13, 0.95)
-
-
 func _touch(_player: Player) -> void:
 	sound("bowling_bar_hanger", Vector3(_x(7), 1.7, 0.1), -12.0)
 	if _tween != null:
 		_tween.kill()
 	var still := create_tween()
-	still.tween_property(_swing, "rotation:z", 0.0, 0.15)
-	still.tween_interval(1.1)
-	still.tween_callback(_rock)
+	for turn: float in [0.13, -0.09, 0.05, 0.0]:
+		still.tween_property(_swing, "rotation:z", turn, 0.45).set_trans(Tween.TRANS_SINE)
 	Captions.say(self, SEVEN[_asked % SEVEN.size()], 4.0)
 	_asked += 1
 	if _asked == 1:

@@ -4,7 +4,7 @@ extends Prop
 ## player looks away: the napkin, the bread, the wine, and at last a coin and a note.
 
 const TOP := 0.76
-const EVERY := 11.0 # Seconds between two things that nobody does.
+const EVERY := 100.0 # Seconds between two small changes, so that one is seldom noticed.
 const GLASS_AT := Vector3(0.205, TOP, 0.14)
 const BELL_AT := Vector3(0.355, TOP, 0.07) # To the right of the glass, or it hides the bell from the chair.
 const SERVED := Vector3(0, TOP + 0.008, 0.27)
@@ -149,12 +149,12 @@ func _use_napkin(player: Player) -> void:
 		hands.take(RestDiningCloth.held(napkin))
 		napkin = brought
 		stage = LAID if stage == NAPKIN else stage
-		Captions.say(self, "He will be pleased. Nobody notices these things.")
+		Captions.say(self, "%s. It suits the table." % RestDiningCloth.NAMES[napkin])
 	elif stage >= NAPKIN and stage < PAID:
-		Captions.say(self, "It is still warm.")
+		Captions.say(self, "Unfolded. Best left alone.")
 		return
 	else:
-		Captions.say(self, "%s. Folded for somebody else." % RestDiningCloth.NAMES[napkin])
+		Captions.say(self, "%s. Folded for the guest." % RestDiningCloth.NAMES[napkin])
 		return
 	sound("restaurant_dining_cloth", _napkin.position, -10.0)
 	_show()
@@ -165,7 +165,7 @@ func _use_glass(player: Player) -> void:
 	var held := hands.item
 	if held != null and (String(held.id).begins_with("dining_wine") or String(held.id).begins_with("wine")):
 		if wine > 0.95:
-			Captions.say(self, "It is full. It was full before, too.")
+			Captions.say(self, "It is full.")
 			return
 		wine = 1.0
 		wine_name = held.title
@@ -173,7 +173,7 @@ func _use_glass(player: Player) -> void:
 	elif wine > 0.1:
 		wine = maxf(wine - 0.5, 0.0)
 		sound("hotel_clink", GLASS_AT, -20.0, 1.2)
-		Captions.say(self, "%sIt was poured for somebody who likes what you like." % (wine_name + ". " if not wine_name.is_empty() else ""))
+		Captions.say(self, "%sA good one." % (wine_name + ". " if not wine_name.is_empty() else ""))
 	else:
 		Captions.say(self, "Empty. There is a bottle on ice behind you.")
 	_show()
@@ -235,7 +235,8 @@ func _show() -> void:
 	_bread[1].visible = stage < BREAD
 	_bread[0].rotation.z = 0.9 if stage >= BREAD else 0.0
 	_coin.visible = stage == PAID
-	_note.visible = stage == PAID
-	_note.collision_layer = Interactable.LAYER if stage == PAID else 0
+	var thanked := stage == PAID and Personne.of(self) != null and Personne.of(self).has_star()
+	_note.visible = thanked
+	_note.collision_layer = Interactable.LAYER if thanked else 0
 	_crumbs.visible = crumbs
 	_sweep.collision_layer = Interactable.LAYER if crumbs else 0

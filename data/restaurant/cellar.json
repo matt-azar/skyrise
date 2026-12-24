@@ -50,13 +50,13 @@
     { "region": "provence", "color": "#eeb09a", "look": "The pink of a shell", "nose": ["peach skin", "thyme", "salt air"], "taste": "It tastes of having nothing to do.", "remark": "Provence. She only visits in summer." },
     { "region": "languedoc", "color": "#5e1220", "look": "Red, and not shy", "nose": ["warm stones", "black olive", "rosemary"], "taste": "Sun, dust and a long walk.", "remark": "The Languedoc. There are many of them, and they all sent a card." }
   ],
-  "titles": ["Personne", "Dinner for Nobody", "A Table for One", "The Eight O'Clock", "Seven Courses", "The Third Star", "The Kept Table", "What There Is"],
+  "titles": ["Personne", "Dinner at Eight", "A Table for One", "The Eight O'Clock", "Seven Courses", "The Third Star", "The Kept Table", "What There Is"],
   "mottos": ["Everything is ready.", "Nobody goes hungry.", "We have kept your table.", "Served hot. Returned clean.", "With all our hearts.", "Elbows are forgiven.", "Please don't get up.", "The soup can wait no longer."],
   "theories": [
     { "who": "Anselme", "note": "Tall. Gray gloves.", "say": "Anselme: “Tall, with gray gloves. I have never seen the gloves. I noticed their absence.”" },
     { "who": "Mme. Rose", "note": "A small coat", "say": "Madame Rose: “His ticket is always out and his peg is always empty. So, a very small coat.”" },
     { "who": "Gaspard", "note": "A sailor", "say": "Gaspard: “He eats oysters without a sound. Navy.”" },
-    { "who": "Bettine", "note": "Shy!", "say": "Bettine: “He's shy! He waits until we all look away. I would, too.”" },
+    { "who": "Bettine", "note": "Shy!", "say": "Bettine: “He's shy! He always asks for the corner.”" },
     { "who": "Lucien", "note": "Family?", "say": "Lucien: “He leaves the glass empty and the sediment in it. That is somebody who was brought up properly.”" },
     { "who": "Odile", "note": "Hungry", "say": "Odile: “Hungry. That is all I need to know.”" }
   ]

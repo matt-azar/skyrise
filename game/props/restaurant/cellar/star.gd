@@ -28,9 +28,9 @@ func _ready() -> void:
 	handle("Look at the stars", Vector3(0.8, 0.36, 0.06), Vector3(0, 0, 0.02), func(_player: Player) -> void:
 		if _third.visible:
 			sound("hotel_silver", PLACES[2], -14.0, 1.4)
-			Captions.say(self, "Three. The last one is a little warm.")
+			Captions.say(self, "Three. The last one is very new.")
 		else:
-			Captions.say(self, "Two stars, polished daily, and a space. The space is polished, too."))
+			Captions.say(self, "Two stars, polished daily, and a space."))
 	var home := Personne.of(self)
 	if home != null:
 		home.news.connect(func(what: StringName, _about: Dictionary) -> void:

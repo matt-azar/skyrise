@@ -22,7 +22,7 @@ func _ready() -> void:
 	rounded(Vector3(SIZE.x, SIZE.y, 0.014), 0.004, Vector3(SIZE.x / 2.0, 0, 0), "rest_wood_loose", _hinge)
 	tube([Vector3(0.03, -0.07, 0.008), Vector3(0.025, 0.02, 0.008), Vector3(0.06, 0.07, 0.008), Vector3(0.13, 0.05, 0.008), Vector3(0.2, 0.07, 0.008), Vector3(0.235, 0.02, 0.008), Vector3(0.23, -0.07, 0.008)], 0.0045, "#b08a45 r0.34 m0.85", _hinge)
 	ball(0.011, Vector3(0.215, 0, 0.018), "#b08a45 r0.34 m0.85", _hinge)
-	var inside := words("Look.\nWait.\nLook again.\nThen knock.", 0.019, Vector3(SIZE.x / 2.0, 0, -0.0085), Color("e4d8bb"), "hand", _hinge)
+	var inside := words("Look.\nThen knock.", 0.019, Vector3(SIZE.x / 2.0, 0, -0.0085), Color("e4d8bb"), "hand", _hinge)
 	inside.rotation.y = PI
 	inside.visibility_range_end = 3.0
 	_handle = handle("Open the little door", Vector3(SIZE.x + 0.04, SIZE.y + 0.04, 0.1), AT + Vector3(0, 0, 0.05), func(_player: Player) -> void: swing(not is_open))
@@ -46,4 +46,4 @@ func swing(now: bool) -> void:
 	sound("restaurant_salon_slot", AT, -10.0)
 	create_tween().tween_property(_shutter, ^"position:x", AT.x, 0.32)
 	await get_tree().create_timer(0.9, false).timeout
-	Captions.say(self, ["A slot into the passage. Somebody on the other side has shut it.", "Shut again. They are quick.", "This time it was shut politely."][mini(_times - 1, 2)])
+	Captions.say(self, "A slot into the passage, so that waiters needn't come in. It shuts by a spring.")

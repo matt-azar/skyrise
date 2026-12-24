@@ -78,13 +78,7 @@ func _knock(which: int, at: Vector3) -> void:
 	if which < 2:
 		Captions.say(self, ["Full. It sounds pleased.", "Half full. Lucien says: half drunk."][which])
 		return
-	knocks += 1
-	if knocks % 3 != 0:
-		Captions.say(self, "Empty.")
-		return
-	await get_tree().create_timer(1.6, false).timeout
-	sound("restaurant_cellar_knock_back", at, 0.0)
-	Captions.say(self, "Two knocks, from inside.")
+	Captions.say(self, "Empty.")
 
 
 func capture() -> Variant:

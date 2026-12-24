@@ -7,7 +7,7 @@
     "tasting_none": { "voice": "bm_fable", "effect": "speaker", "text": "None. Remarkable. They are all pretending they aren't hurt." },
     "decant_clear": { "voice": "bm_fable", "effect": "speaker", "text": "Clear as a good conscience. He is awake now. Let him breathe before you ask him anything." },
     "decant_cloudy": { "voice": "bm_fable", "effect": "speaker", "text": "A little cloudy. At his age, one is allowed to bring one's past to the table." },
-    "grille": { "voice": "bm_fable", "effect": "speaker", "text": "So you found the key. Look at him, but don't wake him. He is for somebody." },
+    "grille": { "voice": "bm_fable", "effect": "speaker", "text": "So you found the key. Look, but don't touch. He is promised." },
     "odile_phone": { "voice": "bf_isabella", "effect": "phone", "text": "Kitchen. If it is hot, bring it. If it is cold, explain it." },
     "odile_star": { "voice": "bf_isabella", "effect": "phone", "text": "Three. Good. The oven is still on." }
   }

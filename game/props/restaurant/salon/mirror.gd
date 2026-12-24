@@ -2,7 +2,7 @@ class_name RestSalonMirror
 extends Prop
 ## The mirror of the private salon. Ladies tried their diamonds on such glasses, and
 ## signed them. The player takes the ring from the dish and cuts lines by hand. They are
-## saved. Now and then, while nobody looks, somebody answers in a word or two.
+## saved.
 
 const GLASS := Vector2(1.5, 1.5)
 const FOOT := 0.95 # The glass's lower edge.
@@ -11,18 +11,13 @@ const DISH := Vector3(0.38, 0.885, 0.13)
 const STEP := 0.004 # Shortest piece of a line.
 const PIECE := 90 # Points in a line before it is laid down and goes on in another.
 const MOST := 6000 # Points kept.
-const TICK := 5.0
-const WAIT := 2 # Ticks before an answer.
 
 ## The player's lines.
 var lines: Array[PackedVector2Array] = []
-## How many answers have been cut.
-var answered := 0
 
 var _data: Dictionary
 var _station: PropStation
 var _mine: MeshInstance3D
-var _theirs: MeshInstance3D
 var _wet: MeshInstance3D # The line being drawn.
 var _drawing := PackedVector2Array()
 var _ring: Node3D
@@ -30,8 +25,6 @@ var _squeal: AudioStreamPlayer3D
 var _pen := Vector2(0, 0.7)
 var _down := false
 var _loud := 0.0
-var _cut := 0 # New lines since the last answer.
-var _waited := 0
 
 
 func _ready() -> void:
@@ -44,7 +37,6 @@ func _ready() -> void:
 		old.append_array(RestSalonScratches.strokes(mark))
 	_sheet(RestSalonScratches.mesh(old, 0.0025, 0.55), 0.0)
 	await FloorManager.breathe(self)
-	_theirs = _sheet(ArrayMesh.new(), 0.0006)
 	_mine = _sheet(ArrayMesh.new(), 0.0012)
 	_wet = _sheet(ArrayMesh.new(), 0.0016)
 	_ring = _make_ring()
@@ -60,11 +52,6 @@ func _ready() -> void:
 	_station.finished.connect(_stop)
 	_station.pressed.connect(_on_pressed)
 	set_process(false)
-	var timer := Timer.new()
-	timer.wait_time = TICK
-	timer.autostart = true
-	timer.timeout.connect(_tick)
-	add_child(timer)
 	_show()
 
 
@@ -158,8 +145,6 @@ func _press(now: bool) -> void:
 func _lift() -> void:
 	if _drawing.size() > 1:
 		_lay()
-		_cut += 1
-		_waited = 0
 	_drawing = PackedVector2Array()
 	_wet.mesh = ArrayMesh.new()
 	_down = false
@@ -207,31 +192,8 @@ func _process(delta: float) -> void:
 		_squeal.stop()
 
 
-## Somebody answers, once the player has written something and looks away.
-func _tick() -> void:
-	var restaurant := Personne.of(self)
-	if _cut == 0 or _station.in_use() or restaurant == null or answered >= (_data.answers as Array).size():
-		return
-	_waited += 1
-	if _waited < WAIT or restaurant.is_watched(to_global(Vector3(0, 1.7, 0.1))):
-		return
-	answer()
-
-
-func answer() -> void:
-	answered = mini(answered + 1, (_data.answers as Array).size())
-	_cut = 0
-	_waited = 0
-	_show()
-	sound("restaurant_salon_slot", Vector3(0, 1.7, 0.1), -34.0, 2.6) # Not quite silent.
-
-
 func _show() -> void:
 	_mine.mesh = RestSalonScratches.mesh(lines, 0.0027, 0.95)
-	var said: Array[PackedVector2Array] = []
-	for i: int in answered:
-		said.append_array(RestSalonScratches.write(_data.letters, _data.answers[i]))
-	_theirs.mesh = RestSalonScratches.mesh(said, 0.0027, 0.95)
 	if not _station.in_use():
 		_ring.position = DISH
 		_ring.rotation = Vector3(0.9, 0.5, 0)
@@ -246,7 +208,7 @@ func capture() -> Variant:
 			flat.append(roundi(point.x * 10000.0))
 			flat.append(roundi(point.y * 10000.0))
 		kept.append(flat)
-	return {"lines": kept, "answered": answered, "cut": _cut}
+	return {"lines": kept}
 
 
 func restore(state: Variant) -> void:
@@ -257,7 +219,5 @@ func restore(state: Variant) -> void:
 		for i: int in range(0, flat.size() - 1, 2):
 			line.append(Vector2(float(flat[i]), float(flat[i + 1])) / 10000.0)
 		lines.append(line)
-	answered = clampi(int(kept.get("answered", 0)), 0, (_data.answers as Array).size())
-	_cut = int(kept.get("cut", 0))
 	if _mine != null:
 		_show()

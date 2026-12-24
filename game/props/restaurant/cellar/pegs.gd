@@ -19,5 +19,5 @@ func _ready() -> void:
 			Captions.say(self, COATS[i].line))
 		await FloorManager.breathe(self)
 	handle("Look at the empty hook", Vector3(0.24, 0.3, 0.2), Vector3(HOOKS[3], -0.05, 0.1), func(_player: Player) -> void:
-		Captions.say(self, "Kept free. It is warm, as if a coat had just been taken."))
+		Captions.say(self, "Kept free."))
 	Blocks.light_from_probes(self)

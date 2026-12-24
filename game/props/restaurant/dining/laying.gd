@@ -318,7 +318,7 @@ func _judge() -> void:
 
 func clear() -> void:
 	if place.is_full():
-		Captions.say(self, "Somebody is still eating.")
+		Captions.say(self, "There is still a plate on it.")
 		return
 	laid.clear()
 	place.restore({})

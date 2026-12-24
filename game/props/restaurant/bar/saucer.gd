@@ -31,7 +31,7 @@ func _ready() -> void:
 		for toe: int in 4:
 			cylinder(0.0036, 0.0008, Vector3(-0.0095 + toe * 0.0063, 0, -0.0115 - 0.003 * float(toe in [1, 2])), fade, paw)
 	handle("Look at the saucer", Vector3(0.2, 0.08, 0.2), Vector3(0, 0.04, 0), func(_player: Player) -> void:
-		Captions.say(self, "Full. It will not last." if full else SAUCER_LINES[times % SAUCER_LINES.size()]))
+		Captions.say(self, "Full." if full else SAUCER_LINES[times % SAUCER_LINES.size()]))
 	handle("Pour a little milk", Vector3(0.13, 0.13, 0.13), Vector3(0.19, 0.06, -0.03), func(_player: Player) -> void: pour())
 	_show()
 	Blocks.light_from_probes(self)
@@ -39,7 +39,7 @@ func _ready() -> void:
 
 func pour() -> void:
 	if full or _busy:
-		Captions.say(self, "It is full. Give it a moment, and your back.")
+		Captions.say(self, "It is full.")
 		return
 	_busy = true
 	var tween := create_tween().set_trans(Tween.TRANS_SINE)

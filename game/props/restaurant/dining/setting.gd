@@ -55,7 +55,7 @@ func _show() -> void:
 
 func _shake_out(i: int) -> void:
 	if i in loose:
-		Captions.say(self, "You try. It was better before. Leave it to the house.")
+		Captions.say(self, "You try. It was better before.")
 		return
 	loose.append(i)
 	sound("restaurant_dining_cloth", _napkins[i].position, -6.0)

@@ -34,7 +34,7 @@ func _ready() -> void:
 	_card.rotation.x = -0.25
 	_card.visibility_range_end = 4.0
 	handle("Read the fourteenth card", Vector3(0.12, 0.07, 0.05), PLATE + Vector3(0, 0.03, 0.2), func(_player: Player) -> void:
-		Captions.say(self, "\"M. Quatorze.\" The ink is older than the other cards." if eaten == 0 else "\"M. Quatorze.\" On the back, in very small letters: more."))
+		Captions.say(self, "\"M. Quatorze.\""))
 	_voice = Voice.add_to(self, Vector3(-0.6, 1.4, 6.2), -4.0)
 	_show()
 
@@ -63,22 +63,22 @@ func _use_chair(player: Player) -> void:
 			await get_tree().create_timer(1.8, false).timeout
 			_voice.speak("restaurant_salon/seated")
 	elif cat != null and cat.is_at_table():
-		Captions.say(self, ["He sits very straight. He has had practice.", "He was looking the other way before.", "He is waiting for you to look at something else."][randi() % 3])
+		Captions.say(self, ["He sits very straight. He has had practice.", "A black cat, carved in wood, with a napkin.", "Good company, for wood."][randi() % 3])
 	else:
-		Captions.say(self, "Thirteen at table is bad luck. This chair is for the fourteenth. He is somewhere in the room.")
+		Captions.say(self, "Thirteen at table is bad luck. This chair is for the fourteenth. He is the cat in the corner.")
 
 
 func _use_plate(player: Player) -> void:
 	if Hands.has(self, "sardine"):
 		if eaten == 0:
-			Captions.say(self, "He has one already.")
+			Captions.say(self, "There is one on the plate.")
 			return
 		Hands.of(player).discard()
 		eaten = 0
 		sound("hotel_china", PLATE, -14.0, 1.2)
 		_show()
 	else:
-		Captions.say(self, ["One sardine, on Sunday china.", "Half a sardine. It was whole a moment ago.", "Bones, very neatly left."][eaten])
+		Captions.say(self, ["One sardine, on Sunday china.", "Half a sardine.", "Bones, very neatly left."][eaten])
 
 
 ## The cat eats some of what is there. Only call it unseen. False if nothing is left.

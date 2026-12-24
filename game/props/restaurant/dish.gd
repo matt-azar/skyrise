@@ -82,7 +82,7 @@ static func taste(data: Dictionary) -> String:
 	if artist != null and artist.has_method(&"taste"):
 		return String(artist.call(&"taste", data))
 	var quality := float(data.quality)
-	return "Perfect. Somebody taught you well." if quality > 0.85 else "Very good. A little more care next time." if quality > 0.5 else "It is food. Nobody will complain."
+	return "Perfect. Somebody taught you well." if quality > 0.85 else "Very good. A little more care next time." if quality > 0.5 else "It is food. It will do."
 
 
 static func _artist(course: String) -> GDScript:

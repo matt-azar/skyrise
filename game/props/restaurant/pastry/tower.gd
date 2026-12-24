@@ -200,7 +200,7 @@ func spin(turn: float) -> void:
 		_spinning.stop()
 		_fork.visible = false
 		sound("restaurant_pastry_glint", BASE + Vector3.UP * 0.3, -8.0)
-		Captions.say(self, "A veil of sugar. For a wedding, if anybody comes.")
+		Captions.say(self, "A veil of sugar. For a wedding.")
 		_tell()
 
 
@@ -219,7 +219,7 @@ func _use_back(player: Player) -> void:
 	Hands.of(player).take(RestPastryTreats.held("puff"))
 	sound("pier_food_crack", BASE, -14.0)
 	eaten += 1
-	Captions.say(self, "From the bowl. The tower has none to spare." if puffs.size() < 8 else "Nobody will see the gap." if eaten == 1 else "There is no gap. There was one.")
+	Captions.say(self, "From the bowl. The tower has none to spare." if puffs.size() < 8 else "The gap hardly shows.")
 
 
 ## Once everybody has gone, a tower that leans is found leaning the other way.

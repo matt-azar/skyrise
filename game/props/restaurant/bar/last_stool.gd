@@ -35,24 +35,24 @@ func use(player: Player) -> void:
 	var hands := Hands.of(player)
 	if hands.item != null and hands.item.id == &"absinthe":
 		if not drink.is_empty() and float(drink.get("left", 0.0)) > 0.01:
-			Captions.say(self, "He has one. He is strict about it.")
+			Captions.say(self, "There is a glass there already.")
 			return
 		drink = hands.item.data.duplicate(true)
 		hands.discard()
 		coin = false
 		sound("hotel_clink", Vector3.ZERO, -14.0)
-		Captions.say(self, "For M. Personne. He will not mind the wait.")
+		Captions.say(self, "For M. Personne.")
 		_show()
 		_wait_for_nobody()
 	elif coin:
 		coin = false
 		sound("bowling_bar_coin", Vector3.ZERO, -14.0)
-		Captions.say(self, "One franc, 1899, still warm. It goes in the till.")
+		Captions.say(self, "One franc, 1899. It goes in the till.")
 		_show()
 	elif drink.is_empty():
 		Captions.say(self, "Kept for M. Personne. One absinthe a night, always paid.")
 	elif float(drink.get("left", 0.0)) > 0.01:
-		Captions.say(self, "It is his. Look away for a while.")
+		Captions.say(self, "Kept for M. Personne.")
 	else:
 		drink = {}
 		sound("hotel_clink", Vector3.ZERO, -16.0, 1.1)

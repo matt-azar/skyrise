@@ -3,7 +3,7 @@
     "name": "sign on the oven", "style": "deco", "size": [0.3, 0.2],
     "pages": [[
       { "title": "Do not open this door", "center": true, "points": 54 }, { "line": true },
-      { "text": "It is rising. It knows when it is being looked at. Look through the window like everybody else.", "center": true, "points": 32 },
+      { "text": "It is rising. Look through the window like everybody else.", "center": true, "points": 32 },
       { "hand": "This means Lucien.   B.", "color": "e9d9a8", "center": true }
     ]]
   },
@@ -45,7 +45,7 @@
   "plates": {
     "name": "note on the dresser", "style": "note", "size": [0.15, 0.16],
     "pages": [[
-      { "hand": "Table one had the soufflé again.", "points": 54 }, { "hand": "The spoon was not even wet.", "points": 54 },
+      { "hand": "Table one had the soufflé again.", "points": 54 }, { "hand": "Not a crumb left.", "points": 54 },
       { "hand": "He folded the napkin into a swan. I made one back, in sugar. It is on the shelf.", "points": 54 }
     ]]
   },
@@ -54,7 +54,7 @@
     "pages": [[
       { "title": "Table 7", "points": 60 },
       { "text": "Birthday. No name was given.", "points": 40 },
-      { "text": "Nobody knows how old.", "points": 40 },
+      { "text": "Nor how old.", "points": 40 },
       { "hand": "Seven candles, then.   B.", "points": 50 }
     ]]
   },
@@ -72,8 +72,8 @@
     ], [
       { "title": "The tower" },
       { "text": "Dip each puff for half a second. Aim for the middle. If you do not, it will lean." },
-      { "text": "Let it lean. I left one leaning to the left on Friday. On Saturday it leaned to the right." },
-      { "hand": "I did not touch it. Nobody did." }
+      { "text": "Let it lean. I left one leaning to the left on Friday. On Saturday it still stood." },
+      { "hand": "We ate it on Sunday." }
     ], [
       { "title": "Shapes" },
       { "text": "Flour, pin, flour, pin. Five times and it is thin enough. The cutters are in the drawer under your hand." },
@@ -83,7 +83,7 @@
       { "title": "For M. Personne" },
       { "text": "He never asks for anything. So:" },
       { "text": "Orange in winter, cherry in summer. Nothing with nuts, in case." },
-      { "hand": "He left a petal on the plate. A sugar one. It was not one of mine." }
+      { "hand": "He left a petal on the plate. A sugar one. I will pretend that he forgot it." }
     ]]
   }
 }

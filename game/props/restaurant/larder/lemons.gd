@@ -26,7 +26,7 @@ func _take(player: Player) -> void:
 		return
 	if left <= 0:
 		left = COUNT
-		Captions.say(self, "You look away, and look back. There are seven again.")
+		Captions.say(self, "There are plenty.")
 		_show()
 		return
 	left -= 1

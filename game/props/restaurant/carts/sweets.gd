@@ -191,7 +191,7 @@ func _take_cake(player: Player) -> void:
 		if i != missing and not taken.has(i):
 			left.append(i)
 	if left.is_empty():
-		Captions.say(self, "All gone. The first one was gone before you.")
+		Captions.say(self, "All gone.")
 		return
 	var next := left[0] # The one beside the gap, as anybody would.
 	for i: int in left:
@@ -202,7 +202,7 @@ func _take_cake(player: Player) -> void:
 	_draw_cake()
 	Hands.of(player).take(_dessert("cake", "Slice of chocolate cake", _cake_slice(), RestCartsKit.set_at(Vector3(0, 0.0095, -0.055), Vector3.ZERO, Vector3.ONE * 0.95), ["Dark, damp and serious.", "The cherry was hiding a second layer of opinion.", "Finished. The crumbs are yours too."]))
 	if taken.size() == 1:
-		Captions.say(self, "The second slice. The first was gone when you came.")
+		Captions.say(self, "Chocolate, and more chocolate.")
 	_fill_up()
 
 
@@ -231,7 +231,7 @@ func _take_tart(player: Player) -> void:
 func _taste_island() -> void:
 	spoonfuls += 1
 	sound("restaurant_carts_plop", ISLAND, -14.0, 1.3)
-	Captions.say(self, ["Air, sugar and a little sea.", "It weighs nothing. The spoon came back lighter.", "The island has drifted. It was nearer the other shore.", "Vanilla, and somebody humming, probably in the kitchen."][(spoonfuls - 1) % 4])
+	Captions.say(self, ["Air, sugar and a little sea.", "It weighs nothing.", "The island has drifted. It was nearer the other shore.", "Vanilla, all the way down."][(spoonfuls - 1) % 4])
 	var tween := create_tween() # It dips, bobs and turns.
 	tween.tween_method(func(t: float) -> void:
 		_island.position = Vector3(0.012 * sin(t * 2.0), 0.063 - 0.012 * sin(t * 9.0) * exp(-t * 1.6), 0.008 * sin(t * 1.4))

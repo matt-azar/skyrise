@@ -160,7 +160,7 @@ func touch(from: Vector3) -> void:
 		spread.tween_property(ring, ^"scale", Vector3.ONE * 2.6, 1.3).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 		spread.tween_callback(ring.hide)
 	_round = atan2(at.x, at.z) - 0.6
-	Captions.say(self, "Cold, and very clear. There is no fish in it." if not seen else "Something orange, at the edge of things. There is no fish in it.")
+	Captions.say(self, "Cold, and very clear.")
 
 
 func fish_is_there() -> bool:

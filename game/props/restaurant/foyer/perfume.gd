@@ -4,7 +4,7 @@ extends Prop
 ## until another is tried.
 
 const SCENTS: Array[Dictionary] = [
-	{"name": "Violets at Nine", "glass": "#7a4a9a r0.05 a0.7", "bulb": "#4b2440 r0.7", "line": "Violets. Somebody has just left the room, and was happy."},
+	{"name": "Violets at Nine", "glass": "#7a4a9a r0.05 a0.7", "bulb": "#4b2440 r0.7", "line": "Violets. A good evening, some time ago."},
 	{"name": "The Last Train", "glass": "#3a4a5a r0.05 a0.75", "bulb": "#2a2622 r0.7", "line": "Coal smoke, wet wool and an orange. You had nearly stayed."},
 	{"name": "Aunt", "glass": "#d8b0b0 r0.05 a0.7", "bulb": "#a84a5a r0.7", "line": "Powder and peppermint. You stand up straighter."},
 	{"name": "Peacock", "glass": "#1b7a7e r0.05 a0.75", "bulb": "#c79a4a r0.6", "line": "It enters before you do, and turns round to look at itself."},

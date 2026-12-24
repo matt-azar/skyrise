@@ -253,16 +253,15 @@ func test_restaurant_pastry_dough_is_cut() -> void:
 
 
 func test_restaurant_pastry_small_things() -> void:
-	# The candles: matches from the drawer, and then nobody blows them out.
+	# The candles: matches from the drawer, and then a breath.
 	var cake := await enter("PastryBirthday") as RestPastryBirthday
 	var player := game.player
 	Hands.of(player).take(Held.new("matches", "Box of matches"))
 	await get_tree().process_frame
 	await reach(cake, Vector3(0, -0.9, 0.95), cake._handle, "the candles")
 	check(cake.lit, "the candles are not lit")
-	player.place(Vector3(0, Building.elevation(LEVEL) + 0.02, 3.0), PI)
-	await wait_until(func() -> bool: return not cake.lit, 12.0, "a wish")
-	equal(cake.wishes, 1, "wishes")
+	await use(cake._handle, "the candles again")
+	check(not cake.lit, "the candles are still lit")
 	Hands.of(player).discard()
 	var scale := await enter("PastryScale")
 	await reach(scale, Vector3(0, -0.9, 0.95), find(scale, "Add a scoop"), "the flour")

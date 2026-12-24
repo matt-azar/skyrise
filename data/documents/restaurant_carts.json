@@ -27,8 +27,8 @@
     "name": "card on the dessert trolley", "style": "letter", "size": [0.16, 0.2],
     "pages": [[
       { "title": "To whoever it is", "points": 48 },
-      { "text": "The cake goes out whole. I count the slices. Then there are eight." }, { "text": "I have baked it with nine, with ten and with twelve. One is always gone." },
-      { "text": "If you liked it, you could say so." }, { "hand": "Bettine" }
+      { "text": "The cake goes out whole. Nine slices." }, { "text": "Whoever takes one before service: I can count." },
+      { "text": "If you like it, say so." }, { "hand": "Bettine" }
     ]]
   }
 }

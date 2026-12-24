@@ -11,7 +11,7 @@
     [
       ["4,116", "June 2, 1911", "A colonel, retired", "Explained the press to us."],
       ["4,117", "June 2, 1911", "The colonel's dog", "Entered under protest. A."],
-      ["4,118", "June 2, 1911", "No duck", "The number was called, and somebody answered."],
+      ["4,118", "June 2, 1911", "No duck", "The number was skipped. Superstition."],
       ["4,119", "June 3, 1911", "Two sisters", "One plate, two forks. No talking."],
       ["4,120", "June 3, 1911", "M. Personne", "Clean."]
     ],
@@ -29,6 +29,6 @@
       ["20,416", "Tonight", "M. Personne", "Clean. Asked who presses next."]
     ]
   ],
-  "yours": ["Sent out with care.", "The wheel was turned by a new hand.", "A steady flame. Noted.", "Somebody is getting good at this.", "Card written before the duck was pressed."],
+  "yours": ["Sent out with care.", "The wheel was turned by a new hand.", "A steady flame. Noted.", "Somebody is getting good at this.", "Card written in a hurry."],
   "next": ["Tonight", "You", "The ink is already dry."]
 }

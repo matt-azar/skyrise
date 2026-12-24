@@ -82,7 +82,7 @@ func _cup() -> Held:
 		held.data["left"] = left
 		Sounds.play(held, "penthouse_sip", Vector3.ZERO, -8.0)
 		coffee.position.y -= 0.009
-		Captions.say(held, ["Grounds. They have settled into an M.", "Strong enough to hold the spoon.", "Hot, black, and just made. By whom?"][clampi(left, 0, 2)])
+		Captions.say(held, ["Grounds. They have settled into an M.", "Strong enough to hold the spoon.", "Hot, black, and just made."][clampi(left, 0, 2)])
 		if left <= 0:
 			coffee.visible = false
 			held.verb = ""

@@ -1,17 +1,14 @@
 extends Prop
-## The violinist's stand and an open case. The strings can be plucked. Whatever is
-## played is played back, once nobody looks.
+## The violinist's stand and an open case. The strings can be plucked.
 
 const AT := Vector3(0.72, 0.588, 0.07)
 const PITCHES: Array[float] = [0.6674, 1.0, 1.4983, 2.2449] # G, D, A and E, from D.
-const MOST := 6
 
-var played: Array[int] = []
+var played := 0
 
 var _strings: Array[MeshInstance3D] = []
 var _page: Document
 var _turn := 0
-var _answering := false
 
 
 func _ready() -> void:
@@ -49,11 +46,7 @@ func pluck() -> void:
 	var i := _turn % 4
 	_turn += 1
 	_sound_string(i, -4.0)
-	played.append(i)
-	if played.size() > MOST:
-		played.pop_front()
-	if not _answering:
-		_answer()
+	played += 1
 
 
 func _sound_string(i: int, loud: float) -> void:
@@ -63,26 +56,3 @@ func _sound_string(i: int, loud: float) -> void:
 	for k: int in 6:
 		shiver.tween_property(_strings[i], "position:x", home + (0.0016 if k % 2 == 0 else -0.0016) * (6 - k) / 6.0, 0.03)
 	shiver.tween_property(_strings[i], "position:x", home, 0.03)
-
-
-func _answer() -> void:
-	var restaurant := Personne.of(self)
-	if restaurant == null:
-		return
-	_answering = true
-	await get_tree().create_timer(6.0, false).timeout
-	restaurant.when_unseen(self, AT, _play_back)
-
-
-func _play_back() -> void:
-	var tune := played.duplicate()
-	played.clear()
-	_turn = 0
-	if _page.page == 0:
-		_page.turn(1)
-	else:
-		_page.turn(-1)
-	for i: int in tune:
-		_sound_string(i, -10.0)
-		await get_tree().create_timer(0.42, false).timeout
-	_answering = false

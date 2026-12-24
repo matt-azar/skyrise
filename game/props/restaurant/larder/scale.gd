@@ -25,11 +25,11 @@ func _ready() -> void:
 
 
 func weigh(held: Held) -> float:
-	var grams := 9.0 # What nothing weighs.
+	var grams := 0.0
 	if held != null:
-		grams = held.mass * 620.0 + 9.0
+		grams = held.mass * 620.0
 	sound("hotel_scale", Vector3(0, 0.27, 0), -10.0)
-	Captions.say(self, "There is nothing on it. It says nine grams." if held == null else "%s: %d grams. Nine of them were there before." % [held.title, roundi(grams)])
+	Captions.say(self, "There is nothing on it." if held == null else "%s: %d grams." % [held.title, roundi(grams)])
 	var tween := create_tween()
 	tween.tween_method(_point, _shown, grams * 1.15, 0.22).set_trans(Tween.TRANS_SINE)
 	tween.tween_method(_point, grams * 1.15, grams * 0.95, 0.18)

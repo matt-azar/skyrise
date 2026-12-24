@@ -48,7 +48,7 @@ func crank() -> void:
 	if _turning:
 		return
 	if slices >= MOST:
-		Captions.say(self, "Eight slices, thin enough to read through. That is plenty for nobody.")
+		Captions.say(self, "Eight slices, thin enough to read through.")
 		return
 	_turning = true
 	sound("restaurant_larder_slicer", Vector3(0, 0.27, 0), -6.0)

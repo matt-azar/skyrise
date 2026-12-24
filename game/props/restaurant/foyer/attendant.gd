@@ -35,7 +35,7 @@ func _ready() -> void:
 			sound("penthouse_bedroom_cloth", Vector3(0.12, 0.3, 0), -12.0, 0.85)
 			Captions.say(self, "It will be back in the pile by eight.")
 		else:
-			Captions.say(self, "Three towels, used by nobody. They are damp."))
+			Captions.say(self, "Three towels, waiting for the laundry."))
 	_dish = handle("Take a tip from the dish", Vector3(0.2, 0.1, 0.2), DISH + Vector3(0, 0.03, 0), _use_dish)
 	HotelPaper.every(self, 0.4, func() -> void:
 		if HotelPaper.is_near(self, 3.0):
@@ -97,7 +97,7 @@ func _coin() -> Held:
 		var toss := made.create_tween().set_parallel()
 		for face: Node in made.get_children():
 			toss.tween_property(face, "rotation:x", (face as Node3D).rotation.x + TAU * 3.0, 0.7)
-		Captions.say(player, ["Heads. Nobody you know.", "Tails. A swan, looking the other way.", "It lands on its edge, politely."][randi() % 3])
+		Captions.say(player, ["Heads.", "Tails. A swan, looking the other way.", "It lands on its edge, politely."][randi() % 3])
 	return made
 
 
