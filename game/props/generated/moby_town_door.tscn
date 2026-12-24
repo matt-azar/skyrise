@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8a962cb26e09017113b7e1c255cbffc1 as 8789d6af318be0f6309f116de1849309
+
+[ext_resource type="Script" path="res://game/props/moby/town_door.gd" id="ext_1"]
+
+[node name="MobyTownDoor" type="StaticBody3D" unique_id=709789127]
+script = ExtResource("ext_1")

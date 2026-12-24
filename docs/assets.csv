@@ -1799,3 +1799,52 @@ art/models/treasure_chest/,treasure_chest,https://polyhaven.com/a/treasure_chest
 art/models/jug_01/,jug_01,https://polyhaven.com/a/jug_01,Kuutti Siitonen,CC0
 art/models/wooden_bowl_01/,wooden_bowl_01,https://polyhaven.com/a/wooden_bowl_01,Oliver Harries,CC0
 data/moby_dick/book.json,"Moby-Dick; or, The Whale, complete, converted by tools/moby/book.py",https://www.gutenberg.org/ebooks/2701,Herman Melville,Public domain (published 1851)
+art/sounds/loop_moby_town_boil.ogg,"Pots boiling, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_town_fire.ogg,"A fire, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_town_globe.ogg,"A globe spinning, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_town_jolly.ogg,"A tavern behind a door, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_town_organ.ogg,"The College Hornpipe (traditional) on a barrel organ, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_town_ratchet.ogg,"A crane's ratchet, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_town_scratch.ogg,"A quill writing, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_town_water.ogg,"A pump running, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_town_wheel.ogg,"A barrow wheel, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_beads.ogg,"Bone beads, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_board.ogg,"A snowball on a board, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_bowl.ogg,"Bowls clinking, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_chalk.ogg,"Chalk on a tarred board, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_chop.ogg,"A knife on a board, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_coins.ogg,"Eleven dollars, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_flourish.ogg,"A signature, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_heave.ogg,"A barrow being shouldered, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_hiss.ogg,"Steam, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_ice_knock.ogg,"Knuckles on thick ice, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_iron.ogg,"A harpoon in a rack, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_knock.ogg,"A knock at a door, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_ladle.ogg,"Chowder ladled into a bowl, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_letter.ogg,"A letter going into a bag, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_nib.ogg,"A nib on paper, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_nut.ogg,"A chestnut cracking, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_pack.ogg,"Snow being packed, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_paper.ogg,"A paper twist, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_pestle.ogg,"Ship biscuit being pounded, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_plunge.ogg,"Something large going into the water, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_pot.ogg,"A snowball on an iron pot, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_pump.ogg,"A pump handle, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_rattle.ogg,"A lantern rattling, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_rub.ogg,"Hands being rubbed, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_safe_open.ogg,"A safe opening, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_safe_shut.ogg,"A safe closing, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_screw.ogg,"A letter press, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_shake.ogg,"A pepper pot, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_sign_0.ogg,"A sign creaking, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_sign_1.ogg,"A sign creaking slowly, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_sip.ogg,"A sip, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_snap.ogg,"An icicle breaking, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_splat.ogg,"A snowball bursting, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_spoon.ogg,"A spoonful of chowder, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_stir.ogg,"A ladle stirring, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_throw.ogg,"A throw, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_thump.ogg,"A heavy thump on wood, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_tip.ogg,"Things tipped into a crock, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/textures/moby_town/,"Signs, charts and pictures of the Moby Dick floor's wharf, painted by tools/assets/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/voices/moby_town/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work

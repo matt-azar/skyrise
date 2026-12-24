@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 461a2c19e9c8916443c30d7178447ff4 as 25f7bcab0784a64d418ab74d44554f6d
+
+[ext_resource type="Script" path="res://game/props/moby/town_snow_whale.gd" id="ext_1"]
+
+[node name="MobyTownSnowWhale" type="StaticBody3D" unique_id=1383060907]
+script = ExtResource("ext_1")

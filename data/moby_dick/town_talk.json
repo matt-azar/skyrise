@@ -1,0 +1,416 @@
+{
+ "elijah": {
+  "early": {
+   "say": [
+    "elijah_ship"
+   ],
+   "answers": [
+    [
+     "You mean the ship Pequod, I suppose.",
+     "that_early"
+    ],
+    [
+     "Not yet.",
+     "notyet"
+    ]
+   ]
+  },
+  "that_early": {
+   "say": [
+    "elijah_that"
+   ],
+   "answers": [
+    [
+     "I haven’t signed the articles yet.",
+     "notyet"
+    ],
+    [
+     "What do you know about her captain?",
+     "thunder"
+    ]
+   ]
+  },
+  "notyet": {
+   "say": [
+    "elijah_feet"
+   ],
+   "answers": [
+    [
+     "What do you know about her captain?",
+     "thunder"
+    ],
+    [
+     "Morning to you.",
+     "end"
+    ]
+   ]
+  },
+  "start": {
+   "say": [
+    "elijah_ship"
+   ],
+   "answers": [
+    [
+     "You mean the ship Pequod, I suppose.",
+     "that"
+    ],
+    [
+     "Yes, we have just signed the articles.",
+     "souls"
+    ]
+   ]
+  },
+  "that": {
+   "say": [
+    "elijah_that"
+   ],
+   "answers": [
+    [
+     "Yes, we have just signed the articles.",
+     "souls"
+    ]
+   ]
+  },
+  "souls": {
+   "say": [
+    "elijah_souls"
+   ],
+   "answers": [
+    [
+     "About what?",
+     "fifth"
+    ],
+    [
+     "Only about the pay.",
+     "fifth"
+    ]
+   ]
+  },
+  "fifth": {
+   "say": [
+    "elijah_fifth"
+   ],
+   "answers": [
+    [
+     "What are you jabbering about, shipmate?",
+     "thunder"
+    ],
+    [
+     "This fellow has broken loose from somewhere.",
+     "thunder"
+    ]
+   ]
+  },
+  "thunder": {
+   "say": [
+    "elijah_thunder"
+   ],
+   "answers": [
+    [
+     "Who’s Old Thunder?",
+     "ahab"
+    ],
+    [
+     "He’s sick they say, but is getting better.",
+     "arm"
+    ]
+   ]
+  },
+  "ahab": {
+   "say": [
+    "elijah_ahab",
+    "elijah_name"
+   ],
+   "answers": [
+    [
+     "He’s sick they say, but is getting better.",
+     "arm"
+    ],
+    [
+     "Good. I have wages coming from him.",
+     "arm"
+    ]
+   ]
+  },
+  "arm": {
+   "say": [
+    "elijah_arm"
+   ],
+   "answers": [
+    [
+     "What do you know about him?",
+     "calabash"
+    ],
+    [
+     "Morning it is.",
+     "signed"
+    ]
+   ]
+  },
+  "calabash": {
+   "say": [
+    "elijah_calabash"
+   ],
+   "answers": [
+    [
+     "I know all about the loss of his leg.",
+     "signed"
+    ],
+    [
+     "You can’t fool us that way.",
+     "signed"
+    ]
+   ]
+  },
+  "signed": {
+   "say": [
+    "elijah_signed"
+   ],
+   "answers": [
+    [
+     "Tell me your name, will you?",
+     "name"
+    ],
+    [
+     "Morning to you.",
+     "end"
+    ]
+   ]
+  },
+  "name": {
+   "say": [
+    "elijah_elijah"
+   ],
+   "then": "end"
+  },
+  "end": {
+   "say": [
+    "elijah_morning"
+   ]
+  },
+  "again": {
+   "say": [
+    "elijah_men"
+   ],
+   "answers": [
+    [
+     "Yes, but it was too dim to be sure.",
+     "dim"
+    ],
+    [
+     "No. Only a dog’s tracks.",
+     "frost"
+    ]
+   ]
+  },
+  "dim": {
+   "say": [
+    "elijah_dim",
+    "elijah_find"
+   ]
+  },
+  "frost": {
+   "say": [
+    "elijah_frost"
+   ]
+  }
+ },
+ "owners": {
+  "start": {
+   "say": [
+    "peleg_what"
+   ],
+   "answers": [
+    [
+     "I was thinking of shipping.",
+     "stove"
+    ],
+    [
+     "Nothing. I am looking for the elevator.",
+     "stove"
+    ]
+   ]
+  },
+  "stove": {
+   "say": [
+    "peleg_stove"
+   ],
+   "answers": [
+    [
+     "No, Sir, I never have.",
+     "nothing"
+    ],
+    [
+     "Only in an elevator.",
+     "nothing"
+    ]
+   ]
+  },
+  "nothing": {
+   "say": [
+    "peleg_nothing"
+   ],
+   "answers": [
+    [
+     "Nothing, Sir; but I have no doubt I shall soon learn.",
+     "harpoon"
+    ],
+    [
+     "I’ve been several voyages in the merchant service.",
+     "merchant"
+    ]
+   ]
+  },
+  "merchant": {
+   "say": [
+    "peleg_merchant"
+   ],
+   "then": "harpoon"
+  },
+  "harpoon": {
+   "say": [
+    "peleg_harpoon"
+   ],
+   "answers": [
+    [
+     "I am, sir, if it should be positively indispensable to do so.",
+     "lay"
+    ],
+    [
+     "Would the whale be asked?",
+     "lay"
+    ]
+   ]
+  },
+  "lay": {
+   "say": [
+    "peleg_good",
+    "peleg_lay",
+    "bildad_777"
+   ],
+   "answers": [
+    [
+     "The 275th lay would be about the fair thing.",
+     "argue"
+    ],
+    [
+     "The three hundredth, and my beef and board.",
+     "argue"
+    ],
+    [
+     "The seven hundred and seventy-seventh will do.",
+     "take"
+    ]
+   ]
+  },
+  "take": {
+   "say": [
+    "peleg_blast"
+   ],
+   "answers": [
+    [
+     "I mean it. Put me down for the 777th.",
+     "long"
+    ],
+    [
+     "On second thought, Captain Peleg is right.",
+     "argue"
+    ]
+   ]
+  },
+  "argue": {
+   "say": [
+    "peleg_blast",
+    "bildad_treasure",
+    "peleg_300",
+    "bildad_widows"
+   ],
+   "answers": [
+    [
+     "Side with Captain Peleg.",
+     "rage"
+    ],
+    [
+     "Side with the widows and orphans.",
+     "rage"
+    ],
+    [
+     "Stand clear of the door.",
+     "rage"
+    ]
+   ]
+  },
+  "rage": {
+   "say": [
+    "peleg_conscience",
+    "bildad_leaky",
+    "peleg_pit",
+    "peleg_goat"
+   ],
+   "do": "wild"
+  },
+  "squall": {
+   "say": [
+    "peleg_squall"
+   ],
+   "do": "short"
+  },
+  "long": {
+   "do": "long"
+  },
+  "long_lay": {
+   "say": [
+    "bildad_content"
+   ],
+   "then": "pens"
+  },
+  "pens": {
+   "say": [
+    "peleg_sign"
+   ],
+   "answers": [
+    [
+     "Sign your name.",
+     "name"
+    ],
+    [
+     "Make your mark.",
+     "mark"
+    ]
+   ]
+  },
+  "name": {
+   "do": "name"
+  },
+  "mark": {
+   "do": "mark"
+  },
+  "signed": {
+   "say": [
+    "bildad_duty",
+    "bildad_tract"
+   ]
+  },
+  "again": {
+   "say": [
+    "peleg_again"
+   ],
+   "answers": [
+    [
+     "When does she sail?",
+     "sails"
+    ],
+    [
+     "Nothing, Captain Peleg.",
+     "bye"
+    ]
+   ]
+  },
+  "sails": {
+   "say": [
+    "peleg_three"
+   ]
+  },
+  "bye": {}
+ }
+}

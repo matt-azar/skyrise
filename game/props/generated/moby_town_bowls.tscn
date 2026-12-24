@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 26c2ab9c3486a36b7cea7029f7485bbe as 609173493c8080532d4871e94a3d3dfd
+
+[ext_resource type="Script" path="res://game/props/moby/town_bowls.gd" id="ext_1"]
+
+[node name="MobyTownBowls" type="StaticBody3D" unique_id=1945841498]
+script = ExtResource("ext_1")

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from 5b7da3dbeb242e389e9e7288916f169d as 83e37b841c5db588600736ea95f6950b
+
+[ext_resource type="Material" path="res://art/materials/moby_sky.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(142, 105)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(3.9799998, 0.02, 9.9)
+
+[node name="MobyTownLaneSky" type="StaticBody3D" unique_id=1073440650]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.87, 0)
+mesh = SubResource("box_1")
