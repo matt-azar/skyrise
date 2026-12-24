@@ -3506,3 +3506,38 @@ art/sounds/loop_haunted_table_breath.ogg,Made by tools/audio/haunted_table.py,Ma
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
 art/textures/jazz_carpet/color.jpg,"The club's carpet, drawn by tools/jazz_club/carpet.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_kitchen/poster_every_day.jpg,"WPA Federal Art Project poster, 1936 to 1943, cropped by tools/jazz_club/kitchen.py",https://tile.loc.gov/storage-services/service/pnp/cph/3f00000/3f05000/3f05500/3f05585v.jpg,"Federal Art Project, Work Projects Administration","Public domain (U.S. government work, Library of Congress)"
+art/textures/jazz_kitchen/poster_lunch.jpg,"WPA Federal Art Project poster, 1936 to 1943, cropped by tools/jazz_club/kitchen.py",https://tile.loc.gov/storage-services/service/pnp/cph/3f00000/3f05000/3f05400/3f05427v.jpg,"Federal Art Project, Work Projects Administration","Public domain (U.S. government work, Library of Congress)"
+art/textures/jazz_kitchen/poster_water.jpg,"WPA Federal Art Project poster, 1936 to 1943, cropped by tools/jazz_club/kitchen.py",https://tile.loc.gov/storage-services/service/pnp/cph/3f00000/3f05000/3f05300/3f05374v.jpg,"Federal Art Project, Work Projects Administration","Public domain (U.S. government work, Library of Congress)"
+art/textures/jazz_kitchen/poster_milk.jpg,"WPA Federal Art Project poster, 1936 to 1943, cropped by tools/jazz_club/kitchen.py",https://tile.loc.gov/storage-services/service/pnp/cph/3f00000/3f05000/3f05600/3f05653v.jpg,"Federal Art Project, Work Projects Administration","Public domain (U.S. government work, Library of Congress)"
+art/textures/jazz_kitchen/crest.png,"The club's crest for its china, drawn by tools/jazz_club/kitchen.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_kitchen/oilcloth.jpg,"Checked oilcloth, drawn by tools/jazz_club/kitchen.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_kitchen/calendar.jpg,"The ice company's calendar for October 1947, drawn by tools/jazz_club/kitchen.py",Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_bell.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_chalk.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_chop.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_crunch.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_egg.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_fork.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_grinder.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_ice.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_ignite.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_iron.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_latch.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_mill.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_pat.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_plate.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_rope.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_scrub.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_shutter.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_sift.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_swing.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_kitchen_turn.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_kitchen_beater.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_kitchen_fry_dry.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_kitchen_fry_wet.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_kitchen_gas.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_kitchen_grits.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_kitchen_percolator.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_kitchen_steam.ogg,Made by tools/audio/jazz_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/voices/jazz_kitchen/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work

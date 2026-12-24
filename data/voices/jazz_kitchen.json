@@ -1,0 +1,8 @@
+{
+  "lines": {
+    "radio_weather": {"voice": "bf_emma", "effect": "radio", "speed": 0.95, "text": "For the city and the harbor: clear, and cool, with a light wind from wherever you left it. No change before morning."},
+    "radio_time": {"voice": "bf_emma", "effect": "radio", "speed": 0.95, "text": "At the tone, the time will be one forty-seven. At the tone before that, it was also one forty-seven."},
+    "radio_recipe": {"voice": "bf_emma", "effect": "radio", "speed": 0.95, "text": "Our late kitchen correspondent advises: a waffle is finished when it stops steaming. The same may be said of most arguments."},
+    "radio_dedication": {"voice": "bf_emma", "effect": "radio", "speed": 0.95, "text": "This next one goes out to everybody still up. You know who you are. Somebody ought to feed you."}
+  }
+}
