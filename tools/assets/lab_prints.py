@@ -40,7 +40,6 @@ POSTERS = {
 	"what_i_know": ("What I Know - I Keep to Myself - DPLA - d141bd426021f81a40d3f94860e08db6.jpg", ((.057, .036), (.943, .04), (.942, .96), (.057, .957)), 0.2, 780, 0.8, "What I Know, I Keep to Myself", "1941-45", "Office of War Information", NARA),
 	"unauthorized": ("TO UNAUTHORIZED PERSONS WHO MIGHT LIKE TO KNOW - NARA - 515848.jpg", ((.02, .012), (.998, .01), (.995, .992), (.008, .992)), 0.6, 780, 0.8, "To Unauthorized Persons", "1942-45", "Office of War Information", NARA),
 	"owl": ("\"Silence means security\" - NARA - 513744.jpg", ((.012, .01), (.995, .014), (.988, .985), (.012, .99)), 0.7, 780, 0.74, "A Wise Old Owl", "1941-45", "War Department", NARA),
-	"silence": ("Silence Means Security - NARA - 515419.jpg", ((.015, .015), (.985, .012), (.985, .975), (.02, .985)), 0.85, 780, 0.8, "Silence Means Security", "1943", "War Department", NARA),
 	"finger": ("SILENCE MEANS SECURITY - NARA - 515420.jpg", ((.03, .02), (.955, .02), (.955, .985), (.035, .988)), 0.75, 780, 0.8, "Silence Means Security", "1943", "War Department", NARA),
 	"key": ("A Key to Victory - NARA - 513592.jpg", ((.012, .012), (.985, .01), (.985, .982), (.015, .99)), 0.8, 780, 0.72, "Lock Your Lips", "1941-45", "U.S. Army, VI Corps", NARA),
 	"serve": ("SERVE IN SILENCE - DO NOT REVEAL MILITARY INFORMATION - NARA - 515374.jpg", (.014, .018, .986, .982), 0.85, 520, 0.36, "Serve in Silence", "1941-45", "War Department", NARA),
@@ -57,9 +56,7 @@ POSTERS = {
 	"running": ("RUNNING IN WORK AREAS IS STRICTLY FORBIDDEN - NARA - 515317.jpg", ((.013, .016), (.98, .019), (.975, .98), (.013, .98)), 0.85, 780, 0.8, "Running Is Strictly Forbidden", "1941-45", "Navy Department", NARA),
 	"ladders": ("\"Make ladders secure\" - NARA - 514957.jpg", ((.008, .013), (.986, .013), (.981, .98), (.013, .98)), 0.85, 780, 0.76, "Make Ladders Secure", "1941-45", "Navy Department", NARA),
 	"cylinders": ("\"Handle with Care\" - NARA - 514435.jpg", ((.023, .018), (.981, .016), (.976, .98), (.018, .98)), 0.85, 780, 0.76, "Handle with Care!", "1941-45", "Navy Department", NARA),
-	"swivel": ("PEOPLE WHO STAND ON SWIVEL CHAIRS END UP IN WHEEL CHAIRS - NARA - 515172.jpg", ((.016, .02), (.98, .015), (.98, .98), (.019, .98)), 0.85, 780, 0.76, "People Who Stand on Swivel Chairs", "1941-45", "Veterans Administration", NARA),
 	"tilted": ("THE FLOOR IS FOR WALKING NOT TO BREAK A FALL - NARA - 515595.jpg", ((.033, .025), (.97, .03), (.97, .97), (.025, .97)), 0.85, 780, 0.76, "The Floor Is for Walking", "1941-43", "U.S. Compensation Commission", NARA),
-	"horse": ("\"It's Plain Horse Sense\" - NARA - 514657.jpg", ((.022, .014), (.98, .014), (.97, .98), (.02, .98)), 0.6, 780, 0.8, "It's Plain Horse Sense", "1941-45", "U.S. Government Printing Office", NARA),
 	"pickup": ("\"Correct Pick-up Avoid Hernia\" - NARA - 514086.jpg", ((.014, .016), (.98, .014), (.98, .975), (.014, .98)), 0.85, 540, 0.5, "Correct Pick-up", "1941-45", "U.S. Public Health Service", NARA),
 }
 PHOTOS = {

@@ -7,12 +7,12 @@ const DAYS := 30
 const NAMES: Array[String] = ["Thursday", "Friday", "Saturday", "Sunday", "Monday", "Tuesday", "Wednesday"] # The 1st was a Thursday.
 const MARKS: Dictionary[int, String] = {
 	1: "Rent.", 2: "Pie: apple.", 5: "Check bulb.", 6: "Vote.", 7: "Count votes.\nCount spoons.", 9: "Pie: the other pie.", 12: "Holiday.\nCame in anyway.",
-	14: "Calibrate\neverything.", 16: "Check bulb.", 19: "Pull out the chairs.", 20: "Leave notes.\nLeave pie.", 21: "Everyone home\nby noon.\nLEAVE LIGHT ON.",
-	22: "Thanksgiving.", 26: "Do not come in.", 27: "Do not come in.", 28: "Telephone?\nNo.", 29: "Pie, if any left.", 30: "Come back,\nquietly.",
+	13: "Calibrate\neverything.", 14: "Pull out the chairs.", 15: "Leave notes.\nLeave pie.", 16: "Everyone home\nby noon.\nLEAVE LIGHT ON.",
+	19: "Do not come in.", 20: "Do not come in.", 21: "Telephone?\nNo.", 22: "Thanksgiving.", 23: "Pie, if any left.", 30: "Come back,\nquietly.",
 }
 
 ## The day on top.
-@export_range(1, 30) var day := 21
+@export_range(1, 30) var day := 16
 
 var _number: Label3D
 var _weekday: Label3D

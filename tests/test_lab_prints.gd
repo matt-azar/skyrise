@@ -94,12 +94,12 @@ func test_lab_prints_notices_can_be_moved() -> void:
 
 func test_lab_prints_calendar_runs_out() -> void:
 	var calendar := await enter("PrintsCalendarOffice") as LabPrintsCalendar
-	equal(calendar.day, 21, "the day on top")
-	equal(calendar.weekday(), "Wednesday", "November 21, 1962")
+	equal(calendar.day, 16, "the day on top")
+	equal(calendar.weekday(), "Friday", "November 16, 1962")
 	await stand(calendar, Vector3(0, -1.55, 1.0))
 	await use(calendar._tear, "the calendar")
-	equal(calendar.day, 22, "the next day")
-	check(Captions.showing(calendar).begins_with("Thursday, November 22"), "it does not say the day")
+	equal(calendar.day, 17, "the next day")
+	check(Captions.showing(calendar).begins_with("Saturday, November 17"), "it does not say the day")
 	while calendar.day <= LabPrintsCalendar.DAYS:
 		calendar.tear()
 	check(not calendar._page.visible, "pages are left after the 30th")
