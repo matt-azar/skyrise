@@ -244,7 +244,7 @@
       {"size": [0.88, 0.04, 0.88], "at": [0, 0.405, 0], "material": "wood", "solid": false, "shape": "lathe", "points": [[0, 0], [0.42, 0], [0.44, 0.012], [0.44, 0.03], [0.42, 0.04], [0, 0.04]], "sides": 40},
       {"size": [0.885, 0.012, 0.885], "at": [0, 0.418, 0], "material": "#b08a45 r0.3 m1", "solid": false, "shape": "cylinder"},
       {"size": [0.1, 0.38, 0.1], "at": [0, 0.03, 0], "material": "#b08a45 r0.3 m1", "solid": false, "shape": "cylinder"},
-      {"size": [0.52, 0.05, 0.52], "at": [0, 0, 0], "material": "#b08a45 r0.3 m1", "solid": false, "shape": "lathe", "points": [[0, 0.05], [0.05, 0.045], [0.25, 0.015], [0.26, 0], [0, 0]]},
+      {"size": [0.52, 0.05, 0.52], "at": [0, 0, 0], "material": "#b08a45 r0.3 m1", "solid": false, "shape": "lathe", "points": [[0, 0], [0.26, 0], [0.25, 0.015], [0.05, 0.045], [0, 0.05]]},
       {"size": [0.72, 0.44, 0.72], "at": [0, 0, 0], "material": "none"}
     ]},
     "tv_a_rug": {"merge": true, "boxes": [
