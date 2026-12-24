@@ -1,6 +1,6 @@
 [gd_scene format=4]
 
-[ext_resource type="Material" path="res://art/materials/walnut.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/bowling_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/bowling/standings_board.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_d8f77cebe3"]

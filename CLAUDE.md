@@ -101,6 +101,13 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Sprites are rows of letters (`PixelArt`), words use `PixelFont`, and sounds are arithmetic (`ArcadeSound`), so games need no asset files.
 - CHIP-8 programs must be CC0. Each needs a line in `docs/assets.csv` and its author on the title page.
 
+## Bowling
+
+- `tools/floors/bowling_floor.py` lays out levels 8 and 9, and `bowling_lanes.py`, `_tables.py`, `_bar.py`, `_music.py` and `_concourse.py` write the props. Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/bowling/`.
+- The lane hall's floor drops 0.16 m past the foul line to make room for the gutters. Lanes stand at the foul line, 1.75 m apart, lane 1 to the west.
+- Lights that follow the shoe counter's switches join `bowling_cosmic`, `bowling_mirror_ball` or `bowling_sign`.
+- Jukebox records are in `data/bowling_records.json`. Both the tune and the recording must be public domain or CC0.
+
 ## Checking
 
 - Run `scripts/test` after every change. It takes about 20 seconds and tests real walking, riding, saving and reachability of every room.

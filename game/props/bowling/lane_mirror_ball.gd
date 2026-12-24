@@ -1,7 +1,8 @@
 class_name BowlingMirrorBall
 extends Prop
-## Hangs over the lanes. In cosmic bowling it turns, and one light with a
-## picture of dots in front of it does the work of a hundred reflections.
+## Hangs over the lanes. In cosmic bowling, or on its own switch, it turns, and
+## a light with a picture of dots in front of it does the work of a hundred
+## reflections.
 
 const TURN := 0.22
 
@@ -9,6 +10,9 @@ const TURN := 0.22
 @export var drop := 1.5
 
 var on := false
+
+var _cosmic := false
+var _alone := false
 
 var _ball: Node3D
 var _lights: Array[OmniLight3D] = []
@@ -18,6 +22,7 @@ static var _dots: ImageTexture
 
 func _ready() -> void:
 	add_to_group(BowlingLane.COSMIC)
+	add_to_group(&"bowling_mirror_ball")
 	remember()
 	var middle := Vector3(0, ceiling - drop, 0)
 	cylinder(0.008, drop - 0.3, middle + Vector3(0, 0.3 + (drop - 0.3) / 2.0, 0), "chrome")
@@ -46,14 +51,26 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return on
+	return [_cosmic, _alone]
 
 
 func restore(state: Variant) -> void:
-	set_cosmic(bool(state))
+	_cosmic = state[0]
+	_alone = state[1]
+	_turn_on(_cosmic or _alone)
 
 
 func set_cosmic(now: bool) -> void:
+	_cosmic = now
+	_turn_on(_cosmic or _alone)
+
+
+func set_mirror_ball(now: bool) -> void:
+	_alone = now
+	_turn_on(_cosmic or _alone)
+
+
+func _turn_on(now: bool) -> void:
 	on = now
 	for light: OmniLight3D in _lights:
 		light.visible = on

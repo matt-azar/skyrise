@@ -1,6 +1,6 @@
 [gd_scene format=4]
 
-[ext_resource type="Material" path="res://art/materials/walnut.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/bowling_walnut.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/bowling/office_rules.tscn" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_7a7c71e206"]

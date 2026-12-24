@@ -24,7 +24,15 @@ func _ready() -> void:
 	_power(Vector3(0, 0.6, 0.1), 7.0)
 	handle("Switch the sign", Vector3(3.5, 1.3, 0.1), Vector3(0, 0.7, 0.08), _on_used)
 	set_up()
+	add_to_group(&"bowling_sign") # The switches behind the shoe counter.
 	_wait_again()
+
+
+func set_sign(now: bool) -> void:
+	if now != on:
+		switch(now)
+		if now:
+			_strike()
 
 
 func _power(at: Vector3, reach: float) -> void:
