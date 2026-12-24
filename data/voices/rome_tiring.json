@@ -1,0 +1,20 @@
+{
+	"lines": {
+		"p_ides": {"voice": "bf_lily", "text": "Beware the Ides of March.", "speed": 0.95},
+		"p_fault": {"voice": "bf_lily", "text": "The fault, dear Brutus, is not in our stars", "speed": 0.95},
+		"p_clock": {"voice": "bf_lily", "text": "Peace! count the clock.", "speed": 0.95},
+		"p_cowards": {"voice": "bf_lily", "text": "Cowards die many times before their deaths", "speed": 0.95},
+		"p_hands": {"voice": "bf_lily", "text": "Speak, hands, for me!", "speed": 0.95},
+		"p_friends": {"voice": "bf_lily", "text": "Friends, Romans, countrymen, lend me your ears", "speed": 0.95},
+		"p_cinna": {"voice": "bf_lily", "text": "I am Cinna the poet, I am Cinna the poet.", "speed": 0.95},
+		"p_tide": {"voice": "bf_lily", "text": "There is a tide in the affairs of men", "speed": 0.95},
+		"p_smile": {"voice": "bf_lily", "text": "If we do meet again, why, we shall smile", "speed": 0.95},
+		"p_noblest": {"voice": "bf_lily", "text": "This was the noblest Roman of them all.", "speed": 0.95},
+		"p_home": {"voice": "bf_lily", "text": "Hence! home, you idle creatures, get you home.", "speed": 0.95},
+		"doublet": {"voice": "am_fenrir", "text": "he pluck’d me ope his doublet, and offer’d them\nhis throat to cut.", "say": "he plucked me ope his doublet, and offered them his throat to cut."},
+		"heart": {"voice": "am_adam", "text": "They could not find a heart within the beast."},
+		"strings": {"voice": "am_liam", "text": "The strings, my lord, are false."},
+		"leaf": {"voice": "bm_lewis", "text": "is not the leaf turn’d down\nWhere I left reading? Here it is, I think.", "say": "is not the leaf turned down where I left reading? Here it is, I think."},
+		"clock": {"voice": "bm_daniel", "text": "The clock hath stricken three."}
+	}
+}

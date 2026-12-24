@@ -1831,3 +1831,6 @@ art/sounds/*rome_heavens_*.ogg,"Sounds of the storm and star machines made by to
 art/voices/rome_heavens/*.ogg,"Lines of the play and the prompter, spoken by a synthetic voice (tools/audio/voices.py)",Made for Skyrise,Skyrise,Own work
 art/textures/rome_heavens/*.jpg,"Stage cloths painted by tools/rome/heavens_cloths.py",Made for Skyrise,Skyrise,Own work
 data/julius_caesar/heavens_stars.json,"Places of 342 bright stars, typed in for tools/rome/heavens_stars.py",Made for Skyrise,Skyrise,Own work
+art/textures/rome_tiring/,"The toy theater's painted scenery, drawn by tools/rome/tiring_flats.py",Made for Skyrise,Skyrise,Own work
+art/sounds/rome_tiring_*.ogg,Made by tools/audio/rome_tiring.py,Made for Skyrise,Skyrise,Own work
+art/voices/rome_tiring*/,"The toy theater's lines and the prompter, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
