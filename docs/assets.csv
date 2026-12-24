@@ -1675,3 +1675,22 @@ art/sounds/tv_dimmer.ogg,Made by tools/audio/tv_cameras.py,Made for Skyrise,Skyr
 art/sounds/tv_fader.ogg,Made by tools/audio/tv_cameras.py,Made for Skyrise,Skyrise,Own work
 art/sounds/tv_desk_button.ogg,Made by tools/audio/tv_cameras.py,Made for Skyrise,Skyrise,Own work
 art/sounds/tv_frame.ogg,Made by tools/audio/tv_cameras.py,Made for Skyrise,Skyrise,Own work
+art/music/radio/blue_hour_standing.ogg,"Blue Hour, Standing, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/bossa_empty_pool.ogg,"Bossa for an Empty Pool, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/coat_check_waltz.ogg,"The Coat Check Waltz, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/last_cab_no_fare.ogg,"Last Cab, No Fare, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/moth_lagoon.ogg,"Moth Lagoon, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/evening_office.ogg,"Evening Office, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/small_hours_tock.ogg,"Lullabies for the Small Hours, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/both_lanes.ogg,"Night Road, Both Lanes, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/rain_one_note.ogg,"Rain, With One Note, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/know_your_equipment.ogg,"Know Your Equipment, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/captain_button.ogg,"Captain Button Counts the Stairs, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/room_four_am.ogg,"Room, 4 A.M., made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/three_oclock_1922.ogg,"Three O'Clock in the Morning, a real record: Paul Whiteman and His Orchestra, Victor 18940, 1922",https://www.loc.gov/item/jukebox-63256/,Paul Whiteman and His Orchestra,Public domain in the US (published 1925 or earlier)
+art/music/radio/down_hearted_1923.ogg,"Down Hearted Blues, a real record: Bessie Smith, Columbia A3844, 1923",https://www.loc.gov/item/jukebox-670189/,Bessie Smith,Public domain in the US (published 1925 or earlier)
+art/music/radio/riverboat_shuffle_1924.ogg,"Riverboat Shuffle, a real record: Wolverine Orchestra, Gennett 5454, 1924",https://archive.org/details/78_riverbeat-shuffle_wolverine-orchestra-carmichael_gbia0009181a,Wolverine Orchestra,Public domain in the US (published 1925 or earlier)
+art/music/radio/play_me_slow_1925.ogg,"Play Me Slow, a real record: Fletcher Henderson's Orchestra, Columbia 292-D, 1925",https://www.loc.gov/item/jukebox-675450/,Fletcher Henderson and His Orchestra,Public domain in the US (published 1925 or earlier)
+art/sounds/radio_*.ogg,Made by tools/audio/radio.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_radio_*.ogg,Made by tools/audio/radio.py,Made for Skyrise,Skyrise,Own work
+art/textures/radio_prints.webp,"The radio station's posters and stickers, drawn by tools/floors/radio/prints.py",Made for Skyrise,Skyrise,Own work

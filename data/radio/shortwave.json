@@ -1,0 +1,382 @@
+{
+ "bands": [
+  {
+   "id": "49m",
+   "name": "49 M",
+   "low": 5.8,
+   "high": 6.3,
+   "step": 0.1,
+   "digits": 3
+  },
+  {
+   "id": "31m",
+   "name": "31 M",
+   "low": 9.4,
+   "high": 9.9,
+   "step": 0.1,
+   "digits": 3
+  },
+  {
+   "id": "19m",
+   "name": "19 M",
+   "low": 15.0,
+   "high": 15.5,
+   "step": 0.1,
+   "digits": 3
+  },
+  {
+   "id": "vhf",
+   "name": "VHF",
+   "low": 88,
+   "high": 109,
+   "step": 4,
+   "digits": 1
+  }
+ ],
+ "signals": [
+  {
+   "id": "sea",
+   "band": "49m",
+   "at": 5.92,
+   "width": 0.016,
+   "log": "Forecast. Not our sea.",
+   "items": [
+    {
+     "sound": "radio_sea_bell"
+    },
+    {
+     "line": "sea_1"
+    },
+    {
+     "gap": 1
+    },
+    {
+     "line": "sea_2"
+    },
+    {
+     "gap": 1
+    },
+    {
+     "line": "sea_3"
+    },
+    {
+     "gap": 1
+    },
+    {
+     "line": "sea_4"
+    },
+    {
+     "gap": 1
+    },
+    {
+     "line": "sea_5"
+    },
+    {
+     "gap": 1
+    },
+    {
+     "line": "sea_6"
+    },
+    {
+     "gap": 1.5
+    },
+    {
+     "line": "sea_7"
+    },
+    {
+     "gap": 4
+    }
+   ]
+  },
+  {
+   "id": "halveth",
+   "band": "49m",
+   "at": 5.985,
+   "width": 0.014,
+   "log": "Halveth Radio. Cheerful.",
+   "known": true,
+   "items": [
+    {
+     "sound": "radio_halveth_chime"
+    },
+    {
+     "line": "halveth_1"
+    },
+    {
+     "gap": 1
+    },
+    {
+     "sound": "radio_halveth_chime"
+    },
+    {
+     "line": "halveth_2"
+    },
+    {
+     "gap": 1
+    },
+    {
+     "sound": "radio_halveth_chime"
+    },
+    {
+     "line": "halveth_3"
+    },
+    {
+     "gap": 2
+    }
+   ]
+  },
+  {
+   "id": "numbers",
+   "band": "49m",
+   "at": 6.112,
+   "width": 0.014,
+   "log": "Numbers. One of them is us.",
+   "known": true,
+   "items": [
+    {
+     "sound": "radio_numbers_tune"
+    },
+    {
+     "line": "numbers_1"
+    },
+    {
+     "gap": 1.5
+    },
+    {
+     "line": "numbers_2"
+    },
+    {
+     "gap": 1.5
+    },
+    {
+     "line": "numbers_3"
+    },
+    {
+     "gap": 1.5
+    },
+    {
+     "line": "numbers_4"
+    },
+    {
+     "gap": 1.5
+    },
+    {
+     "line": "numbers_5"
+    },
+    {
+     "gap": 2
+    },
+    {
+     "line": "numbers_6"
+    },
+    {
+     "gap": 5
+    }
+   ]
+  },
+  {
+   "id": "piano",
+   "band": "31m",
+   "at": 9.525,
+   "width": 0.016,
+   "log": "A piano. Same nine bars.",
+   "items": [
+    {
+     "sound": "loop_radio_lonely"
+    }
+   ]
+  },
+  {
+   "id": "doors",
+   "band": "31m",
+   "at": 9.71,
+   "width": 0.016,
+   "log": "The door man.",
+   "known": true,
+   "items": [
+    {
+     "line": "doors_1"
+    },
+    {
+     "gap": 2
+    },
+    {
+     "line": "doors_2"
+    },
+    {
+     "gap": 2
+    },
+    {
+     "line": "doors_3"
+    },
+    {
+     "gap": 2
+    },
+    {
+     "line": "doors_4"
+    },
+    {
+     "gap": 2
+    },
+    {
+     "line": "doors_5"
+    },
+    {
+     "gap": 2
+    },
+    {
+     "line": "doors_6"
+    },
+    {
+     "gap": 2.5
+    },
+    {
+     "line": "doors_7"
+    },
+    {
+     "gap": 6
+    }
+   ]
+  },
+  {
+   "id": "breath",
+   "band": "31m",
+   "at": 9.863,
+   "width": 0.005,
+   "log": "Very good reception.",
+   "unlisted": true,
+   "items": [
+    {
+     "sound": "radio_breath"
+    },
+    {
+     "line": "breath_1"
+    },
+    {
+     "sound": "radio_breath"
+    },
+    {
+     "sound": "radio_breath"
+    },
+    {
+     "line": "breath_2"
+    },
+    {
+     "sound": "radio_breath"
+    },
+    {
+     "line": "breath_3"
+    },
+    {
+     "sound": "radio_breath"
+    },
+    {
+     "sound": "radio_breath"
+    }
+   ]
+  },
+  {
+   "id": "time",
+   "band": "19m",
+   "at": 15.0,
+   "width": 0.014,
+   "log": "Time signal. Slow by one night.",
+   "known": true,
+   "items": [
+    {
+     "sound": "radio_ticks"
+    },
+    {
+     "line": "time_1"
+    },
+    {
+     "sound": "radio_tone"
+    },
+    {
+     "sound": "radio_ticks"
+    },
+    {
+     "line": "time_2"
+    },
+    {
+     "sound": "radio_tone"
+    },
+    {
+     "sound": "radio_ticks"
+    },
+    {
+     "line": "time_3"
+    },
+    {
+     "sound": "radio_tone"
+    }
+   ]
+  },
+  {
+   "id": "morse",
+   "band": "19m",
+   "at": 15.31,
+   "width": 0.012,
+   "log": "Code. By hand, by the sound of it.",
+   "items": [
+    {
+     "morse": "LINE 4 OK"
+    },
+    {
+     "gap": 4
+    }
+   ]
+  },
+  {
+   "id": "echo",
+   "band": "19m",
+   "at": 15.44,
+   "width": 0.012,
+   "log": "Us, two seconds behind.",
+   "unlisted": true,
+   "follow": 2.0
+  },
+  {
+   "id": "ringing",
+   "band": "vhf",
+   "at": 101.4,
+   "width": 0.45,
+   "log": "A telephone. Let it ring.",
+   "unlisted": true,
+   "items": [
+    {
+     "sound": "radio_far_phone"
+    }
+   ]
+  },
+  {
+   "id": "halflight",
+   "band": "vhf",
+   "at": 108.3,
+   "width": 0.5,
+   "log": "Us.",
+   "known": true,
+   "follow": 0.0,
+   "items": [
+    {
+     "line": "still_1"
+    },
+    {
+     "music": ""
+    },
+    {
+     "line": "still_2"
+    },
+    {
+     "music": ""
+    },
+    {
+     "line": "still_3"
+    },
+    {
+     "music": ""
+    }
+   ]
+  }
+ ]
+}
