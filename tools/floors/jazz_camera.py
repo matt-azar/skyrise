@@ -210,7 +210,7 @@ def moon():
     parts += [tube([[-0.40, 0.985, 0], [-0.33, 0.965, 0], [-0.27, 0.992, 0]], 0.008, "#a5452f r0.6", z=front, sides=6), cyl(0.15, 0.004, -0.46, 1.0, front, "#d98a70 r0.8", turn=[90, 0, 0])]
     parts[-1]["at"][1] = 1.0
     # A shelf to sit on, and a box behind that carries it.
-    parts += [b(0.46, 0.03, 0.3, 0.33, 0.365, 0.0, "#e9e2cb r0.75", r=0.012), b(0.3, 0.34, 0.16, 0.33, 0.02, -0.12, "#b9b2a0 r0.8"), hit(0.5, 0.39, 0.3, 0.33, 0, 0), hit(0.4, 1.5, 0.12, -0.55, 0.1, 0)]
+    parts += [b(0.46, 0.03, 0.3, 0.33, 0.365, 0.0, "#e9e2cb r0.75", r=0.012), b(0.3, 0.34, 0.16, 0.33, 0.02, -0.12, "#1a2038 r0.9"), hit(0.5, 0.39, 0.3, 0.33, 0, 0), hit(0.4, 1.5, 0.12, -0.55, 0.1, 0)]
     parts += [cyl(0.003, 3.6 - y, x, y, 0, NICKEL) for x, y in ((outer[2][0], outer[2][1]), (-0.6, 1.36))]
     for x, y, r in ((0.95, 1.55, 0.09), (0.72, 1.95, 0.06), (-0.95, 1.7, 0.07)): # Stars on threads.
         pts = [[(r if k % 2 == 0 else r * 0.42) * math.sin(math.pi * k / 5), (r if k % 2 == 0 else r * 0.42) * math.cos(math.pi * k / 5) + r] for k in range(10)]
@@ -273,21 +273,33 @@ def coat():
     parts = [b(0.34, 0.09, 0.02, 0, 0, 0.01, CHERRY, r=0.004)]
     for x in (-0.11, 0.11):
         parts.append(tube([[0, 0.05, 0.02], [0, 0.03, 0.06], [0, 0.06, 0.085]], 0.006, BRASS_PAINT, x=x))
-    parts += [prism([[-0.05, 0.0], [0.05, 0.0], [0.17, -0.09], [0.21, -0.5], [0.245, -1.1], [-0.245, -1.1], [-0.21, -0.5], [-0.17, -0.09]][::-1], 0.09, -0.11, 0.02, 0.065, c)]
+    x0 = -0.11
+    # The body hangs in folds: columns of cloth, wider toward the hem.
+    for i in range(9):
+        t = (i - 4) / 4
+        top, back = -0.03 - 0.075 * abs(t) ** 1.6, 0.012 * math.cos(i * 2.4)
+        parts.append(tube([[t * 0.13, top, 0.0], [t * 0.165, -0.3, 0.008 + back], [t * 0.17, -0.55, 0.004 + back], [t * 0.215, -1.08, 0.016 + 1.6 * back]], 0.036, c, x=x0, y=0.0, z=0.062, sides=10))
+    parts += [prism([[-0.2, -1.1], [0.2, -1.1], [0.16, -0.5], [0.15, -0.12], [0.05, 0.01], [-0.05, 0.01], [-0.15, -0.12], [-0.16, -0.5]], 0.05, x0, 0.0, 0.06, c)]
     for s_ in (-1, 1):
-        parts += [tube([[0, 0, 0], [s_ * 0.05, -0.25, 0.01], [s_ * 0.055, -0.58, 0.03]], 0.05, c, x=-0.11 + s_ * 0.17, y=-0.09, z=0.07, sides=10), prism([[0, 0], [s_ * 0.06, -0.02], [s_ * 0.085, -0.17], [0, -0.42]] if s_ > 0 else [[0, -0.42], [-0.085, -0.17], [-0.06, -0.02], [0, 0]], 0.012, -0.11, 0.0, 0.115, dark)]
-        parts.append(b(0.1, 0.05, 0.014, -0.11 + s_ * 0.13, -0.68, 0.112, dark, r=0.005))
-    parts += [cyl(0.024, 0.008, -0.11 + 0.05, y, 0.113, INK, turn=[90, 0, 0]) for y in (-0.5, -0.66, -0.82)]
+        # Sleeves with cuffs, and the hands of nobody.
+        parts += [tube([[0, 0, 0], [s_ * 0.035, -0.12, 0.004], [s_ * 0.052, -0.36, 0.014], [s_ * 0.05, -0.62, 0.035]], 0.047, c, x=x0 + s_ * 0.165, y=-0.075, z=0.062, sides=12),
+                  lathe([[0.0, 0], [0.05, 0], [0.053, 0.004], [0.053, 0.075], [0.049, 0.08], [0, 0.08]], x0 + s_ * 0.215, -0.755, 0.097, dark, sides=14)]
+        # Lapels, notched, and the collar turned up a little at the neck.
+        lapel = [[0.0, -0.44], [0.035, -0.3], [0.1, -0.15], [0.068, -0.135], [0.095, -0.1], [0.055, 0.0], [0.02, -0.03]]
+        parts.append(prism(lapel if s_ > 0 else [[-px, py] for px, py in reversed(lapel)], 0.012, x0, 0.0, 0.106, dark))
+        parts.append(tube([[s_ * 0.01, 0.028, -0.02], [s_ * 0.055, 0.02, 0.01], [s_ * 0.05, -0.03, 0.05]], 0.014, dark, x=x0, y=0.0, z=0.062, sides=8))
+        parts.append(b(0.1, 0.045, 0.012, x0 + s_ * 0.105, -0.64, 0.1, dark, r=0.005, turn=[0, 0, s_ * 6]))
+    parts.append(b(0.34, 0.035, 0.012, x0, -0.5, 0.1, dark, r=0.005))
+    parts.append(b(0.045, 0.05, 0.016, x0, -0.508, 0.101, INK, r=0.006))
+    parts += [cyl(0.024, 0.008, -0.11 + 0.05, y, 0.108, INK, turn=[90, 0, 0]) for y in (-0.42, -0.62, -0.78)]
     parts += [lathe([[0, 0], [0.075, 0], [0.078, 0.02], [0.13, 0.035], [0.135, 0.05], [0.09, 0.075], [0, 0.082]], 0.12, -0.02, 0.1, "#18203f r0.95", sides=22, turn=[52, 0, -10]), b(0.075, 0.05, 0.002, 0.12, 0.0, 0.185, CARD, turn=[-10, 0, 8])]
-    for q in parts:
-        q["at"][1] = q["at"][1]
     return prop(parts, script=S + "notice", merge=True)
 
 
 RUG = lambda: prop([b(2.3, 0.008, 1.5, 0, 0, 0, NAVY), b(2.1, 0.0085, 1.3, 0, 0, 0, "#c77a55 r0.95"), b(2.04, 0.009, 1.24, 0, 0, 0, NAVY), *[b(0.02, 0.01, 0.07, x, 0, z, IVORY) for x in [-1.1 + i * 0.1 for i in range(23)] for z in (-0.77, 0.77)]], merge=True)
 PROPS = {
     "jazz_camera_bench": bench(), "jazz_camera_counter": counter(), "jazz_camera_tank": prop([], script=S + "tank"), "jazz_camera_line": prop([], script=S + "drying_line"),
-    "jazz_camera_lights": prop([], script=S + "darkroom_lights"), "jazz_camera_blackout": prop([], script=S + "blackout"), "jazz_camera_tap": prop([], script="tap"),
+    "jazz_camera_lights": prop([], script=S + "darkroom_lights"), "jazz_camera_blackout": prop([], script=S + "blackout"), "jazz_camera_tap": prop([b(0.3, 0.05, 0.05, 0, 0.94, -0.03, "chrome", r=0.012), b(0.36, 0.09, 0.012, 0, 0.92, -0.055, "chrome", r=0.004), *[tube([[x - 0.028, 1.005, 0], [x + 0.028, 1.005, 0]], 0.007, "chrome", z=-0.03) for x in (-0.1, 0.1)], *[cyl(0.018, 0.03, x, 0.98, -0.03, "chrome") for x in (-0.1, 0.1)]], script="tap"),
     "jazz_camera_press": prop([], script=S + "press_camera"), "jazz_camera_basket": basket(), "jazz_camera_finishing": finishing(), "jazz_camera_wall": prop([], script=S + "picture_wall"),
     "jazz_camera_light_table": light_table(), "jazz_camera_backdrop": prop([], script=S + "backdrop"), "jazz_camera_studio": prop([], script=S + "studio_camera"), "jazz_camera_lamp": prop([], script=S + "studio_lamp"),
     "jazz_camera_moon": moon(), "jazz_camera_stool": stool(), "jazz_camera_work_stool": stool(0.52, OAK, "#4a2a1c r0.6"), "jazz_camera_trunk": trunk(), "jazz_camera_tray": prop([], script=S + "neck_tray"),
@@ -303,10 +315,10 @@ def place():
         c("basket", "jazz_camera_basket", -14.72, -14.5, 0, 0.78),
         # Darkroom.
         c("bench", "jazz_camera_bench", -18.1, -14.48), c("counter", "jazz_camera_counter", -17.6, -9.38, 180), c("tank", "jazz_camera_tank", -17.45, -9.42, 180, 0.9),
-        c("sink", "jazz_camera_tap", -18.65, -9.2, 180, spout=[0, 1.13, 0.0], fall=0.45), c("line", "jazz_camera_line", -17.6, -9.3, 180, 2.0),
-        c("lights", "jazz_camera_lights", -16.08, -11.15, -90, 1.3, red_at=[-2.2, 1.0, 0.08], white_at=[-0.85, 1.2, 1.95], sign_at=[-0.85, 1.12, -0.16]),
-        c("blackout", "jazz_camera_blackout", -19.85, -12.5, 90), c("blackout_2", "jazz_camera_blackout", -19.85, -9.9, 90),
-        c("work_stool", "jazz_camera_work_stool", -19.2, -11.2, 60), paper("camera_times", -17.55, -14.83, 0, 2.05, "jazz_camera/times", standing=True, fixed=True), paper("camera_rule", -16.09, -10.5, -90, 1.5, "jazz_camera/rule", standing=True, fixed=True),
+        c("sink", "jazz_camera_tap", -18.65, -9.14, 180, spout=[0, 1.16, 0.13], fall=0.5), c("line", "jazz_camera_line", -17.6, -9.3, 180, 2.0),
+        c("lights", "jazz_camera_lights", -16.1, -11.15, -90, 1.3, red_at=[-2.2, 1.0, 0.08], white_at=[-0.85, 1.2, 1.95], sign_at=[-0.85, 1.12, -0.16]),
+        c("blackout", "jazz_camera_blackout", -19.8, -12.5, 90), c("blackout_2", "jazz_camera_blackout", -19.8, -9.9, 90),
+        c("work_stool", "jazz_camera_work_stool", -19.2, -11.2, 60), paper("camera_times", -17.55, -14.83, 0, 2.05, "jazz_camera/times", standing=True, fixed=True), paper("camera_rule", -16.11, -10.5, -90, 1.5, "jazz_camera/rule", standing=True, fixed=True),
         # The table where prints are finished, and the retouching desk.
         c("finishing", "jazz_camera_finishing", -13.85, -14.53), c("light_table", "jazz_camera_light_table", -11.9, -14.53), c("retouch_stool", "jazz_camera_work_stool", -12.35, -13.8, 180), paper("camera_retouching", -12.45, -14.52, 0, 0.965, "jazz_camera/retouching"),
         c("clock", "jazz_camera_clock", -13.85, -14.84, 0, 2.35), paper("camera_prices", -14.7, -14.84, 0, 1.75, "jazz_camera/prices", standing=True, fixed=True),
@@ -314,10 +326,10 @@ def place():
         c("backdrop", "jazz_camera_backdrop", -8.36, -12.3, -90), c("moon", "jazz_camera_moon", -9.35, -11.9, -90), c("stool", "jazz_camera_stool", -9.75, -13.1, -90),
         c("portrait", "jazz_camera_studio", -13.0, -12.3, -90, bulb_at=[1.12, 0.95, -3.15]), c("lamp", "jazz_camera_lamp", -11.15, -13.65, 53), c("lamp_2", "jazz_camera_lamp", -10.5, -10.65, 141, on=False), c("trunk", "jazz_camera_trunk", -10.45, -14.5),
         # The business side.
-        c("desk", "jazz_camera_desk", -15.62, -13.7, 90), c("phone", "jazz_camera_phone", -15.66, -14.05, 90, 0.76), paper("camera_orders", -15.52, -13.6, 90, 0.768, "jazz_camera/orders"), c("tray", "jazz_camera_tray", -15.92, -13.4, 90, 1.95),
-        c("customers", "jazz_camera_customers", -9.35, -9.08, 180), c("cabinet", "jazz_camera_cabinet", -15.68, -10.4, 90), c("press", "jazz_camera_press", -15.68, -10.4, 90, 0.926), paper("camera_note", -15.55, -10.72, 100, 0.921, "jazz_camera/note"),
-        c("sofa", "jazz_camera_sofa", -13.7, -9.5, 180), c("rug", "jazz_camera_rug", -13.7, -10.65), c("wall", "jazz_camera_wall", -13.7, -9.08, 180, 1.72),
-        c("coat", "jazz_camera_coat", -12.15, -9.08, 180, 1.78, prompt="Look in the coat", size=[0.5, 1.2, 0.2], at=[-0.11, -0.5, 0.1], noise="page",
+        c("desk", "jazz_camera_desk", -15.62, -13.7, 90), c("phone", "jazz_camera_phone", -15.66, -14.05, 90, 0.76), paper("camera_orders", -15.52, -13.6, 90, 0.768, "jazz_camera/orders"), c("tray", "jazz_camera_tray", -15.9, -13.4, 90, 1.95),
+        c("customers", "jazz_camera_customers", -9.35, -9.1, 180), c("cabinet", "jazz_camera_cabinet", -15.68, -10.4, 90), c("press", "jazz_camera_press", -15.68, -10.4, 90, 0.926), paper("camera_note", -15.55, -10.72, 100, 0.921, "jazz_camera/note"),
+        c("sofa", "jazz_camera_sofa", -13.7, -9.5, 180), c("rug", "jazz_camera_rug", -13.7, -10.65), c("wall", "jazz_camera_wall", -13.7, -9.1, 180, 1.72),
+        c("coat", "jazz_camera_coat", -12.15, -9.1, 180, 1.78, prompt="Look in the coat", size=[0.5, 1.2, 0.2], at=[-0.11, -0.5, 0.1], noise="page",
           lines=["A press card. Kane, B. The photograph is of somebody else's shoulder.", "Two spent bulbs and a dance card. Every line of it says \"working.\"", "A ticket for the 2:10 train. She still has twenty-three minutes."]),
         *[c(f"pendant_{i}", "jazz_camera_pendant", x, z, 0, 2.62) for i, (x, z) in enumerate([(-14.4, -13.2), (-12.6, -10.3)])],
     ]

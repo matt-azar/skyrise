@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqe6bgqiwy2gx"
-path="res://.godot/imported/backdrop_moon.jpg-7dcc54445ebf50dca2c82926c5b6abd4.ctex"
+path.s3tc="res://.godot/imported/backdrop_moon.jpg-7dcc54445ebf50dca2c82926c5b6abd4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/jazz_camera/backdrop_moon.jpg"
-dest_files=["res://.godot/imported/backdrop_moon.jpg-7dcc54445ebf50dca2c82926c5b6abd4.ctex"]
+dest_files=["res://.godot/imported/backdrop_moon.jpg-7dcc54445ebf50dca2c82926c5b6abd4.s3tc.ctex"]
 
 [params]
 

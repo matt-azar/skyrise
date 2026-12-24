@@ -59,8 +59,8 @@ func test_jazz_camera_from_plate_to_wall() -> void:
 	await use(_handle(press, "Pick up"), "the press camera")
 	check(Hands.has(game.player, String(LullCameraPress.ID)), "no camera in hand")
 	# Two pictures of the hall.
-	await _stand(Vector3(-14.5, 0, 5.0))
-	await look_at_point(game.floors.floor_root.to_global(Vector3(-6, 1.0, 10)))
+	await _stand(Vector3(-13.5, 0, 7.2))
+	await look_at_point(game.floors.floor_root.to_global(Vector3(0, 1.0, 10.6)))
 	_held().on_use.call(game.player)
 	check(press.is_raised(), "the camera did not come up")
 	for i: int in 2:
@@ -249,7 +249,7 @@ func test_jazz_camera_crowd() -> void:
 	var crowd := (press.get(&"_exposure") as LullCameraExposure).crowd
 	crowd.look_around(press)
 	check(crowd.spots.size() > LullCameraCrowd.STANDING.size() - 1, "only %d places" % crowd.spots.size())
-	var eye := game.floors.floor_root.global_transform * Transform3D(Basis.looking_at(Vector3(14, -0.7, 5)), Vector3(-14.5, 1.62, 5.0))
+	var eye := game.floors.floor_root.global_transform * Transform3D(Basis.looking_at(Vector3(14, -0.7, 3.4)), Vector3(-13.5, 1.62, 7.2))
 	var wide := 2.0 * atan(tan(deg_to_rad(LullCameraPress.FIELD / 2.0)) * LullCameraExposure.SHAPE)
 	var seen := crowd.in_view(eye, deg_to_rad(LullCameraPress.FIELD), wide, 12)
 	check(seen.size() > 3, "only %d could be seen in the hall" % seen.size())

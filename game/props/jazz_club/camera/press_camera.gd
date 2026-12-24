@@ -79,7 +79,7 @@ func _raise(by: Player) -> void:
 	_holder = by
 	_finder = LullCameraFinder.new()
 	_finder.frame = tan(deg_to_rad(FIELD / 2.0)) / tan(deg_to_rad(Settings.field_of_view / 2.0))
-	_finder.hint = "[Space] Take it   [F] Lower"
+	_finder.hint = "[Space] Take it"
 	_finder.plates = album.left_in_bag()
 	add_child(_finder)
 	_out.scale = Vector3.ONE * 0.001 # Its own finder is what the player sees now.

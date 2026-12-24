@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://xvx4a2d3bymm"
-path="res://.godot/imported/backdrop_palms.jpg-0d00ec1f662602d6443bd4989f5ed359.ctex"
+path.s3tc="res://.godot/imported/backdrop_palms.jpg-0d00ec1f662602d6443bd4989f5ed359.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/jazz_camera/backdrop_palms.jpg"
-dest_files=["res://.godot/imported/backdrop_palms.jpg-0d00ec1f662602d6443bd4989f5ed359.ctex"]
+dest_files=["res://.godot/imported/backdrop_palms.jpg-0d00ec1f662602d6443bd4989f5ed359.s3tc.ctex"]
 
 [params]
 

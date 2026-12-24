@@ -86,12 +86,17 @@ func _camera(home: Node3D) -> void:
 	LullCameraKit.turned(home, [Vector2(0, 0), Vector2(0.04, 0), Vector2(0.025, 0.007), Vector2(0, 0.01)], Vector3(0, 0, -0.455), "#1c2540 r0.04 m0.7", 24)
 	LullCameraKit.block(home, Vector3(0.3, 0.28, 0.006), Vector3(0, 0, 0.142), "#8f9a96 r0.35", 0.001)
 	# The cloth, thrown back over the top.
-	var fold := PackedVector2Array([Vector2(-0.24, 0.185), Vector2(0.05, 0.205), Vector2(0.2, 0.19), Vector2(0.25, 0.06), Vector2(0.275, -0.16), Vector2(0.262, -0.16), Vector2(0.236, 0.05), Vector2(0.19, 0.176), Vector2(0.05, 0.192), Vector2(-0.24, 0.172)])
-	for i: int in 3:
-		var strip := LullCameraKit.add(home, Shapes.prism(fold, 0.142 if i != 1 else 0.15, Blocks.material("#141318 r0.95")), Vector3((i - 1) * 0.14, 0.004 if i == 1 else 0.0, 0), Vector3(0, -PI / 2.0, 0))
-		strip.rotation.x = 0.0
+	const CLOTH := "#141318 r0.95"
+	var fold := PackedVector2Array([Vector2(-0.24, 0.185), Vector2(0.05, 0.205), Vector2(0.17, 0.198), Vector2(0.225, 0.15), Vector2(0.25, 0.04), Vector2(0.285, -0.24), Vector2(0.27, -0.24), Vector2(0.236, 0.04), Vector2(0.212, 0.14), Vector2(0.165, 0.186), Vector2(0.05, 0.192), Vector2(-0.24, 0.172)])
+	LullCameraKit.add(home, Shapes.prism(fold, 0.42, Blocks.material(CLOTH)), Vector3.ZERO, Vector3(0, -PI / 2.0, 0))
+	# It hangs down the sides in folds of different lengths.
 	for x: float in [-1.0, 1.0]:
-		LullCameraKit.block(home, Vector3(0.012, 0.3, 0.4), Vector3(x * 0.212, 0.045, 0.04), "#141318 r0.95", 0.005).rotation.z = x * 0.07
+		for i: int in 9:
+			var z := -0.2 + i * 0.054
+			var long := 0.24 + 0.1 * sin(i * 1.3 + x) + i * 0.018
+			LullCameraKit.rod(home, [Vector3(x * 0.196, 0.178, z), Vector3(x * 0.216, 0.12, z), Vector3(x * (0.222 + 0.008 * sin(i * 2.1)), 0.18 - long, z + 0.012 * sin(i * 1.9))], 0.03, CLOTH, 8)
+	for i: int in 7: # And down the back.
+		LullCameraKit.rod(home, [Vector3((i - 3) * 0.062, 0.12, 0.218), Vector3((i - 3) * 0.064, 0.0, 0.246), Vector3((i - 3) * 0.068, -0.2 - 0.05 * sin(i * 1.7), 0.268)], 0.031, CLOTH, 8)
 	LullCameraKit.words(home, "No. 8 Portrait", 0.016, Vector3(0, -0.12, -0.3745), Color("#e6c98a"), "script", Vector3(0, PI, 0))
 	LullCameraKit.merge(home)
 
