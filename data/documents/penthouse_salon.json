@@ -1,0 +1,34 @@
+{
+  "sheet": {
+    "name": "sheet music", "style": "letter", "size": [0.2, 0.26],
+    "pages": [
+      [
+        { "title": "Leave the Lamp On", "center": true, "points": 62 }, { "small": "Slow foxtrot for one piano and nobody", "center": true }, { "line": true }, { "gap": 14 },
+        { "text": "Leave the lamp on, leave the door,", "center": true }, { "text": "I've only gone to the seventh floor.", "center": true },
+        { "text": "Keep my chair and keep my cup,", "center": true }, { "text": "I'm on my way, I'm on my way up.", "center": true }, { "gap": 16 },
+        { "text": "Count the windows one by one,", "center": true }, { "text": "Count until the count is done.", "center": true }, { "gap": 20 },
+        { "hand": "Too fast. Ivy takes it slower.", "center": true }
+      ]
+    ]
+  },
+  "clipping": {
+    "name": "newspaper clipping", "style": "newspaper", "size": [0.16, 0.22],
+    "pages": [
+      [
+        { "small": "THE EVENING LANTERN", "center": true }, { "line": true },
+        { "title": "Season's Last Party Is Its Best", "points": 54 },
+        { "text": "Two hundred guests rode to the 80th floor on Thursday for what the host, A. Voss, called \"only a small supper.\" The orchestra played until four." },
+        { "text": "Several who attended told this paper they do not recall leaving. The night elevator man recalls taking up two hundred. He recalls taking down one hundred ninety-nine." },
+        { "small": "Weather: clear. Lights out by midnight." }
+      ]
+    ]
+  },
+  "card_ivy": {
+    "name": "calling card", "style": "letter", "size": [0.09, 0.052],
+    "pages": [[ { "gap": 40 }, { "title": "Ivy", "center": true, "points": 110 }, { "hand": "Thursday, 9:40. Don't wait up.", "center": true } ]]
+  },
+  "card_harlow": {
+    "name": "calling card", "style": "letter", "size": [0.09, 0.052],
+    "pages": [[ { "gap": 20 }, { "title": "Mr. & Mrs. Harlow", "center": true, "points": 72 }, { "hand": "We came by. Everyone had gone. Was it the wrong night?", "center": true, "points": 46 } ]]
+  }
+}

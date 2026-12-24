@@ -15,7 +15,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 3 | Arcade | Five original games with saved high scores, six public domain ones |
 | 4 | Movie theater | Projector and six public domain films, cutting room, foley room, player piano, photo booth |
 | 5 | Food court | Order from four stalls or cook it yourself, photo booth, rocket ride, a party nobody came to |
-| 6 | Penthouse | Piano, telescope, record player |
+| 6 | Penthouse (two stories and a terrace) | Grand piano, telescope, record player, cooking and dinner, billiards, a safe, a dollhouse of the floor, painting, a bath |
 | 7 | Natural history museum (two stories) | Audio guide, seven dioramas, fossil preparation, a skeleton to complete, microscope, great globe and star show |
 | 8 | Aquarium (two stories) | Diving bell, feeding and lighting eight tanks, touch pool, hydrophones, jellyfish that play notes, scraping Exhibit 9 clear, spotter's card |
 | 9 | 1980s office and archive (two stories) | Text adventure, pneumatic tubes, microfilm, case files |
@@ -59,6 +59,8 @@ Graphics memory should stay under about 4.5 GB. Only one floor is loaded at a ti
 **Movie theater.** The Halcyon is oxblood velvet, walnut and brass. The machine in the box office only ever prints Row F, seat 9, and a film can with no label lies on that seat. The projector works by hand: hang a reel, thread it, open the curtain, strike the lamp, start the motor, focus. A film left still in front of the lamp burns. Silent films are accompanied by the player piano. The cutting room makes a reel from pieces of the others, and the foley room makes a soundtrack for one. The film with no label shows the seats as they are now, except that every cushion is down.
 
 **The Eleventh Frame.** Levels 8 and 9 are one floor: six lanes and a billiard hall below, and a lounge on a balcony over the lanes. The balls and pins are real physics, stepped 240 times a second only while a ball rolls, and pool and shuffleboard share their own simulation in `table_sim.gd`. The score sheets are penciled in by nobody. IVY bowled on lane four every Tuesday and always stopped after nine frames. Lane six sends back a ball nobody threw. The owner, Mr. Pell, the counter's Dot, Sal at the bar and Walt in the workshop left the notes.
+
+**The penthouse.** Levels 80 and 81 are the home of A. Voss, left as it was on the last good night of 1931: walnut, brass, green velvet and warm lamps, around a two-story salon with a stair. Voss counted the city's lit windows every night, from 4,112 down to "1. It is ours." Ivy was expected on Thursday, and every clock stopped at 9:40. The model room is behind a bookcase in the library.
 
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 
