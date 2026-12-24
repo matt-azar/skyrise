@@ -796,20 +796,20 @@
     ]},
     "freight_crate_pile": {"merge": true, "boxes": [
       {"size": [1, 0.7, 0.8], "at": [-0.5, 0, 0], "material": "freight_planks", "turn": [0, 4, 0], "solid": false},
-      {"size": [1.03, 0.07, 0.83], "at": [-0.5, 0, 0], "material": "#84643c r0.85", "turn": [0, 4, 0], "solid": false},
-      {"size": [1.03, 0.07, 0.83], "at": [-0.5, 0.63, 0], "material": "#84643c r0.85", "turn": [0, 4, 0], "solid": false},
+      {"size": [1.03, 0.07, 0.83], "at": [-0.5, -0.004, 0], "material": "#84643c r0.85", "turn": [0, 4, 0], "solid": false},
+      {"size": [1.03, 0.07, 0.83], "at": [-0.5, 0.638, 0], "material": "#84643c r0.85", "turn": [0, 4, 0], "solid": false},
       {"size": [1, 0.7, 0.8], "at": [-0.5, 0, 0], "material": "none"},
       {"size": [0.8, 0.8, 0.8], "at": [0.55, 0, 0.05], "material": "freight_planks", "turn": [0, -7, 0], "solid": false},
-      {"size": [0.83, 0.07, 0.83], "at": [0.55, 0, 0.05], "material": "#84643c r0.85", "turn": [0, -7, 0], "solid": false},
-      {"size": [0.83, 0.07, 0.83], "at": [0.55, 0.73, 0.05], "material": "#84643c r0.85", "turn": [0, -7, 0], "solid": false},
+      {"size": [0.83, 0.07, 0.83], "at": [0.55, -0.004, 0.05], "material": "#84643c r0.85", "turn": [0, -7, 0], "solid": false},
+      {"size": [0.83, 0.07, 0.83], "at": [0.55, 0.738, 0.05], "material": "#84643c r0.85", "turn": [0, -7, 0], "solid": false},
       {"size": [0.8, 0.8, 0.8], "at": [0.55, 0, 0.05], "material": "none"},
       {"size": [0.8, 0.5, 0.6], "at": [-0.45, 0.7, 0], "material": "freight_planks", "turn": [0, -11, 0], "solid": false},
-      {"size": [0.83, 0.07, 0.63], "at": [-0.45, 0.7, 0], "material": "#84643c r0.85", "turn": [0, -11, 0], "solid": false},
-      {"size": [0.83, 0.07, 0.63], "at": [-0.45, 1.13, 0], "material": "#84643c r0.85", "turn": [0, -11, 0], "solid": false},
+      {"size": [0.83, 0.07, 0.63], "at": [-0.45, 0.696, 0], "material": "#84643c r0.85", "turn": [0, -11, 0], "solid": false},
+      {"size": [0.83, 0.07, 0.63], "at": [-0.45, 1.138, 0], "material": "#84643c r0.85", "turn": [0, -11, 0], "solid": false},
       {"size": [0.8, 0.5, 0.6], "at": [-0.45, 0.7, 0], "material": "none"},
       {"size": [0.6, 0.5, 0.5], "at": [0.5, 0.8, 0], "material": "freight_planks", "turn": [0, 13, 0], "solid": false},
-      {"size": [0.63, 0.07, 0.53], "at": [0.5, 0.8, 0], "material": "#84643c r0.85", "turn": [0, 13, 0], "solid": false},
-      {"size": [0.63, 0.07, 0.53], "at": [0.5, 1.23, 0], "material": "#84643c r0.85", "turn": [0, 13, 0], "solid": false},
+      {"size": [0.63, 0.07, 0.53], "at": [0.5, 0.796, 0], "material": "#84643c r0.85", "turn": [0, 13, 0], "solid": false},
+      {"size": [0.63, 0.07, 0.53], "at": [0.5, 1.238, 0], "material": "#84643c r0.85", "turn": [0, 13, 0], "solid": false},
       {"size": [0.6, 0.5, 0.5], "at": [0.5, 0.8, 0], "material": "none"}
     ]},
     "freight_pipes": {"merge": true, "boxes": [
@@ -940,7 +940,8 @@
       {"size": [0.07, 0.93, 0.07], "at": [-1.05, 0, 0.36], "material": "#5f6d5c r0.5 m0.2", "solid": false},
       {"size": [0.07, 0.93, 0.07], "at": [1.05, 0, -0.15], "material": "#5f6d5c r0.5 m0.2", "solid": false},
       {"size": [0.07, 0.93, 0.07], "at": [1.05, 0, 0.36], "material": "#5f6d5c r0.5 m0.2", "solid": false},
-      {"size": [2.24, 2.1, 0.62], "at": [0, 0, 0.1], "material": "none"}
+      {"size": [2.24, 0.97, 0.62], "at": [0, 0, 0.1], "material": "none"},
+      {"size": [2.24, 2.1, 0.34], "at": [0, 0, -0.04], "material": "none"}
     ]},
     "freight_mail_chute": {"merge": true, "script": "res://game/props/basement/freight/mail_chute.gd", "boxes": [
       {"size": [0.36, 0.05, 0.03], "at": [0, 1.3, 0.02], "material": "#b08a3c r0.35 m0.9", "solid": false},
@@ -1389,8 +1390,95 @@
       {"size": [0.02, 1.4, 0.02], "at": [0, 0.03, 0], "material": "#b08a3c r0.35 m0.9", "solid": false, "shape": "cylinder"},
       {"size": [0.44, 0.24, 0.44], "at": [0, 1.3, 0], "material": "#e0c890 r0.9 g0.7", "solid": false, "shape": "lathe", "points": [[0.22, 0], [0.14, 0.24], [0.135, 0.24], [0.21, 0]], "sides": 18}
     ]},
-    "freight_rug": {"boxes": [
-      {"size": [1.9, 0.012, 2.6], "at": [0, 0, 0], "material": "rug_green", "solid": false}
+    "freight_rug": {"merge": true, "boxes": [
+      {"size": [2, 0.01, 2.8], "at": [0, 0, 0], "material": "#6e2a22 r0.98", "solid": false},
+      {"size": [1.8, 0.011, 2.6], "at": [0, 0, 0], "material": "#b39a68 r0.98", "solid": false},
+      {"size": [1.72, 0.012, 2.52], "at": [0, 0, 0], "material": "#6e2a22 r0.98", "solid": false},
+      {"size": [1.1, 0.013, 1.9], "at": [0, 0, 0], "material": "#3c4a40 r0.98", "solid": false},
+      {"size": [1.02, 0.014, 1.82], "at": [0, 0, 0], "material": "#7d3328 r0.98", "solid": false},
+      {"size": [0.5, 0.015, 0.5], "at": [0, 0, 0], "material": "#b39a68 r0.98", "turn": [0, 45, 0], "solid": false},
+      {"size": [0.36, 0.016, 0.36], "at": [0, 0, 0], "material": "#3c4a40 r0.98", "turn": [0, 45, 0], "solid": false}
+    ]},
+    "freight_cabinet": {"merge": true, "script": "res://game/props/basement/freight/cabinet.gd", "boxes": [
+      {"size": [0.46, 1.36, 0.6], "at": [0, 0, 0], "material": "#5f6d5c r0.5 m0.2"},
+      {"size": [0.44, 1.26, 0.01], "at": [0, 0.05, 0.299], "material": "#22281f r0.9", "solid": false},
+      {"size": [0.48, 0.02, 0.62], "at": [0, 1.36, 0], "material": "#5f6d5c r0.5 m0.2", "solid": false}
+    ]},
+    "freight_canceler": {"merge": true, "script": "res://game/props/basement/freight/canceler.gd", "boxes": [
+      {"size": [2.5, 0.1, 0.56], "at": [0, 0.88, 0], "material": "#5f6d5c r0.5 m0.2", "solid": false},
+      {"size": [0.08, 0.88, 0.5], "at": [-1.15, 0, 0], "material": "#5f6d5c r0.5 m0.2", "solid": false},
+      {"size": [0.08, 0.88, 0.5], "at": [1.15, 0, 0], "material": "#5f6d5c r0.5 m0.2", "solid": false},
+      {"size": [1.1, 0.6, 0.5], "at": [0.25, 0.28, 0], "material": "#5c6b5c r0.45 m0.1", "solid": false},
+      {"size": [0.34, 0.42, 0.4], "at": [0.1, 0.98, -0.3], "material": "#5f6d5c r0.5 m0.2", "solid": false},
+      {"size": [2.3, 0.03, 0.01], "at": [0, 1, 0.085], "material": "#a9abad r0.35 m0.8", "solid": false},
+      {"size": [2.3, 0.03, 0.01], "at": [0, 1, 0.145], "material": "#a9abad r0.35 m0.8", "solid": false},
+      {"size": [2.3, 0.012, 0.1], "at": [0, 0.98, 0.115], "material": "#1e1c1b r0.5", "solid": false},
+      {"size": [0.5, 0.2, 0.2], "at": [-1, 0.98, -0.06], "material": "#e9e1c8 r0.9", "solid": false},
+      {"size": [0.02, 0.3, 0.3], "at": [-0.72, 0.98, -0.06], "material": "#5f6d5c r0.5 m0.2", "solid": false},
+      {"size": [0.45, 0.2, 0.22], "at": [1, 0.98, -0.06], "material": "#ddd3b8 r0.9", "solid": false},
+      {"size": [0.02, 0.3, 0.3], "at": [1.24, 0.98, 0], "material": "#5f6d5c r0.5 m0.2", "solid": false},
+      {"size": [0.07, 0.5, 0.07], "at": [-0.45, 0.6, 0.1], "material": "#1e1c1b r0.5", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.34, 0.07, 0.012], "at": [0.62, 0.75, 0.3], "material": "#1e1c1b r0.5", "solid": false},
+      {"size": [0.16, 0.2, 0.05], "at": [0.12, 0.62, 0.27], "material": "#1e1c1b r0.5", "solid": false},
+      {"size": [0.03, 0.1, 0.03], "at": [0.12, 0.72, 0.29], "material": "#8f2f22 r0.5", "solid": false, "shape": "cylinder"},
+      {"size": [2.5, 1.25, 0.62], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "freight_showcase": {"merge": true, "script": "res://game/props/basement/freight/showcase.gd", "boxes": [
+      {"size": [1.9, 0.78, 0.5], "at": [0, 0, 0], "material": "#6b4727 r0.55", "solid": false},
+      {"size": [1.94, 0.06, 0.54], "at": [0, 0, 0], "material": "#1e1c1b r0.5", "solid": false},
+      {"size": [1.94, 0.04, 0.54], "at": [0, 1.66, 0], "material": "#6b4727 r0.55", "solid": false},
+      {"size": [1.8, 0.88, 0.02], "at": [0, 0.78, -0.22], "material": "#6e2a22 r0.95", "solid": false},
+      {"size": [1.8, 0.012, 0.4], "at": [0, 1.208, 0], "material": "#c8d4cc r0.1 a0.35", "solid": false},
+      {"size": [0.03, 0.9, 0.03], "at": [-0.93, 0.78, -0.23], "material": "#6b4727 r0.55", "solid": false},
+      {"size": [0.03, 0.9, 0.03], "at": [-0.93, 0.78, 0.23], "material": "#6b4727 r0.55", "solid": false},
+      {"size": [0.03, 0.9, 0.03], "at": [0.93, 0.78, -0.23], "material": "#6b4727 r0.55", "solid": false},
+      {"size": [0.03, 0.9, 0.03], "at": [0.93, 0.78, 0.23], "material": "#6b4727 r0.55", "solid": false},
+      {"size": [1.94, 0.8, 0.54], "at": [0, 0, 0], "material": "none"},
+      {"size": [1.94, 1.7, 0.1], "at": [0, 0, -0.2], "material": "none"}
+    ]},
+    "freight_showcase_glass": {"boxes": [
+      {"size": [1.84, 0.88, 0.008], "at": [0, 0.78, 0.235], "material": "#b8ccc4 r0.05 a0.12", "solid": false}
+    ]},
+    "freight_queue": {"merge": true, "boxes": [
+      {"size": [0.3, 0.03, 0.3], "at": [-0.9, 0, 0], "material": "#b08a3c r0.35 m0.9", "solid": false, "shape": "cylinder"},
+      {"size": [0.3, 0.03, 0.3], "at": [0.9, 0, 0], "material": "#b08a3c r0.35 m0.9", "solid": false, "shape": "cylinder"},
+      {"size": [0.045, 0.92, 0.045], "at": [-0.9, 0.03, 0], "material": "#b08a3c r0.35 m0.9", "solid": false, "shape": "cylinder"},
+      {"size": [0.045, 0.92, 0.045], "at": [0.9, 0.03, 0], "material": "#b08a3c r0.35 m0.9", "solid": false, "shape": "cylinder"},
+      {"size": [0.07, 0.07, 0.07], "at": [-0.9, 0.94, 0], "material": "#b08a3c r0.35 m0.9", "solid": false, "shape": "sphere", "sides": 12},
+      {"size": [0.07, 0.07, 0.07], "at": [0.9, 0.94, 0], "material": "#b08a3c r0.35 m0.9", "solid": false, "shape": "sphere", "sides": 12},
+      {"size": [1.8, 0.86, 0.01], "at": [0, 0, 0], "material": "#6e2a22 r0.95", "radius": 0.018, "solid": false, "shape": "tube", "points": [[-0.9, 0.86, 0], [-0.6, 0.7, 0], [-0.3, 0.61, 0], [0, 0.58, 0], [0.3, 0.61, 0], [0.6, 0.7, 0], [0.9, 0.86, 0]], "sides": 8},
+      {"size": [1.9, 0.9, 0.1], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "freight_lumber": {"merge": true, "boxes": [
+      {"size": [3.6, 0.1, 0.22], "at": [0, 0.1, -0.36], "material": "#a98a5e r0.85", "turn": [0, -0.6, 0], "solid": false},
+      {"size": [3.6, 0.1, 0.22], "at": [0, 0.1, -0.12], "material": "#9b7c50 r0.85", "turn": [0, 0.0, 0], "solid": false},
+      {"size": [3.6, 0.1, 0.22], "at": [0, 0.1, 0.12], "material": "#b3966b r0.85", "turn": [0, 0.6, 0], "solid": false},
+      {"size": [3.6, 0.1, 0.22], "at": [0, 0.1, 0.36], "material": "#a98a5e r0.85", "turn": [0, -0.3, 0], "solid": false},
+      {"size": [3.6, 0.1, 0.22], "at": [0, 0.21, -0.36], "material": "#9b7c50 r0.85", "turn": [0, 0.29999999999999993, 0], "solid": false},
+      {"size": [3.6, 0.1, 0.22], "at": [0, 0.21, -0.12], "material": "#b3966b r0.85", "turn": [0, -0.6, 0], "solid": false},
+      {"size": [3.6, 0.1, 0.22], "at": [0, 0.21, 0.12], "material": "#a98a5e r0.85", "turn": [0, 0.0, 0], "solid": false},
+      {"size": [3.6, 0.1, 0.22], "at": [0, 0.21, 0.36], "material": "#9b7c50 r0.85", "turn": [0, 0.6, 0], "solid": false},
+      {"size": [3.6, 0.1, 0.22], "at": [0, 0.32, -0.36], "material": "#b3966b r0.85", "turn": [0, -0.3, 0], "solid": false},
+      {"size": [3.6, 0.1, 0.22], "at": [0, 0.32, -0.12], "material": "#a98a5e r0.85", "turn": [0, 0.29999999999999993, 0], "solid": false},
+      {"size": [3.6, 0.1, 0.22], "at": [0, 0.32, 0.12], "material": "#9b7c50 r0.85", "turn": [0, -0.6, 0], "solid": false},
+      {"size": [3.6, 0.1, 0.22], "at": [0, 0.32, 0.36], "material": "#b3966b r0.85", "turn": [0, 0.0, 0], "solid": false},
+      {"size": [3.6, 0.1, 0.22], "at": [0, 0.43, -0.36], "material": "#a98a5e r0.85", "turn": [0, 0.6, 0], "solid": false},
+      {"size": [3.6, 0.1, 0.22], "at": [0, 0.43, -0.12], "material": "#9b7c50 r0.85", "turn": [0, -0.3, 0], "solid": false},
+      {"size": [3.6, 0.1, 0.22], "at": [0, 0.43, 0.12], "material": "#b3966b r0.85", "turn": [0, 0.29999999999999993, 0], "solid": false},
+      {"size": [3.6, 0.1, 0.22], "at": [0, 0.43, 0.36], "material": "#a98a5e r0.85", "turn": [0, -0.6, 0], "solid": false},
+      {"size": [3.6, 0.1, 0.22], "at": [0, 0.54, -0.36], "material": "#9b7c50 r0.85", "turn": [0, 0.0, 0], "solid": false},
+      {"size": [3.6, 0.1, 0.22], "at": [0, 0.54, -0.12], "material": "#b3966b r0.85", "turn": [0, 0.6, 0], "solid": false},
+      {"size": [0.1, 0.1, 1], "at": [-1.3, 0, 0], "material": "#6d5534 r0.9", "solid": false},
+      {"size": [0.1, 0.1, 1], "at": [1.3, 0, 0], "material": "#6d5534 r0.9", "solid": false},
+      {"size": [3.6, 0.6, 1], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "freight_machine": {"merge": true, "boxes": [
+      {"size": [2, 0.16, 1.4], "at": [0, 0, 0], "material": "freight_planks", "solid": false},
+      {"size": [1.44, 1.6, 1.44], "at": [-0.25, 0.16, 0], "material": "#7d8a78 r0.98", "solid": false, "shape": "lathe", "points": [[0, 0], [0.62, 0], [0.7, 0.2], [0.72, 0.9], [0.6, 1.3], [0.3, 1.55], [0, 1.6]]},
+      {"size": [0.7, 0.9, 1], "at": [0.6, 0.16, 0], "material": "#87937f r0.98", "solid": false},
+      {"size": [1.96, 1.72, 1.24], "at": [0, 0, 0], "material": "#cbbd94 r0.9", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.95, 0.3, 0.62], [-0.3, 1.72, 0.1], [0.5, 1.1, 0.1], [0.98, 0.2, 0.62]], "sides": 8},
+      {"size": [1.96, 1.72, 1.24], "at": [0, 0, 0], "material": "#cbbd94 r0.9", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.95, 0.3, -0.62], [-0.3, 1.72, -0.1], [0.5, 1.1, -0.1], [0.98, 0.2, -0.62]], "sides": 8},
+      {"size": [2, 1.6, 1.4], "at": [0, 0, 0], "material": "none"}
     ]},
     "freight_letter_s": {"merge": true, "boxes": [
       {"size": [0.952, 1.7, 0.22], "at": [0, 0, 0], "material": "#b0402e r0.45", "solid": false, "shape": "prism", "points": [[-0.476, 0], [0.476, 0], [0.476, 0.986], [-0.204, 0.986], [-0.204, 1.428], [0.476, 1.428], [0.476, 1.7], [-0.476, 1.7], [-0.476, 0.714], [0.204, 0.714], [0.204, 0.272], [-0.476, 0.272]]},
@@ -1682,6 +1770,13 @@
       {"size": [0.085, 0.3, 0.008], "at": [0.3, 1, -5.84], "material": "#1b1b1a r0.9", "solid": false}
     ]},
     "freight_belts": {"script": "res://game/props/basement/freight/belts.gd", "boxes": [
+    ]},
+    "freight_lanes": {"merge": true, "boxes": [
+      {"size": [38.7, 0.003, 0.1], "at": [37.7, 0.0015, -13.6], "material": "#b98a2c r0.7", "solid": false},
+      {"size": [23.7, 0.003, 0.1], "at": [30.2, 0.0015, -10.4], "material": "#b98a2c r0.7", "solid": false},
+      {"size": [38.7, 0.003, 0.1], "at": [37.7, 0.0015, -26.2], "material": "#b98a2c r0.7", "solid": false},
+      {"size": [38.7, 0.003, 0.1], "at": [37.7, 0.0015, -20.6], "material": "#b98a2c r0.7", "solid": false},
+      {"size": [38.7, 0.003, 0.1], "at": [37.7, 0.0015, -18.8], "material": "#b98a2c r0.7", "solid": false}
     ]},
     "freight_line_red": {"merge": true, "boxes": [
       {"size": [0.1, 0.003, 4.1], "at": [-0.35, 0.0015, 4.4], "material": "#9c3527 r0.6", "solid": false},

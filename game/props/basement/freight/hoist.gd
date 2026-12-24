@@ -105,8 +105,10 @@ func has_rider(player: Player) -> bool:
 
 
 func _physics_process(delta: float) -> void:
-	if not moving or not _basement.power():
+	if not moving:
 		return
+	if not _basement.power(): # Without a motor it sinks to the bottom, so nobody is left between floors.
+		is_up = false
 	var to := rise if is_up else 0.0
 	var left := absf(to - _deck.position.y)
 	_gone = move_toward(_gone, clampf(left * 1.8, 0.08, SPEED), delta * 0.7)

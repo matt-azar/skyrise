@@ -56,7 +56,7 @@ func _ready() -> void:
 		box(Vector3(0.012, CELL.y, 0.012), Vector3(side * CELL.x / 2.0, 0, 0.108), "#e2a83a r0.4 g0.7", _frame)
 		box(Vector3(CELL.x, 0.012, 0.012), Vector3(0, side * CELL.y / 2.0, 0.108), "#e2a83a r0.4 g0.7", _frame)
 	_frame.visible = false
-	_station = station("Sort the mail", HINT, Vector3(2.0, 0.24, 0.42), Vector3(0, BOTTOM - 0.16, 0.24), Vector3(0, 1.6, 1.5), Vector3(0, 1.5, 0))
+	_station = station("Sort the mail", HINT, Vector3(2.1, 1.15, 0.12), Vector3(0, BOTTOM + 0.5, 0.2), Vector3(0, 1.6, 1.5), Vector3(0, 1.5, 0))
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(_deal)
 	_station.finished.connect(_stop)

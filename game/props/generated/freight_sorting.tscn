@@ -40,7 +40,10 @@ _surfaces = [{
 }]
 
 [sub_resource type="BoxShape3D" id="box_2"]
-size = Vector3(2.24, 2.1, 0.62)
+size = Vector3(2.24, 0.97, 0.62)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(2.24, 2.1, 0.34)
 
 [node name="FreightSorting" type="StaticBody3D" unique_id=590342883]
 script = ExtResource("ext_1")
@@ -49,5 +52,9 @@ script = ExtResource("ext_1")
 mesh = SubResource("box_1")
 
 [node name="Box7Shape" type="CollisionShape3D" parent="." unique_id=877938739]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.485, 0.1)
 shape = SubResource("box_2")
+
+[node name="Box8Shape" type="CollisionShape3D" parent="." unique_id=917074132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.04)
+shape = SubResource("box_3")

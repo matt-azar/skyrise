@@ -1,3 +1,4 @@
+class_name FreightMannequin
 extends Prop
 ## A shop mannequin. It turns toward the player, only ever unseen.
 

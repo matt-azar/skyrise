@@ -1,3 +1,4 @@
+class_name FreightMailChute
 extends Prop
 ## The glass mail chute from every floor above. Now and then a letter falls down
 ## it, though nobody is up there, and lands in the box.

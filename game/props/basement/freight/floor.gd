@@ -52,7 +52,7 @@ func dropped() -> Array[Hands.Dropped]:
 func _process(delta: float) -> void:
 	if _player == null:
 		return
-	var target := _player.target
+	var target: Interactable = _player.target if is_instance_valid(_player.target) else null
 	if target is FreightHandle:
 		(target as FreightHandle).look(_player)
 	elif target != null and target.get_parent() is FreightShelf:
@@ -63,9 +63,10 @@ func _process(delta: float) -> void:
 		_stock_near()
 
 
-## Draws the shelves around the player, a few at a time, nearest first.
+## Draws the shelves around the camera, a few at a time, nearest first.
 func _stock_near() -> void:
-	var here := _player.camera.global_position
+	var eye := get_viewport().get_camera_3d()
+	var here := eye.global_position if eye != null else _player.global_position
 	var near: Array[FreightShelf] = []
 	for bay: FreightShelf in _bays:
 		if not bay.is_built() and bay.global_position.distance_squared_to(here) < BUILD_NEAR * BUILD_NEAR:

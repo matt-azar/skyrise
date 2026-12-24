@@ -1239,5 +1239,860 @@
         }
       ]
     ]
+  },
+  "poster_wrap": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "2f5a43",
+    "ink": "ece0c2",
+    "accent": "d2a03c",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "WRAP IT RIGHT",
+          "center": true,
+          "points": 110
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "A loose string stops a belt.\nA stopped belt stops a building.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Your Mail Room, B3",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_tag": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "ece0c2",
+    "ink": "2a2622",
+    "accent": "8f3327",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "TAG IT NOW",
+          "center": true,
+          "points": 110
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "Where it was.\nWhen it was.\nNever why.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Lost and Found",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_speed": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "d2a03c",
+    "ink": "2a2622",
+    "accent": "8f3327",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "FOUR SECONDS",
+          "center": true,
+          "points": 104
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "is all a letter needs from you.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Read the floor. Let it go.",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_late": {
+    "name": "poster",
+    "style": "deco",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "24384a",
+    "ink": "ece0c2",
+    "accent": "d2a03c",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "IT WILL GET THERE",
+          "center": true,
+          "points": 92
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "Some letters take the long way.\nSome are still on it.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Mail Handlers' Social Club",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_address": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "8f3327",
+    "ink": "ece0c2",
+    "accent": "f0c060",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "WHO IS IT FOR?",
+          "center": true,
+          "points": 104
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "If you can't say,\ndon't open it.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Dead letters, second door",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_quiet": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "ece0c2",
+    "ink": "2a2622",
+    "accent": "2f5a43",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "QUIET",
+          "center": true,
+          "points": 150
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "The tubes are listening.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "They are only pipes. - Mgmt.",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_horn": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "d2a03c",
+    "ink": "2a2622",
+    "accent": "8f3327",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "SOUND HORN",
+          "center": true,
+          "points": 116
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "at every corner.\nIf one answers, wait.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Warehouse safety",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_lost": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "8f3327",
+    "ink": "ece0c2",
+    "accent": "f0c060",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "LOST SOMETHING?",
+          "center": true,
+          "points": 98
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "Follow the red line.\nWe have had it for years.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Aisles 1 to 11",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_social": {
+    "name": "poster",
+    "style": "deco",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "24384a",
+    "ink": "ece0c2",
+    "accent": "d2a03c",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "BOWLING NIGHT",
+          "center": true,
+          "points": 98
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "Mail against Freight\nThe Eleventh Frame, 8 o'clock",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Shoes must be returned. Both.",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_lift": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "2f5a43",
+    "ink": "ece0c2",
+    "accent": "d2a03c",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "LIFT WITH YOUR LEGS",
+          "center": true,
+          "points": 88
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "Not with somebody else's.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "B3 first aid: one box, no key",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_speed_b": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "ece0c2",
+    "ink": "2a2622",
+    "accent": "8f3327",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "WASH YOUR CUP",
+          "center": true,
+          "points": 104
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "It will be tagged.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Break room committee",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_ticket": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "ece0c2",
+    "ink": "2a2622",
+    "accent": "2f5a43",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "NO TICKET?",
+          "center": true,
+          "points": 112
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "Look down. Somebody\ndropped one today.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Claims window",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_hands": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "d2a03c",
+    "ink": "2a2622",
+    "accent": "8f3327",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "ONE GLOVE",
+          "center": true,
+          "points": 122
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "is not lost.\nIt is early.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Lost and Found",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_corridor": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "24384a",
+    "ink": "ece0c2",
+    "accent": "d2a03c",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "KEEP LEFT",
+          "center": true,
+          "points": 124
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "Carts can't see you.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Nor can we.",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_east": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "8f3327",
+    "ink": "ece0c2",
+    "accent": "f0c060",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "HEAVY GOODS",
+          "center": true,
+          "points": 104
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "The floor holds 900 pounds\nto the square foot.\nIt has held more.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Freight, B3",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_belt": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "d2a03c",
+    "ink": "2a2622",
+    "accent": "8f3327",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "HANDS OFF",
+          "center": true,
+          "points": 122
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "the belt takes sleeves.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "See: sleeves, aisle 11",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_forks": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "2f5a43",
+    "ink": "ece0c2",
+    "accent": "d2a03c",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "FORKS DOWN",
+          "center": true,
+          "points": 112
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "before you drive.\nEyes up. Always.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Warehouse safety",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_dock": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "ece0c2",
+    "ink": "2a2622",
+    "accent": "8f3327",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "SHUT THE DOOR",
+          "center": true,
+          "points": 100
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "It is not the cold\nwe are keeping out.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Loading dock",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_wait": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "24384a",
+    "ink": "ece0c2",
+    "accent": "d2a03c",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "DRIVERS",
+          "center": true,
+          "points": 124
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "Your truck has been called.\nIf nobody called it,\nsit back down.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Waiting room",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
   }
 }

@@ -11,7 +11,7 @@ const KRAFT: Array[String] = ["#a98457", "#b28f62", "#9c784c"]
 
 ## Writes a held thing down, or returns an empty dictionary if it can't be.
 static func pack(item: Held) -> Dictionary:
-	if item != null and item.id in [FIND, PARCEL, SLIP]:
+	if item != null and item.id in [FIND, PARCEL, SLIP, FreightClaim.ID]:
 		var data := item.data.duplicate(true)
 		data["is"] = String(item.id)
 		return data
@@ -24,6 +24,8 @@ static func unpack(data: Dictionary) -> Held:
 			return parcel(data)
 		"freight_slip":
 			return slip(String(data.text), String(data.title))
+		"freight_claim":
+			return FreightClaim.held(String(data.number))
 	return find(data)
 
 

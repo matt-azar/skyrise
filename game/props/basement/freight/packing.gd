@@ -1,3 +1,4 @@
+class_name FreightPacking
 extends Prop
 ## The packing table. Anything small enough can be boxed, taped, tied and
 ## addressed to any stop in the tower, and comes out as a parcel that can ride

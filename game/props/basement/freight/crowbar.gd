@@ -1,3 +1,4 @@
+class_name FreightCrowbar
 extends Prop
 ## A crowbar on two nails. It comes back when it was left somewhere.
 

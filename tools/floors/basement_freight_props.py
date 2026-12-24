@@ -410,7 +410,7 @@ def cage_drum_fan():
 def crate_pile():
     p = []
     for i, (w, h, d, x, y, z, t) in enumerate([(1.0, .7, .8, -.5, 0, 0, 4), (.8, .8, .8, .55, 0, .05, -7), (.8, .5, .6, -.45, .7, 0, -11), (.6, .5, .5, .5, .8, 0, 13)]):
-        p += [b(w, h, d, x, y, z, "freight_planks", turn=[0, t, 0])] + [b(w + .03, .07, d + .03, x, y + k * (h - .07), z, "#84643c r0.85", turn=[0, t, 0]) for k in (0, 1)]
+        p += [b(w, h, d, x, y, z, "freight_planks", turn=[0, t, 0])] + [b(w + .03, .07, d + .03, x, y + k * (h - .062) - .004 * (1 - k), z, "#84643c r0.85", turn=[0, t, 0]) for k in (0, 1)]
         p.append(hit(w, h, d, x, y, z))
     return prop(p, merge=True)
 
@@ -430,7 +430,7 @@ def props():
         "freight_cartons_a": carton_stack(4), "freight_cartons_b": carton_stack(9), "freight_crate_pile": crate_pile(), "freight_pipes": pipes(),
         "freight_counter": window_counter(), "freight_parcel_scale": bench_scale(), "freight_franker": franker(), "freight_stamps": prop([b(.62, .03, .34, 0, 0, 0, OAK, r=.01)], script=S + "stamps"),
         "freight_packing": packing_table(), "freight_tube_low": tube_station(3.0), "freight_tube_mid": tube_station(4.4), "freight_tube_tall": tube_station(5.0), "freight_tube_glass": tube_glass(),
-        "freight_sorting": prop([b(2.24, .05, .62, 0, .93, .1, OAK), b(2.24, .1, .04, 0, .85, .4, OAK), *[b(.07, .93, .07, x, 0, z, GREEN) for x in (-1.05, 1.05) for z in (-.15, .36)], hit(2.24, 2.1, .62, 0, 0, .1)], script=S + "sorting", merge=True),
+        "freight_sorting": prop([b(2.24, .05, .62, 0, .93, .1, OAK), b(2.24, .1, .04, 0, .85, .4, OAK), *[b(.07, .93, .07, x, 0, z, GREEN) for x in (-1.05, 1.05) for z in (-.15, .36)], hit(2.24, .97, .62, 0, 0, .1), hit(2.24, 2.1, .34, 0, 0, -.04)], script=S + "sorting", merge=True),
         "freight_mail_chute": mail_chute(4.4), "freight_chute_glass": prop([b(.29, 3.3, .008, 0, 1.08, .14, "#b8ccc4 r0.05 a0.14")]),
         "freight_basket": prop([b(.98, .7, .02, 0, .14, .4, "freight_canvas"), b(.98, .7, .02, 0, .14, -.4, "freight_canvas"), b(.02, .7, .8, .48, .14, 0, "freight_canvas"), b(.02, .7, .8, -.48, .14, 0, "freight_canvas"), b(.94, .26, .78, 0, .14, 0, "#8d8265 r0.95"),
                                  *[b(.05, .06, .82, x, .82, 0, GREEN) for x in (-.48, .48)], *[b(1.0, .06, .05, 0, .82, z, GREEN) for z in (-.4, .4)], *[cyl(.1, .1, x, .02, z, BLACK) for x in (-.4, .4) for z in (-.32, .32)],
@@ -459,7 +459,18 @@ def props():
         "freight_tube_run": prop([cyl(.13, 6.0, 0, -3.0, 0, BRASS, turn=[0, 0, 90]), *[b(.03, .3, .16, x, -.02, 0, DARK) for x in (-2.6, .4)]], merge=True),
         "freight_moving_blankets": prop([b(.9, .1, .6, 0, i * .1, 0, ["#5a6a72 r0.98", "#6b4a3a r0.98", "#4a5a4a r0.98"][i % 3], r=.04, turn=[0, i * 3 - 4, 0]) for i in range(5)] + [hit(.9, .5, .6, 0, 0, 0)], merge=True),
         "freight_floor_lamp": prop([cyl(.28, .03, 0, 0, 0, BRASS), cyl(.02, 1.4, 0, .03, 0, BRASS), lathe([[.22, 0], [.14, .24], [.135, .24], [.21, 0]], 0, 1.3, 0, "#e0c890 r0.9 g0.7", sides=18)], merge=True),
-        "freight_rug": prop([b(1.9, .012, 2.6, 0, 0, 0, "rug_green")]),
+        "freight_rug": prop([b(2.0, .01, 2.8, 0, 0, 0, "#6e2a22 r0.98"), b(1.8, .011, 2.6, 0, 0, 0, "#b39a68 r0.98"), b(1.72, .012, 2.52, 0, 0, 0, "#6e2a22 r0.98"), b(1.1, .013, 1.9, 0, 0, 0, "#3c4a40 r0.98"), b(1.02, .014, 1.82, 0, 0, 0, "#7d3328 r0.98"),
+                                b(.5, .015, .5, 0, 0, 0, "#b39a68 r0.98", turn=[0, 45, 0]), b(.36, .016, .36, 0, 0, 0, "#3c4a40 r0.98", turn=[0, 45, 0])], merge=True),
+        "freight_cabinet": prop([s(.46, 1.36, .6, 0, 0, 0, GREEN), b(.44, 1.26, .01, 0, .05, .299, "#22281f r0.9"), b(.48, .02, .62, 0, 1.36, 0, GREEN)], script=S + "cabinet", merge=True),
+        "freight_canceler": prop([b(2.5, .1, .56, 0, .88, 0, GREEN), *[b(.08, .88, .5, x, 0, 0, GREEN) for x in (-1.15, 1.15)], b(1.1, .6, .5, .25, .28, 0, "#5c6b5c r0.45 m0.1"), b(.34, .42, .4, .1, .98, -.3, GREEN),
+                                  b(2.3, .03, .01, 0, 1.0, .085, "#a9abad r0.35 m0.8"), b(2.3, .03, .01, 0, 1.0, .145, "#a9abad r0.35 m0.8"), b(2.3, .012, .1, 0, .98, .115, BLACK), b(.5, .2, .2, -1.0, .98, -.06, "#e9e1c8 r0.9"), b(.02, .3, .3, -.72, .98, -.06, GREEN), b(.45, .2, .22, 1.0, .98, -.06, "#ddd3b8 r0.9"), b(.02, .3, .3, 1.24, .98, 0, GREEN),
+                                  cyl(.07, .5, -.45, .6, .1, BLACK, turn=[90, 0, 0]), b(.34, .07, .012, .62, .75, .3, BLACK), b(.16, .2, .05, .12, .62, .27, BLACK), cyl(.03, .1, .12, .72, .29, RED), hit(2.5, 1.25, .62, 0, 0, 0)], script=S + "canceler", merge=True),
+        "freight_showcase": prop([b(1.9, .78, .5, 0, 0, 0, OAK), b(1.94, .06, .54, 0, 0, 0, BLACK), b(1.94, .04, .54, 0, 1.66, 0, OAK), b(1.8, .88, .02, 0, .78, -.22, "#6e2a22 r0.95"), b(1.8, .012, .4, 0, 1.208, 0, "#c8d4cc r0.1 a0.35"), *[b(.03, .9, .03, x, .78, z, OAK) for x in (-.93, .93) for z in (-.23, .23)],
+                                  hit(1.94, .8, .54, 0, 0, 0), hit(1.94, 1.7, .1, 0, 0, -.2)], script=S + "showcase", merge=True),
+        "freight_showcase_glass": prop([b(1.84, .88, .008, 0, .78, .235, "#b8ccc4 r0.05 a0.12")]),
+        "freight_queue": prop([cyl(.3, .03, x, 0, 0, BRASS) for x in (-.9, .9)] + [cyl(.045, .92, x, .03, 0, BRASS) for x in (-.9, .9)] + [sph(.07, .07, .07, x, .94, 0, BRASS, sides=12) for x in (-.9, .9)] + [tube([[-.9, .86, 0], [-.6, .7, 0], [-.3, .61, 0], [0, .58, 0], [.3, .61, 0], [.6, .7, 0], [.9, .86, 0]], .018, "#6e2a22 r0.95"), hit(1.9, .9, .1, 0, 0, 0)], merge=True),
+        "freight_lumber": prop([b(3.6, .1, .22, 0, .1 + .11 * (i // 4), -.36 + .24 * (i % 4), ["#a98a5e r0.85", "#b3966b r0.85", "#9b7c50 r0.85"][(i * 5) % 3], turn=[0, (i * 7) % 5 * .3 - .6, 0]) for i in range(18)] + [b(.1, .1, 1.0, x, 0, 0, "#6d5534 r0.9") for x in (-1.3, 1.3)] + [hit(3.6, .6, 1.0, 0, 0, 0)], merge=True),
+        "freight_machine": prop([b(2.0, .16, 1.4, 0, 0, 0, "freight_planks"), lathe([[0, 0], [.62, 0], [.7, .2], [.72, .9], [.6, 1.3], [.3, 1.55], [0, 1.6]], -.25, .16, 0, "#7d8a78 r0.98"), b(.7, .9, 1.0, .6, .16, 0, "#87937f r0.98"), tube([[-.95, .3, .62], [-.3, 1.72, .1], [.5, 1.1, .1], [.98, .2, .62]], .014, "#cbbd94 r0.9"), tube([[-.95, .3, -.62], [-.3, 1.72, -.1], [.5, 1.1, -.1], [.98, .2, -.62]], .014, "#cbbd94 r0.9"), hit(2.0, 1.6, 1.4, 0, 0, 0)], merge=True),
     }
     for k, v in LETTERS.items():
         out["freight_letter_" + k] = prop(big_letter(v) + [hit(.9, 1.6, .22, 0, 0, 0)], merge=True)

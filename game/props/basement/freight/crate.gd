@@ -1,3 +1,4 @@
+class_name FreightCrate
 extends Prop
 ## A nailed crate. A crowbar takes the lid off in three pulls.
 

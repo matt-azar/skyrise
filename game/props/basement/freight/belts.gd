@@ -279,7 +279,7 @@ func _reach_along(path: int) -> void:
 		if long < 0.8 or line[i].y > 1.3 or line[i + 1].y > 1.3:
 			continue
 		var middle := (line[i] + line[i + 1]) / 2.0
-		var hold := FreightHandle.add(self, Vector3(_wide + 0.16, 0.3, long), middle - Vector3.UP * 0.14, func(player: Player) -> String:
+		var hold := FreightHandle.add(self, Vector3(_wide + 0.16, 0.3, long), middle - Vector3.UP * 0.11, func(player: Player) -> String:
 			var held := Hands.of(player).item
 			if held == null:
 				return ""

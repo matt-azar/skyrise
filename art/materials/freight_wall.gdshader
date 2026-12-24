@@ -4,7 +4,7 @@ shader_type spatial;
 uniform sampler2D paint : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float ground = -12.0; // The floor's height in the world.
 uniform float dado = 1.45;
-uniform vec3 low : source_color = vec3(0.17, 0.29, 0.21);
+uniform vec3 low : source_color = vec3(0.24, 0.39, 0.29);
 uniform vec3 high : source_color = vec3(0.72, 0.71, 0.58);
 varying vec3 at;
 varying vec3 way;

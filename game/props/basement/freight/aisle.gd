@@ -92,7 +92,8 @@ func told_depth() -> float:
 func _process(_delta: float) -> void:
 	if _player == null:
 		return
-	var at := to_local(_player.global_position)
+	var eye := get_viewport().get_camera_3d()
+	var at := to_local(eye.global_position if eye != null else _player.global_position)
 	var inside := at.x < 3.0 and at.x > -LONG - 1.0 and absf(at.z) < WIDE
 	if inside != _inside:
 		_inside = inside
@@ -103,9 +104,9 @@ func _process(_delta: float) -> void:
 			_leave()
 	if not inside:
 		return
-	if rounds < ROUNDS and -at.x > TURN_BACK:
+	if rounds < ROUNDS and -at.x > TURN_BACK and depth() > TURN_BACK - 1.0:
 		_go_round()
-		at = to_local(_player.global_position)
+		at.x += ROUND
 	_light(-at.x, true)
 	_veil(at.x)
 	_hum.position.x = at.x

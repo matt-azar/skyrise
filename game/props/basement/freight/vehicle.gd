@@ -8,9 +8,10 @@ extends Prop
 
 const EYE_LAG := 14.0
 const LOOK := 0.0022
-## Places no vehicle or pallet may stand: in front of the elevator and the stairs.
+## Places no vehicle or pallet may stand: in front of the elevator and the stairs,
+## and in the narrow space before aisle 12.
 const KEEP_CLEAR: Array[Rect2] = [
-	Rect2(-8, 1.3, 16, 2.6), Rect2(35.4, -30, 5.2, 4.2), Rect2(-41, -30, 6, 2.2),
+	Rect2(-8, 1.3, 16, 2.6), Rect2(35.4, -30, 5.2, 4.2), Rect2(-41, -30, 6, 2.2), Rect2(-60, -30, 4, 16),
 ]
 
 var speed := 0.0
