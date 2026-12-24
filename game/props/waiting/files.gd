@@ -60,5 +60,5 @@ func contents(i: int) -> String:
 		return "(Empty. The label is blank, but somebody has typed it.)"
 	var times := int(Facts.value("floor_entered:%d" % int(stop.level), 0))
 	if times == 0:
-		return "%s. %s" % [stop.name, WaitingKit.data().levels_empty]
+		return "%s. %s" % [Visited.title_of(stop), WaitingKit.data().levels_empty]
 	return "%s. One visitor on file, %s." % [stop.name, "once" if times == 1 else "twice" if times == 2 else "%d times" % times]

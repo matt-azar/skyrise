@@ -40,7 +40,7 @@ func _floors() -> Array:
 			if not been.has(String(stop.name)):
 				been.append(String(stop.name))
 		elif not_yet.is_empty():
-			not_yet = String(stop.name)
+			not_yet = "level " + String(stop.label)
 	var told: Array = [{"title": "Two"}, {"text": "They had already been to %s." % _listed(been, 6)}]
 	if not_yet.is_empty():
 		told.append({"text": "There was nowhere left that they had not been, and the building began to wonder what to do with them."})

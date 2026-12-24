@@ -74,7 +74,9 @@ func name_of(which: int) -> String:
 	if which > _top:
 		return BEYOND[mini(which - _top - 1, BEYOND.size() - 1)]
 	var stop := Building.stop_at(which)
-	return String(stop.name).to_upper() if not stop.is_empty() else "NO STOP HERE"
+	if stop.is_empty():
+		return "NO STOP HERE"
+	return String(stop.name).to_upper() if Visited.has(which) else "NOT VISITED"
 
 
 func _process(delta: float) -> void:

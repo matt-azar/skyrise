@@ -32,7 +32,7 @@ func _paint(on: Control) -> void:
 		var stop := Building.stop_at(levels[i])
 		var points := mini(roundi(step * 0.72), 26)
 		BackRoomArt.write(on, str(stop.label), Vector2(56, y), points, Color("e0a040"))
-		BackRoomArt.write(on, String(stop.name).left(26), Vector2(92, y), points, ink, "sign_light", false)
+		BackRoomArt.write(on, Visited.name_of(stop).left(26), Vector2(92, y), points, ink, "sign_light", false)
 		on.draw_rect(Rect2(400, y - step * 0.42, 440, step * 0.84), Color(1, 1, 1, 0.07))
 		for eye: int in _counts[levels[i]]:
 			var at := Vector2(416 + eye * 24, y)

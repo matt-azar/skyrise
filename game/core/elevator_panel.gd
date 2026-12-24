@@ -44,6 +44,7 @@ func _ready() -> void:
 	_build_stops()
 	_build_keypad()
 	show_level(_level)
+	Visited.whenever(self, _show_names)
 
 
 ## Lights a stop's button while the elevator is on its way there.
@@ -67,7 +68,13 @@ func show_level(level: int) -> void:
 
 ## What a stop is called on the way there.
 func show_ride(stop: Dictionary) -> void:
-	_small.text = String(stop.name).to_upper()
+	_small.text = Visited.name_of(stop).to_upper()
+
+
+## Levels get their names once the player has been there.
+func _show_names() -> void:
+	for level: int in _numbers:
+		(_numbers[level].get_parent() as Interactable).prompt = Visited.line_of(Building.stop_at(level))
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -139,8 +146,8 @@ func _process(delta: float) -> void:
 
 func _show_typed() -> void:
 	var stop := find(_typed)
-	_display(_typed + "_", String(stop.get("name", "")).to_upper())
-	_tell("Floor %s   %s      [Enter]  Go" % [_typed, stop.name] if not stop.is_empty() else "Floor " + _typed)
+	_display(_typed + "_", Visited.name_of(stop).to_upper() if not stop.is_empty() else "")
+	_tell("Floor %s   %s      [Enter]  Go" % [_typed, Visited.name_of(stop)] if not stop.is_empty() else "Floor " + _typed)
 
 
 func _display(big: String, small: String) -> void:
@@ -169,7 +176,7 @@ func _build_stops() -> void:
 		var stop: Dictionary = stops[i]
 		var level := int(stop.level)
 		var at := Vector3(APART + ((i % COLUMNS) - (COLUMNS - 1) / 2.0) * 0.092, foot + floori(i / float(COLUMNS)) * step, 0.006)
-		var button := _button(stop.label, "%s  %s" % [stop.label, stop.name], at, small, func() -> void:
+		var button := _button(stop.label, "", at, small, func() -> void:
 			show_ride(stop)
 			chosen.emit(level))
 		button.name = "Stop%d" % level

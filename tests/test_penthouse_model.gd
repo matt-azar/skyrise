@@ -131,6 +131,9 @@ func test_tower_dial_and_workbench() -> void:
 	var station := tower.get_node(^"Station") as PropStation
 	station.use(game.player)
 	equal(int(tower.get(&"level")), 80, "the dial starts here")
+	tower.call(&"turn_to", 4)
+	equal((tower.get(&"_title") as Label3D).text, Visited.UNKNOWN, "the name of a level before a visit")
+	Facts.announce(&"floor_entered", "12")
 	tower.call(&"turn_to", 12)
 	equal((tower.get(&"_title") as Label3D).text, "Arcade", "the name of level 12")
 	station.leave()
