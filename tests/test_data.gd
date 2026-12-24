@@ -132,6 +132,44 @@ func test_cache_never_hides_a_stale_scene() -> void:
 	check(cache.key({"script": script}) != key, "a changed script was missed")
 
 
+## Two computers round lightmap coordinates differently. That alone must not
+## rewrite a scene, because it would throw away the floor's baked light.
+func test_only_rounding_leaves_a_scene_alone() -> void:
+	var generator := FloorGenerator.new()
+	generator._load_props()
+	var kind := "bench"
+	var build := generator._build_prop.bind(kind, generator._props[kind])
+	var right := generator._to_text(build.call())
+	var path := Save.directory.path_join("bench.tscn")
+	var cases: Array[Array] = [
+		["rounding", _nudged(right, "attribute_data", 0.0000005), true],
+		["a moved lightmap coordinate", _nudged(right, "attribute_data", 0.001), false],
+		["a vertex moved 1 mm", _nudged(right, "vertex_data", 0.001), false],
+		["a vertex moved by a hair", _nudged(right, "vertex_data", 0.0000005), false],
+		["another digit elsewhere", right.replace("[node name=\"Bench\"", "[node name=\"Bench2\""), false],
+		["rounding and an edit", _nudged(right, "attribute_data", 0.0000005).replace("\"Model\"", "\"Madel\""), false],
+	]
+	for case: Array in cases:
+		check(case[1] != right, "%s changed nothing" % case[0])
+		_write(path, case[1])
+		var result: Dictionary[String, String] = {}
+		generator._build(result, path, [kind], build)
+		equal(result[path] == case[1], case[2], "%s is left alone" % case[0])
+		equal(generator._store(path, result[path]), not case[2], "%s is written again" % case[0])
+		check(generator.cache.is_current(path, generator.cache.key([kind])), "%s: built again next time" % case[0])
+	check(generator.problems.is_empty(), "\n".join(generator.problems))
+	equal(DirAccess.get_files_at(path.get_base_dir()).has("bench.tscn"), true, "the scene is there")
+
+
+## Scene text with the first number of its first such array changed.
+func _nudged(text: String, array: String, by: float) -> String:
+	var start := text.find("\"%s\": PackedByteArray(\"" % array) + array.length() + 21
+	var old := text.substr(start, text.find("\"", start) - start)
+	var bytes := Marshalls.base64_to_raw(old)
+	bytes.encode_float(0, bytes.decode_float(0) + by)
+	return text.replace(old, Marshalls.raw_to_base64(bytes))
+
+
 func _floor_data(id: String) -> Dictionary:
 	return Building.read_json(FloorGenerator.FLOORS + id + ".json")
 

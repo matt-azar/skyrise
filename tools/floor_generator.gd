@@ -31,6 +31,8 @@ const STAIR_DEPTH := 0.3 # From a step's inner corner down to the underside.
 const STEEPEST := 0.9 # Rise over run. The player slips at 1.
 const RAIL_HEIGHT := 0.95
 const RAIL_GAP := 0.12 # Between balusters.
+const ROUNDING := 0.00001 # Computers differ by this much in lightmap coordinates.
+const COORDINATES := "\"attribute_data\": PackedByteArray(\""
 const HIDING := 0.5 # Walls and slabs smaller than this do not hide what is behind.
 
 var problems := PackedStringArray()
@@ -138,7 +140,37 @@ func _build(result: Dictionary[String, String], path: String, inputs: Array, bui
 	var key := cache.key(inputs)
 	if not cache.is_current(path, key):
 		result[path] = _to_text(build.call())
+		var old := FileAccess.get_file_as_string(path) if FileAccess.file_exists(path) else ""
+		if _same_but_rounding(old, result[path]):
+			result[path] = old
 		cache.remember(path, key, result[path])
+
+
+## Whether two scenes differ at most by rounding in their meshes' lightmap
+## coordinates. Another computer's scene is then left alone, with its baked light.
+static func _same_but_rounding(old: String, new: String) -> bool:
+	if old.length() != new.length():
+		return false
+	var before := old.split(COORDINATES)
+	var after := new.split(COORDINATES)
+	if before.size() != after.size() or before[0] != after[0]:
+		return false
+	var changed: Array[int] = []
+	for i: int in range(1, after.size()):
+		if before[i] != after[i]:
+			var end := after[i].find("\"")
+			if before[i].substr(end) != after[i].substr(end):
+				return false
+			changed.append(i)
+	for i: int in changed:
+		var was := Marshalls.base64_to_raw(before[i].get_slice("\"", 0)).to_float32_array()
+		var now := Marshalls.base64_to_raw(after[i].get_slice("\"", 0)).to_float32_array()
+		if was.size() != now.size():
+			return false
+		for j: int in now.size():
+			if not absf(was[j] - now[j]) < ROUNDING: # Also when one is not a number.
+				return false
+	return true
 
 
 func _scene_of(kind: String) -> String:
@@ -1035,9 +1067,16 @@ func _store(path: String, text: String) -> bool:
 	if FileAccess.file_exists(path) and FileAccess.get_file_as_string(path) == text:
 		return false
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
-	var file := FileAccess.open(path, FileAccess.WRITE)
-	file.store_string(text)
-	file.close()
+	# Moved into place when whole, so stopping half way never leaves a cut-short scene.
+	var temporary := "%s.%d.tmp" % [path, OS.get_process_id()]
+	var file := FileAccess.open(temporary, FileAccess.WRITE)
+	if file != null:
+		file.store_string(text)
+		file.close()
+	if FileAccess.get_md5(temporary) != text.md5_text() or DirAccess.rename_absolute(temporary, path) != OK:
+		problems.append("could not write %s" % path)
+		DirAccess.remove_absolute(temporary)
+		return false
 	if path.begins_with(PROP_SCENES): # Floors use it.
 		_scenes.clear()
 		cache.files_changed()
