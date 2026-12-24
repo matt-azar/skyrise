@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ed796725071e9e6e31314a676a2ae1f8 as ff5595fe53eee2038f7645569b781956
+
+[ext_resource type="Script" path="res://game/props/hospital/front_wheelchair.gd" id="ext_1"]
+
+[node name="HospitalFrontWheelchair" type="StaticBody3D" unique_id=57142429]
+script = ExtResource("ext_1")

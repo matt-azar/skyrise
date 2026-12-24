@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.dont_write_bytecode = True
 from hospital_kit import *
 
-AREAS = ["shared", "front", "night", "ward", "children", "pharmacy", "xray", "consulting", "lab", "surgery", "theater"]
+AREAS = ["shared", "front", "night", "ward", "children", "pharmacy", "xray", "consulting", "lab", "surgery", "theater", "prints"]
 BRICK = "subway_brick"
 PIT = 1.35  # How far the old theater's floor is sunk.
 

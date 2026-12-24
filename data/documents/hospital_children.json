@@ -1,0 +1,547 @@
+{
+	"bear": {
+		"name": "Mr. Ambrose's chart",
+		"style": "typed",
+		"size": [
+			0.12,
+			0.155
+		],
+		"pages": [
+			[
+				{
+					"small": "HALE MEMORIAL HOSPITAL. TOYS' WARD"
+				},
+				{
+					"title": "MR. AMBROSE",
+					"points": 54
+				},
+				{
+					"line": 1
+				},
+				{
+					"columns": [
+						[
+							"Bed",
+							"1"
+						],
+						[
+							"Patient",
+							"Bear"
+						]
+					]
+				},
+				{
+					"text": "Complaint: Button eye, loose. Can only see Tuesdays."
+				},
+				{
+					"text": "Treatment: Eye, brown, four holes."
+				},
+				{
+					"text": "Diet: Honey, on request"
+				},
+				{
+					"gap": 6
+				},
+				{
+					"hand": "Sees every day now. Prefers Tuesdays.",
+					"points": 46
+				},
+				{
+					"hand": "W. Bell",
+					"points": 40,
+					"color": "7a2a22"
+				}
+			]
+		]
+	},
+	"soldier": {
+		"name": "Private Pine's chart",
+		"style": "typed",
+		"size": [
+			0.12,
+			0.155
+		],
+		"pages": [
+			[
+				{
+					"small": "HALE MEMORIAL HOSPITAL. TOYS' WARD"
+				},
+				{
+					"title": "PRIVATE PINE",
+					"points": 54
+				},
+				{
+					"line": 1
+				},
+				{
+					"columns": [
+						[
+							"Bed",
+							"2"
+						],
+						[
+							"Patient",
+							"Soldier, wood"
+						]
+					]
+				},
+				{
+					"text": "Complaint: Feels wooden."
+				},
+				{
+					"text": "Treatment: Temperature taken: room."
+				},
+				{
+					"text": "Diet: Beeswax"
+				},
+				{
+					"gap": 6
+				},
+				{
+					"hand": "Asked twice if he may lie down. Told yes twice.",
+					"points": 46
+				},
+				{
+					"hand": "W. Bell",
+					"points": 40,
+					"color": "7a2a22"
+				}
+			]
+		]
+	},
+	"rabbit": {
+		"name": "Miss Dot's chart",
+		"style": "typed",
+		"size": [
+			0.12,
+			0.155
+		],
+		"pages": [
+			[
+				{
+					"small": "HALE MEMORIAL HOSPITAL. TOYS' WARD"
+				},
+				{
+					"title": "MISS DOT",
+					"points": 54
+				},
+				{
+					"line": 1
+				},
+				{
+					"columns": [
+						[
+							"Bed",
+							"3"
+						],
+						[
+							"Patient",
+							"Rabbit"
+						]
+					]
+				},
+				{
+					"text": "Complaint: Split a seam laughing."
+				},
+				{
+					"text": "Treatment: Nine stitches, blue."
+				},
+				{
+					"text": "Diet: Carrots. Nothing funny."
+				},
+				{
+					"gap": 6
+				},
+				{
+					"hand": "Joke confiscated until Friday.",
+					"points": 46
+				},
+				{
+					"hand": "W. Bell",
+					"points": 40,
+					"color": "7a2a22"
+				}
+			]
+		]
+	},
+	"elephant": {
+		"name": "Col. Trumbull's chart",
+		"style": "typed",
+		"size": [
+			0.12,
+			0.155
+		],
+		"pages": [
+			[
+				{
+					"small": "HALE MEMORIAL HOSPITAL. TOYS' WARD"
+				},
+				{
+					"title": "COL. TRUMBULL",
+					"points": 54
+				},
+				{
+					"line": 1
+				},
+				{
+					"columns": [
+						[
+							"Bed",
+							"4"
+						],
+						[
+							"Patient",
+							"Elephant"
+						]
+					]
+				},
+				{
+					"text": "Complaint: Lost his squeak."
+				},
+				{
+					"text": "Treatment: Squeak found. In him."
+				},
+				{
+					"text": "Diet: Buns, two"
+				},
+				{
+					"gap": 6
+				},
+				{
+					"hand": "Forgot nothing except where he put it.",
+					"points": 46
+				},
+				{
+					"hand": "W. Bell",
+					"points": 40,
+					"color": "7a2a22"
+				}
+			]
+		]
+	},
+	"duck": {
+		"name": "Adm. Puddle's chart",
+		"style": "typed",
+		"size": [
+			0.12,
+			0.155
+		],
+		"pages": [
+			[
+				{
+					"small": "HALE MEMORIAL HOSPITAL. TOYS' WARD"
+				},
+				{
+					"title": "ADM. PUDDLE",
+					"points": 54
+				},
+				{
+					"line": 1
+				},
+				{
+					"columns": [
+						[
+							"Bed",
+							"5"
+						],
+						[
+							"Patient",
+							"Duck, clockwork"
+						]
+					]
+				},
+				{
+					"text": "Complaint: Stopped at 6:20."
+				},
+				{
+					"text": "Treatment: Wound, eight turns."
+				},
+				{
+					"text": "Diet: Oil, one drop"
+				},
+				{
+					"gap": 6
+				},
+				{
+					"hand": "Wind nightly. Do not put in bath.",
+					"points": 46
+				},
+				{
+					"hand": "W. Bell",
+					"points": 40,
+					"color": "7a2a22"
+				}
+			]
+		]
+	},
+	"giraffe": {
+		"name": "Miss Longworth's chart",
+		"style": "typed",
+		"size": [
+			0.12,
+			0.155
+		],
+		"pages": [
+			[
+				{
+					"small": "HALE MEMORIAL HOSPITAL. TOYS' WARD"
+				},
+				{
+					"title": "MISS LONGWORTH",
+					"points": 54
+				},
+				{
+					"line": 1
+				},
+				{
+					"columns": [
+						[
+							"Bed",
+							"6"
+						],
+						[
+							"Patient",
+							"Giraffe"
+						]
+					]
+				},
+				{
+					"text": "Complaint: Stiff neck. All of it."
+				},
+				{
+					"text": "Treatment: Plaster. Signed."
+				},
+				{
+					"text": "Diet: Top leaves only"
+				},
+				{
+					"gap": 6
+				},
+				{
+					"hand": "Please stop asking her about the weather up there.",
+					"points": 46
+				},
+				{
+					"hand": "W. Bell",
+					"points": 40,
+					"color": "7a2a22"
+				}
+			]
+		]
+	},
+	"owl": {
+		"name": "Prof. Wick's chart",
+		"style": "typed",
+		"size": [
+			0.12,
+			0.155
+		],
+		"pages": [
+			[
+				{
+					"small": "HALE MEMORIAL HOSPITAL. TOYS' WARD"
+				},
+				{
+					"title": "PROF. WICK",
+					"points": 54
+				},
+				{
+					"line": 1
+				},
+				{
+					"columns": [
+						[
+							"Bed",
+							"7"
+						],
+						[
+							"Patient",
+							"Owl"
+						]
+					]
+				},
+				{
+					"text": "Complaint: Wing came off in the wash."
+				},
+				{
+					"text": "Treatment: Glue. Held for five."
+				},
+				{
+					"text": "Diet: Toast, late"
+				},
+				{
+					"gap": 6
+				},
+				{
+					"hand": "Awake all night. This is not a symptom.",
+					"points": 46
+				},
+				{
+					"hand": "W. Bell",
+					"points": 40,
+					"color": "7a2a22"
+				}
+			]
+		]
+	},
+	"dog": {
+		"name": "Otto's chart",
+		"style": "typed",
+		"size": [
+			0.12,
+			0.155
+		],
+		"pages": [
+			[
+				{
+					"small": "HALE MEMORIAL HOSPITAL. TOYS' WARD"
+				},
+				{
+					"title": "OTTO",
+					"points": 54
+				},
+				{
+					"line": 1
+				},
+				{
+					"columns": [
+						[
+							"Bed",
+							"8"
+						],
+						[
+							"Patient",
+							"Draft stopper"
+						]
+					]
+				},
+				{
+					"text": "Complaint: Has caught a draft."
+				},
+				{
+					"text": "Treatment: One coat, longest."
+				},
+				{
+					"text": "Diet: Sausage. He sees the joke."
+				},
+				{
+					"gap": 6
+				},
+				{
+					"hand": "Two nurses to turn him.",
+					"points": 46
+				},
+				{
+					"hand": "W. Bell",
+					"points": 40,
+					"color": "7a2a22"
+				}
+			]
+		]
+	},
+	"diploma": {
+		"name": "diploma",
+		"style": "letter",
+		"size": [
+			0.2,
+			0.15
+		],
+		"pages": [
+			[
+				{
+					"small": "HALE MEMORIAL HOSPITAL",
+					"center": true
+				},
+				{
+					"title": "Doctor of Toys",
+					"points": 72,
+					"center": true
+				},
+				{
+					"line": 1
+				},
+				{
+					"text": "This is to say that the holder has mended eight out of eight, and dropped nobody.",
+					"center": true
+				},
+				{
+					"gap": 4
+				},
+				{
+					"hand": "Winnie Bell, R.N.",
+					"center": true
+				}
+			]
+		]
+	},
+	"bell": {
+		"name": "Nurse Bell's note",
+		"style": "note",
+		"size": [
+			0.15,
+			0.19
+		],
+		"pages": [
+			[
+				{
+					"hand": "Whoever has the ward:",
+					"points": 54
+				},
+				{
+					"hand": "I am in the linen closet, looking for an ear. Eight on the bench tonight. None of them bite.",
+					"points": 46
+				},
+				{
+					"hand": "I can hear you on the baby alarm, so talk to them. They like it.",
+					"points": 46
+				},
+				{
+					"hand": "Tuck them in after. Lollipops are for the doctor too.",
+					"points": 46
+				},
+				{
+					"gap": 6
+				},
+				{
+					"hand": "Winnie",
+					"points": 60,
+					"color": "7a2a22"
+				}
+			]
+		]
+	},
+	"rules": {
+		"name": "visiting rules",
+		"style": "plain",
+		"size": [
+			0.2,
+			0.25
+		],
+		"accent": "17307f",
+		"paper": "f1ecdf",
+		"pages": [
+			[
+				{
+					"title": "NURSERY",
+					"points": 78,
+					"center": true
+				},
+				{
+					"line": 1
+				},
+				{
+					"text": "Visitors may look."
+				},
+				{
+					"text": "Newborns may look back, once they have worked out how."
+				},
+				{
+					"text": "Pick up with two hands. Put down in the same number of pieces."
+				},
+				{
+					"text": "Do not wake the hedgehog."
+				}
+			]
+		]
+	}
+}

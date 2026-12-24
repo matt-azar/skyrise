@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e8cf770ab20051c175a274d2d22ae1ce as aece0bcaf7112a862a60b6cea5f83623
+
+[ext_resource type="Script" path="res://game/props/hospital/ward_blind.gd" id="ext_1"]
+
+[node name="HospitalWardBlind" type="StaticBody3D" unique_id=1005030287]
+script = ExtResource("ext_1")

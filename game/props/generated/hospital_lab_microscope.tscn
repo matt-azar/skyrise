@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b2a093f554885b4d4af469a6a2ea4254 as e9b808bd6258e56acba61758ba82c19d
+
+[ext_resource type="Script" path="res://game/props/hospital/lab_microscope.gd" id="ext_1"]
+
+[node name="HospitalLabMicroscope" type="StaticBody3D" unique_id=1107991355]
+script = ExtResource("ext_1")

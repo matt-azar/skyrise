@@ -1,0 +1,40 @@
+{
+  "about": "Miss Greer's incident book. `lines` were there already. `news` is what she writes when something is done elsewhere in the hospital: {name} is a patient, {what} a medicine.",
+  "lines": [
+    ["4:01", "Mr. Pike reports that somebody has X-rayed his lunch. Mr. Pike is the only person with the machine."],
+    ["4:03", "Found on the stairs: one slipper, still walking. Shown to the lift."],
+    ["4:06", "Radiator knocked. Told it to come in. It came in."],
+    ["4:09", "Dr. Farrow looked for his glasses, wearing them. Did not intervene. He was having such a good time."],
+    ["4:12", "A moth, on the lamp. Logged as a visitor. Signed itself out at the window."],
+    ["4:14", "Mr. Lindqvist has labeled the incident book INCIDENT BOOK. This is the incident."],
+    ["4:20", "Mr. Dray dreamed of a lost umbrella. Asked round. It is Mrs. Renner's."],
+    ["4:22", "Clockwork mouse in the ward. Patients asked to be calm. Patients asked if it could stay."],
+    ["4:27", "Everyone asleep at once for eleven seconds. Held my breath in case."],
+    ["4:31", "Cass found asleep in the linen. Folded back in."],
+    ["4:38", "The night was dropped, by nobody in particular. No damage."],
+    ["4:40", "Mr. Crane challenged a coat. The coat had no pass."],
+    ["4:44", "Counted the beds. Ten. Counted the sleepers. Ten. Counted again and wished I hadn't been so thorough."],
+    ["4:52", "Ordered: more night. Told it is on its way."],
+    ["4:59", "Nearly five. It passed."]
+  ],
+  "news": {
+    "admitted": "One admitted. Walked in, on their own feet, which is how we like it.",
+    "discharged": "One discharged, with a letter. The hall was quieter by exactly one.",
+    "rx": "A prescription for {what}. The handwriting can be read. Dr. Farrow is not suspected.",
+    "filled": "{what} made up in the pharmacy. Mr. Lindqvist's labels straightened by a hand not his.",
+    "given": "Medicine brought to {name}, and set down so softly that I heard it.",
+    "developed": "A film developed. {name}, from the inside. No surprises, some charm.",
+    "tested": "The laboratory has settled something. It was pleased to be asked.",
+    "called": "{name} rang. Not for anything. People like to know that it works.",
+    "answered": "The light over {name} was put out. So was {name}, soon after.",
+    "page": "An announcement. I sat up straight, and then I saw it wasn't for me.",
+    "operated": "The theater was used. The patient was brave, and made of cloth.",
+    "switchboard": "Miss Dunleavy's board worked by a visitor. Nobody was cut off. Even Duluth was civil.",
+    "served": "A tray to {name}. The tray came back. So did a note, which I have not read twice.",
+    "slept": "The bunk was slept in, by someone who was not Cass. Did not wake them. Turned the lamp down.",
+    "cards_won": "Somebody has beaten the other chair at cards. It took it well.",
+    "cards_lost": "The other chair has won again. One must be careful. It remembers.",
+    "pendulum": "All the clocks stopped, as if somebody were thinking. Then they went on.",
+    "coffee": "Fresh coffee. I put down my pencil. I mention it for the record."
+  }
+}

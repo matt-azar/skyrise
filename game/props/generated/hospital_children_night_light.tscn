@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from fd225907958071bd9556bfb3039bf5d8 as 97b1e0c121605cff1869f2fb18233ede
+
+[ext_resource type="Script" path="res://game/props/hospital/children_night_light.gd" id="ext_1"]
+
+[node name="HospitalChildrenNightLight" type="StaticBody3D" unique_id=1920942195]
+script = ExtResource("ext_1")

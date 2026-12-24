@@ -1,0 +1,1140 @@
+{
+  "chart_quill": {
+    "name": "the chart of Mr. Bartholomew Quill",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART. Leave on the bed."
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "1"
+            ],
+            [
+              "Name",
+              "Mr. Bartholomew Quill"
+            ],
+            [
+              "Work",
+              "Clockmaker"
+            ],
+            [
+              "Age",
+              "61"
+            ],
+            [
+              "Diet",
+              "Toast, no butter"
+            ],
+            [
+              "Rx",
+              "Charcoal Lozenges"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Swallowed the key of an eight-day clock. Ticks after meals.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "12:40  Ticking, after soup.",
+          "points": 44
+        },
+        {
+          "hand": "2:15  Struck two. A little late.",
+          "points": 44
+        },
+        {
+          "hand": "4:00  Four. Correct to the second.",
+          "points": 44
+        },
+        {
+          "hand": "Do not let him near the ward clock. He looks at it like a surgeon.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "E. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "chart_renner": {
+    "name": "the chart of Mrs. Opal Renner",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART. Leave on the bed."
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "2"
+            ],
+            [
+              "Name",
+              "Mrs. Opal Renner"
+            ],
+            [
+              "Work",
+              "Retired"
+            ],
+            [
+              "Age",
+              "58"
+            ],
+            [
+              "Diet",
+              "Chicken broth"
+            ],
+            [
+              "Rx",
+              "Willow Bark Powders"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Broken wrist. Reached for the top shelf.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "1:10  Asked for the biscuit tin. It is on the low shelf now.",
+          "points": 44
+        },
+        {
+          "hand": "2:30  Asked who moved the biscuit tin.",
+          "points": 44
+        },
+        {
+          "hand": "4:00  Asleep with her good hand up.",
+          "points": 44
+        },
+        {
+          "hand": "There was nothing on the top shelf. She says that is how she knows she was right to check.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "E. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "chart_tull": {
+    "name": "the chart of Mr. Desmond Tull",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART. Leave on the bed."
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "3"
+            ],
+            [
+              "Name",
+              "Mr. Desmond Tull"
+            ],
+            [
+              "Work",
+              "Train announcer"
+            ],
+            [
+              "Age",
+              "47"
+            ],
+            [
+              "Diet",
+              "Honey and lemon"
+            ],
+            [
+              "Rx",
+              "Syrup of Tolu"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "A cough that says the names of stations.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "12:55  Cough. Two stations.",
+          "points": 44
+        },
+        {
+          "hand": "2:20  Cough. The whole Harbor Line, express.",
+          "points": 44
+        },
+        {
+          "hand": "3:40  Mr. Dray in bed 5 got up and stood in the aisle with his bag.",
+          "points": 44
+        },
+        {
+          "hand": "Have asked him to announce that this ward is the last stop.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "E. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "chart_moss": {
+    "name": "the chart of Miss Henrietta Moss",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART. Leave on the bed."
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "4"
+            ],
+            [
+              "Name",
+              "Miss Henrietta Moss"
+            ],
+            [
+              "Work",
+              "Librarian"
+            ],
+            [
+              "Age",
+              "34"
+            ],
+            [
+              "Diet",
+              "Anything, slowly"
+            ],
+            [
+              "Rx",
+              "Peppermint Water"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Hiccups. Nineteenth day.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Hiccups today: 2,114. She keeps the tally herself, in pencil, by subject.",
+          "points": 44
+        },
+        {
+          "hand": "Tried: water, sugar, a fright.",
+          "points": 44
+        },
+        {
+          "hand": "The fright was Dr. Farrow's idea. She shushed him.",
+          "points": 44
+        },
+        {
+          "hand": "Turn her page when you pass. She will not ask.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "E. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "chart_dray": {
+    "name": "the chart of Mr. Casimir Dray",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART. Leave on the bed."
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "5"
+            ],
+            [
+              "Name",
+              "Mr. Casimir Dray"
+            ],
+            [
+              "Work",
+              "Night porter"
+            ],
+            [
+              "Age",
+              "52"
+            ],
+            [
+              "Diet",
+              "Rice pudding"
+            ],
+            [
+              "Rx",
+              "Chamomile Draught"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Dreams other people's dreams, and is tired of them.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "1:30  Dreamed Mr. Lindgren's dream. Would not look down.",
+          "points": 44
+        },
+        {
+          "hand": "2:45  Dreamed the switchboard. Woke saying \"connecting.\"",
+          "points": 44
+        },
+        {
+          "hand": "3:50  Dreamed something very small, counting.",
+          "points": 44
+        },
+        {
+          "hand": "I have put him at the far end, where there is less traffic.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "E. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "chart_abbott": {
+    "name": "the chart of Mrs. Lenore Abbott",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART. Leave on the bed."
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "6"
+            ],
+            [
+              "Name",
+              "Mrs. Lenore Abbott"
+            ],
+            [
+              "Work",
+              "Piano teacher"
+            ],
+            [
+              "Age",
+              "66"
+            ],
+            [
+              "Diet",
+              "Beef tea, spinach"
+            ],
+            [
+              "Rx",
+              "Iron Tonic"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Pale. Plays everything half a tone flat.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Color: poor. Pitch: B, going flat to B flat.",
+          "points": 44
+        },
+        {
+          "hand": "3:00  Conducted in her sleep. Mr. Tull came in on time.",
+          "points": 44
+        },
+        {
+          "hand": "The metronome may stay if it is slowed before it is stopped. She says anything else is rude.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "E. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "chart_visitor": {
+    "name": "your chart",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART. Leave on the bed."
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "7"
+            ],
+            [
+              "Name",
+              "The visitor"
+            ],
+            [
+              "Work",
+              "Not stated"
+            ],
+            [
+              "Age",
+              "Did not say"
+            ],
+            [
+              "Diet",
+              "Whatever is warm"
+            ],
+            [
+              "Rx",
+              "Peppermint Water"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Walked in.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Walked in. No complaint. No hurry.",
+          "points": 44
+        },
+        {
+          "hand": "Bed made up warm, as we do for anybody.",
+          "points": 44
+        },
+        {
+          "hand": "If they lie down, let them. If they do the round for me, let them do that too.",
+          "points": 44
+        },
+        {
+          "hand": "Chart is at the front desk. They may keep it.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "E. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "chart_lindgren": {
+    "name": "the chart of Mr. August Lindgren",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART. Leave on the bed."
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "8"
+            ],
+            [
+              "Name",
+              "Mr. August Lindgren"
+            ],
+            [
+              "Work",
+              "Window washer"
+            ],
+            [
+              "Age",
+              "39"
+            ],
+            [
+              "Diet",
+              "Two of everything"
+            ],
+            [
+              "Rx",
+              "Camphor Liniment"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Sprained ankle. Fell eleven inches.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Fell eleven inches, off a kitchen step. Has worked at eleven hundred feet for sixteen years.",
+          "points": 44
+        },
+        {
+          "hand": "2:00  Asked for two eggs, two spoons and a second opinion.",
+          "points": 44
+        },
+        {
+          "hand": "Says there is a smear on the window across from him. There is.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "E. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "chart_ivy": {
+    "name": "the chart of Ivy",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART. Leave on the bed."
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "9"
+            ],
+            [
+              "Name",
+              "Ivy"
+            ],
+            [
+              "Age",
+              "Eight, or so"
+            ],
+            [
+              "Diet",
+              "Warm milk. Untouched"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Cannot sleep. Says she is counting the floors.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "4:00  Admitted. Nobody at the desk wrote it down.",
+          "points": 44
+        },
+        {
+          "hand": "Bed 9 is made up for her, and then it wants making again.",
+          "points": 44
+        },
+        {
+          "hand": "Milk warmed. Milk warmed. Milk warmed.",
+          "points": 44
+        },
+        {
+          "hand": "Asked how far she has got. She said she would be done by now if people did not keep adding to it.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "E. Greer",
+          "points": 54
+        }
+      ],
+      [
+        {
+          "title": "Night notes, continued",
+          "points": 40
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "I sat with her a while at half past four.",
+          "points": 44
+        },
+        {
+          "hand": "She wanted to know what floor this was, so I told her. She said yes, she had that one.",
+          "points": 44
+        },
+        {
+          "hand": "I have not told the day staff. They think bed 9 is empty.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "E. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "chart_crane": {
+    "name": "the chart of Mr. Thaddeus Crane",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART. Leave on the bed."
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "10"
+            ],
+            [
+              "Name",
+              "Mr. Thaddeus Crane"
+            ],
+            [
+              "Work",
+              "Watchman"
+            ],
+            [
+              "Age",
+              "70"
+            ],
+            [
+              "Diet",
+              "Soft egg"
+            ],
+            [
+              "Rx",
+              "Rosewater Eye Drops"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Tired eyes. Saw somebody on every screen but one.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Forty years of nights. Cannot sleep in the dark, and will not sleep in the light.",
+          "points": 44
+        },
+        {
+          "hand": "2:10  Out of bed, trying the doors. All locked. Pleased.",
+          "points": 44
+        },
+        {
+          "hand": "3:15  Tried them again.",
+          "points": 44
+        },
+        {
+          "hand": "Put his glasses away for him. While they are out, he is on duty.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "E. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "chart_ivy_asleep": {
+    "name": "the chart of Ivy",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART. Leave on the bed."
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "9"
+            ],
+            [
+              "Name",
+              "Ivy"
+            ],
+            [
+              "Age",
+              "Eight, or so"
+            ],
+            [
+              "Diet",
+              "Warm milk. Untouched"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Cannot sleep. Says she is counting the floors.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "4:39  Asleep.",
+          "points": 44
+        },
+        {
+          "hand": "Pencil down. Milk gone. I checked the glass twice.",
+          "points": 44
+        },
+        {
+          "hand": "She got to the end of them. I did not wake her to say it is four o'clock again.",
+          "points": 44
+        },
+        {
+          "hand": "Bed 9: occupied.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "E. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "log": {
+    "name": "the ward book",
+    "style": "letter",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.2,
+      0.27
+    ],
+    "pages": [
+      [
+        {
+          "title": "The round",
+          "points": 56
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Begin at one and go down. Come back up the other side.",
+          "points": 46
+        },
+        {
+          "hand": "One small thing at each bed. The card at the foot says which.",
+          "points": 46
+        },
+        {
+          "hand": "Take the night lamp. Not for you. So they can see who it is.",
+          "points": 46
+        },
+        {
+          "hand": "If somebody is awake, be awake with them.",
+          "points": 46
+        },
+        {
+          "hand": "E. Greer",
+          "points": 56
+        }
+      ],
+      [
+        {
+          "title": "Also",
+          "points": 56
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "The star lantern is Nurse Bell's. She made it from a bean tin for the children, and they sent it down to us. Light it when the round is done.",
+          "points": 44
+        },
+        {
+          "hand": "A call light goes out by itself when it has been answered.",
+          "points": 44
+        },
+        {
+          "hand": "The beds are warm. Do not write that in the day book. They will send a man.",
+          "points": 44
+        },
+        {
+          "hand": "E. Greer",
+          "points": 56
+        }
+      ]
+    ]
+  },
+  "linen": {
+    "name": "the linen list",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.16,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "title": "Linen, week 51",
+          "points": 46
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Sheets",
+              "40"
+            ],
+            [
+              "Blankets, striped",
+              "22"
+            ],
+            [
+              "Pillows",
+              "24"
+            ],
+            [
+              "Bottles, hot water",
+              "6"
+            ],
+            [
+              "Nightgowns, adult",
+              "20"
+            ],
+            [
+              "Nightgown, small",
+              "1"
+            ]
+          ],
+          "points": 32
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "We did not order a small one. It is in the wash every morning."
+        }
+      ]
+    ]
+  }
+}

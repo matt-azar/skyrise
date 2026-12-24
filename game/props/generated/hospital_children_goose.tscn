@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 1e25c599200d56c8aface67123b426a7 as 7f8e29fb8067bb89328a5ab3847fd303
+
+[ext_resource type="Script" path="res://game/props/hospital/children_goose.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.4, 0.5, 0.9)
+
+[node name="HospitalChildrenGoose" type="StaticBody3D" unique_id=343457694]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("box_1")

@@ -1,0 +1,55 @@
+{
+	"lines": {
+		"call_bear": {
+			"voice": "af_heart",
+			"effect": "speaker",
+			"text": "Mr. Ambrose first. Bear. Button eye loose. He says he can only see Tuesdays."
+		},
+		"call_soldier": {
+			"voice": "af_heart",
+			"effect": "speaker",
+			"text": "Private Pine. He says he feels wooden. Take his temperature, and don't let him salute."
+		},
+		"call_rabbit": {
+			"voice": "af_heart",
+			"effect": "speaker",
+			"text": "Miss Dot has split a seam laughing. She won't say at what."
+		},
+		"call_elephant": {
+			"voice": "af_heart",
+			"effect": "speaker",
+			"text": "Colonel Trumbull has lost his squeak. He thinks he may have sat on it."
+		},
+		"call_duck": {
+			"voice": "af_heart",
+			"effect": "speaker",
+			"text": "Admiral Puddle. Stopped at twenty past six. His heart wants winding."
+		},
+		"call_giraffe": {
+			"voice": "af_heart",
+			"effect": "speaker",
+			"text": "Miss Longworth. Stiff neck. All of it."
+		},
+		"call_owl": {
+			"voice": "af_heart",
+			"effect": "speaker",
+			"text": "Professor Wick. His wing came off in the wash. No jokes, please. He's heard them."
+		},
+		"call_dog": {
+			"voice": "af_heart",
+			"effect": "speaker",
+			"text": "And Otto, who stops drafts. He's caught one."
+		},
+		"all_done": {
+			"voice": "af_heart",
+			"effect": "speaker",
+			"text": "Is that all eight? Eight out of eight. Doctor, I could kiss you. I'll send the bear.",
+			"speed": 0.95
+		},
+		"again": {
+			"voice": "af_heart",
+			"effect": "speaker",
+			"text": "Everybody up, please. The doctor would like to do it all again."
+		}
+	}
+}

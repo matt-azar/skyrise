@@ -1,0 +1,46 @@
+{
+  "about": "Every X-ray in the hospital, by the id of its picture in art/textures/hospital_xray, made by tools/hospital/xray_films.py. 'kv' and 'mas' are the settings that suit it. 'caption' is what Walter Pike wrote about it. Those with a 'drawer' are in his files, and those with a 'box' are the ten he never opened.",
+  "films": {
+    "hand": { "title": "your left hand", "kv": 50, "mas": 10, "caption": "Twenty-seven bones, all present. And a ring you are not wearing." },
+    "chest": { "title": "your chest", "kv": 70, "mas": 20, "caption": "Lungs clear. Heart a little to the left, as usual. Somebody has left a light on in it." },
+    "quill": { "title": "Mr. Quill, stomach", "kv": 70, "mas": 40, "caption": "The key, going down. Also one small wheel he did not mention." },
+    "renner": { "title": "Mrs. Renner, wrist", "kv": 50, "mas": 10, "caption": "Broken clean across. The jam was on the top shelf." },
+    "tull": { "title": "Mr. Tull, chest", "kv": 70, "mas": 20, "caption": "Look at it long enough and there are railway lines. All stations." },
+    "lindgren": { "title": "Mr. Lindgren, ankle", "kv": 50, "mas": 20, "caption": "Not broken. He asked twice." },
+    "ivy": { "title": "Ivy", "kv": 50, "mas": 10, "caption": "Took it four times. No bones, no Ivy. Just the one window, and it is lit." },
+    "empty": { "title": "nothing at all", "kv": 50, "mas": 10, "caption": "An excellent picture of nothing." },
+    "thing": { "title": "something of yours", "kv": 60, "mas": 20, "caption": "It has an inside. Most things do." },
+
+    "clock": { "title": "Alarm clock", "kv": 80, "mas": 40, "caption": "Everything there but the alarm. Somebody took it out so they could sleep." },
+    "box": { "title": "Locked box", "kv": 60, "mas": 20, "caption": "Another box, also locked. The key to both is in that one." },
+    "bear": { "title": "Teddy bear", "kv": 50, "mas": 10, "caption": "A locket on a chain, sewn in by hand. I put him back as I found him." },
+    "violin": { "title": "Violin case", "kv": 60, "mas": 20, "caption": "A violin. And in the violin a clockwork mouse, asleep." },
+    "loaf": { "title": "Loaf of bread", "kv": 50, "mas": 10, "caption": "A file. It says LOVE, MOTHER. The bread is very good." },
+    "musicbox": { "title": "Music box", "kv": 80, "mas": 40, "caption": "A hundred and ninety pins. I read them as notes and now I can't stop humming." },
+    "ship": { "title": "Ship in a bottle", "kv": 60, "mas": 20, "caption": "In the hold there is a bottle, and in the bottle there is a ship." },
+    "suitcase": { "title": "Suitcase", "kv": 70, "mas": 40, "caption": "Pajamas, best shoes, a harmonica. Packed by an optimist." },
+    "radio": { "title": "Radio", "kv": 80, "mas": 40, "caption": "No orchestra. One very small chair." },
+    "pineapple": { "title": "Pineapple", "kv": 60, "mas": 20, "caption": "Contains a smaller pineapple. Did not look further." },
+    "dollhouse": { "title": "Doll's house", "kv": 60, "mas": 20, "caption": "They have a doll's house in the attic. Naturally." },
+    "tower": { "title": "Brass model of this tower", "kv": 80, "mas": 80, "caption": "I count more floors than there are. One window is lit, and it is never the same one." },
+
+    "seahorse": { "title": "Seahorse", "drawer": "Seahorse", "caption": "From the aquarium. Held perfectly still. If only patients would." },
+    "tulips": { "title": "Tulips", "drawer": "Tulips", "caption": "Sent to bed 6 with no card. I took their picture instead." },
+    "telephone": { "title": "Telephone", "drawer": "Telephone", "caption": "Peg wanted to know where the voices are kept. Not here." },
+    "umbrella": { "title": "Umbrella", "drawer": "Umbrella", "caption": "Still raining, inside." },
+    "egg": { "title": "Boiled egg", "drawer": "Egg", "caption": "I had it with toast. I went down carefully." },
+    "slipper": { "title": "One shoe", "drawer": "Shoe", "caption": "Found on the stairs after the hospital ball. Size five. Still warm." },
+    "fish": { "title": "Fish", "drawer": "Fish", "caption": "Friday's supper, and Friday's supper's supper, and somebody's ring." },
+
+    "watch": { "title": "Film I", "box": "Property of a man who was late for everything", "caption": "Wheels, two springs, and ten past ten." },
+    "bulb": { "title": "Film II", "box": "Do not drop. Do not swallow. Bright idea of Dr. Farrow", "caption": "A very thin wire, very carefully wound." },
+    "keys": { "title": "Film III", "box": "Janitor, all floors. Jingles", "caption": "Four of them, and a tag with a number." },
+    "glasses": { "title": "Film IV", "box": "Dr. Farrow has looked everywhere for these", "caption": "Two round windows and somewhere to hang them." },
+    "scissors": { "title": "Film V", "box": "Not to be carried while running", "caption": "Two of the same thing, and a screw." },
+    "harmonica": { "title": "Film VI", "box": "Taken from bed 4 at midnight. Return at breakfast", "caption": "Ten rooms, and a tongue in every one." },
+    "shell": { "title": "Film VII", "box": "Previous owner moved out. Sounds like the sea", "caption": "He kept adding a room and moving into it." },
+    "corkscrew": { "title": "Film VIII", "box": "For the doctors' Christmas party. Turn to the right", "caption": "All point, once you get round to it." },
+    "top": { "title": "Film IX", "box": "Children's ward. Hums when happy", "caption": "Leans, but only when it is tired." },
+    "padlock": { "title": "Film X", "box": "This box is locked. So is what is in it", "caption": "Four little pins, all of them stubborn." }
+  }
+}

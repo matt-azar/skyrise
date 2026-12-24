@@ -1,0 +1,11 @@
+{
+  "technique": {"name": "technique chart", "style": "typed", "size": [0.3, 0.4], "pages": [
+    [{"title": "WHAT TO SET", "points": 62}, {"small": "W. Pike. Do not improve."}, {"line": true},
+     {"columns": [["", "KV", "MA", "SEC"], ["Hand, bear, bread", "50", "50", "0.2"], ["Wood, fruit, glass", "60", "50", "0.4"], ["Chest", "70", "50", "0.4"], ["Suitcase", "70", "100", "0.4"], ["Clock, radio", "80", "100", "0.4"], ["Solid brass", "80", "200", "0.4"], ["Not sure", "60", "50", "0.4"]]}, {"line": true},
+     {"text": "Came out pale: more. Came out dark: less."}, {"hand": "Came out strange: keep it.", "points": 52}]]},
+  "dark": {"name": "darkroom card", "style": "typed", "size": [0.21, 0.28], "pages": [
+    [{"title": "IN THE DARK", "points": 58}, {"line": true}, {"text": "1. White light OFF."}, {"text": "2. Open the cassette on the blue mat."}, {"text": "3. Developer. Rock it. Lift it out at the bell, or when you like it."}, {"text": "4. Stop. Fixer, until it clears. Wash."}, {"text": "5. Hang it up. Look at it."}, {"line": true},
+     {"hand": "Red is fine. White is not. I have a drawer full of gray to prove it.  W.P.", "points": 42}]]},
+  "property": {"name": "shelf card", "style": "plain", "size": [0.16, 0.1], "pages": [
+    [{"title": "TAKE ANY ONE", "points": 80, "center": true}, {"text": "See what is in it. Put it back.", "center": true}]]}
+}

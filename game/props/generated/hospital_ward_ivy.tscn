@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a0f9c51f8989d8dbb0fdbeb53f48ab4d as 73025a2ea67c61389beccb449a554ab1
+
+[ext_resource type="Script" path="res://game/props/hospital/ward_ivy.gd" id="ext_1"]
+
+[node name="HospitalWardIvy" type="StaticBody3D" unique_id=351942878]
+script = ExtResource("ext_1")

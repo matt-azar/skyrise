@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f7fe402cd004cd252650d91853bf8582 as 3d3bf83f40b7ef50082fcd419c59ee05
+
+[ext_resource type="Script" path="res://game/props/hospital/front_gurney.gd" id="ext_1"]
+
+[node name="HospitalFrontGurney" type="StaticBody3D" unique_id=1309528315]
+script = ExtResource("ext_1")

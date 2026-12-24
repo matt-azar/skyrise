@@ -1,0 +1,11 @@
+{
+  "lines": {
+    "rack_done": { "voice": "af_nicole", "effect": "speaker", "text": "This is the laboratory, calling from the stairs. Somebody has finished my rack, and labeled it, and rinsed the plate. I don't know who you are. I have named a culture after you." },
+    "rainbow": { "voice": "af_nicole", "effect": "speaker", "text": "Laboratory again. If you can hear seven glasses ringing, that is only the cabbage. Well done, whoever it is." },
+    "dictation_1": { "voice": "af_nicole", "effect": "tape", "text": "Four eleven. Centrifuge in good spirits. I said please, it did the tune with the little turn at the end. Note to self. It has learned that from the elevator." },
+    "dictation_2": { "voice": "af_nicole", "effect": "tape", "text": "Four sixteen. Harold has spelled something again. I told Doctor Farrow it was a word, and he said, which language? He had the dish upside down, and no glasses." },
+    "dictation_3": { "voice": "af_nicole", "effect": "tape", "text": "Four twenty-two. Mister Quill's blood is type O, and perfectly on time." },
+    "dictation_4": { "voice": "af_nicole", "effect": "tape", "text": "Four thirty. Quiet. Everything bubbling that ought to be. People ask if I mind the nights. I have a guinea pig, a kettle, and forty small lives in a warm cupboard. I can't think who has better company." },
+    "dictation_5": { "voice": "af_nicole", "effect": "tape", "text": "Four fifty-nine. Going to stretch my legs. If it is four o'clock again when I get back, I shall start a new page and be glad of it." }
+  }
+}

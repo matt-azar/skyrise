@@ -1,0 +1,8 @@
+{
+  "lines": {
+    "round_begin": { "voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "Thank you. Begin at bed one, and go down. One small thing at each. The cards will tell you." },
+    "round_done": { "voice": "bf_emma", "effect": "speaker", "speed": 0.88, "text": "Ten beds, all settled. That was a good round. Leave the stars on. They like the stars." },
+    "stations_1": { "voice": "am_michael", "effect": "speaker", "speed": 0.95, "text": "Calling at Ashlock, Elmhurst Junction, and Lower Pond." },
+    "stations_2": { "voice": "am_michael", "effect": "speaker", "speed": 0.88, "text": "Change at Elmhurst, for the slow train to morning." }
+  }
+}

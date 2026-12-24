@@ -1,0 +1,19 @@
+{
+  "program": { "name": "the program", "style": "letter", "size": [0.15, 0.2], "pages": [[
+    { "small": "HALE MEMORIAL HOSPITAL", "center": true }, { "gap": 8 },
+    { "title": "On Sleep", "center": true },
+    { "text": "A Lecture with Lantern Views by JOSIAH HALE, M.D.", "center": true, "points": 32 }, { "line": true },
+    { "text": "1. The phonograph is wound.\n2. The gas is turned down.\n3. The lime is lit.\n4. The eye, the poppy, the hedgehog, two owls, the moon.\n5. Clear glass, and the mirror.", "points": 31 }, { "line": true },
+    { "small": "Lantern by Mrs. Hale. Gentlemen who snore are asked to do so in the upper rows.", "center": true }
+  ]] },
+  "notice": { "name": "about this room", "style": "plaque", "size": [0.3, 0.36], "pages": [[
+    { "title": "The Old Theater", "center": true }, { "line": true },
+    { "text": "Built 1889 on Crane Street. Taken down brick by brick, carried up, and put together again on this floor in 1951.", "points": 34 },
+    { "text": "Everything works. Please use it.", "points": 34 }, { "line": true },
+    { "small": "THE GLASS. It still shows the evening it was taken down. Engineers have been up to look. There is a linen cupboard above this ceiling, and no sky." }
+  ]] },
+  "moved": { "name": "how it was moved", "style": "plaque", "size": [0.42, 0.2], "pages": [[
+    { "title": "212,409 bricks", "center": true, "points": 62 },
+    { "text": "Each one numbered in chalk, wrapped in newspaper and carried up by elevator.", "center": true, "points": 36 }
+  ]] }
+}

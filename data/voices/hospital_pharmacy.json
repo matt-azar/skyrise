@@ -1,0 +1,10 @@
+{
+  "lines": {
+    "sorted": {"voice": "am_fenrir", "speed": 0.9, "text": "This is Lindqvist. I am told every bottle is in its place. I will come down and look at it. I will not touch anything. Thank you."},
+    "sorted_again": {"voice": "am_fenrir", "speed": 0.9, "text": "Lindqvist again. All thirty. You have a gift, and I have made a label for it."},
+    "all_out": {"voice": "am_fenrir", "speed": 0.9, "text": "Pharmacy to the ward. Every order is filled, corked and labeled. Whoever did it may have one peppermint."},
+    "bell_0": {"voice": "am_fenrir", "speed": 0.9, "text": "One moment, please. I am labeling the bell."},
+    "bell_1": {"voice": "am_fenrir", "speed": 0.9, "text": "Yes, I heard it. It is a good bell. Take what you need, and sign for it in your mind."},
+    "bell_2": {"voice": "am_fenrir", "speed": 0.9, "text": "I have stepped out. There is a label on the door that says so."}
+  }
+}

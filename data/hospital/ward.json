@@ -1,0 +1,194 @@
+{
+ "about": "What the ward knows of its patients: the round's card, the pulse and so on. Written by tools/hospital/ward_papers.py.",
+ "patients": {
+  "quill": {
+   "short": "wind his clock",
+   "card": "Wind his clock.\nFour turns.",
+   "done": "It ticks. From the pillow, half a beat late, something ticks back.",
+   "lie": "Still warm. The mattress ticks.",
+   "temperature": "98.6, on the second.",
+   "pulse": {
+    "gaps": [
+     1.0
+    ],
+    "said": "Sixty. Exactly sixty."
+   },
+   "thanks": "The ticking slows to a polite volume.",
+   "drawer": "PLEASE\ndo not wind\nthe patient.\nMiss Greer",
+   "film": "There is the key. It is turning.",
+   "bottle": "Tucked in. It ticks a little faster, being comfortable."
+  },
+  "renner": {
+   "short": "fill her carafe",
+   "card": "Fill her carafe\nat the sink.",
+   "done": "Full, and on the low shelf, where she can reach it.",
+   "lie": "Still warm. Everything you want is just out of reach.",
+   "temperature": "99.0. She says it was higher.",
+   "pulse": {
+    "gaps": [
+     0.86
+    ],
+    "said": "Seventy, and up on its toes."
+   },
+   "thanks": "The pillow settles. It has stopped aching to be somewhere higher.",
+   "drawer": "On the top shelf:\n1. Nothing.\nI checked. Opal",
+   "film": "A clean break, mending. The hand is still reaching."
+  },
+  "tull": {
+   "short": "radio, down",
+   "card": "Turn his radio\ndown. He talks\nover it.",
+   "done": "Quiet. The 4:12 has left without anybody.",
+   "lie": "Still warm. It rocks a little, as if over points.",
+   "temperature": "99.5, calling at 100 and 101.",
+   "pulse": {
+    "gaps": [
+     0.34,
+     0.86
+    ],
+    "said": "Da-dum, da-dum, da-dum. On time at every stop."
+   },
+   "thanks": "The cough gets as far as Elmhurst Junction, and changes there for sleep.",
+   "drawer": "Lost property:\n1 umbrella\n1 umbrella\n1 umbrella",
+   "film": "Two lungs and a branch line."
+  },
+  "moss": {
+   "short": "turn her page",
+   "card": "Turn her page.\nShe will not ask.",
+   "done": "Page 215. It was just getting good.",
+   "lie": "Still warm. The pillow smells of paper.",
+   "temperature": "98.4. 98.9. 98.4. That was a hiccup.",
+   "pulse": {
+    "gaps": [
+     0.8,
+     0.8,
+     0.8,
+     0.36,
+     1.24
+    ],
+    "said": "Seventy-four, and one extra."
+   },
+   "thanks": "You wait for the next one. It does not come. It... no. There it is. Smaller.",
+   "drawer": "Cures tried: 41\nCures overdue: 3",
+   "pages": [
+    [
+     "lamp went by on the\nstairs, and then no\nlamp. \"It is only the\nhouse,\" she said,\n\"getting comfort-\"\n\n212",
+     "able.\" But she had\nput her hand on the\nbanister, and it was\nwarm, as if it had\njust been let go.\n\n213"
+    ],
+    [
+     "So she sat down on\nthe stair to wait.\nIt was a good stair.\nAll the best ones\nare in the middle.\n\n214",
+     "By and by somebody\nsat down beside her,\nand neither of them\nsaid a word about it\nuntil morning.\n\n215"
+    ],
+    [
+     "CHAPTER NINE\n\nIn Which the Lamp\nIs Found to Have\nBeen Lit All Along\n\n216",
+     "\"Well,\" said her aunt\nat breakfast, \"you\nlook as if you had\nslept.\" And, oddly,\nshe had.\n\n217"
+    ]
+   ]
+  },
+  "dray": {
+   "short": "turn his pillow",
+   "card": "Turn his pillow\nto the cool side.",
+   "done": "Cool side up. Whoever was dreaming that can have it back.",
+   "lie": "Still warm. You remember a house you never lived in.",
+   "temperature": "97.9. Somebody else's.",
+   "pulse": {
+    "gaps": [
+     1.18,
+     1.1
+    ],
+    "said": "Fifty-two. It belongs to a man asleep in the hotel."
+   },
+   "thanks": "Tonight he dreams his own: a door, propped open, and a breeze.",
+   "drawer": "Returned dreams:\nflying, 3\nteeth, 1\nlate for a ship, 1",
+   "dreams": [
+    "\"Monday. A lighthouse, from the lighthouse's side.\"",
+    "\"Tuesday. Somebody's sister's wedding. Lovely. I did not know a soul.\"",
+    "\"Wednesday. Mine, I think. I was carrying a trunk upstairs and it was not heavy.\"",
+    "\"Thursday. Falling. I handed it back at eleven inches.\"",
+    "\"Tonight. Stairs. A great many stairs, and a small hand on the rail.\""
+   ]
+  },
+  "abbott": {
+   "short": "metronome, slowly",
+   "card": "Slow her\nmetronome. Then\nlet it stop.",
+   "done": "It stops on the one. She would want that.",
+   "lie": "Still warm. Your fingers want to do scales.",
+   "temperature": "98.1. A little flat.",
+   "pulse": {
+    "gaps": [
+     0.7,
+     0.62,
+     0.62
+    ],
+    "said": "Three-four time. A slow waltz."
+   },
+   "thanks": "A little color comes into the sheet music.",
+   "drawer": "Practice.\nThen sleep.\nThen practice."
+  },
+  "visitor": {
+   "short": "turn down the bed",
+   "card": "Turn down the\nblanket. They have\nbeen walking.",
+   "done": "Turned down. It is exactly your size.",
+   "lie": "Warm already. It was expecting you.",
+   "temperature": "98.6. That one is yours.",
+   "pulse": {
+    "gaps": [
+     0.92
+    ],
+    "said": "Yours. It is doing very well."
+   },
+   "thanks": "It has your name on it. Sip slowly. Hold still. Think of nothing.",
+   "drawer": "Toothbrush: yours\nSlippers: yours\nHurry: none",
+   "film": "Your own hand. It has held a good many things today."
+  },
+  "lindgren": {
+   "short": "wipe window 3",
+   "card": "Wipe the smear off\nthe third window.\nHe can see it\nfrom here.",
+   "done": "Clear. In bed 8 the pillow unclenches.",
+   "lie": "Still warm. Lower than it looks.",
+   "temperature": "98.6 and 98.6. He asked for two.",
+   "pulse": {
+    "gaps": [
+     0.3,
+     0.95
+    ],
+    "said": "Two at a time. He does nothing by halves."
+   },
+   "thanks": "The ankle sighs. It will stay off ladders. It cannot speak for him.",
+   "drawer": "Eleven inches is\nplenty, if you\ndon't expect it.",
+   "film": "A sprain. The foot looks surprised."
+  },
+  "ivy": {
+   "short": "sit with her",
+   "card": "Sit with her.\nTell her which\nfloor this is.",
+   "done": "You tell her this is the thirty-ninth. It is a while before you get up.",
+   "lie": "Still warm. It is a very big bed, for her.",
+   "temperature": "Warm. It will not say how warm.",
+   "pulse": {
+    "gaps": [
+     0.62
+    ],
+    "said": "Quick and light. It gets to thirty-nine, and stops to look around, and goes on."
+   },
+   "thanks": "",
+   "drawer": "how many are there\nplease dont say\nyou dont know",
+   "film": "Small, and quite all right. One arm is up, as if she had a question.",
+   "bottle": "You tuck it in where her feet would be. After a moment it has moved up a little.",
+   "flowers": "One of them is already lying on the pillow."
+  },
+  "crane": {
+   "short": "glasses in case",
+   "card": "Put his glasses\nin their case. He\nhas seen enough.",
+   "done": "Folded. The doors can watch themselves.",
+   "lie": "Still warm. From here you can see every door.",
+   "temperature": "98.2. He checked it twice on his rounds.",
+   "pulse": {
+    "gaps": [
+     1.08
+    ],
+    "said": "Fifty-five. It walks the whole building once an hour."
+   },
+   "thanks": "Two drops. Then look again. Everything is where he left it.",
+   "drawer": "1:00  all quiet\n2:00  all quiet\n3:00  all quiet\n4:00  a visitor.\nNice face."
+  }
+ }
+}

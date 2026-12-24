@@ -1,0 +1,18 @@
+{
+  "about": "Calls that can be read into the paging microphone: a line in data/voices/hospital_night.json without its page_, and what the card says.",
+  "pages": [
+    ["farrow", "Dr. Farrow, his glasses"],
+    ["quiet", "Quiet, please"],
+    ["lullaby", "The lullaby"],
+    ["amsel", "Dr. Amsel, her mother"],
+    ["cass", "Cass, wherever Cass is"],
+    ["mouse", "A mouse in the corridor"],
+    ["lindqvist", "Mr. Lindqvist, a letter"],
+    ["sandwich", "The egg sandwich"],
+    ["elevator", "The elevator is waiting"],
+    ["dray", "Mr. Dray, a dream"],
+    ["baby", "A new arrival"],
+    ["morning", "Good morning"],
+    ["visitor", "The visitor"]
+  ]
+}

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 840e1c6a076ef52c2c95c5a1b641b063 as cf5a3b5bf6a0fb0520266ec182e9cca8
+; built from d11ff7244e31b8f5619fddc6a491bfac as 99ed5f3d6cd93d74f3b0b8378db6201a
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hospital_hex.tres" id="ext_2"]
@@ -12,6 +12,317 @@
 [ext_resource type="Material" path="res://art/materials/subway_brick.tres" id="ext_9"]
 [ext_resource type="Material" path="res://art/materials/window_frame.tres" id="ext_10"]
 [ext_resource type="PackedScene" path="res://game/core/door.tscn" id="ext_11"]
+[ext_resource type="PackedScene" path="res://game/props/document.tscn" id="ext_12"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_baskets.tscn" id="ext_13"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_bassinet.tscn" id="ext_14"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_bed_blue.tscn" id="ext_15"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_bed_red.tscn" id="ext_16"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_beds.tscn" id="ext_17"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_blocks.tscn" id="ext_18"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_book.tscn" id="ext_19"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_bowl.tscn" id="ext_20"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_cabinet.tscn" id="ext_21"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_chair.tscn" id="ext_22"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_crib.tscn" id="ext_23"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_desk.tscn" id="ext_24"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_frieze.tscn" id="ext_25"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_globe.tscn" id="ext_26"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_goose.tscn" id="ext_27"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_growth.tscn" id="ext_28"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_lollipops.tscn" id="ext_29"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_mobile.tscn" id="ext_30"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_night_light.tscn" id="ext_31"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_partition.tscn" id="ext_32"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_plaster_bench.tscn" id="ext_33"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_play_table.tscn" id="ext_34"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_rocker.tscn" id="ext_35"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_rug.tscn" id="ext_36"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_scale.tscn" id="ext_37"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_shelf.tscn" id="ext_38"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_stand.tscn" id="ext_39"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_stool.tscn" id="ext_40"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_table.tscn" id="ext_41"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_tap.tscn" id="ext_42"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_children_train.tscn" id="ext_43"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_clock.tscn" id="ext_44"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_bin.tscn" id="ext_45"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_booth.tscn" id="ext_46"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_cabinet.tscn" id="ext_47"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_ceiling_card.tscn" id="ext_48"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_chair.tscn" id="ext_49"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_chart.tscn" id="ext_50"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_coats.tscn" id="ext_51"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_couch.tscn" id="ext_52"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_curtain.tscn" id="ext_53"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_desk.tscn" id="ext_54"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_dish.tscn" id="ext_55"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_eyes.tscn" id="ext_56"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_globe.tscn" id="ext_57"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_globe_lamp.tscn" id="ext_58"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_heights.tscn" id="ext_59"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_hook.tscn" id="ext_60"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_jar.tscn" id="ext_61"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_light_box.tscn" id="ext_62"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_mark.tscn" id="ext_63"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_patient_chair.tscn" id="ext_64"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_pipes.tscn" id="ext_65"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_pressure.tscn" id="ext_66"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_radiator.tscn" id="ext_67"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_recorder.tscn" id="ext_68"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_reflexes.tscn" id="ext_69"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_rug.tscn" id="ext_70"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_scale.tscn" id="ext_71"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_shelves.tscn" id="ext_72"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_sink.tscn" id="ext_73"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_skeleton.tscn" id="ext_74"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_step.tscn" id="ext_75"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_stool.tscn" id="ext_76"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_telephone.tscn" id="ext_77"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_consulting_torso.tscn" id="ext_78"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_armchair.tscn" id="ext_79"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_bell.tscn" id="ext_80"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_bench.tscn" id="ext_81"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_booth.tscn" id="ext_82"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_cards.tscn" id="ext_83"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_chair.tscn" id="ext_84"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_chute.tscn" id="ext_85"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_desk.tscn" id="ext_86"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_directory.tscn" id="ext_87"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_easel.tscn" id="ext_88"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_flowers.tscn" id="ext_89"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_form.tscn" id="ext_90"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_fountain.tscn" id="ext_91"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_gurney.tscn" id="ext_92"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_hooks.tscn" id="ext_93"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_lamp.tscn" id="ext_94"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_laylight.tscn" id="ext_95"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_ledger.tscn" id="ext_96"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_letters.tscn" id="ext_97"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_lights.tscn" id="ext_98"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_linen.tscn" id="ext_99"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_lines.tscn" id="ext_100"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_lost.tscn" id="ext_101"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_low_table.tscn" id="ext_102"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_medallion.tscn" id="ext_103"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_pigeonholes.tscn" id="ext_104"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_plant.tscn" id="ext_105"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_plant_low.tscn" id="ext_106"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_polisher.tscn" id="ext_107"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_post.tscn" id="ext_108"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_rolling_place.tscn" id="ext_109"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_rug.tscn" id="ext_110"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_telephone.tscn" id="ext_111"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_typewriter.tscn" id="ext_112"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_umbrellas.tscn" id="ext_113"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_vase.tscn" id="ext_114"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_wheelchair.tscn" id="ext_115"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_front_words.tscn" id="ext_116"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_autoclave.tscn" id="ext_117"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_balance.tscn" id="ext_118"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_bench_blood.tscn" id="ext_119"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_bench_cabbage.tscn" id="ext_120"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_bench_desk.tscn" id="ext_121"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_bench_island_n.tscn" id="ext_122"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_bench_island_s.tscn" id="ext_123"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_bench_microscope.tscn" id="ext_124"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_bench_sink.tscn" id="ext_125"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_bench_still.tscn" id="ext_126"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_blackboard.tscn" id="ext_127"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_blood.tscn" id="ext_128"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_cabbage.tscn" id="ext_129"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_centrifuge.tscn" id="ext_130"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_chroma.tscn" id="ext_131"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_desk_things.tscn" id="ext_132"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_globe.tscn" id="ext_133"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_gooseneck.tscn" id="ext_134"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_heart.tscn" id="ext_135"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_hutch.tscn" id="ext_136"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_icebox.tscn" id="ext_137"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_incubator.tscn" id="ext_138"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_jars.tscn" id="ext_139"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_lamp.tscn" id="ext_140"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_microscope.tscn" id="ext_141"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_reagents.tscn" id="ext_142"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_recorder.tscn" id="ext_143"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_rug.tscn" id="ext_144"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_shelf_a.tscn" id="ext_145"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_shelf_b.tscn" id="ext_146"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_still.tscn" id="ext_147"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_stool.tscn" id="ext_148"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_tap.tscn" id="ext_149"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_lab_words.tscn" id="ext_150"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_armchair.tscn" id="ext_151"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_armchair_throw.tscn" id="ext_152"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_basket.tscn" id="ext_153"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_bunk.tscn" id="ext_154"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_calls.tscn" id="ext_155"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_card_table.tscn" id="ext_156"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_chair.tscn" id="ext_157"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_counter.tscn" id="ext_158"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_crate.tscn" id="ext_159"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_desk.tscn" id="ext_160"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_desk_lamp.tscn" id="ext_161"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_floor_lamp.tscn" id="ext_162"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_footstool.tscn" id="ext_163"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_globe.tscn" id="ext_164"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_hooks.tscn" id="ext_165"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_icebox.tscn" id="ext_166"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_lockers.tscn" id="ext_167"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_master_clock.tscn" id="ext_168"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_notices.tscn" id="ext_169"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_operator_chair.tscn" id="ext_170"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_other_chair.tscn" id="ext_171"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_paging.tscn" id="ext_172"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_radio.tscn" id="ext_173"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_rug.tscn" id="ext_174"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_side_table.tscn" id="ext_175"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_sideboard.tscn" id="ext_176"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_switchboard.tscn" id="ext_177"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_table.tscn" id="ext_178"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_tap.tscn" id="ext_179"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_tray_cart.tscn" id="ext_180"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_night_wastebasket.tscn" id="ext_181"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_bench.tscn" id="ext_182"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_bronze.tscn" id="ext_183"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_carboy.tscn" id="ext_184"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_cards.tscn" id="ext_185"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_case.tscn" id="ext_186"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_chair.tscn" id="ext_187"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_counter.tscn" id="ext_188"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_delivery.tscn" id="ext_189"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_desk.tscn" id="ext_190"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_drawers.tscn" id="ext_191"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_frame.tscn" id="ext_192"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_globe.tscn" id="ext_193"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_gooseneck.tscn" id="ext_194"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_jars.tscn" id="ext_195"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_label.tscn" id="ext_196"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_ladder.tscn" id="ext_197"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_out.tscn" id="ext_198"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_pendant.tscn" id="ext_199"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_radiator.tscn" id="ext_200"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_saucer.tscn" id="ext_201"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_settle.tscn" id="ext_202"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_sink.tscn" id="ext_203"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_stock.tscn" id="ext_204"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_stool.tscn" id="ext_205"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_table.tscn" id="ext_206"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_typewriter.tscn" id="ext_207"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_pharmacy_wall.tscn" id="ext_208"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_print.tscn" id="ext_209"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_sign.tscn" id="ext_210"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_speaker.tscn" id="ext_211"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_basins.tscn" id="ext_212"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_bench.tscn" id="ext_213"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_bucket.tscn" id="ext_214"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_butterfly.tscn" id="ext_215"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_cabinet.tscn" id="ext_216"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_clocks.tscn" id="ext_217"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_gas_machine.tscn" id="ext_218"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_globe.tscn" id="ext_219"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_gown_cupboard.tscn" id="ext_220"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_hamper.tscn" id="ext_221"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_lamp.tscn" id="ext_222"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_lining.tscn" id="ext_223"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_lost_drawers.tscn" id="ext_224"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_partition.tscn" id="ext_225"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_pemberton.tscn" id="ext_226"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_radiator.tscn" id="ext_227"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_record_table.tscn" id="ext_228"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_scrub_sink.tscn" id="ext_229"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_sterilizer.tscn" id="ext_230"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_stool.tscn" id="ext_231"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_stretcher.tscn" id="ext_232"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_swab_board.tscn" id="ext_233"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_table.tscn" id="ext_234"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_surgery_viewer.tscn" id="ext_235"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_bench.tscn" id="ext_236"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_board.tscn" id="ext_237"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_bones.tscn" id="ext_238"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_book.tscn" id="ext_239"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_bracket.tscn" id="ext_240"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_case_listening.tscn" id="ext_241"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_case_looking.tscn" id="ext_242"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_case_sleeping.tscn" id="ext_243"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_ceiling.tscn" id="ext_244"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_chest.tscn" id="ext_245"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_coat.tscn" id="ext_246"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_donate.tscn" id="ext_247"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_frieze_long.tscn" id="ext_248"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_frieze_side.tscn" id="ext_249"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_gasolier.tscn" id="ext_250"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_hanging.tscn" id="ext_251"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_house.tscn" id="ext_252"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_lantern.tscn" id="ext_253"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_letters.tscn" id="ext_254"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_model_eye.tscn" id="ext_255"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_model_flower.tscn" id="ext_256"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_model_heart.tscn" id="ext_257"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_models_table.tscn" id="ext_258"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_moving.tscn" id="ext_259"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_phonograph.tscn" id="ext_260"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_portrait.tscn" id="ext_261"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_rope.tscn" id="ext_262"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_screen.tscn" id="ext_263"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_standings.tscn" id="ext_264"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_table.tscn" id="ext_265"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_tools.tscn" id="ext_266"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_washstand.tscn" id="ext_267"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_theater_wheel.tscn" id="ext_268"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_bed.tscn" id="ext_269"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_blind.tscn" id="ext_270"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_book_cart.tscn" id="ext_271"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_call.tscn" id="ext_272"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_chair.tscn" id="ext_273"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_cupboard.tscn" id="ext_274"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_curtain.tscn" id="ext_275"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_globes.tscn" id="ext_276"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_ivy.tscn" id="ext_277"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_jigsaw.tscn" id="ext_278"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_light_box.tscn" id="ext_279"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_radiator.tscn" id="ext_280"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_screen.tscn" id="ext_281"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_shelf.tscn" id="ext_282"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_sink.tscn" id="ext_283"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_stand_abbott.tscn" id="ext_284"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_stand_crane.tscn" id="ext_285"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_stand_dray.tscn" id="ext_286"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_stand_ivy.tscn" id="ext_287"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_stand_lindgren.tscn" id="ext_288"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_stand_moss.tscn" id="ext_289"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_stand_quill.tscn" id="ext_290"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_stand_renner.tscn" id="ext_291"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_stand_tull.tscn" id="ext_292"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_stand_visitor.tscn" id="ext_293"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_table.tscn" id="ext_294"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_ward_trolley.tscn" id="ext_295"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_aprons.tscn" id="ext_296"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_bench.tscn" id="ext_297"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_booth.tscn" id="ext_298"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_chair.tscn" id="ext_299"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_dark.tscn" id="ext_300"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_desk.tscn" id="ext_301"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_desk_lamp.tscn" id="ext_302"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_files.tscn" id="ext_303"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_globe.tscn" id="ext_304"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_hatch.tscn" id="ext_305"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_lamp.tscn" id="ext_306"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_light_bank.tscn" id="ext_307"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_line.tscn" id="ext_308"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_machine.tscn" id="ext_309"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_quiz.tscn" id="ext_310"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_rack.tscn" id="ext_311"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_reading_desk.tscn" id="ext_312"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_recorder.tscn" id="ext_313"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_shelf.tscn" id="ext_314"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_stand.tscn" id="ext_315"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_stereo.tscn" id="ext_316"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_stool.tscn" id="ext_317"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_transformer.tscn" id="ext_318"]
+[ext_resource type="PackedScene" path="res://game/props/generated/hospital_xray_trays.tscn" id="ext_319"]
+[ext_resource type="PackedScene" path="res://game/stations/magazine_idle_hour.tscn" id="ext_320"]
+[ext_resource type="PackedScene" path="res://game/stations/magazine_slow_supper.tscn" id="ext_321"]
+[ext_resource type="PackedScene" path="res://game/stations/magazine_vantage.tscn" id="ext_322"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(241, 170)
@@ -2881,7 +3192,2876 @@ shape = SubResource("box_155")
 
 [node name="Props" type="Node3D" parent="." unique_id=1279332406]
 
+[node name="FrontMedallion" parent="Props" unique_id=1200090790 instance=ExtResource("ext_103")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.7)
+
+[node name="FrontLines" parent="Props" unique_id=982262380 instance=ExtResource("ext_100")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.7)
+
+[node name="FrontLaylight" parent="Props" unique_id=71165839 instance=ExtResource("ext_95")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 4.7)
+
+[node name="FrontDesk" parent="Props" unique_id=1981731704 instance=ExtResource("ext_86")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.65, 0, 8)
+
+[node name="FrontLetters" parent="Props" unique_id=87976756 instance=ExtResource("ext_97")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.65, 2.62, 8.9)
+text = "HALE MEMORIAL
+HOSPITAL"
+height = 0.3
+second = 0.17
+drop = 0.26
+
+[node name="FrontLampWest" parent="Props" unique_id=1753119774 instance=ExtResource("ext_94")]
+transform = Transform3D(-0.2537579, 0, -0.96726775, 0, 1, 0, 0.96726775, 0, -0.2537579, 3.1869, 1.04, 7.4796)
+
+[node name="FrontLampEast" parent="Props" unique_id=1752468552 instance=ExtResource("ext_94")]
+transform = Transform3D(-0.2537579, 0, 0.96726775, 0, 1, 0, -0.96726775, 0, -0.2537579, 6.1131, 1.04, 7.4796)
+
+[node name="FrontLedger" parent="Props" unique_id=197302596 instance=ExtResource("ext_96")]
+transform = Transform3D(-0.612907, 0, -0.79015505, 0, 1, 0, 0.79015505, 0, -0.612907, 3.5056, 1.04, 6.8023)
+
+[node name="FrontBell" parent="Props" unique_id=1981659600 instance=ExtResource("ext_80")]
+transform = Transform3D(-0.8625136, 0, -0.50603384, 0, 1, 0, 0.50603384, 0, -0.8625136, 3.91, 1.04, 6.3249)
+
+[node name="FrontForm" parent="Props" unique_id=1981814437 instance=ExtResource("ext_90")]
+transform = Transform3D(-0.99488074, 0, -0.10105631, 0, 1, 0, 0.10105631, 0, -0.99488074, 4.5149, 1.04, 6.2068)
+
+[node name="FrontEasel" parent="Props" unique_id=973678875 instance=ExtResource("ext_88")]
+transform = Transform3D(-0.91283417, 0, 0.4083305, 0, 1, 0, -0.4083305, 0, -0.91283417, 5.1911, 1.04, 6.3569)
+
+[node name="FrontTypewriter" parent="Props" unique_id=1335681904 instance=ExtResource("ext_112")]
+transform = Transform3D(-0.6115271, 0, 0.7912235, 0, 1, 0, -0.7912235, 0, -0.6115271, 5.7796, 1.04, 6.8156)
+
+[node name="FrontPigeonholes" parent="Props" unique_id=1669476078 instance=ExtResource("ext_104")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.65, 1.1, 8.9)
+
+[node name="FrontChair" parent="Props" unique_id=971539128 instance=ExtResource("ext_84")]
+transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, 4.4, 0, 7.25)
+
+[node name="FrontLost" parent="Props" unique_id=1982030099 instance=ExtResource("ext_101")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.35, 1, 8.9)
+
+[node name="FrontLabelAdmissions" parent="Props" unique_id=2068786987 instance=ExtResource("ext_116")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.65, 0.915, 6.01)
+text = "ADMISSIONS"
+height = 0.045
+material = "#ece9de r0.3"
+depth = 0.004
+
+[node name="FrontDirectory" parent="Props" unique_id=513072806 instance=ExtResource("ext_87")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.45, 0.85, 8.9)
+
+[node name="FrontPlantDirectory" parent="Props" unique_id=422459557 instance=ExtResource("ext_106")]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -4.85, 0, 8.55)
+
+[node name="FrontPlantHatch" parent="Props" unique_id=672508184 instance=ExtResource("ext_105")]
+transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -2.05, 0, 8.55)
+
+[node name="FrontBooth" parent="Props" unique_id=970620365 instance=ExtResource("ext_82")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 7.42, 0, 1.86)
+
+[node name="FrontTelephone" parent="Props" unique_id=1750849557 instance=ExtResource("ext_111")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 7.82, 1.05, 1.68)
+
+[node name="FrontBoothWord" parent="Props" unique_id=2072000649 instance=ExtResource("ext_116")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 6.965, 2.27, 1.86)
+text = "TELEPHONE"
+height = 0.075
+material = "#ece9de r0.3"
+depth = 0.004
+
+[node name="FrontFountain" parent="Props" unique_id=657963541 instance=ExtResource("ext_91")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0, 1.4)
+
+[node name="FrontUmbrellas" parent="Props" unique_id=1521399384 instance=ExtResource("ext_113")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 0, 1.68)
+
+[node name="FrontWheelchair" parent="Props" unique_id=1575740653 instance=ExtResource("ext_115")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 0, 2.05)
+
+[node name="FrontWheelchairCard" parent="Props" unique_id=170196103 instance=ExtResource("ext_109")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 1.5, 1.4)
+text = "PLEASE TAKE ONE
+AND BRING IT BACK"
+height = 0.032
+
+[node name="FrontPlantEast" parent="Props" unique_id=1386851709 instance=ExtResource("ext_105")]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 6.35, 0, 1.8)
+
+[node name="FrontBench1" parent="Props" unique_id=1953787362 instance=ExtResource("ext_81")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.85, 0, 1.72)
+
+[node name="FrontBench2" parent="Props" unique_id=1953787363 instance=ExtResource("ext_81")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 0, 1.72)
+
+[node name="FrontRug" parent="Props" unique_id=450519807 instance=ExtResource("ext_110")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 0, 3.15)
+
+[node name="FrontLowTable" parent="Props" unique_id=864822507 instance=ExtResource("ext_102")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 0, 2.95)
+
+[node name="FrontArmchair1" parent="Props" unique_id=171080713 instance=ExtResource("ext_79")]
+transform = Transform3D(-0.99026805, 0, 0.13917318, 0, 1, 0, -0.13917318, 0, -0.99026805, -4.45, 0, 4.15)
+
+[node name="FrontArmchair2" parent="Props" unique_id=171080714 instance=ExtResource("ext_79")]
+transform = Transform3D(-0.99026805, 0, -0.13917312, 0, 1, 0, 0.13917312, 0, -0.99026805, -3.05, 0, 4.15)
+
+[node name="FrontMagazineVantage" parent="Props" unique_id=507946019 instance=ExtResource("ext_322")]
+transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, -4.02, 0.46, 2.85)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+wants_mouse = true
+hint = "[A] [D]  Turn pages      [Esc]  Put down"
+event_name = &"item_read"
+prompt = "Read magazine"
+
+[node name="FrontMagazineIdle" parent="Props" unique_id=2000569627 instance=ExtResource("ext_320")]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, -3.72, 0.46, 3.2)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+wants_mouse = true
+hint = "[A] [D]  Turn pages      [Esc]  Put down"
+event_name = &"item_read"
+prompt = "Read magazine"
+
+[node name="FrontMagazineSupper" parent="Props" unique_id=1483578492 instance=ExtResource("ext_321")]
+transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, -3.42, 0.46, 2.98)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+wants_mouse = true
+hint = "[A] [D]  Turn pages      [Esc]  Put down"
+event_name = &"item_read"
+prompt = "Read magazine"
+
+[node name="FrontVase" parent="Props" unique_id=1982374208 instance=ExtResource("ext_114")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0.46, 2.68)
+
+[node name="FrontVaseDesk" parent="Props" unique_id=809388007 instance=ExtResource("ext_114")]
+transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 5.8861, 1.04, 7.2254)
+
+[node name="FrontFlowers" parent="Props" unique_id=1197229491 instance=ExtResource("ext_89")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.75, 0, 4)
+
+[node name="FrontCards" parent="Props" unique_id=971305918 instance=ExtResource("ext_83")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.37, 0.94, 4.72)
+
+[node name="FrontPost" parent="Props" unique_id=1982173847 instance=ExtResource("ext_108")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.37, 0.94, 3.28)
+
+[node name="FrontFlowersWord" parent="Props" unique_id=47154031 instance=ExtResource("ext_116")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.92, 2.6, 4)
+text = "FLOWERS"
+height = 0.17
+depth = 0.02
+
+[node name="FrontSignWard" parent="Props" unique_id=939130448 instance=ExtResource("ext_210")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 2.62, 6.2)
+
+[node name="FrontSignNight" parent="Props" unique_id=916136188 instance=ExtResource("ext_210")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 2.38, 2.15)
+text = "NIGHT STAFF"
+height = 0.07
+
+[node name="FrontSignConsulting" parent="Props" unique_id=1570758344 instance=ExtResource("ext_210")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 7.9, 2.66, 3.8)
+text = "CONSULTING
+LABORATORY"
+height = 0.07
+
+[node name="FrontSignXray" parent="Props" unique_id=939184358 instance=ExtResource("ext_210")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 7.9, 2.38, 7.6)
+text = "X-RAY"
+
+[node name="FrontSignPharmacy" parent="Props" unique_id=84840695 instance=ExtResource("ext_210")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.8, 2.38, 8.9)
+text = "PHARMACY"
+height = 0.07
+
+[node name="FrontSignDispensary" parent="Props" unique_id=938161444 instance=ExtResource("ext_210")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2.66, 8.9)
+text = "DISPENSARY"
+
+[node name="FrontSignElevator" parent="Props" unique_id=465182884 instance=ExtResource("ext_210")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.72, 1.4)
+text = "ELEVATOR"
+height = 0.07
+
+[node name="FrontClock" parent="Props" unique_id=971697917 instance=ExtResource("ext_44")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.35, 2.5, 8.9)
+
+[node name="FrontSpeaker" parent="Props" unique_id=950341756 instance=ExtResource("ext_211")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7, 2.9, 8.9)
+
+[node name="FrontChute" parent="Props" unique_id=971561258 instance=ExtResource("ext_85")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.5, 0, -5.1)
+
+[node name="FrontLinen" parent="Props" unique_id=982262375 instance=ExtResource("ext_99")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 7.6, 0, -5.58)
+
+[node name="FrontGurney" parent="Props" unique_id=21111115 instance=ExtResource("ext_92")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 0, -5.45)
+
+[node name="FrontHooks" parent="Props" unique_id=977735605 instance=ExtResource("ext_93")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.1, 0, -8.25)
+
+[node name="FrontPolisher" parent="Props" unique_id=1282454423 instance=ExtResource("ext_107")]
+transform = Transform3D(-0.57357633, 0, -0.8191521, 0, 1, 0, 0.8191521, 0, -0.57357633, 7.5, 0, -8.45)
+
+[node name="FrontSignSurgery" parent="Props" unique_id=1737406419 instance=ExtResource("ext_210")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.1, 2.38, -7)
+text = "SURGERY"
+height = 0.07
+
+[node name="FrontSignLab" parent="Props" unique_id=679199121 instance=ExtResource("ext_210")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 7.9, 2.38, -7)
+text = "LABORATORY"
+height = 0.07
+
+[node name="FrontSignChildren" parent="Props" unique_id=401525931 instance=ExtResource("ext_210")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.66, -8.9)
+text = "CHILDREN"
+
+[node name="FrontSignWayOut" parent="Props" unique_id=511074091 instance=ExtResource("ext_210")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.1, 2, -5.1)
+text = "LOBBY, BY THE
+LABORATORY"
+hand = "left"
+height = 0.05
+
+[node name="FrontClockPassage" parent="Props" unique_id=1484500353 instance=ExtResource("ext_44")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.5, 2.5, -5.1)
+
+[node name="FrontSpeakerPassage" parent="Props" unique_id=1930381856 instance=ExtResource("ext_211")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.1, 2.9, -5.7)
+
+[node name="FrontGlobe1" parent="Props" unique_id=10316875 instance=ExtResource("ext_98")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.65, 3.5, 6.9)
+
+[node name="FrontGlobe2" parent="Props" unique_id=10316876 instance=ExtResource("ext_98")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 3.5, 2.9)
+
+[node name="FrontGlobe3" parent="Props" unique_id=10316877 instance=ExtResource("ext_98")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 3.5, 3)
+
+[node name="FrontGlobe4" parent="Props" unique_id=10316878 instance=ExtResource("ext_98")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 3.5, 6.6)
+
+[node name="FrontGlobe5" parent="Props" unique_id=10316879 instance=ExtResource("ext_98")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.5, -7)
+
+[node name="NightSwitchboard" parent="Props" unique_id=818174428 instance=ExtResource("ext_177")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3, 0, -2.47)
+
+[node name="NightOperatorChair" parent="Props" unique_id=1497621621 instance=ExtResource("ext_170")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.3, 0, -1.62)
+
+[node name="NightPaging" parent="Props" unique_id=1843958552 instance=ExtResource("ext_172")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.72, 0, -2.63)
+
+[node name="NightCalls" parent="Props" unique_id=300767153 instance=ExtResource("ext_155")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.35, 1.72, -2.9)
+
+[node name="NightDesk" parent="Props" unique_id=1440810441 instance=ExtResource("ext_160")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.35, 0, -2.5)
+
+[node name="NightDeskLamp" parent="Props" unique_id=1195121203 instance=ExtResource("ext_161")]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, -12.97, 0.79, -2.7)
+bulb = [0.0, 0.37, 0.1]
+size = 0.036
+energy = 0.8
+reach = 3.6
+
+[node name="NightDeskChair" parent="Props" unique_id=773859120 instance=ExtResource("ext_157")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.37, 0, -1.68)
+
+[node name="NightWastebasket" parent="Props" unique_id=101771200 instance=ExtResource("ext_181")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.42, 0, -2.65)
+
+[node name="NightLockers" parent="Props" unique_id=393399861 instance=ExtResource("ext_167")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.34, 0, -1.2)
+doors = [["locker", -0.645, 1.436, 0.236, 0.41, 0.876, "left"], ["locker", -0.215, 1.436, 0.236, 0.41, 0.876, "left"], ["locker", 0.215, 1.436, 0.236, 0.41, 0.876, "left"], ["locker", 0.645, 1.436, 0.236, 0.41, 0.876, "left"], ["locker", -0.645, 0.536, 0.236, 0.41, 0.876, "left"], ["locker", -0.215, 0.536, 0.236, 0.41, 0.876, "left"], ["locker", 0.215, 0.536, 0.236, 0.41, 0.876, "left"], ["locker", 0.645, 0.536, 0.236, 0.41, 0.876, "left"]]
+paint = "#e4dcc4 r0.35"
+
+[node name="NightMasterClock" parent="Props" unique_id=1939978298 instance=ExtResource("ext_168")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.27, 0, 0.62)
+
+[node name="NightCounter" parent="Props" unique_id=1676560322 instance=ExtResource("ext_158")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.82, 0, 2.59)
+doors = [["cupboard", -0.985, 0.5, 0.3, 0.63, 0.75, "left"], ["cupboard", -0.33, 0.5, 0.3, 0.63, 0.75, "right"], ["cupboard", 0.33, 0.5, 0.3, 0.63, 0.75, "left"], ["cupboard", 0.985, 0.5, 0.3, 0.63, 0.75, "right"]]
+
+[node name="NightTap" parent="Props" unique_id=889656615 instance=ExtResource("ext_179")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10.89, 0, 2.57)
+spout = Vector3(0, 1.1, 0)
+fall = 0.34
+
+[node name="NightIcebox" parent="Props" unique_id=1572303196 instance=ExtResource("ext_166")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10.08, 0, 2.59)
+doors = [["icebox", 0.0, 0.635, 0.29, 0.66, 0.97, "left"], ["ice chest", 0.0, 1.365, 0.29, 0.66, 0.38, "left"]]
+shelves = [["rice_pudding", -0.14, 0.494, 0.08], ["spinach", 0.05, 0.494, 0.09], ["lunch", 0.16, 0.834, 0.06]]
+
+[node name="NightTrayCart" parent="Props" unique_id=1258949388 instance=ExtResource("ext_180")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15.3, 0, 2.63)
+
+[node name="NightTable" parent="Props" unique_id=320916906 instance=ExtResource("ext_178")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.35, 0, 0.5)
+
+[node name="NightTableChair1" parent="Props" unique_id=265124354 instance=ExtResource("ext_157")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.3, 0, 0.5)
+
+[node name="NightTableChair2" parent="Props" unique_id=265124355 instance=ExtResource("ext_157")]
+transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -12.4, 0, 0.55)
+
+[node name="NightRug" parent="Props" unique_id=889655088 instance=ExtResource("ext_174")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.2, 0, 0.55)
+
+[node name="NightArmchair1" parent="Props" unique_id=1914030330 instance=ExtResource("ext_152")]
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, -19.15, 0, 0.95)
+
+[node name="NightArmchair2" parent="Props" unique_id=1914030331 instance=ExtResource("ext_151")]
+transform = Transform3D(-0.1736482, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, -0.1736482, -17.05, 0, 0.72)
+
+[node name="NightFootstool" parent="Props" unique_id=908869035 instance=ExtResource("ext_163")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.2, 0, 1.05)
+
+[node name="NightSideTable" parent="Props" unique_id=586769711 instance=ExtResource("ext_175")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.35, 0, 0.15)
+
+[node name="NightFloorLamp" parent="Props" unique_id=1704243310 instance=ExtResource("ext_162")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.75, 0, -0.05)
+bulb = [0.0, 1.47, 0.0]
+size = 0.045
+energy = 1.0
+reach = 4.6
+
+[node name="NightBasket" parent="Props" unique_id=1296496188 instance=ExtResource("ext_153")]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -17.55, 0, 0.13)
+
+[node name="NightCardTable" parent="Props" unique_id=746444804 instance=ExtResource("ext_156")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.72, 0, -1.35)
+
+[node name="NightOtherChair" parent="Props" unique_id=1748694347 instance=ExtResource("ext_171")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.4, 0, -1.35)
+
+[node name="NightCardChair" parent="Props" unique_id=726534531 instance=ExtResource("ext_157")]
+transform = Transform3D(0.10452842, 0, -0.9945219, 0, 1, 0, 0.9945219, 0, 0.10452842, -17.95, 0, -1.3)
+
+[node name="NightBunk" parent="Props" unique_id=1440755826 instance=ExtResource("ext_154")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.55, 0, 2.44)
+
+[node name="NightCrate" parent="Props" unique_id=301366353 instance=ExtResource("ext_159")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -17.33, 0, 2.68)
+
+[node name="NightSideboard" parent="Props" unique_id=603874831 instance=ExtResource("ext_176")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.2, 0, -2.68)
+
+[node name="NightRadio" parent="Props" unique_id=318547153 instance=ExtResource("ext_173")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.83, -2.7)
+
+[node name="NightNotices" parent="Props" unique_id=848938327 instance=ExtResource("ext_169")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.05, 1.3, -2.9)
+
+[node name="NightHooks" parent="Props" unique_id=307203110 instance=ExtResource("ext_165")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1, 1.7, -2.45)
+
+[node name="NightGlobe1" parent="Props" unique_id=1505064668 instance=ExtResource("ext_164")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 0, 0.5)
+
+[node name="NightGlobe2" parent="Props" unique_id=1505064669 instance=ExtResource("ext_164")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.6, 0, -0.2)
+
+[node name="NightGlobe3" parent="Props" unique_id=1505064670 instance=ExtResource("ext_164")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.6, 0, 0.2)
+
+[node name="NightDocPeg" parent="Props" unique_id=1390765460 instance=ExtResource("ext_12")]
+transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.99026805, -10.83, 0.786, -2.33)
+text = "hospital_night/peg"
+
+[node name="NightDocReport" parent="Props" unique_id=1630115092 instance=ExtResource("ext_12")]
+transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.9961947, -13.68, 0.79, -2.38)
+text = "hospital_night/report"
+
+[node name="NightDocCards" parent="Props" unique_id=552068773 instance=ExtResource("ext_12")]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, -18.42, 0.733, -1.65)
+text = "hospital_night/cards"
+
+[node name="NightDocCardsRules" parent="Props" unique_id=1387835472 instance=ExtResource("ext_12")]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -19.38, 0.5455, 0.03)
+text = "hospital_night/cards_rules"
+
+[node name="NightDocRota" parent="Props" unique_id=798186862 instance=ExtResource("ext_12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.36, 1.76, -2.864)
+text = "hospital_night/rota"
+standing = true
+
+[node name="NightDocChoir" parent="Props" unique_id=552317229 instance=ExtResource("ext_12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.05, 1.78, -2.864)
+text = "hospital_night/choir"
+standing = true
+
+[node name="NightDocSnack" parent="Props" unique_id=571492136 instance=ExtResource("ext_12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.8, 1.6, -2.864)
+text = "hospital_night/snack"
+standing = true
+
+[node name="NightDocCrossword" parent="Props" unique_id=1992664990 instance=ExtResource("ext_12")]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -11.68, 0.757, 0.68)
+text = "hospital_night/crossword"
+
+[node name="NightDocTrays" parent="Props" unique_id=572822539 instance=ExtResource("ext_12")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15.95, 1.5, 2.895)
+text = "hospital_night/trays"
+standing = true
+
+[node name="NightDocIcebox" parent="Props" unique_id=1275115154 instance=ExtResource("ext_12")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10.03, 1.36, 2.28)
+text = "hospital_night/icebox"
+standing = true
+
+[node name="NightDocCoffee" parent="Props" unique_id=1054573792 instance=ExtResource("ext_12")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.72, 1.24, 2.883)
+text = "hospital_night/coffee"
+standing = true
+
+[node name="NightDocMasterClock" parent="Props" unique_id=695512880 instance=ExtResource("ext_12")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.15, 1, 0.485)
+text = "hospital_night/master_clock"
+standing = true
+
+[node name="NightDocBunk" parent="Props" unique_id=797618216 instance=ExtResource("ext_12")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.2, 1.345, 2.44)
+text = "hospital_night/bunk"
+
+[node name="NightDocBunkCard" parent="Props" unique_id=1482485058 instance=ExtResource("ext_12")]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, -18.02, 1.345, 2.7)
+text = "hospital_night/bunk_card"
+
+[node name="NightDocLockerCass" parent="Props" unique_id=2053203970 instance=ExtResource("ext_12")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.13, 1.42, -1.845)
+text = "hospital_night/locker_cass"
+standing = true
+
+[node name="NightDocLockerPeg" parent="Props" unique_id=452684148 instance=ExtResource("ext_12")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.13, 1.42, -1.415)
+text = "hospital_night/locker_peg"
+standing = true
+
+[node name="NightDocLockerPike" parent="Props" unique_id=2053679585 instance=ExtResource("ext_12")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.13, 1.42, -0.985)
+text = "hospital_night/locker_pike"
+standing = true
+
+[node name="NightDocLockerLindqvist" parent="Props" unique_id=452598710 instance=ExtResource("ext_12")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.13, 1.42, -0.555)
+text = "hospital_night/locker_lindqvist"
+standing = true
+
+[node name="NightDocLockerBell" parent="Props" unique_id=2053172151 instance=ExtResource("ext_12")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.13, 0.52, -1.845)
+text = "hospital_night/locker_bell"
+standing = true
+
+[node name="NightDocLockerVale" parent="Props" unique_id=2053886528 instance=ExtResource("ext_12")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.13, 0.52, -1.415)
+text = "hospital_night/locker_vale"
+standing = true
+
+[node name="NightDocLockerAmsel" parent="Props" unique_id=1181796970 instance=ExtResource("ext_12")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.13, 0.52, -0.985)
+text = "hospital_night/locker_amsel"
+standing = true
+
+[node name="NightDocLockerFarrow" parent="Props" unique_id=526018697 instance=ExtResource("ext_12")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.13, 0.52, -0.555)
+text = "hospital_night/locker_farrow"
+standing = true
+
+[node name="NightMagazine" parent="Props" unique_id=1158291982 instance=ExtResource("ext_320")]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, -17.62, 0.832, -2.66)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+wants_mouse = true
+hint = "[A] [D]  Turn pages      [Esc]  Put down"
+event_name = &"item_read"
+prompt = "Read magazine"
+
+[node name="NightSpeaker" parent="Props" unique_id=884895021 instance=ExtResource("ext_211")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14, 2.9, 2.9)
+
+[node name="NightClock" parent="Props" unique_id=301165422 instance=ExtResource("ext_44")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.82, 2.55, 2.9)
+
+[node name="NightSignLobby" parent="Props" unique_id=509440299 instance=ExtResource("ext_210")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1, 2.42, 2.15)
+text = "LOBBY"
+
+[node name="NightSignWard" parent="Props" unique_id=926871841 instance=ExtResource("ext_210")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14, 2.42, 2.9)
+text = "WARD
+QUIETLY"
+
+[node name="NightSignTheater" parent="Props" unique_id=53602016 instance=ExtResource("ext_210")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2.42, -2.9)
+text = "OLD THEATER"
+
+[node name="WardTable" parent="Props" unique_id=1332419262 instance=ExtResource("ext_294")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14, 0, 9)
+
+[node name="WardBed1" parent="Props" unique_id=885712242 instance=ExtResource("ext_269")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.76, 0, 3.72)
+
+[node name="WardStand1" parent="Props" unique_id=1003526049 instance=ExtResource("ext_290")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.58, 0, 4.45)
+
+[node name="WardCall1" parent="Props" unique_id=1312269443 instance=ExtResource("ext_272")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 1.62, 3.34)
+
+[node name="WardBed2" parent="Props" unique_id=885712243 instance=ExtResource("ext_269")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.76, 0, 6)
+bed = 2
+
+[node name="WardStand2" parent="Props" unique_id=1003526050 instance=ExtResource("ext_291")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.58, 0, 6.73)
+bed = 2
+
+[node name="WardCall2" parent="Props" unique_id=1312269444 instance=ExtResource("ext_272")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 1.62, 6)
+bed = 2
+
+[node name="WardBed3" parent="Props" unique_id=885712244 instance=ExtResource("ext_269")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.76, 0, 8.8)
+bed = 3
+
+[node name="WardStand3" parent="Props" unique_id=1003526051 instance=ExtResource("ext_292")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.58, 0, 9.53)
+bed = 3
+
+[node name="WardCall3" parent="Props" unique_id=1312269445 instance=ExtResource("ext_272")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 1.62, 8.8)
+bed = 3
+
+[node name="WardBed4" parent="Props" unique_id=885712245 instance=ExtResource("ext_269")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.76, 0, 11.6)
+bed = 4
+
+[node name="WardStand4" parent="Props" unique_id=1003526052 instance=ExtResource("ext_289")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.58, 0, 12.33)
+bed = 4
+
+[node name="WardCall4" parent="Props" unique_id=1312269446 instance=ExtResource("ext_272")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 1.62, 11.6)
+bed = 4
+
+[node name="WardBed5" parent="Props" unique_id=885712246 instance=ExtResource("ext_269")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.76, 0, 14.28)
+bed = 5
+
+[node name="WardStand5" parent="Props" unique_id=1003526053 instance=ExtResource("ext_286")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.58, 0, 13.55)
+bed = 5
+
+[node name="WardCall5" parent="Props" unique_id=1312269447 instance=ExtResource("ext_272")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 1.62, 14.42)
+bed = 5
+
+[node name="WardBed6" parent="Props" unique_id=885712247 instance=ExtResource("ext_269")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -9.19, 0, 3.68)
+bed = 6
+
+[node name="WardStand6" parent="Props" unique_id=1003526054 instance=ExtResource("ext_284")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.37, 0, 4.41)
+bed = 6
+
+[node name="WardCall6" parent="Props" unique_id=1312269448 instance=ExtResource("ext_272")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1, 1.62, 3.68)
+bed = 6
+
+[node name="WardBed7" parent="Props" unique_id=885712248 instance=ExtResource("ext_269")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -9.19, 0, 8.18)
+bed = 7
+
+[node name="WardStand7" parent="Props" unique_id=1003526055 instance=ExtResource("ext_293")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.37, 0, 7.45)
+bed = 7
+
+[node name="WardCall7" parent="Props" unique_id=1312269449 instance=ExtResource("ext_272")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1, 1.62, 8.18)
+bed = 7
+
+[node name="WardBed8" parent="Props" unique_id=885712249 instance=ExtResource("ext_269")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -9.19, 0, 10.24)
+bed = 8
+
+[node name="WardStand8" parent="Props" unique_id=1003526056 instance=ExtResource("ext_288")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.37, 0, 9.51)
+bed = 8
+
+[node name="WardCall8" parent="Props" unique_id=1312269450 instance=ExtResource("ext_272")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1, 1.62, 10.24)
+bed = 8
+
+[node name="WardBed9" parent="Props" unique_id=885712250 instance=ExtResource("ext_269")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -9.19, 0, 12.3)
+bed = 9
+
+[node name="WardStand9" parent="Props" unique_id=1003526057 instance=ExtResource("ext_287")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.37, 0, 11.57)
+bed = 9
+
+[node name="WardCall9" parent="Props" unique_id=1312269451 instance=ExtResource("ext_272")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1, 1.62, 12.3)
+bed = 9
+
+[node name="WardBed10" parent="Props" unique_id=1311216610 instance=ExtResource("ext_269")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -9.19, 0, 14.3)
+bed = 10
+
+[node name="WardStand10" parent="Props" unique_id=904104945 instance=ExtResource("ext_285")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.37, 0, 13.57)
+bed = 10
+
+[node name="WardCall10" parent="Props" unique_id=355218707 instance=ExtResource("ext_272")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1, 1.62, 14.3)
+bed = 10
+
+[node name="WardCurtain5" parent="Props" unique_id=591761345 instance=ExtResource("ext_275")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.76, 0, 14.28)
+left = -0.56
+right = 1.12
+without = "left"
+
+[node name="WardCurtain7" parent="Props" unique_id=591761347 instance=ExtResource("ext_275")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -9.19, 0, 8.18)
+left = -1.02
+right = 0.72
+
+[node name="WardCurtain10" parent="Props" unique_id=200771469 instance=ExtResource("ext_275")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -9.19, 0, 14.3)
+left = -1.02
+right = 0.5
+without = "right"
+
+[node name="WardIvy" parent="Props" unique_id=1718804782 instance=ExtResource("ext_277")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1, 1.72, 11.42)
+
+[node name="WardChairNurse" parent="Props" unique_id=1195052586 instance=ExtResource("ext_273")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.15, 0, 9)
+
+[node name="WardChairIvy" parent="Props" unique_id=304776533 instance=ExtResource("ext_273")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.35, 0, 11.5)
+
+[node name="WardChair2" parent="Props" unique_id=363123727 instance=ExtResource("ext_273")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.35, 0, 7.1)
+
+[node name="WardChair3" parent="Props" unique_id=363123728 instance=ExtResource("ext_273")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.35, 0, 9.95)
+
+[node name="WardChair4" parent="Props" unique_id=363123729 instance=ExtResource("ext_273")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.35, 0, 12.8)
+
+[node name="WardChair1" parent="Props" unique_id=363123726 instance=ExtResource("ext_273")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18, 0, 4.82)
+
+[node name="WardJigsaw" parent="Props" unique_id=638483419 instance=ExtResource("ext_278")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2, 0, 13.3)
+
+[node name="WardChairJ1" parent="Props" unique_id=1245665592 instance=ExtResource("ext_273")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.2, 0, 14.08)
+
+[node name="WardChairJ2" parent="Props" unique_id=1245665593 instance=ExtResource("ext_273")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.2, 0, 13.3)
+
+[node name="WardCupboard" parent="Props" unique_id=492638566 instance=ExtResource("ext_274")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.05, 0, 3.34)
+
+[node name="WardLinenList" parent="Props" unique_id=993426600 instance=ExtResource("ext_12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.05, 1.5, 3.112)
+text = "hospital_ward/linen"
+standing = true
+fixed = true
+
+[node name="WardSink" parent="Props" unique_id=886327915 instance=ExtResource("ext_283")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.85, 0, 3.35)
+
+[node name="WardShelf" parent="Props" unique_id=1331488168 instance=ExtResource("ext_282")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.85, 1.5, 3.1)
+
+[node name="WardLightBox" parent="Props" unique_id=996348759 instance=ExtResource("ext_279")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 1.55, 3.1)
+
+[node name="WardTrolley" parent="Props" unique_id=2133843649 instance=ExtResource("ext_295")]
+transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, -12.1, 0, 11.2)
+title = "the medicine trolley"
+mints = true
+
+[node name="WardScreen" parent="Props" unique_id=983966614 instance=ExtResource("ext_281")]
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, -16.3, 0, 11)
+title = "the screen"
+size = Vector3(1.56, 1.72, 0.3)
+
+[node name="WardBookCart" parent="Props" unique_id=1634952011 instance=ExtResource("ext_271")]
+transform = Transform3D(0.34202015, 0, -0.9396926, 0, 1, 0, 0.9396926, 0, 0.34202015, -16, 0, 6.6)
+title = "the library cart"
+size = Vector3(0.8, 1, 0.42)
+books = true
+
+[node name="WardGlobes" parent="Props" unique_id=524904114 instance=ExtResource("ext_276")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 9)
+
+[node name="WardLog" parent="Props" unique_id=1718807800 instance=ExtResource("ext_12")]
+transform = Transform3D(-0.24192187, 0, 0.9702957, 0, 1, 0, -0.9702957, 0, -0.24192187, -14.28, 0.768, 9.28)
+text = "hospital_ward/log"
+
+[node name="WardSpeaker" parent="Props" unique_id=751849281 instance=ExtResource("ext_211")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 2.95, 3.1)
+
+[node name="WardClock" parent="Props" unique_id=1312667778 instance=ExtResource("ext_44")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.2, 2.6, 14.85)
+
+[node name="WardSignLobby" parent="Props" unique_id=1651517503 instance=ExtResource("ext_210")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1, 2.72, 6.2)
+text = "ADMISSIONS"
+
+[node name="WardSignNight" parent="Props" unique_id=1653679361 instance=ExtResource("ext_210")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 2.42, 3.1)
+text = "NIGHT STAFF"
+
+[node name="WardBlindW1" parent="Props" unique_id=120391431 instance=ExtResource("ext_270")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 0, 4.6)
+
+[node name="WardBlindW2" parent="Props" unique_id=120391432 instance=ExtResource("ext_270")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 0, 7.4)
+
+[node name="WardBlindW3" parent="Props" unique_id=120391433 instance=ExtResource("ext_270")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 0, 10.2)
+smear = true
+
+[node name="WardBlindW4" parent="Props" unique_id=120391434 instance=ExtResource("ext_270")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 0, 13)
+
+[node name="WardBlindS1" parent="Props" unique_id=120391299 instance=ExtResource("ext_270")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.4, 0, 14.85)
+
+[node name="WardBlindS2" parent="Props" unique_id=120391300 instance=ExtResource("ext_270")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15.6, 0, 14.85)
+
+[node name="WardBlindS3" parent="Props" unique_id=120391301 instance=ExtResource("ext_270")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.8, 0, 14.85)
+
+[node name="WardBlindS4" parent="Props" unique_id=120391302 instance=ExtResource("ext_270")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10, 0, 14.85)
+
+[node name="WardRadiator1" parent="Props" unique_id=449546333 instance=ExtResource("ext_280")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.71, 0, 7.72)
+
+[node name="WardRadiator2" parent="Props" unique_id=449546334 instance=ExtResource("ext_280")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.71, 0, 10.52)
+
+[node name="WardRadiator3" parent="Props" unique_id=449546335 instance=ExtResource("ext_280")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15.9, 0, 14.71)
+
+[node name="WardRadiator4" parent="Props" unique_id=449546336 instance=ExtResource("ext_280")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.4, 0, 14.71)
+
+[node name="ChildrenFrieze" parent="Props" unique_id=606896086 instance=ExtResource("ext_25")]
+
+[node name="ChildrenTable" parent="Props" unique_id=1726332153 instance=ExtResource("ext_41")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.55, 0, -11.85)
+
+[node name="ChildrenBeds" parent="Props" unique_id=1678552207 instance=ExtResource("ext_17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.35, 0, -9.53)
+
+[node name="ChildrenPlaster" parent="Props" unique_id=486192780 instance=ExtResource("ext_33")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.46, 0, -13.45)
+
+[node name="ChildrenTap" parent="Props" unique_id=1222239414 instance=ExtResource("ext_42")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.46, 0, -12.87)
+spout = Vector3(0, 1.06, 0)
+fall = 0.17
+
+[node name="ChildrenGrowth" parent="Props" unique_id=646266508 instance=ExtResource("ext_28")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.11, 0, -11.15)
+
+[node name="ChildrenStand" parent="Props" unique_id=1725828011 instance=ExtResource("ext_39")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 0, -14.5)
+
+[node name="ChildrenBowl" parent="Props" unique_id=1678563717 instance=ExtResource("ext_20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 0.705, -14.5)
+
+[node name="ChildrenBed1" parent="Props" unique_id=1678552141 instance=ExtResource("ext_15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.85, 0, -14.08)
+
+[node name="ChildrenBed2" parent="Props" unique_id=1678552142 instance=ExtResource("ext_16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.95, 0, -14.08)
+
+[node name="ChildrenRug" parent="Props" unique_id=1222237887 instance=ExtResource("ext_36")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.65, 0, -12.2)
+
+[node name="ChildrenPlayTable" parent="Props" unique_id=1379665391 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.65, 0, -12.2)
+
+[node name="ChildrenTrain" parent="Props" unique_id=1726941903 instance=ExtResource("ext_43")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.65, 0.504, -12.2)
+
+[node name="ChildrenBlocks" parent="Props" unique_id=443451951 instance=ExtResource("ext_18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.65, 0.504, -12.2)
+
+[node name="ChildrenStool1" parent="Props" unique_id=1118254035 instance=ExtResource("ext_40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.62, 0, -12.2)
+
+[node name="ChildrenStool2" parent="Props" unique_id=1118254036 instance=ExtResource("ext_40")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.65, 0, -11.95)
+
+[node name="ChildrenGoose" parent="Props" unique_id=1711432686 instance=ExtResource("ext_27")]
+transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, 12.75, 0, -13.95)
+
+[node name="ChildrenShelf" parent="Props" unique_id=1725401059 instance=ExtResource("ext_38")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.45, 0, -14.6)
+
+[node name="ChildrenBook" parent="Props" unique_id=1678563452 instance=ExtResource("ext_19")]
+transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, 14.4, 0.85, -14.57)
+
+[node name="ChildrenDesk" parent="Props" unique_id=1678624568 instance=ExtResource("ext_24")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.35, 0, -9.5)
+
+[node name="ChildrenChair" parent="Props" unique_id=1706421880 instance=ExtResource("ext_22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.45, 0, -10.15)
+
+[node name="ChildrenLollipops" parent="Props" unique_id=1996603599 instance=ExtResource("ext_29")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.94, 0.755, -9.42)
+
+[node name="ChildrenNote" parent="Props" unique_id=1678994855 instance=ExtResource("ext_12")]
+transform = Transform3D(-0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, -0.9975641, 14.45, 0.76, -9.6)
+text = "hospital_children/bell"
+
+[node name="ChildrenPartition" parent="Props" unique_id=1038264811 instance=ExtResource("ext_32")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.55, 0, -12.72)
+
+[node name="ChildrenRules" parent="Props" unique_id=1724689724 instance=ExtResource("ext_12")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15.5, 1.5, -11.13)
+text = "hospital_children/rules"
+standing = true
+fixed = true
+
+[node name="ChildrenBassinet1" parent="Props" unique_id=699807003 instance=ExtResource("ext_14")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.2, 0, -14.1)
+newborn = "lamb"
+
+[node name="ChildrenBassinet2" parent="Props" unique_id=699807004 instance=ExtResource("ext_14")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.2, 0, -13.05)
+newborn = "hedgehog"
+
+[node name="ChildrenBassinet3" parent="Props" unique_id=699807005 instance=ExtResource("ext_14")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.2, 0, -12)
+newborn = "whale"
+
+[node name="ChildrenBassinet4" parent="Props" unique_id=699807006 instance=ExtResource("ext_14")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.2, 0, -11.05)
+newborn = "mouse"
+
+[node name="ChildrenCabinet" parent="Props" unique_id=447309063 instance=ExtResource("ext_21")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17, 0, -9.36)
+
+[node name="ChildrenScale" parent="Props" unique_id=1725217017 instance=ExtResource("ext_37")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16.95, 0.85, -9.36)
+
+[node name="ChildrenRocker" parent="Props" unique_id=1072753271 instance=ExtResource("ext_35")]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 19, 0, -10)
+
+[node name="ChildrenCrib" parent="Props" unique_id=1678602449 instance=ExtResource("ext_23")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.4, 0, -12)
+
+[node name="ChildrenMobile" parent="Props" unique_id=877038409 instance=ExtResource("ext_30")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 3.5, -12)
+
+[node name="ChildrenNightStand" parent="Props" unique_id=1792061861 instance=ExtResource("ext_39")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, -14.35)
+
+[node name="ChildrenNightLight" parent="Props" unique_id=1783371459 instance=ExtResource("ext_31")]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, 19.35, 0.705, -14.35)
+ceiling = 2.78
+wide = 4.0
+
+[node name="ChildrenYarn" parent="Props" unique_id=1679374859 instance=ExtResource("ext_13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.45, 0, -10.95)
+
+[node name="ChildrenSpeaker" parent="Props" unique_id=226257980 instance=ExtResource("ext_211")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.05, 2.55, -9.11)
+
+[node name="ChildrenClock" parent="Props" unique_id=1706580669 instance=ExtResource("ext_44")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.25, 2.4, -9.11)
+
+[node name="ChildrenSign" parent="Props" unique_id=1679167586 instance=ExtResource("ext_210")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 2.6, -9.11)
+text = "PASSAGE"
+
+[node name="ChildrenSignWard" parent="Props" unique_id=666685968 instance=ExtResource("ext_210")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.9, 2.52, -9.11)
+text = "TOYS' WARD"
+height = 0.075
+
+[node name="ChildrenSignNursery" parent="Props" unique_id=1263622234 instance=ExtResource("ext_210")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.55, 2.4, -9.95)
+text = "NURSERY"
+height = 0.08
+hangs = 1.0
+
+[node name="ChildrenGlobe1" parent="Props" unique_id=639127563 instance=ExtResource("ext_26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, 0, -11.9)
+
+[node name="ChildrenGlobe2" parent="Props" unique_id=639127564 instance=ExtResource("ext_26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 0, -12.1)
+
+[node name="ChildrenGlobe3" parent="Props" unique_id=639127565 instance=ExtResource("ext_26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -11.6)
+
+[node name="ChildrenGlobe4" parent="Props" unique_id=639127566 instance=ExtResource("ext_26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.9, 0, -12.2)
+
+[node name="PharmacyWall" parent="Props" unique_id=685320909 instance=ExtResource("ext_208")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.72, 0, 11.98)
+
+[node name="PharmacyLadder" parent="Props" unique_id=706861961 instance=ExtResource("ext_197")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.48, 0, 11.98)
+
+[node name="PharmacyDrawers" parent="Props" unique_id=772225909 instance=ExtResource("ext_191")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0, 9.335)
+
+[node name="PharmacyJars" parent="Props" unique_id=684853933 instance=ExtResource("ext_195")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 1.38, 9.33)
+
+[node name="PharmacyCase" parent="Props" unique_id=684602393 instance=ExtResource("ext_186")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0, 9.25)
+
+[node name="PharmacyCaseStock" parent="Props" unique_id=1715412701 instance=ExtResource("ext_204")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0, 9.25)
+wide = 5.28
+shelves = [1.995, 2.53]
+
+[node name="PharmacyCounter" parent="Props" unique_id=1534246301 instance=ExtResource("ext_188")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9)
+
+[node name="PharmacyGlobeWest" parent="Props" unique_id=626148681 instance=ExtResource("ext_193")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.04, 9.02)
+blue = 3.0
+
+[node name="PharmacyGlobeEast" parent="Props" unique_id=625497459 instance=ExtResource("ext_193")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.04, 9.02)
+blue = 0.0
+red = 1.0
+yellow = 2.0
+dyes_to = -1.0
+
+[node name="PharmacyOut" parent="Props" unique_id=20759253 instance=ExtResource("ext_198")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.35, 0, 9.225)
+
+[node name="PharmacyTable" parent="Props" unique_id=1137184965 instance=ExtResource("ext_206")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 12)
+
+[node name="PharmacyDelivery" parent="Props" unique_id=518920097 instance=ExtResource("ext_189")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.92, 11.85)
+
+[node name="PharmacyCards" parent="Props" unique_id=1117041482 instance=ExtResource("ext_185")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.85, 0.92, 12.27)
+
+[node name="PharmacyBench" parent="Props" unique_id=1115994909 instance=ExtResource("ext_182")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.55, 0, 14.53)
+
+[node name="PharmacyLampScales" parent="Props" unique_id=377260994 instance=ExtResource("ext_194")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.15, 0.92, 14.72)
+
+[node name="PharmacyLampSlab" parent="Props" unique_id=1339329033 instance=ExtResource("ext_194")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.75, 0.92, 14.72)
+
+[node name="PharmacySink" parent="Props" unique_id=685185938 instance=ExtResource("ext_203")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.12, 0, 14.54)
+
+[node name="PharmacyDesk" parent="Props" unique_id=684642692 instance=ExtResource("ext_190")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.9, 0, 14.47)
+
+[node name="PharmacyTypewriter" parent="Props" unique_id=1838037628 instance=ExtResource("ext_207")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.9, 0.76, 14.42)
+
+[node name="PharmacyLampDesk" parent="Props" unique_id=1338782958 instance=ExtResource("ext_194")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.5, 0.755, 14.66)
+
+[node name="PharmacyChair" parent="Props" unique_id=1117274692 instance=ExtResource("ext_187")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.9, 0, 13.72)
+
+[node name="PharmacyStoolBench" parent="Props" unique_id=462052494 instance=ExtResource("ext_205")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.25, 0, 13.85)
+
+[node name="PharmacyStoolTable" parent="Props" unique_id=483242550 instance=ExtResource("ext_205")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.45, 0, 11.75)
+
+[node name="PharmacyStoolHatch" parent="Props" unique_id=469030806 instance=ExtResource("ext_205")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.95, 0, 9.72)
+
+[node name="PharmacySettle" parent="Props" unique_id=986146030 instance=ExtResource("ext_202")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.65, 0, 12.2)
+
+[node name="PharmacyRadiator" parent="Props" unique_id=1139425107 instance=ExtResource("ext_200")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6, 0, 14.74)
+
+[node name="PharmacyBronze" parent="Props" unique_id=336075565 instance=ExtResource("ext_183")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.7, 0, 12.95)
+
+[node name="PharmacySaucer" parent="Props" unique_id=981419552 instance=ExtResource("ext_201")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.35, 0, 14.35)
+
+[node name="PharmacyCarboy1" parent="Props" unique_id=982356942 instance=ExtResource("ext_184")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 0, 9.42)
+
+[node name="PharmacyCarboy2" parent="Props" unique_id=982356943 instance=ExtResource("ext_184")]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -7.62, 0, 9.93)
+
+[node name="PharmacyCarboy3" parent="Props" unique_id=982356944 instance=ExtResource("ext_184")]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, -7.18, 0, 9.38)
+
+[node name="PharmacyNoticeFrame" parent="Props" unique_id=895378378 instance=ExtResource("ext_192")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.55, 9.1)
+
+[node name="PharmacyNotice" parent="Props" unique_id=802315999 instance=ExtResource("ext_12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.55, 9.118)
+text = "hospital_pharmacy/system"
+standing = true
+
+[node name="PharmacyUnneeded" parent="Props" unique_id=141685797 instance=ExtResource("ext_12")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.42, 0.76, 14.38)
+text = "hospital_pharmacy/unneeded"
+
+[node name="PharmacySeaLetter" parent="Props" unique_id=1013584838 instance=ExtResource("ext_12")]
+transform = Transform3D(-0.9961947, 0, 0.08715564, 0, 1, 0, -0.08715564, 0, -0.9961947, -3.28, 0.76, 14.33)
+text = "hospital_pharmacy/sea"
+
+[node name="PharmacyCassNote" parent="Props" unique_id=263625917 instance=ExtResource("ext_12")]
+transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, 2.35, 0.925, 12.3)
+text = "hospital_pharmacy/cass"
+
+[node name="PharmacyClock" parent="Props" unique_id=1117433481 instance=ExtResource("ext_44")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.66, 9.1)
+
+[node name="PharmacySpeaker" parent="Props" unique_id=742581000 instance=ExtResource("ext_211")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 2.95, 9.1)
+
+[node name="PharmacySign" parent="Props" unique_id=685185710 instance=ExtResource("ext_210")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 9)
+text = "DISPENSARY"
+height = 0.1
+hangs = 0.1
+
+[node name="PharmacySignOut" parent="Props" unique_id=471442310 instance=ExtResource("ext_210")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 2.36, 9.1)
+text = "WARDS THIS WAY"
+height = 0.06
+
+[node name="PharmacyLabelWall" parent="Props" unique_id=1672827469 instance=ExtResource("ext_196")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.62, 13.55)
+height = 0.02
+
+[node name="PharmacyLabelDoor" parent="Props" unique_id=1672160017 instance=ExtResource("ext_196")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.05, 1.5, 9.1)
+text = "DOOR
+OPENS, THEN SHUTS"
+
+[node name="PharmacyLabelWindow" parent="Props" unique_id=652534549 instance=ExtResource("ext_196")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.4, 1.75, 14.85)
+text = "WINDOW"
+height = 0.018
+
+[node name="PharmacyLabelWindow2" parent="Props" unique_id=58803687 instance=ExtResource("ext_196")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.2, 1.75, 14.85)
+text = "ALSO A WINDOW"
+height = 0.015
+
+[node name="PharmacyLabelEvening" parent="Props" unique_id=933139785 instance=ExtResource("ext_196")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.78, 1.5, 14.85)
+text = "EVENING
+(NOT OURS)"
+
+[node name="PharmacyLabelHeat" parent="Props" unique_id=1672292415 instance=ExtResource("ext_196")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.18, 0.55, 14.85)
+text = "HEAT"
+
+[node name="PharmacyLabelWater" parent="Props" unique_id=1516223872 instance=ExtResource("ext_196")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.12, 1.4, 14.823)
+text = "WATER
+BOTH KINDS"
+
+[node name="PharmacyLabelTable" parent="Props" unique_id=1512646725 instance=ExtResource("ext_196")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.79, 12.4365)
+text = "TABLE, FOR NOW"
+
+[node name="PharmacyLabelCat" parent="Props" unique_id=896648373 instance=ExtResource("ext_196")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.45, 0.16, 14.85)
+text = "THE CAT'S.
+NOT THE CAT."
+tilt = 3.0
+
+[node name="PharmacyLabelTop" parent="Props" unique_id=896667344 instance=ExtResource("ext_196")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.47, 3.405, 11.2)
+text = "TOP. WELL DONE."
+height = 0.016
+
+[node name="PharmacyLabelDust" parent="Props" unique_id=1672166685 instance=ExtResource("ext_196")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.47, 3.405, 13.2)
+text = "DUST, 1951.
+DO NOT DISTURB."
+
+[node name="PharmacyLabelSettle" parent="Props" unique_id=491482222 instance=ExtResource("ext_196")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.426, 0.33, 12.2)
+text = "BENCH, FOR WAITING"
+
+[node name="PharmacyLabelBell" parent="Props" unique_id=1672077148 instance=ExtResource("ext_196")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.0205, 9.312)
+text = "BELL. RINGS."
+height = 0.01
+
+[node name="PharmacyLabelPost" parent="Props" unique_id=1672591395 instance=ExtResource("ext_196")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 1.75, 9.1)
+text = "THIS LABEL IS LEVEL"
+tilt = -4.0
+
+[node name="PharmacyLabelClock" parent="Props" unique_id=1492895241 instance=ExtResource("ext_196")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 2.62, 9.1)
+text = "NEARLY"
+
+[node name="PharmacyLabelFloor" parent="Props" unique_id=1496453407 instance=ExtResource("ext_196")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.002, 11.2)
+text = "FLOOR"
+height = 0.03
+lies = true
+
+[node name="PharmacyLabelBronze" parent="Props" unique_id=1988895405 instance=ExtResource("ext_196")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.4525, 0.32, 12.95)
+text = "MORTAR, LARGE.
+PLEASE RING."
+
+[node name="PharmacyLabelJarLedge" parent="Props" unique_id=337436251 instance=ExtResource("ext_196")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 1.363, 9.6155)
+text = "LEDGE"
+
+[node name="PharmacyLabelLamp" parent="Props" unique_id=1672432199 instance=ExtResource("ext_196")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.5, 0.772, 14.58)
+text = "ON"
+lies = true
+
+[node name="PharmacyPendant1" parent="Props" unique_id=910723896 instance=ExtResource("ext_199")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 3.5, 11.9)
+
+[node name="PharmacyPendant2" parent="Props" unique_id=910723897 instance=ExtResource("ext_199")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 3.5, 11.9)
+
+[node name="PharmacyPendant3" parent="Props" unique_id=910723898 instance=ExtResource("ext_199")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.5, 11.9)
+
+[node name="PharmacyPendant4" parent="Props" unique_id=910723899 instance=ExtResource("ext_199")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.5, 11.9)
+
+[node name="XrayBooth" parent="Props" unique_id=124200872 instance=ExtResource("ext_298")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 0, 6.98)
+
+[node name="XrayDesk" parent="Props" unique_id=394276339 instance=ExtResource("ext_301")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.8, 0, 7.5)
+
+[node name="XrayMachine" parent="Props" unique_id=721972577 instance=ExtResource("ext_309")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.3, 0, 11.7)
+
+[node name="XrayStand" parent="Props" unique_id=144525766 instance=ExtResource("ext_315")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.22, 0, 11.7)
+
+[node name="XrayShelf" parent="Props" unique_id=144098814 instance=ExtResource("ext_314")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.55, 0, 14.67)
+
+[node name="XrayRack" parent="Props" unique_id=394774573 instance=ExtResource("ext_311")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.68, 0, 10.15)
+
+[node name="XrayHatch" parent="Props" unique_id=130818164 instance=ExtResource("ext_305")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15, 0, 11.5)
+
+[node name="XrayAprons" parent="Props" unique_id=1913298335 instance=ExtResource("ext_296")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.9, 0, 6.85)
+
+[node name="XrayTransformer" parent="Props" unique_id=624122111 instance=ExtResource("ext_318")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.3, 0, 14.52)
+
+[node name="XrayStool" parent="Props" unique_id=144541053 instance=ExtResource("ext_317")]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 12.75, 0, 10.75)
+
+[node name="XrayWaitingChair" parent="Props" unique_id=1976612774 instance=ExtResource("ext_299")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.65, 0, 6.42)
+
+[node name="XrayTechnique" parent="Props" unique_id=1872737106 instance=ExtResource("ext_12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 1.52, 6.105)
+text = "hospital_xray/technique"
+standing = true
+
+[node name="XrayPropertyCard" parent="Props" unique_id=1703962635 instance=ExtResource("ext_12")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.05, 0.996, 14.6)
+text = "hospital_xray/property"
+
+[node name="XrayBeamLamp" parent="Props" unique_id=348844875 instance=ExtResource("ext_306")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.7, 2.36, 7.9)
+
+[node name="XrayDarkLamp" parent="Props" unique_id=1625893816 instance=ExtResource("ext_306")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.9, 2.4, 13)
+says = "DARKROOM
+IN USE"
+follows = "dark"
+
+[node name="XrayClock" parent="Props" unique_id=125278424 instance=ExtResource("ext_44")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 2.6, 6.1)
+
+[node name="XraySpeaker" parent="Props" unique_id=469998871 instance=ExtResource("ext_211")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.9, 2.9, 9.4)
+
+[node name="XraySignOut" parent="Props" unique_id=198860181 instance=ExtResource("ext_210")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.1, 2.42, 7.6)
+text = "WAY OUT"
+height = 0.07
+
+[node name="XraySignFilms" parent="Props" unique_id=1799262776 instance=ExtResource("ext_210")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.9, 2.42, 8.4)
+text = "FILM ROOM"
+height = 0.07
+
+[node name="XraySignKeep" parent="Props" unique_id=119773474 instance=ExtResource("ext_210")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 0.52, 7.9)
+text = "HOLD STILL. BREATHE IN.
+THINK OF NOTHING."
+height = 0.055
+
+[node name="XraySignProperty" parent="Props" unique_id=1362789698 instance=ExtResource("ext_210")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.55, 1.98, 14.84)
+text = "CURIOSITIES  AND  LOST  PROPERTY"
+height = 0.06
+
+[node name="XrayGlobe" parent="Props" unique_id=130022069 instance=ExtResource("ext_304")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, 0, 9.3)
+
+[node name="XrayGlobe2" parent="Props" unique_id=2143244679 instance=ExtResource("ext_304")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.3, 0, 9.5)
+
+[node name="XrayGlobe3" parent="Props" unique_id=2143244680 instance=ExtResource("ext_304")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, 0, 13.6)
+
+[node name="XrayGlobe4" parent="Props" unique_id=2143244681 instance=ExtResource("ext_304")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.3, 0, 13.3)
+
+[node name="XrayGlobe5" parent="Props" unique_id=2143244682 instance=ExtResource("ext_304")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 0, 6.85)
+
+[node name="XrayBank" parent="Props" unique_id=394199944 instance=ExtResource("ext_307")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 1.62, 6.15)
+columns = 8
+rows = 2
+shows = "tulips,,seahorse,telephone,,slipper,,fish,,umbrella,,egg,,,lindgren,"
+on = "1,0,1,1,0,1,0,1,0,1,0,1,0,0,1,0"
+throws = true
+
+[node name="XrayQuiz" parent="Props" unique_id=394760629 instance=ExtResource("ext_310")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.7, 0, 8.4)
+
+[node name="XrayFiles" parent="Props" unique_id=128725183 instance=ExtResource("ext_303")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.5, 0, 10.23)
+
+[node name="XrayReading" parent="Props" unique_id=890887462 instance=ExtResource("ext_312")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16.35, 0, 10.1)
+
+[node name="XrayReadingChair" parent="Props" unique_id=778510509 instance=ExtResource("ext_299")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16.35, 0, 9.42)
+
+[node name="XrayStereo" parent="Props" unique_id=474531230 instance=ExtResource("ext_316")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16.82, 0.765, 10.12)
+
+[node name="XrayRecorder" parent="Props" unique_id=1573627330 instance=ExtResource("ext_313")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.84, 0.765, 10.12)
+
+[node name="XrayDeskLamp" parent="Props" unique_id=388450141 instance=ExtResource("ext_302")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16.33, 0.765, 10.33)
+
+[node name="XrayFilmClock" parent="Props" unique_id=2135311200 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.1, 2.6, 9.75)
+
+[node name="XrayFilmSpeaker" parent="Props" unique_id=1109854623 instance=ExtResource("ext_211")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.1, 2.9, 6.9)
+
+[node name="XraySignBack" parent="Props" unique_id=119445614 instance=ExtResource("ext_210")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.1, 2.42, 8.4)
+text = "X-RAY"
+height = 0.07
+
+[node name="XraySignTen" parent="Props" unique_id=198865092 instance=ExtResource("ext_210")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.84, 2.2, 8.4)
+text = "WHAT  IS  IN  THE  BOX?"
+height = 0.06
+
+[node name="XrayGlobe6" parent="Props" unique_id=2143244683 instance=ExtResource("ext_304")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.3, 0, 8.5)
+
+[node name="XrayDark" parent="Props" unique_id=394271950 instance=ExtResource("ext_300")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.1, 1.32, 13.95)
+
+[node name="XrayBench" parent="Props" unique_id=123839852 instance=ExtResource("ext_297")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 0, 11.02)
+
+[node name="XrayTrays" parent="Props" unique_id=145640191 instance=ExtResource("ext_319")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.75, 0, 14.5)
+
+[node name="XrayLine" parent="Props" unique_id=394568020 instance=ExtResource("ext_308")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.8, 0, 12.8)
+
+[node name="XrayDarkStool" parent="Props" unique_id=2123874879 instance=ExtResource("ext_317")]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 19.1, 0, 12.1)
+
+[node name="XrayDarkSpeaker" parent="Props" unique_id=2038436441 instance=ExtResource("ext_211")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.1, 2.9, 12)
+
+[node name="XrayDarkNote" parent="Props" unique_id=1625981156 instance=ExtResource("ext_12")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.1, 1.42, 14.45)
+text = "hospital_xray/dark"
+standing = true
+
+[node name="ConsultingSpeaker" parent="Props" unique_id=310254905 instance=ExtResource("ext_211")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6, 2.9, -2.4)
+
+[node name="ConsultingClock" parent="Props" unique_id=263170170 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.1, 2.6, 0.2)
+
+[node name="ConsultingSignLab" parent="Props" unique_id=39112270 instance=ExtResource("ext_210")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 2.42, -2.4)
+text = "LABORATORY"
+
+[node name="ConsultingSignLobby" parent="Props" unique_id=1791579191 instance=ExtResource("ext_210")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.1, 2.62, 3.8)
+text = "LOBBY"
+
+[node name="ConsultingEyes" parent="Props" unique_id=658813188 instance=ExtResource("ext_56")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.55, 0, -1.62)
+
+[node name="ConsultingChart" parent="Props" unique_id=263011680 instance=ExtResource("ext_50")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.75, 0, -1.62)
+
+[node name="ConsultingEyesMark" parent="Props" unique_id=749303791 instance=ExtResource("ext_63")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.9, 0, -1.62)
+
+[node name="ConsultingHearing" parent="Props" unique_id=701868812 instance=ExtResource("ext_46")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.95, 0, 5.24)
+
+[node name="ConsultingSink" parent="Props" unique_id=659299171 instance=ExtResource("ext_73")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.1, 0, -1.5)
+
+[node name="ConsultingTelephone" parent="Props" unique_id=480970770 instance=ExtResource("ext_77")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.1, 1.42, -0.72)
+
+[node name="ConsultingHook" parent="Props" unique_id=658910431 instance=ExtResource("ext_60")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.1, 1.5, -0.28)
+
+[node name="ConsultingCabinet" parent="Props" unique_id=531305988 instance=ExtResource("ext_47")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.29, 0, 0.32)
+
+[node name="ConsultingReflexes" parent="Props" unique_id=710446764 instance=ExtResource("ext_69")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.37, 0, 1.72)
+
+[node name="ConsultingMeasure" parent="Props" unique_id=716806848 instance=ExtResource("ext_71")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.05, 0, 5.55)
+
+[node name="ConsultingHeights" parent="Props" unique_id=710959994 instance=ExtResource("ext_59")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.62, 0, 5.9)
+
+[node name="ConsultingCouch" parent="Props" unique_id=263284512 instance=ExtResource("ext_52")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16.45, 0, 5.5)
+
+[node name="ConsultingCeilingCard" parent="Props" unique_id=591116963 instance=ExtResource("ext_48")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16.5, 3.485, 5.5)
+
+[node name="ConsultingStep" parent="Props" unique_id=659310858 instance=ExtResource("ext_75")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.9, 0, 4.96)
+
+[node name="ConsultingCurtainSide" parent="Props" unique_id=1801407849 instance=ExtResource("ext_53")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.2, 2.2, 5.2)
+long = 1.3
+drawn = true
+
+[node name="ConsultingCurtainFront" parent="Props" unique_id=1449319373 instance=ExtResource("ext_53")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16.45, 2.2, 4.62)
+long = 2.4
+
+[node name="ConsultingPressure" parent="Props" unique_id=951787463 instance=ExtResource("ext_66")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.75, 0, 5.6)
+
+[node name="ConsultingPressureStool" parent="Props" unique_id=198740184 instance=ExtResource("ext_76")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.2, 0, 4.75)
+
+[node name="ConsultingSkeleton" parent="Props" unique_id=1646434227 instance=ExtResource("ext_74")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.4, 0, 3.5)
+
+[node name="ConsultingRug" parent="Props" unique_id=540580156 instance=ExtResource("ext_70")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.2, 0, 1.35)
+
+[node name="ConsultingDesk" parent="Props" unique_id=658755925 instance=ExtResource("ext_54")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.3, 0, 1.35)
+
+[node name="ConsultingChair" parent="Props" unique_id=263011381 instance=ExtResource("ext_49")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.28, 0, 1.35)
+
+[node name="ConsultingPatientChair" parent="Props" unique_id=770321770 instance=ExtResource("ext_64")]
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, 16.3, 0, 2)
+
+[node name="ConsultingRecorder" parent="Props" unique_id=597043748 instance=ExtResource("ext_68")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 17.08, 0.76, 1.07)
+
+[node name="ConsultingJar" parent="Props" unique_id=540570795 instance=ExtResource("ext_61")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.02, 0.76, 2.03)
+
+[node name="ConsultingPipes" parent="Props" unique_id=278480495 instance=ExtResource("ext_65")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.03, 0.76, 1.65)
+
+[node name="ConsultingDish" parent="Props" unique_id=658760278 instance=ExtResource("ext_55")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.32, 0.76, 0.89)
+
+[node name="ConsultingDiary" parent="Props" unique_id=264233543 instance=ExtResource("ext_12")]
+transform = Transform3D(0.20791166, 0, 0.9781476, 0, 1, 0, -0.9781476, 0, 0.20791166, 17.52, 0.761, 0.75)
+text = "hospital_consulting/diary"
+
+[node name="ConsultingLetter" parent="Props" unique_id=438796222 instance=ExtResource("ext_12")]
+transform = Transform3D(-0.10452851, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, -0.10452851, 17.47, 0.79, 1.87)
+text = "hospital_consulting/letter"
+
+[node name="ConsultingLightBox" parent="Props" unique_id=1456119887 instance=ExtResource("ext_62")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.85, 1.3, 0.7)
+
+[node name="ConsultingRadiator" parent="Props" unique_id=1905049508 instance=ExtResource("ext_67")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.72, 0, 2.3)
+
+[node name="ConsultingRadiator2" parent="Props" unique_id=589608022 instance=ExtResource("ext_67")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.72, 0, -0.75)
+
+[node name="ConsultingBin" parent="Props" unique_id=540562343 instance=ExtResource("ext_45")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.15, 0, 2.55)
+
+[node name="ConsultingShelves" parent="Props" unique_id=2145062696 instance=ExtResource("ext_72")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7, 0, -0.45)
+
+[node name="ConsultingTorso" parent="Props" unique_id=283442437 instance=ExtResource("ext_78")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.75, 0.91, -0.45)
+
+[node name="ConsultingGlobe" parent="Props" unique_id=267913815 instance=ExtResource("ext_57")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.95, 0.91, -0.45)
+
+[node name="ConsultingPrimer" parent="Props" unique_id=610351837 instance=ExtResource("ext_12")]
+transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, 15.35, 0.911, -0.42)
+text = "hospital_consulting/primer"
+
+[node name="ConsultingCoats" parent="Props" unique_id=263263304 instance=ExtResource("ext_51")]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 8.55, 0, 5.45)
+
+[node name="ConsultingWaitChair" parent="Props" unique_id=33105898 instance=ExtResource("ext_64")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.5, 0, 5.6)
+
+[node name="ConsultingWaitStool" parent="Props" unique_id=52527316 instance=ExtResource("ext_76")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.35, 0, 1.9)
+
+[node name="ConsultingLamp1" parent="Props" unique_id=273446345 instance=ExtResource("ext_58")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 3.5, 0.6)
+
+[node name="ConsultingLamp2" parent="Props" unique_id=273446346 instance=ExtResource("ext_58")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 3.5, 2.6)
+
+[node name="ConsultingLamp3" parent="Props" unique_id=273446347 instance=ExtResource("ext_58")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2, 3.5, 3.9)
+
+[node name="ConsultingLamp4" parent="Props" unique_id=273446348 instance=ExtResource("ext_58")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 3.5, -1.2)
+
+[node name="LabBenchSink" parent="Props" unique_id=1906892908 instance=ExtResource("ext_125")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0, -8.55)
+bays = "d0.45 c0.62 c0.5 d0.43"
+holds = ["corks", "string", "gloves", "pencils", "tubing", "marbles"]
+
+[node name="LabTap" parent="Props" unique_id=987584540 instance=ExtResource("ext_149")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.46, 0, -8.55)
+
+[node name="LabBenchCabbage" parent="Props" unique_id=143563948 instance=ExtResource("ext_120")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.52, 0, -8.55)
+bays = "d0.5 c0.6 k0.6 d0.5"
+holds = ["biscuits", "spoons", "labels", "glass", "thermometers", "tickets"]
+
+[node name="LabCabbage" parent="Props" unique_id=2120224172 instance=ExtResource("ext_129")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.52, 0.9, -8.55)
+
+[node name="LabBenchStill" parent="Props" unique_id=650830175 instance=ExtResource("ext_126")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.74, 0, -8.55)
+bays = "c0.6 d0.5 c0.6 d0.5"
+holds = ["glass", "tubing", "corks", "cards", "string", "photograph"]
+
+[node name="LabStill" parent="Props" unique_id=1737232991 instance=ExtResource("ext_147")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.74, 0.9, -8.55)
+
+[node name="LabShelfA" parent="Props" unique_id=1479738922 instance=ExtResource("ext_145")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.52, 1.62, -8.9)
+
+[node name="LabShelfB" parent="Props" unique_id=1479738923 instance=ExtResource("ext_146")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.74, 1.72, -8.9)
+
+[node name="LabIncubator" parent="Props" unique_id=1245182878 instance=ExtResource("ext_138")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 0, -8.58)
+
+[node name="LabAutoclave" parent="Props" unique_id=718809979 instance=ExtResource("ext_117")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4, 0, -8.58)
+
+[node name="LabIcebox" parent="Props" unique_id=1082444849 instance=ExtResource("ext_137")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.36, 0, -8.56)
+
+[node name="LabJars" parent="Props" unique_id=377675911 instance=ExtResource("ext_139")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 0, -8.7)
+lines = [["RAIN, TUESDAY", -0.4, 1.713, 0.1035, 0.0125], ["SAND, FROM 14", -0.133, 1.713, 0.1035, 0.0125], ["FOG (SOME)", 0.134, 1.713, 0.1035, 0.0125], ["A PLEASANT PEBBLE", 0.401, 1.713, 0.1035, 0.0105], ["BUTTONS, FOUND", -0.4, 1.333, 0.1035, 0.0105], ["SOUND OF THE SEA", -0.133, 1.333, 0.1035, 0.0105], ["ELEVATOR AIR", 0.134, 1.333, 0.1035, 0.0125], ["SNOW, WAS", 0.401, 1.333, 0.1035, 0.0125], ["GOOD DUST", -0.4, 0.973, 0.1035, 0.0125], ["PEACHES", -0.133, 0.973, 0.1035, 0.0125], ["ONE HOUR", 0.134, 0.973, 0.1035, 0.0125], ["DO NOT SHAKE", 0.401, 0.973, 0.1035, 0.0125]]
+
+[node name="LabBenchMicroscope" parent="Props" unique_id=1701605003 instance=ExtResource("ext_124")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.54, 0, -7.2)
+bays = "d0.45 k1.1 d0.45"
+holds = ["labels", "stamps", "spoons", "pencils", "marbles", "string"]
+
+[node name="LabMicroscope" parent="Props" unique_id=328482699 instance=ExtResource("ext_141")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.49, 0.9, -7.2)
+
+[node name="LabBenchBlood" parent="Props" unique_id=630388647 instance=ExtResource("ext_119")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.54, 0, -4.4)
+bays = "c0.55 k1.1 d0.55"
+holds = ["labels", "corks", "gloves"]
+
+[node name="LabBlood" parent="Props" unique_id=1716791463 instance=ExtResource("ext_128")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.49, 0.9, -4.4)
+
+[node name="LabGooseneck" parent="Props" unique_id=1691262805 instance=ExtResource("ext_134")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.64, 0.9, -5.05)
+
+[node name="LabPym" parent="Props" unique_id=987580973 instance=ExtResource("ext_136")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.75, 0, -2.9)
+
+[node name="LabBenchDesk" parent="Props" unique_id=1906349662 instance=ExtResource("ext_121")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.4, 0, -2.87)
+bays = "k0.82 d0.5"
+holds = ["photograph", "biscuits", "cards"]
+
+[node name="LabDeskThings" parent="Props" unique_id=113898635 instance=ExtResource("ext_132")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.4, 0, -2.87)
+
+[node name="LabRecorder" parent="Props" unique_id=1500503213 instance=ExtResource("ext_143")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.98, 0.9, -2.88)
+
+[node name="LabLamp" parent="Props" unique_id=377747617 instance=ExtResource("ext_140")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.9, 0.9, -2.8)
+
+[node name="LabNotebook" parent="Props" unique_id=1360597080 instance=ExtResource("ext_12")]
+transform = Transform3D(-0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, -0.9975641, 14.6, 0.908, -3.04)
+text = "hospital_lab/notebook"
+
+[node name="LabHeart" parent="Props" unique_id=1723640299 instance=ExtResource("ext_135")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.35, 0, -3.24)
+
+[node name="LabBenchIslandS" parent="Props" unique_id=18711557 instance=ExtResource("ext_123")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.2, 0, -5.6)
+bays = "d0.5 c0.6 c0.9 k0.7 d0.5 c0.8"
+holds = ["thermometers", "marbles", "tubing", "spoons", "string", "tickets"]
+
+[node name="LabBenchIslandN" parent="Props" unique_id=18711552 instance=ExtResource("ext_122")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.2, 0, -6.1)
+bays = "c0.7 d0.5 c0.8 c0.8 d0.5 c0.7"
+holds = ["glass", "corks", "labels", "gloves", "pencils", "stamps"]
+
+[node name="LabReagents" parent="Props" unique_id=1412289264 instance=ExtResource("ext_142")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.22, 0.9, -5.85)
+
+[node name="LabCentrifuge" parent="Props" unique_id=1615704515 instance=ExtResource("ext_130")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.66, 0.9, -5.63)
+
+[node name="LabBalance" parent="Props" unique_id=840593501 instance=ExtResource("ext_118")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.72, 0.9, -5.6)
+
+[node name="LabChroma" parent="Props" unique_id=854043345 instance=ExtResource("ext_131")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.7, 0.9, -6.17)
+
+[node name="LabRules" parent="Props" unique_id=1736086050 instance=ExtResource("ext_12")]
+transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9945219, 14.2, 0.901, -5.45)
+text = "hospital_lab/please"
+
+[node name="LabBlackboard" parent="Props" unique_id=1592144700 instance=ExtResource("ext_127")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.1, 1.55, -4.62)
+
+[node name="LabClock" parent="Props" unique_id=1717976995 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.1, 2.62, -4.62)
+
+[node name="LabSignPassage" parent="Props" unique_id=1275864236 instance=ExtResource("ext_210")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.1, 2.42, -7)
+text = "PASSAGE"
+
+[node name="LabSignConsulting" parent="Props" unique_id=816794158 instance=ExtResource("ext_210")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.2, 2.42, -2.6)
+text = "CONSULTING"
+
+[node name="LabSpeaker" parent="Props" unique_id=1899438754 instance=ExtResource("ext_211")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.6, 2.9, -2.6)
+
+[node name="LabHutchWords" parent="Props" unique_id=279060194 instance=ExtResource("ext_150")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.75, 0, -2.9)
+lines = [["DR. PYM", 0.0, 0.576, 0.2675, 0.026, "sign", "#ece9de"], ["Retired, with honors", 0.0, 0.5505, 0.2675, 0.015, "hand", "#ece9de"]]
+
+[node name="LabPymCard" parent="Props" unique_id=533135815 instance=ExtResource("ext_12")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.42, 1.4, -2.605)
+text = "hospital_lab/pym"
+standing = true
+
+[node name="LabStool1" parent="Props" unique_id=1494332793 instance=ExtResource("ext_148")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.82, 0, -7.05)
+
+[node name="LabStool2" parent="Props" unique_id=1494332794 instance=ExtResource("ext_148")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.82, 0, -4.75)
+
+[node name="LabStool3" parent="Props" unique_id=1494332795 instance=ExtResource("ext_148")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.35, 0, -7.95)
+
+[node name="LabStool4" parent="Props" unique_id=1494332796 instance=ExtResource("ext_148")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.55, 0, -3.68)
+
+[node name="LabStool5" parent="Props" unique_id=1494332797 instance=ExtResource("ext_148")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.95, 0, -4.98)
+
+[node name="LabRug" parent="Props" unique_id=987583013 instance=ExtResource("ext_144")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, -3.75)
+
+[node name="LabGlobe1" parent="Props" unique_id=1015206321 instance=ExtResource("ext_133")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0, -5.8)
+
+[node name="LabGlobe2" parent="Props" unique_id=1015206322 instance=ExtResource("ext_133")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -7.2)
+
+[node name="LabGlobe3" parent="Props" unique_id=1015206323 instance=ExtResource("ext_133")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, 0, -4.6)
+
+[node name="LabGlobe4" parent="Props" unique_id=1015206324 instance=ExtResource("ext_133")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -6)
+
+[node name="SurgeryLining" parent="Props" unique_id=528263386 instance=ExtResource("ext_223")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.885, 0, -10)
+
+[node name="SurgeryScreen" parent="Props" unique_id=795234713 instance=ExtResource("ext_225")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -9)
+
+[node name="SurgeryScrub" parent="Props" unique_id=805001688 instance=ExtResource("ext_229")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.3, 0, -5.4)
+
+[node name="SurgeryGowns" parent="Props" unique_id=791207111 instance=ExtResource("ext_220")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.3, 0, -5.36)
+
+[node name="SurgeryBench" parent="Props" unique_id=784907961 instance=ExtResource("ext_213")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.95, 0, -5.34)
+
+[node name="SurgeryHamper" parent="Props" unique_id=362205846 instance=ExtResource("ext_221")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.05, 0, -5.42)
+
+[node name="SurgerySterilizer" parent="Props" unique_id=1711560518 instance=ExtResource("ext_230")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.37, 0, -8.15)
+
+[node name="SurgeryLost" parent="Props" unique_id=479682363 instance=ExtResource("ext_224")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, -8.67)
+
+[node name="SurgeryStretcher" parent="Props" unique_id=466544941 instance=ExtResource("ext_232")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, -8.55)
+
+[node name="SurgeryClockScrub" parent="Props" unique_id=1011024132 instance=ExtResource("ext_44")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.3, 2.6, -5.1)
+
+[node name="SurgerySpeaker" parent="Props" unique_id=966147492 instance=ExtResource("ext_211")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.95, 2.9, -5.1)
+
+[node name="SurgerySignTheater" parent="Props" unique_id=1473977047 instance=ExtResource("ext_210")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.87, 2.48, -6)
+text = "THEATER 1889"
+
+[node name="SurgerySignPassage" parent="Props" unique_id=346353838 instance=ExtResource("ext_210")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.9, 2.42, -7)
+text = "WAY OUT"
+
+[node name="SurgeryLamp" parent="Props" unique_id=479666915 instance=ExtResource("ext_222")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -12)
+
+[node name="SurgeryPemberton" parent="Props" unique_id=1570009541 instance=ExtResource("ext_226")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 0, -12)
+
+[node name="SurgeryTable" parent="Props" unique_id=806098017 instance=ExtResource("ext_234")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, -12)
+
+[node name="SurgeryGas" parent="Props" unique_id=1446185684 instance=ExtResource("ext_218")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -13.75)
+
+[node name="SurgeryTray" parent="Props" unique_id=479972537 instance=ExtResource("ext_228")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.54, 0, -11.75)
+
+[node name="SurgeryClocks" parent="Props" unique_id=179631928 instance=ExtResource("ext_217")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.9, 1.78, -13.5)
+
+[node name="SurgerySwabs" parent="Props" unique_id=805701305 instance=ExtResource("ext_233")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.9, 1.62, -9.95)
+
+[node name="SurgeryViewer" parent="Props" unique_id=919308843 instance=ExtResource("ext_235")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.87, 1.6, -9.85)
+
+[node name="SurgeryCabinetA" parent="Props" unique_id=522847376 instance=ExtResource("ext_216")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.68, 0, -11.3)
+holds = "retractor,towel_clip,needle_holder,mallet,forceps,scissors,mirror,clamp,kidney"
+
+[node name="SurgeryCabinetB" parent="Props" unique_id=522847377 instance=ExtResource("ext_216")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.68, 0, -12.7)
+holds = "fork,funnel,hammer,calipers,syringe,shoehorn,corkscrew,candle,spoon"
+
+[node name="SurgeryBasins" parent="Props" unique_id=127601785 instance=ExtResource("ext_212")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0, -9.4)
+
+[node name="SurgeryStool1" parent="Props" unique_id=815298619 instance=ExtResource("ext_231")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.35, 0, -11.35)
+
+[node name="SurgeryStool2" parent="Props" unique_id=815298620 instance=ExtResource("ext_231")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -12.7)
+
+[node name="SurgeryStool3" parent="Props" unique_id=815298621 instance=ExtResource("ext_231")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.55, 0, -14.1)
+
+[node name="SurgeryBucket" parent="Props" unique_id=150747095 instance=ExtResource("ext_214")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, -11.2)
+
+[node name="SurgeryButterfly" parent="Props" unique_id=129489530 instance=ExtResource("ext_215")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -12)
+
+[node name="SurgeryClock" parent="Props" unique_id=786346533 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.9, 2.6, -11.75)
+
+[node name="SurgerySpeakerOperating" parent="Props" unique_id=1017551309 instance=ExtResource("ext_211")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 2.9, -14.85)
+
+[node name="SurgeryRadiator1" parent="Props" unique_id=1892064128 instance=ExtResource("ext_227")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, -14.73)
+
+[node name="SurgeryRadiator2" parent="Props" unique_id=1892064129 instance=ExtResource("ext_227")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -14.73)
+
+[node name="SurgeryRadiator3" parent="Props" unique_id=1892064130 instance=ExtResource("ext_227")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -14.73)
+
+[node name="SurgeryGlobe1" parent="Props" unique_id=336172147 instance=ExtResource("ext_219")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 3.5, -7.1)
+
+[node name="SurgeryGlobe2" parent="Props" unique_id=336172148 instance=ExtResource("ext_219")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 3.5, -7.1)
+
+[node name="SurgeryGlobe3" parent="Props" unique_id=336172149 instance=ExtResource("ext_219")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.35, 3.5, -12)
+
+[node name="SurgeryGlobe4" parent="Props" unique_id=336172150 instance=ExtResource("ext_219")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 3.5, -12)
+
+[node name="SurgeryGlobe5" parent="Props" unique_id=336172151 instance=ExtResource("ext_219")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.5, -14.35)
+
+[node name="TheaterStandings" parent="Props" unique_id=1919673184 instance=ExtResource("ext_264")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, -1.35, -13.32)
+
+[node name="TheaterHouse" parent="Props" unique_id=165107897 instance=ExtResource("ext_252")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0, -11.9)
+
+[node name="TheaterCeiling" parent="Props" unique_id=1140639696 instance=ExtResource("ext_244")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0, -11.9)
+
+[node name="TheaterFriezeNorth" parent="Props" unique_id=1453909253 instance=ExtResource("ext_248")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 2.52, -14.85)
+
+[node name="TheaterFriezeSouth" parent="Props" unique_id=1459842125 instance=ExtResource("ext_248")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.5, 2.52, -3.15)
+
+[node name="TheaterFriezeWest" parent="Props" unique_id=44370429 instance=ExtResource("ext_249")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 2.520021, -9)
+
+[node name="TheaterFriezeEast" parent="Props" unique_id=43719207 instance=ExtResource("ext_249")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.15, 2.520021, -9)
+
+[node name="TheaterMottoLatin" parent="Props" unique_id=1334835872 instance=ExtResource("ext_254")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 2.755, -14.81)
+text = "SOMNVM · REDDERE · MITISSIMA · MEDICINA · EST"
+height = 0.24
+depth = 0.02
+material = "#e0ab45 r0.3 m0.7 g0.12"
+font = "serif_bold"
+spacing = 0.06
+
+[node name="TheaterMottoEnglish" parent="Props" unique_id=1980426770 instance=ExtResource("ext_254")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.5, 2.755, -3.19)
+text = "TO GIVE BACK SLEEP IS THE GENTLEST MEDICINE"
+height = 0.23
+depth = 0.02
+material = "#e0ab45 r0.3 m0.7 g0.12"
+font = "serif_bold"
+spacing = 0.06
+
+[node name="TheaterMottoWest" parent="Props" unique_id=1602655499 instance=ExtResource("ext_254")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.81, 2.755021, -9)
+text = "JOSIAH · HALE · 1838 – 1888"
+height = 0.21
+depth = 0.02
+material = "#e0ab45 r0.3 m0.7 g0.12"
+font = "serif_bold"
+spacing = 0.06
+
+[node name="TheaterMottoEast" parent="Props" unique_id=1602004277 instance=ExtResource("ext_254")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.19, 2.755021, -9)
+text = "ANNO · MDCCCLXXXIX"
+height = 0.21
+depth = 0.02
+material = "#e0ab45 r0.3 m0.7 g0.12"
+font = "serif_bold"
+spacing = 0.06
+
+[node name="TheaterGasolier" parent="Props" unique_id=1480561195 instance=ExtResource("ext_250")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 1.05, -13)
+kind = "gasolier"
+
+[node name="TheaterWheel" parent="Props" unique_id=182627274 instance=ExtResource("ext_268")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.72, -1.35, -11.02)
+kind = "wheel"
+
+[node name="TheaterBracketNw" parent="Props" unique_id=1148750326 instance=ExtResource("ext_240")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.4, 1.72, -14.85)
+
+[node name="TheaterBracketNe" parent="Props" unique_id=1148750308 instance=ExtResource("ext_240")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 1.72, -14.85)
+
+[node name="TheaterBracketW" parent="Props" unique_id=750638504 instance=ExtResource("ext_240")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 1.7200474, -7)
+
+[node name="TheaterBracketE" parent="Props" unique_id=750638486 instance=ExtResource("ext_240")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.15, 1.7199842, -8)
+
+[node name="TheaterBracketS" parent="Props" unique_id=750638500 instance=ExtResource("ext_240")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.62, 1.72, -3.15)
+
+[node name="TheaterBracketSe" parent="Props" unique_id=1148750473 instance=ExtResource("ext_240")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.2, 1.72, -3.15)
+
+[node name="TheaterGlobeW" parent="Props" unique_id=1110666101 instance=ExtResource("ext_251")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.4, 2.65, -5.4)
+kind = "globe"
+
+[node name="TheaterGlobeE" parent="Props" unique_id=1110666083 instance=ExtResource("ext_251")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2.65, -5.4)
+kind = "globe"
+
+[node name="TheaterLantern" parent="Props" unique_id=1876104489 instance=ExtResource("ext_253")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, -1.35, -11.35)
+
+[node name="TheaterScreen" parent="Props" unique_id=1569728629 instance=ExtResource("ext_263")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 2.02, -14.85)
+
+[node name="TheaterPhonograph" parent="Props" unique_id=1125358123 instance=ExtResource("ext_260")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -16.45, -1.35, -12.75)
+
+[node name="TheaterTable" parent="Props" unique_id=178814909 instance=ExtResource("ext_265")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, -1.35, -13.02)
+
+[node name="TheaterWashstand" parent="Props" unique_id=405368258 instance=ExtResource("ext_267")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.65, -1.35, -14.5)
+
+[node name="TheaterBoard" parent="Props" unique_id=157970557 instance=ExtResource("ext_237")]
+transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, -11.42, -1.35, -14.3)
+
+[node name="TheaterBones" parent="Props" unique_id=157984300 instance=ExtResource("ext_238")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.55, -1.35, -13.35)
+
+[node name="TheaterCoat" parent="Props" unique_id=1566629212 instance=ExtResource("ext_246")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0.42, -14.85)
+
+[node name="TheaterModelEye" parent="Props" unique_id=1942418665 instance=ExtResource("ext_255")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.52, 0.85, -4.72)
+what = "eye"
+
+[node name="TheaterModelFlower" parent="Props" unique_id=767796693 instance=ExtResource("ext_256")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.52, 0.85, -4.15)
+
+[node name="TheaterModelHeart" parent="Props" unique_id=25371450 instance=ExtResource("ext_257")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.52, 0.85, -5.29)
+what = "heart"
+
+[node name="TheaterModelsTable" parent="Props" unique_id=352417857 instance=ExtResource("ext_258")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.55, 0, -4.72)
+
+[node name="TheaterTools" parent="Props" unique_id=179332198 instance=ExtResource("ext_266")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -16.6, -1.35, -13.72)
+
+[node name="TheaterCaseListening" parent="Props" unique_id=425730366 instance=ExtResource("ext_241")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12, 0, -3.38)
+
+[node name="TheaterCaseLooking" parent="Props" unique_id=1399523268 instance=ExtResource("ext_242")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.38, -0.92368406, -9.4)
+holds = "looking"
+title = "LOOKING"
+
+[node name="TheaterCaseSleeping" parent="Props" unique_id=938325384 instance=ExtResource("ext_243")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.62, -0.60394734, -8.5)
+holds = "sleeping"
+title = "SLEEPING"
+
+[node name="TheaterChest" parent="Props" unique_id=158909324 instance=ExtResource("ext_245")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.4, 0, -4.25)
+
+[node name="TheaterPortrait" parent="Props" unique_id=1514658634 instance=ExtResource("ext_261")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -17.35, 1.62, -3.15)
+
+[node name="TheaterBook" parent="Props" unique_id=1566593728 instance=ExtResource("ext_239")]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, -15.95, 0, -4.15)
+
+[node name="TheaterDonate" parent="Props" unique_id=996781168 instance=ExtResource("ext_247")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.2, 0, -3.45)
+
+[node name="TheaterMoving" parent="Props" unique_id=1349295717 instance=ExtResource("ext_259")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10, 0, -3.52)
+
+[node name="TheaterRope" parent="Props" unique_id=1567168747 instance=ExtResource("ext_262")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.35, 3.46, -11.2)
+
+[node name="TheaterBenchWest" parent="Props" unique_id=764911224 instance=ExtResource("ext_236")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15.4, 0, -6.75)
+
+[node name="TheaterBenchEast" parent="Props" unique_id=764260002 instance=ExtResource("ext_236")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.6, 0, -6.75)
+
+[node name="TheaterSignSouth" parent="Props" unique_id=407171929 instance=ExtResource("ext_210")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15, 2.32, -3.15)
+text = "NIGHT ROOM"
+height = 0.075
+
+[node name="TheaterSignEast" parent="Props" unique_id=922873779 instance=ExtResource("ext_210")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.15, 2.32, -6)
+text = "SURGERY"
+height = 0.075
+
+[node name="TheaterSpeaker" parent="Props" unique_id=754642944 instance=ExtResource("ext_211")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11, 2.32, -3.15)
+
+[node name="TheaterClock" parent="Props" unique_id=159063425 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.15, 2.0999842, -7.05)
+
+[node name="TheaterPaperProgram" parent="Props" unique_id=2009537701 instance=ExtResource("ext_12")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.95, 0.118, -10.665)
+text = "hospital_theater/program"
+
+[node name="TheaterPaperNotice" parent="Props" unique_id=1541054191 instance=ExtResource("ext_12")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.05, 1.45, -3.17)
+text = "hospital_theater/notice"
+standing = true
+
+[node name="TheaterPaperMove" parent="Props" unique_id=2058151908 instance=ExtResource("ext_12")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10, 2.02, -3.17)
+text = "hospital_theater/moved"
+standing = true
+
+[node name="PrintsNurseHorseback" parent="Props" unique_id=1083210055 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 1.75, 1.4)
+picture = "nurse_horseback"
+
+[node name="PrintsBecomeNurse" parent="Props" unique_id=1433188640 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.15, 1.75, 1.4)
+picture = "become_nurse"
+
+[node name="PrintsRollCall" parent="Props" unique_id=473871709 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 1.75, 1.4)
+picture = "roll_call"
+
+[node name="PrintsLifelongJob" parent="Props" unique_id=179119635 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 1.75, 1.4)
+picture = "lifelong_job"
+
+[node name="PrintsLetThemGrow" parent="Props" unique_id=1569876218 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.95, 1.75, 1.4)
+picture = "let_them_grow"
+
+[node name="PrintsMoreCourtesy" parent="Props" unique_id=479675609 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.75, 1.4)
+picture = "more_courtesy"
+
+[node name="PrintsSwim" parent="Props" unique_id=1545642632 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 1.75, 1.4)
+picture = "swim"
+
+[node name="PrintsEatFruit" parent="Props" unique_id=2001424332 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 1.85, 1.4)
+picture = "eat_fruit"
+
+[node name="PrintsSummerMilk" parent="Props" unique_id=1868878126 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 1.75, 1.4)
+picture = "summer_milk"
+
+[node name="PrintsMarchToHealth" parent="Props" unique_id=876522956 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.9, 1.75, 5.45)
+picture = "march_to_health"
+
+[node name="PrintsKeepFit" parent="Props" unique_id=791392016 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.9, 1.75, 6.35)
+picture = "keep_fit"
+
+[node name="PrintsSafetyFirst" parent="Props" unique_id=204799356 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1.75, -8.9)
+picture = "safety_first"
+
+[node name="PrintsHealthySkin" parent="Props" unique_id=1823020268 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.42, 1.75, -8.9)
+picture = "healthy_skin"
+
+[node name="PrintsGoggles" parent="Props" unique_id=313931024 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.9, 1.75, -8.25)
+picture = "goggles"
+
+[node name="PrintsKeepClean" parent="Props" unique_id=681499600 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.9, 1.8, -5.7)
+picture = "keep_clean"
+
+[node name="PrintsProtectHands" parent="Props" unique_id=1180590231 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.15, 1.75, -5.1)
+picture = "protect_hands"
+
+[node name="PrintsWorkWithCare" parent="Props" unique_id=1696970818 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.28, 1.75, -5.1)
+picture = "work_with_care"
+
+[node name="PrintsRulesOfHealth" parent="Props" unique_id=726244222 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.65, 1.8, 3.1)
+picture = "rules_of_health"
+
+[node name="PrintsWarmMilk" parent="Props" unique_id=300889420 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 1.75, 3.1)
+picture = "warm_milk"
+
+[node name="PrintsCheckUps" parent="Props" unique_id=413816478 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.13, 1.75, 3.1)
+picture = "check_ups"
+
+[node name="PrintsHealthPoints" parent="Props" unique_id=606198907 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1, 1.8, 3.1)
+picture = "health_points"
+
+[node name="PrintsWard1870" parent="Props" unique_id=289154726 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1, 1.9, 9.3)
+picture = "ward_1870"
+
+[node name="PrintsWard1908" parent="Props" unique_id=289155592 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1, 1.9, 13.4)
+picture = "ward_1908"
+
+[node name="PrintsMarchBooks" parent="Props" unique_id=1553792817 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.9, 1.95, -2.9)
+picture = "march_books"
+
+[node name="PrintsPlentyOfSleep" parent="Props" unique_id=1683767378 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.05, 1.95, -2.9)
+picture = "plenty_of_sleep"
+
+[node name="PrintsJanuaryBooks" parent="Props" unique_id=316353856 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2, 1.95, -2.9)
+picture = "january_books"
+
+[node name="PrintsDryClothes" parent="Props" unique_id=1468805289 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.8, -2.9)
+picture = "dry_clothes"
+
+[node name="PrintsFoodsThatCount" parent="Props" unique_id=1124039709 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.35, 1.8, -2.9)
+picture = "foods_that_count"
+
+[node name="PrintsFunOffTheJob" parent="Props" unique_id=498865448 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 1.8, -2.9)
+picture = "fun_off_the_job"
+
+[node name="PrintsEatThese" parent="Props" unique_id=2017650747 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.55, 1.75, 2.9)
+picture = "eat_these"
+
+[node name="PrintsGoodBreakfast" parent="Props" unique_id=394258404 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.34, 1.75, 2.9)
+picture = "good_breakfast"
+
+[node name="PrintsWillieWinkie" parent="Props" unique_id=1181926325 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 19.05, 1.75, -9.1)
+picture = "willie_winkie"
+
+[node name="PrintsMissMuffet" parent="Props" unique_id=16820843 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.3, 1.75, -9.1)
+picture = "miss_muffet"
+
+[node name="PrintsBeanstalk" parent="Props" unique_id=1528072733 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.4, 1.85, -9.1)
+picture = "beanstalk"
+
+[node name="PrintsSnowWhite" parent="Props" unique_id=777332656 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16.55, 1.85, -9.1)
+picture = "snow_white"
+
+[node name="PrintsBirdsOfTheWorld" parent="Props" unique_id=1439075002 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.85, 1.75, -9.1)
+picture = "birds_of_the_world"
+
+[node name="PrintsElephant" parent="Props" unique_id=637583257 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.85, 1.75, -9.1)
+
+[node name="PrintsHippo" parent="Props" unique_id=1600542536 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.85, 1.75, -9.1)
+picture = "hippo"
+
+[node name="PrintsHerons" parent="Props" unique_id=1273623319 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.85, 1.75, -9.1)
+picture = "herons"
+
+[node name="PrintsPenguins" parent="Props" unique_id=1180700689 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.9, 1.75, -9.1)
+picture = "penguins"
+
+[node name="PrintsPolarBear" parent="Props" unique_id=615850304 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.95, 1.75, -9.1)
+picture = "polar_bear"
+
+[node name="PrintsJellyfish" parent="Props" unique_id=1232299474 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9, 1.75, -9.1)
+picture = "jellyfish"
+
+[node name="PrintsOrangutan" parent="Props" unique_id=1139133527 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.15, 1.75, -9.1)
+picture = "orangutan"
+
+[node name="PrintsGoodLunch" parent="Props" unique_id=2008011531 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.1, 1.75, -9.6)
+picture = "good_lunch"
+
+[node name="PrintsGoodGrades" parent="Props" unique_id=1640170279 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.1, 1.75, -10.35)
+picture = "good_grades"
+
+[node name="PrintsPanther" parent="Props" unique_id=660593274 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.1, 1.85, -11.9)
+picture = "panther"
+
+[node name="PrintsPetShow" parent="Props" unique_id=823064786 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.1, 1.95, -13.05)
+picture = "pet_show"
+
+[node name="PrintsKindToBooks" parent="Props" unique_id=40188847 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.1, 1.95, -13.85)
+picture = "kind_to_books"
+
+[node name="PrintsCatBoat" parent="Props" unique_id=1056705030 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.45, 1.6, 9.1)
+picture = "cat_boat"
+
+[node name="PrintsGoldfish" parent="Props" unique_id=1961697240 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.92, 1.6, 9.1)
+picture = "goldfish"
+
+[node name="PrintsLemon" parent="Props" unique_id=1605139171 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 1.7, 9.1)
+picture = "lemon"
+
+[node name="PrintsYellowDock" parent="Props" unique_id=508186629 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.14, 1.6, 9.1)
+picture = "yellow_dock"
+
+[node name="PrintsApothecary" parent="Props" unique_id=1504961880 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.7, 13)
+picture = "apothecary"
+
+[node name="PrintsFoxglove" parent="Props" unique_id=618848306 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.7, 12.35)
+picture = "foxglove"
+
+[node name="PrintsPeppermint" parent="Props" unique_id=1195626252 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.7, 11.7)
+picture = "peppermint"
+
+[node name="PrintsHollyhock" parent="Props" unique_id=453903573 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.7, 11.05)
+picture = "hollyhock"
+
+[node name="PrintsValerian" parent="Props" unique_id=389148986 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.7, 10.4)
+picture = "valerian"
+
+[node name="PrintsMullein" parent="Props" unique_id=1861202046 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.7, 9.75)
+picture = "mullein"
+
+[node name="PrintsXray1909" parent="Props" unique_id=1945130911 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 1.75, 6.1)
+picture = "xray_1909"
+
+[node name="PrintsSpool" parent="Props" unique_id=1613838101 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.1, 1.75, 10.8)
+picture = "spool"
+
+[node name="PrintsHandWithRing" parent="Props" unique_id=2085115311 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.1, 1.75, 10.1)
+picture = "hand_with_ring"
+
+[node name="PrintsTwoHands" parent="Props" unique_id=1629025936 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.1, 1.75, 9.4)
+picture = "two_hands"
+
+[node name="PrintsFrog" parent="Props" unique_id=1545170198 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.1, 1.75, 8.7)
+picture = "frog"
+
+[node name="PrintsCenturyMaid" parent="Props" unique_id=42224877 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17, 1.75, 10.5)
+picture = "century_maid"
+
+[node name="PrintsEinStein" parent="Props" unique_id=1376408903 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16.25, 1.75, 10.5)
+picture = "ein_stein"
+
+[node name="PrintsMapOfTheEar" parent="Props" unique_id=564328628 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.7, 1.75, -2.4)
+picture = "map_of_the_ear"
+
+[node name="PrintsViewsOfTheHead" parent="Props" unique_id=1976919966 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.7, 1.75, -2.4)
+picture = "views_of_the_head"
+
+[node name="PrintsRhinoceros" parent="Props" unique_id=860676804 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, 1.75, -2.4)
+picture = "rhinoceros"
+
+[node name="PrintsThinking" parent="Props" unique_id=1394966116 instance=ExtResource("ext_209")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.7, 1.75, -2.4)
+picture = "thinking"
+
+[node name="PrintsCleanTeeth" parent="Props" unique_id=729738661 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.45, 1.75, 5.9)
+picture = "clean_teeth"
+
+[node name="PrintsDentalCare" parent="Props" unique_id=1750199227 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.5, 1.75, 5.9)
+picture = "dental_care"
+
+[node name="PrintsTheHand" parent="Props" unique_id=1793183748 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.1, 1.75, 1.72)
+picture = "the_hand"
+
+[node name="PrintsMicroscopes" parent="Props" unique_id=560834159 instance=ExtResource("ext_209")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.1, 1.75, -8.25)
+picture = "microscopes"
+
+[node name="PrintsMicroscopicObjects" parent="Props" unique_id=12595949 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 19.3, 1.75, -2.6)
+picture = "microscopic_objects"
+
+[node name="PrintsSnowflakes" parent="Props" unique_id=473651269 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.65, 1.75, -2.6)
+picture = "snowflakes"
+
+[node name="PrintsFly" parent="Props" unique_id=892801555 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16.45, 1.75, -2.6)
+picture = "fly"
+
+[node name="PrintsVaccinated" parent="Props" unique_id=780822042 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.6, 1.75, -2.6)
+picture = "vaccinated"
+
+[node name="PrintsTheatreD" parent="Props" unique_id=1223340473 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.95, 1.65, -5.1)
+picture = "theatre_d"
+
+[node name="PrintsFourSkeletons" parent="Props" unique_id=10211516 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.6, 1.65, -3.15)
+picture = "four_skeletons"
+
+[node name="PrintsWithASpade" parent="Props" unique_id=680250354 instance=ExtResource("ext_209")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -19.2, 1.65, -3.15)
+picture = "with_a_spade"
+
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
+
+[node name="FrontGlobe1" type="OmniLight3D" parent="Lights" unique_id=1571215970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.65, 2.6, 6.9)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 5.72
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="FrontGlobe2" type="OmniLight3D" parent="Lights" unique_id=1571215971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 2.6, 2.9)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.94
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="FrontGlobe3" type="OmniLight3D" parent="Lights" unique_id=1571215972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 2.6, 3)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.94
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="FrontGlobe4" type="OmniLight3D" parent="Lights" unique_id=1571215973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 2.6, 6.6)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.68
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="FrontGlobe5" type="OmniLight3D" parent="Lights" unique_id=1571215974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.6, -7)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 5.2
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="FrontFlowers" type="OmniLight3D" parent="Lights" unique_id=1167292074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3, 2.2, 4)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 3.38
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_attenuation = 0.8
+
+[node name="NightKitchen" type="OmniLight3D" parent="Lights" unique_id=1004541759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 2.65, 0.5)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 5.2
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="NightMiddle" type="OmniLight3D" parent="Lights" unique_id=1149341864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.6, 2.65, -0.2)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.16
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="NightWindow" type="OmniLight3D" parent="Lights" unique_id=1541055281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.6, 2.65, 0.2)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 3.64
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.0
+omni_attenuation = 0.8
+
+[node name="NightBoard" type="OmniLight3D" parent="Lights" unique_id=802899361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3, 1.72, -2.35)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 2.6
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_attenuation = 0.8
+
+[node name="WardGlobe1" type="OmniLight3D" parent="Lights" unique_id=1027730855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.4, 2.75, 5.2)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 3.51
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="WardGlobe2" type="OmniLight3D" parent="Lights" unique_id=1027730856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 2.75, 5.2)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 3.51
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="WardGlobe3" type="OmniLight3D" parent="Lights" unique_id=1027730857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.4, 2.75, 9)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 3.51
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="WardGlobe4" type="OmniLight3D" parent="Lights" unique_id=1027730858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 2.75, 9)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 3.51
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="WardGlobe5" type="OmniLight3D" parent="Lights" unique_id=1027730859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.4, 2.75, 12.8)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 3.51
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="WardGlobe6" type="OmniLight3D" parent="Lights" unique_id=1027730860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 2.75, 12.8)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 3.51
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="ChildrenLightDoor" type="OmniLight3D" parent="Lights" unique_id=340607316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, 2.62, -11.9)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 3.9
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.0
+omni_attenuation = 0.8
+
+[node name="ChildrenLightToys" type="OmniLight3D" parent="Lights" unique_id=341182639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 2.62, -12.1)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.42
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="ChildrenLightPlay" type="OmniLight3D" parent="Lights" unique_id=341034838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 2.62, -11.6)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 3.38
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.0
+omni_attenuation = 0.8
+
+[node name="ChildrenLightNursery" type="OmniLight3D" parent="Lights" unique_id=16619224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.9, 2.62, -12.2)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 3.12
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.0
+omni_attenuation = 0.8
+
+[node name="ChildrenLightTable" type="OmniLight3D" parent="Lights" unique_id=521080552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.05, 1.62, -12)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 2.34
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 3.0
+omni_attenuation = 0.8
+
+[node name="ChildrenLightDesk" type="OmniLight3D" parent="Lights" unique_id=340596551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7, 1.02, -9.45)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 1.82
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 2.6
+omni_attenuation = 0.8
+
+[node name="PharmacyLight1" type="OmniLight3D" parent="Lights" unique_id=326869533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 2.45, 11.9)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.42
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="PharmacyLight2" type="OmniLight3D" parent="Lights" unique_id=326869534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 2.45, 11.9)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.42
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="PharmacyLight3" type="OmniLight3D" parent="Lights" unique_id=326869535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.45, 11.9)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.42
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="PharmacyLight4" type="OmniLight3D" parent="Lights" unique_id=326869536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.45, 11.9)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.42
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="PharmacyLightScales" type="OmniLight3D" parent="Lights" unique_id=1983669543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.15, 1.3, 14.45)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 1.82
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 3.2
+omni_attenuation = 0.8
+
+[node name="PharmacyLightDesk" type="OmniLight3D" parent="Lights" unique_id=2123133203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.15, 14.4)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 1.82
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 3.2
+omni_attenuation = 0.8
+
+[node name="XrayA" type="OmniLight3D" parent="Lights" unique_id=487584740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, 2.7, 9.3)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.42
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="XrayB" type="OmniLight3D" parent="Lights" unique_id=487584741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.3, 2.7, 9.5)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.42
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="XrayC" type="OmniLight3D" parent="Lights" unique_id=487584742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, 2.7, 13.6)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.42
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="XrayD" type="OmniLight3D" parent="Lights" unique_id=487584743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.3, 2.7, 13.3)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.16
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="XrayE" type="OmniLight3D" parent="Lights" unique_id=487584744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 2.7, 6.85)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 2.6
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 4.5
+omni_attenuation = 0.8
+
+[node name="XrayFilms" type="OmniLight3D" parent="Lights" unique_id=1250242078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.3, 2.7, 8.5)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 2.86
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 6.0
+omni_attenuation = 0.8
+
+[node name="XrayDarkSink" type="OmniLight3D" parent="Lights" unique_id=1596216698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 2.15, 14.2)
+light_color = Color(1, 0.1882353, 0.09411765, 1)
+light_energy = 0.832
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_attenuation = 0.8
+
+[node name="XrayDarkBench" type="OmniLight3D" parent="Lights" unique_id=1115238917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 2.15, 11.3)
+light_color = Color(1, 0.1882353, 0.09411765, 1)
+light_energy = 0.676
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_attenuation = 0.8
+
+[node name="ConsultingLamp1" type="OmniLight3D" parent="Lights" unique_id=301799264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 2.72, 0.6)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.42
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="ConsultingLamp2" type="OmniLight3D" parent="Lights" unique_id=301799265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 2.72, 2.6)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.42
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="ConsultingLamp3" type="OmniLight3D" parent="Lights" unique_id=301799266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2, 2.72, 3.9)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.42
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="ConsultingLamp4" type="OmniLight3D" parent="Lights" unique_id=301799267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 2.72, -1.2)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 2.6
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 5.5
+omni_attenuation = 0.8
+
+[node name="ConsultingDesk" type="OmniLight3D" parent="Lights" unique_id=269163532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.14, 1.06, 1.85)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 2.6
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 3.2
+omni_attenuation = 0.8
+
+[node name="ConsultingBooth" type="OmniLight3D" parent="Lights" unique_id=290445537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.85, 1.95, 5.24)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 1.82
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 2.4
+omni_attenuation = 0.8
+
+[node name="LabGlobeA" type="OmniLight3D" parent="Lights" unique_id=2136722968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 2.6, -5.8)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.42
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="LabGlobeB" type="OmniLight3D" parent="Lights" unique_id=2136722969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 2.6, -7.2)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.16
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.0
+omni_attenuation = 0.8
+
+[node name="LabGlobeC" type="OmniLight3D" parent="Lights" unique_id=2136722970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, 2.6, -4.6)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.42
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.0
+omni_attenuation = 0.8
+
+[node name="LabGlobeD" type="OmniLight3D" parent="Lights" unique_id=2136722971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 2.6, -6)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.16
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.0
+omni_attenuation = 0.8
+
+[node name="LabBloodLight" type="OmniLight3D" parent="Lights" unique_id=426940150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.52, 1.2, -4.8)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 1.3
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 2.2
+omni_attenuation = 0.8
+
+[node name="LabWarmShelf" type="OmniLight3D" parent="Lights" unique_id=383384663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 1.45, -8.2)
+light_color = Color(1, 0.6901961, 0.3764706, 1)
+light_energy = 0.91
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 1.6
+omni_attenuation = 0.8
+
+[node name="SurgeryLight1" type="OmniLight3D" parent="Lights" unique_id=1687559769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 3.2, -7.1)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.16
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.0
+omni_attenuation = 0.8
+
+[node name="SurgeryLight2" type="OmniLight3D" parent="Lights" unique_id=1687559770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 3.2, -7.1)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.16
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.0
+omni_attenuation = 0.8
+
+[node name="SurgeryLight3" type="OmniLight3D" parent="Lights" unique_id=1687559771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.35, 3.2, -12)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.94
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="SurgeryLight4" type="OmniLight3D" parent="Lights" unique_id=1687559772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 3.2, -12)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 4.94
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 7.5
+omni_attenuation = 0.8
+
+[node name="SurgeryLight5" type="OmniLight3D" parent="Lights" unique_id=1687559773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.2, -14.35)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 2.86
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 6.0
+omni_attenuation = 0.8
+
+[node name="TheaterDusk" type="OmniLight3D" parent="Lights" unique_id=980087715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 3.2, -11.9)
+light_color = Color(0.65882355, 0.7137255, 0.9019608, 1)
+light_energy = 3.9
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 9.0
+omni_attenuation = 0.8
+
+[node name="TheaterDuskSouth" type="OmniLight3D" parent="Lights" unique_id=613450358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 3.2, -9.4)
+light_color = Color(0.78431374, 0.65882355, 0.627451, 1)
+light_energy = 1.82
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="TheaterGlobeW" type="OmniLight3D" parent="Lights" unique_id=122731340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.4, 2.45, -5.4)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 2.6
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 6.5
+omni_attenuation = 0.8
+
+[node name="TheaterGlobeE" type="OmniLight3D" parent="Lights" unique_id=122731322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2.45, -5.4)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 2.6
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 6.5
+omni_attenuation = 0.8
+
+[node name="TheaterTableLight" type="OmniLight3D" parent="Lights" unique_id=564715340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 1.3, -12.6)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 1.43
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 6.0
+omni_attenuation = 0.8
 
 [node name="Reflections" type="Node3D" parent="." unique_id=1611438272]
 
