@@ -3,7 +3,7 @@ extends Piano
 ## Cornelius Vane's grand. Sitting down takes the piano's chair in the band, and Tab makes
 ## it a plain piano, for the mouse as well.
 
-var playing: LullBandPlaying
+var chair_play: LullBandPlaying
 var chair: PropStation
 
 
@@ -31,10 +31,10 @@ func _ready() -> void:
 	sheet.position = Vector3(0.1, 1.085, 0.524)
 	sheet.rotation.x = -0.32
 	add_child(sheet)
-	playing = LullBandPlaying.make(&"piano", chair, sheet)
-	playing.sound_through = keys.press
-	playing.stop_through = keys.release
-	add_child(playing)
+	chair_play = LullBandPlaying.make(&"piano", chair, sheet)
+	chair_play.sound_through = keys.press
+	chair_play.stop_through = keys.release
+	add_child(chair_play)
 	chair.pressed.connect(_on_input)
 	chair.finished.connect(func() -> void: seat.call(&"_move_mouse", -1))
 

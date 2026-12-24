@@ -14,7 +14,7 @@ const DEEP := 0.055
 func _ready() -> void:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	tool.set_material(Blocks.material("jazz_velvet_loose"))
+	tool.set_material(Blocks.material("jazz_band_velvet"))
 	var across := ceili(wide / FOLD * 10.0)
 	const DOWN := 5
 	for i: int in across + 1:
@@ -38,8 +38,8 @@ func _ready() -> void:
 	part(tool.commit(), Vector3.ZERO)
 	for edge: float in [0.03, 0.05]: # A hem in copper thread.
 		var path: Array[Vector3] = []
-		for i: int in across / 2 + 1:
-			var x := (float(i * 2) / across - 0.5) * wide
+		for i: int in across + 1:
+			var x := (float(i) / across - 0.5) * wide
 			var fold := sin(x * TAU / FOLD + sin(x * 3.1) * 0.7) * DEEP * 1.15 + sin(x * 5.7) * 0.012
 			path.append(Vector3(x, swag * (1.0 - pow(absf(x) / (wide / 2.0), 2.0)) + 0.012 * sin(x * 9.0) + edge, fold + 0.004))
 		tube(path, 0.004, "#c77a55 r0.5 m0.6")

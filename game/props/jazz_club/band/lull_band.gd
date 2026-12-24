@@ -136,6 +136,7 @@ func _start(tune_id: String) -> void:
 
 
 func stop() -> void:
+	_heard = true # Whoever stopped it knows about it.
 	counting = false
 	_next_alone = -1.0
 	if not playing:
@@ -211,7 +212,7 @@ func chord_now() -> Dictionary:
 func chord_next() -> Dictionary:
 	if _about.is_empty():
 		return {}
-	var now := maxf(beat_now(), 0.0)
+	var now := maxf(beat_now() + 0.12, 0.0)
 	var here: String = LullTunes.chord_at(_about, now).name
 	for i: int in range(1, 33):
 		var at := floorf(now) + i

@@ -86,6 +86,8 @@ func riff_now() -> Dictionary # The chorus of nobody_blues that the player's own
 
 `sound_note` on a part that isn't the player's only sounds it: it isn't kept, and `struck` isn't sent. The band's horns lie out of the riff chorus while `memory.desk.current` is 0 or more. The first time the player is in the hall the band is already playing, quietly, and it goes on to the next tune by itself. A tune that was asked for ends with silence. Words, melody and beat times of each tune are in `data/jazz_club/tunes.json`.
 
+`LullBandPlaying` turns the keys of any station into one part (`LullBandChair`, `LullBandPiano`), and `LullBandSheet` shows the bar, the chord and the solos on a stand. The instruments are models from `tools/jazz_club/band_models.py`, and the crest is the material `jazz_band_crest`.
+
 `LullRecord` (`band/lull_record.gd`) is a node that plays a tune from anywhere, as a gramophone would: `setup(tune_id, takes, old)`, `play()`, `stop()`, `clock` and the signal `ended`.
 
 

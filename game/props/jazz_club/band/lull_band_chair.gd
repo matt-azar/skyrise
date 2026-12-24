@@ -10,16 +10,16 @@ const CHAIRS: Dictionary[StringName, Dictionary] = {
 	&"trumpet": {"eye": Vector3(0, 1.24, -0.06), "focus": Vector3(0.05, 0.98, 0.6), "sheet": [Vector3(0.11, 0.99, 0.5), Vector3(-28, 180, 0), 1.0], "use": [Vector3(0.8, 0.95, 0.5), Vector3(0, 0.5, 0)],
 			"rest": [Vector3(-0.33, 0.44, 0.2), Vector3(-90, 20, 0)], "held": [Vector3(0.05, -0.125, -0.3), Vector3(4, -11, -6)], "stand": Vector3(-0.33, 0, 0.2), "prompt": "Sit in on trumpet"},
 	&"tenor": {"eye": Vector3(0, 1.24, -0.06), "focus": Vector3(0.05, 0.98, 0.6), "sheet": [Vector3(0.11, 0.99, 0.5), Vector3(-28, 180, 0), 1.0], "use": [Vector3(0.8, 0.95, 0.5), Vector3(0, 0.5, 0)],
-			"rest": [Vector3(-0.33, 0.17, 0.16), Vector3(-8, 15, 0)], "held": [Vector3(0.13, -0.83, -0.33), Vector3(-8, 160, 10)], "stand": Vector3(-0.33, 0, 0.16), "prompt": "Sit in on tenor saxophone"},
+			"rest": [Vector3(-0.33, 0.17, 0.16), Vector3(-8, 15, 0)], "held": [Vector3(0.18, -0.77, -0.42), Vector3(-8, 160, 10)], "stand": Vector3(-0.33, 0, 0.16), "prompt": "Sit in on tenor saxophone"},
 	&"clarinet": {"eye": Vector3(0, 1.24, -0.06), "focus": Vector3(0.05, 0.98, 0.6), "sheet": [Vector3(0.11, 0.99, 0.5), Vector3(-28, 180, 0), 1.0], "use": [Vector3(0.8, 0.95, 0.5), Vector3(0, 0.5, 0)],
-			"rest": [Vector3(-0.33, 0.35, 0.2), Vector3(-90, 160, 0)], "held": [Vector3(0.075, -0.3, -0.29), Vector3(-41, -16, 0)], "stand": Vector3(-0.33, 0, 0.2), "prompt": "Sit in on clarinet"},
+			"rest": [Vector3(-0.33, 0.35, 0.2), Vector3(-90, 160, 0)], "held": [Vector3(0.1, -0.2, -0.36), Vector3(-12, -12, 0)], "stand": Vector3(-0.33, 0, 0.2), "prompt": "Sit in on clarinet"},
 	&"trombone": {"eye": Vector3(0, 1.24, -0.06), "focus": Vector3(0.05, 0.98, 0.6), "sheet": [Vector3(0.11, 0.99, 0.5), Vector3(-28, 180, 0), 1.0], "use": [Vector3(0.8, 0.95, 0.5), Vector3(0, 0.5, 0)],
 			"rest": [Vector3(-0.375, 1.09, 0.05), Vector3(90, 0, 0)], "held": [Vector3(0.085, -0.14, -0.34), Vector3(-3, -14, -14)], "stand": Vector3(-0.33, 0, -0.065), "prompt": "Sit in on trombone"},
 	&"guitar": {"eye": Vector3(0, 1.2, -0.04), "focus": Vector3(0.02, 0.86, 0.6), "sheet": [Vector3(0.13, 0.98, 0.72), Vector3(-20, 180, 0), 1.2], "use": [Vector3(1.0, 1.1, 0.5), Vector3(-0.2, 0.55, 0)],
-			"rest": [Vector3(-0.5, 0.235, 0.06), Vector3(-13, 0, 0)], "held": [Vector3(0.16, -0.5, -0.34), Vector3(-34, 180, 78)], "stand": Vector3(-0.5, 0, 0.02), "prompt": "Sit in on guitar"},
+			"rest": [Vector3(-0.5, 0.235, 0.06), Vector3(-13, 0, 0)], "held": [Vector3(0.3, -0.33, -0.42), Vector3(-34, 180, -80)], "stand": Vector3(-0.5, 0, 0.02), "prompt": "Sit in on guitar"},
 	&"bass": {"eye": Vector3(-0.4, 1.66, -0.42), "focus": Vector3(-0.21, 1.2, 0.5), "sheet": [Vector3(-0.46, 1.25, 0.4), Vector3(-18, 186, 0), 1.2], "use": [Vector3(0.7, 1.9, 0.45), Vector3(0, 0.95, 0)],
 			"rest": [Vector3(0, 0.0, 0.04), Vector3(-7, 0, 0)], "stand": Vector3(0, 0, 0), "prompt": "Sit in on bass"},
-	&"drums": {"eye": Vector3(0.05, 1.18, -0.92), "focus": Vector3(0.12, 0.7, 0.1), "sheet": [Vector3(0.72, 1.02, -0.02), Vector3(-14, 218, 0), 1.35], "use": [Vector3(1.3, 0.9, 1.1), Vector3(0, 0.45, -0.1)],
+	&"drums": {"eye": Vector3(0.05, 1.18, -0.92), "focus": Vector3(0.12, 0.7, 0.1), "sheet": [Vector3(0.72, 1.02, -0.02), Vector3(-14, 218, 0), 1.35], "use": [Vector3(1.3, 1.2, 1.1), Vector3(0, 0.6, -0.1)],
 			"rest": [Vector3.ZERO, Vector3.ZERO], "prompt": "Sit in on drums"},
 }
 ## Where a stick lands for each drum, and how far it dips.
@@ -121,7 +121,7 @@ static func _disc(radius: float) -> ArrayMesh:
 	tool.set_normal(Vector3(0, 0, 1))
 	tool.set_tangent(Plane(1, 0, 0, 1))
 	for i: int in 48:
-		for corner: Vector2 in [Vector2.ZERO, Vector2.from_angle(-TAU * (i + 1) / 48.0), Vector2.from_angle(-TAU * i / 48.0)]:
+		for corner: Vector2 in [Vector2.ZERO, Vector2.from_angle(-TAU * i / 48.0), Vector2.from_angle(-TAU * (i + 1) / 48.0)]:
 			tool.set_uv(Vector2(0.5 + corner.x * 0.5, 0.5 - corner.y * 0.5))
 			tool.add_vertex(Vector3(corner.x * radius, corner.y * radius, 0))
 	return tool.commit()

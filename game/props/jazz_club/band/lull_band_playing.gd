@@ -60,6 +60,7 @@ var _ends: Array[Array] = [] # [beat, note]
 var _hand := 0
 var _own := 0.0 # Beats, while no tune is played.
 var _timed := -1.0
+var _last := -1.0
 var _lick := 0
 var _look := 0.0
 
@@ -132,6 +133,7 @@ func _on_input(event: InputEvent) -> void:
 	match code:
 		KEY_TAB:
 			free = not free
+			_due.clear()
 			_timed = -1.0
 			station.say_hint(hint())
 		KEY_ENTER, KEY_KP_ENTER:
@@ -267,12 +269,13 @@ func _process(delta: float) -> void:
 	if station.in_use():
 		_own += delta * REST_TEMPO / 60.0
 		var beat := now()
-		if beat < _timed - 1.0: # A new tune, or none.
+		if beat < _last - 1.0: # A new tune, or none.
 			_timed = -1.0
 			_due.clear()
 			for end: Array in _ends:
 				_stop(end[1])
 			_ends.clear()
+		_last = beat
 		if part == &"drums" and free:
 			_keep_time(beat)
 		_run(beat)

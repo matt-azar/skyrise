@@ -5,7 +5,7 @@ extends Node3D
 
 const SIZE := Vector2(0.36, 0.27)
 const INK := Color("1f2436")
-const FADED := Color("6d675c")
+const FADED := Color("55503f")
 const RED := Color("a8402c")
 const NEAR := 5.0
 
@@ -24,24 +24,17 @@ var _shown: Array = []
 
 func _ready() -> void:
 	var paper := MeshInstance3D.new()
-	paper.mesh = Blocks.box_mesh(Vector3(SIZE.x, SIZE.y, 0.002), "#e9e0c8 r0.85 g0.22")
+	paper.mesh = Blocks.box_mesh(Vector3(SIZE.x, SIZE.y, 0.002), "#e9e0c8 r0.85 g0.3")
 	paper.position.z = -0.0015
 	paper.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	add_child(paper)
-	for i: int in 5: # The part itself, printed faintly.
-		var line := MeshInstance3D.new()
-		line.mesh = Blocks.box_mesh(Vector3(SIZE.x - 0.04, 0.0007, 0.0004), "#a89f8c r0.9")
-		line.position = Vector3(0, 0.026 + i * 0.0085, 0)
-		line.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
-		line.visibility_range_end = NEAR
-		add_child(line)
 	var left := -SIZE.x / 2.0 + 0.02
 	_title = _words(0.017, Vector3(left, 0.115, 0.001), "serif_bold", INK, HORIZONTAL_ALIGNMENT_LEFT)
-	_bar = _words(0.014, Vector3(-left, 0.115, 0.001), "typed", FADED, HORIZONTAL_ALIGNMENT_RIGHT)
+	_bar = _words(0.014, Vector3(-left, 0.115, 0.001), "serif", FADED, HORIZONTAL_ALIGNMENT_RIGHT)
 	_chord = _words(0.072, Vector3(left, 0.043, 0.0015), "serif_bold", INK, HORIZONTAL_ALIGNMENT_LEFT)
 	_next = _words(0.026, Vector3(-left, 0.043, 0.0015), "serif", FADED, HORIZONTAL_ALIGNMENT_RIGHT)
 	_who = _words(0.027, Vector3(0, -0.052, 0.001), "serif_bold", INK, HORIZONTAL_ALIGNMENT_CENTER)
-	_keys = _words(0.0125, Vector3(0, -0.108, 0.001), "typed", FADED, HORIZONTAL_ALIGNMENT_CENTER)
+	_keys = _words(0.0155, Vector3(0, -0.108, 0.001), "serif", FADED, HORIZONTAL_ALIGNMENT_CENTER)
 	_dot_ink = [Blocks.material("#b9ae98 r0.9"), Blocks.material("#1f2436 r0.8"), Blocks.material("#d9694f r0.6 g0.7")]
 	for i: int in 4:
 		var dot := MeshInstance3D.new()
@@ -88,7 +81,7 @@ func refresh(band: LullBand, theirs: bool, free: bool) -> void:
 	elif theirs and wait > 0.0 and wait <= 128.0:
 		who = "Your solo in %d bars" % ceili(wait / 4.0)
 	elif leader != &"":
-		who = "%s has it" % String(LullBandPlaying.NAMES.get(leader, "")).capitalize()
+		who = "The drums have it" if leader == &"drums" else "%s has it" % String(LullBandPlaying.NAMES.get(leader, "")).capitalize()
 	else:
 		who = String(band.section_now().get("name", ""))
 	_put(_title, about.title)

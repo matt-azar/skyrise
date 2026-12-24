@@ -87,7 +87,7 @@ def batten():
 def easel():
     """The leader's stand, whose card and sign come from its script. It faces +Z."""
     return [tube([[x * 0.2, 0, 0.1], [x * 0.17, 1.4, -0.06]], 0.013, WOOD_LOOSE) for x in (-1, 1)] + [tube([[0, 0, -0.3], [0, 1.36, -0.075]], 0.012, WOOD_LOOSE), b(0.4, 0.03, 0.02, 0, 1.28, -0.05, WOOD_LOOSE, r=0.004), b(0.46, 0.022, 0.05, 0, 0.715, 0.065, WOOD_LOOSE, r=0.004), b(0.37, 0.025, 0.018, 0, 0.28, 0.066, WOOD_LOOSE, r=0.004),
-        s(0.46, 1.36, 0.2, 0, 0, -0.03, "none"), lathe([[0, 0], [0.02, 0], [0.02, 0.012], [0.008, 0.02], [0, 0.022]], 0, 1.36, -0.075, COPPER_PAINT, sides=14)]
+        s(0.44, 1.3, 0.12, 0, 0, -0.1, "none"), lathe([[0, 0], [0.02, 0], [0.02, 0.012], [0.008, 0.02], [0, 0.022]], 0, 1.36, -0.075, COPPER_PAINT, sides=14)]
 
 
 PROPS = {
@@ -97,7 +97,7 @@ PROPS = {
     "jazz_band_guitar": prop(chair() + stand(0.13, 0.98, 0.72, 20, 180) + [s(0.35, 0.9, 0.3, -0.5, 0, 0, "none"), s(0.3, 1.1, 0.1, 0.13, 0, 0.78, "none")], script=B + "lull_band_chair"),
     "jazz_band_bass": prop(stand(-0.46, 1.25, 0.4, 18, 186) + [s(0.66, 1.9, 0.34, 0, 0, -0.02, "none"), s(0.24, 1.2, 0.1, -0.46, 0, 0.46, "none")], script=B + "lull_band_chair"),
     "jazz_band_drums": prop(stand(0.72, 1.02, -0.02, 14, 218, 0.52, 0.4) + [s(1.2, 1.0, 0.62, 0, 0, 0.08, "none"), s(1.2, 0.7, 0.4, 0.0, 0, -0.4, "none")], script=B + "lull_band_chair"),
-    "jazz_band_microphone": prop(stand(0.3, 1.2, 0.36, 14, 205, 0.58, 0.4) + [s(0.24, 1.4, 0.24, 0, 0, 0, "none")], models=[{"scene": "res://art/models/jazz_band_microphone/microphone.glb", "at": [0, 0, 0]}], script=B + "lull_band_microphone"),
+    "jazz_band_microphone": prop(stand(0.38, 1.22, 0.36, 14, 205, 0.58, 0.4) + [s(0.24, 1.4, 0.24, 0, 0, 0, "none")], models=[{"scene": "res://art/models/jazz_band_microphone/microphone.glb", "at": [0, 0, 0]}], script=B + "lull_band_microphone"),
     "jazz_band_leader": prop(easel(), script=B + "lull_band_leader"),
     "jazz_band_drape": prop([], script=B + "lull_band_drape"),
     "jazz_band_amplifier": prop(amplifier(), script=B + "lull_band_amplifier"),
