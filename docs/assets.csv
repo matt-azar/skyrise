@@ -3513,3 +3513,27 @@ art/textures/lib_floor/,Cream and slate marble floor (tools/assets/grand_library
 art/textures/lib_stone/,Limestone courses (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
 art/textures/lib_carpet/,Lapis carpet with gold stars (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
 art/textures/lib_glass/,Glass lenses in an iron floor (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_bell.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_blind.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_breath.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_bulb_off.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_bulb_on.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_clank.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_ding.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_kick.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_rope.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_snap.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_stamp.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_step_0.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_step_1.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_step_2.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_step_3.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_tube.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_wind.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_stacks_finger.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_stacks_gas.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_stacks_lift.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_stacks_long.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_stacks_press.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_stacks_tick.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_stacks_whistle.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
