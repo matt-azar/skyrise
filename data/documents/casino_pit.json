@@ -48,7 +48,7 @@
           "columns": [
             [
               "Come",
-              "A pass line bet made after the point is set"
+              "A pass bet made after the point"
             ],
             [
               "Don't pass",
@@ -64,7 +64,7 @@
             ],
             [
               "Hardways",
-              "A pair, before a 7 or the same number any other way"
+              "The number as a pair, before a 7"
             ],
             [
               "Center",
@@ -76,7 +76,7 @@
           "gap": 8
         },
         {
-          "small": "Place bets and hardways are off until there is a point."
+          "small": "Place bets and hardways are off until there is a point. A hardway also loses if its number comes up any other way."
         }
       ]
     ]
