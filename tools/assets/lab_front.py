@@ -100,7 +100,7 @@ for side in (-1, 1):
 page.text("WEIGHTS AND MEASURES", 0.615, 0.38, 0.215, wide=0.68)
 page.text("ANNEX   ·   PUBLIC COUNTER   ·   PLEASE RING", 0.615, 0.67, 0.115, face="sign_light", wide=0.68)
 
-# A calendar for November 1962. They went home on the sixteenth, a Friday.
+# A calendar for November 1962. They went home on the fifteenth, a Thursday.
 page = Page("calendar", 0.3, 0.42, 900, "#efe9d8")
 page.rect(0, 0, 1, 0.2, "#6d6a4d")
 page.text("NOVEMBER", 0.5, 0.075, 0.075, "#efe9d8")
@@ -112,7 +112,7 @@ for day in range(1, 31):
     x, y = 0.09 + cell % 7 * 0.137, 0.32 + cell // 7 * 0.125
     page.rect(x - 0.066, y - 0.055, x + 0.066, y + 0.065, None, "#b8b09a", 0.002)
     page.text(str(day), x, y, 0.045, RED if cell % 7 == 0 else INK)
-    if day <= 16:
+    if day <= 15:
         page.line(x - 0.05, y + 0.045 + dice.uniform(-0.01, 0.01), x + 0.05, y - 0.04 + dice.uniform(-0.01, 0.01), PEN, 0.005)
 page.text("Dust weights", 0.5, 0.95, 0.045, PEN, "hand")
 page.age()
@@ -122,7 +122,7 @@ page.text("TABLE OF EQUIVALENTS", 0.5, 0.085, 0.085, INK, "serif_bold")
 page.line(0.05, 0.15, 0.95, 0.15, INK)
 columns = ((("LENGTH", ""), ("3 barleycorns", "1 inch"), ("4 inches", "1 hand"), ("12 inches", "1 foot"), ("3 feet", "1 yard"), ("5½ yards", "1 rod"), ("40 rods", "1 furlong"), ("8 furlongs", "1 mile")),
            (("MEASURE", ""), ("4 gills", "1 pint"), ("2 pints", "1 quart"), ("4 quarts", "1 gallon"), ("2 gallons", "1 peck"), ("4 pecks", "1 bushel"), ("31½ gallons", "1 barrel"), ("2 barrels", "1 hogshead")),
-           (("WEIGHT", ""), ("27 11/32 grains", "1 dram"), ("16 drams", "1 ounce"), ("16 ounces", "1 pound"), ("14 pounds", "1 stone"), ("453.592 grams", "1 pound"), ("100 pounds", "1 hundredweight"), ("20 of those", "1 ton")))
+           (("WEIGHT", ""), ("27 11/32 grains", "1 dram"), ("16 drams", "1 ounce"), ("16 ounces", "1 pound"), ("14 pounds", "1 stone"), ("453.592 grams", "1 pound"), ("100 pounds", "1 hundredweight"), ("20 hundredweight", "1 ton")))
 for i, rows in enumerate(columns):
     x = 0.05 + i * 0.31
     for j, (left, right) in enumerate(rows):
@@ -131,7 +131,7 @@ for i, rows in enumerate(columns):
         page.text(right, x + 0.285, y, 0.042, INK, "serif", "rm", 0.125)
         if j:
             page.line(x, y + 0.042, x + 0.285, y + 0.042, "#b5a88a", 0.002)
-page.text("Form 118.  Correct to the edition of 1959.  Memorize where possible.", 0.5, 0.945, 0.034, INK, "typed")
+page.text("Form 118.  Edition of 1959.", 0.5, 0.945, 0.034, INK, "typed")
 page.age()
 
 page = Page("scale", 0.1, 0.045, 3000, "#efe9d8")
@@ -162,33 +162,26 @@ for i, (number, who) in enumerate((("1", "Col. Tull"), ("2", "Dr. Vail, Physics"
     y = 0.17 + i * 0.083
     page.text(number, 0.1, y, 0.066, RED, "typed", "lm")
     page.text(who, 0.23, y, 0.052, INK, "typed", "lm", 0.72)
-page.text("9  not in service", 0.1, 0.935, 0.045, PEN, "hand", "lm")
 page.age()
 
 page = Page("alarm", 0.3, 0.12, 1300, YELLOW, MAGENTA)
 page.text("TEST ALARM", 0.5, 0.36, 0.34, MAGENTA)
-page.text("PULL TO TEST.  THIS IS ONLY A TEST.", 0.5, 0.7, 0.13, MAGENTA, wide=0.82)
+page.text("PULL TO TEST.  STOPS AFTER 15 SECONDS.", 0.5, 0.7, 0.13, MAGENTA, wide=0.82)
 
-page = Page("shower", 0.4, 0.56, 760, IVORY, "#8b8672")
-page.text("AIR AND LIGHT", 0.5, 0.11, 0.085, MAGENTA, wide=0.8)
-for i, words in enumerate(("Stand on the grate.", "Press the button.", "Turn around when asked.", "Or do not. We cannot", "make you.", "Step off. You are clean.")):
-    y = 0.24 + i * 0.1
-    page.text(words, 0.21, y, 0.05, face="sign_light", anchor="lm", wide=0.7)
-    if i != 4:
-        page.text("12344 5"[i] if i < 4 else "5", 0.1, y, 0.07, MAGENTA, anchor="lm")
-page.line(0.08, 0.85, 0.92, 0.85, "#8b8672", 0.004)
-page.text("It tickles. Dr. Okafor has tried it.", 0.5, 0.905, 0.034, PEN, "hand", wide=0.82)
+page = Page("shower", 0.4, 0.5, 760, IVORY, "#8b8672")
+page.text("AIR SHOWER", 0.5, 0.11, 0.085, MAGENTA, wide=0.8)
+for i, words in enumerate(("Stand on the grate.", "Press the button.", "Turn around when told.", "Step off when the air stops.")):
+    y = 0.28 + i * 0.15
+    page.text(words, 0.21, y, 0.054, face="sign_light", anchor="lm", wide=0.7)
+    page.text(str(i + 1), 0.1, y, 0.075, MAGENTA, anchor="lm")
 
 page = Page("come_in", 0.56, 0.17, 900, IVORY, "#8b8672")
-page.text("PLEASE COME IN", 0.5, 0.42, 0.42, wide=0.8)
-page.text("Mind the step. There is no step.", 0.5, 0.76, 0.15, face="sign_light", wide=0.8)
+page.text("SUITS REQUIRED IN HANGAR", 0.5, 0.42, 0.42, wide=0.8)
+page.text("Hang them up after use.", 0.5, 0.76, 0.15, face="sign_light", wide=0.8)
 
 page = Page("behind", 0.5, 0.15, 900, IVORY, "#8b8672")
-page.text("PLEASE CLOSE THE CABINET", 0.5, 0.4, 0.28, wide=0.86)
-page.text("It does not close.   E. C.", 0.5, 0.74, 0.17, PEN, "hand")
-
-page = Page("line_unused", 0.46, 0.12, 900, IVORY, "#8b8672")
-page.text("THIS LINE IS NOT IN USE", 0.5, 0.5, 0.33, wide=0.86)
+page.text("KEEP CABINET CLOSED", 0.5, 0.4, 0.28, wide=0.86)
+page.text("DURING PUBLIC HOURS, 9 TO 5", 0.5, 0.74, 0.16, face="sign_light")
 
 
 def trefoil(page, cx, cy, r, color):
@@ -203,7 +196,7 @@ def trefoil(page, cx, cy, r, color):
 page = Page("trefoil", 0.24, 0.3, 700, YELLOW)
 trefoil(page, 0.4, 0.38, 0.3, MAGENTA)
 page.text("CAUTION", 0.5, 0.79, 0.12, MAGENTA)
-page.text("PROBABLY FINE", 0.5, 0.91, 0.07, MAGENTA)
+page.text("RADIOACTIVE MATERIAL", 0.5, 0.91, 0.07, MAGENTA, wide=0.86)
 
 page = Page("stripes", 0.6, 0.06, 420, YELLOW)
 for i in range(-2, 24):
@@ -211,19 +204,17 @@ for i in range(-2, 24):
     page.draw.polygon([(x, page.h), (x + page.h * 0.45, page.h), (x + page.h * 1.45, 0), (x + page.h, 0)], fill=MAGENTA)
 
 page = Page("days", 1.0, 0.52, 640, IVORY, "#8b8672")
-page.text("THIS ANNEX HAS GONE", 0.5, 0.17, 0.13, wide=0.86)
-page.text("DAYS WITHOUT A VISITOR", 0.5, 0.73, 0.13, wide=0.86)
-page.text("Changed daily by P. Rourke.  Do not help him.", 0.5, 0.88, 0.055, "#5b574c", "sign_light")
+page.text("THIS SECTION HAS WORKED", 0.5, 0.17, 0.13, wide=0.86)
+page.text("DAYS WITHOUT AN ACCIDENT", 0.5, 0.73, 0.13, wide=0.86)
+page.text("Changed daily by P. Rourke", 0.5, 0.88, 0.055, "#5b574c", "sign_light")
 
 page = Page("card", 0.105, 0.068, 3600, "#efe7cf")
 page.rect(0, 0, 1, 0.17, MAGENTA)
 page.text("CLEARANCE", 0.04, 0.09, 0.12, "#efe7cf", anchor="lm")
 page.text("ANNEX  51", 0.96, 0.09, 0.1, "#efe7cf", "sign_light", "rm")
 page.rect(0.04, 0.24, 0.24, 0.62, "#cfc6ac", "#6d6a5e", 0.006)
-page.text("NO", 0.14, 0.34, 0.07, "#6d6a5e")
 page.text("PHOTOGRAPH", 0.14, 0.43, 0.045, "#6d6a5e")
-page.text("AVAILABLE", 0.14, 0.51, 0.045, "#6d6a5e")
-for i, (left, right) in enumerate((("NAME", "Not given"), ("HOME", "Not given"), ("HEIGHT", "Varies"), ("GOOD UNTIL", "Whenever"))):
+for i, (left, right) in enumerate((("NAME", ""), ("ISSUED", "Nov 15, 1962"), ("ACCESS", "All rooms"), ("ESCORT", "Not required"))):
     page.text(left, 0.28, 0.27 + i * 0.105, 0.05, "#6d6a5e", "sign_light", "lm")
     page.text(right, 0.5, 0.27 + i * 0.105, 0.075, INK, "typed", "lm")
 for i in range(8):
@@ -233,7 +224,7 @@ for i in range(8):
 SHORT = {"weights": "Front office", "field": "Hangar", "flight": "The Article", "spin": "Physics", "signal": "Signals", "life": "Life sciences", "film": "Briefing", "interview": "Interview"}
 page = Page("board", 0.78, 0.92, 780, IVORY, "#8b8672")
 page.text("CLEARANCES", 0.5, 0.075, 0.066, wide=0.8)
-page.text("Lamps light as each room is satisfied.", 0.5, 0.127, 0.027, "#5b574c", "sign_light")
+page.text("A lamp lights when the card is stamped in that room.", 0.5, 0.127, 0.027, "#5b574c", "sign_light")
 for i, words in enumerate(SHORT.values()):
     y = 0.2 + i * 0.077
     page.line(0.08, y + 0.038, 0.92, y + 0.038, "#c3bca6", 0.0015)
@@ -242,13 +233,13 @@ for i, words in enumerate(SHORT.values()):
 page.text("CARD", 0.24, 0.86, 0.03)
 page.text("CLEARED", 0.77, 0.945, 0.024)
 
-page = Page("do_not", 0.3, 0.13, 1100, IVORY, "#8b8672")
-page.text("PLEASE DO NOT", 0.5, 0.33, 0.27, wide=0.82)
-page.text("PRESS THIS BUTTON", 0.5, 0.67, 0.27, wide=0.82)
+page = Page("beacon_test", 0.3, 0.13, 1100, IVORY, "#8b8672")
+page.text("BEACON TEST", 0.5, 0.33, 0.27, wide=0.82)
+page.text("PRESS TO LIGHT BEACONS", 0.5, 0.67, 0.2, wide=0.82)
 
 page = Page("chairs", 0.62, 0.36, 760, PAPER)
-page.text("CHAIRS, ASSORTED (3)", 0.5, 0.17, 0.13, INK, "typed", wide=0.86)
-for i, words in enumerate(("We did not know the size.", "Please try them. Take as long as you like.", "A record is kept of which one.")):
+page.text("SEATING TRIAL", 0.5, 0.17, 0.13, INK, "typed", wide=0.86)
+for i, words in enumerate(("Seat heights: 8, 17 and 31 inches", "Each use is counted.", "Report totals on Fridays.")):
     page.text(words, 0.5, 0.37 + i * 0.13, 0.085, INK, "typed", wide=0.88)
 page.text("J. Okafor", 0.72, 0.84, 0.14, PEN, "hand")
 page.age()
@@ -277,19 +268,19 @@ for i in range(21):
     r = 0.62 if i % 5 else 0.55
     k = page.h / page.w
     page.line(0.5 + math.sin(a) * r * k, 0.92 - math.cos(a) * r, 0.5 + math.sin(a) * 0.7 * k, 0.92 - math.cos(a) * 0.7, RED if i > 15 else INK, 0.018 if i % 5 == 0 else 0.009)
-for i, words in enumerate(("0", "1", "2", "3", "!")):
+for i, words in enumerate(("0", "1", "2", "3", "4")):
     a = math.radians(-50 + i * 25)
     page.text(words, 0.5 + math.sin(a) * 0.45 * page.h / page.w, 0.92 - math.cos(a) * 0.45, 0.12, RED if i == 4 else INK)
 page.text("COUNTS", 0.5, 0.74, 0.09, INK, "sign_light")
 
 page = Page("address", 0.36, 0.34, 1100, "#d9d3bf", "#8b8672")
 page.text("PUBLIC ADDRESS", 0.5, 0.13, 0.095, wide=0.8)
-for i, words in enumerate(("CHIME", "SPEAK", "MUSIC", "REPEAT")):
+for i, words in enumerate(("CHIME", "TEST", "MUSIC", "REPEAT")):
     page.text(words, 0.2 + i * 0.2, 0.68, 0.05, wide=0.18)
-page.text("Nobody is listening. Speak clearly.", 0.5, 0.88, 0.048, "#5b574c", "sign_light", wide=0.84)
+page.text("Emergency announcements have priority.", 0.5, 0.88, 0.048, "#5b574c", "sign_light", wide=0.84)
 
 page = Page("mail", 0.9, 0.09, 800, IVORY, "#8b8672")
-page.text("STAFF MAIL.  PLEASE DO NOT READ THE STAFF'S MAIL.", 0.5, 0.5, 0.36, wide=0.92)
+page.text("STAFF MAIL", 0.5, 0.5, 0.36, wide=0.92)
 
 page = Page("standard_weights", 0.24, 0.032, 2000, "#b9995a")
 page.text("BRASS WEIGHTS  ·  CLASS C  ·  1 g to 500 g", 0.5, 0.52, 0.5, INK, "serif_bold", wide=0.94)

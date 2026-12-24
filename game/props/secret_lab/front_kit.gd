@@ -34,6 +34,61 @@ static func join(parts: Array) -> ArrayMesh:
 	return made
 
 
+## A box with beveled edges that catch the light like round ones. A seventh of the triangles
+## of Blocks.rounded_mesh(). It has no texture coordinates, so give it plain paint, or join() it.
+static func soft(size: Vector3, radius: float, paint: String) -> ArrayMesh:
+	var key := [&"front_soft", size, radius]
+	var surface := Shapes.kept(key)
+	if surface.is_empty():
+		surface = _soft(size, minf(radius, size[size.min_axis_index()] * 0.499))
+		Shapes.keep(key, surface)
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, surface)
+	mesh.surface_set_material(0, Blocks.material(paint))
+	Shapes.know(mesh, surface)
+	return mesh
+
+
+## Each of the eight corners has a point on each of its three faces, numbered corner * 3 + axis.
+static func _soft(size: Vector3, radius: float) -> Array:
+	var points := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var indices := PackedInt32Array()
+	for corner: int in 8:
+		var side := Vector3(-1 if corner & 1 else 1, -1 if corner & 2 else 1, -1 if corner & 4 else 1)
+		for axis: int in 3:
+			var normal := Vector3.ZERO
+			normal[axis] = side[axis]
+			points.append(side * (size / 2.0 - Vector3.ONE * radius) + normal * radius)
+			normals.append(normal)
+	var add := func(a: int, b: int, c: int) -> void:
+		var out := normals[a] + normals[b] + normals[c]
+		if (points[b] - points[a]).cross(points[c] - points[a]).dot(out) > 0.0: # The front is clockwise.
+			indices.append_array([a, c, b])
+		else:
+			indices.append_array([a, b, c])
+	for axis: int in 3:
+		var one := 1 << ((axis + 1) % 3)
+		var two := 1 << ((axis + 2) % 3)
+		for far: int in [0, 1 << axis]:
+			add.call(far * 3 + axis, (far | one) * 3 + axis, (far | one | two) * 3 + axis)
+			add.call(far * 3 + axis, (far | one | two) * 3 + axis, (far | two) * 3 + axis)
+		for from: int in [0, one, two, one | two]: # The bevels along this axis.
+			var to := from | (1 << axis)
+			var u := (axis + 1) % 3
+			var v := (axis + 2) % 3
+			add.call(from * 3 + u, from * 3 + v, to * 3 + v)
+			add.call(from * 3 + u, to * 3 + v, to * 3 + u)
+	for corner: int in 8:
+		add.call(corner * 3, corner * 3 + 1, corner * 3 + 2)
+	var surface := []
+	surface.resize(Mesh.ARRAY_MAX)
+	surface[Mesh.ARRAY_VERTEX] = points
+	surface[Mesh.ARRAY_NORMAL] = normals
+	surface[Mesh.ARRAY_INDEX] = indices
+	return surface
+
+
 ## The width and height in meters of a picture on the sheet that tools/assets/lab_front.py draws.
 static func size_of(picture: String) -> Vector2:
 	var place := _place(picture)
@@ -87,7 +142,7 @@ static func disc(name: String, scale := 1.0) -> ArrayMesh:
 ## A coiled cord from one point to another, hanging in between.
 static func coil(from: Vector3, to: Vector3, sag: float, turns: int, material: String) -> ArrayMesh:
 	var path := PackedVector3Array()
-	var steps := turns * 7
+	var steps := turns * 6
 	for i: int in steps + 1:
 		var part := float(i) / steps
 		var middle := from.lerp(to, part) + Vector3.DOWN * sag * 4.0 * part * (1.0 - part)
@@ -95,7 +150,7 @@ static func coil(from: Vector3, to: Vector3, sag: float, turns: int, material: S
 		var side := ahead.cross(Vector3.BACK).normalized()
 		var thin := clampf(minf(part, 1.0 - part) * 14.0, 0.0, 1.0)
 		path.append(middle + (side * cos(TAU * part * turns) + ahead.cross(side) * sin(TAU * part * turns)) * 0.0075 * thin)
-	return Shapes.tube(path, 0.0024, Blocks.material(material), 5)
+	return Shapes.tube(path, 0.0024, Blocks.material(material), 4)
 
 
 static func player(near: Node) -> Player:

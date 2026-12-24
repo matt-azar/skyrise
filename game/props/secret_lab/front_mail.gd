@@ -3,8 +3,8 @@ extends Prop
 
 const COLUMNS := 4
 const CELL := Vector2(0.225, 0.26)
-const NAMES: Array[String] = ["TULL", "VAIL", "HALASZ", "OKAFOR", "ROURKE", "CRANE", "DELL", "NO NAME"]
-const LETTERS: Dictionary[int, String] = {0: "mail_tull", 1: "mail_vail", 3: "mail_okafor", 6: "mail_dell", 7: "mail_visitor"}
+const NAMES: Array[String] = ["TULL", "VAIL", "HALASZ", "OKAFOR", "ROURKE", "CRANE", "DELL", "SPARE"]
+const LETTERS: Dictionary[int, String] = {1: "mail_vail", 3: "mail_okafor", 6: "mail_dell"}
 
 
 func _ready() -> void:

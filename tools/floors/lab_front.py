@@ -8,7 +8,7 @@ S = "secret_lab/front_"
 WOOD, DESK, PANEL = "#7d5f3c r0.5", "#9a978a r0.45 m0.15", "#8d8b74 r0.45 m0.2" # The office: varnish and gray-green steel
 COPPER = "#b0693c r0.35 m0.55"
 # Colors of the floor lines, muted so that only warnings are bright. As in tools/assets/lab_front.py.
-LINES = {"signals": "#5f7180", "files": "#6b695f", "hangar": "#9a6c49", "physics": "#875047", "life": "#69784f", "canteen": "#9f8850", "dell": "#dad6c6"}
+LINES = {"signals": "#5f7180", "files": "#6b695f", "hangar": "#9a6c49", "physics": "#875047", "life": "#69784f", "canteen": "#9f8850"}
 OFFICE_SOUTH = 7.13 # The face of the drab wall that hides the lab's
 
 PROPS = {}
@@ -108,7 +108,7 @@ for i in range(17):
     if not lean: binders += [b(0.046, 0.07, 0.002, x, 0.17, 0.246, PAPER), b(0.034, 0.006, 0.002, x, 0.215, 0.247, "#3a372e r0.9"), b(0.026, 0.006, 0.002, x, 0.2, 0.247, "#3a372e r0.9"), cyl(0.02, 0.003, x, 0.075, 0.246, STEEL, turn=[90, 0, 0])]
 PROPS["lab_front_binders"] = prop(binders)
 PROPS["lab_front_mat"] = prop([b(1.3, 0.012, 0.8, 0, 0, 0, "#4b463b r1", r=0.005), b(1.2, 0.013, 0.7, 0, 0, 0, "#565044 r1", r=0.005)], merge=True)
-PROPS["lab_front_post"] = prop([b(0.3, 3.45, 0.016, 0, 0, 0.004, STEEL, r=0.004)] + [cyl(0.02, 0.006, x, 0.3 + i * 0.7, 0.015, ALUMINUM, turn=[90, 0, 0]) for i in range(5) for x in (-0.12, 0.12)])
+PROPS["lab_front_post"] = prop([b(0.3, 3.45, 0.016, 0, 0, 0.004, STEEL, r=0.004)] + [b(0.018, 0.018, 0.006, x, 0.3 + i * 0.7, 0.015, ALUMINUM) for i in range(5) for x in (-0.12, 0.12)])
 
 # The airlock
 arch = []
@@ -117,7 +117,7 @@ for x in (-0.74, 0.74):
     side = 1 if x < 0 else -1
     arch += [b(0.006, 1.66, 0.12, x + side * 0.121, 1.07 - 0.83, 0, STEEL)] # A frame for the light
     for z in (-0.22, 0.22):
-        arch += [cyl(0.03, 0.02, x + side * 0.125, 0.45 + i * 0.35, z, ALUMINUM, turn=[0, 0, 90]) for i in range(5)]
+        arch += [{**lathe([[0.015, 0], [0.015, 0.02], [0, 0.02]], x + side * 0.125, 0.45 + i * 0.35, z, ALUMINUM, 10), "turn": [0, 0, -90 * side]} for i in range(5)]
 arch += [s(1.72, 0.26, 0.72, 0, 2.2, 0, IVORY, r=0.03), b(1.1, 0.02, 0.56, 0, 2.185, 0, STEEL)] + [cyl(0.05, 0.03, x, 2.16, z, ALUMINUM) for x in (-0.36, -0.12, 0.12, 0.36) for z in (-0.16, 0.16)]
 arch += [b(1.24, 0.012, 0.8, 0, 0, 0, DARK)] + [b(1.22, 0.006, 0.014, 0, 0.012, -0.36 + i * 0.045, STEEL) for i in range(17)] # The grate
 arch += [tube([[0.6, 0, -0.25], [0.6, 0.3, -0.25], [0.55, 0.36, -0.25], [-0.3, 0.36, -0.25], [-0.36, 0.42, -0.25], [-0.36, 0.56, -0.25]], 0.035, STEEL, 0, 2.44, 0, 10), cyl(0.3, 0.2, 0.2, 2.46, 0.1, SAND), cyl(0.31, 0.02, 0.2, 2.54, 0.1, STEEL)]
@@ -211,15 +211,14 @@ routes = {
     "physics": [[-7.18, 1.18], [-7.18, -2.65], [3.2, -2.65], [3.2, -1.05], [12.5, -1.05], [12.5, -2.08]],
     "life": [[-7.09, 1.18], [-7.09, -2.74], [3.11, -2.74], [3.11, -0.96], [13.5, -0.96], [13.5, 1.18]],
     "canteen": [[-7.0, 1.18], [-7.0, -2.83], [3.02, -2.83], [3.02, -0.87], [6.8, -0.87], [6.8, 1.18]],
-    "dell": [[-6.8, 1.18], [-6.8, 0.1], [-6.2, 0.1], [-6.2, -0.9], [-5.3, -0.9], [-5.3, -0.2], [-4.6, -0.2], [-4.6, -1.3], [-3.5, -1.3], [-3.5, 0.3], [-2.15, 0.3]],
 }
 PROPS["lab_front_lines"] = prop([q for i, (k, p) in enumerate(routes.items()) for q in stripe(p, LINES[k] + " r0.55", i)], script=S + "floor_words", merge=True)
 
 
-for about in PROPS.values(): # A rounded edge under 7 mm isn't seen in a prop of many parts, and costs a hundred triangles.
+for about in PROPS.values(): # A fine rounded edge isn't seen in a prop of many parts, and costs 300 triangles.
     if about.get("merge"):
         for box in about["boxes"]:
-            if "shape" not in box and box.get("radius", 1) <= 0.006:
+            if "shape" not in box and (box.get("radius", 1) <= 0.006 or box.get("radius", 1) <= 0.013 and max(box["size"]) < 0.5):
                 del box["radius"]
 for kind in ("chair", "desk_chair", "desk", "suits", "bench", "shower", "lockers", "counter", "measures", "files", "file_top", "plant", "coats", "binders", "chairs", "fountain", "mail"):
     PROPS["lab_front_" + kind]["lods"] = True
@@ -243,7 +242,7 @@ def place():
         on_west("files_a", "files", -4.09, 3.2, drawers=drawers(["INCHES", "FEET", "YARDS", "MISC."]), front=0.31, depth=0.55),
         on_west("files_b", "files", -4.09, 3.74, drawers=drawers(["1959–60", "1961", "1962", "COMPLAINTS"], {3: "lab_front/complaints"}), front=0.31, depth=0.55),
         P("front_box_a", "lab_front_file_top", -4.12, 3.2, 86, 1.4), P("front_box_b", "lab_front_file_top", -4.12, 3.76, 95, 1.4),
-        on_east("files_c", "files", 4.09, 6.75, drawers=drawers(["PINTS", "QUARTS", "GALLONS", "SPILLS"]), front=0.31, depth=0.55),
+        on_east("files_c", "files", 4.09, 6.75, drawers=drawers(["PINTS", "QUARTS", "GALLONS", "BUSHELS"]), front=0.31, depth=0.55),
         P("front_desk", "lab_front_desk", 2.35, 5.2, 0, front=0.355, depth=0.5, has_files=False, plate="MISS E. CRANE",
           drawers=[[x, y, 0.37, h, "", d] for x, top in ((-0.56, "lab_front/memo"), (0.56, "")) for y, h, d in ((0.595, 0.14, top), (0.42, 0.15, ""), (0.205, 0.22, ""))]),
         P("front_desk_chair", "lab_front_desk_chair", 2.35, 6.0, 184),
@@ -274,15 +273,15 @@ def place():
     ]
     west = [
         P("front_lines", "lab_front_lines", 0, 0, labels=[["SIGNALS", -11.0, 0.52, 180, LINES["signals"]], ["CRATES · BRIEFING", -11.0, 0.12, 180, LINES["files"]], ["HANGAR", -8.35, -1.3, 0, LINES["hangar"]],
-            ["PHYSICS", 9.5, -1.2, 180, LINES["physics"]], ["LIFE SCIENCES", 10.6, -0.8, 180, LINES["life"]], ["CANTEEN", 7.3, 0.35, 180, LINES["canteen"]], ["NOWHERE", -4.05, 0.42, 180, "#a9a595"]]),
+            ["PHYSICS", 9.5, -1.2, 180, LINES["physics"]], ["LIFE SCIENCES", 10.6, -0.8, 180, LINES["life"]], ["CANTEEN", 7.3, 0.35, 180, LINES["canteen"]]]),
         on_south("plan", "sign", -9.0, 1.6, picture="plan"), on_south("door_airlock", "sign", -7.0, 2.4, picture="door_airlock"),
         on_south("address", "address", -10.35, 1.5), on_south("phone_west", "phone", -11.4, 1.45),
         on_south("door_signals", "sign", -14.5, 2.32, picture="door_signals"),
-        on_south("lockers_a", "lockers", -16.3, owners=["TULL", "VAIL", "HALASZ", "OKAFOR"]), on_south("lockers_b", "lockers", -17.95, owners=["ROURKE", "CRANE", "DELL", "VISITOR"]),
+        on_south("lockers_a", "lockers", -16.3, owners=["TULL", "VAIL", "HALASZ", "OKAFOR"]), on_south("lockers_b", "lockers", -17.95, owners=["ROURKE", "CRANE", "DELL", "SPARE"]),
         P("front_locker_bench", "lab_front_bench", -17.1, -1.85, 0),
         on_north("days", "days", -13.2, 1.75), on_north("door_hangar", "sign", -11.65, 1.75, picture="door_hangar"),
-        P("front_expected", "document", -15.0, -2.088, 0, 1.55, text="lab_front/expected", standing=True), P("front_lines_notice", "document", -5.85, 1.188, 180, 1.55, text="lab_front/lines", standing=True, fixed=True),
-        on_south("fountain", "fountain", -4.75, None, 0.96), on_south("button", "button", -3.1, 1.4, 1.17), on_east("line_unused", "sign", -2.1, 0.3, 1.5, picture="line_unused"),
+        P("front_lines_notice", "document", -5.85, 1.188, 180, 1.55, text="lab_front/lines", standing=True, fixed=True),
+        on_south("fountain", "fountain", -4.75, None, 0.96), on_south("button", "button", -3.1, 1.4, 1.17),
         P("front_west_bench", "lab_front_bench", -4.4, -1.85, 0), on_north("extinguisher_west", "extinguisher", -2.6, 0.95),
         on_north("horn_west", "horn", -11.2, 2.62), on_south("horn_west_end", "horn", -3.9, 2.62, 1.17), on_south("beacon_west", "beacon", -12.6, 2.45, 1.1), on_north("beacon_west_end", "beacon", -5.4, 2.45, -2.0),
         P("front_pipes_w", "lab_front_pipes", -14.6, -2.1, 0, 2.66),
@@ -310,7 +309,7 @@ VIEWS = [
     view("office", 0.0, 1.6, 180), view("cabinet", -1.2, 3.6, 125, -8), view("bench", -1.3, 5.3, 180, -22), view("desk", 2.6, 6.6, 20, -22), view("office_north", -3.8, 6.6, 325, -6), view("counter", 0.7, 2.6, 180, -24),
     view("airlock", -4.95, 5.6, 65), view("airlock_back", -8.9, 1.9, 215, -4), view("board", -7.9, 3.4, 85, -6), view("suits", -7.4, 5.0, 180, -8), view("shower", -7.0, 5.5, 0, -2),
     view("alarm", -5.7, 2.0, 270, -8, 1.55), view("punch", -8.4, 4.8, 90, -8), view("doors", -11.2, 0.0, 215, -2), view("office_south", 0.6, 4.6, 180, -6), view("measures", 2.5, 2.9, 0, -18),
-    view("west", -5.0, -0.4, 90, -6), view("west_dell", -9.2, -0.5, 270, -8), view("west_south", -9.6, -1.5, 180, -4), view("lockers", -15.2, -1.0, 130, -6), view("days", -13.6, 0.6, 0),
+    view("west", -5.0, -0.4, 90, -6), view("west_end", -9.2, -0.5, 270, -8), view("west_south", -9.6, -1.5, 180, -4), view("lockers", -15.2, -1.0, 130, -6), view("days", -13.6, 0.6, 0),
     view("east", 2.6, -0.5, 270, -6), view("east_back", 19.4, -0.5, 90, -6), view("chairs", 4.75, -1.6, 180, -14), view("mail", 9.6, -0.7, 180, -6), view("clocks", 6.0, 0.6, 0),
     view("in_balance", -1.35, 5.6, 180, station="Generated/Props/FrontBalance/Station", use=True, fov=48), view("in_phone", -11.4, 0.0, 180, station="Generated/Props/FrontPhoneWest/Station", use=True, fov=50),
 ]

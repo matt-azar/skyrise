@@ -17,4 +17,4 @@ func _ready() -> void:
 	part(LabFrontKit.picture(picture, scale_by), Vector3(0, 0, thick + 0.001))
 	if is_paper:
 		for side: float in [-1.0, 1.0]:
-			ball(0.006, Vector3(side * (size.x / 2.0 - 0.02), size.y / 2.0 - 0.018, 0.006), "#b9bcbd r0.3 m0.9")
+			part(Shapes.sphere(Vector3.ONE * 0.012, Blocks.material("#b9bcbd r0.3 m0.9"), 8), Vector3(side * (size.x / 2.0 - 0.02), size.y / 2.0 - 0.018, 0.006))

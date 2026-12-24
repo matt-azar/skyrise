@@ -16,17 +16,17 @@ var _keys: MeshInstance3D
 
 func _ready() -> void:
 	remember()
-	var body: Array = [[Blocks.rounded_mesh(Vector3(0.36, 0.08, 0.32), 0.02, "#54584f r0.45"), LabFrontKit.at(0, 0.055, 0)],
-		[Blocks.rounded_mesh(Vector3(0.34, 0.1, 0.13), 0.025, "#54584f r0.45"), LabFrontKit.at(0, 0.115, -0.07)],
+	var body: Array = [[LabFrontKit.soft(Vector3(0.36, 0.08, 0.32), 0.02, "#54584f r0.45"), LabFrontKit.at(0, 0.055, 0)],
+		[LabFrontKit.soft(Vector3(0.34, 0.1, 0.13), 0.025, "#54584f r0.45"), LabFrontKit.at(0, 0.115, -0.07)],
 		[Blocks.box_mesh(Vector3(0.12, 0.018, 0.002), "#b9bcbd r0.3 m0.9"), LabFrontKit.at(0, 0.125, -0.004)]]
 	for x: float in [-0.15, 0.15]:
 		body.append([Blocks.cylinder_mesh(Vector3(0.03, 0.016, 0.03), "#1a1a1b r0.9"), LabFrontKit.at(x, 0.008, 0.12)])
 		body.append([Blocks.cylinder_mesh(Vector3(0.03, 0.016, 0.03), "#1a1a1b r0.9"), LabFrontKit.at(x, 0.008, -0.12)])
 	part(LabFrontKit.join(body), Vector3.ZERO)
-	var keys: Array = [[Blocks.rounded_mesh(Vector3(0.17, 0.008, 0.013), 0.003, "#d9d3bf r0.5"), LabFrontKit.at(0, 0.099, 0.147)]]
+	var keys: Array = [[LabFrontKit.soft(Vector3(0.17, 0.008, 0.013), 0.003, "#d9d3bf r0.5"), LabFrontKit.at(0, 0.099, 0.147)]]
 	for row: int in 4:
 		for i: int in 11:
-			keys.append([Blocks.cylinder_mesh(Vector3(0.0145, 0.006, 0.0145), "#d9d3bf r0.5"), LabFrontKit.at(-0.125 + i * 0.0225 + row * 0.006, 0.12 - row * 0.006, 0.045 + row * 0.0235, Vector3(0.2, 0, 0))])
+			keys.append([Shapes.lathe(PackedVector2Array([Vector2(0.0073, -0.003), Vector2(0.0073, 0.002), Vector2(0.006, 0.003), Vector2(0, 0.003)]), Blocks.material("#d9d3bf r0.5"), 10), LabFrontKit.at(-0.125 + i * 0.0225 + row * 0.006, 0.12 - row * 0.006, 0.045 + row * 0.0235, Vector3(0.2, 0, 0))])
 	_keys = part(LabFrontKit.join(keys), Vector3.ZERO)
 	for row: int in 3:
 		var letters: String = ["QWERTYUIOP", "ASDFGHJKL;", "ZXCVBNM,./"][row]

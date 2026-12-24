@@ -1,8 +1,7 @@
 extends Prop
-## Three chairs of different heights, for somebody whose size was not known, and a
-## board that counts which one was sat in.
+## Three chairs of different heights, and a board that counts which one was sat in.
 
-const HEIGHTS: Array[String] = ["LOW", "MIDDLE", "HIGH"]
+const HEIGHTS: Array[String] = ["8 IN.", "17 IN.", "31 IN."]
 const APART := 0.85
 
 var sat: Array = [0, 0, 0]

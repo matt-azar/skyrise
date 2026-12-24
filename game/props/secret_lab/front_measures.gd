@@ -17,7 +17,7 @@ func _ready() -> void:
 		var cup := pivot(Vector3(x, shelf, 0))
 		var tall := r * 1.9
 		part(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(r, 0), Vector2(r, tall * 0.04), Vector2(r * 0.95, tall * 0.07), Vector2(r * 0.95, tall * 0.88), Vector2(r, tall * 0.92), Vector2(r * 1.02, tall),
-			Vector2(r * 0.95, tall), Vector2(r * 0.9, tall * 0.9), Vector2(r * 0.88, tall * 0.1), Vector2(0, tall * 0.08)]), Blocks.material("#b0693c r0.35 m0.55"), 22), Vector3.ZERO, cup)
+			Vector2(r * 0.95, tall), Vector2(r * 0.9, tall * 0.9), Vector2(r * 0.88, tall * 0.1), Vector2(0, tall * 0.08)]), Blocks.material("#b0693c r0.35 m0.55"), 18), Vector3.ZERO, cup)
 		var grip: Array[Vector3] = [Vector3(0, tall * 0.8, r * 0.9), Vector3(0, tall * 0.85, r * 1.4), Vector3(0, tall * 0.6, r * 1.55), Vector3(0, tall * 0.3, r * 1.3), Vector3(0, tall * 0.2, r * 0.9)]
 		tube(grip, 0.0035 + r * 0.03, "#b0693c r0.35 m0.55", cup).rotation.y = 0.7
 		handle("Tap: " + NAMES[i].to_lower(), Vector3(r * 2.0, tall + 0.03, r * 2.0), Vector3(0, tall / 2.0, 0), func(_player: Player) -> void: _tap(i), cup)

@@ -1,12 +1,13 @@
 extends Prop
-## A row of steel lockers, one for each of the staff and one for a guest. Each opens
-## and has something of its owner's in it, and a note.
+## A row of steel lockers, one for each of the staff and a spare. Each opens and
+## has its owner's things in it, and some a paper.
 
 const WIDE := 0.4
 const TALL := 1.78
 const DEEP := 0.44
 const STEEL := "#a39c86 r0.45 m0.15"
 const SHELF := 1.34
+const PAPERS: Array[String] = ["HALASZ", "ROURKE", "SPARE"]
 
 ## Whose lockers, from left to right.
 @export var owners: Array = ["TULL", "VAIL", "HALASZ", "OKAFOR"]
@@ -37,6 +38,8 @@ func _ready() -> void:
 		inside.hide() # Nothing is drawn behind a shut door.
 		_fill(String(owners[i]), inside)
 		_things.append(inside)
+		if String(owners[i]) not in PAPERS:
+			continue
 		var paper := Document.new()
 		paper.name = "Note%d" % i
 		paper.text = "lab_front/locker_" + String(owners[i]).to_lower()
@@ -66,7 +69,8 @@ func _swing(i: int, now: bool, instant := false) -> void:
 	_fronts[i].set_deferred(&"disabled", now)
 	if now:
 		_things[i].show()
-	_papers_awake(get_node("Note%d" % i) as Document, now)
+	if has_node("Note%d" % i):
+		_papers_awake(get_node("Note%d" % i) as Document, now)
 	var goal := -1.75 if now else 0.0
 	if instant:
 		_hinges[i].rotation.y = goal
@@ -79,13 +83,13 @@ func _swing(i: int, now: bool, instant := false) -> void:
 
 
 func _make_door() -> ArrayMesh:
-	var made: Array = [[Blocks.rounded_mesh(Vector3(WIDE - 0.024, TALL - 0.04, 0.02), 0.004, STEEL), LabFrontKit.at(WIDE / 2.0 - 0.012, TALL / 2.0, 0)]]
+	var made: Array = [[LabFrontKit.soft(Vector3(WIDE - 0.024, TALL - 0.04, 0.02), 0.004, STEEL), LabFrontKit.at(WIDE / 2.0 - 0.012, TALL / 2.0, 0)]]
 	for low: float in [1.6, 0.16]:
 		for i: int in 5:
 			made.append([Blocks.box_mesh(Vector3(0.2, 0.008, 0.005), "#3f3d36 r0.8"), LabFrontKit.at(WIDE / 2.0 - 0.012, low + i * 0.022, 0.0095)])
 	made.append([Blocks.box_mesh(Vector3(0.17, 0.04, 0.003), "#e4dfcd r0.6"), LabFrontKit.at(WIDE / 2.0 - 0.012, 1.52, 0.0115)])
-	made.append([Blocks.rounded_mesh(Vector3(0.03, 0.13, 0.012), 0.004, "#b9bcbd r0.3 m0.9"), LabFrontKit.at(WIDE - 0.065, 0.92, 0.014)])
-	made.append([Blocks.rounded_mesh(Vector3(0.014, 0.05, 0.024), 0.004, "#b9bcbd r0.3 m0.9"), LabFrontKit.at(WIDE - 0.065, 0.92, 0.026)])
+	made.append([LabFrontKit.soft(Vector3(0.03, 0.13, 0.012), 0.004, "#b9bcbd r0.3 m0.9"), LabFrontKit.at(WIDE - 0.065, 0.92, 0.014)])
+	made.append([LabFrontKit.soft(Vector3(0.014, 0.05, 0.024), 0.004, "#b9bcbd r0.3 m0.9"), LabFrontKit.at(WIDE - 0.065, 0.92, 0.026)])
 	return LabFrontKit.join(made)
 
 
@@ -101,7 +105,7 @@ func _fill(who: String, inside: Node3D) -> void:
 		"TULL": # A cap, and shoes polished for nobody.
 			add.call(round.call([Vector2(0.085, 0), Vector2(0.09, 0.05), Vector2(0.13, 0.085), Vector2(0.125, 0.1), Vector2(0, 0.11)], "#5c5a3e r0.85", 20), Vector3(0, shelf, 0.0))
 			add.call(round.call([Vector2(0.092, 0.012), Vector2(0.094, 0.03), Vector2(0.092, 0.04)], "#2a241c r0.4", 20), Vector3(0, shelf, 0.0))
-			add.call(Blocks.rounded_mesh(Vector3(0.15, 0.006, 0.07), 0.003, "#1a1714 r0.25"), Vector3(0, shelf + 0.012, 0.1), Vector3(0.25, 0, 0))
+			add.call(LabFrontKit.soft(Vector3(0.15, 0.006, 0.07), 0.003, "#1a1714 r0.25"), Vector3(0, shelf + 0.012, 0.1), Vector3(0.25, 0, 0))
 			for side: float in [-1.0, 1.0]:
 				_shoe(add, Vector3(side * 0.06, 0, 0.02), "#1c1512 r0.18")
 		"VAIL": # Chalk, books and a slide rule.
@@ -119,11 +123,11 @@ func _fill(who: String, inside: Node3D) -> void:
 			for i: int in 4:
 				for side: float in [-1.0, 1.0]:
 					var big := 0.55 + i * 0.22
-					add.call(Blocks.rounded_mesh(Vector3(0.07, 0.035, 0.18) * big, 0.012 * big, "#8a6a5c r0.95"), Vector3(-0.1 + (i % 2) * 0.17 + side * 0.038 * big, 0.018 * big + (i / 2) * 0.09, 0.05 - (i / 2) * 0.1), Vector3((i / 2) * 0.3, 0, 0))
+					add.call(LabFrontKit.soft(Vector3(0.07, 0.035, 0.18) * big, 0.012 * big, "#8a6a5c r0.95"), Vector3(-0.1 + (i % 2) * 0.17 + side * 0.038 * big, 0.018 * big + (i / 2) * 0.09, 0.05 - (i / 2) * 0.1), Vector3((i / 2) * 0.3, 0, 0))
 			for i: int in 3:
-				add.call(Blocks.rounded_mesh(Vector3(0.28, 0.05, 0.24), 0.02, ["#7f8a6e r1", "#8a9478 r1", "#7f8a6e r1"][i]), Vector3(0, shelf + 0.026 + i * 0.048, 0))
+				add.call(LabFrontKit.soft(Vector3(0.28, 0.05, 0.24), 0.02, ["#7f8a6e r1", "#8a9478 r1", "#7f8a6e r1"][i]), Vector3(0, shelf + 0.026 + i * 0.048, 0))
 		"ROURKE": # A lunch pail and a wrench with red tape. He has the other one.
-			add.call(Blocks.rounded_mesh(Vector3(0.24, 0.13, 0.15), 0.02, "#5b7387 r0.4 m0.4"), Vector3(0, shelf + 0.065, 0))
+			add.call(LabFrontKit.soft(Vector3(0.24, 0.13, 0.15), 0.02, "#5b7387 r0.4 m0.4"), Vector3(0, shelf + 0.065, 0))
 			add.call(Shapes.lathe(PackedVector2Array([Vector2(0.074, 0), Vector2(0.074, 0.05), Vector2(0.05, 0.075), Vector2(0, 0.085)]), Blocks.material("#5b7387 r0.4 m0.4"), 12, Vector2(1.6, 1.0)), Vector3(0, shelf + 0.125, 0))
 			add.call(Blocks.box_mesh(Vector3(0.018, 0.26, 0.008), "#8d9092 r0.35 m0.9"), Vector3(0.1, 0.2, -0.17), Vector3(0, 0, 0.1))
 			add.call(Blocks.box_mesh(Vector3(0.02, 0.07, 0.01), "#93463c r0.6"), Vector3(0.105, 0.14, -0.17), Vector3(0, 0, 0.1))
@@ -139,7 +143,7 @@ func _fill(who: String, inside: Node3D) -> void:
 			_shoe(add, Vector3(-0.06, 0, 0.02), "#4a3324 r0.5")
 			_shoe(add, Vector3(0.06, 0, 0.02), "#4a3324 r0.5")
 		_: # A towel, a toothbrush in a glass, and a key.
-			add.call(Blocks.rounded_mesh(Vector3(0.26, 0.05, 0.2), 0.018, "#efe9d8 r1"), Vector3(-0.02, shelf + 0.025, -0.03))
+			add.call(LabFrontKit.soft(Vector3(0.26, 0.05, 0.2), 0.018, "#efe9d8 r1"), Vector3(-0.02, shelf + 0.025, -0.03))
 			add.call(Blocks.box_mesh(Vector3(0.262, 0.052, 0.02), "#a81f6b r1"), Vector3(-0.02, shelf + 0.026, 0.04))
 			add.call(round.call([Vector2(0, 0), Vector2(0.026, 0), Vector2(0.03, 0.08), Vector2(0.027, 0.08), Vector2(0.024, 0.006), Vector2(0, 0.006)], "#c9d2cc r0.1 m0.3"), Vector3(0.13, shelf, 0.08))
 			add.call(Blocks.box_mesh(Vector3(0.009, 0.15, 0.005), "#93463c r0.35"), Vector3(0.135, shelf + 0.085, 0.08), Vector3(0, 0, -0.16))
@@ -150,8 +154,8 @@ func _fill(who: String, inside: Node3D) -> void:
 
 
 func _shoe(add: Callable, at: Vector3, paint: String) -> void:
-	add.call(Blocks.rounded_mesh(Vector3(0.085, 0.05, 0.26), 0.022, paint), at + Vector3(0, 0.03, 0.02))
-	add.call(Blocks.rounded_mesh(Vector3(0.08, 0.075, 0.12), 0.025, paint), at + Vector3(0, 0.065, -0.05))
+	add.call(LabFrontKit.soft(Vector3(0.085, 0.05, 0.26), 0.022, paint), at + Vector3(0, 0.03, 0.02))
+	add.call(LabFrontKit.soft(Vector3(0.08, 0.075, 0.12), 0.025, paint), at + Vector3(0, 0.065, -0.05))
 
 
 ## A coat hung on the hook at the back.

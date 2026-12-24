@@ -54,7 +54,7 @@ class Counter extends Node3D:
 
 	func _ready() -> void:
 		name = "Counter"
-		var parts: Array = [[Blocks.rounded_mesh(Vector3(0.12, 0.1, 0.19), 0.012, "#e0b01c r0.5"), LabFrontKit.at(0, 0.05, 0)],
+		var parts: Array = [[LabFrontKit.soft(Vector3(0.12, 0.1, 0.19), 0.012, "#e0b01c r0.5"), LabFrontKit.at(0, 0.05, 0)],
 			[Blocks.box_mesh(Vector3(0.122, 0.006, 0.192), "#7f8486 r0.4 m0.8"), LabFrontKit.at(0, 0.062, 0)],
 			[Shapes.tube(PackedVector3Array([Vector3(0, 0.1, -0.075), Vector3(0, 0.14, -0.07), Vector3(0, 0.15, -0.04), Vector3(0, 0.15, 0.03), Vector3(0, 0.14, 0.06), Vector3(0, 0.1, 0.066)]), 0.008, Blocks.material("#1a1a1b r0.7"), 8), LabFrontKit.at(-0.035, 0, 0)],
 			[Blocks.cylinder_mesh(Vector3(0.03, 0.15, 0.03), "#b9bcbd r0.3 m0.9"), LabFrontKit.at(0.082, 0.05, -0.02, Vector3(PI / 2.0, 0, 0))],

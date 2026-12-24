@@ -1,6 +1,6 @@
 extends Prop
 ## The decontamination arch: a shower of air and light. A voice asks whoever is in
-## it to turn around, and notices whether they do.
+## it to turn around.
 
 const BUTTON := Vector3(0.78, 1.2, 0.36)
 const INSIDE := 0.75
@@ -50,7 +50,7 @@ func _ready() -> void:
 	_voice.earshot = 6.0
 	_button = cylinder(0.034, 0.02, BUTTON + Vector3(0, 0, 0.022), "#a81f6b r0.4")
 	_button.rotation.x = PI / 2.0
-	handle("Press for air and light", Vector3(0.16, 0.18, 0.12), BUTTON, func(_player: Player) -> void: run())
+	handle("Start the air shower", Vector3(0.16, 0.18, 0.12), BUTTON, func(_player: Player) -> void: run())
 
 
 func holds_player() -> bool:
@@ -95,8 +95,7 @@ func run() -> void:
 			if turned and i > 6:
 				break
 		if holds_player():
-			_voice.speak("lab_front/decon_turned" if turned else "lab_front/decon_stood")
-			if not await _pause(3.2, mine):
+			if not await _pause(1.0, mine):
 				return
 	_stop()
 	if holds_player():

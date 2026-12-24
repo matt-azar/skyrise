@@ -27,7 +27,7 @@ func _ready() -> void:
 	rims.append([Shapes.lathe(PackedVector2Array([Vector2(0.038, 0), Vector2(0.038, 0.008), Vector2(0.031, 0.012), Vector2(0.03, 0.004)]), Blocks.material("#b9bcbd r0.3 m0.9"), 20), LabFrontKit.at(big.x, big.y, big.z, Vector3(PI / 2.0, 0, 0))])
 	_big = part(Shapes.sphere(Vector3(0.06, 0.06, 0.036), Blocks.material(DARK), 16), big + Vector3(0, 0, 0.004))
 	var ledge := Vector3(-size.x * 0.26, size.y * (0.5 - 0.915), 0.07)
-	rims.append([Blocks.rounded_mesh(Vector3(0.135, 0.012, 0.03), 0.004, "#b9bcbd r0.35 m0.8"), LabFrontKit.at(ledge.x, ledge.y - 0.04, ledge.z)])
+	rims.append([LabFrontKit.soft(Vector3(0.135, 0.012, 0.03), 0.004, "#b9bcbd r0.35 m0.8"), LabFrontKit.at(ledge.x, ledge.y - 0.04, ledge.z)])
 	part(LabFrontKit.join(rims), Vector3.ZERO)
 	_card = LabFrontCard.new()
 	_card.position = ledge
@@ -66,9 +66,9 @@ func _read() -> void:
 	var lab := SecretLab.of(self)
 	var done: Array = lab.stamps() if lab != null else []
 	if done.is_empty():
-		Captions.say(self, "No lamps are lit yet. Nobody minds.")
+		Captions.say(self, "No lamps are lit.")
 	else:
-		Captions.say(self, "The last entry says: %s" % SecretLab.STAMPS[done[-1]])
+		Captions.say(self, "Last entry: %s" % SecretLab.STAMPS[done[-1]])
 
 
 func _on_card(player: Player) -> void:

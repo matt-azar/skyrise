@@ -1,7 +1,7 @@
 class_name LabFrontPhone
 extends Prop
-## A wall telephone with a dial. Everybody left something on their line before going
-## home. Once, about halfway through the visit, the nearest one rings.
+## A wall telephone with a dial. Each line answers with its department's recorded
+## message. Once, when some of the lamps are lit, the nearest one rings with a line test.
 
 const DIAL := Vector3(0, 0.02, 0.105)
 const REST := Vector3(0, 0.155, 0.085)
@@ -34,19 +34,19 @@ func _ready() -> void:
 	_wheel = pivot(DIAL + Vector3(0, 0, 0.002))
 	var made: Array = [[Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.026, 0), Vector2(0.024, 0.005), Vector2(0, 0.007)]), Blocks.material("#b9bcbd r0.3 m0.9"), 20), LabFrontKit.at(0, 0, 0, Vector3(PI / 2.0, 0, 0))]]
 	for r: float in [0.0295, 0.054]:
-		made.append([Shapes.lathe(PackedVector2Array([Vector2(r, 0), Vector2(r + 0.0015, 0.0025), Vector2(r, 0.004), Vector2(r - 0.0015, 0.0025), Vector2(r, 0)]), Blocks.material("#b9bcbd r0.3 m0.9"), 28), LabFrontKit.at(0, 0, 0, Vector3(PI / 2.0, 0, 0))])
+		made.append([Shapes.lathe(PackedVector2Array([Vector2(r, 0), Vector2(r + 0.0015, 0.0025), Vector2(r, 0.004), Vector2(r - 0.0015, 0.0025), Vector2(r, 0)]), Blocks.material("#b9bcbd r0.3 m0.9"), 20), LabFrontKit.at(0, 0, 0, Vector3(PI / 2.0, 0, 0))])
 	for i: int in 10:
 		var angle := deg_to_rad(60 + i * 27)
-		made.append([Shapes.lathe(PackedVector2Array([Vector2(0.0098, 0), Vector2(0.0115, 0.002), Vector2(0.0098, 0.0035), Vector2(0.0085, 0.002), Vector2(0.0098, 0)]), Blocks.material("#b9bcbd r0.3 m0.9"), 14),
+		made.append([Shapes.lathe(PackedVector2Array([Vector2(0.0098, 0), Vector2(0.0115, 0.002), Vector2(0.0098, 0.0035), Vector2(0.0085, 0.002), Vector2(0.0098, 0)]), Blocks.material("#b9bcbd r0.3 m0.9"), 8),
 			LabFrontKit.at(cos(angle) * 0.0418, sin(angle) * 0.0418, 0, Vector3(PI / 2.0, 0, 0))])
 	part(LabFrontKit.join(made), Vector3.ZERO, _wheel).visibility_range_end = 6.0
 	box(Vector3(0.012, 0.004, 0.004), DIAL + Vector3(0.046, -0.026, 0.004), "#b9bcbd r0.3 m0.9").rotation.z = 0.5
 	_handset = pivot(REST)
 	var black := "#17130f r0.3"
-	part(LabFrontKit.join([[Blocks.rounded_mesh(Vector3(0.16, 0.024, 0.028), 0.01, black), LabFrontKit.at(0, 0.012, 0.012)],
-		[Shapes.lathe(PackedVector2Array([Vector2(0, -0.02), Vector2(0.026, -0.018), Vector2(0.028, -0.006), Vector2(0.014, 0.012), Vector2(0, 0.014)]), Blocks.material(black), 16), LabFrontKit.at(-0.085, 0.004, 0.008)],
-		[Shapes.lathe(PackedVector2Array([Vector2(0, -0.02), Vector2(0.026, -0.018), Vector2(0.028, -0.006), Vector2(0.014, 0.012), Vector2(0, 0.014)]), Blocks.material(black), 16), LabFrontKit.at(0.085, 0.004, 0.008)]]), Vector3.ZERO, _handset)
-	_cords = [LabFrontKit.coil(CORD, REST + Vector3(-0.1, -0.012, 0.01), 0.21, 26, black), LabFrontKit.coil(CORD, LIFTED + Vector3(-0.012, -0.1, 0.004), 0.1, 26, black)]
+	part(LabFrontKit.join([[LabFrontKit.soft(Vector3(0.16, 0.024, 0.028), 0.01, black), LabFrontKit.at(0, 0.012, 0.012)],
+		[Shapes.lathe(PackedVector2Array([Vector2(0, -0.02), Vector2(0.026, -0.018), Vector2(0.028, -0.006), Vector2(0.014, 0.012), Vector2(0, 0.014)]), Blocks.material(black), 12), LabFrontKit.at(-0.085, 0.004, 0.008)],
+		[Shapes.lathe(PackedVector2Array([Vector2(0, -0.02), Vector2(0.026, -0.018), Vector2(0.028, -0.006), Vector2(0.014, 0.012), Vector2(0, 0.014)]), Blocks.material(black), 12), LabFrontKit.at(0.085, 0.004, 0.008)]]), Vector3.ZERO, _handset)
+	_cords = [LabFrontKit.coil(CORD, REST + Vector3(-0.1, -0.012, 0.01), 0.21, 22, black), LabFrontKit.coil(CORD, LIFTED + Vector3(-0.012, -0.1, 0.004), 0.1, 22, black)]
 	_cord = part(_cords[0], Vector3.ZERO)
 	_cord.visibility_range_end = 9.0
 	_station = station("Use the telephone", "[1]-[8], [0]  Dial     [Esc]  Hang up", Vector3(0.52, 0.42, 0.16), Vector3(0.1, 0.04, 0.09), Vector3(0.04, 0.08, 0.56), Vector3(0.04, 0.01, 0))
@@ -150,16 +150,10 @@ func dial(number: int) -> void:
 	_say(_line_for(number))
 
 
-## Each line has two recordings, taken in turn.
 func _line_for(number: int) -> String:
 	if EXTENSIONS.has(number):
-		var lab := SecretLab.of(self)
-		var heard: Dictionary = lab.memory.get_or_add("front_heard", {}) if lab != null else {}
-		var who := EXTENSIONS[number]
-		var turn := int(heard.get(who, 0))
-		heard[who] = turn + 1
-		return "%s_%d" % [who, turn % 2 + 1]
-	return "time_1" if number == 8 else ("line_9" if number == 9 else "pa_%d" % (randi() % 8 + 1))
+		return EXTENSIONS[number]
+	return "time" if number == 8 else ("line_9" if number == 9 else "pa_%d" % (randi() % LabFrontAddress.IDLE + 1))
 
 
 func _say(id: String) -> void:
