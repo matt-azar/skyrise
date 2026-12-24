@@ -80,7 +80,7 @@ views([{"name": f"white_room_{name}", "level": 21, "at": at, "yaw": yaw, "pitch"
     ("attempt_three", [-18.8, 1.67, -9], 215, 5, {}),
     ("attempt_two", [-12, 1.67, 14], 30, 0, {}),
     ("attempt_one", [-2.4, 1.67, 14], 40, -6, {}),
-] + more_views], "white_room_")
+] + sorted(more_views, key=lambda view: "use" in view[4])], "white_room_") # Stations left in use would spoil later pictures.
 views_file = R / "data/views.json"
 text = views_file.read_text()
 if '"name": "white_room"' not in text:

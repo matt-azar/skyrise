@@ -20,7 +20,7 @@ void fragment() {
 	vec3 light = streaks(across, -place.z, TIME * speed);
 	float far = smoothstep(2.0, 15.0, place.z);
 	ALBEDO = vec3(0.012);
-	EMISSION = light * mix(1.3, 3.2, far);
+	EMISSION = light * mix(0.8, 2.6, far);
 	ROUGHNESS = 0.25;
 	SPECULAR = 0.4;
 }

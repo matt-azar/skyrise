@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from fb60c3442c8e6ea1f07fb27b987884e7 as ebf2026657f81bcf95a70a7f99e6735a
+; built from 6bd3cf24466db782ccd9fed06d8d0009 as 75cc96ec01b84581dac8d777ff11e09b
 
 [ext_resource type="Material" path="res://art/materials/carpet.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_2"]
@@ -2536,9 +2536,9 @@ omni_range = 9.0
 omni_attenuation = 0.8
 
 [node name="SuiteCeiling_1_1" type="OmniLight3D" parent="Lights" unique_id=2033423332]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 3.3, 9.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 2.6, 9.1)
 light_color = Color(0.93333334, 0.95686275, 1, 1)
-light_energy = 0.728
+light_energy = 0.676
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -2546,9 +2546,9 @@ omni_range = 9.0
 omni_attenuation = 0.8
 
 [node name="SuiteCeiling_2_1" type="OmniLight3D" parent="Lights" unique_id=2033424421]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 3.3, 9.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 2.6, 9.1)
 light_color = Color(0.93333334, 0.95686275, 1, 1)
-light_energy = 0.728
+light_energy = 0.676
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -2556,9 +2556,9 @@ omni_range = 9.0
 omni_attenuation = 0.8
 
 [node name="SuiteCeiling_3_1" type="OmniLight3D" parent="Lights" unique_id=2033425510]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 3.3, 9.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 2.6, 9.1)
 light_color = Color(0.93333334, 0.95686275, 1, 1)
-light_energy = 0.728
+light_energy = 0.676
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1

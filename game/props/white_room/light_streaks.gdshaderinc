@@ -27,7 +27,7 @@ vec3 streaks(float across, float along, float time) {
 		float fine = 5.0 + layer * 11.0;
 		float line = streak_noise(vec2(across * fine + layer * 17.0, 3.0 * layer));
 		float run = streak_noise(vec2(along * (0.42 - layer * 0.1) - time * (1.3 + layer * 0.9) + line * 9.0, floor(across * fine) + layer * 40.0));
-		float bright = pow(run * line * 1.6, 2.4 + layer * 0.5);
+		float bright = pow(run * line * 1.55, 3.0 + layer * 0.6);
 		sum += streak_color(across * 0.55 + layer * 0.21 + along * 0.02 - time * 0.035) * bright * (1.3 - layer * 0.25);
 	}
 	return sum;

@@ -54,7 +54,7 @@ PROPS = [
 LIGHTS = [
     # From below, through the floor.
     Lt("suite_floor", 4.3, 6.2, 0.35, e=0.42, r=9, c="#e8f4ff", panel=False, rep=(4, 2, 3.45, 5.8)),
-    Lt("suite_ceiling", 5.6, 9.1, 3.3, e=0.28, r=9, c="#eef4ff", panel=False, rep=(3, 1, 3.9, 0)),
+    Lt("suite_ceiling", 5.6, 9.1, 2.6, e=0.26, r=9, c="#eef4ff", panel=False, rep=(3, 1, 3.9, 0)),
     Lt("bath_floor", 10.3, -0.9, 0.35, e=0.5, r=7, c="#e8f4ff", panel=False, rep=(2, 1, 4.6, 0)),
     Lt("wardrobe_floor", 4.9, 2.25, 0.35, e=0.4, r=5, c="#e8f4ff", panel=False),
 ]

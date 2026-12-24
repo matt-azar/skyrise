@@ -743,7 +743,6 @@
     { "name": "white_room_bath_south", "level": 21, "at": [12.6, 1.67, -3.6], "yaw": 180, "pitch": -8 },
     { "name": "white_room_bath_west", "level": 21, "at": [12.0, 1.67, -1.0], "yaw": 90, "pitch": -10 },
     { "name": "white_room_bath_east", "level": 21, "at": [13.6, 1.67, 0.2], "yaw": 270, "pitch": -10 },
-    { "name": "white_room_bath_mirror", "level": 21, "at": [12.6, 1.67, -3.7], "yaw": 0, "pitch": 0, "station": "Generated/Props/BathMirror/Station", "use": true },
     { "name": "white_room_bath_counter", "level": 21, "at": [12.6, 1.55, -4.15], "yaw": 0, "pitch": -45 },
     { "name": "white_room_bath_toilet", "level": 21, "at": [15.6, 1.5, -1.3], "yaw": 285, "pitch": -28 },
     { "name": "white_room_bath_scale", "level": 21, "at": [14.95, 0.5, -4.1], "yaw": 0, "pitch": -75 },
@@ -777,8 +776,6 @@
     { "name": "white_room_behind_pears", "level": 21, "at": [12.4, 1.6, -8.8], "yaw": 0, "pitch": -24 },
     { "name": "white_room_behind_chairs", "level": 21, "at": [11.6, 1.67, -9.9], "yaw": 155, "pitch": 6 },
     { "name": "white_room_behind_copier", "level": 21, "at": [13.4, 1.6, -7.2], "yaw": 180, "pitch": -16 },
-    { "name": "white_room_behind_drawer_use", "level": 21, "at": [0, 1.6, -13], "yaw": 0, "pitch": 0, "station": "Generated/Props/BehindCatalog/Drawer2", "use": true },
-    { "name": "white_room_behind_viewer_use", "level": 21, "at": [0, 1.6, -13], "yaw": 0, "pitch": 0, "station": "Generated/Props/BehindViewer/Station", "use": true },
     { "name": "white_room_attempts_near_tag", "level": 21, "at": [-6.75, 1.2, 7.15], "yaw": 12, "pitch": -28 },
     { "name": "white_room_attempts_near_maker", "level": 21, "at": [-7.55, 1.67, 11.3], "yaw": 355, "pitch": -30 },
     { "name": "white_room_attempts_near_notice", "level": 21, "at": [-2.72, 1.45, 7.96], "yaw": 145, "pitch": -6 },
@@ -802,7 +799,10 @@
     { "name": "white_room_attempts_three_lever", "level": 21, "at": [-18.4, 1.67, -4.5], "yaw": 60, "pitch": 0 },
     { "name": "white_room_attempts_dark_from_office", "level": 21, "at": [-8.6, 1.67, -12.5], "yaw": 92, "pitch": -10 },
     { "name": "white_room_attempts_dark_from_three", "level": 21, "at": [-18, 1.67, -10.6], "yaw": 325, "pitch": -8 },
-    { "name": "white_room_attempts_dark_floor", "level": 21, "at": [-12.2, 1.3, -11.2], "yaw": 40, "pitch": -45 }
+    { "name": "white_room_attempts_dark_floor", "level": 21, "at": [-12.2, 1.3, -11.2], "yaw": 40, "pitch": -45 },
+    { "name": "white_room_bath_mirror", "level": 21, "at": [12.6, 1.67, -3.7], "yaw": 0, "pitch": 0, "station": "Generated/Props/BathMirror/Station", "use": true },
+    { "name": "white_room_behind_drawer_use", "level": 21, "at": [0, 1.6, -13], "yaw": 0, "pitch": 0, "station": "Generated/Props/BehindCatalog/Drawer2", "use": true },
+    { "name": "white_room_behind_viewer_use", "level": 21, "at": [0, 1.6, -13], "yaw": 0, "pitch": 0, "station": "Generated/Props/BehindViewer/Station", "use": true }
   ],
   "routes": [
     {

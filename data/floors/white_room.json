@@ -238,7 +238,7 @@
   ],
   "lights": [
     {"id": "suite_floor", "at": [4.3, 6.2], "y": 0.35, "size": [1.2, 0.3], "energy": 0.42, "range": 9, "color": "#e8f4ff", "panel": false, "repeat": {"count": [4, 2], "step": [3.45, 5.8]}},
-    {"id": "suite_ceiling", "at": [5.6, 9.1], "y": 3.3, "size": [1.2, 0.3], "energy": 0.28, "range": 9, "color": "#eef4ff", "panel": false, "repeat": {"count": [3, 1], "step": [3.9, 0]}},
+    {"id": "suite_ceiling", "at": [5.6, 9.1], "y": 2.6, "size": [1.2, 0.3], "energy": 0.26, "range": 9, "color": "#eef4ff", "panel": false, "repeat": {"count": [3, 1], "step": [3.9, 0]}},
     {"id": "bath_floor", "at": [10.3, -0.9], "y": 0.35, "size": [1.2, 0.3], "energy": 0.5, "range": 7, "color": "#e8f4ff", "panel": false, "repeat": {"count": [2, 1], "step": [4.6, 0]}},
     {"id": "wardrobe_floor", "at": [4.9, 2.25], "y": 0.35, "size": [1.2, 0.3], "energy": 0.4, "range": 5, "color": "#e8f4ff", "panel": false},
     {"id": "suite_table", "at": [8.4, 6], "y": 2.5, "size": [1.2, 0.3], "energy": 0.3, "range": 3.6, "color": "#f4f6ff", "panel": false},
