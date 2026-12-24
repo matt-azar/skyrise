@@ -1,0 +1,170 @@
+{
+ "rules": {
+  "name": "rules of the Reading Room",
+  "style": "plaque",
+  "size": [
+   0.5,
+   0.6
+  ],
+  "paper": "1f2c4a",
+  "ink": "e9dfc4",
+  "accent": "d8b15a",
+  "pages": [
+   [
+    {
+     "title": "The Reading Room",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Open to whoever is awake."
+    },
+    {
+     "text": "Take any book. Sit anywhere."
+    },
+    {
+     "text": "Lamps are for reading by. Leave yours on for the next person."
+    },
+    {
+     "text": "Quiet is kept here. It keeps itself, mostly."
+    },
+    {
+     "text": "Ladders hold one reader at a time."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "The Lanthorn Library, 1911",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "fires": {
+  "name": "card about the fires",
+  "style": "typed",
+  "size": [
+   0.16,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "text": "THE FIRES"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Light either. Logs are in the basket. The basket does not run out, and I have stopped writing to anybody about it."
+    },
+    {
+     "small": "Night desk"
+    }
+   ]
+  ]
+ },
+ "seat_12": {
+  "name": "slip left at seat 12",
+  "style": "note",
+  "size": [
+   0.13,
+   0.16
+  ],
+  "paper": "e9dfc4",
+  "pages": [
+   [
+    {
+     "hand": "Back in five minutes."
+    },
+    {
+     "hand": "Please don’t move my place."
+    },
+    {
+     "small": "Ivy"
+    },
+    {
+     "small": "The date on it is tomorrow’s."
+    }
+   ]
+  ]
+ },
+ "left_note": {
+  "name": "folded note",
+  "style": "note",
+  "size": [
+   0.14,
+   0.17
+  ],
+  "paper": "e4d9bd",
+  "pages": [
+   [
+    {
+     "hand": "To whoever hums:"
+    },
+    {
+     "hand": "It is a lovely tune. Not in here."
+    },
+    {
+     "hand": "Seat 44"
+    },
+    {
+     "gap": 18
+    },
+    {
+     "hand": "I thought it was you.",
+     "color": "7a2a22"
+    },
+    {
+     "hand": "Seat 45",
+     "color": "7a2a22"
+    }
+   ]
+  ]
+ },
+ "echo": {
+  "name": "card about the echo",
+  "style": "typed",
+  "size": [
+   0.24,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "text": "THE ECHO"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Stand on the star. Speak plainly. The room answers in just over half a second."
+    },
+    {
+     "text": "Mr. Pym asks readers not to count the answers."
+    }
+   ]
+  ]
+ },
+ "serendipity": {
+  "name": "Mr. Pym’s card",
+  "style": "typed",
+  "size": [
+   0.13,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "text": "SERENDIPITY is not in this dictionary. Six readers have complained. You will find it when you are looking for something else."
+    },
+    {
+     "small": "A. Pym"
+    }
+   ]
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "effects": {},
+ "lines": {
+  "hello": {
+   "voice": "af_nicole",
+   "text": "Hello?",
+   "speed": 0.9
+  },
+  "who": {
+   "voice": "af_nicole",
+   "text": "Is anybody there?",
+   "speed": 0.9
+  },
+  "again": {
+   "voice": "am_michael",
+   "text": "Hello again.",
+   "speed": 0.8,
+   "effect": "far"
+  },
+  "reading": {
+   "voice": "am_michael",
+   "text": "Reading.",
+   "speed": 0.8,
+   "effect": "far"
+  },
+  "thanks": {
+   "voice": "am_michael",
+   "text": "Thank you.",
+   "speed": 0.8,
+   "effect": "far"
+  }
+ }
+}
