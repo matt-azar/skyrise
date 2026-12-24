@@ -961,8 +961,9 @@ static func draw_run(canvas: RID, run: Run, origin: Vector2, color: Color, sharp
 	if beside > 0 and run.from == 0:
 		var foot := run.at + origin + Vector2(0, run.step + run.words.get_line_ascent(0))
 		TextServerManager.get_primary_interface().shaped_text_draw(run.words.get_dropcap_rid(), canvas, foot, -1, -1, tint, sharp)
+	var ascent := run.words.get_line_ascent(run.from) # A taller letter from another face must not bring two lines nearer.
 	for i: int in range(run.from, run.to):
-		var at := run.at + origin + Vector2(0, (i - run.from) * run.step)
+		var at := run.at + origin + Vector2(0, (i - run.from) * run.step + ascent - run.words.get_line_ascent(i))
 		if i < beside:
 			at.x += run.words.get_dropcap_size().x
 		if run.words.alignment == HORIZONTAL_ALIGNMENT_CENTER:

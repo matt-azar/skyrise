@@ -130,7 +130,7 @@ static func build(about: Dictionary) -> Node3D:
 	var mark := _words(String(about.get("mark", "")), minf(thick * 0.3, 0.008), thick * 0.8, gold if style > 0 else ink)
 	mark.transform = Transform3D(Basis(Vector3(0, 1, 0), Vector3(0, 0, -1), Vector3(-1, 0, 0)), Vector3(crown, thick / 2.0, tall * (0.39 if style == 0 else 0.25)))
 	root.add_child(mark)
-	var front := _words(words, 0.013 if words.length() < 40 else 0.0095, wide * 0.72, ink)
+	var front := _words(words, 0.013 if words.length() < 40 else 0.0095, wide * 0.72, ink, 0.75)
 	front.autowrap_mode = TextServer.AUTOWRAP_WORD
 	front.width = wide * 0.72 / front.pixel_size
 	front.transform = Transform3D(Basis(Vector3.RIGHT, -PI / 2.0), Vector3(wide * (0.03 if style == 1 else 0.0), thick + 0.0009, -tall * 0.2))
@@ -148,7 +148,7 @@ static func _back_mesh(thick: float, out: float, along: float, material: String)
 	return Shapes.prism(outline, along, Blocks.material(material))
 
 
-static func _words(text: String, height: float, room: float, color: Color) -> Label3D:
+static func _words(text: String, height: float, room: float, color: Color, least := 0.3) -> Label3D:
 	var label := Label3D.new()
 	label.text = text
 	label.font = Lettering.font("serif_bold")
@@ -157,7 +157,7 @@ static func _words(text: String, height: float, room: float, color: Color) -> La
 	label.pixel_size = height / 34.0
 	var long := label.font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 48).x * label.pixel_size
 	if long > room and room < 0.2: # Smaller, to fit the back.
-		label.pixel_size *= maxf(room / long, 0.3)
+		label.pixel_size *= maxf(room / long, least)
 	label.modulate = color
 	label.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	label.visibility_range_end = 5.0
