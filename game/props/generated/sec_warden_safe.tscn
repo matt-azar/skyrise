@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ff364c5d1e15faeccff66e2832666bd1 as 3d0b41f8568a3b94741d339ce2e292a3
+
+[ext_resource type="Script" path="res://game/props/security/warden/safe.gd" id="ext_1"]
+
+[node name="SecWardenSafe" type="StaticBody3D" unique_id=1228667471]
+script = ExtResource("ext_1")

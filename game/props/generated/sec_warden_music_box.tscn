@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c41b45df5d526617e46339efd913d807 as aee6b6ea6236533b16d70cf8269abbbf
+
+[ext_resource type="Script" path="res://game/props/security/warden/music_box.gd" id="ext_1"]
+
+[node name="SecWardenMusicBox" type="StaticBody3D" unique_id=957558490]
+script = ExtResource("ext_1")

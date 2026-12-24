@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 60f026d6cf7615ea40b122022d97eb4e as 4f8f0af138092601770fa031b1f0a889
+
+[ext_resource type="Script" path="res://game/props/security/intake/print.gd" id="ext_1"]
+
+[node name="SecIntakePrint" type="StaticBody3D" unique_id=924332760]
+script = ExtResource("ext_1")

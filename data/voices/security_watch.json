@@ -1,0 +1,13 @@
+{
+  "lines": {
+    "front_desk": {"voice": "am_michael", "effect": "radio", "text": "Front desk to watch. All quiet. A man left an umbrella. Then he left another umbrella."},
+    "front_desk_back": {"voice": "am_michael", "effect": "radio", "text": "Copy that, watch. I didn't get a word of it."},
+    "garage": {"voice": "am_adam", "effect": "radio", "text": "Garage. Still no garage.", "speed": 0.95},
+    "weather": {"voice": "bf_emma", "effect": "radio", "text": "Weather inside the building: seventy degrees, still, and fluorescent. No change until morning."},
+    "ivy": {"voice": "af_nicole", "effect": "radio", "text": "You're up late. Good. So am I.", "speed": 0.9},
+    "ivy_back": {"voice": "af_nicole", "effect": "radio", "text": "That's all right. I'll do your round.", "speed": 0.9},
+    "echo": {"voice": "am_adam", "effect": "radio", "text": "Is anybody on this channel? Over."},
+    "echo_back": {"voice": "am_adam", "effect": "radio", "text": "I just asked that. Over."},
+    "elevator": {"voice": "af_sarah", "effect": "radio", "text": "Elevator car, going up. Elevator car, going up. Elevator car, thinking about it."}
+  }
+}

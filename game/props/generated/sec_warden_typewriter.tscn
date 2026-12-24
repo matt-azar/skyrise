@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 332c7f41feec1b8e9d242ea751c38da7 as a9a95393701631cd8a385dbdb38c0dad
+
+[ext_resource type="Script" path="res://game/props/security/warden/typewriter.gd" id="ext_1"]
+
+[node name="SecWardenTypewriter" type="StaticBody3D" unique_id=1915752079]
+script = ExtResource("ext_1")

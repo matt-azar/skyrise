@@ -1,0 +1,22 @@
+{
+  "lines": {
+    "memo_1a": {"voice": "af_river", "effect": "tape", "speed": 0.94, "text": "Memo. To the night watch. The kettle on tier three is not evidence. Please stop labeling it."},
+    "memo_1b": {"voice": "af_river", "effect": "tape", "speed": 0.94, "text": "If it is evidence, tell me of what, and I will have it looked at."},
+    "memo_2a": {"voice": "af_river", "effect": "tape", "speed": 0.94, "text": "Memo. To myself. The safe. I have hung the old wardens where I can see them, and three of them are looking straight at it."},
+    "memo_2b": {"voice": "af_river", "effect": "tape", "speed": 0.94, "text": "The last year of each. Two figures. Oldest first. I do hope nobody plays these."},
+    "memo_3a": {"voice": "af_river", "effect": "tape", "speed": 0.94, "text": "Memo. To stores. We have eighty-eight chairs in the cells. I have counted them twice."},
+    "memo_3b": {"voice": "af_river", "effect": "tape", "speed": 0.94, "text": "We bought eighty-seven. I am not complaining. It's a nice chair."},
+    "memo_4a": {"voice": "af_river", "effect": "tape", "speed": 0.94, "text": "Memo. To all. People ask me what we are watching for. I tell them, nothing."},
+    "memo_4b": {"voice": "af_river", "effect": "tape", "speed": 0.94, "text": "We are watching for nothing, and when we see it, we write it down, and everybody goes home."},
+    "memo_5a": {"voice": "af_river", "effect": "tape", "speed": 0.94, "text": "Memo. Not to be typed. I looked at the screen for this room tonight. The desk was there. The lamp was there."},
+    "memo_5b": {"voice": "af_river", "effect": "tape", "speed": 0.94, "text": "I was there too, from behind. I waved. I waved back a little late."},
+    "tube_gate_1": {"voice": "am_eric", "effect": "far", "text": "Gate. All quiet, Warden. One in, none out. Same as you."},
+    "tube_gate_2": {"voice": "am_eric", "effect": "far", "text": "Gate. The umbrella count is right. I'd rather not say how."},
+    "tube_lamp_1": {"voice": "af_kore", "effect": "far", "text": "Lamp deck. Lamp's warm, tea's cold. It's usually the other way."},
+    "tube_lamp_2": {"voice": "af_kore", "effect": "far", "text": "Lamp deck. Cell fifty-one says good evening. I said it back. I hope that's all right."},
+    "tube_records_1": {"voice": "bm_lewis", "effect": "far", "text": "Records. We have your reports, all of them. They agree with each other very nicely."},
+    "tube_records_2": {"voice": "bm_lewis", "effect": "far", "text": "Records. Somebody has been in to read them. They put everything back. That's how we knew."},
+    "tube_other_1": {"voice": "af_nicole", "effect": "far", "text": "You needn't blow so hard. I'm right here."},
+    "tube_other_2": {"voice": "af_nicole", "effect": "far", "text": "It's your move, you know."}
+  }
+}

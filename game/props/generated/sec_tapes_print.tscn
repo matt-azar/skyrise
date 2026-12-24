@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 11b9a968b0abb753702ae938a3f66599 as 16c312d0a8e769780f37502cafa318ac
+
+[ext_resource type="Script" path="res://game/props/security/tapes/print.gd" id="ext_1"]
+
+[node name="SecTapesPrint" type="StaticBody3D" unique_id=1345148537]
+script = ExtResource("ext_1")

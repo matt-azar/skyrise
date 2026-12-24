@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/cameras.schema.json",
+  "finish": "#d9d6cc r0.5",
+  "cameras": [
+    {"id": "entry", "name": "Entry", "at": [-7.55, 3.75, 1.75], "aim": [0.0, 1.1, 6.65]},
+    {"id": "generators", "name": "Generators", "at": [25.55, 3.75, 12.45], "aim": [7.0, 1.1, 23.0]},
+    {"id": "valves", "name": "Valves", "at": [-19.55, 3.75, 11.55], "aim": [-14.0, 1.1, 3.25]},
+    {"id": "feed_pumps", "name": "Feed pumps", "at": [-12.45, 3.75, 12.45], "aim": [-16.0, 1.1, 23.0]},
+    {"id": "boilers", "name": "Boilers", "look": "wall", "yaw": -90.0, "at": [-20.1, 3.1, 33.55], "aim": [-32.0, 1.1, 14.0]},
+    {"id": "coal", "name": "Coal", "look": "wall", "yaw": -90.0, "at": [-20.1, 3.1, -6.45], "aim": [-32.0, 1.1, -18.0]},
+    {"id": "chillers", "name": "Chillers", "at": [11.55, 3.75, -29.55], "aim": [-4.0, 1.1, -17.75]},
+    {"id": "workshop", "name": "Workshop", "at": [8.45, 3.75, 11.55], "aim": [17.0, 1.1, 3.25]},
+    {"id": "stores", "name": "Stores", "at": [16.0, 3.75, -29.55], "aim": [16.0, 1.1, -17.75]},
+    {"id": "unknown", "name": "Unknown", "at": [20.45, 3.75, -29.55], "aim": [33.0, 1.1, -19.0]},
+    {"id": "batteries", "name": "Batteries", "at": [26.45, 3.75, 12.45], "aim": [33.0, 1.1, 23.0]},
+    {"id": "landing", "name": "Landing", "storey": 1, "at": [-7.55, 3.75, 1.75], "aim": [0.0, 1.1, 6.65]},
+    {"id": "gallery", "name": "Gallery", "storey": 1, "look": "wall", "yaw": -90.0, "at": [25.9, 3.1, 12.45], "aim": [7.0, 1.1, 23.0]},
+    {"id": "control", "name": "Control", "storey": 1, "at": [-12.45, 3.4, 33.55], "aim": [-16.0, 1.1, 25.0]},
+    {"id": "boiler_tops", "name": "Boiler tops", "storey": 1, "look": "wall", "yaw": 90.0, "at": [-43.9, 3.1, 33.55], "aim": [-32.0, 1.1, 14.0]},
+    {"id": "hoists", "name": "Hoists", "storey": 1, "look": "wall", "yaw": -90.0, "at": [11.9, 3.1, -5.95], "aim": [2.0, 1.1, -12.75]},
+    {"id": "chief", "name": "Chief's office", "storey": 1, "at": [-7.55, 3.2, -27.05], "aim": [2.0, 1.1, -23.75]},
+    {"id": "mess", "name": "Mess", "storey": 1, "at": [8.45, 3.2, -5.05], "aim": [12.0, 1.1, 3.25]}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "coffee": {"name": "memo about coffee", "style": "typed", "size": [0.21, 0.26], "pages": [[{"title": "Re: Coffee"}, {"line": true}, {"text": "Six cups a watch. Seven if you have the Eye."}, {"text": "Whoever makes the pot at 3:52, thank you. Nobody is on the rota then."}, {"small": "Warden E. Pruitt"}]]},
+  "sofa": {"name": "note about the sofa", "style": "note", "size": [0.14, 0.14], "pages": [[{"title": "The sofa"}, {"text": "is for sitting. If you lie down, a camera will ask if you are all right."}]]},
+  "cat": {"name": "notice", "style": "letter", "size": [0.2, 0.25], "pages": [[{"title": "Lost"}, {"line": true}, {"text": "One guard. Medium height. Answers to Finch."}, {"text": "Last seen on camera, waving."}, {"text": "If found, tell them it is all right and their shift is over."}]]},
+  "pool": {"name": "sweepstake", "style": "note", "size": [0.18, 0.2], "pages": [[{"title": "Which light goes out next?"}, {"columns": [["Bell", "Mall, 16"], ["Dunn", "Hotel bar"], ["Marsh", "Office"], ["IVY", "This one"]]}]]},
+  "minutes": {"name": "minutes", "style": "typed", "size": [0.21, 0.28], "pages": [[{"title": "Night Meeting"}, {"small": "Present: six. Chairs: six. Standing: one."}, {"line": true}, {"text": "1. Okoro's stew. Again."}, {"text": "2. The camera in the refrigerator. Agreed to keep it. It seems happy."}, {"text": "3. Dunn asked who watches us. The Warden said, \"You are very good to ask.\""}, {"text": "4. Any other business. There was, but it left."}]]}
+}

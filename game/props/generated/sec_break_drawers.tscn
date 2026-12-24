@@ -1,0 +1,62 @@
+[gd_scene format=3]
+; built from 8b5d7636711a3e463fb9668390efe056 as 8adc49b0a97e1efc5a04c11aa0295e1a
+
+[ext_resource type="Script" path="res://game/props/security/intake/drawers.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_1631f4d25a"]
+resource_name = "#5f7d70 r0.45 m0.2"
+albedo_color = Color(0.37254903, 0.49019608, 0.4392157, 1)
+metallic = 0.2
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(9, 27)
+material = SubResource("paint_1631f4d25a")
+add_uv2 = true
+size = Vector3(0.02, 0.79999995, 0.53999996)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.02, 0.79999995, 0.53999996)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(9, 26)
+material = SubResource("paint_1631f4d25a")
+add_uv2 = true
+size = Vector3(0.5, 0.79999995, 0.02)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(0.5, 0.79999995, 0.02)
+
+[sub_resource type="BoxShape3D" id="box_5"]
+size = Vector3(0.5, 0.8, 0.4)
+
+[node name="SecBreakDrawers" type="StaticBody3D" unique_id=2116864876]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.4, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.4, 0)
+shape = SubResource("box_3")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.4, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.4, 0)
+shape = SubResource("box_3")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.26)
+mesh = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.26)
+shape = SubResource("box_4")
+
+[node name="Box4Shape" type="CollisionShape3D" parent="." unique_id=760532560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.1)
+shape = SubResource("box_5")
