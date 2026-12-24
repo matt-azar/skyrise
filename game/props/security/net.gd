@@ -14,7 +14,8 @@ signal tier_switched(tier: int, on: bool)
 const GROUP := &"security_net"
 const TIERS := 4
 const SIDES := 24
-const SCREENS := 9 # In each cell.
+const SCREENS := 12 # In each cell.
+const ROOMY := 9 # As many cameras as a cell gets while there are cells to spare.
 const THUMB := Vector2i(320, 200)
 
 ## Every camera in the building, as `Cctv.all` gives them. The elevator's comes last.
@@ -34,6 +35,8 @@ var _small_done := false
 var _stop := false
 var _packed: Dictionary[String, Dictionary] = {}
 var _full: Dictionary[int, ImageTexture] = {}
+var _unpacked: Dictionary[int, Image] = {} # Ready to become one of `_full`.
+var _jobs: Array[int] = []
 
 
 static func of(node: Node) -> SecurityNet:
@@ -61,18 +64,20 @@ func _exit_tree() -> void:
 	if _task >= 0:
 		WorkerThreadPool.wait_for_task_completion(_task)
 		_task = -1
+	for job: int in _jobs:
+		WorkerThreadPool.wait_for_task_completion(job)
+	_jobs.clear()
 
 
 ## Divides cameras among cells, as the first of each and how many. Each floor has
-## its own cells while there are enough. Then the neighbors with the fewest cameras
-## move in together.
+## its own cells while there are enough, with more cameras in each as they run out.
+## Then the neighbors with the fewest cameras move in together.
 static func share(all: Array[Dictionary], slots: int) -> Array[Vector2i]:
 	var groups: Array[Vector2i] = []
-	for i: int in all.size():
-		if groups.is_empty() or groups[-1].y == SCREENS or all[i].floor != all[i - 1].floor:
-			groups.append(Vector2i(i, 1))
-		else:
-			groups[-1].y += 1
+	for most: int in range(ROOMY, SCREENS + 1):
+		groups = _by_floor(all, most)
+		if groups.size() <= slots:
+			break
 	while groups.size() > slots:
 		var best := -1
 		for i: int in groups.size() - 1:
@@ -86,6 +91,22 @@ static func share(all: Array[Dictionary], slots: int) -> Array[Vector2i]:
 			break
 		groups[best].y += groups[best + 1].y
 		groups.remove_at(best + 1)
+	return groups
+
+
+## Each floor's cameras in as few cells as `most` in each allows, evenly.
+static func _by_floor(all: Array[Dictionary], most: int) -> Array[Vector2i]:
+	var groups: Array[Vector2i] = []
+	var first := 0
+	for i: int in all.size():
+		if i + 1 < all.size() and all[i + 1].floor == all[i].floor:
+			continue
+		var count := i + 1 - first
+		var parts := ceili(count / float(most))
+		for part: int in parts:
+			var from := count * part / parts
+			groups.append(Vector2i(first + from, count * (part + 1) / parts - from))
+		first = i + 1
 	return groups
 
 
@@ -176,7 +197,8 @@ func still(index: int) -> ImageTexture:
 	if not _full.has(index):
 		if _full.size() > 12: # Each is about 2 MB.
 			_full.clear()
-		var image := picture_of(index)
+		var image: Image = _unpacked[index] if _unpacked.has(index) else picture_of(index)
+		_unpacked.erase(index)
 		if image == null:
 			return null
 		_full[index] = ImageTexture.create_from_image(image)
@@ -189,6 +211,35 @@ func picture_of(index: int) -> Image:
 	var packed: PackedByteArray = (_packed.get(cameras[index].floor, {}) as Dictionary).get(cameras[index].id, PackedByteArray())
 	_lock.unlock()
 	return Cctv.unpack(packed)
+
+
+## Unpacks stills away from the main thread, then calls `action`, which can have
+## them from `still` without holding up a frame. Each takes about 10 ms.
+func when_unpacked(indexes: Array[int], action: Callable) -> void:
+	in_background(_unpack.bind(indexes), func(images: Dictionary[int, Image]) -> void:
+		_unpacked.merge(images, true)
+		action.call())
+
+
+func _unpack(indexes: Array[int]) -> Dictionary[int, Image]:
+	var images: Dictionary[int, Image] = {}
+	for index: int in indexes:
+		var image := picture_of(index)
+		if image != null:
+			image.convert(Image.FORMAT_RGBA8) # The card has no other, and converting there takes the main thread's time.
+			images[index] = image
+	return images
+
+
+## Runs `work` away from the main thread, then gives what it returns to `action`
+## on it. `work` must belong to this net or be static, as other props may go first.
+func in_background(work: Callable, action: Callable) -> void:
+	_jobs.append(WorkerThreadPool.add_task(func() -> void: _hand_over.call_deferred(work.call(), action)))
+
+
+func _hand_over(result: Variant, action: Callable) -> void:
+	if is_inside_tree() and action.is_valid():
+		action.call(result)
 
 
 ## The next small stills that are ready, at most `most`: pairs of index and Image.

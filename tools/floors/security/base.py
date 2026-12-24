@@ -95,10 +95,10 @@ CELL=[b(3.3,.9,.2,0,2.85,f,G),b(3.3,.05,.24,0,2.83,f,IRON),b(1.2,.34,.03,0,3.06,
   *[b(.86,.05,.05,x,y,f,IRON) for x in (-1.12,1.12) for y in (.0,1.25,2.3)],
   b(.07,2.85,.07,-.68,0,f,IRON),b(.07,2.85,.07,.68,0,f,IRON),
   hit(.92,2.8,.08,-1.13,0,f),hit(.92,2.8,.08,1.13,0,f),
-  # the bank: a steel case with nine deep-set tubes. SCREENS says where the glass is, for the wall of screens
-  s(2.96,2.44,.34,0,.0,k+.2,"#1b2422 r0.6"),
-  b(2.96,.07,.42,0,2.44,k+.24,IRON),b(2.96,.62,.5,0,0,k+.28,"#33433e r0.55"),b(2.8,.04,.3,0,.63,k+.46,"#26312e r0.4"),
-  *[b(.9,.555,.06,x,y,k+.38,"#0c1110 r0.35",.03) for x in (-.94,0,.94) for y in (.73,1.3,1.87)],
+  # the bank: a steel case with twelve deep-set tubes. spot() in screen_wall.gd says where the glass is, for the wall of screens
+  s(2.96,3.01,.34,0,.0,k+.2,"#1b2422 r0.6"),
+  b(2.96,.07,.42,0,3.01,k+.24,IRON),b(2.96,.62,.5,0,0,k+.28,"#33433e r0.55"),b(2.8,.04,.3,0,.63,k+.46,"#26312e r0.4"),
+  *[b(.9,.555,.06,x,y,k+.38,"#0c1110 r0.35",.03) for x in (-.94,0,.94) for y in (.73,1.3,1.87,2.44)],
   *[cyl(.045,.02,-1.2+i*.12,.675,k+.52,"#c9c2ae r0.4") for i in range(4)],
   *[b(.05,.02,.05,.75+i*.11,.67,k+.5,c) for i,c in enumerate(("#8c2f22 r0.5","#c9c2ae r0.5","#c9c2ae r0.5","#3f6b4a r0.5"))]]
 STOOL=[cyl(.36,.05,.95,.43,.35,"#2c2a26 r0.6"),cyl(.05,.43,.95,0,.35,IRON),cyl(.34,.03,.95,0,.35,IRON),hit(.3,.45,.3,.95,0,.35)]
