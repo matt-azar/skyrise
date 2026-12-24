@@ -13,7 +13,7 @@ CLAUDE.md has the data format ("Floors", "Floors with several storeys"). `data/s
 - Give the floor **one look**: a period, four or five materials and an accent color. Everything on it keeps to that.
 - Give it **many things to do**, with one main activity. Matt asks for floors as rich as possible.
 - Give it one or two small oddities that nothing explains. Story never blocks a room, a stop or an activity.
-- Invent every brand, name and poster.
+- Invent every brand and name. Hang real vintage posters where they fit (`tools/assets/vintage_posters.py`), and invent only the ones that tell the floor's story.
 - Pick a free level from `data/building.json`. Check open branches too, since several floors are often built at once.
 - If the place would naturally be tall, use several storeys with stairs.
 
