@@ -35,7 +35,7 @@ func _ready() -> void:
 			_halves.append(half)
 	_cord = pivot(Vector3(cord_at, height, 0.09))
 	cylinder(0.004, height - 1.15, Vector3(0, -(height - 1.15) / 2.0, 0), "pent_brass", _cord)
-	lathe([Vector2(0.006, 0.0), Vector2(0.026, -0.05), Vector2(0.02, -0.055), Vector2(0.026, -0.15), Vector2(0.0, -0.15)], Vector3(0, 1.15 - height + 0.02, 0), "pent_rust", _cord)
+	lathe([Vector2(0.0, -0.15), Vector2(0.026, -0.15), Vector2(0.02, -0.055), Vector2(0.026, -0.05), Vector2(0.006, 0.0)], Vector3(0, 1.15 - height + 0.02, 0), "pent_rust", _cord)
 	_handle = handle("", Vector3(0.16, 0.75, 0.12), Vector3(cord_at, 1.25, 0.1), func(_player: Player) -> void: _draw_to(not drawn))
 	_draw_to(drawn, true)
 

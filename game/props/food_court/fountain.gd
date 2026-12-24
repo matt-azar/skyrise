@@ -19,7 +19,7 @@ func _ready() -> void:
 		var out := Vector3(cos(angle), 0, sin(angle))
 		tube([out * 0.1 + Vector3.UP * 1.02, out * 0.28 + Vector3.UP * 1.16, out * 0.5 + Vector3.UP * 1.02, out * 0.64 + Vector3.UP * 0.72, out * 0.7 + Vector3.UP * 0.4], 0.012, "#d8f4f8 r0.05 a0.45")
 	loop("loop_water_tap", Vector3(0, 0.5, 0), -15.0, 16.0).autoplay = true
-	(get_child(get_child_count() - 1) as AudioStreamPlayer3D).play.call_deferred()
+	FloorManager.when_complete((get_child(get_child_count() - 1) as AudioStreamPlayer3D).play)
 	lamp(Vector3(0, 0.75, 0), Color("60e0d8"), 1.3, 4.0)
 	for side: float in [1.0, -1.0]:
 		handle("Toss a coin", Vector3(2.0, 0.5, 0.5), Vector3(0, 0.55, side * 1.35), _toss)

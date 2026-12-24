@@ -1,0 +1,164 @@
+class_name FreightMesh
+extends RefCounted
+## Builds small painted things as one mesh with one material, so that a whole
+## shelf of them can be drawn at once. `at` is the middle of a part's underside,
+## and `turn` is in degrees around the part's middle.
+
+const PATH := "res://art/materials/freight_thing.tres"
+
+var points := PackedVector3Array()
+var normals := PackedVector3Array()
+var colors := PackedColorArray()
+var looks := PackedVector2Array() # Metal and roughness.
+
+var _look := Vector2(0.0, 0.7)
+
+static var _shapes: Dictionary[String, Array] = {} # Plain triangles of each shape used.
+
+
+## Metal and roughness of the parts that follow.
+func look(metal: float, rough: float) -> FreightMesh:
+	_look = Vector2(metal, rough)
+	return self
+
+
+func box(size: Vector3, at: Vector3, color: String, turn := Vector3.ZERO) -> FreightMesh:
+	return _add(_shape("box", func() -> Mesh: return BoxMesh.new()), size, at + Vector3.UP * size.y / 2.0, color, turn)
+
+
+## Upright, or a cone if `top` is given.
+func cyl(radius: float, height: float, at: Vector3, color: String, turn := Vector3.ZERO, sides := 10, top := -1.0) -> FreightMesh:
+	var narrow := 1.0 if top < 0.0 else top / radius
+	var made := _shape("cyl %d %.3f" % [sides, narrow], func() -> Mesh:
+		var mesh := CylinderMesh.new()
+		mesh.bottom_radius = 1.0
+		mesh.top_radius = narrow
+		mesh.height = 1.0
+		mesh.radial_segments = sides
+		mesh.rings = 0
+		return mesh)
+	return _add(made, Vector3(radius, height, radius), at + Vector3.UP * height / 2.0, color, turn)
+
+
+func ball(size: Vector3, at: Vector3, color: String, turn := Vector3.ZERO, sides := 10) -> FreightMesh:
+	var made := _shape("ball %d" % sides, func() -> Mesh:
+		var mesh := SphereMesh.new()
+		mesh.radial_segments = sides
+		mesh.rings = maxi(3, sides / 2)
+		return mesh)
+	return _add(made, size, at + Vector3.UP * size.y / 2.0, color, turn)
+
+
+func ring(radius: float, thick: float, at: Vector3, color: String, turn := Vector3.ZERO, sides := 12) -> FreightMesh:
+	var made := _shape("ring %.3f %d" % [thick / radius, sides], func() -> Mesh:
+		var mesh := TorusMesh.new()
+		mesh.outer_radius = 1.0
+		mesh.inner_radius = 1.0 - 2.0 * thick / radius
+		mesh.rings = sides
+		mesh.ring_segments = 5
+		return mesh)
+	return _add(made, Vector3.ONE * radius, at, color, turn)
+
+
+## An outline of [radius, height] points, spun.
+func lathe(outline: Array, at: Vector3, color: String, turn := Vector3.ZERO, sides := 12) -> FreightMesh:
+	var made := _shape("lathe %s %d" % [outline, sides], func() -> Mesh:
+		return Shapes.lathe(_flat(outline), null, sides))
+	return _add(made, Vector3.ONE, at, color, turn)
+
+
+## An outline of [x, y] points, cut out `deep` thick and standing up.
+func prism(outline: Array, deep: float, at: Vector3, color: String, turn := Vector3.ZERO) -> FreightMesh:
+	var made := _shape("prism %s %s" % [outline, deep], func() -> Mesh:
+		return Shapes.prism(_flat(outline), deep, null))
+	return _add(made, Vector3.ONE, at, color, turn)
+
+
+func tube(path: Array, radius: float, color: String, sides := 5) -> FreightMesh:
+	var made := _shape("tube %s %s %d" % [path, radius, sides], func() -> Mesh:
+		return Shapes.tube(PackedVector3Array(path), radius, null, sides))
+	return _add(made, Vector3.ONE, Vector3.ZERO, color, Vector3.ZERO)
+
+
+## Adds another of these, moved.
+func append(other: FreightMesh, at := Transform3D.IDENTITY) -> void:
+	points.append_array(at * other.points)
+	normals.append_array(Transform3D(at.basis.orthonormalized()) * other.normals)
+	colors.append_array(other.colors)
+	looks.append_array(other.looks)
+
+
+func bounds() -> AABB:
+	if points.is_empty():
+		return AABB()
+	var box_of := AABB(points[0], Vector3.ZERO)
+	for point: Vector3 in points:
+		box_of = box_of.expand(point)
+	return box_of
+
+
+func mesh() -> ArrayMesh:
+	var made := ArrayMesh.new()
+	if points.is_empty():
+		return made
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = points
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_COLOR] = colors
+	arrays[Mesh.ARRAY_TEX_UV] = looks
+	made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	made.surface_set_material(0, load(PATH) as Material)
+	return made
+
+
+func _add(shape: Array, size: Vector3, middle: Vector3, color: String, turn: Vector3) -> FreightMesh:
+	var turned := Basis.from_euler(turn * PI / 180.0)
+	points.append_array(Transform3D(turned * Basis.from_scale(size), middle) * (shape[0] as PackedVector3Array))
+	var unsquash := Transform3D(turned * Basis.from_scale(Vector3.ONE / size.max(Vector3.ONE * 0.0001)))
+	var first := normals.size()
+	normals.append_array(unsquash * (shape[1] as PackedVector3Array))
+	if not is_equal_approx(size.x, size.y) or not is_equal_approx(size.y, size.z) or size.x != 1.0:
+		for i: int in range(first, normals.size()):
+			normals[i] = normals[i].normalized()
+	var paint := PackedColorArray()
+	paint.resize(shape[0].size())
+	paint.fill(Color(color).srgb_to_linear())
+	colors.append_array(paint)
+	var shine := PackedVector2Array()
+	shine.resize(shape[0].size())
+	shine.fill(_look)
+	looks.append_array(shine)
+	return self
+
+
+static func _flat(outline: Array) -> PackedVector2Array:
+	var made := PackedVector2Array()
+	for point: Array in outline:
+		made.append(Vector2(point[0], point[1]))
+	return made
+
+
+## A mesh as loose triangles: points and normals.
+static func _shape(id: String, build: Callable) -> Array:
+	if not _shapes.has(id):
+		var mesh := build.call() as Mesh
+		if mesh is PrimitiveMesh:
+			var plain := ArrayMesh.new()
+			plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, (mesh as PrimitiveMesh).get_mesh_arrays())
+			mesh = plain
+		var at := PackedVector3Array()
+		var out := PackedVector3Array()
+		for surface: int in mesh.get_surface_count():
+			var arrays := mesh.surface_get_arrays(surface)
+			var all: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var ways: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+			if arrays[Mesh.ARRAY_INDEX] == null:
+				at.append_array(all)
+				out.append_array(ways)
+				continue
+			for i: int in arrays[Mesh.ARRAY_INDEX] as PackedInt32Array:
+				at.append(all[i])
+				out.append(ways[i])
+		_shapes[id] = [at, out]
+	return _shapes[id]

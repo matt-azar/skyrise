@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0c45c899811854604c6d5b22e95573f2 as 4a54e7ce46908aa2e90c5e2edbd273bc
+
+[ext_resource type="Script" path="res://game/props/hotel/ball_hat.gd" id="ext_1"]
+
+[node name="HauntedFrontHallHat" type="StaticBody3D" unique_id=21489828]
+script = ExtResource("ext_1")

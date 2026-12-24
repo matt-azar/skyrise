@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8234d0837a4715a437f035c6d99a3b77 as d0be1961d7477009a5a34e1a8f0933d0
+
+[ext_resource type="Script" path="res://game/props/gym/ring_mirror.gd" id="ext_1"]
+
+[node name="GymRingMirror" type="StaticBody3D" unique_id=649788716]
+script = ExtResource("ext_1")

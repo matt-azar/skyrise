@@ -55,7 +55,7 @@ func _draw_elevation() -> void:
 	draw_line(Vector2(40, ground), Vector2(size.x - 40, ground), INK, 3)
 	draw_line(Vector2(left + wide / 2.0, ground - COUNT * high), Vector2(left + wide / 2.0, ground - COUNT * high - 26), INK, 2)
 	var last := INF
-	for stop: Dictionary in Building.stops():
+	for stop: Dictionary in Building.stops_above_ground():
 		var y: float = ground - (int(stop.level) - 0.5) * high
 		draw_rect(Rect2(left, y - high / 2.0, wide, high), Color("d6e4f0aa"))
 		var text_y := minf(y, last - 17.0)

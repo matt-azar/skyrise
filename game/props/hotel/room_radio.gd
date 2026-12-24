@@ -84,8 +84,8 @@ func _turn_to(now: int) -> void:
 	_said = -1
 	_music.stop()
 	_music.stream = Sounds.stream("loop_hotel_radio_" + STATIONS[channel])
-	_start_music.call_deferred()
-	_clock.start.call_deferred()
+	FloorManager.when_complete(_start_music)
+	FloorManager.when_complete(_clock.start)
 
 
 func _start_music() -> void:

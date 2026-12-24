@@ -21,7 +21,7 @@ func _ready() -> void:
 	var use := handle("Send the boats on", Vector3(0.3, 0.75, 0.3), Vector3(0, 1.33, 0), _pull)
 	use.name = "Lever"
 	set_process(false)
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 
 
 func _listen() -> void:

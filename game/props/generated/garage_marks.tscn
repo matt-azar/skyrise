@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2a0e2d7ad43e3cffd2e4b021288d746f as 5af189e270364a5d04965b3fa5e71a01
+
+[ext_resource type="Script" path="res://game/props/basement/garage/marks.gd" id="ext_1"]
+
+[node name="GarageMarks" type="StaticBody3D" unique_id=676602745]
+script = ExtResource("ext_1")

@@ -55,6 +55,7 @@ func _ready() -> void:
 	remember()
 	for row: Array in LAYOUTS[layout]:
 		_fill(drawer(row[0], row[1], "the drawer", row[2]), row[3], row[1])
+		await FloorManager.breathe(self)
 
 
 func _fill(inside: Node3D, what: String, size: Vector3) -> void:

@@ -27,7 +27,6 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
-	dull(self)
 	var path := "res://art/models/rome_tiber_scarf_%s/rome_tiber_scarf_%s.glb" % [figure, figure]
 	var scarf := (load(path) as PackedScene).instantiate() as Node3D
 	scarf.position.y = plinth
@@ -55,16 +54,6 @@ func _ready() -> void:
 	_voice = Voice.add_to(self, Vector3(0, 1.7, 1.0))
 	remember()
 	_show(1.0 if not decked else 0.0)
-
-
-## Veiled marble comes out glaring under a torch. This turns it down.
-static func dull(prop: Node, tint := Color(0.56, 0.54, 0.50)) -> void:
-	for node: Node in prop.find_children("*", "MeshInstance3D", true, false):
-		var mesh := (node as MeshInstance3D).mesh
-		if mesh != null and String(node.name).begins_with("rome_") and mesh.get_surface_count() == 1:
-			var stone := mesh.surface_get_material(0).duplicate() as StandardMaterial3D
-			stone.albedo_color = tint
-			(node as MeshInstance3D).material_override = stone
 
 
 func _on_used(_player: Player) -> void:

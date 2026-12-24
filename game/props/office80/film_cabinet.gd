@@ -68,11 +68,10 @@ static func _drawer_mesh() -> ArrayMesh:
 			tools[item[0]] = SurfaceTool.new()
 			tools[item[0]].begin(Mesh.PRIMITIVE_TRIANGLES)
 			tools[item[0]].set_material(Blocks.material(item[0]))
-		var arrays := (item[1] as Mesh).surface_get_arrays(0)
+		var arrays := Shapes.arrays_of(item[1] as Mesh)
 		for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 			arrays[extra] = null
-		var plain := ArrayMesh.new()
-		plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		var plain := LooseMesh.of(arrays)
 		tools[item[0]].append_from(plain, 0, Transform3D(Basis.IDENTITY, item[2]))
 	var made := ArrayMesh.new()
 	for paint: String in tools:

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 56564e7cbd95c5f4b687a54c78badb55 as c0fb099fdd170dd105554304e04435cd
+
+[ext_resource type="Script" path="res://game/props/hotel/curtains.gd" id="ext_1"]
+
+[node name="HauntedStudyCurtains" type="StaticBody3D" unique_id=1192305247]
+script = ExtResource("ext_1")

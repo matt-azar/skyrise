@@ -11,13 +11,18 @@ var _drawers: Dictionary[String, Dictionary] = {}
 func _ready() -> void:
 	remember()
 	_drawer("middle", "the pencil drawer", Vector3(0, 0.652, FRONT), Vector2(0.86, 0.088), 0.44)
+	await FloorManager.breathe(self)
 	for side: int in 2:
 		var x := -0.7 + side * 1.4
 		var name_of := "left" if side == 0 else "right"
 		_drawer(name_of + "_top", "the top drawer", Vector3(x, 0.62, FRONT), Vector2(0.46, 0.15), 0.44)
+		await FloorManager.breathe(self)
 		_drawer(name_of + "_mid", "the middle drawer", Vector3(x, 0.455, FRONT), Vector2(0.46, 0.15), 0.44)
+		await FloorManager.breathe(self)
 		_drawer(name_of + "_low", "the bottom drawer", Vector3(x, 0.235, FRONT), Vector2(0.46, 0.26), 0.44)
+		await FloorManager.breathe(self)
 	_fill()
+	await FloorManager.breathe(self)
 	for id: String in _drawers:
 		_slide(id, false, true)
 

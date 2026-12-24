@@ -278,10 +278,10 @@ static func _turn(kind: int, material: Material) -> Mesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	tool.set_material(material)
-	tool.append_from(Shapes.lathe(outline, material, 16), 0, Transform3D.IDENTITY)
+	tool.append_from(Shapes.loose(Shapes.lathe(outline, material, 16)), 0, Transform3D.IDENTITY)
 	if kind == ChessRules.KNIGHT:
-		tool.append_from(Shapes.prism(PackedVector2Array(KNIGHT_HEAD), 0.014, material), 0, Transform3D.IDENTITY)
+		tool.append_from(Shapes.loose(Shapes.prism(PackedVector2Array(KNIGHT_HEAD), 0.014, material)), 0, Transform3D.IDENTITY)
 	elif kind == ChessRules.KING:
-		tool.append_from(Shapes.prism(PackedVector2Array([Vector2(-0.002, 0.09), Vector2(0.002, 0.09), Vector2(0.002, 0.108), Vector2(-0.002, 0.108)]), 0.004, material), 0, Transform3D.IDENTITY)
-		tool.append_from(Shapes.prism(PackedVector2Array([Vector2(-0.007, 0.099), Vector2(0.007, 0.099), Vector2(0.007, 0.103), Vector2(-0.007, 0.103)]), 0.004, material), 0, Transform3D.IDENTITY)
+		tool.append_from(Shapes.loose(Shapes.prism(PackedVector2Array([Vector2(-0.002, 0.09), Vector2(0.002, 0.09), Vector2(0.002, 0.108), Vector2(-0.002, 0.108)]), 0.004, material)), 0, Transform3D.IDENTITY)
+		tool.append_from(Shapes.loose(Shapes.prism(PackedVector2Array([Vector2(-0.007, 0.099), Vector2(0.007, 0.099), Vector2(0.007, 0.103), Vector2(-0.007, 0.103)]), 0.004, material)), 0, Transform3D.IDENTITY)
 	return tool.commit()

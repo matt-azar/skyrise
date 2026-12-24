@@ -183,6 +183,7 @@ func _finish_scene() -> void:
 	if rome != null:
 		rome.memory["heavens_best_storm"] = best
 		rome.tell(&"storm_played", {"share": share})
+		Rome.play(self, "1.3")
 	_put_back()
 	_write_notes()
 

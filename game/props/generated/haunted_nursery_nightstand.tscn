@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 259f756d4c8ead1b7be51349c1614306 as b74e5f22f1787dc49feb224e052ed23a
+
+[ext_resource type="PackedScene" path="res://art/models/ClassicNightstand_01/ClassicNightstand_01.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.54, 0.69, 0.4)
+
+[node name="HauntedNurseryNightstand" type="StaticBody3D" unique_id=689569897]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.345, 0)
+shape = SubResource("box_1")
+
+[node name="ClassicNightstand011" parent="." unique_id=655190346 instance=ExtResource("ext_1")]

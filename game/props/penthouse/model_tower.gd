@@ -27,7 +27,9 @@ func _ready() -> void:
 	_paint.set_shader_parameter(&"storey", float(Building.data().storey_height) * SCALE)
 	_paint.set_shader_parameter(&"lobby", float(Building.data().lobby_height) * SCALE)
 	_build_tower()
+	await FloorManager.breathe(self)
 	_build_streets()
+	await FloorManager.breathe(self)
 	# The dial stands at the front edge of the plinth.
 	var dial := pivot(Vector3(0, 0.95, 0.86))
 	dial.rotation.x = -0.75
@@ -39,6 +41,7 @@ func _ready() -> void:
 		mark.rotation.z = -turn
 		if i % 5 == 0:
 			words("L" if i == 0 else str(i * 2), 0.014, Vector3(sin(turn) * 0.072, cos(turn) * 0.072, 0.0145), Color("2a1c10"), "deco", dial)
+		await FloorManager.breathe(self)
 	_needle = pivot(Vector3(0, 0, 0.02), dial)
 	rounded(Vector3(0.007, 0.075, 0.004), 0.0015, Vector3(0, 0.034, 0), "pent_rust", _needle)
 	cylinder(0.03, 0.03, Vector3(0, 0, 0.012), "pent_brass", _needle).rotation.x = PI / 2.0
@@ -82,7 +85,7 @@ func _build_tower() -> void:
 static func _block(tool: SurfaceTool, size: Vector3, at: Vector3) -> void:
 	var mesh := BoxMesh.new()
 	mesh.size = size
-	tool.append_from(mesh, 0, Transform3D(Basis.IDENTITY, at))
+	tool.append_from(Shapes.loose(mesh), 0, Transform3D(Basis.IDENTITY, at))
 
 
 ## The real buildings next door, cut off where the table ends. The tallest
@@ -110,7 +113,7 @@ func _build_streets() -> void:
 				ball(0.008, Vector3(bounds.get_center().x, PLINTH + 0.125, bounds.get_center().y), "pent_rust")
 				continue
 			var up := Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0, tall / 2.0, 0))
-			tool.append_from(Shapes.prism(piece, tall, null), 0, up)
+			tool.append_from(Shapes.loose(Shapes.prism(piece, tall, null)), 0, up)
 	var mesh := tool.commit()
 	mesh.surface_set_material(0, Blocks.material("#6e5a44 r0.75"))
 	part(mesh, Vector3(0, PLINTH, 0)).name = "Streets"
@@ -158,7 +161,7 @@ func _turn_needle(instant := false) -> void:
 func _on_pressed(event: InputEvent) -> void:
 	var step := int(event.is_action_pressed(&"right") or event.is_action_pressed(&"interact")) - int(event.is_action_pressed(&"left"))
 	if step != 0:
-		var stops := Building.stops().map(func(stop: Dictionary) -> int: return int(stop.level))
+		var stops := Building.stops_above_ground().map(func(stop: Dictionary) -> int: return int(stop.level))
 		if step < 0:
 			stops.reverse()
 		var next: int = stops[0]

@@ -59,7 +59,7 @@ static func build(parent: Node3D) -> Node3D:
 static func _block(tool: SurfaceTool, at: Vector3, size: Vector3) -> void:
 	var box := BoxMesh.new()
 	box.size = size
-	tool.append_from(box, 0, Transform3D(Basis.IDENTITY, at + Vector3.UP * size.y / 2.0))
+	tool.append_from(Shapes.loose(box), 0, Transform3D(Basis.IDENTITY, at + Vector3.UP * size.y / 2.0))
 
 
 static func _add(parent: Node3D, mesh: Mesh, at: Vector3) -> MeshInstance3D:

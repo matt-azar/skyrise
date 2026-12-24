@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c48h6q2v0gq20"
-path="res://.godot/imported/brass_goblet_03_nor_gl_1k.jpg-d75e9ea19b5b3714ab8d4e2ae4ddf100.ctex"
+path.s3tc="res://.godot/imported/brass_goblet_03_nor_gl_1k.jpg-d75e9ea19b5b3714ab8d4e2ae4ddf100.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/brass_goblets/textures/brass_goblet_03_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/brass_goblet_03_nor_gl_1k.jpg-d75e9ea19b5b3714ab8d4e2ae4ddf100.ctex"]
+dest_files=["res://.godot/imported/brass_goblet_03_nor_gl_1k.jpg-d75e9ea19b5b3714ab8d4e2ae4ddf100.s3tc.ctex"]
 
 [params]
 

@@ -1,0 +1,37 @@
+[gd_scene format=3]
+; built from 23583c4dd12e359be9ba5cbc309e7eb0 as 059b14e8c7de01f8b92535bbe8621c59
+
+[ext_resource type="Script" path="res://game/props/reststop/key_board.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_425f9e7906"]
+resource_name = "#5a3a22 r0.5"
+albedo_color = Color(0.3529412, 0.22745098, 0.13333334, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(11, 24)
+material = SubResource("paint_425f9e7906")
+add_uv2 = true
+size = Vector3(0.71999997, 0.56, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="paint_95801e12ba"]
+resource_name = "#12302f r0.8"
+albedo_color = Color(0.07058824, 0.1882353, 0.18431373, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(10, 22)
+material = SubResource("paint_95801e12ba")
+add_uv2 = true
+size = Vector3(0.65999997, 0.5, 0.022)
+
+[node name="ReststopKeyBoard" type="StaticBody3D" unique_id=769807817]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.00999999, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.010000005, 0)
+mesh = SubResource("box_2")

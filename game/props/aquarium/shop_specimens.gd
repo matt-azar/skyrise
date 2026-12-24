@@ -42,6 +42,7 @@ func _ready() -> void:
 			var cell := _numbers.size() % (GRID.x * GRID.y)
 			_numbers.append("%d\n%s" % [number + 23, LATIN[(kind * 3 + i) % LATIN.size()]])
 			list.append([ShopKit.place(at + Vector3(0, tall * 0.3, wide + 0.0008)), Vector2(minf(wide * 1.05, 0.075), 0.042), _cell(cell)])
+		await FloorManager.breathe(self)
 	var pane := part(glass.commit(_glass()), Vector3.ZERO)
 	pane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	part(lids.commit(ShopMesh.finish(0.3, 0.5)), Vector3.ZERO)

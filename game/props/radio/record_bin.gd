@@ -50,7 +50,7 @@ func _ready() -> void:
 	_station.pressed.connect(_on_pressed)
 	# Decks and desks get back what they remember first.
 	for i: int in 3:
-		await get_tree().process_frame
+		await FloorManager.completed(self)
 	if section == "later":
 		for blank: Dictionary in NOT_YET:
 			_cards.append(_blank_sleeve(blank))

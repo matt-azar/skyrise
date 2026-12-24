@@ -1,0 +1,11 @@
+[gd_scene format=3]
+; built from 38e3f357619f81d9384878cb5350c853 as 4d3391c3e5422d1e5411cdb5d2a4f0e1
+
+[ext_resource type="PackedScene" path="res://art/models/rome_tiber_reeds/rome_tiber_reeds.glb" id="ext_1"]
+
+[node name="RomeTiberReeds" type="StaticBody3D" unique_id=1738321680]
+
+[node name="RomeTiberReeds0" parent="." unique_id=2009665038 instance=ExtResource("ext_1")]
+
+[node name="RomeTiberReeds1" parent="." unique_id=2009665039 instance=ExtResource("ext_1")]
+transform = Transform3D(-0.51423013, 0, 0.6128356, 0, 0.8, 0, -0.6128356, 0, -0.51423013, 0.45, -0.03, 0.12)

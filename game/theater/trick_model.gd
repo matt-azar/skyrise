@@ -44,7 +44,7 @@ func add(mesh: Mesh, place: Transform3D, color: String, look := MATTE) -> TrickM
 	if not _heaps.has(look):
 		_heaps[look] = Heap.new()
 	var heap := _heaps[look]
-	var from: Array = _arrays[mesh] if _arrays.has(mesh) else mesh.surface_get_arrays(0)
+	var from: Array = _arrays[mesh] if _arrays.has(mesh) else Shapes.arrays_of(mesh, 0)
 	var points: PackedVector3Array = from[Mesh.ARRAY_VERTEX]
 	var first := heap.points.size()
 	heap.points.append_array(place * points)
@@ -144,5 +144,5 @@ static func _shape(id: String) -> Mesh:
 				rod_mesh.radial_segments = 14
 				rod_mesh.rings = 0
 				_shapes[id] = rod_mesh
-		_arrays[_shapes[id]] = _shapes[id].surface_get_arrays(0)
+		_arrays[_shapes[id]] = Shapes.arrays_of(_shapes[id], 0)
 	return _shapes[id]

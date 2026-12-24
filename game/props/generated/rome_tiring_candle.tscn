@@ -1,0 +1,10 @@
+[gd_scene format=3]
+; built from 1741dbf26ab3d37d8c32596567d55c72 as 693f04881b007610a5cc4ad86f3f96c6
+
+[ext_resource type="Script" path="res://game/props/rome/tiring_candle.gd" id="ext_1"]
+
+[node name="RomeTiringCandle" type="StaticBody3D" unique_id=604812379]
+script = ExtResource("ext_1")
+at = Vector3(0, 0.126, 0)
+height = 0.05
+energy = 0.0

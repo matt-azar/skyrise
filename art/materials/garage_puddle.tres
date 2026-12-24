@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/basement/garage/puddle.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/garage/grain.webp" id="2"]
+
+[resource]
+resource_name = "garage_puddle"
+render_priority = 1
+shader = ExtResource("1")
+shader_parameter/grain = ExtResource("2")

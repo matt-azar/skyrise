@@ -140,7 +140,7 @@ func _build_moon() -> void:
 		var fin := PackedVector2Array([Vector2(0.024, -0.02), Vector2(0.05, -0.05), Vector2(0.058, -0.1), Vector2(0.044, -0.082), Vector2(0.018, -0.07)])
 		rocket.add(Shapes.prism(fin, 0.005, null), place * Transform3D(Basis(Vector3.UP, TAU * i / 3.0 + 0.5), Vector3.ZERO), "#9c2b24", TrickModel.METAL)
 	for i: int in 3:
-		rocket.add(Shapes.lathe(PackedVector2Array([Vector2(0.0, 0.004), Vector2(0.006, 0.004), Vector2(0.0095, 0.0)]), null, 12),
+		rocket.add(Shapes.lathe(PackedVector2Array([Vector2(0.0095, 0.0), Vector2(0.006, 0.004), Vector2(0.0, 0.004)]), null, 12),
 				place * Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0, 0.018 - i * 0.022, 0.0335 + (0.001 if i == 1 else 0.0))), BRASS if i != 1 else "#f0d9a0", TrickModel.METAL)
 	rocket.put(_orbit)
 

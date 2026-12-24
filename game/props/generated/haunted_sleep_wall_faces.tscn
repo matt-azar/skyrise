@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0caf927b2c57edd34a9cf356d4f02024 as 57072e86adff13fd1bc3d125689f58b1
+
+[ext_resource type="Script" path="res://game/props/haunted/sleep/wall_faces.gd" id="ext_1"]
+
+[node name="HauntedSleepWallFaces" type="StaticBody3D" unique_id=1109737320]
+script = ExtResource("ext_1")

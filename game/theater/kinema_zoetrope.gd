@@ -55,7 +55,7 @@ func _ready() -> void:
 
 ## The far wall is seen from within, so it needs its faces turned round.
 func _inside_out(mesh: ArrayMesh, paint: Material) -> ArrayMesh:
-	var arrays := mesh.surface_get_arrays(0)
+	var arrays := Shapes.arrays_of(mesh, 0)
 	var order: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 	order.reverse()
 	arrays[Mesh.ARRAY_INDEX] = order

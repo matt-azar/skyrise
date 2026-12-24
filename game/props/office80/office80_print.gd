@@ -38,6 +38,6 @@ static func _make(words: Array, paint: String, font: String) -> ArrayMesh:
 		var side: String = word[4] if word.size() > 4 else ""
 		text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if side == "left" \
 				else (HORIZONTAL_ALIGNMENT_RIGHT if side == "right" else HORIZONTAL_ALIGNMENT_CENTER)
-		tool.append_from(text, 0, Transform3D(Basis.IDENTITY, Vector3(word[2], word[3], 0)))
+		tool.append_from(Shapes.loose(text), 0, Transform3D(Basis.IDENTITY, Vector3(word[2], word[3], 0)))
 	tool.set_material(Blocks.material(paint))
 	return tool.commit()

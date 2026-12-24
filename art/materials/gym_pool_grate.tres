@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/gym/pool_grate.gdshader" id="1"]
+
+[resource]
+resource_name = "gym_pool_grate"
+shader = ExtResource("1")

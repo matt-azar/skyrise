@@ -202,7 +202,7 @@ func _build_keys() -> void:
 ## One key with its origin on the hinge line.
 func _key_mesh(size: Vector3, at: Vector3, paint: String) -> ArrayMesh:
 	var tool := SurfaceTool.new()
-	tool.append_from(Blocks.rounded_mesh(size, 0.0018, paint), 0, Transform3D(Basis.IDENTITY, at))
+	tool.append_from(Shapes.loose(Blocks.rounded_mesh(size, 0.0018, paint)), 0, Transform3D(Basis.IDENTITY, at))
 	var mesh := tool.commit()
 	mesh.surface_set_material(0, Blocks.material(paint))
 	return mesh

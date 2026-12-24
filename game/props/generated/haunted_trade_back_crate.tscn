@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from c2954bdefb71a5dd2d9bd2b658ca7ee9 as f5c66119036c134dfbdbd5dcae261a93
+
+[ext_resource type="Script" path="res://game/props/haunted/trade/crate.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.82, 0.34, 0.42)
+
+[node name="HauntedTradeBackCrate" type="StaticBody3D" unique_id=511556781]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+shape = SubResource("box_1")

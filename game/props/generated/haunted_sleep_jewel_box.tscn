@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4e12cb1116b8203667353ce5b2d3dfd6 as 75d37e8d9afafb270228bf82b32010ef
+
+[ext_resource type="Script" path="res://game/props/haunted/sleep/jewel_box.gd" id="ext_1"]
+
+[node name="HauntedSleepJewelBox" type="StaticBody3D" unique_id=102645622]
+script = ExtResource("ext_1")

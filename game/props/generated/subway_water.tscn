@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 212412b78d744d32cdc9f37950015e3d as 9060649700fd68f4aaa53c5da33ebac2
+
+[ext_resource type="Script" path="res://game/props/basement/subway/water.gd" id="ext_1"]
+
+[node name="SubwayWater" type="StaticBody3D" unique_id=551547186]
+script = ExtResource("ext_1")

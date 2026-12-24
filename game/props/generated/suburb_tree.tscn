@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from e2641345ba67edde6c86dcfb6f4eba43 as b25d1e5c22c6b193a129d15a0a5de2fe
+
+[ext_resource type="Script" path="res://game/props/suburb/tree.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.24, 2, 0.24)
+
+[node name="SuburbTree" type="StaticBody3D" unique_id=609648535]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("box_1")

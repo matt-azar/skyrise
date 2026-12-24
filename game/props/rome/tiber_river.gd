@@ -46,7 +46,7 @@ func _ready() -> void:
 	if rome != null:
 		rome.lightning.connect(_on_lightning)
 		rome.weather_changed.connect(func(storm: float) -> void: _material.set_shader_parameter(&"storm", storm))
-	_meet_player.call_deferred()
+	FloorManager.when_complete(_meet_player)
 
 
 func _meet_player() -> void:

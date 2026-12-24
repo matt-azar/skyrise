@@ -20,7 +20,7 @@ func _ready() -> void:
 	words("SHE KNOWS THE WAY.", 0.035, Vector3(0, 0.55, 0.217), Color("6a5644"), "sign_light")
 	send = handle("Send the train", Vector3(0.28, 0.62, 0.42), Vector3(-0.17, 1.2, 0), _pull_send)
 	brake = handle("Let off the brake", Vector3(0.28, 0.62, 0.42), Vector3(0.17, 1.2, 0), _pull_brake)
-	_find.call_deferred()
+	FloorManager.when_complete(_find)
 
 
 func _find() -> void:

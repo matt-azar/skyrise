@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from adbedd79e72ec81750342d74876b2eb9 as afe8867ad9586e774f30d816abd738e9
+
+[ext_resource type="Material" path="res://art/materials/rome_marble_carved.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(14, 19)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1, 0.16, 0.02)
+
+[node name="RomeTiberLettersPlate" type="StaticBody3D" unique_id=1366013174]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.01)
+mesh = SubResource("box_1")

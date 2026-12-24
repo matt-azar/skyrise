@@ -33,7 +33,9 @@ func _ready() -> void:
 		var at := _place(number) + Vector3(0, -0.0, FRONT)
 		tags.rounded(Vector3(0.042, 0.017, 0.003), 0.0014, at + Vector3(0, 0.0, 0.0), "#efe2c6 r0.4")
 		tags.text(str(number), 0.017, at + Vector3(0, 0, 0.0022), "#23211f r0.6", "bold")
+		await FloorManager.breathe(self)
 	part(tags.build(), Vector3.ZERO)
+	await FloorManager.breathe(self)
 	for i: int in SIZES:
 		var pair := BowlingAssembly.new()
 		pair.whole(BowlingAssembly.model("shoes", COLORS[i % 3]), Transform3D.IDENTITY)
@@ -47,6 +49,7 @@ func _ready() -> void:
 		rack.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 		add_child(rack)
 		_racks.append(rack)
+		await FloorManager.breathe(self)
 	_stock()
 	part(BowlingAssembly.model("shoes", "street"), _place(CLAIMED) + Vector3(0, 0.009, FRONT - 0.03))
 	var ticket := Document.new()

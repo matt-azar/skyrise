@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from cc3a6be33a44affd66a296aff3b4eaa1 as 137315dc600f5940e3048f326bdc2bb7
+
+[ext_resource type="Script" path="res://game/props/school/folding_table.gd" id="ext_1"]
+
+[node name="SchoolFoldingTable" type="StaticBody3D" unique_id=1901805447]
+script = ExtResource("ext_1")

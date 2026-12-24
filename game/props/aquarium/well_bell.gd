@@ -64,7 +64,9 @@ func _ready() -> void:
 	model = WellBellModel.new()
 	model.name = "Bell"
 	add_child(model)
+	await FloorManager.breathe(self)
 	_build_gantry()
+	await FloorManager.breathe(self)
 	_winch = loop("loop_aquarium_well_winch", Vector3(0, 3.0, 0), -8.0, 22.0)
 	_deep_sound = _flat_loop("loop_aquarium_well_deep")
 	_own_winch = _flat_loop("loop_aquarium_well_winch")
@@ -92,7 +94,7 @@ func _ready() -> void:
 	_shaft = WellShaft.of(self)
 	var shader := preload("res://game/props/aquarium/well_thing.gdshader")
 	_outer = _shaft.look(shader, {"dim": 0.27})
-	model.build(_outer, _shaft.look(shader, {"dim": 0.27}))
+	await model.build(_outer, _shaft.look(shader, {"dim": 0.27}))
 	_build_cable()
 	set_process(true)
 	_place(0.0)

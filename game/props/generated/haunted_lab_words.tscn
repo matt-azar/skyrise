@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ebaa54eaba9c87b73039cafac43a715a as 0d00715d392e40ece5a29fb7a318f292
+
+[ext_resource type="Script" path="res://game/props/haunted/lab/words.gd" id="ext_1"]
+
+[node name="HauntedLabWords" type="StaticBody3D" unique_id=1780486363]
+script = ExtResource("ext_1")

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+; built from 07775f1ea525c98836846700b6290b15 as 9644a7e4fdb71898b31635727980150a
+
+[ext_resource type="PackedScene" path="res://art/models/rome_field_ground/rome_field_ground.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/rome/field_land.gd" id="ext_2"]
+
+[node name="RomeFieldGround" type="StaticBody3D" unique_id=352042394]
+script = ExtResource("ext_2")
+
+[node name="RomeFieldGround0" parent="." unique_id=1675200408 instance=ExtResource("ext_1")]

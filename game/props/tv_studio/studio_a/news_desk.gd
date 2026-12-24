@@ -40,7 +40,7 @@ func _ready() -> void:
 	_station.began.connect(_sit_down)
 	_station.finished.connect(_get_up)
 	_station.pressed.connect(_on_pressed)
-	_find_prompter.call_deferred()
+	FloorManager.when_complete(_find_prompter)
 
 
 func capture() -> Variant:

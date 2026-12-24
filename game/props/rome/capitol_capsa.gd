@@ -79,7 +79,7 @@ func restore(state: Dictionary) -> void:
 	is_open = bool(state.get("open", false))
 	taken = bool(state.get("taken", false))
 	_show()
-	_check.call_deferred()
+	FloorManager.when_complete(_check)
 
 
 ## A dagger that was put down somewhere and forgotten finds its way back here.

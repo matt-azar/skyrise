@@ -52,7 +52,13 @@ func _ready() -> void:
 	material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	material.emission_enabled = true # A little glow keeps small print readable.
 	material.emission_energy_multiplier = float(data.get("glow", 0.12))
-	mesh.material = material
+	_sheet = SubViewport.new()
+	_sheet.size = DocumentPage.pixels(data)
+	_sheet.disable_3d = true
+	material.albedo_texture = _sheet.get_texture()
+	material.emission_texture = _sheet.get_texture()
+	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	mesh.material = material # Once it is all set, or Godot compiles a shader for each step.
 	_paper = MeshInstance3D.new()
 	_paper.name = "Paper"
 	_paper.mesh = mesh
@@ -64,13 +70,7 @@ func _ready() -> void:
 	_home = _paper.transform
 	Blocks.add_shape(self, "Shape", Vector3(shape.x, 0.04, shape.y) if lying else Vector3(shape.x, shape.y, 0.04),
 			Vector3.ZERO)
-	_sheet = SubViewport.new()
-	_sheet.size = DocumentPage.pixels(data)
-	_sheet.disable_3d = true
 	add_child(_sheet)
-	material.albedo_texture = _sheet.get_texture()
-	material.emission_texture = _sheet.get_texture()
-	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	_draw_page()
 
 

@@ -26,7 +26,7 @@ func _ready() -> void:
 		_burn(fire[0], fire[1])
 	_wind = loop("loop_rome_field_wind", Vector3(8, 2, 6), -8.0, 40.0)
 	_wind.unit_size = 14.0
-	_wind.play.call_deferred()
+	FloorManager.when_complete(_wind.play)
 
 
 func _grow(land: Mesh) -> void:

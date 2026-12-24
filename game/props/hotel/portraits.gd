@@ -45,9 +45,9 @@ func _show_scene() -> void:
 		var paper := picture("silhouettes.png", Vector2i(4, 2), Vector2i(who % 4, who / 4), 0.0)
 		paper.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 		paper.texture_repeat = false
+		paper.cull_mode = BaseMaterial3D.CULL_DISABLED
 		(_faces[i].mesh as QuadMesh).material = paper
 		_faces[i].scale.x = float(SCENES[scene][i][1])
-		paper.cull_mode = BaseMaterial3D.CULL_DISABLED
 
 
 func _look() -> void:

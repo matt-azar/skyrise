@@ -72,7 +72,7 @@ func restore(state: Variant) -> void:
 	away = int(state.away)
 	_bed = int(state.bed)
 	_count()
-	_settle.call_deferred()
+	FloorManager.when_complete(_settle)
 
 
 func _settle() -> void:

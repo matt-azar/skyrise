@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from fbf8da5c41ceeced25a5073084f716db as e84c0a692d14b9be070648f07ad3db9e
+
+[ext_resource type="Script" path="res://game/props/reststop/distance.gd" id="ext_1"]
+
+[node name="ReststopDistance" type="StaticBody3D" unique_id=1635832867]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 5c6980c35d78eb2e90fdc3e5e638ef61 as 7c5056be5f873b4331f8b7d9f4f95e3b
+
+[ext_resource type="Script" path="res://game/props/school/height_chart.gd" id="ext_1"]
+
+[node name="SchoolHeight" type="StaticBody3D" unique_id=819906101]
+script = ExtResource("ext_1")

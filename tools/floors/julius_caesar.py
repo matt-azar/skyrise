@@ -84,7 +84,7 @@ def shell(n):
         lights += [Lt(name("dusk_west"), -14, -10, 3.4, (0.2, 0.2), 0.8, 10, DUSK, panel=False, rep=(1, 3, 0, 9.5)), Lt(name("dusk_east"), 15.5, -10, 3.4, (0.2, 0.2), 0.8, 10, DUSK, panel=False, rep=(1, 3, 0, 9.5))]
         lights += [Lt(name("dusk_south"), -4, 9.5, 3.4, (0.2, 0.2), 0.8, 9, DUSK, panel=False, rep=(2, 1, 8, 0))] + ([Lt(name("dusk_north"), 0, -10, 3.4, (0.2, 0.2), 0.8, 9, DUSK, panel=False)] if n < 2 else [])
     else:
-        lights += [glow(name("work_west"), -14, -9, 3.6, 0.9, 9, rep=(1, 3, 0, 9)), glow(name("work_east"), 15.5, -10, 3.6, 0.9, 9, rep=(1, 3, 0, 9)), glow(name("work_middle"), 0, 9.5, 3.6, 0.9, 9), glow(name("work_north"), 0, -10, 3.6, 0.9, 9)]
+        lights += [glow(name("work_west"), -14, 0, 3.6, 0.9, 9, rep=(1, 2, 0, 9)), glow(name("work_east"), 15.5, -10, 3.6, 0.9, 9, rep=(1, 3, 0, 9)), glow(name("work_middle"), 0, 9.5, 3.6, 0.9, 9), glow(name("work_north"), 0, -10, 3.6, 0.9, 9)]
     return {"walls": on(n, *walls), "rails": on(n, *rails), "stairs": on(n, *flights), "lights": on(n, *lights), "props": on(n, *props)}
 
 

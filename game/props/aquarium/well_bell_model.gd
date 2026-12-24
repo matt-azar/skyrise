@@ -47,12 +47,16 @@ func build(outer: ShaderMaterial, outer_ball: ShaderMaterial) -> void:
 	for look: ShaderMaterial in [ball_look, inside_look]:
 		look.shader = preload("res://game/props/aquarium/well_inside.gdshader")
 	_mesh("Outside", _outside().mesh(outer))
+	await FloorManager.breathe(get_parent())
 	_mesh("Ball", _ball().mesh(outer_ball))
+	await FloorManager.breathe(get_parent())
 	var inner := WellKit.new()
 	inner.add(Shapes.sphere(Vector3.ONE * (BALL - WALL) * 2.0, null, 48), Transform3D(Basis.IDENTITY, CENTER), Color("#c9cdbf"))
 	_mesh("InnerBall", inner.mesh(ball_look))
 	_mesh("Inside", _inside().mesh(inside_look)).visibility_range_end = 9.0
+	await FloorManager.breathe(get_parent())
 	_build_moving()
+	await FloorManager.breathe(get_parent())
 	var lens := Shapes.sphere(Vector3(0.24, 0.24, 0.1), null, 20)
 	_lens = _mesh("Lens", lens, LENS + Vector3(0, 0, -0.1))
 	show_lamp(false)

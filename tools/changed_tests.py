@@ -14,12 +14,20 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # What a floor's files and tests are called when it isn't the floor's own id.
 OTHER_NAMES = {
     "amusement_park": ["pier"],
+    "basement_deep": ["deep"],
+    "basement_freight": ["freight"],
+    "basement_garage": ["garage"],
+    "basement_plant": ["plant"],
+    "basement_subway": ["subway"],
+    "basement_vault": ["vault"],
+    "haunted_house": ["haunted"],
     "lobby": ["mezzanine"],
     "office": ["kitchen", "computers", "office_machines"],
     "mall": ["food_court", "food"],
     "theater": ["kinema", "trick", "feature"],
     "tv_studio": ["tv"],
     "julius_caesar": ["rome"],
+    "yellow": ["liminal"], # The balloon on all six liminal floors.
 }
 # These run after any change, because every floor can break them.
 ALWAYS = ["test_data", "test_shared", "test_sound.", "test_storeys"]

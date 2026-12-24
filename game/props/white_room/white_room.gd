@@ -60,7 +60,7 @@ func _ready() -> void:
 	_panels = Blocks.material("white_room_floor") as ShaderMaterial
 	_paint_doors()
 	_show_stars(0.0)
-	_start.call_deferred()
+	FloorManager.when_complete(_start)
 
 
 func _start() -> void:

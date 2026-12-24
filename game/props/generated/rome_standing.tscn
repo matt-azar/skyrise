@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 2d603cebff394afa14e7bdc814c2b30c as efb1972327f4fbbe7894e08251615cef
+; built from e7adefbd2420d9148e33a7a1e93bb835 as efb1972327f4fbbe7894e08251615cef
 
 [ext_resource type="Material" path="res://art/materials/rome_marble.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/rome_standing/rome_standing.glb" id="ext_2"]

@@ -23,6 +23,7 @@ void fragment() {
 	float height = max(up - 1.0, 0.02);
 	vec3 color = sky(vec2(along * 0.6, 9.0 / height)) * smoothstep(0.2, 2.2, height);
 	color += mix(vec3(0.20, 0.13, 0.12), vec3(0.05, 0.06, 0.10), smoothstep(0.0, 1.5, height)) * (1.0 - storm * 0.4);
+	color = mix(color, HAZE * (1.0 + flash), smoothstep(2.4, 3.7, up));
 	float far = 1.05 + ridge(along, 1.1);
 	float near = 0.75 + ridge(along + 40.0, 0.75);
 	color = mix(color, vec3(0.055, 0.062, 0.085), smoothstep(far + 0.015, far - 0.015, up));

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f6b0b0219e6446982a34644b59eb6d28 as 688dc50f8c91f1bcd36fce7ce4ca8ee3
+
+[ext_resource type="Script" path="res://game/props/haunted/under/watcher.gd" id="ext_1"]
+
+[node name="HauntedUnderMazeWatcher" type="StaticBody3D" unique_id=927275126]
+script = ExtResource("ext_1")

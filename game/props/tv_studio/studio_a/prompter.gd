@@ -83,7 +83,7 @@ func _ready() -> void:
 	_frame()
 	_whirr = loop("loop_tv_prompter", Vector3(0, 0.9, 0), -16.0, 7.0)
 	handle("Start the prompter", Vector3(0.34, 0.14, 0.12), Vector3(0, 0.96, 0.05), func(_player: Player) -> void: toggle()).name = "Button"
-	StudioA.hide_from_news_cameras.call_deferred(self)
+	FloorManager.when_complete(StudioA.hide_from_news_cameras.bind(self))
 	load_story(story)
 
 

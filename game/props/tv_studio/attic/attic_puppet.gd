@@ -167,7 +167,7 @@ func _build_moth() -> void:
 		for i: int in range(1, 7):
 			for way: float in [-1.0, 1.0]:
 				AtticKit.tube(head, [stem[i], stem[i] + Vector3(side * 0.012 + way * 0.006, way * 0.02, 0.0)], 0.0018, "#8a6a4c r1", 4)
-	AtticKit.lathe(head, [Vector2(0.0, 0.075), Vector2(0.04, 0.07), Vector2(0.07, 0.04), Vector2(0.076, 0.012), Vector2(0.125, -0.012), Vector2(0.128, -0.018), Vector2(0.07, -0.002), Vector2(0, 0.0)], Vector3(0, 0.112, -0.01), COAT, Vector3(-0.14, 0, 0))
+	AtticKit.lathe(head, [Vector2(0, 0.0), Vector2(0.07, -0.002), Vector2(0.128, -0.018), Vector2(0.125, -0.012), Vector2(0.076, 0.012), Vector2(0.07, 0.04), Vector2(0.04, 0.07), Vector2(0.0, 0.075)], Vector3(0, 0.112, -0.01), COAT, Vector3(-0.14, 0, 0))
 	AtticKit.lathe(head, [Vector2(0.074, 0), Vector2(0.079, 0.005), Vector2(0.074, 0.018)], Vector3(0, 0.122, -0.012), "#14213d r0.6", Vector3(-0.14, 0, 0))
 	jaw.position = Vector3(0, 0.05, -0.03)
 	_half(jaw, Vector3(0.16, 0.1, 0.14), false, "#c0b098 r1", Vector3(0, 0, 0.03))

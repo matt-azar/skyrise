@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/basement/vault/shelter_wall.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/basement_paint/color.jpg" id="2"]
+
+[resource]
+resource_name = "vault_shelter_wall"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/paint = ExtResource("2")
+shader_parameter/ground = -24.0
+shader_parameter/band = 1.2
+shader_parameter/low = Color(0.34, 0.4, 0.36, 1)
+shader_parameter/high = Color(0.7, 0.72, 0.62, 1)
+shader_parameter/stripe = Color(0.86, 0.66, 0.12, 1)

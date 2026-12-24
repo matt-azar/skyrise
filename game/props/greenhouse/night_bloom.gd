@@ -21,7 +21,7 @@ var _handle: Interactable
 
 
 func _ready() -> void:
-	_grow()
+	await _grow()
 	var garden := Garden.of(self)
 	GreenhouseClimate.of(self)
 	garden.changed.connect(func(key: StringName) -> void:
@@ -32,7 +32,7 @@ func _ready() -> void:
 
 ## Override to add the plant. Give what opens to `_add_bloom`.
 func _grow() -> void:
-	pass
+	await FloorManager.breathe(self)
 
 
 func _add_bloom(mesh: Mesh, at := Vector3.ZERO, parent: Node3D = self) -> MeshInstance3D:

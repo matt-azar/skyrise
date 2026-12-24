@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 835dcf36d6c19abac35464e0c10be560 as 0b7581d75baebba28d897ae527ccdde7
+; built from 9e751f6ec33e461f6659ca24f29c3619 as 0b7581d75baebba28d897ae527ccdde7
 
 [ext_resource type="Material" path="res://art/materials/rome_marble.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/rome_orator/rome_orator.glb" id="ext_2"]

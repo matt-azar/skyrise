@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://f8eyxnf5dfs"
-path="res://.godot/imported/brass_vase_02_arm_1k.jpg-7ef4d9c5bd8a0516e45955bfc277a677.ctex"
+path.s3tc="res://.godot/imported/brass_vase_02_arm_1k.jpg-7ef4d9c5bd8a0516e45955bfc277a677.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/brass_vase_02/textures/brass_vase_02_arm_1k.jpg"
-dest_files=["res://.godot/imported/brass_vase_02_arm_1k.jpg-7ef4d9c5bd8a0516e45955bfc277a677.ctex"]
+dest_files=["res://.godot/imported/brass_vase_02_arm_1k.jpg-7ef4d9c5bd8a0516e45955bfc277a677.s3tc.ctex"]
 
 [params]
 

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ab743928bc01ed86903c314cd1e144b6 as 0ce567900dbad1ba29b7b81442786381
+
+[ext_resource type="Script" path="res://game/props/haunted/nursery/chalkboard.gd" id="ext_1"]
+
+[node name="HauntedNurseryChalkboard" type="StaticBody3D" unique_id=475168032]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 55972440e9781d664abed7420e849bef as ff939c07409ccd5912d2e64e61fe6117
+
+[ext_resource type="Script" path="res://game/props/haunted/lab/ice.gd" id="ext_1"]
+
+[node name="HauntedLabColdIce" type="StaticBody3D" unique_id=1852685311]
+script = ExtResource("ext_1")

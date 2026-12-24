@@ -1,0 +1,1619 @@
+{
+ "cornerstone": {
+  "name": "the cornerstone",
+  "style": "plaque",
+  "size": [
+   0.9,
+   0.62
+  ],
+  "pages": [
+   [
+    {
+     "title": "CORN & HARBOR TRUST",
+     "center": true
+    },
+    {
+     "gap": 6
+    },
+    {
+     "text": "LAID 1887",
+     "center": true,
+     "points": 88
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "On the footings of the house that stood here before",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "closed": {
+  "name": "the notice",
+  "style": "typed",
+  "size": [
+   0.3,
+   0.4
+  ],
+  "pages": [
+   [
+    {
+     "small": "CORN & HARBOR TRUST",
+     "center": true
+    },
+    {
+     "title": "CLOSED",
+     "center": true,
+     "points": 110
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "By order of the directors, this bank did not open on Thursday, October 31, 1929."
+    },
+    {
+     "text": "Depositors will be written to."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "They were, too. Every one. All the letters said the same thing: Come and look.",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "memo": {
+  "name": "the president's memo",
+  "style": "letter",
+  "pages": [
+   [
+    {
+     "small": "H. VANDERMEER, PRESIDENT"
+    },
+    {
+     "title": "The new numbers",
+     "points": 52
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "For nobody but myself, as I cannot keep figures in my head. They are three things I walk past every morning, in this order."
+    },
+    {
+     "text": "First, the year on the cornerstone. The last two figures will do."
+    },
+    {
+     "text": "Second, the peg where Ames hangs his hat."
+    },
+    {
+     "text": "Third, my own box."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "text": "Turn to the first, back to the second, and back again to the third. Then let go and listen."
+    },
+    {
+     "hand": "Burn this.   H.V.",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "register": {
+  "name": "the box register",
+  "style": "typed",
+  "pages": [
+   [
+    {
+     "title": "Register of Boxes",
+     "points": 46
+    },
+    {
+     "small": "OLD ROOM"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "17",
+       "Estate of Mr. Croll"
+      ],
+      [
+       "62",
+       "H. Vandermeer, Pres."
+      ],
+      [
+       "113",
+       "Miss D. Tolliver"
+      ],
+      [
+       "148",
+       "(no name given)"
+      ],
+      [
+       "207",
+       "Bell & Daughter, Locksmiths"
+      ],
+      [
+       "219",
+       "The Harbor Players"
+      ],
+      [
+       "301",
+       "Rev. A. Loomis"
+      ],
+      [
+       "334",
+       "E. Ames, Cashier"
+      ]
+     ]
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "Both keys, always. The guard's first."
+    }
+   ],
+   [
+    {
+     "title": "Register of Boxes",
+     "points": 46
+    },
+    {
+     "small": "NEW ROOM"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "417",
+       "Mrs. Ostrander"
+      ],
+      [
+       "455",
+       "Consolidated Ice"
+      ],
+      [
+       "512",
+       "P. Quill, Magician"
+      ],
+      [
+       "608",
+       "A child, by her aunt"
+      ],
+      [
+       "733",
+       "J. Sorrow, Piano Tuner"
+      ],
+      [
+       "801",
+       "Lost umbrellas (per Mr. Pike)"
+      ],
+      [
+       "940",
+       "Paid to the year 2100"
+      ]
+     ]
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "Rent is due in January."
+    }
+   ],
+   [
+    {
+     "title": "Remarks",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Box 148 was let in 1888 and is paid by postal order each January. The orders are good."
+    },
+    {
+     "text": "January 1930. The bank has failed. The order for 148 came as usual."
+    },
+    {
+     "hand": "There is no bank to pay. I put it in the box for him.   E.A.",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "ledger": {
+  "name": "the general ledger",
+  "style": "typed",
+  "pages": [
+   [
+    {
+     "title": "October 28",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "In",
+       "$41,210.16"
+      ],
+      [
+       "Out",
+       "$388,004.50"
+      ],
+      [
+       "In the vault",
+       "$1,102,664.00"
+      ]
+     ],
+     "points": 32
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "A long line, to the stair. Everyone polite."
+    }
+   ],
+   [
+    {
+     "title": "October 29",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "In",
+       "$2.00"
+      ],
+      [
+       "Out",
+       "$1,102,664.00"
+      ],
+      [
+       "In the vault",
+       "$2.00"
+      ]
+     ],
+     "points": 32
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "The $2.00 is Miss Tolliver's. She said somebody ought to put something in."
+    }
+   ],
+   [
+    {
+     "title": "October 30",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "In",
+       "nothing"
+      ],
+      [
+       "Out",
+       "nothing"
+      ],
+      [
+       "In the vault",
+       "$2.00"
+      ]
+     ],
+     "points": 32
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "The door is shut and the time lock wound for ninety hours. Mr. Vandermeer has gone to see about a boat."
+    },
+    {
+     "hand": "Counted the vault through the door. You can hear it, if you know how two dollars sounds.   E.A.",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "pike": {
+  "name": "the guard's book",
+  "style": "typed",
+  "pages": [
+   [
+    {
+     "title": "Night book: Pike",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Nov 2, 1929. All quiet. Nobody has said I can stop."
+    },
+    {
+     "text": "Nov 9. All quiet. Hat still on the peg. Mr. Ames has not been back for it."
+    },
+    {
+     "text": "Dec 24. All quiet. Somebody left a pie on the night deposit."
+    },
+    {
+     "text": "Mar 1, 1931. They are building over us. The new people kept the shaft. I asked why. It was cheaper, they said, and it was already the right size."
+    },
+    {
+     "text": "Mar 2. All quiet. Hung my key on the hook."
+    }
+   ]
+  ]
+ },
+ "rates": {
+  "name": "the rates",
+  "style": "deco",
+  "size": [
+   0.5,
+   0.6
+  ],
+  "pages": [
+   [
+    {
+     "title": "INTEREST",
+     "center": true,
+     "points": 84
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Savings",
+       "3 1/2 %"
+      ],
+      [
+       "Christmas Club",
+       "4 %"
+      ],
+      [
+       "Corn",
+       "seasonal"
+      ],
+      [
+       "Harbor",
+       "as the tide"
+      ]
+     ],
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "coupon_rules": {
+  "name": "the rules",
+  "style": "plaque",
+  "size": [
+   0.6,
+   0.3
+  ],
+  "pages": [
+   [
+    {
+     "title": "COUPON ROOMS",
+     "center": true
+    },
+    {
+     "text": "One to a room. Fifteen minutes. Scissors are counted.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "booth": {
+  "name": "the scrap of paper",
+  "style": "note",
+  "size": [
+   0.14,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Whoever is in number 7, that is a very long time to look at a box.",
+     "points": 56
+    }
+   ]
+  ]
+ },
+ "box_62": {
+  "name": "the letter",
+  "style": "letter",
+  "pages": [
+   [
+    {
+     "title": "Box 62",
+     "points": 50
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Edwin,"
+    },
+    {
+     "text": "The ticket is yours. The boat is the Margaret Dune, and she goes on Sunday."
+    },
+    {
+     "text": "I took nothing that was not mine, and I am leaving the bank what it began with: one ear of corn, 1887. It has never dried out. Do not ask me how. My father told me not to ask his."
+    },
+    {
+     "hand": "Horace",
+     "points": 60
+    }
+   ]
+  ]
+ },
+ "box_113": {
+  "name": "the envelope",
+  "style": "letter",
+  "pages": [
+   [
+    {
+     "title": "Dora Tolliver",
+     "points": 50
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Wages, October 1929: $31.00. Not collected."
+    },
+    {
+     "text": "Two dollars, deposited October 29. Interest at three and a half percent."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "hand": "It comes to a good deal by now. Whoever is counting, take it upstairs and buy everybody lunch.",
+     "points": 52
+    }
+   ]
+  ]
+ },
+ "box_148": {
+  "name": "the postal orders",
+  "style": "typed",
+  "pages": [
+   [
+    {
+     "title": "Box 148",
+     "points": 50
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "One postal order each January, from 1888. None is missing. The latest is from this year."
+    },
+    {
+     "text": "The sender's address is this building. The floor is given as one below the lowest."
+    },
+    {
+     "hand": "They are all in the same hand.",
+     "points": 52
+    }
+   ]
+  ]
+ },
+ "box_207": {
+  "name": "the invoice",
+  "style": "typed",
+  "pages": [
+   [
+    {
+     "small": "BELL & DAUGHTER, LOCKSMITHS"
+    },
+    {
+     "title": "To one vault door",
+     "points": 50
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Weight",
+       "22 tons"
+      ],
+      [
+       "Bolts",
+       "16"
+      ],
+      [
+       "Numbers",
+       "3"
+      ],
+      [
+       "Opens for",
+       "anyone patient"
+      ]
+     ]
+    },
+    {
+     "gap": 8
+    },
+    {
+     "text": "We were asked to leave no other way in. We were not asked about the wall."
+    }
+   ]
+  ]
+ },
+ "box_301": {
+  "name": "the sermon",
+  "style": "letter",
+  "pages": [
+   [
+    {
+     "title": "On Rooms Below",
+     "points": 50
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Consider the man who digs a cellar and finds a cellar."
+    },
+    {
+     "text": "Is he angry? He is not. He sweeps it."
+    },
+    {
+     "text": "Consider then that somebody swept it before him, and somebody will sweep it after, and that the broom is the same broom."
+    },
+    {
+     "hand": "Too short? Ask Mrs. L.",
+     "points": 50
+    }
+   ]
+  ]
+ },
+ "box_608": {
+  "name": "the drawing",
+  "style": "note",
+  "size": [
+   0.2,
+   0.2
+  ],
+  "paper": "efe6d2",
+  "pages": [
+   [
+    {
+     "title": "MY HOUSE",
+     "points": 80
+    },
+    {
+     "hand": "It goes down more than up.",
+     "points": 62
+    },
+    {
+     "hand": "This is me. This is Aunt. This is the one who lives at the bottom.",
+     "points": 56
+    },
+    {
+     "hand": "He is nice.",
+     "points": 66
+    }
+   ]
+  ]
+ },
+ "box_733": {
+  "name": "the card",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.13
+  ],
+  "pages": [
+   [
+    {
+     "small": "J. SORROW, PIANO TUNER"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "One tuning fork. It is not A. It is the note the building makes when nobody is in it."
+    },
+    {
+     "text": "Hold it near the big door and they will both stop."
+    }
+   ]
+  ]
+ },
+ "box_940": {
+  "name": "the receipt",
+  "style": "typed",
+  "pages": [
+   [
+    {
+     "title": "Paid to 2100",
+     "points": 50
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Received of the renter, one hundred seventy-one years' rent in advance, in coins not yet issued."
+    },
+    {
+     "text": "Contents: one flashlight battery, one sandwich, wrapped, and a note reading: You will be hungry by now."
+    },
+    {
+     "hand": "The sandwich is fresh.   E.A.",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "roll": {
+  "name": "the tenants' roll",
+  "style": "typed",
+  "pages": [
+   [
+    {
+     "small": "TENANTS' COUNCIL      SHELTER ROLL"
+    },
+    {
+     "title": "October 27, 1962",
+     "points": 48
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "1",
+       "Pruitt, W.",
+       "Warden"
+      ],
+      [
+       "2",
+       "Pruitt, Mrs. H.",
+       "Kitchen"
+      ],
+      [
+       "3",
+       "Bell, N.",
+       "Roof watch"
+      ],
+      [
+       "4",
+       "Ostrander, C.",
+       "Air plant"
+      ],
+      [
+       "5",
+       "Ostrander, L.",
+       "School"
+      ],
+      [
+       "6",
+       "Dr. S. Finch",
+       "Sickbay"
+      ],
+      [
+       "7",
+       "Loomis, Rev. T.",
+       "Chapel"
+      ],
+      [
+       "8",
+       "Gant, R.",
+       "Generator"
+      ],
+      [
+       "9",
+       "Gant, P., age 6",
+       ""
+      ],
+      [
+       "10",
+       "Gant, B., age 4",
+       ""
+      ]
+     ],
+     "points": 28
+    },
+    {
+     "small": "Names 11 to 137 are on the wall by the kitchen."
+    }
+   ],
+   [
+    {
+     "title": "The last page",
+     "points": 48
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "138",
+       "Yee, M.",
+       "Crank, night"
+      ],
+      [
+       "139",
+       "Yee, A.",
+       "Crank, day"
+      ],
+      [
+       "140",
+       "Zabel, O.",
+       "Radio"
+      ],
+      [
+       "141",
+       "Zabel, Mrs.",
+       "Blankets"
+      ],
+      [
+       "142",
+       "Zabel, F., age 9",
+       ""
+      ],
+      [
+       "143",
+       "Late: Marsh, D.",
+       "Kitchen"
+      ],
+      [
+       "144",
+       "Late: Marsh, E.",
+       ""
+      ],
+      [
+       "145",
+       "Late: Croll, V.",
+       "Records"
+      ],
+      [
+       "146",
+       "Late: Tully, G.",
+       "Doors"
+      ],
+      [
+       "147",
+       "Late: Tully, Mrs.",
+       "Doors"
+      ]
+     ],
+     "points": 28
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "All present. Door shut 9:40 PM.   W. Pruitt",
+     "points": 30
+    }
+   ]
+  ]
+ },
+ "bunks": {
+  "name": "the bunk list",
+  "style": "typed",
+  "pages": [
+   [
+    {
+     "title": "Bunks",
+     "points": 48
+    },
+    {
+     "small": "ONE BUNK, ONE PERSON"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "141",
+       "Zabel, Mrs."
+      ],
+      [
+       "142",
+       "Zabel, F."
+      ],
+      [
+       "143",
+       "Marsh, D."
+      ],
+      [
+       "144",
+       "Marsh, E."
+      ],
+      [
+       "145",
+       "Croll, V."
+      ],
+      [
+       "146",
+       "Tully, G."
+      ],
+      [
+       "147",
+       "Tully, Mrs."
+      ],
+      [
+       "148",
+       "Ivy (temp)"
+      ]
+     ],
+     "points": 32
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Counted 147 at supper. 148 at lights out. Counted again. Same.   W.P.",
+     "points": 50
+    },
+    {
+     "hand": "We made room.",
+     "points": 56
+    }
+   ]
+  ]
+ },
+ "wall_names": {
+  "name": "the names",
+  "style": "plain",
+  "size": [
+   1.0,
+   1.0
+  ],
+  "paper": "d9dccb",
+  "pages": [
+   [
+    {
+     "title": "WE ARE ALL HERE",
+     "center": true,
+     "points": 76
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Abbott  Abbott  Aiken  Ames  Ames  Baer  Baer  Baer  Banks  Bright  Bright  Cole  Cole  Cruz  Cruz  Cruz  Dunn  Dunn  Eads  Ellery  Esposito  Esposito  Esposito  Farr  Farr  Fitch  Fox  Fox  Garza  Garza  Greer  Hale  Hale  Hale  Hobart  Holt  Holt  Innes  Ives  Jory  Jory  Kane  Kane  Kane  Keller  Klein  Klein  Lang  Lang  Lowe  Lund  Lund  Lund  Maddox  Mays  Mays  Mott  Mott  Nash  Nash  Noor  Noor  Oakes  Ortiz  Ortiz  Ortiz  Page  Park  Park  Peck  Pell  Poole  Poole  Quill  Quinn  Quinn  Reyes  Reyes  Rook  Rook  Sands  Sands  Shaw  Silva  Silva  Stone  Stone  Sweet  Tate  Tate  Teller  Thorn  Thorn  Udall  Vale  Vale  Voss  Wade  Wade  West  West  West  Wilde  Wilde  Wren  Wynn  Yates  Yates  Young  Young",
+     "points": 30,
+     "center": true
+    }
+   ]
+  ]
+ },
+ "air_log": {
+  "name": "the air log",
+  "style": "typed",
+  "pages": [
+   [
+    {
+     "title": "Air log, 1962",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Oct 27. 9:40 PM. Door shut. Air good.",
+     "points": 44
+    },
+    {
+     "hand": "Oct 28. Crank 6 hrs. Air good.",
+     "points": 44
+    },
+    {
+     "hand": "Oct 29. Crank 6 hrs. Radio says it is over. Mr. Pruitt says wait.",
+     "points": 44
+    },
+    {
+     "hand": "Nov 1. Air good.",
+     "points": 44
+    },
+    {
+     "hand": "Nov 2. Two knocks. Mr. Pruitt opened up. Everybody went to see.",
+     "points": 44
+    },
+    {
+     "hand": "Nov 3. Quiet. Crank 1 hr. Air good.",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "title": "Air log, 1963 to 1974",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Jan 1, 1963. Air good.",
+     "points": 44
+    },
+    {
+     "hand": "Jan 1, 1964. Air good. Oiled the bearing.",
+     "points": 44
+    },
+    {
+     "hand": "Nov 9, 1965. Lights out all over. Not here.",
+     "points": 44
+    },
+    {
+     "hand": "Jul 20, 1969. Somebody is walking on the moon. Air good.",
+     "points": 44
+    },
+    {
+     "hand": "Jan 1, 1974. Air good. New lamp by the door.",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "title": "Air log, 1977 to 1999",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Jul 13, 1977. Lights out again. Cranked 2 hrs for company.",
+     "points": 44
+    },
+    {
+     "hand": "Jan 1, 1984. Air good.",
+     "points": 44
+    },
+    {
+     "hand": "May 6, 1987. Men came with a ladder. They wrote down that nobody was here. I held the door for them.",
+     "points": 44
+    },
+    {
+     "hand": "Dec 31, 1999. Everyone is worried. I have seen worried. Air good.",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "title": "Air log",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Air good.",
+     "points": 44
+    },
+    {
+     "hand": "Air good.",
+     "points": 44
+    },
+    {
+     "hand": "Air good. New ribbon on the vent.",
+     "points": 44
+    },
+    {
+     "hand": "Heard the elevator. Swept.",
+     "points": 44
+    },
+    {
+     "hand": "Somebody is reading this. Air good.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "inspector": {
+  "name": "the inspector's report",
+  "style": "typed",
+  "pages": [
+   [
+    {
+     "small": "CITY OF NEW YORK      OFFICE OF SHELTERS"
+    },
+    {
+     "title": "Inspection, May 6, 1987",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Reached by ladder through the escape hatch, after cutting the outer cover."
+    },
+    {
+     "text": "The main door was dogged shut from the inside. So was the escape door. Both had been painted over, also from the inside, not recently."
+    },
+    {
+     "text": "Beds made. Kettle on the range, warm. We put this down to the pipes."
+    },
+    {
+     "text": "Persons found: none."
+    }
+   ],
+   [
+    {
+     "title": "Recommendations",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Remove from the list of public shelters."
+    },
+    {
+     "text": "2. Return the library books."
+    },
+    {
+     "text": "3. The day counter in the entry is correct. Find out who winds it."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "It has no key.   D.R.",
+     "points": 54
+    },
+    {
+     "hand": "Four of us went down the ladder. Three came up. We were only ever three. Not putting that in.",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "shower_sign": {
+  "name": "the sign",
+  "style": "plain",
+  "size": [
+   0.7,
+   0.62
+  ],
+  "paper": "e2b834",
+  "accent": "1c1e1e",
+  "ink": "1c1e1e",
+  "pages": [
+   [
+    {
+     "title": "DECONTAMINATION",
+     "center": true,
+     "points": 66
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Shoes in the bin.\n2. One minute each side.\n3. Hair twice.\n4. Do not hurry the person ahead.\n5. There is nobody behind you.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "eye_chart": {
+  "name": "the eye chart",
+  "style": "plain",
+  "size": [
+   0.45,
+   0.7
+  ],
+  "accent": "1c1e1e",
+  "pages": [
+   [
+    {
+     "title": "E",
+     "center": true,
+     "points": 230
+    },
+    {
+     "title": "F  P",
+     "center": true,
+     "points": 140
+    },
+    {
+     "title": "T  O  Z",
+     "center": true,
+     "points": 100
+    },
+    {
+     "title": "L  P  E  D",
+     "center": true,
+     "points": 72
+    },
+    {
+     "title": "W  E  A  R  E",
+     "center": true,
+     "points": 50
+    },
+    {
+     "title": "S  T  I  L  L  H  E  R  E",
+     "center": true,
+     "points": 30
+    }
+   ]
+  ]
+ },
+ "sick_book": {
+  "name": "the sickbay book",
+  "style": "typed",
+  "pages": [
+   [
+    {
+     "small": "DR. S. FINCH"
+    },
+    {
+     "title": "Patients",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Oct 27",
+       "Nerves (31)"
+      ],
+      [
+       "Oct 28",
+       "Nerves (12), splinter (1)"
+      ],
+      [
+       "Oct 29",
+       "Cracker, inhaled (2)"
+      ],
+      [
+       "Oct 30",
+       "Cannot sleep: bunk 147"
+      ],
+      [
+       "Oct 31",
+       "Cannot sleep: bunk 147"
+      ]
+     ],
+     "points": 30
+    },
+    {
+     "gap": 8
+    },
+    {
+     "text": "Mrs. Tully says the bunk above hers is empty and turns over in the night."
+    },
+    {
+     "text": "Listened to it. Heart sound, lungs clear."
+    },
+    {
+     "hand": "The Yee boys want my stethoscope. They have found a door.",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "yee": {
+  "name": "the note on the wall",
+  "style": "note",
+  "size": [
+   0.18,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "hand": "To the Yee boys: 1. You do not dig without asking. 2. That is a BANK. 3. Put the wall back. 4. Is there anything in it?   W. Pruitt",
+     "points": 56
+    }
+   ]
+  ]
+ },
+ "dial_note": {
+  "name": "the chalked note",
+  "style": "note",
+  "size": [
+   0.18,
+   0.18
+  ],
+  "paper": "33403c",
+  "ink": "dfe4d8",
+  "pages": [
+   [
+    {
+     "hand": "Numbers do not matter if you can hear. Take Doc's stethoscope. Go slow. It scrapes to fool you and drops once. Turn back at the drop.   A. Yee",
+     "points": 52
+    }
+   ]
+  ]
+ },
+ "lesson": {
+  "name": "the blackboard",
+  "style": "note",
+  "size": [
+   2.2,
+   1.1
+  ],
+  "paper": "27352f",
+  "pages": [
+   [
+    {
+     "hand": "Good morning.",
+     "points": 46,
+     "color": "e6ebe0"
+    },
+    {
+     "hand": "1. How many are we?",
+     "points": 34,
+     "color": "d8d27a"
+    },
+    {
+     "hand": "2. If one more comes, how many crackers each?",
+     "points": 34,
+     "color": "d8d27a"
+    },
+    {
+     "hand": "3. Draw the outside from memory.",
+     "points": 34,
+     "color": "d8d27a"
+    }
+   ]
+  ]
+ },
+ "essay": {
+  "name": "the composition",
+  "style": "letter",
+  "pages": [
+   [
+    {
+     "small": "P. GANT, AGE 6"
+    },
+    {
+     "title": "What I will do when we go up",
+     "points": 48
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "I will see if my bike is still there. I will have a peach."
+    },
+    {
+     "text": "The man who cranks at night is not coming. He said somebody has to stay. He said he has done it before, for the other people."
+    },
+    {
+     "hand": "Good. Which other people?   Mrs. O.",
+     "points": 52,
+     "color": "a03028"
+    }
+   ]
+  ]
+ },
+ "ration_sign": {
+  "name": "the rations",
+  "style": "plain",
+  "size": [
+   0.6,
+   0.5
+  ],
+  "paper": "d9dccb",
+  "pages": [
+   [
+    {
+     "title": "ONE PERSON, ONE DAY",
+     "center": true,
+     "points": 60
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Crackers",
+       "6"
+      ],
+      [
+       "Water",
+       "1 quart"
+      ],
+      [
+       "Candy, lemon",
+       "2"
+      ],
+      [
+       "Complaints",
+       "1"
+      ]
+     ],
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "menu": {
+  "name": "the menu",
+  "style": "menu",
+  "size": [
+   0.6,
+   0.7
+  ],
+  "pages": [
+   [
+    {
+     "title": "TONIGHT",
+     "center": true,
+     "points": 70
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Crackers",
+       "plain"
+      ],
+      [
+       "Crackers",
+       "warm"
+      ],
+      [
+       "Crackers Pruitt",
+       "broken"
+      ],
+      [
+       "Soup",
+       "Sunday"
+      ]
+     ],
+     "points": 42
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "Set one extra.",
+     "points": 60,
+     "color": "e0b050"
+    }
+   ]
+  ]
+ },
+ "range_card": {
+  "name": "the card",
+  "style": "note",
+  "size": [
+   0.16,
+   0.14
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Fill the kettle at the tap. Turn the knob. It will tell you when.   Mrs. P.",
+     "points": 52
+    }
+   ]
+  ]
+ },
+ "radio_card": {
+  "name": "the frequency card",
+  "style": "typed",
+  "pages": [
+   [
+    {
+     "small": "O. ZABEL, RADIO"
+    },
+    {
+     "title": "Where to listen",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "550",
+       "Dance band. From where?"
+      ],
+      [
+       "640",
+       "Civil Defense"
+      ],
+      [
+       "890",
+       "The numbers"
+      ],
+      [
+       "1240",
+       "Civil Defense"
+      ],
+      [
+       "1480",
+       "Nobody. Press and talk."
+      ]
+     ],
+     "points": 34
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Tried 1480 again. It knew the bunk count.",
+     "points": 50
+    }
+   ]
+  ]
+ },
+ "generator_card": {
+  "name": "the card",
+  "style": "typed",
+  "size": [
+   0.2,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "Starting her",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Open the fuel.\n2. Prime until it pushes back. Three will do.\n3. Pull.\n4. If the building sighs, that is normal.",
+     "points": 36
+    },
+    {
+     "hand": "R. Gant",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "crank_card": {
+  "name": "the card",
+  "style": "plain",
+  "size": [
+   0.3,
+   0.3
+  ],
+  "paper": "e2b834",
+  "accent": "1c1e1e",
+  "ink": "1c1e1e",
+  "pages": [
+   [
+    {
+     "title": "BY HAND",
+     "points": 70
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Turn steadily. When the lamps are yellow, somebody can read. When they are white, somebody can sleep.",
+     "points": 40
+    }
+   ]
+  ]
+ },
+ "hatch_sign": {
+  "name": "the sign",
+  "style": "plain",
+  "size": [
+   0.6,
+   0.32
+  ],
+  "paper": "e2b834",
+  "accent": "1c1e1e",
+  "ink": "1c1e1e",
+  "pages": [
+   [
+    {
+     "title": "THIS WAY UP",
+     "center": true,
+     "points": 70
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Door is dogged from inside. Paint over when dry.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "hymns": {
+  "name": "the hymn sheet",
+  "style": "letter",
+  "pages": [
+   [
+    {
+     "title": "For Below",
+     "points": 54,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "How deep the house, how small the stair,\nHow many lamps are lit;\nAnd one we never counted there\nIs keeping all of it.",
+     "center": true,
+     "points": 38
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "The floor above is someone's sky,\nThe floor beneath, a door;\nAnd when we leave it, by and by,\nThere will be one floor more.",
+     "center": true,
+     "points": 38
+    }
+   ]
+  ]
+ },
+ "letter_up": {
+  "name": "the letter",
+  "style": "letter",
+  "pages": [
+   [
+    {
+     "title": "To whoever has our bunks",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "We are upstairs now. It was all right up here the whole time. There was even mail."
+    },
+    {
+     "text": "We left the crank as we found it: warm."
+    },
+    {
+     "text": "Please tell the night man thank you. We never got his name. He was in the count, but not on the roll."
+    },
+    {
+     "hand": "H. Pruitt",
+     "points": 60
+    }
+   ]
+  ]
+ }
+}

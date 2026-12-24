@@ -34,7 +34,7 @@ func _ready() -> void:
 	oil.name = "OilCan"
 	_hum = loop("loop_pier_moon_gears", Vector3(-6.3, 1.3, -12.6), -12.0, 7.0)
 	set_process(false)
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 
 
 func _listen() -> void:

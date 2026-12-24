@@ -150,7 +150,7 @@ static func fuse(root: Node3D) -> ArrayMesh:
 			parent = parent.get_parent() as Node3D
 		var turn := at.basis.inverse().transposed()
 		for surface: int in part.mesh.get_surface_count():
-			var arrays := part.mesh.surface_get_arrays(surface)
+			var arrays := Shapes.arrays_of(part.mesh, surface)
 			var material := part.material_override if part.material_override != null else part.mesh.surface_get_material(surface)
 			if not points.has(material):
 				points[material] = PackedVector3Array()

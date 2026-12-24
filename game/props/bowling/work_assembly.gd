@@ -78,7 +78,7 @@ func add(mesh: Mesh, at: Vector3, material: String, turn := Vector3.ZERO) -> voi
 
 ## Adds a mesh that already has its own colors and material, such as a `model`.
 func whole(mesh: Mesh, where: Transform3D) -> void:
-	_tool(mesh.surface_get_material(0)).append_from(mesh, 0, where)
+	_tool(mesh.surface_get_material(0)).append_from(Shapes.loose(mesh), 0, where)
 
 
 ## A flat painted outline of something, a little larger than it is.
@@ -87,7 +87,7 @@ func shadow(of: Mesh, at: Vector3, material: String, grow := Vector2(1.12, 1.05)
 	var basis := Basis.from_scale(Vector3(grow.x, grow.y, 0.02))
 	for i: int in of.get_surface_count():
 		var one := ArrayMesh.new()
-		one.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, of.surface_get_arrays(i))
+		one.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, Shapes.arrays_of(of, i))
 		_append(one, Transform3D(basis, at + middle - basis * middle - Vector3(0, 0, middle.z)), material)
 
 
@@ -106,11 +106,11 @@ func _append(mesh: Mesh, where: Transform3D, material: String, key := "") -> voi
 		ready = _paint_points(mesh, Color(color))
 		if not key.is_empty():
 			_painted[key + color] = ready
-	_tool(_paint(material) if painted else Blocks.material(material)).append_from(ready, 0, where)
+	_tool(_paint(material) if painted else Blocks.material(material)).append_from(Shapes.loose(ready), 0, where)
 
 
 static func _paint_points(mesh: Mesh, color: Color) -> Mesh:
-	var arrays := mesh.surface_get_arrays(0)
+	var arrays := Shapes.arrays_of(mesh)
 	for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 		arrays[extra] = null
 	var count := (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
@@ -120,8 +120,7 @@ static func _paint_points(mesh: Mesh, color: Color) -> Mesh:
 	colors.resize(count)
 	colors.fill(color)
 	arrays[Mesh.ARRAY_COLOR] = colors
-	var plain := ArrayMesh.new()
-	plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var plain := LooseMesh.of(arrays)
 	return plain
 
 

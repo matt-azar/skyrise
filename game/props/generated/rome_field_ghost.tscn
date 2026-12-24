@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 058b8655f374c993161af0ad8df7ff48 as 359f7816bb8a1c0446be2103aebd0344
+
+[ext_resource type="Script" path="res://game/props/rome/field_ghost.gd" id="ext_1"]
+
+[node name="RomeFieldGhost" type="StaticBody3D" unique_id=1832415856]
+script = ExtResource("ext_1")

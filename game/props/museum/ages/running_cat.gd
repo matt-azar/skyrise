@@ -48,11 +48,13 @@ func _ready() -> void:
 	remember()
 	set_process(false)
 	_draw_body()
+	await FloorManager.breathe(self)
 	for id: String in JOINTS:
 		var joint: Array = JOINTS[id]
 		_joints[id] = pivot(joint[1], self if String(joint[0]).is_empty() else _joints[joint[0]])
 		_joints[id].rotation.z = deg_to_rad(joint[2])
 		ball(0.013, Vector3.ZERO, "museum_brass", _joints[id])
+		await FloorManager.breathe(self)
 	for side: String in ["right", "left"]:
 		_wire([Vector3.ZERO, Vector3(0.03, -0.1, 0), Vector3(0, -0.3, 0)], _joints["knee_" + side])
 		_wire([Vector3.ZERO, Vector3(0, -0.13, 0), Vector3(-0.03, -0.15, 0), Vector3(-0.09, -0.155, 0)], _joints["hock_" + side])
@@ -80,6 +82,7 @@ func _ready() -> void:
 		var at := _from_joint(home, place[1])
 		_cradles[bone] = handle("Empty cradle: " + CatBones.BONES[bone].to_lower(), Vector3(0.2, 0.2, 0.1),
 				Vector3(at.x, at.y, 0.14 if bone != "femur_left" else 0.1), _offer.bind(bone))
+		await FloorManager.breathe(self)
 	_light = lamp(Vector3(0, 1.9, 0.8), Color(1.0, 0.86, 0.62), 0.0, 2.8)
 	_light.visible = false
 	_again = handle("Let it run", Vector3(1.7, 1.0, 0.06), Vector3(0, 1.4, 0.16), func(_player: Player) -> void: run())
@@ -194,7 +197,7 @@ func _draw_body() -> void:
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	tool.set_material(Blocks.material("museum_brass"))
 	for line: Array in lines:
-		tool.append_from(Shapes.tube(PackedVector3Array(line), WIRE, null, 7), 0, Transform3D.IDENTITY)
+		tool.append_from(Shapes.loose(Shapes.tube(PackedVector3Array(line), WIRE, null, 7)), 0, Transform3D.IDENTITY)
 	part(tool.commit(), Vector3.ZERO)
 
 

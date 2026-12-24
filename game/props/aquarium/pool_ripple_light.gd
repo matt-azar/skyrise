@@ -40,7 +40,7 @@ func _ready() -> void:
 	node.rotation.x = {"floor": -PI / 2.0, "wall": 0.0, "ceiling": PI / 2.0}[on]
 	node.position = {"floor": Vector3(0, 0.012, 0), "wall": Vector3(0, 0, 0.012), "ceiling": Vector3(0, -0.012, 0)}[on]
 	collision_layer = 0
-	_find.call_deferred()
+	FloorManager.when_complete(_find)
 
 
 func _find() -> void:

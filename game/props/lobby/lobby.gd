@@ -69,13 +69,12 @@ static func add_to(tools: Dictionary[Material, SurfaceTool], mesh: Mesh, at: Tra
 		tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
 		tools[material].set_material(material)
 	# Shapes differ in what they store, so keep only what all of them have.
-	var arrays := mesh.surface_get_arrays(0)
+	var arrays := Shapes.arrays_of(mesh)
 	for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 		arrays[extra] = null
 	if arrays[Mesh.ARRAY_INDEX] == null: # Turned shapes have none, and would be left out beside those that do.
 		arrays[Mesh.ARRAY_INDEX] = PackedInt32Array(range((arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()))
-	var plain := ArrayMesh.new()
-	plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var plain := LooseMesh.of(arrays)
 	tools[material].append_from(plain, 0, at)
 
 

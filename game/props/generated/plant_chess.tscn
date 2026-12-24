@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 5e9c6a815e81602ede0e4c61d4162268 as 7dda9e438a51c400f6cf3f19f9e0aba9
+
+[ext_resource type="Script" path="res://game/props/basement/plant/chess.gd" id="ext_1"]
+
+[node name="PlantChess" type="StaticBody3D" unique_id=2067886281]
+script = ExtResource("ext_1")

@@ -34,7 +34,7 @@ static func merged(root: Node3D, colors := false) -> ArrayMesh:
 				tools[material] = SurfaceTool.new()
 				tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
 				tools[material].set_material(material)
-			var arrays := part.mesh.surface_get_arrays(surface)
+			var arrays := Shapes.arrays_of(part.mesh, surface)
 			for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 				arrays[extra] = null
 			var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
@@ -47,7 +47,7 @@ static func merged(root: Node3D, colors := false) -> ArrayMesh:
 				arrays[Mesh.ARRAY_COLOR] = tints
 			var plain := ArrayMesh.new()
 			plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-			tools[material].append_from(plain, 0, part.transform)
+			tools[material].append_from(Shapes.loose(plain), 0, part.transform)
 	var result := ArrayMesh.new()
 	for material: Material in tools:
 		tools[material].commit(result)

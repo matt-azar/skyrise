@@ -37,12 +37,24 @@ static func stops() -> Array[Dictionary]:
 	return result
 
 
+## The stops from the lobby up. Basement levels are -1, -2 and so on down.
+static func stops_above_ground() -> Array[Dictionary]:
+	return stops().filter(func(stop: Dictionary) -> bool: return int(stop.level) > 0)
+
+
 ## The stop at a level, or an empty dictionary.
 static func stop_at(level: int) -> Dictionary:
 	for stop: Dictionary in stops():
 		if int(stop.level) == level:
 			return stop
 	return {}
+
+
+## What signs call a level: L, 12 or B3.
+static func label_of(level: int) -> String:
+	if level < 0:
+		return "B%d" % -level
+	return str(level) if level > 1 else "L"
 
 
 ## The level of the lowest storey of the floor that a level belongs to.
@@ -68,8 +80,11 @@ static func lift(floor_id: String, storey: int) -> float:
 	return elevation(int(found[storey].level)) - elevation(int(found[0].level))
 
 
-## Height of a level's floor above the street, in metres.
+## Height of a level's floor above the street, in metres. Level 1 is the lobby,
+## there is no level 0, and level -1 is the first basement.
 static func elevation(level: int) -> float:
+	if level < 0:
+		return level * float(data().storey_height)
 	if level <= 1:
 		return 0.0
 	var stop := stop_at(level)

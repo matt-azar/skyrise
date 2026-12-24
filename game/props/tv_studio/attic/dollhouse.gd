@@ -70,7 +70,7 @@ func _draw_windows() -> void:
 				var turn := Basis(Vector3.UP, face * PI / 2.0)
 				var at := turn * Vector3((i - (count - 1) / 2.0) * along / count, FOOT + level * ROW, out / 2.0 + 0.002)
 				var is_lit := level in been and (i * 7 + level * 3 + face) % 3 != 0
-				tools[0 if is_lit else 1].append_from(pane, 0, Transform3D(turn, at))
+				tools[0 if is_lit else 1].append_from(Shapes.loose(pane), 0, Transform3D(turn, at))
 	var meshes: Array[MeshInstance3D] = []
 	for tool: SurfaceTool in tools:
 		meshes.append(part(tool.commit(), Vector3.ZERO))

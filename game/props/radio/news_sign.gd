@@ -21,7 +21,7 @@ func _ready() -> void:
 	_write()
 	var air := RadioAir.on(self)
 	if air == null: # It may join the floor after this.
-		await get_tree().process_frame
+		await FloorManager.completed(self)
 		air = RadioAir.on(self)
 	if air != null:
 		air.carrier_changed.connect(func(on: bool) -> void:

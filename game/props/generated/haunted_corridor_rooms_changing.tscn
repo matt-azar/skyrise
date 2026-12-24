@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a89ad29ba8d92c1d01452a7c45b81889 as b40cc5c9ec133e704e5e26565ceae6e9
+
+[ext_resource type="Script" path="res://game/props/haunted/corridor/changing_room.gd" id="ext_1"]
+
+[node name="HauntedCorridorRoomsChanging" type="StaticBody3D" unique_id=1138588784]
+script = ExtResource("ext_1")

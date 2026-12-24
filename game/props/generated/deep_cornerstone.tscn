@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6e66b4ca218156eeeb468ebf9ef40878 as da6e90c5e08e965ef8b7d69ff46dbe24
+
+[ext_resource type="Script" path="res://game/props/basement/deep/cornerstone.gd" id="ext_1"]
+
+[node name="DeepCornerstone" type="StaticBody3D" unique_id=1919528548]
+script = ExtResource("ext_1")

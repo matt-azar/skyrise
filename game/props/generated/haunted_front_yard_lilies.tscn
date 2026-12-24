@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8e95ba18bf29496d9630dd8945804782 as ec37f3fe03a305545e19f2b4e64aea11
+
+[ext_resource type="Script" path="res://game/props/haunted/front/front_lilies.gd" id="ext_1"]
+
+[node name="HauntedFrontYardLilies" type="StaticBody3D" unique_id=1070096440]
+script = ExtResource("ext_1")

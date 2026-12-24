@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 31e36c8d80c3f9023c4a06e6238231f3 as 650c1c094e7875ee82f651786f76a10f
+
+[ext_resource type="Script" path="res://game/props/school/triangle.gd" id="ext_1"]
+
+[node name="SchoolTriangle" type="StaticBody3D" unique_id=1594541586]
+script = ExtResource("ext_1")

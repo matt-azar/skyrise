@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a61ec77233eb2e3be1f214dabf2cb3c1 as de7836d3032dd93d84d64728b96afd29
+
+[ext_resource type="Script" path="res://game/props/haunted/nursery/silhouette.gd" id="ext_1"]
+
+[node name="HauntedNurserySilhouette" type="StaticBody3D" unique_id=1326087227]
+script = ExtResource("ext_1")

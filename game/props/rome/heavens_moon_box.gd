@@ -32,7 +32,7 @@ func _ready() -> void:
 		sound("rome_light" if shining else "rome_snuff", Vector3(0, 1.3, 0), -8.0)
 		_show(true))
 	remember()
-	_show.call_deferred(false)
+	FloorManager.when_complete(_show.bind(false))
 
 
 func _turn() -> void:

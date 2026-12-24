@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a6f6c059e44eb8723bba8906bd5ffdc1 as 064e4bbd0cdef339a735ef7e70a47ad1
+
+[ext_resource type="Script" path="res://game/props/rome/capitol_oculus.gd" id="ext_1"]
+
+[node name="RomeCapitolOculus" type="StaticBody3D" unique_id=340901038]
+script = ExtResource("ext_1")

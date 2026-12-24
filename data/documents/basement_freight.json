@@ -1,0 +1,2098 @@
+{
+  "lines": {
+    "name": "line notice",
+    "style": "plain",
+    "size": [
+      0.26,
+      0.32
+    ],
+    "pages": [
+      [
+        {
+          "title": "Follow the line"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "RED  Lost and Found, and the stacks beyond it.\n\nGREEN  Mail room.\n\nYELLOW  Warehouse and loading dock."
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Red was painted in 1938 and ends at aisle 11. If it does not, turn around."
+        }
+      ]
+    ]
+  },
+  "dance": {
+    "name": "dance notice",
+    "style": "deco",
+    "size": [
+      0.24,
+      0.32
+    ],
+    "pages": [
+      [
+        {
+          "title": "Freight Dance",
+          "center": true,
+          "points": 68
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "The Mail Handlers' Social Club",
+          "center": true
+        },
+        {
+          "text": "Saturday, October 28, 1961\n8 o'clock, on the loading dock",
+          "center": true
+        },
+        {
+          "gap": 20
+        },
+        {
+          "text": "Doors will be closed.\nBring a partner or be issued one.",
+          "center": true
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Hats must be claimed the same night.",
+          "center": true
+        }
+      ]
+    ]
+  },
+  "notice": {
+    "name": "found notice",
+    "style": "typed",
+    "size": [
+      0.24,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Found"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "In the west corridor, Tuesday:"
+        },
+        {
+          "text": "One line of red paint, wet, about forty feet long, leading nowhere it did before."
+        },
+        {
+          "text": "Will the owner please collect it."
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Lost and Found, B3"
+        }
+      ]
+    ]
+  },
+  "roster": {
+    "name": "shift roster",
+    "style": "typed",
+    "size": [
+      0.26,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Night shift"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Lou",
+              "Forklift"
+            ],
+            [
+              "Pruitt",
+              "Sorting"
+            ],
+            [
+              "Mrs. Dunne",
+              "Claims"
+            ],
+            [
+              "Sal B.",
+              "Dock"
+            ],
+            [
+              "Teddy",
+              "Hoist"
+            ],
+            [
+              "(blank)",
+              "Aisle 12"
+            ]
+          ]
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Who keeps initialing the last one?",
+          "points": 44
+        }
+      ]
+    ]
+  },
+  "softball": {
+    "name": "softball scores",
+    "style": "note",
+    "size": [
+      0.22,
+      0.26
+    ],
+    "pages": [
+      [
+        {
+          "title": "Softball",
+          "points": 70
+        },
+        {
+          "text": "Mail 9, Boilers 4\nMail 6, Subway 6\nMail 2, Museum 11"
+        },
+        {
+          "text": "Museum's shortstop is on loan. Protest filed."
+        }
+      ]
+    ]
+  },
+  "lunch": {
+    "name": "lunch note",
+    "style": "note",
+    "size": [
+      0.2,
+      0.15
+    ],
+    "pages": [
+      [
+        {
+          "text": "Whoever eats my sandwich out of locker 9: it's fine. I found it here too.",
+          "points": 60
+        }
+      ]
+    ]
+  },
+  "registered": {
+    "name": "registered mail log",
+    "style": "typed",
+    "size": [
+      0.21,
+      0.28
+    ],
+    "pages": [
+      [
+        {
+          "title": "Registered mail"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "No. 40",
+              "In 9:10",
+              "Out 9:25"
+            ],
+            [
+              "No. 41",
+              "In 9:10",
+              "Out 9:31"
+            ],
+            [
+              "No. 42",
+              "In 9:12",
+              ""
+            ],
+            [
+              "No. 43",
+              "",
+              "Out 9:12"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "No. 42 is in the cage. No. 43 went out before it came in. The count is right. Leave it."
+        },
+        {
+          "small": "Two signatures. The second is always the same."
+        }
+      ]
+    ]
+  },
+  "mail_rules": {
+    "name": "sorting rules",
+    "style": "plain",
+    "size": [
+      0.3,
+      0.32
+    ],
+    "pages": [
+      [
+        {
+          "title": "Tower mail"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "1. One letter at a time.\n2. Read the floor, not the name.\n3. The Evenholm has four floors. The guests know which.\n4. No such floor: bottom slot. We do have a drawer for it."
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Six correct before coffee."
+        }
+      ]
+    ]
+  },
+  "pruitt": {
+    "name": "note from Pruitt",
+    "style": "note",
+    "size": [
+      0.18,
+      0.16
+    ],
+    "pages": [
+      [
+        {
+          "text": "The chute dropped a letter at 4:10. The box upstairs was welded shut in '52.\n- Pruitt",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "dead_a": {
+    "name": "dead letter report",
+    "style": "typed",
+    "size": [
+      0.21,
+      0.28
+    ],
+    "pages": [
+      [
+        {
+          "title": "Dead letters"
+        },
+        {
+          "text": "Year ending 1962"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "13th floor",
+              "1,204"
+            ],
+            [
+              "15th",
+              "311"
+            ],
+            [
+              "Level 14½",
+              "88"
+            ],
+            [
+              "Below B9",
+              "6"
+            ],
+            [
+              "Address smudged",
+              "2,040"
+            ]
+          ]
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Replies received from the 13th floor: 3."
+        },
+        {
+          "text": "All three asked for stamps."
+        }
+      ]
+    ]
+  },
+  "dead_b": {
+    "name": "reply from below",
+    "style": "letter",
+    "size": [
+      0.17,
+      0.22
+    ],
+    "pages": [
+      [
+        {
+          "text": "Dear Mail Room,"
+        },
+        {
+          "text": "Yours of the 9th arrived on the 7th. Kindly use the lower chute in future, as the upper one comes out in our kitchen."
+        },
+        {
+          "hand": "The Tenant",
+          "points": 60
+        }
+      ]
+    ]
+  },
+  "dead_c": {
+    "name": "rejected form",
+    "style": "typed",
+    "size": [
+      0.2,
+      0.24
+    ],
+    "pages": [
+      [
+        {
+          "title": "Return to sender"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "[  ] Moved\n[  ] Refused\n[  ] No such floor\n[X] No such sender"
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Form 13. Print clearly."
+        }
+      ]
+    ]
+  },
+  "dead_d": {
+    "name": "clerk's note",
+    "style": "note",
+    "size": [
+      0.19,
+      0.17
+    ],
+    "pages": [
+      [
+        {
+          "text": "Sorted all the 13s by hand. In order they make one long letter. It is about the weather down here.",
+          "points": 52
+        }
+      ]
+    ]
+  },
+  "memo": {
+    "name": "memo to the supervisor",
+    "style": "typed",
+    "size": [
+      0.21,
+      0.28
+    ],
+    "pages": [
+      [
+        {
+          "title": "Shelving"
+        },
+        {
+          "small": "To: Supervisor, B3\nFrom: Buildings"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "You asked for more shelving for Lost and Found. We measured. The wall behind aisle 11 is the outside wall. There is a street behind it."
+        },
+        {
+          "text": "You are therefore refused aisle 12."
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "It was here when I came in Monday. They'd stocked it.",
+          "points": 46
+        }
+      ]
+    ]
+  },
+  "plan": {
+    "name": "plan of B3",
+    "style": "blueprint",
+    "size": [
+      0.3,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Level B3"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "West",
+              "Lost and Found, aisles 1 to 11"
+            ],
+            [
+              "Middle",
+              "Parcels, claims, elevator"
+            ],
+            [
+              "South",
+              "Mail, break room"
+            ],
+            [
+              "East",
+              "Warehouse, loading dock"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Stairs up: by the elevator, and the warehouse, north wall."
+        },
+        {
+          "text": "Stairs down: by the elevator, and aisle 11, north wall."
+        },
+        {
+          "small": "Outside wall 56 m west of the elevator."
+        }
+      ]
+    ]
+  },
+  "plan_twelve": {
+    "name": "a second plan",
+    "style": "blueprint",
+    "size": [
+      0.3,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Level B3 (rev.)"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "As before."
+        },
+        {
+          "text": "Outside wall 122 m west of the elevator."
+        },
+        {
+          "gap": 20
+        },
+        {
+          "text": "Aisle 12: length to be confirmed. Surveyor to be found."
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Drawn from memory."
+        }
+      ]
+    ]
+  },
+  "claims_rules": {
+    "name": "claims rules",
+    "style": "plain",
+    "size": [
+      0.26,
+      0.32
+    ],
+    "pages": [
+      [
+        {
+          "title": "To claim an item"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "1. Take a ticket.\n2. Lay it on the counter.\n3. Ring once.\n4. Look away.\n\nTo hand something in, lay it on the counter and ring."
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Tickets turn up in odd places. So do the items."
+        }
+      ]
+    ]
+  },
+  "stacks_map": {
+    "name": "map of the stacks",
+    "style": "plain",
+    "size": [
+      0.26,
+      0.36
+    ],
+    "pages": [
+      [
+        {
+          "title": "The stacks"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "1",
+              "Umbrellas, canes"
+            ],
+            [
+              "2",
+              "Hats"
+            ],
+            [
+              "3",
+              "Gloves, glasses, teeth"
+            ],
+            [
+              "4",
+              "Shoes"
+            ],
+            [
+              "5",
+              "Bags and cases"
+            ],
+            [
+              "6",
+              "Books, letters"
+            ],
+            [
+              "7",
+              "Clocks, radios"
+            ],
+            [
+              "8",
+              "Toys"
+            ],
+            [
+              "9",
+              "Music"
+            ],
+            [
+              "10",
+              "Household"
+            ],
+            [
+              "11",
+              "From upstairs"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Eleven aisles. Please return things to any shelf."
+        }
+      ]
+    ]
+  },
+  "ledger": {
+    "name": "claims ledger",
+    "style": "letter",
+    "size": [
+      0.24,
+      0.32
+    ],
+    "pages": [
+      [
+        {
+          "title": "Found"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Umbrella, black",
+              "Lobby"
+            ],
+            [
+              "Bowling shoe, one",
+              "The lounge"
+            ],
+            [
+              "Key, 2508",
+              "Elevator"
+            ],
+            [
+              "Glove, left",
+              "Aisle 3"
+            ],
+            [
+              "Glove, left",
+              "Aisle 3"
+            ],
+            [
+              "Glove, left",
+              "Aisle 3"
+            ]
+          ],
+          "points": 30
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Whoever has the right hand, please stop."
+        }
+      ],
+      [
+        {
+          "title": "Claimed"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Umbrella, black",
+              "Raining"
+            ],
+            [
+              "Cello, in case",
+              "By the cellist's brother"
+            ],
+            [
+              "Bear, tan",
+              "By itself"
+            ],
+            [
+              "Ladder",
+              "By going up"
+            ]
+          ],
+          "points": 30
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Nobody has signed for the voice in box 9.",
+          "points": 46
+        }
+      ]
+    ]
+  },
+  "intake": {
+    "name": "intake form",
+    "style": "typed",
+    "size": [
+      0.21,
+      0.26
+    ],
+    "pages": [
+      [
+        {
+          "title": "Intake"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Item",
+              "Coat, gray"
+            ],
+            [
+              "Where",
+              "Hook, dispatch"
+            ],
+            [
+              "When",
+              "Today"
+            ],
+            [
+              "Condition",
+              "Warm"
+            ]
+          ]
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Description of owner:"
+        },
+        {
+          "hand": "Standing behind me, I thought.",
+          "points": 48
+        }
+      ]
+    ]
+  },
+  "intake_b": {
+    "name": "Mrs. Dunne's note",
+    "style": "note",
+    "size": [
+      0.19,
+      0.18
+    ],
+    "pages": [
+      [
+        {
+          "text": "Tie the tag BEFORE you shelve it. Aisle 9 ate two flutes.\n- Mrs. Dunne",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "piano_tag": {
+    "name": "piano tag",
+    "style": "letter",
+    "size": [
+      0.16,
+      0.13
+    ],
+    "paper": "cfb68a",
+    "pages": [
+      [
+        {
+          "text": "PIANO. Found in elevator. Door is 1.2 meters. Piano is not.",
+          "points": 52
+        }
+      ]
+    ]
+  },
+  "stacks_note": {
+    "name": "attendant's note",
+    "style": "typed",
+    "size": [
+      0.21,
+      0.25
+    ],
+    "pages": [
+      [
+        {
+          "text": "Tonight I counted the aisles going in and coming out."
+        },
+        {
+          "text": "Eleven in.\nTwelve out."
+        },
+        {
+          "text": "If the bulbs are far apart, you have gone too far. Turn around. It is never as far back."
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Night attendant"
+        }
+      ]
+    ]
+  },
+  "twelve": {
+    "name": "last page of a ledger",
+    "style": "letter",
+    "size": [
+      0.22,
+      0.28
+    ],
+    "pages": [
+      [
+        {
+          "title": "Aisle 12"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Everything here was put down by somebody who meant to come back for it."
+        },
+        {
+          "text": "We do not go looking. We only keep the place."
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Last item in: see tray."
+        },
+        {
+          "small": "Walk out the way you came. It will be shorter."
+        }
+      ]
+    ]
+  },
+  "belt_rules": {
+    "name": "belt instructions",
+    "style": "plain",
+    "size": [
+      0.26,
+      0.32
+    ],
+    "pages": [
+      [
+        {
+          "title": "Conveyor"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "GREEN  Start and stop.\n\nLEVERS  One for each branch: Lost and Found, Warehouse, No Such Floor.\n\nA lever sends everything that passes. Set it back."
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Do not ride the belt. It knows its weight."
+        }
+      ]
+    ]
+  },
+  "packing": {
+    "name": "packing instructions",
+    "style": "note",
+    "size": [
+      0.18,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "text": "Carton. Contents. Paper. Tape. String. Weigh it, frank it, stamp it, and put it on the belt.",
+          "points": 52
+        }
+      ]
+    ]
+  },
+  "forklift": {
+    "name": "forklift rules",
+    "style": "plain",
+    "size": [
+      0.28,
+      0.34
+    ],
+    "pages": [
+      [
+        {
+          "title": "Forklift"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Forks down before you drive.\nForks tilt nothing. Go in level.\nLift just enough, then back out.\n\nFloor, yellow, red: three heights. The mast stops at each."
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Sound horn at doors, in case."
+        },
+        {
+          "small": "Park in the painted bay. If it is already parked there, it was Lou."
+        }
+      ]
+    ]
+  },
+  "foreman": {
+    "name": "foreman's log",
+    "style": "typed",
+    "size": [
+      0.21,
+      0.27
+    ],
+    "pages": [
+      [
+        {
+          "title": "Lou's log"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Mon.  98 pallets.\nTue.  98 pallets.\nWed.  98 pallets. Took out 12.\nThu.  98 pallets."
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Pallet 214 is just cable. Why does the scale say 'and one'?",
+          "points": 46
+        }
+      ]
+    ]
+  },
+  "scale": {
+    "name": "scale notice",
+    "style": "plain",
+    "size": [
+      0.2,
+      0.18
+    ],
+    "pages": [
+      [
+        {
+          "title": "Floor scale"
+        },
+        {
+          "text": "Zero before use. If it will not zero, step off. If nobody is on it, wait.",
+          "points": 40
+        }
+      ]
+    ]
+  },
+  "letters": {
+    "name": "sign shop note",
+    "style": "typed",
+    "size": [
+      0.21,
+      0.25
+    ],
+    "pages": [
+      [
+        {
+          "title": "Roof letters, spare"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "S  K  Y  R  I  S  E\nand one E over."
+        },
+        {
+          "text": "The roof says there are seven up there and none are missing. The crate said eight. We signed for eight."
+        },
+        {
+          "small": "Do not light these."
+        }
+      ]
+    ]
+  },
+  "crates": {
+    "name": "crate note",
+    "style": "note",
+    "size": [
+      0.19,
+      0.17
+    ],
+    "pages": [
+      [
+        {
+          "text": "Crowbar's on the wall. Three good pulls each. Museum says the bones are ALL here. They are not.",
+          "points": 52
+        }
+      ]
+    ]
+  },
+  "dock": {
+    "name": "dock notice",
+    "style": "plain",
+    "size": [
+      0.28,
+      0.32
+    ],
+    "pages": [
+      [
+        {
+          "title": "All doors closed"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Dock 1",
+              "Stuck"
+            ],
+            [
+              "Dock 2",
+              "Truck"
+            ],
+            [
+              "Dock 3",
+              "See Lou"
+            ],
+            [
+              "Dock 4",
+              "Stuck"
+            ],
+            [
+              "Dock 5",
+              "Truck"
+            ]
+          ],
+          "points": 40
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Both trucks were backed in March 2, 1959. Neither has been collected. Neither has an engine."
+        },
+        {
+          "small": "There is no ramp."
+        }
+      ]
+    ]
+  },
+  "dock_ledger": {
+    "name": "dock ledger",
+    "style": "letter",
+    "size": [
+      0.22,
+      0.28
+    ],
+    "pages": [
+      [
+        {
+          "title": "Received"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Dock 1",
+              "",
+              "6:10"
+            ],
+            [
+              "Dock 2",
+              "40 cartons",
+              "6:32"
+            ],
+            [
+              "Dock 3",
+              "Street, one",
+              "6:40"
+            ],
+            [
+              "Dock 4",
+              "Visitor",
+              "7:01"
+            ],
+            [
+              "Dock 5",
+              "Household",
+              "7:15"
+            ]
+          ],
+          "points": 30
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Household is not to be unloaded. They may want to sit."
+        },
+        {
+          "small": "Signed for in the same hand as aisle 12."
+        }
+      ]
+    ]
+  },
+  "calls": {
+    "name": "telephone list",
+    "style": "typed",
+    "size": [
+      0.24,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Calls"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Dock",
+              "1"
+            ],
+            [
+              "Mail",
+              "2"
+            ],
+            [
+              "Claims",
+              "3"
+            ],
+            [
+              "Warehouse",
+              "4"
+            ],
+            [
+              "Engine room",
+              "5"
+            ],
+            [
+              "Do not",
+              "6"
+            ]
+          ]
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Tubes use the same numbers, nearly."
+        }
+      ]
+    ]
+  },
+  "route": {
+    "name": "route sheet",
+    "style": "typed",
+    "size": [
+      0.24,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Route 9"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Load at dock 3.\nDown Water Street.\nLeft at the ferry.\nUnload at dock 3."
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "41 minutes. No stops."
+        },
+        {
+          "hand": "Nobody has ever seen this ferry.",
+          "points": 46
+        }
+      ]
+    ]
+  },
+  "truck": {
+    "name": "delivery note",
+    "style": "letter",
+    "size": [
+      0.18,
+      0.22
+    ],
+    "pages": [
+      [
+        {
+          "title": "One front room"
+        },
+        {
+          "text": "Complete. Sofa, lamp, rug, radio (on)."
+        },
+        {
+          "text": "Deliver to the address on the door."
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "There was no door.",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "poster_wrap": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "2f5a43",
+    "ink": "ece0c2",
+    "accent": "d2a03c",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "WRAP IT RIGHT",
+          "center": true,
+          "points": 110
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "A loose string stops a belt.\nA stopped belt stops a building.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Your Mail Room, B3",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_tag": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "ece0c2",
+    "ink": "2a2622",
+    "accent": "8f3327",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "TAG IT NOW",
+          "center": true,
+          "points": 110
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "Where it was.\nWhen it was.\nNever why.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Lost and Found",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_speed": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "d2a03c",
+    "ink": "2a2622",
+    "accent": "8f3327",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "FOUR SECONDS",
+          "center": true,
+          "points": 104
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "is all a letter needs from you.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Read the floor. Let it go.",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_late": {
+    "name": "poster",
+    "style": "deco",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "24384a",
+    "ink": "ece0c2",
+    "accent": "d2a03c",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "IT WILL GET THERE",
+          "center": true,
+          "points": 92
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "Some letters take the long way.\nSome are still on it.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Mail Handlers' Social Club",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_address": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "8f3327",
+    "ink": "ece0c2",
+    "accent": "f0c060",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "WHO IS IT FOR?",
+          "center": true,
+          "points": 104
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "If you can't say,\ndon't open it.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Dead letters, second door",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_quiet": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "ece0c2",
+    "ink": "2a2622",
+    "accent": "2f5a43",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "QUIET",
+          "center": true,
+          "points": 150
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "The tubes are listening.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "They are only pipes. - Mgmt.",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_horn": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "d2a03c",
+    "ink": "2a2622",
+    "accent": "8f3327",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "SOUND HORN",
+          "center": true,
+          "points": 116
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "at every corner.\nIf one answers, wait.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Warehouse safety",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_lost": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "8f3327",
+    "ink": "ece0c2",
+    "accent": "f0c060",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "LOST SOMETHING?",
+          "center": true,
+          "points": 98
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "Follow the red line.\nWe have had it for years.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Aisles 1 to 11",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_social": {
+    "name": "poster",
+    "style": "deco",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "24384a",
+    "ink": "ece0c2",
+    "accent": "d2a03c",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "BOWLING NIGHT",
+          "center": true,
+          "points": 98
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "Mail against Freight\nThe Eleventh Frame, 8 o'clock",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Shoes must be returned. Both.",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_lift": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "2f5a43",
+    "ink": "ece0c2",
+    "accent": "d2a03c",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "LIFT WITH YOUR LEGS",
+          "center": true,
+          "points": 88
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "Not with somebody else's.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "B3 first aid: one box, no key",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_speed_b": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "ece0c2",
+    "ink": "2a2622",
+    "accent": "8f3327",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "WASH YOUR CUP",
+          "center": true,
+          "points": 104
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "It will be tagged.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Break room committee",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_ticket": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "ece0c2",
+    "ink": "2a2622",
+    "accent": "2f5a43",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "NO TICKET?",
+          "center": true,
+          "points": 112
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "Look down. Somebody\ndropped one today.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Claims window",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_hands": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "d2a03c",
+    "ink": "2a2622",
+    "accent": "8f3327",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "ONE GLOVE",
+          "center": true,
+          "points": 122
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "is not lost.\nIt is early.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Lost and Found",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_corridor": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "24384a",
+    "ink": "ece0c2",
+    "accent": "d2a03c",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "KEEP LEFT",
+          "center": true,
+          "points": 124
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "Carts can't see you.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Nor can we.",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_east": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "8f3327",
+    "ink": "ece0c2",
+    "accent": "f0c060",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "HEAVY GOODS",
+          "center": true,
+          "points": 104
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "The floor holds 900 pounds\nto the square foot.\nIt has held more.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Freight, B3",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_belt": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "d2a03c",
+    "ink": "2a2622",
+    "accent": "8f3327",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "HANDS OFF",
+          "center": true,
+          "points": 122
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "the belt takes sleeves.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "See: sleeves, aisle 11",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_forks": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "2f5a43",
+    "ink": "ece0c2",
+    "accent": "d2a03c",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "FORKS DOWN",
+          "center": true,
+          "points": 112
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "before you drive.\nEyes up. Always.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Warehouse safety",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_dock": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "ece0c2",
+    "ink": "2a2622",
+    "accent": "8f3327",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "SHUT THE DOOR",
+          "center": true,
+          "points": 100
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "It is not the cold\nwe are keeping out.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Loading dock",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  },
+  "poster_wait": {
+    "name": "poster",
+    "style": "plain",
+    "size": [
+      0.5,
+      0.68
+    ],
+    "paper": "24384a",
+    "ink": "ece0c2",
+    "accent": "d2a03c",
+    "pages": [
+      [
+        {
+          "gap": 30
+        },
+        {
+          "title": "DRIVERS",
+          "center": true,
+          "points": 124
+        },
+        {
+          "line": true
+        },
+        {
+          "gap": 16
+        },
+        {
+          "text": "Your truck has been called.\nIf nobody called it,\nsit back down.",
+          "center": true,
+          "points": 52
+        },
+        {
+          "gap": 20
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Waiting room",
+          "center": true,
+          "points": 30
+        }
+      ]
+    ]
+  }
+}

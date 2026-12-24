@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ac7b7e3fcc3e0127f6641df85e86c0ed as 0f55d9ba865c073886bc07a2f410ba96
+
+[ext_resource type="Script" path="res://game/props/suburb/chimes.gd" id="ext_1"]
+
+[node name="SuburbChimes" type="StaticBody3D" unique_id=1805286048]
+script = ExtResource("ext_1")

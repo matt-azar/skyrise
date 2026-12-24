@@ -1,0 +1,418 @@
+{
+ "registration": {
+  "name": "glove box papers",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.14
+  ],
+  "pages": [
+   [
+    {
+     "title": "Certificate of Registration",
+     "points": 40
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Make",
+       "Regent"
+      ],
+      [
+       "Model",
+       "Meridian, 2 door"
+      ],
+      [
+       "Color",
+       "Sunset"
+      ],
+      [
+       "Owner",
+       "see other side"
+      ],
+      [
+       "Garaged at",
+       "Exit 72"
+      ]
+     ],
+     "points": 28
+    }
+   ],
+   [
+    {
+     "title": "Certificate of Registration",
+     "points": 40
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Owner",
+       "see other side"
+      ]
+     ],
+     "points": 28
+    },
+    {
+     "gap": 20
+    },
+    {
+     "hand": "Back in a minute."
+    }
+   ]
+  ]
+ },
+ "map": {
+  "name": "road map",
+  "style": "plain",
+  "size": [
+   0.48,
+   0.3
+  ],
+  "pages": [
+   [
+    {
+     "picture": "map.jpg",
+     "at": [
+      0,
+      0
+     ],
+     "wide": 800
+    }
+   ]
+  ]
+ },
+ "directory": {
+  "name": "telephone book",
+  "style": "plain",
+  "size": [
+   0.21,
+   0.26
+  ],
+  "paper": "f0e9c4",
+  "pages": [
+   [
+    {
+     "title": "HALFWAY and Vicinity"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Dial-a-Story",
+       "7230"
+      ],
+      [
+       "Halfway Motel",
+       "7201"
+      ],
+      [
+       "   Room 204",
+       "7204"
+      ],
+      [
+       "Pizza, Tern City",
+       "7266"
+      ],
+      [
+       "Road conditions",
+       "7272"
+      ],
+      [
+       "This telephone",
+       "7200"
+      ],
+      [
+       "Time",
+       "7211"
+      ],
+      [
+       "Weather",
+       "7240"
+      ]
+     ],
+     "points": 40
+    },
+    {
+     "gap": 14
+    },
+    {
+     "small": "Local calls 25¢. All calls are local."
+    }
+   ],
+   [
+    {
+     "title": "In an Emergency"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "There hasn't been one."
+    },
+    {
+     "gap": 20
+    },
+    {
+     "hand": "for a good time look up",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "book": {
+  "name": "book from the drawer",
+  "style": "letter",
+  "size": [
+   0.18,
+   0.23
+  ],
+  "pages": [
+   [
+    {
+     "gap": 150
+    },
+    {
+     "title": "The Traveler's Book",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Placed in this room by the Halfway Society for the comfort of whoever this is.",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "1. Of Beds"
+    },
+    {
+     "text": "The bed is yours tonight. It was somebody's last night and will be somebody's tomorrow, and it has never minded."
+    },
+    {
+     "title": "2. Of Noises"
+    },
+    {
+     "text": "The truck is not coming here. The ice machine is only the ice machine."
+    }
+   ],
+   [
+    {
+     "title": "3. Of Roads"
+    },
+    {
+     "text": "If you have gone out and come back without turning round, do not be troubled. You were not lost. The road was."
+    },
+    {
+     "title": "4. Of Morning"
+    },
+    {
+     "text": "It is on its way. You may look at it through the telescope."
+    }
+   ],
+   [
+    {
+     "title": "5. Of Leaving"
+    },
+    {
+     "text": "Leave the key on the board. Leave the light on. Somebody else is driving tonight."
+    },
+    {
+     "gap": 30
+    },
+    {
+     "hand": "Slept fine. Thank you.",
+     "points": 44
+    },
+    {
+     "hand": "Same.",
+     "points": 44,
+     "color": "7a2a22"
+    }
+   ]
+  ]
+ },
+ "rates": {
+  "name": "rate card",
+  "style": "plain",
+  "size": [
+   0.22,
+   0.28
+  ],
+  "accent": "128a88",
+  "pages": [
+   [
+    {
+     "title": "HALFWAY MOTEL",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "One night",
+       "$14"
+      ],
+      [
+       "Next night",
+       "see above"
+      ],
+      [
+       "Color TV",
+       "yes"
+      ],
+      [
+       "Pool",
+       "closes at 10"
+      ],
+      [
+       "Ice",
+       "free"
+      ],
+      [
+       "Check out",
+       "11 AM"
+      ]
+     ]
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "Desk is just stepped out. Keys on the board, sign the book, sleep well."
+    }
+   ]
+  ]
+ },
+ "rules": {
+  "name": "pool rules",
+  "style": "plain",
+  "size": [
+   0.4,
+   0.34
+  ],
+  "paper": "e8ecea",
+  "accent": "128a88",
+  "pages": [
+   [
+    {
+     "title": "POOL RULES",
+     "center": true,
+     "points": 64
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "No running. No diving. No glass."
+    },
+    {
+     "text": "No lifeguard on duty."
+    },
+    {
+     "text": "No lifeguard off duty, either."
+    },
+    {
+     "text": "Pool closes at 10. Light stays on for the pool."
+    }
+   ]
+  ]
+ },
+ "lost_dog": {
+  "name": "notice",
+  "style": "note",
+  "size": [
+   0.15,
+   0.18
+  ],
+  "paper": "efeadc",
+  "pages": [
+   [
+    {
+     "title": "FOUND",
+     "center": true,
+     "points": 90
+    },
+    {
+     "hand": "One set of headlights, still warm, on the shoulder by mile 72.",
+     "points": 48
+    },
+    {
+     "hand": "Ask at counter.",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "notice": {
+  "name": "note on the machine",
+  "style": "note",
+  "size": [
+   0.13,
+   0.13
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Washer 2 is someone's.",
+     "points": 64
+    },
+    {
+     "hand": "Dryer 5 is DONE. Has been done. Please.",
+     "points": 64
+    }
+   ]
+  ]
+ },
+ "vista": {
+  "name": "plaque",
+  "style": "plaque",
+  "size": [
+   0.42,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "title": "Scenic Viewpoint",
+     "center": true,
+     "points": 54
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The Ordway Range, elev. 9 inches. Painted from memory. Best seen before sunrise.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "counter": {
+  "name": "note by the register",
+  "style": "note",
+  "size": [
+   0.13,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Back in 5 min. If you need gas just pump it. If you need anything just take it. Bell works.",
+     "points": 54
+    }
+   ]
+  ]
+ }
+}

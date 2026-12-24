@@ -125,7 +125,7 @@ func patch(across: int, down: int, shape: Callable, middle: Vector3, tint := Cal
 ## Takes in a finished mesh, such as those from Shapes and Blocks.
 func absorb(mesh: Mesh, place: Transform3D) -> void:
 	for surface: int in mesh.get_surface_count():
-		var arrays := (mesh.surface_get_arrays(surface))
+		var arrays := (Shapes.arrays_of(mesh, surface))
 		var their_points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 		var their_normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
 		var first := points.size()

@@ -22,13 +22,14 @@ func _ready() -> void:
 	_bell = loop("loop_mall_beds_ring", Vector3(-0.72, 1.05, 0), -2.0, 26.0)
 	_voice = Voice.add_to(self, Vector3(-0.72, 1.15, 0.1), -4.0)
 	_phone = handle("Lift the phone", Vector3(0.28, 0.2, 0.26), Vector3(-0.72, 1.07, 0.02), _answer)
-	_drawer = pivot(Vector3(0.62, 1.03, 0.02))
+	_drawer = pivot(Vector3(0.62, 1.03, -0.02)) # It opens toward the staff.
 	rounded(Vector3(0.34, 0.07, 0.3), 0.008, Vector3.ZERO, "#3a3d44 r0.4 m0.3", _drawer)
-	var screen := words("GOOD NIGHT", 0.034, Vector3(0.62, 1.255, 0.092), Color("58e0d8"), "terminal")
-	handle("Ring the register", Vector3(0.38, 0.32, 0.3), Vector3(0.62, 1.15, 0.05), func(_player: Player) -> void:
+	var screen := words("GOOD NIGHT", 0.034, Vector3(0.62, 1.255, -0.092), Color("58e0d8"), "terminal")
+	screen.rotation.y = PI
+	handle("Ring the register", Vector3(0.38, 0.32, 0.3), Vector3(0.62, 1.15, 0), func(_player: Player) -> void:
 		_open = not _open
 		sound("mall_golf_register" if _open else "mall_beds_pillow", _drawer.position, -6.0)
-		create_tween().tween_property(_drawer, "position:z", 0.2 if _open else 0.02, 0.16)
+		create_tween().tween_property(_drawer, "position:z", -0.2 if _open else -0.02, 0.16)
 		screen.text = "0 DOWN" if _open else "GOOD NIGHT")
 	handle("Ring for service", Vector3(0.1, 0.1, 0.1), Vector3(-0.28, 1.03, 0.14), func(_player: Player) -> void:
 		sound("order_bell", Vector3(-0.28, 1.03, 0.14), -6.0)

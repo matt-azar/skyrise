@@ -39,7 +39,7 @@ func _ready() -> void:
 	_build_hand()
 	_build_lamp()
 	still.put(self)
-	_find_stage.call_deferred()
+	FloorManager.when_complete(_find_stage)
 	Blocks.light_from_probes(self)
 
 

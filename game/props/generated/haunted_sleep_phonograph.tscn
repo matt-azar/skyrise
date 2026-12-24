@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 33354506c033573be2cea5bcc0c51293 as 0a45c21982897bda60a23bda5295684f
+
+[ext_resource type="Script" path="res://game/props/haunted/sleep/phonograph.gd" id="ext_1"]
+
+[node name="HauntedSleepPhonograph" type="StaticBody3D" unique_id=1488748844]
+script = ExtResource("ext_1")

@@ -126,7 +126,7 @@ static func _rings(radius: float) -> ArrayMesh:
 
 
 static func _add(to: ArrayMesh, from: ArrayMesh) -> void:
-	to.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, from.surface_get_arrays(0))
+	to.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, Shapes.arrays_of(from))
 	to.surface_set_material(to.get_surface_count() - 1, from.surface_get_material(0))
 
 

@@ -14,6 +14,8 @@ const START: Array[Vector3] = [Vector3(-0.26, -0.1, 0.04), Vector3(0.2, -0.1, 0.
 const ALONE := 24.0 # Seconds with the figures kept still.
 
 ## Where each figure is: across, up, and how far toward the lamp.
+static var _cut: Shader
+
 var figures: Array[Vector3] = START.duplicate()
 var tilts: Array[float] = [0.0, 0.0, 0.1]
 var held := 0
@@ -36,6 +38,7 @@ func _ready() -> void:
 	part(KinemaSpinner.quad(SCREEN, _screen), MIDDLE)
 	for i: int in 3:
 		_paper.append(_puppet(i))
+		await FloorManager.breathe(self)
 	var flame := Blocks.paint("#ffe2a8 r0.5 g3.0")
 	part(Shapes.sphere(Vector3(0.034, 0.062, 0.034), flame), MIDDLE + Vector3(0, 0, -LAMP))
 	lamp(MIDDLE + Vector3(0, 0.02, -LAMP + 0.12), Color(1.0, 0.72, 0.4), 0.55, 1.5)
@@ -51,8 +54,9 @@ func _ready() -> void:
 func _puppet(index: int) -> Node3D:
 	var hand := pivot(MIDDLE)
 	var black := ShaderMaterial.new()
-	black.shader = Shader.new()
-	black.shader.code = "shader_type spatial;
+	if _cut == null: # Shared, as each shader takes Godot 0.1 s.
+		_cut = Shader.new()
+		_cut.code = "shader_type spatial;
 render_mode cull_disabled;
 uniform sampler2D figures : filter_linear_mipmap;
 uniform float which = 0.0;
@@ -62,6 +66,7 @@ void fragment() {
 	ALPHA = texture(figures, vec2((clamp(UV.x, 0.004, 0.996) + which) / 3.0, UV.y)).r;
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
 }"
+	black.shader = _cut
 	black.set_shader_parameter(&"figures", KinemaSpinner.picture("puppets.png"))
 	black.set_shader_parameter(&"which", float(index))
 	part(KinemaSpinner.quad(Vector2.ONE * SIZE, black), Vector3.ZERO, hand)

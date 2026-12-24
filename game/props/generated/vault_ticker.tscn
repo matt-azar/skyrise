@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1d6621070bea34507e084098183bddd5 as 2b2b42f35dd224fd99e6f5b1ede6040f
+
+[ext_resource type="Script" path="res://game/props/basement/vault/ticker.gd" id="ext_1"]
+
+[node name="VaultTicker" type="StaticBody3D" unique_id=1075136098]
+script = ExtResource("ext_1")

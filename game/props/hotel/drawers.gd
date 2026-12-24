@@ -31,6 +31,7 @@ func _ready() -> void:
 	front = Vector2(front_size[0], front_size[1])
 	for i: int in columns.size() * rows:
 		_add_drawer(i)
+		await FloorManager.breathe(self)
 	for i: int in _slides.size():
 		_slide(i, false, true)
 

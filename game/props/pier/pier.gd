@@ -68,7 +68,7 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	add_to_group(FloorManager.PERSIST)
-	_start.call_deferred()
+	FloorManager.when_complete(_start)
 
 
 func _start() -> void:

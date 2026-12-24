@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 203bb76a451e9a80c21b6b956e34163f as d2c13524d5e34701a65ea56ed89a3af6
+
+[ext_resource type="Script" path="res://game/props/basement/stair.gd" id="ext_1"]
+
+[node name="BasementStair" type="StaticBody3D" unique_id=1743316998]
+script = ExtResource("ext_1")

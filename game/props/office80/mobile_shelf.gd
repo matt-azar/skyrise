@@ -37,8 +37,10 @@ func _ready() -> void:
 		for side: float in [-1.0, 1.0]:
 			box(Vector3(wide, 0.012, 0.006), Vector3(0, 0.006, z + side * 0.022), "#4a4c48 r0.4 m0.7")
 	Office80Goods.join(self)
+	await FloorManager.breathe(self)
 	for i: int in carriages:
 		_units.append(_carriage(i))
+		await FloorManager.breathe(self)
 	_roll = loop("loop_office80_carriage_roll", Vector3(0, 0.1, 0), -4.0, 20.0)
 	_settle()
 	set_physics_process(false)

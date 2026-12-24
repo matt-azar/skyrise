@@ -536,7 +536,7 @@ func restore(state: Dictionary) -> void:
 		pair = -1
 		step = Step.NONE
 	_draw()
-	_settle.call_deferred()
+	FloorManager.when_complete(_settle)
 
 
 func _settle() -> void:

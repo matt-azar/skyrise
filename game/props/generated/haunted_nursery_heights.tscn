@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1911aa14b54b4f1bbc93f4ce18bf3a43 as b438843e5ab831095645f30329c6448c
+
+[ext_resource type="Script" path="res://game/props/haunted/nursery/height_marks.gd" id="ext_1"]
+
+[node name="HauntedNurseryHeights" type="StaticBody3D" unique_id=226022305]
+script = ExtResource("ext_1")

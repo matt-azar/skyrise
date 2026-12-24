@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b2f790b183c08f4c900925ac2b590643 as cb066aa3c0a672639d55da13aeccb04e
+
+[ext_resource type="Script" path="res://game/props/basement/plant/works.gd" id="ext_1"]
+
+[node name="PlantWorks" type="StaticBody3D" unique_id=2091870153]
+script = ExtResource("ext_1")

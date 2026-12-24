@@ -5,7 +5,7 @@ extends Prop
 ## there have ended.
 
 const PLACES: Dictionary[String, String] = {
-	"1.1": "The street, 31st floor, west", "1.2": "Beside Tiber, 31st, north and east", "1.3": "The Capitol, 32nd, north",
+	"1.1": "The street, 31st floor, west", "1.2": "Beside Tiber, 31st, north and east", "1.3": "The Capitol, 32nd, or the Heavens, 34th",
 	"2.1": "Brutus's orchard, 32nd, west", "2.2": "Caesar's house, 32nd, east", "2.3": "The Forum, 31st, on a stone", "2.4": "Brutus's door, 32nd, west",
 	"3.1": "The Capitol, 32nd, north", "3.2": "The Forum, 31st, on the rostra", "3.3": "The street, 31st, west",
 	"4.1": "The field, 33rd", "4.2": "The camp, 33rd, west", "4.3": "The camp, 33rd, in the tent",
@@ -54,7 +54,7 @@ func _ready() -> void:
 	_station.pressed.connect(func(event: InputEvent) -> void:
 		if event.is_action_pressed(&"interact"):
 			_station.leave())
-	refresh.call_deferred()
+	FloorManager.when_complete(refresh)
 	var rome := Rome.of(self)
 	if rome != null:
 		rome.restored.connect(refresh)

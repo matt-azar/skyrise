@@ -22,7 +22,7 @@ func _ready() -> void:
 	if glows:
 		_lamp = lamp(Vector3(0, 0.05, 0.4), Color("#ff3a20"), 0.9, 4.5)
 		_lamp.hide()
-	_connect.call_deferred()
+	FloorManager.when_complete(_connect)
 
 
 func _connect() -> void:

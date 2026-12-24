@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 2183539397e88c39b686053d9faed2ed as 2c4f48f96bd267b2ff7b11b32707d6c4
+; built from 6de6ff883f1abe899c6aea26f774d26d as 2c4f48f96bd267b2ff7b11b32707d6c4
 
 [ext_resource type="Material" path="res://art/materials/rome_marble.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/rome_grieving/rome_grieving.glb" id="ext_2"]

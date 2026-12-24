@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3628f7fd917d83eead17a4b4758d049d as 2fecc8c59193c80fecdb9af4d5b4dc8f
+
+[ext_resource type="Script" path="res://game/props/yellow/thermostat.gd" id="ext_1"]
+
+[node name="YellowThermostat" type="StaticBody3D" unique_id=1937502011]
+script = ExtResource("ext_1")

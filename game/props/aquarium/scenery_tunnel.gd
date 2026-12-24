@@ -16,7 +16,7 @@ func _ready() -> void:
 		Blocks.add_shape(self, "Side%d" % int(side), Vector3(LENGTH, 2.4, CURB), Vector3(0, 1.2, side * (RADIUS - CURB / 2.0)))
 	Blocks.add_shape(self, "Crown", Vector3(LENGTH, 0.1, 2.0), Vector3(0, SPRING + RADIUS + 0.05, 0))
 	_build_vault()
-	_build_ribs.call_deferred()
+	FloorManager.when_complete(_build_ribs)
 
 
 ## The inside of the arch, from one curb over to the other. x is across, y is up.

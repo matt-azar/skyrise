@@ -35,7 +35,7 @@ static func mesh() -> ArrayMesh:
 	var dents := FastNoiseLite.new()
 	dents.seed = randi()
 	dents.frequency = 27.0
-	var arrays := round_ball.get_mesh_arrays()
+	var arrays := Shapes.arrays_of(round_ball)
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var order: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 	var tool := SurfaceTool.new()

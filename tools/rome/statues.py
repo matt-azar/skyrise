@@ -17,7 +17,7 @@ from scipy.interpolate import LinearNDInterpolator, NearestNDInterpolator
 from scipy.spatial import cKDTree
 
 ROOT = Path(__file__).resolve().parents[2]
-MARBLE, CRIMSON = (0.80, 0.77, 0.71), (0.34, 0.035, 0.04)
+MARBLE, CRIMSON = (0.50, 0.465, 0.41), (0.25, 0.02, 0.025)
 
 
 def capsule(a, b, r, r2=None):

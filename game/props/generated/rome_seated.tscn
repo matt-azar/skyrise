@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 6973a6fa1846df5cedbdf742276fc8f8 as 7e139f0143b915d345f6ad2160e83ed9
+; built from 096ba20093400d41d9960746ae1b76ee as 7e139f0143b915d345f6ad2160e83ed9
 
 [ext_resource type="Material" path="res://art/materials/rome_marble.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/rome_marble_carved.tres" id="ext_2"]

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from eea4b46d3e55927b956e3a4909b42b7b as ce7c3146c48032e9bf42df902a6cb11c
+
+[ext_resource type="Script" path="res://game/props/basement/subway/wheel_tap.gd" id="ext_1"]
+
+[node name="SubwayDeadCar" type="StaticBody3D" unique_id=705301747]
+script = ExtResource("ext_1")

@@ -1,0 +1,63 @@
+[gd_scene format=4]
+; built from 9bf8a26092dc6cd998c7511ab0ea445c as 6ba1460881e88ac4f7ef274a7851eb7f
+
+[ext_resource type="Script" path="res://game/props/basement/freight/order_board.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_763e6622e7"]
+resource_name = "#7a5a34 r0.8"
+albedo_color = Color(0.47843137, 0.3529412, 0.20392157, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="paint_f981a149e8"]
+resource_name = "#e6dcc0 r0.9"
+albedo_color = Color(0.9019608, 0.8627451, 0.7529412, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="paint_419fc49765"]
+resource_name = "#a9abad r0.35 m0.8"
+albedo_color = Color(0.6627451, 0.67058825, 0.6784314, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(62, 54)
+_surfaces = [{
+"aabb": AABB(-0.575, -0.18, -0.01, 1.15, 1, 0.02),
+"attribute_data": PackedByteArray("+N47PxzH8T743js/JrQXPJVSyj4cx/E+lVLKPia0FzxjjLE+JrQXPGOMsT4cx/E+CCEEPCa0FzwIIQQ8HMfxPpVSyj4voX0/lVLKPo7jeD/43js/L6F9P/jeOz+O43g/MsZYPxPayz4651w/E9rLPjLGWD8mtBc8OudcPya0FzwZY0w/HMfxPhljTD8mtBc8EUJIPxzH8T4RQkg/JrQXPKWU0j6rqmo/CCEEPKuqaj+llNI+Ce1lPwghBDwJ7WU/"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": SubResource("paint_763e6622e7"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("MzMTv4XrUT8K1yM8MzMTP4XrUT8K1yM8MzMTv+xROL4K1yM8MzMTP+xROL4K1yM8MzMTP4XrUT8K1yO8MzMTv4XrUT8K1yO8MzMTP+xROL4K1yO8MzMTv+xROL4K1yO8MzMTP4XrUT8K1yM8MzMTP4XrUT8K1yO8MzMTP+xROL4K1yM8MzMTP+xROL4K1yO8MzMTv4XrUT8K1yO8MzMTv4XrUT8K1yM8MzMTv+xROL4K1yO8MzMTv+xROL4K1yM8MzMTP4XrUT8K1yM8MzMTv4XrUT8K1yM8MzMTP4XrUT8K1yO8MzMTv4XrUT8K1yO8MzMTv+xROL4K1yM8MzMTP+xROL4K1yM8MzMTv+xROL4K1yO8MzMTP+xROL4K1yO8/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}, {
+"aabb": AABB(-0.51, -0.099999994, 0.01, 1.02, 0.82000005, 0.0040000007),
+"attribute_data": PackedByteArray("+N47Pya0Vz+VUso+JrRXP/jeOz9yHAc/lVLKPnIcBz8IIQQ8JrRXP2OMsT4mtFc/CCEEPHIcBz9jjLE+chwHPzrnXD/aS+g+MsZYP9pL6D4651w/ob1EPzLGWD+hvUQ/EUJIPya0Vz8ZY0w/JrRXPxFCSD9yHAc/GWNMP3IcBz9jjLE+L6F9PwghBDwvoX0/Y4yxPo7jeD8IIQQ8juN4PxljTD+rqmo/11rrPquqaj8ZY0w/Ce1lP9da6z4J7WU/"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": SubResource("paint_f981a149e8"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("XI8Cv+xROD9CYGU8XI8CP+xROD9CYGU8XI8Cv8zMzL1CYGU8XI8CP8zMzL1CYGU8XI8CP+xROD8K1yM8XI8Cv+xROD8K1yM8XI8CP8zMzL0K1yM8XI8Cv8zMzL0K1yM8XI8CP+xROD9CYGU8XI8CP+xROD8K1yM8XI8CP8zMzL1CYGU8XI8CP8zMzL0K1yM8XI8Cv+xROD8K1yM8XI8Cv+xROD9CYGU8XI8Cv8zMzL0K1yM8XI8Cv8zMzL1CYGU8XI8CP+xROD9CYGU8XI8Cv+xROD9CYGU8XI8CP+xROD8K1yM8XI8Cv+xROD8K1yM8XI8Cv8zMzL1CYGU8XI8CP8zMzL1CYGU8XI8Cv8zMzL0K1yM8XI8CP8zMzL0K1yM8/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}, {
+"aabb": AABB(-0.14999999, 0.71, 0, 0.29999998, 0.059999943, 0.03),
+"attribute_data": PackedByteArray("fO99P+0lND58730/JrQXPFNKaT/tJTQ+U0ppPya0Fzxba20/hfZSP1trbT8voX0/MsZYP4X2Uj8yxlg/L6F9P1NKaT8cx/E+U0ppP9pL6D58730/HMfxPnzvfT/aS+g+fO99P3IcBz98730/E9oLP1NKaT9yHAc/U0ppPxPaCz98730/E9rLPnzvfT97CW0+dM55PxPayz50znk/ewltPltrbT8T2ss+W2ttP3sJbT5TSmk/E9rLPlNKaT97CW0+"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": SubResource("paint_419fc49765"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("mZkZvrceRT+PwvU8mZkZPrceRT+PwvU8mZkZvo/CNT+PwvU8mZkZPo/CNT+PwvU8mZkZPrceRT8AAAAAmZkZvrceRT8AAAAAmZkZPo/CNT8AAAAAmZkZvo/CNT8AAAAAmZkZPrceRT+PwvU8mZkZPrceRT8AAAAAmZkZPo/CNT+PwvU8mZkZPo/CNT8AAAAAmZkZvrceRT8AAAAAmZkZvrceRT+PwvU8mZkZvo/CNT8AAAAAmZkZvo/CNT+PwvU8mZkZPrceRT+PwvU8mZkZvrceRT+PwvU8mZkZPrceRT8AAAAAmZkZvrceRT8AAAAAmZkZvo/CNT+PwvU8mZkZPo/CNT+PwvU8mZkZvo/CNT8AAAAAmZkZPo/CNT8AAAAA/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}]
+
+[node name="FreightOrderBoard" type="StaticBody3D" unique_id=2056013089]
+script = ExtResource("ext_1")
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")

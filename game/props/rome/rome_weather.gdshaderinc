@@ -28,6 +28,9 @@ float stars(vec2 p) {
 	return step(0.8, which) * smoothstep(0.075 * which, 0.0, length(fract(p) - middle)) * (0.4 + which * 0.8);
 }
 
+// Where the painted ceiling meets a painted wall, both fade into this.
+const vec3 HAZE = vec3(0.085, 0.092, 0.125);
+
 // The sky at a point on a plane overhead, in meters.
 vec3 sky(vec2 at) {
 	float cover = clouds(at * 0.16 + TIME * vec2(0.012, 0.005) * (0.4 + storm));

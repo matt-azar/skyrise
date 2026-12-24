@@ -139,11 +139,10 @@ static func _make_wheel() -> ArrayMesh:
 		tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
 		tools[material].set_material(material)
 	for i: int in pieces.size():
-		var arrays := pieces[i].surface_get_arrays(0)
+		var arrays := Shapes.arrays_of(pieces[i])
 		for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 			arrays[extra] = null
-		var plain := ArrayMesh.new()
-		plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		var plain := LooseMesh.of(arrays)
 		tools[pieces[i].surface_get_material(0)].append_from(plain, 0, places[i])
 	var made := ArrayMesh.new()
 	for material: Material in tools:

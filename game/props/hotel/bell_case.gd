@@ -17,6 +17,7 @@ func _ready() -> void:
 	for i: int in 8:
 		var at := Vector3(-0.3 + (i % 4) * COLUMN, 1.27 - (i / 4) * 0.21, -0.115)
 		_make_bell(i, at)
+		await FloorManager.breathe(self)
 	# The ninth lies on the table on a coil of wire.
 	var ninth := pivot(Vector3(0.3, 0.765, 0.17))
 	cylinder(0.034, 0.016, Vector3(0, 0.008, 0), "marble_black", ninth)
@@ -25,6 +26,7 @@ func _ready() -> void:
 	for i: int in 30:
 		coil.append(Vector3(cos(i * 0.62) * (0.03 + i * 0.0012), 0.004 + 0.002 * (i % 3), sin(i * 0.62) * (0.03 + i * 0.0012)) + Vector3(0.02 + i * 0.001, 0, 0.01))
 	tube(coil, 0.0016, "#8a5a30 r0.4 m1", ninth)
+	await FloorManager.breathe(self)
 	handle("Press the one with no bell", Vector3(0.12, 0.07, 0.12), Vector3(0, 0.025, 0), func(_player: Player) -> void:
 		_push(knob, Vector3(0, -0.006, 0))
 		_ring_far(), ninth)

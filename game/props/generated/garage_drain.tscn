@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0e5f8e949734779bf17da7b023659b67 as 5a9f8c9525c76a1779b04cac0aab4051
+
+[ext_resource type="Script" path="res://game/props/basement/garage/drain.gd" id="ext_1"]
+
+[node name="GarageDrain" type="StaticBody3D" unique_id=666521801]
+script = ExtResource("ext_1")

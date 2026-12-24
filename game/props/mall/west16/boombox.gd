@@ -158,7 +158,7 @@ static func shell(parent: Node3D) -> void:
 	add.call(Blocks.rounded_mesh(Vector3(0.56, 0.29, 0.14), 0.012, silver), silver, Transform3D(Basis.IDENTITY, Vector3(0, 0.145, 0)))
 	for x: float in [-0.185, 0.185]:
 		add.call(Blocks.cylinder_mesh(Vector3(0.17, 0.01, 0.17), dark), dark, Transform3D(lying, Vector3(x, 0.105, 0.071)))
-		add.call(Shapes.lathe(PackedVector2Array([Vector2(0.075, 0), Vector2(0.088, 0.01), Vector2(0.088, 0)]), Blocks.material(silver)), silver, Transform3D(lying, Vector3(x, 0.105, 0.072)))
+		add.call(Shapes.lathe(PackedVector2Array([Vector2(0.088, 0), Vector2(0.088, 0.01), Vector2(0.075, 0)]), Blocks.material(silver)), silver, Transform3D(lying, Vector3(x, 0.105, 0.072)))
 		add.call(Blocks.cylinder_mesh(Vector3(0.055, 0.02, 0.055), silver), silver, Transform3D(lying, Vector3(x, 0.105, 0.071)))
 		add.call(Blocks.box_mesh(Vector3(0.014, 0.08, 0.02), dark), dark, Transform3D(Basis.IDENTITY, Vector3(signf(x) * 0.25, 0.32, 0)))
 	add.call(Blocks.box_mesh(Vector3(0.52, 0.02, 0.026), dark), dark, Transform3D(Basis.IDENTITY, Vector3(0, 0.365, 0)))

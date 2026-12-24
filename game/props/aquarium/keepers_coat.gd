@@ -32,7 +32,7 @@ func _ready() -> void:
 		[KeepersKit.lathe([Vector2(0.1, 0), Vector2(0.152, -0.006), Vector2(0.152, 0), Vector2(0.1, 0.008)], "#10171b r0.25", 28), KeepersKit.turned(Vector3(68, 0, 6), Vector3(0.32, 1.66, 0.062))],
 		[Shapes.sphere(Vector3(0.03, 0.03, 0.02), Blocks.material("aq_brass"), 12), Vector3(0.325, 1.655, 0.168)],
 	]), Vector3.ZERO)
-	var pool := lathe([Vector2(0, 0.0025), Vector2(0.15, 0.0025), Vector2(0.17, 0.0005)], Vector3(0.02, 0.001, 0.2), "#0c1a1c r0.02 a0.55")
+	var pool := lathe([Vector2(0.17, 0.0005), Vector2(0.15, 0.0025), Vector2(0, 0.0025)], Vector3(0.02, 0.001, 0.2), "#0c1a1c r0.02 a0.55")
 	pool.scale = Vector3(1.5, 1, 0.95)
 	_drop = ball(0.006, Vector3.ZERO, "#cfe6ea r0.03 a0.7")
 	_drop.hide()

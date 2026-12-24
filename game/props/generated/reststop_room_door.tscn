@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from edc81dfc2b069bd8246094e84f351348 as cef6fa923aa2798e43c4dc0671edf5bd
+
+[ext_resource type="Script" path="res://game/props/reststop/room_door.gd" id="ext_1"]
+
+[node name="ReststopRoomDoor" type="StaticBody3D" unique_id=286569929]
+script = ExtResource("ext_1")

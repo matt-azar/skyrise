@@ -1,0 +1,22 @@
+[gd_scene format=3]
+; built from 8dd4ba6ffe6516d8c666d4f9951ef36a as c3975d5fd3975c397dc25c87aa754ee9
+
+[ext_resource type="Script" path="res://game/props/haunted/table/trap.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_6cbc21e3e3"]
+resource_name = "#9a7a50 r0.8"
+albedo_color = Color(0.6039216, 0.47843137, 0.3137255, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(6, 7)
+material = SubResource("paint_6cbc21e3e3")
+add_uv2 = true
+size = Vector3(0.089999996, 0.012, 0.17)
+
+[node name="HauntedTableKitchenTrap" type="StaticBody3D" unique_id=1087850626]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+mesh = SubResource("box_1")

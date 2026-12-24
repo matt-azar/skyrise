@@ -124,7 +124,7 @@ PROPS["rome_tiber_altar"] = prop([
     *[b(0.05, 0.5, 0.02, 0.15 + i * 0.1, 0.14, -0.185, CARVED, r=0.008) for i in range(9)],
     # The river's height, cut in a slab that goes down into it
     s(0.26, 2.1, 0.12, 1.47, -0.62, 0.48, CARVED, r=0.02), *[b(0.12 if i % 5 else 0.17, 0.007, 0.006, 1.47, -0.262 + 0.09 + i * 0.032, 0.541, "#5b2119 r0.6") for i in range(6)],
-], models=[figure("seated", -0.62, 0.44, -0.25)], script="rome/tiber_altar", merge=True)
+], models=[figure("seated", -0.62, 0.44, -0.25)], merge=True)
 PROPS["rome_tiber_tears"] = prop([], script="rome/tiber_tears")
 PROPS["rome_tiber_stones"] = prop(stones() + [
     # What is walked on: one flat way over all of them.

@@ -44,7 +44,7 @@ func _ready() -> void:
 		_flakes.multimesh.set_instance_color(i, PAINTS[dice.randi() % PAINTS.size()])
 		_put(i)
 	_walk_across()
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 
 
 func capture() -> Variant:

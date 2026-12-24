@@ -231,7 +231,7 @@ PROPS["rome_capitol_dais"] = prop([
 PROPS["rome_capitol_pompey"] = prop([
     s(2.3, 1.5, 2.36, 0, 0, 0, MARBLE), b(2.46, 0.16, 2.5, 0, 0, 0, DARK_M, r=0.03), b(2.42, 0.1, 2.46, 0, 0.16, 0, MARBLE, r=0.04), b(2.44, 0.08, 2.48, 0, 1.36, 0, MARBLE, r=0.03), b(2.52, 0.09, 2.54, 0, 1.44, 0, MARBLE, r=0.03),
     b(1.8, 0.74, 0.03, 0, 0.42, 1.18, DARK_M), b(1.92, 0.06, 0.05, 0, 0.36, 1.19, GOLD, r=0.02), b(1.92, 0.06, 0.05, 0, 1.16, 1.19, GOLD, r=0.02), *[b(0.06, 0.8, 0.05, q * 0.93, 0.39, 1.19, GOLD, r=0.02) for q in (-1, 1)], hit(1.4, 3.6, 1.4, 0, 1.5, 0)],
-    models=[{"scene": "res://art/models/rome_standing/rome_standing.glb", "at": [0.06, 1.52, -0.08], "scale": 2.0}], script="rome/capitol_pompey")
+    models=[{"scene": "res://art/models/rome_standing/rome_standing.glb", "at": [0.06, 1.52, -0.08], "scale": 2.0}])
 
 
 # --- The chair

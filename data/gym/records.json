@@ -1,0 +1,18 @@
+{
+  "about": "The club's record board. `mark` and `holder` are who is on it when the player arrives. `least` means less is better. Units: time (seconds), count, or a word written after the number.",
+  "records": {
+    "swim_length": {"title": "25 meters freestyle", "unit": "time", "least": true, "mark": 14.8, "holder": "IVY"},
+    "swim_breath": {"title": "Length under water", "unit": "time", "least": true, "mark": 17.2, "holder": "IVY"},
+    "swim_lengths": {"title": "Lengths without a rest", "unit": "count", "mark": 63, "holder": "IVY"},
+    "free_throws": {"title": "Free throws in a row", "unit": "count", "mark": 9, "holder": "D. MARROW"},
+    "baskets_minute": {"title": "Baskets in a minute", "unit": "count", "mark": 14, "holder": "IVY"},
+    "track_lap": {"title": "One lap of the track", "unit": "time", "least": true, "mark": 27.5, "holder": "IVY"},
+    "row_500": {"title": "Rowing, 500 meters", "unit": "time", "least": true, "mark": 98.0, "holder": "T. OKORO"},
+    "bench": {"title": "Bench press", "unit": "lb", "mark": 285, "holder": "R. KEHOE"},
+    "climb": {"title": "Climbing wall", "unit": "time", "least": true, "mark": 19.5, "holder": "IVY"},
+    "trampoline": {"title": "Bounces in a row", "unit": "count", "mark": 40, "holder": "N. FENN"},
+    "speed_bag": {"title": "Speed bag, 30 seconds", "unit": "count", "mark": 88, "holder": "R. KEHOE"},
+    "bag_punch": {"title": "Hardest punch", "unit": "lb", "mark": 640, "holder": "R. KEHOE"},
+    "sauna": {"title": "Longest in the sauna", "unit": "time", "mark": 540.0, "holder": "IVY"}
+  }
+}

@@ -56,7 +56,7 @@ func _ready() -> void:
 	_voice = Voice.add_to(self, Vector3(0, 1.6, 0))
 	_sound = loop("loop_rome_heavens_winch", Vector3(0.7, 0.9, 0.4), -12.0)
 	remember()
-	_find.call_deferred()
+	FloorManager.when_complete(_find)
 
 
 func _find() -> void:

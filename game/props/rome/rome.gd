@@ -107,7 +107,7 @@ func _ready() -> void:
 	_bolt.visible = false
 	add_child(_bolt)
 	_show_weather()
-	_start.call_deferred()
+	FloorManager.when_complete(_start)
 
 
 func _start() -> void:

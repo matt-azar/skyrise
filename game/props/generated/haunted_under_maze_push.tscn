@@ -1,0 +1,43 @@
+[gd_scene format=3]
+; built from fa69a9e6162b93dc79312cb47dcf46e3 as d7eab07e83c1ce73735db5b1423f700d
+
+[ext_resource type="Material" path="res://art/materials/haunted_under_carved.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/haunted/under/push_wall.gd" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(30, 32)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.62, 0.32, 1.9936999)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(10, 63)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.59999996, 2.6, 0.089999996)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.59999996, 2.6, 0.089999996)
+
+[node name="HauntedUnderMazePush" type="StaticBody3D" unique_id=36486728]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.44, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0.9519)
+mesh = SubResource("box_2")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0.9519)
+shape = SubResource("box_3")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.9519)
+mesh = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.9519)
+shape = SubResource("box_3")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ab3f1bce02cbd80eb544d8e96bb38a2e as ba6f57ddc16e5a8892fc28d550f8b332
+
+[ext_resource type="Script" path="res://game/props/haunted/front/front_urns.gd" id="ext_1"]
+
+[node name="HauntedFrontHallUrns" type="StaticBody3D" unique_id=709649935]
+script = ExtResource("ext_1")

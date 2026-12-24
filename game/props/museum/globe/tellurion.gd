@@ -36,7 +36,9 @@ func _ready() -> void:
 	cylinder(0.05, 0.014, Vector3(ORBIT, -0.19, 0), "museum_brass", _earth_arm)
 	cylinder(0.035, 0.03, Vector3(0, -0.2, 0), "museum_brass", _earth_arm)
 	_earth = _world(EARTH, "earth")
+	await FloorManager.breathe(self)
 	_moon = _world(MOON, "moon")
+	await FloorManager.breathe(self)
 	(_earth.mesh.surface_get_material(0) as ShaderMaterial).set_shader_parameter("other_radius", MOON)
 	(_moon.mesh.surface_get_material(0) as ShaderMaterial).set_shader_parameter("other_radius", EARTH)
 	_wire = pivot(Vector3.ZERO)
@@ -44,6 +46,7 @@ func _ready() -> void:
 	for i: int in 37:
 		ring.append(Vector3(cos(TAU * i / 36.0), 0, sin(TAU * i / 36.0)) * MOON_ORBIT)
 	tube(ring, 0.0014, "museum_brass", _wire)
+	await FloorManager.breathe(self)
 	_crank = pivot(Vector3(0, 0.98, 0.4))
 	cylinder(0.012, 0.09, Vector3(0, 0, 0.02), "museum_brass", _crank).rotation.x = PI / 2.0
 	rounded(Vector3(0.02, 0.13, 0.012), 0.005, Vector3(0, 0.05, 0.065), "museum_brass", _crank)

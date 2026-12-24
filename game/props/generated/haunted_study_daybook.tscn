@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6286287936152c88530a42aa365531f3 as 25e9de448736818858eadfce0672bedf
+
+[ext_resource type="Script" path="res://game/props/haunted/study/daybook.gd" id="ext_1"]
+
+[node name="HauntedStudyDaybook" type="StaticBody3D" unique_id=2114366879]
+script = ExtResource("ext_1")

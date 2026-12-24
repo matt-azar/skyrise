@@ -25,8 +25,11 @@ var _next_drop := 0.0
 
 func _ready() -> void:
 	_make_pipe()
+	await FloorManager.breathe(self)
 	_make_mist()
+	await FloorManager.breathe(self)
 	_make_drops()
+	await FloorManager.breathe(self)
 	_hiss = loop("loop_greenhouse_mist", Vector3.ZERO, -16.0, 11.0)
 	_garden = Garden.of(self)
 	GreenhouseClimate.of(self)

@@ -23,19 +23,23 @@ func _init() -> void:
 func _scene() -> void:
 	_random.randomize()
 	terrain(_ground, Blocks.material("museum_forest"))
+	await FloorManager.breathe(self)
 	var bark := Blocks.material("museum_bark")
 	for tree: Array in [[-1.5, -0.65, 0.13], [-0.6, -1.0, 0.085], [0.95, -0.85, 0.12], [1.6, -0.5, 0.085], [0.2, -1.1, 0.055]]:
 		var lean: float = sin(float(tree[0]) * 5.0) * 0.12
 		trunk([Vector3(tree[0], _ground(tree[0], tree[1]) - 0.05, tree[1]), Vector3(tree[0] + lean, 1.6, tree[1]), Vector3(tree[0] + lean * 1.4, 3.2, tree[1])], tree[2], float(tree[2]) * 0.75, bark)
 		trunk([Vector3(tree[0] + lean, 1.7, tree[1]), Vector3(tree[0] + lean + 0.25, 1.85, tree[1] + 0.12), Vector3(tree[0] + lean + 0.42, 1.8, tree[1] + 0.2)], 0.018, 0.006, bark, 6)
+		await FloorManager.breathe(self)
 	for spot: Array in [[-1.0, -0.45, "a"], [-0.8, -0.6, "b"], [0.45, -0.5, "c"], [0.6, -0.7, "a"], [1.3, -0.9, "b"], [-0.1, -1.1, "d"], [-1.3, -1.15, "a"], [0.1, -0.8, "b"]]:
 		piece("shrub_03", "shrub_03_" + spot[2], Vector3(spot[0], _ground(spot[0], spot[1]), spot[1]), spot[0] * 140.0, 1.15)
 	piece("museum_branches", "dry_branches_medium_01_a", Vector3(-0.2, _ground(-0.2, -0.35) + 0.06, -0.33), 80, 0.75)
 	piece("museum_branches", "dry_branches_medium_01_b", Vector3(1.1, _ground(1.1, -0.35) + 0.03, -0.35), 20, 0.7)
+	await FloorManager.breathe(self)
 	grass(150, 0.2, "#66683e", func(x: float, z: float) -> float:
 		return _ground(x, z) if _noise.get_noise_2d(x * 4.0, z * 4.0) > 0.05 else NAN)
 	hidden_lamp(Vector3(0.8, 3.1, -0.35), "#a8c4f0", 0.95)
 	hidden_lamp(Vector3(-0.9, 3.1, -0.35), "#90b0e8", 0.7)
+	await FloorManager.breathe(self)
 	for i: int in PAIRS:
 		var pair := pivot(Vector3.ZERO)
 		var gap: float = [0.03, 0.045, 0.026, 0.036, 0.06, 0.03, 0.05][i]

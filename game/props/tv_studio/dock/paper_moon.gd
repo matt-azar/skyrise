@@ -28,7 +28,7 @@ func _ready() -> void:
 	bumps.noise_type = FastNoiseLite.TYPE_CELLULAR
 	bumps.frequency = 0.9
 	var ball_mesh := Shapes.sphere(Vector3.ONE * WIDE * 2.0, null, 48)
-	var arrays := ball_mesh.surface_get_arrays(0)
+	var arrays := Shapes.arrays_of(ball_mesh, 0)
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var craters: Array[Vector4] = [Vector4(0.35, 0.3, 0.88, 0.3), Vector4(-0.55, 0.1, 0.8, 0.22), Vector4(0.05, -0.5, 0.86, 0.26), Vector4(-0.2, 0.75, 0.6, 0.18), Vector4(0.9, -0.2, 0.3, 0.32), Vector4(-0.9, -0.4, 0.1, 0.24), Vector4(-0.3, -0.2, -0.93, 0.34), Vector4(0.6, 0.5, -0.6, 0.2)]
 	var tool := SurfaceTool.new()
