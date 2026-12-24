@@ -3505,3 +3505,4 @@ art/sounds/haunted_table_snap.ogg,Made by tools/audio/haunted_table.py,Made for 
 art/sounds/loop_haunted_table_breath.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_carpet/color.jpg,"The club's carpet, drawn by tools/jazz_club/carpet.py",Made for Skyrise,Skyrise,Own work

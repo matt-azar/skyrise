@@ -13,6 +13,7 @@ const SOFT_FLOORS: Array[String] = [
 	"reststop_carpet", "reststop_grass",
 	"waiting_carpet",
 	"yellow_carpet",
+	"jazz_carpet",
 	"airport_carpet",
 	"suburb_carpet", "suburb_carpet_up",
 	"gym_rubber", "gym_track",

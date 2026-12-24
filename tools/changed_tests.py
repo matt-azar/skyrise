@@ -28,6 +28,7 @@ OTHER_NAMES = {
     "theater": ["kinema", "trick", "feature"],
     "tv_studio": ["tv"],
     "julius_caesar": ["rome"],
+    "jazz_club": ["jazz"],
     "yellow": ["liminal"], # The balloon on all six liminal floors.
 }
 # These run after any change, because every floor can break them.

@@ -1,0 +1,7 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "jazz_letters": {"script": "res://game/props/raised_letters.gd", "boxes": [
+    ]}
+  }
+}
