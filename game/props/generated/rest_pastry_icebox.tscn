@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from daf3c33fe15d3857efc9f74b20b8a49e as 2338772be64597485fd4087eb2b8a137
+; built from b45c59bdf86a3627243b8bad507be632 as 2206f5143f6532941c20b6148a72b8c9
 
 [ext_resource type="Material" path="res://art/materials/rest_wood_loose.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/restaurant/pastry/icebox.gd" id="ext_2"]
@@ -136,7 +136,19 @@ _surfaces = [{
 }]
 
 [sub_resource type="BoxShape3D" id="box_2"]
-size = Vector3(0.9, 1.44, 0.62)
+size = Vector3(0.9, 0.12, 0.62)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.9, 0.06, 0.62)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(0.05, 1.4, 0.62)
+
+[sub_resource type="BoxShape3D" id="box_5"]
+size = Vector3(0.9, 1.4, 0.05)
+
+[sub_resource type="BoxShape3D" id="box_6"]
+size = Vector3(0.82, 0.03, 0.58)
 
 [node name="RestPastryIcebox" type="StaticBody3D" unique_id=214132271]
 script = ExtResource("ext_2")
@@ -145,5 +157,25 @@ script = ExtResource("ext_2")
 mesh = SubResource("box_1")
 
 [node name="Box24Shape" type="CollisionShape3D" parent="." unique_id=1949419874]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
 shape = SubResource("box_2")
+
+[node name="Box25Shape" type="CollisionShape3D" parent="." unique_id=1988555267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.42, 0)
+shape = SubResource("box_3")
+
+[node name="Box26Shape" type="CollisionShape3D" parent="." unique_id=2027690660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, 0.7, 0)
+shape = SubResource("box_4")
+
+[node name="Box27Shape" type="CollisionShape3D" parent="." unique_id=2066826053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, 0.7, 0)
+shape = SubResource("box_4")
+
+[node name="Box28Shape" type="CollisionShape3D" parent="." unique_id=2105961446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -0.29)
+shape = SubResource("box_5")
+
+[node name="Box29Shape" type="CollisionShape3D" parent="." unique_id=2145096839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.995, 0)
+shape = SubResource("box_6")

@@ -368,7 +368,7 @@ TX, TZ = 16.0, 3.35 # The middle of the table.
 
 
 # The larder's tiles are on the other side of the north wall, so paper is laid over them here.
-WALLS = [wall("salon_lining", [12.1, 1.407], [19.85, 1.407], PAPER, thickness=0.014)]
+WALLS = [wall("salon_lining", [12.1, 1.41], [19.85, 1.41], PAPER, thickness=0.02)]
 
 
 def plant(id, kind, x, z, y=None, glaze="peacock", size=1.0, seed=1, **k):

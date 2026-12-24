@@ -1,18 +1,18 @@
 [gd_scene format=4]
-; built from c14de5d0661d17f957211a9b4a71a5d3 as 27b31f6822aebf9c03dafbcdeab393ec
+; built from 70dc3ea8c3504adbc8018bc05ab4837a as a4d0cfa00446b6b11b9ef061964a7250
 
 [ext_resource type="Material" path="res://art/materials/rest_wood.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/restaurant/cellar/press.gd" id="ext_2"]
 
-[sub_resource type="StandardMaterial3D" id="paint_4fec5e514f"]
-resource_name = "#4d311c r0.75"
-albedo_color = Color(0.3019608, 0.19215687, 0.10980392, 1)
-roughness = 0.75
+[sub_resource type="StandardMaterial3D" id="paint_54cb7df1f0"]
+resource_name = "#3f2918 r0.8"
+albedo_color = Color(0.24705882, 0.16078432, 0.09411765, 1)
+roughness = 0.8
 
-[sub_resource type="StandardMaterial3D" id="paint_c263cb0b0a"]
-resource_name = "#7a5230 r0.7"
-albedo_color = Color(0.47843137, 0.32156864, 0.1882353, 1)
-roughness = 0.7
+[sub_resource type="StandardMaterial3D" id="paint_d1edef19f4"]
+resource_name = "#5f3f26 r0.75"
+albedo_color = Color(0.37254903, 0.24705882, 0.14901961, 1)
+roughness = 0.75
 
 [sub_resource type="StandardMaterial3D" id="paint_6e7beb57ee"]
 resource_name = "#b08a45 r0.34 m0.85"
@@ -65,7 +65,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_4fec5e514f"),
+"material": SubResource("paint_54cb7df1f0"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -76,7 +76,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 288,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYAeAB5AHoAeQB7AHoAfAB9AH4AfQB/AH4AgACBAIIAgQCDAIIAhACFAIYAhQCHAIYAiACJAIoAiQCLAIoAjACNAI4AjQCPAI4AkACRAJIAkQCTAJIAlACVAJYAlQCXAJYAmACZAJoAmQCbAJoAnACdAJ4AnQCfAJ4AoAChAKIAoQCjAKIApAClAKYApQCnAKYAqACpAKoAqQCrAKoArACtAK4ArQCvAK4AsACxALIAsQCzALIAtAC1ALYAtQC3ALYAuAC5ALoAuQC7ALoAvAC9AL4AvQC/AL4A"),
-"material": SubResource("paint_c263cb0b0a"),
+"material": SubResource("paint_d1edef19f4"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 192,

@@ -1,13 +1,13 @@
 [gd_scene format=4]
-; built from b5190e5be61aa3c8a8f95ba9e2b466cc as 1d0e3373218bb64dd20ec355b28f7c0f
+; built from 30bb1f45cce9af70c3b7c65a6cfe30e8 as 9a6ce5514fabb106b557d861fb7ccde5
 
-[ext_resource type="Material" path="res://art/materials/rest_wood_loose.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/deep_wood.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
 
-[sub_resource type="StandardMaterial3D" id="paint_4fec5e514f"]
-resource_name = "#4d311c r0.75"
-albedo_color = Color(0.3019608, 0.19215687, 0.10980392, 1)
-roughness = 0.75
+[sub_resource type="StandardMaterial3D" id="paint_54cb7df1f0"]
+resource_name = "#3f2918 r0.8"
+albedo_color = Color(0.24705882, 0.16078432, 0.09411765, 1)
+roughness = 0.8
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(38, 38)
@@ -28,7 +28,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 288,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAQAEAAUAAQAFAAIABgAHAAgABgAIAAkACgALAAwACgAMAA0ADgAPABAADgAQABEADwASABMADwATABAAFAAVABYAFAAXABUAFAAYABcAFAAZABgAFAAaABkAFAAWABoAGwAcAB0AGwAdAB4AGwAeAB8AGwAfACAAGwAgACEAGwAhABwAIgAjACQAIgAkACUAJgAnACgAJgAoACkAJwAqACsAJwArACgALAAtAC4ALAAuAC8AMAAxADIAMAAyADMAMQA0ADUAMQA1ADIANgA3ADgANgA5ADcANgA6ADkANgA7ADoANgA8ADsANgA4ADwAPQA+AD8APQA/AEAAPQBAAEEAPQBBAEIAPQBCAEMAPQBDAD4ARABFAEYARABGAEcASABJAEoASABKAEsASQBMAE0ASQBNAEoATgBPAFAATgBQAFEAUgBTAFQAUgBUAFUAUwBWAFcAUwBXAFQAWABZAFoAWABbAFkAWABcAFsAWABdAFwAWABeAF0AWABaAF4AXwBgAGEAXwBhAGIAXwBiAGMAXwBjAGQAXwBkAGUAXwBlAGAAZgBnAGgAZgBoAGkAagBrAGwAagBsAG0AawBuAG8AawBvAGwAcABxAHIAcAByAHMAcQB0AHUAcQB1AHIAdgB3AHgAdgB4AHkAegB7AHwAegB9AHsAegB+AH0AegB/AH4AegCAAH8AegB8AIAAgQCCAIMAgQCDAIQAgQCEAIUAgQCFAIYAgQCGAIcAgQCHAIIA"),
-"material": SubResource("paint_4fec5e514f"),
+"material": SubResource("paint_54cb7df1f0"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 136,

@@ -1,7 +1,7 @@
 [gd_scene format=4]
-; built from 5fb2a9a5dd72be030b5156ce60a9079a as 3f6e4b231666afdd04f192343ebdee65
+; built from c908a9073706d18896f2a3ab6ff79698 as dc46748c711ca46d38b57a6062e0b366
 
-[ext_resource type="Material" path="res://art/materials/rest_wood.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/deep_wood.tres" id="ext_1"]
 
 [sub_resource type="StandardMaterial3D" id="paint_1ab1e2e69b"]
 resource_name = "#5a1c22 r0.6"

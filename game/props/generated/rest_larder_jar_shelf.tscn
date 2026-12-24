@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 66f15b8f42f8bb96a42ce9c6f44e0e5e as 58dcde105bef8cc3237a08cd688fc279
+; built from 2fc58f45062cafc323bac009e5785997 as dabb80154378b0e160480eb09be0ae96
 
 [ext_resource type="Material" path="res://art/materials/rest_wood_loose.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/restaurant/larder/jars.gd" id="ext_2"]
@@ -37,7 +37,7 @@ _surfaces = [{
 }]
 
 [sub_resource type="BoxShape3D" id="box_2"]
-size = Vector3(1.6, 0.75, 0.24)
+size = Vector3(1.6, 0.035, 0.24)
 
 [node name="RestLarderJarShelf" type="StaticBody3D" unique_id=1662157595]
 script = ExtResource("ext_2")
@@ -46,5 +46,9 @@ script = ExtResource("ext_2")
 mesh = SubResource("box_1")
 
 [node name="Box9Shape" type="CollisionShape3D" parent="." unique_id=956209525]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.555, -0.01)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2175001, -0.01)
+shape = SubResource("box_2")
+
+[node name="Box10Shape" type="CollisionShape3D" parent="." unique_id=501410333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6075001, -0.01)
 shape = SubResource("box_2")

@@ -1,13 +1,13 @@
 [gd_scene format=4]
-; built from 89d3d5342966e10618c101c984b5949a as 2b213688f13d32aab3461b1fd5223ab4
+; built from 6adebcabc956c0a5f61d562d6dbe72d1 as 731a479720adcb8cea554d79fb1f7c19
 
-[ext_resource type="Material" path="res://art/materials/rest_wood.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/deep_wood.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/restaurant/cellar/bin.gd" id="ext_2"]
 
-[sub_resource type="StandardMaterial3D" id="paint_4fec5e514f"]
-resource_name = "#4d311c r0.75"
-albedo_color = Color(0.3019608, 0.19215687, 0.10980392, 1)
-roughness = 0.75
+[sub_resource type="StandardMaterial3D" id="paint_54cb7df1f0"]
+resource_name = "#3f2918 r0.8"
+albedo_color = Color(0.24705882, 0.16078432, 0.09411765, 1)
+roughness = 0.8
 
 [sub_resource type="StandardMaterial3D" id="paint_33f7f6fb89"]
 resource_name = "#171310 r1"
@@ -21,7 +21,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_4fec5e514f"),
+"material": SubResource("paint_54cb7df1f0"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
