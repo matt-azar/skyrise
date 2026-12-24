@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 90877d3dbee918e1bc1910fb331a8671 as 907b2cb8c54d6f71038f7a318951e52c
+
+[ext_resource type="Script" path="res://game/props/moby/chase_boat.gd" id="ext_1"]
+
+[node name="MobyChaseBoat" type="StaticBody3D" unique_id=846460885]
+script = ExtResource("ext_1")

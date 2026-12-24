@@ -170,7 +170,7 @@ void fragment() {
 		vec2 q = vec2(to.x * c - to.y * s, to.x * s + to.y * c);
 		float along = q.y / 3.55;
 		if (abs(along) < 1.0) {
-			float wide = 0.90 * pow(1.0 - pow(abs(along), 2.3), 0.78) * hull.w;
+			float wide = 0.975 * pow(1.0 - pow(abs(along), 2.35), 0.72) * hull.w;
 			if (abs(q.x) < wide) {
 				discard;
 			}
@@ -231,7 +231,7 @@ void fragment() {
 	float hot = max(dot(n, half_way), 0.0);
 	c += sun_color * sun_glow * (pow(hot, 500.0) * 3.2 + pow(hot, 70.0) * 0.07) * shade;
 	// Foam
-	float f = foam_here + wash;
+	float f = min(foam_here + wash, 0.88 + 0.2 * wash);
 	float lace = a.r * 0.62 + b.r * 0.38;
 	float white_ = smoothstep(1.0 - f * 0.92, 1.28 - f * 0.55, lace + 0.28) * step(0.02, f);
 	vec3 lit = foam_color * (0.62 + 0.42 * max(dot(n, sun_way), 0.0)) * mix(0.8, 1.0, shade);

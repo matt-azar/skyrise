@@ -702,4 +702,6 @@ func _fly_pilot() -> void:
 	tiller = 0.0
 	if rowing and _stroke > 0.96 and not pressed and zeal < 0.95:
 		pull()
+	if rowing:
+		tiller = clampf(off_course(him) * 2.0, -1.0, 1.0)
 	days[day].pilot(t)

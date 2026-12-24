@@ -50,6 +50,10 @@ func _ready() -> void:
 			if view.get("use", false):
 				station.use(game.player)
 				await get_tree().create_timer(1.5).timeout
+			if view.has("call"): # A method of the station's prop and its arguments, to go to a moment.
+				station.get_parent().callv(view.call[0], (view.call as Array).slice(1))
+				var look: Array = view.get("look", [0, 0]) # Degrees to the right and up
+				station.view.rotation_degrees += Vector3(look[1], -look[0], 0)
 			camera.global_transform = station.view.global_transform
 		await _frames(SETTLE_FRAMES)
 		await RenderingServer.frame_post_draw

@@ -132,7 +132,10 @@ func run_head_on(delta: float) -> void:
 	elif absf(_dodge) < 0.3 and h.t > 3.0:
 		_dodge = move_toward(_dodge, 1.0 if _dodge >= 0.0 else -1.0, delta * 0.7)
 	h.speed = move_toward(h.speed, 3.6, delta * 2.0)
-	h.turn = -_dodge * 0.42
+	# She faces him first, then slides out of his way.
+	var faces := 1.0 - smoothstep(3.0, 4.2, h.t)
+	h.turn = lerpf(h.turn, -clampf(h.off_course(h.him) * 1.2, -0.7, 0.7) * faces - _dodge * 0.20 * (1.0 - faces), 1.0 - exp(-4.0 * delta))
+	h.at += h.right() * _dodge * delta * 1.5 * (1.0 - faces)
 	# The water he pushes before him carries the boat aside: "but by a plank's breadth".
 	var gap := to.dot(h.his_right())
 	if to.length() < 17.0 and absf(gap) < 5.2:
@@ -171,14 +174,14 @@ func run_stand(delta: float) -> void:
 
 func enter_dart() -> void:
 	_passes += 1
-	# He goes across her bow, a long dart away.
-	var out := 12.5 - 1.6 * _passes
+	# He crosses slantwise before her bow, a long dart away, and nearer each time.
 	var side := 1.0 if _passes % 2 == 1 else -1.0
-	h.him = h.at + h.ahead() * out + h.right() * 34.0 * side
+	h.him = h.at + h.ahead() * (27.5 - 1.8 * _passes) + h.right() * 16.0 * side
 	h.him.y = -1.2
-	h.him_yaw = h.yaw + PI / 2.0 * side
+	var way := h.right() * -0.76 * side - h.ahead() * 0.65
+	h.him_yaw = atan2(-way.x, -way.z)
 	h.him_speed = 4.2
-	h.hint("Hold Space to raise the iron.   Let go to dart it at him.")
+	h.hint("He comes from the %s. Hold Space to raise the iron, let go to dart it." % ("right" if side > 0.0 else "left"))
 
 
 func run_dart(delta: float) -> void:

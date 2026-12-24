@@ -388,6 +388,14 @@ def moby_chase_climb():
     save("moby_chase_climb", x, 0.55)
 
 
+def moby_chase_chalk():
+    x = silence(0.9)
+    for at, d in ((0.0, 0.16), (0.24, 0.10), (0.40, 0.22), (0.68, 0.06)):
+        q = shape(N(d, 1800, 6500) * (0.6 + 0.4 * np.sin(2 * np.pi * 95 * times(d))), 0.01, 0.03)
+        x += mix(0.9, (at, decay(N(0.03, 700, 4000), 0.008, 0.0005), 0.6), (at, q, 0.5))
+    save("moby_chase_chalk", x, 0.3)
+
+
 def moby_chase_bell_far():
     x = mix(6.0, (0, ring(470, BELL, 3.5), 0.8), (0.42, ring(470, BELL, 3.5), 0.65), (1.7, ring(470, BELL, 4), 0.7), (2.12, ring(470, BELL, 3.8), 0.5))
     save("moby_chase_bell_far", room(band(x, 200, 2200), 2.0, 0.5, 1500), 0.35)
