@@ -209,7 +209,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 ## Checking
 
-- Run `scripts/test NAME` for what you are working on, and `scripts/test --changed` before landing. That runs what your changes can break, and everything when something shared changed. All of it takes about 7 minutes on 4 cores. The tests do real walking, riding, saving and reachability of every room.
+- Run `scripts/test NAME` for what you are working on, and `scripts/test --changed` before landing. That runs what your changes can break, and everything when something shared changed. All of it takes about 10 minutes on 4 cores. The tests do real walking, riding, saving and reachability of every room.
 - Tests run on a fast clock, many in one game. One that depends on real time needs `# At real speed: why.` above its `func`.
 - A test that visits every floor should return its floors from `parts()`, as `tests/test_building.gd` does, so that they run side by side.
 - For anything visible, run `scripts/shots` and look at the pictures.

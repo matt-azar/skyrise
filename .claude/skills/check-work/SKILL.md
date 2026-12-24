@@ -40,7 +40,7 @@ Fix the cause. Never loosen or skip a test to make it pass.
 
 ## Writing a test
 
-Files are `tests/test_<floor>_<area>.gd`. They extend `TestSuite` (`tests/test_suite.gd`), and every `test_` method runs in a game of its own.
+Files are `tests/test_<floor>_<area>.gd`. If a floor's files and tests go by another name than its id, add that name to `OTHER_NAMES` in `tools/changed_tests.py`, or `--changed` can miss them. They extend `TestSuite` (`tests/test_suite.gd`), and every `test_` method runs in a game of its own.
 
 ```gdscript
 extends TestSuite

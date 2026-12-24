@@ -17,7 +17,7 @@ Run this once, in the background, while you read the code. The first import take
 
 | Job | In the cloud |
 |---|---|
-| `scripts/test` | The whole suite takes about 7 minutes on 4 cores. Test by name while you work, and run `scripts/test --changed >/tmp/test.log 2>&1` in the background before you push |
+| `scripts/test` | The whole suite takes about 10 minutes on 4 cores. Test by name while you work, and run `scripts/test --changed >/tmp/test.log 2>&1` in the background before you push |
 | `scripts/shots` | Needs sway and a graphics card. Use `.claude/skills/cloud/picture.sh TEXT` instead |
 | `scripts/bake`, `scripts/bench` | Not possible. Leave them for dellpc and say so when you finish |
 | `scripts/notes` | Usually can't reach the private notes, and then says "No open notes." even when there are some. See the `dev-notes` skill |

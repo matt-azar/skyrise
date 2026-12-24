@@ -13,6 +13,7 @@ import subprocess
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # What a floor's files and tests are called when it isn't the floor's own id.
 OTHER_NAMES = {
+    "amusement_park": ["pier"],
     "lobby": ["mezzanine"],
     "office": ["kitchen", "computers", "office_machines"],
     "mall": ["food_court", "food"],
@@ -67,6 +68,9 @@ def main() -> None:
             texts.add(pathlib.PurePosixPath(path).stem + ".")
         elif floor is None:
             print("everything")
+            return
+        elif not any(list((ROOT / "tests").glob(f"test_{name}*.gd")) for name, of in names.items() if of == floor):
+            print("everything") # Its tests go by a name that isn't in OTHER_NAMES.
             return
         else:
             texts |= {f"_{name}" for name, of in names.items() if of == floor}
