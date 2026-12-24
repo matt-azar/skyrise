@@ -134,8 +134,8 @@ def hearth():
     for wide, deep, yaw in ((1.6, 0.88, 0), (0.88, 1.6, 90), (1.6, 0.88, 180), (0.88, 1.6, -90)):
         lean = math.atan2(deep / 2 - 0.15, tall)
         a = math.radians(yaw)
-        out = deep / 2 - 0.006
-        parts.append(prism([[-wide / 2, 0], [wide / 2, 0], [0.15, tall / math.cos(lean)], [-0.15, tall / math.cos(lean)]], 0.012, out * math.sin(a), 1.86, mid + out * math.cos(a), IRON, turn=[-math.degrees(lean), yaw, 0]))
+        out, slant = (deep / 2 + 0.15) / 2 - 0.006, tall / math.cos(lean) # A shape turns about its middle.
+        parts.append(prism([[-wide / 2, 0], [wide / 2, 0], [0.15, slant], [-0.15, slant]], 0.012, out * math.sin(a), 1.86 + tall / 2 - slant / 2, mid + out * math.cos(a), IRON, turn=[-math.degrees(lean), yaw, 0]))
     parts += [b(1.66, 0.07, 0.98, 0, 1.8, -0.02, IRON), cyl(0.3, 1.3, 0, 2.62, -0.06, IRON), hoop(0.165, 0.05, 0, 3.1, -0.06), bar([-0.74, 0.86, 0.4], [-0.74, 1.82, 0.4], 0.035, IRON), bar([0.74, 0.86, 0.4], [0.74, 1.82, 0.4], 0.035, IRON),
               cyl(0.018, 1.5, 0, 1.02, 0.455, IRON, turn=[0, 0, 90])] # A rail for tongs along the front
     for i, x in enumerate((-0.6, -0.48, -0.36, 0.42, 0.54)):
