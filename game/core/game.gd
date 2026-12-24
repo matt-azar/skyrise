@@ -75,7 +75,10 @@ func quit(code := 0) -> void:
 			+ find_children("*", "AudioStreamPlayer3D", true, false):
 		sound.call(&"stop")
 	await get_tree().create_timer(0.1).timeout
-	RenderingServer.render_loop_enabled = false # Drawing and new props ask for shaders.
+	# Drawing and new props ask for shaders. Frames must go on, or the last work for
+	# the card piles up and can crash the driver.
+	get_viewport().disable_3d = true
+	floors.hide()
 	await floors.halt()
 	# The queue is served in order, so all that was in it has begun once this is done.
 	var last := WorkerThreadPool.add_task(func() -> void: pass)
