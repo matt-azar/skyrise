@@ -539,7 +539,19 @@
     { "name": "hotel_arrive", "level": 22, "at": [0, 1.67, 2.4], "yaw": 180, "pitch": 6 },
     { "name": "hotel_stairs", "level": 22, "at": [-6, 1.67, 13.6], "yaw": -35, "pitch": 22 },
     { "name": "hotel_down", "level": 25, "at": [0, 1.67, 5.9], "yaw": 180, "pitch": -45 },
-    { "name": "hotel_gallery", "level": 24, "at": [-8.5, 1.67, 13.5], "yaw": -35, "pitch": -8 }
+    { "name": "hotel_gallery", "level": 24, "at": [-8.5, 1.67, 13.5], "yaw": -35, "pitch": -8 },
+    { "name": "white_room_passage", "level": 21, "at": [0, 1.67, 2.2], "yaw": 180, "pitch": 0 },
+    { "name": "white_room_suite", "level": 21, "at": [2.4, 1.67, 9], "yaw": 270, "pitch": -6 },
+    { "name": "white_room_suite_back", "level": 21, "at": [16.6, 1.67, 4.2], "yaw": 135, "pitch": -8 },
+    { "name": "white_room_bed", "level": 21, "at": [12.0, 1.67, 8.0], "yaw": 188, "pitch": -10 },
+    { "name": "white_room_bathroom", "level": 21, "at": [8.6, 1.67, 2.6], "yaw": 300, "pitch": -8 },
+    { "name": "white_room_gallery", "level": 21, "at": [18.9, 1.67, 12.5], "yaw": 25, "pitch": -4 },
+    { "name": "white_room_stores", "level": 21, "at": [9, 1.67, -6], "yaw": 310, "pitch": -6 },
+    { "name": "white_room_drawing_office", "level": 21, "at": [6.8, 1.67, -6], "yaw": 60, "pitch": -6 },
+    { "name": "white_room_dark", "level": 21, "at": [-12.5, 1.67, -11], "yaw": 60, "pitch": -2 },
+    { "name": "white_room_attempt_three", "level": 21, "at": [-18.8, 1.67, -9], "yaw": 215, "pitch": 5 },
+    { "name": "white_room_attempt_two", "level": 21, "at": [-12, 1.67, 14], "yaw": 30, "pitch": 0 },
+    { "name": "white_room_attempt_one", "level": 21, "at": [-2.4, 1.67, 14], "yaw": 40, "pitch": -6 }
   ],
   "routes": [
     {"name": "hotel", "level": 22, "seconds": 16, "path": [[0, 1.67, 2.4, 180], [-5, 1.67, 7, 150], [-12, 1.67, 5.2, 120], [-13, 1.67, 9, 330], [-5, 1.67, 5.2, 270], [12, 1.67, 5.2, 230], [8.5, 1.67, 13, 60], [-8.5, 5.67, 12, 320], [-9, 5.67, -6, 300], [7, 5.67, -8, 80]]},

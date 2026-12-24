@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/white_room_light.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(151, 142)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1.1999999, 0.03, 13.599999)
+
+[node name="WrLightCeiling" type="StaticBody3D" unique_id=1662058032]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+mesh = SubResource("box_1")

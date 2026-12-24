@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/white_room_light.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(48, 125)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.03, 3.75, 4.45)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(81, 158)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.03, 3.75, 7.7)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(16, 50)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.03, 1.61, 1.1999999)
+
+[node name="WrLightWest" type="StaticBody3D" unique_id=1680113432]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.875, 3.675)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.875, 10.95)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9450002, 6.5)
+mesh = SubResource("box_3")
