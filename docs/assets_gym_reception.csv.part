@@ -1,0 +1,3 @@
+art/sounds/gym_reception_*.ogg,Sounds of the athletic club's lobby made by tools/audio/gym_reception.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_gym_reception_*.ogg,"Blender, brushes and two lounge tunes made by tools/audio/gym_reception.py",Made for Skyrise,Skyrise,Own work
+art/textures/gym_reception/,Letters of the record board drawn by tools/gym/reception_flaps.py,Made for Skyrise,Skyrise,Own work

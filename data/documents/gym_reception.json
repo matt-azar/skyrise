@@ -1,0 +1,21 @@
+{
+  "tab": {"name": "tab", "style": "note", "size": [0.11, 0.17], "paper": "f4ecc8", "pages": [
+    [{"title": "TABS", "points": 74}, {"hand": "Marrow   2 warm-ups, paid", "points": 46}, {"hand": "Kehoe   raw eggs. No. Paid.", "points": 46}, {"hand": "Wexler   1 water, 9 hours", "points": 46}, {"line": true},
+     {"hand": "Ivy   1 orange, no ice", "points": 46}, {"hand": "Ivy   1 orange, no ice", "points": 46}, {"hand": "Ivy   1 orange, no ice", "points": 46}, {"hand": "and so on, over the page", "points": 40}],
+    [{"title": "IVY", "points": 74}, {"hand": "63 oranges, $15.75", "points": 54}, {"hand": "She leaves the glass washed and turned over. I have never had the heart to ask.", "points": 48}, {"hand": "She did say one more and she would settle up.", "points": 48}, {"hand": "N.F.", "points": 48}]]},
+  "newspaper": {"name": "newspaper", "style": "newspaper", "size": [0.3, 0.42], "pages": [
+    [{"title": "The Evening Lapwing", "points": 66, "center": true}, {"small": "The members' own newspaper. Free. Thursday, December 5, 1974", "center": true}, {"line": true},
+     {"title": "RECORD BOARD ARRIVES, WORKS", "points": 42}, {"text": "The new board was switched on Monday by Mr. Bell. It has 585 letters, all of which turn. Members gathered to watch it spell REKORD. It has since been corrected."}, {"text": "The board takes results from every part of the club. Nobody at the desk is quite sure how."}, {"line": true},
+     {"title": "POOL TO STAY WET", "points": 38}, {"text": "The committee has voted, five to one, to keep the water in the pool all winter. Mr. Kehoe asked that his vote be recorded."}, {"line": true},
+     {"title": "WEATHER", "points": 34}, {"text": "Indoors: 72 degrees. Outdoors: visible from the lounge."}],
+    [{"title": "NOTICES", "points": 46}, {"line": true}, {"text": "TUESDAY JUDO is now Thursday judo. Thursday judo is full."}, {"text": "LOST PROPERTY now holds eleven left socks. If you are one leg cold, please call at the desk."}, {"text": "CHESS in the steam room is discontinued. The board warped."}, {"text": "RUNNERS are reminded that a lap is 132 meters and that shouting \"track\" is only polite if there is somebody there."}, {"line": true},
+     {"title": "PERSONAL", "points": 34}, {"text": "To whoever finishes my crossword: thank you. Please leave me one."}, {"small": "Printed on the seventh floor. No refunds."}]]},
+  "classes": {"name": "class times", "style": "plain", "size": [0.3, 0.42], "paper": "f7f3e8", "ink": "1c2b4a", "accent": "e4572e", "pages": [
+    [{"title": "THIS WEEK", "points": 88}, {"line": true}, {"columns": [["MON", "Rhythm and Tone", "6:30"], ["TUE", "Trampoline for the Tall", "7:00"], ["WED", "Rope with Rooster", "6:00"], ["THU", "Judo", "7:30"], ["THU", "Quiet Lengths", "10:00"], ["FRI", "Steam and Sympathy", "5:45"], ["SAT", "Little Lapwings", "9:00"], ["SUN", "Lie Down Flat", "all day"]]}, {"gap": 20}, {"text": "Bring a towel. Bring a friend. Take both home again."}]]},
+  "lost_watch": {"name": "notice", "style": "note", "size": [0.19, 0.2], "paper": "cfe3f0", "ink": "1c2b4a", "pages": [
+    [{"title": "LOST", "points": 96}, {"hand": "One gold watch, by the pool.", "points": 60}, {"hand": "Runs a minute slow. So do I.", "points": 60}, {"hand": "P. Wexler, in the lounge", "points": 52}]]},
+  "partner": {"name": "notice", "style": "note", "size": [0.19, 0.2], "paper": "f4ecc8", "ink": "1c2b4a", "pages": [
+    [{"title": "RUNNING PARTNER WANTED", "points": 62}, {"hand": "Nights. Any speed.", "points": 62}, {"hand": "I know the way. You will hear me.", "points": 58}, {"hand": "Take a number.", "points": 50}]]},
+  "lessons": {"name": "notice", "style": "note", "size": [0.19, 0.2], "paper": "f3c9b4", "ink": "1c2b4a", "accent": "1f57b8", "pages": [
+    [{"title": "TUBA LESSONS", "points": 78}, {"hand": "It is all breathing. Ask Nadia. Not near the baths, please.", "points": 58}]]}
+}
