@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="paint_6907b8e59d"]
+resource_name = "#6b4727 r0.55"
+albedo_color = Color(0.41960785, 0.2784314, 0.15294118, 1)
+roughness = 0.55
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(17, 15)
+material = SubResource("paint_6907b8e59d")
+add_uv2 = true
+top_radius = 0.25
+bottom_radius = 0.25
+height = 0.6
+radial_segments = 32
+rings = 0
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.5, 0.6, 0.5)
+
+[node name="FreightDrumSide" type="StaticBody3D" unique_id=515190042]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("box_2")

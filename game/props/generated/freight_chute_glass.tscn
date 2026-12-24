@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="paint_47d01e862a"]
+resource_name = "#b8ccc4 r0.05 a0.14"
+transparency = 1
+albedo_color = Color(0.72156864, 0.8, 0.76862746, 0.14)
+roughness = 0.05
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(6, 74)
+material = SubResource("paint_47d01e862a")
+add_uv2 = true
+size = Vector3(0.29, 3.3, 0.007999999)
+
+[node name="FreightChuteGlass" type="StaticBody3D" unique_id=1379894576]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.73, 0.14)
+mesh = SubResource("box_1")

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/freight/crowbar.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_3c2519b427"]
+resource_name = "#8f2f22 r0.5"
+albedo_color = Color(0.56078434, 0.18431373, 0.13333334, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(11, 16)
+material = SubResource("paint_3c2519b427")
+add_uv2 = true
+size = Vector3(0.7, 0.16, 0.012)
+
+[node name="FreightCrowbar" type="StaticBody3D" unique_id=1515640045]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("box_1")

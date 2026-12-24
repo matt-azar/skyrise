@@ -1,0 +1,33 @@
+[gd_scene format=4]
+
+[sub_resource type="StandardMaterial3D" id="paint_82343cb129"]
+resource_name = "#b0402e r0.45"
+albedo_color = Color(0.6901961, 0.2509804, 0.18039216, 1)
+roughness = 0.45
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(46, 38)
+_surfaces = [{
+"aabb": AABB(-0.153, 0, -0.11, 0.306, 1.7, 0.22),
+"attribute_data": PackedByteArray("FrJQP5TXED9DFjI8lNcQP0MWMjzKa6g+FrJQP8prqD5DFjI8AACAPhayUD82lFc8FrJQPwAAgD5DFjI8NpRXPC1kYT/Ka6g+pzd9P5TXED8tZGE/lNcQP6c3fT/Ka6g+FrJQP3kNJT9DFjI8orxGP0MWMjx5DSU/FrJQP6K8Rj8tZGE/NpRXPKc3fT8AAIA+LWRhPwAAgD6nN30/NpRXPBayUD+H8lo/QxYyPK+hfD9DFjI8h/JaPxayUD+voXw/"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABQAEAAcACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("paint_82343cb129"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("CKwcvpqZ2T+uR+G9CKwcvgAAAACuR+G9CKwcPgAAAACuR+G9CKwcPpqZ2T+uR+G9CKwcvpqZ2T+uR+E9CKwcPgAAAACuR+E9CKwcvgAAAACuR+E9CKwcPpqZ2T+uR+E9CKwcvgAAAACuR+G9CKwcPgAAAACuR+E9CKwcPgAAAACuR+G9CKwcvgAAAACuR+E9CKwcPgAAAACuR+G9CKwcPpqZ2T+uR+E9CKwcPpqZ2T+uR+G9CKwcPgAAAACuR+E9CKwcPpqZ2T+uR+G9CKwcvpqZ2T+uR+E9CKwcvpqZ2T+uR+G9CKwcPpqZ2T+uR+E9CKwcvpqZ2T+uR+G9CKwcvgAAAACuR+E9CKwcvgAAAACuR+G9CKwcvpqZ2T+uR+E9//////9/AID//////38AgP//////fwCA//////9/AID/f/9/AIAAgP9//38AgACA/3//fwCAAID/f/9/AIAAgACAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+///8AgACA/7///wCAAID/v///AIAAgP+///8AgACA/78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwAAAID/f/+/AAAAgP9//78AAACA/3//vwAAAID/f/+/")
+}]
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.9, 1.6, 0.22)
+
+[node name="FreightLetterI" type="StaticBody3D" unique_id=1898498998]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("box_2")

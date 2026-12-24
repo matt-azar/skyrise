@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="paint_82d00931f3"]
+resource_name = "#7a5a34 r0.5 m0.3"
+albedo_color = Color(0.47843137, 0.3529412, 0.20392157, 1)
+metallic = 0.3
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(14, 45)
+material = SubResource("paint_82d00931f3")
+add_uv2 = true
+size = Vector3(0.97999996, 1.5, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="paint_d06a57f027"]
+resource_name = "#aab4b2 r0.04 m1"
+albedo_color = Color(0.6666667, 0.7058824, 0.69803923, 1)
+metallic = 1.0
+roughness = 0.04
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(12, 41)
+material = SubResource("paint_d06a57f027")
+add_uv2 = true
+size = Vector3(0.84, 1.36, 0.035)
+
+[node name="FreightOversizeMirror" type="StaticBody3D" unique_id=1068079215]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("box_2")

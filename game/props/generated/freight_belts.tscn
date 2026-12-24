@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/freight/belts.gd" id="ext_1"]
+
+[node name="FreightBelts" type="StaticBody3D" unique_id=202849015]
+script = ExtResource("ext_1")
