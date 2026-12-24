@@ -99,7 +99,7 @@ func _make_lamp() -> void:
 		box(Vector3(0.16, 0.07, 0.03), Vector3(0, 0.37, -0.12 + i * 0.1), paint, _head)
 	for side: float in [-1.0, 1.0]:
 		cylinder(0.05, 0.09, Vector3(side * 0.4, 0, 0), "hotel_brass", _head).rotation.z = PI / 2.0
-	_lens = part(Shapes.lathe(PackedVector2Array([Vector2(0, 0.03), Vector2(0.2, 0.02), Vector2(0.35, 0)]), null), Vector3(0, 0, -0.33), _head)
+	_lens = part(Shapes.lathe(PackedVector2Array([Vector2(0.35, 0), Vector2(0.2, 0.02), Vector2(0, 0.03)]), null), Vector3(0, 0, -0.33), _head)
 	_lens.rotation.x = -PI / 2.0
 	for i: int in 5: # The shutter's slats, on edge until it shuts.
 		var slat := box(Vector3(0.68 * sin(acos(clampf((i - 2) * 0.36, -1.0, 1.0))), 0.13, 0.008), Vector3(0, (i - 2) * 0.13, -0.385), "#2a322f r0.5 m0.3", _head)
