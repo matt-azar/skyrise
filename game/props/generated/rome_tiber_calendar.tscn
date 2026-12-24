@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2114d4081510ac8dbdfea4739caa2134 as 1c7c67ad9d9df5e95324bd74ee0345e8
+
+[ext_resource type="Script" path="res://game/props/rome/tiber_calendar.gd" id="ext_1"]
+
+[node name="RomeTiberCalendar" type="StaticBody3D" unique_id=1992021559]
+script = ExtResource("ext_1")

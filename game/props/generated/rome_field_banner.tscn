@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f0ccf9a8a0dd23b1191164f44d42bf40 as c1d05121c612a4ccdb8176faa1810ad1
+
+[ext_resource type="Script" path="res://game/props/rome/field_banner.gd" id="ext_1"]
+
+[node name="RomeFieldBanner" type="StaticBody3D" unique_id=136160929]
+script = ExtResource("ext_1")

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 629caf769eddf4c5b92b5ab9c6a86ff7 as 02e6d23835e8763442efa145cee55384
+
+[ext_resource type="Script" path="res://game/props/rome/camp_guard.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.6, 1.8, 0.4)
+
+[node name="RomeCampGuard" type="StaticBody3D" unique_id=1180894811]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("box_1")

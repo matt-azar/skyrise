@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e586e48f515f71829f2c0695cad38e61 as 55ab0e1d15f2821dab135f7f292ff969
+
+[ext_resource type="Script" path="res://game/props/rome/street_knocker.gd" id="ext_1"]
+
+[node name="RomeStreetKnocker" type="StaticBody3D" unique_id=1304250827]
+script = ExtResource("ext_1")

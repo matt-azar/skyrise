@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 283244d9fb06a8694210593cff2624ff as 649815e6aebc6f1ff673149fa1b354e9
+
+[ext_resource type="Script" path="res://game/props/raised_letters.gd" id="ext_1"]
+
+[node name="RomeLetters" type="StaticBody3D" unique_id=1793360810]
+script = ExtResource("ext_1")

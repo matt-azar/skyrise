@@ -1,0 +1,34 @@
+[gd_scene format=3]
+; built from 82be7af3e4f624376d2d9e5034343253 as 3c4bcfd86033cad69ed0ce2f7899e33f
+
+[ext_resource type="Material" path="res://art/materials/rome_blocks.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/rome_marble_carved.tres" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(55, 73)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.16, 0.85999995, 5)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.16, 0.85999995, 5)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(55, 57)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.19999999, 0.06, 5)
+
+[node name="RomeTiberSide" type="StaticBody3D" unique_id=2135125058]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.23000002, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.23000002, 0)
+shape = SubResource("box_3")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+mesh = SubResource("box_2")

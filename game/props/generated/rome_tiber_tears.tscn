@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c090c5fd3ee56fe18c6ec9c0e8de701b as 48913f86a54e8de1b1963b06e666a06b
+
+[ext_resource type="Script" path="res://game/props/rome/tiber_tears.gd" id="ext_1"]
+
+[node name="RomeTiberTears" type="StaticBody3D" unique_id=1740689628]
+script = ExtResource("ext_1")

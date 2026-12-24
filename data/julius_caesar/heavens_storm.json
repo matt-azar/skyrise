@@ -1,0 +1,15 @@
+{
+ "title": "The Storm, for Act I, Scene III",
+ "long": 88.0,
+ "said": [
+  [0.6, "prompt_ready", ""], [8.5, "casca_moved", "CASCA"], [15.5, "casca_never", "CASCA"], [24.0, "casca_night", "CASCA"], [28.0, "cassius_pleasing", "CASSIUS"],
+  [32.6, "casca_menace", "CASCA"], [36.3, "cassius_known", "CASSIUS"], [43.0, "cassius_flash", "CASSIUS"], [52.5, "casca_fear", "CASCA"],
+  [64.0, "cassius_name", "CASSIUS"], [72.6, "casca_caesar", "CASCA"]
+ ],
+ "cues": [
+  [6.0, "wind", "on"], [10.6, "run"], [14.0, "rain", "on"], [18.9, "sheet"], [19.8, "lightning"], [22.5, "wind", "off"], [26.6, "run"], [30.9, "sheet"], [34.9, "lightning"],
+  [39.4, "rain", "off"], [41.0, "wind", "on"], [44.2, "lightning"], [48.9, "lightning"], [50.4, "run"], [56.3, "run"], [59.2, "sheet"], [61.5, "rain", "on"],
+  [68.0, "run"], [69.0, "lightning"], [70.3, "sheet"], [75.9, "lightning"], [77.5, "run"], [78.6, "sheet"], [79.6, "lightning"], [80.6, "run"], [81.6, "sheet"], [82.6, "lightning"],
+  [84.5, "rain", "off"], [86.0, "wind", "off"]
+ ]
+}

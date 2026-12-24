@@ -1,0 +1,22 @@
+{
+  "lines": {
+    "cry_1": { "voice": "bf_isabella", "speed": 0.9, "effect": "far", "text": "“Help, ho! They murder Caesar!”", "say": "Help, ho! They murder Caesar!" },
+    "cry_2": { "voice": "bf_isabella", "speed": 0.95, "effect": "far", "text": "“Help, ho! They murder Caesar!”", "say": "Help! Ho! They murder Caesar!" },
+    "cry_3": { "voice": "bf_isabella", "speed": 1.05, "effect": "far", "text": "“Help, ho! They murder Caesar!”", "say": "Help, ho!! They murder... Caesar!" },
+    "thrice": { "voice": "bm_george", "text": "Thrice hath Calphurnia in her sleep cried out,\n“Help, ho! They murder Caesar!” Who’s within?", "say": "Thrice hath Cal-purnia in her sleep cried out: Help, ho! They murder Caesar! Who's within?" },
+    "fear": { "voice": "bf_isabella", "text": "Do not go forth today: call it my fear\nThat keeps you in the house, and not your own." },
+    "amiss": { "voice": "am_eric", "text": "This dream is all amiss interpreted:\nIt was a vision fair and fortunate." },
+    "expounded": { "voice": "bm_george", "text": "And this way have you well expounded it." },
+    "robe": { "voice": "bm_george", "text": "Give me my robe, for I will go." },
+    "valiant": { "voice": "bm_george", "text": "Cowards die many times before their deaths;\nThe valiant never taste of death but once." },
+    "go_forth": { "voice": "bm_george", "text": "Danger knows full well\nThat Caesar is more dangerous than he.", "say": "Danger knows full well, that Caesar is more dangerous than he." },
+    "stay_home": { "voice": "bm_george", "text": "And for thy humour, I will stay at home." },
+    "eight": { "voice": "bm_lewis", "text": "Caesar, ’tis strucken eight.", "say": "Caesar, 'tis strucken eight." },
+    "thanks": { "voice": "bm_george", "text": "I thank you for your pains and courtesy." },
+    "augurers": { "voice": "am_liam", "text": "They would not have you to stir forth today." },
+    "no_heart": { "voice": "am_liam", "text": "Plucking the entrails of an offering forth,\nThey could not find a heart within the beast." },
+    "friends": { "voice": "bm_george", "text": "Good friends, go in, and taste some wine with me;\nAnd we, like friends, will straightway go together." },
+    "aside": { "voice": "bm_lewis", "text": "That every like is not the same, O Caesar,\nThe heart of Brutus yearns to think upon." },
+    "deaf": { "voice": "bm_george", "text": "Come on my right hand, for this ear is deaf," }
+  }
+}

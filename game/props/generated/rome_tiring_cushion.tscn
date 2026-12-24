@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8d41808c6e20d34690dec06f3641e60f as 8f9feb5306f9c498a0338ce029e11fc9
+
+[ext_resource type="Script" path="res://game/props/rome/tiring_cushion.gd" id="ext_1"]
+
+[node name="RomeTiringCushion" type="StaticBody3D" unique_id=1420234061]
+script = ExtResource("ext_1")

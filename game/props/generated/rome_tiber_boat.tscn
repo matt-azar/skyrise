@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 78c0da17ec3a4a3cc54363b772b7fd2c as 744c3efa8e2070be3e26e9f0bb6192d5
+
+[ext_resource type="Script" path="res://game/props/rome/tiber_boat.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.1, 0.4, 2.7)
+
+[node name="RomeTiberBoat" type="StaticBody3D" unique_id=2134520579]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("box_1")

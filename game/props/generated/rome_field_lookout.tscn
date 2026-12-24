@@ -1,0 +1,35 @@
+[gd_scene format=3]
+; built from 30bd7c6f621bf9e18beefdb8ea2ac668 as a236557e155434427b21724b984a4b1e
+
+[ext_resource type="PackedScene" path="res://art/models/rock_moss_set_01/rock_moss_set_01.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/rome/field_lookout.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.7, 0.2, 0.7)
+
+[node name="RomeFieldLookout" type="StaticBody3D" unique_id=777105880]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.1, 0)
+shape = SubResource("box_1")
+
+[node name="RockMossSet011" parent="." unique_id=842579697 instance=ExtResource("ext_1")]
+transform = Transform3D(0.4698463, 0, 0.17101006, 0, 0.5, 0, -0.17101006, 0, 0.4698463, -0.8465, -0.1, 1.5104)
+
+[node name="rock_moss_set_01_rock01" parent="RockMossSet011" index="0" unique_id=995734509]
+visible = false
+
+[node name="rock_moss_set_01_rock02" parent="RockMossSet011" index="1" unique_id=995734510]
+visible = false
+
+[node name="rock_moss_set_01_rock04" parent="RockMossSet011" index="3" unique_id=995734512]
+visible = false
+
+[node name="rock_moss_set_01_rock05" parent="RockMossSet011" index="4" unique_id=995734513]
+visible = false
+
+[node name="rock_moss_set_01_rock06" parent="RockMossSet011" index="5" unique_id=995734514]
+visible = false
+
+[editable path="RockMossSet011"]

@@ -20,7 +20,8 @@
     "radio": "Halflight Radio",
     "greenhouse": "Conservatory",
     "amusement_park": "Amusement Park",
-    "haunted_house": "Haunted House"
+    "haunted_house": "Haunted House",
+    "julius_caesar": "Julius Caesar"
   },
   "stops": [
     { "level": -9, "label": "B9", "name": "The footings", "floor": "basement_deep" },
@@ -59,6 +60,10 @@
     { "level": 26, "label": "26", "name": "Vesper Mutual, 1986", "floor": "office80", "storey": 0 },
     { "level": 27, "label": "27", "name": "Records Archive", "floor": "office80", "storey": 1 },
     { "level": 30, "label": "30", "name": "Corporate office", "floor": "office" },
+    { "level": 31, "label": "31", "name": "Rome", "floor": "julius_caesar" },
+    { "level": 32, "label": "32", "name": "The Ides of March", "floor": "julius_caesar", "storey": 1 },
+    { "level": 33, "label": "33", "name": "Philippi", "floor": "julius_caesar", "storey": 2 },
+    { "level": 34, "label": "34", "name": "The Heavens", "floor": "julius_caesar", "storey": 3 },
     { "level": 35, "label": "35", "name": "Cloud Pier", "floor": "amusement_park" },
     { "level": 36, "label": "36", "name": "The Midway", "floor": "amusement_park", "storey": 1 },
     { "level": 37, "label": "37", "name": "Topsy-Turvy Deck", "floor": "amusement_park", "storey": 2 },

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ffdf3946cc2c35f20867aed12b853be7 as e0e807094b9266bfe0848a488bec2b77
+
+[ext_resource type="Script" path="res://game/props/rome/capitol_blades.gd" id="ext_1"]
+
+[node name="RomeCapitolBlades" type="StaticBody3D" unique_id=1989569886]
+script = ExtResource("ext_1")

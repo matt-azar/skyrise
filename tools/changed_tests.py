@@ -27,6 +27,7 @@ OTHER_NAMES = {
     "moby_dick": ["moby"],
     "theater": ["kinema", "trick", "feature"],
     "tv_studio": ["tv"],
+    "julius_caesar": ["rome"],
     "yellow": ["liminal"], # The balloon on all six liminal floors.
 }
 # These run after any change, because every floor can break them.

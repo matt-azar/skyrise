@@ -1,0 +1,27 @@
+{
+	"piazza": [
+		{ "voice": "door" },
+		{ "sound": "rome_street_bolt", "text": "A bolt slides shut. Then another. Then, after some thought, a third." },
+		{ "text": "“We’re not in. We’re at the triumph. We have been at the triumph for some time.”" },
+		{ "sound": "rome_street_clay", "text": "Somebody stops eating." },
+		{ "text": "“If you’re for Caesar, so are we. If you’re not for Caesar, so are we.”" }
+	],
+	"neck": [
+		{ "text": "“Is it raining fire again? Tell it we gave last night.”" },
+		{ "sound": "rome_street_bark", "text": "The dog says it’s nobody." },
+		{ "text": "“My husband isn’t home. He went out for a holiday and came back a mob.”" },
+		{ "sound": "rome_street_bark", "pitch": 0.8, "text": "The dog would like a word with you about that ring." }
+	],
+	"corner": [
+		{ "sound": "rome_street_knock", "volume": -14.0, "pitch": 0.8, "text": "Somebody knocks back. Same knock, same manners." },
+		{ "text": "“Wrong house. Poets are up the street, third papers on the left.”" },
+		{ "text": "“Leave the bread on the step.” There is no bread. A sigh. “Then leave.”" },
+		{ "sound": "rome_street_bolt", "pitch": 1.2, "text": "The door is unlocked, considered, and locked." }
+	],
+	"court": [
+		{ "text": "“Who’s there?” A pause. “No, don’t say. They’ll ask us later.”" },
+		{ "sound": "rome_street_bed", "text": "Someone turns over. It is the wrong hour for doors." },
+		{ "text": "“The washing isn’t ours. The red one especially.”" },
+		{ "sound": "rome_street_clay", "pitch": 0.8, "text": "A plate goes back on its shelf, very slowly." }
+	]
+}

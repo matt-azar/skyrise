@@ -1,0 +1,96 @@
+{
+	"lines": {
+		"3_1_1": {
+			"voice": "bm_george",
+			"text": "The Ides of March are come."
+		},
+		"3_1_2": {
+			"voice": "am_onyx",
+			"text": "Ay, Caesar; but not gone.",
+			"speed": 0.85
+		},
+		"3_1_3": {
+			"voice": "bm_george",
+			"text": "But I am constant as the northern star"
+		},
+		"3_1_4": {
+			"voice": "am_fenrir",
+			"text": "Speak, hands, for me!"
+		},
+		"3_1_5": {
+			"voice": "bm_george",
+			"text": "Et tu, Brute?—Then fall, Caesar!",
+			"say": "Et too, Brootay?, Then fall, Caesar!"
+		},
+		"3_1_6": {
+			"voice": "am_echo",
+			"text": "Liberty! Freedom! Tyranny is dead!"
+		},
+		"3_1_7": {
+			"voice": "bm_fable",
+			"text": "O mighty Caesar! Dost thou lie so low?"
+		},
+		"3_2_1": {
+			"voice": "bm_lewis",
+			"text": "Not that I loved Caesar less,\nbut that I loved Rome more.",
+			"say": "Not that I loved Caesar less, but that I loved Rome more."
+		},
+		"3_2_2": {
+			"voice": "bm_fable",
+			"text": "Friends, Romans, countrymen, lend me your ears;\nI come to bury Caesar, not to praise him.",
+			"say": "Friends, Romans, countrymen, lend me your ears; I come to bury Caesar, not to praise him."
+		},
+		"3_2_3": {
+			"voice": "bm_fable",
+			"text": "But Brutus says he was ambitious,\nAnd Brutus is an honourable man.",
+			"say": "But Brutus says he was ambitious, And Brutus is an honourable man."
+		},
+		"3_2_4": {
+			"voice": "am_adam",
+			"text": "Methinks there is much reason in his sayings."
+		},
+		"3_2_5": {
+			"voice": "bm_fable",
+			"text": "If you have tears, prepare to shed them now."
+		},
+		"3_2_6": {
+			"voice": "am_adam",
+			"text": "We’ll burn his body in the holy place",
+			"say": "We'll burn his body in the holy place"
+		},
+		"3_2_7": {
+			"voice": "bm_fable",
+			"text": "Now let it work. Mischief, thou art afoot,\nTake thou what course thou wilt!",
+			"say": "Now let it work. Mischief, thou art afoot, Take thou what course thou wilt!"
+		},
+		"3_3_1": {
+			"voice": "am_adam",
+			"text": "What is your name?"
+		},
+		"3_3_2": {
+			"voice": "af_nova",
+			"text": "Whither are you going?"
+		},
+		"3_3_3": {
+			"voice": "am_echo",
+			"text": "Where do you dwell?"
+		},
+		"3_3_4": {
+			"voice": "am_puck",
+			"text": "Truly, my name is Cinna."
+		},
+		"3_3_5": {
+			"voice": "am_adam",
+			"text": "Tear him to pieces! He’s a conspirator.",
+			"say": "Tear him to pieces! He's a conspirator."
+		},
+		"3_3_6": {
+			"voice": "am_puck",
+			"text": "I am Cinna the poet, I am Cinna the poet."
+		},
+		"3_3_7": {
+			"voice": "af_kore",
+			"text": "Tear him for his bad verses"
+		}
+	}
+}

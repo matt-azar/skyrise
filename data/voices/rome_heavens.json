@@ -1,0 +1,27 @@
+{
+  "lines": {
+    "casca_moved": {"voice": "am_fenrir", "effect": "far", "text": "Are not you moved, when all the sway of earth\nShakes like a thing unfirm?"},
+    "casca_never": {"voice": "am_fenrir", "effect": "far", "text": "But never till tonight, never till now,\nDid I go through a tempest dropping fire."},
+    "casca_night": {"voice": "am_fenrir", "effect": "far", "text": "Your ear is good. Cassius, what night is this!"},
+    "cassius_pleasing": {"voice": "bm_daniel", "effect": "far", "text": "A very pleasing night to honest men."},
+    "casca_menace": {"voice": "am_fenrir", "effect": "far", "text": "Who ever knew the heavens menace so?"},
+    "cassius_known": {"voice": "bm_daniel", "effect": "far", "text": "Those that have known the earth so full of faults."},
+    "cassius_flash": {"voice": "bm_daniel", "effect": "far", "text": "And when the cross blue lightning seem’d to open\nThe breast of heaven, I did present myself\nEven in the aim and very flash of it."},
+    "casca_fear": {"voice": "am_fenrir", "effect": "far", "text": "It is the part of men to fear and tremble,\nWhen the most mighty gods by tokens send\nSuch dreadful heralds to astonish us."},
+    "cassius_name": {"voice": "bm_daniel", "effect": "far", "text": "Now could I, Casca, name to thee a man\nMost like this dreadful night,\nThat thunders, lightens, opens graves, and roars"},
+    "casca_caesar": {"voice": "am_fenrir", "effect": "far", "text": "’Tis Caesar that you mean; is it not, Cassius?", "say": "Tis Caesar that you mean; is it not, Cassius?"},
+    "caesar_star": {"voice": "bm_george", "text": "But I am constant as the northern star,\nOf whose true-fix’d and resting quality\nThere is no fellow in the firmament."},
+    "calpurnia_comet": {"voice": "bf_isabella", "text": "When beggars die, there are no comets seen;\nThe heavens themselves blaze forth the death of princes."},
+    "decius_east": {"voice": "am_eric", "text": "Here lies the east: doth not the day break here?"},
+    "cinna_grey": {"voice": "am_puck", "text": "O, pardon, sir, it doth; and yon grey lines\nThat fret the clouds are messengers of day."},
+    "casca_sun": {"voice": "am_fenrir", "text": "You shall confess that you are both deceiv’d.\nHere, as I point my sword, the Sun arises;"},
+    "ivy_crowd": {"voice": "af_kore", "speed": 1.05, "text": "We will be satisfied; let us be satisfied."},
+    "prompt_ready": {"voice": "bf_lily", "speed": 0.95, "text": "Quiet, please. Act one, scene three. Stand by, the Heavens."},
+    "prompt_perfect": {"voice": "bf_lily", "speed": 0.95, "text": "That was a storm. I have nothing to write down."},
+    "prompt_good": {"voice": "bf_lily", "speed": 0.95, "text": "Good. Casca was wet, frightened and on time."},
+    "prompt_fair": {"voice": "bf_lily", "speed": 0.95, "text": "The gods were a little late. They often are."},
+    "prompt_poor": {"voice": "bf_lily", "speed": 0.95, "text": "I heard thunder. I did not always hear why."},
+    "prompt_none": {"voice": "bf_lily", "speed": 0.95, "text": "A fine clear night. Casca looked a fool."},
+    "prompt_left": {"voice": "bf_lily", "speed": 0.95, "text": "The storm has gone to supper. Carry on without it."}
+  }
+}
