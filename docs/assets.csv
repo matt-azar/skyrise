@@ -1245,3 +1245,8 @@ art/artwork/hour_*.jpg,Screenprints drawn by game/props/artwork/make_art.py,Made
 art/artwork/thirtieth_floor.jpg,Screenprint drawn by game/props/artwork/make_art.py,Made for Skyrise,Skyrise,Own work
 art/artwork/city_*.jpg,Relief map drawn from data/city by game/props/artwork/make_art.py,https://data.cityofnewyork.us/d/5zhs-2jue,City of New York; drawn for Skyrise,Public domain
 art/artwork/staff_board.jpg,Made from a view of the game by game/props/artwork/make_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/reststop_asphalt/,Asphalt012,https://ambientcg.com/view?id=Asphalt012,Lennart Demes,CC0
+art/textures/reststop_concrete/,Concrete034,https://ambientcg.com/view?id=Concrete034,Lennart Demes,CC0
+art/textures/reststop_grass/,Ground037,https://ambientcg.com/view?id=Ground037,Lennart Demes,CC0
+art/textures/reststop/,Drawn by tools/reststop/art.py,Made for Skyrise,Skyrise,Own work
+art/sounds/*reststop_*.ogg,Made by tools/audio/reststop.py,Made for Skyrise,Skyrise,Own work

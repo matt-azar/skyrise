@@ -26,6 +26,8 @@
     { "level": 58, "label": "58", "name": "Conservatory", "floor": "greenhouse" },
     { "level": 59, "label": "59", "name": "Canopy Walk", "floor": "greenhouse", "storey": 1 },
     { "level": 60, "label": "60", "name": "Moon Garden", "floor": "greenhouse", "storey": 2 },
+    { "level": 72, "label": "72", "name": "Exit 72", "floor": "reststop" },
+    { "level": 73, "label": "73", "name": "Halfway Motel", "floor": "reststop", "storey": 1 },
     { "level": 80, "label": "80", "name": "Penthouse", "floor": "penthouse" },
     { "level": 81, "label": "81", "name": "Penthouse, upstairs", "floor": "penthouse", "storey": 1 }
   ]
