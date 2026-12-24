@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 1bee923fc9d1e6952c71c761823ec18f as a3b4a453095e9a7805560513abb39ed1
 
 [ext_resource type="Material" path="res://art/materials/pent_velvet.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

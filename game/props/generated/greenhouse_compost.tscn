@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from ee58b1d8a97e76a915fbeb7fe523001d as 8e874e5e314a1aab247f95d15f3e4a90
 
 [ext_resource type="Script" path="res://game/props/greenhouse/compost.gd" id="ext_1"]
 

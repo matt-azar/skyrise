@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from a834454697e8a698e9313cc5749d4066 as c35f2c3dd6ba6b628a630824aa6e2155
 
 [ext_resource type="Script" path="res://game/props/hotel/barber_sink.gd" id="ext_1"]
 

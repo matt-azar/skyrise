@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 2384e532e08d3165c2819df7cf02ab92 as b5a8deed8d145d7a83bc375874f5e45b
 
 [ext_resource type="Script" path="res://game/props/food_court/balloons.gd" id="ext_1"]
 

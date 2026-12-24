@@ -1,0 +1,322 @@
+{
+ "records": [
+  {
+   "slug": "blue_hour_standing",
+   "title": "Blue Hour, Standing",
+   "artist": "The Ansel Pryor Quartet",
+   "year": 1963,
+   "label": "Lantern Low",
+   "speed": 33,
+   "colors": [
+    "#16324a",
+    "#f0e2c0",
+    "#e08a3c"
+   ],
+   "art": "blue_hour_standing",
+   "notes": [
+    "Recorded after closing, with the chairs already up.",
+    "Ansel Pryor would not sit down for this one. You can hear that he is standing.",
+    "Halflight 108.3 has opened every night with side one since before it had a license."
+   ],
+   "credit": "Composed for Halflight 108.3",
+   "brief": "The station's signature. Slow lounge, 66 BPM, 4/4 with a lazy swing, D minor 9 leaning to F major 7. Electric piano with soft tremolo states a five-note theme that never quite resolves; vibes answer; walking-but-tired upright bass; brushes. About 2:30, loops well: last bar returns to the opening chord. Warm, lonely, sure of itself."
+  },
+  {
+   "slug": "bossa_empty_pool",
+   "title": "Bossa for an Empty Pool",
+   "artist": "Lucio Amarante Trio",
+   "year": 1965,
+   "label": "Meridian Hi-Fi",
+   "speed": 33,
+   "colors": [
+    "#e9a23b",
+    "#173f44",
+    "#f6ead0"
+   ],
+   "art": "bossa_empty_pool",
+   "notes": [
+    "Taped poolside at a hotel that had drained the pool.",
+    "The splash at the end of side one was not in the arrangement."
+   ],
+   "credit": "Composed for Halflight 108.3",
+   "brief": "Bossa nova, 118 BPM feel in half time, A minor 7 / D9 / Gmaj7 / Cmaj7 / F#m7b5 / B7. Plucked nylon-like strings in bossa rhythm, soft shaker or brushes, round bass, clarinet melody low in its range. A long tiled-room reverb. One small far splash near the end. 2:00."
+  },
+  {
+   "slug": "coat_check_waltz",
+   "title": "The Coat Check Waltz",
+   "artist": "Odile Farrow and Strings",
+   "year": 1961,
+   "label": "Lantern Low",
+   "speed": 33,
+   "colors": [
+    "#6d1f2f",
+    "#f2dfc2",
+    "#d9a441"
+   ],
+   "art": "coat_check_waltz",
+   "notes": [
+    "For everyone who has held a ticket and waited.",
+    "Number 41 was never collected. Miss Farrow asked that it be thanked."
+   ],
+   "credit": "Composed for Halflight 108.3",
+   "brief": "Slow waltz, 84 BPM, 3/4, E minor to G major. Strings carry a swaying melody, piano gives the oom-pah-pah very lightly, vibes double the last phrase. Halfway through a bar of silence, as if the dancers stopped, then it goes on a half step higher. 2:00."
+  },
+  {
+   "slug": "last_cab_no_fare",
+   "title": "Last Cab, No Fare",
+   "artist": "Sonny Leclair",
+   "year": 1964,
+   "label": "Lantern Low",
+   "speed": 33,
+   "colors": [
+    "#15130f",
+    "#f4c430",
+    "#e8dcc0"
+   ],
+   "art": "last_cab_no_fare",
+   "notes": [
+    "Trumpet with the mute in, windows up, meter off.",
+    "The driver is on the sleeve. We could not find his name."
+   ],
+   "credit": "Composed for Halflight 108.3",
+   "brief": "Noir ballad, 56 BPM, C minor. Muted trumpet alone for the first phrase, then bass and brushes come in, sparse electric piano chords (Cm9, Abmaj7, Dm7b5, G7b9). Blue notes, long rests, plenty of air. Ends on an unresolved G7. 2:15."
+  },
+  {
+   "slug": "moth_lagoon",
+   "title": "Moth Lagoon",
+   "artist": "Arthur Kelp and His Islanders",
+   "year": 1962,
+   "label": "Meridian Hi-Fi",
+   "speed": 33,
+   "colors": [
+    "#0f4f4a",
+    "#f3d9a4",
+    "#e4572e"
+   ],
+   "art": "moth_lagoon",
+   "notes": [
+    "A tropical evening in full stereo, from a studio in Ohio.",
+    "Birds: Arthur Kelp. Surf: Arthur Kelp. Moths: actual."
+   ],
+   "credit": "Composed for Halflight 108.3",
+   "brief": "Exotica, 76 BPM, F Lydian / D minor. Vibes and low hand drums in a slow ostinato, clarinet melody in thirds with itself, made-up bird calls panned wide, surf of filtered noise. Playful, but the birds slowly start repeating the melody. 2:10."
+  },
+  {
+   "slug": "evening_office",
+   "title": "Evening Office",
+   "artist": "E. Thackeray Boone, Organ",
+   "year": 1971,
+   "label": "Saint Orrin",
+   "speed": 33,
+   "colors": [
+    "#2b2350",
+    "#e9dfc8",
+    "#c8963e"
+   ],
+   "art": "evening_office",
+   "notes": [
+    "The organ at Saint Orrin's has 2,204 pipes. 2,203 are heard here.",
+    "Turn it down before the last chord."
+   ],
+   "credit": "Composed for Halflight 108.3",
+   "brief": "Church organ, about 50 BPM, free time, G minor. Slow chorale in four voices with pedal notes, stone reverb of 4 seconds. The last chord is held for 20 seconds while one very low pipe drifts slightly out of tune. 2:15."
+  },
+  {
+   "slug": "small_hours_tock",
+   "title": "Lullabies for the Small Hours",
+   "artist": "Wilhelmina Tock, Music Box",
+   "year": 1974,
+   "label": "Saint Orrin",
+   "speed": 33,
+   "colors": [
+    "#d7c4d8",
+    "#46304e",
+    "#f4efe2"
+   ],
+   "art": "small_hours_tock",
+   "notes": [
+    "Wound by hand between pieces.",
+    "The box stops when it is tired. Please let it."
+   ],
+   "credit": "Composed for Halflight 108.3",
+   "brief": "Music box lullaby, starts at 88 BPM and winds down to nothing, C major with a flat sixth that comes and goes. Thin plucked metal tines, tiny gear clicks, a winding ratchet at the start. It runs slower and slower, stops for four seconds, plays three more notes. 1:40."
+  },
+  {
+   "slug": "both_lanes",
+   "title": "Night Road, Both Lanes",
+   "artist": "The Vic Tarrow Group",
+   "year": 1977,
+   "label": "Meridian Hi-Fi",
+   "speed": 33,
+   "colors": [
+    "#1b1b2f",
+    "#f08a24",
+    "#d6336c"
+   ],
+   "art": "both_lanes",
+   "notes": [
+    "Driving music. Not for use while asleep.",
+    "Side one is the way out. There is no side two."
+   ],
+   "credit": "Composed for Halflight 108.3",
+   "brief": "Night-road groove, 104 BPM, 4/4, E minor pentatonic. Electric bass ostinato, tight dry drums with closed hats, electric piano stabs with phaser, a low string pad that swells like headlights passing. Steady, hypnotic, does not arrive anywhere. 2:30."
+  },
+  {
+   "slug": "rain_one_note",
+   "title": "Rain, With One Note",
+   "artist": "Field Recordings, Volume Six",
+   "year": 1979,
+   "label": "Saint Orrin",
+   "speed": 33,
+   "colors": [
+    "#5d6f75",
+    "#f1efe6",
+    "#23343a"
+   ],
+   "art": "rain_one_note",
+   "notes": [
+    "Forty minutes of rain on a flat roof, Tuesday.",
+    "We do not know who is playing the note. We were alone."
+   ],
+   "credit": "Composed for Halflight 108.3",
+   "brief": "Field recording: steady rain on a roof, a gutter dripping, very far thunder once. A single soft electric piano note (A3) every 11 to 19 seconds, never on a pattern, always the same note, once a fifth lower near the end. 2:00."
+  },
+  {
+   "slug": "know_your_equipment",
+   "title": "Know Your Equipment",
+   "artist": "Meridian Stereo Test Record",
+   "year": 1966,
+   "label": "Meridian Hi-Fi",
+   "speed": 33,
+   "colors": [
+    "#f0ead8",
+    "#c8391f",
+    "#1d1d1b"
+   ],
+   "art": "know_your_equipment",
+   "notes": [
+    "Band 1: left. Band 2: right. Band 3: both. Band 4: behind you.",
+    "If band 4 sounds correct, your room is not."
+   ],
+   "credit": "Composed for Halflight 108.3",
+   "brief": "Test record. Clean 440 Hz tone left for 6 s, right for 6 s, both for 6 s, then a slow sweep 60 Hz to 8 kHz, a click track that walks left to right, pink noise bursts, and a cheerful three-chord vibes jingle between bands. The last band is a very quiet tone with slow beating. 1:40."
+  },
+  {
+   "slug": "captain_button",
+   "title": "Captain Button Counts the Stairs",
+   "artist": "Captain Button and the Landing Band",
+   "year": 1969,
+   "label": "Saint Orrin",
+   "speed": 33,
+   "colors": [
+    "#3fa7a0",
+    "#fff1cf",
+    "#ef5b3c"
+   ],
+   "art": "captain_button",
+   "notes": [
+    "Count along! Go up when he goes up.",
+    "There are ten stairs. If you count eleven, stay where you are."
+   ],
+   "credit": "Composed for Halflight 108.3",
+   "brief": "Children's record, 112 BPM march, C major. Toy piano or music box tone, clarinet, plucked bass, wood block. The tune climbs a ten-note scale one stair per phrase, with a block knock on each stair. The last time there is an eleventh knock after the tune ends. 1:30."
+  },
+  {
+   "slug": "room_four_am",
+   "title": "Room, 4 A.M.",
+   "artist": "No Performer",
+   "year": 1981,
+   "label": "Lantern Low",
+   "speed": 33,
+   "colors": [
+    "#cfc6b2",
+    "#4c463a",
+    "#8c8166"
+   ],
+   "art": "room_four_am",
+   "notes": [
+    "An empty room, recorded with care.",
+    "Side two is side one, the other way around. Some listeners prefer it."
+   ],
+   "credit": "Composed for Halflight 108.3",
+   "brief": "An empty room: soft room tone, a clock two rooms away, a radiator tick, a building settling, one floorboard at 0:50, and at 1:20 a chair takes someone's weight. No music at all until a single far string chord fades in and out near the end, so quiet it may be a neighbor. 1:45.",
+   "backward": "radio_library/backward"
+  },
+  {
+   "slug": "three_oclock_1922",
+   "title": "Three O'Clock in the Morning",
+   "artist": "Paul Whiteman and His Orchestra",
+   "year": 1922,
+   "label": "Victor",
+   "speed": 78,
+   "colors": [
+    "#14110f",
+    "#d9b45a",
+    "#a8843a"
+   ],
+   "art": "paper",
+   "notes": [
+    "Waltz by Julián Robledo. Recorded in New York on August 21, 1922.",
+    "The chimes are on the record. The clock in this building does not strike."
+   ],
+   "credit": "Paul Whiteman and His Orchestra, Victor 18940, 1922"
+  },
+  {
+   "slug": "down_hearted_1923",
+   "title": "Down Hearted Blues",
+   "artist": "Bessie Smith",
+   "year": 1923,
+   "label": "Columbia",
+   "speed": 78,
+   "colors": [
+    "#1c2b4a",
+    "#e3c56b",
+    "#b8923a"
+   ],
+   "art": "paper",
+   "notes": [
+    "Recorded in New York on February 15, 1923. Clarence Williams is at the piano.",
+    "By Lovie Austin and Alberta Hunter. Play it once and sit down first."
+   ],
+   "credit": "Bessie Smith, Columbia A3844, 1923"
+  },
+  {
+   "slug": "riverboat_shuffle_1924",
+   "title": "Riverboat Shuffle",
+   "artist": "Wolverine Orchestra",
+   "year": 1924,
+   "label": "Gennett",
+   "speed": 78,
+   "colors": [
+    "#1b2f57",
+    "#e6cf8b",
+    "#c9a24a"
+   ],
+   "art": "paper",
+   "notes": [
+    "Fox trot by Hoagy Carmichael. Recorded in Richmond, Indiana, on May 6, 1924.",
+    "Bix Beiderbecke is on cornet. Seven people in one room, and one of them is that."
+   ],
+   "credit": "Wolverine Orchestra, Gennett 5454, 1924"
+  },
+  {
+   "slug": "play_me_slow_1925",
+   "title": "Play Me Slow",
+   "artist": "Fletcher Henderson and His Orchestra",
+   "year": 1925,
+   "label": "Columbia",
+   "speed": 78,
+   "colors": [
+    "#20201e",
+    "#d8b866",
+    "#8f2f22"
+   ],
+   "art": "paper",
+   "notes": [
+    "Fox trot by Milt Hagen and Charles O'Flynn. Recorded in New York on January 23, 1925.",
+    "The title is not an instruction. The switch on the turntable is right there, though."
+   ],
+   "credit": "Fletcher Henderson's Orchestra, Columbia 292-D, 1925"
+  }
+ ]
+}

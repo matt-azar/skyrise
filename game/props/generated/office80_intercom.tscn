@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from a0bab3c92f38a68ae12b82d25fc32115 as 2253c60bb7b87883dda91139fa200755
 
 [ext_resource type="Script" path="res://game/props/office80/office80_intercom.gd" id="ext_1"]
 

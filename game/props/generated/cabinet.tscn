@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 81e6c603dc35f8599edbdc70cbaeaaff as fb3f6f1fa9956cd751c103acd4d2aef1
 
 [ext_resource type="Material" path="res://art/materials/painted_steel.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/office_machines/file_cabinet.gd" id="ext_2"]

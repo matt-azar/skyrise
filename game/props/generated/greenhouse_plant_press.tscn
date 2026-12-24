@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 674cef1ddeb790601513cec47ffe2b73 as b1bf9a7282017c7732937d6be5bb3f3d
 
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/greenhouse/plant_press.gd" id="ext_2"]

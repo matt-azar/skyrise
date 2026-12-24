@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from cbbc8a38ff13cab060157dca84c54fc0 as 209c643ed9ae2cd050406a68688dc26e
 
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/greenhouse/pond.gd" id="ext_2"]

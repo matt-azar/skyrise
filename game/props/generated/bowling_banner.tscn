@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 7f4763eefd21345e1bfdb8ed4ee1e3e5 as c50f900bd7cfaf751f03a9a0e87418f5
 
 [ext_resource type="Script" path="res://game/props/bowling/decor_banner.gd" id="ext_1"]
 

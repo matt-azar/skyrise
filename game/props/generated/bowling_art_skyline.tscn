@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 4eb81f3f4fb3e0c9f14579a509398af6 as 68f4b6c452477a9fcce59321a27fabda
 
 [ext_resource type="Material" path="res://art/materials/bowling_walnut.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/bowling/decor_art_skyline.tscn" id="ext_2"]

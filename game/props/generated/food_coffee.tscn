@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from eb5222c4b106d8aae7388824c9a63d57 as 79d06e75d41bd2afffe3e369af55986e
 
 [ext_resource type="PackedScene" path="res://art/models/CoffeeCart_01/CoffeeCart_01.gltf" id="ext_1"]
 

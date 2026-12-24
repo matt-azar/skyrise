@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a28507ec4c14da8fa1d2aca6eedcf97a as 034015b0cf020dfec778ba72d74df9ed
+
+[ext_resource type="Script" path="res://game/theater/kinema_placard.gd" id="ext_1"]
+
+[node name="KinemaPlacard" type="StaticBody3D" unique_id=1459350752]
+script = ExtResource("ext_1")

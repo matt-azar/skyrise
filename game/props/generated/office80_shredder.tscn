@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 9b0b216c69ae6d3dd0f6cd65ce92d40f as 8f08826201f68cb0c2deb8e29f164e6e
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/office80/shredder.gd" id="ext_2"]

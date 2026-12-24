@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c7124da75a519c736e4261f16bde561d as db37a678f379d7e1310fb90ff414a92a
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/bowling/stage_drums.gd" id="ext_2"]

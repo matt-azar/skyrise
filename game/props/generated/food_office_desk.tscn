@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 98e018920e54aee577660f4b0ff9c541 as 6fa9ea8a1e9c024fc6c2d17d81d448d1
 
 [ext_resource type="PackedScene" path="res://art/models/metal_office_desk/metal_office_desk.gltf" id="ext_1"]
 

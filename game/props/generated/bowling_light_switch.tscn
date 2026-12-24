@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 33a53bf988539542dc8050076e894232 as 2bcc4b866fba550386ab3ed47f953399
 
 [ext_resource type="Script" path="res://game/props/bowling/bar_light_switch.gd" id="ext_1"]
 

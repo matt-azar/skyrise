@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 82dbe7ab7f050ade0fdb27d7c6ed01a8 as 9bd1b7436af0cb42312ed8b7916d016b
 
 [ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/penthouse/games_floor_lamp.gd" id="ext_2"]

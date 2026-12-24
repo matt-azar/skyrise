@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 356fb91180b8ecbd8f13442938993b53 as 0bf26908745b2cf11364e0176a90a639
 
 [ext_resource type="Script" path="res://game/props/hotel/stage_curtain.gd" id="ext_1"]
 

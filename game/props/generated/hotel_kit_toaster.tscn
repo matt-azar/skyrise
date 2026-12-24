@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from fddc013e69982bbb5ed7066119be7198 as 6ce361eabadb74648f8e43625214149d
 
 [ext_resource type="Material" path="res://art/materials/hotel_gold.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/hotel/kitchen_toaster.gd" id="ext_2"]

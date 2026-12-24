@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from a12e112e74568eb2a06ba5c09952c373 as 471a51ecf989ffb2de86b85211b3823f
 
 [ext_resource type="Script" path="res://game/props/bowling/bar_coasters.gd" id="ext_1"]
 

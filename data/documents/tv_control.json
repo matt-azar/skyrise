@@ -1,0 +1,81 @@
+{
+  "rundown": {
+    "name": "rundown", "style": "typed", "size": [0.21, 0.28], "paper": "f2dcc0",
+    "pages": [[
+      { "title": "Evening Edition", "points": 46 }, { "small": "Show 11,602. Six o'clock sharp. Director's copy." }, { "line": true },
+      { "columns": [["1", "Opening title", "SLATE"], ["2", "Good evening, wide", "CAM 2"], ["3", "Name strap", ""], ["4", "Lead story", "CAM 1"], ["5", "Harbor lights", "TAPE"], ["6", "Weather. Key it", "CAM 3"], ["7", "Look at the wheel", "CAM 5"], ["8", "From up high", "CAM 4"], ["9", "Overseas", "DISH"], ["10", "Two again", "CAM 2"], ["11", "Talk of the town", "CAM 6"], ["12", "Good night", "CARD"]], "points": 27 }
+    ], [
+      { "title": "Lead story", "points": 46 }, { "line": true },
+      { "text": "Good evening. It is six o'clock. The lights are on tonight across the city, and we are told that everyone is home." },
+      { "text": "Officials say the evening went as planned. They would not say who planned it." },
+      { "gap": 10 }, { "hand": "Same copy as last night? Check. - P.", "points": 46 }
+    ], [
+      { "title": "If we run short", "points": 46 }, { "line": true },
+      { "text": "1. Hold on camera four." }, { "text": "2. Hold on camera four a little longer." }, { "text": "3. Talk about the weather. It will be dusk." }, { "text": "4. Say: stay with us." },
+      { "gap": 14 }, { "small": "We have never run short." }
+    ]]
+  },
+  "sheet": {
+    "name": "running sheet", "style": "plain", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Running Sheet", "points": 44 }, { "line": true },
+      { "text": "Marks go here after the show.", "points": 28 },
+      { "text": "To start one, sit at the switcher and press RUN THE SHOW. Do what the director says, when the director says it.", "points": 28 },
+      { "gap": 10 }, { "hand": "Nobody has ever got it wrong. They just did it later.", "points": 46 }
+    ]]
+  },
+  "instructions": {
+    "name": "switcher card", "style": "plain", "size": [0.17, 0.23],
+    "pages": [[
+      { "title": "The Switcher", "points": 54 }, { "line": true },
+      { "text": "Top row is on air. Mind it.", "points": 32 }, { "text": "Second row is what comes next.", "points": 32 }, { "text": "CUT trades them at once. AUTO mixes. The lever mixes at your speed.", "points": 32 },
+      { "text": "KEY CAM 3 puts the map behind the weather.", "points": 32 }, { "text": "GO LIVE is under the red cover. Lift it first.", "points": 32 },
+      { "gap": 6 }, { "hand": "Click a picture on the wall to line it up!", "points": 44 }
+    ]]
+  },
+  "room_list": {
+    "name": "intercom list", "style": "typed", "size": [0.15, 0.2],
+    "pages": [[
+      { "title": "Intercom", "points": 44 }, { "line": true },
+      { "columns": [["1", "Studio A"], ["2", "Studio B"], ["3", "Studio C"], ["4", "Master control"], ["5", "Tapes"], ["6", "Makeup"], ["7", "Newsroom"], ["8", "Producer"], ["9", "Reception"], ["0", ""]] },
+      { "gap": 4 }, { "hand": "0 was here when we moved in", "points": 40 }
+    ]]
+  },
+  "tape_labels": {
+    "name": "tape labels", "style": "plain", "size": [0.2, 0.15], "paper": "f3ead3",
+    "pages": [[
+      { "title": "Labels to type", "points": 44 }, { "line": true },
+      { "columns": [["Evening Edition", "Tuesday"], ["Evening Edition", "Tuesday, again"], ["Captain Tuesday", "Wednesday"], ["Empty chair", "38 minutes"], ["Ivy", "2 of 2"]], "points": 32 },
+      { "hand": "Where is 1 of 2?", "points": 42 }
+    ]]
+  },
+  "fault": {
+    "name": "fault report", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Engineer's Report", "points": 46 }, { "line": true },
+      { "columns": [["Where", "Control room"], ["What", "Clocks"], ["Reported", "5:59"], ["Fixed", "5:59"]] }, { "gap": 8 },
+      { "text": "Changed the battery. Changed the clock. Changed the wall it was on." }, { "text": "It is not the clock." },
+      { "gap": 8 }, { "text": "Also: line 7 on the sound desk is not connected at either end. Please stop turning it up." },
+      { "gap": 8 }, { "stamp": "CLOSED" }
+    ]]
+  },
+  "names": {
+    "name": "memo", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Memo: Name Straps", "points": 44 }, { "line": true },
+      { "text": "To all directors. From Standards." },
+      { "text": "Straps must carry a person's name and what they do. \"Smiling\" is not a job." },
+      { "text": "Do not strap an empty chair." }, { "text": "If a caller will only give a first name, use the first name. If the caller gives yours, hang up." },
+      { "gap": 8 }, { "small": "Viewers wrote in about the dog. The viewers liked the dog." }
+    ]]
+  },
+  "letter": {
+    "name": "viewer's letter", "style": "letter", "size": [0.17, 0.23],
+    "pages": [[
+      { "text": "Dear Channel 45,", "points": 38 },
+      { "hand": "I leave the set on for company. Last night after the good night card you showed my street, and my window with the lamp on.", "points": 47 },
+      { "hand": "It was a nice picture. I waved.", "points": 47 },
+      { "hand": "Yours, a regular viewer", "points": 47 }
+    ]]
+  }
+}

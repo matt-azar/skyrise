@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f8344f0fa45fa3bec59db31f270354cd as 7ba7b3139ebf4df5ca8f209b89a89e73
+
+[ext_resource type="Script" path="res://game/theater/decor_board.gd" id="ext_1"]
+
+[node name="DecorBoard" type="StaticBody3D" unique_id=1008782953]
+script = ExtResource("ext_1")

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b606e4db93e2f39ca660f8041a98670a as a8b01aedc30af75e73d58cf7558b2872
 
 [ext_resource type="Material" path="res://art/materials/plastic_black.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/office80/coffee_maker.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from cd540b8d3d865a695852ad12a935f098 as 67f51f3991f2728bb2dadfbd71c1c50b
 
 [ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/pent_walnut.tres" id="ext_2"]

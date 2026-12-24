@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 2bb8bec1eab0f16a9ac924c605a37010 as ff701cd00c75e16765d2914392504352
 
 [ext_resource type="Script" path="res://game/props/hotel/kitchen_pans.gd" id="ext_1"]
 

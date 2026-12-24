@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c0c4169668f2b55b7a5000f1f9fd0df4 as a502678f6700c8555b0dccd29bca2bdd
 
 [ext_resource type="Script" path="res://game/props/greenhouse/trellis.gd" id="ext_1"]
 

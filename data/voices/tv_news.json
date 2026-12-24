@@ -1,0 +1,23 @@
+{
+  "lines": {
+    "dusk": { "voice": "af_heart", "effect": "phone", "text": "Weather. Dusk, followed by dusk. Winds light. Further outlook, dusk." },
+    "bakery": { "voice": "am_puck", "effect": "phone", "text": "Hello, is this the bakery? No? Funny. It smells like the bakery." },
+    "times": { "voice": "af_nicole", "effect": "phone", "speed": 0.92, "text": "Five fifty-nine. Five fifty-nine. Five fifty-nine. At the tone, five fifty-nine." },
+    "window": { "voice": "bf_emma", "effect": "phone", "text": "I'm calling about the window. The lit one. No, nothing's wrong. I just wanted someone to know." },
+    "typewriter": { "voice": "am_michael", "effect": "phone", "speed": 0.95, "text": "Is that you at the typewriter? Don't get up. You look comfortable." },
+    "field": { "voice": "am_onyx", "effect": "phone", "text": "Desk, it's the field crew. We're at the address. There's no such floor. We can see you fine, though." },
+    "hold": { "voice": "af_bella", "effect": "phone", "text": "Thank you for holding. You are first in line. You have always been first in line." },
+    "ivy": { "voice": "af_sarah", "effect": "phone", "text": "Message for whoever's there. Ivy says she'll be down in a minute." },
+    "go_in": { "voice": "af_bella", "effect": "speaker", "text": "Good evening. Go right in. They've been expecting you." },
+    "arch": { "voice": "af_bella", "effect": "speaker", "text": "Studio A is through the arch. Mind the cables, please." },
+    "minute": { "voice": "af_bella", "effect": "speaker", "text": "Evening Edition begins in one minute. Please find a seat." },
+    "still": { "voice": "af_bella", "effect": "speaker", "text": "Still one minute. Thank you for your patience." },
+    "scan_window": { "voice": "am_onyx", "effect": "radio", "text": "Engine fifty-four, a lit window, upper floors. Caller says nobody's in danger. Caller says it just looks nice." },
+    "scan_count": { "voice": "am_michael", "effect": "radio", "text": "Central, I've counted the floors twice. There's one more with the light on." },
+    "scan_traffic": { "voice": "af_heart", "effect": "radio", "text": "Traffic on Forty-second is light. Everyone seems to be home." },
+    "scan_harbor": { "voice": "am_fenrir", "effect": "radio", "text": "Harbor unit to central. Sun's still on the water. It's been on the water a while." },
+    "scan_quiet": { "voice": "af_heart", "effect": "radio", "text": "All units, nothing to report. Repeat, nothing to report. Enjoy the evening." },
+    "scan_dog": { "voice": "am_puck", "effect": "radio", "text": "Found the dog. He was at the station the whole time." },
+    "scan_wave": { "voice": "am_michael", "effect": "radio", "text": "Central, somebody in that window just waved. We waved back." }
+  }
+}

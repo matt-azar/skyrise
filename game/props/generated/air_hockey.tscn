@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 472059f511017a0250a478922c80f907 as f7103a91abcc01df0356bedd5c953c68
 
 [ext_resource type="Material" path="res://art/materials/cake.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/metal.tres" id="ext_2"]

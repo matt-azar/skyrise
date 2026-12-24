@@ -8,8 +8,13 @@ class_name FloorGenerator
 ## Rooms, walls, props and lights can sit on higher storeys of one tall scene,
 ## joined by wells, stairs and landings.
 ## The same data always gives the same bytes, so a rebuild shows only real changes.
-## SceneCache says which scenes can be left alone because nothing they use changed.
+## SceneStamp says which scenes can be left alone because nothing they use changed.
 
+## Raise this when a change here, or in Blocks, Shapes, Seat, the door or the engine,
+## changes what the scenes say. Every scene is then built and compared again.
+## `scripts/generate --fresh --check` shows whether it does.
+const VERSION := 1
+const TEXEL := "rendering/lightmapping/primitive_meshes/texel_size"
 const PROPS := "res://data/props.json"
 const MORE_PROPS := "res://data/props/" # One file for each floor that has its own.
 const FLOORS := "res://data/floors/"
@@ -32,7 +37,6 @@ const STAIR_DEPTH := 0.3 # From a step's inner corner down to the underside.
 const STEEPEST := 0.9 # Rise over run. The player slips at 1.
 const RAIL_HEIGHT := 0.95
 const RAIL_GAP := 0.12 # Between balusters.
-const ROUNDING := 0.00001 # Computers differ by this much in lightmap coordinates.
 const COORDINATES := "\"attribute_data\": PackedByteArray(\""
 const HIDING := 0.5 # Walls and slabs smaller than this do not hide what is behind.
 
@@ -41,8 +45,10 @@ var problems := PackedStringArray()
 var floors_out := "res://floors/"
 ## Build just these floors and the props on them. Empty means everything.
 var only := PackedStringArray()
-var cache := SceneCache.new()
+## Build every scene and compare, whatever the stamps say.
+var fresh := false
 
+var _stamps := SceneStamp.new()
 var _meshes: Dictionary[String, Mesh] = {}
 var _shapes: Dictionary[String, BoxShape3D] = {}
 var _scenes: Dictionary[String, PackedScene] = {}
@@ -63,7 +69,6 @@ func write_all() -> PackedStringArray:
 		for path: String in scenes:
 			if _store(path, scenes[path]):
 				written.append(path)
-		cache.save()
 	if only.is_empty():
 		_remove_old_props()
 	for id: String in _floors:
@@ -92,8 +97,6 @@ func stale() -> PackedStringArray:
 		for path: String in scenes:
 			if FileAccess.get_file_as_string(path) != scenes[path]:
 				result.append(path)
-	if problems.is_empty():
-		cache.save()
 	return result
 
 
@@ -130,7 +133,7 @@ func build_floors() -> Dictionary[String, String]:
 		var data := _floors[id]
 		var kinds := {}
 		for prop: Dictionary in data.get("props", []):
-			kinds[prop.kind] = _scene_of(prop.kind)
+			kinds[prop.kind] = [_scene_of(prop.kind), _props[prop.kind].get("script", "")]
 		var storeys := Building.storeys(id).size()
 		var lifts := range(storeys).map(func(storey: int) -> float: return Building.lift(id, storey))
 		_build(result, floors_out + id + "/generated.tscn", [data, kinds, lifts], _build_floor.bind(data))
@@ -138,39 +141,32 @@ func build_floors() -> Dictionary[String, String]:
 
 
 func _build(result: Dictionary[String, String], path: String, inputs: Array, build: Callable) -> void:
-	var key := cache.key(inputs)
-	if not cache.is_current(path, key):
-		result[path] = _to_text(build.call())
-		var old := FileAccess.get_file_as_string(path) if FileAccess.file_exists(path) else ""
-		if _same_but_rounding(old, result[path]):
-			result[path] = old
-		cache.remember(path, key, result[path])
+	var key := _stamps.key([VERSION, ProjectSettings.get_setting(TEXEL)] + inputs)
+	var old := FileAccess.get_file_as_string(path) if FileAccess.file_exists(path) else ""
+	if not fresh and SceneStamp.is_current(old, key):
+		return
+	var text := _to_text(build.call())
+	if not SceneStamp.is_edited(old) and _same_but_packing(Building.without_stamp(old), text):
+		text = Building.without_stamp(old)
+	result[path] = SceneStamp.stamped(text, key)
 
 
-## Whether two scenes differ at most by rounding in their meshes' lightmap
-## coordinates. Another computer's scene is then left alone, with its baked light.
-static func _same_but_rounding(old: String, new: String) -> bool:
-	if old.length() != new.length():
-		return false
+## Whether two scenes differ at most in where parts lie on their meshes' lightmaps.
+## Computers pack those differently. The old scene is then kept, with its baked light.
+static func _same_but_packing(old: String, new: String) -> bool:
 	var before := old.split(COORDINATES)
 	var after := new.split(COORDINATES)
 	if before.size() != after.size() or before[0] != after[0]:
 		return false
-	var changed: Array[int] = []
 	for i: int in range(1, after.size()):
-		if before[i] != after[i]:
-			var end := after[i].find("\"")
-			if before[i].substr(end) != after[i].substr(end):
-				return false
-			changed.append(i)
-	for i: int in changed:
-		var was := Marshalls.base64_to_raw(before[i].get_slice("\"", 0)).to_float32_array()
-		var now := Marshalls.base64_to_raw(after[i].get_slice("\"", 0)).to_float32_array()
-		if was.size() != now.size():
+		if before[i] == after[i]:
+			continue
+		var end := after[i].find("\"")
+		var rest := after[i].substr(end)
+		var format := rest.get_slice("\"format\": ", 1).get_slice(",", 0).to_int()
+		if before[i].find("\"") != end or before[i].substr(end) != rest \
+				or format & (Mesh.ARRAY_FORMAT_COLOR | Mesh.ARRAY_FORMAT_TEX_UV):
 			return false
-		for j: int in now.size():
-			if not absf(was[j] - now[j]) < ROUNDING: # Also when one is not a number.
-				return false
 	return true
 
 
@@ -1124,7 +1120,6 @@ func _store(path: String, text: String) -> bool:
 		return false
 	if path.begins_with(PROP_SCENES): # Floors use it.
 		_scenes.clear()
-		cache.files_changed()
 	return true
 
 

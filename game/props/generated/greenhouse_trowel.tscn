@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from ca3110516b62ce61d75f788d53f976a7 as fe1d031adc40d40a9c7b85cbc52d6d87
 
 [ext_resource type="PackedScene" path="res://art/models/trowel_01/trowel_01.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/greenhouse/tool.gd" id="ext_2"]

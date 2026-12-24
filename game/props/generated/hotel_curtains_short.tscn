@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 4da79789b9bfa60f88d9bca1c7e94656 as 7b1f02995453f181aa6996034184f8fd
 
 [ext_resource type="Material" path="res://art/materials/hotel_gold.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/hotel/room_curtains.gd" id="ext_2"]

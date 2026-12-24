@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 293d3f1f9a504f9ab5e2000bbb035987 as ce9d8e9155c958bc2b44ac2336bce534
+
+[ext_resource type="Script" path="res://game/props/tv_studio/dressing/drapes.gd" id="ext_1"]
+
+[node name="TvDrapes" type="StaticBody3D" unique_id=2093740925]
+script = ExtResource("ext_1")

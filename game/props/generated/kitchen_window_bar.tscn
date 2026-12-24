@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 30f47cacec2e854c713176fb71507053 as fcc78789bf100a5b5c62e09615997b74
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/marble_black.tres" id="ext_2"]

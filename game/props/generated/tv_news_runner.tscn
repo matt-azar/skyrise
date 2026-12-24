@@ -1,0 +1,49 @@
+[gd_scene format=3]
+; built from bf4d0242070369222ec367a1cf76322b as 28cc8978d49cae79551eb490bc1a629d
+
+[sub_resource type="StandardMaterial3D" id="paint_71c54411d5"]
+resource_name = "#c9652a r0.95"
+albedo_color = Color(0.7882353, 0.39607844, 0.16470589, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(161, 162)
+material = SubResource("paint_71c54411d5")
+add_uv2 = true
+size = Vector3(15.599999, 0.005, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="paint_e1f30151fe"]
+resource_name = "#c79a3a r0.95"
+albedo_color = Color(0.78039217, 0.6039216, 0.22745098, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(161, 162)
+material = SubResource("paint_e1f30151fe")
+add_uv2 = true
+size = Vector3(15.599999, 0.005, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="paint_7f7b8c32de"]
+resource_name = "#2f6f73 r0.95"
+albedo_color = Color(0.18431373, 0.43529412, 0.4509804, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(161, 162)
+material = SubResource("paint_7f7b8c32de")
+add_uv2 = true
+size = Vector3(15.599999, 0.005, 0.16)
+
+[node name="TvNewsRunner" type="StaticBody3D" unique_id=1730329077]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0025, -0.19)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0025, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0025, 0.19)
+mesh = SubResource("box_3")

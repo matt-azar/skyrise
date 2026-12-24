@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 803e7c1e65d0d99ade449a382b1d02d0 as 3659a087aa5a84603f2a3450145d5866
+
+[ext_resource type="Script" path="res://game/theater/decor_clock.gd" id="ext_1"]
+
+[node name="DecorClock" type="StaticBody3D" unique_id=1009875821]
+script = ExtResource("ext_1")

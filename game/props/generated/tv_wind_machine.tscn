@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d8062787e1da9f1bcbcb24b2bebc52f2 as c6ab7badcd86290c247a914acffa18ba
+
+[ext_resource type="Script" path="res://game/props/tv_studio/foley/wind_machine.gd" id="ext_1"]
+
+[node name="TvWindMachine" type="StaticBody3D" unique_id=1800832741]
+script = ExtResource("ext_1")

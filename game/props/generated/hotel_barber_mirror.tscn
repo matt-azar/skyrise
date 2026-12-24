@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 0253495637d605eea94ef4787b523f06 as dd441b5d6d5c8e50a978eaa4cd3c036f
 
 [ext_resource type="Script" path="res://game/props/hotel/barber_mirror.gd" id="ext_1"]
 

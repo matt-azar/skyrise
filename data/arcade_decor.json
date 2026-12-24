@@ -1,0 +1,22 @@
+{
+  "games": {
+    "blackout": {"title": "Blackout", "maker": "Halfmoon", "year": 1986, "back": "The whole city goes dark. You have two flippers and a steel ball."},
+    "moth_hour": {"title": "Moth Hour", "maker": "Halfmoon", "year": 1984, "back": "One lamp. Every moth in the city. Do not let them land."},
+    "empty_avenue": {"title": "Empty Avenue", "maker": "Halfmoon", "year": 1985, "back": "The traffic is heavy tonight. Nobody is driving it."},
+    "night_watch": {"title": "Night Watch", "maker": "Halfmoon", "year": 1983, "back": "Light every lamp on the floor. Something is putting them out."},
+    "dead_orbit": {"title": "Dead Orbit", "maker": "Halfmoon", "year": 1981, "back": "Clear the sky one satellite at a time. Mind the pieces."},
+    "submarine_sunday": {"title": "Submarine Sunday", "maker": "Lantern Soft", "year": 1983, "back": "A family outing, four hundred feet down. Pack sandwiches."},
+    "rooftop_kings": {"title": "Rooftop Kings", "maker": "Tin Robot", "year": 1986, "back": "Two keepers, one sky. Bring your pigeons home before he does."},
+    "pretzel_panic": {"title": "Pretzel Panic", "maker": "Tin Robot", "year": 1982, "back": "Twist, salt, serve. The line goes around the block."},
+    "tunnel_fourteen": {"title": "Tunnel Fourteen", "maker": "Lantern Soft", "year": 1985, "back": "There are thirteen tunnels under the river. Bring string."},
+    "high_iron": {"title": "High Iron", "maker": "Kestrel", "year": 1984, "back": "Forty stories up on a twelve-inch beam. Lunch is at noon."},
+    "laundromat": {"title": "Laundromat", "maker": "Tin Robot", "year": 1989, "back": "Match the socks before they hit the floor. One is always missing."},
+    "taxi_to_mars": {"title": "Taxi to Mars", "maker": "Kestrel", "year": 1987, "back": "The meter is running. So is the oxygen."},
+    "bodega_cat": {"title": "Bodega Cat", "maker": "Tin Robot", "year": 1988, "back": "Guard the store. Nap in the sun. Knock over nothing important."},
+    "lamplighter": {"title": "The Lamplighter", "maker": "Lantern Soft", "year": 1990, "back": "Sixty hours, nine wards, one flame. Saves to the cartridge."},
+    "snow_day": {"title": "Snow Day", "maker": "Kestrel", "year": 1991, "back": "School is closed. The hill is open. Two to four players."},
+    "glass_harbor": {"title": "Glass Harbor", "maker": "Lantern Soft", "year": 1992, "back": "The ships come in every night. They have not been built yet."},
+    "pigeon_post": {"title": "Pigeon Post", "maker": "Halfmoon", "year": 1981, "back": "Deliver the mail by wing. Avoid statues."},
+    "vending_zero": {"title": "Vending Zero", "maker": "Kestrel", "year": 1993, "back": "Two machines. One quarter. Exact change only."}
+  }
+}

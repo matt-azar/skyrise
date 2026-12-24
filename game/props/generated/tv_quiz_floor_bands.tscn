@@ -1,0 +1,49 @@
+[gd_scene format=3]
+; built from bcb3ae652504bf10385e939422a0b863 as d18a5e176228b3dfdbd067e58d81e230
+
+[sub_resource type="StandardMaterial3D" id="paint_64a127f23a"]
+resource_name = "#d06a28 r0.25"
+albedo_color = Color(0.8156863, 0.41568628, 0.15686275, 1)
+roughness = 0.25
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(61, 62)
+material = SubResource("paint_64a127f23a")
+add_uv2 = true
+size = Vector3(5.6, 0.0039999997, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="paint_b97a7f276b"]
+resource_name = "#c79a3a r0.25"
+albedo_color = Color(0.78039217, 0.6039216, 0.22745098, 1)
+roughness = 0.25
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(61, 62)
+material = SubResource("paint_b97a7f276b")
+add_uv2 = true
+size = Vector3(5.6, 0.0039999997, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="paint_382ed9ae4a"]
+resource_name = "#2f6f73 r0.25"
+albedo_color = Color(0.18431373, 0.43529412, 0.4509804, 1)
+roughness = 0.25
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(61, 62)
+material = SubResource("paint_382ed9ae4a")
+add_uv2 = true
+size = Vector3(5.6, 0.0039999997, 0.16)
+
+[node name="TvQuizFloorBands" type="StaticBody3D" unique_id=2023137265]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, -0.24)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, 0.24)
+mesh = SubResource("box_3")

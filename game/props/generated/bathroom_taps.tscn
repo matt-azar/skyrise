@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 55e45d569ceca6bd57d60c109ef74dec as 276b3fbd5784c2d30542ca9d87cd3ad6
 
 [ext_resource type="Script" path="res://game/props/penthouse/bedroom_sinks.gd" id="ext_1"]
 

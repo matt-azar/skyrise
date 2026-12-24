@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c87f2d67ac7c15d7a824250648a461c7 as bc8f3471544a2f0eb22b84edf9c307d8
 
 [ext_resource type="Material" path="res://art/materials/bowling_walnut.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/bowling/decor_poster_perfect.tscn" id="ext_2"]
