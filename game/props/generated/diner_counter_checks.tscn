@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 4ab0ad4b3b51980845aadb74e644ee19 as 9ddc55815e6a712bb57fc9b822eb2e77
+
+[ext_resource type="Script" path="res://game/props/diner/counter_checks.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.1, 0.02, 0.1)
+
+[node name="DinerCounterChecks" type="StaticBody3D" unique_id=1249754007]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.01, 0)
+shape = SubResource("box_1")

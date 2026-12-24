@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9b1b6dd0fe32a2d916b2b1fc81d6ea69 as d159befaba2e6e5e593f10cc5fc7d179
+
+[ext_resource type="Script" path="res://game/props/diner/yard_moonwatch.gd" id="ext_1"]
+
+[node name="DinerYardSky" type="StaticBody3D" unique_id=1201121741]
+script = ExtResource("ext_1")
