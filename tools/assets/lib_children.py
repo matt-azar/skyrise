@@ -424,8 +424,8 @@ def city() -> dict:
     return {"title": "The City", "by": "Etchings by Joseph Pennell, 1908. The small tower was cut by Tobias Wren.", "ground": ("6d7a9c", "141f38"),
         "words": [["I am a poor lad, and live in one of the narrowest", "of lanes; but I do not want for light, as my room is", "high up in the house, with an extensive prospect", "over the neighbouring roofs."], None],
         "pieces": [dict(id="sky", art=rim(sky, 4), kind="v", z=-1.36, lean=-82, size=3.6, glow=1), dict(id="towers", art=rim(night, 5), kind="v", z=-0.95, lean=-80, size=3.6, glow=1),
-            dict(id="liberty", art=rim(lady, 6), kind="flap", at=[-1.2, -0.1], turn=18, size=1.0, fold=1), dict(id="tower", art=rim(tower, 6), kind="flap", at=[0.95, 0.42], turn=-8, size=0.66, fold=-1, glow=1, tab={"move": "light", "words": ["Turn the paper wheel", "Turn it back"], "sound": "wheel"}),
-            dict(id="rows", art=rim(rows, 5), kind="v", z=1.12, lean=82, size=3.5)]}
+            dict(id="liberty", art=rim(lady, 6), kind="flap", at=[-1.2, -0.1], turn=18, size=1.0, fold=1), dict(id="tower", art=rim(tower, 6), kind="flap", at=[0.95, 1.18], turn=-8, size=0.66, fold=-1, glow=1, tab={"move": "light", "words": ["Turn the paper wheel", "Turn it back"], "sound": "wheel"}),
+            dict(id="rows", art=rim(rows, 5), kind="v", z=0.5, lean=82, size=3.5)]}
 
 
 def pack(pieces: list[dict], limit=2048) -> tuple[Image.Image, list[dict]]:
