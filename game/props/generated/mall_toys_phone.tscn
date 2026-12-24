@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/mall/east15/toy_phone.gd" id="ext_1"]
+
+[node name="MallToysPhone" type="StaticBody3D" unique_id=1851354403]
+script = ExtResource("ext_1")
