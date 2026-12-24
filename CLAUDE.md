@@ -44,7 +44,7 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 All storeys are one scene, loaded once. The hotel is the example: a well through four storeys with stairs in it.
 
 - In `data/building.json`, give each storey a stop on consecutive levels, all naming the same floor, with `"storey"` counting from 0. Storeys are 4.0 m apart (8.0 above the lobby). `"lift"` sets another height, such as a mezzanine inside a tall hall.
-- In the floor's data, a room, wall, prop or light takes `"storey": 1`. Its heights then count from that storey's floor. Ceilings are at most 3.8, but a wall or room may be taller where nothing is above it.
+- In the floor's data, a room, wall, prop or light takes `"storey": 1`. Its heights then count from that storey's floor. Ceilings are at most 3.75, or they show through the floor above, but a wall or room may be taller where nothing is above it.
 - Every storey needs its own walls and the elevator opening at z = 1.3.
 - `wells` cut the ceilings and floors between two storeys. `stairs` are straight flights, `landings` join flights that turn, and `rails` guard edges. The schema describes each value. Leave the rail out where a flight arrives.
 - About 0.19 to 0.22 m of run for each 0.178 m of rise is steep, and 0.28 m is comfortable: 6.2 m of run for a whole storey, 2.8 to 3.2 m for half.
