@@ -6,6 +6,8 @@ const ROWS := 88
 const ROW := 0.0165
 const FOOT := 0.46
 const ACROSS := 9
+const WIDE := 0.54
+const DEEP := 0.4
 
 var lights_on := true
 
@@ -17,6 +19,7 @@ var _lamp: OmniLight3D
 
 func _ready() -> void:
 	remember()
+	_build_shaft()
 	_draw_windows()
 	_switch = handle("", Vector3(0.62, 1.5, 0.1), Vector3(0, 1.2, 0.26), func(_by: Player) -> void:
 		lights_on = not lights_on
@@ -47,6 +50,17 @@ static func visited() -> Array[int]:
 	return found
 
 
+## The upper walls go straight up, like the real ones. They cover the narrower
+## boxes in the prop's data, which would need a new bake to change.
+func _build_shaft() -> void:
+	const LOW := 1.31
+	const HIGH := 1.93
+	box(Vector3(WIDE, HIGH - LOW, DEEP), Vector3(0, (LOW + HIGH) / 2.0, 0), "#c9bfa8 r0.8")
+	for x: float in [-0.27, -0.09, 0.09, 0.27]:
+		box(Vector3(0.014, HIGH - LOW, DEEP + 0.01), Vector3(x, (LOW + HIGH) / 2.0, 0), "#b8ad95 r0.8")
+	box(Vector3(WIDE + 0.03, 0.02, DEEP + 0.03), Vector3(0, 1.94, 0), "#b08a45 r0.3 m1")
+
+
 func _draw_windows() -> void:
 	var been := visited()
 	var tools: Array[SurfaceTool] = []
@@ -57,14 +71,10 @@ func _draw_windows() -> void:
 		tools.append(tool)
 	var pane := Blocks.box_mesh(Vector3(0.028, ROW * 0.62, 0.004), "#23304c r0.15")
 	for level: int in range(3, ROWS + 1):
-		# The tower steps back twice, as the real one does.
-		var step := 0 if level < 52 else (1 if level < 74 else 2)
-		var wide: float = [0.54, 0.44, 0.32][step]
-		var deep: float = [0.4, 0.33, 0.25][step]
 		for face: int in 4:
-			var along := wide if face % 2 == 0 else deep
-			var out := deep if face % 2 == 0 else wide
-			var count := floori(along / (0.54 / ACROSS))
+			var along := WIDE if face % 2 == 0 else DEEP
+			var out := DEEP if face % 2 == 0 else WIDE
+			var count := floori(along / (WIDE / ACROSS))
 			for i: int in count:
 				var turn := Basis(Vector3.UP, face * PI / 2.0)
 				var at := turn * Vector3((i - (count - 1) / 2.0) * along / count, FOOT + level * ROW, out / 2.0 + 0.002)

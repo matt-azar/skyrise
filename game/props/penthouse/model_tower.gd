@@ -4,9 +4,7 @@ extends Prop
 
 const SCALE := 0.01
 const PLINTH := 0.12 # How high the streets lie.
-const TIERS: Array[Array] = [ # Up to this level, and half its width and depth.
-	[4, 0.285, 0.235], [10, 0.262, 0.212], [24, 0.243, 0.193], [44, 0.226, 0.176], [66, 0.212, 0.162], [81, 0.2, 0.15],
-]
+const HALF := Vector2(0.2, 0.15) # Half its width and depth. It goes straight up.
 const SITE := Rect2(-0.62, -0.55, 1.24, 1.1)
 
 var level := 80
@@ -62,21 +60,16 @@ func _ready() -> void:
 
 
 func _build_tower() -> void:
+	var tall := _height(_top + 1)
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var low := 0.0
-	for tier: Array in TIERS:
-		var high := _height(int(tier[0]) + 1)
-		_block(tool, Vector3(tier[1] * 2.0, high - low, tier[2] * 2.0), Vector3(0, (low + high) / 2.0, 0))
-		low = high
+	_block(tool, Vector3(HALF.x * 2.0, tall, HALF.y * 2.0), Vector3(0, tall / 2.0, 0))
 	var mesh := tool.commit()
 	mesh.surface_set_material(0, _paint)
 	part(mesh, Vector3(0, PLINTH, 0)).name = "Tower"
-	low = 0.0
-	for tier: Array in TIERS: # A brass edge on every setback.
-		low = _height(int(tier[0]) + 1)
-		box(Vector3(tier[1] * 2.0 + 0.008, 0.007, tier[2] * 2.0 + 0.008), Vector3(0, PLINTH + low, 0), "pent_brass")
-	var crown := PLINTH + low
+	for edge: float in [_height(2), tall]: # Brass over the lobby and under the crown.
+		box(Vector3(HALF.x * 2.0 + 0.008, 0.007, HALF.y * 2.0 + 0.008), Vector3(0, PLINTH + edge, 0), "pent_brass")
+	var crown := PLINTH + tall
 	for step: Array in [[0.15, 0.1, 0.03], [0.1, 0.065, 0.055], [0.055, 0.035, 0.075]]:
 		box(Vector3(step[0] * 2.0, step[2], step[1] * 2.0), Vector3(0, crown + step[2] / 2.0, 0), "#8f7d5e r0.6")
 	cylinder(0.004, 0.09, Vector3(0, crown + 0.115, 0), "pent_brass")
