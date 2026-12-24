@@ -6,18 +6,20 @@ extends Prop
 const SEAT := "HallChair29"
 ## Beside it and across from it.
 const NEAR_SEATS: Array[String] = ["HallChair30", "HallChair25", "HallChair26"]
-const DEFAULT := "night_thoughts"
+const DEFAULTS: Array[String] = ["night_thoughts", "time_machine", "emma"] ## Before anything was read.
 const AHEAD := 9 ## Pages further on.
 const STAY := 6.0 ## Seconds.
-const AWAY := 4.5
+const AWAY := 4.0
 ## The notes on the slip. The book and the place in it choose one.
 const NOTES: Array[String] = ["Slower here.", "He should have\nstayed home.", "Read this part\naloud. Quietly.", "I had forgotten\nthe weather in it.", "She knows.\nShe has known since\npage 9.",
 	"Not the ending\nI remember.", "Ask at the desk\nif there is more.", "You are catching up.", "Skipped nothing.", "Somebody has\npressed a leaf here.", "Twice, now.\nIt was better twice.", "Do not look ahead.\nI did."]
 
 var book := ""
-var place := 0
+var place: Dictionary = {}
+## What the player had read when it was laid open here.
+var behind: Dictionary = {}
 
-var _open: Node3D
+var _open: LibOpenBook
 var _slip: Label3D
 var _seat: Seat
 var _stay := 0.0
@@ -26,6 +28,9 @@ var _said_warm := false
 
 func _ready() -> void:
 	remember()
+	_open = LibOpenBook.new()
+	_open.page = 0.15
+	add_child(_open)
 	var paper := pivot(Vector3(0.31, 0.0012, 0.05))
 	paper.rotation.y = -0.2
 	box(Vector3(0.11, 0.0012, 0.15), Vector3.ZERO, "#e9dfc4 r0.95", paper)
@@ -58,16 +63,22 @@ func _seat_of(chair: String) -> Seat:
 	return node.find_children("*", "Seat", true, false)[0] as Seat if node != null else null
 
 
-## [book id, page] of what the reader reads now.
-func wanted() -> Array:
+## {"id", "place"} of the last thing the player read, or a first book for the night.
+func wanted() -> Dictionary:
 	var library := Lanthorn.of(self)
 	var last: Dictionary = library.memory.get("last_read", {}) if library != null else {}
 	var id := String(last.get("id", ""))
-	if id.is_empty() or LibBooks.entry(id, self).is_empty():
-		var ids := LibBooks.all().keys()
-		id = DEFAULT if LibBooks.all().has(DEFAULT) or ids.is_empty() else String(ids[0])
-		return [id, AHEAD * 3]
-	return [id, int(last.get("place", 0)) + AHEAD]
+	if not id.is_empty() and not LibBooks.entry(id, self).is_empty():
+		return {"id": id, "place": last.get("place", {})}
+	for first: String in DEFAULTS:
+		if LibBooks.all().has(first):
+			return {"id": first, "place": {}}
+	return {"id": "", "place": {}}
+
+
+## As the player left it, but some pages further on.
+func _further(id: String, from: Dictionary) -> Dictionary:
+	return LibPages.new(id, int(from.get("size", 1)), self).further(from, AHEAD if not from.is_empty() else AHEAD * 3)
 
 
 func _look_round() -> void:
@@ -84,7 +95,7 @@ func _look_round() -> void:
 	if library == null or library.is_any_watched([global_position + Vector3(0, 0.1, 0), global_position + Vector3(0, 0.1, 0.5), global_position + Vector3(-0.4, 0.4, 0)] as Array[Vector3]):
 		return
 	var now := wanted()
-	if now[0] != book or now[1] != place:
+	if now.id != String(behind.get("id", "")) or now.place != behind.get("place", {}):
 		_turn_to(now)
 	var lamps := get_tree().get_first_node_in_group(LibHallLamps.GROUP) as LibHallLamps
 	if lamps != null and not lamps.lit[lamps.reader]:
@@ -104,27 +115,20 @@ func _on_sat(_player: Player) -> void:
 	_said_warm = true
 
 
-func _turn_to(now: Array) -> void:
-	book = String(now[0])
-	place = int(now[1])
-	_slip.text = NOTES[absi(hash(book) + place) % NOTES.size()]
-	if _open != null:
-		_open.queue_free()
-	_open = _lay()
-	if _open != null:
-		add_child(_open)
-		Blocks.light_from_probes(_open)
-
-
-func _lay() -> Node3D:
-	return null
+func _turn_to(now: Dictionary) -> void:
+	behind = now.duplicate(true)
+	book = now.id
+	place = _further(book, now.place) if not book.is_empty() else {}
+	_slip.text = NOTES[absi(hash(book) + hash(str(place))) % NOTES.size()]
+	_open.show_book(book, place)
 
 
 func capture() -> Variant:
-	return {"book": book, "place": place}
+	return behind
 
 
+## The book in `behind` may be gone, or be older than what was read since.
 func restore(state: Variant) -> void:
 	var kept := state as Dictionary
-	if not LibBooks.entry(String(kept.get("book", "")), self).is_empty():
-		_turn_to([String(kept.book), int(kept.get("place", 0))])
+	if not LibBooks.entry(String(kept.get("id", "")), self).is_empty():
+		_turn_to({"id": String(kept.id), "place": kept.get("place", {})})

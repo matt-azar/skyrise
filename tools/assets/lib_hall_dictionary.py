@@ -14,7 +14,7 @@ import collections, gzip, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-WANTED = 18700
+WANTED = 18000
 # Slurs, and words whose entries of 1913 are written with contempt.
 LEAVE_OUT = re.compile(r"negro|nigg|mulatto|quadroon|octoroon|squaw|savages?\b|savagery|heathen|barbar|\bjews?\b|jewess|hottentot|kaffir|\bcaf+[ei]r|coolie|chinaman|chinam|\bjap\b|gyps|half-?breed|half-?caste|papist|popish|idiot|imbecil|lunatic|cripple|harlot|whore|prostitut|strumpet|lewd|coition|copulat|sexual|venereal|\brape|ravish|bastard|excrement|\bdung|\banus|\bpenis|vagina|testicl|genital|slaves?\b|slavery|enslave|indians?\b|bushm[ae]n|darky|darkey|pickaninny|mongol|ethiop|eunuch|concubin|catamite|sodom|pederast|bugger|aborig|\braces?\b|\btribes?\b|african|cannibal|suicid", re.I)
 DAYS = """noctuary lucubration crepuscule quire palimpsest marginalia colophon vellum incunabula folio lantern lucifugous noctivagant

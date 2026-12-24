@@ -1,1 +1,58 @@
-{"papers": []}
+{
+ "papers": [
+  {
+   "id": "times_1886",
+   "name": "The New York Times",
+   "date": "October 29, 1886",
+   "about": "The Statue of Liberty is unveiled."
+  },
+  {
+   "id": "times_1910",
+   "name": "The New York Times",
+   "date": "May 30, 1910",
+   "about": "Albany to New York, by air."
+  },
+  {
+   "id": "times_1912",
+   "name": "The New York Times",
+   "date": "April 16, 1912",
+   "about": "The Titanic is lost."
+  },
+  {
+   "id": "times_1914",
+   "name": "The New York Times",
+   "date": "July 29, 1914",
+   "about": "The week it began."
+  },
+  {
+   "id": "times_1918",
+   "name": "The New York Times",
+   "date": "November 11, 1918",
+   "about": "The morning it ended."
+  },
+  {
+   "id": "times_1925",
+   "name": "The New York Times",
+   "date": "January 25, 1925",
+   "about": "An eclipse over the city."
+  },
+  {
+   "id": "times_1926",
+   "name": "The New York Times",
+   "date": "August 7, 1926",
+   "about": "Gertrude Ederle swims the Channel."
+  },
+  {
+   "id": "times_1927",
+   "name": "The New York Times",
+   "date": "May 21, 1927",
+   "about": "Lindbergh is over the ocean."
+  },
+  {
+   "id": "times_1930",
+   "name": "The New York Times",
+   "date": "March 14, 1930",
+   "about": "A ninth planet, not yet named."
+  }
+ ]
+}

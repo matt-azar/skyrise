@@ -16,11 +16,11 @@ func _ready() -> void:
 	words("CHANDELIERS", 0.014, Vector3(0, 0.097, 0.0165), Color("1f2a44"), "serif_bold").visibility_range_end = 4.0
 	_handle = handle("", Vector3(0.18, 0.26, 0.06), Vector3(0, 0, 0.03), func(_player: Player) -> void:
 		sound("click", Vector3.ZERO, -6.0, 0.7)
-		_set(not on))
-	_set(on)
+		_show(not on))
+	_show(on)
 
 
-func _set(now: bool) -> void:
+func _show(now: bool) -> void:
 	on = now
 	_handle.prompt = "Put out the chandeliers" if now else "Light the chandeliers"
 	for i: int in 2:
@@ -33,4 +33,4 @@ func capture() -> Variant:
 
 
 func restore(state: Variant) -> void:
-	_set(bool(state))
+	_show(bool(state))

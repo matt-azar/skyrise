@@ -52,7 +52,7 @@ func _ready() -> void:
 		front.visibility_range_end = 16.0
 		stick.add_child(front)
 		_hung.append(stick)
-		_handles.append(handle("Take down %s, %s" % [paper.name, paper.date], Vector3(wide, 0.5, 0.08), Vector3(0, -0.22, 0.02), func(player: Player) -> void: read(i, player), stick))
+		_handles.append(handle("Take down %s, %s" % [paper.name, paper.date], Vector3(wide, 0.5, 0.08), Vector3(0, -0.22, 0.14), func(player: Player) -> void: read(i, player), stick))
 	_paint = StandardMaterial3D.new()
 	_paint.roughness = 0.95
 	_paint.emission_enabled = true # Small print has to be readable at night.

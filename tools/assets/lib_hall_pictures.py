@@ -12,7 +12,16 @@ from PIL import Image, ImageOps
 Image.MAX_IMAGE_PIXELS = None
 SOURCE, OUT = Path(sys.argv[1]), Path(__file__).resolve().parents[2] / "art/grand_library/hall"
 # Newspapers: the original, and how much of each edge to cut away (left, top, right, bottom).
-PAPERS = {}
+PAPERS = {
+    "times_1886": ("p_1886_10_29.jpg", (0.022, 0.026, 0.027, 0.016)),
+    "times_1910": ("p_1910_05_30.jpg", (0.02, 0.024, 0.022, 0.04)),
+    "times_1912": ("p_1912_04_16.jpg", (0.026, 0.03, 0.029, 0.024)),
+    "times_1925": ("p_1925_01_25.jpg", (0.03, 0.05, 0.038, 0.026)),
+    "times_1926": ("p_1926_08_07.jpg", (0.03, 0.045, 0.036, 0.04)),
+    "times_1927": ("p_1927_05_21.jpg", (0.021, 0.014, 0.023, 0.018)),
+    "times_1930": ("p_1930_03_14.jpg", (0.03, 0.02, 0.034, 0.018)),
+    "times_1914": ("p_1914_07_29.png", (0, 0, 0, 0)), "times_1918": ("p_1918_11_11.jpg", (0.03, 0.04, 0.03, 0.02)),
+}
 
 
 def sky():
