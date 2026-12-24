@@ -7,7 +7,7 @@ extends Node3D
 
 const MODEL := "res://art/models/jazz_camera_people.glb"
 const FACTS := "res://data/jazz_club/camera_people.json"
-const MOMENTS := 16
+const MOMENTS := 14
 ## How many turn up, by how many pictures before could have shown somebody.
 const COMING: Array[int] = [0, 0, 1, 2, 4, 7, 11, 16, 22, 28]
 const NEAREST := 2.2

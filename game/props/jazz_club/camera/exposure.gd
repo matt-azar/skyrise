@@ -94,6 +94,8 @@ static func _cut(shot: Image) -> Image:
 	var wide := mini(roundi(tall * SHAPE), shot.get_width())
 	var cut := shot.get_region(Rect2i((shot.get_width() - wide) / 2, 0, wide, tall))
 	cut.convert(Image.FORMAT_RGB8)
+	if tall >= LullCameraAlbum.SIZE.y * 1.5: # Melts the dots that people are made of.
+		cut.shrink_x2()
 	cut.resize(LullCameraAlbum.SIZE.x, LullCameraAlbum.SIZE.y, Image.INTERPOLATE_LANCZOS)
 	cut.convert(Image.FORMAT_L8)
 	cut.convert(Image.FORMAT_RGB8)

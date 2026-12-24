@@ -181,7 +181,7 @@ def sofa():
 def moon():
     """A paper moon with a face, hung on two wires. The lap of the crescent is the seat."""
     ox, oy, oR = 0.0, 0.86, 0.8
-    ix, iy, ir = 0.34, 1.0, 0.64
+    ix, iy, ir = 0.22, 1.08, 0.63
     # Where the two circles cross, seen from each middle.
     dx, dy = ix - ox, iy - oy
     dist = math.hypot(dx, dy)
@@ -205,17 +205,17 @@ def moon():
         inner.append([x, y])
     parts = [prism(outer + inner, 0.1, 0, 0, 0, "#e9e2cb r0.75"), prism([[ox + (px - ox) * 1.012, oy + (py - oy) * 1.012] for px, py in outer] + inner, 0.07, 0, 0, 0, "#b9b2a0 r0.7")]
     front = 0.052
-    parts += [tube([[-0.40, 1.24, 0], [-0.34, 1.215, 0], [-0.27, 1.225, 0]], 0.009, NAVY, z=front, sides=6), tube([[-0.42, 1.33, 0], [-0.33, 1.36, 0], [-0.26, 1.34, 0]], 0.007, NAVY, z=front, sides=6)]
-    parts += [tube([[0.004 * i, 0, 0], [0.01 * i - 0.012, -0.04, 0]], 0.005, NAVY, x=-0.38 + 0.045 * i, y=1.215, z=front, sides=5) for i in range(3)]
-    parts += [tube([[-0.40, 0.985, 0], [-0.33, 0.965, 0], [-0.27, 0.992, 0]], 0.008, "#a5452f r0.6", z=front, sides=6), cyl(0.15, 0.004, -0.46, 1.0, front, "#d98a70 r0.8", turn=[90, 0, 0])]
-    parts[-1]["at"][1] = 1.0
+    parts += [tube([[-0.51, 1.24, 0], [-0.45, 1.215, 0], [-0.38, 1.225, 0]], 0.009, NAVY, z=front, sides=6), tube([[-0.53, 1.33, 0], [-0.44, 1.36, 0], [-0.37, 1.34, 0]], 0.007, NAVY, z=front, sides=6)]
+    parts += [tube([[0.004 * i, 0, 0], [0.01 * i - 0.012, -0.04, 0]], 0.005, NAVY, x=-0.49 + 0.045 * i, y=1.215, z=front, sides=5) for i in range(3)]
+    parts += [tube([[-0.51, 0.985, 0], [-0.44, 0.965, 0], [-0.38, 0.992, 0]], 0.008, "#a5452f r0.6", z=front, sides=6), cyl(0.15, 0.004, -0.57, 1.04, front, "#d98a70 r0.8", turn=[90, 0, 0])]
+    parts[-1]["at"][1] = 1.04
     # A shelf to sit on, and a box behind that carries it.
-    parts += [b(0.46, 0.03, 0.3, 0.33, 0.365, 0.0, "#e9e2cb r0.75", r=0.012), b(0.3, 0.34, 0.16, 0.33, 0.02, -0.12, "#1a2038 r0.9"), hit(0.5, 0.39, 0.3, 0.33, 0, 0), hit(0.4, 1.5, 0.12, -0.55, 0.1, 0)]
+    parts += [b(0.46, 0.03, 0.3, 0.22, 0.44, 0.0, "#e9e2cb r0.75", r=0.012), b(0.3, 0.41, 0.16, 0.22, 0.02, -0.12, "#1a2038 r0.9"), hit(0.5, 0.46, 0.3, 0.22, 0, 0), hit(0.4, 1.5, 0.12, -0.55, 0.1, 0)]
     parts += [cyl(0.003, 3.6 - y, x, y, 0, NICKEL) for x, y in ((outer[2][0], outer[2][1]), (-0.6, 1.36))]
     for x, y, r in ((0.95, 1.55, 0.09), (0.72, 1.95, 0.06), (-0.95, 1.7, 0.07)): # Stars on threads.
         pts = [[(r if k % 2 == 0 else r * 0.42) * math.sin(math.pi * k / 5), (r if k % 2 == 0 else r * 0.42) * math.cos(math.pi * k / 5) + r] for k in range(10)]
         parts += [prism(pts, 0.012, x, y - r, 0.02, "#c9a24a r0.4 m0.5"), cyl(0.002, 3.6 - y - r, x, y + r, 0.02, NICKEL)]
-    return prop(parts, merge=True, seats=[{"at": [0.33, 0.4, 0.04], "size": [0.5, 0.9, 0.5]}])
+    return prop(parts, merge=True, seats=[{"at": [0.22, 0.475, 0.04], "size": [0.5, 0.9, 0.5]}])
 
 
 def stool(h=0.46, mat=WOOD, top=VELVET):
@@ -323,9 +323,9 @@ def place():
         c("finishing", "jazz_camera_finishing", -13.85, -14.53), c("light_table", "jazz_camera_light_table", -11.9, -14.53), c("retouch_stool", "jazz_camera_work_stool", -12.35, -13.8, 180), paper("camera_retouching", -12.45, -14.52, 0, 0.965, "jazz_camera/retouching"),
         c("clock", "jazz_camera_clock", -13.85, -14.84, 0, 2.35), paper("camera_prices", -14.7, -14.84, 0, 1.75, "jazz_camera/prices", standing=True, fixed=True),
         # Friends of the house, on the wall over the retouching desk.
-        *[c(f"photo_{i}", "jazz_picture", x, -14.9, 0, y, picture=picture, **k) for i, (x, y, picture, k) in enumerate([(-12.55, 1.78, "horne", {}), (-11.9, 1.84, "fitzgerald", {}), (-11.25, 1.78, "holiday_mister", {"tilt": -1.5})])],
+        *[c(f"photo_{i}", "jazz_picture", x, -14.85, 0, y, picture=picture, **k) for i, (x, y, picture, k) in enumerate([(-12.55, 1.78, "horne", {}), (-11.9, 1.84, "fitzgerald", {}), (-11.25, 1.78, "holiday_mister", {"tilt": -1.5})])],
         # Portraits.
-        c("backdrop", "jazz_camera_backdrop", -8.36, -12.3, -90), c("moon", "jazz_camera_moon", -9.35, -11.9, -90), c("stool", "jazz_camera_stool", -9.75, -13.1, -90),
+        c("backdrop", "jazz_camera_backdrop", -8.36, -12.3, -90), c("moon", "jazz_camera_moon", -9.35, -12.05, -90), c("stool", "jazz_camera_stool", -9.75, -13.1, -90),
         c("portrait", "jazz_camera_studio", -13.0, -12.3, -90, bulb_at=[1.12, 0.95, -3.15]), c("lamp", "jazz_camera_lamp", -11.15, -13.65, 53), c("lamp_2", "jazz_camera_lamp", -10.5, -10.65, 141, on=False), c("trunk", "jazz_camera_trunk", -10.45, -14.5),
         # The business side.
         c("desk", "jazz_camera_desk", -15.62, -13.7, 90), c("phone", "jazz_camera_phone", -15.66, -14.05, 90, 0.76), paper("camera_orders", -15.52, -13.6, 90, 0.768, "jazz_camera/orders"), c("tray", "jazz_camera_tray", -15.9, -13.4, 90, 1.95),

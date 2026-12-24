@@ -338,7 +338,7 @@ func _rest_tongs(tray: int) -> void:
 
 
 func _look_at_step(seconds: float) -> void:
-	var eye := Vector3(-1.0, 1.72, 0.66)
+	var eye := Vector3(-1.02, 1.5, 0.52)
 	var focus := EASEL + Vector3(0.06, 0.05, 0)
 	if step > Step.CHOOSE:
 		focus = TRAYS[step - 1]

@@ -9,7 +9,7 @@ extends Prop
 const FIELD := 40.0
 const GLASS := 0.86
 const LENS := Vector3(0, 1.28, -0.42)
-const AIM_DOWN := 0.045
+const AIM_DOWN := 0.085
 const SHARP := 0.62 ## Where the focus is right.
 
 @export var bulb_at := Vector3(0, 1.0, -3.0) ## The far bulb, from the prop's origin.

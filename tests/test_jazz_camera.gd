@@ -200,6 +200,8 @@ func test_jazz_camera_portraits() -> void:
 	equal(portrait.portraits, 2, "portraits after a save")
 	drop.restore(JSON.parse_string(JSON.stringify(drop.capture())))
 	equal(drop.scene, 1, "scene after a save")
+	game.player.stand()
+	await physics_frames(5)
 
 
 func test_jazz_camera_small_things() -> void:

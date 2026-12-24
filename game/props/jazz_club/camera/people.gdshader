@@ -5,7 +5,7 @@ render_mode specular_disabled;
 // those moments. The dots melt together when the picture is made small.
 
 uniform vec3 neck = vec3(0.0, 0.5, 0.0);
-uniform float moments = 16.0;
+uniform float moments = 14.0;
 uniform float nobody = 2.0; // Moments in which nobody was there, so that the room shows through.
 uniform float soft = 0.011;
 
@@ -42,10 +42,11 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 dot_ = fract(floor(FRAGCOORD.xyx) * vec3(0.1031, 0.1030, 0.0973)); // As uneven as grain.
-	dot_ += dot(dot_, dot_.yzx + 33.33);
-	float pick = fract((dot_.x + dot_.y) * dot_.z);
-	if (abs(floor(pick * (moments + nobody)) - moment) > 0.5) {
+	// Every four by four dots hold all the moments, spread evenly.
+	ivec2 fine = ivec2(int(FRAGCOORD.x) & 1, int(FRAGCOORD.y) & 1);
+	ivec2 coarse = ivec2((int(FRAGCOORD.x) >> 1) & 1, (int(FRAGCOORD.y) >> 1) & 1);
+	float pick = float(4 * (2 * (fine.x ^ fine.y) + fine.y) + 2 * (coarse.x ^ coarse.y) + coarse.y) / 16.0;
+	if (abs(floor(pick * (moments + nobody) + 0.01) - moment) > 0.5) {
 		discard;
 	}
 	float tone = mix(cloth, cloth * shade, step(cloth, 0.56)); // Skin and shirts stay as they are.
