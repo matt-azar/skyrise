@@ -3506,3 +3506,24 @@ art/sounds/loop_haunted_table_breath.ogg,Made by tools/audio/haunted_table.py,Ma
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
 art/textures/jazz_carpet/color.jpg,"The club's carpet, drawn by tools/jazz_club/carpet.py",Made for Skyrise,Skyrise,Own work
+art/models/jazz_camera_people.glb,"The people in the camera girl's pictures, modeled by tools/jazz_club/camera_people.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_camera/backdrop_moon.jpg,"A painted studio backdrop, drawn by tools/jazz_club/camera_backdrops.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_camera/backdrop_skyline.jpg,"A painted studio backdrop, drawn by tools/jazz_club/camera_backdrops.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_camera/backdrop_palms.jpg,"A painted studio backdrop, drawn by tools/jazz_club/camera_backdrops.py",Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_camera_bulb.ogg,Made by tools/audio/jazz_camera.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_camera_clunk.ogg,Made by tools/audio/jazz_camera.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_camera_coin.ogg,Made by tools/audio/jazz_camera.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_camera_flutter.ogg,Made by tools/audio/jazz_camera.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_camera_pop.ogg,Made by tools/audio/jazz_camera.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_camera_press.ogg,Made by tools/audio/jazz_camera.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_camera_raise.ogg,Made by tools/audio/jazz_camera.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_camera_set.ogg,Made by tools/audio/jazz_camera.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_camera_slide.ogg,Made by tools/audio/jazz_camera.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_camera_trim.ogg,Made by tools/audio/jazz_camera.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_camera_trunk.ogg,Made by tools/audio/jazz_camera.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_camera_uke_0.ogg,Made by tools/audio/jazz_camera.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_camera_uke_1.ogg,Made by tools/audio/jazz_camera.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_camera_uke_2.ogg,Made by tools/audio/jazz_camera.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_camera_uke_3.ogg,Made by tools/audio/jazz_camera.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_camera_wheels.ogg,Made by tools/audio/jazz_camera.py,Made for Skyrise,Skyrise,Own work
+art/voices/jazz_camera/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work

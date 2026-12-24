@@ -1,0 +1,10 @@
+{
+  "lines": {
+    "hat_check": { "voice": "af_kore", "effect": "phone", "text": "Hat check. No, Birdie, nobody has left. Nobody came in, either." },
+    "hat_check_2": { "voice": "af_kore", "effect": "phone", "text": "Hat check. Forty-one hats and one I can't place. Try me after the break." },
+    "bar": { "voice": "am_adam", "effect": "phone", "text": "Bar. If it's about the picture, I had my eyes open. That's how they look." },
+    "bar_2": { "voice": "am_adam", "effect": "phone", "text": "Bar. Yeah, I turned the light on. I said I was sorry." },
+    "band_room": { "voice": "am_puck", "effect": "phone", "text": "Band room. Everybody's on ten. You want us standing or sitting?" },
+    "time": { "voice": "bf_emma", "effect": "phone", "text": "At the tone, the time will be one forty-seven. At the tone, the time will be one forty-seven." }
+  }
+}
