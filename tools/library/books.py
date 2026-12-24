@@ -120,13 +120,41 @@ class Book:
             if chapter["title"].split(".")[0] == before["title"] and all(p.startswith("![") for p in before["paragraphs"]): # The same heading twice.
                 chapter["paragraphs"] = before["paragraphs"] + chapter["paragraphs"]
                 before["paragraphs"] = []
+        for chapter in chapters[-1:]: # The publisher's notices after the end.
+            for at, text in enumerate(chapter["paragraphs"]):
+                if re.search(self.rule("ends", r"^_?(THE END|The End)[._]*$"), text):
+                    chapter["paragraphs"] = chapter["paragraphs"][:at]
+                    break
         for chapter in chapters:
             chapter["paragraphs"] = self.tidy(chapter["paragraphs"])
+            if self.rule("cards"):
+                chapter["paragraphs"] = cards(chapter["paragraphs"])
         self.trim_start(chapters)
+        titles = self.rule("titles", {})
+        for chapter in chapters:
+            for old, new in titles.items():
+                if chapter["paragraphs"] and re.search(old, chapter["title"]): # The whole of a very long title goes under the short one.
+                    chapter["paragraphs"].insert(0, "_" + re.sub(r"^((Part|Lecture|Chapter|Section) \w+\. )+", "", chapter["title"]) + "_")
+                    chapter["title"] = re.sub(old + ".*", new, chapter["title"])
+                    break
+        for src, anchor in self.rule("inserts", []):
+            self.insert(chapters, src, anchor)
         chapters = [c for c in chapters if any(not p.startswith("* * *") for p in c["paragraphs"])]
         entry = self.entry
         front = [self.rule("name", entry["title"]), "by", self.author(), *self.rule("front", [])]
         return {"title": entry["title"], "author": self.author(), "year": entry["year"], "source": entry["source"], "front": front, "chapters": chapters}
+
+    def insert(self, chapters, src, anchor):
+        """A picture from another edition, after the paragraph with these words."""
+        number, src = src
+        for chapter in chapters:
+            for at, text in enumerate(chapter["paragraphs"]):
+                if not text.startswith("![") and anchor in re.sub(r"\s+", " ", text.replace("_", "")):
+                    name = Path(src).stem + ".webp"
+                    self.pictures[name] = (number, src, src)
+                    chapter["paragraphs"].insert(at + 1, f"![{name}]()")
+                    return
+        self.reports.append(f"no place for {src}: {anchor}")
 
     def trim_start(self, chapters):
         """Leaves out the title and the author where they stand again over the first words."""
@@ -247,7 +275,7 @@ class Book:
             elif kind == "cap":
                 if with_pictures and last_image is not None and last_image < len(out):
                     head, said = out[last_image][:-1].split("](", 1)
-                    text = re.sub(r"\s*\n\s*", " ", text)
+                    text = re.sub(r"\s*\[Page \d+\.?\]", "", re.sub(r"\s*\n\s*", " ", text))
                     if self.rule("alts", False) and said and (said.lower() in text.lower() or text.lower() in said.lower()):
                         said = ""
                     if not drop.search(text):
@@ -279,6 +307,11 @@ class Book:
                     text = re.sub(old, new, text, flags=re.S)
                 text = re.sub(r"\[Illustration[^\]]*\]", "", text)
                 text = re.sub(r" +$", "", text, flags=re.M).strip("\n")
+                text = re.sub(r"\s*\[Page \d+\.?\]", "", text)
+                if "|" not in text and "---" not in text:
+                    text = text.replace("--", "—")
+                if "|" not in text and "\t" not in text:
+                    text = re.sub(r"(?<=\S)  +(?=\S)", " ", text)
                 if "\n" not in text:
                     text = text.strip()
                 if re.fullmatch(r"[\s*·•._—–-]*[*·•][\s*·•]*", text) or re.fullmatch(r"(\* ?){3,}", text):
@@ -291,14 +324,38 @@ class Book:
             if out and re.fullmatch(r"[A-Z]{2,5}", out[-1]) and all(p.startswith("![") for p in out[:-1]) and re.match(r" ?[a-z]", text):
                 out[-1] += " " + text.strip()
                 continue
+            joined = out and "\n" not in out[-1] + text and len(out[-1]) > 90 and re.search(r"[a-z]$", out[-1]) and re.match(r"[a-z]", text)
+            if joined and not out[-1].startswith("!["): # A sentence that a page or a picture broke.
+                out[-1] += " " + text
+                continue
             if self.rule("play"):
                 text = re.sub(r"^([A-Z][A-Z .,’&]+)\.\n(?=[^\n]{%d,}$)" % self.rule("play"), r"\1. ", text)
             if text == "* * *" and (not out or out[-1] == "* * *"):
                 continue
+            notes = []
+            text = re.sub(r"\s*\[Footnote(?: \w+)?: ((?:[^\[\]]|\[[^\]]*\])*)\]", lambda m: notes.append("*" + m.group(1)) or "*", text) if not text.startswith("![") else text
             out.append(text)
-        while out and out[-1] == "* * *":
+            out += notes
+        while out and re.fullmatch(r"\* \* \*|_?(THE END|FINIS|The End|Finis)[._]*", out[-1]):
             out.pop()
         return out
+
+
+def cards(paragraphs):
+    """Joins the lines of printed cards, inscriptions and lists, which came as paragraphs."""
+    out, run = [], []
+    for text in [*paragraphs, None]:
+        if text is not None and len(text) < 75 and not text.startswith(("![", "*")) and "\n" not in text and "\t" not in text and not re.search(r"^[“\"].*[.!?][”\"]$", text):
+            run.append(text)
+            continue
+        if len(run) > 2 and any(re.match(r"[a-z]", line) for line in run[1:]):
+            out.append("\n".join(run))
+        else:
+            out += run
+        run = []
+        if text is not None:
+            out.append(text)
+    return out
 
 
 def lead(blocks, at):
