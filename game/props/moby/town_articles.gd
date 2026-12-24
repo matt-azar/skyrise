@@ -41,8 +41,8 @@ var _lay := 300
 func _ready() -> void:
 	_lay_out()
 	station_here = station("Sign on for the voyage", "[1] [2] [3]  Answer      [E]  Go on      [Esc]  Leave", Vector3(0.8, 0.22, 0.6), Vector3(0, 0.88, 0.2),
-			Vector3(0, 1.5, 0.86), Vector3(0, 0.8, 0.02))
-	station_here.field_of_view = 58.0
+			Vector3(0, 1.4, 0.52), Vector3(0, 0.8, 0.13))
+	station_here.field_of_view = 52.0
 	var peleg := Voice.add_to(self, Vector3(0.55, 1.2, -0.8), 1.0)
 	var bildad := Voice.add_to(self, Vector3(-0.65, 1.2, -0.8), -1.0)
 	talk = MobyTownTalk.open(self, "owners", station_here, {"peleg": peleg, "bildad": bildad})
@@ -68,7 +68,7 @@ func _lay_out() -> void:
 	made.box(Vector3(0.001, 0.0005, SHEET.y * 0.78), PAPER + Vector3(0.115, 0.0012, 0.03), "#6e2a22 r0.9")
 	for side: float in [-1.0, 1.0]: # A slip for each captain's pen.
 		made.box(Vector3(0.2, 0.002, 0.15), Vector3(side * 0.37, 0.797, 0.0), "#d3c6a0 r0.95", Vector3(0, -side * 9.0, 0))
-	for corner: Vector2 in [Vector2(-0.19, -0.05), Vector2(0.19, 0.4)]:
+	for corner: Vector2 in [Vector2(-0.19, -0.05), Vector2(0.2, -0.05)]:
 		made.lathe([Vector2(0.018, 0), Vector2(0.02, 0.008), Vector2(0.008, 0.014), Vector2(0.01, 0.03), Vector2(0, 0.034)], Vector3(corner.x, 0.798, corner.y), "#4b4f52 r0.5 m0.4")
 	part(made.build(), Vector3.ZERO)
 	_written("SHIP’S ARTICLES", 0.017, Vector3(0, 0, -0.228), "serif_bold")

@@ -11,7 +11,7 @@ const ACROSS := 5
 const SLOT := Vector2(0.372, 0.635)
 const FIRST := Vector3(-0.744, 1.09, 0.02)
 const LETTER := Vector2(0.21, 0.255)
-const HELD_AT := Vector3(0.0, 1.03, 0.62)
+const HELD_AT := Vector3(-0.7, 1.4, 0.95)
 
 var station_here: PropStation
 ## How many letters are in their bags.
@@ -41,7 +41,6 @@ func _ready() -> void:
 		one.rotation.y = sin(i * 5.1) * 0.3
 		_pile.append(one)
 	_letter = pivot(HELD_AT)
-	_letter.rotation.x = deg_to_rad(-22)
 	part(Blocks.box_mesh(Vector3(LETTER.x, LETTER.y, 0.0015), "#cdbf98 r0.95"), Vector3.ZERO, _letter)
 	_to = words("", 0.0135, Vector3(0, LETTER.y / 2.0 - 0.026, 0.0015), Color("4a4236"), "script", _letter)
 	_text = words("", 0.0118, Vector3(-LETTER.x / 2.0 + 0.014, LETTER.y / 2.0 - 0.046, 0.0015), Color("25284a"), "hand", _letter)
@@ -53,7 +52,7 @@ func _ready() -> void:
 	_letter.hide()
 	_marker = part(_frame(), Vector3.ZERO)
 	_marker.hide()
-	station_here = station("Sort the letters", "[A] [D] [W] [S]  Choose a bag      [Space]  Put it in      [Esc]  Leave", Vector3(1.9, 1.3, 0.3), Vector3(0, 1.4, 0.05), Vector3(0, 1.42, 1.32), Vector3(0, 1.32, 0))
+	station_here = station("Sort the letters", "[A] [D] [W] [S]  Choose a bag      [Space]  Put it in      [Esc]  Leave", Vector3(1.9, 1.3, 0.3), Vector3(0, 1.4, 0.05), Vector3(-0.35, 1.42, 1.45), Vector3(-0.35, 1.36, 0))
 	station_here.field_of_view = 58.0
 	station_here.began.connect(_begin)
 	station_here.finished.connect(_finish)
