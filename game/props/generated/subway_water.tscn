@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/subway/water.gd" id="ext_1"]
+
+[node name="SubwayWater" type="StaticBody3D" unique_id=551547186]
+script = ExtResource("ext_1")

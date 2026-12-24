@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/subway/hoist.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_0a14c560e3"]
+resource_name = "#33191a r0.5 m0.2"
+albedo_color = Color(0.2, 0.09803922, 0.101960786, 1)
+metallic = 0.2
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(10, 14)
+material = SubResource("paint_0a14c560e3")
+add_uv2 = true
+size = Vector3(0.29999998, 0.24, 0.39999998)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(29, 33)
+material = SubResource("paint_0a14c560e3")
+add_uv2 = true
+size = Vector3(2.3999999, 0.17999999, 0.14)
+
+[node name="SubwayHoist" type="StaticBody3D" unique_id=534249974]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.3199997, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 5.53, 0.3)
+mesh = SubResource("box_2")
