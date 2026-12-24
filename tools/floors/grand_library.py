@@ -35,7 +35,7 @@ rooms = on(LOW,
 
 
 def inner(level, top):
-    n, south, west = (f"walls_{level}", *(([door_gap("hall_to_passage", 13)], [door_gap("stacks_to_passage", 2.6)]) if level == 28 else ([door_gap("study_to_gallery", 3)], None)))
+    n, south, west = (f"walls_{level}", *(([door_gap("hall_to_passage", 13)], [door_gap("stacks_to_passage", 0.7)]) if level == 28 else ([door_gap("study_to_gallery", 3)], None)))
     return [
         wall(f"core_south_{level}", [-8, 1.3], [8, 1.3], STONE, sorted([gap("elevator", 8, 1.2, 2.2), *south], key=lambda q: q["at"]), height=top),
         wall(f"core_west_{level}", [-8, -5], [-8, 1.3], BRICK, west, height=top), wall(f"core_east_{level}", [8, -5], [8, 1.3], STONE, height=top), wall(f"core_north_{level}", [-8, -5], [8, -5], OAK_DARK if level == 28 else PLASTER, height=top),
@@ -63,13 +63,13 @@ walls = on(LOW,
 
 wells = [well("hall_well", [-17, 4.1, 17, 15], 0, 1, STONE), well("stair_well", [11.2, -4.92, 18.2, -2.4], 0, 1, STONE), well("iron_well", [-9.3, -6.2, -8.08, 0.2], 0, 1, IRON), well("hidden_well", [2.0, -4.95, 7.0, -3.85], 0, 1, BRICK)]
 flights = [
-    stairs("great_stair", 18.2, -3.65, 90, 2.3, LIFT, 7.0, STONE, runner=CARPET, rail=STONE, rails="left"), stairs("iron_stair", -8.7, -6.2, 180, 0.95, LIFT, 6.4, IRON, rail=IRON),
+    stairs("great_stair", 18.2, -3.65, 90, 2.3, LIFT, 7.0, STONE, runner=CARPET, rail=STONE, rails="left"), stairs("iron_stair", -8.7, 0.2, 0, 0.95, LIFT, 6.4, IRON, rail=IRON),
     stairs("hidden_stair", 7.0, -4.4, 90, 0.95, LIFT, 5.0, BRICK, rail=IRON, rails="left"),
 ]
 rails = on(HIGH,
     rail("gallery_edge_north", [-16.95, 4.05], [16.95, 4.05], IRON), rail("gallery_edge_west", [-17.05, 4.05], [-17.05, 14.8], IRON), rail("gallery_edge_east", [17.05, 4.05], [17.05, 14.8], IRON),
     rail("stair_edge", [11.2, -2.35], [18.25, -2.35], IRON), rail("stair_end", [18.25, -4.85], [18.25, -2.35], IRON),
-    rail("iron_edge", [-9.35, -6.25], [-9.35, 0.2], IRON), rail("iron_end", [-9.35, -6.25], [-8.1, -6.25], IRON),
+    rail("iron_edge", [-9.35, -6.2], [-9.35, 0.25], IRON), rail("iron_end", [-9.35, 0.25], [-8.1, 0.25], IRON),
     rail("hidden_edge", [2.0, -3.8], [7.05, -3.8], IRON), rail("hidden_end", [7.05, -4.9], [7.05, -3.8], IRON),
 )
 lights = on(LOW,
