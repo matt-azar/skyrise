@@ -1,0 +1,237 @@
+{
+ "rules": {
+  "name": "the rules of the shop",
+  "style": "plaque",
+  "size": [
+   0.34,
+   0.42
+  ],
+  "paper": "e4d9bd",
+  "ink": "1c1816",
+  "accent": "7a2a22",
+  "pages": [
+   [
+    {
+     "title": "Rules of the Shop",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Wash your hands before paper. Wash them again after ink."
+    },
+    {
+     "text": "Type goes back where it came from. So do people."
+    },
+    {
+     "text": "The guillotine is locked. You know why."
+    },
+    {
+     "text": "Paste is in the white mug. Tea is in the white mug."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "T. WREN, BINDER AND PRINTER",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "desk": {
+  "name": "a note on the desk",
+  "style": "note",
+  "size": [
+   0.15,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Write anything. A page will do. Twenty thousand letters is the most my thread can hold."
+    },
+    {
+     "hand": "A blank book is still a book. I have bound worse than nothing."
+    },
+    {
+     "hand": "T. W."
+    }
+   ]
+  ]
+ },
+ "frame": {
+  "name": "a card above the type",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "To set a line",
+     "center": true
+    },
+    {
+     "text": "Left to right, and upside down. Mind your p’s and q’s, for they mind each other."
+    },
+    {
+     "text": "If it looks wrong, it is right."
+    },
+    {
+     "small": "T. W.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "press": {
+  "name": "a note by the press",
+  "style": "note",
+  "size": [
+   0.15,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "hand": "She is an Albion, and older than the building. Ink her thinly. Pull steadily. She does the rest."
+    },
+    {
+     "hand": "I do the rest of your pages under the cloth. Do not lift the cloth."
+    }
+   ]
+  ]
+ },
+ "sewing": {
+  "name": "a note by the thread",
+  "style": "note",
+  "size": [
+   0.15,
+   0.15
+  ],
+  "pages": [
+   [
+    {
+     "hand": "In at the head, round each tape, out at the tail."
+    },
+    {
+     "hand": "The needle in the cushion marked SHARP is the blunt one."
+    }
+   ]
+  ]
+ },
+ "glue": {
+  "name": "a note by the glue",
+  "style": "note",
+  "size": [
+   0.14,
+   0.16
+  ],
+  "pages": [
+   [
+    {
+     "hand": "The mug with the brush was the paste. I have moved the brush."
+    },
+    {
+     "hand": "If it is warm, it is tea. If it is tea, it is not warm. T."
+    }
+   ]
+  ]
+ },
+ "island": {
+  "name": "a note on the bench",
+  "style": "note",
+  "size": [
+   0.15,
+   0.16
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Cloth for daily bread, leather for Sunday."
+    },
+    {
+     "hand": "Gold goes on hot, and once. Breathe afterward."
+    }
+   ]
+  ]
+ },
+ "marbling": {
+  "name": "a note by the tray",
+  "style": "note",
+  "size": [
+   0.16,
+   0.18
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Moss in water, then color thrown on. It floats because it does not know any better."
+    },
+    {
+     "hand": "No two sheets alike. I have tried to make two alike. That is my trouble, not yours."
+    }
+   ]
+  ]
+ },
+ "guillotine": {
+  "name": "a sign on the guillotine",
+  "style": "plain",
+  "size": [
+   0.24,
+   0.15
+  ],
+  "paper": "e4d9bd",
+  "accent": "7a2a22",
+  "pages": [
+   [
+    {
+     "title": "LOCKED",
+     "center": true
+    },
+    {
+     "text": "The key is with Dr. Halloran, who has all ten fingers and a loud voice."
+    }
+   ]
+  ]
+ },
+ "cards": {
+  "name": "a note by the little press",
+  "style": "note",
+  "size": [
+   0.15,
+   0.16
+  ],
+  "pages": [
+   [
+    {
+     "hand": "For cards and bookplates. Pick a picture, say something short, pull the lever."
+    },
+    {
+     "hand": "Peg it on the line. The line holds eight. The ninth takes the oldest down."
+    }
+   ]
+  ]
+ },
+ "stove": {
+  "name": "a note by the stove",
+  "style": "note",
+  "size": [
+   0.16,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "hand": "The cat is not ours. She comes when the stove is lit and leaves when it is not."
+    },
+    {
+     "hand": "She signed the Tuesday sheets. Best hand in the building."
+    }
+   ]
+  ]
+ }
+}
