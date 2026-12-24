@@ -76,7 +76,7 @@ func _ready() -> void:
 	_build_fire()
 	_build_bellows()
 	_build_iron()
-	_station = station("Work at the anvil", KEYS[Step.RODS], Vector3(0.75, 0.5, 0.35), ANVIL + Vector3(0, -0.02, 0.1), Vector3(-0.08, 1.7, 2.62), Vector3(-0.02, 0.88, 1.2))
+	_station = station("Work at the anvil", KEYS[Step.RODS], Vector3(0.75, 0.5, 0.35), ANVIL + Vector3(0, -0.02, 0.1), Vector3(-0.08, 1.7, 2.62), Vector3(0.06, 0.74, 1.42))
 	_station.field_of_view = 66.0
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(_on_began)
@@ -302,7 +302,7 @@ func _process(delta: float) -> void:
 	_coals.set_shader_parameter(&"blast", blast)
 	for look: ShaderMaterial in _flames:
 		look.set_shader_parameter(&"strength", 0.32 + 0.75 * blast)
-	_light.light_energy = (0.75 + 1.7 * blast) * (0.92 + 0.05 * sin(_flicker * 11.0) + 0.04 * sin(_flicker * 27.0))
+	_light.light_energy = (0.6 + 1.5 * blast) * (0.92 + 0.05 * sin(_flicker * 11.0) + 0.04 * sin(_flicker * 27.0))
 	_roar.volume_db = lerpf(-15.0, -5.0, blast)
 	_iron.set_shader_parameter(&"heat", heat)
 

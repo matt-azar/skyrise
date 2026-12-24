@@ -38,14 +38,14 @@ func _ready() -> void:
 	_water = ShaderMaterial.new()
 	_water.shader = preload("res://game/props/moby/craft_sea.gdshader")
 	var pool := PlaneMesh.new()
-	pool.size = Vector2(1.56, 0.82)
+	pool.size = Vector2(1.56, 0.7)
 	pool.material = _water
-	part(pool, Vector3(0, SEA, -0.52)).name = "Sea"
+	part(pool, Vector3(0, SEA, -0.43)).name = "Sea"
 	var beyond := QuadMesh.new()
 	beyond.size = Vector2(1.56, 1.9)
 	beyond.material = ShaderMaterial.new()
 	(beyond.material as ShaderMaterial).shader = preload("res://game/props/moby/craft_night.gdshader")
-	part(beyond, Vector3(0, 0.95, -0.92)).name = "Night"
+	part(beyond, Vector3(0, 0.95, -0.77)).name = "Night"
 	_fin = pivot(Vector3(0, SEA, -0.5))
 	part(Shapes.prism(PackedVector2Array([Vector2(-0.07, 0), Vector2(0.05, 0), Vector2(-0.035, 0.075), Vector2(-0.06, 0.082)]), 0.008, Blocks.material("#23292a r0.3")), Vector3.ZERO, _fin)
 	_build_lantern()
@@ -60,7 +60,7 @@ func _ready() -> void:
 	_voice = Voice.add_to(self, Vector3(-0.2, 1.5, 0.1), 2.0)
 	_voice.said.connect(_on_said)
 	_lap = loop("loop_moby_craft_lap", Vector3(0, 0.3, -0.4), -9.0, 10.0)
-	_station = station("Hear the cook's sermon to the sharks", "[Space]  Go on      [Esc]  Step away", Vector3(1.4, 1.05, 0.3), Vector3(0, 1.2, 0.0), Vector3(0.12, 1.56, 0.42), Vector3(-0.02, 0.42, -0.5))
+	_station = station("Hear the cook's sermon to the sharks", "[Space]  Go on      [Esc]  Step away", Vector3(1.4, 1.05, 0.3), Vector3(0, 1.2, 0.0), Vector3(0.12, 1.55, 0.2), Vector3(-0.03, 0.2, -0.5))
 	_station.field_of_view = 70.0
 	_station.began.connect(_begin)
 	_station.finished.connect(_end)
@@ -184,7 +184,7 @@ func _process(delta: float) -> void:
 		_cord.position = _lantern.position + Vector3(0, long / 2.0, 0)
 	# The first shark's fin breaks the surface. The same path is in the shader.
 	var along := fposmod(_clock * 0.26, 3.8) - 1.9
-	_fin.position = Vector3(along, SEA - 0.03 + 0.02 * _stir, -0.52 - 0.26 + 0.07 * sin(_clock * 0.7))
+	_fin.position = Vector3(along, SEA - 0.03 + 0.02 * _stir, -0.43 - 0.22 + 0.07 * sin(_clock * 0.7))
 	_fin.visible = absf(along) < 0.72 and not is_white()
 	_splash -= delta * (0.25 + 2.2 * _stir)
 	if _splash <= 0.0 and not is_white():

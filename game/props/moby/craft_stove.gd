@@ -42,8 +42,9 @@ func _ready() -> void:
 	_embers = ShaderMaterial.new()
 	_embers.shader = preload("res://game/props/moby/craft_coals.gdshader")
 	var bed := BowlingAssembly.new()
-	for i: int in 26:
-		bed.ball(Vector3(0.09, 0.06, 0.08), Vector3(fposmod(i * 0.377, 1.0) * 0.3 - 0.15, 0.02 + 0.03 * (i % 3), -0.05 + 0.035 * (i % 4)), "#ffffff", Vector3(i * 20, i * 50, 0), 6)
+	for i: int in 56: # A bank of coals behind the opening, higher in the middle
+		var x := fposmod(i * 0.377, 1.0) * 0.27 - 0.135
+		bed.ball(Vector3(0.055, 0.045, 0.05), Vector3(x, (0.17 - 4.0 * x * x) * fposmod(i * 0.618, 1.0), 0.052), "#ffffff", Vector3(i * 20, i * 50, 0), 6)
 	_embers_mesh = part(bed.build(), Vector3(-0.45, 0.36, 0.36))
 	_embers_mesh.material_override = _embers
 	_door = pivot(DOOR)

@@ -117,7 +117,7 @@ func _build_oar() -> void:
 		outline.append(Vector2.from_angle(PI / 2.0 + TAU * i / 10.0) * (0.032 if i % 2 == 0 else 0.013))
 	var mesh := Shapes.prism(outline, 0.002, Blocks.material(VERMILION))
 	for i: int in STARS: # The Plough, more or less
-		var spot: Vector2 = [Vector2(-0.24, 0.02), Vector2(-0.13, 0.035), Vector2(-0.03, 0.015), Vector2(0.09, 0.0), Vector2(0.13, -0.05), Vector2(0.27, -0.045), Vector2(0.28, 0.035)][i]
+		var spot: Vector2 = [Vector2(-0.3, 0.012), Vector2(-0.21, 0.03), Vector2(-0.125, 0.014), Vector2(-0.04, 0.0), Vector2(-0.03, -0.055), Vector2(0.075, -0.04), Vector2(0.09, 0.04)][i]
 		var star := part(mesh, BLADE + Vector3(spot.x, spot.y, 0.0115))
 		star.rotation.z = i * 0.7
 		_stars.append(star)

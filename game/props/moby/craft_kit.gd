@@ -14,7 +14,7 @@ const ROPE := "#8f7a55 r0.95"
 const LEATHER := "#3b2a1d r0.75"
 const HICKORY := "#5d4a35 r0.95"
 const OIL_LIGHT := Color(1.0, 0.72, 0.44)
-const FIRE_LIGHT := Color(1.0, 0.5, 0.2)
+const FIRE_LIGHT := Color(1.0, 0.6, 0.32)
 
 
 ## Runs a prop's `_process` only while the player is within `reach` meters, and

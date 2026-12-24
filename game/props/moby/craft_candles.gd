@@ -144,8 +144,8 @@ func _build_mold() -> void:
 func _build_box() -> void:
 	var small := BowlingAssembly.new() # Snuffer scissors
 	for side: float in [-1.0, 1.0]:
-		small.box(Vector3(0.012, 0.004, 0.11), Vector3(-0.35 + side * 0.008, 0.006, -0.02), MobyCraft.STEEL, Vector3(0, side * 9.0, 0))
-		small.add(Shapes.tube(MobyCraft.ring(0.014), 0.003, null, 5), Vector3(-0.35 - side * 0.016, 0.006, 0.045), MobyCraft.IRON)
+		small.box(Vector3(0.012, 0.004, 0.11), Vector3(-0.39 + side * 0.008, 0.006, 0.14), MobyCraft.STEEL, Vector3(0, side * 9.0, 0))
+		small.add(Shapes.tube(MobyCraft.ring(0.014), 0.003, null, 5), Vector3(-0.39 - side * 0.016, 0.006, 0.205), MobyCraft.IRON)
 	part(small.build(), BOX)
 	var lying := BowlingAssembly.new()
 	lying.add(MobyCraft.candle_mesh(), Vector3.ZERO, MobyCraft.WAX, Vector3(0, 0, -90))
@@ -160,7 +160,7 @@ func _build_box() -> void:
 	for i: int in FULL:
 		_laid.multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY, Vector3(0.012 * (floori(i / 8.0) % 2), 0.022 * floori(i / 8.0), -0.1 + 0.028 * (i % 8))))
 		_untrimmed.multimesh.set_instance_transform(i, Transform3D(Basis(Vector3.UP, sin(i * 5.0) * 0.12), Vector3(0, 0.022 * floori(i / 6.0), -0.09 + 0.03 * (i % 6))))
-	_box_handle = handle("", Vector3(0.85, 0.24, 0.45), BOX + Vector3(0, 0.1, 0), _use_box)
+	_box_handle = handle("", Vector3(0.6, 0.24, 0.45), BOX + Vector3(0.13, 0.1, 0), _use_box) # The candle dish stands at its left.
 
 
 static func cake_mesh() -> Mesh:

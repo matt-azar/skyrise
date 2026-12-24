@@ -57,13 +57,13 @@ func _ready() -> void:
 	for side: int in 2:
 		var arm := pivot(Vector3.ZERO)
 		var sleeve := BowlingAssembly.new() # Rolled linen, down to where the milk covers the hands
-		sleeve.lathe([Vector2(0.034, -0.03), Vector2(0.036, 0.0), Vector2(0.045, 0.012), Vector2(0.047, 0.05), Vector2(0.044, 0.058), Vector2(0.05, 0.2), Vector2(0.06, 0.45), Vector2(0.075, 0.9)], Vector3.ZERO, "#8d8069 r0.95", Vector3.ZERO, 14)
+		sleeve.lathe([Vector2(0.034, -0.03), Vector2(0.036, 0.0), Vector2(0.045, 0.012), Vector2(0.047, 0.05), Vector2(0.044, 0.058), Vector2(0.05, 0.2), Vector2(0.06, 0.45), Vector2(0.075, 0.9)], Vector3.ZERO, "#b9b09e r0.95", Vector3.ZERO, 14)
 		for i: int in 7:
-			sleeve.add(Shapes.tube(_fold(0.047 + 0.0025 * i, i), 0.0035, null, 5), Vector3(0, 0.08 + 0.05 * i, 0), "#8d8069 r0.95")
+			sleeve.add(Shapes.tube(_fold(0.047 + 0.0025 * i, i), 0.0035, null, 5), Vector3(0, 0.08 + 0.05 * i, 0), "#b9b09e r0.95")
 		part(sleeve.build(), Vector3.ZERO, arm)
 		arm.hide()
 		_arms.append(arm)
-	_word = words("", 0.034, Vector3(0, TOP + 0.05, -0.3), Color("3a2c1c"), "serif")
+	_word = words("", 0.052, Vector3(0, TOP + 0.05, -0.3), Color("2c1f12"), "serif")
 	_word.line_spacing = -6.0
 	_word.modulate.a = 0.0
 	_word.no_depth_test = true
