@@ -67,12 +67,12 @@ func _ready() -> void:
 	_paint[2].set_shader_parameter(&"front", _views[2].get_texture())
 	_paint[2].set_shader_parameter(&"back", _views[3].get_texture())
 	_make_tabs()
-	_ribbon = part(Blocks.box_mesh(Vector3(0.012, 0.0012, PAGE.y + 0.09), "#a3141c r0.6"), Vector3(0.004, 0.0, 0.03), _book)
+	_ribbon = part(Blocks.box_mesh(Vector3(0.006, 0.0012, PAGE.y + 0.07), "#a3141c r0.6"), Vector3(0.004, 0.0, 0.03), _book)
 	_voice = Voice.add_to(self, Vector3(0.5, 1.5, 0.6), -14.0)
 	_voice.earshot = 0.0
 	_station = station("Read the prompt-book", HINT, Vector3(0.62, 0.3, 0.42), MIDDLE + Vector3(0, 0.05, 0), Vector3(0, 1.62, 0.66), Vector3(0, 1.1, 0.1))
-	_station.field_of_view = 46.0
-	var out := Vector3(0, 0, 0.012) + _book.basis.y * 0.47
+	_station.field_of_view = 47.0
+	var out := Vector3(0, 0, 0.012) + _book.basis.y * 0.45
 	_station.view.position = MIDDLE + out - _station.position
 	_station.view.basis = Basis(_book.basis.x, -_book.basis.z, _book.basis.y)
 	_station.pressed.connect(_press)

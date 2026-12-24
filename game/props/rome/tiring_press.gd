@@ -55,10 +55,10 @@ func _ready() -> void:
 	_station = station("Print a playbill", HINT, Vector3(0.8, 0.8, 0.7), Vector3(0, 1.2, 0.1), Vector3(0.0, 1.75, 1.05), Vector3(0, 0.98, 0.42))
 	_station.field_of_view = 56.0
 	_station.pressed.connect(_press)
-	_station.began.connect(func() -> void: _set(line))
-	_station.finished.connect(func() -> void: _set(-1))
+	_station.began.connect(func() -> void: _compose(line))
+	_station.finished.connect(func() -> void: _compose(-1))
 	remember()
-	_set(-1)
+	_compose(-1)
 	_show()
 
 
@@ -86,7 +86,7 @@ func restore(state: Dictionary) -> void:
 	printed = []
 	for bill: Array in state.get("printed", []):
 		printed.append(_numbers(bill))
-	_set(-1)
+	_compose(-1)
 	_show()
 
 
@@ -102,7 +102,7 @@ func _draw_bill(which: int, bill: Array, lit := -1) -> void:
 	_views[which].render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
-func _set(lit: int) -> void:
+func _compose(lit: int) -> void:
 	_draw_bill(0, chosen, lit if lit >= 0 else 9)
 
 
@@ -122,12 +122,12 @@ func _press(event: InputEvent) -> void:
 	if event.is_action_pressed(&"forward") or event.is_action_pressed(&"back"):
 		line = posmod(line + (1 if event.is_action_pressed(&"back") else -1), 4)
 		sound(S + "tick", _bed.position, -14.0)
-		_set(line)
+		_compose(line)
 		Captions.say(self, RomeTiringBill.PARTS[line], 1.5)
 	elif event.is_action_pressed(&"left") or event.is_action_pressed(&"right"):
 		chosen[line] = posmod(chosen[line] + (1 if event.is_action_pressed(&"right") else -1), RomeTiringBill.LINES[line].size())
 		sound(S + "tick", _bed.position, -10.0, 1.2)
-		_set(line)
+		_compose(line)
 	elif event.is_action_pressed(&"fire"):
 		pull()
 

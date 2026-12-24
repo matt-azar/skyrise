@@ -10,13 +10,15 @@ varying float fold;
 
 void vertex() {
 	float drawn = mix(1.0, 0.2, open);
-	float waist = 1.0 - 0.42 * smoothstep(0.35, 1.0, open) * exp(-pow((UV.y - 0.62) * 4.0, 2.0));
+	float from_tie = (UV.y - 0.62) * 4.0;
+	float waist = 1.0 - 0.42 * smoothstep(0.35, 1.0, open) * exp(-from_tie * from_tie);
 	float phase = UV.x * 62.0;
 	float deep = mix(0.012, 0.03, open);
 	VERTEX.x = side * wide * (1.0 - UV.x * drawn * waist);
 	VERTEX.z = sin(phase) * deep + sin(phase * 0.43 + 1.0) * deep * 0.6 + sin(TIME * 0.7 + UV.x * 6.0) * 0.004 * UV.y;
 	float slope = cos(phase) * deep * 62.0 / (wide * drawn * waist);
-	NORMAL = normalize(vec3(slope * side, 0.0, 1.0));
+	// The right half is the plane turned inside out, so its normal gets turned round again later.
+	NORMAL = normalize(vec3(slope * side, 0.0, 1.0)) * -side;
 	fold = sin(phase);
 }
 

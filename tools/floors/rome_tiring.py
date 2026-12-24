@@ -133,7 +133,7 @@ def theater():
     parts += [b(0.004, 0.002, 1.3, (i - 9.5) * 0.105, 0.9395, -0.6, DARK) for i in range(20)]
     for i in range(9):
         x = (i - 4) * 0.23
-        parts += [sph(0.12, 0.085, 0.03, x, 0.92, 0.175, GILT, sides=12), cyl(0.05, 0.012, x, 0.94, 0.13, BRONZE), cyl(0.014, 0.012, x, 0.948, 0.13, "#efe6cc r0.6")]
+        parts += [sph(0.11, 0.06, 0.03, x, 0.92, 0.185, GILT, sides=12), cyl(0.05, 0.012, x, 0.94, 0.13, BRONZE), cyl(0.014, 0.012, x, 0.948, 0.13, "#efe6cc r0.6")]
     # The house: wider above than below, on brackets.
     W = 1.86
     parts += [b(0.05, 1.68, 1.4, sx * (W - 0.025), 0.94, -0.77, RED) for sx in (-1, 1)] + [b(2 * W, 1.7, 0.05, 0, 0.94, -1.46, DARK), b(2 * W + 0.1, 0.05, 1.5, 0, 2.6, -0.76, OAK), b(2 * W, 0.05, 1.42, 0, 0.9, -0.76, OAK)]
@@ -202,7 +202,7 @@ def desk():
     top = 1.075 - 0.03
     parts = [b(0.72, 0.035, 0.56, 0, top - 0.035, 0.032, OAK, turn=[28, 0, 0]), b(0.72, 0.05, 0.03, 0, top - 0.155, 0.277, OAK, turn=[28, 0, 0])]
     parts += [s(0.6, 0.72, 0.36, 0, 0.1, -0.02, DARK), s(0.7, 0.1, 0.46, 0, 0, -0.02, OAK), b(0.64, 0.04, 0.4, 0, 0.8, -0.02, OAK), b(0.24, 0.52, 0.012, -0.14, 0.18, 0.163, OAK), b(0.24, 0.52, 0.012, 0.14, 0.18, 0.163, OAK), sph(0.025, 0.025, 0.025, 0.05, 0.45, 0.175, GILT, sides=8), sph(0.025, 0.025, 0.025, -0.05, 0.45, 0.175, GILT, sides=8)]
-    parts += [b(0.05, 0.34, 0.3, sx * 0.27, 0.8, -0.06, OAK) for sx in (-1, 1)] + [b(0.5, 0.42, 0.03, 0, 0.8, -0.18, OAK)]
+    parts += [b(0.05, 0.14, 0.3, sx * 0.27, 0.8, -0.06, OAK) for sx in (-1, 1)] + [b(0.5, 0.3, 0.03, 0, 0.8, -0.2, OAK)]
     # A shelf at the back for candles and ink.
     parts += [b(0.84, 0.03, 0.14, 0, 1.24, -0.27, OAK), b(0.06, 0.45, 0.06, 0, 0.82, -0.24, OAK)]
     parts += [lathe([[0, 0], [0.03, 0], [0.034, 0.03], [0.012, 0.045], [0.014, 0.055], [0, 0.05]], 0.16, 1.27, -0.27, "#22303a r0.3", sides=12), tube([[0, 0, 0], [0.03, 0.12, -0.01], [0.07, 0.2, -0.02]], 0.004, LINEN, 0.16, 1.31, -0.27, sides=5)]
@@ -380,7 +380,7 @@ def lutestand():
 
 def rock():
     """Plaster over laths. One side shows how it is done."""
-    parts = [sph(1.3, 0.62, 0.95, 0, -0.1, 0, "#8a8478 r0.95", sides=9), sph(0.8, 0.5, 0.7, -0.5, -0.06, 0.12, "#7d776b r0.95", sides=8), sph(0.7, 0.72, 0.6, 0.42, -0.1, -0.2, "#918a7c r0.95", sides=8), s(1.1, 0.42, 0.75, 0, 0, 0, "none"), b(0.55, 0.05, 0.42, -0.02, 0.44, 0.1, "#9a9384 r0.95", r=0.02)]
+    parts = [sph(1.5, 1.0, 1.0, 0, -0.52, 0, "#8a8478 r0.95", sides=11), sph(0.95, 0.9, 0.8, -0.45, -0.5, 0.12, "#7d776b r0.95", sides=9), sph(0.8, 1.3, 0.62, 0.45, -0.62, -0.18, "#918a7c r0.95", sides=9), s(1.1, 0.44, 0.75, 0, 0, 0, "none"), b(0.56, 0.05, 0.42, -0.02, 0.44, 0.1, "#9a9384 r0.95", r=0.02)]
     parts += [b(0.03, 0.42, 0.03, x, 0, -0.42, PALE, turn=[14, 0, 0]) for x in (-0.3, 0, 0.3)] + [b(0.9, 0.03, 0.03, 0, 0.18, -0.43, PALE)]
     return prop(parts, merge=True, seats=[{"at": [-0.02, 0.49, 0.1], "size": [0.6, 0.1, 0.46]}])
 
@@ -418,6 +418,84 @@ def cornerpile():
     return prop(parts, merge=True)
 
 
+def rug(w, d, mat, edge):
+    parts = [b(w, 0.012, d, 0, 0, 0, mat), *[b(w - 0.3, 0.003, 0.08, 0, 0.012, sz * (d / 2 - 0.15), edge) for sz in (-1, 1)], *[b(0.08, 0.003, d - 0.3, sx * (w / 2 - 0.15), 0.012, 0, edge) for sx in (-1, 1)]]
+    n = int(w / 0.5)
+    parts += [b(0.26, 0.003, 0.26, (i - (n - 1) / 2) * 0.46, 0.012, (k - 0.5) * 0.7, edge, turn=[0, 45, 0]) for i in range(n) for k in range(2)] + [b(0.13, 0.004, 0.13, (i - (n - 1) / 2) * 0.46, 0.0125, (k - 0.5) * 0.7, mat, turn=[0, 45, 0]) for i in range(n) for k in range(2)]
+    parts += [b(0.012, 0.006, 0.07, -w / 2 + 0.03 + i * (w - 0.06) / 40, 0, sz * (d / 2 + 0.03), LINEN) for i in range(41) for sz in (-1, 1)]
+    return prop(parts, merge=True)
+
+
+def banner(mat, sign, w=0.95, h=1.9):
+    """A cloth hung from a beam on a pole, with a device sewn on both sides. Its top is at y = 0."""
+    parts = [b(w + 0.2, 0.05, 0.05, 0, -0.05, 0, DARK, shape="box"), *[sph(0.08, 0.08, 0.08, sx * (w / 2 + 0.12), -0.065, 0, GILT, sides=8) for sx in (-1, 1)]]
+    parts += [b(w, h, 0.012, 0, -h - 0.05, 0, mat), *[b(w / 5 * 0.96, 0.16, 0.012, (i - 2) * w / 5, -h - 0.19, 0, mat) for i in (0, 2, 4)], b(w, 0.05, 0.018, 0, -h + 0.04, 0, GILT), b(w, 0.05, 0.018, 0, -0.2, 0, GILT)]
+    for z in (0.012, -0.012):
+        if sign == "sun":
+            parts += [cyl(0.34, 0.01, 0, -1.02, z, GILT, turn=[90, 0, 0]), *[b(0.035, 0.17, 0.008, 0.27 * math.sin(math.tau * i / 12), -1.1 + 0.27 * math.cos(math.tau * i / 12), z, GILT, turn=[0, 0, -30 * i]) for i in range(12)]]
+        else:
+            parts += [sph(0.16, 0.055, 0.012, 0.25 * math.cos(a) * 0.9, -1.0 + 0.29 * math.sin(a), z, GILT, sides=8) for a in [math.tau * i / 14 for i in range(14)]] + [b(0.05, 0.5, 0.008, 0, -1.22, z, "#c4c8cc r0.5 m0.4"), b(0.2, 0.04, 0.012, 0, -0.86, z, GILT), b(0.035, 0.13, 0.012, 0, -0.83, z, DARK)]
+    return prop(parts, merge=True)
+
+
+def paint_table():
+    """Where the scenery is painted: a wing half done, pots, brushes, a cloth on the floor."""
+    parts = [b(2.2, 0.006, 1.7, 0, 0, 0, CANVAS)] + [sph(0.1 + 0.05 * (i % 3), 0.004, 0.09 + 0.03 * (i % 2), 0.95 * math.sin(i * 2.2), 0.005, 0.7 * math.cos(i * 1.7), ["#27407a", "#8c1f22", "#d6a13a", "#3f7a5c"][i % 4] + " r0.6", sides=9) for i in range(12)]
+    # A tall easel with a tree on it, sky behind.
+    parts += [s(0.07, 2.5, 0.07, sx * 0.62, 0, -0.42, OAK, turn=[-6, 0, 0]) for sx in (-1, 1)] + [b(1.5, 0.06, 0.1, 0, 0.5, -0.22, OAK), b(1.4, 1.75, 0.03, 0, 0.56, -0.3, "#9db3b5 r0.95", turn=[-6, 0, 0])]
+    lean = lambda y: -0.268 - 0.105 * (y - 1.435)
+    parts += [b(0.16, 0.8, 0.006, 0.12, 0.62, lean(1.02) , "#5a4028 r0.9", turn=[-6, 0, 3]), b(1.38, 0.26, 0.006, 0, 0.575, lean(0.7), "#7a8a4c r0.95", turn=[-6, 0, 0])]
+    parts += [sph(0.4 + 0.1 * (i % 2), 0.34, 0.012, 0.12 + 0.3 * math.cos(i * 1.25), 1.3 + 0.2 * math.sin(i * 1.25), lean(1.47 + 0.2 * math.sin(i * 1.25)) + 0.004 + i * 0.001, ["#3e5c3a r0.95", "#56743f r0.95", "#6b8a48 r0.95"][i % 3], sides=11) for i in range(6)]
+    for i, mat in enumerate(("#27407a", "#8c1f22", "#d6a13a", "#3f7a5c", "#e8dcc4")):
+        x, z = 0.35 + 0.2 * (i % 3), 0.2 + 0.24 * (i // 3)
+        parts += [lathe([[0, 0], [0.08, 0], [0.09, 0.17], [0.083, 0.17], [0.076, 0.13], [0, 0.13]], x, 0.006, z, CLAY, sides=14, solid=True), cyl(0.15, 0.004, x, 0.136, z, mat + " r0.3")]
+    parts += [b(0.34, 0.03, 0.24, -0.62, 0.42, 0.3, OAK), *[b(0.04, 0.42, 0.04, -0.62 + sx * 0.13, 0, 0.3 + sz * 0.08, OAK) for sx in (-1, 1) for sz in (-1, 1)], tube([[0, 0, 0], [0.32, 0.02, 0.02]], 0.012, PALE, -0.78, 0.46, 0.27, sides=6), b(0.09, 0.025, 0.05, -0.42, 0.465, 0.29, "#3a2a1c r0.95")]
+    return prop(parts, merge=True)
+
+
+def shields():
+    """Three round shields and two spears on a wall."""
+    parts = [tube([[-0.95 * d, 0, 0.05], [0.95 * d, 1.5, 0.07]], 0.014, OAK, 0, 0, 0, sides=7) for d in (-1, 1)] + [lathe([[0, 0], [0.016, 0], [0.03, 0.06], [0, 0.22]], 0.95 * d, 1.48, 0.07, "#9ba0a0 r0.4 m0.7", sides=8, turn=[0, 0, -52 * d]) for d in (-1, 1)]
+    for x, y, mat in ((-0.62, 0.62, BLUE), (0.62, 0.62, RED), (0, 0.95, "#a8873c r0.45 m0.7")):
+        parts += [lathe([[0, 0], [0.33, 0], [0.34, 0.02], [0.3, 0.03], [0.12, 0.08], [0.1, 0.12], [0, 0.14]], x, y - 0.07, 0.15, mat, sides=26, turn=[90, 0, 0]), lathe([[0.31, 0], [0.345, 0.005], [0.345, 0.03], [0.31, 0.035], [0.31, 0]], x, y - 0.0175, 0.1, GILT, sides=26, turn=[90, 0, 0])]
+        parts += [sph(0.045, 0.045, 0.03, x + 0.22 * math.cos(math.tau * i / 8), y - 0.02 + 0.22 * math.sin(math.tau * i / 8), 0.135, GILT, sides=7) for i in range(8)]
+    return prop(parts, merge=True)
+
+
+def throne():
+    """Caesar's chair: gilt in front, and packing-case behind."""
+    parts = [s(0.78, 0.1, 0.72, 0, 0, 0, OAK), s(0.66, 0.34, 0.56, 0, 0.1, -0.02, "#a8822f r0.5 m0.4"), b(0.6, 0.08, 0.52, 0, 0.42, 0.0, "#6d1a18 r0.95", r=0.03), s(0.66, 1.0, 0.07, 0, 0.42, -0.28, "#a8822f r0.5 m0.4"), b(0.5, 0.6, 0.03, 0, 0.6, -0.235, "#6d1a18 r0.95", r=0.012), b(0.7, 1.35, 0.02, 0, 0.08, -0.33, PALE)]
+    for sx in (-1, 1):
+        parts += [b(0.07, 0.3, 0.07, sx * 0.31, 0.42, 0.2, GILT), b(0.09, 0.05, 0.56, sx * 0.31, 0.7, -0.02, GILT, r=0.015), sph(0.1, 0.1, 0.1, sx * 0.31, 0.7, 0.25, GILT, sides=10), sph(0.11, 0.13, 0.11, sx * 0.29, 1.42, -0.28, GILT, sides=10), b(0.05, 1.3, 0.03, sx * 0.25, 0.1, -0.35, OAK)]
+    parts += [lathe([[0.1, 0], [0.13, 0.01], [0.13, 0.03], [0.1, 0.035], [0.1, 0]], 0, 1.42, -0.27, GILT, sides=18, turn=[90, 0, 0])]
+    return prop(parts, merge=True, seats=[{"at": [0, 0.5, 0.03], "size": [0.54, 0.1, 0.46]}])
+
+
+def makers_table():
+    """Where the properties are made: glue, plaster hands, half a crown, and beets."""
+    parts = [s(2.1, 0.06, 0.8, 0, 0.8, 0, PALE, r=0.01), *[s(0.09, 0.8, 0.09, sx * 0.93, 0, sz * 0.3, OAK) for sx in (-1, 1) for sz in (-1, 1)], b(1.9, 0.04, 0.66, 0, 0.2, 0, OAK), *[b(2.0, 0.1, 0.03, 0, 0.7, sz * 0.36, OAK) for sz in (-1, 1)], hit(1.9, 0.75, 0.66, 0, 0, 0)]
+    parts += [lathe([[0, 0], [0.09, 0], [0.12, 0.12], [0.115, 0.16], [0.1, 0.16], [0, 0.1]], -0.75, 0.86, -0.1, IRON, sides=16), tube([[0, 0, 0], [0.06, 0.22, -0.02]], 0.008, PALE, -0.75, 0.95, -0.1, sides=6)]
+    parts += [sph(0.1, 0.1, 0.1, -0.35 + 0.1 * (i % 3), 0.86 + 0.07 * (i // 3), 0.12 + 0.05 * (i // 3), "#6b1230 r0.6", sides=10) for i in range(5)] + [tube([[0, 0, 0], [0.02, 0.05, 0.02], [0.06, 0.08, 0.05]], 0.006, "#7c1638 r0.7", -0.35 + 0.1 * i, 0.94, 0.12, sides=5) for i in range(3)]
+    parts += [lathe([[0, 0], [0.06, 0], [0.13, 0.07], [0.125, 0.07], [0, 0.02]], -0.02, 0.86, -0.18, CLAY, sides=20), cyl(0.2, 0.004, -0.02, 0.91, -0.18, "#5a0f28 r0.2")]
+    parts += [lathe([[0.09, 0], [0.095, 0], [0.095, 0.045], [0.09, 0.045], [0.09, 0]], 0.35, 0.86, 0.1, "#d6a13a r0.4 m0.6", sides=22), b(0.4, 0.002, 0.26, 0.36, 0.86, 0.1, PAPER), *[sph(0.09, 0.05, 0.035, 0.2 + 0.055 * i, 0.862, -0.2 + 0.02 * math.sin(i * 3), "#cfa03a r0.5 m0.5", sides=7) for i in range(6)]]
+    parts += [b(0.28, 0.02, 0.035, 0.78, 0.86, 0.15, "#8d8a84 r0.4 m0.7", turn=[0, 25, 0]), cyl(0.035, 0.13, 0.86, 0.87, -0.15, OAK, turn=[0, 0, 90]), b(0.05, 0.05, 0.11, 0.78, 0.86, -0.15, IRON)]
+    parts += [*basket(0.24, 0.34, -0.55, 0.24, 0, ["#6b1230 r0.6", "#7c1638 r0.6", "#6b1230 r0.6"]), s(0.5, 0.32, 0.4, 0.15, 0.24, 0, PALE), b(0.52, 0.03, 0.42, 0.15, 0.56, 0, OAK), lathe([[0, 0], [0.1, 0], [0.15, 0.14], [0.13, 0.28], [0.07, 0.3], [0, 0.3]], 0.68, 0.24, 0, CLAY, sides=16)]
+    return prop(parts, merge=True)
+
+
+def ladder(h=3.6):
+    parts = [b(0.07, h, 0.05, sx * 0.24, 0, 0.42, OAK, turn=[-12, 0, 0]) for sx in (-1, 1)]
+    parts += [b(0.46, 0.04, 0.035, 0, 0.3 + 0.32 * i, 0.42 + (h / 2 - 0.3 - 0.32 * i) * math.sin(math.radians(12)), PALE) for i in range(10)] + [hit(0.55, 1.8, 0.5, 0, 0, 0.6)]
+    return prop(parts, merge=True)
+
+
+def drum():
+    """A thunder run's big brother: a great drum on a cradle."""
+    parts = [cyl(1.0, 0.7, 0, 0.42, 0, "#7a2f2a r0.6", turn=[90, 0, 0]), *[cyl(1.04, 0.05, 0, 0.745, z, PALE, turn=[90, 0, 0]) for z in (-0.33, 0.33)], *[cyl(0.97, 0.01, 0, 0.765, z, LINEN, turn=[90, 0, 0]) for z in (-0.356, 0.356)], s(0.9, 0.12, 0.6, 0, 0, 0, OAK), *[b(0.09, 0.42, 0.62, sx * 0.4, 0.1, 0, OAK, turn=[0, 0, sx * -30]) for sx in (-1, 1)], hit(0.9, 1.2, 0.7, 0, 0, 0)]
+    parts += [b(0.012, 0.012, 0.72, 0.505 * math.cos(math.tau * i / 14), 0.764 + 0.505 * math.sin(math.tau * i / 14), 0, LINEN, turn=[0, 0, 0]) for i in range(14)]
+    return prop(parts, merge=True)
+
+
 def rope():
     parts = [lathe([[0.11, 0], [0.14, 0.03], [0.11, 0.06], [0.08, 0.03], [0.11, 0]], 0, 0.045 * i, 0, "#8a744a r0.95", sides=16) for i in range(4)]
     return prop(parts, merge=True)
@@ -433,6 +511,7 @@ PROPS = {
     "rome_tiring_dressing": dressing(), "rome_tiring_cupboard": cupboard(), "rome_tiring_shelf": shelves(), "rome_tiring_bier": prop([hit(2.0, 0.57, 0.62, 0, 0, 0)], script="rome/tiring_bier"),
     "rome_tiring_tub": tub(), "rome_tiring_heart": heart(), "rome_tiring_lute": lutestand(), "rome_tiring_rock": rock(), "rome_tiring_lion": lion(), "rome_tiring_flats": flats(),
     "rome_tiring_curtain_red": curtain(2.4, CRIMSON), "rome_tiring_curtain_canvas": curtain(1.7, CANVAS), "rome_tiring_curtain_blue": curtain(2.4, "#25405a r0.95"), "rome_tiring_pile": cornerpile(), "rome_tiring_rope": rope(),
+    "rome_tiring_rug": rug(3.4, 1.7, "#5d1d1c r0.98", "#b08a48 r0.95"), "rome_tiring_rug_blue": rug(2.6, 1.5, "#24394a r0.98", "#a89468 r0.95"), "rome_tiring_banner_sun": banner("#25405a r0.95", "sun"), "rome_tiring_banner_laurel": banner(CRIMSON, "laurel"), "rome_tiring_easel": paint_table(), "rome_tiring_shields": shields(), "rome_tiring_throne": throne(), "rome_tiring_makers": makers_table(), "rome_tiring_ladder": ladder(), "rome_tiring_drum": drum(),
     "rome_tiring_cushion": prop([], script="rome/tiring_cushion"), "rome_tiring_remark": REMARK(), "rome_tiring_candle": prop([], script="rome/tiring_candle"),
     "rome_tiring_low_table": prop([s(0.5, 0.04, 0.4, 0, 0.6, 0, OAK, r=0.01), *[turned(sx * 0.19, z, 0.6, 0.03, OAK) for sx in (-1, 1) for z in (-0.14, 0.14)], b(0.42, 0.03, 0.32, 0, 0.14, 0, OAK), hit(0.42, 0.6, 0.32, 0, 0, 0)], merge=True),
 }
@@ -480,10 +559,13 @@ def place():
               notice("tiring_toy_card", 1.86, -13.18, 0, 1.75, "toy")]
     props[-1]["at"] = [2.75, -14.4]
     # Puppets and the bench they are mended on.
-    props += [P("tiring_rack", T + "rack", -6.0, -14.72, 0, None, None, None, None, hung="caesar,brutus,cassius,antony,portia,calpurnia,soothsayer,casca,poet,lucius", turns=True, high=1.62),
+    props += [P("tiring_rack", T + "rack", -6.34, -14.74, 0, None, None, None, None, hung="caesar,brutus,cassius,antony,portia,calpurnia,soothsayer,casca,poet,lucius", turns=True, high=1.62),
               P("tiring_workbench", T + "workbench", -7.48, -11.9, 90), P("tiring_workbench_candle", T + "candle", -7.62, -12.55, 90, 0.87),
               small("tiring_spare_heads", -7.38, -11.7, 90, 0.87, "Turn over a head", "Smooth on this side too.|Five heads, unpainted. They will do for anybody.|This one has a pencil cross where a mouth might go. Somebody thought better of it.", noise="rome_tiring_wood_1", pitch=1.5, size=[0.2, 0.14, 0.42], at=[0, 0.06, 0]),
               P("tiring_workbench_stool", "rome_stool", -6.8, -11.9, 90)]
+    props += [P("tiring_rug", T + "rug", 0, -11.75), P("tiring_banner_0", T + "banner_sun", -4.0, -8.4, 90, 4.4), P("tiring_banner_1", T + "banner_laurel", 4.0, -8.4, 90, 4.4), P("tiring_motto_holder", T + "rope", -4.2, -14.35),
+              carve("tiring_motto", 0, -13.075, 0, 0.29, "ALL ROME IN LITTLE", 0.058, material="#efcf82 r0.6", spacing=0.05), P("tiring_easel", T + "easel", -3.9, -11.9, 35), small("tiring_easel_sign", -3.85, -11.85, 35, 1.2, "Touch the painted tree", "Wet. You leave a small green thumbprint, and it makes quite a good bird.|Wet still. It has been drying since the play before.", noise="rome_tiring_ink", pitch=1.4, size=[1.2, 1.2, 0.3], at=[0, 0, -0.2]),
+              P("tiring_basket_north", T + "pile", 7.2, -6.35, -90), P("tiring_flats_north", T + "flats", -7.86, -6.2, 90)]
     # The press, and the paper that has come off it.
     props += [P("tiring_press", T + "press", -4.9, -5.75, 180), P("tiring_typecase", T + "typecase", -6.7, -5.65, 180), P("tiring_press_pile", T + "pile", -3.2, -5.6, 180)]
     # The prompter's corner.
@@ -498,15 +580,15 @@ def place():
     # The wardrobe.
     props += [P("tiring_mirror", T + "mirror", 11.5, -14.3), P("tiring_rail_cloaks", T + "rail", 14.2, -14.2, clothes="crimson,holes,blue,mustard,soldier", apart=0.37), P("tiring_rail_gowns", T + "rail", 17.2, -14.2, clothes="toga,green,citizen,sacking,gauze", apart=0.37),
               P("tiring_hats", T + "hatboard", 8.22, -12.0, 90, clothes="laurel,felt,hood,veil,feather,helmet", apart=0.35, high=1.75), P("tiring_actor", T + "actor", 18.7, -11.0, -90), P("tiring_doublet", T + "doublet", 18.9, -8.6, -90),
-              P("tiring_chest", T + "chest", 15.6, -7.0, 180), P("tiring_sewing", T + "sewing", 14.0, -10.9), P("tiring_sewing_stool", "rome_stool", 14.3, -10.1), P("tiring_sewing_candle", T + "candle", 13.75, -11.2, 0, 0.89),
-              notice("tiring_wardrobe_list", 19.68, -12.6, -90, 1.6, "wardrobe"), notice("tiring_errors", 13.6, -6.62, 180, 1.55, "errors"), P("tiring_wardrobe_pile", T + "pile", 18.2, -7.05, 180), P("tiring_wardrobe_bench", T + "short_bench", 8.75, -13.9, 90)]
+              P("tiring_chest", T + "chest", 15.6, -7.0, 180), P("tiring_rug_wardrobe", T + "rug_blue", 11.9, -12.7), P("tiring_sewing", T + "sewing", 14.0, -10.9), P("tiring_sewing_stool", "rome_stool", 14.3, -10.1), P("tiring_sewing_candle", T + "candle", 13.75, -11.2, 0, 0.89),
+              notice("tiring_wardrobe_list", 19.68, -12.6, -90, 1.6, "wardrobe"), notice("tiring_errors", 13.6, -6.62, 180, 1.55, "errors"), P("tiring_wardrobe_pile", T + "pile", 18.2, -7.05, 180), P("tiring_wardrobe_bench", T + "short_bench", 8.8, -13.1, 90)]
     # The players' table and what is round it.
     props += [P("tiring_players_table", T + "players_table", 16.2, -2.6), P("tiring_players_bench_0", T + "bench", 16.2, -1.75), P("tiring_players_bench_1", T + "bench", 16.2, -3.45, 180),
               paper("tiring_wages", 15.75, -2.45, 8, 0.785, "rome_tiring/wages"), paper("tiring_cast", 16.45, -2.6, -14, 0.787, "rome_tiring/cast"), paper("tiring_casca", 16.9, -2.75, 12, 0.785, "rome_tiring/roll_casca"), paper("tiring_crowd", 17.12, -2.72, -9, 0.785, "rome_tiring/roll_crowd"),
               P("tiring_table_candle_0", T + "candle", 16.05, -2.72, 0, 0.785), P("tiring_table_candle_1", T + "candle", 17.4, -2.3, 0, 0.785),
               small("tiring_tankard", 15.22, -2.5, 30, 0.782, "Drink from the tankard", "Small beer, and flat since 1599.|Better on the second try. Or you are.|It is never quite empty. Nobody has complained.", "tankard", noise="penthouse_sip", tip=0.7, lift=0.12, size=[0.16, 0.18, 0.14], at=[0, 0.07, 0]),
               small("tiring_sweets", 15.95, -2.2, 0, 0.785, "Take a sweet", "Aniseed.|A rose one. It tastes of somebody’s grandmother’s glove.|Sugar over something that was once an almond.|This one is a pearl button. You put it back.", "sweets", noise="rome_tiring_tick", pitch=1.6, size=[0.22, 0.1, 0.22], at=[0, 0.04, 0]),
-              small("tiring_purse", 15.95, -2.88, 40, 0.785, "Weigh the purse", "Seventy-five drachmas, all lead. Every citizen gets one, and gives it back at the door.", "purse", noise="rome_tiring_clash", pitch=1.8, lift=0.1, size=[0.22, 0.12, 0.16], at=[0.03, 0.05, 0]),
+              small("tiring_purse", 15.5, -2.95, 40, 0.785, "Weigh the purse", "Seventy-five drachmas, all lead. Every citizen gets one, and gives it back at the door.", "purse", noise="rome_tiring_clash", pitch=1.8, lift=0.1, size=[0.22, 0.12, 0.16], at=[0.03, 0.05, 0]),
               P("tiring_dressing", T + "dressing", 19.35, 1.4, -90), P("tiring_dressing_stool", "rome_stool", 18.6, 1.4, 90), P("tiring_dressing_candle_0", T + "candle", 19.42, 0.78, -90, 0.787), P("tiring_dressing_candle_1", T + "candle", 19.42, 2.02, -90, 0.787),
               small("tiring_powder", 19.22, 1.0, -90, 0.787, "Pat on some powder", "White, for ghosts and for senators who have just been told something.|You sneeze. Somewhere, an army takes it for a signal.", "puff", noise="rome_tiring_cloth", pitch=1.7, lift=0.14, size=[0.15, 0.14, 0.15], at=[0, 0.06, 0]),
               small("tiring_pots", 19.25, 1.42, -90, 0.787, "Open the paint pots", "Red for generals, white for ghosts, blue for the cold. There is no black, for eyes. Nobody here has needed it.|A thumbprint in the red. It is about your size.", "pots", noise="rome_tiring_tick", size=[0.28, 0.09, 0.2], at=[0, 0.04, 0.03]),
@@ -517,10 +599,15 @@ def place():
               P("tiring_cushion", T + "cushion", 15.6, 4.08, 180, 0.47, spots="-0.78,0,0.02;0.78,0,0.02;-3.0,-0.025,2.68"), P("tiring_cupboard", T + "cupboard", 19.5, -4.4, -90), P("tiring_table_curtain", T + "curtain_red", 19.68, -1.55, -90)]
     # The properties.
     props += [P("tiring_shelf", T + "shelf", 15.2, 14.5, 180), P("tiring_bier", T + "bier", 15.6, 9.4), P("tiring_tub", T + "tub", 18.0, 14.3, 200), P("tiring_heart_table", T + "low_table", 12.4, 14.45, 180), P("tiring_heart", T + "heart", 12.4, 14.45, 180, 0.64),
-              P("tiring_lute", T + "lute", 8.5, 8.9, 90, what="lute", at=[0, 0.2, 0.02], lean=-0.14), P("tiring_flats", T + "flats", 8.14, 7.0, 90), P("tiring_rock", T + "rock", 18.6, 7.6, -100), P("tiring_lion", T + "lion", 18.4, 11.0, 75),
-              P("tiring_prop_pile", T + "pile", 18.6, 5.2, 0), P("tiring_prop_rope", T + "rope", 10.9, 14.3), P("tiring_prop_pile_south", T + "pile", 9.2, 14.35, 180), P("tiring_prop_bench", T + "bench", 14.4, 5.15),
-              small("tiring_rock_sign", 18.35, 7.25, -100, 0.55, "Knock on the rock", "Plaster and laths. Brutus sits on it gently, and so should you.", noise="rome_tiring_wood_0", pitch=1.3, size=[0.3, 0.2, 0.3], at=[0.5, -0.1, 0]),
+              P("tiring_lute", T + "lute", 8.5, 8.9, 90, what="lute", at=[0, 0.2, 0.02], lean=-0.14), P("tiring_flats", T + "flats", 8.14, 7.0, 90), P("tiring_rock", T + "rock", 18.2, 7.9, -100), P("tiring_lion", T + "lion", 18.4, 11.0, 75),
+              P("tiring_prop_pile", T + "pile", 18.6, 5.2, 0), P("tiring_prop_rope", T + "rope", 10.9, 14.3), P("tiring_prop_pile_south", T + "pile", 9.2, 14.35, 180), P("tiring_prop_bench", T + "bench", 14.6, 5.15),
+              small("tiring_rock_sign", 18.1, 7.4, -100, 0.55, "Knock on the rock", "Plaster and laths. Brutus sits on it gently, and so should you.", noise="rome_tiring_wood_0", pitch=1.3, size=[0.3, 0.2, 0.3], at=[0.5, -0.1, 0]),
               small("tiring_lion_sign", 18.4, 11.0, 75, 0.7, "Pat the lion", "Straw. It glared upon Casca, and went surly by.|Its head is under a cloth, so as not to upset the crowd.|Something inside it crackles. A letter, or a mouse, or Act 6.", noise="rome_tiring_cloth", pitch=0.8, size=[1.0, 0.5, 0.5], at=[-0.1, 0.1, 0])]
+    props += [P("tiring_shields", T + "shields", 19.68, 13.0, -90, 1.35), P("tiring_shields_west", T + "shields", 8.16, 13.7, 90, 1.35), P("tiring_throne", T + "throne", 12.4, 5.3, 0), P("tiring_makers", T + "makers", 12.6, 9.0, 90), P("tiring_ladder", T + "ladder", 9.0, 5.9, 90), P("tiring_drum", T + "drum", 17.0, 5.6, 0),
+              small("tiring_drum_sign", 17.0, 5.6, 0, 0.765, "Strike the great drum", "Alarum. Everyone who is dead may get up.|Excursions. Nobody comes.|You feel it in the floor, and two floors down a crow says something.", noise="rome_tiring_drum", pitch=0.7, size=[0.9, 0.9, 0.1], at=[0, 0, 0.38]),
+              small("tiring_beets", 12.6, 9.0, 90, 0.87, "Smell the beets", "Earth and sugar. Three and thirty wounds, at two beets a wound.|One has been nibbled, by a small and unrepentant citizen.", noise="rome_tiring_cloth", pitch=1.8, size=[0.36, 0.2, 0.26], at=[-0.27, 0.07, 0.14]), P("tiring_makers_stool", "rome_stool", 13.4, 9.3, 90), P("tiring_makers_candle", T + "candle", 12.42, 8.3, 90, 0.87),
+              P("tiring_banner_2", T + "banner_sun", 11.6, 4.6, 0, 4.4), P("tiring_banner_3", T + "banner_laurel", 11.6, -6.5, 0, 4.4), P("tiring_banner_4", T + "banner_sun", 11.0, 10.6, 0, 4.4), P("tiring_rug_players", T + "rug", 16.2, 1.6), P("tiring_shields_wardrobe", T + "shields", 19.68, -8.6, -90, 1.9), P("tiring_prop_flats", T + "flats", 19.8, 7.3, -90),
+              P("tiring_trunk", T + "pile", 18.9, -14.2, 180), P("tiring_wardrobe_flats", T + "flats", 9.3, -14.78, 0)]
     # Names on the beams.
     props += [carve("tiring_sign_wardrobe", 14.6, -6.36, 0, 4.57, "WARDROBE", 0.2, material=GILT), carve("tiring_sign_players", 14.6, 4.46, 180, 4.57, "PLAYERS", 0.2, material=GILT), carve("tiring_sign_properties", 14.6, 4.74, 0, 4.57, "PROPERTIES", 0.2, material=GILT),
               carve("tiring_sign_players_north", 14.6, -6.64, 180, 4.57, "WARDROBE", 0.2, material=GILT)]

@@ -274,8 +274,8 @@ func _press(event: InputEvent) -> void:
 		return
 	match mode:
 		CHOOSING:
-			if _ending:
-				return
+			if _ending and event.is_pressed():
+				_finish_ending()
 			if event.is_action_pressed(&"left"):
 				pick(picked - 1)
 			elif event.is_action_pressed(&"right"):

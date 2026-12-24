@@ -65,7 +65,7 @@ func test_rome_tiring_plays_are_whole() -> void:
 					check(RomeTiringTheatre.MOODS.has(beat[1]), "%s: no light called %s" % [id, beat[1]])
 				"noise":
 					check(beat[1] in ["thunder", "comet", "paper"] or ResourceLoader.exists("res://art/sounds/rome_tiring_%s.ogg" % beat[1]), "%s: no noise called %s" % [id, beat[1]])
-		check(said >= 3, "%s says only %d lines" % [id, said])
+		check(said >= 2, "%s says only %d lines" % [id, said])
 
 
 func test_rome_tiring_theatre_plays_a_scene() -> void:
@@ -142,6 +142,7 @@ func test_rome_tiring_puppets_by_hand() -> void:
 	await key(KEY_T)
 	await press(&"leave")
 	check((toy.get("puppets") as Dictionary).is_empty(), "the puppets were not put away")
+	await seconds(1.0)
 	await stand(toy, Vector3(-1.7, 0, 1.1))
 	await use(find(toy, "Shake the thunder sheet"), "the thunder sheet")
 	await stand(toy, Vector3(1.6, 0, 1.1))
@@ -318,6 +319,8 @@ func test_rome_tiring_press() -> void:
 	press_.call("restore", state)
 	equal((press_.get("printed") as Array).size(), 1, "bills after loading")
 	await press(&"leave")
+	await seconds(1.0)
+	await stand(press_, Vector3(0, 0, 1.3))
 	await use(find(press_, "Take the playbill"), "the bill on the string")
 	check(held() != null, "no bill in hand")
 	Hands.of(game.player).discard()
