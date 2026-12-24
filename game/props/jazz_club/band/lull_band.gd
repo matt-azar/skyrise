@@ -26,6 +26,7 @@ const PLACES: Dictionary[StringName, Vector3] = {
 const UNIT := 5.0
 const FAR := 48.0
 const ALONE_DB := -9.0 # When it plays because nobody is there.
+const QUIET_GUITAR := -9.0
 const SILENT := -80.0
 const MOST_NOTES := 700 # In one take.
 const FEWEST_NOTES := 8 # That are worth keeping.
@@ -42,6 +43,11 @@ var sitting := &""
 ## True while it plays by itself, quietly, with nobody asking.
 var alone := false
 var counting := false
+## The guitar's amplifier. Without it a guitar is hardly heard.
+var amplified := true:
+	set(on):
+		amplified = on
+		_apply()
 
 var _about: Dictionary = {}
 var _speakers: Dictionary[StringName, AudioStreamPlayer3D] = {}
@@ -284,6 +290,18 @@ func riff_now() -> Dictionary:
 	return {"from": int(section.bar) * 4.0, "beats": int(section.bars) * 4.0, "solo": &""}
 
 
+## What the band would play if somebody only nodded: the next tune on the list.
+func up_next() -> String:
+	return LullTunes.ORDER[(LullTunes.ORDER.find(tune) + 1) % LullTunes.ORDER.size()]
+
+
+## Notes that the player has played a part with the band. True once they have had every chair.
+func sat_in_all(part: StringName) -> bool:
+	var chairs: Dictionary = _memory().get_or_add("chairs", {})
+	chairs[String(part)] = true
+	return chairs.size() >= PARTS.size()
+
+
 ## False for the part the player has.
 func is_free(part: StringName) -> bool:
 	return part != sitting
@@ -412,13 +430,20 @@ func _apply() -> void:
 		var out := part == sitting or hiding and part not in CHAMBER
 		if not out and not section.is_empty():
 			out = _wave == _section and _wave >= 0 and _is_soloist(section, part) or _gives_way(section, part)
-		_speakers[part].volume_db = SILENT if out else all + _levels[part]
+		var behind := -8.0 if sitting == &"voice" and not section.is_empty() and _has_words(section) and _is_soloist(section, part) else 0.0
+		_speakers[part].volume_db = SILENT if out else all + _levels[part] + behind + (QUIET_GUITAR if part == &"guitar" and not amplified else 0.0)
 	for part: StringName in _live:
-		_live[part].volume_db = -_duck + _levels.get(part, 0.0)
+		_live[part].volume_db = -_duck + _levels.get(part, 0.0) + (QUIET_GUITAR if part == &"guitar" and not amplified else 0.0) - (12.0 if hiding and part == &"drums" else 0.0) # There is a cloth over them.
 
 
 func _is_soloist(section: Dictionary, part: StringName) -> bool:
 	return part == StringName(section.lead) or (section.solos as Array).any(func(solo: Dictionary) -> bool: return StringName(solo.part) == part)
+
+
+func _has_words(section: Dictionary) -> bool:
+	var from := int(section.bar) * 4.0 - 1.0
+	var to := (int(section.bar) + int(section.bars)) * 4.0
+	return (_about.words as Array).any(func(line: Array) -> bool: return float(line[0][0]) >= from - 4.0 and float(line[0][0]) < to)
 
 
 ## In the riff chorus of the band's own blues the horns lie out if somebody has put another
@@ -483,16 +508,15 @@ func _on_beat(now: float) -> void:
 			chorus.emit(i)
 	var leader := leader_now()
 	if leader != _solo_was:
-		if _solo_was != &"" and _solo_was == sitting:
-			_clap()
+		if _solo_was != &"" and _solo_was == sitting and _solo_notes >= 5:
+			Lull.mark(self, "solo")
+			applaud()
 		_solo_was = leader
 		_solo_notes = 0
 
 
-func _clap() -> void:
-	if _solo_notes < 5:
-		return
-	Lull.mark(self, "solo")
+## From the tables, where nobody is sitting.
+func applaud() -> void:
 	Sounds.play(self, "radio_applause_polite", Vector3(-5.0, 0.8, 0.5), -13.0)
 	Captions.say(self, "(Applause, from the tables. Not much. Well meant.)", 4.0)
 	applauded.emit(sitting)
@@ -506,7 +530,7 @@ func _wait(delta: float) -> void:
 	if _next_alone > 0.0:
 		_next_alone -= delta
 		if _next_alone <= 0.0:
-			_play_alone(LullTunes.ORDER[(LullTunes.ORDER.find(tune) + 1) % LullTunes.ORDER.size()])
+			_play_alone(up_next())
 		return
 	if _heard or counting or _watching < 0.5:
 		return
