@@ -17,6 +17,7 @@ static var _fonts: Dictionary[String, Font] = {}
 static var _rules: Dictionary[String, PackedInt32Array] = {}
 static var _parted: Dictionary[String, String] = {}
 static var _long: RegEx
+static var _odd: RegEx
 
 
 ## A face for the page: "serif", "serif_italic", "garamond"... Its letters may stand
@@ -70,15 +71,17 @@ static func _face(id: String) -> FontFile:
 
 ## Which letters of a text no face can print.
 static func missing(text: String) -> String:
+	if _odd == null:
+		_odd = RegEx.create_from_string("[^\\x{0}-\\x{7e}—–‘’“”…éè]")
 	var out := ""
 	var seen: Dictionary[int, bool] = {}
-	for i: int in text.length():
-		var letter := text.unicode_at(i)
-		if letter < 127 or seen.has(letter):
+	for found: RegExMatch in _odd.search_all(text):
+		var letter := found.get_string().unicode_at(0)
+		if seen.has(letter):
 			continue
 		seen[letter] = true
 		if letter not in [0xad, 0x2060] and not FALLBACKS.any(func(id: String) -> bool: return _face(id).has_char(letter)):
-			out += text[i]
+			out += found.get_string()
 	return out
 
 

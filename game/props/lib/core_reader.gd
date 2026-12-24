@@ -48,6 +48,7 @@ var _quiet := 0.0
 var _tilted := false
 var _resting := false
 var _reading := false
+var _is_finished := false # Read to the last page. The ticket is stamped once the book is shut, where it can be seen.
 var _began := 0
 
 
@@ -223,6 +224,8 @@ func _end() -> void:
 	_keep()
 	_reading = false
 	_rest(false)
+	if _is_finished and is_inside_tree():
+		Lanthorn.stamp(player, "reading")
 	# The station hands the keys back in this same moment, so tell others after it has.
 	closed.emit.call_deferred()
 	if not is_inside_tree() or is_queued_for_deletion():
@@ -394,7 +397,7 @@ func turn(way: int) -> void:
 	_run = _run + 1 if way > 0 else maxi(_run - 1, 0)
 	go_to_page(goal)
 	if way > 0 and goal == book.last_page() / 2 * 2 and _run >= mini(READ_THROUGH, book.last_page() / 2):
-		Lanthorn.stamp(player, "reading")
+		_is_finished = true
 
 
 ## Goes somewhere without reading what is between.
