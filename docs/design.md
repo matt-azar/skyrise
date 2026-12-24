@@ -17,6 +17,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 5 | Food court | Order from four stalls or cook it yourself, photo booth, rocket ride, a party nobody came to |
 | 6 | Penthouse | Piano, telescope, record player |
 | 7 | Natural history museum (two stories) | Audio guide, seven dioramas, fossil preparation, a skeleton to complete, microscope, great globe and star show |
+| 8 | Aquarium (two stories) | Diving bell, feeding and lighting eight tanks, touch pool, hydrophones, jellyfish that play notes, scraping Exhibit 9 clear, spotter's card |
 | Later | Auditorium | Lighting desk, microphone, slides |
 | Later | 1980s office, mechanical floor, archive | Text adventure, breakers, microfilm |
 

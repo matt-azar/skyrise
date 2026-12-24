@@ -100,6 +100,11 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `museum_plaque_wall` and `museum_plaque_stand` show a document and a button for the audio guide. A voice line with a two-digit `"stop"` can be dialed anywhere while wearing the guide (`MuseumGuide`).
 - `tools/assets/scan.py` fetches Smithsonian scans, CC0 only. Sounds are made in `tools/audio/museum/`, and painted pictures in `tools/museum/`.
 
+## Aquarium
+
+- Levels 4 and 5. Read `docs/aquarium.md` before changing it. A prop with `game/props/aquarium/tank.gd` becomes the tank in `data/aquarium/tanks.json` that its `tank_id` names, and everything in the water uses a material from `tank.wet()`.
+- Framed pictures and posters are `aq_print`. `tools/aquarium/prints.py` makes the sheet they come from.
+
 ## Arcade
 
 - To add a machine, add it to `data/arcade.json`, copy a scene in `game/props/arcade/`, and give it an entry in `data/props.json`.

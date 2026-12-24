@@ -348,3 +348,4 @@ art/models/museum_off_ayeaye/,Daubentonia madagascariensis: Mandible,https://3d.
 art/models/museum_off_urchin/,Hemicidaris crenularis (Lamarck),https://3d.si.edu/object/3d/28591049-ec52-495c-9e4b-b46fe02ecc57,Smithsonian Institution,CC0
 art/textures/museum_off_world/,Antique style world map drawn from Natural Earth outlines,https://www.naturalearthdata.com/,Skyrise and Natural Earth,Public domain
 art/sounds/*museum_*.ogg,Made by tools/audio/museum/,Made for Skyrise,Skyrise,Own work
+art/textures/aq_prints.webp,"Sixteen plates from Kunstformen der Natur (1904) and eight posters, by tools/aquarium/prints.py",https://www.loc.gov/photos/?q=kunstformen+der+natur+haeckel,Ernst Haeckel and Adolf Giltsch (plates); Skyrise (posters),"Public domain (published 1904, scans by the Library of Congress); posters are own work"

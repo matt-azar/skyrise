@@ -14,6 +14,7 @@ A civic aquarium opened in 1962 and polished every day since. Every room uses th
 - **Round corners and circles**: portholes, columns, curved benches.
 - **Lit signs**: white letters on dark sea green, in short plain sentences.
 - The tanks are the lamps. Rooms are dim and lit by what is in the water.
+- **Framed plates and posters**: `aq_print` shows one picture from `art/textures/aq_prints.webp`. The plates are Haeckel's, from 1904, and `tools/aquarium/prints.py` draws the posters.
 
 Oddities are small and never explained. The keepers write as if everybody will be back in the morning.
 
@@ -47,6 +48,8 @@ The tunnel runs through the foot of the Ocean tank from Twilight to the Tide Roo
 `data/aquarium/tanks.json` lists the tanks and `data/aquarium/species.json` the 25 animals. A prop whose script is `game/props/aquarium/tank.gd` with `"set": {"tank_id": "reef"}` becomes that tank.
 
 Water is not drawn. Everything in a tank uses a material from `tank.wet()`, whose shader works out how much water lies between it and the camera and fades it to match. So only the glass is see-through, and a tank costs little more than its contents. Things in water take no light from the room, and the room gets none from them: each tank has one small light without shadows for that.
+
+`blinds.gd` keeps the rooms behind the dark boxes around the tanks from being drawn. Change it with `aq_shells`.
 
 - `tank.water` is the box of water in the tank's own space, and `tank.hollows` are boxes inside it that are dry.
 - `tank.wet(shader, values)` makes a material that follows the tank's water and lights. `tank.paint(color, values)` does it with the ordinary shader, `game/props/aquarium/wet.gdshader`. Write new underwater shaders by including `water.gdshaderinc` and ending with `EMISSION = underwater(...)`.
