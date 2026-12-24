@@ -24,6 +24,7 @@ A floor needs baking again after a change to its data, to `floor.tscn`, or to an
 
 - A new floor's first bake often crashes or makes no lightmap, and leaves `light.lmbake` with under 1 KB. Run it again before looking further.
 - A bake takes 1 to 7 minutes. Set `SKYRISE_TIMEOUT=2400` (seconds) for a floor of several storeys, or the time limit cuts it off.
+- Unbaked floors get a faint light from the sky everywhere, which a bake leaves out. If a dark floor's corners go black, add `"faint_light": {"color": "#a9b0bf", "energy": 0.2}` to its data and bake again.
 - Baked light stays in the public repository for good. If `light.exr` is over about 40 MB, set `"light_detail"` below 1 in the floor's data and bake again. 0.7 took the hotel from 86 MB to 36 MB.
 
 ## Measure
