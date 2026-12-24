@@ -31,6 +31,7 @@ func _ready() -> void:
 	lathe([Vector2(0, 0), Vector2(0.15, 0.004), Vector2(0.165, 0.014), Vector2(0.09, 0.012), Vector2(0.086, 0.16), Vector2(0.094, 0.19), Vector2(0, 0.194)], Vector3.ZERO, "#0c0b0d r0.35", _hat)
 	lathe([Vector2(0.0885, 0.016), Vector2(0.09, 0.02), Vector2(0.09, 0.05), Vector2(0.088, 0.054)], Vector3.ZERO, "#2a1420 r0.6", _hat)
 	var letter := Document.new()
+	letter.name = "Document"
 	letter.text = "haunted_trade/letter_father"
 	letter.position = Vector3(-0.12, HEIGHT + 0.092, 0.02)
 	letter.rotation.y = 0.25
