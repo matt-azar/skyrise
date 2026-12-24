@@ -92,7 +92,27 @@
     {"id": "deck_sign_2", "kind": "pier_sign", "at": [0, 1.42], "y": 2.6, "set": {"text": "TOPSY-TURVY DECK", "width": 2.8, "height": 0.6}, "storey": 2},
     {"id": "sconces_2", "kind": "pier_lantern", "at": [-2.6, 1.42], "y": 1.7, "repeat": {"count": [2, 1], "step": [5.2, 0]}, "storey": 2},
     {"id": "deck_sign_3", "kind": "pier_sign", "at": [0, 1.42], "y": 2.6, "set": {"text": "STARLIGHT DECK", "width": 2.8, "height": 0.6}, "storey": 3},
-    {"id": "sconces_3", "kind": "pier_lantern", "at": [-2.6, 1.42], "y": 1.7, "repeat": {"count": [2, 1], "step": [5.2, 0]}, "storey": 3}
+    {"id": "sconces_3", "kind": "pier_lantern", "at": [-2.6, 1.42], "y": 1.7, "repeat": {"count": [2, 1], "step": [5.2, 0]}, "storey": 3},
+    {"id": "carousel_ride", "kind": "pier_carousel_ride", "at": [0, 8.5]},
+    {"id": "carousel_frame", "kind": "pier_carousel_frame", "at": [0, 8.5]},
+    {"id": "carousel_organ", "kind": "pier_carousel_organ", "at": [-4.2, 4.42], "yaw": 180},
+    {"id": "carousel_gate", "kind": "pier_carousel_gate", "at": [0, 4], "yaw": 180},
+    {"id": "carousel_fence_organ", "kind": "pier_carousel_fence_organ", "at": [-1.75, 4]},
+    {"id": "carousel_fence_gate", "kind": "pier_carousel_fence_gate", "at": [1.25, 4]},
+    {"id": "carousel_fence_lever", "kind": "pier_carousel_fence_lever", "at": [3.63, 4]},
+    {"id": "carousel_fence_end", "kind": "pier_carousel_fence_end", "at": [5.36, 4]},
+    {"id": "carousel_fence_west", "kind": "pier_carousel_fence_west", "at": [-5.5, 9], "yaw": 90},
+    {"id": "carousel_fence_east", "kind": "pier_carousel_fence_east", "at": [5.5, 8.5], "yaw": 90},
+    {"id": "carousel_fence_south", "kind": "pier_carousel_fence_south", "at": [0, 13]},
+    {"id": "carousel_lever", "kind": "pier_carousel_stand", "at": [4.35, 4.2], "yaw": 180},
+    {"id": "carousel_rings", "kind": "pier_carousel_rings", "at": [4.95, 3.96], "yaw": 180},
+    {"id": "carousel_arm", "kind": "pier_carousel_arm", "at": [3.79, 5.32], "yaw": 40},
+    {"id": "carousel_ride_sign", "kind": "pier_sign", "at": [0, 4.02], "y": 1.14, "yaw": 180, "set": {"text": "THE GRAND CAROUSEL", "width": 1.14, "height": 0.3, "small": "FREE  \u00b7  CATCH THE BRASS RING", "bulbs": false}},
+    {"id": "carousel_rings_sign", "kind": "pier_sign", "at": [4.95, 3.93], "y": 1.6, "yaw": 180, "set": {"text": "BRASS RINGS", "width": 0.6, "height": 0.16, "bulbs": false, "board": "pier_wall_teal"}},
+    {"id": "carousel_airships", "kind": "pier_carousel_airships", "at": [0, 8.5], "storey": 2},
+    {"id": "carousel_mooring", "kind": "pier_carousel_mooring", "at": [0, 13.24], "storey": 2},
+    {"id": "carousel_airships_lever", "kind": "pier_carousel_stand", "at": [1.55, 13.36], "storey": 2},
+    {"id": "carousel_airships_sign", "kind": "pier_sign", "at": [0, 13.24], "y": 1.86, "set": {"text": "CAPTIVE AIRSHIPS", "width": 1.9, "height": 0.46, "small": "SIX FLYING SHIPS  \u00b7  1904"}, "storey": 2}
   ],
   "lights": [
     {"id": "l35_arrival", "at": [-3.2, 2.7], "y": 3.4, "size": [0.2, 0.2], "energy": 1.1, "range": 6, "color": "#ffc58a", "panel": false, "repeat": {"count": [2, 1], "step": [6.4, 0]}},
@@ -118,7 +138,12 @@
     {"id": "l38_walk_east", "at": [11.8, 3.6], "y": 4.85, "size": [0.2, 0.2], "energy": 1.0, "range": 6.5, "color": "#ffc58a", "panel": false, "repeat": {"count": [1, 2], "step": [0, 6.2]}, "storey": 3},
     {"id": "l38_walk_north", "at": [12.4, -6.4], "y": 4.85, "size": [0.2, 0.2], "energy": 0.9, "range": 6, "color": "#ffc58a", "panel": false, "storey": 3},
     {"id": "l38_walk_south", "at": [0, 14], "y": 4.85, "size": [0.2, 0.2], "energy": 0.8, "range": 5.5, "color": "#ffc58a", "panel": false, "storey": 3},
-    {"id": "l38_back", "at": [18.1, -10], "y": 4.85, "size": [0.2, 0.2], "energy": 0.8, "range": 6, "color": "#ffc58a", "panel": false, "storey": 3}
+    {"id": "l38_back", "at": [18.1, -10], "y": 4.85, "size": [0.2, 0.2], "energy": 0.8, "range": 6, "color": "#ffc58a", "panel": false, "storey": 3},
+    {"id": "carousel_front", "at": [0, 4.3], "y": 3.3, "size": [0.2, 0.2], "energy": 0.9, "range": 5, "color": "#ffc58a", "panel": false, "repeat": {"count": [2, 1], "step": [4.6, 0]}},
+    {"id": "carousel_under", "at": [0, 8.5], "y": 2.9, "size": [0.3, 0.3], "energy": 0.8, "range": 6, "color": "#ffc58a", "panel": false},
+    {"id": "carousel_well_1", "at": [0, 8.5], "y": 2.6, "size": [0.4, 0.4], "energy": 1.2, "range": 9, "color": "#ffc58a", "panel": false, "storey": 1},
+    {"id": "carousel_well_2", "at": [0, 8.5], "y": 2.6, "size": [0.4, 0.4], "energy": 1.2, "range": 9, "color": "#ff9a7c", "panel": false, "storey": 2},
+    {"id": "carousel_top", "at": [0, 8.5], "y": 4.6, "size": [0.4, 0.4], "energy": 1.2, "range": 8, "color": "#ffc58a", "panel": false, "storey": 3}
   ],
   "wells": [
     {"id": "coaster_well", "rect": [-19.85, -14.85, -10.4, 14.85], "from": 0, "to": 3, "material": "pier_iron_cream"},

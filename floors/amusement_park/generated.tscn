@@ -12,8 +12,24 @@
 [ext_resource type="Material" path="res://art/materials/sill.tres" id="ext_10"]
 [ext_resource type="Material" path="res://art/materials/window_frame.tres" id="ext_11"]
 [ext_resource type="PackedScene" path="res://game/core/door.tscn" id="ext_12"]
-[ext_resource type="PackedScene" path="res://game/props/generated/pier_lantern.tscn" id="ext_13"]
-[ext_resource type="PackedScene" path="res://game/props/generated/pier_sign.tscn" id="ext_14"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_carousel_airships.tscn" id="ext_13"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_carousel_arm.tscn" id="ext_14"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_carousel_fence_east.tscn" id="ext_15"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_carousel_fence_end.tscn" id="ext_16"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_carousel_fence_gate.tscn" id="ext_17"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_carousel_fence_lever.tscn" id="ext_18"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_carousel_fence_organ.tscn" id="ext_19"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_carousel_fence_south.tscn" id="ext_20"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_carousel_fence_west.tscn" id="ext_21"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_carousel_frame.tscn" id="ext_22"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_carousel_gate.tscn" id="ext_23"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_carousel_mooring.tscn" id="ext_24"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_carousel_organ.tscn" id="ext_25"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_carousel_ride.tscn" id="ext_26"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_carousel_rings.tscn" id="ext_27"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_carousel_stand.tscn" id="ext_28"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_lantern.tscn" id="ext_29"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_sign.tscn" id="ext_30"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(424, 310)
@@ -9639,51 +9655,125 @@ shape = SubResource("box_182")
 
 [node name="Props" type="Node3D" parent="." unique_id=1279332406]
 
-[node name="ArrivalSign" parent="Props" unique_id=2089118250 instance=ExtResource("ext_14")]
+[node name="ArrivalSign" parent="Props" unique_id=2089118250 instance=ExtResource("ext_30")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 1.42)
 small = "AMUSEMENTS THIRTY-FIVE FLOORS ABOVE THE SEA"
 width = 3.6
 height = 0.95
 chase = 3.0
 
-[node name="Sconces0_1_1" parent="Props" unique_id=554281190 instance=ExtResource("ext_13")]
+[node name="Sconces0_1_1" parent="Props" unique_id=554281190 instance=ExtResource("ext_29")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.7, 1.42)
 
-[node name="Sconces0_2_1" parent="Props" unique_id=554282279 instance=ExtResource("ext_13")]
+[node name="Sconces0_2_1" parent="Props" unique_id=554282279 instance=ExtResource("ext_29")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 1.7, 1.42)
 
-[node name="DeckSign1" parent="Props" unique_id=1758656545 instance=ExtResource("ext_14")]
+[node name="DeckSign1" parent="Props" unique_id=1758656545 instance=ExtResource("ext_30")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6, 1.42)
 text = "THE MIDWAY"
 width = 2.8
 
-[node name="Sconces1_1_1" parent="Props" unique_id=555467111 instance=ExtResource("ext_13")]
+[node name="Sconces1_1_1" parent="Props" unique_id=555467111 instance=ExtResource("ext_29")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 5.7, 1.42)
 
-[node name="Sconces1_2_1" parent="Props" unique_id=555468200 instance=ExtResource("ext_13")]
+[node name="Sconces1_2_1" parent="Props" unique_id=555468200 instance=ExtResource("ext_29")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 5.7, 1.42)
 
-[node name="DeckSign2" parent="Props" unique_id=1758656546 instance=ExtResource("ext_14")]
+[node name="DeckSign2" parent="Props" unique_id=1758656546 instance=ExtResource("ext_30")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.6, 1.42)
 text = "TOPSY-TURVY DECK"
 width = 2.8
 
-[node name="Sconces2_1_1" parent="Props" unique_id=556653032 instance=ExtResource("ext_13")]
+[node name="Sconces2_1_1" parent="Props" unique_id=556653032 instance=ExtResource("ext_29")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 9.7, 1.42)
 
-[node name="Sconces2_2_1" parent="Props" unique_id=556654121 instance=ExtResource("ext_13")]
+[node name="Sconces2_2_1" parent="Props" unique_id=556654121 instance=ExtResource("ext_29")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 9.7, 1.42)
 
-[node name="DeckSign3" parent="Props" unique_id=1758656547 instance=ExtResource("ext_14")]
+[node name="DeckSign3" parent="Props" unique_id=1758656547 instance=ExtResource("ext_30")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.6, 1.42)
 text = "STARLIGHT DECK"
 width = 2.8
 
-[node name="Sconces3_1_1" parent="Props" unique_id=557838953 instance=ExtResource("ext_13")]
+[node name="Sconces3_1_1" parent="Props" unique_id=557838953 instance=ExtResource("ext_29")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 13.7, 1.42)
 
-[node name="Sconces3_2_1" parent="Props" unique_id=557840042 instance=ExtResource("ext_13")]
+[node name="Sconces3_2_1" parent="Props" unique_id=557840042 instance=ExtResource("ext_29")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 13.7, 1.42)
+
+[node name="CarouselRide" parent="Props" unique_id=1033251498 instance=ExtResource("ext_26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.5)
+
+[node name="CarouselFrame" parent="Props" unique_id=1871134193 instance=ExtResource("ext_22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.5)
+
+[node name="CarouselOrgan" parent="Props" unique_id=1881813629 instance=ExtResource("ext_25")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.2, 0, 4.42)
+
+[node name="CarouselGate" parent="Props" unique_id=1032848007 instance=ExtResource("ext_23")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 4)
+
+[node name="CarouselFenceOrgan" parent="Props" unique_id=1372988798 instance=ExtResource("ext_19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0, 4)
+
+[node name="CarouselFenceGate" parent="Props" unique_id=236525928 instance=ExtResource("ext_17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, 4)
+
+[node name="CarouselFenceLever" parent="Props" unique_id=1368980325 instance=ExtResource("ext_18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.63, 0, 4)
+
+[node name="CarouselFenceEnd" parent="Props" unique_id=1829273022 instance=ExtResource("ext_16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.36, 0, 4)
+
+[node name="CarouselFenceWest" parent="Props" unique_id=237105258 instance=ExtResource("ext_21")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.5, 0, 9)
+
+[node name="CarouselFenceEast" parent="Props" unique_id=236454036 instance=ExtResource("ext_15")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.5, 0, 8.5)
+
+[node name="CarouselFenceSouth" parent="Props" unique_id=1377640538 instance=ExtResource("ext_20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13)
+
+[node name="CarouselLever" parent="Props" unique_id=1877805156 instance=ExtResource("ext_28")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.35, 0, 4.2)
+
+[node name="CarouselRings" parent="Props" unique_id=1885055785 instance=ExtResource("ext_27")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.95, 0, 3.96)
+
+[node name="CarouselArm" parent="Props" unique_id=682045062 instance=ExtResource("ext_14")]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 3.79, 0, 5.32)
+
+[node name="CarouselRideSign" parent="Props" unique_id=483311483 instance=ExtResource("ext_30")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.14, 4.02)
+text = "THE GRAND CAROUSEL"
+small = "FREE  ·  CATCH THE BRASS RING"
+width = 1.14
+height = 0.3
+bulbs = false
+
+[node name="CarouselRingsSign" parent="Props" unique_id=1062102906 instance=ExtResource("ext_30")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.95, 1.6, 3.93)
+text = "BRASS RINGS"
+width = 0.6
+height = 0.16
+board = "pier_wall_teal"
+bulbs = false
+
+[node name="CarouselAirships" parent="Props" unique_id=237023625 instance=ExtResource("ext_13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 8.5)
+
+[node name="CarouselMooring" parent="Props" unique_id=52879905 instance=ExtResource("ext_24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 13.24)
+
+[node name="CarouselAirshipsLever" parent="Props" unique_id=140688167 instance=ExtResource("ext_28")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 8, 13.36)
+
+[node name="CarouselAirshipsSign" parent="Props" unique_id=720346586 instance=ExtResource("ext_30")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.86, 13.24)
+text = "CAPTIVE AIRSHIPS"
+small = "SIX FLYING SHIPS  ·  1904"
+width = 1.9
+height = 0.46
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 
@@ -10085,6 +10175,64 @@ light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
 omni_range = 6.0
+omni_attenuation = 0.8
+
+[node name="CarouselFront_1_1" type="OmniLight3D" parent="Lights" unique_id=630133094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 4.3)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 2.34
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_attenuation = 0.8
+
+[node name="CarouselFront_2_1" type="OmniLight3D" parent="Lights" unique_id=630134183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 3.3, 4.3)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 2.34
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_attenuation = 0.8
+
+[node name="CarouselUnder" type="OmniLight3D" parent="Lights" unique_id=900847515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 8.5)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 2.08
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 6.0
+omni_attenuation = 0.8
+
+[node name="CarouselWell1" type="OmniLight3D" parent="Lights" unique_id=902904802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6, 8.5)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 3.12
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 9.0
+omni_attenuation = 0.8
+
+[node name="CarouselWell2" type="OmniLight3D" parent="Lights" unique_id=902904803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.6, 8.5)
+light_color = Color(1, 0.6039216, 0.4862745, 1)
+light_energy = 3.12
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 9.0
+omni_attenuation = 0.8
+
+[node name="CarouselTop" type="OmniLight3D" parent="Lights" unique_id=95481104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.6, 8.5)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 3.12
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
 omni_attenuation = 0.8
 
 [node name="Reflections" type="Node3D" parent="." unique_id=1611438272]
