@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 7c16fddc164a3e725f4498a7266376aa as f61680a1d0184da53c4394fe8f298b6d
+; built from 974d2a399700ba5ee2c0d02510d25771 as d00dda01a2d0f8e54239b7e90aeedfa2
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_2"]
@@ -41,7 +41,7 @@ roughness = 0.03
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(138, 138)
 _surfaces = [{
-"aabb": AABB(-0.7, 0.120000035, -0.35, 1.4, 0.85, 0.7),
+"aabb": AABB(-0.7, 0.120000035, -0.34849998, 1.4, 0.85, 0.7),
 "attribute_data": PackedByteArray("6k3vPgRzLT/qTe8+6k3vPjswFz8Ecy0/OzAXP+pN7z6jxA8/0ChxPqPEDz+GLOQ+unbgPtAocT66duA+hizkPgRzLT+2AzM/vekNP7YDMz8Ecy0//IxSP73pDT/8jFI/spAFPZT4WT9GiR8+lPhZP7KQBT1Obzo/RokfPk5vOj+GLOQ+05seP9AocT7Tmx4/hizkPhol/j7QKHE+GiX+PgfmWj7Tmx4/BHNtO9ObHj8H5lo+GiX+PgRzbTsaJf4+"),
 "format": 34359742503,
 "index_count": 36,
@@ -50,7 +50,7 @@ _surfaces = [{
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
-"vertex_data": PackedByteArray("MzMzv+xReD8zM7M+MzMzP+xReD8zM7M+MzMzv5TC9T0zM7M+MzMzP5TC9T0zM7M+MzMzP+xReD8zM7O+MzMzv+xReD8zM7O+MzMzP5TC9T0zM7O+MzMzv5TC9T0zM7O+MzMzP+xReD8zM7M+MzMzP+xReD8zM7O+MzMzP5TC9T0zM7M+MzMzP5TC9T0zM7O+MzMzv+xReD8zM7O+MzMzv+xReD8zM7M+MzMzv5TC9T0zM7O+MzMzv5TC9T0zM7M+MzMzP+xReD8zM7M+MzMzv+xReD8zM7M+MzMzP+xReD8zM7O+MzMzv+xReD8zM7O+MzMzv5TC9T0zM7M+MzMzP5TC9T0zM7M+MzMzv5TC9T0zM7O+MzMzP5TC9T0zM7O+/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+"vertex_data": PackedByteArray("MzMzv+xReD/P97M+MzMzP+xReD/P97M+MzMzv5TC9T3P97M+MzMzP5TC9T3P97M+MzMzP+xReD+XbrK+MzMzv+xReD+XbrK+MzMzP5TC9T2XbrK+MzMzv5TC9T2XbrK+MzMzP+xReD/P97M+MzMzP+xReD+XbrK+MzMzP5TC9T3P97M+MzMzP5TC9T2XbrK+MzMzv+xReD+XbrK+MzMzv+xReD/P97M+MzMzv5TC9T2XbrK+MzMzv5TC9T3P97M+MzMzP+xReD/P97M+MzMzv+xReD/P97M+MzMzP+xReD+XbrK+MzMzv+xReD+XbrK+MzMzv5TC9T3P97M+MzMzP5TC9T3P97M+MzMzv5TC9T2XbrK+MzMzP5TC9T2XbrK+/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
 }, {
 "aabb": AABB(-0.75, 0.97, -0.39999998, 1.5, 0.059999943, 0.79999995),
 "attribute_data": PackedByteArray("NEo8P2iUeD40Sjw/BHNtO7YDMz9olHg+tgMzPwRzbTvIQpY+NEo8PwtZCD80Sjw/yEKWPrYDMz8LWQg/tgMzPzswFz9GiV8/6k3vPkaJXz87MBc/xc9oP+pN7z7Fz2g/+RmlPsXPaD+GLOQ+xc9oP/kZpT5GiV8/hizkPkaJXz9olHg+tgPzPgRzbTu2A/M+aJR4Pinxsz4Ec207KfGzPlVV1T5olHg+VVXVPgRzbTvIQpY+aJR4PshClj4Ec207"),
@@ -154,7 +154,7 @@ script = ExtResource("ext_4")
 mesh = SubResource("box_1")
 
 [node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.545, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.545, 0.0015)
 shape = SubResource("box_2")
 
 [node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]

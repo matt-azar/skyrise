@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 23808354817c8c627e520d9ccf4eecb6 as eddc0175866c1c9eb0f41c3cbc0542dc
+; built from 19390f1e5221fb9279c6bfb48cf713c3 as 300fceff1fe1b5b973eedff1437352d0
 
 [sub_resource type="StandardMaterial3D" id="paint_3995a3df43"]
 resource_name = "#dcebe8 r0.9 g0.25"
@@ -40,7 +40,7 @@ size = Vector3(4, 0.049999997, 0.02)
 [node name="MallMagicFrost" type="StaticBody3D" unique_id=1240728233]
 
 [node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.525, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0015, 1.525, 0)
 mesh = SubResource("box_1")
 
 [node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
