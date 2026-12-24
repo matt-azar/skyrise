@@ -1,14 +1,12 @@
 class_name LibBinderyProof
 extends Prop
-## A proof on the wall with one mistake in it, which nobody has found in thirty-one
-## years. The words on it can be marked one by one with a blue pencil. Everyone reads
-## the small type, which is perfect.
+## A proof on the wall with one mistake in it, which is in the heading. The words on it can be marked one by one with a blue pencil.
 
 const SHEET := Vector2(0.5, 0.68)
 const HEAD: Array[String] = ["THERE IS ONE", "MISTAKE IN THE", "THE PROOF BELOW"]
 ## From Areopagitica, https://www.gutenberg.org/ebooks/608
 const BODY := "Many a man lives a burden to the earth; but a good book is the precious life-blood of a master spirit, embalmed and treasured up on purpose to a life beyond life."
-const FOOT := "One dollar to whoever finds the error. T. Wren"
+const FOOT := "Find the error for one dollar. T. Wren"
 const WRONG: Array[String] = ["That word is correct."]
 
 var tries := 0
@@ -26,8 +24,8 @@ func _ready() -> void:
 		ball(0.006, Vector3(side * (SHEET.x / 2.0 - 0.02), SHEET.y / 2.0 - 0.02, 0.006), "lib_brass_loose")
 	var y := 0.265
 	for line: String in HEAD:
-		_lines(line, "serif_bold", 0.05, y)
-		y -= 0.064
+		_lines(line, "serif_bold", 0.041, y)
+		y -= 0.058
 	y -= 0.012
 	var line := ""
 	for word: String in BODY.split(" "):
@@ -37,7 +35,7 @@ func _ready() -> void:
 			line = ""
 		line += word + " "
 	_lines(line.strip_edges(), "serif", 0.032, y)
-	_lines(FOOT, "serif_italic", 0.026, -0.3)
+	_lines(FOOT, "serif_italic", 0.022, -0.3)
 	_ring = part(QuadMesh.new(), Vector3(0, 0, 0.0062))
 	(_ring.mesh as QuadMesh).material = Blocks.material("#4a6fc0 r1 a0.4")
 	_ring.hide()

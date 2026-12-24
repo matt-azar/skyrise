@@ -11,6 +11,8 @@ const ORNAMENTS := "res://art/grand_library/bindery/ornaments/%s.webp"
 
 var what: Dictionary = {}
 
+var _ornament: Texture2D # Drawn a frame later, so something must hold on to it.
+
 
 ## `about` has title, author, face and ornament, or for a card line_1, line_2, face, ornament and plate.
 static func picture(about: Dictionary) -> SubViewport:
@@ -72,7 +74,8 @@ func _draw_page() -> void:
 	if id != "none":
 		var room := size.y - 118.0 - y
 		var side := clampf(room, 100.0, 300.0)
-		draw_texture_rect(load(ORNAMENTS % id) as Texture2D, Rect2((size.x - side) / 2.0, size.y - 112.0 - side, side, side), false, INK)
+		_ornament = load(ORNAMENTS % id) as Texture2D
+		draw_texture_rect(_ornament, Rect2((size.x - side) / 2.0, size.y - 112.0 - side, side, side), false, INK)
 	_lines(Lettering.font("serif_bold"), "THE LANTHORN LIBRARY", 25, size.y - 100.0, wide, 34.0)
 	_lines(Lettering.font("serif"), "Printed by hand", 20, size.y - 68.0, wide, 28.0)
 
@@ -85,7 +88,8 @@ func _draw_card() -> void:
 	var id := ornament(int(what.get("ornament", 0)))
 	var left := 40.0
 	if id != "none":
-		draw_texture_rect(load(ORNAMENTS % id) as Texture2D, Rect2(38, 72, 236, 236), false, INK)
+		_ornament = load(ORNAMENTS % id) as Texture2D
+		draw_texture_rect(_ornament, Rect2(38, 72, 236, 236), false, INK)
 		left = 290.0
 	var wide := size.x - left - 40.0
 	var y := 78.0
