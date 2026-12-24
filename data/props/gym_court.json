@@ -322,6 +322,9 @@
       {"size": [0.06, 1.45, 0.24], "at": [0, 0, 0], "material": "chrome", "radius": 0.006, "solid": false, "shape": "tube", "points": [[-0.03, 1.45, 0.02], [-0.03, 1.45, 0.12]], "sides": 8},
       {"size": [0.06, 1.45, 0.24], "at": [0, 0, 0], "material": "chrome", "radius": 0.006, "solid": false, "shape": "tube", "points": [[0.03, 1.45, 0.02], [0.03, 1.45, 0.12]], "sides": 8}
     ]},
+    "gym_court_notice": {"boxes": [
+      {"size": [0.42, 0.54, 0.03], "at": [0, -0.27, 0.015], "material": "#e4572e r0.5", "radius": 0.008, "solid": false}
+    ]},
     "gym_court_tooth": {"merge": true, "boxes": [
       {"size": [0.16, 0.002, 0.1], "at": [0, 0, 0], "material": "#e3cf9f r0.9", "solid": false},
       {"size": [0.012, 0.007, 0.009], "at": [0, 0.002, 0.005], "material": "#f3ecd8 r0.25", "radius": 0.003, "solid": false},

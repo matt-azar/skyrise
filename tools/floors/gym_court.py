@@ -198,6 +198,7 @@ for x, mat in ((-0.05, COBALT), (0.05, "#d8261c r0.5")):
 q += [cyl(0.075, 0.38, -0.205, 0.72, 0.08, "#d9dbd6 r0.3"), lathe([[0.001, 0], [0.034, 0.09], [0.03, 0.09]], -0.205, 0.63, 0.08, PAPER, 16)]
 add("cooler", q, script="gym/court_cooler")
 add("mop", [b(0.5, 0.06, 0.02, 0, 1.42, 0.01, "maple", r=0.006), tube([[-0.03, 1.45, 0.02], [-0.03, 1.45, 0.12]], 0.006, "chrome"), tube([[0.03, 1.45, 0.02], [0.03, 1.45, 0.12]], 0.006, "chrome")], script="gym/court_mop")
+add("notice", [b(0.42, 0.54, 0.03, 0, -0.27, 0.015, ORANGE, r=0.008)])
 add("tooth", [b(0.16, 0.002, 0.1, 0, 0, 0, "#e3cf9f r0.9"), b(0.012, 0.007, 0.009, 0.0, 0.002, 0.005, "#f3ecd8 r0.25", r=0.003), b(0.005, 0.005, 0.008, 0.008, 0.002, 0.005, "#e8d9b8 r0.4", r=0.002), b(0.05, 0.0006, 0.018, 0.0, 0.0085, 0.005, "#f4efdc r0.2 a0.35")])
 
 wprops("gym_court", kinds)
@@ -225,7 +226,7 @@ PROPS = up(1,
     P("court_clipboard", "document", TABLE_X + 0.0, 0.74, -83, y=TABLE_Y + 0.004, text="gym_court/clipboard"),
     P("court_tooth", "gym_court_tooth", TABLE_X + 0.16, 0.44, -100, y=TABLE_Y), P("court_tooth_note", "document", TABLE_X - 0.13, 0.42, -96, y=TABLE_Y + 0.003, text="gym_court/tooth"),
     P("court_feeder_sign", "document", CENTER - 1.35, -14.76, 0, y=1.5, standing=True, fixed=True, text="gym_court/ball_boy"),
-    P("court_rules", "document", -8.075, 2.42, -90, y=1.6, standing=True, fixed=True, text="gym_court/rules"),
+    P("court_notice", "gym_court_notice", -8.06, 2.45, -90, y=1.6), P("court_rules", "document", -8.098, 2.45, -90, y=1.6, standing=True, fixed=True, text="gym_court/rules"),
     P("court_abel", "document", -19.84, 10.15, 90, y=1.5, standing=True, text="gym_court/abel"),
 )
 STRIP = "#fff8ea r0.5 g1.5"
@@ -239,5 +240,5 @@ VIEWS = [
     {"name": "gym_court_" + n, "level": l, "at": [x, y, z], "yaw": yaw, "pitch": p}
     for n, l, x, z, yaw, p, y in (
         ("hoop", 19, CENTER, -6.6, 0, 14, 1.67), ("side", 19, -9.0, 4.0, 62, 2, 1.67), ("board", 19, -18.6, 5.6, -60, 14, 1.67), ("table", 19, -16.9, 2.2, 52, -18, 1.67),
-        ("things", 19, -16.6, 9.6, 90, -8, 1.67), ("console", 19, -19.2, 0.0, -90, -42, 1.35), ("over", 20, -19.0, 14.1, -28, -28, 1.67), ("feeder", 19, -12.0, -11.8, 28, -8, 1.5), ("rim", 19, CENTER + 1.5, -9.4, 39, 28, 1.67), ("banners", 19, -16.5, -9.4, -90, 24, 1.67))
+        ("things", 19, -16.6, 9.6, 90, -8, 1.67), ("console", 19, -19.2, 0.0, -90, -42, 1.35), ("over", 20, -19.0, 14.1, -28, -28, 1.67), ("feeder", 19, -12.0, -11.8, 28, -8, 1.5), ("rim", 19, CENTER + 1.5, -9.4, 39, 28, 1.67), ("door", 19, -10.4, 2.6, -90, -4, 1.67), ("banners", 19, -16.5, -9.4, -90, 24, 1.67))
 ]
