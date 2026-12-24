@@ -47,7 +47,7 @@ static func written(minutes: int) -> String:
 func _ready() -> void:
 	add_to_group(GROUP)
 	remember()
-	part(SchoolKit.picture("sign_clock", Vector2(0.44, 0.44)), DIAL)
+	part(SchoolKit.disc("sign_clock", 0.44), DIAL)
 	for i: int in 2:
 		_hands.append(pivot(DIAL + Vector3(0, 0, 0.006 + i * 0.004)))
 		var long: float = [0.11, 0.17][i]
@@ -60,7 +60,7 @@ func _ready() -> void:
 		cylinder(0.009, 0.05, Vector3(0, 0, 0.02), "#c22a1c r0.35", _pegs[i]).rotation.x = PI / 2.0
 	_mark = box(Vector3(0.03, 0.006, 0.004), Vector3.ZERO, "#f3d15a r0.4 g1")
 	_card = words("", 0.034, Vector3(0, 0.985, 0.128), Color("e9dfc2"), "sign")
-	_station = station("Set the bells", HINT, Vector3(0.8, 1.1, 0.12), Vector3(0, 1.42, 0.1), Vector3(0, 1.45, 1.05), Vector3(0, 1.4, 0))
+	_station = station("Set the bells", HINT, Vector3(0.8, 1.1, 0.12), Vector3(0, 1.42, 0.1), Vector3(0, 1.43, 0.86), Vector3(0, 1.4, 0))
 	_station.pressed.connect(_on_pressed)
 	_show()
 

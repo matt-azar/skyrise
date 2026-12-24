@@ -61,6 +61,20 @@ static func picture(id: String, size: Vector2, glow := 0.0, part := Rect2(0, 0, 
 	return patch(Rect2(from.position + part.position * from.size, part.size * from.size), size, paint(about(id).sheet, glow))
 
 
+## A picture cut round, `wide` across.
+static func disc(id: String, wide: float) -> ArrayMesh:
+	var from := cell(id)
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_material(paint(about(id).sheet))
+	tool.set_normal(Vector3.BACK)
+	for i: int in 32:
+		for spot: Vector2 in [Vector2.ZERO, Vector2.from_angle(-TAU * i / 32.0), Vector2.from_angle(-TAU * (i + 1) / 32.0)]:
+			tool.set_uv(from.position + (spot * Vector2(0.5, -0.5) + Vector2(0.5, 0.5)) * from.size)
+			tool.add_vertex(Vector3(spot.x, spot.y, 0) * wide / 2.0)
+	return tool.commit()
+
+
 static func patch(uv: Rect2, size: Vector2, material: Material) -> ArrayMesh:
 	var half := size / 2.0
 	var arrays := []

@@ -371,7 +371,7 @@ props = [
     P("office_window", "school_window_tall", WALL_E, -2.4, -90, 1.35), P("office_radiator", "school_radiator", WALL_E, -2.4, -90), P("bell_office", "school_bell", 7.31, -0.3, 90, 2.4), D("door_principal", "PRINCIPAL", 16.5, -6, 0),
     P("office_bin", "waste_bin", 14.9, -2.1), taped("office_fire", "note_fire", 9.0, 1.19, 180, 1.55, 0.4),
     # Nurse
-    P("cot", "school_cot", 12.8, -13.7, 0), papers("eye_chart", ["eye_chart"], 9.6, WALL_N, 0, 1.6, columns=1, tall=0.8, cork=False, eyes=1.1), P("height_chart", "school_height", 11.2, -6.11, 180),
+    P("cot", "school_cot", 12.8, -13.7, 0), papers("eye_chart", ["eye_chart"], 9.6, WALL_N, 0, 1.6, columns=1, tall=0.8, cork=False, eyes=0.75), P("height_chart", "school_height", 11.2, -6.11, 180),
     P("nurse_desk", "school_desk", 9.4, -8.4, 0), P("nurse_chair", "chair", 9.4, -7.6, 180), doc("nurse_card", "nurse_card", 9.7, -8.45, 0.763, 0), taped("nurse_wash", "note_wash", 7.31, -9.6, 90, 1.5, 0.42),
     P("nurse_window", "school_window_tall", 12.1, WALL_N, 0, 1.45), P("nurse_scale_bench", "school_bench_wall", 13.3, -9.2, -90),
     # Principal
@@ -410,7 +410,7 @@ props += on(1,
     P("up_cross_window", "school_window_end", 5.4, WALL_N, 0, 0.8), P("up_fountain", "school_fountain", 3.7, -2.3, 90), P("up_fountain_low", "school_fountain_low", 3.7, -3.05, 90, spout=[-0.09, 0.66, 0.2]),
     papers("up_cross_board", ["draw_rainbow", "draw_dream", "note_helpers", "draw_moon", "draw_beach", "draw_bus", "note_days", "draw_house"], 7.09, -4.0, -90, 1.55, columns=4, tall=0.34), D("door_lounge", "TEACHERS", 7.2, -10, -90),
     P("up_bell_cross", "school_bell", 3.7, -7.2, 90, 2.5), taped("north_rules", "note_rules", 3.71, -11.6, 90, 1.55, 0.5), P("up_exit_cross", "school_exit", 5.4, -7.6, 0, 3.3), P("up_clock_cross", "school_clock", 7.1, -7.0, -90, 2.5),
-    *[P(f"north_{side}_{i + 1}", "school_lockers", x, z, yaw, nameless=True, first=1000 + i * 6) for side, z, yaw in (("a", -14.65, 0), ("b", -12.49, 180)) for i, x in enumerate(NORTH)],
+    *[P(f"north_{side}_{i + 1}", "school_lockers", x, z, yaw, nameless=True, first=901 if side == "a" else 907) for side, z, yaw in (("a", -14.65, 0), ("b", -12.49, 180)) for i, x in enumerate(NORTH)],
     P("long_hall", "school_long_hall", 3.5, -13.6, 90, wide=2.55, tall=2.98), P("north_tone", "school_tone", -4, -13.6, 0, 2.8, volume=-17.0), D("door_27", "27", -13, -13.6, 90),
     # Room 27
     P("board_27", "school_board", WALL_W, -11.6, 90, words_on_it="27"), P("desk_27", "school_desks", -17.2, -11.6, 90, columns=1, rows=1, down=[0], yours=0), P("window_27", "school_window_end", -16.6, WALL_N, 0, 1.0), P("clock_27", "school_clock", WALL_W, -11.6, 90, 2.75),

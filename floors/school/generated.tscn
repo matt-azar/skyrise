@@ -3162,7 +3162,7 @@ pictures = ["eye_chart"]
 columns = 1
 tall = 0.8
 cork = false
-eyes = 1.1
+eyes = 0.75
 
 [node name="HeightChart" parent="Props" unique_id=1885963667 instance=ExtResource("ext_43")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.2, 0, -6.11)
@@ -3628,62 +3628,62 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.1,
 
 [node name="NorthA1" parent="Props" unique_id=1381513733 instance=ExtResource("ext_45")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 4, -14.65)
-first = 1000
+first = 901
 nameless = true
 
 [node name="NorthA2" parent="Props" unique_id=1381513734 instance=ExtResource("ext_45")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 4, -14.65)
-first = 1006
+first = 901
 nameless = true
 
 [node name="NorthA3" parent="Props" unique_id=1381513735 instance=ExtResource("ext_45")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 4, -14.65)
-first = 1012
+first = 901
 nameless = true
 
 [node name="NorthA4" parent="Props" unique_id=1381513736 instance=ExtResource("ext_45")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 4, -14.65)
-first = 1018
+first = 901
 nameless = true
 
 [node name="NorthA5" parent="Props" unique_id=1381513737 instance=ExtResource("ext_45")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 4, -14.65)
-first = 1024
+first = 901
 nameless = true
 
 [node name="NorthA6" parent="Props" unique_id=1381513738 instance=ExtResource("ext_45")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8, 4, -14.65)
-first = 1030
+first = 901
 nameless = true
 
 [node name="NorthB1" parent="Props" unique_id=1381513766 instance=ExtResource("ext_45")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.2, 4, -12.49)
-first = 1000
+first = 907
 nameless = true
 
 [node name="NorthB2" parent="Props" unique_id=1381513767 instance=ExtResource("ext_45")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.2, 4, -12.49)
-first = 1006
+first = 907
 nameless = true
 
 [node name="NorthB3" parent="Props" unique_id=1381513768 instance=ExtResource("ext_45")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.6, 4, -12.49)
-first = 1012
+first = 907
 nameless = true
 
 [node name="NorthB4" parent="Props" unique_id=1381513769 instance=ExtResource("ext_45")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5, 4, -12.49)
-first = 1018
+first = 907
 nameless = true
 
 [node name="NorthB5" parent="Props" unique_id=1381513770 instance=ExtResource("ext_45")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.4, 4, -12.49)
-first = 1024
+first = 907
 nameless = true
 
 [node name="NorthB6" parent="Props" unique_id=1381513771 instance=ExtResource("ext_45")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.8, 4, -12.49)
-first = 1030
+first = 907
 nameless = true
 
 [node name="LongHall" parent="Props" unique_id=982184921 instance=ExtResource("ext_46")]

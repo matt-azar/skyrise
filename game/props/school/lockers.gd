@@ -180,7 +180,7 @@ func _take_dial(which: int) -> void:
 	var pointer := box(Vector3(0.003, 0.01, 0.003), Vector3(0, 0.057, 0), "#c22a1c r0.4 g0.6", _dial)
 	pointer.reparent(self)
 	pointer.name = "Pointer"
-	_station.view.global_transform = global_transform * SchoolKit.at(middle.x, middle.y + 0.01, middle.z + 0.3)
+	_station.view.global_transform = global_transform * SchoolKit.at(middle.x, middle.y, middle.z + 0.17)
 	set_process(true)
 
 

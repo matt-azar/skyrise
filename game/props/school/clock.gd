@@ -5,7 +5,7 @@ var _hands: Array[Node3D] = []
 
 
 func _ready() -> void:
-	part(SchoolKit.picture("sign_clock", Vector2(0.31, 0.31)), Vector3(0, 0, 0.046))
+	part(SchoolKit.disc("sign_clock", 0.32), Vector3(0, 0, 0.046))
 	for i: int in 2:
 		_hands.append(pivot(Vector3(0, 0, 0.05 + i * 0.003)))
 		var long: float = [0.08, 0.122][i]

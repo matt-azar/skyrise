@@ -59,7 +59,7 @@ func _ready() -> void:
 	part(quad, middle + Vector3(0, 0, 0.002))
 	var hint := "[Mouse]  Paint      [1] - [6]  Colors      [R]  Fresh sheet      [Esc]  Step back" if paint \
 			else "[Mouse]  Write      [1] - [4]  Chalk      [5]  Eraser      [R]  Wipe it all      [Esc]  Step back"
-	var away := maxf(size.y, size.x / 1.7) * 0.72
+	var away := maxf(size.y, size.x / 1.7) * (0.72 if not paint else 0.85)
 	_station = station("Paint something" if paint else "Write on the board", hint, Vector3(size.x, size.y, 0.05), middle, middle + Vector3(0, 0.02, away), middle)
 	_station.wants_mouse = true
 	_station.pressed.connect(_on_input)

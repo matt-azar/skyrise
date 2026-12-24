@@ -21,7 +21,7 @@ func _ready() -> void:
 	_turning = pivot(Vector3(0, 0, 0.002), tilt)
 	_leaf = part(null, Vector3(PAGE / 2.0, 0, 0), _turning)
 	_turning.visible = false
-	_station = station("Read the picture book", "[A] [D]  Turn the page      [Esc]  Step back", Vector3(0.52, 0.12, 0.26), Vector3(0, 0.02, 0), Vector3(0, 0.42, 0.34), Vector3.ZERO)
+	_station = station("Read the picture book", "[A] [D]  Turn the page      [Esc]  Step back", Vector3(0.52, 0.12, 0.26), Vector3(0, 0.02, 0), Vector3(0, 0.3, 0.24), Vector3.ZERO)
 	_station.event_name = &"item_read"
 	_station.began.connect(_say)
 	_station.pressed.connect(func(event: InputEvent) -> void:
