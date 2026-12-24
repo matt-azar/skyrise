@@ -1,0 +1,9 @@
+{
+  "lines": {
+    "belt_1": {"voice": "bm_george", "effect": "tape", "speed": 0.92, "text": "Belt one. The antenna goes first. You turn it until the sky changes its mind. Then you stop, and you go back a little, because you have always gone too far."},
+    "belt_2": {"voice": "bm_george", "effect": "tape", "speed": 0.92, "text": "Belt two. Listen wide, then listen narrow. It is the same with people. If you begin narrow, you will only ever hear what you expected."},
+    "belt_3": {"voice": "bm_george", "effect": "tape", "speed": 0.92, "text": "Belt three. The colonel asks what they want. I said, Amos, what does a man want, who knocks and then waits? He wrote that down. Then he crossed it out."},
+    "belt_4": {"voice": "bm_george", "effect": "tape", "speed": 0.92, "text": "Belt four. One thousand, nine hundred and fourteen answers sent. None received. Lenore calls that a result. I call it a very long breath in."},
+    "belt_5": {"voice": "bm_george", "effect": "tape", "speed": 0.92, "text": "Belt five. If you are hearing this, you are sitting in my chair, or you are about to. Good. It is the only one that does not squeak. Now, please. Somebody has been waiting for you to say something."}
+  }
+}
