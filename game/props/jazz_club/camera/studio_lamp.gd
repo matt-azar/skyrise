@@ -64,7 +64,7 @@ func _ready() -> void:
 		tip = 0.0 if tip > 0.5 else tip + 0.2
 		sound("jazz_camera_set", Vector3(0, 1.8, 0), -18.0, 1.6)
 		create_tween().tween_property(_head, ^"rotation:x", tip, 0.3).set_trans(Tween.TRANS_SINE))
-	Blocks.add_shape(self, "Stand", Vector3(0.3, 2.0, 0.3), Vector3(0, 1.0, 0))
+	Blocks.add_shape(self, "Stand", Vector3(0.2, 2.0, 0.2), Vector3(0, 1.0, 0))
 	_show()
 
 

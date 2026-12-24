@@ -322,6 +322,8 @@ def place():
         # The table where prints are finished, and the retouching desk.
         c("finishing", "jazz_camera_finishing", -13.85, -14.53), c("light_table", "jazz_camera_light_table", -11.9, -14.53), c("retouch_stool", "jazz_camera_work_stool", -12.35, -13.8, 180), paper("camera_retouching", -12.45, -14.52, 0, 0.965, "jazz_camera/retouching"),
         c("clock", "jazz_camera_clock", -13.85, -14.84, 0, 2.35), paper("camera_prices", -14.7, -14.84, 0, 1.75, "jazz_camera/prices", standing=True, fixed=True),
+        # Friends of the house, on the wall over the retouching desk.
+        *[c(f"photo_{i}", "jazz_picture", x, -14.9, 0, y, picture=picture, **k) for i, (x, y, picture, k) in enumerate([(-12.55, 1.78, "horne", {}), (-11.9, 1.84, "fitzgerald", {}), (-11.25, 1.78, "holiday_mister", {"tilt": -1.5})])],
         # Portraits.
         c("backdrop", "jazz_camera_backdrop", -8.36, -12.3, -90), c("moon", "jazz_camera_moon", -9.35, -11.9, -90), c("stool", "jazz_camera_stool", -9.75, -13.1, -90),
         c("portrait", "jazz_camera_studio", -13.0, -12.3, -90, bulb_at=[1.12, 0.95, -3.15]), c("lamp", "jazz_camera_lamp", -11.15, -13.65, 53), c("lamp_2", "jazz_camera_lamp", -10.5, -10.65, 141, on=False), c("trunk", "jazz_camera_trunk", -10.45, -14.5),

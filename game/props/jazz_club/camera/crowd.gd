@@ -10,7 +10,7 @@ const FACTS := "res://data/jazz_club/camera_people.json"
 const MOMENTS := 16
 ## How many turn up, by how many pictures before could have shown somebody.
 const COMING: Array[int] = [0, 0, 1, 2, 4, 7, 11, 16, 22, 28]
-const NEAREST := 1.7
+const NEAREST := 2.2
 const FARTHEST := 17.0
 const PRIVATE: Array[String] = ["gallery_ladies", "gallery_gents", "camera_darkroom", "camera_studio"]
 const STAGE := Rect2(3, 7.2, 4.85, 7.65)
@@ -20,6 +20,7 @@ const TIER_HEIGHT := 0.3
 ## Places to stand: x, z, the way they face in degrees (0 is south), and who.
 const STANDING: Array[Array] = [
 	[-1.6, 8.3, 40, "dance"], [0.7, 9.6, 200, "dance"], [-0.6, 11.2, 110, "dance"], [1.7, 7.7, 300, "dance"], [-2.5, 10.3, 160, "dance"], [1.5, 11.4, 20, "dance"],
+	[-16.74, 7.72, -100, "lean_man"], [-16.74, 10.18, -84, "lean_man"], [-16.74, 12.62, -70, "lean_man"],
 	[4.2, 10.6, -90, "band_stand"], [5.6, 8.6, -90, "band_stand"], [6.6, 12.6, -100, "band_stand"], [4.4, 13.3, -80, "band_stand"], [5.0, 11.9, -90, "band_stand"],
 	[-9.9, 6.3, 20, "stand"], [-9.0, 5.2, 200, "stand"], [-15.6, 6.4, 90, "waiter"], [-14.4, 11.0, 60, "waiter"], [-5.2, 7.0, 120, "waiter"], [-7.6, 11.9, -60, "waiter"],
 	[-12.0, 7.2, 90, "stand"], [-4.4, 6.3, 60, "stand"], [-3.6, 6.2, -50, "stand"], [-18.8, 6.5, 120, "stand"], [-16.8, 13.6, -140, "stand"], [-13.6, 13.4, 170, "stand"], [2.2, 6.3, 30, "stand"],
@@ -56,7 +57,7 @@ func look_around(near: Node3D) -> void:
 		var at := Vector3(spot[0], ground, spot[1])
 		var kind: String = spot[3]
 		if kind == "stand":
-			kind = ["stand_man", "stand_woman", "stand_man", "lean_man"][_number(at, 5) % 3]
+			kind = ["stand_man", "stand_woman", "stand_light"][_number(at, 5) % 3]
 		_add(root, at, deg_to_rad(spot[2]), kind)
 
 
@@ -141,7 +142,7 @@ func _away_from(place: Transform3D, eye: Vector3) -> float:
 func _is_free(space: PhysicsDirectSpaceState3D, at: Vector3) -> bool:
 	var query := PhysicsShapeQueryParameters3D.new()
 	var body := CapsuleShape3D.new()
-	body.radius = 0.2
+	body.radius = 0.18
 	body.height = 1.4
 	query.shape = body
 	query.collision_mask = 1

@@ -24,7 +24,7 @@ void vertex() {
 	float along = (moment + 0.5) / moments * 2.0 - 1.0;
 	along = sign(along) * pow(abs(along), 1.5); // They were still for most of it.
 	float restless = 0.35 + 1.1 * fract(who * 7.31);
-	float a = (INSTANCE_CUSTOM.w + along * 0.2 * restless) * COLOR.g;
+	float a = (INSTANCE_CUSTOM.w + along * 0.3 * restless) * COLOR.g;
 	VERTEX = neck + turn(VERTEX - neck, a);
 	NORMAL = turn(NORMAL, a);
 	float way = who * 40.0;
@@ -35,14 +35,16 @@ void vertex() {
 	float round_ = moment * 2.39996;
 	vec3 from = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	float away = distance(from, CAMERA_POSITION_WORLD);
-	vec3 off = (INV_VIEW_MATRIX[0].xyz * cos(round_) + INV_VIEW_MATRIX[1].xyz * sin(round_)) * ring * soft * (0.55 + 0.16 * away);
+	vec3 off = (INV_VIEW_MATRIX[0].xyz * cos(round_) + INV_VIEW_MATRIX[1].xyz * sin(round_)) * ring * soft * max(0.55 + 0.16 * away, 3.4 - 0.75 * away);
 	VERTEX += inverse(mat3(MODEL_MATRIX)) * off;
 	cloth = COLOR.r;
 	shade = INSTANCE_CUSTOM.z;
 }
 
 void fragment() {
-	float pick = fract(52.9829189 * fract(dot(floor(FRAGCOORD.xy), vec2(0.06711056, 0.00583715))));
+	vec3 dot_ = fract(floor(FRAGCOORD.xyx) * vec3(0.1031, 0.1030, 0.0973)); // As uneven as grain.
+	dot_ += dot(dot_, dot_.yzx + 33.33);
+	float pick = fract((dot_.x + dot_.y) * dot_.z);
 	if (abs(floor(pick * (moments + nobody)) - moment) > 0.5) {
 		discard;
 	}
