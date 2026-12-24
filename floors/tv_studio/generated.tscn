@@ -730,45 +730,50 @@ material = ExtResource("ext_1")
 add_uv2 = true
 size = Vector3(9, 0.19999999, 10)
 
+[sub_resource type="StandardMaterial3D" id="paint_31a7a857b7"]
+resource_name = "#4a4e55 r0.55"
+albedo_color = Color(0.2901961, 0.30588236, 0.33333334, 1)
+roughness = 0.55
+
 [sub_resource type="BoxMesh" id="box_37"]
 lightmap_size_hint = Vector2i(245, 250)
-material = ExtResource("ext_5")
+material = SubResource("paint_31a7a857b7")
 add_uv2 = true
 size = Vector3(24, 0.19999999, 0.14999999)
 
 [sub_resource type="BoxMesh" id="box_38"]
 lightmap_size_hint = Vector2i(153, 135)
-material = ExtResource("ext_5")
+material = SubResource("paint_31a7a857b7")
 add_uv2 = true
 size = Vector3(12.5, 0.19999999, 2.45)
 
 [sub_resource type="BoxMesh" id="box_39"]
 lightmap_size_hint = Vector2i(30, 34)
-material = ExtResource("ext_5")
+material = SubResource("paint_31a7a857b7")
 add_uv2 = true
 size = Vector3(0.19999999, 0.19999999, 2.45)
 
 [sub_resource type="BoxMesh" id="box_40"]
 lightmap_size_hint = Vector2i(259, 250)
-material = ExtResource("ext_5")
+material = SubResource("paint_31a7a857b7")
 add_uv2 = true
 size = Vector3(24, 0.19999999, 1.5)
 
 [sub_resource type="BoxMesh" id="box_41"]
 lightmap_size_hint = Vector2i(64, 68)
-material = ExtResource("ext_5")
+material = SubResource("paint_31a7a857b7")
 add_uv2 = true
 size = Vector3(0.14999999, 0.19999999, 5.8999996)
 
 [sub_resource type="BoxMesh" id="box_42"]
 lightmap_size_hint = Vector2i(77, 68)
-material = ExtResource("ext_5")
+material = SubResource("paint_31a7a857b7")
 add_uv2 = true
 size = Vector3(1.5, 0.19999999, 5.8999996)
 
 [sub_resource type="BoxMesh" id="box_43"]
 lightmap_size_hint = Vector2i(64, 68)
-material = ExtResource("ext_5")
+material = SubResource("paint_31a7a857b7")
 add_uv2 = true
 size = Vector3(0.19999999, 0.19999999, 5.8999996)
 
@@ -10467,7 +10472,7 @@ omni_attenuation = 0.8
 [node name="ADeskKey" type="SpotLight3D" parent="Lights" unique_id=915108464]
 transform = Transform3D(-4.371139e-08, 0.40673664, -0.9135454, 0, 0.9135454, 0.40673664, 1, 1.7779023e-08, -3.993234e-08, 13.6, 3.6, 10)
 light_color = Color(1, 0.8862745, 0.7490196, 1)
-light_energy = 6.76
+light_energy = 3.12
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -10478,7 +10483,7 @@ spot_angle = 50.0
 [node name="ADeskFill" type="OmniLight3D" parent="Lights" unique_id=133632590]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.9, 2.9, 10)
 light_color = Color(0.8117647, 0.8784314, 1, 1)
-light_energy = 1.43
+light_energy = 0.78
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
