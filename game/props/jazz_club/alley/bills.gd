@@ -63,7 +63,7 @@ func tear(stack: Stack) -> void:
 	sound("jazz_alley_tear", stack.sheets[top].position, -4.0, randf_range(0.92, 1.08))
 	var paint := (stack.sheets[top].mesh as QuadMesh).material as ShaderMaterial
 	var off := create_tween()
-	off.tween_property(paint, ^"shader_parameter/peel", 1.0, 0.85).from(0.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	off.tween_method(func(much: float) -> void: paint.set_shader_parameter(&"peel", much), 0.0, 1.0, 0.85).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	off.tween_callback(func() -> void:
 		stack.sheets[top].visible = false
 		stack.busy = false

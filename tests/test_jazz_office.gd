@@ -17,7 +17,7 @@ func enter(prop: String) -> Node3D:
 ## Stands on the office floor, at a place on the plan.
 func stand(x: float, z: float) -> void:
 	game.player.place(Vector3(x, Building.elevation(44) + 0.02, z))
-	await physics_frames(3)
+	await physics_frames(45) # The view takes a moment to come back from a station.
 
 
 func find(prop: Node, words: String) -> Interactable:

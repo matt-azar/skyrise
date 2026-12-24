@@ -16,7 +16,7 @@ func enter(prop: String) -> Node3D:
 
 func stand(prop: Node3D, at: Vector3) -> void:
 	game.player.place(prop.to_global(at) + Vector3.UP * 0.02)
-	await physics_frames(3)
+	await physics_frames(45) # The view takes a moment to come back from a station.
 
 
 func find(prop: Node, words: String) -> Interactable:

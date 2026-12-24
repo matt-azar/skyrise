@@ -23,7 +23,9 @@ float left(vec2 at) {
 	float edge = side - 0.022 * smoothstep(0.35, 0.75, lump(p * 6.0 + seed * 5.0)) * rough * 2.0;
 	vec2 corner = vec2(fract(seed * 0.37) > 0.5 ? 1.0 : 0.0, fract(seed * 0.73) > 0.4 ? 0.0 : 1.0);
 	float bite = distance(at * size, corner * size) - torn * (0.35 + 0.5 * rough);
-	float strip = abs((at.x - 0.5) * size.x + (at.y - 0.5) * size.y * 0.35 + 0.18 * sin(seed)) - torn * 0.09 * (rough * 2.0 - 0.75);
+	float way = fract(seed * 0.619) * 3.0 - 1.5, strips = step(0.55, fract(seed * 0.291 + 0.2));
+	float across = (at.x - 0.5) * size.x * cos(way) + (at.y - 0.5) * size.y * sin(way) + 0.2 * (fract(seed * 0.83) - 0.5) + 0.05 * (lump(p * 5.0 + seed) - 0.5);
+	float strip = mix(1.0, abs(across) - torn * 0.11 * (rough * 2.2 - 0.6) * smoothstep(-0.1, 0.6, lump(p * 3.0 + seed * 4.0)), strips);
 	float gone = min(edge, min(bite, strip));
 	float away = (at.x + (1.0 - at.y)) * 0.5 + (rough - 0.5) * 0.14;
 	return min(gone, (1.1 - peel * 1.25 - away + 0.0) * 0.3);
@@ -44,8 +46,8 @@ void fragment() {
 	float stain = smoothstep(0.42, 0.8, lump(vec2(p.x * 7.0 + seed * 3.0, p.y * 1.4)));
 	ink = mix(ink, ink * wash * 0.82, 0.55 + 0.45 * stain);
 	ink *= 0.88 + 0.2 * fold;
-	float white = smoothstep(0.009, 0.002, here); // The paper's own white along a tear
-	ink = mix(ink, vec3(0.78, 0.74, 0.66), white * 0.8);
+	float white = smoothstep(0.0015 + 0.011 * lump(p * 19.0 + seed), 0.0, here); // The paper's own white along a tear
+	ink = mix(ink, vec3(0.70, 0.65, 0.55), white * 0.62);
 	ALBEDO = FRONT_FACING ? ink : vec3(0.62, 0.57, 0.47);
 	ROUGHNESS = 0.55 + 0.3 * fold;
 	float s = 0.0015;

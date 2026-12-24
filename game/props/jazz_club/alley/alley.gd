@@ -26,7 +26,10 @@ static func joined(parts: Array) -> ArrayMesh:
 			tools[paint] = SurfaceTool.new()
 			tools[paint].begin(Mesh.PRIMITIVE_TRIANGLES)
 			tools[paint].set_material(paint)
-		tools[paint].append_from(Shapes.loose(mesh), 0, made[1] as Transform3D)
+		var single := SurfaceTool.new() # Shapes with and without an index can't be added to each other.
+		single.create_from(Shapes.loose(mesh), 0)
+		single.deindex()
+		tools[paint].append_from(single.commit(), 0, made[1] as Transform3D)
 	var whole := ArrayMesh.new()
 	for paint: Material in tools:
 		whole = tools[paint].commit(whole)

@@ -648,5 +648,36 @@
     }
    ]
   ]
+ },
+ "board": {
+  "name": "the note on the board",
+  "style": "note",
+  "size": [
+   0.12,
+   0.16
+  ],
+  "paper": "e8dfc6",
+  "ink": "26304a",
+  "pages": [
+   [
+    {
+     "title": "ONE TOO MANY",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Heads, every night.\nKeys, since March.\nCups on the back bar.\nBows after the last tune.\nChairs on the stand."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "Not the sardines. Always one short of sardines. -G.",
+     "color": "7a2a22"
+    }
+   ]
+  ]
  }
 }

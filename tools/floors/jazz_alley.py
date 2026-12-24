@@ -362,7 +362,7 @@ def place():
         P("alley_fish_crate", "jazz_alley_fish_crate", 17.0, -14.35, 6),
         P("alley_line", "jazz_alley_line", 14.7, SOUTH, 180),
         P("alley_stars", "jazz_alley_stars", 9.95, SOUTH, 180),
-        P("alley_puddle_sign", "jazz_alley_puddle", 15.6, -8.35, 0, across=2.2), P("alley_puddle_edge", "jazz_alley_puddle", 18.08, -9.0, 90, across=2.9, deep=0.24, rained_on=True), P("alley_puddle_lamp", "jazz_alley_puddle", 13.2, -9.05, 0, across=2.3), P("alley_puddle_door", "jazz_alley_puddle", 10.6, -8.5, 0, across=2.0),
+        P("alley_puddle_sign", "jazz_alley_puddle", 15.6, -8.35, 0, across=2.2), P("alley_puddle_edge", "jazz_alley_puddle", 18.1, -9.8, 90, across=1.9, deep=0.3, rained_on=True), P("alley_puddle_lamp", "jazz_alley_puddle", 13.2, -9.05, 0, across=2.3), P("alley_puddle_door", "jazz_alley_puddle", 10.6, -8.5, 0, across=2.0),
         P("alley_puddle_court", "jazz_alley_puddle", 16.2, -12.6, 0, across=1.7),
         P("alley_bulkhead", "jazz_alley_bulkhead", 17.05, SOUTH, 180, 2.45),
         # Walls

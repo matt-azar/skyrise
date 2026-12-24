@@ -112,6 +112,41 @@ basket = [lathe([[0.1, 0], [0.145, 0.3], [0.15, 0.31], [0.14, 0.31], [0.095, 0.0
 PROPS["jazz_office_basket"] = prop(basket, script=S + "basket")
 
 
+# --- Too much of everything
+
+def carton(w_, h_, d_, x_, y_, z_, turn=0):
+    c = dice.choice(["#8a6a42 r0.95", "#7d6040 r0.95", "#94734a r0.95"])
+    return [b(w_, h_, d_, x_, y_, z_, c, 0.004, turn=[0, turn, 0]), b(w_ + 0.012, 0.05, d_ + 0.012, x_, y_ + h_ - 0.045, z_, "#6e5236 r0.95", 0.004, turn=[0, turn, 0]), b(0.15, 0.075, d_ + 0.004, x_, y_ + h_ * 0.35, z_, PAPER, turn=[0, turn, 0])]
+
+
+def books(x_, y_, z_, count, turn=0.0):
+    made = []
+    for k in range(count):
+        h_ = dice.uniform(0.028, 0.05)
+        made.append(b(dice.uniform(0.25, 0.31), h_, dice.uniform(0.2, 0.24), x_, y_, z_, dice.choice(["#5a1f1c r0.7", "#22324a r0.7", "#2c3d2c r0.7", "#4a3420 r0.7"]), 0.004, turn=[0, turn + dice.uniform(-9, 9), 0])); y_ += h_
+    return made
+
+
+PROPS["jazz_office_cartons"] = prop([*carton(0.42, 0.3, 0.32, -0.02, 0, 0, 3), *carton(0.4, 0.27, 0.31, 0.02, 0.3, 0, -5), *books(0.0, 0.57, 0.0, 3), hit(0.46, 0.65, 0.36, 0, 0, 0)])
+PROPS["jazz_office_ledgers"] = prop([*books(-0.16, 0, 0, 11, 4), *books(0.18, 0, 0.02, 7, -8), hit(0.66, 0.42, 0.28, 0, 0, 0), lathe([[0, 0], [0.036, 0], [0.04, 0.085], [0.036, 0.085], [0.033, 0.01], [0, 0.01]], 0.18, 0.29, 0.0, "#efe6cc r0.3", 18)])
+PROPS["jazz_office_hatbox"] = prop([lathe([[0, 0], [0.16, 0], [0.16, 0.14], [0.166, 0.14], [0.166, 0.18], [0, 0.182]], 0, 0, 0, "#c9b48a r0.8", 28), lathe([[0.1605, 0.05], [0.1615, 0.055], [0.1615, 0.075], [0.1605, 0.08]], 0, 0, 0, "#7a2a24 r0.7", 28), *books(0.02, 0.182, 0, 2, 20)])
+radiator = [*[b(0.045, 0.6, 0.13, -0.42 + 0.07 * k, 0.09, 0.09, "#6b6a5c r0.45 m0.4", 0.02) for k in range(13)], *[tube([[-0.44, y_, 0.09], [0.44, y_, 0.09]], 0.02, "#6b6a5c r0.45 m0.4") for y_ in (0.16, 0.62)], *[b(0.03, 0.1, 0.1, x_, 0, 0.09, "#6b6a5c r0.45 m0.4", 0.006) for x_ in (-0.42, 0.42)], tube([[0.44, 0.16, 0.09], [0.53, 0.16, 0.09], [0.55, 0.12, 0.09], [0.55, 0, 0.09]], 0.015, COPPER_PAINT), lathe([[0, 0], [0.03, 0], [0.034, 0.012], [0, 0.02]], 0.55, 0.2, 0.09, "#2a1a12 r0.4", 14), hit(1.0, 0.7, 0.17, 0, 0, 0.09)]
+PROPS["jazz_office_radiator"] = prop(radiator)
+# A cork board: stubs, bills and slips, a red thread between two of them
+cork = [b(0.84, 0.62, 0.014, 0, -0.31, 0.008, "#9a6c42 r1"), *[b(0.88, 0.03, 0.026, 0, y_, 0.013, OAK_DARK, 0.005) for y_ in (-0.33, 0.3)], *[b(0.03, 0.66, 0.026, side_ * 0.425, -0.33, 0.013, OAK_DARK, 0.005) for side_ in (-1, 1)]]
+pins = []
+for k in range(15):
+    x_, y_ = -0.33 + 0.165 * (k % 5) + dice.uniform(-0.02, 0.02), 0.2 - 0.2 * (k // 5) + dice.uniform(-0.02, 0.02)
+    if k == 7: continue # Where the readable one hangs
+    w_, h_ = dice.choice([(0.1, 0.13), (0.12, 0.08), (0.075, 0.12), (0.09, 0.05)])
+    cork += [b(w_, h_, 0.0015, x_, y_ - h_ / 2, 0.0165 + 0.0004 * (k % 3), dice.choice([PAPER, "#d9c58f r0.9", "#e6d3cf r0.9", "#c8d2cc r0.9"]), turn=[0, 0, dice.uniform(-6, 6)]), sph(0.011, 0.011, 0.011, x_, y_ + h_ / 2 - 0.018, 0.022, dice.choice(["#a03020 r0.3", "#c9b48a r0.3", "#22324a r0.3"]), 8)]
+    cork += [b(w_ * dice.uniform(0.5, 0.8), 0.0025, 0.0006, x_, y_ - h_ / 2 + h_ * f, 0.018 + 0.0004 * (k % 3), "#5a5048 r0.9") for f in (0.25, 0.42, 0.59)]
+    pins.append([x_, y_ + h_ / 2 - 0.014, 0.027])
+cork += [tube([pins[1], pins[4]], 0.0012, "#a03020 r0.9", sides=5), tube([pins[4], pins[11]], 0.0012, "#a03020 r0.9", sides=5), tube([pins[11], pins[1]], 0.0012, "#a03020 r0.9", sides=5)]
+PROPS["jazz_office_board"] = prop(cork)
+PROPS["jazz_office_riser"] = prop([s(0.26, 3.6, 0.12, 0, 0, 0.06, GREEN), b(0.28, 0.12, 0.135, 0, 0, 0.0675, TRIM, 0.004)])
+
+
 def place():
     DESK = 0.785
     props = [
@@ -129,6 +164,14 @@ def place():
         paper("office_licence", 16.38, N + 0.012, 0, 1.6, "jazz_office/licence", standing=True, fixed=True), P("office_licence_frame", "jazz_office_licence_frame", 16.38, N, 0, 1.6),
         paper("office_fish_note", 17.12, -3.62, 176, 0.787, "jazz_office/fish_note"), paper("office_tag", 19.52, SOUTH - 0.17, 186, 0.853, "jazz_office/tray"),
         paper("office_calendar_note", 16.75, SOUTH - 0.012, 180, 1.3, "jazz_office/calendar_note", standing=True, fixed=True),
+        # Real photographs, over the couch and round the walls
+        P("office_photo_1", "jazz_picture", W, -1.5, 90, 1.72, picture="williams_home"), P("office_photo_2", "jazz_picture", W, -0.75, 90, 1.76, picture="street_deuces"), P("office_photo_3", "jazz_picture", W, 0.0, 90, 1.72, picture="catlett", tilt=2.5),
+        P("office_photo_4", "jazz_picture", W, -4.3, 90, 1.7, picture="cole"), P("office_photo_5", "jazz_picture", 18.85, SOUTH, 180, 1.75, picture="record_shop"), P("office_poster", "jazz_picture", 15.62, SOUTH, 180, 1.75, picture="wpa_midnight", long=0.62),
+        P("office_photo_6", "jazz_picture", 16.38, N, 0, 2.3, picture="tuesdays"), P("office_photo_7", "jazz_picture", 18.75, N, 0, 2.35, picture="mister"), P("office_photo_8", "jazz_picture", W, -1.1, 90, 2.4, picture="nicks"), P("office_photo_9", "jazz_picture", W, -0.35, 90, 2.38, picture="dancers"),
+        P("office_ledgers", "jazz_office_ledgers", W + 0.17, -4.4, 90), P("office_cartons", "jazz_office_cartons", 19.6, -3.0, -88), P("office_cartons_2", "jazz_office_cartons", 19.6, -3.55, -93),
+        P("office_hatbox", "jazz_office_hatbox", W + 0.3, -5.6, 90, 1.32), P("office_pile", "jazz_office_hatbox", 19.71, -5.0, 0, 1.88),
+        P("office_radiator", "jazz_office_radiator", E, -0.62, -90), P("office_board", "jazz_office_board", E, -2.0, -90, 1.75), P("office_riser", "jazz_office_riser", E, 1.07, -90),
+        paper("office_board_note", E - 0.021, -2.0, -90, 1.755, "jazz_office/board", standing=True, fixed=True),
     ]
     lights = [glow("office_light_fan", 17.4, -1.7, 2.85, 0.7, 5.0, BULB), glow("office_light_desk", 17.6, -3.2, 1.2, 0.5, 3.2, LAMP), glow("office_light_couch", 15.6, -0.8, 2.3, 0.45, 3.2, LAMP), glow("office_light_north", 17.4, -5.0, 2.6, 0.5, 3.6, LAMP), glow("office_light_drinks", 19.2, 0.6, 2.2, 0.35, 2.8, LAMP)]
     return {"props": props, "lights": lights}
