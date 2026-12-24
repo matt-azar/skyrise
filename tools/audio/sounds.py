@@ -9,6 +9,7 @@ name. Names that start with loop_ repeat without a seam.
 """
 import sys
 
+from office80_wire import over_wire, typed_key
 from synth import *
 
 
@@ -998,6 +999,863 @@ def loop_aquarium_counting():
         breath = band(noise(long), max(high.max() * 0.7, 500), min(max(high.max() * 1.6, 900), 12000)) * hiss * 0.5
         placed.append((0.4 + number * 1.45, x[: len(t)] * loud + breath[: len(t)], 1))
     return band(_far(_wrap(9.5, *placed), 2.2, 1600, 0.45), 180, 2600)
+# Office 1986: computer
+
+def office80_term_key():
+    return mix(0.11, (0, decay(band(noise(0.04), 1800, 7500), 0.009), 1), (0.004, decay(sine(420, 0.05), 0.02), 0.5),
+               (0.055, decay(band(noise(0.04), 900, 4200), 0.012), 0.35))
+
+
+def office80_term_return():
+    return mix(0.2, (0, decay(band(noise(0.06), 900, 5000), 0.018), 1), (0.004, decay(sine(230, 0.08), 0.035), 0.8),
+               (0.09, decay(band(noise(0.05), 700, 3200), 0.018), 0.5))
+
+
+def office80_term_beep():
+    return shape(sine(780, 0.16) + 0.25 * sine(1560, 0.16), 0.004, 0.03)
+
+
+def office80_toggle():
+    return mix(0.14, (0, decay(band(noise(0.03), 2200, 9000), 0.006), 1), (0.012, ring(1900, METAL, 0.1), 0.5), (0.012, decay(sine(300, 0.05), 0.02), 0.6))
+
+
+def office80_panel_button():
+    return mix(0.2, (0, decay(band(noise(0.04), 500, 3000), 0.012), 1), (0.01, decay(sine(190, 0.06), 0.03), 0.8), (0.1, decay(band(noise(0.03), 900, 4000), 0.008), 0.4))
+
+
+def office80_cabinet_latch():
+    return room(mix(0.35, (0, decay(band(noise(0.06), 300, 2600), 0.03), 1), (0.03, ring(410, METAL, 0.3), 0.35), (0.11, decay(sine(95, 0.12), 0.07), 0.9)), 0.3, 0.1)
+
+
+def office80_tape_load():
+    """A pump starts, and two columns swallow a loop of tape each."""
+    air = band(noise(2.2), 300, 4500) * np.interp(times(2.2), [0, 0.3, 0.9, 1.6, 2.2], [0, 0.5, 1, 0.45, 0])
+    pump = sine(slide(60, 118, 2.2, 0.4), 2.2) * np.interp(times(2.2), [0, 0.2, 1.8, 2.2], [0, 0.6, 0.5, 0])
+    return mix(2.3, (0, air, 0.5), (0, pump, 0.4), (0.75, decay(band(noise(0.15), 120, 900), 0.08), 1.2), (1.05, decay(band(noise(0.15), 120, 900), 0.08), 1.1), (1.7, office80_panel_button(), 0.6))
+
+
+def loop_office80_tape_run():
+    """Vacuum, and reels that start and stop in jerks."""
+    length = 8.0
+    air = seamless(band(noise(length + 1), 500, 3800), 1.0) * 0.22
+    t = times(length)
+    hum = (np.sin(2 * np.pi * 60 * t) + 0.5 * np.sin(2 * np.pi * 120 * t)) * 0.1
+    jerks, at = [], 0.1
+    while at < length - 0.5:
+        long = dice.uniform(0.07, 0.3)
+        whir = shape(sine(slide(dice.uniform(170, 230), dice.uniform(320, 460), long), long) + 0.8 * band(noise(long), 700, 3000), 0.015, 0.03)
+        jerks += [(at, whir, 0.22), (at, decay(sine(110, 0.06), 0.03), 0.5), (at + long, decay(band(noise(0.05), 300, 1800), 0.02), 0.55)]
+        at += long + dice.choice([0.05, 0.09, 0.16, 0.42])
+    return air + hum + mix(length, *jerks)
+
+
+def loop_office80_tape_rewind():
+    t = times(3)
+    x = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((420, .5), (840, .3), (1261, .12), (120, .4)))
+    return x * (1 + 0.2 * np.sin(2 * np.pi * 14 * t)) * 0.4 + seamless(band(noise(3.5), 600, 5000), 0.5) * 0.5
+
+
+def loop_office80_tape_music():
+    """Hold music: a small electric organ, a long way down a telephone."""
+    tune = [(0, 67, 1.5), (1.5, 69, .5), (2, 71, 1), (3, 74, 2), (6, 72, 1), (7, 71, 1), (8, 69, 2), (10, 67, 1), (11, 64, 3), (15, 66, 1),
+            (16, 67, 1.5), (17.5, 69, .5), (18, 71, 1), (19, 76, 2), (22, 74, 1), (23, 71, 1), (24, 72, 2), (26, 69, 1), (27, 67, 4)]
+    chords = [(55, (59, 62)), (55, (59, 62)), (57, (60, 64)), (52, (55, 59)), (55, (59, 62)), (52, (55, 59)), (50, (54, 60)), (55, (59, 62)),
+              (55, (59, 62)), (55, (59, 62))]
+    notes = [(b, n, l * .95, .6) for b, n, l in tune]
+    back = []
+    for bar, (root, upper) in enumerate(chords[:10]):
+        back += [(bar * 3, root - 12, .9, .6)] + [(bar * 3 + k, n, .35, .3) for k in (1, 2) for n in upper]
+    x = play(organ, notes, 116, 33) + play(organ, [n for n in back if n[0] < 30], 116, 33)
+    t = np.arange(len(x)) / RATE
+    x = np.interp((t + 0.0016 * np.sin(2 * np.pi * 11 * t / t[-1])) % t[-1], t, x)
+    return band(np.tanh(x * 1.5), 350, 2800, 3)
+
+
+def loop_office80_tape_voices():
+    """A man dictating, through a wall, with the words worn off."""
+    length = 9.0
+    t = times(length)
+    out, at = silence(length), 0.3
+    while at < length - 1.6:
+        for _ in range(int(dice.integers(3, 8))):
+            long = dice.uniform(0.09, 0.24)
+            if at + long > length - 0.6:
+                break
+            pitch = dice.uniform(92, 128)
+            buzz = sum(sine(slide(pitch * k, pitch * k * dice.uniform(0.9, 1.05), long), long) / k for k in range(1, 12))
+            vowel = dice.uniform(320, 720)
+            out = out + mix(length, (at, shape(band(buzz, vowel * 0.8, vowel * 1.3) + 0.5 * band(buzz, 1000, 1500), 0.02, 0.04), dice.uniform(.6, 1)))
+            at += long + dice.uniform(0.01, 0.05)
+        at += dice.uniform(0.35, 1.0)
+    return band(out, 180, 1300) + 0.02 * band(noise(length), 400, 3000)
+
+
+def loop_office80_mainframe():
+    """Fans and transformers. Long enough not to be caught repeating."""
+    t = times(10)
+    x = sum(np.sin(2 * np.pi * f * t + f) * a for f, a in ((60, .8), (120, 1), (180, .35), (240, .4), (360, .2), (590.5, .05), (591.2, .05)))
+    x = x * (1 + 0.06 * np.sin(2 * np.pi * 0.3 * t))
+    return x * 0.3 + seamless(band(noise(11), 150, 2200), 1.0) * 0.55
+
+
+def loop_office80_printer():
+    """Eight lines a second: a hammer bank, then a step of the paper."""
+    parts = []
+    for i in range(16):
+        at = i / 8
+        long = dice.uniform(0.05, 0.085)
+        bank = band(noise(long), 900, 6500) * (0.55 + 0.45 * np.sign(sine(620, long)))
+        parts += [(at, shape(bank, 0.002, 0.012), dice.uniform(0.7, 1.0)), (at + 0.09, decay(sine(150, 0.03), 0.02), 0.8), (at + 0.09, decay(band(noise(0.03), 1500, 5000), 0.012), 0.5)]
+    t = times(2)
+    return mix(2, *parts) + 0.12 * np.sin(2 * np.pi * 120 * t)
+
+
+def office80_form_feed():
+    return mix(0.7, (0, shape(band(noise(0.45), 700, 5000) * (0.6 + 0.4 * np.sign(sine(46, 0.45))), 0.03, 0.05), 0.7), (0.47, decay(sine(120, 0.08), 0.04), 1), (0.47, decay(band(noise(0.08), 400, 2500), 0.03), 0.8))
+
+
+def office80_tear():
+    x = mix(0.4, *[(0.01 * i + dice.random() * 0.006, decay(band(noise(0.03), 1500, 9000), 0.009), 0.5 + 0.5 * dice.random()) for i in range(32)])
+    return x + 0.25 * shape(band(noise(0.4), 2000, 8000), 0.02, 0.1)
+
+
+def office80_disk_start():
+    t = 3.5
+    return shape(sine(slide(20, 118, t, 0.6), t) * 0.6 + sine(slide(60, 480, t, 0.6), t) * 0.2 + band(noise(t), 200, 2500) * np.linspace(0, 0.5, int(t * RATE)), 0.05, 0.4)
+
+
+def loop_office80_disk():
+    """Fourteen inch platters, and heads that cannot sit still."""
+    length = 6.0
+    t = times(length)
+    spin = 0.4 * np.sin(2 * np.pi * 118 * t) + 0.14 * np.sin(2 * np.pi * 480 * t) + seamless(band(noise(length + 1), 200, 2500), 1.0) * 0.45
+    seeks, at = [], 0.2
+    while at < length - 0.4:
+        for _ in range(int(dice.integers(1, 7))):
+            seeks += [(at, decay(band(noise(0.05), 200, 1600), 0.018), dice.uniform(0.4, 0.9)), (at, decay(sine(dice.uniform(85, 140), 0.05), 0.03), 0.7)]
+            at += dice.uniform(0.045, 0.1)
+        at += dice.uniform(0.2, 0.9)
+    return spin + mix(length, *[s for s in seeks if s[0] < length - 0.15])
+# Office 1986: paper
+
+def office80_strike():
+    """A type ball hitting paper on a rubber roller, with the carrier's click after it."""
+    return mix(0.16, (0, decay(band(noise(0.05), 1400, 7500), 0.011), 1.0), (0, ring(310, WOOD, 0.1), 0.9),
+               (0.001, ring(2350, METAL, 0.12), 0.12), (0.045, decay(band(noise(0.04), 700, 3200), 0.012), 0.35))
+
+
+def office80_space():
+    return mix(0.14, (0, ring(210, WOOD, 0.1), 0.6), (0.03, decay(band(noise(0.04), 600, 2600), 0.013), 0.7))
+
+
+def office80_return():
+    slide_by = shape(band(noise(0.36), 350, 2400) * (0.6 + 0.4 * np.sign(sine(96, 0.36))), 0.02, 0.03)
+    return mix(0.62, (0, ring(180, WOOD, 0.12), 0.7), (0.03, slide_by, 0.35), (0.4, ring(150, WOOD, 0.15), 1.0),
+               (0.4, decay(band(noise(0.06), 500, 3500), 0.02), 0.7), (0.47, ring(900, METAL, 0.1), 0.15))
+
+
+def office80_ratchet():
+    return mix(0.2, *[(i * 0.026, decay(band(noise(0.02), 1500, 6000), 0.006), 0.8 - i * 0.07) for i in range(5)])
+
+
+def office80_margin_bell():
+    return ring(2480, BELL, 0.9)
+
+
+def loop_office80_motor():
+    t = times(2)
+    x = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((60, .7), (120, 1), (180, .3), (240, .35), (365, .12), (730, .06)))
+    return x * 0.5 + seamless(band(noise(2.4), 300, 1800), 0.4)[: len(t)] * 0.25
+
+
+def office80_tally():
+    """One line from a printing calculator: a quick rattle and a paper step."""
+    hits = [(i * 0.016, decay(band(noise(0.02), 1100, 6500), 0.007) + 0.4 * ring(1650, METAL, 0.02), 0.7 + 0.3 * (i % 3 == 0)) for i in range(11)]
+    return mix(0.36, *hits, (0.23, shape(band(noise(0.08), 700, 2600), 0.005, 0.02), 0.5), (0.3, ring(240, WOOD, 0.05), 0.4))
+
+
+def office80_scan():
+    t = times(1.7)
+    whirr = band(np.sign(sine(slide(82, 88, 1.7), 1.7)), 120, 900) * 0.45 + sine(slide(410, 440, 1.7), 1.7) * 0.12
+    x = shape(whirr + band(noise(1.7), 500, 3000) * 0.18, 0.12, 0.15)
+    return mix(1.9, (0, ring(130, WOOD, 0.15), 0.9), (0.03, x, 0.7), (1.68, ring(160, WOOD, 0.15), 0.8))
+
+
+def office80_feed():
+    x = band(noise(0.6), 900, 6000) * (0.5 + 0.5 * np.sign(sine(slide(52, 70, 0.6), 0.6)))
+    return mix(0.85, (0, ring(200, WOOD, 0.1), 0.7), (0.05, shape(x, 0.08, 0.1), 0.45), (0.62, decay(band(noise(0.15), 1500, 7000), 0.07), 0.35))
+
+
+def office80_jam():
+    grind = band(np.sign(sine(slide(70, 38, 0.8, 0.5), 0.8)), 100, 1500) * 0.7 + band(noise(0.8), 800, 5000) * 0.5
+    crumple = [(0.1 + 0.6 * dice.random(), decay(band(noise(0.05), 1500, 8000), 0.02), 0.8) for _ in range(16)]
+    return mix(1.7, (0, shape(grind, 0.03, 0.1), 0.6), *crumple, (0.8, ring(120, WOOD, 0.2), 1), (1.05, shape(sine(980, 0.2), 0.005, 0.01), 0.3), (1.38, shape(sine(980, 0.2), 0.005, 0.01), 0.3))
+
+
+def loop_office80_shredder():
+    t = times(2)
+    x = band(np.sign(np.sin(2 * np.pi * 47 * t)) + 0.6 * np.sign(np.sin(2 * np.pi * 141 * t)), 60, 1300) * 0.5
+    return x + seamless(band(noise(2.4), 700, 5200) * (0.7 + 0.3 * np.sign(sine(23.5, 2.4))), 0.4)[: len(t)] * 0.45
+
+
+def office80_staple():
+    return mix(0.3, (0, decay(band(noise(0.05), 700, 4500), 0.015), 1), (0.004, ring(520, METAL, 0.12), 0.3),
+               (0.12, decay(band(noise(0.05), 900, 5500), 0.012), 0.6), (0.12, ring(880, METAL, 0.1), 0.15))
+
+
+def office80_stamp():
+    return mix(0.3, (0, ring(125, WOOD, 0.2), 1.0), (0, decay(band(noise(0.08), 200, 1500), 0.03), 0.8), (0.16, decay(band(noise(0.06), 1200, 5000), 0.025), 0.15))
+
+
+def office80_slide():
+    return mix(0.6, (0, shape(band(noise(0.42), 180, 1700) * (0.8 + 0.2 * np.sign(sine(60, 0.42))), 0.05, 0.05), 0.5), (0.4, ring(140, WOOD, 0.18), 0.9))
+# Office 1986: tubes
+
+def office80_tube_flap():
+    return mix(0.35, (0, decay(band(noise(0.05), 700, 4500), 0.02), 0.6), (0.05, ring(640, METAL, 0.25), 0.5), (0.05, decay(band(noise(0.08), 150, 1500), 0.03), 0.9))
+
+
+def _air(seconds, low, high, bend=1.0):
+    """Air through a pipe: noise whose pitch slides from low to high."""
+    out, steps = silence(seconds), 9
+    t = np.linspace(0, 1, len(out)) ** bend * (steps - 1)
+    for i in range(steps):
+        pitch = low * (high / low) ** (i / (steps - 1))
+        out += band(noise(seconds)[: len(out)], pitch * 0.75, pitch * 1.35) * np.clip(1 - np.abs(t - i), 0, 1)
+    return out
+
+
+def _rattle(seconds, start=9, end=20, loud=0.5):
+    """Brass and felt knocking along the inside of a tube."""
+    parts, at = [], 0.02
+    while at < seconds - 0.05:
+        parts.append((at, ring(dice.uniform(500, 900), WOOD, 0.08) + ring(dice.uniform(1700, 2600), GLASS, 0.08) * 0.35, loud * dice.uniform(0.3, 1)))
+        at += dice.uniform(0.6, 1.4) / (start + (end - start) * at / seconds)
+    return mix(seconds, *parts)
+
+
+def office80_tube_send():
+    gulp = decay(sine(slide(75, 210, 0.22, 0.6), 0.22), 0.16) * 1.1
+    air = _air(1.7, 260, 2600, 0.7) * np.interp(np.linspace(0, 1, int(1.7 * RATE)), [0, 0.12, 0.3, 1], [0, 1, 0.8, 0])
+    return room(mix(1.8, (0, gulp, 1), (0.02, air, 2.2), (0.15, _rattle(1.4, 8, 26) * np.linspace(1, 0, int(1.4 * RATE)), 0.6)), 0.5, 0.15)
+
+
+def office80_tube_arrive():
+    n = int(0.75 * RATE)
+    return mix(0.8, (0, _air(0.75, 1900, 320) * np.linspace(0, 1, n) ** 2, 2.2), (0, _rattle(0.75, 26, 14) * np.linspace(0.1, 1, n), 0.7))
+
+
+def office80_tube_thud():
+    return mix(0.6, (0, decay(sine(slide(130, 62, 0.2, 0.5), 0.2), 0.14), 1.1), (0, decay(band(noise(0.12), 120, 1400), 0.05), 0.8),
+               (0.012, ring(1450, GLASS, 0.3), 0.14), (0.11, ring(880, METAL, 0.25), 0.12), (0.16, decay(band(noise(0.08), 200, 1800), 0.03), 0.3))
+
+
+def office80_tube_bell():
+    return mix(1.6, (0, ring(1560, BELL, 1.4), 0.8), (0, decay(band(noise(0.02), 2000, 6000), 0.006), 0.4))
+
+
+def office80_tube_open():
+    squeak = sine(slide(420, 640, 0.16) * (1 + 0.03 * np.sign(sine(52, 0.16))), 0.16) * 0.12 + band(noise(0.16), 900, 2600) * 0.35
+    return mix(0.7, (0, shape(squeak, 0.03, 0.04), 0.8), (0.2, shape(squeak[::-1], 0.03, 0.04), 0.7), (0.42, decay(sine(slide(240, 520, 0.07), 0.07), 0.05), 1), (0.42, decay(band(noise(0.1), 500, 3500), 0.04), 0.5))
+
+
+def office80_tube_key():
+    return mix(0.22, (0, decay(band(noise(0.03), 900, 4000), 0.012), 0.8), (0.03, ring(420, WOOD, 0.12), 1), (0.045, decay(band(noise(0.03), 1500, 5000), 0.01), 0.4))
+
+
+def office80_tube_tear():
+    x = band(noise(0.32), 1400, 8000) * (0.4 + 0.6 * (dice.random(int(0.32 * RATE)) > 0.985))
+    return shape(x * np.linspace(0.5, 1, len(x)) ** 2, 0.01, 0.04)
+
+
+def office80_tube_pencil():
+    return shape(band(noise(0.09), 1800, 6500) * (0.6 + 0.4 * sine(31, 0.09)), 0.02, 0.04)
+
+
+def loop_office80_tube_run():
+    x = band(noise(2.6), 260, 1500) * (0.8 + 0.8 * band(noise(2.6), high=7)) * 0.9 + _rattle(2.6, 15, 15, 0.45)
+    return seamless(x, 0.4)
+
+
+def loop_office80_mail_cart():
+    t = times(3.4)
+    roll = band(noise(3.4), 60, 420) * (0.7 + 0.3 * np.sin(2 * np.pi * 2.5 * t))
+    bump = mix(3.4, *[(0.1 + i * 0.4, ring(230, METAL, 0.12), 0.25) for i in range(8)])
+    squeal = sine(1480 + 60 * np.sin(2 * np.pi * 2.5 * t), 3.4) * np.clip(np.sin(2 * np.pi * 2.5 * t) - 0.55, 0, 1) * 0.22
+    return seamless(roll * 1.2 + bump + squeal, 0.6)
+# Office 1986: archive
+
+def office80_drawer_open():
+    run = band(noise(0.42), 180, 1500) * np.interp(times(0.42), [0, 0.04, 0.3, 0.42], [0, 1, 0.5, 0]) * (1 + 0.4 * np.sin(2 * np.pi * 38 * times(0.42)))
+    return mix(0.6, (0, run, 0.7), (0.0, ring(2300, METAL, 0.12), 0.05), (0.36, ring(210, WOOD, 0.2), 0.5))
+
+
+def office80_drawer_close():
+    run = band(noise(0.3), 180, 1300) * np.interp(times(0.3), [0, 0.05, 0.3], [0, 0.6, 0.9])
+    return mix(0.6, (0, run, 0.5), (0.29, ring(150, WOOD, 0.25), 1.0), (0.29, decay(band(noise(0.1), 300, 2500), 0.03), 0.5), (0.32, ring(2100, METAL, 0.12), 0.06))
+
+
+def office80_card_flip():
+    return mix(0.16, (0, decay(band(noise(0.06), 1500, 6500), 0.03), 0.7), (0.045, decay(band(noise(0.08), 700, 4200), 0.025), 1.0))
+
+
+def office80_box_slide():
+    t = times(0.55)
+    return shape(band(noise(0.55), 160, 2200) * np.interp(t, [0, 0.08, 0.35, 0.55], [0.2, 1, 0.7, 0]) * (0.75 + 0.25 * band(noise(0.55), high=14) * 20), 0.01, 0.08)
+
+
+def office80_box_lid():
+    return mix(0.4, (0, shape(band(noise(0.2), 500, 3600), 0.05, 0.1), 0.5), (0.17, decay(band(noise(0.15), 90, 700), 0.06), 1.4), (0.18, decay(band(noise(0.1), 900, 3000), 0.02), 0.5))
+
+
+def office80_tube_start():
+    """A starter ticking, the tube pinging, and the ballast catching."""
+    ping = ring(3100, GLASS, 0.3)
+    parts = [(0.0, ring(900, METAL, 0.1), 0.5), (0.21, ping, 0.3), (0.35, ping, 0.2), (0.57, ping, 0.35), (0.78, ping, 0.25)]
+    buzz = shape(band(np.sign(sine(120, 0.25)), 200, 3000), 0.01, 0.2)
+    return mix(1.15, *parts, (0.0, decay(band(noise(0.05), 1500, 8000), 0.01), 0.6), (0.8, buzz, 0.1))
+
+
+def office80_relay_clack():
+    return mix(0.25, (0, ring(420, METAL, 0.15), 0.35), (0, decay(band(noise(0.06), 500, 5000), 0.015), 1.0), (0.035, decay(band(noise(0.06), 300, 2500), 0.02), 0.6))
+
+
+def loop_office80_tube_hum():
+    t = times(3)
+    x = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((60, .3), (120, 1), (240, .5), (360, .3), (480, .2), (720, .12), (1200, .05)))
+    return x + seamless(band(noise(4), 3000, 7000), 1.0) * 0.06
+
+
+def loop_office80_carriage_roll():
+    t = times(4)
+    low = seamless(band(noise(5), 45, 260), 1.0)
+    grit = seamless(band(noise(5), 700, 2600), 1.0)
+    return low * 2.2 * (1 + 0.25 * np.sin(2 * np.pi * 3 * t)) + grit * 0.25 * (1 + 0.6 * np.sin(2 * np.pi * 6 * t))
+
+
+def office80_carriage_stop():
+    return mix(0.7, (0, decay(band(noise(0.3), 50, 420), 0.18), 2.0), (0.0, ring(170, METAL, 0.5), 0.5), (0.05, ring(410, METAL, 0.3), 0.15))
+
+
+def office80_ladder_step():
+    return mix(0.35, (0, ring(180, WOOD, 0.25), 1.0), (0.0, decay(band(noise(0.1), 200, 1800), 0.03), 0.5), (0.11, shape(sine(slide(520, 610, 0.12), 0.12) * band(noise(0.12), high=60) * 14, 0.03, 0.05), 0.12))
+# Office 1986: film
+
+def _click(pitch=1.0, body=180):
+    return mix(0.2, (0, decay(band(noise(0.06), 1500 * pitch, 7000), 0.012), 1), (0.004, decay(sine(body * pitch, 0.12), 0.04), 0.5), (0.03, decay(band(noise(0.05), 900, 4000), 0.012), 0.35))
+
+
+def _whir(seconds, low, high, tooth):
+    """A small motor and its gears, from one speed to another and back."""
+    n = int(seconds * RATE)
+    rise = np.interp(np.linspace(0, 1, n), [0, 0.15, 0.8, 1], [low, high, high, low])
+    x = np.sign(sine(rise, seconds)) * 0.12 + sine(rise * 2.01, seconds) * 0.2
+    return shape(band(x, 120, 2600) + band(noise(seconds), 1800, 6000) * 0.1 * (1 + np.sin(2 * np.pi * np.cumsum(rise * tooth) / RATE)), 0.06, 0.15)
+
+
+_click.__module__ = _whir.__module__ = "parts"  # So main() does not take them for sounds.
+
+
+def office80_reader_switch():
+    return _click()
+
+
+def office80_film_box():
+    return mix(0.45, (0, shape(band(noise(0.16), 500, 3800), 0.03, 0.08), 0.5), (0.14, decay(band(noise(0.1), 150, 1600), 0.05), 1), (0.19, ring(900, METAL, 0.2), 0.12))
+
+
+def office80_film_thread():
+    flaps = [(0.95 + i * 0.05 * 0.96 ** i, decay(band(noise(0.04), 900, 5200), 0.016), 0.5 - i * 0.02) for i in range(16)]
+    return mix(3.4, (0, _click(0.7, 120), 0.9), (0.28, ring(1300, METAL, 0.3), 0.25), (0.5, _click(1.2), 0.7), (0.72, shape(band(noise(0.3), 2500, 8000), 0.05, 0.1), 0.35),
+               *flaps, (1.7, _click(0.9), 0.6), (1.75, _whir(1.6, 60, 190, 0.31), 0.9))
+
+
+def office80_film_end():
+    slaps = [(0.75 + i * 0.075 * 1.07 ** i, decay(band(noise(0.06), 600, 4200), 0.025), 0.8 * 0.88 ** i) for i in range(12)]
+    return mix(2.4, (0, _whir(0.9, 120, 260, 0.31), 0.7), *slaps)
+
+
+def loop_office80_film_wind():
+    t = times(2)
+    gear = np.sign(np.sin(2 * np.pi * 95 * t)) * 0.18 + np.sin(2 * np.pi * 190 * t) * 0.2 + np.sin(2 * np.pi * 47.5 * t) * 0.3
+    tick = np.maximum(np.sin(2 * np.pi * 24 * t), 0) ** 12
+    hiss = seamless(band(noise(2.5), 1500, 6500), 0.5)
+    return band(gear, 80, 3000) + hiss * (0.12 + 0.5 * tick)
+
+
+def loop_office80_reader_fan():
+    t = times(4)
+    return seamless(band(noise(5), 140, 1300), 1.0) * 0.6 + np.sin(2 * np.pi * 120 * t) * 0.09 + np.sin(2 * np.pi * 60 * t) * 0.06
+
+
+def office80_film_print():
+    roll = shape(band(noise(1.3), 700, 4200) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 21 * times(1.3)))), 0.05, 0.2)
+    return mix(3.0, (0, _click(0.8), 1), (0.12, ring(520, METAL, 0.3), 0.3), (0.2, _whir(2.4, 50, 130, 0.2), 0.8), (0.25, shape(sine(3100, 0.5), 0.1, 0.3), 0.05),
+               (0.9, roll, 0.5), (2.35, decay(band(noise(0.2), 400, 3000), 0.08), 0.5), (2.6, _click(0.6, 110), 0.6))
+
+
+def office80_film_drawer_open():
+    roll = band(noise(0.5), 200, 2600) * np.linspace(0.4, 1, int(0.5 * RATE)) * (0.7 + 0.3 * np.sin(2 * np.pi * 46 * times(0.5)))
+    return mix(0.95, (0, _click(0.6, 140), 0.7), (0.04, shape(roll, 0.03, 0.06), 0.4), (0.46, ring(260, METAL, 0.4), 0.6), (0.47, decay(band(noise(0.1), 200, 1800), 0.05), 0.7))
+
+
+def office80_film_drawer_shut():
+    roll = band(noise(0.32), 200, 2600) * (0.7 + 0.3 * np.sin(2 * np.pi * 60 * times(0.32)))
+    return mix(0.95, (0, shape(roll, 0.04, 0.02), 0.4), (0.31, ring(190, METAL, 0.5), 0.9), (0.31, decay(band(noise(0.15), 120, 1500), 0.07), 1), (0.36, _click(0.7), 0.3))
+
+
+def office80_slide_change():
+    """Down, across, and the next one drops: the sound of every meeting of 1986."""
+    clunk = mix(0.3, (0, decay(band(noise(0.12), 140, 1700), 0.045), 1), (0, decay(sine(slide(170, 85, 0.15), 0.15), 0.07), 0.9), (0.01, ring(640, METAL, 0.2), 0.18))
+    return mix(0.95, (0, _click(0.8), 0.5), (0.05, clunk, 0.75), (0.17, shape(band(noise(0.16), 900, 3600), 0.02, 0.05), 0.22), (0.36, clunk, 1.0), (0.42, _click(0.6, 130), 0.4))
+
+
+def loop_office80_projector_fan():
+    t = times(4)
+    blades = 1 + 0.12 * np.sin(2 * np.pi * 29 * t)
+    return seamless(band(noise(5), 180, 2400), 1.0) * blades * 0.6 + np.sin(2 * np.pi * 118 * t) * 0.12 + np.sin(2 * np.pi * 59 * t) * 0.1 + np.sin(2 * np.pi * 236 * t) * 0.03
+
+
+def office80_slide_beep():
+    return shape(sine(1000, 0.32), 0.008, 0.03) * 0.8
+
+
+def office80_projector_switch():
+    return mix(1.6, (0, _click(0.6, 110), 1), (0.05, shape(band(noise(1.4), 180, 2000), 0.9, 0.3), 0.25), (0.1, ring(2600, GLASS, 0.3), 0.08))
+# Office 1986: voice
+
+def office80_phone_ring():
+    x = silence(2.6)
+    for i in range(38):
+        gong, part = (1420, BELL) if i % 2 else (1130, BELL)
+        x += mix(2.6, (0.02 + i * 0.05, ring(gong, part, 0.7), 0.5), (0.02 + i * 0.05, decay(band(noise(0.02), 1500, 6000), 0.006), 0.15))
+    return band(x, 500)
+
+
+def loop_office80_dial_tone():
+    return sine(350, 2.0) + sine(440, 2.0)
+
+
+def office80_ringback():
+    return shape(band((sine(440, 1.8) + sine(480, 1.8)) + noise(1.8) * 0.03, 300, 3000), 0.01, 0.03)
+
+
+def office80_busy():
+    x = shape(sine(480, 0.5) + sine(620, 0.5), 0.005, 0.01)
+    return mix(4.0, *[(i, x, 1) for i in range(4)])
+
+
+def office80_reorder():
+    x = shape(sine(480, 0.25) + sine(620, 0.25), 0.005, 0.01)
+    return mix(3.0, *[(i * 0.5, x, 1) for i in range(6)])
+
+
+def office80_hook():
+    return mix(0.3, (0, decay(band(noise(0.08), 500, 3500), 0.02), 1), (0.05, ring(260, WOOD, 0.2), 0.8), (0.09, decay(band(noise(0.05), 1500, 6000), 0.01), 0.5))
+
+
+def office80_connect():
+    return mix(0.5, (0, decay(band(noise(0.05), 300, 2600), 0.012), 1), (0.03, shape(band(noise(0.4), 500, 2600), 0.02, 0.35), 0.10), (0.06, decay(sine(190, 0.1), 0.03), 0.5))
+
+
+def office80_line_key():
+    return mix(0.16, (0, decay(band(noise(0.04), 900, 5000), 0.01), 1), (0.012, ring(520, WOOD, 0.12), 0.7), (0.075, decay(band(noise(0.03), 1500, 7000), 0.006), 0.4))
+
+
+def office80_beep():
+    return shape(sine(1000, 0.7), 0.005, 0.02)
+
+
+def office80_someone():
+    """The room, and somebody in it: cloth, a step, a breath let go."""
+    breath = shape(band(noise(1.6), 400, 2200), 0.7, 0.8)
+    step = mix(0.3, (0, decay(band(noise(0.2), 60, 400), 0.09), 1), (0.03, decay(band(noise(0.1), 800, 3000), 0.03), 0.15))
+    cloth = shape(band(noise(0.7), 1200, 5000), 0.3, 0.35)
+    return mix(6.5, (0, band(noise(6.5), 90, 700), 0.10), (0.9, cloth, 0.05), (1.7, step, 0.7), (2.5, step, 0.9), (3.7, breath, 0.12)) * np.minimum(np.minimum(times(6.5), 6.5 - times(6.5)) * 4, 1)
+
+
+def loop_office80_static():
+    crackle = band((dice.random(int(5 * RATE)) > 0.9996) * 1.0, 800, 7000) * 14
+    whine = sine(2300, 5) * 0.03 * (1 + sine(0.4, 5))
+    return seamless(band(noise(5), 300, 6500) * (0.7 + band(noise(5), high=3) * 6) + crackle + whine, 0.6)
+
+
+def office80_chimes():
+    """The numbers station's call sign: Vesper Mutual's jingle, on a music box."""
+    return room(mix(5.0, *[(s, ring(hertz(n), GLASS, 1.2), 0.6) for s, n in ((0, 84), (0.5, 88), (1.0, 91), (1.5, 89), (2.25, 86), (3.0, 84))]), 0.8, 0.2)
+
+
+def office80_tape_key():
+    return mix(0.35, (0, decay(band(noise(0.06), 250, 2500), 0.03), 1), (0.03, ring(340, WOOD, 0.2), 0.9), (0.06, ring(900, METAL, 0.15), 0.25))
+
+
+def office80_tape_stop():
+    return mix(0.4, (0, ring(300, WOOD, 0.2), 1), (0.07, decay(band(noise(0.06), 400, 4000), 0.02), 0.9), (0.14, ring(210, WOOD, 0.2), 0.5))
+
+
+def office80_tape_in():
+    rattle = [(0.03 * i, decay(band(noise(0.03), 1500, 6000), 0.008), 0.4) for i in range(4)]
+    return mix(0.8, *rattle, (0.2, ring(700, WOOD, 0.1), 0.6), (0.42, decay(band(noise(0.1), 200, 2000), 0.05), 1), (0.45, ring(240, WOOD, 0.2), 1))
+
+
+def loop_office80_rewind():
+    t = times(1.5)
+    chatter = band(np.sign(np.sin(2 * np.pi * 46 * t)), 400, 3500) * 0.25
+    return (sum(np.sin(2 * np.pi * f * t) * a for f, a in ((820, 0.5), (1640, 0.25), (412, 0.3))) * (1 + 0.2 * np.sin(2 * np.pi * 4 * t))
+            + chatter + seamless(band(noise(1.9), 1200, 6000), 0.4) * 0.5)
+
+
+def loop_office80_cassette_run():
+    t = times(2)
+    return seamless(band(noise(2.5), 1500, 8000), 0.5) * 0.35 + np.sin(2 * np.pi * 120 * t) * 0.3 + decay(band(noise(2), 300, 1500), 0.02) * 0.3
+
+
+def office80_tick():
+    return mix(0.12, (0, ring(2100, WOOD, 0.08), 0.7), (0.004, decay(band(noise(0.03), 2000, 8000), 0.005), 1), (0.05, ring(1500, WOOD, 0.05), 0.35))
+
+
+def office80_glass_tap():
+    return mix(0.4, (0, ring(1250, GLASS, 0.3), 0.5), (0, decay(band(noise(0.03), 700, 3000), 0.01), 1), (0.16, ring(1250, GLASS, 0.3), 0.4), (0.16, decay(band(noise(0.03), 700, 3000), 0.01), 0.8))
+
+
+def office80_buzzer():
+    x = band(np.sign(sine(118, 0.75)) * (1 + 0.3 * sine(59, 0.75)), 150, 3200)
+    return shape(x, 0.005, 0.04)
+
+
+def office80_room_reception():
+    bells = band(office80_phone_ring(), 500, 2500)
+    wrapper = [(5.2 + 0.09 * i + dice.random() * 0.05, decay(band(noise(0.08), 2500, 8000), 0.02), 0.25 + 0.3 * dice.random()) for i in range(14)]
+    return over_wire(room(mix(8.0, (0.2, bells, 0.6), (3.0, bells * (times(2.6) < 0.7), 0.6), (3.8, office80_hook(), 0.8), *wrapper), 0.7, 0.3))
+
+
+def office80_room_brandt():
+    putt = mix(0.4, (0, ring(780, WOOD, 0.2), 1), (0, ring(1900, METAL, 0.2), 0.3))
+    roll = band(noise(4.2), 120, 900) * np.linspace(1, 0.35, int(4.2 * RATE)) * (1 + 0.5 * sine(slide(17, 6, 4.2), 4.2))
+    cup = [(6.0 + d, ring(620, WOOD, 0.15), 0.8 * 0.7 ** i) for i, d in enumerate((0, 0.12, 0.2, 0.26, 0.3))]
+    return over_wire(room(mix(8.0, (1.2, putt, 1), (1.3, roll, 0.35), *cup), 0.4, 0.2))
+
+
+def office80_room_typing():
+    parts = []
+    for typist, quits in enumerate((3.2, 4.4, 5.6, 6.6, 7.5)):
+        at = dice.random() * 0.3
+        while at < quits:
+            parts.append((at, typed_key(), dice.uniform(0.35, 0.8)))
+            at += dice.uniform(0.08, 0.2) if dice.random() < 0.93 else 0.5
+        if typist % 2 == 0:
+            parts.append((quits - 0.5, ring(2300, BELL, 0.6), 0.35))
+    return over_wire(room(mix(9.5, *parts), 0.6, 0.3))
+
+
+def office80_room_computer():
+    hum = sum(sine(f, 9) * a for f, a in ((60, 0.3), (120, 0.5), (400, 0.12), (803, 0.08)))
+    burst = shape(band(noise(0.16), 1200, 5000) + sine(1050, 0.16) * 0.4, 0.004, 0.02)
+    lines = [(1.0 + i * 0.2 + (1.4 if i > 11 else 0), burst, 0.6) for i in range(20)]
+    spin = shape(sine(slide(300, 620, 1.2), 1.2) + band(noise(1.2), 800, 3000) * 0.4, 0.2, 0.3)
+    return over_wire(mix(9, (0, hum + band(noise(9), 200, 2500) * 0.35, 0.3), (6.6, spin, 0.3), (8.0, spin[::-1], 0.3), *lines))
+
+
+def office80_room_archive():
+    step = mix(0.3, (0, decay(band(noise(0.2), 70, 900), 0.07), 1), (0.02, decay(band(noise(0.1), 1500, 4000), 0.02), 0.3))
+    walk = [(2.4 + i * 0.62, step, 0.12 * 1.33 ** i) for i in range(8)]
+    drawer = shape(band(noise(1.0), 200, 1800) * (1 + 0.4 * sine(38, 1.0)), 0.1, 0.05)
+    return over_wire(room(mix(9, (0.2, drawer, 0.35), (1.2, ring(170, METAL, 0.5), 0.6), *walk, (8.0, shape(band(noise(0.9), 500, 2400), 0.4, 0.45), 0.25)), 1.4, 0.45))
+
+
+def office80_room_here():
+    return over_wire(room(mix(7, (0.3, office80_buzzer(), 0.35), (2.6, mix(0.3, (0, decay(band(noise(0.2), 70, 700), 0.08), 1)), 0.6), (3.5, shape(band(noise(1.3), 500, 2200), 0.6, 0.6), 0.10)), 0.6, 0.3))
+# Office 1986: breaks
+
+def office80_coin():
+    rolls = [(0.16 + i * 0.05 * 0.93 ** i, ring(dice.uniform(2600, 3400), METAL, 0.12), 0.35 - i * 0.03) for i in range(8)]
+    return mix(0.95, (0, ring(3900, GLASS, 0.3), 0.7), *rolls, (0.62, decay(band(noise(0.1), 300, 2200), 0.05), 0.9), (0.64, ring(1300, METAL, 0.25), 0.3))
+
+
+def office80_coin_return():
+    return mix(1.0, (0, decay(band(noise(0.08), 300, 2500), 0.03), 0.8),
+               *[(0.16 + i * 0.09 + dice.random() * 0.03, ring(dice.uniform(3000, 4800), GLASS, 0.3), 0.7 - i * 0.12) for i in range(5)])
+
+
+def office80_spiral():
+    n = 1.9
+    motor = band(np.sign(sine(slide(52, 58, n, 0.2), n)), 60, 900) * 0.4 + band(noise(n), 500, 2600) * (0.25 + 0.25 * np.sign(sine(23, n)))
+    squeaks = [(0.3 + i * 0.37, shape(sine(slide(1500 + 200 * i, 1900 + 150 * i, 0.12), 0.12), 0.03, 0.05), 0.1) for i in range(4)]
+    return mix(2.0, (0, shape(motor, 0.05, 0.08), 1), *squeaks, (1.86, decay(band(noise(0.06), 400, 3000), 0.03), 0.8))
+
+
+def office80_thump():
+    return room(mix(0.5, (0, decay(sine(slide(130, 60, 0.3), 0.3), 0.16), 1), (0, decay(band(noise(0.2), 200, 1800), 0.07), 0.8),
+                    (0.05, decay(band(noise(0.25), 2500, 8000), 0.12), 0.3), (0.13, decay(band(noise(0.1), 200, 1500), 0.05), 0.35)), 0.25, 0.3)
+
+
+def office80_bump():
+    rattle = [(0.05 + dice.random() * 0.5, ring(dice.uniform(900, 2600), METAL, 0.15), 0.16) for _ in range(16)]
+    return room(mix(1.0, (0, decay(sine(slide(95, 48, 0.4), 0.4), 0.28), 1), (0, decay(band(noise(0.2), 120, 900), 0.1), 0.9),
+                    (0.01, ring(210, METAL, 0.6), 0.35), *rattle), 0.4, 0.3)
+
+
+def office80_wrapper():
+    x = band((dice.random(int(0.8 * RATE)) > 0.996) * dice.uniform(-1, 1, int(0.8 * RATE)), 2200, 9000) * 6 + band(noise(0.8), 4000, 9000) * 0.25
+    return shape(x * (0.35 + np.abs(band(noise(0.8), high=9)) * 14), 0.02, 0.2)
+
+
+def office80_chew():
+    return mix(0.95, *[(i * 0.24 + j * 0.03, decay(band(noise(0.08), 700, 4200 - i * 700), 0.04), 0.8 - i * 0.18) for i in range(4) for j in range(4)])
+
+
+def office80_pour():
+    n = 1.7
+    glug = [(dice.random() * 1.45, decay(sine(slide(400 + 500 * dice.random(), 900 + 500 * dice.random(), 0.05), 0.05), 0.04), 0.25) for _ in range(34)]
+    return mix(n, (0, shape(band(noise(n), 500, 3800) * (0.7 + 1.6 * band(noise(n), high=12)), 0.08, 0.25), 0.5), *glug)
+
+
+def loop_office80_brew():
+    n = 6
+    gurgle = [(dice.random() * 5.6, decay(sine(slide(110 + 120 * dice.random(), 260 + 190 * dice.random(), 0.14), 0.14), 0.09, 0.02), 0.5) for _ in range(38)]
+    drips = [(dice.random() * 5.7, decay(sine(slide(900 + 600 * dice.random(), 1700, 0.04), 0.04), 0.03), 0.35) for _ in range(46)]
+    return seamless(mix(n, (0, band(noise(n), 1800, 6500) * (0.3 + np.abs(band(noise(n), high=3)) * 9), 0.3), *gurgle, *drips), 0.5)
+
+
+def office80_scoop():
+    x = band(noise(0.45), 1200, 6000) * np.hanning(int(0.45 * RATE))
+    return mix(1.0, (0, x, 0.7), (0.42, x, 1), (0.8, ring(1900, METAL, 0.15), 0.35))
+
+
+def office80_glug():
+    parts = []
+    for i in range(5):
+        start = 0.1 + i * 0.22 + dice.random() * 0.05
+        parts += [(start, decay(sine(slide(95 + 20 * i, 260 + 30 * i, 0.2, 2), 0.2), 0.15, 0.02), 1 - i * 0.12),
+                  (start + 0.05, decay(band(noise(0.15), 200, 900), 0.1), 0.35)]
+    return room(mix(1.5, *parts), 0.2, 0.2, 1500, False)
+
+
+def office80_ceramic():
+    return mix(0.4, (0, ring(1750, GLASS, 0.3), 0.7), (0, decay(band(noise(0.05), 500, 3500), 0.02), 0.6), (0.06, ring(2100, GLASS, 0.2), 0.25))
+
+
+def office80_punch():
+    return room(mix(0.8, (0, decay(band(noise(0.05), 1500, 6000), 0.02), 0.4), (0.12, decay(sine(slide(170, 70, 0.3), 0.3), 0.14), 1),
+                    (0.12, decay(band(noise(0.12), 250, 4200), 0.05), 1), (0.125, ring(480, METAL, 0.4), 0.45),
+                    (0.3, decay(band(noise(0.05), 800, 5000), 0.02), 0.5), (0.31, ring(1250, BELL, 0.4), 0.12)), 0.3, 0.2)
+
+
+def office80_ratchet_tick():
+    return mix(0.09, (0, decay(band(noise(0.04), 1800, 7000), 0.008), 0.7), (0.012, ring(2300, WOOD, 0.06), 0.4))
+
+
+def _slats(count, length, loud=1.0):
+    return [(dice.random() ** 0.9 * length, ring(dice.uniform(2300, 4600), [(1, 1, 0.05), (1.61, 0.6, 0.035), (2.7, 0.4, 0.02)], 0.08), loud * dice.uniform(0.2, 0.8))
+            for _ in range(count)]
+
+
+def loop_office80_blinds():
+    return seamless(mix(1.9, (0, band(noise(1.9), 2500, 8000) * (0.4 + 0.4 * np.abs(sine(13, 1.9))), 0.45), *_slats(120, 1.8)), 0.4)
+
+
+def office80_blinds_stop():
+    return mix(0.6, *_slats(30, 0.28), (0.02, decay(band(noise(0.1), 600, 3500), 0.05), 0.9))
+
+
+def office80_slats():
+    return mix(0.75, (0, shape(band(noise(0.5), 1500, 5000), 0.1, 0.2), 0.2), *_slats(42, 0.5, 0.8))
+
+
+def office80_scale():
+    n = 3.2
+    ticks = [(0.75 + i * 0.045 * (1 + i * 0.03), ring(1500, WOOD, 0.05), 0.4) for i in range(26)]
+    spring = shape(sine(300 + 30 * np.sin(2 * np.pi * 7 * times(0.9)) * np.exp(-times(0.9) * 4), 0.9), 0.01, 0.6)
+    return mix(n, (0.0, decay(band(noise(0.1), 200, 1500), 0.06), 1), (0.05, spring, 0.18), *ticks,
+               (2.3, shape(band(noise(0.4), 900, 4000), 0.05, 0.1), 0.45), (2.72, decay(band(noise(0.08), 300, 3000), 0.04), 1), (2.75, ring(1760, BELL, 0.45), 0.4))
+
+
+def office80_toaster_down():
+    return mix(0.5, (0, shape(band(noise(0.2), 600, 3500), 0.05, 0.05), 0.4), (0.18, decay(band(noise(0.08), 300, 4000), 0.04), 1), (0.185, ring(620, METAL, 0.3), 0.5))
+
+
+def loop_office80_toaster():
+    t = times(3)
+    return (np.sin(2 * np.pi * 120 * t) + 0.5 * np.sin(2 * np.pi * 240 * t) + 0.3 * np.sin(2 * np.pi * 360 * t)) * 0.25 + \
+        mix(3, *[(i * 0.25 + 0.02, ring(2600 if i % 2 else 2300, WOOD, 0.05), 0.8) for i in range(12)])
+
+
+def office80_toaster_pop():
+    return mix(1.1, (0, decay(band(noise(0.1), 300, 4500), 0.05), 1), (0.005, ring(540, METAL, 0.4), 0.6), (0.03, ring(1900, BELL, 0.9), 0.35), (0.1, decay(band(noise(0.1), 300, 2000), 0.05), 0.4))
+
+
+def loop_office80_fan():
+    n = 4
+    t = times(n)
+    hum = np.sin(2 * np.pi * 60 * t) * 0.25 + np.sin(2 * np.pi * 120 * t) * 0.2
+    air = seamless(band(noise(n + 1), 120, 1700), 1.0) * (0.75 + 0.25 * np.sin(2 * np.pi * 21 * t))
+    return hum + air * 0.9 + mix(n, *[(i * 0.5 + 0.1, decay(band(noise(0.03), 1500, 4000), 0.01), 0.12) for i in range(8)])
+
+
+def office80_button():
+    return mix(0.25, (0, decay(band(noise(0.06), 500, 3500), 0.025), 1), (0.05, ring(900, WOOD, 0.12), 0.6))
+
+
+def office80_can():
+    return mix(0.9, (0, ring(2700, METAL, 0.15), 0.6), (0.06, decay(band(noise(0.08), 1500, 7000), 0.03), 1), (0.08, decay(band(noise(0.7), 3500, 9500), 0.5), 0.5))
+# Office 1986: brandt
+
+def office80_putt():
+    return mix(0.25, (0, ring(1650, WOOD, 0.2), 1), (0, decay(band(noise(0.05), 1500, 7000), 0.012), 0.7), (0.002, ring(3900, METAL, 0.2), 0.15))
+
+
+def office80_cup_drop():
+    knocks = [(0.03 + 0.075 * i ** 0.8, ring(560 + 90 * dice.random(), WOOD, 0.2), 0.9 * 0.62 ** i) for i in range(6)]
+    return room(mix(0.7, (0, decay(sine(slide(210, 120, 0.12), 0.12), 0.09), 0.8), *knocks), 0.25, 0.3, 1800)
+
+
+def office80_cup_lip():
+    return mix(0.3, (0, ring(880, WOOD, 0.2), 0.8), (0.03, ring(960, WOOD, 0.2), 0.5), (0.075, ring(820, WOOD, 0.2), 0.3))
+
+
+def office80_ball_tock():
+    return mix(0.2, (0, ring(720, WOOD, 0.18), 1), (0, decay(band(noise(0.05), 300, 2500), 0.02), 0.5))
+
+
+def office80_ball_return():
+    """A little motor, then the spring that throws the ball."""
+    t = times(1.1)
+    motor = (np.sign(sine(slide(70, 128, 1.1, 0.4), 1.1)) * 0.3 + band(noise(1.1), 400, 2600) * 0.3) * (0.7 + 0.3 * np.sin(2 * np.pi * 21 * t))
+    return mix(1.6, (0, shape(band(motor, 120, 3000), 0.08, 0.06), 0.5), (1.08, decay(band(noise(0.1), 200, 2600), 0.05), 1), (1.08, ring(150, METAL, 0.5), 0.9), (1.1, ring(410, METAL, 0.4), 0.3))
+
+
+def loop_office80_ball_roll():
+    return seamless(band(noise(2.6), 90, 620) * (0.8 + band(noise(2.6), high=16) * 5), 0.5)
+
+
+def office80_dial_tick():
+    return mix(0.06, (0, decay(band(noise(0.03), 2500, 9000), 0.006), 1), (0.001, ring(3400, METAL, 0.05), 0.25))
+
+
+def office80_dial_catch():
+    return mix(0.16, (0, decay(band(noise(0.05), 700, 4000), 0.015), 1), (0.004, ring(1150, METAL, 0.15), 0.6))
+
+
+def office80_safe_locked():
+    return mix(0.35, (0, ring(230, METAL, 0.3), 0.8), (0, decay(band(noise(0.08), 200, 1800), 0.03), 1), (0.09, ring(260, METAL, 0.2), 0.4))
+
+
+def office80_safe_bolts():
+    slab = lambda f: mix(0.7, (0, ring(f, METAL, 0.6), 0.7), (0, decay(band(noise(0.1), 100, 1500), 0.05), 1))
+    slide_in = shape(band(noise(0.28), 700, 3500), 0.05, 0.05) * 0.35
+    return room(mix(1.2, (0, slide_in, 1), (0.26, slab(118), 1), (0.33, slab(96), 0.8)), 0.4, 0.2, 2500)
+
+
+def office80_safe_door():
+    groan = sine(slide(92, 71, 1.0), 1.0) * (0.4 + 0.6 * np.abs(band(noise(1.0), high=30)) * 5) + band(noise(1.0), 200, 900) * 0.3
+    return mix(1.3, (0, shape(band(groan, 60, 1400), 0.12, 0.3), 1))
+
+
+def office80_cradle():
+    return mix(0.2, (0, ring(4100, METAL, 0.18), 1), (0, ring(6300, GLASS, 0.1), 0.3), (0, decay(noise(0.01), 0.004), 0.4))
+
+
+def office80_desk_card_flip():
+    return mix(0.14, (0, decay(band(noise(0.1), 900, 6000), 0.035), 1), (0.045, decay(band(noise(0.05), 500, 3000), 0.015), 0.9))
+
+
+def office80_pull_chain():
+    return mix(0.32, *[(0.012 * i, decay(band(noise(0.02), 3500, 9000), 0.006), 0.25) for i in range(6)], (0.09, ring(1900, METAL, 0.1), 0.7),
+               (0.09, decay(band(noise(0.04), 900, 5000), 0.012), 1), (0.17, decay(band(noise(0.03), 1500, 6000), 0.008), 0.6))
+
+
+def office80_desk_drawer_open():
+    rail = shape(band(noise(0.42), 180, 1600), 0.05, 0.1) * (0.7 + 0.3 * sine(31, 0.42))
+    return mix(0.65, (0, decay(band(noise(0.04), 300, 2500), 0.02), 0.5), (0.02, rail, 0.6), (0.42, ring(170, WOOD, 0.2), 1))
+
+
+def office80_desk_drawer_close():
+    rail = shape(band(noise(0.3), 180, 1600), 0.04, 0.05)
+    return mix(0.6, (0, rail, 0.5), (0.28, ring(130, WOOD, 0.3), 1), (0.28, decay(band(noise(0.08), 100, 1400), 0.04), 0.9))
+
+
+def office80_desk_pour():
+    """The note climbs as the glass fills."""
+    n = 1.7
+    t = times(n)
+    glug = 0.55 + 0.45 * np.sin(2 * np.pi * np.cumsum(slide(7, 10, n)) / RATE)
+    x = sine(slide(430, 900, n), n) * 0.25 * band(noise(n), high=25) * 8 + band(noise(n), 700, 4500) * 0.5
+    return shape(x * glug, 0.06, 0.18)
+
+
+def office80_glass():
+    return mix(0.7, (0, ring(2300, GLASS, 0.6), 1), (0.012, ring(2920, GLASS, 0.4), 0.3))
+
+
+def office80_tongs_ice():
+    return mix(0.8, (0, ring(3100, METAL, 0.12), 0.25), (0.3, ring(2500, GLASS, 0.4), 1), (0.37, ring(3050, GLASS, 0.3), 0.6), (0.46, ring(2700, GLASS, 0.3), 0.35))
+
+
+def office80_siphon():
+    return shape(band(noise(1.0), 1600, 9000) * (0.8 + 0.2 * band(noise(1.0), high=30) * 6), 0.02, 0.25)
+
+
+def office80_club_swing():
+    rush = noise(0.5)
+    bell = np.exp(-((times(0.5) - 0.24) / 0.085) ** 2)
+    return band(rush, 350, 1500) * bell + band(noise(0.5), 1500, 4000) * bell ** 3 * 0.7
+
+
+def office80_clock_tick():
+    return room(mix(0.2, (0, ring(980, WOOD, 0.12), 1), (0, decay(band(noise(0.03), 1200, 5000), 0.007), 0.7), (0.012, ring(210, WOOD, 0.15), 0.8)), 0.2, 0.25, 1600)
+
+
+def office80_clock_wind():
+    return mix(1.5, *[(0.065 * i + (0.2 if i > 9 else 0), decay(band(noise(0.03), 800, 5000), 0.01) + ring(620, METAL, 0.03) * 0.4, 0.6 + 0.3 * dice.random()) for i in range(19)])
+
+
+def office80_clock_stop():
+    return room(mix(1.8, (0, shape(band(noise(0.5), 300, 1500), 0.2, 0.1), 0.2), (0.5, ring(196, BELL, 1.3), 0.7)), 0.7, 0.3)
+
+
+def office80_desk_glass_tap():
+    return mix(0.2, (0, ring(1350, GLASS, 0.08), 0.7), (0, decay(band(noise(0.03), 400, 3000), 0.012), 1), (0.13, ring(1300, GLASS, 0.06), 0.5))
+
+
+def office80_crumple():
+    return shape(mix(0.75, *[(0.6 * dice.random(), decay(band(noise(0.05), 1200 + 1500 * dice.random(), 9000), 0.006 + 0.02 * dice.random()), 0.2 + 0.8 * dice.random()) for _ in range(75)]), 0.03, 0.1)
+
+
+def office80_paper_hit():
+    return mix(0.18, (0, decay(band(noise(0.1), 500, 5000), 0.02), 1), (0.02, decay(band(noise(0.1), 1500, 7000), 0.03), 0.5))
+
+
+def office80_paper_in():
+    return mix(0.5, (0, decay(band(noise(0.1), 500, 5000), 0.03), 0.7), (0.0, ring(420, METAL, 0.4), 0.6), (0.07, ring(390, METAL, 0.3), 0.3))
+
+
+def loop_office80_steel_roll():
+    return seamless(band(noise(2.4), 380, 2400) * (0.75 + band(noise(2.4), high=22) * 5) + band(noise(2.4), 90, 240) * 0.7, 0.4)
+
+
+def office80_steel_tick():
+    return mix(0.08, (0, ring(2100, WOOD, 0.06), 1), (0, ring(5200, METAL, 0.05), 0.2))
+
+
+def office80_maze_drop():
+    return mix(0.7, (0, ring(800, WOOD, 0.1), 0.6), (0.11, ring(330, WOOD, 0.2), 1), (0.24, ring(350, WOOD, 0.2), 0.5), (0.3, shape(band(noise(0.35), 250, 1100), 0.02, 0.25), 0.3))
+
+
+def office80_slosh():
+    return mix(0.6, (0, shape(band(noise(0.22), 250, 1300), 0.08, 0.1), 1), (0.24, shape(band(noise(0.25), 250, 1100), 0.08, 0.12), 0.9), (0.3, decay(sine(slide(240, 480, 0.1), 0.1), 0.08), 0.25))
+
+
+def loop_office80_globe():
+    return seamless(band(noise(2.6), 250, 900) * 0.4 + band(sine(38, 2.6) * noise(2.6), 100, 700) * 0.5, 0.6)
+
+
+def office80_chalk():
+    return mix(0.22, (0, decay(band(noise(0.05), 900, 5000), 0.012), 0.8), (0.015, shape(band(noise(0.15), 2500, 8000), 0.02, 0.05), 0.35))
+
+
+SHORT = 0.7
+QUIET = {"loop_office80_mainframe": 0.45, "loop_office80_tape_voices": 0.5, "loop_office80_tape_music": 0.5, "loop_office80_disk": 0.5, "loop_muzak": 0.5, "loop_freezer": 0.4}
+QUIET = {"loop_greenhouse_rake": 0.45, "loop_greenhouse_tiny_rain": 0.3, "loop_muzak": 0.5, "loop_freezer": 0.4, "loop_greenhouse_whistle": 0.35, "greenhouse_phone": 0.5}
 
 
 def pop():

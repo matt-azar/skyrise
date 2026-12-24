@@ -1,0 +1,572 @@
+{
+ "safety": {
+  "name": "safety poster",
+  "style": "plain",
+  "size": [
+   0.264,
+   0.36
+  ],
+  "pages": [
+   [
+    {
+     "title": "SHUT THAT DRAWER",
+     "center": true,
+     "points": 88
+    },
+    {
+     "gap": 570
+    },
+    {
+     "text": "One drawer at a time. The cabinet always wins.",
+     "center": true,
+     "points": 46
+    },
+    {
+     "small": "21 days since the last one. It was Gene.",
+     "center": true
+    }
+   ]
+  ],
+  "picture": {
+   "draw": "safety",
+   "rect": [
+    64,
+    190,
+    672,
+    560
+   ]
+  },
+  "paper": "f6efd8",
+  "accent": "b0302a"
+ },
+ "potluck": {
+  "name": "potluck sign-up",
+  "style": "letter",
+  "size": [
+   0.24,
+   0.312
+  ],
+  "pages": [
+   [
+    {
+     "title": "Fall Potluck!",
+     "center": true
+    },
+    {
+     "small": "Friday, October 17, right after work. Break room.",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Dolores",
+       "Deviled eggs"
+      ],
+      [
+       "Gene",
+       "Chips"
+      ],
+      [
+       "Marjorie",
+       "Bean salad"
+      ],
+      [
+       "Walt",
+       "Napkins (labeled)"
+      ],
+      [
+       "Ines",
+       "Jollof rice"
+      ],
+      [
+       "Mr. B",
+       "Will drop by"
+      ],
+      [
+       "Gene",
+       "More chips"
+      ]
+     ],
+     "points": 42
+    },
+    {
+     "hand": "Ivy - pie. Enough for everyone who stays.",
+     "points": 52
+    }
+   ]
+  ]
+ },
+ "cat": {
+  "name": "lost cat notice",
+  "style": "plain",
+  "size": [
+   0.216,
+   0.288
+  ],
+  "pages": [
+   [
+    {
+     "title": "LOST CAT",
+     "center": true,
+     "points": 104
+    },
+    {
+     "gap": 490
+    },
+    {
+     "text": "Answers to MEMO. Black, white spot. Last seen on 27, among the M's.",
+     "center": true,
+     "points": 40
+    },
+    {
+     "hand": "He is not lost. He is filed.  W.P.",
+     "points": 50
+    }
+   ]
+  ],
+  "picture": {
+   "draw": "cat",
+   "rect": [
+    64,
+    200,
+    672,
+    470
+   ]
+  },
+  "paper": "f4f0e4",
+  "accent": "1c1a18"
+ },
+ "phones": {
+  "name": "phone list",
+  "style": "typed",
+  "size": [
+   0.204,
+   0.3
+  ],
+  "pages": [
+   [
+    {
+     "title": "EXTENSIONS",
+     "center": true
+    },
+    {
+     "small": "Oct. 1986. Discard all others.",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Operator",
+       "0"
+      ],
+      [
+       "Time",
+       "9"
+      ],
+      [
+       "Reception, M. Sloan",
+       "100"
+      ],
+      [
+       "H. Brandt",
+       "101"
+      ],
+      [
+       "Records, W. Pruitt",
+       "114"
+      ],
+      [
+       "Computer room",
+       "126"
+      ],
+      [
+       "Typing pool",
+       "130"
+      ],
+      [
+       "Building services",
+       "160"
+      ]
+     ],
+     "points": 42
+    },
+    {
+     "gap": 6
+    },
+    {
+     "hand": "Who keeps getting calls from 226?  M.",
+     "points": 50
+    }
+   ]
+  ]
+ },
+ "softball": {
+  "name": "softball results",
+  "style": "plain",
+  "size": [
+   0.24,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "INSURANCE LEAGUE",
+     "points": 64
+    },
+    {
+     "columns": [
+      [
+       "",
+       "W",
+       "L"
+      ],
+      [
+       "Harbor Casualty",
+       "11",
+       "3"
+      ],
+      [
+       "Tri-County Fire",
+       "9",
+       "5"
+      ],
+      [
+       "Bedrock Life",
+       "6",
+       "8"
+      ],
+      [
+       "VESPER MUTUAL",
+       "2",
+       "12"
+      ]
+     ],
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Sat: Bedrock 9, Vesper 8. Ivy hit all eight.",
+     "points": 38
+    },
+    {
+     "small": "Reminder: nine players only. We had ten again. Nobody could say who."
+    }
+   ]
+  ],
+  "accent": "2f6a66"
+ },
+ "party": {
+  "name": "office party photo",
+  "style": "letter",
+  "size": [
+   0.24,
+   0.228
+  ],
+  "pages": [
+   [
+    {
+     "gap": 438
+    },
+    {
+     "hand": "Gene's 40th! L to R: Harold, Dolores, Walt, Gene, Marjorie, Ines.",
+     "points": 48
+    }
+   ]
+  ],
+  "picture": {
+   "draw": "party",
+   "rect": [
+    40,
+    40,
+    720,
+    470
+   ]
+  },
+  "paper": "f6f4ee"
+ },
+ "carpool": {
+  "name": "carpool list",
+  "style": "note",
+  "size": [
+   0.192,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "Carpool"
+    },
+    {
+     "text": "Mon   Gene drives",
+     "points": 48
+    },
+    {
+     "text": "Tue   Dolores",
+     "points": 48
+    },
+    {
+     "text": "Wed   Dolores",
+     "points": 48
+    },
+    {
+     "text": "Thu   Gene, if it starts",
+     "points": 48
+    },
+    {
+     "text": "Fri   Nobody. Ivy says we won't need it.",
+     "points": 48
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Seats: 4. Riders: 4. So who is always in the middle?",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "for_sale": {
+  "name": "for-sale card",
+  "style": "typed",
+  "size": [
+   0.168,
+   0.18
+  ],
+  "pages": [
+   [
+    {
+     "title": "FOR SALE",
+     "center": true
+    },
+    {
+     "text": "Golf clubs, like new. Owner has no time.",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "See H.B., 101. Not during golf.",
+     "center": true,
+     "points": 40
+    },
+    {
+     "hand": "sold! thank you",
+     "points": 60,
+     "color": "b0302a"
+    }
+   ]
+  ]
+ },
+ "suggestion": {
+  "name": "suggestion of the month",
+  "style": "letter",
+  "size": [
+   0.204,
+   0.204
+  ],
+  "pages": [
+   [
+    {
+     "small": "SUGGESTION OF THE MONTH",
+     "center": true,
+     "points": 36
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "\"Hire more people like Ivy.\"",
+     "center": true,
+     "points": 50
+    },
+    {
+     "gap": 4
+    },
+    {
+     "small": "Received nine times. Prize: one fern.",
+     "center": true,
+     "points": 34
+    },
+    {
+     "hand": "Personnel: who is Ivy?",
+     "points": 50
+    }
+   ]
+  ]
+ },
+ "coffee_fund": {
+  "name": "coffee fund note",
+  "style": "note",
+  "size": [
+   0.192,
+   0.156
+  ],
+  "pages": [
+   [
+    {
+     "title": "Coffee fund",
+     "points": 76
+    },
+    {
+     "text": "A quarter a cup. The dish is honest, so you be too.  D.Q.",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "fridge_rules": {
+  "name": "note on the fridge",
+  "style": "note",
+  "size": [
+   0.14,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "text": "Everything left in here on FRIDAY gets thrown out MONDAY.",
+     "points": 54
+    },
+    {
+     "text": "I mean it.  Marjorie",
+     "points": 54
+    }
+   ]
+  ],
+  "paper": "f2b8c0"
+ },
+ "lunch_brandt": {
+  "name": "Mr. Brandt's label",
+  "style": "note",
+  "size": [
+   0.085,
+   0.06
+  ],
+  "pages": [
+   [
+    {
+     "text": "MINE. I count the grapes.  H.B.",
+     "points": 88,
+     "center": true
+    }
+   ]
+  ],
+  "paper": "f0ead8"
+ },
+ "lunch_walt": {
+  "name": "Walt's label",
+  "style": "note",
+  "size": [
+   0.085,
+   0.06
+  ],
+  "pages": [
+   [
+    {
+     "text": "Tuna on rye. Filed under T.",
+     "points": 88,
+     "center": true
+    }
+   ]
+  ],
+  "paper": "dfe6d0"
+ },
+ "lunch_dolores": {
+  "name": "Dolores's label",
+  "style": "note",
+  "size": [
+   0.085,
+   0.06
+  ],
+  "pages": [
+   [
+    {
+     "text": "Soup. Keep away from paper.",
+     "points": 88,
+     "center": true
+    }
+   ]
+  ],
+  "paper": "f1e9a8"
+ },
+ "lunch_gene": {
+  "name": "Gene's label",
+  "style": "note",
+  "size": [
+   0.085,
+   0.06
+  ],
+  "pages": [
+   [
+    {
+     "text": "Too full. Somebody take it?  Gene",
+     "points": 88,
+     "center": true
+    }
+   ]
+  ],
+  "paper": "f2b8c0"
+ },
+ "lunch_ines": {
+  "name": "Ines's label",
+  "style": "note",
+  "size": [
+   0.085,
+   0.06
+  ],
+  "pages": [
+   [
+    {
+     "text": "Dinner. Or breakfast. Ask me later.",
+     "points": 88,
+     "center": true
+    }
+   ]
+  ],
+  "paper": "c8dcec"
+ },
+ "lunch_marjorie": {
+  "name": "Marjorie's label",
+  "style": "note",
+  "size": [
+   0.085,
+   0.06
+  ],
+  "pages": [
+   [
+    {
+     "text": "If you finish it, replace it.",
+     "points": 88,
+     "center": true
+    }
+   ]
+  ],
+  "paper": "f1e9a8"
+ },
+ "lunch_ivy": {
+  "name": "Ivy's label",
+  "style": "note",
+  "size": [
+   0.085,
+   0.06
+  ],
+  "pages": [
+   [
+    {
+     "text": "For whoever is present.  Ivy",
+     "points": 88,
+     "center": true
+    }
+   ]
+  ],
+  "paper": "f6f4ee"
+ }
+}

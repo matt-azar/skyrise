@@ -19,8 +19,9 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | Later | Greenhouse, three storeys | Planting that grows between visits, bells, tea, a microscope, a sand garden, night at a switch |
 | 7 | Natural history museum (two stories) | Audio guide, seven dioramas, fossil preparation, a skeleton to complete, microscope, great globe and star show |
 | 8 | Aquarium (two stories) | Diving bell, feeding and lighting eight tanks, touch pool, hydrophones, jellyfish that play notes, scraping Exhibit 9 clear, spotter's card |
+| 9 | 1980s office and archive (two stories) | Text adventure, pneumatic tubes, microfilm, case files |
 | Later | Auditorium | Lighting desk, microphone, slides |
-| Later | 1980s office, mechanical floor, archive | Text adventure, breakers, microfilm |
+| Later | Mechanical floor | Breakers |
 
 ## Look
 
@@ -49,6 +50,8 @@ Graphics memory should stay under about 4.5 GB. Only one floor is loaded at a ti
 **Arcade.** `data/arcade.json` lists the machines. `ArcadeMachine` builds a cabinet or pinball table around an `ArcadeStation`, whose screen runs an `ArcadeGame`. The originals are Blackout (pinball), Moth Hour (shooter), Empty Avenue (racing), Night Watch (maze) and Dead Orbit (space debris). The other six are CC0 programs from the CHIP-8 Community Archive, run by `Chip8`. A stranger called IVY already holds the top scores on every original machine, which nothing explains.
 
 **Food court.** `data/food_court.json` lists the stalls, dishes, sodas and fortunes. A kiosk order goes to a `FoodShelf`, which sets the tray down while nobody is looking. Every dish is a `Held` tray built by `FoodCourt.build`. Table 57 clears itself, and the cake in the freezer belongs in the party room.
+
+**1980s office.** Vesper Mutual (levels 26 and 27, floor `office80`) is an insurance company that everybody left at 5:06 PM on Friday, October 17, 1986. Its machines share paper: a sheet typed, printed, copied or taken from a file is one `OfficePaper`, so it can be copied, stamped, sent by tube, shredded or thrown. The card catalog leads to boxes in the archive, and the boxes to each other, ending in an aisle that isn't on the plan. A temp called Ivy runs through all of it and is never explained. The posters, wall calendar and desk photos are drawn by `tools/assets/office80_posters.py`; `Office80Poster` hangs any of them.
 
 **Greenhouse.** Levels 58 to 60 around one tree. `Garden` holds what its props share: visits, a growth clock (one visit or five minutes is worth 1) and the lamps, mist and night. `Flora` and `GreenhousePlants` build plants as single meshes from a seed. Nothing changes while the player looks at it.
 

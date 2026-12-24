@@ -53,6 +53,14 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Walls and slabs hide what is behind them on these floors, so closed rooms cost little to draw.
 - `tools/floor_kit.py` has `on(storey, ...)`, `well`, `stairs`, `landing` and `rail`.
 
+## 1980s office
+
+- Floor `office80`, levels 26 and 27. Its props are split by area in `data/props/office80*.json`, scripts are in `game/props/office80/`, and words and tables in `data/office80/`, `data/documents/office80_*.json` and `data/voices/`.
+- Anything made of paper goes through `Office80Sheets.hold(sheet)`, so every machine can take it. A sheet has the form of an entry in `data/documents`.
+- Aisles 1 to 8 each need shelves with bays A and G, because cards name them. A tube run `serves` the letters of the stations beyond its last point.
+- `tools/audio/office80_voices.py` records this floor's telephone and tape voices, with real pauses. Don't use `voices.py` for `office80_voice`.
+- `tools/assets/office80_*.py` and `tools/office80/` draw its textures.
+
 ## City
 
 - `tools/city/fetch.py` downloads building outlines and streets from NYC Open Data into `data/city/`. `scripts/city` turns them into `game/city/generated/blocks.scn`. Both are committed, so neither is needed to play.
