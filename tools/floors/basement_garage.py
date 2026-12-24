@@ -388,7 +388,7 @@ for q in props:
 
 words.write()
 write(R / "data/garage/marks.json", {"b1": B1, "b2": B2})
-wprops("garage", build((-3.8, 3.8, TOP, FOOT)))
+wprops("garage", build((-3.8, 3.8, TOP, FOOT)), apart=True)
 basement_floor("basement_garage", H, rooms, walls, props, lights, wells=wells, stairs=flights, landings=[], rails=rails)
 
 # Pictures ---------------------------------------------------------------------------------------------

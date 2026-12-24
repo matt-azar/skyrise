@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://63utaly2xujg"]
 
 [ext_resource type="PackedScene" path="res://floors/basement_garage/floor.tscn" id="1_slxsf"]
-[ext_resource type="LightmapGIData" uid="uid://hw4i0yc6407w" path="res://floors/basement_garage/light.lmbake" id="2_c01y3"]
+[ext_resource type="LightmapGIData" uid="uid://dyssrlrpck06r" path="res://floors/basement_garage/light.lmbake" id="2_c01y3"]
 
-[node name="BasementGarage" type="Node3D" unique_id=559945337]
-metadata/bake_key = "24be796776b4aeb954371637005e1f52"
+[node name="BasementGarage" type="Node3D" unique_id=376102035]
+metadata/bake_key = "aea5dc60e047a782fb46c5518f93439d"
 
-[node name="Floor" parent="." unique_id=81611603 instance=ExtResource("1_slxsf")]
+[node name="Floor" parent="." unique_id=1661746678 instance=ExtResource("1_slxsf")]
 
-[node name="Lightmap" type="LightmapGI" parent="." unique_id=295018804]
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=512501869]
 quality = 2
 light_data = ExtResource("2_c01y3")
