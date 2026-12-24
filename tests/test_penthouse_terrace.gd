@@ -95,6 +95,7 @@ func test_the_viewer_runs_out() -> void:
 	station.leave()
 
 
+# At real speed: the roofs load in the background.
 func test_paper_planes_fly_far_and_land() -> void:
 	var stand_at := await enter("TerracePlanes")
 	var station := stand_at.get_node(^"Station") as PropStation

@@ -1,57 +1,116 @@
 #!/usr/bin/env bash
-# Runs the tests without a window, several at once, each with its own data.
+# Runs the tests without a window, in several copies of the game at once.
 #   scripts/test             Every test
-#   scripts/test elevator    Tests with "elevator" in their name
-# SKYRISE_JOBS sets how many run together (default: half the processors).
+#   scripts/test hotel tv    Tests with "hotel" or "tv" in their name
+#   scripts/test --changed   Tests that the changes since origin/master can break
+# SKYRISE_JOBS sets how many copies run together.
+#
+# Each copy runs many tests with the game's clock going as fast as the computer
+# can. A test that fails there runs again in a game of its own at normal speed,
+# and that result is the one that counts. SKYRISE_TEST_LOGS=FOLDER keeps the logs of
+# such a run. A test with a comment "# At real speed: why" above it never goes fast.
 set -euo pipefail
 source "$(dirname "$(readlink -f "$0")")/common.sh"
 import_project
 work="$(mktemp -d)"
 trap 'rm -rf -- "$work"' EXIT
+errors='^(SCRIPT |USER )?ERROR'
 
-run_godot() { # NAME ARGS...
-	local on=()
-	[[ "$1" != test_data.* ]] || on=(on_one_core) # These run the generator.
-	mkdir -p "$work/$1"
-	XDG_DATA_HOME="$work/$1" "${on[@]}" timeout 600 "$godot" --headless --path "$root" res://tests/run.tscn \
-		-- --save-dir="$work/$1/save" "${@:2}" >"$work/$1/log" 2>&1
+run_godot() { # NAME [--fixed-fps 60] ARGS...
+	local on=() speed=() name="$1"
+	shift
+	[[ "$name" != *test_data.* && "$name" != data.* ]] || on=(on_one_core) # These run the generator.
+	[[ "$1" != --fixed-fps ]] || { speed=("$1" "$2"); shift 2; }
+	mkdir -p "$work/$name"
+	XDG_DATA_HOME="$work/$name" "${on[@]}" timeout "${SKYRISE_TEST_LIMIT:-600}" "$godot" --headless "${speed[@]}" \
+		--path "$root" res://tests/run.tscn -- --save-dir="$work/$name/save" "$@" >"$work/$name/log" 2>&1
 }
 
-run_one() {
-	local status=0
-	run_godot "$1" --only="$1" || status=$?
+run_alone() { # TEST
+	local status=0 name="${1//:/_}"
+	run_godot "$name" --only="$1" || status=$?
 	# Godot sometimes freezes for good. Nothing but its first line was printed then.
-	if [[ $status -eq 124 ]] && ! grep -qvE '^(Godot Engine .*)?$' "$work/$1/log"; then
+	if [[ $status -eq 124 ]] && ! grep -qvE '^(Godot Engine .*|begin .*)?$' "$work/$name/log"; then
 		echo "$1 froze. Trying once more." >&2
 		status=0
-		run_godot "$1" --only="$1" || status=$?
+		run_godot "$name" --only="$1" || status=$?
 	fi
 	# A script error can end a test early without failing it.
-	if [[ $status -ne 0 ]] || grep -qE '^(SCRIPT )?ERROR' "$work/$1/log"; then
-		cat "$work/$1/log"
+	if [[ $status -ne 0 ]] || grep -qE "$errors" "$work/$name/log"; then
+		cat "$work/$name/log"
 		echo "$1" >>"$work/failed"
 	else
-		grep -E '^ok' "$work/$1/log"
+		grep -E '^ok' "$work/$name/log"
 	fi
 }
 
-if ! run_godot list --list --only="${1:-}" || grep -qE '^(SCRIPT )?ERROR' "$work/list/log"; then
-	cat "$work/list/log" >&2
+run_together() { # NAME QUEUE [--fixed-fps 60]
+	local tries status
+	# A copy that froze or crashed is replaced, and the next one carries on.
+	for (( tries = 0; tries < 5; tries++ )); do
+		status=0
+		run_godot "$1.$tries" "${@:3}" --queue="$2" || status=$?
+		(( status > 1 )) || break
+	done
+}
+
+only="$(IFS=,; echo "$*")"
+if [[ "$only" == --changed ]]; then
+	only="$(python3 "$root/tools/changed_tests.py")"
+	echo "Changed since origin/master: $only"
+	[[ "$only" != everything ]] || only=""
+fi
+if ! run_godot list --list --only="$only" || grep -qE "$errors" "$work/list/log"; then
+	grep -qE '^(test|real) ' "$work/list/log" || echo "No test matches '$only'." >&2
+	grep -vE '^(test |real |Godot Engine|$)' "$work/list/log" >&2 || true
 	exit 1
 fi
-mapfile -t tests < <(sed -n 's/^test //p' "$work/list/log")
-if [[ ${#tests[@]} -eq 0 ]]; then
-	echo "No test matches '${1:-}'." >&2
-	exit 1
-fi
-jobs_wanted="${SKYRISE_JOBS:-$(( ($(nproc) + 1) / 2 ))}"
-for name in "${tests[@]}"; do
-	while (( $(jobs -rp | wc -l) >= jobs_wanted )); do wait -n || true; done
-	run_one "$name" &
+# Tests of the data run the generator, which wants a processor of its own.
+sed -nE 's/^(test|real) //p' "$work/list/log" >"$work/all"
+grep '^test_data\.' "$work/all" >"$work/data" || true
+sed -n 's/^test //p' "$work/list/log" | grep -v '^test_data\.' >"$work/fast" || true
+sed -n 's/^real //p' "$work/list/log" | grep -v '^test_data\.' >"$work/real" || true
+total=$(wc -l <"$work/all")
+mkdir "$work/fast.claims" "$work/real.claims" "$work/data.claims"
+
+# Every copy holds a few floors in memory, up to about 3 GB.
+most=$(( $(awk '/MemAvailable/ {print $2}' /proc/meminfo) / 3000000 ))
+jobs_wanted="${SKYRISE_JOBS:-$(( most < $(nproc) ? (most > 0 ? most : 1) : $(nproc) ))}"
+count=$(wc -l <"$work/fast")
+for (( i = 0; i < jobs_wanted && i < (count + 3) / 4; i++ )); do
+	run_together "together$i" "$work/fast" --fixed-fps 60 &
 done
+# These mostly wait, so they come on top.
+for (( i = 0; i < 2 && i < $(wc -l <"$work/real"); i++ )); do
+	run_together "real$i" "$work/real" &
+done
+[[ ! -s "$work/data" ]] || run_together data "$work/data" &
+wait
+# Passed means "ok", with no error printed since the test began.
+for log in "$work"/together*/log "$work"/real*/log "$work"/data.*/log; do
+	[[ ! -e "$log" ]] || awk -v errors="$errors" '/^begin /{bad=0} $0 ~ errors {bad=1} /^ok  /{if (!bad) print}' "$log"
+done >"$work/ok"
+awk '{print $2}' "$work/ok" >"$work/passed"
+(( total > 40 )) || cat "$work/ok"
+cat "$work/fast" "$work/real" "$work/data" | grep -vxFf "$work/passed" >"$work/again" || true
+if [[ -s "$work/again" ]]; then
+	[[ -z "${SKYRISE_TEST_LOGS:-}" ]] || cp -r "$work" "$SKYRISE_TEST_LOGS"
+	if (( $(wc -l <"$work/again") > 40 )); then # Something shared is broken.
+		cat "$work"/together*/log "$work"/real*/log "$work"/data.*/log | grep -E "$errors|^      |^FAIL" | head -100
+		cp "$work/again" "$work/failed"
+	else
+		echo "Again, each on its own at normal speed: $(paste -sd' ' "$work/again")"
+		mv "$work/again" "$work/alone"
+	fi
+fi
+touch "$work/alone"
+while read -r name; do
+	while (( $(jobs -rp | wc -l) >= (jobs_wanted + 1) / 2 )); do wait -n || true; done
+	run_alone "$name" </dev/null &
+done <"$work/alone"
 wait
 if [[ -e "$work/failed" ]]; then
-	echo "${#tests[@]} tests, $(wc -l <"$work/failed") failed: $(paste -sd' ' "$work/failed")"
+	echo "$total tests, $(wc -l <"$work/failed") failed: $(paste -sd' ' "$work/failed")"
 	exit 1
 fi
-echo "${#tests[@]} tests passed"
+echo "$total tests passed in $SECONDS seconds"
