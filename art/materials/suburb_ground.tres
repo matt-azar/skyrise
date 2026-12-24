@@ -3,9 +3,9 @@
 [ext_resource type="Shader" path="res://game/props/suburb/ground.gdshader" id="1"]
 [ext_resource type="Texture2D" path="res://art/textures/suburb_turf/color.jpg" id="2"]
 [ext_resource type="Texture2D" path="res://art/textures/suburb_turf/normal.jpg" id="3"]
-[ext_resource type="Texture2D" path="res://art/textures/suburb_asphalt/color.jpg" id="4"]
-[ext_resource type="Texture2D" path="res://art/textures/suburb_asphalt/normal.jpg" id="5"]
-[ext_resource type="Texture2D" path="res://art/textures/suburb_concrete/color.jpg" id="6"]
+[ext_resource type="Texture2D" path="res://art/textures/basement_asphalt/color.jpg" id="4"]
+[ext_resource type="Texture2D" path="res://art/textures/basement_asphalt/normal.jpg" id="5"]
+[ext_resource type="Texture2D" path="res://art/textures/basement_concrete/color.jpg" id="6"]
 
 [resource]
 resource_name = "suburb_ground"

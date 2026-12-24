@@ -1,7 +1,7 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
 [ext_resource type="Texture2D" path="res://art/textures/pier_boards/color.jpg" id="1"]
-[ext_resource type="Texture2D" path="res://art/textures/pier_boards/normal.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/deep_wood/normal.jpg" id="2"]
 
 [resource]
 resource_name = "rome_timber"

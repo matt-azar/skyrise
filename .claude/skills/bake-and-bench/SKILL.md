@@ -16,16 +16,19 @@ Both need dellpc's graphics card. In the cloud, don't try: list the floor as sti
 
 1. Start from a clean, current `master` and run `scripts/generate`. The bake belongs to the exact scenes it was made from, so anything that changes them afterwards means baking again.
 2. `scripts/bake FLOOR --draft` is a quick look. `scripts/bake FLOOR` is the final one.
-3. **It worked only if the output says `baked FLOOR`.** Check that `floors/FLOOR/light.exr` isn't nearly empty.
+3. **It worked only if the output says `baked FLOOR` and then `packed FLOOR`.** Packing compresses the light once, so nobody has to import it, and takes up to a few minutes. Check that `floors/FLOOR/light.res` isn't nearly empty.
 4. Take pictures and look at them: `scripts/shots --only=FLOOR`. Look for black patches, light leaking under walls, blotches, and seams between pieces of wall.
-5. Commit all four together: `lit.tscn`, `light.lmbake`, `light.exr` and `light.exr.import`.
+5. Commit all three together: `lit.tscn`, `light.lmbake` and `light.res`. Never commit a `light.exr`. A floor merged from an older branch may still have one: run `scripts/pack_light`.
+6. Baking makes Godot rewrite some `.import` files under `art/`. Undo those with `git checkout -- "art/*.import"` before you commit.
+
+Don't bake a floor again without a reason. Baking the same data gives slightly different files, and every version stays in the repository for good.
 
 A floor needs baking again after a change to its data, to `floor.tscn`, or to any prop scene it uses. The game warns "Floor X changed since it was baked" and shows it without baked light. After changing only a material's color there is no warning, but bake it anyway.
 
 - A new floor's first bake often crashes or makes no lightmap, and leaves `light.lmbake` with under 1 KB. Run it again before looking further.
 - A bake takes 1 to 7 minutes. Set `SKYRISE_TIMEOUT=2400` (seconds) for a floor of several storeys, or the time limit cuts it off.
 - Unbaked floors get a faint light from the sky everywhere, which a bake leaves out. If a dark floor's corners go black, add `"faint_light": {"color": "#a9b0bf", "energy": 0.2}` to its data and bake again.
-- Baked light stays in the public repository for good. If `light.exr` is over about 40 MB, set `"light_detail"` below 1 in the floor's data and bake again. 0.7 took the hotel from 86 MB to 36 MB.
+- Baked light stays in the public repository for good. If `light.res` is over about 15 MB, set `"light_detail"` below 1 in the floor's data and bake again. 0.7 cuts it to about half.
 
 ## Measure
 
@@ -48,5 +51,6 @@ If a route is too slow, look at these first:
 | Too much memory | `tools/assets/compress.py` on new pictures, smaller textures |
 | Slow everywhere on a floor of many rooms | `"walls_hide": true` in the floor's data |
 | Slow with nobody using anything | Props working in `_process`, or screens that never stop drawing |
+| One long frame, mostly drawing, on first entering a room | The room's reflection, drawn once. `game/core/room_reflections.gd` decides what is in it |
 
 Measure again after each fix, and report the numbers before and after.

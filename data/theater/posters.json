@@ -22,111 +22,107 @@
         "The seat under the light is the ninth one along."
       ]
     },
-    "projectionists_wife": {
-      "title": "THE PROJECTIONIST'S WIFE",
-      "studio": "Meridian Pictures",
-      "year": "MCMXXIX",
-      "tagline": "She is only there while the lamp is lit.",
-      "credits": "ODILE MARR   ABEL CROSTIN",
+    "metropolis": {
+      "title": "Metropolis",
+      "year": "1927",
+      "picture": "metropolis",
       "lines": [
-        "The Projectionist's Wife. She is only there while the lamp is lit."
+        "Metropolis. Fritz Lang's film of 1927, on a poster by Boris Bilinsky.",
+        "Everybody in that city lives upstairs, or a long way down."
       ]
     },
-    "midnight": {
-      "title": "MIDNIGHT AT THE HALCYON",
-      "studio": "Halcyon Features",
-      "year": "MCMXXXII",
-      "tagline": "Doors open at twelve. Doors close at twelve.",
-      "credits": "THE HALCYON GIRLS AND FULL ORCHESTRA",
+    "phantom": {
+      "title": "The Phantom of the Opera",
+      "year": "1925",
+      "picture": "phantom",
       "lines": [
-        "Midnight at the Halcyon. Doors open at twelve. Doors close at twelve.",
-        "The windows are lit on every floor but this one."
+        "The Phantom of the Opera, 1925, with Lon Chaney.",
+        "He designed the makeup himself, and nobody was shown it before the film opened."
       ]
     },
-    "quiet_reel": {
-      "title": "THE QUIET REEL",
-      "studio": "Lantern & Lyle",
-      "year": "MCMXXVI",
-      "tagline": "It has no label. It has your name.",
-      "credits": "VICTOR LASKO   MARGIT SOLE",
+    "caligari": {
+      "title": "The Cabinet of Dr. Caligari",
+      "year": "1920",
+      "picture": "caligari",
       "lines": [
-        "The Quiet Reel. It has no label. It has your name."
+        "The Cabinet of Dr. Caligari, 1920.",
+        "The shadows in that film are painted on the floor."
       ]
     },
-    "intermission": {
-      "title": "INTERMISSION",
-      "studio": "Lantern & Lyle",
-      "year": "MCMXXX",
-      "tagline": "A comedy in one act. Back in ten minutes!",
-      "credits": "BARNABY TWIGG   DOT MALLOY",
+    "pilgrim": {
+      "title": "The Pilgrim",
+      "year": "1923",
+      "picture": "pilgrim",
       "lines": [
-        "Intermission. A comedy in one act. Back in ten minutes!",
-        "The shoes under the curtain look real."
+        "The Pilgrim, 1923. Charlie Chaplin escapes from prison and is taken for a minister."
       ]
     },
-    "green_guest": {
-      "title": "THE GREEN GUEST",
-      "studio": "Lantern & Lyle",
-      "year": "MCMXXXIII",
-      "tagline": "He only wants to come inside.",
-      "credits": "ABEL CROSTIN   DOT MALLOY",
+    "lost_world": {
+      "title": "The Lost World",
+      "year": "1925",
+      "picture": "lost_world",
       "lines": [
-        "The Green Guest. He only wants to come inside.",
-        "He was eleven inches tall. The city was smaller."
+        "The Lost World, 1925. The dinosaurs are models, moved a little at a time.",
+        "Willis O'Brien moved them. Eight years later he moved King Kong."
       ]
     },
-    "thirteenth_stop": {
-      "title": "THE THIRTEENTH STOP",
-      "studio": "Meridian Pictures",
-      "year": "MCMXXX",
-      "tagline": "Hold the door.",
-      "credits": "VICTOR LASKO   INES TALBOT",
+    "wings": {
+      "title": "Wings",
+      "year": "1927",
+      "picture": "wings",
       "lines": [
-        "The Thirteenth Stop. Hold the door.",
-        "The arrow points between twelve and fourteen."
+        "Wings, 1927. It won the first Academy Award for best picture.",
+        "The actors really are up there in those airplanes."
       ]
     },
-    "moon_local": {
-      "title": "LAST LOCAL TO THE MOON",
-      "studio": "Halcyon Features",
-      "year": "MCMXXVII",
-      "tagline": "All aboard. No returns.",
-      "credits": "BARNABY TWIGG   MARGIT SOLE",
+    "ben_hur": {
+      "title": "Ben-Hur",
+      "year": "1926",
+      "picture": "ben_hur",
       "lines": [
-        "Last Local to the Moon. All aboard. No returns.",
-        "Every window is lit. Only one has somebody in it."
+        "Ben-Hur, on a Hungarian poster of 1926 by György Nemes.",
+        "The horses are winning."
       ]
     },
-    "cold_coffee": {
-      "title": "COLD COFFEE",
-      "studio": "Lantern & Lyle",
-      "year": "MCMXXXI",
-      "tagline": "She said she would be right back.",
-      "credits": "MARGIT SOLE   VICTOR LASKO",
+    "greene": {
+      "title": "The Greene Murder Case",
+      "year": "1929",
+      "picture": "greene",
       "lines": [
-        "Cold Coffee. She said she would be right back.",
-        "It is still steaming."
+        "The Greene Murder Case, 1929. William Powell is the detective."
       ]
     },
-    "same_popcorn": {
-      "title": "THE SAME POPCORN",
-      "studio": "Halcyon Features",
-      "year": "MCMXXIX",
-      "tagline": "A romance in the dark, for three hands.",
-      "credits": "DOT MALLOY   BARNABY TWIGG",
+    "zeppelin": {
+      "title": "The Lost Zeppelin",
+      "year": "1929",
+      "picture": "zeppelin",
       "lines": [
-        "The Same Popcorn. A romance in the dark.",
-        "That is one hand too many."
+        "The Lost Zeppelin, 1929. They were looking for the South Pole."
       ]
     },
-    "gull_rock": {
-      "title": "THE LIGHT AT GULL ROCK",
-      "studio": "Meridian Pictures",
-      "year": "MCMXXV",
-      "tagline": "Who is keeping it?",
-      "credits": "HUGO FENWICK-ROWE   ODILE MARR",
+    "inhumaine": {
+      "title": "L'Inhumaine",
+      "year": "1924",
+      "picture": "inhumaine",
       "lines": [
-        "The Light at Gull Rock. Who is keeping it?"
+        "L'Inhumaine, 1924. Several of the best designers in Paris built its rooms."
+      ]
+    },
+    "night_club": {
+      "title": "The Night Club",
+      "year": "1926",
+      "picture": "night_club",
+      "lines": [
+        "The Night Club, on a Swedish poster of 1926 by Eric Rohman.",
+        "Nattklubben. The hat is having a better evening than he is."
+      ]
+    },
+    "nibelungen": {
+      "title": "Die Nibelungen",
+      "year": "1924",
+      "picture": "nibelungen",
+      "lines": [
+        "Die Nibelungen, 1924. Fritz Lang made it in two parts, three years before Metropolis."
       ]
     }
   }

@@ -38,10 +38,6 @@ const READERS := 4
 const SHOWN := Vector2i(16, 128)
 const LONG_FRAME := 25000
 
-## How far a room's reflection sees past the room, in meters, and how plain things are in it.
-const REFLECTION_REACH := 14.0
-const REFLECTION_PLAINNESS := 6.0
-
 const NEAR := 0.4 # Metres from a storey's floor that count as being on it.
 
 ## The loaded level, or 0 while there is none.
@@ -61,6 +57,9 @@ static var _when_complete: Array[Callable] = []
 ## gave the odd "Parameter "t" is null" in tests, so there it all happens in turn.
 static var reads_ahead := DisplayServer.get_name() != "headless"
 
+## The game is closing, so the reading thread gives up as soon as it can.
+static var _is_closing := false
+
 ## Compiled already. Kept, so that none is compiled twice.
 static var _compiled: Dictionary[String, Resource] = {}
 
@@ -68,6 +67,7 @@ static var _compiled: Dictionary[String, Resource] = {}
 var _holder: Node3D
 var _reader: Thread
 var _to_come: Array[Piece] = []
+var _storeys: PackedFloat32Array # How high each of the floor's storeys starts.
 var _lightmap: Node
 var _clearing := false
 var _old: Node3D # Out of the tree, and being freed.
@@ -136,6 +136,15 @@ static func containing(node: Node) -> FloorManager:
 
 func _ready() -> void:
 	get_tree().process_frame.connect(_frame.emit)
+
+
+## Leaves the floor that is coming as it is, because the game is closing.
+func halt() -> void:
+	_is_closing = true
+	if get_tree().process_frame.is_connected(_frame.emit):
+		get_tree().process_frame.disconnect(_frame.emit)
+	while _reader != null and _reader.is_alive():
+		await get_tree().process_frame
 
 
 func _notification(what: int) -> void:
@@ -319,6 +328,7 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 	_holder = found.holder
 	floor_root = found.root
 	_holder.position.y = Building.elevation(base)
+	_storeys = RoomReflections.heights(String(stop.floor), _holder.position.y)
 	_holder.process_mode = Node.PROCESS_MODE_DISABLED # Nothing runs until all is there.
 	_to_come = found.pieces
 	_lightmap = found.lightmap
@@ -426,20 +436,15 @@ func _add(piece: Piece) -> void:
 	_came[piece.node] = true
 	_longest_step = 0
 	_step_began = Time.get_ticks_usec()
-	if piece.node is ReflectionProbe:
-		_lighten(piece.node as ReflectionProbe)
 	piece.parent.add_child(piece.node)
 	piece.node.owner = piece.owner
 	while _waiting > 0:
 		await _frame
+	if piece.node is ReflectionProbe:
+		RoomReflections.lighten(piece.node as ReflectionProbe, _storeys)
+	else:
+		RoomReflections.mark(piece.node, _storeys)
 	added.emit(piece.node, maxi(_longest_step, Time.get_ticks_usec() - _step_began))
-
-
-## Each reflection is drawn once, all six sides in one frame, when its room first comes
-## into view. Seeing the whole floor, each one held up that frame for tens of milliseconds.
-func _lighten(reflection: ReflectionProbe) -> void:
-	reflection.max_distance = minf(reflection.max_distance, maxf(reflection.size.length() * 0.5 + 1.0, REFLECTION_REACH))
-	reflection.mesh_lod_threshold = REFLECTION_PLAINNESS
 
 
 ## Everything that needs no scene tree, on a thread of its own. That includes the
@@ -457,6 +462,8 @@ static func _read(floor_id: String) -> Reading:
 			if path not in paths and ResourceLoader.exists(path):
 				paths.append(path)
 		found.kept = _read_together(paths)
+		if _is_closing:
+			return found
 	var lit := Building.lit_path(floor_id)
 	if ResourceLoader.exists(lit):
 		var scene := load(lit) as PackedScene
@@ -480,6 +487,8 @@ static func _read(floor_id: String) -> Reading:
 		found.holder = scene.instantiate() as Node3D
 		found.root = found.holder
 	for node: Node in found.root.find_children("*", "Node3D", true, false):
+		if _is_closing:
+			return found
 		if node.has_method(&"prepare"):
 			node.call(&"prepare")
 	found.take_apart()
@@ -500,7 +509,7 @@ static func compile(floor_id: String) -> void:
 
 
 static func _compile(id: String, what: Resource) -> void:
-	if not _compiled.has(id):
+	if not _compiled.has(id) and not _is_closing:
 		what.get_rid()
 		_compiled[id] = what
 		OS.delay_msec(10)
@@ -512,7 +521,7 @@ static func _read_together(paths: Array[String]) -> Array[Resource]:
 	var result: Array[Resource] = []
 	var asked: Array[String] = []
 	for i: int in paths.size() + READERS:
-		if i < paths.size() and ResourceLoader.load_threaded_request(paths[i]) == OK:
+		if i < paths.size() and not _is_closing and ResourceLoader.load_threaded_request(paths[i]) == OK:
 			asked.append(paths[i])
 		if asked.size() >= READERS or (i >= paths.size() and not asked.is_empty()):
 			result.append(ResourceLoader.load_threaded_get(asked.pop_front()))
