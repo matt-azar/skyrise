@@ -1245,3 +1245,5 @@ art/artwork/hour_*.jpg,Screenprints drawn by game/props/artwork/make_art.py,Made
 art/artwork/thirtieth_floor.jpg,Screenprint drawn by game/props/artwork/make_art.py,Made for Skyrise,Skyrise,Own work
 art/artwork/city_*.jpg,Relief map drawn from data/city by game/props/artwork/make_art.py,https://data.cityofnewyork.us/d/5zhs-2jue,City of New York; drawn for Skyrise,Public domain
 art/artwork/staff_board.jpg,Made from a view of the game by game/props/artwork/make_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/yellow/*.webp,"Wallpaper, carpet, ceiling and stains drawn by tools/assets/yellow_textures.py",Made for Skyrise,Skyrise,Own work
+art/sounds/yellow_*.ogg and loop_yellow_*.ogg,Sounds of the thirteenth floor made by tools/audio/yellow.py,Made for Skyrise,Skyrise,Own work

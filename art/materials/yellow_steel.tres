@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/yellow/thing.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/yellow/stains.webp" id="2"]
+
+[resource]
+resource_name = "yellow_steel"
+shader = ExtResource("1")
+shader_parameter/stains = ExtResource("2")
+shader_parameter/color = Color(0.72, 0.705, 0.64, 1)
+shader_parameter/gloss = 0.65
+shader_parameter/grain = 0
+shader_parameter/dirt = 0.2

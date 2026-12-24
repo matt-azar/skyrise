@@ -16,6 +16,7 @@
     { "level": 9, "label": "9", "name": "The Lounge", "floor": "bowling", "storey": 1 },
     { "level": 10, "label": "10", "name": "Movie theater", "floor": "theater" },
     { "level": 12, "label": "12", "name": "Arcade", "floor": "arcade" },
+    { "level": 13, "label": "13", "name": "Not in use", "floor": "yellow" },
     { "level": 22, "label": "22", "name": "The Evenholm", "floor": "hotel" },
     { "level": 23, "label": "23", "name": "The Evenholm, mezzanine", "floor": "hotel", "storey": 1 },
     { "level": 24, "label": "24", "name": "The Evenholm, rooms 2401 to 2413", "floor": "hotel", "storey": 2 },

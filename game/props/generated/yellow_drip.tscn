@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/yellow/drip.gd" id="ext_1"]
+
+[node name="YellowDrip" type="StaticBody3D" unique_id=1963509631]
+script = ExtResource("ext_1")

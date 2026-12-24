@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/yellow/chair.gd" id="ext_1"]
+
+[node name="YellowChair" type="StaticBody3D" unique_id=369754263]
+script = ExtResource("ext_1")

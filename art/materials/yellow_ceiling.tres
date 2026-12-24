@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/yellow/ceiling.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/yellow/ceiling.webp" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/yellow/stains.webp" id="3"]
+
+[resource]
+resource_name = "yellow_ceiling"
+shader = ExtResource("1")
+shader_parameter/tile = ExtResource("2")
+shader_parameter/stains = ExtResource("3")
