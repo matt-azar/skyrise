@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2c083f0f5f7ad40d2980a0ca0c25aa23 as bc34f82d56ccf2d2c9b2838ed6cceb57
+
+[ext_resource type="Script" path="res://game/props/moby/ship_log.gd" id="ext_1"]
+
+[node name="MobyShipLog" type="StaticBody3D" unique_id=1693333825]
+script = ExtResource("ext_1")

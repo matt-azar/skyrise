@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e8a3495ca854f40d9b5874577b01040c as 1c7574153f253d3edbaa5dd20b06053b
+
+[ext_resource type="Script" path="res://game/props/moby/ship_air.gd" id="ext_1"]
+
+[node name="MobyShipAir" type="StaticBody3D" unique_id=1693321659]
+script = ExtResource("ext_1")

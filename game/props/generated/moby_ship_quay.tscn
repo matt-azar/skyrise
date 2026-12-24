@@ -1,0 +1,23 @@
+[gd_scene format=3]
+; built from def300947812656ea5230a3d042d309b as db65dc0bf114bdac0212b229cc1f38aa
+
+[ext_resource type="PackedScene" path="res://art/models/moby_ship/quay.glb" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_ad18ed3e33"]
+resource_name = "#050a09 r0.95"
+albedo_color = Color(0.019607844, 0.039215688, 0.03529412, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(512, 406)
+material = SubResource("paint_ad18ed3e33")
+add_uv2 = true
+size = Vector3(40, 0.049999997, 10.8)
+
+[node name="MobyShipQuay" type="StaticBody3D" unique_id=45627519]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.445, 0.3)
+mesh = SubResource("box_1")
+
+[node name="Quay1" parent="." unique_id=1280611123 instance=ExtResource("ext_1")]

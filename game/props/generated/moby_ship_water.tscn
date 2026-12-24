@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 12467e8ce4e31452ff2130e4bc114522 as d5ce576a471d96058184e4d5083ba7cd
+
+[ext_resource type="Script" path="res://game/props/moby/ship_water.gd" id="ext_1"]
+
+[node name="MobyShipWater" type="StaticBody3D" unique_id=1512125058]
+script = ExtResource("ext_1")

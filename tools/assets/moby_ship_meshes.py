@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the Pequod: hull, deck, bulwarks, masts, rigging, sails and whaleboats.
 
-  tools/assets/moby_ship_meshes.py [hull rig sails boat fittings ...]
+  tools/assets/moby_ship_meshes.py [hull rig sails fittings boat]
 
 Writes art/models/moby_ship/*.glb. Needs numpy. +x is forward, +z is starboard, y = 0 is the deck, and
 x = 0, z = 0 is x 0, z 9.4 on the floor's plan. The plan is in docs/moby_dick.md.
@@ -791,11 +791,333 @@ def plank():
     return m
 
 
+# The quay and what holds her to it
+
+QUAY = 4.4 - 9.4
+
+
+def quay():
+    """The wharf's face under its edge, its piles, the fenders and her mooring lines."""
+    m = Mesh()
+    for i in range(7): # Planks along it, dark and wet lower down
+        y = -0.16 - i * 0.2
+        wet = i / 6
+        x = -20.0
+        while x < 20:
+            long = min(rng.uniform(3, 6), 20 - x)
+            c = tint_of("6a5f50") * (1 - wet * 0.62) * rng.uniform(0.85, 1.12)
+            c = c + (tint_of("2f3a2a") - c) * max(0, wet - 0.55)
+            m.box((long - 0.015, 0.185, 0.05), (x + long / 2, y - 0.09, QUAY + 0.02), "".join(f"{int(min(1, v) * 255):02x}" for v in c))
+            x += long
+    m.box((40, 0.16, 0.16), (0, -0.09, QUAY + 0.08), "7a6e5c")
+    for k, x in enumerate(np.arange(-19.2, 19.9, 2.4)):
+        tall = x in ()
+        weed = [tint_of("6b5f50"), tint_of("574d40"), tint_of("3a3a2c"), tint_of("232a1f"), tint_of("1a1f19")]
+        m.tube([(x, 0.03, QUAY + 0.24), (x, -0.4, QUAY + 0.24), (x, -0.85, QUAY + 0.24), (x, -1.1, QUAY + 0.24), (x, -1.6, QUAY + 0.24)], 0.15, weed, sides=10)
+        m.lathe([(0.152, 0), (0.15, 0.03), (0.09, 0.06), (0, 0.07)], (x, 0.02, QUAY + 0.24), ICE, "snow", 10, sharp=80)
+        for j in range(5): # Barnacles
+            a = rng.uniform(0, 2 * math.pi)
+            m.ball(rng.uniform(0.012, 0.028), (x + 0.15 * math.cos(a), rng.uniform(-1.15, -0.8), QUAY + 0.24 + 0.15 * math.sin(a)), "8f8a78", sides=5)
+    # Posts for her lines, standing clear of the wharf's rail
+    posts = (-17.4, -13.0, 2.0, 12.2, 17.2)
+    chocks = (-15.6, -14.2, -2.6, 10.2, 12.4)
+    for x, c in zip(posts, chocks):
+        z = QUAY + 0.30
+        m.lathe([(0.17, -1.5), (0.17, 0.62), (0.21, 0.66), (0.21, 0.74), (0.15, 0.80), (0, 0.82)], (x, 0, z), "5b4f40", sides=12, sharp=30)
+        m.lathe([(0.15, 0.0), (0.13, 0.04), (0, 0.06)], (x, 0.79, z), ICE, "snow", 10, sharp=80)
+        for k in range(4):
+            q = np.linspace(0, 2 * math.pi, 15)
+            m.tube(np.stack([x + 0.19 * np.cos(q), np.full(15, 0.28 + k * 0.05) + 0.01 * np.sin(q), z + 0.19 * np.sin(q)], 1), 0.026, HEMP, "rope", 6, caps=False)
+        end = rail_point(c, -1, 0.10, 0.03)
+        m.rope((x, 0.4, z + 0.19), end, 0.026, HEMP, sag=0.16, sides=6, steps=12)
+        ring = side(np.array([c]), -1, 0.13, 0)[0]
+        m.box((0.34, 0.1, 0.12), (ring[0], end[1] + 0.02, ring[2]), IRON, "plain", facing(c, -1))
+    # Fenders between her and the wharf
+    for x in (-11.8, -5.2, -1.2, 6.2):
+        p = side(np.array([x]), -1, 0.46, 0)[0]
+        m.lathe([(0, -0.95), (0.09, -0.93), (0.13, -0.8), (0.13, -0.25), (0.09, -0.12), (0, -0.1)], (p[0], 0, p[2]), "6b5a40", "rope", 10, sharp=60)
+        for y in (-0.75, -0.52, -0.3):
+            m.lathe([(0.135, y), (0.142, y + 0.02), (0.135, y + 0.04)], (p[0], 0, p[2]), TARRED, "rope", 10)
+        m.rope((p[0], -0.1, p[2]), rail_point(x, -1, 0.13, 0.05), 0.014, HEMP)
+    return m
+
+
+def beard():
+    """Weed and ice at her bows, and icicles where she drips: they "looked bearded"."""
+    m = Mesh()
+    for s in (-1, 1):
+        for x in np.concatenate([np.arange(9.5, 14.4, 0.10)]):
+            k = np.clip((x - 9) / 5, 0, 1)
+            if rng.random() > 0.35 + 0.6 * k:
+                continue
+            y = -0.26 + float(sheer(x)) * 0.25
+            p = side(np.array([x]), s, 0.33, y)[0]
+            long = rng.uniform(0.06, 0.34) * (0.5 + k)
+            m.tube([(p[0], y, p[2]), (p[0] + rng.uniform(-0.01, 0.01), y - long * 0.5, p[2]), (p[0], y - long, p[2])], [0.017, 0.011, 0.002], "dbe6ef", "plain", 5, caps=False)
+        for x in np.arange(-16, 9, 0.31):
+            if rng.random() < 0.5:
+                continue
+            y = 0.02 + float(sheer(x)) * 0.55
+            p = side(np.array([x]), s, 0.225, y)[0]
+            long = rng.uniform(0.03, 0.15)
+            m.tube([(p[0], y, p[2]), (p[0], y - long, p[2])], [0.011, 0.002], "dbe6ef", "plain", 4, caps=False)
+    for t in np.linspace(0.1, 0.95, 22): # Along the jib-boom and bowsprit
+        x = 13.2 + 6.0 * t
+        y = np.interp(x, [13.2, 16.6, 19.45], [1.16, 2.2, 3.53])
+        long = rng.uniform(0.05, 0.24)
+        m.tube([(x, y, 0), (x, y - long, 0)], [0.013, 0.002], "dbe6ef", "plain", 5, caps=False)
+    for k in range(34): # Weed on the stem
+        a = rng.uniform(-1, 1)
+        x, y = 14.35 - abs(a) * 0.4, rng.uniform(-0.75, -0.35)
+        long = rng.uniform(0.2, 0.55)
+        path = smooth([(x + 0.1, y, a * 0.5), (x + 0.13, y - long * 0.5, a * 0.52 + rng.uniform(-0.04, 0.04)), (x + 0.08, max(y - long, -1.25), a * 0.5 + rng.uniform(-0.06, 0.06))], 3)
+        m.tube(path, np.linspace(0.016, 0.005, len(path)), "39402c", "rope", 4, caps=False)
+    return m
+
+
+BOATS = {"South1": (-10, 1), "South2": (-2, 1), "South3": (6, 1), "North": (4, -1)} # Along the ship, and which side
+
+
+def davits():
+    """Wooden davits, tackles and cranes for four boats."""
+    m = Mesh()
+    for x, s in BOATS.values():
+        z = 4.73 * s if s > 0 else -4.72
+        up = 0.62 if s > 0 else 2.34
+        for d in (-2.45, 2.45):
+            a = side(np.array([x + d]), s, 0.17, 0)[0]
+            foot = a[2]
+            head = up + 1.85
+            path = smooth([(x + d, -0.35, foot + s * 0.08), (x + d, 1.2, foot + s * 0.02), (x + d, head - 0.35, foot + s * 0.06), (x + d, head, foot + s * 0.42), (x + d, head + 0.05, z)], 5)
+            m.tube(path, np.linspace(0.085, 0.06, len(path)), "4f4234", sides=8)
+            m.ball(0.075, path[-1], BONE, sides=8)
+            for k in (-0.03, 0.0, 0.03):
+                m.rope((x + d + k, head - 0.02, z), (x + d + k, up + 0.75, z), 0.009, HEMP, sides=4)
+            block(m, (x + d, head - 0.1, z), 1.25)
+            block(m, (x + d, up + 0.72, z), 1.25)
+            m.rope((x + d, up + 0.66, z), (x + d, up + 0.33, z), 0.014, HEMP)
+            m.rope((x + d + 0.02, head - 0.1, z), rail_point(x + d + 0.12, s, 0.07, 0.1), 0.011, HEMP, sag=0.04, sides=4)
+            f = facing(x + d, s)[:, 2]
+            pin = rail_point(x + d + 0.12, s, -0.02, 0.08)
+            coil(m, pin - f * 0.02, 0.17, 0.5, face=f)
+            if s > 0: # The crane she rests on
+                m.bar((x + d, 0.38, foot), (x + d, 0.38, z + 0.42), 0.07, 0.06, "4f4234")
+                m.bar((x + d, -0.15, foot + 0.1), (x + d, 0.36, z + 0.2), 0.05, 0.05, "4f4234")
+        m.bar((x - 2.45, up + 1.86, z), (x + 2.45, up + 1.86, z), 0.05, 0.05, "5b4c3a")
+        snow = np.array([[(q, up + 1.888 + 0.03 * h * min(1, (2.4 - abs(q - x)) * 3), z + w) for w, h in ((-0.026, 0), (0, 1), (0.026, 0))] for q in np.linspace(x - 2.4, x + 2.4, 30)])
+        m.grid(snow, ICE, "snow")
+    return m
+
+
+def wigwam():
+    """Captain Peleg's: slabs of black whalebone, ten feet high, open toward the bows."""
+    m = Mesh()
+    n = 26
+    for i in range(n):
+        a = math.radians(38 + (322 - 38) * i / (n - 1)) # The gap is at +x
+        r = 1.12 + rng.uniform(-0.03, 0.03)
+        ca, sa = math.cos(a), math.sin(a)
+        pts = smooth([(r * ca, 0, r * sa), (r * 0.86 * ca, 0.9, r * 0.86 * sa), (r * 0.47 * ca, 1.95, r * 0.47 * sa), (0.06 * ca, 2.75, 0.06 * sa), (-0.10 * ca, 3.05, -0.10 * sa)], 5)
+        w = np.interp(np.arange(len(pts)), [0, 10, 15, 20], [0.17, 0.12, 0.05, 0.03])
+        across = np.array([-sa, 0, ca])
+        out = np.array([ca, 0.35, sa]) * 0.012
+        shade = "%02x%02x%02x" % tuple(int(v * rng.uniform(0.8, 1.25)) for v in (46, 43, 42))
+        q = np.array([[p - across * v, p + out, p + across * v] for p, v in zip(pts, w)])
+        m.grid(q, shade, "grain")
+        m.grid(q - out * 1.6, "2c2725", "grain", flip=True)
+    for y, r in ((0.55, 1.035), (1.15, 0.87), (1.75, 0.60), (2.3, 0.33)):
+        q = np.radians(np.linspace(38, 322, 25))
+        m.tube(np.stack([r * np.cos(q), np.full(25, y) + 0.01 * np.sin(q * 9), r * np.sin(q)], 1), 0.018, HEMP, "rope", 5)
+    for k in range(60): # "loose hairy fibres waved to and fro like the top-knot"
+        a = rng.uniform(0, 2 * math.pi)
+        b = np.array([math.cos(a), 0, math.sin(a)])
+        o = np.array([rng.uniform(-0.03, 0.03), rng.uniform(2.72, 2.95), rng.uniform(-0.03, 0.03)])
+        l = rng.uniform(0.2, 0.42)
+        m.tube([o, o + b * 0.08 + (0, l * 0.7, 0), o + b * (0.16 + l * 0.3) + (0.05, l * 0.72, 0)], [0.005, 0.004, 0.002], "3c3733", "rope", 3, caps=False)
+    m.tube([(0.90, 0, 0.68), (0.36, 2.0, 0.25)], 0.03, "4f4234", sides=6)
+    m.tube([(0.90, 0, -0.68), (0.36, 2.0, -0.25)], 0.03, "4f4234", sides=6)
+    # The oaken chair, "wriggling all over with curious carving", with a seat of laced whalebone
+    for x in (-0.55, -0.05):
+        for z in (-0.25, 0.25):
+            h = 1.15 if x < -0.3 else 0.68
+            m.lathe([(0.028, 0), (0.036, 0.05), (0.022, 0.10), (0.036, 0.2), (0.024, 0.27), (0.036, 0.36), (0.028, 0.42), (0.03, h * 0.8), (0.022, h * 0.9), (0.034, h), (0, h + 0.03)], (x, 0, z), "5a3f28", sides=9, sharp=80)
+    for z in (-0.25, 0.25):
+        m.tube(smooth([(-0.55, 0.66, z), (-0.3, 0.71, z), (-0.05, 0.69, z), (0.04, 0.64, z)], 4), 0.026, "5a3f28", sides=7)
+        m.bar((-0.55, 0.42, z), (-0.05, 0.42, z), 0.05, 0.05, "5a3f28")
+    for x in (-0.55, -0.05):
+        m.bar((x, 0.42, -0.25), (x, 0.42, 0.25), 0.05, 0.05, "5a3f28")
+        m.bar((x, 0.18, -0.25), (x, 0.18, 0.25), 0.03, 0.03, "5a3f28")
+    for i in range(7):
+        k = -0.21 + i * 0.07
+        m.box((0.48, 0.008, 0.05), (-0.3, 0.446 + 0.004 * (i % 2), k), "2b2826")
+        m.box((0.05, 0.008, 0.48), (-0.51 + i * 0.07, 0.452 - 0.004 * (i % 2), 0), "332f2c")
+    for i in range(5): # Back: serpentine splats and a carved crest
+        z = -0.17 + i * 0.085
+        m.tube([(-0.56, 0.44 + 0.13 * k, z + 0.022 * math.sin(k * 1.9 + i)) for k in range(6)], 0.013, "5a3f28", sides=6)
+    m.tube(smooth([(-0.56, 1.08, -0.27), (-0.56, 1.17, -0.12), (-0.56, 1.13, 0), (-0.56, 1.17, 0.12), (-0.56, 1.08, 0.27)], 5), 0.034, "5a3f28", sides=7)
+    m.ball((0.02, 0.045, 0.045), (-0.525, 1.14, 0), BONE)
+    return m
+
+
+def tiller():
+    """The long narrow lower jaw of a sperm whale, 2.2 m, with its origin at the rudder head and its tip forward."""
+    m = Mesh()
+    bone = "c9bb98"
+    for s in (-1, 1): # The two rami, spread aft where they hinged, joined forward
+        path = smooth([(-0.05, 0.10, s * 0.21), (0.25, 0.08, s * 0.17), (0.62, 0.10, s * 0.085), (0.95, 0.15, s * 0.034), (1.5, 0.25, s * 0.026), (2.12, 0.37, s * 0.022)], 5)
+        r = np.interp(np.arange(len(path)) / (len(path) - 1), [0, 0.08, 0.35, 0.6, 1], [0.045, 0.07, 0.052, 0.040, 0.026])
+        m.tube(path, r, bone, "plain", 9, flat=1.35)
+        for k in range(17):
+            f = 0.98 - k * 0.055
+            i = f * (len(path) - 1)
+            p = path[int(i)] + (path[min(int(i) + 1, len(path) - 1)] - path[int(i)]) * (i % 1)
+            if p[0] < 0.62:
+                break
+            h = 0.075 * (0.65 + 0.5 * math.sin(math.pi * min(1, k / 13 + 0.15)))
+            m.tooth(p + (0, 0.022, s * 0.012), h, 0.0135, (-0.015, s * 0.028), "ddd2b4", 6)
+    m.ball((0.05, 0.04, 0.045), (2.13, 0.372, 0), bone, sides=10)
+    # Where the helmsman's hands have been
+    for x in (1.82, 1.86, 1.90, 1.94, 1.98):
+        y = 0.25 + (x - 1.5) * 0.194
+        m.tube([(x, y + 0.045 * math.cos(q), 0.056 * math.sin(q)) for q in np.linspace(0, 2 * math.pi, 13)], 0.012, HEMP, "rope", 5, caps=False)
+    m.box((0.34, 0.1, 0.52), (0.02, 0.09, 0), "4a3b2c")
+    for z in (-0.2, 0.2):
+        m.box((0.36, 0.02, 0.05), (0.02, 0.15, z), IRON, "plain")
+    # Scrimshaw: a line of little ships and whales along her cheek
+    for s in (-1, 1):
+        for k in range(6):
+            m.ball((0.028, 0.006, 0.003), (1.05 + k * 0.12, 0.165 + k * 0.021, s * 0.080 - s * k * 0.003), "3a3024", sides=6)
+    return m
+
+
+def binnacle():
+    """Two carved posts and a rail, with the compass bowl hung between them in gimbals, and a hood."""
+    m = Mesh()
+    for z in (-0.24, 0.24):
+        m.lathe([(0.075, 0), (0.075, 0.08), (0.045, 0.12), (0.055, 0.3), (0.035, 0.42), (0.055, 0.6), (0.04, 0.72), (0.05, 0.95), (0.03, 1.0), (0.05, 1.06), (0, 1.1)], (0, 0, z), "5a4430", sides=12, sharp=60)
+        m.ball(0.045, (0, 1.12, z), BONE, sides=10)
+    m.box((0.34, 0.07, 0.68), (0, 0.035, 0), "4a3b2c")
+    m.box((0.30, 0.035, 0.44), (0, 0.55, 0), "5a4430")
+    m.box((0.05, 0.06, 0.44), (0, 0.24, 0), "4a3b2c")
+    q = np.linspace(0, 2 * math.pi, 25)
+    m.tube(np.stack([0.185 * np.cos(q), np.full(25, 0.93), 0.185 * np.sin(q)], 1), 0.010, BRASS, "plain", 6, caps=False)
+    for z in (-1, 1):
+        m.tube([(0, 0.93, z * 0.18), (0, 0.93, z * 0.215)], 0.012, BRASS, "plain", 6)
+    m.lathe([(0, 0.76), (0.09, 0.77), (0.145, 0.82), (0.165, 0.89), (0.168, 0.945), (0.152, 0.945), (0.150, 0.925)], (0, 0, 0), BRASS, "plain", 24, sharp=50)
+    m.box((0.02, 0.008, 0.006), (0.140, 0.932, 0), "15130f", "plain") # Lubber's line
+    m.ball(0.05, (0, 0.78, 0), IRON, sides=10)
+    return m
+
+
+def bell():
+    """The bell alone, hung from its crown at the origin."""
+    m = Mesh()
+    m.lathe([(0.02, 0.0), (0.05, -0.012), (0.075, -0.04), (0.085, -0.10), (0.098, -0.17), (0.125, -0.225), (0.148, -0.25), (0.15, -0.262), (0.138, -0.262), (0.1, -0.20), (0.07, -0.05), (0.0, -0.02)][::-1], (0, 0, 0), "8a6a34", "plain", 24, sharp=60)
+    for y, r in ((-0.075, 0.084), (-0.185, 0.106), (-0.235, 0.134)):
+        m.lathe([(r, y - 0.005), (r + 0.004, y), (r, y + 0.005)], (0, 0, 0), "a07d42", "plain", 24)
+    m.tube([(0, 0.0, -0.03), (0, 0.045, -0.025), (0, 0.055, 0), (0, 0.045, 0.025), (0, 0.0, 0.03)], 0.011, "8a6a34", "plain", 6)
+    return m
+
+
+def clapper():
+    m = Mesh()
+    m.tube([(0, 0, 0), (0, -0.2, 0)], 0.008, IRON, "plain", 6)
+    m.ball(0.028, (0, -0.215, 0), IRON, sides=10)
+    m.tube(smooth([(0, -0.24, 0), (0.004, -0.34, 0), (-0.004, -0.46, 0), (0, -0.56, 0)], 4), 0.011, HEMP, "rope", 6)
+    for y in (-0.28, -0.4, -0.54):
+        m.ball((0.02, 0.018, 0.02), (0, y, 0), "7a6646", "rope", 7)
+    return m
+
+
+def bracket():
+    """What holds the bell to the mast: a whale's rib and an iron strap. Its origin is where the bell hangs."""
+    m = Mesh()
+    m.tube(smooth([(-0.30, -0.36, 0), (-0.22, -0.12, 0), (-0.08, 0.10, 0), (0.05, 0.13, 0), (0.12, 0.07, 0)], 5), np.linspace(0.035, 0.018, 21), BONE, "plain", 8, flat=1.4)
+    m.tube([(0, 0.05, 0), (0, 0.12, 0)], 0.012, IRON, "plain", 6)
+    return m
+
+
+def lantern():
+    """A tin and horn deck lantern, 0.3 m tall, hung from its ring at the origin."""
+    m = Mesh()
+    q = np.linspace(0, 2 * math.pi, 13)
+    m.tube(np.stack([0.035 * np.cos(q), 0.035 * np.sin(q) - 0.035, 0 * q], 1), 0.005, IRON, "plain", 5, caps=False)
+    m.lathe([(0.0, -0.075), (0.03, -0.08), (0.035, -0.11), (0.085, -0.15), (0.092, -0.165), (0.078, -0.165)][::-1], (0, 0, 0), "3a3a38", "plain", 12, sharp=30)
+    m.lathe([(0.08, -0.40), (0.092, -0.40), (0.092, -0.365), (0.078, -0.36), (0, -0.36)], (0, 0, 0), "3a3a38", "plain", 12, sharp=30)
+    m.lathe([(0, -0.40), (0.08, -0.40)], (0, 0, 0), "2b2b2a", "plain", 12)
+    for k in range(6):
+        a = math.pi / 6 + k * math.pi / 3
+        m.tube([(0.082 * math.cos(a), -0.37, 0.082 * math.sin(a)), (0.082 * math.cos(a), -0.16, 0.082 * math.sin(a))], 0.005, "3a3a38", "plain", 4, caps=False)
+    for y in (-0.30, -0.23):
+        m.tube(np.stack([0.084 * np.cos(q), np.full(13, y), 0.084 * np.sin(q)], 1), 0.003, "3a3a38", "plain", 4, caps=False)
+    m.lathe([(0, -0.362), (0.035, -0.362), (0.03, -0.32), (0.012, -0.315), (0.010, -0.295), (0, -0.295)], (0, 0, 0), BRASS, "plain", 10, sharp=30)
+    return m
+
+
+def reel():
+    """The log reel's drum with its line and knots, lying along z, turning about z."""
+    m = Mesh()
+    for z in (-0.17, 0.17):
+        for k in range(3):
+            m.box((0.30, 0.03, 0.014), (0, 0, z), "7a6448", basis=turn(0, 0, 60 * k))
+    for k in range(6):
+        a = k * math.pi / 3
+        m.tube([(0.115 * math.cos(a), 0.115 * math.sin(a), -0.18), (0.115 * math.cos(a), 0.115 * math.sin(a), 0.18)], 0.011, "7a6448", sides=5)
+    m.tube([(0, 0, -0.36), (0, 0, -0.18), (0, 0, 0.18), (0, 0, 0.36)], [0.017, 0.02, 0.02, 0.017], "6d5840", sides=8)
+    q = np.linspace(0, 2 * math.pi * 19, 19 * 9)
+    r = 0.118 + 0.012 * np.abs(np.sin(q / 19))
+    m.tube(np.stack([r * np.cos(q), r * np.sin(q), -0.15 + 0.3 * q / q[-1]], 1), 0.0095, "8b7a5a", "rope", 4, caps=False)
+    for k in range(5):
+        a = 1.3 * k
+        m.box((0.012, 0.05, 0.02), (0.135 * math.cos(a), 0.135 * math.sin(a), -0.11 + k * 0.055), "7c2f26" if k % 2 else "d0c6ae", "plain", turn(0, 0, 57 * k))
+    return m
+
+
+def chip():
+    """The log itself: a quadrant of board weighted along its curve."""
+    m = Mesh()
+    q = np.linspace(-math.pi * 0.75, -math.pi * 0.25, 9)
+    p = np.vstack([[0, 0], np.stack([np.cos(q), np.sin(q)], 1) * 0.17]) + [0, 0.1]
+    for z, f in ((0.007, 1), (-0.007, -1)):
+        t = [[0, k, k + 1][::f] for k in range(1, 9)]
+        m.add("grain", np.column_stack([p, np.full(len(p), z)]), t, p, "8a7354")
+    ring = np.array([[(a[0], a[1], z) for z in (-0.007, 0.007)] for a in np.vstack([p, p[:1]])])
+    m.grid(ring, "5b4c3a", flip=True)
+    m.tube(np.column_stack([p[1:], np.zeros(9)]), 0.011, "4a4d50", "plain", 5)
+    for a in (1, 9, 0):
+        m.rope((p[a][0] * 0.85, 0.1 + (p[a][1] - 0.1) * 0.85, 0), (0, 0.02, 0.24), 0.004, HEMP, sides=3)
+    return m
+
+
+def floes():
+    """Three cakes of river ice."""
+    out = {}
+    for i, (n, r) in enumerate(((9, 0.55), (11, 0.85), (8, 0.34))):
+        m = Mesh()
+        a = np.sort(np.linspace(0, 2 * math.pi, n + 1)[:-1] + rng.uniform(-0.2, 0.2, n))
+        far = r * rng.uniform(0.75, 1.15, n)
+        rows = [[(f * s * math.cos(q), y + rng.uniform(-0.006, 0.006), f * s * math.sin(q)) for q, f in zip(a, far)] for s, y in ((0.0, 0.05), (0.5, 0.05), (0.9, 0.042), (1.0, 0.02))]
+        rows = np.array(rows)
+        m.grid(rows, "dfe7ee", "snow", rows[..., [0, 2]], closed=True, flip=True)
+        edge = np.array([rows[-1], rows[-1] * (1.02, 1, 1.02) - (0, 0.09, 0)])
+        m.grid(edge, "7fa0ad", "plain", closed=True, flip=True)
+        out[f"Floe{i + 1}"] = m
+    return out
+
+
+def fittings():
+    parts = {"quay": quay(), "beard": beard(), "davits": davits(), "wigwam": wigwam(), "binnacle": binnacle(), "bracket": bracket()}
+    for id, mesh in parts.items():
+        write("moby_ship", id, {id.title(): mesh}, bake=2 if id in ("quay", "wigwam") else 3)
+    write("moby_ship", "gear", {"Tiller": tiller(), "Bell": bell(), "Clapper": clapper(), "Lantern": lantern(), "Reel": reel(), "Chip": chip(), **floes()}, bake=3)
+
+
 if __name__ == "__main__":
     import moby_ship_boats
     want = sys.argv[1:]
 
     def go(name):
+        globals()["rng"] = np.random.default_rng(len(name) * 100 + ord(name[0])) # Each file comes out the same alone.
         return not want or name in want
 
     if go("hull"):
@@ -810,5 +1132,7 @@ if __name__ == "__main__":
         for q in MASTS:
             write("moby_ship", f"furled_{q}", {"Furled": furled(q)}, bake=3)
         write("moby_ship", "sails", set_sails(), bake=3)
+    if go("fittings"):
+        fittings()
     if go("boat"):
         moby_ship_boats.main()

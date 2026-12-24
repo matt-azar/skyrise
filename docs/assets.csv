@@ -1801,3 +1801,5 @@ art/models/wooden_bowl_01/,wooden_bowl_01,https://polyhaven.com/a/wooden_bowl_01
 data/moby_dick/book.json,"Moby-Dick; or, The Whale, complete, converted by tools/moby/book.py",https://www.gutenberg.org/ebooks/2701,Herman Melville,Public domain (published 1851)
 art/textures/moby_ship/,"The Pequod's planks, rope, sailcloth and painted sky, by tools/assets/moby_ship.py",Made for Skyrise,Skyrise,Own work
 art/models/moby_ship/,"The Pequod and her whaleboats, by tools/assets/moby_ship_meshes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_ship_*.ogg,"The Pequod at her wharf, by tools/audio/moby_ship.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_ship_*.ogg,"Her timber, water, wind and wake, by tools/audio/moby_ship.py",Made for Skyrise,Skyrise,Own work

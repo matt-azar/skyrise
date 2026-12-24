@@ -9,7 +9,7 @@ import numpy as np
 
 from moby_mesh import Mesh, smooth, tint_of, turn, write
 
-LONG, WIDE = 3.6, 0.78
+LONG, WIDE = 3.6, 0.67
 THWARTS = [-2.0, -1.2, -0.4, 0.4, 1.2] # Harpooneer, bow, midship, tub and after oarsman
 SIDES = [1, -1, 1, -1, 1] # Which side each one's oar goes over
 OUTSIDE, STRAKE, INSIDE, WOOD, OAR = "87908a", "5a2a24", "a08d70", "8a7558", "b09a74"
@@ -77,16 +77,16 @@ def hull():
         m.tube(p[i, 10:], 0.024, "6d5c48", sides=6)
         m.tube([p[i, -1] + (0, -0.03, 0), p[i, -1] + (0, 0.07, e * 0.01)], 0.026, "6d5c48", sides=6)
     # Floor boards
-    for x in (-0.24, -0.08, 0.08, 0.24):
-        m.box((0.15, 0.018, 4.3), (x, -0.07, -0.2), "8d7c62")
+    for x in (-0.21, -0.07, 0.07, 0.21):
+        m.box((0.135, 0.018, 4.3), (x, -0.07, -0.2), "8d7c62")
     # Bow box, the clumsy cleat with its thigh notch, stern sheets, the cuddy and loggerhead
     m.box((0.62, 0.02, 0.62), (0, 0.42, -2.92), WOOD)
     a = -2.42 / LONG
     for x in (-0.36, 0.36):
-        m.box((0.50, 0.035, 0.26), (x * 0.98, float(gunwale(a)) - 0.03, -2.42), "7a664b")
-    m.box((0.98, 0.03, 0.10), (0, float(gunwale(a)) - 0.035, -2.52), "7a664b")
+        m.box((0.40, 0.035, 0.26), (x * 0.80, float(gunwale(a)) - 0.03, -2.42), "7a664b")
+    m.box((0.90, 0.03, 0.10), (0, float(gunwale(a)) - 0.035, -2.52), "7a664b")
     for i in range(4):
-        m.box((0.22, 0.02, 0.72), (-0.36 + i * 0.24, 0.17, 2.02), WOOD)
+        m.box((0.22, 0.02, 0.72), (-0.345 + i * 0.23, 0.17, 2.02), WOOD)
     m.box((0.72, 0.02, 0.72), (0, 0.44, 2.86), WOOD)
     m.lathe([(0.0, 0), (0.05, 0), (0.042, 0.16), (0.042, 0.20), (0.062, 0.24), (0.062, 0.27), (0, 0.285)], (0.2, 0.45, 2.78), "4a3b2a", sides=10)
     # Chocks at the stem, with a bone pin to hold the line
@@ -222,9 +222,9 @@ def rest():
     """The crotch that holds the live irons, beside the bow."""
     m = Mesh()
     y = float(gunwale(-0.6))
-    m.tube([(0.60, y - 0.1, -2.15), (0.60, y + 0.32, -2.15)], 0.017, "5b4c3a", sides=6)
+    m.tube([(0.52, y - 0.1, -2.15), (0.52, y + 0.32, -2.15)], 0.017, "5b4c3a", sides=6)
     for h in (0.14, 0.30):
-        m.tube(smooth([(0.52, y + h + 0.06, -2.15), (0.60, y + h, -2.15), (0.68, y + h + 0.06, -2.15)], 3), 0.012, "5b4c3a", sides=5)
+        m.tube(smooth([(0.44, y + h + 0.06, -2.15), (0.52, y + h, -2.15), (0.60, y + h + 0.06, -2.15)], 3), 0.012, "5b4c3a", sides=5)
     return m
 
 
@@ -235,7 +235,7 @@ def main():
     y = float(gunwale(-0.6))
     parts = {"Hull": (fixed, (0, 0, 0)), "Line": (line(), (0, 0, 0)),
              "TubLarge": (tub(0.29, 0.40, 8), (0, -0.05, 0.80)), "TubSmall": (tub(0.21, 0.32, 6), (0.0, -0.05, 1.58)),
-             "Harpoon1": (harpoon(), (0.60, y + 0.165, -2.35)), "Harpoon2": (harpoon(), (0.60, y + 0.325, -2.35)),
+             "Harpoon1": (harpoon(), (0.52, y + 0.165, -2.35)), "Harpoon2": (harpoon(), (0.52, y + 0.325, -2.35)),
              "Lance1": (harpoon(True), (-0.42, 0.30, -1.3)), "Lance2": (harpoon(True), (-0.36, 0.33, -1.1)),
              "Mast": (mast(), (0.42, 0.30, 0.1)), "Keg": (keg(0.13, 0.32), (0.3, 0.18, 2.12)), "Piggin": (piggin(), (-0.28, 0.18, 1.98)),
              "Compass": (compass(), (0.0, 0.18, 2.2))}
