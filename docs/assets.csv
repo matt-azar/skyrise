@@ -1827,3 +1827,7 @@ art/models/rome_field_*/,"Trees, ravens, camp pieces and the ground of the field
 art/textures/rome_field_ground/,Where the grass is worn away. Made by tools/rome/field_models.py,Made for Skyrise,Skyrise,Own work
 art/sounds/*rome_field_*.ogg,"Wind, horns, drums, hooves and crows made by tools/audio/rome_field.py",Made for Skyrise,Skyrise,Own work
 art/voices/rome_field*/,"Lines of the play, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_heavens_*.ogg,"Sounds of the storm and star machines made by tools/audio/rome_heavens.py",Made for Skyrise,Skyrise,Own work
+art/voices/rome_heavens/*.ogg,"Lines of the play and the prompter, spoken by a synthetic voice (tools/audio/voices.py)",Made for Skyrise,Skyrise,Own work
+art/textures/rome_heavens/*.jpg,"Stage cloths painted by tools/rome/heavens_cloths.py",Made for Skyrise,Skyrise,Own work
+data/julius_caesar/heavens_stars.json,"Places of 342 bright stars, typed in for tools/rome/heavens_stars.py",Made for Skyrise,Skyrise,Own work
