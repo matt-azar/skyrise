@@ -1,0 +1,2674 @@
+{
+ "questions": [
+  {
+   "id": "name",
+   "ask": "1. Name, if any",
+   "answers": [
+    "You",
+    "The Undersigned",
+    "Withheld",
+    "Ivy",
+    "Same as last time"
+   ],
+   "remarks": [
+    "",
+    "",
+    "",
+    "There is an Ivy already. There is room.",
+    ""
+   ]
+  },
+  {
+   "id": "purpose",
+   "ask": "2. Purpose of visit",
+   "answers": [
+    "Looking around",
+    "Being looked at",
+    "Lost",
+    "Returning"
+   ]
+  },
+  {
+   "id": "expected",
+   "ask": "3. Are you expected?",
+   "answers": [
+    "Yes",
+    "No",
+    "By whom?",
+    "Not this early"
+   ]
+  },
+  {
+   "id": "before",
+   "ask": "4. Have you been here before?",
+   "answers": [
+    "Not yet",
+    "Once",
+    "It feels that way",
+    "Ask the cameras"
+   ]
+  },
+  {
+   "id": "company",
+   "ask": "5. Is anyone with you?",
+   "answers": [
+    "No",
+    "Not that I can see",
+    "Please check"
+   ],
+   "remarks": [
+    "",
+    "",
+    "Checking."
+   ]
+  },
+  {
+   "id": "leaving",
+   "ask": "6. Will you be leaving?",
+   "answers": [
+    "Yes",
+    "In time",
+    "Is that usual?",
+    "By the stairs"
+   ]
+  }
+ ],
+ "bags": [
+  {
+   "name": "tan suitcase",
+   "size": [
+    0.42,
+    0.27,
+    0.17
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.42,
+      0.27,
+      0.17
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a58 r0.6",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.424,
+      0.012,
+      0.174
+     ],
+     "at": [
+      0,
+      0.135,
+      0
+     ],
+     "material": "#6a4a2a r0.5",
+     "solid": false
+    },
+    {
+     "size": [
+      0.12,
+      0.035,
+      0.01
+     ],
+     "at": [
+      0,
+      0.266,
+      0
+     ],
+     "material": "#2a1a12 r0.5",
+     "radius": 0.008,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.06,
+       0,
+       0
+      ],
+      [
+       -0.05,
+       0.035,
+       0
+      ],
+      [
+       0.05,
+       0.035,
+       0
+      ],
+      [
+       0.06,
+       0,
+       0
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.03,
+      0.035,
+      0.006
+     ],
+     "at": [
+      -0.1176,
+      0.125,
+      0.088
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "solid": false
+    },
+    {
+     "size": [
+      0.03,
+      0.035,
+      0.006
+     ],
+     "at": [
+      0.1176,
+      0.125,
+      0.088
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "solid": false
+    },
+    {
+     "size": [
+      0.024,
+      0.276,
+      0.176
+     ],
+     "at": [
+      -0.1512,
+      -0.001,
+      0
+     ],
+     "material": "#4a2c18 r0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.024,
+      0.276,
+      0.176
+     ],
+     "at": [
+      0.1512,
+      -0.001,
+      0
+     ],
+     "material": "#4a2c18 r0.6",
+     "solid": false
+    }
+   ],
+   "line": "Shirts, one shoe, and an alarm clock. The clock is running."
+  },
+  {
+   "name": "doctor's bag",
+   "size": [
+    0.38,
+    0.27,
+    0.18
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.38,
+      0.24,
+      0.18
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#1c1714 r0.4",
+     "solid": false,
+     "shape": "prism",
+     "points": [
+      [
+       -0.19,
+       0
+      ],
+      [
+       0.19,
+       0
+      ],
+      [
+       0.1748,
+       0.168
+      ],
+      [
+       0.1368,
+       0.24
+      ],
+      [
+       -0.1368,
+       0.24
+      ],
+      [
+       -0.1748,
+       0.168
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.2812,
+      0.014,
+      0.03
+     ],
+     "at": [
+      0,
+      0.236,
+      0
+     ],
+     "material": "brass",
+     "solid": false
+    },
+    {
+     "size": [
+      0.14,
+      0.06,
+      0.01
+     ],
+     "at": [
+      0,
+      0.24,
+      0
+     ],
+     "material": "#2a1a12 r0.5",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.07,
+       0,
+       0
+      ],
+      [
+       -0.055,
+       0.06,
+       0
+      ],
+      [
+       0.055,
+       0.06,
+       0
+      ],
+      [
+       0.07,
+       0,
+       0
+      ]
+     ],
+     "sides": 8
+    }
+   ],
+   "line": "A stethoscope, an apple, and seven spoons."
+  },
+  {
+   "name": "long black case",
+   "size": [
+    0.44,
+    0.16,
+    0.16
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.44,
+      0.16,
+      0.16
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#1a1c1e r0.45",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.444,
+      0.012,
+      0.164
+     ],
+     "at": [
+      0,
+      0.08,
+      0
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "solid": false
+    },
+    {
+     "size": [
+      0.12,
+      0.035,
+      0.01
+     ],
+     "at": [
+      0,
+      0.156,
+      0
+     ],
+     "material": "#2a1a12 r0.5",
+     "radius": 0.008,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.06,
+       0,
+       0
+      ],
+      [
+       -0.05,
+       0.035,
+       0
+      ],
+      [
+       0.05,
+       0.035,
+       0
+      ],
+      [
+       0.06,
+       0,
+       0
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.03,
+      0.035,
+      0.006
+     ],
+     "at": [
+      -0.1232,
+      0.07,
+      0.083
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "solid": false
+    },
+    {
+     "size": [
+      0.03,
+      0.035,
+      0.006
+     ],
+     "at": [
+      0.1232,
+      0.07,
+      0.083
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "solid": false
+    }
+   ],
+   "line": "A trumpet. The mouthpiece is still warm."
+  },
+  {
+   "name": "shopping bag",
+   "size": [
+    0.3,
+    0.36,
+    0.18
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.3,
+      0.29,
+      0.17
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#a8482a r0.8",
+     "solid": false,
+     "shape": "prism",
+     "points": [
+      [
+       -0.15,
+       0
+      ],
+      [
+       0.15,
+       0
+      ],
+      [
+       0.135,
+       0.29
+      ],
+      [
+       -0.135,
+       0.29
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.08,
+      0.06,
+      0.01
+     ],
+     "at": [
+      0,
+      0.285,
+      0.05
+     ],
+     "material": "#d8c79c r0.7",
+     "radius": 0.006,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.04,
+       0,
+       0
+      ],
+      [
+       -0.03,
+       0.06,
+       0
+      ],
+      [
+       0.03,
+       0.06,
+       0
+      ],
+      [
+       0.04,
+       0,
+       0
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.08,
+      0.06,
+      0.01
+     ],
+     "at": [
+      0,
+      0.285,
+      -0.05
+     ],
+     "material": "#d8c79c r0.7",
+     "radius": 0.006,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.04,
+       0,
+       0
+      ],
+      [
+       -0.03,
+       0.06,
+       0
+      ],
+      [
+       0.03,
+       0.06,
+       0
+      ],
+      [
+       0.04,
+       0,
+       0
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.18,
+      0.05,
+      0.002
+     ],
+     "at": [
+      0,
+      0.12,
+      0.087
+     ],
+     "material": "#e6dfc8 r0.7",
+     "solid": false
+    }
+   ],
+   "line": "Dinner for one. The fish is looking at the lens."
+  },
+  {
+   "name": "briefcase",
+   "size": [
+    0.42,
+    0.3,
+    0.11
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.42,
+      0.27,
+      0.11
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#4a2c1c r0.4",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.424,
+      0.012,
+      0.114
+     ],
+     "at": [
+      0,
+      0.135,
+      0
+     ],
+     "material": "#2a1810 r0.5",
+     "solid": false
+    },
+    {
+     "size": [
+      0.12,
+      0.035,
+      0.01
+     ],
+     "at": [
+      0,
+      0.266,
+      0
+     ],
+     "material": "#2a1a12 r0.5",
+     "radius": 0.008,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.06,
+       0,
+       0
+      ],
+      [
+       -0.05,
+       0.035,
+       0
+      ],
+      [
+       0.05,
+       0.035,
+       0
+      ],
+      [
+       0.06,
+       0,
+       0
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.03,
+      0.035,
+      0.006
+     ],
+     "at": [
+      -0.1176,
+      0.125,
+      0.058
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "solid": false
+    },
+    {
+     "size": [
+      0.03,
+      0.035,
+      0.006
+     ],
+     "at": [
+      0.1176,
+      0.125,
+      0.058
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "solid": false
+    }
+   ],
+   "line": "A sandwich and a briefcase. In that briefcase, a briefcase."
+  },
+  {
+   "name": "hat box",
+   "size": [
+    0.36,
+    0.24,
+    0.36
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.35,
+      0.17,
+      0.35
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#5f8272 r0.6",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.365,
+      0.05,
+      0.365
+     ],
+     "at": [
+      0,
+      0.165,
+      0
+     ],
+     "material": "#e6dfc8 r0.6",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.05,
+      0.003,
+      0.366
+     ],
+     "at": [
+      0,
+      0.214,
+      0
+     ],
+     "material": "#a8482a r0.6",
+     "solid": false
+    }
+   ],
+   "line": "A hat, brim down, with nobody under it."
+  },
+  {
+   "name": "gray suitcase",
+   "size": [
+    0.42,
+    0.31,
+    0.17
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.42,
+      0.31,
+      0.17
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#5a6264 r0.5",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.424,
+      0.012,
+      0.174
+     ],
+     "at": [
+      0,
+      0.155,
+      0
+     ],
+     "material": "#33393b r0.5",
+     "solid": false
+    },
+    {
+     "size": [
+      0.12,
+      0.035,
+      0.01
+     ],
+     "at": [
+      0,
+      0.306,
+      0
+     ],
+     "material": "#2a1a12 r0.5",
+     "radius": 0.008,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.06,
+       0,
+       0
+      ],
+      [
+       -0.05,
+       0.035,
+       0
+      ],
+      [
+       0.05,
+       0.035,
+       0
+      ],
+      [
+       0.06,
+       0,
+       0
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.03,
+      0.035,
+      0.006
+     ],
+     "at": [
+      -0.1176,
+      0.145,
+      0.088
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "solid": false
+    },
+    {
+     "size": [
+      0.03,
+      0.035,
+      0.006
+     ],
+     "at": [
+      0.1176,
+      0.145,
+      0.088
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "solid": false
+    },
+    {
+     "size": [
+      0.024,
+      0.316,
+      0.176
+     ],
+     "at": [
+      -0.1512,
+      -0.001,
+      0
+     ],
+     "material": "#4a2c18 r0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.024,
+      0.316,
+      0.176
+     ],
+     "at": [
+      0.1512,
+      -0.001,
+      0
+     ],
+     "material": "#4a2c18 r0.6",
+     "solid": false
+    }
+   ],
+   "line": "The building. One floor is lit, and there is something in the elevator.",
+   "odd": true
+  },
+  {
+   "name": "carpet bag",
+   "size": [
+    0.42,
+    0.29,
+    0.19
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.42,
+      0.26,
+      0.19
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#7a2f38 r0.95",
+     "solid": false,
+     "shape": "prism",
+     "points": [
+      [
+       -0.21,
+       0
+      ],
+      [
+       0.21,
+       0
+      ],
+      [
+       0.1932,
+       0.182
+      ],
+      [
+       0.1512,
+       0.26
+      ],
+      [
+       -0.1512,
+       0.26
+      ],
+      [
+       -0.1932,
+       0.182
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.3108,
+      0.014,
+      0.03
+     ],
+     "at": [
+      0,
+      0.256,
+      0
+     ],
+     "material": "brass",
+     "solid": false
+    },
+    {
+     "size": [
+      0.14,
+      0.06,
+      0.01
+     ],
+     "at": [
+      0,
+      0.26,
+      0
+     ],
+     "material": "#2a1a12 r0.5",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.07,
+       0,
+       0
+      ],
+      [
+       -0.055,
+       0.06,
+       0
+      ],
+      [
+       0.055,
+       0.06,
+       0
+      ],
+      [
+       0.07,
+       0,
+       0
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.36,
+      0.012,
+      0.194
+     ],
+     "at": [
+      0,
+      0.05,
+      0
+     ],
+     "material": "#d0a050 r0.95",
+     "solid": false
+    },
+    {
+     "size": [
+      0.36,
+      0.012,
+      0.194
+     ],
+     "at": [
+      0,
+      0.11,
+      0
+     ],
+     "material": "#2f5a4a r0.95",
+     "solid": false
+    },
+    {
+     "size": [
+      0.36,
+      0.012,
+      0.194
+     ],
+     "at": [
+      0,
+      0.17,
+      0
+     ],
+     "material": "#d0a050 r0.95",
+     "solid": false
+    }
+   ],
+   "line": "Stairs, going down. The bag weighs nothing.",
+   "odd": true
+  }
+ ],
+ "things": {
+  "umbrella": {
+   "title": "Black umbrella",
+   "size": [
+    0.08,
+    0.08,
+    0.82
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.055,
+      0.56,
+      0.055
+     ],
+     "at": [
+      0,
+      -0.23,
+      0.06
+     ],
+     "material": "#17191c r0.8",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.012,
+      0.82,
+      0.012
+     ],
+     "at": [
+      0,
+      -0.37,
+      0
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.01,
+      0.065,
+      0.06
+     ],
+     "at": [
+      0,
+      0.035,
+      0.36
+     ],
+     "material": "#8a6238 r0.45",
+     "radius": 0.012,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0.03,
+       0.03
+      ],
+      [
+       0,
+       0.06,
+       0.02
+      ],
+      [
+       0,
+       0.065,
+       -0.01
+      ]
+     ],
+     "sides": 8
+    }
+   ],
+   "verb": "Shake",
+   "lines": [
+    "Rain comes off it. It has been here since spring.",
+    "More rain.",
+    "Dry. It seems disappointed."
+   ],
+   "sound": "rustle",
+   "pose": [
+    0.22,
+    -0.3,
+    -0.55,
+    40,
+    20,
+    0
+   ]
+  },
+  "glove": {
+   "title": "Left glove",
+   "size": [
+    0.11,
+    0.03,
+    0.22
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.09,
+      0.022,
+      0.11
+     ],
+     "at": [
+      0,
+      0,
+      0.03
+     ],
+     "material": "#6a2a24 r0.8",
+     "radius": 0.01,
+     "solid": false
+    },
+    {
+     "size": [
+      0.017,
+      0.018,
+      0.08
+     ],
+     "at": [
+      -0.032,
+      0.001,
+      -0.055
+     ],
+     "material": "#6a2a24 r0.8",
+     "radius": 0.007,
+     "solid": false
+    },
+    {
+     "size": [
+      0.017,
+      0.018,
+      0.08
+     ],
+     "at": [
+      -0.011,
+      0.001,
+      -0.063
+     ],
+     "material": "#6a2a24 r0.8",
+     "radius": 0.007,
+     "solid": false
+    },
+    {
+     "size": [
+      0.017,
+      0.018,
+      0.08
+     ],
+     "at": [
+      0.01,
+      0.001,
+      -0.063
+     ],
+     "material": "#6a2a24 r0.8",
+     "radius": 0.007,
+     "solid": false
+    },
+    {
+     "size": [
+      0.017,
+      0.018,
+      0.08
+     ],
+     "at": [
+      0.031,
+      0.001,
+      -0.055
+     ],
+     "material": "#6a2a24 r0.8",
+     "radius": 0.007,
+     "solid": false
+    },
+    {
+     "size": [
+      0.018,
+      0.018,
+      0.055
+     ],
+     "at": [
+      0.055,
+      0.001,
+      0.02
+     ],
+     "material": "#6a2a24 r0.8",
+     "radius": 0.007,
+     "turn": [
+      0,
+      -35,
+      0
+     ],
+     "solid": false
+    },
+    {
+     "size": [
+      0.094,
+      0.026,
+      0.03
+     ],
+     "at": [
+      0,
+      -0.001,
+      0.09
+     ],
+     "material": "#d8c79c r0.9",
+     "radius": 0.008,
+     "solid": false
+    }
+   ],
+   "verb": "Try it on",
+   "lines": [
+    "It fits. That is the trouble.",
+    "Still the left one."
+   ],
+   "sound": "rustle",
+   "metal": false
+  },
+  "skate": {
+   "title": "Roller skate",
+   "size": [
+    0.1,
+    0.14,
+    0.27
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.085,
+      0.012,
+      0.25
+     ],
+     "at": [
+      0,
+      0.045,
+      0
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "radius": 0.004,
+     "solid": false
+    },
+    {
+     "size": [
+      0.045,
+      0.02,
+      0.045
+     ],
+     "at": [
+      -0.036,
+      0.0125,
+      -0.08
+     ],
+     "material": "#c25a2a r0.4",
+     "turn": [
+      0,
+      0,
+      90
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.045,
+      0.02,
+      0.045
+     ],
+     "at": [
+      -0.036,
+      0.0125,
+      0.08
+     ],
+     "material": "#c25a2a r0.4",
+     "turn": [
+      0,
+      0,
+      90
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.045,
+      0.02,
+      0.045
+     ],
+     "at": [
+      0.036,
+      0.0125,
+      -0.08
+     ],
+     "material": "#c25a2a r0.4",
+     "turn": [
+      0,
+      0,
+      90
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.045,
+      0.02,
+      0.045
+     ],
+     "at": [
+      0.036,
+      0.0125,
+      0.08
+     ],
+     "material": "#c25a2a r0.4",
+     "turn": [
+      0,
+      0,
+      90
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.08,
+      0.05,
+      0.1
+     ],
+     "at": [
+      0,
+      0.057,
+      0.07
+     ],
+     "material": "#e6dfc8 r0.6",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.08,
+      0.03,
+      0.14
+     ],
+     "at": [
+      0,
+      0.057,
+      -0.05
+     ],
+     "material": "#e6dfc8 r0.6",
+     "radius": 0.014,
+     "solid": false
+    }
+   ],
+   "verb": "Spin a wheel",
+   "lines": [
+    "It spins for a very long time.",
+    "It was already spinning."
+   ],
+   "sound": "office80_ratchet_tick"
+  },
+  "buttons": {
+   "title": "Jar of buttons",
+   "size": [
+    0.11,
+    0.15,
+    0.11
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.104,
+      0.13,
+      0.104
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#cfe0d8 r0.05 a0.3",
+     "solid": false,
+     "shape": "lathe",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0.05,
+       0
+      ],
+      [
+       0.052,
+       0.01
+      ],
+      [
+       0.052,
+       0.11
+      ],
+      [
+       0.042,
+       0.12
+      ],
+      [
+       0.042,
+       0.13
+      ],
+      [
+       0,
+       0.13
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      0.03,
+      0.006,
+      0
+     ],
+     "material": "#a8482a r0.4",
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      -0.0221,
+      0.0097,
+      0.0203
+     ],
+     "material": "#e6dfc8 r0.4",
+     "turn": [
+      25,
+      0,
+      20
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      0.0026,
+      0.0134,
+      -0.0299
+     ],
+     "material": "#2f5a4a r0.4",
+     "turn": [
+      50,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      0.0183,
+      0.0171,
+      0.0238
+     ],
+     "material": "#e0a040 r0.4",
+     "turn": [
+      0,
+      0,
+      20
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      -0.0295,
+      0.0208,
+      -0.0052
+     ],
+     "material": "#1c1c20 r0.4",
+     "turn": [
+      25,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      0.0253,
+      0.0245,
+      -0.0161
+     ],
+     "material": "#a8482a r0.4",
+     "turn": [
+      50,
+      0,
+      20
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      -0.0078,
+      0.0282,
+      0.029
+     ],
+     "material": "#e6dfc8 r0.4",
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      -0.0138,
+      0.0319,
+      -0.0266
+     ],
+     "material": "#2f5a4a r0.4",
+     "turn": [
+      25,
+      0,
+      20
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      0.0282,
+      0.0356,
+      0.0103
+     ],
+     "material": "#e0a040 r0.4",
+     "turn": [
+      50,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      -0.0277,
+      0.0393,
+      0.0114
+     ],
+     "material": "#1c1c20 r0.4",
+     "turn": [
+      0,
+      0,
+      20
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      0.0127,
+      0.043,
+      -0.0272
+     ],
+     "material": "#a8482a r0.4",
+     "turn": [
+      25,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      0.009,
+      0.0467,
+      0.0286
+     ],
+     "material": "#e6dfc8 r0.4",
+     "turn": [
+      50,
+      0,
+      20
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      -0.0259,
+      0.0504,
+      -0.0151
+     ],
+     "material": "#2f5a4a r0.4",
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      0.0293,
+      0.0541,
+      -0.0064
+     ],
+     "material": "#e0a040 r0.4",
+     "turn": [
+      25,
+      0,
+      20
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      -0.0173,
+      0.0578,
+      0.0245
+     ],
+     "material": "#1c1c20 r0.4",
+     "turn": [
+      50,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      -0.0038,
+      0.0615,
+      -0.0298
+     ],
+     "material": "#a8482a r0.4",
+     "turn": [
+      0,
+      0,
+      20
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      0.0229,
+      0.0652,
+      0.0193
+     ],
+     "material": "#e6dfc8 r0.4",
+     "turn": [
+      25,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      -0.03,
+      0.0689,
+      0.0012
+     ],
+     "material": "#2f5a4a r0.4",
+     "turn": [
+      50,
+      0,
+      20
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      0.0213,
+      0.0726,
+      -0.0211
+     ],
+     "material": "#e0a040 r0.4",
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      -0.0014,
+      0.0763,
+      0.03
+     ],
+     "material": "#1c1c20 r0.4",
+     "turn": [
+      25,
+      0,
+      20
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      -0.0192,
+      0.08,
+      -0.023
+     ],
+     "material": "#a8482a r0.4",
+     "turn": [
+      50,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      0.0297,
+      0.0837,
+      0.004
+     ],
+     "material": "#e6dfc8 r0.4",
+     "turn": [
+      0,
+      0,
+      20
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      -0.0246,
+      0.0874,
+      0.0171
+     ],
+     "material": "#2f5a4a r0.4",
+     "turn": [
+      25,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.016,
+      0.004,
+      0.016
+     ],
+     "at": [
+      0.0066,
+      0.0911,
+      -0.0293
+     ],
+     "material": "#e0a040 r0.4",
+     "turn": [
+      50,
+      0,
+      20
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.092,
+      0.018,
+      0.092
+     ],
+     "at": [
+      0,
+      0.13,
+      0
+     ],
+     "material": "#a8482a r0.4",
+     "solid": false,
+     "shape": "cylinder"
+    }
+   ],
+   "verb": "Shake",
+   "lines": [
+    "Every one from a different coat.",
+    "One of them is yours. Look at your sleeve."
+   ],
+   "sound": "clink",
+   "metal": false
+  },
+  "watch": {
+   "title": "Pocket watch",
+   "size": [
+    0.07,
+    0.02,
+    0.09
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.055,
+      0.012,
+      0.055
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "brass",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.047,
+      0.002,
+      0.047
+     ],
+     "at": [
+      0,
+      0.012,
+      0
+     ],
+     "material": "#efe6cc r0.4",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.002,
+      0.001,
+      0.016
+     ],
+     "at": [
+      0,
+      0.0142,
+      -0.008
+     ],
+     "material": "#15120f r0.25",
+     "solid": false
+    },
+    {
+     "size": [
+      0.012,
+      0.001,
+      0.002
+     ],
+     "at": [
+      0.006,
+      0.0142,
+      0
+     ],
+     "material": "#15120f r0.25",
+     "solid": false
+    },
+    {
+     "size": [
+      0.01,
+      0.01,
+      0.01
+     ],
+     "at": [
+      0,
+      0.001,
+      -0.032
+     ],
+     "material": "brass",
+     "solid": false,
+     "shape": "cylinder"
+    }
+   ],
+   "verb": "Listen",
+   "lines": [
+    "Ticking. It says 3:52.",
+    "Still 3:52. Still ticking."
+   ],
+   "sound": "clock_tick",
+   "metal": true,
+   "pose": [
+    0.12,
+    -0.12,
+    -0.3,
+    50,
+    0,
+    0
+   ]
+  },
+  "bell_jar": {
+   "title": "Snow globe",
+   "size": [
+    0.1,
+    0.12,
+    0.1
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.09,
+      0.025,
+      0.09
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#3a2a1c r0.45",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.085,
+      0.085,
+      0.085
+     ],
+     "at": [
+      0,
+      0.02,
+      0
+     ],
+     "material": "#d8e8ec r0.03 a0.22",
+     "solid": false,
+     "shape": "sphere"
+    },
+    {
+     "size": [
+      0.016,
+      0.045,
+      0.016
+     ],
+     "at": [
+      0,
+      0.025,
+      0
+     ],
+     "material": "#39423e r0.5",
+     "solid": false
+    },
+    {
+     "size": [
+      0.017,
+      0.003,
+      0.017
+     ],
+     "at": [
+      0,
+      0.048,
+      0
+     ],
+     "material": "#ffc860 g2",
+     "solid": false
+    }
+   ],
+   "verb": "Shake",
+   "lines": [
+    "Snow falls on a small tall building. One floor is lit.",
+    "The light moved down a floor."
+   ],
+   "sound": "ice",
+   "metal": false,
+   "pose": [
+    0.14,
+    -0.16,
+    -0.32,
+    0,
+    0,
+    0
+   ]
+  },
+  "kite": {
+   "title": "Paper kite",
+   "size": [
+    0.34,
+    0.02,
+    0.42
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.34,
+      0.42,
+      0.004
+     ],
+     "at": [
+      0,
+      -0.2,
+      0
+     ],
+     "material": "#a8482a r0.9",
+     "turn": [
+      -90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "prism",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0.17,
+       0.28
+      ],
+      [
+       0,
+       0.42
+      ],
+      [
+       -0.17,
+       0.28
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.005,
+      0.42,
+      0.005
+     ],
+     "at": [
+      0,
+      -0.2,
+      0
+     ],
+     "material": "#8a6238 r0.45",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.005,
+      0.34,
+      0.005
+     ],
+     "at": [
+      0,
+      -0.16,
+      -0.07
+     ],
+     "material": "#8a6238 r0.45",
+     "turn": [
+      0,
+      0,
+      90
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    }
+   ],
+   "verb": "Hold it up",
+   "lines": [
+    "No wind. There has never been any wind on this floor.",
+    "It pulls, once."
+   ],
+   "sound": "paper_crumple",
+   "metal": false
+  },
+  "spectacles": {
+   "title": "Spectacles",
+   "size": [
+    0.14,
+    0.035,
+    0.06
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.115,
+      0.0318,
+      0.01
+     ],
+     "at": [
+      0,
+      0,
+      0.02
+     ],
+     "material": "brass",
+     "radius": 0.0018,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.007,
+       0.017,
+       0
+      ],
+      [
+       -0.0131,
+       0.0267,
+       0
+      ],
+      [
+       -0.0286,
+       0.0318,
+       0
+      ],
+      [
+       -0.0461,
+       0.0299,
+       0
+      ],
+      [
+       -0.0575,
+       0.022,
+       0
+      ],
+      [
+       -0.0573,
+       0.0117,
+       0
+      ],
+      [
+       -0.0457,
+       0.0039,
+       0
+      ],
+      [
+       -0.0282,
+       0.0023,
+       0
+      ],
+      [
+       -0.0128,
+       0.0075,
+       0
+      ],
+      [
+       -0.007,
+       0.0173,
+       0
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.118,
+      0.0318,
+      0.01
+     ],
+     "at": [
+      0,
+      0,
+      0.02
+     ],
+     "material": "brass",
+     "radius": 0.0018,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.059,
+       0.017,
+       0
+      ],
+      [
+       0.0529,
+       0.0267,
+       0
+      ],
+      [
+       0.0374,
+       0.0318,
+       0
+      ],
+      [
+       0.0199,
+       0.0299,
+       0
+      ],
+      [
+       0.0085,
+       0.022,
+       0
+      ],
+      [
+       0.0087,
+       0.0117,
+       0
+      ],
+      [
+       0.0203,
+       0.0039,
+       0
+      ],
+      [
+       0.0378,
+       0.0023,
+       0
+      ],
+      [
+       0.0532,
+       0.0075,
+       0
+      ],
+      [
+       0.059,
+       0.0173,
+       0
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.016,
+      0.02,
+      0.01
+     ],
+     "at": [
+      0,
+      0,
+      0.02
+     ],
+     "material": "brass",
+     "radius": 0.0018,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.008,
+       0.02,
+       0
+      ],
+      [
+       0.008,
+       0.02,
+       0
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.01,
+      0.01,
+      0.18
+     ],
+     "at": [
+      -0.06,
+      0.02,
+      0.02
+     ],
+     "material": "brass",
+     "radius": 0.0018,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       -0.09
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.01,
+      0.01,
+      0.18
+     ],
+     "at": [
+      0.06,
+      0.02,
+      0.02
+     ],
+     "material": "brass",
+     "radius": 0.0018,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       -0.09
+      ]
+     ],
+     "sides": 8
+    }
+   ],
+   "verb": "Look through",
+   "lines": [
+    "Everything is the same, only closer.",
+    "Over there. No, it's gone."
+   ],
+   "sound": "clink",
+   "metal": true,
+   "pose": [
+    0.0,
+    -0.13,
+    -0.28,
+    0,
+    180,
+    0
+   ]
+  },
+  "candle": {
+   "title": "Birthday candle",
+   "size": [
+    0.03,
+    0.09,
+    0.03
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.008,
+      0.07,
+      0.008
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#e8a8a0 r0.5",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.002,
+      0.012,
+      0.002
+     ],
+     "at": [
+      0,
+      0.07,
+      0
+     ],
+     "material": "#15120f r0.25",
+     "solid": false,
+     "shape": "cylinder"
+    }
+   ],
+   "verb": "Make a wish",
+   "lines": [
+    "Noted.",
+    "One each."
+   ],
+   "metal": false,
+   "pose": [
+    0.1,
+    -0.14,
+    -0.3,
+    0,
+    0,
+    0
+   ]
+  },
+  "lunch": {
+   "title": "Somebody's lunch",
+   "size": [
+    0.17,
+    0.2,
+    0.1
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.16,
+      0.17,
+      0.09
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a58 r0.95",
+     "radius": 0.008,
+     "solid": false
+    },
+    {
+     "size": [
+      0.165,
+      0.035,
+      0.05
+     ],
+     "at": [
+      0,
+      0.165,
+      0
+     ],
+     "material": "#a07a48 r0.95",
+     "radius": 0.008,
+     "solid": false
+    }
+   ],
+   "words": [
+    {
+     "text": "PLEASE",
+     "height": 0.022,
+     "at": [
+      0,
+      0.1,
+      0.047
+     ],
+     "color": "25356b",
+     "font": "hand"
+    }
+   ],
+   "verb": "Look inside",
+   "lines": [
+    "A boiled egg, and a card that says: enjoy it, you've earned it.",
+    "The egg has a face drawn on it. It looks asleep."
+   ],
+   "sound": "paper_crumple",
+   "metal": false
+  }
+ },
+ "shelves": {
+  "lost": {
+   "things": [
+    [
+     "intake/umbrella",
+     [
+      -0.62,
+      1.86,
+      -0.1
+     ],
+     90
+    ],
+    [
+     "intake/skate",
+     [
+      0.1,
+      1.86,
+      -0.1
+     ],
+     25
+    ],
+    [
+     "intake/kite",
+     [
+      0.72,
+      1.86,
+      -0.1
+     ],
+     90
+    ],
+    [
+     "intake/buttons",
+     [
+      -0.9,
+      1.46,
+      -0.12
+     ],
+     0
+    ],
+    [
+     "intake/bell_jar",
+     [
+      -0.55,
+      1.46,
+      -0.12
+     ],
+     0
+    ],
+    [
+     "intake/glove",
+     [
+      -0.15,
+      1.46,
+      -0.1
+     ],
+     20
+    ],
+    [
+     "intake/spectacles",
+     [
+      0.25,
+      1.46,
+      -0.08
+     ],
+     -15
+    ],
+    [
+     "intake/lunch",
+     [
+      0.75,
+      1.46,
+      -0.12
+     ],
+     0
+    ],
+    [
+     "intake/watch",
+     [
+      -0.5,
+      1.06,
+      -0.02
+     ],
+     10
+    ],
+    [
+     "intake/candle",
+     [
+      0.1,
+      1.06,
+      -0.05
+     ],
+     0
+    ]
+   ]
+  }
+ }
+}

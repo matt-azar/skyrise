@@ -1,0 +1,29 @@
+[gd_scene format=3]
+; built from 269a49759d26e8ffd945c95f99ac2081 as 675787de51c9aefb81e8b1da45fd1e15
+
+[sub_resource type="StandardMaterial3D" id="paint_2a9d2d9062"]
+resource_name = "#c8963a r0.7"
+albedo_color = Color(0.78431374, 0.5882353, 0.22745098, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(90, 92)
+material = SubResource("paint_2a9d2d9062")
+add_uv2 = true
+size = Vector3(0.07, 0.003, 8.599999)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(78, 80)
+material = SubResource("paint_2a9d2d9062")
+add_uv2 = true
+size = Vector3(0.07, 0.003, 7.3999996)
+
+[node name="SecWorkshopLines" type="StaticBody3D" unique_id=939715655]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0.0035, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.0035, -6.1)
+mesh = SubResource("box_2")

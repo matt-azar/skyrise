@@ -79,6 +79,7 @@ func load_floor(new_level: int) -> bool:
 	floor_root = _holder.get_node(^"Floor") as Node3D if is_lit else _holder
 	_holder.position.y = Building.elevation(base)
 	add_child(_holder)
+	Cctv.install(floor_root, stop.floor)
 	_restore()
 	# Set here, because only tall floors have something to hide behind.
 	get_viewport().use_occlusion_culling = floor_root.find_child("Occluder", true, false) != null

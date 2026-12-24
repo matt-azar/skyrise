@@ -1,0 +1,7 @@
+{
+  "numbers": {"name": "test numbers", "style": "typed", "size": [0.16, 0.19], "pages": [[
+    {"title": "TEST NUMBERS"}, {"line": true}, {"columns": [["1", "Time"], ["2", "Line test"], ["3", "Ring back"], ["4", "Night watch"], ["5", "Supplies"], ["6", "Tier 5"]]}, {"hand": "9 works too", "points": 46}]]},
+  "log": {"name": "switch room log", "style": "typed", "size": [0.2, 0.25], "pages": [[
+    {"title": "SWITCH ROOM LOG"}, {"line": true}, {"text": "MON. Two lines crossed. Uncrossed."}, {"text": "TUES. Same two."}, {"text": "WED. Lobby and hotel swapped. Nobody in either one noticed."}, {"text": "THURS. A ninth line. Eight jacks. Left it hanging."}, {"hand": "It was gone Friday."}],
+    [{"title": "FUSES"}, {"line": true}, {"text": "RACK 3 again. Spares in drawer."}, {"text": "TIER 5: do not replace. There is no tier 5."}, {"hand": "then who keeps blowing it?"}, {"small": "Read and noted. E. Pruitt"}]]}
+}

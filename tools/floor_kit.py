@@ -124,6 +124,13 @@ def stairs(id,x,z,yaw,width,rise,run,mat,y=None,**k): # k: runner, rails, rail, 
     return {**o,**k}
 def landing(id,rect,y,mat): return {"id":id,"rect":rect,"y":y,"material":mat}
 def rail(id,a,c,mat,**k): return {"id":id,"from":a,"to":c,"material":mat,**k}
+def deck(id,mat,points=None,ring=None,y=None,thickness=None): # ring: (inner, outer, sides) around the elevator
+    o={"id":id,"material":mat}
+    if points:o["points"]=[[rn(c) for c in p] for p in points]
+    if ring:o["ring"]={"at":[0,0],"inner":ring[0],"outer":ring[1],"sides":ring[2]}
+    if y is not None:o["y"]=rn(y)
+    if thickness:o["thickness"]=thickness
+    return o
 def gap(id,at,w,h): return {"id":id,"kind":"gap","at":at,"width":w,"height":h}
 def door(id,at,w=.95,h=2.1): return {"id":id,"kind":"door","at":at,"width":w,"height":h}
 def core(mat,h=2.2):

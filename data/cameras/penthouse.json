@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/cameras.schema.json",
+  "finish": "#d9d6cc r0.5",
+  "cameras": [
+    {"id":"foyer","name":"Foyer","at":[7.55,3.6,1.75],"aim":[0.0,1.1,2.8]},
+    {"id":"salon","name":"Salon","look":"wall","yaw":-90.0,"at":[7.9,3.1,14.55],"aim":[0.0,1.1,9.65]},
+    {"id":"kitchen","name":"Kitchen","at":[-19.55,3.6,-4.55],"aim":[-14.0,1.1,0.0]},
+    {"id":"dining","name":"Dining","at":[-19.55,3.6,14.55],"aim":[-14.0,1.1,10.0]},
+    {"id":"game_room","name":"Game Room","at":[-4.95,3.6,-14.55],"aim":[-12.25,1.1,-10.0]},
+    {"id":"listening_room","name":"Listening Room","at":[-4.05,3.6,-14.55],"aim":[1.5,1.1,-10.0]},
+    {"id":"study","name":"Study","at":[19.55,3.6,-14.55],"aim":[13.75,1.1,-10.0]},
+    {"id":"passage","name":"Passage","at":[8.45,3.6,-4.55],"aim":[10.0,1.1,-2.5]},
+    {"id":"model_room","name":"Model Room","at":[19.55,3.6,-0.45],"aim":[16.0,1.1,-2.5]},
+    {"id":"library","name":"Library","at":[19.55,3.6,0.45],"aim":[14.0,1.1,7.5]},
+    {"id":"gallery","name":"Gallery","storey":1,"at":[-7.55,3.6,14.55],"aim":[0.0,1.1,8.15]},
+    {"id":"conservatory","name":"Conservatory","storey":1,"at":[-8.45,3.6,3.85],"aim":[-14.0,1.1,-0.35]},
+    {"id":"terrace","name":"Terrace","storey":1,"look":"wall","yaw":-90.0,"at":[-8.21,3.1,14.55],"aim":[-14.0,1.1,9.65]},
+    {"id":"studio","name":"Studio","storey":1,"at":[-19.55,3.6,-14.55],"aim":[-13.0,1.1,-10.0]},
+    {"id":"observatory","name":"Observatory","storey":1,"at":[5.55,3.6,-14.55],"aim":[0.0,1.1,-10.0]},
+    {"id":"guest_room","name":"Guest Room","storey":1,"at":[6.45,3.6,-14.55],"aim":[13.0,1.1,-10.0]},
+    {"id":"bedroom","name":"Bedroom","storey":1,"at":[8.45,3.6,-4.55],"aim":[14.0,1.1,0.5]}
+  ]
+}

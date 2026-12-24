@@ -6,7 +6,7 @@ class_name FloorGenerator
 ##   floor.tscn      instances generated.tscn and belongs to people. It is
 ##                   created once and never written again.
 ## Rooms, walls, props and lights can sit on higher storeys of one tall scene,
-## joined by wells, stairs and landings.
+## joined by wells, stairs, landings and decks.
 ## The same data always gives the same bytes, so a rebuild shows only real changes.
 ## SceneStamp says which scenes can be left alone because nothing they use changed.
 
@@ -233,7 +233,7 @@ func _read(path: String, schema: String) -> Dictionary:
 ## openings that fit their walls.
 func _check_names(id: String, data: Dictionary) -> void:
 	var storeys := Building.storeys(id).size()
-	for list: String in ["rooms", "walls", "props", "lights", "wells", "stairs", "landings", "rails"]:
+	for list: String in ["rooms", "walls", "props", "lights", "wells", "stairs", "landings", "decks", "rails"]:
 		var seen := {}
 		for item: Dictionary in data.get(list, []):
 			var where := "%s.json: %s/%s" % [id, list, item.id]
@@ -388,7 +388,7 @@ func _build_floor(data: Dictionary) -> Node3D:
 	for room: Dictionary in data.rooms:
 		if room.ceiling != NOTHING: # Open rooms mirror the sky.
 			_build_reflection(reflections, room, data.height)
-	for group: Array in [["wells", _build_well], ["stairs", _build_stairs], ["landings", _build_landing], ["rails", _build_rail]]:
+	for group: Array in [["wells", _build_well], ["stairs", _build_stairs], ["landings", _build_landing], ["decks", _build_deck], ["rails", _build_rail]]:
 		if data.has(group[0]):
 			var parent := _group(root, String(group[0]).to_pascal_case())
 			for item: Dictionary in data[group[0]]:
@@ -451,6 +451,8 @@ static func _without(whole: Rect2, hole: Rect2) -> Array[Rect2]:
 
 ## Lines the edge of a well, from each ceiling to the floor above it.
 func _build_well(parent: Node3D, well: Dictionary) -> void:
+	if well.material == NOTHING:
+		return # Something else covers the edges.
 	var rect := _rect(well.rect)
 	var body := StaticBody3D.new()
 	body.name = String(well.id).to_pascal_case()
@@ -539,6 +541,46 @@ func _build_landing(parent: Node3D, landing: Dictionary) -> void:
 	body.position = Vector3(rect.get_center().x, _lift(landing) + landing.y, rect.get_center().y)
 	parent.add_child(body)
 	_box(body, "Floor", Vector3(rect.size.x, STAIR_DEPTH, rect.size.y), Vector3(0, -STAIR_DEPTH / 2.0, 0), landing.material)
+
+
+## A platform that is not a rectangle: a ring, or any outline without dents.
+func _build_deck(parent: Node3D, deck: Dictionary) -> void:
+	var body := StaticBody3D.new()
+	body.name = String(deck.id).to_pascal_case()
+	body.position.y = _lift(deck) + deck.get("y", 0.0)
+	parent.add_child(body)
+	var thick := float(deck.get("thickness", SLAB))
+	var pieces: Array[PackedVector2Array] = []
+	if deck.has("ring"):
+		var ring: Dictionary = deck.ring
+		var sides := int(ring.sides)
+		for i: int in sides:
+			var corners := PackedVector2Array()
+			for corner: Array in [[ring.inner, i], [ring.outer, i], [ring.outer, i + 1], [ring.inner, i + 1]]:
+				# Radii are to the middle of a side, and side 0 faces +X.
+				corners.append(_point(ring.at) + Vector2.from_angle((corner[1] - 0.5) * TAU / sides) * corner[0] / cos(PI / sides))
+			pieces.append(corners)
+	else:
+		pieces.append(PackedVector2Array((deck.points as Array).map(_point)))
+	var build := func() -> Mesh:
+		var tool := SurfaceTool.new()
+		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+		tool.set_material(Blocks.material(deck.material))
+		for piece: PackedVector2Array in pieces:
+			var flat := Shapes.prism(piece, thick, Blocks.material(deck.material))
+			tool.append_from(flat, 0, Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3.DOWN * thick / 2.0))
+		return tool.commit()
+	_mesh(body, "Deck", "deck %s" % [deck], Vector3.ZERO, _unwrapped.bind(build))
+	for i: int in pieces.size():
+		var points := PackedVector3Array()
+		for corner: Vector2 in pieces[i]:
+			points.append(Vector3(corner.x, 0, corner.y))
+			points.append(Vector3(corner.x, -thick, corner.y))
+		var shape := CollisionShape3D.new()
+		shape.name = "DeckShape%d" % (i + 1)
+		shape.shape = ConvexPolygonShape3D.new()
+		(shape.shape as ConvexPolygonShape3D).points = points
+		body.add_child(shape)
 
 
 func _build_rail(parent: Node3D, rail: Dictionary) -> void:

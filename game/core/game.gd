@@ -35,6 +35,8 @@ func _ready() -> void:
 		_add_tool("shots")
 	elif Args.has("bench"):
 		_add_tool("bench")
+	elif Args.has("cctv"):
+		_add_tool("cctv_tool")
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		if dev_mode():
@@ -73,7 +75,7 @@ func _physics_process(_delta: float) -> void:
 
 ## Writes the save. Automated runs that measure or photograph never do.
 func store() -> void:
-	if not playing or Args.has("shots") or Args.has("bench"):
+	if not playing or Args.has("shots") or Args.has("bench") or Args.has("cctv"):
 		return
 	floors.capture()
 	var state := {}

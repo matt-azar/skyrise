@@ -146,7 +146,7 @@
           "rect": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" }, "description": "[west, north, east, south]" },
           "from": { "type": "integer", "minimum": 0 },
           "to": { "type": "integer", "minimum": 1 },
-          "material": { "$ref": "#/$defs/material", "description": "Lines the cut edges." }
+          "material": { "$ref": "#/$defs/material", "description": "Lines the cut edges. \"none\" leaves them bare." }
         }
       }
     },
@@ -187,6 +187,34 @@
           "rect": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" }, "description": "[west, north, east, south]" },
           "y": { "type": "number", "description": "Height of its top above the storey's floor." },
           "material": { "$ref": "#/$defs/material" }
+        }
+      }
+    },
+    "decks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "A platform that is not a rectangle: give `points` or `ring`. Cut the slab away under it with a well.",
+        "additionalProperties": false,
+        "required": ["id", "material"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "storey": { "$ref": "#/$defs/storey" },
+          "y": { "type": "number", "description": "Height of its top above the storey's floor. 0 unless given." },
+          "thickness": { "type": "number", "minimum": 0.01 },
+          "material": { "$ref": "#/$defs/material" },
+          "points": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/point" }, "description": "An outline without dents." },
+          "ring": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["at", "inner", "outer", "sides"],
+            "properties": {
+              "at": { "$ref": "#/$defs/point" },
+              "inner": { "type": "number", "minimum": 0.1, "description": "From the middle to the middle of a side." },
+              "outer": { "type": "number", "minimum": 0.2 },
+              "sides": { "type": "integer", "minimum": 3, "description": "Side 0 faces +x." }
+            }
+          }
         }
       }
     },

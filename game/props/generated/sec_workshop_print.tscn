@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c845bc5bb9b47c7f170067daf5de56ac as f1f1480d92d46b5627fe29443bf05127
+
+[ext_resource type="Script" path="res://game/props/security/workshop/print.gd" id="ext_1"]
+
+[node name="SecWorkshopPrint" type="StaticBody3D" unique_id=944777625]
+script = ExtResource("ext_1")

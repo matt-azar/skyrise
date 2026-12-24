@@ -1,0 +1,32 @@
+[gd_scene format=3]
+; built from 0f4619aa6b7d5a367722e7189bbe413e as da7717de5c316d0f45d0ce776eaba8bc
+
+[sub_resource type="StandardMaterial3D" id="paint_9ddb099dbc"]
+resource_name = "#2c2a24 r1"
+albedo_color = Color(0.17254902, 0.16470589, 0.14117648, 1)
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(28, 21)
+material = SubResource("paint_9ddb099dbc")
+add_uv2 = true
+size = Vector3(1.5, 0.012, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="paint_be08c7b5f1"]
+resource_name = "#4a5a44 r1"
+albedo_color = Color(0.2901961, 0.3529412, 0.26666668, 1)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(25, 20)
+material = SubResource("paint_be08c7b5f1")
+add_uv2 = true
+size = Vector3(1.4, 0.0139999995, 0.79999995)
+
+[node name="SecGateMat" type="StaticBody3D" unique_id=1300305074]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.007, 0)
+mesh = SubResource("box_2")

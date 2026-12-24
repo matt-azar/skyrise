@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/cameras.schema.json",
+  "finish": "#d9d6cc r0.5",
+  "cameras": [
+    {"id":"great_hall","name":"Great Hall","at":[7.55,3.78,1.75],"aim":[0.0,1.1,8.15]},
+    {"id":"hall_gallery","name":"Hall Gallery","storey":1,"at":[-7.55,3.8,1.75],"aim":[0.0,1.1,8.15]},
+    {"id":"dioramas","name":"Dioramas","at":[-16.77,3.78,-4.55],"aim":[-14.0,1.1,5.0]},
+    {"id":"ages","name":"Ages","at":[8.45,3.78,-4.55],"aim":[14.0,1.1,5.0]},
+    {"id":"ages_gallery","name":"Ages Gallery","storey":1,"at":[8.45,3.8,-4.55],"aim":[14.0,1.1,5.0]},
+    {"id":"fossil_lab","name":"Fossil Lab","at":[19.55,3.78,-14.55],"aim":[10.0,1.1,-10.0]},
+    {"id":"small_things","name":"Small Things","at":[-0.45,3.78,-14.55],"aim":[-10.0,1.1,-10.0]},
+    {"id":"minerals","name":"Minerals","storey":1,"at":[-19.55,3.8,14.55],"aim":[-14.0,1.1,5.0]},
+    {"id":"globe_theater","name":"Globe Theater","storey":1,"at":[-4.45,3.8,-5.45],"aim":[-12.0,1.1,-10.0]},
+    {"id":"collections","name":"Collections","storey":1,"at":[-3.55,3.8,-7.72],"aim":[8.0,1.1,-10.0]}
+  ]
+}

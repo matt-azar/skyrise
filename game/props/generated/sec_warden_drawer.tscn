@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9196c5efd1a2cbe28e7c66efcedf725e as 05572d4dc5e5658d9836cba31f5363e4
+
+[ext_resource type="Script" path="res://game/props/security/warden/drawer.gd" id="ext_1"]
+
+[node name="SecWardenDrawer" type="StaticBody3D" unique_id=1717019989]
+script = ExtResource("ext_1")

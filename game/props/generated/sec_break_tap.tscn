@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1e294ad9e0d925228cb8d9dd4aa12e25 as 3265ec32b1e03e8670c5a7d3a85fa971
+
+[ext_resource type="Script" path="res://game/props/tap.gd" id="ext_1"]
+
+[node name="SecBreakTap" type="StaticBody3D" unique_id=1505952249]
+script = ExtResource("ext_1")

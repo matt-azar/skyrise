@@ -1,0 +1,59 @@
+{
+  "log": {
+    "name": "repair log", "style": "typed", "size": [0.21, 0.28],
+    "pages": [
+      [{"title": "Repair Log"}, {"line": true},
+       {"text": "MON  Lobby camera. Dust."}, {"text": "TUE  Aquarium camera. Salt. Also a snail."}, {"text": "WED  Ballroom camera. Was filming the ceiling. Asked it why."},
+       {"text": "THU  Camera from the hall on 25. Could not find anything wrong, and could not find the hall."}, {"text": "FRI  Kitchen camera. Butter."},
+       {"gap": 8}, {"hand": "Snail doing well. - O.R.", "points": 44}],
+      [{"text": "SAT  Closed."}, {"text": "SAT  Four cameras mended, tested and shelved. Bench swept. Signed IVY."}, {"text": "SUN  Closed. Bench warm on Monday."},
+       {"gap": 10}, {"text": "MON  Counted the shelf. There is one more camera than there are tickets."}, {"text": "MON  It works very well. Hung it in the workshop, so that somebody can keep an eye on it."},
+       {"gap": 10}, {"hand": "It asked first. - O.R.", "points": 44}]
+    ]
+  },
+  "how": {
+    "name": "bench card", "style": "plain", "paper": "e6dfc8", "accent": "8c3526", "size": [0.26, 0.32],
+    "pages": [[
+      {"title": "Mending a Camera", "points": 54}, {"line": true},
+      {"text": "1.  Open the case."}, {"text": "2.  Fit the tube on the ticket."}, {"text": "3.  Wipe the lens."}, {"text": "4.  Turn FOCUS and IRIS until the card is sharp."}, {"text": "5.  Shut the case. Sign it off."},
+      {"line": true}, {"small": "Do not tell it what it is for. It will find out."}
+    ]]
+  },
+  "memo": {
+    "name": "memo from the Warden", "style": "typed", "size": [0.21, 0.27],
+    "pages": [[
+      {"title": "To: Workshop"}, {"line": true},
+      {"text": "The building now has a great many cameras. Tenants say they had not noticed. That is the nicest thing anyone has said about us."},
+      {"text": "Please go on making them smaller. Please stop when I can no longer find mine."},
+      {"text": "The turret camera is not to be put back in service, however politely it asks."},
+      {"gap": 14}, {"hand": "E. Pruitt", "points": 64}, {"small": "Warden, Building Security"}
+    ]]
+  },
+  "tubes": {
+    "name": "tube chart", "style": "plain", "paper": "24423a", "ink": "e8e0c6", "accent": "e0a040", "size": [0.3, 0.26],
+    "pages": [[
+      {"title": "Tubes", "points": 58}, {"line": true},
+      {"columns": [["A", "Amber band", "Halls, stairs"], ["B", "Green band", "Rooms"], ["C", "Red band", "Kitchens, weather"], ["?", "White band", "Ask first"]], "points": 36},
+      {"gap": 6}, {"small": "Never fit a white one after midnight. The picture is lovely. That is the trouble."}
+    ]]
+  },
+  "paint_note": {
+    "name": "painting note", "style": "note", "size": [0.17, 0.2],
+    "pages": [[
+      {"title": "Domes", "points": 62}, {"text": "Stir. Match. Hold it up. If you can see the dome, so can they.", "points": 46},
+      {"text": "Sixty-one percent of people never look up. The rest are us.", "points": 46}
+    ]]
+  },
+  "rig_note": {
+    "name": "note about the arm", "style": "note", "size": [0.14, 0.15],
+    "pages": [[{"text": "Park the arm facing the wall at night.", "points": 50}, {"text": "It is never facing the wall in the morning.", "points": 50}]]
+  },
+  "vise_note": {
+    "name": "safety notice", "style": "plain", "paper": "e0a040", "ink": "1c1712", "accent": "1c1712", "size": [0.3, 0.22],
+    "pages": [[
+      {"title": "SAFETY", "center": true, "points": 62}, {"line": true},
+      {"text": "Goggles on. Sleeves up. Look at the drill, not at the camera.", "center": true},
+      {"small": "Days since the last accident: all of them. It was tomorrow.", "center": true}
+    ]]
+  }
+}

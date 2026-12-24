@@ -35,6 +35,7 @@ var _signs: Array[Label3D] = []
 var _button_labels: Dictionary[int, Label3D] = {}
 var _motor: AudioStreamPlayer3D
 var _landings: Dictionary[int, Node3D] = {}
+var _recorder := CctvRecorder.new()
 
 
 func _ready() -> void:
@@ -49,6 +50,7 @@ func _ready() -> void:
 	_motor.position.y = CAB_HEIGHT
 	add_child(_motor)
 	floors.changed.connect(_build_landings)
+	add_child(_recorder)
 
 
 func _physics_process(delta: float) -> void:
@@ -149,6 +151,8 @@ func ride_to(new_level: int) -> void:
 		return
 	var from := level
 	if not floors.holds(new_level):
+		if not Args.has("shots") and not Args.has("bench"):
+			await _recorder.record(floors) # Nobody can see the floor any more.
 		floors.unload_floor()
 	player.rumble = 0.0025
 	_run_motor(true)
