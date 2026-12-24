@@ -98,6 +98,7 @@ func _ready() -> void:
 	_rooms = Building.read_json(FLOOR).rooms
 	for id: String in ["rome_sky", "rome_horizon"]:
 		_skies.append(Blocks.material(id) as ShaderMaterial)
+	_show_flash(0.0)
 	_bolt = OmniLight3D.new()
 	_bolt.light_color = Color("c4d4ff")
 	_bolt.omni_range = 16.0
