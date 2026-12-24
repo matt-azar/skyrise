@@ -309,8 +309,8 @@ def place():
         P("chapel_benches_n", C + "benches_north", FIRST, AISLE - HALF - LONG_N / 2, -90), P("chapel_benches_s", C + "benches_south", FIRST, AISLE + HALF + LONG_S / 2, -90),
         P("chapel_pews", C + "pews", FIRST, AISLE, -90, long_left=LONG_N, long_right=LONG_S, rows=ROWS, pitch=PITCH, half=HALF),
         # Tablets
-        *[P(f"chapel_tablet_{who}", C + "tablet", x, z, yaw, y=2.06, who=who) for who, x, z, yaw in (("talbot", WEST, -13.42, 90), ("eliza", WEST, -14.36, 90), ("hardy", WEST, -8.85, 90), ("wing", WEST, -7.65, 90), ("folger", WEST, -6.45, 90),
-            ("creed", -5.2, SOUTH, 180), ("patience", -4.0, SOUTH, 180), ("boy", 3.9, SOUTH, 180), ("hannah", 5.1, SOUTH, 180), ("cook", EAST, -13.4, -90))],
+        *[P(f"chapel_tablet_{who}", C + "tablet", x, z, yaw, y=2.06, who=who) for who, x, z, yaw in (("talbot", WEST, -13.42, 90), ("eliza", WEST, -14.36, 90), ("hardy", WEST, -8.85, 90), ("rachel", WEST, -7.65, 90), ("starbuck", WEST, -6.45, 90),
+            ("radney", -5.2, SOUTH, 180), ("macey", -4.0, SOUTH, 180), ("delight", 3.9, SOUTH, 180), ("essex", 5.1, SOUTH, 180), ("union", EAST, -13.4, -90))],
         P("chapel_tablet_blank", C + "blank_tablet", 6.4, SOUTH, 180, y=2.06, who="blank"),
         P("chapel_mason", C + "mason", 7.42, -5.42, 180), doc("chapel_mason_bill", "mason", 7.28, -5.40, .652, 168),
         # By the door

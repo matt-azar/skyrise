@@ -187,6 +187,8 @@ def main():
     for name, (bottle, wide, tall, glass, wax, cell, foot) in BOTTLES.items():
         found = []
         for what, at, normal, faces in source.parts(bottle):
+            if what == "seal":
+                at = at * [1.06, 1, 1.06] # Clear of the glass inside it
             at, normal = at * [wide, tall, wide], normal / [wide, tall, wide]
             normal /= np.linalg.norm(normal, axis=1, keepdims=True)
             if what == "glass":

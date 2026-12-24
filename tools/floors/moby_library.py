@@ -191,7 +191,7 @@ def place():
         *[p(f"print_{name}", "print", -7.9, -14.36 + i * .885, 90, 2.56 - r * .67, picture=name, long=.74 if name != "leviathan" else .6, gilt=i % 2 == r % 2) for name, i, r in PRINTS_WEST],
         *[p(f"print_{name}", "print", -7.9, -7.3 + i * .85, 90, 1.95 if i != 1 else 2.35, picture=name, long=.66) for name, i in PRINTS_NOOK],
         *[p(f"print_{name}", "print", 7.9, -11.4 - (i + r * .5) * .92, -90, 2.56 - r * .66, picture=name, long=.72 if name != "leviathan" else .56, gilt=True) for name, i, r in PRINTS_EAST],
-        p("pile_1", "pile", -7.62, -13.05, 80, 1.14), p("pile_2", "pile", -4.9, -6.3, 20), p("trunk", "trunk", 7.6, -6.2, -90),
+        p("pile_1", "pile", -7.69, -12.88, 80, 1.14), p("pile_2", "pile", -4.9, -6.3, 20), p("trunk", "trunk", 7.6, -6.2, -90),
         # The stacks
         p("frames", "frames", -13.98, -7.4),
         *[p(f"row_{i + 1}", "row", -15.0, z, sort="row", titles=4 + i * 2, number=i + 2) for i, z in enumerate((-12.9, -10.5, -7.5, -5.1, -2.7))],

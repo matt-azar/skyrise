@@ -17,6 +17,11 @@ const RING_SPEED := 4.5
 const EASE := 2.2
 const SQUID_AFTER := 100.0 # Seconds down here before it may show itself
 const SQUID_SECONDS := 26.0
+const SURFACE := 5.62 # In the stairwell, just above the ceiling
+const HATCH := Rect2(8.15, -4.9, 1.9, 6.2) # The stairs' hole in the ceiling
+const DIVE_TOP := 3.0 # The highest a diver's feet can go, clear of the keel
+const PORCH := Rect2(-2.05, 1.0, 4.1, 2.05) # The dry room outside the elevator
+const DRY: Array[Rect2] = [Rect2(-2.05, 1.3, 4.1, 3.6), Rect2(-15.3, 1.3, 2.6, 1.9), Rect2(14.2, -5.0, 2.6, 1.9)] # That and the locks
 const KELP: Array[Vector3] = [ # Where it grows, and how much
 	Vector3(-19.0, 0, 4.4), Vector3(-19.2, 0, 13.6), Vector3(-16.0, 0, 14.3), Vector3(-11.6, 0, 14.2), Vector3(-9.6, 0, 1.95), Vector3(-6.7, 0, 1.95),
 	Vector3(6.9, 0, 2.1), Vector3(11.4, 0, 14.3), Vector3(19.2, 0, 14.0), Vector3(19.3, 0, 8.3), Vector3(19.2, 0, 1.0), Vector3(12.9, 0, -4.4), Vector3(18.6, 0, -4.4),
@@ -26,7 +31,9 @@ const KELP: Array[Vector3] = [ # Where it grows, and how much
 var wet := 0.0
 ## How far someone who drifts has come up out of it, 0 to 1. Only for what is heard.
 var above := 0.0
+var dress: MobyDeepDress
 
+var _dry_for := 0.0
 var _bed := 0.0
 var _air: Environment
 var _dry: Environment
@@ -55,12 +62,31 @@ func _ready() -> void:
 	_bed = global_position.y
 	_steps.resize(STEPS)
 	MobyDeep.tell(&"bed", _bed)
+	var dry := PackedVector4Array()
+	for rect: Rect2 in DRY:
+		dry.append(Vector4(global_position.x + rect.get_center().x, global_position.z + rect.get_center().y, rect.size.x / 2.0, rect.size.y / 2.0))
+	MobyDeep.tell(&"dry", dry)
 	MobyDeep.set_lamp(MobyDeep.Lamp.STAIRS, to_global(Vector3(10.6, 5.2, -1.6)), 10.0, Vector3(0.62, 0.50, 0.32))
 	_make_ground()
 	_make_walls()
 	_make_weeds()
 	_make_snow()
+	var water := PlaneMesh.new()
+	water.size = HATCH.size + Vector2(0.3, 0.2)
+	water.material = surface()
+	part(water, Vector3(HATCH.get_center().x, SURFACE, HATCH.get_center().y))
+	dress = MobyDeepDress.new()
+	add_child(dress)
 	remember()
+
+
+static func of(node: Node) -> MobyDeepSea:
+	return node.get_tree().get_first_node_in_group(GROUP) as MobyDeepSea
+
+
+## The top of the water, from above or below.
+static func surface() -> Material:
+	return Blocks.material("#2f6a70 r0.05 a0.62 g0.12")
 
 
 func _make_ground() -> void:
@@ -118,7 +144,8 @@ func _make_weeds() -> void:
 	while blades.size() < 210:
 		var at := Vector3(dice.randf_range(-19, 19), 0.02, dice.randf_range(2.2, 14.6))
 		var thick := sin(at.x * 0.9 + 1.0) * cos(at.z * 0.8) + 0.35 * sin(at.x * 2.7 + at.z * 2.1) # It grows in beds
-		if thick < 0.45 or (absf(at.x) < 2.2 and at.z < 5.0) or at.distance_to(Vector3(9.1, 0, 3.4)) < 1.6:
+		if thick < 0.45 or (absf(at.x) < 2.2 and at.z < 5.0) or at.distance_to(Vector3(9.1, 0, 3.4)) < 1.6 \
+				or DRY.any(func(rect: Rect2) -> bool: return rect.grow(0.25).has_point(Vector2(at.x, at.z))):
 			continue
 		blades.append(Transform3D(Basis(Vector3.UP, dice.randf() * TAU).scaled(Vector3.ONE * dice.randf_range(0.6, 1.25)), at))
 		none.append(Color(9, 0, 0, 0))
@@ -159,15 +186,46 @@ func _flecks(count: int, room: AABB, material: Material) -> MultiMeshInstance3D:
 	return MobyDeep.many(self, square, material, places, luck, room)
 
 
-## How much of the sea is at a point: all of it on the bed, none in the white
-## room, and none once a climber's head is out at the top of the stairs.
+## How much of the sea is at a point: all of it on the bed, none in the dry rooms and
+## the locks that are pumped out, and none above the surface in the stairwell.
 func depth_at(point: Vector3) -> float:
 	var at := to_local(point)
 	var south := at.z > 1.15 and at.z < 15.0 and absf(at.x) < 20.0
 	var stairs := at.x > 8.0 and at.x < 20.0 and at.z > -4.95 and at.z <= 1.3
-	if at.y < -1.0 or not (south or stairs):
+	if at.y < -1.0 or at.y > SURFACE or not (south or stairs):
 		return 0.0
-	return 1.0 - smoothstep(3.6, 5.2, at.y)
+	if at.y < MobyDeepLock.HIGH:
+		if PORCH.has_point(Vector2(at.x, at.z)):
+			return 0.0
+		for lock: MobyDeepLock in get_tree().get_nodes_in_group(MobyDeepLock.GROUP):
+			if lock.holds(point):
+				return 1.0 if lock.is_under(point) else 0.0
+	return 1.0
+
+
+## Puts the dress on whoever is in the water, and takes it off once they are dry.
+func _dive(delta: float) -> void:
+	var player := MobyDeep.player_near(self)
+	if player == null:
+		return
+	var height := player.global_position.y - _bed
+	if height < -1.0 or height > 9.0:
+		if player.diving or dress.on:
+			player.diving = false
+			dress.wear(false)
+		return
+	player.diving = depth_at(player.global_position + Vector3.UP * 0.9) > 0.5
+	var here := to_local(player.global_position)
+	player.dive_top = INF if HATCH.has_point(Vector2(here.x, here.z)) else _bed + DIVE_TOP
+	var wading := player.diving or depth_at(player.global_position + Vector3.UP * 0.3) > 0.5
+	_dry_for = 0.0 if wading else _dry_for + delta
+	if wading:
+		dress.chosen = false
+		dress.wear(true)
+		if player.diving:
+			dress.explain(player)
+	elif dress.on and not dress.chosen and _dry_for > 1.0:
+		dress.wear(false)
 
 
 func _process(delta: float) -> void:
@@ -175,6 +233,7 @@ func _process(delta: float) -> void:
 	if camera == null:
 		return
 	_hide_city(camera)
+	_dive(delta)
 	var deep := depth_at(camera.global_position)
 	if deep <= 0.0 and wet <= 0.0:
 		if not _dry_feet:
@@ -362,4 +421,7 @@ func restore(state: Dictionary) -> void:
 func _exit_tree() -> void:
 	_show_city()
 	_dry_off()
+	var player := MobyDeep.player_near(self)
+	if player != null:
+		player.diving = false
 	MobyDeep.forget()

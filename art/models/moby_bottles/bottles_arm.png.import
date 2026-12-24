@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b31fdhkjku3dy"
-path="res://.godot/imported/bottles_arm.png-73e9623aaa7993814bc87a8547e89f33.ctex"
+path.s3tc="res://.godot/imported/bottles_arm.png-73e9623aaa7993814bc87a8547e89f33.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/moby_bottles/bottles_arm.png"
-dest_files=["res://.godot/imported/bottles_arm.png-73e9623aaa7993814bc87a8547e89f33.ctex"]
+dest_files=["res://.godot/imported/bottles_arm.png-73e9623aaa7993814bc87a8547e89f33.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8ion2gwlfsnn"
-path="res://.godot/imported/bottles_diff.png-ebaf085a1e89f88dc118acb7689d95da.ctex"
+path.s3tc="res://.godot/imported/bottles_diff.png-ebaf085a1e89f88dc118acb7689d95da.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/moby_bottles/bottles_diff.png"
-dest_files=["res://.godot/imported/bottles_diff.png-ebaf085a1e89f88dc118acb7689d95da.ctex"]
+dest_files=["res://.godot/imported/bottles_diff.png-ebaf085a1e89f88dc118acb7689d95da.s3tc.ctex"]
 
 [params]
 

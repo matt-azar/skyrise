@@ -146,6 +146,20 @@ func test_moby_library_book_by_the_armchair() -> void:
 	game.player.stand()
 
 
+func test_moby_library_titles_fit_their_spines() -> void:
+	var shelf := await enter("LibraryCetology")
+	var sizes: Array[Vector3] = shelf.VOLUMES
+	for whale: int in shelf.LAST:
+		for on: int in sizes.size():
+			var book := shelf._loose(whale, on) as Node3D
+			var words := book.find_children("*", "Label3D", false, false)[0] as Label3D
+			var size := words.get_aabb().size
+			# The box around a line of capitals is taller than the letters.
+			check(size.y <= sizes[on].x * 1.15 and size.x <= sizes[on].y,
+					"%s is %s on a spine of %s" % [words.text, size, sizes[on]])
+			book.free()
+
+
 func test_moby_library_cetology() -> void:
 	var cabinet := await enter("LibraryCetology", 1) as MobyLibraryCetology
 	var station := cabinet.find_children("*", "PropStation", true, false)[0] as PropStation
