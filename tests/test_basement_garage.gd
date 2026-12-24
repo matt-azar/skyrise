@@ -46,6 +46,8 @@ func test_basement_garage_sit_in_a_parked_car() -> void:
 	(_part(other, "Tune the radio") as Interactable).use(game.player)
 	check(other.radio_player().station != station, "the radio has one station")
 	(_part(other, "Horn") as Interactable).use(game.player)
+	game.player.stand()
+	await settle()
 	var place := other.get_path()
 	await _again(UPPER)
 	other = get_node(place) as GarageCar
