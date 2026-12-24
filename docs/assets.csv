@@ -913,3 +913,4 @@ art/music/radio/riverboat_shuffle_1924.ogg,"Riverboat Shuffle, a real record: Wo
 art/music/radio/play_me_slow_1925.ogg,"Play Me Slow, a real record: Fletcher Henderson's Orchestra, Columbia 292-D, 1925",https://www.loc.gov/item/jukebox-675450/,Fletcher Henderson and His Orchestra,Public domain in the US (published 1925 or earlier)
 art/sounds/radio_*.ogg,Made by tools/audio/radio.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_radio_*.ogg,Made by tools/audio/radio.py,Made for Skyrise,Skyrise,Own work
+art/textures/radio_prints.webp,"The radio station's posters and stickers, drawn by tools/floors/radio/prints.py",Made for Skyrise,Skyrise,Own work
