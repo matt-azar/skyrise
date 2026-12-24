@@ -1806,3 +1806,5 @@ art/sounds/*rome_forum_*.ogg,"The Forum's crowd, footsteps, water and bell made 
 art/models/rome_street_cat/,"A sleeping cat made by tools/rome/street_cat.py",Made for Skyrise,Skyrise,Own work
 art/sounds/*rome_street_*.ogg,"Sounds of the street in Rome made by tools/audio/rome_street.py",Made for Skyrise,Skyrise,Own work
 art/voices/rome_street/,"Lines from Julius Caesar and one of our own, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_tiber_*/,"Scarfs, reliefs, garlands, a coronet, reeds and a boat made by tools/rome/tiber_models.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_tiber_*.ogg,"The river, the crowd and the race made by tools/audio/rome_tiber.py",Made for Skyrise,Skyrise,Own work
