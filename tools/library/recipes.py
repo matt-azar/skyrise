@@ -411,13 +411,21 @@ def dance_titles(chapters):
 
 
 MORE = {
+    "age_of_innocence": {"drop": r"^8$"},
+    "mountain_interval": {"ends": r"^SOME RECENT POETRY"},
+    "stories_from_andersen": {"ends": r"^Printed in Great Britain"},
+    "winnie_the_pooh": {"ends": r"^Printed in Canada"},
+    "wind_in_the_willows": {"ends": r"^Back Fly Leaf"},
+    "culpeper": {"ends": r"^Abortion, "}, # A list of diseases by the numbers of the pages.
+    "waste_land": {"fix": [(r"(?m) \d{1,2}0$", "")]},
+    "poe_tales": {"fix": [(r"^\(\*\d+\) ", "*"), (r" ?\(\*\d+\)", "*")]},
     "just_so": {"drop": r"^\d+$"},
     "loss_of_the_titanic": {"drop": r"^\[Illustration"},
     "alice": {"inserts": [((114, f"https://www.gutenberg.org/files/114/114-h/images/alice{number:02}a.gif"), words) for number, words in TENNIEL], "front": ["With forty-two illustrations by John Tenniel"]},
     "benjamin_franklin": {"cards": True},
     "elements_of_style": {"cards": True},
     "etiquette": {"cards": True},
-    "nonsense": {"drop": r"^a b c d e|^A B C D E", "names": {"THE CUMMERBUND. An Indian Poem": "The Cummerbund: An Indian Poem"}},
+    "nonsense": {"fix": [(r"^([A-Z])said", r"\1 said")], "drop": r"^a b c d e|^A B C D E", "names": {"THE CUMMERBUND. An Indian Poem": "The Cummerbund: An Indian Poem"}},
     "devils_dictionary": {"drop": r"^(AFRICAN|PICKANINNY|MINSTREL)\b"},
     "four_million": {"skip": r"TOBIN’S PALM"}, # Its joke rests on a slur, said seven times.
     "weary_blues": {"after": poems},

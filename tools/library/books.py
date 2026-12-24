@@ -120,6 +120,11 @@ class Book:
             if chapter["title"].split(".")[0] == before["title"] and all(p.startswith("![") for p in before["paragraphs"]): # The same heading twice.
                 chapter["paragraphs"] = before["paragraphs"] + chapter["paragraphs"]
                 before["paragraphs"] = []
+        for chapter in chapters[-1:]: # The publisher's notices after the end.
+            for at, text in enumerate(chapter["paragraphs"]):
+                if re.search(self.rule("ends", r"^_?(THE END|The End)[._]*$"), text):
+                    chapter["paragraphs"] = chapter["paragraphs"][:at]
+                    break
         for chapter in chapters:
             chapter["paragraphs"] = self.tidy(chapter["paragraphs"])
             if self.rule("cards"):
@@ -303,6 +308,8 @@ class Book:
                 text = re.sub(r"\[Illustration[^\]]*\]", "", text)
                 text = re.sub(r" +$", "", text, flags=re.M).strip("\n")
                 text = re.sub(r"\s*\[Page \d+\.?\]", "", text)
+                if "|" not in text and "---" not in text:
+                    text = text.replace("--", "—")
                 if "|" not in text and "\t" not in text:
                     text = re.sub(r"(?<=\S)  +(?=\S)", " ", text)
                 if "\n" not in text:
