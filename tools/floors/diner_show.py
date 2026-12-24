@@ -143,7 +143,7 @@ q = [lathe([[.15, 0], [.14, .05], [.05, .09]], 0, 0, 0, "#cfcabb r0.9", 14), cyl
      lathe([[.03, 0], [.075, .015], [.078, .025], [.03, .075], [0, .085]], 0, 1.17, 0, CHERRY, 14), lathe([[0, 0], [.05, .004], [.045, .03]], 0, 1.145, 0, "#ffdf9c r0.4 g1.8", 12)]
 for side in (-1, 1): q += [b(.05, .02, .09, side * .06, 1.09, 0, STEEL, r=.006), b(.012, .09, .09, side * .062, 1.02, 0, STEEL)]
 add("post", q, "_post", lods=True)
-wprops("diner_show", kinds)
+wprops(apart=True, name="diner_show", props=kinds)
 
 COLUMNS, ROWS = (-19.3, -16.1, -12.9, -9.7, -6.5), (-2.7, 6.4)
 WATCHING = (4, 6, 9, 10) # Spaces with a speaker on the window already
