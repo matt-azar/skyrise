@@ -23,6 +23,7 @@ BED, SUMP, WET = .95, 2.0, -.35          # Canal bed, how far the sump lies lowe
 HIGH = 4.45
 BRICK, VAULT, STONE, FLAGS, DRY, ROCK = "deep_brick", "deep_vault", "deep_ashlar", "deep_flags", "deep_dry", "deep_rock"
 FLAME = "#ffcb94"
+GLOW = 1.9                               # Dark brick and stone soak up most of a lamp's light.
 rooms, walls, props, lights, wells, flights, rails = [], [], [], [], [], [], []
 lamps, waters, solids, circles = [], [], [], []
 
@@ -93,7 +94,7 @@ def lamp(id, x, z, yaw=None, y=1.95, e=.8, r=9, storey=1, kind=None, c=FLAME):
     else:
         put(f"lamp_{id}", kind or "deep_lamp_wall", x, z, yaw, y, storey)
         a = math.radians(yaw); lx, lz = x + math.sin(a) * .42, z + math.cos(a) * .42
-    lights.append(on(storey, Lt(f"light_{id}", lx, lz, y + .12, (.1, .1), e * 1.15, r, c, panel=False))[0])
+    lights.append(on(storey, Lt(f"light_{id}", lx, lz, y + .12, (.1, .1), e * GLOW, r, c, panel=False))[0])
     lamps.append([rn(lx), rn(y + .1 + (0 if storey else -4)), rn(lz), rn(e)])
 
 
@@ -236,14 +237,14 @@ lamp("quay_a", -5.4, 4.6, None, 2.9, .7); lamp("quay_b", 5.4, 4.6, None, 2.9, .7
 for i, (x, z, y, e) in enumerate([(-36, -10, 4.4, 1.1), (-26, -10, 4.4, 1.1), (-36, 0, 4.4, 1.0), (-26, 0, 4.4, 1.0)]): lamp(f"pump{i}", x, z, None, y, e, 13)
 lamp("pump_low", -22.16, -4, -90, 2.1, .6); lamp("link_s", -31.25, 6.8, None, 2.0, .3, 5); lamp("link_n", -26.5, -17, None, 2.0, .3, 5)
 for i, x in enumerate([-12, 0, 14.5]): lamp(f"passage{i}", x, -9.36, 180, 1.75, .42, 7)
-lamp("store", -12, -15.4, None, 2.1, .55, 7); lamp("stairwell", -8.84, -14, 90, 2.0, .6); lamp("fallen", 3.16, -15.4, 90, 2.0, .5, 8)
+lamp("store", -12, -15.4, None, 2.1, .55, 7); lamp("stairwell", -8.84, -14, 90, 2.0, .6); lamp("fallen", 3.16, -15.4, 90, 2.0, .5, 8); lamp("fallen_b", 14, -15.6, None, 2.2, .45, 9)
 for i, z in enumerate([-15.5, -4.5]): lamp(f"cis_w{i}", 20.66, z, 90, 2.1, .7, 11)
 for i, x in enumerate([26.5, 49]): lamp(f"cis_n{i}", x, -25.84, 0, 2.1, .7, 11)
 for i, z in enumerate([-17.5, -4]): lamp(f"cis_e{i}", 52.34, z, -90, 2.1, .7, 11)
 for i, x in enumerate([28, 47.5]): lamp(f"cis_s{i}", x, 4.24, 180, 2.1, .7, 11)
 for i, (c, r) in enumerate([(1, 4), (4, 1), (2, 2), (5, 4)]): lamp(f"col{i}", cols[c], rows_[r] + .42, 0, 1.6, .75, 11)
 lamp("far_a", 36.4, -27.9, None, 2.4, .6); lamp("far_b", 43, -27.9, None, 2.4, .6)
-lamp("porch", -9.4, 18.24, 180, 1.95, .55, 7); lamp("lodge_a", -9.2, 22.6, None, 2.05, .6, 8); lamp("lodge_b", -2.6, 23, None, 2.05, .6, 8)
+lamp("porch", -9.4, 18.24, 180, 1.95, .55, 7); lamp("porch_b", .1, 18.24, 180, 1.95, .5, 7); lamp("lodge_a", -9.2, 22.6, None, 2.05, .6, 8); lamp("lodge_b", -2.6, 23, None, 2.05, .6, 8)
 lamp("boat_a", 5.6, 21.5, None, 2.5, .7); lamp("boat_b", 16, 21.5, None, 2.5, .7)
 lamp("patching", 17.4, 27.84, 180, 1.95, .7, 7); lamp("lock_a", 28.84, 19.6, -90, 1.95, .7); lamp("incline", 47.84, 19.5, -90, .9, .5, 7)
 lamp("sump_a", 30, 33.84, 180, -.1, .7, 11); lamp("sump_b", 47.84, 28, -90, -.1, .7, 10); lamp("cove", 34.16, 20.5, 90, .2, .9, 8); lamp("sump_c", 27, 23.76, 0, .1, .8, 9); lamp("sump_d", 22.16, 28, 90, -.2, .7, 9)
@@ -310,12 +311,13 @@ put("last_shaft", "deep_shaft", 0, 0, 0, 0, 0)
 for i, (x, z, yaw) in enumerate([(-3, 4.6, 180), (9, 4.6, 180), (-10.4, -3, 90), (10.4, -4, -90), (0, -8.0, 0)]): lamp(f"old{i}", x, z, yaw, 1.7, .5, 7, 0)
 for i, (x, z, yaw) in enumerate([(-10, 5.8, 0), (8, 8.5, 180), (-14.5, -1, 90), (14.5, 1, -90), (0, -11.7, 0), (12, -11.7, 0)]): lamp(f"second{i}", x, z, yaw, 1.7, .5, 7, 0)
 for i, (x, z, yaw) in enumerate([(-14, 9.5, 0), (2, 9.5, 0), (14, 9.5, 0), (-19.4, 2, 90), (19.4, 3, -90), (-10, -14.4, 0), (10, -14.4, 0)]): lamp(f"third{i}", x, z, yaw, 1.7, .5, 7, 0)
-lamp("foot", 2.84, -16.2, -90, 1.7, .5, 7, 0); lamp("dig_a", -33.5, -1.5, None, 2.3, .8, 9, 0); lamp("dig_b", -28.5, 3.4, None, 2.3, .5, 7, 0); lamp("dig_c", -39, -6, None, 2.3, .5, 7, 0)
+lamp("foot", 2.84, -16.2, -90, 1.7, .5, 7, 0); lamp("dig_a", -33.5, -1.5, None, 2.3, .8, 9, 0); lamp("dig_b", -28.5, 3.4, None, 2.3, .5, 7, 0); lamp("dig_c", -39, -6, None, 2.3, .5, 7, 0); lamp("finds", -27.6, -7.2, None, 2.1, .7, 7, 0)
 for i, z in enumerate([10, 23.5]): lamp(f"low{i}", -37.84, z, 90, 1.6, .4, 6, 0)
-lamp("piles_a", -27.6, 15.4, None, 1.9, .7, 9, 0); lamp("piles_b", -21.5, 11, None, 1.9, .4, 6, 0); lamp("piles_c", -22.9, 21.72, 180, 1.6, .5, 6, 0); lamp("foot2", -33, 27.2, 0, 1.6, .45, 7, 0)
+lamp("piles_a", -27.6, 15.4, None, 1.9, .7, 9, 0); lamp("piles_b", -21.5, 11, None, 1.9, .4, 6, 0); lamp("piles_c", -22.9, 21.72, 180, 1.6, .5, 6, 0); lamp("piles_d", -32.2, 17.6, None, 1.9, .5, 8, 0); lamp("foot2", -33, 27.2, 0, 1.6, .45, 7, 0)
 lamp("last", 19.8, 18.6, -90, 1.6, .55, 7, 0); lamp("glass", 21, 2.8, 180, 1.6, .25, 5, 0)
-lamp("last_down", -2.2, 17.2, 90, DEEP + 1.9, .6, 8, 0)
-for i, x in enumerate((-1.5, 1.5)): lamp(f"chamber{i}", x, 1.56, 0, DEEP + 1.8, .75, 13, 0)
+lamp("last_way", 8, 16.0, 0, -.8, .5, 7, 0); lamp("last_down", -2.2, 17.2, 90, DEEP + 1.9, .8, 13, 0)
+for i, x in enumerate((-1.5, 1.5)): lamp(f"chamber{i}", x, 1.56, 0, DEEP + 1.8, .75, 18, 0)
+for i, x in enumerate((-13, 13)): lights.append(on(0, Lt(f"light_harbor{i}", x, -11.5, DEEP + 2.4, (.1, .1), .7, 13, "#6fb3ac", panel=False))[0])  # From the windows under the water.
 
 # ---- What stands in it all
 import basement_deep_things
