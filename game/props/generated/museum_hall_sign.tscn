@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/museum/hall/sign.gd" id="ext_1"]
+
+[node name="MuseumHallSign" type="StaticBody3D" unique_id=1506646914]
+script = ExtResource("ext_1")
