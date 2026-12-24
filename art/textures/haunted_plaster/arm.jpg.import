@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcsob3djkh488"
-path="res://.godot/imported/arm.jpg-49c1ed80e07e536f6111591b88932b8c.ctex"
+path.s3tc="res://.godot/imported/arm.jpg-49c1ed80e07e536f6111591b88932b8c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_plaster/arm.jpg"
-dest_files=["res://.godot/imported/arm.jpg-49c1ed80e07e536f6111591b88932b8c.ctex"]
+dest_files=["res://.godot/imported/arm.jpg-49c1ed80e07e536f6111591b88932b8c.s3tc.ctex"]
 
 [params]
 

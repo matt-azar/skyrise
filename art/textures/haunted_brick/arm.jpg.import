@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6efujounh8eq"
-path="res://.godot/imported/arm.jpg-11f8d258d87582d99b787f6a029fa363.ctex"
+path.s3tc="res://.godot/imported/arm.jpg-11f8d258d87582d99b787f6a029fa363.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_brick/arm.jpg"
-dest_files=["res://.godot/imported/arm.jpg-11f8d258d87582d99b787f6a029fa363.ctex"]
+dest_files=["res://.godot/imported/arm.jpg-11f8d258d87582d99b787f6a029fa363.s3tc.ctex"]
 
 [params]
 

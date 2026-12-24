@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://o7lwwhkh5was"
-path="res://.godot/imported/old_bed_frame_nor_gl_1k.jpg-e07fdfa2be82a36907a303040495f57e.ctex"
+path.s3tc="res://.godot/imported/old_bed_frame_nor_gl_1k.jpg-e07fdfa2be82a36907a303040495f57e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/old_bed_frame/textures/old_bed_frame_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/old_bed_frame_nor_gl_1k.jpg-e07fdfa2be82a36907a303040495f57e.ctex"]
+dest_files=["res://.godot/imported/old_bed_frame_nor_gl_1k.jpg-e07fdfa2be82a36907a303040495f57e.s3tc.ctex"]
 
 [params]
 
