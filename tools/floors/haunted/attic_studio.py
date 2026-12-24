@@ -182,7 +182,7 @@ PROPS = {
     K + "pedestal": prop(pedestal()),
     K + "reflector": prop(reflector()),
     K + "shelf": prop(shelf()),
-    K + "chair": prop([hit(0.5, 0.46, 0.56, 0, 0, 0)], [model("SchoolChair_01", 0, 0, 0, 0)], seats=[{"at": [0, 0.46, 0.04], "size": [0.5, 0.95, 0.56]}]),
+    K + "chair": prop([hit(0.5, 0.46, 0.56, 0, 0, 0)], [model("dining_chair_02")], seats=[{"at": [0, 0.46, 0.04], "size": [0.5, 0.95, 0.56]}]),
 }
 
 

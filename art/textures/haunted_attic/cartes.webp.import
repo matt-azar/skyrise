@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4sitb47wu5w8"
-path="res://.godot/imported/cartes.webp-2c975c0558158fafe661da73a65e57c2.ctex"
+path.s3tc="res://.godot/imported/cartes.webp-2c975c0558158fafe661da73a65e57c2.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_attic/cartes.webp"
-dest_files=["res://.godot/imported/cartes.webp-2c975c0558158fafe661da73a65e57c2.ctex"]
+dest_files=["res://.godot/imported/cartes.webp-2c975c0558158fafe661da73a65e57c2.s3tc.ctex"]
 
 [params]
 

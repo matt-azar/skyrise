@@ -93,7 +93,7 @@ func _begin() -> void:
 	_patience = 0.0
 	_cap.hide()
 	_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	create_tween().tween_property(_glass, ^"shader_parameter/awake", 1.0, 0.5).from(0.0)
+	create_tween().tween_method(func(value: float) -> void: _glass.set_shader_parameter(&"awake", value), 0.0, 1.0, 0.5)
 	sound("haunted_attic_cap", LENS, -12.0)
 	_aim()
 	set_process(true)

@@ -12,6 +12,9 @@ const TINT := Color("f0dcb6")
 
 ## A picture of what a lens at `eye` sees now, or null without a screen.
 static func take(host: Node, eye: Transform3D, field := 62.0) -> Image:
+	if DisplayServer.get_name() == "headless":
+		await host.get_tree().process_frame
+		return null
 	var plate := SubViewport.new()
 	plate.size = SHOT
 	plate.render_target_update_mode = SubViewport.UPDATE_ALWAYS
@@ -45,8 +48,8 @@ static func _expose(shot: Image) -> void:
 
 
 ## Puts somebody pale where a lens will catch them. Free it after the picture.
-static func stranger(from: Node3D, eye: Transform3D, who: String) -> HauntedGhost:
-	var space := from.get_world_3d().direct_space_state
+static func stranger(room: Node3D, eye: Transform3D, who: String) -> HauntedGhost:
+	var space := room.get_world_3d().direct_space_state
 	var ahead := -eye.basis.z
 	ahead.y = 0.0
 	ahead = ahead.normalized()
@@ -58,8 +61,8 @@ static func stranger(from: Node3D, eye: Transform3D, who: String) -> HauntedGhos
 		var ground := space.intersect_ray(PhysicsRayQueryParameters3D.create(spot, spot + Vector3.DOWN * 2.6, 1))
 		if ground.is_empty():
 			continue
-		var floors := FloorManager.containing(from)
-		var ghost := HauntedGhost.add_to(floors.floor_root if floors != null else from.get_tree().root, who)
+		var floors := FloorManager.containing(room)
+		var ghost := HauntedGhost.add_to(floors.floor_root if floors != null else room, who)
 		ghost.global_position = ground.position
 		ghost.global_rotation.y = atan2(-way.x, -way.z)
 		only_on_film(ghost)

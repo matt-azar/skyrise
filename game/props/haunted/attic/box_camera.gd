@@ -75,7 +75,7 @@ static func snap(held: Held, by: Player) -> void:
 	if house != null and (alone >= 2 or randf() < 0.3):
 		var known: Array = (HauntedHouse.data().spirits as Dictionary).keys().filter(func(id: String) -> bool: return not house.is_rested(id))
 		known.append("stranger")
-		company = HauntedFilm.stranger(by, eye, String(known.pick_random()))
+		company = HauntedFilm.stranger(room, eye, String(known.pick_random()))
 	room.memory["alone"] = 0 if company != null else alone + 1
 	var place := house.player_place() if house != null else ""
 	var shot: Image = await HauntedFilm.take(room, eye)

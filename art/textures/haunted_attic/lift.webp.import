@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvosfuiufd2fi"
-path="res://.godot/imported/lift.webp-383015cf07e1c487967b537ab0335439.ctex"
+path.s3tc="res://.godot/imported/lift.webp-383015cf07e1c487967b537ab0335439.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_attic/lift.webp"
-dest_files=["res://.godot/imported/lift.webp-383015cf07e1c487967b537ab0335439.ctex"]
+dest_files=["res://.godot/imported/lift.webp-383015cf07e1c487967b537ab0335439.s3tc.ctex"]
 
 [params]
 

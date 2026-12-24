@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://fujhg44x7jpg"
-path="res://.godot/imported/changed.webp-51a997c7b5edc4fdf74e98ba3ba1c525.ctex"
+path.s3tc="res://.godot/imported/changed.webp-51a997c7b5edc4fdf74e98ba3ba1c525.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_attic/changed.webp"
-dest_files=["res://.godot/imported/changed.webp-51a997c7b5edc4fdf74e98ba3ba1c525.ctex"]
+dest_files=["res://.godot/imported/changed.webp-51a997c7b5edc4fdf74e98ba3ba1c525.s3tc.ctex"]
 
 [params]
 
