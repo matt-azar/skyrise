@@ -207,7 +207,7 @@ func test_jazz_front_everything_answers() -> void:
 			continue
 		player.place(prop.global_position + prop.global_basis.z * 1.0 + Vector3.UP * 0.02 if prop is Node3D else Vector3.ZERO)
 		for node: Node in prop.find_children("*", "Interactable", true, false):
-			if node is ActivityStation or node.is_in_group(&"seat") or not is_instance_valid(node):
+			if node is ActivityStation or node is Seat or not is_instance_valid(node):
 				continue
 			for i: int in PRESSES:
 				if is_instance_valid(node) and (node as Interactable).collision_layer != 0:
@@ -236,7 +236,7 @@ func test_jazz_front_small_stations() -> void:
 	var page := await enter("FrontCrossword") as LullFrontCrossword
 	await stand(-13.1, 2.05)
 	station = await start(page)
-	var before := page.letters.size()
+	page.letters.clear() # What Dolly had filled in.
 	for letter: String in ["l", "u"]:
 		var event := InputEventKey.new()
 		event.keycode = OS.find_keycode_from_string(letter.to_upper())
@@ -245,9 +245,9 @@ func test_jazz_front_small_stations() -> void:
 		Input.parse_input_event(event)
 		Input.flush_buffered_events()
 		await get_tree().process_frame
-	equal(page.letters.size(), before + 2, "letters written")
+	equal(page.letters.size(), 2, "letters written")
 	again(page)
-	equal(page.letters.size(), before + 2, "letters after a save")
+	equal(page.letters.size(), 2, "letters after a save")
 	station.leave()
 	var mirror := await enter("FrontMirror") as LullFrontHatMirror
 	await stand(-6.55, 2.4)
