@@ -137,8 +137,8 @@ func _sit() -> void:
 	_murmur.play()
 	_gloom.visible = true
 	set_process(true)
+	answers.resize(at)
 	if at == 0:
-		answers.clear()
 		_keep_record(false)
 	_go_on(_turn, at == 0)
 
@@ -147,6 +147,8 @@ func _stand() -> void:
 	if _ends:
 		return
 	_turn += 1
+	if not _voice.is_inside_tree(): # The whole floor is going.
+		return
 	_put_away()
 	_voice.quiet()
 	var mantle := RomeCapitol.other(self, "CapitolMantle") as RomeCapitolMantle
@@ -398,6 +400,8 @@ func _put(i: int, stage: int) -> void:
 	var place := _place(i, stage)
 	var where := Vector3(place[1], place[2], place[3]) - HERE
 	_stage[i] = stage
+	if place[0] == "lie":
+		where.y += 0.05 # Over the cushion.
 	_cloaks[i].mesh = _shapes[place[0]]
 	_cloaks[i].position = where
 	if place[0] in ["lie", "sit"]:
@@ -458,9 +462,9 @@ func _draw(id: String) -> void:
 ## Up in front of the eyes on the left, or low in the hand.
 func _hold_paper(close: bool, seconds: float) -> void:
 	var half := tan(deg_to_rad(Settings.field_of_view) / 2.0)
-	var away := PAPER.y * 0.54 / half
-	var pose := Transform3D(Basis.IDENTITY, Vector3(-half * away * 1.1, 0, -away)) if close \
-			else Transform3D(Basis.from_euler(Vector3(deg_to_rad(-38), deg_to_rad(12), deg_to_rad(4))), Vector3(-0.2, -0.33, -0.6))
+	var away := PAPER.y * 0.6 / half
+	var pose := Transform3D(Basis.IDENTITY, Vector3(-half * away * 1.15, 0, -away)) if close \
+			else Transform3D(Basis.from_euler(Vector3(deg_to_rad(-38), deg_to_rad(12), deg_to_rad(4))), Vector3(-0.39, -0.3, -0.6))
 	var from := _paper.transform
 	var move := create_tween().set_trans(Tween.TRANS_SINE)
 	move.tween_method(func(done: float) -> void: _paper.transform = from.interpolate_with(pose, done), 0.0, 1.0, seconds)

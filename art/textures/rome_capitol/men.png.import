@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3cvdg5crrk7o"
-path="res://.godot/imported/men.png-8684e91298655b7dc7fdfae765765ddf.ctex"
+path.s3tc="res://.godot/imported/men.png-8684e91298655b7dc7fdfae765765ddf.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/rome_capitol/men.png"
-dest_files=["res://.godot/imported/men.png-8684e91298655b7dc7fdfae765765ddf.ctex"]
+dest_files=["res://.godot/imported/men.png-8684e91298655b7dc7fdfae765765ddf.s3tc.ctex"]
 
 [params]
 

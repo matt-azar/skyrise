@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://owndjja7ks08"
-path="res://.godot/imported/portent_lion.png-5baa88d837f4f385d672340d42c2a58d.ctex"
+path.s3tc="res://.godot/imported/portent_lion.png-5baa88d837f4f385d672340d42c2a58d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/rome_capitol/portent_lion.png"
-dest_files=["res://.godot/imported/portent_lion.png-5baa88d837f4f385d672340d42c2a58d.ctex"]
+dest_files=["res://.godot/imported/portent_lion.png-5baa88d837f4f385d672340d42c2a58d.s3tc.ctex"]
 
 [params]
 

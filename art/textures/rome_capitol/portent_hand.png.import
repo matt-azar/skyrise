@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://yaurc2lrxtf0"
-path="res://.godot/imported/portent_hand.png-dcc913ea700a0b9be878a8f7052a79a5.ctex"
+path.s3tc="res://.godot/imported/portent_hand.png-dcc913ea700a0b9be878a8f7052a79a5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/rome_capitol/portent_hand.png"
-dest_files=["res://.godot/imported/portent_hand.png-dcc913ea700a0b9be878a8f7052a79a5.ctex"]
+dest_files=["res://.godot/imported/portent_hand.png-dcc913ea700a0b9be878a8f7052a79a5.s3tc.ctex"]
 
 [params]
 

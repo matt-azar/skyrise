@@ -15,12 +15,25 @@ static func other(from: Node, id: String) -> Node:
 	return from.get_parent().get_node_or_null(NodePath(id)) if from.get_parent() != null else null
 
 
+## Lets something be used, or takes it out of the way: a thing that is only disabled would
+## still hide what is behind it.
+static func allow(thing: Interactable, on: bool) -> void:
+	thing.enabled = on
+	thing.collision_layer = Interactable.LAYER if on else 0
+
+
 ## Several meshes as one, with a surface for each material. Each is [mesh, where it goes].
 static func joined(parts: Array) -> ArrayMesh:
 	var tools: Dictionary[Material, SurfaceTool] = {}
 	for part: Array in parts:
 		var mesh: Mesh = part[0]
 		var material := mesh.surface_get_material(0)
+		if mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX] == null:
+			# Shapes come without an index, and mixed with others they would be left out.
+			var indexed := SurfaceTool.new()
+			indexed.create_from(mesh, 0)
+			indexed.index()
+			mesh = indexed.commit()
 		if not tools.has(material):
 			tools[material] = SurfaceTool.new()
 		tools[material].append_from(mesh, 0, part[1])
@@ -75,6 +88,18 @@ static func cloth(id: String) -> Mesh:
 	var scene := (load("res://art/models/rome_capitol_%s/rome_capitol_%s.glb" % [id, id]) as PackedScene).instantiate()
 	var mesh := (scene.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
 	scene.free()
+	return dyed(mesh)
+
+
+## The colors of the draped cloth are in its points, which the importer doesn't use.
+static func dyed(from: Mesh, tint := Color.WHITE) -> Mesh:
+	var mesh := from.duplicate() as Mesh
+	var wool := StandardMaterial3D.new()
+	wool.vertex_color_use_as_albedo = true
+	wool.albedo_color = tint
+	wool.roughness = 0.9
+	wool.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mesh.surface_set_material(0, wool)
 	return mesh
 
 
@@ -83,9 +108,9 @@ static func saw(from: Node3D, id: String, voice: Voice = null) -> void:
 	var rome := Rome.of(from)
 	if rome == null:
 		return
-	var seen: Dictionary = rome.memory.get_or_add(SEEN, {})
-	var first := not seen.has(id)
-	seen[id] = true
+	var met: Dictionary = rome.memory.get_or_add(SEEN, {})
+	var first := not met.has(id)
+	met[id] = true
 	if first:
 		rome.tell(&"portent", {"id": id})
 	if voice != null and not voice.is_speaking():

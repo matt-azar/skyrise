@@ -55,7 +55,7 @@ func _come_back() -> void:
 func _show(now: float) -> void:
 	amount = now
 	_material.set_shader_parameter(&"amount", amount)
-	_touch.enabled = amount > 0.0
+	RomeCapitol.allow(_touch, amount > 0.0)
 
 
 func capture() -> Dictionary:

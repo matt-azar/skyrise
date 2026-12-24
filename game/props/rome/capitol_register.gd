@@ -5,7 +5,7 @@ extends RomeCapitolBook
 ## Senate rises. Space hears how the last line was said there.
 
 const FILE := "res://data/julius_caesar/capitol_register.json"
-const NIGHTS_SHOWN := 5
+const NIGHTS_SHOWN := 4
 
 var heard := 0
 
@@ -48,7 +48,8 @@ func hear() -> void:
 
 func _finish() -> void:
 	super()
-	_voice.quiet()
+	if _voice.is_inside_tree(): # Not when the whole floor is going.
+		_voice.quiet()
 
 
 func _on_news(what: StringName, _about: Dictionary) -> void:

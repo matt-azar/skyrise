@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dut8ijwq4eht3"
-path="res://.godot/imported/portent_men.png-338f846cf8efe645cc8ce9fbe19f7b4f.ctex"
+path.s3tc="res://.godot/imported/portent_men.png-338f846cf8efe645cc8ce9fbe19f7b4f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/rome_capitol/portent_men.png"
-dest_files=["res://.godot/imported/portent_men.png-338f846cf8efe645cc8ce9fbe19f7b4f.ctex"]
+dest_files=["res://.godot/imported/portent_men.png-338f846cf8efe645cc8ce9fbe19f7b4f.s3tc.ctex"]
 
 [params]
 

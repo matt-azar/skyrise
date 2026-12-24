@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bg775nrc32ogg"
-path="res://.godot/imported/portent_owl.png-0d63e71caf30ba1922ebb2777b4dfe0b.ctex"
+path.s3tc="res://.godot/imported/portent_owl.png-0d63e71caf30ba1922ebb2777b4dfe0b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/rome_capitol/portent_owl.png"
-dest_files=["res://.godot/imported/portent_owl.png-0d63e71caf30ba1922ebb2777b4dfe0b.ctex"]
+dest_files=["res://.godot/imported/portent_owl.png-0d63e71caf30ba1922ebb2777b4dfe0b.s3tc.ctex"]
 
 [params]
 

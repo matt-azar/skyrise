@@ -86,10 +86,10 @@ func _angle(leaf: int) -> float:
 
 
 func _enable() -> void:
-	_push.enabled = not is_open
-	_pull.enabled = is_open
-	(get_node(^"Shut-1") as Interactable).enabled = is_open
-	(get_node(^"Shut1") as Interactable).enabled = is_open
+	RomeCapitol.allow(_push, not is_open)
+	RomeCapitol.allow(_pull, is_open)
+	RomeCapitol.allow(get_node(^"Shut-1") as Interactable, is_open)
+	RomeCapitol.allow(get_node(^"Shut1") as Interactable, is_open)
 
 
 func _show() -> void:

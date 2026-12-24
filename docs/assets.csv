@@ -1804,3 +1804,4 @@ data/julius_caesar/play.json,"Julius Caesar, cut into scenes by tools/rome/play.
 art/models/rome_capitol_*/,"Empty cloaks and Caesar's mantle made by tools/rome/capitol_cloth.py",Made for Skyrise,Skyrise,Own work
 art/textures/rome_capitol/,"Floor medallion, lantern figures and drawings of portents made by tools/rome/capitol_pictures.py",Made for Skyrise,Skyrise,Own work
 art/sounds/*rome_capitol_*.ogg,"Sounds of the Capitol made by tools/audio/rome_capitol.py",Made for Skyrise,Skyrise,Own work
+art/voices/rome_capitol*/,Made by tools/audio/voices.py,Made for Skyrise,Skyrise,Own work

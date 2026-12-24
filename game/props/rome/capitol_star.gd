@@ -22,7 +22,8 @@ func _ready() -> void:
 	_station.began.connect(_begin)
 	_station.finished.connect(func() -> void:
 		set_process(false)
-		_voice.quiet())
+		if _voice.is_inside_tree(): # Not when the whole floor is going.
+			_voice.quiet())
 	_voice = Voice.add_to(self, Vector3(0.4, 1.5, 0.4))
 	remember()
 	set_process(false)

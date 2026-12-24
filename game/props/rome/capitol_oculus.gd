@@ -63,14 +63,11 @@ func _ready() -> void:
 	add_child(_light)
 	_make_rain()
 	_patter = loop("loop_rome_capitol_rain", Vector3(0, FLOOR, 0), -14.0, 12.0)
+	var rome := Rome.of(self)
+	if rome != null:
+		rome.weather_changed.connect(_on_weather)
 	remember()
 	_show(is_open)
-
-
-func _enter_tree() -> void:
-	var rome := Rome.of(self)
-	if rome != null and not rome.weather_changed.is_connected(_on_weather):
-		rome.weather_changed.connect(_on_weather)
 
 
 func swing(open: bool) -> void:

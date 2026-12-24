@@ -18,7 +18,7 @@ var _tween: Tween
 
 func _ready() -> void:
 	_lid = pivot(Vector3(0, 0.36, -0.15))
-	var top: Array[Vector2] = [Vector2(0.156, 0), Vector2(0.158, 0.035), Vector2(0.14, 0.05), Vector2(0.03, 0.055), Vector2(0.03, 0.075), Vector2(0, 0.08)]
+	var top: Array[Vector2] = [Vector2(0, 0.004), Vector2(0.15, 0.004), Vector2(0.156, 0), Vector2(0.158, 0.035), Vector2(0.14, 0.05), Vector2(0.03, 0.055), Vector2(0.03, 0.075), Vector2(0, 0.08)]
 	lathe(top, Vector3(0, 0, 0.15), "#5a3a22 r0.75", _lid)
 	cylinder(0.135, 0.006, Vector3(0, 0.355, 0), "#241811 r1")
 	var rolls: Array = []
@@ -27,10 +27,11 @@ func _ready() -> void:
 		var at := Vector3(cos(way), 0, sin(way)) * (0.078 if i < 6 else 0.0) + Vector3(0, 0.25, 0)
 		rolls.append([Blocks.cylinder_mesh(Vector3(0.06, 0.25 + 0.012 * (i % 3), 0.06), ["#d9c79c r0.95", "#cdb888 r0.95"][i % 2]), Transform3D(Basis.IDENTITY, at)])
 	part(RomeCapitol.joined(rolls), Vector3.ZERO)
-	handle("Open the scroll case", Vector3(0.34, 0.2, 0.34), Vector3(0, 0.33, 0), func(_player: Player) -> void: _swing(not is_open)).name = "Lid"
+	handle("Open the scroll case", Vector3(0.34, 0.2, 0.34), Vector3(0, 0.33, 0), func(_player: Player) -> void: _swing(true)).name = "Lid"
+	handle("Close the scroll case", Vector3(0.34, 0.34, 0.1), Vector3(0, 0.52, -0.2), func(_player: Player) -> void: _swing(false)).name = "Shut"
 	if holds == "dagger":
-		_dagger = part(RomeCapitol.dagger(), Vector3(0.02, 0.4, 0.02))
-		_dagger.rotation_degrees = Vector3(0, 30, 9)
+		_dagger = part(RomeCapitol.dagger(), Vector3(0.05, 0.47, 0.03))
+		_dagger.rotation_degrees = Vector3(16, 30, 14)
 		_take = handle("Take the dagger", Vector3(0.2, 0.24, 0.2), Vector3(0.02, 0.5, 0.02), func(player: Player) -> void:
 			taken = true
 			_show()
@@ -62,11 +63,12 @@ func _show(at_once := true) -> void:
 		_lid.rotation.x = deg_to_rad(-108.0) if is_open else 0.0
 	if _dagger != null:
 		_dagger.visible = is_open and not taken
-		_take.enabled = is_open and not taken
+		RomeCapitol.allow(_take, is_open and not taken)
 	if _scroll != null:
 		_scroll.visible = is_open
-		_scroll.enabled = is_open
-	(get_node(^"Lid") as Interactable).prompt = "Close the scroll case" if is_open else "Open the scroll case"
+		RomeCapitol.allow(_scroll, is_open)
+	RomeCapitol.allow(get_node(^"Lid") as Interactable, not is_open)
+	RomeCapitol.allow(get_node(^"Shut") as Interactable, is_open)
 
 
 func capture() -> Dictionary:

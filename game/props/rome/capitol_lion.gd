@@ -37,7 +37,7 @@ func _ready() -> void:
 	_fire.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_fire.albedo_color = Color.BLACK
 	for side: float in [-1.0, 1.0]:
-		var eye := part(Shapes.sphere(Vector3.ONE * 0.016, _fire, 8), Vector3(0.036 * side, 0.262, 0.062), _head)
+		var eye := part(Shapes.sphere(Vector3.ONE * 0.016, _fire, 8), Vector3(0.037 * side, 0.302, 0.041), _head)
 		_eyes.append(eye)
 	_gaze = handle("Meet its eye", Vector3(0.6, 0.6, 0.24), Vector3.ZERO, _meet)
 	_voice = Voice.add_to(self)
@@ -51,7 +51,7 @@ func _ready() -> void:
 
 
 func _meet(_player: Player) -> void:
-	_gaze.enabled = false
+	RomeCapitol.allow(_gaze, false)
 	met += 1
 	_glare(1.0, 1.6)
 	RomeCapitol.saw(self, "lion", _voice)
@@ -82,9 +82,9 @@ func _put(now: int) -> void:
 	_wants_to_go = false
 	_fire.albedo_color = Color.BLACK
 	var shield := SHIELDS[place]
-	_head.transform = shield * Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * HEAD), Vector3(0, -0.33, 0.14))
+	_head.transform = shield * Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * HEAD), Vector3(0, -0.27, 0.14))
 	_gaze.position = shield * Vector3(0, 0, 0.16)
-	_gaze.enabled = place < 2 # The third is over the door.
+	RomeCapitol.allow(_gaze, place < 2) # The third is over the door.
 	_voice.position = _gaze.position
 
 

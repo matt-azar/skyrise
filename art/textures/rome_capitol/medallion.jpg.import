@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbubbxkl01mv7"
-path="res://.godot/imported/medallion.jpg-904afbfdf8385dd4baf67bddda211a27.ctex"
+path.s3tc="res://.godot/imported/medallion.jpg-904afbfdf8385dd4baf67bddda211a27.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/rome_capitol/medallion.jpg"
-dest_files=["res://.godot/imported/medallion.jpg-904afbfdf8385dd4baf67bddda211a27.ctex"]
+dest_files=["res://.godot/imported/medallion.jpg-904afbfdf8385dd4baf67bddda211a27.s3tc.ctex"]
 
 [params]
 

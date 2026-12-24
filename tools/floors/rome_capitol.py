@@ -61,11 +61,16 @@ def on_wall(side, u, y, out, w, h, d, mat, **k):
 
 def rosette(side, u, y, size=0.5):
     """A gilded wreath on dark marble."""
-    parts = []
-    for i in range(14):
-        a = i / 14 * math.tau
-        parts.append(on_wall(side, u + math.cos(a) * size * 0.4, y + math.sin(a) * size * 0.4 - 0.05, 0.06, 0.1, 0.1, 0.035, GOLD, r=0.017))
-    return parts
+    def at(turn, far, out):
+        v = u + math.cos(turn) * far
+        x, z = {"n": (v, N + out), "s": (v, S - out), "w": (W + out, v), "e": (E_ - out, v)}[side]
+        return [rn(x), rn(y + math.sin(turn) * far), rn(z)]
+    parts = [tube([at(i / 24 * math.tau, size * f, 0.065) for i in range(25)], 0.011, GOLD, sides=5) for f in (0.4, 0.53)]
+    for i in range(20): # Leaves, two by two, and a boss in the middle
+        x, h, z = at(i / 20 * math.tau, size * (0.43 if i % 2 else 0.37), 0.07)
+        parts.append(sph(*((0.1, 0.075, 0.04) if side in "ns" else (0.04, 0.075, 0.1)), x, h - 0.037, z, GOLD, sides=7))
+    x, h, z = at(0, 0, 0.065)
+    return parts + [sph(*((0.16, 0.16, 0.06) if side in "ns" else (0.06, 0.16, 0.16)), x, h - 0.08, z, GOLD, sides=12)]
 
 
 def panel(side, u, w, low, high, face, frame=MARBLE):
@@ -226,7 +231,7 @@ PROPS["rome_capitol_dais"] = prop([
 PROPS["rome_capitol_pompey"] = prop([
     s(2.3, 1.5, 2.36, 0, 0, 0, MARBLE), b(2.46, 0.16, 2.5, 0, 0, 0, DARK_M, r=0.03), b(2.42, 0.1, 2.46, 0, 0.16, 0, MARBLE, r=0.04), b(2.44, 0.08, 2.48, 0, 1.36, 0, MARBLE, r=0.03), b(2.52, 0.09, 2.54, 0, 1.44, 0, MARBLE, r=0.03),
     b(1.8, 0.74, 0.03, 0, 0.42, 1.18, DARK_M), b(1.92, 0.06, 0.05, 0, 0.36, 1.19, GOLD, r=0.02), b(1.92, 0.06, 0.05, 0, 1.16, 1.19, GOLD, r=0.02), *[b(0.06, 0.8, 0.05, q * 0.93, 0.39, 1.19, GOLD, r=0.02) for q in (-1, 1)], hit(1.4, 3.6, 1.4, 0, 1.5, 0)],
-    models=[{"scene": "res://art/models/rome_standing/rome_standing.glb", "at": [0.06, 1.52, -0.08], "scale": 2.0}])
+    models=[{"scene": "res://art/models/rome_standing/rome_standing.glb", "at": [0.06, 1.52, -0.08], "scale": 2.0}], script="rome/capitol_pompey")
 
 
 # --- The chair
@@ -315,10 +320,10 @@ PROPS["rome_capitol_desk"] = prop([
 PROPS["rome_capitol_vote"] = prop([*desk(1.8, 0.8), b(1.0, 0.03, 0.42, 0, 0.8, 0.16, DARKWOOD, r=0.01), *[b(1.0, 0.045, 0.02, 0, 0.8, 0.16 + q * 0.21, DARKWOOD) for q in (-1, 1)], *[b(0.02, 0.045, 0.42, q * 0.5, 0.8, 0.16, DARKWOOD) for q in (-1, 1)],
                                    *[lathe([[0, 0], [0.06, 0], [0.065, 0.015], [0.11, 0.05], [0.125, 0.075], [0.118, 0.075], [0.09, 0.045], [0, 0.03]], q * 0.7, 0.8, 0.12, BRONZE, sides=20) for q in (-1, 1)]], script="rome/capitol_vote")
 PROPS["rome_capitol_lectern"] = prop([b(0.5, 0.1, 0.44, 0, 0, 0, MARBLE, r=0.02), lathe([[0.12, 0], [0.1, 0.06], [0.065, 0.12], [0.06, 0.6], [0.09, 0.7], [0.14, 0.78], [0, 0.78]], 0, 0.1, 0, BRONZE, sides=18), b(0.66, 0.035, 0.5, 0, 0.92, 0.0, DARKWOOD, turn=[24, 0, 0], r=0.01),
-                                      b(0.66, 0.04, 0.03, 0, 0.83, 0.235, DARKWOOD, turn=[24, 0, 0], r=0.008), hit(0.5, 1.0, 0.44, 0, 0, 0)])
+                                      b(0.66, 0.04, 0.03, 0, 0.83, 0.235, DARKWOOD, turn=[24, 0, 0], r=0.008), hit(0.5, 0.8, 0.44, 0, 0, 0)])
 for _book in ("register", "portents", "record"): # Paper is a scene of its own: a Document is not a solid thing.
     PROPS["rome_capitol_" + _book] = {"scene": f"res://game/props/rome/capitol_{_book}.tscn", "boxes": []}
-PROPS["rome_capitol_rest"] = prop([b(1.66, 1.02, 0.04, 0, 0, 0.02, DARKWOOD, r=0.01), b(1.76, 0.07, 0.08, 0, 1.0, 0.03, WOOD, r=0.015), b(1.76, 0.07, 0.08, 0, -0.05, 0.03, WOOD, r=0.015), *[b(1.56, 0.03, 0.05, 0, y, 0.05, WOOD, r=0.01) for y in (0.42, 0.88)]], script="rome/capitol_rest")
+PROPS["rome_capitol_rest"] = prop([b(1.66, 1.02, 0.17, 0, 0, -0.045, DARKWOOD, r=0.01), b(1.76, 0.07, 0.08, 0, 1.0, 0.03, WOOD, r=0.015), b(1.76, 0.07, 0.08, 0, -0.05, 0.03, WOOD, r=0.015), *[b(1.56, 0.03, 0.05, 0, y, 0.05, WOOD, r=0.01) for y in (0.42, 0.88)]], script="rome/capitol_rest")
 PROPS["rome_capitol_capsa"] = prop([cyl(0.3, 0.36, 0, 0, 0, "#5a3a22 r0.75", solid=True), cyl(0.31, 0.03, 0, 0.02, 0, BRONZE), cyl(0.31, 0.03, 0, 0.3, 0, BRONZE), *[tube([[0.152 * math.cos(a), 0.05, 0.152 * math.sin(a)], [0.152 * math.cos(a), 0.31, 0.152 * math.sin(a)]], 0.008, DARKWOOD, sides=5) for a in (0.4, 2.7, 4.4)]], script="rome/capitol_capsa")
 
 
@@ -328,7 +333,7 @@ PROPS["rome_capitol_lion"] = prop([], script="rome/capitol_lion")
 PROPS["rome_capitol_clock"] = prop([
     s(0.72, 0.5, 0.5, 0, 0, 0.27, DARK_M, r=0.02), b(0.8, 0.06, 0.56, 0, 0.48, 0.29, MARBLE, r=0.02), lathe([[0.2, 0], [0.22, 0.03], [0.21, 0.06], [0.21, 0.62], [0.225, 0.64], [0.225, 0.68], [0.19, 0.68]], 0, 0.54, 0.3, BRONZE, sides=28), cyl(0.38, 0.01, 0, 1.18, 0.3, "#26363c r0.05"), hit(0.5, 0.8, 0.5, 0, 0.5, 0.27),
     b(0.98, 1.3, 0.1, 0, 1.28, 0.06, MARBLE, r=0.02), *[lathe([[0.05, 0], [0.04, 0.05], [0.04, 0.95], [0.055, 1.0], [0.055, 1.05]], q * 0.46, 1.3, 0.13, GOLD_M, sides=14) for q in (-1, 1)], b(1.12, 0.08, 0.26, 0, 2.36, 0.12, MARBLE, r=0.02), prism([[-0.56, 0], [0.56, 0], [0.3, 0.13], [-0.3, 0.13]], 0.2, 0, 2.44, 0.11, MARBLE),
-    tube([[0.3, 2.2, 0.12], [0.34, 1.6, 0.16], [0.12, 1.42, 0.3], [0.05, 1.3, 0.3]], 0.016, BRONZE)], script="rome/capitol_clock")
+    tube([[0.46, 2.36, 0.2], [0.46, 1.44, 0.2], [0.42, 1.38, 0.22], [0.14, 1.36, 0.3], [0.07, 1.33, 0.3], [0.05, 1.24, 0.3]], 0.016, BRONZE)], script="rome/capitol_clock")
 PROPS["rome_capitol_pedestal"] = prop([*plinth(0.42, 0.95, 0.42, DARK_M)])
 PROPS["rome_capitol_hand"] = prop([], script="rome/capitol_hand")
 PROPS["rome_capitol_lantern"] = prop([
@@ -347,7 +352,7 @@ def place():
     props = [q("walls", "walls", 0, 0), q("entablature", "entablature", 0, 0), q("coffers", "coffers", 0, CROSS, 0, SOFFIT), q("paving", "paving", 0, 0),
              *[q(f"column_s{i}", "column", x, -5.65, 180) for i, x in enumerate(SOUTH)], *[q(f"column_n{i}", "column", x, -14.35, 0) for i, x in enumerate(NORTH)],
              q("bank_west", "bank", -BANK_X, BANK_Z, 90), q("bank_east", "bank", BANK_X, BANK_Z, -90), q("dais", "dais", 0, DAIS_FRONT), q("pompey", "pompey", 0, -13.62, 0, DAIS),
-             P("capitol_pompey_name", "rome_letters", 0, -12.415, 0, DAIS + 0.78, text="CN POMPEIVS MAGNVS", height=0.17, material=GOLD, spacing=0.06, depth=0.012, font="serif_bold")]
+             P("capitol_pompey_name", "rome_letters", 0, -12.415, 0, DAIS + 0.78, text="CN POMPEIVS MAGNVS", height=0.135, material=GOLD, spacing=0.06, depth=0.012, font="serif_bold")]
     props += [carve("capitol_frieze_north", 0, N + 0.35, 0, SPRING + 0.37, "SENATVS  POPVLVSQVE  ROMANVS", 0.24, 0, GOLD, depth=0.02), carve("capitol_frieze_south", 0, S - 0.35, 180, SPRING + 0.37, "WHAT  IS  NOW  AMISS", 0.24, 0, GOLD, depth=0.02),
               carve("capitol_petitions", 0, S - 0.62, 180, 3.41, "PETITIONES", 0.2, 0, GOLD, depth=0.015)]
     # Caesar's place
@@ -356,7 +361,7 @@ def place():
     props += [q("oculus", "oculus", 0, CROSS, 0, SOFFIT), q("star", "star", 0, CROSS)]
     # South side: the door, the vote, the clerk, the clock and the daggers
     props += [q("door", "door", 0, S, 180), q("vote", "vote", -3.98, -5.72, 180), q("desk", "desk", 3.98, -6.12, 180), P("capitol_clerk_stool", "rome_stool", 3.98, -5.5, 180),
-              q("record", "record", 3.98, -6.22, 180, 0.803), q("clock", "clock", W, -6.15, 90), q("rest", "rest", E_, -6.15, -90, 1.0),
+              q("record", "record", 3.98, -6.22, 180, 0.803), q("clock", "clock", W, -6.15, 90), q("rest", "rest", E_ - 0.13, -6.15, -90, 1.0),
               P("capitol_desk_lamp", "rome_oil_lamp", 3.28, -6.12, 150, 0.8), P("capitol_vote_lamp", "rome_oil_lamp", -4.72, -5.55, 200, 0.8)]
     # The two books, and the wonders
     props += [q("lectern_west", "lectern", -3.55, -14.3), q("portents", "portents", -3.55, -14.3), q("lectern_east", "lectern", 3.55, -14.3), q("register", "register", 3.55, -14.3),
@@ -367,7 +372,7 @@ def place():
     props += [q("capsa_brutus", "capsa", -4.55, -10.35, 60, row(0), holds="dagger"), q("capsa_cinna", "capsa", 4.6, -14.0, -40, row(0), holds="scroll", text="rome_capitol/cinna"), q("capsa_clerk", "capsa", 5.2, -5.6, 200, 0, holds="scroll", text="rome_capitol/absent"),
               q("litter_west", "litter", -6.15, -13.6, 90, row(1) + 0.46), q("litter_east", "litter", 7.45, -10.6, -90, row(2) + 0.46), q("litter_floor", "litter", 4.4, -5.6, 100, 0)]
     props += [d("order", "order", -5.12, -13.5, 84, row(0) + 0.503), d("seating", "seating", 5.12, -10.9, -97, row(0) + 0.503), d("roll", "roll", 4.6, -6.08, 170, 0.806), d("drains", "drains", 7.48, -13.0, -80, row(2) + 0.503),
-              d("clock_card", "clock", W + 0.02, -5.45, 90, 1.5, standing=True, fixed=True), d("rest_card", "rest", E_ - 0.02, -7.15, -90, 1.5, lying=False, fixed=True), d("vote_card", "vote", -2.72, S - 0.02, 180, 1.45, lying=False, fixed=True)]
+              d("clock_card", "clock", W + 0.07, -5.45, 90, 1.5, standing=True, fixed=True), d("rest_card", "rest", E_ - 0.07, -6.15, -90, 0.72, standing=True, fixed=True), d("vote_card", "vote", -2.95, S - 0.07, 180, 1.45, standing=True, fixed=True)]
     # Torches on the columns and high on the side walls
     lights = []
     flames = [(x, -5.65 - 0.33, 180, 2.35) for x in SOUTH] + [(x, -14.35 + 0.33, 0, 2.9) for x in NORTH] + [(W + 0.1, z, 90, 3.6) for z in (-14.4, -12.1, -9.8)] + [(E_ - 0.1, z, -90, 3.6) for z in (-14.4, -12.1, -9.8)]

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bs1l8o0p74f23"
-path="res://.godot/imported/portent_thunder.png-0d8e733e942a2ebfcd3fe64f5cd99084.ctex"
+path.s3tc="res://.godot/imported/portent_thunder.png-0d8e733e942a2ebfcd3fe64f5cd99084.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/rome_capitol/portent_thunder.png"
-dest_files=["res://.godot/imported/portent_thunder.png-0d8e733e942a2ebfcd3fe64f5cd99084.ctex"]
+dest_files=["res://.godot/imported/portent_thunder.png-0d8e733e942a2ebfcd3fe64f5cd99084.s3tc.ctex"]
 
 [params]
 

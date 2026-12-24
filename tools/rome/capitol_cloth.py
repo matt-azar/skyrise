@@ -35,8 +35,42 @@ FIGURES = {
 statues.FIGURES.update(FIGURES)
 
 
+def crumple(name):
+    """Pulls the fallen mantle's straight edges in and rucks it up, as if somebody had dropped it."""
+    import json, struct
+    import trimesh
+    path = statues.ROOT / "art" / "models" / ("rome_" + name) / f"rome_{name}.glb"
+    raw = path.read_bytes()
+    n = struct.unpack("<I", raw[12:16])[0]
+    j = json.loads(raw[20:20 + n])
+    read = lambda i, t, k: np.frombuffer(raw, t, j["accessors"][i]["count"] * k, 28 + n + j["bufferViews"][i]["byteOffset"]).reshape(-1, k)
+    from scipy.interpolate import LinearNDInterpolator
+    v = read(0, "<f4", 3).astype(float)
+    nx, nz = 105, 84 # An even net, since the draped one has few points where it lies flat.
+    gx, gz = np.meshgrid(np.linspace(v[:, 0].min(), v[:, 0].max(), nx), np.linspace(v[:, 2].min(), v[:, 2].max(), nz), indexing="ij")
+    x, z = gx.ravel(), gz.ravel()
+    v = np.stack([x, np.nan_to_num(LinearNDInterpolator(v[:, [0, 2]], v[:, 1])(x, z), nan=0.004), z], 1)
+    k = np.arange(nx * nz).reshape(nx, nz)
+    corners = [c.ravel() for c in (k[:-1, :-1], k[:-1, 1:], k[1:, 1:], k[1:, :-1])]
+    f = np.concatenate([np.stack([corners[0], corners[1], corners[2]], 1), np.stack([corners[0], corners[2], corners[3]], 1)])
+    far, turn = np.hypot(x, z), np.arctan2(z, x)
+    pull = 0.72 + 0.09 * np.sin(3 * turn + 0.7) + 0.06 * np.sin(7 * turn + 2.0) + 0.03 * np.sin(13 * turn)
+    square = np.minimum(1, 0.82 / np.maximum(far, 1e-6)) # The corners come in furthest.
+    v[:, 0], v[:, 2] = x * pull * square, z * pull * square
+    ruck = np.zeros(len(v))
+    for across, way, wide, high in ((9, 0.5, 2.1, 0.028), (13, 1.9, 3.3, 0.02), (17, -0.6, 4.1, 0.014)):
+        along = x * np.cos(way) + z * np.sin(way) + 0.09 * np.sin(wide * (z * np.cos(way) - x * np.sin(way)) * 2)
+        ruck += high * np.maximum(0, np.sin(along * across)) ** 1.6
+    v[:, 1] = v[:, 1] + ruck * (0.55 + 0.45 * np.minimum(1, far / 0.4))
+    shade = 0.62 + 0.38 * np.clip(ruck / 0.035, 0, 1)
+    mesh = trimesh.Trimesh(v, f, process=False)
+    statues.save(name, mesh, np.clip(shade[:, None] * np.array(CRIMSON), 0, 1))
+    return name, len(mesh.faces), mesh.bounds.round(2).tolist()
+
+
 def make(name):
-    return statues.drape(name)
+    made = statues.drape(name)
+    return crumple(name) if name == "capitol_mantle" else made
 
 
 if __name__ == "__main__":

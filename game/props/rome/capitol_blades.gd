@@ -40,7 +40,7 @@ func clear_away() -> void:
 func _show(now: bool) -> void:
 	here = now
 	_row.visible = now
-	_look.enabled = now
+	RomeCapitol.allow(_look, now)
 
 
 func capture() -> Dictionary:

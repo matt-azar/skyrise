@@ -18,6 +18,12 @@ func _at(x: float, z: float, up := 0.0) -> void:
 	await physics_frames(4)
 
 
+## Esc, and time for the eyes to come back to where the player stands.
+func _leave() -> void:
+	await press(&"leave")
+	await get_tree().create_timer(0.6).timeout
+
+
 func _key(code: Key) -> void:
 	for down: bool in [true, false]:
 		var event := InputEventKey.new()
@@ -53,7 +59,7 @@ func test_rome_capitol_ides() -> void:
 	await wait_until(func() -> bool: return chair._stage.min() == 1, 5.0, "every cloak to sit up")
 	check(chair._cloaks[0].position != first, "Brutus's cloak has not moved")
 	await wait_until(func() -> bool: return chair._asking, 15.0, "the second petition")
-	await press(&"leave")
+	await _leave()
 	equal(game.player.station, null, "standing up")
 	check(not (chair._gloom.visible or chair._lap.visible), "something is left over from the session")
 	var saved: Variant = JSON.parse_string(JSON.stringify(chair.capture()))
@@ -94,10 +100,10 @@ func test_rome_capitol_papers_follow_the_session() -> void:
 	register.page = 1
 	await _key(KEY_SPACE)
 	equal(register.heard, 1, "accents heard")
-	await press(&"leave")
+	await _leave()
 	await _at(3.98, -7.1)
 	await use(record, "the record")
-	await press(&"leave")
+	await _leave()
 	# The pages made here are not in the test of all documents.
 	var portents := await enter("CapitolPortents") as RomeCapitolPortents
 	for round_: int in 2:
@@ -132,7 +138,7 @@ func test_rome_capitol_thunder() -> void:
 	await wait_until(func() -> bool: return star._wait <= 0.0, 3.0, "the first moment")
 	await press(&"fire")
 	equal(star.bared, 0, "lightning through closed shutters")
-	await press(&"leave")
+	await _leave()
 	await _at(-2.45, -6.95)
 	await use(_find(oculus, "Haul"), "the chain")
 	check(oculus.is_open and oculus._rain.emitting, "the shutters did not open")
@@ -223,7 +229,7 @@ func test_rome_capitol_daggers() -> void:
 	await get_tree().create_timer(0.7).timeout
 	await use(_find(other, "Read"), "the scroll")
 	check(game.player.station != null, "not reading")
-	await press(&"leave")
+	await _leave()
 
 
 func test_rome_capitol_portents() -> void:
@@ -268,7 +274,7 @@ func test_rome_capitol_portents() -> void:
 	check(JSON.stringify(book.data.pages[-1]).contains("4 of 5"), "the count is off")
 	await _at(-3.55, -13.55)
 	await use(book, "the book of portents")
-	await press(&"leave")
+	await _leave()
 
 
 func test_rome_capitol_door() -> void:

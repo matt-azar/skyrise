@@ -7,6 +7,7 @@ enum { FOLDED, WORN, FALLEN }
 
 const CHAIR := Vector3(-1.72, 0.565, 0.1) # From this prop to the chair's seat.
 const HOLES := 23
+const DYE := Color(0.5, 0.42, 0.44)
 
 var where := FOLDED
 
@@ -16,8 +17,8 @@ var _take: Interactable
 
 
 func _ready() -> void:
-	_folded = part(RomeCapitol.cloth("mantle_folded"), CHAIR)
-	_fallen = part(RomeCapitol.cloth("mantle"), Vector3(0, 0.004, 0))
+	_folded = part(RomeCapitol.dyed(RomeCapitol.cloth("mantle_folded"), DYE), CHAIR)
+	_fallen = part(RomeCapitol.dyed(RomeCapitol.cloth("mantle"), DYE), Vector3(0, 0.004, 0))
 	_fallen.rotation.y = 0.5
 	_fallen.add_child(_holes())
 	_take = handle("Take up the mantle", Vector3(1.3, 0.3, 1.1), Vector3(0, 0.12, 0), func(_player: Player) -> void:
@@ -32,7 +33,7 @@ func lay(now: int) -> void:
 	where = now
 	_folded.visible = where == FOLDED
 	_fallen.visible = where == FALLEN
-	_take.enabled = where == FALLEN
+	RomeCapitol.allow(_take, where == FALLEN)
 	if where == FOLDED:
 		var blades := RomeCapitol.other(self, "CapitolBlades") as RomeCapitolBlades
 		if blades != null:
