@@ -284,6 +284,10 @@ func _on_ground(at: Transform3D) -> Transform3D:
 		under.y = at.origin.y + tilt * float(spot[1])
 		var ray := PhysicsRayQueryParameters3D.create(under + Vector3.UP * 0.6, under + Vector3.DOWN * DROP, 1, ignored)
 		var hit := space.intersect_ray(ray)
+		if hit.is_empty(): # A ray can pass exactly between two pieces of floor.
+			ray.from += Vector3(0.03, 0, 0.03)
+			ray.to += Vector3(0.03, 0, 0.03)
+			hit = space.intersect_ray(ray)
 		if hit.is_empty() or (hit.normal as Vector3).y < 0.7:
 			return Transform3D.IDENTITY
 		heights.append((hit.position as Vector3).y)

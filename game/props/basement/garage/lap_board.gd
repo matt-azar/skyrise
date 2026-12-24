@@ -1,7 +1,7 @@
 extends Prop
 ## The attendants' chalkboard of laps, facing +Z. Beat one of them and it is on it.
 
-const TIMES := {"Ivy": 36.4, "Sal": 41.0, "Moe": 44.7, "Big Dennis": 62.3}
+const TIMES := {"Ivy": 24.6, "Sal": 27.9, "Moe": 31.5, "Big Dennis": 47.3}
 const CHALK := Color("e8d9a0")
 
 var _yours: Label3D

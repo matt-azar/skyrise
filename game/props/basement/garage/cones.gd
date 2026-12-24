@@ -49,8 +49,7 @@ static func _cone_mesh() -> ArrayMesh:
 			[[Vector2(0.115, 0.03), Vector2(0.072, 0.21)], "#d8541a r0.6"], [[Vector2(0.072, 0.21), Vector2(0.05, 0.31)], "#e6e2d4 r0.6"],
 			[[Vector2(0.05, 0.31), Vector2(0.024, TALL), Vector2(0.018, TALL), Vector2(0.018, TALL - 0.05)], "#d8541a r0.6"]]
 		for piece: Array in pieces:
-			var outline := PackedVector2Array()
-			outline.assign(piece[0])
+			var outline := PackedVector2Array(piece[0] as Array)
 			var one := Shapes.lathe(outline, Blocks.material(piece[1]), 14)
 			_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, one.surface_get_arrays(0))
 			_mesh.surface_set_material(_mesh.get_surface_count() - 1, Blocks.material(piece[1]))

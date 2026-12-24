@@ -3,13 +3,13 @@
 [ext_resource type="Material" path="res://art/materials/garage_deck.tres" id="ext_1"]
 
 [sub_resource type="BoxMesh" id="box_1"]
-lightmap_size_hint = Vector2i(189, 122)
+lightmap_size_hint = Vector2i(190, 123)
 material = ExtResource("ext_1")
 add_uv2 = true
-size = Vector3(11.123099, 0.25, 7.3999996)
+size = Vector3(11.203099, 0.25, 7.3999996)
 
 [sub_resource type="BoxShape3D" id="box_3"]
-size = Vector3(11.123099, 0.25, 7.3999996)
+size = Vector3(11.203099, 0.25, 7.3999996)
 
 [sub_resource type="BoxMesh" id="box_2"]
 lightmap_size_hint = Vector2i(97, 113)

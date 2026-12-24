@@ -405,8 +405,14 @@ func _left() -> void:
 	for spot: Interactable in _handles:
 		spot.enabled = false
 		spot.collision_layer = 0
-	sound("garage_door", Vector3(0, 0.8, 0), -6.0, 0.94)
+	_slam.call_deferred()
 	_dome = 3.0 if battery == "good" else 0.0
+
+
+## A step late, since the floor itself may be on its way out.
+func _slam() -> void:
+	if is_inside_tree():
+		sound("garage_door", Vector3(0, 0.8, 0), -6.0, 0.94)
 
 
 func _build_needles() -> void:
@@ -587,7 +593,8 @@ func stop_engine() -> void:
 		return
 	engine_on = false
 	_starting = 0.0
-	sound("garage_stop", Vector3(0, 0.6, spec.engine), 0.0)
+	if not is_queued_for_deletion() and not get_parent().get_parent().get_parent().is_queued_for_deletion():
+		sound("garage_stop", Vector3(0, 0.6, spec.engine), 0.0)
 	for speaker: AudioStreamPlayer3D in [_idle, _run, _squeal, _roll, _scrape]:
 		speaker.stop()
 	_show_lamps()

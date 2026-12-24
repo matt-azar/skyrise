@@ -132,13 +132,13 @@ for st in (1, 0):
             if r == 1 and (abs(x) < 9 or abs(x) > 33 and abs(x) < 42): continue
             if (st, r, i) in DEAD: continue
             if (st, r, i) in FLICKER: put(st, P(f"flicker{st}_{r}_{i}", "garage_tube_lamp", x, z, y=3.6)); continue
-            lit(st, Lt(f"tube{st}_{r}_{i}", x, z, 3.68, (1.3, .16), .95 if st else .8, 7.4, WHITE))
+            lit(st, Lt(f"tube{st}_{r}_{i}", x, z, 3.68, (1.3, .16), 1.45 if st else 1.25, 8.4, WHITE))
     for i, (x, z) in enumerate([(-46, -10), (46, -10), (-46, 4), (46, 4), (-30, -12), (30, -12), (-30, 3), (30, 3)] + ([(-46, 20), (46, 20), (-29, 21.5), (25, 21.5), (16, 21.5), (-16, 21.5)] if st else [(44.6, 21), (-44, 20), (-4, 21.5), (-49, 31)])):
-        lit(st, Lt(f"sodium{st}_{i}", x, z, 3.68, (.42, .42), 1.0, 7.2, SODIUM))
+        lit(st, Lt(f"sodium{st}_{i}", x, z, 3.68, (.42, .42), 1.4, 7.8, SODIUM))
 lit(1, Lt("lobby_1a", -3.5, 4.4, 3.68, (1.3, .3), 1.1, 7, "#fff0d8"), Lt("lobby_1b", 3.5, 4.4, 3.68, (1.3, .3), 1.1, 7, "#fff0d8"),
     Lt("plaza_ring", 0, 21.5, 5.0, (.3, .3), 1.7, 9, "#ffe2ae", panel=False), Lt("plaza_a", -5.4, 18.4, 4.9, (.3, .3), .6, 6, "#ffc98a", panel=False), Lt("plaza_b", 5.4, 24.6, 4.9, (.3, .3), .6, 6, "#ffc98a", panel=False),
     Lt("lounge_l1", -13.6, 34.8, 3.15, (1.2, .3), 1, 6, "#fff0d8"), Lt("lounge_l2", -7.6, 34.8, 3.15, (1.2, .3), 1, 6, "#fff0d8"), Lt("watch_l", .5, 35.4, 2.95, (.6, .3), .55, 5, SODIUM), Lt("lost_l1", 8, 34.8, 3.15, (1.2, .3), .9, 6, WHITE), Lt("lost_l2", 13.8, 34.8, 3.15, (1.2, .3), .7, 5, WHITE),
-    Lt("booth_l", 48.8, 12.25, 2.36, (.3, .3), .6, 3.2, "#ffd9a0"), Lt("street_l1", 59, 12.2, 5.7, (.5, .5), 1.3, 8, SODIUM), Lt("street_l2", 67, 12.2, 5.7, (.5, .5), .8, 7, SODIUM), Lt("street_cold", 73.4, 12.2, 1.95, (.2, .2), .6, 4, COLD, panel=False))
+    Lt("booth_l", 48.8, 12.25, 2.36, (.3, .3), .6, 3.2, "#ffd9a0"), Lt("gate_l", 52.4, 12.2, 3.68, (1.3, .3), 1.3, 7, "#ffe2b8"), Lt("street_l1", 59, 12.2, 5.7, (.5, .5), 1.3, 8, SODIUM), Lt("street_l2", 67, 12.2, 5.7, (.5, .5), .8, 7, SODIUM), Lt("street_cold", 73.4, 12.2, 1.95, (.2, .2), .6, 4, COLD, panel=False))
 lit(0, Lt("lobby_0a", -3.5, 4.4, 3.68, (1.3, .3), 1.0, 7, WHITE), Lt("lobby_0b", 3.5, 4.4, 3.68, (1.3, .3), 1.0, 7, WHITE), Lt("far_l", 38, -26.6, 3.68, (.42, .42), 1.0, 6, SODIUM),
     Lt("stair_l", 10.2, 9.6, 3.0, (.2, .2), .7, 5, WHITE, panel=False), *[Lt(f"wash_l{i}", x, 21, 3.68, (1.3, .3), 1, 6.5, "#d8f0f4") for i, x in enumerate((11.5, 17.5, 25, 31))],
     Lt("cage_l", -25.2, 21, 3.68, (.42, .42), .9, 7.5, SODIUM), Lt("repair_l1", -21, 42, 6.2, (1.3, .3), 1.5, 9, "#ffe8c4"), Lt("repair_l2", -26, 48.5, 6.2, (1.3, .3), 1.1, 8, "#ffe8c4"), Lt("repair_l3", -13.5, 48, 6.2, (1.3, .3), 1.1, 8, "#ffe8c4"),
@@ -253,7 +253,7 @@ for st in (1, 0):
     for sx in (-1, 1): put(st, P(f"lobby_bollard{st}_{'we'[sx > 0]}", "garage_bollard", 8.0 * sx, 6.6), *([P(f"lobby_bollard{st}_{'we'[sx > 0]}b", "garage_bollard", 8.0 * sx, 4.2)] if st == 0 or sx > 0 else []))
     put(st, P(f"clear_lift{st}", "garage_keep_clear", 0, 4.7, width=16, depth=6.6), P(f"clear_stair{st}", "garage_keep_clear", 10.2, 4.9 if st else 9.4, width=3.4, depth=9.5 if st else 3.0),
         P(f"clear_back{st}", "garage_keep_clear", -53, 22.5 if not st else 21.5, width=4, depth=12))
-    m.hatch(-1.6, 1.6, 1.6, 4.2); m.word("LIFT", 0, 5.3, .9, 0, "yellow")
+    m.hatch(-1.6, 1.6, 1.6, 4.2); m.word("KEEP CLEAR", 0, 5.1, .62, 0, "yellow")
     put(st, P(f"lift_sign{st}", "garage_sign", 0, 8.3, y=2.72, text="ELEVATOR", small="Upper deck, B1" if st else "Lower deck, B2", wide=2.2, tall=.4, hangs=.6, back="b3482a" if st else "2f6f70"),
         P(f"stair_sign{st}", "garage_sign", 10.2, 9.0 if not st else 1.1, y=2.75, text="STAIRS", small="Down to B2" if st else "Up to B1", wide=1.5, tall=.36, hangs=.6, back="2f4a44"),
         P(f"back_sign{st}", "garage_sign", -53.4, 28.4 if not st else 18.6, y=2.75, text="STAIRS", small="Down to B2" if st else "Up to B1", wide=1.5, tall=.36, hangs=.6, back="2f4a44"),
@@ -295,7 +295,7 @@ B1.word("STOP", 44, 14.6, 1.1, -90, "white"); B1.line(45, 13.3, 45, 16, .35, "wh
 put(1, P("lounge_table", "garage_table", -12.4, 35), *[P(f"lounge_chair{i}", "garage_chair", -12.4 + dx, 35 + dz, yaw) for i, (dx, dz, yaw) in enumerate([(-.45, .75, 180), (.5, .8, 172), (.4, -.78, 8), (-1.15, 0, 90)])], P("lounge_locker", "garage_locker", -15.9, 37.6, 180), P("lounge_locker2", "garage_locker", -14.65, 37.6, 180),
     P("lounge_bench", "garage_bench", -8.2, 37.4, 180), P("lounge_poster", "garage_poster_van", -10.6, 37.9, 180, y=1.2), P("lounge_poster2", "garage_poster_tires", -16.7, 34.4, 90, y=1.2), P("lounge_note", "document", -12.2, 35.1, 24, y=.765, text="basement_garage/lounge"), P("lounge_radio", "garage_little_radio", -12.9, 34.75, 20, y=.765),
     P("lounge_trash", "garage_trash_can", -4.7, 37.3), P("lounge_rota", "document", -4.1, 33.0, -90, y=1.5, text="basement_garage/rota", standing=True), P("lounge_torch", "basement_torch", -7.6, 31.6, y=1.4),
-    P("lounge_bike", "garage_bike", -6.2, 32.3, 78))
+    P("lounge_bike", "garage_bike", -15.6, 32.3, 86))
 put(1, P("watch_desk", "garage_desk", .4, 37.4, 180), P("monitors", "garage_monitors", .1, 37.45, 180, y=.79, cameras=[]), P("watch_chair", "garage_chair", .3, 36.3, 0), P("watch_log", "document", 1.0, 37.25, 170, y=.8, text="basement_garage/watch"), P("watch_phone", "garage_phone", -.65, 37.3, 180, y=.79),
     P("watch_calendar", "garage_calendar", 2.6, 37.9, 180, y=1.3), P("watch_locker", "garage_locker", 4.6, 35, -90), P("watch_lamp", "basement_emergency", -2.6, 31.6, y=2.4))
 put(1, P("lost_desk", "garage_desk", 13.4, 36.0, 180), P("lost_chair", "garage_chair", 13.4, 37.0, 180), P("lost_form", "document", 13.2, 35.95, 0, y=.795, text="basement_garage/lost"), P("lost_phone", "garage_phone", 14.0, 36.05, y=.79), P("lost_boxes", "garage_boxes", 15.8, 33.2, -90), P("lost_boxes2", "garage_boxes", 9, 37.5, 180),
@@ -381,3 +381,24 @@ words.write()
 write(R / "data/garage/marks.json", {"b1": B1, "b2": B2})
 wprops("garage", build((-3.8, 3.8, TOP, FOOT)))
 basement_floor("basement_garage", H, rooms, walls, props, lights, wells=wells, stairs=flights, landings=[], rails=rails)
+
+# Pictures ---------------------------------------------------------------------------------------------
+def view(name, level, x, y, z, yaw, pitch=-4): return {"name": f"basement_garage_{name}", "level": level, "at": [x, y, z], "yaw": yaw, "pitch": pitch}
+UP, LOW = -1, -2
+views([
+    view("a_arrive", UP, 0, 1.67, 2.4, 180), view("a_lobby", UP, 7, 1.67, 7.2, 60), view("a_prize", UP, -8, 1.67, 14, 215), view("a_aisle", UP, -26, 1.67, 12, 90), view("a_ramp", UP, -37.8, 1.67, 13, 0, -8),
+    view("a_north", UP, -46, 1.67, -21, -80), view("a_gate", UP, 42, 1.67, 13.6, -85), view("a_booth", UP, 47.6, 1.8, 12.3, -90, -8), view("a_street", UP, 58, 1.67, 14, -90, 0), view("a_car", UP, 24, 1.67, -21.5, 40),
+    view("b_lounge", UP, -5.2, 1.67, 32.4, 130), view("b_watch", UP, 1.4, 1.67, 35.2, 160, -10), view("b_lost", UP, 6.4, 1.67, 32.6, 215), view("b_stair", UP, 14.5, 1.67, .5, 130), view("b_east", UP, 46, 1.67, 26, 150), view("b_south", UP, 20, 1.67, 29, -75),
+    view("c_arrive", LOW, 0, 1.67, 2.4, 180), view("c_aisle", LOW, 26, 1.67, 12.6, 100), view("c_ramp", LOW, 30, 1.67, -21.5, -120), view("c_far", LOW, 31, 1.67, -22, -50), view("c_warm", LOW, -20.5, 1.67, -21.5, 160, -8), view("c_nook", LOW, -37.8, 1.67, 9.5, 10, -8),
+    view("c_wash", LOW, 6.4, 1.67, 20, -98, 0), view("c_cage", LOW, -14.4, 1.67, 20, 98), view("c_course", LOW, 6, 1.67, 28.6, -98), view("c_reserved", LOW, 43.2, 1.67, 30.4, 222), view("c_fan", LOW, 44, 1.67, 39.4, 180, 4), view("c_east", LOW, 46, 1.67, 27, 20),
+    view("d_repair", LOW, -20.2, 1.67, 39, 170, 2), view("d_repair2", LOW, -28, 1.67, 39.4, 225), view("d_bench", LOW, -21, 1.67, 48.6, 160), view("d_parts", LOW, -8, 1.67, 39.2, 225), view("d_stable", LOW, -45, 1.67, 39.2, 165), view("d_carriage", LOW, -46, 1.67, 45, 300),
+    view("e_dash", UP, 59.4, 1.12, 9.6, -270 + 180, -12), view("e_mechanic", LOW, -22, 1.4, 48.8, 0, 12), view("e_level", UP, -48, 1.67, 29, 60),
+], "basement_garage_")
+
+def route(name, level, seconds, path):
+    """The bench's walk through the heaviest views, kept in data/views.json."""
+    p = R / "data/views.json"; lines = [q for q in p.read_text().split("\n") if f'"name": "{name}"' not in q]
+    i = next(i for i, q in enumerate(lines) if '"routes"' in q)
+    lines.insert(i + 1, "    " + json.dumps({"name": name, "level": level, "seconds": seconds, "path": path}) + ",")
+    p.write_text("\n".join(lines))
+route("basement_garage", -1, 24, [[0, 1.67, 2.4, 180], [0, 1.67, 12, 180], [-26, 1.67, 12, 270], [-37.8, 1.67, 11, 0], [-37.8, -2.33, -20, 270], [30, -2.33, -21.6, 200], [37.8, -2.33, -20, 180], [37.8, 1.67, 10, 90], [26, 1.67, 29, 60], [44, 1.67, 13.6, 270]])

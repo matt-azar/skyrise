@@ -11,10 +11,10 @@
       {"size": [0.3, 0.32, 8.4], "at": [0, 0, 0], "material": "basement_concrete", "solid": false}
     ]},
     "garage_ramp": {"boxes": [
-      {"size": [7.4, 0.25, 26.8002], "at": [0, 1.7486, 0], "material": "garage_deck", "turn": [-8.583621480113948, 0, 0]}
+      {"size": [7.4, 0.25, 26.8802], "at": [0, 1.7486, 0], "material": "garage_deck", "turn": [-8.583621480113948, 0, 0]}
     ]},
     "garage_street_ramp": {"boxes": [
-      {"size": [11.1231, 0.25, 7.4], "at": [0, 0.5736, 0], "material": "garage_deck", "turn": [0, 0, 8.530765609948133]},
+      {"size": [11.2031, 0.25, 7.4], "at": [0, 0.5736, 0], "material": "garage_deck", "turn": [0, 0, 8.530765609948133]},
       {"size": [2, 1.65, 7.4], "at": [6.5, 0, 0], "material": "garage_deck"}
     ]},
     "garage_curb": {"boxes": [
@@ -67,7 +67,7 @@
     ]},
     "garage_mirror": {"boxes": [
       {"size": [0.01, 0.1, 0.44], "at": [0, 0, 0], "material": "steel", "radius": 0.018, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.1, 0.22]], "sides": 8},
-      {"size": [0.72, 0.72, 0.2], "at": [0, -0.22, 0.2], "material": "#c4ccd0 r0.03 m1", "solid": false, "shape": "sphere", "turn": [24, 0, 0]},
+      {"size": [0.72, 0.72, 0.2], "at": [0, -0.22, 0.2], "material": "#aebcc2 r0.12 m0.55", "solid": false, "shape": "sphere", "turn": [24, 0, 0]},
       {"size": [0.77, 0.05, 0.77], "at": [0, 0.11, 0.25], "material": "#c65a1c r0.5", "solid": false, "shape": "lathe", "points": [[0.37, 0], [0.385, 0.03], [0.355, 0.05]], "turn": [114, 0, 0]}
     ]},
     "garage_marks": {"script": "res://game/props/basement/garage/marks.gd", "boxes": [

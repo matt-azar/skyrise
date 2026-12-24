@@ -184,7 +184,7 @@ def signs():
         text(d, (w / 2, 70), "ONCE AROUND", font("hand", 110), chalk)
         text(d, (w / 2, 140), "bell, down, across, up, bell", font("hand", 52), "#a9b2a6")
         d.line((60, 180, w - 60, 184), fill=chalk, width=4)
-        for i, (a, b) in enumerate((("Ivy", "0:36.4"), ("Sal", "0:41.0"), ("Moe", "0:44.7"), ("Big Dennis", "1:02.3"))):
+        for i, (a, b) in enumerate((("Ivy", "0:24.6"), ("Sal", "0:27.9"), ("Moe", "0:31.5"), ("Big Dennis", "0:47.3"))):
             y = 240 + i * 76
             text(d, (80, y), a, font("hand", 76), chalk, "lm"); text(d, (w - 80, y), b, font("hand", 76), chalk, "rm")
         text(d, (w / 2, 545), "Who is Ivy?   Sal", font("hand", 46), "#e6c98a")

@@ -52,10 +52,11 @@ func _ready() -> void:
 
 func _settle() -> void:
 	_car = _over()
-	if starts_up and _car != null:
-		height = HIGH
-		_wanted = HIGH
+	if _car != null:
 		_car_base = _car.global_position.y
+		if starts_up:
+			height = HIGH
+			_wanted = HIGH
 	_show()
 	if _car != null and _car.lifted:
 		_build_underneath()
@@ -171,3 +172,7 @@ func restore(state: Variant) -> void:
 	starts_up = state.up
 	_plug = state.plug
 	_drained = state.drained
+	if not starts_up and height > 0.0: # It has settled already.
+		height = 0.0
+		_wanted = 0.0
+		_show()
