@@ -176,7 +176,7 @@ def place():
         p("shears", "shears", 2.35, -11.9), p("island", "island", 4.9, -11.6), p("finish", "finish", 4.9, -11.6), p("island_stool", "stool", 5.5, -10.6),
         p("marbling", "marbling", -5.2, -11.35), p("rail", "rail", -7.84, -9.7, 90, 1.75),
         p("card_press", "card_press", -5.0, -5.6, 180), p("line", "line", -2.9, -5.19, 180, 1.95), p("case_1", "case", .2, -5.33, 180, case_id="bindery_case_1", number=61, full=.8, **CASE),
-        p("slate", "slate", 2.15, -5.17, 180, 1.15), p("rack", "rack", 3.65, -5.42, 180), p("proof", "proof", 4.57, -5.16, 180, 1.65), p("guillotine", "guillotine", 6.75, -5.75, 180),
+        p("slate", "slate", 2.15, -5.17, 180, 1.15), p("rack", "rack", 3.45, -5.42, 180), p("proof", "proof", 4.57, -5.16, 180, 1.65), p("guillotine", "guillotine", 6.75, -5.75, 180),
         p("stove", "stove", 7.2, -12.2, -90), p("cushion", "cushion", 6.95, -13.35), p("apron", "apron", -7.82, -6.6, 90), p("rag_bin", "rag_bin", -1.05, -14.0),
         *[p(f"pendant_{i}", "pendant", x, z, 0, 4.1) for i, (x, z) in enumerate(((-5.9, -13.6), (-3.3, -13.7), (-1.4, -11.4), (2.4, -13.8), (4.9, -11.3), (-5.2, -10.9), (-5.0, -6.2), (.2, -6.4)))],
         *[p("print_" + name, "print", x, z, yaw, y, picture=name, long=long) for name, x, z, yaw, y, long in PICTURES],
