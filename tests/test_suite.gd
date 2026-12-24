@@ -15,6 +15,12 @@ func equal(found: Variant, wanted: Variant, message: String) -> void:
 	check(found == wanted, "%s: found %s, wanted %s" % [message, found, wanted])
 
 
+## Splits a long test in parts that scripts/test can run side by side. The test is
+## called once with each of these. A test that takes no argument has none.
+func parts(_test: String) -> Array[String]:
+	return []
+
+
 ## Starts the real main scene. With `fresh`, forgets any earlier save.
 func start_game(fresh := true) -> void:
 	await clean_up()
