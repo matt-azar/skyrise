@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8c633f57240bef5caf392ecc7d28f43c as 3a5440d7eda5392e745aab42bd607efa
+
+[ext_resource type="Script" path="res://game/props/restaurant/pastry/piping.gd" id="ext_1"]
+
+[node name="RestPastryPiping" type="StaticBody3D" unique_id=495598428]
+script = ExtResource("ext_1")

@@ -145,7 +145,7 @@ func _make_tube(kind: int) -> Node3D:
 static func make_job(count: int) -> Dictionary:
 	var dice := RandomNumberGenerator.new()
 	dice.seed = hash("security repair %d" % count)
-	var places := Cctv.all().filter(func(camera: Dictionary) -> bool:
+	var places := Cctv.known().filter(func(camera: Dictionary) -> bool:
 		return not String(camera.name).begins_with("S ") and not String(camera.name).begins_with("Up "))
 	var words_for: Array = Building.read_json("res://data/security/workshop.json").jobs
 	var about: Dictionary = words_for[count % words_for.size()]

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 33563c6f936eee25d3d25c4963e6a0df as be1805b235cb7d7a08564157a39decc0
+
+[ext_resource type="Script" path="res://game/props/restaurant/foyer/hat.gd" id="ext_1"]
+
+[node name="RestFoyerHat" type="StaticBody3D" unique_id=3937396]
+script = ExtResource("ext_1")

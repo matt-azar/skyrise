@@ -72,7 +72,9 @@ func name_of(which: int) -> String:
 	if which > _top:
 		return "ROOF"
 	var stop := Building.stop_at(which)
-	return String(stop.name).to_upper() if not stop.is_empty() else "NO STOP"
+	if stop.is_empty():
+		return "NO STOP"
+	return String(stop.name).to_upper() if Visited.has(which) else "NOT VISITED"
 
 
 func _process(delta: float) -> void:

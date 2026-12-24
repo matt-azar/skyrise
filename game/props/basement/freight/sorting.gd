@@ -48,7 +48,7 @@ func _ready() -> void:
 		var stop := Building.stop_at(_holes[i])
 		var plate := box(Vector3(CELL.x - 0.03, 0.036, 0.004), at + Vector3(0, -CELL.y / 2.0 + 0.026, 0.103), "#e6dcc0 r0.8")
 		plate.visibility_range_end = 12.0
-		var text := "NO SUCH FLOOR" if _holes[i] == NOWHERE else "%s  %s" % [stop.label, String(stop.name).get_slice(",", 0)]
+		var text := "NO SUCH FLOOR" if _holes[i] == NOWHERE else "%s  %s" % [stop.label, Visited.name_of(stop).get_slice(",", 0)]
 		var label := words(text, minf(0.02, 0.44 / text.length()), at + Vector3(0, -CELL.y / 2.0 + 0.026, 0.106), Color("2a2320"), "typed")
 		label.visibility_range_end = 7.0
 	_frame = pivot(Vector3.ZERO)
@@ -164,7 +164,9 @@ func _show_best() -> void:
 
 
 func _show_letter() -> void:
-	_front.text = String(letter().to)
+	var level := int(letter().level)
+	# A name that is on no pigeonhole yet would be no help, and would give it away.
+	_front.text = String(letter().to) if level == NOWHERE or Visited.has(level) else "The occupant\nLevel " + Building.label_of(level)
 
 
 func _on_pressed(event: InputEvent) -> void:

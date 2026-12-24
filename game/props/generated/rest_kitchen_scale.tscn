@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b6e62024489304018fc20e43b788042b as a6e049139bee18f0d4cdfaa670278f2d
+
+[ext_resource type="Script" path="res://game/props/restaurant/kitchen/scale.gd" id="ext_1"]
+
+[node name="RestKitchenScale" type="StaticBody3D" unique_id=565999424]
+script = ExtResource("ext_1")

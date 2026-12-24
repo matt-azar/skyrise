@@ -17,7 +17,7 @@ func _ready() -> void:
 	_lines.append(["12:07", "Harbor End", "Track 1"])
 	for stop: Dictionary in Building.stops():
 		var level := int(stop.level)
-		_lines.append(["when called", String(stop.name), "Level %s" % stop.label])
+		_lines.append(["when called", Visited.name_of(stop), "Level %s" % stop.label])
 		if level == 80:
 			break
 	_lines.append(["", "The roof", "By the stairs"])

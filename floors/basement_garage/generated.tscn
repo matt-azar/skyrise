@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from d165b402ad119b6eca3762ba97edd157 as ac63b8c1de30e840351ec18ad15d4dbe
+; built from 6fcaf583db76e8b4745e7400e512f553 as f000c7c3a00dd7b777f787d8c940c815
 
 [ext_resource type="Material" path="res://art/materials/basement_brick.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/basement_concrete.tres" id="ext_2"]
@@ -5598,7 +5598,7 @@ rust = 0.0
 plate = "WIN-ME"
 drives = true
 key = "in"
-glove = "The raffle rules. The winner must collect the car within thirty days."
+glove = "The raffle rules. Rule 9: the winner may not leave the building with it."
 
 [node name="OldTaxi" parent="Props" unique_id=390333245 instance=ExtResource("ext_35")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 59.6, 4, 9.95)
@@ -5611,7 +5611,7 @@ plate = "5T-41"
 drives = true
 key = "visor"
 tuned = 3
-glove = "A trip sheet. The last fare is at 11:40 p.m., around the block."
+glove = "A trip sheet. Last fare: Ivy, 11:40 p.m., 'just around the block.'"
 
 [node name="RosePickup" parent="Props" unique_id=937461933 instance=ExtResource("ext_35")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, -27.325)
@@ -5636,7 +5636,7 @@ plate = "PIC-012"
 bay = "12"
 drives = true
 key = "board"
-glove = "The manual, in four languages."
+glove = "The manual, in four languages. The fourth is not identified."
 
 [node name="WarmOne" parent="Props" unique_id=1719134465 instance=ExtResource("ext_35")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0, -15.83)
@@ -5647,7 +5647,7 @@ rust = 0.15
 plate = "6E-7710"
 battery = "weak"
 tuned = 4
-glove = "A book of matches and a pencil."
+glove = "A glove. It is warm too."
 warm = true
 
 [node name="RestlessWagon" parent="Props" unique_id=917243513 instance=ExtResource("ext_35")]
@@ -5660,7 +5660,8 @@ rust = 0.25
 plate = "4K-5591"
 battery = "dead"
 tuned = 1
-glove = "A spare fan belt."
+glove = "No fuses. Someone took out every one."
+restless = true
 
 [node name="SleeperVan" parent="Props" unique_id=1027650141 instance=ExtResource("ext_35")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.4, 0, -27.475)
@@ -5670,7 +5671,7 @@ second = "d9c9a0"
 dust = 0.6
 rust = 0.35
 plate = "VAN-1969"
-glove = "Incense, and a list of cities. Some are crossed out."
+glove = "Incense, and a list of cities. This one is crossed out."
 
 [node name="BoothCar" parent="Props" unique_id=55186778 instance=ExtResource("ext_35")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 21, 0, -27.04)
@@ -5752,7 +5753,7 @@ dust = 0.63
 rust = 0.49
 plate = "7NH-254"
 tuned = 1
-glove = "A flashlight without batteries."
+glove = "A flashlight without batteries, and batteries that don't fit."
 
 [node name="Car217" parent="Props" unique_id=635902328 instance=ExtResource("ext_35")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.264, 4, -27.0522)
@@ -5763,7 +5764,7 @@ dust = 0.35
 rust = 0.24
 plate = "4WV-426"
 tuned = 4
-glove = "A birthday card in a stamped envelope."
+glove = "A birthday card that was never sent."
 
 [node name="Car220" parent="Props" unique_id=635902354 instance=ExtResource("ext_35")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.2575, 4, -27.4258)
@@ -5783,7 +5784,7 @@ dust = 0.56
 rust = 0.48
 plate = "6AC-995"
 tuned = 4
-glove = "A pair of driving gloves."
+glove = "A pair of driving gloves, still curled around a wheel."
 
 [node name="Car224" parent="Props" unique_id=635902358 instance=ExtResource("ext_35")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 15.3405, 4, -27.3522)
@@ -5793,7 +5794,7 @@ dust = 0.69
 rust = 0.5
 plate = "5SS-419"
 tuned = 1
-glove = "A note: 'Back in five minutes.'"
+glove = "A note: 'Back in five minutes. Leave it running.'"
 
 [node name="Car226" parent="Props" unique_id=635902360 instance=ExtResource("ext_35")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 21.0577, 4, -27.0016)
@@ -5863,7 +5864,7 @@ dust = 0.52
 rust = 0.44
 plate = "8GA-357"
 tuned = 2
-glove = "Half a roll of mints and a photograph of this car."
+glove = "Half a roll of mints and a photograph of this car, parked here."
 
 [node name="Car247" parent="Props" unique_id=635902427 instance=ExtResource("ext_35")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 21.0207, 4, -15.4162)
@@ -5874,7 +5875,7 @@ rust = 0.21
 plate = "5YV-934"
 battery = "dead"
 tuned = 4
-glove = "A postcard of the lobby."
+glove = "A postcard of the lobby. The elevator doors are open in it."
 
 [node name="Car251" parent="Props" unique_id=635902454 instance=ExtResource("ext_35")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.1944, 4, -10.152)
@@ -5883,7 +5884,7 @@ dust = 0.66
 rust = 0.12
 plate = "3SW-842"
 tuned = 4
-glove = "Sunglasses."
+glove = "Sunglasses. One lens is newer."
 
 [node name="Car254" parent="Props" unique_id=635902457 instance=ExtResource("ext_35")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.7956, 4, -10.4831)
@@ -5892,7 +5893,7 @@ paint = "c9b98c"
 dust = 0.45
 rust = 0.17
 plate = "8DT-563"
-glove = "Napkins from the food court."
+glove = "Napkins from the food court, neatly numbered."
 
 [node name="Car258" parent="Props" unique_id=635902461 instance=ExtResource("ext_35")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 18.3136, 4, -10.4851)
@@ -5903,7 +5904,7 @@ rust = 0.41
 plate = "6HZ-635"
 battery = "weak"
 tuned = 4
-glove = "Two ticket stubs from The Halcyon."
+glove = "Two ticket stubs for a double feature upstairs."
 
 [node name="Car261" parent="Props" unique_id=635902487 instance=ExtResource("ext_35")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -23.8871, 4, 0.4284)
@@ -5935,7 +5936,7 @@ second = "7a4a26"
 dust = 0.53
 rust = 0.06
 plate = "4TW-402"
-glove = "A folded map of Manhattan."
+glove = "A map of Manhattan. This block is blank."
 
 [node name="Car274" parent="Props" unique_id=635902523 instance=ExtResource("ext_35")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 20.9051, 4, 0.3479)
@@ -5975,7 +5976,7 @@ dust = 0.47
 rust = 0.28
 plate = "3JM-922"
 tuned = 2
-glove = "A cassette without a label."
+glove = "A cassette labeled ENGINE, 1 HOUR."
 
 [node name="Car288" parent="Props" unique_id=635902560 instance=ExtResource("ext_35")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 52.0959, 4, -21.0621)
@@ -5986,7 +5987,7 @@ rust = 0.1
 plate = "8XP-772"
 battery = "dead"
 tuned = 4
-glove = "Handwritten directions to a house in Yonkers."
+glove = "Directions home, in handwriting that gets smaller."
 
 [node name="Car291" parent="Props" unique_id=635902586 instance=ExtResource("ext_35")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 52.2789, 4, -12.6541)
@@ -6008,7 +6009,7 @@ dust = 0.63
 rust = 0.07
 plate = "3FJ-556"
 tuned = 2
-glove = "The registration, expired in 1978."
+glove = "The registration. The address is this parking bay."
 
 [node name="Car298" parent="Props" unique_id=635902593 instance=ExtResource("ext_35")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.2866, 4, 18.5489)
@@ -6076,7 +6077,7 @@ dust = 0.35
 rust = 0.08
 plate = "4YD-808"
 tuned = 3
-glove = "A ring of keys."
+glove = "A ring of keys. None of them say what for."
 
 [node name="Car320" parent="Props" unique_id=635903443 instance=ExtResource("ext_35")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -18.2515, 4, 24.5534)
@@ -6107,7 +6108,7 @@ rust = 0.23
 plate = "7EP-452"
 battery = "dead"
 tuned = 2
-glove = "Fuses, a comb and a dime from 1981."
+glove = "Fuses, a comb, a dime from 1981. It is not 1981 yet in here."
 
 [node name="Car334" parent="Props" unique_id=635903480 instance=ExtResource("ext_35")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.3196, 4, 35.1078)
@@ -6128,7 +6129,7 @@ rust = 0.35
 plate = "7EH-372"
 battery = "dead"
 tuned = 4
-glove = "A pair of wool gloves."
+glove = "Three left gloves."
 
 [node name="Car347" parent="Props" unique_id=635903516 instance=ExtResource("ext_35")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.7696, 4, 35.1469)
@@ -6139,7 +6140,7 @@ dust = 0.64
 rust = 0.07
 plate = "7PR-729"
 tuned = 2
-glove = "A bus schedule."
+glove = "A bus schedule, much used."
 
 [node name="Car350" parent="Props" unique_id=635903542 instance=ExtResource("ext_35")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.3024, 4, 35.3194)
@@ -6150,7 +6151,7 @@ dust = 0.47
 rust = 0.38
 plate = "7JN-771"
 tuned = 2
-glove = "A tape measure."
+glove = "A tape measure, pulled out to 2 feet 8 inches."
 
 [node name="Car353" parent="Props" unique_id=635903545 instance=ExtResource("ext_35")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 40.5746, 4, 35.0323)
@@ -6202,7 +6203,7 @@ dust = 0.77
 rust = 0.07
 plate = "8EH-683"
 tuned = 2
-glove = "An unopened tin of car wax."
+glove = "Car wax, unopened, and a receipt for eight more."
 
 [node name="Car17" parent="Props" unique_id=1255699718 instance=ExtResource("ext_35")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.1932, 0, -26.9872)
@@ -6222,7 +6223,7 @@ dust = 0.76
 rust = 0.3
 plate = "2PZ-765"
 battery = "weak"
-glove = "The owner's manual."
+glove = "The owner's manual. Somebody has corrected it."
 
 [node name="Car28" parent="Props" unique_id=1255699752 instance=ExtResource("ext_35")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 26.5266, 0, -27.0106)
@@ -6478,42 +6479,42 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.4
 
 [node name="Peek218" parent="Props" unique_id=1409812360 instance=ExtResource("ext_43")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.4, 4, -27.5)
-says = ["A two-door. It is dusty."]
+says = ["A two-door, under a coat of dust that is under the cloth.", "The mirror has been folded in, politely."]
 
 [node name="Sheet287" parent="Props" unique_id=7655394 instance=ExtResource("ext_44")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -52.5, 4, 1.4)
 
 [node name="Peek287" parent="Props" unique_id=1409812590 instance=ExtResource("ext_43")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -52.5, 4, 1.4)
-says = ["A sedan. The tires are flat."]
+says = ["Just a car.", "Just a car, still."]
 
 [node name="Sheet322" parent="Props" unique_id=7656280 instance=ExtResource("ext_44")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.6, 4, 24.1)
 
 [node name="Peek322" parent="Props" unique_id=1409813476 instance=ExtResource("ext_43")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.6, 4, 24.1)
-says = ["A two-door. It is dusty."]
+says = ["A two-door, under a coat of dust that is under the cloth.", "The mirror has been folded in, politely."]
 
 [node name="Sheet20" parent="Props" unique_id=1106511427 instance=ExtResource("ext_44")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.2, 0, -27.5)
 
 [node name="Peek20" parent="Props" unique_id=1149001039 instance=ExtResource("ext_43")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.2, 0, -27.5)
-says = ["A sedan. The tires are flat."]
+says = ["Just a car.", "Just a car, still."]
 
 [node name="Sheet60" parent="Props" unique_id=1106511559 instance=ExtResource("ext_44")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 23.8, 0, -10.6)
 
 [node name="Peek60" parent="Props" unique_id=1149001171 instance=ExtResource("ext_43")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 23.8, 0, -10.6)
-says = ["A two-door. It is dusty."]
+says = ["A two-door, under a coat of dust that is under the cloth.", "The mirror has been folded in, politely."]
 
 [node name="Sheet95" parent="Props" unique_id=1106511663 instance=ExtResource("ext_44")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 52.5, 0, -1.4)
 
 [node name="Peek95" parent="Props" unique_id=1149001275 instance=ExtResource("ext_43")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 52.5, 0, -1.4)
-says = ["A sedan. The tires are flat."]
+says = ["Just a car.", "Just a car, still."]
 
 [node name="LobbyBollard10" parent="Props" unique_id=1314717313 instance=ExtResource("ext_31")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 4, 7.9)
@@ -6798,7 +6799,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.6, 1.4, -29.9)
 [node name="RampSignw1" parent="Props" unique_id=625586641 instance=ExtResource("ext_79")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.8, 6.75, 8.6)
 text = "DOWN"
-small = "Headlights on. Sound horn."
+small = "Lights on. Horn on."
 wide = 2.6
 tall = 0.42
 hangs = 0.55
@@ -6917,7 +6918,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 62, 
 
 [node name="StreetDrain" parent="Props" unique_id=1091107949 instance=ExtResource("ext_49")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.2, 4, 12.25)
-says = "Traffic in the street."
+says = "Traffic, far off. All of it going the same way."
 
 [node name="StreetUtility" parent="Props" unique_id=1226082579 instance=ExtResource("ext_97")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 57.6, 4, 15.7)
@@ -6966,7 +6967,7 @@ text = "basement_garage/lounge"
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -12.9, 4.765, 34.75)
 
 [node name="LoungeTrash" parent="Props" unique_id=724148820 instance=ExtResource("ext_93")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 4, 37.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 4, 37.52)
 
 [node name="LoungeRota" parent="Props" unique_id=1648750920 instance=ExtResource("ext_16")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.1, 5.5, 33)
@@ -7022,7 +7023,7 @@ transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.984
 text = "basement_garage/watch"
 
 [node name="WatchPhone" parent="Props" unique_id=1976484889 instance=ExtResource("ext_68")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.65, 4.79, 37.3)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.36, 4.79, 37.24)
 
 [node name="WatchCalendar" parent="Props" unique_id=348835865 instance=ExtResource("ext_34")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.6, 5.3, 37.9)
@@ -7108,28 +7109,28 @@ transform = Transform3D(0.99939084, 0, 0.034899496, 0, 1, 0, -0.034899496, 0, 0.
 
 [node name="CagePeek0" parent="Props" unique_id=1761652461 instance=ExtResource("ext_43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.6, 0, 20.9)
-says = ["A sedan. There is a hat on the seat."]
+says = ["A sedan. On the seat, a hat with your size in it."]
 
 [node name="CageSheet1" parent="Props" unique_id=273432418 instance=ExtResource("ext_44")]
 transform = Transform3D(0.9998477, 0, -0.017452406, 0, 1, 0, 0.017452406, 0, 0.9998477, -28.4, 0, 20.9)
 
 [node name="CagePeek1" parent="Props" unique_id=1761652462 instance=ExtResource("ext_43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.4, 0, 20.9)
-says = ["Stacked chairs."]
+says = ["No car. Chairs, stacked in the shape of one."]
 
 [node name="CageSheet2" parent="Props" unique_id=273432419 instance=ExtResource("ext_44")]
 transform = Transform3D(0.9998477, 0, 0.017452406, 0, 1, 0, -0.017452406, 0, 0.9998477, -25.2, 0, 20.9)
 
 [node name="CagePeek2" parent="Props" unique_id=1761652463 instance=ExtResource("ext_43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.2, 0, 20.9)
-says = ["A coupe with 4 miles on it."]
+says = ["A coupe with 4 miles on it.", "5 miles."]
 
 [node name="CageSheet3" parent="Props" unique_id=273432420 instance=ExtResource("ext_44")]
 transform = Transform3D(0.99939084, 0, -0.034899496, 0, 1, 0, 0.034899496, 0, 0.99939084, -22, 0, 20.9)
 
 [node name="CagePeek3" parent="Props" unique_id=1761652464 instance=ExtResource("ext_43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 20.9)
-says = ["A coupe. The windows are fogged."]
+says = ["The windows are fogged. From inside."]
 
 [node name="CageLedger" parent="Props" unique_id=2143376363 instance=ExtResource("ext_16")]
 transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, -17.6, 0.77, 24.6)
@@ -7149,7 +7150,7 @@ hangs = 0.0
 
 [node name="CageDrain" parent="Props" unique_id=1747884230 instance=ExtResource("ext_49")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.4, 0, 20.4)
-says = "Dripping water."
+says = "Someone is winding a watch."
 
 [node name="Wash" parent="Props" unique_id=103845595 instance=ExtResource("ext_99")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 21)
@@ -7165,11 +7166,11 @@ hangs = 0.0
 
 [node name="WashDrain1" parent="Props" unique_id=953792794 instance=ExtResource("ext_49")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0, 21)
-says = "Water draining."
+says = "It drains. Then it goes on draining."
 
 [node name="WashDrain2" parent="Props" unique_id=953792795 instance=ExtResource("ext_49")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 21)
-says = "Water draining."
+says = "Gurgling. It almost has a tune."
 
 [node name="Cones" parent="Props" unique_id=1256200256 instance=ExtResource("ext_42")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, 29.6)
@@ -7183,7 +7184,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 45)
 
 [node name="Creeper" parent="Props" unique_id=161728078 instance=ExtResource("ext_46")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.55, 0, 48.8)
-says = "The oil pan has a new gasket."
+says = "Chalked on the oil pan: HELLO AGAIN."
 
 [node name="ShopAir" parent="Props" unique_id=1118712286 instance=ExtResource("ext_21")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28.9, 0, 40.2)
@@ -7257,7 +7258,7 @@ hangs = 0.0
 
 [node name="ShopDrain" parent="Props" unique_id=658317296 instance=ExtResource("ext_49")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.2, 0, 41.6)
-says = "A pump running."
+says = "Your own breathing, a moment late."
 
 [node name="ShopStool" parent="Props" unique_id=676193427 instance=ExtResource("ext_83")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.6, 0, 50.5)
@@ -7282,7 +7283,7 @@ second = "86311f"
 dust = 0.4
 plate = "9G-3020"
 battery = "dead"
-glove = "A repair estimate for a new clutch."
+glove = "A repair estimate. The total is the word 'yes.'"
 
 [node name="Jack0" parent="Props" unique_id=1263986737 instance=ExtResource("ext_82")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.82, -0.2, 46.9)
@@ -7469,7 +7470,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -46.
 [node name="ArchListen" parent="Props" unique_id=1781000309 instance=ExtResource("ext_43")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -54.85, 0, 43)
 prompt = "Knock on the bricks"
-says = ["It sounds hollow."]
+says = ["Two knocks come back. You gave one.", "Nothing, this time.", "Hooves. No: your heart."]
 size = Vector3(2.6, 2.3, 0.3)
 hears = "garage_thud"
 
@@ -7480,7 +7481,7 @@ standing = true
 
 [node name="StableDrain" parent="Props" unique_id=937051281 instance=ExtResource("ext_49")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.4, 0, 45.6)
-says = "Running water."
+says = "The elevator, though it isn't moving."
 
 [node name="StableLamp" parent="Props" unique_id=1069869069 instance=ExtResource("ext_17")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.6, 2.5, 38.1)
@@ -7501,7 +7502,7 @@ standing = true
 
 [node name="FanDrain" parent="Props" unique_id=2028884459 instance=ExtResource("ext_49")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 42.4)
-says = "Air moving in the pipe."
+says = "Wind, going down."
 
 [node name="FanLamp" parent="Props" unique_id=1233105447 instance=ExtResource("ext_17")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 49.9, 2.5, 40)
@@ -7592,27 +7593,27 @@ transform = Transform3D(0.4310706, 0, 0.92443395, 0, 1.02, 0, -0.92443395, 0, 0.
 
 [node name="Drain10" parent="Props" unique_id=1448592151 instance=ExtResource("ext_49")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.4, 4, 12.6)
-says = "Running water."
+says = "Water, a long way down."
 
 [node name="Drain11" parent="Props" unique_id=1448592152 instance=ExtResource("ext_49")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.4, 4, -21)
-says = "Dripping water."
+says = "A coin, still falling."
 
 [node name="Drain00" parent="Props" unique_id=1448592118 instance=ExtResource("ext_49")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.4, 0, -21.2)
-says = "Machinery on the floor below."
+says = "Machinery, below. Freight."
 
 [node name="Drain01" parent="Props" unique_id=1448592119 instance=ExtResource("ext_49")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.4, 0, 12.6)
-says = "Dripping water."
+says = "Nobody says your name."
 
 [node name="Drain02" parent="Props" unique_id=1448592120 instance=ExtResource("ext_49")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 28.6)
-says = "Running water."
+says = "Applause? No. Water."
 
 [node name="Drain03" parent="Props" unique_id=1448592121 instance=ExtResource("ext_49")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0, 11)
-says = "Dripping water."
+says = "Drip. Drip. A pause, exactly as long as you wait."
 
 [node name="MarksUpper" parent="Props" unique_id=1991963826 instance=ExtResource("ext_63")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)

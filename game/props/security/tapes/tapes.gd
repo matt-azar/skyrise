@@ -35,7 +35,7 @@ static func floors(node: Node) -> Array[Dictionary]:
 			made.append({"id": id, "number": "E", "name": "Elevator car"})
 		else:
 			var stop := Building.stop_at(int(camera.level))
-			made.append({"id": id, "number": String(stop.label), "name": String(stop.name)})
+			made.append({"id": id, "number": String(stop.label), "name": Visited.name_of(stop)})
 	return made
 
 

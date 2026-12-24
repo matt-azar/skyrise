@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from 6671d829a854beabcd7e9efbda0cbd53 as d28f44f7a53e5fa65bd65ac8398e291e
+
+[ext_resource type="Material" path="res://art/materials/rest_plaster.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(23, 79)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1.9, 2.72, 0.006)
+
+[node name="RestFoyerPlaster" type="StaticBody3D" unique_id=817695826]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0)
+mesh = SubResource("box_1")

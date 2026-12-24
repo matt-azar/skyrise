@@ -1,0 +1,63 @@
+{
+  "champagnes": [
+    { "id": "clemence", "name": "Clémence Brut, 1893", "about": "It is dry, with fine bubbles.", "foil": "#b08a45" },
+    { "id": "hippolyte", "name": "Hippolyte et Fils, 1899", "about": "It is light and tastes of apple.", "foil": "#7a2430" },
+    { "id": "twins", "name": "Deux Frères, 1904", "about": "It is fruity and a little sweet.", "foil": "#1f6468" },
+    { "id": "widow", "name": "Veuve Aubert, 1911", "about": "It is rich and tastes of toast.", "foil": "#2a2624" }
+  ],
+  "labels": [
+    "Clos Saint-Martin, 1911. Red Burgundy.",
+    "Clos Saint-Martin, 1908. White Burgundy.",
+    "Château Mirande, 1920. Red Bordeaux.",
+    "Château Mirande, 1906. Red Bordeaux.",
+    "Domaine du Val, 1919. Red Loire.",
+    "Domaine du Val, 1921. White Loire.",
+    "Côte du Moulin, 1911. Red Rhône.",
+    "Weber et Fils, 1915. Riesling, Alsace.",
+    "Weber et Fils, 1920. Gewürztraminer, Alsace.",
+    "Caves Perrault, 1906. Vin jaune, Jura.",
+    "Mas des Oliviers, 1923. Red Languedoc.",
+    "Château Lirac, 1904. Sauternes."
+  ],
+  "vintages": [
+    { "id": "absent", "name": "Clos des Tilleuls, 1898", "color": "#5a1016", "about": "It is an old Burgundy with a lot of sediment." },
+    { "id": "vide", "name": "Domaine du Val, 1904", "color": "#6e1a1c", "about": "It is a light red from the Loire." },
+    { "id": "chaise", "name": "Château Mirande, 1906", "color": "#4a0c18", "about": "It is a Bordeaux with a heavy sediment." },
+    { "id": "minuit", "name": "Côte du Moulin, 1911", "color": "#3e0a1c", "about": "It is a dark red from the Rhône." },
+    { "id": "personne", "name": "Réserve de la Maison, 1900", "color": "#6a2016", "about": "It was bottled for the opening of the restaurant." }
+  ],
+  "regions": [
+    { "id": "loire", "name": "Loire", "at": [0.37, 0.42] },
+    { "id": "alsace", "name": "Alsace", "at": [0.845, 0.31] },
+    { "id": "burgundy", "name": "Burgundy", "at": [0.67, 0.44] },
+    { "id": "jura", "name": "Jura", "at": [0.775, 0.5] },
+    { "id": "bordeaux", "name": "Bordeaux", "at": [0.385, 0.69] },
+    { "id": "rhone", "name": "Rhône", "at": [0.7, 0.65] },
+    { "id": "provence", "name": "Provence", "at": [0.8, 0.745] },
+    { "id": "languedoc", "name": "Languedoc", "at": [0.565, 0.79] }
+  ],
+  "wines": [
+    { "region": "alsace", "color": "#dfe08a", "look": "Pale, with a green tint", "nose": ["lime", "wet slate", "green apple"], "taste": "Dry and sharp.", "remark": "Alsace. Riesling." },
+    { "region": "alsace", "color": "#e6c95e", "look": "Deep gold", "nose": ["roses", "lychee", "ginger"], "taste": "Full and spicy.", "remark": "Alsace. Gewürztraminer." },
+    { "region": "loire", "color": "#e8e6a8", "look": "Very pale", "nose": ["flint", "gooseberry", "cut grass"], "taste": "Crisp and dry.", "remark": "Loire. Sauvignon blanc." },
+    { "region": "loire", "color": "#8e1f3a", "look": "Bright red, thin at the rim", "nose": ["pencil shavings", "raspberry", "green pepper"], "taste": "Cool and light.", "remark": "Loire. Cabernet franc." },
+    { "region": "burgundy", "color": "#8a2430", "look": "Garnet and clear", "nose": ["cherry", "damp leaves", "mushroom"], "taste": "Soft, with a long finish.", "remark": "Burgundy. Pinot noir." },
+    { "region": "burgundy", "color": "#e8cf6e", "look": "Straw gold", "nose": ["hazelnut", "butter", "white peach"], "taste": "Round and fresh.", "remark": "Burgundy. Chardonnay." },
+    { "region": "jura", "color": "#d9a838", "look": "Deep yellow", "nose": ["walnut", "old apples", "curry"], "taste": "Dry and salty.", "remark": "Jura. Vin jaune." },
+    { "region": "bordeaux", "color": "#4e0f22", "look": "Dark, with a brick edge", "nose": ["cedar", "black currant", "tobacco"], "taste": "Firm, with strong tannin.", "remark": "Bordeaux. Cabernet sauvignon." },
+    { "region": "bordeaux", "color": "#e2a032", "look": "Thick gold", "nose": ["apricot", "honey", "saffron"], "taste": "Very sweet.", "remark": "Bordeaux. Sauternes." },
+    { "region": "rhone", "color": "#3c0a26", "look": "Dark purple", "nose": ["black pepper", "violets", "smoke"], "taste": "Warm and peppery.", "remark": "Rhône. Syrah." },
+    { "region": "provence", "color": "#eeb09a", "look": "Pale pink", "nose": ["peach", "thyme", "sea salt"], "taste": "Light and dry.", "remark": "Provence. Rosé." },
+    { "region": "languedoc", "color": "#5e1220", "look": "Deep red", "nose": ["warm stone", "black olive", "rosemary"], "taste": "Full and rustic.", "remark": "Languedoc. Carignan." }
+  ],
+  "titles": ["Personne", "Dinner", "Menu of the Evening", "Seven Courses", "Spring Menu", "Summer Menu", "Autumn Menu", "Winter Menu"],
+  "mottos": ["Everything is ready.", "Dinner is served at eight.", "Founded in 1900.", "With our compliments.", "Please ask for the wine list.", "Good evening.", "Seven courses.", "Thank you for your visit."],
+  "theories": [
+    { "who": "Anselme", "note": "Dr. Lemoine", "say": "Anselme thinks it is Dr. Lemoine, because he writes at the table." },
+    { "who": "Mme. Rose", "note": "Mme. Astruc", "say": "Rose thinks it is Mme. Astruc, because she gives a different name each time." },
+    { "who": "Gaspard", "note": "M. Personne", "say": "Gaspard thinks it is M. Personne, because he always dines alone." },
+    { "who": "Bettine", "note": "Table 5", "say": "Bettine thinks it is the man at table 5, because he asked for the soufflé recipe." },
+    { "who": "Lucien", "note": "M. Hallier", "say": "Lucien thinks it is M. Hallier, because he reads the whole wine list." },
+    { "who": "Odile", "note": "Anybody", "say": "Odile says that it could be anybody, and that every plate must be right." }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "about": "Everything the Comet Diner serves. 'lingo' is how the counter calls it to the cook, 'from' is where it is made: grill, fryer, fountain, coffee or case. 'steps' is what a good one has, in order. Prices are in cents.",
+  "items": {
+    "hamburger": {"title": "Hamburger", "lingo": "Burn one", "from": "grill", "price": 35, "steps": ["bun_bottom", "patty", "bun_top"]},
+    "cheeseburger": {"title": "Cheeseburger", "lingo": "Burn one, put a slicker on it", "from": "grill", "price": 40, "steps": ["bun_bottom", "patty", "cheese", "bun_top"]},
+    "comet_burger": {"title": "Comet Burger", "lingo": "Send up a Comet", "from": "grill", "price": 55, "steps": ["bun_bottom", "patty", "cheese", "patty", "onion", "pickle", "bun_top"]},
+    "garden_burger": {"title": "Burger with the works", "lingo": "Burn one, drag it through the garden", "from": "grill", "price": 45, "steps": ["bun_bottom", "patty", "lettuce", "tomato", "onion", "pickle", "bun_top"]},
+    "grilled_cheese": {"title": "Grilled cheese", "lingo": "Jack", "from": "grill", "price": 30, "steps": ["bread", "cheese", "bread"]},
+    "eggs_on_toast": {"title": "Two eggs on toast", "lingo": "Adam and Eve on a raft", "from": "grill", "price": 40, "steps": ["bread", "egg", "egg"]},
+    "pancakes": {"title": "Short stack", "lingo": "Stack of three", "from": "grill", "price": 35, "steps": ["pancake", "pancake", "pancake", "butter"]},
+    "hot_dog": {"title": "Hot dog", "lingo": "Bow-wow", "from": "grill", "price": 25, "steps": ["roll", "frank", "mustard"]},
+    "fries": {"title": "French fries", "lingo": "Frog sticks", "from": "fryer", "price": 20},
+    "onion_rings": {"title": "Onion rings", "lingo": "Wedding bands", "from": "fryer", "price": 25},
+    "cola": {"title": "Comet Cola", "lingo": "Shoot one", "from": "fountain", "price": 10},
+    "cherry_cola": {"title": "Cherry Comet", "lingo": "Shoot one in the red", "from": "fountain", "price": 15},
+    "root_beer_float": {"title": "Root beer float", "lingo": "Black cow", "from": "fountain", "price": 30},
+    "chocolate_shake": {"title": "Chocolate shake", "lingo": "Shake one in the mud", "from": "fountain", "price": 35},
+    "strawberry_shake": {"title": "Strawberry shake", "lingo": "Shake one in the patch", "from": "fountain", "price": 35},
+    "vanilla_shake": {"title": "Vanilla shake", "lingo": "Shake one, white", "from": "fountain", "price": 35},
+    "banana_split": {"title": "Banana split", "lingo": "Houseboat", "from": "fountain", "price": 50},
+    "sundae": {"title": "Hot fudge sundae", "lingo": "Bucket of mud", "from": "fountain", "price": 40},
+    "coffee": {"title": "Coffee", "lingo": "Draw one", "from": "coffee", "price": 10},
+    "cherry_pie": {"title": "Cherry pie", "lingo": "Cherry Eve", "from": "case", "price": 25},
+    "apple_pie": {"title": "Apple pie", "lingo": "Eve with a lid on", "from": "case", "price": 25},
+    "lemon_pie": {"title": "Lemon meringue pie", "lingo": "Sunny cloud", "from": "case", "price": 25},
+    "doughnut": {"title": "Doughnut", "lingo": "Sinker", "from": "case", "price": 5}
+  }
+}

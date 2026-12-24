@@ -1,0 +1,8 @@
+{
+  "lines": {
+    "tube_1": {"voice": "bm_fable", "effect": "phone", "text": "Cellar, this is Lucien. The next case of absinthe arrives on Thursday."},
+    "tube_2": {"voice": "bm_fable", "effect": "phone", "text": "I have only two bottles of the marc left. Please offer the cognac first."},
+    "tube_3": {"voice": "bm_fable", "effect": "phone", "text": "If you start the violin machine, please leave the tube open. I can hear it down here."},
+    "tube_4": {"voice": "bm_fable", "effect": "phone", "text": "M. Personne has one absinthe, at the last stool. He pays in cash."}
+  }
+}

@@ -136,7 +136,7 @@ class Drawing extends Control:
 			y = minf(y, last - 36.0) # Close levels keep their labels apart.
 			last = y
 			draw_line(Vector2(middle + 0.3 * unit, y), Vector2(middle + 0.44 * unit, y), LINE, 2.0)
-			draw_string(serif, Vector2(middle + 0.47 * unit, y + 9), "%s   %s" % [stop.label, stop.name], HORIZONTAL_ALIGNMENT_LEFT, -1, 30, LINE)
+			draw_string(serif, Vector2(middle + 0.47 * unit, y + 9), "%s   %s" % [stop.label, Visited.name_of(stop)], HORIZONTAL_ALIGNMENT_LEFT, -1, 30, LINE)
 		draw_string(hand, Vector2(70, foot - 2.4 * unit), "no stairs drawn", HORIZONTAL_ALIGNMENT_LEFT, -1, 50, PENCIL)
 		draw_string(hand, Vector2(70, foot - 2.4 * unit + 54), "above 80", HORIZONTAL_ALIGNMENT_LEFT, -1, 50, PENCIL)
 		draw_string(Lettering.font("deco"), Vector2(60, size.y - 62), "THE TOWER, 1 : 100", HORIZONTAL_ALIGNMENT_LEFT, -1, 58, LINE)

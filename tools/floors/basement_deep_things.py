@@ -123,7 +123,7 @@ def fill(g):
     put("doc_digger", "document", -28.42, -7.35, 8, .84, 0, text="basement_deep/digger")
     for y_, x, z, yaw, text, mat in [("1931", 3.6, 1.58, 0, "TOWER COMPANY", "deep_dressed"), ("1664", -8.4, 5.82, 0, "for the well", "deep_dressed"), ("1791", 9.6, 9.52, 0, "raised on\nthe old wall", "deep_dressed"), ("1846", 14.5, -14.43, 0, "Hale & Daughter", "deep_dressed"), ("1609", -24.2, 21.72, 180, "new piles", "deep_wood_own"), ("2091", 19.68, 20.0, -90, "Tower\nCompany", "deep_dressed")]:
         put(f"stone_{y_}", "deep_cornerstone", x, z, yaw, 0, 0, year=y_, text=text, material=mat)
-    for i, (x, z, yaw, st, y) in enumerate([(-14.94, -6.4, -90, 1, 1.35), (-11.4, -12.14, 180, 1, 1.35), (-39.34, -6, 90, 1, 1.35), (.84, 21, -90, 1, 1.35), (3.16, 24, 90, 1, 1.35), (20.66, -2, 90, 1, 1.35), (-26.16, .5, -90, 0, 1.35), (2.84, -17.9, -90, 0, 1.35), (47.84, 25.4, -90, 1, -.65)]): put(f"matches_{i}", "deep_matches", x, z, yaw, y, st)
+    for i, (x, z, yaw, st, y) in enumerate([(-14.94, -6.4, -90, 1, 1.35), (-10.3, -12.14, 180, 1, 1.35), (-39.34, -6, 90, 1, 1.35), (.84, 21, -90, 1, 1.35), (3.16, 24, 90, 1, 1.35), (20.66, -2, 90, 1, 1.35), (-26.16, .5, -90, 0, 1.35), (2.84, -17.9, -90, 0, 1.35), (47.84, 25.4, -90, 1, -.65)]): put(f"matches_{i}", "deep_matches", x, z, yaw, y, st)
     put("chalk", "deep_chalk", -10.9, -18.35, 0, .94); put("chalk_low", "deep_chalk", -35.0, 5.4, 0, .02, 0)
     for n, x, z, hung, st, y in [("quay", 6.9, 7.6, False, 1, 0), ("porch", -11.3, 16.2, False, 1, 0), ("boathouse", 4.0, 26.9, False, 1, 0), ("west", -42.4, -16.9, False, 1, 0), ("passage", 5.4, -10.6, True, 1, 0), ("cistern", 51.8, -11, False, 1, 0), ("cistern_s", 34.4, 3.9, False, 1, 0),
                                  ("sump", 23, 33.4, False, 1, -2), ("pool", -32, 32.2, False, 1, 0), ("ring", -10, -8, False, 0, 0), ("piles", -34.9, 16, False, 0, 0), ("last", 12.7, 20.4, False, 0, 0)]:
@@ -136,7 +136,7 @@ def fill(g):
     put("map", "deep_map", -11.84, 22.6, 90, 1.55); put("lodge_desk", "deep_desk", -2.5, 19.2, 180); put("lodge_stool", "deep_stool", -2.5, 20.1, 180)
     put("doc_log", "document", -2.45, 19.22, 180, .78, text="basement_deep/log")
     put("lodge_stove", "deep_stove", .3, 23.6, -90); put("lodge_rocker", "deep_rocker", -1.6, 23.9, 70); put("lodge_rug", "deep_rug", -3.2, 23.6)
-    put("lodge_bed", "deep_bed", -11.3, 25.7, 0); put("lodge_shelf", "deep_shelf", -5.4, 26.6, 180); put("lodge_coats", "deep_oilskins", -9.4, 18.56, 0, 1.75); put("lodge_barrel", "deep_barrel", .5, 26.4)
+    put("lodge_bed", "deep_bed", -11.3, 25.7, 0); put("lodge_shelf", "deep_shelf", -5.4, 26.6, 180); put("lodge_coats", "deep_oilskins", -7.34, 18.56, 0, 1.75); put("lodge_barrel", "deep_barrel", .5, 26.4)
     put("lodge_table", "deep_table_laid", -7.2, 22.6, 20); put("lodge_chair_a", "deep_stool", -7.7, 23.6, 200); put("lodge_chair_b", "deep_stool", -6.7, 21.6, 20); put("lodge_dresser", "deep_dresser", .68, 20.6, -90)
     put("lodge_chest", "deep_crate", -11.4, 23.9, 90); put("lodge_lamp_oars", "deep_oars", -8.8, 26.84, 180, 1.2)
     put("lodge_crate", "deep_crate", -8.6, 26.5, 180); put("lodge_bucket", "deep_bucket", .4, 22.7)

@@ -4,7 +4,7 @@
     "mall_bed_0": {"merge": true, "script": "res://game/props/mall/beds/bed.gd", "boxes": [
       {"size": [3.1, 2.95, 0.05], "at": [0.12, 0, -1.13], "material": "#b8a8d0 r0.9", "solid": false},
       {"size": [3.1, 0.05, 0.07], "at": [0.12, 2.95, -1.12], "material": "#f4e6ee r0.8", "solid": false},
-      {"size": [3.1, 0.1, 0.065], "at": [0.12, 0.02, -1.12], "material": "#f4e6ee r0.8", "solid": false},
+      {"size": [3.1, 0.1, 0.065], "at": [0.1215, 0.02, -1.12], "material": "#f4e6ee r0.8", "solid": false},
       {"size": [0.44, 0.5, 0.4], "at": [1.18, 0.05, -0.82], "material": "#f4e6ee r0.6", "radius": 0.02},
       {"size": [0.36, 0.16, 0.02], "at": [1.18, 0.32, -0.615], "material": "#efe0cc r0.85", "radius": 0.008, "solid": false},
       {"size": [0.36, 0.16, 0.02], "at": [1.18, 0.12, -0.615], "material": "#efe0cc r0.85", "radius": 0.008, "solid": false},
@@ -28,7 +28,7 @@
     "mall_bed_1": {"merge": true, "script": "res://game/props/mall/beds/bed.gd", "boxes": [
       {"size": [3.1, 2.95, 0.05], "at": [0.12, 0, -1.13], "material": "#d8c8a0 r0.9", "solid": false},
       {"size": [3.1, 0.05, 0.07], "at": [0.12, 2.95, -1.12], "material": "#8a5a3a r0.7", "solid": false},
-      {"size": [3.1, 0.1, 0.065], "at": [0.12, 0.02, -1.12], "material": "#8a5a3a r0.7", "solid": false},
+      {"size": [3.1, 0.1, 0.065], "at": [0.1215, 0.02, -1.12], "material": "#8a5a3a r0.7", "solid": false},
       {"size": [0.44, 0.5, 0.4], "at": [1.18, 0.05, -0.82], "material": "wood", "radius": 0.02},
       {"size": [0.36, 0.16, 0.02], "at": [1.18, 0.32, -0.615], "material": "#efe0cc r0.85", "radius": 0.008, "solid": false},
       {"size": [0.36, 0.16, 0.02], "at": [1.18, 0.12, -0.615], "material": "#efe0cc r0.85", "radius": 0.008, "solid": false},
@@ -61,7 +61,7 @@
     "mall_bed_2": {"merge": true, "script": "res://game/props/mall/beds/bed.gd", "boxes": [
       {"size": [3.1, 2.95, 0.05], "at": [0.12, 0, -1.13], "material": "#1f6a86 r0.9", "solid": false},
       {"size": [3.1, 0.05, 0.07], "at": [0.12, 2.95, -1.12], "material": "#e2bda4 r0.8", "solid": false},
-      {"size": [3.1, 0.1, 0.065], "at": [0.12, 0.02, -1.12], "material": "#e2bda4 r0.8", "solid": false},
+      {"size": [3.1, 0.1, 0.065], "at": [0.1215, 0.02, -1.12], "material": "#e2bda4 r0.8", "solid": false},
       {"size": [0.44, 0.5, 0.4], "at": [1.18, 0.05, -0.82], "material": "#e2bda4 r0.6", "radius": 0.02},
       {"size": [0.36, 0.16, 0.02], "at": [1.18, 0.32, -0.615], "material": "#efe0cc r0.85", "radius": 0.008, "solid": false},
       {"size": [0.36, 0.16, 0.02], "at": [1.18, 0.12, -0.615], "material": "#efe0cc r0.85", "radius": 0.008, "solid": false},
@@ -88,7 +88,7 @@
     "mall_bed_3": {"merge": true, "script": "res://game/props/mall/beds/bed.gd", "boxes": [
       {"size": [3.1, 2.95, 0.05], "at": [0.12, 0, -1.13], "material": "#4a2246 r0.8", "solid": false},
       {"size": [3.1, 0.05, 0.07], "at": [0.12, 2.95, -1.12], "material": "#f0b040 r0.5", "solid": false},
-      {"size": [3.1, 0.1, 0.065], "at": [0.12, 0.02, -1.12], "material": "#f0b040 r0.5", "solid": false},
+      {"size": [3.1, 0.1, 0.065], "at": [0.1215, 0.02, -1.12], "material": "#f0b040 r0.5", "solid": false},
       {"size": [0.44, 0.5, 0.4], "at": [1.13, 0.05, -0.82], "material": "#6a3a62 r0.5", "radius": 0.02},
       {"size": [0.36, 0.16, 0.02], "at": [1.13, 0.32, -0.615], "material": "#efe0cc r0.85", "radius": 0.008, "solid": false},
       {"size": [0.36, 0.16, 0.02], "at": [1.13, 0.12, -0.615], "material": "#efe0cc r0.85", "radius": 0.008, "solid": false},
@@ -110,7 +110,7 @@
     "mall_bed_4": {"merge": true, "script": "res://game/props/mall/beds/bed.gd", "boxes": [
       {"size": [3.1, 2.95, 0.05], "at": [0.12, 0, -1.13], "material": "#24306e r0.9", "solid": false},
       {"size": [3.1, 0.05, 0.07], "at": [0.12, 2.95, -1.12], "material": "#d86c9c r0.6", "solid": false},
-      {"size": [3.1, 0.1, 0.065], "at": [0.12, 0.02, -1.12], "material": "#d86c9c r0.6", "solid": false},
+      {"size": [3.1, 0.1, 0.065], "at": [0.1215, 0.02, -1.12], "material": "#d86c9c r0.6", "solid": false},
       {"size": [0.44, 0.5, 0.4], "at": [0.93, 0.05, -0.82], "material": "#d86c9c r0.5", "radius": 0.02},
       {"size": [0.36, 0.16, 0.02], "at": [0.93, 0.32, -0.615], "material": "#efe0cc r0.85", "radius": 0.008, "solid": false},
       {"size": [0.36, 0.16, 0.02], "at": [0.93, 0.12, -0.615], "material": "#efe0cc r0.85", "radius": 0.008, "solid": false},
@@ -148,7 +148,7 @@
     "mall_bed_5": {"merge": true, "script": "res://game/props/mall/beds/bed.gd", "boxes": [
       {"size": [3.1, 2.95, 0.05], "at": [0.12, 0, -1.13], "material": "#d88a78 r0.9", "solid": false},
       {"size": [3.1, 0.05, 0.07], "at": [0.12, 2.95, -1.12], "material": "#4a2246 r0.6", "solid": false},
-      {"size": [3.1, 0.1, 0.065], "at": [0.12, 0.02, -1.12], "material": "#4a2246 r0.6", "solid": false},
+      {"size": [3.1, 0.1, 0.065], "at": [0.1215, 0.02, -1.12], "material": "#4a2246 r0.6", "solid": false},
       {"size": [0.44, 0.5, 0.4], "at": [1.18, 0.05, -0.82], "material": "wood", "radius": 0.02},
       {"size": [0.36, 0.16, 0.02], "at": [1.18, 0.32, -0.615], "material": "#efe0cc r0.85", "radius": 0.008, "solid": false},
       {"size": [0.36, 0.16, 0.02], "at": [1.18, 0.12, -0.615], "material": "#efe0cc r0.85", "radius": 0.008, "solid": false},

@@ -261,6 +261,8 @@ func test_gym_training_cardio() -> void:
 	await wait_until(func() -> bool: return climber.level() == 21, 8.0, "a floor to go by")
 	Input.action_release(&"forward")
 	climber._station.leave()
+	equal(climber.name_of(30), "NOT VISITED", "level 30 on the climber before a visit")
+	Facts.announce(&"floor_entered", "30")
 	equal(climber.name_of(30), "CORPORATE OFFICE", "level 30 on the climber")
 	equal(climber.name_of(82), "ROOF", "the roof on the climber")
 
