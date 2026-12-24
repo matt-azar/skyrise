@@ -362,6 +362,27 @@ art/sounds/loop_greenhouse_hose.ogg,Made by tools/audio/sounds.py,Made for Skyri
 art/sounds/flush.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_dryer.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/pop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+https://github.com/matt-azar/skyrise/releases/download/films-1/the_bat_whispers.ogv,"The Bat Whispers (1930), with its original sound, converted by tools/theater/films.py. Not in the repository: ordered from inside the game",https://archive.org/details/THEBATWHISPERSstanard35mmVersion,Roland West,"Public domain in the US (published 1930, before 1931)"
+art/kinema/disc_cats.jpg,"Phenakistoscope disc with cats and a donkey, c. 1830","https://commons.wikimedia.org/wiki/File:Optical_Toy,_Phenakistiscope_Disc_with_Cats_and_Donkey,_ca._1830_(CH_18607981).jpg","Unknown artist; published by Jos. Bermann, Vienna","Public domain in the US (published c. 1830, before 1931)"
+art/kinema/disc_dancer.jpg,"Phenakistoscope disc with a dancing man, c. 1835","https://commons.wikimedia.org/wiki/File:Optical_Toy,_Phenakistiscope_Disc_with_Dancing_Man,_ca._1835_(CH_18607977).jpg","Unknown artist; published by Trentsensky & Vieweg, Vienna","Public domain in the US (published c. 1835, before 1931)"
+art/kinema/disc_shapes.jpg,"Phenakistoscope disc with geometric shapes, c. 1840","https://commons.wikimedia.org/wiki/File:Optical_Toy,_Phenakistiscope_Disc_with_Geometric_Shapes,_ca._1840_(CH_18607983).jpg","Unknown artist; published by Josef Bermann, Vienna","Public domain in the US (published c. 1840, before 1931)"
+art/kinema/strip_waltz.jpg,"Zoetrope strip of dancers, c. 1860","https://commons.wikimedia.org/wiki/File:Print,_Zoetrope_Strip,_Dancers,_ca._1860_(CH_18760339).jpg",Unknown artist,"Public domain in the US (published c. 1860, before 1931)"
+art/kinema/strip_dog.jpg,"Zoetrope strip of a dog catching a ball, c. 1860","https://commons.wikimedia.org/wiki/File:Print,_Zoetrope_Strip,_Dog_Catching_Ball,_ca._1860_(CH_18760345).jpg",Unknown artist,"Public domain in the US (published c. 1860, before 1931)"
+art/kinema/horse.jpg,"The Horse in Motion: Sallie Gardner, 1878",https://commons.wikimedia.org/wiki/File:Eadweard_Muybridge-Sallie_Gardner_1878.jpg,Eadweard Muybridge,"Public domain in the US (published 1878, before 1931)"
+art/kinema/slide_garden.jpg,"Hand-colored lantern slide of a Newport garden, 1917","https://commons.wikimedia.org/wiki/File:%22Beacon_Hill_House,%22_Arthur_Curtiss_James_house,_Beacon_Hill_Road,_Newport,_Rhode_Island._Vegetable_garden_LCCN2008675700.jpg",Frances Benjamin Johnston,Public domain (marked so on the file page; made 1917)
+art/kinema/slide_comet.jpg,The Great Comet of 1881,https://commons.wikimedia.org/wiki/File:Trouvelot_-_The_great_comet_of_1881_-_1881.jpg,Étienne Léopold Trouvelot,"Public domain in the US (published 1881, before 1931)"
+art/kinema/slide_eclipse.jpg,"Total eclipse of the sun, 1878",https://commons.wikimedia.org/wiki/File:Trouvelot_-_Total_eclipse_of_the_sun_-_1878.jpg,Étienne Léopold Trouvelot,"Public domain in the US (published 1881-82, before 1931)"
+art/kinema/slide_skeleton.jpg,"Sketches for a magic lantern slide, 1659",https://commons.wikimedia.org/wiki/File:1659_Christiaan_Huygens_-_figure1_for_magic_lantern.jpg,Christiaan Huygens,"Public domain (drawn 1659, author died 1695)"
+art/kinema/strip_moth.jpg,Zoetrope strip of a moth (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
+art/kinema/strip_stairs.jpg,Zoetrope strip of a man on stairs (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
+art/kinema/slide_notice.jpg,Lantern slide: Kindly Remain Seated (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
+art/kinema/slide_room.jpg,Lantern slide of a room (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
+art/kinema/thaumatrope.jpg,Bird and cage (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
+art/kinema/puppets.png,Shadow puppets (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
+art/kinema/town.png,Shadow theater skyline (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
+art/sounds/loop_kinema_spin.ogg,Spinning drum (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
+art/sounds/kinema_slide.ogg,Lantern slide carrier (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
+art/sounds/kinema_hoof.ogg,Hoofbeat (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
 art/textures/aq_sea/,"Rock, coral and sand height maps for the aquarium, drawn by tools/aquarium/detail.py",Made for Skyrise,Skyrise,Own work
 game/props/aquarium/generated/,"Rocks, corals, kelp and lost things, sculpted by scripts/scenery",Made for Skyrise,Skyrise,Own work
 art/sounds/aquarium_jar_pop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
@@ -668,8 +689,6 @@ art/models/museum_off_ayeaye/,Daubentonia madagascariensis: Mandible,https://3d.
 art/models/museum_off_urchin/,Hemicidaris crenularis (Lamarck),https://3d.si.edu/object/3d/28591049-ec52-495c-9e4b-b46fe02ecc57,Smithsonian Institution,CC0
 art/textures/museum_off_world/,Antique style world map drawn from Natural Earth outlines,https://www.naturalearthdata.com/,Skyrise and Natural Earth,Public domain
 art/sounds/*museum_*.ogg,Made by tools/audio/museum/,Made for Skyrise,Skyrise,Own work
-art/theater/flipbooks/supper.jpg,"Cards cut from The Haunted House (1908) by tools/theater/flipbooks.py",https://archive.org/details/NawiedzonyDom1908ReSegundoDeChomon,Segundo de Chomón,"Public domain in the US (published 1908, before 1931)"
-art/theater/flipbooks/voyage.jpg,"Cards cut from A Trip to the Moon (1902) by tools/theater/flipbooks.py",https://archive.org/details/a-trip-to-the-moon-le-voyage-dans-la-lune-1902,Georges Méliès,"Public domain in the US (published 1902, before 1931)"
 art/sounds/card.ogg,Made by game/skyos/make_sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/key_tap.ogg,Made by game/skyos/make_sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/mouse_click.ogg,Made by game/skyos/make_sounds.py,Made for Skyrise,Skyrise,Own work
@@ -788,6 +807,20 @@ art/textures/museum_prints/posters.webp (ferns),"Poster for an invented exhibiti
 art/textures/museum_prints/posters.webp (ice),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
 art/textures/museum_prints/posters.webp (beetles),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
 art/textures/museum_prints/posters.webp (comet),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
+art/theater_decor/house.jpg,"Photograph of a theater interior, c1909; cropped and resized by tools/theater/decor.py",https://www.loc.gov/item/2002711649/,"Decorators' Supply Co., Chicago",No known restrictions on publication (Library of Congress)
+art/theater_decor/canton.jpg,"Photograph of a movie house, 1921; cropped and resized by tools/theater/decor.py",https://www.loc.gov/item/2005676198/,Wittemann Collection,No known restrictions on publication (Library of Congress)
+art/theater_decor/patent.jpg,"Drawing from US patent 707,934, Projecting-Kinetoscope, 1902; cropped and resized by tools/theater/decor.py",https://patents.google.com/patent/US707934A/en,Woodville Latham,Public domain (US patent drawing granted 1902)
+art/theater_decor/portraits.jpg,"Three studio portraits: Viola Dana, Valentino, Lillian Gish; cropped and resized by tools/theater/decor.py",https://www.loc.gov/item/2014715546/ https://www.loc.gov/item/2014718942/ https://www.loc.gov/item/2014712807/,Bain News Service,No known restrictions on publication (Library of Congress)
+art/theater_decor/cards_moon.jpg,"Lobby cards with stills from A Trip to the Moon (1902), made by tools/theater/decor.py",https://archive.org/details/a-trip-to-the-moon-le-voyage-dans-la-lune-1902,Georges Méliès,"Public domain in the US (published 1902, before 1931)"
+art/theater_decor/cards_usher.jpg,"Lobby cards with stills from The Fall of the House of Usher (1928), made by tools/theater/decor.py",https://archive.org/details/Fall_of_the_House_of_Usher_1928_Watson,J. S. Watson and Melville Webber,"Public domain in the US (published 1928, before 1931)"
+art/theater_decor/cards_haunted_house.jpg,"Lobby cards with stills from The Haunted House (1908), made by tools/theater/decor.py",https://archive.org/details/NawiedzonyDom1908ReSegundoDeChomon,Segundo de Chomón,"Public domain in the US (published 1908, before 1931)"
+art/theater_decor/cards_skyscrapers.jpg,"Lobby cards with stills from The Skyscrapers of New York (1906), made by tools/theater/decor.py",https://archive.org/details/TheSkyscrapersOfNewYork,F. A. Dobson,"Public domain in the US (published 1906, before 1931)"
+art/theater_decor/cards_subway.jpg,"Lobby cards with stills from Interior New York Subway (1905), made by tools/theater/decor.py",https://archive.org/details/new-york-city-subway-ride,G. W. Bitzer,"Public domain in the US (published 1905, before 1931)"
+art/theater_decor/cards_manhatta.jpg,"Lobby cards with stills from Manhatta (1921), made by tools/theater/decor.py",https://archive.org/details/Manhatta_1921,Charles Sheeler and Paul Strand,"Public domain in the US (published 1921, before 1931)"
+art/theater_decor/cards_bat_whispers.jpg,"Lobby cards with stills from The Bat Whispers (1930), made by tools/theater/decor.py",https://archive.org/details/THEBATWHISPERSstanard35mmVersion,Roland West,"Public domain in the US since January 1, 2026 (published 1930, before 1931)"
+art/theater_decor/strip.jpg,"Twelve frames of The Bat Whispers (1930) on a light table, made by tools/theater/decor.py",https://archive.org/details/THEBATWHISPERSstanard35mmVersion,Roland West,"Public domain in the US since January 1, 2026 (published 1930, before 1931)"
+art/theater_decor/papers.jpg,"Usher rules, programs and tickets",Made by tools/theater/decor.py,Skyrise,Own work
+art/theater_decor/clock.jpg,Clock face,Made by tools/theater/decor.py,Skyrise,Own work
 art/mezzanine/globe.jpg,Globe map drawn from Natural Earth 1:110m land,https://www.naturalearthdata.com/,Natural Earth; drawn for Skyrise,Public domain
 art/mezzanine/,Slides made from views of the game itself by game/props/mezzanine/make_slides.gd and make_art.py,Made for Skyrise,Skyrise,Own work
 art/sounds/mezzanine/,Made in code; the jukebox tunes are public domain works,Made for Skyrise,Skyrise,Own work
