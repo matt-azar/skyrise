@@ -31,7 +31,7 @@ func _ready() -> void:
 		if i % 8 == 0:
 			made.text(str(i * 5), 0.036, DIAL + Vector3(-sin(turn), cos(turn), 0) * 0.158, GymClub.INK, "bold")
 	made.text("POUNDS", 0.026, DIAL + Vector3(0, -0.06, 0), GymClub.ORANGE, "round")
-	made.text("TEST YOUR GRIP", 0.075, Vector3(0, 1.3, 0.0325), GymClub.INK, "round")
+	made.text("TEST YOUR GRIP", 0.062, Vector3(0, 1.3, 0.0325), GymClub.INK, "round")
 	made.text("One cent. Already paid.", 0.036, Vector3(0, 1.235, 0.0325), GymClub.COBALT, "bold")
 	part(made.build(), Vector3.ZERO)
 	_needle = pivot(DIAL + Vector3(0, 0, 0.004))

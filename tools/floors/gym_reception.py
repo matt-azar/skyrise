@@ -55,8 +55,8 @@ def bow(inset, start, end, n=36):
 
 
 def band(outer, inner, low, high, mat, start=0.0, end=None):
-    end = end or 180 - math.degrees(math.asin(FLAP / (DEEP - outer)))
-    return flat(bow(outer, start, end) + bow(inner, start, end)[::-1], low, high, mat)
+    until = lambda inset: end or 180 - math.degrees(math.asin(FLAP / (DEEP - inset))) # Cut straight where the flap begins
+    return flat(bow(outer, start, until(outer)) + bow(inner, start, until(inner))[::-1], low, high, mat)
 
 
 def front_desk():
@@ -73,7 +73,7 @@ def front_desk():
     q += [b(0.5, 0.94, 0.03, -2.14, 0.05, FLAP + 0.03, GLOSS), b(0.5, 0.94, 0.03, 2.24, 0.05, 0.03, GLOSS)]
     q += [b(0.6, 0.02, 0.26, 0.62, 0.7, 2.39, GLOSS), b(0.02, 0.27, 0.26, 0.33, 0.71, 2.39, GLOSS), b(0.02, 0.27, 0.26, 0.91, 0.71, 2.39, GLOSS)]
     for i, (x, z, turn) in enumerate(((-1.0, 2.2, 0), (-0.62, 2.36, 0), (1.45, 1.95, 0), (1.75, 1.62, 0))):
-        q += [b(0.26, 0.2, 0.26, x, 0.465, z - 0.05, STRIPES[(i * 2) % 5]), b(0.27, 0.03, 0.27, x, 0.665, z - 0.05, PAPER)]
+        q += [b(0.26, 0.2, 0.26, x, 0.465, z - 0.05, STRIPES[(i * 2) % 5]), b(0.27, 0.03, 0.27, x, 0.665, z - 0.05, INK)]
     add("desk", q, script="desk")
 
 
@@ -157,7 +157,7 @@ def directory():
 def trophies():
     W = 2.3
     q = [hit(W, 0.5, 0.44, 0, 0, 0), hit(W, 2.1, 0.06, 0, 0, -0.2), hit(0.05, 2.1, 0.44, -W / 2, 0, 0), hit(0.05, 2.1, 0.44, W / 2, 0, 0)]
-    q += [b(W, 0.44, 0.44, 0, 0.06, 0, GLOSS), b(W - 0.06, 0.06, 0.38, 0, 0, 0, INK), b(W, 0.06, 0.44, 0, 2.08, 0, GLOSS), b(W, 1.6, 0.02, 0, 0.5, -0.21, INK)]
+    q += [b(W, 0.44, 0.44, 0, 0.06, 0, GLOSS), b(W - 0.06, 0.06, 0.38, 0, 0, 0, INK), b(W, 0.06, 0.44, 0, 2.08, 0, GLOSS), b(W - 0.05, 1.56, 0.02, 0, 0.51, -0.205, INK)]
     q += [b(0.03, 1.58, 0.44, x, 0.5, 0, GLOSS) for x in (-W / 2 + 0.015, W / 2 - 0.015)] + [b(W - 0.06, 0.012, 0.34, 0, y, -0.03, "glass") for y in (1.02, 1.56)]
     q += [b(W + 0.002, 0.05, 0.442, 0, 0.14 + i * 0.06, 0, STRIPES[i]) for i in range(5)]
     q += [b(W - 0.1, 0.02, 0.05, 0, 2.06, 0.16, "#fff4da r0.4 g1.6")]
@@ -246,6 +246,9 @@ def lounge():
         add("lounge_" + name, q, seats=[{"at": [0, 0.42, 0.04], "size": [0.8, 0.8, 0.8]}])
     q = [lathe([[0, 0], [0.3, 0], [0.3, 0.012], [0.05, 0.03], [0.045, 0.33], [0.2, 0.36], [0, 0.36]], 0, 0, 0, GLOSS), lathe([[0, 0], [0.56, 0], [0.58, 0.01], [0.58, 0.03], [0.56, 0.04], [0, 0.04]], 0, 0.36, 0, GLOSS, sides=40), lathe([[0.581, 0], [0.581, 0.014]], 0, 0.373, 0, CHROME, sides=40), hit(0.8, 0.4, 0.8, 0, 0, 0)]
     add("low_table", q)
+    q = [cyl(1.1, 0.08, 0, 0, 0, INK), lathe([[0, 0.08], [0.66, 0.08], [0.72, 0.14], [0.73, 0.3], [0.68, 0.4], [0.4, 0.42], [0, 0.42]], 0, 0, 0, VINYL_BLUE, sides=44), lathe([[0.731, 0], [0.733, 0.02], [0.731, 0.04]], 0, 0.2, 0, WHITE, sides=44)]
+    q += [lathe([[0.27, 0], [0.31, 0.05], [0.31, 0.2], [0.26, 0.28], [0, 0.3]], 0, 0.41, 0, "#7fb9e0 r0.4", sides=36), hit(1.1, 0.42, 1.1, 0, 0, 0), hit(0.4, 0.7, 0.4, 0, 0, 0)]
+    add("pouf", q, seats=[{"at": [round(0.42 * math.sin(math.radians(a)), 3), 0.43, round(0.42 * math.cos(math.radians(a)), 3)], "yaw": a, "size": [0.7, 0.6, 0.5]} for a in (0, 90, 180, 270)])
     edges = [(0, 0.55, WHITE), (0.55, 0.85, ORANGE), (0.85, 1.12, YELLOW), (1.12, 1.4, WHITE), (1.4, 1.68, SKY), (1.68, 2.05, COBALT)]
     q = [lathe([[outer, 0], [outer, 0.01], [outer - 0.004, 0.012], [inner, 0.012]], 0, 0, 0, c.split()[0] + " r0.98", sides=56) for inner, outer, c in edges]
     add("rug", q, merge=True)
@@ -286,6 +289,7 @@ PROPS = [
     put("clock", "clock", 2.12, SCREEN_N, 180, 2.35), put("clock_lounge", "clock", 1.95, SCREEN_S, 0, 2.2),
     put("card_machine", "card_machine", 3.95, 7.1, 200), put("machine_sign", "desk_sign", 3.95, 7.1, 200, 1.97, sign="machine"),
     put("board", "board", 7.925, 6.6, 270, 0.72),
+    put("pouf", "pouf", 4.7, 4.75, 45),
     put("turnstile", "turnstile", -3.45, 8.75),
     put("directory", "directory", -3.0, 5.0, 135, sign="directory"),
     put("trophies", "trophies", 0, SCREEN_S + 0.23), put("notices", "notices", -1.9, SCREEN_S, 0, 1.05), put("pager_wall", "pager_wall", 1.95, SCREEN_S, 0, 1.6),
@@ -330,5 +334,5 @@ VIEWS = [
     look("lounge", -2.6, 14.4, -45, -14), look("trophies", 0, 12.0, 0, -6), look("juice", 3.6, 11.9, -90, -8), look("juice_back", 6.9, 14.3, 25, -20),
     look("north", 0.8, 6.0, 40, -5), look("north_east", 0.5, 5.6, -40, -5), look("stairs", -3.4, 14.2, 60, 0), look("book", 0.1, 6.65, 180, -62),
     look("phone", -1.0, 8.4, 115, -48), look("counter", 4.6, 12.6, -90, -22), look("grip", -6.3, 7.35, 90, 0), look("keys", -1.75, 8.5, 160, -14), look("notices", -1.9, 10.75, 0, -4),
-    look("towels", -6.4, 5.5, 90, -8), look("fountain", 3.2, 2.9, 0, -25), look("coats", -4.0, 3.2, 10, -14), look("low_table", 0.6, 13.6, 0, -45), look("card_index", 1.0, 8.4, -130, -48),
+    look("towels", -6.4, 5.5, 90, -8), look("fountain", 3.2, 2.9, 0, -25), look("coats", -4.0, 3.2, 10, -14), look("low_table", 0.6, 13.6, 0, -45), look("card_index", 0.9, 8.3, -40, -48), look("board_near", 6.4, 6.4, -90, 0),
 ]

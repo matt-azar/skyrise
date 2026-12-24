@@ -14,9 +14,17 @@ void vertex() {
 }
 
 float ink(float letter, vec2 at, vec2 dx, vec2 dy) {
+	if (letter < 0.5) {
+		return 0.0;
+	}
 	vec2 cell = vec2(mod(letter, 8.0), floor(letter / 8.0));
 	vec2 scale = vec2(1.0 / 8.0, 1.0 / 6.0);
-	return textureGrad(letters, (cell + clamp(at, 0.02, 0.98)) * scale, dx * scale, dy * scale).r;
+	// From afar, smaller copies of the sheet would run its letters together.
+	dx *= scale;
+	dy *= scale;
+	dx *= min(1.0, 0.014 / max(length(dx), 0.0001));
+	dy *= min(1.0, 0.014 / max(length(dy), 0.0001));
+	return textureGrad(letters, (cell + clamp(at, 0.08, 0.92)) * scale, dx, dy).r;
 }
 
 void fragment() {

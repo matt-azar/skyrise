@@ -63,10 +63,10 @@ func _build_drawer() -> void:
 	var made := BowlingAssembly.new()
 	made.rounded(Vector3(0.57, 0.21, 0.02), 0.006, Vector3.ZERO, GymClub.YELLOW)
 	made.rounded(Vector3(0.16, 0.018, 0.022), 0.007, Vector3(0, 0.04, 0.018), GymReception.CHROME)
-	made.box(Vector3(0.54, 0.008, 0.36), Vector3(0, -0.085, -0.19), GymClub.WHITE)
+	made.box(Vector3(0.54, 0.008, 0.25), Vector3(0, -0.085, -0.135), GymClub.WHITE)
 	for side: float in [-1.0, 1.0]:
-		made.box(Vector3(0.01, 0.1, 0.36), Vector3(side * 0.268, -0.04, -0.19), GymClub.WHITE)
-	made.box(Vector3(0.54, 0.1, 0.01), Vector3(0, -0.04, -0.365), GymClub.WHITE)
+		made.box(Vector3(0.01, 0.1, 0.25), Vector3(side * 0.268, -0.04, -0.135), GymClub.WHITE)
+	made.box(Vector3(0.54, 0.1, 0.01), Vector3(0, -0.04, -0.255), GymClub.WHITE)
 	# Odds and ends
 	for i: int in 7:
 		var band: Array[Vector3] = []
@@ -74,17 +74,17 @@ func _build_drawer() -> void:
 			band.append(Vector3(0.2 + sin(i * 4.0) * 0.02, -0.079 + i * 0.001, -0.09 + cos(i * 5.0) * 0.02) + Vector3(cos(TAU * step / 8.0), 0, sin(TAU * step / 8.0)) * (0.012 + i * 0.001))
 		made.tube(band, 0.0011, [GymClub.ORANGE, GymClub.COBALT, GymClub.GREEN][i % 3], 5)
 	for i: int in 3:
-		made.cylinder(0.0035, 0.14, Vector3(0.12 + i * 0.012, -0.077, -0.26 + i * 0.006), [GymClub.YELLOW, GymClub.ORANGE, GymClub.INK][i], Vector3(90, 8.0 * i, 0), 6)
-	made.cylinder(0.032, 0.022, Vector3(-0.2, -0.069, -0.28), GymClub.ORANGE) # A roll of tickets
-	made.cylinder(0.011, 0.0225, Vector3(-0.2, -0.0685, -0.28), GymClub.INK)
+		made.cylinder(0.0035, 0.14, Vector3(0.12 + i * 0.012, -0.077, -0.17 + i * 0.006), [GymClub.YELLOW, GymClub.ORANGE, GymClub.INK][i], Vector3(90, 8.0 * i, 0), 6)
+	made.cylinder(0.032, 0.022, Vector3(-0.2, -0.069, -0.2), GymClub.ORANGE) # A roll of tickets
+	made.cylinder(0.011, 0.0225, Vector3(-0.2, -0.0685, -0.2), GymClub.INK)
 	part(made.build(), Vector3.ZERO, _drawer)
 	_drawer_handle = handle("", Vector3(0.57, 0.21, 0.06), Vector3(0, 0, 0.02), func(_player: Player) -> void: _pull(not drawer_open), _drawer)
 	_thing(0, "Take the whistle", Vector3(-0.19, -0.081, -0.1), _whistle_mesh(), _take_whistle)
 	_thing(1, "Take the stopwatch", Vector3(-0.05, -0.081, -0.12), _stopwatch_mesh(), _take_stopwatch)
-	_thing(2, "Take a mint", Vector3(0.05, -0.081, -0.26), _tin_mesh(), func(_player: Player) -> void:
+	_thing(2, "Take a mint", Vector3(0.04, -0.081, -0.2), _tin_mesh(), func(_player: Player) -> void:
 		sound("crunch", _drawer.position, -14.0, 1.3)
 		Captions.say(self, "Peppermint. Older than it looks."))
-	_things.append(handle("Tear off a ticket", Vector3(0.08, 0.05, 0.08), Vector3(-0.2, -0.06, -0.28), func(player: Player) -> void:
+	_things.append(handle("Tear off a ticket", Vector3(0.08, 0.05, 0.08), Vector3(-0.2, -0.06, -0.2), func(player: Player) -> void:
 		sound("greenhouse_snip", _drawer.position, -16.0, 1.3)
 		Hands.of(player).take(GymReception.paper(&"gym_ticket", "Ticket", Vector2(0.06, 0.034), "#e4572e r0.9", [["ADMIT ONE", 0.0095, 0.0, 0.003, GymClub.WHITE, "bold"], ["No. 000063", 0.0062, 0.0, -0.01, GymClub.WHITE, "typed"]], "Admit one. To what, it does not say.")), _drawer))
 
@@ -103,7 +103,7 @@ func _pull(out: bool, instant := false) -> void:
 		_things[i].enabled = out and i not in gone
 	for i: int in _shapes.size():
 		_shapes[i].visible = i not in gone
-	var z := INSIDE.z - (0.3 if out else 0.0)
+	var z := INSIDE.z - (0.24 if out else 0.0)
 	if instant:
 		_drawer.position.z = z
 		return
@@ -131,7 +131,7 @@ func _take_whistle(player: Player) -> void:
 func _take_stopwatch(player: Player) -> void:
 	_take(1)
 	var held := Held.new(&"gym_stopwatch", "Stopwatch", Vector3(0.06, 0.02, 0.07))
-	held.pose = Transform3D(Basis(Vector3.RIGHT, 1.2), Vector3(0.1, -0.11, -0.28))
+	held.pose = Transform3D(Basis(Vector3.RIGHT, 1.2), Vector3(0.1, -0.11, -0.2))
 	part(_stopwatch_mesh(), Vector3.ZERO, held)
 	held.verb = "Start"
 	held.data["from"] = -1

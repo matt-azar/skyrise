@@ -64,14 +64,14 @@ func _build_bowls() -> void:
 				made.tube(_banana(Vector3(-0.045 + j * 0.03, 0.06 + 0.012 * (j % 2), 0) + at), 0.016, FRUIT[id].paint, 8)
 			else:
 				made.ball(size, at + Vector3(cos(around) * out, up, sin(around) * out), FRUIT[id].paint, Vector3(j * 40.0, j * 70.0, 0), 12 if many < 20 else 8)
-		made.text(id.to_upper(), 0.026, Vector3(at.x, TOP + 0.0012, 0.21), GymClub.INK, "bold", Vector3(-90, 0, 0))
+		made.text(id.to_upper(), 0.036, Vector3(at.x, TOP + 0.0012, 0.21), GymClub.INK, "bold", Vector3(-90, 0, 0))
 		handle("Add " + ("an orange" if id == "orange" else "a " + id if id != "blueberry" else "blueberries"), Vector3(0.25, 0.18, 0.26), at + Vector3(0, 0.09, 0.02), func(_player: Player) -> void: add_fruit(id))
 	# The ice
 	var bucket := Vector3(-1.32, TOP, 0.04)
 	made.lathe([Vector2(0, 0), Vector2(0.075, 0), Vector2(0.095, 0.15), Vector2(0.1, 0.155), Vector2(0.09, 0.15), Vector2(0.072, 0.012), Vector2(0, 0.012)], bucket, GymReception.CHROME)
 	for j: int in 16:
 		made.rounded(Vector3.ONE * 0.032, 0.005, bucket + Vector3(cos(j * 2.4) * 0.066 * sqrt(j / 16.0), 0.125 + 0.014 * (j % 3), sin(j * 2.4) * 0.066 * sqrt(j / 16.0)), "#dff0f6 r0.08", Vector3(j * 31.0, j * 57.0, j * 13.0))
-	made.text("ICE", 0.026, Vector3(bucket.x, TOP + 0.0012, 0.21), GymClub.INK, "bold", Vector3(-90, 0, 0))
+	made.text("ICE", 0.036, Vector3(bucket.x, TOP + 0.0012, 0.21), GymClub.INK, "bold", Vector3(-90, 0, 0))
 	handle("Add ice", Vector3(0.22, 0.22, 0.24), bucket + Vector3(0, 0.11, 0.02), _add_ice)
 	part(made.build(), Vector3.ZERO)
 
@@ -110,7 +110,7 @@ func _build_blender() -> void:
 	glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_hum = loop("loop_gym_reception_blender", BLENDER + Vector3(0, 0.1, 0), -6.0, 24.0)
 	_switch = handle("Start the blender", Vector3(0.2, 0.1, 0.22), BLENDER + Vector3(0, 0.05, 0.01), func(_player: Player) -> void: blend())
-	handle("Pour from the blender", Vector3(0.24, 0.28, 0.18), BLENDER + Vector3(-0.02, 0.25, 0), pour)
+	handle("Pour from the blender", Vector3(0.24, 0.23, 0.17), BLENDER + Vector3(-0.02, 0.28, 0), pour)
 
 
 func _build_press() -> void:
