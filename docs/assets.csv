@@ -2100,3 +2100,5 @@ art/textures/moby_cabin/,"Whale stamps, tooled leather and floorcloth, drawn by 
 art/sounds/moby_cabin_*.ogg,"The cabin's, mess's and mates' rooms' sounds, made by tools/audio/moby_cabin.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_moby_cabin_window.ogg,"Wind at an open stern window, made by tools/audio/moby_cabin.py",Made for Skyrise,Skyrise,Own work
 art/voices/moby_cabin/,Synthetic speech by tools/audio/voices.py,Made for Skyrise with Kokoro-82M (Apache 2.0),Skyrise,Own work
+art/sounds/*moby_craft_*.ogg,Made by tools/audio/moby_craft.py,Made for Skyrise,Skyrise,Own work
+art/voices/moby_craft/,"The cook's sermon, retold in standard English, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work

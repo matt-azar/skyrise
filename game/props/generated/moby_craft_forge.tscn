@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3d23fed8810a2a02c9efa0b164b2fa0c as 81ae3635d06b012eb318ebdb39db1854
+
+[ext_resource type="Script" path="res://game/props/moby/craft_forge.gd" id="ext_1"]
+
+[node name="MobyCraftForge" type="StaticBody3D" unique_id=1214271790]
+script = ExtResource("ext_1")
