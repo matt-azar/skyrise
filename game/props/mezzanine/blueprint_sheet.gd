@@ -61,7 +61,7 @@ func _draw_elevation() -> void:
 		var text_y := minf(y, last - 17.0)
 		last = text_y
 		draw_line(Vector2(left + wide, y), Vector2(left + wide + 26, text_y), FAINT, 1)
-		_words("%s  %s" % [stop.label, stop.name], Vector2(left + wide + 32, text_y + 5), 15)
+		_words("%s  %s" % [stop.label, Visited.name_of(stop)], Vector2(left + wide + 32, text_y + 5), 15)
 	for i: int in range(10, COUNT, 10):
 		_words(str(i), Vector2(left - 26, ground - i * high + 5), 13)
 	_words("88 storeys", Vector2(34, 56), 22, _bold)

@@ -1,9 +1,12 @@
 extends ActivityStation
-## The lobby directory. Lists every elevator stop. Origin is the board's face.
+## The lobby directory. Lists every elevator stop, with the names of those the
+## player has been to. Origin is the board's face.
 
 const ROOM := 1.06 # Height for the list, in meters.
 const LINE := 0.085 # The most room a line takes.
 const CREAM := Color("ece4cf")
+
+var _names: Dictionary[Label3D, Dictionary] = {}
 
 
 func _init() -> void:
@@ -26,14 +29,20 @@ func _ready() -> void:
 		var here := int(stop.level) == 1
 		var color := Color("7fd0a4") if here else CREAM
 		_label(stop.label, step * 0.62, Vector3(-0.47, y, 0.01), "sign", color)
-		_label(String(stop.name).to_upper(), step * 0.62, Vector3(-0.27, y, 0.01), "sign", color)
+		_names[_label("", step * 0.62, Vector3(-0.27, y, 0.01), "sign", color)] = stop
 		if here:
 			_label("YOU ARE HERE", step * 0.4, Vector3(0.5, y, 0.01), "sign", color, HORIZONTAL_ALIGNMENT_RIGHT)
 		y -= step
+	Visited.whenever(self, _show_names)
+
+
+func _show_names() -> void:
+	for label: Label3D in _names:
+		label.text = Visited.name_of(_names[label]).to_upper()
 
 
 func _label(text: String, height: float, at: Vector3, font: String, color: Color,
-		side := HORIZONTAL_ALIGNMENT_LEFT) -> void:
+		side := HORIZONTAL_ALIGNMENT_LEFT) -> Label3D:
 	var label := Label3D.new()
 	label.text = text
 	label.font = Lettering.font(font)
@@ -44,3 +53,4 @@ func _label(text: String, height: float, at: Vector3, font: String, color: Color
 	label.horizontal_alignment = side
 	label.position = at
 	add_child(label)
+	return label
