@@ -1,0 +1,132 @@
+{
+ "eisendrath": {
+  "what": "bookplate",
+  "size": [
+   0.1916,
+   0.33
+  ],
+  "at": [
+   -4.036,
+   2.85,
+   1.4372
+  ],
+  "caption": "Bookplate of Joseph and Rose Eisendrath, before 1920. She has stopped at a good part."
+ },
+ "hinkley": {
+  "what": "bookplate",
+  "size": [
+   0.2,
+   0.2413
+  ],
+  "at": [
+   -3.8,
+   2.872,
+   1.4372
+  ],
+  "caption": "Bookplate of Charles W. Hinkley. A fire, a shelf, and nobody in the chair."
+ },
+ "hermits": {
+  "what": "bookplate",
+  "size": [
+   0.2,
+   0.2749
+  ],
+  "at": [
+   -3.576,
+   2.85,
+   1.4372
+  ],
+  "caption": "Bookplate of The Hermits, after 1904. A club, which is odd for hermits."
+ },
+ "truesdell": {
+  "what": "bookplate",
+  "size": [
+   0.2,
+   0.2514
+  ],
+  "at": [
+   -3.364,
+   2.872,
+   1.4372
+  ],
+  "caption": "Bookplate of Amy Ivers Truesdell, 1901."
+ },
+ "deane": {
+  "what": "bookplate",
+  "size": [
+   0.2,
+   0.262
+  ],
+  "at": [
+   -3.128,
+   2.85,
+   1.4372
+  ],
+  "caption": "Bookplate of Ruthven Deane, 1901. He kept birds and books, and mostly books about birds."
+ },
+ "anderle": {
+  "what": "bookplate",
+  "size": [
+   0.1646,
+   0.33
+  ],
+  "at": [
+   -4.024,
+   2.452,
+   1.4372
+  ],
+  "caption": "Bookplate of Anna Anderle, by Alfred Roller, Vienna. She has put the house in, so that a book can find it."
+ },
+ "gillette": {
+  "what": "bookplate",
+  "size": [
+   0.1885,
+   0.33
+  ],
+  "at": [
+   -3.812,
+   2.43,
+   1.4372
+  ],
+  "caption": "Bookplate of Lucia Sill Gillette, before 1920."
+ },
+ "brooks": {
+  "what": "bookplate",
+  "size": [
+   0.2,
+   0.2655
+  ],
+  "at": [
+   -3.576,
+   2.452,
+   1.4372
+  ],
+  "caption": "Bookplate of Arthur DeWitt Brooks, before 1920. In full sail for the shelf."
+ },
+ "davidson": {
+  "what": "bookplate",
+  "size": [
+   0.2,
+   0.2777
+  ],
+  "at": [
+   -3.352,
+   2.43,
+   1.4372
+  ],
+  "caption": "Bookplate of Alice Reed Davidson, before 1920."
+ },
+ "marvin": {
+  "what": "bookplate",
+  "size": [
+   0.1902,
+   0.33
+  ],
+  "at": [
+   -3.14,
+   2.452,
+   1.4372
+  ],
+  "caption": "Bookplate of Dwight Edwards Marvin, before 1920."
+ }
+}

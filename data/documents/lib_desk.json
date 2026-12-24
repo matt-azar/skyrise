@@ -1,0 +1,479 @@
+{
+ "rules": {
+  "name": "rules of the house",
+  "style": "letter",
+  "size": [
+   0.5,
+   0.68
+  ],
+  "paper": "e8dfc6",
+  "ink": "26231f",
+  "accent": "22355c",
+  "pages": [
+   [
+    {
+     "title": "Rules of the House",
+     "center": true,
+     "points": 54
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. The Library is open.",
+     "points": 30
+    },
+    {
+     "text": "2. Quiet is asked for in the Reading Room. It need not be total.",
+     "points": 30
+    },
+    {
+     "text": "3. Take any book down. Put it back where it lived. Its mark is on its spine.",
+     "points": 30
+    },
+    {
+     "text": "4. Books go out for one day. The day is tomorrow.",
+     "points": 30
+    },
+    {
+     "text": "5. Lateness is two cents a day. See rule 9.",
+     "points": 30
+    },
+    {
+     "text": "6. No food, except in the Children’s Room, where it is unavoidable.",
+     "points": 30
+    },
+    {
+     "text": "7. Ladders are for going up. Please also come down.",
+     "points": 30
+    },
+    {
+     "text": "8. Do not turn down the corners of pages. Mr. Pym can hear it.",
+     "points": 30
+    },
+    {
+     "text": "9. Nobody collects it.",
+     "points": 30
+    },
+    {
+     "text": "10. If you fall asleep, the lamp will be left on.",
+     "points": 30
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "By order of A. Lanthorn, 1911",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "cases": {
+  "name": "where the books are",
+  "style": "letter",
+  "size": [
+   0.4,
+   0.52
+  ],
+  "paper": "e8dfc6",
+  "ink": "26231f",
+  "accent": "22355c",
+  "pages": [
+   [
+    {
+     "title": "Where the Books Are",
+     "center": true,
+     "points": 48
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "A",
+       "Novels",
+       "Reading Room, west"
+      ],
+      [
+       "B",
+       "Poems, plays, essays",
+       "Reading Room, east"
+      ],
+      [
+       "C",
+       "Ghosts and detection",
+       "Gallery"
+      ],
+      [
+       "D",
+       "History and travel",
+       "Lower stacks"
+      ],
+      [
+       "E",
+       "Science and useful arts",
+       "Upper stacks"
+      ],
+      [
+       "F",
+       "Children’s books",
+       "Children’s room"
+      ],
+      [
+       "G",
+       "Maps and the city",
+       "Map room"
+      ],
+      [
+       "H",
+       "Rare and curious",
+       "Rare books"
+      ]
+     ]
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "The cards are below, by author, title and subject. A call slip will bring any book to the lift in the desk.",
+     "points": 28
+    },
+    {
+     "gap": 4
+    },
+    {
+     "hand": "The letters are mine. So is the order. Kindly keep both.  P.",
+     "points": 42
+    }
+   ]
+  ]
+ },
+ "to_pym": {
+  "name": "note to Mr. Pym",
+  "style": "note",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "paper": "e6dcc0",
+  "pages": [
+   [
+    {
+     "hand": "Mr. Pym,"
+    },
+    {
+     "hand": "A reader says the card for one of our books has the year wrong. The reader is wrong. I told them so, then checked.",
+     "points": 46
+    },
+    {
+     "hand": "You may sleep.",
+     "points": 46
+    },
+    {
+     "hand": "E. Adeyemi",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "to_adeyemi": {
+  "name": "note to Mrs. Adeyemi",
+  "style": "note",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "paper": "dfe4d2",
+  "ink": "1d1a18",
+  "pages": [
+   [
+    {
+     "hand": "Mrs. A.,",
+     "color": "1d1a18"
+    },
+    {
+     "hand": "The boat is mended. Tell the crew it won’t hold nine.",
+     "points": 46,
+     "color": "1d1a18"
+    },
+    {
+     "hand": "They will say eight and a half. It won’t hold that either.",
+     "points": 46,
+     "color": "1d1a18"
+    },
+    {
+     "hand": "T. Wren",
+     "points": 46,
+     "color": "1d1a18"
+    }
+   ]
+  ]
+ },
+ "to_wren": {
+  "name": "note to Tobias Wren",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Mr. Wren,"
+    },
+    {
+     "hand": "You have bound the 1911 Rules with the pages upside down. I am told it is deliberate, so that they can be read by whoever is being shown them.",
+     "points": 44
+    },
+    {
+     "hand": "It is a good idea. Do not do it again.",
+     "points": 44
+    },
+    {
+     "hand": "C. Pym",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "to_halloran": {
+  "name": "note to Dr. Halloran",
+  "style": "note",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "paper": "e4d8b8",
+  "ink": "4a4038",
+  "pages": [
+   [
+    {
+     "hand": "dr. halloran,",
+     "color": "4a4038"
+    },
+    {
+     "hand": "your window was open again and the river was on the floor. only the sound of it. i have shut the window.",
+     "points": 46,
+     "color": "4a4038"
+    },
+    {
+     "hand": "e. sorrel",
+     "points": 40,
+     "color": "4a4038"
+    }
+   ]
+  ]
+ },
+ "to_sorrel": {
+  "name": "note to Miss Sorrel",
+  "style": "note",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "paper": "e0e2da",
+  "ink": "2a4a3a",
+  "pages": [
+   [
+    {
+     "hand": "Miss Sorrel,",
+     "color": "2a4a3a"
+    },
+    {
+     "hand": "I have measured the wall between your room and the elevator. Twice. It is thicker than it has any right to be.",
+     "points": 46,
+     "color": "2a4a3a"
+    },
+    {
+     "hand": "I would not lean on it.",
+     "points": 46,
+     "color": "2a4a3a"
+    },
+    {
+     "hand": "Halloran",
+     "points": 46,
+     "color": "2a4a3a"
+    }
+   ]
+  ]
+ },
+ "to_lanthorn": {
+  "name": "notice to Miss Lanthorn",
+  "style": "typed",
+  "size": [
+   0.17,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "OVERDUE",
+     "points": 52,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The Lanthorn Book",
+     "points": 30
+    },
+    {
+     "text": "Due: March 4, 1931",
+     "points": 30
+    },
+    {
+     "text": "Second notice. There was no first one. I could not send it.",
+     "points": 30
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "Whenever you are ready.  P.",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "to_night": {
+  "name": "note to the night desk",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "hand": "To the Night Desk,"
+    },
+    {
+     "hand": "In twenty years I have not met you. The lamps are filled, the ink is fresh and the returns are shelved, correctly.",
+     "points": 44
+    },
+    {
+     "hand": "I only wished to say so.",
+     "points": 44
+    },
+    {
+     "hand": "C. Pym",
+     "points": 44
+    },
+    {
+     "stamp": "NOTED"
+    }
+   ]
+  ]
+ },
+ "to_you": {
+  "name": "note to whoever is awake",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.18
+  ],
+  "pages": [
+   [
+    {
+     "text": "Reader:",
+     "points": 34
+    },
+    {
+     "text": "You have no ticket yet. The form is on the desk. Any name will do.",
+     "points": 34
+    },
+    {
+     "stamp": "NIGHT DESK",
+     "points": 56,
+     "color": "5a2a7a"
+    }
+   ]
+  ]
+ },
+ "to_you_ticket": {
+  "name": "note to you",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.18
+  ],
+  "pages": [
+   [
+    {
+     "text": "Reader:",
+     "points": 34
+    },
+    {
+     "text": "Your ticket has more spaces than you think you need. They are not duties.",
+     "points": 34
+    },
+    {
+     "stamp": "NIGHT DESK",
+     "points": 56,
+     "color": "5a2a7a"
+    }
+   ]
+  ]
+ },
+ "to_you_borrowed": {
+  "name": "note to you",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.18
+  ],
+  "pages": [
+   [
+    {
+     "text": "Reader:",
+     "points": 34
+    },
+    {
+     "text": "You brought it back. You would be surprised.",
+     "points": 34
+    },
+    {
+     "text": "Enclosed: two cents. We think you dropped them.",
+     "points": 34
+    },
+    {
+     "stamp": "NIGHT DESK",
+     "points": 56,
+     "color": "5a2a7a"
+    }
+   ]
+  ]
+ },
+ "to_you_overdue": {
+  "name": "note to you",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.18
+  ],
+  "pages": [
+   [
+    {
+     "text": "Reader:",
+     "points": 34
+    },
+    {
+     "text": "I had stopped looking at the door.",
+     "points": 34
+    },
+    {
+     "text": "Thank you.",
+     "points": 34
+    },
+    {
+     "stamp": "NIGHT DESK",
+     "points": 56,
+     "color": "5a2a7a"
+    }
+   ]
+  ]
+ }
+}

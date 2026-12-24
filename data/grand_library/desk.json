@@ -1,0 +1,685 @@
+{
+ "cases": {
+  "hall_west_1": "Reading Room, west wall, the case nearest the windows",
+  "hall_west_2": "Reading Room, west wall, the middle case",
+  "hall_west_3": "Reading Room, west wall, the case nearest the stacks",
+  "hall_east_1": "Reading Room, east wall, the first case",
+  "hall_east_2": "Reading Room, east wall, the second case",
+  "hall_east_3": "Reading Room, east wall, the third case",
+  "hall_gallery_west": "Up in the gallery, west end, level 29",
+  "hall_gallery_east": "Up in the gallery, east end, level 29",
+  "stacks_low_1": "Lower stacks, level 28, case 1",
+  "stacks_high_1": "Upper stacks, level 29, case 1",
+  "stacks_low_2": "Lower stacks, level 28, case 2",
+  "stacks_high_2": "Upper stacks, level 29, case 2",
+  "stacks_low_3": "Lower stacks, level 28, case 3",
+  "stacks_high_3": "Upper stacks, level 29, case 3",
+  "stacks_low_4": "Lower stacks, level 28, case 4",
+  "stacks_high_4": "Upper stacks, level 29, case 4",
+  "children_case_1": "Children’s room, level 28, the first case",
+  "children_case_2": "Children’s room, level 28, the second case",
+  "maps_case_1": "Map room, level 29",
+  "rare_case_1": "Rare books, level 29, the first case",
+  "rare_case_2": "Rare books, level 29, the second case"
+ },
+ "pigeonholes": {
+  "pym": "MR. PYM",
+  "adeyemi": "MRS. ADEYEMI",
+  "wren": "T. WREN",
+  "halloran": "DR. HALLORAN",
+  "sorrel": "MISS SORREL",
+  "lanthorn": "MISS LANTHORN",
+  "night": "NIGHT DESK",
+  "you": "YOU"
+ },
+ "night_desk": [
+  "YES",
+  "SEEN",
+  "AWAKE",
+  "IT IS OPEN",
+  "HELP YOURSELF",
+  "HERE",
+  "SO ARE YOU",
+  "ONE MOMENT",
+  "THE MOMENT HAS PASSED",
+  "NOTED",
+  "PLEASE READ",
+  "IT IS LATE, NOT TOO LATE"
+ ],
+ "night_desk_cross": [
+  "ONCE IS HEARD",
+  "I AM NOT DEAF",
+  "YES. YES. YES. YES.",
+  "RINGING IS NOT READING"
+ ],
+ "empty_drop": [
+  "The slot is dark, and goes down a long way.",
+  "A draft comes up it. It smells of paste.",
+  "Something settles, far below. Books, probably."
+ ],
+ "returned": [
+  "%s has gone home. Nothing is owed.",
+  "%s slides down, and does not land.",
+  "%s is back, a day early. They always are.",
+  "%s is already on its shelf. You could go and look."
+ ],
+ "found": [
+  "%s was found by the elevator. Nobody saw who brought it in.",
+  "%s came back by itself. It is still on loan to you.",
+  "%s was handed in. The slip says only: YOURS?"
+ ],
+ "wrong_date": [
+  "The card says %s. It will be read as tomorrow.",
+  "%s. The night desk will not mention it. It is due tomorrow.",
+  "%s. A bold choice. It is due tomorrow all the same."
+ ],
+ "till": [
+  "Two cents. In the drawer are a penny, a button, and a note: We don’t.",
+  "Two cents. The crank is stiff. Nobody has turned it in earnest.",
+  "Two cents. The note in the drawer has been underlined."
+ ],
+ "paid": [
+  "Paid in. By morning it will be in your pigeonhole again.",
+  "Paid in. That is the most this drawer has held since 1911.",
+  "Paid in. The drawer seems embarrassed."
+ ],
+ "empty_lift": [
+  "It goes down, waits, and comes back. Nothing was asked for.",
+  "It comes back warm. Somebody has breathed on the brass.",
+  "It comes back empty. A call slip would help: the card catalog has them."
+ ],
+ "blank_cards": [
+  "Nothing here yet. Room has been left.  P.",
+  "Kept for books not written yet. Please hurry.  P.",
+  "This drawer sticks. It is only shy.  T. W.",
+  "Empty. I check it every spring.  P.",
+  "For the next century. We were told to plan ahead.  P.",
+  "If you were going to write one, it would go here.  P."
+ ],
+ "ivy_book": "The Secret Garden",
+ "register_front": [
+  "What goes out is written down on the right-hand page. Tomorrow is soon enough to bring it back.",
+  "Tomorrow is always the date. Do not think too hard about it.",
+  "If a book has gone astray, on another floor or in a dream, point to its line and call it. It will come.",
+  "Turn on and you go back. The oldest page is the last.",
+  "One line is still open. It is not yours.",
+  "C. Pym"
+ ],
+ "overdue_foot": "It has come home. I have closed the line, and find I cannot see to rule it straight.  P.",
+ "readers": [
+  "E. Dunn",
+  "T. Abbott",
+  "L. Osgood",
+  "Rose Kemp",
+  "W. Fitch",
+  "H. Pell",
+  "Judge Moss",
+  "M. Orr",
+  "A. Lowe",
+  "Mrs. Vane",
+  "F. Castle",
+  "the Sims boy",
+  "R. Quill",
+  "Miss Hart",
+  "J. Abbott",
+  "O. Penn",
+  "Night desk",
+  "S. Marsh",
+  "G. Bell",
+  "Mrs. Tully"
+ ],
+ "see": {
+  "author": {
+   "Clemens, Samuel L.": "Twain, Mark",
+   "Dodgson, Charles L.": "Carroll, Lewis",
+   "Evans, Mary Ann": "Eliot, George",
+   "Bell, Currer": "Brontë, Charlotte",
+   "Bell, Ellis": "Brontë, Emily",
+   "Bell, Acton": "Brontë, Anne",
+   "Porter, William Sydney": "Henry, O.",
+   "Munro, H. H.": "Saki",
+   "Korzeniowski, Józef": "Conrad, Joseph",
+   "Godwin, Mary": "Shelley, Mary Wollstonecraft",
+   "Boz": "Dickens, Charles"
+  },
+  "subject": {
+   "Phantoms": "Ghosts",
+   "Specters": "Ghosts",
+   "Spirits, unquiet": "Ghosts",
+   "Apparitions": "Ghosts",
+   "Boats": "Ships",
+   "Sleuths": "Detectives",
+   "Love, unreturned": "Love",
+   "Verse": "Poetry",
+   "Stars": "Astronomy",
+   "Heavens": "Astronomy",
+   "Ocean": "Sea",
+   "Metropolis, the": "New York",
+   "Manhattan": "New York",
+   "Cartography": "Maps",
+   "Kitchens": "Cooking",
+   "Felines": "Cats",
+   "Whaling": "Whales",
+   "Chess": "Games",
+   "Pirates, see also school boards": "Pirates",
+   "Machines": "Invention"
+  }
+ },
+ "lost": {
+  "umbrella_black": {
+   "name": "black umbrella",
+   "verb": "Open",
+   "tag": "Tag: Umbrella, black. Found 1924. Claimed four times, by four people."
+  },
+  "umbrella_red": {
+   "name": "red umbrella",
+   "verb": "Open",
+   "tag": "Tag: Umbrella, red. Found 1919, open, in the stacks."
+  },
+  "skate": {
+   "name": "roller skate",
+   "verb": "Spin the wheels",
+   "sound": "lib_desk_skate",
+   "lines": [
+    "The wheels run for a long time.",
+    "Only the left one was found. The right one must still be going."
+   ],
+   "tag": "Tag: Skate, one. Found moving, 1926."
+  },
+  "hat": {
+   "name": "gray hat",
+   "verb": "Look inside",
+   "sound": "lib_desk_cloth",
+   "lines": [
+    "Inside the band: “If found, I am in Philosophy.”",
+    "It has kept the shape of somebody thinking."
+   ],
+   "tag": "Tag: Hat. Left on seat 29. Not collected."
+  },
+  "spectacles": {
+   "name": "spectacles",
+   "verb": "Try them on",
+   "tag": "Tag: Spectacles. Owner is thought to have been looking for them ever since."
+  },
+  "teeth": {
+   "name": "set of teeth",
+   "verb": "Clack them",
+   "sound": "lib_desk_teeth",
+   "lines": [
+    "Clack. They have very little to add.",
+    "Clack, clack. It sounds like agreement."
+   ],
+   "tag": "Tag: Teeth, one set. Found in Etiquette, page 90."
+  },
+  "glove": {
+   "name": "left glove",
+   "verb": "Try it on",
+   "sound": "lib_desk_cloth",
+   "lines": [
+    "It fits. That is not proof of anything.",
+    "There is a ticket stub in the thumb. Row F."
+   ],
+   "tag": "Tag: Glove, left. Its owner wrote to say keep it, for company."
+  }
+ },
+ "ledger": [
+  {
+   "head": "1931",
+   "hand": "pym",
+   "rows": [
+    [
+     "Jan 9",
+     "Persuasion",
+     "J. Abbott, 12",
+     "Jan 12",
+     "Asked who had it first. Was shown the page for 1911.",
+     "adeyemi"
+    ],
+    [
+     "Jan 20",
+     "Twenty Thousand Leagues Under the Sea",
+     "W. Fitch, elevator",
+     "",
+     "Reads it between floors. Has reached the 19,000th league.",
+     "pym"
+    ],
+    [
+     "Feb 2",
+     "Bookbinding, and the Care of Books",
+     "T. Wren",
+     "Feb 3",
+     "Disagrees with it. In ink. In the book.",
+     "pym"
+    ],
+    [
+     "Feb 14",
+     "Sonnets from the Portuguese",
+     "A gentleman",
+     "Feb 14",
+     "Returned within the hour. Did not say how it went.",
+     "sorrel"
+    ],
+    [
+     "Feb 27",
+     "The Compleat Angler",
+     "Judge Moss",
+     "Mar 2",
+     "A trout fly at page 60. He would like it back.",
+     "pym"
+    ],
+    [
+     "Mar 3",
+     "The Lanthorn Book",
+     "A. Lanthorn",
+     "",
+     "Due March 4.",
+     "pym"
+    ]
+   ],
+   "foot": "The desk stayed open that night, as she asked. Not to be chased. Overdue, all the same.  P."
+  },
+  {
+   "head": "1931, after",
+   "hand": "sorrel",
+   "rows": [
+    [
+     "Mar 4",
+     "Bleak House",
+     "Miss Sorrel",
+     "Mar 5",
+     "To have something long.",
+     "sorrel"
+    ],
+    [
+     "Mar 4",
+     "Tide tables, 1931",
+     "Dr. Halloran",
+     "Mar 5",
+     "They were right. It was no help.",
+     "halloran"
+    ],
+    [
+     "Mar 5",
+     "The Water-Babies",
+     "Mrs. Adeyemi",
+     "Mar 5",
+     "Read aloud. Eleven children and the elevator man.",
+     "adeyemi"
+    ],
+    [
+     "Mar 9",
+     "The Enemies of Books",
+     "T. Wren",
+     "Mar 9",
+     "Too sad to disagree with.",
+     "wren"
+    ],
+    [
+     "Mar 12",
+     "The Lanthorn Book",
+     "",
+     "",
+     "One day over, and seven more. I will stop counting. P.",
+     "pym"
+    ]
+   ]
+  },
+  {
+   "head": "1928 to 1930",
+   "hand": "pym",
+   "rows": [
+    [
+     "Jun 3 ’28",
+     "The Art of Swimming",
+     "Mr. H. Pell",
+     "Jun 9",
+     "Has a week’s vacation.",
+     "pym"
+    ],
+    [
+     "Jun 11 ’28",
+     "The Life-Boat and Its Work",
+     "Mr. H. Pell",
+     "Jun 15",
+     "Has bought a boat.",
+     "pym"
+    ],
+    [
+     "Jun 16 ’28",
+     "Robinson Crusoe",
+     "Mr. H. Pell",
+     "Sep 30",
+     "Returned by mail, from the Azores. Damp.",
+     "pym"
+    ],
+    [
+     "Oct 2 ’28",
+     "Walden",
+     "Mr. H. Pell",
+     "Oct 3",
+     "Too dry. Asked for the swimming one again.",
+     "adeyemi"
+    ],
+    [
+     "Dec 1 ’28",
+     "War and Peace",
+     "Mr. L. Osgood",
+     "Dec 31",
+     "Page 1,104. Shook his head at us, but smiling.",
+     "pym"
+    ],
+    [
+     "Oct 30 ’29",
+     "The Way to Wealth",
+     "A line of men",
+     "Oct 30",
+     "Eleven asked for it. We have one copy.",
+     "sorrel"
+    ],
+    [
+     "Nov 1 ’29",
+     "How to Live on 24 Hours a Day",
+     "Same line",
+     "Nov 2",
+     "Nobody was charged anything this month.",
+     "sorrel"
+    ],
+    [
+     "Dec 1 ’30",
+     "War and Peace",
+     "Mr. L. Osgood",
+     "Dec 29",
+     "Finished. We all stood up.",
+     "pym"
+    ]
+   ]
+  },
+  {
+   "head": "1923 to 1926",
+   "hand": "wren",
+   "rows": [
+    [
+     "Mar 8 ’23",
+     "The Tale of Peter Rabbit",
+     "J. Abbott, aged 4",
+     "Mar 9",
+     "Can’t read. Told it to the desk, correctly.",
+     "adeyemi"
+    ],
+    [
+     "Apr 2 ’23",
+     "Modern Magic",
+     "The Great Marvin",
+     "Apr 6",
+     "Returned from inside my own hat.  T. W.",
+     "wren"
+    ],
+    [
+     "Apr 7 ’23",
+     "Later Magic",
+     "The Great Marvin",
+     "Apr 20",
+     "We watched him the whole time. It was in the bell.",
+     "wren"
+    ],
+    [
+     "May 1 ’23",
+     "The Law of Landlord and Tenant",
+     "The Great Marvin",
+     "May 4",
+     "Regarding, he says, a trunk and a tiger rug.",
+     "pym"
+    ],
+    [
+     "Dec 1 ’24",
+     "War and Peace",
+     "Mr. L. Osgood",
+     "Dec 31",
+     "Page 340. He would not be helped.",
+     "pym"
+    ],
+    [
+     "Feb 5 ’25",
+     "Treasure Island",
+     "Rose Kemp, 7",
+     "Feb 9",
+     "Kept the map. Fined 2 cents. Given 2 cents to pay it.",
+     "adeyemi"
+    ],
+    [
+     "Feb 9 ’25",
+     "A Manual of Tides",
+     "Rose Kemp, 7",
+     "",
+     "Dr. H. says let her have it.",
+     "halloran"
+    ],
+    [
+     "Jul 4 ’26",
+     "The Declaration of Independence",
+     "T. Wren",
+     "Jul 4",
+     "He says it was loose in its binding. It is one sheet.",
+     "pym"
+    ]
+   ]
+  },
+  {
+   "head": "1917 to 1919",
+   "hand": "adeyemi",
+   "rows": [
+    [
+     "Dec 1 ’17",
+     "War and Peace",
+     "Mr. L. Osgood",
+     "Dec 31",
+     "Page 61.",
+     "pym"
+    ],
+    [
+     "May 6 ’18",
+     "Leaves of Grass",
+     "Pvt. A. Lowe",
+     "",
+     "Sailing Tuesday. I told him no date was needed.",
+     "adeyemi"
+    ],
+    [
+     "Nov 11 ’18",
+     "Nothing",
+     "Everybody",
+     "",
+     "Nobody borrowed a thing. The doors were open all night.",
+     "adeyemi"
+    ],
+    [
+     "Jan 14 ’19",
+     "Care and Feeding of Children",
+     "Mrs. E. Abbott",
+     "Jan 14",
+     "By telephone. We read her page 38 at 3 a.m.",
+     "adeyemi"
+    ],
+    [
+     "Jul 2 ’19",
+     "Leaves of Grass",
+     "Pvt. A. Lowe",
+     "Jul 2",
+     "Worn right through. We bought a new one, and kept his.",
+     "adeyemi"
+    ],
+    [
+     "Jul 2 ’19",
+     "Leaves of Grass (new)",
+     "Mr. A. Lowe",
+     "Jul 30",
+     "He asked for it by the date.",
+     "adeyemi"
+    ]
+   ]
+  },
+  {
+   "head": "1914 to 1916",
+   "hand": "halloran",
+   "rows": [
+    [
+     "Feb 1 ’14",
+     "An atlas of islands",
+     "Dr. Halloran",
+     "Feb 2",
+     "One is missing. He won’t say which.",
+     "pym"
+    ],
+    [
+     "Feb 2 ’14",
+     "The same",
+     "Dr. Halloran",
+     "Feb 3",
+     "I have said which. Nobody wrote it down.",
+     "halloran"
+    ],
+    [
+     "Aug 9 ’15",
+     "Travels with a Donkey",
+     "Miss Sorrel",
+     "Aug 30",
+     "Went. By train.",
+     "sorrel"
+    ],
+    [
+     "Aug 31 ’15",
+     "A Modest Proposal",
+     "Alderman Creel",
+     "Sep 1",
+     "Took it for a plan. We had a word with him.",
+     "pym"
+    ],
+    [
+     "Jan 5 ’16",
+     "The dictionary, vol. 1",
+     "T. Wren",
+     "Jan 6",
+     "To settle a bet. He lost.",
+     "pym"
+    ],
+    [
+     "Jan 6 ’16",
+     "The dictionary, vol. 2",
+     "T. Wren",
+     "Jan 7",
+     "Doubled it.  T. W.",
+     "wren"
+    ]
+   ]
+  },
+  {
+   "head": "1912",
+   "hand": "pym",
+   "rows": [
+    [
+     "Feb 14",
+     "Persuasion",
+     "E. Dunn, T. Abbott",
+     "Feb 20",
+     "One loan, two names. I have ruled the line wider.",
+     "pym"
+    ],
+    [
+     "Apr 20",
+     "A New Voyage Round the World",
+     "Mr. Sims",
+     "May 1",
+     "Has canceled his passage. Wished only to read.",
+     "pym"
+    ],
+    [
+     "Jun 8",
+     "Book of Household Management",
+     "Mr. & Mrs. T. Abbott",
+     "Jun 22",
+     "Rice on page 12. The dry kind.",
+     "adeyemi"
+    ],
+    [
+     "Sep 30",
+     "The Time Machine",
+     "Mr. Orr",
+     "Sep 29",
+     "I have checked the calendar. The entry stands.",
+     "pym"
+    ],
+    [
+     "Dec 1",
+     "War and Peace",
+     "Mr. L. Osgood",
+     "Dec 31",
+     "Page 30. He says he is getting into it.",
+     "pym"
+    ]
+   ]
+  },
+  {
+   "head": "1911, our first page",
+   "hand": "pym",
+   "rows": [
+    [
+     "Oct 2",
+     "The Pilgrim’s Progress",
+     "A. Lanthorn",
+     "Oct 3",
+     "The first loan. She stood in line for it.",
+     "pym"
+    ],
+    [
+     "Oct 4",
+     "Persuasion",
+     "Miss E. Dunn",
+     "Oct 9",
+     "",
+     "pym"
+    ],
+    [
+     "Oct 9",
+     "Persuasion",
+     "T. Abbott",
+     "Oct 11",
+     "Asked who had it last.",
+     "pym"
+    ],
+    [
+     "Oct 11",
+     "Persuasion",
+     "Miss E. Dunn",
+     "Oct 14",
+     "A letter was in it. I put it back at the same page.",
+     "pym"
+    ],
+    [
+     "Oct 14",
+     "Persuasion",
+     "T. Abbott",
+     "Oct 16",
+     "The letter was gone. There was another.",
+     "pym"
+    ],
+    [
+     "Oct 16",
+     "Persuasion",
+     "Miss E. Dunn",
+     "Oct 21",
+     "We have ordered a second copy. Nobody will want it.",
+     "pym"
+    ],
+    [
+     "Oct 31",
+     "The Raven",
+     "A child",
+     "Oct 31",
+     "Brought back at a run.",
+     "adeyemi"
+    ]
+   ],
+   "foot": "Two cents a day for lateness. I asked Miss Lanthorn who would collect it. She said, exactly.  P."
+  }
+ ]
+}
