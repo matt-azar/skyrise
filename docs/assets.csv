@@ -3541,3 +3541,7 @@ art/grand_library/children/quilt.webp,Crazy Quilt,https://www.clevelandart.org/a
 art/grand_library/children/flip.webp,Ned's flip-book,Made for Skyrise,Skyrise,Own work
 art/sounds/lib_children_*.ogg,Sounds of the children's room,Made for Skyrise,Skyrise,Own work
 art/voices/lib_children/*.ogg,Four tales read aloud with Kokoro 82M (Apache 2.0),Made for Skyrise,Skyrise,Own work; words public domain
+art/fonts/garamond*.ttf,"EB Garamond, one weight (tools/library/type.py)",https://fonts.google.com/specimen/EB+Garamond,Georg Duffner and Octavio Pardo,SIL OFL 1.1
+art/fonts/symbols*.ttf,"Signs from Noto Sans Symbols and Noto Sans Math (tools/library/type.py)",https://fonts.google.com/noto/specimen/Noto+Sans+Symbols,The Noto Project Authors,SIL OFL 1.1
+art/fonts/hebrew.ttf,Hebrew letters from Frank Ruhl Libre (tools/library/type.py),https://fonts.google.com/specimen/Frank+Ruhl+Libre,Fontef,SIL OFL 1.1
+data/grand_library/hyphens.txt,"Hyphenation patterns for American English, the TeX project",https://github.com/hyphenation/tex-hyphen,Gerard D.C. Kuiken,"Copying and distribution allowed in any medium, with or without modification"
