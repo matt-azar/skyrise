@@ -127,7 +127,7 @@ func test_gym_reception_drawers() -> void:
 	equal(_held(), "", "after hanging the key up")
 	await _use(cupboard, "Take the watch")
 	equal(_held(), "gym_watch", "the watch")
-	await ride_to(3)
+	await ride_to(12)
 	await ride_to(18)
 	check(_thing("cupboard").get(&"is_open") and _thing("cupboard").get(&"watch_gone"), "the cupboard forgot")
 
@@ -176,7 +176,7 @@ func test_gym_reception_board() -> void:
 	check(board.shown[3].contains("IVY") and board.shown[3].contains("13"), "Ivy's row: " + board.shown[3])
 	GymClub.post(game.player, "swim_length", 14.0)
 	check(board.shown[0].contains("0:14.0") or board.is_turning(), "a time on the board: " + board.shown[0])
-	await ride_to(3)
+	await ride_to(12)
 	await ride_to(18)
 	check((_thing("board") as GymRecordBoard).shown[3].contains("IVY"), "the board forgot Ivy")
 
