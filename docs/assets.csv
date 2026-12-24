@@ -1245,3 +1245,9 @@ art/artwork/hour_*.jpg,Screenprints drawn by game/props/artwork/make_art.py,Made
 art/artwork/thirtieth_floor.jpg,Screenprint drawn by game/props/artwork/make_art.py,Made for Skyrise,Skyrise,Own work
 art/artwork/city_*.jpg,Relief map drawn from data/city by game/props/artwork/make_art.py,https://data.cityofnewyork.us/d/5zhs-2jue,City of New York; drawn for Skyrise,Public domain
 art/artwork/staff_board.jpg,Made from a view of the game by game/props/artwork/make_art.py,Made for Skyrise,Skyrise,Own work
+art/sounds/pier_*.ogg,Sounds of Cloud Pier made by tools/audio/pier_*.py,Made for Skyrise,Skyrise,Own work
+art/textures/pier_beadboard/,Peeling painted boards drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
+art/textures/pier_boards/,"weathered_planks, bleached and stained by tools/assets/pier.py",https://polyhaven.com/a/weathered_planks,Dario Barresi and Dimitrios Savva,CC0
+art/textures/pier_canvas_*/,Stained awning canvas drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
+art/textures/pier_rust/,Rusting painted iron drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
+art/textures/pier_sky/,Painted night sky drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
