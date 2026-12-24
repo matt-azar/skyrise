@@ -16,7 +16,7 @@ Atomic-age Las Vegas, looked after ever since. Walnut and brass, splayed legs, s
 - The Desert Comet opened on Sunday, April 1, 1962, when a comet was closest to the sun.
 - The owner was Gus Marlowe. Lena Quill was pit boss. Dinah Vale sang the midnight show. Ferris Toll kept the cage. Hob Pickett made the neon. The Reverend Bev Lark ran the chapel.
 - Tables run without dealers: the Quill System, with Lena's voice on tape from a small brass grille. This is normal here and nobody remarks on it.
-- Ivy won at every table in one night. She appears only as a name in the pit's and the cage's ledgers and in the vault's clue. Don't add her elsewhere.
+- Ivy won at every table in one night. She appears only as a name among others in the pit's and the cage's ledgers, in the vault's clue, and in three old sign letters that line up from the chair in the sign yard. Don't add her elsewhere.
 - **Writing** is direct and minimalist, in full sentences: no quips, no closing jokes, no fragments for effect. **Oddities** are at most one small physical thing in each area, with no text, sound or light pointing to it.
 
 ## Chips and stars

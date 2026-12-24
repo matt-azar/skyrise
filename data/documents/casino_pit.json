@@ -258,9 +258,19 @@
               "Result"
             ],
             [
+              "Mr. Abbott",
+              "craps",
+              "-120"
+            ],
+            [
               "Ivy",
               "blackjack",
               "+140"
+            ],
+            [
+              "The Hansens",
+              "blackjack",
+              "+30"
             ],
             [
               "Ivy",
@@ -268,27 +278,16 @@
               "+910"
             ],
             [
+              "Mr. Abbott",
+              "blackjack",
+              "-45"
+            ],
+            [
               "Ivy",
               "roulette",
               "+1,750"
-            ],
-            [
-              "Mr. Abbott",
-              "craps",
-              "-120"
-            ],
-            [
-              "The Hansens",
-              "blackjack",
-              "+30"
             ]
           ]
-        },
-        {
-          "gap": 8
-        },
-        {
-          "small": "Ivy gave no surname. Corner table reserved for her."
         }
       ]
     ]
