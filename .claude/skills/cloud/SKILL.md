@@ -24,6 +24,8 @@ Run this once, in the background, while you read the code. The first import take
 
 Run one Godot job at a time when a floor is large. A picture of the hotel can need 10 GB of memory. The Pequod with baked light needs over 13 GB: ask for about 8 views at a time, or the job is killed partway.
 
+Shaders that read the depth picture (`hint_depth_texture`) get a blank one here, so thin water looks deep and solid black. Judge such water on dellpc, or hide it to see what is under it.
+
 ## Tests that fail only here
 
 Tests wait on the game's own clock, so a slow machine no longer makes them time out. Treat every failure as real. If it isn't from your work, check that it fails the same way on `master` and mention it when you finish.
