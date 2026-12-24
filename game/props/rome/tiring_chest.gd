@@ -11,6 +11,7 @@ var _things: Array[Interactable] = []
 var _voice: Voice
 var _hand: Node3D
 var _worn: Dictionary[String, MeshInstance3D] = {}
+var _heights: Dictionary[MeshInstance3D, float] = {} # Where each thing lies with the lid up. Under it, they are packed lower.
 
 
 func _ready() -> void:
@@ -33,13 +34,16 @@ func _ready() -> void:
 	_hand.rotation.z = -PI / 2.0
 	_thing("Make the clock strike", Vector3(0.28, 0.5, 0.24), Vector3(-0.44, 0.52, -0.02), _strike)
 	_wearable("top", Vector3(-0.13, 0.42, 0.06), Vector3(0.05, 0.2, 0))
-	part(RomeTiringGoods.item("book"), Vector3(0.14, 0.4, 0.12)).rotation = Vector3(0.25, 0.3, 0)
+	var book := part(RomeTiringGoods.item("book"), Vector3(0.14, 0.4, 0.12))
+	book.rotation = Vector3(0.25, 0.3, 0)
 	_thing("Open the book with pages", Vector3(0.22, 0.2, 0.26), Vector3(0.14, 0.47, 0.13), func(_player: Player) -> void:
 		sound("page", Vector3(0.1, 0.5, 0), -4.0)
 		_voice.speak("rome_tiring/leaf"))
 	_wearable("pot", Vector3(0.45, 0.5, -0.08), Vector3(0, 0, 0.12))
 	_wearable("nightcap", Vector3(0.38, 0.4, 0.2), Vector3(0.1, 0.5, 0))
 	_voice = Voice.add_to(self, Vector3(0, 0.8, 0.2))
+	for thing: MeshInstance3D in [box, book, _worn["top"], _worn["pot"], _worn["nightcap"]] as Array[MeshInstance3D]:
+		_heights[thing] = thing.position.y
 	remember()
 	_show(false)
 	show_clothes()
@@ -82,6 +86,8 @@ func _show(now: bool) -> void:
 	(_use.get_child(0) as CollisionShape3D).position = Vector3(0, 0.22, -0.4) if now else Vector3.ZERO
 	var tween := create_tween()
 	tween.tween_property(_lid, "rotation:x", -1.75 if now else 0.0, 0.8 if is_node_ready() else 0.0).set_trans(Tween.TRANS_SINE)
+	for thing: MeshInstance3D in _heights:
+		tween.parallel().tween_property(thing, "position:y", _heights[thing] - (0.0 if now else 0.21), 0.6 if is_node_ready() else 0.0).set_trans(Tween.TRANS_SINE)
 
 
 func _strike(_player: Player) -> void:

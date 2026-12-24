@@ -51,7 +51,7 @@ func _ready() -> void:
 		handle("Take a " + String(RomeTiringGoods.TITLES[what]).to_lower(), Vector3(absf(last.x - from.x) + 0.2, tall, 0.34), Vector3((from.x + last.x) / 2.0, from.y + tall / 2.0, 0.06), func(player: Player) -> void:
 			sound(S + "tick", from, -8.0, 0.7)
 			Hands.of(player).take(RomeTiringGoods.held(what)))
-		var tag := words("%s, %s" % [NAMES[what], WORDS[int(good[1])]], 0.034, Vector3((from.x + last.x) / 2.0, from.y - 0.033, 0.1985), Color("2a201a"), "hand")
+		var tag := words("%s, %s" % [NAMES[what], WORDS[int(good[1])]], 0.034, Vector3((from.x + last.x) / 2.0, from.y - 0.033, 0.1985), Color("e6d6b0"), "hand")
 		tag.visibility_range_end = 6.0
 	_make_list()
 	_station = station("Check the property list", HINT, Vector3(0.42, 0.62, 0.05), PAPER + Vector3(0, -0.02, 0), Vector3(-0.4, 1.5, 1.4), Vector3(0, 1.3, 0))
