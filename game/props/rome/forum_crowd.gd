@@ -189,7 +189,7 @@ func _carry(delta: float) -> void:
 		torch.scale = Vector3.ONE * minf(own * 2.0, 1.0)
 		torch.visible = absf(at.x) < 8.0
 		middle += 1.0 if torch.visible else 0.0
-	_glow.light_energy = move_toward(_glow.light_energy, middle / TORCHES * 2.4, delta * 1.6)
+	_glow.light_energy = move_toward(_glow.light_energy, middle / TORCHES * 4.5, delta * 2.5)
 	if _march > 6.0 and middle <= 0.0:
 		_march = -1.0
 		for torch: Node3D in _torches:

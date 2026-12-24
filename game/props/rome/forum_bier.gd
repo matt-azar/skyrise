@@ -68,7 +68,7 @@ func burn() -> void:
 		flame.scale = Vector3.ONE * 0.01
 		create_tween().tween_property(flame, "scale", Vector3.ONE, 1.4).set_delay(0.5 + absf(i % 8 - 3.5) * 0.25)
 	_glow = lamp(Vector3(0, 1.5, 0), Color("ff9448"), 0.0, 8.0)
-	create_tween().tween_property(_glow, "light_energy", 1.8, 2.5)
+	create_tween().tween_property(_glow, "light_energy", 3.4, 2.5)
 	_roar = loop("loop_rome_fire", Vector3(0, 0.6, 0), 0.0, 24.0)
 	_roar.play()
 	await get_tree().create_timer(16.0, false).timeout
