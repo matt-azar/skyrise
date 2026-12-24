@@ -167,7 +167,7 @@ func _check_names(id: String, data: Dictionary) -> void:
 			if list == "stairs" and _slant(item) > STEEPEST:
 				problems.append("%s is too steep to climb" % where)
 			for key: String in ["material", "floor", "ceiling", "runner", "rail", "panel"]:
-				if item.has(key):
+				if item.has(key) and item[key] is String: # A light's panel is true or false.
 					_check_material(where, item[key])
 			if item.has("kind") and not _props.has(item.kind):
 				problems.append("%s: no prop called %s" % [where, item.kind])
