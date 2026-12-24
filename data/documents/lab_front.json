@@ -1,0 +1,819 @@
+{
+ "form": {
+  "name": "form 7",
+  "style": "typed",
+  "pages": [
+   [
+    {
+     "title": "FORM 7"
+    },
+    {
+     "text": "Request to Have a Thing Weighed"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Name of thing:"
+    },
+    {
+     "text": "2. Name of person, if any:"
+    },
+    {
+     "text": "3. Is the thing yours?   [ ] yes   [ ] no   [ ] not yet"
+    },
+    {
+     "text": "4. Do you already know what it weighs?"
+    },
+    {
+     "small": "If yes, do not submit this form. Tell nobody."
+    },
+    {
+     "text": "5. Reason for wanting to know:"
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Allow six weeks. Things that change in that time will be weighed as they were."
+    },
+    {
+     "gap": 12
+    },
+    {
+     "hand": "The balance is on the back wall. Just use it. E. Crane",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "quarterly": {
+  "name": "The Measure, Autumn 1962",
+  "style": "letter",
+  "size": [
+   0.19,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE MEASURE",
+     "center": true,
+     "points": 76
+    },
+    {
+     "small": "Quarterly of the Weights and Measures Service",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Autumn 1962",
+     "center": true
+    },
+    {
+     "gap": 20
+    },
+    {
+     "text": "In this number",
+     "center": true
+    },
+    {
+     "text": "The Inch: A Look Back",
+     "center": true
+    },
+    {
+     "text": "Letters About the Peck",
+     "center": true
+    },
+    {
+     "text": "Your Gallon and You",
+     "center": true
+    },
+    {
+     "text": "Obituary: The Firkin",
+     "center": true
+    },
+    {
+     "gap": 24
+    },
+    {
+     "small": "Free to members. Members are also free.",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "The Inch: A Look Back",
+     "points": 50
+    },
+    {
+     "text": "Three years ago the inch became two millionths shorter. We asked members if they had noticed."
+    },
+    {
+     "text": "Mr. Lyle Pettibone of Akron writes that his kitchen has felt roomy."
+    },
+    {
+     "text": "Mrs. Dove Harkness of Yuma reports no change, but says she was never a tall woman."
+    },
+    {
+     "text": "The Service thanks everyone for their patience during the inch."
+    }
+   ],
+   [
+    {
+     "title": "Letters About the Peck",
+     "points": 50
+    },
+    {
+     "text": "Sir: Nobody asks me for a peck of anything now. I keep the measure polished. How long should I wait?"
+    },
+    {
+     "small": "The editor replies: As long as it takes."
+    },
+    {
+     "line": true
+    },
+    {
+     "title": "Quiz",
+     "points": 50
+    },
+    {
+     "text": "Which weighs more, a pound of lead or a pound of feathers? Do not answer from memory. Weigh them."
+    },
+    {
+     "small": "Answers in the next number, if there is one."
+    }
+   ]
+  ]
+ },
+ "certificate": {
+  "name": "certificate",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.14
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Yard of Record",
+     "center": true,
+     "points": 52
+    },
+    {
+     "text": "This yard is one yard long. It was compared with the yard in 1924 and agreed.",
+     "center": true
+    },
+    {
+     "small": "You may take it down and measure with it. Please bring back all of it.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "memo": {
+  "name": "memo",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "BUILDING SERVICES",
+     "points": 44
+    },
+    {
+     "text": "To: Miss E. Crane, Annex"
+    },
+    {
+     "text": "Re: Cabinet 4"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "We have your fourth request about the drawers in Cabinet 4 that do not open, and the draft."
+    },
+    {
+     "text": "A man came. He says it is a normal cabinet. He was gone for two days."
+    },
+    {
+     "text": "Please consider the matter closed."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "The matter is slightly open. E. C.",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "complaints": {
+  "name": "complaints, 1962",
+  "style": "typed",
+  "pages": [
+   [
+    {
+     "title": "COMPLAINTS",
+     "points": 50
+    },
+    {
+     "text": "Annex, calendar year 1962"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Feb 6.  A man says his pound is heavy. Weighed it. It was. Gave him a lighter one."
+    },
+    {
+     "text": "Apr 19.  Lady returned a quart. Said it was a quart when she left."
+    },
+    {
+     "text": "Jul 8.  Gentleman asks what is behind the wall. Told him the other side of the wall."
+    },
+    {
+     "text": "Jul 9.  Same gentleman. Same answer."
+    },
+    {
+     "text": "Oct 2.  Nobody came in. No complaint."
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Total for the year: 4. All resolved, or gone home."
+    }
+   ]
+  ]
+ },
+ "ledger": {
+  "name": "the ledger",
+  "style": "letter",
+  "size": [
+   0.24,
+   0.3
+  ],
+  "pages": [
+   [
+    {
+     "title": "Weighings",
+     "points": 54
+    },
+    {
+     "small": "Annex bench. All in grams. E. Crane, clerk."
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Date",
+       "Thing",
+       "Weight"
+      ],
+      [
+       "Mar 5",
+       "Duck, rubber",
+       "57"
+      ],
+      [
+       "Mar 5",
+       "Lead",
+       "454"
+      ],
+      [
+       "Mar 5",
+       "Feathers",
+       "454"
+      ],
+      [
+       "May 14",
+       "Paperweight",
+       "236"
+      ],
+      [
+       "Jun 11",
+       "Egg, hard",
+       "61"
+      ],
+      [
+       "Jul 9",
+       "Paperweight",
+       "229"
+      ],
+      [
+       "Aug 20",
+       "Jar, empty",
+       "312"
+      ],
+      [
+       "Sep 3",
+       "Paperweight",
+       "222"
+      ],
+      [
+       "Oct 15",
+       "Paperweight",
+       "218"
+      ],
+      [
+       "Nov 16",
+       "Paperweight",
+       "215"
+      ]
+     ]
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "The balance is right. I checked it with everything. It must be the paperweight.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "house_rules": {
+  "name": "notice to staff",
+  "style": "typed",
+  "size": [
+   0.25,
+   0.36
+  ],
+  "pages": [
+   [
+    {
+     "title": "NOTICE TO ALL STAFF",
+     "points": 46
+    },
+    {
+     "text": "Conduct During the Visit"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. There will be no staff during the Visit."
+    },
+    {
+     "text": "2. Leave every door unlocked and every light on."
+    },
+    {
+     "text": "3. Leave every machine ready to use. The Visitor learns by touching things. So did you."
+    },
+    {
+     "text": "4. No nets."
+    },
+    {
+     "text": "5. Do not write WELCOME on anything. We do not know that it is the right word."
+    },
+    {
+     "text": "6. If you have left a personal note in your locker, the Colonel has not seen it."
+    },
+    {
+     "text": "7. Go home. Try not to think about it."
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Col. A. Tull",
+     "points": 58
+    },
+    {
+     "small": "Friday, November 16, 1962. Post until needed."
+    }
+   ]
+  ]
+ },
+ "expected": {
+  "name": "Memorandum 12",
+  "style": "typed",
+  "pages": [
+   [
+    {
+     "title": "MEMORANDUM 12",
+     "points": 46
+    },
+    {
+     "text": "Expected Behavior in Passages"
+    },
+    {
+     "small": "L. Vail, with corrections by J. Okafor"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "It will arrive by elevator, alone. It will stand still for a moment and look at the floor."
+    },
+    {
+     "text": "It will walk into a corner and out again."
+    },
+    {
+     "text": "It will read this. It will read all of it."
+    },
+    {
+     "text": "It will press the button marked PLEASE DO NOT PRESS. The button is not connected to anything. It will press it again."
+    }
+   ],
+   [
+    {
+     "text": "It will sit in the chair. It will sit in the other chair."
+    },
+    {
+     "text": "It will open lockers. This is not rudeness. It is looking for us."
+    },
+    {
+     "text": "It will not say anything at any time. Nobody is to take this personally."
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Lenore: it may be shy. June",
+     "points": 50
+    },
+    {
+     "hand": "June: it may be busy. L. V.",
+     "points": 50,
+     "color": "6a2a3a"
+    }
+   ]
+  ]
+ },
+ "lines": {
+  "name": "notice about the lines",
+  "style": "plain",
+  "size": [
+   0.24,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "FLOOR LINES",
+     "points": 54
+    },
+    {
+     "text": "Follow a line to reach a room. You may also walk between the lines, or not follow any."
+    },
+    {
+     "text": "The white line was put down by Sgt. Dell. It does not go anywhere. He would like it to stay."
+    }
+   ]
+  ]
+ },
+ "locker_tull": {
+  "name": "the colonel's note",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "text": "To whom it concerns.",
+     "points": 44
+    },
+    {
+     "text": "My spare cap is on the shelf. It is regulation. You are welcome to try it.",
+     "points": 44
+    },
+    {
+     "text": "I have been in this job fifteen years and I never once thought you wouldn't come.",
+     "points": 44
+    },
+    {
+     "hand": "A. T."
+    }
+   ]
+  ]
+ },
+ "locker_vail": {
+  "name": "Dr. Vail's list",
+  "style": "note",
+  "size": [
+   0.15,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "text": "ASK",
+     "points": 48
+    },
+    {
+     "hand": "1. How",
+     "points": 54
+    },
+    {
+     "hand": "2. No, really, how",
+     "points": 54
+    },
+    {
+     "hand": "3. Is it lonely (June's)",
+     "points": 54
+    },
+    {
+     "hand": "4. Does it come in other sizes",
+     "points": 54
+    },
+    {
+     "small": "Not allowed to ask any of these. Leaving the list where it can be found."
+    }
+   ]
+  ]
+ },
+ "locker_halasz": {
+  "name": "Dr. Halasz's note",
+  "style": "note",
+  "size": [
+   0.15,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "hand": "The hum in the hangar is a B flat. It used to be an A.",
+     "points": 54
+    },
+    {
+     "hand": "I think it heard me tuning the piano at home. I live nine miles away.",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "locker_okafor": {
+  "name": "Dr. Okafor's note",
+  "style": "note",
+  "size": [
+   0.15,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Slippers, four sizes. Also a pair with no particular shape.",
+     "points": 52
+    },
+    {
+     "hand": "The blanket is wool. If wool is a person where you come from, I am so sorry.",
+     "points": 52
+    }
+   ]
+  ]
+ },
+ "locker_rourke": {
+  "name": "Pete Rourke's note",
+  "style": "note",
+  "size": [
+   0.15,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Whoever gets this. She's a good ship. I kept the birds out of her.",
+     "points": 54
+    },
+    {
+     "hand": "I sat in the seat once. Just once. It moved over for me.",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "locker_crane": {
+  "name": "Miss Crane's note",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "text": "I was told to seem dull, so that nobody would look behind the cabinet.",
+     "points": 42
+    },
+    {
+     "text": "I would like it known that I was not pretending. I love that balance.",
+     "points": 42
+    },
+    {
+     "hand": "Edith Crane"
+    }
+   ]
+  ]
+ },
+ "locker_dell": {
+  "name": "Sgt. Dell's note",
+  "style": "note",
+  "size": [
+   0.15,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Guard duty log",
+     "points": 60
+    },
+    {
+     "hand": "Mon. Nobody",
+     "points": 52
+    },
+    {
+     "hand": "Tue. Nobody",
+     "points": 52
+    },
+    {
+     "hand": "Wed. Moth",
+     "points": 52
+    },
+    {
+     "hand": "Thu. Nobody. Miss the moth",
+     "points": 52
+    }
+   ]
+  ]
+ },
+ "locker_visitor": {
+  "name": "a tag",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "text": "RESERVED",
+     "center": true,
+     "points": 60
+    },
+    {
+     "text": "One towel. One toothbrush. One key, which does not open anything. We thought you might like to have a key.",
+     "points": 42,
+     "center": true
+    },
+    {
+     "small": "Returnable, or not.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "mail_tull": {
+  "name": "a letter to Col. Tull",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "text": "Dear Amos,",
+     "points": 42
+    },
+    {
+     "text": "Mother says you missed Easter again. What can there be to do at Weights and Measures on a Sunday?",
+     "points": 42
+    },
+    {
+     "text": "She has started telling people you are a spy. I said nobody would hire you.",
+     "points": 42
+    },
+    {
+     "hand": "Your sister, Ruth"
+    }
+   ]
+  ]
+ },
+ "mail_vail": {
+  "name": "a letter to Dr. Vail",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "text": "Dear Dr. Vail,",
+     "points": 42
+    },
+    {
+     "text": "We regret that we cannot print your paper, as it does not say what the material is, where it is, or how you came to have it.",
+     "points": 42
+    },
+    {
+     "text": "The referees did enjoy the graph.",
+     "points": 42
+    },
+    {
+     "small": "The Editors"
+    }
+   ]
+  ]
+ },
+ "mail_okafor": {
+  "name": "a letter to Dr. Okafor",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "text": "Dear Madam,",
+     "points": 42
+    },
+    {
+     "text": "Re your order for one (1) of every kind of food.",
+     "points": 42
+    },
+    {
+     "text": "Please confirm the quantity.",
+     "points": 42
+    },
+    {
+     "small": "Halloran Grocers, Wholesale"
+    },
+    {
+     "gap": 20
+    },
+    {
+     "hand": "Confirmed. J. O."
+    }
+   ]
+  ]
+ },
+ "mail_dell": {
+  "name": "a postcard to Sgt. Dell",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "text": "Your move, I think.",
+     "points": 54
+    },
+    {
+     "text": "Weather fine. Take your time.",
+     "points": 44
+    },
+    {
+     "hand": "W."
+    }
+   ]
+  ]
+ },
+ "mail_visitor": {
+  "name": "a letter with no name on it",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "text": "To be left until called for.",
+     "points": 42
+    },
+    {
+     "text": "We have a file on you. It has one page. It says that you left the hatch open.",
+     "points": 42
+    },
+    {
+     "text": "We have talked about that hatch for fifteen years. Some of us think it broke.",
+     "points": 42
+    },
+    {
+     "text": "Some of us think it was polite.",
+     "points": 42
+    },
+    {
+     "small": "Unsigned"
+    }
+   ]
+  ]
+ }
+}

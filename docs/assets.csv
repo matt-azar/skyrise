@@ -3505,3 +3505,29 @@ art/sounds/haunted_table_snap.ogg,Made by tools/audio/haunted_table.py,Made for 
 art/sounds/loop_haunted_table_breath.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
+art/textures/lab_front/,"Signs, dials, charts and forms drawn by tools/assets/lab_front.py",Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_blast.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_button.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_cabinet.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_chime.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_count.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_dial.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_feedback.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_flip.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_level.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_lever.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_lift.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_locker.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_measure.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_powder.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_punch.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_put.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_tick.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_weight.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_zip.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_front_breath.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_front_klaxon.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_front_line.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_front_music.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_front_shower.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/voices/lab_front/*.ogg,"The secret lab's announcements and telephone messages, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
