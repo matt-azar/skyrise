@@ -85,6 +85,10 @@ def bowling_bar_till():
     return room(mix(1.8, (0, clunk, 0.8), (0.09, bell, 0.6), (0.12, slide_, 1), (0.34, clunk, 0.5), (0.36, ring(3300, METAL, 0.3), 0.25)), 0.4, 0.12)
 
 
+def bowling_bar_coin():
+    return mix(0.8, *[(t, ring(f, METAL, 0.4), a) for t, f, a in ((0, 4100, 0.8), (0.07, 4400, 0.5), (0.13, 3900, 0.6), (0.2, 4700, 0.25), (0.24, 4300, 0.2))])
+
+
 def bowling_bar_crunch():
     return mix(0.9, *[(i * 0.17 + dice.uniform(0, 0.04), decay(band(noise(0.1), 900, 5500), 0.03) + decay(band(noise(0.1), 200, 900), 0.04) * 0.8, 1 - i * 0.13) for i in range(5)])
 
