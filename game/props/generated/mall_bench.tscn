@@ -1,14 +1,15 @@
 [gd_scene format=4]
-; built from f2110c14620d66327a01a93709569753 as c5edac138341d23583e98d28655eb854
+; built from 7d62de8f1006c932a792a1ec651be15c as 7221b4f65251b1b43625c1dbd34d0d51
 
 [ext_resource type="Material" path="res://art/materials/tile_teal.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_2"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_3"]
 
-[sub_resource type="StandardMaterial3D" id="paint_54d823b36a"]
-resource_name = "#eaa888 r0.6"
-albedo_color = Color(0.91764706, 0.65882355, 0.53333336, 1)
-roughness = 0.6
+[sub_resource type="StandardMaterial3D" id="paint_fdb4ffcaee"]
+resource_name = "#ccd6de r0.3 m0.5"
+albedo_color = Color(0.8, 0.8392157, 0.87058824, 1)
+metallic = 0.5
+roughness = 0.3
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(78, 78)
@@ -40,7 +41,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_54d823b36a"),
+"material": SubResource("paint_fdb4ffcaee"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,

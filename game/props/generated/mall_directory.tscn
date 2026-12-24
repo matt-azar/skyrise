@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 5cf594f31179defb68a9c8917d0250d9 as d5eb60a10fdc5b98d02f4739616d27ec
+; built from eea0777f462adfd7c0aa0cc5578094a0 as 4d6ab03e60e070554b1f7ce05481110c
 
 [ext_resource type="Script" path="res://game/props/mall/directory.gd" id="ext_1"]
 
@@ -8,28 +8,29 @@ resource_name = "#1d1f24 r0.4"
 albedo_color = Color(0.11372549, 0.12156863, 0.14117648, 1)
 roughness = 0.4
 
-[sub_resource type="StandardMaterial3D" id="paint_eacd232d28"]
-resource_name = "#4a2246 r0.6"
-albedo_color = Color(0.2901961, 0.13333334, 0.27450982, 1)
-roughness = 0.6
+[sub_resource type="StandardMaterial3D" id="paint_b98856e27b"]
+resource_name = "#2a9cc8 r0.2"
+albedo_color = Color(0.16470589, 0.6117647, 0.78431374, 1)
+roughness = 0.2
 
-[sub_resource type="StandardMaterial3D" id="paint_31004006ea"]
-resource_name = "#ff8fc0 g1.4"
-albedo_color = Color(1, 0.56078434, 0.7529412, 1)
+[sub_resource type="StandardMaterial3D" id="paint_dd10899dc5"]
+resource_name = "#48d0f0 g1.4"
+albedo_color = Color(0.28235295, 0.8156863, 0.9411765, 1)
 roughness = 0.6
 emission_enabled = true
-emission = Color(1, 0.56078434, 0.7529412, 1)
+emission = Color(0.28235295, 0.8156863, 0.9411765, 1)
 emission_energy_multiplier = 1.4
 
-[sub_resource type="StandardMaterial3D" id="paint_3e48182b86"]
-resource_name = "#231f30 r0.35"
-albedo_color = Color(0.13725491, 0.12156863, 0.1882353, 1)
-roughness = 0.35
+[sub_resource type="StandardMaterial3D" id="paint_a3dcf06bed"]
+resource_name = "#0e2c50 r0.3"
+albedo_color = Color(0.05490196, 0.17254902, 0.3137255, 1)
+roughness = 0.3
 
-[sub_resource type="StandardMaterial3D" id="paint_54d823b36a"]
-resource_name = "#eaa888 r0.6"
-albedo_color = Color(0.91764706, 0.65882355, 0.53333336, 1)
-roughness = 0.6
+[sub_resource type="StandardMaterial3D" id="paint_fdb4ffcaee"]
+resource_name = "#ccd6de r0.3 m0.5"
+albedo_color = Color(0.8, 0.8392157, 0.87058824, 1)
+metallic = 0.5
+roughness = 0.3
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(102, 106)
@@ -50,7 +51,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 900,
 "index_data": PackedByteArray("AAABAAIAAgABAAMAAQAEAAMAAwAEAAUABAAGAAUABQAGAAcABgAIAAcABwAIAAkACAAKAAkACQAKAAsAAgADAAwADAADAA0AAwAFAA0ADQAFAA4ABQAHAA4ADgAHAA8ABwAJAA8ADwAJABAACQALABAAEAALABEADAANABIAEgANABMADQAOABMAEwAOABQADgAPABQAFAAPABUADwAQABUAFQAQABYAEAARABYAFgARABcAEgATABgAGAATABkAEwAUABkAGQAUABoAFAAVABoAGgAVABsAFQAWABsAGwAWABwAFgAXABwAHAAXAB0AGAAZAB4AHgAZAB8AGQAaAB8AHwAaACAAGgAbACAAIAAbACEAGwAcACEAIQAcACIAHAAdACIAIgAdACMAJAAlACYAJQAnACYAJgAnACgAJwApACgAKAApACoAKQArACoAKgArACwAKwAtACwALAAtAC4ALQAvAC4AJQAwACcAMAAxACcAJwAxACkAMQAyACkAKQAyACsAMgAzACsAKwAzAC0AMwA0AC0ALQA0AC8ANAA1AC8AMAA2ADEANgA3ADEAMQA3ADIANwA4ADIAMgA4ADMAOAA5ADMAMwA5ADQAOQA6ADQANAA6ADUAOgA7ADUANgA8ADcAPAA9ADcANwA9ADgAPQA+ADgAOAA+ADkAPgA/ADkAOQA/ADoAPwBAADoAOgBAADsAQABBADsAPABCAD0AQgBDAD0APQBDAD4AQwBEAD4APgBEAD8ARABFAD8APwBFAEAARQBGAEAAQABGAEEARgBHAEEASABJAEoASQBLAEoASgBLAEwASwBNAEwATABNAE4ATQBPAE4ATgBPAFAATwBRAFAAUABRAFIAUQBTAFIASQBUAEsAVABVAEsASwBVAE0AVQBWAE0ATQBWAE8AVgBXAE8ATwBXAFEAVwBYAFEAUQBYAFMAWABZAFMAVABaAFUAWgBbAFUAVQBbAFYAWwBcAFYAVgBcAFcAXABdAFcAVwBdAFgAXQBeAFgAWABeAFkAXgBfAFkAWgBgAFsAYABhAFsAWwBhAFwAYQBiAFwAXABiAF0AYgBjAF0AXQBjAF4AYwBkAF4AXgBkAF8AZABlAF8AYABmAGEAZgBnAGEAYQBnAGIAZwBoAGIAYgBoAGMAaABpAGMAYwBpAGQAaQBqAGQAZABqAGUAagBrAGUAbABtAG4AbgBtAG8AbQBwAG8AbwBwAHEAcAByAHEAcQByAHMAcgB0AHMAcwB0AHUAdAB2AHUAdQB2AHcAbgBvAHgAeABvAHkAbwBxAHkAeQBxAHoAcQBzAHoAegBzAHsAcwB1AHsAewB1AHwAdQB3AHwAfAB3AH0AeAB5AH4AfgB5AH8AeQB6AH8AfwB6AIAAegB7AIAAgAB7AIEAewB8AIEAgQB8AIIAfAB9AIIAggB9AIMAfgB/AIQAhAB/AIUAfwCAAIUAhQCAAIYAgACBAIYAhgCBAIcAgQCCAIcAhwCCAIgAggCDAIgAiACDAIkAhACFAIoAigCFAIsAhQCGAIsAiwCGAIwAhgCHAIwAjACHAI0AhwCIAI0AjQCIAI4AiACJAI4AjgCJAI8AkACRAJIAkQCTAJIAkgCTAJQAkwCVAJQAlACVAJYAlQCXAJYAlgCXAJgAlwCZAJgAmACZAJoAmQCbAJoAkQCcAJMAnACdAJMAkwCdAJUAnQCeAJUAlQCeAJcAngCfAJcAlwCfAJkAnwCgAJkAmQCgAJsAoAChAJsAnACiAJ0AogCjAJ0AnQCjAJ4AowCkAJ4AngCkAJ8ApAClAJ8AnwClAKAApQCmAKAAoACmAKEApgCnAKEAogCoAKMAqACpAKMAowCpAKQAqQCqAKQApACqAKUAqgCrAKUApQCrAKYAqwCsAKYApgCsAKcArACtAKcAqACuAKkArgCvAKkAqQCvAKoArwCwAKoAqgCwAKsAsACxAKsAqwCxAKwAsQCyAKwArACyAK0AsgCzAK0AtAC1ALYAtgC1ALcAtQC4ALcAtwC4ALkAuAC6ALkAuQC6ALsAugC8ALsAuwC8AL0AvAC+AL0AvQC+AL8AtgC3AMAAwAC3AMEAtwC5AMEAwQC5AMIAuQC7AMIAwgC7AMMAuwC9AMMAwwC9AMQAvQC/AMQAxAC/AMUAwADBAMYAxgDBAMcAwQDCAMcAxwDCAMgAwgDDAMgAyADDAMkAwwDEAMkAyQDEAMoAxADFAMoAygDFAMsAxgDHAMwAzADHAM0AxwDIAM0AzQDIAM4AyADJAM4AzgDJAM8AyQDKAM8AzwDKANAAygDLANAA0ADLANEAzADNANIA0gDNANMAzQDOANMA0wDOANQAzgDPANQA1ADPANUAzwDQANUA1QDQANYA0ADRANYA1gDRANcA"),
-"material": SubResource("paint_eacd232d28"),
+"material": SubResource("paint_b98856e27b"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 216,
@@ -61,7 +62,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_31004006ea"),
+"material": SubResource("paint_dd10899dc5"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -72,7 +73,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_3e48182b86"),
+"material": SubResource("paint_a3dcf06bed"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -83,7 +84,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_54d823b36a"),
+"material": SubResource("paint_fdb4ffcaee"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,

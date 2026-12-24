@@ -179,6 +179,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - The areas are `west15`, `east15` and `beds` on 15, `west16`, `east16` and `magic` on 16 and `golf` and `video` on 17.
 - An `escalator` carries whoever stands on it. Footsteps leave out the speed of whatever the player stands on.
 - The food court was on level 3. `"moved"` in `data/building.json` sends old saves and dev notes to its new place. Add a line there whenever a floor changes level or name.
+- The time is about 2000: silver, aqua and orange plastic, chrome letters and new pop in the halls (`tools/audio/mall/halls.py`), over older plum and teal stores.
 - `tools/mall/` draws the posters and pictures, and `tools/audio/mall/` makes the sounds.
 
 ## Radio station

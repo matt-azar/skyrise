@@ -1,12 +1,13 @@
 [gd_scene format=4]
-; built from ff25025f9a052d3aa835d27ece4d387a as 70929dac1bd41e9d8fc3bd52e65ef648
+; built from 2063ca7e89d30c685dde09c2716c3f1a as e45273e774f78df4166b03669b5ed440
 
 [ext_resource type="Material" path="res://art/materials/tile_teal.tres" id="ext_1"]
 
-[sub_resource type="StandardMaterial3D" id="paint_54d823b36a"]
-resource_name = "#eaa888 r0.6"
-albedo_color = Color(0.91764706, 0.65882355, 0.53333336, 1)
-roughness = 0.6
+[sub_resource type="StandardMaterial3D" id="paint_fdb4ffcaee"]
+resource_name = "#ccd6de r0.3 m0.5"
+albedo_color = Color(0.8, 0.8392157, 0.87058824, 1)
+metallic = 0.5
+roughness = 0.3
 
 [sub_resource type="StandardMaterial3D" id="paint_7a2856dffb"]
 resource_name = "#d86c9c r0.4"
@@ -42,7 +43,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_54d823b36a"),
+"material": SubResource("paint_fdb4ffcaee"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
