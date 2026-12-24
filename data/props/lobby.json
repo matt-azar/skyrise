@@ -1,0 +1,20 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "desk_bell": {"script": "res://game/props/lobby/desk_bell.gd"},
+    "visitor_book": {"script": "res://game/props/lobby/visitor_book.gd"},
+    "visitor_badges": {"script": "res://game/props/lobby/visitor_badges.gd"},
+    "world_clocks": {"script": "res://game/props/lobby/world_clocks.gd"},
+    "fire_bell": {"script": "res://game/props/lobby/fire_bell.gd"},
+    "parcel_scale": {"script": "res://game/props/lobby/parcel_scale.gd"},
+    "rubber_stamp": {"script": "res://game/props/lobby/rubber_stamp.gd"},
+    "mail_slot": {"script": "res://game/props/lobby/mail_slot.gd"},
+    "weighing_machine": {"script": "res://game/props/lobby/weighing_machine.gd", "boxes": [{"size": [0.5, 1.2, 0.44], "at": [0, 0, -0.1], "material": "none"}, {"size": [0.54, 0.6, 0.2], "at": [0, 1.2, 0], "material": "none"}]},
+    "news_kiosk": {"script": "res://game/props/lobby/news_kiosk.gd", "boxes": [{"size": [2.68, 1.03, 0.82], "at": [0, 0, 0], "material": "none"}, {"size": [2.64, 2.36, 0.34], "at": [0, 0, -0.48], "material": "none"}, {"size": [2.76, 0.32, 1.16], "at": [0, 2.05, -0.1], "material": "none"}]},
+    "floor_polisher": {"script": "res://game/props/lobby/floor_polisher.gd", "boxes": [{"size": [0.62, 0.98, 1.06], "at": [0, 0.07, 0.0], "material": "none"}]},
+    "stock_box": {"script": "res://game/props/lobby/stock_box.gd"},
+    "mop_bucket": {"script": "res://game/props/lobby/mop_bucket.gd", "boxes": [{"size": [0.42, 0.5, 0.5], "at": [0, 0, 0], "material": "none"}]},
+    "entrance_doors": {"script": "res://game/props/lobby/entrance_doors.gd", "boxes": [{"size": [5.6, 2.4, 0.06], "at": [0, 0, 0], "material": "none"}]},
+    "grand_piano": {"scene": "res://game/music/grand_piano.tscn"}
+  }
+}

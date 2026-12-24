@@ -44,7 +44,7 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 All storeys are one scene, loaded once. The hotel is the example: a well through four storeys with stairs in it.
 
 - In `data/building.json`, give each storey a stop on consecutive levels, all naming the same floor, with `"storey"` counting from 0. Storeys are 4.0 m apart (8.0 above the lobby). `"lift"` sets another height, such as a mezzanine inside a tall hall.
-- In the floor's data, a room, wall, prop or light takes `"storey": 1`. Its heights then count from that storey's floor. Ceilings are at most 3.8, but a wall or room may be taller where nothing is above it.
+- In the floor's data, a room, wall, prop or light takes `"storey": 1`. Its heights then count from that storey's floor. Ceilings are at most 3.75, or they show through the floor above, but a wall or room may be taller where nothing is above it.
 - Every storey needs its own walls and the elevator opening at z = 1.3.
 - `wells` cut the ceilings and floors between two storeys. `stairs` are straight flights, `landings` join flights that turn, and `rails` guard edges. The schema describes each value. Leave the rail out where a flight arrives.
 - About 0.19 to 0.22 m of run for each 0.178 m of rise is steep, and 0.28 m is comfortable: 6.2 m of run for a whole storey, 2.8 to 3.2 m for half.
@@ -83,13 +83,19 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Matt wants everything with an obvious use to work. Give a box prop places to sit with a `"seats"` list in its data, and a downloaded model a `Seat` node in its scene. Seated players can still use whatever is in reach.
 - A station's camera follows its `view` while in use, and `field_of_view` can zoom it. Its `hint` shows for a few seconds along the bottom of the screen.
 
+## Computers
+
+- Every desk computer runs SkyOS (`game/skyos/`). A program is one script in `game/skyos/programs/` and one entry in `data/skyos/programs.json`. Mail, files and photos are in `data/skyos/`.
+- `data/skyos/profiles.json` says whose computer each is, by floor and node name, such as `office/FrontComputer`.
+- A `security_camera` prop with a `feed` name shows up on the lobby's security desk.
+
 ## Sound
 
 - `Sounds.play(node, "door_open")` plays a file from `art/sounds/` with the echo of the room. Names starting with `loop_` repeat.
 - `game/core/ambience.gd` plays the vents, the city and footsteps on every floor, from the floor's rooms. Add new soft floor materials to its `SOFT_FLOORS`.
 - `tools/assets/fetch.py` lists where each recording comes from and how it is cut.
 
-- `tools/audio/sounds.py` makes the sounds that aren't recordings. Add a function named after the file.
+- `tools/audio/sounds.py` makes the sounds that aren't recordings. Add a function named after the file. SkyOS, the kitchen and the office machines keep theirs beside their scripts.
 
 ## Voices and notes
 
