@@ -26,7 +26,8 @@ Matt has left the choice of sources open, so pick without asking. If only a CC-B
 | Texture or model from Poly Haven or ambientCG | `tools/assets/get.py velvet=ph:velour_velvet croissant@512` |
 | Smithsonian 3D scan | `tools/assets/scan.py NAME PACKAGE`, CC0 packages only |
 | Museum paintings and prints | Copy how `tools/assets/hotel_paintings.py` fetches them |
-| Posters, signs, labels | Draw them with a script. See `tools/assets/office80_posters.py` |
+| Posters | Real vintage ones, in the public domain, wherever one fits: `tools/assets/vintage_posters.py`. For the United States that means published before 1931 (the year moves on each January), or made by its government. Draw one only when it belongs to a floor's own story |
+| Signs, labels | Draw them with a script. See `tools/assets/office80_posters.py` |
 | Sounds that aren't recordings | A function in `tools/audio/sounds.py`, or a `tools/audio/<floor>_<area>.py` using `synth.py` |
 | Voices | Lines in `data/voices/<file>.json`, then `tools/audio/voices.py <file>` |
 | Piano rolls | `tools/music/rolls.py`, public domain works only |
@@ -37,9 +38,10 @@ Look in `art/` first. A new material is a small `.tres` in `art/materials/`, cop
 
 ## Before committing
 
-1. Keep textures at 1K or less, and small props' textures at 512.
+1. Keep textures at 1K or less, and small props' textures at 512. Look in `docs/assets.csv` first: if another floor already has that texture, point your material at its copy.
 2. Let Godot import the new files by running any script here, such as `scripts/generate`.
 3. Run `tools/assets/compress.py FOLDER` on every folder with new pictures. Without it they take four to eight times the graphics memory.
+   Then run `tools/assets/sizes.py`, which limits what is sharper than anyone can see and keeps the files whole. If a fabric or fine pattern looks different afterwards, list it in `KEEP` there.
 4. Commit the `.import` files with the assets.
 5. Look at it in the game, not only in the file.
 
