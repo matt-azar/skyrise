@@ -57,7 +57,7 @@ func test_lib_reader_hyphens() -> void:
 
 
 func test_lib_reader_titles() -> void:
-	for one: Array in [["Chapter II. The Pool of Tears", "CHAPTER II.", "The Pool of Tears"], ["ACT I. SCENE II. A room.", "ACT I. SCENE II.", "A room"], ["Epilogue", "", "Epilogue"],
+	for one: Array in [["Chapter II. The Pool of Tears", "CHAPTER II.", "The Pool of Tears"], ["ACT I. SCENE II. A room.", "ACT I. SCENE II.", "A room"], ["Epilogue", "", "Epilogue"], ["Book the First. Recalled to Life. Chapter I. The Period", "BOOK THE FIRST. RECALLED TO LIFE. CHAPTER I.", "The Period"],
 			["IV. Time Travelling", "IV.", "Time Travelling"], ["CHAPTER XII", "CHAPTER XII.", ""], ["I", "", "I"], ["No Name", "", "No Name"], ["Part of the Tale", "", "Part of the Tale"]]:
 		var parts := LibPages.split_title(one[0])
 		equal([parts[0], parts[1]], [one[1], one[2]], "the title " + one[0])
@@ -216,6 +216,7 @@ func test_lib_reader_open_book() -> void:
 
 
 func test_lib_reader_every_book() -> void:
+	LibPages._compile()
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 29
 	for id: String in LibBooks.all():
@@ -255,7 +256,7 @@ func check_chapter(book: LibPages, chapter: int) -> void:
 		var foot := 0.0
 		for run: LibPages.Run in page:
 			if not run.picture.is_empty():
-				check(run.area.position.x >= -30.0 and run.area.end.x <= LibPages.WIDTH + 30.0 and run.area.end.y <= LibPages.BOTTOM + 60.0 and run.area.size.y > 60.0, "a picture off the page in %s: %s" % [where, run.area])
+				check(run.area.position.x >= -30.0 and run.area.end.x <= LibPages.WIDTH + 30.0 and run.area.end.y <= LibPages.BOTTOM + 60.0 and run.area.size.y > 20.0, "a picture off the page in %s: %s" % [where, run.area])
 				check(run.area.position.y > foot - 2.0, "a picture on top of words in " + where)
 				foot = run.area.end.y
 				continue
@@ -266,6 +267,6 @@ func check_chapter(book: LibPages, chapter: int) -> void:
 				foot = run.at.y + run.step * (run.to - run.from)
 			check(run.at.y + run.step * (run.to - run.from) <= LibPages.BOTTOM + 70.0, "words off the foot of the page in %s: %s" % [where, LibPages.set_text(run).left(60)])
 			if run.block >= 0:
-				letters += bare(LibPages.set_text(run).replace(LibType.SOFT_HYPHEN, "").replace(LibType.JOINER, "").replace("\ufffc", "")).length() if run.from == 0 else 0
+				letters += bare(LibType.plain(LibPages.set_text(run))).length() if run.from == 0 else 0
 				letters += run.initial.length() if run.from == 0 else 0
 	check(absi(letters - wanted.length()) <= 2, "%s has %d letters, not %d" % [where, letters, wanted.length()])

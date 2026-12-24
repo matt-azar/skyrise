@@ -15,7 +15,7 @@ extends RefCounted
 ## A chapter of -1 is the front, where block is the page, or -1 for the back.
 
 const COUNTS := "res://data/grand_library/pages.json"
-const VERSION := 3 ## Raise it when the rules here change how much fits on a page.
+const VERSION := 4 ## Raise it when the rules here change how much fits on a page.
 const SHEET := Vector2(1400, 2000)
 const TOP := 214.0
 const BOTTOM := 1812.0
@@ -39,6 +39,7 @@ const ORDINAL := "([ivxlc]+|\\d+|the [a-z-]+|first|second|third|fourth|fifth|six
 static var _texts: Dictionary[String, Dictionary] = {} # Id: what the book says.
 static var _known: Dictionary = {}
 static var _numbered: RegEx
+static var _numbered_later: RegEx
 static var _roman: RegEx
 static var _speaker: RegEx
 static var _named: RegEx
@@ -124,6 +125,7 @@ static func _compile() -> void:
 	if _numbered != null:
 		return
 	_numbered = RegEx.create_from_string("(?i)^\\s*(%s\\.?\\s+%s\\b)[.:,—–-]*\\s*(.*)$" % [DIVISION, ORDINAL])
+	_numbered_later = RegEx.create_from_string("(?i)^([^.]{2,60}\\.)\\s+%s\\.?\\s+%s\\b" % [DIVISION, ORDINAL])
 	_roman = RegEx.create_from_string("^\\s*([IVXLC]+|\\d+)\\.[—–-]?\\s+(\\S.*)$")
 	_speaker = RegEx.create_from_string("^_?([A-Z][A-Z’'. -]*[A-Z])_?(?:([.:])_?(?=\\s|$)|(?=\\n))")
 	_named = RegEx.create_from_string("^([A-Z][a-zé]+(?: [A-Z][a-zé]+)?)([.:])(?= [A-Z(_“])")
@@ -213,6 +215,10 @@ static func split_title(whole: String) -> PackedStringArray:
 			break
 		number.append(found.get_string(1).to_upper() + ".")
 		rest = found.get_string(4).strip_edges()
+		var later := _numbered_later.search(rest) # "Book I. Recalled to Life. Chapter II. The Mail"
+		if later != null:
+			number.append(later.get_string(1).to_upper())
+			rest = rest.substr(later.get_end(1)).strip_edges()
 	if number.is_empty():
 		var found := _roman.search(rest)
 		if found != null:
@@ -487,10 +493,12 @@ func _lay_out(chapter: int, begin: int, end: int) -> Array:
 			rows = _table(text, body, step)
 			gap = step * 0.6
 		elif is_play and _opens_speech(text, names) != null:
+			opening = false
 			rows = _speech(text, _opens_speech(text, names), points, step)
 			gap = step * 0.3
 			together = mini(rows.size(), 2)
 		elif "\n" in text:
+			opening = false
 			var place := poems[i] if not poems.is_empty() else Vector2(body * 1.5, 1.0)
 			points = roundi(points * place.y)
 			step = roundf(points * LEADING)
@@ -835,7 +843,7 @@ func _verse(text: String, points: int, step: float, edge: float) -> Array[Run]:
 
 ## Parts a line after some words, and keeps emphasis on both sides.
 static func _part_line(line: String, first: String) -> PackedStringArray:
-	var wanted := first.replace(LibType.SOFT_HYPHEN, "").replace(LibType.JOINER, "").length()
+	var wanted := LibType.plain(first).length()
 	var i := 0
 	var seen := 0
 	var slanted := false
@@ -909,8 +917,10 @@ func _speech(text: String, found: RegExMatch, points: int, step: float) -> Array
 
 
 func _name(words: TextParagraph, who: String, mark: String, points: int) -> void:
-	var bits := who.capitalize().split(" ") if " " in who else PackedStringArray([who.capitalize()])
-	words.add_string(" ".join(bits) + mark, LibType.small_capitals(), roundi(points * (1.0 if face == "garamond" else 1.06)))
+	var small := ""
+	for i: int in who.length():
+		small += who[i] if i == 0 or who[i - 1] in " -" else who[i].to_lower()
+	words.add_string(small + mark, LibType.small_capitals(), roundi(points * (1.0 if face == "garamond" else 1.06)))
 
 
 func _table(text: String, points: int, step: float) -> Array[Run]:
@@ -972,7 +982,7 @@ func text_on(page: int) -> String:
 		var from := run.words.get_line_range(run.from).x
 		var to := run.words.get_line_range(run.to - 1).y
 		out += (run.initial if run.from == 0 else "") + whole.substr(from, to - from)
-	return out.replace(LibType.SOFT_HYPHEN, "").replace(LibType.JOINER, "").replace("\ufffc", "")
+	return LibType.plain(out)
 
 
 ## The words of a run's whole paragraph, as they were set.

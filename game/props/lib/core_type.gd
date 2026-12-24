@@ -7,6 +7,7 @@ const HYPHENS := "res://data/grand_library/hyphens.txt"
 const FALLBACKS: Array[String] = ["garamond", "serif", "symbols", "symbols_math", "hebrew"]
 const SOFT_HYPHEN := "\u00ad"
 const JOINER := "\u2060" ## Keeps a dash with the word before it.
+const GAP := "\u200b" ## Where a number wider than the page may be parted.
 const SHORTEST := 6 ## Shorter words are never parted.
 const LONGEST_RULE := 9
 ## Signs no face has, or that would show as boxes, and what to print instead.
@@ -18,6 +19,7 @@ static var _rules: Dictionary[String, PackedInt32Array] = {}
 static var _parted: Dictionary[String, String] = {}
 static var _long: RegEx
 static var _odd: RegEx
+static var _endless: RegEx
 
 
 ## A face for the page: "serif", "serif_italic", "garamond"... Its letters may stand
@@ -95,12 +97,25 @@ static func clean(text: String) -> String:
 	return text
 
 
+## Words as they were before `soften`.
+static func plain(text: String) -> String:
+	return text.replace(SOFT_HYPHEN, "").replace(JOINER, "").replace(GAP, "").replace("\ufffc", "")
+
+
 ## Adds marks where long words may be parted, and keeps dashes with the word before them.
 static func soften(text: String) -> String:
 	if _long == null:
 		_long = RegEx.create_from_string("[A-Za-z]{%d,}" % SHORTEST)
 	if "—" in text:
 		text = text.replace("—", JOINER + "—").replace(" " + JOINER + "—", " —" + JOINER)
+	if text.length() > 40:
+		if _endless == null:
+			_endless = RegEx.create_from_string("\\d{36,}")
+		for found: RegExMatch in _endless.search_all(text): # Some puzzles have such numbers.
+			var cut := ""
+			for i: int in range(0, found.get_string().length(), 6):
+				cut += found.get_string().substr(i, 6) + GAP
+			text = text.replace(found.get_string(), cut)
 	var out := PackedStringArray()
 	var from := 0
 	for found: RegExMatch in _long.search_all(text):
