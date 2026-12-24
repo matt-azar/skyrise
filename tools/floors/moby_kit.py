@@ -26,3 +26,7 @@ OAK, PINE, RED = "#4a3524 r0.75", "#a88d66 r0.8", "#6e2a22 r0.8" # RED is for fl
 PAPER, FLAME = "#d8caa6 r0.9", "#ffb45e g3"
 # Light: whale-oil lamps indoors, dusk and snow outside, green-black under the sea
 OIL, DUSK, BENEATH = "#ffb870", "#8fb0d8", "#5f9c98"
+DOOR, FRONT_DOOR = "moby_board_loose", "#22393a r0.55" # Planks indoors, dark green paint on the street
+
+
+def door(id, at, w=0.95, h=2.1, mat=DOOR): return {"id": id, "kind": "door", "at": at, "width": w, "height": h, "material": mat}

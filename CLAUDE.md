@@ -227,7 +227,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 - The Moby-Dick floor, `moby_dick`, levels 53 to 56. Read `docs/moby_dick.md` before changing it.
 - `python3 tools/floors/moby_dick.py` puts it together from `moby_<area>.py` beside it: `ship`, `works`, `masthead`, `chase`, `inn`, `chapel`, `town`, `cabin`, `hold`, `craft`, `library`, `deep` and `bower`. Edit those, not the JSON, then run `scripts/generate`. It writes the floor's views too. Scripts are in `game/props/moby/` and start with their area.
-- `Pequod.of(node)` joins the areas: `memory`, `tell` and `news`. `Pequod.enter(self, "deep")` writes a line in the ship's log, whose entries are in `data/moby_dick/`. Things there move only unwatched.
+- `Pequod.of(node)` joins the areas: `memory`, `tell` and `news`. `Pequod.enter(self, "deep")` writes a line in the ship's log, from its `LOG`. Things there move only unwatched.
 - A disabled `Interactable` still stops the player's aim. Give it `collision_layer = 0` where something else is behind it.
 - Everything in the water on 53 uses `MobyDeep`'s materials, and `MobyDeepSea` hides the city down there. If a window is ever cut in 53, that has to change.
 - `tools/moby/book.py` prepares the novel. Then `godot --headless --path . --script res://tools/moby/pages.gd` counts its pages again.

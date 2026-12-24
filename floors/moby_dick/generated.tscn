@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 68e7c435dcacefddfa973171e3f21dcf as 8133f68ac45c3b72fd8a546cf0a88beb
+; built from baad6f1d38ca537d031b4731e577fb47 as 87e3b914293047d92621bdbfc71999fc
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_2"]
@@ -6204,6 +6204,7 @@ shape = SubResource("box_417")
 
 [node name="StateroomsToStacks" parent="Walls/StacksSouth" unique_id=90139039 instance=ExtResource("ext_18")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+material = "moby_board_loose"
 
 [node name="Part2" type="MeshInstance3D" parent="Walls/StacksSouth" unique_id=1093430699]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2865, 1.95, 0)
@@ -6261,6 +6262,7 @@ shape = SubResource("box_417")
 
 [node name="BlubberToLibrary" parent="Walls/LibraryEast" unique_id=1245544030 instance=ExtResource("ext_18")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+material = "moby_board_loose"
 
 [node name="Part2" type="MeshInstance3D" parent="Walls/LibraryEast" unique_id=1075247377]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7865, 1.95, 0)
@@ -6345,6 +6347,7 @@ shape = SubResource("box_428")
 
 [node name="ToCabin" parent="Walls/StateroomsSouth" unique_id=1923814858 instance=ExtResource("ext_18")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+material = "moby_board_loose"
 
 [node name="Part2" type="MeshInstance3D" parent="Walls/StateroomsSouth" unique_id=172077555]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.375, 0)
@@ -6364,6 +6367,7 @@ shape = SubResource("box_428")
 
 [node name="ToMess" parent="Walls/StateroomsSouth" unique_id=1555392741 instance=ExtResource("ext_18")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 0)
+material = "moby_board_loose"
 
 [node name="Part3" type="MeshInstance3D" parent="Walls/StateroomsSouth" unique_id=172077556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.7865, 1.375, 0)
@@ -6394,6 +6398,7 @@ shape = SubResource("box_428")
 
 [node name="MessToCabin" parent="Walls/CabinEast" unique_id=1775267688 instance=ExtResource("ext_18")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 0)
+material = "moby_board_loose"
 
 [node name="Part2" type="MeshInstance3D" parent="Walls/CabinEast" unique_id=744627961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.0365, 1.375, 0)
@@ -6440,6 +6445,7 @@ shape = SubResource("box_428")
 
 [node name="HoldToMess" parent="Walls/HoldWest" unique_id=1915016210 instance=ExtResource("ext_18")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, 0)
+material = "moby_board_loose"
 
 [node name="Part3" type="MeshInstance3D" parent="Walls/HoldWest" unique_id=57458010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.9365, 1.375, 0)
@@ -8272,6 +8278,7 @@ shape = SubResource("box_473")
 [node name="WharfToInn" parent="Walls/InnFront" unique_id=751507860 instance=ExtResource("ext_18")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0, 0)
 width = 1.05
+material = "#22393a r0.55"
 
 [node name="Part4" type="MeshInstance3D" parent="Walls/InnFront" unique_id=218626751]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.0115, 1.95, 0)
@@ -8315,6 +8322,7 @@ shape = SubResource("box_477")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, 0)
 width = 1.2
 height = 2.3
+material = "#22393a r0.55"
 
 [node name="Part2" type="MeshInstance3D" parent="Walls/ChapelEast" unique_id=462808489]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.449, 1.95, 0)
@@ -8386,6 +8394,7 @@ shape = SubResource("box_417")
 
 [node name="LaneToChowder" parent="Walls/LaneEast" unique_id=604120578 instance=ExtResource("ext_18")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
+material = "#22393a r0.55"
 
 [node name="Part3" type="MeshInstance3D" parent="Walls/LaneEast" unique_id=1708037757]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 1.95, 0)
@@ -8405,6 +8414,7 @@ shape = SubResource("box_417")
 
 [node name="LaneToCounting" parent="Walls/LaneEast" unique_id=1283685821 instance=ExtResource("ext_18")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.2, 0, 0)
+material = "#22393a r0.55"
 
 [node name="Part4" type="MeshInstance3D" parent="Walls/LaneEast" unique_id=1708037758]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5365, 1.95, 0)
@@ -10327,6 +10337,7 @@ shape = SubResource("box_519")
 
 [node name="AloftToInn" parent="Walls/UpstairsFront" unique_id=1467366024 instance=ExtResource("ext_18")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4, 0, 0)
+material = "#22393a r0.55"
 
 [node name="Part4" type="MeshInstance3D" parent="Walls/UpstairsFront" unique_id=1691706037]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4865, 2.5, 0)
@@ -10368,6 +10379,7 @@ shape = SubResource("box_519")
 
 [node name="LoftToGallery" parent="Walls/GalleryEast" unique_id=718787179 instance=ExtResource("ext_18")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0, 0)
+material = "moby_board_loose"
 
 [node name="Part2" type="MeshInstance3D" parent="Walls/GalleryEast" unique_id=988902860]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6365, 2.5, 0)
@@ -10657,6 +10669,7 @@ shape = SubResource("box_548")
 [node name="InnSupperDoor" parent="Walls/InnSupperNorth" unique_id=410572461 instance=ExtResource("ext_18")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 0)
 height = 2.05
+material = "moby_board_loose"
 
 [node name="Part2" type="MeshInstance3D" parent="Walls/InnSupperNorth" unique_id=1695980478]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9365, 1.95, 0)
@@ -10689,6 +10702,7 @@ shape = SubResource("box_551")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
 width = 0.9
 height = 2.0
+material = "moby_board_loose"
 
 [node name="Part2" type="MeshInstance3D" parent="Walls/InnUpBunksNorth" unique_id=1141696103]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8240004, 1.5, 0)
@@ -10753,6 +10767,7 @@ shape = SubResource("box_556")
 [node name="InnUpBedroomDoor" parent="Walls/InnUpRoomsNorth" unique_id=1156175505 instance=ExtResource("ext_18")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 0, 0)
 height = 2.0
+material = "moby_board_loose"
 
 [node name="Part2" type="MeshInstance3D" parent="Walls/InnUpRoomsNorth" unique_id=229703316]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5125, 1.5, 0)
@@ -10774,6 +10789,7 @@ shape = SubResource("box_551")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 0, 0)
 width = 0.9
 height = 2.0
+material = "moby_board_loose"
 
 [node name="Part3" type="MeshInstance3D" parent="Walls/InnUpRoomsNorth" unique_id=229703317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.674, 1.5, 0)
