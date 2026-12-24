@@ -6,13 +6,13 @@ extends Node3D
 
 const LENGTH := 7.2
 const SEATS: Array[Vector2] = [Vector2(-2.05, 1), Vector2(-1.15, -1), Vector2(-0.25, 1), Vector2(0.65, -1), Vector2(1.52, 1)] # z, and the blade's side
-const STERN_EYE := Vector3(-0.04, 1.66, 2.86)
+const STERN_EYE := Vector3(-0.14, 1.66, 2.90)
 const BOW_EYE := Vector3(0.0, 1.62, -2.28)
-const LOGGERHEAD := Vector3(0.17, 0.70, 2.30)
+const LOGGERHEAD := Vector3(0.34, 0.69, 2.36)
 const CHOCKS := Vector3(0, 0.95, -3.55)
 const TUB := Vector3(-0.02, 0.30, 1.08)
 const PULL := 0.42 # How much of a stroke the blades are in the water
-const LINE_COLOR := Color("a08850")
+const LINE_COLOR := Color("a98458")
 
 ## Things to look at and use while drifting: where they are, from the boat's origin.
 const THINGS: Dictionary[StringName, Vector3] = {
@@ -50,6 +50,8 @@ var water := 0.0:
 		bilge.scale = Vector3(lerpf(0.55, 1.0, sqrt(water)), 1, lerpf(0.7, 1.0, sqrt(water)))
 ## Oars out of the water, raised, from 0 to 1.
 var peaked := 0.0
+## The starboard oars laid forward along her side, out of the way, from 0 to 1.
+var laid := 0.0
 
 var _clock := 0.0
 
@@ -175,6 +177,9 @@ func stroke(at: float, reach := 1.0) -> void:
 		swing *= lerpf(0.35, 1.0, reach)
 		swing = lerpf(swing, 0.10, peaked)
 		dip = lerpf(dip, 0.52 + 0.03 * i, peaked)
+		if seat.y > 0.0:
+			swing = lerpf(swing, -1.36, laid)
+			dip = lerpf(dip, 0.10 + 0.05 * i, laid)
 		var way := Vector3(seat.y * cos(swing) * cos(dip), sin(dip), sin(swing) * cos(dip))
 		oars[i].basis = _along(way)
 

@@ -24,7 +24,7 @@ def paint(hex_, rough=0.8):
 
 CEDAR, OAK, ASH, WHITE = paint("#a98a62"), paint("#6b5138"), paint("#b79f78"), paint("#d6d2c4", 0.62)
 IRON, STEEL, BRASS = paint("#3a3733", 0.5), paint("#8b8a86", 0.3), paint("#9a7a3e", 0.35)
-LINE, TAR, RED = paint("#b3995f", 0.95), paint("#26221d", 0.6), paint("#7a2a20", 0.9)
+LINE, TAR, RED = paint("#c09a66", 0.95), paint("#26221d", 0.6), paint("#7a2a20", 0.9)
 CANVAS, BLACK = paint("#c9c0a8", 0.95), paint("#1b1a19", 0.5)
 
 
@@ -169,11 +169,11 @@ def boat():
             block(m, (2 * narrow + 0.01, 0.022, abs(c - a) - 0.006), (0, y, (a + c) / 2), color)
     deck(2.12, 3.15, 0.36, CEDAR, 7)
     deck(3.15, 3.42, 0.60, OAK, 2)
-    rod(m, [[0.17, -0.1, 2.36], [0.17, 0.62, 2.36]], 0.052, OAK, 12)
-    spun(m, [(0.0, 0), (0.05, 0.0), (0.050, 0.10), (0.066, 0.13), (0.07, 0.18), (0.055, 0.215), (0.0, 0.222)], (0.17, 0.62, 2.36), OAK, 16)
+    rod(m, [[0.36, 0.0, 2.42], [0.36, 0.62, 2.42]], 0.048, OAK, 12)
+    spun(m, [(0.0, 0), (0.05, 0.0), (0.050, 0.10), (0.066, 0.13), (0.07, 0.18), (0.055, 0.215), (0.0, 0.222)], (0.36, 0.62, 2.42), OAK, 16)
     for k in range(3):  # Three turns of the line round it, scorched
         a = np.linspace(0, 2 * np.pi, 21)
-        rod(m, np.stack([0.17 + 0.063 * np.cos(a), np.full(21, 0.66 + 0.023 * k) + 0.02 * a / 6.3, 2.36 + 0.063 * np.sin(a)], -1), 0.011, paint("#8a744a", 0.95), 5)
+        rod(m, np.stack([0.36 + 0.060 * np.cos(a), np.full(21, 0.66 + 0.023 * k) + 0.02 * a / 6.3, 2.42 + 0.060 * np.sin(a)], -1), 0.011, paint("#8a744a", 0.95), 5)
     # Forward: the box, the clumsy cleat, and the chocks in the stem
     deck(-3.36, -2.62, 0.44, CEDAR, 5)
     width = 2 * half_width(-2.5, 0.60)
@@ -357,7 +357,7 @@ def broken_boat():
         block(m, (2 * half_width(z, 0.22), 0.03, 0.25), (0, 0.235, z), CEDAR)
     for x in (-0.23, -0.08, 0.08, 0.23):
         block(m, (0.13, 0.016, 2.3 + r.uniform(-0.3, 0.3)), (x, -0.125, 1.45), CEDAR)
-    rod(m, [[0.17, -0.1, 2.36], [0.17, 0.80, 2.36]], 0.055, OAK, 12)
+    rod(m, [[0.36, 0.0, 2.42], [0.36, 0.80, 2.42]], 0.055, OAK, 12)
     for a, c in ((2.12, 2.6), (2.6, 3.1)):
         block(m, (2 * half_width(c, 0.36), 0.022, c - a - 0.01), (0, 0.36, (a + c) / 2), CEDAR)
     return m

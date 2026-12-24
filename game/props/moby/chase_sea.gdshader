@@ -32,6 +32,7 @@ uniform float hull_speed = 0.0;
 uniform mat4 ghost_from; // From the world to the whale
 uniform float ghost = 0.0; // How clearly he is seen below
 uniform float ghost_jaw = 0.0;
+uniform float ghost_shine = 1.0; // How bright he is, for the night
 uniform float ghost_clear = 14.0; // Metres of water that hide two thirds of him
 
 varying vec3 world;
@@ -219,7 +220,7 @@ void fragment() {
 		float dark = 0.0;
 		float teeth = ghost_jaw > 0.05 ? maw(vec3(world.x, world.y, world.z), bent, dark) : 0.0;
 		float clear = exp(-w.y / ghost_clear) * ghost;
-		vec3 white = mix(thin * 1.25, vec3(0.80, 0.87, 0.84), clear * clear) * (0.8 + 0.25 * a.g);
+		vec3 white = mix(thin * 1.25, vec3(0.80, 0.87, 0.84), clear * clear) * (0.8 + 0.25 * a.g) * ghost_shine;
 		body = mix(body, white, w.x * clear);
 		body = mix(body, deep * 0.5, dark * clear * 0.9);
 		body = mix(body, vec3(0.86, 0.90, 0.84), teeth * clear);

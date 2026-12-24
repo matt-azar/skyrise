@@ -14,6 +14,8 @@ var reach := 11.0
 var height := 5.0
 ## Where one of them rides, or infinity for nowhere.
 var perch := Vector3.INF
+## The player's eyes, which they keep a wing's breadth away from.
+var eyes := Vector3.INF
 
 var _at := PackedVector3Array()
 var _way := PackedVector3Array()
@@ -72,6 +74,11 @@ func tick(delta: float) -> void:
 		var way := _way[i]
 		var to := goal - _at[i]
 		way = way.lerp(to.limit_length(speed), 1.0 - exp(-delta * (2.4 if mind != Mind.FILE else 3.4)))
+		if eyes.is_finite():
+			var clear := _at[i] - eyes
+			if clear.length() < 4.0:
+				way += clear.normalized() * (4.0 - clear.length()) * 14.0 * delta
+				_at[i] = eyes + clear.normalized() * maxf(clear.length(), 2.2)
 		_way[i] = way
 		_at[i] += way * delta
 		var at := _at[i]

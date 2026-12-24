@@ -78,6 +78,7 @@ var swells := PackedVector4Array([Vector4(), Vector4(), Vector4(), Vector4()])
 ## How clearly the whale shows below the surface, and how open his mouth is there.
 var ghost := 0.0
 var ghost_clear := 14.0
+var ghost_shine := 1.0
 
 var _sea_look: ShaderMaterial
 var _sky_look: ShaderMaterial
@@ -252,7 +253,7 @@ func tick(delta: float) -> void:
 	_sea.position = Vector3(hull.x, 0, hull.y)
 	_sky_look.set_shader_parameter(&"clock", clock)
 	for pair: Array in [[&"clock", clock], [&"foams", _foams], [&"swells", swells], [&"whirl", whirl], [&"whirl_turn", _whirl_turn], [&"hull", hull],
-			[&"hull_speed", hull_speed], [&"ghost", ghost], [&"ghost_clear", ghost_clear], [&"ghost_jaw", whale.jaw]]:
+			[&"hull_speed", hull_speed], [&"ghost", ghost], [&"ghost_clear", ghost_clear], [&"ghost_jaw", whale.jaw], [&"ghost_shine", ghost_shine]]:
 		_sea_look.set_shader_parameter(pair[0], pair[1])
 	if ghost > 0.0:
 		_sea_look.set_shader_parameter(&"ghost_from", (global_transform.affine_inverse() * whale.global_transform).affine_inverse())
@@ -270,6 +271,8 @@ func clear() -> void:
 	swells.fill(Vector4())
 	whirl = Vector4(0, 0, 1, 0)
 	ghost = 0.0
+	ghost_clear = 14.0
+	ghost_shine = 1.0
 	spray.clear()
 
 
