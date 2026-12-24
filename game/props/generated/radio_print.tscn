@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a346feb8a0d14d8fdc41abbfd0a02daf as a1689ce2525528b0e898e6b8cd681ef2
+
+[ext_resource type="Script" path="res://game/props/radio/decor.gd" id="ext_1"]
+
+[node name="RadioPrint" type="StaticBody3D" unique_id=992413296]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 77b20542aff94c224fa7969a9ba5da84 as 1da227a0ff83bf1b3aa79cc2c5ec5a06
+
+[ext_resource type="Script" path="res://game/props/tap.gd" id="ext_1"]
+
+[node name="RadioBreakTap" type="StaticBody3D" unique_id=1265741293]
+script = ExtResource("ext_1")

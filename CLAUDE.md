@@ -170,6 +170,13 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - A camera draws the scene again, so only cameras on a screen in view are drawn, one in each frame. Don't add another 3D `SubViewport`: the makeup mirrors are the one exception.
 - Studio A's show lights are script lamps worked by the lighting desk. Keep the baked ones there low, or the desk can't darken the set.
 
+## Radio station
+
+- Level 52. `python3 tools/floors/radio/build.py` writes the floor, its props and its views, then runs `scripts/generate`. Edit the parts beside it, one file for each room, not the JSON. Scripts are in `game/props/radio/`.
+- Everything heard on the station goes through `RadioAir.on(node)`: `play` or `say` on a channel, which the desk's faders and switches carry to the monitor nearest the player. It emits `aired`, `carrier_changed` and `desk_changed`.
+- `tools/audio/radio.py` makes the sounds and `radio_music.py` the albums. Real records must be out of copyright, with a line in `docs/assets.csv`.
+- Posters and stickers are `radio_print`, drawn by `tools/floors/radio/prints.py`.
+
 ## Checking
 
 - Run `scripts/test` after every change. It takes about 20 seconds and tests real walking, riding, saving and reachability of every room.
