@@ -22,7 +22,7 @@ Run this once, in the background, while you read the code. The first import take
 | `scripts/bake`, `scripts/bench` | Not possible. Leave them for dellpc and say so when you finish |
 | `scripts/notes` | Usually can't reach the private notes, and then says "No open notes." even when there are some. See the `dev-notes` skill |
 
-Run one Godot job at a time when a floor is large. A picture of the hotel can need 10 GB of memory.
+Run one Godot job at a time when a floor is large. A picture of the hotel can need 10 GB of memory. The Pequod with baked light needs over 13 GB: ask for about 8 views at a time, or the job is killed partway.
 
 ## Tests that fail only here
 
