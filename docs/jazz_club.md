@@ -18,8 +18,10 @@ At 1:47 one night the band went on a break. The sign on the stand says "Back in 
 - The band is heard and never seen. Things move only when nobody is looking (`Lull.when_unseen`). An instrument may sound with nobody at it, but doesn't move.
 - **Ivy** sang here on Tuesdays, sat in on anything, and is known on other floors too. At most one light hint in each area: a name on a list, a hat never collected, a drink always the same. Never explain her.
 - Others who worked here, who may be named in notes: **Augustus "Gus" Lull**, owner, counts everything. **Dolly Prewitt**, hat check, knows everyone. **Cornelius Vane**, bandleader and piano, hates the key of A. **Smoke Ellery**, tenor. **Little Hatch**, drums. **Teddy Marsh**, trumpet, late. **Pearl Odom**, bass. **Birdie Kane**, the camera girl. **Sal**, bar. **Mrs. Tibbs**, the kitchen. All invented: check that none is a known musician's name before adding others.
+- **Keep the odd touches quiet.** Matt finds much of the eeriness in the game heavy-handed. Most visitors should notice nothing. One small wrong thing in a room is plenty, it is never pointed out, no text or voice remarks on it, and no sound underlines it. When unsure, leave it out.
+- **Write plainly.** Every note, sign, prompt and voice line is direct and minimal, in whole sentences where it is a sentence. No clipped fragments that imitate casual talk, no quips, no aphorisms, no "not this, but that", no lists of three for effect, no last line that lands. A note says what its writer needed to say to its reader (a delivery, a price, a time, a complaint) and stops. Let the situation be interesting, not the wording.
 - Quiet, dry, warm. No gangsters, no guns, no gore, no smoking by the player (ashtrays and matchbooks are fine), no racial stereotypes in pictures, words or posters. Look at every old picture before using it.
-- Player text is American English and short.
+- Player text is American English and short. Quotations and song words keep their own wording.
 
 ## Plan
 
@@ -85,6 +87,8 @@ func riff_now() -> Dictionary # The chorus of nobody_blues that the player's own
 ```
 
 `sound_note` on a part that isn't the player's only sounds it: it isn't kept, and `struck` isn't sent. The band's horns lie out of the riff chorus while `memory.desk.current` is 0 or more. The first time the player is in the hall the band is already playing, quietly, and it goes on to the next tune by itself. A tune that was asked for ends with silence. Words, melody and beat times of each tune are in `data/jazz_club/tunes.json`.
+
+`LullBandPlaying` turns the keys of any station into one part (`LullBandChair`, `LullBandPiano`), and `LullBandSheet` shows the bar, the chord and the solos on a stand. The instruments are models from `tools/jazz_club/band_models.py`, and the crest is the material `jazz_band_crest`.
 
 `LullRecord` (`band/lull_record.gd`) is a node that plays a tune from anywhere, as a gramophone would: `setup(tune_id, takes, old)`, `play()`, `stop()`, `clock` and the signal `ended`.
 

@@ -3,6 +3,9 @@ extends Prop
 
 const GROUP := &"bowling_bar_stool"
 
+## Stools that look alike share a mesh.
+var look := "bar stool"
+
 var _top: Node3D
 var _seat: Seat
 var _tween: Tween
@@ -11,7 +14,7 @@ var _tween: Tween
 func _ready() -> void:
 	add_to_group(GROUP)
 	_top = pivot(Vector3(0, 0.5, 0))
-	BarMesh.once("bar stool", _top, _build_top)
+	BarMesh.once(look, _top, _build_top)
 	_top.rotation.y = fposmod(position.x * 7.3 + position.z * 3.1, 1.0) * 0.7 - 0.35
 	for child: Node in get_children():
 		if child is Seat:

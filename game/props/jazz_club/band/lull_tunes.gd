@@ -125,3 +125,21 @@ static func ladder_note(part: StringName, step: int, chord_: Dictionary) -> int:
 		if absi(ladder[i] - home - 12) < absi(ladder[middle] - home - 12):
 			middle = i
 	return ladder[clampi(middle - 5 + step, 0, ladder.size() - 1)]
+
+
+## A line of a song as it is written. Syllables that end with a hyphen run on.
+static func text_of(line: Array) -> String:
+	var text := ""
+	for word: Array in line:
+		var syllable := String(word[3])
+		text += syllable.trim_suffix("-") if syllable.ends_with("-") else syllable + " "
+	return text.strip_edges(false, true)
+
+
+## A note of a melody brought to where the voice is comfortable.
+static func sung(note: int) -> int:
+	while note > 74:
+		note -= 12
+	while note < 50:
+		note += 12
+	return note

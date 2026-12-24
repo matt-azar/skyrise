@@ -1,0 +1,25 @@
+{
+  "vane": {
+    "name": "a note from the bandleader", "style": "typed", "size": [0.15, 0.2],
+    "pages": [[
+      { "title": "To the horns" },
+      { "text": "The bridge is eight bars. Not nine. If you want nine, buy a bridge." },
+      { "text": "Mutes on for \"The Lull.\" People are trying to be sad." },
+      { "text": "Nothing in A. I will know." },
+      { "hand": "C. Vane" },
+      { "gap": 10 }, { "hand": "Ask him about A flat. He likes A flat.  Smoke" }
+    ]]
+  },
+  "pearl": {
+    "name": "Pearl's note", "style": "note", "size": [0.13, 0.16],
+    "pages": [[
+      { "hand": "Four beats to the bar and don't lose any." },
+      { "hand": "The left-hand keys are the root. You can stay down there all night and nobody will ever be mad at you." },
+      { "hand": "Pearl O." }
+    ]]
+  },
+  "guitar": {
+    "name": "a card on the amplifier", "style": "note", "size": [0.12, 0.09],
+    "pages": [[ { "hand": "Too loud. Now too quiet. Now too loud.   Love, the drums" } ]]
+  }
+}

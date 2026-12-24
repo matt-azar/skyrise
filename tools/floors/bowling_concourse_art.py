@@ -5,6 +5,8 @@
   tools/floors/bowling_concourse_art.py cosmic     Only one
 
 Needs Pillow and numpy. Everything is drawn three times too large and shrunk.
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import importlib.util
 import math

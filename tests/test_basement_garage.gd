@@ -323,6 +323,22 @@ func test_basement_garage_small_things_below() -> void:
 # Helpers ------------------------------------------------------------------------------------
 
 
+func test_basement_garage_trash_can() -> void:
+	await _enter(UPPER)
+	var can := _prop("LoungeTrash")
+	var shown := can.find_child("metal_trash_can", true, false) as MeshInstance3D
+	var middle := (shown.global_transform * shown.get_aabb()).get_center() - can.global_position
+	check(Vector2(middle.x, middle.z).length() < 0.05, "the can stands beside its own place")
+	await get_tree().process_frame
+	var mouth := can.find_children("*", "Interactable", true, false)[0] as Interactable
+	equal(mouth.collision_layer, 0, "layer with nothing to throw away")
+	Hands.of(game.player).take(Held.new(&"cup", "Cup"))
+	await get_tree().process_frame
+	check(mouth.collision_layer != 0, "the can takes nothing")
+	mouth.use(game.player)
+	equal(Hands.of(game.player).item, null, "in hand after the can")
+
+
 func _enter(level: int) -> void:
 	await start_game()
 	await ride_to(level)

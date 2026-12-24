@@ -1,0 +1,26 @@
+{
+  "lines": {
+    "op_hello": { "voice": "bf_emma", "effect": "phone", "text": "House exchange. Dial a table, one to twelve. If it's love, ask for a pencil." },
+    "op_again": { "voice": "bf_emma", "effect": "phone", "text": "Table, please." },
+    "op_own": { "voice": "bf_emma", "effect": "phone", "text": "That's your own table, dear. Try looking up." },
+    "op_none": { "voice": "bf_emma", "effect": "phone", "text": "They've put a hat over it. Try later." },
+    "op_raid": { "voice": "bf_emma", "effect": "phone", "text": "Reading circle. This line is for emergencies. Is it a semicolon?" },
+    "table_1": { "voice": "bm_george", "effect": "phone", "text": "Table one. I counted two of you a minute ago. Now I count one." },
+    "table_2": { "voice": "am_eric", "effect": "phone", "text": "Table two. No, you can't have the chair. It's taken. I think it's taken." },
+    "table_3": { "voice": "af_bella", "effect": "phone", "text": "Oh. I was hoping for table nine. Nine has the nice laugh." },
+    "table_4": { "voice": "am_fenrir", "effect": "phone", "text": "Smoke Ellery. I'm on my ten minutes. I've been on them a while." },
+    "table_5": { "voice": "bf_isabella", "effect": "phone", "text": "We're all waiting for the second set, darling. Aren't you?" },
+    "table_6": { "voice": "am_liam", "effect": "phone", "text": "Tell the bar another of the same. And tell them it's still the same me." },
+    "table_8": { "voice": "af_nova", "effect": "phone", "text": "Birdie Kane, table eight. Hold still. Oh, that was lovely. A dollar for two prints." },
+    "table_9": { "voice": "af_heart", "effect": "phone", "text": "Table nine. Whatever you just said, say it again, slower." },
+    "table_10": { "voice": "am_puck", "effect": "phone", "text": "Is that you tapping on the table? You're dragging. Keep it up, though." },
+    "table_11": { "voice": "am_michael", "effect": "phone", "text": "If this is about the piano, it plays perfectly well in any key but A." },
+    "table_12": { "voice": "bf_emma", "effect": "phone", "text": "Nobody's at twelve, dear. Nobody's ever at twelve. Shall I say who called?" },
+    "call_hat": { "voice": "af_bella", "effect": "phone", "text": "Don't turn around. I like your hat. You turned around." },
+    "call_bar": { "voice": "am_adam", "effect": "phone", "text": "It's Sal, at the bar. Somebody bought you one. No name. They never leave a name." },
+    "call_dolly": { "voice": "af_kore", "effect": "phone", "text": "It's Dolly, at the hat check. I've got a hat here with your initials. You didn't bring a hat." },
+    "call_gus": { "voice": "bm_george", "effect": "phone", "text": "House rules. Two drinks an hour, and put the chair back." },
+    "call_slow": { "voice": "af_heart", "effect": "phone", "text": "The next slow one. I'll be the one already dancing." },
+    "call_raid": { "voice": "af_sarah", "effect": "phone", "text": "They're on the stairs. Look like you enjoy knitting." }
+  }
+}
