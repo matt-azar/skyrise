@@ -1528,6 +1528,15 @@ art/sounds/mall_needle_drop.ogg,Made by tools/audio/mall/west16.py,Made for Skyr
 art/sounds/mall_needle_lift.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
 art/sounds/mall_phone_busy.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
 art/sounds/mall_phone_ring.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_crumb.ogg,Made by tools/audio/mall/phone.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_key.ogg,Made by tools/audio/mall/phone.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_lost.ogg,Made by tools/audio/mall/phone.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_snap.ogg,Made by tools/audio/mall/phone.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_tune_elise.ogg,"Für Elise (Beethoven), a public domain tune. Made by tools/audio/mall/phone.py",Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_tune_king.ogg,"In the Hall of the Mountain King (Grieg), a public domain tune. Made by tools/audio/mall/phone.py",Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_tune_nobody.ogg,Made by tools/audio/mall/phone.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_tune_ode.ogg,"Ode to Joy (Beethoven), a public domain tune. Made by tools/audio/mall/phone.py",Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_tune_toccata.ogg,"Toccata in D minor (Bach), a public domain tune. Made by tools/audio/mall/phone.py",Made for Skyrise,Skyrise,Own work
 art/sounds/mall_print_drop.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
 art/sounds/mall_register.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
 art/sounds/mall_shutter.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work

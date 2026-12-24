@@ -325,6 +325,7 @@
     {"id": "s1_bin", "kind": "food_bin", "at": [-2.4, 1.75], "storey": 1},
     {"id": "s1_bench_a", "kind": "mall_bench", "at": [-1.9, 14.45], "yaw": 180, "storey": 1},
     {"id": "s1_bench_b", "kind": "mall_bench", "at": [2.4, 14.45], "yaw": 180, "storey": 1},
+    {"id": "s1_phone_kiosk", "kind": "mall_phone_kiosk", "at": [4.4, 14.4], "yaw": 180, "storey": 1},
     {"id": "s1_plant_a", "kind": "tall_plant", "at": [-7.4, 1.8], "storey": 1},
     {"id": "s1_plant_b", "kind": "tall_plant", "at": [7.4, 1.8], "storey": 1},
     {"id": "s1_garland_n", "kind": "mall_garland_long", "at": [0.7, 4.46], "y": 0.62, "storey": 1},
