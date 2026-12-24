@@ -4,6 +4,7 @@ shader_type spatial;
 render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled;
 
 #include "deep_water.gdshaderinc"
+#include "deep_rock.gdshaderinc"
 
 uniform vec3 tint = vec3(1.0);
 uniform float sway = 0.0; // Metres
@@ -11,6 +12,7 @@ uniform float shine = 0.0; // For metal and wet things
 uniform vec3 glow = vec3(0.0);
 uniform vec4 awake = vec4(0.0); // For patches of living lights: how awake each is
 uniform bool patches = false;
+uniform bool cliff = false;
 uniform float jerk = 0.0; // Shakes a chain
 
 varying vec3 world;
@@ -59,9 +61,12 @@ void fragment() {
 	vec2 flat_at = abs(normal.y) > 0.6 ? world.xz : (abs(normal.x) > abs(normal.z) ? world.zy : world.xy);
 	float cloud = texture(grain, flat_at * 1.7).r;
 	float fine = texture(grain, flat_at * 7.0).r;
-	vec3 base = COLOR.rgb * COLOR.rgb * tint * (0.35 + 0.8 * cloud + 0.5 * fine);
+	vec3 base = COLOR.rgb * COLOR.rgb * tint * (0.7 + 1.3 * cloud + 0.8 * fine);
 	vec3 light = lit + DAY * day * (0.45 + 1.5 * caustic(world.xz + world.y * 0.3));
 	vec3 color = base * light;
+	if (cliff) {
+		color = rock_color(flat_at, COLOR.rgb * COLOR.rgb * 2.1, light);
+	}
 	if (shine > 0.0) {
 		vec3 eye = normalize(world - CAMERA_POSITION_WORLD);
 		float edge = pow(1.0 - abs(dot(eye, normal)), 3.0);

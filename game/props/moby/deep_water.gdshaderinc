@@ -5,9 +5,9 @@
 const int LAMPS = 6;
 const vec2 SHAFT = vec2(0.6, 4.2); // Where the last daylight comes down, on the plan
 const vec3 LOST = vec3(0.27, 0.112, 0.092); // How much of each color a metre of water takes
-const vec3 DARK = vec3(0.0010, 0.0046, 0.0074); // The water below, and the water above
-const vec3 DIM = vec3(0.0042, 0.0185, 0.0245);
-const vec3 DAY = vec3(0.18, 0.50, 0.52); // What is left of the daylight
+const vec3 DARK = vec3(0.0011, 0.0052, 0.0092); // The water below, and the water above
+const vec3 DIM = vec3(0.0044, 0.0190, 0.0300);
+const vec3 DAY = vec3(0.26, 0.66, 0.74); // What is left of the daylight
 
 uniform float bed = 0.0;
 uniform vec4 lamps[6]; // Where each is, and how far it reaches
@@ -32,7 +32,7 @@ float day_at(vec3 world) {
 // All light but the day's on a surface. `lean` is the way most of it comes from.
 vec3 lit_by(vec3 world, vec3 normal, out vec3 lean) {
 	float up = normal.y * 0.5 + 0.5;
-	vec3 light = DIM * 3.6 * (0.25 + 0.75 * up * up);
+	vec3 light = vec3(0.036, 0.115, 0.148) * (0.4 + 0.6 * up * up);
 	lean = vec3(0.0, 0.004, 0.0);
 	for (int i = 0; i < LAMPS; i++) {
 		vec3 way = lamps[i].xyz - world;
@@ -62,7 +62,7 @@ vec3 air(vec3 eye, vec3 way, float far) {
 	vec2 near = off + way.xz * at;
 	float high = clamp((eye.y + way.y * at - bed) / 5.6, 0.0, 1.0);
 	float through = min(far, 3.2 / sqrt(flat_way));
-	color += DAY * 0.0125 * exp(-dot(near, near) / 11.0 - 0.13 * at) * through * (0.35 + 0.9 * high);
+	color += DAY * 0.021 * exp(-dot(near, near) / 11.0 - 0.13 * at) * through * (0.35 + 0.9 * high);
 	for (int i = 0; i < LAMPS; i++) { // A halo around each lamp
 		if (lamps[i].w > 0.0) {
 			vec3 to = eye - lamps[i].xyz;

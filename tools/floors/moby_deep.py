@@ -90,9 +90,9 @@ def view(name, x, z, yaw, pitch=0, y=1.67, level=53, **k): return {"name": name,
 
 VIEWS = [
     view("arrival", 0, 1.9, 180, 1), view("cab", 0, -0.6, 180, 0, elevator_open=True), view("table", 4.0, 3.2, 215, -8), view("whale", 0.6, 9.6, 200, 2),
-    view("eye", 4.3, 9.9, 165, 2), view("bell", -3.2, 6.0, 40, -4), view("boat", -2.0, 4.6, 140, -10), view("fall", -7.6, 9.8, 88, 0), view("skull", -13.0, 6.4, 130, -5),
+    view("eye", -0.8, 9.3, 164, 2), view("bell", -3.2, 6.0, 40, -4), view("boat", -2.0, 4.6, 140, -10), view("fall", -7.6, 9.8, 88, 0), view("skull", -13.0, 6.4, 130, -5),
     view("castaway", 14.2, 8.4, 215, 8), view("chest", 14.3, 9.6, 190, -28), view("anchor", 10.4, 6.2, 215, 8), view("keel", -4, 9.0, 260, 28), view("lamp", -8.4, 5.6, 40, 8),
     view("figure", 15.6, 4.4, 315, -4), view("brit", 11.2, 0.9, 285, -4), view("stairs", 11.4, 6.6, 15, 0), view("stairs_down", 9.1, -4.5, 180, -30, 6.6), view("board", 10.6, 3.6, 176, -20),
-    view("irons", 1.0, 7.0, 180, -20), view("line_end", 6.0, 12.4, 235, -10), view("hat", 3.6, 7.9, 155, -45), view("back", 0.5, 12, 0, 2), view("east", 8, 10.2, 265, 0), view("crockery", 6.4, 7.6, 335, -30),
+    view("irons", 1.0, 7.0, 180, -20), view("line_end", 7.4, 10.2, 235, -10), view("hat", 3.6, 7.9, 155, -45), view("back", 0.5, 9.9, 0, 2), view("east", 8, 10.2, 265, 0), view("crockery", 6.4, 7.6, 335, -30),
     view("pens", -8.6, 6.8, 60, -18), view("bottle", -0.8, 10.7, 10, -50),
 ]

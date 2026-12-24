@@ -53,7 +53,7 @@ func _ready() -> void:
 	_bed = global_position.y
 	_steps.resize(STEPS)
 	MobyDeep.tell(&"bed", _bed)
-	MobyDeep.set_lamp(MobyDeep.Lamp.STAIRS, to_global(Vector3(10.6, 5.2, -1.6)), 7.0, Vector3(0.30, 0.24, 0.15))
+	MobyDeep.set_lamp(MobyDeep.Lamp.STAIRS, to_global(Vector3(10.6, 5.2, -1.6)), 10.0, Vector3(0.62, 0.50, 0.32))
 	_make_ground()
 	_make_walls()
 	_make_weeds()
@@ -64,7 +64,7 @@ func _ready() -> void:
 func _make_ground() -> void:
 	_sand = MobyDeep.water("sand", {&"sand_picture": load("res://art/textures/moby_sand/color.jpg"), &"steps": _steps})
 	MobyDeep.add(self, "sand", _sand)
-	MobyDeep.add(self, "cliffs")
+	MobyDeep.add(self, "cliffs", MobyDeep.water("thing", {&"cliff": true}))
 	MobyDeep.add(self, "rocks")
 	MobyDeep.add(self, "hull")
 

@@ -5,6 +5,7 @@ render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled;
 
 #include "deep_water.gdshaderinc"
 #include "deep_sand.gdshaderinc"
+#include "deep_rock.gdshaderinc"
 
 uniform vec4 squid = vec4(0.0); // Where it hangs, out past the walls, and how much of it shows
 
@@ -39,6 +40,32 @@ float arms(vec3 eye, vec3 way) {
 	return mass * (0.55 + 0.6 * lump);
 }
 
+// How far along a line of sight the cliffs are that go on past the room, or -1. The face at
+// z 1.3 runs west and up without end, turns at x 8, and turns again behind the stairs.
+float cliffs(vec3 eye, vec3 way, out vec3 normal) {
+	normal = vec3(0.0, 0.0, 1.0);
+	float best = 1e6;
+	if (way.z < -0.0001) {
+		float t = (1.5 - eye.z) / way.z;
+		if (t > 0.0 && eye.x + way.x * t < 8.1) {
+			best = t;
+		}
+		t = (-4.8 - eye.z) / way.z;
+		if (t > 0.0 && t < best && eye.x + way.x * t > 8.1) {
+			best = t;
+		}
+	}
+	if (way.x < -0.0001) {
+		float t = (8.1 - eye.x) / way.x;
+		float z = eye.z + way.z * t;
+		if (t > 0.0 && t < best && z < 1.5 && z > -4.8) {
+			best = t;
+			normal = vec3(1.0, 0.0, 0.0);
+		}
+	}
+	return best < 1e5 ? best : -1.0;
+}
+
 void fragment() {
 	vec3 eye = CAMERA_POSITION_WORLD;
 	vec3 way = normalize(world - eye);
@@ -50,15 +77,15 @@ void fragment() {
 		float deep = 24.0 + 16.0 * float(i);
 		vec2 at = eye.xz * 0.4 / deep + way.xz / max(level, 0.01);
 		float bearing = atan(at.y, at.x) / TAU;
-		float ridge = texture(grain, vec2(bearing * 1.0, 0.13 + 0.31 * float(i))).r + 0.35 * texture(grain, vec2(bearing * 5.0, 0.57)).r;
+		float ridge = textureLod(grain, vec2(bearing * 2.0, 0.13 + 0.31 * float(i)), 3.0).r;
 		float slope = way.y / max(level, 0.01) + (eye.y - bed) / deep;
-		color *= mix(1.0, 0.66 + 0.17 * float(i), smoothstep(0.02, -0.05, slope - (ridge - 0.46) * 0.42));
+		color *= mix(1.0, 0.72 + 0.14 * float(i), smoothstep(0.07, -0.09, slope - (ridge - 0.42) * 0.30));
 	}
 	// Something long goes by, once in a while, and is only a darker dark.
 	float pass = fract(TIME * 0.0043) * 1.6 - 0.3;
 	vec2 q = vec2((fract(turn - pass + 0.5) - 0.5) * TAU, way.y / max(level, 0.01) - 0.10 - 0.05 * sin(pass * 9.0));
 	q.y += 0.018 * sin(q.x * 14.0 + TIME * 0.7);
-	float body = smoothstep(0.045, 0.0, abs(q.y) - 0.055 * (1.0 - pow(abs(q.x) / 0.42, 1.6))) * step(abs(q.x), 0.42);
+	float body = smoothstep(0.045, 0.0, abs(q.y) - 0.055 * (1.0 - pow(abs(q.x) / 0.42, 1.6))) * smoothstep(0.42, 0.3, abs(q.x));
 	color *= 1.0 - 0.3 * body;
 	if (way.y < -0.002) { // The bed goes on.
 		float far = (bed + 0.05 - eye.y) / way.y;
@@ -70,6 +97,16 @@ void fragment() {
 		vec2 at = eye.xz + way.xz * 26.0 / way.y;
 		vec2 off = at - SHAFT;
 		color += DAY * 0.05 * exp(-dot(off, off) / 190.0) * (0.3 + 1.6 * caustic(at * 0.4)) * smoothstep(0.05, 0.4, way.y);
+	}
+	vec3 face;
+	float there = cliffs(eye, way, face);
+	float bed_at = way.y < -0.002 ? (bed + 0.05 - eye.y) / way.y : 1e6;
+	if (there > 0.0 && there < bed_at && there < 45.0) {
+		vec3 at = eye + way * there;
+		vec3 lean;
+		vec3 light = lit_by(at, face, lean) + DAY * day_at(at) * 0.3 * (0.45 + 1.5 * caustic(at.xz + at.y * 0.3));
+		vec3 rock = rock_color(face.z > 0.5 ? at.xy : at.zy, vec3(0.085, 0.095, 0.09), light);
+		color = rock * kept(there) + air(eye, way, there);
 	}
 	if (squid.w > 0.0) {
 		color += vec3(0.030, 0.034, 0.030) * squid.w * arms(eye, way);

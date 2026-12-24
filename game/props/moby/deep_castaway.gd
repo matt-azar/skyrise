@@ -36,7 +36,7 @@ func _ready() -> void:
 		if _row < 0.0 or _row > 1.2:
 			rows += 1
 			press(1.0))
-	MobyDeep.set_lamp(MobyDeep.Lamp.ORB, to_global(ORB_AT), 6.5, Vector3(0.16, 0.26, 0.34))
+	MobyDeep.set_lamp(MobyDeep.Lamp.ORB, to_global(ORB_AT), 7.0, Vector3(0.34, 0.50, 0.62))
 	remember()
 
 

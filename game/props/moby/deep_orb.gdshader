@@ -48,8 +48,8 @@ void fragment() {
 	row = exp(-row * row);
 	float many = insects(spot, 13.0) + 0.7 * insects(spot + 3.7, 23.0);
 	vec3 tone = mix(vec3(0.10, 0.62, 0.60), vec3(0.75, 0.30, 0.62), 0.5 + 0.5 * sin(spot.y * 3.0 + spot.x * 2.0));
-	vec3 color = base * (lit * 1.3 + tone * (0.02 + 0.10 * work + 0.5 * row * work) * (0.3 + high));
-	color += tone * many * (0.35 + 0.9 * work + 3.0 * row * work) * (0.35 + 0.65 * high) * 0.55;
+	vec3 color = base * (lit * 1.3 + tone * (0.06 + 0.14 * work + 0.5 * row * work) * (0.3 + high));
+	color += tone * many * (0.35 + 0.9 * work + 3.0 * row * work) * (0.35 + 0.65 * high) * 1.1;
 	color += tone * 0.05 * pow(1.0 - abs(dot(normal, normalize(CAMERA_POSITION_WORLD - world))), 3.0) * (0.4 + work);
 	ALBEDO = dither(color * kept(far) + haze, FRAGCOORD.xy);
 }

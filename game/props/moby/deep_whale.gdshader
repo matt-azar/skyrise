@@ -93,8 +93,8 @@ void fragment() {
 	if (stuff < 0.1) {
 		vec3 near = texture(skin, UV).xyz;
 		vec3 fine = texture(skin, UV * vec2(7.0, 9.0) + 0.37).xyz;
-		vec2 slope = (near.xy - 0.5) * 2.0 + (fine.xy - 0.5) * 0.5;
-		normal = normalize(normal + way_along * slope.x * 1.3 - cross(normal, way_along) * slope.y * 1.3);
+		vec2 slope = (near.xy - 0.5) * 2.0 + (fine.xy - 0.5) * 0.2;
+		normal = normalize(normal + way_along * slope.x * 0.6 - cross(normal, way_along) * slope.y * 0.6);
 		float s = clamp(near.z * (0.82 + 0.22 * fine.z), 0.0, 1.0) * fold;
 		base = mix(vec3(0.18, 0.22, 0.225), vec3(0.79, 0.76, 0.66), smoothstep(0.18, 0.86, s));
 	} else if (stuff < 0.3) {
@@ -124,7 +124,7 @@ void fragment() {
 	}
 	float up = normal.y * 0.5 + 0.5;
 	// White gathers what light there is: he shows from farther off than anything else here.
-	vec3 pale = vec3(0.020, 0.044, 0.046) * (0.22 + 0.95 * up * up);
+	vec3 pale = vec3(0.050, 0.062, 0.062) * (0.22 + 0.95 * up * up);
 	vec3 light = lit + pale + DAY * day * (0.4 + 1.2 * caustic(world.xz + world.y * 0.3));
 	light += vec3(0.02, 0.2, 0.23) * ringing(world) * 0.3;
 	light *= fold * mix(0.55, 1.0, up);
