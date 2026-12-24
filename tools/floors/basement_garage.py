@@ -401,7 +401,7 @@ views([
     view("c_arrive", LOW, 0, 1.67, 2.4, 180), view("c_aisle", LOW, 26, 1.67, 12.6, 100), view("c_ramp", LOW, 30, 1.67, -21.5, -120), view("c_far", LOW, 31, 1.67, -22, -50), view("c_warm", LOW, -20.5, 1.67, -21.5, 160, -8), view("c_nook", LOW, -37.8, 1.67, 9.5, 10, -8),
     view("c_wash", LOW, 6.4, 1.67, 20, -98, 0), view("c_cage", LOW, -14.4, 1.67, 20, 98), view("c_course", LOW, 6, 1.67, 28.6, -98), view("c_reserved", LOW, 43.2, 1.67, 30.4, 222), view("c_fan", LOW, 44, 1.67, 39.4, 180, 4), view("c_east", LOW, 46, 1.67, 27, 20),
     view("d_repair", LOW, -20.2, 1.67, 39, 170, 2), view("d_repair2", LOW, -28, 1.67, 39.4, 225), view("d_bench", LOW, -21, 1.67, 48.6, 160), view("d_parts", LOW, -8, 1.67, 39.2, 225), view("d_stable", LOW, -45, 1.67, 39.2, 165), view("d_carriage", LOW, -46, 1.67, 45, 300),
-    view("e_dash", UP, 59.9, 1.265, 10.37, 90, -12), view("e_mirror", LOW, -35, 1.67, -20, 40, 12), view("e_monitor", UP, .1, 1.3, 36.4, 180, -8), view("e_board", UP, -5.2, 1.67, 4, 90, -2), view("e_low_lobby", LOW, 7, 1.67, 13, 30), view("e_mechanic", LOW, -22, 1.4, 48.8, 0, 12), view("e_level", UP, -48, 1.67, 29, 60),
+    view("e_dash", UP, 59.9, 1.265, 10.37, 90, -12), {**view("e_drive", UP, 0, 1.2, 21.5, 0), "station": "Generated/Props/PrizeCoupe/Driver", "use": True}, view("e_hoist", LOW, -17.5, 1.67, 41.5, 128, 2), view("e_mirror", LOW, -35, 1.67, -20, 40, 12), view("e_monitor", UP, .1, 1.3, 36.4, 180, -8), view("e_board", UP, -5.2, 1.67, 4, 90, -2), view("e_low_lobby", LOW, 7, 1.67, 13, 30), view("e_mechanic", LOW, -22, 1.4, 48.8, 0, 12), view("e_level", UP, -48, 1.67, 29, 60),
 ], "basement_garage_")
 
 def route(name, level, seconds, path):

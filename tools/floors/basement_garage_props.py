@@ -92,7 +92,7 @@ def build(ramp):
             b(3.2, .02, 1.6, 0, .0, 0, "#3a2f28 r0.9"), hit(.06, 2.3, .5, -1.62, 0, -.58),
         ], merge=False),
         "garage_stool": prop([cyl(.36, .06, 0, .66, 0, "#7a1f18 r0.5"), cyl(.05, .66, 0, 0, 0, STEEL), cyl(.4, .03, 0, 0, 0, STEEL), lathe([[.17, .0], [.185, .012], [.17, .024]], 0, .25, 0, "chrome"), hit(.34, .7, .34, 0, 0, 0)], merge=True, seats=[{"at": [0, .72, 0], "size": [.45, .8, .45]}]),
-        "garage_phone": prop([b(.22, .07, .2, 0, 0, 0, "plastic_black", r=.02), cyl(.12, .015, 0, .07, .02, "chrome"), tube([[-.1, .13, -.04], [-.05, .15, -.04], [.05, .15, -.04], [.1, .13, -.04]], .018, "plastic_black")], merge=True),
+        "garage_phone": prop([b(.22, .07, .2, 0, 0, 0, "plastic_black", r=.02), cyl(.12, .015, 0, .07, .02, "chrome"), tube([[-.1, .085, -.045], [-.05, .1, -.045], [.05, .1, -.045], [.1, .085, -.045]], .018, "plastic_black")], merge=True),
         "garage_raffle": prop([b(1.1, .84, .02, 0, 1.0, 0, "#efe3c4 r0.8"), b(.05, 1.9, .05, -.6, 0, 0, STEEL), b(.05, 1.9, .05, .6, 0, 0, STEEL), b(1.3, .04, .5, 0, 0, 0, STEEL), hit(1.25, 1.9, .2, 0, 0, 0)], node={"scene": "res://game/props/basement/garage/raffle.tscn", "at": [0, 1.42, .015]}, merge=True),
         "garage_rates": prop([b(1.14, 1.06, .03, 0, -.03, .015, "#6b4322 r0.6")], node={"scene": "res://game/props/basement/garage/rates.tscn", "at": [0, .5, .034]}),
         "garage_poster_tires": prop([b(.68, .96, .015, 0, 0, .008, "metal_dark")], node={"scene": "res://game/props/basement/garage/poster_tires.tscn", "at": [0, .48, .018]}),

@@ -4,13 +4,15 @@ render_mode depth_draw_never, shadows_disabled;
 
 uniform sampler2D grain : filter_linear_mipmap, repeat_enable;
 varying vec3 world;
+varying vec2 spot;
 
 void vertex() {
+	spot = VERTEX.xz / vec2(1.3, 1.0); // The prop is 2.6 by 2 m.
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
 void fragment() {
-	vec2 p = UV * 2.0 - 1.0;
+	vec2 p = spot;
 	float r = length(p);
 	float shore = 0.8 + (texture(grain, world.xz * 0.16).g - 0.5) * 0.75;
 	float water = smoothstep(shore, shore - 0.09, r);
@@ -22,5 +24,5 @@ void fragment() {
 	ALBEDO = vec3(0.012, 0.013, 0.012);
 	ROUGHNESS = 0.02;
 	SPECULAR = 0.75;
-	ALPHA = water * 0.88;
+	ALPHA = water * 0.78;
 }
