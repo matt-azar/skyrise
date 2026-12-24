@@ -282,6 +282,12 @@ def signs():
                    (TEAL, 0.0075, 0, [[[(0.80, 0.63), (1.10, 0.63), (0.95, 0.42), (0.80, 0.63)], [(0.95, 0.42), (0.95, 0.19)], [(0.865, 0.18), (1.035, 0.18)]]]),
                    (TEAL, 0.004, 0, [[[(0.845, 0.585), (1.055, 0.585)]]]), (CREAM, 0.0045, 0, [[[(0.92, 0.53), (1.06, 0.69)]]]), (TEAL, 0.005, 0, [[[(-1.08, 0.2), (0.66, 0.2)]]])],
     }
+    sizes = {"frame": (3.6, 1.4), "lounge": (2.4, 0.8), "billiards": (2.0, 0.62), "cocktails": (1.7, 0.72), "dancing": (1.7, 0.42)}
+    word = lambda text, face, high, x, y, **more: [q["tubes"] for q in centred(neon(text, face, high, **more), x, y)]
+    signs_["billiards"] = [(TEAL, 0.0085, 0, word("Billiards", "script", 0.36, -0.16, 0.32)), (CREAM, 0.007, 0, [[[(0.76 + 0.13 * math.cos(math.tau * i / 24), 0.31 + 0.13 * math.sin(math.tau * i / 24)) for i in range(25)]]]),
+                           (TANGERINE, 0.0065, 0, word("8", "sign", 0.17, 0.76, 0.31))]
+    signs_["cocktails"] = [(TANGERINE, 0.0075, 0, word("Cocktails", "script", 0.29, -0.2, 0.4)), (TEAL, 0.007, 0, [[[(0.64, 0.14), (0.64, 0.58)], [(0.52, 0.45), (0.64, 0.59), (0.76, 0.45)]]]), (CREAM, 0.005, 0, [[[(-0.72, 0.13), (0.42, 0.13)]]])]
+    signs_["dancing"] = [(CREAM, 0.0075, 0, word("Dancing", "script", 0.29, 0, 0.21)), (TANGERINE, 0.0055, 0, [burst(-0.69, 0.21, 0.03, 0.13), burst(0.69, 0.21, 0.03, 0.13)])]
     lines = []
     for name, circuits in signs_.items():
         rows = []
@@ -289,7 +295,7 @@ def signs():
             rounded = [[[[round(c, 4) for c in p] for p in t] for t in q] for q in letters]
             rows.append(f'    {{"tint": "{tint}", "thick": {thick}, "out": {out}, "letters": [\n' + ",\n".join("      " + json.dumps(q, separators=(",", ":")) for q in rounded) + "\n    ]}")
         lines.append(f'  "{name}": [\n' + ",\n".join(rows) + "\n  ]")
-        halo(name, {"frame": (3.6, 1.4), "lounge": (2.4, 0.8)}[name], [(tint, [t for q in letters for t in q]) for tint, _, _, letters in circuits])
+        halo(name, sizes[name], [(tint, [t for q in letters for t in q]) for tint, _, _, letters in circuits])
     (ROOT / "data" / "bowling_neon.json").write_text("{\n" + ",\n".join(lines) + "\n}\n")
 
 

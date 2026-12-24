@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws level 8's posters and team photographs into art/textures/bowling/.
+"""Draws the bowling floor's posters, team photographs, framed shirts and lounge paintings into art/textures/bowling/.
 
   tools/floors/bowling_concourse_art.py            All of them
   tools/floors/bowling_concourse_art.py cosmic     Only one
@@ -312,13 +312,203 @@ def photo_late_elevator():
     _team("photo_late_elevator", "Late Elevator. All four of us.", "1974", [(104, 276, "Walt", False, None), (226, 284, "Sal", False, (1, 1)), None, (498, 264, "Lew", False, (-1, 1))], 11)
 
 
+def photo_night_1962():
+    _team("photo_night_1962", "Opening night", "1962", [(96, 280, "Pell", False, None), (206, 262, "Walt", False, None), (312, 244, "Dot", True, None), (412, 278, "Sal", False, None), (524, 240, "Ivy", True, None)], 21)
+
+
+def photo_night_1969():
+    _team("photo_night_1969", "Tuesday", "1969", [(112, 270, "Gus", False, None), (240, 262, "Ed", False, None), (368, 246, "June", True, None), (524, 240, "Ivy", True, None)], 22)
+
+
+def photo_night_1976():
+    _team("photo_night_1976", "Tuesday", "1976", [(118, 276, "Walt", False, None), (262, 244, "Dot", True, None), None, (524, 240, "Ivy", True, None)], 23)
+
+
+def photo_night_1983():
+    _team("photo_night_1983", "Tuesday", "1983", [None, None, None, (524, 240, "Ivy", True, None)], 24)
+
+
+def poster_pell():
+    s = Sheet(640, 960, MUSTARD)
+    s.shape([(0, 960), (640, 380), (640, 960)], TANGERINE)
+    s.boomerang(110, 300, 120, CREAM, 0.7)
+    s.boomerang(548, 806, 96, CREAM, 3.7)
+    s.oval(338, 742, 380, 40, "#a8481c")
+    s.ball(320, 520, 222, TEAL, "#7fc0bd", "#0e3638")
+    s.star(178, 372, 66, CREAM)
+    s.words("The Pell", 320, 118, 130, "script", OXBLOOD)
+    s.words("NUMBER SIX", 320, 218, 48, "bold", CHARCOAL, spread=12)
+    s.words("SIXTEEN POUNDS OF GOOD COMPANY", 320, 846, 28, "sign", CREAM, spread=2)
+    s.words("It comes back.", 320, 902, 42, "serif", CREAM)
+    s.finish("poster_pell")
+
+
+def poster_highball():
+    s = Sheet(640, 960, TEAL)
+    s.oval(320, 500, 540, 540, "#2c8285")
+    for i in range(12):
+        a = math.tau * i / 12
+        s.line([(320 + math.cos(a) * 284, 500 + math.sin(a) * 284), (320 + math.cos(a) * 302, 500 + math.sin(a) * 302)], MUSTARD, 5)
+    s.shape([(214, 300), (426, 300), (404, 736), (236, 736)], "#bfe0d8")
+    s.shape([(221, 372), (419, 372), (402, 722), (238, 722)], TANGERINE)
+    for x, y, turn in ((282, 440, 0.3), (356, 500, -0.4), (292, 566, 0.7)):
+        side = [(x + math.cos(turn + math.pi / 4 + k * math.pi / 2) * 46, y + math.sin(turn + math.pi / 4 + k * math.pi / 2) * 46) for k in range(4)]
+        s.shape(side, "#eb8a52")
+    s.line([(352, 700), (452, 214)], CREAM, 9)
+    s.ball(236, 296, 62, OXBLOOD, "#c07070", CREAM)
+    s.words("Highball", 320, 120, 128, "script", CREAM)
+    s.words("SAL POURS TILL THE LAST FRAME", 320, 842, 29, "sign", CREAM, spread=2)
+    s.words("There is always one more.", 320, 896, 34, "serif", MUSTARD)
+    s.finish("poster_highball")
+
+
+def poster_dance():
+    s = Sheet(640, 960, CHARCOAL)
+    s.oval(320, 520, 520, 520, "#121110")
+    for r in range(110, 256, 13):
+        s.ring(320, 520, r, "#34302c", 1.5)
+    s.shape([(320, 520), (560, 380), (590, 470)], "#2f2b28")
+    s.shape([(320, 520), (80, 660), (50, 570)], "#2f2b28")
+    s.oval(320, 520, 190, 190, TANGERINE)
+    s.oval(320, 520, 18, 18, CHARCOAL)
+    s.words("SIDE B", 320, 478, 26, "sign", CREAM, spread=3)
+    s.words("The Late Set", 320, 562, 28, "script", CREAM)
+    for x, y, r, tint in ((92, 262, 58, MUSTARD), (560, 786, 66, "#4fe0d8"), (548, 246, 34, CREAM), (90, 792, 30, TANGERINE)):
+        s.star(x, y, r, tint)
+    s.words("Dancing", 320, 132, 132, "script", MUSTARD)
+    s.words("UPSTAIRS. EVERY NIGHT BUT TUESDAY.", 320, 866, 27, "sign", CREAM, spread=1.5)
+    s.words("BRING SOMEONE", 320, 914, 30, "bold", TANGERINE, spread=8)
+    s.finish("poster_dance")
+
+
+def poster_eight():
+    s = Sheet(640, 960, "#1f5a44")
+    s.box(0, 0, 640, 46, "#5a3420")
+    s.box(0, 914, 640, 46, "#5a3420")
+    for i in range(3):
+        for y in (23, 937):
+            s.shape([(160 + i * 160, y - 9), (166 + i * 160, y), (160 + i * 160, y + 9), (154 + i * 160, y)], CREAM)
+    s.oval(338, 672, 330, 52, "#164435")
+    s.oval(320, 500, 360, 360, "#171615")
+    s.oval(320, 480, 168, 168, CREAM)
+    s.words("8", 320, 482, 150, "bold", "#171615")
+    s.pen.arc([170 * BIG, 350 * BIG, 470 * BIG, 650 * BIG], 195, 250, fill="#6d6a66", width=9 * BIG)
+    s.words("BILLIARDS", 320, 148, 104, "deco", CREAM, spread=4)
+    s.words("BY THE HOUR", 320, 232, 34, "sign", MUSTARD, spread=9)
+    s.words("Leave the last ball", 320, 768, 50, "script", CREAM)
+    s.words("for whoever is next.", 320, 830, 50, "script", CREAM)
+    s.finish("poster_eight")
+
+
+def poster_perfect():
+    s = Sheet(640, 960, CREAM)
+    s.box(26, 26, 588, 908, OXBLOOD)
+    s.box(38, 38, 564, 884, CREAM)
+    s.words("300", 320, 196, 250, "bold", TANGERINE)
+    s.words("THE PERFECT GAME", 320, 336, 42, "sign", CHARCOAL, spread=6)
+    for i in range(12): # Nine are filled in.
+        x, y = 104 + (i % 4) * 110, 392 + (i // 4) * 122
+        s.box(x, y, 102, 112, CHARCOAL)
+        s.box(x + 4, y + 4, 94, 104, "#f7eed8")
+        if i < 9:
+            s.line([(x + 26, y + 30), (x + 76, y + 84)], TEAL, 9)
+            s.line([(x + 76, y + 30), (x + 26, y + 84)], TEAL, 9)
+    s.words("Twelve in a row.", 320, 806, 54, "serif", CHARCOAL)
+    s.words("Nobody yet.", 320, 868, 48, "script", OXBLOOD)
+    s.finish("poster_perfect")
+
+
+def _shirt(name, body, trim, words, year):
+    """The back of a league shirt, pinned out on linen."""
+    s = Sheet(600, 660, "#d9ccb0")
+    for i in range(0, 660, 6):
+        s.line([(0, i), (600, i)], "#d3c5a7", 1)
+    dark = "#b9aa8a"
+    whole = [(232, 92), (368, 92), (470, 130), (566, 262), (490, 318), (448, 270), (452, 586), (148, 586), (152, 270), (110, 318), (34, 262), (130, 130)]
+    s.shape([(x + 7, y + 9) for x, y in whole], dark)
+    s.shape(whole, body)
+    s.shape([(232, 92), (368, 92), (470, 130), (460, 152), (300, 176), (140, 152), (130, 130)], trim)
+    for side in (-1, 1): # Cuffs and side panels
+        at = lambda x: 300 + side * (x - 300)
+        s.shape([(at(566), 262), (at(490), 318), (at(481), 306), (at(556), 248)], trim)
+        s.shape([(at(449), 300), (at(452), 586), (at(420), 586), (at(434), 330)], trim)
+    s.shape([(232, 92), (368, 92), (346, 116), (254, 116)], CREAM)
+    s.words(words[0], 300, 262, 74, "script", CREAM)
+    s.words(words[1], 300, 338, 74, "script", CREAM)
+    s.line([(196, 388), (404, 380)], CREAM, 5)
+    s.pin(270, 520, 104, CREAM, TANGERINE, -0.2)
+    s.pin(334, 520, 104, CREAM, TANGERINE, 0.2)
+    s.words(year, 300, 556, 26, "sign", CREAM, spread=5)
+    for x, y in ((40, 262), (560, 262), (154, 580), (446, 580), (236, 96), (364, 96)):
+        s.oval(x, y, 9, 9, "#c9a24a")
+    s.finish(name, wear=0.07)
+
+
+def shirt_pin_pals():
+    _shirt("shirt_pin_pals", TANGERINE, OXBLOOD, ("Pin", "Pals"), "1971")
+
+
+def shirt_late_elevator():
+    _shirt("shirt_late_elevator", TEAL, CHARCOAL, ("Late", "Elevator"), "1974")
+
+
+def art_kites():
+    s = Sheet(960, 480, "#e6d3ac")
+    dice = random.Random(12)
+    s.shape([(0, 480), (0, 330), (960, 250), (960, 480)], "#cfa866")
+    spots = [(150, 220, 118, TEAL), (330, 296, 78, TANGERINE), (470, 170, 132, OXBLOOD), (640, 300, 92, MUSTARD), (800, 190, 116, TEAL)]
+    s.line([(x, y) for x, y, _, _ in spots], CHARCOAL, 2.5)
+    for x, y, r, tint in spots:
+        lean = dice.uniform(-0.5, 0.5)
+        tip = [(0, -r), (r * 0.42, 0), (0, r * 0.8), (-r * 0.42, 0)]
+        points = [(x + a * math.cos(lean) - b * math.sin(lean), y + a * math.sin(lean) + b * math.cos(lean)) for a, b in tip]
+        s.shape(points, tint)
+        s.line([points[0], points[2]], CHARCOAL, 2.5)
+        s.line([points[1], points[3]], CHARCOAL, 2.5)
+    s.finish("art_kites", wear=0.09)
+
+
+def art_moons():
+    s = Sheet(960, 480, "#243f46")
+    s.shape([(0, 480), (0, 360), (300, 312), (620, 372), (960, 300), (960, 480)], "#172a30")
+    for i in range(7): # The moon goes across, and one of them has finger holes.
+        x, y = 120 + i * 120, 230 - 92 * math.sin(math.pi * i / 6)
+        if i == 4:
+            s.ball(x, y, 46, CREAM, "#fffaf0", "#243f46")
+        else:
+            s.oval(x, y, 84, 84, MUSTARD)
+            s.oval(x + (i - 3) * 14, y - 3, 80, 80, "#243f46") if i != 3 else None
+    s.line([(60, 418), (900, 418)], TANGERINE, 4)
+    s.finish("art_moons", wear=0.09)
+
+
+def art_skyline():
+    s = Sheet(960, 480, "#c65a2c")
+    s.oval(690, 210, 250, 250, MUSTARD)
+    dice = random.Random(9)
+    for tint, base, top in (("#8a3420", 330, 150), (OXBLOOD, 390, 120), (CHARCOAL, 480, 150)):
+        x = -10
+        while x < 960:
+            wide = dice.randint(34, 86)
+            high = base - dice.randint(20, top)
+            s.box(x, high, wide, 480 - high, tint)
+            if tint == CHARCOAL:
+                for _ in range(2):
+                    s.box(x + dice.randint(6, wide - 14), high + dice.randint(12, 60), 7, 11, MUSTARD)
+            x += wide + dice.randint(0, 5)
+    s.box(452, 60, 56, 420, CHARCOAL) # This building, with one floor lit
+    s.line([(480, 62), (480, 18)], CHARCOAL, 4)
+    s.box(452, 392, 56, 9, "#4fe0d8")
+    s.finish("art_skyline", wear=0.09)
+
+
 def main():
     global shapes
     spec = importlib.util.spec_from_file_location("shapes", Path(__file__).with_name("bowling_concourse_meshes.py"))
     shapes = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(shapes)
     for name, draw in list(globals().items()):
-        if name.startswith(("poster_", "photo_")) and (len(sys.argv) < 2 or any(word in name for word in sys.argv[1:])):
+        if name.startswith(("poster_", "photo_", "shirt_", "art_")) and (len(sys.argv) < 2 or any(word in name for word in sys.argv[1:])):
             draw()
 
 
