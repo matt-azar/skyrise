@@ -1,0 +1,4005 @@
+{
+ "$schema": "../schema/props.schema.json",
+ "props": {
+  "waiting_dado_100": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      10,
+      0.9,
+      0.018
+     ],
+     "at": [
+      0,
+      0.09,
+      0.009
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      10,
+      0.045,
+      0.034
+     ],
+     "at": [
+      0,
+      0.985,
+      0.017
+     ],
+     "material": "#8a7456 r0.5",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_dado_82": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      8.2,
+      0.9,
+      0.018
+     ],
+     "at": [
+      0,
+      0.09,
+      0.009
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      8.2,
+      0.045,
+      0.034
+     ],
+     "at": [
+      0,
+      0.985,
+      0.017
+     ],
+     "material": "#8a7456 r0.5",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_dado_68": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      6.8,
+      0.9,
+      0.018
+     ],
+     "at": [
+      0,
+      0.09,
+      0.009
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      6.8,
+      0.045,
+      0.034
+     ],
+     "at": [
+      0,
+      0.985,
+      0.017
+     ],
+     "material": "#8a7456 r0.5",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_dado_78": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      7.8,
+      0.9,
+      0.018
+     ],
+     "at": [
+      0,
+      0.09,
+      0.009
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      7.8,
+      0.045,
+      0.034
+     ],
+     "at": [
+      0,
+      0.985,
+      0.017
+     ],
+     "material": "#8a7456 r0.5",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_dado_37": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      3.7,
+      0.9,
+      0.018
+     ],
+     "at": [
+      0,
+      0.09,
+      0.009
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      3.7,
+      0.045,
+      0.034
+     ],
+     "at": [
+      0,
+      0.985,
+      0.017
+     ],
+     "material": "#8a7456 r0.5",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_dado_62": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      6.2,
+      0.9,
+      0.018
+     ],
+     "at": [
+      0,
+      0.09,
+      0.009
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      6.2,
+      0.045,
+      0.034
+     ],
+     "at": [
+      0,
+      0.985,
+      0.017
+     ],
+     "material": "#8a7456 r0.5",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_dado_24": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      2.4,
+      0.9,
+      0.018
+     ],
+     "at": [
+      0,
+      0.09,
+      0.009
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      2.4,
+      0.045,
+      0.034
+     ],
+     "at": [
+      0,
+      0.985,
+      0.017
+     ],
+     "material": "#8a7456 r0.5",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_dado_39": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      3.9,
+      0.9,
+      0.018
+     ],
+     "at": [
+      0,
+      0.09,
+      0.009
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      3.9,
+      0.045,
+      0.034
+     ],
+     "at": [
+      0,
+      0.985,
+      0.017
+     ],
+     "material": "#8a7456 r0.5",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_dado_16": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      1.6,
+      0.9,
+      0.018
+     ],
+     "at": [
+      0,
+      0.09,
+      0.009
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      1.6,
+      0.045,
+      0.034
+     ],
+     "at": [
+      0,
+      0.985,
+      0.017
+     ],
+     "material": "#8a7456 r0.5",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_dado_11": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      1.1,
+      0.9,
+      0.018
+     ],
+     "at": [
+      0,
+      0.09,
+      0.009
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      1.1,
+      0.045,
+      0.034
+     ],
+     "at": [
+      0,
+      0.985,
+      0.017
+     ],
+     "material": "#8a7456 r0.5",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_dado_44": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      4.4,
+      0.9,
+      0.018
+     ],
+     "at": [
+      0,
+      0.09,
+      0.009
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      4.4,
+      0.045,
+      0.034
+     ],
+     "at": [
+      0,
+      0.985,
+      0.017
+     ],
+     "material": "#8a7456 r0.5",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_dado_108": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      10.8,
+      0.9,
+      0.018
+     ],
+     "at": [
+      0,
+      0.09,
+      0.009
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      10.8,
+      0.045,
+      0.034
+     ],
+     "at": [
+      0,
+      0.985,
+      0.017
+     ],
+     "material": "#8a7456 r0.5",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_dado_58": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      5.8,
+      0.9,
+      0.018
+     ],
+     "at": [
+      0,
+      0.09,
+      0.009
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      5.8,
+      0.045,
+      0.034
+     ],
+     "at": [
+      0,
+      0.985,
+      0.017
+     ],
+     "material": "#8a7456 r0.5",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_dado_70": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      7,
+      0.9,
+      0.018
+     ],
+     "at": [
+      0,
+      0.09,
+      0.009
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      7,
+      0.045,
+      0.034
+     ],
+     "at": [
+      0,
+      0.985,
+      0.017
+     ],
+     "material": "#8a7456 r0.5",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_dado_17": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      1.7,
+      0.9,
+      0.018
+     ],
+     "at": [
+      0,
+      0.09,
+      0.009
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      1.7,
+      0.045,
+      0.034
+     ],
+     "at": [
+      0,
+      0.985,
+      0.017
+     ],
+     "material": "#8a7456 r0.5",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_beam": {
+   "merge": true,
+   "script": "res://game/props/waiting/chairs.gd",
+   "seats": [
+    {
+     "at": [
+      -1.16,
+      0.45,
+      0.02
+     ],
+     "size": [
+      0.54,
+      0.9,
+      0.56
+     ]
+    },
+    {
+     "at": [
+      -0.58,
+      0.45,
+      0.02
+     ],
+     "size": [
+      0.54,
+      0.9,
+      0.56
+     ]
+    },
+    {
+     "at": [
+      0,
+      0.45,
+      0.02
+     ],
+     "size": [
+      0.54,
+      0.9,
+      0.56
+     ]
+    },
+    {
+     "at": [
+      0.58,
+      0.45,
+      0.02
+     ],
+     "size": [
+      0.54,
+      0.9,
+      0.56
+     ]
+    },
+    {
+     "at": [
+      1.16,
+      0.45,
+      0.02
+     ],
+     "size": [
+      0.54,
+      0.9,
+      0.56
+     ]
+    }
+   ],
+   "boxes": [
+    {
+     "size": [
+      2.9,
+      0.06,
+      0.06
+     ],
+     "at": [
+      0,
+      0.3,
+      -0.02
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      0.3,
+      0.05
+     ],
+     "at": [
+      -0.87,
+      0.02,
+      -0.02
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.07,
+      0.025,
+      0.46
+     ],
+     "at": [
+      -0.87,
+      0,
+      -0.02
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "radius": 0.01,
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      0.3,
+      0.05
+     ],
+     "at": [
+      0.87,
+      0.02,
+      -0.02
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.07,
+      0.025,
+      0.46
+     ],
+     "at": [
+      0.87,
+      0,
+      -0.02
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "radius": 0.01,
+     "solid": false
+    },
+    {
+     "size": [
+      0.2,
+      0.05,
+      0.2
+     ],
+     "at": [
+      -1.16,
+      0.36,
+      -0.01
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.2,
+      0.05,
+      0.2
+     ],
+     "at": [
+      -0.58,
+      0.36,
+      -0.01
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.2,
+      0.05,
+      0.2
+     ],
+     "at": [
+      0,
+      0.36,
+      -0.01
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.2,
+      0.05,
+      0.2
+     ],
+     "at": [
+      0.58,
+      0.36,
+      -0.01
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.2,
+      0.05,
+      0.2
+     ],
+     "at": [
+      1.16,
+      0.36,
+      -0.01
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      2.86,
+      0.44,
+      0.44
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "none"
+    },
+    {
+     "size": [
+      2.86,
+      0.42,
+      0.08
+     ],
+     "at": [
+      0,
+      0.44,
+      -0.25
+     ],
+     "material": "none"
+    }
+   ]
+  },
+  "waiting_column": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      0.5,
+      1.03,
+      0.5
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "waiting_laminate",
+     "radius": 0.02
+    },
+    {
+     "size": [
+      0.44,
+      1.6,
+      0.44
+     ],
+     "at": [
+      0,
+      1,
+      0
+     ],
+     "material": "#cfc3a6 r0.9"
+    },
+    {
+     "size": [
+      0.52,
+      0.09,
+      0.52
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#3b3026 r0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.51,
+      0.04,
+      0.51
+     ],
+     "at": [
+      0,
+      1,
+      0
+     ],
+     "material": "#8a7456 r0.5",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_window": {
+   "merge": true,
+   "script": "res://game/props/waiting/window.gd",
+   "boxes": [
+    {
+     "size": [
+      4,
+      0.98,
+      0.03
+     ],
+     "at": [
+      0,
+      0.04,
+      0.29
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      4,
+      1.04,
+      0.42
+     ],
+     "at": [
+      0,
+      0,
+      0.2
+     ],
+     "material": "none"
+    },
+    {
+     "size": [
+      4,
+      0.045,
+      0.44
+     ],
+     "at": [
+      0,
+      0.995,
+      0.22
+     ],
+     "material": "#cdbf9f r0.35",
+     "radius": 0.012,
+     "solid": false
+    },
+    {
+     "size": [
+      4,
+      0.012,
+      0.012
+     ],
+     "at": [
+      0,
+      1.012,
+      0.442
+     ],
+     "material": "#a39d90 r0.4 m0.7",
+     "solid": false
+    },
+    {
+     "size": [
+      0.03,
+      0.98,
+      0.3
+     ],
+     "at": [
+      -1.985,
+      0.04,
+      0.15
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      0.03,
+      0.98,
+      0.3
+     ],
+     "at": [
+      1.985,
+      0.04,
+      0.15
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      1.62,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0,
+      2.18,
+      0.1
+     ],
+     "material": "#a39d90 r0.4 m0.7",
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      1.18,
+      0.05
+     ],
+     "at": [
+      -0.79,
+      1.03,
+      0.1
+     ],
+     "material": "#a39d90 r0.4 m0.7",
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      1.18,
+      0.05
+     ],
+     "at": [
+      0.79,
+      1.03,
+      0.1
+     ],
+     "material": "#a39d90 r0.4 m0.7",
+     "solid": false
+    },
+    {
+     "size": [
+      1.66,
+      0.2,
+      0.09
+     ],
+     "at": [
+      0,
+      2.2,
+      0.055
+     ],
+     "material": "#8f8877 r0.5",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.62,
+      0.34
+     ],
+     "at": [
+      -0.98,
+      1.04,
+      0.24
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.62,
+      0.34
+     ],
+     "at": [
+      0.98,
+      1.04,
+      0.24
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      0.1,
+      0.012,
+      0.26
+     ],
+     "at": [
+      0,
+      1.04,
+      0.2
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.42,
+      0.014,
+      0.28
+     ],
+     "at": [
+      0,
+      1.038,
+      0.22
+     ],
+     "material": "#77716a r0.35 m0.8",
+     "radius": 0.005,
+     "solid": false
+    },
+    {
+     "size": [
+      1.7,
+      0.035,
+      0.62
+     ],
+     "at": [
+      0,
+      0.72,
+      -0.42
+     ],
+     "material": "#b9aa88 r0.45",
+     "radius": 0.01,
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.72,
+      0.56
+     ],
+     "at": [
+      -0.83,
+      0,
+      -0.42
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.72,
+      0.56
+     ],
+     "at": [
+      0.83,
+      0,
+      -0.42
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.36,
+      0.5,
+      0.5
+     ],
+     "at": [
+      0.62,
+      0.2,
+      -0.4
+     ],
+     "material": "#7c7f6c r0.5",
+     "radius": 0.008,
+     "solid": false
+    },
+    {
+     "size": [
+      1.7,
+      0.76,
+      0.62
+     ],
+     "at": [
+      0,
+      0,
+      -0.42
+     ],
+     "material": "none"
+    }
+   ]
+  },
+  "waiting_skylight": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      19.2,
+      0.02,
+      4.8
+     ],
+     "at": [
+      0,
+      0.03,
+      0
+     ],
+     "material": "waiting_luminous",
+     "solid": false
+    },
+    {
+     "size": [
+      19.3,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0,
+      0,
+      2.42
+     ],
+     "material": "#a39d90 r0.4 m0.7",
+     "solid": false
+    },
+    {
+     "size": [
+      19.3,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0,
+      0,
+      -2.42
+     ],
+     "material": "#a39d90 r0.4 m0.7",
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      4.8
+     ],
+     "at": [
+      9.62,
+      0,
+      0
+     ],
+     "material": "#a39d90 r0.4 m0.7",
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      4.8
+     ],
+     "at": [
+      -9.62,
+      0,
+      0
+     ],
+     "material": "#a39d90 r0.4 m0.7",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_display": {
+   "script": "res://game/props/waiting/display.gd",
+   "boxes": [
+    {
+     "size": [
+      3.3,
+      0.5,
+      0.16
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#2a2520 r0.5",
+     "radius": 0.03,
+     "solid": false
+    },
+    {
+     "size": [
+      0.04,
+      0.12,
+      0.04
+     ],
+     "at": [
+      -1.2,
+      0.49,
+      0
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.04,
+      0.12,
+      0.04
+     ],
+     "at": [
+      1.2,
+      0.49,
+      0
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_dispenser": {
+   "script": "res://game/props/waiting/dispenser.gd",
+   "boxes": [
+    {
+     "size": [
+      0.4,
+      0.95,
+      0.4
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#8d8878 r0.3 m0.85",
+     "solid": false,
+     "shape": "lathe",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0.2,
+       0
+      ],
+      [
+       0.2,
+       0.025
+      ],
+      [
+       0.05,
+       0.05
+      ],
+      [
+       0.035,
+       0.08
+      ],
+      [
+       0.035,
+       0.95
+      ],
+      [
+       0,
+       0.95
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.24,
+      0.3,
+      0.16
+     ],
+     "at": [
+      0,
+      0.93,
+      0
+     ],
+     "material": "#b8452e r0.35",
+     "radius": 0.05,
+     "solid": false
+    },
+    {
+     "size": [
+      0.1,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0,
+      0.93,
+      0.07
+     ],
+     "material": "#2a2520 r0.5",
+     "radius": 0.015,
+     "solid": false
+    },
+    {
+     "size": [
+      0.3,
+      1.24,
+      0.3
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "none"
+    }
+   ]
+  },
+  "waiting_post": {
+   "script": "res://game/props/waiting/rope.gd",
+   "boxes": [
+    {
+     "size": [
+      0.34,
+      1.04,
+      0.34
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#8d8878 r0.3 m0.85",
+     "solid": false,
+     "shape": "lathe",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0.17,
+       0
+      ],
+      [
+       0.17,
+       0.02
+      ],
+      [
+       0.14,
+       0.04
+      ],
+      [
+       0.035,
+       0.055
+      ],
+      [
+       0.03,
+       0.07
+      ],
+      [
+       0.03,
+       0.98
+      ],
+      [
+       0.036,
+       0.99
+      ],
+      [
+       0.036,
+       1.03
+      ],
+      [
+       0,
+       1.04
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.09,
+      1.04,
+      0.09
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "none"
+    }
+   ]
+  },
+  "waiting_sign": {
+   "script": "res://game/props/waiting/sign.gd",
+   "boxes": []
+  },
+  "waiting_placard": {
+   "script": "res://game/props/waiting/placard.gd",
+   "boxes": [
+    {
+     "size": [
+      0.34,
+      1,
+      0.34
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#8d8878 r0.3 m0.85",
+     "solid": false,
+     "shape": "lathe",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0.17,
+       0
+      ],
+      [
+       0.17,
+       0.02
+      ],
+      [
+       0.03,
+       0.05
+      ],
+      [
+       0.018,
+       0.07
+      ],
+      [
+       0.018,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.44,
+      0.34,
+      0.025
+     ],
+     "at": [
+      0,
+      1,
+      0
+     ],
+     "material": "#2a2520 r0.5",
+     "radius": 0.01,
+     "solid": false
+    },
+    {
+     "size": [
+      0.3,
+      1.2,
+      0.2
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "none"
+    }
+   ]
+  },
+  "waiting_clock": {
+   "script": "res://game/props/waiting/clock.gd",
+   "boxes": [
+    {
+     "size": [
+      0.36,
+      0.05,
+      0.36
+     ],
+     "at": [
+      0,
+      -0.025,
+      0.025
+     ],
+     "material": "#3b3026 r0.4",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.33,
+      0.004,
+      0.33
+     ],
+     "at": [
+      0,
+      -0.002,
+      0.052
+     ],
+     "material": "#ece6d2 r0.5",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    }
+   ]
+  },
+  "waiting_plant": {
+   "script": "res://game/props/waiting/plant.gd",
+   "boxes": [
+    {
+     "size": [
+      0.4,
+      0.36,
+      0.4
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#8b5a35 r0.6",
+     "solid": false,
+     "shape": "lathe",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0.14,
+       0
+      ],
+      [
+       0.19,
+       0.34
+      ],
+      [
+       0.2,
+       0.36
+      ],
+      [
+       0.17,
+       0.36
+      ],
+      [
+       0.165,
+       0.31
+      ],
+      [
+       0,
+       0.31
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.34,
+      0.9,
+      0.34
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "none"
+    }
+   ]
+  },
+  "waiting_leaflets": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      0.9,
+      0.04,
+      0.3
+     ],
+     "at": [
+      0,
+      0.72,
+      0.1
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      0.95,
+      1,
+      0.06
+     ],
+     "at": [
+      0,
+      0.72,
+      0.03
+     ],
+     "material": "waiting_laminate",
+     "radius": 0.01
+    },
+    {
+     "size": [
+      0.9,
+      0.05,
+      0.12
+     ],
+     "at": [
+      0,
+      1.18,
+      0.1
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      0.9,
+      0.1,
+      0.01
+     ],
+     "at": [
+      0,
+      0.76,
+      0.24
+     ],
+     "material": "#cfe0dc r0.1 a0.3",
+     "solid": false
+    },
+    {
+     "size": [
+      0.9,
+      0.1,
+      0.01
+     ],
+     "at": [
+      0,
+      1.22,
+      0.155
+     ],
+     "material": "#cfe0dc r0.1 a0.3",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_ledge": {
+   "merge": true,
+   "script": "res://game/props/waiting/ledge.gd",
+   "boxes": [
+    {
+     "size": [
+      1.7,
+      0.03,
+      0.62
+     ],
+     "at": [
+      0,
+      1.04,
+      0
+     ],
+     "material": "#cdbf9f r0.35",
+     "radius": 0.01,
+     "turn": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "size": [
+      1.7,
+      0.2,
+      0.03
+     ],
+     "at": [
+      0,
+      1.07,
+      0
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      0.06,
+      1.04,
+      0.4
+     ],
+     "at": [
+      -0.7,
+      0,
+      0
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      0.06,
+      1.04,
+      0.4
+     ],
+     "at": [
+      0.7,
+      0,
+      0
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      1.4,
+      0.05,
+      0.1
+     ],
+     "at": [
+      0,
+      0.3,
+      0
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      1.7,
+      1.06,
+      0.5
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "none"
+    }
+   ]
+  },
+  "waiting_stamps": {
+   "merge": true,
+   "script": "res://game/props/waiting/stamps.gd",
+   "boxes": [
+    {
+     "size": [
+      1.5,
+      0.035,
+      0.75
+     ],
+     "at": [
+      0,
+      0.925,
+      0
+     ],
+     "material": "#cdbf9f r0.35",
+     "radius": 0.012
+    },
+    {
+     "size": [
+      0.035,
+      0.925,
+      0.035
+     ],
+     "at": [
+      -0.69,
+      0,
+      -0.315
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.925,
+      0.035
+     ],
+     "at": [
+      -0.69,
+      0,
+      0.315
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.925,
+      0.035
+     ],
+     "at": [
+      0.69,
+      0,
+      -0.315
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.925,
+      0.035
+     ],
+     "at": [
+      0.69,
+      0,
+      0.315
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      1.45,
+      0.92,
+      0.7
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "none"
+    },
+    {
+     "size": [
+      1.44,
+      0.06,
+      0.02
+     ],
+     "at": [
+      0,
+      0.96,
+      -0.35
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_phone": {
+   "merge": true,
+   "script": "res://game/props/waiting/phone.gd",
+   "boxes": [
+    {
+     "size": [
+      0.5,
+      0.75,
+      0.02
+     ],
+     "at": [
+      0,
+      0,
+      0.01
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      0.03,
+      0.75,
+      0.3
+     ],
+     "at": [
+      -0.26,
+      0,
+      0.15
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      0.03,
+      0.75,
+      0.3
+     ],
+     "at": [
+      0.26,
+      0,
+      0.15
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      0.23,
+      0.3,
+      0.075
+     ],
+     "at": [
+      0,
+      0.3,
+      0.055
+     ],
+     "material": "#c2b48f r0.35",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.5,
+      0.03,
+      0.24
+     ],
+     "at": [
+      0,
+      0.06,
+      0.13
+     ],
+     "material": "#cdbf9f r0.35",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_television": {
+   "merge": true,
+   "script": "res://game/props/waiting/television.gd",
+   "boxes": [
+    {
+     "size": [
+      0.05,
+      0.35,
+      0.05
+     ],
+     "at": [
+      0,
+      0.5,
+      0.08
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.5,
+      0.03,
+      0.4
+     ],
+     "at": [
+      0,
+      -0.02,
+      0.27
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.3
+     ],
+     "at": [
+      0,
+      0.72,
+      0.18
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      0.75,
+      0.03
+     ],
+     "at": [
+      0,
+      -0.02,
+      0.09
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.72,
+      0.54,
+      0.4
+     ],
+     "at": [
+      0,
+      0.01,
+      0.3
+     ],
+     "material": "waiting_laminate",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.52,
+      0.42,
+      0.02
+     ],
+     "at": [
+      -0.08,
+      0.07,
+      0.5
+     ],
+     "material": "#1c1916 r0.35",
+     "radius": 0.01,
+     "solid": false
+    },
+    {
+     "size": [
+      0.12,
+      0.42,
+      0.015
+     ],
+     "at": [
+      0.26,
+      0.07,
+      0.505
+     ],
+     "material": "#7d7768 r0.4 m0.5",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_beads": {
+   "merge": true,
+   "script": "res://game/props/waiting/beads.gd",
+   "boxes": [
+    {
+     "size": [
+      0.05,
+      0.4,
+      0.05
+     ],
+     "at": [
+      -0.38,
+      0,
+      -0.24
+     ],
+     "material": "#3c8482 r0.45",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.05,
+      0.4,
+      0.05
+     ],
+     "at": [
+      -0.38,
+      0,
+      0.24
+     ],
+     "material": "#3c8482 r0.45",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.05,
+      0.4,
+      0.05
+     ],
+     "at": [
+      0.38,
+      0,
+      -0.24
+     ],
+     "material": "#3c8482 r0.45",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.05,
+      0.4,
+      0.05
+     ],
+     "at": [
+      0.38,
+      0,
+      0.24
+     ],
+     "material": "#3c8482 r0.45",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.95,
+      0.05,
+      0.65
+     ],
+     "at": [
+      0,
+      0.4,
+      0
+     ],
+     "material": "#c69a5e r0.5",
+     "radius": 0.02
+    },
+    {
+     "size": [
+      0.9,
+      0.4,
+      0.6
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "none"
+    }
+   ]
+  },
+  "waiting_small_chair": {
+   "merge": true,
+   "seats": [
+    {
+     "at": [
+      0,
+      0.3,
+      0.02
+     ],
+     "size": [
+      0.34,
+      0.62,
+      0.36
+     ]
+    }
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.3,
+      0.03,
+      0.28
+     ],
+     "at": [
+      0,
+      0.27,
+      0
+     ],
+     "material": "#c9743a r0.45",
+     "radius": 0.012
+    },
+    {
+     "size": [
+      0.3,
+      0.2,
+      0.025
+     ],
+     "at": [
+      0,
+      0.36,
+      -0.14
+     ],
+     "material": "#c9743a r0.45",
+     "radius": 0.012,
+     "turn": [
+      -6,
+      0,
+      0
+     ],
+     "solid": false
+    },
+    {
+     "size": [
+      0.022,
+      0.27,
+      0.022
+     ],
+     "at": [
+      -0.12,
+      0,
+      -0.11
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.022,
+      0.27,
+      0.022
+     ],
+     "at": [
+      -0.12,
+      0,
+      0.11
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.022,
+      0.27,
+      0.022
+     ],
+     "at": [
+      0.12,
+      0,
+      -0.11
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.022,
+      0.27,
+      0.022
+     ],
+     "at": [
+      0.12,
+      0,
+      0.11
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.02,
+      0.2,
+      0.02
+     ],
+     "at": [
+      -0.12,
+      0.28,
+      -0.13
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.02,
+      0.2,
+      0.02
+     ],
+     "at": [
+      0.12,
+      0.28,
+      -0.13
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_low_table": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      1.1,
+      0.035,
+      0.6
+     ],
+     "at": [
+      0,
+      0.385,
+      0
+     ],
+     "material": "waiting_laminate",
+     "radius": 0.012
+    },
+    {
+     "size": [
+      0.035,
+      0.385,
+      0.035
+     ],
+     "at": [
+      -0.49,
+      0,
+      -0.24
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.385,
+      0.035
+     ],
+     "at": [
+      -0.49,
+      0,
+      0.24
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.385,
+      0.035
+     ],
+     "at": [
+      0.49,
+      0,
+      -0.24
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.385,
+      0.035
+     ],
+     "at": [
+      0.49,
+      0,
+      0.24
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      1.05,
+      0.38,
+      0.55
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "none"
+    }
+   ]
+  },
+  "waiting_urn": {
+   "merge": true,
+   "script": "res://game/props/waiting/urn.gd",
+   "boxes": [
+    {
+     "size": [
+      1.2,
+      0.035,
+      0.55
+     ],
+     "at": [
+      0,
+      0.765,
+      0
+     ],
+     "material": "#cdbf9f r0.35",
+     "radius": 0.012
+    },
+    {
+     "size": [
+      0.035,
+      0.765,
+      0.035
+     ],
+     "at": [
+      -0.54,
+      0,
+      -0.215
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.765,
+      0.035
+     ],
+     "at": [
+      -0.54,
+      0,
+      0.215
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.765,
+      0.035
+     ],
+     "at": [
+      0.54,
+      0,
+      -0.215
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.765,
+      0.035
+     ],
+     "at": [
+      0.54,
+      0,
+      0.215
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      1.15,
+      0.76,
+      0.5
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "none"
+    },
+    {
+     "size": [
+      0.28,
+      0.53,
+      0.28
+     ],
+     "at": [
+      -0.2,
+      0.8,
+      -0.05
+     ],
+     "material": "#b5b0a4 r0.25 m0.9",
+     "solid": false,
+     "shape": "lathe",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0.13,
+       0
+      ],
+      [
+       0.14,
+       0.02
+      ],
+      [
+       0.14,
+       0.42
+      ],
+      [
+       0.12,
+       0.45
+      ],
+      [
+       0.05,
+       0.49
+      ],
+      [
+       0.02,
+       0.5
+      ],
+      [
+       0.02,
+       0.53
+      ],
+      [
+       0,
+       0.53
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.05,
+      0.03,
+      0.09
+     ],
+     "at": [
+      -0.2,
+      0.87,
+      0.12
+     ],
+     "material": "#2a2520 r0.4",
+     "solid": false
+    },
+    {
+     "size": [
+      0.2,
+      0.012,
+      0.14
+     ],
+     "at": [
+      -0.2,
+      0.8,
+      0.17
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_radiator": {
+   "merge": true,
+   "script": "res://game/props/waiting/radiator.gd",
+   "boxes": [
+    {
+     "size": [
+      0.05,
+      0.62,
+      0.14
+     ],
+     "at": [
+      -0.54,
+      0.1,
+      0.12
+     ],
+     "material": "#cfc5ad r0.45",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      0.62,
+      0.14
+     ],
+     "at": [
+      -0.45,
+      0.1,
+      0.12
+     ],
+     "material": "#cfc5ad r0.45",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      0.62,
+      0.14
+     ],
+     "at": [
+      -0.36,
+      0.1,
+      0.12
+     ],
+     "material": "#cfc5ad r0.45",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      0.62,
+      0.14
+     ],
+     "at": [
+      -0.27,
+      0.1,
+      0.12
+     ],
+     "material": "#cfc5ad r0.45",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      0.62,
+      0.14
+     ],
+     "at": [
+      -0.18,
+      0.1,
+      0.12
+     ],
+     "material": "#cfc5ad r0.45",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      0.62,
+      0.14
+     ],
+     "at": [
+      -0.09,
+      0.1,
+      0.12
+     ],
+     "material": "#cfc5ad r0.45",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      0.62,
+      0.14
+     ],
+     "at": [
+      0,
+      0.1,
+      0.12
+     ],
+     "material": "#cfc5ad r0.45",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      0.62,
+      0.14
+     ],
+     "at": [
+      0.09,
+      0.1,
+      0.12
+     ],
+     "material": "#cfc5ad r0.45",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      0.62,
+      0.14
+     ],
+     "at": [
+      0.18,
+      0.1,
+      0.12
+     ],
+     "material": "#cfc5ad r0.45",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      0.62,
+      0.14
+     ],
+     "at": [
+      0.27,
+      0.1,
+      0.12
+     ],
+     "material": "#cfc5ad r0.45",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      0.62,
+      0.14
+     ],
+     "at": [
+      0.36,
+      0.1,
+      0.12
+     ],
+     "material": "#cfc5ad r0.45",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      0.62,
+      0.14
+     ],
+     "at": [
+      0.45,
+      0.1,
+      0.12
+     ],
+     "material": "#cfc5ad r0.45",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.05,
+      0.62,
+      0.14
+     ],
+     "at": [
+      0.54,
+      0.1,
+      0.12
+     ],
+     "material": "#cfc5ad r0.45",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      1.14,
+      0.04,
+      0.04
+     ],
+     "at": [
+      0,
+      0.62,
+      0.12
+     ],
+     "material": "#cfc5ad r0.45",
+     "solid": false
+    },
+    {
+     "size": [
+      1.14,
+      0.04,
+      0.04
+     ],
+     "at": [
+      0,
+      0.14,
+      0.12
+     ],
+     "material": "#cfc5ad r0.45",
+     "solid": false
+    },
+    {
+     "size": [
+      0.04,
+      0.16,
+      0.04
+     ],
+     "at": [
+      0.62,
+      0,
+      0.12
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.1,
+      0.04,
+      0.04
+     ],
+     "at": [
+      0.6,
+      0.15,
+      0.12
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      1.2,
+      0.72,
+      0.2
+     ],
+     "at": [
+      0,
+      0,
+      0.12
+     ],
+     "material": "none"
+    }
+   ]
+  },
+  "waiting_suggestions": {
+   "script": "res://game/props/waiting/suggestions.gd",
+   "boxes": [
+    {
+     "size": [
+      0.32,
+      0.3,
+      0.16
+     ],
+     "at": [
+      0,
+      0,
+      0.08
+     ],
+     "material": "waiting_laminate",
+     "radius": 0.008,
+     "solid": false
+    },
+    {
+     "size": [
+      0.2,
+      0.012,
+      0.03
+     ],
+     "at": [
+      0,
+      0.297,
+      0.1
+     ],
+     "material": "#17130f r0.9",
+     "solid": false
+    },
+    {
+     "size": [
+      0.62,
+      0.46,
+      0.015
+     ],
+     "at": [
+      0,
+      0.42,
+      0.008
+     ],
+     "material": "#a5794a r0.95",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_board": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      1.9,
+      1.05,
+      0.03
+     ],
+     "at": [
+      0,
+      0,
+      0.015
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      1.8,
+      0.95,
+      0.01
+     ],
+     "at": [
+      0,
+      0.05,
+      0.031
+     ],
+     "material": "#a5794a r0.95",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_camera": {
+   "merge": true,
+   "script": "res://game/props/waiting/camera.gd",
+   "boxes": [
+    {
+     "size": [
+      0.4,
+      1.3,
+      0.4
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#8d8878 r0.3 m0.85",
+     "solid": false,
+     "shape": "lathe",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0.2,
+       0
+      ],
+      [
+       0.2,
+       0.02
+      ],
+      [
+       0.04,
+       0.05
+      ],
+      [
+       0.03,
+       0.07
+      ],
+      [
+       0.03,
+       1.3
+      ],
+      [
+       0,
+       1.3
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.3,
+      0.24,
+      0.3
+     ],
+     "at": [
+      0,
+      1.3,
+      0
+     ],
+     "material": "#7c7f6c r0.45",
+     "radius": 0.02,
+     "solid": false
+    },
+    {
+     "size": [
+      0.11,
+      0.09,
+      0.11
+     ],
+     "at": [
+      0,
+      1.38,
+      0.17
+     ],
+     "material": "#1c1916 r0.35",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.08,
+      0.01,
+      0.08
+     ],
+     "at": [
+      0,
+      1.42,
+      0.218
+     ],
+     "material": "#26324a r0.08 m0.4",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.24,
+      0.12,
+      0.05
+     ],
+     "at": [
+      0,
+      1.56,
+      0.08
+     ],
+     "material": "#f2ecd8 r0.3 g0.2",
+     "radius": 0.01,
+     "solid": false
+    },
+    {
+     "size": [
+      0.36,
+      1.6,
+      0.36
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "none"
+    }
+   ]
+  },
+  "waiting_backdrop": {
+   "script": "res://game/props/waiting/backdrop.gd",
+   "boxes": [
+    {
+     "size": [
+      2.2,
+      2.35,
+      0.02
+     ],
+     "at": [
+      0,
+      0.1,
+      0.01
+     ],
+     "material": "#93aeb0 r0.95",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_eyes": {
+   "merge": true,
+   "script": "res://game/props/waiting/eyes.gd",
+   "boxes": [
+    {
+     "size": [
+      0.9,
+      0.035,
+      0.6
+     ],
+     "at": [
+      0,
+      0.825,
+      0
+     ],
+     "material": "#cdbf9f r0.35",
+     "radius": 0.012
+    },
+    {
+     "size": [
+      0.035,
+      0.825,
+      0.035
+     ],
+     "at": [
+      -0.39,
+      0,
+      -0.24
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.825,
+      0.035
+     ],
+     "at": [
+      -0.39,
+      0,
+      0.24
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.825,
+      0.035
+     ],
+     "at": [
+      0.39,
+      0,
+      -0.24
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.825,
+      0.035
+     ],
+     "at": [
+      0.39,
+      0,
+      0.24
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.85,
+      0.82,
+      0.55
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "none"
+    },
+    {
+     "size": [
+      0.16,
+      0.3,
+      0.2
+     ],
+     "at": [
+      0,
+      0.86,
+      0.02
+     ],
+     "material": "#7c7f6c r0.4",
+     "radius": 0.03,
+     "solid": false
+    },
+    {
+     "size": [
+      0.34,
+      0.16,
+      0.24
+     ],
+     "at": [
+      0,
+      1.14,
+      0.02
+     ],
+     "material": "#7c7f6c r0.4",
+     "radius": 0.05,
+     "solid": false
+    },
+    {
+     "size": [
+      0.055,
+      0.05,
+      0.055
+     ],
+     "at": [
+      -0.05,
+      1.19,
+      0.15
+     ],
+     "material": "#1c1916 r0.3",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.055,
+      0.05,
+      0.055
+     ],
+     "at": [
+      0.05,
+      1.19,
+      0.15
+     ],
+     "material": "#1c1916 r0.3",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    }
+   ]
+  },
+  "waiting_console": {
+   "merge": true,
+   "script": "res://game/props/waiting/console.gd",
+   "boxes": [
+    {
+     "size": [
+      1.6,
+      0.035,
+      0.7
+     ],
+     "at": [
+      0,
+      0.705,
+      0
+     ],
+     "material": "#b9aa88 r0.45",
+     "radius": 0.012
+    },
+    {
+     "size": [
+      0.035,
+      0.705,
+      0.035
+     ],
+     "at": [
+      -0.74,
+      0,
+      -0.29
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.705,
+      0.035
+     ],
+     "at": [
+      -0.74,
+      0,
+      0.29
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.705,
+      0.035
+     ],
+     "at": [
+      0.74,
+      0,
+      -0.29
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.705,
+      0.035
+     ],
+     "at": [
+      0.74,
+      0,
+      0.29
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      1.55,
+      0.7,
+      0.65
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "none"
+    },
+    {
+     "size": [
+      0.62,
+      0.05,
+      0.36
+     ],
+     "at": [
+      0,
+      0.74,
+      0.02
+     ],
+     "material": "#7c7f6c r0.45",
+     "radius": 0.015,
+     "solid": false
+    },
+    {
+     "size": [
+      0.62,
+      0.13,
+      0.05
+     ],
+     "at": [
+      0,
+      0.77,
+      -0.16
+     ],
+     "material": "#7c7f6c r0.45",
+     "radius": 0.015,
+     "solid": false
+    }
+   ]
+  },
+  "waiting_rolodex": {
+   "merge": true,
+   "script": "res://game/props/waiting/rolodex.gd",
+   "boxes": [
+    {
+     "size": [
+      0.17,
+      0.02,
+      0.14
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#2a2520 r0.4",
+     "radius": 0.008,
+     "solid": false
+    },
+    {
+     "size": [
+      0.012,
+      0.09,
+      0.03
+     ],
+     "at": [
+      -0.075,
+      0.015,
+      0
+     ],
+     "material": "#2a2520 r0.4",
+     "solid": false
+    },
+    {
+     "size": [
+      0.012,
+      0.09,
+      0.03
+     ],
+     "at": [
+      0.075,
+      0.015,
+      0
+     ],
+     "material": "#2a2520 r0.4",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.02,
+      0.035
+     ],
+     "at": [
+      -0.095,
+      0.08,
+      0
+     ],
+     "material": "#2a2520 r0.4",
+     "turn": [
+      0,
+      0,
+      90
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.035,
+      0.02,
+      0.035
+     ],
+     "at": [
+      0.095,
+      0.08,
+      0
+     ],
+     "material": "#2a2520 r0.4",
+     "turn": [
+      0,
+      0,
+      90
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    }
+   ]
+  },
+  "waiting_personnel": {
+   "script": "res://game/props/waiting/personnel.gd",
+   "boxes": [
+    {
+     "size": [
+      1.5,
+      1.15,
+      0.025
+     ],
+     "at": [
+      0,
+      0,
+      0.012
+     ],
+     "material": "waiting_laminate",
+     "solid": false
+    },
+    {
+     "size": [
+      1.4,
+      1.03,
+      0.01
+     ],
+     "at": [
+      0,
+      0.06,
+      0.028
+     ],
+     "material": "#2a2520 r0.9",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_drawers": {
+   "script": "res://game/props/waiting/drawers.gd",
+   "boxes": [
+    {
+     "size": [
+      1.22,
+      2.3,
+      0.4
+     ],
+     "at": [
+      0,
+      0,
+      0.2
+     ],
+     "material": "#7a5636 r0.5"
+    },
+    {
+     "size": [
+      1.24,
+      0.08,
+      0.42
+     ],
+     "at": [
+      0,
+      0,
+      0.2
+     ],
+     "material": "#3b3026 r0.6",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_files": {
+   "script": "res://game/props/waiting/files.gd",
+   "boxes": [
+    {
+     "size": [
+      0.46,
+      1.34,
+      0.6
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#7c7f6c r0.5",
+     "radius": 0.008
+    }
+   ]
+  },
+  "waiting_desk": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      1.5,
+      0.035,
+      0.75
+     ],
+     "at": [
+      0,
+      0.715,
+      0
+     ],
+     "material": "#b9aa88 r0.45",
+     "radius": 0.012
+    },
+    {
+     "size": [
+      0.035,
+      0.715,
+      0.035
+     ],
+     "at": [
+      -0.69,
+      0,
+      -0.315
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.715,
+      0.035
+     ],
+     "at": [
+      -0.69,
+      0,
+      0.315
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.715,
+      0.035
+     ],
+     "at": [
+      0.69,
+      0,
+      -0.315
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      0.715,
+      0.035
+     ],
+     "at": [
+      0.69,
+      0,
+      0.315
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      1.45,
+      0.71,
+      0.7
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "none"
+    },
+    {
+     "size": [
+      0.4,
+      0.6,
+      0.6
+     ],
+     "at": [
+      0.5,
+      0.12,
+      0
+     ],
+     "material": "#7c7f6c r0.5",
+     "radius": 0.008,
+     "solid": false
+    }
+   ]
+  },
+  "waiting_trays": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      0.26,
+      0.012,
+      0.34
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.26,
+      0.012,
+      0.34
+     ],
+     "at": [
+      0,
+      0.09,
+      0
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.008,
+      0.12,
+      0.008
+     ],
+     "at": [
+      -0.126,
+      0,
+      -0.16
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.008,
+      0.12,
+      0.008
+     ],
+     "at": [
+      -0.126,
+      0,
+      0.16
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.008,
+      0.12,
+      0.008
+     ],
+     "at": [
+      0.126,
+      0,
+      -0.16
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.008,
+      0.12,
+      0.008
+     ],
+     "at": [
+      0.126,
+      0,
+      0.16
+     ],
+     "material": "#5b574f r0.45 m0.6",
+     "solid": false
+    },
+    {
+     "size": [
+      0.21,
+      0.05,
+      0.29
+     ],
+     "at": [
+      0,
+      0.012,
+      0
+     ],
+     "material": "#e4dac2 r0.9",
+     "solid": false
+    },
+    {
+     "size": [
+      0.21,
+      0.012,
+      0.29
+     ],
+     "at": [
+      0.006,
+      0.102,
+      0.008
+     ],
+     "material": "#d9c79c r0.9",
+     "turn": [
+      0,
+      3,
+      0
+     ],
+     "solid": false
+    },
+    {
+     "size": [
+      0.21,
+      0.006,
+      0.29
+     ],
+     "at": [
+      -0.004,
+      0.114,
+      0
+     ],
+     "material": "#ece4cf r0.9",
+     "turn": [
+      0,
+      -2,
+      0
+     ],
+     "solid": false
+    }
+   ]
+  },
+  "waiting_pencils": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      0.075,
+      0.1,
+      0.075
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#7a4a30 r0.4",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.066,
+      0.002,
+      0.066
+     ],
+     "at": [
+      0,
+      0.0995,
+      0
+     ],
+     "material": "#1c1510 r0.9",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.007,
+      0.17,
+      0.007
+     ],
+     "at": [
+      0.01,
+      0.02,
+      0.012
+     ],
+     "material": "#d29a2f r0.5",
+     "turn": [
+      8,
+      0,
+      -7
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.007,
+      0.17,
+      0.007
+     ],
+     "at": [
+      -0.014,
+      0.02,
+      0
+     ],
+     "material": "#2f5250 r0.5",
+     "turn": [
+      -5,
+      0,
+      9
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.007,
+      0.17,
+      0.007
+     ],
+     "at": [
+      0,
+      0.02,
+      -0.014
+     ],
+     "material": "#a8362b r0.5",
+     "turn": [
+      -9,
+      0,
+      -3
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    }
+   ]
+  },
+  "waiting_record": {
+   "script": "res://game/props/waiting/record.gd",
+   "boxes": []
+  },
+  "waiting_lamp": {
+   "script": "res://game/props/waiting/lamp.gd",
+   "boxes": [
+    {
+     "size": [
+      0.16,
+      0.32,
+      0.16
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#8d8878 r0.3 m0.85",
+     "solid": false,
+     "shape": "lathe",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0.08,
+       0
+      ],
+      [
+       0.08,
+       0.015
+      ],
+      [
+       0.012,
+       0.03
+      ],
+      [
+       0.009,
+       0.05
+      ],
+      [
+       0.009,
+       0.32
+      ],
+      [
+       0,
+       0.32
+      ]
+     ]
+    }
+   ]
+  },
+  "waiting_shelves": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      2.6,
+      0.025,
+      0.45
+     ],
+     "at": [
+      0,
+      0.12,
+      0
+     ],
+     "material": "#7c7f6c r0.5"
+    },
+    {
+     "size": [
+      2.6,
+      0.025,
+      0.45
+     ],
+     "at": [
+      0,
+      0.58,
+      0
+     ],
+     "material": "#7c7f6c r0.5"
+    },
+    {
+     "size": [
+      2.6,
+      0.025,
+      0.45
+     ],
+     "at": [
+      0,
+      1.04,
+      0
+     ],
+     "material": "#7c7f6c r0.5"
+    },
+    {
+     "size": [
+      2.6,
+      0.025,
+      0.45
+     ],
+     "at": [
+      0,
+      1.5,
+      0
+     ],
+     "material": "#7c7f6c r0.5"
+    },
+    {
+     "size": [
+      2.6,
+      0.025,
+      0.45
+     ],
+     "at": [
+      0,
+      1.96,
+      0
+     ],
+     "material": "#7c7f6c r0.5"
+    },
+    {
+     "size": [
+      0.035,
+      2,
+      0.035
+     ],
+     "at": [
+      -1.3,
+      0,
+      -0.205
+     ],
+     "material": "#7c7f6c r0.5",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      2,
+      0.035
+     ],
+     "at": [
+      -1.3,
+      0,
+      0.205
+     ],
+     "material": "#7c7f6c r0.5",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      2,
+      0.035
+     ],
+     "at": [
+      1.3,
+      0,
+      -0.205
+     ],
+     "material": "#7c7f6c r0.5",
+     "solid": false
+    },
+    {
+     "size": [
+      0.035,
+      2,
+      0.035
+     ],
+     "at": [
+      1.3,
+      0,
+      0.205
+     ],
+     "material": "#7c7f6c r0.5",
+     "solid": false
+    },
+    {
+     "size": [
+      2.6,
+      1.88,
+      0.01
+     ],
+     "at": [
+      0,
+      0.12,
+      -0.225
+     ],
+     "material": "#8a8878 r0.6",
+     "solid": false
+    }
+   ]
+  },
+  "waiting_lost": {
+   "script": "res://game/props/waiting/lost.gd",
+   "boxes": []
+  },
+  "waiting_hum": {
+   "script": "res://game/props/waiting/hum.gd",
+   "boxes": []
+  },
+  "waiting_corridor": {
+   "script": "res://game/props/waiting/corridor.gd",
+   "boxes": []
+  },
+  "waiting_belt": {
+   "script": "res://game/props/waiting/rope.gd",
+   "boxes": []
+  },
+  "waiting_magazine_interval": {
+   "scene": "res://game/stations/magazine_waiting_interval.tscn"
+  },
+  "waiting_magazine_lane": {
+   "scene": "res://game/stations/magazine_waiting_lane.tscn"
+  }
+ }
+}

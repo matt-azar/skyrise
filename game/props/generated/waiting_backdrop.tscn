@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/waiting/backdrop.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_d1400064fe"]
+resource_name = "#93aeb0 r0.95"
+albedo_color = Color(0.5764706, 0.68235296, 0.6901961, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(26, 74)
+material = SubResource("paint_d1400064fe")
+add_uv2 = true
+size = Vector3(2.2, 2.35, 0.02)
+
+[node name="WaitingBackdrop" type="StaticBody3D" unique_id=2022611949]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.275, 0.01)
+mesh = SubResource("box_1")

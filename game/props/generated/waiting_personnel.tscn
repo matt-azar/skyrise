@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/waiting_laminate.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/waiting/personnel.gd" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(19, 44)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1.5, 1.15, 0.024999999)
+
+[sub_resource type="StandardMaterial3D" id="paint_5bc77ed65f"]
+resource_name = "#2a2520 r0.9"
+albedo_color = Color(0.16470589, 0.14509805, 0.1254902, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(18, 40)
+material = SubResource("paint_5bc77ed65f")
+add_uv2 = true
+size = Vector3(1.4, 1.03, 0.01)
+
+[node name="WaitingPersonnel" type="StaticBody3D" unique_id=810501693]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.575, 0.012)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.575, 0.028)
+mesh = SubResource("box_2")
