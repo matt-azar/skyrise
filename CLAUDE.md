@@ -10,8 +10,10 @@ Step-by-step instructions for common jobs are skills in `.claude/skills/`: `clou
 - Matt plays and approves each milestone before the next one starts.
 - The target is dellpc: GTX 1660 Ti (6 GB, no ray tracing hardware), Core i7-9750H. High must hold 60 fps at 1080p.
 - Story can add things. It must never block a floor, an elevator stop or an activity.
-- All brands, games and posters are invented.
+- Posters are real vintage ones wherever a public domain one fits (Matt asked for this). `tools/assets/vintage_posters.py` fetches them and puts them into the floors' pictures; run it again after any tool that redraws one of those pictures. A poster is invented only when it belongs to a floor's own story. Other brands and games are invented.
 - Player text uses American English and stays short.
+- Writing in the game is direct and minimalist, in full sentences. Matt's words: "Avoid the constant sentence fragments that aim to mimic a "casual" writing/conversation style. Make all writing direct and minimalist. Let the intrigue come from the situation, not the writing. "Show dont tell"". This covers everything read or heard: documents, voices, signs, prompts, mail and magazines.
+- Eeriness is subtle. Matt's words: "in general I want the eeriness to be subtle. A lot of it is very heavy-handed and obvious."
 
 ## Dev notes
 
@@ -33,8 +35,9 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - Never edit `generated.tscn` or anything in `game/props/generated/`. Hand edits go in `floors/<id>/floor.tscn`, which the generator creates once and never writes again.
 - Ids become node names. Hand edits and saves refer to them, so renaming one breaks both.
 - To replace a grey-box prop with a finished model, give its entry in `data/props.json` a `scene`.
-- After changing a floor or `data/props.json`, run `scripts/bake FLOOR` for each floor affected and commit `lit.tscn`, `light.lmbake`, `light.exr` and `light.exr.import`. Until then the game warns and shows that floor without baked light. Changing only a material's color doesn't trigger the warning, but the bounced light will be out of date.
-- Baked light stays in the public repository for good, so bake a floor once its data is finished. A floor whose `light.exr` is over about 40 MB should set `"light_detail"` below 1. Where baking leaves black corners on a dark floor, `"faint_light"` in its data adds a little light everywhere.
+- After changing a floor or `data/props.json`, run `scripts/bake FLOOR` for each floor affected and commit `lit.tscn`, `light.lmbake` and `light.res`. If a `light.exr` is left over, run `scripts/pack_light`. Until then the game warns and shows that floor without baked light. Changing only a material's color doesn't trigger the warning, but the bounced light will be out of date.
+- Baked light stays in the public repository for good, so bake a floor once its data is finished. A floor whose `light.res` is over about 15 MB should set `"light_detail"` below 1. Where baking leaves black corners on a dark floor, `"faint_light"` in its data adds a little light everywhere.
+- Two boxes of a prop whose surfaces lie in the same plane flicker. Before baking a floor, run `python3 tools/floors/apart.py FLOOR --check`. Without `--check` it moves them a little apart in the JSON. Where a Python layout writes the props, pass `apart=True` to `wprops` instead.
 - Prop shapes in `data/props.json` can be boxes, cylinders or rounded boxes. Give a prop with many small parts `"merge": true` so it draws as one mesh, and `"lods": true` too if its shapes are round or fine, which adds plainer versions for far away. Props made from downloaded models are small scenes in `game/props/`.
 - A floor with many props of its own keeps them in `data/props/<floor>.json`, in the same format as `data/props.json`.
 - Other shapes are `lathe` (spun outline), `sphere`, `tube` (bar along a path) and `prism` (cut-out outline). A lathe is drawn from one side only: its outline must run upward on the outside, or the shape is inside out. A material can also be plain paint written in place, such as `"#a03020 r0.3 m1 g2"`: roughness, metal and glow.
@@ -70,6 +73,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 ## Elevator
 
 - `game/core/elevator.gd` is the ride and the cab. `ElevatorPanel` makes a button for every stop, a keypad and typed floor numbers. `ElevatorDirectory` draws the tower. All follow `data/building.json`, so a new stop needs nothing else. A floor is listed by its first stop's name, or by its entry under `directory`.
+- The player only learns a level's name by going there. Anything that shows the name of a stop takes it from `Visited` (`name_of`, `title_of` or `line_of`), never from `stop.name`. `Visited.whenever(node, show)` calls again when a level is entered. `tests/test_visited.gd` looks for names given away.
 - Number keys choose a floor while standing in the cab, unless `Captions` is offering numbered answers.
 
 ## City
@@ -77,6 +81,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `tools/city/fetch.py` downloads building outlines and streets from NYC Open Data into `data/city/`. `scripts/city` turns them into `game/city/generated/blocks.scn`. Both are committed, so neither is needed to play.
 - The city is on render layer 2, and its sky light only reaches that layer.
 - Run `tools/assets/compress.py FOLDER` on new pictures. Godot imports them uncompressed, which takes four to eight times the memory.
+- Then run `tools/assets/sizes.py`, which limits textures sharper than anyone can see: 512 dots a meter on surfaces, 1024 on models. It keeps the files whole, and leaves signs and pictures alone. Before fetching a texture, look in `docs/assets.csv` for its source: if another floor has it, use that copy in your material.
 - `tools/assets/fetch.py` downloads the textures, models and sounds listed in `docs/assets.csv`.
 
 ## Code
@@ -89,6 +94,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `game/props/` has parts for any floor: `hinged.gd` (cupboards, fridges, ovens), `tap.gd` and `waste_bin.gd`.
 - `Hands` items with `data["water"]` can be filled at a tap.
 - Floors come in one prop at a time while the elevator moves. In `_ready`, don't look for props beside you; use `FloorManager.when_complete(action)`. A long `_ready` calls `await FloorManager.breathe(self)` between its parts, or does work that needs no scene tree in `prepare()`, which runs on the reading thread. Where the player walks from one floor to another, give `load_floor` its `underfoot`: it swaps what the player is shut in within one frame and brings the rest in behind it, so nothing may open or be seen through until `is_complete`.
+- On Medium and Low, `LampLight` (`game/core/lamp_light.gd`) lights whatever the bake left out from a grid, and the floor's baked lamps aren't drawn. If a script switches or dims lamps from the floor's data, add the floor to its `SWITCHED`. Make big loose things in patches of a few meters: one longer than `lamps_from` in `Settings.GRAPHICS` keeps every lamp near it.
 - Set a material up fully before giving it to a mesh, and read meshes with `Shapes.arrays_of()` or `Shapes.loose()`. Asking the card, or compiling a shader twice, holds up a frame. `scripts/bench --rides 22` measures the longest frame of a ride; run `scripts/bench --loads` when props load new things. Keep shaders in `.gdshader` files, as code inside a script can't be made ready ahead.
 - Close the game with `Game.quit()`, never `get_tree().quit()`. Godot can wait forever if shaders or files are still queued, so `quit` lets that work run out first.
 - `Lettering` names the fonts in `art/fonts/`. Use them for signs, not for the game's own interface.
@@ -173,7 +179,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - The projector's lens, the screen and the balcony rail are lined up so the beam clears the rail. People standing in it throw a shadow (`Theater.shade`).
 - Render layer 6 (`Theater.ONLY_ON_FILM`) is seen by the camera behind the screen and never by the player.
 - A new noise for the foley room is a `foley_maker` with a sound from `art/sounds/`. Whatever is recorded there plays with The Haunted House.
-- For another poster, add its words to `data/theater/posters.json` and a function of the same name to `poster_art.gd`, then hang a `poster_case` with that `film`. Lobby cards, portraits, photographs, display cases and the clock are the `decor_*` props. `tools/theater/decor.py` makes their pictures.
+- For another poster, add it to `tools/assets/vintage_posters.json` and to the films in `vintage_posters.py`, run that, add its caption to `data/theater/posters.json`, then hang a `poster_case` with that `film`. Lobby cards, portraits, photographs, display cases and the clock are the `decor_*` props. `tools/theater/decor.py` makes their pictures.
 - `tools/theater/sounds.py`, `patterns.py` and `flipbooks.py` make the theater's sounds, wallpaper, carpet and flip books.
 
 ## Bowling
@@ -270,6 +276,13 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `python3 tools/floors/julius_caesar.py` puts the floor together from `tools/floors/rome_<area>.py`, one file for each area. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/rome/`.
 - `Rome.of(node)` holds `memory`, `tell` and `news`, the storm and `when_unseen`. `Rome.play(self, "3.2")` marks a scene as played, and `Rome.speeches("3.2")` gives its words.
 - The painted sky and horizon are shaders, `rome_sky` and `rome_horizon`. Veiled statues are draped by `tools/rome/statues.py`.
+
+## 1957 diner and drive-in
+
+- Level 57, floor `diner`. Read `docs/diner.md` before changing it: it has the look, the plan and who tells what.
+- `python3 tools/floors/diner.py` puts the floor together from `tools/floors/diner_<area>.py`: `shell`, `show` (films and booth), `cars`, `hop` (carhops and snack bar), `grill`, `counter`, `juke`, `signs` and `yard` (with the office and store room). Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/diner/` and start with their area.
+- `Diner.of(node)` holds `memory`, `news`, orders and tips. Food is a `DinerDish`, drawn from its `data`. The menu is `data/diner/menu.json`; after changing it run `tools/diner/counter_art.py` and `signs_art.py`, which draw it.
+- `tools/diner/films.py` cuts the films, `tools/diner/cars.py` builds the cars (models of the garage's `GarageCar`), and `tools/audio/diner_<area>.py` makes the sounds and records.
 
 ## Security cameras
 

@@ -14,7 +14,8 @@
 #   scripts/bench [FILE]    FILE defaults to out/bench.json
 #   scripts/bench --route=hotel [FILE]    Only the routes with that in their name
 #   scripts/bench --route=hotel --scripts Also lists the props whose scripts take longest
-#   scripts/bench --graphics=low  As that choice in the pause menu runs
+#   scripts/bench --graphics=low  As that choice in the pause menu runs. Add --lamps to draw the
+#                                  baked lamps as High does
 #   scripts/bench --parts=hotel [--graphics=low]  Stands at each point of a route and times
 #                                  the card with lamps, reflections, props and lighting
 #                                  switched off in turn, to find what a floor spends it on
@@ -71,7 +72,7 @@ if [[ "${1:-}" == --parts=* ]]; then
 	exit
 fi
 route=()
-while [[ "${1:-}" == --route=* || "${1:-}" == --graphics=* || "${1:-}" == --scripts ]]; do
+while [[ "${1:-}" == --route=* || "${1:-}" == --graphics=* || "${1:-}" == --scripts || "${1:-}" == --lamps ]]; do
 	route+=("$1")
 	shift
 done

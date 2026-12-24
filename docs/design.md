@@ -2,7 +2,7 @@
 
 ## The game
 
-You are alone in a huge Manhattan skyscraper. You ride the elevator, wander, and use what you find: log on to a computer, play an arcade cabinet, run a projector, play a piano. There is no combat, no enemy and no way to fail. Every floor is open from the start.
+You are alone in a huge Manhattan skyscraper. You ride the elevator, wander, and use what you find: log on to a computer, play an arcade cabinet, run a projector, play a piano. There is no combat, no enemy and no way to fail. Every floor is open from the start. The elevator, directories and maps give only a floor's number until the player has been there, and its name from then on.
 
 The mood is quiet and a little uneasy. A few windows are lit, the traffic signals still work, and there are no people and no wreckage. Sound carries the unease. Small oddities suggest something without explaining it. A backstory will be written later and is never required.
 
@@ -36,6 +36,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 24 | The basement (nine levels, B1 to B9) | Drive the parked cars, sort parcels and lost things with a forklift, start the building's generator, open a bank vault, live in a fallout shelter, run a subway train, and row through flooded tunnels to the oldest part |
 | 25 | Julius Caesar (four stories) | All eighteen scenes of the play: speak at the Forum, mend shoes, swim the Tiber, unmask a forger, sit in Caesar's chair, dream Calpurnia's dream, play a lute until the ghost comes, fight Philippi on a table. In the loft above, work the storm, turn the stars and run a toy theater |
 | 26 | Moby-Dick, The Pequod (four stories) | Row out of the tower after the whale for three days, climb to the masthead, light the try-works, hammer a harpoon, stop a leak, hear the sermon, sleep at the Spouter-Inn, read the whole novel, and walk the sea floor under the white whale |
+| 27 | 1957 diner and drive-in (level 57) | Cook on the griddle, make shakes, serve cars on roller skates, play and dance to the jukebox, watch real films of the 1950s from a parked convertible, run the projectors, time the satellite |
 | Later | Auditorium | Lighting desk, microphone, slides |
 
 ## Look
@@ -84,7 +85,7 @@ Each floor has one look, and new things on it keep to that.
 
 **Food court.** `data/food_court.json` lists the stalls, dishes, sodas and fortunes. A kiosk order goes to a `FoodShelf`, which sets the tray down while nobody is looking. Every dish is a `Held` tray built by `FoodCourt.build`. Table 57 clears itself, and the cake in the freezer belongs in the party room.
 
-**Greenhouse.** Levels 58 to 60 around one tree. `Garden` holds what its props share: visits, a growth clock (one visit or five minutes is worth 1) and the lamps, mist and night. `Flora` and `GreenhousePlants` build plants as single meshes from a seed. The pictures on the walls are in `data/greenhouse_pictures.json`, made by `tools/greenhouse/pictures.py`: CC0 botanical plates and invented seed posters. Nothing changes while the player looks at it.
+**Greenhouse.** Levels 58 to 60 around one tree. `Garden` holds what its props share: visits, a growth clock (one visit or five minutes is worth 1) and the lamps, mist and night. `Flora` and `GreenhousePlants` build plants as single meshes from a seed. The pictures on the walls are in `data/greenhouse_pictures.json`, made by `tools/greenhouse/pictures.py`: CC0 botanical plates and real seed and flower show posters. Nothing changes while the player looks at it.
 
 **1980s office.** Vesper Mutual (levels 26 and 27, floor `office80`) is an insurance company that everybody left at 5:06 PM on Friday, October 17, 1986. Its machines share paper: a sheet typed, printed, copied or taken from a file is one `OfficePaper`, so it can be copied, stamped, sent by tube, shredded or thrown. The card catalog leads to boxes in the archive, and the boxes to each other, ending in an aisle that isn't on the plan. A temp called Ivy runs through all of it and is never explained. The posters, wall calendar and desk photos are drawn by `tools/assets/office80_posters.py`; `Office80Poster` hangs any of them.
 
@@ -116,6 +117,8 @@ Each floor has one look, and new things on it keep to that.
 **The basement.** Nine levels below the street, in six floors that get older on the way down: a parking garage, a freight and lost property hall, machine halls, a bank with a fallout shelter built round its vault, a subway station that never opened, and flooded waterworks over the first foundations. The elevator stops at each, and two stairs join each section to the next, which are swapped while the player is in a closed stairwell. What happens in one reaches the others: `Basement` keeps the power that the machine halls make. The look, story and plan are in [basement.md](basement.md).
 
 **Julius Caesar.** Levels 31 to 34 hold the Rome of the play with nobody in it: the Forum, a street and the Tiber, then the houses and the Capitol, then Sardis and Philippi. The scenes go on in voices, in Shakespeare's exact words, and the player does what each one leaves to be done. `Rome` keeps the scenes played, the weather and the news between areas. The top level is the loft over a playhouse stage, where that weather is made by hand. Ivy was the Crowd, all of it. The look, plan and rules are in [julius_caesar.md](julius_caesar.md).
+
+**1957 diner and drive-in.** Level 57 is the Comet Diner and its movie lot on the night of October 4, 1957, under a painted sky. Turquoise, cream and cherry red, with neon outside and warm light inside. `Diner` passes orders between the cars, the grill, the fountain and the tables, and `DinerShow` runs the evening's films. docs/diner.md has the plan and the look.
 
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 

@@ -114,7 +114,8 @@ func _sign(stop: Dictionary, arrow: String, at: Vector3, turn: float) -> void:
 	var plate := pivot(at)
 	plate.rotation.y = turn
 	words("%s %s" % [arrow, stop.get("label", "")], 0.3, Vector3(0, 0.16, 0), Color("a23a2a"), "sign", plate)
-	words(String(stop.get("name", "")).to_upper(), 0.075, Vector3(0, -0.08, 0), Color("3a3d3c"), "sign", plate)
+	var title := words("", 0.075, Vector3(0, -0.08, 0), Color("3a3d3c"), "sign", plate)
+	Visited.whenever(plate, func() -> void: title.text = Visited.name_of(stop).to_upper() if not stop.is_empty() else "")
 
 
 func _front(y: float) -> void:

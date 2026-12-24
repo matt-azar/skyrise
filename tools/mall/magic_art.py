@@ -2,6 +2,8 @@
 """Paints the posters, boxes, cards and backdrops of the magic shop and the mall's grotto.
 
   tools/mall/magic_art.py      Writes art/textures/mall_magic_*.jpg
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import math
 import random

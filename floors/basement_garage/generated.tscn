@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 07163d2c661c1a534ccbd8aaa1aa9d9e as 6e8b67bd6ceb500aba4baffa1df492ef
+; built from 6fcaf583db76e8b4745e7400e512f553 as f000c7c3a00dd7b777f787d8c940c815
 
 [ext_resource type="Material" path="res://art/materials/basement_brick.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/basement_concrete.tres" id="ext_2"]
@@ -6967,7 +6967,7 @@ text = "basement_garage/lounge"
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -12.9, 4.765, 34.75)
 
 [node name="LoungeTrash" parent="Props" unique_id=724148820 instance=ExtResource("ext_93")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 4, 37.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 4, 37.52)
 
 [node name="LoungeRota" parent="Props" unique_id=1648750920 instance=ExtResource("ext_16")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.1, 5.5, 33)
@@ -7023,7 +7023,7 @@ transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.984
 text = "basement_garage/watch"
 
 [node name="WatchPhone" parent="Props" unique_id=1976484889 instance=ExtResource("ext_68")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.65, 4.79, 37.3)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.36, 4.79, 37.24)
 
 [node name="WatchCalendar" parent="Props" unique_id=348835865 instance=ExtResource("ext_34")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.6, 5.3, 37.9)

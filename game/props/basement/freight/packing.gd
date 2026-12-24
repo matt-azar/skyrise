@@ -105,7 +105,7 @@ func _on_pressed(event: InputEvent) -> void:
 			ADDRESS:
 				sound("freight_write", Vector3(0, TOP, 0), -8.0)
 				var stop := _stops[_to]
-				_finish("%s\nLevel %s" % [stop.name, stop.label])
+				_finish(_address(stop))
 				stage = DONE
 				_station.leave()
 
@@ -160,9 +160,13 @@ func _draw(taped: bool, tied: bool) -> void:
 func _show_address() -> void:
 	_tag.visible = stage == ADDRESS
 	var stop := _stops[_to]
-	_tag.text = "%s\nLevel %s" % [stop.name, stop.label]
+	_tag.text = _address(stop)
 	_tag.position = Vector3(0, TOP + (_size.y if _spot.item.id != FreightGoods.PARCEL else _spot.item.size.y) + 0.012, 0.09)
 	_tag.rotation.x = -PI / 2.0
+
+
+func _address(stop: Dictionary) -> String:
+	return ("%s\n" % stop.name if Visited.has(int(stop.level)) else "") + "Level %s" % stop.label
 
 
 func _finish(to: String) -> void:

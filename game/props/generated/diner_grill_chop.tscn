@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 39e60951c227cfb9d81ff329c1212590 as f9be3b27073896dad42ed65661d1bc8b
+
+[ext_resource type="Script" path="res://game/props/diner/grill_chop.gd" id="ext_1"]
+
+[node name="DinerGrillChop" type="StaticBody3D" unique_id=1800658954]
+script = ExtResource("ext_1")
