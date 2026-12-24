@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/mall/east15/hanging.gd" id="ext_1"]
+
+[node name="MallToysHanging" type="StaticBody3D" unique_id=1915580389]
+script = ExtResource("ext_1")

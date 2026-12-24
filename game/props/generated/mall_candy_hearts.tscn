@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/mall/east15/hearts.gd" id="ext_1"]
+
+[node name="MallCandyHearts" type="StaticBody3D" unique_id=103533584]
+script = ExtResource("ext_1")
